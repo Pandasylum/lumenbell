@@ -26,7 +26,7 @@ const BEACON_FX={
   /* night (refonte 1 Dec 2026): dive = s of the plunge before the first lamp prowls, calm = s after the last bolt, sweep = the beam skimming the water (hold), wall = the wall of water (hold,
      crossing like the wave: ts before it leaves, D to cross); rise = s the tower takes to come back up (drawing). n bolts and `lit` per difficulty: PHARE_DIFF */
   night:{gap:1.0,dive:1.1,calm:.3,rise:.6,sweep:{dark:.2,cone:.5,D:1.2,after:.25},wall:{ts:.7,D:1.4,after:.4}},
-  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.15,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
+  morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.35,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
   /* Part 2, gathered here on 24 Dec 2026 with the values they had in 47-p3-form2-logic.js: ring `gap` between two rings, `tell` (x tell), `fly`, next attack `after` the last throw;
      cross, anchor (its sweep), reform: `tell` before the sweep, `D` to cross, `after`; reform: `ts` s between the pull and the sweep, `fall` s for the pieces to land */
   ring:{gap:.34,tell:.5,fly:.45,after:1.35},

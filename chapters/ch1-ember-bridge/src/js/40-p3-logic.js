@@ -2,8 +2,8 @@
 let R=null;
 LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode==='won'&&G.endIn>0;   /* cloche de haut fait (31-feats.js) : attend la chute du Colosse, le plongeon (phase II) et le final */
 const GUARD=[PX+116,DECK-76];
-/* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
-const R_T={down:.55,min:.22,lasso:1.1,stun:.55,
+/* Phase III : lasso = étourdissement du crochet (les autres coups : LB.HERO_T.hurt, comme partout), stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
+const R_T={lasso:1.1,stun:.55,
   queue:.65,fin:.5,fail:.7,vie2:1.1,breath:{easy:.9,normal:.8,hard:.8}};   /* queue : écart avant chaque coup de queue de rage ; fin : du dernier coup à la fin du sort ; fail : pause après un raté ; vie2 : pause après son retour à la vie ; breath : le coup du souffle par difficulté */
 /* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
@@ -163,7 +163,7 @@ function rResolve(h){
     rMelt(px);
     /* enchaînement : l'étourdissement s'arrête assez tôt pour pouvoir bloquer le coup suivant */
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
-    LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:R_T.down,min:R_T.min});p.lasso=h.k==='whip';
+    LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:undefined});p.lasso=h.k==='whip';
     if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }

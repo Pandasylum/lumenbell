@@ -139,7 +139,7 @@ const SP={
      mirror (I): a mirror of the hall (one of the floating shards) explodes into fragments that fly for `fly` s (wandering, then
      settling) before darting at the Watcher; dance (I, final assault): the volley goes through the mirrors, orbs leave the mirror
      after `split` of their flight, `settle` s after the last orb the mirrors explode */
-  wail:{lag:.1,tl:.6,r1:.95,r2:1.1,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
+  wail:{lag:.1,tl:.6,tl2:.95,r1:.95,r2:.8,run:.85,after:.6,edge:22,reach:30,ill:{x:62,y:293}},
   /* rain (I): the mirror bursts, its fragments are thrown across the hall for `fly` s (1.5 x .85: a little quicker), changing direction
      `turns` [min, max] times at random spots of `area`, then settle above the mirror and dart one after the other in random order.
      Same for the mirror dance (final assault). draw = drawing scale of the fragments (phone). */
@@ -178,7 +178,7 @@ const SP={
      rain:   one mirror fragment answers late: wanders `fly` s, `tw` of glow, darts `dart` s.
      Hard: the permanent echo answers first, the clone after it (at least VX.gap later); never during a wail of the Voice. */
   reply:{volley:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]}},
-    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4,gap:1.6},   // gap: a wave is held .6 s; time to raise the dome again after a broken one
+    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4,gap:1.9},   // gap: the wave before has left the screen, and there is time to raise the dome again after a broken one
     rain:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},fly:.6,tw:.42,dart:.53}}
 };
 const ECHO_REPLY=SP.reply;
@@ -237,9 +237,9 @@ function P2(stage,f,b,final,rage){
   const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
     const end=t+(C.cris[C.cris.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   // wail: a wave crosses the Watcher, then an Illusion on the left throws a second one the other way (two real impacts)
-  const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl+Wl.r2*Wl.run)*f;
+  const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl2+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
-    T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl*f,ti:i2,real:true});t=i2-Wl.after*f});
+    T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl2*f,ti:i2,real:true});t=i2-Wl.after*f});
   // a mirror of the hall explodes into n fragments: they fly (SP.mirror.fly), settle, then dart one after the other
   const scatter=scatterWay;
   // arrival order of the fragments at random (slot times in order, handed out to the fragments in a shuffled order)

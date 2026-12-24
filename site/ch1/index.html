@@ -7199,7 +7199,7 @@ const FF_SON=[
 let R=null;
 LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode==='won'&&G.endIn>0;   
 const GUARD=[PX+116,DECK-76];
-const R_T={down:.55,min:.22,lasso:1.1,stun:.55,
+const R_T={lasso:1.1,stun:.55,
   queue:.65,fin:.5,fail:.7,vie2:1.1,breath:{easy:.9,normal:.8,hard:.8}};   
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
@@ -7347,7 +7347,7 @@ function rResolve(h){
     qBurst(PX+20,DECK-70,26,['#ff8a4a','#ffc15a','#ff5252']);
     rMelt(px);
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
-    LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:R_T.down,min:R_T.min});p.lasso=h.k==='whip';
+    LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:undefined});p.lasso=h.k==='whip';
     if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }

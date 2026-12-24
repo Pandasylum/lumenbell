@@ -66,7 +66,7 @@ const manqueC3=h=>gt<h.ti&&(h.g==='pass'?h.res==='miss'&&!h.vu:h.pa&&h.res==='mi
 function tardC3(){if(S.ph<2||S.th.some(h=>!h.res&&h.g==='tap'&&h.ti>gt&&h.ti-gt<TENIR.tap))return false;const h=S.th.find(manqueC3);if(!h)return false;if(!h.tard){h.tard=gt;briseC3(h.ser,1)}return true}
 function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,th.tot!=null?TENIR.boule:TENIR.chute);S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
-  let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
+  let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);

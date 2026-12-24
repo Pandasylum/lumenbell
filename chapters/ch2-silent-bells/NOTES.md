@@ -148,3 +148,4 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - 24 déc. 2026 : `PO_` (`48-p3-meduse.js`, l'intérieur des blessures) gardait un calque rendu par `LB.mem` et faisait planter le dessin. Tout cache d'un `NV.toile()` passe par `NV.reserve` ou `memo`. Contrôle : `tests/calques-oubli.js`.
 - 24 déc. 2026 : `plie` (`51-phare-contres.js`) dessine la tour dans un calque large de tout l'écran (`LB.ailes.rw`, `LB.ailes.raw`) : l'ancre déborde de l'arène et était coupée.
 - 24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : `R_CNT.rest` et `nextFail` remplacés par `LB.RECUP` ; `R_CNT.ferme` = délai entre le dernier coup et la fermeture du sort.
+- 24 déc. 2026, jouable pour un humain : `SP.wail.tl2` (la seconde vague part quand la première est sortie), `SP.reply.wail.gap` (échos), `closePat` compte la pause depuis la fin de la vague ou du faisceau qui touche ; contrôle : `node tools/timings/humain.js ch2`.
