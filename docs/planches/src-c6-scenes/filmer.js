@@ -1,0 +1,10 @@
+/* Filme les plans du C6, image par image. node filmer.js page.html dossier "0,1,2" [largeur 2400] [images/s 30]
+   page.html : python3 build.py cines page.html --sans-son --net=2.2. Un plan = un mp4 ; assembler.py les réunit avec leurs sons. */
+const {chromium}=require('playwright'),{spawn}=require('child_process'),path=require('path');(async()=>{const [,,page,dir,liste,w=2400,fps=30]=process.argv,W=+w,H=Math.round(W*540/1199/2)*2,b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:700},deviceScaleFactor:2});
+p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});await p.addInitScript(()=>{const r=requestAnimationFrame;let n=0;window.requestAnimationFrame=f=>n++<2?r(f):0;window.__arret=1});
+await p.goto('file://'+path.resolve(page));await p.waitForFunction(()=>window.PL&&window.etat,null,{timeout:90000,polling:200});await p.evaluate(([W,H])=>{const k=document.createElement('canvas');k.width=W;k.height=H;window.vue=(i,t,lang)=>{const c=k.getContext('2d'),z=H/540;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.setTransform(z,0,0,z,(W-960*z)/2,0);PL.draw(c,i,t,{lang});return k.toDataURL('image/jpeg',.95).slice(23)}},[W,H]);
+for(const q of liste.split(',')){const i=parseInt(q),lang=/en$/.test(q)?'en':'fr',d=await p.evaluate(i=>PL.films[i].d,i),n=Math.round(d*fps),t0=Date.now();
+  const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',fps,'-i','-','-an','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-g',fps,'-bf','2',path.join(dir,'tmp'+q+'.mp4')],{stdio:['pipe','inherit','inherit']});
+  for(let j=0;j<n;j++){const B=Buffer.from(await p.evaluate(([i,t,l])=>vue(i,t,l),[i,j/fps,lang]),'base64');if(!f.stdin.write(B))await new Promise(r=>f.stdin.once('drain',r))}
+  f.stdin.end();const code=await new Promise(r=>f.on('close',r));if(code)process.exit(code);require('fs').renameSync(path.join(dir,'tmp'+q+'.mp4'),path.join(dir,'p'+q+'.mp4'));console.log('plan',q,n,'images',Math.round((Date.now()-t0)/1000)+' s')}
+await b.close()})()
