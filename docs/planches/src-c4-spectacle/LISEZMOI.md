@@ -8,3 +8,6 @@ Gardés : textes, durées, gestes, fenêtres des sorts. Derniers contres de la S
 Défaut du jeu trouvé : deux morsures de suite (`mach mach`, `croc croc`), la seconde efface la première avant qu'elle touche ; corrigé côté « Après » par `NV.apres`.
 Au codage : cuire les calques d'`eclaire` (entrée et fin des Frères les plus lourdes), mesurer sur le Redmi.
 Premiers plans (chaînes de la terrasse, glace de la salle, table des archives, mer de devant) : fixes à l'écran dans le jeu ; ici `LUX.note` lit le cadre du décor et `LUX.premier` le reprend, 1,5 fois plus fort. À reporter au codage (Kevin, 24 déc.).
+`suite()` joue l'ultime entier, son contre et la cinématique, sans coupe (« Ultime, puis la lune », « Ultime, puis sa mort »).
+Cicatrices (`BANDES`, `bande`, `bandes` dans `requin.js`) : posées dans `ventreL`, gardées en partie 3 ; à cuire avec le corps au codage.
+Dernier mot du Scribe (`nom`, `mainNom` dans `scenes3.js`) : sur la page et sous la main ; dans le jeu, le trait passe par-dessus la main.

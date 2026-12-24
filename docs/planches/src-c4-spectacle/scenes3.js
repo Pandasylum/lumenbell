@@ -102,10 +102,11 @@ function chuteL(c,t,T){const f=S1(t,1.6,1.5),bob=t>3.7?Math.sin(T*1.6)*4:0;W_.mo
   /* ses dents se referment sur nous ; au fond, la lune descend */
   if(t>6.5){c.save();cadre(c,1.05,480+Math.sin(T*83)*5,270+Math.cos(T*71)*4,.03*Math.sin(t*9));GU.dedans(c,Math.pow(q0(t,6.5,7.04),1.9),T);c.restore();noir(c,q01(t,7.0,7.07))}}
 /* dans le noir ; puis elle s'allume dans son ventre */
+const COL=i=>10.3+i*.125;
 const TETE={x:600,y:236,s:1.95};
 function ventreL(c,t,T){const e=t-7.08,vb=q01(t,9.8,11),rr=q01(t,11.55,11.8)*(1-q01(t,12.7,13.3)),pl=q01(t,13.0,14.6);W_.moon=0;W_.adv=1;W_.dark=lp(.95,.22,q01(t,10.3,13.6));
-  const Z=pis([[7.08,1.55],[8.3,1.42],[9.7,1],[11.55,1.02],[11.75,1.2,'d'],[12.7,1.14],[14.6,1]])(t),X=pis([[7.08,300],[8.3,310],[9.7,480],[11.55,480],[11.75,470],[14.6,480]])(t),Y=pis([[7.08,350],[8.3,345],[9.7,270],[11.8,262],[14.6,270]])(t);
-  const [sx,sy]=secoue(t,[[7.08,20,.6],[9.82,6,.5]]);c.save();cadre(c,Z,X,Y,0);c.translate(sx+Math.sin(T*83)*7*rr,sy+Math.cos(T*71)*5*rr);
+  const Z=pis([[7.08,1.55],[8.3,1.42],[9.7,1.04],[10.35,1.3],[11.3,1.34],[11.55,1.06,'d'],[11.75,1.2,'d'],[12.7,1.14],[14.6,1]])(t),X=pis([[7.08,300],[8.3,310],[9.7,490],[10.35,600],[11.3,620],[11.55,490,'d'],[11.75,470],[14.6,480]])(t),Y=pis([[7.08,350],[8.3,345],[9.7,268],[10.35,236],[11.3,236],[11.55,262,'d'],[11.8,262],[14.6,270]])(t);
+  const [sx,sy]=secoue(t,[[7.08,20,.6],[9.82,6,.5]]);O5.colle=i=>t>=COL(i)?ez(S1(t,COL(i),.15)):0;c.save();cadre(c,Z,X,Y,0);c.translate(sx+Math.sin(T*83)*7*rr,sy+Math.cos(T*71)*5*rr);
   voidBack(c,T);isle4(c,T);snow(c,T,.35*q01(t,8,9));
   const H0=HOV(),sc=lp(TETE.s,SC(),pl),S=Object.assign(nez(lp(392,H0.X-.45*SL*SC(),pl)+Math.sin(T*.7)*3,lp(214,H0.Y,pl)+Math.sin(T*.9)*5,.07*rr,sc),{jaw:.16+1.15*rr+.05*Math.sin(T*31)*rr,gash:.12+.76*vb,sc});
   const cor=q01(t,9.8,10.6);
@@ -113,6 +114,10 @@ function ventreL(c,t,T){const e=t-7.08,vb=q01(t,9.8,11),rr=q01(t,11.55,11.8)*(1-
     /* la lune passe entre ses côtes et projette ses rayons dans la nuit */
     rayons(c,G[0],G[1],L,T,760,.55*vb*(1-.75*pl),'214,238,246',.05);lueur(c,G[0],G[1],430*sc/1.9,.55*vb*(1-.7*pl),'196,230,244');
     eclaire(c,z=>O5.nu(z,S,T),{om:lp(1,.3,q01(t,9.9,12.4))*(1-pl)+O5.lumiere(S,T).om*pl,tr:[G[0],G[1],lp(40,430,vb)*lp(1,2,pl)],re:vb*.95,w:3,src:[700,-140],au:[S.X,S.Y],al:cor,rc:'#d6ecf4',ch:[LANT[0],LANT[1],lp(280,250,pl),.9*q01(t,11.5,12)*(1-pl*.6)]})}
+  /* il se rafistole : les feuillets montent de la mer, s'étirent en bandes et claquent sur ses plaies, l'une après l'autre */
+  if(t>10&&t<11.75)O5.BANDES.forEach((b,i)=>{const A=O5.ept(S,T,b[0]/SL,b[1]),B=O5.ept(S,T,b[2]/SL,b[3]),d=t-COL(i),u=S1(d,-.62,.62);if(u>0&&u<1){const v=u*u,x0=A[0]+(h2(i,81)-.5)*520,y0=470,x=lp(x0,A[0],v)+Math.sin(u*PI)*(i%2?90:-90),y=lp(y0,A[1],Math.pow(u,1.4)),r=(1-u)*7+i,l=lp(16,46,v);O5.bande(c,[x-Math.cos(r)*l*.5,y-Math.sin(r)*l*.5],[x+Math.cos(r)*l*.5,y+Math.sin(r)*l*.5],b[4]*1.7,1,i,T,true)}
+    if(d>.1&&d<.55){const e=d-.1;for(let j=0;j<9;j++){const an=h2(i*9+j,83)*TAU,q=B[0]+Math.cos(an)*150*e*(1-e),w=B[1]+Math.sin(an)*110*e+160*e*e;chipsMini(c,q,w,j+e*9,3.4*(1-e/.45),1)}}});
+  O5.colle=null;
   /* un œil, puis deux, puis tous : bien trop grands */
   {const N=BOSS_T.shark.eyes.concat(EYES3);const ap=N.map((_,i)=>lp(8.35,9.7,Math.pow(i/(N.length-1),.7)));let i=0;N.forEach(([u,dy,s0],i)=>{const o=ez(S1(t,ap[i],.16))*(.9+.1*Math.sin(T*2+i))*(t>9.72&&t<9.86?1-bossed(t,9.72,.05,.08):1);if(o<=0)return;const p=O5.ept(S,T,u,dy),r=s0*sc*.95*lp(1.75,1,cor),K=1;lueur(c,p[0],p[1],r*6,.42*o*(1-.5*pl),'176,226,240');c.save();c.translate(p[0],p[1]);c.rotate(-.5+i*.23+S.a);c.globalAlpha=1-pl*.999;c.fillStyle='#f0fbf7';c.beginPath();c.ellipse(0,0,r,r*.68*o,0,0,TAU);c.fill();c.fillStyle='#02060f';c.beginPath();c.ellipse(-r*.3,0,r*.17,r*.6*o,0,0,TAU);c.fill();c.restore()});if(pl>0)O5.yeux(c,S,T,pl*.6)}
   /* le cri : tout ce qui ne tient pas s'en va */
@@ -137,4 +142,9 @@ function finAp(c,e,T,S,axe){if(e>.95&&e<1.95){const k=q01(e,.95,1.72)*(1-q01(e,1
   /* les pages s'élèvent en colonne jusqu'à la lune : ce qu'il avait avalé lui est rendu */
   if(e>5.7&&e<9.6){const al=bossed(e,5.75,.8,1.9);const bx=lp(620,420,S1(e,5.75,2.2));rayons(c,W_.mx,W_.my,[Math.atan2(420-W_.my,bx-W_.mx)],T,470,.34*al,'236,246,240',.17);for(let i=0;i<330;i++){const t0=5.75+2*h2(i,91),d=(e-t0)/(1.3+.6*h2(i,92));if(d<0||d>1)continue;const u=Math.pow(d,1.5),x0=lp(640,360,S1(t0,5.75,2.1))+(h2(i,93)-.5)*90,R=(26+62*h2(i,94))*Math.sin(Math.min(1,d*2.2)*PI/2)*(1-u*.75),an=i*2.4+d*7,x=lp(x0,W_.mx,u)+Math.cos(an)*R,y=lp(424,W_.my,u)+Math.sin(an)*R*.35-20*Math.sin(d*PI);c.save();c.globalAlpha=Math.min(1,d*6)*(1-q01(d,.82,1));leaf(c,x,y,an,(1.5-.8*u)*(.7+.6*h2(i,95)),Math.sin(an)>0?PAPER[i%4]:DPAPER[i%4],i%2>0);c.restore()}lueur(c,W_.mx,W_.my,260,.3*al,'240,248,240')}}
 const finFlash=(c,e)=>{flash(c,.9*Math.exp(-Math.max(0,e-1.77)*6)*(e>=1.77&&e<3?1:0));if(e<8.6)O5.vol(c,40+e,.9*bossed(e,1.77,.1,.9)+.8*bossed(e,2.84,.1,.9)+.45*bossed(e,5.9,.6,1.6),-420,e>5.6?-420:-160,16,3.6)};
-return{FZ,FCX,FCY,lunF,finL,finAv,finAp,finFlash,naissance,lune,REQ,veilleur,noir,trait,chipsMini,bossed,nez}})();
+/* le nom qu'il écrit : d : depuis P3T.fin.nom. Du bout du doigt, sur la page, la main avance avec le trait et reste à sa droite ; il se dessine SOUS la main */
+const NOMT=(()=>{const L=[];for(let i=0;i<=80;i++){const u=i/80;L.push([lp(563,603,u),336.4-.37*(lp(563,603,u)-563)+Math.sin(u*34)*1.9*(1-.35*u)+Math.sin(u*13)*1.1-(i<6?5-i:0)*.5])}return L})();
+const nomU=d=>S1(d,.6,2.2);
+function mainNom(d){const u=nomU(d),p=NOMT[Math.round(u*80)],a=ez(S1(d,-.5,1)),z=ez(S1(d,2.95,.7));return[lp(604,p[0]+6,a)+7*z,lp(326,p[1]-5,a)-3*z-7*Math.sin(PI*S1(d,-.5,1))]}
+function nom(c,d,T){const u=nomU(d);if(u<=0)return;const Q=NOMT.slice(0,Math.max(2,Math.ceil(u*80)+1)),p=Q[Q.length-1];lueur(c,p[0]-8,p[1],30,.4*(1-.5*S1(d,3,1.5)),'255,190,96');for(const [w,col] of [[2.4,'rgba(232,151,58,.42)'],[1.3,'#5b2d0c'],[.7,'#ffd27a']]){c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}
+return{nom,mainNom,FZ,FCX,FCY,lunF,finL,finAv,finAp,finFlash,naissance,lune,REQ,veilleur,noir,trait,chipsMini,bossed,nez}})();

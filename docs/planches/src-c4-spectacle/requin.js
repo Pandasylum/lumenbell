@@ -29,7 +29,20 @@ function yeux(c,S,T,k){if(k<=.01||S.hide)return;const s=S.sc||SC(),L=W_.adv>0?BO
   const p=ept(S,T,.1,-20);lueur(c,p[0],p[1],34*s,.34*k,'176,226,240')}
 /* lumière sur lui : la lune derrière, la lanterne devant ; plus il approche, plus la flamme le découvre */
 function lumiere(S,T){if(W_.adv>=1&&W_.moon<.1){const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.6,.18,ez(pr))*(S.om==null?1:S.om),re:.8,w:2.4,src:[S.X+20,620],au:[S.X,S.Y],col:'#030a24',rc:'#cfeaf2',ch:[318,262,260,pr],tr:[...ept(S,T,.5,8),150*FEU]}}const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.5,.1,ez(pr))*(W_.adv>0?.8:1)*(S.om==null?1:S.om),re:.95,w:2.5,src:W_.moon>.4&&W_.adv<.5?[W_.mx,W_.my]:[700,-140],au:[S.X,S.Y],col:'#04102c',rc:'#eef8f0',ch:[318,262,250,.95*pr]}}
-const nu=(c,S,T,al)=>{const o0=W_.oeil;if(!W_.oeil)W_.oeil=clin(T);try{drawShark(c,S,T,al)}finally{W_.oeil=o0}};
+/* les cicatrices (Kevin, 24 déc.) : la lune avalée, il se rafistole ; des bandes arrachées aux feuillets, collées en travers des plaies et piquées d'encre. [x1,y1,x2,y2,largeur] le long du corps ; O.colle(i) : 0 absente, 1 collée */
+const BANDES=[[200,-44,254,-10,12],[60,-22,92,8,9],[226,-32,240,38,12],[154,8,192,30,10],[238,-2,312,-24,12],[22,8,52,-5,8],[286,-22,274,28,9],[98,-38,116,-6,8]];
+/* un ruban de papier jauni, un peu translucide, qui épouse la rondeur (bo) ; bouts déchirés, reflet de colle, croix d'encre */
+function bande(c,A,B,w,k,i,T,vole){const d=Math.hypot(B[0]-A[0],B[1]-A[1])*k,K=K4.T;if(d<2)return;c.save();c.translate(A[0],A[1]);c.rotate(Math.atan2(B[1]-A[1],B[0]-A[0]));const h=w/2,N=10,bo=(vole?.05:.045)*d*(i%2?1:-1),Y=x=>4*bo*(x/d)*(1-x/d),lib=k>=1&&!vole&&i%3===0?Math.sin(T*6+i)*w*.3:0;
+  const bord=(v0,v1)=>{c.beginPath();for(let j=0;j<=N;j++){const x=d*j/N,y=Y(x)+h*v0+(j===N?lib:0);j?c.lineTo(x+(j===N?w*.34*h2(i,9):0),y):c.moveTo(-w*.3*h2(i,8),y)}
+      if(v0<-.9&&v1>.9)for(let j=1;j<5;j++)c.lineTo(d+w*(j%2?-.16:.3)*(.6+.6*h2(i,j)),lp(-h,h,j/5)+lib*(1-j/6));for(let j=N;j>=0;j--){const x=d*j/N;c.lineTo(x,Y(x)+h*v1+(j===N?lib*.3:0))}if(v0<-.9&&v1>.9)for(let j=4;j>0;j--)c.lineTo(w*(j%2?.18:-.28)*(.6+.6*h2(i,j+5)),lp(-h,h,j/5));c.closePath()},g0=c.globalAlpha;
+  c.save();c.translate(1,w*.2);c.fillStyle='rgba(2,8,26,.45)';bord(-1,1);c.fill();c.restore();
+  c.globalAlpha=g0*.9;c.fillStyle=K('papier',.74);bord(-1,1);c.fill();c.fillStyle=K('papier',.96);bord(-.86,-.1);c.fill();c.fillStyle=K('papier',.5);bord(.62,.96);c.fill();
+  /* l'écriture, coupée par la déchirure */c.fillStyle=K('encre',.25,.42);for(let x=w*.5,q=0;x<d-w*.7;q++){const l=w*(.25+.5*h2(i,q+30));c.fillRect(x,Y(x)-h*.42,l,w*.07);c.fillRect(x+w*.2,Y(x)+h*.18,l*.8,w*.07);x+=l+w*.22}
+  /* le brillant de la colle */{const r=d*(.3+.4*h2(i,40));c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.moveTo(r,Y(r)-h*.95);c.lineTo(r+w*.34,Y(r)-h*.95);c.lineTo(r+w*.02,Y(r)+h*.95);c.lineTo(r-w*.3,Y(r)+h*.95);c.fill()}
+  c.globalAlpha=g0;if(k>=1&&!vole){c.strokeStyle=K('encre',.03);c.lineWidth=w*.13;c.lineCap='round';c.beginPath();for(const x of [w*.62,d-w*.75]){const y=Y(x),z=w*.3;c.moveTo(x-z,y-z);c.lineTo(x+z,y+z);c.moveTo(x+z,y-z*.9);c.lineTo(x-z*.9,y+z)}c.stroke()}
+  c.restore()}
+function bandes(c,S,T){const s=S.sc||SC();BANDES.forEach((b,i)=>{const k=O.colle?O.colle(i):W_.adv>0?1:0;if(k<=0)return;bande(c,ept(S,T,b[0]/SL,b[1]),ept(S,T,b[2]/SL,b[3]),b[4]*s,k,i,T)})}
+const nu=(c,S,T,al)=>{const o0=W_.oeil;if(!W_.oeil)W_.oeil=clin(T);try{drawShark(c,S,T,al);if(O.colle||W_.adv>0&&(W_.bl||{}).dos){c.save();if(al!=null)c.globalAlpha*=al;clipS(c,S);bandes(c,S,T);c.restore()}}finally{W_.oeil=o0}};
 function dessine(c,S,T,al){if(!S||S.hide)return;const L=Object.assign(lumiere(S,T),S.lum||{});L.al=al;eclaire(c,z=>nu(z,S,T),L);if(S.clipL==null&&S.clipR==null){c.save();if(al!=null)c.globalAlpha*=al;clipS(c,S);yeux(c,S,T,cl(L.om*1.7));c.restore()}
   if(S.repos>0)peau(c,S,T,S.repos)}
 /* des feuillets se décollent de lui et restent dans son sillage */
@@ -88,4 +101,4 @@ function sec(sg,t){let s=0;const q=(e,k,d)=>{if(e>0&&e<d)s=Math.max(s,k*Math.pow
 /* la vague du premier plan reste dans la nuit */
 O.bas=(c,sg)=>{if(sg.w!=='adv'||!plein())return;const g=c.createLinearGradient(0,478,0,506);g.addColorStop(0,'rgba(2,7,26,0)');g.addColorStop(1,'rgba(2,7,26,.6)');c.fillStyle=g;c.fillRect(-200,478,1400,80)};
 O.apres=(sg,b,t)=>{const q=sg.beats[sg.beats.indexOf(b)-1];return q&&MORD.test(q.k)&&q.t+.3>t?q.t+.3:t};
-Object.assign(O,{derriere,vie,encaisse,dessine,ouies,cam,fond,devant,sec,vol,gerbe,onde,bosseMer,dessous,yeux,peau,ept,clin,nu,lumiere,bosse,CHUTE});return O})();
+Object.assign(O,{bande,BANDES,derriere,vie,encaisse,dessine,ouies,cam,fond,devant,sec,vol,gerbe,onde,bosseMer,dessous,yeux,peau,ept,clin,nu,lumiere,bosse,CHUTE});return O})();

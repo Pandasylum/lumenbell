@@ -7073,7 +7073,7 @@ function depart(sg,t,T){if(!sg.keys||sg.w==='arch')return null;W_.adv=sg.w==='ad
 const cible=sg=>sg.w==='arch'?[RS.x+90,RS.y-60]:[560,220],oeil=t=>ez(S01(t,0,.5));
 const LOTS={salle:[A4.Q,SC4.Q,S5.Q],sorts:[S3],requin:[S3,GB4.Q,V4.Q,TR.Q,PAP]};
 const prepare=k=>LOTS[k].some(q=>q.prepare()),vide=k=>LOTS[k].forEach(q=>q.vide());
-const SALLE={prepare:avecScribe=>(avecScribe?[A4.Q,SC4.Q,S5.Q]:[A4.Q,SC4.Q]).some(q=>q.prepare()),fond:(c,T,o)=>{wReset();Object.assign(W_,o);roomBack(c,T);if(o){W_.vx=0;W_.lan=null}},devant:roomFront,pupitre,scribe,buee:breath,lanterne:S5.LAN,vide(){for(const q of [A4.Q,SC4.Q,S5.Q])q.vide()}};
+const SALLE={prepare:avecScribe=>(avecScribe?[A4.Q,SC4.Q,S5.Q]:[A4.Q,SC4.Q]).some(q=>q.prepare()),fond:(c,T,o)=>{wReset();Object.assign(W_,o);roomBack(c,T);if(o){W_.vx=0;W_.lan=null}},devant:roomFront,pupitre,scribe:(c,T,o)=>{if(NV.mot){SC5.nom(c,9,T);o=Object.assign({},o,{hand:SC5.mainNom(9)})}scribe(c,T,o)},buee:breath,lanterne:S5.LAN,vide(){for(const q of [A4.Q,SC4.Q,S5.Q])q.vide()}};
 const FIN3=(()=>{const {T:TON,poly}=K4,E=1.14,SOL=437,PIV=.45*SL,F3=P3T.fin;
 const pis=L=>t=>{if(t<=L[0][0])return L[0][1];const n=L.length;if(t>=L[n-1][0])return L[n-1][1];let i=1;while(L[i][0]<t)i++;const a=L[i-1],b=L[i],m=b[2];let u=(t-a[0])/(b[0]-a[0]);u=m==='a'?u*u:m==='d'?1-(1-u)*(1-u):m==='l'?u:ez(u);return lp(a[1],b[1],u)};
 const amorti=(t,t0,A,w,k)=>t<t0?0:A*Math.sin((t-t0)*w)*Math.exp(-(t-t0)*k);
@@ -7178,7 +7178,7 @@ function vide3(c,e,T){sols(c,e);const S=pose(e),li=S01(e,F3.lune-.1,1.7),l=ez(li
 function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
   const bk=sg(e,F3.salle[0],F3.salle[1]),rv=1-bk,d=F3.nom,z=ez(S01(e,d-.6,1.6)),fixe=LB.motion.reduced();c.save();
   if(z>0){const q=1+3.1*z;c.translate(lp(0,480,z),lp(0,270,z));c.scale(q,q);c.translate(lp(0,-604,z),lp(0,-326,z))}
-  if(rv<1){const f=sg(e,F3.visage[0],F3.visage[1]),lamp=lp(.75,1,bk),so={slump:lp(1,.45,f),quill:false,warm:lamp,vein:0,face:f,hand:[604,326]};roomBack(c,T);pupitre(c,lamp);scribe(c,T,so);breath(c,T,e>F3.visage[0])}
+  if(rv<1){const f=sg(e,F3.visage[0],F3.visage[1]),lamp=lp(.75,1,bk),so={slump:lp(1,.45,f),quill:false,warm:lamp,vein:0,face:f,hand:NV.on?SC5.mainNom(e-d):[604,326]};roomBack(c,T);pupitre(c,lamp);if(NV.on)SC5.nom(c,e-d,T);scribe(c,T,so);breath(c,T,e>F3.visage[0])}
   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));c.save();const Z=(NV.on?SC5.FZ:cz)(e)*(1+(e<.6?.05*Math.exp(-Math.max(0,e-.05)*4.6):0));const mx=Math.min(480,480/Z+9*(Z-1)*9),my=270/Z;D.cam(c,Z,Math.max(mx,Math.min(960-mx,(NV.on?SC5.FCX:cx)(e))),Math.max(my+4*Math.min(1,(Z-1)*20),Math.min(540-my,(NV.on?SC5.FCY:cy)(e))));
       let s=LB.impact.shake(e,1.4)+(fixe?0:11*Math.exp(-(e-2.84)*4.5)*(e>2.84?1:0)+4*Math.exp(-(e-2.66)*9)*(e>2.66?1:0)+3*Math.exp(-(e-5.42)*7)*(e>5.42?1:0)+1.6*ez(S01(e,1.05,.6))*(1-S01(e,1.9,.3))+5*Math.exp(-(e-1.8)*6)*(e>1.8?1:0));c.translate(Math.sin(T*91)*s*.8,Math.cos(T*73)*s*.55);
       vide3(c,e,T);if(e<.95&&!CFK.on){const S=pose(0),p=axe(S,.33);NS3.choc(c,e,[p[0]+30,p[1]-140],.95,12);star8g(c,VX+53,HY-168,46*(1-S01(e,.3,.5)),T,1)}
@@ -7186,7 +7186,7 @@ function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
   else{W_.S=null;plume(c,e);hero(c,T,{lamp:1,glow:.6})}
   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
   vign4(c,.5);
-  if(z>0){const N=[];for(let i=0;i<=70;i++){const u=i/70;N.push([lp(590,628,u),lp(331.6,318,u)+Math.sin(u*34)*2.3*(1-.35*u)+Math.sin(u*13)*1.3-(i<6?5-i:0)*.6])}const w=S01(e,d+.6,2.2);if(w>0){const Q=part(N,0,w);rim(c,Q,'rgba(232,151,58,.4)',2.2);rim(c,Q,'#5b2d0c',1);rim(c,Q,'#ffd27a',.55);if(w<1){const p=Q[Q.length-1];star8g(c,p[0],p[1],5,T*5,1)}}}
+  if(z>0&&!NV.on){const N=[];for(let i=0;i<=70;i++){const u=i/70;N.push([lp(590,628,u),lp(331.6,318,u)+Math.sin(u*34)*2.3*(1-.35*u)+Math.sin(u*13)*1.3-(i<6?5-i:0)*.6])}const w=S01(e,d+.6,2.2);if(w>0){const Q=part(N,0,w);rim(c,Q,'rgba(232,151,58,.4)',2.2);rim(c,Q,'#5b2d0c',1);rim(c,Q,'#ffd27a',.55);if(w<1){const p=Q[Q.length-1];star8g(c,p[0],p[1],5,T*5,1)}}}
   c.restore();if(z>0)vign4(c,.45*z);W_.adv=0;W_.S=null}
 return{scene}})();
 const ENT3=(()=>{const pis=piste,E=P3T.entree;
@@ -7243,7 +7243,20 @@ function yeux(c,S,T,k){if(k<=.01||S.hide)return;const s=S.sc||SC(),L=W_.adv>0?BO
   const p=ept(S,T,.1,-20);lueur(c,p[0],p[1],34*s,.34*k,'176,226,240')}
 /* lumière sur lui : la lune derrière, la lanterne devant ; plus il approche, plus la flamme le découvre */
 function lumiere(S,T){if(W_.adv>=1&&W_.moon<.1){const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.6,.18,ez(pr))*(S.om==null?1:S.om),re:.8,w:2.4,src:[S.X+20,620],au:[S.X,S.Y],col:'#030a24',rc:'#cfeaf2',ch:[318,262,260,pr],tr:[...ept(S,T,.5,8),150*FEU]}}const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.5,.1,ez(pr))*(W_.adv>0?.8:1)*(S.om==null?1:S.om),re:.95,w:2.5,src:W_.moon>.4&&W_.adv<.5?[W_.mx,W_.my]:[700,-140],au:[S.X,S.Y],col:'#04102c',rc:'#eef8f0',ch:[318,262,250,.95*pr]}}
-const nu=(c,S,T,al)=>{const o0=W_.oeil;if(!W_.oeil)W_.oeil=clin(T);try{drawShark(c,S,T,al)}finally{W_.oeil=o0}};
+/* les cicatrices (Kevin, 24 déc.) : la lune avalée, il se rafistole ; des bandes arrachées aux feuillets, collées en travers des plaies et piquées d'encre. [x1,y1,x2,y2,largeur] le long du corps ; O.colle(i) : 0 absente, 1 collée */
+const BANDES=[[200,-44,254,-10,12],[60,-22,92,8,9],[226,-32,240,38,12],[154,8,192,30,10],[238,-2,312,-24,12],[22,8,52,-5,8],[286,-22,274,28,9],[98,-38,116,-6,8]];
+/* un ruban de papier jauni, un peu translucide, qui épouse la rondeur (bo) ; bouts déchirés, reflet de colle, croix d'encre */
+function bande(c,A,B,w,k,i,T,vole){const d=Math.hypot(B[0]-A[0],B[1]-A[1])*k,K=K4.T;if(d<2)return;c.save();c.translate(A[0],A[1]);c.rotate(Math.atan2(B[1]-A[1],B[0]-A[0]));const h=w/2,N=10,bo=(vole?.05:.045)*d*(i%2?1:-1),Y=x=>4*bo*(x/d)*(1-x/d),lib=k>=1&&!vole&&i%3===0?Math.sin(T*6+i)*w*.3:0;
+  const bord=(v0,v1)=>{c.beginPath();for(let j=0;j<=N;j++){const x=d*j/N,y=Y(x)+h*v0+(j===N?lib:0);j?c.lineTo(x+(j===N?w*.34*h2(i,9):0),y):c.moveTo(-w*.3*h2(i,8),y)}
+      if(v0<-.9&&v1>.9)for(let j=1;j<5;j++)c.lineTo(d+w*(j%2?-.16:.3)*(.6+.6*h2(i,j)),lp(-h,h,j/5)+lib*(1-j/6));for(let j=N;j>=0;j--){const x=d*j/N;c.lineTo(x,Y(x)+h*v1+(j===N?lib*.3:0))}if(v0<-.9&&v1>.9)for(let j=4;j>0;j--)c.lineTo(w*(j%2?.18:-.28)*(.6+.6*h2(i,j+5)),lp(-h,h,j/5));c.closePath()},g0=c.globalAlpha;
+  c.save();c.translate(1,w*.2);c.fillStyle='rgba(2,8,26,.45)';bord(-1,1);c.fill();c.restore();
+  c.globalAlpha=g0*.9;c.fillStyle=K('papier',.74);bord(-1,1);c.fill();c.fillStyle=K('papier',.96);bord(-.86,-.1);c.fill();c.fillStyle=K('papier',.5);bord(.62,.96);c.fill();
+  /* l'écriture, coupée par la déchirure */c.fillStyle=K('encre',.25,.42);for(let x=w*.5,q=0;x<d-w*.7;q++){const l=w*(.25+.5*h2(i,q+30));c.fillRect(x,Y(x)-h*.42,l,w*.07);c.fillRect(x+w*.2,Y(x)+h*.18,l*.8,w*.07);x+=l+w*.22}
+  /* le brillant de la colle */{const r=d*(.3+.4*h2(i,40));c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.moveTo(r,Y(r)-h*.95);c.lineTo(r+w*.34,Y(r)-h*.95);c.lineTo(r+w*.02,Y(r)+h*.95);c.lineTo(r-w*.3,Y(r)+h*.95);c.fill()}
+  c.globalAlpha=g0;if(k>=1&&!vole){c.strokeStyle=K('encre',.03);c.lineWidth=w*.13;c.lineCap='round';c.beginPath();for(const x of [w*.62,d-w*.75]){const y=Y(x),z=w*.3;c.moveTo(x-z,y-z);c.lineTo(x+z,y+z);c.moveTo(x+z,y-z*.9);c.lineTo(x-z*.9,y+z)}c.stroke()}
+  c.restore()}
+function bandes(c,S,T){const s=S.sc||SC();BANDES.forEach((b,i)=>{const k=O.colle?O.colle(i):W_.adv>0?1:0;if(k<=0)return;bande(c,ept(S,T,b[0]/SL,b[1]),ept(S,T,b[2]/SL,b[3]),b[4]*s,k,i,T)})}
+const nu=(c,S,T,al)=>{const o0=W_.oeil;if(!W_.oeil)W_.oeil=clin(T);try{drawShark(c,S,T,al);if(O.colle||W_.adv>0&&(W_.bl||{}).dos){c.save();if(al!=null)c.globalAlpha*=al;clipS(c,S);bandes(c,S,T);c.restore()}}finally{W_.oeil=o0}};
 function dessine(c,S,T,al){if(!S||S.hide)return;const L=Object.assign(lumiere(S,T),S.lum||{});L.al=al;eclaire(c,z=>nu(z,S,T),L);if(S.clipL==null&&S.clipR==null){c.save();if(al!=null)c.globalAlpha*=al;clipS(c,S);yeux(c,S,T,cl(L.om*1.7));c.restore()}
   if(S.repos>0)peau(c,S,T,S.repos)}
 /* des feuillets se décollent de lui et restent dans son sillage */
@@ -7302,7 +7315,7 @@ function sec(sg,t){let s=0;const q=(e,k,d)=>{if(e>0&&e<d)s=Math.max(s,k*Math.pow
 /* la vague du premier plan reste dans la nuit */
 O.bas=(c,sg)=>{if(sg.w!=='adv'||!plein())return;const g=c.createLinearGradient(0,478,0,506);g.addColorStop(0,'rgba(2,7,26,0)');g.addColorStop(1,'rgba(2,7,26,.6)');c.fillStyle=g;c.fillRect(-200,478,1400,80)};
 O.apres=(sg,b,t)=>{const q=sg.beats[sg.beats.indexOf(b)-1];return q&&MORD.test(q.k)&&q.t+.3>t?q.t+.3:t};
-Object.assign(O,{derriere,vie,encaisse,dessine,ouies,cam,fond,devant,sec,vol,gerbe,onde,bosseMer,dessous,yeux,peau,ept,clin,nu,lumiere,bosse,CHUTE});return O})();
+Object.assign(O,{bande,BANDES,derriere,vie,encaisse,dessine,ouies,cam,fond,devant,sec,vol,gerbe,onde,bosseMer,dessous,yeux,peau,ept,clin,nu,lumiere,bosse,CHUTE});return O})();
 
 /* ---------- la gueule de face (dans P3) : même tête que de profil (plaques de glace, grappe d'yeux, plume d'encre), vue par celui qu'elle va avaler ---------- */
 const GU=(()=>{const {S01:S1,H:h2,lueur,cl,ez,lp}=LUX,PI=Math.PI,T=K4.T,poly=K4.poly,brise=K4.brise;
@@ -7450,10 +7463,11 @@ function chuteL(c,t,T){const f=S1(t,1.6,1.5),bob=t>3.7?Math.sin(T*1.6)*4:0;W_.mo
   /* ses dents se referment sur nous ; au fond, la lune descend */
   if(t>6.5){c.save();cadre(c,1.05,480+Math.sin(T*83)*5,270+Math.cos(T*71)*4,.03*Math.sin(t*9));GU.dedans(c,Math.pow(q0(t,6.5,7.04),1.9),T);c.restore();noir(c,q01(t,7.0,7.07))}}
 /* dans le noir ; puis elle s'allume dans son ventre */
+const COL=i=>10.3+i*.125;
 const TETE={x:600,y:236,s:1.95};
 function ventreL(c,t,T){const e=t-7.08,vb=q01(t,9.8,11),rr=q01(t,11.55,11.8)*(1-q01(t,12.7,13.3)),pl=q01(t,13.0,14.6);W_.moon=0;W_.adv=1;W_.dark=lp(.95,.22,q01(t,10.3,13.6));
-  const Z=pis([[7.08,1.55],[8.3,1.42],[9.7,1],[11.55,1.02],[11.75,1.2,'d'],[12.7,1.14],[14.6,1]])(t),X=pis([[7.08,300],[8.3,310],[9.7,480],[11.55,480],[11.75,470],[14.6,480]])(t),Y=pis([[7.08,350],[8.3,345],[9.7,270],[11.8,262],[14.6,270]])(t);
-  const [sx,sy]=secoue(t,[[7.08,20,.6],[9.82,6,.5]]);c.save();cadre(c,Z,X,Y,0);c.translate(sx+Math.sin(T*83)*7*rr,sy+Math.cos(T*71)*5*rr);
+  const Z=pis([[7.08,1.55],[8.3,1.42],[9.7,1.04],[10.35,1.3],[11.3,1.34],[11.55,1.06,'d'],[11.75,1.2,'d'],[12.7,1.14],[14.6,1]])(t),X=pis([[7.08,300],[8.3,310],[9.7,490],[10.35,600],[11.3,620],[11.55,490,'d'],[11.75,470],[14.6,480]])(t),Y=pis([[7.08,350],[8.3,345],[9.7,268],[10.35,236],[11.3,236],[11.55,262,'d'],[11.8,262],[14.6,270]])(t);
+  const [sx,sy]=secoue(t,[[7.08,20,.6],[9.82,6,.5]]);O5.colle=i=>t>=COL(i)?ez(S1(t,COL(i),.15)):0;c.save();cadre(c,Z,X,Y,0);c.translate(sx+Math.sin(T*83)*7*rr,sy+Math.cos(T*71)*5*rr);
   voidBack(c,T);isle4(c,T);snow(c,T,.35*q01(t,8,9));
   const H0=HOV(),sc=lp(TETE.s,SC(),pl),S=Object.assign(nez(lp(392,H0.X-.45*SL*SC(),pl)+Math.sin(T*.7)*3,lp(214,H0.Y,pl)+Math.sin(T*.9)*5,.07*rr,sc),{jaw:.16+1.15*rr+.05*Math.sin(T*31)*rr,gash:.12+.76*vb,sc});
   const cor=q01(t,9.8,10.6);
@@ -7461,6 +7475,10 @@ function ventreL(c,t,T){const e=t-7.08,vb=q01(t,9.8,11),rr=q01(t,11.55,11.8)*(1-
     /* la lune passe entre ses côtes et projette ses rayons dans la nuit */
     rayons(c,G[0],G[1],L,T,760,.55*vb*(1-.75*pl),'214,238,246',.05);lueur(c,G[0],G[1],430*sc/1.9,.55*vb*(1-.7*pl),'196,230,244');
     eclaire(c,z=>O5.nu(z,S,T),{om:lp(1,.3,q01(t,9.9,12.4))*(1-pl)+O5.lumiere(S,T).om*pl,tr:[G[0],G[1],lp(40,430,vb)*lp(1,2,pl)],re:vb*.95,w:3,src:[700,-140],au:[S.X,S.Y],al:cor,rc:'#d6ecf4',ch:[LANT[0],LANT[1],lp(280,250,pl),.9*q01(t,11.5,12)*(1-pl*.6)]})}
+  /* il se rafistole : les feuillets montent de la mer, s'étirent en bandes et claquent sur ses plaies, l'une après l'autre */
+  if(t>10&&t<11.75)O5.BANDES.forEach((b,i)=>{const A=O5.ept(S,T,b[0]/SL,b[1]),B=O5.ept(S,T,b[2]/SL,b[3]),d=t-COL(i),u=S1(d,-.62,.62);if(u>0&&u<1){const v=u*u,x0=A[0]+(h2(i,81)-.5)*520,y0=470,x=lp(x0,A[0],v)+Math.sin(u*PI)*(i%2?90:-90),y=lp(y0,A[1],Math.pow(u,1.4)),r=(1-u)*7+i,l=lp(16,46,v);O5.bande(c,[x-Math.cos(r)*l*.5,y-Math.sin(r)*l*.5],[x+Math.cos(r)*l*.5,y+Math.sin(r)*l*.5],b[4]*1.7,1,i,T,true)}
+    if(d>.1&&d<.55){const e=d-.1;for(let j=0;j<9;j++){const an=h2(i*9+j,83)*TAU,q=B[0]+Math.cos(an)*150*e*(1-e),w=B[1]+Math.sin(an)*110*e+160*e*e;chipsMini(c,q,w,j+e*9,3.4*(1-e/.45),1)}}});
+  O5.colle=null;
   /* un œil, puis deux, puis tous : bien trop grands */
   {const N=BOSS_T.shark.eyes.concat(EYES3);const ap=N.map((_,i)=>lp(8.35,9.7,Math.pow(i/(N.length-1),.7)));let i=0;N.forEach(([u,dy,s0],i)=>{const o=ez(S1(t,ap[i],.16))*(.9+.1*Math.sin(T*2+i))*(t>9.72&&t<9.86?1-bossed(t,9.72,.05,.08):1);if(o<=0)return;const p=O5.ept(S,T,u,dy),r=s0*sc*.95*lp(1.75,1,cor),K=1;lueur(c,p[0],p[1],r*6,.42*o*(1-.5*pl),'176,226,240');c.save();c.translate(p[0],p[1]);c.rotate(-.5+i*.23+S.a);c.globalAlpha=1-pl*.999;c.fillStyle='#f0fbf7';c.beginPath();c.ellipse(0,0,r,r*.68*o,0,0,TAU);c.fill();c.fillStyle='#02060f';c.beginPath();c.ellipse(-r*.3,0,r*.17,r*.6*o,0,0,TAU);c.fill();c.restore()});if(pl>0)O5.yeux(c,S,T,pl*.6)}
   /* le cri : tout ce qui ne tient pas s'en va */
@@ -7485,7 +7503,12 @@ function finAp(c,e,T,S,axe){if(e>.95&&e<1.95){const k=q01(e,.95,1.72)*(1-q01(e,1
   /* les pages s'élèvent en colonne jusqu'à la lune : ce qu'il avait avalé lui est rendu */
   if(e>5.7&&e<9.6){const al=bossed(e,5.75,.8,1.9);const bx=lp(620,420,S1(e,5.75,2.2));rayons(c,W_.mx,W_.my,[Math.atan2(420-W_.my,bx-W_.mx)],T,470,.34*al,'236,246,240',.17);for(let i=0;i<330;i++){const t0=5.75+2*h2(i,91),d=(e-t0)/(1.3+.6*h2(i,92));if(d<0||d>1)continue;const u=Math.pow(d,1.5),x0=lp(640,360,S1(t0,5.75,2.1))+(h2(i,93)-.5)*90,R=(26+62*h2(i,94))*Math.sin(Math.min(1,d*2.2)*PI/2)*(1-u*.75),an=i*2.4+d*7,x=lp(x0,W_.mx,u)+Math.cos(an)*R,y=lp(424,W_.my,u)+Math.sin(an)*R*.35-20*Math.sin(d*PI);c.save();c.globalAlpha=Math.min(1,d*6)*(1-q01(d,.82,1));leaf(c,x,y,an,(1.5-.8*u)*(.7+.6*h2(i,95)),Math.sin(an)>0?PAPER[i%4]:DPAPER[i%4],i%2>0);c.restore()}lueur(c,W_.mx,W_.my,260,.3*al,'240,248,240')}}
 const finFlash=(c,e)=>{flash(c,.9*Math.exp(-Math.max(0,e-1.77)*6)*(e>=1.77&&e<3?1:0));if(e<8.6)O5.vol(c,40+e,.9*bossed(e,1.77,.1,.9)+.8*bossed(e,2.84,.1,.9)+.45*bossed(e,5.9,.6,1.6),-420,e>5.6?-420:-160,16,3.6)};
-return{FZ,FCX,FCY,lunF,finL,finAv,finAp,finFlash,naissance,lune,REQ,veilleur,noir,trait,chipsMini,bossed,nez}})();
+/* le nom qu'il écrit : d : depuis P3T.fin.nom. Du bout du doigt, sur la page, la main avance avec le trait et reste à sa droite ; il se dessine SOUS la main */
+const NOMT=(()=>{const L=[];for(let i=0;i<=80;i++){const u=i/80;L.push([lp(563,603,u),336.4-.37*(lp(563,603,u)-563)+Math.sin(u*34)*1.9*(1-.35*u)+Math.sin(u*13)*1.1-(i<6?5-i:0)*.5])}return L})();
+const nomU=d=>S1(d,.6,2.2);
+function mainNom(d){const u=nomU(d),p=NOMT[Math.round(u*80)],a=ez(S1(d,-.5,1)),z=ez(S1(d,2.95,.7));return[lp(604,p[0]+6,a)+7*z,lp(326,p[1]-5,a)-3*z-7*Math.sin(PI*S1(d,-.5,1))]}
+function nom(c,d,T){const u=nomU(d);if(u<=0)return;const Q=NOMT.slice(0,Math.max(2,Math.ceil(u*80)+1)),p=Q[Q.length-1];lueur(c,p[0]-8,p[1],30,.4*(1-.5*S1(d,3,1.5)),'255,190,96');for(const [w,col] of [[2.4,'rgba(232,151,58,.42)'],[1.3,'#5b2d0c'],[.7,'#ffd27a']]){c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();Q.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}
+return{nom,mainNom,FZ,FCX,FCY,lunF,finL,finAv,finAp,finFlash,naissance,lune,REQ,veilleur,noir,trait,chipsMini,bossed,nez}})();
 
 window.__NV=NV;
 return{NV,ENT3,SALLE,render,seg,trSeg,luneDraw,finDraw:FIN3.scene,LU,NAIT:PL_T.tr.rise.map(x=>x-.5),finLen:P3T.fin.d,GEST,BLW,VX,HY,perdu,refait,renvoie,depart,cible,oeil,prepare,vide}})();
@@ -8175,7 +8198,7 @@ const NO=(()=>{const {pis,S01:S1,H:h2,eclaire,nuit,lueur,rayons,flash,secoue}=LU
 const C1=cam4([[0,1.5],[1.5,1.7],[2.5,2.35],[3.5,2.2],[3.95,2.1],[5.0,1.6],[7,3.1]],[[0,430],[1.5,500],[2.5,612],[3.95,630],[5,610],[7,694]],[[0,330],[1.5,326],[2.5,340],[3.95,330],[5,330],[7,384]]);
 const m1=(p,t,lt,st,c)=>{const O=CT4.o1,xa=O.x,x=lt<O.part?lp(P3.VX,xa,O.va(lt)):xa-(lt-O.part)*O.vit*avancee(lt,O.part-.1,.5),of=es(avancee(lt,...O.offre))*(1-es(avancee(lt,...O.baisse))),gau=q01(lt,O.tour,O.tour+.45),lx=x+lp(46,-46,gau),ly=P3.HY-128-26*of,L=P3.SALLE.lanterne,fx=L[0]+3,fy=L[1]+36;
   const pr=q01(lt,2.55,3.15)*(1-S1(lt,3.62,.12));                      /* la flamme prend... et meurt d'un coup */
-  avec(O,'cam',C1,()=>o1(p,t,lt,st,c));c.save();cadre(c,C1,lt);
+  avec(O,'cam',C1,()=>{P3.NV.mot=true;try{o1(p,t,lt,st,c)}finally{P3.NV.mot=false}});c.save();cadre(c,C1,lt);
   if(pr>0){const b=pr*(.88+.12*Math.sin(t*23));/* elle éclaire le Scribe par-dessous, plis et ailes */lueur(c,fx,fy,420*b,.62*b,'255,180,96');rayons(c,fx,fy,[-2.7,-2.3,-1.9,-1.55,-1.2,-.85,-.4],t*2,520,.42*b,'255,204,130',.08);c.save();c.translate(fx,fy+16);c.scale(.62*b,.62*b);for(const [d,col] of [['M0 0Q-17 -20 -6 -36Q-3 -42 1 -52Q3 -38 10 -30Q17 -16 0 0Z','#f08a34'],['M1 -2Q-9 -16 -2 -28Q1 -34 3 -42Q4 -32 8 -26Q12 -14 1 -2Z','#ffc45c'],['M2 -6Q-3 -14 2 -24Q7 -16 2 -6Z','#fff3c4']]){c.fillStyle=col;c.fill(new Path2D(d))}c.restore()}
   /* le feu qui passe d'une lanterne à l'autre */
   if(lt>2.15&&lt<3.75)for(let i=0;i<46;i++){const u=((t*.95+h2(i,1))%1),k=q01(lt,2.15,2.5)*(1-q01(lt,3.4,3.62)),e=u*u*(3-2*u),X=lp(lx,fx,e)+Math.sin(u*9+i)*5,Y=lp(ly+16,fy,e)-Math.sin(u*PI)*(26+20*h2(i,2)),r=(1+2.3*h2(i,3))*Math.sin(u*PI);c.globalAlpha=k;c.fillStyle=i%3?'#ffc45c':'#fff3c4';c.beginPath();c.arc(X,Y,Math.max(.1,r),0,TAU);c.fill()}c.globalAlpha=1;
@@ -8257,12 +8280,14 @@ const ZIC={"intro":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA
 /* ---------- les combats de la planche : de vrais tours du jeu, le Veilleur joué sans faute, chaque instant redessiné seul ---------- */
 const CB=(()=>{let G0=null;const C={};
 /* n : partie 2 ou 3 ; mots : les coups ; ck : le contre */
-function monte(id,n,mots,ck,bl){if(C[id])return C[id];if(!G0){S.mode='play';S.dk='normal';S.g3=G0=neufP3('normal')}const G=S.g3;G.part=n;const mk=on=>{P3.NV.on=on;const sg=P3.seg(PARTIES[n].w,mots?coups3(mots):[],ck,{bl:(bl||[]).slice()});if(!ck)sg.len=mots?sg.len:9;sg.ok=sg.parf=0;const A=[];
-    for(const b of sg.beats){const g=GEST[b.k];if(g==='tap')A.push({k:'block',t0:b.t-.05,rel:b.t+.06});if(g==='saut')A.push({k:'saut',t0:b.t-.3,rel:b.t-.3});if(g==='tenir')A.push({k:'tenir',t0:b.from-.08,rel:b.t+.05});if(g==='relache')A.push({k:'charge',t0:b.t-1.05,rel:b.t-.03,b})}P3.NV.on=false;return{sg,A}};
+/* ce que fait le Veilleur, joué sans faute */
+const actes=(sg,A)=>{for(const b of sg.beats){const g=GEST[b.k];if(g==='tap')A.push({k:'block',t0:b.t-.05,rel:b.t+.06});if(g==='saut')A.push({k:'saut',t0:b.t-.3,rel:b.t-.3});if(g==='tenir')A.push({k:'tenir',t0:b.from-.08,rel:b.t+.05});if(g==='relache')A.push({k:'charge',t0:b.t-1.05,rel:b.t-.03,b})}return A};
+const joue=(G,m,t)=>{G.act=[];for(const a of m.A)if(a.t0<=t)G.act.push({k:a.k,t0:G.t0+a.t0,rel:a.rel<=t?G.t0+a.rel:null,b:a.b});for(const b of m.sg.beats){b.res=t>=b.t?'ok':undefined;if(GEST[b.k]==='relache'){b.h0=t>=b.t-1.05?b.t-1.05:null;b.h1=t}}};
+function monte(id,n,mots,ck,bl){if(C[id])return C[id];if(!G0){S.mode='play';S.dk='normal';S.g3=G0=neufP3('normal')}const G=S.g3;G.part=n;const mk=on=>{P3.NV.on=on;const sg=P3.seg(PARTIES[n].w,mots?coups3(mots):[],ck,{bl:(bl||[]).slice()});if(!ck)sg.len=mots?sg.len:9;sg.ok=sg.parf=0;const A=actes(sg,[]);P3.NV.on=false;return{sg,A}};
   return C[id]={av:mk(false),ap:mk(true),n}}
-function peint3(c,id,t,ap,T0){const q=C[id],m=ap?q.ap:q.av,T=(T0||40)+t,G=S.g3;P3.NV.on=!!ap;gt=T;S.mode='play';S.hp=S.hpMax||3;S.shake=0;S.pl.deny=0;G.part=q.n;G.sg=m.sg;G.t0=T0||40;G.touche=-9;G.act=[];for(const a of m.A)if(a.t0<=t)G.act.push({k:a.k,t0:G.t0+a.t0,rel:a.rel<=t?G.t0+a.rel:null,b:a.b});for(const b of m.sg.beats){b.res=t>=b.t?'ok':undefined;if(GEST[b.k]==='relache'){b.h0=t>=b.t-1.05?b.t-1.05:null;b.h1=t}}
+function peint3(c,id,t,ap,T0){const q=C[id],m=ap?q.ap:q.av,T=(T0||40)+t,G=S.g3;P3.NV.on=!!ap;gt=T;S.mode='play';S.hp=S.hpMax||3;S.shake=0;S.pl.deny=0;G.part=q.n;G.sg=m.sg;G.t0=T0||40;G.touche=-9;joue(G,m,t);
   try{P3.render(c,m.sg,t,T)}finally{P3.NV.on=false}}
-const reprend=()=>{if(G0){S.f=S.g=null;S.g3=G0}};return{reprend,monte,peint:peint3,C}})();
+const reprend=()=>{if(G0){S.f=S.g=null;S.g3=G0}};return{actes,joue,reprend,monte,peint:peint3,C}})();
 
 /* ---------- entrées et fins des phases I et II, entrée de la phase III : la mise en scène se pose par-dessus les gestes du jeu, qui ne changent pas ---------- */
 const PH=(()=>{let cle='',M={},on=false,ee=0;const D=1/60,pas=()=>{gt+=D;avance(D)};
@@ -8365,9 +8390,10 @@ const PREMIER=()=>{for(const [o,fond] of [[P1D,'decor'],[P2D,'fond']]){const d=o
 window.AudioContext=window.webkitAudioContext=window.OfflineAudioContext=window.webkitOfflineAudioContext=undefined;try{LB.audio.play=()=>null}catch(e){}
 for(const k of ['won','lost','unlock','award','spoil','hit','phase'])if(LB.feats[k])LB.feats[k]=()=>{};
 for(const f of ['800 96px "Alegreya SC"','700 26px "Alegreya SC"','italic 700 33px "Alegreya Sans"'])document.fonts.load(f);
-const NOM={aileron:"L'aileron arrive",surgit:'Il surgit',mach:'Morsure',queue:'Coup de queue',croc:'Morsure',flanc:'Le flanc ouvert',mirF:'Morsure, de face',mirB:'Morsure, de dos',retour:'Il repasse dessous',etoile:"L'étoile tourne",tempete:'La tempête'},GES={tap:'Garde',saut:'Saut',tenir:'Il tient',relache:'Charge'};
+const NOM={aileron:"L'aileron arrive",surgit:'Il surgit',mach:'Morsure',queue:'Coup de queue',croc:'Morsure',flanc:'Le flanc ouvert',mirF:'Morsure, de face',mirB:'Morsure, de dos',retour:'Il repasse dessous',etoile:"L'étoile tourne",tempete:'La tempête',lune:'Il mord la lune',larme:'La larme',livre:'Le livre',souv:'Le souvenir'},GES={tap:'Garde',saut:'Saut',tenir:'Il tient',relache:'Charge'};
 /* combat */
-const combat=(id,n,mots,ck,bl,txt,z)=>({z,txt,monte(){CB.reprend();CB.monte(id,n,mots,ck,bl);const q=CB.C[id];this.len=[q.av.sg.len,q.ap.sg.len];this.g=[q.av,q.ap].map(m=>{const L=[];for(const b of m.sg.beats){const g=GEST[b.k];L.push([Math.max(0,(b.from||b.t)-.55),b.t+.25,NOM[b.k]||b.k]);if(GES[g])L.push([Math.max(0,g==='tenir'?b.from-.08:g==='relache'?b.t-1.05:b.t-.12),b.t+.12,GES[g],1])}
+const gestes=b=>{const g=GEST[b.k],L=[[Math.max(0,(b.from||b.t)-.55),b.t+.25,NOM[b.k]||b.k]];if(GES[g])L.push([Math.max(0,g==='tenir'?b.from-.08:g==='relache'?b.t-1.05:b.t-.12),b.t+.12,GES[g],1]);return L};
+const combat=(id,n,mots,ck,bl,txt,z)=>({z,txt,monte(){CB.reprend();CB.monte(id,n,mots,ck,bl);const q=CB.C[id];this.len=[q.av.sg.len,q.ap.sg.len];this.g=[q.av,q.ap].map(m=>{const L=[];for(const b of m.sg.beats){L.push(...gestes(b))}
     if(m.sg.contre){const t=m.sg.contre.t,h=m.sg.th||t+.9;L.push([t,h,'Le contre part',1],[h,h+1.3,'Il encaisse']);}return L})},peint(c,t,ap){CB.peint(c,id,t,ap)}});
 /* scènes du Grand Blanc */
 const base=()=>{CB.reprend();CB.monte('a',2,'surgit aileron','colonne',[]);const k=document.createElement('canvas');k.width=16;k.height=9;CB.peint(k.getContext('2d'),'a',0,false)};
@@ -8377,25 +8403,25 @@ let pc='';const film=(k,nom,F,g,txt)=>{const L=[];let T=0;for(const q of window.
   (ap?F.neuf:F)[i](lt/q.d,20+e,lt,{},c);const n=Math.max(1-lt/.8,1-(q.d-lt)/.8);if(n>0){const w=c.canvas.width/960;c.setTransform(w,0,0,w,0,0);c.globalAlpha=Math.min(1,n);c.fillStyle='#000';c.fillRect(-1,-1,962,542);c.globalAlpha=1}this.leg=lt>.5?q.fr:''}}};
 /* entrées et fins */
 const phase=(x,len,g,txt,z,av)=>({zt:av||0,len:[len,len],g:[g,g],txt,z,monte(){PH.quitte();PH.monte(x)},peint(c,t,ap){PH.peint(c,t-(av||0),ap)}});
-/* le Grand Blanc : son dernier contre, puis la scène qui le suit ; k = l'instant du contre où elle prend la relève */
-const suite=(n,dit,fin,len,g,gc,txt,z,zt)=>{let d=null;const o=PARTIES[n].ult,mk=on=>{P3.NV.on=on;try{const sg=P3.seg('void',coups3(o.b),o.c,Object.assign({bl:dit.slice(),gain:o.bl},o.o));sg.rage=3;sg.beats.forEach(b=>{b.res='ok';b.tr=b.t});sg.ok=sg.beats.length;return sg}finally{P3.NV.on=false}};
-  return{len:[1,1],g:[[],[]],txt,z,zt,monte(){base();if(d)return;d=[0,1].map(i=>{const sg=mk(!!i),k=(n===3?sg.th:sg.len)-sg.contre.t;return{sg,k}});d.fin=fin();d.fin.bl=dit.concat(o.bl||[]);d.fin.ok=d.fin.parf=0;this.len=d.map(q=>q.k+len);this.g=d.map((q,i)=>(i?gc:[[0,q.sg.th-q.sg.contre.t,'La foudre part',1],[q.sg.th-q.sg.contre.t,q.k,'Il encaisse']]).concat(g.map(m=>[m[0]+q.k,m[1]+q.k,m[2]])));this.zt=d[1].k+(zt||0)},
-  peint(c,v,ap){const i=ap?1:0,q=d[i],G=S.g3,t=q.sg.contre.t+v+1e-6;P3.NV.on=CFK.on=!!ap;CFK.k=n===3?'fin':'lune';CFK.u=v;gt=40+t;S.mode='play';S.shake=0;S.rageI=9;S.bossHp=1;G.act=[];G.part=n;G.touche=-9;
-    try{if(v<q.k){G.sg=q.sg;G.t0=40;P3.render(c,q.sg,t,gt)}else{G.sg=d.fin;G.t0=gt-(v-q.k);P3.render(c,d.fin,v-q.k+1e-6,gt)}}finally{P3.NV.on=CFK.on=false}}}};
+/* le Grand Blanc : son ultime en entier, son dernier contre, puis la scène qui le suit, sans coupe ; C : le départ du contre ; k = l'instant du contre où elle prend la relève */
+const suite=(n,dit,fin,len,g,gc,txt,z,zt)=>{let d=null;const o=PARTIES[n].ult,mk=on=>{P3.NV.on=on;try{const sg=P3.seg(PARTIES[n].w,coups3(o.b),o.c,Object.assign({bl:dit.slice(),gain:o.bl},o.o));sg.rage=3;sg.beats.forEach(b=>{b.tr=b.t;if(b.k==='souv')b.im=o.im});sg.ok=sg.beats.length;return sg}finally{P3.NV.on=false}};
+  return{len:[1,1],g:[[],[]],txt,z,zt,monte(){base();if(d)return;d=[0,1].map(i=>{const sg=mk(!!i),k=n===3?sg.th:sg.len;return{sg,k,C:sg.contre.t,A:CB.actes(sg,[])}});d.fin=fin();d.fin.bl=dit.concat(o.bl||[]);d.fin.ok=d.fin.parf=0;this.len=d.map(q=>q.k+len);this.g=d.map((q,i)=>q.sg.beats.flatMap(gestes).concat(i?gc.map(m=>[m[0]+q.C,m[1]+q.C,m[2],m[3]]):[[q.C,q.sg.th,'La foudre part',1],[q.sg.th,q.k,'Il encaisse']],g.map(m=>[m[0]+q.k,m[1]+q.k,m[2]])));this.zt=d[1].k+(zt||0)},
+  peint(c,v,ap){const i=ap?1:0,q=d[i],G=S.g3,t=v+1e-6;P3.NV.on=!!ap;CFK.on=!!ap&&v>=q.C;CFK.k=n===3?'fin':'lune';CFK.u=v-q.C;gt=40+t;S.mode='play';S.shake=0;S.rageI=9;S.bossHp=1;G.act=[];G.part=n;G.touche=-9;
+    try{if(v<q.k){G.sg=q.sg;G.t0=40;CB.joue(G,q,t);P3.render(c,q.sg,t,gt)}else{G.sg=d.fin;G.t0=gt-(v-q.k);P3.render(c,d.fin,v-q.k+1e-6,gt)}}finally{P3.NV.on=CFK.on=false}}}};
 const BLL=['mus','nag','dos'];
 const N=[['Grand Blanc'],
 ['repos','Au repos',combat('r',2,null,null,[],"Il ne flotte plus : il nage. Le corps ondule, les ouïes battent, la gueule respire, l'œil suit le Veilleur. La lune le découpe, la mer de feuillets se soulève sous lui.",'p3-gb1')],
 ['plonge','Il surgit, la colonne',combat('a',2,'surgit aileron','colonne',[],"La mer éclate quand il sort. Au contre, tout le corps plie, il est jeté en arrière et retombe dans les feuillets.",'p3-gb1')],
 ['flanc','Le flanc, la couture',combat('c',2,'flanc croc','couture',[],"Le flanc s'ouvre et aspire ; la couture le referme, et il se tord.",'p3-gb1')],
 ['nait','Sa naissance',scene3(()=>P3.trSeg(),12.9,[[0,1.9,'La plume lui échappe'],[2.1,3.7,'Elle écrit seule'],[3.8,4.8,"La page l'avale"],[4.6,6.8,'La salle s\'éteint'],[7.2,8.6,"L'aileron monte"],[8.7,9.3,'Le noir'],[9.3,10.6,'Il jaillit'],[10.6,12,'La mer éclate']],"La plume se plante, la salle s'éteint, un aileron monte des feuillets, puis il jaillit, plus grand que l'image.",'p3-gb1',9)],
-['lune','Dernier contre, la lune',suite(2,['mus','nag'],()=>({w:'void',beats:[],len:15.5,draw:P3.luneDraw}),15.5,[[0,1,'Il file vers elle'],[1.2,3,'La lune se fend'],[3,4,'La mer éclate'],[3.4,4.95,"L'aileron passe derrière elle"],[4.95,5.5,'Il se dresse derrière'],[5.5,5.95,"Il l'engloutit"],[5.95,7,'La gueule arrive sur nous'],[7.08,9,'Le noir'],[9,10.4,"Ses yeux s'ouvrent"],[10.4,12.4,'La lune dans son ventre'],[12.5,13.7,'Il ouvre la gueule']],[[.28,1.1,'La lune mordue se rallume',1],[.95,1.5,'Son ventre s\'allume'],[1.5,2.3,'Elle le perce, trois fois',1]],"Les morceaux de lune qu'il a mangés lui crèvent le flanc. Blessé, il file vers ce qu'il en reste. La lune se fend, il passe derrière, bondit par-dessus, la prend dans sa gueule et arrive jusqu'à nous. Tout s'éteint, ses yeux s'ouvrent, puis la lune se rallume dans son ventre.",'p3-lune')],
+['lune','Ultime, puis la lune',suite(2,['mus','nag'],()=>({w:'void',beats:[],len:15.5,draw:P3.luneDraw}),15.5,[[0,1,'Il file vers elle'],[1.2,3,'La lune se fend'],[3,4,'La mer éclate'],[3.4,4.95,"L'aileron passe derrière elle"],[4.95,5.5,'Il se dresse derrière'],[5.5,5.95,"Il l'engloutit"],[5.95,7,'La gueule arrive sur nous'],[7.08,9,'Le noir'],[9,10.4,"Ses yeux s'ouvrent"],[10.4,12.4,'La lune dans son ventre'],[10.2,11.5,'Il se rafistole'],[12.5,13.7,'Il ouvre la gueule']],[[.28,1.1,'La lune mordue se rallume',1],[.95,1.5,'Son ventre s\'allume'],[1.5,2.3,'Elle le perce, trois fois',1]],"Les morceaux de lune qu'il a mangés lui crèvent le flanc. Blessé, il file vers ce qu'il en reste. La lune se fend, il passe derrière, bondit par-dessus, la prend dans sa gueule et arrive jusqu'à nous. Tout s'éteint, ses yeux s'ouvrent, puis la lune se rallume dans son ventre. Sa vie remonte : il colle des bandes de papier sur ses plaies, et elles restent.",'p3-lune')],
 ['Après la lune'],
 ['lrepos','La lune au ventre',combat('lr',3,null,null,BLL,"Dehors, plus de lune : c'est lui qui éclaire. Elle bat dans son ventre comme un cœur, ses rayons balaient la mer de feuillets.",'p3-gb2')],
 ['miroir','Les miroirs, les pages',combat('lm',3,'mirF mirB retour','pages',BLL,"Ses yeux s'allument dans le noir du miroir, la lumière passe à travers, puis le verre éclate. D'un côté, puis de l'autre.",'p3-gb2')],
 ['mords','Morsures, l\'hameçon',combat('lh',3,'mach mach queue','hamecon',BLL,"La lune s'emballe à chaque morsure. Chacune vient jusqu'à la garde ; dans le jeu d'aujourd'hui, la seconde efface la première avant qu'elle touche.",'p3-gb2')],
 ['etoile','L\'étoile, la constellation',combat('le',3,'etoile croc croc','const',BLL,"Au contre, sa lune éclate de lumière, s'étouffe, tout s'éteint ; puis elle se rallume par à-coups.",'p3-gb2')],
 ['temp','La tempête, le brasier',combat('lt',3,'tempete croc aileron','brasier',BLL,"Il crache la tempête, puis plonge : le noir se fait, et la lueur de son ventre glisse sous les planches du ponton.",'p3-gb2')],
-['mort','Dernier contre, sa mort',suite(3,['mus','nag','dos','fin','queue'],()=>({w:'void',beats:[],len:18.9,draw:P3.finDraw}),18.9,[[1.05,1.9,'La lune sort du dos'],[2.12,2.84,'La chute'],[2.84,3.4,"Il s'écrase"],[3.62,4.16,'Il se traîne'],[4.31,4.86,'Encore'],[4.86,5.5,'La tête tombe'],[5.75,8,'En feuillets'],[8.4,11.4,'La salle revient'],[11.5,13.5,'Le visage du Scribe'],[14.1,18.9,'Un nom écrit']],[[.3,.72,'La lumière entre par la gueule',1],[.66,1.6,'La lune se rallume dedans'],[1.7,2.9,'Le dos cède',1]],"La lune avalée se rallume dans son ventre, grossit et lui ouvre le dos : c'est elle qui en sort. La chute soulève la mer, sa tête s'arrête à un pas du Veilleur, puis tout s'envole en feuillets.",'p3-fin',2.1)],
+['mort','Ultime, puis sa mort',suite(3,['mus','nag','dos','fin','queue'],()=>({w:'void',beats:[],len:18.9,draw:P3.finDraw}),18.9,[[1.05,1.9,'La lune sort du dos'],[2.12,2.84,'La chute'],[2.84,3.4,"Il s'écrase"],[3.62,4.16,'Il se traîne'],[4.31,4.86,'Encore'],[4.86,5.5,'La tête tombe'],[5.75,8,'En feuillets'],[8.4,11.4,'La salle revient'],[11.5,13.5,'Le visage du Scribe'],[14.1,18.9,'Un nom écrit']],[[.3,.72,'La lumière entre par la gueule',1],[.66,1.6,'La lune se rallume dedans'],[1.7,2.9,'Le dos cède',1]],"La lune avalée se rallume dans son ventre, grossit et lui ouvre le dos : c'est elle qui en sort. La chute soulève la mer, sa tête s'arrête à un pas du Veilleur, puis tout s'envole en feuillets.",'p3-fin',2.1)],
 ['Cinématiques'],
 ['intro','Intro',film('i','intro',FI,[[0,1.6,'La lettre'],[1.7,3.6,'La neige la prend'],[3,8,'Le pont, la tour'],[8.35,9.9,'La page se soulève'],[11.05,13.6,'Il relève la tête'],[15,17.2,'Premier jour'],[17.3,20.4,'La lanterne gèle'],[20.3,22.8,"L'encre s'éteint"],[23,25,'Au bout des glaces',1],[25,27.5,"L'étendue s'ouvre"],[26.7,29.8,"L'aileron"],[28.4,30,'Il lève la lanterne',1],[30,33.6,'Il entre',1],[30.1,37.5,'Le titre']],"Mêmes plans, mêmes textes, mêmes durées. À juger, c'est moi qui l'ajoute : l'ombre du Grand Blanc passe sous la glace, aux pieds du Veilleur, au quatrième plan.")],
 ['outro','Outro',film('o','outro',FO,[[0,2,"Il s'approche",1],[2.05,4,'Il offre sa flamme',1],[2.75,4.4,'La glace pleure'],[4.75,6.4,"Il s'en va",1],[7.7,12.1,"Le gel boit l'encre"],[11.6,14.3,'Une ligne tient'],[15.3,21.1,'Le givre monte'],[18.8,19.9,'La cloche se tait'],[19.4,23,'Tout blanchit'],[23.3,26.4,'Les pas se comblent'],[26.2,30,'La fenêtre faiblit'],[30.8,40,'À suivre'],[32.5,35.4,"Le tas s'affaisse"]],"Mêmes plans, mêmes textes, mêmes durées. À juger, c'est moi qui l'ajoute : la flamme prend un instant dans la lanterne du Scribe avant que le givre la reprenne.")],
