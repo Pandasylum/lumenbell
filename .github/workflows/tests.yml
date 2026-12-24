@@ -79,6 +79,7 @@ jobs:
             site/sons.js
             site/ch1/index.html
             site/ch1/sounds/*.js
+            site/videos/*.mp4
             site/ch2/index.html
             site/ch3/index.html
           retention-days: 14

@@ -10,3 +10,4 @@
 - Accord à l'image (21 déc.) : chaque déclenchement revu, sujet et durée du geste ; sons hors sujet remplacés, coupés à la durée de l'image ; moments forts (`FORT`, fonte) et bus sfx +1,5 dB. `docs/decisions/2026-12-21-sons-accord-image.md`.
 - Contrôle général (22 déc.) : aucun son fabriqué ni repli, un fichier absent se tait ; un son joué dans plusieurs phases va en `commun` ; bus sfx recalé sur les nouvelles musiques. `docs/decisions/2026-12-22-controle-sons.md`.
 - Foudre et pont (22 déc.) : `foudre` en groupe `phase3` (elle restait muette) ; `foudre-c1` et `pont-brise` sont faits de plusieurs prises superposées (liste dans `choix.py`).
+- Scènes en vidéo (24 déc.) : la musique de l'intro, de l'outro, des trois entrées et des trois fins est dans la vidéo (`cinematiques/c1/sons.txt`) et suit le réglage Musique ; leurs bruitages restent joués par le jeu. `docs/decisions/2026-12-24-cinematiques-video.md`.

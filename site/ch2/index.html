@@ -427,6 +427,7 @@ LB.audio=(()=>{
     setMusicLevel(v){A.musV=Math.min(100,Math.max(0,Math.round(+v)||0));A.music=A.musV>0;LB.store.set(LB.key('musv'),String(A.musV));LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
     setSound(on){A.setSoundLevel(on?(A.sndV||100):0)},
     setMusic(on){A.setMusicLevel(on?(A.musV||100):0)},
+    gainMus:()=>lv.master*lv.mus,   
     now(){return ctx?ctx.currentTime:0}
   });
   loadPack(COMMON); 
@@ -1514,7 +1515,7 @@ LB.cine=(()=>{
     let seen=o.testSeen?true:key?LB.store.get(key,'0')==='1':false,st=null;
     const dur=s=>Math.max(T.min,s.d);
     function advance(dt){
-      st.t+=dt;if(o.onTick)o.onTick(st.t,dt);
+      {const t=o.film?LB.film.heure(o.film,st.t,dt):st.t+dt;dt=t-st.t;st.t=t}if(o.onTick)o.onTick(st.t,dt);
       const sc=st.sc;let acc=0,i=0;for(;i<sc.length;i++){if(st.t<acc+dur(sc[i]))break;acc+=dur(sc[i])}
       if(i>=sc.length){finish();return false}
       const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,lt/T.fade,(d-lt)/T.fade);
@@ -1524,8 +1525,10 @@ LB.cine=(()=>{
       return true;
     }
     function render(){
+      const D=o.film&&LB.film.dessins[o.film];   
+      if(o.film&&!D){LB.film.image(o.film,cx);const s=st.sc[st.i];if(s.draw){cx.save();cx.setTransform(K,0,0,K,E*K,0);cx.globalAlpha=c01(st.al);s.draw(st.p,st.t,st.lt,st,cx);cx.restore()}return}
       cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1;cx.clearRect(0,0,960+2*E,540);
-      cx.setTransform(K,0,0,K,E*K,0);st.sc[st.i].draw(st.p,st.t,st.lt,st,cx);
+      cx.setTransform(K,0,0,K,E*K,0);(D||st.sc[st.i].draw)(st.p,st.t,st.lt,st,cx);
       if(E){const e=Math.round(E*K),w=Math.round(960*K),h=cvs.height,n=Math.max(2,Math.round(2*K));   
         if(!wc)wc=document.createElement('canvas');if(wc.width!==e||wc.height!==h){wc.width=e;wc.height=h}const wx=wc.getContext('2d');   
         cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-over';
@@ -1542,7 +1545,7 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();if(o.film)LB.film.coupe();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   
       try{o.onEnd&&o.onEnd()}catch(e){}
@@ -1552,7 +1555,7 @@ LB.cine=(()=>{
     function play(done){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';
-      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();if(o.film)LB.film.lance(o.film);
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
@@ -1600,9 +1603,10 @@ LB.scene=(()=>{
   const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
   const masque=()=>document.documentElement.classList.toggle('lb-scene',!!cur);
   function coupe(){cur=null;bouton();masque();if(img){img.width=img.height=0;img=null}}   
-  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
-  function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();masque();return!trial}
+  function fin(){LB.film.finit();if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function joue(k,passe,trial){LB.film.coupe();if(!trial)LB.film.lance(k);cur=trial?null:{k,passe};bouton();masque();return!trial}
   function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();f();return true}
+  function saute(){if(!cur)return;const f=cur.passe;LB.film.coupe();coupe();f()}
   const doux=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
   function cle2(T,t){let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}
     const q=a===b?1:doux((t-a[0])/(b[0]-a[0]));return[1,2,3,4].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*q)}
@@ -1624,7 +1628,7 @@ LB.scene=(()=>{
     const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=g;c.fillRect(0,y,960,h);c.globalAlpha=f;LB.nomPhase(c,u,eye,txt,col);c.restore()}
   if(typeof document!=='undefined'){const s=document.createElement('style');s.textContent='html.lb-scene body:has(#menu[hidden]) :is(.top,.bars,.controls),html.lb-scene body:has(#menu[hidden]) :is(.top,.bars,.controls) *{visibility:hidden!important}';document.head.appendChild(s)}
-  return{joue,fin,coupe,passe,vue,cle,plan,nom,cle2,get enCours(){return cur&&cur.k},
+  return{joue,fin,saute,coupe(){LB.film.coupe();coupe()},passe,vue,cle,plan,nom,cle2,get enCours(){return cur&&cur.k},
     touche(e){if(!cur||!LB.CINE_T.keys.includes(e.key))return false;e.preventDefault();passe();return true},chute:()=>LB.SCENE_T.chute};
 })();
 LB.foudre=(()=>{
@@ -3566,10 +3570,56 @@ return{PG,sprite,pose}})();
       if(h){m.h=h;clearInterval(m.iv)}else if(d*1000>T.attente)clearInterval(m.iv)};
     m.iv=setInterval(va,T.pas);va()}
   const S=LB.scene,joue=S.joue,coupe=S.coupe;
-  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r)chante(k);else tais();return r};
+  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r&&!LB.film.a(k))chante(k);else tais();return r};
   S.coupe=()=>{tais();coupe()};
   S.tais=tais;Object.defineProperty(S,'musique',{get:()=>s&&s.k});
   for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}
+})();
+LB.film=(()=>{
+  const T={fondu:.22,attente:6,bloque:3,pause:120};   
+  const L=typeof window!=='undefined'&&window.LB_FILMS||null,pret={},dessins={};let cur=null;
+  const a=k=>!!(L&&L.scenes[k]),film=k=>k==='intro'||k==='outro';
+  function cree(k){
+    const v=document.createElement('video'),C=document.getElementById(film(k)?'cineC':'c'),H=C.parentElement,P={k,v,url:null,vu:false,echec:false};
+    v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.disableRemotePlayback=true;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1;visibility:hidden';
+    if(getComputedStyle(H).position==='static')H.style.position='relative';H.style.isolation='isolate';H.insertBefore(v,C);
+    v.onerror=()=>{if(v.getAttribute('src'))P.echec=true};
+    const src=L.dossier+L.scenes[k]+'.mp4',pose=u=>{if(pret[k]===P)v.src=u};
+    if(location.protocol==='file:')P.src=src;
+    else fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(pret[k]===P)pose(P.url=URL.createObjectURL(b))}).catch(()=>{P.echec=true});
+    pret[k]=P;if(P.src)pose(P.src);return P}
+  function libere(P){if(pret[P.k]===P)delete pret[P.k];const v=P.v;v.pause();v.removeAttribute('src');v.load();v.remove();if(P.url)URL.revokeObjectURL(P.url)}
+  function suite(S){if(cur&&!cur.v.ended||!L)return;for(const k in pret)if(!S.includes(k)&&pret[k]!==cur)libere(pret[k]);for(const k of S)if(a(k)&&!pret[k])cree(k)}
+  function niveau(P){const A=LB.audio,n=P.muet||A.bg||!A.sound||!A.music?0:Math.min(1,A.musV/100*A.gainMus());if(P.v.volume!==n)P.v.volume=n}
+  function joue(P){if(P.demande)return;P.demande=true;const fini=()=>{P.demande=false};
+    P.v.play().then(fini,e=>{fini();if(e&&e.name==='NotAllowedError'){if(P.v.muted)P.echec=true;else P.v.muted=true}})}   
+  function lance(k,muet){coupe();if(!a(k)||dessins[k])return;
+    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;
+    Object.assign(P,{muet:!!muet,d:null,vu:false,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
+    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(v.currentTime>0)v.currentTime=0;v.style.visibility='visible';
+    if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vu);else v.addEventListener('timeupdate',vu,{once:true})}
+  function heure(k,t,dt){
+    const P=cur;if(!P||P.k!==k||P.echec)return t+dt;
+    const v=P.v,now=performance.now();P.vuA=now;if(P.d==null)P.d=t;niveau(P);
+    if(v.ended)return t+dt;
+    if(v.paused)joue(P);
+    if(v.currentTime!==P.tv){P.tv=v.currentTime;P.ta=now}
+    if(P.vu?now-P.ta>T.bloque*1000:now-P.t0>T.attente*1000)P.echec=true;
+    return P.vu?Math.max(t,P.d+v.currentTime):t}
+  function image(k,c,...x){
+    if(dessins[k]){dessins[k](c,...x);return false}
+    const P=cur&&cur.k===k&&cur.vu?cur:null,R=CanvasRenderingContext2D.prototype;
+    c.save();c.setTransform(1,0,0,1,0,0);if(P)R.clearRect.call(c,-1e5,-1e5,2e5,2e5);else{c.fillStyle='#000';R.fillRect.call(c,-1e5,-1e5,2e5,2e5)}c.restore();return true}
+  function finit(){const P=cur;if(!P)return;cur=null;if(!P.vu||P.echec){libere(P);return}
+    const v=P.v;delete pret[P.k];v.pause();v.style.zIndex=0;v.style.transition='opacity '+T.fondu+'s linear';v.offsetWidth;v.style.opacity=0;setTimeout(()=>libere(P),T.fondu*1000+60)}
+  function coupe(){const P=cur;cur=null;if(P)libere(P)}
+  if(L){
+    LB.loop.add(now=>{const P=cur;if(!P)return;
+      if(P.echec){if(film(P.k))LB.cine.skip();else if(LB.scene.enCours===P.k)LB.scene.saute();else coupe();return}
+      if(performance.now()-P.vuA>T.pause){P.t0+=performance.now()-P.vuA;P.ta=P.vuA=performance.now();if(!P.v.paused)P.v.pause()}});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)cur.v.pause()})}
+  return{T,a,suite,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
 })();
 const $=LB.$;
 LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:1.17,mus:1,teinte:{grave:[200,1],aigu:[2800,-4],lp:5500}}});   

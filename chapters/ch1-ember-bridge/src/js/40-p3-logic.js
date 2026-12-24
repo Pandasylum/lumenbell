@@ -32,7 +32,7 @@ Object.assign(ULT,{
   danse:{get name(){return _('Chain dance','Danse des chaînes')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
   dernier:{get name(){return _('Final blaze','Embrasement final')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]}
 });
-/* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plans des tours et de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (tours, statue).
+/* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plans des tours et de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; la mort et les tours sont filmées (LB.film ; dessin : cinematiques/c1/p3out.js), la statue est dessinée par 49-p3-end.js.
    debut : le final démarre à la foudre du contre ultime (la cloche et le Colosse sonné sont ceux du contre) · foudre · pas : il recule · lache, masse : la masse se décroche de son dos, touche les dalles · genou · saut : le Veilleur saute sur lui · coupe : la lame à chaque aile · epaule, elan, coup : le bond, le coup au cœur
    sursaut : cinq fissures cèdent · vide : le feu rentre et s'éteint · plie, main, cede, choc, claque, tete, queue : la chute · chute : la musique de la chute · pousse, prend, ouvre : il serre sa masse puis la laisse · pied, dresse, salut, regard : il se redresse à genoux, baisse la tête, lève les yeux
    tour, marche, feu : le Veilleur se tourne, va au fanal, l'allume · lueur, pierre, braise : la lumière l'atteint, la pierre monte, le cœur s'éteint · glas · large : plan large des Flèches · fin : plan final · carte : carte de fin (ou début de l'outro), en secondes après le début du plan final */
@@ -179,7 +179,7 @@ function rAtkEnd(){
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
-  RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
+  RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};if(!LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu))LB.film.lance('p3out');R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
 }
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
@@ -290,7 +290,7 @@ function chargeX(t){
   return PX+215+(BX-110-PX-215)*e;
 }
 function rStep(dt){
-  R.time+=dt;R.t+=dt;
+  const r0=R.t;R.time+=dt;R.t=R.mode==='intro'?LB.film.heure('p3in',r0,dt):r0+dt;
   for(let i=R.sparks.length-1;i>=0;i--){const s=R.sparks[i];s.life-=dt;if(s.life<=0){R.sparks.splice(i,1);continue}s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}
   for(let i=R.steam.length-1;i>=0;i--){const s=R.steam[i];s.life-=dt;if(s.life<=0){R.steam.splice(i,1);continue}s.x+=s.vx*dt;s.y+=s.vy*dt;s.s+=14*dt}
   for(let i=R.rings.length-1;i>=0;i--){R.rings[i].life-=dt;if(R.rings[i].life<=0)R.rings.splice(i,1)}
@@ -309,7 +309,7 @@ function rStep(dt){
     if(R.outroPend&&R.st>=(R.cardAt||0)){R.outroPend=false;R.outro=true;OUTRO.play(()=>{if(R)R.outro=false})}
     if(!R.cardShown&&!R.outro&&!R.outroPend&&R.st>=(R.cardAt||0)){R.cardShown=true;rEnd()}hud();return}
   const p=R.pl;LB.hero.step(p,dt,{gesture:'block'});
-  if(R.mode==='intro'){finPas(E3_SON,R.t-dt,R.t);if(R.t>=E3.fin)finEntree3();hud();return}   /* 49-entrees.js */
+  if(R.mode==='intro'){finPas(E3_SON,r0,R.t);if(R.t>=E3.fin)finEntree3();hud();return}   /* 49-entrees.js */
   if(R.mode==='play'||R.mode==='won')rBoss(dt);
   hud();
 }
@@ -322,10 +322,10 @@ function finFinale(entier){
   if(RUN.on||R.outroAgain)return;   /* la carte vient à R.cardAt */
   R.outroPend=true;   /* l'outro démarre après R.cardAt s de plan final (rStep), la carte à la fin de l'outro */
 }
-/* Sons du final, aux instants de FIN ; le dessin est une fonction de R.fin.t (49-p3-fin.js, 49-p3-end.js) */
+/* Sons du final, aux instants de FIN ; l'image est la vidéo p3out, puis la statue (49-p3-end.js) */
 function rFinale(dt){
-  const f=R.fin,av=f.t;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
-  finPas(FIN_SON,av,t);   /* la mort du Colosse : 49-p3-fin.js */
+  const f=R.fin,av=f.t;f.t=LB.film.heure('p3out',av,dt);const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
+  finPas(FIN_SON,av,t);   /* 49-p3-fin.js */
   [330,294,262,349].forEach((n,i)=>at(FIN.large+FIN.spires[0]+i*FIN.spires[1],'sp'+i,()=>{snd('tintement-c1',.8,{rate:n/262,layer:true});if(i===0)say(_("One by one, the Spires answer.","Une à une, les Flèches répondent."));if(i===3)say(_('All but one.','Toutes, sauf une.'))}));
   at(FIN.fin-1.5,'bk',()=>FINCINE.bake());   /* la statue est calculée une seule fois, avant le plan final */
   if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);

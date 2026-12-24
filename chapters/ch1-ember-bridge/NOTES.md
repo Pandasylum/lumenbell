@@ -208,3 +208,9 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 
 - `cv.width=W*dpr` est posé une seconde fois après `LB.menu.mount` (`60-menu.js`) : `LB.ailes` mesure l'arène au moment où la largeur est écrite, et la mise en page paysage n'existe pas avant ce montage. Contrôle dans `tests/squelette.js`.
 - Copie de l'image du combat (`RACCORD`) et calque de l'éclat (`COLOSSE`, `corps`) : largeur `LB.ailes.rw(cv)`, pose après `LB.ailes.raw(c)`. `cv.width` ne compte pas les ailes : la copie serait décalée, le calque coupé au bord de l'arène.
+
+## 24 déc. 2026 · Huit scènes en vidéo
+
+- Intro, outro, entrées et fins : `LB.film` joue la vidéo sous le canvas et donne l'heure (`it`, `endT`, `fin.t`). Le jeu ne dessine plus que les textes, le raccord avec le combat (`RACCORD`) et le noir de l'Épreuve.
+- Pendant une entrée, le combat se cuit sous la vidéo (`FILMS.entree`, `LB.prep`) : sans cela, la première image du combat se fige.
+- Les scènes suivantes se chargent pendant le combat (`FILMS.suite`), deux à la fois, et se libèrent après.

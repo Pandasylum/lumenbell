@@ -163,7 +163,7 @@ function qCounter(k){
 }
 function qFinal(){
   /* la scène (39-p2-fin.js) part tout de suite : le coup de lanterne et la chute ne font qu'un */
-  RACCORD.prend();Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
+  RACCORD.prend();Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;if(!LB.scene.joue('p2out',finPlongeon,RUN.on))LB.film.lance('p2out',true);LB.feats.won(1,2,{hp:Q.php});
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
@@ -219,7 +219,7 @@ function qEnd(){
 }
 function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;qEnd()}}
 function qStep(dt){
-  Q.time+=dt;Q.t+=dt;
+  const q0=Q.t;Q.time+=dt;Q.t=Q.mode==='intro'?LB.film.heure('p2in',q0,dt):q0+dt;
   for(const s of Q.streaks){s.y-=s.v*dt*(Q.speed/320);if(s.y<-80){s.y=H+rand(0,80);s.x=rand(0,W)}}
   for(const d of Q.debris){d.y-=d.v*dt*(Q.speed/320);d.a+=d.w*dt;if(d.y<-60){d.y=H+rand(20,120);d.x=rand(60,W-60)}}
   Q.scroll+=Q.speed*dt;
@@ -233,12 +233,12 @@ function qStep(dt){
   qLayout();
   if(Q.hitstop>0){Q.hitstop-=dt;hud();return}
   const p=Q.pl;LB.hero.step(p,dt,{gesture:'dodge'});
-  if(Q.mode==='intro'){finPas(E2_SON,Q.t-dt,Q.t);if(Q.t>=E2.fin)finEntree2();hud();return}   /* 49-entrees.js */
+  if(Q.mode==='intro'){finPas(E2_SON,q0,Q.t);if(Q.t>=E2.fin)finEntree2();hud();return}   /* 49-entrees.js */
   Q.speed=320;
   if(Q.mode==='play')qBoss(dt);
   if(Q.mode==='lake'){
-    const a=Q.lt;Q.lt+=dt;finPas(FF_SON,a,Q.lt);
-    if(RUN.on&&Q.lt<=FF.chrono){RUN.t+=dt;RUN.pt[1]+=dt}   /* Épreuve : ce temps comptait déjà, les records restent comparables */
+    const a=Q.lt;Q.lt=LB.film.heure('p2out',a,dt);finPas(FF_SON,a,Q.lt);
+    if(RUN.on&&Q.lt<=FF.chrono){RUN.t+=Q.lt-a;RUN.pt[1]+=Q.lt-a}   /* Épreuve : ce temps comptait déjà, les records restent comparables */
     if(!Q.ended&&Q.lt>=(RUN.on?FF.epreuve:FF.fin))finPlongeon();
   }
   hud();

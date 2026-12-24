@@ -1,5 +1,5 @@
 /* ---------- musique des scènes de phase (Kevin, 22 déc. 2026) ----------
-   Un fichier joué une fois par scène : « musique-s-<k> » dans chapter.json (k de LB.scene.joue). Scène sans fichier : silence, comme avant. Elle tient jusqu'au bout
+   Un fichier joué une fois par scène : « musique-s-<k> » dans chapter.json (k de LB.scene.joue). Scène sans fichier : silence ; scène filmée (LB.film) : sa musique est dans la vidéo. Elle tient jusqu'au bout
    (carte comprise) ; elle se tait en 0,3 s quand la scène est passée, abandonnée, au menu, à la pause et dès que le chapitre lance sa musique (LB.scene.tais()).
    VOL : celui des films. attente : fichier pas encore décodé (ms) ; il part alors à l'endroit de l'image. Décision : docs/decisions/2026-12-23-musique-scenes.md. */
 (()=>{
@@ -11,7 +11,7 @@
       if(h){m.h=h;clearInterval(m.iv)}else if(d*1000>T.attente)clearInterval(m.iv)};
     m.iv=setInterval(va,T.pas);va()}
   const S=LB.scene,joue=S.joue,coupe=S.coupe;
-  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r)chante(k);else tais();return r};
+  S.joue=(k,passe,trial)=>{const r=joue(k,()=>{tais();passe()},trial);if(r&&!LB.film.a(k))chante(k);else tais();return r};
   S.coupe=()=>{tais();coupe()};
   S.tais=tais;Object.defineProperty(S,'musique',{get:()=>s&&s.k});
   for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}

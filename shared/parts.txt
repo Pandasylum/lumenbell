@@ -36,3 +36,4 @@ js/39-vortex.js
 js/39-manette.js
 js/40-cloches.js
 js/41-scene-musique.js
+js/42-film.js

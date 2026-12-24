@@ -21,7 +21,7 @@ const GROUPES=[
  {nom:'Chapitre IV · phase II',t:DIF.map(d=>['ch4-p2.js '+d,'ch4'])},
  {nom:'Chapitre IV · phase III',t:DIF.map(d=>['ch4-p3.js '+d,'ch4'])},
  {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js','']]},
- {nom:'Cinématiques',t:[['cine.js','']]},
+ {nom:'Cinématiques',t:[['cine.js',''],['films.js','ch1']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
  {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},

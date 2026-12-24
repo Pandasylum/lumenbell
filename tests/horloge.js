@@ -1,7 +1,9 @@
 // Temps simulé des tests C3 : même usage que page.clock de Playwright, sans son attente réelle (4 ms) entre deux minuteries, qui faisait durer une seconde simulée une seconde réelle.
 // await horloge(ctx) avant d'ouvrir la page ; puis await avance(pg, ms). setTimeout, setInterval, requestAnimationFrame (60 images par seconde, ou hz), performance.now et Date
 // partent de 0 et n'avancent que par avance(). Les minuteries passent dans l'ordre de leur échéance ; les promesses se résolvent entre deux. Animations CSS et sons : temps réel.
+// Une vidéo ne suit pas le temps simulé : les cinématiques filmées (LB.film) avancent alors avec l'horloge simulée, sur une image noire. La vraie lecture : tests/films.js.
 const horloge=(ctx,hz=60)=>ctx.addInitScript(hz=>{
+  Object.defineProperty(window,'LB_FILMS',{get(){},set(){}});
   let now=0,id=0,ordre=0;const q=new Map(),IMG=1000/hz,D=Date;
   const met=(fn,ms,rep,a)=>{const n=++id;q.set(n,{t:now+Math.max(1,+ms||0),fn,rep:rep?Math.max(1,+ms||0):0,a,o:++ordre});return n},ote=n=>{q.delete(n)};
   window.setTimeout=(f,ms,...a)=>met(f,ms,false,a);window.setInterval=(f,ms,...a)=>met(f,ms,true,a);window.clearTimeout=window.clearInterval=ote;

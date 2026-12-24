@@ -216,9 +216,9 @@ function endFury(){
 }
 function startFinal(){
   const b=G.boss,p=G.pl;
-  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend();   /* la scène : 29-p1-fin.js */
+  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend();   /* la scène, une vidéo : 29-p1-fin.js */
   G.mode='won';G.p2=true;G.endIn=FP.fin;
-  if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
+  if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on)){G.endIn=LB.scene.chute();LB.film.lance('p1out',true)}   /* Épreuve : la chute seule, sans la musique de la scène */
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
 }
 function ringHit(){
@@ -261,7 +261,7 @@ function bossStep(dt){
     case 'rk_j':if(b.t>=T.rkj)resolveRock();break;
     case 'fy_cast':if(b.t>=T.ringAt+T.anneau)ringHit();break;
     case 'fy_fail':if(b.t>=T.fyfail)toIdle();break;
-    case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
+    case 'fin':finPas(FP_SON,b.t-dt,b.t);break;   /* dt : ce que la vidéo a avancé (step) */
   }
 }
 let lastP=-1,lastB=-1,tries=[0,0,0,0],cntS=null;
@@ -274,13 +274,14 @@ function hud(){
   if(S.bhp!==lastB||S.mkBox!==bk){S.mkBox=bk;LB.hud.boss(S.bhp,bmax,LB.hud.marks(LB.rageHp(DIFF.bd,bk)));lastB=S.bhp}   /* repères : rages calculées (rageHp) et dernier PV */
 }
 function step(dt){
+  const df=G.boss.s==='fin'&&G.endIn>.001?LB.film.heure('p1out',G.boss.t,dt)-G.boss.t:dt;   /* sa défaite suit l'heure de la vidéo */
   G.time+=dt;
   for(const e of G.embers){e.y-=e.v*dt;e.x+=Math.sin(G.time*.8+e.ph)*8*dt;if(e.y<-10){e.y=H+10;e.x=rand(0,W)}}
   for(let i=G.sparks.length-1;i>=0;i--){const s=G.sparks[i];s.life-=dt;if(s.life<=0){G.sparks.splice(i,1);continue}s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}
   for(let i=G.rings.length-1;i>=0;i--){G.rings[i].life-=dt;if(G.rings[i].life<=0)G.rings.splice(i,1)}
   for(let i=G.floats.length-1;i>=0;i--){G.floats[i].life-=dt;if(G.floats[i].life<=0)G.floats.splice(i,1)}
   G.shake=Math.max(0,G.shake-dt*45);G.flash=Math.max(0,G.flash-dt*2.2);G.hurt=Math.max(0,G.hurt-dt*1.6);G.recoil=Math.max(0,G.recoil-dt*3.5);G.kick=Math.max(0,G.kick-dt*5);G.wound=Math.max(0,G.wound-dt*.5);
-  if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){LB.scene.fin();if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
+  if(G.endIn>0){G.endIn-=df;if(G.endIn<=0){LB.scene.fin();if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
   if(G.hitstop>0){G.hitstop-=dt;return}
   const p=G.pl;LB.hero.step(p,dt,{gesture:'block'}); /* ready / action / récupération / coup reçu : LB.hero ; le reste (prise, riposte, coup de lanterne) est animation */
   if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||T.down)){p.s='ready';p.t=0}
@@ -289,7 +290,7 @@ function step(dt){
   else if(p.s==='stab'&&p.t>=T.stab){p.s='back';p.t=0}
   else if(p.s==='back'&&p.t>=T.back){p.s='ready';p.t=0}
   else if(p.s==='ring'&&p.t>=T.ringAt+T.anneau){p.s='ready';p.t=0}
-  p.x=p.s==='final'?PONT.place(G.boss.t)[0]:PX;
+  p.x=PX;
   if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
     p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);
     snd('orbe',1,{rate:.8});
@@ -297,7 +298,7 @@ function step(dt){
   if(G.ringFx){G.ringFx.t+=dt;if(G.ringFx.t>1.3)G.ringFx=null} /* durée d'affichage seulement : le contre spectaculaire dure 1,3 s */
   if(G.jf){G.jf.t-=dt;if(G.jf.t<=0)G.jf=null}
   if(G.mode==='intro')introStep(dt);
-  bossStep(dt);
+  bossStep(df);
   hud();
 }
 

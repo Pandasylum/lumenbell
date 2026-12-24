@@ -505,8 +505,8 @@ function qBeamTarget(c){
 }
 function renderQ(){
   qLayout();
-  if(Q.mode==='intro'){ENT2.render(ctx,Q.t);return}   /* son entrée : 49-entrees.js */
-  if(Q.mode==='lake'){FONDE.render(ctx,Q.lt,RUN.on?FF.epreuve:0);return}   /* sa défaite : 39-p2-fin.js */
+  if(Q.mode==='intro'){FILMS.entree('p2in',Q.t,E2,LORE[2].eye);return}   /* son entrée */
+  if(Q.mode==='lake'){FILMS.fin('p2out',Q.lt,0,RUN.on?FF.epreuve:0);return}   /* sa défaite */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();

@@ -46,7 +46,8 @@ console.log('syntaxe',errs.length?'KO':'OK');
 // statique : aucune URL externe ni API reseau dans le fichier publie
 {const n=errs.length;
  for(const m of html.matchAll(/(?:https?:)?\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?=[\/"'\s)?:]|$)/gi))errs.push('URL externe: '+m[0]);
- for(const m of html.matchAll(/\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|serviceWorker|importScripts|import\s*\(|window\.open\s*\()/g))errs.push('API reseau: '+m[0]);
+ // fetch admis : le seul de LB.film (shared/js/42-film.js), qui charge une vidéo du dossier du jeu
+ for(const m of html.replace('fetch(src).then(','').matchAll(/\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|serviceWorker|importScripts|import\s*\(|window\.open\s*\()/g))errs.push('API reseau: '+m[0]);
  // seules ressources liees admises : les fichiers communs du site (polices, sons partages ; build_site.py, dedoublonne)
  const seuls=html.replace(/<link rel="stylesheet" href="\.\.\/fonts\.css">|<script src="\.\.\/sons\.js"><\/script>/g,'');
  for(const m of seuls.matchAll(/<(?:a|link|iframe|img|script|source|audio|video|embed|object|form)\b[^>]*\b(?:href|src|action|data)\s*=/gi))errs.push('ressource liee: '+m[0]);

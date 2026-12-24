@@ -4,12 +4,13 @@ Référence de la série : le rendu, les valeurs et les timings du C1 font foi. 
 
 ## Boss et phases
 - P1 pont (`G`), P2 Fonderie (`Q`), P3 Clocher (`R`, `ringBell`, `FIN`).
-- Cinématiques `SC` et `DRAW` ; difficulté sur `LB.BOSS_DIFF` (`shared/js/18-boss-diff.js`).
+- Cinématiques `SC` (textes) ; difficulté sur `LB.BOSS_DIFF` (`shared/js/18-boss-diff.js`).
 
 ## Fichiers (`src/js/`)
 - Cœur : `02-core`, `08-state`, `10-effects`, `96-loop`, `72-boot`.
 - Décors : kit `21-decor-kit` (`DK`, réglages `DK.T`), matières `23-decor-matiere` (`KT`), puis un fichier par phase.
-- P1 : `20-p1-logic`, `22-p1-decor`, `28-p1-render`, `29-p1-fin` (`PONT`, instants `FP`). P2 : `30-p2-logic`, `36-p2-decor` (tout le décor, `FDN`), `38-p2-render`, `39-p2-fin` (`FONDE`, instants `FF`). P3 : `40-p3-logic`, `42-p3-poses`, `44-p3-decor`, `46-p3-boss`, `47-p3-contres` (`RET`), `48-p3-render`, `49-entrees` (les trois entrées : `ENT1` à `ENT3`, instants `E1` à `E3`), `49-p3-fin` (`FINV`, la mort, instants `FIN`), `49-p3-end` (`FINCINE`, tours et statue).
+- P1 : `20-p1-logic`, `22-p1-decor`, `28-p1-render`, `29-p1-fin` (instants `FP`). P2 : `30-p2-logic`, `36-p2-decor` (tout le décor, `FDN`), `38-p2-render`, `39-p2-fin` (instants `FF`). P3 : `40-p3-logic`, `42-p3-poses`, `44-p3-decor`, `46-p3-boss`, `47-p3-contres` (`RET`), `48-p3-render`, `49-entrees` (instants `E1` à `E3`), `49-films` (`FILMS` : les huit scènes en vidéo), `49-p3-fin` (bruitages de la mort, instants `FIN`), `49-p3-end` (`FINCINE`, plan large après la mort).
+- Intro, outro, entrées et fins sont des VIDÉOS (`LB.film`, `shared/videos/video-c1-*`). Leurs dessins : `cinematiques/c1/`. Changer le Colosse, le Veilleur, un décor ou un instant de ces scènes = refilmer (`cinematiques/CLAUDE.md`).
 - Héros et boss : `24-hero-draw`, `26-boss-body` (`COLOSSE` ; pièce modifiée : `tools/colosse-cadres.js`), `27-boss-fx` (`FXN`, `COLFX`), `27-sorts` (`SRT` : marteau, orbe, bague, contres de la Fonderie ; `FXN.tornade`, `croissant`, `rayon`, `charge`), `27-fins-kit` (défaites : `piste`, `DEF`, `RACCORD` ; corps libre `COLOSSE.vif`), `27-gestes` (`GST` : une piste par geste de combat, lue à l'horloge de l'état). UI et textes : `60-menu`, `70-texts`. Son : `04-sfx`, `64-music`. Cinés : `78-cine-kit` (`CK` calques par plan, `SOMMET`), `80-cine-intro`, `88-cine-outro`.
 - Ordre d'assemblage : `src/parts.txt` (tout fichier doit y figurer).
 

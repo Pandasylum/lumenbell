@@ -40,6 +40,7 @@ Décision validée : `docs/decisions/<date>-<sujet>.md` et une ligne en fin de `
 | Rendu, DA | `docs/DA-REGLES.md`, la planche du lot | `shared/js/22-da-kit.js`, `23-fx-kit.js` | `da-static.js` |
 | Sort, geste, temps d'un sort | `docs/GRAMMAIRE-SORTS.md` | `LB.tenir`, `LB.vortex`, `LB.flot`, `LB.hero`, `LB.contre` | `tenirs.js` + la phase |
 | Texte à l'écran | grep `docs/LORE.md`, `docs/GLOSSAIRE.md`, `CHANGEMENTS.md` | `_()`, `70-texts.js`, `shared/js/08-lang.js` | `texts.js`, announce |
+| Scène filmée (C1) | `cinematiques/CLAUDE.md` | `LB.film`, `shared/videos/` | `films.js` |
 | Son | `SONS.md` du chapitre | `shared/sounds/`, `tools/son/cc0/`, `shared/js/12-audio.js` | `tests/audio.js` |
 | Moteur, héros | `shared/CLAUDE.md` | `shared/js/` | chapitres + keys, audio |
 | Hub, APK | `site/NOTES.md` | `site/src/js/10-hub.js`, `09-tuto.js` | `hub.js`, `hub-site.js`, `tutoriel.js` |

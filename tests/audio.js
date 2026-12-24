@@ -297,19 +297,17 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
    ok((await L())===names('commun','phase3','palier'+n,g),'Chapitre I : palier '+n+' = lui + '+g+' en avance, les autres liberes')}
   await ev(()=>{__t.getR().mode='lost'});await sleep(900);ok(await ev(()=>__t.LB.audio.has('musique-p3-1')),'Chapitre I : defaite en phase III, palier 1 pret pour le nouvel essai');await ev(()=>{__t.getR().mode='play'});await sleep(900);
   await ev(()=>__t.startFinale());await sleep(1800);
-  ok((await L())===names('commun','final','outro')&&await ev(()=>__t.sceneNow())==='outro','Chapitre I : fin du combat et plan large = scene outro (commun + final + outro en avance) ('+await L()+')');
+  ok((await L())===names('commun','final')&&await ev(()=>__t.sceneNow())==='outro','Chapitre I : fin du combat et plan large = scene outro (commun + final) ('+await L()+')');
   ok(await ev(()=>{const h=__t.LB.audio.play('glas'),i=__t.LB.audio.play('impact');if(h)h.stop();if(i)i.stop();return !!h&&!!i}),'Chapitre I : le glas et les bruitages communs jouent pendant le final');
-  // rejeu de l'intro depuis le menu : la bande son est decodee avant le lancement
-  await ev(()=>__t.showMenu(false));await sleep(900);
-  ok(!(await ev(()=>__t.LB.audio.has('musique-intro'))),'Chapitre I : intro deja vue, son de l\'intro pas charge au menu');
-  await ev(()=>document.getElementById('introBtn').click());await sleep(1500);
-  ok(await ev(()=>__t.CINE.playing()&&__t.LB.audio.has('musique-intro')&&__t.sceneNow()==='intro'&&__t.LB.audio.packs().intro==='ok'),'Chapitre I : ▶ Intro attend la bande son, puis lance la scene intro');
+  // rejeu de l'intro depuis le menu : aucun fichier de son a elle, tout est dans la video (tests/films.js)
+  await ev(()=>__t.showMenu(false));await sleep(900);await ev(()=>document.getElementById('introBtn').click());await sleep(900);
+  ok(await ev(()=>__t.CINE.playing()&&__t.sceneNow()==='intro'&&!__t.LB.audio.has('musique-menu')),'Chapitre I : ▶ Intro lance la scene intro, la musique du menu est liberee');
   await ev(()=>__t.CINE.skip());await sleep(1500);
-  ok(await ev(()=>!__t.CINE.playing()&&__t.sceneNow()==='menu'&&!__t.LB.audio.has('musique-intro')),'Chapitre I : retour au menu -> groupe de l\'intro libere');
+  ok(await ev(()=>!__t.CINE.playing()&&__t.sceneNow()==='menu'&&__t.LB.audio.has('musique-menu')),'Chapitre I : retour au menu -> sa musique revient');
   await ctx.close();
   { // ouverture directe d'une scene par URL (?fin=1) : la scene outro se charge sans passer par le menu
    const {ctx,p}=await page(b,f1,INIT,'?fin=1');await p.mouse.click(5,5);await sleep(2000);
-   ok(await p.evaluate(()=>__t.sceneNow())==='outro'&&(await p.evaluate(()=>__t.LB.audio.loaded().sort().join()))===names('commun','final','outro'),'Chapitre I : ?fin=1 -> scene outro, commun + final + outro en avance ('+await packsAsked(p)+')');
+   ok(await p.evaluate(()=>__t.sceneNow())==='outro'&&(await p.evaluate(()=>__t.LB.audio.loaded().sort().join()))===names('commun','final'),'Chapitre I : ?fin=1 -> scene outro, commun + final ('+await packsAsked(p)+')');
    await ctx.close();
   }
   { // fichier de groupe absent : rien ne casse, le groupe reste muet, un nouvel appel le recharge

@@ -8,9 +8,11 @@ chapters/<id>/chapter.json ("sounds": {nom joue: groupe} ou {nom joue: {"fichier
 un petit .js par groupe, a cote de index.html (<sortie>/sounds/<groupe>.js, base64 dedans), charge a la demande par LB.audio (balise script
 ajoutee par shared/js/12-audio.js). Groupe "commun" = toujours charge ; sinon un groupe par scene (menu, intro, phase1...).
 La page ne porte que la liste des groupes (window.LB_PACKS). Aucun dossier ou aucun .mp3 : sortie identique, aucun fichier ajoute.
+Videos (cinematiques filmees, shared/js/42-film.js) : un seul dossier pour tout le jeu, shared/videos/ ; chapter.json en donne la liste ("videos": {scene: nom du .mp4}).
+La page porte window.LB_FILMS (dossier et noms) ; les fichiers sont copies dans <sortie>/videos/ (site assemble : site/videos/, une seule copie, build_site.py).
 Le zip itch.io du chapitre embarque index.html et ces fichiers. Voir docs/decisions/2026-11-28-charger-par-scene.md.
 """
-import base64, json, re, sys, zipfile
+import base64, json, re, shutil, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -123,6 +125,24 @@ def with_packs(doc, groups):
     return doc.replace("<script>", "<script>window.LB_PACKS=" + json.dumps(list(groups)) + ";\n", 1)
 
 
+def videos(cid):
+    """{scene: nom du .mp4 dans shared/videos/} : la liste "videos" de chapters/<id>/chapter.json (vide sans elle)."""
+    v = json.loads((assemble.CH_DIR / cid / "chapter.json").read_text(encoding="utf-8")).get("videos", {})
+    for n in v.values():
+        if not re.fullmatch(r"video-[a-z0-9-]+", n):
+            sys.exit(f"nom de video invalide (video-cN-scene) : {n}")
+        if not (assemble.VIDEO_DIR / (n + ".mp4")).is_file():
+            sys.exit(f"liste de videos de {cid} : {n}.mp4 absent de shared/videos/")
+    return v
+
+
+def with_films(doc, films):
+    """Ajoute window.LB_FILMS (lu par LB.film) en tete du premier <script>. Aucune video : inchange."""
+    if not films:
+        return doc
+    return doc.replace("<script>", "<script>window.LB_FILMS=" + json.dumps({"dossier": "videos/", "scenes": films}, separators=(",", ":")) + ";\n", 1)
+
+
 def with_sounds(doc, snd):
     """Ajoute window.LB_SND (sons en base64) en tete du premier <script> du document, sans balise de plus ; a appeler apres
     strip_page (le base64 contient des « // »). Aucun son : document inchange."""
@@ -161,9 +181,17 @@ def build(cid):
     doc = strip_page(doc)
     groups = sound_groups(cid)
     doc = with_packs(doc, groups)
+    films = videos(cid)
+    doc = with_films(doc, films)
     dist.parent.mkdir(parents=True, exist_ok=True)
     dist.write_text(doc, encoding="utf-8")
     packs = write_packs(dist.parent, groups)  # sons : hors de la page, un .js par groupe a cote de index.html
+    vdir = dist.parent / "videos"
+    shutil.rmtree(vdir, ignore_errors=True)
+    if films:
+        vdir.mkdir()
+    for n in films.values():
+        shutil.copyfile(assemble.VIDEO_DIR / (n + ".mp4"), vdir / (n + ".mp4"))
     zpath.parent.mkdir(parents=True, exist_ok=True)
     # date fixe : le zip est identique d'un build a l'autre
     with zipfile.ZipFile(zpath, "w") as z:
@@ -172,6 +200,8 @@ def build(cid):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, text)
+        for n in sorted(films.values()):  # deja compressees
+            z.writestr(zipfile.ZipInfo(f"videos/{n}.mp4", date_time=(1980, 1, 1, 0, 0, 0)), (vdir / (n + ".mp4")).read_bytes())
     if packs:
         print("sons :", len(packs), "groupes hors de la page,", sum(len(t) for t in packs.values()), "octets (", ", ".join(f"{g} {len(groups[g])}" for g in groups), ")")
     print("OK", len(doc.encode("utf-8")), "octets (", full, "avant retrait des commentaires ) ->", dist)

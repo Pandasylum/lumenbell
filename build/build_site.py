@@ -5,7 +5,7 @@ Entree : site/src/ (morceaux du hub, ordre : site/src/parts.txt, '@shared' = sha
          sons du hub : site/src/sounds/*.mp3, integres en base64 dans window.LB_SND ; sons d'un chapitre : hors de la page, un .js par groupe
          dans site/<chN>/sounds/, recopies tels quels depuis build/out/chapters/<chapitre>/sounds/ ; les fichiers perimes de ces dossiers sont supprimes),
          build/fonts.css (polices de la serie inlinees, Alegreya SC + Alegreya Sans, comme les chapitres), build/out/chapters/<chapitre>/index.html (intermediaire, ignore par git)
-Sortie : site/index.html (hub), site/img/*.webp (copie de site/src/img/), site/ch1/index.html, site/ch2/index.html (+ site/chN/sounds/<groupe>.js), build/out/lumenbell-site.zip (sans site/src ; sons des chapitres compris)
+Sortie : site/index.html (hub), site/img/*.webp (copie de site/src/img/), site/ch1/index.html, site/ch2/index.html (+ site/chN/sounds/<groupe>.js), site/videos/*.mp4 (copie de shared/videos/ : celles que les chapitres citent, une seule fois), build/out/lumenbell-site.zip (sans site/src ; sons des chapitres compris)
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
@@ -14,8 +14,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from strip import strip_page
-from build_chapter import build as build_chapter, pack_js, sounds, with_sounds
-from assemble import ROOT, _listed, _read, _svg, _no_stray, shared_parts, gate_expand
+from build_chapter import build as build_chapter, pack_js, sounds, videos, with_sounds
+from assemble import ROOT, VIDEO_DIR, _listed, _read, _svg, _no_stray, shared_parts, gate_expand
 SITE = ROOT / "site"
 SRC = SITE / "src"
 IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
@@ -97,6 +97,13 @@ for d, cid in CHAPTERS:
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
     for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
         files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
+    films = videos(cid)
+    if films:  # un seul dossier de videos pour tout le site
+        a = 'window.LB_FILMS={"dossier":"videos/"'
+        assert files[d + "/index.html"].count(a) == 1
+        files[d + "/index.html"] = files[d + "/index.html"].replace(a, a.replace("videos/", "../videos/"))
+    for n in films.values():
+        files["videos/" + n + ".mp4"] = (VIDEO_DIR / (n + ".mp4")).read_bytes()
 dedoublonne(files)
 for f in sorted(IMAGES.glob("*.webp")):
     files["img/" + f.name] = f.read_bytes()
@@ -105,9 +112,10 @@ for rel, text in files.items():
     f = SITE / rel
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_bytes(octets(text))
-for f in (SITE / "img").glob("*"):  # image retiree des sources
-    if f"img/{f.name}" not in files:
-        f.unlink()
+for sd in ("img", "videos"):  # image ou video retiree des sources
+    for f in (SITE / sd).glob("*"):
+        if f"{sd}/{f.name}" not in files:
+            f.unlink()
 for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou renomme disparait
     sd = SITE / d / "sounds"
     if sd.is_dir():
@@ -123,7 +131,7 @@ with zipfile.ZipFile(OUT / "lumenbell-site.zip", "w") as z:
         b = octets(files[rel])
         h.update(rel.encode() + b"\0" + b + b"\0")
         info = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
-        info.compress_type = zipfile.ZIP_DEFLATED
+        info.compress_type = zipfile.ZIP_STORED if rel.endswith(".mp4") else zipfile.ZIP_DEFLATED
         info.external_attr = 0o644 << 16
         z.writestr(info, b)
 print("OK", len(files), "fichiers ->", SITE, "| empreinte", h.hexdigest())
