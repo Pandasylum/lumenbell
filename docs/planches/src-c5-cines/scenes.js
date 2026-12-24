@@ -57,14 +57,14 @@ const pPassage=()=>{const N=PS,p=pNais(),B={q:[906,HY-8],a:.09},P0=p.K.filter(k=
    lantG:t=>t<N.verse?0:t<N.plein?.9*Math.pow(S01(t,N.verse,N.plein-N.verse),1.6):1,
    S:[[0,{...SR,a:0}],[N.plein+3.6,{a:0}],[N.leve+.4,{a:.5}],[N.fin-.3,SR]],
    milieu(c,t,X){if(t<=NA.prend+.12||t>N.pose)return;const q=X.G;m0.call(p,c,t,X)},
-   dos(c,t,X){if(t>N.pose&&t<N.pied)corps(c,t)},
+   dos(c,t,X){/* le drap rend sa cendre derrière lui, le bras du géant passe devant */CD.bouffee(c,430,372,t-N.pose,150,24,83,{dur:1.1,n:14});if(t>N.pose&&t<N.pied)corps(c,t)},
    mil(c,t,X){/* sa lanterne tombe avec lui, voyage sur lui, puis le géant la pose au pied du lit, où elle restera */
     if(t<=NA.prend+.3){if(t>NA.prend+.12){const z=lan(t);c.fillStyle='rgba(8,9,14,.4)';c.beginPath();c.ellipse(z.x,447,19,4,0,0,TAU);c.fill();sL(c,z.x,z.y,1,.5*(1-S01(t,2.4,1.4)),z.a)}}
     else if(t<N.pied){/* elle pend aux doigts qui le portent, et descend avec eux */const u=ez(S01(t,NA.prend+.3,.6)),v=ez(S01(t,N.pose+.25,N.pied-N.pose-.25)),w=X.G.mainL,q=[lp(lp(560,w[0]-14,u),320,v),lp(lp(432,w[1]+44,u),430,v)];sL(c,q[0],q[1],lp(1,.9,v),.2*(1-S01(t,4,2)),(.1*u+.06*Math.sin(t*3))*(1-v))}
     const k=S01(t,N.verse,.9)*(1-S01(t,N.plein,.5));if(k>0)versement(c,t,[352,336],X.G.coeur,k,S01(t,N.verse,N.plein-N.verse))},
-   dev(c,t,X){CD.bouffee(c,640,HY+6,t-2.2,120,46,81,{dur:1.3,n:24});CD.bouffee(c,630,HY+4,t-NA.prend,170,96,82,{dur:1.5,n:32});CD.bouffee(c,430,356,t-N.pose,110,26,83,{dur:1.1});CD.bouffee(c,320,HY+2,t-N.pied,50,16,84,{dur:.7,n:8});
+   dev(c,t,X){CD.bouffee(c,640,HY+6,t-2.2,120,46,81,{dur:1.3,n:24});CD.bouffee(c,630,HY+4,t-NA.prend,170,96,82,{dur:1.5,n:32});CD.bouffee(c,320,HY+2,t-N.pied,50,16,84,{dur:.7,n:8});
     /* la lumière gagne la chambre, puis retombe : ni éclat, ni souffle */const g=X.G.coeur,d=t-N.plein,m=d<0?Math.pow(cl(1+d/.9),2):Math.pow(1-cl(d/1.7),1.5);if(m>0){CA.lueur(c,g[0],g[1],460,m);c.save();c.globalAlpha*=cl(m*1.25-.12);c.fillStyle='#eceff2';c.fillRect(-190,-20,1340,600);c.restore()}
-    for(const a of [N.plein+1.75,N.plein+2.2])CD.bouffee(c,436,340,t-a,46,14,86,{dur:.8,n:8});
+    for(const a of [N.plein+1.75,N.plein+2.2])nuee(c,436,338,t-a,15,86,.8);
     /* la cendre retombe sur eux pendant qu'il attend */{const u=ez(S01(t,N.plein+.8,1))*(1-ez(S01(t,N.lame,1.2)));if(u>0){const G=[];for(let i=0;i<90;i++){const w=(H2(i,11)+t*(.09+.07*H2(i,12)))%1;G.push([270+470*H2(i,13)+Math.sin(t+i)*10,70+380*w,(1.5+2.2*H2(i,14))*Math.sin(PI*w),i+t])}c.save();c.globalAlpha*=u;CD.grains(c,G,.86,.85);c.restore()}}
     /* la lumière qui monte dans la barre */{const u=S01(t,N.lame,.95);if(u>0&&u<1){const b=X.G.base,e=X.G.bout,q=[lp(b[0],e[0],u),lp(b[1],e[1],u)];CA.lueur(c,q[0],q[1],90,.8*Math.sin(PI*Math.min(1,u*1.1)))}}}})};
 /* la lame prend la barre de proche en proche */
