@@ -6764,7 +6764,7 @@ const fig=o=>{o.beats=o.beats||[];if(o.contre)o.th=o.contre.t+K.hit[o.contre.k];
 const A_='arch';
 const seg=(w,beats,ck,o)=>{const e=pose(beats),d=beats[beats.length-1],Tc=(!d||SEUL.test(d.k)?e:Math.max(d.t+.4,e-P3T.serre))+K.lag;return fig(Object.assign({},{w,beats,contre:ck?{k:ck,t:Tc}:null,len:ck?Tc+K.hit[ck]+2.1:e+.9},o||{}))};
 const trSeg=()=>({w:A_,beats:[],len:PL_T.tr.d-1.1,draw:(c,t,T)=>{naitDraw(c,t+1.1,T)}});
-function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t,d=sg.beats[sg.beats.length-1],fin=Math.max(d.t+TAIL[d.k],d.t+suite);sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=fin;sg.gain=null;refait(sg)}
+function perdu(sg,suite){if(!sg.contre||sg.contre.k==='rate')return;const Tc=sg.contre.t,d=sg.beats[sg.beats.length-1],fin=Math.max(d.t+TAIL[d.k],d.t+suite,d.t+(TAIL[sg.entier]||0));sg.contre={k:'rate',t:Tc};sg.th=Tc+.1;sg.len=fin;sg.gain=null;refait(sg)}
 const refait=sg=>{W_.adv=sg.w==='adv'?1:0;if(sg.w!=='arch')sg.keys=track(sg)};
 function renvoie(sg,b,t){const d=t-b.t+TAIL.souvTap-TAIL.souv,L=sg.beats;for(const q of L.slice(L.indexOf(b)+1)){q.t+=d;if(q.from!=null)q.from+=d}b.k='souvTap';b.t=t;if(sg.contre){sg.contre.t+=d;sg.th+=d}sg.len+=d;refait(sg)}
 function depart(sg,t,T){if(!sg.keys||sg.w==='arch')return null;W_.adv=sg.w==='adv'?1:0;const q=sampleS(sg.keys,t,T);if(q.beh||q.clipY!=null||q.clipL!=null||q.clipR!=null||q.fl<.99)return null;return{X:q.X-Math.sin(T*.7)*2,Y:q.Y-Math.sin(T*.9)*5,a:q.a-Math.sin(T*.5)*.02,jaw:q.jaw-.05*Math.sin(T*2.3),bite:0,gash:q.gash,tear:0,fl:1,eyesK:q.eyesK}}
@@ -6920,7 +6920,8 @@ function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{con
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
 function lance3(o,rage,mots){const G=S.g3,P=PARTIES[G.part],start=G.sg&&G.sg.w===P.w?P3.depart(G.sg,temps3(),gt):null;
   const sg=P3.seg(P.w,coups3(mots||mots3(o)),o.c,Object.assign({start:start||undefined,bl:G.bl.slice(),gain:o.bl||null},o.o));
-  sg.len=sg.contre?sg.th+LB.RECUP.ok-P3T.suite.signe:sg.len;sg.rage=rage||0;if(o.im)sg.beats.forEach(b=>{if(b.k==='souv')b.im=o.im});sg.ok=sg.parf=0;
+  sg.len=sg.contre?sg.th+LB.RECUP.ok-P3T.suite.signe:sg.len;sg.rage=rage||0;if(S.dk==='easy'&&o.f)sg.entier=o.b.split(' ').pop();   
+  if(o.im)sg.beats.forEach(b=>{if(b.k==='souv')b.im=o.im});sg.ok=sg.parf=0;
   pose3(sg);return sg}
 function pose3(sg){const G=S.g3;G.sg=sg;G.t0=gt;G.act=G.act.filter(a=>gt-a.t0<1);G.charge=null}
 function tour3(){const G=S.g3,P=PARTIES[G.part];if(G.part===1&&S.bossHp<=2&&lecon3())return;

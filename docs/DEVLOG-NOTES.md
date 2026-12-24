@@ -509,4 +509,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Accessibilité : une petite animation montre ce que change chaque réglage quand tu le touches.
 
 - Au hub, la musique arrive dès l’appui sur « Commencer ».
+
+- 2026-12-24 · En Facile, au Scribe et au Grand Blanc, un sort raté laisse au moins autant de temps pour se reprendre qu’en Normal · docs/decisions/2026-12-24-facile-repit.md
 - 24 déc. 2026 · Quand il esquive, le Veilleur recule et revient par de vrais pas, puis se remet en garde en deux petits appuis.
