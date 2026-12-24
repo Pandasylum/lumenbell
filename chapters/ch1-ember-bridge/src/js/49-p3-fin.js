@@ -173,8 +173,9 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
  function colosse(c,t,p){const des=x=>{x.translate(BX3,D);x.scale(CS,CS);return COLOSSE.vif(x,p)};
   if(t<T.lueur[0]){c.save();const g=des(c);c.restore();fige=null;return g}
   const u=cl((t-T.pierre[0])/(T.pierre[1]-T.pierre[0]));
+  if(u<1)fige=null;
   if(u>=1&&fige&&fige.dpr===dpr){pose_(c,L2);return fige.g}
-  const k=dpr*1.06,chaud=.3*ez((t-T.lueur[0]-.25)/.7);
+  const k=dpr*(u<1?1.06:2.2),chaud=.3*ez((t-T.lueur[0]-.25)/.7);
   L1=toile(L1,k);const x=L1.getContext('2d');x.save();const g=des(x);x.restore();
   /* le fanal l'éclaire d'en bas à gauche */
   x.globalCompositeOperation='source-atop';const lg=x.createLinearGradient(BX3-190,D-40,BX3+70,D-150);lg.addColorStop(0,'rgba(255,166,82,'+chaud+')');lg.addColorStop(1,'rgba(255,150,80,0)');x.fillStyle=lg;plein(x);x.globalCompositeOperation='source-over';
@@ -194,7 +195,8 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   const B=Wd(o.B(0,-110)),A=Wd(o.coeur),H=Wd(o.tete),h=y=>cl(1-(D-y)/300);ombre(c,BX3+8,150,.42,15);ombre(c,(B[0]+A[0])/2,90+Math.abs(B[0]-A[0])*.7,.2+.4*h(A[1]),15);ombre(c,H[0],56,.55*Math.pow(h(H[1]),2),9);
   [p.H,p.N].forEach(q=>{const w=Wd(q);ombre(c,w[0],30,.55*Math.pow(cl(1-(D-w[1])/150),2),6)});[p.F,p.P].forEach(q=>{const w=Wd(q);ombre(c,w[0]-12,52,.5*cl(1-(-q[1]-35)/60),7)});const q=p.q;ombre(c,BX3+(q[2]+q[4])/2*CS,70,.5*cl(1-(D-(D+q[3]*CS))/110),7)}
 
- function scene(c,t){const sv=R.bx,tm=reduce?0:R.time;R.bx=4000;   /* le Clocher garde l'horloge du combat ; l'ombre du Colosse est dessinée ici */
+ let MAIN_=null;   /* la main ouverte, où est l'anneau (monde) */
+ function scene(c,t,nu){const sv=R.bx,tm=reduce?0:R.time;R.bx=4000;   /* le Clocher garde l'horloge du combat ; l'ombre du Colosse est dessinée ici */
   const p=pose(t),o=os(t);c.save();DEF.cadre(c,t,CAM,S);BEL3.draw(c,tm);R.bx=BX;const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);R.bx=sv;
   lueur(c,t);fanal(c,t);ombres(c,t,p,o);
   aileSol(c,t,-1);aileSol(c,t,1);masse(c,t);
@@ -233,15 +235,20 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   heurt(c,BX3-88*CS,t-T.pied,.7,285);
   /* 8. la pierre : ce qui se détache de lui en montant */
   if(t>T.pierre[0]&&t<T.pierre[1]+1){const q=k3rnd(88);for(let i=0;i<60;i++){const s=q(),x=q(),w=q(),t0=lerp(T.pierre[0],T.pierre[1],s),u=(t-t0)/(.7+.5*w);if(u<=0||u>=1)continue;const y=lerp(D,D-330,s),hw=s<.3?110:s<.75?92:46;c.fillStyle=i%3?'rgba(255,170,84,'+(1-u)+')':'rgba(120,112,150,'+(1-u)*.9+')';const px=BX3-8+(x-.5)*2*hw+u*u*46+sin(u*6+i)*5,py=y-u*(46+40*w),z=(1.3+2*w)*(1-u*.5);c.beginPath();c.ellipse(px,py,z,z*.7,u*5+i,0,TAU);c.fill()}}
-  {const k=ez((t-T.braise-.25)/.5);if(k>0){c.save();c.globalAlpha*=k;FINCINE.anneau(c,Wd(g.loin));c.restore()}}
+  {const k=ez((t-T.braise-.25)/.5);if(k>0){c.save();c.globalAlpha*=k;FINCINE.anneau(c,MAIN_=Wd(g.loin));c.restore()}}
   /* 9. le glas, les tours répondent */
   {const u=t-T.glas;if(u>0&&u<2.4)for(let i=0;i<4;i++){const v=(u-i*.28)/1.4,r=46+v*250;if(v>0)X.onde(c,BELL[0],BELL[1]+60,r,r,v,15,K3SON,i*1.6)}}
-  FINCINE.FENETRES.forEach(({x,y,k},i)=>{const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
-  c.restore();BEL3.neige(c,tm);BEL3.vig(c);
+  FINCINE.FENETRES.forEach(({x,y,k},i)=>{if(x>520&&x<860)return;   /* cachée par le Colosse */const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
+  c.restore();if(nu)return;BEL3.neige(c,tm);BEL3.vig(c);
   const e=t>T.foudre&&t<T.foudre+.07?.3:0;if(e&&!reduce){c.fillStyle='rgba(228,234,255,'+e*LB.access.voile()+')';c.fillRect(-130,0,1220,540)}}
+ /* la caméra s'approche de l'anneau et s'arrête là où l'image suivante le montre, à la même place et à la même taille ; neige et vignette restent à l'écran (repère de c : 960x540) */
+ const VISE={outro:[421,303,2.97],statue:[465.6,284.4,3.6]};
+ function approche(c,t){const [X1,Y1,Z]=VISE[avecOutro()||R.outro?'outro':'statue'],z=Math.pow(Z,ez((t-T.approche[0])/(T.approche[1]-T.approche[0]))),k=(z-1)/(Z-1),x=MAIN_?MAIN_[0]-4:BX3-150,y=MAIN_?MAIN_[1]+4:D-60;
+  c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,true);c.restore();BEL3.neige(c,reduce?0:R.time);BEL3.vig(c)}
  return{/* court : en Épreuve, la scène s'arrête là, au noir */
- render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.large){if(L1)rendre();FINCINE.render(c,t);return}
-  c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);const n=court?T.debut+court:T.large;DEF.noir(c,cl((t-n+.5)/.5))}}})();
+ render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.approche[0]&&!court){approche(c,t);return}
+  c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);if(court)DEF.noir(c,cl((t-T.debut-court+.5)/.5))},
+ approche,rendre}})();
 /* ce qu'on entend, à l'instant où on le voit */
 const FIN_SON=[
   [FIN.pas+.14,()=>thud(.9)],[FIN.lache,()=>{whoosh(.7,.1,true);painCry(.7,.12)}],[FIN.masse,()=>{anvil();thud(1.3);boom(.5,.14)}],

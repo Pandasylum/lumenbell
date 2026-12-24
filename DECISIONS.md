@@ -200,3 +200,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Accessibilité : sous la ligne touchée, une petite boucle montre l'effet du réglage (hub et chapitres) · docs/decisions/2026-12-24-apercu-accessibilite.md
 - 2026-12-24 · Version démo à part, coupée après la phase I du II, écran d'achat → docs/decisions/2026-12-24-version-demo.md
 - 2026-12-24 · C2 : le Veilleur entre en phase III derrière la coque proche, cloche tombée dégagée ; l'ancre au sol de la phase II a son épaisseur et son ombre · docs/decisions/2026-12-24-c2-arrivee-ancre.md
+- 2026-12-24 · C1 : une seule fin, de la main du Colosse à l'outro sans noir, plan des tours retiré, carte allégée sur la dernière image · docs/decisions/2026-12-24-c1-fin-continue.md
