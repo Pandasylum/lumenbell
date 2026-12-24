@@ -161,11 +161,11 @@ const pBless2=()=>{const s=.7,F=E5(GP.frappe,{x:0}),mk=dx=>{const K=[[0,{s,x:dx}
 const marche3=x=>x<790?0:25*Math.min(9,Math.floor((x-790)/47)+1),pente=x=>x<770?0:Math.min(225,(x-770)/47*25);
 /* Il a reçu le dernier coup dans le dos, en couvrant le vieil homme : il ne se retourne plus. Il prend sa barre, veut se redresser, et son genou cède. Le vieil homme se lève, passe sous son bras, et ils montent.
    S : décalage du vieil homme ; T1 : le genou touche la dalle */
-const pFin2=()=>{const S=1.35,T1=3.3,TS=8.15+S,KN=738,/* la barre est plantée derrière lui, à sa gauche : elle plie sous son poids sans jamais croiser son corps */B0=t=>({q:[590,HY-3],a:.05-.1*ez(S01(t,1.5,.9))+.07*ez(S01(t,3.1,.25))}),
+const pFin2=(devant)=>{const S=1.35,T1=3.3,TS=8.15+S,KN=738,/* la barre est plantée derrière lui, à sa gauche : elle plie sous son poids sans jamais croiser son corps */B0=t=>({q:[590,HY-3],a:.05-.1*ez(S01(t,1.5,.9))+.07*ez(S01(t,3.1,.25))}),
   as={sol:1,dy:47,rot:.16,ec:0,p1:-36,p2:-38,la:2.35,lr:52,ba:-3.72,br:64,kb:1,st:-.12,g:100,x:900,tx:.22,vent:0,deux:0,saut:0,lant:.8},
   va=marcheur(piste([[0,as],[.5,as],[.95,{...as,tx:-.16,rot:.08}],[1.45,{...as,x:910,tx:-.1,rot:.34,dy:38,p1:-22,p2:-14,ba:-3.55}],[1.95,{...PO.garde,x:934,rot:-.04,dy:9,la:2.9,lr:58,lant:.8}],[2.6,{...PO.garde,x:942,rot:-.02,dy:5,la:2.9,lr:58,lant:.8}],[4.3,{...PO.garde,x:940,rot:.14,dy:7,la:2.9,lr:58,lant:.8}],[4.7,{...PO.garde,x:938,la:2.9,lr:58,lant:.8}],[5.5,{...PO.garde,x:932,la:3.5,lr:64,lant:.8}],[6.0,{...PO.garde,x:930,la:3.3,lr:60,lant:.8,tx:-.2,rot:.05}],[6.7,{...PO.garde,x:926,la:2.6,lr:56,lant:.8,rot:.08,dy:3}],[8.15,{...PO.garde,x:826,la:2.4,lr:46,lant:.8,rot:.16,dy:10}],[20,{}]],base0()),13),
   vb=marcheur(piste([[8.15,{...PO.garde,x:-826,la:2.4,lr:46,lant:.8,rot:.16,dy:10}],[9.6,{...PO.garde,x:-984,la:3.6,lr:62,lant:.8}],[13.8,{...PO.garde,x:-1290,la:4.0,lr:78,lant:.8}],[20,{}]],base0()),14),
-  sousBras=t=>t>6.75+S,
+  sousBras=t=>!devant&&t>6.75+S,
   vh=(c,t0,amb)=>{const t=Math.max(0,t0-S),m=t>8.15,P=Object.assign({},(m?vb:va)(t)),X=m?-P.x:P.x,g=m?pente(X):0;P.pieds=P.pieds.map(q=>({...q,h:q.h+(m?marche3(-q.x)-g:0)}));c.save();if(m){c.scale(-1,1);c.translate(0,-g)}AV.draw(c,Object.assign({},P,{bl:2}),amb,{});c.restore()},
   /* son épaule, là où la main du géant se pose ; quand il passe sous le bras, la main attend de l'autre côté */
   epaule=t=>{const u=t-S,m=u>8.15,P=(m?vb:va)(u),G=AV.geo(P);if(!m)return[G.poitrine[0]+34,G.poitrine[1]-20];return[-G.poitrine[0]+16,G.poitrine[1]-24-pente(-P.x)]},
@@ -180,7 +180,7 @@ const pFin2=()=>{const S=1.35,T1=3.3,TS=8.15+S,KN=738,/* la barre est plantée d
  f=t=>{const P=f0(t),u=t-S,w=ez(S01(u,5.7,.5));if(w<=0)return P;const z=epaule(t).slice();/* le temps du passage, la main reste à droite du corps */z[0]=Math.max(z[0],P.x+lp(172,150,S01(u,8.9,.6)));const Q=Object.assign({},P),co=Math.cos(P.rot),si=Math.sin(P.rot);for(let i=0;i<6;i++){const m=GT.geo(Q,t+3).mainL,x=(z[0]-m[0])/P.s,y=(z[1]-m[1])/P.s;Q.fx+=x*co+y*si;Q.fy+=-x*si+y*co}
   const G=GT.geo(Q,t+3),d=Math.hypot(G.H2[0]-G.S2[0],G.H2[1]-G.S2[1]),l=Math.max(P.f1+P.f2,d*1.04);Q.f1=P.f1*l/(P.f1+P.f2);Q.f2=P.f2*l/(P.f1+P.f2);return Object.assign(P,{fx:lp(P.fx,Q.fx,w),fy:lp(P.fy,Q.fy,w),f1:lp(P.f1,Q.f1,w),f2:lp(P.f2,Q.f2,w)})};f.pas=f0.pas;
  return{id:'fin',g:'Fin',lab:'Ils montent ensemble',len:14.6,beats:[],plantes:[[-9,7.8+S,B0]],barreFond:2,bl:()=>2,sec:[[.12,6],[T1,14]],marches:marche3,nuit:t=>ez(S01(t,13.1,1.4)),K,f,secP:f0.pas.filter(q=>(q.k||1)>=1).map(q=>[q.t,1.5*q.k*q.k]),
- vieuxDevant:()=>true,vieux(c,t,X,amb){if(!sousBras(t))vh(c,t,amb)},dos(c,t){if(sousBras(t))vh(c,t,t+3)},
+ vieuxDevant:()=>true,vieux(c,t,X,amb){if(!sousBras(t)&&!(devant&&t>6.2))vh(c,t,amb)},/* dans la cinématique, la main se pose derrière ses épaules : il reste entier à l'image */mil(c,t){if(devant&&t>6.2)vh(c,t,t+3)},dos(c,t){if(sousBras(t))vh(c,t,t+3)},
  sol(c,t){fissure(c,KN+30,HY+8,150,ez(S01(t,T1,.16)),71)},
  dev(c,t,X){/* il se vide en poussant sur sa barre : la cendre coule de son dos et de ses épaules */{const k=S01(t,1.8,.3)*(1-S01(t,3.4,.7));if(k>0)for(const [f,dx,w] of [['ep',16,2.2],['ep2',-16,1.8],['dos',30,2.4]]){const q=X.G[f],y=q[1]+46;D5.coulee(c,q[0]+dx,y,Math.max(20,(HY-y)*Math.min(1,(t-1.8)*2)),t,dx,w*k)}}
   /* le genou fend la dalle, la voûte lâche sa cendre */poussiere(c,t,T1,10,7);CD.bouffee(c,KN+20,HY+10,t-T1,240,74,81,{dur:1.6,n:40});CD.bouffee(c,KN-110,HY+10,t-T1-.08,120,36,83,{vx:-110,dur:1.4,n:20});eclats(c,KN+10,HY-150,t-T1,7,85,{k:.7})}}};

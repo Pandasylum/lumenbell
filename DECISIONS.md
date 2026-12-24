@@ -213,4 +213,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 phase III : la silhouette du vieil homme s'efface à chaque rage, le géant finit seul avec son lumen · docs/decisions/2026-12-24-c5-silhouette.md
 - 2026-12-24 · C5, fin de la phase III : la silhouette ne revient pas, le lumen de l'ami s'éteint dans sa lanterne · docs/decisions/2026-12-24-c5-fin-lumen.md
 - 2026-12-24 · C5 phase I : la lanterne absorbe la riposte, puis L'Argenté lui-même est vulnérable et visé · docs/decisions/2026-12-24-c5-percer-argente.md
+- 2026-12-24 · C5 : l'éveil du géant fixe le niveau de toutes les cinématiques, et le dernier contre doit blesser à l'image · docs/decisions/2026-12-24-c5-niveau-cinematiques.md
 - 2026-12-24 · C5 : sorts mécaniques enchaînés en combos comme au C2, pauses fixes vif / moyen / lourd, aucune variante · docs/decisions/2026-12-24-c5-combos.md

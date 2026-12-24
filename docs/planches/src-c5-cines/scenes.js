@@ -34,7 +34,7 @@ const pFin1=()=>{const p=pFin(),V=SU,R0={x:700,Y:460,s:.95},q=o=>({...R0,...o}),
    dos(c,t,X){if(t<TG)return dos0.call(p,c,t,X);if(t<V.prend)p.crosse(c,t);const P=g(t);p.sansA=t>=V.prend;GT.draw(c,P,t+3,{pieds:P.pieds,milieu:t>=V.prend?c=>corps(c,t,P):0});for(const z of g.pas){const d=t-z.t;if(z.t>TG&&d>0&&d<1)CD.bouffee(c,z.x-10,HY+9,d,62,20,(z.t*10|0)%90,{dur:.7,n:8})}}})};
 
 /* ================= Phase II ================= */
-const pFin2b=()=>{const p=pFin2();
+const pFin2b=()=>{const p=pFin2(1);
   const sol=p.sol;return ajoute(p,{nuit:null,len:14.4,
    /* ce que les rages ont laissé : la dalle arrachée, la cendre des marches */sol(c,t,X){[504,452,...(NIV==='facile'?[]:[470])].forEach((x,i)=>plaie(c,x,1,i>1?46:60));sol.call(p,c,t,X)},
    dev:(d=>function(c,t,X){if(NIV==='difficile'){D5.congere(c,-60,150,HY+18,26,.62,91,1);D5.congere(c,980,1120,HY+20,30,.6,93,1)}d.call(p,c,t,X)})(p.dev)})};
@@ -80,26 +80,26 @@ const pFin3b=()=>{const N=FN,p=pFin3(1),pen=(x,P,L,o)=>tient(E5(LM,{x,rot:-.38,d
   return ajoute(p,{K,cam:t=>{const q=cam(t);return[q.k,q.x,q.y]},
    dev(c,t,X){d0.call(p,c,t,X);
     /* la lanterne du vieil homme, un instant */const l=lan(t);if(l>.01){CA.lueur(c,320,430,210,.5*l);K5.lanterne(c,320,430,.9,l,{a:0,halo:1})}
-    /* son lumen quitte la poitrine du géant */if(t>LU.sort&&t<LU.entre+.15){const h=X.Gt(LU.sort).coeur,w=ez(S01(t,LU.sort,1.2)),at=s=>{const w=ez(S01(s,LU.sort,1.2)),z=lum(Math.max(s,LU.main));return[lp(h[0],z.x,w)+Math.sin(s*2.1)*4,lp(h[1],z.y,w)-46*Math.sin(PI*w)+Math.sin(s*2.9)*4]},q=at(t),a=S01(t,LU.sort,.35)*(1-S01(t,LU.entre-.1,.25)),b=1+.1*Math.sin(t*4.2);
+    /* son lumen quitte la poitrine du géant */if(t>LU.sort&&t<LU.entre+.15){const h=X.Gt(LU.sort).coeur,w=ez(S01(t,LU.sort,1.2)),at=s=>{const w=ez(S01(s,LU.sort,1.2)),z=lum(Math.max(s,LU.main));return[lp(h[0],z.x,w)+Math.sin(s*2.1)*4,lp(h[1],z.y,w)-46*Math.sin(PI*w)+Math.sin(s*2.9)*4]},q=(p.at=at)(t),a=S01(t,LU.sort,.35)*(1-S01(t,LU.entre-.1,.25)),b=1+.1*Math.sin(t*4.2);
      const G=[];for(let i=0;i<34;i++){const v=(H2(i,1)+t*.9)%1,z=at(t-.05-v*.9);if(t-.05-v*.9<LU.sort)continue;G.push([z[0]+(H2(i,2)-.5)*16*v,z[1]+(H2(i,3)-.5)*16*v+v*8,(2.6-2*v)*H2(i,4)+.5,i+t])}c.save();c.globalAlpha*=a;CD.grains(c,G,1,.85);CA.lueur(c,q[0],q[1],110*b,.55);CA.lueur(c,q[0],q[1],24*b,1);c.fillStyle='#fff';c.beginPath();c.arc(q[0],q[1],4.2*b,0,TAU);c.fill();c.restore()}
     /* un fil de fumée claire */{const d=t-LU.noir+.35;if(d>0&&d<3){const L=[];for(let i=0;i<=16;i++){const v=i/16*cl(d/1.1);L.push([320+Math.sin(v*7-t*1.6)*12*v,412-v*150])}c.save();c.globalAlpha*=S01(d,0,.3)*(1-S01(d,1.4,1.5));for(const [w,a] of [[11,.1],[5,.2],[1.8,.5]])ligne(c,L,T('argent',.9,a),w);c.restore()}}}})};
 
 /* ================= la liste ================= */
 const NO={e1:"L'Argenté",e2:'Le Désenchaîné',e3:"L'Argenté et le Désenchaîné",pas:'Cendre-Argent'};
 const LISTE=[
- {id:'e1',g:'Phase I',lab:'Entrée',f:pEntree,r:rendre,noir:[.7,0],nom:[5.2,'Phase I'],cam:[[0,1.5,730,330],[2.3,1.42,716,326],[4.4,1,480,270]],son:[['p1',1.9,1]]},
- {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t)),noir:[0,.9],lien:1,cam:CAM_EV,son:SON_EV},
- {id:'e2',g:'Phase II',lab:'Entrée',f:pEntree2,r:rendre2,noir:[.8,0],nom:[5.4,'Phase II'],cam:[[0,1.28,800,300],[3.2,1.24,800,300],[5.2,1,480,270]],son:[['p2',3.1,1]]},
- {id:'f2',g:'Phase II',lab:'Fin',f:pFin2b,r:rendre2,noir:[0,1.3],lien:1,cam:[[0,1.12,640,300],[1.4,1.12,640,300],[4.4,1.22,730,330],[8.6,1.22,740,320],[10.6,1,480,270]],son:[]},
- {id:'e3',g:'Phase III',lab:'Entrée',f:pEntree3,r:rendre3,noir:[.8,0],nom:[5.0,'Phase III'],cam:[[0,1.32,620,330],[2.4,1.28,620,320],[4.7,1,480,270]],son:[['p3a',3.4,1]]},
- {id:'pas',g:'Phase III',lab:'Passage vers Cendre-Argent',f:pPassage,r:rendre3,noir:[0,0],nom:[15.9,'Phase III'],cam:[[0,1,480,270],[2.2,1.06,520,290],[4.6,1.12,500,300],[7.2,1.3,440,330],[PS.plein,1.32,520,310],[PS.plein+1.6,1.42,520,320],[PS.leve-.3,1.36,540,310],[PS.lame+.5,1,480,270]],son:[['passage',2.2,1],['p3b',15.4,1]]},
- {id:'f3',g:'Phase III',lab:'Fin',f:pFin3b,r:rendre3,noir:[0,1.4],son:[['outro',3.2,1]]}];
+ {id:'e1',g:'Phase I',lab:'Entrée',f:sEntree1,r:rendreFilm,noir:[.7,0],nom:[9.1,'Phase I'],cam:t=>cadre(CAM_E1,t),son:[['p1',3.25,1],...SON_E1]},
+ {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t-DEC)),noir:[0,.9],lien:1,cam:t=>cadre(CAM_EV,t-DEC),son:SON_EV},
+ {id:'e2',g:'Phase II',lab:'Entrée',f:sEntree2,r:rendreFilm,noir:[.8,0],nom:[9.8,'Phase II'],cam:t=>cadre(CAM_E2,t),son:[['p2',4.75,1],...SON_E2]},
+ {id:'f2',g:'Phase II',lab:'Fin',f:sFin2,r:rendreFilm,noir:[0,.9],lien:1,cam:t=>cadre(CAM_F2,t),son:SON_F2},
+ {id:'e3',g:'Phase III',lab:'Entrée',f:sEntree3,r:rendreFilm,noir:[.8,0],nom:[10.0,'Phase III'],cam:t=>cadre(CAM_E3,t),son:[['p3a',5.9,1],...SON_E3]},
+ {id:'pas',g:'Phase III',lab:'Passage vers Cendre-Argent',f:sPassage,r:rendreFilm,noir:[0,0],nom:[20.3,'Phase III'],cam:t=>cadre(CAM_PS,t),son:[['passage',5.6,1],['p3b',19.3,1],...SON_PS]},
+ {id:'f3',g:'Phase III',lab:'Fin',f:sFin3,r:rendreFilm,noir:[0,1.4],lien:1,cam:t=>cadre(CAM_F3,t),son:[['outro',6.0,1],...SON_F3]}];
 /*SEUL*/
 const JEUX={};let AUX=null,niveau='normal';
 /* un plan par difficulté, fabriqué à la demande */
 const film=i=>{const L=JEUX[niveau]||(JEUX[niveau]=[]);if(!L[i]){NIV=niveau;const p=LISTE[i].f();p.beats=[];p.ouv=null;p.sec=(p.sec||[]).filter(s=>present(s[0]));L[i]=p}return L[i]};
 const noirDe=(S,p,t)=>{const [a,b]=S.noir;return Math.max(a?1-S01(t,.1,a):0,b?S01(t,p.len-b-.15,b):0)};
-function dessine(c,i,t,o){o=o||{};const S=LISTE[i],p=film(i);NIV=niveau;c.save();c.beginPath();c.rect(-120,0,1200,540);c.clip();c.save();if(S.cam){const [k,x,y]=cadre(S.cam,t);if(k>1.001){c.translate(480,270);c.scale(k,k);c.translate(-x,-y)}}S.r(c,p,t,t+3);c.restore();
+function dessine(c,i,t,o){o=o||{};const S=LISTE[i],p=film(i);NIV=niveau;c.save();c.beginPath();c.rect(-120,0,1200,540);c.clip();c.save();if(S.cam){const [k,x,y]=typeof S.cam==='function'?S.cam(t):cadre(S.cam,t);if(k>1.001){c.translate(480,270);c.scale(k,k);c.translate(-x,-y)}}S.r(c,p,t,t+3);c.restore();
  /* le nom du boss, au composant du jeu */if(S.nom&&!o.nu){const u=t-S.nom[0],f=ez(S01(p.len-.15-t,0,.5));if(u>0&&f>0){c.save();c.globalAlpha=f*ez(S01(u,0,.35));const g=c.createLinearGradient(0,90,0,280);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-120,90,1200,190);c.globalAlpha=f;c.translate(0,-46);/* plus haut : la cloche du filet ne se pose sur aucune tête */LB.nomPhase(c,u,S.nom[1],NO[S.id],LB.CH_COL[5]);c.restore()}}
  const n=ez(noirDe(S,p,t));if(n>0){c.globalAlpha=n;c.fillStyle=NOIR;c.fillRect(-120,0,1200,540);c.globalAlpha=1}
  /* bandes : elles viennent en .35 s et se retirent avant le combat */const b=BANDE*(S.noir[0]?1:ez(S01(t,0,.35)))*(S.noir[1]?1:ez(S01(p.len-.05-t,0,.4)));if(b>0&&!o.nu){c.fillStyle='#000';c.fillRect(-120,0,1200,b);c.fillRect(-120,540-b,1200,b)}c.restore()}
