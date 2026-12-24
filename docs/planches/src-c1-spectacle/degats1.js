@@ -1,6 +1,6 @@
 {const {HZ,lp,TAU}=LB.grands;
 /* ---------- le sommet garde la trace des gros contres (Kevin, 24 déc. : « marque-le visuellement ») ----------
-   CFK.deg : 0 intact, 1 après la rage (dalles soulevées et brûlées sous lui), 2 après l'ultime (créneaux arrachés, toit du beffroi mis à nu, bannière déchirée, rebord cassé).
+   CFK.deg : 0 intact, 1 après la rage (dalles enfoncées sous lui), 2 après l'ultime (créneaux arrachés, toit du beffroi mis à nu, bannière déchirée, rebord cassé).
    Le décor abîmé est cuit une fois par état, comme le décor neuf : rien de plus à dessiner pendant le combat. */
 const ABIME={1:{698:1},2:{468:1,514:2,560:2,606:2,652:1,698:2,790:1,836:2,882:2,928:1}};
 CFK.deg=0;CFK.dg={
@@ -19,7 +19,6 @@ CFK.deg=0;CFK.dg={
    poly(c,[Q[3],Q[2],[Q[2][0],Q[2][1]+3+3*k],[Q[3][0],Q[3][1]+3+3*k]],'#2a2753');poly(c,Q,['#6d68a2','#5a5790','#7c76ae','#4d4a80'][i%4]);if(l>.3)poly(c,Q,'rgba(236,214,242,'+.2*l+')');
    /* fendue en deux */if(h>.45){const a=pt([lp(q[0][0],q[1][0],.3+.4*HZ(i,6)),q[0][1]]),b=pt([m+8*(HZ(i,7)-.5),y+2]),e=pt([lp(q[3][0],q[2][0],.25+.5*HZ(i,8)),q[2][1]]);c.strokeStyle='#100d26';c.lineWidth=1.8;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(e[0],e[1]);c.stroke()}
    c.strokeStyle='rgba(246,236,255,'+(.3+.3*l)+')';c.lineWidth=1.1;c.beginPath();c.moveTo(Q[0][0]+1,Q[0][1]+.4);c.lineTo(Q[1][0]-1,Q[1][1]+.4);c.stroke()});
-  /* brûlé par la fonte, qui a refroidi en croûte dans les joints */{c.save();c.translate(cx,411);c.scale(1,.2);const G=c.createRadialGradient(0,0,20,0,0,190);G.addColorStop(0,'rgba(22,8,16,.82)');G.addColorStop(.55,'rgba(28,10,20,.6)');G.addColorStop(1,'rgba(24,10,28,0)');c.fillStyle=G;c.fillRect(-200,-200,400,400);c.restore()}
   c.restore();if(n<2)return;
   /* pierres du parapet tombées sur les dalles */[[548,371,.8,.1],[571,374,1,-.3],[624,372,.9,.5],[642,377,.7,0],[590,384,1.1,.2],[846,372,1,-.2],[872,376,.8,.4],[899,371,1,.1],[925,386,1.2,-.4],[528,380,.6,.6]].forEach(([x,y,s,a],i)=>this.pierre(c,x,y,s,a,i));
   /* le rebord : un morceau est parti dans le vide, avec ses glaçons */{const A=[[650,453],[657,447],[668,449],[676,441],[688,444],[699,436],[714,441],[727,438],[738,445],[752,442],[763,449],[776,446],[790,453]],H=(q,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(648,q);A.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(792,q);c.fill()};H(472.6,'#100e26');

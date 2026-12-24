@@ -6,9 +6,9 @@ const SP=(()=>{const {X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre}=DEF,rn=k3rnd,S={}
  const vrai=Math.random;let gr=7;const seme=n=>{gr=n;Math.random=()=>{gr=(gr+0x6D2B79F5)>>>0;let t=gr;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
  /* le jeu rejoué : init prépare le combat, puis il avance par pas de 1/60 jusqu'à l'instant demandé */
  let jeu=null;
- function rejoue(k,v,init,o={}){const pas=o.pas||1/60;if(!jeu||jeu.k!==k||v<jeu.t-1e-6){seme(o.g||7);jeu={k,t:0};if(o.suit)o.suit(0);init();net();image()}
+ function rejoue(k,v,init,o={}){const pas=o.pas||1/60;if(!jeu||jeu.k!==k||v<jeu.t-1e-6){seme(o.g||7);window.__t+=1e4;jeu={k,t:0};if(o.suit)o.suit(0);init();net();image()}
   let n=0;while(jeu.t+pas<=v+1e-6){if(o.garde)o.garde();avance(pas);jeu.t+=pas;if(o.suit)o.suit(jeu.t);if(++n%6===0)image()}if(o.suit)o.suit(v);image()}
- const avance=dt=>{if(R)rStep(dt);else if(Q)qStep(dt);else step(dt)},image=()=>{if(R)renderR();else if(Q)renderQ();else render()};
+ const avance=dt=>{window.__t+=dt*1000;if(R)rStep(dt);else if(Q)qStep(dt);else step(dt)},image=()=>{if(R)renderR();else if(Q)renderQ();else render()};
  const oublie=()=>{jeu=null};
  /* pare tout seul : mêmes gestes que le joueur parfait */
  const pare=()=>{const s=R||Q||G;if(!s||s.mode!=='play')return;s.php=4;const a=s.atk,p=s.pl;if(s===G){const b=s.boss;if(b.s==='fy_t'?b.t>T.fyt-.05:!['idle','fy_roar','fy_gap','rk_t','orb','fl_stab','hurt','stagger','rebound'].includes(b.s)&&(p.s==='ready'||p.s==='act')){p.s='act';p.t=.04}}else if(a&&a.hits){const h=a.hits.find(h=>!h.done);if(h&&h.at-a.t<.12&&(p.s==='ready'||p.s==='act'||p.s==='recover')){p.s='act';p.t=.05}}};

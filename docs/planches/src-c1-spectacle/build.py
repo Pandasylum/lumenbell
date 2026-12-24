@@ -4,7 +4,7 @@ Lit le dépôt, n'écrit que la sortie. Usage : python3 build.py <sortie.html> [
 import sys,re,base64,gzip
 from pathlib import Path
 H=Path(__file__).resolve().parent;R=H.parents[2];rd=lambda f:(H/f).read_text(encoding='utf-8')
-PRE="<script>window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;try{localStorage.setItem('lb-lang','fr')}catch(e){}for(const t of ['resize','orientationchange'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);for(const t of ['keydown','keyup','pointerdown','touchstart','mousedown'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true)</script>"
+PRE="<script>/* horloge de la planche : les éclats de parade suivent la barre, la pause et le ralenti */window.__p0=performance.now.bind(performance);window.__t=1e6;performance.now=()=>window.__t;window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;try{localStorage.setItem('lb-lang','fr')}catch(e){}for(const t of ['resize','orientationchange'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);for(const t of ['keydown','keyup','pointerdown','touchstart','mousedown'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true)</script>"
 A="const CN3={";F='LB.loop.add(frame);\n})();'
 SCENES=['outils.js']+[f'scene{i}.js' for i in range(1,7) if (H/f'scene{i}.js').exists()]+['page1.js','barre.js']
 s=(R/'site/ch1/index.html').read_text(encoding='utf-8')

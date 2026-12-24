@@ -63,6 +63,8 @@ const rage1=l=>()=>{SP.p1();G.bhp=l;calme();startFury(l)};
 duo('deco1',8.6,4.3,rage1(5),rage1(1),'pont',(t,on)=>{deg=on?(t<M1[0]-.02?0:t<M1[1]-.02?1:2):0});
 const rage2=()=>{SP.p2();Q.bhp=5;calme();qRage(2.2,'rand')};
 duo('deco2',8.4,4.3,rage2,rage2,'fond',(t,on)=>{degF=on?(t<M2[0]?0:t<M2[1]?1:2):0});
-/* le Clocher attend les nouveaux contres du Colosse (Kevin, 24 déc. 22 h 08 UTC : les deux premiers sont refusés, le feu ne le blesse pas) */
+/* le Clocher : l'état laissé par les contres de rage puis d'ultime (degats1.js, fil des contres finaux) */
+const tour=k=>()=>{SP.p3();calme();rLaunch(k)};
+duo('deco3',8,4,tour('greatsword'),tour('charge'),'tour',(t,on)=>{CFK.deg=on?(t<4?1:2):0});
 AV.fondMarque=n=>{degF=n};
 }
