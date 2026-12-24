@@ -518,3 +518,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Tutoriel : pour apprendre à tenir, on voit maintenant la vague de larmes de la Voix passer par-dessus le dôme.
 - 24 déc. 2026 · Chapitre I, Clocher : le souffle du Colosse sort de sa gueule et traverse la cour jusqu'au Veilleur, au lieu d'apparaître d'un coup devant lui.
 - 24 déc. 2026 · Sur le téléphone, l'icône du jeu montre le Veilleur en grand, sans le titre.
+- 24 déc. 2026 · Chapitre I : à la fin des phases I et II, le combat s'enchaîne avec la défaite du Colosse d'un seul mouvement, sans image qui saute.
