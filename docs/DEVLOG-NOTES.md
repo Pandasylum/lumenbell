@@ -504,3 +504,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Le souffle de feu du Colosse est un sort rapide : il vient plus vite, la garde tient moins longtemps, et le bouclier se brise si tu le lèves trop tôt.
 - 24 déc. 2026 · Un coup reçu n'en entraîne plus un autre malgré toi (grêle de braise, morse du Phare, boule du chef), et les vagues de la Voix ne se croisent plus.
 - 24 déc. 2026 · Un double appui sur « Commencer » ne te renvoie plus au début du Chapitre I.
+- 24 déc. 2026 · Accueil : le bouton Commencer n'apparaît plus gris avant de prendre son habillage.
