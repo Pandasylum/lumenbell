@@ -201,3 +201,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Version démo à part, coupée après la phase I du II, écran d'achat → docs/decisions/2026-12-24-version-demo.md
 - 2026-12-24 · C2 : le Veilleur entre en phase III derrière la coque proche, cloche tombée dégagée ; l'ancre au sol de la phase II a son épaisseur et son ombre · docs/decisions/2026-12-24-c2-arrivee-ancre.md
 - 2026-12-24 · Icône Android : dessin 60 % plus grand, sans titre ; celle du .exe ne change pas · docs/decisions/2026-12-24-icone-app.md
+- 2026-12-24 · Tutoriel : « Tenir » montre la vague de la Voix à la place du rayon du Phare · docs/decisions/2026-12-24-tutoriel-tenir.md

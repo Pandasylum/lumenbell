@@ -9,4 +9,4 @@ Construite par `LB_DEMO=1 python3 build/build_site.py` dans `build/out/demo/` (r
 
 Chapitre II : les sources ne changent pas. Au build de la démo, `build/demo-c2/coupe.mjs` retire les fichiers des phases II et III et de l'outro, puis tout ce que la Voix n'appelle plus (code, dessins, textes) ; leurs sons partent aussi. Le contrôle fait échouer le build s'il en reste.
 - L'ombre du Phare (menu) et celle du Sans-nom (intro) y sont deux images noires (`tools/demo-cuire.js`, à relancer si le build le demande).
-- L'Épreuve de l'eau reste fermée (elle enchaîne les trois phases), les hauts faits des phases II et III n'y sont pas, ni la leçon « tenir » du Tutoriel (sa scène montre les récifs et le Phare).
+- L'Épreuve de l'eau reste fermée (elle enchaîne les trois phases), les hauts faits des phases II et III n'y sont pas.

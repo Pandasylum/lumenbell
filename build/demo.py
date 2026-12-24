@@ -19,7 +19,6 @@ C2_DIR = ROOT / "build/demo-c2"
 C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!dessin)|49-(?!sur-dome)|51-(phare|fond)-|81-|83-cine-(plans-)?outro|86-cine-(ancien|phare|fond)|88-)")
 C2_FEATS = {"2-eye", "k-mirror", "2-miroir"}   # hauts faits du II que sa phase I permet de gagner
 C2_NOMS = r"Rust Elder|Ancien de Rouille|Bottomless|Sans-Fond|The Reefs|Les récifs|sur les récifs|on the reefs|The Hold|in the Hold|[Ll]a cale\b|Bell storm|Tempête de cloches|Rising tide|Marée montante|Funeral toll|Glas funèbre"
-TUTO_OUT = {"hold"}   # « tenir » : sa scene du Tutoriel montre les recifs et le rayon du Phare (phase III) ; le geste s'apprend devant la Voix
 OUT = ROOT / "build/out/demo"
 SECRETS = r"umbryn|grand blanc|great white|shark|requin|megalodon|tour centrale|central tower"
 removed = set()      # tout ce que cut() a retire : control() verifie qu'aucune de ces lignes ne reste
@@ -35,10 +34,6 @@ def _drop(s, pat, new="", n=1):
 
 def _out(n):
     return int(n) not in KEEP
-
-
-def _tuto_out(i, ch):
-    return _out(ch[i]) or i in TUTO_OUT
 
 
 def c2_sources():
@@ -121,7 +116,7 @@ def cut(s):
     # Tutoriel : les gestes qu'un chapitre absent ouvrirait ne sont plus proposes
     ch = dict(re.findall(r"(\w+):(\d)", re.search(r"ch:\{([^}]*)\},\s*/\* chapitre qui ouvre", s).group(1)))
     ids = re.search(r"LB\.TUTO_T=\{ids:\[([^\]]*)\]", s).group(1).replace("'", "").split(",")
-    s = _drop(s, r"LB\.TUTO_T=\{ids:\[[^\]]*\]", "LB.TUTO_T={ids:[%s]" % ",".join(f"'{i}'" for i in ids if not _tuto_out(i, ch)))
+    s = _drop(s, r"LB\.TUTO_T=\{ids:\[[^\]]*\]", "LB.TUTO_T={ids:[%s]" % ",".join(f"'{i}'" for i in ids if not _out(ch[i])))
     if not hub:
         return cut_c2(s) if "id:'ch2',old:" in s else s
     # hub : tours, leurs elements, et les scenes du Tutoriel qui montrent un autre chapitre
@@ -132,7 +127,7 @@ def cut(s):
             else:
                 s = _drop(s, r",?\n  \{n:%d,title:'[^\n]*?\}\}(?=,?\n)" % n_)
     for i in ids:
-        if _tuto_out(i, ch):
+        if _out(ch[i]):
             pat = r"^ +%s:\{im:.*?(?=^ +\w+:\{im:|^const VX=)" % i
             last = re.search(pat, s, re.S | re.M)
             s = _drop(s, pat, "};\n" if last and s.startswith("const VX=", last.end()) else "")   # la derniere scene ferme la table
@@ -165,7 +160,7 @@ def images():
     ch = dict(re.findall(r"(\w+):(\d)", re.search(r"ch:\{([^}]*)\},\s*/\* chapitre qui ouvre", tuto).group(1)))
     out = set()
     for m in re.finditer(r"^ +(\w+):\{im:'(\w+)'(?:,autres:\[([^\]]*)\])?", js, re.M):
-        if not _tuto_out(m[1], ch):
+        if not _out(ch[m[1]]):
             out |= {m[2], *re.findall(r"\w+", m[3] or "")}
     assert out, "demo : scenes du Tutoriel introuvables"
     return out
