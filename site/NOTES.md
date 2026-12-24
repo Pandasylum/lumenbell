@@ -32,3 +32,6 @@ Grand écran : `HUB_T.affiche`, `affiche()`, `placeTitre()` (`10-hub.js`), `bast
 
 ## 24 déc. 2026 · Terrain d'entraînement
 `src/js/09-cour.js` : `ENTRAINE.ouvre(id)`, `ferme()`, `ouvert()`, `vers(id)` ; ouvert, le hub ne dessine plus et se tait. `09-cour-jeu.js` (`COUR` : règles, temps dans `T`), `-decor` (`COUR_D`), `-chats`, `-mannequin`, `-jeune`, `-son` (`COUR_SON`). Sons dans `src/sounds/cour/`, paquet `site/sounds/cour.js` chargé à l'ouverture. Changer de geste garde le temps de la cour (chats, corbeau). Test `tests/cour.js`. Décision `docs/decisions/2026-12-24-entrainement.md`.
+
+## 24 déc. 2026 · Bouton « Commencer » gris au chargement
+Le cadre du bouton (`LB.FRAME_CSS`) n'est posé qu'à la fin du script : le filet CSS de `#gate` passe de 0,8 à 10 s pour ne plus le montrer avant. Chargement normal inchangé (`lb-fonts`).
