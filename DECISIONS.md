@@ -195,4 +195,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Tableau des temps des sorts, C1 à C4 : page où Kevin change un temps, revoit le sort et copie ses changements · docs/decisions/2026-12-24-tableau-des-temps.md
 - 2026-12-24 · Rythme commun à tous les chapitres : 2,4 s après un contre, 1,2 s après un raté, 0,9 s entre deux coups d'un sort, même étourdissement ; souffle du C1 rapide à garde réduite, annonces de la Voix raccourcies · docs/decisions/2026-12-24-rythme-commun.md
 - 2026-12-24 · Cour d'entraînement : Vharos plus jeune surveille le novice au pied de la tour, réagit à ses gestes, ne parle pas et ne sursaute jamais · docs/decisions/2026-12-24-vharos-cour.md
+- 2026-12-24 · Esquive : le Veilleur recule et revient par vrais pas, deux petits appuis avant sa garde, bottes qui ne glissent plus ; durée, distance et fenêtre inchangées · docs/decisions/2026-12-24-esquive-jambes.md
 - 2026-12-24 · Accessibilité : sous la ligne touchée, une petite boucle montre l'effet du réglage (hub et chapitres) · docs/decisions/2026-12-24-apercu-accessibilite.md

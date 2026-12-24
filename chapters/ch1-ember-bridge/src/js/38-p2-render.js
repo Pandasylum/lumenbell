@@ -411,12 +411,12 @@ function drawHero2(){
   /* le Veilleur commun (LB.drawWatcher), corps réduit pendant la chute dans le puits ; la phase donne sa géométrie */
   const c2=Q.cn,hitk=c2?qBeamAl(c2):0;
   const sk=qSideK(),pose=c?'counter':sk>0?'dodgeSide':p.s==='hurt'?'hurt':p.s==='down'?'fall':'idle';
-  const opt={k:sk,dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
+  const opt={k:sk,recul:-DG.side.dx-44*Math.sin(DG.side.rot),dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
   if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
-  if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;LB.drawWatcher(ctx,h.x+DG.side.gx,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
+  if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;ctx.translate(DG.side.gx,0);LB.drawWatcher(ctx,h.x,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
   LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);
 }
 function drawFx2(){

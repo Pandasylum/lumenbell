@@ -71,6 +71,11 @@ LB.WATCHER_T={
     swing:{k:.0032,max:.32,w:13,z:.32}},
     /* inertie de la lanterne : quand la main va vite, la lanterne penche à l'opposé (k rad par px/s, max rad), puis revient comme un
        ressort (pulsation w rad/s, amortissement z) ; rien en mouvement réduit */
+  /* pas de l'esquive de côté : temps de l'aller (0 à 1) puis du retour (1 à 2) ; ar, av = [levée, posé] de la botte arrière et de la botte avant,
+     baton = le talon du bâton ; pose = où la botte se pose (px, autour de sa place), au recul puis au retour ; leve = hauteur des pas (px) ;
+     cale = petits appuis après le retour (s depuis la retombée), h = leur levée (px) ; recul = distance par défaut (px) */
+  pas:{recul:48,ar:[[0,.55],[1.38,2]],av:[[.2,.88],[1,1.74]],baton:[[.06,.7],[1.12,1.86]],pose:{ar:[-6,-9],av:[5,3]},leve:{ar:[5,6],av:[4,7],baton:5},
+    cale:{av:[.02,.13],ar:[.1,.23],h:4.5,fin:.32}},
   moves:{orb:{T:1.1,dur:2.4},lunge:{T:.68,dur:2.2},ring:{T:.85,dur:2.2},halo:{T:.9,dur:2.6}}
     /* poses orbe, élan, bague, halo : T = instant où la lumière part ou frappe, dur = durée totale (s, depuis le début de la pose) */
 };
@@ -164,10 +169,20 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     o.mx=1.6*Math.sin(t*1.1);o.my=1.6*r;o.mf=v?.95:.12+.08*r;o.lampe=.09*Math.sin(t*2.9-1.2);o.flamme=1+.07*Math.sin(t*11);return o}
   /* riposte : fente, deux mains, tout le poids dans la botte avant */
   function estocA(k,t){const o=A0();o.q=-.06+.24*k;o.iy=1-.09*k;o.tete=.07*k;o.deux=1;o.cnt=1;o.cape=.3*k;o.capeUp=.06*k;o.vent=1+2.5*k;o.lampe=-.18*k;o.by=2*k;return o}
-  /* esquive de côté : ramassé, bond, la botte arrière cherche le sol */
-  function dodgeA(acc,air){const o=A0();
-    o.y=-20*air;o.iy=1-.16*acc+.05*air;o.ix=1+.06*acc-.03*air;o.q=.05*acc;o.cape=-.22*air;o.capeUp=-.22*air;o.vent=1+2*air;o.lampe=.35*air;o.bras=.14*air;o.tete=.1*acc+.08*air;
-    o.pr=-12*air;o.lr=-3*air;o.pv=9*air;o.lv=5*air;return o}
+  /* plongée d'esquive : ramassé */
+  function dodgeA(acc){const o=A0();o.iy=1-.16*acc;o.ix=1+.06*acc;o.q=.05*acc;o.tete=.1*acc;return o}
+  /* esquive de côté, en quatre appuis : la botte arrière va chercher le sol, l'autre pousse puis la rejoint ; au retour, l'avant part et l'arrière suit.
+     Une botte posée ne glisse pas : sa place est calculée au sol, le corps passe au-dessus. k = recul du corps (0 à 1), sens = -1 au retour, R = recul (px, repère du Veilleur) */
+  function pasA(k,sens,R){const o=A0(),P=W.pas,a=2*Math.asin(cl(k))/PI,w=sens<0?2-a:a,D=R*cl(k),
+      pied=(n,l)=>{const s=P[n],i=w<s[1][0]?0:1,u=(w-s[i][0])/(s[i][1]-s[i][0]),p=l?P.pose[n]:[0,0],A=i?-R+p[0]:0,B=i?p[1]:-R+p[0],v=cl(u);return{x:A+(B-A)*ez(v)+D,h:arc(v),v,i}},
+      r=pied('ar',1),f=pied('av',1),b=pied('baton',0),air=Math.min(r.h,f.h),recoit=arc((w-.5)/.95),part=arc(w/.4),retour=arc((w-1.05)/.95);
+    o.pr=r.x;o.lr=P.leve.ar[r.i]*r.h;o.pv=f.x;o.lv=P.leve.av[f.i]*f.h;
+    /* bottes : la pointe pousse et cherche le sol en reculant ; au retour, l'avant se pose par le talon et l'arrière pousse */
+    o.an=r.i?.55*arc(cl((w-1.2)/.6)):.3*r.h;o.av=f.i?-.3*arc(cl(f.v*.5+.5*f.v*f.v)):.5*arc(cl((w-.05)/.6));
+    o.talon=[b.x,-P.leve.baton*b.h];o.til=.05*b.h*(b.i?1:-1);
+    o.iy=1-.07*part-.12*recoit-.045*retour;o.ix=1+.03*recoit;o.by0=-2.5*air;
+    o.q=.06*part+.07*recoit+.13*retour;o.tete=.06*recoit+.05*retour-.04*part;
+    o.cape=-.18*(sens<0?.4:1)*arc(cl(w/1.1));o.capeUp=-.1*air;o.vent=1+1.6*k;o.lampe=.25*Math.sin(PI*w);return o}
   const MOVES={
     orb:t=>{const o=A0(),T=W.moves.orb.T,arm=ez(t/.55)*(1-ez((t-.9)/.14)),jet=ez((t-.95)/.16)*(1-ez((t-1.6)/.55)),rec=choc(t,T,.45,0);
       o.bras=-.34*arm+.46*jet;o.by=-9*arm;o.bx=-4*arm+9*jet;o.lean=-.09*arm+.13*jet-.05*rec;o.sy=1+.04*arm-.06*jet;o.tete=-.12*arm+.08*jet;o.x=-5*rec;
@@ -222,7 +237,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     for(let i=0;i<n*2;i++){const a=rot+i*PI/n,d=i%2?r*k*.62:r*(i%4?1:.72),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;if(!i)c.moveTo(px,py);else if(i%2)qx=px,qy=py;else c.quadraticCurveTo(qx,qy,px,py)}c.quadraticCurveTo(qx,qy,x+Math.cos(rot)*r*.72,y+Math.sin(rot)*r*.72);c.closePath();c.fill()}
   /* éclats projetés : t = secondes depuis le choc (vie W.anim.dust), v = vitesse, gv = gravité */
   function shards(c,x,y,t,n,cols,v,seed,gv){const D=W.anim.dust;if(t<0||t>D)return;let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-    for(let i=0;i<n;i++){const a=-PI*.5+(r()-.5)*4,sp=v*(.4+r()),px=x+Math.cos(a)*sp*t,py=Math.min(1.5,y+Math.sin(a)*sp*t+gv*t*t),d=(3+r()*7)*ZR*(1-t/D),q=r()*6+t*9;
+    for(let i=0;i<n;i++){const a=-PI*.5+(r()-.5)*4,sp=v*(.4+r()),px=x+Math.cos(a)*sp*t,py=Math.min(y+1.5,y+Math.sin(a)*sp*t+gv*t*t),d=(3+r()*7)*ZR*(1-t/D),q=r()*6+t*9;
       c.fillStyle=cols[i%cols.length];c.beginPath();c.moveTo(px+Math.cos(q)*d,py+Math.sin(q)*d);c.lineTo(px+Math.cos(q+2.2)*d,py+Math.sin(q+2.2)*d);
       c.lineTo(px+Math.cos(q+4)*d*.7,py+Math.sin(q+4)*d*.7);c.closePath();c.fill()}}
   /* derrière le Veilleur : la lanterne s'ouvre en gerbe (Lx, Ly) : longues lames de lumière effilées, puis un foyer peint au cœur */
@@ -269,9 +284,9 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(pose==='down')return downA(t);
     if(pose==='counter')return estocA(k,t);
     const acc=arc(u/(2*W.anim.crouch));
-    if(pose==='dodgeSide')return dodgeA(acc,arc(k)*(s.dir<0?.35:1));
+    if(pose==='dodgeSide')return pasA(k,s.dir,(o.recul||W.pas.recul)/((o.scale||1)*(o.body&&o.body.s||1)));
     if(pose==='hurt')return hurtA(u,t);
-    if(pose==='dodgeDown'){const A=dodgeA(acc,0),f=arc(k);A.cape=-.22*f;A.capeUp=-.22*f;A.vent=1+2*f;return A}
+    if(pose==='dodgeDown'){const A=dodgeA(acc),f=arc(k);A.cape=-.22*f;A.capeUp=-.22*f;A.vent=1+2*f;return A}
     return br===false?Object.assign(A0(),{vent:0}):idleA(t);
   }
   /* ombre du Veilleur au sol (menus et cinématiques), commune à tous les chapitres : x, y = ses pieds ; a = opacité */
@@ -783,7 +798,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(o.anim!==false){s=slot(c,o.id!=null?o.id:Math.round(x/64));const nf=t>s.lt+1e-6;
       if(t<s.lt-1e-6||t-s.lt>.25){s.pose=pose;s.t0=t;s.bl=null;s.ev.length=0;s.dir=0;s.lk=k;s.sw=s.sv=0;s.px=null}
       else if(nf&&pose!==s.pose){
-        if(s.fin&&!rm){const TO=W.anim.to;s.bl={f:s.fin,t0:t,d:TO[pose]!=null?TO[pose]:TO.def,cut:1,land:!!DODGE[s.pose]&&pose==='idle'}}
+        if(s.fin&&!rm){const TO=W.anim.to;s.bl={f:s.fin,t0:t,d:TO[pose]!=null?TO[pose]:TO.def,cut:1,land:!!DODGE[s.pose]&&pose==='idle',cale:s.pose==='dodgeSide'&&pose==='idle'}}
         if(DODGE[pose]&&!rm)s.ev.push([t,s.fin?s.fin.fx:0]);
         s.pose=pose;s.t0=t;s.dir=0;s.lk=k}
       else if(nf&&pose==='dodgeSide'){const dk=k-s.lk;if(dk>1e-4)s.dir=1;else if(dk<-1e-4){if(s.dir===1&&s.fin&&!rm)s.ev.push([t,s.fin.fx]);s.dir=-1}s.lk=k}
@@ -827,7 +842,10 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
         for(const [p,l] of[['pr','lr']])G[l]+=Math.min(1,Math.abs(F[p]-f[p])/6)*AP.leve*arc(e)}
       const r=b.land?arc((t-b.t0)/W.anim.land):0;
       if(r>0){if(G===F)G=Object.assign({},F);G.iy*=1-.13*r;G.ix*=1+.06*r;G.cape+=.2*r;G.capeUp+=.1*r;G.lampe-=.22*r}
-      if(e>=1&&(!b.land||t-b.t0>=W.anim.land))s.bl=null}
+      /* deux petits appuis, puis le bâton : il reprend sa garde sans que les bottes glissent */
+      if(b.cale){const C=W.pas.cale,q=t-b.t0;if(G===F)G=Object.assign({},F);
+        for(const [n,p,l,g] of[['av','pv','lv','av'],['ar','pr','lr','an']]){const v=cl((q-C[n][0])/(C[n][1]-C[n][0]));G[p]=mx(f[p],F[p],ez(v));G[l]=mx(f[l],0,cl(q/.03))+C.h*arc(v);G[g]=mx(f[g],0,ez(q/.1))+(n==='ar'?.22:-.14)*arc(v)}}
+      if(e>=1&&(!b.land||t-b.t0>=(b.cale?W.pas.cale.fin:W.anim.land)))s.bl=null}
     G.fx=(G.X-x)/sc;
     if(s){const dt=t-(s.vt==null?t:s.vt);if(dt>1e-4){if(dt<.1&&s.vX!=null){const v=Math.abs(G.X-s.vX)/dt/sc;s.vx=s.vx==null?v:s.vx+(v-s.vx)*Math.min(1,dt*8)}s.vX=G.X;s.vt=t}else if(s.vt==null){s.vX=G.X;s.vt=t}}if(s)s.fin=G;
     const col=g.lanternCol||(g.lit?W.lantern.lit:W.lantern.idle),glow=g.glow==null?.25:g.glow,lamp=g.lamp==null?1:g.lamp,gl=glow*Math.max(0,Math.min(2,G.flamme));
@@ -874,7 +892,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(o.inFrame)o.inFrame(c,g);
     c.restore();
     if(fxOn)fxF((Lx,Ly)=>fxFront(c,pose,A,k,Lx,Ly,(G.X-x)/sc,rm));
-    if(s&&s.ev.length&&!rm)fxF(()=>{for(const e of s.ev)shards(c,e[1],0,t-e[0],12,['#a57d94','#654055'],240*ZR,7,700*ZR)});
+    if(s&&s.ev.length&&!rm)fxF(()=>{for(const e of s.ev)shards(c,e[1],bdy,t-e[0],12,['#a57d94','#654055'],240*ZR,7,700*ZR)});
     /* centre de la lanterne dans le repère de l'appelant ; shake = secousse d'écran suggérée (px, bague et halo ; 0 en mouvement réduit) */
     if(o.lanternCol===LB.DENY_COL||o.lanternCol===LB.access.T.violet){const h=LB.heure();c.save();   /* appui refusé : la lanterne fume (Kevin, 22 déc. 2026), en plus de sa couleur */
       for(let i=0;i<3;i++){const u=rm?(i+.5)/3:(h*1.6+i/3)%1;c.fillStyle='rgba(176,166,192,'+(.85*(1-u))+')';c.beginPath();c.arc(lx+Math.sin(i*2.1+u*5)*5*k,ly-(20+34*u)*k,(3.5+4*u)*k,0,6.283);c.fill()}c.restore()}

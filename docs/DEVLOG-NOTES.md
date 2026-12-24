@@ -509,3 +509,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Accessibilité : une petite animation montre ce que change chaque réglage quand tu le touches.
 
 - Au hub, la musique arrive dès l’appui sur « Commencer ».
+- 24 déc. 2026 · Quand il esquive, le Veilleur recule et revient par de vrais pas, puis se remet en garde en deux petits appuis.
