@@ -9,9 +9,9 @@ const poseP2=vif=>{const s=scene();return SE4.pose(s,s?heureP2(s):0,vif)};   /* 
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 /* ---------- les scènes ---------- */
 function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},P2S[k].long?{long:P2S[k].long}:null,o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
-function suite(){const G=S.g,b=[];let c='lance';
-  for(const f of tirage(G.tire,P2R[S.dk][G.part],P2N[S.dk][G.part],G.rang++,P2SUIT)){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c}
-  ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c});G.etat='serie'}
+function suite(){const G=S.g,b=[];let c='lance',der='';
+  for(const f of tirage(G.tire,P2R[S.dk][G.part],P2N[S.dk][G.part],G.rang++,P2SUIT)){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
+  ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c,lourd:LOURD2.includes(der)?LB.repitLourd():0});G.etat='serie'}
 function rage1P2(){const G=S.g,R=P2T.r1,a=scene(),re=a&&a.k==='rage1';crie(1);let o={fc:'foudre',r0:R.terre,p0:0};
   if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:RON.rot(a,t)-RON.rot({p0:0},R.reprise)}}
   const long=R.tenue[S.dk],b=[coupP2('ronde',R.h1,{long})].concat(R.coups[S.dk].map(([k,t])=>coupP2(k,t)));ouvre('rage1',b,o);if(re)G.sc.splice(G.sc.indexOf(a),1);G.etat='serie'}
@@ -27,7 +27,7 @@ function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils
   s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son(rage?'foudre':'impact');if(!rage)son('flamme');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));TF.coup(p[0],p[1],LB.motion.reduced());vies();
   if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tire=neufTir();G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   /* sans rage 2, l'ultime laisse la même blessure */
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
-  G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part]+LB.repit())}
+  G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part]+LB.repit()+s.lourd)}
 /* ---------- un coup est jugé à son impact ---------- */
 function reussiP2(s,b,parf,tenu){b.res='ok';LB.hero.stopped(S.pl,tenu);if(tenu===true)return arretC4(...P2G.bouclier);if(b.g==='saut')LB.hero.saute();s.ok++;if(parf){s.parf++;S.perfects++}son('arret');LB.parfait.arret(P2G.bouclier[0],P2G.bouclier[1],VY+4,parf,s.parf===s.ok&&!s.rate)}
 function rateP2(s,b){if(b.long)passeC4(b.k==='taille'?gt+CASSE.abat:s.t0+b.t);const G=S.g,y=s.b.find(x=>!x.res&&x!==b&&x.t>b.t);b.res='rate';s.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.t-(y.long||0)-b.t:99);if(b.k==='taille'){b.t=heureP2(s);b.long=0;s.K=SE4.cles(s,s.de)};S.hp--;S.hits++;G.touche=gt;lacheBoule();son('touche');secoue(CHOC.touche);LB.feats.hit(b.g==='tenir'?'hold':'tap');vies();if(S.hp<=0){G.etat='mort';meurt()}}
@@ -84,7 +84,7 @@ function departP2(){const G=S.g;SE4.PL4.allege(0);G.sc=[];G.etat='pause';S.suite
 function avanceP2(dt){const G=S.g,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);const s=scene();
   if(S.held&&(G.charge||G.act.some(a=>a.k==='tenir'&&a.rel==null))&&gt-S.pressT>fat()){const c=G.charge;cedeC4(G);G.charge=null;if(c&&!c.b.res)romptP2(c.b)}   /* fatigue commune : la tenue cède */
   if(G.etat==='serie'){jugeP2(s);if(S.mode!=='play'||!s.b.every(finiP2))return;
-    if(s.rate){G.etat='pause';S.suite=gt+P2T.rate+LB.repit();return}
+    if(s.rate){G.etat='pause';S.suite=gt+P2T.rate+LB.repit()+(s.lourd||0);return}
     s.c={k:s.fc,t:heureP2(s)+P2T.avant};s.th=s.c.t+P2T.contre[s.fc];s.K=SE4.cles(s,s.de);G.etat='contre'}
   else if(G.etat==='contre'){const t=heureP2(s);if(!s.parti&&t>=s.c.t){s.parti=1;son('riposte');if(s.k!=='serie')son('charge',1,.85);LB.feats.unlock('k-riposte')}if(t>=s.th)frappeP2(s)}
   else if(G.etat==='pause'&&gt>=S.suite)tourP2()}

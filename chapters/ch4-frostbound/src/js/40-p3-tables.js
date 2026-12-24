@@ -23,6 +23,8 @@ const SORTS3={
   plongee:{b:'aileron surgit',c:'colonne'},flanc:{b:'flanc croc',c:'couture'},larme:{b:'larme gicle',c:'comete'},livre:{b:'livre livre',c:'livre'},rase:{b:'livre livre rase',f:'livre livre',c:'livre'},
   miroir:{b:'mirF mirB retour',f:'mirF mirB',c:'pages'},double:{b:'mach mach queue',f:'mach mach',c:'hamecon'},tempete:{b:'tempete croc aileron',f:'tempete croc',c:'brasier'},etoile:{b:'etoile croc croc',f:'etoile croc',c:'const'}};
 /* sorts : par paliers de tirage (20-p1-logic.js) ; combo : nombre de sorts enchaînés, avant et après la rage 1, un seul contre pour la série ; en Facile un sort, dans l'ordre écrit */
+/* POIDS3 : vif, moyen (par défaut) ou lourd (LB.RECUP), d'après le dernier sort de la série */
+const POIDS3={plumes:'vif',feuillet:'lourd',rase:'vif',livre:'vif',larme:'lourd',double:'vif',tempete:'lourd'};
 const PARTIES={
   1:{w:'arch',boss:'scribe',combo:[[1,2]],sorts:[['fouet','feuillet','plumes']],rages:[],ult:{b:'copie dard dard fouet plume',f:'copie dard dard',c:'delie',o:{script:'copie',toTr:1}}},
   2:{w:'void',boss:'requin',combo:[[1,2],[2]],sorts:[['plongee','rase'],['flanc','larme'],['rase','plongee','flanc','larme']],bl:[],

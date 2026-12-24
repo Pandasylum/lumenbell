@@ -5,7 +5,7 @@ window.__A=(()=>{
   const prete=()=>{for(let k=0;k<1500&&!(S.f||(S.g?S.g.pret:S.g3.pret));k++){gt+=1/60;avance(1/60)}},laisse=s=>{const K=Math.round(s*60);for(let k=0;k<K;k++){gt+=1/60;avance(1/60)}};
   const frere_=m=>()=>{for(const k of Object.keys(RANGS))RANGS[k]=[[m]];S.f.rang=0;S.f.tire=neufTir();S.suite=gt};
   const fig=(L,p)=>()=>{const G=S.g;G.part=p||1;G.rang=0;G.tire=neufTir();G.tire.L=Array(50).fill([...L]);suite()};
-  const s3=k=>()=>{const G=S.g3;PARTIES[G.part].sorts=[[k]];G.tire=neufTir();lance3(SORTS3[k],0,mots3(SORTS3[k]))};
+  const s3=k=>()=>{const G=S.g3;PARTIES[G.part].sorts=[[k]];G.tire=neufTir();lance3(SORTS3[k],0,mots3(SORTS3[k]),POIDS3[k])};
   const rg3=i=>()=>{const G=S.g3,P=PARTIES[G.part];P.sorts=[[P.sorts.flat()[0]]];G.tire=neufTir();if(i===3){S.finalDone=true;lance3(P.ult,3)}else lance3(P.rages[i-1],i)};
   const sorts=[
     ['gel',1,'tap','Gel',FL,frere_('g')],['lance',1,'tap','Lance',FL,frere_('l')],['pages',1,'tap','Pages',FL,frere_('p')],['boule',1,'tap','Boule de neige',FL,frere_('b')],['gelecho',1,'tap','Gel et seconde crête',NH,frere_('ge')],['lancelongue',1,'tap','Lance longue',NH,frere_('L')],

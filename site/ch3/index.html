@@ -564,8 +564,10 @@ LB.bossDiff=(name,chap,boss)=>{
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
 LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
-LB.RECUP={get ok(){return 2.4+LB.repit()},get rate(){return 1.2+LB.repit()}};
+LB.RECUP={vif:{ok:1.95,rate:1.2},moyen:{ok:2.4,rate:1.2},lourd:{ok:2.85,rate:1.65}};
+LB.recup=(k,p)=>{const R=LB.RECUP,r=LB.repit(),v=(R[p]||R.moyen)[k];return(r?Math.max(v,R.moyen[k]):v)+r};
 LB.repit=()=>LB.diff.cur.repit||0;
+LB.repitLourd=()=>LB.RECUP.lourd.ok-LB.RECUP.moyen.ok;
 LB.ECART=.9;
 LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
@@ -3742,6 +3744,7 @@ const REL=LB.HERO_T.release;
 const FAT=()=>REL.fatigue[S.dk];      
 const TIR={p12:[.24,.42],p3:[.5,.9],boule:.4};   
 const GUARD_FX={dur:.28,r:78,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur:.9}};   
+const POIDS={ecorce:'vif',roses:'vif',cortege:'lourd',fouet:'vif',boule:'lourd',ves:'vif',semis:'lourd',luc:'vif',chg:'lourd'};
 const DG={
   easy:  {floor:.6, holdReq:.6},
   normal:{floor:.75,holdReq:.6},
@@ -4476,9 +4479,10 @@ function turn(){
   if(learning()){plan(['promeneur'],gt,{learn:true});return}   
   comboSeries()}
 const CN={ecorce:'bell',roses:'shards',liane:'ray',cortege:'wave',promeneur:'petals',sentier:'r1',procession:'r2'};
+const poidsC3=ser=>{if(ser.rage||ser.fin)return null;const L=ser.th.filter(x=>S.ph>1||x.sp!=='semis');return POIDS[(L.length?L:ser.th).reduce((a,b)=>b.ti>a.ti?b:a).sp]};   
 const reprise=(t,ser)=>Math.max(gt,t-.25-PULSE/2)+restOf(ser);
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
-  if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=reprise(Math.max(...ser.th.map(x=>x.ti))+LB.RECUP.rate,ser);return}
+  if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=reprise(Math.max(...ser.th.map(x=>x.ti))+LB.recup('rate',poidsC3(ser)),ser);return}
   if(S.ph===3&&ser.th.some(x=>x.vtx===1&&x.res==='ok'))LB.feats.award('3-spiral');   
   if(S.ph===3){counter3(ser);return}
   if(S.ph===2){const last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'ult':ser.rage?'rage':CN2[last.sp]||'onde',big=kind==='rage'||kind==='ult',R=P2.riposte,t0=(last.sp==='boule'&&!big?Math.max(gt,last.ti):gt)+(big?P2.lag.rage:(last.sp==='boule'&&ser.th.some(x=>x.res==='miss')?P2.lag.bouleRate:P2.lag[last.sp])||.25);
@@ -4534,7 +4538,7 @@ function update(dt){
   if(S.mode!=='play')return;
   if(S.ser&&S.ser.th.every(x=>x.res))endSeries();
   if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+S.cnt.hitAt){S.cnt.hit=true;damage(S.cnt.dmg);if(S.cnt.stop)LB.impact.stop(S.cnt.stop)}
-    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=reprise(S.cnt.t0+S.cnt.hitAt+LB.RECUP.ok,S.cnt.ser);S.cnt=null}}
+    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=reprise(S.cnt.t0+S.cnt.hitAt+LB.recup('ok',poidsC3(S.cnt.ser)),S.cnt.ser);S.cnt=null}}
   if(S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&gt>=S.nextAt){if(S.ph===3)turn3();else if(S.ph===2)turn2();else turn()}
   const live=th=>th.ser&&(th.ser===S.ser||(S.cfx&&th.ser===S.cfx.ser&&gt<S.cfx.t0+S.cfx.len));
   for(const th of S.th)if(th.res&&th.gone==null&&!live(th))th.gone=Math.max(gt,(th.okT||th.mT||th.ti)+PHs().fx.keep-.6);

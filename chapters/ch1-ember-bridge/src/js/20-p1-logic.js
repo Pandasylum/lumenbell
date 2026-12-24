@@ -102,7 +102,7 @@ function resolveSword(n){
   }
   if(n===1){b.s='swgap';b.t=0}
   else if(G.sw.p1&&G.sw.p2)startOrb();
-  else{repart(G,'rate');b.s='swrec';b.t=0}
+  else{repart(G,'rate',0,'marteau');b.s='swrec';b.t=0}
 }
 /* Combo bloqué : le Veilleur lance l'orbe de lumière. */
 function startOrb(){
@@ -113,7 +113,7 @@ function startOrb(){
   say(_('Combo blocked. The Watcher hurls an orb of light.','Combo bloqué. Le Veilleur lance une orbe de lumière.'));
 }
 function orbHit(){
-  const b=G.boss;repart(G,'ok');
+  const b=G.boss;repart(G,'ok',0,'marteau');
   G.bhp=Math.max(0,G.bhp-pfDmg(DMG_ORB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
@@ -134,14 +134,14 @@ function resolveFlame(){
     G.php=Math.max(0,G.php-DMG_FLAME);G.grabs++;LB.feats.hit('flame');
     G.shake=reduce?0:13;G.hurt=.4;G.hitstop=.08;sHurt();
     burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);
-    LB.hero.hurt(p,99);repart(G,'rate');b.s='fl_rec';b.t=0;
+    LB.hero.hurt(p,99);repart(G,'rate',0,'flamme');b.s='fl_rec';b.t=0;
     say(_('Burned by the flame breath.','Brûlé par le souffle de flamme.'));
     if(G.php<=0){p.s='down';G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
   }
 }
 /* contre du souffle : les comètes de la lanterne frappent le torse (le Veilleur ne quitte plus sa place ; l'état fl_stab et ses durées sont gardés) */
 function legHit(){
-  const b=G.boss;repart(G,'ok');
+  const b=G.boss;repart(G,'ok',0,'flamme');
   G.bhp=Math.max(0,G.bhp-pfDmg(DMG_STAB,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=.6;G.shake=reduce?0:11;G.hitstop=.1;G.flash=.3;
   burst(ORB_T[0],ORB_T[1],26,['#ffc15a','#ff7a2b','#ffffff']);
   sRock();cry1(false);
