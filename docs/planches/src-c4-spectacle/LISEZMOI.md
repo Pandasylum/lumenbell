@@ -4,7 +4,7 @@
 - `requin.js`, `gueule.js`, `combat.js` : le Grand Blanc en combat ; `scenes3.js` : naissance, lune, mort.
 - `intro.js`, `outro.js` : les dix plans ; `phases.js` : entrées et fins (caméra, lumière, matière posées sur les gestes du jeu, inchangés).
 - `accroches.py` : la liste des endroits du jeu à changer au codage.
-Gardés : textes, durées, gestes, fenêtres des sorts. Les contres de rage et d'ultime ne sont pas ici (fil des contres finaux).
+Gardés : textes, durées, gestes, fenêtres des sorts. Derniers contres de la Sentinelle et du Grand Blanc : repris tels quels de `../src-contres-finaux` (branche claude/project-thread-yy057w, copie à rafraîchir s'ils changent) ; `suite()` dans `planche.js` et `f2` dans `phases.js` enchaînent contre et fin. Instant 0 de `f2` = 0,12 s après l'impact.
 Défaut du jeu trouvé : deux morsures de suite (`mach mach`, `croc croc`), la seconde efface la première avant qu'elle touche ; corrigé côté « Après » par `NV.apres`.
 Au codage : cuire les calques d'`eclaire` (entrée et fin des Frères les plus lourdes), mesurer sur le Redmi.
 Premiers plans (chaînes de la terrasse, glace de la salle, table des archives, mer de devant) : fixes à l'écran dans le jeu ; ici `LUX.note` lit le cadre du décor et `LUX.premier` le reprend, 1,5 fois plus fort. À reporter au codage (Kevin, 24 déc.).

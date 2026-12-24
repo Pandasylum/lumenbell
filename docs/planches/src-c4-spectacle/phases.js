@@ -6,12 +6,15 @@ function monte(x){if(cle===x)return;cle=x;const n=+x[1];M={};LB.scene.touche=()=
   if(x[0]==='e'){if(n===1){for(let i=0;i<400&&P1D.prepare();i++);G4.init();pas();M.t0=S.f.ent.t0}
     if(n===2){for(let i=0;i<4000&&!S.g.pret;i++)pas();pas();for(let i=0;i<20&&SE4.prepare(true);i++);M.t0=gt-heureP2(scene())}
     if(n===3){for(let i=0;i<4000&&!S.g3.pret;i++)pas();M.t0=S.g3.t0}}
-  else{LB.scene.fin();for(let i=0;i<4000&&(n===1?i<900:!S.g.pret);i++)pas();const V=[LB.hero.stops,LB.hero.perfect,LB.lecon.faite];LB.hero.stops=()=>true;LB.hero.perfect=()=>false;LB.lecon.faite=()=>true;S.bossHp=1;S.rageI=9;combat();S.bossHp=1;S.rageI=9;if(n===2){S.g.bl=1;S.g.part=2;S.g.tS=gt-20}
+  else if(n===2){/* la Sentinelle : l'ultime réussi, et la forge par-dessus ; instant 0 = la fin du jeu (tF), le contre part 1,62 s plus tôt */
+    LB.scene.fin();for(let i=0;i<4000&&!S.g.pret;i++)pas();LB.lecon.faite=()=>true;combat();for(let i=0;i<9&&SE4.prepare(SE4.PL4.L2);i++);for(let i=0;i<40&&SE4.prepare(true);i++);
+    const G=S.g;G.bl=2;G.part=2;G.tS=gt-60;G.tB=gt-30;S.bossHp=1;G.sc=[];G.fi=[20,19,18,17,16,15].map(d=>gt-d);ultimeP2();const s=scene();s.b.forEach(b=>{b.res='ok';b.choc=1});s.ok=s.b.length;s.c={k:s.fc,t:s.b[s.b.length-1].t+P2T.avant};s.th=s.c.t+P2T.contre[s.fc];s.K=SE4.cles(s,s.de);G.etat='contre';M.h=s.t0+s.th;M.t0=M.h+P2T.fin.brise}
+  else{LB.scene.fin();for(let i=0;i<4000&&i<900;i++)pas();const V=[LB.hero.stops,LB.hero.perfect,LB.lecon.faite];LB.hero.stops=()=>true;LB.hero.perfect=()=>false;LB.lecon.faite=()=>true;S.bossHp=1;S.rageI=9;combat();S.bossHp=1;S.rageI=9;
     for(let i=0;S.mode==='play'&&i<9000;i++)pas();[LB.hero.stops,LB.hero.perfect,LB.lecon.faite]=V;
-    if(n===1){for(let i=0;i<120&&!S.f.mort;i++)pas();M.t0=S.f.mort.t0}else M.t0=S.g.tF}
+    for(let i=0;i<120&&!S.f.mort;i++)pas();M.t0=S.f.mort.t0}
   S.shake=0;if(S.f)S.f.sec=[];M.md=S.mode}
-function peintA(c,e,ap){gt=M.t0+e;S.shake=0;S.mode=M.md;ee=e;on=!!ap;if(S.f&&S.f.mort)FIN1.avance();
-  try{peint(c,gt)}finally{on=false}}
+function peintA(c,e,ap){gt=M.t0+e;S.shake=0;S.mode=M.md;ee=e;on=!!ap;if(cle==='f2'){const h=e>=-P2T.fin.brise;S.g.tF=h?M.t0:1e9;S.g.sec=h?[[M.h,9]]:[];S.bossHp=h?0:1;on=on&&h;CFK.on=!!ap;CFK.k='forge';CFK.u=e+1.5+P2T.fin.brise}if(S.f&&S.f.mort)FIN1.avance();
+  try{peint(c,gt)}finally{on=false;CFK.on=false}}
 const {pis,cadre,secoue,eclaire,nuit,lueur,rayons,flash,ez,S01,lp,cl,H:h2}=LUX,NF=FI.NF,GY=VY+8;
 const bo=(t,a,m,d)=>ez(S01(t,a,m-a))*(1-ez(S01(t,m,d)));
 const ec=(e,t)=>e<t?0:Math.exp(-(e-t)*13);
@@ -65,16 +68,16 @@ LU.f1={Z:pis([[0,1.5],[.35,2.0],[.58,2.5,'a'],[1.0,2.2],[1.62,2.3],[2.4,3.1],[3.
   SO4.eclats(c,322,VY,e-.56,{n:26,v:420,s:9,seed:981,sol:GY,vie:1.1});
   flash(c,.5*ec(e,0));NF.objectif(c,e,.12+.75*ez(S01(e,4.9,1.4)),-460,40,30)}}}
 /* ---- II, fin : une géante à genoux contre la lune, puis une armure vide ---- */
-{const RO=[415,195],N=pis([[0,.05],[.5,.5],[1.0,.72],[1.12,.3,'d'],[2.0,.6],[2.8,.55],[3.55,.86],[4.4,.6],[5.0,.84],[5.7,.86],[6.4,.62]]);
-LU.f2={Z:pis([[0,1.5],[.95,1.75],[1.14,1.25,'d'],[1.62,1.5,'a'],[2.02,1.7],[2.1,1.95,'d'],[2.55,1.5],[2.88,1.28,'a'],[3.1,1.4],[3.5,2.5],[3.75,2.3],[4.15,1.42],[4.75,1.45],[5.2,2.7],[5.65,2.8],[6.4,1.2]]),X:pis([[0,600],[1.0,612],[1.62,560],[2.1,520],[2.88,520],[3.5,556],[3.75,540],[4.15,500],[4.75,480],[5.2,330],[5.65,328],[6.4,470]]),Y:pis([[0,220],[1.0,240],[1.14,280],[1.62,300],[2.1,330],[2.55,260],[2.88,270],[3.5,232],[3.75,260],[4.15,290],[5.2,380],[5.65,382],[6.4,270]]),R:pis([[1,0],[1.62,-.03],[2.1,.02],[2.88,-.02],[3.5,0]]),
- sec:[[.02,10,.5],[1.12,14,.6],[1.62,11,.45],[2.08,12,.45],[2.86,17,.7],[4.0,5,.3],[4.45,7,.4],[4.78,9,.45]],
- dos(c,e){const f=.7+.5*bo(e,2.8,2.95,1);lueur(c,...RO,430,.6*f,'220,238,246');rayons(c,...RO,[-.45,-.12,.2,.5,.85,1.3,1.8,2.4,3.0],e*.7,920,.42*f,'224,242,248',.07)},
- lum(e){return{om:pis([[0,.2],[1.1,.4],[2.0,.55],[2.86,.86],[3.6,.8],[4.3,.55],[5.4,.45],[6.4,.34]])(e),col:'#040d28',re:1,w:3,src:RO,au:[620,260],rc:'#f2fbf6',ch:[318,250,300,.5+.4*S01(e,4.6,.6)]}},
+{const RO=[415,195],VIF=()=>CFK.forge.vif(ee+1.62),N=pis([[-.12,0],[.6,.12],[1.0,.3],[1.12,.2,'d'],[2.0,.6],[2.8,.55],[3.55,.86],[4.4,.6],[5.0,.84],[5.7,.86],[6.4,.62]]);
+LU.f2={Z:pis([[-.12,1],[.5,1.18],[.95,1.75],[1.14,1.25,'d'],[1.62,1.32,'a'],[2.02,1.38],[2.1,1.55,'d'],[2.55,1.36],[2.88,1.28,'a'],[3.1,1.4],[3.5,2.5],[3.75,2.3],[4.15,1.42],[4.75,1.45],[5.2,2.7],[5.65,2.8],[6.4,1.2]]),X:pis([[-.12,480],[.5,570],[1.0,612],[1.62,560],[2.1,520],[2.88,520],[3.5,556],[3.75,540],[4.15,500],[4.75,480],[5.2,330],[5.65,328],[6.4,470]]),Y:pis([[-.12,270],[.5,250],[1.0,240],[1.14,280],[1.62,262],[2.1,268],[2.55,256],[2.88,270],[3.5,232],[3.75,260],[4.15,290],[5.2,380],[5.65,382],[6.4,270]]),R:pis([[1,0],[1.62,-.03],[2.1,.02],[2.88,-.02],[3.5,0]]),
+ sec:[[1.12,14,.6],[1.62,11,.45],[2.08,12,.45],[2.86,17,.7],[4.0,5,.3],[4.45,7,.4],[4.78,9,.45]],
+ dos(c,e){const f=(.7+.5*bo(e,2.8,2.95,1))*S01(e,.4,1.6);lueur(c,...RO,430,.6*f,'220,238,246');rayons(c,...RO,[-.45,-.12,.2,.5,.85,1.3,1.8,2.4,3.0],e*.7,920,.42*f,'224,242,248',.07)},
+ lum(e){return{om:pis([[-.12,0],[.8,.2],[2.0,.55],[2.86,.86],[3.6,.8],[4.3,.55],[5.4,.45],[6.4,.34]])(e)*(1-.75*VIF()),col:'#040d28',re:1,w:3,src:RO,au:[620,260],rc:'#f2fbf6',ch:[318,250,300,.5+.4*S01(e,4.6,.6)]}},
  dev(c,e){const r=ez(S01(e,4.7,.5))*(1-ez(S01(e,5.7,.7)));nuit(c,N(e),[[RO[0],RO[1],lp(290,150,r),.95*(1-.55*r)],[318,244,240,.95],[600,250,260,.75*(1-S01(e,3.9,1))],[560,400,240,.7*S01(e,3.8,.4)*(1-r)],[316,400,130,r]],'#020818');
   const X=(t,x,n,v,s,z)=>SO4.eclats(c,x,GY-8,e-t,{n,v,s,seed:z,sol:GY+4,vie:1.3});X(1.12,600,50,600,15,991);X(1.62,500,26,420,10,992);X(2.08,440,24,460,10,993);X(2.86,580,46,520,12,994);X(4.45,640,30,420,10,995);
   for(const [t,x] of [[1.12,600],[2.86,560]])for(let i=0;i<5;i++)SO4.eclats(c,x,GY-24,e-t,{n:3,v:620+70*i,s:22+4*i,seed:1000+i+x,a0:-2.95,da:2.7,vie:1.2});
   for(const [t,x,a] of [[1.12,600,.9],[2.08,434,.7],[2.86,570,1]]){const d=e-t;if(d>0&&d<1)lueur(c,x,GY-16,340,a*Math.exp(-d*5),'224,246,252')}
-  flash(c,.6*ec(e,0)+.35*ec(e,1.12)+.4*ec(e,2.86));NF.objectif(c,e,.12+.5*bo(e,1.12,1.3,1)+.5*bo(e,2.86,3,1),-340,70,26)}}}
+  flash(c,.35*ec(e,1.12)+.4*ec(e,2.86));NF.objectif(c,e,.12+.5*bo(e,1.12,1.3,1)+.5*bo(e,2.86,3,1),-340,70,26)}}}
 /* branchements : le cadre du jeu cède au nôtre, la lumière se glisse derrière et devant ses dessins */
 const L=()=>LU[cle],cam=c=>{const l=L(),[a,b]=LB.access.get('shake')?secoue(ee,l.sec):[0,0];c.translate(a,b);cadre(c,l.Z(ee),l.X(ee),l.Y(ee),l.R(ee))};
 const entoure=(o,k,f)=>{const v=o[k];o[k]=function(...a){return on?f((...b)=>v.apply(o,b),...a):v.apply(o,a)}},rien=()=>{},E3=P3.ENT3;
