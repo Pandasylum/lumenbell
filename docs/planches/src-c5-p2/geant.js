@@ -173,14 +173,18 @@ const langues=(P,bl,G)=>DZ.LANG.map(([x,y,X,Y,w,v,p],i)=>{const e=G.ev,D=DOSL[i]
 const serre=(c,H,a,v,g)=>{if(Math.abs(g)<.5)return DZ.mainPrise(c,H[0],H[1],a,v);c.save();c.translate(H[0],H[1]);c.rotate(a);c.scale(1,-1);DZ.mainPrise(c,0,0,0,v);c.restore()};
 /* poing fermé sur un morceau, en coordonnées du monde : m 'P' proche ou 'L' lointaine, a vers où plongent les doigts ; il se referme PG plus loin que le poignet */
 const PG=26,poing=(c,G,m,a)=>{const H=m==='P'?G.mainP:G.mainL;c.save();c.translate(...H);c.scale(.9,.9);serre(c,[0,0],a,m==='P'?.56:.48,m==='P'?0:1);c.restore()};
+/* un bout de chaîne qui pend : arrivé à la dalle (sol), il s'y couche et traîne du côté d ; il ne la traverse jamais. l longueur, n maillons, s taille, w balancement */
+const pend=(c,m,l,n,s,v,w,sol,d)=>{const h=sol-m[1];if(h>=l){chaine(c,[m,[m[0]+2,m[1]+l/3],[m[0]+2+w*.5,m[1]+l*2/3],[m[0]+w,m[1]+l]],s,n,v);return}
+  const H=Math.max(0,h),pt=q=>q<=H?[m[0]+2*Math.min(1,q/30),m[1]+q]:[m[0]+2+d*(q-H)*.92,sol+3*Math.sin((q-H)*.09)];if(l-H>6){c.fillStyle='rgba(5,5,9,.45)';c.beginPath();c.ellipse(m[0]+2+d*(l-H)*.46,sol+4,(l-H)*.5+6,4,0,0,TAU);c.fill()}
+  for(let i=0;i<n;i++){const q=(i+.5)/n*l,a=pt(q-4),b=pt(q+4),p=pt(q),pl=q>H,f=i%2;c.save();c.translate(p[0],p[1]);c.rotate(an(a,b));for(const [z,t,e] of [[s*.62,.04,0],[s*.38,v,0],[s*.12,v+.4,-s*.1]]){c.strokeStyle=T('fer',t);c.lineWidth=z;c.beginPath();c.ellipse(0,e,s*1.05,f?s*.2:s*(pl?.42:.62),0,0,TAU);c.stroke()}c.restore()}};
 /* main proche libre ou fermée sur la barre, avant-bras */
 const brasP=(c,P,t,G,k)=>{const {S1,E1,H1,aP}=G,A=an(E1,H1),v=lp(k?.41:.54,k?.34:.4,G.ev),tient=P.prise>.6,sd=1,am=tient?aP:A+P.na,mo=Math.atan2(Math.sin(A)+Math.sin(am),Math.cos(A)+Math.cos(am));
   /* mP, mL : la main tient un morceau du décor, elle est dessinée par-dessus lui (poing) */if(tient)serre(c,H1,am,v+.02,P.gc);else if(!P.mP)DZ.mainLibre(c,H1[0]+Math.cos(A)*8,H1[1]+Math.sin(A)*8,am,sd,v+.02,{t,f:P.nf,e:P.ne,k});DZ.poignet(c,H1[0],H1[1],mo,v-.02);DZ.avantBras(c,S1,E1,[H1[0]-Math.cos(mo)*5,H1[1]-Math.sin(mo)*5],v,k,0,0)};
 const brasL=(c,P,t,G,k)=>{const {S2,E2,H2,a2}=G,A=an(E2,H2),v=lp(k?.34:.42,k?.41:.54,G.ev),sd=-1;if(P.deux>.5){const mo=Math.atan2(Math.sin(A)+Math.sin(a2),Math.cos(A)+Math.cos(a2));serre(c,H2,a2,v+.06,P.gl);DZ.poignet(c,...H2,mo,v+.04);DZ.avantBras(c,S2,E2,[H2[0]-Math.cos(mo)*5,H2[1]-Math.sin(mo)*5],v,k,1,1)}
   else{const am=A+P.fa;if(!P.mL)DZ.mainLibre(c,H2[0]+Math.cos(A)*8,H2[1]+Math.sin(A)*8,am,sd,v+.08,{t,f:P.ff,e:P.fe,k});DZ.poignet(c,...H2,A+P.fa/2,v+.04);DZ.avantBras(c,S2,E2,H2,v,k,1,1)}
-  const w=Math.sin(t*1.2+1)*5,z=[-Math.sin(A),Math.cos(A)],g=z[1]>0?1:-1,p=[lp(E2[0],H2[0],.74)+z[0]*23*g,lp(E2[1],H2[1],.74)+z[1]*23*g+5];chaine(c,[p,[p[0]+1,p[1]+22],[p[0]+w*.5,p[1]+45],[p[0]-2+w,p[1]+68]],8,k?4:6,.46)};
+  const w=Math.sin(t*1.2+1)*5,z=[-Math.sin(A),Math.cos(A)],g=z[1]>0?1:-1,p=[lp(E2[0],H2[0],.74)+z[0]*23*g,lp(E2[1],H2[1],.74)+z[1]*23*g+5];pend(c,p,k?48:68,k?4:6,8,.46,w,Math.max(p[1]+4,G.L(0,P.Y)[1]+4),1)};
 /* la barre, et le bout de chaîne qui y pend */
-const barre=(c,P,t,G,o)=>{const {u,q,h}=G,n=[-u[1],u[0]];c.save();c.translate(q[0],q[1]);c.rotate(G.ba);if(o.lame)o.lame(c);else DZ.barre(c);c.restore();if(o.lame)return;const up=cl((-u[1]+.15)/.5),w=Math.sin(t*1.1)*8+(o.elan||0),m=[q[0]+u[0]*294+n[0]*20*up,q[1]+u[1]*294+n[1]*20*up];chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],9,9,.5)};
+const barre=(c,P,t,G,o)=>{const {u,q,h}=G,n=[-u[1],u[0]];c.save();c.translate(q[0],q[1]);c.rotate(G.ba);if(o.lame)o.lame(c);else DZ.barre(c);c.restore();if(o.lame)return;const up=cl((-u[1]+.15)/.5),w=Math.sin(t*1.1)*8+(o.elan||0),m=[q[0]+u[0]*294+n[0]*20*up,q[1]+u[1]*294+n[1]*20*up];pend(c,m,108,9,9,.5,w,Math.max(m[1]+16,G.L(0,P.Y)[1]+16),1)};
 const tourne=(q,a,ap)=>{const x=(q[0]-W0[0])*ap,y=q[1]-W0[1],k=Math.cos(a),s=Math.sin(a);return[W0[0]+x*k-y*s,W0[1]+x*s+y*k]};
 /* jambes : hanches, genoux vers où il regarde, solerets posés. F pieds dans le monde [{x,h,r}] */
 const jambes=(c,P,G,F,k,bl)=>{const e=G.ev,dos=e>AVD,mi=e>.56&&e<.9,pli=S(e,.12,.5);for(const [i,C] of [[0,C1],[1,C2]]){const l1=Math.hypot(C[1][0]-C[0][0],C[1][1]-C[0][1]),l2=Math.hypot(C[2][0]-C[1][0],C[2][1]-C[1][1]),f=G.L(F[i].x,P.Y-F[i].h),h=P.ro?tourne(C[0],P.ro,P.ap):C[0],K=(()=>{if(!i||pli>=1)return os(h,f,l1,l2,1);const A=os(h,f,l1,l2,-1);if(pli<=0)return A;/* le genou passe de l'autre côté sans sauter */const B=os(h,f,l1,l2,1);return[lp(A[0],B[0],pli),lp(A[1],B[1],pli)]})(),mir=dos?-1:1,part=(p,A,Z,o,z)=>{c.save();c.translate(...A);c.scale(mir,1);const a=an(A,Z),b=mir<0?PI-a:a;c.rotate(b-an(o,z));pose(c,DV.Q[i+'-'+p]);c.restore()};
@@ -203,7 +207,7 @@ function draw(c,P,t,o){o=o||{};const bl=o.bl||0,k=o.k||0;if(bl)P=Object.assign({
   if(P.bd>.5&&!o.sansBarre)barre(c,P,t,G,o);
   G.t=t;jambes(c,P,G,F,k,bl);
   c.save();if(P.ro)pencher(c,P.ro,P.ap);c.translate(0,-172);c.scale(1,1-.4*P.bas);c.translate(0,172);if(fi<80)en(0,Math.max(.72,cosD(ev)),()=>pose(c,q.bas));if(fi>60)fond(S(fi,60,78),()=>en(0,lp(.8,1,S(fi,80,150)),()=>pose(c,Q.basDos)));c.restore();
-  /* devant le buste seulement si la main y est : un bras tendu vers le dehors sort de sous l'épaulière */const dv=P.fd&&(P.ap!==1||G.H2[0]>G.S2[0]-34);
+  /* devant le buste seulement si la main y est : un bras tendu vers le dehors sort de sous l'épaulière */const dv=P.fd&&(P.ap!==1||G.H2[0]>G.S2[0]-34)||/* la barre levée à deux mains passe devant le heaume : la main qui la tient aussi, jamais derrière */(P.deux>.5||P.fd>.5)&&P.ap===1&&G.ev<.3&&(()=>{const T=G.R([-56+P.tx,-306+P.ty]);return Math.abs(G.H2[0]-T[0])<78&&G.H2[1]-T[1]>-96&&G.H2[1]-T[1]<70})();
   const barD=!avG&&(P.prise>.5&&!o.barre||o.barreFond===1);if(!avG){if(barD&&!o.sansBarre)barre(c,P,t,G,o);DZ.hautBras(c,G.S1,G.E1,.38,1);brasP(c,P,t,G,k)}
   if(!avD){DZ.hautBras(c,G.S2,G.E2,k?.31:.36,1);if(!dv)brasL(c,P,t,G,k)}
   if(o.milieu){c.restore();o.milieu(c,G);entrer(c,P,G)}
