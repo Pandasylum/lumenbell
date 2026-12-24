@@ -293,7 +293,7 @@ function col3Pose(ob){
   let rk=0;
   if(a)a.hits.forEach(h=>{if(h.pre)rk=Math.max(rk,k3cl(a.t/.5)*(1-k3ez((a.t-h.at-.15)/.5)))});   /* le rugissement avant une rage : mains levées, gueule ouverte */
   let o;
-  const cp=!a?col3Contre(fb):null;   /* contre et coup encaissé : poses de la maquette (scènes 1 à 8) */
+  const cp=!a?col3Contre(fb):null;COL3.occupe=!!cp;   /* contre et coup encaissé : poses de la maquette (scènes 1 à 8) */
   if(po){COL3.last=po;COL3.lastT=t;o=rk>.02?k3mix(po,col3Cri(fb,a),rk):po}
   else if(cp){o=cp;COL3.last=cp;COL3.lastT=t;po=cp}
   else if(!a&&COL3.last&&R.mode==='play'&&t>=COL3.lastT&&t-COL3.lastT<.5){o=k3mix(COL3.last,fb,k3ez((t-COL3.lastT)/.45));if(COL3.last.tour)o.tour=col3TourFin(COL3.last,t-COL3.lastT)}   /* fin d'attaque : retour doux à la garde */
@@ -358,7 +358,7 @@ function k3sonne(o,k){if(k<=0)return 0;Object.assign(o,k3mix(o,K3_SONNE,k));cons
    il encaisse, puis il range le marteau */
 const col3CnMarteau=(...a)=>RET.cnMarteau(...a);
 /* point d'impact du contre en cours, pour les éclats du coup porté (40-p3-logic.js) : le marteau pour les contres du marteau */
-function col3CibleCn(){const S=COL3.cs,k=COL3.k;if(!k)return null;return S&&S.k==='plant'&&S.kind!=='whip'?k.head.slice():null}
+function col3CibleCn(){const S=COL3.cs,k=COL3.k;if(!k)return null;return S&&S.k==='plant'&&S.kind!=='whip'?k.torse.slice():null}
 /* contre des armes, boule enchaînée : le rayon cueille la boule au sol et la lui plante en plein torse ; elle retombe, il la raccroche */
 const col3CnBoule=(...a)=>RET.cnBoule(...a);
 /* contre de rage : la cloche l'étourdit dans sa furie, la foudre s'abat, il s'affaisse puis se redresse */

@@ -1,6 +1,6 @@
 # C1 plus spectaculaire : sources de `docs/planches/c1-spectacle.html`
 
-Planche seule, aucun code de jeu. À juger par Kevin.
+Planche validée par Kevin le 24 décembre 2026, codée dans le Chapitre I (`docs/decisions/2026-12-24-c1-spectacle.md`), sauf le Clocher marqué.
 
 - `build.py <sortie.html> [dossier]` : vraie page `site/ch1` + scènes ; avec un dossier, version en ligne (`index.html`, `ch1.html`).
 - `accroches1.py` : les endroits du jeu à changer au codage.

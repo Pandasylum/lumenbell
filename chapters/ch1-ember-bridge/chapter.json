@@ -7,6 +7,7 @@
     "musique-s-p3in": {"fichier": "musique-c1-s-p3in", "groupe": "phase3"},
     "musique-s-p2in": {"fichier": "musique-c1-s-p2in", "groupe": "phase2"},
     "musique-s-p1in": {"fichier": "musique-c1-s-p1in", "groupe": "phase1"},
+    "musique-s-p1suite": {"fichier": "musique-c1-s-p1suite", "groupe": "phase1"},
     "musique-s-p2out": {"fichier": "musique-c1-s-p2out", "groupe": "phase2"},
     "musique-s-p1out": {"fichier": "musique-c1-s-p1out", "groupe": "phase1"},
     "bloquer": {
