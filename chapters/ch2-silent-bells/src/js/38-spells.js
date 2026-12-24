@@ -178,7 +178,7 @@ const SP={
      rain:   one mirror fragment answers late: wanders `fly` s, `tw` of glow, darts `dart` s.
      Hard: the permanent echo answers first, the clone after it (at least VX.gap later); never during a wail of the Voice. */
   reply:{volley:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]}},
-    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4},
+    wail:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},tl:.8,run:1.4,gap:1.6},   // gap: a wave is held .6 s; time to raise the dome again after a broken one
     rain:{easy:null,normal:{rage:1,delay:[.7,1]},hard:{rage:1,delay:[.7,1]},fly:.6,tw:.42,dart:.53}}
 };
 const ECHO_REPLY=SP.reply;
@@ -311,7 +311,7 @@ function spacePE(T,casts,f,gap){
     for(let i=0;i<300;i++,t0+=.1){   // too close to a real impact or inside a wail of the Voice: shifted later, never dropped
       // after a wail the echo throws its own wail instead of its orb (same wave, from its hand); otherwise its orb
       th=wl?{k:'wail',pe:1,t0,tl:t0+Wl.tl*f,ti:t0+(Wl.tl+Wl.r1*Wl.run)*f,real:true}:{k:'orb',t0,tl:t0+O2.charge*f,ti:t0+O2.charge*f+O2.type[pty].fly*f,real:true,src:3,pe:1,ty:pty};
-      if(!reals().some(r=>Math.abs(r.ti-th.ti)<gap)&&!voice().some(w=>th.tl<w.ti+P.wail&&th.ti>w.tl-P.wail))break}
+      if(!reals().some(r=>Math.abs(r.ti-th.ti)<(wl?ECHO_REPLY.wail.gap:gap))&&!voice().some(w=>th.tl<w.ti+P.wail&&th.ti>w.tl-P.wail))break}
     T.push(th);c.pe=th}}
 /* the responding clone (ECHO_REPLY): after a spell that receives an answer, in Normal (after rage 1) and Hard (always), the clone answers
    0.7 to 1.0 s later: volley -> replays the last real orb from the other side of the face; wail -> a farther wail (wailEcho); rain -> a mirror
@@ -320,7 +320,7 @@ function spacePE(T,casts,f,gap){
 function spaceReplies(T,casts,f,gap,stage,K){
   const R=ECHO_REPLY,P=VX.pe,O=SP.orb,reals=()=>T.filter(isRealImpact),voice=()=>T.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
   for(const c of casts){
-    const cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
+    const gp=Math.max(gap,R[c.kind]&&R[c.kind].gap||0),cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
     const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.map(x=>x.tl));let mk;
     if(c.kind==='volley'){const last=c.ths.filter(x=>x.k==='orb'&&x.real).sort((a,b)=>a.t0-b.t0).pop();if(!last)continue;
       mk=sh=>{const t0=endTl+dl+sh,tl=t0+O.charge*f;return{k:'orb',t0,tl,ti:tl+O.type[last.ty||'normal'].fly*f,real:true,src:4,rp:1,ty:last.ty}}}
@@ -330,7 +330,7 @@ function spaceReplies(T,casts,f,gap,stage,K){
     else continue;
     let th;
     for(let i=0;i<300;i++){th=mk(i*.1);
-      if(!reals().some(r=>Math.abs(r.ti-th.ti)<gap)&&!voice().some(w=>th.t0<w.ti+P.wail&&th.ti>w.t0-P.wail)&&(!c.pe||th.ti>=c.pe.ti+gap))break}
+      if(!reals().some(r=>Math.abs(r.ti-th.ti)<gp)&&!voice().some(w=>th.t0<w.ti+P.wail&&th.ti>w.t0-P.wail)&&(!c.pe||th.ti>=c.pe.ti+gp))break}
     T.push(th)}}/* a dodge aimed at a reflection: no extra recovery; the reflection turns round behind the Watcher, becomes solid and
    comes back as a real attack once he can dodge again (action + recovery + DG.backWin). Dodging a reflection is not a fault:
    the series stays clean unless the Watcher takes the returning blow (the 'hit' branches of update() set pat.ok=false) */

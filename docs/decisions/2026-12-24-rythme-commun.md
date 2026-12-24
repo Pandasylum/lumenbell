@@ -24,4 +24,4 @@ Référence : le Chapitre II (« il est dynamique »). Le temps entre le dernier
 - Pont du C4 et Sentinelle : après un contre, l'enchaînement reste plus rapide que 2,4 s.
 - Derniers assauts, rages et sorts enchaînés gardent leurs respirations. La Rouille (C2) garde 0,4 s de plus après un raté.
 - Le Grand Blanc avancé et le pont du C4 : jusqu'à 2,7 s après certains ratés, le temps qu'il replonge ou que le Frère suivant soit en place.
-- Avant et après un tenir ou un leurre : 1,1 à 1,6 s, le temps de lever ou de poser le dôme.
+- Avant et après un tenir ou un leurre : 1,1 à 1,7 s, le temps de lever ou de poser le dôme.
