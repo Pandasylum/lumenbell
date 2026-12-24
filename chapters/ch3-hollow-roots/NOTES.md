@@ -90,3 +90,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 
 24 déc. 2026, ouverture (`docs/decisions/2026-12-24-c3-ouverture.md`) : `paintSky`, `paintFar`, `paintWood`, `paintTower`, `paintTrees`, `paintGround`, `paintDebout` sont des `function*` ; à appeler par `yield*` dans un `lay`, jamais seules (rien ne se peindrait).
 - 24 déc. 2026, pauses vif / moyen / lourd (`docs/decisions/2026-12-24-pauses-par-sort.md`) : `POIDS` (`06-tables.js`), `poidsC3` prend le dernier sort de la série ; 0,45 s = la pulsation.
+- 24 déc. 2026, sorts de la souche repris par le cerf (`docs/decisions/2026-12-24-c3-cerf-sorts-souche.md`) : `semisSc`, `vesSc` dessinent le sort pour les deux corps (`cerf` = 1) ; gestes `GES.semisC`, `GES.vesC` ; `fondu` (48) passe d'une pose de cerf à une autre.
