@@ -60,51 +60,69 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 54 | Strike back | Riposter |
 | 55 | Stop every blow of a series: your lantern answers. | Arrête tous les coups d'une série : ta lanterne répond. |
 | 56 | The perfect block | Le geste parfait |
-| 57 | A shard of light stays in the air. A whole series of them, and you strike twice. | Un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois. |
+| 57 | If your block is perfectly timed, a shard of light stays in the air. A whole series of them, and you strike twice. | Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois. |
 | 58 | Too early | Trop tôt |
 | 59 | Press at nothing and you are left open. If your lantern smokes, wait. | Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends. |
-| 60 | Stand still | Rester en place |
-| 61 | Some blows are only decoys: they fade before they reach you. | Certains coups ne sont que des leurres : ils se dissipent devant toi. |
+| 60 | Feint | Feinte |
+| 61 | Some blows are feints: they never reach you. Answer one, and you leave yourself open. | Certains coups sont des feintes : ils n'arrivent jamais jusqu'à toi. Si tu réponds, tu te découvres. |
 | 62 | Hold | Tenir |
 | 63 | A dome wraps around you. Held too long, it gives way. | Un dôme t'enveloppe. Tenu trop longtemps, il cède. |
 | 64 | Release | Relâcher |
-| 65 | Your light swallows the spell, then throws it back. | Ta lumière avale le sort, puis le renvoie. |
-| 66 | Jump | Sauter |
-| 67 | You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go. | Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche. |
-| 68 | To unlock | À débloquer |
-| 69 | Chapter  | Chapitre  |
-| 70 | *Click* or press *{t}* at the very last instant. | *Clique* ou appuie sur *{t}* au tout dernier instant. |
-| 71 | *Tap* the screen at the very last instant. | *Touche* l'écran au tout dernier instant. |
-| 72 | Press *A* at the very last instant. | Appuie sur *A* au tout dernier instant. |
-| 73 | *Click* or press *{t}* at the edge. | *Clique* ou appuie sur *{t}* arrivé au bord. |
-| 74 | *Tap* the screen at the edge. | *Touche* l'écran arrivé au bord. |
-| 75 | Press *A* at the edge. | Appuie sur *A* arrivé au bord. |
-| 76 | One blow, *one press*. | Un coup, *un appui*. |
-| 77 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
-| 78 | *Do not press.* | *N'appuie pas.* |
-| 79 | `o.en` | `o.fr` |
-| 80 | To unlock | À débloquer |
-| 81 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
-| 82 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
-| 83 | Press *A* as the blow lands. | Appuie sur *A* au moment du coup. |
-| 84 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
-| 85 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
-| 86 | *Hold* A until the blow is over. | *Maintiens* A jusqu'à la fin du coup. |
-| 87 | *Click* or press {t} to hold, then *press again* after the blow. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
-| 88 | *Tap* the screen to hold, then *tap again* after the blow. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
-| 89 | *Press* A to hold, then *press again* after the blow. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
-| 90 | *Hold* the click or {t}, then *let go* at the moment of contact. | *Maintiens* le clic ou {t}, puis *relâche* au moment du contact. |
-| 91 | *Hold* your finger on the screen, then *let go* at the moment of contact. | *Maintiens* le doigt sur l'écran, puis *relâche* au moment du contact. |
-| 92 | *Hold* A, then *let go* at the moment of contact. | *Maintiens* A, puis *relâche* au moment du contact. |
-| 93 | *Click* or press {t}, then *press again* at the moment of contact. | *Clique* ou appuie sur {t}, puis *recommence* au moment du contact. |
-| 94 | *Tap* the screen, then *tap again* at the moment of contact. | *Touche* l'écran, puis *recommence* au moment du contact. |
-| 95 | *Press* A, then *press again* at the moment of contact. | *Appuie* sur A, puis *recommence* au moment du contact. |
-| 96 | Action | Action |
-| 97 | Pause | Pause |
-| 98 | Retry | Réessayer |
-| 99 | Space | Espace |
-| 100 | Shift | Maj |
-| 101 | Keys | Touches |
-| 102 | Default | Par défaut |
-| 103 | `S.label[0]` | `S.label[1]` |
-| 104 | `o[1]` | `o[2]` |
+| 65 | Your light winds the spell into a small ball, ready to be sent back. | Ta lumière enroule le sort en une petite boule, prête à être renvoyée. |
+| 66 | Pierce | Percer |
+| 67 | A weak spot opens for a moment. Strike before it closes. | Un point faible s'ouvre un instant. Frappe avant qu'il ne se referme. |
+| 68 | Jump | Sauter |
+| 69 | You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go. | Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche. |
+| 70 | Hammer | Marteler |
+| 71 | This blow does not stop, it pushes. Drive it back, step by step. | Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas. |
+| 72 | Jump | Sauter |
+| 73 | You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go. | Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche. |
+| 74 | Chapter  | Chapitre  |
+| 75 | To unlock | À débloquer |
+| 76 | Available in  | Accessible dans le  |
+| 77 | Available in | Accessible dans |
+| 78 | Chapter  | <i>le </i>Chapitre  |
+| 79 | *Click* or press *{t}* at the very last instant. | *Clique* ou appuie sur *{t}* au tout dernier instant. |
+| 80 | *Tap* the screen at the very last instant. | *Touche* l'écran au tout dernier instant. |
+| 81 | Press *A* at the very last instant. | Appuie sur *A* au tout dernier instant. |
+| 82 | *Click* or press *{t}* at the edge. | *Clique* ou appuie sur *{t}* arrivé au bord. |
+| 83 | *Tap* the screen at the edge. | *Touche* l'écran arrivé au bord. |
+| 84 | Press *A* at the edge. | Appuie sur *A* arrivé au bord. |
+| 85 | *Click* or press *{t}* when it opens. | *Clique* ou appuie sur *{t}* quand il s'ouvre. |
+| 86 | *Tap* the screen when it opens. | *Touche* l'écran quand il s'ouvre. |
+| 87 | Press *A* when it opens. | Appuie sur *A* quand il s'ouvre. |
+| 88 | *Click* or press *{t}*, fast, again and again. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
+| 89 | *Tap* the screen, fast, again and again. | *Touche* l'écran, vite et plusieurs fois. |
+| 90 | Press *A*, fast, again and again. | Appuie sur *A*, vite et plusieurs fois. |
+| 91 | *Click* or press *{t}* just before it reaches you. | *Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne. |
+| 92 | *Tap* the screen just before it reaches you. | *Touche* l'écran juste avant qu'il t'atteigne. |
+| 93 | Press *A* just before it reaches you. | Appuie sur *A* juste avant qu'il t'atteigne. |
+| 94 | One blow, *one press*. | Un coup, *un appui*. |
+| 95 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
+| 96 | *Do not press.* | *N'appuie pas.* |
+| 97 | `o.en` | `o.fr` |
+| 98 | To unlock | À débloquer |
+| 99 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 100 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 101 | Press *A* as the blow lands. | Appuie sur *A* au moment du coup. |
+| 102 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 103 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 104 | *Hold* A until the blow is over. | *Maintiens* A jusqu'à la fin du coup. |
+| 105 | *Click* or press {t} to hold, then *press again* after the blow. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
+| 106 | *Tap* the screen to hold, then *tap again* after the blow. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
+| 107 | *Press* A to hold, then *press again* after the blow. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
+| 108 | *Hold* the click or {t}, then *let go* when it trembles. | *Maintiens* le clic ou {t}, puis *relâche* quand elle tremble. |
+| 109 | *Hold* your finger on the screen, then *let go* when it trembles. | *Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble. |
+| 110 | *Hold* A, then *let go* when it trembles. | *Maintiens* A, puis *relâche* quand elle tremble. |
+| 111 | *Click* or press {t}, then *press again* when it trembles. | *Clique* ou appuie sur {t}, puis *recommence* quand elle tremble. |
+| 112 | *Tap* the screen, then *tap again* when it trembles. | *Touche* l'écran, puis *recommence* quand elle tremble. |
+| 113 | *Press* A, then *press again* when it trembles. | *Appuie* sur A, puis *recommence* quand elle tremble. |
+| 114 | Action | Action |
+| 115 | Pause | Pause |
+| 116 | Retry | Réessayer |
+| 117 | Space | Espace |
+| 118 | Shift | Maj |
+| 119 | Keys | Touches |
+| 120 | Default | Par défaut |
+| 121 | `S.label[0]` | `S.label[1]` |
+| 122 | `o[1]` | `o[2]` |

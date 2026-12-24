@@ -18,6 +18,8 @@ LB.pc=!!(window.matchMedia&&matchMedia(LB.ECRAN_T.pcMq).matches&&document.getEle
 LB.dpr=(()=>{const r=window.devicePixelRatio||1,P=LB.ECRAN_T.pc;if(!LB.pc||LB.coarse)return Math.min(LB.DPR_MAX,r);
   const aw=Math.min(innerWidth-2*P.side,(innerHeight-2*P.padV)*16/9);return Math.min(LB.DPR_MAX,Math.max(1,r,Math.min(P.net,Math.ceil(aw*r/960*4-.2)/4)))})();
 LB.$=id=>document.getElementById(id);
+/* horloge réelle des effets (contres, parfait), en secondes ; une scène en temps simulé la remplace le temps d'un appel (cour d'entraînement du hub) */
+LB.heure=()=>performance.now()/1000;
 /* Calque hors écran : canvas de w x h unités logiques dessiné une fois par draw(cx), puis posé par drawImage(canvas,0,0,w,h).
    o.k : rapport de pixels (défaut LB.dpr) ; o.y0 : première rangée logique conservée (calque en bande, h = bord bas) ;
    o.round : arrondi de la taille en pixels (défaut Math.ceil) ; o.jet : calque de travail ou refait par son module (LB.mem.onLost), sa recette n'est pas gardée.

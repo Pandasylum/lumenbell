@@ -14,7 +14,10 @@ const QA={
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
 /* Fonderie : écart avant un coup de queue de rage (s), le même pour le second coup du Difficile. */
-const Q_T={tail:.85,fall:[.55,.9]};   /* fall : écart entre deux rochers du cri */
+const Q_T={tail:.85,fall:[.55,.9],   /* fall : écart entre deux rochers du cri */
+  cri:1.3,roar:[.9,.2],fin:.5,gap:.55,fail:1.0,hurt:.55};   /* cri : avant le dernier assaut ; roar : premier rocher du cri (instant, part de hasard) ; fin : du dernier coup à la fin du sort ; gap : entre deux sorts du dernier assaut ; fail, hurt : pause après un raté, un contre */
+/* contres : instant du coup porté et fin (s, depuis le début du contre) ; lus aussi par les gestes (27-gestes.js) */
+const Q_CN={stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}};
 function qNew(){LB.feats.phase(1,2,featRun());
   return{mode:'intro',t:0,time:0,lt:0,bl:{},php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
@@ -66,7 +69,7 @@ function qTurn(){
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
     Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
-    qRage(1.3,'chain');
+    qRage(Q_T.cri,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;
     if(n>Q.rn){Q.rn=n;if(n>=2)Q.rage2=true;qRoar(n>=2?_('RAGE!','RAGE !'):_('ENRAGED','ENRAGEMENT'),n)}
@@ -91,7 +94,7 @@ function qLaunch(kind){
   const feu=DIFF.q2&&!Q.chain&&FEU.p2.includes(kind)&&!Q.feu&&Math.random()<FEU.p;Q.feu=feu;
   if(feu){L+=FEU.gap;hits.push({k:'fire',at:L,ok:null,done:false})}
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
-  Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
+  Q.atk={kind,t:0,hits,end:L+Q_T.fin,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
@@ -100,7 +103,7 @@ function qRoar(label,n){
   const b=Q.boss;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
   roar(true);
-  const hits=[];let tt=.9+rand(0,.2);
+  const hits=[];let tt=Q_T.roar[0]+rand(0,Q_T.roar[1]);
   for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(Q_T.fall[0],Q_T.fall[1])}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
   b.s='atk';b.t=0;
@@ -176,7 +179,7 @@ function qDamage(k){
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
   if(c.rg)ripSound(c);
-  const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
+  const sp=c.rg?DG.rip[c.rg]:Q_CN[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
     Q.sparks.push({x:tip[0]+Math.cos(a)*r,y:tip[1]+Math.sin(a)*r,vx:-Math.cos(a)*r*4,vy:-Math.sin(a)*r*4,g:0,life:.25,max:.25,col:'#fff0b0',sz:2.5});
@@ -190,10 +193,10 @@ function qBoss(dt){
     case 'idle':if(b.t>=b.wait)qTurn();break;
     case 'rage':if(b.t>=b.dur){if(b.after==='chain'){qChainNext()}else qLaunch(qPick())}break;
     case 'atk':qAtkStep(dt);break;
-    case 'gap':if(b.t>=.55)qChainNext();break;
+    case 'gap':if(b.t>=Q_T.gap)qChainNext();break;
     case 'cn':qCnStep(dt);break;
-    case 'fail':if(b.t>=1.0)qIdle();break;
-    case 'hurt':if(b.t>=.55)qIdle();break;
+    case 'fail':if(b.t>=Q_T.fail)qIdle();break;
+    case 'hurt':if(b.t>=Q_T.hurt)qIdle();break;
   }
 }
 function qChainNext(){const k=Q.chain.shift();Q.last=k;qLaunch(k)}

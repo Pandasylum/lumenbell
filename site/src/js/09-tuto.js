@@ -83,7 +83,7 @@ function feuille(c,x,y,r,z,a,n){if(a<=0)return;const F=FE[(n%3+3)%3],q=.35+.65*M
   c.fillStyle=F[1];c.beginPath();c.moveTo(-1,0);c.quadraticCurveTo(-.2,-.75,1,0);c.quadraticCurveTo(-.2,.75,-1,0);c.fill();c.fillStyle=F[0];c.beginPath();c.moveTo(-1,0);c.quadraticCurveTo(-.2,.75,1,0);c.closePath();c.fill();c.fillStyle=F[2];c.beginPath();c.moveTo(-.7,-.08);c.quadraticCurveTo(-.1,-.55,.8,-.05);c.quadraticCurveTo(0,-.24,-.7,-.08);c.fill();c.restore()}
 /* ---------- panneau ---------- */
 let el=null,cur=null,raf=0,t0=0,cv=null,cx=null,fond=null,fait={},main='';
-const vu=id=>LB.tuto.seen().includes(id),enMain=()=>LB.manette.enMain()?'pad':LB.coarse?'tel':'pc';
+const vu=id=>LB.tuto.ouvert(id),enMain=()=>LB.manette.enMain()?'pad':LB.coarse?'tel':'pc';
 const CSS=()=>{const U=':root ';return `
 ${U}#htuto{place-items:center;padding:8px}
 ${U}#htuto .hsbox{width:min(860px,100%);max-height:calc(100dvh - 16px);padding:20px 34px 24px;gap:0;overflow:visible;display:block;text-align:center}
@@ -133,14 +133,14 @@ function commande(){const p=el.querySelector('.tu-cmd');main=enMain();p.textCont
   const q=document.createElement('span');LB.tuto.cmd(cur,main).split('*').forEach((m,i)=>{m=m.replace('{t}',t);if(i%2){const b=document.createElement('b');b.textContent=m;q.append(b)}else q.append(m)});p.append(k,q)}
 function choisir(id){if(cur!==id||!t0){const S=SC[id],garde=[S.im,...(S.autres||[])];IMG=Object.fromEntries(Object.entries(IMG).filter(([n])=>garde.includes(n)));cur=id;t0=0;fait={};fond=null}
   const ok=vu(id),t=ok?LB.tuto.text(id):LB.tuto.ferme(id);el.querySelectorAll('.tu-li button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
-  el.querySelector('h3').textContent=t[0];el.querySelector('.tu-tx p').textContent=t[1];const m=el.querySelector('.tu-cmd');m.hidden=!ok;if(ok)commande();
+  el.querySelector('h3').textContent=t[0];el.querySelector('.tu-tx p').textContent=t[1];const m=el.querySelector('.tu-cmd');m.hidden=!ok;if(ok)commande();el.querySelector('.tu-go').hidden=!ENTRAINE.vers(id);
   LB.parfait.init({scene:true,cible:()=>[600,268],fixe:LB.motion.reduced});LB.parfait.reset();lance()}
 /* décor de la scène, cuit une fois à la taille du canvas ; entrée fermée : la nuit, une lueur froide */
 function cuit(S,ok,V){const I=image(S.im);if(!I.complete||!I.width)return null;const f=document.createElement('canvas');f.width=cv.width;f.height=cv.height;const c=f.getContext('2d');c.setTransform(V.k,0,0,V.k,-V.x*V.k,-V.y*V.k);
   c.drawImage(I,0,S.sol-(T.haut[S.im]||T.haut.def),T.larg,I.height*T.larg/I.width);
   if(!ok){const x=V.x+V.w/2,g=c.createRadialGradient(x,S.sol-70,10,x,S.sol-70,190);g.addColorStop(0,'rgba(201,212,240,.17)');g.addColorStop(1,'rgba(201,212,240,0)');c.fillStyle='rgba(9,12,22,.9)';c.fillRect(V.x,V.y,V.w,V.h);c.fillStyle=g;c.fillRect(V.x,V.y,V.w,V.h)}
   return f}
-function peint(ts){raf=0;if(!cv||!cv.getClientRects().length)return;
+function peint(ts){raf=0;if(!cv||!cv.getClientRects().length)return;if(ENTRAINE.ouvert()){t0=0;return lance()}
   const S=SC[cur],ok=vu(cur),fixe=LB.motion.reduced();if(!t0)t0=ts;let u=(ts-t0)/1000;if(fixe)u=S.fixe;else if(u>=S.dur){t0=ts;u=0;fait={};LB.parfait.reset()}const t=fixe?S.fixe:ts/1000;
   const d=Math.min(T.dpr,LB.dpr),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;fond=null}
   const as=w/h,vw=Math.min(T.larg,(as>3?T.vue.tel:T.vue.pc)*(ok&&S.z||1)*as),k=w/vw,vh=h/k,W={k,w:vw,h:vh,x:Math.max(0,Math.min(T.larg-vw,S.cx-vw/2)),y:S.sol-vh*T.sol};
@@ -153,9 +153,10 @@ function peint(ts){raf=0;if(!cv||!cv.getClientRects().length)return;
   if(!fixe)lance()}
 function lance(){if(!raf&&cv)raf=requestAnimationFrame(peint)}
 function rendu(){if(!cur)cur=LB.TUTO_T.ids.find(vu)||LB.TUTO_T.ids[0];const a=document.activeElement,foc=a&&el.contains(a)&&a.dataset.id;
-  el.innerHTML='<li><div class="tu-sc"><canvas aria-hidden="true"></canvas></div><div class="tu-tx" aria-live="polite"><h3></h3><p></p><div class="tu-cmd"></div></div><div class="tu-li"></div></li>';cv=el.querySelector('canvas');cx=cv.getContext('2d');fond=null;
+  el.innerHTML='<li><div class="tu-sc"><canvas aria-hidden="true"></canvas><button type="button" class="tu-go"></button></div><div class="tu-tx" aria-live="polite"><h3></h3><p></p><div class="tu-cmd"></div></div><div class="tu-li"></div></li>';cv=el.querySelector('canvas');cx=cv.getContext('2d');fond=null;
+  const go=el.querySelector('.tu-go');go.textContent=LB._("Train","S'entraîner");go.addEventListener('click',()=>ENTRAINE.ouvre(cur));   /* la cour d'entraînement (09-cour.js) */
   const L=el.querySelector('.tu-li');for(const id of LB.TUTO_T.ids){const b=document.createElement('button'),ok=vu(id),f=LB.tuto.ferme(id);b.type='button';b.dataset.id=id;
-    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<span>'+f[0]+'</span><b>'+f[1]+'</b>'}
+    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<span>'+f[2]+'</span><b>'+f[3]+'</b>'}   /* téléphone : trop étroit, « Chapitre N » seul ; la phrase entière est au-dessus */
     b.addEventListener('click',()=>choisir(id));L.append(b);if(id===foc)b.focus({preventScroll:true})}
   choisir(cur)}
 return{

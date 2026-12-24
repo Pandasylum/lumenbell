@@ -20,19 +20,24 @@ const WARD_RING={w:2,col:'120,200,255',base:.45,fill:.38};
 const BEACON_FX={
   bolt:{tell:.8,fly:.15,gap:1.0},
   beam:{dark:.3,cone:.7,D:1.2,after:.35},
-  chunk:{dust:.7,fly:.6,gap:1.05},   // salvo per difficulty: PHARE_DIFF
+  whip:{tell:.9,after:.3},
+  chunk:{dust:.7,fly:.6,gap:1.05,after:.25},   // salvo per difficulty: PHARE_DIFF
   spike:{tell:.8,after:1.0},   // seq (the spikes after the first) per difficulty: PHARE_DIFF
   /* night (refonte 1 Dec 2026): dive = s of the plunge before the first lamp prowls, calm = s after the last bolt, sweep = the beam skimming the water (hold), wall = the wall of water (hold,
      crossing like the wave: ts before it leaves, D to cross); rise = s the tower takes to come back up (drawing). n bolts and `lit` per difficulty: PHARE_DIFF */
   night:{gap:1.0,dive:1.1,calm:.3,rise:.6,sweep:{dark:.2,cone:.5,D:1.2,after:.25},wall:{ts:.7,D:1.4,after:.4}},
   morse:{long:{dark:.2,cone:.4,D:.9,after:.15},seq:['L','c','c'],reps:1,gap:.15,fall:.35},   // fall: the columns of water stay up and fall together `fall` s after the last signal (drawing)
-  cross:{},   // dark between the two sweeps per difficulty: PHARE_DIFF
-  anchor:{rel:.4,lift:.8},
+  /* Part 2, gathered here on 24 Dec 2026 with the values they had in 47-p3-form2-logic.js: ring `gap` between two rings, `tell` (x tell), `fly`, next attack `after` the last throw;
+     cross, anchor (its sweep), reform: `tell` before the sweep, `D` to cross, `after`; reform: `ts` s between the pull and the sweep, `fall` s for the pieces to land */
+  ring:{gap:.34,tell:.5,fly:.45,after:1.35},
+  cross:{tell:.75,D:1.25,after:.7},   // dark between the two sweeps per difficulty: PHARE_DIFF
+  anchor:{tell:.9,D:1.25,rel:.4,lift:.8,after:.45},
+  reform:{tell:.9,ts:.35,D:1.5,fall:.5,after:.7},
   bell:{tl:.75,ta:1.3,step:.28,tail:.1,after:.6},   // blows and span (= (blows-1) x step + tail) per difficulty: PHARE_DIFF
-  shard:{glow:1.2,blast:{easy:.4,normal:.6,hard:.6}},
+  shard:{glow:1.2,blast:{easy:.4,normal:.6,hard:.6},after:.5},
   sonic:{first:.8,d0:.5,fly:.7},   // n and shrink per difficulty: PHARE_DIFF
-  rain:{pattern:[.55,.55,.3,.8,.55,.45],fall:.7,back:.55},   // rage 1 Part 2: n small bells per difficulty (PHARE_DIFF.rain); `back` = s of the return flight to the Phare (visual only)
-  glas:{g0:.6,k:1.16,pre:.7,fall:.5},
+  rain:{pre:.5,pattern:[.55,.55,.3,.8,.55,.45],fall:.7,leave:.15,back:.55},   // rage 1 Part 2: n small bells per difficulty (PHARE_DIFF.rain); `back` = s of the return flight to the Phare (visual only)
+  glas:{g0:.6,k:1.16,pre:.7,fall:.5,leave:.1,last:{t0:.2,ta:1.9,tb:2.5,after:3}},   // last: the held one, counted from the last tap
   /* rages of Part 2 (refonte 1 Dec 2026): gulf = rage 1, the Gulf: `open` s (x tell) of the mouth opening, then the pull held `hold` s (real s, a hold length), the mouth snaps at its end;
      the 3 bells spat back: spit[i] = s from the previous one (from the snap for the first), each `climb` s in her body then `fly` s of flight (tap); next attack `after` later.
      wheel = rage 2 (Hard), after the round of bells (rain above): `form` s (x tell) for the round to close into a wheel, then it rolls onto the Watcher, held `hold` s */

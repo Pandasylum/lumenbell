@@ -1,0 +1,6 @@
+{const pn=performance.now.bind(performance);performance.now=()=>window.__cv!=null?window.__cv:pn()}
+window.PLN=Object.assign({lang:'fr',fini:6},window.__pln||{});
+{const M={'lb-lang':PLN.lang,'lb-snd':'1','lb-bg':'1'};for(let n=1;n<=Math.min(3,PLN.fini);n++)for(const k of['intro','end','outro'])M['lb-ch'+n+'-'+k]='1';M['lb-tuto']=JSON.stringify([['block','dodge','riposte','parfait','tot'],['still','hold'],['release'],['jump']].slice(0,PLN.fini).flat());
+ if(PLN.cloche)M['lb-feats']=JSON.stringify({got:{'V-cour':1,'k-guard':1,'k-dodge':1,'V-vigil':1},n:{}});const S={getItem:k=>k in M?M[k]:null,setItem:(k,v)=>{M[k]=String(v)},removeItem:k=>{delete M[k]},key:i=>Object.keys(M)[i]||null,clear(){},get length(){return Object.keys(M).length}};
+ try{Object.defineProperty(window,'localStorage',{configurable:true,value:S})}catch(e){}}
+addEventListener('load',()=>{const $=i=>document.getElementById(i),go=()=>{const g=$('gateBtn');if(g&&!$('gate').hidden)g.click();setTimeout(()=>{if(PLN.cloche){$('featBtn').click();document.querySelector('#hfeat .ft [data-g=V]').click();document.querySelector('#hfeat .fb [data-f=V-cour]').click();window.__pret=1;return}if($('htuto').hidden)$('tutoBtn').click();if(!PLN.bouton)COUR_PL.ouvre('block');window.__pret=1},650)};setTimeout(go,250)});

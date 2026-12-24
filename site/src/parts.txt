@@ -7,6 +7,13 @@ js/00-open.js
 @shared
 js/09-hub-scene.js
 js/09-carillon.js
+js/09-cour-jeune.js
+js/09-cour-chats.js
+js/09-cour-decor.js
+js/09-cour-mannequin.js
+js/09-cour-jeu.js
+js/09-cour-son.js
+js/09-cour.js
 js/09-tuto.js
 js/10-hub.js
 page/end.html

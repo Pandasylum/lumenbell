@@ -23,6 +23,7 @@ function glyph(c,g){c.beginPath();
     lan=(fx)=>{c.moveTo(-3,24);c.lineTo(3,24);c.moveTo(-5.5,28);c.lineTo(5.5,28);c.lineTo(4.5,41);c.lineTo(-4.5,41);c.closePath();c.moveTo(0,21);c.lineTo(0,24);if(fx)fl(0,35,.42)};
   switch(g){
    case'guard':c.moveTo(-2,24);c.lineTo(-2,44);c.moveTo(4,25);c.quadraticCurveTo(10,34,4,43);break;
+   case'cour':c.moveTo(-8,46);c.quadraticCurveTo(-5.5,38,-5.5,31);c.quadraticCurveTo(-6,26,-9,22.5);c.moveTo(-5.5,31);c.quadraticCurveTo(-3,24,5,22.5);c.moveTo(-6.4,38);c.quadraticCurveTo(-11.5,37,-11.5,32.5);c.quadraticCurveTo(-7,33,-6.4,38);c.moveTo(5,22.5);c.lineTo(5,27);c.moveTo(1,30.5);c.lineTo(5,27);c.lineTo(9,30.5);c.closePath();c.moveTo(2,30.5);c.lineTo(2.4,41);c.lineTo(7.6,41);c.lineTo(8,30.5);c.moveTo(5,33);c.quadraticCurveTo(7.2,36.6,5,38.4);c.quadraticCurveTo(2.8,36.6,5,33);break;   /* la branche fourchue du novice et sa petite lanterne */
    case'dodge':c.moveTo(-9,40);c.quadraticCurveTo(-8,26,6,27);c.moveTo(2,23.5);c.lineTo(6.5,27);c.lineTo(2.5,31);break;
    case'dome':c.moveTo(-11,41);c.lineTo(11,41);c.moveTo(-9,41);c.arc(0,41,9,Math.PI,0);break;
    case'return':c.moveTo(9,40);c.lineTo(-3,40);c.quadraticCurveTo(-10,40,-10,33);c.quadraticCurveTo(-10,26,-2,26);c.lineTo(7,26);c.moveTo(3,22.5);c.lineTo(7,26);c.lineTo(3,29.5);break;
