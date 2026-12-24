@@ -510,3 +510,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Au hub, la musique arrive dès l’appui sur « Commencer ».
 - 24 déc. 2026 · Quand il esquive, le Veilleur recule et revient par de vrais pas, puis se remet en garde en deux petits appuis.
+- 24 déc. 2026 · Chapitre II : le Veilleur sort de derrière l'épave en arrivant aux récifs, et l'ancre couchée dans la cale a enfin son poids et son ombre.
