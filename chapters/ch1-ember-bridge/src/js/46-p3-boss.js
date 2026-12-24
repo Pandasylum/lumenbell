@@ -394,7 +394,9 @@ function k3contact(c,p,u,r,seed,cols){if(u<0)return;cols=cols||['#ffe9a0','#dcae
 const k3pas=(c,x,u,force,seed)=>{if(u<0||u>.95)return;force=force||1;FXN.poussiere(c,x,DECK+3,u,seed,8,.7*force);if(!reduce)FXN.eclats(c,x,DECK-4,u,Math.round(9*force),['#9a9cc8','#4a4a74','#d5dcf6'],210*force,seed,DECK+6)};
 const k3slash=(...a)=>FXN.fuseau(...a);
 const k3trois=(c,x,y,s,u)=>FXN.trois(c,x,y,s,u,205,23);
-function k3souffle(c,t,g,bout,k){if(k<=.02)return;COLFX.jet(c,g,[k3l(g[0],bout[0],k),k3l(g[1],bout[1],k)],58,t,1)}   /* le jet découpé commun (phases I et III) */
+/* le jet découpé commun (phases I et III). JET3, en temps canonique du souffle (1 = le coup) : il sort de la gueule ouverte à part, son front touche la garde au coup, il se retire à fin en ferme ; l0, l1 : demi-largeur au départ et à l'arrivée */
+const JET3={part:.64,coup:1,fin:1.35,ferme:.2,l0:16,l1:70};
+function k3souffle(c,t,g,bout,q){const v=k3ez((q-JET3.part)/(JET3.coup-JET3.part)),k=v*(1-k3ez((q-JET3.fin)/JET3.ferme));if(k<=.02)return;COLFX.jet(c,g,[k3l(g[0],bout[0],k),k3l(g[1],bout[1],k)],k3l(JET3.l0,JET3.l1,v),t,1)}
 /* tornade de feu : la même qu'à la Fonderie */
 const k3tornade=(...a)=>FXN.tornade(...a);
 /* geyser : colonne de feu qui crève les dalles (u : 0 à 1 sur toute sa vie) */
@@ -479,7 +481,7 @@ function col3Fx(){
     }
   });
   /* souffle : le jet part de la gueule vers le Veilleur (temps canonique du souffle) */
-  if((a.kind==='breath'||a.cf!=null&&a.pt>=a.cf)&&a.pt>=0){const bq=col3BreathQ(a);k3souffle(c,tm,k.gueule,[PX+96,DECK-82],k3bump(bq,.6,1.35,.2))}
+  if((a.kind==='breath'||a.cf!=null&&a.pt>=a.cf)&&a.pt>=0)k3souffle(c,tm,k.gueule,[PX+96,DECK-82],col3BreathQ(a));
   /* charge : fente de braise, poussière des pas, traits de vitesse, coup de pied */
   if(a.kind==='charge'&&m.sl){
     const q=m.q,st=a.hits.filter(h=>h.k==='stomp'),ge=a.hits.filter(h=>h.k==='geyser');
