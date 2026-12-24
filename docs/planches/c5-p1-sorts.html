@@ -3000,7 +3000,8 @@ const brasGeant=(c,B,t)=>{if(!(B.av>0))return;const {E,H}=bras3(B,t);
 /* la dune garde la trace : la crête s'ouvre là où le bras l'a percée, la cendre glisse sur la pente */
 const breche=(c,t,a)=>{const k=ez(S01(t,a,.3));if(k<=0)return;c.save();c.globalAlpha*=k;/* des éboulis clairs sur la pente, aucun trou noir */
   K5.depot(c,612,676,413,13,61);K5.depot(c,664,738,391,11,62);K5.depot(c,586,640,428,9,63);c.restore();for(let i=0;i<14;i++){const u=(t*(.5+.3*H2(i,71))+H2(i,72))%1,x=lp(640,716,H2(i,73));c.fillStyle=T('cendre',.85,.8*k*Math.sin(PI*u)*(1-S01(t,a+2.5,3)*.7));c.fillRect(x-u*34,402-(x-640)*.42+u*u*34,2.6,1.8)}};
-const poussiere=(c,t,t0,n,seed,sauf)=>{/* la voûte lâche sa cendre */for(let i=0;i<n;i++){const d=t-t0-H2(i,seed)*.5,x=lp(40,930,(i+.5)/n);if(sauf&&x>sauf[0]&&x<sauf[1])continue;if(d>0&&d<2.6)D5.coulee(c,lp(40,930,(i+.5)/n)+30*(H2(i,seed+1)-.5),70,310*Math.min(1,d*1.5),t,i*2,1.6*(1-S01(d,1.5,1.1)))}};
+/* d'où tombe la cendre de la voûte : les cinématiques la font partir de plus haut que l'image, ou des poutres, et passer derrière tout le monde */const POUS={y:70,l:310,ici:1};
+const poussiere=(c,t,t0,n,seed,sauf)=>{/* la voûte lâche sa cendre */if(!POUS.ici)return;for(let i=0;i<n;i++){const d=t-t0-H2(i,seed)*.5,x=lp(40,930,(i+.5)/n);if(sauf&&x>sauf[0]&&x<sauf[1])continue;if(d>0&&d<2.6)D5.coulee(c,lp(40,930,(i+.5)/n)+30*(H2(i,seed+1)-.5),POUS.y,POUS.l*Math.min(1,d*1.5),t,i*2,1.6*(1-S01(d,1.5,1.1)))}};
 const nuitDe=(a,b,k)=>t=>k*ez(S01(t,a,.6))*(1-ez(S01(t,b,.9)));
 
 /* ---- 6. rage 1 : le bras du géant ---- */
