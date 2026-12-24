@@ -185,3 +185,4 @@ Suivi par l'image d'avant : `LB.parfait.arret` appelle `note(x, y, sol, parfait)
 ## 24 déc. 2026 · Rythme commun
 `LB.RECUP` et `LB.ECART` (`18-boss-diff.js`) : à lire dans tout chapitre neuf, jamais recopiés. `LB.hero.part` (`16-hero.js`) : part de la garde contre l'attaque en cours, 1 partout sauf le souffle du C1.
 - 24 déc. 2026 : `LB.card` ignore un appui pendant que la carte s'efface (`LB.fx.glide` la laisse cliquable le temps de la sortie) ; un double appui sur « Commencer » ramenait le C1 de la phase III à la phase I. Contrôle : `tests/smoke.js ch1`.
+- 24 déc. 2026 : `LB.cine` `play(done, lien)` : raccord sans noir avec l'arène (début et fin) ; tant que `LB.cine.dessous()` rend quelque chose, le chapitre dessine la même image dessous. Option `bas` de `LB.card.show`. Sans `lien`, rien ne change.

@@ -195,14 +195,8 @@ const BEL3=(()=>{
   /* le fanal est au premier plan : posé après le Veilleur ; un corbeau y perche, sauf pendant le final (la flamme y prend) */
   function fanalDevant(c){build();pose(c,L.fan);if(R&&R.fin)return;const t=R?R.time:0,a=R&&R.bellAt!=null?R.time-R.bellAt:99;corbeau(c,K.crows[0],reduce?0:t,a,0)}
   function vig(c){build();c.drawImage(L.vig,0,0,W,H)}
-  /* pour le final (plan large) : ciel, lointain, puis la mer de nuages jusqu'en bas du cadre ; entre() dessine ce qui en sort (le Phare Noyé), entre deux nappes. Nappes cuites au premier appel */
-  const nappes=(y0,D)=>bande(XL-30,y0,XR+30,H+20,c=>D.forEach(([y,h,sd,q])=>{const r=rnd(sd);for(let x=XL-70;x<XR+110;x+=h*2.4*(.7+r()*.6))cumulus(c,x,y+(r()-.5)*8,h*(4.2+r()*2.4),h*(.8+r()*.6),sd+Math.round(x-XL),q[0],q[1],q[2],LU);rect(c,XL-30,y-1,XW+60,H+22-y,q[0])}));
-  function plans(c,t,entre){build();pose(c,L.ciel);pose(c,L.loin);mer(c,t);
-    if(!L.bas1){L.bas1=nappes(320,[[364,42,41,['#4b4174','#a08cbe','rgba(44,36,80,.4)']]]);
-      L.bas2=nappes(340,[[396,56,53,['#40376a','#8875ae','rgba(34,28,68,.4)']],[434,72,67,['#332b59','#6b5a94','rgba(26,20,54,.45)']],[480,92,79,['#262045','#51457a','rgba(18,14,40,.5)']],[546,124,97,['#181432','#3a315e','rgba(10,8,26,.5)']]])}
-    pose(c,L.bas1);entre();pose(c,L.bas2)}
   /* pieces : les dessins du Clocher sans leurs calques, pour l'outro (88) et le tableau final (49), qui cuisent les leurs */
-  return{build,prepare,draw,fanal:fanalDevant,neige,vig,plans,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
+  return{build,prepare,draw,fanal:fanalDevant,neige,vig,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}

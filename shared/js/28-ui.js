@@ -160,6 +160,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
  '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
+ '.ov.bas{place-items:end center!important;padding-bottom:14px!important;background:none!important}\n'+   /* carte posée au bas de la dernière image d'un film (LB.card.show({bas:true})) */
  /* couleurs du texte */
  '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
  '.btn.ghost,.mlink,.mph button b{color:var(--lis)}\n'+
@@ -371,7 +372,7 @@ LB.card=(()=>{
     el.go.textContent=o.go||'';onGo=o.onGo||null;
     onMenu=o.onMenu||null;el.menu.hidden=!onMenu;el.menu.textContent=LB._('Menu','Menu');
     el.go2.hidden=!o.go2;el.go2.textContent=o.go2||'';onGo2=o.onGo2||null;
-    el.ov.classList.toggle('clear',!!o.clear);el.ov.hidden=false;
+    el.ov.classList.toggle('clear',!!o.clear);el.ov.classList.toggle('bas',!!o.bas);el.ov.hidden=false;
     try{el.go.focus({preventScroll:true})}catch(e){}
   }
   return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)onGo()},setGo(f){onGo=f}};

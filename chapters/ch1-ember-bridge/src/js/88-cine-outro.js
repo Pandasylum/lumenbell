@@ -283,5 +283,10 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
 
   /* bande-son : un seul fichier (sounds/musique-outro.mp3), du début à la fin ou à « Passer » (bandeSon : 64-music.js) */
   const SON=bandeSon('musique-outro');
-  return LB.cine.create({key:'outro',onStart:()=>{statue();SON.start()},onEnd:()=>{SON.stop();if(STAT)LB.mem.zero(STAT.cv);STAT=null;CK.vide();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>PLANS[i](c,p,t,lt)},s))});
+  /* taille : la statue · prepare : les calques du premier plan, avant que la mort du Colosse s'y fonde · reste : le dernier plan, qui vit encore dans l'arène sous la carte de fin */
+  const FIL=SC.slice(0,-1).reduce((a,s)=>a+s.d,0),fixe=c=>{c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1};
+  function prepare(){LB.mem.attend('cine');const e=mk(960*LB.dpr,540*LB.dpr);PLANS[0](e.getContext('2d'),0,0,0);LB.mem.zero(e)}
+  function reste(c,lt){const n=SC.length-1;fixe(c);c.save();PLANS[n](c,Math.min(1,lt/SC[n].d),FIL+lt,lt);c.restore()}
+  const O=LB.cine.create({key:'outro',onStart:()=>{statue();SON.start()},onEnd:()=>{SON.stop();if(STAT)LB.mem.zero(STAT.cv);STAT=null;if(!R||!R.outro)CK.vide();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>PLANS[i](c,p,t,lt)},s))});
+  return Object.assign(O,{taille:statue,prepare,reste});
 })();

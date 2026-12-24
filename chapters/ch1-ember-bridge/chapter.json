@@ -84,6 +84,10 @@
       "fichier": "musique-c1-montee",
       "groupe": "phase3"
     },
+    "musique-pont": {
+      "fichier": "musique-c1-pont",
+      "groupe": "final"
+    },
     "musique-outro": {
       "fichier": "musique-c1-outro",
       "groupe": "outro"
