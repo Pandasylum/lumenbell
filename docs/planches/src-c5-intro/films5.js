@@ -41,7 +41,7 @@ const FILMS=[
 ];
 /* ---- la crypte, après : ce que l'éveil du géant a laissé. Le mur ouvert, les pierres, la chaîne où elle est tombée ---- */
 let CIELO=null;const apresChute=(c,t)=>{fissures(c,1);if(!CIELO)CIELO=ciel(BR2);D.poser(c,CIELO);const G=c.createLinearGradient(0,0,0,480);G.addColorStop(0,'rgba(240,243,240,.1)');G.addColorStop(.3,'rgba(232,236,236,.42)');G.addColorStop(.6,'rgba(214,221,224,.42)');G.addColorStop(1,'rgba(190,199,206,.14)');poly(c,[[540,4],[975,4],[1125,470],[486,470]],G);D.rai(c,[[530,10],[965,10],[1170,470],[484,470]],.4,t,9,11);/* rien dans l'ouverture du bracelet : elle doit se lire */const loin=L=>L.filter(p=>p[1]<470||p[1]>590);tombe(c,99,loin(PL1),0,0);tombe(c,99,loin(PL2),0,0)};
-const chaineSol=c=>{c.fillStyle='rgba(5,6,11,.42)';c.beginPath();c.ellipse(500,452,84,9,0,0,TAU);c.fill();c.save();c.translate(510,440);c.scale(1,.38);c.rotate(-2.1);c.translate(0,-56);DZ.pose(c,S1.fer);c.restore()};
+const chaineSol=c=>ferSol(c,1,440,0);
 /* ---- la chambre, après : le géant couché au pied du lit, le vieil homme dans les draps ; peinte une fois, sans Veilleur ni lanterne ---- */
 const PL_=.9,GL=1.2,LX1=267,LX2=237,LY=[444-15*GL,444-15*.9];
 const chambre5=(c,t)=>{c.drawImage(L.piece,-170,0,1300,560);D.bancs(c,t,430,.07,31,5)},ombreL=(c,x,y,w)=>{c.fillStyle='rgba(8,9,14,.42)';c.beginPath();c.ellipse(x+3,y,w,4.4,0,0,TAU);c.fill()};

@@ -88,9 +88,9 @@ const pFin3b=()=>{const N=FN,p=pFin3(1),pen=(x,P,L,o)=>tient(E5(LM,{x,rot:-.38,d
 const NO={e1:"L'Argenté",e2:'Le Désenchaîné',e3:"L'Argenté et le Désenchaîné",pas:'Cendre-Argent'};
 const LISTE=[
  {id:'e1',g:'Phase I',lab:'Entrée',f:sEntree1,r:rendreFilm,noir:[.7,0],nom:[9.1,'Phase I'],cam:t=>cadre(CAM_E1,t),son:[['p1',3.25,1],...SON_E1]},
- {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t-DEC)),noir:[0,.9],lien:1,cam:t=>cadre(CAM_EV,t-DEC),son:SON_EV},
+ {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t-DEC)),noir:[0,.9],lien:1,cam:t=>cadre(CAM_EV,t-DEC),son:[['fin1',0,.85],...SON_EV]},
  {id:'e2',g:'Phase II',lab:'Entrée',f:sEntree2,r:rendreFilm,noir:[.8,0],nom:[9.8,'Phase II'],cam:t=>cadre(CAM_E2,t),son:[['p2',4.75,1],...SON_E2]},
- {id:'f2',g:'Phase II',lab:'Fin',f:sFin2,r:rendreFilm,noir:[0,.9],lien:1,cam:t=>cadre(CAM_F2,t),son:SON_F2},
+ {id:'f2',g:'Phase II',lab:'Fin',f:sFin2,r:rendreFilm,noir:[0,.9],lien:1,cam:t=>cadre(CAM_F2,t),son:[['fin2',0,.85],...SON_F2]},
  {id:'e3',g:'Phase III',lab:'Entrée',f:sEntree3,r:rendreFilm,noir:[.8,0],nom:[10.0,'Phase III'],cam:t=>cadre(CAM_E3,t),son:[['p3a',5.9,1],...SON_E3]},
  {id:'pas',g:'Phase III',lab:'Passage vers Cendre-Argent',f:sPassage,r:rendreFilm,noir:[0,0],nom:[20.3,'Phase III'],cam:t=>cadre(CAM_PS,t),son:[['passage',5.6,1],['p3b',19.3,1],...SON_PS]},
  {id:'f3',g:'Phase III',lab:'Fin',f:sFin3,r:rendreFilm,noir:[0,1.4],lien:1,cam:t=>cadre(CAM_F3,t),son:[['outro',6.0,1],...SON_F3]}];
