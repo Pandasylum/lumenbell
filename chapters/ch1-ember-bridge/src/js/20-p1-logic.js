@@ -14,7 +14,7 @@ function resolveStrike(){
   const p=G.pl,b=G.boss,lecon=b.learn;b.learn=false;
   const warded=blocked();if(lecon){p.pfq=false;LB.lecon.reussie()}   /* leçon du premier bloquer : le coup attend l'appui, cet arrêt ne compte jamais comme parfait (pas de critique offert) */
   if(warded&&b.dbl){ /* chaîne double : premier coup bloqué, le second arrive 0,5 s plus tard */
-    b.dbl=false;b.sk=.32;
+    b.dbl=false;b.sk=T.sk;
     blockSuccess(BAR[0],BAR[1]);
     b.s='rewind';b.t=0;
     say(_('First hit blocked.','Premier coup bloqué.'));
@@ -45,7 +45,7 @@ function ballHit(){
   const b=G.boss,p=G.pl;
   G.php=Math.max(0,G.php-DMG_GRAB);G.grabs++;LB.feats.hit('ball');G.shake=reduce?0:15;G.hurt=.35;G.hitstop=.1;sHurt();
   dust(PX,DECK);burst(PX+10,DECK-60,24,['#ffc15a','#ff7a2b','#ffffff']);
-  p.s='down';p.t=0;p.downT=.9;b.s='release';b.t=0;
+  p.s='down';p.t=0;p.downT=T.down;b.s='release';b.t=0;
   if(G.php<=0){G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
 }
 function startAttack(){
@@ -114,7 +114,7 @@ function orbHit(){
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=1.1;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hOrbe;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
 }
 function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   /* chaîne double : un second cliquetis, plus vif */
 function resolveFlame(){
@@ -143,7 +143,7 @@ function legHit(){
   sRock();cry1(false);
   for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:ORB_T[0]+rand(-14,14),y:ORB_T[1],vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=1;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hEstoc;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
 }
 /* j = jet de feu, b = souffle, r = rocher. Jets (+ rocher à 1 PV). Difficile : la 2e rage (lvl 6) glisse un souffle entre les jets (DIFFS.hard.fury2), au rythme des jets. */
 function furySeq(lvl){
@@ -226,7 +226,7 @@ function ringHit(){
   G.bhp=Math.max(0,G.bhp-pfDmg(1,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   burst(BX-70,DECK-150,36,['#ffffff','#fff2b8','#bfeaff']);
   sRock();sOrbHit();cry1(true);
-  b.s='hurt';b.t=0;b.hurtT=1.25;b.fury=0;
+  b.s='hurt';b.t=0;b.hurtT=T.hHalo;b.fury=0;
   say(_("The lantern's halo strikes the Colossus.",'Le halo de la lanterne frappe le Colosse.'));
 }
 function bossStep(dt){
@@ -234,13 +234,13 @@ function bossStep(dt){
   switch(b.s){
     case 'idle':if(G.mode==='play'&&b.t>=b.wait)startAttack();break;
     case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('chaine-lance')}break;
-    case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('chaine-lance')}break;
+    case 'rewind':if(b.t>=T.rewind){b.s='strike';b.t=0;snd('chaine-lance')}break;
     case 'strike':
       if(b.learn&&b.t>=T.strike){b.t=T.strike;if(!blocked())break}   /* leçon du bloquer : le coup reste armé jusqu'à l'appui du joueur */
       if(b.t>=(b.sk||T.strike))resolveStrike();break;
     case 'rebound':if(b.t>=T.rebound)headHit();break;
     case 'stagger':if(b.t>=(b.stagT||T.stagger))toIdle();break;
-    case 'release':if(b.t>=.6)toIdle();break;
+    case 'release':if(b.t>=T.release)toIdle();break;
     case 'sw1w':if(b.t>=T.sw1w){b.s='sw1';b.t=0;snd('grand-elan',1.2,{rate:.8})}break;
     case 'sw1':if(b.t>=T.sw1)resolveSword(1);break;
     case 'swgap':if(b.t>=T.swgap){b.s='sw2w';b.t=0}break;
@@ -251,16 +251,16 @@ function bossStep(dt){
     case 'fl_in':if(b.t>=(b.fli||T.fli)){b.s='fl_out';b.t=0;snd('feu-jet')}break;
     case 'fl_out':if(b.t>=T.flo){if(b.fyb)resolveFuryBreath();else resolveFlame()}break;
     case 'fl_rec':if(b.t>=T.flrec)toIdle();break;
-    case 'fl_stab':if(b.t>=T.dash+.1)legHit();break;
+    case 'fl_stab':if(b.t>=T.dash+T.coup)legHit();break;
     case 'hurt':if(b.t>=b.hurtT)toIdle();break;
-    case 'fy_roar':if(b.t>=1.0)fyEnter(G.fy.seq[0]);break;
+    case 'fy_roar':if(b.t>=T.fyr)fyEnter(G.fy.seq[0]);break;
     case 'fy_t':if(b.t>=T.fyt){b.s='fy_j';b.t=0;snd('feu-jet')}break;
-    case 'fy_j':if(b.t>=.3)resolveJet();break;
+    case 'fy_j':if(b.t>=T.fyj)resolveJet();break;
     case 'fy_gap':if(b.t>=T.fyg){b.s='fy_t';b.t=0}break;
-    case 'rk_t':if(b.t>=.5){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
-    case 'rk_j':if(b.t>=.55)resolveRock();break;
-    case 'fy_cast':if(b.t>=T.ringAt+.55)ringHit();break;
-    case 'fy_fail':if(b.t>=.9)toIdle();break;
+    case 'rk_t':if(b.t>=T.rkt){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
+    case 'rk_j':if(b.t>=T.rkj)resolveRock();break;
+    case 'fy_cast':if(b.t>=T.ringAt+T.anneau)ringHit();break;
+    case 'fy_fail':if(b.t>=T.fyfail)toIdle();break;
     case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
   }
 }
@@ -283,12 +283,12 @@ function step(dt){
   if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){LB.scene.fin();if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
   if(G.hitstop>0){G.hitstop-=dt;return}
   const p=G.pl;LB.hero.step(p,dt,{gesture:'block'}); /* ready / action / récupération / coup reçu : LB.hero ; le reste (prise, riposte, coup de lanterne) est animation */
-  if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||.9)){p.s='ready';p.t=0}
+  if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||T.down)){p.s='ready';p.t=0}
   else if(p.s==='cast'&&p.t>=T.cast+T.orb){p.s='ready';p.t=0}
   else if(p.s==='dash'&&p.t>=T.dash){p.s='stab';p.t=0}
-  else if(p.s==='stab'&&p.t>=.3){p.s='back';p.t=0}
+  else if(p.s==='stab'&&p.t>=T.stab){p.s='back';p.t=0}
   else if(p.s==='back'&&p.t>=T.back){p.s='ready';p.t=0}
-  else if(p.s==='ring'&&p.t>=T.ringAt+.55){p.s='ready';p.t=0}
+  else if(p.s==='ring'&&p.t>=T.ringAt+T.anneau){p.s='ready';p.t=0}
   p.x=p.s==='final'?PONT.place(G.boss.t)[0]:PX;
   if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
     p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);

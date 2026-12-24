@@ -3642,6 +3642,7 @@ const featRun=()=>({dk:DIFF.easy?'easy':DIFF.hard?'hard':'normal',trial:RUN.on})
 const RKX=[PX+330,PX+190,PX+440];
 const T={windup:.75,strike:0.5,rebound:0.42,stagger:.75,sw1w:.9,sw1:.3,swgap:.45,sw2w:.4,sw2:.3,swrec:.8,cast:.5,orb:.45,fli:.6,flo:.25,flrec:.8,dash:.28,back:.5,ringAt:.5,wait:[.8,1.4],calme:1};   
 T.fyt=.45;T.fyg=.15; 
+Object.assign(T,{sk:.32,rewind:.18,release:.6,fyr:1.0,fyj:.3,rkt:.5,rkj:.55,fyfail:.9,down:.9,coup:.1,stab:.3,anneau:.55,hOrbe:1.1,hEstoc:1,hHalo:1.25});
 T.hitSw=.3;T.hitSwLast=.55;T.hitFl=.9;T.hitFy=.55; 
 const HD=g=>LB.hero.dur(g); 
 const PF={n:0,p:0};
@@ -3938,7 +3939,7 @@ function resolveStrike(){
   const p=G.pl,b=G.boss,lecon=b.learn;b.learn=false;
   const warded=blocked();if(lecon){p.pfq=false;LB.lecon.reussie()}   
   if(warded&&b.dbl){ 
-    b.dbl=false;b.sk=.32;
+    b.dbl=false;b.sk=T.sk;
     blockSuccess(BAR[0],BAR[1]);
     b.s='rewind';b.t=0;
     say(_('First hit blocked.','Premier coup bloqué.'));
@@ -3969,7 +3970,7 @@ function ballHit(){
   const b=G.boss,p=G.pl;
   G.php=Math.max(0,G.php-DMG_GRAB);G.grabs++;LB.feats.hit('ball');G.shake=reduce?0:15;G.hurt=.35;G.hitstop=.1;sHurt();
   dust(PX,DECK);burst(PX+10,DECK-60,24,['#ffc15a','#ff7a2b','#ffffff']);
-  p.s='down';p.t=0;p.downT=.9;b.s='release';b.t=0;
+  p.s='down';p.t=0;p.downT=T.down;b.s='release';b.t=0;
   if(G.php<=0){G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
 }
 function startAttack(){
@@ -4036,7 +4037,7 @@ function orbHit(){
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=1.1;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hOrbe;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
 }
 function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   
 function resolveFlame(){
@@ -4064,7 +4065,7 @@ function legHit(){
   sRock();cry1(false);
   for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:ORB_T[0]+rand(-14,14),y:ORB_T[1],vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=1;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hEstoc;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
 }
 function furySeq(lvl){
   if(lvl===6&&DIFF.fury2)return DIFF.fury2.split('');
@@ -4145,7 +4146,7 @@ function ringHit(){
   G.bhp=Math.max(0,G.bhp-pfDmg(1,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
   burst(BX-70,DECK-150,36,['#ffffff','#fff2b8','#bfeaff']);
   sRock();sOrbHit();cry1(true);
-  b.s='hurt';b.t=0;b.hurtT=1.25;b.fury=0;
+  b.s='hurt';b.t=0;b.hurtT=T.hHalo;b.fury=0;
   say(_("The lantern's halo strikes the Colossus.",'Le halo de la lanterne frappe le Colosse.'));
 }
 function bossStep(dt){
@@ -4153,13 +4154,13 @@ function bossStep(dt){
   switch(b.s){
     case 'idle':if(G.mode==='play'&&b.t>=b.wait)startAttack();break;
     case 'windup':if(b.t>=T.windup){b.s='strike';b.t=0;snd('chaine-lance')}break;
-    case 'rewind':if(b.t>=.18){b.s='strike';b.t=0;snd('chaine-lance')}break;
+    case 'rewind':if(b.t>=T.rewind){b.s='strike';b.t=0;snd('chaine-lance')}break;
     case 'strike':
       if(b.learn&&b.t>=T.strike){b.t=T.strike;if(!blocked())break}   
       if(b.t>=(b.sk||T.strike))resolveStrike();break;
     case 'rebound':if(b.t>=T.rebound)headHit();break;
     case 'stagger':if(b.t>=(b.stagT||T.stagger))toIdle();break;
-    case 'release':if(b.t>=.6)toIdle();break;
+    case 'release':if(b.t>=T.release)toIdle();break;
     case 'sw1w':if(b.t>=T.sw1w){b.s='sw1';b.t=0;snd('grand-elan',1.2,{rate:.8})}break;
     case 'sw1':if(b.t>=T.sw1)resolveSword(1);break;
     case 'swgap':if(b.t>=T.swgap){b.s='sw2w';b.t=0}break;
@@ -4170,16 +4171,16 @@ function bossStep(dt){
     case 'fl_in':if(b.t>=(b.fli||T.fli)){b.s='fl_out';b.t=0;snd('feu-jet')}break;
     case 'fl_out':if(b.t>=T.flo){if(b.fyb)resolveFuryBreath();else resolveFlame()}break;
     case 'fl_rec':if(b.t>=T.flrec)toIdle();break;
-    case 'fl_stab':if(b.t>=T.dash+.1)legHit();break;
+    case 'fl_stab':if(b.t>=T.dash+T.coup)legHit();break;
     case 'hurt':if(b.t>=b.hurtT)toIdle();break;
-    case 'fy_roar':if(b.t>=1.0)fyEnter(G.fy.seq[0]);break;
+    case 'fy_roar':if(b.t>=T.fyr)fyEnter(G.fy.seq[0]);break;
     case 'fy_t':if(b.t>=T.fyt){b.s='fy_j';b.t=0;snd('feu-jet')}break;
-    case 'fy_j':if(b.t>=.3)resolveJet();break;
+    case 'fy_j':if(b.t>=T.fyj)resolveJet();break;
     case 'fy_gap':if(b.t>=T.fyg){b.s='fy_t';b.t=0}break;
-    case 'rk_t':if(b.t>=.5){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
-    case 'rk_j':if(b.t>=.55)resolveRock();break;
-    case 'fy_cast':if(b.t>=T.ringAt+.55)ringHit();break;
-    case 'fy_fail':if(b.t>=.9)toIdle();break;
+    case 'rk_t':if(b.t>=T.rkt){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
+    case 'rk_j':if(b.t>=T.rkj)resolveRock();break;
+    case 'fy_cast':if(b.t>=T.ringAt+T.anneau)ringHit();break;
+    case 'fy_fail':if(b.t>=T.fyfail)toIdle();break;
     case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
   }
 }
@@ -4202,12 +4203,12 @@ function step(dt){
   if(G.endIn>0){G.endIn-=dt;if(G.endIn<=0){LB.scene.fin();if(G.mode==='won')LB.feats.won(1,1,{hp:G.php});if(G.mode==='won'&&G.p2&&RUN.on)beginP2(true);else showEnd()}}
   if(G.hitstop>0){G.hitstop-=dt;return}
   const p=G.pl;LB.hero.step(p,dt,{gesture:'block'}); 
-  if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||.9)){p.s='ready';p.t=0}
+  if(p.s==='down'&&G.mode==='play'&&p.t>=(p.downT||T.down)){p.s='ready';p.t=0}
   else if(p.s==='cast'&&p.t>=T.cast+T.orb){p.s='ready';p.t=0}
   else if(p.s==='dash'&&p.t>=T.dash){p.s='stab';p.t=0}
-  else if(p.s==='stab'&&p.t>=.3){p.s='back';p.t=0}
+  else if(p.s==='stab'&&p.t>=T.stab){p.s='back';p.t=0}
   else if(p.s==='back'&&p.t>=T.back){p.s='ready';p.t=0}
-  else if(p.s==='ring'&&p.t>=T.ringAt+.55){p.s='ready';p.t=0}
+  else if(p.s==='ring'&&p.t>=T.ringAt+T.anneau){p.s='ready';p.t=0}
   p.x=p.s==='final'?PONT.place(G.boss.t)[0]:PX;
   if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
     p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);
@@ -5402,17 +5403,17 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  let av='';   
  const M1=T.sw1w+T.sw1,M2=M1+T.swgap+T.sw2w,M3=M2+T.sw2,B1=T.windup+T.strike,B2=B1+T.rebound,ELAN=.09;   
  const PONT_={
-  windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/.18))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
+  windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/T.rewind))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
   sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t],sw2w:b=>[MARTEAU,M1+T.swgap+b.t],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
   fl_in:b=>[SOUFFLE,b.t],fl_out:b=>[SOUFFLE,T.fli+b.t],fl_stab:b=>[SOUFFLE,T.fli+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,T.fli+T.flo+b.t],
-  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,T.fli+T.flo+T.dash+.1+b.t]:[TOUCHE,b.t],
-  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+.5+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
+  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,T.fli+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
+  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
  const jetT=()=>J+.9*(G.fy.i%4);   
  function pont(){const b=G.boss;if(G.mode!=='play'&&G.mode!=='lost')return null;if(b.s!=='hurt')av=b.s;const f=PONT_[b.s];return f?f(b):null}
- const COUP={stab:[.35,1.15],head:[.55,1.45],beam:[.85,1.65]};let ck=null;
+ let ck=null;   
  function fonderie(){const b=Q.boss,a=Q.atk,c=Q.cn;if(Q.mode!=='play'&&Q.mode!=='lost')return null;
-  if(c){ck=QR.rg?null:c.k;return ck?[CHOC2,Math.max(0,c.t-COUP[ck][0])]:null}
-  if(b.s==='hurt')return ck?[CHOC2,COUP[ck][1]-COUP[ck][0]+b.t]:null;
+  if(c){ck=QR.rg?null:c.k;return ck?[CHOC2,Math.max(0,c.t-Q_CN[ck].hit)]:null}
+  if(b.s==='hurt')return ck?[CHOC2,Q_CN[ck].end-Q_CN[ck].hit+b.t]:null;
   if(b.s==='rage')return[CRI2,b.t<.6?b.t:.6+(b.t-.6)*.74/Math.max(.1,b.dur-.56)];
   if(!a)return null;
   const h=a.hits.find(x=>x.k==='tail'&&a.t<x.at+.54);if(h&&a.t>=h.at-.6)return[QUEUE,a.t-h.at];
@@ -5663,7 +5664,7 @@ function pose(){
 const feuB=()=>{const b=G.boss;return b.dbl&&(b.s==='windup'||b.s==='strike')||b.sk>0&&(b.s==='rewind'||b.s==='strike')};
 function feuK(){const b=G.boss,B=VFX.boule,g=m=>Math.exp(-Math.pow((b.t/T.windup-m)/B.larg,2));
   if(b.s==='windup')return clamp01(b.t/B.prend)*(.72+.5*Math.max(g(B.temps[0]),g(B.temps[1])));
-  return b.s==='rewind'?.8+.45*Math.sin(Math.PI*clamp01(b.t/.18)):.95}
+  return b.s==='rewind'?.8+.45*Math.sin(Math.PI*clamp01(b.t/T.rewind)):.95}
 function drawBouleFeu(c,x,y,toP){
   const L=G.feuTr,k=feuK(),B=VFX.boule,t=reduce?0:G.time,D=[[x,y]];
   for(let i=L.length-1;i>=0;i--){const q=toP(L[i]);if(Math.hypot(q[0]-D[D.length-1][0],q[1]-D[D.length-1][1])>5)D.push(q)}
@@ -5720,7 +5721,7 @@ function colBody(toP){
   switch(b.s){
     case 'windup':p=cpMix(R,A,eo(clamp01(t/.35)));p[5]+=Math.sin(G.time*55)*1.6*(t/T.windup);break;
     case 'strike':p=cpMix(A,F,es(clamp01(t/(b.sk||T.strike)*1.35)));break;
-    case 'rewind':p=cpMix(F,A,eo(clamp01(t/.18)));break;
+    case 'rewind':p=cpMix(F,A,eo(clamp01(t/T.rewind)));break;
     case 'rebound':p=cpMix(F,X,es(clamp01(t/T.rebound)));break;
     case 'stagger':p=cpMix(X,R,eo(clamp01(t/.5)));break;
     case 'release':p=cpMix(cpMix(F,X,eo(clamp01(t/.28))),R,eo(clamp01((t-.28)/.32)));break; 
@@ -5775,8 +5776,8 @@ const MV_O={orb:{lance:.15},lunge:{elan:.23,retour:.47,repos:1.02},ring:{repos:1
 function mvKeys(n){
   const Tm=LB.WATCHER_T.moves[n].T,o=MV_O[n];
   if(n==='orb')return [[0,0],[T.cast,Tm-o.lance],[T.cast+T.orb,Tm]];
-  if(n==='lunge')return [[0,0],[T.dash,Tm-o.elan],[T.dash+.1,Tm],[T.dash+.3,Tm+o.retour],[T.dash+.3+T.back,Tm+o.repos]];
-  return [[0,0],[T.ringAt,Tm],[T.ringAt+.55,Tm+o.repos]];
+  if(n==='lunge')return [[0,0],[T.dash,Tm-o.elan],[T.dash+T.coup,Tm],[T.dash+T.stab,Tm+o.retour],[T.dash+T.stab+T.back,Tm+o.repos]];
+  return [[0,0],[T.ringAt,Tm],[T.ringAt+T.anneau,Tm+o.repos]];
 }
 function mvK(n,gt){
   const K=mvKeys(n),dur=LB.WATCHER_T.moves[n].dur;
@@ -5956,8 +5957,8 @@ function coupsP1(){
   const SW=['sw1w','sw1','swgap','sw2w','sw2'],i=SW.indexOf(s);
   if(i>=0){let t=-b.t;for(let j=i;j<SW.length;j++){t+=T[SW[j]];if(/^sw\d$/.test(SW[j]))m.push(cueTap(t,A))}}
   else if(G.fy&&(['fy_roar','fy_t','fy_j','fy_gap','rk_t','rk_j'].includes(s)||b.fyb)){
-    const q=G.fy.seq,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+.3:c==='r'?1.05:(q[k-1]==='b'?.3:.45)+T.flo;
-    let k=G.fy.i,t=s==='fy_roar'?1-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+.3:s==='fy_t'?T.fyt-b.t+.3:s==='fy_j'?.3-b.t:s==='rk_t'?.5-b.t+.55:s==='rk_j'?.55-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
+    const q=G.fy.seq,dur=(c,k)=>c==='j'?(k?T.fyg:0)+T.fyt+T.fyj:c==='r'?T.rkt+T.rkj:(q[k-1]==='b'?.3:.45)+T.flo;
+    let k=G.fy.i,t=s==='fy_roar'?T.fyr-b.t:s==='fy_gap'?T.fyg-b.t+T.fyt+T.fyj:s==='fy_t'?T.fyt-b.t+T.fyj:s==='fy_j'?T.fyj-b.t:s==='rk_t'?T.rkt-b.t+T.rkj:s==='rk_j'?T.rkj-b.t:s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:s==='fl_out'?T.flo-b.t:null;
     if(s==='fy_roar')k=-1;
     if(t!=null){if(k>=0)m.push(cueTap(t,A));for(let j=k+1;j<q.length;j++){t+=dur(q[j],j);m.push(cueTap(t,A))}}}
   else if(s==='fl_in'||s==='fl_out')m.push(cueTap(s==='fl_in'?(b.fli||T.fli)-b.t+T.flo:T.flo-b.t,A));
@@ -6002,7 +6003,7 @@ function flameShape(front,al,wide,M0){COLFX.jet(ctx,M0||colMouthW,front,20+wide*
 function lanSol(){const s=G.pl.s,D=VFX.sol2,k=s==='dash'||s==='stab'||s==='cast'||s==='ring'||s==='final'?1:s==='act'?D.act:D.repos;return LUM.lan+=(k-LUM.lan)*(reduce?1:.14)}
 function feuSol(){const b=G.boss,f=FEN.f,F=G.fy;let k=0;
   if(b.s==='fl_in')k=.4*es(clamp01(b.t/Math.min(T.fli,b.fli||T.fli)));else if(b.s==='fl_out')k=.4+.6*eo(clamp01(b.t/T.flo));else if(b.s==='fl_rec')k=1-clamp01(b.t/.45);
-  else if(F&&b.s==='fy_j')k=.6*eo(clamp01(b.t/.3));else if(G.jf)k=.6*clamp01(G.jf.t/.22);
+  else if(F&&b.s==='fy_j')k=.6*eo(clamp01(b.t/T.fyj));else if(G.jf)k=.6*clamp01(G.jf.t/.22);
   if(f){const u=(G.time-f.t0)/.9;if(u>=0&&u<1)k=Math.max(k,(f.gros?1:.6)*(1-es(u)))}return Math.min(1,k)*(reduce?1:.92+.08*Math.sin(G.time*27))}
 const LUM={lan:.62};
 const FEN={prev:'',f:null,jf:null};
@@ -6237,7 +6238,9 @@ const QA={
   wings:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.7},{k:'wave',at:2.4}],cn:'head',get name(){return _(`Wing strike`,`Coup d'ailes`)}},
   rocks:{hits:[{k:'rock',at:.95},{k:'rock',at:1.55}],cn:'beam',get name(){return _('Debris throw','Lancer de débris')}}
 };
-const Q_T={tail:.85,fall:[.55,.9]};   
+const Q_T={tail:.85,fall:[.55,.9],   
+  cri:1.3,roar:[.9,.2],fin:.5,gap:.55,fail:1.0,hurt:.55};   
+const Q_CN={stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}};
 function qNew(){LB.feats.phase(1,2,featRun());
   return{mode:'intro',t:0,time:0,lt:0,bl:{},php:startHP(),bhp:DIFF.bd.hp,dodges:0,taken:0,scroll:0,speed:900,
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.6,dur:1,after:''},atk:null,cn:null,chain:null,chainMiss:false,
@@ -6288,7 +6291,7 @@ function qTurn(){
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
     Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
-    qRage(1.3,'chain');
+    qRage(Q_T.cri,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;
     if(n>Q.rn){Q.rn=n;if(n>=2)Q.rage2=true;qRoar(n>=2?_('RAGE!','RAGE !'):_('ENRAGED','ENRAGEMENT'),n)}
@@ -6312,7 +6315,7 @@ function qLaunch(kind){
   const feu=DIFF.q2&&!Q.chain&&FEU.p2.includes(kind)&&!Q.feu&&Math.random()<FEU.p;Q.feu=feu;
   if(feu){L+=FEU.gap;hits.push({k:'fire',at:L,ok:null,done:false})}
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
-  Q.atk={kind,t:0,hits,end:L+.5,miss:0,cn:d.cn};
+  Q.atk={kind,t:0,hits,end:L+Q_T.fin,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
   say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
 }
@@ -6320,7 +6323,7 @@ function qRoar(label,n){
   const b=Q.boss;Q.enraged=true;
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
   roar(true);
-  const hits=[];let tt=.9+rand(0,.2);
+  const hits=[];let tt=Q_T.roar[0]+rand(0,Q_T.roar[1]);
   for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(Q_T.fall[0],Q_T.fall[1])}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
   b.s='atk';b.t=0;
@@ -6392,7 +6395,7 @@ function qDamage(k){
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
   if(c.rg)ripSound(c);
-  const sp=c.rg?DG.rip[c.rg]:{stab:{hit:.35,end:1.15},head:{hit:.55,end:1.45},beam:{hit:.85,end:1.65}}[c.k];
+  const sp=c.rg?DG.rip[c.rg]:Q_CN[c.k];
   if(c.k==='beam'&&c.t<.75&&Math.random()<.6){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
     Q.sparks.push({x:tip[0]+Math.cos(a)*r,y:tip[1]+Math.sin(a)*r,vx:-Math.cos(a)*r*4,vy:-Math.sin(a)*r*4,g:0,life:.25,max:.25,col:'#fff0b0',sz:2.5});
@@ -6406,10 +6409,10 @@ function qBoss(dt){
     case 'idle':if(b.t>=b.wait)qTurn();break;
     case 'rage':if(b.t>=b.dur){if(b.after==='chain'){qChainNext()}else qLaunch(qPick())}break;
     case 'atk':qAtkStep(dt);break;
-    case 'gap':if(b.t>=.55)qChainNext();break;
+    case 'gap':if(b.t>=Q_T.gap)qChainNext();break;
     case 'cn':qCnStep(dt);break;
-    case 'fail':if(b.t>=1.0)qIdle();break;
-    case 'hurt':if(b.t>=.55)qIdle();break;
+    case 'fail':if(b.t>=Q_T.fail)qIdle();break;
+    case 'hurt':if(b.t>=Q_T.hurt)qIdle();break;
   }
 }
 function qChainNext(){const k=Q.chain.shift();Q.last=k;qLaunch(k)}
@@ -6849,7 +6852,7 @@ function fdPose(){
   }
   if(c&&QR.rg)fdPoseRip(o,c);
   else if(c){
-    const hitT={stab:.35,head:.55,beam:.85}[c.k],ch=COLFX.choc(c.t,hitT,.8,.35);
+    const hitT=Q_CN[c.k].hit,ch=COLFX.choc(c.t,hitT,.8,.35);
     o.dx+=46*ch;o.dy+=14*ch;o.tete+=.34*ch;o.lean+=.2*ch;o.flash=c.t>hitT&&c.t<hitT+.07?.45:0;o.fissure=Math.max(o.fissure,COLFX.choc(c.t,hitT,1.1,.5)*.7);
     hand('A',8*ch,10*ch);hand('B',30*ch,40*ch);
   }
@@ -7177,7 +7180,8 @@ const FF_SON=[
 let R=null;
 LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode==='won'&&G.endIn>0;   
 const GUARD=[PX+116,DECK-76];
-const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
+const R_T={down:.55,min:.22,lasso:1.1,stun:.55,
+  queue:.65,fin:.5,fail:.9,vie2:1.1,breath:{easy:1.0,normal:.9,hard:.9}};   
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
   greatsword:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4},{k:'gs',at:2.05}],cn:'plant',get name(){return _('War hammer','Marteau de guerre')}},
@@ -7185,7 +7189,7 @@ const RATK={
   charge:{hits:[{k:'ram',at:1.0},{k:'stomp',at:1.75},{k:'geyser',at:2.5}],cn:'bell',get name(){return _('Charge, stomp and geyser','Charge, piétinement et geyser')}},
   whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('The Chained Ball','La boule enchaînée')}},
   sword2:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4}],cn:'plant',get name(){return _("Hammer combo","Combo de marteau")}},
-  breath:{get hits(){return[{k:'breath',at:DIFF.easy?1.0:.9}]},get hq(){return !DIFF.easy},cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
+  breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},get hq(){return !DIFF.easy},cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
   rocks:{hits:[{k:'rock',at:1.0},{k:'rock',at:1.7}],cn:'bat',get name(){return _('Falling stones','Chute de pierres')}},
   waves:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.5},{k:'wave',at:2.0}],cn:'bat',get name(){return _("Wing waves","Ondes d'ailes")}},
@@ -7235,15 +7239,16 @@ function rPickFrom(pool){
   R.n=(k===R.last)?R.n+1:1;R.last=k;
   return k;
 }
+const RATKH_T={whip:[.92,1.52],whip4:[.92,1.52,2.32,2.92],roar:[1.0,1.7,2.4]};   
 const RATKH={
   whip:{cn:'plant',gen(opts){
     const four=opts&&opts.n===4;
     if(!four&&Math.random()<.5)return RATK.whip;
-    const hits=four?[{k:'whip',at:.92},{k:'whip',at:1.52},{k:'whip',at:2.32},{k:'whip',at:2.92}]:[{k:'whip',at:.92},{k:'whip',at:1.52}];
+    const hits=(four?RATKH_T.whip4:RATKH_T.whip).map(t=>({k:'whip',at:t}));
     dblTell(); 
     return{hits,dbl:true,tn:hits.length,name:four?_('Four Throws','Quatre lancers'):_('Double Throw','Double lancer')};
   }},
-  roar:{cn:'bell',gen(){return{hits:[1.0,1.7,2.4].map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
+  roar:{cn:'bell',gen(){return{hits:RATKH_T.roar.map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
 };
 function aq(a,kind,canon){
   const off=a.off||0,pt=a.pt,hs=a.hits.filter(h=>h.k===kind);
@@ -7293,8 +7298,8 @@ function rLaunch(kind,opts){
   const bo=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!(opts&&(opts.ult||opts.carry)))R.bombe=bo;
   if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
-  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
-  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
+  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=R_T.queue;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
+  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+R_T.fin,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
   say((u?u.name+'. ':'')+d.name+'.');
 }
@@ -7411,10 +7416,10 @@ function rBoss(dt){
         const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
         while(R.bhp<1+n)R.bhp++;   
       }
-      if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
+      if(t>=3.4){b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
-    case 'fail':if(b.t>=.9){b.s='idle';b.t=0;b.wait=rand(.8,1.4)}break;
-    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=rand(.8,1.4)}break;
+    case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}break;
+    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}break;
   }
 }
 function fmtT(t){const m=Math.floor(t/60),r=t-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}

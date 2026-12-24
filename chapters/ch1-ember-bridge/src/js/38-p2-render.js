@@ -253,7 +253,7 @@ function fdPose(){
   if(c&&QR.rg)fdPoseRip(o,c);
   else if(c){
     /* riposte : le Colosse encaisse (même courbe que la phase I : montée en 80 ms, tenue, retour) */
-    const hitT={stab:.35,head:.55,beam:.85}[c.k],ch=COLFX.choc(c.t,hitT,.8,.35);
+    const hitT=Q_CN[c.k].hit,ch=COLFX.choc(c.t,hitT,.8,.35);
     o.dx+=46*ch;o.dy+=14*ch;o.tete+=.34*ch;o.lean+=.2*ch;o.flash=c.t>hitT&&c.t<hitT+.07?.45:0;o.fissure=Math.max(o.fissure,COLFX.choc(c.t,hitT,1.1,.5)*.7);
     hand('A',8*ch,10*ch);hand('B',30*ch,40*ch);
   }

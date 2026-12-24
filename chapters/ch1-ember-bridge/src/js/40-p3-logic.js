@@ -3,7 +3,8 @@ let R=null;
 LB.feats.busy=()=>R?R.mode==='finale':Q?Q.mode==='lake'&&!Q.ended:!!G&&G.mode==='won'&&G.endIn>0;   /* cloche de haut fait (31-feats.js) : attend la chute du Colosse, le plongeon (phase II) et le final */
 const GUARD=[PX+116,DECK-76];
 /* Phase III : down = étourdissement d'un coup, min = plancher quand un autre coup suit, lasso = étourdissement du crochet, stun = étourdissement du Colosse (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.block. */
-const R_T={down:.55,min:.22,lasso:1.1,stun:.55};
+const R_T={down:.55,min:.22,lasso:1.1,stun:.55,
+  queue:.65,fin:.5,fail:.9,vie2:1.1,breath:{easy:1.0,normal:.9,hard:.9}};   /* queue : écart avant chaque coup de queue de rage ; fin : du dernier coup à la fin du sort ; fail : pause après un raté ; vie2 : pause après son retour à la vie ; breath : le coup du souffle par difficulté */
 /* contres : instant du coup porté et fin (s, depuis le début du contre), ring = la grande cloche sonne ; lu aussi par le rendu (46-p3-boss.js) pour caler les images */
 const R_CN={plant:{hit:.85,end:1.5},bat:{hit:.67,end:1.35},bell:{hit:.85,end:1.45,ring:.5},bolt:{hit:1.0,end:1.9,ring:.55}};
 const RATK={
@@ -12,7 +13,7 @@ const RATK={
   charge:{hits:[{k:'ram',at:1.0},{k:'stomp',at:1.75},{k:'geyser',at:2.5}],cn:'bell',get name(){return _('Charge, stomp and geyser','Charge, piétinement et geyser')}},
   whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('The Chained Ball','La boule enchaînée')}},
   sword2:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4}],cn:'plant',get name(){return _("Hammer combo","Combo de marteau")}},
-  breath:{get hits(){return[{k:'breath',at:DIFF.easy?1.0:.9}]},get hq(){return !DIFF.easy},cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
+  breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},get hq(){return !DIFF.easy},cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
   rocks:{hits:[{k:'rock',at:1.0},{k:'rock',at:1.7}],cn:'bat',get name(){return _('Falling stones','Chute de pierres')}},
   waves:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.5},{k:'wave',at:2.0}],cn:'bat',get name(){return _("Wing waves","Ondes d'ailes")}},
@@ -69,15 +70,16 @@ function rPickFrom(pool){
 }
 /* Difficile, seconde vie : mêmes séries que le Normal. Seuls ajouts : le double lancer du pont (une fois sur deux ; quatre lancers pour la rage « danse »),
    le cri de la rage « dernier », et la bombe de braise qui conclut un sort à distance (BOMBE, rLaunch). */
+const RATKH_T={whip:[.92,1.52],whip4:[.92,1.52,2.32,2.92],roar:[1.0,1.7,2.4]};   /* instants des coups de la seconde vie en Difficile */
 const RATKH={
   whip:{cn:'plant',gen(opts){
     const four=opts&&opts.n===4;
     if(!four&&Math.random()<.5)return RATK.whip;
-    const hits=four?[{k:'whip',at:.92},{k:'whip',at:1.52},{k:'whip',at:2.32},{k:'whip',at:2.92}]:[{k:'whip',at:.92},{k:'whip',at:1.52}];
+    const hits=(four?RATKH_T.whip4:RATKH_T.whip).map(t=>({k:'whip',at:t}));
     dblTell(); /* alerte sonore comme en P1 (+ « !! » à l'écran) */
     return{hits,dbl:true,tn:hits.length,name:four?_('Four Throws','Quatre lancers'):_('Double Throw','Double lancer')};
   }},
-  roar:{cn:'bell',gen(){return{hits:[1.0,1.7,2.4].map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
+  roar:{cn:'bell',gen(){return{hits:RATKH_T.roar.map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
 };
 /* temps de pose recalé : le coup actif tombe à « canon », la préparation est comprimée si le coup arrive plus tôt */
 function aq(a,kind,canon){
@@ -130,8 +132,8 @@ function rLaunch(kind,opts){
   const bo=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!(opts&&(opts.ult||opts.carry)))R.bombe=bo;
   if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
-  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=.65;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
-  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+.5,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
+  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=R_T.queue;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
+  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+R_T.fin,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
   b.s='atk';b.t=0;
   say((u?u.name+'. ':'')+d.name+'.');
 }
@@ -253,10 +255,10 @@ function rBoss(dt){
         const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
         while(R.bhp<1+n)R.bhp++;   /* la barre se remplit en silence : le rugissement porte le moment */
       }
-      if(t>=3.4){b.s='idle';b.t=0;b.wait=1.1;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
+      if(t>=3.4){b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
-    case 'fail':if(b.t>=.9){b.s='idle';b.t=0;b.wait=rand(.8,1.4)}break;
-    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=rand(.8,1.4)}break;
+    case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}break;
+    case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=rand(T.wait[0],T.wait[1])}break;
   }
 }
 function fmtT(t){const m=Math.floor(t/60),r=t-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}

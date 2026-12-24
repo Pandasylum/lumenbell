@@ -136,18 +136,18 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  let av='';   /* l'état d'avant : il dit quel coup le Colosse vient de recevoir */
  const M1=T.sw1w+T.sw1,M2=M1+T.swgap+T.sw2w,M3=M2+T.sw2,B1=T.windup+T.strike,B2=B1+T.rebound,ELAN=.09;   /* ELAN : le second lancer repart de l'armé, bras levé */
  const PONT_={
-  windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/.18))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
+  windup:b=>[BOULE,b.t],strike:b=>[BOULE,b.sk?lerp(T.windup+ELAN,B1,cl(b.t/b.sk)):T.windup+b.t],rewind:b=>[BOULE,lerp(B1,T.windup+ELAN,ez(b.t/T.rewind))],rebound:b=>[BOULE,B1+b.t],stagger:b=>[BOULE,B2+b.t],release:b=>[RAMENE,b.t],
   sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t],sw2w:b=>[MARTEAU,M1+T.swgap+b.t],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
   fl_in:b=>[SOUFFLE,b.t],fl_out:b=>[SOUFFLE,T.fli+b.t],fl_stab:b=>[SOUFFLE,T.fli+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,T.fli+T.flo+b.t],
-  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,T.fli+T.flo+T.dash+.1+b.t]:[TOUCHE,b.t],
-  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+.5+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
+  hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,T.fli+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
+  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
  const jetT=()=>J+.9*(G.fy.i%4);   /* après le quatrième jet, la rage repart du premier */
  function pont(){const b=G.boss;if(G.mode!=='play'&&G.mode!=='lost')return null;if(b.s!=='hurt')av=b.s;const f=PONT_[b.s];return f?f(b):null}
  /* la Fonderie : le contre d'un creuset (QR.rg) garde ses propres poses */
- const COUP={stab:[.35,1.15],head:[.55,1.45],beam:[.85,1.65]};let ck=null;
+ let ck=null;   /* les instants du contre : Q_CN (30-p2-logic.js) */
  function fonderie(){const b=Q.boss,a=Q.atk,c=Q.cn;if(Q.mode!=='play'&&Q.mode!=='lost')return null;
-  if(c){ck=QR.rg?null:c.k;return ck?[CHOC2,Math.max(0,c.t-COUP[ck][0])]:null}
-  if(b.s==='hurt')return ck?[CHOC2,COUP[ck][1]-COUP[ck][0]+b.t]:null;
+  if(c){ck=QR.rg?null:c.k;return ck?[CHOC2,Math.max(0,c.t-Q_CN[ck].hit)]:null}
+  if(b.s==='hurt')return ck?[CHOC2,Q_CN[ck].end-Q_CN[ck].hit+b.t]:null;
   if(b.s==='rage')return[CRI2,b.t<.6?b.t:.6+(b.t-.6)*.74/Math.max(.1,b.dur-.56)];
   if(!a)return null;
   const h=a.hits.find(x=>x.k==='tail'&&a.t<x.at+.54);if(h&&a.t>=h.at-.6)return[QUEUE,a.t-h.at];
