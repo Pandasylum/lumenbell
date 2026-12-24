@@ -19,8 +19,8 @@ function drawHero(){
   const x=HX+ox,y=GY;
   if(S.ghost){for(let i=1;i<4;i++){ctx.globalAlpha=.2/i;heroShape(x-i*34,y,pose,o,0,true)}ctx.globalAlpha=1}
   // afterimages (dodge)
-  if(ph===2&&gt-S.dodgeT<.3){ctx.globalAlpha=.25;heroShape(x+24,y,pose,o,0,true);ctx.globalAlpha=1}
-  {const h=Math.max(0,-(S.heroDY||0)),q=1-Math.min(1,h/300);ell(x,y+2+h,12+18*q,3+3*q,`rgba(0,0,0,${.45*q*q})`)}   // the shadow stays on the floor while he falls
+  if(ph===2&&gt-S.dodgeT<.3){ctx.save();ctx.globalAlpha=.25;ctx.translate(24,0);heroShape(x,y,pose,o,0,true);ctx.restore()}   // same x as the hero: his cloth keeps one single memory
+  {const h=Math.max(0,-(S.heroDY||0)),q=1-Math.min(1,h/300);ell(x+(pose==='dodgeSide'?LB.WATCHER_POSES.dodgeSide(o.k).dx:0),y+2+h,12+18*q,3+3*q,`rgba(0,0,0,${.45*q*q})`)}   // the shadow stays on the floor while he falls
   heroShape(x,y,pose,o,tint);
   // the shield of the block (phase II, and the tap of phase III), as in Ember Bridge: it lasts as long as the action
   if(ph===1&&!S.tenir&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
