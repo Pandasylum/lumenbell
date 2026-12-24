@@ -216,3 +216,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 : l'éveil du géant fixe le niveau de toutes les cinématiques, et le dernier contre doit blesser à l'image · docs/decisions/2026-12-24-c5-niveau-cinematiques.md
 - 2026-12-24 · C5 : sorts mécaniques enchaînés en combos comme au C2, pauses fixes vif / moyen / lourd, aucune variante · docs/decisions/2026-12-24-c5-combos.md
 - 2026-12-24 · C5 : après l'éveil du géant la grande chaîne est au sol ; l'outro la montre et le dit (« la chaîne gît au sol, ouverte ») · docs/decisions/2026-12-24-c5-chaine-au-sol.md
+- 2026-12-24 · C5 : cinématiques de phase, intro et outro validées, musiques comprises ; références du codage · docs/decisions/2026-12-24-c5-cinematiques-validees.md
