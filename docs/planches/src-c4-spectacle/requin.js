@@ -1,9 +1,10 @@
 /* ---------- le Grand Blanc, vivant (dans P3) ----------
    Mêmes dessins, mêmes coups, mêmes instants. Ce qui change : sa taille, la lumière, le corps au repos, ce que chaque coup et chaque contre font au lieu. */
 NV=(()=>{const {pis,S01:S1,H:h2,eclaire,nuit,lueur,rayons,flash,secoue,cadre}=LUX,PI=Math.PI,bosse=(t,a,b,d)=>ez(S1(t,a,b))*(1-ez(S1(t,a+b,d)));
-const O={on:false,taille:1.3,amp:1};
+const O={on:false,taille:1.3,tailleL:1.26,amp:1};
+const MIRX=[430,45];
 const MORD=/^(croc|surgit|mirF|mirB|mach|queue)$/;
-O.sc=()=>O.taille*(1+.08*(W_.adv||0));
+O.sc=()=>W_.adv>0?O.tailleL:O.taille;
 O.spine=(u,t)=>Math.sin(TAU*(u*.8-t*.34))*u*u*30*O.amp+Math.sin(TAU*(u*1.7-t*.61)+1)*u*u*u*9+Math.sin(t*.8)*2;
 /* point du corps, écart en pixels du dessin (pas en part de hauteur) */
 const ept=(S,T,u,dy)=>{const s=S.sc||SC(),x=(u-.45)*SL*s,y=(spine(u,T)+dy)*s,ca=Math.cos(S.a),sa=Math.sin(S.a);return[S.X+(x*ca-y*sa)*S.fl,S.Y+x*sa+y*ca]};
@@ -27,7 +28,7 @@ function ouies(c,T){const o=.5+.5*Math.sin(T*1.7),K=K4.T;for(let i=0;i<5;i++){co
 function yeux(c,S,T,k){if(k<=.01||S.hide)return;const s=S.sc||SC(),L=W_.adv>0?BOSS_T.shark.eyes.concat(EYES3):BOSS_T.shark.eyes,cg=clin(T),bl=W_.bl||{};L.forEach(([u,dy,s0],i)=>{if(bl.mus&&BLW.creve(u*SL,dy))return;const p=ept(S,T,u,dy),o=cg(i)*(S.eyesK==null?1:S.eyesK)*k,r=s0*.8*s;if(o<.05)return;lueur(c,p[0],p[1],r*4.6,.3*o,'176,226,240');c.save();c.translate(p[0],p[1]);c.rotate((-.5+i*.23)*S.fl+S.a);c.fillStyle='#eefaf6';c.beginPath();c.ellipse(0,0,r,r*.62*o,0,0,TAU);c.fill();c.fillStyle='#030817';c.beginPath();c.ellipse(-r*.28,0,r*.17,r*.56*o,0,0,TAU);c.fill();c.restore()});
   const p=ept(S,T,.1,-20);lueur(c,p[0],p[1],34*s,.34*k,'176,226,240')}
 /* lumière sur lui : la lune derrière, la lanterne devant ; plus il approche, plus la flamme le découvre */
-function lumiere(S,T){const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.5,.1,ez(pr))*(W_.adv>0?.8:1)*(S.om==null?1:S.om),re:.95,w:2.5,src:W_.moon>.4&&W_.adv<.5?[W_.mx,W_.my]:[700,-140],au:[S.X,S.Y],col:'#04102c',rc:'#eef8f0',ch:[318,262,250,.95*pr]}}
+function lumiere(S,T){if(W_.adv>=1&&W_.moon<.1){const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.6,.18,ez(pr))*(S.om==null?1:S.om),re:.8,w:2.4,src:[S.X+20,620],au:[S.X,S.Y],col:'#030a24',rc:'#cfeaf2',ch:[318,262,260,pr],tr:[...ept(S,T,.5,8),150*FEU]}}const s=S.sc||SC(),nez=S.X-.45*SL*s*S.fl,pr=cl(1-Math.abs(nez-330)/250);return{om:lp(.5,.1,ez(pr))*(W_.adv>0?.8:1)*(S.om==null?1:S.om),re:.95,w:2.5,src:W_.moon>.4&&W_.adv<.5?[W_.mx,W_.my]:[700,-140],au:[S.X,S.Y],col:'#04102c',rc:'#eef8f0',ch:[318,262,250,.95*pr]}}
 const nu=(c,S,T,al)=>{const o0=W_.oeil;if(!W_.oeil)W_.oeil=clin(T);try{drawShark(c,S,T,al)}finally{W_.oeil=o0}};
 function dessine(c,S,T,al){if(!S||S.hide)return;const L=Object.assign(lumiere(S,T),S.lum||{});L.al=al;eclaire(c,z=>nu(z,S,T),L);if(S.clipL==null&&S.clipR==null){c.save();if(al!=null)c.globalAlpha*=al;clipS(c,S);yeux(c,S,T,cl(L.om*1.7));c.restore()}
   if(S.repos>0)peau(c,S,T,S.repos)}
@@ -48,17 +49,35 @@ function bosseMer(c,x,y,k,w,T){if(k<=.01)return;const K=K4.T,P=[];for(let i=0;i<
 function vol(c,T,a,vx,vy,n,z0){if(a<=.01)return;const g=c.globalAlpha;for(let i=0;i<n;i++){const z=(z0||3)*(.7+1.3*h2(i,71)),k=.6+z*.16,x=((h2(i,72)*1500+vx*k*T)%1500+1500)%1500-270,y=((h2(i,73)*800+vy*k*T)%800+800)%800-130;c.globalAlpha=g*a*(.55+.4*h2(i,74));leaf(c,x,y,i+T*(1.4+2*h2(i,75)),z,i%3?DPAPER[i%4]:PAPER[i%4],false)}c.globalAlpha=g}
 /* son ombre et ses yeux, sous les planches du ponton */
 function dessous(c,x,k,T){if(k<=.01)return;c.save();c.clip(isleShape());c.beginPath();c.rect(-170,378,960,80);c.clip();const g=c.createRadialGradient(x,430,10,x,430,210);g.addColorStop(0,'rgba(1,5,18,'+.82*k+')');g.addColorStop(.6,'rgba(1,5,18,'+.5*k+')');g.addColorStop(1,'rgba(1,5,18,0)');c.save();c.translate(0,430);c.scale(1,.34);c.translate(0,-430);c.fillStyle=g;c.fillRect(x-220,210,440,440);c.restore();for(const [dx,dy,r] of [[-78,8,6],[-60,-2,8],[-44,9,5],[-66,16,4.4],[-34,0,4]]){lueur(c,x+dx,430+dy,r*5,.5*k,'170,226,242');c.fillStyle='rgba(234,250,246,'+k+')';c.beginPath();c.ellipse(x+dx,430+dy,r,r*.4,0,0,TAU);c.fill();c.fillStyle='#030817';c.fillRect(x+dx-1,430+dy-r*.36,2,r*.72)}c.restore()}
+/* ---- la lune dans le ventre : dehors il fait nuit, c'est lui qui éclaire ---- */
+let FEU=1;
+/* sa force : elle bat comme un cœur ; elle s'emballe quand il frappe, s'étouffe quand le contre l'atteint, puis revient par à-coups */
+function feu(sg,t,T){const p=T*1.15%1;let f=.82+.3*Math.exp(-p*7)+.16*Math.exp(-Math.pow((p-.24)*11,2));for(const b of sg.beats){const g=GEST[b.k];if(g==='rien'||g==='libre')continue;f+=.75*bosse(t,b.t-.5,.46,.5)}
+  if(sg.th!=null&&sg.contre.k!=='rate'){const e=t-sg.th;if(e>0){f+=1.9*Math.exp(-e*7);const mort=S1(e,.25,.3)*(1-ez(S1(e,1.25,.8)));f=lp(f,.12+.3*(h2(Math.floor(e*17),7)>.55?1:0),mort)}}return Math.max(.06,f)}
+const plein=()=>W_.adv>=1&&W_.moon<.1;
+/* où elle est : dans son ventre, ou sous la mer quand il plonge */
+function ventre(sg,t,T,S){if(S&&!S.hide&&!S.beh){const p=ept(S,T,.5,8);if((S.clipR!=null&&p[0]>S.clipR)||(S.clipL!=null&&p[0]<S.clipL))return null;if(S.clipY==null||p[1]<S.clipY-10)return{x:p[0],y:p[1],v:1,s:S.sc||SC()}}
+  for(const b of sg.beats)if(b.k==='aileron'){const k=ez(S1(t,b.t-1.7,1.5));if(t>b.t-2.2&&t<b.t+1)return{x:lp(B1[0]+120,VX+150,k)+220*S1(t,b.t,.9),y:446,v:0,s:1}}return null}
+function nuitL(c,sg,t,T,S,dev){FEU=feu(sg,t,T);const V=ventre(sg,t,T,S);if(!dev){nuit(c,.62,[[318,250,230,.55],...(V?[[V.x,V.y,430*Math.sqrt(FEU),.9]]:[])],'#020716');
+    if(V&&V.v){rayons(c,V.x,V.y,[.35,.75,1.2,1.62,2.05,2.5,2.9,3.6,4.3,5.1,5.8],T*.8,620,.34*FEU,'196,230,242',.05);lueur(c,V.x,V.y,330,.5*FEU,'190,228,242');
+      /* son reflet court sur la mer de feuillets */c.save();c.translate(V.x,404);c.scale(1,.2);lueur(c,0,0,330,.85*FEU,'214,240,246');c.restore()}return}
+  nuit(c,.4,[[318,250,250,.95],...(V?[[V.x,V.y,(V.v?470:300)*Math.sqrt(FEU),.98]]:[])],'#020716');if(!V)return;
+  if(V.v){/* la lune déborde entre ses côtes */lueur(c,V.x,V.y,120*V.s,.62*FEU,'226,246,250');const r=S1(FEU,1.15,.8);if(r>0)rayons(c,V.x,V.y,[.2,.9,1.5,2.1,2.8,3.5,4.2,5,5.7],T*1.4,420,.6*r,'226,246,250',.035)}
+  else{/* il est dessous : la lueur glisse sous les pages et passe entre les planches */c.save();c.translate(V.x,V.y);c.scale(1,.3);lueur(c,0,0,250,1.05*FEU,'206,238,248');c.restore();c.save();c.clip(isleShape());for(let i=-4;i<5;i++){const X=Math.round(V.x/34)*34+i*34,a=(1-Math.abs(X-V.x)/170)*FEU;if(a>0){c.fillStyle='rgba(214,242,250,'+(.55*a).toFixed(3)+')';c.fillRect(X,396,2.2,60)}}c.restore()}}
+/* miroirs : ses yeux s'allument dans le noir du cadre, la lune passe à travers, le verre éclate */
+function miroirs(c,sg,t,T){for(const b of sg.beats)if(b.k==='mirF'||b.k==='mirB'){const x=b.k==='mirF'?MIRX[0]:MIRX[1],s=b.k==='mirF'?-1:1,e=t-b.t,k=ez(S1(t,b.t-.75,.45))*(1-S1(e,.15,.4));if(k>0){lueur(c,x,322,150,.75*k,'206,238,248');rayons(c,x,322,(s<0?[2.75,3.0,3.3]:[.4,.12,-.18]),T,430,.95*k,'214,242,250',.06)}
+  if(e>0&&e<1.2){SO4.eclats(c,x,322,e,{n:34,v:520,s:12,seed:b.k==='mirF'?601:602,a0:s<0?2.2:-.95,da:1.9,sol:HY+6,vie:1.2});for(let i=0;i<3;i++)SO4.eclats(c,x,310,e,{n:3,v:700,s:28,seed:610+i,a0:s<0?2.2:-.95,da:1.9,vie:.8});lueur(c,x+s*40,322,260,.9*Math.exp(-e*6),'230,248,252')}}}
 /* ---- accroches du combat ---- */
 /* caméra : elle recule quand il s'élance, serre à l'impact, suit le corps jeté en arrière */
 function cam(c,sg,t,T){if(LB.motion.reduced())return;let z=1,x=430,y=300,r=0;for(const b of sg.beats){const g=GEST[b.k];if(g==='rien'||g==='libre')continue;const e=t-b.t,i=e<0?0:Math.exp(-e*5.2)*S1(e,0,.04),p=e<0&&e>-.8?ez(S1(e,-.8,.55)):0;z+=(MORD.test(b.k)?.17:.09)*i+.035*p*(e<0?1:0);r+=.012*i*(b.k==='mirB'?-1:1)}
   if(sg.th!=null&&sg.contre.k!=='rate'){const e=t-sg.th;if(e>-.6&&e<2){const k=e<0?ez(S1(e,-.6,.6))*.3:e<.05?.3+.7*e/.05:Math.exp(-(e-.05)*2.1);z+=.2*k;x=lp(430,600,cl(k*1.2));y=lp(300,230,cl(k*1.2))}}
   const m=4e3;x=Math.max(480-480/z*1.0+0,x);c.translate(x,y);c.rotate(r);c.scale(z,z);c.translate(-x,-y)}
 /* derrière l'île : l'onde, la bosse, la gerbe de sa chute */
-function fond(c,sg,t,T,S){const e=sg.th!=null&&sg.contre.k!=='rate'?t-sg.th-CHUTE:-1;if(e>=0){onde(c,790,424,e,1)}for(const b of sg.beats)if(b.k==='aileron')onde(c,B1[0]+60,418,t-(b.t-1.12),.6)}
+function fond(c,sg,t,T,S){if(sg.w==='adv'&&plein())nuitL(c,sg,t,T,S,false);const e=sg.th!=null&&sg.contre.k!=='rate'?t-sg.th-CHUTE:-1;if(e>=0){onde(c,790,424,e,1)}for(const b of sg.beats)if(b.k==='aileron')onde(c,B1[0]+60,418,t-(b.t-1.12),.6)}
 /* entre l'île et lui : la gerbe d'où il jaillit ne cache pas sa gueule */
 function derriere(c,sg,t){for(const b of sg.beats)if(b.k==='surgit')gerbe(c,B2[0]+50,B2[1]+4,t-(b.t-.36),1.5,71)}
 /* devant tout : gerbes, pages vers l'objectif, souffle */
-function devant(c,sg,t,T,S){let v=.16;for(const b of sg.beats){const e=t-b.t;if(b.k==='aileron'){gerbe(c,B1[0],B1[1]+4,t-(b.t-1.2),1.15,61);gerbe(c,VX+110,HY+22,t-b.t+.06,.7,67,{h:110,d:.9});dessous(c,lp(B1[0],VX+190,ez(S1(t,b.t-1.05,.85))),bosse(t,b.t-1.1,.25,.9)*(1-S1(t,b.t-.2,.2)),T);v+=.5*bosse(t,b.t-1.2,.2,1)}
+function devant(c,sg,t,T,S){let v=.16;if(sg.w==='adv'&&plein()){nuitL(c,sg,t,T,S,true);miroirs(c,sg,t,T)}for(const b of sg.beats){const e=t-b.t;if(b.k==='aileron'){gerbe(c,B1[0],B1[1]+4,t-(b.t-1.2),1.15,61);gerbe(c,VX+110,HY+22,t-b.t+.06,.7,67,{h:110,d:.9});dessous(c,lp(B1[0],VX+190,ez(S1(t,b.t-1.05,.85))),bosse(t,b.t-1.1,.25,.9)*(1-S1(t,b.t-.2,.2)),T);v+=.5*bosse(t,b.t-1.2,.2,1)}
     if(b.k==='surgit'){dessous(c,B2[0]+30,bosse(t,b.t-.95,.5,.35),T);gerbe(c,B2[0]+26,B2[1]+12,t-(b.t-.34),.62,72,{n:90});v+=.7*bosse(t,b.t-.3,.25,1)}
     if(MORD.test(b.k)&&e>0&&e<.7)v+=.4*(1-e/.7);if(b.k==='tempete')v+=.5*bosse(t,b.from-.3,.5,.8)}
   if(sg.th!=null&&sg.contre.k!=='rate'){const e=t-sg.th;if(S&&e>0&&e<1.1){/* ce qu'il perd sous le choc */const p=sPt(S,T,.36,0);for(let i=0;i<40;i++){const a=TAU*h2(i,81),q=(120+300*h2(i,82))*e;leaf(c,p[0]+Math.cos(a)*q+60*e,p[1]+Math.sin(a)*q*.8+230*e*e,i+e*9*(h2(i,83)-.5)*2,.8+h2(i,84),PAPER[i%4],i%2>0)}}
@@ -66,5 +85,7 @@ function devant(c,sg,t,T,S){let v=.16;for(const b of sg.beats){const e=t-b.t;if(
   return v}
 /* secousses de plus */
 function sec(sg,t){let s=0;const q=(e,k,d)=>{if(e>0&&e<d)s=Math.max(s,k*Math.pow(1-e/d,1.6))};for(const b of sg.beats){if(MORD.test(b.k))q(t-b.t,9,.42);if(b.k==='surgit')q(t-b.t+.34,8,.4);if(b.k==='aileron')q(t-b.t+1.2,7,.4)}if(sg.th!=null&&sg.contre.k!=='rate')q(t-sg.th-CHUTE,13,.6);return s}
+/* la vague du premier plan reste dans la nuit */
+O.bas=(c,sg)=>{if(sg.w!=='adv'||!plein())return;const g=c.createLinearGradient(0,478,0,506);g.addColorStop(0,'rgba(2,7,26,0)');g.addColorStop(1,'rgba(2,7,26,.6)');c.fillStyle=g;c.fillRect(-200,478,1400,80)};
 O.apres=(sg,b,t)=>{const q=sg.beats[sg.beats.indexOf(b)-1];return q&&MORD.test(q.k)&&q.t+.3>t?q.t+.3:t};
 Object.assign(O,{derriere,vie,encaisse,dessine,ouies,cam,fond,devant,sec,vol,gerbe,onde,bosseMer,dessous,yeux,peau,ept,clin,nu,lumiere,bosse,CHUTE});return O})();
