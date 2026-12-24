@@ -126,7 +126,7 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  await pg.goto('file://'+FILE);await pg.waitForTimeout(500);await pg.waitForTimeout(200);
  {const k=await pg.evaluate(()=>Object.keys(localStorage).join());if(k!=='lb-ch2-phases')errs.push('sans cle : localStorage contient '+k)}
  const s0=await st();console.log('sans cle, menu',JSON.stringify(s0));if(s0.locked!=='011')errs.push('sans cle : frise '+s0.locked+' au lieu de 011');
- await pg.evaluate(()=>localStorage.setItem('lb-ch2-phases','{"hard":3}'));await pg.reload();await pg.waitForTimeout(700);
+ await pg.addInitScript(()=>localStorage.setItem('lb-ch2-phases','{"hard":3}'));await pg.reload();await pg.waitForTimeout(700);
  for(const [dk,gp,ph,hp] of [['normal',3,3,4],['hard',2,1,3],['easy',3,3,6]]){
   await pg.click('[data-diff='+dk+']');await pg.click('#mphP [data-ph="'+gp+'"]');await pg.waitForTimeout(300);   // menu des phases -> la phase, sans finir la precedente
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden))errs.push(dk+' phase '+gp+' choisie au menu : le prologue se joue');

@@ -30,7 +30,8 @@ const lit=()=>{const q=s=>document.querySelector(s),L=s=>[...document.querySelec
       await p.pg.keyboard.press('Enter');veut(ch,'Entrée sur Normal',(await p.etat()).vue,'phases');
       await p.pg.keyboard.press('Enter');await p.pg.waitForTimeout(300);let e=await p.etat();veut(ch,'Entrée sur la phase I',e.vue+e.ph,'jeu1');veut(ch,'combat, rien de battu',e.combat,'oxx');
       await p.pg.evaluate(n=>LB.feats.won(+n,1,{hp:2}),n);e=await p.etat();veut(ch,'combat, phase I battue',e.combat,'oox');veut(ch,'clé',e.cle,'{"easy":0,"normal":1,"hard":0}');
-      await p.pg.reload();await p.pg.waitForTimeout(250);veut(ch,'phase I battue en Normal',await p.verrous(),'oox oox oxx');
+      await p.clic('#menuBtn');await p.pg.waitForTimeout(250);   /* sans recharger : une clé tout juste écrite peut manquer à la page rechargée (file://) */
+      veut(ch,'phase I battue en Normal',await p.verrous(),'oox oox oxx');
       await p.clic('#mphM [data-diff=easy]');await p.clic('#mphP [data-ph="2"]');await p.pg.waitForTimeout(300);e=await p.etat();veut(ch,'phase II lancée du menu',e.vue+e.ph,'jeu2');
       await p.ctx.close()}
     {const p=await ouvre(ch,{...vues,[I+'phases']:'{"hard":2}'});veut(ch,'phase II battue en Difficile',await p.verrous(),'ooo ooo ooo');await p.ctx.close()}
