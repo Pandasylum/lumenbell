@@ -3121,7 +3121,7 @@ LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b
   let C={};const garde=(cle,f)=>C[cle]||(C[cle]=f());LB.mem.onLost(()=>{C={}});
   LB.mem.set('titres',{uses:[],free:()=>{for(const k in C)if(C[k].vu){Object.values(C[k].faits).forEach(LB.mem.zero);delete C[k]}}});
   function prepare(cle,parts,size,o){const A=garde(cle,()=>lettres(parts,size,o));if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}for(const n of['ombre','grain','lum'])if(!(n in A.faits)){A[n];return}}
-  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;if(u<=0)return A;if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}
+  function mots(c,cle,parts,size,cx,y,u,o){const A=garde(cle,()=>lettres(parts,size,o)),n=A.adv.length,x0=cx-A.W/2-A.pad,y0=y-A.base;A.ombre;A.grain;A.lum;if(u<=0)return A;if(!LB.prep.actif()){A.vu=1;LB.mem.use('titres')}
     const plein=()=>{c.drawImage(A.ombre,x0,y0,A.w,A.h);c.font=police(A.size);espace(c,A.ls);const un=A.parts.length===1;c.textAlign=un?'center':'left';let x=un?cx:x0+A.pad;A.parts.forEach((q,i)=>{c.fillStyle=q[1];c.fillText(q[0],x,y);x+=A.ws[i]});c.drawImage(A.grain,x0,y0,A.w,A.h)};
     c.save();const g=c.globalAlpha,pose=u>=(n-1)*L.pas+L.monte;if(pose)plein();
     for(let i=0;i<n;i++){const v=u-i*L.pas;if(v<=0)break;const e=ez(v/L.monte),f=ez(v/L.eclat[0])*(1-ez((v-L.eclat[1])/L.eclat[2]));if(pose&&f<.01)continue;
