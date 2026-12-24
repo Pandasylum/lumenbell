@@ -13,7 +13,7 @@ const RISE={choc:1.2,cri:1.2,rage:1.3,derniere:1.5};
    regain de vie). regen : silence du regain de vie (s), le palier suivant revient quand le Colosse se redresse. L'entrée en scène n'a pas de musique.
    Décision : docs/decisions/2026-12-22-transitions-son.md. */
 const MVOL={menu:.45,game:.6,rise:.6,finale:.65,space:.7,cine:.7};
-const MT={ahead:.6,fade:.25,cut:.02,fin:.6,regen:2.5,delay:.08,retry:1000,step:60};
+const MT={ahead:.6,fade:.25,cut:.02,fin:.6,regen:4.2,delay:.08,retry:1000,step:60};
 const musLvl=()=>R?(R.healed?(R.u55?6:R.u5?5:4):3):Q?2:1;
 /* Bande-son d'une cinématique (intro, outro) : un fichier joué une fois, du début de la séquence jusqu'à sa fin ou à « Passer ». Fichier pas encore décodé : réessai pendant MT.retry ms au plus. */
 function bandeSon(nom){

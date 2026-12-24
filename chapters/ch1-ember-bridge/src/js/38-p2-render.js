@@ -518,7 +518,7 @@ function renderQ(){
   /* rage : voile sombre pendant le cri */
   if(Q.boss.s==='rage'){const b=Q.boss,v=.45*fdE(b.t/.5)*(1-fdE((b.t-(b.dur-.4))/.4));if(v>.01){ctx.fillStyle='rgba(40,4,14,'+v+')';ctx.fillRect(-20,-20,W+40,H+40)}}
   fxNuit(Q.flash);
-  drawBoss2();
+  drawBoss2();VIVANT.apres(2);MARQUES.chocFond();
   FDN.dessus();
   drawHits2();
   drawHero2();
