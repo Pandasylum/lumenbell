@@ -88,7 +88,7 @@ const pFin3b=()=>{const N=FN,p=pFin3(1),pen=(x,P,L,o)=>tient(E5(LM,{x,rot:-.38,d
 const NO={e1:"L'Argenté",e2:'Le Désenchaîné',e3:"L'Argenté et le Désenchaîné",pas:'Cendre-Argent'};
 const LISTE=[
  {id:'e1',g:'Phase I',lab:'Entrée',f:pEntree,r:rendre,noir:[.7,0],nom:[5.2,'Phase I'],cam:[[0,1.5,730,330],[2.3,1.42,716,326],[4.4,1,480,270]],son:[['p1',1.9,1]]},
- {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t)),noir:[0,.9],lien:1,cam:CAM_EV,son:SON_EV},
+ {id:'f1',g:'Phase I',lab:'Fin',f:pEveil,r:(c,p,t,a)=>rendreEveil(c,p,t,a,cadre(CAM_EV,t-DEC)),noir:[0,.9],lien:1,cam:t=>cadre(CAM_EV,t-DEC),son:SON_EV},
  {id:'e2',g:'Phase II',lab:'Entrée',f:pEntree2,r:rendre2,noir:[.8,0],nom:[5.4,'Phase II'],cam:[[0,1.28,800,300],[3.2,1.24,800,300],[5.2,1,480,270]],son:[['p2',3.1,1]]},
  {id:'f2',g:'Phase II',lab:'Fin',f:pFin2b,r:rendre2,noir:[0,1.3],lien:1,cam:[[0,1.12,640,300],[1.4,1.12,640,300],[4.4,1.22,730,330],[8.6,1.22,740,320],[10.6,1,480,270]],son:[]},
  {id:'e3',g:'Phase III',lab:'Entrée',f:pEntree3,r:rendre3,noir:[.8,0],nom:[5.0,'Phase III'],cam:[[0,1.32,620,330],[2.4,1.28,620,320],[4.7,1,480,270]],son:[['p3a',3.4,1]]},
@@ -99,7 +99,7 @@ const JEUX={};let AUX=null,niveau='normal';
 /* un plan par difficulté, fabriqué à la demande */
 const film=i=>{const L=JEUX[niveau]||(JEUX[niveau]=[]);if(!L[i]){NIV=niveau;const p=LISTE[i].f();p.beats=[];p.ouv=null;p.sec=(p.sec||[]).filter(s=>present(s[0]));L[i]=p}return L[i]};
 const noirDe=(S,p,t)=>{const [a,b]=S.noir;return Math.max(a?1-S01(t,.1,a):0,b?S01(t,p.len-b-.15,b):0)};
-function dessine(c,i,t,o){o=o||{};const S=LISTE[i],p=film(i);NIV=niveau;c.save();c.beginPath();c.rect(-120,0,1200,540);c.clip();c.save();if(S.cam){const [k,x,y]=cadre(S.cam,t);if(k>1.001){c.translate(480,270);c.scale(k,k);c.translate(-x,-y)}}S.r(c,p,t,t+3);c.restore();
+function dessine(c,i,t,o){o=o||{};const S=LISTE[i],p=film(i);NIV=niveau;c.save();c.beginPath();c.rect(-120,0,1200,540);c.clip();c.save();if(S.cam){const [k,x,y]=typeof S.cam==='function'?S.cam(t):cadre(S.cam,t);if(k>1.001){c.translate(480,270);c.scale(k,k);c.translate(-x,-y)}}S.r(c,p,t,t+3);c.restore();
  /* le nom du boss, au composant du jeu */if(S.nom&&!o.nu){const u=t-S.nom[0],f=ez(S01(p.len-.15-t,0,.5));if(u>0&&f>0){c.save();c.globalAlpha=f*ez(S01(u,0,.35));const g=c.createLinearGradient(0,90,0,280);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-120,90,1200,190);c.globalAlpha=f;c.translate(0,-46);/* plus haut : la cloche du filet ne se pose sur aucune tête */LB.nomPhase(c,u,S.nom[1],NO[S.id],LB.CH_COL[5]);c.restore()}}
  const n=ez(noirDe(S,p,t));if(n>0){c.globalAlpha=n;c.fillStyle=NOIR;c.fillRect(-120,0,1200,540);c.globalAlpha=1}
  /* bandes : elles viennent en .35 s et se retirent avant le combat */const b=BANDE*(S.noir[0]?1:ez(S01(t,0,.35)))*(S.noir[1]?1:ez(S01(p.len-.05-t,0,.4)));if(b>0&&!o.nu){c.fillStyle='#000';c.fillRect(-120,0,1200,b);c.fillRect(-120,540-b,1200,b)}c.restore()}
