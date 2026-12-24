@@ -77,7 +77,7 @@ LU.f2={Z:pis([[0,1.5],[.95,1.75],[1.14,1.25,'d'],[1.62,1.5,'a'],[2.02,1.7],[2.1,
   flash(c,.6*ec(e,0)+.35*ec(e,1.12)+.4*ec(e,2.86));NF.objectif(c,e,.12+.5*bo(e,1.12,1.3,1)+.5*bo(e,2.86,3,1),-340,70,26)}}}
 /* branchements : le cadre du jeu cède au nôtre, la lumière se glisse derrière et devant ses dessins */
 const L=()=>LU[cle],cam=c=>{const l=L(),[a,b]=LB.access.get('shake')?secoue(ee,l.sec):[0,0];c.translate(a,b);cadre(c,l.Z(ee),l.X(ee),l.Y(ee),l.R(ee))};
-const entoure=(o,k,f)=>{const v=o[k];o[k]=function(...a){return on?f((...b)=>v.apply(o,b),...a):v.apply(o,a)}},rien=()=>{},E3=P3.ev('ENT3');
+const entoure=(o,k,f)=>{const v=o[k];o[k]=function(...a){return on?f((...b)=>v.apply(o,b),...a):v.apply(o,a)}},rien=()=>{},E3=P3.ENT3;
 entoure(TF,'cam',(v,c)=>cam(c));for(const o of [ENT1,SE4.ENT2,E3])entoure(o,'cam',rien);for(const k of ['zoom','sec'])entoure(SE4.FIN2,k,()=>0);entoure(FIN1,'zoom',()=>0);
 const autour=(c,f,x,y)=>{L().dos0||0;eclaire(c,f,L().lum(ee,x,y))};
 entoure(P1D,'decor',(v,c,...a)=>{v(c,...a);L().dos(c,ee)});entoure(P2D,'pierre',(v,c)=>{v(c);L().dos(c,ee)});

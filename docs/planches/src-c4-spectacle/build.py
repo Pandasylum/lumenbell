@@ -14,5 +14,8 @@ if '--nu' in sys.argv: plus=''.join(lire(n)+'\n' for n in ['combat.js','phases.j
 import base64
 son='' if '--nu' in sys.argv else 'const ZIC={'+','.join('"%s":"%s"'%(n,base64.b64encode((R/('shared/sounds/musique-c4-%s.mp3'%n)).read_bytes()).decode()) for n in ['intro','outro','p3-gb1','p3-gb2','p3-lune','p3-fin','s-p1in','s-p1out','s-p2in','s-p2out','s-p3in'])+'};'
 rep(END,END+'\n'+son+'\n'+plus+'\n')
-s=re.sub(r'<title>[^<]*</title>','<title>Chapitre IV · Le spectacle</title>',s,count=1)
+# une seule page : les polices dedans, sinon rien ne suit quand on la publie ou qu'on la joint
+s,n=re.subn(r'<link[^>]*fonts\.css[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);assert n==1,n
+s=s.replace('<script src="../sons.js"></script>','')
+s=re.sub(r'<title>[^<]*</title>','<title>Chapitre IV · Le Grand Blanc et les cinématiques</title><meta name="claude:search" content="Planche avant / après de quatorze scènes animées du chapitre IV d\'un jeu : combat, cinématiques, entrées et fins de phase. On choisit une scène, on compare Avant et Après, on clique dans la barre des gestes, on met en pause ou au ralenti.">',s,count=1)
 a=[x for x in sys.argv[1:] if not x.startswith('--')];o=pathlib.Path(a[0]) if a else H.parent/'c4-spectacle.html';o.write_text(s,encoding='utf-8');print(o,len(s))

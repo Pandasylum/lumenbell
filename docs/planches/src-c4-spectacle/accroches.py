@@ -1,6 +1,6 @@
 # points de branchement dans le jeu : la liste de ce qu'il faudra coder. rep(ancien, nouveau) ; NV.on faux = le jeu d'aujourd'hui, au pixel près
 rep("const P3=(()=>{\n","const P3=(()=>{\nlet NV=null;\n")
-rep("return{SALLE,render,",lire('requin.js')+"\n"+lire('gueule.js')+(lire('scenes3.js') if (H/'scenes3.js').exists() else '')+"\nwindow.__NV=NV;\nreturn{NV,ev:x=>eval(x),SALLE,render,")
+rep("return{SALLE,render,",lire('requin.js')+"\n"+lire('gueule.js')+(lire('scenes3.js') if (H/'scenes3.js').exists() else '')+"\nwindow.__NV=NV;\nreturn{NV,ENT3,SALLE,render,")
 rep("const SC=()=>","const SC=()=>NV&&NV.on?NV.sc():")
 rep("function spine(u,t){return ","function spine(u,t){return NV&&NV.on?NV.spine(u,t)+(W_.td?GE3.tord(u):0):")
 rep("const HOV=()=>({X:W_.adv>0?650:632,Y:W_.adv>0?224:198,","const HOV=()=>({X:NV&&NV.on?W_.adv>0?722:702:W_.adv>0?650:632,Y:NV&&NV.on?W_.adv>0?206:186:W_.adv>0?224:198,")
