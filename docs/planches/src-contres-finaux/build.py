@@ -23,3 +23,7 @@ o=rd('planche.html')
 if o:
     for n in P:o=o.replace(f'@@{n}@@',base64.b64encode(gzip.compress(P[n].encode(),9,mtime=0)).decode())
     Path(sys.argv[1]).write_text(o,encoding='utf-8');print(sys.argv[1],len(o))
+    if len(sys.argv)>2:  # la page en ligne : index.html et une page par chapitre, chargée à la demande
+        s=rd('planche.html')
+        for n in P:s=s.replace(f'"@@{n}@@"','""')
+        (d/'index.html').write_text(s,encoding='utf-8')
