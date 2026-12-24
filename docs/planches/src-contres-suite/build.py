@@ -21,7 +21,7 @@ P[1]=bout(1,A1,F1)
 # le Colosse sur le pont : sources à part (src-contres-debuts), son horloge est simulée
 import importlib.util as U;q=U.spec_from_file_location('debuts',H.parent/'src-contres-debuts/build.py');D=U.module_from_spec(q);q.loader.exec_module(D);P[6]=D.page(1)
 # l'esprit de lumière aux autres chapitres : sources à part (src-contres-rages)
-q=U.spec_from_file_location('rages',H.parent/'src-contres-rages/build.py');E=U.module_from_spec(q);q.loader.exec_module(E);P[7]=E.page(7)
+q=U.spec_from_file_location('rages',H.parent/'src-contres-rages/build.py');E=U.module_from_spec(q);q.loader.exec_module(E);P[2]=E.page(2);P[7]=E.page(7)
 if len(sys.argv)>2:
     d=Path(sys.argv[2]);d.mkdir(exist_ok=True,parents=True)
     for n in P:(d/f'ch{n}.html').write_text(P[n],encoding='utf-8')

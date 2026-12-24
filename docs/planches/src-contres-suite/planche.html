@@ -17,7 +17,7 @@ button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4
 <div id="b"><div id="tl" role="slider" aria-label="Instant" tabindex="0"><div><i></i></div></div><div id="d"><div class="r" id="ge"></div><p id="ph"></p>
 <div class="r"><span class="r" id="bo" style="margin:0"></span><span class="sep"></span><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Pause</button><button data-m="l">Ralenti</button><span id="ps"></span></div></div></div>
 <script>
-const PAGES={1:"@@1@@",6:"@@6@@",7:"@@7@@"};
+const PAGES={1:"@@1@@",2:"@@2@@",6:"@@6@@",7:"@@7@@"};
 /* gestes : [début, fin, nom, or = la lumière du Veilleur] */
 const SC=[
 {n:6,k:'pu',avl:6,nom:'C1, pont, ultime',av:[[0,.6,'La lanterne se charge',1],[.6,1.12,'Le rayon le touche',1],[1.74,2.5,'À genoux'],[2.52,3.2,'Il prend sa masse'],[3.2,3.4,'Il frappe le pont'],[3.4,5.4,'Le pont cède']],
@@ -26,6 +26,18 @@ const SC=[
 {n:1,k:'cloche',avl:13.6,nom:'C1, Clocher, ultime',av:[[0,.5,'La lanterne se charge',1],[.55,1,'La cloche sonne',1],[1,1.5,'Foudre'],[1.64,2.3,'Il lâche sa masse'],[2.9,5.4,'Le Veilleur monte sur lui'],[5.46,6.7,'Le coup au cœur'],[7,8.3,'Il tombe'],[8.9,10.8,'Il serre sa masse'],[10.8,13.6,'La pierre le prend']],
  ge:[[0,.32,'La lumière monte à la cloche',1],[.32,.56,'Elle s\'allume et recule',1],[.56,.95,'Premier coup, le géant se dresse',1],[.95,1.34,'Deuxième coup',1],[1.34,1.5,'Troisième coup, il est là',1],[1.5,2.14,'Il prend la lumière de la cloche',1],[2.14,2.3,'Il l\'abat',1],[2.3,3.15,'Le Colosse plie dessous, elle sonne sur lui'],[3.15,3.95,'Le géant s\'efface',1],[4.2,6.7,'Le Veilleur monte sur lui'],[6.76,8,'Le coup au cœur'],[8.3,9.6,'Il tombe'],[10.2,12.1,'Il serre sa masse'],[12.1,14.9,'La pierre le prend']],
  ph:"La grande cloche sonne trois fois. À chaque coup, le Veilleur géant se dresse un peu plus. Il prend la lumière de la cloche, elle grandit au bout de son bâton, et il l'abat sur le Colosse. Elle sonne encore deux fois sur lui, puis tout s'efface et il est à genoux."},
+{n:2,k:'anc',nom:'C2, Ancien, ultime',av:[[0,3.65,'Il sonne trois fois',1],[3.65,4.2,'La grande foudre'],[4.2,12,'Il se défait']],
+ ge:[[0,.4,'L\'esprit se dresse',1],[.4,.62,'Il serre le poing',1],[.62,2.3,'La pluie de poings'],[2.3,3.5,'L\'eau du port monte dans le dernier',1],[3.5,4.15,'La lame de fond l\'emporte'],[4.15,4.8,'L\'esprit s\'efface',1],[4.8,12,'Il se défait']],
+ ph:"Dix-sept poings, de plus en plus serrés. Puis toute l'eau du port monte dans le dernier, et une lame de fond le porte jusqu'à l'Ancien. Le plancher casse et reste inondé."},
+{n:2,k:'voix',nom:'C2, Voix, ultime',av:[[0,1.2,'Le rayon part',1],[1.2,2.1,'Il la brûle'],[2.1,12.7,'Sa fin']],
+ ge:[[0,.55,'L\'esprit sort de son reflet',1],[.55,1.08,'Il arme bas, dans l\'eau',1],[1.08,1.75,'De bas en haut'],[1.75,2,'Il remonte la lame',1],[2,2.75,'De haut en bas'],[2.75,3.4,'Il retourne à la lanterne',1],[3.4,12.7,'Sa fin, le miroir reste fendu']],
+ ph:"L'esprit jaillit de son propre reflet dans le sol inondé. Sa lame la fend de bas en haut, puis de haut en bas, et l'eau se lève derrière chaque coup. Son grand miroir garde la croix jusqu'à la fin."},
+{n:2,k:'phare',nom:'C2, Phare, ultime',av:[[0,1.3,'La lanterne se charge',1],[1.3,2.6,'Le rayon perce la lanterne',1],[2.6,9,'La tour tombe, la bête sort']],
+ ge:[[0,.45,'L\'esprit se dresse',1],[.45,1.08,'Le ciel charge son ancre',1],[1.08,1.35,'En plein dans la lanterne'],[1.35,2.3,'La foudre descend toute la tour'],[2.3,2.7,'L\'esprit s\'efface',1],[2.7,9,'La tour tombe, la bête sort']],
+ ph:"Une ancre chargée par l'orage. Elle s'abat dans la lanterne du Phare et la foudre descend l'acier, étage par étage, jusqu'au quai. Les planches restent brûlées et rompues."},
+{n:2,k:'fond',nom:'C2, Sans-Fond, ultime',av:[[0,2.7,'La foudre tombe sept fois',1],[2.7,3.6,'Le grand coup'],[3.6,13.8,'Sa fin']],
+ ge:[[0,.5,'L\'esprit lève la lanterne',1],[.5,1.9,'Il attrape sept éclairs',1],[1.9,2.45,'Il en fait une lance',1],[2.45,2.7,'Il arme',1],[2.7,3.7,'Il la plante'],[3.7,4.6,'L\'esprit s\'efface',1],[4.6,13.8,'Sa fin']],
+ ph:"Ta foudre, gardée et portée par l'esprit. Il attrape les sept éclairs dans sa lanterne, en fait une lance, et la plante dans la bête au moment où le ciel tombe."},
 {n:7,k:'chef',nom:'C3, Chef, ultime',pa:"Le contre d'aujourd'hui, dans le jeu.",av:[[0,1.25,'La lumière casse sa ramure',1],[1.25,1.9,'Tout lui tombe dessus'],[1.9,3.6,'La lune éclate'],[3.6,11.4,'Sa fin']],
  ge:[[0,.62,'L\'esprit se dresse',1],[.62,1.2,'Son marteau prend feu',1],[1.2,1.6,'Un coup de côté, un bois casse'],[1.6,2.1,'Il lève tout son poids',1],[2.1,2.75,'Il l\'écrase dans son trône'],[2.75,3.3,'L\'esprit s\'efface',1],[3.3,11.4,'Sa fin, les arbres brûlent encore']],
  ph:"Un marteau de feu. De côté, il casse sa ramure. D'en haut, il l'enfonce dans son trône, qui explose. Trois arbres se brisent et brûlent, le sol reste noir, la tour est entamée."},
