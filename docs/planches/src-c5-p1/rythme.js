@@ -8,17 +8,28 @@ const NORMES={
   normal:{nom:'Normal',act:.333,ok:2.4,rate:1.2,tenir:1.2,rel:1.6,percer:1,fatigue:2.5,pv:[10,10,10],rages:'une rage',vie:4},
   difficile:{nom:'Difficile',act:.25,ok:2.4,rate:1.2,tenir:1.2,rel:1.6,percer:1,fatigue:2,pv:[14,14,12],rages:'deux rages',vie:3}};
 const CAD={ecart:.9,avantTenir:1.5,apresTenir:1.1,apresRel:1.9,rien:1.2,riposte:.45,ouvre:1.25,appui:.3,debut:.35,vite:1.95,/* annonce du premier geste : part du temps de dessin, et plafond */appel:{sort:[.74,1.6],rel:[.9,1.9],rage:[.85,2.6]}};
+/* ---- le rythme propre à chaque sort ---- (Kevin, 24 déc. 2026 : ne plus parer toujours au même temps)
+   Une valeur par geste, dans l'ordre des gestes du plan : le temps depuis le coup d'avant. Rien écrit : la valeur commune de CAD.
+   Coups serrés : 0,7 s au moins, l'annonce la plus courte permise. Deux exceptions à l'écart de 0,9 s au plus, marquées dans le tableau :
+   ret : coup retenu, l'arme reste en l'air de ret[0] à ret[1] s (temps de dessin, avant le contact) ; feinte : rien n'arrive, puis le vrai coup. f : la valeur en Facile, sans feinte */
+const FEINTE=1.3,RY={
+  p1:{baton:[0,.7],chaine:[0,{e:1.2,ret:[.42,.3]}],vague:[0,{feinte:1,e:1.1},{e:FEINTE,f:1.1}],rage1:[0,.8,.7,1.5,1.4],ultime:[0,.9,.75,1.7,1.1],relais:[0,.8,.9,.7],rage2:[0,.8,.9,1.5,1.3]},
+  p2:{ras:[0,{feinte:1,e:.95},{e:FEINTE,f:.86}],pas:[0,.7,{e:1.2,ret:[.93,.67]}],rage1:[0,.86,.9,1.5,1.4],ultime:[0,.75,.9,1.7,1.1],relais:[0,.7,.8,.9],rage2:[0,.8,1.5,1.1,.9]},
+  p3:{barrebaton:[0,.7],chainebarre:[0,1.7],cendre:[0,0,.85],rage1a:[0,.82,.72,1.5,1.4],coupecho:[0,.7],doublefauche:[0,{e:1.2,ret:[.76,.64]}],chute:[0,1.5],aspire:[0,0,.7],rage1b:[0,.7,.9,.86,1.5],rage2a:[0,.86,1.5,1.3,.85],rage2b:[0,.9,1.5,1.1,.75],relais2:[0,.8,.9,.81],ultime2:[0,.8,.84,1.7,{feinte:1,deja:1,e:1.1},FEINTE]}};
+/* jouable par un humain : après un coup reçu, l'étourdissement commun (LB.HERO_T.hurt) puis 0,09 s pour rappuyer ; après un appui sur une feinte, la garde et sa récupération */
+const ETOURDI=(d,tenir)=>Math.min(tenir?.55:.38,Math.max(.14,d-.2)),REAPPUI=.09,VIDE={facile:.666+.14,normal:.333+.7,difficile:.25+.84};
 /* anciens temps -> nouveaux : A = [[dessin, jeu, 1 si un contact y passe à vitesse normale]] */
 const courbe=A=>{const n=A.length,R=[];for(let i=0;i<n-1;i++)R.push((A[i+1][0]-A[i][0])/(A[i+1][1]-A[i][1]));const M=A.map((a,i)=>a[2]?1:i===0?R[0]:i===n-1?R[n-2]:2/(1/R[i-1]+1/R[i])),P=A.map((a,i)=>Math.min(M[i],3*Math.min(R[i-1]||9,R[i]||9)));
   return t=>{if(t<=A[0][1])return A[0][0]+(t-A[0][1])*P[0];for(let i=0;i<n-1;i++){const [a,x]=A[i],[b,y]=A[i+1];if(t<y){const h=y-x,u=(t-x)/h,v=u*u,w=v*u;return a*(2*w-3*v+1)+h*P[i]*(w-2*v+u)+b*(3*v-2*w)+h*P[i+1]*(w-v)}}return A[n-1][0]+t-A[n-1][1]}};
 function cadence(p){const N=NORMES[NIV],B=(p.beats||[]).filter(b=>present(b.t)),o=p.ouv;if(!B.length||!o)return{len:p.len,beats:B,vers:t=>t};
   const sg=p.signe||(p.K||[]).concat(p.A||[]).map(k=>k[0]).filter(t=>t>.01).sort((a,b)=>a-b)[0],A=[[sg-CAD.debut,0],[sg,CAD.debut]],L=[],rage=!!o.gros,
     /* le temps voulu, sans jamais presser le corps au-delà de CAD.vite */va=(old,neuf,t0,c)=>{const [a,x]=A[A.length-1],d=Math.max(neuf,(old-a)/CAD.vite);A.push([old,x+(t0==null?d:Math.max(t0-x,(old-a)/CAD.vite)),c]);return A[A.length-1][1]};
-  let fin=0,prev=null;
-  for(const b of B){const Q={k:b.k,rel:b.rel},c=b.k==='tenir'?b.c:b.t,vu=prev==null?((k,m)=>Math.max(1,Math.min((c-sg)*k,m)))(...CAD.appel[rage?'rage':b.rel?'rel':'sort']):b.k==='tenir'?Math.max(CAD.avantTenir,prev.rel?1.9:0):prev.k==='tenir'?(prev.rel?CAD.apresRel:CAD.apresTenir):b.k==='rien'||prev.k==='rien'?CAD.rien:Math.min(CAD.ecart,c-prev.o);
+  let fin=0,prev=null;const av0=(p,b)=>p.k==='tenir'?CAD.apresTenir:CAD.ecart;
+  for(const b of B){const Q={k:b.k,rel:b.rel,feinte:b.feinte,ret:!!b.ret},c=b.k==='tenir'?b.c:b.t,avant=prev==null?((k,m)=>Math.max(1,Math.min((c-sg)*k,m)))(...CAD.appel[rage?'rage':b.rel?'rel':'sort']):b.k==='tenir'?Math.max(CAD.avantTenir,prev.rel?1.9:0):prev.k==='tenir'?(prev.rel?CAD.apresRel:CAD.apresTenir):b.k==='rien'||prev.k==='rien'?CAD.rien:Math.min(CAD.ecart,c-prev.o),vu=prev&&b.e?b.e:avant;/* le rythme d'avant, la feinte ajoutée retirée */Q.neuf=b.feinte&&!b.deja;Q.avant=prev&&prev.neuf?av0(prev.av,b):avant;Q.av=prev;
     const base=prev?fin:CAD.debut,but=base+vu;
+    if(b.ret){/* l'arme monte à son allure, reste en l'air, puis tombe d'un coup */const [a,x]=A[A.length-1],l=b.ret[1],y=but-l/1.12;A.push([c-b.ret[0],Math.min(y-.12,x+(c-b.ret[0]-a)/1.5)],[c-l,y])}
     if(b.k==='tenir'){Q.c=va(c,0,but,1);Q.from=Q.c-(c-b.from);Q.t=va(b.t,0,Q.c+(NIV==='facile'?(b.rel?N.rel:N.tenir):b.t-c),1);if(b.rel)va(b.t+RV.H,0,Q.t+RV.H,1)}else Q.t=va(c,0,but,1);
-    Q.o=b.t;L.push(Q);fin=Q.t;prev=Q}
+    Q.o=b.t;if(prev)Q.gap=(Q.k==='tenir'?Q.c:Q.t)-fin;L.push(Q);fin=Q.t;prev=Q}
   const O={manque:o.manque,gros:o.gros,ult:o.ult};
   O.to=va(o.to,0,fin+CAD.riposte);
   if(o.faux){O.faux=va(o.faux,0,fin+CAD.ouvre);O.op=va(o.op,0,O.faux+1.05,1)}else O.op=va(o.op,0,fin+CAD.ouvre,1);
@@ -28,18 +39,21 @@ function cadence(p){const N=NORMES[NIV],B=(p.beats||[]).filter(b=>present(b.t)),
   const H=O.hit2||O.hit;O.suite=o.ult?null:H+N.ok;const f=o.ult?va(p.len,0,H+p.len-(o.hit2||o.hit)):va(o.gu,0,H+N.ok-CAD.debut);
   return{len:f,beats:L,ouv:O,vers:courbe(A),A}}
 /* gestes affichés sous l'image : la longueur de chaque marque est la vraie fenêtre de la difficulté */
-const NOM={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher',frappe:'Percer',rien:'Rien'};
-const gestesDe=C=>{const N=NORMES[NIV],L=[];for(const b of C.beats){if(b.k==='tenir'){L.push([b.from,b.t,NOM.tenir]);if(b.rel)L.push([b.t-.05,b.t+N.act-.05,NOM.rel])}else if(b.k==='rien')L.push([b.t-.4,b.t+.4,NOM.rien]);else L.push([b.t-N.act,b.t,NOM[b.k]])}
+const NOM={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher',frappe:'Percer',rien:'Rien',feinte:'Feinte, rien'};
+const gestesDe=C=>{const N=NORMES[NIV],L=[];for(const b of C.beats){if(b.k==='tenir'){L.push([b.from,b.t,NOM.tenir]);if(b.rel)L.push([b.t-.05,b.t+N.act-.05,NOM.rel])}else if(b.k==='rien')L.push([b.t-.4,b.t+.4,b.feinte?NOM.feinte:NOM.rien]);else L.push([b.t-N.act,b.t,NOM[b.k]])}
   const o=C.ouv;if(o){if(o.faux)L.push([o.faux-.1,o.op-.25,NOM.rien]);L.push([o.op,o.op+N.percer,o.manque?'Point faible, manqué':NOM.frappe,1]);if(o.ts2){L[L.length-1][1]=Math.min(o.op+N.percer,o.op2-.2);L.push([o.op2,o.op2+N.percer,NOM.frappe,1])}}return L.sort((a,b)=>a[0]-b[0])};
 /* ---- le tableau : mesuré sur les plans, jamais recopié à la main ---- */
 const v2=x=>x.toFixed(x%1&&Math.abs(x*10-Math.round(x*10))>.02?2:1).replace('.',',')+' s';
-function mesure(C){const N=NORMES[NIV],B=C.beats,o=C.ouv,R={n:B.length};let e=0,av=9,ap=0;B.forEach((b,i)=>{const a=B[i-1];if(!a)return;const d=(b.k==='tenir'?b.c:b.t)-a.t;if(b.k==='tenir')av=Math.min(av,d);else if(a.k==='tenir')ap=Math.max(ap,d);else if(b.k!=='rien'&&a.k!=='rien')e=Math.max(e,d)});
-  const T=B.filter(b=>b.k==='tenir'),D=B[B.length-1];return{n:R.n,gestes:B.map(b=>b.rel?'tenir puis relâcher':{tap:'bloquer',saut:'sauter',tenir:'tenir',rien:'rien'}[b.k]).join(', '),act:N.act,ecart:e,avant:av<9?av:0,apres:ap,tenir:Math.max(0,...T.filter(b=>!b.rel).map(b=>b.t-b.c)),appel:Math.max(0,...T.map(b=>b.t-b.from)),ouvre:o.op-D.t,percer:N.percer,suite:o.manque?o.suite-o.fe:o.suite?o.suite-(o.hit2||o.hit):0,manque:!!o.manque,rage:!!o.gros,N}}
+function mesure(C){const N=NORMES[NIV],B=C.beats,o=C.ouv,R={n:B.length};let e=0,av=9,ap=0,ex='',mg=9;B.forEach((b,i)=>{const a=B[i-1];if(!a)return;const d=(b.k==='tenir'?b.c:b.t)-a.t;if(b.k==='tenir')av=Math.min(av,d);else if(a.k==='tenir')ap=Math.max(ap,d);else if(b.k!=='rien'&&a.k!=='rien'){e=Math.max(e,d);if(b.ret)ex='exception : coup retenu'}if(b.k!=='rien')mg=Math.min(mg,d-(a.k==='rien'?VIDE[Object.keys(NORMES).find(n=>NORMES[n]===N)]:ETOURDI(d,a.k==='tenir'))-REAPPUI)});
+  const T=B.filter(b=>b.k==='tenir'),D=B[B.length-1];return{n:R.n,gestes:B.map(b=>b.rel?'tenir puis relâcher':{tap:'bloquer',saut:'sauter',tenir:'tenir',rien:b.feinte?'feinte':'rien'}[b.k]).join(', '),act:N.act,ecart:e,ex,marge:mg,rythme:B.slice(1).map(b=>[b.gap,b.feinte?'feinte':b.ret?'retenu':'']),vieux:B.slice(1).filter(b=>!b.neuf).map((b,i,L)=>b.avant),avant:av<9?av:0,apres:ap,tenir:Math.max(0,...T.filter(b=>!b.rel).map(b=>b.t-b.c)),appel:Math.max(0,...T.map(b=>b.t-b.from)),ouvre:o.op-D.t,percer:N.percer,suite:o.manque?o.suite-o.fe:o.suite?o.suite-(o.hit2||o.hit):0,manque:!!o.manque,rage:!!o.gros,N}}
 /* une ligne : intitulé, norme, valeur par difficulté, contrôle. Un écart à la norme se voit en jaune, avec sa raison */
 const LIGNES=[
   ["Gestes","",m=>[m.n+' : '+m.gestes,1]],
   ["Fenêtre pour bloquer ou sauter","0,67 / 0,33 / 0,25 s, avant l'impact",m=>[v2(m.act),1]],
-  ["Plus long écart entre deux coups","0,9 s au plus",m=>[v2(m.ecart),m.ecart<=.905,m.rage?'souffle de rage':'geste trop long pour moins'],m=>m.ecart],
+  ["Rythme avant","d'un geste au suivant",m=>[m.vieux.map(v2).join(' · '),1],m=>m.vieux.length],
+  ["Rythme maintenant","les exceptions en jaune",m=>[m.rythme.map(([d,x])=>x?'<span class="no">'+v2(d)+' '+x+'</span>':v2(d)).join(' · '),1],m=>m.rythme.length],
+  ["Après un raté ou une feinte prise","il reste au moins ce temps pour arrêter le coup suivant",m=>[v2(m.marge),m.marge>.05],m=>m.marge<9?1:0],
+  ["Plus long écart entre deux coups","0,9 s au plus",m=>[v2(m.ecart),m.ecart<=.905,m.ex?m.ex:m.rage?'souffle de rage':'geste trop long pour moins'],m=>m.ecart],
   ["Du coup d'avant au contact à tenir","1,4 s au moins, 1,5 s en Difficile",m=>[v2(m.avant),m.avant>=(m.N===NORMES.difficile?1.495:1.395)],m=>m.avant],
   ["Tenir, du contact à la fin","1,2 s, 0,9 s en Facile",m=>[v2(m.tenir),Math.abs(m.tenir-m.N.tenir)<.06],m=>m.tenir],
   ["Garde levée en tout","0,3 s avant la fatigue : 3,7 / 2,2 / 1,7 s au plus",m=>[v2(m.appel),m.appel<=m.N.fatigue-.295],m=>m.appel],
@@ -88,5 +102,5 @@ const plaie2=(c,G,k,vu,t)=>{const o=cl(k)*vu;if(o<=.01)return;const W=p=>G.M(G.R
 /* ouverture d'un plan. Le géant : la riposte tape, la plaque se fend sous elle, puis cède ; la fente reste tant qu'il montre son dos (tourne 0 à 1), ou jusqu'à la foudre, qui casse tout */
 const failleOuv=(c,t,o,P,f,rot,s,tourne)=>{const fe=o.manque?o.fe:o.hit+.16,a=f===coeur2?o.op-(o.seul?.1:.2):o.tc==null?o.op-.4:o.tc,k=ouvertDe(t,a,o.op,fe),vu=ez(S01(t,f===coeur2?a-.06:a-.02,f===coeur2?.12:.06))*(tourne==null?1-ez(S01(t,o.manque?o.fe+.4:o.hit+.5,.3)):S01(tourne,.55,.2)*(o.gros?1-S01(t,o.hit,.04):1));if(f===plaie2)f(c,P,k,vu,t);else f(c,P,rot,k,vu,t,s)};
 /* ---- fabrique des planches ---- F fonctions de plans, N notes, R rendu, ph phase */
-const NIVS=['facile','normal','difficile'],fabrique=(F,NT,R,pose)=>{const M={},cree=n=>{if(M[n])return M[n];NIV=n;const L=F.map(f=>{const p=f();p.beats=(p.beats||[]).filter(b=>present(b.t));p.sec=(p.sec||[]).filter(s=>present(s[0]));if(p.pas)p.pas=p.pas.filter(s=>present(s.t));if(pose)pose(p);const C=cadence(p),d=/Difficile/.test(p.g+p.lab);return{id:p.id,g:p.g,lab:p.lab.replace(' (Difficile)',''),dur:d,len:C.len,p,C,gestes:gestesDe(C),mes:C.ouv?mesure(C):null,note:NT[p.id]||''}}).filter(q=>!q.dur||n==='difficile');return M[n]=L};
+const NIVS=['facile','normal','difficile'],fabrique=(F,NT,R,pose,ph)=>{const M={},cree=n=>{if(M[n])return M[n];NIV=n;const L=F.map(f=>{const p=f();(p.beats||[]).forEach((b,i)=>{const r=((RY[ph]||{})[p.id]||[])[i];if(typeof r==='object'){b.e=facile()&&r.f||r.e;b.feinte=r.feinte&&!facile();b.deja=r.deja;b.ret=r.ret}else b.e=r});p.beats=(p.beats||[]).filter(b=>present(b.t));p.sec=(p.sec||[]).filter(s=>present(s[0]));if(p.pas)p.pas=p.pas.filter(s=>present(s.t));if(pose)pose(p);const C=cadence(p),d=/Difficile/.test(p.g+p.lab);return{id:p.id,g:p.g,lab:p.lab.replace(' (Difficile)',''),dur:d,len:C.len,p,C,gestes:gestesDe(C),mes:C.ouv?mesure(C):null,note:NT[p.id]||''}}).filter(q=>!q.dur||n==='difficile');return M[n]=L};
   const PL={get niveau(){return this._n||'normal'},set niveau(n){this._n=n;this.plans=cree(n)},tous:id=>{const g=NIV,r=NIVS.map(n=>{NIV=n;return cree(n).find(q=>q.id===id)});NIV=g;return r},tableau(id){return tableau(this.tous(id))},draw(c,i,t,amb){const q=this.plans[i];NIV=this.niveau;R(c,q.p,q.C.vers(t),amb==null?t+3:amb)}};PL.plans=cree('normal');return PL};
