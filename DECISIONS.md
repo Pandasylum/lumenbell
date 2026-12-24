@@ -221,3 +221,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 : le boss encaisse chaque contre, plus fort en rage et à l'ultime (proposé) · docs/decisions/2026-12-24-c5-coups-encaisses.md
 - 2026-12-24 · C5 : contres de rage et d'ultime sans la grande foudre, un par rage et par ultime (phase I décidée, II et III à valider) · docs/decisions/2026-12-24-c5-contres-finaux.md
 - 2026-12-24 · C5 : les mains du géant ne traversent jamais sa tête, la barre se lève au-dessus de lui · docs/decisions/2026-12-24-c5-mains-tete.md
+- 2026-12-24 · C5 phase III : la partie 2 reprend des sorts de la partie 1, rejoués par la silhouette · docs/decisions/2026-12-24-c5-p3-sorts-repris.md

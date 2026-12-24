@@ -2554,13 +2554,13 @@ const CAD={ecart:.9,avantTenir:1.5,apresTenir:1.1,apresRel:1.9,rien:1.2,riposte:
 const FEINTE=1.3,RY={
   p1:{baton:[0,.7],chaine:[0,{e:1.2,ret:[.42,.3]}],vague:[0,{feinte:1,e:1.1},{e:FEINTE,f:1.1}],rage1:[0,.8,.7,1.5,1.4],ultime:[0,.9,.75,1.7,1.1],relais:[0,.8,.9,1.1],rage2:[0,.8,.9,1.5,1.3]},
   p2:{ras:[0,{feinte:1,e:.95},{e:FEINTE,f:.86}],pas:[0,.7,{e:1.2,ret:[.93,.67]}],rage1:[0,.86,.9,1.5,1.4],ultime:[0,.75,.9,1.7,1.1],relais:[0,.7,.8,.9],rage2:[0,.8,1.5,1.1,.9]},
-  p3:{barrebaton:[0,.7],chainebarre:[0,1.7],cendre:[0,0,.85],rage1a:[0,.82,.72,1.5,1.4],coupecho:[0,.7],doublefauche:[0,{e:1.2,ret:[.76,.64]}],chute:[0,1.5],aspire:[0,0,.7],rage1b:[0,.7,.9,.86,1.5],rage2a:[0,.86,1.5,1.3,.85],rage2b:[0,.9,1.5,1.1,.75],relais2:[0,.8,.9,.81],ultime2:[0,.8,.84,1.7,{feinte:1,deja:1,e:1.1},FEINTE]}};
+  p3:{barrebaton:[0,.7],chainebarre:[0,1.7],cendre:[0,0,.85],rage1a:[0,.82,.72,1.5,1.4],coupecho:[0,.7],doublefauche:[0,{e:1.2,ret:[.76,.64]}],chute:[0,1.5],aspire:[0,0,.7],/* repris de la partie 1 : mêmes gestes, mêmes temps */chaine2:[0,1.7],cendre2:[0,0,.85],rage1b:[0,.7,.9,.86,1.5],rage2a:[0,.86,1.5,1.3,.85],rage2b:[0,.9,1.5,1.1,.75],relais2:[0,.8,.9,.81],ultime2:[0,.8,.84,1.7,{feinte:1,deja:1,e:1.1},FEINTE]}};
 /* ---- types de sort ---- (Kevin, 24 déc. 2026 : des temps fixes, mais pas les mêmes d'un type à l'autre)
    Un sort est mécanique : toujours le même déroulé, toujours les mêmes temps. ok, rate : la pause avant l'attaque suivante, après l'impact du contre et après un raté ; les deux F : en Facile. Les rages gardent la valeur commune */
 const TYPES={vif:{nom:'Vif',ok:1.95,rate:1.2,okF:3,rateF:1.8},moyen:{nom:'Moyen',ok:2.4,rate:1.2,okF:3,rateF:1.8},lourd:{nom:'Lourd',ok:2.85,rate:1.65,okF:3.45,rateF:2.25}},
   TYPE={p1:{baton:'vif',manquee:'vif',chaine:'moyen',vague:'lourd',rassemblee:'lourd',relais:'moyen'},
     p2:{ras:'vif',manquee:'vif',barre:'moyen',pas:'lourd',traine:'lourd',relais:'moyen'},
-    p3:{barrebaton:'vif',coupecho:'vif',manque1:'vif',manque2:'vif',chainebarre:'moyen',doublefauche:'moyen',chute:'moyen',relais2:'moyen',cendre:'lourd',aspire:'lourd'}},
+    p3:{barrebaton:'vif',coupecho:'vif',manque1:'vif',manque2:'vif',chainebarre:'moyen',doublefauche:'moyen',chute:'moyen',relais2:'moyen',chaine2:'moyen',cendre:'lourd',aspire:'lourd',cendre2:'lourd'}},
   pause=(ty,n)=>ty?TYPES[ty][n+(facile()?'F':'')]:NORMES[NIV][n];
 /* le moment où il devient vulnérable, propre à chaque sort et toujours le même : rien d'écrit, dès que la lanterne est pleine ; tard, il tient bon, puis elle déborde ; semblant, il fait mine de céder d'abord. Facile : toujours sans attendre */
 /* la mécanique du Difficile en phase I (Décidé, Kevin, 24 déc. 2026) : après la rage 1, un allié tombe entre eux avant l'ouverture ; bloquer, puis percer sans attendre. BRAS : le plan en cours de montage l'emploie ; ATTENTE : place qu'il prend, en temps de dessin */

@@ -109,6 +109,38 @@ const pB4=()=>{const t0=1.0,tj=2.85,tc=3.0,tp=4.2,tr=4.6,th=tr+RV.H,T2=sansFacil
   CD.emporte(c,t,T2-.24,T2+.02,X.bout,2.2,3);traceS(c,t,T3,X);CD.bouffee(c,GARDE[0]+32,GARDE[1]+18,t-T2,50,56,26,{vx:80,dur:1});CD.bouffee(c,GARDE[0]+22,GARDE[1]+12,t-T3,34,44,6,{vx:60,dur:.9})}}};
 
 /* ---- 5. ouverture manquée ---- */
+/* ================= Sorts repris de la partie 1 ================= (Kevin, 24 déc. 2026 : « il faut que la partie 2 ait des sorts de la partie 1 »)
+   Mêmes gestes, mêmes temps : le joueur les reconnaît. Le géant refait sa part avec la lame ; la silhouette rejoue celle du vieil homme, au même endroit. */
+/* la pose qu'il avait en partie 1, reprise par la silhouette : le point n (crosse, lanterne) reste où il était */
+const redit=(P,n,s,dx,dy)=>{const q=AV.geo(Object.assign(base0(),P))[n||'crosse'];return silA(P,q[0]+(dx||0),q[1]+(dy||0),n,s)},
+  /* elle ressort pour le couvrir, bras ouverts, comme il le faisait */couvre=(O,F)=>sort(O.to-.72,F),FV={...PO.ouvert,x:606,haut:0,s:SZ,bas:92,r:0,av:1,a:1,mir:1};
+
+/* ---- 5. chaîne puis lame ---- sa crosse ramasse encore les fers du géant ; puis lui, seul, pèse sur la lame */
+const pB5=()=>{const T1=2.95,H0=4.75,H1=H0+TEN,O=ouv(7.05),PR=GL.dalle,lag=.13,/* sa crosse travaille au ras du sol : ses jambes se fondent plus bas, on la voit */R5=P=>({...redit(P),bas:44}),cr={...PO.frappe,rot:.36,dy:17,ba:-3.75,br:66,st:-2.12,g:36},ti={...PO.arme,rot:-.2,dy:9,ba:-5.45,br:64,st:-4.45,g:66},la={...PO.frappe,rot:.32,dy:15,ba:-3.6,st:-1.98},
+ so=[[448,453],[402,446],[352,461],[300,452]],KY=[[0,so],[1.55,so],[2.25,[[600,400],[560,470],[480,448],[430,455]],'out'],[2.58,[[610,400],[660,452],[600,458],[545,455]]],[T1-lag,[[390,438],[330,456],[255,444],[185,453]],'vif'],[T1+.08,[[380,436],[270,458],[150,440],[30,448]],'lin'],[T1+.5,[[440,430],[392,458],[310,446],[226,456]],'out'],[T1+.9,[[486,455],[446,449],[404,460],[362,455]]],[20,[[486,455],[446,449],[404,460],[362,455]]]];
+ return{id:'chaine2',g:'Partie 2 · Repris de la partie 1',lab:'Chaîne puis lame',len:12.4,ca:1,/* c'est elle qui bouge la première */signe:.5,beats:[{k:'saut',t:T1},{k:'tenir',c:H0,from:H0-.16,t:H1}],ouv:O,base:CA3,sec:[[T1-.05,4],[H0-AVD,14],[H0+.45,4],[H0+.85,4],[O.tc,4],[O.hit,9]],
+ K:[[0,CA3],[T1-.3,{}],[T1+.3,armeG(660,{lame:1})],...DALLE(H0,H1,PR).map(([a,b,e])=>[a,E5(b,LM),e]),[H1+.3,E5(PR,{x:PR.x+70,rot:-.1,dy:24,eff:0})],[H1+.8,recul(676,{deux:0,fd:0})],...clesCA(O,CA3.x)],
+ S:[[0,SR],...sort(.5,R5({...cr,x:530})),[1.25,{}],[1.55,R5({...cr,x:530,rot:.4})],[2.25,R5({...ti,x:566})],[2.58,R5({...ti,x:572,rot:-.26})],[T1-.1,R5({...la,x:520}),'vif'],[T1+.14,R5({...la,x:516,st:-1.8})],...rentre(T1+.6),...couvre(O,FV),...silO(O,FV)],
+ sol(c,t){solD(c,t,H0,H1)},dos(c,t){souD(c,t,H0,H1)},
+ mil(c,t){CD.bouffee(c,420,HY+2,t-1.58,90,40,21,{vx:60})},
+ dev(c,t,X){const cr5=s=>{const q=X.crosseS(s);return[q[0],Math.min(q[1],HY-1)]},w=t<1.52||t>T1+.36?null:cr5(t),P=CD.fouet(KY,t,lag,w,HY+2),tenue5=S01(t,1.52,.3)*(1-S01(t,T1+.3,.5));/* tant qu'elle la tient, son argent court dans les maillons */if(tenue5>0)for(let i=0;i<P.length;i+=3)CA.lueur(c,P[i][0],P[i][1],26-.3*i,.42*tenue5*(1-i/P.length*.7));CD.maillons(c,P,9.4,.52,{sol:HY+3});const e=P[P.length-1],q=P[P.length-3];c.save();c.translate(e[0],e[1]);c.rotate(Math.atan2(e[1]-q[1],e[0]-q[0])-PI/2);fer(c,1);c.restore();
+  if(t>T1-.36&&t<T1+.9){const f=s=>{const p=CD.fouet(KY,s,lag,cr5(s),HY+2);return p[p.length-1]};CD.emporte(c,t,T1-.34,T1+.12,f,1.8,31)}CD.bouffee(c,150,HY+3,t-T1-.02,70,38,23,{vx:-60,dur:.9});coupD(c,t,H0,H1,X,{v:.6})}}};
+
+/* ---- 6. cendre à deux ---- il frappe la dalle du pied de la lame ; elle prend la cendre dans sa lanterne et la souffle, comme avant */
+const pB6=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=6.85,ta=sansFacile(7.95),T3=ta+.55,O=ouv(enFacile(7.75,9.4)),hx=530,F=GL.frappe,s6=1.3,pl=vise(E5(plP(676),{...LM,x:676}),null,HY+9,'base'),L=(P,dx,dy)=>redit(P,'lant',s6,dx,dy),
+ M=RAM({t0:c1+.06,tj,tc,tp,R:54,S:[[470,HY+6],[620,HY+4],[372,HY+8],[760,HY+6],[540,HY+8]],A:(t,X,r)=>{const l=X.sil(t,'lant');return[l[0]-4,l[1]-60-r*.92]}}),
+ pilon=T=>[[T-.22,E5(pl,{x:688,gy:pl.gy-52,rot:.04,dy:2,tr:.12,fx:-150,fy:-170})],[T,E5(pl,{x:682,rot:-.12,dy:16,fx:-160,fy:-140}),'vif']];
+ return{id:'cendre2',g:'Partie 2 · Repris de la partie 1',lab:'Cendre à deux',len:15.2,ca:1,beats:[{k:'tenir',c:tc,from:tc-.1,t:tr,rel:1},{k:'tap',t:T2,f:1.4},{k:'saut',t:T3}],ouv:O,base:CA3,sec:[[c1,7],[c2,8],[th,8],[T2,10],[ta,7],[O.tc,4],[O.hit,9]],
+ K:[[0,CA3],[.4,{}],...pilon(c1),[c1+.2,E5(pl,{x:682})],...pilon(c2),[c2+.35,E5(pl,{x:682,rot:-.06,tr:-.1})],[tr,E5(pl,{x:684,rot:-.02})],[th,E5(pl,{x:684,rot:0})],[th+.12,E5(CA3,{x:694,rot:.18,dy:10,tr:.34,fx:-196,fy:-250,fd:0,fa:-.2}),'out'],[T2-.75,armeG(F.x+66,{lame:1})],...COUPS(T2,F),[T2+.6,E5(F,{x:F.x+12,rot:F.rot+.12,dy:24,tr:-.1})],[enFacile(T2+.8,ta),E5(CA3,{rot:-.1,dy:12})],...clesCA(O,CA3.x)],
+ S:[[0,SR],...sort(.5,L({...PO.ouvert,x:hx,rot:-.12,la:4.0,lr:85,ec:10})),[1.3,{}],[tj-.3,L({...PO.ouvert,x:hx+8,rot:-.24,la:4.2,lr:82,ec:16,dy:6,tx:.1})],[tj+.05,L(g3(hx-14,{rot:.24,la:3.5,lr:82,ec:18,dy:8})),'vif'],[tp,L(g3(hx-14,{rot:.18,la:3.5,lr:80,ec:16,dy:7}))],...rentre(th-.3),
+  ...(facile()?couvre(O,FV):[...sort(ta-1.2,{...PO.planteHaut,x:SP0.x+16,haut:SP0.haut+14,s:SZ,bas:92}),[ta-.17,{...PO.planteHaut,x:SP0.x+18,haut:SP0.haut+22,rot:-.14,ba:-2.2,g:64}],[ta,SP0,'vif'],[T3+.1,{...SP0,rot:.16}]]),...silO(O,facile()?FV:{x:SP0.x-30,haut:SP0.haut})],
+ sol(c,t){sillonne(c,t,ta,T3,CH6,61,'sol')},
+ dos(c,t,X){M.dos(c,t,X)},
+ mil(c,t,X){M.mil(c,t,X);tenue(c,t,{tc,tp,tr,R:33,src:M.src},false);renvoi(c,t,tr,visage(X.Gt(th).tete),false,33);sillonne(c,t,ta,T3,CH6,61,'crete',62)},
+ dev(c,t,X){M.dev(c,t);tenue(c,t,{tc,tp,tr,R:33,src:M.src},true);renvoi(c,t,tr,visage(X.Gt(th).tete),true,33);
+  for(const T of [c1,c2]){CD.bouffee(c,690,HY+9,t-T,140,46,(T*10)|0,{dur:1.1,n:24});CD.bouffee(c,470,HY+9,t-T-.06,200,56,(T*10+3)|0,{dur:1.2,n:26});poussiere(c,t,T,6,(T*4)|0,[380,840])}
+  CD.emporte(c,t,T2-.24,T2+.02,X.bout,2.2,3);CD.bouffee(c,GARDE[0]+32,GARDE[1]+18,t-T2,50,56,26,{vx:80,dur:1});CD.bouffee(c,490,HY+6,t-ta,120,52,72,{dur:1,vx:-20,n:20})}}},CH6=chemin([470,HY+5],[HX,HY+6],61);
+
 const pBM=()=>{const T1=2.4,O=ouv(3.2,{manque:1});return{id:'manque2',g:'Partie 2 · Cendre-Argent',lab:'Ouverture manquée',len:7.8,ca:1,beats:[{k:'tap',t:T1,f:1.3}],ouv:O,base:CA3,sec:[[T1,6],[O.tc,4]],
  K:[[0,CA3],[.6,{}],[1.5,E5(CA3,{rot:.1,tr:.1,fx:-206,fy:-196,ff:.2,fe:.8})],[T1,E5(CA3,{rot:-.1,dy:12})],...clesCA(O,CA3.x)],S:[[0,SR],...silCoup(T1,SE),...silO(O,SE)],dev(c,t,X){traceS(c,t,T1,X);CD.bouffee(c,GARDE[0]+22,GARDE[1]+12,t-T1,34,44,6,{vx:60,dur:.9})}}};
 /* ce qui saute de lui à chaque rage : acier, plaques de cendre, lumière */
