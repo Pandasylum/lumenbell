@@ -16,7 +16,6 @@ if q=='cines':
         i=x.index("const PL=(()=>{'use strict'");j=x.index('\n(()=>{const $=',i);ul.append('(()=>{'+x[i:j]+'\nreturn PL})()')
     # la lanterne éclatée du Doyen et les débris posés au sol : pris dans les planches de sorts, jamais recopiés ; froid : sans la fumée
     dy=(so/'doyen.js').read_text(encoding='utf-8');dy=dy[dy.index('function carcasse('):dy.index('/* grande clé de fer')]
-    for a_,b_ in [('carcasse(c,x,y,s,t){','carcasse(c,x,y,s,t,froid){'),('se défait */{','se défait */if(!froid){')]:assert dy.count(a_)==1,a_;dy=dy.replace(a_,b_)
     v6=(so/'volume6.js').read_text(encoding='utf-8');cut=v6.index('/* ---- caméra ----');v6=v6[:cut]
     js=js.replace('/*SORTS6*/',"const V6=(()=>{const {T,TAU,cl,lp,poly,ligne,brise,lueur}=K6,{H2,S01}=M6,PI=Math.PI,HX=182,HY=452,GY=452;\n"+v6+"\n"+dy+"\nreturn{carcasse,gerbe3}})();",1)
     js='const UL=[null,'+',\n'.join(ul)+'];\n'+js
