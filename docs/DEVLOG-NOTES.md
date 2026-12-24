@@ -483,6 +483,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C2 : les trois boss sortent vraiment abîmés de chaque rage. Le miroir et la robe de la Voix cèdent, l'Ancien perd les tôles de son bras puis son torse s'ouvre, la Sans-Fond laisse des bras et un morceau de son dôme ; ils gardent ces plaies jusqu'à leur mort.
 - Tous les chapitres : chaque sort s'entend au moment où on le voit partir. Les vagues du Chapitre II roulent et se brisent, chaque contre de la phase III du Chapitre IV a sa matière, et plus aucun son ne saute quand tout arrive en même temps.
 - C1 : relancer la phase depuis la pause pendant une scène ne fait plus disparaître les barres de vie ; la pause ne reste plus ouverte derrière une carte ou le menu.
+- Le jeu rend plus vite la mémoire des menus et des titres une fois refermés : moins de risque de saccade au début d'un combat sur téléphone. Rien ne change à l'image.
 - C1 : la jambe du Colosse ne se détache plus quand il ramène sa boule. C3 : le nuage devant la lune se fond dans le ciel au lieu d'être coupé net. C4 : en Épreuve, le combat commence tout de suite, sans la scène d'entrée.
 - C1 : le souffle du Colosse ne traverse plus un bouclier encore levé. Tant que tu le vois devant toi, il te protège, comme contre tous les autres coups.
 - C2 : les rayons, les vagues et les ancres passent maintenant par-dessus le dôme et continuent leur route. Relâché trop tôt ou levé trop tard, le dôme se brise et le sort touche.
