@@ -4,7 +4,7 @@
 const HU=P1D.VP[0]+(VX-P1D.VP[0])/P1D.S(VY);                                                   /* le Veilleur, ramené au rang de référence des places u */
 const Uh=(cam,y,dx)=>cam+P1D.VP[0]+(VX+(dx||0)-P1D.VP[0])/P1D.S(y);                           /* point du monde sous lui, à dx près, au rang y */
 const fat=()=>LB.HERO_T.release.fatigue[S.dk];
-function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
+function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,tire:neufTir(),n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
 /* ---------- la marche ---------- */
 const mAt=(m,t)=>{let v=0;for(const s of m)v+=(s.b-v)*es((t-s.t0)/s.d);return v};             /* m : suite de changements d'allure {t0, d, b}, chacun fondu sur le précédent */
 const allure=(b,d,t0)=>{const F=S.f;if(t0==null)F.m=F.m.filter(s=>s.t0<=gt);F.m.push({t0:t0==null?gt:t0,d,b})};
@@ -23,7 +23,7 @@ function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
     if(av)th+=(av.long||0)+(q.echo?P1T.echo:q.dir<0||av.dir<0?E.rappel:q.g==='tenir'||q.g==='lacher'?E.tenir:E.def);
     q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
-const rangDe=r=>{const R=RANGS[S.dk];return R[r<R.length?r:R.length-1]};
+const rangDe=r=>tirage(S.f.tire,RANGS[S.dk],[1],r)[0];
 /* la suite prévue, si tout réussit : un rôle par Frère */
 function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}

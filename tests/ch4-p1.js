@@ -2,7 +2,7 @@
 // Par difficulté : 1. un joueur qui réussit tout va de la carte à la porte sans perdre un PV (leçon, brèches, rage 1, rage 2 en Difficile, ultime) ;
 // 2. un joueur qui ne touche à rien tombe et perd un PV par coup, jusqu'à la défaite ; 3. un joueur qui rate un coup sur onze finit aussi (combos rejoués, chutes, vagues reprises), PV remis.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
-const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
+const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];   /* 4-bond : en Normal la leçon a toujours son mur ; en Difficile l'ordre est tiré, le mur peut ne pas venir */
 const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,etats:new Set(),saute:0,pv0:Z.S().hp,mini:1e9};let tenu=null,rate=0,n=0,vus=new Set(),pv=Z.S().bossHp,av=null;
   for(let i=0;i<o.max*30;i++){const S=Z.S(),F=S.f,gt=Z.gt();if(!F||S.mode!=='play')break;J.etats.add(F.etat);
     if(o.soigne&&S.hp<S.hpMax)S.hp=S.hpMax;if(S.bossHp<pv){J.contres++;pv=S.bossHp}
@@ -20,7 +20,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,e
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
-    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-bond','4-freres'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&/^2(,2)*$/.test(r.bl)&&(d!=='hard'||r.etats.includes('rage2')));
+    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-freres'].concat(d==='normal'?['4-bond']:[]).every(k=>r.hf.includes(k)))&&r.perdus===0&&r.bond===0&&r.etats.includes('rage1')&&r.etats.includes('ultime')&&/^2(,2)*$/.test(r.bl)&&(d!=='hard'||r.etats.includes('rage2')));
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(8000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
     r=await part({joue:1,soigne:1,rate:11,max:260});dit('un coup sur onze raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);

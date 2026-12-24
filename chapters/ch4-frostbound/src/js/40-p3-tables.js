@@ -22,12 +22,13 @@ const SORTS3={
   fouet:{b:'fouet plume',c:'meche'},feuillet:{b:'feuillet fouet',c:'oiseau'},plumes:{b:'dard dard fauche',f:'dard fauche',c:'rature'},
   plongee:{b:'aileron surgit',c:'colonne'},flanc:{b:'flanc croc',c:'couture'},larme:{b:'larme gicle',c:'comete'},livre:{b:'livre livre',c:'livre'},rase:{b:'livre livre rase',f:'livre livre',c:'livre'},
   miroir:{b:'mirF mirB retour',f:'mirF mirB',c:'pages'},double:{b:'mach mach queue',f:'mach mach',c:'hamecon'},tempete:{b:'tempete croc aileron',f:'tempete croc',c:'brasier'},etoile:{b:'etoile croc croc',f:'etoile croc',c:'const'}};
+/* sorts : par paliers de tirage (20-p1-logic.js) ; combo : nombre de sorts enchaînés, avant et après la rage 1, un seul contre pour la série ; en Facile un sort, dans l'ordre écrit */
 const PARTIES={
-  1:{w:'arch',boss:'scribe',sorts:['fouet','feuillet','plumes'],rages:[],ult:{b:'copie dard dard fouet plume',f:'copie dard dard',c:'delie',o:{script:'copie',toTr:1}}},
-  2:{w:'void',boss:'requin',sorts:['plongee','rase','flanc','larme','rase','plongee','flanc','larme'],bl:[],
+  1:{w:'arch',boss:'scribe',combo:[[1,2]],sorts:[['fouet','feuillet','plumes']],rages:[],ult:{b:'copie dard dard fouet plume',f:'copie dard dard',c:'delie',o:{script:'copie',toTr:1}}},
+  2:{w:'void',boss:'requin',combo:[[1,2],[2]],sorts:[['plongee','rase'],['flanc','larme'],['rase','plongee','flanc','larme']],bl:[],
     rages:[{b:'chute livre livre aileron surgit',f:'chute livre livre',c:'foudre',o:{script:'biblio'},bl:'mus'},{b:'aileron surgit vague livre rase croc',c:'foudre',o:{script:'maree'},bl:'nag'}],
     ult:{b:'flanc lune aileron lune larme livre souv lune croc',f:'flanc lune lune larme lune croc',c:'eclat',o:{script:'ult2'},im:'cloche',bl:'dos'}},
-  3:{w:'adv',boss:'lune',sorts:['miroir','double','etoile','tempete','rase','miroir','double','flanc','etoile','tempete','larme','plongee'],
+  3:{w:'adv',boss:'lune',combo:[[1,2],[2,3]],sorts:[['miroir','double'],['etoile','tempete'],['rase','miroir','double','flanc','etoile','tempete','larme','plongee']],
     rages:[{b:'flanc mach mach queue etoile croc',f:'flanc mach mach',c:'foudre',o:{script:'ventre'},bl:'fin'},{b:'mirF mirB retour tempete mach mach',c:'foudre',o:{script:'nuit'},bl:'queue'}],
     ult:{b:'tempete aileron etoile livre souv croc',f:'tempete etoile croc',c:'fin',o:{script:'ult3'},im:'visage'}}};
 /* souvenirs seuls, avant le sort de ce rang (Facile : rares) ; en Difficile ils sont arrachés après un dernier coup à bloquer : toujours en partie 3, un sort sur trois en partie 2 */

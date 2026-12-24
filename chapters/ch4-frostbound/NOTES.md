@@ -47,3 +47,5 @@
 - 24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : pont, `presse(b)` rattrape le recul après un raté, jamais plus vite que `P1T.presse.pas` fois la marche. Phase III, `pose` serre les coups de `P3T.serre` ; un souvenir et les copies (`SEUL`) gardent leur place entière.
 
 - 24 déc. 2026, répit du Facile (`docs/decisions/2026-12-24-facile-repit.md`) : phase III, une figure raccourcie (`f` de `SORTS3`/`PARTIES`) garde après un raté la queue de la figure entière (`sg.entier`, lu par `P3.perdu`).
+
+- 24 déc. 2026, combos tirés (`docs/decisions/2026-12-24-c4-combos.md`) : `tirage(Q, T, tailles, n, va)` garde ses tirages dans `Q` ; la file des Frères est placée d'avance, elle relit le même tour. Un test qui veut un sort précis remplit `Q.L`.

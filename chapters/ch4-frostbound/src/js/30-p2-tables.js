@@ -16,11 +16,14 @@ const P2F={
   e:{b:[['estoc',0],['ras',LB.ECART]],c:'lance'},l:{b:[['leurre',0],['estoc',1.2]],c:'couronne'},v:{b:[['estoc',0],['leurre',1.2]],c:'couronne'},
   o:{b:[['ombre',0],['estoc',1.1]],c:'orbe'},t:{b:[['taille',0],['onde',1.1]],c:'talon'},
   O:{b:[['ombre',0],['estoc',1.1],['renvoi',1.1+LB.ECART]],c:'orbe'},r:{b:[['estoc',0],['renvoi',LB.ECART]],c:'lance'}};
-/* Les suites par difficulté et par partie, jouées dans l'ordre puis reprises : Facile une figure, Normal et Difficile une ou deux (quatre temps au plus). */
+/* Les figures de chaque partie (paliers de tirage, 20-p1-logic.js) et le nombre de figures enchaînées, avant et après la rage 1 : comme l'Ancien au C2. Quatre temps au plus, un seul leurre par série ;
+   r, l'estoc et son renvoi (Difficile), jamais en tête ni avec un leurre (P2SUIT). En Facile une figure, dans l'ordre écrit. */
 const P2R={
-  easy:{1:['e','l','t','o'],2:['t','v','o','e']},
-  normal:{1:['e','t','l','o','ev','te'],2:['te','o','l','et','v']},
-  hard:{1:['e','l','O','v','tr','er','t'],2:['tr','l','O','v','er','te']}};
+  easy:{1:[['e','l','t','o']],2:[['t','v','o','e']]},
+  normal:{1:[['e'],['t','l','o','v']],2:[['e','t','l','o','v']]},
+  hard:{1:[['e'],['l','O','v','t','r']],2:[['e','l','O','v','t','r']]}};
+const P2N={easy:{1:[1],2:[1]},normal:{1:[1,2],2:[2]},hard:{1:[1,2],2:[2]}};
+const P2SUIT=(L,x)=>{const B=L.concat(x).flatMap(f=>P2F[f].b.map(b=>b[0])),n=B.filter(k=>k==='leurre').length;return B.length<=4&&n<2&&!(n&&B.includes('renvoi'))&&(x!=='r'||L.length>0)};
 const P2T={
   pause:{1:1.1,2:.8},rate:.9,                              /* d'un contre à la figure suivante, par partie (planchers du C1) ; après une série manquée */
   debut:1,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
