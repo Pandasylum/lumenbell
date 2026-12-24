@@ -1,0 +1,9 @@
+/* Chapitre I, phase I : le vrai combat rejoué jusqu'à l'instant demandé, puis le contre */
+{const {S}=SP;
+const calme=()=>{for(let i=0;i<60;i++){SP.avance(1/60);if(Q||R)(R||Q).boss.wait=99;else G.boss.wait=99;if(i%8===0)SP.image()}};
+/* rage du pont : il vient de finir sa fureur, sans faute */
+const pr=()=>{SP.p1();G.bhp=5;calme();startFury(5);for(let i=0;i<70;i++){SP.avance(1/60);if(i%6===0)SP.image()}G.boss.t=0;G.fy.i=G.fy.seq.length;G.fy.miss=0;endFury()};
+S.pr={len:4.6,ph:1,init:pr};
+S.pu={len:CD.lame.len,ph:1,scene:t=>{if(!Q&&!R&&G&&G._pu)0;else{SP.p1();calme();G._pu=1}CD.coupe=CD.on&&t>=CD.lame.T.ouvre;PONT.render(ctx,CD.on?CD.lame.temps(t):t)}};
+const cnv=document.createElement('canvas');cnv.width=W*dpr;cnv.height=H*dpr;const x1=cnv.getContext('2d');let cur='',vu=0;
+window.__CFP={n:6,scenes:Object.fromEntries(Object.entries(S).map(([k,s])=>[k,s.len])),toile:()=>cnv,pose(k,v,on){const o=ctx,s=S[k],n=k+on;ctx=x1;const h=window.__t;try{if(cur!==n){cur=n;SP.oublie();R=Q=null}x1.setTransform(dpr,0,0,dpr,0,0);x1.globalAlpha=1;CD.on=!!on;CD.coupe=0;CD.k=k;CD.u=v+1e-6;if(s.scene)s.scene(v);else SP.rejoue(n,v+1e-6,s.init,{garde:()=>{(R||Q||G).php=4;if(!Q&&!R)G.boss.wait=99;else(R||Q).boss.wait=99},suit:t=>{CD.u=t;if(CD.on){G.sparks=[];G.floats=[];G.rings=[];G.flash=0;G.shake=0}}})}finally{ctx=o;if(window.__t===h)window.__t+=Math.max(0,v-vu)*1000;vu=v}}}}
