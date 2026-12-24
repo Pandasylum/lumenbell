@@ -587,10 +587,10 @@ const COLOSSE=(()=>{
   function corps(c,o){tic(o.t||0,c);const g=frame(o),A=g.A;
     if(o.back){c.save();o.back((dx=0)=>{c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);if(dx)c.translate(dx,0)});c.restore()}
     const fl=o.flash||0,et=o.eteint||0;if(!(fl>.01||et>.01))return lisse(c,o,g);
-    const cv=c.canvas,T=c.getTransform();if(!LAY)LAY=document.createElement('canvas');if(LAY.width!==cv.width||LAY.height!==cv.height){LAY.width=cv.width;LAY.height=cv.height}
-    const x=LAY.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,LAY.width,LAY.height);x.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);const rig=lisse(x,o,g);
+    const cv=c.canvas,T=c.getTransform(),lw=LB.ailes.rw(cv),dx=(lw-cv.width)/2;if(!LAY)LAY=document.createElement('canvas');if(LAY.width!==lw||LAY.height!==cv.height){LAY.width=lw;LAY.height=cv.height}
+    const x=LAY.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,LAY.width,LAY.height);x.setTransform(T.a,T.b,T.c,T.d,T.e+dx,T.f);const rig=lisse(x,o,g);
     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';if(et>.01){x.fillStyle='rgba(30,22,48,'+.5*Math.min(1,et)+')';x.fillRect(0,0,LAY.width,LAY.height)}if(fl>.01){x.fillStyle='rgba(255,246,214,'+Math.min(1,fl)+')';x.fillRect(0,0,LAY.width,LAY.height)}
-    x.globalCompositeOperation='source-over';c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(LAY,0,0);c.restore();return rig}
+    x.globalCompositeOperation='source-over';c.save();LB.ailes.raw(c);c.drawImage(LAY,0,0);c.restore();return rig}
   function lisse(c,o,g){if(LIS.on){const x=LIS.px(c);x.save();const T=c.getTransform();x.translate(T.a<0?-LIS.d[0]:LIS.d[0],LIS.d[1]);core(x,o,g,true);x.restore()}return core(c,o,g,false)}
   const mixP=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
   /* jambes : la hanche suit le bassin, le pied reste posé, le genou plie vers l'avant ; q = [x, levée, balancement] ; kn = un genou à terre */

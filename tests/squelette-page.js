@@ -79,6 +79,9 @@ async function mesure(b,html,id,seules){
       if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await avance(pg,200)}
       let go=false;for(let i=0;i<400&&!go;i++){go=await clic(pg,'#go');if(!go){await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250)}}
       if(!go)throw new Error('le combat ne démarre pas');
+      /* l'image du combat a les proportions de l'arène dès l'ouverture, sans attendre un resize (vraie largeur du canvas, celle que LB.ailes cache au chapitre) */
+      const et=await pg.evaluate(()=>{const c=document.getElementById('c'),l=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get.call(c);return c.offsetWidth/c.offsetHeight/(l/c.height)});
+      if(Math.abs(et-1)>.02)errs.push('phase'+ph+' : image étirée à '+Math.round(et*100)+' % en largeur');
       await pg.waitForTimeout(T.charge);await avance(pg,1500);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],t0=T.combat/6;
       for(let i=0;i<6;i++){for(let t=0;t<t0;t+=500){await pg.keyboard.down('Space');await avance(pg,T.pas);await pg.keyboard.up('Space');await avance(pg,500-T.pas)}pal.push(await vue(pg))}
       return fin(o,T.combat*HZ/1000,pal,ms)}])),

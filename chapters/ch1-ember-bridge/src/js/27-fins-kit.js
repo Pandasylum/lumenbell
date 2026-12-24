@@ -7,9 +7,9 @@ function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k
   return t=>{const o={};for(const k in C){const i=k.indexOf('|');if(i<0)o[k]=val(C[k],t);else{const q=k.slice(0,i);(o[q]||(o[q]=[]))[+k.slice(i+1)]=val(C[k],t)}}return o}}
 /* sons et effets d'une scène : [instant, geste], joués quand l'horloge passe l'instant */
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
-/* raccord : la dernière image du combat se fond dans la scène (jet, flammes de rage, pose en cours : rien ne disparaît d'un coup) ; le calque est rendu dès que c'est fini */
-const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=cv.width;L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
-  pose(c,t){if(!L)return;if(t>=T||L.width!==cv.width||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
+/* raccord : la dernière image du combat se fond dans la scène (jet, flammes de rage, pose en cours : rien ne disparaît d'un coup) ; le calque est rendu dès que c'est fini. Copie et pose en pixels bruts : tout l'écran, ailes comprises (LB.ailes) */
+const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
+  pose(c,t){if(!L)return;if(t>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
 /* ===== défaites du Colosse : ce que les fins de phase partagent. Tout est une fonction du temps t (s). ===== */
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
