@@ -4547,7 +4547,7 @@ function drawHero(){
   if(ph===1&&!S.tenir&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
   const da=domeAlpha();
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
-  if(!S.cine)SUR.avant();   // the light that flows over the dome
+  if(!S.cine||DEC.RECIFS.passe())SUR.avant();   // the light that flows over the dome
   if(play&&!S.d.trial&&(S.learn&&(S.learn.th||S.learn.suite&&!S.learn.suite.done)||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
   if(play&&S.learn&&S.learn.th&&!S.holding)LB.drawDomeHint(ctx,HX,y,gt);
   if(play&&S.domeBurst!=null&&gt-S.domeBurst<LB.DOME_CRUSH)LB.domeCrush(ctx,x,y,LB.DOME_FX.r,(gt-S.domeBurst)/LB.DOME_CRUSH,S.brise&&S.brise.t>=S.domeBurst-.1?{ca:-S.brise.h,bleu:S.brise.bleu}:null);
@@ -8220,8 +8220,8 @@ const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,spot:.34,large:1.5,coupe:.14,p
   nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
 let E={t:null};
 function etat(){if(E.t===gt&&E.s===S&&E.h===S.held)return E;
-  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,pa=S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
-  const k=S.cine?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
+  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
+  const k=S.cine&&!en?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
   return E={t:gt,s:S,h:S.held,k,z:u>=1?1:1-u*u,r:R*(1-Math.pow(1-k,3)),X:HX-(LX-NV.TX),pa}}
 const pt=(a,r)=>{const e=etat();return[e.X+Math.cos(a)*r,G-Math.sin(a)*r*e.z]};
 function H(x,m=0){const e=etat(),r=e.r;if(r<8)return 0;const d=Math.abs(x-e.X),q=r+m,p=cl(1-Math.abs(d-q)/Z.pied);return(Math.sqrt(Math.max(0,q*q-d*d))+Z.bosse*e.k*p*p*(3-2*p)*(d>q?1:cl(1-(q-d)/Z.pied)))*e.z}
@@ -10509,7 +10509,7 @@ CINE_A.tombe={ep1:{t:M.choc+.05,o:[204,34,1.72],p:'epN',A:[0,-20],s:1.2},ep0:{t:
   armUp:{t:M.choc+.95,o:[-66,30,1.25],p:'hautL',A:[0,36],s:1},armLow:{t:M.choc+.98,o:[-132,60,1.75],p:'basLB',A:[0,46],s:1,main:1}};
 CINE_A.cape={t:M.choc+.5,o:[-196,12]}}
 const CINE_P3={zoom:9.4,
-  guard:{pulse:11.5,on:11.95,off:13.2}};
+  guard:{pulse:11.5,on:11.95,off:13.2,passe:12.94}};
 function cineGuard(t){const G=CINE_P3.guard,on=t>=G.on&&t<G.off;S.holding=on;S.domeT0=on?(S.domeT0==null?gt:S.domeT0):null;
   S.pulse=t>=G.pulse&&t<G.off?.5-.5*Math.cos(2*Math.PI*PULSE_FX.freq*(t-G.pulse)):0}
 function once(k){if(S.cineDone[k])return false;S.cineDone[k]=1;return true}
@@ -11057,7 +11057,7 @@ const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p 
   toles(c,t);souffle(c,t);
   SEG.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.6;if(k<=0||k>=1)return;const q=P[n],L_=LOURD[n]||2;if(T.y>-40)CFX.poussiere(c,q.x,G+2,k,30+4*L_,i);c.save();for(let j=0;j<4+L_*.7;j++){const s=hz(j,i+60)*2-1,v=k*.6,x=q.x+s*(26+60*v),y=q.y+8*hz(j,i+61)-70*v*hz(j,i+62)+330*v*v;c.globalAlpha=1-k;c.fillStyle=j%3?'#c47046':'#ffcf96';c.beginPath();c.ellipse(x,y,1.1+1.3*hz(j,i+63),.8+hz(j,i+64),s,0,TAU);c.fill()}c.restore()});
   const ig=sg(t,AL-.05,.25);if(ig>0)gl(c,TX,G-284,120+130*pic(t,AL,.12,.4),'140,244,248',.40+.22*pic(t,AL,.1,.4));
-  const s=sg(t,11.7,1.4);if(s>0&&s<1)NV.cone(c,NV.bouche0||[TX-142,G-273],lp(940,-60,s),9,52,1,t,G+4);
+  const s=(t-11.7)/1.4;if(s>0&&s<1.1){const o=NV.bouche0||[TX-142,G-273],x=lp(940,-60,s),al=1-sg(s,1,.1);if(!SUR.rayon(c,o,x,52,al,t))NV.cone(c,o,x,9,52,al,t,G+4)}
   if(t>=BU)CFX.eclair(c,.35*(1-sg(t,BU,.5)));CFX.air(c,t);return sh};
 const CZ=piste([[0,1.72],[.8,1.6],[1.9,1.42],[3.2,1.72],[3.48,1.8],[3.7,1.34],[4.3,1.22],[5.2,1.15],[7.0,1.09],[8.6,1.1],[9.65,1.62],[10.15,1.66],[10.95,1.12],[11.6,1],[13.8,1]]),
   CX=piste([[0,250],[.8,330],[1.9,650],[3.2,716],[3.48,722],[3.7,625],[4.3,590],[5.2,552],[7.0,530],[8.6,560],[9.65,742],[10.15,746],[10.95,560],[11.6,480],[13.8,480]]),
