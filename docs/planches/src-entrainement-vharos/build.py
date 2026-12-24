@@ -15,7 +15,7 @@ rep('const COUR=(()=>',lib+'\nconst COUR=window.COUR_=(()=>')
 for n in('COUR_D','ENTRAINE'):rep('const '+n+'=(()=>','const '+n+'=window.'+n+'_=(()=>')
 a='fixe?99:u+J.b-chocJ(J,u));';rep(a,a+'VEILLE.peint(c,J,t,fixe);')
 # de près : la planche seule grossit son coin
-a='c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);';rep(a,"const Z=window.PRES?2.6:1;el.classList.toggle('nu',Z>1);c.setTransform(k*Z,0,0,k*Z,Z>1?cv.width/2-(VEILLE.VT.place==='porte'?200:815)*k*Z:Math.round(ox*k),Z>1?cv.height/2-352*k*Z:Math.round(oy*k));COUR.peint(c);")
+a='c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);';rep(a,"const Z=window.PRES?2.6:1;el.classList.toggle('nu',Z>1);c.setTransform(k*Z,0,0,k*Z,Z>1?cv.width/2-185*k*Z:Math.round(ox*k),Z>1?cv.height/2-352*k*Z:Math.round(oy*k));COUR.peint(c);")
 rep('</head>','<style>#hcour.nu>:not(canvas){display:none!important}</style></head>')
 (H/'hub.html').write_text(s,encoding='utf-8')
 if len(sys.argv)>1:
