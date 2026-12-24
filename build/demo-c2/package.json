@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Démo : outil qui réduit le Chapitre II à sa phase I (build/demo.py)",
+  "dependencies": { "rollup": "5.2.1" }
+}

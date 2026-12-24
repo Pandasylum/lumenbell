@@ -164,6 +164,9 @@ def build(cid, patch=None, out=None):
     full = len(doc.encode("utf-8"))
     doc = strip_page(doc)
     groups = sound_groups(cid)
+    if patch:
+        import demo
+        groups = demo.sounds(cid, doc, groups)
     doc = with_packs(doc, groups)
     dist.parent.mkdir(parents=True, exist_ok=True)
     dist.write_text(doc, encoding="utf-8")
