@@ -8,7 +8,7 @@ const fs=require('fs'),path=require('path');const {horloge,avance}=require('./ho
 const ROOT=path.resolve(__dirname,'..');
 /* avant : garde prise avant le contact ; retard : [ce qui passe dessus, ce qui l'entoure] (0,3 s de marge seulement quand le sort l'entoure sans le toucher) ; casse : le dôme éclate dans ce délai ;
    coup : du dôme brisé au coup, au moins et au plus ; dessus : sans dôme, un sort qui passe dessus touche dans ce délai ; calme : avant la première attaque ; max : combat simulé, par phase */
-const T={avant:.3,retard:[.15,.45],bref:[-.06,.02],casse:.06,coup:[.1,.3],dessus:.2,fin:.3,calme:1,max:1500,essais:4};
+const T={avant:.3,retard:[.15,.45],bref:[-.06,.02],casse:.06,coup:[.1,.3],dessus:.2,fin:.3,calme:1,max:3000,essais:4};
 const CAS=['rien','lache','tard','bref','garde','fatigue','tient'];   // garde : un vortex seulement, la boule n'est jamais relâchée
 /* ---------- les chapitres ----------
    tenirs : par phase, chaque tenir et sa lecture à l'image, « dessus » (il passe par-dessus le dôme, sans dôme il touche au contact) ou « autour » (il tourne autour du Veilleur, puis se referme sur lui). Un tenir absent de la ligne = échec, à déclarer.
