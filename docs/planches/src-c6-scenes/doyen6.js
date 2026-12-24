@@ -43,13 +43,13 @@ const genouUn=()=>{const base=cale(210,130,90,120,c=>{c.fillStyle='rgba(6,4,12,.
   const tr=[[[-66,8],[-58,-16],[-50,-30],[-43,-22],[-36,-40],[-30,-24],[-25,-14],[-18,8]],[[4,8],[8,-12],[14,-26],[20,-14],[28,-20],[34,8]],[[62,8],[66,-10],[74,-24],[84,-12],[104,-14],[112,8]]].map((q,i)=>ET.arrache(q,7+i*5,2.6));
   return ET.dechirer(base,tr,c=>{etoffe(c,[[[-10,-70],[-34,-50],[-42,-30],[-36,-14]],[[30,-70],[56,-44],[70,-22],[84,-8]]],8,{seed:5,v:u=>.15-.08*u,pt:4,f:.3,ar:.7});ET.bande(c,[14,-10],[74,-7],9,6.5,.42);botte(c,84,-1,1.35,.3);ET.bande(c,[2,-50],[-37,-44],11,9,.6);ET.bande(c,[-37,-44],[-38,-8],9.5,6.5,.66);botte(c,-38,-.5,0,.4)},{apres:c=>{pan2(c,[[-16,-74],[-34,-62],[-44,-46],[-43,-26]],[[-4,-76],[-20,-60],[-29,-44],[-27,-24]],.52,3);corde(c,[[-26,-68],[-8,-60],[10,-58],[32,-62],[48,-70]])}})};
 const pan2=(c,A,B,v,s)=>pan(c,A,B,v,s);
-/* ---------- debout ---------- F : pose(t) ; o : s, bl 0 ou 1, sansL. Rend les points utiles, dans le repère de l'appelant */
+/* ---------- debout ---------- F : pose(t) ; o : s, bl 0 ou 1, sansL, lanterne (une autre façon de la dessiner). Rend les points utiles, dans le repère de l'appelant */
 function debout(c,x,y,t,F,o){o=o||{};const P={...D0,...F(t)},bl=o.bl||0,s=o.s||1.12,[la,ba,ou,cle]=traine(F,t),X=P.x,b=Math.sin(t*(bl?2.3:1.3))*(bl?1.8:1.3)+(P.b||0),co=Math.cos(P.rot),si=Math.sin(P.rot),PX=px+P.hx,PY=py+P.dy,inv=([a,d])=>{a-=PX;d-=PY;return[a*co+d*si+px,-a*si+d*co+py]},mo=([a,d])=>{a-=px;d-=py;return[a*co-d*si+PX,a*si+d*co+PY]};
   c.save();c.translate(x,y);c.scale(s,s);c.translate(X,0);
   if(bl){const g=P.k;if(g<1){c.save();c.globalAlpha*=g>.5?1-(g-.5)*2:1;robeUn(c,P,ou);c.restore()}if(g>0){c.save();c.globalAlpha*=Math.min(1,g*2);souple(c,Z.genou,26,q=>(P.hx*.6-14*ou)*cl(-q/60)+0,q=>q<0?q*(1+.012*b*.5):q);c.restore()}}else robeVive(c,P,ou,cle);
   c.translate(PX,PY);c.rotate(P.rot);c.translate(-px,-py);
   const H=inv(P.h2),S2=[-14,-109+b],E=coude(S2,H,30,34,-1),lt=P.lant*(.62+.38*Math.pow(.5+.5*Math.sin(t*2.4),2));VH.manche(c,S2,E,H,.42,t,1,0);
-  if(!o.sansL){c.save();c.translate(H[0]-11,H[1]+5);c.rotate(-P.rot);lanterne(c,0,0,1.05,lt,{t,a:la+.05*Math.sin(t*1.2),cas:bl});c.restore()}poing(c,H[0],H[1],PI-.15,-1,{v:.6,k:.68});
+  if(!o.sansL){c.save();c.translate(H[0]-11,H[1]+5);c.rotate(-P.rot);(o.lanterne||lanterne)(c,0,0,1.05,lt,{t,a:la+.05*Math.sin(t*1.2),cas:bl});c.restore()}poing(c,H[0],H[1],PI-.15,-1,{v:.6,k:.68});
   /* le mantelet et son volant se soulèvent avec l'élan */const fl=(L,k)=>souple(c,L,20,q=>-k*ou*Math.pow(cl((q+128)/42),2)*16,q=>q+b*(1-.5*cl((q+128)/42)));fl(Q.mant[bl],1);
   const tx=-17,ty=-121+b,ra=-.05-P.rot*.55+P.ht+.02*Math.sin(t*.7)+(bl?-.05:0),hx=(P.hd||[0,0]);c.save();c.translate(tx+hx[0],ty+hx[1]);c.rotate(ra);c.scale(.8,.8);visage(c,t,P,bl,ra+P.rot,ba);c.restore();
   if(lt>.1&&!o.sansL){c.save();c.globalCompositeOperation='screen';lueur(c,H[0]+14,H[1]-34,34,.22*lt);c.restore()}

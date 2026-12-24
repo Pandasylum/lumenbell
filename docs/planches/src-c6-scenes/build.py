@@ -5,7 +5,7 @@ H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];q=sys.argv[1]
 rd=lambda p:(R/p).read_text(encoding='utf-8');own=lambda f:(H/f).read_text(encoding='utf-8')
 SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','26-foudre.js','27-impact.js','27-contre.js','33-volume.js','35-charte.js']
 F=['docs/planches/src-c4-refonte/kit4.js']+['docs/planches/src-c6-persos/'+f for f in ('kit6.js','blessures.js','etoffes.js','vharos.js','nocthrys.js','monstre.js')]
-js="const PL=(()=>{'use strict';\n"+''.join(('LB.mem={onLost(){},set(){},watch(){},keep(){},use(){}};\n' if f.startswith('35') else '')+rd('shared/js/'+f)+'\n' for f in SH)+"LB.prep={actif:()=>false};LB.lang.cur='fr';LB.CH_COL[6]='#bb8bff';LB.CH_COL[7]='#ffffff';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+'\n'.join(rd(f) for f in F)+'\n'+own('bati6.js')+'\n'+own('decors6.js')+'\n'+own('matiere6.js')+'\n'+own('profondeur6.js')+'\n'+own('doyen6.js')+'\n'+''.join(own(f)+'\n' for f in {'decors':['scene.js'],'cines':['films.js','films6.js']}[q])+"\n})();\n"
+js="const PL=(()=>{'use strict';\n"+''.join(('LB.mem={onLost(){},set(){},watch(){},keep(){},use(){}};\n' if f.startswith('35') else '')+rd('shared/js/'+f)+'\n' for f in SH)+"LB.prep={actif:()=>false};LB.lang.cur='fr';LB.CH_COL[6]='#bb8bff';LB.CH_COL[7]='#ffffff';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+'\n'.join(rd(f) for f in F)+'\n'+own('bati6.js')+'\n'+own('decors6.js')+'\n'+own('matiere6.js')+'\n'+own('profondeur6.js')+'\n'+own('doyen6.js')+'\n'+'/*SORTS6*/\n'+''.join(own(f)+'\n' for f in {'decors':['scene.js'],'cines':['films.js','films6.js']}[q])+"\n})();\n"
 # le dernier contre de chaque phase : planches de sorts du C6 (src-c6-sorts, branche claude/project-thread-7zkf9c tant qu'elle n'est pas fusionnée), chacune dans sa bulle. --sorts=dossier si elles sont ailleurs
 if q=='cines':
     import subprocess,tempfile
@@ -14,6 +14,11 @@ if q=='cines':
         with tempfile.TemporaryDirectory() as d:
             t_=pathlib.Path(d)/'s.html';subprocess.check_call([sys.executable,str(so/'build.py'),n,str(t_)],stdout=subprocess.DEVNULL);x=t_.read_text(encoding='utf-8')
         i=x.index("const PL=(()=>{'use strict'");j=x.index('\n(()=>{const $=',i);ul.append('(()=>{'+x[i:j]+'\nreturn PL})()')
+    # la lanterne éclatée du Doyen et les débris posés au sol : pris dans les planches de sorts, jamais recopiés ; froid : sans la fumée
+    dy=(so/'doyen.js').read_text(encoding='utf-8');dy=dy[dy.index('function carcasse('):dy.index('/* grande clé de fer')]
+    for a_,b_ in [('carcasse(c,x,y,s,t){','carcasse(c,x,y,s,t,froid){'),('se défait */{','se défait */if(!froid){')]:assert dy.count(a_)==1,a_;dy=dy.replace(a_,b_)
+    v6=(so/'volume6.js').read_text(encoding='utf-8');cut=v6.index('/* ---- caméra ----');v6=v6[:cut]
+    js=js.replace('/*SORTS6*/',"const V6=(()=>{const {T,TAU,cl,lp,poly,ligne,brise,lueur}=K6,{H2,S01}=M6,PI=Math.PI,HX=182,HY=452,GY=452;\n"+v6+"\n"+dy+"\nreturn{carcasse,gerbe3}})();",1)
     js='const UL=[null,'+',\n'.join(ul)+'];\n'+js
 # --net=2.2 : calques cuits plus fins, pour filmer (filmer.js) ; trop lourd pour un téléphone
 net=next((a[6:] for a in sys.argv if a.startswith('--net=')),None)
