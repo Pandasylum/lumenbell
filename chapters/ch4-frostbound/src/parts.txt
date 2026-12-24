@@ -14,6 +14,7 @@ js/10-orbite.js
 js/11-terrasse.js
 js/12-feu.js
 js/13-dome.js
+js/14-lumiere.js
 js/20-p1-logic.js
 js/21-p1-tables.js
 js/21-p1-marche.js
@@ -29,6 +30,7 @@ js/27-p1-contres.js
 js/28-p1-render.js
 js/30-p2-tables.js
 js/31-p2-salle.js
+js/31-p2-fissures.js
 js/32-p2-logic.js
 js/33-p2-ronde.js
 js/34-p2-boss.js
@@ -38,6 +40,7 @@ js/35-p2-fin.js
 js/35-p2-entree.js
 js/36-p2-sorts.js
 js/37-p2-contres.js
+js/37-contres-rage.js
 js/38-p2-render.js
 js/39-vortex.js
 js/40-p3-tables.js
@@ -55,9 +58,14 @@ js/48-p3-encre.js
 js/48-p3-gestes.js
 js/49-p3-scene.js
 js/49-p3-fin.js
+js/49-p3-requin.js
+js/49-p3-ponton.js
+js/49-p3-gueule.js
+js/49-p3-scenes.js
 js/49-p3-entree.js
 js/49-p3-logic.js
 js/49-p3-render.js
+js/50-mise-en-scene.js
 js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js

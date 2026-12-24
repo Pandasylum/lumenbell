@@ -46,10 +46,6 @@ function onde(c,u,devant,o){const O=o.O||P2G.onde,R=o.R||O[0]-PX,a=u<1?1:1-S01(u
   if(devant)for(let i=0;i<4;i++){const an=a0+(a1-a0)*(i+.5)/4,q=(gt*2.4+i*.3)%1;G4.poudre(c,O[0]+Math.cos(an)*rx,O[1]+Math.sin(an)*ry,q*.6+.02,26,20,i,.65)}c.globalAlpha=g}
 /* lambeau d'ombre : la puce du tenir */
 function lambeau(c,x,y,rot,s){s*=22;c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.moveTo(s*1.5,-s*.1);c.quadraticCurveTo(0,-s*.9,-s*1.2,-s*.5);c.lineTo(-s*.7,-s*.05);c.lineTo(-s*1.3,s*.35);c.quadraticCurveTo(0,s*.7,s*1.5,-s*.1);c.fillStyle='#061430';c.fill();c.beginPath();c.moveTo(s*1.5,-s*.1);c.quadraticCurveTo(0,-s*.9,-s*1.2,-s*.5);c.strokeStyle='#86cfe0';c.lineWidth=1.3;c.stroke();c.restore()}
-/* ---------- fissures de la salle : quatre au mur quand le heaume se fend, puis une par figure (rage 2) et une par temps (ultime) ---------- */
-function trace(seed,D,n){const r=rn(seed);return D.map(s=>{const p=[[s[0],s[1]]];let a=s[2];for(let i=0;i<n;i++){a+=(r()-.5)*1.1;const q=p[p.length-1],l=(13+r()*18)*(s[3]||1);p.push([q[0]+Math.cos(a)*l,q[1]+Math.sin(a)*l*(s[4]||1)])}return p})}
-const MUR=trace(77,[[150,60,1.2],[880,100,2],[40,250,.6],[960,80,2.4]],6),FISS=[[[590,70,1.5],[166,150,1.9]],[[568,318,-1.3],[900,150,2.1]],[[60,110,1.2],[792,64,1.3]],[[620,424,2.95,1.6,.3],[560,300,-1.8]],[[700,432,.5,1.5,.35],[196,90,1.5]],[[640,446,2.2,1.8,.4],[930,300,-1.9]]].map((D,i)=>trace(201+i,D,6));
-function fend(c,L,k,w){if(k<=0)return;for(const p of L){FX.brisure(c,p.map(q=>[q[0]+1.6,q[1]+1.4]),k,w*.8,'#86cfe0',.4);FX.brisure(c,p,k,w*.9,'#020817',.4)}}
 /* ---------- les reflets descendus de la rosace (rage 1) ---------- */
 const RF={w:200,h:220,ox:84,oy:204};let IM=[];LB.mem.set('reflets',{uses:['p2'],free(){IM.forEach(LB.mem.zero);IM=[]}});
 function reflet(i,ps,k,t,blanc){LB.mem.use('reflets');const e=IM[i]||(IM[i]=LB.cacheLayer(RF.w,RF.h,()=>{},{k:1.5,jet:true})),x=e.getContext('2d'),q=e.width/RF.w;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.width,e.height);x.setTransform(q,0,0,q,0,0);LB.drawWatcher(x,RF.ox,RF.oy,ps,t,{id:'reflet'+i,k,fx:false});
@@ -57,4 +53,4 @@ function reflet(i,ps,k,t,blanc){LB.mem.use('reflets');const e=IM[i]||(IM[i]=LB.c
 function poseReflet(c,e,x,y,s,flip,a,rot){const g=c.globalAlpha;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.save();c.scale(flip?-s:s,-s*.42);c.globalAlpha=g*a*.16;c.drawImage(e,-RF.ox,-RF.oy,RF.w,RF.h);c.restore();c.scale(flip?-s:s,s);c.globalAlpha=g*a;c.drawImage(e,-RF.ox,-RF.oy,RF.w,RF.h);c.restore()}
 /* la rage est tenue : chaque reflet tombe en éclats, l'un après l'autre */
 function refletBrise(c,q,u){const d=u-q.j*.03;if(d<=.02)poseReflet(c,q.e,q.x,q.y,q.s,q.flip,q.a,q.rot);if(d<=0||d>1.8)return;const r=rn(q.j*7+3),g=c.globalAlpha;c.globalAlpha=g*(1-S01(d,.9,.9));for(let i=0;i<7;i++){const x=q.x+(r()-.5)*40*q.s+(r()-.5)*120*d,y0=q.y-r()*90*q.s,y=Math.min(q.y+4,y0-60*d*r()+750*d*d),s=6+r()*9,a=r();glacon(c,x,y,y>=q.y+4?(i%2?.1:-.1):a*TAU+d*9,s*1.35)}c.globalAlpha=g}
-return{eclats,choc,filet,glacon,pointeLame,couperet,ombreLame,ombreArc,flaque,ombreVeilleur,givreOmbre,ombreLaissee,etire,fauche,onde,lambeau,MUR,FISS,fend,reflet,poseReflet,refletBrise}})();
+return{eclats,choc,filet,glacon,pointeLame,couperet,ombreLame,ombreArc,flaque,ombreVeilleur,givreOmbre,ombreLaissee,etire,fauche,onde,lambeau,reflet,poseReflet,refletBrise}})();

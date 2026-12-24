@@ -45,6 +45,6 @@ const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse'
   souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
   copie:[['gratte',-.55,1],['gratte',.4,1]],chute:[['rafale',-.95,1],['froisse',.2,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
   _entree:[['gratte',.1],['gratte',1.5],['plume',4],['froisse',4.85],['froisse',5.3],['fouet',6.04],['rafale',6.15],['gel',6.2],['gratte',7.6]],
-  _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.2],['sillage',6.4],['sillage',7.4],['brisure',8.3],['surgit',8.7],['hurle',9.6]],
-  _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.6],['surgit',5.6],['croque',7.05],['vide3',7.3],['ventre',9.8],['hurle',11.6]],
-  _fin:[['casse',.1],['gronde',.4],['ventre',1.05],['vide3',2.66],['croc',2.84],['froisse',2.9],['queue',2.95],['froisse',3.78],['froisse',4.42],['croc',5.42],['rafale',5.75],['froisse',6.9],['claque',8],['rafale',8.5],['lettres',11.5],['ecrit',15.3]]};
+  _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.02],['sillage',6.4],['sillage',7.4],['brisure',8.28],['surgit',9.1],['hurle',9.45],['gerbe',10.34],['surgit',10.8]],
+  _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.3],['surgit',5.05],['gronde',5.86],['croque',7.05],['vide3',7.3],['ventre',9.8],['froisse',10.1],['claque',10.42],['claque',10.67],['claque',10.92],['claque',11.17],['hurle',11.55]],
+  _fin:[['casse',.1],['gronde',.4],['ventre',1.05],['brisure',1.77],['vide3',2.66],['croc',2.84],['casse',2.86],['froisse',2.9],['queue',2.95],['froisse',3.78],['froisse',4.42],['croc',5.42],['rafale',5.75],['froisse',6.9],['claque',8],['rafale',8.5],['lettres',11.5],['ecrit',15.3]]};

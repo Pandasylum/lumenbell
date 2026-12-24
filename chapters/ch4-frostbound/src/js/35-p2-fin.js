@@ -91,4 +91,4 @@ function dessine(c,e,T){const S=etat(e),J={...Q.jambes,...Q.jambes2};c.save();c.
 /* le Veilleur : il se garde du pas, puis comprend et baisse sa garde */
 const HG=[[1.2,'idle'],[1.45,'block'],[2.95,'idle']];
 function heros(e,v){if(!(e>1.2))return v;let i=0;while(i<HG.length-1&&e>=HG[i+1][0])i++;return{x:VX,pose:HG[i][1],k:1,bloc:-1,dome:0,o:{id:1,glow:HG[i][1]==='idle'?.6:1,lit:1,dx:-am(e,1.62,5,9,3)-am(e,TF2.genou,3,9,3)}}}
-const FIN2={cuisse:(c,h,a,p,J)=>jambe(c,h,a,0,p,true,J),dessine,heros,zoom:pis([[.9,0],[2.86,.07],[3.6,.1],[4.4,.06],[5.4,.03]]),sec:e=>{let s=0;for(const [t,a] of [[TF2.glace,5],[1.62,6],[TF2.plante,4],[TF2.genou,8],[4.0,3],[TF2.buste+.35,5]])if(e>t&&e<t+.35)s+=a*(1-(e-t)/.35);return s}};return FIN2})();
+return{cuisse:(c,h,a,p,J)=>jambe(c,h,a,0,p,true,J),dessine,heros}})();
