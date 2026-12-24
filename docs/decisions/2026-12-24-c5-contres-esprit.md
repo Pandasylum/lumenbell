@@ -16,3 +16,11 @@ Demandes de Kevin (24 déc., 23 h 18 à 23 h 21) : « lui donner des éléments 
 - Phase II, la foudre dans l'acier (rage 1), le plein jour (rage 2 et ultime).
 - Phase III, la lumière : elle jaillit sous les dalles, suit la lame, sort de la lanterne.
 - Chaque rage secoue l'image et laisse une marque, gardée dans les plans suivants : dalle enfoncée et brûlée (I, 1), entaille du fer (I, 2), dalle noircie par la foudre (II, 1), voûte ouverte et son rai de jour (II, 2), dalle cassée par le genou (III, 1 à deux), rangée de dalles ouverte (III, 2 à deux), entaille au mur (III, 1), dalle brisée sous la colonne (III, 2). Les fentes suivent les vrais joints.
+
+## Intégration et fluidité
+Retours de Kevin (24 déc., 23 h 31 et 23 h 32) : « l'intégration c'est pas encore tout à fait ça sur certains effets », « faut avoir la sensation que c'est fluide et beau ». Proposé :
+- L'esprit est de la lumière peinte : plein près de la lanterne, il laisse voir la salle en s'éloignant. Il éclaire le mur et le sol.
+- L'élément se donne au choc, puis s'éteint ; aucune flamme ni aucun éclair ne reste en l'air pendant le retour au calme.
+- Un éclat au sol est couché dans le plan de la dalle et pousse fin ; les rayons ont des bords fondus ; la fumée ne couvre plus le Veilleur.
+- Ultime de la phase II : le boss ne saute plus d'une pose à l'autre 1,5 s après le choc.
+- Les temps des sorts ne changent pas.

@@ -144,7 +144,7 @@ const pB6=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=
 const pBM=()=>{const T1=2.4,O=ouv(3.2,{manque:1});return{id:'manque2',g:'Partie 2 · Cendre-Argent',lab:'Ouverture manquée',len:7.8,ca:1,beats:[{k:'tap',t:T1,f:1.3}],ouv:O,base:CA3,sec:[[T1,6],[O.tc,4]],
  K:[[0,CA3],[.6,{}],[1.5,E5(CA3,{rot:.1,tr:.1,fx:-206,fy:-196,ff:.2,fe:.8})],[T1,E5(CA3,{rot:-.1,dy:12})],...clesCA(O,CA3.x)],S:[[0,SR],...silCoup(T1,SE),...silO(O,SE)],dev(c,t,X){traceS(c,t,T1,X);CD.bouffee(c,GARDE[0]+22,GARDE[1]+12,t-T1,34,44,6,{vx:60,dur:.9})}}};
 /* ce qui saute de lui à chaque rage : acier, plaques de cendre, lumière */
-const casseCA=(c,t,h,p,n,seed)=>{casseG(c,t,h,p,n,seed);const d=t-h-.02;if(d>0&&d<1.6){LB.fx.lames(c,p[0],p[1],30+60*ez(cl(d/.4)),70+190*ez(cl(d/.3)),16,.2,15*(1-cl(d/.7)),[T('argent',.5),T('argent',.86),'#ffffff']);LB.fx.gerbe(c,p[0],p[1],cl(d/1.5),40,330,T('argent',.96),seed)}};
+const casseCA=(c,t,h,p,n,seed)=>{casseG(c,t,h,p,n,seed);const d=t-h-.02;if(d>0&&d<1.6){LB.fx.lames(c,p[0],p[1],30+60*ez(cl(d/.4)),70+190*ez(cl(d/(CHOCS.on?.12:.3))),16,.2,CHOCS.on?15*(1-S01(d,0,.34))*Math.min(1,d/.08):15*(1-cl(d/.7)),[T('argent',.5),T('argent',.86),'#ffffff']);LB.fx.gerbe(c,p[0],p[1],cl(d/1.5),40,330,T('argent',.96),seed)}};
 
 /* ---- rage 1 ---- chaque coup part deux fois, et ils finissent ensemble */
 const pBR1=()=>{const A1=3.0,A2=4.25,Ts=sansFacile(5.4),A3=Ts+.48,Tq=sansFacile(7.05),A4=Tq+.5,H0=sansFacile(9.35),H1=H0+TEN,O=ouv(enFacile(5.1,11.5),{gros:1,fin:'lame'}),F=GL.frappe2,PR=GL.dalle,C1=chemin([396,HY+6],[92,HY+6],33),C2=chemin([446,HY+9],[92,HY+9],37),gr=E5(LEVE,{x:668,gx:120,gy:-330,ba:.5,deux:0,fx:-226,fy:-280,ff:0,fe:1,ax:0,ay:-14,ar:.2,eff:.8});
