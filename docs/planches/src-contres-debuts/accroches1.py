@@ -9,7 +9,7 @@
 # l'ultime : le géant dans la scène de fin
 ("const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);","const p=pose(t),q=t-T.frappe,cu=CD.u,ge=CD.on&&CD.geant;c.save();if(ge)ge.cam(c,cu);cadre(c,t,ge?ge.camera(CAM,cu):CAM,ge?SEC.filter(s=>s[0]>2.5):SEC);"),
 ("  if(q>=0)BREACH.draw(q);","  if(ge)ge.sous(c,cu);if(q>=0)BREACH.draw(q);"),
-("\n  c.translate(X0,D);c.scale(S,S);const g=COLOSSE.vif(c,p);c.restore();","\n  c.translate(X0,D);c.scale(S,S);if(ge)ge.vol(c,cu,p,S);const g=COLOSSE.vif(c,p);c.restore();"),
+("\n  c.translate(X0,D);c.scale(S,S);const g=COLOSSE.vif(c,p);c.restore();","\n  c.translate(X0,D);c.scale(S,S);if(ge)ge.vol(c,cu,p,S);const g=ge?ge.corps(c,x=>COLOSSE.vif(x,p),cu):COLOSSE.vif(c,p);c.restore();"),
 ("LAN=heros(c,t);","if(ge){ge.sur(c,cu);if(!ge.heros(c,cu))LAN=heros(c,t)}else LAN=heros(c,t);"),
 ("if(t<T.tir+.06)charge(c,LAN","if(t<T.tir+.06&&!ge)charge(c,LAN"),
 ("if(t>T.tir&&t<T.fini+.16){const a=1-","if(!ge&&t>T.tir&&t<T.fini+.16){const a=1-"),

@@ -16,7 +16,7 @@ P={}
 A1="const CN3={";F1='LB.loop.add(frame);\n})();'
 def bout(n,A,F):
     s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8');a=rd(f'accroches{n}.py')
-    return page(n,[(A,rd(f'contres{n}.js')+rd(f'degats{n}.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
+    return page(n,[(A,rd('../src-contres-rages/esprit.js')+rd('../src-contres-rages/elements.js')+rd(f'contres{n}.js')+rd(f'degats{n}.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
 P[1]=bout(1,A1,F1)
 # le Colosse sur le pont : sources à part (src-contres-debuts), son horloge est simulée
 import importlib.util as U;q=U.spec_from_file_location('debuts',H.parent/'src-contres-debuts/build.py');D=U.module_from_spec(q);q.loader.exec_module(D);P[6]=D.page(1)
