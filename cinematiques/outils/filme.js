@@ -5,12 +5,12 @@ const launch=require(R+'/tests/launch'),{horloge,avance}=require(R+'/tests/horlo
 const [ch,scene,OUT]=process.argv.slice(2);
 /* taille du maître : 1300 x 540 unités (l'arène avec ses ailes, écran de téléphone très large) à 2 pixels par unité */
 const VUE={width:1400,height:560};
-/* C1 : comment aller à chaque scène. avant : l'état du boss au dernier coup (blessures, rages) ; va : ce qui lance la scène */
+/* C1 : comment aller à chaque scène. avant : l'état du boss au dernier coup (rages ; blessures anciennes, leurs éclats déjà tombés) ; va : ce qui lance la scène */
 const PLANS={ch1:{
   intro:{va:'CINE.replay()'},outro:{va:'OUTRO.replay()'},
   p1in:{ph:1,va:'pendingLore=false;paused=false;el.ov.hidden=true;newGame();entre1()'},p2in:{ph:2,va:'beginP2()'},p3in:{ph:3,va:'beginP3()'},
-  p1out:{ph:1,combat:"G.php=99;blesse(G,'g');blesse(G,'s')",va:'startFinal()'},
-  p2out:{ph:2,combat:"Q.php=99;blesse(Q,'b');blesse(Q,'t');Q.rend=2",va:'qFinal()'},
+  p1out:{ph:1,combat:"G.php=99;G.bl.g=G.bl.s=G.time-9",va:'startFinal()'},
+  p2out:{ph:2,combat:"Q.php=99;Q.bl.b=Q.bl.t=Q.time-9;Q.rend=2",va:'qFinal()'},
   p3out:{ph:3,combat:'R.php=99;R.healed=true;R.wdAt=0;R.hornAt=0;R.u5=R.u55=R.u1=true',va:'startFinale()'}}};
 (async()=>{const S=PLANS[ch][scene],b=await launch(),film=!S.ph;fs.mkdirSync(OUT,{recursive:true});
   const ctx=await b.newContext({viewport:VUE,deviceScaleFactor:2});

@@ -8,8 +8,9 @@ function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k
 /* sons et effets d'une scène : [instant, geste], joués quand l'horloge passe l'instant */
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
 /* raccord : la dernière image du combat se fond dans la scène (jet, flammes de rage, pose en cours : rien ne disparaît d'un coup) ; le calque est rendu dès que c'est fini. Copie et pose en pixels bruts : tout l'écran, ailes comprises (LB.ailes) */
-const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
-  pose(c,t){if(!L)return;if(t>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
+const RACCORD=(()=>{const T=.32,PAS=1/30;let L=null,u=0,der=0;return{prend(){u=0;der=0;L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
+  /* pret : la scène a son image dessous. Le fondu avance alors à son propre pas, plafonné : une image lente du téléphone le ralentit, elle ne le saute pas */
+  pose(c,pret){if(!L)return;const n=performance.now()/1000;if(pret){if(der)u+=Math.min(PAS,n-der);der=n}if(u>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(u/T);c.drawImage(L,0,0);c.restore()}}})();
 /* ===== défaites du Colosse : ce que les fins de phase partagent. Tout est une fonction du temps t (s). ===== */
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];

@@ -7,7 +7,7 @@ const FILMS=(()=>{
     if(LB.film.image(k,ctx,t))LB.scene.nom(ctx,t-E.cri,eye,CHAPTER.boss(),CHAPTER.color,E.fin-t)}
   /* fin : la dernière image du combat se fond dans la vidéo ; court (Épreuve) : la scène s'arrête là, au noir */
   function fin(k,t,t0,court){
-    if(!LB.film.image(k,ctx,t))return;ctx.setTransform(dpr,0,0,dpr,0,0);RACCORD.pose(ctx,t-t0);
+    if(!LB.film.image(k,ctx,t))return;ctx.setTransform(dpr,0,0,dpr,0,0);RACCORD.pose(ctx,!LB.film.cur||LB.film.cur.vu);
     if(court)DEF.noir(ctx,es(clamp01((t-t0-court+.5)/.45)))}
   /* scènes chargées d'avance, selon l'écran (sceneNow, 64-music.js) : deux à la fois ; en Épreuve, les fins seules */
   const SUITE={menu:['intro','p1in'],intro:['intro','p1in'],phase1:['p1out','p2in'],phase2:['p2out','p3in'],phase3:['p3out','outro'],outro:['p3out','outro']};

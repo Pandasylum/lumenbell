@@ -7,12 +7,13 @@
    passeraient sous la barre du haut.
    LA VIDÉO EST L'HORLOGE : le temps de la scène est lu sur elle (heure), rien n'est recalé ; bruitages et textes tombent donc toujours sur l'image.
    - suite(liste) : les scènes à venir ; elles se chargent en mémoire (jamais pendant qu'une vidéo joue), les autres sont libérées.
+   - chauffe(k) : juste avant une fin de phase (dernier assaut), la première image est décodée et posée sous le combat, vidéo en pause : la scène part alors sans attendre le décodeur du téléphone.
    - lance(k, muet) : départ (LB.scene.joue et LB.cine l'appellent) ; finit() : fin, la dernière image s'efface en T.fondu s sur le combat déjà dessiné dessous ; coupe() : arrêt net.
    - heure(k, t, dt) : l'instant suivant de la scène. Figé tant que la première image n'est pas là. Plus appelée (pause du jeu) : la vidéo se met en pause, et repart au prochain appel.
    - image(k, c, ...) : prépare le canvas pour l'image de la scène ; vrai si le chapitre doit poser ses textes par-dessus. dessins[k] (page de tournage seulement) : le dessin d'origine, à la place de la vidéo.
    - Vidéo absente, illisible ou bloquée : la scène est passée, le jeu continue. */
 LB.film=(()=>{
-  const T={fondu:.22,attente:6,bloque:3,pause:120};   /* s, s, s, ms */
+  const T={fondu:.22,attente:6,bloque:3,pause:120,amorce:.15};   /* s, s, s, ms, s */
   const L=typeof window!=='undefined'&&window.LB_FILMS||null,pret={},dessins={};let cur=null;
   const a=k=>!!(L&&L.scenes[k]),film=k=>k==='intro'||k==='outro';
   function cree(k){
@@ -33,11 +34,15 @@ LB.film=(()=>{
   function joue(P){if(P.demande)return;P.demande=true;const fini=()=>{P.demande=false};
     P.v.play().then(fini,e=>{fini();if(e&&e.name==='NotAllowedError'){if(P.v.muted)P.echec=true;else P.v.muted=true}})}   /* son refusé sans geste : l'image d'abord */
   const dessus=P=>{P.C.style.position='relative'},dessous=P=>{P.C.style.position=''};   /* canvas au-dessus de la vidéo, ou dessous (fondu de fin) */
+  const image1=(P,f)=>{const v=P.v;if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(f);else v.addEventListener('timeupdate',f,{once:true})};
+  /* le téléphone endort une vidéo en pause au bout de quelques secondes : à refaire à chaque dernier assaut */
+  function chauffe(k){if(cur||!a(k)||dessins[k])return;const P=pret[k]||cree(k),v=P.v;if(P.echec)return;
+    P.prete=false;dessus(P);v.muted=true;v.style.visibility='visible';if(v.currentTime>T.amorce)v.currentTime=0;
+    image1(P,()=>{if(cur===P||pret[k]!==P)return;v.pause();P.prete=true});v.play().catch(()=>{})}
   function lance(k,muet){coupe();if(!a(k)||dessins[k])return;
-    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);
-    Object.assign(P,{muet:!!muet,d:null,vu:false,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
-    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(v.currentTime>0)v.currentTime=0;v.style.visibility='visible';
-    if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vu);else v.addEventListener('timeupdate',vu,{once:true})}
+    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);for(const o in pret)if(pret[o]!==P&&pret[o].prete!=null){pret[o].prete=null;pret[o].v.style.visibility='hidden'}
+    Object.assign(P,{muet:!!muet,d:null,vu:!!P.prete,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
+    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(!P.prete&&v.currentTime>T.amorce)v.currentTime=0;v.style.visibility='visible';if(!P.vu)image1(P,vu)}
   function heure(k,t,dt){
     const P=cur;if(!P||P.k!==k||P.echec)return t+dt;
     const v=P.v,now=performance.now();P.vuA=now;if(P.d==null)P.d=t;niveau(P);
@@ -58,5 +63,5 @@ LB.film=(()=>{
       if(P.echec){if(film(P.k))LB.cine.skip();else if(LB.scene.enCours===P.k)LB.scene.saute();else coupe();return}
       if(performance.now()-P.vuA>T.pause){P.t0+=performance.now()-P.vuA;P.ta=P.vuA=performance.now();if(!P.v.paused)P.v.pause()}});
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)cur.v.pause()})}
-  return{T,a,suite,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
+  return{T,a,suite,chauffe,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
 })();

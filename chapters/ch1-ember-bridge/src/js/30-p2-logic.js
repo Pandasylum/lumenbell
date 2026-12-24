@@ -68,7 +68,7 @@ function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=reprise(Q)}
 function qTurn(){
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
-    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
+    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;LB.film.chauffe('p2out');
     qRage(Q_T.cri,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;

@@ -3579,7 +3579,7 @@ return{PG,sprite,pose}})();
   for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}
 })();
 LB.film=(()=>{
-  const T={fondu:.22,attente:6,bloque:3,pause:120};   
+  const T={fondu:.22,attente:6,bloque:3,pause:120,amorce:.15};   
   const L=typeof window!=='undefined'&&window.LB_FILMS||null,pret={},dessins={};let cur=null;
   const a=k=>!!(L&&L.scenes[k]),film=k=>k==='intro'||k==='outro';
   function cree(k){
@@ -3598,11 +3598,14 @@ LB.film=(()=>{
   function joue(P){if(P.demande)return;P.demande=true;const fini=()=>{P.demande=false};
     P.v.play().then(fini,e=>{fini();if(e&&e.name==='NotAllowedError'){if(P.v.muted)P.echec=true;else P.v.muted=true}})}   
   const dessus=P=>{P.C.style.position='relative'},dessous=P=>{P.C.style.position=''};   
+  const image1=(P,f)=>{const v=P.v;if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(f);else v.addEventListener('timeupdate',f,{once:true})};
+  function chauffe(k){if(cur||!a(k)||dessins[k])return;const P=pret[k]||cree(k),v=P.v;if(P.echec)return;
+    P.prete=false;dessus(P);v.muted=true;v.style.visibility='visible';if(v.currentTime>T.amorce)v.currentTime=0;
+    image1(P,()=>{if(cur===P||pret[k]!==P)return;v.pause();P.prete=true});v.play().catch(()=>{})}
   function lance(k,muet){coupe();if(!a(k)||dessins[k])return;
-    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);
-    Object.assign(P,{muet:!!muet,d:null,vu:false,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
-    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(v.currentTime>0)v.currentTime=0;v.style.visibility='visible';
-    if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vu);else v.addEventListener('timeupdate',vu,{once:true})}
+    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);for(const o in pret)if(pret[o]!==P&&pret[o].prete!=null){pret[o].prete=null;pret[o].v.style.visibility='hidden'}
+    Object.assign(P,{muet:!!muet,d:null,vu:!!P.prete,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
+    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(!P.prete&&v.currentTime>T.amorce)v.currentTime=0;v.style.visibility='visible';if(!P.vu)image1(P,vu)}
   function heure(k,t,dt){
     const P=cur;if(!P||P.k!==k||P.echec)return t+dt;
     const v=P.v,now=performance.now();P.vuA=now;if(P.d==null)P.d=t;niveau(P);
@@ -3623,7 +3626,7 @@ LB.film=(()=>{
       if(P.echec){if(film(P.k))LB.cine.skip();else if(LB.scene.enCours===P.k)LB.scene.saute();else coupe();return}
       if(performance.now()-P.vuA>T.pause){P.t0+=performance.now()-P.vuA;P.ta=P.vuA=performance.now();if(!P.v.paused)P.v.pause()}});
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)cur.v.pause()})}
-  return{T,a,suite,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
+  return{T,a,suite,chauffe,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
 })();
 const $=LB.$;
 LB.setup({id:'ch4',audio:{master:1,sfx:1.07,mus:1,teinte:{grave:[240,2],aigu:[3800,-2],lp:8000}}});

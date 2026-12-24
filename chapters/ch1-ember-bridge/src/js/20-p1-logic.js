@@ -157,6 +157,7 @@ function furySeq(lvl){
 function startFury(lvl){
   const b=G.boss,seq=furySeq(lvl);
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
+  if(lvl!==5&&lvl!==6)LB.film.chauffe('p1out');   /* dernier assaut */
   b.s='fy_roar';b.t=0;b.fury=lvl;
   furyRoar();
   say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));

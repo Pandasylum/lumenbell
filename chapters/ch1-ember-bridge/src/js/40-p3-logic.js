@@ -99,6 +99,7 @@ function rPick(){
   return rPickFrom(R.healed?allPool():BASE);
 }
 function rUlt(lv){
+  if(lv===1)LB.film.chauffe('p3out');
   if(DIFF.hard&&R.healed){ /* rages uniques de la seconde vie */
     R.rage=lv===5?2:3;
     if(lv===5){ /* rage ratée : on refait exactement la même (même attaque) */

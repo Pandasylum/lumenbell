@@ -3618,7 +3618,7 @@ return{PG,sprite,pose}})();
   for(const o of [LB.menu,LB.pause]){const show=o.show;o.show=(...a)=>{tais();return show.apply(o,a)}}
 })();
 LB.film=(()=>{
-  const T={fondu:.22,attente:6,bloque:3,pause:120};   
+  const T={fondu:.22,attente:6,bloque:3,pause:120,amorce:.15};   
   const L=typeof window!=='undefined'&&window.LB_FILMS||null,pret={},dessins={};let cur=null;
   const a=k=>!!(L&&L.scenes[k]),film=k=>k==='intro'||k==='outro';
   function cree(k){
@@ -3637,11 +3637,14 @@ LB.film=(()=>{
   function joue(P){if(P.demande)return;P.demande=true;const fini=()=>{P.demande=false};
     P.v.play().then(fini,e=>{fini();if(e&&e.name==='NotAllowedError'){if(P.v.muted)P.echec=true;else P.v.muted=true}})}   
   const dessus=P=>{P.C.style.position='relative'},dessous=P=>{P.C.style.position=''};   
+  const image1=(P,f)=>{const v=P.v;if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(f);else v.addEventListener('timeupdate',f,{once:true})};
+  function chauffe(k){if(cur||!a(k)||dessins[k])return;const P=pret[k]||cree(k),v=P.v;if(P.echec)return;
+    P.prete=false;dessus(P);v.muted=true;v.style.visibility='visible';if(v.currentTime>T.amorce)v.currentTime=0;
+    image1(P,()=>{if(cur===P||pret[k]!==P)return;v.pause();P.prete=true});v.play().catch(()=>{})}
   function lance(k,muet){coupe();if(!a(k)||dessins[k])return;
-    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);
-    Object.assign(P,{muet:!!muet,d:null,vu:false,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
-    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(v.currentTime>0)v.currentTime=0;v.style.visibility='visible';
-    if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vu);else v.addEventListener('timeupdate',vu,{once:true})}
+    let P=pret[k];if(P&&P.echec){libere(P);P=null}P=P||cree(k);cur=P;dessus(P);for(const o in pret)if(pret[o]!==P&&pret[o].prete!=null){pret[o].prete=null;pret[o].v.style.visibility='hidden'}
+    Object.assign(P,{muet:!!muet,d:null,vu:!!P.prete,t0:performance.now(),vuA:performance.now(),tv:-1,ta:0});P.v.muted=false;
+    const v=P.v,vu=()=>{if(cur===P)P.vu=true};if(!P.prete&&v.currentTime>T.amorce)v.currentTime=0;v.style.visibility='visible';if(!P.vu)image1(P,vu)}
   function heure(k,t,dt){
     const P=cur;if(!P||P.k!==k||P.echec)return t+dt;
     const v=P.v,now=performance.now();P.vuA=now;if(P.d==null)P.d=t;niveau(P);
@@ -3662,7 +3665,7 @@ LB.film=(()=>{
       if(P.echec){if(film(P.k))LB.cine.skip();else if(LB.scene.enCours===P.k)LB.scene.saute();else coupe();return}
       if(performance.now()-P.vuA>T.pause){P.t0+=performance.now()-P.vuA;P.ta=P.vuA=performance.now();if(!P.v.paused)P.v.pause()}});
     document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)cur.v.pause()})}
-  return{T,a,suite,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
+  return{T,a,suite,chauffe,lance,heure,image,finit,coupe,dessins,get cur(){return cur&&{k:cur.k,vu:cur.vu,v:cur.v}},prets:()=>Object.keys(pret)};
 })();
 LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{sfx:1.62,teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   
 const _=LB._;
@@ -4133,6 +4136,7 @@ function furySeq(lvl){
 function startFury(lvl){
   const b=G.boss,seq=furySeq(lvl);
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
+  if(lvl!==5&&lvl!==6)LB.film.chauffe('p1out');   
   b.s='fy_roar';b.t=0;b.fury=lvl;
   furyRoar();
   say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));
@@ -5333,8 +5337,8 @@ function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k
     const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[0]>Z[0]&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[0]>B[0]&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
   return t=>{const o={};for(const k in C){const i=k.indexOf('|');if(i<0)o[k]=val(C[k],t);else{const q=k.slice(0,i);(o[q]||(o[q]=[]))[+k.slice(i+1)]=val(C[k],t)}}return o}}
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
-const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
-  pose(c,t){if(!L)return;if(t>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
+const RACCORD=(()=>{const T=.32,PAS=1/30;let L=null,u=0,der=0;return{prend(){u=0;der=0;L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
+  pose(c,pret){if(!L)return;const n=performance.now()/1000;if(pret){if(der)u+=Math.min(PAS,n-der);der=n}if(u>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(u/T);c.drawImage(L,0,0);c.restore()}}})();
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  function cadre(c,t,CAM,S){const k=reduce?{z:1,x:480,y:270}:CAM(t),z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),s=reduce||!LB.access.get('shake')?0:Math.max(0,...S.map(([a,f,d])=>f*choc(t,a,d,0)));c.translate(480+sin(t*83)*s*.55,270+cos(t*71)*s);c.scale(z,z);c.translate(-x,-y)}
@@ -6238,7 +6242,7 @@ function qIdle(){const b=Q.boss;b.s='idle';b.t=0;b.wait=reprise(Q)}
 function qTurn(){
   PF.n=PF.p=0;LB.parfait.fin();
   if(Q.bhp===LB.BOSS_RULES.finalHp){
-    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;
+    Q.chain=['claws','wings','rocks'];Q.chainMiss=false;LB.film.chauffe('p2out');
     qRage(Q_T.cri,'chain');
   }else if(DIFF.q2){
     const n=LB.rageHp(DIFF.bd,2).filter(x=>Q.bhp<=x).length;
@@ -7150,6 +7154,7 @@ function rPick(){
   return rPickFrom(R.healed?allPool():BASE);
 }
 function rUlt(lv){
+  if(lv===1)LB.film.chauffe('p3out');
   if(DIFF.hard&&R.healed){ 
     R.rage=lv===5?2:3;
     if(lv===5){ 
@@ -8564,7 +8569,7 @@ const FILMS=(()=>{
     const S=R||Q||G;if(cuit[k]!==S){cuit[k]=S;LB.prep.lance(LB.mem.screen(),SOUS[k]())}
     if(LB.film.image(k,ctx,t))LB.scene.nom(ctx,t-E.cri,eye,CHAPTER.boss(),CHAPTER.color,E.fin-t)}
   function fin(k,t,t0,court){
-    if(!LB.film.image(k,ctx,t))return;ctx.setTransform(dpr,0,0,dpr,0,0);RACCORD.pose(ctx,t-t0);
+    if(!LB.film.image(k,ctx,t))return;ctx.setTransform(dpr,0,0,dpr,0,0);RACCORD.pose(ctx,!LB.film.cur||LB.film.cur.vu);
     if(court)DEF.noir(ctx,es(clamp01((t-t0-court+.5)/.45)))}
   const SUITE={menu:['intro','p1in'],intro:['intro','p1in'],phase1:['p1out','p2in'],phase2:['p2out','p3in'],phase3:['p3out','outro'],outro:['p3out','outro']};
   const suite=sc=>LB.film.suite(SUITE[sc].filter(k=>k==='intro'?sc==='intro'||!CINE.seen():k==='outro'?!RUN.on&&(sc==='outro'||!OUTRO.seen()):!(RUN.on&&k.endsWith('in'))));

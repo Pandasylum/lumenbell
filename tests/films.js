@@ -1,7 +1,7 @@
 // Cinématiques en vidéo (LB.film, shared/js/42-film.js ; docs/decisions/2026-12-24-cinematiques-video.md), sur le chapitre livré, en temps réel :
 // 1. rangement : chaque vidéo citée est dans site/videos/, identique à shared/videos/, aucune en trop ; rien de cinematiques/ (dessins, musiques) dans site/ ;
 // 2. intro : la vidéo joue sous le canvas, l'heure de la scène est la sienne ; niveau de la musique suivi ; « Passer » la retire ;
-// 3. entrée et fin de phase : pause du jeu = vidéo en pause ; à la fin, la carte vient et la vidéo a disparu ; final calé sur FIN.debut ;
+// 3. entrée et fin de phase : première image prête pendant le dernier assaut (aucune attente au départ) ; pause du jeu = vidéo en pause ; à la fin, la carte vient et la vidéo a disparu ; final calé sur FIN.debut ;
 // 4. Épreuve : la chute seule, muette, puis la phase suivante ; 5. vidéo absente : la scène est passée, le jeu continue.
 // Usage : node films.js (python3 build/build_site.py avant). Sortie attendue : errs []
 const fs=require('fs'),path=require('path'),launch=require('./launch'),ROOT=path.resolve(__dirname,'..'),SITE=path.join(ROOT,'site');
@@ -37,7 +37,8 @@ function copie(nom,vid){const d=path.join(D,nom);fs.rmSync(d,{recursive:true,for
     let e=await o.dd('Math.abs(G.it-LB.film.cur.v.currentTime)');ok(e<.05,'entrée I : le jeu suit la vidéo ('+e.toFixed(3)+' s)');
     await o.p.click('#skip');ok(await o.quand('!el.ov.hidden'),'« Passer » : la carte');await att(500);ok(await o.reste()===0,'entrée passée : la vidéo a disparu');await o.p.click('#go');await att(600);
     ok(await o.quand("LB.film.prets().join()==='p1out,p2in'"),'pendant le combat, les deux scènes suivantes se chargent ('+await o.dd('LB.film.prets().join()')+')');
-    await o.va('G.php=99;startFinal()');ok(await o.quand('LB.film.cur&&LB.film.cur.vu'),'fin I : la vidéo joue');await att(700);await o.va('setPause(true)');await att(400);
+    await o.va('G.php=99;G.bhp=1;startFury(1)');ok(await o.p.evaluate(async()=>{for(let i=0;i<60;i++){const v=[...document.querySelectorAll('video')].find(v=>getComputedStyle(v).visibility==='visible');if(v&&v.paused&&v.readyState>1&&v.currentTime>0)return true;await new Promise(r=>setTimeout(r,50))}return false}),'dernier assaut : la première image de la fin attend, en pause, sous le combat');
+    ok(await o.dd('startFinal(),LB.film.cur.vu'),'fin I : la vidéo est là dès le premier instant');await att(700);await o.va('setPause(true)');await att(400);
     const a=await o.film(),t1=await o.dd('G.boss.t');await att(500);const c=await o.film();ok(a.pause&&c.t===a.t&&await o.dd('G.boss.t')===t1,'pause du jeu : la vidéo attend');
     await o.va('setPause(false)');await att(500);const d=await o.film();ok(!d.pause&&d.t>c.t,'reprise : elle repart');
     ok(await o.quand('!el.ov.hidden',9000),'fin I : la carte vient à la fin');await att(500);ok(await o.reste()===0,'fin I : la vidéo a disparu');

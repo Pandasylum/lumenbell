@@ -215,3 +215,5 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - Intro, outro, entrées et fins : `LB.film` joue la vidéo sous le canvas et donne l'heure (`it`, `endT`, `fin.t`). Le jeu ne dessine plus que les textes, le raccord avec le combat (`RACCORD`) et le noir de l'Épreuve.
 - Pendant une entrée, le combat se cuit sous la vidéo (`FILMS.entree`, `LB.prep`) : sans cela, la première image du combat se fige.
 - Les scènes suivantes se chargent pendant le combat (`FILMS.suite`), deux à la fois, et se libèrent après.
+- Départ d'une fin (24 déc., vu par Kevin sur son téléphone : « ça saute ») : une vidéo endormie met du temps à repartir, l'image du combat restait figée puis le fondu était sauté. `LB.film.chauffe` pose la première image sous le combat dès le dernier assaut ; `RACCORD` (0,32 s) avance à son propre pas, plafonné par image.
+- Tournage d'une fin : les blessures doivent être anciennes (`PLANS`, `filme.js`), sinon leurs éclats tombent au début de la vidéo.
