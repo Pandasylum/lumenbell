@@ -254,10 +254,10 @@ LB.loop=(()=>{
 LB.still=(()=>{let t0=0;return{
   skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
   reset(){t0=0}}})();
-LB.PREP_T={ms:10,attente:.35};   
+LB.PREP_T={ms:10,menu:5,attente:.35};   
 LB.prep=(()=>{
   const T=LB.PREP_T,STOP={};
-  let raf=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null;
+  let raf=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null;
   const arrete=()=>{if(raf)LB.loop.remove(raf);raf=0;file=[];it=null};
   function avance(){
     while(file.length){
@@ -268,10 +268,10 @@ LB.prep=(()=>{
   function pas(now){
     if(LB.mem.screen()!==de){arrete();return}
     if(!t0)t0=now;if(now-t0<T.attente*1000)return;
-    fin=performance.now()+T.ms;n=0;
+    fin=performance.now()+ms;n=0;
     try{avance()}catch(e){if(e!==STOP){arrete();console.warn('prep',e)}}finally{fin=0}}
   return{
-    lance(ecran,taches){arrete();if(LB.lowMem)return;de=LB.mem.screen();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    lance(ecran,taches,parImage){arrete();if(LB.lowMem)return;ms=parImage||T.ms;de=LB.mem.screen();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
     arrete,
     point(){if(fin&&n++&&performance.now()>fin)throw STOP},
     sans(c,fn){const o=c.lineDashOffset,M=12345;c.lineDashOffset=M;c.save();c.lineDashOffset=o;c.beginPath();c.rect(0,0,0,0);c.clip();   
