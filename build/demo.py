@@ -57,6 +57,7 @@ def empreinte():
 def cut_c2(s):
     """La page du Chapitre II, reduite a sa phase I."""
     s = _drop(s, r'<li><button type="button" data-ph="2" aria-label="Phase II">II</button></li><li><button type="button" data-ph="3" aria-label="Phase III">III</button></li>')
+    s = _drop(s, re.escape("onChoix:n=>{if(n<2)LB.prep.arrete();else phaseQuiVient(ORDER[n-1],LB.PREP_T.choix)},"))  # preparation des phases II et III au menu
     if not (C2_DIR / "node_modules/rollup").is_dir():
         subprocess.run(["npm", "ci", "--no-audit", "--no-fund", "--silent"], cwd=C2_DIR, check=True)
     planche = json.loads((C2_DIR / "planche.json").read_text(encoding="utf-8"))

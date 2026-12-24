@@ -19,7 +19,9 @@ const lit=()=>{const q=s=>document.querySelector(s),L=s=>[...document.querySelec
       if(essai){const i=h.indexOf('LB.setup({id:');h=h.slice(0,i)+ESSAI+h.slice(i)}r.fulfill({body:h,contentType:'text/html'})});
     await pg.goto('file://'+page(ch));await pg.waitForTimeout(250);
     const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),etat=()=>pg.evaluate(lit);
-    return{pg,ctx,clic,etat,verrous:async()=>{const r=[];for(const d of ['easy','normal','hard']){await clic('#mphM [data-diff='+d+']');r.push((await etat()).menu);await clic('#mBackP')}return r.join(' ')}}};
+    /* la phase part quand sa préparation est finie (LB.prep.finit, 1,2 s au plus) */
+    const depart=()=>pg.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:4000}).catch(()=>{});
+    return{pg,ctx,clic,etat,depart,verrous:async()=>{const r=[];for(const d of ['easy','normal','hard']){await clic('#mphM [data-diff='+d+']');r.push((await etat()).menu);await clic('#mBackP')}return r.join(' ')}}};
   const veut=(ch,quoi,a,x)=>{if(a!==x)errs.push(ch+' : '+quoi+' = '+a+' au lieu de '+x)};
   for(const ch of CHS){const n=ch.slice(2),I='lb-'+ch+'-',vues={[I+'intro']:'1',[I+'lecon']:'1'};
     {const p=await ouvre(ch,vues);   /* joueur neuf, puis phase I battue en Normal */
@@ -28,11 +30,11 @@ const lit=()=>{const q=s=>document.querySelector(s),L=s=>[...document.querySelec
       await p.clic('#mphP [data-ph="2"]');veut(ch,'phase fermée touchée',(await p.etat()).vue,'phases');
       await p.pg.keyboard.press('Escape');veut(ch,'Échap',(await p.etat()).vue,'difficultes');
       await p.pg.keyboard.press('Enter');veut(ch,'Entrée sur Normal',(await p.etat()).vue,'phases');
-      await p.pg.keyboard.press('Enter');await p.pg.waitForTimeout(300);let e=await p.etat();veut(ch,'Entrée sur la phase I',e.vue+e.ph,'jeu1');veut(ch,'combat, rien de battu',e.combat,'oxx');
+      await p.pg.keyboard.press('Enter');await p.depart();let e=await p.etat();veut(ch,'Entrée sur la phase I',e.vue+e.ph,'jeu1');veut(ch,'combat, rien de battu',e.combat,'oxx');
       await p.pg.evaluate(n=>LB.feats.won(+n,1,{hp:2}),n);e=await p.etat();veut(ch,'combat, phase I battue',e.combat,'oox');veut(ch,'clé',e.cle,'{"easy":0,"normal":1,"hard":0}');
       await p.clic('#menuBtn');await p.pg.waitForTimeout(250);   /* sans recharger : une clé tout juste écrite peut manquer à la page rechargée (file://) */
       veut(ch,'phase I battue en Normal',await p.verrous(),'oox oox oxx');
-      await p.clic('#mphM [data-diff=easy]');await p.clic('#mphP [data-ph="2"]');await p.pg.waitForTimeout(300);e=await p.etat();veut(ch,'phase II lancée du menu',e.vue+e.ph,'jeu2');
+      await p.clic('#mphM [data-diff=easy]');await p.clic('#mphP [data-ph="2"]');await p.depart();e=await p.etat();veut(ch,'phase II lancée du menu',e.vue+e.ph,'jeu2');
       await p.ctx.close()}
     {const p=await ouvre(ch,{...vues,[I+'phases']:'{"hard":2}'});veut(ch,'phase II battue en Difficile',await p.verrous(),'ooo ooo ooo');await p.ctx.close()}
     for(const [nom,cles,x] of [['fin vue',{[I+'end']:'1'},'ooo'],['phase II débloquée',{[I+'unl']:'2'},'oox'],['entrée de la phase III vue',{[I+(ch==='ch2'?'cine-3in':'cine-p3in')]:'1'},'ooo'],['défaite en phase II',{'lb-feats':JSON.stringify({got:{},n:{['def-'+n+'-2']:1}})},'oox'],['clé abîmée',{[I+'phases']:'{'},'oxx']]){
