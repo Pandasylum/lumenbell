@@ -3,8 +3,8 @@
 // ch2 (Silent Bells) sur site/ch2/index.html :
 //  - syntaxe du script final, puis Normal et Difficile : prologue, phases I, II, III (deblocage via localStorage db-unl),
 //    PV du Veilleur affiches (4 en Normal, 3 en Difficile) ;
-//  - sans aucune cle de sauvegarde (UNLOCK_ALL) : phases II et III lancees directement depuis le menu et la frise,
-//    en Facile, Normal et Difficile ; l'Epreuve se lance depuis le menu (frise fermee) ;
+//  - sans aucune cle de sauvegarde : phase I seule ouverte (LB.phases) ; les phases battues, II et III se lancent directement
+//    depuis le menu des phases, sans le prologue, en Facile, Normal et Difficile ; l'Epreuve se lance depuis le menu (frise fermee) ;
 //  - aucun appel reseau externe : controle statique du fichier (aucune URL http(s) ni API reseau), puis en jeu,
 //    hors ligne, toute requete autre que file:/data:/blob: (page, sous-ressource, worker, WebSocket, appel d'API
 //    reseau depuis le script) est interceptee et comptee comme erreur ;
@@ -119,18 +119,18 @@ for(const [dk,hp] of [['normal',4],['hard',3]]){
  await play(dk+' phase II',1,hp);
  await closeCard();await pg.$eval('#phases button[data-ph="3"]',e=>e.click());await pg.waitForTimeout(300);
  await play(dk+' phase III',3,hp)}
-// sans cle : tout est ouvert des le depart (UNLOCK_ALL)
+// sans cle : phase I seule (decision 2026-12-24-choix-phase), puis chapitre battu en Difficile : tout est ouvert
 {const ctx2=await b.newContext({viewport:{width:1100,height:760},offline:true});
  await ctx2.route(u=>!/^(file|data|blob):/.test(u.href),r=>{errs.push('reseau: '+r.request().url());return r.abort()});
  pg=await ctx2.newPage();pg.on('pageerror',e=>errs.push('pageerror: '+e.message));
  await pg.goto('file://'+FILE);await pg.waitForTimeout(500);await pg.waitForTimeout(200);
- if(await pg.evaluate(()=>localStorage.length))errs.push('sans cle : localStorage non vide');
- const s0=await st();console.log('sans cle, menu',JSON.stringify(s0));if(s0.locked!=='000')errs.push('sans cle : frise verrouillee '+s0.locked);
+ {const k=await pg.evaluate(()=>Object.keys(localStorage).join());if(k!=='lb-ch2-phases')errs.push('sans cle : localStorage contient '+k)}
+ const s0=await st();console.log('sans cle, menu',JSON.stringify(s0));if(s0.locked!=='011')errs.push('sans cle : frise '+s0.locked+' au lieu de 011');
+ await pg.evaluate(()=>localStorage.setItem('lb-ch2-phases','{"hard":3}'));await pg.reload();await pg.waitForTimeout(700);
  for(const [dk,gp,ph,hp] of [['normal',3,3,4],['hard',2,1,3],['easy',3,3,6]]){
-  await pg.click('[data-diff='+dk+']');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(300);           // menu -> prologue (premiere partie seulement : lb-ch2-intro)
-  if(await pg.evaluate(()=>!document.getElementById('cine').hidden)){await pg.keyboard.press('Escape');await pg.waitForTimeout(200)}   // le prologue couvre l'ecran (cadre commun) : le passer
-  await pg.$eval('#phases button[data-ph="'+gp+'"]',e=>e.click());await pg.waitForTimeout(300); // frise, sans finir le niveau precedent
-  await play('sans cle '+dk+' phase '+['','I','II','III'][gp]+' directe',ph,hp);
+  await pg.click('[data-diff='+dk+']');await pg.click('#mphP [data-ph="'+gp+'"]');await pg.waitForTimeout(300);   // menu des phases -> la phase, sans finir la precedente
+  if(await pg.evaluate(()=>!document.getElementById('cine').hidden))errs.push(dk+' phase '+gp+' choisie au menu : le prologue se joue');
+  await play('menu '+dk+' phase '+['','I','II','III'][gp]+' directe',ph,hp);
   await pg.evaluate(()=>{const o=document.getElementById('ov');if(o&&!o.hidden)document.getElementById('go').click()});await pg.waitForTimeout(100);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(300)}
  await pg.click('[data-diff=trial]');await pg.waitForTimeout(200);await pg.click('[data-diff=tn]');await pg.waitForTimeout(300);
  const t=await toCard('Epreuve');console.log('sans cle, Epreuve',JSON.stringify(t));
