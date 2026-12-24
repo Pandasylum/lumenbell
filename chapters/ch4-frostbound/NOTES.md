@@ -50,3 +50,5 @@
 
 - 24 déc. 2026, combos tirés (`docs/decisions/2026-12-24-c4-combos.md`) : `tirage(Q, T, tailles, n, va)` garde ses tirages dans `Q` ; la file des Frères est placée d'avance, elle relit le même tour. Un test qui veut un sort précis remplit `Q.L`.
 - 24 déc. 2026, pauses vif / moyen / lourd (`docs/decisions/2026-12-24-pauses-par-sort.md`) : `LOURD1` (Frères ; la pause d'après un lourd se lit dans la place du Frère suivant, `range`), `LOURD2` (Sentinelle), `POIDS3` (phase III).
+
+- 24 déc. 2026, spectacle (`docs/decisions/2026-12-24-c4-spectacle.md`) : `LUX`, `SCN4`, `GC4`, `FS4`, `NV`, `PONT`, `GU`, `SC5`. Tout contre de `GC4` se compte depuis son départ (`sg.contre.t`, `s.c.t`), jamais depuis la mort : le mode change au coup. `NV.pont` et `NV.pe` disent l'état du ponton, déduits du tour (`ponton(sg,t)`). Une entrée finie rend l'image en douceur (`SCN4_T.sortie`). Un éclat au hasard rend deux images du même instant différentes : pour comparer deux versions, mesurer d'abord l'écart de l'image avec elle-même.
