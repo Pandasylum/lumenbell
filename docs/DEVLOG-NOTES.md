@@ -525,3 +525,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Chapitre I : à la fin des phases I et II, le combat s'enchaîne avec la défaite du Colosse d'un seul mouvement, sans image qui saute.
 - 24 déc. 2026 · Une phase s'ouvre quand on a battu celle d'avant ; la battre en Difficile l'ouvre aussi en Normal et en Facile. En choisissant sa difficulté, on choisit maintenant sa phase. Les phases déjà atteintes restent ouvertes.
 - 24 déc. 2026 · Menu des réglages : sur une petite fenêtre, son fond couvre maintenant toutes les lignes, et les barres grises de Windows ont disparu.
+- 24 déc. 2026 · Chapitre IV, en Normal et en Difficile : les combats ne se jouent plus deux fois dans le même ordre. Les boss enchaînent un ou deux sorts, puis deux ou trois après leur rage, comme au Chapitre II.

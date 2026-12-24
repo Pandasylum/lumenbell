@@ -1,7 +1,7 @@
 /* ---------- phase II : les suites de la Sentinelle, un seul bouton, le contre, les rages ----------
    Tout vit dans S.g. Une scène = une suite de coups (ou une rage) : {t0, k, part, b: [coups], c: {k, t} contre, th: son impact, K: poses de l'armure}, instants comptés depuis t0.
    Toute la suite arrêtée = un contre, celui de la dernière figure ; toute parfaite = 2 PV. Une rage ratée reprend. L'image (38-p2-render.js) se tire entièrement de ces scènes. */
-const neufP2=()=>({sc:[],pret:false,etat:'attend',part:1,bl:0,tS:1e9,tB:1e9,tF:1e9,rang:0,vitre:0,act:[],charge:null,garde:-9,lache:-9,touche:-9,sec:[],fi:[],nuit:0,serre:0,pied:0});
+const neufP2=()=>({sc:[],pret:false,etat:'attend',part:1,bl:0,tS:1e9,tB:1e9,tF:1e9,rang:0,tire:neufTir(),vitre:0,act:[],charge:null,garde:-9,lache:-9,touche:-9,sec:[],fi:[],nuit:0,serre:0,pied:0});
 const cuitP2=()=>P2D.prepare()||SE4.prepare()||(G4.init(),false);                              /* une pièce par image, écran noir : aucun à-coup */
 const scene=()=>S.g.sc[S.g.sc.length-1],heureP2=s=>gt-s.t0,finiP2=b=>b.res&&b.res!=='tient';
 const poseP2=vif=>{const s=scene();return SE4.pose(s,s?heureP2(s):0,vif)};   /* vif : elle respire, les chocs la secouent, ses blessures la plient */
@@ -9,8 +9,8 @@ const poseP2=vif=>{const s=scene();return SE4.pose(s,s?heureP2(s):0,vif)};   /* 
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 /* ---------- les scènes ---------- */
 function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},P2S[k].long?{long:P2S[k].long}:null,o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
-function suite(){const G=S.g,L=P2R[S.dk][G.part],b=[];let c='lance';
-  for(const f of L[G.rang++%L.length]){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c}
+function suite(){const G=S.g,b=[];let c='lance';
+  for(const f of tirage(G.tire,P2R[S.dk][G.part],P2N[S.dk][G.part],G.rang++,P2SUIT)){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c}
   ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c});G.etat='serie'}
 function rage1P2(){const G=S.g,R=P2T.r1,a=scene(),re=a&&a.k==='rage1';crie(1);let o={fc:'foudre',r0:R.terre,p0:0};
   if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:RON.rot(a,t)-RON.rot({p0:0},R.reprise)}}
@@ -25,7 +25,7 @@ function frappeur(s,b){let m=0,d=9;for(let j=0;j<12;j++){const f=RON.reflet(s,j,
 function tourP2(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultimeP2();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1P2();else if(r)rage2P2();else suite()}
 function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(visees(s.b),s.parf))),p=['couronne','orbe','foudre'].includes(s.c.k)?P2G.heaume:s.c.k==='talon'?P2G.motte:P2G.cuirasse;
   s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son(rage?'foudre':'impact');if(!rage)son('flamme');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));TF.coup(p[0],p[1],LB.motion.reduced());vies();
-  if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   /* sans rage 2, l'ultime laisse la même blessure */
+  if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tire=neufTir();G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   /* sans rage 2, l'ultime laisse la même blessure */
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part]+LB.repit())}
 /* ---------- un coup est jugé à son impact ---------- */
