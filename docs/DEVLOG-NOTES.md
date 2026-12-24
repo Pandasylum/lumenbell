@@ -512,4 +512,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - 2026-12-24 · En Facile, au Scribe et au Grand Blanc, un sort raté laisse au moins autant de temps pour se reprendre qu’en Normal · docs/decisions/2026-12-24-facile-repit.md
 - 24 déc. 2026 · Quand il esquive, le Veilleur recule et revient par de vrais pas, puis se remet en garde en deux petits appuis.
+- 24 déc. 2026 · Chapitre II : le Veilleur sort de derrière l'épave en arrivant aux récifs, le premier faisceau glisse sur son dôme, et l'ancre couchée dans la cale a enfin son poids et son ombre.
 - 24 déc. 2026 · C1 : l'intro, la fin, l'arrivée du Colosse et ses trois défaites sont maintenant des vidéos. Même image, même musique, mais un vieux téléphone les joue sans ralentir.

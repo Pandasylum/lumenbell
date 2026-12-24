@@ -151,6 +151,7 @@ const ancreP=(c,L)=>{
   for(let i=0;i<7;i++){const x=88+i*8;tr(c,`M${x} -13Q${x+9} 0 ${x+3} 13`,ENCRE,6.4);tr(c,`M${x} -12Q${x+9} 0 ${x+3} 12`,'#6f6248',5);tr(c,`M${x-.6} -10Q${x+6} -4 ${x+5} 1`,'#a8997a',1.5)}
   berniques(c,288,-34,18,30,4,61);
   const r=rn(9);for(let i=0;i<13;i++){const s=i%2?1:-1,u=r(),x=300-90*u*u-6,y=s*(20+u*140);c.fillStyle=VG[i%3];c.globalAlpha=.5;c.beginPath();c.ellipse(x,y,3+r()*5,2+r()*3,s*.9,0,TAU);c.fill()}c.globalAlpha=1};
+const aplat=(c,L,key)=>{ancreP(c,L);c.globalCompositeOperation='source-atop';c.fillStyle=SOLP[key];c.fillRect(-120,-250,490,500)};
 const harponP=(c,L)=>{   /* origine à la prise, pointe vers +x */
   vol(c,'M-100 -4L92 -5L92 5L-100 4Z',['#1a1014','#33201c','#563526','#7d5236','#ab7a50','#e6bd8c'],L,{m:10,ct:3});
   for(let i=0;i<6;i++){const x=-70+i*9;tr(c,`M${x} -5.4L${x+6} 5.4`,'#2a1a16',3.4);tr(c,`M${x} -5L${x+5.4} 5`,'#8a7a5e',1.7)}
@@ -218,7 +219,10 @@ const PIECES={
   hautL:[[-50,-40,100,140],(c,L)=>manche(c,L,BL,78,.86)],basL:[[-60,-40,120,170],(c,L)=>{c.scale(1,.78);gantelet(c,L,BL,.78)}],
   paumeN:[[-40,-40,80,70],(c,L)=>paume(c,L,BR)],poingN:[[-50,-40,100,90],(c,L)=>poing(c,L,BR)],poingL:[[-50,-40,100,90],(c,L)=>{c.scale(.8,.8);poing(c,L,BL)}],paumeL:[[-40,-40,80,70],(c,L)=>{c.scale(.8,.8);paume(c,L,BL)}],
   ph1:[[-20,-20,40,60],(c,L)=>phal(c,L,BR,16,17)],ph2:[[-20,-20,40,60],(c,L)=>{vol(c,'M-7 0Q-8 -8 0 -8Q8 -8 7 0L4.6 14L0 23L-4.6 14Z',BR,L,{ct:2.6});c.fillStyle='rgba(20,8,20,.7)';c.beginPath();c.arc(0,0,3,0,TAU);c.fill()}],
-  ancre:[[-110,-240,470,480],ancreP],harpon:[[-130,-40,300,80],harponP],
+  ancre:[[-110,-240,470,480],ancreP],
+  /* la même en aplat : son flanc (bas, haut, arête) et son ombre, pour l'ancre couchée sur le pont */
+  ancreF0:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF0')],ancreF1:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF1')],ancreF2:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF2')],
+  harpon:[[-130,-40,300,80],harponP],
   cuisseN:[[-40,-20,80,100],(c,L)=>{piston(c,-8,-4,56,14,L);piston(c,9,-4,56,14,L);vol(c,'M-24 -8Q0 -16 24 -8L20 22Q0 32 -20 22Z',BR,L,{ct:3.2});joint(c,'M-21 12Q0 22 21 12')}],
   cuisseL:[[-40,-20,80,100],(c,L)=>{piston(c,-7,-4,56,13,L);piston(c,8,-4,56,13,L);vol(c,'M-21 -8Q0 -16 21 -8L18 22Q0 32 -18 22Z',BL,L,{ct:3.2})}],
   tibiaN:[[-60,-100,120,120],(c,L)=>{cloche(c,BN);c.save();c.translate(0,-70);disque(c,17,BR,L);c.restore()}],tibiaL:[[-60,-100,120,120],(c,L)=>{cloche(c,BF);c.save();c.translate(0,-70);disque(c,15,BL,L);c.restore()}],
@@ -497,7 +501,7 @@ function mem0(){LB.mem.use('ancien');if(!SPR.m.size)SPR.k=clamp(SC,1.25,2)}
 LB.mem.set('ancien',{uses:['p1','menu'],legue:['p3'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
 /* cuisson d'avance, une pièce par appel (pendant l'entrée), true quand tout est prêt : aucun à-coup au premier sort */
 const DEUX=['hautB','basLB','tibiaNB','cuisseNB','ancre','harpon','hautN','basN','basB','hautL','basL','paumeN','paumeL','poingN','poingL'],LISSE={omb:1,lT:1,lA:1};
-function cuire(){mem0();for(const k in PIECES){const q=PIECES[k];if(!SPR.m.has(k)){bake(k,q[0],q[1],null,LISSE[k]);return}if(DEUX.includes(k)&&!SPR.m.has(k+'*')){bake(k+'*',q[0],q[1],[-LUM[0],-LUM[1]]);return}}return true}
+function cuire(){mem0();for(const k in PIECES){const q=PIECES[k];if(!SPR.m.has(k)){bake(k,q[0],q[1],null,LISSE[k]);return}if(DEUX.includes(k)&&!SPR.m.has(k+'*')){bake(k+'*',q[0],q[1],[-LUM[0],-LUM[1]]);return}}if(!SPR.m.has('ancreSol')){cuireSol();return}return true}
 /* ---- une image ---- */
 function draw(st){mem0();const c=ctx,ga=c.globalAlpha;T_=st.rt;
   if(last==null||st.rt<last||st.rt-last>.4){if(last!=null)oubli();DT=0;last=st.rt}DT=clamp(st.rt-last,0,.1);last=st.rt;
@@ -557,7 +561,22 @@ function entree(st){
   else{let u=1-clamp(abs(ad(st.clap,BACK_DIR))/.9,0,1);u=u*u*(3-2*u);st.T={h:[st.rh.x+(G0[0]-bhx)*u,st.rh.y+(G0[1]-bhy)*u],u,e:1};st.dos=false;if(!st.noAnchor){st.T.phi=st.clap-(BACK_DIR-PHI)*u;st.tient=true}}
   draw(st)}
 /* ---- l'ancre seule : au sol pendant l'entrée (place), plantée derrière lui à la fin (held) ---- */
-function place(x,y,r,s,k){mem0();const c=ctx;c.save();c.translate(x,y);c.scale(1,k);c.rotate(r);c.scale(s,s);c.translate(-20+G0[0],190+G0[1]);c.rotate(PHI);put(c,'ancre');c.restore()}
+/* couchée, elle a son épaisseur : l'ombre qu'elle pose sur les planches, un flanc sombre tourné vers nous, l'arête prise par la lune, puis sa face. Le jas la cale : l'anneau est plus haut que les bras.
+   v : 1 couchée, 0 dressée (l'épaisseur se referme pendant qu'il la hisse) ; SOLA : épaisseur, pente jusqu'à l'anneau, départ de la pente, ombre (décalage, force).
+   Tant qu'elle ne bouge pas, l'ensemble est cuit une fois, tracé dans sa pose : écrasée depuis la pièce, ses bords seraient crénelés */
+const SOLA={ep:13,cale:.03,x0:-150,omb:[8,9,.3],boite:[-190,-95,400,190]},SOLP={ancreF0:'#150a14',ancreF1:'#45202a',ancreF2:'#d08a62'};
+function couchee(c,r,s,k,v,pas,pose){const A=SOLA,E=A.ep*v,sh=A.cale*v,n=Math.ceil(E/pas),a=c.globalAlpha,lit=(key,dx,dy,p)=>{c.save();c.translate(dx,dy);pose(key,x=>{x.transform(1,-p,0,1,0,p*A.x0);x.scale(1,k);x.rotate(r);x.scale(s,s);x.translate(-20+G0[0],190+G0[1]);x.rotate(PHI)},p);c.restore()};
+  if(v>0){c.globalAlpha=a*A.omb[2]*v;for(const[i,j]of[[0,0],[1,.4],[.5,1],[1.6,1.1],[1,1.7]])lit('ancreF0',A.omb[0]*i,A.omb[1]*j*.8,0);c.globalAlpha=a;
+    for(let i=0;i<n;i++)lit(i<n*.55?'ancreF0':'ancreF1',0,-E*i/n,sh);lit('ancreF2',0,-E+1.1,sh)}
+  lit('ancre',0,-E,sh)}
+/* cuite : chaque ton est tracé une fois dans la pose, puis empilé */
+function cuireSol(){const S0=CINE_A.sol;return bake('ancreSol',SOLA.boite,(c,L)=>{const T={},b=SOLA.boite;couchee(c,S0.r,S0.s,S0.q,1,.4,(key,tf,p)=>{const id=key+(p?1:0);let e=T[id];
+    if(!e){e=T[id]=D.mk(c.canvas.width,c.canvas.height);const x=e.getContext('2d'),K=c.canvas.width/b[2];x.setTransform(K,0,0,K,-b[0]*K,-b[1]*K);x.lineJoin='round';x.lineCap='round';tf(x);ancreP(x,L);if(SOLP[key]){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=SOLP[key];x.fillRect(0,0,e.width,e.height)}}
+    c.drawImage(e,b[0],b[1],b[2],b[3])});for(const i in T)T[i].width=T[i].height=0})}
+function place(p,v){mem0();const c=ctx,S0=CINE_A.sol;c.save();c.translate(p.x,p.y);
+  if(p.k===0){c.rotate((p.r-S0.r)*S0.q);im(c,cuireSol())}
+  else{c.imageSmoothingQuality='high';couchee(c,p.r,p.s,p.q,v,1.3,(key,tf)=>{tf(c);put(c,key)})}
+  c.restore()}
 function held(x,y,a){mem0();const c=ctx;c.save();c.translate(x,y);c.rotate(a-BACK_DIR+PHI);put2(c,'ancre',a-BACK_DIR+PHI);c.restore()}
 /* gestes en cours, lus dans les menaces du jeu : jet et traction du harpon, coup, cri, glas (dessin seul) */
 function gestes(A){const G={jet:0,tire:0,stomp:(A.stomp||0)/46,coup:-1,roar:0,glas:0,batt:0,mou:0};
