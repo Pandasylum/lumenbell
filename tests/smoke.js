@@ -29,6 +29,9 @@ for(const d of ['easy','normal','hard']){
   await pg.keyboard.press('Space');await pg.waitForTimeout(400);
  }
 }
+// carte d'entrée fermée deux fois de suite (double appui pendant qu'elle s'efface) : on reste en phase III
+{const r=await pg.evaluate(()=>{const W=window.__t,go=document.getElementById('go');for(const k of ['p1in','p3in'])localStorage.setItem('lb-ch1-cine-'+k,'1');W.applyDiff('normal');W.goPhase(3);W.LB.scene.passe();const carte=!W.LB.card.el.ov.hidden;go.click();go.click();return{carte,p3:!!W.getR()}});
+ if(!r.carte||!r.p3)errs.push('double appui sur « Commencer » en phase III : '+JSON.stringify(r))}
 // souffle (phases I et III) : garde plus courte que la garde commune (T.flpart), sans grâce : bouclier levé = arrêté, bouclier retombé juste avant = touché, sans appui = touché (docs/decisions/2026-12-24-rythme-commun.md)
 for(const d of ['easy','normal','hard'])for(const ph of [1,3])for(const marge of [.04,-.04,null]){
  const touche=await pg.evaluate(([d,ph,marge])=>{const W=window.__t,N=1/60;W.applyDiff(d);W.goPhase(ph);W.start();const S=()=>ph===1?W.getG():W.getR(),pv=o=>o.php;

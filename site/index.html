@@ -2173,9 +2173,9 @@ LB.card=(()=>{
     LB.fx.glide(ov);stage.insertBefore(ov,before||null);
     Object.assign(el,{ov,eye:ov.querySelector('#ovEye'),title:ov.querySelector('#ovTitle'),stats:ov.querySelector('#ovStats'),table:ov.querySelector('#ovTable'),
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
-    el.go.addEventListener('click',()=>{if(onGo)onGo()});
-    el.go2.addEventListener('click',()=>{if(onGo2)onGo2()});
-    el.menu.addEventListener('click',()=>{if(onMenu)onMenu()});
+    el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)onGo()});
+    el.go2.addEventListener('click',()=>{if(onGo2&&!ov.hidden)onGo2()});
+    el.menu.addEventListener('click',()=>{if(onMenu&&!ov.hidden)onMenu()});
     return el;
   }
   function table(rows){el.table.innerHTML='';for(const r of rows){const d=document.createElement('div');if(r[2])d.className='rec';d.innerHTML='<small></small><b></b>';d.firstChild.textContent=r[0];d.lastChild.textContent=r[1];el.table.appendChild(d)}}
