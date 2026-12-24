@@ -5002,10 +5002,10 @@ const COLOSSE=(()=>{
   function corps(c,o){tic(o.t||0,c);const g=frame(o),A=g.A;
     if(o.back){c.save();o.back((dx=0)=>{c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);if(dx)c.translate(dx,0)});c.restore()}
     const fl=o.flash||0,et=o.eteint||0;if(!(fl>.01||et>.01))return lisse(c,o,g);
-    const cv=c.canvas,T=c.getTransform();if(!LAY)LAY=document.createElement('canvas');if(LAY.width!==cv.width||LAY.height!==cv.height){LAY.width=cv.width;LAY.height=cv.height}
-    const x=LAY.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,LAY.width,LAY.height);x.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);const rig=lisse(x,o,g);
+    const cv=c.canvas,T=c.getTransform(),lw=LB.ailes.rw(cv),dx=(lw-cv.width)/2;if(!LAY)LAY=document.createElement('canvas');if(LAY.width!==lw||LAY.height!==cv.height){LAY.width=lw;LAY.height=cv.height}
+    const x=LAY.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,LAY.width,LAY.height);x.setTransform(T.a,T.b,T.c,T.d,T.e+dx,T.f);const rig=lisse(x,o,g);
     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';if(et>.01){x.fillStyle='rgba(30,22,48,'+.5*Math.min(1,et)+')';x.fillRect(0,0,LAY.width,LAY.height)}if(fl>.01){x.fillStyle='rgba(255,246,214,'+Math.min(1,fl)+')';x.fillRect(0,0,LAY.width,LAY.height)}
-    x.globalCompositeOperation='source-over';c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(LAY,0,0);c.restore();return rig}
+    x.globalCompositeOperation='source-over';c.save();LB.ailes.raw(c);c.drawImage(LAY,0,0);c.restore();return rig}
   function lisse(c,o,g){if(LIS.on){const x=LIS.px(c);x.save();const T=c.getTransform();x.translate(T.a<0?-LIS.d[0]:LIS.d[0],LIS.d[1]);core(x,o,g,true);x.restore()}return core(c,o,g,false)}
   const mixP=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
   const HF=[-33,-106],HN=[32,-106],CF=[-56,-35.5],CN=[66,-25];
@@ -5320,8 +5320,8 @@ function piste(K){const C={};K.forEach(([t,o,e])=>{for(const k in o){const v=o[k
     const s=d/h,Z=L[i-2],D=L[i+1],m0=Z&&A[0]>Z[0]&&A[2]!=='i'?pte((A[1]-Z[1])/(A[0]-Z[0]),s):0,m1=D&&D[0]>B[0]&&D[2]!=='i'?pte(s,(D[1]-B[1])/(D[0]-B[0])):0,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*A[1]+(u3-2*u2+u)*h*m0+(3*u2-2*u3)*B[1]+(u3-u2)*h*m1};
   return t=>{const o={};for(const k in C){const i=k.indexOf('|');if(i<0)o[k]=val(C[k],t);else{const q=k.slice(0,i);(o[q]||(o[q]=[]))[+k.slice(i+1)]=val(C[k],t)}}return o}}
 const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
-const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=cv.width;L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
-  pose(c,t){if(!L)return;if(t>=T||L.width!==cv.width||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
+const RACCORD=(()=>{const T=.2;let L=null;return{prend(){L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
+  pose(c,t){if(!L)return;if(t>=T||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/T);c.drawImage(L,0,0);c.restore()}}})();
 const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b-a)*u,choc=COLFX.choc,TAU=Math.PI*2,PI_=Math.PI,sin=Math.sin,cos=Math.cos,EB=['#ffe58a','#ff9a35','#d4501f','#6a3050'];
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  function cadre(c,t,CAM,S){const k=reduce?{z:1,x:480,y:270}:CAM(t),z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),s=reduce||!LB.access.get('shake')?0:Math.max(0,...S.map(([a,f,d])=>f*choc(t,a,d,0)));c.translate(480+sin(t*83)*s*.55,270+cos(t*71)*s);c.scale(z,z);c.translate(-x,-y)}
@@ -9147,6 +9147,7 @@ LB.menu.mount(CHAPTER,{
   onDiff:dk=>{applyDiff(dk);ensureAudio();if(RUN.on||CINE.seen())goPhase(1);else CINE.play(()=>goPhase(1))},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
   onIntro:()=>whenSound('intro','musique-intro',()=>CINE.play(()=>{}),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
+cv.width=W*dpr;   
 function showMenu(fromGame){
   el.table.hidden=true;paused=true;pauseEl.hidden=true;if(!fromGame)LB.scene.coupe();LB.menu.show(fromGame);
 }
@@ -18034,7 +18035,7 @@ const dedans=(c,q,z=.86)=>{const r=q.r;c.save();c.beginPath();dome(c,q,z,.03,.02
   c.fillStyle='#38183a';c.beginPath();M2(c,q,-1.3,.2);C2(c,q,-.9,-.9,.6,-1.3,1.2,-.3);L2(c,q,1.3,.5);L2(c,q,-1.3,.5);c.fill();
   c.lineCap='round';for(let i=0;i<13;i++){const u=-1.12+i*.19,o=.02*Math.sin(q.t*2-i*.7);for(const[w,col,d]of[[.075,P.encre,.012],[.05,P.levreC,0],[.016,P.doublV,-.014]]){c.strokeStyle=col;c.lineWidth=r*w;c.beginPath();M2(c,q,u*.34+.04+d,-1.05);C2(c,q,u*.8+d,-.85,u*1.0+o+d,-.4,u*.94+o*2+d,.3);c.stroke()}}
   const g=D(q,.2,-.42);c.fillStyle='#07060f';c.beginPath();c.ellipse(g[0],g[1],r*.66,r*.42,-.2,0,TAU);c.fill();c.fillStyle='#8ff5ea';c.beginPath();for(const[x,y,s]of ET){const p=D(q,x*.9,-.45+y*.75);c.moveTo(p[0]+r*.015*s,p[1]);c.arc(p[0],p[1],r*.015*s,0,TAU)}c.fill();c.restore()};
-const PO_={},poche=z=>{const k=z+P.base;let e=PO_[k];if(!e){e=PO_[k]=NV.toile(512,416);const x=e.getContext('2d');x.setTransform(2,0,0,2,256,304);dedans(x,{r:80,t:0,pli:0,lum:1},z)}return e};
+const PO_=NV.reserve(new Map()),poche=z=>{const k=z+P.base;let e=PO_.get(k);if(!e){PO_.set(k,e=NV.toile(512,416));const x=e.getContext('2d');x.setTransform(2,0,0,2,256,304);dedans(x,{r:80,t:0,pli:0,lum:1},z)}return e};
 const mord=(c,q,T,z)=>{const r=q.r;c.save();c.globalCompositeOperation='destination-out';trou(c,q,T);c.fillStyle='#000';c.fill();c.restore();
   if(z!==0){c.save();c.globalCompositeOperation='destination-over';trou(c,q,T);c.clip();
     const z0=T===T2?.95:.86;if(q.def)dedans(c,q,z0);else{const e=poche(z0),k=r/80;c.drawImage(e,-128*k,-152*k,256*k,208*k)}
@@ -18673,10 +18674,10 @@ const PHC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly,OR3,MER3,fil,corde,rai
       if(h.k==='kwave'){const z=h.ts;b+=cle(gt,[[z-.62,0],[z-.14,19],[z+.07,-24,1],[z+.24,-18],[z+.6,6],[z+.9,0]]);s*=cle(gt,[[z-.62,1],[z-.14,1.06],[z+.07,.925,1],[z+.4,1.015],[z+.7,1]])}}
     return Math.abs(b)>.15||Math.abs(y)>.3||Math.abs(s-1)>.002?{b,y,s}:null};
   let CUR=null;const flex=h=>h<=0?0:Math.pow(h/300,1.6),P=p=>CUR?[p[0]+CUR.b*flex(GY-p[1]),p[1]+(GY-p[1])*(1-CUR.s)+CUR.y]:p;
-  let OFF=null;
-  function plie(D_,e){CUR=plis();const M=ici();if(!CUR&&!M)return false;const main=ctx,T=main.getTransform(),W_=main.canvas.width,H_=main.canvas.height;if(!OFF)OFF=document.createElement('canvas');if(OFF.width!==W_||OFF.height!==H_){OFF.width=W_;OFF.height=H_}
+  let OFF=null;   
+  function plie(D_,e){CUR=plis();const M=ici();if(!CUR&&!M)return false;const main=ctx,T=main.getTransform(),W_=LB.ailes.rw(main.canvas),H_=main.canvas.height;T.e+=(W_-main.canvas.width)/2;if(!OFF)OFF=document.createElement('canvas');if(OFF.width!==W_||OFF.height!==H_){OFF.width=W_;OFF.height=H_}
     const x=OFF.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';{const X=Math.max(0,Math.floor(T.a*150+T.e));x.clearRect(X,0,W_-X,H_)}x.setTransform(T);ctx=x;try{x.save();D_.tour(x,rt,e);x.restore();if(M){x.save();x.translate(-DX(),-DY());dedans(M);x.restore()}}finally{ctx=main}
-    const k=T.d,y0=Math.round(T.d*424+T.f),C=CUR||{b:0,y:0,s:1},pas=Math.max(2,Math.round(3*k)),x0=Math.max(0,Math.floor(T.a*150+T.e)),w=W_-x0,dy=Math.round(C.y*k);main.save();main.setTransform(1,0,0,1,0,0);
+    const k=T.d,y0=Math.round(T.d*424+T.f),C=CUR||{b:0,y:0,s:1},pas=Math.max(2,Math.round(3*k)),x0=Math.max(0,Math.floor(T.a*150+T.e)),w=W_-x0,dy=Math.round(C.y*k);main.save();LB.ailes.raw(main);
     if(C.y>0){main.beginPath();main.rect(0,0,W_,y0+Math.round(4*k)); const g=M?lp(.45,1,sm(c1(gt-M.t,M.h*.24,M.h))):1;main.ellipse(T.a*686+T.e,y0+4*k,244*g*k,35*g*k,0,0,Math.PI);main.clip()}
     main.drawImage(OFF,x0,y0,w,H_-y0,x0,y0+dy,w,H_-y0);
     const off=(a,y)=>Math.round(C.b*flex((y0-(a+y)/2)/k)*k);for(let y=y0;y>0;){let a=Math.max(0,y-pas);const o=off(a,y);if(C.s===1)while(a>0&&off(Math.max(0,a-pas),a)===o)a=Math.max(0,a-pas);const Y1=Math.round(y0-(y0-y)*C.s),Y0=Math.round(y0-(y0-a)*C.s);if(Y1>Y0)main.drawImage(OFF,x0,a,w,y-a,x0+o,Y0+dy,w,Y1-Y0);y=a}
