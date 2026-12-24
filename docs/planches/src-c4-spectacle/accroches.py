@@ -49,3 +49,8 @@ rep("+.05;c.save();c.clip(isleShape());for(const [k,o] of [[1.25,.4],[1,.75]])",
 rep("of [[186,54,0],[452,70,2],[610,44,4]]){const sw=","of [[186,54,0],[452,70,2],[610,44,4]]){if(NV&&NV.on&&NV.pont>1&&x>500)continue;const sw=")
 # la salle retrouvée garde le trou de sa naissance, dans la fin et dans l'outro (SALLE.fond)
 rep("Object.assign(W_,o);roomBack(c,T);if(o){W_.vx=0","Object.assign(W_,o);roomBack(c,T);if(NV.mot)SC5.trace(c);if(o){W_.vx=0")
+# les morceaux de l'aileron : bord déchiré, épaisseur, ombre au sol
+rep("tesson(c,m,L,h,mx,my);c.restore();c.globalAlpha=1;return}}","tesson(c,m,L,h,mx,my,1);c.restore();c.globalAlpha=1;return}}")
+rep("function tesson(c,m,L,h,mx,my){","function tesson(c,m,L,h,mx,my,pose){")
+rep("c.translate(-mx*L,-my*h);c.clip(PP(m.Pg.map(q=>[q[0]*L,q[1]*h])));vane(c,L,h,{deep:0,eye:0})}","c.translate(-mx*L,-my*h);if(NV.on)return SC5.tesson(c,m,L,h,pose);c.clip(PP(m.Pg.map(q=>[q[0]*L,q[1]*h])));vane(c,L,h,{deep:0,eye:0})}")
+rep("cut=x+47;c.save();c.beginPath();c.rect(x-20,340","cut=x+47;if(NV.on){SC5.plumeB(c,x,y,cut,b);chips(c,cut,426,e-K[1],{n:7,v:120,s:5,seed:23,floor:434});return}c.save();c.beginPath();c.rect(x-20,340")
