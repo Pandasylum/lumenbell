@@ -37,7 +37,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 - Rythme (`2026-12-19-c1-dynamique.md`) : un boss n'attend jamais debout.
   - Pauses habitées : il prépare ou porte le coup. Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
   - Temps forts communs (`LB.fx.temps`) : caméra resserrée au boss touché et au cri de rage, gerbe de braises au contre. Pendant un zoom ou une secousse, le premier plan du décor ne bouge pas.
-  - Entre deux attaques, le même temps partout : 2,4 s après l'impact du contre, 1,2 s après un raté (`LB.RECUP`, `2026-12-24-rythme-commun.md`). Dynamiser ne touche ni fenêtres, ni annonces, ni dégâts.
+  - Entre deux attaques, le même temps partout : 2,4 s après l'impact du contre, 1,2 s après un raté ; en Facile 3 s et 1,8 s (`LB.RECUP`, `2026-12-24-rythme-commun.md`, `2026-12-24-facile-plus-doux.md`). Dynamiser ne touche ni fenêtres, ni annonces, ni dégâts.
 - Parfait (0,13 s partout) et critique (`2026-12-19-parfait-critique.md`, `LB.parfait`) : ils se voient et s'entendent sans un mot. Une série entière en parfaits frappe le boss une seconde fois (2 PV). Une leçon ne compte jamais comme parfait.
 
 ## Image et son
