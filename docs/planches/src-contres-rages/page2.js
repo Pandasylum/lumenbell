@@ -6,8 +6,8 @@ const cnt=(k,rage,spell)=>()=>{const c=R_CNT.rage;S.cnt={t:gt,dmg:1,dur:c.dur,hi
 const SC2={ar1:{len:3.4,ph:1,f:1,o:{rage:1},go:cnt(1,1,'lame')},ar2:{len:3.4,ph:1,f:1,o:{rage:2,hp:3},go:cnt(1,2,'dwave')},vr1:{len:3.4,ph:2,f:1,o:{rage:1},go:cnt(2,1,'cri')},vr2:{len:3.4,ph:2,f:1,o:{rage:2,hp:3},go:cnt(2,2,'echo')},
  pr1:{len:3.4,ph:3,f:1,o:{rage:1},go:cnt(3,1,'night')},pr2:{len:3.4,ph:3,f:1,o:{rage:2,hp:3},go:cnt(3,2,'morse')},pf:{len:3.4,ph:3,f:1,o:{hp:3},go:()=>{const c=R_CNT.rage;S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:3,spell:'dazzle',rage:0,big:1}}},
  fr1:{len:3.4,ph:3,f:2,o:{rage:1},go:cnt(3,1,'gulf')},fr2:{len:3.4,ph:3,f:2,o:{rage:2,hp:3},go:cnt(3,2,'wheel')},
- fm:{len:13.8,ph:3,f:2,o:{hp:0},cine:1}};
+ anc:{len:12,ph:1,f:1,o:{hp:1,rage:1,ble:[-50]},go:()=>{S.finalDone=true;S.murC=2;S.glasN=9;finishStart()}},voix:{len:12.7,ph:2,f:1,o:{hp:0,rage:2,ble:[-50,-40]},cine:1},phare:{len:9,ph:3,f:1,o:{hp:1,rage:2},go:()=>{const c=R_CNT.rage;S.finalDone=true;S.cnt={t:gt,dmg:1,dur:c.dur,hitAt:c.hitAt,k:3,spell:'dazzle',rage:0,big:1}}},fond:{len:13.8,ph:3,f:2,o:{hp:0},cine:1}};
 const neuf=k=>{const s=SC2[k];cur=k;hs=4242;Math.random=graine;gt=rt=1000;tc=0;hideMenu();combat(s.ph,s.f,s.o);if(s.cine){resetCine(S);S.woundTs=[];S.bossHp=0;S.cine={k:'out',t0:gt};S.mode='cine'}else{for(let i=0;i<30;i++)pas(0,1);S.nextAt=1e9;s.go()}Math.random=vrai};
-const pas=(d,h)=>{Math.random=graine;const c0=ctx,s0=SC;try{rt+=N;gt+=N;if(!h)tc+=N;update(N);if(!SC2[cur].cine)gameUpdate(N);if(d){ctx=x2;SC=1280/W;draw()}}finally{Math.random=vrai;ctx=c0;SC=s0}};
+const pas=(d,h)=>{Math.random=graine;const c0=ctx,s0=SC;try{rt+=N;gt+=N;if(!h)tc+=N;update(N);if(!SC2[cur].cine)gameUpdate(N);if(d){const F=CFK.f();if(F)S.shake=F.sec(CFK.u);ctx=x2;SC=1280/W;draw()}}finally{Math.random=vrai;ctx=c0;SC=s0}};
 window.__CFP={n:2,scenes:Object.fromEntries(Object.entries(SC2).map(([k,s])=>[k,s.len])),toile:()=>cnv,pose(k,v,on){CFK.on=on;CFK.k=k;CFK.u=v;$('menu').hidden=true;const n0=Math.round(v/N);if(cur!==k||mode!==on||n0<Math.round(tc/N)){mode=on;neuf(k)}const n=n0-Math.round(tc/N);for(let i=0;i<n-1;i++)pas(n-i<4);S.hp=99;CFK.u=v;pas(1)}}}
 window.__ev=x=>eval(x);

@@ -15,7 +15,7 @@ def page(p):
     assert s.count(fin)==1,(p,s.count(fin))
     s=s.replace(fin,rd(f'page{p}.js')+'\n'+rd('barre.js')+'\n'+fin)
     i=s.index('LB.grands=(()=>{');j=s.index('return{TAU',i);j=s.index('\n',j)+1
-    s=s[:j]+'window.CFK={on:false};\n'+rd('esprit.js')+rd(f'contres{p}.js')+s[j:]
+    s=s[:j]+'window.CFK={on:false};\n'+rd('esprit.js')+rd('elements.js')+rd(f'contres{p}.js')+rd(f'../src-contres-finaux/degats{n}.js')+s[j:]
     s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
     i=s.index('<head>')+6;return s[:i]+PRE+s[i:]
 if __name__=='__main__':

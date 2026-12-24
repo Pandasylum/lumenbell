@@ -51,7 +51,7 @@ ESP.ARMES={
  /* la lame du glaive : droite, large, dans l'axe */
  lame:(()=>{const P=P2('M-4 -9L10 -11L78 -7L104 0L78 7L10 11L-4 9Z'),F=P2('M-4 0L104 0L78 7L10 11L-4 9Z');return c=>{ESP.or(c,P,F,[0,-10,0,10]);c.fillStyle=OR[1];c.fillRect(-5,-13,6,26);c.fillStyle=OR[4];c.fillRect(-5,-13,2,26)}})(),
  /* l'ancre : verge, deux pattes, jas */
- ancre:(()=>{const P=P2('M-6 -4H52C50 -20 42 -34 26 -42L34 -50L4 -52L12 -26L20 -34C32 -28 38 -18 40 -8H34V8H40C38 18 32 28 20 34L12 26L4 52L34 50L26 42C42 34 50 20 52 4H-6Z'),F=P2('M-6 0H52V4C50 20 42 34 26 42L34 50L4 52L12 44C30 36 40 22 42 4H-6Z');return c=>{ESP.or(c,P,F,[0,-50,40,50]);c.fillStyle=OR[2];c.fillRect(-2,-20,5,40);c.fillStyle=OR[4];c.fillRect(-2,-20,1.8,40)}})(),
+ ancre:(()=>{const P=P2('M-6 -3.6H46C45 -16 38 -28 27 -34L8 -29L11 -57L30 -48C46 -42 57 -28 60 -9L69 0L60 9C57 28 46 42 30 48L11 57L8 29L27 34C38 28 45 16 46 3.6H-6Z'),F=P2('M-6 0H69L60 9C57 28 46 42 30 48L11 57L21 40C40 34 50 20 52 3.6H-6Z'),J=P2('M-1 -21C3 -23 6 -21 5.4 -17L5 17C6 21 3 23 -1 21C-4 20 -4 17 -2.6 15L-2.6 -15C-4 -17 -4 -20 -1 -21Z');return c=>{ESP.or(c,P,F,[0,-50,40,50]);c.strokeStyle=OR[0];c.lineWidth=1.3;const A=c.globalAlpha;c.globalAlpha=A*.55;c.beginPath();c.moveTo(14,-50);c.lineTo(25,-36);c.moveTo(14,50);c.lineTo(25,36);c.stroke();c.globalAlpha=A;ESP.or(c,J,null,[0,-22,0,22])}})(),
  /* le harpon : pointe à deux barbes */
  harpon:(()=>{const P=P2('M-6 -3H34L22 -16C40 -14 60 -8 82 0C60 8 40 14 22 16L34 3H-6Z'),F=P2('M-6 0H82C60 8 40 14 22 16L34 3H-6Z');return c=>ESP.or(c,P,F,[0,-14,0,14])})()};
 }
