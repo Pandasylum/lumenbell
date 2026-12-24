@@ -43,7 +43,8 @@ const SP={p1:{
   guard:{normal:1.4,hard:1.4}, /* garde-fou : un villageois et un égaré ou une épine séparés d'au moins ce délai (arrondi sur la pulsation) */
   /* min et fatigue de la tenue : LB.HERO_T.release (commun, shared/js/16-hero.js) ; on relâche au timing de parade (fenêtre DG.act avant le contact) pour repousser le villageois ; charge éteinte = relâcher sans effet (Kevin, 7 déc.) */
   tell:.8,press:.2,            /* signal : racines tendues (tell), enfoncées (press) juste avant le coup */
-  ecorce:{at:1.35,again:.9,n:{easy:1,normal:1,hard:1}},
+  /* lead (ecorce, fouet, racine, etreinte, glands), annonceFin (dernier assaut : écorce, épine, rose, liane) : premier signe, en s avant le coup (réunis ici le 24 déc. 2026, valeurs inchangées) */
+  ecorce:{at:1.35,lead:1,again:.9,n:{easy:1,normal:1,hard:1}},
   roses:{at:1.35,step:.9,seq:{easy:['t','t'],normal:['t','r','t'],hard:['t','r','t']},rose:{back:.9,sort:.4,dard:.3,arme:[158,-212],recul:18,petale:[.36,.07]}},
   liane:{at:1.8,again:.9,pull:1.35,n:{easy:1,normal:1,hard:1},retour:{easy:false,normal:true,hard:true}},   /* pull : piège (Kevin, 7 déc.) : bloquée, la liane tombe au sol ; pull s après, l'égaré la retire d'un coup sec et elle balaie la garde : second blocage */
   cortege:{n:{easy:2,normal:3,hard:3},hid:{easy:[],normal:[1],hard:[1]}},
@@ -71,6 +72,7 @@ const SP={p1:{
   rage2:{at:1.8,n:4,hid:2},                                      /* Rage 2 (Difficile) « La procession » : un égaré caché au 3e rang ; chaque villageois est poussé par la racine d'un égaré */
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */
+  annonceFin:{e:1.3,t:1.5,r:1.5,l:1.8},
   ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['e',8.1],['v',9.9]],   /* Facile : 5 éléments (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) */
          
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]],
@@ -98,15 +100,15 @@ const SP={p1:{
   gap:1.8,                     /* écart entre deux contacts d'un cortège de Marcheurs */
   tell:.8,press:.2,            /* racines tendues (tell), enfoncées (press) juste avant le premier coup */
   marcheur:{n:{easy:1,normal:2,hard:2},hid:{easy:[],normal:[],hard:[]}},   /* Difficile : le dernier porte une racine tendue (tap) */
-  fouet:{hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:3}},                /* tap à contretemps */
-  racine:{hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:2}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
+  fouet:{lead:1,hit:[.9,1.35,2.25,2.7],n:{easy:2,normal:3,hard:3}},                /* tap à contretemps */
+  racine:{lead:1,hit:[1.35,2.25,3.15],n:{easy:2,normal:2,hard:2}},                 /* tap ; sillon de mousse, impacts 1,35 et 2,25 (Difficile : un 3e à 3,15) */
   boule:{pass:[[1.8,2.4]],contact:[4.95],fly:1.65,tenue:{easy:.9,normal:1.05,hard:1.05},trap:3.6},      /* la chaîne passe sur le dôme (tenir, passage), le chef la rappelle vers le haut puis la relance : elle tourne autour du Veilleur, on tient (tenue, avant le contact), elle remplit le vortex, on relâche au contact (sur la berceuse), fly = du lancer au contact ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
   /* Rage 1 « La masse se dresse » (planche c3-rages) : un bras-racine par coup, au pas de PULSE, puis un villageois vill s après le dernier. Temps inchangés.
      arch : [départ sur la masse, courbe (monte devant la lune), pied au sol = x depuis le Veilleur] ; le bras pousse de ti-grow[0] à ti-grow[1], s'abat jusqu'à ti ; les bras plantés font une cage */
-  etreinte:{at:1.35,step:.45,n:{easy:2,normal:4,hard:4},vill:1.8,grow:[.95,.25],
+  etreinte:{at:1.35,lead:1,step:.45,n:{easy:2,normal:4,hard:4},vill:1.8,grow:[.95,.25],
     arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
   /* Rage 2 (Difficile) « La pluie de glands » : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse. Chaque gland se détache de la ramure (from, +dx par gland), monte (up s) puis tombe (down s) sur le bouclier */
-  glands:{hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:62,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
+  glands:{lead:1,hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:62,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
   combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},

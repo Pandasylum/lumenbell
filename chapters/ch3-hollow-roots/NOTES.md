@@ -83,3 +83,5 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - `CER` (48) : `anneau` pour ce qui tourne, `flot` pour ce qui passe par-dessus ; la passe de derrière se dessine dans `mid` par `CER.dos`. Les deux gardent leurs éléments par difficulté : une clé par scène.
 - `CHB` : où s'arrêtent les bois du cerf. `TB` (38) : la boule du chef relancée ; avant, `ballAt`.
 - Un seul IIFE : une fonction du même nom ailleurs dans le chapitre l'emporte sans erreur. Chercher le nom avant d'en créer un.
+
+24 déc. 2026 : les dernières annonces encore en dur (écorce, fouet, racine, étreinte, glands, dernier assaut des Égarés) sont dans `06-tables.js` (`lead`, `annonceFin`), valeurs inchangées ; tous les sorts comparés avant et après, identiques.
