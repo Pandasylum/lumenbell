@@ -2036,6 +2036,9 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  '.ov.bas{place-items:end center!important;padding-bottom:14px!important;background:none!important}\n'+   
+ '#lbSet:not([hidden]),#hset:not([hidden]){display:flex;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}\n'+
+ '#lbSet::-webkit-scrollbar,#hset::-webkit-scrollbar{display:none}\n'+
+ '#lbSet .hsbox,#hset .hsbox{flex:none;margin:auto;max-height:none;overflow:visible}\n'+
  '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
  '.btn.ghost,.mlink,.mph button b{color:var(--lis)}\n'+
  '.eyebrow,.bar span,.rtab small{font-family:var(--font-display);font-weight:700;text-transform:none;letter-spacing:.04em;font-size:15px}\n'+
