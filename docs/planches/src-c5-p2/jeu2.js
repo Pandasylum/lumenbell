@@ -34,7 +34,7 @@ function dessOuvG(c,t,o,X){const L=X.L,C=ouG(X.Gt(o.tc),o),P=ouG(X.G,o),d0=t-o.t
 const PT2=G=>[lp(G.dos[0],G.ep2[0],.72),lp(G.dos[1],G.ep2[1],.72)+22];
 function toucheG(c,t,o,L,P,X){
   if(!o.gros){const a=S01(t,o.ts,o.hit-o.ts),b=S01(t,o.ts+.1,.26);if(a>0&&b<1){const q=arc(L,P,18);LB.fx.ruban(c,v=>q(v)[0],v=>q(v)[1],b,a,1.25,t,RUBO);if(a<1){const p=q(a);LB.fx.etoile(c,p[0],p[1],17,6,t*8,'#fffaf0',.34)}}}
-  else{const e=t-o.ts;if(e>0&&e<3)large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)});dansEclair(c,t,o,P,X&&X.corps)}
+  else if(!contre5(c,t,o,X,P,'devant')){const e=t-o.ts;if(e>0&&e<3)large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)});dansEclair(c,t,o,P,X&&X.corps)}
   const d=t-o.hit;if(d>=0&&d<1.8){const k=o.gros?1.8:1.1;touche5(c,P,d,k);LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),160*k,'#ffd58a',11);
     CD.bouffee(c,P[0]-26,P[1]+34,d-.05,38*k,30*k,17,{vx:-110,dur:.9,v:.56,n:10});CD.bouffee(c,P[0]-60,HY+5,d-.35,100,34,19,{vx:-40,dur:1.3})}}
 /* éclats d'armure : plaques d'acier qui tournent, tombent lourd, rebondissent une fois et restent au sol */
@@ -45,12 +45,12 @@ const pasG=p=>p.pg||(p.pg=p.f.pas.map(q=>({t:q.t,x:q.x-6,y:HY+(q.i?9:3)-(p.march
 const debrisG=(c,t,p,X,ou)=>debris(c,t,p.chocs||[],'g',[X.G.ep,X.G.ep2],(X.P.pieds||[]).map(q=>q.x),e=>ou(e,X.G),e=>e.p||(e.p=ou(e,X.Gt(e.t+.1))));
 function rendre2(c,p,t,amb){if(!p.f){{const f=GT.marche(pisteG(p.K,GT.REPOS),p.len,{pas:p.pas,sol:p.marches}),L=chocsDe(p,'g','g');p.f=s=>encaisseG(f(s),s,L);p.f.pas=f.pas}const z=[];for(const q of p.f.pas)if((q.k||1)>=1&&!p.sansG)z.push([q.t,1.5*q.k*q.k]);p.secP=z}
   const P=p.f(t),bl=p.bl?p.bl(t):0,B=barreDe(p,t);if(p.mains)Object.assign(P,p.mains(t));const X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:s=>GT.geo(p.f(s),amb,barreDe(p,s)),bout:s=>GT.geo(p.f(s),amb,barreDe(p,s)).bout,base:s=>GT.geo(p.f(s),amb,barreDe(p,s)).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(p.secP));
-  c.save();c.translate(sx,sy);S2.arriere(c,amb,1,etatDecor(p,t));restes(c,p,t);if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
+  const Pc=o&&o.gros?ouG(X.Gt(o.hit),o):null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X,Pc,'cadre');S2.arriere(c,amb,1,etatDecor(p,t));restes(c,p,t);if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
   if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   const V=c=>{if(p.vieux)p.vieux(c,t,X,amb);else{const r=o?cloche(t,o.to+.1,o.to+.5,(o.manque?o.ts:o.hit)+1.8):0;vieux(c,amb,{re:r,tr:.1*r})}},dv=P.u>.45||p.vieuxDevant&&p.vieuxDevant(t);
-  if(!dv)V(c);
+  if(Pc)contre5(c,t,o,X,ouG(X.G,o),'fond');if(!dv)V(c);
   /* ses pas : la semelle reste dans la cendre */if(!p.sansG)traces(c,t,pasG(p));traces(c,t,pasV(p));
-  /* la poussière de chaque pas */if(!p.sansG)(X.corps=c=>GT.draw(c,P,amb,{pieds:P.pieds,barre:B,bl,elan:0,milieu:dv?V:0,cendre:p.cendre,barreFond:p.barreFond}))(c);
+  /* la poussière de chaque pas */if(!p.sansG)(X.corps=c=>GT.draw(c,P,amb,{pieds:P.pieds,barre:B,bl,elan:0,milieu:dv?V:0,cendre:p.cendre,barreFond:p.barreFond}))(c);if(Pc)contre5(c,t,o,X,ouG(X.G,o),'habit');
   if(!p.sansG)for(const q of p.f.pas){const d=t-q.t;if(d>0&&d<1)CD.bouffee(c,q.x-10,HY+9-(p.marches?p.marches(q.x):0),d,(q.k>1?120:62),(q.k>1?44:20),(q.t*10|0)%90,{dur:q.k>1?1:.7,n:q.k>1?20:8})}
   if(p.mil)p.mil(c,t,X);if(p.sansV!==1)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet)CD.choc(c,...(b.p||GARDE),t-b.t,b.f||1.2,b.t|0);
@@ -63,12 +63,13 @@ function fissure(c,x,y,r,k,seed,a){if(k<=0)return;c.save();c.globalAlpha*=a==nul
 /* ---- le décor s'abîme et ne revient pas ----
    p.etat(t) dit ce qui manque ; sinon il suit ses blessures : après la rage 1, la balustrade, trois marches et une dalle ; après la rage 2 (Difficile), toute la volée du fond */
 const DEC1=()=>({f:1,p:enFacile(1,2)}),DEC2=()=>NIV==='difficile'?{f:2,p:2}:DEC1();
-const etatDecor=(p,t)=>{if(p.etat)return p.etat(t);if(!p.apres&&!p.bl)return null;const n=p.apres||(p.id==='fin'||p.id==='ultime'?2:p.bl(0));return n>1?DEC2():n?DEC1():null};
+/* ce que les contres ont cassé reste cassé : v la verrière (ultime), b les blocs tombés de la voûte (rage 2). Les cinématiques ne les ont pas encore */
+const etatDecor=(p,t)=>{if(p.etat)return p.etat(t);if(!p.apres&&!p.bl)return null;const n=p.apres||(p.id==='fin'||p.id==='ultime'?2:p.bl(0)),E=n>1?DEC2():n?DEC1():null;if(E&&n>1&&CHOCS.on){if(p.id==='fin'||p.id==='ultime'&&t>=p.ouv.hit)E.v=1;if(NIV==='difficile')E.b=1}return E};
 /* éclats d'un morceau : ils partent du choc, retombent, rebondissent une fois et restent là. k : ce qu'ils sont (S2.eclatDe) ; haut : seulement en l'air, ou seulement au sol */
 const ECL2={garde:{Z:[303,372],n:7,k:[0,0,1],x:[322,470],g:3},m:{Z:[303,372],n:6,k:[2,2,1,2],x:[336,520],g:7},dalle:{Z:[432,446],n:8,k:[3],x:[326,580],g:11},m2:{Z:[303,372],n:5,k:[2,2,1],x:[330,500],g:19}};
 function eclats2(c,d,e,haut){if(d<0)return;const {Z,n,k,x,g}=e;for(let i=0;i<n;i++){const a=H2(i,g),b=H2(i,g+1),q=H2(i,g+2),X1=lp(x[0],x[1],(i+.2+.6*a)/n),/* ils laissent voir le trou de la dalle */Y1=X1>350&&X1<508?(b<.5?HY-17+22*b:HY+34+20*(b-.5)):HY-14+52*b,T0=.42+.34*q,G=1500,y0=Z[1]+(b-.5)*46,vy=(Y1-y0-G*T0*T0/2)/T0,T1=.26+.1*a,r=d-T0,air=r<T1;if(haut!==air)continue;let X,Y,w;const X0=lp(Z[0],X1,.84);if(r<0){const u=d/T0;X=lp(Z[0]+(a-.5)*30,X0,u);Y=y0+vy*d+G*d*d/2;w=i*1.7+d*(9+8*a)}else{const u=cl(r/T1);X=lp(X0,X1,u);Y=Y1-26*Math.sin(PI*u)*(.5+q);w=lp(i*1.7+T0*(9+8*a),Math.round((i*1.7+T0*(9+8*a))/PI)*PI+(a-.5)*.5,ez(u))}
   const s=(.62+.4*q)*(1+.12*(Y1-HY)/20);if(!air){c.fillStyle='rgba(4,5,10,.42)';c.beginPath();c.ellipse(X1,Y1+5*s,24*s,4.6*s,0,0,TAU);c.fill()}c.save();c.translate(X,Y);c.rotate(w);c.scale(s,s);S2.eclatDe(c,k[i%k.length],i);c.restore();if(r>=0&&r<.5&&i%2===0)CD.bouffee(c,X0,Y1,r,24,16,g+i,{dur:.5,n:4})}}
 /* ce qui reste au sol : ceux du sort en cours, puis ceux des rages passées */
-function restes(c,p,t){const E=etatDecor(p,0);if(E&&!p.etat){eclats2(c,99,ECL2.garde,false);eclats2(c,99,ECL2.m,false);if(E.p>1)eclats2(c,99,ECL2.dalle,false);if(E.f>1)eclats2(c,99,ECL2.m2,false)}if(p.restes)p.restes(c,t)}
+function restes(c,p,t){const E=etatDecor(p,0);if(E&&!p.etat){eclats2(c,99,ECL2.garde,false);eclats2(c,99,ECL2.m,false);if(E.p>1)eclats2(c,99,ECL2.dalle,false);if(E.f>1)eclats2(c,99,ECL2.m2,false);if(E.b)blocs2(c,99,[700,300],false);if(p.id==='fin'&&E.v)verreSol2(c,1)}if(p.restes)p.restes(c,t)}
 /* un morceau du décor vole vers la garde, tourne, et éclate en ce qu'il est */
 const volM=(c,t,n,a,b,A,q0,s,e,dq)=>{const Z=[GARDE[0]+34,GARDE[1]-4];if(t<a)return;if(t<b){const u=(t-a)/(b-a),k=u*(.7+.3*u),X=lp(A[0],Z[0],k),Y=lp(A[1],Z[1],k)-40*Math.sin(PI*k);S2.poseM(c,n,X,Y,q0-k*(dq||2.2),s,1);const G=[];for(let i=0;i<22;i++){const v=k-i*.022;if(v>0)G.push([lp(A[0],Z[0],v)+(H2(i,2)-.5)*56,lp(A[1],Z[1],v)-40*Math.sin(PI*v)+(H2(i,4)-.5)*50+i,1.6+3*H2(i,6),i])}CD.grains(c,G,.74)}else{eclats2(c,t-b,e,true);CD.bouffee(c,Z[0]+16,Z[1]+14,t-b,66,70,87+e.g,{vx:90,dur:1.1,n:20})}};

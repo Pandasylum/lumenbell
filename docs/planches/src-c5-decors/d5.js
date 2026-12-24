@@ -2,7 +2,7 @@
    Un point de fuite par scène ; toute masse a son dessus, sa face et son flanc ; la cendre est mate, seul le Lumen brille.
    Le fixe est cuit une fois ; en direct : lumière, cendre, chaînes, corde, brume. */
 const D5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece}=K5,W=960,H=540,GY=452,AI=170;K4.R.pc5=K5.R.pierre;
-const cuire=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:k||Math.min(LB.dpr,1.5)});L._p=1;return L},poser=(c,L)=>c.drawImage(L,-AI,0,W+2*AI,H);
+const cuire=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:k||LB.finDecor||Math.min(LB.dpr,1.5)});L._p=1;return L},poser=(c,L)=>c.drawImage(L,-AI,0,W+2*AI,H);
 /* point p ramené vers le point de fuite V */const rec=(V,p,k)=>[V[0]+(p[0]-V[0])*k,V[1]+(p[1]-V[1])*k];
 const bil=(q,u,v)=>{const a=[lp(q[0][0],q[1][0],u),lp(q[0][1],q[1][1],u)],b=[lp(q[3][0],q[2][0],u),lp(q[3][1],q[2][1],u)];return[lp(a[0],b[0],v),lp(a[1],b[1],v)]};
 /* pan de pierres en fuite : q = 4 coins (haut gauche, haut droit, bas droit, bas gauche), nu pierres par rang, nv rangs, vf(u,v) ton ; pf : fuite en u (1 = aucune) */
