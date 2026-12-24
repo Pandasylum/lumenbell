@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Planches de l'audit des sorts, avant / après : la vraie page du chapitre (site/chN/index.html), rejouée pas à pas, avec la règle proposée glissée dedans. Rien n'entre dans le jeu avant validation.
 Usage : python3 build.py c1-souffle [sortie]   (défaut : ../audit-<nom>.html)
-Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, commit a03c4ec."""
+Une planche codée ne se rebâtit que sur le site d'avant son lot : c1-souffle, commit a03c4ec ; c1-souffle-rapide, commit ae068f8."""
 import sys,pathlib,re
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];Q=sys.argv[1]
 rd=lambda f:(H/f).read_text(encoding='utf-8')
-CH={'c1-souffle':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c4-vortex':'ch4','c3-casse':'ch3','c3-tenirs':'ch3','c2-tenir-tot':'ch2'}[Q]
+CH={'c1-souffle':'ch1','c1-souffle-rapide':'ch1','c4-pages':'ch4','c2-dessus':'ch2','c2-tenirs':'ch2','c4-tenirs':'ch4','c4-vortex':'ch4','c3-casse':'ch3','c3-tenirs':'ch3','c2-tenir-tot':'ch2'}[Q]
 s=(R/f'site/{CH}/index.html').read_text(encoding='utf-8')
 def sub(a,b,n=1):
     global s
@@ -69,6 +69,14 @@ if 1:
     sub("A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}","A.X=120}")
     sub("ar=on?new DOMRect(s.left+(s.width-aw)/2,s.top,aw,s.height):null;E=A.E=on?Math.min(X,(s.width-aw)/2*W/aw):0}","ar=null;E=A.E=120}")
 if Q=='c1-souffle':sub("{win:T.flwin+.03,grace:0}","window.__AP?null:{win:T.flwin+.03,grace:0}",2)
+if Q=='c1-souffle-rapide':
+    # le geste du Colosse est dessiné sur 0,85 s (pont) et étiré jusqu'au coup ; au Clocher il suit déjà le coup, en Facile aussi
+    sub("fl_in:b=>[SOUFFLE,b.t],fl_out:b=>[SOUFFLE,T.fli+b.t],fl_stab:b=>[SOUFFLE,T.fli+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,T.fli+T.flo+b.t]","fl_in:b=>[SOUFFLE,b.t*.6/T.fli],fl_out:b=>[SOUFFLE,.6+b.t],fl_stab:b=>[SOUFFLE,.85+b.t],fl_rec:b=>[SOUFFLE_R,.85+b.t]")
+    sub("[SOUFFLE,T.fli+T.flo+T.dash+T.coup+b.t]","[SOUFFLE,.85+T.dash+T.coup+b.t]")
+    sub('function drawBarrier(){','function drawBarrier(){__BRISE();');sub("if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,","__BRISE();if(p.s==='act')LB.drawBlock(ctx,PX,DECK,p.t,")
+    # bouclier baissé = plus de protection : aucune grâce après lui
+    sub("stopsPf(p);sSpell('breath')","stopsPf(p,window.__AP?{grace:0}:null);sSpell('breath')");sub("function resolveFlame(){\n  const b=G.boss,p=G.pl;\n  const warded=stopsPf(p);","function resolveFlame(){\n  const b=G.boss,p=G.pl;\n  const warded=stopsPf(p,window.__AP?{grace:0}:null);");sub("const ok=stopsPf(p);\n  h.ok=ok","const ok=stopsPf(p,window.__AP&&h.k==='breath'?{grace:0}:null);\n  h.ok=ok")
+    sub("get hq(){return !DIFF.easy},cn:'bat'","get hq(){return true},cn:'bat'")
 if CH=='ch4':
     # trop tard : touché, puis l'appui lève un dôme qui éclate aussitôt
     sub("function appuie(){if(S.mode!=='play'||S.paused)return;","function appuie(){if(S.mode!=='play'||S.paused||window.__AP&&tard4())return;")
@@ -91,7 +99,7 @@ if Q=='c4-pages':
     sub("if(T-F.touche<.5)h.pose='hurt';","if(h.tient)h.pose='hold';if(T-F.touche<.5)h.pose='hurt';")
     sub("function pose(q,b,t){Object.assign(","function pose(q,b,t){if(window.__AP&&q.long){const th=t+q.r;if(!S.f.m.some(s=>s.t0===th+q.long)){allure(0,.35,th-.35);allure(1,.5,th+q.long)}}Object.assign(")
     sub("if(i){F.q.pop();q.dup=1}else L.push(q)","q.rg=i;q.nb=D.length;if(i){F.q.pop();q.dup=1}else L.push(q)")
-if Q!='c1-souffle':   # le dôme se brise dans sa couleur : bleu, ou ambre s'il prévenait de la fatigue
+if CH!='ch1':   # le dôme se brise dans sa couleur : bleu, ou ambre s'il prévenait de la fatigue
     sub("LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{","LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{bleu:o&&o.bleu,")
     sub("K=o.dal?[VIOLET.f2,VIOLET.a,VIOLET.f1,VIOLET.b]:","K=o.dal?[VIOLET.f2,VIOLET.a,VIOLET.f1,VIOLET.b]:o.bleu?['#e6faff','#8fd6f2','#3f86b4','#c9efff']:")
     sub("10,.3,'#ffb84a',.42)","10,.3,o.bleu?'#7fd0f5':'#ffb84a',.42)");sub("ca+PI,2.6,420,OR,5,y,.8)","ca+PI,2.6,420,o.bleu?GLACE:OR,5,y,.8)")
@@ -180,7 +188,7 @@ pre="<script>window.__h=1000;performance.now=()=>window.__h;window.__tic=()=>{wi
 i=s.index('<head>')+6;s=s[:i]+pre+s[i:]
 i=s.rindex('</body>');s=s[:i]+rd('planche.html')+s[i:]
 s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
-T={'c1-souffle':'Le souffle de feu du Chapitre I','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Tenir trop tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c4-vortex':'Les vortex du Chapitre IV','c3-casse':'Tenir raté au Chapitre III','c3-tenirs':'Les tenirs du Chapitre III','c2-tenir-tot':"Tenir dès la Voix et l'Ancien, Chapitre II"}[Q]
+T={'c1-souffle':'Le souffle de feu du Chapitre I','c1-souffle-rapide':'Le souffle de feu, sort rapide','c4-pages':'Le long flot de pages du Chapitre IV','c2-dessus':'Rayons et vagues du Chapitre II','c2-tenirs':'Tenir trop tard, Chapitre II','c4-tenirs':'Tenir et relâcher au Chapitre IV','c4-vortex':'Les vortex du Chapitre IV','c3-casse':'Tenir raté au Chapitre III','c3-tenirs':'Les tenirs du Chapitre III','c2-tenir-tot':"Tenir dès la Voix et l'Ancien, Chapitre II"}[Q]
 s=re.sub(r'<title>.*?</title>',f'<title>LumenBell · {T}, avant / après</title>',s,count=1)
 o=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/f'audit-{Q}.html'
 o.write_text(s,encoding='utf-8');print(o,len(s)//1024,'Ko')

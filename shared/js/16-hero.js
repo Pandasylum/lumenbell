@@ -35,10 +35,11 @@ LB.diff={
 };
 LB.diff.cur=LB.diff.apply('normal');
 LB.hero={
+  part:1,   /* part de la garde contre l'attaque en cours : 1 partout ; le souffle du Chapitre I la réduit (docs/decisions/2026-12-24-rythme-commun.md). Une seule durée pour l'image, l'aide et la protection */
   create(){return{s:'ready',t:0,deny:0,at:-9,rd:0,rk:'',g:'block',held:false,stam:1}},
   /* durées du geste g pour la difficulté en cours */
   dur(g){const H=LB.HERO_T[g||'block'],d=LB.diff.cur,m=d.m,rm=d.rm||1;
-    return{act:H.act*m,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
+    return{act:H.act*m*LB.hero.part,rec:H.rec*rm,grace:H.grace,perf:H.perf,hurt:LB.HERO_T.hurt.base[g||'block'],broken:H.broken,drain:H.drain,regen:H.regen}},
   /* appui : en ready, lance l'action (renvoie vrai, `now` = date de l'appui pour le parfait) ; sinon deny */
   press(p,g,now){p.held=true;
     if(p.s==='ready'){p.s='act';p.t=0;p.at=now!=null?now:0;p.g=g||'block';return true}

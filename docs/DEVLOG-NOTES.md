@@ -500,6 +500,10 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · C2, phase III : la partie pouvait se figer si tu blessais la Sans-Fond, partais dans une autre phase, puis revenais la blesser ; c'est réparé.
 - 24 déc. 2026 · C1 : sur un écran plus large que le 16:9, le combat n'est plus étiré à l'ouverture. La lune est ronde, le Colosse a ses vraies proportions, et le décor va jusqu'aux bords.
 - 24 déc. 2026 · Écran large : au C1, plus de personnages en double au début d'une fin de phase, et la queue du Colosse reste entière quand il est touché. Au C2, l'ancre du Phare reste entière quand il plie.
+- 24 déc. 2026 · Même rythme dans les quatre chapitres : après un contre ou un coup reçu, le boss repart après le même temps partout, et les coups d'un même sort s'enchaînent mieux, surtout au Chapitre IV.
+- 24 déc. 2026 · Le souffle de feu du Colosse est un sort rapide : il vient plus vite, la garde tient moins longtemps, et le bouclier se brise si tu le lèves trop tôt.
+- 24 déc. 2026 · Un coup reçu n'en entraîne plus un autre malgré toi (grêle de braise, morse du Phare, boule du chef), et les vagues de la Voix ne se croisent plus.
+- 24 déc. 2026 · Un double appui sur « Commencer » ne te renvoie plus au début du Chapitre I.
 - 24 déc. 2026 · Accueil : le bouton Commencer n'apparaît plus gris avant de prendre son habillage.
 - 24 déc. 2026 · Terrain d'entraînement : un maître surveille le jeune Veilleur depuis le coin de la tour. Il approuve, soupire, et se caresse la barbe quand tu enchaînes bien.
 - 24 déc. 2026 · C1 : l'intro, la fin, l'arrivée du Colosse et ses trois défaites sont maintenant des vidéos. Même image, même musique, mais un vieux téléphone les joue sans ralentir.

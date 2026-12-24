@@ -20,6 +20,11 @@ LB.rageHp=(b,phase)=>phase===3?b.rages3:b.rages;
 /* LB.BOSS_RULES : valeurs communes des rages (référence : le Chapitre I). finalHp = PV du boss où part le dernier assaut ;
    rageDur / rageDur2 = durée du rugissement de la première rage / des suivantes (s). */
 LB.BOSS_RULES={finalHp:1,rageDur:1.6,rageDur2:.8,perfectDmg:2};
+/* LB.RECUP : récupération commune du boss, la même dans tous les chapitres et toutes les difficultés (Kevin, 24 déc. 2026, docs/decisions/2026-12-24-rythme-commun.md ; référence : le Chapitre II).
+   ok = de l'impact du contre au premier signe du sort suivant ; rate = du dernier coup d'un sort raté au premier signe du suivant (s). */
+LB.RECUP={ok:2.4,rate:1.2};
+/* LB.ECART : temps entre deux coups d'un même sort à arrêter ou à esquiver (tap, saut), le même partout (Kevin, 24 déc. 2026) ; les sorts gardent leurs syncopes plus courtes. Avant ou après un geste tenu, il faut lever ou poser le dôme : plus long. */
+LB.ECART=.9;
 /* Dégâts d'un contre : perfectDmg (2) si un arrêt de la série était parfait (fenêtre perf du geste), sinon base (1). Décision Kevin du 14 déc. 2026 (docs/decisions/2026-12-14-parfait-2-degats.md). */
 /* Un « critique » = toute la série arrêtée en parfait : n arrêts, p parfaits. LB.perfSeries(n,p) dit si le contre fait 2 (Kevin, 14 déc. : le critique, pas chaque parfait). */
 LB.perfSeries=(n,p)=>n>0&&p===n;

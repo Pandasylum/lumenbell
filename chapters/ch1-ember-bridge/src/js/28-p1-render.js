@@ -390,7 +390,20 @@ function drawPlayer(){
   WL=wo&&wo.lx!=null?[wo.lx,wo.ly]:null;
 }
 
+/* bouclier brisé par le souffle (appui un peu trop tôt) : ses éclats partent de l'arc de LB.drawBlock, poussés vers lui par la flamme ; bleus, comme le dôme brisé (planche docs/planches/audit-c1-souffle-rapide.html) */
+const BRISE={dur:.62,n:26,c:['#e6faff','#8fd6f2','#3f86b4']};
+function drawBrise(S){
+  const u=SOUF.S===S?S.time-SOUF.t0:-1;if(u<0||u>BRISE.dur)return;
+  const c=ctx,HZ=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},x0=PX+60,y0=DECK-76,g0=c.globalAlpha,al=1-Math.pow(u/BRISE.dur,2.2);c.save();
+  if(u<.12){LB.fx.etoile(c,x0+52,y0+4,62*(1-u*4),10,.3,'#7fd0f5',.42);LB.fx.etoile(c,x0+52,y0+4,36*(1-u*5),10,.7,'#fffbe2',.45)}
+  for(let i=0;i<BRISE.n;i++){
+    const a=-1.18+(Math.floor(i/2)+.5)*4.72/BRISE.n+(HZ(i,1)-.5)*.1,k=i%2?.98:.72,sa=Math.sin(a),pr=Math.exp(-Math.pow(a/.75,2)),ta=9+9*HZ(i,6);
+    const vx=-(70+230*pr)*(.6+.7*HZ(i,2)),vy=sa*110-60*HZ(i,3)-30,px=x0+58*Math.cos(a)*k+vx*1.6*(1-Math.exp(-3*u))/3;let py=y0+96*sa+vy*u+520*u*u;if(py>DECK-3)py=DECK-3-Math.abs(Math.sin((py-DECK)*.05))*9*(1-u);
+    c.globalAlpha=g0*al*(.6+.35*HZ(i,7));c.save();c.translate(px,py);c.rotate((HZ(i,4)-.5)*13*u+a);c.scale(Math.max(.2,Math.abs(Math.cos(u*(7+9*HZ(i,5))))),1);
+    c.fillStyle=BRISE.c[1+i%2];c.beginPath();c.moveTo(-ta*.55,-ta);c.lineTo(ta*.6,-ta*.35);c.lineTo(ta*.15,ta);c.fill();c.fillStyle=BRISE.c[0];c.beginPath();c.moveTo(-ta*.55,-ta);c.lineTo(ta*.6,-ta*.35);c.lineTo(-ta*.1,-ta*.35);c.fill();c.restore()}
+  c.restore()}
 function drawBarrier(){
+  drawBrise(G);
   const p=G.pl,hint=G.mode==='play'&&p.s!=='act'&&!!G.boss&&!!G.boss.learn&&G.boss.s==='strike'&&G.boss.t>=T.strike;   /* leçon du premier bloquer : le coup attend, le bouclier est montré */
   LB.leconBouton(hint);
   if(hint)LB.drawBlockHint(ctx,PX,DECK,G.time);

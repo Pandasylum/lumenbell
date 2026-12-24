@@ -10,9 +10,12 @@ function newGame(){
 }
 /* Remet à zéro les variantes d'attaque du Colosse (durées modifiées, double crochet, souffle enchaîné…). */
 function clearMods(b){b.fli=0;b.fyb=false;b.sk=0;b.dbl=false}
+/* Récupération commune du boss (LB.RECUP) : comptée depuis l'impact du contre (ok) ou le dernier coup d'un sort raté (rate) ; d : temps déjà passé depuis. Sans contre ni raté (cri de la Fonderie) : T.wait. */
+function repart(S,k,d){S.rep=S.time+LB.RECUP[k]-(d||0)}
+function reprise(S){const r=S.rep;S.rep=null;return r==null?rand(T.wait[0],T.wait[1]):Math.max(0,r-S.time)}
 function toIdle(){
   const b=G.boss;b.s='idle';b.t=0;b.fury=0;clearMods(b);
-  b.wait=rand(T.wait[0],T.wait[1]);
+  b.wait=reprise(G);
 }
 
 function start(){
