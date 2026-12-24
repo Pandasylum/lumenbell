@@ -15,6 +15,7 @@ Demande de Kevin : soulager les vieux téléphones, ne pas leur faire charger et
 - Pendant une entrée, le décor et le boss du combat se préparent sous la vidéo.
 
 ## Écarts assumés
+- Fin de phase I : 0,55 s de plus entre le dernier rocher paré et la scène, le temps que le Colosse se redresse (pas en Épreuve).
 - L'option « Secousses » et les animations réduites n'agissent plus pendant ces huit scènes.
 - Tout changement du Colosse, du Veilleur, d'un décor ou d'un instant de ces scènes oblige à refilmer (`cinematiques/CLAUDE.md`).
 - Le combat lui-même ne gagne rien.

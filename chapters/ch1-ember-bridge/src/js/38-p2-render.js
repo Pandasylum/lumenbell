@@ -291,7 +291,7 @@ function drawBoss2(){
   if(P.tornade>.02&&!reduce){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,t);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,t+2.1)}
   else if(P.tornade>.02){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,0);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,0)}
   /* feu et lueur au bout de la queue */
-  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire;colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
+  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire*(1-DEPART.k(2));colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
 }
 
 function tailTip(){
@@ -415,6 +415,7 @@ function drawHero2(){
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
   if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
+  else if(!sk&&pose==='idle'){const u=DEPART.k(2),W=LB.WATCHER_REST,B=opt.body,C=([x,y])=>[x*B.s,y*B.s+B.dy];if(u)DEPART.main(opt,2,u,C(W.hand),C(W.staff[1]))}   /* fin de phase : jusqu'à la première image de la vidéo */
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */
   if(sk>0&&qSideAge()<DG.side.ghost){ctx.save();ctx.globalAlpha=DG.side.ga;ctx.translate(DG.side.gx,0);LB.drawWatcher(ctx,h.x,h.y,pose,t,Object.assign({},opt,{aura:0}));ctx.restore()}
   LB.drawWatcher(ctx,h.x,h.y,pose,t,opt);

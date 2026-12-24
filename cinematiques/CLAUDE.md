@@ -17,4 +17,5 @@ Chaque version d'une vidéo reste dans l'historique du dépôt : ne commiter que
 ## Pièges
 - Jamais d'interface dans une vidéo : ni vies, ni boutons, ni textes, ni titre (le jeu les pose, en deux langues).
 - Une vidéo est la même pour tous : ni option « Secousses », ni animations réduites pendant la scène.
+- Une fin de phase part de la pose du combat, jamais d'une autre : sinon le fondu montre deux boss l'un sur l'autre. C1 : `DEPART` (`27-fins-kit.js`) amène le combat à la première image ; la changer ici, c'est changer aussi ses clés là-bas. La fin III commence dans le geste même du contre.
 - Un chapitre neuf : ses dessins ici, `"videos"` dans son `chapter.json`, un fichier comme `49-films.js`, sa ligne dans `PLANS` (`filme.js`).

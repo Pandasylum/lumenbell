@@ -38,7 +38,8 @@ function copie(nom,vid){const d=path.join(D,nom);fs.rmSync(d,{recursive:true,for
     await o.p.click('#skip');ok(await o.quand('!el.ov.hidden'),'« Passer » : la carte');await att(500);ok(await o.reste()===0,'entrée passée : la vidéo a disparu');await o.p.click('#go');await att(600);
     ok(await o.quand("LB.film.prets().join()==='p1out,p2in'"),'pendant le combat, les deux scènes suivantes se chargent ('+await o.dd('LB.film.prets().join()')+')');
     await o.va('G.php=99;G.bhp=1;startFury(1)');ok(await o.p.evaluate(async()=>{for(let i=0;i<60;i++){const v=[...document.querySelectorAll('video')].find(v=>getComputedStyle(v).visibility==='visible');if(v&&v.paused&&v.readyState>1&&v.currentTime>0)return true;await new Promise(r=>setTimeout(r,50))}return false}),'dernier assaut : la première image de la fin attend, en pause, sous le combat');
-    ok(await o.dd('startFinal(),LB.film.cur.vu'),'fin I : la vidéo est là dès le premier instant');await att(700);await o.va('setPause(true)');await att(400);
+    await o.va("G.boss.s='rk_j';G.fy.miss=0;G.fy.i=G.fy.seq.length-1;endFury()");ok(await o.dd("G.boss.s==='fy_sol'&&!LB.film.cur"),'dernier rocher paré : le Colosse se redresse avant la vidéo');
+    ok(await o.quand("G.boss.s==='fin'"),'fin I : elle suit');ok(await o.dd('LB.film.cur.vu'),'fin I : la vidéo est là dès le premier instant');await att(700);await o.va('setPause(true)');await att(400);
     const a=await o.film(),t1=await o.dd('G.boss.t');await att(500);const c=await o.film();ok(a.pause&&c.t===a.t&&await o.dd('G.boss.t')===t1,'pause du jeu : la vidéo attend');
     await o.va('setPause(false)');await att(500);const d=await o.film();ok(!d.pause&&d.t>c.t,'reprise : elle repart');
     ok(await o.quand('!el.ov.hidden',9000),'fin I : la carte vient à la fin');await att(500);ok(await o.reste()===0,'fin I : la vidéo a disparu');

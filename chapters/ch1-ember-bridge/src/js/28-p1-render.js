@@ -370,7 +370,7 @@ function drawPlayer(){
   const Q=LB.WATCHER_POSES.block(r),hand=Q.hand,sb=Q.staff[0],st=Q.staff[1];
   const pose=mvn||(up?(p.s==='act'?'block':'cast'):dashing?(p.s==='back'?'idle':'cast'):low?(p.s==='down'?'down':'hurt'):'idle');
   const b=G.boss,ring=(b.s==='lift'&&b.t>=.12)||b.s==='hold'||b.s==='slam';
-  const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,{
+  const oW={
     k:mvn?mvk:undefined,
     dx:0,dy:0,sx:1,
     rot:lift>0||p.s==='grabbed'?.42*lift/LIFT_MAX+(p.s==='grabbed'?Math.sin(G.time*22)*.03:0):0,
@@ -386,7 +386,9 @@ function drawPlayer(){
         ctx.restore();
       }
     }
-  });
+  },dp=DEPART.k(1);
+  if(dp&&!mvn)DEPART.main(oW,1,dp,hand,st);   /* fin de phase : jusqu'à la première image de la vidéo */
+  const wo=LB.drawWatcher(ctx,p.x,DECK-lift,pose,G.time,oW);
   WL=wo&&wo.lx!=null?[wo.lx,wo.ly]:null;
 }
 
