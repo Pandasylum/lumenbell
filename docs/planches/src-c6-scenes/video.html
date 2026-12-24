@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VI · les cinématiques</title><meta name="claude:search" content="Les cinématiques animées du chapitre VI en haute définition, avec musique et sous-titres français ou anglais. On enchaîne les plans, on choisit un plan, on met en pause, au ralenti ou en plein écran.">
+<style>/*FONTS*/
+:root{--bg:#120f1c;--line:#43385e;--tx:#efeaf5;--mut:#aea4c0;--acc:#bb8bff}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 6px}h2{font:600 17px/1.3 "Alegreya SC",serif;margin:12px 0 4px}
+#cadre{position:relative;margin:0 auto}video{display:block;width:100%;aspect-ratio:1199/540;background:#05030b}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{background:#261f38;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#54407f;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#go{position:absolute;inset:0;width:100%;background:rgba(18,15,28,.72);border:0;font-size:20px;z-index:2}#go[hidden]{display:none}
+#cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 8% 12px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72) 60%);font-size:clamp(14px,1.9vw,21px);line-height:1.35;text-wrap:balance;pointer-events:none}#cap i{display:block;color:#dcc6ff}#cap:empty{display:none}
+#ligne{cursor:pointer;height:24px;padding:8px 0;margin-top:2px}#ligne div{height:8px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--p,0%) 100% no-repeat #261f38}
+#cadre:fullscreen{background:#000;display:grid;place-content:center}#cadre:fullscreen video{width:min(100vw,222vh)}
+@media(orientation:landscape) and (max-height:520px){body{padding:0 8px 16px}h1{display:none}#cadre{width:min(100%,calc(100vh*2.2))}}
+@media(orientation:portrait) and (max-width:620px){#cap,#cap:empty{display:block;position:static;background:none;padding:8px 0;min-height:7.6em;font-size:16px}#cadre:fullscreen #cap{min-height:0}#go{bottom:auto;aspect-ratio:1199/540}}
+</style></head><body>
+<h1>Chapitre VI · les cinématiques</h1>
+<div id="cadre"><video id="v" playsinline preload="auto"></video><p id="cap"></p><button id="go">Chargement…</button></div><div id="ligne"><div></div></div>
+<div class="bar"><button id="plein">Plein écran</button><button id="pause">Pause</button><button id="lent">Ralenti</button><button id="son" class="on">Son</button><button id="lang">English</button></div><div id="vues"></div>
+<script>
+const PLANS=/*PLANS*/[],FILMS=/*FILMS*/{};
+{const $=q=>document.querySelector(q),v=$('#v'),go=$('#go'),cap=$('#cap'),ORDRE=['intro','p1','p2','p3','sacrifier'],mem={};
+let film='intro',lang='fr',plan=-1,vu='',jeton=0,parti=false;
+const fichier=n=>n==='intro'&&lang==='en'?'intro-en':n;
+/* un film est chargé d'un bloc : ensuite on y saute partout sans attendre */
+const charger=(n,dit)=>mem[n]||(mem[n]=(async()=>{const r=await fetch(n+'.mp4');if(!r.ok)throw new Error(r.status);const L=[],tot=+r.headers.get('content-length')||0,l=r.body.getReader();let s=0;for(;;){const {done,value}=await l.read();if(done)break;L.push(value);s+=value.length;mem[n].dit?.(s,tot)}return URL.createObjectURL(new Blob(L,{type:'video/mp4'}))})().catch(e=>{delete mem[n];throw e}));
+const debut=(n,i)=>{let t=0;for(const [k,d] of FILMS[n]){if(k===i)return t;t+=d}return 0};
+const ou=()=>{let t=v.currentTime+.01;for(const [k,d] of FILMS[film]){if(t<d)return[k,t,d];t-=d}const z=FILMS[film].at(-1);return[z[0],z[1],z[1]]};
+const legende=()=>{const [i,t,d]=ou(),c=i+lang;$('#ligne div').style.setProperty('--p',100*t/d+'%');if(c===vu)return;vu=c;plan=i;const f=PLANS[i],n=lang==='en'?f.en:f.fr,q=lang==='en'?f.ve:f.v;cap.textContent=n||'';if(q){const e=document.createElement('i');e.textContent=lang==='en'?'\u201c'+q+'\u201d':'« '+q+' »';cap.append(e)}bs.forEach((b,j)=>b.classList.toggle('on',j===i))};
+const jouer=()=>{v.playbackRate=$('#lent').classList.contains('on')?.35:1;v.play().then(()=>go.hidden=true).catch(()=>{go.hidden=false;go.textContent='▶ Lire'})};
+const aller=async(n,t,lire)=>{const j=++jeton,f=fichier(n);film=n;v.pause();$('#pause').classList.remove('on');if(v.dataset.f!==f){go.hidden=false;go.textContent='Chargement…';const p=charger(f);p.catch(()=>{});if(mem[f])mem[f].dit=(s,tot)=>{if(j===jeton)go.textContent='Chargement… '+(tot?Math.round(100*s/tot)+' %':(s/1e6).toFixed(0)+' Mo')};let u;try{u=await p}catch(e){if(j===jeton)go.textContent='Le film ne se charge pas. Toucher pour réessayer';go.onclick=()=>{go.onclick=depart;aller(n,t,true)};return}if(j!==jeton)return;v.dataset.f=f;v.src=u;await new Promise(r=>v.addEventListener('loadedmetadata',r,{once:true}));if(j!==jeton)return}
+  v.currentTime=t+.001;vu='';legende();if(lire)jouer();else{go.hidden=false;go.textContent='▶ Lire'}const s=ORDRE[ORDRE.indexOf(n)+1];if(lire&&s)charger(fichier(s)).catch(()=>{})};
+const depart=()=>{parti=true;if(v.dataset.f)jouer()};go.onclick=depart;
+const bs=[];{let g='',bar;PLANS.forEach((f,i)=>{if(f.g!==g){g=f.g;const h=document.createElement('h2');h.textContent=g;bar=document.createElement('div');bar.className='bar';$('#vues').append(h,bar)}const b=document.createElement('button');b.textContent=f.lab;b.onclick=()=>{const n=FILMS[film].some(z=>z[0]===i)?film:Object.keys(FILMS).find(k=>k!=='intro-en'&&FILMS[k].some(z=>z[0]===i));aller(n,debut(n,i),true);scrollTo({top:0,behavior:'smooth'})};bs.push(b);bar.append(b)})}
+v.onended=()=>{const s=ORDRE[ORDRE.indexOf(film)+1];if(film!=='sceller'&&s)aller(s,0,true);else{go.hidden=false;go.textContent='▶ Revoir';go.onclick=()=>{go.onclick=depart;aller('intro',0,true)}}};
+v.onclick=()=>$('#pause').click();$('#pause').onclick=e=>{if(!go.hidden)return;const on=!v.paused;on?v.pause():jouer();$('#pause').classList.toggle('on',on)};
+$('#son').onclick=e=>{v.muted=!v.muted;e.currentTarget.classList.toggle('on',!v.muted)};
+$('#lent').onclick=e=>{v.playbackRate=e.currentTarget.classList.toggle('on')?.35:1};
+$('#lang').onclick=e=>{const lit=!v.paused,t=v.currentTime;lang=lang==='fr'?'en':'fr';e.currentTarget.textContent=lang==='fr'?'English':'Français';vu='';if(film==='intro')aller('intro',t,lit);else legende()};
+$('#ligne').onclick=e=>{const r=$('#ligne').getBoundingClientRect(),[i,,d]=ou();v.currentTime=debut(film,i)+(e.clientX-r.left)/r.width*(d-.05);legende()};
+const ple=$('#plein');if(!document.fullscreenEnabled)ple.hidden=true;ple.onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();$('#cadre').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
+(function f(){requestAnimationFrame(f);if(v.dataset.f)legende()})();aller('intro',0,false)}
+</script></body></html>
