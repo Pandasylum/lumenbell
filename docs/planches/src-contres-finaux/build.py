@@ -14,7 +14,8 @@ def page(n,subs,fin,ancre):
     i=s.index('<head>')+6;return s[:i]+PRE+s[i:]
 P={}
 AVANT="const GF1=LB.foudre.make("
-P[3]=page(3,[(AVANT,rd('contres.js')+"\n"+AVANT)]+(eval(rd('accroches3.py')) if rd('accroches3.py') else []),rd('page3.js'),'applyLang();LB.loop.add(loop);')
+P[3]=page(3,[(AVANT,rd('outils.js')+rd('contres3.js')+"\n"+AVANT)]+(eval(rd('accroches3.py')) if rd('accroches3.py') else []),rd('page3.js'),'applyLang();LB.loop.add(loop);')
+P[4]=page(4,[("const FD2=LB.foudre.make('255,232,170');",rd('outils.js')+rd('contres4.js')+"const FD2=LB.foudre.make('255,232,170');")]+eval(rd('accroches4.py')),rd('page4.js'),'LB.menu.show(false);applyLang();')
 if len(sys.argv)>2:
     d=Path(sys.argv[2]);d.mkdir(exist_ok=True,parents=True)
     for n in P:(d/f'ch{n}.html').write_text(P[n],encoding='utf-8')

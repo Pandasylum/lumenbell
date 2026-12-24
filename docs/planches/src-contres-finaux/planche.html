@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Contres finaux, avant et après : chapitre III</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Contres finaux, avant et après</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#121318;color:#eeebe6;font:16px/1.35 "Alegreya Sans",system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 #vue{flex:1;min-height:0;position:relative}#vue iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}#att{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a9abb0;z-index:2;background:#121318}#att[hidden]{display:none}
@@ -9,13 +9,14 @@ button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4
 .sep{width:14px}#tl{height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}#tl div{position:relative;height:6px;background:#23262e;width:100%}#tl i{display:block;height:100%;background:#c9ced3;width:0}#tl s{position:absolute;top:-3px;height:12px;min-width:3px;background:#7d828c}#tl s.o{background:#ffd58a}
 #ge span{border:1px solid #3b3f49;border-radius:14px;padding:3px 11px;color:#a9abb0;cursor:pointer}#ge span.o{border-color:#7a6232;color:#ffd58a}#ge span.on{background:#c9ced3;border-color:#c9ced3;color:#121318}#ge span.o.on{background:#ffd58a;color:#2a1c08}
 #ph{margin:4px 0 0;max-width:110ch}#ps{color:#a9abb0;margin-left:auto;font-variant-numeric:tabular-nums}
-@media(max-height:520px){#ph{display:none}body{font-size:13px;line-height:1.25}#ge span{padding:1px 8px}button{min-height:34px;padding:2px 9px}#tl{height:20px}.r{margin-top:4px;gap:5px}.sep{width:6px}}
+/* téléphone couché : l'image prend la hauteur, la barre reste dessous, le reste passe à droite */
+@media(max-height:520px){body{font-size:13px;line-height:1.25;display:grid;grid-template-columns:minmax(0,1fr) 186px;grid-template-rows:minmax(0,1fr) 24px;column-gap:8px;padding:0 max(8px,env(safe-area-inset-right)) max(2px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}#b{display:contents}#vue{grid-column:1;grid-row:1}#tl{grid-column:1;grid-row:2;height:24px;padding-left:8px}#d{grid-column:2;grid-row:1/3;overflow:auto;padding-top:6px}#ph,.sep{display:none}.r{margin-top:0;gap:4px}#bo{width:100%}#bo button{width:100%;text-align:left;min-height:32px;padding:2px 9px}#d>.r:last-child>button{min-height:36px;padding:2px 6px;width:calc(50% - 2px)}#ge{min-height:38px;align-content:center}#ge span{display:none}#ge span.on{display:block;border:0;background:none;color:#eeebe6;padding:0}#ge span.o.on{background:none;color:#ffd58a}#ps{margin-left:0}}
 </style></head><body>
 <div id="vue"><div id="att">Chargement du combat</div></div>
-<div id="b"><div id="tl" role="slider" aria-label="Instant" tabindex="0"><div><i></i></div></div><div class="r" id="ge"></div><p id="ph"></p>
-<div class="r"><span class="r" id="bo" style="margin:0"></span><span class="sep"></span><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Pause</button><button data-m="l">Ralenti</button><span id="ps"></span></div></div>
+<div id="b"><div id="tl" role="slider" aria-label="Instant" tabindex="0"><div><i></i></div></div><div id="d"><div class="r" id="ge"></div><p id="ph"></p>
+<div class="r"><span class="r" id="bo" style="margin:0"></span><span class="sep"></span><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Pause</button><button data-m="l">Ralenti</button><span id="ps"></span></div></div></div>
 <script>
-const PAGES={3:"@@3@@"};
+const PAGES={3:"@@3@@",4:"@@4@@"};
 /* gestes : [début, fin, nom, or = la lumière du Veilleur] */
 const SC=[
 {n:3,k:'egares',nom:"Égarés, rage",av:[[0,.5,'La lanterne se charge',1],[1.25,1.32,'Foudre'],[1.42,1.98,'Répliques']],
@@ -29,13 +30,22 @@ const SC=[
  ph:"La lumière court sous terre, monte dans le tronc et le fend de l'intérieur. Elle sort par les yeux et la gueule."},
 {n:3,k:'cerf',nom:"Cerf, dernier assaut",av:[[0,.5,'La lanterne se charge',1],[.9,.97,'Foudre'],[1.24,1.7,'Deux répliques'],[2.3,4.6,'Sa mort, inchangée']],
  ge:[[.12,.4,"Sa harde prend l'ambre",1],[.4,.9,'Elle revient de derrière le Veilleur',1],[.9,1.1,'Un cerf le heurte'],[1.24,1.45,'Puis deux'],[1.58,1.9,'Puis tous'],[2.3,4.6,'Sa mort, inchangée']],
- ph:"Les cerfs fantômes de son ultime changent de camp. Ils passent derrière le Veilleur et chargent leur maître."}];
+ ph:"Les cerfs fantômes de son ultime changent de camp. Ils passent derrière le Veilleur et chargent leur maître."},
+{n:4,k:'reflets',nom:'Sentinelle, rage 1',av:[[0,1.2,'La lanterne se charge',1],[1.5,1.6,'Foudre'],[1.66,2.2,'Répliques'],[1.85,5,'La rosace tombe, inchangée']],
+ ge:[[0,.86,"Les douze reflets prennent l'ambre",1],[.9,1.5,'Ils se jettent sur elle',1],[1.5,1.64,'Premier choc'],[1.66,2.12,'Trois vagues'],[2.16,2.4,'Tous les derniers'],[2.4,5,'La rosace tombe, inchangée']],
+ ph:"Elle avait volé ses reflets au Veilleur. Sa lanterne les lui rend : ils se tournent tous vers elle et la frappent."},
+{n:4,k:'rosace',nom:'Sentinelle, ultime',av:[[0,1.2,'La lanterne se charge',1],[1.5,1.62,'Foudre'],[1.66,2.4,'Répliques'],[2.62,6.4,'Sa mort, inchangée']],
+ ge:[[.12,.95,'Les éclats se relèvent',1],[.95,1.28,"La rosace s'allume",1],[1.28,1.5,'Elle se brise'],[1.5,2.1,'Sur elle, en cinq volées'],[2.1,2.6,'Les éclats retombent'],[2.62,6.4,'Sa mort, inchangée']],
+ ph:"Les éclats de la rosace remontent se remettre en place. Elle s'allume comme en plein jour, puis se brise une seconde fois, sur la Sentinelle."},
+{n:4,k:'lune',nom:'Grand Blanc, ultime',av:[[0,1.2,'La lanterne se charge',1],[1.5,1.62,'Foudre'],[1.66,2.4,'Répliques']],
+ ge:[[0,.62,'Le trait part vers la lune',1],[.62,1.1,'La lune se rallume',1],[1.1,1.5,'Son ventre brille'],[1.5,1.7,'Un morceau le perce'],[1.72,1.9,'Un deuxième'],[1.94,2.4,'Le dernier'],[2.5,3.4,'La lune refroidit']],
+ ph:"Il a mangé trois morceaux de lune. La lanterne rallume ce qui reste : les trois morceaux s'allument dans son ventre et le percent, un par un."}];
 const $=s=>document.querySelector(s),F={};let i=0,on=true,t=0,vit=1,stop=false,last=0,att=false,G=[];const LEN=()=>(F[SC[i].n]&&F[SC[i].n].sc||{})[SC[i].k]||4;
-async function ouvre(n){if(F[n])return;const f=F[n]={},b=Uint8Array.from(atob(PAGES[n]),c=>c.charCodeAt(0)),h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),e=document.createElement('iframe');e.title='Le combat';e.srcdoc=h;f.el=e;$('#vue').appendChild(e)}
-addEventListener('message',e=>{const d=e.data;if(!d||!d.cfi)return;const f=F[d.cfi];if(!f)return;if(d.pret){f.sc=d.scenes;f.pret=1;$('#att').hidden=true;att=false;bandeau()}else{att=false;if(d.err){$('#att').hidden=false;$('#att').textContent='Erreur : '+d.err}}});
-const dessine=()=>{const f=F[SC[i].n],L=LEN();$('#tl i').style.width=t/L*100+'%';$('#ps').textContent=t.toFixed(2).replace('.',',')+' s / '+L.toFixed(1).replace('.',',')+' s';G.forEach(g=>g[4].classList.toggle('on',t>=g[0]&&t<g[1]));if(f&&f.pret){att=true;f.el.contentWindow.postMessage({cfp:SC[i].k,v:t,on},'*')}};
+async function ouvre(n){if(F[n])return;const f=F[n]={},b=Uint8Array.from(atob(PAGES[n]),c=>c.charCodeAt(0)),h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(),e=document.createElement('iframe');e.title='Le combat';e.srcdoc=h;f.el=e;e.style.visibility='hidden';$('#vue').appendChild(e)}
+addEventListener('message',e=>{const d=e.data;if(!d||!d.cfi)return;const f=F[d.cfi];if(!f)return;if(d.pret){f.sc=d.scenes;f.pret=1;att=false;bandeau()}else{att=false;if(d.err){$('#att').hidden=false;$('#att').textContent='Erreur : '+d.err}}});
+const dessine=()=>{const f=F[SC[i].n],L=LEN();for(const n in F)if(F[n].el)F[n].el.style.visibility=+n===SC[i].n?'visible':'hidden';$('#att').hidden=!!(f&&f.pret);$('#tl i').style.width=t/L*100+'%';$('#ps').textContent=t.toFixed(2).replace('.',',')+' s / '+L.toFixed(1).replace('.',',')+' s';G.forEach(g=>g[4].classList.toggle('on',t>=g[0]&&t<g[1]));if(f&&f.pret){att=true;f.el.contentWindow.postMessage({cfp:SC[i].k,v:t,on},'*')}};
 const bandeau=()=>{const s=SC[i];G=(on?s.ge:s.av).map(g=>g.slice());$('#ph').textContent=on?s.ph:'Le contre actuel : la grande foudre.';$('#ge').innerHTML='';const d=$('#tl div');d.querySelectorAll('s').forEach(e=>e.remove());G.forEach(g=>{const p=document.createElement('span');p.textContent=g[2];if(g[3])p.className='o';p.onclick=()=>{t=g[0];dessine()};$('#ge').appendChild(p);g[4]=p;const m=document.createElement('s');if(g[3])m.className='o';m.style.left=g[0]/LEN()*100+'%';m.style.width=(g[1]-g[0])/LEN()*100-.2+'%';d.appendChild(m)});document.querySelectorAll('#bo button').forEach((b,j)=>b.classList.toggle('on',j===i));$('[data-m=a]').classList.toggle('on',!on);$('[data-m=b]').classList.toggle('on',on);dessine()};
-SC.forEach((s,j)=>{const b=document.createElement('button');b.textContent=s.nom;b.onclick=()=>{i=j;t=0;ouvre(s.n);bandeau()};$('#bo').appendChild(b)});
+SC.forEach((s,j)=>{const b=document.createElement('button');b.textContent=s.nom;b.onclick=()=>{i=j;t=0;att=false;ouvre(s.n);bandeau()};$('#bo').appendChild(b)});
 $('#b').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;if(m==='a'||m==='b'){on=m==='b';if(!stop)t=0;bandeau()}else if(m==='p'){stop=!stop;b.classList.toggle('on',stop)}else{vit=vit===1?.3:1;b.classList.toggle('on',vit!==1)}});
 {const va=e=>{const r=$('#tl').getBoundingClientRect();t=Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width))*LEN();dessine()};let tir=false;const T=$('#tl');T.onpointerdown=e=>{tir=true;T.setPointerCapture(e.pointerId);va(e)};T.onpointermove=e=>{if(tir)va(e)};T.onpointerup=T.onpointercancel=()=>{tir=false};T.onkeydown=e=>{const k={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(k){t=Math.max(0,Math.min(LEN()-.01,t+k));dessine()}}}
 /* une image à la fois : la suivante attend que la page ait fini de dessiner */
