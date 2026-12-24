@@ -7,7 +7,7 @@ pierres:"Partie 2, armure ouverte. Bloquer, bloquer, bloquer, à trois rythmes d
 bras:"Partie 2. Sauter, bloquer. Les bras de l'Umbryn plongent dans les dalles, courent dessous et ressortent aux pieds du Veilleur. Un autre s'abat d'en haut. Contre : trait de lumière dans l'œil.",
 oeil:"Partie 2. Bloquer, ne rien faire. Il griffe une fois, puis l'œil de sa poitrine s'ouvre en grand et les bras viennent flairer le Veilleur sans le toucher. Un appui les ferait serrer ; immobile, ils se retirent. C'est la mécanique du silence de la phase I, qui s'approche.",
 rayon:"Partie 2. Marteler. Une tête de bête sort de sa poitrine ouverte et crache un rayon qui pousse sans s'arrêter. Chaque appui le repousse d'un cran. Contre : le rayon rentre au fond de la gueule et la lumière éclate dans l'œil de sa poitrine. Le même revient à la fin de l'ultime, plus long.",
-rappel:"Difficile seulement : bloquer, bloquer, sauter. L'anneau revient une deuxième fois, par en dessous, avant que la chaîne ne fauche.",
+rappel:"Partie 1, Difficile seulement : bloquer, sauter, tenir. Le sort du Normal, au même rythme, puis un geste de plus. L'anneau a filé derrière le Veilleur : le Roi tire, la chaîne se lève et l'anneau tourne autour de lui pour l'enchaîner à son tour. On tient, la garde l'empêche de serrer. Contre : la chaîne se déroule et la lumière la remonte jusqu'à son poing.",
 rage1:"Rage de la partie 1. Cinq gestes : bloquer, sauter, ne rien faire, bloquer, bloquer. Il passe sa chaîne autour de l'échauguette, l'arrache et la fait tourner ; l'armure s'entrouvre et les bras de l'Umbryn en sortent pour la première fois. Contre : la foudre. Sa cuirasse éclate aux flancs, une pointe de l'épaulière casse, la robe s'ouvre sur la jambe. Facile : deux gestes. En Difficile, elle revient une fois.",
 rage2:"Rage de la partie 2. Cinq gestes : bloquer, bloquer, sauter, tenir, bloquer. Le rempart entier se lève et tourne autour de lui. Contre : la foudre ; deux tentacules sont tranchés, la cuirasse ne tient plus que par le haut. Facile : deux gestes. En Difficile, elle revient une fois.",
 ultime:"Ultime. Il monte devant la lune et boit la lumière de la tour. Bloquer, sauter, ne rien faire, bloquer, marteler. En finish, une tête de bête sort de sa poitrine et crache toute cette lumière : chaque appui la repousse. Contre final : le rayon rentre dans la gueule, puis la foudre. Il retombe, la chaîne à la main ; la cinématique de la porte suit.",
@@ -29,23 +29,34 @@ const tourne=(t,a,w,C,r)=>{const f=a+w;return[C[0]+Math.cos(f)*r,C[1]+Math.sin(f
 const anneauG=(c,p,q,a)=>VH.anneau(c,p[0],p[1],q||17,a||0);
 const flouA=(c,t,f,n)=>{for(let i=n;i>0;i--){const p=f(t-i*.018);c.save();c.globalAlpha*=.1+.12*(1-i/n);VH.anneau(c,p[0],p[1],17,0);c.restore()}};
 /* moment : [t0 début, tl lâcher, th impact, tb repos au sol] */
-const planAnneau=(dif)=>()=>{const t0=.95,tl=2.05,T1=2.35,T1b=dif?3.45:0,tf=dif?4.35:3.45,T2=dif?4.95:4.05,c0=T2+.75,h=c0+.55,x=592,o=(dif?3.3:0);
+const planAnneau=(dif)=>()=>{const t0=.95,tl=2.05,T1=2.35,tf=3.45,T2=4.05,H0=T2+1.5,H1=H0+1.2,c0=dif?H1+.45:T2+.75,h=c0+.55,x=592;
  const w=t=>{const u=t-t0;return -PI/2-u*u*4.6-u*2.2},C=X=>{const p=X.pr;return[p[0]-6,p[1]-52]};
  const ring=(t,X)=>{const G=RS.geo(X.Pt(t),t+3);if(t<tl){const q=ez(S01(t,t0-.35,.5)),k=tourne(t,w(Math.max(t,t0)),0,C(G),92),r=[G.pr[0]-20,GY-4];return[lp(r[0],k[0],q),lp(r[1],k[1],q),k[2]]}
    const g=[GARDE[0]+26,GARDE[1]-10],s=ring0;if(t<T1){const u=S01(t,tl,T1-tl);return[lp(s[0],g[0],u),lp(s[1],g[1],u*u*.3+u*.7)-26*Math.sin(PI*u),1]}
-   const re=T1b?T1b:tf-.35;if(T1b&&t<T1b){/* il repart en arrière, plonge et revient par en dessous */const u=S01(t,T1,T1b-T1),P=[[g[0],g[1]],[430,250],[520,470],[GARDE[0]+24,GARDE[1]+44]],b=bz([P[0],P[1],[560,500],P[3]],u<.62?ez(u/.62)*.62:lp(.62,1,Math.pow((u-.62)/.38,1.6)));return[b[0],Math.min(b[1],GY+4),1]}
-   const a=T1b||T1,A=T1b?[GARDE[0]+24,GARDE[1]+44]:g;if(t<a+.55){const u=(t-a)/.55;return[A[0]+70*u,Math.min(HYs,A[1]-120*u+ (HYs-A[1]+120)*u*u),1]}
-   const p0=[A[0]+70,HYs],r1=[470,HYs];if(t<tf-.05){return[lp(p0[0],r1[0],ez(S01(t,a+.55,tf-.6-a))),HYs,1]}
+   const A=g;if(t<T1+.55){const u=(t-T1)/.55;return[A[0]+70*u,Math.min(HYs,A[1]-120*u+ (HYs-A[1]+120)*u*u),1]}
+   const p0=[A[0]+70,HYs],r1=[470,HYs];if(t<tf-.05){return[lp(p0[0],r1[0],ez(S01(t,T1+.55,tf-.6-T1))),HYs,1]}
    if(t<T2+.35){const u=S01(t,tf-.05,T2+.35-tf+.05);return[lp(r1[0],20,u*u*.55+u*.45),HYs,1]}
+   if(dif&&t<H1+.5){const q=tour(t,ang(t));return[q[0],q[1],q[2]]}
+   if(dif){const u=ez(S01(t,H1+.5,.6)),q=tour(H1+.5,0);return[lp(q[0],G.pr[0]-60,u),lp(q[1],HYs,u*u),1]}
    return[lp(20,G.pr[0]-60,ez(S01(t,T2+.35,.7))),HYs-30*Math.sin(PI*S01(t,T2+.35,.7)),1]};let ring0=null;
- return{id:dif?'rappel':'anneau',g:dif?'Difficile':'Partie 1 · armure close',lab:dif?"L'anneau revient":"L'anneau du Lié",len:h+3.6,base:R0,bl:dif?()=>1:null,beats:[{k:'tap',t:T1,p:[GARDE[0]+8,GARDE[1]-8]},...(dif?[{k:'tap',t:T1b,p:[GARDE[0]+6,GARDE[1]+36]}]:[]),{k:'saut',t:T2}],contre:{t:c0,hit:h,sansT:1,P:X=>X.G.pr},sec:[[T1,7],[T1b||-9,7],[T2,4],[h,8]],
- K:[[0,{}],[.5,{}],[t0-.1,{ch:0,nx:78,ny:-240,rot:.06,x}],[t0+.1,{ch:0,nx:56,ny:-312}],[tl-.25,{nx:62,ny:-318,rot:.2,rb:-.12,hx:-150,hy:-214,x:x+18}],[tl,{nx:-34,ny:-252,rot:-.34,rb:.22,hx:-90,hy:-180,x:x-26},'vif'],[T1+.2,{nx:-30,ny:-226,rot:-.28}],...(dif?[[T1b-.45,{nx:70,ny:-170,rot:.12,rb:0,x:x}],[T1b-.05,{nx:-30,ny:-190,rot:-.3,rb:.2,x:x-30},'vif']]:[]),[tf-.55,{nx:92,ny:-170,rot:.2,rb:-.1,x:x+6,hx:-140,hy:-220}],[tf-.1,{nx:104,ny:-190,rot:.24,x:x+10}],[T2-.12,{nx:-44,ny:-140,rot:-.42,rb:.26,x:x-34},'vif'],[T2+.35,{nx:-46,ny:-146,rot:-.36,x:x-34}],[c0+.3,{nx:-10,ny:-170,rot:-.12,rb:0,x:x-20}],[h,{nx:0,ny:-176,rot:-.06}],...subirR(h,x-20)],
+ /* Difficile : l'anneau passé derrière lui se lève et s'enroule. ang : angle de l'anneau (PI à gauche, au-delà il passe derrière lui) ; la chaîne déjà posée va de 0, côté Roi, jusqu'à lui.
+    tour(t,a) : point de la spire, [x, y, profondeur] ; elle monte du sol, se resserre sans toucher la garde, puis se desserre et se déroule */
+ const lev=t=>ez(S01(t,T2+.55,H0-T2-.55)),ang=t=>t<H1?PI+TAU*(.5*ez(S01(t,H0-.5,.5))+S01(t,H0-.12,H1-H0+.12)):(PI+TAU*1.5)*(1-ez(S01(t,H1,.5))),
+ tour=(t,a)=>{const q=lev(t)*(1-.75*S01(t,H1,.5)),m=Math.sin(a),R=lp(165,lp(136,118,S01(t,H0,1)),lev(t))+70*S01(t,H1,.5)+2.5*Math.sin(t*31)*S01(t,H0,.2)*(1-S01(t,H1,.1));return[HX+6+Math.cos(a)*R,lp(HYs,HY-56+m*24-17*(a/TAU-.5),q),m]},
+ noue=t=>dif&&t>=T2+.35&&t<H1+.5;
+ /* la chaîne nouée, d'un seul côté de lui : devant large, derrière fine et sombre */
+ const spire=(c,t,X,dev)=>{const a=ang(t),n=Math.max(6,Math.ceil(a/.12)),A=X.G.pr,B=tour(t,0),k=lev(t);let L=[];const sort=()=>{if(L.length>1)CD.maillons(c,L,dev?7.8:5.6,dev?.48:.2,k<.2?{sol:HYs+2}:{});L=[]};
+   if(dev){const M=[lp(A[0],B[0],.5),lp(A[1],B[1],.5)+34-28*S01(t,H0-.3,.4)+30*S01(t,H1,.3)],P=[];for(let i=0;i<=26;i++){const u=i/26,v=1-u;P.push([v*v*A[0]+2*u*v*M[0]+u*u*B[0],Math.min(HYs,v*v*A[1]+2*u*v*M[1]+u*u*B[1]+Math.sin(u*9-t*26)*2*Math.sin(PI*u))])}X.CH=P;CD.maillons(c,P,7.4,.46,{sol:HYs+2})}
+   for(let i=0;i<=n;i++){const p=tour(t,a*i/n);if(p[2]>=-.02===dev)L.push([p[0],p[1]]);else{if(L.length)L.push([p[0],p[1]]);sort()}}sort();
+   const p=X.A;if((p[2]>=-.02)===dev){anneauG(c,p,18*(1+.28*p[2]*k),Math.cos(ang(t))*.25*k);if(!dev){c.save();c.globalAlpha*=.42;c.strokeStyle=T('ombre',.04);c.lineWidth=9;c.beginPath();c.ellipse(p[0],p[1],14,9,0,0,TAU);c.stroke();c.restore()}}};
+ return{id:dif?'rappel':'anneau',g:dif?'Difficile':'Partie 1 · armure close',lab:dif?"L'anneau se referme":"L'anneau du Lié",len:h+3.6,base:R0,bl:dif?()=>1:null,beats:[{k:'tap',t:T1,p:[GARDE[0]+8,GARDE[1]-8]},{k:'saut',t:T2},...(dif?[{k:'tenir',from:H0-.05,t:H1}]:[])],contre:{t:c0,hit:h,sansT:1,P:X=>X.G.pr},sec:[[T1,7],[T2,4],[dif?H0:-9,5],[h,8]],
+ K:[[0,{}],[.5,{}],[t0-.1,{ch:0,nx:78,ny:-240,rot:.06,x}],[t0+.1,{ch:0,nx:56,ny:-312}],[tl-.25,{nx:62,ny:-318,rot:.2,rb:-.12,hx:-150,hy:-214,x:x+18}],[tl,{nx:-34,ny:-252,rot:-.34,rb:.22,hx:-90,hy:-180,x:x-26},'vif'],[T1+.2,{nx:-30,ny:-226,rot:-.28}],[tf-.55,{nx:92,ny:-170,rot:.2,rb:-.1,x:x+6,hx:-140,hy:-220}],[tf-.1,{nx:104,ny:-190,rot:.24,x:x+10}],[T2-.12,{nx:-44,ny:-140,rot:-.42,rb:.26,x:x-34},'vif'],[T2+.35,{nx:-46,ny:-146,rot:-.36,x:x-34}],...(dif?[[T2+.6,{nx:-40,ny:-150,rot:-.3}],[H0-.3,{nx:84,ny:-236,rot:.2,rb:-.1,x:x+8,hx:-150,hy:-226}],[H0+.35,{nx:98,ny:-222,rot:.26,x:x+16}],[H0+.7,{nx:80,ny:-214,rot:.17,x:x+6}],[H1-.1,{nx:104,ny:-226,rot:.29,x:x+20}],[H1+.25,{nx:40,ny:-190,rot:-.16,rb:.1,x:x-8},'out']]:[]),[c0+.3,{nx:-10,ny:-170,rot:-.12,rb:0,x:x-20}],[h,{nx:0,ny:-176,rot:-.06}],...subirR(h,x-20)],
  decor:decR(0),geo(t,X){geoR(t,X);if(!ring0){ring0=[0,0];ring0=ring(tl-.0001,X)}X.A=ring(t,X)},
  vis(t,X){return X.P.ch<.5&&t>.6&&t<h+1.1},
- lie(c,t,X){const p=X.A,G=X.G,tn=t<tl,sol=p[1]>HYs-8,m=tn?8*(1-S01(t,t0,.6))*4:sol?70:t<T1?-14:26;if(t>tl-.4&&t<T1||T1b&&t>T1b-.3&&t<T1b||t>tf&&t<T2+.3)flouA(c,t,s=>s<tl-.02&&t>=tl?ring0:ring(s,X),6);X.CH=chaineR(c,G.pr,p,m,t,HYs);anneauG(c,p,18,sol?0:.2)},
+ lie(c,t,X){const p=X.A,G=X.G,tn=t<tl,sol=p[1]>HYs-8,m=tn?8*(1-S01(t,t0,.6))*4:sol?70:t<T1?-14:26;if(t>tl-.4&&t<T1||t>tf&&t<T2+.3)flouA(c,t,s=>s<tl-.02&&t>=tl?ring0:ring(s,X),6);X.CH=chaineR(c,G.pr,p,m,t,HYs);anneauG(c,p,18,sol?0:.2)},
  dos(c,t,X){if(this.vis(t,X)&&t<tl&&X.A[2]<0)this.lie(c,t,X)},boss:bossR(()=>({})),
- mil(c,t,X){if(this.vis(t,X)&&(t>=tl||X.A[2]>=0))this.lie(c,t,X);/* la chaîne râpe la dalle */if(t>tf&&t<T2+.3){for(let i=0;i<5;i++)LB.fx.gerbe(c,X.A[0]+18+i*46,HYs,(t*4+i*.21)%1,6,40,i%2?'#d9c4f6':'#ffd58a',i+3)}CD.bouffee(c,X.A[0]+60,HYs+2,t-tf-.1,120,34,41,{vx:-160,dur:.9})},
- dev(c,t,X){if(t>c0&&t<h+.12&&X.CH)court(c,X.CH.slice().reverse(),(t-c0)/(h-c0),t,1.2)}}};
+ mil(c,t,X){if(noue(t))spire(c,t,X,false);else if(this.vis(t,X)&&(t>=tl||X.A[2]>=0))this.lie(c,t,X);/* la chaîne râpe la dalle */if(t>tf&&t<T2+.3){for(let i=0;i<5;i++)LB.fx.gerbe(c,X.A[0]+18+i*46,HYs,(t*4+i*.21)%1,6,40,i%2?'#d9c4f6':'#ffd58a',i+3)}CD.bouffee(c,X.A[0]+60,HYs+2,t-tf-.1,120,34,41,{vx:-160,dur:.9})},
+ dev(c,t,X){if(noue(t)){spire(c,t,X,true);/* le fer frotte sur la garde */if(t>H0&&t<H1)for(let i=0;i<4;i++){const p=tour(t,.25+i*.75);LB.fx.gerbe(c,p[0],p[1],(t*2.4+i*.27)%1,6,46,'#ffd58a',i+2)}}if(t>c0&&t<h+.12&&X.CH)court(c,X.CH.slice().reverse(),(t-c0)/(h-c0),t,1.2)}}};
 
 /* ---- la traversée ---- */
 const pTraverse=()=>{const a=1.35,H0=2.15,H1=3.15,r=3.5,T2=4.4,c0=5,h=5.45,x=596,x1=498;
