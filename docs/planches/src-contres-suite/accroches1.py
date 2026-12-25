@@ -11,6 +11,7 @@
 ("const e=t>T.foudre&&t<T.foudre+.07?.3:0;","const e=!CFK.on&&t>T.foudre&&t<T.foudre+.07?.3:0;"),
 ("const angAt=t=>{let v=reduce?0:sway(t);","const angAt=t=>{const f=CFK.bat&&CFK.bat(t);if(f!=null&&CFK.bat)return f;let v=reduce?0:sway(t);"),
 ("function bellAng(){","function bellAng(){const f=CFK.bat&&CFK.bat(R.time);if(f!=null&&CFK.bat)return f;"),
+("DEF.cadre(c,t,CAM,S);BEL3.draw","DEF.cadre(c,t,CAM,S);if(CFK.on){/* la secousse ne découvre jamais le bord du décor */const G_=LB.grands,v_=CFK.uu-CFK.cloche.IMP,z_=1+.045*G_.sm(G_.w(v_,-.02,.06))*(1-G_.sm(G_.w(v_,.7,1.8)));c.translate(480,300);c.scale(z_,z_);c.translate(-480,-300)}BEL3.draw"),
 ("vieBeff(c,t);c.restore();cloche(c,bellAng(),Q.s,L.clo);","vieBeff(c,t);c.restore();const cb=CFK.bat&&CFK.on;if(cb)CFK.cloche.fondCloche(c,CFK.uu);cloche(c,bellAng(),Q.s,L.clo);if(cb)CFK.cloche.surCloche(c,CFK.uu,bellAng());"),
 ("  DYN.cam(R,3);\n","  DYN.cam(R,3);if(CFK.on)CFK[CFK.k].cam(ctx,CFK.uu);\n"),
 # décor abîmé (degats1.js)
