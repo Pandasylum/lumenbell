@@ -14,23 +14,23 @@ Comment lire :
 
 ### Tes réponses du 25 décembre au soir
 
-| N° | Sujet | **[DÉCIDÉ]** |
+| | Sujet | **[DÉCIDÉ]** |
 |---|---|---|
-| 1 | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. Les trois phrases sont validées (partie 10). |
-| 2 | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
-| 3 | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
-| 4 | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » |
-| 5 | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. « On peut aussi recup nos PV par arrivé de lumen », et même tous, « en facile c'est certain ». |
+| A | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. Les trois phrases sont validées (partie 10). |
+| B | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
+| C | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
+| D | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » |
+| E | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. « On peut aussi recup nos PV par arrivé de lumen », et même tous, « en facile c'est certain ». |
+| F | Les PV du Veilleur | Rien entre les parties 1 et 2. Ils remontent au début de la partie 3 : « C'est le dernier combat, on va pas l'offrire non plus ». |
+| G | Le final selon la difficulté | Mêmes huit coups partout ; fenêtres et PV propres à chaque difficulté. |
+| H | Les pièges | Un entre chaque tableau, donc cinq. |
+| I | La montée en Difficile | Les rages du Difficile de chaque boss, avec sa mécanique propre quand elle existe. |
+| J | Le final : facile ou dur ? | « Très cinématique plus que dur ». D'après ta règle, on reprend donc à la partie 1. |
+| K | Le fantôme vaincu | Il nous « valide » : il acquiesce et reprend sa place dans le tableau. |
 
 ### Ce qui reste à trancher
 
-| N° | Question | Ma recommandation | Pourquoi |
-|---|---|---|---|
-| 18 | Les PV du Veilleur remontent-ils au début de chaque partie ? | Oui. Entre 1 et 2, le Premier nous rend notre lumière en se relevant. Entre 2 et 3, il nous couvre et tombe. | Les autres chapitres ne soignent pas entre deux parties. Mais ici on refait tout depuis la partie 1 : en Difficile, 24 PV et quatre rages avant les huit coups, avec 3 PV. |
-| 19 | La partie 3 est-elle la même dans les trois difficultés ? | Mêmes huit coups, même mise en scène, mêmes annonces longues. On garde les fenêtres et les PV de chaque difficulté. | Tout égaliser contredit la règle commune et rendrait le Facile plus dur qu'ailleurs. Ce sont les annonces longues qui la rendent douce. |
-| 21 | Combien de pièges ? | Cinq, un entre deux tableaux. Trois en Facile. | Onze épreuves sans soin, puis tout à refaire : assez long. |
-| 22 | En Difficile, que veut dire « les anciens Veilleurs jouent leurs sorts de Difficile » dans la montée ? | Le jeu tire dans leurs **rages du Difficile** (la rage 2) quand elles existent. Aucun geste ajouté. | Les sorts de la montée viennent des rages et ultimes, et ta règle dit qu'un geste de Difficile ne s'ajoute jamais là. |
-| 23 | Le final est-il « facile » ou « dur » ? C'est ce qui décide de la reprise. | Très lisible et facile, donc reprise à la partie 1 en Normal et en Difficile. En Facile, reprise à la partie 3. À confirmer en jouant. | Le Facile est une exception à ta règle : refaire trois parties y serait trop long pour ceux qui l'ont choisi. |
+Plus rien de bloquant. Il reste les petits points ci-dessous, et les sorts, que tu choisiras aux planches.
 
 ### Les petits, que j'applique si tu ne dis rien
 
@@ -105,7 +105,8 @@ Règles à tenir :
 - Le fantôme du Veilleur sort du tableau, pâle, lanterne éteinte. Il nous regarde.
 - Son géant se lève derrière lui, en ombre froide : la silhouette du boss, un seul détail coloré. Notre esprit reste en lumière chaude. « le fantôme de l'ancien veilleur avec l'ombre de son géant derrière ? Telle notre esprit ? »
 - Le fantôme fait le geste, le géant frappe.
-- Notre esprit brise l'ombre, jamais le fantôme. Libre, lanterne rallumée, il rentre dans son tableau.
+- Notre esprit brise l'ombre, jamais le fantôme. Libre, lanterne rallumée, il nous « valide » : il acquiesce et reprend sa place dans le tableau.
+- **[PROPOSÉ]** Il hoche la tête une seule fois, lentement, sans un mot. La toile se fige sur ce regard. Au final, c'est le même fantôme qui revient poser sa main sur notre esprit : on sait déjà qu'il est de notre côté.
 
 **[PROPOSÉ]**
 - Le Veilleur monte seul, le joueur ne dirige pas la marche. Le jeu n'a qu'un bouton.
@@ -139,6 +140,22 @@ Quatre points à garder pour ce jour-là :
 - Le nuage de rouille était une rage de l'Ancien ; c'est aujourd'hui un sort simple.
 - Le Scribe n'a qu'une rage, d'où le Grand Blanc en second sort.
 
+### La mécanique du boss, en Difficile
+
+**[DÉCIDÉ]** Le fantôme reprend la mécanique du Difficile de son boss, si elle existe. Elle existe pour les six. **[PROPOSÉ]** Elle termine le sort tiré, un seul geste de plus :
+
+| Tableau | Sa mécanique du Difficile | Le joueur |
+|---|---|---|
+| Colosse | le double lancer de chaîne (C1, pont) | bloque une fois de plus |
+| Ancien de Rouille | la chaîne qui suit la vague (C2, Lame de fond) | un geste de plus après la vague |
+| Cerf | l'essaim de lucioles à la fin du sort (C3) | tient |
+| Scribe de givre | le souvenir arraché après le dernier coup (C4) | ne fait rien, il l'absorbe |
+| Désenchaîné | l'armure cède au dos, puis à l'épaule (C5) | perce deux fois |
+| Dragon | l'anneau du Lié se referme sur nous (C6) | tient |
+
+- Ta règle du 24 décembre dit qu'un geste du Difficile ne s'ajoute jamais à une rage. La montée devient la seule exception, parce que les rages y sont courtes.
+- Si le sort tiré demande déjà de tenir, la mécanique ne doit pas enchaîner un second tenir sans laisser le dôme se recharger (1,5 s, règle commune).
+
 ### Annonce, raté, contre
 
 **[PROPOSÉ]**
@@ -151,7 +168,7 @@ Quatre points à garder pour ce jour-là :
 
 **[DÉCIDÉ]** Plusieurs pièges entre les tableaux, dont une marche qui tombe, à esquiver. La tour teste si on a « les prérequis », et la montée monte en puissance.
 
-**[PROPOSÉ]** Cinq pièges (n° 21), toujours les mêmes et dans le même ordre. Un geste appris chacun, de plus en plus serrés :
+**[DÉCIDÉ]** Un entre chaque tableau, donc cinq. **[PROPOSÉ]** Toujours les mêmes et dans le même ordre. Un geste appris chacun, de plus en plus serrés :
 
 | Entre | Le piège | Annonce | Geste |
 |---|---|---|---|
@@ -162,7 +179,7 @@ Quatre points à garder pour ce jour-là :
 | V et VI | deux marches se dérobent, puis la bourrasque revient | les mêmes signes, plus proches | sauter, sauter, tenir |
 
 - Raté : 1 PV, et on continue. Un piège ne se rejoue pas. Pas de contre, ce n'est pas un ennemi.
-- Facile : les trois premiers seulement.
+- Facile : les cinq aussi, avec les fenêtres du Facile. Les deux derniers n'y gardent que leur premier geste.
 - « Feintes de l'escalier » est lu comme « pièges ». Aucun faux signe : un piège tient toujours ce qu'il annonce.
 - Une marche tombée le reste. Après une défaite, tout revient, puisqu'on repart du bas.
 - La chaîne est celle du Premier, que l'Umbryn tire : on la reconnaît dans ses mains à la phase suivante. Il faut pour cela que l'escalier tourne autour du puits ; la planche ne le montre pas encore.
@@ -176,8 +193,8 @@ Quatre points à garder pour ce jour-là :
 |---|---|---|---|
 | PV du Veilleur | 6 | 4 | 3 |
 | Contres pour finir | 6 | 6 | 6 |
-| Sorts | allégés, moins d'éléments | normaux | **[DÉCIDÉ]** leurs sorts de Difficile ; le sens exact est au n° 22 |
-| Pièges | 3 | 5 | 5 |
+| Sorts | allégés, moins d'éléments | normaux | **[DÉCIDÉ]** leurs rages du Difficile, avec la mécanique du boss |
+| Pièges | 5, simplifiés | 5 | 5 |
 | Rage, ultime | aucun | aucun | aucun |
 
 - C'est un écart à la règle commune des PV (8 / 10 / 14). Il devra être écrit dans la décision et dans la table des boss.
@@ -350,7 +367,7 @@ Trois points à corriger, le jour des planches :
 | Rages, à | 3 PV | 5 PV | 8 PV, puis 5 |
 | Ultime, à | 1 PV | 1 PV | 1 PV |
 
-En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un ultime » : la seconde vient de la règle commune, et reste à inventer aux planches. **[À TRANCHER n° 18]** Les PV du Veilleur remontent au début de chaque partie, et après chaque défaite.
+En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un ultime » : la seconde vient de la règle commune, et reste à inventer aux planches. **[DÉCIDÉ]** Les PV du Veilleur ne remontent pas entre les parties 1 et 2, comme dans les autres chapitres. Ils remontent au début de la partie 3, et après chaque défaite.
 
 À la reprise de la partie 1, la possession ne se rejoue pas. L'arche, les bannières, la margelle et les chaînes redeviennent comme au début de la partie 1.
 
@@ -402,9 +419,9 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - Le final est donc facile, mais perdable. C'est un calcul, où tous les coups se valent ; à vérifier en jouant.
 - **Le rythme du cinéma** : aucune coupure, aucun écran entre la partie 2, les huit coups et le choix. Gestes larges, un seul danger à la fois, une vraie respiration après chaque couleur. Aucun coup ne s'enchaîne avec le suivant avant que le joueur ait vu ce qu'il vient de gagner.
 - **Coup 8 raté** : même règle. L'attaque se lit plus longtemps que les autres : c'est une récompense, pas un piège.
-- **Facile, Normal, Difficile** (n° 19) : huit coups partout, on ne retire pas un Veilleur. Seules changent les fenêtres, la durée des tenirs, le nombre d'appuis pour marteler (4 / 6 / 8) et les PV du Veilleur (6 / 4 / 3). Pas de mécanique de plus en Difficile.
+- **Facile, Normal, Difficile** [DÉCIDÉ] : huit coups partout, on ne retire pas un Veilleur. Seules changent les fenêtres, la durée des tenirs, le nombre d'appuis pour marteler (4 / 6 / 8) et les PV du Veilleur (6 / 4 / 3). Pas de mécanique de plus en Difficile.
 - **Défaite 3 [DÉCIDÉ]**, la règle : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » « La P1 » est lu comme la partie 1 de la phase III, pas le bas de l'escalier.
-- **[PROPOSÉ]** (n° 23) Le final est fait pour être très lisible et facile :
+- **[DÉCIDÉ]** « Très cinématique plus que dur » : on reprend donc à la partie 1. **[PROPOSÉ]** Une exception en Facile :
 
 | Tombé en partie 3 | Facile | Normal | Difficile |
 |---|---|---|---|
@@ -604,7 +621,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 
 **[PROPOSÉ]** L'ordre que la Direction t'a proposé (dessins communs, puis les phases en parallèle, puis les cinématiques), avec un changement. Les phases ne peuvent pas toutes se dessiner en parallèle : la partie 1 de la phase III reprend les attaques de la phase II, et la partie 3 reprend les fantômes de la phase I.
 
-1. **Tes réponses** aux points 18, 19 et 21 à 23, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
+1. **Ta liste** de sorts de la montée. Titre de la phase III au projet Lore.
 2. **Dessins communs** : fantômes et géants en ombre, pièges de l'escalier, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
 3. **Un essai de fluidité sur le Redmi**, avec la forme finale et l'esprit ensemble. Les dessins du C7 coûtent de 14 à 57 ms par image pour l'Umbryn et jusqu'à 100 ms pour la salle et le Premier (serveur sans carte graphique, notes du projet). Rien n'est mesuré sur téléphone. Mieux vaut le savoir avant de tout dessiner.
 4. **Phase I et phase II**, en parallèle.
@@ -631,7 +648,7 @@ Rien n'a été modifié ailleurs. À corriger quand tu le demandes :
 | `2026-12-25-c7-combats.md` | le portrait et le trône détruits coup par coup | selon tes réponses n° 6 et 7 |
 | `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, et la montée si le souffle du dragon est gardé |
 | `GRAMMAIRE-SORTS.md` | « ça pèse sur lui » : tenir | depuis le C5, un poids sur le dôme se lit « bloquer » ; pour faire tenir, la matière passe par-dessus ou tourne autour |
-| `2026-12-24-c5-c7-difficile.md` | un geste de Difficile jamais en rage ni en ultime | selon ta réponse n° 22 |
+| `2026-12-24-c5-c7-difficile.md` | un geste de Difficile jamais en rage ni en ultime | une exception pour la montée : le fantôme finit son sort par la mécanique du Difficile de son boss |
 | `2026-12-25-c7-combats.md` | un seul piège dans la montée | plusieurs, voir `2026-12-25-c7-reponses.md` |
 | Planche des portraits | un élément sort du cadre, et une toile « copie » pour les feintes | c'est le fantôme qui sort ; plus de copie |
 
