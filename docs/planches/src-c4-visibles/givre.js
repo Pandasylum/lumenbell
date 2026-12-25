@@ -7,6 +7,8 @@ function nappe(){return LB.cacheLayer(1300,380,c=>{c.translate(E,-196);const r=r
   /* une pellicule de glace sur tout le bois : on voit encore les planches dessous ; nuages de givre plus blancs par endroits */
   c.save();c.beginPath();c.rect(-E,YF+1,1300,400);c.clip();c.fillStyle=T('glace',.66,.44);c.fillRect(-E,YF,1300,400);
   for(let i=0;i<130;i++){const a=r()*PI2,d=Math.pow(r(),.8)*980,x=O_[0]+Math.cos(a)*d,v=O_[1]+Math.sin(a)*d*.8;if(v>TFOND-3||v<-260)continue;const w=60+r()*130,h=12+r()*26,L=[];for(let j=0;j<11;j++){const g=j/11*PI2,z=.65+.6*r();L.push(q(x+Math.cos(g)*w*z,v+Math.sin(g)*h*z))}lisse(c,L,1);c.fillStyle=T('neige',.7+.3*r(),.1+.13*(1-d/1000));c.fill()}c.restore();
+  /* au bord du fond, vu en biais : une croûte continue, en petites lames */
+  for(let i=0;i<120;i++){const x=-760+i*13+r()*9,v=TFOND-4-r()*16;lame(c,x,v,(r()<.5?0:Math.PI)+(r()-.5)*.9,26+r()*40,5+r()*5,.2+.5*r())}
   /* le givre s'épaissit dans les joints des planches : bourrelet, son ombre dessous */
   for(const V of [306,240,172,102,30,-44,-120,-200]){let x=-760;while(x<760){const l=60+r()*170,H=[],B=[];for(let j=0;j<=8;j++){const z=Math.sin(Math.PI*j/8);H.push(q(x+l*j/8,V+(4+5*r())*z));B.push(q(x+l*j/8,V-(3+4*r())*z))}const L=H.concat(B.reverse());poly(c,L.map(p=>[p[0],p[1]+2]),'rgba(3,14,36,.4)');lisse(c,L,1);c.fillStyle=T('neige',.93,.72);c.fill();x+=l+10+r()*70}}
   /* quelques grandes fougères de glace : une tige courbe, des barbes qui raccourcissent vers la pointe */

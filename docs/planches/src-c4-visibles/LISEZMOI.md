@@ -6,7 +6,7 @@
 |---|---|---|
 | `fente.js` (`FT`) | commun | une seule fois, dans `shared/js/23-fx-kit.js` (même dessin que `EL.fente` des contres) |
 | `aileron.js` (`TOU`) | P3, lune avalée, 3,35 à 4,95 s | remplace `tour` ; taille, hauteur et ligne de mer viennent de la même distance |
-| `deferlantes.js` (`DF`) | P1, dernier assaut | dessiné avant `gaps` ; la trace vit dans `F.casse` |
+| `deferlantes.js` (`DF`) | P1, dernier assaut | dessiné avant `gaps` ; la trace vit dans `F.casse` ; `annonce` et `saute` remplacent les éclairs et l'étoile qui annoncent chaque crevasse (même instant, même place), et la nappe de glace s'éteint en fondu |
 | `givre.js` (`GT`) | intro, plan 3 | pièce `giv`, peinte sous les feuilles, la main et l'encrier |
 | `glace.js` (`GF`) | intro, plan 4 | l'ombre du requin passe sous le Veilleur |
 
