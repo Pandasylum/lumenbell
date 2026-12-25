@@ -44,7 +44,7 @@ const bras=(c,W,ou)=>{for(const b of BS){const Z=courbe(b,W);if(!Z)continue;if(!
  x.save();x.beginPath();g.concat(h).forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0],p[1]));x.closePath();x.clip();peint(x,b,Z);
  const e2=Math.min(N_-1,k+3),p=[Z.O[k*2],Z.O[k*2+1]],q=[Z.O[e2*2],Z.O[e2*2+1]],G=x.createRadialGradient(p[0],p[1],2,p[0],p[1],Math.max(8,Math.min(30,Math.hypot(q[0]-p[0],q[1]-p[1]))));G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');x.globalCompositeOperation='destination-in';x.fillStyle=G;x.fillRect(p[0]-1200,p[1]-1200,2400,2400);x.restore();
  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(TB,0,0);c.restore()}};
-D2.extirpe=(c,W)=>{const e=E(),f=eff(e),K=D2.cageK;if(!K)return;const base=c.getTransform(),inv=base.inverse(),M=K.m;
+D2.extirpe=(c,W)=>{if(W.t>2.5)cuit(NV,W.TX,W.G);const e=E(),f=eff(e),K=D2.cageK;if(!K)return;const base=c.getTransform(),inv=base.inverse(),M=K.m;
  {const g=mo(0,30);W.gl(c,g[0],g[1],34+18*f,'120,244,236',.12+.2*f)}
  /* le barreau cassé, le passage est libre : elle passe devant l'épave, bras compris */bras(c,W,1);};
 /* ---- la rupture : le corps éclate en morceaux, qui partent de leur vraie place et découvrent ce qu'il y avait dessous ---- */
@@ -62,7 +62,9 @@ const tole=(c,q,X,G,u)=>{const v=u-q.d,H_=k=>HZ(q.n,k);if(v<0)return;const ox=q.
  if(f>0){c.save();c.clip();c.fillStyle='#6d3428';c.fillRect(-90,-90,180,180);c.drawImage(EP,X0-q.x,Y0-q.y,LW,LH);c.restore()}
  else{/* le dos : tôle nue, une nervure, la lueur de la brèche sur un bord */c.fillStyle='#4a2420';c.fill();c.save();c.clip();c.fillStyle='#34181a';c.fillRect(-90,q.r*.12,180,90);c.fillStyle='#6b3a2e';c.fillRect(-90,-q.r*.22,180,q.r*.13);c.fillStyle='rgba(120,226,220,.35)';c.beginPath();c.moveTo(-90,q.r*.95);c.lineTo(90,q.r*.45);c.lineTo(90,90);c.lineTo(-90,90);c.fill();c.restore()}
  c.restore()};
-D2.eclate=(c,NV,X,G,t,tete)=>{const u=t-3.5;if(u<0||u>1)return;if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49);/* sa cloche de tête quitte l'image : la vraie prend sa place */g.globalCompositeOperation='destination-out';for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]]){g.save();g.translate(a,b);NV.mettre(g,{nom:'tete'},{x:X-73,y:G-169,r:-.6,sx:1.06,sy:1.06});g.restore()}}finally{ctx=o}}
+/* l'image éclatée se prépare une seconde avant, une seule fois : rien à cuire à l'instant du choc */
+const cuit=(NV,X,G)=>{if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx,on=D2.cageOn;D2.cageOn=0;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49);/* sa cloche de tête quitte l'image : la vraie prend sa place */g.globalCompositeOperation='destination-out';for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]]){g.save();g.translate(a,b);NV.mettre(g,{nom:'tete'},{x:X-73,y:G-169,r:-.6,sx:1.06,sy:1.06});g.restore()}}finally{ctx=o;D2.cageOn=on}}};
+D2.eclate=(c,NV,X,G,t,tete)=>{const u=t-3.5;if(u<0||u>1)return;cuit(NV,X,G);
  if(u<.1)c.drawImage(EP,X+X0,G+Y0,LW,LH);eclat_(c,X,G,u);
  /* la cloche de tête, entière, est chassée par le coup ; les tôles partent chacune à son instant, poussées dehors, puis tombent */
  if(u<.5&&tete)tete();for(const q of TO)tole(c,q,X,G,u)};
