@@ -27,8 +27,8 @@
 ("const k=lueur(u)*sm(w(u,.5,.9)),e=cl(sec(u,T.coups,1)),pl=","const k=(CFK.on?0:1)*lueur(u)*sm(w(u,.5,.9)),e=cl(sec(u,T.coups,1)),pl=(CFK.on?0:1)*"),
 # le décor garde les coups (src-contres-finaux/degats3.js, validé), le feu y prend
 ("let L={},SIG='',spr={},AV=null;","const D3_=()=>CFK.D3||(CFK.D3=CFK.degats3({bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C}));let L={},SIG='',spr={},AV=null;"),
-("function lay(c,key,x0,y0,x1,y1,paint,F){","function lay(c,key,x0,y0,x1,y1,paint,F){if(CFK.deg)key+='#'+CFK.deg;"),
-("const M=L[mk_],u=F.u","const M=L[mk_+(CFK.deg?'#'+CFK.deg:'')],u=F.u"),
+("function lay(c,key,x0,y0,x1,y1,paint,F){","function lay(c,key,x0,y0,x1,y1,paint,F){if(CFK.deg||CFK.dur)key+='#'+CFK.deg+(CFK.dur?'d':'');"),
+("const M=L[mk_],u=F.u","const M=L[mk_+(CFK.deg||CFK.dur?'#'+CFK.deg+(CFK.dur?'d':''):'')],u=F.u"),
 ("arbre(c,x,w,b,l,C.wA,{","D3_().coupe(c,x,w,b,l,D3_().brule(x)?D3_().noir(C.wA):C.wA,{"),
 ("pa:i%2,rim:.34,vei:4,w:1})","pa:i%2,rim:.34,vei:4,w:1},arbre)"),
 ("arbre(c,x,w,b,l,C.wB,{","D3_().coupe(c,x,w,b,l,D3_().brule(x)?D3_().noir(C.wB):C.wB,{"),
@@ -64,4 +64,9 @@
 ("lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1}","lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=(CFK.bras?.001:.5)?'torn':1}"),
 ("grow:1,trail:.6,vein:.4,antN:ANT_REST,","grow:1,trail:.6,vein:.4,antN:CFK.bois_?null:ANT_REST,"),
 ("function boisTombe(v){return","function boisTombe(v){if(CFK.bois_)return CFK.bois_(v,ANTW,{x:AX(v),y:AY(v),rot:AR(v)});return"),
+# Égarés, rage 2 : l'arbre du bord du chemin (Difficile) tombe, sa souche reste
+("  bois(c,[[272,196,17],[240,180,12],","  CFK.arbT={M,bois};bois(c,[[272,196,17],[240,180,12],"),
+("  if(brk)o.branch(c,tr);if(o.baie)","  if(CFK.arbre7)CFK.arbre7(c);if(brk)o.branch(c,tr);if(o.baie)"),
+# Cerf, rage 1 : c'est le bras de la Souche, au sol, qui prend feu et roule
+("function armDown(c,k){return","function armDown(c,k){if(CFK.on&&(CFK.k==='cerf1'&&CFK.u>=.3||CFK.k==='cerf2'||CFK.k==='cerf'))return;return"),
 ]

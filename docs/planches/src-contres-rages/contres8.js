@@ -77,7 +77,7 @@ const halo=(c,x,y,r,k,a,b)=>{if(k<.01)return;const G=c.createRadialGradient(x,y,
  cles:[[0,26,-106,-1.4,-.04,.3,1,96],[.2,10,-92,-.6,-.12,.5,1.6,92],[.42,54,-80,.12,.24,1.2,3.4,140,1],[1.0,55,-79,.1,.26,1.1,3,146],[1.3,30,-92,-.5,.06,.6,2,134],[9,28,-106,-1.4,0,.3,1,130]]};
  CFK.fin={E,lampe:u=>ESP.bout(E,u,6),
  derriere(c,u){if(ESP.vie(E,u)>0)ESP.corps(c,u,E)},
- devant(c,u,T,L,S){const v=ESP.vie(E,u);if(v<=0)return;EL.lien(c,L,u+.1,E);const b=this.lampe(u);halo(c,b[0],b[1],210,.8*v*sm(w(u,.1,.4)));EL.lumiere(c,b[0]+160,b[1],.7*v*sm(w(u,.25,.5)),700,'255,220,150')}};}
+ devant(c,u,T,L,S){const v=ESP.vie(E,u);if(v<=0)return;EL.lien(c,L,u+.1,E);const b=this.lampe(u);halo(c,b[0],b[1],170,.5*v*sm(w(u,.1,.4)));EL.lumiere(c,b[0]+160,b[1],(.26+.5*Math.exp(-Math.max(0,u-.42)*5))*v*sm(w(u,.25,.5)),700,'255,220,150');if(CFK.finDents)CFK.finDents(c,u,b)}};}
 /* ========== les rages du C4 : l'arme de soleil seule, tenue par la lumière de sa lanterne. Un coup, une pièce ôtée, une entaille chaude au sol ==========
    P : le point touché (la blessure que le jeu garde) ; loc : ce qui touche, dans le repère de l'arme ; an, ou : sens des débris ; SO : l'entaille au sol [x0, x1, y, hauteur] ; bois : planches du ponton */
 {const h=1.5;

@@ -59,4 +59,32 @@
 ("function souffle(c,T,N,x0,y0){","function souffle(c,T,N,x0,y0){if(CFK.tete_)N=CFK.tete_(N);"),
 ("function robeAv(c,s,T,P,a,N,tour,pt){","function robeAv(c,s,T,P,a,N,tour,pt){if(CFK.robe_)N=CFK.robe_(N);"),
 ("function robeAp(c,s,T,N){","function robeAp(c,s,T,N){if(CFK.robe_)N=CFK.robe_(N);"),
+# la membrure du mur que l'esprit arrache à la rage 1 de l'Ancien (contres2r.js) : la vraie pièce du décor, le bordé qu'elle tenait part avec elle, la brèche reste élargie
+("K.membrures.forEach((x,i)=>(st&&x===946)||membrure(c,x,24,","K.membrures.forEach((x,i)=>{if(!CFK.nu_||x!==400)return (st&&x===946)||membrure_(x,i);c.save();c.clip(CFK.memb.reste);membrure_(x,i);c.restore()});function membrure_(x,i){return membrure(c,x,24,"),
+("60+i,{nu:x===150||x===286}));","60+i,{nu:x===150||x===286})}"),
+("  function fond(c){const t=rt,st=etat();c.save();fenetre(c,VG,HA,VU[st]-VG,","  CFK.rangs=VIR;const murA=c=>{const sv=VIR.map(v=>[v.g0,v.g]);CFK.nu_=1;try{VIR.forEach(v=>{if(v.a){v.g0=v.a[0];v.g=v.a[1]}});mur(0)(c)}finally{CFK.nu_=0;VIR.forEach((v,i)=>{[v.g0,v.g]=sv[i]})}};\n  function fond(c){const t=rt,st=etat(),ar_=CFK.memb&&CFK.memb.parti(mur(0)),VG_=ar_?350:VG;c.save();fenetre(c,VG_,HA,VU[st]-VG_,"),
+("E.lointain(c,t,'c',VG,VU[st]);c.restore();bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);\n    pan(c,st)}","E.lointain(c,t,'c',VG_,VU[st]);c.restore();if(ar_)bande(c,'c-murGA',murA,0,G0+8,XL,MI[0]);else bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);\n    pan(c,st);if(ar_)CFK.memb.tient(c)}"),
+# Voix, rage 2 : les trois reflets du Veilleur sont redessinés à chaque image (contres2v.js), au lieu de trois poses figées
+("ctx.drawImage(pas[i](),-120,-226,260,260)","ctx.drawImage(CFK.on&&CFK.refl?CFK.refl():pas[i](),-120,-226,260,260)"),
+("function assaut(M,e,v,j){","function assaut(M,e,v,j){CFK.qui=j;"),
+("else if(sp==='cri'){const Q=FRZ.dome;if(k>=0&&","else if(sp==='cri'){const Q=FRZ.dome;if(!CFK.on&&k>=0&&"),
+# naissance du Phare : la Sans-Fond s'extirpe (contres2n.js). L'horloge de la scène attend 1,9 s juste avant la rupture, puis tout reprend comme avant
+("  if(t<BU){NV.dessineEpave(c,t);","  if(t<BU){const ex_=CFK.exE&&CFK.exE();if(ex_!=null&&ex_!==false)CFK.exEpave(c,TX,G);NV.dessineEpave(c,t);if(ex_!=null&&ex_!==false)c.restore();"),
+(".25+.45*sg(t,1.6,1.9));dehors(c,t)}",".25+.45*sg(t,1.6,1.9));if(ex_!=null&&ex_!==false)CFK.extirpe(c,{C0,G,TX,gl,RB,corps:g=>monstreP(g,t,P,true),bras:g=>{const B=corpsB(t);CFK.exB(B,t);B.y=Math.min(B.y,CFK.exY.y-4);B.def=defD(B);brasT(g,0,B,t,P);brasT(g,1,B,t,P);return(X,Y)=>mondeB(B,X,Y)}});else dehors(c,t)}"),
+("{const B=corpsB(t);B.def=defD(B);const o=t<4.05?.15","{const B=corpsB(t);if(CFK.exB)CFK.exB(B,t);B.def=defD(B);const o=CFK.exO&&CFK.exO()||t<4.05?CFK.exO&&CFK.exO()?CFK.exO():.15"),
+("x=lp(x,TX-150,k);y=lp(y,G-60,k)}","const z_=CFK.exT!=null?1-ez(sg(t,BU,.35)):0;x=lp(x,lp(TX-150,TX-66,z_),k);y=lp(y,lp(G-60,G-158,z_),k)}"),
+("b.i===2||b.i===3?-b.s*-1:b.s*-1,t,b.ph,on,cu)","b.i===2||b.i===3?-b.s*-1:b.s*-1,t+(CFK.exT||0),b.ph,on,cu)"),
+("NV.corps(c,0,0,RB,t+20,1,GU(t),{rot:B.rot,def:B.def,bras:enCage","NV.corps(c,0,0,RB,t+20+(CFK.exT||0),1,CFK.exG?CFK.exG(GU(t),t):GU(t),{rot:B.rot,def:B.def,bras:enCage"),
+("if(t>=BU)CFX.eclair(c,.35*(1-sg(t,BU,.5)));CFX.air(c,t);return sh}","if(t>=BU)CFX.eclair(c,.35*(1-sg(t,BU,.5)));CFX.air(c,t);return sh+(CFK.exS?CFK.exS():0)}"),
+# la Sans-Fond, rages 1 et 2 redessinées : le contre du jeu se tait, le corps prend les gestes de la planche ; le Phare de pierre peut manquer au décor
+("const ici=()=>{const M=CK.cours();return M&&M.k===3&&S.form===2","const ici=()=>{if(CFK.sfa())return null;const M=CK.cours();return M&&M.k===3&&S.form===2"),
+("const tient=(s,h)=>{const M=ici();","const tient=(s,h)=>{if(CFK.sfa())return true;const M=ici();"),
+("const corps=(P,t)=>{const M=ici();if(!M)return;const u=t-M.t-M.h","const corps=(P,t)=>{const A_=CFK.sfa();if(A_)return A_.geste(P,CFK.u+t-gt);const M=ici();if(!M)return;const u=t-M.t-M.h"),
+("k=!FDC.ici()&&cu>=0","k=!CFK.sfa()&&!FDC.ici()&&cu>=0"),
+("    air(c,790,100,170+AX,316,k,.05,.36,q=>{q.save();q.translate(876,404);","    if(CFK.ph_)air(c,790,320,170+AX,96,k,.05,.36,q=>CFK.moignon(q));else air(c,790,100,170+AX,316,k,.05,.36,q=>{q.save();q.translate(876,404);"),
+("put(c,(pre||'r')+'-large',large","put(c,(pre||'r')+'-large'+(CFK.ph_?'b':''),large"),
+
+# Phare, rage 2 : le filet, ce sont les haubans du quai
+("  {const A=[40,-6],D=[236,-6],Q=[98,226];","  if(CFK.haub&&CFK.haub())CFK.haubR(c,LIS);else{const A=[40,-6],D=[236,-6],Q=[98,226];"),
+("bande(c,'r-coque',coque","bande(c,'r-coque'+(CFK.haub&&CFK.haub()?'h':''),coque"),
 ]
