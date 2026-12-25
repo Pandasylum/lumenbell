@@ -48,9 +48,13 @@ D2.extirpe=(c,W)=>{const e=E(),f=eff(e),K=D2.cageK;if(!K)return;const base=c.get
  {const g=mo(0,30);W.gl(c,g[0],g[1],34+18*f,'120,244,236',.12+.2*f)}
  /* le barreau cassé, le passage est libre : elle passe devant l'épave, bras compris */bras(c,W,1);};
 /* ---- la rupture : le corps éclate en morceaux, qui partent de leur vraie place et découvrent ce qu'il y avait dessous ---- */
-let EP=null;const Z=1.5,X0=-330,Y0=-330,LW=720,LH=420;
-D2.eclate=(c,NV,X,G,t)=>{const u=t-3.5;if(u<0||u>.62)return;if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49)}finally{ctx=o}}
- const O=[X-18,G-66],N=11;for(let r=1;r>=0;r--)for(let i=0;i<N;i++){const a0=i/N*TAU,a1=(i+1)/N*TAU,j=(k,s)=>(HZ(k%N,s)-.5)*.3,A=a0+j(i,3),B=a1+j(i+1,3),R0=r?70+34*HZ(i,5):0,R0b=r?70+34*HZ((i+1)%N,5):0,R1=r?520:70+34*HZ(i,5),R1b=r?520:70+34*HZ((i+1)%N,5),m=(A+B)/2,d=r?130:44,
-  f=1-sm(w(u,r?.1:.06,r?.34:.26));if(f<=0)continue;const v=(r?150:330)*(.75+.5*HZ(i,7+r)),e=(1-Math.exp(-u*5))/5,dx=Math.cos(m)*v*e*1.6,dy=Math.sin(m)*v*e*1.2+(r?170:330)*u*u,ro=(HZ(i,9+r)-.5)*(r?1.1:3)*u,p=[O[0]+Math.cos(m)*d,O[1]+Math.sin(m)*d];
-  c.save();c.globalAlpha*=f;c.translate(p[0]+dx,p[1]+dy);c.rotate(ro);c.translate(-p[0],-p[1]);c.beginPath();if(r){c.moveTo(O[0]+Math.cos(A)*R0,O[1]+Math.sin(A)*R0);c.lineTo(O[0]+Math.cos(A)*R1,O[1]+Math.sin(A)*R1);c.lineTo(O[0]+Math.cos(B)*R1b,O[1]+Math.sin(B)*R1b);c.lineTo(O[0]+Math.cos(B)*R0b,O[1]+Math.sin(B)*R0b)}else{c.moveTo(O[0],O[1]);c.lineTo(O[0]+Math.cos(A)*R1,O[1]+Math.sin(A)*R1);c.lineTo(O[0]+Math.cos(B)*R1b,O[1]+Math.sin(B)*R1b)}c.closePath();c.clip();c.drawImage(EP,X+X0,G+Y0,LW,LH);c.restore()}};
+/* la lumière qu'elle retenait sort d'un coup : à son plus fort, elle couvre le corps ; dessous, l'échange se fait, rien ne se fond */
+const eclat_=(c,X,G,u)=>{const k=sm(w(u,.015,.085))*(1-sm(w(u,.1,.34)));if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(X-10,G-118);c.scale(1,.8);const R=lp(270,350,w(u,0,.2)),g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(240,255,251,1)');g.addColorStop(.35,'rgba(196,250,243,1)');g.addColorStop(.62,'rgba(128,222,220,.97)');g.addColorStop(.8,'rgba(86,184,190,.6)');g.addColorStop(1,'rgba(60,150,160,0)');c.fillStyle=g;c.fillRect(-R,-R,R*2,R*2);c.restore()};
+let EP=null;const Z=1.5,X0=-330,Y0=-330,LW=720,LH=420,NX=6,NY=5,CX=44,CY=42;
+D2.eclate=(c,NV,X,G,t)=>{const u=t-3.5;if(u<0||u>.8)return;if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49)}finally{ctx=o}}
+ if(u<.1)c.drawImage(EP,X+X0,G+Y0,LW,LH);eclat_(c,X,G,u);
+ /* le torse part en morceaux pleins, chacun de sa place, plus vite près de la brèche ; ils retombent derrière le quai */
+ const O=[X-18,G-66],V=(i,j)=>[O[0]+(i-NX/2)*CX+20*(HZ(i+j*9,71)-.5),O[1]-24+(j-NY/2)*CY+20*(HZ(i+j*9,72)-.5)];
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const n=i+j*NX,P=[V(i,j),V(i+1,j),V(i+1,j+1),V(i,j+1)];if(HZ(n,73)>.5)P.splice(n%4,1);const p=[0,1].map(q=>P.reduce((m,a)=>m+a[q],0)/P.length),dx=p[0]-O[0],dy=p[1]-O[1],l=Math.hypot(dx,dy)||1,v=(300+330*HZ(n,74))*(1.25-Math.min(.6,l/260)),f=(1-Math.exp(-u*1.7))/1.7,z=1-sm(w(u,.3+.15*HZ(n,75),.66)),y=p[1]+dy/l*v*f-190*f+1150*u*u;if(z<=.02)continue;
+  c.save();c.translate(p[0]+dx/l*v*f*1.3,y);c.rotate((HZ(n,76)-.5)*9*u);c.scale(z,z);c.translate(-p[0],-p[1]);c.beginPath();P.forEach((a,k)=>c[k?'lineTo':'moveTo'](a[0],a[1]));c.closePath();c.clip();c.drawImage(EP,X+X0,G+Y0,LW,LH);c.restore()}};
 }

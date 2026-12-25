@@ -24,3 +24,4 @@ Au codage :
 - Gouffre : `D2.avale` et `D2.clape` remplacent le disque et l'anneau ; fermeture de la gueule sur 0,56 s, même départ.
 - Eau : `D2.houle` arrive avant chaque gerbe ; morceaux tombés à l'eau dans la mort. Miroirs : `D2.dec` écarte l'éclat du Veilleur (dessin et sorts).
 - Fissures au codage : `LB.fx.fente` et `LB.fx.casse` de `shared/js/23-fx-kit.js`, sans en recréer.
+- Seconde relecture : `D2.eclate` jette des morceaux pleins sous la lumière qui sort (plus de fondu) ; `D2.haut` et `D2.pied` gardent le rayon posé sur l'épaule du dôme ; la tête du Gouffre se resserre avec sa gueule (49-fond-gestes.js, clés après `z`) ; `D2.dec` sort les deux éclats du puits.

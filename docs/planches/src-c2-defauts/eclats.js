@@ -18,8 +18,9 @@ D2.lit=()=>{if(L.t===gt)return L.m;const e={},m={};for(const th of S.threats)if(
 const FO={};D2.force=(si,a)=>{const f=FO[si],n=!f||gt-f.t>.1||gt<f.t;FO[si]={a,t:gt,t0:n?gt:f.t0}};
 const feu=si=>{const l=D2.lit()[si],f=FO[si],k=f&&gt>=f.t&&gt===f.t?[f.a,gt-f.t0]:null;return k&&(!l||k[0]>l[0])?k:l};
 /* aucun éclat posé sur la tête du Veilleur : celui-là flotte plus haut, à gauche (le même décalage sert à l'orbe qui le traverse) */
-D2.dec=si=>{const s=SHARDS[si];return D2.on&&Math.abs(s.x-HX+6)<62&&s.y>GY-250?[-104,-74]:[0,0]};
-D2.eclat=(si,s)=>{if(s>30)s=30+(s-30)*.4;const c=ctx,P=F[si%5],o=si*1.7,ti=.95*Math.sin(rt*1.15+o),cx=Math.cos(ti)*(si%2?1:-1),l=feu(si),a=l?l[0]*l[0]*(3-2*l[0]):0,n=P.length,A0=c.globalAlpha,e=.13*Math.sin(ti)*(si%2?1:-1),X=p=>p[0]*cx*s,Y=p=>p[1]*s,tr=d=>{c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](X(p)+d*s,Y(p)+Math.abs(d)*.5*s));c.closePath()};
+/* ni deux éclats figés dans le puits : ils flottent de part et d'autre de sa voûte */
+D2.dec=si=>{const s=SHARDS[si];if(!D2.on)return[0,0];if(s.y>200&&s.y<270&&s.x>400&&s.x<530)return s.x<460?[-122,-152]:[92,-168];return Math.abs(s.x-HX+6)<62&&s.y>GY-250?[-104,-74]:[0,0]};
+D2.eclat=(si,s)=>{s=Math.min(s,18+(s-14)*.25);const c=ctx,P=F[si%5],o=si*1.7,ti=.95*Math.sin(rt*1.15+o),cx=Math.cos(ti)*(si%2?1:-1),l=feu(si),a=l?l[0]*l[0]*(3-2*l[0]):0,n=P.length,A0=c.globalAlpha,e=.13*Math.sin(ti)*(si%2?1:-1),X=p=>p[0]*cx*s,Y=p=>p[1]*s,tr=d=>{c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](X(p)+d*s,Y(p)+Math.abs(d)*.5*s));c.closePath()};
  D2.P=P.map(p=>[p[0]*cx,p[1]]);
  /* la tranche cassée, du côté qui se tourne vers nous */const E=e+(e<0?-.045:.045);
  for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n],y=((q[0]-p[0])*cx+.4*(q[1]-p[1]))*(cx<0?-1:1);c.globalAlpha=A0*(.62+.3*a);c.fillStyle=a>.02&&i%2?(y>0?'#8f6fd0':'#4a3580'):(y>0?V[2]:V[0]);c.beginPath();c.moveTo(X(p),Y(p));c.lineTo(X(q),Y(q));c.lineTo(X(q)+E*s,Y(q)+Math.abs(E)*.5*s);c.lineTo(X(p)+E*s,Y(p)+Math.abs(E)*.5*s);c.closePath();c.fill()}
