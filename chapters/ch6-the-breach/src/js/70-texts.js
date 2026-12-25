@@ -1,9 +1,11 @@
 /* ---------- textes ----------
-   Mots du Chapitre VI validés par Kevin (docs/decisions/2026-12-22-lore-c6.md, § 3), repris tels quels. « À ÉCRIRE » : phases II et III, pas encore codées. Aucune phrase de défaite (décision du 23 déc.). */
+   Mots du Chapitre VI validés par Kevin (docs/decisions/2026-12-22-lore-c6.md, § 3), repris tels quels. « À ÉCRIRE » : phase II, pas encore codée. Aucune phrase de défaite (décision du 23 déc.). */
 const VIDE=()=>_('TO WRITE','À ÉCRIRE'),RIEN=()=>'';
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Prior','Le Doyen'),
     entree:()=>_('I must open this door. Go back where you came from, child.',"Cette porte, je dois l'ouvrir. Retourne d'où tu viens, petit."),fin:()=>_('Yes… I hear you.',"Oui… je t'entends."),dit:()=>_('Move! Let me open this door!',"Pousse-toi ! Laisse-moi ouvrir cette porte !"),mort:RIEN},
   2:{eye:()=>_('Phase II','Phase II'),boss:()=>_('Vharos, the Spectral King','Vharos, le Roi Spectral'),entree:VIDE,fin:VIDE,mort:RIEN},
-  3:{eye:()=>_('Phase III','Phase III'),boss:()=>'Nocthrys',entree:VIDE,fin:VIDE,mort:RIEN}};
+  3:{eye:()=>_('Phase III','Phase III'),boss:()=>'Nocthrys',
+    entree:()=>_('A dragon of obsidian spreads its wings over the ruins.',"Un dragon d'obsidienne déploie ses ailes sur les ruines."),passage2:()=>_('Take what you will of me. Only open it! Give! Give me everything!',"Prends ce que tu veux de moi. Mais ouvre-la ! Donne ! Donne-moi tout !"),
+    fin:()=>_('The obsidian falls, the voice goes silent. Only a kneeling old man remains, with his dark lantern.',"L'obsidienne tombe, la voix se tait. Il ne reste qu'un vieil homme à genoux et sa lanterne éteinte."),mort:RIEN}};
 function applyLang(){document.documentElement.lang=LB.lang.cur;$('retryBtn').textContent=_('Retry','Réessayer');$('skip').textContent=_('Skip ›','Passer ›');LB.wardSym();if(S.mode!=='menu')vies()}

@@ -15,8 +15,10 @@ if(PL.includes(6))une('D6.PX+lp(-545,-340,u)*s','D6.PX+lp(-545,185-D6.PX,u)*s');
 if(PL.includes(7))une("if(t1<COUPE[7]){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z+3,1,480,270],[COUPE[7],1.12,590,290]],t1,2);contreUl(c,1,t1-Z,t1+3);return}",'');
 une("[...S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}]]),Lx_(1,S6.LUMIERES_F())]","S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}],[S6.GARDIENS_F(),{}],[S6.LUMIERES_F(),{}]])");
 une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540");
-if(PL.includes(7))src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
-const LIEU_DE={7:'porte',8:'rempart1',9:'rempart1B',10:'rempart2'},US_DE={7:'doyen',8:'roi1',9:'roi1B',10:'roi2'};
+if(PL.includes(14)){const k=src.indexOf('if(t1<COUPE[14]){'),z=src.indexOf('return}',k);if(k<0||z<0)throw new Error('COUPE[14]');src=src.slice(0,k)+src.slice(z+7);
+  for(const x of [".5*choc(t,A,.18)",".98*Math.pow(1-cl((t1-COUPE[14]-.03)/.6),1.6)"])une("voile(c,'#efe0ff',"+x,"voile(c,'#efe0ff',LB.access.voile()*"+x)}
+src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
+const LIEU_DE={7:'porte',8:'rempart1',9:'rempart1B',10:'rempart2',12:'dalle',13:'dalle',14:'breche'},US_DE={7:['doyen'],8:['roi1'],9:['roi1B'],10:['roi2'],11:['selle'],12:['terre'],13:['terre','mons'],14:['doyen','terre','mons2']};
 /* ---- secoue l'arbre : une déclaration reste si son nom est cité par ce qui reste (prudent : un homonyme garde tout) ---- */
 const directs=n=>{const L=[];for(const st of n.type==='Program'||n.type==='BlockStatement'?n.body:n.type==='ForStatement'?[n.init]:/^For(Of|In)/.test(n.type)?[n.left]:[])if(st){if(st.type==='VariableDeclaration')L.push(...st.declarations.flatMap(d=>noms(d.id)));else if(st.type==='FunctionDeclaration')L.push(st.id.name)}return L};
 const ids=(n,o,out)=>{if(!n||typeof n.type!=='string')return;if(n.type==='Identifier'){out.add(n.name);return}
@@ -44,14 +46,14 @@ function garde(corps,racines,txt){/* corps : instructions d'un bloc ; rend le te
 // un objet { clé: … } dont on ne garde que certaines clés
 const filtre=(nom,clefs)=>{const A=acorn.parse('(()=>{'+src+'})()',{ecmaVersion:2022}),b=A.body[0].expression.callee.body.body;for(const st of b)if(st.type==='VariableDeclaration')for(const d of st.declarations)if(d.id.name===nom){const o=6;if(d.init.type==='ArrayExpression'){src=src.slice(0,d.init.start-o)+'{'+d.init.elements.map((x,k)=>clefs.includes(k)?k+':'+src.slice(x.start-o,x.end-o):0).filter(Boolean).join(',\n')+'}'+src.slice(d.init.end-o);return}
     src=src.slice(0,d.init.start-o)+'{'+d.init.properties.filter(p=>clefs.includes(p.key.name!=null?p.key.name:p.key.value)).map(p=>src.slice(p.start-o,p.end-o)).join(',')+'}'+src.slice(d.init.end-o);return}throw new Error(nom)};
-filtre('N',PL);filtre('RESTES',PL.map(k=>LIEU_DE[k]));filtre('USES',PL.map(k=>US_DE[k]));
+filtre('N',PL);filtre('RESTES',PL.map(k=>LIEU_DE[k]));filtre('USES',PL.flatMap(k=>US_DE[k]||[]));
 // P6 : ne cuire que les calques de ces plans
 if(Math.max(...PL)<8){let k=src.indexOf('  F.s0=plein(');src=src.slice(0,k)+src.slice(src.indexOf('\nreturn{V,raccord',k)).replace(/^\n/,'}\n').replace(/^/,'');src=src.replace("Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);",'').replace(";Q.luneR=lune(172)",'')}
 const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','voile','S'],txt);
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 const H=`/* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
-const SCENES_F=(()=>{const LC=[];const S6={${S6.map(x=>x==='carcasse'?'carcasse:VD.carcasse':x).join(',')}};
+const SCENES_F=(()=>{const LC=[];const S6={${S6.map(x=>({carcasse:'carcasse:VD.carcasse',VI:'VI:P3.restes.verre',JO:'JO:P3.restes.jour'})[x]||x).join(',')}};
 `;
 fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-y-scenes.js',H+g.txt+`
 const D_={${PL.map(k=>k+':'+(+/\bd:([\d.]+)/.exec('')||0)).join(',')}};

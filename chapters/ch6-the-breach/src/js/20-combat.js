@@ -63,7 +63,7 @@ function juger(){const F=S.f,t=hor(),pl=S.pl;
     else if(g.k==='ouv'&&!g.ouvert&&t>=g.from){if(F.rate||!dernier())g.res='passe';else{g.ouvert=1;g.fin=g.from+COMBAT.ouvre[S.dk]}}}}
 const immobile=()=>LB.feats.gesture('still');
 /* marteler : chaque appui repousse d'un cran, elle regagne entre deux ; sans appui elle revient, le bouclier se fend puis se brise */
-function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:M[F.grand?'fin':'base'][S.dk]}),dt=S.dt,rep=gt-m.der;V.L.n=m.n;
+function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:g.n||M[F.grand?'fin':'base'][S.dk]}),dt=S.dt,rep=gt-m.der;V.L.n=m.n;
   m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));V.k+=(m.but-V.k)*Math.min(1,dt/M.pas*1.6);V.fend=borne((rep-M.souple)/(M.brise-M.souple));
   if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');rateC(g);return}
   if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl)}}
@@ -116,7 +116,7 @@ const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
     if(S.hp<=0){v.pose='fall';v.k=gt-S.t0;return v}
     const M=F.mart&&!F.k&&S.mode==='play'?F.G.find(g=>g.k==='mart'):null;
     if(gt-S.hurtT<.42){v.pose='hurt';v.k=1-borne((gt-S.hurtT-.1)/.32);return v}
-    if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=-.035+.075*puissance(F.p.vif.L,t);return v}
+    if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=M.tire?-.13-.07*puissance(F.p.vif.L,t):-.035+.075*puissance(F.p.vif.L,t);return v}
     if(gt-F.cast<.55){v.pose='cast';v.k=1-doux((gt-F.cast-.3)/.25);return v}
     if(S.dome.t0!=null&&gt-S.dome.t0>=.06){v.pose='hold';return v}
     if(pl.s==='act'&&pl.g!=='dodge'){v.pose='block';v.k=Math.min(1,pl.t/LB.WATCHER_T.raise);v.bl=pl.t;v.act=LB.hero.dur('block').act;v.ba=1}

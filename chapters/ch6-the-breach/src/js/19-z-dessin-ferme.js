@@ -1,5 +1,5 @@
 /* ---------- ce que le jeu voit du dessin ---------- */
-const PLANS6={1:P1};
+const PLANS6={1:P1,3:P3};
 /* un coup reçu : l'éclat sur lui, et, si c'est le silence rompu, le trait de lumière de l'œil derrière la porte. d : secondes depuis le coup */
 const touche=(c,F,d)=>{if(d<0||d>.7)return;const P=[HX+14,HY-78];if(F.dos===1&&d<.34){const k=1-d/.34,E=[D6.PX,330];c.save();c.globalCompositeOperation='screen';c.globalAlpha=k;rai(c,E,Math.atan2(P[1]-E[1],P[0]-E[0]),Math.hypot(P[0]-E[0],P[1]-E[1])+30,5,17*k+3,.9,'196,140,255');c.restore()}impact6(c,P[0],P[1],d,1.1,71,PI);CD.choc(c,P[0],P[1],d,.9,7)};
 return{D6,touche,oublie(){for(const k in PART6)delete PART6[k]},scene:SCENES_F,PLANS:PLANS6,rendre,prepare,restes:{porte:()=>restes6([[PORTE_L(),{xc:740,xf:740}]]),gardiens:()=>restes6([[GARDIENS_F(),{}]])},
