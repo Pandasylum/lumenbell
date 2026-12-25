@@ -65,7 +65,7 @@ const PORTE6=()=>{const E=[0,.62],SOL=.76,FERME=1.75,X0=300,K=2.75,F_=381,HOR=33
  const baie_=c=>{c.beginPath();for(let i=0;i<=20;i++){const u=i/20,x=PH-D6.PW*u,y=190-164*Math.pow(1-Math.pow(1-u,1/.62),.8);i?c.lineTo(x,y):c.moveTo(x,y)}c.lineTo(D6.PX,400);c.lineTo(PH,400);c.closePath()};
  const yH=u=>190-164*Math.pow(cl(1-Math.pow(1-u,1/.62)),.8);
  return{coups:E,chute:SOL,force:2,geste:GE,fin:2.2,
- marque(c,d,X){const q=d-.34;if(q>0){/* la tour garde le coup : pierres enfoncées, joints ouverts */const x=846,y=250,u=S01(q,0,.12);for(const [L,w] of [[[[0,0],[14,-14],[14,-40],[27,-40],[27,-62]],4],[[[0,0],[-14,8],[-14,30],[-1,30],[-1,56]],4],[[[0,0],[16,4],[30,4],[30,24]],3.4],[[[0,0],[-12,-12],[-12,-34]],3]])fendu(c,L.map(p=>[p[0]+x,p[1]+y]),w,u)}if(d>SOL){if(this.xc==null)this.xc=X.Pt(X.t-d+SOL).x;cratere(c,this.xc,HYm+13,74,1021,S01(d,SOL,.16),{n:10})}},
+ marque(c,d,X){if(d>SOL){if(this.xc==null)this.xc=X.Pt(X.t-d+SOL).x;cratere(c,this.xc,HYm+13,74,1021,S01(d,SOL,.16),{n:10})}},
  porte:vol6([[0,0,0,0],[.3,70,-128,.62,'out'],[.42,66,-122,.5],[E[1],58,-104,.42,'in'],[SOL,0,0,0,'in']]),
  battant(c,d){const a=phi(d);if(a<=.004)return;const Lk=S01(d,-.12,.2)*(1-S01(d,FERME-.2,.2)),im=D6.F.p1,kx=im.width/(D6.W+2*D6.AI),ky=im.height/D6.H;
   /* derrière : rien que de la lumière */c.save();baie_(c);c.clip();const g=c.createLinearGradient(0,30,0,404);g.addColorStop(0,'#ffcf7a');g.addColorStop(.5,'#fff0c4');g.addColorStop(1,'#fffbea');c.fillStyle=g;c.fillRect(D6.PX-2,0,D6.PW+4,410);for(let i=0;i<9;i++){const x=D6.PX+D6.PW*H2(i,1031);poly(c,[[x-5,0],[x+9,0],[x+30,410],[x-22,410]],`rgba(255,${190+20*(i%3)},110,.22)`)}c.restore();
