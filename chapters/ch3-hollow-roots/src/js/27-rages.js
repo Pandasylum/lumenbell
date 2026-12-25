@@ -1,6 +1,6 @@
 /* ---------- rages du C3 : grammaire commune « la lune se voile » (planche validée c3-rages, 13 déc. 2026 ; docs/decisions/2026-12-13-c3-rages-spectaculaires.md) ----------
    À l'entrée d'une rage, la matière du boss prend la lune : la nuit tombe sur le décor (voile), on ne lit plus que le boss, ses menaces (sève, bougies)
-   et le Veilleur. Ce qui sort du sol s'annonce toujours de la même façon (groundTell). Le contre (foudre et tonnerre, réservés aux rages) lève le voile.
+   et le Veilleur. Ce qui sort du sol s'annonce toujours de la même façon (groundTell). Le contre (29-contres-finaux.js) lève le voile.
    Commun aux trois phases : voile (RG), broussaille en ruban (mkTangle, drawTangle), annonce du sol (groundTell), terre qui éclate (solImpact). Temps : RGT (06-tables.js). Dessin seul. */
 const RGc=(v,a,b)=>v<a?a:v>b?b:v,RGp=(t,a,b)=>RGc((t-a)/(b-a),0,1),RGs=u=>{u=RGc(u,0,1);return u*u*(3-2*u)},RGe=u=>1-Math.pow(1-RGc(u,0,1),3);
 function rndR(s){let x=(s*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
@@ -76,5 +76,5 @@ function solImpact(c,x,y,d,seed,k,gy){if(d<0||d>.8)return;k=k||1;const r=rndR(se
     c.strokeStyle='rgba(156,194,58,'+(.8*f*f)+')';c.lineWidth=1.6*k;c.stroke()}
   for(let i=0;i<3;i++){const g=RGe(Math.min(1,d/.5)),w=(50+30*i)*k*(.4+.8*g);c.fillStyle='rgba(42,32,20,'+(.45*f*(1-i*.25))+')';c.beginPath();c.ellipse(x+(i-1)*24*g,y-8-14*g*i,w,12+10*g,0,0,TAU);c.fill()}
   c.restore();eclats(c,x,y-4,d,Math.round(16*k),['#2a2014','#1b160e','#3a2b19',VE[2]],340*k,seed,gy==null?y+6:gy)}
-/* la foudre des contres de rage (LB.foudre, shared/js/26-foudre.js), teinte ambre comme en phase II */
+/* la charge du dernier assaut des Égarés (LB.foudre, shared/js/26-foudre.js), teinte ambre comme en phase II */
 const GF1=LB.foudre.make('255,232,170');

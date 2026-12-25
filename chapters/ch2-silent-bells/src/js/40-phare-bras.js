@@ -1,19 +1,28 @@
 /* ===== Entrée du Phare : les trois bras sortent de la brèche, chacun par son écart entre deux barreaux =====
-   Reprise du dessin fait pour la planche des contres (naissance du Phare), sans temps ajouté : les instants du jeu ne bougent pas.
+   Reprise du dessin fait pour la planche des contres (naissance du Phare), avec les trois poussées de la planche : la scène attend 1,9 s (Kevin, 25 déc., 10 h 37), les instants du jeu ne bougent pas.
    Chaque bras est une seule courbe, de sa racine sous la cloche jusqu'à la pointe. Quand elle tire, les barreaux ploient. */
 {const{TAU,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,RO=['#1a0d14','#43242a','#7d4238','#c98a66'];
-const EF=[[.12,.36]],D=1.9;
-const eff=e=>sm(w(e,.02,.3)),E=()=>.36*sm(w(RPR.tE,3.12,3.48));
-/* le corps, à peine visible derrière les barreaux */
-RPR.exB=(B,t)=>{if(t>=3.5)return;const e=E(),f=eff(e),Y=RPR.exY||{x:668,y:343},z=.5;B.x=Y.x+1.7*Math.sin(t*61)*f;B.y=Y.y+36-22*f;B.k=z;B.r=50*z;B.et=.12+.3*f;B.se=.5;B.rot=.1*Math.sin(t*3)*(.4+.6*f);B.lean=B.rot*.5};
-RPR.exO=t=>t>=4.05?0:t<3.5?.12+.3*w(t,1.6,2.4):.42+.58*sm(w(t,3.5,3.6));
-RPR.exEpave=(c,X,G,W)=>{RPR.cageOn=1;RPR.cageW=W;RPR.tE=W.t;RPR.cageB=c.getTransform();const f=eff(E());c.save();c.translate(X,G);c.transform(1,.005*Math.sin(W.t*61)*f,.004*Math.sin(W.t*77)*f,1+.014*f,0,0);c.translate(-X,-G)};
+/* la scène attend à RIP_T.naiss.attend, pendant RIP_T.naiss.plus secondes (RIP.pasCine) ; e : secondes depuis cette attente, négatif avant */
+const EXA=RIP_T.naiss.attend,D=RIP_T.naiss.plus,EF=[[.12,.36],[.72,.98],[1.32,1.6]],EB=t=>t+(t>3.5||!S.cine?D:S.cine.att||0)-EXA;
+RPR.exT=t=>Math.max(0,Math.min(D+.05,EB(t)));
+/* sa hauteur hors du trou, 0 à 1 : elle gagne, puis glisse en arrière */
+const HK=[[0,0],[.12,-.04],[.36,.36],[.5,.33],[.72,.2],[.98,.66],[1.1,.62],[1.32,.46],[1.6,.92],[1.72,.9],[D,1.06]],h=e=>{let i=0;while(i<HK.length-2&&e>=HK[i+1][0])i++;const a=HK[i],b=HK[i+1];return lp(a[1],b[1],sm(w(e,a[0],b[0])))},
+ eff=e=>Math.min(1,EF.reduce((m,[a,b],i)=>Math.max(m,sm(w(e,a-.06,a+.08))*(1-sm(w(e,b+.02,b+.24)))*(.7+.15*i)),0)+.9*w(e,1.74,D)),E=()=>RPR.exT(RPR.tE==null?9:RPR.tE);
+RPR.exB=(B,t)=>{if(t>4)return;const e=RPR.exT(t),k=1-sm(w(t,3.5,3.95)),q=h(e),f=eff(e),z=lp(.5,.8,cl(e<.98?q:Math.max(q,.66))),tw=.17*Math.sin(e*5.2+.4)*(.4+.6*f),Y=RPR.exY||{x:668,y:343};
+ const o={x:Y.x+7*Math.sin(e*5.2)*f+1.7*Math.sin(e*83)*f,y:Y.y+lp(36,-40,q),k:z,et:.12+.42*f+.12*Math.sin(e*31)*f,se:lp(.5,.2,cl(q))+.06*f,rot:tw};
+ B.x=lp(B.x,o.x,k);B.y=lp(B.y,o.y,k);B.k=lp(B.k,o.k,k);B.r=50*B.k;B.et=lp(B.et,o.et,k);B.se=lp(B.se,o.se,k);B.rot=lp(B.rot,o.rot,k);B.lean=B.rot*.5};
+RPR.exO=t=>.12+.88*sm(w(RPR.exT(t),.74,.9));
+RPR.exG=(g,t)=>t<1.55||t>4?g:lp(.35+1.1*eff(RPR.exT(t)),g,sm(w(t,3.5,4)));
+RPR.exS=t=>t<1.55||t>=3.5?0:1.5+5.5*eff(RPR.exT(t));
+/* l'épave encaisse : elle se soulève et se tord avec elle */
+RPR.exEpave=(c,X,G,W)=>{RPR.cageOn=1;RPR.cageW=W;RPR.tE=W.t;RPR.cageB=c.getTransform();const f=eff(E());c.save();c.translate(X,G);c.transform(1,.006*Math.sin(E()*61)*f,.022*Math.sin(E()*5.2)*f+.004*Math.sin(E()*77)*f,1+.022*f,0,0);c.translate(-X,-G)};
 /* ---- la vraie cage (Kevin, 25 déc., 11 h 22) : la brèche du torse et ses trois barreaux, repris du dessin du jeu dans leur propre repère. Rien n'est ajouté : les barreaux ploient, celui du milieu casse (le Phare n'en garde que deux), et le seul débris est le bout qui lui manque ---- */
-RPR.cage=(c,o)=>{if(!RPR.cageOn)return false;const K=RPR.cageK=Object.assign(o,{m:c.getTransform()}),e=E(),W=RPR.cageW,b=mo(-2,34),sort=sm(w(W.t,1.55,2.2));RPR.exY={x:b[0],y:b[1]+44*(1-sort)};
- /* dans l'épave, à leur vraie place : elle derrière les barreaux, le collier et la tête devant */dedans(c,W);c.save();c.setTransform(K.m);barreaux(c,K,e,eff(e));c.restore();return true};
+RPR.cage=(c,o)=>{if(RPR.cageCuit){barreaux(c,o,D,1);return true}if(!RPR.cageOn)return false;const A_=RIP.casse.ou(c),M_=c.getTransform(),K=RPR.cageK=Object.assign(o,{m:vers(A_[0],A_[1],M_)}),e=E(),W=RPR.cageW,b=mo(-2,34),sort=sm(w(W.t,1.55,2.2));RPR.exY={x:b[0],y:b[1]+44*(1-sort)};
+ /* dans l'épave, à leur vraie place : elle derrière les barreaux, le collier et la tête devant */dedans(c,W,-A_[0],-A_[1]);c.save();c.setTransform(M_);barreaux(c,K,e,eff(e));c.restore();return true};
+const vers=(x,y,M)=>new DOMMatrix().translate(x,y).multiply(M);
 const mo=(x,y)=>{const p=RPR.cageB.inverse().multiply(RPR.cageK.m).transformPoint(new DOMPoint(x,y));return[p.x,p.y]};
 /* elle, dans la brèche : le bord du bas la coupe, elle sort par le haut */
-const dedans=(c,W)=>{c.save();c.setTransform(RPR.cageK.m);c.beginPath();c.moveTo(-220,-300);c.lineTo(220,-300);c.lineTo(220,-3);BAS.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(-220,-6);c.closePath();c.clip();c.setTransform(RPR.cageB);bras(c,W,0);W.corps(c);c.restore()};
+const dedans=(c,W,dx=0,dy=0)=>{c.save();c.setTransform(vers(dx,dy,RPR.cageK.m));c.beginPath();c.moveTo(-220,-300);c.lineTo(220,-300);c.lineTo(220,-3);BAS.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(-220,-6);c.closePath();c.clip();c.setTransform(vers(dx,dy,RPR.cageB));bras(c,W,0);W.corps(c);c.restore()};
 const BA=[[[-34,-57],[-46,-14],[-37,8],[-30,28],[-33,57]],[[-5,-61],[-15,-22],[-6,2],[4,24],[-2,60]],[[24,-59],[17,-16],[25,6],[34,28],[29,55]]],
  pb=(B,t)=>{const h=t<.5?0:2,u=(t<.5?t:t-.5)*2,a=1-u,[p,q,r]=[B[h],B[h+1],B[h+2]];return[a*a*p[0]+2*a*u*q[0]+u*u*r[0],a*a*p[1]+2*a*u*q[1]+u*u*r[1]]},
  CAS=.9,F0=.44,F1=.57,recule=e=>EF.reduce((m,[a,b],i)=>m+[9,8,9][i]*eo(w(e,a+.02,b)),0)+10*eo(w(e,CAS,CAS+.14));
@@ -29,7 +38,7 @@ const BAS=[[58,-3],[42,6],[54,21],[33,22],[27,37],[10,30],[0,42],[-14,33],[-33,4
    [racine u, v ; écart dans le repère de la cage ; sens de sortie ; largeur ; côté] */
 const BS=[{u:-.86,v:.2,p:[-23,4],d:[-.9,-.42],l:.4,s:-1,i:0},{u:.86,v:.2,p:[12,8],d:[.92,-.4],l:.4,s:1,i:1},{u:-.42,v:.16,p:[-22,-24],d:[-.35,-.94],l:.3,s:-1,i:2}],T_=[new Float32Array(128),new Float32Array(128),new Float32Array(128)],N_=26;
 const Q2=(a,b,c,u)=>(1-u)*(1-u)*a+2*u*(1-u)*b+u*u*c;
-const courbe=(b,W)=>{const e=E(),t=W.t+0,B=W.B(),ra=1-sm(w(e,1.45,D)),R=W.monde(B,lp(b.u,b.u*.5,ra),lp(b.v,-.12,ra)),P=mo(...b.p),pt=W.pointe(b.i),n=sm(w(W.t,pt.t,pt.t+.3));if(W.t<=pt.t)return null;const T=[lp(P[0],pt.x,n),lp(P[1],pt.y,n)],O=T_[b.i],l1=Math.hypot(P[0]-R[0],P[1]-R[1]),l2=Math.hypot(T[0]-P[0],T[1]-P[1]),m1=[P[0]-b.d[0]*l1*.5,P[1]-b.d[1]*l1*.5],m2=[P[0]+b.d[0]*l2*(b.i===2?.45:.62),P[1]+b.d[1]*l2*(b.i===2?.45:.62)],F=[];
+const courbe=(b,W)=>{const e=E(),t=W.t+RPR.exT(W.t),B=W.B(),ra=1-sm(w(e,1.45,D)),R=W.monde(B,lp(b.u,b.u*.5,ra),lp(b.v,-.12,ra)),P=mo(...b.p),pt=W.pointe(b.i),n=sm(w(W.t,pt.t,pt.t+.3));if(W.t<=pt.t)return null;const T=[lp(P[0],pt.x,n),lp(P[1],pt.y,n)],O=T_[b.i],l1=Math.hypot(P[0]-R[0],P[1]-R[1]),l2=Math.hypot(T[0]-P[0],T[1]-P[1]),m1=[P[0]-b.d[0]*l1*.5,P[1]-b.d[1]*l1*.5],m2=[P[0]+b.d[0]*l2*(b.i===2?.45:.62),P[1]+b.d[1]*l2*(b.i===2?.45:.62)],F=[];
  for(let i=0;i<=60;i++){const v=i/60;F.push(v<.5?[Q2(R[0],m1[0],P[0],v*2),Q2(R[1],m1[1],P[1],v*2)]:[Q2(P[0],m2[0],T[0],v*2-1),Q2(P[1],m2[1],T[1],v*2-1)])}
  /* points à égale distance, pour que le bras s'affine régulièrement */const L=[0];for(let i=1;i<=60;i++)L.push(L[i-1]+Math.hypot(F[i][0]-F[i-1][0],F[i][1]-F[i-1][1]));const LT=L[60]||1,onde=2.4*sm(w(l2,20,70))*(1+1.2*eff(e));let k=0;
  for(let i=0;i<N_;i++){const g=LT*i/(N_-1);while(k<59&&L[k+1]<g)k++;const q=cl((g-L[k])/((L[k+1]-L[k])||1)),x=lp(F[k][0],F[k+1][0],q),y=lp(F[k][1],F[k+1][1],q),z=cl((g-l1)/(LT-l1||1)),o=onde*Math.sin(PI*z)*Math.sin(z*7-t*4+b.i*2);O[i*2]=x+o*b.d[1];O[i*2+1]=y-o*b.d[0]}
@@ -46,7 +55,11 @@ const bras=(c,W,ou)=>{for(const b of BS){const Z=courbe(b,W);if(!Z)continue;if(!
  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(TB,0,0);c.restore()}};
 RPR.extirpe=(c,W)=>{if(W.t>2.5)cuit(NV,W.TX,W.G);const e=E(),f=eff(e),K=RPR.cageK;if(!K)return;const base=c.getTransform(),inv=base.inverse(),M=K.m;
  {const g=mo(0,30);W.gl(c,g[0],g[1],34+18*f,'120,244,236',.12+.2*f)}
- /* le barreau cassé, le passage est libre : elle passe devant l'épave, bras compris */bras(c,W,1);};
+ /* le barreau cassé, le passage est libre : elle passe devant l'épave, bras compris */if(e>=CAS){c.save();c.globalAlpha*=sm(w(e,CAS,CAS+.1));dedans(c,W);c.restore()}
+ bras(c,W,1);if(e>=CAS){c.save();c.globalAlpha*=sm(w(e,CAS,CAS+.1));c.setTransform(RPR.cageK.m);c.beginPath();c.moveTo(-220,-300);c.lineTo(220,-300);c.lineTo(220,-3);BAS.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(-220,-6);c.closePath();c.clip();c.setTransform(RPR.cageB);W.corps(c);c.restore()}
+ if(e>=0)LB.elements.eau.gouttes(c,mo(0,6),e-CAS,22,300,467,-PI/2,2.8,W.G+10);
+ /* le milieu du barreau cassé : le bout qui manque, et lui seul */{const d=e-CAS;if(d>=0){const o=mo(...pb(BA[1],.5)),vy=-240,g=900,yf=W.G+10,tf=(-vy+Math.sqrt(vy*vy+2*g*(yf-o[1])))/g,t=Math.min(d,tf),R=inv.multiply(M),k=Math.hypot(R.a,R.b);c.save();c.translate(o[0]-110*t,o[1]+vy*t+g*t*t/2);c.rotate(Math.atan2(R.b,R.a)-9*t);c.scale(k,k);const z=pb(BA[1],.5),P=[];for(let j=0;j<=6;j++){const p=pb(BA[1],lp(F0,F1,j/6));P.push([p[0]-z[0],p[1]-z[1]])}barre(c,{ENCRE:K.ENCRE,BR:[0,'#55808f']},P);c.restore()}}
+ /* l'eau de cale que chaque poussée chasse */{const p=mo(0,34);EF.forEach(([a],i)=>LB.elements.eau.gouttes(c,p,e-a-.04,14+5*i,230,i*7+431,-PI/2,2.1,W.G+10))}};
 /* ---- la rupture : le corps éclate en morceaux, qui partent de leur vraie place et découvrent ce qu'il y avait dessous ---- */
 /* la lumière qu'elle retenait sort d'un coup : à son plus fort, elle couvre le corps ; dessous, l'échange se fait, rien ne se fond */
 const eclat_=(c,X,G,u)=>{const k=sm(w(u,.015,.085))*(1-sm(w(u,.1,.34)));if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(X-10,G-118);c.scale(1,.8);const R=lp(270,350,w(u,0,.2)),g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(240,255,251,1)');g.addColorStop(.35,'rgba(196,250,243,1)');g.addColorStop(.62,'rgba(128,222,220,.97)');g.addColorStop(.8,'rgba(86,184,190,.6)');g.addColorStop(1,'rgba(60,150,160,0)');c.fillStyle=g;c.fillRect(-R,-R,R*2,R*2);c.restore()};
@@ -63,9 +76,9 @@ const tole=(c,q,X,G,u)=>{const v=u-q.d,H_=k=>HZ(q.n,k);if(v<0)return;const ox=q.
  else{/* le dos : tôle nue, une nervure, la lueur de la brèche sur un bord */c.fillStyle='#4a2420';c.fill();c.save();c.clip();c.fillStyle='#34181a';c.fillRect(-90,q.r*.12,180,90);c.fillStyle='#6b3a2e';c.fillRect(-90,-q.r*.22,180,q.r*.13);c.fillStyle='rgba(120,226,220,.35)';c.beginPath();c.moveTo(-90,q.r*.95);c.lineTo(90,q.r*.45);c.lineTo(90,90);c.lineTo(-90,90);c.fill();c.restore()}
  c.restore()};
 /* l'image éclatée se prépare une seconde avant, une seule fois : rien à cuire à l'instant du choc */
-const cuit=(NV,X,G)=>{if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx,on=RPR.cageOn;RPR.cageOn=0;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49);/* sa cloche de tête quitte l'image : la vraie prend sa place */g.globalCompositeOperation='destination-out';for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]]){g.save();g.translate(a,b);NV.mettre(g,{nom:'tete'},{x:X-73,y:G-169,r:-.6,sx:1.06,sy:1.06});g.restore()}}finally{ctx=o;RPR.cageOn=on}}};
-RPR.eclate=(c,NV,X,G,t,tete)=>{const u=t-3.5;if(u<0||u>1)return;cuit(NV,X,G);
- if(u<.1)c.drawImage(EP,X+X0,G+Y0,LW,LH);eclat_(c,X,G,u);
+const cuit=(NV,X,G)=>{if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx,on=RPR.cageOn;RPR.cageOn=0;RPR.cageCuit=1;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49);/* sa cloche de tête quitte l'image : la vraie prend sa place */g.globalCompositeOperation='destination-out';for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]]){g.save();g.translate(a,b);NV.mettre(g,{nom:'tete'},{x:X-73,y:G-169,r:-.6,sx:1.06,sy:1.06});g.restore()}}finally{ctx=o;RPR.cageOn=on;RPR.cageCuit=0}}};
+RPR.eclate=(c,NV,X,G,t,tete,elle)=>{const u=t-3.5;if(u<0||u>1)return;cuit(NV,X,G);
+ if(u<.1){c.drawImage(EP,X+X0,G+Y0,LW,LH);elle()}eclat_(c,X,G,u);
  /* la cloche de tête, entière, est chassée par le coup ; les tôles partent chacune à son instant, poussées dehors, puis tombent */
  if(u<.5&&tete)tete();for(const q of TO)tole(c,q,X,G,u)};
 }

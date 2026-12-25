@@ -17,6 +17,8 @@ function espion(){
   P.drawImage=function(i,...a){if(all.has(i))used.add(i);return d.call(this,i,...a)};
   const t=ce('canvas');t.width=t.height=32;const x=t.getContext('2d',{willReadFrequently:true});
   const vide=c=>{x.clearRect(0,0,32,32);d.call(x,c,0,0,32,32);const q=x.getImageData(0,0,32,32).data;for(let i=3;i<q.length;i+=4)if(q[i])return false;return true};
+  /* le carton d'entrée se ferme, par son bouton ou par Entrée : le combat est parti */
+  new MutationObserver(L=>{for(const m of L)if(m.target.id==='ov'&&m.oldValue===null&&m.target.hidden)window.__parti=true}).observe(document,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
   window.__calques={
     perdre(){for(const c of all)if(!c.isConnected&&c.width>0)c.width=c.width},
     oublier(){used.clear()},
@@ -29,7 +31,7 @@ async function scene(b,[id,ph]){
   if(typeof ph==='number'){
     const clic=s=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.disabled&&e.offsetParent!==null){e.click();return true}return false},s);
     await clic('#menuBtn');await pg.waitForTimeout(200);await clic('#menu [data-diff=normal]');await clic('#mphP [data-ph="1"]');await pg.waitForTimeout(200);await clic('#phases button[data-ph="'+ph+'"]');await pg.waitForTimeout(150);
-    let go=false;for(let i=0;i<250&&!go;i++){go=await clic('#go');if(!go){await pg.keyboard.press('Enter');await clic('#cineSkip');await pg.waitForTimeout(120)}}   // la phase III passe par sa cinématique d'entrée
+    let go=false;for(let i=0;i<250&&!go;i++){go=await clic('#go')||await pg.evaluate(()=>!!window.__parti);if(!go){await pg.keyboard.press('Enter');await clic('#cineSkip');await pg.waitForTimeout(120)}}   // la phase III passe par sa cinématique d'entrée
     if(!go)errs.push('le combat ne démarre pas');
     await pg.waitForTimeout(2500)}
   const mesure=async ms=>{await pg.evaluate(()=>__calques.oublier());await pg.waitForTimeout(ms);return pg.evaluate(()=>__calques.vides())};

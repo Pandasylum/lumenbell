@@ -205,19 +205,6 @@ function echoes(){if(!S.echoes||!S.echoes.length)return;S.echoes=S.echoes.filter
 /* ---- les contres : l'or du Lumen, en aplats ---- */
 const bez=(P)=>u=>{const w=1-u;return P.length===3?[w*w*P[0][0]+2*w*u*P[1][0]+u*u*P[2][0],w*w*P[0][1]+2*w*u*P[1][1]+u*u*P[2][1]]:[w*w*w*P[0][0]+3*w*w*u*P[1][0]+3*w*u*u*P[2][0]+u*u*u*P[3][0],w*w*w*P[0][1]+3*w*w*u*P[1][1]+3*w*u*u*P[2][1]+u*u*u*P[3][1]]};
 const suite=P=>{const l=[0];for(let i=1;i<P.length;i++)l.push(l[i-1]+hyp(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const L=l[l.length-1]||1;return u=>{const s=u*L;let i=1;while(i<P.length-1&&s>l[i])i++;const k=(s-l[i-1])/((l[i]-l[i-1])||1);return[lerp(P[i-1][0],P[i][0],k),lerp(P[i-1][1],P[i][1],k)]}};
-/* le coup final ; les contres des autres sorts : 37-ancien-gestes.js */
-function counter(k){const cn=S.cnt,sp=cn.spell,c=ctx,A={x:S.orbX,y:S.orbY},bx=S.orbX+24,by=S.orbY-30,h=headPos();
-  if(sp==='finish'){const F=SP.finish,T=gt-cn.t,n=F.strikes,p=c1(T/finishAt(n-1)),FX=FINISH_FX.rows,hx=h.x-30,hy=h.y-34;
-    if(n>1&&T>finishAt(n-2)&&T<finishAt(n-1))fadeAll(FINISH_FX.hold*sm01((T-finishAt(n-2))/(finishAt(n-1)-finishAt(n-2))));
-    plat(c,()=>{/* le fil d'or tendu entre les deux cloches : il tremble, il s'épaissit à chaque résonance */
-      const fil=(m,am)=>{const P=[];for(let i=0;i<=26;i++){const q=i/26;P.push([lerp(bx,hx,q),lerp(by,hy,q)+sin(q*30-gt*36)*(2+11*p)*am*sin(PI*q)-26*sin(PI*q)])}return P},w=1.8+4.6*p,un=u=>.7+.3*sin(u*18-gt*14),P=fil(1,1);trait(c,P,w,OR[0],un);trait(c,P,w*.66,OR[1],un);trait(c,P,w*.3,OR[3],un);
-      for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.8)continue;const g=.4+.6*i/(n-1),Z=FX[min(i,FX.length-1)],u=c1(age/.75),r=Z[3]*eo3(u);onde(c,bx,by,r*.55+14,r*.5+14,(6+7*g)*(1-u),OR,2+i,5);onde(c,hx,hy,r+20,r*.92+20,(8+13*g)*(1-u),OR,5+i,6);eclat(c,hx,hy,age/.5,Z[1]*2.1,10+3*i,OR,3+i,8);ecailles(c,hx,hy+30,age,8+6*i,220+70*i,20+i,90,80)}
-      const pl=1+.3*Math.exp(-6*max(0,T-finishAt(Math.floor(p*n))));etoile(c,bx,by,(12+15*p)*pl,6,OR,4,gt*.6)});return}
-  if(sp==='rust')SOUFFLE.contre()}   // 51-rouille-souffle.js
-/* la grande onde de la chute */
-function fall(){if(S.phase!==1||!S.koFin||!(S.mode==='ko'||(S.cine&&S.cine.k==='out')))return;const Z=FINISH_FX.fall,tt=gt-S.koT;if(tt<0||tt>Z.dur)return;const u=tt/Z.dur,Hh=S.kingHeart||{x:700,y:GY-192},c=ctx;
-  if(!S.koFinB){S.koFinB=true;S.shake=max(S.shake,Z.shake)}
-  plat(c,()=>{for(let i=0;i<2;i++){const q=c1(u*1.15-i*.14);if(q>0&&q<1)onde(c,Hh.x,Hh.y,40+Z.ring*.8*eo3(q),36+Z.ring*.7*eo3(q),24*(1-q),OR,3+i*2,11)}
-    onde(c,Hh.x,GY+6,40+Z.wave*eo3(u),6+Z.wave*.08*eo3(u),16*(1-u),EAU,6,5);eclat(c,Hh.x,Hh.y,u/.8,420,24,OR,11,40);ecailles(c,Hh.x,Hh.y,tt,40,420,31,120,160);gerbe(c,Hh.x-20,GY,tt,26,460,0,EAU,41)});
-  fadeAll(Z.flash*.8*(1-c1(tt/.4)),'255,246,218')}
-return{etat,murSol,vague,scene,comboFx,rafter,rust,haze,toll,tollTete,glasFin,echoes,counter,fall,eclat,onde,etoile,ruban}})();
+/* les contres des autres sorts : 37-ancien-gestes.js ; le coup final : 33-contres-ancien.js */
+function counter(){if(S.cnt.spell==='rust')SOUFFLE.contre()}   // 51-rouille-souffle.js
+return{etat,murSol,vague,scene,comboFx,rafter,rust,haze,toll,tollTete,glasFin,echoes,counter,eclat,onde,etoile,ruban}})();

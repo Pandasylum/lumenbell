@@ -96,7 +96,7 @@ const arbre=(c,C,F,A,q)=>{const T=A.plan?C.mid:C.wB,k=A.plan?1:.7;c.save();
   /* la lanterne éclaire celui qui est au bord du chemin */if(A.lan){const P=membres(A)[0][1];c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0]-p[2]/2,p[1]):c.moveTo(p[0]-p[2]/2,p[1]));P.slice().reverse().forEach(p=>c.lineTo(p[0]+p[2]/2,p[1]));c.closePath();c.clip();const G=c.createRadialGradient(300,338,8,300,338,125);G.addColorStop(0,'rgba(255,186,96,.5)');G.addColorStop(.5,'rgba(255,176,92,.24)');G.addColorStop(1,'rgba(255,170,90,0)');c.globalAlpha=lis(q);c.fillStyle=G;c.fillRect(170,200,270,260)}
   c.restore()};
 /* les arbres d'un plan ; o : comme FORET */
-function plan(c,o,pl){const e=o.e;if(!e.ar)return;DV.pieces(o.ph,(C,F)=>{for(const A of DIFF_ARBRES){if(A.plan!==pl||A.et>e.ar)continue;const v=A.et===e.ar?e.arA:99;
+function plan(c,o,pl){const e=o.e;if(!e.ar)return;DV.pieces(o.ph,(C,F)=>{for(const A of DIFF_ARBRES){if(A.plan!==pl||A.et>e.ar)continue;if(A.et===1&&e.arbre){CF3.arbre(c);continue}const v=A.et===e.ar?e.arA:99;
   if(v<LIEU.T.arbre){if(v>0)arbre(c,C,F,A,vif(v/LIEU.T.arbre));continue}
   const u=pl?1:FORET_T.fond,G=pl?o.F:{u:o.F.u*u,off:o.F.off*u,net:false},l=A.w*5.6;o.pose(o.tuile('ar'+A.et,A.x-l,-30,A.x+l,A.y+10,q=>arbre(q,C,F,A,1),G),G)}})}
 return{plan}})();

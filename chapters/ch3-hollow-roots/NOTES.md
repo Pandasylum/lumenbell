@@ -104,3 +104,8 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 25 déc. 2026, défauts visibles (`docs/decisions/2026-12-25-c3-visibles.md`) :
   - Bras-racines : `k` va de `-F` (pied dans le sol) à 1 (griffe) ; `RAM.brasPied` donne le pied et `F`. `SORTIE.liens` repeint les ronces de la masse devant les pieds, avec la même sève et la même ombre (`SORTIE.masse`) : sans cela, un raccord se voit.
   - `ONDEF.arriere` se peint avant les égarés, `bouclier` et `onde` après.
+
+- 25 déc. 2026, contres de rage et d'ultime (`docs/decisions/2026-12-25-c3-contres-finaux.md`) :
+  - `CF3` (`29-contres-finaux.js`) : horloge, fond, fondu de fin (`passe`). Une scène par nom dans `29-contres-rages`, `-ultimes`, `-voute`, `-muret`. `GC3` ne garde que ses pièces encore utiles. Sons : `GC3S` (`84-sfx.js`).
+  - Le Cerf (`45-p3-corps.js`) est aussi assemblé dans le C2 pour son dernier plan : tout nouvel objet qu'il appelle doit y avoir son remplaçant (`81-cerf-ouvre.js` du C2), sinon `tests/cine.js` échoue.
+  - `ctx.filter` posé à chaque tracé coûtait 200 ms par image : peindre à part, filtrer d'un coup (`CF3.pend.noir`).

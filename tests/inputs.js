@@ -60,7 +60,7 @@ async function pause(pg,tag,step){
   await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.keyboard.press('Enter');await step(.3);
   check(await pg.evaluate(()=>document.getElementById('menu').hidden),'ch2: Entree au menu ne lance pas Normal');
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden))await pg.evaluate(()=>window.__t.LB.cine.skip());await step(.2);   // prologue (premiere partie) : passe
-  const toPlay=async tag=>{for(let i=0;i<30&&await pg.evaluate(()=>window.__t.S.mode)!=='card';i++){await pg.evaluate(()=>{const c=document.getElementById('cine');if(c&&!c.hidden)window.__t.LB.cine.skip()});await step(.5)}
+  const toPlay=async tag=>{for(let i=0;i<40&&await pg.evaluate(()=>window.__t.S.mode)!=='card';i++){await pg.evaluate(()=>{const c=document.getElementById('cine');if(c&&!c.hidden)window.__t.LB.cine.skip()});await step(.5)}
    if(await pg.evaluate(()=>window.__t.S.mode)!=='card'){errs.push(tag+': carte de phase absente');return}
    await pg.keyboard.press(' ');await step(.1);check(await pg.evaluate(()=>window.__t.S.mode)==='play',tag+': Espace sur la carte ne lance pas le combat')};
   // cinematique de phase : Entree passe

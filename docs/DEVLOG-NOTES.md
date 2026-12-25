@@ -554,3 +554,10 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre VI, cinématiques (planche) : l'ombre du Roi passe sur le mur et l'escalier s'effondre sous les pas du Veilleur ; plus tard, le rempart cède et ils tombent ensemble devant la porte. Ce qui est cassé le reste jusqu'à la fin.
 - 25 déc. 2026 · Chapitre I : à chaque grande rage bloquée, le Veilleur dresse un esprit de lumière aussi haut que le Colosse et le guide de sa place. Il frappe avec le lieu : le parapet, le creuset, la propre masse du Colosse, puis une cloche de lumière. Ce qui casse, sur lui comme autour, reste cassé jusqu'au bout.
 - 25 déc. 2026 · Chapitre VI, cinématiques (planche) : Vharos a une voix. Un vieil homme épuisé, puis quelque chose parle avec lui, et bientôt à sa place ; au moment du choix, il ne reste que le vieil homme.
+- 25 déc. 2026 · Chapitre II : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec ce que le port lui offre : une membrure de la cale, le double de verre de la Voix, les canons d'une épave, le filet du quai, la foudre, puis l'épave entière. Ce qui casse reste cassé.
+- 25 déc. 2026 · Chapitre II : on voit enfin la créature s'arracher de la cloche morte de l'Ancien, poussée après poussée, avant de bâtir le Phare.
+- 25 déc. 2026 · Chapitre VII (règles seulement, rien dans le jeu) : dans la montée, chaque ancien Veilleur sort de son tableau avec l'ombre de son géant ; au sommet, le Premier a un esprit blanc, et le final réunit les couleurs de tous les Veilleurs.
+- 25 déc. 2026 · Hub et terrain d'entraînement : une même mélodie, qu'on reconnaît d'un lieu à l'autre.
+- 25 déc. 2026 · Chapitre III : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec la forêt : la voûte de ronces en feu, l'arbre du chemin, la branche du Chef, le bras de la souche, le muret de la route. Ce qui casse reste cassé.
+- 25 déc. 2026 · Chapitre III : la souche s'ouvre sous trois coups de hache de lumière, et on voit maintenant la plaie avant que le Cerf en sorte.
+- 25 déc. 2026 · Chapitres I à III : la lanterne de l'esprit n'est plus coupée quand il tend son bâton.

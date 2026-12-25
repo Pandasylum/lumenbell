@@ -33,11 +33,12 @@ DEC.RECIFS=(()=>{const {TAU,cl,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,ton
   /* ---- ce qui est dans l'eau : Phare de pierre, grande épave, mâts, récifs ---- */
   function large(c){const k=Math.max(1.5,SC);
     mats(c,590,398,[[0,92,.1,17],[30,58,-.16,0]],['#3f8a8e','#b9ecd6']);
-    air(c,290,140,310,270,k,.1,.34,q=>{q.save();q.translate(440,401);q.rotate(-.045);q.scale(.92,.92);DK.navire(q,{pal:['#12333f','#3c6a72','#a2cfc0'],lis:LIS,voile:['#1d4650','#48787c','#b4dccb'],s:1});q.restore()});
+    if(!partie())air(c,290,140,310,270,k,.1,.34,q=>{q.save();q.translate(440,401);q.rotate(-.045);q.scale(.92,.92);DK.navire(q,{pal:['#12333f','#3c6a72','#a2cfc0'],lis:LIS,voile:['#1d4650','#48787c','#b4dccb'],s:1});q.restore()});
     DK.recif(c,618,402,40,30,12,['#164450','#3a7a7e','#a6dcc8'],LIS,1);DK.recif(c,300,402,34,44,9,['#133d49','#33717a','#9ad2c2'],LIS,1);
     air(c,790,100,170+AX,316,k,.05,.36,q=>{q.save();q.translate(876,404);q.scale(.72,.72);DK.phare(q,Object.assign({s:-1},DK.NUIT_P));q.restore()});
     DK.recif(c,838,406,56,40,21,['#0f333f','#2e6870','#96cfbf'],LIS,-1);DK.recif(c,946,408,64,78,27,['#0d2e3a','#285f69','#8cc6b8'],LIS,-1);
     DK.recif(c,206,406,60,62,8,['#0e303c','#2b636c','#90cabb'],LIS,1);DK.recif(c,60,408,92,96,3,['#0b2833','#235660','#7dbcaf'],LIS,1);if(AX){DK.recif(c,-90,408,80,70,33,['#0b2833','#235660','#7dbcaf'],LIS,1);DK.recif(c,1050,408,80,58,35,['#0b2833','#235660','#7dbcaf'],LIS,-1)}}
+  const partie=()=>S.epave;   // la grande épave, abattue sur la Sans-Fond (33-contres-fond.js)
   /* tout le lointain : c'est aussi ce que montre la brèche de la cale (vivant) */
   const nua=()=>[DK.nuage('a',['#1b4a5c','#86c9bb','rgba(8,34,50,.4)'],3),DK.nuage('b',['#245c69','#a8dfca','rgba(8,40,54,.4)'],8)];
   function lointain(c,t,pre,va,vb){const tm=still()?0:t;put(c,(pre||'r')+'-ciel',ciel,0,HZ+4);
@@ -45,7 +46,7 @@ DEC.RECIFS=(()=>{const {TAU,cl,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,ton
     if(!still()){const u=(tm%19)/.9;if(u<1){const n=Math.floor(tm/19),x=160+(n*197)%420,y=30+(n*53)%70;c.strokeStyle='rgba(240,255,250,'+(.8*Math.sin(Math.PI*u))+')';c.lineWidth=1.4;c.beginPath();c.moveTo(x+u*120,y+u*42);c.lineTo(x+u*120-34,y+u*42-12);c.stroke()}}
     const S=nua();K.nuages.forEach(([y,w,v,a,k],i)=>{const h=w/3,sp=XW+w*1.3,x=XL+sp-((i*sp*.41+sp*.2+tm*v)%sp)-w*1.15;c.globalAlpha=a;c.drawImage(S[k],x,y-h*.68,w,h)});c.globalAlpha=1;
     if(!still()){const tt=tm%23;if(tt<14){const u=tt/14,d=Math.floor(tm/23)%2?1:-1,bx=d>0?-40+u*(W+80):W+40-u*(W+80),by=150-40*Math.sin(u*Math.PI);c.strokeStyle='#0a2c3a';c.lineWidth=1.5;c.lineCap='round';for(let i=0;i<6;i++){const x=bx-d*(i*13+(i%2)*5),y=by+((i*7)%11-5)*1.6+Math.sin(tm*1.3+i)*2,z=4.6*(.8+(i%3)*.15),a=.25+.5*Math.sin(tm*7+i*1.7);c.beginPath();c.moveTo(x-z,y-z*a);c.quadraticCurveTo(x-z*.4,y-z*.1,x,y);c.quadraticCurveTo(x+z*.4,y-z*.1,x+z,y-z*a);c.stroke()}}}
-    DK.houle(c,tm,K.mer,va,vb);put(c,(pre||'r')+'-large',large,120,HZ+34);DK.houle(c,tm,K.mer2,va,vb);brumes(c,K.brume,'196,240,220',tm)}
+    DK.houle(c,tm,K.mer,va,vb);put(c,(pre||'r')+'-large'+(partie()?'b':''),large,120,HZ+34);DK.houle(c,tm,K.mer2,va,vb);brumes(c,K.brume,'196,240,220',tm)}
   /* ---- le pont ---- */
   const YS=[PG,H+14];
   const solD=ch=>c=>{DK.solFuite(c,V,YS,62,17,{bois:1,joint:'#040b10',pal:BOIS,palC:BOISC,lis:LIS,lum:lumD,chaud:ch?chaud:null,jeu:.2});
@@ -87,7 +88,7 @@ DEC.RECIFS=(()=>{const {TAU,cl,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,ton
     c.save();c.translate(XR,0);c.scale(-1,1);coin(c,[[-6,462],[36,488],[56,470],[74,516],[120,522],[172,534]],27);c.restore()}
   /* ---- premier plan, à gauche : la coque qui nous porte, plus près de nous que le Veilleur ; dans les ailes, elle part au bord de l'écran ---- */
   function coque(c){c.save();c.translate(XG,0);
-  {const A=[40,-6],D=[236,-6],Q=[98,226];c.lineCap='round';for(let i=0;i<=6;i++){const u=i/6,x=A[0]+(D[0]-A[0])*u,e=[Q[0]+(u-.5)*16,Q[1]];line(c,[[x,-6],e],'#07131b',2.6);line(c,[[x+1.1,-6],[e[0]+1.1,e[1]]],'rgba('+LIS+',.34)',.9)}for(let j=1;j<10;j++){const v=j/10,y=-6+(Q[1]+6)*v,a=A[0]+(Q[0]-8-A[0])*v,b=D[0]+(Q[0]+8-D[0])*v;c.strokeStyle='#07131b';c.lineWidth=1.8;c.beginPath();c.moveTo(a,y);c.quadraticCurveTo((a+b)/2,y+6,b,y);c.stroke();c.strokeStyle='rgba('+LIS+',.22)';c.lineWidth=.7;c.beginPath();c.moveTo(a,y-1);c.quadraticCurveTo((a+b)/2,y+5,b,y-1);c.stroke()}}
+  if(S.haub)RIP.haubR(c,LIS);else{const A=[40,-6],D=[236,-6],Q=[98,226];c.lineCap='round';for(let i=0;i<=6;i++){const u=i/6,x=A[0]+(D[0]-A[0])*u,e=[Q[0]+(u-.5)*16,Q[1]];line(c,[[x,-6],e],'#07131b',2.6);line(c,[[x+1.1,-6],[e[0]+1.1,e[1]]],'rgba('+LIS+',.34)',.9)}for(let j=1;j<10;j++){const v=j/10,y=-6+(Q[1]+6)*v,a=A[0]+(Q[0]-8-A[0])*v,b=D[0]+(Q[0]+8-D[0])*v;c.strokeStyle='#07131b';c.lineWidth=1.8;c.beginPath();c.moveTo(a,y);c.quadraticCurveTo((a+b)/2,y+6,b,y);c.stroke();c.strokeStyle='rgba('+LIS+',.22)';c.lineWidth=.7;c.beginPath();c.moveTo(a,y-1);c.quadraticCurveTo((a+b)/2,y+5,b,y-1);c.stroke()}}
   membrure(c,120,472,206,19,16,1,63,.9);membrure(c,74,H+6,330,27,32,1,62,.8);membrure(c,14,H+6,424,36,46,1,61,.7);
   /* serre : longue pièce qui les lie */
   poly(c,[[-12,396],[138,424],[136,440],[-12,418]],ton(BOIS,.16));poly(c,[[-12,388],[140,417],[138,424],[-12,396]],ton(BOIS,.62));B(c,pp([[-12,396],[138,424],[136,440],[-12,418]]),[-12,392,150,50],22,'rgba('+LIS+',.12)',7,.18,50,2.4);line(c,[[-12,388],[140,417]],'rgba('+LIS+',.7)',1.5);for(const x of[20,84,122]){c.fillStyle='#050c11';c.fillRect(x,407+x*.19,4,4);c.fillStyle='rgba('+LIS+',.4)';c.fillRect(x,406+x*.19,4,1)}
@@ -99,7 +100,7 @@ DEC.RECIFS=(()=>{const {TAU,cl,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,ton
   const corde=(c,tm,[x0,y,l,per,am])=>{c.lineCap='round';const x=x0+(x0<W/2?XG:AX),a=Math.sin(tm*TAU/per+x0)*am,ex=x-Math.sin(a)*l,ey=y+Math.cos(a)*l;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x-Math.sin(a)*l*.4,y+l*.55,ex,ey);c.strokeStyle='#07131b';c.lineWidth=4;c.stroke();c.strokeStyle='rgba(150,190,176,.6)';c.lineWidth=1.2;c.stroke();c.fillStyle='#07131b';c.beginPath();c.arc(ex,ey+3,4.6,0,TAU);c.fill();c.strokeStyle='rgba(150,190,176,.6)';c.lineWidth=1;c.beginPath();c.arc(ex,ey+3,3.6,-1.4,1);c.stroke()};
   /* la coque, sa voile et sa corde : derrière tout au combat, devant le Veilleur quand il entre (il passe derrière elles) */
   const COQ=[XL,Math.ceil(XG+250)];
-  function avant(c,t){const tm=still()?0:t;bande(c,'r-coque',coque,0,H+14,COQ[0],COQ[1]);
+  function avant(c,t){const tm=still()?0:t;bande(c,'r-coque'+(S.haub?'h':''),coque,0,H+14,COQ[0],COQ[1]);
     {const L=K.voile,s=voile(),sw=Math.sin(tm*L.f)*L.amp,s2=Math.sin(tm*L.f*1.7+1)*L.amp*.4;c.save();c.translate(L.x+XG,L.y);c.transform(1,s2*.01,(sw+s2)/84,1,0,0);c.drawImage(s,0,0,72,92);c.restore()}
     corde(c,tm,K.cordes[0])}
   function vieAvant(c,t){const R=still(),tm=R?0:t;

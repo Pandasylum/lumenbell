@@ -75,7 +75,7 @@ DEC.CALE=(()=>{const {TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,line,mix,ton
     moignon(c,544,PLAF,50,18,1,5);moignon(c,536,G0,34,18,-1,8);
     if(st){moignon(c,946,PLAF,st===1?98:58,24,1,6);moignon(c,946,G0,st===1?160:206,26,-1,9)}if(st===2)moignon(c,886,G0,40,18,-1,7);
     if(AX){membrure(c,-108,22,.05,71,{});membrure(c,1068,22,.1,72,{})}
-    K.membrures.forEach((x,i)=>(st&&x===946)||membrure(c,x,24,x===400?.72:x===286?.36:x>900?.45:.14,60+i,{nu:x===150||x===286}));
+    K.membrures.forEach((x,i)=>{if(!nu_||x!==400)return (st&&x===946)||membrure_(x,i);c.save();c.clip(RIP.memb.reste);membrure_(x,i);c.restore()});function membrure_(x,i){return membrure(c,x,24,x===400?.72:x===286?.36:x>900?.45:.14,60+i,{nu:x===150||x===286})}
     caisse(c,44,112,366,G0,31,.2);caisse(c,54,100,330,366,32,.25);tonneau(c,196,G0+9,20,60,3,.4);tonneau(c,262,G0+11,18,50,4,.7);
     {const x=432,y=G0+8;poly(c,[[x-30,y+2],[x+30,y+2],[x+12,y+12],[x-46,y+12]],'rgba(2,8,12,.5)');for(let i=0;i<4;i++){c.strokeStyle='#0a1418';c.lineWidth=8;c.beginPath();c.ellipse(x,y-i*5,25-i*1.5,6.6,0,0,TAU);c.stroke();c.strokeStyle='#75705a';c.lineWidth=5;c.stroke();c.strokeStyle='rgba(240,250,226,.65)';c.lineWidth=1.3;c.setLineDash([3,4]);c.beginPath();c.ellipse(x,y-i*5-1.2,25-i*1.5,6.6,0,-1.1,1);c.stroke();c.setLineDash([])}}}
   /* plancher : la lune par la brèche, planche par planche ; ombres de ce qui se tient dans la brèche */
@@ -117,8 +117,9 @@ DEC.CALE=(()=>{const {TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,line,mix,ton
   /* le large n'est peint que derrière les trous : le mur couvre le reste ; la muraille est en deux bandes, seule celle de droite change d'état */
   const MI=[Math.max(...VIR.flatMap(v=>v.g.map(p=>p[0])))+34,Math.min(...VIR.flatMap(v=>v.D[0][1].map(p=>p[0])))-34],HA=Math.min(...VIR.map(v=>v.y))-24,VU=[866,1010,1030],VG=Math.min(...VIR.map(v=>v.g0))-40;
   const pan=(c,st)=>bande(c,'c-murD'+st,mur(st),0,G0+8,MI[1],XR);
-  function fond(c){const t=rt,st=etat();c.save();fenetre(c,VG,HA,VU[st]-VG,G0+24-HA);c.translate(0,G0-424);E.lointain(c,t,'c',VG,VU[st]);c.restore();bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);
-    pan(c,st)}
+  /* le mur sans sa membrure de gauche, et les planches qu'elle tenait (rage 1, 33-contres-ancien-rages.js) */let nu_=0;RIP.rangs=VIR;const murA=c=>{const sv=VIR.map(v=>[v.g0,v.g]);nu_=1;try{VIR.forEach(v=>{if(v.a){v.g0=v.a[0];v.g=v.a[1]}});mur(0)(c)}finally{nu_=0;VIR.forEach((v,i)=>{[v.g0,v.g]=sv[i]})}};
+  function fond(c){const t=rt,st=etat(),ar_=RIP.memb.parti(mur(0)),VG_=ar_?350:VG;c.save();fenetre(c,VG_,HA,VU[st]-VG_,G0+24-HA);c.translate(0,G0-424);E.lointain(c,t,'c',VG_,VU[st]);c.restore();if(ar_)bande(c,'c-murGA',murA,0,G0+8,XL,MI[0]);else bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);
+    pan(c,st);if(ar_)RIP.memb.tient(c)}
   /* ce que la cassure laisse vivre : l'eau qui coule des planches crevées */
   function creve(c,tm,R){const st=MC;if(!st)return;const e=gt-MT,fl=.35+.65*Math.exp(-e/2.4),r=rn(9),L=st===1?ENF.map(v=>[v.g0+6+r()*(v.d0-v.g0-12),v.y+HV]).slice(-3).concat([[912,282],[958,284]]):[[902,402],[926,410],[968,408],[990,398],[1006,384]];
     c.lineCap='round';for(let i=0;i<L.length;i++){const [x,y]=L[i],w=(1.6+r()*3)*fl;if(y>G0-12)continue;c.strokeStyle='rgba(120,206,196,'+(.5*fl+.12)+')';c.lineWidth=w+1.6;c.beginPath();c.moveTo(x,y-4);c.quadraticCurveTo(x-2,y+14,x-1+Math.sin(tm*3+i)*1.2,G0+2);c.stroke();if(R)continue;c.strokeStyle='rgba(232,255,246,'+(.5*fl+.3)+')';c.lineWidth=w*.5;for(let j=0;j<3;j++){const u=(tm*(1.3+.2*i)+j/3+i*.21)%1,a=y+(G0-y)*u*u;c.beginPath();c.moveTo(x-1,a);c.lineTo(x-1,Math.min(G0+2,a+9+14*u));c.stroke()}}}

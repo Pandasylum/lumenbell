@@ -1,10 +1,11 @@
 /* ---------- update ---------- */
 function update(dt){
+  RIP.pas(dt);RIP.pasCine(dt);   // les contres de rage et d'ultime : leur horloge avance même pendant l'arrêt sur image
   // the riposte's shock: decays run in real time; during the hitstop the game time stands still
   S.flashHit=Math.max(0,(S.flashHit||0)-dt*SHOCK.flashDecay);S.recoil=Math.max(0,(S.recoil||0)-dt*SHOCK.recoilDecay);
   if(S.rings){for(const r of S.rings)r.life-=dt;S.rings=S.rings.filter(r=>r.life>0)}
   if(S.hitstop>0&&(S.mode==='play'||S.mode==='ko')&&!S.paused){const d=Math.min(dt,S.hitstop);S.hitstop-=d;gt-=d;return}
-  if(S.mode==='play'&&!S.paused&&S.cnt&&S.cnt.big){const Z=RIPOSTE_FX.slow,h=S.cnt.t+S.cnt.hitAt;if(gt>=h-Z.lead&&gt<h)gt-=dt*(1-Z.k)}   // slow motion just before the hit of a rage counter
+  if(S.mode==='play'&&!S.paused&&S.cnt&&S.cnt.big&&!S.rip){const Z=RIPOSTE_FX.slow,h=S.cnt.t+S.cnt.hitAt;if(gt>=h-Z.lead&&gt<h)gt-=dt*(1-Z.k)}   // slow motion just before the hit of a rage counter
   if(S.mode==='play'&&!S.paused){
     S.runT+=dt;
     plStep(dt);
@@ -72,7 +73,7 @@ function aimedAt(f){if(S.tenir)return false;const a=S.pl.at,d=Math.abs(a-f.ti);r
 /* the Finish (phase II): the Watcher's charged bell and the Elder's bell resonate, he rings louder and louder and falls at the last stroke (times: SP.finish) */
 /* instant (s from the start of the counter) of the resonance i: `step` apart, the last one held back by `hold` (the breath before the end) */
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
-function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};LB.feats.unlock('k-riposte');S.nextAt=gt+99;MUSIC.fx('swell')}
+function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};RIP.lance('anc');LB.feats.unlock('k-riposte');S.nextAt=gt+99;MUSIC.fx('swell')}
 function closePat(){
   const p=S.pat;S.pat=null;const poids=p.rage||p.fin?null:POIDS[p.ths.der||p.spell];
   // hauts faits : un sort marqué fx (Marée montante, Tempête de cloches) dont tous les éléments sont arrêtés, sans coup (« sans être touché », Normal ou plus)
@@ -84,7 +85,7 @@ function closePat(){
     const rg=p.rage||(p.fin&&S.phase===3&&S.form!==2),c=rg?R_CNT.rage:S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain; rage (and the Lighthouse's final counter): the maquettes' long charge
     if(rg)MUSIC.fx('charge');
    
-    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.hitAt+LB.recup('ok',poids);play('counter');counterFx();
+    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};if(rg)RIP.lance(p.rage?RIP.rage(S.phase,S.form,p.rage):'phare');LB.feats.unlock('k-riposte');S.nextAt=Math.max(gt+S.cnt.hitAt+LB.recup('ok',poids),rg?gt+RIP_T[S.rip.k].fin:0);play('counter');if(rg)MUSIC.fx('swell');else counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
   }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.recup('rate',p.spell==='rust'?null:poids)-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
 }

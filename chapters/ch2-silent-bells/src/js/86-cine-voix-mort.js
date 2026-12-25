@@ -122,7 +122,7 @@ function mort(t){const vp=vpos();S.calme=1-ez((t+PRE)/KO);if(S.trace)for(const i
   heros(t);S.lagRef=null;CV.lagSnap(t,vp);
   eau(t);robe(t);
   if(t>=VZ.eclat)lanterneAir(t);
-  eclats(t);larmes(t);souffle(t);coup(t)}
+  eclats(t);larmes(t);souffle(t);if(!RIP.f())coup(t)}
 const lanterneAir=t=>{if(t<VZ.lanterne+VZ.chute)lanterne(t)};
 /* après l'eau : ce qui est sous la surface */
 function veilleuse(t,k0){const L=S.lagRef;if(!L||!L.keep)return;const k=k0!=null?k0:reflet(t),h=L.h,n=104,HB=104,im=L.keep;ctx.save();
