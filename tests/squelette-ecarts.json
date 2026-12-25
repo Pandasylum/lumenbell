@@ -86,6 +86,17 @@
    "contour 26-p1-sorts.js": 1
   }
  },
+ "ch5": {
+  "code": {
+   "copie 08-matieres.js = ch4/08-matieres.js": 11,
+   "pièce LB.nomPhase": 1,
+   "texte à écrire": 2
+  },
+  "jeu": {
+   "phase1 calques": 34,
+   "phase1 mpx": 4
+  }
+ },
  "sons": {
   "rangement": {},
   "fichiers": {
@@ -103,6 +114,10 @@
    "phase1 mpx": 3.7
   },
   "code": {
+   "copie 11-kit6.js = ch5/08-matieres.js": 5,
+   "copie 15-matiere.js = ch5/15-cendre.js": 10,
+   "copie 15-moteur.js = ch5/18-jeu.js": 4,
+   "copie 17-masse.js = ch5/18-jeu.js": 17,
    "texte à écrire": 4
   },
   "avis": {
