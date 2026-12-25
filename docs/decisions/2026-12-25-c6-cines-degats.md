@@ -11,3 +11,11 @@
 - Un seul dessin de chaîne pour les scènes, les décors et les sorts : `src-c6-scenes/chaine6.js`, branché par `chaine6.py`. Fer sombre teinté par la nuit, lumière d'en haut, maillons pris l'un dans l'autre, ombre de contact.
 - Toute attache est une vraie prise : fer qui entoure le poignet, patte rivée au bras, anneau passé autour du cou du dragon, maillon passé autour de l'anneau. Jamais un rond posé.
 - Phase II, fin : Vharos arme l'anneau au-dessus de l'épaule, le jette, puis tire à deux poings. Durées inchangées.
+
+## Traction et porte (fin de la phase II, 25 déc. 2026)
+Kevin : « Animation des bras pitié, quand il tire la chaîne ». Rendu à valider.
+- Le geste part du corps (`traction6.js`) : pieds plantés, il se penche, tire du dos, puis la main lointaine et la main proche repartent devant l'une après l'autre. Une main ne lâche que si l'autre tient.
+- Mains : doigts articulés qui s'ouvrent et se referment, jamais deux dessins échangés. L'anneau est tenu par son bord, puis lancé.
+- Le dragon sort à chaque coup de traction. Rien ne passe devant les bras pendant le geste.
+- Fissures (Kevin : « si ça fait simplement posé c'est pas beau ») : à la porte, l'image même des planches casse et bouge, aucune ligne tracée par-dessus.
+- Contrôle avant de montrer : une relecture en gros plan, image par image, par un regard qui n'a pas dessiné la scène.
