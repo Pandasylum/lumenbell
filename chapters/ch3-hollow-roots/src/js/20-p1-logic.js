@@ -109,26 +109,27 @@ function releaseEvent(d){const D=dgv();let best=null;
   if(j==='ok')okTh(best,gt<=best.ti+1e-6&&best.ti-gt<=D.perfect);   /* parfait = relâché dans les 0,13 s AVANT le contact, comme l'appui des autres gestes (avant : |écart| ≤ 0,13, donc aussi après le contact, fenêtre doublée) */
   else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false;LB.parfait.fin()}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
 /* ---------- tours du boss ---------- */
-function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
+function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;if(S.foretT==null)S.foretT=gt;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
 const thrKeys=()=>LB.rageHp(S.d.bd,S.ph===3?3:1);
 function turn(){
   const n=LB.rageState.check(S,thrKeys(),true);
-  if(n){arrive(n);S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
+  if(n){arrive(n);S.ragesN=n;S.rageT=gt;S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'sentier':'procession'],gt,{rage:r});return}
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(['foret'],S.roar.t1,{fin:true,rage:9});return}
   if(learning()){plan(['promeneur'],gt,{learn:true});return}   /* la première série : le Promeneur qui apprend le relâcher */
   comboSeries()}
 const CN={ecorce:'bell',roses:'shards',liane:'ray',cortege:'wave',promeneur:'petals',sentier:'r1',procession:'r2'};
 /* récupération commune (LB.RECUP) : la série suivante part sur la pulsation la plus proche de t (plan laisse 0,25 s puis arrondit au-dessus : on les retire) */
+const poidsC3=ser=>{if(ser.rage||ser.fin)return null;const L=ser.th.filter(x=>S.ph>1||x.sp!=='semis');return POIDS[(L.length?L:ser.th).reduce((a,b)=>b.ti>a.ti?b:a).sp]};   /* en phase I, « semis » est la graine du Difficile, pas un sort */
 const reprise=(t,ser)=>Math.max(gt,t-.25-PULSE/2)+restOf(ser);
 function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
-  if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=reprise(Math.max(...ser.th.map(x=>x.ti))+LB.RECUP.rate,ser);return}
+  if(ser.fail){if(S.ph===3)cut3(ser);S.nextAt=reprise(Math.max(...ser.th.map(x=>x.ti))+LB.recup('rate',poidsC3(ser)),ser);return}
   if(S.ph===3&&ser.th.some(x=>x.vtx===1&&x.res==='ok'))LB.feats.award('3-spiral');   /* un tenir à vortex traversé, la série entière sans coup */
   if(S.ph===3){counter3(ser);return}
   if(S.ph===2){const last=ser.th.reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'ult':ser.rage?'rage':CN2[last.sp]||'onde',big=kind==='rage'||kind==='ult',R=P2.riposte,t0=(last.sp==='boule'&&!big?Math.max(gt,last.ti):gt)+(big?P2.lag.rage:(last.sp==='boule'&&ser.th.some(x=>x.res==='miss')?P2.lag.bouleRate:P2.lag[last.sp])||.25);
     const ct=big?null:D2.ctrTime(kind);   /* sort simple : son contre touche à ct.hit, avec le coup porté commun (arrêt sur image) */
     S.cnt={t0,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ct?ct.hit:big?R.hitBig:R.hit,dur:ct?ct.dur:big?R.durBig:R.dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
-    S.cfx={t0,kind,ser,len:ct?ct.len:P2.fx.len[kind]};
+    S.cfx={t0,kind,ser,len:ct?ct.len:P2.fx.len[kind]};if(ser.fin)LIEU.avance();
     if(kind==='liens')S.cfx.src=ser.th.filter(x=>x.k==='vill'&&x.res==='ok').sort((a,b)=>b.ti-a.ti)[0]||null;   /* la bougie dont la flamme part (28-p1-render.js) */
     if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : la foudre de la rage 1 la fend, celle de la rage 2 la fait tomber (38-p2-render.js) */
     return}
@@ -184,7 +185,7 @@ function update(dt){
   if(S.mode!=='play')return;
   if(S.ser&&S.ser.th.every(x=>x.res))endSeries();
   if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+S.cnt.hitAt){S.cnt.hit=true;damage(S.cnt.dmg);if(S.cnt.stop)LB.impact.stop(S.cnt.stop)}
-    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=reprise(S.cnt.t0+S.cnt.hitAt+LB.RECUP.ok,S.cnt.ser);S.cnt=null}}
+    if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=reprise(S.cnt.t0+S.cnt.hitAt+LB.recup('ok',poidsC3(S.cnt.ser)),S.cnt.ser);S.cnt=null}}
   if(S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&gt>=S.nextAt){if(S.ph===3)turn3();else if(S.ph===2)turn2();else turn()}
   /* ménage : un effet résolu reste à l'écran (P1.fx.keep), et jusqu'à la fin du contre de sa série (épines plantées, liane tombée, dormeurs, ronces) ; puis il s'efface (gone) */
   const live=th=>th.ser&&(th.ser===S.ser||(S.cfx&&th.ser===S.cfx.ser&&gt<S.cfx.t0+S.cfx.len));

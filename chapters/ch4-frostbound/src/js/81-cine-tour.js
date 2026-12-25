@@ -105,7 +105,8 @@ function dehors(c,t,o){o=o||{};const q=P1D.Q;{const X=K4.E+24;c.drawImage(q.ciel
   ;{const r=rn(77);c.fillStyle='#f4fbf0';for(let i=0;i<16;i++){const x=-E+r()*1300,y=r()*r()*150,f=.5+r()*1.3;c.globalAlpha=.15+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
   [[84,330,5,0],[250,430,3.4,1]].forEach(([y,w,v,k],i)=>{const h=w*.32,span=1300+w*1.2,x=1130-((i*span*.36+span*.62+t*v)%span);c.drawImage(q.nu[k],x,y-h*.6,w,h)});
   c.drawImage(q.cimes,-E-(o.dx||0),170+(o.dy||0),q.cimes.width/(q.cimes.height/220),220);c.drawImage(q.nua,-E-((t*2.2)%370),296+(o.dy||0),1500,120)}
-const vig4=c=>c.drawImage(P1D.Q.vig,-K4.E,0,960+2*K4.E,540);
+/* VG.tu : la nuit du plan (LUX.nuit) porte déjà la vignette */
+const VG={tu:false},vig4=c=>{if(!VG.tu)c.drawImage(P1D.Q.vig,-K4.E,0,960+2*K4.E,540)};
 /* le pont, de la porte jusqu'à lg unités de là */
 function pontVers(c,tx,tby,ts,lg_){const im=Q.pont,k=im.width/(PL4+10),x0=PL4-lg_;c.drawImage(im,x0*k,0,(lg_+10)*k,im.height,tx-(lg_+24)*ts,tby-69*ts,(lg_+10)*ts,300*ts)}
 /* le plan de la tour (intro 1, outro 3) ; rime : givre qui monte, de 0 à 1 */
@@ -134,4 +135,4 @@ const fanal=(flamme)=>LB.cacheLayer(96,150,c=>{c.translate(48,34);const f=v=>T('
   for(const [P,v] of [[[[-24,24],[-14,24],[-20,60],[-23,58]],.72],[[[8,24],[24,24],[21,52],[12,40]],.92],[[[12,60],[21,58],[20,84],[8,84]],.78],[[[-20,66],[-10,58],[-8,84],[-21,84]],.5]])poly(c,P,T('glace',v,.62));brise(c,[[-24,40],[-12,52],[-18,70],[-6,84]],T('glace',1,.75),1.1);brise(c,[[24,30],[12,46],[18,62],[8,82]],T('glace',1,.85),1.1);
   for(const [a,b] of [[-27,-23],[0,0],[27,23]]){brise(c,[[a,20],[b,88]],f(.12),4.4);brise(c,[[a+1.4,20],[b+1.4,88]],f(a<0?.5:.86),1.1)}poly(c,[[-30,88],[30,88],[25,99],[-25,99]],f(.2));poly(c,[[4,88],[30,88],[25,99],[4,99]],f(.5));c.fillStyle=f(.9);c.fillRect(-30,87,60,1.8);neige(c,-28,28,13,8,5,1);glacons(c,-26,26,99,15,7,6);glacons(c,-31,31,20,17,9,7)},{jet:true,k:kM(1.6)});
 piece('fmort',()=>fanal(0),['o1']);
-return{cadre,rafale,bosse4,fanal,E,Q,piece,prepare,plan,kM,sg,PT,EN,ecrit,dehors,vig4,planTour,pontVers,B4,FX,D}})();
+return{cadre,rafale,bosse4,fanal,E,Q,piece,prepare,plan,kM,sg,PT,EN,ecrit,dehors,vig4,VG,planTour,pontVers,B4,FX,D}})();

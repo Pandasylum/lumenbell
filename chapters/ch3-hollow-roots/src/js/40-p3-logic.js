@@ -11,6 +11,8 @@ const pt3=dt=>Object.assign(rl3(dt,dt-1),{vtx:0,sig:0});   /* porteur : un villa
 const dk3=R=>S.dk==='easy'&&R.easy?Object.assign({},R,R.easy):R;
 const SPELLS3={
   semis(dk){const Q=SP.p3a.semis[dk];return{th:Q.h.map(h=>tp3(h[0])).concat([rl3(Q.R[1],Q.R[0])]),kind:'att',cn:'ronce'}},
+  semisC(dk){return Object.assign(SPELLS3.semis(dk),{cn:'ronceC'})},
+  vesC(dk){return Object.assign(SPELLS3.ves(dk),{cn:'vesseC'})},
   ronde(dk){const Q=SP.p3a.ronde[dk];return{th:Q.H.map(([,b,h])=>rl3(b,h)).concat(Q.sw?[tp3(Q.sw)]:[]),kind:'att',cn:'ronde'}},
   ves(dk){const Q=SP.p3a.ves[dk];return{th:Q.o.map(o=>tp3(o[1])).concat(Q.G?[rl3(Q.G[2],Q.G[3]||Q.G[1])]:[]),kind:'att',cn:'vesse'}},
   ports(dk){return{th:SP.p3a.ports[dk].map(([ti,o])=>o.egare?tp3(ti):pt3(ti)),kind:'att',cn:'bougies'}},
@@ -34,7 +36,7 @@ const part3=()=>S.part===2?1:0;
 /* le tour du boss (phase III) : rage, dernier assaut ou série tirée au hasard */
 function turn3(){
   const n=LB.rageState.check(S,thrKeys(),true);
-  if(n){S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
+  if(n){S.ragesN=n;S.rageT=gt;S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
   if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([RAGES3[r][part3()]],gt,{rage:r});return}
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan([RAGES3[9][part3()]],S.roar.t1,{fin:true,rage:9});return}
   comboSeries()}
@@ -43,7 +45,7 @@ function counter3(ser){const Z=PHs(),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.
   /* sort simple : son contre propre (48-p3-fx.js, planche c3-contres) touche à ct.hit, avec le coup porté commun (arrêt sur image) */
   const hitAt=ct?ct.hit:Z.riposte.hit,dur=ct?ct.dur:big?Z.riposte.durBig:Z.riposte.dur;
   S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:LB.hitDmg(Z.riposte.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt,dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
-  S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur};
+  S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur};if(ser.fin)LIEU.avance();
   /* l'ultime reste affiché jusqu'à la fin de la transition ou de la chute ; un sort simple laisse la place à son contre dès que la lanterne se lève */
   if(!big)for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+(ct?Z.lag.n-Z.ctr.off:1.8)}
 /* la série a échoué : ses scènes s'arrêtent vite */
@@ -55,5 +57,5 @@ function bossDown3(){S.ser=null;S.held=false;$('ward').classList.remove('down');
   if(S.part!==2){S.mode='trans';S.transT=S.cnt.t0;S.wd=S.wd||{};S.wd.armR=1;scene3('trans',startPart2);return}
   S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt.t0;scene3('out',fin3)}
 /* la souche s'est fendue, le cerf en est sorti : seconde partie, PV du boss remis à neuf, blessures gardées (la souche et le bras restent au sol) */
-function startPart2(){LB.scene.fin();S.part=2;S.p2T=gt;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.roar=null;S.last=null;S.sn=0;
+function startPart2(){LB.scene.fin();S.part=2;S.p2T=gt;S.ragesN=0;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.roar=null;S.last=null;S.sn=0;if(!S.d.trial)S.flashHit=0;   /* la naissance a déjà rendu la lumière */
   S.mode='play';S.held=false;S.nextAt=gt+1.2;hud()}

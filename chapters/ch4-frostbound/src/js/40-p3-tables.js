@@ -22,12 +22,15 @@ const SORTS3={
   fouet:{b:'fouet plume',c:'meche'},feuillet:{b:'feuillet fouet',c:'oiseau'},plumes:{b:'dard dard fauche',f:'dard fauche',c:'rature'},
   plongee:{b:'aileron surgit',c:'colonne'},flanc:{b:'flanc croc',c:'couture'},larme:{b:'larme gicle',c:'comete'},livre:{b:'livre livre',c:'livre'},rase:{b:'livre livre rase',f:'livre livre',c:'livre'},
   miroir:{b:'mirF mirB retour',f:'mirF mirB',c:'pages'},double:{b:'mach mach queue',f:'mach mach',c:'hamecon'},tempete:{b:'tempete croc aileron',f:'tempete croc',c:'brasier'},etoile:{b:'etoile croc croc',f:'etoile croc',c:'const'}};
+/* sorts : par paliers de tirage (20-p1-logic.js) ; combo : nombre de sorts enchaînés, avant et après la rage 1, un seul contre pour la série ; en Facile un sort, dans l'ordre écrit */
+/* POIDS3 : vif, moyen (par défaut) ou lourd (LB.RECUP), d'après le dernier sort de la série */
+const POIDS3={plumes:'vif',feuillet:'lourd',rase:'vif',livre:'vif',larme:'lourd',double:'vif',tempete:'lourd'};
 const PARTIES={
-  1:{w:'arch',boss:'scribe',sorts:['fouet','feuillet','plumes'],rages:[],ult:{b:'copie dard dard fouet plume',f:'copie dard dard',c:'delie',o:{script:'copie',toTr:1}}},
-  2:{w:'void',boss:'requin',sorts:['plongee','rase','flanc','larme','rase','plongee','flanc','larme'],bl:[],
+  1:{w:'arch',boss:'scribe',combo:[[1,2]],sorts:[['fouet','feuillet','plumes']],rages:[],ult:{b:'copie dard dard fouet plume',f:'copie dard dard',c:'delie',o:{script:'copie',toTr:1}}},
+  2:{w:'void',boss:'requin',combo:[[1,2],[2]],sorts:[['plongee','rase'],['flanc','larme'],['rase','plongee','flanc','larme']],bl:[],
     rages:[{b:'chute livre livre aileron surgit',f:'chute livre livre',c:'foudre',o:{script:'biblio'},bl:'mus'},{b:'aileron surgit vague livre rase croc',c:'foudre',o:{script:'maree'},bl:'nag'}],
     ult:{b:'flanc lune aileron lune larme livre souv lune croc',f:'flanc lune lune larme lune croc',c:'eclat',o:{script:'ult2'},im:'cloche',bl:'dos'}},
-  3:{w:'adv',boss:'lune',sorts:['miroir','double','etoile','tempete','rase','miroir','double','flanc','etoile','tempete','larme','plongee'],
+  3:{w:'adv',boss:'lune',combo:[[1,2],[2,3]],sorts:[['miroir','double'],['etoile','tempete'],['rase','miroir','double','flanc','etoile','tempete','larme','plongee']],
     rages:[{b:'flanc mach mach queue etoile croc',f:'flanc mach mach',c:'foudre',o:{script:'ventre'},bl:'fin'},{b:'mirF mirB retour tempete mach mach',c:'foudre',o:{script:'nuit'},bl:'queue'}],
     ult:{b:'tempete aileron etoile livre souv croc',f:'tempete etoile croc',c:'fin',o:{script:'ult3'},im:'visage'}}};
 /* souvenirs seuls, avant le sort de ce rang (Facile : rares) ; en Difficile ils sont arrachés après un dernier coup à bloquer : toujours en partie 3, un sort sur trois en partie 2 */
@@ -42,6 +45,6 @@ const BRUIT3={fouet:[['fouet',-.08]],plume:[['plume',-.32]],feuillet:[['froisse'
   souv:[['appel',-2.2]],arrache:[['froisse',-1.9]],lune:[['croque',-.02]],
   copie:[['gratte',-.55,1],['gratte',.4,1]],chute:[['rafale',-.95,1],['froisse',.2,1]],vague:[['rafale',0,1],['gerbe',.9,1]],
   _entree:[['gratte',.1],['gratte',1.5],['plume',4],['froisse',4.85],['froisse',5.3],['fouet',6.04],['rafale',6.15],['gel',6.2],['gratte',7.6]],
-  _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.2],['sillage',6.4],['sillage',7.4],['brisure',8.3],['surgit',8.7],['hurle',9.6]],
-  _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.6],['surgit',5.6],['croque',7.05],['vide3',7.3],['ventre',9.8],['hurle',11.6]],
-  _fin:[['casse',.1],['gronde',.4],['ventre',1.05],['vide3',2.66],['croc',2.84],['froisse',2.9],['queue',2.95],['froisse',3.78],['froisse',4.42],['croc',5.42],['rafale',5.75],['froisse',6.9],['claque',8],['rafale',8.5],['lettres',11.5],['ecrit',15.3]]};
+  _naissance:[['plume',.4],['gratte',2.1],['gerbe',4.02],['sillage',6.4],['sillage',7.4],['brisure',8.28],['surgit',9.1],['hurle',9.45],['gerbe',10.34],['surgit',10.8]],
+  _lune:[['surgit',1.7],['gerbe',3],['sillage',3.6],['sillage',4.3],['surgit',5.05],['gronde',5.86],['croque',7.05],['vide3',7.3],['ventre',9.8],['froisse',10.1],['claque',10.42],['claque',10.67],['claque',10.92],['claque',11.17],['hurle',11.55]],
+  _fin:[['casse',.1],['gronde',.4],['ventre',1.05],['brisure',1.77],['vide3',2.66],['croc',2.84],['casse',2.86],['froisse',2.9],['queue',2.95],['froisse',3.78],['froisse',4.42],['croc',5.42],['rafale',5.75],['froisse',6.9],['claque',8],['rafale',8.5],['lettres',11.5],['ecrit',15.3]]};

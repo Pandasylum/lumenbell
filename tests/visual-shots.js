@@ -49,7 +49,7 @@ async function shots(dir,files){fs.mkdirSync(dir,{recursive:true});const b=await
   if(nm==='old')continue;
   // sous-menu de l'Epreuve (nom, records, note), puis retour
   await click('#mphM [data-diff=trial]');await adv(10);await shot('menu-trial');await click('#mBackT');await adv(10);
-  await click('#mphM [data-diff=normal]');await adv(150);await shot('intro-a');await adv(420);await shot('intro-b');
+  await click('#mphM [data-diff=normal]');await click('#mphP [data-ph="1"]');await adv(150);await shot('intro-a');await adv(420);await shot('intro-b');
   await pg.keyboard.press('Escape');await adv(30);await pg.keyboard.press('Enter').catch(()=>{});await adv(30);
   for(const ph of [0,1,2]){
    if(ph)await click('#phases button[data-ph="'+(ph+1)+'"]');
@@ -205,7 +205,7 @@ async function cineShots(dir,files){fs.mkdirSync(dir,{recursive:true});const b=a
   if(ch==='ch1'){
    const adv=n=>pg.evaluate(n=>window.__adv(n),n);
    await adv(30);await click('#langs button[data-lang='+lang+']');await adv(30);
-   await click(k==='intro'?'#mphM [data-diff=normal]':'#outroBtn');
+   await click(k==='intro'?'#mphM [data-diff=normal]':'#outroBtn');if(k==='intro')await click('#mphP [data-ph="1"]');
    for(const t of CINE_AT.ch1[k]){await adv(Math.round((t-now)*60));now=Math.round(t*60)/60;await shot(t)}
   }else{
    await pg.evaluate(l=>{document.querySelector('#langs button[data-lang='+l+']').click();const T=window.__t;if(T.LB.cine)T.LB.cine.manual=true},lang);

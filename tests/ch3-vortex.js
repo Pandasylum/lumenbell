@@ -20,7 +20,7 @@ for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.fil
   if(!fat){fat=true;const L=await pg.evaluate(()=>{const c=window.__lbTest.c3;return{t:c.tenirs(),m:c.marge}}),mal=L.t.filter(x=>!(x[3]>=L.m-1e-6));out.push('fatigue '+L.t.length+' tenirs, reste au moins '+Math.min(...L.t.map(x=>x[3]))+' s pass '+(L.t.length>0&&!mal.length));if(!L.t.length||mal.length)errs.push('fatigue : '+JSON.stringify(mal));
     /* même durée en Normal et en Difficile, jamais plus longue en Facile (un tenir propre au Difficile n'a pas de pair) */
     const D={};for(const [nm,dk,d] of L.t)((D[nm]=D[nm]||{})[dk]=(D[nm][dk]||[])).push(d);const dif=Object.entries(D).filter(([,q])=>q.normal&&String(q.normal)!==String(q.hard)||q.easy&&q.normal&&q.easy.some((d,i)=>d>q.normal[i]));out.push('durées Normal = Difficile pass '+!dif.length);if(dif.length)errs.push('durées : '+JSON.stringify(dif));console.log(JSON.stringify(D))}
-  await pg.click('#menu [data-diff=normal]');await avance(pg,36000);
+  await pg.click('#menu [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await avance(pg,36000);
   await pg.$eval('#phases [data-ph="3"]',e=>e.click());await attends(pg,'#go');
   await pg.click('#go');await avance(pg,300);
   await pg.evaluate(cas=>{const T=window.__lbTest.c3;let tg=null,st='idle',done=null,hp0=0,cr0=null,shot=0;window.__vr=null;window.__shot=0;

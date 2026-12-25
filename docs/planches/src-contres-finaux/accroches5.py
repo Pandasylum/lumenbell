@@ -1,0 +1,16 @@
+[
+("const FOU=LB.foudre.make('255,232,170');", "const FOU=LB.foudre.make('255,232,170');CFK.lie({W_,sPt,chips,spray,V4});"),
+("if(k==='eclat'&&t<Th+.5){gold(", "if(!CFK.on&&k==='eclat'&&t<Th+.5){gold("),
+('else if(tt<K.hit[k]+1.5){FOU.charge', 'else if(CFK.on)CFK[CFK.k].devant(c,tt,T,[wo.lx,wo.ly],Rq);else if(tt<K.hit[k]+1.5){FOU.charge'),
+("if(k==='eclat'&&e>0)chips(", "if(!CFK.on&&k==='eclat'&&e>0)chips("),
+('if(NV.on)NV.fond(c,sg,t,T,Rq)}', 'if(NV.on)NV.fond(c,sg,t,T,Rq);if(CFK.on)CFK[CFK.k].astre(c,t-C.t,T)}'),
+('NV.dessine(c,Rq,T)):drawShark(c,Rq,T)}', 'CFK.on?CFK[CFK.k].corps(c,g=>NV.dessine(g,Rq,T),t-C.t,Rq,T):NV.dessine(c,Rq,T)):drawShark(c,Rq,T)}'),
+('sh=Math.max(sh,NV.sec(sg,t))', 'sh=Math.max(sh,NV.sec(sg,t),CFK.on?CFK.sec(CFK.k,CFK.u):0)'),
+('if(t>C.t)phare(', 'if(t>C.t&&!CFK.on)phare('),
+("if(k==='fin'){star8g(", "if(k==='fin'&&!CFK.on){star8g("),
+('if(e<.95){const S=pose(0)', 'if(e<.95&&!CFK.on){const S=pose(0)'),
+('gerbes(0);eclats(c,e);if(NV.on&&e<8.3)', 'gerbes(0);eclats(c,e);if(CFK.on)CFK.fin.dos(c,e,T,axe,S);if(NV.on&&e<8.3)'),
+('SC5.finAp(c,e,T,S,axe)}else', 'SC5.finAp(c,e,T,S,axe);if(CFK.on)CFK.fin.ventre(c,e,T,axe,S,pt)}else'),
+('NV.encaisse(Rq,sg,t)}', "const X0=Rq.X,Y0=Rq.Y;NV.encaisse(Rq,sg,t);if(CFK.on&&CFK.k==='lune'){Rq.X=X0+(Rq.X-X0)*.3-34*ez(S01(t,sg.th-.5,.5))*(1-ez(S01(t,sg.th+1.1,.8)));Rq.Y=Math.max(Y0-26,Rq.Y)}if(CFK.on&&CFK.k==='fin'&&CFK.u<1.7){const u=CFK.u;Rq.jaw=CFK.gueule(u);Rq.X+=26*ez(S01(u,.4,.4))*(1-ez(S01(u,1.2,.45)));Rq.a+=.07*ez(S01(u,.4,.3))*(1-ez(S01(u,1.0,.2)))-.06*ez(S01(u,1.12,.12))*(1-ez(S01(u,1.35,.3)))}}"),
+('if(e<1.1)for(let i=0;i<1;i++)', 'if(e<1.1&&!CFK.on)for(let i=0;i<1;i++)'),
+]

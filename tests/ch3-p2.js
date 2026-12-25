@@ -9,7 +9,7 @@ for(const dk of list){
   pg.on('pageerror',e=>errs.push(dk+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(dk+' : console '+m.text())});
   await pg.addInitScript(()=>{window.__lbTest={skip:6};try{localStorage.setItem('lb-ch3-unl','2')}catch(e){}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
-  await pg.click('#menu [data-diff='+dk+']');await avance(pg,36000);   // intro du chapitre, puis l'entrée de la phase I
+  await pg.click('#menu [data-diff='+dk+']');await pg.click('#mphP [data-ph="1"]');await avance(pg,36000);   // intro du chapitre, puis l'entrée de la phase I
   await pg.$eval('#phases [data-ph="2"]',e=>e.click());await attends(pg,'#go');      // frise : phase II, cinématique d'entrée (arrivée du chef, fusion) obligatoire la première fois
   const card=await pg.evaluate(()=>({mode:window.__lbTest.c3.S().mode,ph:window.__lbTest.c3.S().ph,eye:document.getElementById('ovEye').textContent}));
   await pg.click('#go');await avance(pg,300);

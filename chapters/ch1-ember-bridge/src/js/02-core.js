@@ -38,6 +38,7 @@ const CHAPTER={n:1,id:'ch1',
   color:'#ff7a2b',color2:'#ffc15a',rgb:'255,122,43',
   menu:{bg:'#08060d',glowA:.38,titleA:.45,particles:'embers'},
   trial:{name:()=>_('Trial by Fire','Épreuve du feu')},
+  lieux:n=>(n===1?CARD1:LORE[n]).eye.split(' · ')[1],   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),boss:()=>_('Ember Colossus','Colosse de braise'),
   help:{offer:()=>_(` Visual cues can help you find the right moment to block.`,` Des repères visuels peuvent t'aider à choisir le bon moment pour bloquer.`)},
   trialOpen:()=>trialOpen(),endSeen:()=>endSeen(),best:n=>parseFloat(LB.store.get(LB.key('best-'+n),'0'))||0,fmt:t=>fmtT(t)

@@ -10,7 +10,7 @@ const MCR=(()=>{const r=rn(77),L=[];for(let k=0;k<7;k++){const h=-1.15+k*.42;let
 /* ---------- le requin avancé : la lune dans le ventre, derrière les côtes ; grappe d'yeux ouverte ; crête de givre ; aileron allongé ---------- */
 const EYES3=[[.075,-39,4.6],[.105,-47,4],[.2,-40,5],[.225,-24,4.2],[.205,-10,3.4],[.25,-44,3.6],[.04,-24,3],[.185,-52,3]];
 /* pose du requin : S={X,Y,a,jaw,bite,gash,tear,sc,fl (1 vers la gauche, -1 vers la droite),clipY,clipL,clipR} ; point du corps (u le long, v : -1 dos, 1 ventre) dans le monde */
-const SC=()=>W_.adv>0?1+.14*W_.adv:1;
+const SC=()=>NV.sc();
 function sPt(S,T,u,v){const s=S.sc||SC(),x=(u-.45)*SL*s,y=(spine(u,T)+hw(u)*v)*s,ca=Math.cos(S.a),sa=Math.sin(S.a);return[S.X+(x*ca-y*sa)*S.fl,S.Y+x*sa+y*ca]}
 function clipS(c,S){if(S.clipY!=null){const p=new Path2D();p.rect(-300,-500,W+600,S.clipY+500);if(S.clipX!=null)p.ellipse(S.clipX,S.clipY-1,S.clipW||92,13,0,0,TAU);c.clip(p)}
   if(S.clipL!=null){c.beginPath();c.rect(S.clipL,-300,2000,1200);c.clip()}if(S.clipR!=null){c.beginPath();c.rect(S.clipR-2000,-300,2000,1200);c.clip()}}

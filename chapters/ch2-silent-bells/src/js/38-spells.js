@@ -275,6 +275,7 @@ function P2(stage,f,b,final,rage){
   spaceImpacts(T,gap);vaguesTenues(T,K);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (24-p1-boss.js) is laid on the first release
   // the spell the riposte shows: the echo rage (its own counter), a wail, a rain of fragments, otherwise a volley (dance included)
+  if(casts.length)T.der=casts[casts.length-1].kind;
   T.spell=rage===1?'cri':rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
   return T;
 }
@@ -661,18 +662,20 @@ function kingCounterFx(c){
   if(c.spell==='finish'){const F=SP.finish;while((c.fi||0)<F.strikes&&gt-c.t>=finishAt(c.fi||0)){const i=c.fi||0;c.fi=i+1;const R=FINISH_FX.rows[Math.min(i,FINISH_FX.rows.length-1)],h=headPos();S.shake=Math.max(S.shake,R[0]);S.flashHit=Math.max(S.flashHit||0,R[5]);burst(h.x,h.y,R[4],'#ffe9b0',5+2*i,.6+.12*i,.3);MUSIC.fx(i===F.strikes-1?'bellHit':'bellChime')}return}
   const sp=c.spell,fx={harpoon:'thunder',sweep:'bellChime',rust:'bellChime',lame:'bellChime',wave:'plant',dwave:'plant'}[sp];
   if(k>=.12&&!c.s1){c.s1=1;if(fx)MUSIC.fx(fx)}
-  if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust){S.rust.won=1;if(S.rust.clr==null)S.rust.clr=gt}   // the flash: his half stays clear from now on
+  if(sp==='rust'&&k>=KING_K.surge[0]&&S.rust){S.rust.won=1;if(S.rust.clr==null&&gt-c.t>=SOUFFLE_T.coup*c.hitAt)S.rust.clr=gt}   // le coup de bâton : son côté reste dégagé, jamais celui de l'Ancien (51-rouille-souffle.js)
   if(sp==='dwave'&&k>=.2&&!c.s2){c.s2=1;MUSIC.fx('plant')}
   const hk=c.hitAt/c.dur;
   if(k>=hk&&!c.s3){c.s3=1;S.kingHitT=gt;S.shake=Math.max(S.shake,sp==='rust'||sp==='lame'?20:10);   // the riposte strikes: he rocks back (drawBoss1), the screen shakes (maquette: 10, rage 20)
-    const e=sp==='sweep'?(S.kingTop||{x:664,y:GY-252}):heartPos();burst(e.x,e.y,12,'#e6f8f2',5,.5,.3)}}
+    if(sp==='rust')return;const e=sp==='sweep'?(S.kingTop||{x:664,y:GY-252}):heartPos();burst(e.x,e.y,12,'#e6f8f2',5,.5,.3)}}
 /* the rust cloud (rage 1): red dust over the hold until the ship collapses. It hides the scenery and the Elder himself, never the
    block signal: the attacks are drawn over it, and it thins out around the Watcher (clear round him during the rage-1 counter) */
 const RUSTP=(()=>{const R=mulberry(57);return[...Array(26)].map(()=>({x:R()*W,y:R()*GY,r:60+R()*90,v:(R()-.5)*14,o:R()*6}))})();
 /* how far the Watcher's half of the screen is cleared (0..1): from the flash of the rage-1 counter on, for good (until the ship collapses) */
-const rustClear=()=>S.rust&&S.rust.clr!=null?eio(clamp((gt-S.rust.clr)/.35,0,1)):0;
+/* le souffle du contre : coup = instant du bâton (part de l'instant du dégât), x0 à x1 = course du mur de rouille (il s'arrête avant l'Ancien), elan = sa vigueur ; revient = [départ, durée] de l'éclaircie du jeu qui se pose, part = [départ, durée] du mur qui s'efface dessus : la rouille ne s'éclaircit à aucun moment du côté de l'Ancien */
+const SOUFFLE_T={coup:.61,x0:210,x1:560,elan:2.8,revient:[.65,.45],part:[1.0,.6]};
+const rustClear=()=>S.rust&&S.rust.clr!=null?SOUFFLE.clair():0;
 /* the same cloud over the Watcher too (called after him): he is covered like the rest. Only the rage-1 counter reveals a halo of light round him
-   (a flash, then a soft-edged clear zone, `RUST_HALO`) which stays; the Elder stays in the rust until the ship collapses */
+   (one sweep of the staff, then a soft-edged clear zone, `RUST_HALO`) which stays; the Elder stays in the rust until the ship collapses */
 /* the cloud thins out at each resonance of the Finish (counter of the final blow): density left after each strike, and the time of each step; it stays at the last level until the end (S.rust.fin = start of the counter) */
 const FINISH_CLOUD={levels:[.7,.45,.25,.1],ease:.25};
 /* the channelled shock waves that put the Elder out (Finish): per resonance [shake, glow radius at his bell, glow opacity, ring radius (px), sparks, white flash], each bigger than the last; `hold` = darkness of the held breath

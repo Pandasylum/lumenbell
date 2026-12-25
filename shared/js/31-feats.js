@@ -198,7 +198,7 @@ LB.feats={state(){return read()},
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
   lost(chap,n){LB.feats.unlock('k-fall');LB.feats.add('def-'+chap+'-'+n,1);RUN.streak=0;if(RUN.trial&&n===3)RUN.fell3=true},
-  won(chap,n,o){o=o||{};
+  won(chap,n,o){o=o||{};LB.phases.gagne(RUN.dk,n);   // ouvre la phase suivante
     if(RUN.dk!=='easy')for(const e of PHF[chap+':'+n]||[]){const ks=e.slice(1);if(ks.length?ks.every(k=>!RUN.kinds[k]):!RUN.hits)LB.feats.unlock(e[0])}
     if(chap===1&&n<=3&&!RUN.help&&!helpOn()){flag('nohelp'+n);const f=read().n;if(f.nohelp1===1&&f.nohelp2===1&&f.nohelp3===1)LB.feats.unlock('1-grown')}   // sans aide, tous modes ; une phase gagnée reste acquise
     if(o.hp===1)LB.feats.unlock('V-thread');

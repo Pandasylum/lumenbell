@@ -207,6 +207,17 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Facile plus doux : appui raté 0,81 s, boss relance à 3 s / 1,8 s → `docs/decisions/2026-12-24-facile-plus-doux.md`
 - 2026-12-24 · Cinématiques en vidéo essayées au C1 puis retirées : trop de contraintes ; les fins I et II y gagnent un départ en un seul mouvement · docs/decisions/2026-12-24-cinematiques-video.md
 - 2026-12-24 · Chapitre III : le décor de la phase I se prépare au menu, plus d'écran figé au départ · docs/decisions/2026-12-24-c3-ouverture.md
+- 2026-12-24 · Phases II et III à débloquer, par difficulté ; une difficulté ouvre le menu des phases ; version d'essai « Tout ouvert » · docs/decisions/2026-12-24-choix-phase.md
+- 2026-12-24 · Chapitre IV : combos tirés comme au Chapitre II (un ou deux sorts avant la rage, deux ou trois ensuite) ; pas de variantes d'un sort · docs/decisions/2026-12-24-c4-combos.md
+- 2026-12-24 · Une pause fixe par type de sort (vif, moyen, lourd), chapitres I à IV · docs/decisions/2026-12-24-pauses-par-sort.md
+- 2026-12-24 · Départ direct en phase II ou III : la phase se prépare au menu des phases, plus de longue image figée · docs/decisions/2026-12-24-depart-phase.md
+- 2026-12-24 · Chapitre III : le cerf reprend le Semis et les Vesses de la souche, avec ses propres gestes · docs/decisions/2026-12-24-c3-cerf-sorts-souche.md
+- 2026-12-24 · Contres de rage et d'ultime sans la grande foudre : Égarés (rage 1), Chef, Souche et Cerf au Chapitre III ; jamais le sort du boss renvoyé · docs/decisions/2026-12-24-c3-contres-finaux.md
+- 2026-12-24 · Cour d'entraînement : bouton d'action rond au doigt, gestes rangés derrière un bouton sur téléphone · docs/decisions/2026-12-24-cour-bouton-action.md
+- 2026-12-24 · Chapitre I plus spectaculaire : seconde vie, fin de la Fonderie, repos vivants, décor marqué, intro reliée au pont, villages de l'outro · docs/decisions/2026-12-24-c1-spectacle.md
+- 2026-12-24 · Chapitre IV : entrées, fins, films et Grand Blanc refaits en spectaculaire, quatre grands contres sans foudre, décor qui garde la marque des chocs · docs/decisions/2026-12-24-c4-spectacle.md
+- 2026-12-25 : C3 plus spectaculaire, huit scènes, décor qui garde les coups, arbres en plus au Difficile : `docs/decisions/2026-12-25-c3-spectacle.md`
+- 2026-12-25 · Chapitre II : réveils de rage de la Voix, de l'Ancien et du Phare, intro et outro plus vivantes ; la rouille n'est soufflée que du côté du Veilleur · docs/decisions/2026-12-25-c2-reveils-films.md
 - 2026-12-22 · C5 : personnages et décors validés, un appui du joueur frappe dans les ouvertures · docs/decisions/2026-12-22-c5-personnages.md
 - 2026-12-23 · C5 phase III : deux parties, PV selon la règle de base (10 + 10, 12 + 12) · docs/decisions/2026-12-23-c5-p3-pv.md
 - 2026-12-23 · C5 : tenirs identiques en Normal et Difficile, plus courts en Facile, 1,7 s au plus de l'appel à la fin · docs/decisions/2026-12-23-c5-tenir.md

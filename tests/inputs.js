@@ -41,7 +41,8 @@ async function pause(pg,tag,step){
   await pg.goto('file://'+path.join(ROOT,'build/out/test.html'));await pg.waitForTimeout(300);
   const step=s=>pg.waitForTimeout(s?Math.round(s*1000):60);
   // menu : Entree, focus hors du menu -> Normal (intro vue dans la copie de test : scene d'entree de la phase I)
-  await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await step(.3);
+  // Entrée ouvre le menu des phases, puis lance la phase choisie
+  await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.keyboard.press('Enter');await step(.3);
   check(await pg.evaluate(()=>document.getElementById('menu').hidden&&window.__t.getG().mode==='intro'),'ch1: Entree au menu ne lance pas Normal');
   // scene finie : la carte ; Espace = Commencer
   await pg.evaluate(()=>{for(let i=0;i<540;i++)window.__t.adv(1/60)});check(await pg.evaluate(()=>!document.getElementById('ov').hidden),'ch1: pas de carte apres la scene d\'entree');
@@ -56,7 +57,7 @@ async function pause(pg,tag,step){
  {const ctx=await b.newContext({viewport:{width:1100,height:760},hasTouch:true,locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch2: pageerror: '+e.message));
   await pg.goto('file://'+testPage());await pg.waitForTimeout(300);
   const step=s=>pg.evaluate(s=>{for(let i=0;i<Math.round((s||1/60)*60);i++)window.__t.step(1/60,false)},s||0);
-  await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await step(.3);
+  await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.keyboard.press('Enter');await step(.3);
   check(await pg.evaluate(()=>document.getElementById('menu').hidden),'ch2: Entree au menu ne lance pas Normal');
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden))await pg.evaluate(()=>window.__t.LB.cine.skip());await step(.2);   // prologue (premiere partie) : passe
   const toPlay=async tag=>{for(let i=0;i<30&&await pg.evaluate(()=>window.__t.S.mode)!=='card';i++){await pg.evaluate(()=>{const c=document.getElementById('cine');if(c&&!c.hidden)window.__t.LB.cine.skip()});await step(.5)}

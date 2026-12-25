@@ -21,7 +21,7 @@ function crop(e,x,bx,by,K){const W=e.width,H=e.height,d=new Uint32Array(x.getIma
 function bake(key,B,fn,l,k){let s=SPR.m.get(key);if(s)return s;const K=k||SPR.k,e=D.mk(Math.ceil(B[2]*K),Math.ceil(B[3]*K)),x=e.getContext('2d',{willReadFrequently:true});x.setTransform(K,0,0,K,-B[0]*K,-B[1]*K);x.lineJoin='round';x.lineCap='round';fn(x,l||LUM);x.setTransform(1,0,0,1,0,0);s=crop(e,x,B[0],B[1],K);e.width=e.height=0;SPR.m.set(key,s);return s}
 let HOT=0;
 const im=(c,s)=>{if(!s.e)return;c.drawImage(s.e,s.x,s.y,s.w,s.h);if(HOT>0){const o=c.globalCompositeOperation,a=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=a*HOT;c.drawImage(s.e,s.x,s.y,s.w,s.h);c.globalCompositeOperation=o;c.globalAlpha=a}};
-const put=(c,key,k)=>{const q=PIECES[key];im(c,bake(key,q[0],q[1],null,k))};
+const put=(c,key,k)=>{const q=PIECES[key],s=bake(key,q[0],q[1],null,k);if(ANCIEN.vibre&&ANCIEN.vibre(c,key,s,im))return;im(c,s)};   // vibre : la pièce sonne pendant sa rage (52-rages.js)
 /* pièce qui tourne beaucoup : deux éclairages cuits (lumière d'un côté, de l'autre), fondus selon l'angle : la lumière, elle, ne tourne pas */
 const put2=(c,key,an)=>{const q=PIECES[key],w=sm(.5-.5*cos(an));if(w<.97)im(c,bake(key,q[0],q[1],LUM));if(w>.03){const a=c.globalAlpha;c.globalAlpha=a*w;im(c,bake(key+'*',q[0],q[1],[-LUM[0],-LUM[1]]));c.globalAlpha=a}};
 const tr=(c,d,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke(typeof d==='string'?P(d):d)};

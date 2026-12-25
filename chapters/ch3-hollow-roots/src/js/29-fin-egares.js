@@ -32,10 +32,10 @@ const SUI={};for(const i in CH){let p=Object.assign({},Z);SUI[i]=[[0,p,0]];for(c
 const lit=(i,p)=>{const K=SUI[i];if(p<=0)return Object.assign({},Z);let n=1;while(n<K.length&&K[n][0]<p)n++;if(n>=K.length)return Object.assign({},K[K.length-1][1]);const A=K[n-1],B=K[n],q=EA[B[2]]((p-A[0])/(B[0]-A[0])),o={};for(const z in Z)o[z]=mix(A[1][z],B[1][z],q);return o};
 const hit=i=>E.boom+TRZ.fallD(SL[i].x-HXF,E);
 /* l'attente sous le dôme : ils reculent d'un appui, se protègent les yeux, tremblent */
-function pose(i,u){const p=u-hit(i),o=lit(i,p),c=sm((u-.5-i%3*.12)/.8)*(1-sm(p/.12)),v=c*Math.sin(u*31+i*2);
+function pose(i,u){const p=u-hit(i),o=lit(i,p);if(FILM&&FILM.geste)FILM.geste(i,u,o);const c=sm((u-.5-i%3*.12)/.8)*(1-sm(p/.12)),v=c*Math.sin(u*31+i*2);
   o.h+=9*c+v*.8;o.b-=.12*c;o.tw-=.7*c;o.r=Math.max(o.r,.36*c*(i%2?1:.75));o.n-=.12*c;o.g+=.1*c;
   const dort=sm((p-3.4)/1),G=GEN(i),so=dort*(.5+.5*Math.sin(u*(1.5+i*.07)+i*1.9)),vol=Math.max(o.co,o.as),trem=p>0&&p<1.4?Math.sin(p*46+i)*(1-p/1.4):0;
-  return{hx:o.h+trem*1.6,crouch:G*o.g-1.6*so*(1-vol),bow:o.b+.012*so,tw:o.tw,raise:o.r,reach:o.a,nod:o.n-.05*so*(1-vol),pas:44*o.g*(1-vol),pasF:12*o.g*(1-vol),lev:o.l,levF:o.lf,mouth:o.m+.1*so,eyes:o.e,assis:o.as,couche:o.co,ouv:.5*o.r+.5*o.a,rac:-.08*o.b-.02*trem,calme:0,gon:5.2*so,spk:1,sol:1,dx:o.d,dy:i<3?-13*vol:0,dort:sm((.34-o.e)/.3),cas:RO[i].map(t=>t!=null&&p>t?1:0),g_:o.g,vol}}
+  return{mN:o.mN,hx:o.h+trem*1.6,crouch:G*o.g-1.6*so*(1-vol),bow:o.b+.012*so,tw:o.tw,raise:o.r,reach:o.a,nod:o.n-.05*so*(1-vol),pas:44*o.g*(1-vol),pasF:12*o.g*(1-vol),lev:o.l,levF:o.lf,mouth:o.m+.1*so,eyes:o.e,assis:o.as,couche:o.co,ouv:.5*o.r+.5*o.a,rac:-.08*o.b-.02*trem,calme:0,gon:5.2*so,spk:1,sol:1,dx:o.d,dy:i<3?-13*vol:0,dort:sm((.34-o.e)/.3),cas:RO[i].map(t=>t!=null&&p>t?1:0),g_:o.g,vol}}
 /* G, b : ombre portée ; o : le corps */
 function chute(i,t){const o=pose(i,t-S.koT);return{G:false,k:o.g_,b:Math.max(o.couche*.8,o.assis*.5),o}}
 const ov=t=>{const v={rg:0,tellK:0};for(const i of IDS){const o=pose(i,t-S.koT);v[i]={dx:o.dx,dy:o.dy}}return v};
@@ -74,7 +74,7 @@ const pieces=t=>{const u=t-S.koT,r=[];for(const i of IDS)RO[i].forEach((tt,j)=>{
 const DO=[],BDS=[[-210,-122,342,159],[-202,-102,344,138],[-101,-206,269,239],[-160,-223,219,263],[-209,-131,339,168],[-99,-184,247,213],[-196,-266,253,309],[-111,-202,336,235],[-179,-193,235,235]],GEL=Object.keys(SUI).map(i=>{const K=SUI[i];return K[K.length-1][0]+.12});
 LB.mem.set('c3-fin1',{uses:['p1'],free:()=>{for(const l of DO)if(l)LB.mem.zero(l.cv);DO.length=0}});
 let NF=0;const image=()=>{NF++};
-function dormeur(i,t,sz,peint){const BD=BDS[i], v=t-S.koT-hit(i)-GEL[i];if(v<0)return false;const nc=v<1?2:4;LB.mem.use('c3-fin1');const r=K1E()*sz*1.15,l=DO[i]||(DO[i]={cv:document.createElement('canvas'),t:-9}),w=Math.ceil(BD[2]*r),h=Math.ceil(BD[3]*r);
+function dormeur(i,t,sz,peint){const BD=BDS[i], v=t-S.koT-hit(i)-GEL[i];if(v<0||FILM&&FILM.geste&&i===0)return false;const nc=v<1?2:4;LB.mem.use('c3-fin1');const r=K1E()*sz*1.15,l=DO[i]||(DO[i]={cv:document.createElement('canvas'),t:-9}),w=Math.ceil(BD[2]*r),h=Math.ceil(BD[3]*r);
   if(l.koT!==S.koT||l.cv.width!==w||l.cv.height!==h||Math.abs(t-l.t)>.25||(NF+i)%nc===0){if(l.cv.width!==w||l.cv.height!==h){l.cv.width=w;l.cv.height=h}const X0=X;X=l.cv.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);X.setTransform(r,0,0,r,-BD[0]*r,-BD[1]*r);peint();X=X0;l.t=t;l.koT=S.koT}
   X.drawImage(l.cv,BD[0],BD[1],w/r,h/r);return true}
 /* feuilles soulevées par l'onde, copeaux aux ruptures, terre aux chocs, yeux qui s'éteignent */

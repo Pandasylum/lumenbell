@@ -24,11 +24,11 @@ function espion(){
 
 async function scene(b,[id,ph]){
   const pg=await b.newPage({viewport:{width:1100,height:760}}),errs=[];pg.on('pageerror',e=>errs.push(e.message));
-  await pg.addInitScript(()=>{localStorage.setItem('lb-lang','fr');localStorage.setItem('db-unl','3')});await pg.addInitScript(espion);
+  await pg.addInitScript(()=>{localStorage.setItem('lb-lang','fr');for(const n of [1,2,3,4])localStorage.setItem('lb-ch'+n+'-unl','3')});await pg.addInitScript(espion);
   await pg.goto('file://'+path.join(ROOT,id==='hub'?'':id,'index.html'));await pg.waitForTimeout(1500);
   if(typeof ph==='number'){
     const clic=s=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.disabled&&e.offsetParent!==null){e.click();return true}return false},s);
-    await clic('#menuBtn');await pg.waitForTimeout(200);await clic('#menu [data-diff=normal]');await pg.waitForTimeout(200);await clic('#phases button[data-ph="'+ph+'"]');await pg.waitForTimeout(150);
+    await clic('#menuBtn');await pg.waitForTimeout(200);await clic('#menu [data-diff=normal]');await clic('#mphP [data-ph="1"]');await pg.waitForTimeout(200);await clic('#phases button[data-ph="'+ph+'"]');await pg.waitForTimeout(150);
     let go=false;for(let i=0;i<250&&!go;i++){go=await clic('#go');if(!go){await pg.keyboard.press('Enter');await clic('#cineSkip');await pg.waitForTimeout(120)}}   // la phase III passe par sa cinématique d'entrée
     if(!go)errs.push('le combat ne démarre pas');
     await pg.waitForTimeout(2500)}

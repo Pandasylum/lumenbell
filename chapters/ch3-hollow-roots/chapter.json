@@ -43,9 +43,9 @@
     "chef-genoux": "phase2",
     "chef-hurle": "phase2",
     "chef-invoque": "phase3",
-    "chef-part": "phase3",
+    "chef-part": "commun",
     "chef-rugit": "phase2",
-    "chef-saisit": "phase3",
+    "chef-saisit": "commun",
     "chef-souffre": "phase2",
     "cloche": "commun",
     "cloche-fendue": "phase3",
@@ -57,6 +57,7 @@
     "clochette": "commun",
     "contre-onde": "commun",
     "contre-petales": "commun",
+    "coup-sourd": "commun",
     "ecorce-eclat": "commun",
     "ecorce-lance": "commun",
     "egare-effort-1": "phase1",
@@ -64,12 +65,13 @@
     "egare-souffre": "phase1",
     "egare-tombe": "commun",
     "egare-touche": "commun",
-    "egares-gemissent": "phase2",
+    "egares-gemissent": "commun",
     "egares-grogne": "commun",
     "egares-grogne-2": "phase1",
     "egares-rage": "commun",
     "egares-rales": "phase2",
     "egares-soupirent": "phase1",
+    "embrasement": "outro",
     "encaisser": {
       "fichier": "encaisser-c1",
       "groupe": "commun"
@@ -90,7 +92,10 @@
     "glas-court": "commun",
     "graine": "commun",
     "grondement": "commun",
+    "grosse-cloche": "outro",
     "haut-fait": "commun",
+    "impact": "commun",
+    "lanterne-vibre": "phase2",
     "liane-claque": {
       "fichier": "liane-claque-c3",
       "groupe": "commun"
@@ -148,13 +153,14 @@
       "fichier": "pas-feuilles-c3",
       "groupe": "commun"
     },
-    "poing-sol": "phase3",
+    "poing-sol": "commun",
     "porteur-marche": "phase3",
     "racines": "commun",
     "racines-brisees": "commun",
     "rayon": "commun",
     "relache": "commun",
     "riposte": "commun",
+    "roche-arrache": "commun",
     "ronde-tourne": "commun",
     "rose-eclat": "commun",
     "rose-lance": "commun",
@@ -163,7 +169,7 @@
       "groupe": "commun"
     },
     "souche-fend": "phase3",
-    "souche-jaillit": "phase3",
+    "souche-jaillit": "commun",
     "souche-rugit": "phase3",
     "sourd-profond": "phase2",
     "tonnerre": "commun",
@@ -184,7 +190,7 @@
     "vesse-eclat": "phase3",
     "vesse-geante": "phase3",
     "villageois-tombe": "commun",
-    "yeux": "intro",
+    "yeux": "commun",
     "fredonne": "phase1"
   }
 }
