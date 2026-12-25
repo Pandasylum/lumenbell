@@ -1,4 +1,4 @@
-# C3 plus spectaculaire, planche animée (24 déc. 2026, à juger par Kevin)
+# C3 plus spectaculaire, planche animée (24 déc. 2026, validée par Kevin le 25 : « Yes absolute cinema »)
 
 Huit scènes jouées sur le vrai jeu, avant et après. Aucun code de jeu modifié ; les films ne sont pas dans le dépôt.
 
@@ -16,3 +16,7 @@ Au codage : la forêt qui se referme et le Cerf sont à cuire en calques ; trois
 - Les fentes suivent les joints des dalles. Les troncs lointains restent derrière la tour et les arbres proches.
 
 Au codage : garder ces états d'une phase à l'autre, et les poser aussi quand on entre directement en phase II ou III ; préparer les calques pendant les passages de phase.
+
+## Forêt en Difficile (demande de Kevin, 25 déc., à juger)
+
+`s7-difficile.js` : la même forêt, avec un vrai arbre de plus à chaque rage (`D7`, étape `et`), sur les côtés et derrière la tour, jamais entre le Veilleur et le boss. Le premier (`ARBRE_FEU`) est celui que la rage 2 des Égarés abat en feu ; sa souche reste jusqu'à la fin.
