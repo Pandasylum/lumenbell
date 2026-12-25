@@ -9,6 +9,8 @@ let src=s.slice(i,a)+'\n'+s.slice(s.indexOf('\n',j)+1,e);
 const une=(x,y,n)=>{const k=src.split(x).length-1;if(k!==(n||1))throw new Error(k+' × '+x.slice(0,70));src=src.split(x).join(y)};
 // ce que le jeu fait déjà : le dernier contre se joue en combat, la scène reprend après lui
 // il s'arrête à sa place de combat : le combat commence sans qu'il change de place
+// les toiles de contre-jour : libere() doit les voir
+une('const LC=[];','');
 if(PL.includes(6))une('D6.PX+lp(-545,-340,u)*s','D6.PX+lp(-545,185-D6.PX,u)*s');
 if(PL.includes(7))une("if(t1<COUPE[7]){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z+3,1,480,270],[COUPE[7],1.12,590,290]],t1,2);contreUl(c,1,t1-Z,t1+3);return}",'');
 une("[...S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}]]),Lx_(1,S6.LUMIERES_F())]","S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}],[S6.GARDIENS_F(),{}],[S6.LUMIERES_F(),{}]])");
@@ -49,7 +51,7 @@ const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.bo
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 const H=`/* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
-const SCENES_F=(()=>{const S6={${S6.map(x=>x==='carcasse'?'carcasse:VD.carcasse':x).join(',')}};
+const SCENES_F=(()=>{const LC=[];const S6={${S6.map(x=>x==='carcasse'?'carcasse:VD.carcasse':x).join(',')}};
 `;
 fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-y-scenes.js',H+g.txt+`
 const D_={${PL.map(k=>k+':'+(+/\bd:([\d.]+)/.exec('')||0)).join(',')}};

@@ -12,4 +12,6 @@ const COMBAT={signe:.45,souffle:.3,lie:.42,reste:.5,/* ms par image, pour cuire 
   /* marteler : n, appuis d'un sort de base et d'un finish ; dr, terrain regagné par seconde ; cad, cadence de référence ; souple : temps sans appui avant qu'elle revienne ; brise : le bouclier cède */
   mart:{base:{easy:4,normal:6,hard:8},fin:{easy:6,normal:10,hard:12},dr:.34,cad:4.6,souple:.4,brise:1.25,retour:1.1,pas:.1},
   /* un appui pendant le silence : il frappe tout de suite */
-  silence:{coup:.22}};
+  silence:{coup:.22},
+  /* une partie finie sans scène à montrer (Épreuve, chantier) : temps laissé au contre */
+  passe:1.6};
