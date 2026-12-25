@@ -30,7 +30,7 @@ function combat5(D){
   function combo(L){if(L[0]==='relais')return habille(seul(D.relais),1);
     BRAS=S.etat5[D.noms[0]]&&NIV==='difficile'&&D.protege?1:0;const p=enchaine(L.map(id=>seul(D.SORTS[id].f)),D.ph,{id:'combo'},D.protege);BRAS=0;return habille(p,1)}
   function choisit(){const R=LB.rageState,n=R.check(S,seuils(),true);let p,g='sort',L=null;
-    if(R.isFinal(S,true)){S.finalDone=true;S.rageNext=0;p=habille(seul(D.ultime));g='ultime';if(!S.d.trial)S.sortie=PHASES[S.ph].sortie(p)}
+    if(R.isFinal(S,true)){S.finalDone=true;S.rageNext=0;p=habille(seul(D.ultime));g='ultime'}
     else if(n||S.rageNext){const r=n||S.rageNext;S.rageNext=0;p=habille(seul(D.rages[r-1]));g='rage'}
     else{L=J().force||tire();J().force=null;p=combo(L)}
     return prepare(p,{g,ids:L||[p.id],pv:S.bossHp})}
@@ -54,7 +54,7 @@ function combat5(D){
     const loin=(q,d)=>{q.manque=1;(ferme?['ts','hit']:['to','tc','op','ts','hit','fe']).forEach((n,i)=>{q[n]=LOIN+i});if(ferme)q.fe=t-d;q.gu=t-d+.9};
     loin(o,0);if(p.sorts)p.sorts.forEach(({q,D:d})=>loin(q.ouv,d));p.tb=null;{const n=S.blesse;p.bl=()=>n}
     if(p.nuit&&!ult){const n0=p.nuit(t);p.nuit=s=>n0*(1-ez(S01(s,t,.9)))}
-    const base=Object.assign({},P);delete base.pieds;const but=ult?D.reprise[1]:Object.assign({},D.garde,{pose2:0}),d=Math.min(reste,Math.max(TPS.retour*.6,Math.abs(P.x-but.x)/110)),r={K:[[0,base],[.12,{}],[d,but]],len:d+.6,bl:p.bl,chocs:[],jeu:1,etat5:p.etat5};D.pose(r);
+    const base=Object.assign({},P);delete base.pieds;const but=ult?D.reprise[1]:Object.assign({},D.garde,{pose2:0}),d=Math.min(reste,Math.max(TPS.retour*.6,Math.abs(P.x-but.x)/110)),r={K:[[0,base],[.12,{}],[d,but]],len:d+.6,bl:p.bl,chocs:[],jeu:1,etat5:p.etat5};D.pose(r);while(r.pousse&&!r.pousse(1e4));
     const f0=p.f;p.f=s=>s<=t?f0(s):melePose(P,r.f(s-t),ez((s-t)/.3));p.f0=p.f;p.pasA=(p.pasA||[]).filter(z=>z.t<t).concat((r.pasA||[]).map(z=>Object.assign({},z,{t:z.t+t})));
     T.arret={t,gt};T.fin=gt+reste;if(ult)J().reprise=true}
   /* ---- jugement ---- */
@@ -78,7 +78,7 @@ function combat5(D){
     vies();if(S.bossHp<=0)gagne()}
   return{
     debut(){NIV=NIVEAU[S.dk];S.blesse=0;S.etat5={};S.cible=null;const g={id:'attente',K:[[0,Object.assign({},D.garde)],[2,{}]],len:1,beats:[],sec:[],jeu:1};S.jeu={T:null,prec:null,suiv:null,dernier:null,garde:g};habille(g,1);D.pose(g)},
-    pret(){if(!J().suiv&&S.mode!=='menu')J().suiv=choisit()},
+    pret(){const j=J();if(S.mode==='menu')return;if(!j.suiv)j.suiv=choisit();else if(j.suiv.p.pousse)j.suiv.p.pousse(TPS.avance)},
     avance(dt){const j=J(),T=j.T;
       if(!T||T.fin!=null&&gt>=T.fin){if(!T&&gt<S.suite){this.pret();return}if(!j.suiv||j.suiv.pv!==S.bossHp)j.suiv=choisit();const n=j.suiv;j.suiv=null;lance(n);return}
       const g=tg(T),O=T.C.ouv;
@@ -89,8 +89,10 @@ function combat5(D){
           if(T.rate){if(gt>=der+TPS.echec)echec(T,pause(T.p.type,'rate')-(gt-der))}
           else if(g>O.op+N().percer){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}}
       else if(T.perce!=null){if(!T.fait&&g>=O.hit)frappe(T);if(S.mode==='play'&&T.fait&&T.fin==null)T.fin=T.perce+(T.C.len-O.ts)}
-      /* le prochain sort se prépare pendant un temps calme */
-      if(T.fin!=null&&!j.suiv&&gt>(T.fait?T.perce+O.hit-O.ts+.9:T.arret.gt+.3))j.suiv=choisit()},
+      /* le prochain sort se prépare pendant un temps calme, sa marche un peu à chaque image ; puis la scène de fin, pendant l'ultime */
+      if(T.fin!=null&&!j.suiv){if(gt>(T.fait?T.perce+O.hit-O.ts+.9:T.arret.gt+.3))j.suiv=choisit()}
+      else if(j.suiv&&j.suiv.p.pousse)j.suiv.p.pousse(TPS.avance);
+      else if(T.g==='ultime'&&!S.d.trial&&S.sortieDe!==T.p&&gt>T.t0+.5){S.sortieDe=T.p;S.sortie=PHASES[S.ph].sortie(T.p)}},
     appuie(){const T=J().T;if(ouverte(T)){perce(T);S.held=true;return}
       if(LB.tenir.tard(S.dome,tenus(),gt))return;const x=prochain(T),g=x&&x.k==='saut'?'dodge':'block';
       if(LB.hero.press(S.pl,g,gt)){S.held=true;S.pressT=gt;if(g==='dodge'){S.saut={t0:gt,d:(SAUT[0]+SAUT[1])*Math.sqrt(LB.hero.dur('dodge').act/LB.HERO_T.dodge.act)};son('saut')}}},

@@ -34,8 +34,8 @@ const FORM=[[[-22,-12],[12,-15],[22,-4],[18,13],[-16,15],[-24,3]],[[-26,-9],[20,
 const pierre=(c,x,y,s,q,i,cl_)=>{const F=FORM[i%3];c.save();c.translate(x,y);c.rotate(q);c.scale(s,s);poly(c,F,T('pierre',.24));poly(c,[F[0],F[1],[F[1][0]*.75,-3],[F[0][0]*.45,0]],T('pierre',cl_||.7));poly(c,[F[0],[F[0][0]*.45,0],[-12,F[F.length-2][1]*.9],F[F.length-1]],T('pierre',.46));brise(c,[F[0],F[1],F[2]],T('pierre',.92),1.2/Math.max(.4,s));c.restore()};
 /* le corps, redessiné à contre-jour : assombri, réchauffé autour du point touché, liseré du côté de la lumière. o = {k ombre, P, r, ch chaleur, b [dx, dy, force]} */
 const toile=toile5;
-const habille=(c,corps,o)=>{if(!o||!corps||(o.k||0)<=.01&&(o.ch||0)<=.01&&!(o.b&&o.b[2]>.01))return;const m=MC(c),y=toile(0,c);y.setTransform(m);corps(y);
-  if(o.b&&o.b[2]>.01){const z=toile(1,c),e=y.canvas;z.drawImage(e,0,0);z.globalCompositeOperation='destination-out';z.drawImage(e,o.b[0]*m.a,o.b[1]*m.a);z.globalCompositeOperation='source-in';z.fillStyle=o.b[3]||'#ffd48a';z.fillRect(0,0,e.width,e.height)}
+const habille=(c,corps,o)=>{if(!o||!corps||(o.k||0)<=.01&&(o.ch||0)<=.01&&!(o.b&&o.b[2]>.01))return;const m=MC(c),B=o.B||[-400,-300,1400,900],y=borne5(toile(0,c),m,B);y.setTransform(m);corps(y);
+  if(o.b&&o.b[2]>.01){const z=borne5(toile(1,c),m,B),e=y.canvas;z.drawImage(e,0,0);z.globalCompositeOperation='destination-out';z.drawImage(e,o.b[0]*m.a,o.b[1]*m.a);z.globalCompositeOperation='source-in';z.fillStyle=o.b[3]||'#ffd48a';z.fillRect(0,0,e.width,e.height)}
   y.globalCompositeOperation='source-atop';if(o.k>.01){y.fillStyle='rgba('+(o.n||'13,9,12')+','+o.k+')';y.fillRect(-400,-300,1800,1200)}
   if(o.ch>.01&&o.P){const r=o.r||170,g=y.createRadialGradient(o.P[0],o.P[1],0,o.P[0],o.P[1],r);g.addColorStop(0,'rgba(255,222,150,'+.9*o.ch+')');g.addColorStop(.3,'rgba(240,160,70,'+.62*o.ch+')');g.addColorStop(.7,'rgba(170,84,34,'+.22*o.ch+')');g.addColorStop(1,'rgba(120,50,20,0)');y.fillStyle=g;y.fillRect(-400,-300,1800,1200)}
   c.save();RAW(c);c.globalAlpha*=o.a==null?1:o.a;c.drawImage(y.canvas,0,0);if(o.b&&o.b[2]>.01){c.globalAlpha*=o.b[2];c.drawImage(TOILES5[1],0,0)}c.restore()};
@@ -51,14 +51,14 @@ function relief5(c,p,t,o,X,P,ou){if(!vit5()||p.sansRelief)return;let k=0,x=0,y=0
   else if(o&&!o.manque&&ou){const d=t-o.hit;if(d>=0&&d<.7){const q=ou();k=.6*Math.exp(-d*5)*(1-S(d,.5,.7));x=q[0];y=q[1];R=300}}
   if(k<.02)for(const b of p.beats||[]){const d=t-b.t;if(b.k==='tap'&&!b.muet&&!rateB(b)&&d>=0&&d<.4){const q=b.p||GARDE;k=.5*Math.exp(-d*8)*(1-S(d,.28,.4));x=q[0];y=q[1];R=230}}
   if(k<.02)return;
-  const m=MC(c),A=toile5(7,c,2),B=toile5(8,c,2),w=A.canvas.width,h=A.canvas.height,g=new DOMPoint(x,y).matrixTransform(m),r=R*Math.hypot(m.a,m.b)/2,gx=g.x/2,gy=g.y/2,e=1.008,loin=()=>B.drawImage(A.canvas,gx-gx*e,gy-gy*e,w*e,h*e);
+  const m=MC(c),A=toile5(7,c,2),B=toile5(8,c,2),w=A.canvas.width,h=A.canvas.height,g=new DOMPoint(x,y).matrixTransform(m),r=R*Math.hypot(m.a,m.b)/2,gx=g.x/2,gy=g.y/2,e=1.008,bo=[A,B].forEach(z=>{z.beginPath();z.rect(gx-r-12,gy-r-12,2*r+24,2*r+24);z.clip()}),loin=()=>B.drawImage(A.canvas,gx-gx*e,gy-gy*e,w*e,h*e);
   A.globalCompositeOperation='copy';A.drawImage(c.canvas,0,0,w,h);B.globalCompositeOperation='copy';loin();B.globalCompositeOperation='lighten';B.drawImage(A.canvas,0,0);B.globalCompositeOperation='difference';loin();
   B.globalCompositeOperation='lighter';B.drawImage(B.canvas,0,0);/* la matière peinte se réveille aussi, plus bas que ses arêtes */B.globalAlpha=.7;B.drawImage(A.canvas,0,0);B.globalAlpha=1;
   /* ce qui brille déjà, le ciel et les vitres, n'en prend rien */A.globalCompositeOperation='difference';A.fillStyle='#fff';A.fillRect(0,0,w,h);B.globalCompositeOperation='multiply';B.drawImage(A.canvas,0,0);B.fillStyle=ton;B.fillRect(0,0,w,h);
   const G=B.createRadialGradient(gx,gy,r*.04,gx,gy,r);G.addColorStop(0,'rgba(0,0,0,1)');G.addColorStop(.35,'rgba(0,0,0,.72)');G.addColorStop(.7,'rgba(0,0,0,.24)');G.addColorStop(1,'rgba(0,0,0,0)');B.globalCompositeOperation='destination-in';B.fillStyle=G;B.fillRect(0,0,w,h);
   c.save();RAW(c);c.globalCompositeOperation='lighter';for(let n=k*(o&&o.gros?3:1.5);n>.01;n-=1){c.globalAlpha=Math.min(1,n);c.drawImage(B.canvas,0,0,LW(c),c.canvas.height)}c.restore()}
 const contre5=(c,t,o,X,P,ou)=>{const f=o&&o.gros&&!o.manque&&CHOCS.on&&C5F[o.fin];if(!f)return 0;X.hit5=o.hit-o.ts;const u=t-o.ts,d=t-o.hit;if(u<=0||d>=(f.dur||2.6))return 1;
-  if(ou==='cadre'){KC5.cadre(c,u,d,f.pres?[P[0]-f.pres[1],HY-40]:P,o.ult?1.5:1,f.pres&&f.pres[0]);for(const [at,A,a] of (!o.ult||ESPRIT.on)&&f.secousse||[]){const s=secousse5(d-at,A,a);c.translate(s[0],s[1])}}else if(ou==='habit'){const h=f.habit&&f.habit(u,d,P,t,X);if(h)KC5.habille(c,X.corps,h)}else{if(ou==='fond'&&f.esprit&&(!o.ult||ESPRIT.on))ESP.eclaire(c,f.esprit,u,t,X);if(f[ou])f[ou](c,u,d,t,o,X,P)}return 1};
+  if(ou==='cadre'){KC5.cadre(c,u,d,f.pres?[P[0]-f.pres[1],HY-40]:P,o.ult?1.5:1,f.pres&&f.pres[0]);for(const [at,A,a] of (!o.ult||ESPRIT.on)&&f.secousse||[]){const s=secousse5(d-at,A,a);c.translate(s[0],s[1])}}else if(ou==='habit'){const h=f.habit&&f.habit(u,d,P,t,X);if(h)KC5.habille(c,X.corps,Object.assign({B:[P[0]-360,-120,P[0]+360,620]},h))}else{if(ou==='fond'&&f.esprit&&(!o.ult||ESPRIT.on))ESP.eclaire(c,f.esprit,u,t,X);if(f[ou])f[ou](c,u,d,t,o,X,P)}return 1};
 
 /* un contre peut dessiner le corps à sa façon : vrai s'il l'a fait */
 const corps5=(c,t,o,X,P)=>{const f=o&&o.gros&&!o.manque&&CHOCS.on&&C5F[o.fin],d=t-(o?o.hit:0);return!!(f&&f.remplace&&t>o.ts&&d<f.dur&&f.remplace(c,t-o.ts,d,t,o,X,P))};
