@@ -26,7 +26,6 @@ Comment lire :
 
 | N° | Question | Ma recommandation | Pourquoi |
 |---|---|---|---|
-| 17 | Valides-tu le dernier texte de la fin « cloche » ? | « Le vieil homme reprend sa place. Le Veilleur redescend seul. » (partie 11) | L'ancien texte laissait le Veilleur sous la cloche. Maintenant, c'est le Premier qui y reste. |
 | 18 | Les PV du Veilleur remontent-ils au début de chaque partie ? | Oui. Entre 1 et 2, le Premier nous rend notre lumière en se relevant. Entre 2 et 3, il nous couvre et tombe. | Les autres chapitres ne soignent pas entre deux parties. Mais ici on refait tout depuis la partie 1 : en Difficile, 24 PV et quatre rages avant les huit coups, avec 3 PV. |
 | 19 | La partie 3 est-elle la même dans les trois difficultés ? | Mêmes huit coups, même mise en scène, mêmes annonces longues. On garde les fenêtres et les PV de chaque difficulté. | Tout égaliser contredit la règle commune et rendrait le Facile plus dur qu'ailleurs. Ce sont les annonces longues qui la rendent douce. |
 | 21 | Combien de pièges ? | Cinq, un entre deux tableaux. Trois en Facile. | Onze épreuves sans soin, puis tout à refaire : assez long. |
@@ -478,12 +477,12 @@ La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à
 
 ### La fin « verrouiller », réécrite
 
-**[À TRANCHER n° 17]** Dernier texte, raccourci à ta demande :
+**[DÉCIDÉ]** Le dernier texte est de toi (seule l'orthographe est corrigée). L'anglais est **[PROPOSÉ]**. À l'image, le Veilleur redescend seul pendant qu'il s'affiche.
 
 | | Français | Anglais |
 |---|---|---|
 | Avant (validé) | « Le Veilleur s'assoit sous la cloche, sa lanterne près de lui. Il attendra celui qui viendra après. » | "The Watcher sits beneath the bell, his lantern beside him. He will wait for whoever comes next." |
-| Après (proposé) | « Le vieil homme reprend sa place. Le Veilleur redescend seul. » | "The old man takes his place again. The Watcher goes down alone." |
+| Après | « Ne pouvant se défaire de son serment, le vieil homme reprend sa place. » | "Unable to cast off his oath, the old man takes his place again." |
 
 Les textes 1 à 4, relus avec ce changement :
 
@@ -494,8 +493,8 @@ Les textes 1 à 4, relus avec ce changement :
 | 3. « Il faudra veiller pour elles aussi. » | tient, et devient la raison de redescendre |
 | 4. « Nul ne sait quelle porte reste close, ni qui la tient. » | tient, et devient plus dur : nous, nous le savons |
 
-**Ce que cela change dans le lore**, à accepter en validant :
-- **Le devoir change de camp.** Avant, le Veilleur se sacrifiait. Maintenant, il condamne un autre.
+**Ce que cela change dans le lore** :
+- **Le devoir change de camp.** Avant, c'était celui du Veilleur. Maintenant, c'est celui du Premier : nous refermons, et c'est son serment qui le rattache. Le serment des sept est déjà dans le lore, et le ton « Devoir » reste juste.
 - **Personne ne veille plus au sommet.** Le lore dit qu'un Lié ne reste scellé que si un Veilleur veille. Ici, comme en scellant au C6, seul le sceau tient. **[PROPOSÉ]** On garde cette exception : c'est elle qui rend la fin inquiétante, et le mensonge recommence.
 - **Le Premier perdait déjà le contrôle.** Pourquoi tiendrait-il cette fois ? **[PROPOSÉ]** Le blanc des sept passe de notre lanterne au sceau. À l'image seulement : elle redescend jaune.
 
@@ -605,7 +604,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 
 **[PROPOSÉ]** L'ordre que la Direction t'a proposé (dessins communs, puis les phases en parallèle, puis les cinématiques), avec un changement. Les phases ne peuvent pas toutes se dessiner en parallèle : la partie 1 de la phase III reprend les attaques de la phase II, et la partie 3 reprend les fantômes de la phase I.
 
-1. **Tes réponses** aux points 17, 18, 19 et 21 à 23, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
+1. **Tes réponses** aux points 18, 19 et 21 à 23, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
 2. **Dessins communs** : fantômes et géants en ombre, pièges de l'escalier, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
 3. **Un essai de fluidité sur le Redmi**, avec la forme finale et l'esprit ensemble. Les dessins du C7 coûtent de 14 à 57 ms par image pour l'Umbryn et jusqu'à 100 ms pour la salle et le Premier (serveur sans carte graphique, notes du projet). Rien n'est mesuré sur téléphone. Mieux vaut le savoir avant de tout dessiner.
 4. **Phase I et phase II**, en parallèle.
@@ -624,10 +623,10 @@ Rien n'a été modifié ailleurs. À corriger quand tu le demandes :
 | `LORE.md` § 9 | feintes des lanternes, sort de tableau au hasard, tours perdues muettes | la décision du 25 décembre |
 | `LORE.md` § 6 | une tour perdue peut retirer sa teinte au blanc | le blanc est toujours complet, les sept Veilleurs viennent ; seules leurs cloches se taisent |
 | `LORE.md` § 11 | la fin se choisit par le contre du dernier coup | trois choix qui scintillent, après le huitième coup |
-| `LORE.md` § 11, tableau des trois issues | verrouiller : le Veilleur « reste son gardien », ton « Devoir » | le Premier est lié à nouveau, le Veilleur redescend ; ton à redéfinir (n° 17) |
-| `LORE.md` § 11, images des fins | « le Veilleur s'assoit sous la cloche, sa lanterne près de lui » | le Premier y reprend sa place (n° 17) |
-| `LORE.md` § 8 | un Lié ne reste scellé que si un Veilleur veille | une exception de plus, comme au C6 scellé (n° 17) |
-| `2026-12-22-lore-c7.md` | dernier texte de la fin « cloche » | réécrit (n° 17) |
+| `LORE.md` § 11, tableau des trois issues | verrouiller : le Veilleur « reste son gardien », ton « Devoir » | le Premier est lié à nouveau, le Veilleur redescend ; le ton « Devoir » reste |
+| `LORE.md` § 11, images des fins | « le Veilleur s'assoit sous la cloche, sa lanterne près de lui » | le Premier y reprend sa place |
+| `LORE.md` § 8 | un Lié ne reste scellé que si un Veilleur veille | une exception de plus, comme au C6 scellé |
+| `2026-12-22-lore-c7.md` | dernier texte de la fin « cloche » | réécrit |
 | `2026-12-25-c7-combats.md` | la lanterne vire au blanc quand l'esprit du Premier s'éteint, puis au septième coup | au septième coup |
 | `2026-12-25-c7-combats.md` | le portrait et le trône détruits coup par coup | selon tes réponses n° 6 et 7 |
 | `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, et la montée si le souffle du dragon est gardé |
