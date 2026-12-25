@@ -70,7 +70,7 @@ const debris=(c,L)=>{c.save();if(L===DEB[3]){/* rien autour de la lanterne posé
 const carcasse=(c,x,y,s,k,o)=>{const t=o.t||0;c.save();c.translate(x,y);c.rotate(o.a||0);S6.carcasse(c,0,0,s,t,o.froid);if(k>.02){c.scale(s,s);c.translate(0,37);const h=(9+10*k)*(1+.12*Math.sin(t*11)),b=2.4*Math.sin(t*6.3);for(const [w,z,v] of [[6,1,.45],[3.9,.72,.72],[1.9,.42,.95]]){c.fillStyle=T('lum',v,.95);c.beginPath();c.moveTo(-w,2);c.quadraticCurveTo(-w*1.1,-h*z*.45,b*z,-h*z);c.quadraticCurveTo(w*1.1,-h*z*.4,w,2);c.quadraticCurveTo(0,6,-w,2);c.fill()}c.save();c.globalCompositeOperation='screen';lueur(c,0,-4,44,.6*k);c.restore()}c.restore()};
 /* ce que le contre ajoute avant la suite de chaque fin ; COUPE : l'instant où l'on change d'angle */
 const DEB={1:[[640,'verre',12,4,961],[640,'pierre',18,6,541],[760,'bois',6,5,973]],2:[[640,'pierre',30,9,701],[470,'pierre',9,6,713]],3:[[620,'pierre',34,9,911]]};
-const DEC={7:2.95,10:2.7,14:3.1},COUPE={7:5.3,10:5.1,14:5.1};
+const DEC={7:2.95,10:2.7,14:3.1},COUPE={7:5.3,10:5.1,14:5.1},/* les plans 10 et 14 commencent un peu avant leur seconde zéro : on voit l'esprit naître */PRE={10:.7,14:.7};
 const N=[
 /* 0 · Le bout des terres */
 (c,p,t)=>{film(c,[[0,1,470,262],[9.4,1.46,610,236]],t,6);terres(c,t);plan(c,.5,c=>{c.save();c.translate(0,14);c.drawImage(P6.Q.toits,-180,370,760,260);c.scale(-1,1);c.drawImage(P6.Q.toits,-1160,392,760,260);c.restore()});bokeh(c,t,8,.8,'206,160,255',3);etalon(c,560,250,700,.7)},
@@ -203,7 +203,7 @@ const mondeC=(c,t,b)=>{const q=Math.pow(.5+.5*Math.sin(t*1.7),3);plan(c,14,c=>me
 /* une mer de nuages : les bancs du ciel, couchés en longues nappes cuites, qui glissent chacune à sa vitesse ; l la lumière qui passe dessus */
 const nappe=(c,y,h,s,n)=>{for(let j=0;j<3;j++)for(let i=0;i<n;i++)LB.da.banc(c,-260+(i+.5*(j%2))*1480/n+90*(H2(i,s+j)-.5),y+j*h*.62+8*(H2(i,s+j+4)-.5),1480/n*(1.25+.5*H2(i,s+j+8)),h*(.9+.5*H2(i,s+j+12)),s*7+i*3+j*11,['#3f3566','#4a3e74','#564a83'][j],['#b79bc6','#cdb0d6','#e2c8e6'][j],['#332a58','#3d3364','#483d70'][j],[520,200]);c.fillStyle=lg(c,0,y+h,0,y+h*3.4,[[0,'rgba(86,70,128,0)'],[1,'rgba(86,70,128,.7)']]);c.fillRect(-AI,y+h,1300,h*5)};
 const mer=(c,t,L,v,l,y)=>{met(c,L_[L],Math.sin(t*.09*v+v)*38);if(l>.02){c.save();c.globalCompositeOperation='screen';c.translate(520,y);c.scale(1,.2);LB.da.glow(c,0,0,260+420*l,'236,228,255',.62*l);c.restore()}};
-const N0=FILMS.length;FILMS.forEach((f,i)=>{f.avant=f.draw;f.d0=f.d;if(N[i])f.draw=N[i]});FILMS[2].d=6;FILMS[7].d=14.7+DEC[7];FILMS[10].d=17.4+DEC[10];FILMS[14].d=21.5+DEC[14];
+const N0=FILMS.length;FILMS.forEach((f,i)=>{f.avant=f.draw;f.d0=f.d;if(N[i])f.draw=N[i]});FILMS[2].d=6;FILMS[7].d=14.7+DEC[7];FILMS[10].d=17.4+DEC[10]+PRE[10];FILMS[14].d=21.5+DEC[14]+PRE[14];
 const cuire=(n,f,L)=>L.forEach(i=>L_[n+i]=plein(c=>f(c,i)));
 /* ---------- musiques et sons ---------- [nom, seconde dans le plan, volume] ; m-… : musique validée du chapitre, un début négatif reprend le morceau en cours de route.
    Les plans de fin communs suivent la fin qu'on vient de voir (fa sacrifier, fb sceller). lead : ce que le dernier contre ajoute avant la musique */
@@ -216,7 +216,7 @@ const SONS=[[MU('intro',0)],[MU('intro',-9)],[MU('intro',-18),['flamme-baisse',1
  [...FO[1],...RE(DEC[10],[MU('p2-fin',2.4),['coup-sourd',2.67,.7],['coup-sourd',3.57,.7],['coup-sourd',4.27,.8],['coup-sourd',4.77,.8],['coup-sourd',5.12,.9],['porte-pierre-c4',5.3,.5],['fracas-c1',5.38,1],['planches',5.42,.8],['chaine-lance',6.3,.7],['grondement-c1',14.9,.6]])],
  [MU('p3-entree',0),['ailes',1.2,.6],['grondement-c1',4.4,.8]],[MU('p3-chute',.65),['roche-arrache',1,.6],['impact-lourd-c1',3.52,1],['fracas-c1',3.57,.9],['chute-bloc',4.05,.8]],[MU('p3-prend',0),['transformation',7.6,.4],['impact-lourd-c1',12.17,1],['fracas-c1',12.22,.7],['ailes',13.7,.7]],
  [...FO[2],...RE(DEC[14],[MU('p3-fin',1.5),['verre-brise-c23',4.08,.8],['fracas-c1',4.12,.7],['verre-brise-c23',10.28,.7]])],[MU('choix',0)],[MU('fin-sacrifier',0),['impact',1.27,.7],['lanterne-vibre',8,.4]],[MU('fin-sacrifier',-12),['lampe-eteinte',3.2,.7]],[MU('fin-sceller',0)],[MU('fin-sceller',-9)],
- {fa:-20,fb:-17},{fa:-28,fb:-25},{fa:-38,fb:-35},{fa:-46,fb:-43}],LEAD={7:1.7+DEC[7],10:2.4+DEC[10],14:1.5+DEC[14]};
+ {fa:-20,fb:-17},{fa:-28,fb:-25},{fa:-38,fb:-35},{fa:-46,fb:-43}],LEAD={7:1.7+DEC[7],10:2.4+DEC[10]+PRE[10],14:1.5+DEC[14]+PRE[14]};for(const i in PRE)SONS[i]=RE(PRE[i],SONS[i]);
 const sons=(i,sceller,avant)=>{const q=SONS[i],L=Array.isArray(q)?q:[MU(sceller?'fin-sceller':'fin-sacrifier',sceller?q.fb:q.fa)];return avant?L.filter(z=>z[0].startsWith('m-')).map(z=>[z[0],z[1]-(LEAD[i]||0),z[2]]):L};
 return{D6,sons,films:FILMS,init(){VH.init();NO.init();MO.init();D6.init();P6.init();DY.init();S6.init();initFilms();cuire('l',loin,[0,2,3,4]);cuire('r',ruelle,[0,1,2,3,4,5]);cuire('c',centre,[0,1,2,3,4,5,6]);L_.m1=plein(c=>nappe(c,346,16,3,9));L_.m2=plein(c=>nappe(c,392,24,5,7));L_.m3=plein(c=>nappe(c,434,34,9,5))},
- draw(c,i,lt,o){const f=FILMS[i],av=o&&o.avant,d=av?f.d0:f.d,p=cl(lt/d);c.save();(av?f.avant:f.draw)(c,p,lt,o&&o.lang);c.restore();if(!f.carte&&!(!av&&lt<COUPE[i]))D6.vign(c,av?.5:.42);voile(c,'#05030b',1-S(lt,0,.7));voile(c,'#05030b',S(lt,d-.6,d))}};
+ draw(c,i,lt,o){const f=FILMS[i],av=o&&o.avant,d=av?f.d0:f.d,z=!av&&PRE[i]||0,p=cl((lt-z)/(d-z));c.save();(av?f.avant:f.draw)(c,p,lt-z,o&&o.lang);c.restore();if(!f.carte&&!(!av&&lt-z<COUPE[i]))D6.vign(c,av?.5:.42);voile(c,'#05030b',1-S(lt,0,.7));voile(c,'#05030b',S(lt,d-.6,d))}};
