@@ -27,11 +27,11 @@ Comment lire :
 | I | La montée en Difficile | Les rages du Difficile de chaque boss, avec sa mécanique propre quand elle existe. |
 | J | Le final : facile ou dur ? | « Très cinématique plus que dur ». D'après ta règle, on reprend donc à la partie 1. |
 | K | Le fantôme vaincu | Il nous « valide » : il acquiesce et reprend sa place dans le tableau. |
-| L | Le poids des tours | Une tour gardée est avec nous, une tour perdue est à l'Umbryn. Le choix du C6 change donc le combat (partie 11). |
+| L | Le poids des tours | L'Umbryn lance une attaque de chaque tour perdue. Une tour gardée n'aide pas : c'est une attaque de moins. Le choix du C6 change donc le combat (partie 11). |
 
 ### Ce qui reste à trancher
 
-Un seul point : le n° 24, l'ombre des géants dans la montée (partie 11). Sinon, il reste les petits points ci-dessous, et les sorts, que tu choisiras aux planches.
+Plus rien de bloquant. Il reste les petits points ci-dessous, et les sorts, que tu choisiras aux planches.
 
 ### Les petits, que j'applique si tu ne dis rien
 
@@ -532,16 +532,16 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 
 ### Ce que les chapitres précédents changent
 
-**[DÉCIDÉ]** Une seule règle : **une tour gardée est avec nous, une tour perdue est à lui.**
+**[DÉCIDÉ]** Une seule règle : **l'Umbryn lance une attaque de chaque tour perdue.** Aucune aide et aucun soin dans les parties 1 et 2 : les tours gardées ne simplifient pas le combat.
 
 | | Tour gardée | Tour perdue |
 |---|---|---|
 | Lesquelles | I, III, et VI si on l'a scellée | II, IV, V, et VI si on l'a sacrifiée |
-| Phase III, parties 1 et 2 | sa cloche sonne une fois et repousse l'ombre, sans aucun soin | l'Umbryn a gardé l'ombre de son géant et lance une de ses attaques |
+| Phase III, parties 1 et 2 | rien de plus, rien de moins | l'Umbryn a gardé l'ombre de son géant et lance une de ses attaques |
 | Partie 3 | son Veilleur vient, cloche et couleur pleine | son Veilleur vient aussi, en silence, couleur pâle |
 
 - **Les sept Veilleurs viennent toujours** en partie 3, et chacun nous rend nos PV en arrivant. On les a libérés dans la montée. Ce que l'Umbryn garde, c'est l'ombre du géant, jamais le Veilleur.
-- **Le choix du C6** : scellée, la tour VI donne une troisième cloche. Sacrifiée, elle donne à l'Umbryn une quatrième attaque.
+- **Le choix du C6** : sacrifiée, la tour VI donne à l'Umbryn une quatrième attaque. Scellée, non.
 - **Au sixième coup**, si la VI est gardée, la cloche sonne et le violet arrive plein. Si elle est perdue, silence : le violet arrive pâle et tremblant, et le coup nous met presque à genoux.
 - **À la fin « verrouiller »**, trois tours répondent, ou deux.
 - Le sort des tours I à V est écrit d'avance : bien ou mal jouer ne le change pas. Seul le choix du C6 est au joueur.
@@ -549,18 +549,15 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 
 **[PROPOSÉ]** À fixer aux planches :
 
-| Partie | Attaques des tours perdues | Cloches des tours gardées |
-|---|---|---|
-| 1, le Premier possédé | l'Ancien de Rouille, le Scribe de givre | I |
-| 2, ensemble | le Désenchaîné, et le souffle du Dragon si la VI est perdue | III, et VI si elle est gardée |
+| Partie | Attaques des tours perdues |
+|---|---|
+| 1, le Premier possédé | l'Ancien de Rouille, le Scribe de givre |
+| 2, ensemble | le Désenchaîné, et le souffle du Dragon si la VI est perdue |
 
-- **Ce que fait la cloche** : elle repousse l'ombre et enlève 1 PV à sa jauge, à confirmer en jouant. Aucune plaie : rien ne blesse l'Umbryn. **[DÉCIDÉ]** Elle ne rend aucun PV : il n'y a pas de soin dans les parties 1 et 2.
 - **Quelle attaque** : une seule par géant, la plus reconnaissable, avec le geste de son chapitre.
-- **Quand** : la cloche sonne après un contre réussi, une seule fois, jamais pendant une annonce, pour ne pas couvrir le son qui prévient. Elle ne donne jamais le dernier PV : l'ultime reste au joueur.
-- **VI perdue, combat plus dur** : une attaque de plus et une cloche de moins. Le jeu ne le dit pas.
 - Si on a sacrifié, le sceau du centre paraît plus fragile sur les plans de la fin, comme le demande le lore.
 
-**[À TRANCHER n° 24]** Dans la montée, notre esprit brise l'ombre du géant. Comment l'Umbryn peut-il encore l'avoir ? Ma version : devant une tour gardée, l'ombre se dissout dans la lumière. Devant une tour perdue, elle s'effondre et coule dans le puits, vers lui. On le voit sans comprendre, puis elle revient en phase III.
+**[PLUS TARD]** À montrer dessiné. Dans la montée, notre esprit brise l'ombre du géant. Comment l'Umbryn peut-il encore l'avoir ? Ma version : devant une tour gardée, l'ombre se dissout dans la lumière. Devant une tour perdue, elle s'effondre et coule dans le puits, vers lui. On le voit sans comprendre, puis elle revient en phase III.
 
 Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a été rejoué, le dernier choix compte. S'il manque (ancienne sauvegarde), on prend « scellée ».
 
