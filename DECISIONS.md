@@ -252,3 +252,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C6 : dans la brèche (phase III) flotte une tourelle du rempart ; la tour VI reste debout. `docs/decisions/2026-12-23-c6-sorts.md`
 - 2026-12-24 · Chapitre VI : le village est devant, la porte au fond de la rue, au pied de la tour ; décor de la phase I redessiné · docs/decisions/2026-12-24-c6-porte-village.md
 - 2026-12-25 · Chapitre VI : les fins de phase suivent l'esprit géant ; les dégâts des boss et du décor restent dans les scènes suivantes · docs/decisions/2026-12-25-c6-cines-degats.md
+- 2026-12-25 · Chapitre VI : cinématiques refilmées ; porte et rempart restent cassés après la phase III, montée au rempart et chute ajoutées · docs/decisions/2026-12-25-c6-cines-refilmage.md
