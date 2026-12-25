@@ -47,7 +47,7 @@ const DYN=(()=>{
   function cam(S,ph){
     const bx=ph===1?BX+(S.ix||0):S.bx,hx=ph===2?S.hx:PX,by=ph===2?S.by+40:DECK-T.cam.haut-20;
     if(CA.S!==S){CA.S=S;CA.hp=S.bhp;CA.rg=false;TF.reset()}
-    if(S.bhp<CA.hp)TF.coup(bx-30,by,reduce);CA.hp=S.bhp;
+    if(S.bhp<CA.hp&&!(ph===3&&S.rip))TF.coup(bx-30,by,reduce);CA.hp=S.bhp;
     const rg=ph===1?S.boss.s==='fy_roar':ph===2?S.boss.s==='rage':!!(S.atk&&S.atk.hits.some(h=>h.pre)&&S.atk.t<.6);
     if(rg&&!CA.rg)TF.rage();CA.rg=rg;
     TF.cam(ctx,hx+(bx-hx)*T.cam.vers,ph===2?(S.by+S.hy)/2:DECK-T.cam.haut,reduce)}

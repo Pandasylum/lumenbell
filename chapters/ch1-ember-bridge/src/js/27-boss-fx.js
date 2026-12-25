@@ -102,11 +102,12 @@ const COLFX=(()=>{
 })();
 /* ---------- blessures des rages : le choc et ce qui part en éclats (planche docs/planches/c1-blessures-2.html) ; le corps blessé est peint dans 26-boss-body.js ----------
    S.bl = instant (horloge de la phase) où chaque cran a cassé : g, s en phase I ; b, t en phase II. blesse(S,k) le note une seule fois.
+   S.T (temps), S.sel (L=>L, quels morceaux) et S.trou (x, i => de combien le sol est descendu) : facultatifs, pour une scène (29-contres-pont.js).
    Les morceaux volent, touchent une fois, rebondissent, restent au sol, puis s'effacent ; dans la lave (phase II) ils s'enfoncent. */
 const blesse=(S,k)=>{if(S.bl[k]==null)S.bl[k]=S.time};
 const BLES={CRAN:{g:1,s:2,b:3,t:4},T:{reste:2.6,efface:3.4,gerbe:.7,fond:.55},G:820,COL:['#ffdc93','#ff8b35','#c63d17','#5e2f50','#3d1d42'],
   /* rig : repère du corps ; toW : vers l'écran ; s : échelle ; sol : hauteur de l'impact à l'écran */
-  chute(c,S,rig,toW,s,sol,lave){const T=BLES.T,G=BLES.G;for(const k in BLES.CRAN){const a=S.bl[k],u=S.time-a;if(a==null||u<0||u>T.efface)continue;const n=BLES.CRAN[k],L=COLOSSE.eclats(n);
+  chute(c,S,rig,toW,s,sol,lave){const T=S.T||BLES.T,G=BLES.G;for(const k in BLES.CRAN){const a=S.bl[k],u=S.time-a;if(a==null||u<0||u>T.efface)continue;const n=BLES.CRAN[k],L=S.sel?S.sel(COLOSSE.eclats(n)):COLOSSE.eclats(n);
     const P=S.bl['_'+k]||(S.bl['_'+k]=L.map(m=>{const p=toW(m[1](rig));return[p[0]/s,(p[1]-sol)/s]}));
     c.save();c.translate(0,sol);c.scale(s,s);   /* repère du corps, sol à 0 : les vitesses sont celles de la planche */
     if(!reduce&&u<T.gerbe)P.forEach((p,i)=>{if(i<(n===3?10:4)&&i%2===0)COLFX.eclats(c,p[0],p[1],u,12,BLES.COL,230,17+i*5+n,0)});
@@ -116,6 +117,6 @@ const BLES={CRAN:{g:1,s:2,b:3,t:4},T:{reste:2.6,efface:3.4,gerbe:.7,fond:.55},G:
       if(z<0){y=p[1]+v[1]*u+.5*G*u*u;r=w*u}
       else if(lave){if(z>T.fond)return;y=y0-10+44*z;r=w*t1}
       else{const q=Math.min(z,t2),rep=w*t1,but=Math.round((rep+w*.3*t2)/Math.PI)*Math.PI+(i%2?.12:-.1);x+=v[0]*.35*q;y=y0-10-(vb*q-.5*G*q*q);r=rep+(but-rep)*q/t2}
-      c.save();c.globalAlpha*=al;if(lave){c.beginPath();c.rect(-2000,-2000,4000,2000+y0);c.clip()}else if(z>=0){c.fillStyle='rgba(8,4,22,.38)';c.beginPath();c.ellipse(x,y0+2,17,3.4,0,0,6.2832);c.fill()}
-      c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);c.drawImage(b.e,b.box[0],b.box[1],b.box[2],b.box[3]);c.restore();
+      c.save();c.globalAlpha*=al;if(lave){c.beginPath();c.rect(-2000,-2000,4000,2000+y0);c.clip()}else if(z>=0&&!(S.trou&&S.trou(x*s,i))){c.fillStyle='rgba(8,4,22,.38)';c.beginPath();c.ellipse(x,y0+2,17,3.4,0,0,6.2832);c.fill()}
+      if(S.trou&&z>=0){const h=S.trou(x*s,i);y+=h/s;r+=h*.008}c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);c.drawImage(b.e,b.box[0],b.box[1],b.box[2],b.box[3]);c.restore();
       if(lave&&z>=0)LB.fx.eclabousse(c,x,y0-4,z/.5,26,24,41+i)});c.restore()}}};

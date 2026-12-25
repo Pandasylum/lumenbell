@@ -221,7 +221,8 @@ const FDN=(()=>{
     c.restore()}
   /* back : fond, vie et creuset au repos, derrière le Colosse ; dessus : lave, rebord et avant-plan, devant lui ; fond(c) : le fond seul ; cuve : le creuset */
   function back(){build();const t=reduce?0:Q.time;pose(ctx,L.fond);MARQUES.fond(ctx,0,t);QR.geo=fdCrGeo(t);ctx.save();ctx.translate(0,OY);ctx.scale(Z,Z);ambiance(ctx,t);fdCrBack(ctx,t);ctx.restore();
-    for(let i=0;i<22;i++){const u=(t*(.10+(i%5)*.025)+i*.137)%1,x=QEDGE+((i*97)%590)+Math.sin(u*9+i)*14,y=QLAKE-u*330,r=(1-u)*(2+(i%3)*.8);if(r>.4)poly(ctx,[[x,y-r*2],[x+r,y],[x,y+r],[x-r,y]],i%3?'#ff9a45':'#ffe8a4')}}
+    for(let i=0;i<22;i++){const u=(t*(.10+(i%5)*.025)+i*.137)%1,x=QEDGE+((i*97)%590)+Math.sin(u*9+i)*14,y=QLAKE-u*330,r=(1-u)*(2+(i%3)*.8);if(r>.4)poly(ctx,[[x,y-r*2],[x+r,y],[x,y+r],[x-r,y]],i%3?'#ff9a45':'#ffe8a4')}
+    if(!(QR.rg&&Q.cn))FONTE.four(ctx,QR.cr)}   /* le trou que son corps a laissé dans le four (39-contre-fonte.js) */
   function dessus(){build();const t=reduce?0:Q.time,c=ctx;lave(t);MARQUES.fond(c,1,t);
 
     pose(c,L.reb);MARQUES.fond(c,2,t);fdRebordAnim(t);pose(c,L.av)}

@@ -42,10 +42,12 @@ const SPELL_A={clawA:[.12,'grand-elan',1,.85],clawB:[.12,'grand-elan',1,.85],cla
 const PIED={v:.7,r:1.05,min:[0,.7,.7,.8]};
 /* Phase II, fins de rage (riposte du creuset ; c.t en s depuis le début de la riposte = temps de la maquette − 1,05 s) : un son à chaque temps fort ; [fichier, volume, vitesse]. Aucun saut dans ces séquences. */
 const RIP_SND={
-  1:[ /* 1re rage : le creuset plein cogne, le rayon tranche un câble, la lave se verse sur le Colosse, le creuset repart vide */
-    [.15,[['chaine',.8,1]]],                         /* le creuset quitte le rail */
-    [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],    /* il cogne le Colosse */
-    [1.0,[['orbe',.9,1]]],                           /* le Veilleur charge le rayon */
+  1:[ /* 1re rage : l'esprit pousse le creuset plein, qui cogne ; le tir du Veilleur tranche un câble, la lave se verse sur le Colosse, le creuset repart vide */
+    [.05,[['orbe',.7,.7]]],                          /* l'esprit se dresse */
+    [.46,[['frappe',.6,1.2],['chaine',.8,1]]],       /* son bâton pousse le creuset */
+    [.74,[['frappe',1,.85],['coup-sourd',.8,1]]],    /* il cogne le Colosse */
+    [.90,[['impact-lourd-c1',.9,.85]]],              /* qui s'encastre dans le four */
+    [1.02,[['orbe',.9,1]]],                           /* le Veilleur charge le rayon */
     [1.50,[['epee',1,1.3],['orbe',.9,1.4],['grand-elan',.7,.8]]], /* câble tranché, le creuset bascule */
     [1.62,[['feu-jet',.8,.8]]],                      /* la fonte se verse */
     [1.75,[['coup-sourd',1,.9],['feu-jet',.8,1]]],   /* elle s'abat sur le Colosse */
@@ -53,13 +55,15 @@ const RIP_SND={
     [3.95,[['coup-sourd',.8,.9],['impact',.8,.8]]]   /* la croûte éclate quand il se redresse */
   ],
   2:[ /* 2e rage (Difficile) : le creuset vide cogne, le dernier câble est coupé, il tombe sur la tête et sombre dans la lave */
+    [.05,[['orbe',.7,.7]]],
     [.25,[['chaine',.8,1]]],
-    [.70,[['frappe',1,.85],['coup-sourd',.8,1]]],
-    [.95,[['orbe',.9,1]]],
-    [1.45,[['epee',1,1.3],['orbe',.9,1.4]]],
-    [1.80,[['coup-sourd',1.1,.9],['feu-jet',.8,1]]],
-    [2.80,[['grand-elan',.8,.8]]],
-    [3.25,[['plongeon',1,1],['feu-jet',.7,.9]]]
+    [.74,[['frappe',1,.85],['coup-sourd',.8,1]]],
+    [.90,[['impact-lourd-c1',1,.8]]],
+    [1.02,[['orbe',.9,1]]],
+    [1.50,[['epee',1,1.3],['orbe',.9,1.4]]],
+    [1.75,[['coup-sourd',1.1,.9],['feu-jet',.8,1]]],
+    [3.90,[['grand-elan',.8,.8]]],                   /* il s'en débarrasse */
+    [4.36,[['plongeon',1,1],['feu-jet',.7,.9]]]      /* elle sombre dans le lac */
   ]
 };
 const sfxFire=LB.audio.limiter();   /* écart minimal et limite de départs : outil commun (shared/js/12-audio.js) */

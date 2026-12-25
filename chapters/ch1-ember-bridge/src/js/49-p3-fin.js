@@ -97,7 +97,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   [T.pousse+.26,{yeux:.45,clos:0,foy:.6,feu:.05}],[T.prend+.3,{feu:.36,yeux:.7,ca:.5,foy:.8}],[T.ouvre,{feu:.3,yeux:.45}],[T.ouvre+.45,{feu:0,yeux:.3,ca:.24,foy:.62}],
   [T.dresse,{yeux:.42,froid:.34,foy:.6}],[T.salut,{yeux:.1,clos:.8,ca:.14}],[T.salut+.28,{yeux:.1,clos:.8}],[T.regard-.1,{yeux:.6,clos:0,ca:.08,foy:.6,froid:.4}],[T.pierre[1]-.1,{yeux:.6}],[T.pierre[1],{ca:.05,yeux:0}],[T.braise,{foy:.6,sou:1}],[T.braise+.4,{foy:0,sou:0}]])})();
  const T=FIN,[S1,,,,S5]=T.sursaut,ez=k3ez,cl=k3cl,lerp=k3l,bosse=k3bump,choc=COLFX.choc,TAU=K3TAU,PI=Math.PI,BX3=BX+C3X,CS=C3,D=DECK,FAN=[68,376+DY3],{X,jaillit:gerbe}=DEF,sin=Math.sin,cos=Math.cos;
- const Wd=q=>[BX3+q[0]*CS,D+q[1]*CS],pose=t=>{const p=CORPS(t);p.t=t;p.enclume=true;p.nDev=t>T.claque-.2&&t<T.pied-.1;return p},os=t=>COLOSSE.os(CORPS(t)),memo={};
+ const Wd=q=>[BX3+q[0]*CS,D+q[1]*CS],pose=t=>{const p=CORPS(t);p.t=t;p.enclume=true;p.bl=R.bl;p.nDev=t>T.claque-.2&&t<T.pied-.1;return p},os=t=>COLOSSE.os(CORPS(t)),memo={};
  const fixe=(n,t)=>memo[n]||(memo[n]=os(t)),ombre=(c,x,rx,a,ry)=>{if(a<=.01||rx<2)return;c.fillStyle='rgba(3,2,10,'+a+')';c.beginPath();c.ellipse(x,D+4,rx,ry||Math.max(4,rx*.12),0,0,TAU);c.fill()};
  const PIER=['#8d90bc','#5d6092','#3c3a68','#d5dcf6'],OR=[[1,'#c9731c'],[.7,'#ffb84a'],[.42,'#ffe58a'],[.18,'#fffbea']];
 
@@ -198,17 +198,17 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
  let MAIN_=null;   /* la main ouverte, où est l'anneau (monde) */
  /* nu : vu de plus près par approche(), sans vignette ni éclair ; sa valeur est la grosseur des flocons */
  function scene(c,t,nu){const sv=R.bx,tm=reduce?0:R.time;R.bx=4000;   /* le Clocher garde l'horloge du combat ; l'ombre du Colosse est dessinée ici */
-  const p=pose(t),o=os(t);c.save();DEF.cadre(c,t,CAM,S);BEL3.draw(c,tm);R.bx=BX;const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);R.bx=sv;
+  const p=pose(t),o=os(t),cu=RIP.fin(t),CL=RIP.scenes.cloche;   /* cu : l'heure du contre, que la scène continue (49-contres-clocher.js) */
+  c.save();DEF.cadre(c,t,CAM,S);CL.cam(c,cu);BEL3.draw(c,tm);R.bx=sv;CL.derriere(c,cu);
   lueur(c,t);fanal(c,t);ombres(c,t,p,o);
   aileSol(c,t,-1);aileSol(c,t,1);masse(c,t);
-  if(t<T.lache)p.dosM=true;if(t>T.foudre&&t<T.pas)p.flash=reduce||LB.access.get('flash')?.2:sin((t-T.foudre)*46)>0?.42:.06;p.dos=ailes(t);
-  const g=colosse(c,t,p);masse(c,t,true);const co=Wd(g.coeur),tt=Wd(g.tete),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));
+  if(t<T.lache)p.dosM=true;CL.fin(p,CORPS(T.genou+.14),t<T.genou+.14?cl((cu-RIP_T.cloche.choc)/.07):0);p.dos=ailes(t);
+  let g;CL.corps(c,x=>{g=colosse(x,t,p)},cu);masse(c,t,true);const co=Wd(g.coeur),tt=Wd(g.tete),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));
   /* le cœur bat encore sous la pierre : deux coups, le second plus faible, puis plus rien */
   if(t>T.pierre[0]+.3&&t<T.braise+1.6){const k=Math.max(.35*(1-ez((t-T.braise)/.3)),choc(t,12.92,.3,.03),.65*choc(t,13.32,.3,.03))*(1-ez((t-T.braise-.2)/.25));if(k>0){colGlow(c,co[0],co[1],62*k+10,'255,150,60',.75*k);X.foyer(c,co[0],co[1],5+8*k,t,['#d4501f','#ff9a35','#ffe08a'])}filetF(c,[co[0],co[1]-4],t,ez((t-T.braise-.1)/.3)*(1-ez((t-T.braise-.8)/.7)),7)}
-  const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);
-  /* 1. la foudre */
-  k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu(c,BX3,t-T.foudre,t<3.7?1-ez((t-2.6)/.9):0);k3foudre(c,t-T.foudre,tt);k3foudre(c,t-T.foudre-.2,co);k3arcs(c,[tt,co,A(-60,-120),A(70,-215),A(-70,-215),B(0,-100)],t>T.foudre?1-ez((t-T.foudre-.5)/.9):0,t);
-  {const u=t-T.foudre;if(u>0&&u<2.4){k3eclats(c,co[0],co[1],u,30,['#cfd8ff','#6a3050','#2c1534','#ff9a35'],420,71,D+5);[[-110,-200],[110,-210],[0,-120],[150,-90]].forEach(([x,y],i)=>k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}
+  CL.liens(c,cu);RIP.enLair(c);const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);
+  /* 1. la cloche de lumière s'en va */
+  CL.devant(c,cu);
   heurt(c,BX3+112*CS,t-T.pas-.14,.7,31);heurt(c,HX,t-T.masse,1.1,81);k3contact(c,[HX-6,HY+8],t-T.masse,34,82,PIER);
   /* 2. le genou */
   heurt(c,BX3+50*CS,t-T.genou,1.15,95);heurt(c,BX3-88*CS,t-T.genou+.04,.8,96);chuteNeige(c,T.genou,t,14,520,.8);
@@ -240,8 +240,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   /* 9. le glas, les tours répondent */
   {const u=t-T.glas;if(u>0&&u<2.4)for(let i=0;i<4;i++){const v=(u-i*.28)/1.4,r=46+v*250;if(v>0)X.onde(c,BELL[0],BELL[1]+60,r,r,v,15,K3SON,i*1.6)}}
   FINCINE.FENETRES.forEach(({x,y,k},i)=>{if(x>520&&x<860)return;   /* cachée par le Colosse */const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
-  c.restore();HIVER.flocons(c,tm,reduce?{z:1,x:480,y:270}:CAM(t),S,t,nu);if(nu)return;BEL3.vig(c);
-  const e=t>T.foudre&&t<T.foudre+.07?.3:0;if(e&&!reduce){c.fillStyle='rgba(228,234,255,'+e*LB.access.voile()+')';c.fillRect(-130,0,1220,540)}}
+  c.restore();HIVER.flocons(c,tm,reduce?{z:1,x:480,y:270}:CAM(t),S,t,nu);if(!nu)BEL3.vig(c)}
  /* la caméra s'approche de l'anneau et s'arrête là où l'image suivante le montre, à la même place et à la même taille ; la neige avance avec le lieu, seule la vignette reste à l'écran (repère de c : 960x540) */
  const VISE={outro:[421,303,2.97],statue:[465.6,284.4,3.6]};
  function approche(c,t){const [X1,Y1,Z]=VISE[avecOutro()||R.outro?'outro':'statue'],z=Math.pow(Z,ez((t-T.approche[0])/(T.approche[1]-T.approche[0]))),k=(z-1)/(Z-1),x=MAIN_?MAIN_[0]-4:BX3-150,y=MAIN_?MAIN_[1]+4:D-60;

@@ -54,7 +54,7 @@ return{sol,rangs,chemin,calque,etendue,pose}})();
 const TRACES_T={ouvre:.16};   /* durée d'ouverture (s) */
 const TRACES=(()=>{const {ez}=DEF,HZ=LB.grands.HZ;
 const L8=(l,k)=>[[3.05,150,1],[.1,130,.95],[2.35,95,.8],[.85,90,.8],[3.75,85,.7],[-.6,80,.7],[1.6,60,.6]].map(([a,n,h])=>[a,n*k,h*l]);
-const pont=c=>c.drawImage(pBridge(),0,0,W,H),tour=c=>BEL3.plan.pose(c,BEL3.plan.L.sol);let Rp=null,Rt=null;const rp=()=>Rp||(Rp=CASSE.rangs(BRD.outils.dalles)),rt=()=>Rt||(Rt=CASSE.rangs(BEL3.pieces.dalles));
+const pont=c=>c.drawImage(pBridge(),0,0,W,H),tour=c=>BEL3.plan.pose(c,BEL3.plan.du('sol'));let Rp=null,Rt=null;const rp=()=>Rp||(Rp=CASSE.rangs(BRD.outils.dalles)),rt=()=>Rt||(Rt=CASSE.rangs(BEL3.pieces.dalles));
 /* fentes des rages : elles prolongent la zone cassée (29-marques.js) */
 const rage=(j,o)=>{const d={lieu:'pont',R:rp(),src:pont,x:BX-24,y:412,sansDalles:1,...o,C:[]},r=j?285:175;[3.0,2.5,.1,.62,3.7,-.5].forEach((a,i)=>d.C.push([CASSE.chemin(d.R,d.x+Math.cos(a)*r*.72,412+Math.sin(a)*r*.14,a,(j?130:95)*(.7+.5*HZ(i,j)),j*40+i*3+2),[4,3.2,3.8,3,2.6,2.4][i],0]));return d};
 const DEF_={intro:()=>({lieu:'pont',R:rp(),src:pont,x:640,y:416,r:158,ry:27,L:L8(12,1.7),sd:33,eclats:14}),

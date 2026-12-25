@@ -13,7 +13,7 @@ const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
 
 /* la statue : la dernière pose de la mort, à genoux, la main ouverte ; renvoie ses points (monde) */
 function dessineCol(c){c.save();c.translate(BX3,DECK3);c.scale(CS,CS);const o=K3_DOS;
- const rig=COLOSSE.draw(c,{lean:-.17,drop:KD,sx:1,dF:0,dN:0,off:[-32,94],nn:[-50,-4],plie:0,tete:.85,jaw:0,flash:0,fissure:.2,rage:0,eteint:.55,t:reduce?0:10.2,brise:true,enclume:true,warm:.05,kneel:1,kdk:KD,out:1,sansMarteau:true,
+ const rig=COLOSSE.draw(c,{lean:-.17,drop:KD,sx:1,dF:0,dN:0,off:[-32,94],nn:[-50,-4],plie:0,tete:.85,jaw:0,flash:0,fissure:.2,rage:0,eteint:.55,bl:{pl:[2,3,4,5,6]},t:reduce?0:10.2,brise:true,enclume:true,warm:.05,kneel:1,kdk:KD,out:1,sansMarteau:true,
   ham:{P:o.P,a:o.a,g:o.g,wN:0,wF:0,s:1,r:1},tip:[o.tx,o.ty],sag:20});
  c.restore();return{loin:[BX3+rig.fa.W[0]*CS,DECK3+rig.fa.W[1]*CS]}}
 /* l'anneau du Veilleur à la main de pierre : le nom effacé n'est plus que quelques entailles */

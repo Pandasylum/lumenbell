@@ -1,6 +1,6 @@
-/* ===== fin de la phase I (planche docs/planches/c1-colosse-defaites.html) : il brise le pont, le pont cède sous lui, il s'accroche au bord, regarde le Veilleur, et lâche. Repère : pieds au repos, dalles à 0. ===== */
-const FP={tir:.6,coup:.8,pas:1.12,fini:1.4,genou:1.74,regard:2.2,prend:2.52,arme:2.96,frappe:3.2,cede:3.4,glisse:3.6,prise:3.84,oeil:4.12,lache:4.62,fond:5.12,court:4.62,saut:4.98,noir:[5.45,6],fin:6.1};
-const PONT=(()=>{const T=FP,{X,ez,cl,lerp,TAU,sin,cos,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,rouleau,heurt,noir}=DEF,D=DECK,X0=BX+COL_V.ox,S=COL_S,Wd=q=>[X0+q[0]*S,D+q[1]*S];
+/* ===== fin de la phase I (planche docs/planches/c1-colosse-defaites.html) : l'esprit du Veilleur le frappe deux fois (29-contres-pont.js, planche contres-finaux-suite.html, dont temps(u) donne l'heure de FP), puis il brise le pont, le pont cède sous lui, il s'accroche au bord, regarde le Veilleur, et lâche. Repère : pieds au repos, dalles à 0. ===== */
+const FP={coup:.8,pas:1.12,fini:1.4,genou:1.74,regard:2.2,prend:2.52,arme:2.96,frappe:3.2,cede:3.4,glisse:3.6,prise:3.84,oeil:4.12,lache:4.62,fond:5.12,court:4.62,saut:4.98,noir:[5.45,6],fin:6.1};
+const PONT=(()=>{const T=FP,{ez,cl,lerp,TAU,sin,cos,mix,cadre,ailes,jaillit,rouleau,heurt,noir}=DEF,D=DECK,X0=BX+COL_V.ox,S=COL_S,Wd=q=>[X0+q[0]*S,D+q[1]*S];
  const CORPS=piste([
   /* bassin, tronc, tête : il arme sa boule, le rayon le cueille, il recule, plie, se redresse sur sa masse, frappe, tombe avec le pont */
   [0,{hx:0,hy:2,b:-.015,v:-.027,a:-.028,te:-.2,ja:0,el:1}],[.52,{hx:14,hy:10,b:.03,v:.04,a:.1,te:-.14,ja:8}],[T.coup-.01,{hx:0,hy:12,b:-.05,v:-.05,a:-.08,te:-.12,ja:14}],
@@ -35,56 +35,44 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,TAU,sin,cos,mix,cadre,ailes,charge,ray
   /* feu : il baisse avec lui, revient dans ses yeux, brûle quand il frappe */
   [0,{feu:1,foy:.8,ca:0,ra:0,rl:0,yeux:.15,clos:0,sou:1}],[T.coup,{feu:1.05,foy:.9,ca:.1,yeux:.3}],[T.coup+.12,{feu:.6,foy:1,ca:.9,ra:.2,yeux:.7},'o'],[T.fini,{feu:.7,foy:1,ca:1,ra:.3,yeux:.6}],[T.genou+.14,{feu:.4,foy:.6,ca:.6,ra:.1,yeux:.05,clos:.5}],[2.06,{feu:.4,foy:.6,clos:.8,yeux:0}],[T.regard,{yeux:.9,clos:0,feu:.7,foy:.9}],[T.arme,{feu:1.35,foy:1,ca:.9,ra:.6,yeux:1}],[T.frappe,{feu:1.2,ca:1,ra:.8}],[T.prise,{feu:.9,ca:.7,ra:.3}],[T.oeil,{feu:1,yeux:1}],[T.lache,{feu:.9,yeux:.9}],[T.fond,{feu:1.2,ca:.6}]]);
  const CAM=piste([[0,{z:1,x:480,y:270}],[.6,{z:1.03,x:500,y:262}],[T.coup+.1,{z:1.1,x:560,y:262}],[T.fini,{z:1.1,x:566,y:262}],[T.regard,{z:1.2,x:590,y:290}],[2.7,{z:1.1,x:560,y:262}],[T.arme,{z:1.03,x:520,y:264}],[T.frappe,{z:1.05,x:520,y:270}],[T.prise,{z:1.14,x:500,y:300}],[T.oeil,{z:1.34,x:452,y:338}],[T.lache,{z:1.38,x:450,y:345}],[T.saut,{z:1.14,x:470,y:300}],[T.fin,{z:1.1,x:480,y:300}]]);
- const SEC=[[T.coup,16,.4],[T.pas+.06,6,.2],[T.genou,11,.3],[T.frappe,24,.5],[T.cede,9,.5],[T.glisse,8,.25],[T.prise,10,.3]];
+ const SEC=[[T.frappe,24,.5],[T.cede,9,.5],[T.glisse,8,.25],[T.prise,10,.3]];
  function pose(t){const p=CORPS(t);p.t=t;p.ha=-Math.PI+.1;p.brise=0;p.bl=G.bl;p.sol=20;p.nDev=t>T.prend&&t<T.prise;if(t<T.prend)p.dosM=1;else{const n=p.N,a=p.ma;p.ham={x:n[0]+cos(a)*p.mg,y:n[1]+sin(a)*p.mg,a};p.hamDer=t<2.86;if(p.deux>0){const h=[n[0]+cos(a)*(p.mg-128),n[1]+sin(a)*(p.mg-128)];p.H=mix(p.H,h,ez(p.deux));if(p.deux>.6)p.hg=1}}return p}
  
- /* ---- le Veilleur : il tire, s'abrite du choc, s'avance vers la main qui tient, puis saute après lui ---- */
- const GEST=piste([[0,{hx:28,hy:-94,sa:-1.5,ro:0,le:0,gl:.6,ca:.2,cu:0,ve:1}],[.3,{hx:22,hy:-104,sa:-1.75,le:-.05,gl:1}],[T.tir-.05,{hx:20,hy:-106,sa:-1.8,le:-.07}],[T.tir+.08,{hx:42,hy:-96,sa:-.5,le:.1,ca:.9,ve:2.4},'i'],[T.fini,{hx:40,hy:-94,sa:-.52,le:.06,ca:1,ve:2.6}],[1.7,{hx:30,hy:-92,sa:-1.3,le:.02,ca:.4,ve:1.2}],[T.arme,{hx:28,hy:-94,sa:-1.5,le:0,ca:.2,ve:1}],[T.frappe-.04,{hx:26,hy:-90,sa:-1.55,le:-.04}],
+ /* ---- le Veilleur, après son dernier contre : il s'abrite du choc, s'avance vers la main qui tient, puis saute après lui ---- */
+ const GEST=piste([[0,{hx:28,hy:-94,sa:-1.5,ro:0,le:0,gl:1,ca:.2,cu:0,ve:1}],[T.frappe-.04,{hx:26,hy:-90,sa:-1.55,le:-.04}],
   [T.frappe+.14,{hx:24,hy:-80,sa:-1.7,le:.17,ca:1.3,ve:4},'o'],[T.glisse,{hx:26,hy:-86,sa:-1.55,le:.08,ca:.8,ve:2}],[T.prise+.1,{hx:28,hy:-94,sa:-1.5,le:0,ca:.3,ve:1.2}],[T.oeil+.14,{hx:36,hy:-100,sa:-1.0,le:.06}],[T.lache,{hx:36,hy:-100,sa:-1.0,le:.06,ca:.3}]]);   /* ensuite, sa course et son plongeon : PLONGE (29-p1-saut.js) */
  function place(t){if(t<T.frappe+.06)return[PX,D,1];const r=-14*ez((t-T.frappe-.06)/.24);if(t<T.oeil-.3)return[PX+r,D,1];if(t<T.oeil+.2)return[lerp(PX-14,PLONGE.V1,cl((t-T.oeil+.3)/.5)),D,2];return t<T.court?[PLONGE.V1,D,1]:PLONGE.place(t)}
  function heros(c,t){if(t>=T.court)return PLONGE.dessine(c,t);const [x,y,m]=place(t),g=GEST(t),N=LB.watcherTour(1);c.fillStyle='rgba(6,3,14,.42)';c.beginPath();c.ellipse(x,D+2,32,5,0,0,TAU);c.fill();
   const o={sy:1,rot:g.ro,glow:g.gl,id:42,lit:true,breath:m===1,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:g.cu,vent:g.ve}};const r=LB.drawWatcherTour(c,x,y,1,N,m>1?'walk':'idle',t,m===2?{glow:1,lit:1,id:42}:o);return[r.lx,r.ly]}
  /* ce qui le cache : le tablier. Il n'est visible sous les dalles que dans l'ouverture */
  function ouverture(c,q){const k=ez(q/.22),P=new Path2D();P.rect(-140,-200,1240,D+212);if(k>0){const y0=6,L=(A,s)=>{const R=A.filter(p=>p[1]>y0).map(p=>[HOLE_X+BREACH.ptG(p,s)*k,D+p[1]]);return[[R[0][0],D+y0-3],...R]},a=L(BREACH.BD,1),b=L(BREACH.BG,-1);[...a,...b.reverse()].forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath()}c.clip(P)}
- let LAN=null;
- function scene(c,t){const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);
+ /* u : secondes depuis le départ ; t : l'heure de la scène */
+ function scene(c,u,t,GE){const p=pose(t),q=t-T.frappe;c.save();GE.cam(c,u);cadre(c,t,GE.camera(CAM,u),SEC);
   c.drawImage(pFar(),0,0,W,H);BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);drawEmbers(0,70,1);MARQUES.pont(c);BRD.lum(reduce?0:G.time,c,0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);
-  if(q>=0)BREACH.draw(q);
+  RIP.fond(c);GE.sous(c,u);if(q>=0)BREACH.draw(q);
   /* ombres : sous les pieds et sous le tronc tant qu'il est sur les dalles */
   if(t<T.glisse){const k=1-ez((t-T.cede)/.2),o=COLOSSE.os(p),A=Wd(o.coeur),e=(x,rx,a)=>{c.fillStyle='rgba(8,4,22,'+a*k+')';c.beginPath();c.ellipse(x,D+3,rx,Math.max(4,rx*.1),0,0,TAU);c.fill()};e(X0+p.hx*S,142,.26);e(A[0],86,.2+.3*cl(1-(D-A[1])/300));[p.F,p.P].forEach(f=>{const w=Wd(f);e(w[0]-8,52,.5*cl(1-(-f[1]-35)/60))});const h=Wd(p.H);if(-p.H[1]<90)e(h[0],30,.5*(1+p.H[1]/90));if(p.bo<.5||p.bt[1]>-40){const b=Wd(p.bo>.5?p.bt:[p.hx-70,0]);e(b[0],24,.45)}}
   c.save();ouverture(c,q);p.dos=ailes(CORPS,t,{x:34,y:-238,k:.67});
-  c.translate(X0,D);c.scale(S,S);const g=COLOSSE.vif(c,p);c.restore();
-  const co=Wd(g.coeur),A=(x,y)=>Wd(g.A(x,y));
-  BLES.chute(c,G,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+20*S,false);
+  c.translate(X0,D);c.scale(S,S);GE.vol(c,u,p,S);const g=GE.corps(c,x=>COLOSSE.vif(x,p),u);c.restore();
+  GE.chutes(u,o=>BLES.chute(c,o,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+20*S,false));RIP.devant(c,q);
   /* chaleur de la Fonderie : elle le prend par-dessous dès que le trou s'ouvre */
   if(q>.1){const k=ez((q-.1)/.4);colGlow(c,HOLE_X,540,215,'255,140,60',.42*k)}
-  LAN=heros(c,t);
-  /* 1. le rayon */
-  if(t<T.tir+.06)charge(c,LAN,ez(t/.5),t);
-  if(t>T.tir&&t<T.fini+.16){const a=1-Math.pow(1-cl((t-T.tir)/(T.coup-T.tir)),1.6),f=cl((t-T.tir)/.06)*(1-ez((t-T.fini+.04)/.18)),P=A(-14,-146);rayon(c,LAN,P,a,f,20+3*sin(t*50),t);X.foyer(c,LAN[0],LAN[1],9*f+3,t*3,['#ffb84a','#ffe58a','#fffbea']);if(t>T.coup)gicle(c,P,f,t,86)}
-  {const u=t-T.coup;if(u>=0&&u<1){FXN.eclats(c,co[0],co[1],u,30,['#ffe58a','#6a3a50','#ff9a35','#2c1534'],400,41,D+4);}}
-  if(t>T.coup+.05&&t<T.fini)rouleau(c,D,Wd(p.F)[0]+30,(t-T.coup)%.3+.05,.35,12+Math.floor((t-T.coup)/.3),1,.4);
-  heurt(c,D,X0+112*S,t-T.pas-.06,.7,31);
-  fumee(c,co[0]-6,co[1]-20,t-T.fini,5,210);fumee(c,co[0]+20,co[1]-50,t-T.fini-.3,4,211);
-  /* 2. le genou, le poing */
+  GE.sur(c,u);if(!GE.heros(c,u))heros(c,t);
+  /* 1. le genou, le poing */
   heurt(c,D,X0+92*S,t-T.genou,1.15,95);heurt(c,D,X0-90*S,t-T.genou-.06,.7,96);
-  /* 3. la masse frappe : la pierre saute, le tablier s'ouvre */
+  /* 2. la masse frappe : la pierre saute, le tablier s'ouvre */
   heurt(c,D,HOLE_X,q,1.3,120);if(q>0&&q<.8){FXN.eclats(c,HOLE_X,D-4,q,26,['#ffc15a','#ff7a2b','#8a6074','#5a3950'],430,83,D+300);jaillit(c,[HOLE_X-30,D],-.5,q,96,16,60,t,D+300);jaillit(c,[HOLE_X+50,D],.55,q-.04,80,14,70,t,D+300)}
-  /* 4. il glisse, la main accroche : la rive s'effrite sous les doigts */
+  /* 3. il glisse, la main accroche : la rive s'effrite sous les doigts */
   heurt(c,D,X0+30*S,t-T.glisse,.8,130,1);{const h=Wd([-232,-4]);heurt(c,D,h[0]-30,t-T.prise+.05,.35,140,-1);for(let i=0;i<7;i++){const q0=k3rnd(300+i),t0=T.prise+i*.13+q0()*.1,u=t-t0;if(u<0||u>.9)continue;c.save();c.globalAlpha=1;BREACH.morceau(h[0]+6+q0()*22,D+4+q0()*10+u*30+620*u*u,7+q0()*9,u*(q0()*8-4),i%6);c.restore()}
-   /* 5. il ouvre les doigts */
+   /* 4. il ouvre les doigts */
    rouleau(c,D,h[0]-20,t-T.lache,.3,150,-1)}
   {const u=(t-T.fond+.1)/.9;if(u>0&&u<1){colGlow(c,HOLE_X,560,330,'255,150,60',.6*sin(Math.PI*Math.pow(u,.6)));const r=k3rnd(9);for(let i=0;i<18;i++){const v=u*1.3-r()*.35,x=HOLE_X+(r()-.5)*190,w=r();if(v<=0||v>=1)continue;FXN.lambeau(c,x+sin(v*6+i)*8,556-v*(120+260*w),5*(1-v)+1,(20+26*w)*(1-v),sin(i)*5,t*9+i)}}}
   drawEmbers(0,18,.9);c.restore();c.drawImage(pVig(),0,0,W,H);noir(c,ez((t-T.noir[0])/(T.noir[1]-T.noir[0])))}
  return{place,/* court : en Épreuve, la scène s'arrête là, au noir */
- render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=(court||T.noir[1])){noir(c,1);return}   /* sous la carte : rien à dessiner */
-  c.save();scene(c,t);c.restore();RACCORD.pose(c,t);if(court)noir(c,ez((t-court+.5)/.45))}}})();
-/* ce qu'on entend, et ce que le coup change : dégât, blessures */
+ render(c,u,court){const GE=RIP.scenes.geant,t=GE.temps(u);c.setTransform(dpr,0,0,dpr,0,0);if(court?u>=court:t>=T.noir[1]){noir(c,1);return}   /* sous la carte : rien à dessiner */
+  c.save();scene(c,u,t,GE);c.restore();RACCORD.pose(c,u);if(court)noir(c,ez((u-court+.5)/.45))}}})();
+/* ce qu'on entend, à l'heure de FP ; avant sa chute : RIP_SON.geant (29-contres-pont.js) */
 const FP_SON=[
-  [.08,()=>snd('chaine-arme',1,{rate:.9})],
-  [FP.tir,()=>{snd('impact-lourd-c1',.9,{rate:.85});snd('tintement-c1',.6,{rate:1.3,layer:true})}],
-  [FP.coup,()=>{blesse(G,'g');blesse(G,'s');G.bhp=0;boom(1.6,.28);painCry(1.5,.2)}],
-  [FP.pas+.06,()=>footfall(true)],
   [FP.genou,()=>snd('impact-lourd-c1',.8,{rate:.75})],
   [FP.prend,()=>{snd('masse-leve');say(_('Staggered, the Colossus raises his hammer.','Ébranlé, le Colosse lève son marteau.'))}],
   [FP.arme+.08,()=>{whoosh(.5,.08,true);painCry(.8,.1)}],
