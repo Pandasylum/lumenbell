@@ -13,6 +13,9 @@ Demande de Kevin (25 déc.) : « Fait un dernier check des sorts, voir si ça re
 - Appui sur l'acier du géant : de vraies fentes, larges au choc, fines au bout, la lumière au cœur seulement (`veines`).
 - Chute de cendre (phase III) : le rideau naît des planches du plafond, plus de haut coupé net (`avalanche`).
 
+## Retouche demandée (Kevin, 25 déc., 13 h 27 UTC : « Propose lzs retouches oui »), à voir
+- Rage 1 de Cendre-Argent, pendant la vague de cendre à tenir : le souvenir du vieil homme était presque caché derrière le géant. Il se penche maintenant par-dessus son épaule ; visage, lanterne et bâton sont dégagés. Temps, geste et sort inchangés.
+
 ## Reste ouvert
 - Fluidité sur le Redmi : jamais mesurée, à faire au codage.
 - Les cinématiques lisent la même poussière : elles la prendront à leur prochaine construction. Tout appel à `CD.nuage` sur une liste triée ou filtrée doit donner le numéro de la mèche (4e valeur) et son sens (5e).
