@@ -1,7 +1,7 @@
 /* Filme les scènes, image par image. node filmer.js page.html dossier "naiss,_naiss,…" [hauteur 1080] [images/s 30] [t0,t1 | t : une seule image jpg]
    page.html : python3 build.py racine page.html --essai. « _ » devant : le jeu d'aujourd'hui. Le temps avance pas à pas : les ressorts du Cerf en ont besoin. */
 const launch=require('../../../tests/launch'),{spawn}=require('child_process'),path=require('path'),fs=require('fs');
-const D={foret:14.5,perdu:7,tour:6,naiss:11.4,egares:14.2,cerf:11.9,chef:14,fusion:13.6};
+const D={foret:14.5,perdu:7,tour:6,naiss:11.4,egares:14.2,cerf:11.9,chef:14,fusion:13.6,dur:20.9};
 (async()=>{const [,,page,dir,liste,h=1080,fps=30,un]=process.argv,H=+h,W=Math.round(H*16/9/2)*2,b=await launch(),p=await(await b.newContext({viewport:{width:1280,height:720},deviceScaleFactor:H/720,locale:'fr-FR'})).newPage();
 p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});
 await p.addInitScript(()=>{for(const k of ['unl','end','lecon','intro'])localStorage.setItem('lb-ch3-'+k,k==='unl'?'3':'1');localStorage.setItem('lb-lang','fr')});

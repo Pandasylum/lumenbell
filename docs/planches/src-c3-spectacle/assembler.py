@@ -16,6 +16,9 @@ S={
 'foret':('Le décor','La forêt se referme de phase en phase',14.5,
   [m('p1',0,.55),[0,'foret-vent',.4]],
   [m('p1',0,.55),[0,'foret-vent',.4],[4.7,'racines',.45],[5.1,'bois-craque-c3',.5],[5.9,'souche-craque-c3',.4],[6.6,'liane-sol',.3],[9.5,'grondement',.45],[9.6,'racines',.6],[10,'bois-craque-c3',.6],[10.7,'souche-craque-c3',.5],[11.4,'bois-craque-c3',.5,.85],[12.3,'foret-vent',.5]]),
+'dur':('La forêt en Difficile','Un arbre de plus à chaque rage',20.9,
+  [m('p1',0,.55),[0,'foret-vent',.4]],
+  [m('p1',0,.55),[0,'foret-vent',.4],[2.2,'racines',.45],[2.2+.3,'bois-craque-c3',.5],[2.2+1,'souche-craque-c3',.35],[7.9,'racines',.45],[7.9+.3,'bois-craque-c3',.5],[7.9+1,'souche-craque-c3',.35],[9.9,'racines',.45],[9.9+.3,'bois-craque-c3',.5],[9.9+1,'souche-craque-c3',.35],[12.9,'racines',.45],[12.9+.3,'bois-craque-c3',.5],[12.9+1,'souche-craque-c3',.35],[14.8,'racines',.45],[14.8+.3,'bois-craque-c3',.5],[14.8+1,'souche-craque-c3',.35],[17.5,'cerf-brame',.45]]),
 'perdu':('Intro','Le perdu, pris par les racines',7,
   [m('intro',0,.7,20.4),[1.05,'foret-vent',.4],[1.35,'bougie-eteinte',.45],[2.25,'villageois-tombe',.5],[2.95,'transformation',.5],[5.1,'yeux',.35],[5.5,'yeux',.35,1.1],[5.9,'yeux',.35,.9]],
   [m('intro',0,.7,20.4),[1.05,'foret-vent',.4],[1.35,'bougie-eteinte',.45],[2.25,'villageois-tombe',.5],[2.7,'grondement',.4],[2.95,'souche-jaillit',.5],[2.98,'racines',.6],[3.3,'liane-claque-c3',.6],[3.4,'racines',.6,.85],[4.5,'coup-sourd',.6],[5.15,'yeux',.5],[5.75,'yeux',.4,1.1],[6.0,'yeux',.4,.9],[6.2,'egares-gemissent',.35]]),
@@ -58,6 +61,6 @@ for k,(g,lab,d,av,ap) in S.items():
         if not v.exists():print(pre+k,'manque');continue
         dd=AVANT.get(k,d) if pre else d;a=out/'son.f32';a.write_bytes(bande(L,dd).astype(np.float32).tobytes());f=out/(('avant-' if pre else '')+k+'.mp4')
         subprocess.check_call(['ffmpeg','-y','-loglevel','error','-i',str(v),'-f','f32le','-ar',str(SR),'-ac','2','-i',str(a),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-t',str(dd),'-movflags','+faststart',str(f)]);a.unlink();print(f.name,round(f.stat().st_size/1e6,1),'Mo')
-ordre=['perdu','foret','egares','fusion','chef','naiss','cerf','tour']
+ordre=['perdu','foret','dur','egares','fusion','chef','naiss','cerf','tour']
 D=[dict(k=k,g=S[k][0],lab=S[k][1],d=S[k][2],da=AVANT.get(k,S[k][2]),bar=BAR.get(k)) for k in ordre]
 (out/'index.html').write_text((H/'page.html').read_text(encoding='utf-8').replace('/*FONTS*/',(R/'build/fonts.css').read_text()).replace('/*SCENES*/[]',json.dumps(D,ensure_ascii=False)),encoding='utf-8')
