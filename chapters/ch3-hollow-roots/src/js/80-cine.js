@@ -9,9 +9,9 @@ const CINE3_D={intro:[6,7,7,7,6],outro:[6,7,6,7,7,7]};
 const CT={
   a:{nuit:[.02,.26]},                                                                  /* A : la forêt ; trois bougies montent vers la tour */
   b:{arrive:[1.5,2.55,3.6],pose:1.05,leve:5.05},                                       /* B : chacun arrive, s'agenouille et pose sa gerbe (pose : secondes après l'arrivée) ; ils lèvent leur bougie */
-  c:{tir:[.85,1.75,2.3],feuille:[2.35,5.2],chime:5.95},                                /* C : la cloche tire trois fois sur ses racines, une feuille tombe, la clochette du Sonneur */
+  c:{tir:[.85,1.75,2.3],feuille:[2.35,5.2],chime:5.95,prend:.84},                                /* C : la cloche tire trois fois sur ses racines, une feuille tombe, la clochette du Sonneur */
   d:{souffle:1.35,tombe:2.25,perce:2.95,tire:[3.35,4.45],noir:[4.35,4.75],yeux:5.15,autres:5.75,mort:6.45,fin:7},   /* D : sa bougie soufflée, il tombe, les racines le prennent, le tirent dans le noir ; deux yeux, puis tous les autres ; la dernière bougie meurt */
-  e:{walk:3.1,from:-70,titre:.6,yeux:[1.1,.26,.7],leve:3.45},                          /* E : le Veilleur entre à sa place de combat, lève sa lanterne */
+  e:{walk:3.1,from:-70,titre:.6,yeux:[1.1,.26,.7],leve:3.45,lache:.25},                          /* E : le Veilleur entre à sa place de combat, lève sa lanterne */
   o1:{fy:340,spark:2.4,ig:3.1,clochette:[3.6,1.2],baisse:4.6},                       /* outro 1 : la lanterne */
   o2:{x:[470,560,640],leve:[2.55,.6,2.5],part:[3.35,4.1,4.25]},                        /* outro 2 : le matin, trois se relèvent et rentrent, d'autres au loin */
   o3:{mont:[.5,3],cercle:[2.75,.13],n:14,rx:196,ry:10,cy:442,                          /* outro 3 : la tour, le cercle de bougies (temps de la montée, u) */
@@ -58,11 +58,18 @@ const CINE3=(()=>{
     f(c,[[-15,7],[-12,2],[12,2],[15,7]],La[0]);f(c,[[4,2],[12,2],[15,7],[5,7]],La[2]);f(c,[[-12,2],[-5,-3,-4,-9],[4,-9],[5,-3,12,2]],La[1]);f(c,[[0,2],[1,-4,1,-9],[4,-9],[5,-3,12,2]],La[0]);tr(c,[[4.4,-8],[6,-3,12,1.6]],La[2],1.2);el(c,0,-11,3,2.6,La[0]);el(c,.8,-11.8,1.4,1.1,La[2]);
     c.restore()}
   const napL=a=>['nL2',LP.x,466,190,46,['rgba(255,206,122,.5)','rgba(248,184,108,.32)','rgba(226,156,96,.17)'],a];
-  /* ---- racines qui bâillonnent la cloche ---- */
-  function bride(c,t){c.save();{const q=DV.baie(),a=TP(TX,-128)[1];q.rect(TX-46,a-14,92,110);c.clip(q)}const C=DV.pal(),T=[C.mid[0],C.fg[1],C.mid[2]],p=TP(TX,-150),y0=p[1]-22,s=Math.sin(t*.7)*1.2;
-    const L=[[[-30,-8,7],[-24,14,8],[-12,34,7],[6,44,6],[22,58,4],[27,76,1]],[[26,-12,8],[24,10,8],[16,28,7],[-2,40,6],[-20,54,4.4],[-28,74,2.6],[-26,92,1]],[[-10,-14,6],[-8,8,6],[-3,26,5],[-8,48,4],[2,68,3],[-3,92,1]],[[12,-14,5],[10,6,5],[14,26,4.4],[9,50,3.4],[15,70,2.4],[11,86,1]]];
-    L.forEach((K,i)=>DV.bois(c,K.map((q,j)=>[TX+q[0]+s*j*.18*(i%2?1:-1),y0+q[1],q[2]]),18,T,{seed:300+i,rim:.75,vei:3,w:1.1,s:1}));
-    const r=rn(44);for(let i=0;i<9;i++){const x=TX-26+r()*52,y=y0+4+r()*66,a=r()*TAU,z=4+r()*3;c.fillStyle=C.mousse[i%3];c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a-.8)*z,y+Math.sin(a-.8)*z,x+Math.cos(a)*z*1.5,y+Math.sin(a)*z*1.5);c.quadraticCurveTo(x+Math.cos(a+.8)*z,y+Math.sin(a+.8)*z,x,y);c.fill()}c.restore()}
+  /* ---- racines qui bâillonnent la cloche (planche validée c3-visibles) ---- */
+  /* bride : les racines qui étranglent la cloche ont un avant et un après. g : 0 absentes, 1 serrées ; elles descendent de la voûte, puis s'y retirent */
+  const bride=(c,t,g,peur)=>{if(g<=0)return;c.save();{const q=DV.baie(),a=TP(TX,-128)[1];q.rect(TX-46,a-14,92,110);c.clip(q)}const C=DV.pal(),T=[C.mid[0],C.fg[1],C.mid[2]],p=TP(TX,-150),y0=p[1]-22,s=Math.sin(t*.7)*1.2;
+    const L=[[[-30,-8,7],[-24,14,8],[-12,34,7],[6,44,6],[22,58,4],[27,76,1]],[[26,-12,8],[24,10,8],[16,28,7],[-2,40,6],[-20,54,4.4],[-28,74,2.6],[-26,92,1]],[[-10,-14,6],[-8,8,6],[-3,26,5],[-8,48,4],[2,68,3],[-3,92,1]],[[12,-14,5],[10,6,5],[14,26,4.4],[9,50,3.4],[15,70,2.4],[11,86,1]]],av=i=>sm(clp(g*1.45-[0,.12,.3,.42][i],0,1));
+    L.forEach((K,i)=>{const e=av(i);if(e<=.03)return;const n=K.length-1,m=e*n,k=Math.min(n-1,Math.floor(m)),f=m-k,Q=K.slice(0,k+1);if(e<1)Q.push([lerp(K[k][0],K[k+1][0],f),lerp(K[k][1],K[k+1][1],f),1]);else Q.push(K[n]);const z=1-e,
+        W=Q.map((q,j)=>{const d=e<1?(Q.length-1-j):9;return[TX+q[0]+s*j*.18*(i%2?1:-1)+z*7*Math.sin(t*9+j*1.3+i)*(j/n)+(peur||0)*Math.sin(t*38+i)*.9,y0+q[1],q[2]*Math.min(1,d?.55+.45*Math.min(1,d/1.5):1)]});if(W.length<2)return;if(W.length===2)W.splice(1,0,[(W[0][0]+W[1][0])/2+1,(W[0][1]+W[1][1])/2,(W[0][2]+W[1][2])/2]);DV.bois(c,W,18,T,{seed:300+i,rim:.75,vei:3,w:1.1,s:1})});
+    const r=rn(44);for(let i=0;i<9;i++){const x=TX-26+r()*52,y=y0+4+r()*66,a=r()*TAU,z=(4+r()*3)*sm(clp((g*1.45-.45-(y-y0)/160)*4,0,1));if(z<.4)continue;c.fillStyle=C.mousse[i%3];c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a-.8)*z,y+Math.sin(a-.8)*z,x+Math.cos(a)*z*1.5,y+Math.sin(a)*z*1.5);c.quadraticCurveTo(x+Math.cos(a+.8)*z,y+Math.sin(a+.8)*z,x,y);c.fill()}c.restore()};
+  /* plan E : la lumière du Veilleur leur fait lâcher prise ; leurs feuilles tombent le long de la tour */
+  const lacher=(c,t,v)=>{/* la lumière de la lanterne monte sur la pierre, sous le titre */{const f=sm(clp((v+.25)/.35,0,1))*(1-sm(clp((v-.9)/1.3,0,1)));if(f>.01){const y0=TP(TX,-150)[1];c.save();c.beginPath();c.moveTo(TX-52,y0);c.lineTo(TX+50,y0);c.lineTo(TX+62,434);c.lineTo(TX-64,434);c.clip();c.globalCompositeOperation='lighter';const y=y0+lerp(300,120,sm(clp((v+.25)/.6,0,1))),g=c.createRadialGradient(TX-20,y,4,TX-20,y,150);g.addColorStop(0,'rgba(255,190,90,'+.5*f+')');g.addColorStop(.5,'rgba(255,160,60,'+.22*f+')');g.addColorStop(1,'rgba(255,150,50,0)');c.fillStyle=g;c.fillRect(TX-70,y0,140,440);c.restore()}}
+    /* le titre cache la cloche à cet instant : les bouts cassés tombent le long de la tour, où on les voit */
+    if(v>.15&&v<2.2){const T=['#3a3320','#6d5f38','#c2ae6c'],y0=TP(TX,-150)[1],sol=434;[[-24,58,.12,48,-.5,-16],[20,62,.26,40,.6,14],[-4,70,.4,54,.2,-6],[13,54,.58,36,-.8,22]].forEach(([dx,dy,d,l,a0,vx],i)=>{const q=v-d;if(q<=0)return;const h=sol-(y0+dy),T1=Math.sqrt(2*h/620),u=Math.min(q,T1),x=TX+dx+vx*u,y=y0+dy+310*u*u,e=q-T1;if(e<0){const a=a0+(i%2?3.2:-2.7)*u,W=[];for(let j=0;j<=4;j++){const p=(j/4-.5)*l,k=Math.sin(j/4*Math.PI)*8;W.push([x+Math.sin(a)*p+Math.cos(a)*k,y+Math.cos(a)*p-Math.sin(a)*k,[4,8,7,5,1.5][j]])}DV.bois(c,W,18,T,{seed:320+i,rim:.75,vei:2,w:1.1,s:1})}else if(e<.7){c.save();c.globalAlpha=1-e/.7;c.fillStyle=T[1];for(let j=0;j<6;j++){const an=-Math.PI*(.12+.76*j/5),r_=26*(1-Math.exp(-5*e));c.beginPath();c.ellipse(x+Math.cos(an)*r_,sol+Math.sin(an)*r_*.8+60*e*e,3.2-j%3*.7,1.5,an,0,TAU);c.fill()}c.restore()}})}
+    bride(c,t,1-sm(clp(v/.95,0,1)),v>0?bmp(v+.12,.12,.5):0);if(v>.1&&v<3){const y0=TP(TX,-150)[1],r=rn(91);for(let i=0;i<13;i++){const a=r(),b=r(),q=v-.1-a*.7;if(q<=0)continue;const x=TX-30+60*b+Math.sin(q*3.4+i)*13,y=y0+10+20*a+36*q+22*q*q;if(y>436)continue;c.save();c.globalAlpha=1-sm(clp((v-2.3)/.7,0,1));c.translate(x,y);c.rotate(Math.sin(q*4+i)*1.1);c.scale(1.35,1.35*(.35+.65*Math.abs(Math.cos(q*5+i))));c.fillStyle=['#7c8a46','#4d6a3a','#8a6a34'][i%3];c.beginPath();c.moveTo(-4.6,0);c.quadraticCurveTo(0,-3.4,4.6,0);c.quadraticCurveTo(0,3.4,-4.6,0);c.fill();c.restore()}}};
   /* baie du clocher : grise éteinte, chaude allumée (jamais de lueur à la pointe) */
   const baie=(c,k)=>{if(k<=0)return;const p=DV.baie(),y=TP(TX,-150)[1];c.save();c.clip(p);c.globalAlpha=k;c.fillStyle='#8a5a2a';c.fillRect(TX-40,y-60,80,130);c.fillStyle='#c98a3e';c.beginPath();c.ellipse(TX,y+26,26,40,0,0,TAU);c.fill();c.fillStyle='#f0c272';c.beginPath();c.ellipse(TX,y+36,16,26,0,0,TAU);c.fill();c.restore()};
   /* la lumière qui monte sur la pierre : trois pans, front en flammèches douces */
@@ -110,7 +117,7 @@ intro[2]=(p,t,lt,st,c)=>{cam(c,[[0,2.75,TX+4,136],[.8,2.95,TX,132],[2.6,3.1,TX,1
   const ti=CT.c.tir.reduce((z,a,i)=>z+bmp(lt-a,.09,.5)*[1,.8,.45][i],0),vb=CT.c.tir.reduce((z,a)=>z+(lt>a&&lt<a+.45?Math.sin((lt-a)*70)*(1-(lt-a)/.45):0),0),cy=TP(TX,-150)[1];
   scene(c,t,{noSonneur:true});
   /* la cloche tire d'un côté, puis de l'autre ; les racines se tendent */
-  c.save();c.translate(TX+(vb*1.4+ti*3)*(lt>1.7&&lt<2.25?-1:1),cy);c.scale(1-.05*ti,1+.035*ti);c.rotate(ti*.05*(lt>1.7&&lt<2.25?-1:1));c.translate(-TX,-cy);bride(c,t);c.restore();
+  c.save();c.translate(TX+(vb*1.4+ti*3)*(lt>1.7&&lt<2.25?-1:1),cy);c.scale(1-.05*ti,1+.035*ti);c.rotate(ti*.05*(lt>1.7&&lt<2.25?-1:1));c.translate(-TX,-cy);bride(c,t,clp((lt+.06)/CT.c.prend,0,1),ti*.8);c.restore();
   CT.c.tir.forEach((a,i)=>{const k=[1,.8,.4][i];poudre(c,TX,cy+44,(lt-a-.05)*1.1,.36*k,61+i,'120,130,120');eclat(c,TX+(i%2?-22:22),cy+38,lt-a-.04,6*k|0,['#3a2f22','#6d5236','#4d6a3a'],60*k,71+i,cy+190)});
   /* une feuille arrachée tombe de la baie jusqu'au Sonneur : la caméra la suit */
   {const u=w(lt,...CT.c.feuille);if(u>0&&u<1){const x=lerp(TX+14,SON.x-120,sm(u))+Math.sin(u*13)*16,y=lerp(cy+34,SON.y-6,Math.pow(u,1.25));c.save();c.translate(x,y);c.rotate(Math.sin(u*13)*.9);c.scale(1,.5+.5*Math.abs(Math.cos(u*10)));f(c,[[-6,0],[0,-4.4,6,0],[0,4.4,-6,0]],'#7c8a46');tr(c,[[-6,0],[5,0]],'#4d6a3a',.9);c.restore()}}
@@ -123,6 +130,7 @@ intro[3]=(p,t,lt,st,c)=>FS.perdu(c,lt,t);
 /* E · le Veilleur entre, les yeux du bois s'ouvrent, il lève sa lanterne : ils reculent */
 intro[4]=(p,t,lt,st,c)=>{const E=CT.e,u=clp(lt/E.walk,0,1),x=lerp(E.from,VX,sm(u)),k=sm(w(lt,E.leve,E.leve+.5))*(1-.35*sm(w(lt,5.2,5.9))),z=1.1-.1*sm(w(lt,.2,3.2));camS(c,z,lerp(400,480,sm(w(lt,.2,3.2))),lerp(300,270,sm(w(lt,.2,3.2))));
   scene(c,t,{lieu:{marq:1},lan:sm((x-40)/170)*(.7+.5*k),back:(c,t)=>SC3.WOOD.forEach((e,i)=>{const pr=Math.abs(e[0]-VX)/700,fe=sm(w(lt,E.leve+.3+pr*.8,E.leve+.6+pr*.8));yeux(c,e[0]+(e[0]<VX?-8:10)*fe,e[1]-6,e[2]*(1.15-.15*fe),.95*sm((lt-E.yeux[0]-i*E.yeux[1])/E.yeux[2])*(1-(i%3===2?.5:.92)*fe),t,i)})});
+  lacher(c,t,lt-E.leve-E.lache);
   const r=veil(c,x,u<1?'walk':k>.02?'raise':'idle',lt,u<1?{}:{k,glow:1});if(k>0&&r)lum(c,r.lx,r.ly,70+60*k,.45*k);c.restore();nuit(c,.08-.06*sm(lt/3));DEC.front(c);LB.title(c,lt,E.titre,{col:LB.CH_COL[3],sub:_('Chapter III · Hollow Roots','Chapitre III · Hollow Roots')})};
 /* outro 1 · il marche jusqu'à la lanterne morte, tend la sienne, l'étincelle passe et la flamme prend d'un coup */
 outro[0]=(p,t,lt,st,c)=>{const O=CT.o1,x=lerp(VX-40,VX+92,sm(w(lt,0,1.75))),fy=tel()?TEL.o1fy:O.fy,ig=sm(w(lt,O.ig,O.ig+.22))*(1+.35*bmp(lt-O.ig,.16,.7));

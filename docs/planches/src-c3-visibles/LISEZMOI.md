@@ -1,6 +1,6 @@
 # C3 : défauts visibles repris (planche avant / après)
 
-`node build.js` fabrique `../c3-visibles.html` à partir du vrai jeu (`site/ch3/index.html`). Aucun code du jeu n'est modifié avant la validation de Kevin. « Avant » est le jeu tel quel, « Après » passe par les branchements de `accroches.js` (`RC.on`).
+`node build.js` fabrique `../c3-visibles.html` à partir du vrai jeu (`site/ch3/index.html`). Validée par Kevin et codée le 25 déc. 2026 (`docs/decisions/2026-12-25-c3-visibles.md`) : la page est figée, `build.js` ne marche plus que sur le jeu d'avant (commit 837b7ee). « Avant » est le jeu tel quel, « Après » passe par les branchements de `accroches.js` (`RC.on`).
 
 | Fichier | Scène | À coder, et où |
 |---|---|---|
