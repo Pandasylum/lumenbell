@@ -41,7 +41,7 @@ const PALM=()=>PALM.v||(PALM.v=(q=>[q.x+3,q.y-20])(monde(4.0,PAU)));
 const ORD=SHARDS.map((s,i)=>i).sort((a,b)=>SHARDS[a].x-SHARDS[b].x),RG=[];ORD.forEach((i,r)=>RG[i]=r);
 const quand=i=>EZ.passe[0]+RG[i]*EZ.passe[1]*.8;
 function eclaire(i,t){const u=t-quand(i),a=ez(sg(t,quand(i),.22)),b=1-.72*ez(sg(t,quand(i)+.55,.8)),c=.62*Math.exp(-Math.pow((t-7.25-(15-RG[i])*.03)/.22,2));return{on:Math.max(.10,a*b,c),off:0,u}}
-function passante(s,st){const u=st.u/EZ.passe[2];if(u<=0||u>=1)return;const c=ctx,F=MIR_FORME,x=lp(-1.15,1.15,u)*s;c.save();c.beginPath();F.forEach((p,i)=>i?c.lineTo(p[0]*s,p[1]*s):c.moveTo(p[0]*s,p[1]*s));c.closePath();c.clip();
+function passante(s,st){const u=st.u/EZ.passe[2];if(u<=0||u>=1)return;const c=ctx,F=RPR.P,x=lp(-1.15,1.15,u)*s;c.save();c.beginPath();F.forEach((p,i)=>i?c.lineTo(p[0]*s,p[1]*s):c.moveTo(p[0]*s,p[1]*s));c.closePath();c.clip();
   c.fillStyle='rgba(196,246,230,.62)';c.fillRect(-2*s,-2*s,4*s,4*s);c.fillStyle='#2a1650';c.beginPath();c.moveTo(x-.10*s,-.95*s);c.bezierCurveTo(x+.28*s,-.62*s,x+.34*s,-.1*s,x+.62*s,1.2*s);c.lineTo(x-.62*s,1.2*s);c.bezierCurveTo(x-.40*s,.1*s,x-.36*s,-.5*s,x-.10*s,-.95*s);c.fill();
   c.fillStyle='#8f78d2';c.beginPath();c.ellipse(x,-.28*s,.17*s,.21*s,0,0,TAU);c.fill();c.fillStyle='#dff6ff';c.beginPath();c.ellipse(x,-.27*s,.11*s,.05*s,0,0,TAU);c.fill();c.restore()}
 /* la même forme, plus grande, glisse dans la verrière du fond et regarde le Veilleur */
