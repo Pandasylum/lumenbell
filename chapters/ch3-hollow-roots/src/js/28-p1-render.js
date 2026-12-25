@@ -198,7 +198,6 @@ const VT1=mkTangle(111,[],{depth:1,dur:.4,wig:.18,keep:0,kidL:36,kidF:[.55],keep
 const VT1B=[[250,438],[330,436],[610,436],[900,438],[960,440]];
 const VT1F=mkTangle(119,[],{depth:1,dur:.4,wig:.14,keep:0,kidL:90,kidF:[.5,.78],keepArc:0,
   arcs:[[[-20,580],[70,280],[330,-50],86,.2,1.0],[[60,590],[130,420],[20,220],46,.35,.8],[[985,580],[900,270],[650,-50],86,.28,1.0],[[905,590],[850,420],[950,230],46,.42,.8]]});
-const VT1Fo={col:'#0b0e08',rim:'rgba(214,214,160,.34)',vc:'120,150,60'};
 /* la rage en cours ou qui vient de finir : sa série, son départ (st), sa sorte (r1, r2, fin), le départ du contre (cv) et son coup (hit), ou la fin d'une rage ratée (end) */
 function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
   if(c&&c.ser&&c.ser.rage){ser=c.ser;cv=c.t0;hit=c.t0+(ser.fin?P1.end.boom:P1.riposte.hitRage)}
@@ -208,13 +207,12 @@ function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
   if((hit!=null&&t>hit+V[2]+1.2)||(end!=null&&t>end+F[0]+F[1]))return null;
   let k=RGs(RGp(t-st,V[0],V[1]));if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
   return{ser,kind,st,cv,hit,fade,vk:Math.min(1,k*fade)*(kind==='fin'?1.2:1)}}
-const rageBurn=R=>b=>{if(R.cv==null)return 0;const v=TN-R.cv;return R.kind==='fin'?(v<.8?0:RGc((v-.8-b.t0*.4)/.5,0,1.5)):(v<.7?0:RGc((v-.7-b.t0*.55)/.32,0,1.5))};
 /* sous la bande : le voile, la cloche fêlée de la tour (procession), les ronces du fond */
 function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tangle[R.kind],fall=R.hit!=null&&t>R.hit?t-R.hit:null;
   RG.veil(X,R.vk);
   if(R.kind==='r2')for(const q of[.1,.55]){const u=lt-q;for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;LB.fx.onde(X,TOWER[0],TOWER[1],14+v*60,14+v*60,v,4.5,OND_G,k*1.7)}}
   X.save();X.globalAlpha*=R.fade;
-  drawTangle(X,VT1,g,{col:'#28321f',rim:'rgba(214,214,160,.36)',rg:.2+.3*Math.min(1,R.vk)*(R.kind==='r1'?.6+.4*beat(t):1),burn:rageBurn(R),fall});
+  RONCES.peint(X,VT1,1,g,{rg:.6*Math.min(1,R.vk),v:R.cv==null?null:t-R.cv,fin:R.kind==='fin',fall});
   if(fall==null||fall<.8)VT1B.forEach(([x,y],i)=>{const k=RGe(RGc(g*1.6-i*.1,0,1));if(k<=0)return;X.fillStyle='#161a12';X.beginPath();X.ellipse(x,y+2,20*k,7*k,0,Math.PI,0);X.fill()});   /* le pied de chaque ronce : terre soulevée */
   X.restore();if(R.kind!=='r1')RG.dim(X,R.vk)}
 /* devant la bande, avant le Veilleur : la nuit sur les égarés (rage 1), les ronces de la rage 1 et du Semis, la racine qui pousse les villageois des rages */
@@ -225,7 +223,7 @@ function rageMid(t){const R=rageOf(t);if(R&&R.kind==='r1')RG.dim(X,R.vk);
       racinePousse(X,P,14,4)}}}
 /* par-dessus le Veilleur : les deux énormes ronces du premier plan */
 function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.fade;
-  drawTangle(X,VT1F,t-R.st+RGT.tangle[R.kind],Object.assign({rg:.25*Math.min(1,R.vk),burn:rageBurn(R),fall:R.hit!=null&&t>R.hit?t-R.hit:null},VT1Fo));X.restore()}
+  RONCES.peint(X,VT1F,2,t-R.st+RGT.tangle[R.kind],{gros:1,rg:Math.min(1,R.vk),v:R.cv==null?null:t-R.cv,fin:R.kind==='fin',fall:R.hit!=null&&t>R.hit?t-R.hit:null});X.restore()}
 /* une ronce du Semis : un seul signe, la poche de sève sous la ronce qui vient (groundTell), puis la ronce jaillit et culmine au coup */
 /* rage 1 (proposition de Kevin, 14 déc. 2026) : une seule ronce plantée au sol monte en colimaçon pendant la préparation, puis sa tête lance à chaque coup
    une épine (ou la rose : ne rien faire) qui vole une pulsation et arrive pile au coup. Un seul projectile en vol à la fois ; aucune annonce au sol. */
@@ -398,6 +396,7 @@ function drawScene(ctx2,now){FILM=film3(now);ZG=ZE=1;
   else if(S.ph===3){D3.draw(X,now)}
   else{bandIds(now);ov=enFin(1)?FIN1.ov(now):bossOv(now);
   drawBack(now);const Ld=FILM&&FILM.heroDerriere&&FILM.heroDerriere()?drawHero(now):null;   /* gros plan : son bras passe devant le Veilleur */
+  if(enFin(1))ONDEF.arriere(now);
   {const u=GC3.u('egares',now),fn=()=>drawBoss(now,ov,actors(now));if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
   rageMid(now);const L=Ld||drawHero(now);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}

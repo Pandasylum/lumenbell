@@ -281,14 +281,11 @@ const counterP1=(u,L,ult,pend)=>{const Q=SL[LD],tg=[Q.x-14,Q.y-200*Q.s],hit=ult?
 const drawEnd=(t,L)=>{if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;counterP1(u,L,true);
   if(u>E.channel-.25&&u<E.boom){const v=cl((u-E.channel)/(E.boom-E.channel)),r=lerp(E.r0,E.r1,ez(v)),n=LB.lowMem?9:18;
     for(let i=0;i<n;i++){const z=((i*.618)%1)*.55,q=(u-E.channel+.25-z)/.75;if(q<=0||q>=1)continue;const a=-Math.PI*(.04+.92*((i*.381)%1)),R=r+230,f=y=>{const w=a+(1-y)*.55*(i%2?1:-1),rr=R*(1-y)+6;return[L[0]+Math.cos(w)*rr,L[1]+Math.sin(w)*rr*.8]},e=q*q*.7+q*.3;feu(y=>f(y)[0],y=>f(y)[1],Math.max(0,e-.24),e,1.1,t+i,TR.fort)}
-    if(v>0){const sh=Math.sin(t*50)*2*v;X.save();X.translate(HXF+sh,HYF);/* dôme : une paroi de lumière, bord qui ondule comme une flamme */
-      const paroi=(R,w,col,a)=>{X.globalAlpha=a;X.fillStyle=col;X.beginPath();const N=72;for(let i=0;i<=N;i++){const b=Math.PI+i/N*Math.PI,o=R+w*(.6+.28*Math.sin(i*.62+t*14)+.12*Math.sin(i*1.1-t*19))*Math.sin(i/N*Math.PI*.96+.06);i?X.lineTo(Math.cos(b)*o,Math.sin(b)*o):X.moveTo(Math.cos(b)*o,Math.sin(b)*o)}for(let i=N;i>=0;i--){const b=Math.PI+i/N*Math.PI,o=R-w*.5;X.lineTo(Math.cos(b)*o,Math.sin(b)*o)}X.closePath();X.fill()};
-      X.globalAlpha=.1*v;X.fillStyle='#ffc65a';X.beginPath();X.arc(0,0,r,Math.PI,0);X.closePath();X.fill();paroi(r,20*v+4,'#c9601c',.75*v);paroi(r,12*v+3,'#ffae2a',.9*v);paroi(r,5*v+1.4,'#fff6d8',v);X.restore();
+    if(v>0){ONDEF.bouclier(r,v,t);
       for(let i=0;i<10;i++){const q=(u*1.4+i*.1)%1,a=Math.PI*(1+((i*.381)%1));goutte(X,HXF+Math.cos(a)*(r+4),HYF+Math.sin(a)*(r+4)-30*q,-Math.PI/2,6*(1-q)*v,.9)}}}
-  if(u>=E.boom&&u<E.boom+1.6){const v=u-E.boom,R=E.r1+E.speed*v,z=1-sm(v/1.1);
+  if(u>=E.boom&&u<E.boom+1.6){const v=u-E.boom;
     /* l'onde : un mur de flammes qui balaie le bois, l'anneau au-dessus, la terre qui saute */
-    if(z>0&&R<1500){X.save();const N=60;for(let k=0;k<3;k++){const rr=R-k*56,w=(46-k*12)*z;if(rr<=0)continue;for(const [m_,col,a]of[[1,'#b5521a',.6],[.62,'#ffae2a',.85],[.26,'#fff6d8',1]]){X.globalAlpha=a*z*(1-k*.24);X.fillStyle=col;X.beginPath();for(let i=0;i<=N;i++){const b=Math.PI+i/N*Math.PI,o=rr+w*m_*(.55+.33*Math.sin(i*.7+k+t*17)+.12*Math.sin(i*1.3-t*23));i?X.lineTo(HXF+Math.cos(b)*o,HYF+Math.sin(b)*o*.62):X.moveTo(HXF+Math.cos(b)*o,HYF+Math.sin(b)*o*.62)}for(let i=N;i>=0;i--){const b=Math.PI+i/N*Math.PI,o=rr-w*m_*.7;X.lineTo(HXF+Math.cos(b)*o,HYF+Math.sin(b)*o*.62)}X.closePath();X.fill()}}
-      const xf=HXF+R*.92;for(let i=0;i<9;i++){const x=xf-i*34;if(x>1040||x<HXF+40)continue;flammeA(X,x,HYF+26-i*3,26*z,(170-i*15)*z*(.8+.25*Math.sin(t*21+i*2)),46,t*15+i,.95)}X.restore()}
+    ONDEF.onde(v,E,t);
     for(let i=0;i<2;i++)onde(X,HXF,HYF+4,900,.16,(v-i*.2)/1,.8);rayons(X,[HXF+44,HYF-96],v/.45,170,13,123,['#f2a43a','#fffbea']);braisesV(X,[HXF+80,HYF-90],v/1.6,44,520,123,true,HYF+6)}
   if(u>E.glas&&u<E.glas+5){const v=u-E.glas,tb=TOWER;for(let i=0;i<3;i++)onde(X,tb[0],tb[1],66,1,(v-i*E.ecart)/1.4,.9)}};
 /* pièces des sorts, cuites d'avance pendant l'entrée (EG.amorce) */

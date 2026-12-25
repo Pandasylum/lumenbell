@@ -245,3 +245,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C5 : le Veilleur guide son esprit dans les douze contres de rage et d'ultime, 0,08 s avant lui, puis contrecoup (validé en essai, étendu) · docs/decisions/2026-12-25-c5-veilleur-guide.md
 - 2026-12-25 · C4 : défauts visibles repris, aileron, dalles brisées, annonce des crevasses, givre et glace de l'intro (validé) · docs/decisions/2026-12-25-c4-visibles.md
 - 2026-12-25 · C2 : défauts visibles repris, eau, cloches du gouffre, faisceau, bras et matière du Phare, ombre de l'Ancien, éclats de la salle (validé) · docs/decisions/2026-12-25-c2-defauts.md
+- 2026-12-25 · C3 : défauts visibles repris, bras du chef, ronces en feu, onde du dernier contre, cloche de l'intro (validé) · docs/decisions/2026-12-25-c3-visibles.md
