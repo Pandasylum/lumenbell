@@ -22,7 +22,7 @@ function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id
   p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
-function saute(t,d){const F=S.f,p=F.p,P=copie(p.f(hor()));F.t0=gt-t;p.lie={P,t0:t,d:d||.12};F.sons=F.sons.filter(s=>s[1]>=t-.05)}
+function saute(t,d){const F=S.f,p=F.p,P=copie(p.f(hor())),d0=gt-t-F.t0;F.t0+=d0;for(const g of F.G)if(g.h){g.h.a+=d0;g.h.b+=d0}/* les tenirs suivent l'horloge */p.lie={P,t0:t,d:d||.12};F.sons=F.sons.filter(s=>s[1]>=t-.05)}
 /* ---------- tour du boss ---------- */
 function tour(){const F=S.f,T=F.T,n=LB.rageState.check(S,seuils(),true);F.ok=F.parf=F.vises=0;F.rate=false;
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;F.file=[];F.grand=3;crie();return lance(T.fin)}
@@ -41,7 +41,7 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';F.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;F.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir'&&t>=x.a-COMBAT.attaque)LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel)F.cast=gt}else{rateC(g);if(S.mode!=='play')return}}
@@ -62,7 +62,7 @@ function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but
 function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
   if(F.grand===0&&!F.rate&&dernier()){const o=F.G.find(g=>g.k==='ouv');if(o&&o.res==='rate'){F.p.manque=1;repos(LB.recup('rate',F.T.sorts[F.id].poids),.4);return}}
   const reste=F.G.filter(g=>!g.res&&(g.k!=='ouv'||!F.rate&&dernier()));if(reste.length)return;
-  const fin=Math.max(...F.G.filter(g=>g.k!=='ouv').map(g=>g.res==='rate'&&g.k==='mart'?t:g.k==='mart'?0:g.t));
+  const fin=Math.max(...F.G.filter(g=>g.k!=='ouv').map(g=>g.k==='mart'?g.fin||0:g.t));
   if(!F.rate&&dernier()){const K=p.K0;if(!F.G.some(g=>g.k==='ouv')&&t>=K.t-.02)riposte();return}
   if(!dernier()){if(t>=fin+COMBAT.souffle)lance(F.file.shift());return}
   if(t>=fin+COMBAT.rate)repos(LB.recup('rate',F.grand?null:F.T.sorts[F.id].poids)-COMBAT.rate)}
