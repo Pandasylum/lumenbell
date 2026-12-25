@@ -75,6 +75,7 @@ Kevin, sur les contres du C1 au C4, appliqué au C5 : « Il manque les versions 
 
 - Les boutons des rages 2 sont visibles en toute difficulté et passent la planche en Difficile.
 - Rien ne vole seul : la barre du géant laboure la dalle au lieu de voler (II) ; les plaques de l'ultime retombent d'un trait (III).
-- III, rage 1 de Cendre-Argent : la grande lame laisse une fente dans le plastron, gardée jusqu'à l'ultime, où le plastron s'ouvre.
+- III, rage 1 de Cendre-Argent : la grande lame laisse une fente dans le plastron, gardée jusqu'à l'ultime, où le plastron s'ouvre ; le même trait fend l'épaulière proche, que sa main ne cache jamais, et y reste jusqu'à la fin.
+- III, rage 2 à deux (Difficile) : la dernière dalle arrache la cubitière du géant ; le bras ne tient plus que par deux tiges et un axe de fer, jusqu'à la fin. En Normal, la lumière de la rage 1 fait sauter ce même coude.
 - En Normal, le heaume de Cendre-Argent se fend à l'ultime et le bâton du vieil homme casse à la rage 1 à deux ; en Difficile, c'est à la rage 2. L'état de fin de phase est le même.
 - II : le vieil homme assis garde sa manche arrachée et le verre fêlé de sa lanterne.
