@@ -66,19 +66,19 @@ function cercle(c){const A=(r,h)=>{const L=[];for(let i=0;i<=72;i++)L.push(Q(i/7
 let CE=null;
 const cuit=n=>CV[n]||(CV[n]=LB.cacheLayer(400,110,x=>{x.translate(-270,20);verre(x,n)},{k:2}));
 return{n:null,d:-1,CASSE:.17,PAN:pan,P,Q,R0,H1,fond,cuit,cercle:c=>c.drawImage(CE||(CE=LB.cacheLayer(440,130,x=>{x.translate(-250,30);cercle(x)},{k:2})),250,-30,440,130),roue,
-  haut(c,t,k,ab,R){/* sans planche de sort pour dire où elle en est, elle suit la chambre : entière, ou crevée avec elle */const d=this.d,n=this.n==null?ab?3:0:this.n,z=ab&&n>=3;c.drawImage(cuit(n),270,-20,400,110);const e=d>=this.CASSE&&d<this.CASSE+1.2?d-this.CASSE:-1,dy=e<0?0:-7*Math.exp(-e*4)*Math.cos(e*30);roue(c,t,z,R,dy);this.cercle(c)}}})();
+  haut(c,t,k,ab,R){/* sans planche de sort pour dire où elle en est, elle suit la chambre : entière, ou crevée avec elle */const d=this.d,n=this.n==null?ab?3:0:this.n,z=ab&&n>=3;c.drawImage(cuit(n),270,-20,400,110);const e=d>=this.CASSE&&d<this.CASSE+1.2?d-this.CASSE:-1,dy=e<0?0:-7*Math.exp(-e*4)*Math.cos(e*30);roue(c,t,z,R,dy);this.cercle(c);/* le jour passe derrière le fer : la verrière brisée repeint la roue et le cercle par-dessus son faisceau */this.fer=x=>{roue(x,t,z,R,dy);this.cercle(x)}}}})();
 K5.R.bois5=['#100e10','#211d1e','#393233','#574d4b','#7f736e','#b0a49b'];
 const S3=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece,etoffe,nappe,chaine}=K5,D=D5,{W,H,GY,AI}=D,V=[470,312];let F=null,A=null,CH=null,LIT=null;
 const BX=[[560,54],[700,66],[840,54]],baie=i=>D.ogive(BX[i][0],BX[i][1]-(i===1?4:0),i===1?152:176,338,i===1?62:52);
 function ciel(c){c.fillStyle=lg(c,0,90,0,340,[[0,'#a3acb1'],[.5,'#dcdfdc'],[1,'#fbfbf4']]);c.fillRect(-AI,60,1300,300);B(c,null,[480,90,440,170],60,'rgba(240,242,242,.34)',3,-.08,120,13);B(c,null,[480,90,440,170],40,'rgba(108,114,124,.3)',5,-.08,130,12);
   /* crêtes sous la neige grise */for(const [y,v,s] of [[262,.72,4],[288,.6,9],[312,.46,15]]){const r=rn(s),L=[[470,350]];for(let x=470;x<940;x+=22)L.push([x,y+Math.sin(x*.021+s)*13-r()*15]);L.push([940,350]);poly(c,L,T('pierre',v));brise(c,L.slice(1,-1),T('cendre',1,.85),1.8)}
   /* la tour VI, très loin : son violet est une piqûre */{const x=548,y=276;poly(c,[[x-5,y],[x-3.4,y-38],[x-5,y-41],[x,y-62],[x+5,y-41],[x+3.4,y-38],[x+5,y]],T('pierre',.4));c.fillStyle='#8f7ac0';c.fillRect(x-1.6,y-45,3.2,5);D.brume(c,x,y-42,15,15,.6,'150,126,200')}}
-function fond(c){c.fillStyle='#0f1016';c.fillRect(-AI,0,1300,H);const T0=[0,1,2].map(baie);
+/* nu : le mur seul, avant les meubles ; il sert à repeindre ce que l'étagère cachait */function fond(c,nu){c.fillStyle='#0f1016';c.fillRect(-AI,0,1300,H);const T0=[0,1,2].map(baie);
   /* mur du fond et pans de côté */
   const lum=(x,y)=>.11+.07*Math.exp(-Math.pow((x-470)/330,2)),mu=q=>D.mur(c,[118,60,854,340],T0,31,72,q,8,{});
   D.pan(c,[[-AI,-60],[118,70],[118,398],[-AI,486]],4.4,10,(u,v)=>.07+.1*u,5,{an:.2,pf:1.4,bruit:.06});D.pan(c,[[972,70],[W+AI,-10],[W+AI,440],[972,398]],2.6,10,(u,v)=>.2-.1*u,6,{an:-.2,bruit:.06});mu(lum);
   /* la grande lanterne découpe un cône d'argent sur le mur du fond */D.eclat(c,[[296,60],[640,60],[800,400],[136,400]],()=>mu((x,y)=>.45-.1*(y/400)));D.eclat(c,[[336,60],[600,60],[716,400],[220,400]],()=>mu((x,y)=>.92-.34*Math.pow(y/400,1.2)-.12*Math.pow((x-468)/220,2)));
-  B(c,null,[118,60,854,340],40,T('pierre',0,.2),11,1.5,70,5);B(c,null,[230,70,480,300],26,T('cendre',1,.16),12,1.4,60,4);
+  B(c,null,[118,60,854,340],40,T('pierre',0,.2),11,1.5,70,5);B(c,null,[230,70,480,300],26,T('cendre',1,.16),12,1.4,60,4);if(nu)return;
   /* plinthe */poly(c,[[118,384],[972,384],[972,400],[118,400]],T('bois5',.16));poly(c,[[118,384],[972,384],[972,388],[118,388]],T('bois5',.6));
   /* étagère du chevet : bocaux, livres, linge plié ; échelle qui monte à la lanterne */
   {const e=(x0,x1,y)=>{c.fillStyle='rgba(5,6,11,.45)';c.fillRect(x0+4,y+8,x1-x0,9);poly(c,[[x0,y],[x1,y],[x1,y+8],[x0,y+8]],T('bois5',.3));poly(c,[[x0,y],[x1,y],[x1,y+2.4],[x0,y+2.4]],T('bois5',.95));for(const x of [x0+10,x1-14]){poly(c,[[x,y+8],[x+5,y+8],[x+5,y+24]],T('bois5',.14))}};
@@ -151,7 +151,7 @@ function casse(c){
   for(const i of [0,1,2])baieCassee(c,i);
   trumeau(c);fentesMur(c,[[[[510,240],[462,180],[448,96]],7],[[[510,300],[450,280],[400,300],[340,330]],6],[[[510,350],[460,360],[440,394]],5],[[[500,140],[520,96]],5],[[[890,200],[930,170],[954,100]],6],[[[890,290],[936,310],[962,370]],6]],[[470,222],[456,112],[462,312],[944,168],[944,330],[462,372]]);
   /* l'étagère : une console a lâché. La planche pend, les livres sont par terre, au pied du lit */
-  {c.save();c.beginPath();c.rect(322,138,118,70);c.clip();const mu=()=>D.mur(c,[118,60,854,340],[0,1,2].map(baie),31,72,(x,y)=>.92-.34*Math.pow(y/400,1.2)-.12*Math.pow((x-468)/220,2),8,{});mu();/* les mêmes salissures que le mur autour */B(c,null,[118,60,854,340],40,T('pierre',0,.2),11,1.5,70,5);B(c,null,[230,70,480,300],26,T('cendre',1,.16),12,1.4,60,4);c.restore();
+  {c.save();c.beginPath();c.rect(322,138,118,70);c.clip();fond(c,1);TOIT.sourd(c);c.restore();
     /* à droite : l'empreinte de la console arrachée, deux trous de cheville et un éclat de pierre en moins */poly(c,[[418,184],[428,182],[431,196],[427,207],[420,203]],T('pierre',.3));poly(c,[[418,184],[421,186],[423,202],[420,203]],T('pierre',.14));for(const y of [189,199]){c.fillStyle=T('pierre',.03);c.beginPath();c.ellipse(425,y,1.7,2.1,0,0,TAU);c.fill()}
     /* à gauche : la console tient, la planche s'est rompue net au-dessus d'elle ; le bout qui reste penche, deux livres couchés dessus */
     c.fillStyle='rgba(5,6,11,.42)';poly(c,[[332,187],[372,191],[368,200],[332,196]],'rgba(5,6,11,.42)');poly(c,[[337,186],[343,186],[343,205],[337,198]],T('bois5',.14));poly(c,[[337,186],[339,186],[339,200],[337,198]],T('bois5',.6));
