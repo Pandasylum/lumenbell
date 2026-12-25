@@ -206,4 +206,4 @@ const pFin=()=>{const ch=2.2,V=LEV,s0=.86,dort={hx:826.6,hy:402,s:s0,rot:0,bas:0
 const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],K:[[0,{...PO.garde,x:240}]],sansV:1,sansA:1,sol(c){pansAuSol(c,1,[472,HY+17]);pansAuSol(c,2,[752,HY+19])},mil(c,t,X){[0,1,2].forEach(i=>AV.draw(c,AV.voute(Object.assign(base0(),{x:200+i*235,bl:i,lant:i>1?.8+.15*Math.sin(t*11)*Math.sin(t*3.1):1}),i),t+3+i*.7,{}))}});
 
 const PLANS=[pEntree,pBaton,pChaine,pVague,pRass,pManque,pRage1,pUltime,pRelais,pRage2,pBless,pFin];
-return{AG,AV,init(){DZ.init();AG.init();AV.init();DV.init();S1.init()},__proto__:fabrique(PLANS,NOTES,rendre,null,'p1',{baton:{f:pBaton},chaine:{f:pChaine},vague:{f:pVague,tenir:1},rassemblee:{f:pRass,tenir:1}},protege)};
+return{AG,AV,init(){DZ.casse=ESPRIT.on?1:0;DZ.init();AG.init();AV.init();DV.init();S1.init()},__proto__:fabrique(PLANS,NOTES,rendre,null,'p1',{baton:{f:pBaton},chaine:{f:pChaine},vague:{f:pVague,tenir:1},rassemblee:{f:pRass,tenir:1}},protege)};

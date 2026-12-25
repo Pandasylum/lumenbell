@@ -1925,7 +1925,7 @@ return{R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,lant
    Un chevalier de l'ordre devenu géant : armure sombre et brûlée, la même que celle du Veilleur (capuche, heaume en T, épaulières, tabard), cendre claire sur les arêtes,
    poitrine éventrée où pend sa lanterne vide, collier de fer, barre sur l'épaule, cape de cendre qui part en lambeaux.
    Repère : origine entre les pieds, il regarde à gauche. k = 0 le Désenchaîné, 1 = Cendre-Argent (même corps, plaques soulevées par le Lumen). */
-const DZ=(()=>{const {T,piece,croute,etoffe,galon,nappe,depot,lanterne,chaine,volume,bz,lp,cl,rn,lg,poly,B,lisse,ligne,brise,TAU}=K5,kM=m=>Math.min(LB.dpr,m||2),P2=d=>new Path2D(d);
+const DZ=(()=>{const {T,piece,croute,etoffe,galon,nappe,depot,lanterne,chaine,volume,bz,lp,cl,rn,lg,poly,B,lisse,ligne,brise,TAU}=K5,kM=m=>Math.min(LB.dpr,m||2),P2=d=>new Path2D(d),PI=Math.PI;
 const seg=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1]),u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
   return{d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`,at,bb:[Math.min(A[0],Z[0])-wm,Math.min(A[1],Z[1])-wm,Math.abs(A[0]-Z[0])+2*wm,Math.abs(A[1]-Z[1])+2*wm]}};
 /* DK : acier plus sombre quand le Lumen l'éclaire de l'intérieur ; gardé dans la recette de chaque calque */
@@ -1936,7 +1936,15 @@ const fen=(c,L,w)=>{ligne(c,L,T('acier',.01),w||2.2);ligne(c,L.map(q=>[q[0]-.5,q
 const clou=(c,L)=>{for(const [x,y] of L){c.fillStyle=T('acier',.02);c.beginPath();c.arc(x+.7,y+.9,3.2,0,TAU);c.fill();c.fillStyle=T('laiton',.55);c.beginPath();c.arc(x,y,2.4,0,TAU);c.fill();c.fillStyle=T('laiton',1);c.fillRect(x-1.2,y-1.4,1.2,1.2)}};
 /* fissure : creux noir ; ou Lumen qui passe */
 const dans=(c,d,f)=>{c.save();c.clip(new Path2D(d));f();c.restore()};
-const fis=(c,L,k,w)=>{w=w||2.4;if(k){brise(c,L,T('argent',.45,.38),w*2.8);brise(c,L,T('argent',.75),w*1.25);brise(c,L,'#ffffff',w*.5)}else{brise(c,L,T('acier',0),w);brise(c,L.map(q=>[q[0]-.8,q[1]+1.3]),T('cendre',.8,.6),.9)}};
+/* une tôle fendue pour de vrai : la fente s'ouvre au milieu, meurt aux deux bouts, un éclat manque ; on voit la tranche de la lèvre basse, le creux derrière, et le métal qui rebique. k : le Lumen brûle derrière */
+const fente=(c,L,k,w)=>{w=(w||2.4)*(k?1.3:1.15);const P=[],n=3,tt=L[L.length-1];/* une fêlure de métal file, elle ne fait pas de zigzag */{const m=L.length-1;L=L.map((q,i)=>{const u=i/m,k=i%2?.62:.45;return[lp(q[0],lp(L[0][0],tt[0],u),k),lp(q[1],lp(L[0][1],tt[1],u),k)]})}const sens=-(tt[1]-L[0][1])*.6+(tt[0]-L[0][0])*.8<0?-1:1;for(let i=0;i<L.length-1;i++)for(let j=0;j<n;j++){const u=j/n,[A,Z]=[L[i],L[i+1]],e=j?Math.sin(i*5.1+j*2.7)*w*.2:0,l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1;P.push([lp(A[0],Z[0],u)-(Z[1]-A[1])/l*e,lp(A[1],Z[1],u)+(Z[0]-A[0])/l*e])}P.push(L[L.length-1]);
+  const m=P.length-1,G=[],D=[],ec0=Math.round(m*.42);let N=[];P.forEach((q,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(m,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;const nx=-(b[1]-a[1])/l*sens,ny=(b[0]-a[0])/l*sens;N.push([nx,ny]);const o=w*1.25*Math.pow(Math.sin(PI*(.06+.94*i/m)),.75)*(.9+.2*Math.sin(i*2.9))*(i===m||!i?.1:1),g=i===ec0?w*1.1:0;G.push([q[0]-nx*o*.5,q[1]-ny*o*.5]);D.push([q[0]+nx*(o*.55+g),q[1]+ny*(o*.55+g)])});
+  const bande=(A,d,f)=>{c.fillStyle=f;c.beginPath();A.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));for(let i=m;i>=0;i--){const z=d*Math.sin(PI*i/m);c.lineTo(A[i][0]+N[i][0]*z,A[i][1]+N[i][1]*z)}c.fill()};
+  /* le métal s'enfonce vers la fente en haut, se relève en bas */bande(G,-w*2.6,T('acier',.0,k?.26:.3));bande(D,w*2.2,k?T('argent',.7,.22):T('acier',.8,.2));
+  const tr=()=>{c.beginPath();G.concat(D.slice().reverse()).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};tr();c.fillStyle='#040407';c.fill();c.save();tr();c.clip();if(k){c.fillStyle=T('argent',.97);c.fill();bande(G,w*.55,T('fer',.04,.9))}
+  /* tranche de la lèvre basse */const J=D.map((q,i)=>[q[0]-N[i][0]*w*.62-w*.12,q[1]-N[i][1]*w*.62]);for(let i=0;i<m;i++){const h=(N[i][0]*.5+N[i][1]*.85+1)/2;poly(c,[D[i],D[i+1],J[i+1],J[i]],T('acier',(k?.5:.3)+.5*h*(i%2?1:.8)))}c.restore();
+  /* arête vive, seulement où la lèvre regarde le jour */for(let i=1;i<m-1;i++)if(N[i][1]>.25)ligne(c,[D[i],D[i+1]],T('acier',.95,.55+.35*(i%2)),.8)};
+const fis=(c,L,k,w)=>{w=w||2.4;if(DZ.casse)return fente(c,L,k,w);if(k){brise(c,L,T('argent',.45,.38),w*2.8);brise(c,L,T('argent',.75),w*1.25);brise(c,L,'#ffffff',w*.5)}else{brise(c,L,T('acier',0),w);brise(c,L.map(q=>[q[0]-.8,q[1]+1.3]),T('cendre',.8,.6),.9)}};
 /* croûte de cendre : écailles claires posées sur les arêtes hautes */
 const ecailles=(c,L,s,seed)=>{const r=rn(seed);for(const [x0,y0,x1,y1,n] of L)for(let i=0;i<n;i++){const u=(i+r())/n,x=lp(x0,x1,u),y=lp(y0,y1,u)+(r()-.3)*s*1.5,z=s*(.5+r()*.8),a=Math.atan2(y1-y0,x1-x0)+(r()-.5)*.7;c.save();c.translate(x,y);c.rotate(a);poly(c,[[-z,z*.35],[-z*.8,-z*.4],[z*.1,-z*.6],[z,-z*.2],[z*.8,z*.45],[-z*.1,z*.6]],T('cendre',.32));poly(c,[[-z,z*.2],[-z*.8,-z*.45],[z*.1,-z*.65],[z,-z*.25],[z*.6,z*.1],[-z*.2,z*.2]],T('cendre',.6+.26*r()));c.restore()}};
 /* geste rare : 0, monte à 1 puis revient, tous les P s à partir de d, pendant l s */
@@ -2093,7 +2101,7 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   if(!o.dort){const P=TAU/1.15,u=((t-1.5)%P+P)%P/2.6;if(u<1)for(let i=0;i<7;i++){const w=cl(u*1.35-i*.05);if(w<=0||w>=1)continue;const r=2+w*(9+i*1.3);const X=-104-w*(34+i*7),Y=-298+i*2.4-w*i*2+w*w*10,R=r*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),q=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${q},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${q},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=1;
   /* cendre qui coule des plaques, par filets */for(let i=0;i<4;i++){const g=tic(t,6.2+i*1.3,i*1.9,2.2);if(g<.02)continue;const X=[-138,48,148,-30][i],Y=[-262,-262,-176,-168][i]+b;c.fillStyle=k?T('argent',.86,.7*g):T('cendre',.7,.6*g);for(let j=0;j<9;j++){const w=((t*.9+j/9)%1);c.beginPath();c.arc(X+Math.sin(j*4+t)*2.4-w*5,Y+w*w*70,1.5*(1-w)+.4,0,TAU);c.fill()}}}
   if(o.tri&&o.tri<3)c.restore();c.restore()}
-return{J,Q,PRISE,LANG,NB,prep,pl,fen,clou,ecailles,calc,jambe,bas,cape,mainPrise,mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),tic,init,draw,seg,cale,pose,fis,NB}})();
+return{casse:0,fente,J,Q,PRISE,LANG,NB,prep,pl,fen,clou,ecailles,calc,jambe,bas,cape,mainPrise,mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),tic,init,draw,seg,cale,pose,fis,NB}})();
 
 /* L'Argenté : dernier gardien, vieux et vivant. La même tenue que le Veilleur, usée et déteinte ; capuche tombée, visage nu. Origine aux pieds, il regarde à gauche.
    Il lève sa lanterne d'une main et barre le passage de l'autre avec son bâton. Hauteur : environ 180. */
@@ -3235,7 +3243,7 @@ AVANT5.chaine={dur:2.6,
     if(d>=0){KC5.braises(c,P[0]-20,P[1],d,60,560,14,-.25,2.2,1.1);for(let i=0;i<9;i++){const z=H2(i,22),x=P[0]+(120+260*z)*Math.min(d,1),y=P[1]+10-(120+90*H2(i,23))*d+520*d*d;if(y<HY+8&&d<1.2)CD.flocon(c,x,y,i+d*8,.8+.7*z)}CD.bouffee(c,P[0]+70,HY+6,d-.12,170,64,24,{vx:190,dur:1.3,n:24})}}};
 const APRES5={bras:C5F.bras,chaine:C5F.chaine};
 /* montre l'une ou l'autre version ; les plans sont à refaire, la chaîne ne suit pas le même chemin */
-const choixContre=n=>{ESPRIT.on=n;Object.assign(C5F,n?APRES5:AVANT5)};
+const choixContre=n=>{ESPRIT.on=n;/* la version gardée montre aussi l'armure telle qu'elle a été validée */if(!!DZ.casse!==!!n){DZ.casse=n?1:0;delete DZ.Q[0];DZ.prep(0);DV.init();for(const k in DOR)delete DOR[k]}Object.assign(C5F,n?APRES5:AVANT5)};
 
 /* ================= Les plans de la phase I ================= */
 const NOTES={
@@ -3445,7 +3453,7 @@ const pFin=()=>{const ch=2.2,V=LEV,s0=.86,dort={hx:826.6,hy:402,s:s0,rot:0,bas:0
 const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],K:[[0,{...PO.garde,x:240}]],sansV:1,sansA:1,sol(c){pansAuSol(c,1,[472,HY+17]);pansAuSol(c,2,[752,HY+19])},mil(c,t,X){[0,1,2].forEach(i=>AV.draw(c,AV.voute(Object.assign(base0(),{x:200+i*235,bl:i,lant:i>1?.8+.15*Math.sin(t*11)*Math.sin(t*3.1):1}),i),t+3+i*.7,{}))}});
 
 const PLANS=[pEntree,pBaton,pChaine,pVague,pRass,pManque,pRage1,pUltime,pRelais,pRage2,pBless,pFin];
-return{AG,AV,init(){DZ.init();AG.init();AV.init();DV.init();S1.init()},__proto__:fabrique(PLANS,NOTES,rendre,null,'p1',{baton:{f:pBaton},chaine:{f:pChaine},vague:{f:pVague,tenir:1},rassemblee:{f:pRass,tenir:1}},protege)};
+return{AG,AV,init(){DZ.casse=ESPRIT.on?1:0;DZ.init();AG.init();AV.init();DV.init();S1.init()},__proto__:fabrique(PLANS,NOTES,rendre,null,'p1',{baton:{f:pBaton},chaine:{f:pChaine},vague:{f:pVague,tenir:1},rassemblee:{f:pRass,tenir:1}},protege)};
 
 })();
 

@@ -22,4 +22,4 @@ fin2:"Proposé. Le coup le cabre, sa lame s'éteint et redevient barre, son geno
 blessures1:"Proposé. Genou cassé, il s'appuie sur sa barre et boite ; bâton brisé, le vieil homme se tient plus bas. L'épaulière et le dos ouverts de la phase II restent.",
 blessures2:"Proposé. Plastron ouvert ; heaume fendu sur le visage du vieil homme ; lame brisée. À chaque fois il se tient plus bas et lève la lame moins haut. Derrière lui, la silhouette s'efface, puis il n'y a plus personne."};
 const PLANS3=[pEntree3,pA1,pA2,pA3,pAM,pR1,pR2,pNais,pB1,pB2,pB3,pB4,pB5,pB6,pBM,pBR1,pBR2,pBRel,pBU,pFin3,pBl1,pBl2];
-return{init(){DZ.init();AG.init();CA.init();AV.init();AV.porte(2);/* le vieil homme assis ou couché garde ses blessures de la phase I */DV.init();GT.init();S3.init()},__proto__:fabrique(PLANS3,NOTES3,rendre3,null,'p3'),GT,barreDe};
+return{init(){DZ.casse=1;DZ.init();AG.init();CA.init();AV.init();AV.porte(2);/* le vieil homme assis ou couché garde ses blessures de la phase I */DV.init();GT.init();S3.init()},__proto__:fabrique(PLANS3,NOTES3,rendre3,null,'p3'),GT,barreDe};

@@ -23,4 +23,4 @@ AVANT5.chaine={dur:2.6,
     if(d>=0){KC5.braises(c,P[0]-20,P[1],d,60,560,14,-.25,2.2,1.1);for(let i=0;i<9;i++){const z=H2(i,22),x=P[0]+(120+260*z)*Math.min(d,1),y=P[1]+10-(120+90*H2(i,23))*d+520*d*d;if(y<HY+8&&d<1.2)CD.flocon(c,x,y,i+d*8,.8+.7*z)}CD.bouffee(c,P[0]+70,HY+6,d-.12,170,64,24,{vx:190,dur:1.3,n:24})}}};
 const APRES5={bras:C5F.bras,chaine:C5F.chaine};
 /* montre l'une ou l'autre version ; les plans sont à refaire, la chaîne ne suit pas le même chemin */
-const choixContre=n=>{ESPRIT.on=n;Object.assign(C5F,n?APRES5:AVANT5)};
+const choixContre=n=>{ESPRIT.on=n;/* la version gardée montre aussi l'armure telle qu'elle a été validée */if(!!DZ.casse!==!!n){DZ.casse=n?1:0;delete DZ.Q[0];DZ.prep(0);DV.init();for(const k in DOR)delete DOR[k]}Object.assign(C5F,n?APRES5:AVANT5)};

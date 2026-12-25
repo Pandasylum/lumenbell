@@ -32,3 +32,14 @@ Retours de Kevin (24 déc., 23 h 53 à 23 h 58, sur le C2) : « ça explose sans
 - Phase I, ultime : la lanterne de l'esprit cueille le vieil homme en remontant, le feu part à ce contact.
 - Gardés avec leur temps d'écart, parce qu'on voit la cause monter : la lumière qui descend dans l'armure jusqu'au genou (III, rage 1 à deux), le trait qui gonfle pendant que l'armure glisse (III, rage 1 de Cendre-Argent).
 - Colonne de jour : elle tombe sur le heaume, c'est lui qui se fend, et le corps plie.
+
+## Cassures réalistes (25 déc. 2026, 0 h 13 UTC)
+
+Kevin, sur l'Ancien du C2 : « que les cassures soit réaliste, pas une simple image moche dessus ». Appliqué au C5, à juger.
+
+- Une cassure n'est jamais une image posée sur le corps : la pièce manque, la silhouette change, on voit la tranche, la paroi d'en face et le creux.
+- Heaume : le coin du front a sauté avec son jonc de laiton et le bord de la capuche, de face comme de profil. Deuxième épaule : le quart du dehors est parti avec sa pointe. Plastron, tassettes, tabard : tranches et étoffe effilochée à la place des traits blancs.
+- Fêlures (avant-bras, main, buste) : de vraies fentes qui s'ouvrent au milieu et meurent aux bouts (`DZ.fente`). Lame de Cendre-Argent : des morceaux séparés, section taillée en facettes, des éclats manquent.
+- Le morceau qui vole est celui qui manque, découpé dans la même pièce (`morceauxG`, idée reprise du C6) ; il finit sur la dalle.
+- Mur de la phase III : des pierres parties, blocage visible au fond ; les fentes s'affinent en s'éloignant.
+- Les cinématiques, déjà validées, gardent leurs dessins (`DZ.casse` à 0) jusqu'à son avis. La version validée de la phase I reste identique.
