@@ -153,7 +153,7 @@ Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière pe
 | VI | The Breach | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
 | VII | The First Bell | Dénouement | La place du centre : le héros succède au Premier Lié |
  
-Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois perdues ; sacrifier en donne deux gardées et quatre perdues. Le menu peut montrer la Couronne : six points autour d'un septième, allumés, éteints ou fragiles. Sacrifier ébranle en plus la tour centrale : le sceau de la tour VII paraît plus fragile à l’image (jamais le choix de l’issue). **Une tour gardée est avec le héros, une tour perdue est à l'Umbryn** : au chapitre VII, la cloche d'une tour gardée repousse l'ombre et rend des forces au héros ; d'une tour perdue, l'Umbryn a gardé l'ombre du géant et s'en sert.
+Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois perdues ; sacrifier en donne deux gardées et quatre perdues. Le menu peut montrer la Couronne : six points autour d'un septième, allumés, éteints ou fragiles. Sacrifier ébranle en plus la tour centrale : le sceau de la tour VII paraît plus fragile à l’image (jamais le choix de l’issue). **Une tour gardée est avec le héros, une tour perdue est à l'Umbryn** : au chapitre VII, la cloche d'une tour gardée repousse l'ombre ; d'une tour perdue, l'Umbryn a gardé l'ombre du géant et s'en sert.
  
 ## 9. Les sept chapitres
  

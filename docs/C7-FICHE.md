@@ -537,7 +537,7 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 | | Tour gardée | Tour perdue |
 |---|---|---|
 | Lesquelles | I, III, et VI si on l'a scellée | II, IV, V, et VI si on l'a sacrifiée |
-| Phase III, parties 1 et 2 | sa cloche sonne une fois, repousse l'ombre et nous rend des PV | l'Umbryn a gardé l'ombre de son géant et lance une de ses attaques |
+| Phase III, parties 1 et 2 | sa cloche sonne une fois et repousse l'ombre, sans aucun soin | l'Umbryn a gardé l'ombre de son géant et lance une de ses attaques |
 | Partie 3 | son Veilleur vient, cloche et couleur pleine | son Veilleur vient aussi, en silence, couleur pâle |
 
 - **Les sept Veilleurs viennent toujours** en partie 3, et chacun nous rend nos PV en arrivant. On les a libérés dans la montée. Ce que l'Umbryn garde, c'est l'ombre du géant, jamais le Veilleur.
@@ -554,9 +554,9 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 | 1, le Premier possédé | l'Ancien de Rouille, le Scribe de givre | I |
 | 2, ensemble | le Désenchaîné, et le souffle du Dragon si la VI est perdue | III, et VI si elle est gardée |
 
-- **PV rendus** : 1 par cloche, sans dépasser le maximum. C'est le seul soin de ces deux parties : il se mérite sans offrir le combat.
+- **Ce que fait la cloche** : elle arrête net une attaque de l'Umbryn, qui se défait avant de nous toucher. **[DÉCIDÉ]** Elle ne rend aucun PV : il n'y a pas de soin dans les parties 1 et 2.
 - **Quelle attaque** : une seule par géant, la plus reconnaissable, avec le geste de son chapitre.
-- **Quand** : une cloche sonne après un contre réussi, jamais pendant une annonce, pour ne pas couvrir le son qui prévient.
+- **Quand** : la cloche sonne pendant que l'attaque arrive, une seule fois. L'attaque arrêtée ne compte ni comme un raté ni comme un contre.
 - **VI perdue, combat plus dur** : une attaque de plus et une cloche de moins. Le jeu ne le dit pas.
 - Si on a sacrifié, le sceau du centre paraît plus fragile sur les plans de la fin, comme le demande le lore.
 
