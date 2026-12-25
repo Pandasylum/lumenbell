@@ -19,8 +19,8 @@ const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
   const num=new WeakMap();let N=0;const cle=R=>R.map(r=>num.get(r)||(num.set(r,++N),N)).join('.'),uns=new Map(),un=(k,f)=>uns.get(k)||(uns.set(k,f()),uns.get(k)),restes=(F,id)=>F.T.restes?F.T.restes(F.et,id,S.part,F.bl):[];
   const base=ph=>{LB.mem.use('plans6-'+ph);if(pret!==ph){if(pret)libere();C6.init(ph);pret=ph;sc=0}},
   /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
-    scenes=ph=>{base(ph);if(sc!==ph){for(const _ of C6.scenes());sc=ph}},rend=ph=>{if(sc){sc=0;C6.rend(ph)}},
-    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes();sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
+    scenes=ph=>{base(ph);if(sc!==ph){for(const _ of C6.scenes(ph));sc=ph}},rend=ph=>{if(sc){sc=0;C6.rend(ph)}},
+    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes(ph);sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
   return{base,scenes,rend,avance,vide,un,get(ph,nom,F){base(ph);const id=nom==='repos'&&F.T.repos||nom,f=S.dk==='easy'&&(F.T.facile||[]).includes(id),R=restes(F,id),q=cle(R),c=id+'|'+q+(f?'f':'');let p=L.get(c);
     if(!p){p=C6.PLANS[ph][id](f);const R0=p.restes||[];p.restes=[...R0,...R];p.cleR=!R0.length&&q?ph+'-'+q:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
@@ -86,7 +86,7 @@ function frappe(k){const F=S.f;k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),
 function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
 /* le dernier contre finit de se jouer, puis la scène de fin le reprend sur la même image */
 /* une partie est finie, une autre suit : sa scène, puis partie() ; jauge pleine, sorts et décor de la suivante */
-const passage6=()=>{const P=TABLES[S.ph].parties,L=SC[S.ph]&&SC[S.ph].passages;return P&&S.part<P.length-1?L&&L[S.part]||{d:COMBAT.passe,de:COMBAT.passe,dit:[],sons:[]}:null};
+const passage6=()=>{const P=TABLES[S.ph]&&TABLES[S.ph].parties,L=SC[S.ph]&&SC[S.ph].passages;return P&&S.part<P.length-1?L&&L[S.part]||{d:COMBAT.passe,de:COMBAT.passe,dit:[],sons:[]}:null};
 function partie(n){const F=S.f,T=partieT(TABLES[S.ph],n);S.part=n;S.bd=bdDe(S.dk,S.ph,n);S.bossHp=S.bossMax=S.ph===3?S.bd.hp3:S.bd.hp;Object.assign(S,LB.rageState.fresh());Object.assign(F,{T,bl:Math.max(T.bl||0,0),p:null,av:null,k:null,der:null,n:0,grand:0,id:null,file:[],G:null,nu:0});PLANS.vide();LB.parfait.reset()}
 function tombe(){const X=passage6();if(X){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'mid'+(S.part+1),suitePartie,S.d.trial);joueScene(X,'passage'+(S.part+1),suitePartie);return}
   S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);lanceScene('fin');LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
