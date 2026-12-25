@@ -89,10 +89,11 @@
  "ch5": {
   "code": {
    "copie 08-matieres.js = ch4/08-matieres.js": 11,
+   "copie 81-cine-neige.js = ch4/08-matieres.js": 22,
+   "copie 81-cine-neige.js = ch4/83-cine-outro.js": 7,
    "musique phase2": 1,
    "musique phase3": 1,
-   "pièce LB.nomPhase": 1,
-   "texte à écrire": 2
+   "pièce LB.nomPhase": 1
   },
   "jeu": {}
  },

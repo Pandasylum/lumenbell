@@ -11,7 +11,7 @@ const CAM={i1:cad([0,1.12,520,268],[6.6,1.5,548,226]),
 /* le Veilleur sur le chemin : place, taille selon la distance */
 const surC=u=>{const p=X5.surCh(u);return[p[0],p[1]+2,.56*(p[1]-380)/92]};
 /* sa silhouette de dos, et son ombre */
-const veil=(c,x,y,s,t,pose,o)=>{c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='rgba(4,5,10,.42)';c.beginPath();c.ellipse(0,1,42,5,0,0,7);c.fill();LB.drawWatcher(c,0,0,pose,t,{id:'c5',lanternCol:'#ffe066',...o});c.restore()};
+const veil=(c,x,y,s,t,pose,o)=>{c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='rgba(4,5,10,.42)';c.beginPath();c.ellipse(0,1,42,5,0,0,7);c.fill();LB.drawWatcher(c,0,0,pose,t,{id:'c5',lanternCol:LB.BRAND.lantern,...o});c.restore()};
 /* un front de cendre roule d'un bord à l'autre, devant tout ; v négatif : il vient de la droite.
    Une seule masse : de grands bourrelets fondus ensemble, un voile qui la précède et la suit, des traînes couchées par le vent. Jamais des boules séparées */
 const front=(c,t,t0,y,h,v,k,seed)=>{if(t<t0||t>t0+7)return;const s=v>0?1:-1,x0=v>0?-330:1290,T0=t-t0,X=x0+v*T0,L=620,G=[],B=[],F=[];

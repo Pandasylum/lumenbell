@@ -1,8 +1,9 @@
 /* Décors du C5 : boîte à outils commune. Une source froide par lieu (jour gris ou lanterne d'argent), une source chaude (la lanterne du Veilleur).
    Un point de fuite par scène ; toute masse a son dessus, sa face et son flanc ; la cendre est mate, seul le Lumen brille.
    Le fixe est cuit une fois ; en direct : lumière, cendre, chaînes, corde, brume. */
-const D5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece}=K5,W=960,H=540,GY=452,AI=170;K4.R.pc5=K5.R.pierre;
-const cuire=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:k||LB.finDecor||Math.min(LB.dpr,1.5)});L._p=1;return L},poser=(c,L)=>c.drawImage(L,-AI,0,W+2*AI,H);
+const D5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece}=K5,W=960,GY=452,AI=170;let H=540;K4.R.pc5=K5.R.pierre;
+/* haut(h,f) : f peint un décor haut de h (540 en jeu ; 600 au menu, où le décor remonte et montre plus de sol) */const haut=(h,f)=>{const a=H;H=h;try{return f()}finally{H=a}};
+const cuire=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:k||LB.finDecor||Math.min(LB.dpr,1.5)});L._p=1;L._h=H;return L},poser=(c,L)=>c.drawImage(L,-AI,0,W+2*AI,L._h);
 /* point p ramené vers le point de fuite V */const rec=(V,p,k)=>[V[0]+(p[0]-V[0])*k,V[1]+(p[1]-V[1])*k];
 const bil=(q,u,v)=>{const a=[lp(q[0][0],q[1][0],u),lp(q[0][1],q[1][1],u)],b=[lp(q[3][0],q[2][0],u),lp(q[3][1],q[2][1],u)];return[lp(a[0],b[0],v),lp(a[1],b[1],v)]};
 /* pan de pierres en fuite : q = 4 coins (haut gauche, haut droit, bas droit, bas gauche), nu pierres par rang, nv rangs, vf(u,v) ton ; pf : fuite en u (1 = aucune) */
@@ -82,4 +83,4 @@ function dresse(c,q,h,cote,m,v){const z=q.map(p=>[p[0],p[1]]),up=cote==='g'?[0,3
   poly(c,z,T(m,v));poly(c,[bil(z,.12,.2),bil(z,.62,.14),bil(z,.5,.6),bil(z,.2,.7)],T(m,v-.09,.7));brise(c,cote==='f'?[z[0],z[1]]:[z[up[0]],z[up[1]]],T(m,1,.9),1.5);brise(c,[z[3],z[2]],T(m,Math.min(1,v+.2),.8),1.1)}
 /* dalle fendue d'une arête à l'autre, en deux morceaux qui ne sont plus de niveau */
 function fendue(c,q,u,v,m,seed,w){const r=rn(seed),L=[bil(q,u,0)];for(let i=1;i<4;i++)L.push(bil(q,lp(u,v,i/4)+(i%2?.09:-.08)*(.6+r()),i/4));L.push(bil(q,v,1));poly(c,[...L,q[2],q[1]],T(m,0,.16));fendre(c,L,w||3.4,m,.8);const a=L[2],e=(r()<.5?1:-1);brise(c,[a,bil(q,lp(u,v,.5)+.17*e,.62),bil(q,lp(u,v,.5)+.3*e,.55)],T(m,0),1.8)}
-return{fendue,briquesDe,dallesDe,fente,sous,fendre,chaleur,dresse,W,H,GY,AI,cuire,poser,rec,bil,pan,mur,ogive,voute,claveaux,dalles,brume,rai,cendres,coulee,bancs,dune,talus,masse,eclat,pilier,nervure,banniere,congere,bloc,chaud}})();
+return{fendue,briquesDe,dallesDe,fente,sous,fendre,chaleur,dresse,W,H:540,GY,AI,haut,bas:()=>H,cuire,poser,rec,bil,pan,mur,ogive,voute,claveaux,dalles,brume,rai,cendres,coulee,bancs,dune,talus,masse,eclat,pilier,nervure,banniere,congere,bloc,chaud}})();

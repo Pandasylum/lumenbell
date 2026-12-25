@@ -1,0 +1,12 @@
+# C5 : intro, fin et menu dans le jeu
+
+Planches validées par Kevin, reprises telles quelles : `docs/planches/c5-intro-outro.html` (24 et 25 décembre 2026) et `docs/planches/menus-c5-c7.html` (25 décembre 2026).
+
+- Textes et durées : `80-cine.js`. Intro : `81-cine-*.js`. Fin : `89-cine-*.js`. Menu : `61-menu-scene.js`. Aucun dessin ni texte nouveau.
+- Le premier plan de l'intro reprend le dernier de la fin du Chapitre IV ; la tour VI et sa porte viennent des planches du Chapitre VI, réduites à ce qui se voit (`BR6`). Quand le Chapitre VI est dans le jeu, ses dessins font foi.
+- Fondu au noir entre les plans : celui de `LB.cine` (0,8 s), commun aux chapitres, à la place de celui de la planche (0,6 et 0,5 s).
+- Un plan ne garde en mémoire que ses propres pièces (`CINE5.garde`).
+- Au menu, la salle est peinte plus haute (600 au lieu de 540, `S1.salle`) : le décor remonte et le Veilleur pose les pieds sur la dalle. Le décor du combat ne change pas.
+- Commun : bouton de l'Épreuve élargi pour les noms longs (`35-charte.js`, `36-ecran.js`), couleurs du Chapitre VI dans `LB.CH_COL` et `LB.CH_LIS`.
+- Halos (`tests/da-baseline.json`) : plafonds des fichiers 61, 81 et 89 fixés au nombre que contiennent ces planches validées (lueur de la tour, lanterne du Veilleur, yeux du Désenchaîné, tour VI).
+- `81-cine-neige.js` recopie 29 lignes du Chapitre IV (tour, pics, neige de son dernier plan) : c'est l'image que l'intro reprend, le reste du fichier du IV n'est pas chargé ici.

@@ -87,7 +87,7 @@ const fermoir=()=>DZ.cale(200,180,100,24,c=>{const R=43,Y=56,arc=(a0,a1)=>{for(c
     for(let k=0;k<4;k++){const a=(k-1.5)*.17,l=[4.4,5.4,5.1,3.9][k];x.save();x.translate(-2.9+k*1.95,-2.7+Math.abs(k-1.4)*.35);x.rotate(a);x.beginPath();x.ellipse(0,-l*.28,.86,l*.27,0,0,TAU);x.ellipse(0,-l*.82,.8,l*.23,0,0,TAU);x.fill();x.restore()}x.save();x.translate(4.6,.6);x.rotate(.85);x.beginPath();x.ellipse(0,-1.4,.98,2.7,0,0,TAU);x.fill();x.restore()},[[47,50,18,34]],.8);
   /* le bord du fer reprend sa lumière par-dessus */const re=(q,a0,a1)=>dans(q,()=>{c.strokeStyle=T('fer',1,.6);c.lineWidth=1.8;c.beginPath();c.arc(0,Y,R+15.6,a0,a1);c.stroke()});re(G,PI*.62,PI*1.2);re(Z,-.1,.5)},3);
 function avant(c){/* avant-plan : pilier rompu à gauche, maillons géants à droite, à contre-jour */
-  D.masse(c,[[-AI,0],[-120,0],[-112,140],[-124,300],[-104,540],[-AI,540]],.0);brise(c,[[-120,0],[-112,140],[-124,300],[-104,540]],T('pierre',.4,.8),2);
+  D.masse(c,[[-AI,0],[-120,0],[-112,140],[-124,300],[-104,D.bas()],[-AI,D.bas()]],.0);brise(c,[[-120,0],[-112,140],[-124,300],[-104,540]],T('pierre',.4,.8),2);
   D.talus(c,-AI-60,150,46,61);D.bloc(c,-34,530,90,44,.1,-.1);nappe(c,[[-76,480],[-34,470],[10,476]],9,8);D.talus(c,770,W+AI+80,46,62);for(let i=0;i<8;i++){const x=842+i*34,y=520-Math.sin(i*1.1)*9;c.save();c.translate(x,y);c.rotate((i%2?.12:-.16));for(const [w,v] of [[14,.0],[9.5,.16],[2.2,.72]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.ellipse(0,w<3?-2.4:0,24,i%2?6:13,0,0,TAU);c.stroke()}c.restore()}depot(c,830,1100,546,20,63)}
 /* ---- après l'ultime : la salle a brûlé, et cela reste ---- (Kevin, 24 déc. 2026 : « quand l'ultime fait une énorme animation qui peut détruire le décor, le marquer visuellement »)
    Mur noirci en langues, là où le feu a léché ; dalles et dune calcinées, fendues ; tabouret brûlé. o.feu : 0 à 1 */
@@ -109,6 +109,8 @@ const murBrule=(c,nu)=>{for(const [k,a] of [[1.16,.46],[.9,.58],[.6,.58]])FL.for
 /* sous la croûte, un reste de braise respire encore ; un fil de fumée monte du tabouret */
 function tiede(c,t,k){c.save();c.lineCap='round';veines().forEach((L,j)=>{for(let i=0;i<L.length-1;i++){const a=k*(.16+.5*Math.pow(.5+.5*Math.sin(t*(.7+.13*j)+i*1.9+j*2.3),2)),[p,q]=[L[i],L[i+1]],m=[lp(p[0],q[0],.24),lp(p[1],q[1],.24)],e=[lp(p[0],q[0],.74),lp(p[1],q[1],.74)];for(const [w,col,z] of [[3.6,'#8a3412',.8],[1.5,'#f09a3e',1]]){c.globalAlpha=a*z;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(...m);c.lineTo(...e);c.stroke()}}});c.restore();for(const [x,y,s] of [[690,416,0],[884,470,2.1],[560,470,4]])for(let i=0;i<5;i++){const u=(t*.17+i/5+s)%1;D.brume(c,x+Math.sin(u*5+s+i)*9*u-14*u,y-96*u,5+15*u,8+16*u,.2*k*Math.sin(Math.PI*u),'120,118,124')}}
 function init(){F=D.cuire(fond);M=D.cuire(devant);A=D.cuire(avant,1);S1.fer=fermoir();CH=D.chaud([F],222,392,250,.95)}
+/* la même salle, peinte plus haute (menu) : salle(h) cuit ses calques, dans(q,f) dessine avec eux ; ceux du combat ne bougent pas */
+const salle=h=>D.haut(h,()=>{const f=D.cuire(fond);return{h,F:f,M:D.cuire(c=>devant(c,1)),A:D.cuire(avant,1),CH:D.chaud([f],222,392,250,.95)}}),dans=(q,f)=>{const v=[F,M2,A,CH];[F,M2,A,CH]=[q.F,q.M,q.A,q.CH];try{D.haut(q.h,f)}finally{[F,M2,A,CH]=v}};
 /* le géant dort debout dans la cendre : respire, et parfois entrouvre les yeux */
 function geant(c,t,o){c.save();c.beginPath();c.rect(480,0,660,392);c.clip();DZ.draw(c,GP[0]+18,GP[1]+146,t*.62,{s:.86,dort:1,oeil:o&&o.oeil});c.restore()}
 /* o (phase I en combat) : chaine 0 sans la chaîne du mur, geant (c) à la place du dormeur, oeil 0 à 1, main 0 sans la main qui dépasse */
@@ -122,4 +124,4 @@ let BRN=null;function arriere(c,t,perso,o){o=o||{};D.poser(c,F);const fe=o.feu||
   /* la dune glisse quand il respire */for(let i=0;i<4;i++){const u=((t*.16+i*.27)%1),X=[706,778,930,1010][i],Y=[362,344,334,346][i];c.fillStyle=T('cendre',.95,.85*Math.sin(Math.PI*u));for(let j=0;j<8;j++)c.fillRect(X-u*(30+j*5)+Math.sin(j*7)*6,Y+u*u*(44+j*5)+j,2.4,1.5)}
   D.coulee(c,470,98,290,t,2,1);D.coulee(c,94,98,290,t,4,.8);D.bancs(c,t,410,.12,4,5)}
 function devantLive(c,t){D.cendres(c,t,{n:46,z:2.4,vy:17,vx:5,v:.9,a:.75,seed:8});D.poser(c,A);D.cendres(c,t*1.3,{n:12,z:5,vy:30,vx:9,v:.5,a:.55,seed:12})}
-return{troncon,jours:c=>c.drawImage(or5(),380,84,130,330),dalles:DAL,veines,init,arriere,avant:devantLive,GP,cuit:f=>D.cuire(f)}})();
+return{salle,dans,troncon,jours:c=>c.drawImage(or5(),380,84,130,330),dalles:DAL,veines,init,arriere,avant:devantLive,GP,cuit:f=>D.cuire(f)}})();

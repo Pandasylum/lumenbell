@@ -33,7 +33,7 @@ function adieu(c,t){const A=AD,x=A.x,g1=S(t,A.pose1-1.3,A.pose1),g2=S(t,A.pose2-
   LB.da.glow(c,x-30,HY-120,170,'255,205,120',.2*lamp);
   if(t>=A.pose1){ombreL(c,LX1,445,20);K5.lanterne(c,LX1,LY[0],GL,0,{a:0})}else pend(hx+3,hy,GL,bal(.04,0));
   if(t>=A.pose2){ombreL(c,LX2,445,16);K5.lanterne(c,LX2,LY[1],PL_,0,{a:0,fele:1})}else pend(hx-4,hy,PL_,bal(.06,1),1);
-  const pas=t>A.part?(t-A.part)*74:0,o={id:'c5o',lanternCol:'#ffe066',lamp};
+  const pas=t>A.part?(t-A.part)*74:0,o={id:'c5o',lanternCol:LB.BRAND.lantern,lamp};
   c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x-pas,HY+1,42,5,0,0,7);c.fill();
   if(t<A.tour){const q=.05+.3*bas,iy=1-.13*bas,hX=2+q*26,hY=-45.5+(1-iy)*105,ta=q*.95,dx=M[0]-hX,dy=M[1]-hY,X=dx*Math.cos(ta)+dy*Math.sin(ta),Y=-dx*Math.sin(ta)+dy*Math.cos(ta);
     LB.drawWatcher(c,x,HY,'idle',t,{...o,hand:[lp(-40,-62,av),lp(-58,-62,av)],staff:[[lp(-29,-31,av),0],[lp(-54,-26,av),-140]],anim:{q,iy,deux:0,mx:X-25,my:Y-2,mf:.5,til:0,gl:0,by0:0,tete:.12*S(t,1.2,2.4)*(1-fin)+.16*bas}})}

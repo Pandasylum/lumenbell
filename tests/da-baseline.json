@@ -136,5 +136,20 @@
  },
  "ch4-frostbound/48-p3-contres.js": {
   "halo": 1
+ },
+ "ch5-ashen-vigil/61-menu-scene.js": {
+  "halo": 4
+ },
+ "ch5-ashen-vigil/81-cine-dehors.js": {
+  "halo": 1
+ },
+ "ch5-ashen-vigil/81-cine-intro.js": {
+  "halo": 3
+ },
+ "ch5-ashen-vigil/89-cine-breche.js": {
+  "halo": 6
+ },
+ "ch5-ashen-vigil/89-cine-outro.js": {
+  "halo": 1
  }
 }
