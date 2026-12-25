@@ -12,13 +12,16 @@ ESP.geste=(E,u)=>{const P=E.cles;let i=0;while(i<P.length-2&&u>=P[i+1][0])i++;co
 /* le bout du bâton et son angle à l'écran */
 ESP.bout=(E,u,r)=>{const g=ESP.geste(E,u),L=(E.L||76)+(r||0),q=Math.cos(g.sa),a=g.sa+(q>0||Math.sin(g.sa)<0?.35*q:-.1*q)*(E.cour==null?1:E.cour);return[g.x+E.K*(g.hx+Math.cos(a)*L),E.sol+E.K*(g.hy+Math.sin(a)*L),a]};
 ESP.main=(E,u)=>{const g=ESP.geste(E,u);return[g.x+E.K*g.hx,E.sol+E.K*g.hy]};
+/* la main telle qu'elle est dessinée, corps penché compris ; ESP.corps doit avoir été posé dans l'image */
+ESP.poing=(E,u)=>ESP.prise||ESP.main(E,u);
+let TP=null;ESP.poingA=(E,u)=>{const l=ESP.lan,p=ESP.prise;TP=TP||Object.assign(document.createElement('canvas'),{width:4,height:4});ESP.corps(TP.getContext('2d'),u,E);const r=[ESP.prise||ESP.main(E,u),ESP.lan];ESP.lan=l;ESP.prise=p;return r};
 ESP.vie=(E,u)=>eo(w(u,...E.ne))*(1-sm(w(u,...E.part)));
 /* son corps : le vrai dessin du Veilleur, teint en or, qui monte du sol puis se défait en poudre */
 ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,ay=E.air?E.air(u):0,g=ESP.geste(E,u),x=g.x,LW=940,XX=E.mir<0?Math.round((x-560)*d)/d:Math.round((x-380)*d)/d;/* toile assez large : le bâton tendu et la cape ne sont jamais coupés */
   if(!E.bras){const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');c.save();c.globalAlpha*=1-.7*Math.min(1,-ay/110);c.translate(x+10,E.sol+4-ay);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
   if(!T1)[T1,T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=LW*d;e.height=HB*d;return e});
   const t=T1.getContext('2d'),m=T2.getContext('2d');t.setTransform(d,0,0,d,-XX*d,240*d);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(XX,-240,LW,HB);
-  t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const R_=LB.drawWatcher(t,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:E.L||76,anim:Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null)});if(R_&&R_.lx!=null)ESP.lan=[x+E.K*(E.mir||1)*R_.lx,E.sol+E.K*R_.ly];t.restore();
+  t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const R_=LB.drawWatcher(t,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:E.L||76,anim:Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null)});if(R_&&R_.lx!=null){ESP.lan=[x+E.K*(E.mir||1)*R_.lx,E.sol+E.K*R_.ly];if(LB.prise)ESP.prise=[x+E.K*(E.mir||1)*LB.prise[0],E.sol+E.K*LB.prise[1]]}t.restore();
   m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='copy';m.drawImage(T1,0,0);
   let G;const pl=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(XX,-240,LW,HB)};pl('color','#ffb52e');pl('screen','#a8641a');
   G=t.createLinearGradient(0,30,0,E.sol);G.addColorStop(0,'rgba(255,240,190,.42)');G.addColorStop(.45,'rgba(255,206,110,.2)');G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G);
