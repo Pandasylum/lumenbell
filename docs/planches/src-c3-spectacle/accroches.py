@@ -24,10 +24,10 @@ rep("decor(c,W,H,t,{noCortege:true,noSonneur:mute,branch:BRANCH.back});BRANCH.gr
 rep("CR={ch:cc,top:sc2(R.top","if(FILM)FILM.toW=p=>sc2(CH.toG(o,p));CR={ch:cc,top:sc2(R.top")
 rep("c.fillStyle='rgba(10,28,38,.3)'","c.fillStyle='rgba(10,28,38,'+.3*(S.ob==null?1:S.ob)+')'")
 # le décor garde les coups : degats3.js et ces accroches viennent de src-contres-finaux (fil des contres finaux), repris tels quels
-rep('const GF1=LB.foudre.make(','const CFK={deg:0,da:99};'+lire('degats3.js')+'\nconst GF1=LB.foudre.make(')
+rep('const GF1=LB.foudre.make(','const CFK={deg:0,da:99,dur:0};'+lire('degats3.js')+'\nconst GF1=LB.foudre.make(')
 for x,y in [("let L={},SIG='',spr={},AV=null;","const D3_=()=>CFK.D3||(CFK.D3=CFK.degats3({bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C}));let L={},SIG='',spr={},AV=null;"),
-("function lay(c,key,x0,y0,x1,y1,paint,F){","function lay(c,key,x0,y0,x1,y1,paint,F){if(CFK.deg)key+='#'+CFK.deg;"),
-("const M=L[mk_],u=F.u","const M=L[mk_+(CFK.deg?'#'+CFK.deg:'')],u=F.u"),
+("function lay(c,key,x0,y0,x1,y1,paint,F){","function lay(c,key,x0,y0,x1,y1,paint,F){if(CFK.deg||CFK.dur)key+='#'+CFK.deg+(CFK.dur?'d':'');"),
+("const M=L[mk_],u=F.u","const M=L[mk_+(CFK.deg||CFK.dur?'#'+CFK.deg+(CFK.dur?'d':''):'')],u=F.u"),
 ("arbre(c,x,w,b,l,C.wA,{","D3_().coupe(c,x,w,b,l,D3_().brule(x)?D3_().noir(C.wA):C.wA,{"),
 ("pa:i%2,rim:.34,vei:4,w:1})","pa:i%2,rim:.34,vei:4,w:1},arbre)"),
 ("arbre(c,x,w,b,l,C.wB,{","D3_().coupe(c,x,w,b,l,D3_().brule(x)?D3_().noir(C.wB):C.wB,{"),
@@ -51,3 +51,5 @@ rep("if(o.back)o.back(c,tr);\n","if(o.back)o.back(c,tr);if(CFK.bois)CFK.bois(c,t
 rep("function decor(x,W,H,t,o){return DEC.draw(x,t,o)}","function decor(x,W,H,t,o){const r=DEC.draw(x,t,o);if(CFK.bois)CFK.bois(x,t,[1,2]);return r}")
 # la lumière de la tour : son bord ondule sans pointes, et s'arrête à la brèche
 rep("for(let i=0;i<=10;i++)p.lineTo(TX-100+i*20,yT+Math.sin(i*1.4+t*1.7)*7+(i%2)*5);p.lineTo(TX+100,440);p.closePath();c.clip(p);","for(let i=0;i<=40;i++)p.lineTo(TX-100+i*5,yT+Math.sin(i*.35+t*1.7)*3+Math.sin(i*.13-t)*3);p.lineTo(TX+100,440);p.closePath();c.clip(p);if(CFK.D3)CFK.D3.reste(c);")
+# en Difficile, les arbres venus au bord du chemin : sur le même plan que l'arbre du hibou, avant le sol
+rep("if(brk)o.branch(c,tr);if(o.baie)","if(CFK.arbres)CFK.arbres(c,t);if(brk)o.branch(c,tr);if(o.baie)")

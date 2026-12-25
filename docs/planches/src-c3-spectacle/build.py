@@ -7,6 +7,6 @@ def rep(x,y,n=1):
     assert s.count(x)==n,(x[:90],s.count(x));s=s.replace(x,y)
 lire=lambda n:(H/n).read_text(encoding='utf-8') if (H/n).exists() else ''
 if (H/'accroches.py').exists():exec(lire('accroches.py'))
-rep('applyLang();LB.loop.add(loop);','applyLang();\n'+lire('scenes.js')+''.join(lire(n) for n in ['outils.js','s1-naissance.js','s2-egares.js','s3-cerf.js','s4-chef.js','s5-films.js','s6-foret.js','fin.js'])+('window.__at=at;window.__ev=s=>eval(s);' if '--essai' in sys.argv else '')+'\n')
+rep('applyLang();LB.loop.add(loop);','applyLang();\n'+lire('scenes.js')+''.join(lire(n) for n in ['outils.js','s1-naissance.js','s2-egares.js','s3-cerf.js','s4-chef.js','s5-films.js','s6-foret.js','s7-difficile.js','fin.js'])+('window.__at=at;window.__ev=s=>eval(s);' if '--essai' in sys.argv else '')+'\n')
 s=re.sub(r'<title>[^<]*</title>',"<title>Chapitre III · Le spectacle</title>",s,count=1)
 o=pathlib.Path(a[1]);o.write_text(s,encoding='utf-8');print(o,len(s))
