@@ -1,0 +1,87 @@
+{
+  "id": "ch6-the-breach",
+  "title": "LumenBell · The Breach",
+  "dist": "build/out/chapters/ch6-the-breach/index.html",
+  "zip": "build/out/the-breach-itch.zip",
+  "sounds": {
+    "ambiance-p1": "phase1",
+    "ambiance-p2": "phase2",
+    "ambiance-p3": "phase3",
+    "bois-craque-c3": "phase1",
+    "bouclier-brise": "commun",
+    "braises": "phase1",
+    "chaine-arme": "phase1",
+    "chaine-c1": "phase1",
+    "chaine-lance": "phase1",
+    "chute-bloc": "phase1",
+    "cloche": "commun",
+    "clochette": "commun",
+    "contre-leger": "commun",
+    "coup-sourd": "phase1",
+    "cri": "commun",
+    "cri-rage": "commun",
+    "decharge": "phase1",
+    "embrasement": "phase1",
+    "explosion": "phase1",
+    "feu-jet": "phase1",
+    "foudre": {
+      "fichier": "foudre-c1",
+      "groupe": "commun"
+    },
+    "fracas-c1": "phase1",
+    "grand-elan": "phase1",
+    "impact": "commun",
+    "impact-lourd-c1": "phase1",
+    "lancer": "commun",
+    "liane-claque-c3": "phase1",
+    "liane-fouet-c3": "phase1",
+    "montee": "phase1",
+    "murmure": "phase1",
+    "musique-intro": {
+      "fichier": "musique-c1-intro",
+      "groupe": "intro"
+    },
+    "musique-menu": {
+      "fichier": "musique-c1-menu",
+      "groupe": "menu"
+    },
+    "musique-outro": {
+      "fichier": "musique-c1-outro",
+      "groupe": "outro"
+    },
+    "musique-p1": {
+      "fichier": "musique-c1-p1",
+      "groupe": "phase1"
+    },
+    "musique-p2": {
+      "fichier": "musique-c1-p2",
+      "groupe": "phase2"
+    },
+    "musique-p3-1": {
+      "fichier": "musique-c1-p3-1",
+      "groupe": "phase3"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c1-p3-2",
+      "groupe": "phase3"
+    },
+    "musique-p3-3": {
+      "fichier": "musique-c1-p3-3",
+      "groupe": "phase3"
+    },
+    "planches": "phase1",
+    "pluie-verre": "phase1",
+    "porte-pierre-c4": "phase1",
+    "riposte": "commun",
+    "roche-arrache": "phase1",
+    "ronde-tourne": "phase1",
+    "souffle-c1": "phase1",
+    "surcharge": "phase1",
+    "tintement-c1": "phase1",
+    "veilleur-blocage": "commun",
+    "veilleur-esquive": "commun",
+    "veilleur-touche": "commun",
+    "verre-brise-c23": "phase1",
+    "yeux": "phase1"
+  }
+}
