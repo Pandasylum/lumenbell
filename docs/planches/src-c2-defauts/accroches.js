@@ -52,7 +52,7 @@ module.exports=[
  ["lueur(c,ox,oy,13*3.6+16,","lueur(c,ox,oy,D2.on?35:13*3.6+16,"],
 
  /* reprises de la première relecture */
- ["  toles(c,t);souffle(c,t);","  if(D2.on)D2.eclate(c,NV,TX,G,t);toles(c,t);souffle(c,t);"],
+ ["  toles(c,t);souffle(c,t);","  if(D2.on)D2.eclate(c,NV,TX,G,t,()=>{mettre(c,PC.tete,P.tete);NV.vifP(c,NV.PC.tete,P.tete)});toles(c,t);souffle(c,t);"],
  ["lueur(c,x,y,38,'190,248,255',1)","lueur(c,x,y,38,'190,248,255',D2.allum('cage'))"],
  ["'150,244,255',(.3+.35*q.ouv)*(1-bas*.6))","'150,244,255',(.3+.35*q.ouv)*(1-bas*.6)*D2.allum('lampe'))"],
  ["lueur(c,TX+dx,G-282*(1+lv),96,CY,.22*lum)","lueur(c,TX+dx,G-282*(1+lv),96,CY,.22*lum*D2.allum('cage'))"],
@@ -72,4 +72,10 @@ module.exports=[
  ["ctx.translate(s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8);ctx.rotate(s.r+rt*s.v);","{const d_=D2.dec(si);ctx.translate(d_[0]+s.x+Math.sin(rt*.4+s.o)*12,d_[1]+s.y+Math.cos(rt*.5+s.o)*8)}ctx.rotate(s.r+rt*s.v);"],
  ["for(let i=0;i<n;i++)addPart({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*.25,vy:.2+Math.random()*.4,","for(let i=0;i<n;i++)addPart({x:Math.random()*W,y:D2.on?-4-Math.random()*70:-4,vx:(Math.random()-.5)*.25,vy:.2+Math.random()*(D2.on?1.5:.4),"],
  ["const mir=(s)=>[s.x+Math.sin(rt*.4+s.o)*12,s.y+","const mir=(s)=>[D2.dec(SHARDS.indexOf(s))[0]+s.x+Math.sin(rt*.4+s.o)*12,D2.dec(SHARDS.indexOf(s))[1]+s.y+"],
+ /* une seule gueule : celle de la tête s'ouvre, la cloche est derrière les crocs */
+ ["gueule(c,r,o,clos,q.lum,t);c.restore();c.restore()}","if(!(D2.on&&grand&&D2.bouche(c,r,o,clos,q.lum,t,gueule)))gueule(c,r,o,clos,q.lum,t);c.restore();c.restore()}"],
+ ["'#dafff0']);c.restore()}c.restore();","'#dafff0']);c.restore()}if(D2.dedans)D2.dedans(c,gy,r);c.restore();"],
+ [" const ouvre=S01(t,tl-av,av*.7)*(1-S01(t,tl+.15,.2));if(ouvre>0)gueule("," if(D2.on){D2.crach(c,NV,t,rt_);CR=null}const ouvre=S01(t,tl-av,av*.7)*(1-S01(t,tl+.15,.2));if(ouvre>0&&!D2.on)gueule("],
+ [" gueule(c,rt_,R_,"," if(!D2.on||t<5)gueule(c,rt_,R_,"],
+ ["NV.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{","NV.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{D2.m0=c.getTransform();"],
 ];

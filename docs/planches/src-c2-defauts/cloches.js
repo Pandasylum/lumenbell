@@ -19,4 +19,14 @@ D2.cloche=(c,i,t,q,G,bronze)=>{let{x,y,sz,an,k,a,x0,y0}=q;const tir=sm((t-a+.45)
 /* avalée : la gueule luit du dedans, sans disque ni anneau ; à la fermeture, elle recrache l'eau */
 D2.avale=(c,M,R,e,tl,lueur)=>{const k=1-e/.35;lueur(c,M[0],M[1]+R*.12,R*.62,'255,206,130',.55*k*k)};
 D2.clape=(c,M,G,v)=>{if(D2.embruns&&v<1.3)D2.embruns(c,M[0],M[1]+34,90,64,v,1,41,34,i=>G+3+24*D2.H(i,44))};
+/* une seule gueule du claquement au crachat : celle de sa tête change de taille et d'ouverture, sans copie posée dessus. Mêmes instants que crache et gouffre (45-p3-form2-da.js) */
+const L01=(t,a,d)=>{const v=Math.max(0,Math.min(1,(t-a)/d));return v*v*(3-2*v)},c1=v=>v<0?0:v>1?1:v;
+D2.crach=(c,NV,t,rt_)=>{D2.nv=NV;D2.rt=rt_};
+D2.bouche=(c,r,o,clos,lum,t,gueule)=>{let k=0,R=0,CR=null,j=0;for(const h of S.threats){
+  if(h.k==='gulf'&&gt>=h.tb&&gt<h.tb+.4){const v=1-L01(5+gt-h.tb,4.94,.34);if(v>k){k=Math.min(1,v*1.4);R=(34+104*v)*1.45}}
+  if(h.k==='spit'&&gt>=h.t0&&gt<h.ti+.7){const av=h.tl-h.t0,v=L01(gt,h.t0,av*.7)*(1-L01(gt,h.tl+.15,.2));if(v>=k){k=v;R=(30+(h.big?84:58))*1.45;const m=c1((gt-h.t0)/av);if(gt<h.tl)CR={k:m,sz:(h.big?5.2*.55:1.9*.9)};j=gt<h.tl?L01(m,.1,.8):0}}}
+ if(k<=0||!D2.m0)return false;const m=c.getTransform(),s=Math.hypot(m.a,m.b)/Math.hypot(D2.m0.a,D2.m0.b)||1,K=1+(Math.max(1,R/(r*s))-1)*k;
+ /* la cloche attend au fond : elle grossit en remontant, l'ombre de la gorge la quitte */
+ if(CR&&D2.nv)D2.dedans=(c,gy,rr)=>{const q=L01(CR.k,0,1),z=CR.sz*(.5+.5*q)/s,x=Math.sin(D2.rt*40)*2*q;D2.nv.bronze(c,x,gy+(16-12*q)/s,z,Math.sin(D2.rt*8)*.2,1,q*1.4);c.fillStyle=`rgba(14,9,28,${.72*(1-q)})`;c.fillRect(-rr,gy-rr,rr*2,rr*2)};
+ c.save();c.translate(0,-.34*r+.34*r*K);try{gueule(c,r*K,o+(Math.max(o,1)-o)*k,clos*(1-k),lum*(CR?1-k:1),t,j)}finally{D2.dedans=null}c.restore();return true};
 }
