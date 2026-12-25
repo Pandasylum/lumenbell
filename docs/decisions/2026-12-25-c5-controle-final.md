@@ -35,6 +35,8 @@ Kevin, 14 h 14 UTC : « Le toit de la chambre C5 est pas dans ma DA je trouve, e
 - Phase I : chaîne accrochée à la crosse, derrière le Veilleur ; bracelet arrêté par la garde ; géant plein à la fin, son bras sort de la cendre ; voûte épaisse au bord du trou ; coulées de la cendre rassemblée en mèches ; suie et éclats du mur après l'ultime.
 - Phase II : balustrade lancée de haut, bras qui suivent ; bloc de marches lourd, qui culbute au sol avec son ombre ; coulée arrondie au pied de l'escalier, blocs pris dedans ; retournement du géant moins brusque.
 - Phase III : chute du vieil homme en deux temps ; souvenir qui ne monte plus à la verrière ; voile blanc qui couvre tout ; paume sous le vieil homme avant le lancer ; étagère cassée qui tient à ses consoles.
+- Phase II, ultime et fin (Kevin : le vieil homme disparaît, réapparaît, se téléporte derrière la main) : il reste visible du début à la fin, devant le corps du géant et derrière son seul avant-bras ; la main se pose sur son épaule ; le noir final couvre tout.
+- Seconde lecture : mur propre derrière l'étagère cassée ; coin de la sablière mordu au lieu d'une planche noire ; le jour passe derrière le fer de la verrière ; la paume lance vraiment le vieil homme ; plus de blocs suspendus au trou de la voûte (I).
 - Laissé tel quel : la boule de « Cendre à deux » (vortex validé), la forme de la crosse.
 
 ## Reste ouvert
