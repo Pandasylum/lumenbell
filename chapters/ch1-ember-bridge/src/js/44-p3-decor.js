@@ -196,7 +196,8 @@ const BEL3=(()=>{
   function fanalDevant(c){build();pose(c,L.fan);if(R&&R.fin)return;const t=R?R.time:0,a=R&&R.bellAt!=null?R.time-R.bellAt:99;corbeau(c,K.crows[0],reduce?0:t,a,0)}
   function vig(c){build();c.drawImage(L.vig,0,0,W,H)}
   /* pieces : les dessins du Clocher sans leurs calques, pour l'outro (88) et le tableau final (49), qui cuisent les leurs */
-  return{build,prepare,draw,fanal:fanalDevant,neige,vig,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
+  /* plan : les calques un à un, pour recomposer un plan à caméra libre (49-p3-vie.js) */
+  return{plan:{get L(){build();return L},pose:(c,l)=>pose(c,l),sky,mer,vieBeff,lum,front,K},build,prepare,draw,fanal:fanalDevant,neige,vig,sway,pieces:{ciel,loin,beffroi,terrasse,dalles,fanal,vieBeff,cloche,spCloche}};
 })();
 /* angle de la grande cloche : le vent la balance un peu (BEL3.sway), un coup la lance */
 function bellAng(){const s0=reduce?0:BEL3.sway(R.time);if(R.bellAt==null)return s0;const a=R.time-R.bellAt;return (R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)+s0}

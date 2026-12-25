@@ -19,7 +19,7 @@ function drawAura3(o,t){
 function drawBoss3(){
   GST.suit(R,3);
   const ob=bossPose3(),t=R.time;
-  const o=DYN.garde(GST.clocher(col3Pose,ob));
+  const o=DYN.garde(GST.clocher(col3Pose,ob));VIVANT.encaisse(o);
   const bx=o.ported?R.bx:ob.x,dy=o.ported?0:(Math.abs(ob.dy)<=2.001?0:ob.dy);
   COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
   const wd=R.healed?(R.wdAt==null?1:clamp01((R.time-R.wdAt)/.8)):0;
@@ -247,8 +247,8 @@ function col3CnFx(){
     if(u>T+.8)return;
     const L=lant3();k3charge(c,L,(u-(T-CN3.charge))/.4,tm);
     if(S.kind==='whip'){const d0=T-CN3.boule-.05;if(u>d0&&u<T+.2)k3rayon(c,L,k.boule,(u-d0)/(T+.25-d0),1.05)}   /* le rayon cueille la boule et la lui renvoie */
-    else{if(s<=0||!S.hp)S.hp=k.head.slice();const e=1-Math.exp(-Math.max(0,s)*7),kh=[S.hp[0]+22*e,S.hp[1]-30*e];   /* le rayon reste là où il a pris la masse, il ne la suit pas dans son dos */
-      k3rayon(c,L,kh,(u-T+CN3.rayon)/CN3.rayonD,1.05);k3contact(c,kh,s,120,12,['#fffbea','#ffe58a','#ff9a35','#6a4a72'])}   /* le rayon frappe le marteau qui retombe (faux coup) et le repousse */
+    else{if(s<=0||!S.hp)S.hp=k.torse.slice();const kh=S.hp;   /* le rayon frappe le torse et y reste : le Colosse recule, met une main au sol (27-vivant.js) */
+      k3rayon(c,L,kh,(u-T+CN3.rayon)/CN3.rayonD,1.05);k3contact(c,kh,s,120,12,['#fffbea','#ffe58a','#ff9a35','#6a4a72'])}   
     if(S.kind==='whip')k3contact(c,k.coeur,s,150,17,CN3_COUPS);
   }else if(S.k==='bat'){if(u<T+1)k3cometes(c,lant3(),T-CN3.comete,u,k.coeur,tm)}
   else if(S.k==='bell'){k3ondesCloche(c,u-R_CN.bell.ring,k.tete,1);k3acouphene(c,k.tete,COL3.ko||0,tm)}
@@ -337,6 +337,7 @@ function renderR(){
   if(R.mode==='intro'){ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx);ENT3.render(ctx,R.t);return}   /* son entrée : 49-entrees.js ; dessous, une pièce du combat se prépare par image */
   if(R.mode==='finale'||R.mode==='space'){if(R.mode==='finale')FINV.render(ctx,R.fin.t,RUN.on?LB.scene.chute():0);else{const d=R.outro&&LB.cine.dessous();   /* l'outro se fond dans l'arène au début et à la fin : la même image dessous (88) */
     if(R.apres!=null)OUTRO.reste(ctx,R.apres);else if(!R.outro)FINCINE.render(ctx,FIN.fin+(R.st||0));else if(d&&d.i)OUTRO.reste(ctx,d.lt);else if(d&&R.lie){ctx.setTransform(dpr,0,0,dpr,0,0);FINV.approche(ctx,FIN.fin+d.lt)}}return}   /* le final : 49-p3-fin.js, 49-p3-end.js */
+  if(R.boss.s==='heal'){VIE3.render(ctx,VT.hit+R.boss.t);return}   /* sa seconde vie : 49-p3-vie.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();
@@ -346,7 +347,7 @@ function renderR(){
   r3Ground();
   drawBellWaves();
   col3Ciel();fxNuit(R.flash);
-  drawBoss3();
+  VIVANT.sol(3);drawBoss3();VIVANT.apres(3);
   drawHits3();
   drawHero3();
   BEL3.fanal(ctx);   /* socle plus proche que le Veilleur : la cape passe derrière */
@@ -358,6 +359,7 @@ function renderR(){
   DYN.braises();
   ctx.restore();
   BEL3.vig(ctx);
+  if(R.repris!=null)RACCORD.pose(ctx,R.time-R.repris);   /* la dernière image de sa seconde vie se fond dans le combat */
   fxBlesse(R.hurt);
   let fade=0;
   if(R.mode==='won'&&R.boss.t>1.6)fade=clamp01((R.boss.t-1.6)/1.2)*.6;

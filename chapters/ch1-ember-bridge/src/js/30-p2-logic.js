@@ -80,7 +80,7 @@ function qTurn(){
 }
 function qRage(dur,after){
   const b=Q.boss;
-  b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;
+  b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
   say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
@@ -101,7 +101,7 @@ function qLaunch(kind){
 }
 /* Cri du Colosse (Difficile, phase II) : il ouvre chaque rage par un éboulement de 5 rochers à rythme aléatoire. */
 function qRoar(label,n){
-  const b=Q.boss;Q.enraged=true;
+  const b=Q.boss;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
   roar(true);
   const hits=[];let tt=Q_T.roar[0]+rand(0,Q_T.roar[1]);
@@ -220,7 +220,7 @@ function qEnd(){
   go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));if(win)prepare(3);   /* le Clocher se cuit sous la carte */
 }
-function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;qEnd()}}
+function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;SCN.libere();qEnd()}}
 function qStep(dt){
   Q.time+=dt;Q.t+=dt;
   for(const s of Q.streaks){s.y-=s.v*dt*(Q.speed/320);if(s.y<-80){s.y=H+rand(0,80);s.x=rand(0,W)}}
