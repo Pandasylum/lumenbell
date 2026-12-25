@@ -16,7 +16,7 @@
 ("G=c.createRadialGradient(0,0,16,0,0,r);G.addColorStop(0,'rgba(18,6,12,.84)')","G=c.createRadialGradient(0,0,16,0,0,r);if(AV.braise)return c.restore(),c.restore();G.addColorStop(0,'rgba(18,6,12,.84)')"),
 ("return{vide(){","return{sol,vide(){") if False else ("VIVANT.sol(1);drawBoss();","VIVANT.sol(1);AV.on&&AV.rageSol(ctx);drawBoss();"),
 ("return{rage,pont,fond,chocPont(","return{sol,vide(){for(const n in CUIT)delete CUIT[n]},rage,pont,fond,chocPont("),
-("pose(c,L.sol);lum(c,t)","pose(c,L.sol);AV.solTour&&AV.solTour(c,c=>pose(c,L.sol));lum(c,t)"),
+("pose(c,L.sol);lum(c,t)","pose(c,L.sol);lum(c,t);AV.solTour&&AV.solTour(c,c=>pose(c,L.sol))"),
 ("if(t>T.choc){const u=t-T.choc,o=ez(u/.12),f=1-ez((u-2.6)/1.2);","if(AV.on)AV.apresE3(c,t);else if(t>T.choc){const u=t-T.choc,o=ez(u/.12),f=1-ez((u-2.6)/1.2);"),
 ("if(o.sous)o.sous();BRI(c);if(o.sol)o.sol();","if(o.sous)o.sous();BRI(c);AV.on&&AV.vif(c);if(o.sol)o.sol();"),
 ("if(lt>I){const u=lt-I,o=ez(u/.12),f=1-.5*ez((u-1)/1.5);","if(AV.on)AV.apresIntro(c,lt);else if(lt>I){const u=lt-I,o=ez(u/.12),f=1-.5*ez((u-1)/1.5);"),
@@ -31,6 +31,7 @@
 ("x.lineWidth=74+e;x.strokeStyle='#000';x.beginPath();x.moveTo(a[0]-8,a[1]+80);x.lineTo(a[0]-8,a[1]+14);","x.lineWidth=(AV.on?60:74)+e;x.strokeStyle='#000';x.beginPath();if(AV.on&&e<30)x.moveTo(a[0]-26,a[1]+30);else{x.moveTo(a[0]-8,a[1]+80);x.lineTo(a[0]-8,a[1]+14)}"),
 ("function enduit(x,O,f,t){if(f>=1.35)return;","function enduit(x,O,f,t){if(f>=1.35)return;if(AV.on)return AV.enduit(x,O,f,t);"),
 ("&&p.Y<L+250){const w=t<T.monte+.1?26:96,","&&p.Y<L+250){if(AV.on)AV.pied(c,Wd(o.far)[0]-12,L-2,t-T.sort,t);const w=t<T.monte+.1?26:96,"),
+("o.lan==null?1:o.lan,o.x==null?PX:o.x);BRD.front(t,c)","o.lan==null?1:o.lan,o.x==null?PX:o.x);AV.creuxSol&&AV.creuxSol(c);BRD.front(t,c)"),
 # 9. les mains de l'intro
 ("p.dos=DEF.ailes(C4B,lt,{x:34,y:-238,k:.86});","p.dos=DEF.ailes(C4B,lt,{x:34,y:-238,k:.86});const EM={CX,DECK,CS:CS_,A4,ZH,ZN,p};if(AV.on&&!devant)p.ry+=AV.creux(lt,A4);"),
 ("c.globalAlpha=1;if(!devant)d()}});","c.globalAlpha=1;if(!devant&&!(AV.on&&lt<A4.hisse-.1))d();AV.on&&AV.mains(c,lt,t,EM,0)}});"),

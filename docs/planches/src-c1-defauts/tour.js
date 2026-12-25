@@ -22,7 +22,7 @@ AV.paquets=(c,o,t,E)=>{const {T,X3,CS,D}=E,u0=t-T.eclat;if(u0<=0||u0>1.1)return;
 S.neige={len:6,va(v){SP.rejoue('ne',v,()=>{SP.p3();R.bhp=1;R.cn={sort:null,k:'bolt',t:.55,hit:false,lv:1};R.boss.s='cn';R.boss.t=.55;R.pl.s='counter';R.pl.t=.55},{garde:()=>{if(R.atk)R.atk=null}})}};
 /* ---- 11. le nuage de cendre : son souffle monte, s'étale sous le ciel et s'y éteint en cendre. Des bouffées pleines, froides dessus, chauffées dessous par la braise qu'elles portent ---- */
 const CE=['#1c1430','#3b2a50','#7a6390'],CO=['#271a38','#54395f','#a58cb0'],FE=['#3a1424','#8f3222','#ef8436'];
-AV.nuee=(c,t,q,fin,H,a)=>{const n=ez((q-.4)/.42),s=ez((q-fin-.02)/.55);if(n<=.01||s>=1)return;const cx=PX+150,ox=PX+262,oy=74;
+AV.nuee=(c,t,q,fin,H,a)=>{const n=ez((q-.24)/.26),s=ez((q-fin-.02)/.55);if(n<=.01||s>=1)return;const cx=PX+150,ox=PX+262,oy=74;
  /* éclat de l'intérieur quand une braise s'en détache */
  const ec=H.reduce((m,h)=>{const d=a.t-h.at+.55;return d>-.08&&d<.3?Math.max(m,d<0?1+d/.08:1-d/.3):m},0);
  const P=[];for(let i=0;i<40;i++){const u=HZ(i,41),r=i%3,X=cx-235+470*((i+.5*HZ(i,47))/40),d=Math.abs(X-ox)/470,m=ez((n*1.55-d)/.55);if(m<=0)continue;const env=Math.pow(sin(Math.PI*cl((X-cx+262)/524)),.6),y=30-26*env*(u-.2)+[16,2,-16][r]*env+sin(t*1.3+i*2)*2.6,R=(34+30*HZ(i,43))*(.45+.75*env)*(.4+.6*m)*(1+.35*s);P.push([lerp(ox,X,.35+.65*m)+sin(t*.7+i)*5-26*s,lerp(oy,y,m)-16*s,R,r,m,i])}

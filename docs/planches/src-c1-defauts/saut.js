@@ -16,10 +16,10 @@ const AIR=piste([
  [ST+.36,{pr:-8,lr:13,an:.5,pv:9,lv:17,av:.3}],[ST+.56,{pr:-9,lr:8,an:.55,pv:3,lv:13,av:.45}],[ST+1.1,{pr:-7,lr:9,an:.6,pv:4,lv:12,av:.5}]]);
 const CO=piste([
  [T.court,{iy:1,q:.02,tete:0,ro:0,hx:36,hy:-100,sa:-1.0,cape:.3,cu:0,ve:1.2,mf:.45,by0:0,lampe:0,gl:1}],
- [T.court+.09,{iy:.87,q:.1,tete:.05,hx:28,hy:-84,sa:-1.45}],[T.court+.2,{iy:.93,q:.24,tete:-.05,hx:31,hy:-84,sa:-1.12,cape:.9,ve:2.6,mf:.6}],
- [ST-.06,{iy:.84,q:.2,tete:-.08,hx:24,hy:-76,sa:-1.38,cape:1.1,ve:3.2},'i'],[ST,{iy:.97,q:.22,tete:-.1,hx:32,hy:-94,sa:-1.0,ro:.02}],
- [ST+.08,{iy:1.02,q:.18,tete:-.06,hx:40,hy:-108,sa:-.82,ro:.1,cape:1.2,cu:-.1,ve:3.4,mf:.9},'o'],[ST+.22,{iy:1,q:.24,tete:.16,hx:38,hy:-106,sa:-.95,ro:.14,cu:.35,cape:.8}],
- [ST+.4,{iy:1.05,q:.08,tete:.3,hx:30,hy:-112,sa:-1.3,ro:.06,cu:1.25,cape:.35,ve:3,mf:1}],[ST+.6,{iy:1.07,q:-.02,tete:.34,hx:26,hy:-116,sa:-1.5,ro:0,cu:1.7,cape:.1}],[T.fin,{iy:1.07,q:-.03,tete:.34,hx:25,hy:-117,sa:-1.52,ro:-.03,cu:1.8,cape:.1}]]);
+ [T.court+.09,{iy:.87,q:.1,tete:.05,hx:41,hy:-74,sa:-1.3}],[T.court+.2,{iy:.93,q:.24,tete:-.05,hx:45,hy:-72,sa:-1.05,cape:.9,ve:2.6,mf:.6}],
+ [ST-.06,{iy:.84,q:.2,tete:-.08,hx:41,hy:-62,sa:-1.25,cape:1.1,ve:3.2},'i'],[ST,{iy:.97,q:.22,tete:-.1,hx:48,hy:-76,sa:-.95,ro:.02}],
+ [ST+.08,{iy:1.02,q:.18,tete:-.06,hx:54,hy:-88,sa:-.8,ro:.1,cape:1.2,cu:-.1,ve:3.4,mf:.9},'o'],[ST+.22,{iy:1,q:.24,tete:.16,hx:53,hy:-82,sa:-.9,ro:.14,cu:.35,cape:.8}],
+ [ST+.4,{iy:1.05,q:.08,tete:.3,hx:50,hy:-80,sa:-1.15,ro:.06,cu:1.25,cape:.35,ve:3,mf:1}],[ST+.6,{iy:1.07,q:-.02,tete:.34,hx:47,hy:-80,sa:-1.3,ro:0,cu:1.7,cape:.1}],[T.fin,{iy:1.07,q:-.03,tete:.34,hx:46,hy:-80,sa:-1.32,ro:-.03,cu:1.8,cape:.1}]]);
 AV.saut=(c,t)=>{const x=corpsX(t),y=corpsY(t),o=CO(t),air=t>=ST,p=air?AIR(t):(()=>{const s=PAS(t);return{pr:s.nx-x-N0,lr:s.nl,an:s.na,pv:s.fx-x-F0,lv:s.fl,av:s.fa}})();
  /* son ombre reste sur les dalles et s'efface avec la hauteur, puis avec le trou */
  {const h=cl((D-y)/70),bord=HOLE_X-88,xo=Math.min(x+4,bord-18);if(!air||x<bord+6){c.fillStyle='rgba(6,3,14,'+(.42*(1-.6*h)*(air?1-ez((x-bord+34)/40):1))+')';c.beginPath();c.ellipse(xo,D+2,32-12*h,5-1.8*h,0,0,6.283);c.fill()}}

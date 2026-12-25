@@ -23,7 +23,8 @@ function main(c,W,s,h){const {pa,f1,f2,f3,ev,m}=h,D_=[[-27,24,20,25,9.4],[-9,30,
  /* liseré de forge : la même main, à peine plus large, derrière */
  const X=SP.calque('ma'),T=c.getTransform(),c0=c;X.setTransform(T);{const k=c;c=X;pose();c=k}
  const Y=SP.calque('mb');Y.drawImage(X.canvas,0,0);Y.globalCompositeOperation='source-in';Y.fillStyle=FO.bord;Y.fillRect(0,0,Y.canvas.width,Y.canvas.height);
- c.save();c.setTransform(1,0,0,1,0,0);const z=T.a/s;c.globalAlpha=.85;c.globalAlpha*=h.al*h.al;c.drawImage(Y.canvas,-1.9*z,-1.5*z);c.drawImage(Y.canvas,1.9*z,-.9*z);c.globalAlpha=h.al;c.drawImage(X.canvas,0,0);c.restore();c.restore()}
+ /* plus il monte, plus elles passent à contre-jour, comme lui */if(h.nuit>0){X.save();X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-atop';X.globalAlpha=h.nuit;X.fillStyle='#07030c';X.fillRect(0,0,X.canvas.width,X.canvas.height);X.restore()}
+ c.save();c.setTransform(1,0,0,1,0,0);const z=T.a/s;c.globalAlpha=.85*(1-h.lev);c.drawImage(Y.canvas,-1.9*z,-1.5*z);c.drawImage(Y.canvas,1.9*z,-.9*z);c.globalAlpha=1;c.drawImage(X.canvas,0,0);c.restore();c.restore()}
 /* l'avant-bras : du poignet au coude, toujours derrière le parapet ; brassard de fer, plaques de pierre */
 function avant(c,W,E,s){const dx=E[0]-W[0],dy=E[1]-W[1],d=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx);c.save();c.translate(W[0],W[1]);c.rotate(a);c.scale(s,s);const L=d/s,P=k=>{c.beginPath();c.moveTo(-6,-19*k);c.quadraticCurveTo(L*.3,-26*k,L*.55,-40*k);c.lineTo(L,-42*k);c.lineTo(L,42*k);c.lineTo(L*.55,36*k);c.quadraticCurveTo(L*.25,24*k,-6,19*k);c.closePath()};
  c.lineJoin='round';c.strokeStyle=FO.bord;c.globalAlpha=.85;c.lineWidth=4;P(1);c.stroke();c.globalAlpha=1;c.fillStyle=FO.ombre;c.fill();c.save();c.clip();c.fillStyle=FO.corps;c.beginPath();c.moveTo(-8,8);c.lineTo(L,14);c.lineTo(L,60);c.lineTo(-8,40);c.fill();c.fillStyle=FO.clair;c.beginPath();c.moveTo(4,13);c.lineTo(L,28);c.lineTo(L,60);c.lineTo(4,30);c.fill();
@@ -37,7 +38,7 @@ const geste=u=>{let i=0;while(i<G_.length-2&&G_[i+1][0]<u)i++;const a=G_[i],b=G_
 AV.mains=(c,lt,t,E,couche)=>{const {CX,DECK,CS,A4,ZH,ZN}=E;if(lt>A4.bond+.14)return;[[A4.g1,ZH,1],[A4.g2,ZN,-1]].forEach(([at,Z,m],j)=>{const u=lt-at;if(u<-.62)return;const g=geste(u),ti=ez((lt-A4.hisse)/.25)*(1-ez((lt-5.3)/.3)),lev=cl((lt-A4.bond)/.14),tr=reduce?0:SP.choc(lt,A4.hisse+.15,.5)*1.5*sin(t*60),W=[CX+Z[0]*CS+g[2]*m+tr,DECK+Z[1]*CS+8+g[1]+3*ti];/* il lâche : ses vraies mains reprennent, au même endroit */if(lev>0){const q=E.p[j?'N':'H'];W[0]=lerp(W[0],CX+(q[0]+E.p.rx)*CS,lev);W[1]=lerp(W[1],DECK+(q[1]+E.p.ry)*CS,lev)}const el=[W[0]+m*(34+14*(1-cl(-g[1]/70))),Math.max(DECK+40,W[1]+150)],dv=u>-.05;
   if(couche===0&&lt<A4.hisse+.6){avant(c,[W[0],W[1]+4],el,1.02)}
   if(dv===(couche===1)){if(couche===1&&u>0&&lev<1){/* l'ombre des doigts sur la face du parapet */c.save();c.globalAlpha=.5*(1-lev);c.fillStyle='#0a0410';for(const x of [-27,-9,9,26]){c.beginPath();c.ellipse(W[0]+x*1.1+7,W[1]+42,8,17,0,0,TAU);c.fill()}c.restore()}
-   main(c,W,1.02,{pa:g[3]-.5*lev,f1:g[4]+.12*ti-.4*lev,f2:g[5]+.1*ti,f3:g[6],ev:g[7],m,al:1-ez(lev),br:.55+.3*sin(t*3+j)})}})};
+   main(c,W,1.02,{pa:g[3]-.5*lev,f1:g[4]+.12*ti-.4*lev,f2:g[5]+.1*ti,f3:g[6],ev:g[7],m,lev,nuit:Math.max(.84*ez((lt-A4.hisse-.25)/.75),ez(lev*3)),br:.55+.3*sin(t*3+j)})}})};
 /* son corps reste sous le parapet tant qu'il n'a pas ses deux prises */
 AV.creux=(lt,A4)=>130*(1-ez((lt-A4.hisse+.1)/.75));
 const D0=2.8;S.main2={len:4.4,va(v){if(!G||v<.02){SP.p1();MARQUES.vide()}const lt=D0+v,c=ctx;G.time=20+lt;c.save();DA.plans[3](c,lt/9.5,20+lt,lt);c.restore()}};

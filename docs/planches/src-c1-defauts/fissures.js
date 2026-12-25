@@ -4,13 +4,15 @@ const L8=(l,k)=>[[3.05,150,1],[.1,130,.95],[2.35,95,.8],[.85,90,.8],[3.75,85,.7]
 const pont=c=>{c.drawImage(AV.nu,0,0,W,H)};
 /* les marques du pont : x, y du choc, portée, fentes */
 const M={
- e1:{lieu:'pont',R:Rp,src:pont,x:428,y:414,r:66,ry:19,L:L8(5.6,.85),sd:3,eclats:7},
- intro:{lieu:'pont',R:Rp,src:pont,x:648,y:416,r:104,ry:21,L:L8(6,1.05),sd:12,eclats:8}};
+ e1:{lieu:'pont',R:Rp,src:pont,x:428,y:414,r:92,ry:23,L:L8(9,1.15),sd:3,eclats:7},
+ intro:{lieu:'pont',R:Rp,src:pont,x:640,y:416,r:158,ry:27,L:L8(12,1.7),sd:33,eclats:14}};
 /* pBridge rend le pont neuf, ou le pont cuit avec les marques déjà ouvertes */
 const CUIT={};let act=[];AV.marques=a=>{act=a};
 AV.pont=b=>{AV.nu=b;const f=act.filter(([,q])=>q>=1).map(([k])=>k);if(!AV.on||!f.length)return b;const n=f.join('+');if(!CUIT[n]||CUIT[n].b!==b)CUIT[n]={b,o:LB.ailes.layer(W,H,c=>{c.drawImage(b,0,0,W,H);f.forEach(k=>CASSE.sol(c,M[k]))},P.LAYER)};return CUIT[n].o};
 /* en train de s'ouvrir : dessiné sur le sol, sous les ombres et le corps */
 AV.vif=c=>{if(!AV.on)return;act.forEach(([k,q])=>{if(q>0&&q<1)CASSE.sol(c,{...M[k],q,eclats:0})})};
+/* la lumière du décor passe par-dessus le sol : le creux, lui, reste dans l'ombre */
+const CR={};AV.creuxSol=c=>{if(!AV.on)return;act.forEach(([k,q])=>{if(q<1||!AV.nu)return;const o=CR[k]||(CR[k]=LB.ailes.layer(W,H,c=>CASSE.sol(c,M[k]),P.LAYER));c.save();c.globalAlpha=.62;c.drawImage(o,0,0,W,H);c.restore()})};
 const ouv=u=>u<=0?0:u>=.16?1:ez(u/.16)*.999;
 /* au choc, des éclats de dalle sautent du trou et retombent ; le poids se voit */
 const sautent=(c,x,y,u,n,k,sd,m)=>{if(u<=0||u>1)return;for(let i=0;i<n;i++){const a=HZ(i,sd)-.5,v=130+200*HZ(i,sd+1),X=x+a*110*k+a*300*k*u,Y=y-v*k*u+560*u*u,y1=y+(HZ(i,sd+2)-.5)*22;if(Y<y1)FXN.pierre(c,X,Y,3+6*HZ(i,sd+3)*k,u*(i%2?8:-7)+i,m,0,i)}};
@@ -26,8 +28,8 @@ const F1={lieu:'pont',R:Rp,src:pont,x:BX-24,y:412,r:150,ry:30,sd:14,sansDalles:1
 [F1,F2].forEach((f,j)=>{f.C=[];const r=j?285:175;[3.0,2.5,.1,.62,3.7,-.5].forEach((a,i)=>f.C.push([CASSE.chemin(Rp,f.x+Math.cos(a)*r*.72,412+Math.sin(a)*r*.14,a,(j?130:95)*(.7+.5*HZ(i,j)),j*40+i*3+2),[4,3.2,3.8,3,2.6,2.4][i],0]))});
 AV.froid=(c,n)=>{CASSE.sol(c,{...(n>1?F2:F1),q:1})};
 /* le calque de braise : le fond des joints, moins les dalles ; puis le même, flou, pour la lueur sur les bords */
-const BR={};const braise=n=>{if(BR[n])return BR[n];const o=LB.ailes.layer(W,H,c=>{AV.braise=(k,i)=>k>.55?(i%3?'#ffb04a':'#ff8f30'):k>.25?'#ee6a1f':'#b83c16';MARQUES.sol(c,n);AV.braise=null;CASSE.sol(c,{...(n>1?F2:F1),q:1,chaud:.8})},P.LAYER),f=document.createElement('canvas');f.width=o.width>>3;f.height=o.height>>3;const x=f.getContext('2d');x.imageSmoothingQuality='high';x.filter='blur(1.4px)';x.drawImage(o,0,0,f.width,f.height);return BR[n]={o,f}};
-AV.rageSol=c=>{const m=G.marque;if(!m||!m.n)return;const u=G.time-m.t0;if(u<0||u>3.4)return;const k=(1-ez((u-.5)/2.7))*ez(u/.06)*(.9+.1*Math.sin(u*11)),B=braise(m.n);if(k<=.01)return;c.save();c.globalAlpha=k;c.drawImage(B.o,0,0,W,H);c.globalCompositeOperation='lighter';c.globalAlpha=.5*k;c.drawImage(B.f,LB.ailes.XL,0,LB.ailes.XR-LB.ailes.XL,H);c.restore()};
+const BR={};const braise=n=>{if(BR[n])return BR[n];const o=LB.ailes.layer(W,H,c=>{AV.braise=(k,i)=>k>.55?(i%3?'#ff962f':'#f47a22'):k>.25?'#ee6a1f':'#b83c16';MARQUES.sol(c,n);AV.braise=null;CASSE.sol(c,{...(n>1?F2:F1),q:1,chaud:.8})},P.LAYER),f=document.createElement('canvas');f.width=o.width>>3;f.height=o.height>>3;const x=f.getContext('2d');x.imageSmoothingQuality='high';x.filter='blur(1.4px)';x.drawImage(o,0,0,f.width,f.height);return BR[n]={o,f}};
+AV.rageSol=c=>{const m=G.marque;if(!m||!m.n)return;const u=G.time-m.t0;if(u<0||u>3.4)return;const k=(1-ez((u-.5)/2.7))*ez(u/.06)*(.9+.1*Math.sin(u*11)),B=braise(m.n);if(k<=.01)return;c.save();c.globalAlpha=k;c.drawImage(B.o,0,0,W,H);c.globalCompositeOperation='lighter';c.globalAlpha=.26*k;c.drawImage(B.f,LB.ailes.XL,0,LB.ailes.XR-LB.ailes.XL,H);c.restore()};
 S.rage1={len:6,va(v){AV.marques([['e1',1]]);SP.rejoue('rage1',v,()=>{MARQUES.vide();SP.p1();G.bhp=5;calme();startFury(5)},{garde:()=>{SP.pare();G.php=4;AV.marques([['e1',1]])}})}};
 /* ---- 4. l'entrée au Clocher ---- */
 const X3=BX+C3X-60*C3;let q3=0;const E3M=()=>{Rt=Rt||CASSE.rangs(BEL3.pieces.dalles);return AV.e3m||(AV.e3m={lieu:'tour',R:Rt,x:X3-28,y:D+6,r:112,ry:26,L:L8(6.2,1.05),sd:23,eclats:8})};

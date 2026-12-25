@@ -24,6 +24,8 @@ const teinte=(n,k)=>{const F=FROID[n];if(k<=.01)return F;const a=k>.6?[mel(CHAUD
 /* une dalle : enfoncée dans son trou, ou basculée ; c'est le vrai sol qu'on déplace */
 function dalle(c,d,q,i,k,o){const m=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,y=(q[0][1]+q[2][1])/2,h=HZ(i,d.sd+3),e=(q[2][1]-q[0][1]),O=[[q[0][0]-1.4,q[0][1]-1.4],[q[1][0]+1.4,q[1][1]-1.4],[q[2][0]+1.8,q[2][1]+1.4],[q[3][0]-1.8,q[3][1]+1.4]],T=FROID[d.lieu];
  poly(c,O,d.chaud>.01?mel(T[0],CHAUD[0],.75*d.chaud):T[0]);
+ /* le trou a une paroi au fond et des gravats : on y voit une profondeur */
+ if(!(d.chaud>.01)){const E=ECL[d.lieu],a=e*.42*o;poly(c,[O[0],O[1],[O[1][0]+(O[2][0]-O[1][0])*.42,O[1][1]+a],[O[0][0]+(O[3][0]-O[0][0])*.42,O[0][1]+a]],mel(T[1],T[0],d.lieu==='pont'?.5:.2));for(let g=0;g<5;g++){const x=lp(q[3][0]+7,q[2][0]-9,(g+HZ(i,60+g))/7),Y=q[2][1]-1-e*.3*HZ(i,70+g),s=(2.4+3.4*HZ(i,80+g))*o;poly(c,[[x-s,Y],[x-s*.4,Y-s*.8],[x+s*.6,Y-s*.7],[x+s,Y]],mel(E[0],T[0],.35));poly(c,[[x-s*.4,Y-s*.8],[x+s*.6,Y-s*.7],[x+s*.3,Y-s*.3],[x-s*.5,Y-s*.35]],mel(E[1],T[0],.45))}}
  if(k>.34&&h>.5&&h<.8){/* en miettes */const E=ECL[d.lieu];for(let g=0;g<9;g++){const x=lp(q[3][0]+6,q[2][0]-6,HZ(i,20+g)),Y=lp(q[0][1]+3,q[2][1]-1,HZ(i,30+g))+2*k,s=(4+7*HZ(i,40+g))*o;poly(c,[[x-s,Y+s*.2],[x-s*.5,Y-s*.45],[x+s*.6,Y-s*.5],[x+s,Y],[x+s*.3,Y+s*.35]],E[g%3]);poly(c,[[x-s,Y+s*.2],[x+s*.3,Y+s*.35],[x+s,Y],[x+s,Y+s*.3],[x+s*.2,Y+s*.7],[x-s*.8,Y+s*.5]],E[0])}return}
  if(h<.5){/* enfoncée : on voit la tranche de la dalle d'au-dessus, puis elle, plus bas, dans l'ombre */
   const dy=(3+e*.5*k)*o,ro=(HZ(i,d.sd+4)-.5)*.05*k*o;c.save();poly(c,O);c.clip();poly(c,[O[0],O[1],[O[1][0],O[1][1]+dy+1],[O[0][0],O[0][1]+dy+1]],T[1]);
