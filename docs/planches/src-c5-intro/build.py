@@ -8,7 +8,9 @@ arg=[a for a in sys.argv[1:] if not a.startswith('--')]
 # même base que les cinématiques de phase : on reprend sa liste de fichiers
 src=rd(C/'build.py');g={'__file__':str(C/'build.py')};exec(src[:src.index("son='{}'")],g);js=g['js'];js=js[:js.rindex('return{init')]
 c4=R/'chapters/ch4-frostbound/src/js'
-boite4="LB.ailes=LB.ailes||{X:160,Y:0};const C4=(()=>{const P1D={Q:{vig:VIG}},SFX={};"+'\n'.join(rd(c4/f) for f in ['05-outils.js','08-matieres.js','09-givre.js','80-cine-tables.js','81-cine-tour.js','83-cine-outro.js'])+"\nreturn{plan:FO[3],T:CT4.o4,piste}})();\n"
+# le dernier plan du C4 tel que validé ici, sans l'habillage ajouté depuis dans le jeu (il demande toute l'intro du C4)
+fin4=rd(c4/'83-cine-outro.js').split('/* ---------- outro, version spectacle')[0]+'return[0,0,0,o4]})();'
+boite4="LB.ailes=LB.ailes||{X:160,Y:0};const C4=(()=>{const P1D={Q:{vig:VIG}},SFX={};"+'\n'.join(rd(c4/f) for f in ['05-outils.js','08-matieres.js','09-givre.js','80-cine-tables.js','81-cine-tour.js'])+'\n'+fin4+"\nreturn{plan:FO[3],T:CT4.o4,piste}})();\n"
 P6=H.parent/'src-c6-persos';S6=H.parent/'src-c6-scenes'
 boite6="const C6=(()=>{"+'\n'.join(rd(P6/f) for f in ('kit6.js','blessures.js','etoffes.js','vharos.js','nocthrys.js','monstre.js'))+'\n'+rd(S6/'bati6.js')+'\n'+rd(S6/'decors6.js')+'\n'+rd(S6/'films.js').split('function initFilms()')[0]+"\nreturn{D6,VH,loin,loinAv,phare,feux,lueur,plein,TX,TY,porte:D6.porte,ogive:B6.ogive,init(){VH.init();D6.init()}}})();\n"
 js+="const VIG=LB.cacheLayer(1300,540,c=>{const g=c.createRadialGradient(650,250,260,650,270,760);g.addColorStop(0,'rgba(6,8,16,0)');g.addColorStop(1,'rgba(6,8,16,.62)');c.fillStyle=g;c.fillRect(0,0,1300,540)},{jet:true,k:.5});LB.CH_COL[6]='#bb8bff';\n"+boite4+boite6+rd(H/'exterieur.js')+'\n'+rd(H/'films5.js')+"\n})();\n"
