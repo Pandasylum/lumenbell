@@ -1,7 +1,37 @@
-/* ---------- intro et outro (LB.cine) : BLOCS GRIS, à remplacer par la planche validée, plan par plan ----------
-   SOL_F : le sol est plus haut qu'en combat, pour que la légende ne couvre jamais les pieds en téléphone paysage. d : durée du plan (s), calée sur la musique. */
-const FILM=(()=>{const SOL_F=372,COLS=LB.CH_COL,suivant=6+1;
-  const plan=(ph,x,suite)=>(p,t,lt,st,c)=>{c.save();c.translate(0,SOL_F-HY);GRIS.DECOR.fond(c,ph);LB.da.rect(c,-200,H,W+400,HY,'#232a38');const u=LB.da.ez(lt/3);LB.watcherShadow(c,x*u,HY);LB.drawWatcher(c,x*u,HY,u<1?'walk':'idle',lt);c.restore();LB.da.vign(c,.25);if(suite)suite(c,lt)};
-  const plans=L=>()=>L.map(([d,draw])=>({d,en:'TO WRITE',fr:'À ÉCRIRE',draw}));
-  return{intro:LB.cine.create({key:'intro',scenes:plans([[6,plan(1,200)],[6,plan(2,260)],[7,plan(3,300,(c,lt)=>LB.title(c,lt,1,{col:CHAPTER.color,sub:_('Chapter ','Chapitre ')+LB.ROMAN[CHAPTER.n]+' · '+CHAPTER.title}))]])}),
-    outro:LB.cine.create({tale:'outro',scenes:plans([[6,plan(3,300)],[7,plan(1,230)],[7,plan(2,180,(c,lt)=>LB.nextCard(c,lt,{n:suivant,name:_('TO WRITE','À ÉCRIRE'),col:COLS[suivant]||CHAPTER.color}))]])})}})();
+/* ---------- intro, choix et fin (LB.cine) : cinématiques validées (docs/planches/c6-cines.html), dessinées par C6.films (19-x-films.js) ----------
+   n : le plan de la planche ; d : sa durée (s), calée sur la musique ; dit : la fenêtre de chaque phrase, jamais pendant un coup ; sons : [clé de SFX, instant, volume].
+   Le choix : huit secondes, un seul bouton, aucune consigne. Un appui = le Veilleur frappe et prend la lanterne (sacrifier) ; rien = il retient son bras (sceller). Le dernier choix fait compte (LB.choixVharos, lu par le Chapitre VII). */
+const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sourd : les premiers instants n'écoutent pas (l'appui qui a fermé la carte d'avant) ; dit : un appui pendant qu'il parle attend la fin de sa phrase */
+  let pas=null,fin='choix';
+  /* un plan : son dessin, et le plan d'après préparé une étape par image pendant qu'il joue */
+  const plan=(n,d,dit,en,fr,o)=>{o=o||{};let suite=o.suite;const sons=o.sons||[];return{d,en,fr,dit,voix:o.voix,appui:o.appui,
+    enter(st){pas=null;if(o.enter)o.enter(st)},cue:sons.map(([k,t,v])=>[t/d,()=>son(k,v)]).concat(o.cue||[]),
+    draw(p,t,lt,st,c){F.draw(c,n,lt,d);if(o.dessus)o.dessus(c,lt,st);if(suite!=null){if(!pas)pas=F.prepare(suite);else if(pas.next().done)suite=null}}}};
+  const intro=()=>[
+    plan(0,9,[[.5,5.5],[5.6,8.7]],'At the far end of the land, a tower of violet light watched over a last rampart. Its gate had stayed shut for ages.',"Au bout des terres, une tour à la lumière violette gardait un dernier rempart. Sa porte était restée close depuis des âges.",{suite:1}),
+    plan(1,9,[[.7,3.6],[3.9,8.5]],'At its foot, people slept without fear. So long as it held, they said, no great harm could come.',"À son pied, on dormait sans crainte. Tant qu'elle tiendrait, disait-on, rien de grave ne pourrait arriver.",{suite:3}),
+    plan(2,6,[[1.6,5.4]],'Yet one evening, the light trembled.',"Un soir, pourtant, la lumière a tremblé.",{sons:[['tremble',1.4],['gronde',4.2]],suite:3}),
+    plan(3,8,[[1,6.6]],'The order sent the eldest of its Priors there.',"L'ordre a envoyé là-bas le plus ancien de ses Doyens.",{suite:4}),
+    plan(4,9,[[.9,3.2],[4.3,8.4]],'He never came down. That night, behind the gate, something answered.',"Il n'est jamais redescendu. Cette nuit-là, derrière la porte, quelque chose a répondu.",{sons:[['poing',.37,.75],['poing',1.87,.87],['poing',3.37],['oeil',5.6]],suite:5}),
+    plan(5,7,null,'','',{sons:[['tourL',4.25]]})];
+  /* la fin commune, après l'une ou l'autre */
+  const commun=()=>[
+    plan(20,8,[[1,6]],'He trusted the one who climbed up to see him.',"Il avait confiance en celui qui montait le voir.",{suite:21}),
+    plan(21,10,[[.9,5.7],[6,9.5]],'Beyond the gate, at the heart of all lands, stands one last tower. The Watcher sets out again.',"Derrière la porte, au centre de toutes les terres, se dresse une dernière tour. Le Veilleur se remet en route.",{suite:22}),
+    plan(22,8,[[1.2,6]],'Out there, a white light beats faintly.',"Là-bas, une lumière blanche bat faiblement.",{suite:23}),
+    {d:8,col:LB.CH_COL[7],en:'Chapter VII · The First Bell. To be continued.',fr:'Chapitre VII · The First Bell. À suivre.',draw(p,t,lt,st,c){LB.nextCard(c,lt,{n:7,name:'The First Bell',col:LB.CH_COL[7],decor:c=>F.suivre(c,lt)})}}];
+  const choisit=v=>()=>{fin=v;LB.choixVharos(v)};
+  const sacrifier=()=>[
+    plan(16,12,[[4,7.4],[8.4,11.4]],'The Watcher strikes and takes the lantern. A small violet glow stirs inside.',"Le Veilleur frappe et prend la lanterne. Une petite lueur violette s'y ranime.",{enter:choisit('sacrifier'),sons:[['impact',1.27,.9],['vibre',8]],suite:17}),
+    plan(17,8,[[3.8,5.4],[5.5,7.6]],'The tower goes dark. Those below will not see it again.',"La tour s'éteint. En bas, on ne la reverra plus.",{sons:[['eteint',3.2]],suite:20}),...commun()];
+  const sceller=()=>[
+    plan(18,9,[[.7,2.8],[3.2,7]],'The Watcher holds back. The lantern seals Vharos into the stone.',"Le Veilleur retient son bras. La lanterne scelle Vharos dans la pierre.",{enter:choisit('sceller'),suite:19}),
+    plan(19,8,[[.8,3.3],[3.6,7.6]],'The tower still shines. No footstep echoes on the rampart now.',"La tour brille encore. Aucun pas ne résonne plus sur le rempart.",{suite:20}),...commun()];
+  const frappe=st=>{if(st.choix&&st.lt>=CHOIX_T.dit&&!st.pris){st.pris=1;st.suite(sacrifier())}};
+  const choix=()=>plan(15,8,[[1,5.6]],'“Take the lantern, if you can bear what comes with it.”',"« Prends la lanterne, si tu en supportes les conséquences. »",{voix:1,suite:18,
+    enter(st){fin='choix';st.choix=0},appui(st){if(!st.choix&&st.lt>=CHOIX_T.sourd)st.choix=st.lt;frappe(st)},
+    cue:[[1/8,()=>{son('doyen5');MUSIQUE.sourdine(3.7)}]],
+    dessus(c,lt,st){if(st.choix)LB.da.glow(c,366,202,80,'255,214,130',CHOIX_T.lueur*Math.min(1,(lt-st.choix)/.25));frappe(st)}});
+  return{fin:()=>fin,
+    intro:LB.cine.create({key:'intro',scenes:intro}),
+    outro:LB.cine.create({tale:'outro',onStart(){fin='choix'},scenes:()=>[choix(),...sceller()]})}})();

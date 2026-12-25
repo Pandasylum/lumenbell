@@ -8,6 +8,8 @@
      légende (annonce du chapitre suivant) ; enter(st) au début du carton ; cue = [[p, fn], …] : fn une seule fois quand
      l'avancement p du carton dépasse le seuil. draw(p, t, lt, st, cx) : p avancement du carton (0 à 1), t temps depuis le
      début, lt temps dans le carton, st état de la lecture (drapeaux libres), cx contexte du canvas (repère 960 x 540).
+   - dit = [[a, b, n], …] : les phrases du carton une à une, chacune dans sa fenêtre (s dans le carton), jamais pendant un coup ; n : phrases dites ensemble (1). Sans dit, tout le texte d'un coup. voix = true : phrase d'un personnage, en italique.
+   - appui(st) : le carton attend un geste (choix de la fin du Chapitre VI) : touche, doigt ou manette l'appellent, « Passer » se cache et ne passe plus. st.suite(cartons) : le carton en cours s'arrête là et ces cartons remplacent les suivants, sans noir (net).
    - key : drapeau « vue » (LB.key(key), par ex. lb-ch1-intro), écrit à la fin ou au passage ; sans key, aucun drapeau.
      testSeen : la copie de test du Chapitre I le pose pour ne jamais lire le drapeau (intro considérée vue).
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
@@ -22,7 +24,7 @@
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
 LB.CINE_T={raccord:1.5,   /* s : après un raccord, l'image passe de la taille de l'arène à la sienne */
-  fade:.8,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
+  fade:.8,dit:.3,phrases:/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
   land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.55,tol:24}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
@@ -37,6 +39,7 @@ LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:fl
  'html.cine-land .cbox{width:100%;height:100%;aspect-ratio:auto}\n'+
  'html.cine-land .ccap{position:absolute;left:0;right:0;bottom:0;max-width:none;min-height:0;margin:0;padding:calc(var(--cap-pad,10px) + 22px) 124px var(--cap-pad,10px);background:linear-gradient(transparent,rgba(0,0,0,.72) 60%);font-size:clamp(13px,2.6vw,18px);line-height:1.35;pointer-events:none}\n'+
  'html.cine-land .ccap.song{position:absolute;transform:none;margin:0;padding:calc(var(--cap-pad,10px) + 22px) 124px var(--cap-pad,10px)}\n';
+LB.CINE_CSS+='.ccap.voix{font-style:italic}\n#cineSkip[hidden]{display:none}\n';
 LB.cine=(()=>{
   const T=LB.CINE_T,c01=v=>v<0?0:v>1?1:v;
   const guets=[],signale=()=>{for(const f of guets)f()};
@@ -78,24 +81,29 @@ LB.cine=(()=>{
     cx.drawImage=(img,...a)=>{if(E&&img&&a.length===4&&!img.__ax){const m=cx.getTransform();
       if(Math.abs(m.a/K-1)<.01&&Math.abs(m.d/K-1)<.01&&Math.abs(m.e/K-E)<1&&Math.abs(a[0])<=tol&&Math.abs(a[2]-960)<=tol&&Math.abs(a[1])<=tol&&a[3]>540-2*tol&&isVig(img))return di(img,-E,a[1],960+2*E,a[3])}
       return di(img,...a)};
-    sk.addEventListener('click',()=>{if(cur)cur.skip()});
-    window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(T.keys.includes(e.key))cur.skip()},true);
+    sk.addEventListener('click',()=>{if(cur)cur.skip()});box.addEventListener('pointerdown',()=>{if(cur)cur.appuie()});
+    window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(cur.attend()){if(!e.repeat&&e.key!=='Escape')cur.appuie()}else if(T.keys.includes(e.key))cur.skip()},true);
     return{cx,K};
   }
   function create(o){
     mount();
     const key=o.key?LB.key(o.key):null;
     let seen=o.testSeen?true:key?LB.store.get(key,'0')==='1':false,st=null;
-    const dur=s=>Math.max(T.min,s.d);
+    const dur=s=>s.net?s.d:Math.max(T.min,s.d);
+    const ecrit=t=>LB.charte.legende(cap,t),texte=s=>s.txt?s.txt():LB._(s.en,s.fr);
+    /* la phrase de l'instant : son rang et son opacité */
+    function phrase(s,lt,change){const q=s.dit.findIndex(([a,b])=>lt>=a&&lt<b);if(change||q!==st.q){st.q=q;if(q>=0){let k=0;for(let i=0;i<q;i++)k+=s.dit[i][2]||1;ecrit(texte(s).split(T.phrases).slice(k,k+(s.dit[q][2]||1)).join(' '))}else ecrit('')}
+      return q<0?0:c01(Math.min(lt-s.dit[q][0]+.05,s.dit[q][1]-lt)/T.dit)}
     function advance(dt){
       st.t+=dt;if(o.onTick)o.onTick(st.t,dt);
       const sc=st.sc;let acc=0,i=0;for(;i<sc.length;i++){if(st.t<acc+dur(sc[i]))break;acc+=dur(sc[i])}
       if(i>=sc.length){finish();return false}
-      const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,st.lien&&st.lien.entre&&!i?1:lt/T.fade,st.lien&&st.lien.sort&&i===sc.length-1?1:(d-lt)/T.fade);
+      const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,(st.lien&&st.lien.entre&&!i)||s.franc?1:lt/T.fade,st.lien&&st.lien.sort&&i===sc.length-1?1:(d-lt)/T.fade);
       if(!suit(st,i,sc.length)){finish();return false}
-      if(st.i!==i){st.i=i;LB.charte.legende(cap,s.txt?s.txt():LB._(s.en,s.fr));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);if(s.enter)s.enter(st)}
+      const neuf=st.i!==i;
+      if(neuf){st.i=i;if(!s.dit)ecrit(texte(s));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);cap.classList.toggle('voix',!!s.voix);sk.hidden=!!s.appui;if(s.enter)s.enter(st)}
       if(s.cue)s.cue.forEach(([at,fn],k)=>{const n='cue'+i+'-'+k;if(!st[n]&&st.p>at){st[n]=1;fn(st)}});
-      cap.style.opacity=String(c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
+      cap.style.opacity=String(s.dit?phrase(s,lt,neuf):c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
       return true;
     }
     function render(){
@@ -126,14 +134,15 @@ LB.cine=(()=>{
     }
     function play(done,lien){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
-      sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';
+      sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';sk.hidden=false;
       box.hidden=false;st={t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      st.suite=sc=>{const s=st.sc[st.i];st.sc=[...st.sc.slice(0,st.i),{...s,d:st.lt,net:1},...sc.map((x,k)=>k?x:{...x,franc:1})]};
       if(st.lien&&st.lien.entre)raccord(st,1,0);
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
-    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(st)st.skipped=true;finish()},
+    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     return self;
   }
@@ -181,7 +190,7 @@ LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0)){if(u
    Toutes les valeurs sont dans LB.NEXT_T. */
 LB.CH_LIS={1:'#f3b072',2:'#a6e3cc',4:'#cfe6f5',6:'#e2cbff'};   /* « --lis » par chapitre (filet, cloche, contours des cadres) : même valeur que --lis du style du chapitre ; sans entrée : la couleur du chapitre */
 LB.lis=col=>{for(const n in LB.CH_COL)if(LB.CH_COL[n]===col)return LB.CH_LIS[n]||col;return col};
-LB.CH_COL={1:'#ff7a2b',2:'#4fe0cc',3:'#b9cf5a',4:'#9fd2f0',5:'#c9ced3',6:'#bb8bff'};   /* code couleur par chapitre (docs/GLOSSAIRE.md, CH_COL) ; VII et suivants s'ajoutent ici */
+LB.CH_COL={1:'#ff7a2b',2:'#4fe0cc',3:'#b9cf5a',4:'#9fd2f0',5:'#c9ced3',6:'#bb8bff',7:'#ffffff'};   /* code couleur par chapitre (docs/GLOSSAIRE.md, CH_COL) ; les suivants s'ajoutent ici */
 LB.NEXT_T={delay:1,in:.6,at:.35,y1:112,y2:190,size1:26,size2:78,maxW:820,x:480,ls1:2,ls2:3,
   head:'Lumen',tail:['Bell · chapter ','Bell · chapitre '],roman:['','I','II','III','IV','V','VI','VII']};
 LB.nextCard=(c,s,o)=>{

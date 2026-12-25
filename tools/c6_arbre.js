@@ -1,0 +1,26 @@
+// Secoue l'arbre d'une planche : ne garde d'un bloc de code que ce que ses racines appellent. Partagé par c6_scenes.js et c6_films.js.
+/* ---- secoue l'arbre : une déclaration reste si son nom est cité par ce qui reste (prudent : un homonyme garde tout) ---- */
+const directs=n=>{const L=[];for(const st of n.type==='Program'||n.type==='BlockStatement'?n.body:n.type==='ForStatement'?[n.init]:/^For(Of|In)/.test(n.type)?[n.left]:[])if(st){if(st.type==='VariableDeclaration')L.push(...st.declarations.flatMap(d=>noms(d.id)));else if(st.type==='FunctionDeclaration')L.push(st.id.name)}return L};
+const ids=(n,o,out)=>{if(!n||typeof n.type!=='string')return;if(n.type==='Identifier'){out.add(n.name);return}
+  if(n.type==='MemberExpression'){ids(n.object,o,out);if(n.computed)ids(n.property,o,out);else out.add('.'+n.property.name);return}
+  if(n.type==='Property'){if(n.computed)ids(n.key,o,out);ids(n.value,o,out);if(!n.computed&&n.key.name)out.add('.'+n.key.name);return}
+  const caches=/Function/.test(n.type)?n.params.flatMap(noms):directs(n),L=caches.length?new Set():out;
+  for(const k in n){const v=n[k];if(Array.isArray(v))v.forEach(x=>ids(x,o,L));else if(v&&typeof v==='object')ids(v,o,L)}
+  if(L!==out){for(const x of caches)L.delete(x);for(const x of L)out.add(x)}};
+const noms=p=>p.type==='Identifier'?[p.name]:p.type==='ObjectPattern'?p.properties.flatMap(q=>noms(q.value)):p.type==='ArrayPattern'?p.elements.flatMap(q=>q?noms(q):[]):p.type==='AssignmentPattern'?noms(p.left):[];
+const N=n=>{const o=new Set();ids(n,0,o);return o};
+function garde(corps,racines,txt){/* corps : instructions d'un bloc ; rend le texte gardé */
+  const U=[];for(const st of corps){if(st.type==='VariableDeclaration')for(const d of st.declarations){if(d.id.type==='ObjectPattern')for(const q of d.id.properties)U.push({st,d,q,n:noms(q.value),r:N(d.init),txt:null});else U.push({st,d,n:noms(d.id),r:null,node:d.init})}
+    else if(st.type==='FunctionDeclaration')U.push({st,n:[st.id.name],r:null,node:st});else U.push({st,n:[],r:null,node:st,libre:1})}
+  const veux=new Set(racines),pris=new Set();let bouge=true;
+  const module_=u=>u.node&&u.node.type==='CallExpression'&&u.node.callee.type==='ArrowFunctionExpression'&&u.node.callee.body.type==='BlockStatement'&&u.node.callee.body.body.some(z=>z.type==='ReturnStatement'&&z.argument&&z.argument.type==='ObjectExpression');
+  while(bouge){bouge=false;for(const u of U){if(pris.has(u)||!(u.libre||u.n.some(x=>veux.has(x))))continue;pris.add(u);bouge=true;u.mod=module_(u);if(u.mod)continue;if(u.q)veux.add('.'+u.q.key.name);for(const x of u.r||N(u.node))veux.add(x)}
+    for(const u of pris)if(u.mod){const b=u.node.callee.body.body,ret=b.find(z=>z.type==='ReturnStatement').argument,P=ret.properties.filter(p=>veux.has('.'+p.key.name)||p.key.name==='init'),k=P.map(p=>p.key.name).join();if(u.k===k)continue;u.k=k;bouge=true;
+      const rac=new Set(P.flatMap(p=>[...N(p.value)])),g=garde(b.filter(z=>z.type!=='ReturnStatement'),rac,txt);u.txt=`(()=>{${g.txt}\nreturn{${P.map(p=>txt.slice(p.start,p.end)).join(',')}}})()`;for(const x of g.veux)veux.add(x)}}
+  const L=[];let av=null;for(const st of corps){const us=U.filter(u=>u.st===st&&pris.has(u));if(!us.length)continue;
+    const c=txt.slice(av==null?st.start:av,st.start);
+    if(st.type!=='VariableDeclaration'){L.push(txt.slice(st.start,st.end));continue}
+    const D=[],vu=new Set();for(const u of us){if(vu.has(u.d))continue;vu.add(u.d);if(u.q)D.push('{'+us.filter(z=>z.d===u.d).map(z=>txt.slice(z.q.start,z.q.end)).join(',')+'}='+txt.slice(u.d.init.start,u.d.init.end));else D.push(txt.slice(u.d.id.start,u.d.id.end)+(u.d.init?'='+(u.txt||txt.slice(u.d.init.start,u.d.init.end)):''))}
+    L.push(st.kind+' '+D.join(',\n ')+';')}
+  return{txt:L.join('\n'),veux}}
+module.exports={garde,noms,N};

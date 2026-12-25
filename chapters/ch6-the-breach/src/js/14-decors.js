@@ -202,9 +202,9 @@ function breche(c,t,o){o=o||{};if(o.fond)o.fond(c);else{met(c,F.b0);c.save();c.g
 let NU=null;function nuit(c,n,x,y,S){if(n<=0)return;NU=NU||LB.da&&document.createElement('canvas');const w=650,h=270,k=.5;if(NU.width!==w){NU.width=w;NU.height=h}const q=NU.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='copy';q.fillStyle=`rgba(4,2,12,${.93*n})`;q.fillRect(0,0,w,h);q.setTransform(k,0,0,k,AI*k,0);q.globalCompositeOperation='destination-out';const tr=(X,Y,R,a)=>{const g=q.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.45,`rgba(0,0,0,${a*.72})`);g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(X-R,Y-R,2*R,2*R)};if(x!=null)tr(x,y,250,1);for(const [X,Y,R,a] of S||[])tr(X,Y,R,a);c.drawImage(NU,-AI,0,W+2*AI,H)}
 /* ce qui est loin prend la couleur de la nuée ; a : force du voile */
 const voileL=(c,f,a)=>{f(c);c.globalCompositeOperation='source-atop';c.fillStyle=`rgba(92,54,156,${a})`;c.fillRect(-400,-400,800,800);c.globalCompositeOperation='source-over'};
-/* un lieu à la fois : l 1 la porte, 2 le rempart, 3 la brèche ; sans l, tout (planches) */
-function init(l){const ici=n=>!l||l===n;
- if(ici(1)){F.p0=plein(c=>porteFond(c));F.p1=plein(porteMur);F.p2=plein(c=>porteSol(c,1));if(!l)F.p2a=plein(c=>porteSol(c,0));F.pI=plein(friseV);F.pJ=plein(forme);F.pK=plein(c=>{crochet(c);poudre(c)})}
+/* un lieu à la fois : l 1 la porte, 2 le rempart, 3 la brèche ; sans l, tout (planches) ; av : aussi le sol sans traces (l'intro, avant le combat) */
+function init(l,av){const ici=n=>!l||l===n;
+ if(ici(1)){F.p0=plein(c=>porteFond(c));F.p1=plein(porteMur);F.p2=plein(c=>porteSol(c,1));if(!l||av)F.p2a=plein(c=>porteSol(c,0));F.pI=plein(friseV);F.pJ=plein(forme);F.pK=plein(c=>{crochet(c);poudre(c)})}
  if(ici(2)){F.rI=plein(friseR);F.r0=plein(rempFond);F.rA=plein(nuA,1);F.rB=plein(nuB,1);F.r2=plein(rempSol);F.r3=plein(rempMeubles)}
  if(ici(3)){F.b0=plein(brFond,1);F.b1=plein(ruines);F.b2=plein(brSol)}
  if(l!==1){F.cr=cale(90,70,45,60,creneau);F.po=cale(120,170,60,164,potence);F.cl=cale(60,60,30,12,clocheA);F.ft=cale(180,300,90,220,teteTour);F.fp=cale(230,170,120,90,panRemp);F.fpl=cale(230,170,120,90,c=>voileL(c,panRemp,.6));F.fel=cale(160,120,70,70,c=>voileL(c,escal,.5));F.fe=cale(160,120,70,70,escal)}}

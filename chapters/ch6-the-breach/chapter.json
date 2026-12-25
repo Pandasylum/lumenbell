@@ -21,30 +21,34 @@
     "embrasement": "phase1",
     "explosion": "phase1",
     "feu-jet": "phase1",
+    "flamme-baisse": "intro",
     "foudre": {
       "fichier": "foudre-c1",
       "groupe": "commun"
     },
     "fracas-c1": "phase1",
     "grand-elan": "phase1",
+    "grondement": "intro",
     "impact": "commun",
     "impact-lourd-c1": "phase1",
+    "lampe-eteinte": "outro",
     "lancer": "commun",
+    "lanterne-vibre": "outro",
     "liane-claque-c3": "phase1",
     "liane-fouet-c3": "phase1",
     "montee": "phase1",
     "murmure": "phase1",
+    "musique-choix": {
+      "fichier": "musique-c6-cine-choix",
+      "groupe": "outro"
+    },
     "musique-intro": {
-      "fichier": "musique-c1-intro",
+      "fichier": "musique-c6-cine-intro",
       "groupe": "intro"
     },
     "musique-menu": {
       "fichier": "musique-c6-menu",
       "groupe": "menu"
-    },
-    "musique-outro": {
-      "fichier": "musique-c1-outro",
-      "groupe": "outro"
     },
     "musique-p1": {
       "fichier": "musique-c6-p1",
@@ -74,8 +78,17 @@
       "fichier": "musique-c6-s-p1out",
       "groupe": "phase1"
     },
+    "musique-sacrifier": {
+      "fichier": "musique-c6-cine-fin-sacrifier",
+      "groupe": "outro"
+    },
+    "musique-sceller": {
+      "fichier": "musique-c6-cine-fin-sceller",
+      "groupe": "outro"
+    },
     "planches": "phase1",
     "pluie-verre": "phase1",
+    "poing-sol": "intro",
     "porte-pierre-c4": "phase1",
     "riposte": "commun",
     "roche-arrache": "phase1",
@@ -83,6 +96,7 @@
     "souffle-c1": "phase1",
     "surcharge": "phase1",
     "tintement-c1": "phase1",
+    "tour-lumiere": "intro",
     "veilleur-blocage": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
@@ -91,6 +105,11 @@
     "voix-c6-petit": "phase1",
     "voix-c6-porte": "phase1",
     "voix-c6-pousse": "phase1",
-    "yeux": "phase1"
+    "voix-c6-prends": "outro",
+    "yeux": "phase1",
+    "yeux-c6-intro": {
+      "fichier": "yeux",
+      "groupe": "intro"
+    }
   }
 }
