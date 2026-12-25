@@ -534,3 +534,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Chapitre I : le Colosse vit entre deux attaques (il souffle, griffe les dalles, secoue ses ailes), et le pont comme la Fonderie gardent les marques de ses rages.
 - 24 déc. 2026 · Chapitre I : sa seconde vie au Clocher et sa sortie de la Fonderie, où il crève la voûte, sont de vraies scènes. L'intro mène au pont sans coupure, et les braises s'éteignent sur les toits des villages à la fin.
 - 24 déc. 2026 · Chapitre IV : intro, fin, entrées et défaites des boss refaites, avec une caméra qui s'approche et de vraies lumières. Quatre contres neufs remplacent la foudre, et le décor reste abîmé après les plus gros coups.
+- 25 déc. 2026 · Chapitre II : quand un boss entre en rage, ça se voit. La Voix hurle et tous les miroirs se tournent vers toi, l'Ancien se frappe le torse comme un gong, le Phare s'éteint puis se rallume d'un coup.
+- 25 déc. 2026 · Chapitre II : dans l'intro, quelque chose d'immense passe sous le Phare ; à la fin, la fissure court jusqu'à nos pieds. Le nuage de rouille se souffle d'un coup de bâton, mais l'Ancien y reste caché.

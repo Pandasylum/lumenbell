@@ -1,0 +1,30 @@
+/* ================= Outro, plan 3 : la fissure part de la Flèche qui se brise et court jusqu'à nous =================
+   Planche docs/planches/c2-spectacle.html (point 5), décision docs/decisions/2026-12-25-c2-reveils-films.md. Durée, texte et sons du plan inchangés.
+   Q.faille(c, t, pres) est dessinée par le plan (83-cine-outro-gestes.js) : dans la plaine (pres 0), puis sur le sol proche (pres 1). Temps en secondes depuis le début du plan. */
+(()=>{const {lp,poly,puff}=DK,{H,vif}=CK,Q=CDA,{seg,ez,alea}=Q,O=Q.PLANS.outro;
+  const [T1,T2]=Q.SECOUSSES,ARR=3.15;/* elle est à nos pieds */
+  O[2].cam=t=>{const v=t-ARR,k=ez(seg(t,T2,1.2)),h=v>0?Math.exp(-v*2.2):0;return[480+(v>0?9*h*Math.sin(v*41):0),270+50*k+(v>0?12*h*Math.cos(v*37):0),1.06+.08*k+.03*ez(seg(t,ARR,2.6))]};for(const k in O[2].L)O[2].L[k].z=1.2;   /* la vue se serre : calques plus fins */
+  /* le tracé, de la ligne d'horizon au bord de l'image : brisures franches, demi-largeur en perspective */
+  const R=(()=>{const P=[[524,406,0],[536,412,.03],[512,419,.06],[529,428,.10],[498,438,.16],[522,450,.23],[486,463,.32],[500,478,.42],[462,494,.54],[497,513,.68],[452,536,.84],[486,562,1],[440,600,1.2]],L=[];
+    P.forEach(([x,y,k],i)=>{if(i){const q=P[i-1],m=.42+.2*H(i,3);L.push({x:lp(q[0],x,m)+(H(i,4)-.5)*30*k,y:lp(q[1],y,m),w:2+66*lp(q[2],k,m),a:H(i,5),b:H(i,6)})}L.push({x,y,w:2+66*k,a:H(i,7),b:H(i,8)})});return L})();
+  Q.faille=(c,t,pres)=>{if(!pres){/* dans la plaine, elle quitte le pied de la tour brisée */
+      const k=ez(seg(t,T1,T2-T1));if(k<=0)return;const P=[[562,372],[552,379],[561,385],[541,391],[546,397],[526,404],[530,410]],n=(P.length-1)*k,A=[],D=[];for(let i=0;i<P.length;i++){if(i>n+.999)break;const a=P[Math.max(0,i-1)],f=Math.min(1,n-i+1),x=lp(a[0],P[i][0],i?f:1),y=lp(a[1],P[i][1],i?f:1),w=(1.2+1.1*i)*(1-.4*(i/(n+.1)));A.push([x-w,y]);D.push([x+w,y+.5])}const F=[...A,...D.reverse()];c.save();c.translate(-1,-1.2);poly(c,F,'rgba(255,196,150,.7)');c.restore();poly(c,F,'#120a1c');
+      const h=P[Math.min(P.length-1,Math.ceil(n))];if(k<1){c.globalAlpha=.6;c.drawImage(puff('240,190,166'),h[0]-22,h[1]-18,44,24);c.globalAlpha=1}return}
+    const p=seg(t,T2-.05,ARR-T2),tete=Math.pow(p,1.25)*(R.length-1);if(p<=0)return;const ouv=(.55+.45*ez(seg(t,ARR-.25,.7)))*(1+.10*seg(t,ARR,3)),n=Math.min(R.length-1,Math.floor(tete)+1);
+    const G_=[],D_=[],prof=[];for(let i=0;i<=n;i++){const r=R[i],e=Math.min(1,(tete-i+1.4)/3.2),w=r.w*ouv*Math.max(0,e);G_.push([r.x-w*(.88+.24*r.a),r.y]);D_.push([r.x+w*(.88+.24*r.b),r.y]);prof.push(r.w*ouv*Math.max(0,e))}
+    if(G_.length<2)return;const F=[...G_,...D_.slice().reverse()];
+    /* le bord gauche se soulève : sa tranche prend le couchant ; l'ombre de l'autre lèvre tombe sur l'herbe */
+    {const h=prof.map((q,i)=>q*(.10+.10*R[i].a));poly(c,[...D_.map((q,i)=>[q[0]-1,q[1]]),...D_.map((q,i)=>[q[0]+prof[i]*.62,q[1]+prof[i]*.10]).reverse()],'rgba(14,8,24,.42)');
+      const H=G_.map((q,i)=>[q[0]-prof[i]*.10,q[1]-h[i]]);poly(c,[...H,...G_.slice().reverse()],'#6a4a5c');c.lineJoin='round';c.strokeStyle='rgba(255,204,158,.95)';for(let i=1;i<=n;i++){c.lineWidth=.9+prof[i]*.026;c.beginPath();c.moveTo(...H[i-1]);c.lineTo(...H[i]);c.stroke()}}
+    /* le trou, puis ses deux parois en couches de terre */
+    poly(c,F,'#07040d');c.save();const K=new Path2D();F.forEach((q,i)=>i?K.lineTo(q[0],q[1]):K.moveTo(q[0],q[1]));c.clip(K);
+    for(const[E,s,cols]of[[G_,1,['#6a485a','#45304a','#261a34']],[D_,-1,['#3a2844','#281b34','#170f22']]])for(let z=2;z>=0;z--){const d=[.20,.42,.68][z];const A=E.map((q,i)=>[q[0]+s*prof[i]*d*(.8+.4*(z%2?R[i].a:R[i].b)),q[1]+prof[i]*d*.55]);poly(c,[...E,...A.slice().reverse()],cols[z]);c.strokeStyle=s>0?'rgba(255,190,146,.28)':'rgba(255,190,146,.12)';c.lineWidth=1.2;c.beginPath();A.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+    /* mottes qui tombent dedans */for(let i=0;i<34;i++){const v=(t-T2-.25-2.6*alea(i,51))/.9;if(v<=0||v>=1)continue;const j=5+Math.floor((n-5)*alea(i,52));if(j>n||j<5)continue;const s=(1.6+prof[j]*.085)*(.6+.8*alea(i,53))*(1-v*.5),E=i%2?G_[j]:D_[j];c.save();c.translate(E[0]+(i%2?1:-1)*prof[j]*.55*v,E[1]+prof[j]*1.3*v*v);c.rotate(v*6+i);poly(c,[[-s,-s*.5],[s*.3,-s],[s,s*.3],[-s*.3,s]],i%3?'#5a3f56':'#b98074');c.restore()}c.restore();
+    c.strokeStyle='rgba(255,200,154,.9)';c.lineJoin='miter';for(let i=1;i<=n;i++){c.lineWidth=.8+prof[i]*.03;c.beginPath();c.moveTo(D_[i-1][0],D_[i-1][1]);c.lineTo(D_[i][0],D_[i][1]);c.stroke();}
+    /* fentes de côté */for(const[j,s,l]of[[8,-1,110],[12,1,150],[16,-1,190],[19,1,230]]){const v=ez((tete-j)/3.5);if(v<=0||j>n)continue;const E=(s<0?G_:D_)[j],w=2+prof[j]*.12,A=[],D=[];for(let i=0;i<=6;i++){const u=i/6*v,x=E[0]+s*l*u,y=E[1]+(i%2?-5:4)*(.4+prof[j]*.03)-l*.10*u,q=w*(1-i/6.2);A.push([x,y-q*.5]);D.push([x,y+q*.6])}poly(c,[...A,...D.slice().reverse()],'#0b0613');c.strokeStyle='rgba(255,196,150,.6)';c.lineWidth=1.1;c.beginPath();D.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+    /* la terre jaillit à la tête de la fissure, puis à nos pieds */
+    const jet=(x,y,v,s,sd,m)=>{if(v<=0||v>=1.2)return;for(let i=0;i<m;i++){const L=.6+.6*alea(i,sd),q=v/L;if(q>=1)continue;const a=(alea(i,sd+1)-.5)*1.9,V=s*(.5+.8*alea(i,sd+2)),X=x+Math.sin(a)*V*q*1.1,Y=y-V*1.3*4*q*(1-q)*.55,z=(1.2+s*.035*alea(i,sd+3))*(1-.4*q);c.globalAlpha=1-q*q;c.save();c.translate(X,Y);c.rotate(q*9+i);poly(c,[[-z,-z*.5],[z*.3,-z],[z,z*.3],[-z*.3,z]],i%3?'#6a4a60':'#e0a084');c.restore()}c.globalAlpha=1};
+    if(p<1){const r=R[n],s=30+r.w*1.1;c.globalAlpha=.34;for(let i=0;i<5;i++)c.drawImage(puff('214,160,150'),r.x-s*1.1+(i-2)*s*.4,r.y-s*.9-(i%2)*s*.2,s*2.2,s*1.2);c.globalAlpha=1}
+    for(let i=3;i<R.length;i+=2){const ti=T2-.05+(ARR-T2)*Math.pow(i/(R.length-1),.8);jet(R[i].x,R[i].y,(t-ti)/.75,26+R[i].w*1.5,60+i,9)}
+    {const v=(t-ARR+.05)/1.5;if(v>0&&v<1){for(let i=0;i<10;i++){const s=150+130*alea(i,91);c.globalAlpha=.5*(1-v)*Math.min(1,v*8);c.drawImage(puff('214,160,150'),R[22].x+(i-4.5)*70-s/2,520-90*vif(v)*(.6+.6*alea(i,92))-s*.25,s,s*.62)}c.globalAlpha=1}}};
+})();

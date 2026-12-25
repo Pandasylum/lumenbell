@@ -11,4 +11,4 @@
 | `plans.js` | 5. intro (la côte), outro (la vallée) |
 | `outils.js`, `scenes.js`, `page.js` | aides, scènes à graine fixe, bandeau |
 
-Temps des contres, gestes, PV et textes inchangés. Sans-Fond : pas touchée. À juger par Kevin, rien n'est codé dans le jeu.
+Temps des contres, gestes, PV et textes inchangés. Sans-Fond : pas touchée. Avis de Kevin (25 déc.) : points 2 et 5 retenus, 1 et 3 abandonnés, 4 modifié (`docs/decisions/2026-12-25-c2-reveils-films.md`). La planche se construit sur le jeu d'avant ce lot (site/ch2 de la PR 614).
