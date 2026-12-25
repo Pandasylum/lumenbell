@@ -57,6 +57,37 @@ piece('mur',()=>LB.cacheLayer(1300,270,c=>{c.translate(E,0);c.save();D.cam(c,2.1
 const ENC3=['#33587c','#7196ae','#b4c9d0'];
 const encre3=v=>LB.cacheLayer(250,330,c=>{ecrit(c,20,28,208,16,18,v,40,null,1.7)},{jet:true,k:kM(1.4,1.35)});
 const feuille5=(c,X,V,a,jour,l,h)=>{const M=pose5(X,V,a,h);papier5(c,M,.99);lignes5(c,M,jour,l);return M};
+/* ---------- GT : le givre qui part de la lanterne et prend la table (intro, troisième plan ; dans FI) ----------
+   Une nappe couchée dans le bois, en fougères à deux faces, sous les feuilles et la main ; elle avance par un front épais, puis elle reste. */
+const GT=(()=>{const PI2=Math.PI*2,FW_=250,FH_=330,O_=[LAN5.X-4,LAN5.V-22],{HZ}=LB.grands,q=(x,v)=>tab5(x,Math.min(TFOND-1,v)),YF=tab5(0,TFOND)[1];
+/* un cristal couché : deux faces, l'une vers la lune, l'autre à l'ombre */
+const lame=(c,x,v,a,l,w,k)=>{const C=Math.cos(a),D=Math.sin(a),p=(d,n)=>q(x+C*d-D*n,v+D*d+C*n),B=p(0,0),M=p(l*.34,w),N=p(l*.34,-w),Z=p(l,0);poly(c,[[B[0]+1,B[1]+1.6],[M[0]+1,M[1]+1.6],[Z[0]+1,Z[1]+1.6],[N[0]+1,N[1]+1.6]],'rgba(3,12,32,.2)');poly(c,[B,M,Z],T('neige',.95-.12*k,.5));poly(c,[B,N,Z],T('glace',.64-.1*k,.42))};
+function nappe(){return LB.cacheLayer(1300,380,c=>{c.translate(E,-196);const r=rn(77);
+  /* une pellicule de glace sur tout le bois : on voit encore les planches dessous ; nuages de givre plus blancs par endroits */
+  c.save();c.beginPath();c.rect(-E,YF+1,1300,400);c.clip();c.fillStyle=T('glace',.66,.44);c.fillRect(-E,YF,1300,400);
+  for(let i=0;i<130;i++){const a=r()*PI2,d=Math.pow(r(),.8)*980,x=O_[0]+Math.cos(a)*d,v=O_[1]+Math.sin(a)*d*.8;if(v>TFOND-3||v<-260)continue;const w=60+r()*130,h=12+r()*26,L=[];for(let j=0;j<11;j++){const g=j/11*PI2,z=.65+.6*r();L.push(q(x+Math.cos(g)*w*z,v+Math.sin(g)*h*z))}lisse(c,L,1);c.fillStyle=T('neige',.7+.3*r(),.1+.13*(1-d/1000));c.fill()}c.restore();
+  /* au bord du fond, vu en biais : une croûte continue, en petites lames */
+  for(let i=0;i<120;i++){const x=-760+i*13+r()*9,v=TFOND-4-r()*16;lame(c,x,v,(r()<.5?0:Math.PI)+(r()-.5)*.9,26+r()*40,5+r()*5,.2+.5*r())}
+  /* le givre s'épaissit dans les joints des planches : bourrelet, son ombre dessous */
+  for(const V of [306,240,172,102,30,-44,-120,-200]){let x=-760;while(x<760){const l=60+r()*170,H=[],B=[];for(let j=0;j<=8;j++){const z=Math.sin(Math.PI*j/8);H.push(q(x+l*j/8,V+(4+5*r())*z));B.push(q(x+l*j/8,V-(3+4*r())*z))}const L=H.concat(B.reverse());poly(c,L.map(p=>[p[0],p[1]+2]),'rgba(3,14,36,.4)');lisse(c,L,1);c.fillStyle=T('neige',.93,.72);c.fill();x+=l+10+r()*70}}
+  /* quelques grandes fougères de glace : une tige courbe, des barbes qui raccourcissent vers la pointe */
+  const N=11;for(let i=0;i<N;i++){const a0=(i+.5)/N*PI2+(r()-.5)*.2,lg_=430+r()*470,cb=(r()-.5)*1.1;let x=O_[0]+Math.cos(a0)*46,v=O_[1]+Math.sin(a0)*36,a=a0,d=0;while(d<lg_){const k=d/lg_,st=36;if(v>TFOND-2||v<-250)break;const e=Math.sin(Math.PI*Math.min(1,.1+k*.95));for(const s of [-1,1]){const l=Math.min((40+110*e)*(.8+.35*r()),(46+d)*3.6/N);lame(c,x,v,a+s*(.86+.1*r()),l,4+l*.05,k);if(l>60)for(const z of [.42,.7])lame(c,x+Math.cos(a+s*.9)*l*z,v+Math.sin(a+s*.9)*l*z,a+s*.12,l*.34*(1.2-z*.6),2.6,k)}lame(c,x,v,a,st*1.6,4.6*(1-.5*k),k);x+=Math.cos(a)*st;v+=Math.sin(a)*st*.86;a+=cb*st/lg_*1.4;d+=st}}
+  /* au pied de la lanterne : une croûte épaisse */
+  for(let i=0;i<18;i++){const g=r()*PI2,d=18+r()*44;lame(c,O_[0]+Math.cos(g)*d*.5,O_[1]+Math.sin(g)*d*.4,g,20+r()*34,4+r()*4,0)}
+ },{jet:true,k:kM(1.4,1.35)})}
+const R=(g,k)=>30+k*1500*(.74+.2*Math.sin(g*3+1)+.16*Math.sin(g*7+2.4)+.1*Math.sin(g*17));
+/* l'encrier et ses trois cristaux, au bord près */
+const ENCRE=[[0,9.8],[-6,9.5],[-14.5,10.7],[-15.3,2],[-24,6],[-30.5,-9.5],[-31.3,-16.4],[-24.5,-12.5],[-21,-6],[-18.6,-27.5],[-16.5,-30.5],[-12,-32],[-11.8,-37],[-8,-40],[0,-40.8],[8,-40],[11.8,-37],[12,-32],[16.5,-30.5],[18.6,-27.5],[21,-6],[22,-3],[26.6,-8],[32,-11],[31,-4.5],[24.3,7.5],[18.6,1.6]];
+/* u : 0 à 1, son avance ; peint sous les feuilles, autour de la pile et de l'encrier qui sont posés dessus */
+function peint(c,u,t){if(u<=0)return;const M=pose5(PL5.X,PL5.V,.02,0),w=FW_/2+7,h=FH_/2+6,e=q(292,262);c.save();c.beginPath();c.rect(-E,YF+2,1300,400);
+  const m=(L)=>{L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()};m([M(-w,-h),M(w,-h),M(w,h),M(-w,h)]);m(ENCRE.map(p=>[e[0]+p[0],e[1]+p[1]]));c.clip('evenodd');
+  const n=150,B=[],O0=q(O_[0],O_[1]);for(let i=0;i<n;i++){const g=i/n*PI2,z=R(g,u)*(1+.07*(i%3-1)+.05*HZ(i,8));B.push([O0[0]+Math.cos(g)*z*.86,O0[1]-Math.sin(g)*z*.5])}
+  const bas=()=>{c.beginPath();m(B);};
+  if(u<1){/* le front : une lèvre de glace épaisse, son ombre sur le bois */c.save();c.translate(1.5,4);bas();c.fillStyle='rgba(2,8,24,.4)';c.fill();c.restore();bas();c.fillStyle=T('glace',.5,.5);c.fill()}
+  c.save();if(u<1){bas();c.clip()}c.drawImage(Q.giv,-E,196,1300,380);c.restore();
+  if(u<1)for(let i=0;i<n;i+=3){const p=B[i],a=i/n*PI2;if(p[1]<YF+8)continue;const s=(1-.35*u)*(.6+.8*HZ(i,9));cristal(c,p[0],p[1]+2,Math.cos(a)*.95+(HZ(i,10)-.5)*.5,(11+7*Math.sin(t*9+i))*s,3.6*s,.1)}
+  c.restore()}
+return{nappe,peint}})();piece('giv',GT.nappe,['i3']);
 const i3=(p,t,lt,st,c)=>{const A=CT4.i3,J3=A.jours;let j=0;while(j<2&&lt>=J3[j].vient+A.vient)j++;const J=J3[j],ea=J.pousse!=null?avancee(lt,J.pousse,A.pousse):0,po=ea*ea*(3-2*ea);
   /* le jour passe : la fenêtre s'éclaire et s'éteint, sa flaque traverse la table */
   const dj=avancee(lt,A.lune[j],A.lune[j+1]-A.lune[j]),jour=Math.pow(Math.sin(Math.PI*dj),.7),sx=lp(250,-330,dj);
@@ -65,7 +96,7 @@ const i3=(p,t,lt,st,c)=>{const A=CT4.i3,J3=A.jours;let j=0;while(j<2&&lt>=J3[j].
   /* la flaque de la fenêtre : quatre vitres, leurs plombs filent avec la table */
   c.globalAlpha=.2*jour;for(let i=0;i<4;i++){const X=60+i*92+sx*1.3;pan(c,[tab5(X+150,TFOND),tab5(X+226,TFOND),tab5(X-34,-150),tab5(X-110,-150)],T('glace',.85))}c.globalAlpha=1;
   /* la pile grandit d'une feuille par jour */
-  const pil=k=>[PL5.X+[2,-3,4,0][k],PL5.V+[0,3,-1,2][k],[.03,.045,.012,.03][k],13.6+k*1.8];
+  GT.peint(c,Math.pow(cl((lt-2.7)/1.7),1.15),t);const pil=k=>[PL5.X+[2,-3,4,0][k],PL5.V+[0,3,-1,2][k],[.03,.045,.012,.03][k],13.6+k*1.8];
   feuille5(c,...pil(0).slice(0,3),0,16,pil(0)[3]);for(let i=0;i<j;i++){const q=pil(i+1);feuille5(c,q[0],q[1],q[2],i,16,q[3])}
   /* la feuille du jour : écrite, poussée sur la pile ; la neuve arrive tirée par la main */
   const l=J.l[0]+(J.l[1]-J.l[0])*(j===2?A.lent(lt):avancee(lt,J.e[0],J.e[1]-J.e[0])),PF=[PF5.X,PF5.V,-.03,0],W=pil(j+1),va=J.pousse!=null&&lt>=J.pousse,Mj=va?[lp(PF[0],W[0],po),lp(PF[1],W[1],po),lp(PF[2],W[2],po)+.09*Math.sin(Math.PI*po),W[3]*Math.min(1,po*1.6)+5*Math.sin(Math.PI*po)]:PF;
@@ -121,7 +152,7 @@ function aileron4(c,lt,t){const F=CT4.i4fin,[a,b,d,e]=F.t;if(lt<a||lt>e)return;c
 /* ---------- intro 4 : au ras de la glace, le premier pas dans la neige ; puis l'étendue, la tour, et lui qui lève sa lanterne ---------- */
 const i4=(p,t,lt,st,c)=>{const A=CT4.i4,q=Q,[tx,tby]=A.tw,ts=.3,x=A.marche(lt),va=lt<A.arret;c.save();cadre(c,A.cam,lt);dehors(c,t);
   c.drawImage(q.m1,-E-60-((t*3)%50),tby-2,1560,120);c.drawImage(q.pit,tx-150*ts,tby-14*ts,300*ts,240*ts);c.drawImage(q.pit,tx-250,tby-6,120,110);pontVers(c,tx,tby,ts,600);c.drawImage(q.t4,tx-100*ts,tby-392*ts,200*ts,420*ts);c.drawImage(q.m1,-E-160+((t*2)%60),tby+18,1560,110);
-  c.drawImage(q.loin,-E,338,1300,100);aileron4(c,lt,t);c.drawImage(q.ser,-E,126,440,300);c.drawImage(q.sol,-E,392,1300,150);
+  c.drawImage(q.loin,-E,338,1300,100);aileron4(c,lt,t);c.drawImage(q.ser,-E,126,440,300);c.drawImage(q.sol,-E,392,1300,150);if(A.dessous)A.dessous(c,lt,t);
   let k=0;for(let fx=A.ice+20;fx<x-6;fx+=A.step,k++){const d=avancee(x-6-fx,0,14);pasV(c,fx,A.y+(k%2?5:-1),d);const e=lt-(fx+6-A.de)/(A.a-A.de)*A.arret;{if(e>0&&e<.6){const q=rn(31+k);c.fillStyle=T('neige',1,.95*(1-e/.6));c.beginPath();for(let i=0;i<9;i++){const a=-Math.PI*(.12+.76*q()),v=16+q()*30,px=fx+4+Math.cos(a)*v*e*1.6,py=A.y+Math.min(3,Math.sin(a)*v*e*2+130*e*e),z=.9+q()*1.7;c.moveTo(px+z,py);c.arc(px,py,z,0,TAU)}c.fill()}}}
   chaud4(c,x+34,A.y+4,1);ombreV(c,x,A.y+1,A.s);c.save();c.translate(x,A.y);c.scale(A.s,A.s);const le=lt>A.leve;LB.drawWatcher(c,0,0,va?'walk':le?'raise':'idle',t,{id:3,k:le?es(avancee(lt,A.leve,.5)):1,vit:va?A.vit:undefined});c.restore();
   if(!va)G4.buee(c,[x+18,A.y-62],(lt-A.arret-.1)%1.5,-1);
@@ -176,21 +207,40 @@ const n2=(p,t,lt,st,c)=>{
   const e=lt-4.34;if(e>0&&e<.5){c.save();c.translate(Math.sin(t*90)*3*(1-e*2),0);c.restore()}};
 /* ---- 3 : trois jours ; quand la flamme gèle, le froid part d'elle et prend la table ---- */
 const C3=cam4([[0,1.5],[2.3,1.22],[3.4,1.62],[4.3,1.55],[5.3,1.12],[7.9,1.62]],[[0,560],[2.3,540],[3.4,690],[4.3,690],[5.3,540],[7.9,560]],[[0,330],[2.3,300],[3.4,250],[4.3,250],[5.3,290],[7.9,318]]);
-const n3=(p,t,lt,st,c)=>{avec(CT4.i3,'cam',C3,()=>avec(VG,'tu',true,()=>i3(p,t,lt,st,c)));const g=q01(lt,2.6,4.9),fl=1-g,Lq=tab5(LAN5.X,LAN5.V),lx=Lq[0],ly=Lq[1]-60,cour=Math.pow(S1(lt,2.7,1.7),.7);c.save();cadre(c,C3,lt);
+const n3=(p,t,lt,st,c)=>{avec(CT4.i3,'cam',C3,()=>avec(VG,'tu',true,()=>i3(p,t,lt,st,c)));const g=q01(lt,2.6,4.9),fl=1-g,Lq=tab5(LAN5.X,LAN5.V),lx=Lq[0],ly=Lq[1]-60;c.save();cadre(c,C3,lt);
   /* la chaleur bat tant qu'elle vit */lueur(c,lx,ly,300+16*Math.sin(t*11),.5*fl,'255,176,92');
-  if(cour>0&&cour<=1){const R=40+980*cour,al=1-q01(lt,4.4,6);c.save();c.beginPath();c.rect(-300,196,1600,500);c.clip();for(let i=0;i<44;i++){const an=i/44*TAU,k=R*(.7+.35*h2(i,41)),x=lx+Math.cos(an)*k,y=ly+66+Math.sin(an)*k*.42;if(y<200)continue;const L=[];for(let j=0;j<=6;j++){const u=j/6;L.push([lx+Math.cos(an+.12*Math.sin(j*1.7+i))*k*u,ly+66+Math.sin(an+.12*Math.sin(j*1.7+i))*k*u*.42])}c.globalAlpha=.62*al;brise(c,L,'#d8f2f8',1.6);c.globalAlpha=al;if(x>lx-190)cristal(c,x,y+4,(h2(i,42)-.5)*1.1,(13+24*h2(i,43))*Math.min(1,cour*3)*al,4,.12)}c.restore();lueur(c,lx,ly,260,.7*bo(lt,2.7,.3,1.2),'190,232,248')}
+  lueur(c,lx,ly,260,.7*bo(lt,2.7,.3,1.2),'190,232,248');
   const pulse=.5+.5*Math.sin(t*1.7);nuit(c,lp(.5,.74,g),[[lx,ly+20,340,.95*fl+.45*g],[430,330,420,lp(.75,.9,g)]],'#020a22',P1D.Q.vig);c.restore();
   /* le givre gagne l'objectif */{const k=q01(lt,3.2,7.6);if(k>0){c.save();c.globalAlpha=.85;for(let i=0;i<64;i++){const s=i%2?1:-1,v=((i*37)%64)/64,y=-10+v*570,x=s>0?968:-8,l=(24+66*Math.pow(Math.abs(v-.5)*2,1.2)+46*h2(i,45))*k;cristal(c,x,y,-s*(PI/2)+(v-.5)*s*1.1+(h2(i,46)-.5)*.8,l,5+5*h2(i,47),.06)}c.restore()}}};
 /* ---- 4 : au ras de la glace ; sous ses pas, quelque chose d'énorme passe ; puis l'étendue, et sa lumière ---- */
 const C4=cam4([[0,1.95],[2.0,2.0],[4.6,1.06],[7,1.0]],[[0,246],[2.0,290],[4.6,500]],[[0,64],[2,70],[4.6,176]]);{const A=CT4.i4,pi_=C4.y,z=C4.z;C4.y=t=>A.y-pi_(t)/z(t)}
 /* l'ombre du Grand Blanc, vue à travers la glace : dos, nageoires, queue ; ses yeux s'allument un instant */
 function dessousGlace(c,lt,t){const u=S1(lt,.05,2.15);if(u<=0||u>=1)return;const x=lp(-250,520,u),y=492,al=Math.min(1,u*5)*(1-q01(u,.8,1));c.save();c.beginPath();c.moveTo(-170,408);for(const q of [[130,409],[196,414],[226,424],[212,440],[250,456],[232,476],[276,498],[254,520],[290,548]])c.lineTo(q[0],q[1]);c.lineTo(-170,548);c.closePath();c.clip();c.globalAlpha=.8*al;c.translate(x,y);c.scale(1.05,.46);c.rotate(.03*Math.sin(t*2));const b=Math.sin(t*3.2)*14,g=c.createLinearGradient(-260,0,190,0);g.addColorStop(0,'rgba(2,10,36,.55)');g.addColorStop(1,'rgba(1,5,20,.98)');c.fillStyle=g;c.beginPath();c.moveTo(196,0);c.quadraticCurveTo(120,-74,0,-62);c.quadraticCurveTo(-140,-40,-250,b);c.lineTo(-330,b-70);c.lineTo(-296,b+2);c.lineTo(-330,b+74);c.lineTo(-250,b+8);c.quadraticCurveTo(-140,46,0,62);c.quadraticCurveTo(120,74,196,0);c.fill();for(const s of [-1,1]){c.beginPath();c.moveTo(70,s*50);c.quadraticCurveTo(-10,s*96,-70,s*168);c.quadraticCurveTo(-62,s*100,-30,s*54);c.fill()}
-  for(const [dx,dy,r] of [[150,-26,10],[124,-40,7],[150,26,10],[122,38,7],[106,-20,4],[108,22,4]]){lueur(c,dx,dy,r*6,.55,'186,232,246');c.fillStyle='#eefbf6';c.beginPath();c.ellipse(dx,dy,r,r*.8,0,0,TAU);c.fill()}c.restore();
-  /* la glace craque au-dessus de lui */c.save();c.globalAlpha=al;for(let i=0;i<9;i++){const X=x-120+i*36;if(X>240||X<-160)continue;let a=[X,y-34+((i*17)%60)];const L=[a];for(let k=0;k<4;k++){a=[a[0]+(h2(i,k+51)-.4)*34,a[1]+(h2(i,k+55)-.5)*22];L.push(a)}brise(c,L,'#f4ffff',1.8)}c.restore()}
+  for(const [dx,dy,r] of [[150,-26,10],[124,-40,7],[150,26,10],[122,38,7],[106,-20,4],[108,22,4]]){lueur(c,dx,dy,r*6,.55,'186,232,246');c.fillStyle='#eefbf6';c.beginPath();c.ellipse(dx,dy,r,r*.8,0,0,TAU);c.fill()}c.restore();}
+/* ---------- GF : la glace cède au-dessus du Grand Blanc (intro, quatrième plan ; dans NF) ----------
+   Son dos la bombe en passant : trois cassures s'ouvrent l'une après l'autre, fixes dans la plaque ; les morceaux se décalent, et la trace reste sous les pas du Veilleur. */
+const GF=(()=>{const {HZ}=LB.grands,TAU_=Math.PI*2,EC=.4,PLAQUE=[[-170,408],[130,409],[196,414],[226,424],[212,440],[250,456],[232,476],[276,498],[254,520],[290,548],[-170,548]];
+const tr=X=>.05+2.15*(X+250)/770,C=[[28,474,92,7,1],[112,508,104,8,2],[186,468,84,7,3]].map(([x,y,l,n,s])=>{const A=[];for(let i=0;i<n;i++){const a=(i+.55*(HZ(i,s)-.5))/n*TAU_+s,L=l*(.62+.6*HZ(i,s+4)),P=[[x,y]];let b=a;for(let k=1;k<=4;k++){b+=(HZ(i*5+k,s+6)-.5)*.75;const d=L/4*(.8+.4*HZ(i*5+k,s+7)),q=P[k-1];P.push([q[0]+Math.cos(b)*d,q[1]+Math.sin(b)*d*EC])}A.push(P)}
+  /* d'un bras à l'autre : la plaque se découpe */
+  const R=[];A.forEach((P,i)=>{const Q_=A[(i+1)%n],k=HZ(i,s+9)<.5?2:1;R.push([P[k],[(P[k][0]+Q_[k][0])/2+(HZ(i,s+10)-.5)*9,(P[k][1]+Q_[k][1])/2+(HZ(i,s+11)-.5)*4],Q_[k]])});
+  return{x,y,s,t:tr(x),l,A:A.map((P,i)=>LB.fx.casse(P,9,2.2,s*20+i)),R:R.map((P,i)=>LB.fx.casse(P,8,1.8,s*30+i)),B:A,k:R}});
+const clip=c=>{c.beginPath();PLAQUE.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.clip()};
+function peint(c,lt){if(lt<C[0].t-.1)return;c.save();clip(c);const V=['#031027',T('glace',.44),T('glace',.99)];
+  for(const z of C){const u=lt-z.t;if(u<=0)continue;const q=1-Math.pow(1-Math.min(1,u/.34),3),h=1+.55*Math.exp(-u*3);
+    /* les morceaux du milieu se décalent : une face prend la lune, l'autre s'assombrit ; la cassure descend dans l'épaisseur, blanche et trouble */
+    z.B.forEach((P,i)=>{const N=z.B[(i+1)%z.B.length],R=z.k[i],k=es((u-.1)/.25),dy=-2.6*h*k*HZ(i,z.s+12);poly(c,[[z.x,z.y+dy],[P[1][0],P[1][1]+dy],R[0],R[1],R[2],[N[1][0],N[1][1]+dy]],T('glace',[.7,.3,.56,.2,.64,.36][i%6],.42*k));
+      const w=11*k;poly(c,[P[0],P[1],P[2],[P[2][0]+2,P[2][1]+w*.5],[P[1][0]+3,P[1][1]+w],[P[0][0]+3,P[0][1]+w]],'rgba(206,238,248,'+.2*k+')')});
+    z.A.forEach((P,i)=>{const n=Math.max(2,Math.ceil(P.length*q));LB.fx.fente(c,P.slice(0,n),(j,v)=>3.1*h*q*Math.pow(1-v,.7),V,z.s*7+i,.5)});
+    if(u>.12){const g=Math.min(1,(u-.12)/.2);z.R.forEach((P,i)=>LB.fx.fente(c,P.slice(0,Math.max(2,Math.ceil(P.length*g))),(j,v)=>1.7*g*(.35+.65*Math.sin(Math.PI*(.15+.7*v))),V,z.s*9+i,.5))}
+    /* copeaux et poudre soufflés par la fente : ils retombent autour, et y restent */
+    for(let i=0;i<16;i++){const a=HZ(i,z.s+20)*TAU_,v=26+54*HZ(i,z.s+21),vz=70+90*HZ(i,z.s+22),tf=vz/210,d=Math.min(u,tf),s=(1+2.2*HZ(i,z.s+23)),X=z.x+Math.cos(a)*v*d,Y=z.y+Math.sin(a)*v*d*EC,H=vz*d-210*d*d;if(H>.5){c.fillStyle='rgba(2,12,34,.3)';c.beginPath();c.ellipse(X,Y,s*1.2,s*.5,0,0,TAU_);c.fill()}poly(c,[[X-s,Y-H],[X-s*.2,Y-H-s*1.1],[X+s,Y-H-s*.2],[X+s*.3,Y-H+s*.5]],T('glace',.98));poly(c,[[X-s,Y-H],[X+s*.3,Y-H+s*.5],[X+s,Y-H-s*.2]],T('glace',.5))}}
+  c.restore()}
+return{peint}})();
+const sousLui=(c,lt,t)=>{dessousGlace(c,lt,t);GF.peint(c,lt)};
 const n4=(p,t,lt,st,c)=>{const A=CT4.i4,x=A.marche(lt),lv=es(avancee(lt,A.leve,.45)),px=x+36,py=A.y-104-22*lv;
   /* l'aileron, plus grand et plus proche, laisse un vrai sillage */
-  avec(CT4,'i4fin',{t:[3.5,4.2,6.2,6.9],x:[960,650],y:396,sillon:190},()=>avec(A,'cam',C4,()=>avec(VG,'tu',true,()=>i4(p,t,lt,st,c))));
-  c.save();cadre(c,C4,lt);dessousGlace(c,lt,t);
+  avec(CT4,'i4fin',{t:[3.5,4.2,6.2,6.9],x:[960,650],y:396,sillon:190},()=>avec(A,'dessous',sousLui,()=>avec(A,'cam',C4,()=>avec(VG,'tu',true,()=>i4(p,t,lt,st,c)))));
+  c.save();cadre(c,C4,lt);
   {const fx=lp(960,650,sg(lt,3.5,6.9)),up=sg(lt,3.5,4.2)*(1-sg(lt,6.2,6.9));if(up>0){eclaire(c,z=>{z.save();z.beginPath();z.rect(fx-90,280,260,118);z.clip();z.translate(fx,396+40-40*up);z.scale(2.3,2.3);z.fillStyle='#071433';z.fill(new Path2D('M-9 2C-7 -12 -2 -24 11 -32C10 -22 11 -12 17 2Z'));z.fillStyle='#17396a';z.fill(new Path2D('M4 2C3 -12 5 -24 11 -32C10 -22 11 -12 17 2Z'));z.restore()},{om:.3,re:1,w:2,src:[680,160],au:[fx,370],rc:'#f4fbf4',z:[fx-92,278,fx+172,400]});c.fillStyle='#fbfffc';for(let i=0;i<40;i++){const u=(t*1.5+h2(i,61))%1,X=fx+8+u*90*(h2(i,62)<.25?-.4:1),Y=397-Math.sin(u*PI)*(10+26*h2(i,63))*up;c.globalAlpha=up*(1-u*.5);c.beginPath();c.arc(X,Y,(2.6-1.6*u)*(1+h2(i,64)*.6),0,TAU);c.fill()}c.globalAlpha=1}}
   /* le pays s'assombrit ; sa lanterne seule le tient, puis elle l'ouvre d'un coup */
   const R0=170+10*Math.sin(t*8),R=lp(R0,620,Math.pow(lv,.7));nuit(c,lp(.42,.62,q01(lt,3.6,5.2))*(1-.35*lv),[[px,py+50,R,.98],[690,170,330,.85]],'#030d2c',P1D.Q.vig);
