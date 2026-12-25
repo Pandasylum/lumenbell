@@ -1,7 +1,7 @@
 /* ---------- le Grand Blanc : le harpon de soleil (ultime, par-dessus GC4.lune), le dernier coup (par-dessus GC4.fin), la lune et les nuées ---------- */
 {const {ESP,EL,GL,NU,PI,TAU,cl,sm,eo,w,lp,HZ,pol,trait,halo,gerbes,bouge,vol,eclats,pages,givre}=CF4.o,{braises}=LB.grands;
 /* ---------- le Grand Blanc : le harpon de soleil, lancé dans le flanc ---------- */
-{const h=1.5,E={K:2.7,sol:404,L:74,ne:[.05,.5],part:[2.3,2.95],cour:.1,
+{const h=1.5,E={pas:{ar:[75,[.5,.72,29,5],[1.38,1.57,168,10]],av:[137,[.74,.94,116,5],[1.27,1.47,308,13]],plie:[[0,1],[.9,3],[1.3,8],[1.42,4],[1.52,10],[1.7,8],[2.2,2]]},K:2.7,sol:404,L:74,ne:[.05,.5],part:[2.3,2.95],cour:.1,
  cles:[[0,24,-106,-1.5,-.02,.3,1,104],[.45,32,-76,-.9,-.04,.5,1.6,104],[.9,22,-74,-.42,-.14,.7,1.9,100],[1.32,8,-72,-.3,-.28,.8,2,86],[h-.02,34,-108,.0,.3,1.9,5.4,196,1],[1.62,32,-96,.1,.33,1.6,4,204],[2.1,30,-96,-.2,.2,.7,2,200],[9,30,-104,-1.3,0,.3,1,190]]};
  /* il le tient par la hampe, au-dessus de son épaule ; PR : de sa main à la garde */let PT=null;const PR=118,HP={ne:[.3,.7]},main=u=>{const b=u===t0?(PT=PT||ESP.poingA(E,t0)[0]):ESP.poing(E,u);return[b[0],b[1],ESP.geste(E,u).sa]};
  /* il part de la main, file, se plante et reste ; il fond avec l'esprit */
@@ -21,7 +21,7 @@ const PAS=[[0,0],[1.1,.05],[F,.42],[LIB,.6],[1.96,1.12],[2.3,1.38],[3.02,1.62],[
 CF4.finTH=TH;CF4.finU=v=>{if(v>=TH)return 1.7+v-TH;let i=1;while(PAS[i][0]<v)i++;const a=PAS[i-1],b=PAS[i];return lp(a[1],b[1],(v-a[0])/(b[0]-a[0]))};
 /* l'eau, elle, ralentit presque à l'arrêt tant que la lanterne est dans la gueule */
 const lent=v=>v<F?v:v<LIB?F+.07*(v-F):v-(LIB-F)*.93;
-const E={K:2.7,sol:404,L:44,ne:[0,.42],part:[2.62,3.12],cour:.3,lache:LIB+.02,cles:[[0,26,-106,-1.4,-.04,.3,1,96],[.55,16,-100,-1.1,-.1,.5,1.4,94],[.98,4,-94,-.5,-.2,.7,2,86],[F,54,-80,.12,.26,1.6,4.6,140,1],[LIB,56,-79,.1,.28,.6,1.6,146],[2.08,26,-96,-.7,-.04,1.4,3,128],[2.5,24,-112,-1.35,-.08,.6,1.8,126],[9,28,-106,-1.4,0,.3,1,130]]};
+const E={pas:{ar:[64,[.4,.62,20,5],[1.04,1.18,96,7],[2.06,2.28,69,5]],av:[126,[.62,.84,116,5],[1.1,1.235,242,10],[1.88,2.08,174,5]],plie:[[0,1],[.5,2],[.98,4],[1.27,11],[1.78,10],[2.1,3],[2.6,1]]},K:2.7,sol:404,L:44,ne:[0,.42],part:[2.62,3.12],cour:.3,lache:LIB+.02,cles:[[0,26,-106,-1.4,-.04,.3,1,96],[.55,16,-100,-1.1,-.1,.5,1.4,94],[.98,4,-94,-.5,-.2,.7,2,86],[F,54,-80,.12,.26,1.6,4.6,140,1],[LIB,56,-79,.1,.28,.6,1.6,146],[2.08,26,-96,-.7,-.04,1.4,3,128],[2.5,24,-112,-1.35,-.08,.6,1.8,126],[9,28,-106,-1.4,0,.3,1,130]]};
 /* la lanterne de l'esprit, détachée : prise sur son propre dessin, à l'instant où elle entre dans la gueule */
 let LP=null,LAN=null;LB.mem.set('c4-lanterne',{uses:['p3'],free(){if(LP)LB.mem.zero(LP.s);LP=null}});
 const lampe=()=>{LB.mem.use('c4-lanterne');if(LP)return LP;const l0=ESP.lan,r=26*E.K,d=Math.min(LB.dpr,1.5),s=document.createElement('canvas'),q=s.getContext('2d');s.width=s.height=4;if(!LAN){ESP.corps(q,F,E);LAN=ESP.lan.slice()}const l=LAN;s.width=s.height=Math.ceil(2*r*d);q.setTransform(d,0,0,d,(r-l[0])*d,(r-l[1])*d);ESP.corps(q,F,E);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';const G=q.createRadialGradient(r*d,r*d,r*d*.62,r*d,r*d,r*d*.86);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=G;q.fillRect(0,0,s.width,s.height);ESP.lan=l0;return LP={s,l,r}};
