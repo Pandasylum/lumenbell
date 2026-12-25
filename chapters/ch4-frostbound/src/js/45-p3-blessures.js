@@ -56,15 +56,15 @@ const bout={fin:(c,s)=>{const L=104*1.24,H=122*1.24;c.translate(-L*.5,H*.75);tra
 const bruit={mus:[52,-26],nag:[176,34],dos:[260,-28],fin:[SL*.33+60,-hw(.33)-70],queue:[SL*.95+36,-62]};
 function chute(c,kind,e,S,T0){if(e<0)return;const s=S.sc||SC(),W=(x,y)=>{const u=cl(x/SL),X=(x-.45*SL)*s,Y=(spine(u,T0)+y)*s,ca=Math.cos(S.a),sa=Math.sin(S.a);return[S.X+(X*ca-Y*sa)*S.fl,S.Y+X*sa+Y*ca]},b=W(...bruit[kind]);
   /* l'éclat de la cassure : encre noire liserée de givre, puis poussière de glace */
-  if(e<.9){LB.fx.gerbe(c,b[0],b[1],e/.9,26,150,'#8fc4d8',5);LB.fx.gerbe(c,b[0],b[1]+3,Math.min(1,e/.8),22,120,T('encre',.05),9)}
+  if(e<.9&&!CF4.k.startsWith('blanc')){LB.fx.gerbe(c,b[0],b[1],e/.9,26,150,'#8fc4d8',5);LB.fx.gerbe(c,b[0],b[1]+3,Math.min(1,e/.8),22,120,T('encre',.05),9)}
   const L=M_[kind]||[[bout[kind],bruit[kind][0],bruit[kind][1],kind==='fin'?[70,-230]:[120,-160],kind==='fin'?1.5:2.1,.7]];
   L.forEach(([f,x,y,v,w,fr],i)=>{const p=W(x,y),fall=fr?1/(1+fr*e*.9):1,sol=HY+2+(i*7)%16,k=1-S01(e,1.75,.5);if(k<=0)return;let X=p[0]+v[0]*S.fl*e*fall*(fr?1.2:1),Y=p[1]+v[1]*e*fall+.5*G*e*e*fall*(fr?.62:1),R=w*e;if(fr)X+=Math.sin(e*5+i)*14*Math.min(1,e);
     if(X<796&&Y>sol){/* posé sur l'île : il glisse un peu puis s'arrête */let a=0,z=e;for(let j=0;j<9;j++){const m=(a+z)/2,q=1/(1+fr*m*.9);(p[1]+v[1]*m*(fr?q:1)+.5*G*m*m*(fr?q*.62:1)>sol)?z=m:a=m}const d=e-z;Y=sol-Math.max(0,Math.sin(Math.min(1,d/.22)*Math.PI))*9;R=lp(w*z,Math.round(w*z/Math.PI)*Math.PI+(i%2?.14:-.1),S01(d,0,.28));/* à plat */X=p[0]+v[0]*S.fl*z*(fr?1.2/(1+fr*z*.9):1)+v[0]*S.fl*.07*Math.min(1,d/.3)}
     c.save();c.globalAlpha*=k;c.translate(X,Y);c.rotate(R*S.fl);c.scale(s*S.fl,s);f(c,s);c.restore()})}
 /* appelée par render juste après le requin */
-function scene(c,sg,t,T0){if(!sg.gain||sg.th==null||t<sg.th)return;const S=sampleS(sg.keys,sg.th-.001,sg.th);chute(c,sg.gain,t-sg.th,S,sg.th)}
+function scene(c,sg,t,T0){if(sg.plus&&sg.th!=null&&t>=sg.th)chute(c,sg.plus,t-sg.th,sampleS(sg.keys,sg.th-.001,sg.th),sg.th);if(!sg.gain||sg.th==null||t<sg.th)return;const S=sampleS(sg.keys,sg.th-.001,sg.th);chute(c,sg.gain,t-sg.th,S,sg.th)}
 return{prevoir,cote,bordM,plaies,corps,nag,fin,queue,creve,suinte,chute,scene,FIN,hors}})();
-const world=function(sg){world0(sg);const b={};for(const k of sg.bl||[])b[k]=1;if(sg.gain&&sg.th!=null&&BLT>=sg.th)b[sg.gain]=1;W_.bl=b};
+const world=function(sg){world0(sg);const b={};for(const k of sg.bl||[])b[k]=1;if(sg.gain&&sg.th!=null&&BLT>=sg.th)b[sg.gain]=1;if(sg.plus&&sg.th!=null&&BLT>=sg.th)b[sg.plus]=1;W_.bl=b};
 /* contre final : l'aileron, déjà tranché, casse pour de bon */
 const finBreak=function(e,glow){if(!(W_.bl&&W_.bl.fin))return finBreak0(e,glow);return(c,L,H)=>{for(const [P,vx,vy,w] of FPIECES.slice(1)){c.save();if(e>0){c.translate(vx*e,vy*e+520*e*e);c.translate(.5*L,-.4*H);c.rotate(w*e);c.translate(-.5*L,.4*H);c.globalAlpha=1-S01(e,1.5,.5)}const pa=PP(P.map(q=>[q[0]*L,q[1]*H])),f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.clip(pa);if(e>0)c.clip(f);BLW.fin(c,L,H,{deep:e>0?0:40,eye:e>0?0:1});c.clip(BLW.hors(BLW.FIN,L,H),'evenodd');if(glow>0||e>0){c.clip(f);if(glow>0){c.fillStyle='rgba(255,196,96,'+.42*glow+')';c.fillRect(-L,-2*H,4*L,4*H)}if(glow>.3||e>0){c.strokeStyle='rgba(255,251,234,'+Math.min(1,glow+.4)+')';c.lineWidth=3;c.stroke(pa)}}c.restore()}}};
 const TOUR_T={retard:.36,persp:720,plonge:.2,gueule:.95,fouet:[.34,6.5,15]};   /* retard de la queue (part du geste) ; recul ; hauteur gagnée par la queue vers le fond ; ouverture de face ; claquement : ampleur, amorti, pulsation */

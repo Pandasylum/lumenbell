@@ -29,7 +29,7 @@ function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,gl
   if(F.chute&&!F.chute.fait){const d=T-F.chute.t0;h.pose='fall';h.k=d*.55;h.fall=d;h.y=VY+560*d*d;h.air=cl(d*3)}
   else if(S.hp<=0){h.pose='fall';h.k=T-S.t0}
   for(const b of F.br)if(b.tc!=null&&!b.bar&&!b.suit)h.glow=Math.max(h.glow,bell((T-b.tc+.05)/.3));
-  FIN1.gestes(T,h);if(e)ENT1.gestes(T-e.t0,h);
+  FIN1.gestes(T,h);CF4.p1.gestes(h,T);if(e)ENT1.gestes(T-e.t0,h);
   return h}
 function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   if(h.fall==null){const z=1-.4*h.air;c.fillStyle='rgba(8,26,66,'+.36*z+')';c.beginPath();c.moveTo(x-20*z,h.gy);c.quadraticCurveTo(x,h.gy-5,x+20*z,h.gy);c.lineTo(x-24,h.gy+40);c.quadraticCurveTo(x-44,h.gy+46,x-62,h.gy+40);c.closePath();c.fill()}   /* ombre couchée vers nous par la lune */
@@ -52,12 +52,12 @@ function souffleP1(c,T,h,ST,PT,out,cam){const R=S.f.r1;if(!R||T<R.cond-.1||T>R.b
 /* aide visuelle : la frise commune ; un saut ou un pas de côté est un appui, tenir et relâcher ont leur signe */
 function friseP1(c){if(S.mode!=='play'||!LB.help.on())return;const F=S.f,hr=LB.HERO_T.release.min,sg={tenir:'hold',lacher:'rel'},m=F.q.filter(q=>!q.res&&!q.lecon).map(q=>({a:q.th-gt-(sg[q.g]?hr:0),b:q.th-gt,g:sg[q.g]||'tap'}));
   for(const g of F.gaps)if(!g.saute&&g.th-gt<3)m.push({a:g.th-gt,b:g.th-gt,g:'tap'});LB.cue.track(c,VX,VY-LB.CUE_T.y,m,LB.hero.dur('dodge').act,S.held)}
-function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c.canvas.width/W,E=P1D.E,r=F.r.map(es),h=gestes(T),lan=h.x+48;
+function peintP1(c,T){CF4.maj(T);const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c.canvas.width/W,E=P1D.E,r=F.r.map(es),h=gestes(T),lan=h.x+48;
   let sh=0;if(!fixe){for(const e of F.sec){const d=T-e[0];if(d<.32)sh+=e[1]*Math.pow(1-d/.32,2)*Math.sin(d*46)}sh+=S.shake*.35*Math.sin(T*71);if(!LB.access.get('shake'))sh=0}
   const z=1+.075*r[0]+.045*r[1]+.06*r[2],px=VX+150,py=VY-60,av=1-S.bossHp/S.bossMax,storm=cl(.1+.3*Math.pow(av,1.5)+.55*r[0]+.6*r[1]+.6*r[2]);
-  c.setTransform(kx,0,0,kx,0,0);{const m=F.ent||F.mort;SCN4.suis(F,F.ent?'e1':m?'f1':null,m?T-m.t0:0,T)}c.save();if(!SCN4.cam(c))TF.cam(c,px,py,fixe);c.translate(px,py);c.scale(z,z);c.translate(sh-px,sh*.4-py);const vu=F.ent&&cadreX(c),hors=(x,g,d)=>vu&&(x+d<vu[0]||x-g>vu[1]);
+  c.setTransform(kx,0,0,kx,0,0);{const m=F.ent||F.mort;SCN4.suis(F,F.ent?'e1':m?'f1':null,m?T-m.t0:0,T)}c.save();CF4.cadre(c);if(!SCN4.cam(c))TF.cam(c,px,py,fixe);c.translate(px,py);c.scale(z,z);c.translate(sh-px,sh*.4-py);const vu=F.ent&&cadreX(c),hors=(x,g,d)=>vu&&(x+d<vu[0]||x-g>vu[1]);
   const D=P1T.fin,f=F.fin==null?-9:T-F.fin,ds={pull:es((f-D.tire)/.5),open:es((f-D.ouvre[0])/D.ouvre[1]),lt:f-D.tire+2.8};
-  LUX.note(c);P1D.decor(c,T,cam,ds,lan,F.END);SCN4.dos(c);if(F.ult)for(const q of F.ult.q)if(T>=q.th-P1T.ult.vol)DF.note(F,q,T);DF.sol(c,F,T,cam,lan);gaps(c,T,cam,lan);
+  LUX.note(c);P1D.decor(c,T,cam,ds,lan,F.END);SCN4.dos(c);if(F.ult)for(const q of F.ult.q)if(T>=q.th-P1T.ult.vol)DF.note(F,q,T);DF.sol(c,F,T,cam,lan);gaps(c,T,cam,lan);CF4.p1.derriere(c,T,cam);
   const B=F.br,ST=B.map(b=>etat(b,T)),PT=B.map((b,i)=>broPts(b,ST[i])),out=[],ord=B.map((b,i)=>i).filter(i=>ST[i].x>-E-60&&ST[i].x<W+E+60).sort((a,b)=>ST[a].y-ST[b].y);
   const sorts=ph=>{B.forEach((b,i)=>b.c.forEach(q=>{if(T>q.t0-1.2)drawCast(c,b,q,ST[i],GE1.main(b,q,ST[i],PT[i],T),T,cam,ph)}));if(F.ult)F.ult.q.forEach(q=>drawWave(c,q,T,cam,ph))};
   tide(c,T,'sol');murs(c,T,cam,'sol');sorts('sol');
@@ -67,10 +67,10 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   chargeP1(c,T,cam,false);const L0=hors(h.x,150,90)?null:heros(c,T,h);ord.filter(i=>ST[i].y>h.gy).forEach(frereA);
   sorts('dev');tide(c,T,'dev');murs(c,T,cam,'dev');chargeP1(c,T,cam,true);
   /* contre en marchant : le feu passe d'une lanterne à l'autre, la glace éclate, la neige tombe des épaules */
-  for(const i of ord){const b=B[i],d=b.tc==null?-9:T-b.tc;if(d<-.3||d>1.2||!out[i])continue;const l=[PT[i].lant[0]-cam,PT[i].lant[1]];NS1.contre(c,b,T,L0,l,d,ST[i],out[i])}
+  for(const i of ord){const b=B[i],d=b.tc==null?-9:T-b.tc;if(d<-.3||d>1.2||!out[i]||CF4.p1.muet(b,T))continue;const l=[PT[i].lant[0]-cam,PT[i].lant[1]];NS1.contre(c,b,T,L0,l,d,ST[i],out[i])}
   if(R)R.B.forEach((b,k)=>{const i=B.indexOf(b);if(out[i])G4.poudre(c,ST[i].x,ST[i].y,T-(R.form1-.35+k*.12),60,34,k,1)});
   if(T-F.touche<.7){G4.bris(c,VX+22,VY-70,T-F.touche,16,150,410,.7);if(T-F.touche<.25)LB.fx.lames(c,VX+22,VY-70,4,16+44*es((T-F.touche)/.1),10,.5,7*(1-(T-F.touche)/.25),['#3f96bf','#c9f0f2','#fbfff6'])}
-  FIN1.effets(c,T,ST,out);GE1.effets(c,T,ST,out,cam);if(F.ent){SCN4.lant(out);ENT1.effets(c,T-F.ent.t0,ST,out)}souffleP1(c,T,h,ST,PT,out,cam);LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);
+  FIN1.effets(c,T,ST,out);CF4.p1.devant(c,T,L0,cam,B);GE1.effets(c,T,ST,out,cam);if(F.ent){SCN4.lant(out);ENT1.effets(c,T-F.ent.t0,ST,out)}souffleP1(c,T,h,ST,PT,out,cam);LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);
   G4.neigeAir(c,T,cam*.6);G4.tempete(c,T,storm);c.restore();LUX.premier(c,()=>P1D.avant(c,T,cam));
   /* rage : la nuit se referme, en bleu ; chute : le noir */
   const voile=(col,a)=>{if(a>0){c.fillStyle='rgba('+col+','+a+')';c.fillRect(-E,0,W+2*E,H)}},K=P1T.breche.chute;voile('4,16,48',.2*r[0]+.24*r[1]+.18*r[2]);

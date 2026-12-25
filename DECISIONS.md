@@ -258,3 +258,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · Hub : révélation de la septième tour après la fin du C6, une seule fois, sans texte (planche validée, pas codée) · docs/decisions/2026-12-25-hub-septieme-tour.md
 - 2026-12-25 · C3 : contres de rage et d'ultime dans le jeu, sans foudre, décor cassé qui reste ; lanterne de l'esprit entière au C1, C2, C3 (planche validée) · docs/decisions/2026-12-25-c3-contres-finaux.md
 - 2026-12-25 · C7 : l'Umbryn lance une attaque de l'ombre du géant de chaque tour perdue ; une tour gardée n'aide pas; le choix du C6 change le combat · docs/decisions/2026-12-25-c7-tours.md
+- 2026-12-25 · C4 : contres de rage et d'ultime dans le jeu, sans foudre, décor cassé qui reste ; la lune toujours derrière les nuées (planche validée) · docs/decisions/2026-12-25-c4-contres-finaux.md

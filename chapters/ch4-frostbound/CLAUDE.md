@@ -10,7 +10,8 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `doc
 | `10-orbite` (`ORB`), `12-feu` (`FEU4`) | ce qui tourne autour du Veilleur : point, ombre et vent d'une orbite ; feu, fumée, éclats de glace, déflagration, communs aux sorts et aux contres |
 | `13-dome` (`CASSE`) | le dôme des trois phases : tenu, lâché, brisé, trop tard, fatigue. Un tenir neuf passe par là, jamais par un code à part |
 | `14-lumiere` (`LUX`), `50-mise-en-scene` (`SCN4`) | contre-jour, nuit percée, rayons, caméra ; mise en scène des entrées et des fins, posée par-dessus les gestes |
-| `37-contres-rage` (`GC4`) | contres de rage et d'ultime sans foudre ; durées `GC4_T`, bruits `GC4S` (`06-tables`) |
+| `29-contres-finaux` (`CF4`), `29-contres-freres`, `39-contres-sentinelle`, `49-contres-blanc`, `49-contres-blanc-fin` | contres de rage et d'ultime avec l'esprit de lumière ; `CF4.k` et `CF4.u` disent lequel et depuis quand ; durées `CF4_T`, bruits `GC4S` (`06-tables`) |
+| `37-contres-rage` (`GC4`) | lustre de la Sentinelle, et ce que les contres changent au décor et aux boss ; durées `GC4_T` |
 | `31-p2-fissures` (`FS4`), `49-p3-ponton` (`PONT`) | ce que les chocs laissent dans la salle et sur le ponton |
 | `49-p3-requin` (`NV`), `49-p3-gueule` (`GU`), `49-p3-scenes` (`SC5`) | Grand Blanc : vie, éclairage, bandes, caméra ; gueule vue de face ; naissance, lune, mort |
 | `39-vortex` (`VTX4`) | les trois vortex du chapitre : étoile, ombre, encre |

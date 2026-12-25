@@ -558,3 +558,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre III : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec la forêt : la voûte de ronces en feu, l'arbre du chemin, la branche du Chef, le bras de la souche, le muret de la route. Ce qui casse reste cassé.
 - 25 déc. 2026 · Chapitre III : la souche s'ouvre sous trois coups de hache de lumière, et on voit maintenant la plaie avant que le Cerf en sorte.
 - 25 déc. 2026 · Chapitres I à III : la lanterne de l'esprit n'est plus coupée quand il tend son bâton.
+- 25 déc. 2026 · Chapitre IV : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec le lieu : le réverbère du pont, les stalactites de la voûte, une lame et un disque de lumière. Ce qui casse reste cassé.
+- 25 déc. 2026 · Chapitre IV : la lune reste derrière les nuages.
