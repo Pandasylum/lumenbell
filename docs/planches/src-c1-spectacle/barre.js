@@ -1,0 +1,3 @@
+/* pilotage commun : CFI.pose(scène, v, après) dessine l'instant v de la scène. La barre vit dans planche.html : elle demande un instant par message, la page le dessine et répond */
+{const o=window.__CFP;window.CFI={scenes:o.scenes,pose:o.pose,toile:o.toile};if(parent!==window){const k=o.toile();k.id='pl';k.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#121318;z-index:2147483647;display:block';document.body.appendChild(k);
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.cfp)return;try{CFI.pose(d.cfp,d.v,d.on)}catch(x){parent.postMessage({cfi:o.n,err:String(x)},'*');return}parent.postMessage({cfi:o.n,ok:1},'*')});parent.postMessage({cfi:o.n,pret:1,scenes:o.scenes},'*')}}

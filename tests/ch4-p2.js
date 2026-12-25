@@ -1,6 +1,6 @@
 // Chapitre IV, phase II (la Sentinelle), en temps simulé : node tests/ch4-p2.js [easy|normal|hard ...]   Sortie attendue : errs []
 // Par difficulté : 1. un joueur qui réussit tout va de la carte à la porte sans perdre un PV (rage 1, partie 2, rage 2 en Difficile, ultime, blessures) ; 2. un joueur qui ne touche à rien tombe ;
-// 3. un joueur qui rate un coup sur onze finit aussi (rages relancées), PV remis ; 4. un joueur qui appuie sur chaque leurre : l'éclat lui revient, il l'arrête et ne perd rien.
+// 3. un joueur qui rate un coup sur onze (leurres non comptés : n'y rien faire est juste) finit aussi (rages relancées), PV remis ; 4. un joueur qui appuie sur chaque leurre : l'éclat lui revient, il l'arrête et ne perd rien.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
 const ROBOT=async o=>{const Z=window.__lbTest.chap,J={contres:0,scenes:[],retours:0,serre:9,bl:[],renvois:0};let tenu=null,n=0,vus=new Set(),pv=Z.S().bossHp;
@@ -10,7 +10,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,J={contres:0,scenes:[],retour
     if(s&&!s.lu){s.lu=1;for(let k=1;k<s.b.length;k++)J.serre=Math.min(J.serre,s.b[k].t-s.b[k-1].t)}
     if(o.joue){const t=s?gt-s.t0:0;let c=null;if(s&&G.etat==='serie')for(const b of s.b)if((!b.res||b.res==='tient')&&(!c||b.t<c.t))c=b;
       if(tenu){const q=tenu;if(q.g==='lacher'?t>=q.t-.1:q.g==='tenir'?q.res&&q.res!=='tient':gt-S.pressT>.09){Z.relache();tenu=null}}
-      else if(c&&!c.res&&S.pl.s==='ready'){const d=c.t-(c.long||0)-t,av=c.g==='lacher'?.8:c.g==='tenir'?.4:c.g==='rien'?.6:.12;if(d<=av){if(!vus.has(c)){vus.add(c);n++;c.laisse=c.g==='rien'?!o.leurre:o.rate&&n%o.rate===0;if(c.k==='retour')J.retours++;if(c.k==='renvoi')J.renvois++}if(!c.laisse){Z.appuie();tenu=c}}}}
+      else if(c&&!c.res&&S.pl.s==='ready'){const d=c.t-(c.long||0)-t,av=c.g==='lacher'?.8:c.g==='tenir'?.4:c.g==='rien'?.6:.12;if(d<=av){if(!vus.has(c)){vus.add(c);if(c.g!=='rien')n++;c.laisse=c.g==='rien'?!o.leurre:o.rate&&n%o.rate===0;if(c.k==='retour')J.retours++;if(c.k==='renvoi')J.renvois++}if(!c.laisse){Z.appuie();tenu=c}}}}
     await window.__avance(1000/30)}
   if(tenu)Z.relache();const S=Z.S();if(J.bl[J.bl.length-1]!==S.g.bl)J.bl.push(S.g.bl);return{hf:Object.keys(Z.LB.feats.state().got).filter(k=>/^4-/.test(k)).join(' '),mode:S.mode,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),contres:J.contres,parfaits:S.perfects,retours:J.retours,renvois:J.renvois,serre:+J.serre.toFixed(2),bl:J.bl.join(),scenes:J.scenes.join(' ')}};
 (async()=>{const b=await launch();

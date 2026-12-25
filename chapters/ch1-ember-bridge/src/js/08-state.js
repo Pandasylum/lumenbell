@@ -47,13 +47,13 @@ function start(){
   say(fresh?_('The Watcher takes his post on the bridge. The Colossus arrives.','Le Veilleur prend position sur le pont. Le Colosse arrive.'):_('Fight started.','Combat lancé.'));
 }
 /* entrées de phase : la scène (LB.scene : passable une fois vue, rien en Épreuve), puis la carte, puis le combat, comme aux autres chapitres */
-function entre1(){G.mode='intro';G.it=0;if(!LB.scene.joue('p1in',finEntree1,RUN.on))finEntree1()}
+function entre1(){G.mode='intro';G.suite=SUITE.debut();G.it=G.suite?SUITE_T.depart:0;if(!LB.scene.joue(G.suite?'p1suite':'p1in',finEntree1,RUN.on))finEntree1()}   /* suite : l'intro vient d'être vue, l'entrée part de son dernier plan (49-entree-suite.js) */
 function finEntree1(){
-  LB.scene.fin();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
+  LB.scene.fin();SUITE.lache();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
   if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
-  const a=G.it;G.it+=dt;finPas(E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
+  const a=G.it;G.it+=dt;finPas(G.suite?SUITE_SON:E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
 }
 function press(){
   if(paused)return;

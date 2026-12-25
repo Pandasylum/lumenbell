@@ -1,6 +1,6 @@
 /* ---------- FO : les cinq plans de l'outro (planche docs/planches/c4-films.html, bouton Après) ; temps et cadrages dans CT4 ---------- */
 const FO=(()=>{
-const {R,T,TAU,cl,ez,lp,rn,lg,poly,css,ramp,lisse,ligne,brise,forme,cristal,voile}=K4,{E,Q,piece,kM,PT,EN,ecrit,vig4,planTour,B4,D,cadre,rafale,bosse4}=CI;
+const {R,T,TAU,cl,ez,lp,rn,lg,poly,css,ramp,lisse,ligne,brise,forme,cristal,voile}=K4,{E,Q,piece,kM,PT,EN,ecrit,vig4,VG,planTour,B4,D,cadre,rafale,bosse4}=CI;
 /* ---------- outro 1 : il offre sa flamme ; la lanterne du Scribe ne prend pas ; il s'en va avec la lumière ---------- */
 const o1=(p,t,lt,st,c)=>{const O=CT4.o1,xa=O.x,x=lt<O.part?lp(P3.VX,xa,O.va(lt)):xa-(lt-O.part)*O.vit*avancee(lt,O.part-.1,.5),mar=lt<1.92&&lt>.12||lt>O.part,offre=es(avancee(lt,...O.offre))*(1-es(avancee(lt,...O.baisse))),gauche=lt>O.tour+.45;
   const lx=x+(gauche?-44:44),pres=cl(1.25-Math.abs(lx-640)/260)*(gauche?.35:1),w=Math.max(0,pres*(.5+.5*offre));
@@ -110,4 +110,46 @@ const decor5=(c,lt,t)=>{c.drawImage(Q.tas,-E,0,1300,560);
   eboule(c,lt,O.choc[0]+.02,0,30,1);eboule(c,lt,O.choc[0]+.15,30,44,.8);eboule(c,lt,O.choc[1],44,54,.6);souleve(c,lt-O.choc[0]-.06,3,1);souleve(c,lt-O.choc[1]-.02,2.4,.55);
   const r=rn(121);c.save();c.globalAlpha=ez(cl(lt/O.montee));c.fillStyle=CE(.8,.6);c.beginPath();for(let i=0;i<O.flocons;i++){const u=(r()+t*(O.chute[0]+r()*O.chute[1]))%1,x=-E+r()*1300+Math.sin(t*.7+i)*14,y=u*580-20,z=2.4*Math.sin(u*Math.PI),a=t*.8+i;c.moveTo(x-z,y);c.lineTo(x+Math.sin(a)*z*.6,y-z*.6);c.lineTo(x+z,y);c.lineTo(x,y+z*.6)}c.fill();c.restore()};
 piece('ciel5',ciel5,['o4']);piece('sol5c',sol4c,['o4']);piece('tV',tourV,['o4']);piece('lueur',()=>LB.cacheLayer(80,80,c=>{const g=c.createRadialGradient(40,40,2,40,40,40);g.addColorStop(0,'rgba(222,229,238,.6)');g.addColorStop(.4,'rgba(214,222,232,.22)');g.addColorStop(1,'rgba(214,222,232,0)');c.fillStyle=g;c.fillRect(0,0,80,80)},{jet:true,k:1}),['o4']);piece('tas',tas5,['o5']);
-return[o1,o2,o3,o4,o5]})();
+/* ---------- outro, version spectacle (dans FO) : mêmes plans, mêmes durées, mêmes légendes, mêmes gestes ---------- */
+const NO=(()=>{const {pis,S01:S1,H:h2,eclaire,nuit,lueur,rayons,flash,secoue,objectif}=LUX,{tourContre,avec,bo,q01}=FI.NF,PI=Math.PI;
+/* ---- 1 : sa flamme passe à la lanterne morte ; toute la salle s'éclaire une seconde ; puis la glace la reprend ---- */
+const C1=cam4([[0,1.5],[1.5,1.7],[2.5,2.35],[3.5,2.2],[3.95,2.1],[5.0,1.6],[7,3.1]],[[0,430],[1.5,500],[2.5,612],[3.95,630],[5,610],[7,694]],[[0,330],[1.5,326],[2.5,340],[3.95,330],[5,330],[7,384]]);
+const m1=(p,t,lt,st,c)=>{const O=CT4.o1,xa=O.x,x=lt<O.part?lp(P3.VX,xa,O.va(lt)):xa-(lt-O.part)*O.vit*avancee(lt,O.part-.1,.5),of=es(avancee(lt,...O.offre))*(1-es(avancee(lt,...O.baisse))),gau=q01(lt,O.tour,O.tour+.45),lx=x+lp(46,-46,gau),ly=P3.HY-128-26*of,L=P3.SALLE.lanterne,fx=L[0]+3,fy=L[1]+36;
+  const pr=q01(lt,2.55,3.15)*(1-S1(lt,3.62,.12));                      /* la flamme prend... et meurt d'un coup */
+  avec(O,'cam',C1,()=>{P3.NV.mot=true;try{avec(VG,'tu',true,()=>o1(p,t,lt,st,c))}finally{P3.NV.mot=false}});c.save();cadre(c,C1,lt);
+  if(pr>0){const b=pr*(.88+.12*Math.sin(t*23));/* elle éclaire le Scribe par-dessous, plis et ailes */lueur(c,fx,fy,420*b,.62*b,'255,180,96');rayons(c,fx,fy,[-2.7,-2.3,-1.9,-1.55,-1.2,-.85,-.4],t*2,520,.42*b,'255,204,130',.08);c.save();c.translate(fx,fy+16);c.scale(.62*b,.62*b);for(const [d,col] of [['M0 0Q-17 -20 -6 -36Q-3 -42 1 -52Q3 -38 10 -30Q17 -16 0 0Z','#f08a34'],['M1 -2Q-9 -16 -2 -28Q1 -34 3 -42Q4 -32 8 -26Q12 -14 1 -2Z','#ffc45c'],['M2 -6Q-3 -14 2 -24Q7 -16 2 -6Z','#fff3c4']]){c.fillStyle=col;c.fill(new Path2D(d))}c.restore()}
+  /* le feu qui passe d'une lanterne à l'autre */
+  if(lt>2.15&&lt<3.75)for(let i=0;i<46;i++){const u=((t*.95+h2(i,1))%1),k=q01(lt,2.15,2.5)*(1-q01(lt,3.4,3.62)),e=u*u*(3-2*u),X=lp(lx,fx,e)+Math.sin(u*9+i)*5,Y=lp(ly+16,fy,e)-Math.sin(u*PI)*(26+20*h2(i,2)),r=(1+2.3*h2(i,3))*Math.sin(u*PI);c.globalAlpha=k;c.fillStyle=i%3?'#ffc45c':'#fff3c4';c.beginPath();c.arc(X,Y,Math.max(.1,r),0,TAU);c.fill()}c.globalAlpha=1;
+  /* la glace se referme : éclats, souffle blanc */
+  {const e=lt-3.62;if(e>0&&e<1.5){lueur(c,fx,fy,190,.8*(1-S1(e,0,.5)),'206,240,250');for(let i=0;i<46;i++){const an=h2(i,5)*TAU,v=50+170*h2(i,6),X=fx+Math.cos(an)*v*e*.8,Y=fy+Math.sin(an)*v*e*.7+190*e*e,s=(1.4+4*h2(i,7))*(1-e/1.5);if(Y>P3.HY+20)continue;c.save();c.translate(X,Y);c.rotate(i+e*8);poly(c,[[-s,-s*.4],[s*1.3,0],[-s*.5,s*.6]],i%3?'#f4fdfb':'#8fd0e6');c.restore()}for(let i=0;i<7;i++){const an=PI*(.14+i*.12),g=Math.min(1,e*7)*(1-.3*q01(e,.8,1.5));cristal(c,fx+Math.cos(an)*13,fy+10+Math.sin(an)*20,an+PI/2,(7+9*h2(i,8))*g,2.6,.12)}}}
+  const no=lp(.66,.8,q01(lt,1,2.2))*(1-.72*pr);nuit(c,lp(no,.94,q01(lt,4.7,6.6)),[[lx,ly+30,225+8*Math.sin(t*9),.97],[480,150,210,.55*(1-q01(lt,4.6,6))],[fx,fy,lp(120,95,q01(lt,5,6.6)),.35+.55*q01(lt,5.2,6.4)],[fx+60,fy-90,240,.6*pr]],'#020a22',P1D.Q.vig);
+  if(lt>5){/* il ne reste qu'un reflet de lune sur le verre */const a=q01(lt,5.2,6.4);lueur(c,fx,fy,90,.32*a,'186,228,244')}c.restore()};
+/* ---- 2 : le gel dévore la page ; la lumière se resserre sur la ligne ---- */
+const C2=cam4([[0,1.02],[1.6,1.22],[4.2,1.42],[8,1.78]],[[0,480],[1.6,500],[4.2,446],[8,424]],[[0,280],[1.6,250],[4.2,284],[8,276]]);
+const m2=(p,t,lt,st,c)=>{const O=CT4.o2;avec(O,'cam',C2,()=>avec(VG,'tu',true,()=>o2(p,t,lt,st,c)));c.save();cadre(c,C2,lt);c.save();c.translate(480,280);c.rotate(-.03);
+  /* l'encre est arrachée : elle s'envole en écailles derrière le front de gel */
+  for(const [i,t0] of O.rangs){const y=-204+i*30,sens=i%2,u=avancee(lt,t0,O.boit);if(u>0&&u<1){const x=sens?lp(345,-345,u):lp(-345,345,u);lueur(c,x,y-6,70,.85,'196,236,250')}for(let j=0;j<34;j++){const v=h2(j,i+11),e=lt-t0-v*O.boit;if(e<0||e>1.15)continue;const X=(sens?lp(345,-345,v):lp(-345,345,v))+(sens?70:-70)*e*(.4+h2(j,i+12)),Y=y-8-70*e*(h2(j,i+13)-.2)-30*e*e,s=(1.4+3*h2(j,i+14))*(1-e/1.15);c.save();c.globalAlpha=1-e/1.15;c.translate(X,Y);c.rotate(j+e*7);if(j%2)poly(c,[[-s*1.5,-s*.4],[s*1.5,-s*.2],[-s*.4,s*.6]],'#0b1a38');else poly(c,[[-s,-s*.4],[s*1.4,0],[-s*.6,s*.6]],'#e6fbff');c.restore()}}
+  /* la ligne tient : quand le givre l'attaque, elle s'éclaire */
+  const g=bo(lt,O.tente[0]+.3,.9,1.2);if(g>0){c.save();c.globalCompositeOperation='multiply';c.restore();lueur(c,-60,0,430,.3*g,'255,214,150')}c.restore();
+  const k=q01(lt,1.2,6.4);nuit(c,lp(.35,.86,k),[[lp(760,470,q01(lt,.2,3)),276,lp(520,330,k),.98],[250,270,lp(420,250,k),.97],[620,272,lp(420,240,k),.97]],'#020918',P1D.Q.vig);c.restore()};
+/* ---- 3 : le givre explose le long de la tour ; la cloche se fige ; l'onde blanchit le pays ---- */
+const Z3=pis([[0,2.3],[3.2,1.9],[4.0,2.15],[4.35,2.2],[5.4,1.12],[8,1.0]]),X3=pis([[0,520],[4.35,520],[8,490]]),RI3=pis([[.3,0],[1.4,.16],[1.7,.2],[2.6,.42],[2.9,.46],[4.0,.66],[4.5,.7],[5.1,1,'a']]);
+const m3=(p,t,lt,st,c)=>{const r=RI3(lt),yf=lp(510,50,r),k=q01(lt,4.4,5.5),[sx,sy]=secoue(lt,[[1.4,4,.4],[2.6,4,.4],[4.0,9,.7],[5.1,15,1]]),on=q01(lt,5.15,7.2);c.save();c.translate(sx,sy);
+  tourContre(c,t,{z:Z3(lt),x:X3(lt),y:lp(Math.max(150,Math.min(405,yf-10)),262,k),rime:Math.max(.001,r),onde:on,apres:c=>{const e=lt-4.0;if(e>0&&e<1.2){/* la cloche se tait */const y=486-215*1.12;c.strokeStyle='rgba(230,250,255,'+.9*(1-e/1.2)+')';for(let i=0;i<3;i++){const R=Math.max(0,e-i*.12)*260;if(R<2)continue;c.lineWidth=4-i;c.beginPath();c.ellipse(520,y,R,R*.8,0,0,TAU);c.stroke()}lueur(c,520,y,180,.7*(1-e/1.2),'214,244,252')}}});c.restore();
+  /* l'onde : un mur de givre qui court sur les nuages */
+  if(lt>5.1){const e=lt-5.1,R=1200*(1-Math.exp(-e*1.5));c.save();c.globalAlpha=(1-q01(e,1.2,2.6));for(let i=0;i<54;i++){const an=i/54*TAU,x=520+Math.cos(an)*R,y=486+Math.sin(an)*R*.16;if(x<-250||x>1210||y>600||y<472)continue;cristal(c,x,y+8,Math.cos(an)*.6+(h2(i,21)-.5)*.5,(30+60*h2(i,22))*(1-.4*S1(e,.5,1.6)),9,.1)}c.restore();flash(c,.8*Math.exp(-e*5))}
+  G4.tempete(c,t*.6,.3+.55*p);rafale(c,t*1.4,.3+.7*q01(lt,4.6,7),40,470,97);objectif(c,t,.5+.4*on,-380,120,28);c.fillStyle='rgba(236,248,250,'+.2*q01(lt,6,8)+')';c.fillRect(-300,-100,1600,800);vig4(c)};
+/* ---- 4 : la cendre avale les pas ; la fenêtre bat, et chaque battement éteint le pays ---- */
+const C4_=cam4([[0,2.7],[1.3,2.5],[3.3,1.95],[4.6,2.3],[5.6,2.2],[7,1.15]],[[0,280],[1.3,320],[3.3,548],[4.6,562],[7,520]],[[0,478],[1.3,462],[3.3,270],[4.6,262],[7,266]]);
+const cendre=(c,t,a,n)=>{if(a<=0)return;for(let i=0;i<n;i++){const z=1+3.4*h2(i,31),x=((h2(i,32)*1300-150*z*t)%1300+1300)%1300-170,y=((h2(i,33)*700+70*z*t)%700)-80,s=2.6*z,an=t*(1+2*h2(i,34))+i;c.save();c.globalAlpha=a*(.35+.5*h2(i,35));c.translate(x,y);c.rotate(an);c.scale(1,.35+.65*Math.abs(Math.sin(an*1.4)));poly(c,[[-s*1.4,-s*.3],[-s*.2,-s*.8],[s*1.3,-s*.1],[s*.3,s*.7]],i%3?SU(.1+.16*h2(i,36)):CE(.82));c.restore()}};
+const m4=(p,t,lt,st,c)=>{const O=CT4.o4,[tx,tby]=O.tw,fl=cl(O.lueur(lt)+.05*Math.sin(t*11)*Math.sin(t*7)),wx=tx,wy=tby-114;avec(O,'cam',C4_,()=>avec(VG,'tu',true,()=>o4(p,t,lt,st,c)));c.save();cadre(c,C4_,lt);
+  rayons(c,wx,wy,[.32,.12,-.12,-.32,PI-.3,PI-.1,PI+.12,PI+.32],t*.6,300,.4*fl,'226,232,240',.05);lueur(c,wx,wy,190,.6*fl,'226,232,240');nuit(c,lp(.86,.4,fl)*q01(lt,1.6,3.2)+.3*(1-q01(lt,1.6,3.2)),[[wx,wy,lp(70,300,fl),.95],[300,480,260,.8*(1-q01(lt,1.4,3))],[tx,tby+30,420,.45]],'#08080d',P1D.Q.vig);c.restore();
+  cendre(c,t,.35+.6*q01(lt,1,3),46)};
+/* ---- 5 : à suivre ; le tas cède, la cendre se soulève ---- */
+const m5=(p,t,lt,st,c)=>{const O=CT4.o5,z=O.z;c.save();const [a,b]=secoue(lt,[[O.choc[0],9,.8],[O.choc[1],5,.6]]);c.translate(a,b);avec(O,'z',l=>z(l)*lp(1.22,1,q01(l,.2,5)),()=>o5(p,t,lt,st,c));c.restore();
+  c.save();cadre(c,{z:l=>z(l)*lp(1.22,1,q01(l,.2,5)),x:()=>480,y:O.y},lt);
+  for(const [t0,F] of [[O.choc[0],1],[O.choc[1],.6]]){const e=lt-t0;if(e<0||e>3.2)continue;for(let i=0;i<120;i++){const an=-PI*(.06+.88*h2(i,41)),v=(120+330*h2(i,42))*F,m=(1-Math.exp(-e*1.7))/1.7,x=486+(h2(i,43)-.5)*190+Math.cos(an)*v*m*1.5,y=402+Math.sin(an)*v*m+44*e*e,s=(1.6+5*h2(i,44))*(1-e/4);if(y>500)continue;c.save();c.globalAlpha=Math.min(1,(3.2-e)*1.2);c.translate(x,y);c.rotate(i+e*(2+4*h2(i,45)));c.scale(1,.4+.6*Math.abs(Math.sin(i+e*4)));poly(c,[[-s*1.4,-s*.3],[-s*.2,-s*.8],[s*1.3,-s*.1],[s*.3,s*.7]],i%2?SU(.4+.4*h2(i,46)):CE(.35+.5*h2(i,46)));c.restore()}}
+  c.restore();c.save();c.globalAlpha=1;cendre(c,t*.35,.5*q01(lt,.6,2),20);c.restore()};
+return[m1,m2,m3,m4,m5]})();
+
+return NO})();
