@@ -17,7 +17,7 @@ const bande=(c,d,w)=>{c.lineCap='round';tr(c,d,T('laiton',.05),w+.4);tr(c,d,T('l
 const rivet=(c,L)=>{for(const [x,y] of L){c.fillStyle=T('fer',.02);c.beginPath();c.arc(x+.2,y+.25,.85,0,TAU);c.fill();c.fillStyle=T('laiton',.55);c.beginPath();c.arc(x,y,.62,0,TAU);c.fill();c.fillStyle=T('laiton',1);c.beginPath();c.arc(x-.2,y-.2,.24,0,TAU);c.fill()}};
 /* un pan de fer à trois faces, martelé : d contour, F faces [contour, ton], bb boîte */
 const pans=(c,d,F,bb,sd)=>{const p=P2(d);c.save();c.lineJoin='round';tr(c,p,T('fer',.05),.5);c.clip(p);F.forEach(([q,v],i)=>{rem(c,q,T('fer',v));c.save();c.clip(P2(q));B(c,null,bb,16,T('fer',Math.min(1,v+.2),.5),sd+i,-1.15+i*.28,3.4,.55);B(c,null,bb,14,T('fer',Math.max(0,v-.22),.5),sd+9+i,-1+i*.28,3,.6);c.restore()});c.restore()};
-let Q=null;const calques=()=>Q||(Q={
+let Q=null;CHAMBRE5.oubli(()=>{for(const k in Q||{})LB.mem.zero(Q[k]);Q=null});const calques=()=>CHAMBRE5.use()||Q||(Q={
   /* derrière la flamme : les montants du fond, sombres sur la lumière */
   fond:cal(c=>{c.lineCap='round';tr(c,'M-2.6 -8L-2.2 12.4M7.2 -8.4L6.2 12','rgba(40,22,18,.5)',.9);tr(c,'M-10 -6Q0 -8.6 10 -6','rgba(40,22,18,.4)',.8)}),
   /* le verre : bord épais, reflets, fêlure */

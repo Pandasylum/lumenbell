@@ -29,7 +29,7 @@ const combat3=combat5({ph:'p3',get corps(){return deux3()?['f','fs']:['f','fa']}
   attente:()=>deux3()?{K:[[0,garde3()||CA3],[2,{}]],S:[[0,SR]],ca:1,base:caG(),seul3:1}:{K:[[0,RG({x:GX3})],[2,{}]],A:[[0,g3(AX3)],[2,{}]]},
   depart:()=>deux3()?Object.assign({rage1a:true,ultime1:true,naissance:true},NIV==='difficile'?{rage2a:true}:{}):{},
   pose(p){if(p.K&&p.K.plante&&!p.plante0)p.plante0=p.K.plante;if(p.plantes&&p.sorts)p.plante0=p.plantes[0];pose3(p)},
-  retour:retour3,fente:(p,P,t,n)=>fente3(p,P,t,n==='f'?'g':n==='fa'?'v':'s'),
+  revient:retour3,fente:(p,P,t,n)=>fente3(p,P,t,n==='f'?'g':n==='fa'?'v':'s'),
   cible:(p,h)=>{if(p.ouv.par==='vieux')return AV.geo(p.fa(h)).poitrine;const G=GT.geo(p.f(h),0,barreDe(p,h));return p.ca?G.coeur:ouG(G,p.ouv)},
   note(p){if(p.ouv.gros)S.lot3[p.id]=p},vaincu:()=>deux3()?gagne():passe3(),
   rendre:(c,p,t,amb)=>rendre3(c,p,t,amb)});
@@ -43,21 +43,3 @@ PHASES[3]=Object.assign(combat3,{uses:['jeu','p3'],
   debut(){S.part=S.part||1;S.lot3=S.lot3||{};if(deux3())for(const id in PLAN3)if(!S.lot3[id]&&(id!=='rage2a'||S.dk==='hard'))S.lot3[id]=PLAN3[id]();CAG=garde3();debut3.call(this)},
   entree(){const E=sEntree3();return{E,len:E.len,nom:10,sons:SON_E3,cam:t=>cadre(CAM_E3,t),noir:t=>ez(1-S01(t,.1,.8)),bandes:t=>1-S01(t,E.len-.4,.35),dessine(c,t){rendreFilm(c,E,t,t+3)}}},
   sortie:U=>S.part===1?film3(U):fin3(U)});
-/* ---- les sons des plans ---- mêmes règles qu'en phase I (26-p1-combat.js) : [instant de dessin, son de SFX, volume, hauteur] */
-{const barre=(t,v)=>[t-.24,'fend',v||1.1,.72],baton=(t,r)=>[t-.2,'fend',1,r||1.06],dalle=h=>[[h-AVD-.02,'poing'],[h-AVD+.02,'roche',.7],[h-.08,'vague',.9]],ras=t=>[[t-.24,'fend',1,.7],[t,'roche',.6]],plante=t=>[[t-.02,'plante',.8],[t+.06,'fissure',.8]],
-  jets=p=>[[p.beats[0].c-.12,'vague',.8,1.15],[p.beats[0].t+.8,'renvoi'],[p.beats[0].t+RV.H,'impact',.8]],fers=p=>[[1.55,'chaine',.7],[p.beats[0].t-.4,'lancechaine'],[p.beats[0].t+.5,'chaine',.6]],B=p=>p.beats.map(b=>b.c||b.t);
-Object.assign(SONS5,{
-  barrebaton:p=>[barre(B(p)[0]),baton(B(p)[1])],chainebarre:p=>[...fers(p),...dalle(B(p)[1])],cendre:p=>[[1.05,'poing',.8],[1.75,'poing',.9],[2.0,'souffle',.8],...jets(p),barre(B(p)[1]),...plante(B(p)[2]-.55)],
-  rage1a:p=>{const b=B(p);return[[1.35,'gronde'],barre(b[0]),...plante(b[1]-.52),barre(b[2],1),...dalle(b[3]),baton(b[4],.95)]},
-  rage2a:p=>{const b=B(p);return[[.9,'gronde',.8],baton(b[0],.9),...ras(b[1]-.47),[b[2]-.7,'vague'],[b[2]-.4,'fend',.9,.6],baton(b[3],.9),barre(b[4])]},
-  ultime1:p=>{const b=B(p);return[[1.5,'gronde'],baton(b[0]),barre(b[1]),...ras(b[2]-.47),...dalle(b[3]),[b[3]-AVD,'plante'],barre(b[4],1.2),baton(b[4],.9)]},
-  coupecho:p=>[barre(B(p)[0]),baton(B(p)[1],1.2)],doublefauche:p=>[...ras(B(p)[0]-.48),baton(B(p)[1]-.5,1.2)],
-  chute:p=>[[1.75,'roche'],[1.8,'gronde',.8],[B(p)[0]-.3,'vague'],...plante(B(p)[1]-.53)],aspire:p=>[[1.0,'avale'],[1.1,'souffle',1,.8],...jets(p),barre(B(p)[1]),baton(B(p)[2],1.2)],
-  chaine2:p=>[...fers(p),...dalle(B(p)[1])],cendre2:p=>[[1.05,'poing',.8],[1.75,'poing',.9],[2.0,'souffle',.8],...jets(p),barre(B(p)[1]),...plante(B(p)[2]-.55)],
-  relais2:p=>{const b=B(p);return[baton(b[0],1.2),...ras(b[1]-.48),barre(b[2]),...plante(b[3]-.52)]},
-  rage1b:p=>{const b=B(p);return[[1.4,'gronde'],barre(b[0]),baton(b[1],1.2),...ras(b[2]-.48),baton(b[3]-.5,1.2),...dalle(b[4])]},
-  rage2b:p=>{const b=B(p);return[[1.0,'avale'],[1.6,'embrase',.6],baton(b[0],1.2),...ras(b[1]-.48),[b[2]-.7,'vague'],barre(b[3]),baton(b[4],1.1)]},
-  ultime2:p=>{const b=B(p);return[[2.0,'roche'],[2.05,'gronde'],barre(b[0]),barre(b[1]),...ras(b[2]-.48),...dalle(b[3]),[b[4]-.35,'ting',.5,.8],barre(b[5],1.3)]}});
-Object.assign(CONTRE5,{armure:o=>[[o.ts+.36,'plante'],[o.ts+.4,'embrase'],[o.hit-.31,'verre'],[o.hit+.04,'roche']],dalles:o=>[[o.ts+.25,'plante'],[o.ts+.3,'roche'],[o.hit+.04,'poing'],[o.hit+.06,'fissure']],
-  croix:o=>[[o.ts+.4,'arrache',.7],[o.hit+.24,'poing'],[o.hit+.28,'roche']],lame:o=>[[o.ts+.36,'fend',1.1,1.3],[o.hit+.05,'verre']],
-  colonne:o=>[[o.ts+.4,'arrache',.8],[o.ts+.7,'roche',.7],[o.hit+.52,'plante']],silence:o=>[[o.ts+.25,'avale',1,.7],[o.hit+.17,'verre'],[o.hit+.5,'gronde']]})}

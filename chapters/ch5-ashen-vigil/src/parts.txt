@@ -27,7 +27,11 @@ js/25-p1-sons.js
 js/26-p1-combat.js
 js/30-p2-geant.js
 js/31-p2-jeu.js
-js/32-p2-outils.js
+js/32-p2-decor.js
+js/33-p2-contres.js
+js/34-p2-plans.js
+js/36-p2-combat.js
+js/37-p2-sons.js
 js/40-p3-decor.js
 js/41-p3-lanterne.js
 js/42-p3-jeu.js
@@ -37,7 +41,7 @@ js/45-p3-partie2.js
 js/46-p3-fin.js
 js/47-p3-verriere.js
 js/48-p3-combat.js
-js/50-gris.js
+js/49-p3-sons.js
 js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js
@@ -49,5 +53,7 @@ js/84-fin-p1.js
 js/87-entree-p3.js
 js/88-passage-p3.js
 js/89-fin-p3.js
+js/85-entree-p2.js
+js/86-fin-p2.js
 js/96-loop.js
 page/end.html

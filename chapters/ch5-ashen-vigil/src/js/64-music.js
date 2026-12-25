@@ -9,7 +9,8 @@ const MUSIQUE=(()=>{
   let piste=null,amb=null;
   const scene=()=>FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':!$('menu').hidden||S.mode==='menu'?'menu':'phase'+S.ph;
   /* silence pendant l'entrée, la défaite et la chute : il ne reste que l'ambiance */
-  const voulue=s=>s.startsWith('phase')&&S.mode!=='play'?null:Array.isArray(F[s])?F[s][S.part===2?S.finalDone?3:Math.min(1+S.rageN,3):0]:F[s];
+  /* le passage de la phase III finit sur le thème de Cendre-Argent, dès l'instant film.mus */const passe=()=>S.film&&S.film.mus&&gt-S.t0+(S.film.dec||0)>=S.film.mus;
+  const voulue=s=>s.startsWith('phase')&&S.mode!=='play'?passe()?F.phase3[1]:null:Array.isArray(F[s])?F[s][S.part===2?S.finalDone?3:Math.min(1+S.rageN,3):0]:F[s];
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   function pas(){const c=LB.audio.ctx;if(!c)return;const s=scene(),f=voulue(s);LB.audio.sceneIf(s,SUITE[s]);
     if(f)LB.scene.tais();if(!f||(piste&&piste.f!==f))arrete();

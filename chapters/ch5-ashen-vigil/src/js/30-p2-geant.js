@@ -287,8 +287,9 @@ function draw(c,P,t,o){o=o||{};IT=o.it||{};COU=o.cou?1:0;const bl=o.bl||0,k=o.k|
   c.restore();return G}
 const DVbas=k=>k?Q.bas1:DV.Q.bas;
 /* ---------- la marche du géant : un pied planté ne bouge pas ; il repart quand le corps l'a trop quitté, et retombe lourdement. Rend la pose avec ses pieds et la liste des pas (pour la cendre et la secousse) */
-function marche(f,len,o){o=o||{};const DT=1/120,N=Math.ceil((len+.6)/DT),L=[],pas=[],E=P=>[(-72-P.ec*.6)*P.s,(106+P.ec)*P.s],vise=(P,i)=>P.x+E(P)[i];let P=f(0);const S=[0,1].map(i=>({x:vise(P,i),v:null})),ex=o.pas||[];let ici=0;
-  /* calculée peu à peu (F.pousse), et toujours assez loin pour l'image demandée */const jusqua=K1=>{for(K1=Math.min(N,K1);ici<=K1;ici++){const t=ici*DT;P=f(t);S.forEach((s,i)=>{if(s.v&&t>=s.v.t+s.v.d){s.x=s.v.z;pas.push({t:s.v.t+s.v.d,x:s.x,i,k:s.v.k||1});s.v=null}});
+function marche(f,len,o){o=o||{};const DT=1/120,N=Math.ceil((len+.6)/DT),L=[],pas=[],E=P=>[(-72-P.ec*.6)*P.s,(106+P.ec)*P.s],vise=(P,i)=>P.x+E(P)[i];let P=f(0);const S=[0,1].map(i=>({x:vise(P,i),v:null})),ex=o.pas||[];
+  /* la marche se calcule pas à pas, jusqu'où on la lit : pousse(n) avance de n pas, un temps calme suffit à la finir */
+  let ici=0;const jusqua=K1=>{for(K1=Math.min(N,K1);ici<=K1;ici++){const k=ici,t=k*DT;P=f(t);S.forEach((s,i)=>{if(s.v&&t>=s.v.t+s.v.d){s.x=s.v.z;pas.push({t:s.v.t+s.v.d,x:s.x,i,k:s.v.k||1});s.v=null}});
     for(const q of ex)if(!q.fait&&t>=q.t-q.d){q.fait=1;S[q.i].v={t,d:q.d,a:S[q.i].x,z:q.x!=null?q.x:vise(f(q.t+.05),q.i),h:q.h||60,k:q.k||2}}
     const pr=ex.some(q=>t>q.t-q.d-.3&&t<q.t+.12);if(!pr){const e=S.map((s,i)=>s.v?0:Math.abs(vise(f(t+.12),i)-s.x)),i=e[0]>e[1]?0:1,a=S[1-i];if(!S[i].v&&(!a.v||(t-a.v.t)/a.v.d>.7)&&e[i]>(a.v?46:26)){const d=Math.max(.24,.46-e[i]*.0018);S[i].v={t,d,a:S[i].x,z:vise(f(t+d+.08),i)}}}
     L.push(S.map(s=>{const g=o.sol||(()=>0);if(!s.v)return{x:s.x,h:g(s.x),r:0,g:g(s.x)};const ga=g(s.v.a),gz=g(s.v.z);const u=cl((t-s.v.t)/s.v.d),w=s.v.z-s.v.a,q=u*u*(3-2*u),H=s.v.h||Math.min(30,8+Math.abs(w)*.26);return{x:s.v.a+w*q,g:lp(ga,gz,q),h:lp(ga,gz,cl(q*1.6))+Math.sin(PI*Math.pow(u,.8))*H,r:(u<.6?.2:.08)*Math.sin(PI*u)*(w>0?1:-1)*(u<.5?1:-.6)}}))}};
