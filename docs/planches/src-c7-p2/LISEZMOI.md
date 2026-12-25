@@ -16,3 +16,5 @@ Tout dépend du temps donné, sans mémoire : on peut s'arrêter, revenir, ralen
 Noirceur de l'esprit blanc (`noir`) : rage 1 de .12 à .54, rage 2 de .34 à .74, ultime jusqu'à 1 (seul le visage reste blanc). Elle repart de ce que notre contre a laissé (`RE`).
 Blessures (`us`) : 1 la manche, 2 la cape ; `vo` : dos ployé. En Facile et Normal, pas de rage 2 : la cape s'ouvre à l'ultime.
 Musique : phase II validée (note c7-musique). Voix : `src-c7-voix/premier-1-approche.mp3`.
+Deux cadres : téléphone et PC en 16:9 (`VUE.pc`, boutons dans la page). Sur PC, la caméra va chercher le Premier sur son trône (`vise`, `sur`) à l'entrée et à la défaite ; le trône et le cadre du téléphone ne bougent pas.
+Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (la fiche proposait un choc front contre front).
