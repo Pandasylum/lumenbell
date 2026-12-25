@@ -14,6 +14,10 @@ une('const LC=[];','');
 if(PL.includes(6))une('D6.PX+lp(-545,-340,u)*s','D6.PX+lp(-545,185-D6.PX,u)*s');
 if(PL.includes(7))une("if(t1<COUPE[7]){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z+3,1,480,270],[COUPE[7],1.12,590,290]],t1,2);contreUl(c,1,t1-Z,t1+3);return}",'');
 une("[...S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}]]),Lx_(1,S6.LUMIERES_F())]","S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}],[S6.GARDIENS_F(),{}],[S6.LUMIERES_F(),{}]])");
+// les deux corps qui se brisent : cuits à leur première image (préparée pendant l'ultime), vidés par libere()
+const I14=x=>{const k=src.indexOf('CEL.'+x+'=cellules(L_.'+x+','),z=src.indexOf(';',k),b=src.indexOf('L_.'+x+'=plein(');if(k<0||b<0)throw new Error('CEL.'+x);return'cellules('+src.slice(b+6,src.indexOf(';L_.',b))+src.slice(k+('CEL.'+x+'=cellules(L_.'+x).length,z)};
+if(PL.includes(14))une('const CEL={},','const CEL_={},CEL={get co(){return CEL_.co=CEL_.co||'+I14('co')+'},get rs(){return CEL_.rs=CEL_.rs||'+I14('rs')+'}},');
+if(PL.includes(14))une("Lx_(3,S6.BRECHE_J())","Object.assign(S6.BRECHE_J(),{xc:653.2,xf:653.2})");
 une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540");
 if(PL.includes(14)){const k=src.indexOf('if(t1<COUPE[14]){'),z=src.indexOf('return}',k);if(k<0||z<0)throw new Error('COUPE[14]');src=src.slice(0,k)+src.slice(z+7);
   for(const x of [".5*choc(t,A,.18)",".98*Math.pow(1-cl((t1-COUPE[14]-.03)/.6),1.6)"])une("voile(c,'#efe0ff',"+x,"voile(c,'#efe0ff',LB.access.voile()*"+x)}
@@ -58,6 +62,6 @@ const SCENES_F=(()=>{const LC=[];const S6={${S6.map(x=>({carcasse:'carcasse:VD.c
 fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-y-scenes.js',H+g.txt+`
 const D_={${PL.map(k=>k+':'+(+/\bd:([\d.]+)/.exec('')||0)).join(',')}};
 /* libere : ses calques rendus (le Roi et le Monstre compris si roi) ; init les refait */
-return{*init(){MO.init();yield;RS.init();P6.init();yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};LC.forEach(LB.mem.zero);LC.length=0;for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1'])},draw(c,n,t,d){c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)}}})();
+return{*init(){MO.init();yield;RS.init();P6.init();yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};LC.forEach(LB.mem.zero);LC.length=0;${PL.includes(14)?'for(const k in CEL_){LB.mem.zero(CEL_[k].L);delete CEL_[k]}':''}for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1'])},draw(c,n,t,d){c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)}}})();
 `.replace(/const D_=.*\n/,''));
 console.log(g.txt.length,S6.join(' '));
