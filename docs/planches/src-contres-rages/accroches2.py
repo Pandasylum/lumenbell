@@ -64,17 +64,14 @@
 ("60+i,{nu:x===150||x===286}));","60+i,{nu:x===150||x===286})}"),
 ("  function fond(c){const t=rt,st=etat();c.save();fenetre(c,VG,HA,VU[st]-VG,","  CFK.rangs=VIR;const murA=c=>{const sv=VIR.map(v=>[v.g0,v.g]);CFK.nu_=1;try{VIR.forEach(v=>{if(v.a){v.g0=v.a[0];v.g=v.a[1]}});mur(0)(c)}finally{CFK.nu_=0;VIR.forEach((v,i)=>{[v.g0,v.g]=sv[i]})}};\n  function fond(c){const t=rt,st=etat(),ar_=CFK.memb&&CFK.memb.parti(mur(0)),VG_=ar_?350:VG;c.save();fenetre(c,VG_,HA,VU[st]-VG_,"),
 ("E.lointain(c,t,'c',VG,VU[st]);c.restore();bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);\n    pan(c,st)}","E.lointain(c,t,'c',VG_,VU[st]);c.restore();if(ar_)bande(c,'c-murGA',murA,0,G0+8,XL,MI[0]);else bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);\n    pan(c,st);if(ar_)CFK.memb.tient(c)}"),
-# Voix, rage 2 : les trois reflets du Veilleur sont redessinés à chaque image (contres2v.js), au lieu de trois poses figées
-("ctx.drawImage(pas[i](),-120,-226,260,260)","ctx.drawImage(CFK.on&&CFK.refl?CFK.refl():pas[i](),-120,-226,260,260)"),
-("function assaut(M,e,v,j){ const Z=AS[j]","function assaut(M,e,v,j){CFK.qui=j;const Z=CFK.on?CFK.AS[j]:AS[j]"),
-# chacun perce la surface, à sa place dans l'eau
-("const u=c1(e,Z.t0,ta),R=.27;","const u=c1(e,Z.t0,ta),R=CFK.on?CFK.RS:.27;if(CFK.on&&u<R){CFK.perce(ctx,j,X0,GY+5+Z.y0,s,u/R,e-Z.t0);return}"),
-("GY+5-Math.abs(sin(r*Math.PI*3))*9*(1-k)-(GY+5-TY)*sin(k*Math.PI/2)","GY+5+(CFK.on?Z.y0*(1-r)*(1-k):0)-Math.abs(sin(r*Math.PI*3))*9*(1-k)-(GY+5-TY)*sin(k*Math.PI/2)"),
 ("else if(sp==='cri'){const Q=FRZ.dome;if(k>=0&&","else if(sp==='cri'){const Q=FRZ.dome;if(!CFK.on&&k>=0&&"),
 # naissance du Phare : la Sans-Fond s'extirpe (contres2n.js). L'horloge de la scène attend 1,9 s juste avant la rupture, puis tout reprend comme avant
 ("c.scale(1,k*.96);put(c,n?'barB':'barreaux');","c.scale(1,k*.96);if(!(CFK.cage&&CFK.cage(c,{ENCRE,BR,rivet})))put(c,n?'barB':'barreaux');"),
-("  if(t<BU){NV.dessineEpave(c,t);","  if(t<BU){const ex_=CFK.exE&&CFK.exE();const W_={C0,G,TX,gl,RB,corps:g=>monstreP(g,t,P,true),bras:g=>{const B=corpsB(t);CFK.exB(B,t);B.y=Math.min(B.y,CFK.exY.y-4);B.def=defD(B);brasT(g,0,B,t,P);brasT(g,1,B,t,P);return(X,Y)=>mondeB(B,X,Y)}};if(ex_!=null&&ex_!==false)CFK.exEpave(c,TX,G,W_);NV.dessineEpave(c,t);CFK.cageOn=0;if(ex_!=null&&ex_!==false)c.restore();"),
-(".25+.45*sg(t,1.6,1.9));dehors(c,t)}",".25+.45*sg(t,1.6,1.9));if(ex_!=null&&ex_!==false)CFK.extirpe(c,W_);else dehors(c,t)}"),
+("  if(t<BU){NV.dessineEpave(c,t);","  if(t<BU){const ex_=CFK.exE&&CFK.exE();const W_={C0,G,TX,gl,RB,t,corps:g=>monstreP(g,t,P,true),B:()=>{const B=corpsB(t);CFK.exB(B,t);B.def=defD(B);return B},monde:mondeB,pointe:i=>{const e=TOT[i];return{t:e.t,x:e.x(t),y:e.y(t)}}};if(ex_!=null&&ex_!==false)CFK.exEpave(c,TX,G,W_);NV.dessineEpave(c,t);CFK.cageOn=0;if(ex_!=null&&ex_!==false)c.restore();"),
+("function dehors(c,t){for(const e of TOT)","function dehors(c,t){if(!CFK.sansBras)for(const e of TOT)"),
+("const k=(t-h)/.55;if(k>0&&k<1)CFX","const k=(t+(CFK.exT||0)-h)/.55;if(k>0&&k<1)CFX"),
+("if(t>1.75&&t<BU)gl(c,C0.x,C0.y+3","if(!CFK.sansBras&&t>1.75&&t<BU)gl(c,C0.x,C0.y+3"),
+(".25+.45*sg(t,1.6,1.9));dehors(c,t)}","(ex_!=null&&ex_!==false?.45:1)*(.25+.45*sg(t,1.6,1.9)));if(ex_!=null&&ex_!==false){CFK.extirpe(c,W_);CFK.sansBras=1}dehors(c,t);CFK.sansBras=0}"),
 ("{const B=corpsB(t);B.def=defD(B);const o=t<4.05?.15","{const B=corpsB(t);if(CFK.exB)CFK.exB(B,t);B.def=defD(B);const o=CFK.exO&&CFK.exO()||t<4.05?CFK.exO&&CFK.exO()?CFK.exO():.15"),
 ("x=lp(x,TX-150,k);y=lp(y,G-60,k)}","const z_=CFK.exT!=null?1-ez(sg(t,BU,.35)):0;x=lp(x,lp(TX-150,TX-66,z_),k);y=lp(y,lp(G-60,G-158,z_),k)}"),
 ("b.i===2||b.i===3?-b.s*-1:b.s*-1,t,b.ph,on,cu)","b.i===2||b.i===3?-b.s*-1:b.s*-1,t+(CFK.exT||0),b.ph,on,cu)"),
@@ -85,10 +82,16 @@
 ("const tient=(s,h)=>{const M=ici();","const tient=(s,h)=>{if(CFK.sfa())return true;const M=ici();"),
 ("const corps=(P,t)=>{const M=ici();if(!M)return;const u=t-M.t-M.h","const corps=(P,t)=>{const A_=CFK.sfa();if(A_)return A_.geste(P,CFK.u+t-gt);const M=ici();if(!M)return;const u=t-M.t-M.h"),
 ("k=!FDC.ici()&&cu>=0","k=!CFK.sfa()&&!FDC.ici()&&cu>=0"),
-("    air(c,790,100,170+AX,316,k,.05,.36,q=>{q.save();q.translate(876,404);","    if(CFK.ph_)air(c,790,320,170+AX,96,k,.05,.36,q=>CFK.moignon(q));else air(c,790,100,170+AX,316,k,.05,.36,q=>{q.save();q.translate(876,404);"),
+("    air(c,290,140,310,270,k,.1,.34,","    if(!CFK.ph_)air(c,290,140,310,270,k,.1,.34,"),
 ("put(c,(pre||'r')+'-large',large","put(c,(pre||'r')+'-large'+(CFK.ph_?'b':''),large"),
 
 # Phare, rage 2 : le filet, ce sont les haubans du quai
 ("  {const A=[40,-6],D=[236,-6],Q=[98,226];","  if(CFK.haub&&CFK.haub())CFK.haubR(c,LIS);else{const A=[40,-6],D=[236,-6],Q=[98,226];"),
 ("bande(c,'r-coque',coque","bande(c,'r-coque'+(CFK.haub&&CFK.haub()?'h':''),coque"),
+# Voix, rage 1 : la verrière tombe au moment du choc, sans traits d'or posés sur la pierre (ses fentes sont dans les plombs : CFK.vitre)
+("if(!M||M.k!==2||M.sp!=='cri')return;const v=gt-M.t-M.h;if(v<0)return;const A=ARCH_C;","if(!M||M.k!==2||M.sp!=='cri')return;const vr=window.CFK&&CFK.on&&CFK.k==='vr1',v=vr?CFK.u-CFK.vr1.H:gt-M.t-M.h;if(v<0)return;const A=ARCH_C;"),
+("pal:'verre',pal2:'or',eau:1,sd:140","pal:'verre',pal2:vr?'verre':'or',eau:1,sd:140"),
+("for(let i=0;i<11;i++)CK.fente(A.x+","if(!vr)for(let i=0;i<11;i++)CK.fente(A.x+"),
+# Phare, ultime : les deux bras qui passent la couronne de la lanterne ne se froissent plus
+("if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);","if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);if(window.CFK&&CFK.on)for(let z=0;z<14;z++)for(let j=1;j<n-1;j++)for(const m of[0,1]){const q=j*2+m;TA[i][q]=.5*TA[i][q]+.25*(TA[i][q-2]+TA[i][q+2])}"),
 ]

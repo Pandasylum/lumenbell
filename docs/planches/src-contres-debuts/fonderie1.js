@@ -11,7 +11,7 @@ CD.fonte=(()=>{const{cl,sm,eo,lp,w,HZ,sec,braises}=LB.grands,TAU=Math.PI*2,PI=Ma
  /* rage 2 : le creuset vide pend à son dernier câble ; le choc fait plier le rail, il file vers le Colosse, puis il tombe */
  const deca=(g,dx)=>{const m=p=>[p[0]+dx,p[1]];return{...g,X:g.X+dx,cab:g.cab.map(([a,b,k])=>[m(a),m(b),k]),cuve:{...g.cuve,C:m(g.cuve.C)}}};
  const pend=u=>{const k=w(u,T.four+.04,1.44),v=Math.max(0,u-T.cogne);return deca(fdCr1.jeu(99,(u<T.cogne?.02*Math.sin(u*5):.34*Math.exp(-v*1.1)*Math.sin(v*9))),(LOIN+26-REP)*Math.pow(k,1.35)-22*Math.max(0,u-1.44>0?Math.sin(PI*w(u,1.44,1.6)):0))};
- function cr2(u){const d=u-T.tire;if(d<0)return{...pend(u),devant:u>T.four,filet:0,cut:[LOIN+74,Y_C]};const g=pend(T.tire-.001),q=w(u,T.tire+.02,T.tombe),v=u-T.tombe,B=g.cab[0][0],s_=Math.sin(d*9)*.5*Math.exp(-d*1.5),mou=[[B,[B[0]+Math.sin(s_)*30,B[1]+46],0]];let C,ang;
+ function cr2(u){const d=u-T.tire;if(d<0)return{...pend(u),devant:u>.12,filet:0,cut:[LOIN+74,Y_C]};const g=pend(T.tire-.001),q=w(u,T.tire+.02,T.tombe),v=u-T.tombe,B=g.cab[0][0],s_=Math.sin(d*9)*.5*Math.exp(-d*1.5),mou=[[B,[B[0]+Math.sin(s_)*30,B[1]+46],0]];let C,ang;
   if(v<0){C=[lp(g.cuve.C[0],POSE_[0],q),lp(g.cuve.C[1],POSE_[1],q*q)];ang=lp(g.cuve.ang,ANG,Math.pow(q,1.2))}else{const r=Math.abs(Math.sin(v*9))*Math.exp(-v*5);C=[POSE_[0]-6*w(v,0,2),POSE_[1]-24*r+tremble(u)*2.4-10*sm(w(u,3.2,3.85))];ang=ANG+.2*Math.sin(v*12)*Math.exp(-v*4)+tremble(u)*.012}
   return{X:g.X,Y:300,cab:mou,cuve:u<T.jette?{C,ang,S:.86,plein:false}:null,devant:u<4.3,filet:0,cut:[LOIN+74,Y_C]}}
  const Y_C=222;

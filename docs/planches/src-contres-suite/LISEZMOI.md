@@ -21,11 +21,22 @@ Au codage : contre du pont rage 2 allongé de 0,7 s, Clocher rages 1 et 2 à 3,9
 Ancien, rage 2 : les mâts entrent par la plaie du bélier et par la cage, puis tombent ; la cage défoncée reste jusqu'à sa fin (plus de trou qui disparaît). Fonderie, ultime (`fu`) : scène du jeu avec les plaies, le four troué et le creuset laissés par les rages. Contres du jeu montrés tels quels (`jeu`) : Égarés rage 1 et ultime, Sentinelle rage 1, rages de la Voix et de la Sans-Fond.
 
 25 déc., 10 h 31 à 10 h 58 UTC, retours de Kevin. RÈGLE : un objet qui frappe est un vrai élément du décor, visible avant le coup, et il manque après ; à défaut, on l'ajoute au décor dès le début de la phase.
-- C2 : Ancien rage 1 (membrure de la brèche), rage 2 (sa vague, retournée et dorée) ; Voix rage 1 (`contres2v.js`, le cri renvoyé), rage 2 (reflets animés) ; naissance (`contres2n.js`, la Sans-Fond s'extirpe, +1,9 s) ; Phare rage 2 (haubans du quai), ultime (grosse foudre, arcs pendant la chute) ; Sans-Fond rages 1 et 2 (`contres2s.js`). Le Phare de pierre et les haubans manquent ensuite en Difficile.
+- C2 : Ancien rage 1 (membrure de la brèche), rage 2 (sa vague, retournée et dorée) ; Voix rage 1 (`contres2v.js`, le cri renvoyé), rage 2 (son double en verre) ; naissance (`contres2n.js`, la Sans-Fond s'extirpe, +1,9 s) ; Phare rage 2 (haubans du quai), ultime (grosse foudre, arcs pendant la chute) ; Sans-Fond rages 1 et 2 (`contres2s.js`). La grande épave du fond et les haubans manquent ensuite en Difficile.
 - C3 : Égarés rage 2 (`CFK.arbre7`, même arbre qu'ARBRE_FEU de `../src-c3-spectacle/s7-difficile.js`, cassé à y 352) ; Cerf rage 1 (le bras de la Souche, `armDown`, sert de tronc et n'est plus dessiné ensuite).
-- C4 : Grand Blanc, quatre rages (`contres9r.js`) et dernier coup (`CFK.finCoup`) ; Sentinelle rage 2 : quatre stalactites à ajouter au décor dès le début de la phase.
+- C4 : Grand Blanc, quatre rages (`contres9r.js`) et dernier coup (`CFK.fin`) ; Sentinelle rage 2 : quatre stalactites à ajouter au décor dès le début de la phase.
 
 25 déc., 11 h 20 à 11 h 24 UTC, retours de Kevin.
-- Voix rage 2 (`CFK.perce`, `contres2v.js`) : chaque reflet perce l'eau. Naissance (`CFK.cage`, `contres2n.js`) : les vrais barreaux ploient, celui du milieu casse, aucun métal ajouté.
 - Grand Blanc rage 2 (`contres9r.js`) : saut entier et explosion ; phase II rage 1 : la lame de fond suit l'horizon (`prof`, `plan`).
 - Ordre des plans, à garder au codage : décor, boss, esprit, Veilleur, éclats. L'esprit ne passe JAMAIS devant le Veilleur (corrigé : Clocher rages 1 et 2, Sentinelle rage 2, Grand Blanc rage 2). La toile de l'esprit fait 940 de large : à 720, le bâton tendu était coupé net (Fonderie rage 2).
+
+25 déc., 11 h 57 à 12 h UTC, retours de Kevin.
+- Naissance (`contres2n.js`) : trois bras, chacun une seule courbe de la racine sous la cloche à la pointe, passée entre deux barreaux (`BS`, `courbe`, `bras`), puis fondue vers les bras du jeu. Les vrais barreaux s'écartent, aucun métal ajouté.
+- Voix rage 2 (`contres2v.js`) : elle jette son double en verre, l'esprit l'attrape et le lui abat dessus. Un seul objet ; les éclats sont des morceaux de sa propre image. Remplace les reflets.
+- Grand Blanc, dernier coup (`contres9r.js`, `CFK.finU`) : +1,55 s dans le jeu (plongeon, bond, arrêt). La scène de sa mort ne change pas ; seules s'y ajoutent la mer qui se creuse (`CFK.finMer`) et la pluie (`CFK.finPluie`), 3 s.
+- Contrôle : suivre chaque élément de sa première à sa dernière image, puis relecture par un regard neuf.
+
+25 déc., 12 h 14 et 12 h 28 UTC, retours de Kevin.
+- Sans-Fond rage 2 (`contres2s.js`) : le Phare de pierre est la tour de la cloche, il ne s'abat JAMAIS. L'esprit arrache la grande épave du fond et la lui abat dessus ; la proue reste au quai (`CFK.toit`), l'épave manque ensuite (`CFK.ph_`).
+- Fissures, tout le jeu : jamais des traits posés. Outils : `EL.fente` (sol, mur, peau : vide, paroi du fond, arête éclairée, se pince au bout) et `CFK.fele` (verre : traits fins, morceaux déplacés plus clairs ou plus sombres, éclats qui manquent). Refaites : verrière de la Voix, dalles du Clocher (ultime), ventre du Grand Blanc (accroche dans `accroches9.py`, le trait est celui du jeu).
+- Au codage : la verrière du jeu (`51-voix-contres.js`, `fond`) tombe au moment du choc, sans traits d'or.
+- Relecture : deux regards neufs, 61 points, puis une seconde sur les scènes redessinées.
