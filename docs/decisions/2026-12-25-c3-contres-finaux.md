@@ -7,7 +7,7 @@ Planche validée par Kevin le 25 décembre 2026 (« Le reste me semble ok ») : 
 - Chef : rage, le feu passe sous les dalles et jaillit sous lui ; rage 2 (Difficile), sa propre branche tirée, qui casse et le frappe ; ultime, le marteau, de côté puis d'en haut.
 - Souche : rage, sa couronne arrachée ; rage 2 (Difficile), un levier sous ses racines ; ultime, trois coups de hache qui l'ouvrent.
 - Cerf : rage, le bras de la souche en feu ; rage 2 (Difficile), le muret du chemin arraché et abattu sur son crâne ; ultime, trois flèches de feu.
-- Ce qui casse reste cassé jusqu'à la fin du chapitre : arbre, voûte, branche, bras, muret.
+- Ce qui casse reste cassé jusqu'à la fin du chapitre : arbre, voûte, branche, bras, muret. Le film de fin garde aussi, en Difficile, la souche brûlée de l'arbre et la brèche du muret.
 - Anciens contres retirés, dessins et sons (`foudre` et `tonnerre` ne sont plus chargés au C3).
 
 ## Durées
@@ -18,7 +18,6 @@ Tables `GC3_T` et `CF3_T` (`06-tables.js`). Dégâts, paliers et gestes du joueu
 - Fin des rages : ce qui reste au sol s'efface en 0,6 s. La planche s'arrête avant.
 - Égarés, rage : les ronces de la voûte brûlent avec le feu du jeu, la planche les montrait en contours clairs. En Difficile, la forêt refermée du jeu reste visible autour.
 - Pendant les trois ultimes, les secousses et resserrements de l'ancienne scène sont retirés, sinon ils s'ajoutent à ceux de la planche.
-- Le film de fin du chapitre ne montre pas l'arbre abattu.
 
 ## Outil commun
 - `LB.esprit` : la boîte de dessin suit la lanterne pendue au bout du bâton. Bâton à plat, elle était coupée net à droite, jusqu'à 38 unités, au C1, au C2 et au C3. À l'écran : lanterne, crosse et feuille entières ; rien d'autre ne change.

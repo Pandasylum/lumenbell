@@ -29,7 +29,7 @@ const CINE3=(()=>{
   /* le Veilleur des cinés : même appui (HYF) et même taille (HS) qu'en combat, sur les dalles du premier plan ; à GY il marchait au bord du fond, trop haut pour sa taille */
   const veil=(c,x,pose,t,o)=>{c.save();c.translate(x,HYF);c.scale(HS,HS);LB.watcherShadow(c,0,0);const r=LB.drawWatcher(c,0,0,pose,t,o||{});c.restore();return r&&r.lx!=null?{lx:x+r.lx*HS,ly:HYF+r.ly*HS}:null};
   /* lieu : l'état du décor (12-lieu.js), intact avant le combat, tour éventrée et sol marqué après */
-  const ABIME={deg:3,marq:2,get mur(){return S&&S.wd&&S.wd.mur?2:0}},scene=(c,t,o)=>DEC.draw(c,t,Object.assign({noCortege:true,noVig:true,calme:true,lan:0,ph:1,cine:true,K:LB.coarse?1:LB.dpr},o||{}));
+  const ABIME={deg:3,marq:2,get mur(){return S&&S.wd&&S.wd.mur?2:0},get arbre(){return !!S&&S.dk==='hard'&&S.ph===3}},scene=(c,t,o)=>DEC.draw(c,t,Object.assign({noCortege:true,noVig:true,calme:true,lan:0,ph:1,cine:true,K:LB.coarse?1:LB.dpr},o||{}));
   const mur=(c,x,y,s,t,o,flip)=>{c.save();c.translate(x,0);if(flip)c.scale(-1,1);PERSO.vill(c,0,y,s,t,o);c.restore()};
   const TEL=CT.tel,tel=()=>LB.cine.wing()>0;
   /* cadre remonté de dy sans zoom : les derniers TEL.bas du sol s'étirent jusqu'au bas de l'image, sans couture */
