@@ -6975,7 +6975,7 @@ const P1T={
   rages:['rage1','rage2'],fin:'ultime'};
 TABLES[1]=P1T;S=Object.assign(neuf('normal',1),{mode:'menu'});
 const SC={1:{entree:{n:6,d:9.4,dit:[[2.1,5.1],[5.6,8.3]],sons:[['doyen1',2.1],['doyen2',5.6]]},
-  fin:{n:7,d:17.65,tue:3.12,de:5.3,dit:[[8.2,10.1]],sons:[['doyen3',7.85],['lourd',12.42,1],['fracas',12.47,.85]]}}};
+  fin:{n:7,d:17.65,tue:3.12,de:5.3,dit:[[8.2,10.1]],sons:[['doyen3',8.2],['lourd',12.42,1],['fracas',12.47,.85]]}}};
 const LEG={y:496,corps:23,ligne:29,large:620,fondu:.25,haut:96,ombre:.72};
 const scene6=()=>SC[S.ph][S.sc.q],tScene=()=>gt-S.sc.t0;
 function lanceScene(q){const X=SC[S.ph]&&SC[S.ph][q];if(!X)return;S.sc={q,t0:gt-(X.tue||0),sons:X.sons.slice()}}
