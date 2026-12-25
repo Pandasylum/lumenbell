@@ -12,7 +12,7 @@ const forme=(c,n,suite)=>{if(!suite)c.beginPath();c.moveTo(LA[0],LA[1]);NV.lisse
 /* une bande d'ombre le long d'un bord, tracée seulement là où elle a une épaisseur */
 const cote=(c,p,n,s0,f)=>{for(const sg of[1,-1]){let i=0;while(i<n){if(-sg*KL[i]<=s0){i++;continue}let a=Math.max(0,i-1),b=i;while(b<n-1&&-sg*KL[b]>s0)b++;const m=b-a+1;i=b+1;if(m<2)continue;for(let j=0;j<m;j++){const q=a+j,k=sg*EP[q],h=sg*(1-Math.max(0,-sg*KL[q]-s0)*f*(.72+.5*TX_[q+(sg>0?5:15)]))*EP[q];LA[j*2]=p[q*2]+N[q*2]*k;LA[j*2+1]=p[q*2+1]+N[q*2+1]*k;LB_[j*2]=p[q*2]+N[q*2]*h;LB_[j*2+1]=p[q*2+1]+N[q*2+1]*h}forme(c,m,1)}}};
 /* p : [x0,y0,x1,y1,…] ; n points ; w0 épaisseur à la racine, w1 à la pointe ; o = {v côté des ventouses (1/-1), crocs, al, pw loi d'affinage, t2 tons, racine : évasement} */
-NV.tentacule=(c,p,n,w0,w1,o={})=>{if(n<3||(o.al??1)<=0)return;const v=o.v||1,C=(NV.flash>.25||NV.flash2>.25)?CF:o.t2||CH,pw=o.pw||1;
+NV.tentacule=(c,p,n,w0,w1,o={})=>{if(n<3||(o.al??1)<=0)return;RIP.racine(p,n);if(o.om)RIP.ombre(c,p,n,(w0+w1)/2);const v=o.v||1,C=(NV.flash>.25||NV.flash2>.25)?CF:o.t2||CH,pw=o.pw||1;
   for(let i=0;i<n;i++){const a=Math.max(0,i-1),b=Math.min(n-1,i+1),dx=p[b*2]-p[a*2],dy=p[b*2+1]-p[a*2+1],l=Math.hypot(dx,dy)||1,u=i/(n-1);N[i*2]=-dy/l;N[i*2+1]=dx/l;
     EP[i]=.5*lp(w0,w1,Math.pow(u,pw))*(1+(o.racine||0)*Math.pow(Math.max(0,1-u/.16),2))*(o.ep?o.ep(u):1);KL[i]=N[i*2]*-.55+N[i*2+1]*-.83}
   const g=c.globalAlpha;c.globalAlpha=g*(o.al??1);c.lineJoin='round';c.lineCap='round';

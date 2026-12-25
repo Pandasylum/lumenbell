@@ -76,12 +76,12 @@ function pharEntree(t){const D=DA3();ctx.save();ctx.translate(phOx(),phOy());D.p
 /* passage forme I -> forme II : DA4().NAI (86-cine-fond-naissance.js) */
 function pharNaissance(t){const D=DA4(),P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()}],W=(S.woundTs||[]).map(()=>rt-99);   // the wounds of the fight: their pieces already lie on the reef
   D.NAI.heros(t);ctx.save();ctx.translate(phOx(),phOy());
-  if(t<CINE_PH.p2.cede){const D3=DA3();D3.pts(...P);D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W})}   // first the tower exactly as in the fight (and its KO), then it gives way
+  if(t<CINE_PH.p2.cede){const D3=DA3();D3.pts(...P);{const z=LB.grands;NV.eveil=1-z.sm(z.w(t,0,CINE_PH.p2.cede));try{D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W})}finally{NV.eveil=1}}}   // first the tower exactly as in the fight (and its KO), then it gives way
   else{D.pts(...P);S.shake=Math.max(S.shake,D.NAI.scene(ctx,t,rt,DA3().WOUNDS.slice(0,W.length).map(c=>c.n))*.9)}
   ctx.restore()}
 /* fin : la mort (DA4().MORT, 86-cine-fond-mort.js), fondu, plan final ; le Veilleur marche vers la cloche (S.heroDX) */
 function pharMort(t){const D=DA4(),O=CINE_PH.out,L=outMortLen(),m=t<L+O.fade;if(m)D.MORT.heros(t);ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   let sh=0;if(m){const r=D.MORT.scene(ctx,t,rt);sh=r.sh;S.heroDX=r.dx;
-    S.post=()=>{ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:S.orbX+S.heroDX-phOx(),y:S.orbY-phOy()});D.MORT.coups(ctx,t);ctx.restore()}}
+    S.post=()=>{ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:S.orbX+S.heroDX-phOx(),y:S.orbY-phOy()});if(!RIP.f())D.MORT.coups(ctx,t);ctx.restore()}}
   else{D.planFinal(ctx,t-L-O.fade,rt);S.heroDX=D.CLOCHE[0]-420;S.heroPose=S.heroW=S.heroAnim=null;S.heroVit=0;D.MORT.reste(ctx)}
   ctx.restore();S.shake=Math.max(S.shake,sh*.9)}

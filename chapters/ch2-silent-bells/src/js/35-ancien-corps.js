@@ -457,12 +457,12 @@ function corps(c,st,q){
   tier('jupe',SK,.94,q.th1,th=>{for(let i=0;i<14;i++){const a=th+i/14*TAU;pose(c,SK,a,.905,()=>put(c,'rv'));if(i%5===0)pose(c,SK,a+.2,.86,()=>put(c,i%2?'cv':'cr'))}});
   tier('taille',WA,1,q.th2,th=>{for(let i=0;i<13;i++){const a=th+i/13*TAU;pose(c,WA,a,.895,()=>put(c,'rv'));if(i%5===1)pose(c,WA,a+.2,.85,()=>put(c,i%2?'cr':'cv'));if(i===4)pose(c,WA,a,.72,()=>put(c,'fuite'))}});
   dansB(()=>{
-    c.save();c.translate(-5*sin(ps),0);put(c,'barre');put(c,'buste');const pt=ps*TORS;
+    c.save();c.translate(-5*sin(ps),0);put(c,'barre');const zb_=RIP.casse.debut(c,'b');if(zb_)c=zb_;put(c,'buste');const pt=ps*TORS;
     for(let i=0;i<14;i++){const a=i/14*TAU-pt;pose(c,CH,a,.945,()=>put(c,'rv'))}
     for(const[a,v,k]of[[-.95,.5,'cv'],[-.75,.34,'cr'],[.62,.5,'cv'],[.86,.42,'cr'],[-1.15,.72,'cr']])pose(c,CH,a-pt,v,()=>put(c,k));
     /* fuites de lueur : les jointures laissent passer la lumière volée, plus nombreuses à chaque rage */
     for(const[a,v,n]of[[-.86,.62,0],[.66,.6,0],[.98,.72,1],[-1.12,.44,1],[.3,.84,2],[-.42,.86,2]]){const al=cl(q.rage-n+1);if(al>0){const o=c.globalAlpha;c.globalAlpha=o*al;pose(c,CH,a-pt,v,()=>put(c,'fuite'));c.globalAlpha=o}}
-    COEURB(c,q);
+    COEURB(c,q);if(zb_)c=RIP.casse.fin();
     /* bandoulière de l'ancre */
     if(AB.n()>1&&!q.cp.sangle)AB.chaines(c,-14*sin(ps),q);else if(!q.cp.sangle){const s=-14*sin(ps),l=q.band;chaine(c,u=>bz([[80+s,-262],[58+s,-190+l],[-6+s,-142+l],[-84+s*.6,-168]],u),14,1.12)}
     c.restore()});
@@ -470,9 +470,9 @@ function corps(c,st,q){
   if(!st.om.lant){const p=[hx+46-20*sin(ps),-124+bb];c.save();c.translate(p[0],p[1]);c.rotate(q.pend*.9);chaine(c,u=>[0,u*22],3,.62);c.translate(0,46);put(c,'lant');c.restore()}
   /* la tête : la cloche du Phare, penchée ; la lampe et le battant dessous */
   {const n=B([-34*cp-26*sin(ps),-257]),rT=sp*.6+st.hr+q.tete*.8;COU(c,q,n,rT,sp);c.save();c.translate(n[0],n[1]);c.rotate(rT);q.head=n;
-    put(c,'teteA');c.save();c.rotate(-.3);for(let i=0;i<14;i++){const a=i/14*TAU+q.regard;pose(c,HD,a,.53,()=>put(c,'g'+i%7))}for(let i=0;i<10;i++)pose(c,HD,i/10*TAU+q.regard+.2,.9,()=>put(c,'rv'));c.restore();
+    const zt_=RIP.casse.debut(c,'t');if(zt_)c=zt_;put(c,'teteA');c.save();c.rotate(-.3);for(let i=0;i<14;i++){const a=i/14*TAU+q.regard;pose(c,HD,a,.53,()=>put(c,'g'+i%7))}for(let i=0;i<10;i++)pose(c,HD,i/10*TAU+q.regard+.2,.9,()=>put(c,'rv'));c.restore();
     /* la lampe dépasse de l'ombre de la lèvre */
-    c.save();c.globalAlpha*=(.72+.28*st.lit)*(q.cp.lampe==null?1:q.cp.lampe);put(c,'lampe');c.restore();
+    if(zt_)c=RIP.casse.fin();c.save();RIP.casse.sauf(c,'t',1);c.globalAlpha*=(.72+.28*st.lit)*(q.cp.lampe==null?1:q.cp.lampe);put(c,'lampe');c.restore();
     c.save();c.rotate(-.3);c.translate(-4,2);c.rotate(q.batt);put(c,'battant');c.restore();put(c,'levre');c.restore()}
   /* arraché, le tissu tombe seul */
   if(!st.om.cape&&q.cp.cape){const p=q.cp.cape;etoffe(c,'e1',[p[0]+14,p[1]+2],14,8,12,-26-q.vx*.35,false);etoffe(c,'e0',[p[0],p[1]],17,11,17,-14-q.vx*.35,true);c.save();c.translate(p[0]+2,p[1]+1);put(c,'fibule');c.restore()}

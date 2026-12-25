@@ -22,6 +22,7 @@ js/27-impact.js
 js/27-grands-contres.js
 js/27-contre.js
 js/28-esprit.js
+js/28-elements.js
 js/28-ui.js
 js/29-parfait.js
 js/29-tenir.js

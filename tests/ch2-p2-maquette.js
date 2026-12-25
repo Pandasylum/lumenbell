@@ -11,7 +11,7 @@ const errs=[];
 const dist=fs.readFileSync(path.join(__dirname,'..','site/ch2/index.html'),'utf8');
 (async()=>{
  if(!dist.includes("meca:!S.cine&&S.mode!=='ko'"))errs.push('crans mecaniques : non appliques a toutes les scenes');
- if(!/if\(sp==='rust'\)SOUFFLE\.contre\(\)/.test(dist)||!/SOUFFLE\.clair\(\)/.test(dist))errs.push('nuage de rouille : souffle du Veilleur (SOUFFLE) absent');
+ if(!/if\((?:sp|S\.cnt\.spell)==='rust'\)SOUFFLE\.contre\(\)/.test(dist)||!/SOUFFLE\.clair\(\)/.test(dist))errs.push('nuage de rouille : souffle du Veilleur (SOUFFLE) absent');
  {const m=/SOUFFLE_T=\{[^}]*?x1:(\d+)/.exec(dist);if(!m||+m[1]>580)errs.push('nuage de rouille : le souffle dégage le côté de l\'Ancien (x1 '+(m&&m[1])+', 580 au plus)')}
  const b=await launch(),{pg,errs:perr}=await open(b,{leger:{calques:false}});
  const R=await pg.evaluate(()=>{const T=__t,o={};T.startRun('normal',true);T.jumpPhase(2);const S=T.S;

@@ -110,7 +110,7 @@ function cape(c){plaque(c,'M-12 -60C-20 -32 -14 4 -24 48L-15 38L-10 56L-1 40L7 5
 const B={ancre:[500,520,ancre,1.35],socle:[120,120,SOC],corniche:[120,120,COR_],battant:[60,90,c=>AP(c,'battant')],roue:[80,80,c=>AP(c,'roue')],pied:[190,200,pied],anneau:[90,60,anneau,3.4],t0:[290,200,c=>etage(c,TIER.t0)],t1:[290,200,c=>etage(c,TIER.t1)],t2:[290,240,c=>etage(c,TIER.t2)],t0f:[290,170,c=>face(c,TIER.t0)],t0d:[260,50,c=>bouche(c,TIER.t0)],t1f:[290,170,c=>face(c,TIER.t1)],t1d:[260,50,c=>bouche(c,TIER.t1)],t2f:[290,240,c=>face(c,TIER.t2)],t2d:[260,50,c=>bouche(c,TIER.t2)],cageFond:[110,110,cageFond],cageFace:[120,120,cageFace],tete:[190,210,tete],
   brasLH:[200,200,brasLH],brasLB:[260,220,brasLB],harpon:[260,320,harpon],brasRH:[190,200,brasRH],poing:[170,240,poing],cape:[90,170,cape],veilleuse:[70,120,veilleuse]};
 const CU=NV.reserve(new Map());
-NV.piece=nom=>{if(CU.has(nom))return CU.get(nom);const d=B[nom];if(!d)return null;const[w,h,fn,s]=d,b=cuire(-w/2,-h/2,w,h,fn,s||1.9);const p={img:b.e,ox:b.ox,oy:b.oy,w:b.w,h:b.h,nom};CU.set(nom,p);return p};
+NV.piece=nom=>{const pn_=RIP.phn(nom),cf_=pn_&&pn_[1],k_=pn_?nom+pn_[0]:nom;if(CU.has(k_))return CU.get(k_);const b_=B[nom],d=cf_?[b_[0],b_[1],c=>cf_(c,b_[2]),b_[3]]:b_;if(!d)return null;const[w,h,fn,s]=d,b=cuire(-w/2,-h/2,w,h,fn,s||1.9);const p={img:b.e,ox:b.ox,oy:b.oy,w:b.w,h:b.h,nom};CU.set(k_,p);return p};
 /* noms des pièces, pour mettre() de 42 et 45 */
 NV.PC={};for(const n of[...Object.keys(B),'yL','yR','epL','epR'])NV.PC[n]={nom:n};
 /* silhouette claire d'une pièce (coup reçu) : petit calque, jamais de filtre plein cadre */

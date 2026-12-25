@@ -106,7 +106,7 @@ const P3DA=(()=>{
     if(sk>0){ctx.beginPath();ctx.rect(-200,-400,1400,MG+10+400);ctx.clip();ctx.translate(0,sk*380)}   // Nuit : il plonge sous la ligne d'eau (le voile est posé après, plein cadre)
     NV.spin=sp;NV.leve=gk||PHG.leve();   // Morse : il tourne tout entier
        // ultime : il se dresse
-    if(!PHC.plie(D,e))D.tour(ctx,rt,e);ctx.restore();
+    if(RIP.f()||!PHC.plie(D,e))D.tour(ctx,rt,e);ctx.restore();
     const nv=nightVeil();if(nv>0)D.pleinCadre(ctx,`rgba(0,4,9,${.72*nv})`)}
   /* les sorts, au temps du jeu ; tout est dessiné dans le repère de la maquette (translation unique) */
   function fx(){const D=DA3(),X=x=>x-dx();ctx.save();ctx.translate(dx(),dy());pts(D);

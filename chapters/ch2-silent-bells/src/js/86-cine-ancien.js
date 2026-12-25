@@ -143,19 +143,19 @@ function corps(t){const m=M,ch=t-m.choc,re=ch>0?exp(-5*ch):0;
     eN:cle(t,[[m.ancre,0],[m.ancre+.3,-.2],[m.jambe+.3,.12],[m.choc,.34]]),eL:cle(t,[[m.jambe,0],[m.jambe+.3,.15],[m.choc,-.2],[m.choc+.4,-.45]]),
     batt:.9*sin((t-m.choc)*9)*re+(t>m.toll-.3?.75*sin((t-m.toll+.3)*7)*exp(-1.3*(t-m.toll+.3)):0),
     lampe:(1-.35*sm(sg(t,m.choc,.3)))*(t>m.choc&&t<m.choc+.5?.75+.25*sin(t*70):1)*(1-sm(sg(t,m.toll+.15,1.2))),sangle:t>m.ancre}}}
-function corpsMort(t,N,anc){const b=AM.pose(t,corps(t)),om={};for(const id of ORD)if(t>=CH[id].t)om[id]=1;
+function corpsMort(t,N,anc){const b=AM.pose(t,corps(t)),om=RIP.arr();const mi_=Object.assign({},om);for(const id of ORD)if(t>=CH[id].t)om[id]=1;
   b.p.N=N;b.p.M0=N.inv;
   if(t>=CAPE.t){const n=N.cape0||(N.cape0=N.cape||{x:CAPE.o[0],y:CAPE.o[1]}),k=c1((t-CAPE.t)/.95);b.p.cape=[mix(n.x,CAPE.o[0],sm(k))+sin(k*PI*2)*9*(1-k),mix(n.y,CAPE.o[1],k*k*(1.6-.6*k))]}
-  S.cp=b.p;S.bodyBob=b.bb;S.walkLegs=b.legs;S.omit=om;S.noAnchor=t>=M.ancre;S.cineBras=0;
+  S.cp=b.p;S.bodyBob=b.bb;S.walkLegs=b.legs;S.omit=om;S.noAnchor=t>=M.ancre||!!mi_.anc;S.cineBras=0;
   if(anc)anc();drawBoss1();
-  ORD.forEach((id,i)=>{if(t<CH[id].t)return;const p=piece(id,t,N);if(!p)return;poser(id,p);souffle(p.x,GY+CH[id].o[1]+24,p.v/.8,78,.8);
-    if(p.v>=0&&t<20&&once('sol'+id)){S.shake=max(S.shake,id==='harp'?4:8);MUSIC.fx(id==='ep0'||id==='ep1'?'bellHit':'chunk');burst(p.x,GY+CH[id].o[1]+14,id==='harp'?6:12,'#8a6a52',2.6,.55,.28)}})}
+  ORD.forEach((id,i)=>{if(t<CH[id].t&&!mi_[id])return;const p=mi_[id]?piece(id,99,{}):piece(id,t,N);if(!p)return;poser(id,p);souffle(p.x,GY+CH[id].o[1]+24,p.v/.8,78,.8);
+    if(p.v>=0&&t<20&&!mi_[id]&&once('sol'+id)){S.shake=max(S.shake,id==='harp'?4:8);MUSIC.fx(id==='ep0'||id==='ep1'?'bellHit':'chunk');burst(p.x,GY+CH[id].o[1]+14,id==='harp'?6:12,'#8a6a52',2.6,.55,.28)}})}
 function ancre(t,N){const k=c1((t-M.ancre)/M.dA),n=N.ancre||{x:800,y:GY-312,r:ANCIEN.PHI},a0=n.r-ANCIEN.PHI+BACK_DIR,v=t-M.ancre-M.dA,e=k*k;
   const a=k<1?mix(a0,1.93,e*.9+.1*k):1.95-.02*exp(-4*v)*cos(v*22);planted({x:mix(n.x,880,.35*k+.65*e),y:mix(n.y,GY-150,e),a,f:e})}
 function mort(t){const N=S.finN&&t>.02&&S.finT===S.cine.t0?S.finN:(S.finT=S.cine.t0,S.finN={});N.inv=ctx.getTransform().inverse();
   S.heroDY=0;S.heroPose=null;
-  corpsMort(t,N,()=>{if(t>=M.ancre)ancre(t,N)});
-  if(t>=M.ancre+M.dA&&once('an')){S.shake=max(S.shake,12);burst(872,GY,24,'#cff7ef',6,.7,.4)}souffle(872,GY+6,sg(t,M.ancre+M.dA,.9),120,1);
+  corpsMort(t,N,()=>{if(RIP.arr().anc)ancre(99,N);else if(t>=M.ancre)ancre(t,N)});
+  if(!RIP.arr().anc&&t>=M.ancre+M.dA&&once('an')){S.shake=max(S.shake,12);burst(872,GY,24,'#cff7ef',6,.7,.4)}if(!RIP.arr().anc)souffle(872,GY+6,sg(t,M.ancre+M.dA,.9),120,1);
   if(t>=M.jambe+.28&&once('genou')){S.shake=max(S.shake,8);poussiere(16,true)}
   if(t>=M.choc&&once('choc')){S.shake=20;poussiere(60,true);burst(700,GY-10,30,'#a5563a',5,.9,.3);burst(690,GY-190,16,'#d98a58',4,.8,.3)}
   souffle(700,GY+10,sg(t,M.choc,1.3),260,1.5);
