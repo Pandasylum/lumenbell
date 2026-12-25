@@ -24,3 +24,8 @@ Ancien, rage 2 : les mâts entrent par la plaie du bélier et par la cage, puis 
 - C2 : Ancien rage 1 (membrure de la brèche), rage 2 (sa vague, retournée et dorée) ; Voix rage 1 (`contres2v.js`, le cri renvoyé), rage 2 (reflets animés) ; naissance (`contres2n.js`, la Sans-Fond s'extirpe, +1,9 s) ; Phare rage 2 (haubans du quai), ultime (grosse foudre, arcs pendant la chute) ; Sans-Fond rages 1 et 2 (`contres2s.js`). Le Phare de pierre et les haubans manquent ensuite en Difficile.
 - C3 : Égarés rage 2 (`CFK.arbre7`, même arbre qu'ARBRE_FEU de `../src-c3-spectacle/s7-difficile.js`, cassé à y 352) ; Cerf rage 1 (le bras de la Souche, `armDown`, sert de tronc et n'est plus dessiné ensuite).
 - C4 : Grand Blanc, quatre rages (`contres9r.js`) et dernier coup (`CFK.finCoup`) ; Sentinelle rage 2 : quatre stalactites à ajouter au décor dès le début de la phase.
+
+25 déc., 11 h 20 à 11 h 24 UTC, retours de Kevin.
+- Voix rage 2 (`CFK.perce`, `contres2v.js`) : chaque reflet perce l'eau. Naissance (`CFK.cage`, `contres2n.js`) : les vrais barreaux ploient, celui du milieu casse, aucun métal ajouté.
+- Grand Blanc rage 2 (`contres9r.js`) : saut entier et explosion ; phase II rage 1 : la lame de fond suit l'horizon (`prof`, `plan`).
+- Ordre des plans, à garder au codage : décor, boss, esprit, Veilleur, éclats. L'esprit ne passe JAMAIS devant le Veilleur (corrigé : Clocher rages 1 et 2, Sentinelle rage 2, Grand Blanc rage 2). La toile de l'esprit fait 940 de large : à 720, le bâton tendu était coupé net (Fonderie rage 2).

@@ -23,7 +23,8 @@ CFK.masse={T:T1,combat:v=>v<T1.imp?v/T1.imp:v-T1.imp+1,pose(u){const D=K3_DOS,V=
  libre(p,u){pose(P1,u,p);if(u>T1.prend&&u<3.4){p.dosM=1}},
  corps(c,fn){const u=CFK.uu,e=cl(sec(u,[T1.imp,T1.imp2],1)),k=ESP.vie(E1,u);corps(c,fn,{sombre:.3*k*(1-.6*e),nuit:'10,8,34',bord:[-4,2,'#ffdc98',Math.max(e*.8,.5*k)],z:[330,-60,1110,DECK+60],dedans:()=>{}})},
  derriere(c){const u=CFK.uu;ESP.nuit(c,u,E1,.36);if(!(u>.72&&u<T1.lache))ESP.corps(c,u,E1)},
- devant(c){const u=CFK.uu,b=ESP.bout(E1,u);if(u>.72&&u<T1.lache)ESP.corps(c,u,E1);
+ /* devant le Colosse, derrière le Veilleur */milieu(c){const u=CFK.uu;if(u>.72&&u<T1.lache)ESP.corps(c,u,E1)},
+ devant(c){const u=CFK.uu,b=ESP.bout(E1,u);
   /* la crosse passe devant lui quand elle tient la chaîne */
   [T1.prend].forEach(h=>{const d=u-h;if(d>=0&&d<.6){EL.traits(c,b,d,14,420,7,-.3,2,['#ffd27a','#fffdf0']);k3shards(c,b[0],b[1],d,10,['#cfd8ff','#8d86b8','#fff0c2'],260,19,DECK+5)}});
   const X=HX();souffle(c,u,T1.imp,X,1,31);souffle(c,u,T1.imp2,X-6,1.25,57);{const M=PLAIES.morceaux();if(M)PLAIES.vole(c,M[3],[X+20,DECK-30],[-210,-430],11,DECK+16,u-T1.imp,1.15)}[T1.imp,T1.imp2].forEach((h,n)=>{const d=u-h;if(d>=0&&d<.8)for(const g of[-1,1])EL.traits(c,[X+g*30,DECK-8],d,[26,34][n],[700,840][n],n*7+21+g,-1.57+g*.9,1.1,['#ffd27a','#fffdf0'])})},
@@ -45,7 +46,8 @@ CFK.masse2={T:T2,tenue:u=>u>=T2.prend&&u<T2.range,combat:v=>v<T2.imp?v/T2.imp:v-
  libre(p,u){pose(P2_,u,p);if(this.tenue(u)){p.dosM=0;p.ham=null}if(u>T2.saisit-.35&&u<T2.range+.1){const k=sm(w(u,T2.saisit-.35,T2.saisit))*(1-sm(w(u,T2.range-.1,T2.range+.1))),m=MA_(u),x0=COL3.f.x0,l=u<T2.saisit?70:lp(70,96,w(u,T2.saisit,T2.range)),q=[(m[0]-Math.cos(m[2])*l-x0)/C3,(m[1]-Math.sin(m[2])*l-DECK)/C3];p.N=[lp(p.N[0],q[0],k),lp(p.N[1],q[1],k)];p.no=lp(p.no||.4,0,k);p.ng=lp(p.ng||0,1,k)}},
  corps(c,fn){const u=CFK.uu,e=cl(sec(u,[T2.imp],1)),k=ESP.vie(E2,u);corps(c,fn,{sombre:.3*k*(1-.6*e),nuit:'10,8,34',bord:[-4,2,'#ffdc98',Math.max(e*.8,.5*k)],z:[330,-60,1110,DECK+60],dedans:()=>{}})},
  derriere(c){const u=CFK.uu;ESP.nuit(c,u,E2,.36);if(u<.5||u>=T2.lache)ESP.corps(c,u,E2);if(this.tenue(u)&&dessous(u))masseDe(c,u)},
- devant(c){const u=CFK.uu;if(u>=.5&&u<T2.lache)ESP.corps(c,u,E2);
+ milieu(c){const u=CFK.uu;if(u>=.5&&u<T2.lache)ESP.corps(c,u,E2)},
+ devant(c){const u=CFK.uu;
   if(this.tenue(u)&&!dessous(u)){for(let i=5;i>0;i--){const t=u-i*.012;if(t>1.24&&u<T2.imp+.04&&t<T2.imp){c.save();c.globalAlpha*=.1*(6-i)/2;masseDe(c,t);c.restore()}}masseDe(c,u)}
   {const d=u-T2.prend,D=MA_(T2.prend);if(d>=0&&d<1.2){EL.traits(c,D,d,20,520,11,-2.2,2,['#ffd27a','#fffdf0']);k3shards(c,D[0],D[1],d,16,['#2c1534','#6a3050','#cfd8ff'],360,17,DECK+5)}}
   const d=u-T2.imp,m=MA_(T2.imp),a=m[2],q=[m[0]+Math.cos(a)*10,m[1]+26];if(d>=0){k3shards(c,q[0],q[1],d,44,['#2a2348','#4c4670','#6a3050','#8d86b8'],620,71,DECK+6);braises(c,q[0],q[1],d,36,430,73,-.9,2.4,1.1,'#fff0c2');EL.traits(c,q,d,46,860,75,-1.4,3.4,['#ffd27a','#fffdf0']);const M=PLAIES.morceaux();if(M)PLAIES.vole(c,M[4],q,[-260,-360],-8,DECK+20,d,1.05);souffle(c,u,T2.imp+.1,q[0],.9,91)}},

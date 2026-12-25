@@ -66,11 +66,15 @@
 ("E.lointain(c,t,'c',VG,VU[st]);c.restore();bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);\n    pan(c,st)}","E.lointain(c,t,'c',VG_,VU[st]);c.restore();if(ar_)bande(c,'c-murGA',murA,0,G0+8,XL,MI[0]);else bande(c,'c-murG',mur(0),0,G0+8,XL,MI[0]);\n    pan(c,st);if(ar_)CFK.memb.tient(c)}"),
 # Voix, rage 2 : les trois reflets du Veilleur sont redessinés à chaque image (contres2v.js), au lieu de trois poses figées
 ("ctx.drawImage(pas[i](),-120,-226,260,260)","ctx.drawImage(CFK.on&&CFK.refl?CFK.refl():pas[i](),-120,-226,260,260)"),
-("function assaut(M,e,v,j){","function assaut(M,e,v,j){CFK.qui=j;"),
+("function assaut(M,e,v,j){ const Z=AS[j]","function assaut(M,e,v,j){CFK.qui=j;const Z=CFK.on?CFK.AS[j]:AS[j]"),
+# chacun perce la surface, à sa place dans l'eau
+("const u=c1(e,Z.t0,ta),R=.27;","const u=c1(e,Z.t0,ta),R=CFK.on?CFK.RS:.27;if(CFK.on&&u<R){CFK.perce(ctx,j,X0,GY+5+Z.y0,s,u/R,e-Z.t0);return}"),
+("GY+5-Math.abs(sin(r*Math.PI*3))*9*(1-k)-(GY+5-TY)*sin(k*Math.PI/2)","GY+5+(CFK.on?Z.y0*(1-r)*(1-k):0)-Math.abs(sin(r*Math.PI*3))*9*(1-k)-(GY+5-TY)*sin(k*Math.PI/2)"),
 ("else if(sp==='cri'){const Q=FRZ.dome;if(k>=0&&","else if(sp==='cri'){const Q=FRZ.dome;if(!CFK.on&&k>=0&&"),
 # naissance du Phare : la Sans-Fond s'extirpe (contres2n.js). L'horloge de la scène attend 1,9 s juste avant la rupture, puis tout reprend comme avant
-("  if(t<BU){NV.dessineEpave(c,t);","  if(t<BU){const ex_=CFK.exE&&CFK.exE();if(ex_!=null&&ex_!==false)CFK.exEpave(c,TX,G);NV.dessineEpave(c,t);if(ex_!=null&&ex_!==false)c.restore();"),
-(".25+.45*sg(t,1.6,1.9));dehors(c,t)}",".25+.45*sg(t,1.6,1.9));if(ex_!=null&&ex_!==false)CFK.extirpe(c,{C0,G,TX,gl,RB,corps:g=>monstreP(g,t,P,true),bras:g=>{const B=corpsB(t);CFK.exB(B,t);B.y=Math.min(B.y,CFK.exY.y-4);B.def=defD(B);brasT(g,0,B,t,P);brasT(g,1,B,t,P);return(X,Y)=>mondeB(B,X,Y)}});else dehors(c,t)}"),
+("c.scale(1,k*.96);put(c,n?'barB':'barreaux');","c.scale(1,k*.96);if(!(CFK.cage&&CFK.cage(c,{ENCRE,BR,rivet})))put(c,n?'barB':'barreaux');"),
+("  if(t<BU){NV.dessineEpave(c,t);","  if(t<BU){const ex_=CFK.exE&&CFK.exE();const W_={C0,G,TX,gl,RB,corps:g=>monstreP(g,t,P,true),bras:g=>{const B=corpsB(t);CFK.exB(B,t);B.y=Math.min(B.y,CFK.exY.y-4);B.def=defD(B);brasT(g,0,B,t,P);brasT(g,1,B,t,P);return(X,Y)=>mondeB(B,X,Y)}};if(ex_!=null&&ex_!==false)CFK.exEpave(c,TX,G,W_);NV.dessineEpave(c,t);CFK.cageOn=0;if(ex_!=null&&ex_!==false)c.restore();"),
+(".25+.45*sg(t,1.6,1.9));dehors(c,t)}",".25+.45*sg(t,1.6,1.9));if(ex_!=null&&ex_!==false)CFK.extirpe(c,W_);else dehors(c,t)}"),
 ("{const B=corpsB(t);B.def=defD(B);const o=t<4.05?.15","{const B=corpsB(t);if(CFK.exB)CFK.exB(B,t);B.def=defD(B);const o=CFK.exO&&CFK.exO()||t<4.05?CFK.exO&&CFK.exO()?CFK.exO():.15"),
 ("x=lp(x,TX-150,k);y=lp(y,G-60,k)}","const z_=CFK.exT!=null?1-ez(sg(t,BU,.35)):0;x=lp(x,lp(TX-150,TX-66,z_),k);y=lp(y,lp(G-60,G-158,z_),k)}"),
 ("b.i===2||b.i===3?-b.s*-1:b.s*-1,t,b.ph,on,cu)","b.i===2||b.i===3?-b.s*-1:b.s*-1,t+(CFK.exT||0),b.ph,on,cu)"),
