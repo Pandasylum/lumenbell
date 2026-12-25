@@ -17,9 +17,9 @@ const ogive=(x,y,w,h)=>new Path2D(`M${x-w} ${y}L${x-w} ${y-h*.52}Q${x-w*.9} ${y-
 /* baie : encadrement, creux, vitre qui luit (k) */
 function baie(c,x,y,w,h,v,k){c.fillStyle=T('pierre',v+.3);c.fill(ogive(x-w*.12,y,w*1.340,h*1.120));c.fillStyle=T('pierre',v-.2);c.fill(ogive(x+w*.12,y,w*1.160,h*1.060));c.fillStyle=k?lg(c,0,y-h,0,y,[[0,T('lum',.34+.3*k)],[.6,T('lum',.5+.34*k)],[1,T('lum',.3+.3*k)]]):T('ombre',.02);c.fill(ogive(x,y,w,h))}
 /* tourelle ronde coiffée */
-function tourelle(c,x,y,q,h,v,s,o){o=o||{};c.save();c.translate(x,y);const base={eye:-60,D:420,side:-1,R:K6.R.pierre},lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(-Math.sin(a)-.1)/.9),1.300);let z;
-  LB.vol.revol(c,{...base,prof:()=>q,y0:0,y1:-h,hh:q*.42,sw:q*.62,seed:s,lum:lum(.6,v)});z=LB.vol.revol(c,{...base,prof:()=>q*1.220,y0:-h,y1:-h-q*.5,hh:q*.25,sw:q*.4,seed:s+3,lum:lum(.6,v+.06)});LB.vol.arete(c,z,-h-q*.5,K6.R.pierre,-1,1,1);
-  LB.vol.revol(c,{...base,R:K4.R.tu6,prof:Y=>{const u=(-h-q*.5-Y)/(q*2.900);return Math.max(.6,q*1.260*(1-u)*(1-.2*Math.sin(Math.PI*u)))},y0:-h-q*.5,y1:-h-q*3.400,hh:q*.3,sw:q*.34,j:.35,bruit:.14,ecaille:1,seed:s+7,lum:lum(.62,.14)});
+function tourelle(c,x,y,q,h,v,s,o){o=o||{};const g=o.g||1;/* g : taille des pierres */c.save();c.translate(x,y);const base={eye:-60,D:420,side:-1,R:K6.R.pierre},lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(-Math.sin(a)-.1)/.9),1.300);let z;
+  LB.vol.revol(c,{...base,prof:()=>q,y0:0,y1:-h,hh:q*.42*g,sw:q*.62*g,seed:s,lum:lum(.6,v)});z=LB.vol.revol(c,{...base,prof:()=>q*1.220,y0:-h,y1:-h-q*.5,hh:q*.25*g,sw:q*.4*g,seed:s+3,lum:lum(.6,v+.06)});LB.vol.arete(c,z,-h-q*.5,K6.R.pierre,-1,1,1);
+  LB.vol.revol(c,{...base,R:K4.R.tu6,prof:Y=>{const u=(-h-q*.5-Y)/(q*2.900);return Math.max(.6,q*1.260*(1-u)*(1-.2*Math.sin(Math.PI*u)))},y0:-h-q*.5,y1:-h-q*3.400,hh:q*.3*g,sw:q*.34*g,j:.35,bruit:.14,ecaille:1,seed:s+7,lum:lum(.62,.14)});
   if(o.fen){c.fillStyle=T('lum',.6);c.fillRect(-q*.34,-h*.7,q*.22,q*.6)}c.restore()}
 /* ---------- la tour de la porte ---------- pied au sol, ~340 de haut à s=1 ; k lumière de la chambre ; pt 0 : sans porte */
 const BAIE=[-6,-232];
