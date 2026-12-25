@@ -196,6 +196,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   [p.H,p.N].forEach(q=>{const w=Wd(q);ombre(c,w[0],30,.55*Math.pow(cl(1-(D-w[1])/150),2),6)});[p.F,p.P].forEach(q=>{const w=Wd(q);ombre(c,w[0]-12,52,.5*cl(1-(-q[1]-35)/60),7)});const q=p.q;ombre(c,BX3+(q[2]+q[4])/2*CS,70,.5*cl(1-(D-(D+q[3]*CS))/110),7)}
 
  let MAIN_=null;   /* la main ouverte, où est l'anneau (monde) */
+ /* nu : vu de plus près par approche(), sans vignette ni éclair ; sa valeur est la grosseur des flocons */
  function scene(c,t,nu){const sv=R.bx,tm=reduce?0:R.time;R.bx=4000;   /* le Clocher garde l'horloge du combat ; l'ombre du Colosse est dessinée ici */
   const p=pose(t),o=os(t);c.save();DEF.cadre(c,t,CAM,S);BEL3.draw(c,tm);R.bx=BX;const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);R.bx=sv;
   lueur(c,t);fanal(c,t);ombres(c,t,p,o);
@@ -239,12 +240,12 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   /* 9. le glas, les tours répondent */
   {const u=t-T.glas;if(u>0&&u<2.4)for(let i=0;i<4;i++){const v=(u-i*.28)/1.4,r=46+v*250;if(v>0)X.onde(c,BELL[0],BELL[1]+60,r,r,v,15,K3SON,i*1.6)}}
   FINCINE.FENETRES.forEach(({x,y,k},i)=>{if(x>520&&x<860)return;   /* cachée par le Colosse */const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
-  c.restore();if(nu)return;BEL3.neige(c,tm);BEL3.vig(c);
+  c.restore();HIVER.flocons(c,tm,reduce?{z:1,x:480,y:270}:CAM(t),S,t,nu);if(nu)return;BEL3.vig(c);
   const e=t>T.foudre&&t<T.foudre+.07?.3:0;if(e&&!reduce){c.fillStyle='rgba(228,234,255,'+e*LB.access.voile()+')';c.fillRect(-130,0,1220,540)}}
- /* la caméra s'approche de l'anneau et s'arrête là où l'image suivante le montre, à la même place et à la même taille ; neige et vignette restent à l'écran (repère de c : 960x540) */
+ /* la caméra s'approche de l'anneau et s'arrête là où l'image suivante le montre, à la même place et à la même taille ; la neige avance avec le lieu, seule la vignette reste à l'écran (repère de c : 960x540) */
  const VISE={outro:[421,303,2.97],statue:[465.6,284.4,3.6]};
  function approche(c,t){const [X1,Y1,Z]=VISE[avecOutro()||R.outro?'outro':'statue'],z=Math.pow(Z,ez((t-T.approche[0])/(T.approche[1]-T.approche[0]))),k=(z-1)/(Z-1),x=MAIN_?MAIN_[0]-4:BX3-150,y=MAIN_?MAIN_[1]+4:D-60;
-  c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,true);c.restore();BEL3.neige(c,reduce?0:R.time);BEL3.vig(c)}
+  c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,HIVER.gros(z));c.restore();BEL3.vig(c)}
  return{/* court : en Épreuve, la scène s'arrête là, au noir */
  render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.approche[0]&&!court){approche(c,t);return}
   c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);if(court)DEF.noir(c,cl((t-T.debut-court+.5)/.5))},

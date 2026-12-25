@@ -115,16 +115,9 @@ function k3colonne(c,x,u,t){if(u<0||u>.55)return;const f=u<.08?u/.08:1-(u-.08)/.
 function k3domeTouche(c,p,d,h){if(h.ok!==true||d<=0||d>=.5)return;const an=Math.atan2(p[1]-DECK-4,p[0]-PX);
   c.strokeStyle='rgba(190,232,255,'+(1-d*2)+')';c.lineWidth=7*(1-d*2)+1;c.beginPath();c.arc(PX,DECK+4,LB.DOME_FX.r,an-.3-d,an+.3+d);c.stroke()}
 /* ---- 1. grêle de braise : il appelle le feu au ciel, qui retombe en pluie oblique sur la garde ---- */
-function k3nuee(c,t,k){if(k<=.02)return;const q=k3rnd(41),cx=PX+150;c.save();c.globalAlpha=k;
-  /* nuée de cendre : lourds rouleaux sombres, le dessous éclairé par la braise */
-  const rouleau=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,r,r*.52,0,0,K3TAU);c.fill()};
-  const N=[];for(let i=0;i<13;i++){const u=i/12;N.push([cx-210+u*420+Math.sin(t*1.8+i*2.1)*8,30+q()*24+Math.sin(u*Math.PI)*10+Math.sin(t*2.6+i)*3,38+q()*26+Math.sin(u*Math.PI)*18])}
-  N.forEach(([x,y,r])=>rouleau(x,y+9,r*.96,'#d4501f'));N.forEach(([x,y,r])=>rouleau(x,y+4,r*.97,'#6a2438'));N.forEach(([x,y,r])=>rouleau(x,y-3,r,'#2c1534'));N.forEach(([x,y,r],i)=>{if(i%2)rouleau(x-6,y-16,r*.66,'#46234a')});
-  for(let i=0;i<9;i++){const [x,y,r]=N[(i*5+2)%13];if(Math.sin(t*9+i*2.7)>.1)k3flame(c,x,y+r*.52+6,5,-14-(i%3)*5,3,t*13+i)}
-  for(let i=0;i<14;i++){const x=cx+(q()-.5)*330,y=76+q()*30+((t*70+i*23)%34);k3poly(c,[[x,y-7],[x+3,y],[x,y+4],[x-3,y]],i%2?'#ffe08a':'#ff9a35')}c.restore()}
 function k3grele(c,a,H,q,off,tm){const fin=H[H.length-1].at-off,M=COL3.mouth;
   const jk=k3bump(q,.3,.62,.12);if(jk>.02&&M)COLFX.jet(c,M,[k3l(M[0],PX+250,jk),k3l(M[1],66,jk)],62,tm,1);
-  k3nuee(c,tm,k3ez((q-.45)/.3)*(1-k3ez((q-fin-.1)/.4)));
+  HIVER.nuee(c,tm,q,fin,H,a);
   const X=[34,-30,86,6,56],from=[250,-250];
   H.forEach((h,i)=>{const d=a.t-h.at,p=k3dome(PX+X[i%5]),O=[p[0]+from[0]*.92,p[1]+from[1]*.92];
     /* petits éclats qui l'accompagnent, plantés dans la dalle autour de la garde */

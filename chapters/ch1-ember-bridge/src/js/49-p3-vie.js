@@ -41,10 +41,7 @@ const CAM=piste([[0,{z:1,x:480,y:270,m:1,o:0}],[T.hit+.2,{z:1.02,x:484,y:268}],[
 const vise=(k,o)=>{const e=Wd(o.T(-46,-236)),z=k.z,x=lerp(k.x,e[0],k.o),y=lerp(k.y,e[1],k.o);return{...borne(z,x,y),m:reduce?1:k.m}};
 const SEC=[[T.hit,18,.45],[T.genou,12,.3],[1.96,3,.2],[T.bat[0],2,.18],[T.bat[1],3,.18],[T.bat[2],4,.18],[T.bat[3],4,.16],[T.bat[4],5,.16],[T.eclat+.02,20,.5],[T.cri+.05,11,.8]];
 /* le Clocher, la lune rapprochée (m) comme au téléobjectif */
-function fond(c,tm,m){const L=B.L,Q=B.K.recul;c.save();c.translate(700,175);c.scale(m,m);c.translate(-700,-175);B.pose(c,L.ciel);B.sky(c,tm);c.restore();B.pose(c,L.loin);B.mer(c,tm);c.save();c.translate(Q.o[0]+Q.dx,Q.o[1]);c.scale(Q.s,Q.s);c.translate(-Q.o[0],-Q.o[1]);B.pose(c,L.beff);B.vieBeff(c,tm);c.restore();BEL3.pieces.cloche(c,bellAng(),Q.s,L.clo);B.pose(c,L.sol);const b=R.boss,x=R.bx;R.boss=null;R.bx=4000;B.lum(c,tm);R.boss=b;R.bx=x;B.front(c,tm)}
-/* la neige se pose sur lui pendant le silence, puis part d'un coup */
-function neigeSur(c,o,t){const k=ez((t-1.7)/1.4)*(1-cl((t-T.eclat)/.05));if(k<=.01)return;const cap=(p,w,h,a)=>{c.save();c.translate(p[0],p[1]);c.rotate(a);c.fillStyle='#8f93c6';c.beginPath();c.moveTo(-w,2);c.quadraticCurveTo(-w*.6,-h*.7*k,-w*.1,-h*k);c.quadraticCurveTo(w*.6,-h*.9*k,w,1.5);c.quadraticCurveTo(w*.3,4,-w,2);c.fill();c.fillStyle='#e8e9fd';c.beginPath();c.moveTo(-w*.8,0);c.quadraticCurveTo(-w*.4,-h*.9*k,w*.1,-h*k);c.quadraticCurveTo(w*.7,-h*.8*k,w*.96,0);c.quadraticCurveTo(w*.2,-h*.25*k,-w*.8,0);c.fill();c.restore()};
- cap(o.A(-86,-262),30,9,o.ang-.1);cap(o.A(92,-262),32,10,o.ang+.12);cap(o.A(20,-262),22,6,o.ang)}
+function fond(c,tm,m){const L=B.L,Q=B.K.recul;c.save();c.translate(700,175);c.scale(m,m);c.translate(-700,-175);B.pose(c,L.ciel);B.sky(c,tm);c.restore();B.pose(c,L.loin);B.mer(c,tm);c.save();c.translate(Q.o[0]+Q.dx,Q.o[1]);c.scale(Q.s,Q.s);c.translate(-Q.o[0],-Q.o[1]);B.pose(c,L.beff);B.vieBeff(c,tm);c.restore();BEL3.pieces.cloche(c,bellAng(),Q.s,L.clo);B.pose(c,L.sol);const b=R.boss,x=R.bx;R.boss=null;R.bx=4000;B.lum(c,tm);R.boss=b;R.bx=x;TRACES.pose(c,'e3');B.front(c,tm)}
 const GEST=piste([[0,{hx:28,hy:-126,sa:-1.6,le:0,gl:1,ca:.2,ve:1,ro:0,x:0}],[T.hit+.5,{hx:28,hy:-94,sa:-1.5,ca:.9,ve:2.2,gl:.8}],[1.8,{hx:28,hy:-88,sa:-1.35,le:.08,gl:.6,ca:.2,ve:1}],[T.eclat-.05,{hx:28,hy:-88,sa:-1.35,le:.1}],[T.eclat+.16,{hx:18,hy:-86,sa:-1.75,le:.24,ca:1.6,ve:5.4,x:-14,gl:1},'o'],[T.cri+.9,{hx:20,hy:-88,sa:-1.65,le:.2,ca:1.3,ve:4.6,x:-18}],[T.fin,{hx:LB.WATCHER_REST.hand[0],hy:LB.WATCHER_REST.hand[1],sa:LB.WATCHER_REST.sa,le:0,ca:.2,ve:1,x:0}]]);
 function heros(c,t){const g=GEST(t),x=PX+g.x;c.fillStyle='rgba(6,3,14,.42)';c.beginPath();c.ellipse(x,D+3,32,5,0,0,TAU);c.fill();LB.drawWatcher(c,x,D,'idle',t,{sy:1,rot:0,glow:g.gl,breath:true,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:0,vent:g.ve}})}
 const eteint=(c,p,k)=>{if(k<=.01)return corps(c,p);const x=calque('a',c),y=calque('b',c,false);const g=corps(x,p);y.drawImage(x.canvas,0,0);y.globalCompositeOperation='multiply';y.fillStyle='#6a66a4';y.fillRect(0,0,y.canvas.width,y.canvas.height);y.globalCompositeOperation='destination-in';y.drawImage(x.canvas,0,0);colle(c,x);colle(c,y,k);return g};
@@ -65,7 +62,8 @@ function scene(c,t){const p=pose(t),o=COLOSSE.os(p),k=vise(CAM(t),o),tm=reduce?0
   y.translate(X3(),D);y.scale(CS,CS);const V=veines(o,p),bouts=[];V.forEach((L,i)=>{const A=long(L),d=A[A.length-1]*cl(mt*1.12);for(let s=0;s<=d;s+=9){const q=point(L,A,s),r=(17+14*cl((d-s)/90))*(1+.28*sin(s*.37+i*2))*(i?1:1.25),gr=y.createRadialGradient(q[0],q[1],r*.25,q[0],q[1],r);gr.addColorStop(0,'rgba(0,0,0,.95)');gr.addColorStop(.6,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=gr;y.beginPath();y.arc(q[0],q[1],r,0,TAU);y.fill()}if(d<A[A.length-1])bouts.push(point(L,A,d))});
   x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(y.canvas,0,0);x.restore();colle(c,x);
   bouts.forEach((b,i)=>{const w=Wd(b);colGlow(c,w[0],w[1],30+16*bt,'255,170,80',.75);colGlow(c,w[0],w[1],9+5*bt,'255,244,206',.95)})}
- neigeSurW(c,o,t);
+ /* la neige se pose sur lui pendant le silence, puis part en paquets quand il éclate */
+ {const E={corps,p,T,X3,CS,D};HIVER.pose(c,o,t,E);HIVER.paquets(c,o,t,E)}
  /* le cœur */
  const kc=t<T.eclat?Math.max(bt,.35*ez((t-T.bat[1])/.6)):0;if(kc>0){colGlow(c,co[0],co[1],(26+74*kc),'255,140,60',.85*kc);colGlow(c,co[0],co[1],8+18*kc,'255,236,190',.95);T.bat.forEach((b,i)=>{const u=(t-b)/.55;if(u>0&&u<1){const r=20+130*Math.sqrt(u),g=c.createRadialGradient(co[0],co[1],r*.45,co[0],co[1],r);g.addColorStop(0,'rgba(255,170,90,0)');g.addColorStop(.75,'rgba(255,170,90,'+.2*(1-u)+')');g.addColorStop(1,'rgba(255,190,120,0)');c.fillStyle=g;c.beginPath();c.arc(co[0],co[1],r,0,TAU);c.fill()}})}
  /* son souffle éteint : un filet de fumée, puis la première haleine chaude */
@@ -82,10 +80,9 @@ function scene(c,t){const p=pose(t),o=COLOSSE.os(p),k=vise(CAM(t),o),tm=reduce?0
  if(t>T.bat[2]){const q=rn(33),k=cl((t-T.bat[2])/.8);for(let i=0;i<36;i++){const f=.5+q(),u=((t*f*.55)+q())%1,x=X3()-150+q()*300,z=1+q()*1.8;c.fillStyle='rgba(255,'+(150+i*2)+',70,'+k*sin(Math.PI*u)*.9+')';c.beginPath();c.arc(x+sin(t*2+i)*9,D-u*330,z,0,TAU);c.fill()}}
  c.restore();
  /* neige : elle tombe droit pendant le silence, plus près de nous */
- BEL3.neige(c,tm);BEL3.vig(c);
+ HIVER.flocons(c,tm,k,SEC,t);BEL3.vig(c);
  if(nuit>0){const g=c.createRadialGradient(480,270,150,480,270,560);g.addColorStop(0,'rgba(5,3,20,0)');g.addColorStop(1,'rgba(5,3,20,'+1.5*nuit+')');c.fillStyle=g;c.fillRect(0,0,W,H)}
  const f=t>T.hit&&t<T.hit+.07?.3:0;if(f)eclair(c,'#e4eaff',f);{const u=t-T.eclat-.02;if(u>0&&u<.12)eclair(c,'#ffd9a0',.42*(1-u/.12))}}
-const neigeSurW=(c,o,t)=>{c.save();c.translate(X3(),D);c.scale(CS,CS);neigeSur(c,o,t);c.restore()};
 return{render(c,t){c.setTransform(dpr,0,0,dpr,0,0);c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.hit)}}})();
 /* ce qu'on entend pendant sa seconde vie */
 const VIE_SON=[[VT.genou,()=>{snd('impact-lourd-c1',.9,{rate:.7});boom(.7,.14)}],[VT.main,()=>snd('coup-sourd',.5,{rate:.7})],...VT.bat.map((t,i)=>[t,()=>snd('coup-sourd',.75+.08*i,{rate:.6+.03*i})]),[VT.veine,()=>snd('feu-preparation',.6)],
