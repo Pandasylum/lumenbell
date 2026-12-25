@@ -1,10 +1,10 @@
 /* ---------- la fin de la Sentinelle (suite de SE4 ; planche docs/planches/c4-defaites.html, décision docs/decisions/2026-12-23-c4-defaites.md) ----------
    Tout est fonction de e, en secondes depuis G.tF ; instants dans P2T.fin. */
-/* La foudre rompt la glace : elle fait son premier pas depuis des siècles, plante l'épée, met un genou à terre, salue, puis se vide pièce par pièce, de la tête aux pieds.
+/* Le coup de l'ultime rompt la glace : elle fait son premier pas depuis des siècles, plante l'épée, met un genou à terre, salue, puis se vide pièce par pièce, de la tête aux pieds.
    Elle meurt toujours dans son dernier état (PL4, bl = 2) : la blessure de l'ultime est tombée juste avant. Le buste part de sa posture affaissée et se redresse en se dégageant (PLI). */
 const FIN2=(()=>{const TF2=P2T.fin;
 const pis=piste,am=secousse,S1=avancee,PLI=.7;
-/* la foudre court encore dans la poitrine ouverte */
+/* la lumière court encore dans la poitrine ouverte */
 const FENTES=[[[-56,-262],[-44,-246],[-52,-232],[-34,-218],[-42,-200]],[[-44,-246],[-22,-240],[-12,-226]],[[-34,-218],[-14,-206],[-20,-190]]];
 const HA=[-44,-158],HB=[22,-158],PEL=[-10,-160],CU=68,GR=76;
 const P={tx:pis([[0,0],[.08,15,'d'],[.5,9],[1.05,8],[1.22,16],[1.62,-34,'a'],[1.72,-30],[2.0,-34],[2.3,-38],[2.86,-66,'a'],[3.3,-66]]),
@@ -65,7 +65,7 @@ function dessine(c,e,T){const S=etat(e),J={...Q.jambes,...Q.jambes2};c.save();c.
   jambe(c,hl,S.lA,S.fa,'l',e<TF2.cuisse-.06,J);if(e>=TF2.cuisse-.06){const Z=etat(TF2.cuisse-.06),h=Z.R(HB),k=genou(h,Z.lA);lache(c,e,TF2.cuisse-.06,[(h[0]+k[0])/2,(h[1]+k[1])/2,dir(h,k)],46,-30,-13,1.62,x=>im(x,J.cl,0,-32,0))}
   jambe(c,hn,S.nA,S.na,'n',e<TF2.cuisse,J);
   if(gl){/* la glace rompue : il n'en reste que le pied */c.save();c.beginPath();c.rect(-170,-13,350,40);c.clip();calque(c,'gel2');c.restore()}
-  const corpsB=x=>{vide(x,-8,-280,33,Math.PI,TAU);calque(x,'buste2')};
+  const corpsB=x=>{vide(x,-8,-280,33,Math.PI,TAU);if(!CF4.tole.buste(x))calque(x,'buste2')};
   if(B0){dans(()=>{corpsB(c);const q=1-S1(e,.7,1.2);if(q>0){for(const P of FENTES){LB.fx.brisure(c,P,1,4.4*q,'#d9702c',.4);LB.fx.brisure(c,P,1,2.4*q,'#ffe2a0',.4)}}})}
   else{const Z=etat(TF2.buste),m=Z.R(BAR);c.save();c.beginPath();c.rect(-400,-600,900,609);c.clip();lache(c,e,TF2.buste,[m[0],m[1],Z.r],118,-60,-58,1.5,x=>{x.translate(-BAR[0],-BAR[1]);corpsB(x);x.fillStyle='#020817';x.beginPath();x.ellipse(-11,-116,56,13,0,0,TAU);x.fill();x.strokeStyle=T_('acier',.85,.8);x.lineWidth=1.5;x.beginPath();x.ellipse(-11,-116,56,13,0,0,Math.PI);x.stroke()});c.restore()}
   if(e>=TF2.cuisse){const Z=etat(TF2.cuisse),h=Z.R(HA),k=genou(h,Z.nA);lache(c,e,TF2.cuisse,[(h[0]+k[0])/2,(h[1]+k[1])/2,dir(h,k)],30,-20,-14,1.45,x=>im(x,J.cn,0,-32,0))}

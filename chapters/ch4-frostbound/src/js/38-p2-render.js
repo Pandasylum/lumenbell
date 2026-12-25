@@ -1,5 +1,4 @@
 /* ---------- l'image de la phase II (planche docs/planches/c4-p2-da.html) : même déroulé, tout est tiré de S.g (32-p2-logic.js) ---------- */
-const FD2=LB.foudre.make('255,232,170');   /* foudre d'or des contres de rage : la lumière de la lanterne */
 /* le Veilleur : une pose à la fois, d'après ce que fait le joueur */
 function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x:VX},p=S.pl,s=scene(),t=s?heureP2(s):0,D=P2T.geste;
   if(S.hp<=0)return Object.assign(v,{pose:'fall',k:T-S.t0});
@@ -79,20 +78,19 @@ function lueursP2(c){const {S01}=O2,N=P2D.SOL.length,f=(d,w)=>d>0&&d<w?Math.sin(
 /* les contres : la lumière prend le chemin que la figure lui a ouvert */
 function contreP2(c,s,t,L,hw){if(!s.c||t<s.c.t)return;const Tc=s.c.t,k=s.c.k,Th=s.th,CU=P2G.cuirasse;
   if(NS2[k]){NS2[k](c,s,t,Tc,Th,t-Th,...k==='lance'?[L,CU]:k==='eclats'?[CU]:[L,hw]);return}
-  if(s.k!=='rage2')return;   /* rage 1 et ultime : GC4, posé après les autres */
-  const tt=t-Tc,H=P2T.contre[k];if(tt<H+1.6){FD2.charge(c,tt,L,P2T.charge);FD2.foudre(c,tt,H,hw,false,VY)}}
+  }   /* rages et ultime : GC4 et CF4, posés après les autres */
 /* aide visuelle : la frise commune ; un leurre n'y paraît pas, il n'y a rien à faire */
 function friseP2(c){if(S.mode!=='play'||!LB.help.on())return;const s=scene();if(!s||S.g.etat!=='serie')return;const t=heureP2(s),hr=LB.HERO_T.release.min,sg={tenir:'hold',lacher:'rel'};
   LB.cue.track(c,VX,VY-LB.CUE_T.y,s.b.filter(b=>!finiP2(b)&&b.g!=='rien').map(b=>({a:b.t-(b.long||0)-t-(sg[b.g]?hr:0),b:b.t-t,g:sg[b.g]||'tap'})),LB.hero.dur('block').act,S.held)}
 function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X0=P2D.X0,WW=P2D.WW,{S01}=O2;c.setTransform(kx,0,0,kx,0,0);if(!G.pret){c.fillStyle='#000';c.fillRect(X0,0,WW,H);return}
   const nuit=es(G.nuit),v=SE4.FIN2.heros(T-G.tF,etatP2(T)),st=poseP2(true),lune=es(S01(T,G.tS+P2T.casse.lune[0]+P2T.casse.eclats,P2T.casse.lune[1])),bris=T-G.tF,U=T-G.tS-P2T.casse.eclats,s1=scene(),t1=s1?heureP2(s1):0,ent=s1&&s1.k==='entree';
   let sh=0;if(!fixe){for(const e of G.sec){const d=T-e[0];if(d<.3)sh+=e[1]*(1-d/.3)*Math.sin(d*60)}sh+=S.shake*.35*Math.sin(T*71);if(!LB.access.get('shake'))sh=0}
-  GC4.pose2(G,T);SCN4.suis(G,ent?'e2':bris>=-P2T.fin.brise?'f2':null,ent?t1:bris,T);
+  CF4.maj(T);GC4.pose2(G,T);SCN4.suis(G,ent?'e2':bris>=-P2T.fin.brise?'f2':null,ent?t1:bris,T);
   let z=1+.045*es(G.serre);if(GC4.on&&!fixe){z*=GC4.z(GC4.k,GC4.u);if(LB.access.get('shake'))sh+=GC4.sec(GC4.k,GC4.u)*.5*Math.sin(T*71)}
   c.save();if(!SCN4.cam(c))TF.cam(c,455,300,fixe);c.translate(455,300);c.scale(z,z);c.translate(sh-455,sh*.5-300);const vu=ent&&cadreX(c);
   /* la salle */
   LUX.note(c);P2D.fond(c);if(GC4.on)GC4.P2.fond(c,T);FS4.trace(c,[[FS4.MUR,S01(T,G.tS+P2T.casse.eclats,.4)],[FS4.CHOC,S01(T,G.tS+GC4_T.lustre.coups[2]-P2T.contre.foudre,.16),2.5],...G.fi.map((a,i)=>[FS4.FISS[i],S01(T,a,.35)])]);
-  if(GC4.brise()){FS4.dalles(c,GC4.forge.vif(GC4.u));FS4.breche(c)}P2D.vie(c,T,GC4.on);
+  if(GC4.brise()){FS4.dalles(c,GC4.forge.vif(GC4.u));FS4.breche(c)}P2D.vie(c,T,GC4.on);CF4.sent2.plafond(c,T);
   const ronde=[];for(const s of G.sc)if(s.k==='rage1')ronde.push(...rondeP2(s,heureP2(s),T));
   if(s1&&s1.k==='rage1'){const a=(s1.repris?1:es(S01(t1,1.2,1.2)))*(s1.th==null?1:1-S01(t1,s1.th,.25));if(a>0){const e=SO4.reflet(0,'idle',1,T,0),y=P2G.WB;c.save();c.beginPath();c.rect(X0,60,WW,y-60);c.clip();for(const [x,q,f] of [[578,1.5,1],[168,.9,0],[800,1.2,1],[916,1,1]])SO4.poseReflet(c,e,x,y,q,f,.34*a);c.restore()}}
   P2D.clair(c,.75*lune+.25*nuit);
@@ -109,20 +107,20 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   const vr=s1&&s1.k==='rage1'&&s1.th==null?RON.vit(t1):0,anneau=(H,dos)=>{const R=rondeR(s1,t1)+14;if(dos)ORB.ombre(c,VX,VY,R,.3*vr);ORB.vents(c,VX,VY+4,t1,{n:7,R,H,a:RON.rot(s1,t1),al:vr*.8},dos)};
   for(const f of VTX4.DOS.splice(0))f();if(vr>0)anneau(70,true);for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
-  if(GC4.on)GC4.P2.derriere(c,T);if(G.bl>1)SE4.arrachee(c,T-G.tB);
+  if(GC4.on)GC4.P2.derriere(c,T);if(CF4.est('forge'))CF4.forge.derriere(c,CF4.u);if(G.bl>1)SE4.arrachee(c,T-G.tB);
   const corps=(z,f)=>GC4.on?GC4.P2.corps(z,f):f(z);   /* éclairé par le contre, poussé par ses coups */
   if(bris>=0)corps(c,g=>SCN4.eclaire(g,z=>SE4.FIN2.dessine(z,bris,T)));
   else if(ent)SCN4.eclaire(c,z=>SE4.ENT2.dessine(z,t1,T));
   else{corps(c,g=>SCN4.eclaire(g,z=>{SE4.drape(z,st,T,G.bl);SE4.armure(z,st,G.bl,true)}));SE4.effets(c);
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1-(b.long||0),.6)),b.big)}}}
-  SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);
+  SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);if(CF4.est('forge'))CF4.tole.vole(c,CF4.u);if(CF4.est('sent2'))CF4.sent2.derriere(c,CF4.u);
   /* le Veilleur */
   const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);domeC4(c,VX,VY,v.dome,T);if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
   for(const q of ronde)if(q.dev)refletP2(c,q);if(vr>0)anneau(60,false);for(const f of dev)f();
-  for(const s of G.sc)chocsP2(c,s,heureP2(s));for(const s of G.sc)contreP2(c,s,heureP2(s),L,hw);if(GC4.on&&GC4.u<GC4_T.trace)GC4.P2.devant(c,GC4.u,T,L);
+  for(const s of G.sc)chocsP2(c,s,heureP2(s));for(const s of G.sc)contreP2(c,s,heureP2(s),L,hw);if(GC4.on&&GC4.u<GC4_T.trace)GC4.P2.devant(c,GC4.u,T,L);if(CF4.est('forge'))CF4.forge.devant(c,CF4.u,T,L);if(CF4.est('sent2'))CF4.sent2.devant(c,CF4.u,L);
   if(T-G.touche<.3)SO4.choc(c,T-G.touche,[VX+22,VY-70]);
   LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);c.restore();
   /* premier plan : il suit la caméra, plus vite que le décor */

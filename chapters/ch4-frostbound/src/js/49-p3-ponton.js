@@ -21,8 +21,8 @@ const arete=(c,n)=>{c.save();const bas=isleShape();bas.rect(-400,456,1400,120);c
 /* l'épaisseur du dallage : le même contour, plus bas, se voit sous chaque arête tournée vers nous */
 const tranche=(c,n,q)=>{for(const [d,z] of [[11,.04],[9.5,.2],[2.5,.34]]){c.save();c.translate(0,d);c.beginPath();c.rect(-400,300,1400,156-d);c.clip();c.clip(q);const b=isleShape();c.fillStyle=K4.T('pierre',z);c.fill(b);c.restore()}};
 const pile=(m,z,h,y0,fn)=>()=>LB.cacheLayer(930,h,c=>{c.translate(-V4.X0,-y0);fn(c)},{k:z});
-const LY={};LB.mem.set('p3-ponton',{uses:['p3'],free(){for(const k in LY){LB.mem.zero(LY[k]);delete LY[k]}}});const cuit=(k,fn)=>(LB.mem.use('p3-ponton'),LY[k])||(LY[k]=pile(0,1.6,190,350,fn)());
-const image=c=>c.drawImage(V4.Q.ile,V4.X0,350,930,190);
+const LY={};LB.mem.set('p3-ponton',{uses:['p3'],free(){for(const k in LY){LB.mem.zero(LY[k]);delete LY[k]}}});const cuit=(k0,fn,k=k0+(CF4.crevee()?'t':''))=>(LB.mem.use('p3-ponton'),LY[k])||(LY[k]=pile(0,1.6,190,350,fn)());
+const image=c=>{c.drawImage(V4.Q.ile,V4.X0,350,930,190);if(CF4.crevee())CF4.creve(c)};
 const reste=n=>cuit('r'+n,c=>{poutres(c,n);tranche(c,n,G[n]);c.save();c.clip(G[n]);image(c);if(n===2)trous(c);c.restore();arete(c,n)}),bout=n=>cuit('b'+n,c=>{tranche(c,n,D[n]);c.save();c.clip(D[n]);image(c);c.restore();const bas=isleShape();bas.rect(-400,456,1400,120);c.clip(bas);const L=C[n],k=L.length-MUR.length*2;K4.brise(c,L.slice(0,k),K4.T('neige',.86,.55),1.4);K4.brise(c,L.slice(k),K4.T('pierre',.02),2.4)});
 /* un bout qui s'enfonce dans la mer de feuillets : pivote sur sa cassure, les pages se referment autour */
 const coule=(c,n,a,dy,dx,T)=>{const p=C[n][C[n].length-MUR.length*2-1],eau=x=>470+3*Math.sin(x*.045+T*.9)+2*Math.sin(x*.11);c.save();c.beginPath();c.moveTo(p[0]-60,300);c.lineTo(960,300);for(let x=960;x>=p[0]-60;x-=20)c.lineTo(x,eau(x));c.closePath();c.clip();c.translate(p[0]+dx,456+dy);c.rotate(a);c.translate(-p[0],-456);c.drawImage(bout(n),V4.X0,350,930,190);c.restore();
