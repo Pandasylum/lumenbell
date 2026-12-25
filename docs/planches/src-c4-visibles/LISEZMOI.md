@@ -13,3 +13,5 @@
 `accroches.js` donne chaque point de branchement.
 
 Mort de la Sentinelle : rien à coder. Jouée en vrai (rage 1, puis ultime), aucune pièce ne reste en l'air. Le défaut venait de l'outil de relecture, qui lançait l'ultime sans la rage 1.
+
+Codé le 25 déc. 2026 (`docs/decisions/2026-12-25-c4-visibles.md`). `build.js` ne marche donc plus que sur le jeu d'avant ce lot (commit aa0e622) ; la page bâtie reste la référence.
