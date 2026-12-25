@@ -12,7 +12,7 @@ D='chapters/'
 CH={
  'ch1':(D+'ch1-ember-bridge/src/js/',['02-core.js','10-effects.js','26-boss-body.js','27-boss-fx.js','27-plaies.js','27-fins-kit.js'],'{COLOSSE,DEF,piste,PLAIES}',"let Q=null,R=null;const snd=()=>{};"),
  'ch2':(D+'ch2-silent-bells/src/js/',['02-core.js','10-effects.js','14-draw-helpers.js','15-da.js','33-contres-kit.js','35-ancien-corps.js','37-ancien-gestes.js'],'{S,ANCIEN,CRANS,sur:(c,f)=>{const o=ctx;ctx=c;try{return f()}finally{ctx=o}},temps:t=>{gt=rt=t},ARM_BACK,BACK_DIR,ARM_REST}',"const newPl=()=>({}),BLC={niv:()=>0},RIP={k:'',casse:{debut:()=>null,fin:()=>null,sauf:()=>{}}},RPR={cage:()=>0};"),
- 'ch3':(D+'ch3-hollow-roots/src/js/',['02-core.js','06-tables.js','44-p3-boss.js','45-p3-corps.js'],'{B3,BN}',"const CTN={},TAU=Math.PI*2;"),
+ 'ch3':(D+'ch3-hollow-roots/src/js/',['02-core.js','06-tables.js','44-p3-boss.js','45-p3-corps.js'],'{B3,BN}',"const CTN={},TAU=Math.PI*2,CF3={sou:s=>s,tor:s=>s,nc:()=>0};"),
  'ch4':(D+'ch4-frostbound/src/js/',['02-core.js','05-outils.js','06-tables.js','08-matieres.js','09-givre.js','40-p3-tables.js','40-p3-outils.js','44-p3-boss.js','43-p3-scribe.js','48-p3-gestes.js','return{scribe,GE3,SC4,S5}})();'],'P3',"const neufP1=()=>({}),neufP2=neufP1,neufP3=neufP1;"),
 }
 Q='docs/planches/'
