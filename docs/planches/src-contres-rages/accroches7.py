@@ -1,5 +1,8 @@
 [
 ("return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}","{const h=g.hand||[46,-66];LB.prise=[G.X+h[0]*G.SX*cr-h[1]*G.SY*sr,G.Y+h[0]*G.SX*sr+h[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]}return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}"),
+# Égarés, rage 1 : les ronces de la voûte sont là, noires, avant le feu ; il part de la mèche et court dessus (voute7.js)
+("const g=eo(w(u,T.voute[0],T.voute[1])),gz=","if(CFK.on)CFK.voute(c,u,t,{T,VOU,feu,ribbonR,braises});const g=CFK.on?0:eo(w(u,T.voute[0],T.voute[1])),gz="),
+("ribbonR(c,P,q[4]*1.15,q[4]*.3,'#170d07','rgba(255,196,96,.9)',null,true,0);","ribbonR(c,P,q[4]*1.15,q[4]*.3,'#170d07','rgba(255,196,96,.9)',null,true,0);if(CFK.on&&part!==1)CFK.bout(c,P,q[4],i);"),
 # Égarés, rage 2
 (",fn=()=>drawBoss(now,ov,actors(now));if(u>=0){",",fn=()=>drawBoss(now,ov,actors(now));const F_=CFK.k==='egares2'&&CFK.f();if(F_){F_.fond(X,CFK.u);CFK.ens(F_,fn,CFK.u,()=>X,q=>{X=q})}else if(u>=0){"),
 ("  r2(u,L,ser){","  r2(u,L,ser){{const F_=CFK.f();if(F_){F_.dev(X,u,L);return}}"),
