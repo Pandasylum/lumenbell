@@ -1,6 +1,6 @@
 /* ---------- intro et outro du Chapitre III (cadre commun LB.cine, shared/js/24-cine.js, comme aux Chapitres I et II) ----------
    Dessin : planche validée le 22 déc. 2026 (docs/planches/c3-fonds-cines.html, décision docs/decisions/2026-12-22-c3-fonds-cines.md) ; plans, caméras, durées,
-   légendes et musique du 8 déc. 2026, inchangés. Intro : 5 plans, le dernier porte le titre (LB.title). Outro : 6 plans, de la nuit de la phase III à l'aube
+   légendes et musique du 8 déc. 2026, inchangés. Le perdu (intro, plan D) et la tour (outro, plan 3) : 80-cine-spectacle.js, planche du 25 déc. 2026. Intro : 5 plans, le dernier porte le titre (LB.title). Outro : 6 plans, de la nuit de la phase III à l'aube
    (plan 2), puis le nord (plan 5) et le carton « à suivre » (LB.nextCard). Une légende par plan (HTML sous l'image), les paroles de la berceuse en graphie
    de chanson (song:true). Durées dans CINE3_D, autres temps dans CT (les sons de 84-sfx.js les lisent). Décor : DEC (13-decor.js) ; villageois et Sonneur :
    PERSO (14-villageois.js) ; repères : SC3 (60-da-scenes.js). Aucun Math.random.
@@ -10,11 +10,12 @@ const CT={
   a:{nuit:[.02,.26]},                                                                  /* A : la forêt ; trois bougies montent vers la tour */
   b:{arrive:[1.5,2.55,3.6],pose:1.05,leve:5.05},                                       /* B : chacun arrive, s'agenouille et pose sa gerbe (pose : secondes après l'arrivée) ; ils lèvent leur bougie */
   c:{tir:[.85,1.75,2.3],feuille:[2.35,5.2],chime:5.95},                                /* C : la cloche tire trois fois sur ses racines, une feuille tombe, la clochette du Sonneur */
-  d:{souffle:1.35,tombe:2.25,perce:2.95,leve:4.35,grow:.18,yeux:[4.5,.32,.7],bois:[[338,377],[398,391],[606,384],[668,396]]},   /* D : sa bougie soufflée, il tombe, les racines percent, il se relève ; les yeux */
+  d:{souffle:1.35,tombe:2.25,perce:2.95,tire:[3.35,4.45],noir:[4.35,4.75],yeux:5.15,autres:5.75,mort:6.45,fin:7},   /* D : sa bougie soufflée, il tombe, les racines le prennent, le tirent dans le noir ; deux yeux, puis tous les autres ; la dernière bougie meurt */
   e:{walk:3.1,from:-70,titre:.6,yeux:[1.1,.26,.7],leve:3.45},                          /* E : le Veilleur entre à sa place de combat, lève sa lanterne */
   o1:{fy:340,spark:2.4,ig:3.1,clochette:[3.6,1.2],baisse:4.6},                       /* outro 1 : la lanterne */
   o2:{x:[470,560,640],leve:[2.55,.6,2.5],part:[3.35,4.1,4.25]},                        /* outro 2 : le matin, trois se relèvent et rentrent, d'autres au loin */
-  o3:{mont:[.5,3],cercle:[2.75,.13],n:14,rx:196,ry:10,cy:442},                         /* outro 3 : la tour, le cercle de bougies */
+  o3:{mont:[.5,3],cercle:[2.75,.13],n:14,rx:196,ry:10,cy:442,                          /* outro 3 : la tour, le cercle de bougies (temps de la montée, u) */
+    film:{u:[.5,2.98,4.9],bougies:[.12,.75],monte:[.35,2.45],retient:2.45,eclat:2.72,plaine:4.2,recul:3.55,fin:6}},   /* secondes du plan : la montée, le souffle retenu, l'éclat, l'onde qui gagne la plaine, le recul */
   o4:{glas:[.9,3.2],reponse:5.2,oiseaux:.98,duree:1.6},                                /* outro 4 : la cloche, le Sonneur répond */
   o5:{rafale:1.9,vitre:[2.2,3.4],neige:5.3},                                           /* outro 5 : le nord */
   o6:{montee:2.5},                                                                     /* outro 6 : carton */
@@ -27,7 +28,8 @@ const CINE3=(()=>{
   const camS=SC3.cam;
   /* le Veilleur des cinés : même appui (HYF) et même taille (HS) qu'en combat, sur les dalles du premier plan ; à GY il marchait au bord du fond, trop haut pour sa taille */
   const veil=(c,x,pose,t,o)=>{c.save();c.translate(x,HYF);c.scale(HS,HS);LB.watcherShadow(c,0,0);const r=LB.drawWatcher(c,0,0,pose,t,o||{});c.restore();return r&&r.lx!=null?{lx:x+r.lx*HS,ly:HYF+r.ly*HS}:null};
-  const scene=(c,t,o)=>DEC.draw(c,t,Object.assign({noCortege:true,noVig:true,calme:true,lan:0,ph:1,cine:true,K:LB.coarse?1:LB.dpr},o||{}));
+  /* lieu : l'état du décor (12-lieu.js), intact avant le combat, tour éventrée et sol marqué après */
+  const ABIME={deg:3,marq:2},scene=(c,t,o)=>DEC.draw(c,t,Object.assign({noCortege:true,noVig:true,calme:true,lan:0,ph:1,cine:true,K:LB.coarse?1:LB.dpr},o||{}));
   const mur=(c,x,y,s,t,o,flip)=>{c.save();c.translate(x,0);if(flip)c.scale(-1,1);PERSO.vill(c,0,y,s,t,o);c.restore()};
   const TEL=CT.tel,tel=()=>LB.cine.wing()>0;
   /* cadre remonté de dy sans zoom : les derniers TEL.bas du sol s'étirent jusqu'au bas de l'image, sans couture */
@@ -64,7 +66,7 @@ const CINE3=(()=>{
   /* baie du clocher : grise éteinte, chaude allumée (jamais de lueur à la pointe) */
   const baie=(c,k)=>{if(k<=0)return;const p=DV.baie(),y=TP(TX,-150)[1];c.save();c.clip(p);c.globalAlpha=k;c.fillStyle='#8a5a2a';c.fillRect(TX-40,y-60,80,130);c.fillStyle='#c98a3e';c.beginPath();c.ellipse(TX,y+26,26,40,0,0,TAU);c.fill();c.fillStyle='#f0c272';c.beginPath();c.ellipse(TX,y+36,16,26,0,0,TAU);c.fill();c.restore()};
   /* la lumière qui monte sur la pierre : trois pans, front en flammèches douces */
-  function monte(c,up,t){if(up<=0)return;const yT=lerp(436,72,up),k=Math.min(1,up*3),hw=y=>57+27*(y-115)/315;c.save();const p=new Path2D();p.moveTo(TX-100,440);p.lineTo(TX-100,yT+10);for(let i=0;i<=10;i++)p.lineTo(TX-100+i*20,yT+Math.sin(i*1.4+t*1.7)*7+(i%2)*5);p.lineTo(TX+100,440);p.closePath();c.clip(p);
+  function monte(c,up,t){if(up<=0)return;const yT=lerp(436,72,up),k=Math.min(1,up*3),hw=y=>57+27*(y-115)/315;c.save();const p=new Path2D();p.moveTo(TX-100,440);p.lineTo(TX-100,yT+10);for(let i=0;i<=40;i++)p.lineTo(TX-100+i*5,yT+Math.sin(i*.35+t*1.7)*3+Math.sin(i*.13-t)*3);p.lineTo(TX+100,440);p.closePath();c.clip(p);DV.reste(c);   /* seulement sur la pierre qui reste */
     c.globalCompositeOperation='overlay';const pan=(a,b,col)=>poly(c,[[TX+a*hw(430),430],[TX+a*hw(115),115],[TX+a*66,115],[TX+a*66,92],[TX+b*66,92],[TX+b*66,115],[TX+b*hw(115),115],[TX+b*hw(430),430]],col);
     pan(-1,-.4,'rgba(232,140,60,'+.42*k+')');pan(-.4,.4,'rgba(255,176,84,'+.6*k+')');pan(.4,1,'rgba(255,206,120,'+.66*k+')');c.globalCompositeOperation='source-over';
     c.strokeStyle='rgba(255,232,178,'+.85*k+')';c.lineWidth=2;c.beginPath();c.moveTo(TX+hw(430),430);c.lineTo(TX+hw(115),115);c.moveTo(TX+66,115);c.lineTo(TX+66,92);c.stroke();c.lineWidth=1.2;c.globalAlpha=.6;c.beginPath();c.moveTo(TX+.4*hw(430),430);c.lineTo(TX+.4*hw(115),115);c.stroke();c.restore()}
@@ -114,27 +116,17 @@ intro[2]=(p,t,lt,st,c)=>{cam(c,[[0,2.75,TX+4,136],[.8,2.95,TX,132],[2.6,3.1,TX,1
   {const u=w(lt,...CT.c.feuille);if(u>0&&u<1){const x=lerp(TX+14,SON.x-120,sm(u))+Math.sin(u*13)*16,y=lerp(cy+34,SON.y-6,Math.pow(u,1.25));c.save();c.translate(x,y);c.rotate(Math.sin(u*13)*.9);c.scale(1,.5+.5*Math.abs(Math.cos(u*10)));f(c,[[-6,0],[0,-4.4,6,0],[0,4.4,-6,0]],'#7c8a46');tr(c,[[-6,0],[5,0]],'#4d6a3a',.9);c.restore()}}
   const e=bmp(lt-4.9,.5,1.3);PERSO.sonneur(c,SON.x,SON.y-2,1.05,t,{lean:-.05*e+.03*Math.sin(t*1.7),tete:.16*e,leve:.9*sm(w(lt,5.5,5.9))*(1-.4*sm(w(lt,6.3,6.8))),chime:lt<CT.c.chime+.95?w(lt,CT.c.chime,CT.c.chime+.95):0});PERSO.notes(c,SON.x-26,SON.y-84,t,.9);c.restore();nuit(c,.03);DEC.front(c)};
 
-/* D · le perdu : le vent souffle sa bougie, il tombe à genoux, les racines lui crèvent le dos ; les deux autres reculent */
-const DD=CT.d,PD=[[0,{lean:.06,k:0,g:[-28,-58],r:0}],[1.1,{lean:-.04,k:0,g:[-26,-64],r:0}],[DD.souffle,{lean:.2,k:0,g:[-20,-56],r:-.2},2],[1.75,{lean:.3,k:.1,g:[-17,-52],r:-.1}],[2.02,{lean:.12,k:.15,g:[-19,-54],r:0}],[DD.tombe,{lean:.55,k:1,g:[-26,-22],r:-.7},1],[2.55,{lean:.72,k:1,g:[-24,-12],r:-.9}],[2.9,{lean:.8,k:1,g:[-22,-10],r:-1}],[3.1,{lean:-.34,k:.9,g:[-30,-44],r:-1},2],[3.55,{lean:-.24,k:.9,g:[-32,-40],r:-1}],[3.95,{lean:.62,k:1,g:[-28,-8],r:-1}],[DD.leve,{lean:.58,k:.85,g:[-26,-14],r:-1}],[5,{lean:.34,k:0,g:[-22,-24],r:-1}],[5.5,{lean:.22,k:0,g:[-24,-26],r:-1}],[1e3,{lean:.22,k:0,g:[-24,-26],r:-1}]];
-intro[3]=(p,t,lt,st,c)=>{const D=CT.d,x0=528,y=468;cam(c,[[0,1.85,500,392],[1.3,2.05,512,398],[2.2,2.15,516,404],[DD.perce+.12,2.35,522,404],[4.1,2.2,518,404],[5.4,1.85,505,386],[7,1.75,500,380]],lt);
-  scene(c,t,{cov:.95,luc:0,back:(c,t)=>D.bois.forEach((e,i)=>yeux(c,e[0]+[-14,0,38,44][i],e[1]-6,.7+.12*sm(w(lt,5.4,6.6)),sm((lt-D.yeux[0]-i*D.yeux[1])/D.yeux[2]),t,i)),
-  /* derrière les bornes du chemin */perso:c=>{
-  /* les deux autres : ils cherchent, se retournent au craquement, reculent pas à pas */
-  [{k:1,x:404,y:452,f:1,d:0},{k:2,x:640,y:457,f:0,d:.18}].forEach((V,i)=>{const s=pv(V.y)*1.1,a=DD.perce+.2+V.d,rec=30*sm(w(lt,a+.15,a+1.25))+14*sm(w(lt,5.2+V.d,6.2+V.d)),mv=(lt>a+.15&&lt<a+1.25)||(lt>5.2+V.d&&lt<6.2+V.d),P=suite([[0,{lean:.08,k:0,g:[-28,-60],r:0}],[1.2+V.d,{lean:.02,k:0,g:[-29,-68],r:0}],[1.6+V.d,{lean:.16,k:0,g:[-24,-58],r:0}],[a-.1,{lean:.14,k:0,g:[-28,-62],r:0}],[a+.12,{lean:-.24,k:.12,g:[-22,-66],r:.1},2],[a+1.3,{lean:-.14,k:.05,g:[-26,-66],r:0}],[6.4,{lean:-.18,k:.1,g:[-23,-64],r:0}],[1e3,{lean:-.18,k:.1,g:[-23,-64],r:0}]],lt);
-    P.g[1]+=lt>a?Math.sin(lt*31+i)*.7:0;mur(c,V.x+(V.f?-1:1)*rec,V.y,s,t,{k:V.k,still:!mv,ph:-foulee(rec,s),tete:-.05,peur:sm(w(lt,a,a+.2)),P},!!V.f)})}});
-  const s=pv(y)*1.18,P=suite(PD,lt),rt=lt<DD.perce?0:.62*av(w(lt,DD.perce,3.3))+.38*sm(w(lt,3.9,5.1)),tb=lt>2.6&&lt<2.95?Math.sin(lt*70)*1.1:lt>3.05&&lt<4?Math.sin(lt*55)*.8*(1-w(lt,3.4,4)):0;
-  P.lean+=.02*Math.sin(t*2.1);const va=sm(w(lt,5.45,6.5)),x=x0-24*va,out=lt>DD.souffle+.05,vide=lt>DD.tombe-.02;
-  poudre(c,x0,y+2,(lt-DD.tombe)*1.2,.5,81);PERSO.vill(c,x+tb,y,s*(1+D.grow*sm(w(lt,3.9,5.2))),t,{k:0,still:!(lt>5.45&&lt<6.5),ph:foulee(24*va,s),out,vide,fume:lt>DD.souffle+.1&&!vide?1:0,roots:rt,tete:.25*bmp(lt-1.45,.2,.5)-.1*sm(w(lt,4.8,5.3)),P});
-  bougieSol(c,x0-24*s,y+3,s,lt-DD.tombe,t);eclat(c,x0+8,y-34,lt-DD.perce,16,['#7a3f31','#5a4128','#a08455','#532a26'],130,83,y+4);poudre(c,x0+10,y-20,(lt-DD.perce)*1.2,.45,84,'120,96,70');
-  vent(c,lt-DD.souffle+.4,1.6,20,35,350,470,620);c.restore();nuit(c,.16+.12*sm(w(lt,1.3,4)));DEC.front(c)};
+/* D · le perdu : le vent souffle sa bougie, il tombe à genoux, les racines le prennent et le traînent dans le noir ; des yeux s'ouvrent (80-cine-spectacle.js) */
+const FS=FILMS3({scene,suite,pv,foulee,mur,bougieSol,vent,eclat,poudre,bmp,nuit},CT.d,CT.o3.film);
+intro[3]=(p,t,lt,st,c)=>FS.perdu(c,lt,t);
 
 /* E · le Veilleur entre, les yeux du bois s'ouvrent, il lève sa lanterne : ils reculent */
 intro[4]=(p,t,lt,st,c)=>{const E=CT.e,u=clp(lt/E.walk,0,1),x=lerp(E.from,VX,sm(u)),k=sm(w(lt,E.leve,E.leve+.5))*(1-.35*sm(w(lt,5.2,5.9))),z=1.1-.1*sm(w(lt,.2,3.2));camS(c,z,lerp(400,480,sm(w(lt,.2,3.2))),lerp(300,270,sm(w(lt,.2,3.2))));
-  scene(c,t,{lan:sm((x-40)/170)*(.7+.5*k),back:(c,t)=>SC3.WOOD.forEach((e,i)=>{const pr=Math.abs(e[0]-VX)/700,fe=sm(w(lt,E.leve+.3+pr*.8,E.leve+.6+pr*.8));yeux(c,e[0]+(e[0]<VX?-8:10)*fe,e[1]-6,e[2]*(1.15-.15*fe),.95*sm((lt-E.yeux[0]-i*E.yeux[1])/E.yeux[2])*(1-(i%3===2?.5:.92)*fe),t,i)})});
+  scene(c,t,{lieu:{marq:1},lan:sm((x-40)/170)*(.7+.5*k),back:(c,t)=>SC3.WOOD.forEach((e,i)=>{const pr=Math.abs(e[0]-VX)/700,fe=sm(w(lt,E.leve+.3+pr*.8,E.leve+.6+pr*.8));yeux(c,e[0]+(e[0]<VX?-8:10)*fe,e[1]-6,e[2]*(1.15-.15*fe),.95*sm((lt-E.yeux[0]-i*E.yeux[1])/E.yeux[2])*(1-(i%3===2?.5:.92)*fe),t,i)})});
   const r=veil(c,x,u<1?'walk':k>.02?'raise':'idle',lt,u<1?{}:{k,glow:1});if(k>0&&r)lum(c,r.lx,r.ly,70+60*k,.45*k);c.restore();nuit(c,.08-.06*sm(lt/3));DEC.front(c);LB.title(c,lt,E.titre,{col:LB.CH_COL[3],sub:_('Chapter III · Hollow Roots','Chapitre III · Hollow Roots')})};
 /* outro 1 · il marche jusqu'à la lanterne morte, tend la sienne, l'étincelle passe et la flamme prend d'un coup */
 outro[0]=(p,t,lt,st,c)=>{const O=CT.o1,x=lerp(VX-40,VX+92,sm(w(lt,0,1.75))),fy=tel()?TEL.o1fy:O.fy,ig=sm(w(lt,O.ig,O.ig+.22))*(1+.35*bmp(lt-O.ig,.16,.7));
-  cam(c,[[0,1.75,330,fy],[1.7,2,420,fy+24],[3,2.12,440,fy+30],[3.3,1.98,440,fy+24],[6,1.55,440,fy-26]],lt);scene(c,t,{ph:3,lan:1,nappes:[napL(ig*(.94+.06*Math.sin(t*6)))]});
+  cam(c,[[0,1.75,330,fy],[1.7,2,420,fy+24],[3,2.12,440,fy+30],[3.3,1.98,440,fy+24],[6,1.55,440,fy-26]],lt);scene(c,t,{lieu:ABIME,ph:3,lan:1,nappes:[napL(ig*(.94+.06*Math.sin(t*6)))]});
   c.save();c.translate(LP.x,LP.y+38*LP.s);c.rotate(.05*bmp(lt-O.ig,.06,.5)*Math.sin(lt*22));c.translate(-LP.x,-LP.y-38*LP.s);lanterne(c,Math.min(1.25,ig),t);c.restore();
   const k=sm(w(lt,1.7,2.2))*(1-sm(w(lt,O.baisse,O.baisse+1))),r=veil(c,x,lt<1.75?'walk':'raise',t,lt<1.75?{}:{k,glow:1}),L=r&&r.lx!=null?[r.lx,r.ly]:[x+60,HYF-150],u=w(lt,O.spark,O.ig),at=v=>[lerp(L[0],FL[0],v),lerp(L[1],FL[1],v)-Math.sin(v*Math.PI)*34];
   if(u>0&&u<1){const e=u*u*(1.6-.6*u);LB.fx.ruban(c,v=>at(v)[0],v=>at(v)[1],Math.max(0,e-.38),e,.62,t,LB.fx.RUBAN.or);const q=at(e);lum(c,q[0],q[1],16,.9);el(c,q[0],q[1],3,3,'#fff6d6')}
@@ -148,7 +140,7 @@ const REV=[{k:0,x:560,y:449,T:M_([0,.78,1,[-24,-6],.3],[.9,.8,1,[-24,-6],.3],[1.
  {k:1,x:668,y:455,f:1,T:M_([0,.3,1,[-20,-26],.25],[.55,.3,1,[-20,-26],.25],[1.05,.02,0,[-20,-44],0,2],[1.6,.1,0,[-24,-46],.1],[2.1,.5,.15,[-34,-34],.05],[2.45,.52,.2,[-36,-32],.05],[2.95,-.06,0,[-30,-52],0,2],[3.5,.04,0,[-28,-50],0],[99,.06,0,[-22,-38],0])},
  {k:2,x:726,y:455,T:M_([0,.86,1,[-24,-5],.35],[1.5,.86,1,[-24,-5],.35],[1.95,.4,1,[-26,-24],-.05],[2.4,.36,1,[-26,-33],-.1],[2.95,.0,0,[-29,-51],-.05,2],[3.5,.06,0,[-28,-50],0],[99,.08,0,[-22,-38],0])}];
 outro[1]=(p,t,lt,st,c)=>{const O=CT.o2;monteCadre(c,TEL.o2,()=>{cam(c,[[0,2.05,640,400],[1.3,2.15,640,404],[3,2.05,632,400],[4.3,1.6,560,370],[7,1.08,450,286]],lt);
-  scene(c,t,{ph:4,lan:.35,luc:0,nappes:[napL(.35)],back:(c,t)=>O.x.forEach((x0,i)=>{const d=Math.max(0,lt-1-i*.5)*22,x=x0-90-d;PERSO.vill(c,x,433+i%3,.44+(i%3)*.03,t,{k:i%3,ph:foulee(d,.44)+i*1.9,still:d<=0,out:true,vide:true,fume:0,gris:.32,P:{lean:.1,k:0,g:[-20,-36]}})}),perso:c=>{
+  scene(c,t,{lieu:ABIME,ph:4,lan:.35,luc:0,nappes:[napL(.35)],back:(c,t)=>O.x.forEach((x0,i)=>{const d=Math.max(0,lt-1-i*.5)*22,x=x0-90-d;PERSO.vill(c,x,433+i%3,.44+(i%3)*.03,t,{k:i%3,ph:foulee(d,.44)+i*1.9,still:d<=0,out:true,vide:true,fume:0,gris:.32,P:{lean:.1,k:0,g:[-20,-36]}})}),perso:c=>{
   REV.forEach((V,i)=>{const s=pv(V.y)*1.18,P=suite(V.T,lt),u=lt-O.part[i],d=u<=0?0:58*(u<.6?u*u/1.2:u-.3),tour=V.f?sm(w(lt,3.55,4.05)):1,x=V.x-d,y=V.y-(V.y>452?3:0)*sm(w(u,0,1.5)),mv=d>0,q=Math.sin(foulee(d,s)*2);if(mv){P.lean+=.03*q;P.g=[P.g[0]+3*q,P.g[1]]}P.lean+=.015*Math.sin(t*1.9+i);
     const o={k:V.k,still:!mv,ph:foulee(d,s),out:true,vide:true,fume:0,tete:P.te,yeux:lt<[.9,.4,1.6][i]?0:1,P};
     /* il se retourne en passant par le dos : jamais un corps écrasé */
@@ -158,23 +150,23 @@ outro[1]=(p,t,lt,st,c)=>{const O=CT.o2;monteCadre(c,TEL.o2,()=>{cam(c,[[0,2.05,6
   veil(c,VX,'idle',t);c.restore()});nuit(c,.2*(1-sm(p*1.6)));chaud(c,.07*sm(p));c.save();c.globalAlpha=.4;DEC.front(c);c.restore()};
 
 /* outro 3 · la lumière grimpe la tour, la caméra monte avec elle ; puis une étincelle court et allume le cercle, bougie après bougie */
-outro[2]=(p,t,lt,st,c)=>{const O=CT.o3,up=Math.pow(sm(w(lt,...O.mont)),.9),N=O.n,b=sm((up-.7)/.3),[T0,DT]=O.cercle,fin=T0+N*DT;let tot=0;
+outro[2]=(p,t,lt,st,c)=>FS.tour(c,lt,u=>montee(u,t,c));
+function montee(lt,t,c){const O=CT.o3,up=Math.pow(sm(w(lt,...O.mont)),.9),N=O.n,b=sm((up-.7)/.3),[T0,DT]=O.cercle,fin=T0+N*DT;let tot=0;
   const pos=i=>{const a=i/N*TAU+Math.PI*.5;return[TX+Math.cos(a)*O.rx,O.cy+Math.sin(a)*O.ry,Math.sin(a)]},al=i=>sm(w(lt,T0+i*DT,T0+i*DT+.22));
   const cand=(c,i)=>{const [x,y]=pos(i),u=al(i),z=lt-T0-i*DT;c.save();c.translate(x,y);c.scale(1.45,1.45);el(c,-2,0,6,1.6,'rgba(8,26,34,.4)');c.fillStyle='#cbb98c';c.fillRect(-2.4,-9,4.8,9);c.fillStyle='#efe3bd';c.fillRect(-1,-8.4,2,8);if(u>0){const f_=1+.7*bmp(z,.1,.4);lum(c,0,-13,17*f_,.5*u*f_);DV.flamme(c,0,-9,11*u*f_,t,i)}c.restore()};
   const court=(c,av)=>{const v=(lt-T0)/DT;if(v<-1||v>N)return;const q=pos(v);if((q[2]>=0)!==av)return;for(let j=6;j>=0;j--){const e=pos(v-j*.16);c.globalAlpha=1-j/7;el(c,e[0],e[1]-16-Math.abs(Math.sin(v*Math.PI))*5,2.6-j*.3,2.6-j*.3,j?'#ffcf7a':'#fffbe0')}c.globalAlpha=1;lum(c,q[0],q[1]-16,22,.8)};
   for(let i=0;i<N;i++)tot+=al(i)/N;
-  cam(c,[[0,1.95,TX+10,392],[.6,1.95,TX+6,388],[2.55,1.75,TX,165],[2.95,1.7,TX,160],[4.1,1.3,455,318],[6,1.2,458,300]],lt);
-  scene(c,t,{nappes:[napL(1),['nC',TX,444,250,36,['rgba(255,206,122,.34)','rgba(248,184,108,.24)','rgba(226,156,96,.13)'],tot]],back:c=>{for(let i=0;i<N;i++)if(pos(i)[2]<0)cand(c,i);court(c,false)},baie:c=>{monte(c,up,t);baie(c,b*(1+.25*bmp(lt-T0+.05,.1,.8)))}});
+  scene(c,t,{lieu:ABIME,nappes:[napL(1),['nC',TX,444,250,36,['rgba(255,206,122,.34)','rgba(248,184,108,.24)','rgba(226,156,96,.13)'],tot]],back:c=>{for(let i=0;i<N;i++)if(pos(i)[2]<0)cand(c,i);court(c,false)},baie:c=>{monte(c,up,t);baie(c,b*(1+.25*bmp(lt-T0+.05,.1,.8)))}});
   /* le front de lumière soulève feuilles et poussière d'or le long de la pierre */
   if(up>0&&up<1){const yT=lerp(436,72,up),q=rn(5);for(let i=0;i<14;i++){const v=(lt*1.3+q())%1;c.globalAlpha=(1-v)*.9;el(c,TX+(q()-.5)*140,yT+10-v*46+q()*16,1.6,1.6,i%3?'#ffd98e':'#fff3c4')}c.globalAlpha=1}
   for(let i=0;i<N;i++)if(pos(i)[2]>=0)cand(c,i);court(c,true);
   const rr=w(lt,fin,fin+1.1);if(rr>0&&rr<1){onde(c,TX,O.cy,O.rx*(1+rr*.5),'255,222,150',.7*(1-rr),2.2,O.ry/O.rx);const q=rn(8);for(let i=0;i<22;i++){const a=q()*TAU,h=q();c.globalAlpha=1-rr;el(c,TX+Math.cos(a)*O.rx*(1+rr*.12),O.cy+Math.sin(a)*O.ry-rr*(30+60*h),1.6,1.6,'#ffd98e')}c.globalAlpha=1}
-  lanterne(c,1,t);c.restore();nuit(c,.1*(1-up));DEC.front(c)};
+  lanterne(c,1,t);return up}
 
 /* outro 4 · la cloche sonne à toute volée, la poussière tombe, les oiseaux partent ; le Sonneur s'arrête, écoute, et répond */
 outro[3]=(p,t,lt,st,c)=>{const O=CT.o4,bell=[TX,TP(TX,-140)[1]];cam(c,[[0,2.7,TX,140],[.88,2.9,TX,138],[1.02,2.66,TX,141],[2,2.6,TX+6,144],[3.9,1.75,650,320],[4.6,1.9,706,376],[7,2.15,716,396]],lt);
   let ec=0;O.glas.forEach(n=>{const d=lt-n;if(d>0&&d<O.duree)ec=Math.max(ec,1-d/O.duree)});
-  scene(c,t,{noSonneur:true,nappes:[napL(1)],baie:c=>{monte(c,1,t);baie(c,.8+.2*ec)}});lanterne(c,1,t);DEC.ringBell(O.glas.map(n=>lt-n));
+  scene(c,t,{lieu:ABIME,noSonneur:true,nappes:[napL(1)],baie:c=>{monte(c,1,t);baie(c,.8+.2*ec)}});lanterne(c,1,t);DEC.ringBell(O.glas.map(n=>lt-n));
   O.glas.forEach((n,j)=>{const d=lt-n;eclat(c,TX-14,bell[1]+36,d-.03,7,['#7f8c74','#4d6a3a','#c9a869'],70,104+j,bell[1]+230);if(d>0&&d<2.2){const b=d/2.2;for(let i=0;i<3;i++)onde(c,bell[0],bell[1],30+av(b)*(230+i*40)-i*22,'255,230,166',(1-b)*(.7-i*.18),2.8*(1-b)+.5-i*.1,.92)}});
   /* oiseaux surpris par le premier coup */
   {const u=lt-O.oiseaux;if(u>0&&u<2.6){const q=rn(23);for(let i=0;i<7;i++){const a=q(),b=q(),e=q(),v=u-a*.18;if(v<=0)continue;const x=TX+(a-.5)*70+(b-.35)*230*v,y=bell[1]-34-v*(70+50*e)+Math.sin(v*5+i)*5,z=3.6+2.4*e,h=Math.sin(v*19+i*2)*z*.9;c.strokeStyle='#0d1f26';c.lineWidth=1.5;c.lineCap='round';c.beginPath();c.moveTo(x-z*1.5,y-h);c.quadraticCurveTo(x-z*.5,y-h*.5-1,x,y);c.quadraticCurveTo(x+z*.5,y-h*.5-1,x+z*1.5,y-h);c.stroke()}}}
@@ -275,7 +267,7 @@ outro[5]=(p,t,lt,st,c)=>{LB.nextCard(c,lt,{n:4,name:'Frostbound',col:LB.CH_COL[4
      ["Far to the north, in a land the cold has cut off from the world, another tower is failing. No one climbs it to keep watch anymore. People have forgotten why it stands there.","Loin au nord, dans une contrée que le froid a coupée du monde, une autre tour faiblit. Plus personne ne monte la garder. On a oublié pourquoi elle est là."],
      ['Chapter IV · Frostbound. To be continued.','Chapitre IV · Frostbound. À suivre.']]};
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
-  return{
+  return{plan3:FS.plan,
     intro:LB.cine.create({key:'intro',scenes:mkScenes('intro',intro)}),
     outro:LB.cine.create({tale:'outro',scenes:mkScenes('outro',outro)})}   /* tale : « Toute l'histoire » (shared/js/31-feats.js), l'outro n'a pas de clé de vue */
 })();

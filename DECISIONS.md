@@ -216,4 +216,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Cour d'entraînement : bouton d'action rond au doigt, gestes rangés derrière un bouton sur téléphone · docs/decisions/2026-12-24-cour-bouton-action.md
 - 2026-12-24 · Chapitre I plus spectaculaire : seconde vie, fin de la Fonderie, repos vivants, décor marqué, intro reliée au pont, villages de l'outro · docs/decisions/2026-12-24-c1-spectacle.md
 - 2026-12-24 · Chapitre IV : entrées, fins, films et Grand Blanc refaits en spectaculaire, quatre grands contres sans foudre, décor qui garde la marque des chocs · docs/decisions/2026-12-24-c4-spectacle.md
+- 2026-12-25 : C3 plus spectaculaire, huit scènes, décor qui garde les coups, arbres en plus au Difficile : `docs/decisions/2026-12-25-c3-spectacle.md`
 - 2026-12-25 · Chapitre II : réveils de rage de la Voix, de l'Ancien et du Phare, intro et outro plus vivantes ; la rouille n'est soufflée que du côté du Veilleur · docs/decisions/2026-12-25-c2-reveils-films.md
