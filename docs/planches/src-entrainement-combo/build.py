@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """« Entraîne-toi » dans la cour (planche) : le vrai hub (site/index.html) avec le combo glissé dedans. Rien n'entre dans le jeu avant validation.
-Usage : python3 build.py [sortie.html]   (sans sortie : hub.html seul, pour les vérifications). Avant : python3 build/build_site.py"""
+Usage : python3 build.py [sortie.html]   (sans sortie : hub.html seul, pour les vérifications). Se construit sur le site d'avant ce lot (commit 4a00214) : le combo est maintenant dans le jeu."""
 import sys,pathlib,base64,gzip,re
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2]
 rd=lambda p:p.read_text(encoding='utf-8')
