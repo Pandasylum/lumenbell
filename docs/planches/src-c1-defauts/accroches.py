@@ -30,8 +30,17 @@
 ("const lim=t<T.monte+.38;","const lim=t<T.monte+.38;AV.axe=[Wd(p.H),Wd(o.far)];"),
 ("x.lineWidth=74+e;x.strokeStyle='#000';x.beginPath();x.moveTo(a[0]-8,a[1]+80);x.lineTo(a[0]-8,a[1]+14);","x.lineWidth=(AV.on?60:74)+e;x.strokeStyle='#000';x.beginPath();if(AV.on&&e<30)x.moveTo(a[0]-26,a[1]+30);else{x.moveTo(a[0]-8,a[1]+80);x.lineTo(a[0]-8,a[1]+14)}"),
 ("function enduit(x,O,f,t){if(f>=1.35)return;","function enduit(x,O,f,t){if(f>=1.35)return;if(AV.on)return AV.enduit(x,O,f,t);"),
-("&&p.Y<L+250){const w=t<T.monte+.1?26:96,","&&p.Y<L+250){if(AV.on)AV.pied(c,Wd(o.far)[0]-12,L-2,t-T.sort,t);const w=t<T.monte+.1?26:96,"),
+("&&p.Y<L+250){const w=t<T.monte+.1?26:96,","&&p.Y<L+250){if(AV.on){const q=ez((t-T.monte)/.45);c.save();AV.lac(c);AV.pied(c,lerp(Wd(o.far)[0]-20,O[0]-6,q),L-2,t-T.sort,t,1+.75*q,(t-T.bond+.02)/.12);c.restore()}const w=AV.on?0:t<T.monte+.1?26:96,"),
+("gerbeL(c,470,L+6,u/.75,140,230,2,t,.6);gerbeL(c,520,L+10,(u-.06)/.8,190,100,4,t,.5);","if(AV.on)AV.arrache(c,u,t,T.ouvre-T.bond,X0);else{gerbeL(c,470,L+6,u/.75,140,230,2,t,.6);gerbeL(c,520,L+10,(u-.06)/.8,190,100,4,t,.5)}"),
 ("o.lan==null?1:o.lan,o.x==null?PX:o.x);BRD.front(t,c)","o.lan==null?1:o.lan,o.x==null?PX:o.x);AV.creuxSol&&AV.creuxSol(c);BRD.front(t,c)"),
+#    le premier plan de lave, ses gerbes et ses coulures
+("{gerbeL,gouttes,rides}=FONDE,L=QLAKE","{gouttes}=FONDE,rides=(c,...a)=>{c.save();if(AV.on)AV.lac(c);FONDE.rides(c,...a);c.restore()},gerbeL=(...a)=>AV.on?AV.gerbe(...a):FONDE.gerbeL(...a),L=QLAKE"),
+("if(a[1]<L-10)X.coulee(","if(AV.on){if(a[1]<L-10&&i!==2&&i!==5)AV.coulure(c,a,w,t,i,(1-e)*ez((t-T.monte-.1)/.3))}else if(a[1]<L-10)X.coulee("),
+(" ondul(c,t,ez((t-TA-.15)/.35),60*ez((t-T.monte-.25)/.5));"," if(!AV.on)ondul(c,t,ez((t-TA-.15)/.35),60*ez((t-T.monte-.25)/.5));"),
+(" if(t<T.sort+.1){const a=ez((t-TA-.1)/.3);"," if(AV.on&&t<T.sort+.3){const a=ez((t-TA-.1)/.3);[T.lueur+.05,T.lueur+.5].forEach((b,i)=>{if(t>b)rides(c,lerp(690,366,ez((b-T.lueur)/(T.sort-T.lueur-.02))),t-b,.4)});AV.bosse(c,nx+16*ez((t-T.sort+.3)/.3),t,bat,a*(1-ez((t-T.sort-.02)/.2)),ez((t-T.sort+.25)/.25))}else if(t<T.sort+.1){const a=ez((t-TA-.1)/.3);"),
+# la neige du Clocher tombe dans le lieu : la caméra la porte, un peu plus vite que le sol, au lieu de la laisser collée à l'écran
+("BEL3.neige(c,tm);BEL3.vig(c);\n if(nuit>0)","if(AV.on)AV.flocons(c,tm,k,SEC,t);else BEL3.neige(c,tm);BEL3.vig(c);\n if(nuit>0)"),
+("  c.restore();BEL3.neige(c,tm);BEL3.vig(c);\n  cadreFin","  c.restore();if(AV.on)AV.flocons(c,tm,reduce?{z:1,x:480,y:270}:CAM(t),SEC,t);else BEL3.neige(c,tm);BEL3.vig(c);\n  cadreFin"),
 # 9. les mains de l'intro
 ("p.dos=DEF.ailes(C4B,lt,{x:34,y:-238,k:.86});","p.dos=DEF.ailes(C4B,lt,{x:34,y:-238,k:.86});const EM={CX,DECK,CS:CS_,A4,ZH,ZN,p};if(AV.on&&!devant)p.ry+=AV.creux(lt,A4);"),
 ("c.globalAlpha=1;if(!devant)d()}});","c.globalAlpha=1;if(!devant&&!(AV.on&&lt<A4.hisse-.1))d();AV.on&&AV.mains(c,lt,t,EM,0)}});"),

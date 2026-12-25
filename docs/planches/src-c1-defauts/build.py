@@ -6,7 +6,7 @@ from pathlib import Path
 H=Path(__file__).resolve().parent;R=H.parents[2];rd=lambda f:(H/f).read_text(encoding='utf-8')
 PRE="<script>/* horloge de la planche */window.__p0=performance.now.bind(performance);window.__t=1e6;performance.now=()=>window.__t;window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;try{localStorage.setItem('lb-lang','fr')}catch(e){}for(const t of ['resize','orientationchange'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);for(const t of ['keydown','keyup','pointerdown','touchstart','mousedown'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true)</script>"
 F='LB.loop.add(frame);\n})();'
-SCENES=['outils.js','casse.js','saut.js','fissures.js','lave.js','tour.js','intro.js','page1.js','barre.js']
+SCENES=['outils.js','casse.js','saut.js','fissures.js','lave.js','premier.js','tour.js','intro.js','page1.js','barre.js']
 s=(R/'site/ch1/index.html').read_text(encoding='utf-8')
 A='const MARQUES_T={';assert s.count(A)==1
 s=s.replace(A,"const AV={on:false,net(){}};\n"+A)
