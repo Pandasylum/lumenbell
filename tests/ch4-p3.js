@@ -22,7 +22,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;if(!Z.dessine)Z.dessine=Z.LB.still.skip;Z.LB.still.skip=o.image?Z.dessine:()=>true;Z.commence(d,true);Z.entre(3);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
-    const barres={easy:'3+5+5',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,fin',seul=process.env.SEUL;
+    const barres={easy:'3+5+5',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,nag,fin'/* le harpon de lumière emporte aussi la nageoire */,seul=process.env.SEUL;
     let r;
     if(!seul||seul==='1'){r=await part({joue:1,image:!process.env.VITE,max:500});dit('sans faute',r,r.mode==='ko'&&(d==='easy'||['4-saut','4-copie','4-mordu','4-libere','4-hiver'].every(k=>r.hf.includes(k)))&&r.perdus===0&&r.barres===barres&&r.bl===bl&&r.trop===0&&r.soins===0&&r.souv>0&&['r3p1','naissance','r1p2','r3p2','lune','r1p3','r3p3'].every(x=>r.tours.includes(x))&&r.tours.includes('r2p2')===(d==='hard')&&r.tours.includes('r2p3')===(d==='hard')&&r.serre>=.9);
       if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(26000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}}
