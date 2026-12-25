@@ -482,7 +482,7 @@ La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à
 | | Français | Anglais |
 |---|---|---|
 | Avant (validé) | « Le Veilleur s'assoit sous la cloche, sa lanterne près de lui. Il attendra celui qui viendra après. » | "The Watcher sits beneath the bell, his lantern beside him. He will wait for whoever comes next." |
-| Après | « Ne pouvant se défaire de son serment, le vieil homme reprend sa place. » | "Unable to cast off his oath, the old man takes his place again." |
+| Après | « Ne pouvant se défaire de son serment, le vieil homme reprend sa place. Mais pour combien de temps ? » | "Unable to cast off his oath, the old man takes his place again. But for how long?" |
 
 Les textes 1 à 4, relus avec ce changement :
 
@@ -496,7 +496,7 @@ Les textes 1 à 4, relus avec ce changement :
 **Ce que cela change dans le lore** :
 - **Le devoir change de camp.** Avant, c'était celui du Veilleur. Maintenant, c'est celui du Premier : nous refermons, et c'est son serment qui le rattache. Le serment des sept est déjà dans le lore, et le ton « Devoir » reste juste.
 - **Personne ne veille plus au sommet.** Le lore dit qu'un Lié ne reste scellé que si un Veilleur veille. Ici, comme en scellant au C6, seul le sceau tient. **[PROPOSÉ]** On garde cette exception : c'est elle qui rend la fin inquiétante, et le mensonge recommence.
-- **Le Premier perdait déjà le contrôle.** Pourquoi tiendrait-il cette fois ? **[PROPOSÉ]** Le blanc des sept passe de notre lanterne au sceau. À l'image seulement : elle redescend jaune.
+- **Le Premier perdait déjà le contrôle.** Rien ne dit qu'il tiendra cette fois, et le texte pose lui-même la question. On n'y répond nulle part, ni en texte ni en image.
 
 ### La fin « briser » : l'ombre sur le monde
 
