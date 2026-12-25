@@ -17,10 +17,12 @@ js/25-egares-corps.js
 js/26-fx.js
 js/26-villageois.js
 js/27-rages.js
+js/27-ronces-feu.js
 js/28-p1-render.js
 js/29-egares-bande.js
 js/29-fin-egares.js
 js/29-contres-rage.js
+js/29-onde-feu.js
 js/29-egares-sorts.js
 js/30-p2-logic.js
 js/34-p2-boss.js

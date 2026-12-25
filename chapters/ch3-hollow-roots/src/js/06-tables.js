@@ -22,7 +22,8 @@ const DG={
 /* RGT : rages du C3, grammaire commune (27-rages.js, planche c3-rages) : annonce du sol = une seule poche de sève qui grandit pendant tell.lead s et crève à l'impact
    (principe du geyser du C1, retour Kevin 14 déc. 2026) ; pale : part de l'annonce après laquelle son cœur pâlit ; grow : la racine ou la ronce jaillit en grow s et culmine pile au coup ;
    voile de nuit [début, plein, levée après le coup du contre] en s depuis le départ de la rage (fail : levée après une rage ratée) ; tangle : décalage de pousse des ronces de la voûte */
-const RGT={tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   /* furrow : sillon de sève de l'ultime P2, du bâton à la racine, de furrow[0] à furrow[1] s avant l'impact (remis le 14 déc. 2026 : « on voyait venir ») */
+const RGT={feu:{r:.66,fin:.8,ecart:.3,descend:.42},   /* ronces de la phase I : le feu prend par le haut (secondes après le départ du contre), l'écart entre ronces, le temps pour descendre */
+  tell:{lead:.45,pale:.66},grow:.12,furrow:[.95,.6],   /* furrow : sillon de sève de l'ultime P2, du bâton à la racine, de furrow[0] à furrow[1] s avant l'impact (remis le 14 déc. 2026 : « on voyait venir ») */
   
   v3:{r1:[.3,1.2,1],r2:[.1,1,1],fin:[.4,1.8,1.2],finK:1.15},   /* v3 : voile de la souche [début, plein, levée après le coup du contre] ; finK : plus noir à l'ultime */
   bell:{r1:.2,r2:.1,fin:.1},   /* la cloche fêlée de la tour (celle de la Procession) sonne une fois à l'entrée des rages de la souche, en s depuis le départ */
@@ -107,7 +108,8 @@ const SP={p1:{
   boule:{pass:[[1.8,2.4]],contact:[4.95],fly:1.65,tenue:{easy:.9,normal:1.05,hard:1.05},trap:3.6},      /* la chaîne passe sur le dôme (tenir, passage), le chef la rappelle vers le haut puis la relance : elle tourne autour du Veilleur, on tient (tenue, avant le contact), elle remplit le vortex, on relâche au contact (sur la berceuse), fly = du lancer au contact ; trap : Relâche piégée (Difficile), un tap entre les deux ; slack : appui au plus tard pa + slack (Boule et Brame) */
   /* Rage 1 « La masse se dresse » (planche c3-rages) : un bras-racine par coup, au pas de PULSE, puis un villageois vill s après le dernier. Temps inchangés.
      arch : [départ sur la masse, courbe (monte devant la lune), pied au sol = x depuis le Veilleur] ; le bras pousse de ti-grow[0] à ti-grow[1], s'abat jusqu'à ti ; les bras plantés font une cage */
-  etreinte:{at:1.35,lead:1,step:.45,n:{easy:2,normal:4,hard:4},vill:1.8,grow:[.95,.25],
+  etreinte:{at:1.35,lead:1,step:.45,n:{easy:2,normal:4,hard:4},vill:1.8,sort:1.25,grow:[.95,.25],   /* sort : le bras crève la terre, secondes avant son coup */
+   
     arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
   /* Rage 2 (Difficile) « La pluie de glands » : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse. Chaque gland se détache de la ramure (from, +dx par gland), monte (up s) puis tombe (down s) sur le bouclier */
   glands:{lead:1,hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:62,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
