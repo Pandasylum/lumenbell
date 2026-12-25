@@ -65,6 +65,16 @@ Kevin : « Vraiment, essaye d'être parfait, j'en ai marre de vérifier de petit
 - I : le bâton de l'esprit ne passe plus devant son visage ; les flammes suivent la vraie lanterne ; les pans du manteau partent de côté.
 - II : la pointe de la lance disparaît dans la plaie, la main est visible sur la hampe, l'esprit se penche hors de la baie sans être coupé ; plaques d'armure et pierres de la voûte redessinées.
 - III : garde de la grande lame redessinée ; le jour sort par le bord de la roue ; les plaques de l'ultime retombent, rebondissent et restent ; la main du géant n'est plus sur le visage de l'esprit.
-- D'une scène à l'autre : l'ultime de la II arrache la barre du géant et la plante là où la fin la reprend ; le vieil homme est déjà assis comme la fin le montre ; l'acier et le verre tombés restent sur la dalle jusqu'à la fin de la phase (II et III).
+- D'une scène à l'autre : l'ultime de la II arrache la barre du géant, qui laboure la dalle et reste plantée là où la fin la reprend ; le vieil homme est déjà assis comme la fin le montre ; l'acier et le verre tombés restent sur la dalle jusqu'à la fin de la phase (II et III).
 - En Difficile, l'ultime garde ce que la rage 2 a pris : la traîne de la cape (I) ; l'épaule, le bas et le tabard (II). Le heaume de la II tient à la rage 2 et cède à l'ultime.
 - Les temps, les cinématiques et la version validée de la phase I ne changent pas. Pas contrôlé : la fluidité sur téléphone, l'accord avec les sons, la sensation en jouant.
+
+## Usure suivie d'une phase à l'autre (25 déc. 2026, 2 h 33 à 2 h 38 UTC)
+
+Kevin, sur les contres du C1 au C4, appliqué au C5 : « Il manque les versions difficile rage 2 », « on dirait un tour de magie », « L'usure des boss doit être propre et de poursuivre », « Une rage 2 (difficile) les blessures se répercute en finish normal si besoin pour permettre la continuité ». À juger.
+
+- Les boutons des rages 2 sont visibles en toute difficulté et passent la planche en Difficile.
+- Rien ne vole seul : la barre du géant laboure la dalle au lieu de voler (II) ; les plaques de l'ultime retombent d'un trait (III).
+- III, rage 1 de Cendre-Argent : la grande lame laisse une fente dans le plastron, gardée jusqu'à l'ultime, où le plastron s'ouvre.
+- En Normal, le heaume de Cendre-Argent se fend à l'ultime et le bâton du vieil homme casse à la rage 1 à deux ; en Difficile, c'est à la rage 2. L'état de fin de phase est le même.
+- II : le vieil homme assis garde sa manche arrachée et le verre fêlé de sa lanterne.
