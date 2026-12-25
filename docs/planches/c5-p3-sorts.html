@@ -4556,10 +4556,10 @@ const pU1=()=>{const A1=3.0,A2=sansFacile(4.35),Ts=sansFacile(5.62),A3=Ts+.47,H0
   if(t>O.to&&t<h)noeud5(c,t,O,X);
   {const d=t-h;CD.bouffee(c,652,HY+6,d-.58,96,30,143,{dur:1,n:16});CD.bouffee(c,566,HY+7,d-2.4,170,36,144,{dur:1.4,n:26})}if(t<=h+2.05)this.chutes(c,t,X);if(brisee()==='ultime1'&&p5cou(t,O))chocCoude(c,t-h,X.Gt(h),0,1)},
  chutes(c,t,X){const d=t-h;if(brisee()==='ultime1')crosseSol(c,d-.02,X.At(h).crosse);for(const [x,y,n,z,o] of chipsU(X.Gt(h)))eclats(c,x,y,d,n,z,o||{dx:-.1,k:1.1})}}};
-/* le point faible : là où la barre et le bâton se croisent. La riposte s'y loge, chauffe le fer et le bois, et court le long des deux armes jusqu'à leurs mains */
-const noeud5=(c,t,O,X)=>{const k=ouvertDe(t,O.tc,O.op,1e3);if(k<=.01)return;const P=CX5(X.G),b=X.G.base,e=X.G.bout,A=X.A,p=t>O.op?.82+.18*Math.sin((t-O.op)*15):.7,V=[[e,.86],[b,.62],...(X.V&&X.V.casse?[]:[[A.crosse,.9]]),[A.main2,.92]];
-  KC5.clarte(c,P[0],P[1],70+90*k,.75*k*p,'255,214,132');V.forEach(([q,l],i)=>{const u=cl(k*1.1)*l,L=[P];for(let j=1;j<=6;j++){const v=j/6;L.push([lp(P[0],q[0],v)+(H2(i*9+j,21)-.5)*7*(j<6),lp(P[1],q[1],v)+(H2(i*9+j,22)-.5)*7*(j<6)])}for(const [w,col] of [[5.4,'#b4581c'],[2.8,'#ffc668'],[1.1,'#fff6da']])LB.fx.brisure(c,L,u,w,col,.2)});
-  KC5.braises(c,P[0],P[1],(t*1.3)%.9,Math.round(12*k),120,151,-PI/2,3,.8);/* la main de l'esprit s'est refermée dessus : on voit la main, plus l'étoile */if(t<O.ts+.4){LB.fx.etoile(c,P[0],P[1],(16+20*k)*p,8,t*1.4,'#fffaf0',.34);LB.fx.etoile(c,P[0],P[1],(8+10*k)*p,6,-t*2,'#ffffff',.5)}};
+/* le point faible : là où la barre et le bâton se croisent. La riposte s'y loge, et rien n'en déborde : un seul point brillant (Kevin, 25 déc. 2026 : « juste laisser le point brillant ») */
+const noeud5=(c,t,O,X)=>{const k=ouvertDe(t,O.tc,O.op,1e3);if(k<=.01)return;const P=CX5(X.G),p=t>O.op?.86+.14*Math.sin((t-O.op)*15):.7,/* la main de l'esprit s'est refermée dessus : on voit la main, plus l'étoile */q=k*(1-S01(t,O.ts+.34,.1));
+  KC5.clarte(c,P[0],P[1],64+74*k,.95*k*p,'255,196,104');if(q>.01){KC5.clarte(c,P[0],P[1],(26+10*k)*p,q,'255,240,200');LB.fx.etoile(c,P[0],P[1],(12+20*q)*p,8,t*1.4,'#ffd98c',.42);LB.fx.etoile(c,P[0],P[1],(8+13*q)*p,8,t*1.4+.39,'#fffaf0',.5)}
+  KC5.braises(c,P[0],P[1],(t*1.3)%.9,Math.round(9*k),80,151,-PI/2,2.2,.7)};
 
 /* ---- naissance ---- il tombe ; le géant le porte sur le lit ; son Lumen passe dans la lanterne vide */
 const NA={prend:2.6,porte:3.7,lit:5.7,pose:6.5,verse:7.5,plein:9.6,leve:10.9,lame:11.7,fin:13.2};
