@@ -42,10 +42,10 @@ const LIEN={
       const G=S.g3,s=G.sg;return s&&!G.passage?s.beats.map(b=>({q:b,k:b.k,g:g(GEST[b.k]),s:G.t0+(b.from!=null?b.from:b.t-(F[b.k]||0)),e:G.t0+b.t,fini:fin(b.res)||!!b.tot})):[]},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.brise?S.brise.t:null,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   /* C6 : les phases I et III sont codées (S.f), la III en trois parties ; la II est encore en blocs gris du modèle (S.serie). Marteler : la page martèle elle-même, il n'y a rien à tenir */
-  ch6:`(()=>{${MUET}LB.scene.joue=()=>false;let mp=0;const saut=()=>{const F=S.f,p=F.p,u=gt-F.t0;return p.bond&&u<p.bond[1]?Math.max(u,p.bond[0])-p.bond[1]:0};return{
+  ch6:`(()=>{${MUET}LB.scene.joue=()=>false;let mp=0;const saut=h=>{const F=S.f,p=F.p,u=gt-F.t0;return p.bond&&u<p.bond[1]&&h>=p.bond[1]?Math.max(u,p.bond[0])-p.bond[1]:0};return{
     neuf(ph,dk){commence(dk,true);const n=Math.floor(ph);if(n>1)entre(n);combat();if(ph>n){partie(ph>3.25?2:1);S.suite=gt+TPS.debut;plan('repos',0)}},
     pas(){gt+=1/60;if(S.f)avanceC(1/60);else GRIS.avance(1/60);const F=S.f,m=F&&F.G&&!F.k&&F.G.find(g=>!g.res&&g.k!=='rien');if(m&&m.k==='mart'&&gt-F.t0>=m.from&&gt-mp>.15&&S.mode==='play'){mp=gt;appuie();relache()}},
-    coups:()=>S.f?(S.f.k||!S.f.G?[]:S.f.G.filter(g=>g.k!=='mart').map(g=>({q:g,k:g.k==='tenir'?S.f.id:g.k,g:{tenir:g.rel?'lacher':'tenir',tap:'tap',saut:'tap'}[g.k]||'rien',s:saut()+S.f.t0+(g.a!=null?g.a:g.t!=null?g.t:g.from),e:saut()+S.f.t0+(g.t!=null?g.t:g.from),fini:!!g.res})))
+    coups:()=>S.f?(S.f.k||!S.f.G?[]:S.f.G.filter(g=>g.k!=='mart').map(g=>({q:g,k:g.k==='tenir'?S.f.id:g.k,g:{tenir:g.rel?'lacher':'tenir',tap:'tap',saut:'tap'}[g.k]||'rien',s:saut(g.a!=null?g.a:g.t!=null?g.t:g.from)+S.f.t0+(g.a!=null?g.a:g.t!=null?g.t:g.from),e:saut(g.t!=null?g.t:g.from)+S.f.t0+(g.t!=null?g.t:g.from),fini:!!g.res})))
       :S.serie?S.serie.coups.map(x=>({q:x,k:x.g==='tap'?'coup':'rang '+S.serie.coups.indexOf(x),g:{hold:'tenir',rel:'lacher'}[x.g]||'tap',s:x.ti,e:x.b||x.ti,fini:!!x.res})):[],
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   modele:`(()=>{${MUET}LB.scene.joue=()=>false;return{

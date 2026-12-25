@@ -20,6 +20,8 @@ une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()){const z
 if(PL.includes(14)){const k=src.indexOf('if(t1<COUPE[14]){'),z=src.indexOf('return}',k);if(k<0||z<0)throw new Error('COUPE[14]');src=src.slice(0,k)+src.slice(z+7);
   for(const x of [".5*choc(t,A,.18)",".98*Math.pow(1-cl((t1-COUPE[14]-.03)/.6),1.6)"])une("voile(c,'#efe0ff',"+x,"voile(c,'#efe0ff',LB.access.voile()*"+x)}
 src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
+// comme au combat : les vrais contreforts du rempart
+une('F.q1=plein(c=>D6.porteFond(c,1))','F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})');
 const LIEU_DE={7:'porte',8:'rempart1',9:'rempart1B',10:'rempart2',12:'dalle',13:'dalle',14:'breche'},US_DE={7:['doyen'],8:['roi1'],9:['roi1B'],10:['roi2'],11:['selle'],12:['terre'],13:['terre','mons'],14:['doyen','terre','mons2']};
 /* ---- secoue l'arbre : une déclaration reste si son nom est cité par ce qui reste (prudent : un homonyme garde tout) ---- */
 const directs=n=>{const L=[];for(const st of n.type==='Program'||n.type==='BlockStatement'?n.body:n.type==='ForStatement'?[n.init]:/^For(Of|In)/.test(n.type)?[n.left]:[])if(st){if(st.type==='VariableDeclaration')L.push(...st.declarations.flatMap(d=>noms(d.id)));else if(st.type==='FunctionDeclaration')L.push(st.id.name)}return L};
@@ -52,7 +54,7 @@ filtre('N',PL);filtre('RESTES',PL.map(k=>LIEU_DE[k]));filtre('USES',PL.flatMap(k
 // P6 : ne cuire que les calques de ces plans
 if(Math.max(...PL)<8){let k=src.indexOf('  F.s0=plein(');src=src.slice(0,k)+src.slice(src.indexOf('\nreturn{V,raccord',k)).replace(/^\n/,'}\n').replace(/^/,'');src=src.replace("Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);",'').replace(";Q.luneR=lune(172)",'')}
 // et, avec plusieurs phases, seulement ceux de la phase jouée (init(n)) : 1 la porte, 2 le rempart, 3 la brèche (vue aussi de la fin de la II)
-if(Math.max(...PL)>=8){une('function init(){Q.aV=','function init(n){Q.aV=');une('  F.q0=plein(','  if(n===1){F.q0=plein(');une(';F.q1=plein(c=>D6.porteFond(c,1));',';F.q1=plein(c=>D6.porteFond(c,1))}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
+if(Math.max(...PL)>=8){une('function init(){Q.aV=','function init(n){Q.aV=');une('  F.q0=plein(','  if(n===1){F.q0=plein(');une(';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});',';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
 const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','voile','S'],txt);
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 const H=`/* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------

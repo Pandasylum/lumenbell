@@ -69,7 +69,7 @@ const recul=(t,L)=>{let x=0;for(const [a,k,d] of L){const u=S01(t,a,d||.45);x-=k
 const souffle=(c,x,d,k,seed,dv)=>onde(c,x,GY+5,d,k,seed,dv);
 function init(n){Q.aV=bande('150,84,255','232,206,255','96,40,200');Q.aR=bande('206,96,214','255,206,240','120,40,170');Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);
   const lune=(R)=>LB.cacheLayer(400,400,c=>LB.vol.lune(c,200,200,R,['#fff4f4','#f0d6e4','#cba6cf','#8f6cab'],9),{jet:true,k:2});Q.lune=lune(150);Q.luneR=lune(172);
-  if(n===1){F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>D6.porteFond(c,1))}
+  if(n===1){F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}
   if(n===2){F.s0=plein(c=>D6.rempFond(c,0),1);F.s1=plein(c=>D6.rempFond(c,1));F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=plein(c=>D6.brFond(c,1));
   /* premiers plans */
   mk('arc',420,640,30,20,3,c=>{c.fillStyle='#07040f';c.fill(new Path2D('M-40 -40L120 -40Q96 60 104 200L92 330L118 460L96 640L-40 640Z'));brise(c,[[118,-30],[100,70],[106,200],[94,330],[118,460],[98,620]],T('etole',.6,.55),4);for(const y of [120,250,400])brise(c,[[-20,y],[96,y+8]],T('etole',.3,.4),3)});

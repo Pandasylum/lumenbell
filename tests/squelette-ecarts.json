@@ -43,8 +43,6 @@
    "phase3 traces": 1462
   },
   "avis": {
-   "contour 33-contres-ancien-rages.js": 2,
-   "contour 33-contres-ancien.js": 7,
    "contour 39-voix-sorts.js": 2,
    "contour 52-fx.js": 2
   }
@@ -70,11 +68,6 @@
    "phase3 calques": 41,
    "phase3 mpx": 6,
    "phase3 traces": 1050
-  },
-  "avis": {
-   "contour 29-contres-muret.js": 1,
-   "contour 29-contres-rages.js": 1,
-   "contour 29-contres-ultimes.js": 1
   }
  },
  "ch4": {
@@ -90,9 +83,18 @@
    "phase1 traces": 1085
   },
   "avis": {
-   "contour 26-p1-sorts.js": 1,
-   "contour 37-contres-rage.js": 1,
-   "contour 39-contres-sentinelle.js": 1
+   "contour 26-p1-sorts.js": 1
+  }
+ },
+ "sons": {
+  "rangement": {},
+  "fichiers": {
+   "cri-chute queue muette": 0.58,
+   "foret-vent long": 7,
+   "fusion-egares long": 5.39,
+   "matin long": 7,
+   "vent-froid long": 7,
+   "voix-dernier trop fort": 94.9
   }
  },
  "ch6": {
@@ -108,17 +110,6 @@
   },
   "avis": {
    "demi-tour 16-muraille.js": 1
-  }
- },
- "sons": {
-  "rangement": {},
-  "fichiers": {
-   "cri-chute queue muette": 0.58,
-   "foret-vent long": 7,
-   "fusion-egares long": 5.39,
-   "matin long": 7,
-   "vent-froid long": 7,
-   "voix-dernier trop fort": 94.9
   }
  }
 }
