@@ -18,7 +18,7 @@ Comment lire :
 |---|---|---|
 | 1 | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. |
 | 2 | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
-| 3 | La jauge de l'Umbryn à deux | « rien ne bouge » : le désespoir affiché. « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » |
+| 3 | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
 | 4 | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : on reprend à la partie 3. « Je pars comme ça pour le moment. » |
 | 5 | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. |
 
@@ -29,7 +29,6 @@ Comment lire :
 | 17 | Valides-tu les textes du choix ? | Ta phrase pour la cloche, les deux de la Direction, et le dernier texte de la fin « cloche » réécrit (parties 10 et 11). Une réserve sur la lanterne : pas « ni gardien ». | Dans la fin « porter » déjà validée, le Veilleur prend la place du Premier sous la cloche. Il devient donc le gardien. |
 | 18 | Les PV du Veilleur remontent-ils entre les parties 1 et 2 ? | Oui : le Premier nous rend notre lumière en se relevant. | Les autres chapitres ne soignent pas entre deux parties. Mais ici, perdre la 2 renvoie à la 1 : en Difficile, ce serait 24 PV, quatre rages et deux ultimes avec 3 PV. |
 | 19 | La partie 3 est-elle la même dans les trois difficultés ? | Mêmes huit coups, même mise en scène, mêmes annonces longues. On garde les fenêtres et les PV de chaque difficulté. | Tout égaliser contredit la règle commune et rendrait le Facile plus dur qu'ailleurs. Ce sont les annonces longues qui la rendent douce. |
-| 20 | La jauge à deux : figée dès le départ, ou un faux espoir ? | Au tout premier contre, elle descend puis se remplit aussitôt. Ensuite, plus rien ne bouge. | Une jauge figée dès le début peut passer pour un bug. Mais ton mot est « rien ne bouge » : à toi de dire. |
 | 21 | Combien de pièges ? | Cinq, un entre deux tableaux. Trois en Facile. | Onze épreuves sans soin, puis tout à refaire : assez long. |
 | 22 | En Difficile, que veut dire « les anciens Veilleurs jouent leurs sorts de Difficile » dans la montée ? | Le jeu tire dans leurs **rages du Difficile** (la rage 2) quand elles existent. Aucun geste ajouté. | Les sorts de la montée viennent des rages et ultimes, et ta règle dit qu'un geste de Difficile ne s'ajoute jamais là. |
 
@@ -297,18 +296,23 @@ Trois points à corriger dans cette base, le jour des planches :
 - « En 2 des attaques à lui avec le blanc qui nous protègent et les contres en duo », avec sa rage et son ultime.
 - Les deux esprits combattent côte à côte. À la fin, le sien s'éteint.
 - PV : 10 en Normal, 12 en Difficile, donc 6 en Facile. Rien ne blesse l'Umbryn.
-- La jauge **ne bouge pas**. On tape, rien ne se passe : c'est le désespoir affiché. Ce sont les images qui montrent qu'on avance.
+- La jauge est normale : elle descend à chaque contre. **À deux, on y croit, on est en train de gagner.**
+- **La bascule** : elle arrive à zéro, puis se remplit d'un coup, en entier. Le Premier se met devant nous et tombe.
 
-**[PROPOSÉ] Comment ça tient :**
-- Le faux espoir du premier contre (n° 20), puis plus rien.
-- Les 10 PV existent toujours, mais cachés : le jeu les compte pour savoir quand lancer la rage et l'ultime. Les repères de rage disparaissent de la jauge, sinon ils promettraient quelque chose de faux.
-- Chaque contre doit donc **se voir dans la salle**, sans exception : un fil casse, une main lâche la margelle, une pierre de l'arche tombe, l'esprit du Premier pâlit. Sans cela, le joueur croira qu'il rate.
-- Le choc garde son son et sa secousse. Le coup porte ; c'est l'Umbryn qui s'en moque.
-- Après chaque rage, une de ses mains ne revient plus. Sur lui : aucune plaie, jamais.
+**[PROPOSÉ] Pour que l'espoir soit crédible :**
+- PV, repères de rage et ultime habituels sur la jauge (tableau plus bas). Rien n'annonce le piège.
+- Les contres se voient dans la salle, pas sur lui : un fil casse, une main lâche la margelle, l'esprit du Premier pâlit. Après chaque rage, une de ses mains ne revient plus. Aucune plaie, jamais : l'indice est là pour qui regarde bien.
+
+**[PROPOSÉ] La bascule, seconde par seconde :**
+1. Le contre de l'ultime, les deux esprits ensemble, vide la jauge. Le son de la victoire commence.
+2. Une seconde de silence. L'Umbryn ne tombe pas.
+3. La jauge se remplit d'un trait, sans repère de rage.
+4. Il frappe. Le joueur n'a rien à faire et ne perd aucun PV : ce n'est pas une faute. Le Premier lâche la dernière chaîne pour nous couvrir, et tombe. Son esprit s'éteint.
+5. La chaîne cède, l'Umbryn sort tout entier. La partie 3 commence sans coupure.
 
 **[PROPOSÉ] Comment on joue à deux.** Le Premier prend le premier choc, le joueur finit toujours le geste. S'il ne fait rien, le dôme blanc cède et le coup passe : 1 PV. Sans cette règle, le joueur regarderait un autre se battre.
 
-**[PROPOSÉ] La dernière chaîne.** Sur la planche validée, un bras de l'Umbryn est encore pris dans une dernière chaîne. Pendant toute la partie, c'est le Premier qui la tient d'une main ; de l'autre, il nous couvre. À l'ultime, il doit choisir : il lâche la chaîne pour se mettre devant nous. Elle cède, l'Umbryn sort tout entier. Tout le passage à la partie 3 vient de ce geste.
+**[PROPOSÉ] La dernière chaîne.** Sur la planche validée, un bras de l'Umbryn est encore pris dans une dernière chaîne. Pendant toute la partie, c'est le Premier qui la tient d'une main ; de l'autre, il nous couvre. À la bascule, il doit choisir : il lâche la chaîne pour se mettre devant nous. Elle cède, l'Umbryn sort tout entier. Tout le passage à la partie 3 vient de ce geste.
 
 Les chaînes, une fois pour toutes :
 
@@ -327,7 +331,7 @@ Les chaînes, une fois pour toutes :
 | La nuée de fils | elle fond sur nous, il la retient, des fils passent | bloquer, un par un |
 | Les pantins | des ombres nous encerclent, dos à dos avec lui | bloquer, bloquer, tenir |
 | Rage | il arrache l'arche et la lune se ferme ; il ne reste que nos deux lanternes | à dessiner |
-| Ultime | il vise le héros, le Premier se met devant | tenir ; contre : les deux esprits ensemble, puis le sien s'éteint |
+| Ultime | il nous vise tous les deux, dos à dos sous les deux dômes | tenir ; contre : les deux esprits ensemble, la jauge tombe à zéro |
 
 Trois points à corriger, le jour des planches :
 - **Les pantins ne peuvent pas être les six anciens Veilleurs.** On vient de les délivrer, et ils reviennent nous aider juste après. Plutôt nos deux ombres à nous, celle du Premier et la nôtre, décollées du sol.
@@ -355,12 +359,15 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 **[DÉCIDÉ]**
 - « pas trop dur », « absolute cinéma » : on enchaîne tout jusqu'à un combat de géant, spectaculaire plus que difficile.
 - « c'est juste resister » : l'Umbryn n'a pas de PV. **Huit coups.**
+- **La jauge est pleine et ne bouge pas.** On tape, rien ne se passe : le désespoir affiché. Seules les couleurs montrent qu'on avance. Au huitième coup, elle se fissure et disparaît.
 - « chaque coup seront destructeur, et à chaque attaque, une couleur arrive renforcer la notre, changeant sa couleur, la ramenant au blanc. L'aide des anciens veilleurs. »
 - Du premier au septième : du Colosse au Dragon, puis le Premier. À chaque coup, un Veilleur pose la main sur notre esprit, sa couleur y entre et y reste. L'esprit grandit et encaisse mieux.
 - Chaque attaque demande le geste appris contre le boss qui vient aider.
 - Au septième, la lanterne devient blanche. Au huitième, le coup de l'Umbryn, rien ne casse : un seul appui, la lumière l'arrête net.
 - La grande cloche flotte, ses chaînes rompues pendent. L'œil aspire les débris, les cloches les repoussent (planche validée).
 - Les Veilleurs des tours perdues viennent aussi. Seules leurs cloches restent muettes.
+
+**[PROPOSÉ] Où l'on tape :** après chaque geste réussi, notre esprit rend le coup. Le choc a son poids et son son, la jauge tremble, mais ne perd rien. Puis la couleur arrive : c'est elle, la vraie récompense. Le joueur voit ainsi que son geste était bon, même si la jauge dit non. Au huitième, elle ne se vide pas, elle se brise : on ne l'a pas battu, on a cessé de jouer à ce jeu-là.
 
 **[PROPOSÉ]** Le détail, à dessiner. L'annonce est toujours la même : son œil se tourne vers ce qui va frapper, le geste s'arme, et le premier son est celui du chapitre d'origine.
 
@@ -377,14 +384,14 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 
 - **Percer au coup 5** ouvre sa main, il lâche. Il n'est pas blessé. Même chose pour la boule du coup 3 : l'œil se ferme un instant, sans trace.
 - **Le coup 7 est tenir** parce que le Premier est celui qui a dit le premier « je tiendrai » (lore).
-- **Le septième coup** (n° 13) : le Premier est couché sur notre dalle, la seule qui reste, depuis l'ultime. Il lève la main et donne sa lumière. Sa lanterne baisse, sans s'éteindre : il reste vivant dans les trois fins.
+- **Le septième coup** (n° 13) : le Premier est couché sur notre dalle, la seule qui reste, depuis la bascule. Il lève la main et donne sa lumière. Sa lanterne baisse, sans s'éteindre : il reste vivant dans les trois fins.
 - **La huitième ligne [DÉCIDÉ]** : sur la grande cloche sont gravés sept noms et une huitième ligne effacée, celle de l'Umbryn. C'est le grand indice du chapitre, et le huitième coup est le sien. **[PROPOSÉ]** La cloche tourne lentement pendant la partie : à chaque coup, un nom s'éclaire. Au huitième, la lumière passe sur la ligne effacée. Aucun texte ne l'explique, aucun zoom en combat. Les noms restent illisibles, comme l'anneau du Colosse.
 - **Le blanc arrive par étapes.** Chaque couleur éclate, puis reste comme une veine dans l'esprit, qui s'éclaircit. Le dôme garde ses couleurs habituelles, pour que la fatigue reste lisible.
 - **Raté** : 1 PV au Veilleur. Le fantôme attend, la couleur ne vient pas, la même attaque revient. Il faut donc réussir les huit. La pièce du décor casse au premier passage, réussi ou raté ; la reprise n'en casse pas d'autre.
 - **Le rythme du cinéma** : aucune coupure, aucun écran entre la partie 2, les huit coups et le choix. Gestes larges, un seul danger à la fois, une vraie respiration après chaque couleur. Aucun coup ne s'enchaîne avec le suivant avant que le joueur ait vu ce qu'il vient de gagner.
 - **Coup 8 raté** : même règle. L'attaque se lit plus longtemps que les autres : c'est une récompense, pas un piège.
 - **Facile, Normal, Difficile** (n° 19) : huit coups partout, on ne retire pas un Veilleur. Seules changent les fenêtres, la durée des tenirs, le nombre d'appuis pour marteler (4 / 6 / 8) et les PV du Veilleur (6 / 4 / 3). Pas de mécanique de plus en Difficile.
-- **Défaite 3 [DÉCIDÉ]** : reprise au premier coup de cette partie. Le décor et la lanterne jaune reviennent à cet instant. Texte validé : « La dernière lueur disparaît, et les cloches se taisent. »
+- **Défaite 3 [DÉCIDÉ]** : reprise au premier coup de cette partie, jauge pleine, sans rejouer la bascule. Le décor et la lanterne jaune reviennent à cet instant. Texte validé : « La dernière lueur disparaît, et les cloches se taisent. »
 
 ## 10. Le choix
 
@@ -571,7 +578,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 | Fin II | un genou à terre, ses mains ne lui obéissent plus | **[PROPOSÉ]** |
 | Entrée III | la grande cloche sonne seule, la possession | **[DÉCIDÉ]**, planche de la possession |
 | Partie 1 à 2 | les fils tombent, il se relève et saisit la dernière chaîne | **[PROPOSÉ]** |
-| Partie 2 à 3 | il lâche la chaîne pour nous couvrir, l'Umbryn sort, la lune devient son œil | **[DÉCIDÉ]** pour la sortie et l'œil, **[PROPOSÉ]** pour le geste du Premier |
+| Partie 2 à 3, la bascule | la jauge à zéro se remplit d'un coup ; le Premier se met devant nous et tombe ; l'Umbryn sort, la lune devient son œil | **[DÉCIDÉ]**, **[PROPOSÉ]** pour la chaîne qu'il lâche |
 | Coup 8 au choix | la lumière tient, tout s'arrête | **[PROPOSÉ]** |
 
 À corriger sur la planche de la forme finale : la lanterne du Veilleur y est déjà blanche en arrivant. Avec les huit coups, elle doit arriver jaune et ne blanchir qu'au septième.
@@ -580,7 +587,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 
 **[PROPOSÉ]** L'ordre que la Direction t'a proposé (dessins communs, puis les phases en parallèle, puis les cinématiques), avec un changement. Les phases ne peuvent pas toutes se dessiner en parallèle : la partie 1 de la phase III reprend les attaques de la phase II, et la partie 3 reprend les fantômes de la phase I.
 
-1. **Tes réponses** aux points 17 à 22, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
+1. **Tes réponses** aux points 17, 18, 19, 21 et 22, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
 2. **Dessins communs** : fantômes et géants en ombre, pièges de l'escalier, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
 3. **Un essai de fluidité sur le Redmi**, avec la forme finale et l'esprit ensemble. Les dessins du C7 coûtent de 14 à 57 ms par image pour l'Umbryn et jusqu'à 100 ms pour la salle et le Premier (serveur sans carte graphique, notes du projet). Rien n'est mesuré sur téléphone. Mieux vaut le savoir avant de tout dessiner.
 4. **Phase I et phase II**, en parallèle.
