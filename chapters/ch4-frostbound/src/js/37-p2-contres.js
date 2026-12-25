@@ -1,5 +1,5 @@
 /* ---------- NS2 : les contres de la Sentinelle et la matière de ses ombres (planche docs/planches/c4-sorts.html, matières : FEU4, 12-feu.js) ----------
-   Cinq contres, chacun sa matière et son choc ; la foudre des rages reste celle de la série (LB.foudre). Sorts de glace et signes : 36-p2-sorts.js. */
+   Cinq contres, chacun sa matière et son choc ; ceux des rages : 39-contres-sentinelle.js et 37-contres-rage.js. Sorts de glace et signes : 36-p2-sorts.js. */
 const NS2=(()=>{const N=FEU4,sin=Math.sin,cos=Math.cos,S01=O2.S01,PI=Math.PI,Sl=VY+8;
 /* la cuirasse où le feu est entré : cassures blanches, puis rouges, flammes qui restent, vapeur de la glace */
 function plaie(c,p,e,o){N.balafre(c,p[0],p[1],e,{R:o.R||52,n:o.n||5,seed:o.seed,vie:1,dir:o.dir});N.accroche(c,o.fl||[[p[0]-10,p[1]+10,34],[p[0]+8,p[1]+4,42],[p[0]+22,p[1]+14,28]],gt,es((e-.06)/.14)*(1-es((e-.55)/.4)),o.seed);

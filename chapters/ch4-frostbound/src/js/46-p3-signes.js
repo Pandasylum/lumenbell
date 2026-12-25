@@ -6,7 +6,6 @@ const SH=[VX+82,HY-76];
 const W_={moon:1,mx:LM.x,my:LM.y,ms:LM.s,mr:0,bites:0,crack:0,dark:0,adv:0,under:null};
 const wReset=()=>Object.assign(W_,{moon:1,mx:LM.x,my:LM.y,ms:LM.s,mr:0,bites:0,crack:0,dark:0,adv:0,under:null,vx:0,vy:0,bel:1});
 const BITES=[[-116,-34,58],[-56,-72,56],[-62,14,58]];
-const MCR=(()=>{const r=rn(77),L=[];for(let k=0;k<7;k++){const h=-1.15+k*.42;let x=-96,y=30;const p=[[x,y]];for(let i=0;i<9;i++){const a=h*(.25+.09*i)+(r()-.5)*1.25,l=15+r()*13;x+=Math.cos(a)*l;y+=Math.sin(a)*l;if(Math.hypot(x,y)>126)break;p.push([x,y])}L.push(p);if(p.length>5){const q=p[4],a=h+(k%2?.9:-.9);L.push([q,[q[0]+Math.cos(a)*20,q[1]+Math.sin(a)*20],[q[0]+Math.cos(a+.4)*38,q[1]+Math.sin(a+.4)*38]])}}return L})();
 /* ---------- le requin avancé : la lune dans le ventre, derrière les côtes ; grappe d'yeux ouverte ; crête de givre ; aileron allongé ---------- */
 const EYES3=[[.075,-39,4.6],[.105,-47,4],[.2,-40,5],[.225,-24,4.2],[.205,-10,3.4],[.25,-44,3.6],[.04,-24,3],[.185,-52,3]];
 /* pose du requin : S={X,Y,a,jaw,bite,gash,tear,sc,fl (1 vers la gauche, -1 vers la droite),clipY,clipL,clipR} ; point du corps (u le long, v : -1 dos, 1 ventre) dans le monde */

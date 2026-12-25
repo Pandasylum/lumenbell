@@ -117,9 +117,9 @@ function vide3(c,e,T){sols(c,e);const S=pose(e),li=S01(e,F3.lune-.1,1.7),l=ez(li
   W_.S=e<1.9?{X:S.X,Y:S.Y,a:S.a,fl:1,sc:1.14}:null;
   SC5.lunF(e);voidBack(c,T);SC5.finAv(c,e,T,S,axe);couvercle(c,(1-ez(S01(e,.05,.7))),T,true);
   /* le ponton plie sous lui */const dy=amorti(e,2.84,9,9,2.6)+amorti(e,5.42,2.4,12,4);c.save();c.translate(0,dy);
-  isle4(c,T);snow(c,T,.35);if(front(e)>-40)ombre(c,e,S);
+  CF4.finMer(c,CF4.finTH+e);isle4(c,T);snow(c,T,.35);if(front(e)>-40)ombre(c,e,S);
   const gerbes=av=>{for(const [t,x0,x1,n,v,g] of [[F3.nez,400,470,22,250,301],[F3.sol,430,735,70,350,302],[F3.tir1[0]+.12,560,700,14,170,303],[F3.tir2[0]+.12,520,690,14,170,304],[5.42,340,420,18,170,305]])gerbeSol(c,e,t,x0,x1,n,v,g,av)};tapis(c,0);gerbes(0);eclats(c,e);GC4.fin.dos(c,e,T,axe,S);if(e<8.3){LUX.eclaire(c,z=>corps(z,e,S),SC5.finL(e,axe(S,.4)));SC5.finAp(c,e,T,S,axe);GC4.fin.ventre(c,e,T,axe,S,pt)}else{corps(c,e,S);SC5.debris(c,e)}
-  tapis(c,1);gerbes(1);neige(c,e);plume(c,e);veilleur(c,e,T,1);lumen(c,e);c.restore();
+  tapis(c,1);gerbes(1);neige(c,e);plume(c,e);veilleur(c,e,T,1);lumen(c,e);c.restore();CF4.finPluie(c,e);if(S.g3&&S.g3.qN)CF4.queueN(c,e);
   /* la queue frappe la mer de feuillets */for(const [t,n] of [[3.14,46],[4.2,30],[4.9,30]])spray(c,852,470,e-t,n,47+n,330,480)}
 /* ---- toute la scène, à l'instant e (s depuis le coup) ---- */
 function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
@@ -129,7 +129,7 @@ function scene(c,e,T){const bl=W_.bl;TTG=T;BLT=e;wReset();W_.bl=bl;
   if(rv>0){c.save();if(rv<1)c.clip(rifts(rv));c.save();const Z=SC5.FZ(e)*(1+(e<.6?.05*Math.exp(-Math.max(0,e-.05)*4.6):0));const mx=Math.min(480,480/Z+9*(Z-1)*9),my=270/Z;D.cam(c,Z,Math.max(mx,Math.min(960-mx,SC5.FCX(e))),Math.max(my+4*Math.min(1,(Z-1)*20),Math.min(540-my,SC5.FCY(e))));
       let s=LB.impact.shake(e,1.4)+(fixe?0:11*Math.exp(-(e-2.84)*4.5)*(e>2.84?1:0)+4*Math.exp(-(e-2.66)*9)*(e>2.66?1:0)+3*Math.exp(-(e-5.42)*7)*(e>5.42?1:0)+1.6*ez(S01(e,1.05,.6))*(1-S01(e,1.9,.3))+5*Math.exp(-(e-1.8)*6)*(e>1.8?1:0));c.translate(Math.sin(T*91)*s*.8,Math.cos(T*73)*s*.55);
       vide3(c,e,T);
-      SC5.finFlash(c,e);c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge(c,rv,T);W_.S=null;W_.adv=0;plume(c,e);LB.drawWatcher(c,VX,HY,'idle',T,{id:1,lamp:1,glow:.6})}}
+      SC5.finFlash(c,e);CF4.finRaccord(c,e);c.restore();voidFront(c,T);c.restore();if(rv<1){riftEdge(c,rv,T);W_.S=null;W_.adv=0;plume(c,e);LB.drawWatcher(c,VX,HY,'idle',T,{id:1,lamp:1,glow:.6})}}
   else{W_.S=null;plume(c,e);hero(c,T,{lamp:1,glow:.6})}
   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
   vign4(c,.5);

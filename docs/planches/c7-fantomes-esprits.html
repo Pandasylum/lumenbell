@@ -2182,6 +2182,10 @@ LB.contre=(()=>{
    POUR UN CHAPITRE (modèle : C1, 29-contres-pont.js, 39-contre-fonte.js et 49-contres-clocher.js) :
    1. E, la fiche de l'esprit : {K taille, sol, L longueur du bâton, cour (courbure de la crosse), ne et part [début, fin],
       cles : (ou geste(u), qui rend {hx, hy, sa, le, ca, ve, x}) [t, main x, main y, angle du bâton, buste, cape, vent, x au sol, 1 si le coup arrive sec]}. En option : bras (le bras seul), arme {ne, fn(c, u, k)} (ESP.ARMES), forme(u) (0 à 1, sa montée, si elle ne suit pas ne d'un trait), corps(u), air(u), lache, lune 'r,g,b', mir -1.
+      pas, son corps entier, à régler pour CHAQUE contre (fente, coup d'en haut, traction, charge : jamais deux fois les mêmes) ; sans lui, il penche d'un bloc, bottes figées :
+      {ar, av : la botte arrière, la botte avant : [place de départ, [départ, pose, place d'arrivée, levée], ...], places en x d'écran, instants en s ; plie : [[t, unités], ...] de combien le bassin descend ; deux : [[t, 0 à 1], ...] la seconde main prend le bâton ; recul : [[t, unités], ...] de combien son corps se tient en arrière (négatif) ou en avant du geste, pour frapper bras tendu}.
+      Bassin, buste, bras libre et tête s'en déduisent des clés : le bassin part .06 s avant la main. La main et le bâton restent ceux des clés : ni l'instant ni le point du choc ne bougent.
+      Régler : b = x + K * (2 cos(buste) + 45,5 sin(buste)), la place du bassin. Armé : botte arrière vers b - 16 K, poids dessus. Coup : la botte avant se pose à b + 24 K juste avant le choc, l'arrière reste à b - 28 K, talon levé ; plie de 6 à 12 au choc. Une botte posée reste entre b - 34 K et b + 32 K, sinon un pas de plus. Traction : les deux bottes reculent, l'avant freine. Charge : plusieurs appuis. Levée : 4 à 6 pour un pas, 8 à 14 pour un élan.
    2. Dessin, tout d'après u, secondes depuis le départ du contre, sans mémoire : ESP.nuit(c, u, E), ESP.corps(c, u, E), puis les effets du choc (eclat, traits, boum, lumiere, noir, jour, lien, sillage, entaille).
       Ordre des plans, à garder : décor, boss, esprit, Veilleur, éclats. L'esprit ne passe JAMAIS devant le Veilleur.
    3. Une seule fois au chargement : LB.esprit.guide(() => {E, C : instants des chocs, u, geste(u) si le geste ne vient pas de E.cles, part} ou null hors d'un contre). Tout LB.drawWatcher suit alors l'esprit, sans autre changement.
@@ -2200,14 +2204,31 @@ ESP.main=(E,u)=>{const g=ESP.geste(E,u);return[g.x+E.K*g.hx,E.sol+E.K*g.hy]};
 /* la main telle qu'elle est dessinée, corps penché compris ; ESP.corps doit avoir été posé dans l'image */
 ESP.poing=(E,u)=>ESP.prise||ESP.main(E,u);
 /* ses mains à un autre instant, sans peindre son corps ni toucher à l'image en cours : [la prise, la lanterne, les deux mains] */
-ESP.poingA=(E,u)=>{TP=petit(TP);const g=ESP.geste(E,u),aj=cale(E,u,g),q=TP.getContext('2d'),v=p=>[g.x+aj.dx+E.K*(E.mir||1)*p[0],E.sol+E.K*p[1]];q.save();const r=monte(E,u)>0&&u<E.part[1]?dess(q,u,E,g,aj.M,aj.a):null;q.restore();return[r&&r.prise?v(r.prise):ESP.main(E,u),r&&r.lx!=null?v([r.lx,r.ly]):ESP.lan,r&&r.mains?[v(r.mains[0]),v(r.mains[1])]:ESP.mains]};
+ESP.poingA=(E,u)=>{TP=petit(TP);const g=ESP.geste(E,u),aj=cale(E,u,g),q=TP.getContext('2d'),v=p=>[g.x+aj.dx+E.K*(E.mir||1)*p[0],E.sol+E.K*p[1]];q.save();const r=monte(E,u)>0&&u<E.part[1]?dess(q,u,E,g,aj.M,aj.a,g.x+aj.dx):null;q.restore();return[r&&r.prise?v(r.prise):ESP.main(E,u),r&&r.lx!=null?v([r.lx,r.ly]):ESP.lan,r&&r.mains?[v(r.mains[0]),v(r.mains[1])]:ESP.mains]};
 const monte=(E,u)=>E.forme?E.forme(u):eo(w(u,...E.ne));
 ESP.vie=(E,u)=>monte(E,u)*(1-sm(w(u,...E.part)));
 /* son corps : le vrai dessin du Veilleur, teint en or, qui monte du sol puis se défait en poudre */
 const petit=o=>{if(!o){o=LB.mem.watch(document.createElement('canvas'));o.width=o.height=4}return o};
-const dess=(q,u,E,g,M,A)=>LB.drawWatcher(q,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:M,sa:A,L:E.L||76,sansBaton:E.lame?sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))):0,anim:Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null)}),
+const homme=(q,u,E,M,A,an)=>LB.drawWatcher(q,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:M,sa:A,L:E.L||76,sansBaton:E.lame?sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))):0,anim:an}),
+/* TOUT SON CORPS (Kevin, 25 déc. 2026 : « tout l'esprit, mais ne pas oublié le bas du corps »). E.pas = {ar, av, plie, deux, recul} : l'effort part des pieds. Le bassin part le premier, le buste le suit et s'arme plus loin, la main et le bâton arrivent à l'instant du geste, là où il les met ; le bras libre fait contrepoids, la tête garde le boss en vue.
+   Chaque botte est posée en un point du sol et n'en part que pour un pas ; trop loin, son talon se lève, puis le bassin descend de ce qu'il faut : jamais elle ne glisse. */
+JB={hip:[2,-45.5],pied:[-10,13],hanche:[[-5,3],[7,2]],long:40.2,talon:.75,/* avances en s : bassin, buste */bassin:.06,buste:.025,arme:1.18,tete:.45,bras:44,libre:[-30,16]},
+botte=(L,u)=>{let x=L[0];for(let i=1;i<L.length;i++){const[a,b,X,h]=L[i];if(u>=b){x=X;continue}if(u<=a)break;const q=(u-a)/(b-a),s=Math.sign(X-x);/* la pointe quitte le sol en dernier, le talon se pose en premier ; en arrière, l'inverse */return[lp(x,X,sm(q)),h*Math.sin(PI*q),q<.5?(s>0?.5:.2)*Math.sin(TAU*q):(s>0?.34:-.3)*Math.sin(TAU*q),Math.min(1,2.5*Math.sin(PI*q))]}return[x,0,0,0]},
+suit=(K,u)=>{if(!K)return 0;let i=0;while(i<K.length-2&&u>=K[i+1][0])i++;return lp(K[i][1],K[i+1][1],sm(w(u,K[i][0],K[i+1][0])))},
+/* de combien descendre pour que la cheville soit à portée */
+manque=(h,x,y)=>{const d=Math.min(JB.long-4,Math.abs(x-h[0]));return y-Math.sqrt(JB.long*JB.long-d*d)-h[1]},
+cheville=(f,up,an)=>[f+(an>0?Math.sin(an)*4:0),-7.5-up-(an>0?Math.sin(an)*11:-Math.sin(an)*6)],
+/* X : où son corps est posé à l'écran ; rend ce que LB.drawWatcher doit recevoir, ox : le décalage du corps, en unités du Veilleur */
+appuis=ESP.appuis=(E,u,g,X,iy,M)=>{const P=E.pas,k=E.K*(E.mir||1),av=t=>Math.min(u+t,E.part[1]),gb=ESP.geste(E,av(JB.bassin)),gt=ESP.geste(E,av(JB.buste)),C=Math.cos(gb.le),S=Math.sin(gb.le),h0=JB.hip[1]+(1-(iy==null?1:iy))*105,
+ hx=JB.hip[0]*C-h0*S+(gb.x-g.x)/k+suit(P.recul,av(JB.bassin))-suit(P.recul,u),hy=JB.hip[0]*S+h0*C,le=gt.le*(gt.le<0?JB.arme:1),q=le/.95,ox=hx-JB.hip[0]-26*q,
+ A=botte(P.ar,u),V=botte(P.av,u),f=[(A[0]-X)/k-ox,(V[0]-X)/k-ox],H_=i=>[hx-ox+JB.hanche[i][0],hy+JB.hanche[i][1]],a0=A[2],
+ /* il ne plie pas au point que sa main ne tienne plus le bâton */ha=hy-Math.sin(le)*9-Math.cos(le)*36,pli=Math.min(suit(P.plie,u),Math.max(0,M[1]+JB.bras-ha)),y=Math.max(pli,manque(H_(0),...cheville(f[0],A[1]-1.6,Math.max(a0,JB.talon)))*(1-A[3]),manque(H_(1),...cheville(f[1],V[1],V[2]))*(1-V[3]),0);
+ let ta=a0;if(f[0]<H_(0)[0]){const m=t=>manque(H_(0),...cheville(f[0],A[1]-1.6,t))-y;if(m(a0)>0){let a=a0,b=Math.max(a0,JB.talon);for(let i=0;i<9;i++){const n=(a+b)/2;m(n)>0?a=n:b=n}ta=b}}
+ const an={lean:0,q,iy:1-(hy+y-JB.hip[1])/105,pr:f[0]-JB.pied[0],pv:f[1]-JB.pied[1],lr:A[1],lv:V[1],an:ta,av:V[2],tete:-JB.tete*le,mx:JB.libre[0]*le,my:JB.libre[1]*Math.max(0,le)};if(P.deux)an.deux=suit(P.deux,u);return{an,ox,bas:y}},
+dess=(q,u,E,g,M,A,X)=>{const an=Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null);if(!E.pas||X==null)return homme(q,u,E,M,A,an);
+ const l=E.arme?0:g.le,/* une arme à part : la main est où le geste la demande */C=Math.cos(l),S=Math.sin(l),m=[M[0]*C-M[1]*S,M[0]*S+M[1]*C],j=appuis(E,u,g,X,an.iy,m),ox=j.ox;q.translate(ox,0);const r=homme(q,u,E,[m[0]-ox,m[1]],A+l,Object.assign(an,j.an));if(r&&r.lx!=null){r.lx+=ox;r.prise[0]+=ox;if(r.mains)for(const p of r.mains)p[0]+=ox}return r},
 /* avec une arme à part : corps penché, sa main reste sur la hampe ; c'est lui qui se place derrière elle, pas l'arme qui bouge */
-cale=(E,u,g)=>{let M=[g.hx,g.hy],a=g.sa,dx=0;if(E.arme){TP=petit(TP);const r=dess(TP.getContext('2d'),u,E,g,M,a);if(r&&r.prise){const[,,cr,sr,X,Y,gx,gy,R]=r.prise,k=sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))),y=(g.hy-gy-sr*X*g.hx)/(cr*Y);M=[g.hx,lp(g.hy,y,k)];a-=R*k;dx=k*E.K*(E.mir||1)*(g.hx-(gx+g.hx*X*cr-y*Y*sr))}}return{M,a,dx}};
+cale=(E,u,g)=>{let M=[g.hx,g.hy],a=g.sa,dx=0;if(E.pas){const r=suit(E.pas.recul,u);M[0]-=r;dx=r*E.K*(E.mir||1)}else if(E.arme){TP=petit(TP);const r=dess(TP.getContext('2d'),u,E,g,M,a);if(r&&r.prise){const[,,cr,sr,X,Y,gx,gy,R]=r.prise,k=sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))),y=(g.hy-gy-sr*X*g.hx)/(cr*Y);M=[g.hx,lp(g.hy,y,k)];a-=R*k;dx=k*E.K*(E.mir||1)*(g.hx-(gx+g.hx*X*cr-y*Y*sr))}}return{M,a,dx}};
 /* la place qu'il occupe à l'écran : corps, cape au vent, main et bâton. On ne peint et ne mélange que cette boîte, jamais toute la toile */
 /* la lanterne pend au bout du bâton et porte son éclat : marge de 66 autour du bout (26 la coupait net, bâton à plat) */
 const boite=(E,u,g,x)=>{const K=E.K,m=E.mir||1,h=[x+K*m*g.hx,E.sol+K*g.hy],b=ESP.bout(E,u,22),bx=x+m*(b[0]-g.x),hx=2*h[0]-bx,hy=2*h[1]-b[1],av=K*96,ar=K*(132+16*Math.abs(g.ca)+5*Math.abs(g.ve)),x0=Math.min(m>0?x-ar:x-av,h[0]-K*22,bx-K*66,lp(h[0],hx,1.25)),x1=Math.max(m>0?x+av:x+ar,h[0]+K*22,bx+K*66,lp(h[0],hx,1.25)),y0=Math.min(E.sol-K*(176+40*(E.capeUp||0)),h[1]-K*22,b[1]-K*46,lp(h[1],hy,1.25)),y1=Math.max(E.sol+K*36,h[1]+K*20,b[1]+K*64,lp(h[1],hy,1.25));const ma=K*(E.marge==null?34:E.marge);return[Math.floor(x0-ma),Math.floor(y0-ma),Math.ceil(x1+ma),Math.ceil(y1+ma)]};
@@ -2218,7 +2239,7 @@ ESP.corps=(c,u,E)=>{const f=monte(E,u),z=w(u,...E.part);if(f<=0||z>=1)return;con
   if(!E.bras){const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba('+(E.sols||'255,214,120')+','+.6*k+')');G.addColorStop(1,'rgba('+(E.sols||'255,170,70')+',0)');c.save();c.globalAlpha*=1-.7*Math.min(1,-ay/110);c.translate(x+10,E.sol+4-ay);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
   const B=boite(E,u,g,x),d=Math.min(D(),LB.lowMem?1:9,Math.sqrt(PIXELS/((B[2]-B[0])*(B[3]-B[1])))),px=v=>Math.round(v*d),X0=px(B[0]),Y0=px(B[1]),pw=px(B[2])-X0,ph=px(B[3])-Y0,XX=X0/d,YY=Y0/d,LW=pw/d,HB=ph/d;toiles(pw,ph);
   const t=T1.getContext('2d'),m=T2.getContext('2d'),mat=q=>q.setTransform(d,0,0,d,-X0,-Y0),pose=(q,o)=>q.drawImage(o,0,0,pw,ph,XX,YY,LW,HB);mat(t);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(XX-1,YY-1,LW+4,HB+4);/* un peu plus large que la boîte : posée agrandie, elle ne laisse voir aucun reste à son bord */
-  t.save();t.beginPath();t.rect(XX,YY,LW,HB);t.clip();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const r=dess(t,u,E,g,aj.M,aj.a);t.restore();
+  t.save();t.beginPath();t.rect(XX,YY,LW,HB);t.clip();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const r=dess(t,u,E,g,aj.M,aj.a,x);t.restore();
   if(r&&r.lx!=null){const v=p=>[x+E.K*(E.mir||1)*p[0],E.sol+E.K*p[1]];ESP.lan=v([r.lx,r.ly]);ESP.prise=v(r.prise);if(r.mains){ESP.mains=[v(r.mains[0]),v(r.mains[1])];ESP.coude=v(r.mains[2])}}
   m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.clearRect(0,0,pw+3,ph+3);m.drawImage(T1,0,0,pw,ph,0,0,pw,ph);
   let G;const pl=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(XX,YY,LW,HB)};if(E.teinte)E.teinte(t,pl,[XX,YY,LW,HB],x,u);else{pl('color','#ffb52e');pl('screen','#a8641a');
@@ -2228,7 +2249,7 @@ ESP.corps=(c,u,E)=>{const f=monte(E,u),z=w(u,...E.part);if(f<=0||z>=1)return;con
   if(E.bras){const h=[x+E.K*g.hx,E.sol+E.K*g.hy],b=ESP.bout(E,u),ta=[2*h[0]-b[0],2*h[1]-b[1]];mat(m);m.clearRect(XX,YY,LW,HB);
     /* l'avant-bras et la main, sans la tête ni la cape : fondu vers l'épaule */{const e=[x+E.K*(4+g.le*60),E.sol-E.K*92],q=[lp(h[0],e[0],1.05),lp(h[1],e[1],1.05)];G=m.createLinearGradient(h[0],h[1],q[0],q[1]);G.addColorStop(0,'rgba(0,0,0,.42)');G.addColorStop(.5,'rgba(0,0,0,.36)');G.addColorStop(1,'rgba(0,0,0,0)');m.lineCap='round';m.strokeStyle=G;for(const l of[34,30,26,22,18,14]){m.lineWidth=l*E.K*(E.br||1);m.beginPath();m.moveTo(h[0]+(h[0]-q[0])*.12,h[1]+(h[1]-q[1])*.12);m.lineTo(q[0],q[1]);m.stroke()}}
     m.lineCap='round';m.strokeStyle='rgba(0,0,0,.3)';for(const l of[34,27,21,15,10]){m.lineWidth=l*E.K*.9;m.beginPath();m.moveTo(lp(h[0],ta[0],.7),lp(h[1],ta[1],.7));m.lineTo(b[0],b[1]);m.stroke()}garde()}
-  /* il paraît en entier, plus clair d'abord vers le bas : jamais un corps sans tête */if(f*2.2<1){const top=lp(E.sol+130,-300,f*2.2);G=t.createLinearGradient(0,top-520,0,top+50);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G)}if(!E.bras){G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,'+((E.pied||.25)+(1-(E.pied||.25))*Math.min(1,-ay/24))+')');pl('destination-in',G)}
+  /* il paraît en entier, plus clair d'abord vers le bas : jamais un corps sans tête */if(f*2.2<1){const top=lp(E.sol+130,-300,f*2.2);G=t.createLinearGradient(0,top-520,0,top+50);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G)}if(!E.bras){G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,'+lp(E.pied||(E.pas?.85:.25),1,Math.min(1,-ay/24))+')');pl('destination-in',G)}
   /* la lanterne quitte la crosse (E.lache : l'instant) */if(E.lache!=null&&u>=E.lache&&ESP.lan){t.globalCompositeOperation='destination-out';const l=ESP.lan;t.fillStyle='#000';t.beginPath();t.ellipse(l[0],l[1]+5*E.K,10.5*E.K,15*E.K,0,0,TAU);t.fill()}
   /* halo : quatre décalages de 5, réunis en petit, posés d'un coup */{const q=2,M=8,hw=Math.min(T2.width,Math.ceil((pw+2*M*d)/q)),hh=Math.min(T2.height,Math.ceil((ph+2*M*d)/q)),o=5*d/q,s=M*d/q;m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.clearRect(0,0,hw+3,hh+3);m.globalCompositeOperation='lighter';m.globalAlpha=.25;for(const[a,b]of[[-o,0],[o,0],[0,-o],[0,o]])m.drawImage(T1,0,0,pw,ph,s+a,s+b,pw/q,ph/q);m.globalAlpha=1;
     DER={u,E,fn:c=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=.64*(1-z);c.drawImage(T2,0,0,hw,hh,XX-M,YY-M,hw*q/d,hh*q/d);c.restore();c.save();c.globalAlpha*=.94*(1-sm(z))*sm(Math.min(1,f*1.15));pose(c,T1);c.restore()}}}
@@ -2297,7 +2318,7 @@ LB.drawWatcher=(c,x,y,pose,t,o)=>{const S=scene&&!(o&&o.id==='esprit')?scene():n
  const O=o||{},s=O.body&&O.body.s||1,dy=O.body&&O.body.dy||0,/* cadre réduit (Fonderie) : la main suit le corps */an=O.anim&&typeof O.anim==='object'?O.anim:{},A={};for(const n in an)A[n]=typeof an[n]!=='number'||n==='flamme'?an[n]:lp(an[n],n==='ix'||n==='iy'?1:0,k);
  const de=(n,v,z)=>lp(an[n]==null?z:an[n],v,k),
   hand=[lp(p0[0],(hx-R[0]*rec)*s,k),lp(p0[1],(hy-R[1]*rec)*s+dy,k)],q={...(o||{}),breath:false,hand,sa:lp(a0,sa+.1*rec*Math.sin((u-(C[0]||0))*GUIDE.vibre),k),L:lp(O.L||78*s,78*s,k),rot:(O.rot||0)*(1-k),rot2:(O.rot2||0)*(1-k),glow:Math.max((o&&o.glow)||0,k*(.7+.3*rec)),
-  anim:Object.assign(A,{q:de('q',g.le*.8-.2*rec,0),cape:de('cape',g.ca,0),vent:de('vent',g.ve+3*rec,.3),capeUp:de('capeUp',.25*v+.5*rec,0),iy:de('iy',.95-.07*ef*v-.06*rec,1),pr:de('pr',-8-9*ef-3*rec,0),pv:de('pv',8+9*ef,0)})};delete q.k;delete q.staff;delete q.staffA;
+  /* il se penche depuis les hanches, bottes au sol */anim:Object.assign(A,{q:de('q',g.le*.8-.2*rec,0),cape:de('cape',g.ca,0),vent:de('vent',g.ve+3*rec,.3),capeUp:de('capeUp',.25*v+.5*rec,0),iy:de('iy',.95-.07*ef*v-.06*rec,1),pr:de('pr',-8-9*ef-3*rec,0),pv:de('pv',8+9*ef,0)})};delete q.k;delete q.staff;delete q.staffA;
  /* à la prise et au retour, le corps du jeu est encore penché : la main et le bâton restent pile où on les voyait */if(k<1){TH=petit(TH);const a=q.sa,z=W0(TH.getContext('2d'),0,0,'idle',t,q),p=z.prise;{let d=a-Math.atan2(z.ly-p[1],z.lx-p[0]);d=Math.atan2(Math.sin(d),Math.cos(d));q.hand=[hand[0]+(1-k)*(hand[0]-p[0]),hand[1]+(1-k)*(hand[1]-p[1])];q.sa=a+(1-k)*d}}
  return W0(c,x-k*R[2]*rec,y,'idle',t,q)};
 return ESP})();
@@ -6076,7 +6097,7 @@ const L2=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)],rnd=s=>()=>(s=(s*16807)%
 /* ---------- tables du chapitre : toutes les durées (secondes) et toutes les places (unités, écran 960 × 540) ---------- */
 const TPS={debut:1.2,mort:1.3};   /* avant le premier coup ; de la défaite à sa carte */
 const CHOC={touche:9,contre:12,rage:10,fin:18,baisse:40,parfait:14};   /* secousses de l'écran (unités), puis leur baisse par seconde */
-/* contres de rage et d'ultime (37-contres-rage.js) : secondes depuis le départ du contre ; le premier coup tombe à l'instant du jeu (P2T.contre, P3T : 1,5 s, 1,7 s à sa mort).
+/* contres de rage et d'ultime (37-contres-rage.js) : secondes depuis le départ du contre ; le premier coup tombe à l'instant du jeu (P2T.contre, P3T : 1,5 s). fin : dans le temps ralenti du dernier coup (CF4.finU).
    ponton : le bout s'arrache, depuis le départ du contre de l'ultime ; il se brise en deux, depuis le coup qui le tue */
 const GC4_T={lustre:{bougie:[.2,.045],lache:.72,coups:[1.5,1.85,2.28]},
    forge:{sol:[.3,.72],monte:[.55,1.46],coups:[1.5,1.62,1.75,1.88,2.05],froid:[2.3,5.6],siffle:[[3.24,560,398],[3.7,500,398],[4.48,574,398]]},
@@ -6087,8 +6108,18 @@ const GC4_T={lustre:{bougie:[.2,.045],lache:.72,coups:[1.5,1.85,2.28]},
 /* leurs bruits : [son, secondes depuis le départ du contre, hauteur] ; le premier coup et ce qu'il brise sonnent déjà avec lui (frappeP2, frappe3, P2C) */
 const GC4S={rage1:[['prend',.2],['prend',.42,1.15],['plaque',.72],['ombre',1.05],['plaque',1.85,.8],['plante',2.28],['plaque',2.36,1.1]],
   ultime:[['flamme',.3,.9],['flamme',.75],['flamme',1.15,1.1],['acier',1.62],['eclats',1.88],['plaque',2.05],['gel',2.35,1.2],['gel',3.24,1.35],['gel',3.7,1.3],['gel',4.48,1.35]],
-  eclat:[['etoile',.28],['prend',.6],['ventre',.98],['brisure',1.72,1.1],['croc',1.94],['casse',2.44],['gel',2.55]],
-  fin:[['flamme',.3,.9],['flamme',.66],['croque',1.12],['ventre',1.3]]};
+  /* contres portés par l'esprit (CF4) */
+  fr1:[['prend',.12],['chaine',.62],['brisure',.66,1.2],['lanterne',1.52]],fr2:[['prend',.3],['prend',.6,1.1],['prend',.9,1.2],['ombre',1.32]],freres:[['prend',.12],['brisure',.98],['casse',1.5],['gel',1.62]],
+  rage2:[['prend',.3],['gel',1.12],['eclats',1.33],['eclats',1.66],['eclats',1.72,1.2]],
+  blanc1:[['casse',.62,1.2],['froisse',.8],['casse',.96,1.3],['froisse',1.1],['casse',1.24,1.1],['froisse',1.6],['brisure',1.63],['brisure',1.76,1.15]],
+  blanc2:[['elan',.64,.8],['ombre',1.32],['brisure',1.62],['gerbe',1.66],['froisse',1.72]],
+  blanc3:[['sillage',.46],['surgit',.82],['gel',1.02],['brisure',1.52,1.1],['gerbe',1.66]],
+  blanc4:[['sillage',.42],['gerbe',.72],['gel',1.1],['gel',1.32,1.2],['brisure',1.52,1.2],['eclats',1.56]],
+  eclat:[['etoile',.28],['prend',.6],['ventre',.98],['ombre',1.37],['brisure',1.72,1.1],['croc',1.94],['casse',2.44],['gel',2.55]],
+  fin:[['gerbe',.2],['surgit',.84],['gerbe',.9],['prend',1.1],['croc',1.25],['croque',1.96],['ventre',2.1],['casse',2.32,1.2],['casse',2.62,1.1],['casse',2.88],['gronde',3.02]]};
+/* contres finaux portés par l'esprit de lumière (29-contres-finaux.js) : secondes depuis le départ du contre. fin : la scène s'efface, en efface secondes, ce qui est cassé reste ; vue : le point autour duquel l'image s'approche ;
+   guide : le Veilleur le guide encore ce temps après son départ */
+const CF4_T={efface:.6,guide:.12,vue:[403,324],fin:{fr1:4.6,fr2:4.6,sent2:3.8,blanc:3.3,raccord:.2},rage:{biblio:'blanc1',maree:'blanc2',ventre:'blanc3',nuit:'blanc4'}};   /* rage : le contre de chaque sort de rage du Grand Blanc ; raccord : la dernière image du combat fond dans celle de sa mort */
 /* mise en scène des entrées et des fins (50-mise-en-scene.js) : temps pour rendre l'image au combat après une entrée */
 const SCN4_T={sortie:.9};
 

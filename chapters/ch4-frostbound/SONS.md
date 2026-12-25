@@ -8,4 +8,4 @@
 - Phase III : aucun enregistrement neuf ; instants dans `BRUIT3` (`40-p3-tables.js`). Pages, eau, glace, verre et cris viennent de la série.
 - Repris de la série : murmure et colère des Frères, lanterne brisée, chaîne, élan, charge, chute.
 - Niveaux : `tools/son/fonte/` connaît le chapitre (`releve.py`, `ch4`) ; bus et teinte dans `02-core.js`.
-- Contres de rage et d'ultime : aucun enregistrement neuf ; instants dans `GC4S` (`06-tables.js`), comptés depuis le départ du contre. La foudre ne sonne que là où elle tombe.
+- Contres de rage et d'ultime : aucun enregistrement neuf ; instants dans `GC4S` (`06-tables.js`), comptés depuis le départ du contre. Un coup = un son, à l'instant où il touche ; plus aucune foudre.

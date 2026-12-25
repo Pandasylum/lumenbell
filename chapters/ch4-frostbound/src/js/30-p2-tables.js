@@ -31,7 +31,7 @@ const P2T={
   debut:1,apres:1.7,traine:2.4,                           /* première figure ; après une rage, la salle finit de tomber ; une scène finie reste à l'image ce temps */
   vue:{tap:1.4,saut:1.4,tenir:1.8,lacher:2,rien:1.4},      /* un appui prend le geste du prochain coup s'il arrive dans ce délai */
   avant:.5,recule:.75,                                     /* du dernier impact au contre ; du retour d'un éclat à la suite */
-  contre:{lance:.42,couronne:.9,eclats:.9,orbe:.75,talon:.72,foudre:1.5,fin:1.5},charge:1.2,   /* le contre part, puis touche ; charge de la foudre */
+  contre:{lance:.42,couronne:.9,eclats:.9,orbe:.75,talon:.72,foudre:1.5,fin:1.5},   /* le contre part, puis touche */
   tir:{lance:[.2,.12],couronne:[.25,.1],orbe:[.2,.25]},     /* tout son corps lance la lumière : il s'arme avant le contre, elle part après (LB.contre.corpsTir) */
   retour:.4,                                               /* un appui sur un leurre : l'éclat revient ce temps après la récupération du geste */
   onde:.7,saut:[.62,78],                                   /* traversée de l'onde ; durée et hauteur du saut */
@@ -41,7 +41,7 @@ const P2T={
     part:.8,terre:270,presse:172,large:214,ferme:.9,ouvre:.4,reprise:1.5,
     tour:{lent:.7,vite:3.3,pas:.45,frein:.7,des:1.2},          /* la file tourne (radians/s) : avant le tenir, à la fin du tenir, pendant les coups ; temps pour freiner ; départ */
     file:{apres:.15,des:1.47,pas:.045,chute:.72,pose:.45}},
-  r2:{b:[['estoc',3],['ras',3.9],['leurre',5.1],['estoc',6.3],['taille',8.4],['onde',9.5]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après la foudre, descente */
+  r2:{b:[['estoc',3],['ras',3.9],['leurre',5.1],['estoc',6.3],['taille',8.4],['onde',9.5]],nuit:[.3,1.6,.5,1.2]},   /* nuit : départ, montée, fin après le contre, descente */
   ult:{easy:[['taille',3.2],['ombre',5.3],['estoc',6.4]],normal:[['taille',3.2],['onde',4.3],['ombre',6.4],['estoc',7.5],['leurre',8.7],['estoc',9.9]],hard:[['taille',3.2],['onde',4.3],['ombre',6.4],['estoc',7.5],['leurre',8.7],['estoc',9.9]]},
   casse:{eclats:.35,lune:[.05,1.4],pose:3.2},              /* la rosace tombe après le heaume, la lune entre ; les éclats ne bougent plus */
   /* la fin, depuis brise (s après le contre) : la glace rompt, un pas, l'épée plantée, un genou, le salut ; puis l'armure se vide de la tête aux pieds, la cape se pose sur la garde */

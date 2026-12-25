@@ -12,11 +12,9 @@ def esprit():  # shared/js/28-esprit.js : une teinte par fiche (E.teinte), sans 
     s=un(s,"pl('color','#ffb52e');pl('screen','#a8641a');\n","if(E.teinte)E.teinte(t,pl,[XX,YY,LW,HB],x,u);else{pl('color','#ffb52e');pl('screen','#a8641a');\n")
     s=un(s,"G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G);","G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G)}")
     s=un(s,"G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');","G.addColorStop(0,'rgba('+(E.sols||'255,214,120')+','+.6*k+')');G.addColorStop(1,'rgba('+(E.sols||'255,170,70')+',0)');")
-    s=un(s,"(.25+.75*Math.min(1,-ay/24))","((E.pied||.25)+(1-(E.pied||.25))*Math.min(1,-ay/24))")  # E.pied : ce qu'il reste de ses pieds au sol
+    s=un(s,"lp(E.pas?.85:.25,1,Math.min(1,-ay/24))","lp(E.pied||(E.pas?.85:.25),1,Math.min(1,-ay/24))")  # E.pied : ce qu'il reste de ses pieds au sol
     # la lanterne pend plus loin que le bout du bâton : sans cette marge, la boîte la tranche quand le bâton est à plat. À porter aussi dans shared
     s=un(s,"return[Math.floor(x0),Math.floor(y0),Math.ceil(x1),Math.ceil(y1)]","const ma=K*(E.marge==null?34:E.marge);return[Math.floor(x0-ma),Math.floor(y0-ma),Math.ceil(x1+ma),Math.ceil(y1+ma)]")
-    # le Veilleur qui guide se penche depuis les hanches, bottes au sol, lui aussi
-    s=un(s,"lean:de('lean',g.le*.8-.2*rec,0)","q:de('q',g.le*.8-.2*rec,0)")
     return s
 def premier():  # l'esprit n'a pas d'ombre au sol ; le haut du bras à la lanterne se lit sur la nuit
     # la main ouverte, quand il donne sa lumière (o.ouverte)

@@ -73,4 +73,4 @@ function souffle(c,o){const A=c.globalAlpha;for(let k=0;k<4;k++){const u=(gt*.3+
 /* rend les pièces qui ne servent plus : à un nouveau combat celles des blessures, puis celles d'avant chaque blessure */
 const allege=bl=>{if(!bl)Object.keys({...L1,...L2}).forEach(jette);if(bl>0)['buste','entier'].forEach(jette);if(bl>1)['buste1','c1','gel'].forEach(jette)};
 [L1,L2].forEach(range);
-return{plie,tetiere,epaule,proche,souffle,vole,allege,L1,L2,R:()=>R}})();
+return{Q,brut,cadree,BU,pol,traj,piece,T,plie,tetiere,epaule,proche,souffle,vole,allege,L1,L2,R:()=>R}})();
