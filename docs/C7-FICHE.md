@@ -554,9 +554,9 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 | 1, le Premier possédé | l'Ancien de Rouille, le Scribe de givre | I |
 | 2, ensemble | le Désenchaîné, et le souffle du Dragon si la VI est perdue | III, et VI si elle est gardée |
 
-- **Ce que fait la cloche** : elle arrête net une attaque de l'Umbryn, qui se défait avant de nous toucher. **[DÉCIDÉ]** Elle ne rend aucun PV : il n'y a pas de soin dans les parties 1 et 2.
+- **Ce que fait la cloche** : elle repousse l'ombre et enlève 1 PV à sa jauge, à confirmer en jouant. Aucune plaie : rien ne blesse l'Umbryn. **[DÉCIDÉ]** Elle ne rend aucun PV : il n'y a pas de soin dans les parties 1 et 2.
 - **Quelle attaque** : une seule par géant, la plus reconnaissable, avec le geste de son chapitre.
-- **Quand** : la cloche sonne pendant que l'attaque arrive, une seule fois. L'attaque arrêtée ne compte ni comme un raté ni comme un contre.
+- **Quand** : la cloche sonne après un contre réussi, une seule fois, jamais pendant une annonce, pour ne pas couvrir le son qui prévient. Elle ne donne jamais le dernier PV : l'ultime reste au joueur.
 - **VI perdue, combat plus dur** : une attaque de plus et une cloche de moins. Le jeu ne le dit pas.
 - Si on a sacrifié, le sceau du centre paraît plus fragile sur les plans de la fin, comme le demande le lore.
 
