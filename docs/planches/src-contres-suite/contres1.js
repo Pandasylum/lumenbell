@@ -39,7 +39,7 @@ CFK.cloche={
   {const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');c.save();c.translate(x+10,DECK+6);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
   if(!this.T1)[this.T1,this.T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=W*D;e.height=B[1]*D;return e});
   const t=this.T1.getContext('2d'),m=this.T2.getContext('2d'),g=this.geste(u);t.setTransform(D,0,0,D,0,160*D);t.globalCompositeOperation='source-over';t.clearRect(0,-160,W,B[1]);
-  t.save();t.translate(x,DECK);t.scale(this.K,this.K);LB.drawWatcher(t,0,0,'idle',u,{sy:1,glow:0,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:0,vent:g.ve}});t.restore();
+  t.save();t.translate(x,DECK);t.scale(this.K,this.K);LB.drawWatcher(t,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:0,vent:g.ve}});t.restore();
   m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,this.T2.width,this.T2.height);m.drawImage(this.T1,0,0);
   let G;const plein=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(0,-160,W,B[1])};plein('color','#ffb52e');plein('screen','#a8641a');
   G=t.createLinearGradient(0,30,0,DECK);G.addColorStop(0,'rgba(255,240,190,.42)');G.addColorStop(.45,'rgba(255,206,110,.2)');G.addColorStop(1,'rgba(240,140,40,.3)');plein('source-over',G);
@@ -94,6 +94,7 @@ CFK.cloche={
  /* dans la fin : la cloche le plie à genoux d'un coup (sa pose à genoux, avancée), chaque tintement le secoue */
  fin(p,g,k){for(const f in g){const a=p[f],b=g[f];if(f==='t')continue;if(typeof b==='number'&&typeof a==='number')p[f]=lp(a,b,k);else if(Array.isArray(b)&&Array.isArray(a)&&typeof b[0]==='number')p[f]=b.map((x,i)=>lp(a[i],x,k))}},
  secousse(u){let x=0;TT.tinte.forEach((h,i)=>{const d=u-h;if(d>=0&&d<1)x+=Math.sin(d*62)*[15,20,26][i]*Math.exp(-d*5)});return x}};
+/* le Veilleur guide */CFK.cloche.GU={E:{part:TT.part},C:[TB],geste:u=>CFK.cloche.geste(u)};
 /* ce que chaque onde lui ôte pour de vrai, dans les pièces mêmes du corps (repère du Colosse) : la plaque d'épaule arrachée sur l'épaule nue, le côté de la poitrine ouvert jusqu'aux côtes, le haut du crâne parti */
 const EP=[[82,-275],[79,-258],[85,-252],[73,-246],[76,-238],[62,-234],[64,-226],[52,-221],[48,-212]],EPX=[...EP,[28,-212],[28,-275]],EPN=[[46,-266],[88,-262],[84,-244],[72,-238],[66,-226],[52,-222],[40,-232],[44,-246]],
  CO=[[-98,-200],[-72,-204],[-51,-198],[-55,-188],[-36,-183],[-31,-170],[-40,-162],[-24,-153],[-32,-142],[-50,-135],[-98,-136]],COX=[[-99,-199],[-73,-198],[-61,-189],[-52,-181],[-55,-171],[-44,-164],[-48,-154],[-40,-147],[-48,-134],[-99,-132]],

@@ -256,7 +256,7 @@ const LE=()=>{const b=ESP.lan||ESP.bout(E,CFK.u);return b};
 const LH=LG,E={K:2.35,sol:432,L:48,cour:0,capeUp:.12,ne:[0,.3],part:[1.5,1.95],lune:'104,176,214',
  cles:[[0,20,-96,-1.25,.02,.3,1,200],[.16,14,-88,-1,.1,.4,1.6,198],[.36,20,-108,-1.42,-.12,.7,2.4,204],[.6,19,-109,-1.44,-.15,1,3.4,203],[.88,13,-111,-1.58,-.24,1.2,4,197],[.98,42,-98,-.12,.3,2,6,232,1],[1.25,44,-96,-.08,.33,1.6,4.6,238],[1.7,40,-96,-.16,.26,.9,2.6,236],[9,22,-100,-1.4,0,.3,1,220]]};
 E.tr=u=>u>.5&&u<.95?1:0;/* il tremble sous la charge */
-CFK.phare={E,C,voile:u=>sm(w(u,1.7,2.5)),zoom:[[.5,.015],[.98,.03],[1.25,.09]],fin:3.4,sec:u=>{let s=(u>.6&&u<.9?3.5:0)+sec(u,C,28)+(u>1.25&&u<1.9?3:0);for(const p of CH)if(u>=p[2])s+=5*Math.exp(-(u-p[2])*16);return Math.min(30,s)},
+CFK.phare={E,C,GU:{E,C,part:[1.4,1.78]},voile:u=>sm(w(u,1.7,2.5)),zoom:[[.5,.015],[.98,.03],[1.25,.09]],fin:3.4,sec:u=>{let s=(u>.6&&u<.9?3.5:0)+sec(u,C,28)+(u>1.25&&u<1.9?3:0);for(const p of CH)if(u>=p[2])s+=5*Math.exp(-(u-p[2])*16);return Math.min(30,s)},
  /* il lève le bâton, encaisse la foudre à bras tendu, puis la jette devant lui */
  bras(u){if(u>3)return null;const a=eo(w(u,.02,.32)),z=eo(w(u,.88,.98)),f=sm(w(u,1.9,2.7)),tr=u>.5&&u<.92?.02*Math.sin(u*90):0;return{staffA:lp(lp(lp(-1.42,-1.72,a),-.62,z),-1.42,f)+tr,lean:lp(lp(-.1*a,.2,z),0,f)}},
  sol(c,u){CFK.restes(c,700,430);const d=u-1.02;EL.feu.marque(c,[[572,452,60,7,9],[742,452,120,10,4]],d,1)},

@@ -123,4 +123,6 @@
 ("const E=u<DB.prise?eio(cl((u-DB.bras)/(DB.prise-DB.bras))):1-eio(cl((u-DB.lache)/(DB.fin-DB.lache)));","const E=(CFK.on?NV.eveil:1)*(u<DB.prise?eio(cl((u-DB.bras)/(DB.prise-DB.bras))):1-eio(cl((u-DB.lache)/(DB.fin-DB.lache))));"),
 # rage 1 de la Voix : tous les éclats touchent l'eau ensemble, leurs éclaboussures restent petites
 ("function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;","function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;if(CFK.on){w*=.5;h*=.42}"),
+# où sa main est dessinée, corps penché compris
+("return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}","{const h=g.hand||[46,-66];LB.prise=[G.X+h[0]*G.SX*cr-h[1]*G.SY*sr,G.Y+h[0]*G.SX*sr+h[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]}return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}"),
 ]

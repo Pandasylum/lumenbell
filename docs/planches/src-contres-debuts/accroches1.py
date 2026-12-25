@@ -43,4 +43,6 @@
 # rage 2 du pont : soulevé, ses flammes du sol meurent, elles ne le suivent pas en l'air
 ("function rageSol(c,t,f){if(!(f>.01))return;","function rageSol(c,t,f){if(CD.on&&CD.k==='po2')f*=1-LB.grands.w(CD.u,.9,1.04);if(!(f>.01))return;"),
 ("for(const [n,q] of [p.F,p.P].entries()){const y=Math.min(-1,q[1]+(n?25:35));","if(!(CD.on&&CD.k==='po2'&&CD.u>=.94+.12))for(const [n,q] of [p.F,p.P].entries()){if(CD.on&&CD.k==='po2'&&CD.u>.94)c.globalAlpha=1-(CD.u-.94)/.12;const y=Math.min(-1,q[1]+(n?25:35));"),
+# où sa main est dessinée, corps penché compris
+("return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}","{const h=g.hand||[46,-66];LB.prise=[G.X+h[0]*G.SX*cr-h[1]*G.SY*sr,G.Y+h[0]*G.SX*sr+h[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]}return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}"),
 ]

@@ -44,4 +44,6 @@
 ("if(!E.actif||o0.tour){E.p=null;","if((!E.actif||o0.tour)&&!(E.ph===3&&CFK.on&&CFK.k!=='cloche')){E.p=null;"),
 ("if(o.flm>.01)COLFX.rageDerriere(","if(o.flm>.01&&!(CFK.on&&CFK.k!=='cloche'&&CFK.uu>.8))COLFX.rageDerriere("),
 ("p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);","p.dos=(k,M)=>{const cl_=ph===3&&CFK.on&&CFK.k!=='cloche';if(cl_){k.save();k.beginPath();k.rect(-2000,-2000,4000,2006);k.clip()}voilure(k,M,p,d,e,t,ph);if(cl_)k.restore();"),
+# où sa main est dessinée, corps penché compris
+("return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}","{const h=g.hand||[46,-66];LB.prise=[G.X+h[0]*G.SX*cr-h[1]*G.SY*sr,G.Y+h[0]*G.SX*sr+h[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]}return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}"),
 ]

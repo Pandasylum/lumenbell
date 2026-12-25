@@ -64,16 +64,24 @@ ESP.ARMES={
  /* le harpon : pointe à deux barbes */
  harpon:(()=>{const P=P2('M-6 -3H34L22 -16C40 -14 60 -8 82 0C60 8 40 14 22 16L34 3H-6Z'),F=P2('M-6 0H82C60 8 40 14 22 16L34 3H-6Z');return c=>ESP.or(c,P,F,[0,-14,0,14])})()};
 }
-/* ESSAI (Kevin, 25 déc. : « comme s'il le guidait en restant loin ») : le Veilleur fait le geste de son esprit, un court instant avant lui. Seulement si window.__GUI. */
-{const{sm,w,lp}=LB.grands,PI=Math.PI,W0=LB.drawWatcher,AV=.08;/* AV : son avance sur l'esprit */let TG_=null;
-LB.drawWatcher=(c,x,y,pose,t,o)=>{const h=!o||o.id!=='esprit';if(h&&window.__VUE)window.__VUE(pose,x,y,o);
- const S=h&&window.__GUI&&CFK.on&&CFK[CFK.k],E=S&&S.E;if(!E||!E.cles)return W0(c,x,y,pose,t,o);const u=CFK.u,k=sm(w(u,.02,.28))*(1-sm(w(u,E.part[0]-.05,E.part[1]+.1)));if(k<=0)return W0(c,x,y,pose,t,o);
- /* sa vraie pose de départ, relevée sur le jeu : la main et la lanterne ; tout part de là et y revient */
+/* LE VEILLEUR GUIDE SON ESPRIT (Kevin, 25 déc. : « comme s'il le guider en restant loin », puis « Veilleur qui guide ok ») : à chaque contre, il fait lui-même le geste de son esprit, de sa place.
+   La scène donne E (l'esprit) et ses chocs : C, ou GU = {E, C, geste, part} quand elle les range autrement. */
+{const{sm,w,lp}=LB.grands,PI=Math.PI,W0=LB.drawWatcher;
+const GUIDE=ESP.GUIDE={avance:.08,/* il mène d'un court instant */tient:[.02,.1,.26],/* au choc : son avance fond, il tient son coup avec l'esprit, puis il reprend la tête */
+ prise:[.02,.28],lache:[-.05,.1],/* depuis sa pose du jeu, et retour, autour de E.part */recul:[7,3,4],/* contrecoup : la main cède, monte, le corps recule */chute:6.5,vibre:70,menton:-90,bas:-74,hanche:-66,devant:36,haut:[-28,-140,-2.85]};
+/* deux brouillons : la pose du jeu et la sienne, jamais mêlées */let TG_=null,TH_=null;const scene=()=>{if(typeof CD!=='undefined'&&CD.on){const S=CD.GU[CD.k];return[S,CD.u,S&&S.geste]};if(typeof CFK!=='undefined'&&CFK.on){const S=CFK[CFK.k];return[S&&(S.GU||S),CFK.u==null?CFK.uu:CFK.u,S&&S.GU&&S.GU.geste]}return[]};
+LB.drawWatcher=(c,x,y,pose,t,o)=>{const h=!o||o.id!=='esprit';if(h&&window.__VUE)window.__VUE(pose,x,y,o);if(!h)return W0(c,x,y,pose,t,o);
+ const[S,u,G]=scene(),E=S&&S.E;if(!E||u==null||!(G||E.cles))return W0(c,x,y,pose,t,o);const P=(S.part&&S.part.length===2?S.part:0)||E.part,k=sm(w(u,...GUIDE.prise))*(1-sm(w(u,P[0]+GUIDE.lache[0],P[1]+GUIDE.lache[1])));if(k<=0)return W0(c,x,y,pose,t,o);
+ /* sa vraie pose du jeu à cet instant : la main et la lanterne ; tout part de là et y revient */
  TG_=TG_||Object.assign(document.createElement('canvas'),{width:4,height:4});const r0=W0(TG_.getContext('2d'),0,0,pose,t,o),p0=LB.prise||[30,-96],a0=Math.atan2(r0.ly-p0[1],r0.lx-p0[0]);
- /* il mène l'élan, puis tient son coup aussi longtemps que l'esprit */const tau=u=>{let r=u+AV;for(const q of(S.C||[]).map(q=>Array.isArray(q)?q[0]:q))if(u+AV>q+.1&&u<q+.26)r=u<q+.1?q+.1:u+AV*sm(w(u,q+.1,q+.26));return Math.min(r,E.part[1])},g=ESP.geste(E,tau(u)),g2=ESP.geste(E,tau(u+.03)),v=Math.min(1,Math.hypot(g2.hx-g.hx,g2.hy-g.hy,30*(g2.sa-g.sa))/22),
-  C=(S.C||(S.C=S.h!=null?[S.h]:[])).map(q=>Array.isArray(q)?q[0]:q),rec=C.reduce((a,q)=>u<q?a:Math.max(a,Math.exp(-(u-q)*6.5)*Math.min(1,(u-q)/.025)),0),ef=Math.min(1,Math.abs(g.le)*2.6);
- let sa=g.sa;while(sa-a0>PI)sa-=2*PI;while(sa-a0<-PI)sa+=2*PI;
+ const C=S.CH||(S.CH=(S.C||(S.h!=null?[S.h]:[])).map(q=>Array.isArray(q)?q[0]:q)),[t0,t1,t2]=GUIDE.tient,av=u=>GUIDE.avance*C.reduce((a,q)=>Math.min(a,u<=q+t0||u>=q+t2?1:u<q+t1?1-(u-q-t0)/(t1-t0):sm(w(u,q+t1,q+t2))),1),ge=u=>{const v=Math.min(u+av(u),P[1]);return G?G(v):ESP.geste(E,v)},g=ge(u),g2=ge(u+.03),v=Math.min(1,Math.hypot(g2.hx-g.hx,g2.hy-g.hy,30*(g2.sa-g.sa))/22),
+  rec=C.reduce((a,q)=>u<q?a:Math.max(a,Math.exp(-(u-q)*GUIDE.chute)*Math.min(1,(u-q)/.025)),0),ef=Math.min(1,Math.abs(g.le)*2.6),R=GUIDE.recul;
+ /* rien devant sa visière : bâton droit, la main reste sous le menton ; bâton pointé, plus bas encore ; bâton par-dessus la tête, elle passe au-dessus, le bras derrière le capuchon ; crosse basse derrière lui, elle descend à la hanche */const cs=Math.cos(g.sa),av_=sm(w(cs,.3,.7)),sn=Math.sin(g.sa),re=sm(w(-cs,0,.4))*sm(w(sn,-.1,.3)),ar=sm(w(-cs,.3,.65))*sm(w(-g.hy,96,112))*(1-re),B_=lp(lp(GUIDE.menton,GUIDE.bas,Math.max(av_,sm(w(g.hx,34,46)))),GUIDE.hanche,re),hy=lp(Math.max(B_,g.hy),GUIDE.haut[1],ar)-10*Math.sin(PI*ar),hx=lp(lp(Math.max(g.hx,lp(GUIDE.devant,14,av_)),g.hx,re),GUIDE.haut[0],ar)+14*Math.sin(PI*ar);
+ let sa=g.sa;/* par-dessus la tête, le bâton se couche : son talon ne barre pas la visière */{const b=Math.atan2(sn,cs);if(b<0)sa+=ar*(Math.min(b,GUIDE.haut[2])-b);/* bâton piqué au sol : pas trop raide, pour la même raison */else if(cs>0&&b>.3)sa-=(b-.3)*.75}while(sa-a0>PI)sa-=2*PI;while(sa-a0<-PI)sa+=2*PI;
  /* le contrecoup : la main cède, le bâton vibre, le buste recule, les bottes tiennent */
- const hand=[lp(p0[0],g.hx-7*rec,k),lp(p0[1],Math.max(lp(-130,-74,sm(w(g.hx,8,34))),g.hy)-3*rec,k)],q={...(o||{}),breath:false,hand,sa:lp(a0,sa+.1*rec*Math.sin((u-C[0])*70),k),L:78,glow:Math.max((o&&o.glow)||0,k*(.7+.3*rec)),
-  anim:Object.assign({},o&&typeof o.anim==='object'?o.anim:{},{lean:k*(g.le*.8-.2*rec),cape:k*g.ca,vent:k*(g.ve+3*rec)+(1-k)*.3,capeUp:k*(.25*v+.5*rec),iy:1-k*(.05+.07*ef*v+.06*rec),pr:-k*(8+9*ef+3*rec),pv:k*(8+9*ef)})};delete q.k;
- return W0(c,x-k*4*rec,y,'idle',t,q)}}
+ const O=o||{},s=O.body&&O.body.s||1,dy=O.body&&O.body.dy||0,/* cadre réduit (Fonderie) : la main suit le corps */an=O.anim&&typeof O.anim==='object'?O.anim:{},A={};for(const n in an)A[n]=typeof an[n]!=='number'||n==='flamme'?an[n]:lp(an[n],n==='ix'||n==='iy'?1:0,k);
+ const de=(n,v,z)=>lp(an[n]==null?z:an[n],v,k),
+  hand=[lp(p0[0],(hx-R[0]*rec)*s,k),lp(p0[1],(hy-R[1]*rec)*s+dy,k)],q={...(o||{}),breath:false,hand,sa:lp(a0,sa+.1*rec*Math.sin((u-(C[0]||0))*GUIDE.vibre),k),L:lp(O.L||78*s,78*s,k),rot:(O.rot||0)*(1-k),rot2:(O.rot2||0)*(1-k),glow:Math.max((o&&o.glow)||0,k*(.7+.3*rec)),
+  anim:Object.assign(A,{lean:de('lean',g.le*.8-.2*rec,0),cape:de('cape',g.ca,0),vent:de('vent',g.ve+3*rec,.3),capeUp:de('capeUp',.25*v+.5*rec,0),iy:de('iy',.95-.07*ef*v-.06*rec,1),pr:de('pr',-8-9*ef-3*rec,0),pv:de('pv',8+9*ef,0)})};delete q.k;delete q.staff;delete q.staffA;
+ /* à la prise et au retour, le corps du jeu est encore penché : la main et le bâton restent pile où on les voyait */if(k<1){TH_=TH_||Object.assign(document.createElement('canvas'),{width:4,height:4});const a=q.sa,z=W0(TH_.getContext('2d'),0,0,'idle',t,q),p=LB.prise;if(p){let d=a-Math.atan2(z.ly-p[1],z.lx-p[0]);d=Math.atan2(Math.sin(d),Math.cos(d));q.hand=[hand[0]+(1-k)*(hand[0]-p[0]),hand[1]+(1-k)*(hand[1]-p[1])];q.sa=a+(1-k)*d}}
+ return W0(c,x-k*R[2]*rec,y,'idle',t,q)}}

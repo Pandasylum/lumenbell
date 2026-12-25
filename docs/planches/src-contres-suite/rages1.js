@@ -53,4 +53,6 @@ CFK.masse2={T:T2,tenue:u=>u>=T2.prend&&u<T2.range,combat:v=>v<T2.imp?v/T2.imp:v-
   {const d=u-T2.prend,D=MA_(T2.prend);if(d>=0&&d<1.2){EL.traits(c,D,d,20,520,11,-2.2,2,['#ffd27a','#fffdf0']);k3shards(c,D[0],D[1],d,16,['#2c1534','#6a3050','#cfd8ff'],360,17,DECK+5)}}
   const d=u-T2.imp,m=MA_(T2.imp),a=m[2],q=[m[0]+Math.cos(a)*10,m[1]+26];if(d>=0){k3shards(c,q[0],q[1],d,44,['#2a2348','#4c4670','#6a3050','#8d86b8'],620,71,DECK+6);braises(c,q[0],q[1],d,36,430,73,-.9,2.4,1.1,'#fff0c2');EL.traits(c,q,d,46,860,75,-1.4,3.4,['#ffd27a','#fffdf0']);const M=PLAIES.morceaux();if(M)PLAIES.vole(c,M[4],q,[-260,-360],-8,DECK+20,d,1.05);souffle(c,u,T2.imp+.1,q[0],.9,91)}},
  cam(c){const u=CFK.uu,e=Math.max(.5*cl(sec(u,[T2.prend],1)),cl(sec(u,[T2.imp],1))),k=sm(w(u,1.2,1.45))*(1-sm(w(u,2.4,3.4))),z=1+.09*k+.05*e;c.translate(480+Math.sin(u*83)*9*e,270+Math.cos(u*71)*10*e);c.scale(z,z);c.translate(-lp(480,Math.max(480/z,Math.min(960-480/z,560)),k),-lp(270,540-270/z,k))}};
+/* le Veilleur guide */
+CFK.masse.GU={E:E1,C:[T1.imp,T1.imp2]};CFK.masse2.GU={E:E2,C:[T2.imp]};
 }

@@ -138,7 +138,7 @@ CFK.finMer=(c,v)=>{if(!CFK.on||CFK.k!=='fin')return;const x=v-TH,cr=.55*sm(w(v,2
   /* la lèvre du creux, et la banquise qui se dresse tout autour */const mo=x<0?.12*cr:eo(w(x,0,.22))*(1-sm(w(x,.5,1.25)));couronne(c,X,Y-4,rx,ry,x<0?26:200,mo,31,1);
   for(let i=0;i<11;i++){const a=PI+PI*(i+.5+.7*(HZ(i,85)-.5))/11,px=X+Math.cos(a)*rx*1.04,py=Y+Math.sin(a)*ry-4,m=x<0?.2*cr:Math.max(0,1.1*eo(w(x,.02*(i%4),.3))*(1-sm(w(x,.75+.05*(i%5),1.7))));pan(c,px,py-26*m*(1+HZ(i,83)),16+26*HZ(i,82),9+4*HZ(i,84),Math.cos(a)*1.15*m+.1*Math.sin(v*2+i),i)}
   couronne(c,X,Y+2,rx*1.03,ry,x<0?14:100,mo,37,0)}};
-CFK.fin={E,lampe:v=>ESP.bout(E,v,6),
+CFK.fin={E,GU:{E,C:[F]},lampe:v=>ESP.bout(E,v,6),
  charge(S,t_){const v=CFK.u;if(v>=TH)return;const B=lampe().l;
   if(v<PLO+.02){/* paré, il se cabre et s'enfonce, la queue d'abord */const k=w(v,.03,PLO);S.a+=.5*sm(w(k,0,.55));S.Y+=-14*Math.sin(PI*Math.min(1,k*2.2))*(k<.46?1:0)+370*k*k;S.X+=70*sm(k);return}
   const q=eo(w(v,SOR,F)),r=1-sm(w(v,1.9,2.7)),a=v<F?lp(1.12,.34,q):.34*r;S.a+=a;if(v<F+.01)S.jaw=lp(.25,1.32,sm(w(v,.9,1.16)));
