@@ -22,14 +22,14 @@ module.exports=()=>{
   R("if(b&&k<.1)g*=.12+.88*Math.pow(k/.1,.7);if(!b&&k<.07)g*=.4+.6*k/.07;","if(k<0&&b){g*=1+.5*Math.min(1,-k/F);const z=(k+F)/F;if(z<.22)g*=.2+.8*Math.pow(z/.22,.7)}");
   R("const at=k=>k>=u?null:lire(M.Q,k/u*M.n),dir=k=>lire(G.D,k*N)","const at=k=>k>=u?null:lire(M.Q,(k+G.F)/(u+G.F)*M.n),dir=k=>lire(G.D,(k+G.F)*N)");
   /* l'ombre : au pied, dans la masse */
-  R("p1=lire(G.P,N*.2)","p1=lire(G.P,N*(G.F+.06))");R("Math.ceil(.2/u*B.n)","Math.ceil((G.F+.06)/(u+G.F)*B.n)");R("'rgba(5,6,4,.72)'","'rgba(5,6,4,.6)'");
+  R("p1=lire(G.P,N*.2)","p1=lire(G.P,N*(G.F+.06))");R("Math.ceil(.2/u*B.n)","Math.ceil((G.F+.06)/(u+G.F)*B.n)");R("'rgba(5,6,4,.72)'","'rgba(5,6,4,'+.6*cl((u+.2)/.5)+')'");
   R("const p=lire(G.P,k*N),d=lire(D,k*N),W=wM(A,k)*z","const p=lire(G.P,(k+G.F)*N),d=lire(D,(k+G.F)*N),W=wM(A,k)*z");
   R("[[.07,.17],[.2,.31]","[[-.16,-.03],[.05,.17],[.2,.31]");
   R("Q=lig(.02,","Q=lig(-G.F*.8,");
   R("LB.mem.set('c3-bras'","LB.mem.set('c3-bras2'");R("LB.mem.use('c3-bras')","LB.mem.use('c3-bras2')");R("'bras'+i","'brasT'+i");
   R("x1+=70;","x1+=96;");R("terre(q,G,i,1);","terre(q,G,i,1);pied(q,G,i,1);");
   /* la terre soulevée au pied */
-  R("  const HT=[];",`  function pied(c,G,i,k){const x0=G.B[0],r=rndS(77+i*5);c.fillStyle='rgba(3,5,2,'+.5*k+')';c.beginPath();c.ellipse(x0,GY+9,74*k,6,0,0,TAU);c.fill();for(let q=0;q<13;q++){const x=x0+((q-6)*10+(r()-.5)*10)*(.5+.5*k),y=GY+5+r()*7,s=(5+r()*8)*k,T=RACINE_FX.terre;c.fillStyle=T[0];c.beginPath();c.moveTo(x-s*1.1,y+3);c.lineTo(x-s*.5,y-s);c.lineTo(x+s*.6,y-s*.7);c.lineTo(x+s*1.1,y+3);c.fill();c.fillStyle=T[1];c.beginPath();c.moveTo(x-s*.9,y+2);c.lineTo(x-s*.4,y-s*.9);c.lineTo(x+s*.6,y-s*.6);c.lineTo(x+s*.9,y+2);c.fill();c.fillStyle=T[2];c.beginPath();c.moveTo(x-s*.4,y-s*.9);c.lineTo(x+s*.6,y-s*.6);c.lineTo(x+s*.2,y-s*.1);c.fill()}}
+  R("  const HT=[];",`  function pied(c,G,i,k){const x0=G.B[0],r=rndS(77+i*5);c.fillStyle='rgba(3,5,2,'+.5*k+')';c.beginPath();c.ellipse(x0,GY+9,74*k,6,0,0,TAU);c.fill();for(let q=0;q<13;q++){const x=x0+((q-6)*10+(r()-.5)*10)*(.5+.5*k),y=GY+5+r()*7,s=(5+r()*8)*k,T=['#17150c','#3a331d','#5b5130'];c.fillStyle=T[0];c.beginPath();c.moveTo(x-s*1.1,y+3);c.lineTo(x-s*.5,y-s);c.lineTo(x+s*.6,y-s*.7);c.lineTo(x+s*1.1,y+3);c.fill();c.fillStyle=T[1];c.beginPath();c.moveTo(x-s*.9,y+2);c.lineTo(x-s*.4,y-s*.9);c.lineTo(x+s*.6,y-s*.6);c.lineTo(x+s*.9,y+2);c.fill();c.fillStyle=T[2];c.beginPath();c.moveTo(x-s*.4,y-s*.9);c.lineTo(x+s*.6,y-s*.6);c.lineTo(x+s*.2,y-s*.1);c.fill()}}
   const HT=[];
   RAM.brasPied=(a,i)=>geo(a,i);`);
   R("RAM.armQ=(c,a,i,u,sap,amb,fall,t)=>{if(u<=0){HT[i]=null;return}","RAM.armQ2=(c,a,i,u,sap,amb,fall,t)=>{if(u==null){HT[i]=null;return}");
