@@ -1,9 +1,9 @@
 /* Cendre-Argent : le Lumen du vieil homme a rempli le Désenchaîné. Plus grand, plaques soulevées par la lumière, cœur allumé, barre devenue lame de Lumen,
    cape en langues d'argent, débris et maillons qui tournent autour de lui ; la silhouette de L'Argenté se dresse dans son dos et refait son geste. */
-const CA=(()=>{const {T,cl,lp,ez,rn,poly,lisse,brise,bz,TAU}=K5;let S=null;
-function init(){FER=forge();const w=250,h=230;S=LB.cacheLayer(w,h,c=>{const k=document.createElement('canvas'),m=c.getTransform();k.width=c.canvas.width;k.height=c.canvas.height;const x=k.getContext('2d',{willReadFrequently:true});x.setTransform(m);x.save();x.translate(118,222);AG.draw(x,0,0,.4,{lant:1,halo:0});x.restore();
+const CA=(()=>{const {T,cl,lp,ez,rn,poly,lisse,brise,bz,TAU}=K5;
+const Q=UNI5.cuve({fer:()=>DZ.ton(0,()=>forge()),ombre(){const w=250,h=230,S=LB.cacheLayer(w,h,c=>{const k=document.createElement('canvas'),m=c.getTransform();k.width=c.canvas.width;k.height=c.canvas.height;const x=k.getContext('2d',{willReadFrequently:true});x.setTransform(m);x.save();x.translate(118,222);AG.draw(x,0,0,.4,{lant:1,halo:0,neuf:1});x.restore();
     /* une seule lumière : chaque ton du dessin devient un ton d'argent */const I=x.getImageData(0,0,k.width,k.height),d=I.data;for(let i=0;i<d.length;i+=4)if(d[i+3]){const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255,q=LB.vol.ramp(K5.R.argent,.4+.62*Math.pow(l,.8));d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2]}x.putImageData(I,0,0);x.setTransform(1,0,0,1,0,0);
-    x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,k.height*.42,0,k.height*.8);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,k.width,k.height);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(k,0,0);c.restore();k.width=0},{jet:true,k:3});S._b=[-118,-222,w,h]}
+    x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,k.height*.42,0,k.height*.8);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,k.width,k.height);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(k,0,0);c.restore();k.width=0},{jet:true,k:3});S._b=[-118,-222,w,h];return S}});
 const lueur=(c,x,y,r,a)=>{const g=c.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,'rgba(244,246,248,'+a+')');g.addColorStop(.4,'rgba(214,220,226,'+a*.4+')');g.addColorStop(1,'rgba(201,206,211,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
 /* débris en ronde : ellipse autour du buste ; av = moitié devant */
 function ronde(c,t,av){const r=rn(77);for(let i=0;i<18;i++){const R=196+r()*46,a=t*(.42+r()*.1)+i/18*TAU,z=Math.sin(a),s=(5+r()*10)*(1+.3*z),y=-236+r()*70-35+z*40,x=Math.cos(a)*R+4,w=t*1.4+i;if((z>0)!==av||av)continue;/* débris derrière lui : rien ne traverse le corps ni les bras */c.save();c.translate(x,y);c.rotate(w*.6);
@@ -12,7 +12,7 @@ function ronde(c,t,av){const r=rn(77);for(let i=0;i<18;i++){const R=196+r()*46,a
 /* ---------- lame : la barre a éclaté sous le Lumen. Ses tronçons de fer restent pris dans l'âme de la lame, ses frettes la serrent encore, la lumière forge les deux tranchants ----------
    Repère de la barre : la main est en y -62, la pointe vers le haut */
 const CO={g:[[-8,-88],[-21,-104],[-24,-176],[-17,-183],[-25,-197],[-27,-292],[-19,-300],[-24,-314],[-16,-384],[2,-446]],d:[[2,-446],[13,-380],[20,-338],[13,-329],[22,-318],[25,-222],[17,-213],[23,-201],[21,-104],[8,-88]]},AME=[[-6.5,-90],[-7,-240],[-4.5,-366],[1,-404],[5,-364],[7,-240],[6.5,-90]];
-let FER=null;const TR=[[-94,-128],[-137,-166],[-181,-228],[-238,-262],[-275,-316],[-328,-352]];
+const TR=[[-94,-128],[-137,-166],[-181,-228],[-238,-262],[-275,-316],[-328,-352]];
 function forge(){return DZ.cale(110,500,55,470,c=>{const {ligne,piece,P,B}=K5,A=(v,a)=>T('argent',v,a),tout=[...CO.g,...CO.d.slice(1)],corps=()=>poly(c,tout,A(.3));corps();
   const S=new Path2D();tout.forEach((q,i)=>i?S.lineTo(...q):S.moveTo(...q));S.closePath();c.save();c.clip(S);
   /* deux biseaux, chacun taillé en facettes franches */
@@ -31,7 +31,7 @@ function forge(){return DZ.cale(110,500,55,470,c=>{const {ligne,piece,P,B}=K5,A=
   /* poignée : la barre nue ; pommeau : son bout arraché */poly(c,[[-7.5,-74],[7.5,-74],[8.5,4],[-8.5,4]],T('fer',.2));poly(c,[[-7.5,-74],[-2,-74],[-2,4],[-8.5,4]],T('fer',.74));poly(c,[[4,-74],[7.5,-74],[8.5,4],[5,4]],T('fer',.03));for(const y of [-38,-28,-18]){ligne(c,[[-9,y+3],[0,y],[9,y-3]],T('fer',.04),5.4);ligne(c,[[-9,y+2.4],[0,y-.6],[9,y-3.6]],T('fer',.66),2.6)}poly(c,[[-10,0],[9,-2],[12,12],[2,24],[-3,14],[-9,17]],T('fer',.22));poly(c,[[-10,0],[0,-1],[-2,13],[-9,17]],T('fer',.8))},3)}
 function lame(c,t,p){const A=(v,a)=>T('argent',v,a);
   /* halo serré, dans la forme de la lame */c.save();c.lineCap='round';c.lineJoin='round';for(const [w,a] of [[74,.05],[54,.07],[36,.1]]){c.strokeStyle=A(.8,a*(.8+.5*p));c.lineWidth=w;c.beginPath();c.moveTo(0,-110);c.lineTo(0,-380);c.stroke()}c.restore();
-  DZ.pose(c,FER);
+  DZ.pose(c,Q.fer);
   /* le pouls : une onde part de la main, passe entre les tronçons de fer, sort par la pointe */
   const u=(t*.62)%1,y=-90-u*u*(3-2*u)*340;c.save();c.beginPath();AME.forEach((q,i)=>i?c.lineTo(q[0]*1.1,q[1]):c.moveTo(q[0]*1.1,q[1]));c.closePath();c.clip();const g=c.createLinearGradient(0,y+46,0,y-22);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.7,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(-12,y-24,24,72);c.restore();
   for(const s of [-1,1]){const E=s<0?CO.g:CO.d.slice().reverse(),at=Y=>{for(let i=1;i<E.length;i++)if(E[i][1]<=Y){const k=(Y-E[i-1][1])/(E[i][1]-E[i-1][1]||1);return lp(E[i-1][0],E[i][0],k)}return 2},L=[];for(let j=0;j<=8;j++){const Y=Math.max(-444,Math.min(-90,y+22-j*7));L.push([at(Y),Y])}brise(c,L,'rgba(255,255,255,'+(.9*Math.sin(Math.PI*u))+')',3.4)}
@@ -40,11 +40,11 @@ function lame(c,t,p){const A=(v,a)=>T('argent',v,a);
 function draw(c,x,y,t){const p=.5+.5*Math.sin(t*2.1),sc=.97;
   DZ.draw(c,x,y,t,{k:1,e:7+2*p,lant:1,s:sc,ba:-1.76,e1:[146,-190],h:[122,-112],e2:[-150,-216],h2:[-212,-172],repli:.3,ecart:1,poignet:-.1,maillons:4,
     dos:c=>{lueur(c,0,-250,300,.34+.1*p);
-      c.save();c.translate(168+Math.sin(t*.9)*4,-128+Math.sin(t*1.1)*3);c.scale(1.7,1.7);c.globalAlpha=.24;c.save();c.translate(8,3);c.drawImage(S,...S._b);c.restore();c.globalAlpha=.9+.1*p;c.drawImage(S,...S._b);c.restore();
+      c.save();const S=Q.ombre;c.translate(168+Math.sin(t*.9)*4,-128+Math.sin(t*1.1)*3);c.scale(1.7,1.7);c.globalAlpha=.24;c.save();c.translate(8,3);c.drawImage(S,...S._b);c.restore();c.globalAlpha=.9+.1*p;c.drawImage(S,...S._b);c.restore();
       ronde(c,t,false);
       /* le corps de lumière, visible entre les plaques */c.fillStyle=T('argent',.86);lisse(c,[[-104,-300],[-40,-330],[40,-330],[112,-306],[118,-250],[84,-200],[70,-150],[-60,-150],[-86,-204],[-116,-250]],1);c.fill();lueur(c,-6,-236,170,.8)},
     lame:c=>lame(c,t,p)});
   c.save();c.translate(x,y);c.scale(sc,sc);lueur(c,-14,-220,120,.5+.2*p);
   /* la lame éclaire le sol et le bas des jambes */c.save();c.scale(1,.16);{const g=c.createRadialGradient(-110,20,10,-110,20,230);g.addColorStop(0,'rgba(222,228,233,'+(.34+.12*p)+')');g.addColorStop(1,'rgba(201,206,211,0)');c.fillStyle=g;c.fillRect(-350,-220,480,480)}c.restore();ronde(c,t,true);
   /* Lumen qui monte du sol */const r=rn(29);for(let i=0;i<26;i++){const a=(r()-.45)*300,h=r()*220,u=(t*(.2+r()*.2)+r())%1,z=1.2+r()*2.4;c.globalAlpha=Math.sin(Math.PI*u);const X=a+Math.sin(t*1.2+i)*7,Y=-h-u*120;poly(c,[[X-z,Y],[X,Y-z*2.2],[X+z,Y],[X,Y+z*2.2]],T('argent',.75+.25*r()))}c.restore()}
-return{init,draw,lame,ronde,lueur,fer:()=>FER}})();
+return{draw,lame,ronde,lueur,Q,fer:()=>Q.fer}})();

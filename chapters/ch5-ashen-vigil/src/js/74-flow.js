@@ -35,7 +35,7 @@ function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.he
 const tenueQuiVient=()=>S.mode==='play'&&!S.paused&&PHASES[S.ph].tenue();
 /* ---- un pas de jeu ---- */
 function sonsFilm(t){const f=S.film;while(f&&f.i<f.sons.length&&f.sons[f.i][1]<=t){const q=f.sons[f.i++];if(t-q[1]<.25)LB.audio.play(q[0],{vol:q[2],rate:q[3]||1})}}
-function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,f=S.film;
+function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,f=S.film,P=PHASES[S.ph];if(P.devance&&S.mode!=='ko')P.devance();
   if(S.mode==='intro'){if(!f||e>=f.len)carteEntree();else sonsFilm(e);return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){if(!f){if(e>=LB.scene.chute())cartePhase()}else if(e+(f.dec||0)>=f.len)cartePhase();else sonsFilm(e+(f.dec||0));return}

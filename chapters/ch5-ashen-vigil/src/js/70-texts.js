@@ -1,4 +1,4 @@
-/* ---------- textes ---------- validés par Kevin le 22 déc. 2026 (docs/decisions/2026-12-22-lore-c5.md, § 3). Récit seulement, aucune aide de jeu. */
+/* ---------- textes validés (docs/decisions/2026-12-22-lore-c5.md, mot pour mot) : récit seulement, aucune aide de jeu ---------- */
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Silvered',"L'Argenté"),
     entree:()=>_('Beneath the tower, an old man raises his lantern and bars the way. Behind him, an open chain hangs from the wall, and the ash is stirring.','Sous la tour, un vieil homme lève sa lanterne et barre le passage. Derrière lui, une chaîne ouverte pend au mur, et la cendre remue.'),
@@ -11,5 +11,9 @@ const TXT={
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Silvered and the Unchained',"L'Argenté et le Désenchaîné"),
     entree:()=>_('The stairs lead to a room beneath the great lantern. Ash covers everything, even the sheets. The old man and the Unchained stand before the bed, side by side.',"L'escalier mène à une chambre, sous la grande lanterne. La cendre y couvre tout, jusqu'aux draps. Le vieil homme et le Désenchaîné se tiennent devant le lit, côte à côte."),
     fin:()=>_('The ash settles in the room. The Unchained lies down at the foot of the bed where the old man rests.','La cendre retombe dans la chambre. Le Désenchaîné se couche au pied du lit où repose le vieil homme.'),
-    mort:()=>_('Together, they have bested the Watcher. The room falls quiet again.','À deux, ils ont eu raison du Veilleur. La chambre retrouve son silence.')}};
+    mort:()=>_('Together, they have bested the Watcher. The room falls quiet again.','À deux, ils ont eu raison du Veilleur. La chambre retrouve son silence.'),
+    /* une fois unis : le nom, la défaite, et le passage pour les lecteurs d'écran */
+    boss2:()=>_('Silvergrave','Cendre-Argent'),
+    mort2:()=>_('Silvergrave closes over the Watcher. By morning, the wind carries off what is left of him.',"Cendre-Argent se referme sur le Veilleur. Au matin, le vent emporte ce qu'il en reste."),
+    union:()=>_("The old man pours his light into his companion's empty lantern.",'Le vieil homme verse sa lumière dans la lanterne vide de son compagnon.')}};
 function applyLang(){document.documentElement.lang=LB.lang.cur;$('retryBtn').textContent=_('Retry','Réessayer');$('skip').textContent=_('Skip ›','Passer ›');LB.wardSym();if(S.mode!=='menu')vies()}
