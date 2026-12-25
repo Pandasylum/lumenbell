@@ -22,8 +22,12 @@ js/19-esprit.js
 js/20-combat.js
 js/21-p1-veilleur.js
 js/22-p1-plans.js
-js/23-p1-jeu.js
 js/26-p1-fin-geste.js
+js/27-geant.js
+js/28-geant-gestes.js
+js/29-film.js
+js/24-p1-films.js
+js/23-p1-jeu.js
 js/40-gris.js
 js/61-menu-scene.js
 js/64-music.js

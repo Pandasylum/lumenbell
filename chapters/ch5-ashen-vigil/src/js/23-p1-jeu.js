@@ -4,7 +4,7 @@
    Q.L : un état par geste, dans l'ordre {k, g, ti contact, a et b d'un sort à tenir, res 'ok' ou 'rate'}, au format de LB.tenir. */
 const JEU1=(()=>{
   const SORTS={baton:{f:pBaton},chaine:{f:pChaine},vague:{f:pVague,tenir:1},rassemblee:{f:pRass,tenir:1}},NOM={easy:'facile',normal:'normal',hard:'difficile'};
-  let Q=null,der=null,pret=false,bul=1,passe=null,passeT=-9;
+  let Q=null,der=null,filme=null,pret=false,bul=1,passe=null,passeT=-9;
   LB.mem.set('p1-passe',{uses:['p1'],free(){LB.mem.zero(passe);passe=null}});
   const plaies=()=>FAITS.rage2?2:FAITS.rage1?1:0,monteP=p=>{p.type=p.type||TYPE.p1[p.id];if(!p.bl){const n=plaies();if(n)p.bl=()=>n}return p};
   function monte(q){ISSUE=q.iss;BRAS=q.bras;q.p=monteP(q.fab());q.C=cadence(q.p);ISSUE={};BRAS=0;
@@ -44,10 +44,13 @@ const JEU1=(()=>{
     if(Q.perce&&!Q.fait&&t>=o.hit){touche();if(S.mode!=='play')return}
     if(!Q.perce&&!Q.ferme&&o.fe!=null&&t>o.fe){Q.ferme=true;LB.parfait.fin()}
     if(o.suite!=null&&t>=o.suite-CAD.debut)tour()}
-  const prepare=()=>{if(pret)return;pret=true;DZ.casse=1;DZ.init();AG.init();AV.init();DV.init();S1.init()};
+  /* l'attaque en cours, dans le repère de la planche */
+  const combat5=(c,t)=>{const q=Q,u=heure(q,gt),x=q.C.ouv&&gestes().find(x=>x.g!=='tap'&&gt>=x.a-.1&&gt<x.b+1);
+      /* ce que le sort rencontre : son dôme, ou lui */{const but=!x||gt<x.a||x.res==='ok'||x.pris!=null&&x.tombe==null&&!x.res?1:LB.tenir.force(S.dome,gt);bul+=(but-bul)*Math.min(1,TPS.bulle/60)}bulle(bul);rendre(c,q.p,u,t)};
+  const prepare=()=>{if(pret)return;pret=true;DZ.casse=1;DZ.init();AG.init();AV.init();DV.init();S1.init();GT.init();FILM1.prepare()};
   LB.mem.onLost(()=>{if(pret){pret=false;for(const k in DOR)delete DOR[k];for(const k in FERTS)delete FERTS[k];C5F.chaine.sol=null;tas=null;prepare()}});
-  return{prepare,SORTS,seul,combo,lance,plaies,film:{entree:.1,fin:3},get Q(){return Q},heure:()=>heure(Q,gt),
-    debut(){prepare();NIV=NOM[S.dk];FAITS.rage1=FAITS.rage2=FAITS.ultime=0;Q=null;der=null;bul=1;passeT=-9;S.sautT=null;lance(attend)},
+  return{prepare,SORTS,seul,combo,lance,plaies,film:FILM1.dure,get Q(){return Q},heure:()=>heure(Q,gt),
+    debut(){prepare();NIV=NOM[S.dk];FAITS.rage1=FAITS.rage2=FAITS.ultime=0;Q=null;der=null;bul=1;passeT=-9;S.sautT=null;filme=null;lance(attend)},
     avance(){if(Q.C.ouv)pas();else if(gt>=S.suite)tour()},
     /* le Veilleur est tombé : ce qui arrivait sur lui passe, puis le vieil homme se remet en garde */
     meurt(){if(!Q.C.ouv)return;const L=gestes(),en=L.some(x=>x.g!=='tap'&&gt>=x.a&&gt<x.b),n=L.find(x=>!x.res&&x.ti>gt);if(!en&&(!n||n.ti-gt>TPS.repli.marge))lance(repli())},
@@ -56,8 +59,11 @@ const JEU1=(()=>{
     appuye(){if(S.pl.g==='dodge')S.sautT=gt},
     cible:()=>AV.geo(Q.p.f(heure(Q,gt))).poitrine,
     marques(){if(!Q.C.ouv)return null;const M=gestes().filter(x=>!x.res).map(x=>({a:x.ti-gt,b:(x.g==='tap'?x.ti:x.b)-gt,g:x.g})),o=Q.C.ouv;if(!Q.iss.rate&&!Q.perce&&o.op!=null){const a=Q.t0+o.op-gt;if(a+o.fe-o.op>0)M.push({a:Math.max(0,a),b:Math.max(0,a),g:'tap',w:o.fe-o.op})}return M},
-    peint(c,t){const q=Q,u=heure(q,gt),x=q.C.ouv&&gestes().find(x=>x.g!=='tap'&&gt>=x.a-.1&&gt<x.b+1);
-      /* ce que le sort rencontre : son dôme, ou lui */{const but=!x||gt<x.a||x.res==='ok'||x.pris!=null&&x.tombe==null&&!x.res?1:LB.tenir.force(S.dome,gt);bul+=(but-bul)*Math.min(1,TPS.bulle/60)}bulle(bul);
-      c.save();c.translate(SCENE.dx,SCENE.dy);rendre(c,q.p,u,t);LB.parfait.draw(c);frise(c,HX,HY);c.restore();
-      const d=(gt-passeT)/TPS.fondu;if(passe&&passe.width===brut.l(c)&&d<1&&S.mode!=='intro'){c.save();brut.id(c);c.globalAlpha=1-d;c.drawImage(passe,0,0);c.restore()}}}})();
+    peint(c,t){/* les deux scènes ; la fin reste à l'image sous sa carte, l'entrée rend la main au combat en un fondu */
+      if(S.mode==='intro'){filme='entree';FILM1.entree(c,gt-S.t0,t);return}
+      if(S.mode==='ko'){filme='fin';FILM1.fin(c,gt-S.t0,t,c=>combat5(c,t));return}
+      if(filme==='fin'&&S.mode==='card'){FILM1.fin(c,1e3,t);return}
+      if(filme){filme=null;if(!S.d.trial)garde()}
+      c.save();c.translate(SCENE.dx,SCENE.dy);combat5(c,t);LB.parfait.draw(c);frise(c,HX,HY);c.restore();
+      const d=(gt-passeT)/TPS.fondu;if(passe&&passe.width===brut.l(c)&&d<1){c.save();brut.id(c);c.globalAlpha=1-d;c.drawImage(passe,0,0);c.restore()}}}})();
 COMBAT[1]=JEU1;
