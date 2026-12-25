@@ -552,3 +552,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - C6 : la tour que le Roi arrache est la vraie tour du décor, pierre pour pierre, et son moignon reste ; les pierres lancées ont la taille de celles du mur.
 - 25 déc. 2026 · Chapitre I : à chaque grande rage bloquée, le Veilleur dresse un esprit de lumière aussi haut que le Colosse et le guide de sa place. Il frappe avec le lieu : le parapet, le creuset, la propre masse du Colosse, puis une cloche de lumière. Ce qui casse, sur lui comme autour, reste cassé jusqu'au bout.
+- 25 déc. 2026 · Chapitre VII (règles seulement, rien dans le jeu) : dans la montée, chaque ancien Veilleur sort de son tableau avec l'ombre de son géant ; au sommet, le Premier a un esprit blanc, et le final réunit les couleurs de tous les Veilleurs.
