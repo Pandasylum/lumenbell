@@ -422,6 +422,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV : sur la page des carnets, une enclume et une chaîne en tête et un nom en signes anciens ; à l'entrée, on voit enfin le Frère tendre la main vers la lanterne.
 - Nouvelles entrées au Chapitre I : la caméra vient sur le Colosse, puis son nom s'affiche ; au Chapitre III, le nom du boss apparaît aussi.
 - Pendant les scènes de phase, l'interface disparaît.
+- Chapitre VI (pas encore jouable) : tous les sorts et les rages de Vharos dessinés et animés, du Doyen à la porte jusqu'au Monstre ; parfois, quand quelque chose vous regarde, il faut ne plus bouger.
 
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
@@ -442,6 +443,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, outro : le fanal tient sous la bourrasque, les cloches des Flèches se balancent, une ombre passe sous l'eau et éteint le Phare.
 - C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
 - C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.
+- C6 (planche, pas encore dans le jeu) : une attaque qui pousse sans s'arrêter, à repousser en tapant plusieurs fois. Le souffle du dragon finit par lui rentrer dans la gueule. Le dragon, le Roi transformé et le Monstre finissent ainsi leurs rages et leurs ultimes. Le Doyen, lui, cache un point faible sous sa main : on le frappe quand elle s'écarte.
 
 - C2, la Voix Creuse lance ses sorts de ses mains et de son miroir ; chaque contre lui renvoie son propre sort et la touche autrement.
 - C2 : la fin du Cri et des Échos tourne autour du Veilleur avant l'impact.
@@ -525,6 +527,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Chapitre I : à la fin des phases I et II, le combat s'enchaîne avec la défaite du Colosse d'un seul mouvement, sans image qui saute.
 - 24 déc. 2026 · Une phase s'ouvre quand on a battu celle d'avant ; la battre en Difficile l'ouvre aussi en Normal et en Facile. En choisissant sa difficulté, on choisit maintenant sa phase. Les phases déjà atteintes restent ouvertes.
 - 24 déc. 2026 · Menu des réglages : sur une petite fenêtre, son fond couvre maintenant toutes les lignes, et les barres grises de Windows ont disparu.
+- 24 déc. 2026 · Chapitres V à VII, en préparation : en Difficile, chaque boss aura un geste à lui en plus, au même rythme qu'en Normal.
 - 24 déc. 2026 · Chapitre IV, en Normal et en Difficile : les combats ne se jouent plus deux fois dans le même ordre. Les boss enchaînent un ou deux sorts, puis deux ou trois après leur rage, comme au Chapitre II.
 - 24 déc. 2026 · Chapitres I à IV : le boss reprend plus vite après un sort vif et souffle un peu plus longtemps après un sort lourd. Le combat a moins le même battement d'une attaque à l'autre.
 - 24 déc. 2026 · Partir du menu droit en phase II ou III ne fige presque plus l'image (Chapitres I à III).
@@ -546,3 +549,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre I : le pont et le Clocher cassent pour de vrai sous le Colosse, et restent cassés. Il sort du lac couvert d'une lave épaisse qui se déchire sur lui, et quand il s'éteint, la neige se pose sur ses épaules. Le Veilleur, lui, plonge à sa suite sans hésiter.
 - 25 déc. 2026 · Chapitre II : la mer se brise en gouttes sur le quai et mouille les planches. Le Phare garde ses fenêtres et ses rouages du premier morceau au dernier. Les miroirs de la salle sont de vrais éclats de verre, et la lumière passe dedans.
 - 25 déc. 2026 · Chapitre III : les bras du chef crèvent vraiment la terre avant de frapper. Les ronces de la rage poussent, prennent feu par le haut et s'effondrent. Dans l'intro, on voit les racines étrangler la cloche, puis lâcher devant la lanterne.
+
+- C6 : la tour que le Roi arrache est la vraie tour du décor, pierre pour pierre, et son moignon reste ; les pierres lancées ont la taille de celles du mur.

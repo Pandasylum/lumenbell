@@ -162,6 +162,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-23 · Chapitre I, blessures du Colosse codées : quatre crans, gardés jusqu'à la statue, posture effacée pendant ses attaques · docs/decisions/2026-12-23-c1-blessures-code.md
 - 2026-12-23 · Chapitre I, intro et outro réanimées : la chaîne porte le plan 4, Veilleur en ombre sur le pont, fanal déjà allumé à l'outro · docs/decisions/2026-12-23-c1-intro-outro.md
 - 2026-12-23 · Chapitre II, la Voix Creuse : gestes, contres, ronde, entrée (8,9 s) et défaite (12,7 s) validés et codés · docs/decisions/2026-12-23-voix-animations.md
+- 2026-12-23 · Chapitre VI, phase I : sorts, points faibles, flamme à marteler, rages et ultime du Doyen validés en planche, rien de codé · docs/decisions/2026-12-23-c6-sorts.md
 - 2026-12-23 · Chapitre II, le Phare : gestes, rages, contres et entrée (13,8 s) validés et codés ; le Veilleur marche à l'entrée · docs/decisions/2026-12-23-phare-animations.md
 - 2026-12-23 · Chapitre I, gestes de combat du Colosse codés : corps entier animé, marteau à deux mains, rage qui sort du corps, timings inchangés · docs/decisions/2026-12-23-c1-gestes-combat.md
 - 2026-12-23 · Chapitre II, passage du Phare à la Sans-Fond animé et codé (12 s) : la lanterne tombe avec elle dedans, elle arrache ses armes au récif, son nom à la fin · docs/decisions/2026-12-23-passage-sans-fond.md
@@ -208,6 +209,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Cinématiques en vidéo essayées au C1 puis retirées : trop de contraintes ; les fins I et II y gagnent un départ en un seul mouvement · docs/decisions/2026-12-24-cinematiques-video.md
 - 2026-12-24 · Chapitre III : le décor de la phase I se prépare au menu, plus d'écran figé au départ · docs/decisions/2026-12-24-c3-ouverture.md
 - 2026-12-24 · Phases II et III à débloquer, par difficulté ; une difficulté ouvre le menu des phases ; version d'essai « Tout ouvert » · docs/decisions/2026-12-24-choix-phase.md
+- 2026-12-24 · C5 à C7 : une mécanique propre au Difficile par phase, un geste de plus en fin de sort, aucune variante · docs/decisions/2026-12-24-c5-c7-difficile.md
 - 2026-12-24 · Chapitre IV : combos tirés comme au Chapitre II (un ou deux sorts avant la rage, deux ou trois ensuite) ; pas de variantes d'un sort · docs/decisions/2026-12-24-c4-combos.md
 - 2026-12-24 · Une pause fixe par type de sort (vif, moyen, lourd), chapitres I à IV · docs/decisions/2026-12-24-pauses-par-sort.md
 - 2026-12-24 · Départ direct en phase II ou III : la phase se prépare au menu des phases, plus de longue image figée · docs/decisions/2026-12-24-depart-phase.md
@@ -247,3 +249,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C1 : onze défauts visibles repris, saut, dalles brisées, lave, mains de l'intro, neige, nuage de cendre (validé) · docs/decisions/2026-12-25-c1-defauts.md
 - 2026-12-25 · C2 : défauts visibles repris, eau, cloches du gouffre, faisceau, bras et matière du Phare, ombre de l'Ancien, éclats de la salle (validé) · docs/decisions/2026-12-25-c2-defauts.md
 - 2026-12-25 · C3 : défauts visibles repris, bras du chef, ronces en feu, onde du dernier contre, cloche de l'intro (validé) · docs/decisions/2026-12-25-c3-visibles.md
+- 2026-12-25 · C6 : dans la brèche (phase III) flotte une tourelle du rempart ; la tour VI reste debout. `docs/decisions/2026-12-23-c6-sorts.md`
