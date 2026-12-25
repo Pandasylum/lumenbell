@@ -6,11 +6,11 @@
 /* les secondes où il hisse la chaîne, dans le plan 10 (traction6.js) */
 const TRACTION=[5.75,6.95,8.15,9.35,10.5,11.6,13.05].flatMap((h,i)=>[['chaine',h+8.5,i?1:.75],...(i>1?[['porte',h+8.72,.42]]:[])]);
 const SC={1:{entree:{n:6,d:9.4,dit:[[2.1,5.1],[5.6,8.3]],sons:[['doyen1',2.1],['doyen2',5.6]]},
-  fin:{n:7,d:17.65,tue:3.12,de:5.3,dit:[[8.2,10.1]],sons:[['doyen3',7.85],['lourd',12.42,1],['fracas',12.47,.85]]}}};
+  fin:{n:7,d:17.65,tue:3.12,de:5.3,dit:[[8.2,10.1]],sons:[['doyen3',8.2],['lourd',12.42,1],['fracas',12.47,.85]]}}};
 /* phase II (plans 24 puis 8, 9, 10). av : un premier plan, sans texte, dans la même scène ; tout est compté depuis son début. lieux : les autres décors qu'elle traverse. noir : l'image du combat s'éteint avant la première de la scène */
-SC[2]={entree:{av:{n:24,d:5.2},n:8,d:14.2,dit:[[9.6,10.65],[11.2,12.75,2],[12.8,14.1]],sons:[['grondement',.2,.9],['siffle',.85,.8],['lourd',1.41,.9],['bloc',1.5,1],['dalles',2.4,1.1],['froid',2.7,.8],['tonnerre',3.35,1],['tonnerre',4.3,.8],['tonnerre',6.3,.8],['roi1',9.6],['tonnerre',10.75,1],['roi2',10.85],['roi3',12.45]]},
+SC[2]={entree:{av:{n:24,d:5.2},n:8,d:14.2,dit:[[9.6,10.65],[11.2,12.75,2],[12.8,14.1]],sons:[['grondement',.2,.9],['siffle',.85,.8],['lourd',1.41,.9],['bloc',1.5,1],['dalles',2.4,1.1],['froid',2.7,.8],['tonnerre',3.35,1],['tonnerre',4.3,.8],['tonnerre',6.3,.8],['roi1',9.6],['tonnerre',10.75,1],['roi2',11.15],['roi3',12.75]]},
   passages:[{n:9,d:9,tue:-1.4,fondu:1,dit:[],sons:[['lourd',6.17,1],['dalles',6.3,1]]}],
-  fin:{n:10,d:23.5,lieux:[1,3],tue:1.4,de:5.1,noir:.35,dit:[[14.2,15.9],[16.1,17.8]],sons:[['dalles',5.15,1.2],['fracas',5.4,1.1],['siffle',5.55,.9],['lourd',6.29,1.1],['explose',6.32,1],['garde',6.5,1],['bloc',6.6,1],['porte',8.77,.75],['porte',9.67,.75],['porte',10.37,.85],['porte',10.87,.85],['porte',11.22,.95],['cle',11.4,.8],['fracas',11.48,1.3],['planches',11.52,1],['lanceC',12.7,1.1],['arme',13.65,.9],...TRACTION,['roi4',13.85],['roi5',15.75],['grondement',21,1]]}};
+  fin:{n:10,d:23.5,lieux:[1,3],tue:1.4,de:5.1,noir:.35,dit:[[14.2,15.9],[16.1,17.8]],sons:[['dalles',5.15,1.2],['fracas',5.4,1.1],['siffle',5.55,.9],['lourd',6.29,1.1],['explose',6.32,1],['garde',6.5,1],['bloc',6.6,1],['porte',8.77,.75],['porte',9.67,.75],['porte',10.37,.85],['porte',10.87,.85],['porte',11.22,.95],['cle',11.4,.8],['fracas',11.48,1.3],['planches',11.52,1],['lanceC',12.7,1.1],['arme',13.65,.9],...TRACTION,['roi4',14.15],['roi5',16.05],['grondement',21,1]]}};
 const LEG={y:496,corps:23,ligne:29,large:620,fondu:.25,haut:96,ombre:.72};
 /* la scène en cours : q entree ou fin ; t secondes de son plan */
 const scene6=()=>S.sc.X,tScene=()=>gt-S.sc.t0;

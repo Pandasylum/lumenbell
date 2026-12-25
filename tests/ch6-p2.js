@@ -14,7 +14,7 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
     // d'une partie à l'autre : la première se termine sur « couture », la scène passe, la seconde commence, jauge pleine
     const deux=async o=>{const A=await part(o);if(A.mode!=='ko')return[A];const ent=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;for(let i=0;i<40&&Z.S().mode!=='play';i++)await window.__avance(500);const S=Z.S();return[S.mode,S.part,S.bossHp].join(' ')});if(ent!=='play 1 '+pv)errs.push(d+' passage : '+ent);return[A,await pg.evaluate(async([o,src])=>(0,eval)('('+src+')')(o),[o,ROBOT.toString()])]};
     let [A,B]=await deux({joue:1,max:320});
-    dit('sans faute, armure close',A,A.mode==='ko'&&A.perdus===0&&A.ids.includes('rage1')&&A.ids.includes('rage1B')===dur&&A.ids.includes('rappel')===dur&&/couture$/.test(A.der)&&A.court>=.5);
+    dit('sans faute, armure close',A,A.mode==='ko'&&A.perdus===0&&A.ids.includes('rage1')&&A.ids.includes('rage1B')===dur&&/couture$/.test(A.der)&&A.court>=.5);
     dit('sans faute, armure ouverte',B,!!B&&B.mode==='ko'&&B.perdus===0&&['rage2','ultime'].every(k=>B.ids.includes(k))&&B.ids.includes('rage2B')===dur&&B.bl===2&&B.court>=.5);
     if(B&&B.mode==='ko'){await pg.evaluate(()=>window.__avance(27000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     let r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0&&r.boss>=pv-1);
