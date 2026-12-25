@@ -19,6 +19,11 @@ Ordre dans la page : voir `js` dans `build.py` (chaque sorte y est lue dans ses 
 Ordre des plans : décor, géant, notre esprit, fantôme, Veilleur, éclats. Au sommet : esprit blanc, notre esprit, le Premier, Veilleur. L'esprit ne couvre jamais le Veilleur.
 Chaque scène complète est dans `scenes.js` : `combat(k)` (P1), `blanc` (P2), `sept` (P3), avec ses instants dans `T`, `S7_`, `E1`, `E2`.
 
+Profondeurs (P1, `ZV ZF ZE ZG` dans `scenes.js`) : Veilleur devant (486, échelle 1,16), fantôme au milieu (462, 0,7), notre esprit (448), géant au fond (434), très grand (`TG`), coupé par le haut si besoin. Pieds, ombre et lueur au même point. `jour:1` sur `GO.geant` : la lune dans son dos.
+Impact : un par boss, dans `CH` (`forge` pour le Colosse). Les autres gardent le choc froid en attendant.
+Esprit blanc : l'épée est sa lanterne ouverte en lame (`lame`, clé `la` de `GE` pour l'angle). `noir` monte par étapes : 0,25 bras de la chaîne, 0,56 moitié de la lame et épaules, 0,76 corps, 1 tout sauf le visage. `puits` : d'où part l'ombre. `reste` : ce qui demeure après notre contre.
+La planche ne montre pour l'instant que le Colosse et l'esprit blanc : le filtre est à la fin de `PLANS`, dans `scenes.js`.
+
 À savoir
 - Au codage, porter dans `shared/js/28-esprit.js` deux retouches faites ici à la construction (`esprit()` de `build.py`) : la teinte par fiche, et la marge de la boîte. Sans la marge, la lanterne de l'esprit est tranchée net quand le bâton est à plat.
 - Le coude des fantômes est donné clé par clé, jamais calculé : sinon l'avant-bras se retourne. Tout nouveau geste s'ajoute dans `Gk`.

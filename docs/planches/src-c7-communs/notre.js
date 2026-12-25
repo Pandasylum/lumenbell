@@ -4,7 +4,7 @@
    n : couleurs déjà reçues (0 à 7) ; q 0 à 1 : la suivante est en train d'entrer ; pt [x, y] à l'écran : là où la main est posée. Couleurs dans l'ordre des tours : EN.COUL. */
 const EN=(()=>{const {cl,sm,lp,w,TAU,HZ,meche}=OM,ESP=LB.esprit,COUL=['#ff8f3a','#35d6cb','#a6d63c','#9fd4f6','#c9ced8','#9a5cf5','#ffffff'],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mel=(a,b,k)=>{const A=rgb(a),B=rgb(b);return'#'+A.map((v,i)=>Math.round(lp(v,B[i],k)).toString(16).padStart(2,'0')).join('')};
 /* la taille : un peu plus grand à chaque couleur */const taille=(K,n)=>K*(1+.035*n);
-function fiche(o){const n=o.n||0,q=o.q||0,v=Math.min(7,n+sm(q)),bl=Math.pow(v/7,2),E={L:78,...o,K:taille(o.K||2,v)};
+function fiche(o){const n=o.n||0,q=o.q||0,v=Math.min(7,n+sm(q)),bl=Math.pow(v/7,2),E={L:78,pied:.85,...o,K:taille(o.K||2,v)};
   E.sols=rgb(mel('#ffd078','#eef3ff',bl)).join();
   E.teinte=(t,pl,b,x,u)=>{const [X,Y,W,H]=b;pl('color',mel('#ffb52e','#dfe6fa',sm(bl)));pl('screen',mel('#a8641a','#c4cdea',bl));
     let G=t.createLinearGradient(0,E.sol-150*E.K,0,E.sol);const a=mel('#fff0be','#ffffff',bl),m=mel('#ffce6e','#f0f4ff',bl),z=mel('#f08c28','#c9d6fb',bl);G.addColorStop(0,`rgba(${rgb(a)},${.42+.16*bl})`);G.addColorStop(.45,`rgba(${rgb(m)},${.22+.14*bl})`);G.addColorStop(1,`rgba(${rgb(z)},.3)`);pl('source-over',G);

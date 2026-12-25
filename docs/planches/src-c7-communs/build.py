@@ -12,11 +12,12 @@ def esprit():  # shared/js/28-esprit.js : une teinte par fiche (E.teinte), sans 
     s=un(s,"pl('color','#ffb52e');pl('screen','#a8641a');\n","if(E.teinte)E.teinte(t,pl,[XX,YY,LW,HB],x,u);else{pl('color','#ffb52e');pl('screen','#a8641a');\n")
     s=un(s,"G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G);","G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G)}")
     s=un(s,"G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');","G.addColorStop(0,'rgba('+(E.sols||'255,214,120')+','+.6*k+')');G.addColorStop(1,'rgba('+(E.sols||'255,170,70')+',0)');")
+    s=un(s,"(.25+.75*Math.min(1,-ay/24))","((E.pied||.25)+(1-(E.pied||.25))*Math.min(1,-ay/24))")  # E.pied : ce qu'il reste de ses pieds au sol
     # la lanterne pend plus loin que le bout du bâton : sans cette marge, la boîte la tranche quand le bâton est à plat. À porter aussi dans shared
     s=un(s,"return[Math.floor(x0),Math.floor(y0),Math.ceil(x1),Math.ceil(y1)]","const ma=K*(E.marge==null?34:E.marge);return[Math.floor(x0-ma),Math.floor(y0-ma),Math.ceil(x1+ma),Math.ceil(y1+ma)]")
     return s
-def premier():  # l'esprit n'a pas d'ombre au sol
-    return un(rd(Q+'src-c7-premier/premier.js'),"c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)","c.fillStyle=o.sansO?'rgba(0,0,0,0)':'rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)")
+def premier():  # l'esprit n'a pas d'ombre au sol ; le haut du bras à la lanterne se lit sur la nuit
+    return un(un(rd(Q+'src-c7-premier/premier.js'),"os(c,Sl,El,9.500,10,8.500,'nuit',.3,1)","os(c,Sl,El,9.500,10,9.500,'acier7',.26)"),"c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)","c.fillStyle=o.sansO?'rgba(0,0,0,0)':'rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)")
 def portraits():  # les figures seules, sans leur toile : les mêmes pièces, rendues au-dehors
     s=rd(Q+'src-c7-premier/portraits.js')
     s='const PO_L={v:null};\n'+un(s,"const L=vif===0?.6:","const L=PO_L.v!=null?PO_L.v:vif===0?.6:")
