@@ -65,18 +65,18 @@ function dessin(c,i,t,P,o,n){const DX=P.dx||0,DY=P.dy||0,SK=P.sk||0,TW=P.tw||1,Q
     else{const q=bL.q,z=PO.pat(bL);MN.leve(c,q.x,q.y,q.a,q.k,q.s,{...z,part:1});PO.avbras(c,bL);lant(q.x,q.y+3,LAN[i]);MN.leve(c,q.x,q.y,q.a,q.k,q.s,{...z,part:2})}
     arme();PO.avant(c,bA)});
   return{lan,main:mainL?M(...mainL):null,arme:M(P.x-S(-P.a)*-100,P.y)}}
-const pose_=(c,L)=>K6.pose(c,L);
+const pose_=(c,L)=>K6.pose(c,L);let VU=null;
 function fantome(c,i,x,y,t,o){o=o||{};const s=K*(o.s||1),mir=o.mir||1,al=o.al==null?1:o.al,li=o.libre||0,pli=o.plie||0,g=o.g==null?-9:o.g;if(al<=.01)return{};
   const P={...(o.ok>0&&o.ok<1?OKK[i](o.ok):G[i](g))};P.der=g>-1.3&&g<1.65?G[i](g-.09):P;P.l+=.012*S(t*.9+i)-.2*pli;P.dy+=(P.dy?0:1.6*S(t*1.25+i))+15*pli;P.dx+=8*pli;if(o.add)for(const n in o.add)P[n]=(P[n]||0)+o.add[n];if(o.plante>0&&o.plante<1.6){const q=PLA(o.plante);P.y+=q.y;P.ey+=q.y*.7;P.dy+=q.dy;P.l+=q.l;P.n+=q.n}P.f=g>-.5&&g<.9?sm(w(g,-.5,-.1))*(1-sm(w(g,.4,.9))):0;P.v=(o.souffle||0)+(g<0?0:Math.exp(-g*4)*(g<1.3?1:0));
   if(o.vers)o.vL=[(o.vers[0]-x)/s*mir,(o.vers[1]-y)/s+SOL];
   /* sous la mante penchée, la main vise bien le point : on défait la bascule du buste */if(o.vL){const a=-P.l,X=o.vL[0]-P.l*52-P.dx,Y=o.vL[1]-70-P.dy;o.vL=[X*C(a)-Y*S(a),70+X*S(a)+Y*C(a)]}
-  const pu=.62+.38*Math.pow(.5+.5*S(t*2.7),1.7),d=fin(c,s,B,4.5e5);let I;o.lum=0;const gl=LB.da.glow;LB.da.glow=()=>{};const F=calque('f-vrai',B,d,q=>{I=dessin(q,i,t,P,{...o,lum:li*pu,eveil:0},li)});LB.da.glow=gl;
+  const pu=.62+.38*Math.pow(.5+.5*S(t*2.7),1.7),d=fin(c,s,B,4.5e5);let I;/* au repos, repeint une image sur deux, en décalé de son géant */const net=v=>!v||v>=1,calme=!(g>-1.3&&g<1.65)&&!o.add&&!(o.plante>0&&o.plante<1.6)&&!o.vers&&net(li)&&net(o.ok)&&net(pli),cle=calme?[i,d.toFixed(4),li>0,o.ok>0,pli>0,!!o.net,Math.floor(t*30+.5)].join():null;let O;if(cle&&VU&&VU.cle===cle){I=VU.I;O=VU.O}else{o.lum=0;const gl=LB.da.glow;LB.da.glow=()=>{};const F=calque('f-vrai',B,d,q=>{I=dessin(q,i,t,P,{...o,lum:li*pu,eveil:0},li)});LB.da.glow=gl;
   /* la matière du fantôme : pâle, bleutée, ses vraies couleurs presque parties ; libre, elles reviennent un peu */
-  const O=calque('f-spectre',B,d,q=>pose(q,F));plein(O,'color','#93afdc');O.g.globalAlpha=1;plein(O,'screen','#2c3a58');{const q=O.g.createLinearGradient(0,-110,0,SOL);q.addColorStop(0,'rgba(196,218,255,.3)');q.addColorStop(.6,'rgba(130,166,232,.24)');q.addColorStop(1,'rgba(70,104,190,.45)');plein(O,'source-over',q)}garde(O,F);
+  O=calque('f-spectre',B,d,q=>pose(q,F));plein(O,'color','#93afdc');O.g.globalAlpha=1;plein(O,'screen','#2c3a58');{const q=O.g.createLinearGradient(0,-110,0,SOL);q.addColorStop(0,'rgba(196,218,255,.3)');q.addColorStop(.6,'rgba(130,166,232,.24)');q.addColorStop(1,'rgba(70,104,190,.45)');plein(O,'source-over',q)}garde(O,F);
   if(li>0){O.g.globalAlpha=.34*li;pose(O.g,F);O.g.globalAlpha=1}
   O.g.globalAlpha=.8;pose(O.g,lisere('f-bord',F,1.8,1.4,'#e3eeff'));O.g.globalAlpha=1;
-  const L=I.lan;if(li>0&&L)pose(O.g,vrai('f-lan',F,[[L[0],L[1],46,li]]));
-  fond(O,SOL-40,SOL+6,o.net?.9:.62);
+  if(li>0&&I.lan)pose(O.g,vrai('f-lan',F,[[I.lan[0],I.lan[1],46,li]]));
+  fond(O,SOL-40,SOL+6,o.net?.9:.62);VU={cle,I,O}}const L=I.lan;
   /* sa pâleur au sol, et la brume dont il est fait */c.save();c.globalAlpha*=al;c.save();c.globalCompositeOperation='screen';c.translate(x,y);c.scale(1,.16);LB.da.glow(c,0,0,120*s,li>.5?K7.HA[N[i]]:'120,160,235',.3+.25*li);c.restore();
   /* chaque botte presse le sol : son ombre de contact, qui pâlit quand elle se lève */if(!o.air)for(const f of [0,1]){const X=x+((f?-24:20)*[1.2,1.14,.98,.95,1.46,1.08][i]+(f?P.fx:P.gx))*s*mir,h=-(f?P.fy:P.gy);c.save();c.globalAlpha*=.75*Math.max(0,1-h/40);c.fillStyle='rgba(4,6,22,.8)';c.beginPath();c.ellipse(X,y+(f?1:-3)*s,26*s,4.2*s,0,0,TAU);c.fill();c.restore()}
   c.save();c.translate(x,y);c.scale(s*mir,s);c.translate(0,-SOL);c.globalAlpha*=.96;/* un voile derrière lui le détache du fond */c.save();c.globalCompositeOperation='screen';c.globalAlpha*=.5;LB.da.glow(c,0,20,150,'96,134,214',.4);c.restore();pose(c,O);c.restore();

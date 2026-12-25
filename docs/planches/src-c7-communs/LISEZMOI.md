@@ -35,3 +35,6 @@ Jambes de notre esprit : `marche.js`, `E.corps=MA(E,{ar,av,iy,pousse})`, réutil
 - Le coude des fantômes est donné clé par clé, jamais calculé : sinon l'avant-bras se retourne. Tout nouveau geste s'ajoute dans `Gk`.
 - L'épée du Dragon se tient pointe en bas et se plante : levée pointe en haut, la main se retournait.
 - Coût : 30 à 150 ms par image sur serveur sans carte graphique, à alléger au codage. Jamais mesuré sur le Redmi.
+- Fluidité : `piste` (`ombre.js`) traverse les clés sans s'arrêter ; pour une sortie du sol, donner `{net, ret, fin}` : `net` les membres qui frappent la dalle, `ret` ce qui suit en retard (tête, boule, queue). Mesurer ce qui change d'une image à l'autre : ni creux à zéro, ni pic d'une seule image.
+- Coût : au repos, géant et fantôme sont repeints une image sur deux, en décalé ; brisé, le géant est figé et chaque morceau découpé une seule fois ; le mur est cuit à la taille de l'écran. `page.html` peint d'avance une image de chaque moment avant de jouer une scène.
+- L'Ancien garde la main sur son ancre au repos (sinon son bras sautait en une image).
