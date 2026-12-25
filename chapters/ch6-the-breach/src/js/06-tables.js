@@ -5,8 +5,8 @@ const TPS={debut:1,mort:1.3,fondu:.6};
 const CHOC={touche:9,parfait:14,rage:8,baisse:40};   /* secousses de l'écran (unités), puis leur baisse par seconde ; celles des sorts et des contres sont dans leurs plans */
 /* COMBAT : les mêmes règles pour toute phase jouée par 20-combat.js.
    signe : où commence un sort sur l'horloge de son plan (avant, le boss est au repos) ; souffle : d'un sort au suivant dans un combo, après le dernier coup ; lie : fondu d'une pose à l'autre ; reste : les effets du sort d'avant s'éteignent ;
-   attaque : le bouton gardé lève le dôme si le tenir est à moins de ça ; vue : au-delà, un appui est une garde ordinaire */
-const COMBAT={signe:.45,souffle:.3,lie:.42,reste:.5,/* ms par image, pour cuire la scène de fin pendant l'ultime */prep:5,attaque:2.2,vue:1.4,saut:[.27,.63,66],rate:.35,nuit:2.2,
+   vue : au-delà, un appui est une garde ordinaire */
+const COMBAT={signe:.45,souffle:.3,lie:.42,reste:.5,resteG:1.4,/* ms par image, pour cuire la scène de fin pendant l'ultime */prep:5,vue:1.4,saut:[.27,.63,66],rate:.35,nuit:2.2,
   /* ouvre : temps pour frapper, selon la difficulté (docs/decisions/2026-12-23-c6-sorts.md) */
   ouvre:{easy:1.2,normal:.9,hard:.9},
   /* marteler : n, appuis d'un sort de base et d'un finish ; dr, terrain regagné par seconde ; cad, cadence de référence ; souple : temps sans appui avant qu'elle revienne ; brise : le bouclier cède */

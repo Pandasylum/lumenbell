@@ -133,6 +133,7 @@ function solBrecheV(c){const V=VP6[2],r=rn(191);ombreSol(c,-108,425,46,6,.75);om
 /* morceaux du château qui flottent : le dessous arraché a l'épaisseur du mur */
 const epais=(L,w,h,ox,oy,dx,dy,tr,al)=>solide(w,h,ox,oy,c=>pose(c,L),dx,dy,tr,al);
 
+D6.fondV=fondV;
 {const f=D6.init;D6.init=function(l){f.apply(this,arguments);const vide=(L,g)=>{const c=L.getContext('2d');c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,L.width,L.height);c.restore();dans(L,g)};
  if(!l||l===1){dans(F.p0,fondV);dans(F.p1,porteV);for(const L of [F.p2a,F.p2])if(L)dans(L,c=>{RU6.piedsPorte(c);solPorteV(c);RU6.mat(c)})}if(l===1){for(const n of ['pI','pJ','pK'])F[n]=D6.rogne(F[n]);return}
  if(!l||l===2){vide(F.r2,solRempV);dans(F.r3,meublesV);F.crV=D6.CR.map(q=>merlon(q[0]));F.rp=D6.plein(avantR);/* le nuage passe derrière la tour ; l'abri de la cloche a son toit (même accord) */{const M=D6.plein(c=>B6.tour(c,70,404,1.060,{pt:0,k:.9,fin:.8})),L=document.createElement('canvas');L.width=F.r0.width;L.height=F.r0.height;for(const k of Object.keys(F.r0))if(k!=='getContext')try{L[k]=F.r0[k]}catch(e){}const g=L.getContext('2d');g.drawImage(F.r0,0,0);g.globalCompositeOperation='destination-in';g.drawImage(M,0,0,M.width,M.height,0,0,L.width,L.height);F.rT=L}F.rv=K6.cale(90,250,24,235,c=>B6.reverbere(c,0,0,1.36,.8,1));

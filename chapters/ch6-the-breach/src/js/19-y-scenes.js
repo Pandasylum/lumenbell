@@ -52,7 +52,7 @@ const recul=(t,L)=>{let x=0;for(const [a,k,d] of L){const u=S01(t,a,d||.45);x-=k
 const souffle=(c,x,d,k,seed,dv)=>onde(c,x,GY+5,d,k,seed,dv);
 function init(){Q.aV=bande('150,84,255','232,206,255','96,40,200');Q.aR=bande('206,96,214','255,206,240','120,40,170');
   const lune=(R)=>LB.cacheLayer(400,400,c=>LB.vol.lune(c,200,200,R,['#fff4f4','#f0d6e4','#cba6cf','#8f6cab'],9),{jet:true,k:2});Q.lune=lune(150);
-  F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>D6.porteFond(c,1));
+  F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});
 }
 return{film,ecran,aurore,rai,porte,force,bokeh,ombre,recul,souffle,init,Q}})();
 const DY=(()=>{const {T,cl,ez,lp,poly,ligne,galon,cale,etoffe,ruban,chaineT,lanterne,main,poing,coude,lueur,piece,P:Pa,lg}=K6,
@@ -116,7 +116,7 @@ const S=(p,a,b)=>ez((p-a)/(b-a)),
  cam=(c,z,x,y)=>{c.translate(480,270);c.scale(z,z);c.translate(-x,-y)},
  voile=(c,col,a)=>{if(a<=0)return;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=Math.min(1,a);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()};
 const secoue=(c,t,a)=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540;c.translate(480+Math.sin(t*71)*a,270+Math.cos(t*57)*a);c.scale(z,z);c.translate(-480,-270)}};
-const veil=(c,x,y,t,pose,o)=>{c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x,y+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,y,pose||'idle',t,{id:'p',lanternCol:'#ffe066',...o})};
+const veil=(c,x,y,t,pose,o)=>{c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x,y+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,y,pose||'idle',t,{id:'p',lanternCol:LB.BRAND.lantern,...o})};
 const marche=(c,x,y,t)=>veil(c,x,y-Math.abs(Math.sin(t*4.200))*2.600,t,'walk',{k:t});
 const jet=(c,x,y,k,n,R,seed,r)=>{const q=rn(seed);for(let i=0;i<n;i++){const a=q()*Math.PI*2,d=R*(.35+q())*(1-Math.pow(1-k,2.500)),s=(4+q()*q()*22),X=x+Math.cos(a)*d*1.250,Y=Math.min(GY+q()*24,y+Math.sin(a)*d*.8+k*k*300);c.save();c.translate(X,Y);c.rotate(i+k*4*(q()-.5));eclat(c,[[-s,s*.3],[-s*.6,-s*.7],[s*.4,-s*.8],[s,-s*.1],[s*.5,s*.8]],[0,0],.42,{r:r||'obs',ar:1.200});c.restore()}};
 const FELE=[[[[-12,-98],[-6,-84],[-13,-70],[-4,-54],[-10,-36],[-2,-14]],0],[[[-12,-98],[2,-92],[9,-78],[22,-68],[25,-50],[34,-36]],.1],[[[-12,-98],[-24,-90],[-23,-74],[-32,-62],[-30,-42]],.1],[[[-12,-98],[-5,-108],[-11,-116]],.05],[[[-13,-70],[-22,-56],[-19,-38],[-26,-22]],.5],[[[9,-78],[7,-62],[15,-46],[12,-24]],.45],[[[-4,-54],[4,-42],[2,-28]],.6]],
