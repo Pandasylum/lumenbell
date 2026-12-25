@@ -141,7 +141,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   sw1w:b=>[MARTEAU,b.t],sw1:b=>[MARTEAU,T.sw1w+b.t],swgap:b=>[MARTEAU,M1+b.t*KR],sw2w:b=>[MARTEAU,M1+(T.swgap+b.t)*KR],sw2:b=>[MARTEAU,M2+b.t],swrec:b=>[MARTEAU,M3+b.t],orb:b=>[MARTEAU,M3+b.t],
   fl_in:b=>[SOUFFLE,b.t*INS/T.fli],fl_out:b=>[SOUFFLE,INS+b.t],fl_stab:b=>[SOUFFLE,INS+T.flo+b.t],fl_rec:b=>[SOUFFLE_R,INS+T.flo+b.t],
   hurt:b=>av==='orb'?[MARTEAU,M3+T.cast+T.orb+b.t]:av==='fl_stab'?[SOUFFLE,INS+T.flo+T.dash+T.coup+b.t]:[TOUCHE,b.t],
-  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_sol:b=>[RAGE,RK0+T.rkt+T.rkj+b.t],fy_cast:b=>[PAREE,b.t],fy_fail:b=>[SOUFFLER,b.t]};
+  fy_roar:b=>[RAGE,b.t],fy_gap:b=>[RAGE,G.fy.i&&G.fy.i%4===0?RK0+b.t*.5:Math.max(J,jetT()-T.fyg+b.t)],fy_t:b=>[RAGE,jetT()+b.t],fy_j:b=>[RAGE,jetT()+T.fyt+b.t],rk_t:b=>[RAGE,RK0+b.t],rk_j:b=>[RAGE,RK0+T.rkt+b.t],fy_sol:b=>[RAGE,RK0+T.rkt+T.rkj+b.t],fy_cast:b=>[PAREE,b.t*RIP_T.bras.choc/RIP_T[G.rip?G.rip.k:'bras'].choc],fy_fail:b=>[SOUFFLER,b.t]};
  const jetT=()=>J+.9*(G.fy.i%4);   /* après le quatrième jet, la rage repart du premier */
  function pont(){const b=G.boss;if(G.mode!=='play'&&G.mode!=='lost')return null;if(b.s!=='hurt')av=b.s;const f=PONT_[b.s];return f?f(b):null}
  /* la Fonderie : le contre d'un creuset (QR.rg) garde ses propres poses */
@@ -222,7 +222,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function feuDos(c,M,t){const f=RP.f*.55+.6*cri();if(f<.02)return;const A=M.A,a=Math.atan2(A[1],A[0]);for(const [i,q] of EP.entries()){const x=A[0]*q[0]+A[2]*q[1]+A[4],y=A[1]*q[0]+A[3]*q[1]+A[5];flE(c,x,y+10,q[2],q[3]*f*(.86+.14*sin(t*9+i*2)),q[4]+a*30,t*11+i*1.7)}}
  function feuCorps(c,r,p,t){const f=RP.f,k=cri(),h=f*.5+k;if(h<.03)return;
   for(const [n,[E,W]] of r.plaies.bras.entries())for(let i=0;i<3;i++){const u=.3+.27*i;flE(c,lerp(E[0],W[0],u),lerp(E[1],W[1],u)-9,6,(10+26*h)*Math.min(1,h*1.6)*(.8+.2*sin(t*14+i*2+n)),6,t*13+i*1.9+n)}
-  for(const [n,q] of [p.F,p.P].entries()){const y=Math.min(-1,q[1]+(n?25:35));[[-44,12,22],[-30,17,46],[-14,13,28],[16,16,40],[29,11,20]].forEach(([x,w,z],i)=>flE(c,q[0]+x,y+4,w,z*(f*.6+1.7*k)*(.8+.2*sin(t*15+i+n*3)),x<0?-7:7,t*13+i+n*2))}}
+  const pi=RIP.pieds();if(pi>0)for(const [n,q] of [p.F,p.P].entries()){c.globalAlpha=pi;const y=Math.min(-1,q[1]+(n?25:35));[[-44,12,22],[-30,17,46],[-14,13,28],[16,16,40],[29,11,20]].forEach(([x,w,z],i)=>flE(c,q[0]+x,y+4,w,z*(f*.6+1.7*k)*(.8+.2*sin(t*15+i+n*3)),x<0?-7:7,t*13+i+n*2))}}
  /* la bouche d'un jet, k de 0 à 1 : le feu court le long du bras jusqu'au poing, déborde de la gueule, ou fend la poitrine entre ses mains */
  function charge(o,k,t){const i=JET_O.indexOf(o),x=o[0],y=o[1],e=ez(k),c=ctx;if(i<0||!BO)return;c.save();colGlow(c,x,y,(26+44*e)*SE,'255,150,60',.5*e);
   if(i===0||i===2){const [E,W]=BO.bras[i];for(let j=0;j<5;j++){const u=(t*2.2+j*.2)%1;if(u>e*1.4)continue;flE(c,lerp(E[0],W[0],u),lerp(E[1],W[1],u)-8,5+3*u,(12+20*u)*e,8*(1-u),t*15+j)}
@@ -250,20 +250,21 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   c.restore()}
  function depart(o,f,al,w,t){const i=JET_O.indexOf(o),c=ctx;if(i===3){c.save();c.globalAlpha=cl(al);fente(c,o[0],o[1],1,t);c.restore()}jetL(c,o,f,14+w*30,[13,15,14,17][Math.max(0,i)],t,al)}
  const repose=()=>JO.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});
- function dessine(c,o0){const T_=c.getTransform(),ex=(T_.e-E.M.e)/E.M.a,ey=(T_.f-E.M.f)/E.M.d,ph=E.ph;if(!E.actif||o0.tour){E.p=null;E.o={o:o0,X:ex,Y:ey};return COLOSSE.draw(c,o0)}
+ function dessine(c,o0){const T_=c.getTransform(),ex=(T_.e-E.M.e)/E.M.a,ey=(T_.f-E.M.f)/E.M.d,ph=E.ph,rip=ph===3?RIP.p3():null,libre=rip&&rip.s.libre?rip:null;if((!E.actif||o0.tour)&&!libre){E.p=null;E.o={o:o0,X:ex,Y:ey};return COLOSSE.draw(c,o0)}
   const o=COLOSSE.voute(o0),g=E.g,K=g?g.K:REPOS,d=K(g?g.t:0),e=K(g?Math.max(0,g.t-.06):0),[X0,Y0,s]=org(),t=o.t||0,p=base(o,ph);
   /* les ailes du jeu : on en garde le battement de repos, pas le geste */
   if(o.back){pris=true;c.save();o.back(()=>{});c.restore();pris=false}
   ad(p,d);for(const k of AI)p[k]=d[k];if(o.jaw>1&&ph!==2)p.ja=Math.max(p.ja,o.jaw);
   if(p.ja>12&&!reduce){const w=sin(t*47)*Math.min(1,(p.ja-12)/5);p.te+=w*.014;p.H[0]+=w*1.6;p.N[1]+=w*2}
   if(d.ng!=null){p.dN=(p.dN||0)+d.dN;p.dF=(p.dF||0)+d.dF;p.ng=cl(d.ng);p.ns=d.ns}
-  const [WX,WY]=raccorde(p,g?X0+d.rx*s:ex,g?Y0+d.ry*s:ey,o,s),dp=DEPART.k(ph),au=dp&&DEPART.au(ph),sx=((dp?lerp(WX,au[0],dp):WX)-ex)/s,sy=((dp?lerp(WY,au[1],dp):WY)-ey)/s;E.p=garde(p,WX,WY);E.o=null;
+  const [WX,WY]=raccorde(p,g?X0+d.rx*s:ex,g?Y0+d.ry*s:ey,o,s),dp=DEPART.k(ph),au=dp&&DEPART.au(ph),sx=((dp?lerp(WX,au[0],dp):WX)-ex)/s,sy=((dp?lerp(WY,au[1],dp):WY)-ey+(ph===1?RIP.vol(p):0))/s;E.p=garde(p,WX,WY);E.o=null;
   if(ph===2){p.bas=1e9;const f=Q.atk?tailTip().strike:0;if(f>0){for(let i=0;i<6;i++)p.q[i]-=(i%2?sy:sx)*f;p.qk=60*(1-f);p.vieQ=.7*(1-f)}}
   if(o.sol!=null)p.sol=o.sol-sy;
   if(p.bt){p.bt[0]-=sx;p.bt[1]-=sy;if(o.feu)p.bfeu=(k,x,y)=>{k.save();k.translate(-sx,-sy);o.feu(k,x+sx,y+sy);k.restore()}}
   if(K===MARTEAU)manche(p,d,g.t,ex,ey,s,sx,sy);
+  if(libre)libre.s.libre(p,libre.u,q=>[(q[0]-ex)/s-sx,(q[1]-ey)/s-sy]);   /* contre de rage : l'esprit le prend, son corps suit (49-contres-clocher.js) */
   if(dp){DEPART.corps(p,ph,dp);AL={bat:lerp(AL.bat,DEPART.ailes(ph),dp),env:lerp(AL.env,1,dp)}}   /* fin de phase : il va jusqu'à la première image de la scène */
-  p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);if(ph===1)feuDos(k,M,t);else if(ph===2)LAVES.feuDos(k,M,t,QR.rage||0)};
+  p.dos=(k,M)=>{if(libre){k.save();k.beginPath();k.rect(-2000,-2000,4000,2006);k.clip()}/* couché, ses ailes ne passent pas sous les dalles */voilure(k,M,p,d,e,t,ph);if(libre)k.restore();if(ph===1)feuDos(k,M,t);else if(ph===2)LAVES.feuDos(k,M,t,QR.rage||0)};
   c.save();c.translate(sx,sy);const r=COLOSSE.vif(c,p);
   if(o.breath!=null&&p.ja<6){const N=[r.T(-63.6,-218.9),r.T(-48.8,-219.8),r.T(-49.7,-202.2)];for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill()}}
   if(ph===1)feuCorps(c,r,p,t);c.restore();E.vue={r,p,s,X:ex+sx*s,Y:ey+sy*s};

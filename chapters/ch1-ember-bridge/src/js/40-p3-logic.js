@@ -47,9 +47,12 @@ function rNew(){LB.feats.phase(1,3,featRun());
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.9},atk:null,cn:null,last:'',n:0,
     sparks:[],floats:[],rings:[],exps:[],fbs:[],melts:[],steam:[],
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
-    rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1};
+    rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,
+    rip:null,bl:{},deg:0};   /* contre de rage en cours (RIP, 49-contres-clocher.js), ses plaies (27-plaies.js), l'état du sommet (43-p3-degats.js) */
 }
-function combat3(){R.mode='play';R.boss.wait=T.calme;R.bx=BX}
+/* le Clocher abîmé qui vient se cuit pendant le combat, jamais à l'instant du choc */
+const abime3=()=>{if(!LB.prep.reste())LB.prep.lance(LB.mem.screen(),[BEL3.abimer])};
+function combat3(){abime3();R.mode='play';R.boss.wait=T.calme;R.bx=BX}
 function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
@@ -175,27 +178,37 @@ function rAtkEnd(){
   if(a.chain&&a.chain.length&&R.mode==='play'){rLaunch(a.chain[0],{chain:a.chain.slice(1),fixed:a.fixed,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
   if(a.miss===0){
     if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
-    R.cn={sort:a.ult?null:a.kind,k:a.ult?'bolt':RATK[a.kind].cn,t:0,hit:false,lv:a.lv||0};b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
+    const k=a.ult?contreRage(a.lv):RATK[a.kind].cn;R.cn={sort:a.ult?null:a.kind,k,t:0,hit:false,lv:a.lv||0};if(RIP_T[k])RIP.lance(R,k);b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
     snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Riposte!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
   }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at,a.ult?null:a.kind);b.s='fail';b.t=0}
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
-  RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et la foudre viennent d'avoir lieu (contre) : la cloche garde son balancement */
+  RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et sa dernière vibration viennent d'avoir lieu (contre), la scène les continue */
 }
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
   pendingLore=false;el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
-  Q=null;R=rNew();R.apercu=true;R.healed=true;R.u1=true;R.bhp=0;BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
+  Q=null;R=rNew();R.apercu=true;R.healed=true;R.u1=true;R.bhp=0;R.deg=2;R.bl.pl=[2,3,4,5,6];BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
   startFinale();hud()}
+/* la grande corne cède au premier contre de rage de la seconde vie */
+function corneCede(){if(R.healed&&R.hornAt==null){R.hornAt=R.time;snd('corne-c1',1);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}}
+/* la rage du palier lv est payée */
+function ragePayee(c){R.bhp=Math.max(1,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));if(c&&c.lv===5)R.u5=true;if(c&&c.lv===55)R.u55=true}
 function rDamage(k,c){
-  if(k==='bolt'){
+  if(RIP_T[k]){   /* contres de rage et d'ultime : le coup, sa secousse et ses éclats sont dans la scène */
+    R.recoil=1;corneCede();
+    if(k==='cloche'){R.u1=true;R.bhp=0;R.rip=null;startFinale();return}
+    R.hitstop=.12;R.rep=Math.max(R.rep,R.time+RIP_T[k].pose-RIP_T[k].choc);ragePayee(c);
+    say(_('Riposte landed.','Riposte réussie.'));return;
+  }
+  if(k==='bolt'){   /* la foudre : la dernière rage de sa première vie, celle qui le ramène à la vie */
     const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   /* là où la foudre frappe : la tête, ou la grande corne à la première foudre de la seconde vie (rendu : 48-p3-render.js) */
     R.recoil=1;R.shake=reduce?0:16;R.hitstop=.12;R.flash=.5;sHit();sOrbHit();
     qBurst(tg[0],tg[1],40,['#ffffff','#fff0b0','#ffd966','#ffc15a']);
     qFlameBurst(tg[0],tg[1],1.5,true);R.shake=reduce?0:20;
     snd('impact-lourd-c1',.9,{rate:.8});
-    if(R.healed&&R.hornAt==null){R.hornAt=R.time;snd('corne-c1',1);const hp=cn3Point('corne',[R.bx+105,DECK-340]);qBurst(hp[0],hp[1],16,['#ffc15a','#ff7a2b','#ffffff'])}
+    corneCede();
     if(R.bhp<=LB.BOSS_RULES.finalHp){
       if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.cut3) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
@@ -204,9 +217,7 @@ function rDamage(k,c){
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
     }
-    R.bhp=Math.max(1,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));
-    if(c&&c.lv===5)R.u5=true;
-    if(c&&c.lv===55)R.u55=true;
+    ragePayee(c);
     say(_('The bell calls down the lightning on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
     return;
   }
@@ -227,7 +238,7 @@ function rDamage(k,c){
 /* point du corps du Colosse tel que le rendu l'a dessiné à la dernière image (COL3.k : coeur, tete, corne…), sinon la valeur par défaut */
 function cn3Point(n,def){const k=typeof COL3!=='undefined'&&COL3.k;return k&&k[n]?k[n].slice():def}
 function rCnStep(dt){
-  const c=R.cn,b=R.boss,p=R.pl;c.t+=dt;
+  const c=R.cn,b=R.boss,p=R.pl;c.t=RIP_T[c.k]&&R.rip?R.rip.u:c.t+dt;
   const sp=R_CN[c.k];
   if(c.k==='bell'){
     if(!c.d2&&c.t>=sp.ring){c.d2=true;ringBell(.55);R.flash=.2}
@@ -288,7 +299,7 @@ function chargeX(t){
   return PX+215+(BX-110-PX-215)*e;
 }
 function rStep(dt){
-  R.time+=dt;R.t+=dt;
+  R.time+=dt;R.t+=dt;RIP.pas(R,dt);
   for(let i=R.sparks.length-1;i>=0;i--){const s=R.sparks[i];s.life-=dt;if(s.life<=0){R.sparks.splice(i,1);continue}s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}
   for(let i=R.steam.length-1;i>=0;i--){const s=R.steam[i];s.life-=dt;if(s.life<=0){R.steam.splice(i,1);continue}s.x+=s.vx*dt;s.y+=s.vy*dt;s.s+=14*dt}
   for(let i=R.rings.length-1;i>=0;i--){R.rings[i].life-=dt;if(R.rings[i].life<=0)R.rings.splice(i,1)}

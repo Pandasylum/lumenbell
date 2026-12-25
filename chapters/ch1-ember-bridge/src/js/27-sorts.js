@@ -1,6 +1,6 @@
-/* ===== sorts et contres propres au Chapitre I (planche docs/planches/c1-colosse-sorts.html, validée le 23 décembre 2026) : marteau, orbe et bague de la phase I, tornades, lame de lumière, contres de la Fonderie.
+/* ===== sorts et contres propres au Chapitre I (planche docs/planches/c1-colosse-sorts.html, validée le 23 décembre 2026) : marteau et orbe de la phase I, tornades, lame de lumière, contres de la Fonderie.
    Dessin seul : instants, trajets, portée et impacts viennent de 20, 30 et 40. Le rayon, l'éclat d'un coup porté et le corps du Veilleur qui tire sont ceux de tous les chapitres (LB.contre, shared/js/27-contre.js).
-   SRT : marteau(c,S) la flamme derrière la masse, orbe() et bague() les contres de la phase I, contres(c,L,cible) les impacts de la Fonderie, corps(o) le geste du Veilleur. FXN reçoit tornade, croissant, rayon et charge. ===== */
+   SRT : marteau(c,S) la flamme derrière la masse, orbe() le contre de la phase I, contres(c,L,cible) les impacts de la Fonderie, corps(o) le geste du Veilleur. FXN reçoit tornade, croissant, rayon et charge. ===== */
 const SRT=(()=>{
   const PI=Math.PI,TAU=PI*2,cl=v=>v<0?0:v>1?1:v,sm=u=>{u=cl(u);return u*u*(3-2*u)},eo=u=>1-Math.pow(1-cl(u),3),lp=(a,b,u)=>a+(b-a)*u,FX=LB.fx,HZ=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
   const FEU=['#8e2418','#d4501f','#ff9a35','#ffe08a'],OR=['#d9782c','#ffc85e','#ffe9a8','#fffdf0'];
@@ -62,7 +62,7 @@ const SRT=(()=>{
     c.globalAlpha=A}
   const FUME=['#3a1f3c','#5b3350'];
 
-  /* ---- la lame de lumière (contre des ailes, bague de la rage I) : croissant peint en quatre tons, tranchant clair, lambeaux de lumière qui s'en détachent derrière ---- */
+  /* ---- la lame de lumière (contre des ailes) : croissant peint en quatre tons, tranchant clair, lambeaux de lumière qui s'en détachent derrière ---- */
   function croissant(c,x,y,a,R){const A=c.globalAlpha, t=hor(),ca=Math.cos(a),sa=Math.sin(a),W=(u,v)=>[x+u*ca-v*sa,y+u*sa+v*ca],b=1.36;R*=1.06;
     for(let i=0;i<11;i++){const v=(t*3.1+HZ(i,1))%1,h=lp(-1.15,1.15,(i+.5)/11),L=R*(.55+1.1*HZ(i,2))*(1-.35*Math.abs(h)),e=R*.11*(1-v)*(1-.4*Math.abs(h)),u0=R*Math.cos(h)*.8-R*.9*v,p=W(u0,R*Math.sin(h)),q=W(u0-L,R*Math.sin(h)*(1+.16*v)),m=W(u0-L*.25,R*Math.sin(h)+e),k=W(u0-L*.25,R*Math.sin(h)-e);c.globalAlpha=A*(1-v)*.85;c.fillStyle=i%3?'#ffcf6e':'#fff3c4';c.beginPath();c.moveTo(p[0],p[1]);c.quadraticCurveTo(m[0],m[1],q[0],q[1]);c.quadraticCurveTo(k[0],k[1],p[0],p[1]);c.fill()}
     c.globalAlpha=A;for(let j=0;j<4;j++){const ep=[.36,.26,.16,.07][j],bb=b*[1,.94,.84,.7][j],M=12;for(let i=0;i<=M;i++){const h=lp(-bb,bb,i/M),r=R*(1-.012*j),p=W(Math.cos(h)*r,Math.sin(h)*r);P(p[0],p[1])}for(let i=M;i>=0;i--){const h=lp(-bb,bb,i/M),k=Math.pow(Math.cos(h/bb*PI/2),.9),d=i%2&&j<2?.16*Math.sin(t*27+i*1.9+j):0,r=R*(1-.012*j-(ep+d)*k),p=W(Math.cos(h)*r,Math.sin(h)*r);P(p[0],p[1])}lisse(c,['#e8963a','#ffc85e','#ffe9a8','#fffdf0'][j])}
@@ -70,24 +70,6 @@ const SRT=(()=>{
 
   /* ---- le contre de la rage (I) : la lumière entre dans le pont, court dessous et le crève en lames de plus en plus hautes jusqu'au Colosse, puis jaillit sous lui et lui arrache ses flammes. Mêmes instants : 0 frappe, .55 arrivée ---- */
   function lameL(c,x,y,w,h,pen,al){c.globalAlpha=al;for(let j=0;j<3;j++){const k=[1,.62,.28][j];P(x-w*k,y+3);P(x-w*k*.8+pen*.2,y-h*.35*k);P(x+pen*.75,y-h*(.8-.06*j));P(x+pen,y-h*(1-.1*j));P(x+pen*.82+w*k*.25,y-h*(.74-.06*j));P(x+w*k*.9+pen*.25,y-h*.3*k);P(x+w*k,y+3);lisse(c,['#f0a03c','#ffd97a','#fffdf0'][j])}}
-  function bague(){const r=G.ringFx;if(!r)return;const c=ctx,t=r.t,tm=hor(),x0=G.pl.x+34,xe=BX-80,Y=DECK+4,L=xe-x0,A=c.globalAlpha;c.save();
-    /* frappe : la lumière s'écrase sur les dalles et s'étale à plat */
-    if(t<.4){const u=t/.4,e=eo(u);for(let k=0;k<2;k++){const v=cl(u*1.2-k*.2);if(v>0&&v<1)FX.onde(c,x0,Y,(20+170*eo(v)),(5+26*eo(v)),v,13,['#ffc85e','#fff6cf'],k)}
-      for(let i=0;i<11;i++){const a=-PI+(i+.5)*PI/11,l=(46+74*HZ(i,1))*e,w=7*(1-u);if(w>.4){c.fillStyle=i%2?'#ffe9a8':'#ffb23e';const X=x0+Math.cos(a)*l,Z=Y-6+Math.sin(a)*l*.85;c.beginPath();c.moveTo(x0+Math.cos(a)*l*.3-Math.sin(a)*w,Y-6+Math.sin(a)*l*.25+Math.cos(a)*w);c.lineTo(X+Math.cos(a)*26,Z+Math.sin(a)*26);c.lineTo(x0+Math.cos(a)*l*.3+Math.sin(a)*w,Y-6+Math.sin(a)*l*.25-Math.cos(a)*w);c.fill()}}
-      FX.etoile(c,x0,Y-8,104*(1-u*.8),11,.2,'#ffc85e',.42);FX.etoile(c,x0,Y-8,64*(1-u),11,.5,'#fffdf0',.45);LB.contre.jet(c,x0,Y-8,t,18,-PI/2,2.4,420,OR,4,Y,.7)}
-    /* sous les dalles : la fissure s'ouvre devant la crête et reste incandescente */
-    const q=cl(t/.55),f=q*q*.45+q*.55,refroid=1-sm((t-.6)/.45);
-    if(refroid>0){const pts=[];for(let i=0;i<=16;i++)pts.push([x0+L*i/16,Y-3+(i&&i<16?(HZ(i,3)-.5)*11:0)]);c.globalAlpha=refroid;FX.brisure(c,pts,f,13,'#e07a24',.1);FX.brisure(c,pts,f,7.5,'#ffd97a',.1);FX.brisure(c,pts,f,3,'#ffffff',.1);c.globalAlpha=1}
-    /* les lames : chacune naît quand la crête passe, monte, se couche vers lui et s'éteint */
-    const NB=15;for(let i=0;i<NB;i++){const e=(i+.6)/NB,ti=.55*(Math.sqrt(.55*.55+4*.45*e)-.55)/(.9),d=(t-ti)/.36;if(d<=0||d>=1)continue;const m=Math.sin(PI*Math.pow(d,.55)),h=(50+130*e)*(.5+.85*HZ(i,5))*m,x=x0+L*e+(HZ(i,11)-.5)*22;lameL(c,x,Y+(i%3)*3,(8+15*e)*(.7+.6*HZ(i,12))*(1-.4*d),h,(10+46*e)*(.4+d)*(.5+HZ(i,13)),1-d*d);
-      c.globalAlpha=1;LB.contre.jet(c,x,Y-4,t-ti,3,-1.3,1.3,300+160*e,OR,20+i,Y,.55);
-      if(i%2){const v=t-ti,a=HZ(i,6)*6+v*9,z=(6+6*HZ(i,7))*(1-d),X=x+(HZ(i,8)-.3)*150*v,Z=Y-8-330*v+760*v*v;if(Z<Y){c.fillStyle='#33203f';c.beginPath();c.moveTo(X+Math.cos(a)*z,Z+Math.sin(a)*z);c.lineTo(X-Math.sin(a)*z,Z+Math.cos(a)*z*.8);c.lineTo(X-Math.cos(a)*z,Z-Math.sin(a)*z);c.lineTo(X+Math.sin(a)*z*.7,Z-Math.cos(a)*z*.8);c.fill();c.fillStyle='#8386b4';c.beginPath();c.moveTo(X+Math.cos(a)*z,Z+Math.sin(a)*z);c.lineTo(X-Math.sin(a)*z,Z+Math.cos(a)*z*.8);c.lineTo(X,Z);c.fill()}}}
-    /* sous lui : la lumière sort d'un coup, l'enveloppe, ses flammes s'enroulent autour d'elle et partent */
-    if(t>=.55){const d=t-.55,g=eo(d/.12)*(1-sm((d-.3)/.4)),cy=DECK-120;
-      if(g>.01){c.save();c.beginPath();c.rect(-200,-60,W+400,Y+64);c.clip();LB.contre.rayon(c,[xe,Y],[xe+10,-46],17*g,g,tm);c.restore();for(let i=0;i<8;i++){const k=(i-3.5)/3.5,h=(210-110*Math.abs(k))*g*(1+.14*Math.sin(tm*21+i*2));lameL(c,xe+k*96,Y,17*(1-.4*Math.abs(k)),h,k*52,g*.95)}c.globalAlpha=1}
-      for(let i=0;i<14;i++){const v=cl((d-.02*i*.4)/.75);if(v<=0||v>=1)continue;const a=i*2.4+v*8,R_=(150-70*v)*(.75+.3*HZ(i,9)),X=xe+50+Math.cos(a)*R_,Z=Y-30-(60+430*v)*(.6+.5*HZ(i,10)),z=(1-v)*(Math.sin(a)>0?1:.65);FXN.lambeau(c,X,Z,17*z,96*z,-Math.sin(a)*40,tm*13+i)}
-      LB.contre.coup(c,d,[xe,cy],1.5,9,-.5,Y);COLFX.eclats(c,xe,DECK-2,d,26,['#ffe58a','#654055','#ff9a35','#2c1534'],360,17,DECK+2,304)}
-    c.restore();c.globalAlpha=A}
 
   /* ---- le rayon de la lanterne et tout ce qui en vient (contres des griffes, de la tête, des débris, du creuset) : celui des contres communs, dans la durée du jeu ---- */
   function rayon(c,f,to,u,w){if(u<=0||u>=1)return;const l=eo(u/.16),g=1-sm((u-.62)/.38);LB.contre.rayon(c,f,[lp(f[0],to[0],l),lp(f[1],to[1],l)],w*(Math.abs(to[0]-f[0])<30?.27:.42),g,hor())}
@@ -99,11 +81,11 @@ const SRT=(()=>{
 
   /* ---- corps du Veilleur pendant les contres de la Fonderie ---- */
   function corps(o){const k=Q.cn;if(!k||LB.motion.reduced())return;const rg=QR.rg,D=rg?[.2,1.55,2.1]:DEP[k.k];if(!D)return;let A=null;
-    if(k.k==='beam'&&!rg)A=leve(k.t);else if(k.t>D[0]){const d=rg?.75:0;A=LB.contre.corpsTir((rg?fdRef(k):k.t)-d-D[0],(rg?1.8:D[1])-D[0],(rg?2.2:D[2])-D[0])}
+    if(k.k==='beam'&&!rg)A=leve(k.t);else if(k.t>D[0]){A=LB.contre.corpsTir((rg?k.t+.3:k.t)-D[0],(rg?1.8:D[1])-D[0],(rg?2.2:D[2])-D[0])}
     if(!A)return;A.bras*=.35;A.bx*=.7;if(k.k==='stab'&&!rg){A.x*=.5;A.cape=.95*sm((k.t-.2)/.12)*(1-sm((k.t-.75)/.5));A.capeUp=0}o.anim=A}
   /* débris : il lève la lumière vers la voûte, puis l'abat */
   const N0=()=>LB.contre.corpsTir(-1,1,2);
   function leve(t){const K=[[0,{}],[.16,{iy:.86,q:.05,by:5,deux:1,flamme:1.6,cape:.05}],[.32,{iy:1.05,q:-.1,by:-14,bras:-.1,tete:-.2,deux:1,cape:.2,flamme:2.6,pv:-8}],[.48,{iy:1.05,q:-.11,by:-15,bras:-.12,tete:-.22,deux:1,cape:.25,flamme:2.6,pv:-8}],[.62,{iy:.84,q:.16,by:7,bx:8,bras:.2,tete:.1,deux:1,cape:.6,flamme:2,pr:12,pv:-12}],[.95,{iy:.88,q:.12,by:5,bx:5,bras:.14,tete:.06,deux:1,cape:.4,pr:12,pv:-12}],[1.45,{}]],o=N0();let i=0;while(i<K.length-1&&t>K[i+1][0])i++;const a=K[i],b=K[Math.min(K.length-1,i+1)],u=b[0]>a[0]?sm((t-a[0])/(b[0]-a[0])):1,z=N0();for(const k in z){if(typeof z[k]!=='number')continue;const p=a[1][k]==null?z[k]:a[1][k],q=b[1][k]==null?z[k]:b[1][k];o[k]=lp(p,q,u)}o.vent=1.1;return o}
 
   Object.assign(FXN,{tornade,croissant,rayon,charge});
-  return{marteau,orbe,bague,contres,corps}})();
+  return{marteau,orbe,contres,corps}})();

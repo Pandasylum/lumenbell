@@ -12,7 +12,7 @@ function heroPose3(){
   let hand=H0.slice(),sa=A0,rot=0,sy=1,glow=0;
   const x=heroX3();
   if(c){
-    const t=c.t;
+    const h=RIP_T[c.k]&&R_CN[c.k].hit,t=h?c.t<h?c.t/h:c.t-h+1:c.t;
     if(c.k==='plant'){
       /* contre des armes (maquette colosse-clocher.js) : sceptre pointé, le rayon part de la lanterne */
       const T=R_CN.plant.hit,tir=k3bump(t,T-.55,T+.45,.18);hand=mh(hand,[36,-76],tir);sa=ma(sa,-.12,tir);glow=tir;
@@ -23,7 +23,7 @@ function heroPose3(){
     }else if(c.k==='bell'){
       const u=es(clamp01(t/.2)),v=es(clamp01((t-.85)/.5)),w=u*(1-v);
       hand=mh(H0,[28,-92],w);hand[1]+=t>.1&&t<.5?Math.sin(t*55)*2.5:0;sa=ma(A0,-1.15,w);glow=.9*(1-v)
-    }else if(c.k==='bolt'){
+    }else if(cnRage(c.k)){   /* contres de rage et d'ultime : le Veilleur suit son esprit (LB.esprit.guide) à partir de ce geste */
       const u=es(clamp01(t/.25));hand=mh(H0,[28,-92],u);sa=ma(A0,-1.15,u);glow=1;
       if(t>1.5){const v=es(clamp01((t-1.5)/.4));hand=mh([28,-92],H0,v);sa=ma(-1.15,A0,v);glow=1-v}
     }

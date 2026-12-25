@@ -214,25 +214,26 @@ function endFury(){
   const b=G.boss,p=G.pl,F=G.fy;
   if(G.mode!=='play'||F.miss>0){repart(G,'rate');b.s='fy_fail';b.t=0;return}
   if(F.lvl===5||F.lvl===6){
-    b.s='fy_cast';b.t=0;p.s='ring';p.t=0;p.fired=false;
+    b.s='fy_cast';b.t=0;p.s='guide';p.t=0;RIP.lance(G,G.bl.g==null?'bras':'levier');   /* 29-contres-pont.js */
     say(_('Fury blocked. The Watcher raises his lantern.','Fureur bloquée. Le Veilleur lève sa lanterne.'));
   }else if(RUN.on)startFinal();   /* Épreuve : aucun temps ajouté */
   else{b.s='fy_sol';b.t=0;b.fury=0;LB.parfait.fin()}   /* il se redresse : la scène part de cette pose (DEPART) */
 }
 function startFinal(){
   const b=G.boss,p=G.pl;
-  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RACCORD.prend(RUN.on?0:DEPART.FONDU);   /* la scène : 29-p1-fin.js */
-  G.mode='won';G.p2=true;G.endIn=FP.fin;
+  b.s='fin';b.t=0;p.s='final';p.t=0;p.fired=true;G.hitstop=0;RIP.lance(G,'geant');RACCORD.prend(RUN.on?0:DEPART.FONDU);   /* la scène : 29-p1-fin.js */
+  G.mode='won';G.p2=true;G.endIn=FP.fin+RIP.scenes.geant.DT;
   if(!LB.scene.joue('p1out',()=>{G.endIn=.001},RUN.on))G.endIn=LB.scene.chute();
   say(_('The Watcher raises his lantern.','Le Veilleur lève sa lanterne.'));
 }
-function ringHit(){
+/* le contre de la rage touche : une seule fois, à son instant (RIP_SON) */
+function ripHit(){
   const b=G.boss;repart(G,'ok');blesse(G,G.bl.g==null?'g':'s');   /* rage 1 : la genouillère ; rage 2 : la lanière du front */
-  G.bhp=Math.max(0,G.bhp-pfDmg(1,G.bhp,LB.rageHp(DIFF.bd,1)));G.recoil=1;G.shake=reduce?0:12;G.hitstop=.12;G.flash=.6;
-  burst(BX-70,DECK-150,36,['#ffffff','#fff2b8','#bfeaff']);
-  sRock();sOrbHit();cry1(true);
-  b.s='hurt';b.t=0;b.hurtT=T.hHalo;b.fury=0;
-  say(_("The lantern's halo strikes the Colossus.",'Le halo de la lanterne frappe le Colosse.'));
+  G.bhp=Math.max(0,G.bhp-pfDmg(1,G.bhp,LB.rageHp(DIFF.bd,1)));
+  const D=RIP_T[G.rip.k];G.rep=Math.max(G.rep,G.time+D.pose-D.choc);PLAIES.ouvre(G,0);G.pl.s='ready';G.pl.t=0;G.hitstop=.12;
+  sOrbHit();cry1(true);
+  b.s='hurt';b.t=0;b.hurtT=T.hRage;b.fury=0;
+  say(_('Riposte landed.','Riposte réussie.'));
 }
 function bossStep(dt){
   const b=G.boss;b.t+=dt;
@@ -264,10 +265,9 @@ function bossStep(dt){
     case 'fy_gap':if(b.t>=T.fyg){b.s='fy_t';b.t=0}break;
     case 'rk_t':if(b.t>=T.rkt){b.s='rk_j';b.t=0;snd('grand-elan',1,{rate:.85})}break;
     case 'rk_j':if(b.t>=T.rkj)resolveRock();break;
-    case 'fy_cast':if(b.t>=T.ringAt+T.anneau)ringHit();break;
     case 'fy_sol':if(b.t>=T.fysol)startFinal();break;
     case 'fy_fail':if(b.t>=T.fyfail)toIdle();break;
-    case 'fin':finPas(FP_SON,b.t-dt,b.t);break;
+    case 'fin':{const h=RIP.scenes.geant.temps;finPas(FP_SON,h(b.t-dt),h(b.t))};break;
   }
 }
 let lastP=-1,lastB=-1,tries=[0,0,0,0],cntS=null;
@@ -280,7 +280,7 @@ function hud(){
   if(S.bhp!==lastB||S.mkBox!==bk){S.mkBox=bk;LB.hud.boss(S.bhp,bmax,LB.hud.marks(LB.rageHp(DIFF.bd,bk)));lastB=S.bhp}   /* repères : rages calculées (rageHp) et dernier PV */
 }
 function step(dt){
-  G.time+=dt;
+  G.time+=dt;RIP.pas(G,dt);
   for(const e of G.embers){e.y-=e.v*dt;e.x+=Math.sin(G.time*.8+e.ph)*8*dt;if(e.y<-10){e.y=H+10;e.x=rand(0,W)}}
   for(let i=G.sparks.length-1;i>=0;i--){const s=G.sparks[i];s.life-=dt;if(s.life<=0){G.sparks.splice(i,1);continue}s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}
   for(let i=G.rings.length-1;i>=0;i--){G.rings[i].life-=dt;if(G.rings[i].life<=0)G.rings.splice(i,1)}
@@ -294,13 +294,7 @@ function step(dt){
   else if(p.s==='dash'&&p.t>=T.dash){p.s='stab';p.t=0}
   else if(p.s==='stab'&&p.t>=T.stab){p.s='back';p.t=0}
   else if(p.s==='back'&&p.t>=T.back){p.s='ready';p.t=0}
-  else if(p.s==='ring'&&p.t>=T.ringAt+T.anneau){p.s='ready';p.t=0}
-  p.x=p.s==='final'?PONT.place(G.boss.t)[0]:PX;
-  if(p.s==='ring'&&!p.fired&&p.t>=T.ringAt){
-    p.fired=true;G.ringFx={t:0};G.shake=reduce?0:9;G.flash=.3;dust(PX,DECK);
-    snd('orbe',1,{rate:.8});
-  }
-  if(G.ringFx){G.ringFx.t+=dt;if(G.ringFx.t>1.3)G.ringFx=null} /* durée d'affichage seulement : le contre spectaculaire dure 1,3 s */
+  p.x=p.s==='final'?PONT.place(RIP.scenes.geant.temps(G.boss.t))[0]:PX;
   if(G.jf){G.jf.t-=dt;if(G.jf.t<=0)G.jf=null}
   if(G.mode==='intro')introStep(dt);
   bossStep(dt);
