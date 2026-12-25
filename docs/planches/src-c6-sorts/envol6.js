@@ -45,10 +45,17 @@ const serre=()=>cale(200,190,100,60,c=>{const D=[[-1.05,44,10],[-.42,58,11.5],[.
 function init(){if(Q.crane)return;VOL6.init();DN.init();Object.assign(Q,{crane:crane(),arcade:arcade(),mufle:mufle(),crocsH:crocsH(),crocsB:crocsB(),mach:machoire(),poit:poitrail(),ep:epaule(),bras:bras(),serre:serre()})}
 /* l'aile bat de l'épaule : le bras part, la main suit un temps après */
 const aileF=(c,m,P,t)=>{const a=P.a||0,b=P.a2==null?a:P.a2;NO.aile(c,[40*m,-58],{t:t+(m>0?.3:0),a:lp(-1.02,.06,(a+1)/2),mir:m,k:1.12,ou:1,dech:.3,vn:1,tp:lp(.34,-.3,(b+1)/2),pli:lp(.12,-.1,(b+1)/2),B:[58*m,46]});c.save();c.translate(44*m,-54);c.scale(m*.95,.95);c.rotate(lp(-.75,.1,(a+1)/2));pose(c,DN.Q.racine);c.restore()};
-const patteF=(c,m,P,k,main)=>{const E=[70*m,-8],s=P.s||0,H=main||[(60+34*s)*m,78+20*s-8*Math.abs(P.a||0)],l=92,d=Math.hypot(H[0]-E[0],H[1]-E[1]),lm=Math.max(l,d/2+1),A=coude(E,H,lm,lm,1),B=coude(E,H,lm,lm,-1),C=A[0]*m>B[0]*m?A:B,an=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
-  c.save();c.translate(...E);c.rotate(an(E,C));c.scale(lm/l,1);pose(c,Q.bras);c.restore();pose(c,Q.ep,E[0],E[1],0,m,1);c.save();c.translate(...C);c.rotate(an(C,H));c.scale(lm/l*1.02,lp(.9,1.15,s));pose(c,Q.bras);c.restore();c.save();c.translate(...H);c.rotate(main?an(C,H)-Math.PI/2:-m*.2*(1-s));c.scale(m*k,k*lp(.62,1,s));pose(c,Q.serre);c.restore()};
+/* où sont l'épaule, le coude, la serre. Serre levée : le coude passe d'un côté à l'autre par le bras tendu vers nous, et la paume tourne avec lui, sans jamais basculer d'un coup */
+const geoP=(m,P,main)=>{const E=[70*m,-8],s=P.s||0,H=main||[(60+34*s)*m,78+20*s-8*Math.abs(P.a||0)],l=92,dx=H[0]-E[0],dy=H[1]-E[1],lm=Math.max(l,Math.hypot(dx,dy)/2+1),A=coude(E,H,lm,lm,-m),an=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+  if(!main)return{E,H,C:A,a1:an(E,A),a2:an(A,H),ah:-m*.2*(1-s),k1:lm/l,k2:lm/l*1.02,s};
+  const B=coude(E,H,lm,lm,m),w=S(-dy,-l*.75,l*.75),C=[lp(A[0],B[0],w),lp(A[1],B[1],w)],h0=an(A,H)-Math.PI/2,h1=an(B,H)-Math.PI/2,tr=((h1-h0)*-m%TAU+TAU)%TAU;return{E,H,C,a1:an(E,C),a2:an(C,H),ah:h0-m*tr*w,k1:Math.max(.5,Math.hypot(C[0]-E[0],C[1]-E[1])/l),k2:Math.max(.5,Math.hypot(H[0]-C[0],H[1]-C[1])/l)*1.02,s}};
+const patteF=(c,m,P,k,main)=>{const G=geoP(m,P,main),{E,H,C,s}=G;
+  c.save();c.translate(...E);c.rotate(G.a1);c.scale(G.k1,1);pose(c,Q.bras);c.restore();pose(c,Q.ep,E[0],E[1],0,m,1);c.save();c.translate(...C);c.rotate(G.a2);c.scale(G.k2,lp(.9,1.15,s));pose(c,Q.bras);c.restore();c.save();c.translate(...H);c.rotate(G.ah);c.scale(m*k,k*lp(.62,1,s));pose(c,Q.serre);c.restore()};
+/* la main tendue, de l'écran au repère du corps ; et les quatre pointes de griffe, du corps à l'écran : les traînées partent de là */
+const mainF=P=>{if(!(P.m&&P.m[2]>0))return null;const k=.92*P.e,b=-9*(P.a||0),X=(P.m[0]-P.x)/k,Y=(P.m[1]-P.y)/k,ca=Math.cos(-(P.ro||0)),sa=Math.sin(-(P.ro||0)),z=[X*ca-Y*sa,X*sa+Y*ca-b],r=[-(60+34*(P.s||0)),78+20*(P.s||0)];return[lp(r[0],z[0],P.m[2]),lp(r[1],z[1],P.m[2])]};
+const pointes=P=>{const main=mainF(P);if(!main)return null;const G=geoP(-1,P,main),k=.92*P.e,b=-9*(P.a||0),q=.86*lp(1,1.25,P.pr||0)*lp(1,1.3,P.m[2]),co=Math.cos(G.ah),si=Math.sin(G.ah),cr=Math.cos(P.ro||0),sr=Math.sin(P.ro||0);return[[-1.05,44],[-.42,58],[.12,60],[.66,50]].map(([a,l])=>{const A=Math.PI/2-a*.95,x=-Math.cos(A)*l*1.8*q,y=(14+Math.sin(A)*l*1.8)*q*lp(.62,1,G.s),X=G.H[0]+x*co-y*si,Y=G.H[1]+x*si+y*co+b;return[P.x+k*(X*cr-Y*sr),P.y+k*(X*sr+Y*cr)]})};
 function peint(c,P,t){init();const pr=P.pr||0,a=P.a||0,b=-9*a,K=1+.5*pr,hx=(P.hx||0),hy=26+(P.hy||0)+30*pr+Math.sin(t*2.1)*3,k=.92*P.e,
-    main=P.m&&P.m[2]>0?(()=>{const X=(P.m[0]-P.x)/k,Y=(P.m[1]-P.y)/k,ca=Math.cos(-(P.ro||0)),sa=Math.sin(-(P.ro||0)),z=[X*ca-Y*sa,X*sa+Y*ca-b],r=[-(60+34*(P.s||0)),78+20*(P.s||0)];return[lp(r[0],z[0],P.m[2]),lp(r[1],z[1],P.m[2])]})():null;
+    main=mainF(P);
   c.save();c.translate(P.x,P.y);c.scale(k,k);c.rotate(P.ro||0);
   /* la queue, loin derrière : elle fouette au-dessus de la croupe */{const q=Math.sin(t*2.4),r=Math.sin(t*2.4-1.1);NO.echine(c,[[0,30+b],[46+20*q,70+b],[120+26*q,10+30*r],[168+36*r,-34+46*q]],12,26,3,{v:.14,cr:-1})}
   c.translate(0,b);
@@ -66,4 +73,4 @@ function peint(c,P,t){init();const pr=P.pr||0,a=P.a||0,b=-9*a,K=1+.5*pr,hx=(P.hx
 let tF=null;function draw(c,P,t){if(P.e<=0)return;const n=toile(tF,c);tF=n.canvas;const G=peint(n,P,t),v=cl(P.v==null?1-P.e*1.5:P.v);n.globalCompositeOperation='source-atop';if(v>0){n.fillStyle=`rgba(20,9,46,${.86*v})`;n.fillRect(-400,-400,1800,1400)}
   if(P.g>.2&&P.e>.12){const r=250*G.k*P.g,g=n.createRadialGradient(G.gueule[0],G.gueule[1],4,G.gueule[0],G.gueule[1],r);g.addColorStop(0,`rgba(190,120,255,${.2*P.g})`);g.addColorStop(1,'rgba(120,60,230,0)');n.fillStyle=g;n.fillRect(-400,-400,1800,1400)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=P.al==null?1:P.al;c.drawImage(tF,0,0);c.restore();return G}
-return{draw,init}})();
+return{draw,init,pointes}})();
