@@ -52,7 +52,7 @@ for(const id of list){
     // menu → difficulté Normal (la 1re fois) ; ensuite le menu se rouvre par #menuBtn
     if(loop>1)await pg.evaluate(()=>{const m=document.getElementById('menuBtn');m&&m.click()});
     await pg.waitForTimeout(300);
-    await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');d&&d.click()});
+    await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');if(d){d.click();document.querySelector('#mphP [data-ph="1"]').click()}});
     await pg.waitForTimeout(300);
     for(const ph of cfg.phases){
       if(ph!==cfg.phases[0]||loop>1){await pg.evaluate(()=>{const o=document.getElementById('ov');if(o&&!o.hidden)document.getElementById('go').click()}).catch(()=>{});

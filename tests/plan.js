@@ -23,7 +23,7 @@ const GROUPES=[
  {nom:'Chapitre IV · phase I',t:[...DIF.map(d=>['ch4-p1.js '+d,'ch4']),['texts.js ch4','ch4 textes']]},
  {nom:'Chapitre IV · phase II',t:DIF.map(d=>['ch4-p2.js '+d,'ch4'])},
  {nom:'Chapitre IV · phase III',t:DIF.map(d=>['ch4-p3.js '+d,'ch4'])},
- {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js','']]},
+ {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4'].map(c=>['phases.js '+c,c])]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
  {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},

@@ -433,7 +433,7 @@ const choc=(t,pos)=>{if(S.ph!==1||!S.ble)return;const g=950,c=X;S.ble.forEach((a
 const cuire=(k,s)=>{G=X;RES=Math.min(2.6,Math.ceil(ctxMain.canvas.width/W*s*4)/4);for(const J of JET)for(const z of J)if(z[0]===k)bit(X,z[1])};
 return{nb,nr,cuire,torse,tete,rx,rR,bout,pend,PB,canne,reste,goutte,choc,CH}})();
 const res=new Map();
-function finesse(id,o){const m=G.getTransform(),mx0=LB.lowMem?1.5:2.6;let r=Math.min(mx0,o.res||Math.hypot(m.a,m.b)/ZG),p=res.get(id);if(p&&r<=p*1.12&&r>=p*.55)return p;r=Math.min(mx0,Math.ceil(r*4)/4);if(!LB.prep.actif())res.set(id,r);return r}
+function finesse(id,o){const m=G.getTransform(),mx0=LB.lowMem?1.5:2.6;let r=Math.min(mx0,o.res||Math.hypot(m.a,m.b)/(ZG*ZE)),p=res.get(id);if(p&&r<=p*1.12&&r>=p*.55)return p;r=Math.min(mx0,Math.ceil(r*4)/4);if(!LB.prep.actif())res.set(id,r);return r}
 /* point d'attache dans le dos, à la ceinture, dans le repère de la figure (miroir compris) */
 function ceinture(o,t){const k=o.k%9,q=sq(k,o,t==null?o.t:t),D=N9[k],p=q.L([25*D.w,D.taille-2]);return[o.mir?-p[0]:p[0],p[1]]}
 /* o.mir : tourné vers la droite, la lune reste à droite ; o.anc : l'origine est la ceinture (ceinture()) au lieu du sol */

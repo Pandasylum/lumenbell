@@ -9,6 +9,10 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `doc
 | `08-matieres` (`K4`), `09-givre` (`G4`) | matières peintes et glace, pour tout le chapitre : à reprendre en phases II et III |
 | `10-orbite` (`ORB`), `12-feu` (`FEU4`) | ce qui tourne autour du Veilleur : point, ombre et vent d'une orbite ; feu, fumée, éclats de glace, déflagration, communs aux sorts et aux contres |
 | `13-dome` (`CASSE`) | le dôme des trois phases : tenu, lâché, brisé, trop tard, fatigue. Un tenir neuf passe par là, jamais par un code à part |
+| `14-lumiere` (`LUX`), `50-mise-en-scene` (`SCN4`) | contre-jour, nuit percée, rayons, caméra ; mise en scène des entrées et des fins, posée par-dessus les gestes |
+| `37-contres-rage` (`GC4`) | contres de rage et d'ultime sans foudre ; durées `GC4_T`, bruits `GC4S` (`06-tables`) |
+| `31-p2-fissures` (`FS4`), `49-p3-ponton` (`PONT`) | ce que les chocs laissent dans la salle et sur le ponton |
+| `49-p3-requin` (`NV`), `49-p3-gueule` (`GU`), `49-p3-scenes` (`SC5`) | Grand Blanc : vie, éclairage, bandes, caméra ; gueule vue de face ; naissance, lune, mort |
 | `39-vortex` (`VTX4`) | les trois vortex du chapitre : étoile, ombre, encre |
 | `11-terrasse` (`P1D`) | décor de la phase I et du menu, en bandes sans fin ; `prepare()` cuit une pièce par appel |
 | `20-p1-logic` | ce que les trois phases partagent ; la phase I vit dans `S.f`, la II dans `S.g`, la III dans `S.g3` |

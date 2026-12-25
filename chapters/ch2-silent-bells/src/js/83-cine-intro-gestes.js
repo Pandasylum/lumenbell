@@ -39,8 +39,9 @@
   V(0,{avant:(c,t,G)=>G.dep(1,()=>nappe(c,t,lp(1080,470,ez((t-1.6)/4.6)),478,9,300,120,.72,3))},{phare:(c,t,G)=>{const a=ez((t-.5)/1.2);G.L('banc2',.80*a,lp(330,-30,ez((t-.3)/4.9)));G.dep(.62,()=>nappe(c,t,lp(1000,560,ez((t-.6)/4.2)),318,8,270,150,.5,1,'186,230,216'));G.L('banc1',.92*a,lp(420,-10,ez((t-.6)/5)))},cote:(c,t,G)=>G.dep(1,()=>pecheur(c,t))});
   /* ---------- 2 : la lune se voile, le Phare devient noir ; la cloche fêlée au loin, les oiseaux fuient ---------- */
   const NU=t=>ez((t-2.3)/1.7);
-  Object.assign(I[1].L,{nue:{dep:.4,k:.8,b:[120,60,1080,420],f:c=>{DK.DA.banc(c,600,236,760,150,83,'#123a4a','#5da79c','rgba(8,34,50,.8)',LB_);DK.DA.banc(c,640,306,700,120,87,'#123a4a','#4f978f','rgba(8,34,50,.85)',LB_);DK.DA.banc(c,520,190,420,96,91,'#174657','#7fc4b4','rgba(8,34,50,.7)',LB_)}},
-    phareN:{y0:40,b:[300,20,820,500],f:(c,m,g)=>{const o=g('phare');c.drawImage(o.e,o.x,o.y,o.w,o.h);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(4,17,28,.76)';c.fillRect(300,20,520,480)}},
+  Object.assign(I[1].L,{nue:{z:1.36,dep:.4,k:.8,b:[120,60,1080,420],f:c=>{DK.DA.banc(c,600,236,760,150,83,'#123a4a','#5da79c','rgba(8,34,50,.8)',LB_);DK.DA.banc(c,640,306,700,120,87,'#123a4a','#4f978f','rgba(8,34,50,.85)',LB_);DK.DA.banc(c,520,190,420,96,91,'#174657','#7fc4b4','rgba(8,34,50,.7)',LB_)}},
+    epaveN:{z:1.36,b:[631,250,861,510],f:(c,m,g)=>{const o=g('epave');c.drawImage(o.e,o.x,o.y,o.w,o.h);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(4,17,28,.76)';c.fillRect(620,240,250,280)}},
+    phareN:{z:1.36,y0:40,b:[300,20,820,500],f:(c,m,g)=>{const o=g('phare');c.drawImage(o.e,o.x,o.y,o.w,o.h);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(4,17,28,.76)';c.fillRect(300,20,520,480)}},
     devantN:Object.assign({},I[1].L.devant,{f:(c,m,g)=>{const o=g('devant');c.drawImage(o.e,o.x,o.y,o.w,o.h);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(4,17,28,.6)';c.fillRect(-m-60,380,W+2*m+120,220)}})});
   /* la voile de l'épave claque */
   V(1,{},{ciel:(c,t,G)=>{const k=NU(t);G.L('nue',ez((t-.6)/1.4),lp(430,-20,ez((t-.8)/5.2)),0);if(k>0){c.save();c.globalAlpha=.34*k;c.fillStyle='#04121f';c.fillRect(-400,-100,1760,760);c.restore()}},

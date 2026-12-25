@@ -43,3 +43,5 @@ Le cadre du bouton (`LB.FRAME_CSS`) n'est posé qu'à la fin du script : le file
 `shared/js/42-apercu.js` (`LB.apercu.lie(row,S)`, appelé par `setRows` et par `LB.settings.mount`). Décision `docs/decisions/2026-12-24-apercu-accessibilite.md`.
 ## 2026-12-24 · Musique du hub dès « Commencer »
 Sons décodés dès l’écran de démarrage (`LB.audio.prime`), montée de l’ambiance 5 s → 0,8 s (`HUB_T.snd.fade`). Mesuré : départ 13 à 30 ms après l’appui au lieu de 310 à 345 ms.
+## 2026-12-24 · Version d'essai « Tout ouvert »
+`LB_ESSAI=1` ouvre toutes les tours, les phases et l'Épreuve ; réglage « Tout ouvert » (hub et chapitres), absent du jeu publié. « Réinitialiser la progression » referme aussi les phases (`lb-chN-phases` = `{}`).

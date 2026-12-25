@@ -2,7 +2,7 @@ const $=LB.$;
 /* save keys and language: common to the series (shared/, LB.store, LB.key, LB.lang). Common keys lb-lang, lb-snd, lb-mus,
    lb-help (old pn-lang, eb-lang, db-opt*: LB.OLD_KEYS); this chapter's keys lb-ch2-* (unlock, records), old db-unl, db-best-*. */
 LB.setup({id:'ch2',old:{'lb-ch2-unl':['db-unl']},oldPrefix:[['lb-ch2-best-','db-best-']],audio:{master:1,sfx:1.17,mus:1,teinte:{grave:[200,1],aigu:[2800,-4],lp:5500}}});   /* sfx : bruitages relevés de 1,5 dB face à la musique (21 déc. ; et de l'écart avec les musiques du 22 déc. : relief(ch), tools/son/fonte/releve.py) ; teinte des bruitages (shared/js/12-audio.js) : mer et brume, plus sourde */
-/* Les trois phases sont ouvertes dès le départ (frise LB.hud.track), comme au C1 et au C3 ; lb-ch2-unl reste écrite à chaque phase terminée (compatibilité). */
+/* Phases ouvertes ou fermées : LB.phases (shared/js/19-phases.js) ; lb-ch2-unl reste écrite à chaque phase terminée (compatibilité). */
 const _=LB._;
 /* TRIAL_OPEN: true = the Trial is open from the start (testing, as in Chapter I); false = opened by the true ending (lb-ch2-end,
    written at the victory, which also shows « ▶ Outro » in the menu). */
@@ -14,6 +14,7 @@ const CHAPTER={n:2,id:'ch2',
   color:'#4fe0cc',color2:'#9fe4ff',rgb:'79,224,204',
   menu:{bg:'#04070b',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>_('Trial by Water',"Épreuve de l'eau")},
+  lieux:n=>PH[ORDER[n-1]].eye().split(' · ')[1],   /* name of the phase in the phase menu: the one on its card */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||endSeen(),endSeen,best:n=>+LB.store.get(LB.key('best-'+n),0)||0,fmt:t=>fmt(t)
 };

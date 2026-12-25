@@ -11,6 +11,7 @@ js/12-audio.js
 js/14-quality.js
 js/16-hero.js
 js/18-boss-diff.js
+js/19-phases.js
 js/20-watcher.js
 js/22-da-kit.js
 js/23-fx-kit.js
@@ -18,6 +19,7 @@ js/24-cine.js
 js/25-scene.js
 js/26-foudre.js
 js/27-impact.js
+js/27-grands-contres.js
 js/27-contre.js
 js/28-ui.js
 js/29-parfait.js

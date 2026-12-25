@@ -70,7 +70,7 @@ const BOSS_T={
 const VANE=[[0,0],[.1,-.34],[.24,-.66],[.4,-.9],[.52,-1],[.6,-.97],[.66,-.78],[.74,-.5],[.86,-.2],[1,0]];
 const SL=BOSS_T.shark.len;
 function hw(u){return u<.3?66*Math.pow(Math.sin(u/.3*Math.PI/2),.62):Math.max(3,66*Math.pow(1-(u-.3)/.66,1.35))}
-function spine(u,t){return Math.sin(TAU*(u*.85-t*.32))*u*u*16+Math.sin(t*.8)*2+(W_.td?GE3.tord(u):0)}
+function spine(u,t){return NV.spine(u,t)+(W_.td?GE3.tord(u):0)}
 function spray(c,x,y,d,n,seed,v,floorY){if(d<0||d>1.4)return;const r=rn(seed);for(let i=0;i<n;i++){const a=-Math.PI/2+(r()-.5)*2.2,s=v*(.4+r()),px=x+Math.cos(a)*s*d+(r()-.5)*30,py=y+Math.sin(a)*s*d+160*d*d;
   if(py>(floorY||y)+10)continue;c.globalAlpha=1-cl((d-.9)/.5);leaf(c,px,py,r()*6+d*(r()-.5)*8,.8,PAPER[(r()*4)|0],r()<.5);c.globalAlpha=1}}
 const PL_T={p1:{d:11,cyc:2.6,eye:[3.2,4.6]},
@@ -101,37 +101,6 @@ function sheet(c,fd,merged,tear){c.save();c.translate(SHEET.o[0],SHEET.o[1]);c.r
   if(tear>0){c.strokeStyle='rgba(8,12,18,.85)';c.lineWidth=.9;c.beginPath();c.moveTo(-18,-15);c.lineTo(-16+tear*8,-2);c.lineTo(-19+tear*4,4);c.lineTo(-17,15);c.stroke()}
   c.restore()}
 const sheetPt=(u)=>{const L=104*SHEET.s*.36,Hh=122*SHEET.s*.36,n=u*(VANE.length-1),m=Math.min(VANE.length-2,Math.floor(n)),f=n-m,q=[SHEET.at[0]+lp(VANE[m][0],VANE[m+1][0],f)*L,SHEET.at[1]+lp(VANE[m][1],VANE[m+1][1],f)*Hh],ca=Math.cos(SHEET.a),sa=Math.sin(SHEET.a);return[SHEET.o[0]+q[0]*ca-q[1]*sa,SHEET.o[1]+q[0]*sa+q[1]*ca]};
-function naitDraw(c,lt,T){const K=PL_T.tr;
-   const z=lt<1.2?1:lt<3?lp(1,2.6,sg(lt,1.2,3)):lt<5.8?2.6:lp(2.6,1,sg(lt,5.8,6.8)),fxx=lp(480,PILE[0]-26,cl((z-1)/1.6)),fyy=lp(270,PILE[1]-22,cl((z-1)/1.6));const fxc=Math.max(W/2/z,Math.min(W-W/2/z,fxx)),fyc=Math.max(H/2/z,Math.min(H-H/2/z,fyy));
-   const lamp=lt<5?1:lp(1,.32,sg(lt,K.pale[0],K.pale[1])),warm=lamp,rv=sg(lt,K.rift[0],K.rift[1]);
-   c.save();D.cam(c,z,fxc,fyc);
-   const so={w:lt<1.2?ez(((lt%2.6)/2.6)/.82):.46,slump:sg(lt,K.slump[0],K.slump[1]),quill:lt<K.fly[0],warm,vein:1-sg(lt,1,2),eye:sg(lt,.9,1.4)};
-   roomBack(c,T);
-   /* le Scribe fait partie de la salle : la déchirure l'efface avec elle, dans le même mouvement */
-   if(rv<1){pupitre(c,warm);scribe(c,T,so)}
-   if(rv>0){c.save();c.clip(rifts(rv));voidBack(c,T);isle4(c,T);c.restore();riftEdge(c,rv,T)}
-   pal(c,.22*sg(lt,K.pale[0],K.pale[1])*(1-rv));
-   const fd=sg(lt,K.draw[0],K.draw[1]),mg=sg(lt,K.sink[0]+.2,K.sink[1]);
-   if(lt<K.fin[0]+.4)sheet(c,fd,mg,sg(lt,6.6,7.6));
-   murmur(c,T,sg(lt,5,5.8)*(1-sg(lt,8.4,9.2)));
-   /* la plume nage vers la pile, trace, puis s'enfonce dans son propre dessin */
-   if(lt>=K.fly[0]&&lt<K.sink[1]){const k=sg(lt,K.fly[0],K.fly[1]),s0=sheetPt(0);let p,head;
-     if(lt<K.fly[1]){p=[lp(596,s0[0],k)+Math.sin(k*Math.PI*3)*10*(1-k),lp(326,s0[1],k)-Math.sin(k*Math.PI)*84];head=Math.atan2(s0[1]-326+(k-.5)*168,s0[0]-596)}
-     else{p=sheetPt(fd);head=Math.PI*.62}
-     const sk=sg(lt,K.sink[0],K.sink[1]);if(sk>0){const tg=sheetPt(.5);p=[lp(p[0],tg[0],sk),lp(p[1],tg[1]+4,sk)]}
-     c.save();if(sk>0){c.translate(p[0],p[1]);c.scale(1-sk*.7,1-sk*.7);c.translate(-p[0],-p[1])}quillFly(c,p,lt<K.fly[1]?head:head+Math.sin(T*14)*.03*(fd<1?1:0),lt<K.fly[1]?T:0,1,1-sk);c.restore();
-     if(sk>0&&sk<1){c.strokeStyle='rgba(8,12,18,'+(.7*(1-sk))+')';c.lineWidth=.8;for(let i=0;i<2;i++){c.beginPath();c.ellipse(p[0],p[1],4+sk*(10+i*8),1.6+sk*(4+i*3),SHEET.a,0,TAU);c.stroke()}}}
-   /* l'aileron grandit hors de la pile et fend la neige de papier vers le Veilleur */
-   if(lt>=K.fin[0]&&lt<K.fin[2]+.4){const k=sg(lt,K.fin[0]+.2,K.fin[1]),x=lp(PILE[0]-4,344,k),s=lp(.14,1,sg(lt,K.fin[0],K.fin[0]+1.1))*(1-sg(lt,K.fin[2]-.4,K.fin[2]));
-     spray(c,PILE[0]-20,PILE[1],lt-K.fin[0],30,41,260);if(s>.02){c.save();c.beginPath();c.rect(0,0,W,DRIFT+6);c.clip();finCut(c,x,DRIFT+2,T,s);c.restore()}}
-   /* le corps se déchire hors des feuillets */
-   let S=null;if(lt>=K.rise[0]){const k=sg(lt,K.rise[0],K.rise[1]);S={X:lp(410,624,k),Y:lp(580,206,k)+Math.sin(T*.9)*4,a:lp(.95,0,sg(lt,K.rise[0]+.6,K.rise[1]+.2))};
-     spray(c,410,DRIFT,lt-K.rise[0]-.2,60,43,420)}
-   hero(c,T,{pose:lt>10.2&&lt<13?'block':'idle',lamp,glow:lamp*.6});
-   if(S)shark(c,S.X,S.Y,{t:T,a:S.a,jaw:.25+sg(lt,11.6,12.4)*(1-sg(lt,13.2,14))*.75,clip:lt<K.rise[0]+1.5?DRIFT+8:null,warm});
-   c.restore();if(rv>0){c.save();c.clip(rifts(rv));voidFront(c,T);c.restore()}
-   if(rv<1){c.save();c.globalAlpha=1-rv;roomFront(c,T);c.restore()}
-   vign4(c,.5+.1*sg(lt,5.4,7.4))}
 const FX2=LB.fx;
 const GF='#c9f0f2';
 const FEU3=['#d4501f','#ffb45c','#fff3cf'];

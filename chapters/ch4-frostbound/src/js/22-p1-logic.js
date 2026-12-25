@@ -4,7 +4,7 @@
 const HU=P1D.VP[0]+(VX-P1D.VP[0])/P1D.S(VY);                                                   /* le Veilleur, ramené au rang de référence des places u */
 const Uh=(cam,y,dx)=>cam+P1D.VP[0]+(VX+(dx||0)-P1D.VP[0])/P1D.S(y);                           /* point du monde sous lui, à dx près, au rang y */
 const fat=()=>LB.HERO_T.release.fatigue[S.dk];
-function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
+function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,lourd:0,tire:neufTir(),n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
 /* ---------- la marche ---------- */
 const mAt=(m,t)=>{let v=0;for(const s of m)v+=(s.b-v)*es((t-s.t0)/s.d);return v};             /* m : suite de changements d'allure {t0, d, b}, chacun fondu sur le précédent */
 const allure=(b,d,t0)=>{const F=S.f;if(t0==null)F.m=F.m.filter(s=>s.t0<=gt);F.m.push({t0:t0==null?gt:t0,d,b})};
@@ -23,7 +23,8 @@ function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
     if(av)th+=(av.long||0)+(q.echo?P1T.echo:q.dir<0||av.dir<0?E.rappel:q.g==='tenir'||q.g==='lacher'?E.tenir:E.def);
     q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
-const rangDe=r=>{const R=RANGS[S.dk];return R[r<R.length?r:R.length-1]};
+const lourdP1=o=>o.r==='seul'&&LOURD1.test(rangDe(o.n))?LB.repitLourd():0;
+const rangDe=r=>tirage(S.f.tire,RANGS[S.dk],[1],r)[0];
 /* la suite prévue, si tout réussit : un rôle par Frère */
 function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}
@@ -34,7 +35,7 @@ function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe
 function range(vide){const F=S.f,R=roles(9),B=P1T.breche,V=P1T.v,bord=vide?-1e9:F.cam+480+(540+P1D.E)/P1D.S(BY),g=F.gaps.find(g=>!g.saute&&!g.ult);
   let pu=F.cur&&F.cur.b?F.cur.b.uT:F.dernier!=null?F.dernier:F.base+VX+P1T.contre.avant-V*.4,st=0;
   for(let i=0;i<R.length;i++){const o=R[i];let b=F.file[i];if(!b&&pu>F.cam+P1T.frere.marge+400)break;
-    if(!(o.i>0)){const u=!i&&g?g.u:o.r==='seul'&&rangDe(o.n)[0]==='|'&&(i||F.cur)?pu-P1T.contre.avant-VX+HU+B.avant:null;st=u==null?pu-P1T.contre.avant-VX+V*P1T.pause:u+B.w+B.rive-HU+V*.3}   /* une brèche s'ouvrira avant lui */
+    if(!(o.i>0)){const u=!i&&g?g.u:o.r==='seul'&&rangDe(o.n)[0]==='|'&&(i||F.cur)?pu-P1T.contre.avant-VX+HU+B.avant:null;st=u==null?pu-P1T.contre.avant-VX+V*(P1T.pause+(i?lourdP1(R[i-1]):F.lourd)):u+B.w+B.rive-HU+V*.3}   /* une brèche s'ouvrira avant lui */
     let u;if(o.r==='seul'){const C=combo(rangDe(o.n),true);u=Math.max(i||F.dernier!=null?pu+P1T.frere.pas:0,st+V*(C.fin+P1T.vide+1.5)+C.murs*P1T.mur.bond[0]+VX+P1T.passe)}
     else if(o.r==='barre')u=st+V*(P1T.r1.form+.5-P1T.r1.frein/2)+VX+P1T.r1.x0[o.i];
     else if(o.r==='devant')u=st+V*P1T.r2.devant[o.i][2]+VX+P1T.passe;
@@ -49,7 +50,7 @@ function arretTenir(th,long){if(S.f.m.some(s=>s.t0===th+long))return;allure(0,.3
 /* ---------- armer un Frère : son combo reçoit ses instants ---------- */
 const derriere=()=>S.f.br.filter(b=>b.passe&&b.u<S.f.cam+VX-30).sort((a,b)=>b.u-a.u)[0];
 function pose(q,b,t){if(q.long)arretTenir(t+q.r,q.long);Object.assign(q,{b,ne:gt,th:t+q.r,t0:t+q.r-q.a,res:null,n:S.f.n*7+S.f.q.length});q.ch=camA(q.th);if(q.k==='mur'){q.u=Uh(q.ch,VY,P1T.mur.dx);q.t0=q.th-2.2;S.f.murs.push(q)}b.c.push(q);S.f.q.push(q);return q}
-function solo(){const F=S.f,b=F.file.shift(),d=derriere(),C=combo(rangDe(F.rang),d),t=gt+.05;F.cur={b,L:C.L,ok:0,parf:0,rate:false,fin:t+C.fin};
+function solo(){const F=S.f,b=F.file.shift(),d=derriere(),C=combo(rangDe(F.rang),d),t=gt+.05;F.lourd=lourdP1({r:'seul',n:F.rang});F.cur={b,L:C.L,ok:0,parf:0,rate:false,fin:t+C.fin};
   C.L.sort((x,y)=>x.r-y.r).forEach(q=>pose(q,q.dir<0?d:b,t));
   b.uT=camA(t+C.fin+P1T.vide+1.5)+VX+P1T.passe;F.etat='solo';range()}
 /* ---------- la leçon : un mur de glace, le Veilleur attend à son pied ---------- */
@@ -88,7 +89,7 @@ const libre=()=>!S.f.chute&&!S.f.off.length&&!S.f.gaps.some(g=>!g.saute);   /* a
 /* après un sort raté il presse le pas : le signe suivant vient LB.RECUP.rate après le dernier coup, comme partout ; sa marche ordinaire le ferait attendre deux fois plus que s'il avait réussi */
 function presse(b){const F=S.f,c=F.cur,P=P1T.presse,V=P1T.v,but=b.u-VX-P1T.contre.avant,t0=gt;if(c.presse||!c.rate)return;c.presse=1;
   let d=Math.max(.3,c.fin+P.fin-t0);while(d<4&&but-camA(t0+d)>V*(P.pas-1)*d)d+=.05;const m=but-camA(t0+d);if(m>0)glisse(m,d,t0)}
-function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=null;F.etat='pause';S.suite=ok?gt+P1T.pause+LB.repit():Math.max(gt,c.fin+LB.RECUP.rate);
+function passe(b,ok,rage){const F=S.f,c=F.cur;b.passe=true;F.dernier=b.u;F.cur=null;F.etat='pause';if(rage)F.lourd=0;S.suite=ok?gt+P1T.pause+LB.repit()+F.lourd:Math.max(gt,c.fin+LB.recup('rate',F.lourd?'lourd':null));
   if(ok){if(!rage)F.rang++;contreA(b,gt+P1T.contre.vol,LB.hitDmg(1,LB.perfSeries(visees(c.L),c.parf)),rage);if(c.rage>1)marque(2,gt+P1T.contre.vol)}
   if(rage!==3)cede();range()}
 /* le contre d'une rage court d'un Frère à l'autre, du plus près au plus loin ; ceux qui arrivent ensuite portent déjà la marque (frere) */

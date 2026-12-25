@@ -1,6 +1,6 @@
 # C5 : perspectives, ce qui passe devant et derrière (24 déc. 2026)
 
-Demande de Kevin (21 h 55 UTC) : « problème de perspectives notées sur la rage P1, avec la main du Désenchaîné qui passe devant, derrière, puis le bâton ». Contrôle en sept points passé sur les trois phases. Proposé, à juger sur les trois planches de sorts.
+Demande de Kevin (21 h 55 UTC) : « problème de perspectives notées sur la rage P1, avec la main du Désenchaîné qui passe devant, derrière, puis le bâton ». Contrôle en sept points passé sur les trois phases. Validé par Kevin le 25 déc. 2026 (carte « Oui, tout le C5 »), sur les trois planches de sorts.
 
 - Phase I : le géant est derrière L'Argenté. Son bras reste derrière lui et derrière le bâton ; seule sa main passe devant quand elle se pose sur son épaule. Le poing touche la dalle à sa vraie place, avec son ombre.
 - Le bâton traîné, la chaîne de la barre et celle du poignet glissent sur la dalle, jamais dessous. Le bracelet tombé (Difficile) a une épaisseur.

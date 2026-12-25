@@ -56,8 +56,9 @@ function phaseCleared(){
   playCine(id,'out',()=>clearedCard(id));S.koFrom=kf;
 }
 /* la phase qui vient se prépare pendant la carte (LB.prep) : son décor dessiné à blanc, avec un état neuf, puis les pièces de l'Ancien */
-function phaseQuiVient(id){const blanc=()=>{const c=ctx,s=S;S=Object.assign({},s,{phase:id,form:1,mode:'cine',still:0,threats:[],cnt:null,wounds:0,broken:0});ctx=LB.prep.toile();try{[bg1,bg2,bg3][id-1]()}finally{ctx=c;S=s}};
-  LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield}]:[blanc])}
+function phaseQuiVient(id,ms){const blanc=()=>{const c=ctx,s=S;S=Object.assign({},s,{phase:id,form:1,mode:'cine',still:0,threats:[],cnt:null,wounds:0,broken:0});ctx=LB.prep.toile();try{[bg1,bg2,bg3][id-1]()}finally{ctx=c;S=s}},
+  epave=()=>{const c=ctx;ctx=LB.prep.toile();try{CA.epave()}finally{ctx=c}};   // the wreck the phase III entry starts from
+  LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield},()=>LB.grands.cuire([RAGE.ton,...SOUFFLE.tons])]:[blanc,epave],ms)}
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];if(next)phaseQuiVient(next);
   if(S.d.trial){if(id===3)victory();else enterPhase(next);return}
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),
@@ -97,7 +98,8 @@ function startRun(dk,noPro){
   hideMenu();hud();
   if(noPro||S.d.trial||PRO.seen())enterPhase(2,{first:true});else playPrologue(()=>enterPhase(2,{first:true}));
 }
-function jumpPhase(gp){if(S.d.trial||S.mode==='menu')return;const id=ORDER[gp-1],dk=S.dk;$('pause').hidden=true;S=fresh(dk);S.full=false;S.cineDone={};enterPhase(id,{first:true})}
+function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};enterPhase(ORDER[gp-1],{first:true})}   // a phase chosen in the menu or on the frieze
+function jumpPhase(gp){if(!S.d.trial&&S.mode!=='menu')startAt(S.dk,gp)}
 function showMenu(){
   DA2.enter('menu');   // the graphic planes of the fight are freed on the way back to the menu
   const wasPlay=S.mode==='play';if(wasPlay)S.paused=true;

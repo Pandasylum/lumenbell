@@ -225,7 +225,7 @@ const clo=c=>{const G=['#8e4a12','#d08322','#ffbe4a','#fff0b8'];vol(c,'M-9 -2 C-
 function cloche(c,x,y,s,al,rot,jig,bat){if(al<=0)return;c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(rot||0);c.save();c.rotate((bat||0));c.fillStyle='#ffd97a';c.strokeStyle='#d08322';c.lineWidth=3*s;c.beginPath();c.moveTo(0,60*s);c.lineTo(0,88*s);c.stroke();c.beginPath();c.arc(0,93*s,7*s,0,TAU);c.fill();c.restore();spr(c,'clo',[-58,-24,116,120],clo,0,0,0,s*(1+(jig||0)),s*(1-(jig||0)*.6));c.restore()}
 const srcOK=(ser,f)=>{const o=ser.th.filter(x=>x.res==='ok'&&f(x));return o.length?o[o.length-1]:null};
 const CTR={
-  fin(){},r1(u,L,ser){counterP1(u,L,false,CTN.on)},   /* dernier assaut : son contre est la cinématique de fin (drawEnd) */
+  fin(){},r1(u,L){GC3.egares.devant(X,u,TN,L,CTN.meche(L))},   /* rage 1 : la voûte leur retombe dessus (29-contres-rage.js) */   /* dernier assaut : son contre est la cinématique de fin (drawEnd) */
   bell(u,L,ser){const th=srcOK(ser,x=>x.k==='ecorce'),src=th?th.src:LD,tb=TOWER,T0=chest(src),top=[T0[0],T0[1]-236],by=T0[1]-120;
     /* la lueur file de la lanterne à la cloche de la tour, qui balance */
     const q=cl(u/.15);if(u<.3){const [fx,fy]=traj(L,[lerp(L[0],tb[0],.35),Math.min(L[1],tb[1])-70],tb);const a=sm(q),b=sm(cl((u-.09)/.17));FX_.ruban(X,fx,fy,b*.98,a,1,TN,TR.fort);if(q<1)goutte(X,fx(a),fy(a),Math.atan2(fy(a)-fy(Math.max(0,a-.03)),fx(a)-fx(Math.max(0,a-.03))),6,1)}
@@ -290,9 +290,9 @@ const drawEnd=(t,L)=>{if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;counterP1
     if(z>0&&R<1500){X.save();const N=60;for(let k=0;k<3;k++){const rr=R-k*56,w=(46-k*12)*z;if(rr<=0)continue;for(const [m_,col,a]of[[1,'#b5521a',.6],[.62,'#ffae2a',.85],[.26,'#fff6d8',1]]){X.globalAlpha=a*z*(1-k*.24);X.fillStyle=col;X.beginPath();for(let i=0;i<=N;i++){const b=Math.PI+i/N*Math.PI,o=rr+w*m_*(.55+.33*Math.sin(i*.7+k+t*17)+.12*Math.sin(i*1.3-t*23));i?X.lineTo(HXF+Math.cos(b)*o,HYF+Math.sin(b)*o*.62):X.moveTo(HXF+Math.cos(b)*o,HYF+Math.sin(b)*o*.62)}for(let i=N;i>=0;i--){const b=Math.PI+i/N*Math.PI,o=rr-w*m_*.7;X.lineTo(HXF+Math.cos(b)*o,HYF+Math.sin(b)*o*.62)}X.closePath();X.fill()}}
       const xf=HXF+R*.92;for(let i=0;i<9;i++){const x=xf-i*34;if(x>1040||x<HXF+40)continue;flammeA(X,x,HYF+26-i*3,26*z,(170-i*15)*z*(.8+.25*Math.sin(t*21+i*2)),46,t*15+i,.95)}X.restore()}
     for(let i=0;i<2;i++)onde(X,HXF,HYF+4,900,.16,(v-i*.2)/1,.8);rayons(X,[HXF+44,HYF-96],v/.45,170,13,123,['#f2a43a','#fffbea']);braisesV(X,[HXF+80,HYF-90],v/1.6,44,520,123,true,HYF+6)}
-  if(u>E.glas&&u<E.glas+3){const v=u-E.glas,tb=TOWER;for(let i=0;i<3;i++)onde(X,tb[0],tb[1],66,1,(v-i*.9)/1.4,.9)}};
+  if(u>E.glas&&u<E.glas+5){const v=u-E.glas,tb=TOWER;for(let i=0;i<3;i++)onde(X,tb[0],tb[1],66,1,(v-i*E.ecart)/1.4,.9)}};
 /* pièces des sorts, cuites d'avance pendant l'entrée (EG.amorce) */
-const amorce=()=>{const c=X;for(const f of[0,1,2.6])plaque(c,0,0,0,1,f,1);for(let j=0;j<5;j++)le(c,j,0,0,0,1);for(let j=0;j<3;j++)spr(c,'ec'+j,BXC,eclat(j),0,0,0,1);epine(c,0,0,0,1,1,.5);roseV(c,0,0,0,1,.5,1);eclot(c,0,0,0,1,.5);cloche(c,0,0,1,1,0,0,0);
+const amorce=()=>{const c=X;GC3.cuire(1);for(const f of[0,1,2.6])plaque(c,0,0,0,1,f,1);for(let j=0;j<5;j++)le(c,j,0,0,0,1);for(let j=0;j<3;j++)spr(c,'ec'+j,BXC,eclat(j),0,0,0,1);epine(c,0,0,0,1,1,.5);roseV(c,0,0,0,1,.5,1);eclot(c,0,0,0,1,.5);cloche(c,0,0,1,1,0,0,0);
   for(let j=0;j<2;j++)spr(c,'fe'+j,[-4,-15,30,24],feuille(j),0,0,0,1);spr(c,'pq',[-10,-22,24,28],piquant,0,0,0,1);spr(c,'pe',BXT,petP,0,0,0,1);spr(c,'peR',BXT,petR,0,0,0,1)};
 return{epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd,amorce}})();
 const {epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd}=SO;

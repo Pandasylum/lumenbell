@@ -2,7 +2,7 @@
 
 Demande de Kevin (21 h 41 UTC) : « Quand l'ultime fait une énorme animation qui peut détruire le décor, le marquer visuellement. » Lu comme une règle pour tous les chapitres.
 
-Rendu proposé, sur les planches de sorts du C5, à juger :
+Validé par Kevin le 25 déc. 2026 (carte « Oui, tout le C5 »), sur les planches de sorts du C5 :
 - Phase I : la salle a brûlé. Mur de l'alcôve et dune noircis en langues de feu, dalles fendues et soulevées, un reste de braise dans les joints, tabouret calciné. Cela reste pendant toute la scène de fin.
 - Phase II : inchangé, c'était déjà fait. La verrière reste brisée, le verre et les pierres restent au sol.
 - Phase III : la chambre a éclaté. Baies soufflées, mur percé entre deux baies, verre de la grande lanterne crevé et deux de ses rayons tombés, étagère arrachée et livres au sol, dalles dressées. Le lit, l'ami et sa petite lanterne n'ont rien. Cela reste pendant toute la scène de fin.

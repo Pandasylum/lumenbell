@@ -12,7 +12,7 @@ const clic=(id,f)=>$(id).addEventListener('click',e=>{f();e.currentTarget.blur()
 clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')entre(+b.dataset.ph)}));
 const revoir=f=>{LB.audio.ensure();LB.menu.hide();FILM[f].replay(menu)};   /* menu fermé sous le film : sa scène ne tourne pas pour rien et rend sa mémoire */
-LB.menu.mount(CHAPTER,{onDiff:k=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);commence(k)},
+LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);if(n>1){S=neuf(k,n);entre(n)}else commence(k)},
   onIntro:()=>revoir('intro'),onOutro:()=>revoir('outro'),
   onResume:()=>{LB.menu.hide();if(S.mode==='play')pause(false);else if(carte)LB.card.show(carte)},onLang:applyLang});
 let avantT=performance.now();

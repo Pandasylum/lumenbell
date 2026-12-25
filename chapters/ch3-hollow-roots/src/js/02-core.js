@@ -6,7 +6,7 @@ const _=LB._;
 const endSeen=LB.endSeen;
 /* TRIAL_OPEN : true = l'Épreuve est ouverte d'emblée (tests, comme aux Chapitres I et II) ; false = ouverte par la vraie fin (lb-ch3-end, écrite à la chute du cerf, qui ouvre aussi ▶ Outro). */
 const TRIAL_OPEN=true;
-/* Phases : les trois sont ouvertes dès le départ, comme au C1 et au C2 (UNLOCK_ALL). READY = phases jouables. */
+/* READY = phases jouables ; ouvertes ou fermées : LB.phases (shared/js/19-phases.js). */
 const READY=3;
 /* tableau du chapitre pour le cadre de la série (menu, cartes, HUD : shared/js/28-ui.js). Couleurs PROVISOIRES, fixées par la planche DA. */
 const CHAPTER={n:3,id:'ch3',
@@ -14,6 +14,7 @@ const CHAPTER={n:3,id:'ch3',
   color:'#8fbf5a',color2:'#cfe7a8',rgb:'143,191,90',
   menu:{bg:'#050905',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>_('Trial by Earth',"Épreuve de la terre")},
+  lieux:n=>[PH1,PH2,PH3][n-1].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||endSeen(),endSeen,   /* vraie fin vue (lb-ch3-end, écrite à la victoire de la phase III) : ouvre ▶ Outro */
   best:n=>+LB.store.get(LB.key('best-'+n),0)||0,fmt:t=>fmt(t)   /* records de l'Épreuve : lb-ch3-best-tn / -th (comme le C2) */

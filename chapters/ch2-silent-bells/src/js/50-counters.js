@@ -25,7 +25,7 @@ const ARCH_C={x:MIR_CX,y:110};
 /* the Voice's ripostes are drawn on their own k scale (impact at KH); with the longer ripostes (R_CNT) the game's k is mapped so that KH falls on the real hit */
 const cnt2k=(c,k)=>{const h=c.hitAt/c.dur;return k<h?k*KH/h:KH+(k-h)*(1-KH)/(1-h)};
 /* the ripostes with their own staging (Voice: 51-voix-contres.js, Elder: 37-ancien-gestes.js): no white veil, no ring, no common sparks, the body reacts by itself */
-const propre=()=>S.phase===2||PHC.joue()||FDC.joue()||!!AG.joue();
+const propre=()=>S.phase===2||PHC.joue()||FDC.joue()||!!AG.joue()||!!S.cnt&&S.phase===1&&S.cnt.spell==='rust';
 /* every riposte: the Watcher raises his staff until the hit, then thrusts (RIPOSTE_FX.arm) */
 /* the body of the Watcher during a counter (LB.contre.corpsTir): he gathers himself, then his whole body throws. cntJet: instant of the throw in a staff curve
    (share of the hit), its sharpest key; null when the staff only rings. The staff keeps its own curve, so the arm of corpsTir is left out. */
@@ -89,7 +89,7 @@ function draw(){
   if(S.cine&&ph===3&&S.cine.k==='in'){const c=DA3().cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // l'entrée du Phare (86-cine-phare-entree.js)
   if(S.cine&&ph===3&&S.cine.k==='p2'){const c=DA4().NAI.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // le passage à la Sans-Fond (86-cine-fond-naissance.js)
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
-  [bg1,bg2,bg3][ph-1]();
+  [bg1,RAGE.salle,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
   cineNuit();
   if(S.cine)cineBoss();
@@ -101,7 +101,7 @@ function draw(){
     else{const D=S.form===2?P4DA:P3DA;const P=PHC.joue();if(P)PHC.fond();body(D.tour);if(D.ok()){if(P)PHC.sorts();D.fx();if(P)PHC.contre(true);if(FDC.joue())FDC.contre(true)}}}   // cartes (entrée de phase, défaite), KO et combat : la même tour (43-p3-da-game.js, 46-p3-form2-da-game.js)
   if(ph===2){RONDE.passe(true);RV.perles(true)}   // ce qui tourne autour du Veilleur passe d'abord derrière lui
   if(ph===1)AG.contre(true);   // les grandes vagues passent derrière le Veilleur
-  if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);drawHero();ctx.restore()}
+  if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);RAGE.heros(drawHero);ctx.restore()}
   else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
   if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
   if(ph===1){CA.rim();ANFX.fall()}
@@ -113,6 +113,7 @@ function draw(){
   if(ph===1){ctx.save();ctx.translate(0,-ACT_DY[1]);DEC.CALE.avant(ctx);DEC.CALE.vieAvant(ctx,rt);ctx.restore()}   // premier plan de la cale (épontille, coins, crochet) : sous le voile et les attaques
   if(ph===3&&DEC.RECIFS.passe()){ctx.save();ctx.translate(0,GY-NV.G-ACT_DY[3]);DEC.RECIFS.avant(ctx,rt);ctx.restore()}   // la coque proche des récifs : le Veilleur entre en passant derrière elle
   if(ph===1&&!S.cine){ANFX.haze();WX.film();ANFX.toll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
+  RAGE.devant();   // réveil de rage (52-rages.js) : l'eau, le gong, l'air qui plie
   drawCounter();
   // particles
   ctx.save();ctx.globalCompositeOperation='lighter';
@@ -126,7 +127,8 @@ function draw(){
   if(S.cine)cineOverlay();
   if(S.rings&&!propre())for(const r of S.rings){const u=1-r.life/SHOCK.ringLife;ctx.save();ctx.translate(0,ACT_DY[ph]);RING_T[0]=r.c;LB.fx.onde(ctx,r.x,r.y,18+120*u,18+120*u,Math.max(.01,u),13,RING_T,r.x);ctx.restore()}
   if(S.flashHit>0&&!propre()){ctx.fillStyle=`rgba(255,255,255,${S.flashHit*LB.access.voile()})`;ctx.fillRect(0,0,W,H)}
-  if(S.mode==='play'&&gt-S.roarT<.35){ctx.fillStyle=`rgba(230,250,245,${.3*(1-(gt-S.roarT)/.35)})`;ctx.fillRect(0,0,W,H)}
+  if(S.mode==='play'&&S.phase===3&&S.form===2&&gt-S.roarT<.35){   // la Sans-Fond seule : les trois autres ont leur réveil (52-rages.js)
+    ctx.fillStyle=`rgba(230,250,245,${.3*(1-(gt-S.roarT)/.35)})`;ctx.fillRect(0,0,W,H)}
   const hk=gt-S.hurtT;if(hk<.3){ctx.fillStyle=`rgba(255,40,30,${.25*(1-hk/.3)})`;ctx.fillRect(0,0,W,H)}
 }
 

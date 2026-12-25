@@ -18,10 +18,10 @@ function P3b(stage,f,b,final,rage){
   const trap=()=>{const Z=BF.bell,span=bellSpan(Q),ta=t+Z.ta*TL*f;T.push({k:'trap',t0:t,tl:t+Z.tl*TL*f,ta,tb:ta+span*f,hold:true,blows:Q.blows,step:Z.step*f});t=ta+span*f+Z.after*f;sp='bell'};
   // the shard of the tower (hold): a glow climbs in the cracks, then the blast
   const burstOut=()=>{const Z=BF.shard,g=Z.glow*TL,tn=Z.blast[vdk()];T.push({k:'burst',t0:t,ta:t+g*f,tb:t+(g+tn)*f,hold:true});t+=(g+tn+Z.after)*f;sp='shard'};
-  const reform=()=>{const Z=BF.reform,tr=t+Z.tell*TL*f,ts=tr+Z.ts*f,D=Z.D*f;T.push({k:'reform',t0:t,tr,ts,D,ta:ts+D*((940-HX-80)/1000),tb:ts+D*((940-HX+DOME_R)/1000),hold:true});const td=ts+D+Z.fall*f;T.push({k:'disp',t0:ts+D,ti:td,rf:1});t=td+Z.after*f;sp='cross'};
+  const reform=()=>{const Z=BF.reform,tr=t+Z.tell*TL*f,ts=tr+Z.ts*f,D=Z.D*f;T.push({k:'reform',t0:t,tr,ts,D,ta:ts+D*((940-HX-80)/1000),tb:ts+D*((940-HX+DOME_R)/1000),hold:true});const td=ts+D+Z.fall*f;T.push({k:'disp',t0:ts+D,ti:td,rf:1});t=td+Z.after*f;sp='cross';T.der='reform'};
   // rage, the bell storm (kept in the rotation): rings fired in turn from the two side lanterns (taps), then the trap bell (hold)
   const storm=()=>{const Q=SP.storm,N=PD().storm||Q.n,tb=Q.trapTb[vdk()];for(let i=0;i<N;i++){const s=t+i*Q.gap*f;T.push({k:'sring',side:i%2,t0:s,tl:s+Q.tl*f,ti:s+Q.ti*f,fx:'2-bells3'})}t+=(N-1)*Q.gap*f+Q.ti*f+Q.trapGap*f;
-    T.push({k:'trap',t0:t,tl:t+Q.trapTl*f,ta:t+Q.trapTa*f,tb:t+tb*f,hold:true,fx:'2-bells3'});t+=tb*f+Q.after*f;sp='bell'};
+    T.push({k:'trap',t0:t,tl:t+Q.trapTl*f,ta:t+Q.trapTa*f,tb:t+tb*f,hold:true,fx:'2-bells3'});t+=tb*f+Q.after*f;sp='bell';T.der='tempete'};
   /* rage 1, the Gulf (refonte 1 Dec 2026, maquette SC.p4; BEACON_FX.gulf): her mouth opens and pulls (hold from ta to tb: three bells swallowed), it snaps shut at tb,
      then the three bells are spat back one by one (taps): each climbs in her body for `climb` s, flies `fly` s; the last one is the biggest */
   const gulf=()=>{const Z=BF.gulf,ta=t+Z.open*TL*f,tb=ta+Z.hold[vdk()];T.push({k:'gulf',t0:t,ta,tb,hold:true});let s=tb;
@@ -41,7 +41,7 @@ function P3b(stage,f,b,final,rage){
   const p0=[()=>ring(Q.ring[0]),moon,trap,()=>cross(),burstOut,reform];
   const p1=[()=>ring(Q.ring[1]),moon,trap,()=>cross(),burstOut,reform,storm];
   if(Q.sig)p1.push(()=>cross(true));   // Hard signature, in the normal rotation (not in the rages)
-  comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>fn());
+  comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>{T.der=null;fn()});
   T.spell=sp;return T;
 }
 

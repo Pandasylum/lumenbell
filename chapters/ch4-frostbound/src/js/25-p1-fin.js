@@ -25,7 +25,6 @@ const F1={
   const k=e3(S1(e,1.9,2.5))*(1-e3(S1(e,3.95,4.45))),q=am(e,2.5,.02,7,3)*k,mx=(a,b)=>a+(b-a)*k;if(k>0){h.pose='idle';h.o={hand:[mx(40,50),mx(-64,-50)],staff:[[mx(37,16),mx(0,-14)],[mx(43,90)+q*60,mx(-140,-98)]],glow:.25+.5*k,lit:k>.4?1:0,dx:4*k,anim:{lampe:-.6*k+am(e,2.45,.12,6,2.2)+.03*Math.sin(T*2.6)}}}else h.o={vit:TF1.pas*vit(e)};
   if(e<.35){h.glow=Math.max(h.glow,1-e/.35)}},
  apres(T){const M=S.f.mort;return M?e3(S1(T-M.t0,4,5.2)):0},
- zoom(T){const M=S.f.mort,e=M?T-M.t0:-1;return e<0?0:.3*e3(S1(e,1.2,2.6))*(1-e3(S1(e,4.0,5.6)))},
  effets(c,T,ST,out){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0)return;const b=M.b,i=S.f.br.indexOf(b),s=ST[i];if(!s)return;const z=s.k*s.sc,X=s.x+s.o.dx,Y=s.y+b.dy,d1=e-TF1.lanterne[1];
   if(d1>=0&&d1<1){G4.bris(c,X-60*z,Y,d1,16,130,611,.8)}for(const [t,n] of [[TF1.genou1,40],[TF1.genou2,62]])G4.poudre(c,X-6,Y+2,e-t,n,16,612+n,1);
   /* l'eau du gel : gouttes qui prennent la couleur de la flamme, petite flaque qui reste */
