@@ -30,7 +30,7 @@ const FDG=(()=>{const{PI,cl,lp}=NV,S01=(t,a,d)=>cl((t-a)/d),sm=k=>k*k*(3-2*k),ou
       else if(h.k==='bolt')aj(P,pousse(t,h.t0,h.ti-.15,{dx:8,pen:.09,et:.05,ev:-.1,clos:.4},{dx:16,pen:.16,et:-.07,ev:.14},.5));
     }
     const l=(v,m)=>m*Math.tanh(v/m);P.gr=Math.max(-.2,Math.min(.75,P.gr));P.dx=l(P.dx,52);P.dy=l(P.dy,30)+P.sl;P.pen=l(P.pen,.27);P.et=l(P.et,.16);P.ev=l(P.ev,.42);P.rot=l(P.rot,.13);FDC.corps(P,t);return P};
-  const med=m=>{NV.G2=null;BO[0]=BO[1]=0;if(!on())return;lis();const cu=gt-S.bossFlash,k=!FDC.ici()&&cu>=0&&cu<1.3?S01(cu,.5,.8):1,P=F(gt),R=F(gt-.13);
+  const med=m=>{NV.G2=null;BO[0]=BO[1]=0;if(!on())return;lis();const cu=gt-S.bossFlash,k=!RIP.sfa()&&!FDC.ici()&&cu>=0&&cu<1.3?S01(cu,.5,.8):1,P=F(gt),R=F(gt-.13);
     BO[0]=(P.dx+.48*P.pen*m.r)*k;BO[1]=P.dy*k;m.y+=.34*m.r*P.gr*k;m.r*=1+P.gr*k;m.x+=P.dx*k;m.y+=P.dy*k;PO.x=m.x;PO.y=m.y;PO.r=m.r;m.rot=(m.rot||0)+P.rot*k;m.o=Math.max(.2,Math.min(1.1,m.o+P.o*k));if(P.clos>0)m.clos=Math.max(m.clos||0,Math.min(.8,P.clos)*k);
     NV.G2={pen:P.pen*k,et:P.et*k,ev:R.ev*k,/* retard des bras : ils filent à l'opposé du geste, puis rattrapent */tr:Math.max(-.7,Math.min(.7,(P.dx-R.dx)*.030+(P.pen-R.pen)*-1.2))*k,ou:R.ev*k*1.5,mo:(P.dy-R.dy)*.02*k}};
   /* coups de cloche : chaque cloche recule, plonge vers lui à l'instant du coup, revient */

@@ -252,3 +252,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C6 : dans la brèche (phase III) flotte une tourelle du rempart ; la tour VI reste debout. `docs/decisions/2026-12-23-c6-sorts.md`
 - 2026-12-25 · Contres finaux : le Veilleur fait le même geste que son esprit, 0,08 s avant lui, du C1 au C6 · docs/decisions/2026-12-25-veilleur-guide-esprit.md
 - 2026-12-25 · C1 : contres de rage et d'ultime dans le jeu, l'esprit du Veilleur, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c1-contres-finaux.md
+- 2026-12-25 · C2 : contres de rage et d'ultime dans le jeu, naissance du Phare allongée, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c2-contres-finaux.md
