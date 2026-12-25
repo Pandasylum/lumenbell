@@ -62,7 +62,8 @@ const DEF_={intro:()=>({lieu:'pont',R:rp(),src:pont,x:640,y:416,r:158,ry:27,L:L8
  e3:()=>({lieu:'tour',R:rt(),src:tour,x:BX+C3X-60*C3-28,y:DECK+6,r:112,ry:26,L:L8(6.2,1.05),sd:23,eclats:8}),
  r1:()=>rage(0,{r:150,ry:30,sd:14}),r2:()=>rage(1,{r:250,ry:44,sd:19})};
 const M={},m=n=>M[n]||(M[n]=DEF_[n]()),CUIT={p1:{},p3:{}};for(const e in CUIT)LB.mem.set('c1-traces-'+e,{uses:[e],free:()=>{for(const n in CUIT[e]){LB.mem.zero(CUIT[e][n].o);delete CUIT[e][n]}}});
-const cuit=n=>{const e=m(n).lieu==='tour'?'p3':'p1',C=CUIT[e];LB.mem.use('c1-traces-'+e);return C[n]||(C[n]=CASSE.calque(...CASSE.etendue(m(n)),e==='p1'?LB.ailes.k(pBridge()):BEL3.plan.L.sol.e.width/BEL3.plan.L.sol.w,c=>CASSE.sol(c,m(n))))};
+/* la finesse du sol du Clocher, lue sur son état du moment : les autres états sont rendus (BEL3.du, 44) */const fin3=()=>{const q=BEL3.plan.du('sol');return q.e.width/q.w};
+const cuit=n=>{const e=m(n).lieu==='tour'?'p3':'p1',C=CUIT[e];LB.mem.use('c1-traces-'+e);return C[n]||(C[n]=CASSE.calque(...CASSE.etendue(m(n)),e==='p1'?LB.ailes.k(pBridge()):fin3(),c=>CASSE.sol(c,m(n))))};
 const pose=(c,n,q=1)=>{if(q>=1)CASSE.pose(c,cuit(n));else if(q>0)CASSE.sol(c,{...m(n),eclats:0},q)};
 /* des éclats sautent du trou et retombent ; n combien, k force */
 const sautent=(c,x,y,u,n,k,sd,mat)=>{if(u<=0||u>1)return;for(let i=0;i<n;i++){const a=HZ(i,sd)-.5,v=130+200*HZ(i,sd+1),X=x+a*110*k+a*300*k*u,Y=y-v*k*u+560*u*u,y1=y+(HZ(i,sd+2)-.5)*22;if(Y<y1)FXN.pierre(c,X,Y,3+6*HZ(i,sd+3)*k,u*(i%2?8:-7)+i,mat,0,i)}};
