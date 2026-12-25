@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La septième tour</title>
+<style>
+*{box-sizing:border-box}html{background:#0c0f1c}body{margin:0;color:#e9e4d6;font:400 16px/1.5 system-ui,sans-serif}
+#bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px 12px;background:#12162a}
+.g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.g span{font-size:14px;opacity:.8;margin-right:4px}
+button{font:600 14px/1 system-ui,sans-serif;color:#cfc9ba;background:#1d2340;border:1px solid #343c63;border-radius:6px;min-height:40px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:#e2b566;border-color:#e2b566;color:#1a1420}button:focus-visible,#tps:focus-visible{outline:2px solid #fff;outline-offset:1px}button:disabled{opacity:.4;cursor:default}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#05070f}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center;opacity:.7}
+#go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;min-height:56px;padding:0 28px;font-size:18px;background:#e2b566;border-color:#e2b566;color:#1a1420}
+#lec{display:flex;gap:12px;align-items:center;padding:8px 12px 4px;background:#12162a}#lec[hidden],#go[hidden]{display:none}
+#piste{position:relative;flex:1;min-width:0;height:44px;touch-action:none;cursor:pointer}
+#piste i{position:absolute;top:26px;height:8px;border-radius:2px;background:#38416e}#piste i.b{background:#7c89bf}#piste i.l{background:#dfe6ff}
+#piste em{position:absolute;top:2px;font:400 12px/1.2 system-ui,sans-serif;white-space:nowrap;opacity:.85}
+#cur{position:absolute;top:20px;width:3px;height:20px;margin-left:-1px;background:#e2b566;border-radius:2px;pointer-events:none}
+#t{font-variant-numeric:tabular-nums;font-size:14px;min-width:86px;text-align:right}
+main{max-width:980px;margin:0 auto;padding:20px 16px 50px}h2{font-size:20px;line-height:1.25;margin:26px 0 8px}p{margin:0 0 10px;max-width:68ch}li{margin:0 0 7px;max-width:68ch}ul,ol{padding-left:22px;margin:0}
+@media(max-width:760px){#piste em{display:none}#piste{height:40px}}
+</style></head><body>
+<div id="bar">
+<div class="g" id="vu"><button data-v="avant">Avant la fin du C6</button><button data-v="scene">La révélation</button><button data-v="apres">Quand on y revient</button></div>
+<div class="g" id="fo"><button data-t="1920x1080">PC</button><button data-t="915x412">Téléphone</button></div>
+<div class="g" id="fi"><span>Fin du C6</span><button data-s="1">Sceller</button><button data-s="0">Sacrifier</button></div>
+</div>
+<div id="vue"><div id="att">Chargement…</div><button id="go" hidden>Jouer la scène</button></div>
+<div id="lec" hidden><button id="pp">Pause</button><button id="re">Reprendre au début</button><div id="piste" role="slider" tabindex="0" aria-label="Instant de la scène" aria-valuemin="0" aria-valuemax="27.4" aria-valuenow="0"><div id="cur"></div></div><span id="t"></span></div>
+<main>
+<h2>Ce qui se passe</h2>
+<ol>
+<li><b>Le cercle se ferme.</b> La tour VI s'allume comme les autres, et son fil rejoint la tour I. Pour la première fois, les six brillent.</li>
+<li><b>Tout s'éteint.</b> La musique s'arrête. Les six tours s'éteignent une à une, de I à VI. Les tours gardées donnent un dernier coup de cloche, les tours perdues se taisent. Des nuages passent devant la lune.</li>
+<li><b>Le noir.</b> Il reste la lanterne du Veilleur et le petit point blanc du centre.</li>
+<li><b>Trois battements.</b> Le point bat plus fort. La lumière vient de sous les nuages.</li>
+<li><b>Elle monte.</b> La septième tour sort de la mer de nuages, qui retombe de ses étages. Le point blanc était la lumière de sa cloche, depuis le premier jour.</li>
+<li><b>Sa cloche sonne.</b> Un seul coup. L'onde court sur les nuages et rallume les six tours ensemble. La porte s'entrouvre sur un trait de blanc.</li>
+</ol>
+<h2>La tour</h2>
+<ul>
+<li>C'est la salle du sommet du C7 vue du dehors : mêmes arches, balustrade, grande cloche, bannières, dôme bleu crevé.</li>
+<li>Six fenêtres éteintes montent en spirale : une par palier, une par tableau.</li>
+<li>La lumière bat au rythme de l'ancien point blanc.</li>
+</ul>
+<h2>Règles</h2>
+<ul>
+<li>La scène se joue une seule fois, au premier retour sur le Hub après la fin du C6. Elle dure 27 secondes et ne se passe pas. Aucun texte.</li>
+<li>Ensuite, la tour reste. On la touche comme les autres pour entrer.</li>
+<li>Avant, rien ne change sur le Hub : le même point blanc, impossible à toucher.</li>
+<li>Sceller ou sacrifier : seule la cloche de la tour VI change. Les fenêtres se rallument toutes, car une fenêtre allumée veut dire « chapitre fini », pas « tour gardée ».</li>
+<li>« Réinitialiser la progression » cache la tour et rend la scène.</li>
+<li>Avec « mouvement réduit », la tour apparaît en fondu, sans secousse ni zoom.</li>
+</ul>
+<h2>Deux écarts à connaître</h2>
+<ul>
+<li>La fiche du C7 disait « cachée par la nuit ». Elle se trouve juste devant la lune : on l'aurait vue. Ici elle est cachée sous les nuages.</li>
+<li>À la fin du C6, la tour au loin est une silhouette à toit pointu. Il faudra lui donner la même forme là-bas.</li>
+</ul>
+<p>Les toits des tours IV, V et VI ont encore la forme commune : leur couleur sera faite avec leurs chapitres. Les sons viennent du jeu.</p>
+</main>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={v:'scene',t:innerWidth<760?'915x412':'1920x1080',s:'1'},vue=$('#vue');let fr=null,pret=false,FIN=27.4;
+const P=()=>{try{return fr&&fr.contentWindow.PLN}catch(e){return null}};
+const SEG=[[0,3,'Le cercle se ferme',''],[3.1,8.4,'Tout s’éteint','b'],[8.5,9.9,'Le noir',''],[10,13.2,'Battements','b'],[13.4,20.6,'Elle monte','l'],[22.2,24.8,'Sa cloche','l'],[25,27.4,'Retour','']];
+for(const [a,b,n,k] of SEG){const i=document.createElement('i'),e=document.createElement('em');i.className=k;i.style.left=a/FIN*100+'%';i.style.width=(b-a)/FIN*100+'%';e.style.left=a/FIN*100+'%';e.textContent=n;$('#piste').prepend(i,e)}
+function maj(){for(const [s,k,d] of [['#vu','v','v'],['#fo','t','t'],['#fi','s','s']])document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[d]===st[k]));$('#lec').hidden=st.v!=='scene'}
+function taille(){const [w,h]=st.t.split('x').map(Number),W=document.documentElement.clientWidth,k=Math.min(W/w,Math.max(200,innerHeight-$('#bar').offsetHeight-60)/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+function son(){try{fr.contentWindow.PLN.son()}catch(e){}}
+function joue(t){const p=P();if(!p)return;p.RV.scelle=st.s==='1';son();p.va('scene',t||0);$('#go').hidden=true}
+function voir(v){const p=P();st.v=v;if(p&&pret){if(v==='scene')joue(0);else{son();p.va(v);$('#go').hidden=true}}maj();taille()}
+function aller(t){const p=P();if(!p||st.v!=='scene')return;$('#go').hidden=true;t=Math.max(0,Math.min(FIN-.05,t));if(!p.RV.on){p.va('scene',t);p.RV.play=false}p.RV.t=t;p.RV.coupe()}
+/* suit la scène : aiguille, bouton, fin */
+function suit(){const p=P();if(p&&pret&&st.v==='scene'){const R=p.RV,t=R.on?R.t:$('#go').hidden?FIN:0;$('#cur').style.left=t/FIN*100+'%';$('#t').textContent=t.toFixed(1).replace('.',',')+' / 27,4 s';$('#piste').setAttribute('aria-valuenow',t.toFixed(1));$('#pp').textContent=R.on&&R.play?'Pause':R.on?'Lire':'Rejouer'}requestAnimationFrame(suit)}
+async function ouvre(){const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0));try{const h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();fr=document.createElement('iframe');fr.title='Hub';fr.allow='autoplay';fr.srcdoc=h;vue.append(fr);taille();
+  const i=setInterval(()=>{const p=P();if(p&&p.va){clearInterval(i);p.va('avant');pret=true;$('#att').remove();if(st.v==='scene')$('#go').hidden=false;else p.va(st.v)}},150)}catch(x){$('#att').textContent='Erreur : '+x.message}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=P();
+  if(d.v)voir(d.v);else if(d.t){st.t=d.t;taille()}else if(d.s){st.s=d.s;if(p)p.RV.scelle=d.s==='1'}
+  else if(b.id==='go'||b.id==='re')joue(0);else if(b.id==='pp'&&p){if(!p.RV.on)joue(0);else{p.RV.play=!p.RV.play;if(p.RV.play){son();p.RV.niveaux()}else p.RV.coupe()}}maj()});
+{const q=$('#piste'),f=e=>{const r=q.getBoundingClientRect();aller((e.clientX-r.left)/r.width*FIN)};let on=0;q.addEventListener('pointerdown',e=>{on=1;q.setPointerCapture(e.pointerId);const p=P();if(p&&p.RV.on)p.RV.play=false;f(e)});q.addEventListener('pointermove',e=>on&&f(e));q.addEventListener('pointerup',()=>on=0);q.addEventListener('pointercancel',()=>on=0);
+q.addEventListener('keydown',e=>{const d={ArrowRight:.5,ArrowLeft:-.5}[e.key],p=P();if(!d||!p)return;e.preventDefault();if(p.RV.on)p.RV.play=false;aller((p.RV.on?p.RV.t:0)+d)})}
+addEventListener('resize',taille);maj();taille();ouvre();suit();
+</script></body></html>
