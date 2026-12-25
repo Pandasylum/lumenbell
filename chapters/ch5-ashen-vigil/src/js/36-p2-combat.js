@@ -18,5 +18,7 @@ const DEF2={ph:'p2',
   rendre(c,p,t,amb){if(p.id==='rage1'||p.id==='rage2')S.casse2=Math.max(S.casse2||0,p.id==='rage2'?2:1);rendre2(c,p,t,amb)}};
 {const P=combat5(DEF2),d0=P.debut;
   PHASES[2]=Object.assign(P,{uses:['jeu','p2'],debut(){LOT2={};AV.porte(2);/* assis, le vieil homme garde ses blessures de la phase I */d0.call(P)},
-  entree:()=>GRIS(2,170,190).entree(),sortie:()=>GRIS(2,170,190).sortie()})}
+  entree(){const E=sEntree2();return{E,len:E.len,nom:9.8,sons:SON_E2,cam:t=>cadre(CAM_E2,t),noir:t=>ez(1-S01(t,.1,.8)),bandes:t=>1-S01(t,E.len-.4,.35),dessine(c,t){rendreFilm(c,E,t,t+3)}}},
+  /* la fin part de l'ultime qui vient d'être joué, à l'instant du dernier contre */
+  sortie(U){if(!U||U.id!=='ultime'){U=rythmer(DEF2.ultime(),'p2');LOT2.rage1=LOT2.rage1||pRage1b();S.casse2=S.casse2||1;U.jeu=1;U.bl=U.bl||(()=>1);pretG(U)}const E=sFin2(U);return{E,len:E.len,dec:F2C,sons:SON_F2,cam:t=>cadre(CAM_F2,t),noir:t=>ez(S01(t,E.len-1.05,.9)),bandes:t=>S01(t,F2C,.35),dessine(c,t){rendreFilm(c,E,t,gt)}}}})}
 

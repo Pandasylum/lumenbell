@@ -40,5 +40,7 @@ js/80-cine.js
 js/82-spectacle.js
 js/83-entree-p1.js
 js/84-fin-p1.js
+js/85-entree-p2.js
+js/86-fin-p2.js
 js/96-loop.js
 page/end.html

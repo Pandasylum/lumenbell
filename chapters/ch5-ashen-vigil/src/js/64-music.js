@@ -1,8 +1,8 @@
 /* ---------- musiques : des fichiers listés dans chapter.json, un groupe par scène ----------
-   Thème du Chapitre V : alto, Sol mineur (dix musiques validées le 24 déc. 2026). Entrée et fin de phase : musique-s-p<n>in, -s-p<n>out (LB.scene). Phases II et III : leurs musiques arrivent avec leurs planches.
+   Thème du Chapitre V : alto, Sol mineur (dix musiques validées le 24 déc. 2026). Entrée et fin de phase : musique-s-p<n>in, -s-p<n>out (LB.scene). Phase III : ses musiques arrivent avec elle.
    P : durée exacte d'un tour (s), lue dans la partition ; avec P les tours s'enchaînent sans trou (LB.audio.tours), sans P le fichier boucle tel quel. */
 const MUSIQUE=(()=>{
-  const F={menu:{n:'musique-menu',P:64},phase1:{n:'musique-p1',P:53.333},intro:{n:'musique-intro',une:1},outro:{n:'musique-outro',une:1}};
+  const F={menu:{n:'musique-menu',P:64},phase1:{n:'musique-p1',P:53.333},phase2:{n:'musique-p2',P:45.7143},intro:{n:'musique-intro',une:1},outro:{n:'musique-outro',une:1}};
   const AMB={phase1:'ambiance-p1'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08};
   const SUITE={menu:['intro','phase1'],intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   let piste=null,amb=null;
