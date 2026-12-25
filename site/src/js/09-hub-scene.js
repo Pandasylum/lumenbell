@@ -264,7 +264,7 @@ const secoue=n=>[[ringAt[n],HUB_T.swing.dur],[vfx.react[n],3]].some(([q,d])=>q!=
 function zones(){const u=geo.cen.u,vp=geo.vp,Q=vp.s,V=[vp.x-112*Q,vp.y-178*Q,vp.x+112*Q,H];V.heros=true;bande=(bande+1)%3;
   const Z=[V,...[[[0,0,W,V[1]*.52]],[[0,V[1]*.52,W,V[1]]],[[0,V[1],V[0],H],[V[2],V[1],W,H]]][bande]],grandes=Z.slice();
   const ajoute=z=>{if(!grandes.some(q=>z[0]>=q[0]&&z[1]>=q[1]&&z[2]<=q[2]&&z[3]<=q[3]))Z.push(z)};
-  for(const {n,x,y,s} of geo.towers){if(secoue(n))ajoute([x-62*s,y-240*s,x+62*s,y+12*s]);else if(VFX_T.el[n]&&vfxF(n,shown[n])>.01)ajoute([x-44*s,y-222*s,x+44*s,y-70*s])}
+  for(const {n,x,y,s} of geo.towers){if(secoue(n))ajoute([x-62*s,y-240*s,x+62*s,y+12*s]);else if(VFX_T.el[n]&&vfxF(n,shown[n])>.01)ajoute(n>3?[x-84*s,y-246*s,x+84*s,y+22*s]:[x-44*s,y-222*s,x+44*s,y-70*s])}
   const sp=vfx.spark||etincelle;etincelle=vfx.spark;   /* une image de plus après son arrivée, pour l'effacer */
   if(sp){const t=geo.towers[sp.n-1],a=vfxLantern(),K=VFX_T.spark,g=(K.halo+12)*u,by=t.y-108*t.s;ajoute([Math.min(a.x,t.x)-g,Math.min(a.y,by)-K.lift*u-g,Math.max(a.x,t.x)+g,Math.max(a.y,by)+g])}
   const b=vol(.1);if(b)ajoute([b.x-(b.d>0?90:20)*u,b.y-22*u,b.x+(b.d>0?20:90)*u,b.y+22*u]);
@@ -303,7 +303,7 @@ function peint(){
       if(el==='fire'&&f>.01)feu(c,x,y,s,n,f,img);else c.drawImage(img.e,x+img.ox,y+img.oy,img.w,img.h);
       if(on){const col=LB.CH_COL[n],a=lightOf(n,st);glow(c,x,y-107*s,(card===n?52:36)*s,rgbOf(col),.34*a);if(st==='done'&&lightAt[n]!=null&&a<1){c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=1-a;c.fillStyle=css(ETEINT[1]);c.fill(new Path2D(PORTE));c.restore()}}
       clocheD(c,x,y,s,n,on);
-      if(el==='fire')feuAv(c,x,y,s,n,f);else if(el==='eau')eau(c,x,y,s,n,f);else if(el==='ronce'&&f>.01){const q=t0.x;t0.x=x;try{elRonce(c,t0,f)}finally{t0.x=q}}
+      if(el==='fire')feuAv(c,x,y,s,n,f);else if(el==='eau')eau(c,x,y,s,n,f);else if(EL_FN[el]&&f>.01){const q=t0.x;t0.x=x;try{EL_FN[el](c,t0,f,{porte:new Path2D(PORTE),cloche:()=>clocheD(c,0,0,1,n,on)})}finally{t0.x=q}}else if(el==='ronce'&&f>.01){const q=t0.x;t0.x=x;try{elRonce(c,t0,f,{porte:new Path2D(PORTE),cloche:()=>clocheD(c,0,0,1,n,on)})}finally{t0.x=q}}
       fanion(c,t0,x,y,s,n,st)}finally{T=T1}}});
   rang(1e9);if(!R)voile(c,T_.voile[2],47,T);vfxWire(c);
   if(!R){const Mo=HUB_T.motes,r=rn(99);c.fillStyle='#dfe7fb';for(let i=0;i<14;i++){const x=r()*W,sp=Mo.speed[0]+r()*Mo.speed[1],y=H-((r()*H+T*sp)%(H*.6)),a=r();c.globalAlpha=(.12+.3*a)*(.6+.4*Math.sin(T*1.1+i));c.beginPath();c.arc(x+Math.sin(T*.6+i)*Mo.sway,y,.8+a,0,TAU);c.fill()}c.globalAlpha=1}
