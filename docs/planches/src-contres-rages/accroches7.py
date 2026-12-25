@@ -68,5 +68,7 @@
 ("  bois(c,[[272,196,17],[240,180,12],","  CFK.arbT={M,bois};bois(c,[[272,196,17],[240,180,12],"),
 ("  if(brk)o.branch(c,tr);if(o.baie)","  if(CFK.arbre7)CFK.arbre7(c);if(brk)o.branch(c,tr);if(o.baie)"),
 # Cerf, rage 1 : c'est le bras de la Souche, au sol, qui prend feu et roule
-("function armDown(c,k){return","function armDown(c,k){if(CFK.on&&(CFK.k==='cerf1'&&CFK.u>=.3||CFK.k==='cerf2'||CFK.k==='cerf'))return;return"),
+("function armDown(c,k){return","function armDown(c,k){CFK.brasD=BN.armDown;if(CFK.on&&(CFK.k==='cerf1'&&CFK.u>=.3||CFK.k==='cerf2'||CFK.k==='cerf'))return;return"),
+# Souche, rage 1 : le bois arraché est son vrai bois gauche ; contres7r.js le fait voler
+("pendants(c,SP.gL,t,m,'sl',0)}else moignon(c,-17,-4);","pendants(c,SP.gL,t,m,'sl',0)}else moignon(c,-17,-4);if(CFK.on)CFK.aL=g=>put(g,SP.aL);"),
 ]

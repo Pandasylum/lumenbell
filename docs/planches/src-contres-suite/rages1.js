@@ -48,7 +48,8 @@ CFK.masse2={T:T2,tenue:u=>u>=T2.prend&&u<T2.range,combat:v=>v<T2.imp?v/T2.imp:v-
  derriere(c){const u=CFK.uu;ESP.nuit(c,u,E2,.36);if(u<.5||u>=T2.lache)ESP.corps(c,u,E2);if(this.tenue(u)&&u<T2.saisit&&dessous(u))masseDe(c,u)},
  milieu(c){const u=CFK.uu;if(u>=.5&&u<T2.lache)ESP.corps(c,u,E2)},
  devant(c){const u=CFK.uu;
-  if(this.tenue(u)&&u<T2.saisit&&!dessous(u)){for(let i=5;i>0;i--){const t=u-i*.012;if(t>1.24&&u<T2.imp+.04&&t<T2.imp){c.save();c.globalAlpha*=.1*(6-i)/2;masseDe(c,t);c.restore()}}masseDe(c,u)}
+  if(this.tenue(u)&&u<T2.saisit&&!dessous(u)){for(let i=5;i>0;i--){const t=u-i*.012;if(t>1.24&&u<T2.imp+.04&&t<T2.imp){c.save();c.globalAlpha*=.1*(6-i)/2;masseDe(c,t);c.restore()}}masseDe(c,u);
+   /* sa main se referme par-dessus le manche : c'est lui qui la tient */if(u>=T2.arr-.06&&u<T2.lache){const h=ESP.main(E2,u);c.save();c.beginPath();c.ellipse(h[0],h[1],26,24,0,0,TAU);c.clip();ESP.corps(c,u,E2);c.restore()}}
   {const d=u-T2.prend,D=MA_(T2.prend);if(d>=0&&d<1.2){EL.traits(c,D,d,20,520,11,-2.2,2,['#ffd27a','#fffdf0']);k3shards(c,D[0],D[1],d,16,['#2c1534','#6a3050','#cfd8ff'],360,17,DECK+5)}}
   const d=u-T2.imp,m=MA_(T2.imp),a=m[2],q=[m[0]+Math.cos(a)*10,m[1]+26];if(d>=0){k3shards(c,q[0],q[1],d,44,['#2a2348','#4c4670','#6a3050','#8d86b8'],620,71,DECK+6);braises(c,q[0],q[1],d,36,430,73,-.9,2.4,1.1,'#fff0c2');EL.traits(c,q,d,46,860,75,-1.4,3.4,['#ffd27a','#fffdf0']);const M=PLAIES.morceaux();if(M)PLAIES.vole(c,M[4],q,[-260,-360],-8,DECK+20,d,1.05);souffle(c,u,T2.imp+.1,q[0],.9,91)}},
  cam(c){const u=CFK.uu,e=Math.max(.5*cl(sec(u,[T2.prend],1)),cl(sec(u,[T2.imp],1))),k=sm(w(u,1.2,1.45))*(1-sm(w(u,2.4,3.4))),z=1+.09*k+.05*e;c.translate(480+Math.sin(u*83)*9*e,270+Math.cos(u*71)*10*e);c.scale(z,z);c.translate(-lp(480,Math.max(480/z,Math.min(960-480/z,560)),k),-lp(270,540-270/z,k))}};

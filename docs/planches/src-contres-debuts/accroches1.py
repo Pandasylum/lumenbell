@@ -6,7 +6,7 @@
 ("dx+=R.dx*COL_S;","let rotC=0;if(CD.on){const q=CD.R().corps(R,CD.u);dy=q.dy;dx=0;rotC=q.rot}dx+=R.dx*COL_S;"),
 ("ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]","if(CD.on)CD.R().jambes(legs,CD.u);ctx.save();ctx.translate(X0,Y0);ctx.rotate(rotC);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]"),
 ("  drawRpEvents(rig,toW,X0,Y0,s);","  if(CD.on)CD.apres(ctx,rig,toW,s);else drawRpEvents(rig,toW,X0,Y0,s);"),
-("  VIVANT.sol(1);drawBoss();VIVANT.apres(1);MARQUES.chocPont();drawPlayer();","  if(CD.on)CD.R().sous(ctx,CD.u);VIVANT.sol(1);drawBoss();if(!CD.on)VIVANT.apres(1);MARQUES.chocPont();if(CD.on)CD.R().sur(ctx,CD.u);if(!(CD.on&&CD.R().heros(ctx,CD.u)))drawPlayer();"),
+("  VIVANT.sol(1);drawBoss();VIVANT.apres(1);MARQUES.chocPont();drawPlayer();","  if(CD.on)CD.R().sous(ctx,CD.u);if(!(CD.on&&CD.k==='po2'&&CD.u>=.98))VIVANT.sol(1);drawBoss();if(!CD.on)VIVANT.apres(1);if(!(CD.on&&CD.k==='po2'&&CD.u>=.98))MARQUES.chocPont();if(CD.on)CD.R().sur(ctx,CD.u);if(!(CD.on&&CD.R().heros(ctx,CD.u)))drawPlayer();"),
 ("SRT.bague();drawBarrier","if(!CD.on)SRT.bague();drawBarrier"),
 # l'ultime : le géant dans la scène de fin
 ("const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);","const p=pose(t),q=t-T.frappe,cu=CD.u,ge=CD.on&&CD.geant;c.save();if(ge)ge.cam(c,cu);cadre(c,t,ge?ge.camera(CAM,cu):CAM,ge?SEC.filter(s=>s[0]>2.5):SEC);"),
@@ -40,4 +40,7 @@
 ("  drawBoss2();VIVANT.apres(2);","  if(CD.on)CD.fonte.sous(ctx,CD.fonte.u);drawBoss2();VIVANT.apres(2);"),
 ("SP=jeu(n);try{const q=posture","SP=CD.on&&(CD.k==='fo'||CD.k==='fo2')?CD.fonte.etat(jeu,n):jeu(n);if(CD.on)SP=PLAIES.sur(SP,CD.plaies());try{const q=posture"),
 ("pBridge=()=>{pEns();return bgBridge}","pBridge=()=>{pEns();return CD.bras.pont(bgBridge)}"),
+# rage 2 du pont : soulevé, ses flammes du sol meurent, elles ne le suivent pas en l'air
+("function rageSol(c,t,f){if(!(f>.01))return;","function rageSol(c,t,f){if(CD.on&&CD.k==='po2')f*=1-LB.grands.w(CD.u,.9,1.04);if(!(f>.01))return;"),
+("for(const [n,q] of [p.F,p.P].entries()){const y=Math.min(-1,q[1]+(n?25:35));","if(!(CD.on&&CD.k==='po2'&&CD.u>=.94+.12))for(const [n,q] of [p.F,p.P].entries()){if(CD.on&&CD.k==='po2'&&CD.u>.94)c.globalAlpha=1-(CD.u-.94)/.12;const y=Math.min(-1,q[1]+(n?25:35));"),
 ]

@@ -11,22 +11,22 @@ CD.fonte=(()=>{const{cl,sm,eo,lp,w,HZ,sec,braises}=LB.grands,TAU=Math.PI*2,PI=Ma
  /* rage 2 : le creuset vide pend à son dernier câble ; le choc fait plier le rail, il file vers le Colosse, puis il tombe */
  const deca=(g,dx)=>{const m=p=>[p[0]+dx,p[1]];return{...g,X:g.X+dx,cab:g.cab.map(([a,b,k])=>[m(a),m(b),k]),cuve:{...g.cuve,C:m(g.cuve.C)}}};
  const pend=u=>{const k=w(u,T.four+.04,1.44),v=Math.max(0,u-T.cogne);return deca(fdCr1.jeu(99,(u<T.cogne?.02*Math.sin(u*5):.34*Math.exp(-v*1.1)*Math.sin(v*9))),(LOIN+26-REP)*Math.pow(k,1.35)-22*Math.max(0,u-1.44>0?Math.sin(PI*w(u,1.44,1.6)):0))};
- function cr2(u){const d=u-T.tire;if(d<0)return{...pend(u),devant:u>.12,filet:0,cut:[LOIN+74,Y_C]};const g=pend(T.tire-.001),q=w(u,T.tire+.02,T.tombe),v=u-T.tombe,B=g.cab[0][0],s_=Math.sin(d*9)*.5*Math.exp(-d*1.5),mou=[[B,[B[0]+Math.sin(s_)*30,B[1]+46],0]];let C,ang;
+ function cr2(u){const d=u-T.tire;if(d<0)return{...pend(u),devant:u>.12&&!(D2()&&u>.67&&u<1.42)/* l'esprit passe devant la cuve : jamais elle sur son visage */,filet:0,cut:[LOIN+74,Y_C]};const g=pend(T.tire-.001),q=w(u,T.tire+.02,T.tombe),v=u-T.tombe,B=g.cab[0][0],s_=Math.sin(d*9)*.5*Math.exp(-d*1.5),mou=[[B,[B[0]+Math.sin(s_)*30,B[1]+46],0]];let C,ang;
   if(v<0){C=[lp(g.cuve.C[0],POSE_[0],q),lp(g.cuve.C[1],POSE_[1],q*q)];ang=lp(g.cuve.ang,ANG,Math.pow(q,1.2))}else{const r=Math.abs(Math.sin(v*9))*Math.exp(-v*5);C=[POSE_[0]-6*w(v,0,2),POSE_[1]-24*r+tremble(u)*2.4-10*sm(w(u,3.2,3.85))];ang=ANG+.2*Math.sin(v*12)*Math.exp(-v*4)+tremble(u)*.012}
-  return{X:g.X,Y:300,cab:mou,cuve:u<T.jette?{C,ang,S:.86,plein:false}:null,devant:u<4.3,filet:0,cut:[LOIN+74,Y_C]}}
+  return{X:g.X,Y:300,cab:mou,cuve:u<T.jette?{C,ang,S:.86,plein:false}:null,devant:u<4.3&&!(D2()&&u>.67&&u<1.42),filet:0,cut:[LOIN+74,Y_C]}}
  const Y_C=222;
  function cr(u){if(D2())return cr2(u);if(u>=T.tire)return fdCr1.jeu(u+1.05,0);const t=u+1.05,g0=repos();
   const X=fdKv(u,[[0,REP],[T.pousse-.02,REP]]),k=w(u,T.pousse,T.cogne),x=u<T.pousse?REP:u<T.cogne?lp(REP,LOIN,Math.pow(k,1.25)):u<T.jette?LOIN-34*Math.sin(PI*w(u,T.cogne,T.cogne+.5))*(1-.3*k):lp(LOIN,REP,sm(w(u,T.jette+.05,T.fin)));
   const Y=300,S=.86,bal=u<T.pousse?-.04*Math.sin(u*5):u<T.cogne?lp(.02,-.42,sm(k*1.6))+.62*Math.pow(k,5):.3*Math.exp(-(u-T.cogne)*3)*Math.cos((u-T.cogne)*11);
   const A=[x-48,175],Bp=[x+48,175],d=u-T.tire,rot=(q,a,C)=>[C[0]+q[0]*Math.cos(a)-q[1]*Math.sin(a),C[1]+q[0]*Math.sin(a)+q[1]*Math.cos(a)];
-  if(d<0){const C=[x,Y],b=q=>rot(q,bal,C);return{X:x,Y,cab:[[Bp,b([52,-46]),1],[A,b([-52,-46]),1]],cuve:{C,ang:bal,S,plein:true},devant:u>.12,filet:0,cut:[x-50,Y-68]}}
+  if(d<0){const C=[x,Y],b=q=>rot(q,bal,C);return{X:x,Y,cab:[[Bp,b([52,-46]),1],[A,b([-52,-46]),1]],cuve:{C,ang:bal,S,plein:true},devant:u>.12&&!(D2()&&u>.67&&u<1.42)/* l'esprit passe devant la cuve : jamais elle sur son visage */,filet:0,cut:[x-50,Y-68]}}
   let C,ang,ten=1;const q=w(u,T.tire+.03,T.tombe),v=u-T.tombe;
   if(v<0){C=[lp(LOIN,POSE_[0],q),lp(Y,POSE_[1],q*q)];ang=lp(0,ANG,Math.pow(q,1.2))}
   else if(u<T.jette){const r=Math.abs(Math.sin(v*9))*Math.exp(-v*5);C=[POSE_[0]-6*w(v,0,2),POSE_[1]-24*r+tremble(u)*2.4-10*sm(w(u,3.2,3.85))];ang=ANG+.2*Math.sin(v*12)*Math.exp(-v*4)+tremble(u)*.012;ten=0}
   else{const z=w(u,T.jette,T.fin),e=sm(z),f=g0.cuve;C=[lp(POSE_[0]-6,f.C[0],e)-60*Math.sin(PI*z)*(1-z),lp(POSE_[1]-10,f.C[1],eo(z*1.7))-70*Math.sin(PI*Math.min(1,z*1.3))*(1-z)];ang=lp(ANG,f.ang,e)+.5*Math.sin(z*9)*(1-z)}
   const P=rot([52*S,-46*S],ang,C),L=[-52*S,-46*S],G=rot(L,ang,C),s_=Math.sin(d*9)*.5*Math.exp(-d*1.5),mou=ten?0:1;
   const cab=[[A,[A[0]+Math.sin(s_)*34,175+Math.cos(s_)*34],0]];if(mou){const m=[(Bp[0]+P[0])/2+26,(Bp[1]+P[1])/2+10];cab.push([Bp,m,0],[m,P,1])}else cab.push([Bp,P,1]);
-  return{X:x,Y,cab,cuve:{C,ang,S,plein:u<T.tombe+.5},devant:u<4.3,filet:0,cut:[LOIN-50,Y-68],bec:rot([-78*S,-54*S],ang,C),gueule:rot([-10,-58*S],ang,C)}}
+  return{X:x,Y,cab,cuve:{C,ang,S,plein:u<T.tombe+.5},devant:u<4.3&&!(D2()&&u>.67&&u<1.42),filet:0,cut:[LOIN-50,Y-68],bec:rot([-78*S,-54*S],ang,C),gueule:rot([-10,-58*S],ang,C)}}
  const tremble=u=>u>2.6&&u<T.jette?Math.sin(u*47)*sm(w(u,2.6,3.6)):0;
  /* ce qu'il subit, coup par coup */
  function pose(o,c){const u=c.t,a=w(u,T.cogne,T.cogne+.06),bas=eo(w(u,T.four+.02,1.32)),v=u-T.tombe,ec=v<0?0:Math.min(1,v/.05),le=sm(w(u,T.jette-.12,T.jette+.35)),fin=sm(w(u,4.5,5.4)),j=(1-le);

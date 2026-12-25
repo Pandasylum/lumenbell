@@ -94,4 +94,31 @@
 ("for(let i=0;i<11;i++)CK.fente(A.x+","if(!vr)for(let i=0;i<11;i++)CK.fente(A.x+"),
 # Phare, ultime : les deux bras qui passent la couronne de la lanterne ne se froissent plus
 ("if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);","if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);if(window.CFK&&CFK.on)for(let z=0;z<14;z++)for(let j=1;j<n-1;j++)for(const m of[0,1]){const q=j*2+m;TA[i][q]=.5*TA[i][q]+.25*(TA[i][q-2]+TA[i][q+2])}"),
+# le Phare garde une seule matière, posé, bâti ou tombé (contres2m.js) : ce que le combat dessine sur chaque pièce la suit partout, éteint
+("NV.ROT=ROT;NV.lambeau=lambeau;","NV.ROT=ROT;NV.lambeau=lambeau;{const K_={TX,G,ROT,vifEtage,vifTete,plateau,griffes,crochet,rivets};NV.vifP=(c,p,q)=>CFK.matP(K_,NV,c,p,q);NV.consP=(c,d)=>CFK.consP(NV,c,d);NV.griffP=(c,g,q)=>griffes(c,g,q,NV.thT||0);NV.rouesP=(c,p,q)=>CFK.rouesP(K_,NV,c,p,q)}"),
+("lum=(1-nuit)*(1-bas);let dx=","lum=(1-nuit)*(1-bas);NV.tT=t;NV.thT=LQ.th+NV.spin;let dx="),
+("const b=NV.piece(n);if(!b)return false;c.save();c.translate(q.x,q.y);","const b=NV.piece(n);if(!b)return false;NV.rouesP(c,p,q);c.save();c.translate(q.x,q.y);"),
+("c.drawImage(b.img,b.ox,b.oy,b.w,b.h);c.restore();if(NV.flash2>0)NV.blanc(c,n,q,.55*NV.flash2);return true}","c.drawImage(b.img,b.ox,b.oy,b.w,b.h);c.restore();NV.vifP(c,p,q);if(NV.flash2>0)NV.blanc(c,n,q,.55*NV.flash2);return true}"),
+("A(80,-262,.05,1)","A(82,-223,0,1)"),
+("function piecesP(c,P,t){const dans=t>9.62;for(const[n,cal]of LISTE)","function piecesP(c,P,t){const dans=t>9.62;NV.tT=Math.max(AL,t);NV.thT=0;CFK.tn=t;CFK.grifP=1;for(const[n,cal]of CFK.on?CFK.ordreP(LISTE):LISTE)"),
+("mettre(c,PC.cageFace,q);continue}mettre(c,PC[cal],q)}}","mettre(c,PC.cageFace,q);continue}mettre(c,PC[cal],q);if(n==='tete'&&CFK.on&&P.cage)NV.griffP(c,P.cage,q)}CFK.grifP=0}"),
+("console_(c,-d*34,2,d*34,2,0);c.restore();return true}","CFK.on?NV.consP(c,d):console_(c,-d*34,2,d*34,2,0);c.restore();return true}"),
+# la lueur de l'allumage retombe : la tour reprend ses teintes de combat
+("(t,AL,.12,.4),'140,244,248',.40+.22*pic(t,AL,.1,.4))","(t,AL,.12,.4),'140,244,248',CFK.on?.13*ez(sg(t,AL,.25))*(1-sg(t,AL+.3,1.1)):.40+.22*pic(t,AL,.1,.4))"),
+("function socleP(c,t){","function socleP(c,t){CFK.lumP=n=>1-eio(seg01(t,MZ.fenetres+(n==='t2'?0:n==='t1'?.5:1),.9));"),
+("restore();ring(c,C0.x,G+5,60+330*e","restore();if(!CFK.on)ring(c,C0.x,G+5,60+330*e"),
+# une seule tour dès que la dernière pièce est posée : plus de bande qui remplace un dessin par l'autre ; les bras poussent, les étages s'allument l'un après l'autre
+("else if(t<AL+DA_){const k=sg(t,AL,DA_)","else if(t<(CFK.on?AL:AL+DA_)){CFK.tAl=null;const k=sg(t,AL,DA_)"),
+("else NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)});","else{CFK.tAl=CFK.on?t-AL:null;try{NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)})}finally{CFK.tAl=null}}"),
+("if(pose[n])vifEtage(c,pose[n],n,t,lum)}","if(pose[n])vifEtage(c,pose[n],n,t,lum*CFK.allum(n))}"),
+("s.eteinte&&s.eteinte(t,i)?0:1}","s.eteinte&&s.eteinte(t,i)?0:CFK.allum('lampe')}"),
+("if(t>11.2)lam.push(","if(t>(CFK.on?10.8:11.2))lam.push("),
+# la chute commence : ses bras lâchent les cloches et rentrent avant que la tour cède ; la bête reste dans sa cage
+("D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W})","{const z=LB.grands;NV.eveil=CFK.on?1-z.sm(z.w(t,0,CINE_PH.p2.cede)):1;try{D3.tour(ctx,rt,{cast:[],vise:[],woundTs:W})}finally{NV.eveil=1}}"),
+("if(dedans&&t>1.75){const k=ez(sg(t,1.75,.6))","if(dedans&&(CFK.on||t>1.75)){const k=CFK.on?1:ez(sg(t,1.75,.6))"),
+("dedans=t<SORT+.16&&t>.0,TE=.75;","dedans=t<SORT+.16&&t>.0,TE=.75;if(CFK.on&&t<2.3){const z=1-ez(sg(t,1.9,.36)),o_=1-ez(sg(t,.35,.9));B.x=med.x=lp(B.x,cg.x,z);B.y=med.y=lp(B.y,cg.y+5,z);B.rot=lp(B.rot,cg.r,z);B.o=lp(B.o,.62,o_)}"),
+("if(!PHC.gauche(c,t,s,V)&&!PHG.gauche(c,t))","if(CFK.on&&NV.eveil<1||!PHC.gauche(c,t,s,V)&&!PHG.gauche(c,t))"),
+("const E=u<DB.prise?eio(cl((u-DB.bras)/(DB.prise-DB.bras))):1-eio(cl((u-DB.lache)/(DB.fin-DB.lache)));","const E=(CFK.on?NV.eveil:1)*(u<DB.prise?eio(cl((u-DB.bras)/(DB.prise-DB.bras))):1-eio(cl((u-DB.lache)/(DB.fin-DB.lache))));"),
+# rage 1 de la Voix : tous les éclats touchent l'eau ensemble, leurs éclaboussures restent petites
+("function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;","function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;if(CFK.on){w*=.5;h*=.42}"),
 ]
