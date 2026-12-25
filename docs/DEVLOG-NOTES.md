@@ -538,3 +538,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre III : la chute des Égarés, la fusion et la fin du chef, la naissance du Cerf, l'intro et la tour rallumée sont de vraies scènes. Entre deux attaques, le Cerf souffle, gratte le sol et s'ébroue ; touché, il recule et plie le genou.
 - 25 déc. 2026 · Chapitre II : quand un boss entre en rage, ça se voit. La Voix hurle et tous les miroirs se tournent vers toi, l'Ancien se frappe le torse comme un gong, le Phare s'éteint puis se rallume d'un coup.
 - 25 déc. 2026 · Chapitre II : dans l'intro, quelque chose d'immense passe sous le Phare ; à la fin, la fissure court jusqu'à nos pieds. Le nuage de rouille se souffle d'un coup de bâton, mais l'Ancien y reste caché.
+- 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : le vieil homme garde ses blessures de la première phase jusqu'à la fin, et chaque rage et chaque ultime a son propre contre.
