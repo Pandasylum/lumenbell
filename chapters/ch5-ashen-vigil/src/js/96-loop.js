@@ -16,7 +16,7 @@ LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);
   onIntro:()=>revoir('intro'),onOutro:()=>revoir('outro'),
   onResume:()=>{LB.menu.hide();if(S.mode==='play')suspend(false);else if(carte)LB.card.show(carte)},onLang:applyLang});
 /* les dessins des planches se préparent une fois (matières, corps, décor) ; l'esprit et les chocs des contres sont ceux validés */
-DZ.casse=1;for(const o of [DZ,AG,CA,AV,DV,GT,S1,S2])o.init();
+DZ.casse=1;
 let avantT=performance.now();
 LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
   if(film||!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}   /* l'arène est cachée : rien à calculer ni à dessiner */

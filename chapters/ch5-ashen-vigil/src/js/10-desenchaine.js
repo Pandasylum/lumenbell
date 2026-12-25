@@ -145,8 +145,9 @@ function cape(c,t,k,G){G=G||LANG;for(const [x,y,X,Y,w,v,p] of G){const s=Math.si
   /* lambeaux qui se détachent */const r=rn(41);for(let i=0;i<34;i++){const q=G[i%G.length],u=(t*(.16+r()*.2)+r())%1,x=lp(lp(q[0],q[2],.7),q[2]+90,u)+Math.sin(t*2+i)*7,y=lp(lp(q[1],q[3],.75),q[3]-46,u)+Math.sin(t*1.5+i*2)*8,z=(1.5+r()*5)*(1-u*.7),a=t*2+i;c.globalAlpha=Math.sin(Math.PI*u);c.fillStyle=k&&i%2?T('argent',.9):T('cendre',.25+.5*r());c.beginPath();c.moveTo(x+Math.cos(a)*z,y+Math.sin(a)*z);c.lineTo(x-Math.sin(a)*z*.6,y+Math.cos(a)*z*.6);c.lineTo(x-Math.cos(a)*z*.8,y-Math.sin(a)*z);c.lineTo(x+Math.sin(a)*z*.7,y-Math.cos(a)*z*.5);c.fill()}c.globalAlpha=1}
 /* ---------- assemblage ---------- */
 const J={S:[84,-272],E:[146,-190],H:[70,-208],S2:[-84,-270],E2:[-142,-206],H2:[-184,-146]},BA0=.6;
-const Q={},prep=k=>Q[k]||(DK=k?.13:.05,Q[k]={bas:bas(k),buste:buste(k),ep:epaule(k,0),ep2:epaule(k,1),col:col(k),tete:tete(k)});
-function init(){Q.barre=barre();prep(0)}
+/* une pièce cuite pendant un dessin garde le ton de cendre du géant (DK), et rend le sien au dessin en cours */
+const ton=(k,f)=>{const d=DK;DK=k?.13:.05;try{return f()}finally{DK=d}},pieces=k=>GEANT5.cuve({bas:()=>bas(k),buste:()=>buste(k),ep:()=>epaule(k,0),ep2:()=>epaule(k,1),col:()=>col(k),tete:()=>tete(k)},{},f=>ton(k,f));
+const Q=GEANT5.cuve({barre:()=>barre()},{0:pieces(0),1:pieces(1)},f=>ton(0,f)),prep=k=>Q[k];
 /* o : k 0 ou 1 ; e écart des plaques (Lumen) ; lant 0 à 1 ; dos(c), lame(c) : dessins de Cendre-Argent */
 function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t*1.15),b=br*2.6,px=Math.sin(t*.47)*2.2,D=(L,dx,dy,r)=>{c.save();c.translate(dx||0,dy||0);if(r)c.rotate(r);pose(c,L);c.restore()};
   /* o.tri (phase I) : 1 tout ce qui est derrière l'épaulière lointaine, sans le bras ; 2 elle seule ; 3 ce qui est devant */const cache=()=>{c.save();c.beginPath();c.rect(0,0,0,0);c.clip()};
@@ -178,4 +179,4 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   if(!o.dort){const P=TAU/1.15,u=((t-1.5)%P+P)%P/2.6;if(u<1)for(let i=0;i<7;i++){const w=cl(u*1.35-i*.05);if(w<=0||w>=1)continue;const r=2+w*(9+i*1.3);const X=-104-w*(34+i*7),Y=-298+i*2.4-w*i*2+w*w*10,R=r*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),q=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${q},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${q},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=1;
   /* cendre qui coule des plaques, par filets */for(let i=0;i<4;i++){const g=tic(t,6.2+i*1.3,i*1.9,2.2);if(g<.02)continue;const X=[-138,48,148,-30][i],Y=[-262,-262,-176,-168][i]+b;c.fillStyle=k?T('argent',.86,.7*g):T('cendre',.7,.6*g);for(let j=0;j<9;j++){const w=((t*.9+j/9)%1);c.beginPath();c.arc(X+Math.sin(j*4+t)*2.4-w*5,Y+w*w*70,1.5*(1-w)+.4,0,TAU);c.fill()}}}
   if(o.tri&&o.tri<3)c.restore();c.restore()}
-return{casse:0,fente,J,Q,PRISE,LANG,NB,prep,pl,fen,clou,ecailles,calc,jambe,bas,cape,mainPrise,mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),tic,init,draw,seg,cale,pose,fis,NB}})();
+return{casse:0,fente,J,Q,PRISE,LANG,NB,prep,pl,fen,clou,ecailles,calc,jambe,bas,cape,mainPrise,mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),tic,ton,draw,seg,cale,pose,fis,NB}})();

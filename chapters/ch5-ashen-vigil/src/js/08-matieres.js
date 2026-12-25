@@ -8,6 +8,14 @@ const toile5=(i,c,q)=>{LB.mem.use('toiles5');const e=TOILES5[i]||(TOILES5[i]=LB.
   if(e.width!==w||e.height!==h){e.width=w;e.height=h}else x.reset?x.reset():(e.width=w);return x};
 /* ne travailler que là où il y a quelque chose : [x0, y0, x1, y1] du plan, m sa transformation, q le rapport de la toile */
 const borne5=(x,m,B,q)=>{q=q||1;x.setTransform(1,0,0,1,0,0);x.beginPath();x.rect(Math.floor((B[0]*m.a+m.e)/q),Math.floor((B[1]*m.d+m.f)/q),Math.ceil((B[2]-B[0])*m.a/q)+1,Math.ceil((B[3]-B[1])*m.d/q)+1);x.clip();return x};
+/* dessins cuits à leur premier usage et rendus au changement d'écran. ens5(nom, écrans) = un ensemble de LB.mem ;
+   .cuve(recettes, Q) : Q.x se cuit quand on le lit ; Q.jette('x y') rend ces pièces, refaites si on les relit ; .oubli(f) : f vide un cache lié */
+const ens5=(nom,uses)=>{const F=[],use=()=>LB.mem.use(nom),rend=v=>{if(!v||typeof v!=='object')return;if(v.getContext)LB.mem.zero(v);else Object.values(v).forEach(rend)};LB.mem.set(nom,{uses,free(){for(const f of F)f()}});
+  return{use,oubli(f){F.push(f)},
+    cuve(REC,Q,sous){let C={};Q=Q||{};F.push(()=>{for(const k in C)rend(C[k]);C={}});for(const k in REC)Object.defineProperty(Q,k,{get(){use();return C[k]||(C[k]=sous?sous(REC[k]):REC[k]())}});Object.defineProperties(Q,{cuit:{value:k=>!!C[k]},jette:{value:n=>{for(const k of n.split(' ')){rend(C[k]);delete C[k]}}}});return Q}}};
+const GEANT5=ens5('c5-geant',['p1','p2','p3']),ARGENTE5=ens5('c5-argente',['p1','p2','p3']),CRYPTE5=ens5('c5-crypte',['p1']),UNI5=ens5('c5-cendre-argent',['p3']);
+/* cuit d'avance, une pièce par appel ; rend false quand tout l'est. L : [[Q, 'a b c'], ...] */
+const devance5=L=>{for(const [Q,k] of L)for(const n of k.split(' '))if(!Q.cuit(n)){Q[n];return true}return false};
 /* outils du kit commun (kit4 des planches) : tons, tracés souples ou brisés, rangs de pierres */
 const K4=(()=>{
 const D=LB.da,V=LB.vol,{TAU,cl,ez,lp,rn,lg,poly,brush:B}=D,{ramp,css,mx}=V;

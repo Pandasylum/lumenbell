@@ -4,63 +4,107 @@
   "dist": "build/out/chapters/ch5-ashen-vigil/index.html",
   "zip": "build/out/ashen-vigil-itch.zip",
   "sounds": {
-    "musique-menu": {"fichier": "musique-c5-menu", "groupe": "menu"},
-    "musique-intro": {"fichier": "musique-c5-intro", "groupe": "intro"},
-    "musique-outro": {"fichier": "musique-c5-outro", "groupe": "outro"},
-    "musique-p1": {"fichier": "musique-c5-p1", "groupe": "phase1"},
-    "musique-s-p1in": {"fichier": "musique-c5-s-p1in", "groupe": "phase1"},
-    "musique-s-p1out": {"fichier": "musique-c5-s-p1out", "groupe": "phase1"},
-    "musique-p2": {"fichier": "musique-c5-p2", "groupe": "phase2"},
-    "musique-s-p2in": {"fichier": "musique-c5-s-p2in", "groupe": "phase2"},
-    "musique-s-p2out": {"fichier": "musique-c5-s-p2out", "groupe": "phase2"},
     "ambiance-p1": "phase1",
+    "ambiance-p2": "phase2",
+    "ambiance-p3": "phase3",
     "baton-plante": "commun",
     "bouclier-brise": "commun",
     "braises": "commun",
     "chaine-arme": "commun",
     "chaine-c1": "commun",
     "chaine-lance": "commun",
+    "chute-bloc": "commun",
     "cloche": "commun",
     "clochette": "commun",
+    "coup-sourd": "commun",
+    "dalle-c4": "commun",
+    "descente": "commun",
     "embrasement": "commun",
+    "explosion": "phase1",
+    "feu-jet": "commun",
+    "feu-preparation": "commun",
+    "fracas-c1": "commun",
+    "grand-elan": "commun",
+    "grondement": "phase1",
     "grondement-c1": "commun",
     "impact": "commun",
     "impact-lourd-c1": "commun",
-    "lancer": "commun",
-    "lanterne-vibre": "commun",
-    "maree": "commun",
-    "poing-sol": "commun",
-    "relache": "commun",
-    "riposte": "commun",
-    "roche-arrache": "commun",
-    "souffle-c1": "commun",
-    "surcharge": "commun",
-    "tintement-c1": "commun",
-    "veilleur-blocage": "commun",
-    "veilleur-esquive": "commun",
-    "veilleur-touche": "commun",
-    "verre-brise-c23": "commun",
-    "chute-bloc": "commun",
-    "coup-sourd": "phase1",
-    "dalle-c4": "phase1",
-    "explosion": "phase1",
-    "feu-preparation": "phase1",
-    "fracas-c1": "commun",
-    "grondement": "phase1",
     "lampe-eteinte": "phase1",
+    "lancer": "commun",
     "masse-dechire": "phase1",
     "murmure": "phase1",
+    "musique-intro": {
+      "fichier": "musique-c5-intro",
+      "groupe": "intro"
+    },
+    "musique-menu": {
+      "fichier": "musique-c5-menu",
+      "groupe": "menu"
+    },
+    "musique-outro": {
+      "fichier": "musique-c5-outro",
+      "groupe": "outro"
+    },
+    "musique-p1": {
+      "fichier": "musique-c5-p1",
+      "groupe": "phase1"
+    },
+    "musique-p2": {
+      "fichier": "musique-c5-p2",
+      "groupe": "phase2"
+    },
+    "musique-p3-1": {
+      "fichier": "musique-c5-p3-1",
+      "groupe": "phase3"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c5-p3-2",
+      "groupe": "phase3"
+    },
+    "musique-p3-3": {
+      "fichier": "musique-c5-p3-3",
+      "groupe": "phase3"
+    },
+    "musique-p3-4": {
+      "fichier": "musique-c5-p3-4",
+      "groupe": "phase3"
+    },
+    "musique-s-p1in": {
+      "fichier": "musique-c5-s-p1in",
+      "groupe": "phase1"
+    },
+    "musique-s-p1out": {
+      "fichier": "musique-c5-s-p1out",
+      "groupe": "phase1"
+    },
+    "musique-s-p2in": {
+      "fichier": "musique-c5-s-p2in",
+      "groupe": "phase2"
+    },
+    "musique-s-p2out": {
+      "fichier": "musique-c5-s-p2out",
+      "groupe": "phase2"
+    },
+    "neige-roule-c4": "commun",
+    "orbe": "commun",
     "pas-colosse": "commun",
     "planches": "phase1",
-    "pont-brise": "commun",
-    "sourd-profond": "phase1",
-    "tour-lumiere": "commun",
-    "veilleur-chute": "phase1",
-    "trainee-eau": "phase2",
-    "grand-elan": "phase2",
-    "tonnerre": "phase2",
     "pluie-verre": "phase2",
+    "poing-sol": "commun",
+    "pont-brise": "commun",
+    "riposte": "commun",
+    "roche-arrache": "commun",
+    "sourd-profond": "phase1",
+    "surcharge": "commun",
+    "tonnerre": "phase2",
+    "tour-lumiere": "commun",
+    "trainee-eau": "phase2",
+    "veilleur-blocage": "commun",
+    "veilleur-chute": "phase1",
+    "veilleur-esquive": "commun",
+    "veilleur-touche": "commun",
     "vent-froid": "phase1",
+    "verre-brise-c23": "commun",
     "villageois-tombe": "phase1"
   }
 }

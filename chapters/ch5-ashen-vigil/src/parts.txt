@@ -23,14 +23,15 @@ js/19-esprit.js
 js/20-combat.js
 js/21-p1-plans.js
 js/23-image.js
+js/25-p1-sons.js
 js/26-p1-combat.js
 js/30-p2-geant.js
 js/31-p2-jeu.js
 js/32-p2-decor.js
 js/33-p2-contres.js
 js/34-p2-plans.js
+js/35-p2-sons.js
 js/36-p2-combat.js
-js/37-p2-sons.js
 js/50-gris.js
 js/61-menu-scene.js
 js/64-music.js

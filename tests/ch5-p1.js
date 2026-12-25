@@ -7,8 +7,8 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
 const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(o.ph),J={coups:0,contres:0,vus:new Set(),bond:0};let tenu=null,n=0,vus=new Set(),pv=Z.S().bossHp,av=null;
   for(let i=0;i<o.max*30;i++){const S=Z.S(),gt=Z.gt(),T=P.T;if(S.mode!=='play')break;if(o.soigne&&S.hp<S.hpMax)S.hp=S.hpMax;if(S.bossHp<pv){J.contres++;pv=S.bossHp}
     if(T){T.ids.forEach(k=>J.vus.add(k));
-      /* rien ne saute : d'une image à l'autre, son corps ne se déplace jamais d'un bond (sauf quand le contre le repousse) */
-      const x=T.p.f(P.temps()).x;if(av!=null&&T.perce==null&&Math.abs(x-av)>42)J.bond=Math.max(J.bond,Math.round(Math.abs(x-av)));av=x;
+      /* rien ne saute : d'une image à l'autre, son corps ne se déplace jamais d'un bond (sauf quand le contre le repousse) ; le géant fait de plus grands pas que le vieil homme */
+      const x=T.p.f(P.temps()).x;if(av!=null&&T.perce==null&&Math.abs(x-av)>o.pas)J.bond=Math.max(J.bond,Math.round(Math.abs(x-av)));av=x;
       if(o.joue){const q=T.L.find(q=>!q.res&&q.k!=='rien');
         if(tenu){const v=tenu.vortex?gt>=tenu.b-.06:tenu.k==='tenir'?gt>=tenu.b+.03:gt-S.pressT>.08;if(v||tenu.res==='rate'){Z.relache();tenu=null}}
         else if(P.ouverte()){if(!o.passe&&gt-T.t0>T.C.ouv.op+.15){Z.appuie();Z.relache()}}
@@ -18,7 +18,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(o.ph),J={coups:0,co
 (async()=>{const b=await launch();
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message))errs.push(d+' : '+e.message)});await pg.goto('file://'+path.resolve(__dirname,'../site/ch5/index.html'));await pg.evaluate(()=>window.__avance(500));
-    const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);if(o.ph>1)Z.entre(o.ph);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,{...o,ph:PH},ROBOT.toString()]);
+    const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);if(o.ph>1)Z.entre(o.ph);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,{...o,ph:PH,pas:PH===1?42:60},ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
     let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.bond===0&&/rage1/.test(r.vus)&&/ultime/.test(r.vus)&&(d!=='hard'||/rage2/.test(r.vus)));
