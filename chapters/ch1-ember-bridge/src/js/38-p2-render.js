@@ -63,11 +63,8 @@ function fdRec(){
   else if(!c&&QR.cnO){if(QR.rg)QR.cr=Math.min(2,QR.rg);QR.cnO=null}
   QR.rg=c?(c.rg||0):0;
 }
-/* ===== Le creuset du palan et les ripostes de fin de rage (maquette fonderie-creuset-reference-v4, scènes FS[5] et FS[6]) =====
-   Fin de la 1re rage : le creuset avance, cogne le Colosse, le rayon sectionne un câble, la lave se verse sur lui ; le creuset revient vide, pendu à un seul câble.
-   Fin de la 2e rage (Difficile) : le creuset vide arrive en pendouillant, le cogne, le rayon coupe le dernier câble, il lui tombe sur la tête et sombre avec lui.
-   L'animation de la maquette (6 s) est resserrée dans la durée de la riposte du jeu (fdRef) ; dégâts, fenêtres et durées du jeu ne changent pas.
-   Etat du creuset (QR.cr) : 0 plein au repos, 1 vide à un seul câble, 2 absent (reste le chariot et les bouts de chaîne) ; remis à neuf quand la phase recommence. */
+/* ===== Le creuset du palan (maquette fonderie-creuset-reference-v4) ; le contre qui termine une rage : 39-contre-fonte.js =====
+   Etat du creuset (QR.cr) : 0 plein au repos, 1 vide à un seul câble, 2 absent (reste le chariot et un bout de chaîne) ; remis à neuf quand la phase recommence. */
 const FD_XB=800; /* abscisse du chariot quand il cogne le Colosse (repère monde) */
 const fdFY=()=>QFLOOR-592*FD.ZW;
 const fdW=p=>[p[0]/FD.ZW,(p[1]-fdFY())/FD.ZW];
@@ -82,36 +79,19 @@ function fdFilet(c,t){
   for(let j=0;j<3;j++)LB.fx.virgule(c,456,570,40-j*13+Math.sin(t*9+j)*2,7-j*2,3.3+j*.25,6.1-j*.2,7-j*1.5,LB.fx.LAVE[2+j]);
   for(let i=0;i<7;i++){const u=(t*1.3+i*.143)%1,k=(i%2?1:-1)*(1+i%3);LB.fx.goutte(c,456+k*12*u,568-Math.sin(u*Math.PI)*(16+(i%3)*13),3.4*(1-u*.4),-k*.3*(1-2*u),1)}
 }
-/* géométrie du chariot, des câbles et du creuset, scène 1 (t = temps de la maquette ; sw = balancement au repos) */
-/* riposte du creuset : instant où le Colosse remonte de la lave (le « leve » de fdPoseRip) ; le creuset repasse alors derrière lui, ses ailes passent devant */
-const FD_LEVE={1:5,2:5.05};
-function fdCr1(t,sw){
-  const B_=1.75,T=2.55,Y=300,S=.86;
-  const X=fdKv(t,[[0,584],[1.05,584],[1.2,566],[B_,FD_XB],[B_+.2,FD_XB-26],[B_+.5,FD_XB],[4.2,FD_XB],[5.1,584]]);
-  const bal=fdKv(t,[[0,-.3],[1.05,-.3],[1.2,-.12],[1.5,-.5],[B_,.24],[B_+.25,-.16],[B_+.48,.08],[T,0]]);
-  const P=[X+52,Y-46],w=t-T,e=fdE((t-4.2)/.7);
-  const tour=w>0?(-1.95*fdE(w/.32)+(w>.32?.24*Math.sin((w-.32)*8)*Math.exp(-(w-.32)*1.8):0))*(1-e)+(-.85+.22*Math.sin((t-4.2)*5.5)*Math.exp(-Math.max(0,t-4.2)*1.1)+(sw||0))*e:0;
+/* géométrie du chariot, des câbles et du creuset plein, puis câble tranché ; u : secondes depuis le départ du contre (0 : au repos, 99 : vide, pendu à un seul câble), sw : balancement au repos.
+   Quand le Colosse remonte de la lave (3,95 s), le creuset repasse derrière lui, ses ailes passent devant */
+function fdCr1(u,sw){
+  const T=FONTE_T.tire,Y=300,S=.86,w=u-T,X=w<0?584:fdKv(u,[[3.15,FD_XB],[4.05,584]]),bal=-.3;
+  const P=[X+52,Y-46],e=fdE((u-3.15)/.7);
+  const tour=w>0?(-1.95*fdE(w/.32)+(w>.32?.24*Math.sin((w-.32)*8)*Math.exp(-(w-.32)*1.8):0))*(1-e)+(-.85+.22*Math.sin((u-3.15)*5.5)*Math.exp(-Math.max(0,u-3.15)*1.1)+(sw||0))*e:0;
   const rot=(x,y,a)=>[P[0]+(x-P[0])*Math.cos(a)-(y-P[1])*Math.sin(a),P[1]+(x-P[0])*Math.sin(a)+(y-P[1])*Math.cos(a)];
   const G_=rot(X-52,Y-46,tour),C=rot(X,Y,tour),bord=(dx,dy)=>[X+dx*Math.cos(bal)-dy*Math.sin(bal),Y+dx*Math.sin(bal)+dy*Math.cos(bal)];
   const A=[X-48,175],Bp=[X+48,175],cab=[[Bp,w<0?bord(52,-46):P,1]];
   if(w<0)cab.push([A,bord(-52,-46),1]);else{const s_=Math.sin(w*9)*.5*Math.exp(-w*1.5);cab.push([A,[X-48+Math.sin(s_)*34,175+Math.cos(s_)*34],0]);cab.push([G_,[G_[0],G_[1]+34],0])}
-  return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:t>1.1&&t<FD_LEVE[1],filet:0,bec:rot(X-66*S-12,Y-40,tour),bump:[X+58,Y+6],cut:[X-50,Y-68]};
+  return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:w>=0&&u<3.95,filet:0,bec:rot(X-66*S-12,Y-40,tour),cut:[X-50,Y-68]};
 }
-/* scène 2 : le creuset vide pend à un seul câble, arrive en pendouillant, cogne ; le rayon coupe le câble */
-function fdCr2(t){
-  const B_=1.75,T=2.5,S=.86;
-  const X=fdKv(t,[[0,584],[1,584],[1.2,552],[B_,FD_XB],[B_+.22,FD_XB-30],[B_+.55,FD_XB]]);
-  const phi=fdKv(t,[[0,0],[1,0],[1.2,.12],[1.45,-.55],[B_,.34],[B_+.25,-.2],[B_+.5,.1],[T,0]])+(t<1?.05*Math.sin(t*3.1):0);
-  const Bp=[X+48,175],A=[X-48,175],P=[Bp[0]+Math.sin(phi)*102,Bp[1]+Math.cos(phi)*102],pend=-.85-phi;
-  const centre=a=>[P[0]-52*Math.cos(a)-46*Math.sin(a),P[1]-52*Math.sin(a)+46*Math.cos(a)];
-  const cab=[[A,[A[0],209],0],[Bp,t<T?P:[Bp[0]+Math.sin((t-T)*9)*8*Math.exp(-(t-T)*1.5),211],t<T?1:0]];
-  return {X,Y:300,cab,cuve:t<T?{C:centre(pend),ang:pend,S,plein:false}:null,devant:t>1.1&&t<FD_LEVE[2],filet:0,centre,pend,bump:[X+58,306],cut:[X+49,219]};
-}
-function fdCrGeo(tt){
-  if(QR.rg&&Q.cn)return QR.rg===1?fdCr1(fdRef(Q.cn)):fdCr2(fdRef(Q.cn));
-  if(QR.cr===0){const g=fdCr1(0);g.filet=1;return g}
-  return QR.cr===1?fdCr1(99,.02*Math.sin(tt*1.3)):fdCr2(99);
-}
+const fdCrGeo=tt=>QR.rg&&Q.cn?FONTE.cr(Q.cn.t):FONTE.repos(QR.cr,tt);
 function fdCrDraw(c,g){
   const X=g.X;
   /* chariot : à cheval sur le rail (galets sur la semelle haute, deux flasques devant la poutre), caisson sous la poutre où les câbles s'attachent */
@@ -122,29 +102,7 @@ function fdCrDraw(c,g){
   if(g.cuve){const q=g.cuve;c.save();c.translate(q.C[0],q.C[1]);c.rotate(q.ang);c.scale(q.S,q.S);FDN.cuve(c,q.plein);c.restore()}
 }
 /* derrière le Colosse : le chariot (un seul, sur le rail), ses câbles, le creuset s'il y est, sa coulée tant qu'il est plein */
-function fdCrBack(c,t){const g=QR.geo||fdCr1(0);if(g.filet>0)fdFilet(c,t);if(!g.devant)fdCrDraw(c,g)}
-/* temps de la maquette (s) pour la riposte en cours : en temps réel, la maquette démarre à 1,05 s (DG.rip : éclat de dégât à 2,8 s / 2,85 s de la maquette) */
-function fdRef(c){return c.t+1.05}
-/* pose du Colosse pendant ces deux ripostes (dy en pixels écran) */
-function fdPoseRip(o,c){
-  const t=fdRef(c),ch=COLFX.choc,B_=1.75;
-  const bas=fdE((t-B_)/.26),tt=reduce?0:Q.time;
-  if(QR.rg===1){
-    const V=2.8,h=fdE((t-V)/.22)*(1-fdE((t-5)/.7)),froid=fdE((t-V-.1)/.5),leve=fdE((t-5)/.7);
-    o.rage=1-froid;o.rageF=.8*(1-froid);o.fissure=Math.max(o.fissure*(1-froid),ch(t,V,1.4,.35));
-    o.dy+=130*bas*(1-leve)+24*h-16*ch(t,B_,.3,.05);o.dx+=14*h+34*ch(t,B_,.55,.1);
-    o.lean=.36*h+.2*ch(t,B_,.6,.1);o.tete=.5*h+.3*ch(t,B_,.6,.1)+(t>V&&t<V+1?Math.sin(tt*38)*.03*(1-(t-V)):0);
-    o.flap=-.5*h;o.wA=-.85*h;o.wS=1-.1*h;o.off=[-62+28*h,92];o.nn=[0,-12*h];o.griffe=.55;
-    o.eteint=.5*froid*(1-leve);o.flash=t>V&&t<V+.07?.5:0;
-  }else{
-    const V=2.85,h=fdE((t-V)/.2)*(1-fdE((t-4.85)/.8)),enf=fdE((t-V)/.55)*(1-fdE((t-4.75)/.9)),leve=fdE((t-5.05)/.8),froid=fdE((t-V-.1)/.5);
-    o.rage=1-froid;o.rageF=.8*(1-froid);o.fissure=Math.max(o.fissure*(1-froid),ch(t,V,1.5,.4));
-    o.dy+=130*bas*(1-leve)+75*enf-16*ch(t,B_,.3,.05);o.dx+=16*h+40*ch(t,B_,.8,.1);
-    o.lean=.42*h+.24*ch(t,B_,.8,.1);o.tete=.62*h+.34*ch(t,B_,.8,.1)+(t>V&&t<V+1.1?Math.sin(tt*38)*.035*(1.1-(t-V)):0);
-    o.flap=-.65*h;o.wA=-1*h;o.wS=1-.14*h;o.off=[-62+36*h,92+8*h];o.nn=[-8*h,-4*h];o.griffe=.55;
-    o.eteint=.45*h;o.flash=t>V&&t<V+.08?.65:0;
-  }
-}
+function fdCrBack(c,t){const g=QR.geo||FONTE.repos(0,0);if(g.filet>0)fdFilet(c,t);if(!g.devant)fdCrDraw(c,g)}
 /* la fonte sur le Colosse : une seule nappe, de l'épaule lointaine à la tête puis à l'épaule proche. Colonnes [repère (0 buste, 1 tête), dessus, bas], coulées [colonne, demi-largeur, longueur], dans le repère du corps */
 const FD_MANT=[[0,-114,-237,-112,-229],[0,-94,-245,-94,-223],[0,-80,-252,-80,-226],[1,-92,-246,-92,-228],[1,-76,-266,-74,-246],[1,-50,-279,-50,-254],[1,-22,-282,-24,-256],[1,0,-272,-4,-244],[1,10,-252,4,-228],[0,28,-222,22,-206],[0,52,-236,48,-210],[0,86,-246,82,-216],[0,120,-242,116,-214],[0,144,-232,140,-223]],
   FD_COUL=[[.7,5,26],[2.1,6,40],[3.4,4,16],[4.6,4.5,22],[6.1,4.5,18],[7.5,6,34],[9.3,6.5,44],[10.4,4.5,22],[11.3,7,46],[12.3,5,26]];
@@ -155,58 +113,18 @@ function fdManteau(c,e,d,g,t){const a=QR.buste(0,-200),b=QR.buste(10,-200),k=Mat
   LB.fx.manteau(c,FD_MANT.map(([r,...p])=>{const f=r?QR.tete:QR.buste;return[...f(p[0],p[1]),...f(p[2],p[3])]}),FD_COUL,5,e,d,g,t,k,(x,y,w)=>FD_BOUT.push(x,y,w));c.restore();
   for(let i=0;i<FD_BOUT.length;i+=3){const x=FD_BOUT[i],y=lac(x)+1,q=fdE((FD_BOUT[i+1]-y)/8),w=FD_BOUT[i+2]*(1.7+.12*Math.sin(t*5+i))*q;if(q<=.02)continue;
     for(let j=0;j<3;j++){c.fillStyle=['#b8371b','#ffa844','#ffe39a'][j];const h=[1,.72,.36][j];c.beginPath();c.moveTo(x-w*h*1.5,y+2);c.quadraticCurveTo(x-w*h*.9,y-w*.62*h,x-w*h*.25,y-w*.42*h);c.quadraticCurveTo(x+w*h*.6,y-w*.8*h,x+w*h*1.5,y+2);c.quadraticCurveTo(x,y+w*.6*h+1,x-w*h*1.5,y+2);c.fill()}}}
-/* effets de la riposte (repère monde de la maquette) */
+/* le tir et la fumée du contre d'une rage (repère monde de la maquette) */
 const fdRayon=(c,a,b,u,big)=>FXN.rayon(c,a,b,u,24*big);
 const fdCharge=(c,u,t,L)=>FXN.charge(c,L,u,t);
 const fdFume=(c,x,y,u,n,seed)=>FXN.fumee(c,x,y,u,n,seed,{l:58,vent:20,h:118,r0:9,r1:34,c:'#6a4c6c',k:'#977392'});
-function fdFx1(c,t,tt,g,F,K,LF){
-  const B_=1.75,T=2.55,V=2.8,X=g.X,Y=g.Y,LV=fdLV(),ec=reduce?()=>{}:COLFX.eclats,fu=reduce?()=>{}:fdFume,leve=fdE((t-5)/.7),w=t-T,ip=g.bump,cut=g.cut;
-  if(t>1.3&&t<B_)for(let j=-1;j<=1;j++)fdEnt(c,X-170,Y+j*30,X-84,Y+j*28,5,'rgba(255,200,160,.55)');
-  const v_=t-B_;if(v_>0&&v_<.26){COLFX.etoile(c,ip[0],ip[1],105*(1-v_*3),11,.3,'#ffe9a0',.38);COLFX.etoile(c,ip[0],ip[1],48*(1-v_*3),9,.4,'#fffbea',.4)}ec(c,ip[0],ip[1],v_,20,['#f0b49a','#ff9a35','#ffe08a'],400,90,LV+30,520);
-  fdCharge(c,(t-2.05)/.45,tt,LF);fdRayon(c,LF,cut,(t-T+.05)/.4,.9);
-  if(w>0&&w<.3)COLFX.etoile(c,cut[0],cut[1],56*(1-w*3),9,.3,'#ffe9a0',.4);ec(c,cut[0],cut[1],w,14,['#8a5260','#f0b49a','#ffe08a'],300,91,LV+30,520);
-  /* la fonte : une nappe qui part du bec et s'écrase sur le Colosse */
-  const u=t-T-.12,fin=Math.min(1,Math.max(0,(t-4.0)/.35));
-  if(u>0&&fin<1){const cib=QR.tete(-52,-268),th=Math.min(1,u/.16);LB.fx.coulee(c,[g.bec[0],g.bec[1]-6],cib,fin,th,29,tt);
-    if(th>=1){const k=1-fin;for(let i=0;i<6;i++){const q=(tt*2.1+i*.167)%1,d=(i%2?1:-1)*(1+i%3);LB.fx.goutte(c,cib[0]+d*26*q,cib[1]-Math.sin(q*Math.PI)*(24+(i%3)*16)+30*q*q,6*(1-q*.5)*k,-d*.25*(1-2*q),1)}}}
-  /* nappes sur la tête et les épaules, puis croûte qui éclate quand il se redresse */
-  const v=t-V;if(v>0){const a=1-leve,gel=fdE((v-.6)/.9),dr=fdE(v/1.1);c.save();c.globalAlpha=a;
-    /* la fonte épouse la tête et les épaules, file en langues épaisses, puis fige en croûte encore fendue de braise */
-    fdManteau(c,fdE((v-.02)/.42),dr,gel,tt);c.restore();
-    const I=QR.tete(-52,-268);LB.fx.eclabousse(c,I[0],I[1]+6,v/.55,50,130,1);
-    if(v<.25)COLFX.etoile(c,I[0],I[1],120*(1-v*2.6),12,tt*3,'#ffe9a0',.4);
-    ec(c,I[0],I[1],v,34,['#ffe08a','#ff9a35','#d4501f'],460,93,LV+30,640);ec(c,I[0],I[1],v-.25,24,['#ff9a35','#d4501f'],360,94,LV+30,640);
-    fu(c,I[0]-30,I[1]-30,v-.45,9,41,'150,120,140');fu(c,K[0]+60,K[1],v-.8,8,42,'120,96,130')}
-  if(t>5){ec(c,F[0],F[1],t-5,22,['#3a2438','#6a4256','#ff9a35'],320,95,LV+30,520);ec(c,K[0],K[1]-40,t-5.08,22,['#3a2438','#6a4256'],300,96,LV+30,520)}
-}
-function fdFx2(c,t,tt,g,F0,K,LF){
-  const B_=1.75,T=2.5,V=2.85,Q_=3.85,X=g.X,LV=fdLV(),ec=reduce?()=>{}:COLFX.eclats,fu=reduce?()=>{}:fdFume,ip=g.bump,cut=g.cut,F=[F0[0]+4,F0[1]-26],H=g.centre(g.pend);
-  let C=H,ang=g.pend;
-  if(t>=T&&t<V){const u=(t-T)/(V-T);C=[H[0]+(F[0]-H[0])*u,H[1]+(F[1]-H[1])*u*u];ang=g.pend+(-2.85-g.pend)*(u*u*.4+u*.6)}
-  else if(t>=V&&t<Q_){const r=t-V;C=[F[0],F[1]-26*Math.sin(Math.min(1,r/.3)*Math.PI)];ang=-2.85+.28*Math.sin(r*11)*Math.exp(-r*3)}
-  else if(t>=Q_){const u=Math.min(1,(t-Q_)/.5),v=Math.min(1,Math.max(0,(t-Q_-.5)/.9));C=[F[0]-190*fdE(u)-14*v,F[1]+(LV-6-F[1])*u*u+110*v*v];ang=-2.85-1.5*u-.35*v}
-  if(t>=T&&t<V)for(let j=-1;j<=1;j++)fdEnt(c,C[0]+j*30,C[1]-120,C[0]+j*28,C[1]-52,5,'rgba(255,200,160,.55)');
-  if(t>1.3&&t<B_)for(let j=-1;j<=1;j++)fdEnt(c,X-170,300+j*30,X-80,300+j*28,5,'rgba(255,200,160,.55)');
-  const v_=t-B_;if(v_>0&&v_<.26){COLFX.etoile(c,ip[0],ip[1],115*(1-v_*3),11,.3,'#ffe9a0',.38);COLFX.etoile(c,ip[0],ip[1],52*(1-v_*3),9,.4,'#fffbea',.4)}ec(c,ip[0],ip[1],v_,22,['#f0b49a','#ff9a35','#ffe08a'],420,190,LV+30,520);
-  if(t>=T&&t<Q_+1.4){c.save();if(t>Q_+.3){c.beginPath();c.rect(-40,-80,1400,LV+80+8);c.clip()}c.translate(C[0],C[1]);c.rotate(ang);c.scale(.86,.86);FDN.cuve(c,false);c.restore()}
-  fdCharge(c,(t-2.0)/.45,tt,LF);fdRayon(c,LF,cut,(t-T+.05)/.34,.9);
-  if(t>=T&&t<T+.3)COLFX.etoile(c,cut[0],cut[1],50*(1-(t-T)*3),9,.3,'#ffe9a0',.4);ec(c,cut[0],cut[1]+2,t-T,14,['#8a5260','#f0b49a','#ffe08a'],300,191,LV+30,520);
-  const v=t-V;if(v>0){if(v<.28){COLFX.etoile(c,F[0],F[1],170*(1-v*2.4),12,tt*2,'#ffe9a0',.38);COLFX.etoile(c,F[0],F[1]+20,80*(1-v*2.6),9,.4,'#fffbea',.4)}
-    ec(c,F[0],F[1]+20,v,38,['#8a5260','#4a2142','#ff9a35','#ffe08a'],520,193,LV+30,700);fu(c,F[0]-60,F[1]+30,v-.05,7,51,'130,90,100');fu(c,F[0]+60,F[1]+30,v-.1,7,52,'130,90,100');
-    LB.fx.eclabousse(c,K[0]-6,LV,(v-.12)/.95,150,180,2);
-    ec(c,K[0],LV,v-.15,30,['#ffe08a','#ff9a35','#d4501f'],460,194,LV+10,700)}
-  const q=t-Q_-.45;if(q>0){const x=F[0]-195;LB.fx.eclabousse(c,x,LV,q/.7,80,150,4);
-    ec(c,x,LV,q,22,['#ffe08a','#ff9a35'],360,195,LV+10,700)}
-}
 /* croissant de lumière : arc extérieur et arc intérieur décalé vers l'arrière (a : sens du déplacement, R : rayon) */
 const fdCroissant=(...a)=>FXN.croissant(...a);
 function fdRipFx(){
   const c0=Q.cn,g=QR.geo;if(!c0||!QR.rg||!g||!QR.front)return;
-  const t=fdRef(c0),tt=reduce?0:Q.time;
+  const tt=reduce?0:Q.time;
   ctx.save();ctx.translate(0,fdFY());ctx.scale(FD.ZW,FD.ZW);
   if(g.devant)fdCrDraw(ctx,g);
-  const F=fdW([QR.front[0],QR.front[1]]),K=fdW(QR.coeur),LF=fdW(qSwordTip());
-  if(QR.rg===1)fdFx1(ctx,t,tt,g,F,K,LF);else fdFx2(ctx,t,tt,g,F,K,LF);
+  FONTE.fx(ctx,c0.t,tt,g,fdW(qSwordTip()));
   ctx.restore();
 }
 const fdTornade=(...a)=>FXN.tornade(...a);
@@ -250,7 +168,7 @@ function fdPose(){
     o.off=[-62-30*cri,92-52*cri];o.nn=[34*cri,-56*cri];o.griffe=.55+.6*cri;
     o.tornade=fdE((b.t-.5)/.6)*(1-fdE((b.t-b.dur+.3)/.4));
   }
-  if(c&&QR.rg)fdPoseRip(o,c);
+  if(c&&QR.rg)FONTE.pose(o,c);
   else if(c){
     /* riposte : le Colosse encaisse (même courbe que la phase I : montée en 80 ms, tenue, retour) */
     const hitT=Q_CN[c.k].hit,ch=COLFX.choc(c.t,hitT,.8,.35);
@@ -265,7 +183,7 @@ function drawBoss2(){
   GST.suit(Q,2);
   const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(GST.fond(fdPose),b),s=FD_S;
   const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;QR.rage=P.rageF;   /* le feu de la rage part de son dos : LAVES.feuDos, peint avec ses ailes (27-gestes.js) */
-  QR.front=[X0-40*s,Y0-248*s];QR.coeur=[X0-20*s,Y0-185*s];
+  QR.front=[X0-40*s,Y0-248*s];
   const wa=wingAngle(),wo=Q.wo;
   const T2=tailTip(),fol=1-T2.strike,tip=[(T2.tip[0]+P.dx*fol-X0)/s,(T2.tip[1]+P.dy*fol-Y0)/s];
   const R0=[30,-130];let tp=tip;
@@ -308,7 +226,6 @@ function tailTip(){
   return{tip,fire,strike};
 }
 /* entaille : fuseau effilé (trait de lame ou de lumière) */
-const fdEnt=(...a)=>FXN.fuseau(...a);
 /* trois entailles de griffes sur le bloc du Veilleur */
 const fdTrois=(c,x,y,s,u)=>FXN.trois(c,x,y,s,u,150,17);
 const fdPuff=(c,x,y,u,n,seed)=>{if(!reduce)FXN.fumee(c,x,y,u,n,seed,{l:44,vent:16,h:96,r0:7,r1:26,c:'#54385a',k:'#7a5876'})};
@@ -512,11 +429,12 @@ function renderQ(){
   ctx.save();
   if(Q.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*Q.shake,rand(-1,1)*Q.shake);
   DYN.cam(Q,2);
-  fdRec();
+  fdRec();if(QR.rg&&Q.cn)FONTE.cam(ctx,Q.cn.t);
   FDN.back();
   /* rage : voile sombre pendant le cri */
   if(Q.boss.s==='rage'){const b=Q.boss,v=.45*fdE(b.t/.5)*(1-fdE((b.t-(b.dur-.4))/.4));if(v>.01){ctx.fillStyle='rgba(40,4,14,'+v+')';ctx.fillRect(-20,-20,W+40,H+40)}}
   fxNuit(Q.flash);
+  if(QR.rg&&Q.cn)FONTE.sous(ctx,Q.cn.t);
   drawBoss2();VIVANT.apres(2);MARQUES.chocFond();
   FDN.dessus();
   drawHits2();

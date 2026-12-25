@@ -340,13 +340,13 @@ function col3Suivi(a){
     else COL3.cs.t0=t-c.t;
   }
   const S=COL3.cs;
-  if(S&&S.k==='bolt'&&S.c.hit&&COL3.foudre1==null)COL3.foudre1=S.t0+S.T;   /* première foudre : la grande enclume de l'épaule cède */
+  if(S&&cnRage(S.k)&&S.c.hit&&COL3.foudre1==null)COL3.foudre1=S.t0+S.T-(S.k==='bolt'?0:CN3.enclume);   /* premier contre de rage : la grande enclume de l'épaule cède */
 }
 function col3RageF(a){
   const t=R.time,S=COL3.cs;
   if(a&&a.ult){COL3.rf=col3CriA(a)?k3ez((a.t-.1)/CN3.rage.in):1;COL3.rfT=t}
-  else if(S&&S.k==='bolt'&&t-S.t0<S.T+CN3.rage1&&R.mode==='play'){COL3.rf=Math.max(COL3.rf||0,1);COL3.rfT=t}
-  else if(S&&S.k==='bolt')COL3.rf=0;   /* la foudre éteint la rage d'un coup */
+  else if(S&&cnRage(S.k)&&t-S.t0<S.T+CN3.rage1&&R.mode==='play'){COL3.rf=Math.max(COL3.rf||0,1);COL3.rfT=t}
+  else if(S&&cnRage(S.k))COL3.rf=0;   /* le contre éteint la rage d'un coup */
   return (COL3.rf||0)*(1-k3ez((t-COL3.rfT)/CN3.rage.out));
 }
 /* coup encaissé (comme en phases I et II) ; s = secondes depuis le coup */
@@ -382,9 +382,9 @@ function col3Contre(fb){
   else if(S.k==='bat'){end=T+CN3.apres.bat;if(u>end)return null;o={...K3_DOS};k3enc(o,s,1)}
   else if(S.k==='bell'){const fin=(R.dizzy!=null&&R.dizzy>S.t0?R.dizzy:S.t0+T+1.3)-CN3.ko.out;end=fin+CN3.ko.out-S.t0;if(u>end)return null;
     o={...K3_DOS};COL3.ko=k3sonne(o,k3ez(s/CN3.ko.in)*(1-k3ez((t-fin)/CN3.ko.out)))}
-  else if(S.k==='bolt'){end=T+CN3.apres.bolt;if(u>end)return null;o=col3CnFoudre(u,T)}
+  else if(cnRage(S.k)){end=T+CN3.apres.bolt;if(u>end)return null;o=S.k==='bolt'?col3CnFoudre(u,T):RIP.scenes[S.k].pose(u)}
   else return null;
-  if(S.from&&u<.2)o=k3mix(S.from,o,k3ez(u/.2));   /* il part de la dernière image de l'attaque */
+  const d0=RIP_T[S.k]?.2*T:.2;if(S.from&&u<d0)o=k3mix(S.from,o,k3ez(u/d0));   /* il part de la dernière image de l'attaque */
   if(S.k!=='bell')o=k3mix(o,fb,k3ez((u-(end-.3))/.3));   /* retour à la garde */
   return o}
 /* ---- effets portés de la maquette (aplats nets : ni flou ni ombre portée ; mouvement réduit : plus d'éclats ni de vacillement) ---- */

@@ -70,13 +70,13 @@ const CK=(()=>{
   const foret=(c,x0,x1,y,h,pas,sd,dir,col,lit,ne)=>{const r=rnd(sd);for(let x=x0;x<x1;x+=pas*(.5+r()))sapin(c,x,(typeof y==='function'?y(x):y)+r()*4,h*(.6+r()*.7),col,dir,sd+(x|0)+300,lit)};
   return{XA,XB,scene,cal,put,spr,plan,etoiles,scint,brosse,voile,crete,onde,maison,vieVillage,falaise,cap,bouffee,poussiere,eclats,foret,legende,vide,S:()=>S}})();
 /* ---------- le sommet du Clocher en plan fixe : tableau final de la phase III (49, de nuit) et outro 1 (88, à l'aube) ----------
-   Mêmes pierres qu'en combat (BEL3.pieces), terrasse descendue de DT pour que la statue pose au milieu des dalles ; le fanal brûle.
+   Mêmes pierres qu'en combat (BEL3.pieces), abîmées par l'ultime (DEGATS), terrasse descendue de DT pour que la statue pose au milieu des dalles ; le fanal brûle.
    o = {fond(c) : ciel et lointain ; beff [x, y, s] : pivot de la cloche et échelle ; voileBeff, voileSol : teinte de l'heure, ombre de la statue ; robe : tons de la cloche ; main [x, y] : zone cuite plus fine pour le gros plan ; feu {vent, h} : le vent couche les flammes (0 à 1), h leur hauteur} */
 const SOMMET=(()=>{
   const {rect,oiseaux}=DK,{XA,XB}=CK,DT=34,SOL=452,FX=150,CL=BEL3.pieces,XW=XB-XA;
   const au=(c,o,fn)=>{c.save();c.beginPath();c.rect(XA,-120,XW,DT+470);c.clip();c.translate(o.beff[0],o.beff[1]);c.scale(o.beff[2],o.beff[2]);c.translate(-398,-108);fn(c);c.restore()};
-  const beffroi=(c,o)=>{au(c,o,CL.beffroi);if(o.voileBeff){c.save();c.globalCompositeOperation='source-atop';o.voileBeff(c);c.restore()}};
-  const sol=(c,o)=>{c.save();c.translate(0,DT);CL.terrasse(c);c.restore();if(o.voileSol){c.save();c.globalCompositeOperation='source-atop';o.voileSol(c);c.restore()}};
+  const beffroi=(c,o)=>{au(c,o,x=>DEGATS.avec(2,()=>CL.beffroi(x)));if(o.voileBeff){c.save();c.globalCompositeOperation='source-atop';o.voileBeff(c);c.restore()}};
+  const sol=(c,o)=>{c.save();c.translate(0,DT);DEGATS.avec(2,()=>CL.terrasse(c));c.restore();if(o.voileSol){c.save();c.globalCompositeOperation='source-atop';o.voileSol(c);c.restore()}};
   /* z : zoom de la caméra (déjà posée) ; ang : angle de la cloche */
   function draw(c,t,z,ang,o){const S=CK.S();
     CK.put(c,'fond',[XA,-60,XB,430],o.fond);if(!reduce)oiseaux(c,DK.T.p3.birds,t,'rgba(50,40,86,.8)');

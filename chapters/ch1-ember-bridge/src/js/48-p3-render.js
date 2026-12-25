@@ -17,6 +17,7 @@ function drawAura3(o,t){
 /* Le Colosse du Clocher : le COLOSSE de la phase I (poses et effets de la maquette, voir 46-p3-boss.js) ; bossPose3 reste appelée à chaque image
    (cris, secousses, vapeur) et donne les mains des attaques absentes de la maquette. Les blessures de la seconde vie sont les fissures peintes du COLOSSE. */
 function drawBoss3(){
+  const rip=RIP.p3();
   GST.suit(R,3);
   const ob=bossPose3(),t=R.time;
   const o=DYN.garde(GST.clocher(col3Pose,ob));VIVANT.encaisse(o);
@@ -33,14 +34,14 @@ function drawBoss3(){
   if(R.atk&&R.atk.dbl&&R.atk.t<R.atk.hits[R.atk.hits.length-1].at+.05){ctx.save();ctx.translate(bx,DECK+dy);ctx.scale(.92,.92);ctx.fillStyle='rgba(255,176,74,'+(.85+.15*Math.sin(t*30))+')';ctx.shadowColor='#ff7a2b';ctx.shadowBlur=14;ctx.font='900 54px '+DISPLAY;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!'.repeat(R.atk.tn||2),-170,-300);ctx.restore()}
   ctx.save();ctx.translate(bx,DECK+dy);ctx.translate(C3X+o.dx,0);ctx.scale(C3,C3);
   const T=o.tour;   /* demi-tour : les ailes traînent derrière le buste */
-  const rig=GST.dessine(ctx,{griffe:o.griffe||0,tour:o.tour||null,qP:o.qP||undefined,rage:o.rage||0,brise,enclume,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),poids:R.poids=(R.poids||0)*.88+(R.mode==='play'&&!R.atk&&!T&&!ob.flip?.12:0),
+  const rig=GST.dessine(ctx,{griffe:o.griffe||0,tour:o.tour||null,qP:o.qP||undefined,rage:o.rage||0,brise,enclume,bl:R.bl,flash:o.flash||0,eteint:o.eteint||0,lean:o.lean,drop:o.drop,sx:o.sx,dF:o.dF,dN:o.dN,off:o.off,nn:o.nn,plie:o.plie,tete:o.tete,jaw:o.jaw,fissure:Math.max(wd,o.fissure||0),poids:R.poids=(R.poids||0)*.88+(R.mode==='play'&&!R.atk&&!T&&!ob.flip?.12:0),
     t:reduce?0:t,warm:o.rage>.5?Math.max(ob.warm,1.5):ob.warm,eyes:o.yeux,breath:reduce?null:t,smoke:1,hurt:R.recoil>.3,legs:{f:[o.fx,o.fl,o.fa],n:[o.nx,o.nl,o.na]},tip:[o.tx,o.ty],heat:o.heat,sag:20,
     ham:{P:o.P,a:o.a,g:o.g,wN:o.wN,wF:o.wF,s:o.s,r:o.r},
     back:()=>{
       /* ailes de la maquette (calques cuits à l'entrée, les mêmes qu'en phase I) : battement (o.wa), envergure (o.ws) ; rongées puis retombées après le regain de vie ;
          Flammes de rage derrière lui. */
       GST.ailes(ctx,T?{...o,lean:-T.b*o.lean}:o,{dis:T?Math.max(-Q3D.ouvre,Math.min(Q3D.ouvre,-T.v*Q3D.ailes)):0,bat:o.wa+(reduce?0:Math.sin(t*1.7)*.024*(1-tombe)),env:o.ws,tombe,ronge});
-      if(o.flm>.01)COLFX.rageDerriere(ctx,reduce?0:t,o.flm);
+      if(o.flm>.01&&!(rip&&rip.s.libre&&rip.u>.8))COLFX.rageDerriere(ctx,reduce?0:t,o.flm);
     },
     });
   if(o.flm>.01)COLFX.rageSol(ctx,reduce?0:t,o.flm);
@@ -234,7 +235,7 @@ function col3CnFx(){
     /* foudre du regain de vie : les ailes perdent des lambeaux en brûlant */
     if(R.healed&&R.wdAt!=null&&!reduce){const u=R.time-R.wdAt-CN3.ronge;k3shards(c,k.x0+130,DECK-230,u,24,['#6a3050','#2c1534','#ff9a35'],200,72,DECK+5);k3shards(c,k.x0-130,DECK-230,u-.1,18,['#6a3050','#2c1534','#ff9a35'],200,73,DECK+5)}
   }
-  const S=COL3.cs;if(!S||!k||R.mode!=='play'||R.atk)return;
+  const S=COL3.cs;if(!S||!k||R.mode!=='play'||R.atk||RIP_T[S.k])return;
   const u=R.time-S.t0,T=S.T,s=u-T;
   if(S.k==='plant'){
     if(u>T+.8)return;
@@ -335,16 +336,18 @@ function renderR(){
   ctx.clearRect(0,0,W,H);
   ctx.save();
   if(R.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*R.shake,rand(-1,1)*R.shake);
-  DYN.cam(R,3);
+  const rip=RIP.p3();
+  DYN.cam(R,3);if(rip)rip.s.cam(ctx,rip.u);
   r3Background();
   r3Ground();
   drawBellWaves();
   col3Ciel();fxNuit(R.flash);
-  VIVANT.sol(3);drawBoss3();VIVANT.apres(3);
-  drawHits3();
+  if(rip){VIVANT.sol(3);rip.s.derriere(ctx,rip.u);rip.s.corps(ctx,x=>{const o=ctx;ctx=x;try{drawBoss3()}finally{ctx=o}},rip.u)}   /* contre de rage : la scène de l'esprit (49-contres-clocher.js) */
+  else{VIVANT.sol(3);drawBoss3();VIVANT.apres(3)}
+  drawHits3();if(rip&&rip.s.milieu)rip.s.milieu(ctx,rip.u);
   drawHero3();
   BEL3.fanal(ctx);   /* socle plus proche que le Veilleur : la cape passe derrière */
-  drawCn3();
+  drawCn3();if(rip)rip.s.devant(ctx,rip.u);RIP.enLair(ctx);
   for(const s of R.steam){const v=clamp01(s.life/s.max);FXN.vol(s.x,s.y,s.s*.8*Math.min(1,v*1.8))}FXN.volutes(ctx,'#7b80ab','#b3b9da',.72);
   drawHints3();
   drawFx2();drawPfx();

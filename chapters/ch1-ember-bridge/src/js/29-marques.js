@@ -10,7 +10,11 @@ function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.v
 const CUIT={};let braise=null;const neuf=()=>{for(const n in CUIT){LB.mem.zero(CUIT[n]);delete CUIT[n]}if(braise){LB.mem.zero(braise.o);LB.mem.zero(braise.f);braise=null}};LB.mem.set('c1-marques',{uses:['p1'],free:neuf});
 /* le pont et les traces de ses chocs (27-casse.js) : la boule de l'entrée ; le trou de l'intro, si elle vient d'être vue */
 const traces=c=>{if(G&&G.suite)TRACES.pose(c,'intro');TRACES.pose(c,'e1')};
-const cuit=n=>{LB.mem.use('c1-marques');const s=!!(G&&G.suite);if(CUIT[n]&&CUIT[n].suite!==s)neuf();if(!CUIT[n]||!CUIT[n].width)(CUIT[n]=LB.ailes.layer(W,H,c=>{c.drawImage(pBridge(),0,0,W,H);traces(c);abime(c,n);TRACES.pose(c,'r'+n)},P.LAYER)).suite=s;return CUIT[n]};
+const cuit=n=>{LB.mem.use('c1-marques');const s=!!(G&&G.suite);const br=!!G.breche;if(CUIT[n]&&(CUIT[n].suite!==s||CUIT[n].breche&&!br))neuf();if(!CUIT[n]||!CUIT[n].width){CUIT[n]=LB.ailes.layer(W,H,c=>{c.drawImage(pBridge(),0,0,W,H);traces(c);abime(c,n);TRACES.pose(c,'r'+n);if(br)RIP.scenes.bras.perce(c)},P.LAYER);CUIT[n].suite=s;CUIT[n].breche=br}return CUIT[n]};
+/* la rage 1 a arraché un pan du parapet (29-contres-pont.js) : percé une seule fois, dans le calque déjà cuit */
+const perce=()=>{const o=CUIT[etat(G)];if(!o||!o.width||o.breche)return;const q=o.getContext('2d'),k=LB.ailes.k(o);q.save();q.setTransform(k,0,0,k,-LB.ailes.XL*k,0);RIP.scenes.bras.perce(q);q.restore();o.breche=true};
+/* le calque du pont tel qu'il est maintenant */
+const image=()=>{const n=etat(G);return n?cuit(n):pBridge()};
 /* le sol du combat : pont neuf et ses traces, ou pont abîmé, tout cuit */
 function pont(c){const n=etat(G);if(!n){c.drawImage(pBridge(),0,0,W,H);traces(c);return}if(n>1&&CUIT[1]){LB.mem.zero(CUIT[1]);delete CUIT[1]}c.drawImage(cuit(n),0,0,W,H)}
 /* la braise de la rage : au fond des joints ouverts et des fentes, entre les dalles déjà cassées ; un calque à part et sa lueur, qui s'éteignent */
@@ -68,5 +72,5 @@ function choFond(c,u,n){if(u<0||u>2.4)return;const q=rn(80+n),s=n>1?1.15:.72,g=u
  if(g>0){const G=FONDE;G.gerbeL(c,IX,QLAKE+6,g/.8,120*s,150*s,3,u,.4);G.gouttes(c,IX,QLAKE-12,g,24,420*s,81);G.rides(c,IX,g,1)}
  const x1=QH[0]+64,t1=QH[1]+54;for(let i=0;i<9;i++){const w=u-.1,x=x1-6+(60+90*q())*w,y=t1+4-(60+90*q())*w+440*w*w;if(w>0&&(y<QLAKE))FXN.pierre(c,x,y,3+4*q(),w*8+i,'feu',0,i)}}
 const depuis=(S,n)=>S&&S.marque&&S.marque.n===n?S.time-S.marque.t0:-1;
-return{rage,pont,rougit,fond,chocPont(){for(const n of [1,2]){const u=depuis(G,n);if(u>=0&&u<5){if(!G.marque['s'+n]){G.marque['s'+n]=1;VIVANT.efface(G);snd('impact-lourd-c1',.8,{rate:.75});G.shake=Math.max(G.shake,reduce?0:12)}choPont(ctx,u,n)}}},
+return{rage,pont,perce,image,rougit,fond,chocPont(){for(const n of [1,2]){const u=depuis(G,n);if(u>=0&&u<5){if(!G.marque['s'+n]){G.marque['s'+n]=1;VIVANT.efface(G);snd('impact-lourd-c1',.8,{rate:.75});G.shake=Math.max(G.shake,reduce?0:12)}choPont(ctx,u,n)}}},
  chocFond(){for(const n of [1,2]){const u=depuis(Q,n);if(u>=0&&u<2.4){if(!Q.marque['s'+n]){Q.marque['s'+n]=1;snd('impact-lourd-c1',.7,{rate:.8})}choFond(ctx,u,n)}}}}})();

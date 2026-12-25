@@ -13,9 +13,12 @@ def page(n,subs,fin,ancre,s=None):
     s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
     i=s.index('<head>')+6;return s[:i]+PRE+s[i:]
 P={}
+# le jeu d'avant le codage du C3 (PR 611), sinon il n'y a plus d'« avant »
+import subprocess
+AV3=subprocess.run(['git','-C',str(R),'show','8193c8b:site/ch3/index.html'],capture_output=True,check=True).stdout.decode('utf-8')
 AVANT="const GF1=LB.foudre.make("
-P[3]=page(3,[(AVANT,rd('outils.js')+rd('contres3.js')+"\n"+AVANT)]+(eval(rd('accroches3.py')) if rd('accroches3.py') else []),rd('page3.js'),'applyLang();LB.loop.add(loop);')
-P[4]=page(4,[("const FD2=LB.foudre.make('255,232,170');",rd('outils.js')+rd('contres4.js')+"const FD2=LB.foudre.make('255,232,170');")]+eval(rd('accroches4.py')),rd('page4.js'),'LB.menu.show(false);applyLang();')
+P[3]=page(3,[(AVANT,rd('outils.js')+rd('contres3.js')+rd('degats3.js')+"\n"+AVANT)]+(eval(rd('accroches3.py')) if rd('accroches3.py') else []),rd('page3.js'),'applyLang();LB.loop.add(loop);',AV3)
+P[4]=page(4,[("const FD2=LB.foudre.make('255,232,170');",rd('outils.js')+rd('contres4.js')+rd('fissures4.js')+"const FD2=LB.foudre.make('255,232,170');")]+eval(rd('accroches4.py')),rd('page4.js'),'LB.menu.show(false);applyLang();')
 # le requin : les fichiers du fil « Rendre le C4 plus spectaculaire », repris tels quels, puis nos contres par-dessus
 def requin():
     # Dossier du fil « spectacle du C4 » (branche claude/project-thread-j7kuae) : le poser à côté avant de bâtir la page du requin.

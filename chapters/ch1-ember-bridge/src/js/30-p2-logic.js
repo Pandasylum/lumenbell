@@ -4,8 +4,8 @@ const QH=[250,300],QB=[705,285];
 /* Phase II : drop = hauteur du bloc au-dessus du rebord (px : rebord QFLOOR, chute de la défaite) ; fall = étourdissement d'un débris (s) ; wide = marge d'esquive en plus en Difficile contre chute et rocher (s). Durées de l'action, de la récupération et de la grâce : LB.HERO_T.dodge.
    side = pas de côté de l'esquive (dessin seulement, pose dodgeSide comme au Chapitre II) : dur = durée de la pose (s), dx = recul (px, vers la gauche ; limité par le bloc : la robe reste sur sa face du haut), rot = inclinaison (rad, autour des pieds), ghost = durée de l'image rémanente (s), gx = son écart (px, vers sa place de départ), ga = son opacité. */
 const DG={drop:110,fall:.14,wide:.13,side:{dur:.38,dx:-18,rot:-.18,ghost:.3,gx:19,ga:.25},
-  /* riposte qui termine la 1re / 2e rage : le creuset du palan se joue en temps réel, à voir et à comprendre (hit : éclat de dégât, la lave tombe sur le Colosse ; end : fin de la riposte) */
-  rip:{1:{hit:1.75,end:5.55},2:{hit:1.8,end:5.65}}};
+  /* riposte qui termine la 1re / 2e rage : le creuset du palan se joue en temps réel, à voir et à comprendre, poussé par l'esprit du Veilleur (39-contre-fonte.js ; hit : la cuve tombe sur le Colosse, FONTE_T.tombe ; end : fin de la riposte) */
+  rip:{1:{hit:1.75,end:5.55},2:{hit:1.75,end:5.65}}};
 /* Phase II au fond de la Fonderie (1er novembre) : le Veilleur se tient sur un bloc du pont tombé sur le rebord, DG.drop au-dessus ; son esquive est un pas de côté sur le bloc (DG.side, 1er novembre), il n'en descend qu'à la défaite. QFLOOR = rebord, QLAKE = surface de la lave, QEDGE = bord du rebord côté lave (px). */
 const QFLOOR=QH[1]+44+DG.drop,QLAKE=QFLOOR+16,QEDGE=350;
 const QA={
@@ -170,8 +170,10 @@ function qFinal(){
   say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
-  Q.bhp=Math.max(0,Q.bhp-pfDmg(1,Q.bhp,LB.rageHp(DIFF.bd,2)));Q.recoil=1;Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;sRock();
-  if(Q.cn&&Q.cn.rg)blesse(Q,Q.cn.rg>1?'t':'b');   /* fonte du creuset : les cuirs brûlent (rage 1), sont arrachés (rage 2) */
+  Q.bhp=Math.max(0,Q.bhp-pfDmg(1,Q.bhp,LB.rageHp(DIFF.bd,2)));Q.recoil=1;sRock();
+  /* fin d'une rage : la cuve tombe, les cuirs brûlent (rage 1), sont arrachés (rage 2) ; la scène a sa secousse et ses éclats (39-contre-fonte.js) */
+  if(Q.cn&&Q.cn.rg){blesse(Q,Q.cn.rg>1?'t':'b');if(k==='beam')sOrbHit();say(_('Riposte landed.','Riposte réussie.'));return}
+  Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;
   const tg=qBeamTarget({k,dmg:true}); /* l'éclat de dégât s'affiche là où le rayon arrive (dessin seulement : même point qu'avant, sauf l'aile déchirée) */
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
   if(k==='beam')sOrbHit();
