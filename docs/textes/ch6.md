@@ -15,21 +15,24 @@ Genere par `node tests/texts.js ch6 --write` depuis `site/ch6/index.html` : tous
 | 9 | Phase II | Phase II |
 | 10 | Vharos, the Spectral King | Vharos, le Roi Spectral |
 | 11 | Phase III | Phase III |
-| 12 | Retry | Réessayer |
-| 13 | Skip › | Passer › |
-| 14 | Start | Commencer |
-| 15 | Defeat | Défaite |
-| 16 | Restart | Recommencer |
-| 17 | Retry phase | Réessayer la phase |
-| 18 | Phase I cleared | Phase I terminée |
-| 19 | Phase II cleared | Phase II terminée |
-| 20 | Phase III cleared | Phase III terminée |
-| 21 | Continue | Continuer |
-| 22 | Victory | Victoire |
-| 23 | Play again | Rejouer |
-| 24 | Time | Temps |
-| 25 | Hits taken | Coups subis |
-| 26 | Perfects | Parfaits |
-| 27 | Best time | Meilleur temps |
-| 28 | Chapter  | Chapitre  |
-| 29 | TO WRITE | À ÉCRIRE |
+| 12 | A dragon of obsidian spreads its wings over the ruins. | Un dragon d'obsidienne déploie ses ailes sur les ruines. |
+| 13 | Take what you will of me. Only open it! Give! Give me everything! | Prends ce que tu veux de moi. Mais ouvre-la ! Donne ! Donne-moi tout ! |
+| 14 | The obsidian falls, the voice goes silent. Only a kneeling old man remains, with his dark lantern. | L'obsidienne tombe, la voix se tait. Il ne reste qu'un vieil homme à genoux et sa lanterne éteinte. |
+| 15 | Retry | Réessayer |
+| 16 | Skip › | Passer › |
+| 17 | Start | Commencer |
+| 18 | Defeat | Défaite |
+| 19 | Restart | Recommencer |
+| 20 | Retry phase | Réessayer la phase |
+| 21 | Phase I cleared | Phase I terminée |
+| 22 | Phase II cleared | Phase II terminée |
+| 23 | Phase III cleared | Phase III terminée |
+| 24 | Continue | Continuer |
+| 25 | Victory | Victoire |
+| 26 | Play again | Rejouer |
+| 27 | Time | Temps |
+| 28 | Hits taken | Coups subis |
+| 29 | Perfects | Parfaits |
+| 30 | Best time | Meilleur temps |
+| 31 | Chapter  | Chapitre  |
+| 32 | TO WRITE | À ÉCRIRE |

@@ -110,6 +110,8 @@ function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?sui
   const s=g&&g.k==='saut'&&g.t-t<COMBAT.vue;if(!LB.hero.press(pl,s?'dodge':'block',gt))return;
   S.pressT=gt;if(s){F.saut=gt;son('elan')}else S.held=true}
 function relacheC(){LB.tenir.relache(S.dome,gt)}
+/* sans dôme (jamais levé, ou brisé), le sort tenu passe à travers lui ; un tenir réussi garde son tour du dôme jusqu'au bout. La bascule prend .12 s : un dôme levé tout juste repousse la masse */
+function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e)}
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
 const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0)v.o.lanternCol=LB.DENY_COL;

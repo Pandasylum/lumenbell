@@ -41,10 +41,10 @@ const LIEN={
       if(S.g){const s=S.g.sc[S.g.sc.length-1];return s&&S.g.etat==='serie'?s.b.map(b=>({q:b,k:b.k,g:g(b.g),s:s.t0+b.t-(b.long||F[b.k]||0),e:s.t0+b.t,fini:fin(b.res)||!!b.tot})):[]}
       const G=S.g3,s=G.sg;return s&&!G.passage?s.beats.map(b=>({q:b,k:b.k,g:g(GEST[b.k]),s:G.t0+(b.from!=null?b.from:b.t-(F[b.k]||0)),e:G.t0+b.t,fini:fin(b.res)||!!b.tot})):[]},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.brise?S.brise.t:null,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
-  /* C6 : seule la phase I est codée (S.f) ; II et III sont encore les blocs gris du modèle (S.serie). Marteler : la page martèle elle-même, il n'y a rien à tenir */
+  /* C6 : les phases I et III sont codées (S.f), la III en trois parties ; la II est encore en blocs gris du modèle (S.serie). Marteler : la page martèle elle-même, il n'y a rien à tenir */
   ch6:`(()=>{${MUET}LB.scene.joue=()=>false;let mp=0;return{
-    neuf(ph,dk){commence(dk,true);if(ph>1)entre(ph);combat()},
-    pas(){gt+=1/60;avance(1/60);const F=S.f,m=F&&F.G&&!F.k&&F.G.find(g=>!g.res&&g.k!=='rien');if(m&&m.k==='mart'&&gt-F.t0>=m.from&&gt-mp>.15&&S.mode==='play'){mp=gt;appuie();relache()}},
+    neuf(ph,dk){commence(dk,true);const n=Math.floor(ph);if(n>1)entre(n);combat();if(ph>n){partie(ph>3.25?2:1);S.suite=gt+TPS.debut;plan('repos',0)}},
+    pas(){gt+=1/60;S.f?(avanceC(1/60),avanceS()):GRIS.avance(1/60);const F=S.f,m=F&&F.G&&!F.k&&F.G.find(g=>!g.res&&g.k!=='rien');if(m&&m.k==='mart'&&gt-F.t0>=m.from&&gt-mp>.15&&S.mode==='play'){mp=gt;appuie();relache()}},
     coups:()=>S.f?(S.f.k||!S.f.G?[]:S.f.G.filter(g=>g.k!=='mart').map(g=>({q:g,k:g.k==='tenir'?S.f.id:g.k,g:{tenir:g.rel?'lacher':'tenir',tap:'tap',saut:'tap'}[g.k]||'rien',s:S.f.t0+(g.a!=null?g.a:g.t!=null?g.t:g.from),e:S.f.t0+(g.t!=null?g.t:g.from),fini:!!g.res})))
       :S.serie?S.serie.coups.map(x=>({q:x,k:x.g==='tap'?'coup':'rang '+S.serie.coups.indexOf(x),g:{hold:'tenir',rel:'lacher'}[x.g]||'tap',s:x.ti,e:x.b||x.ti,fini:!!x.res})):[],
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
@@ -60,7 +60,7 @@ const CHAPITRES={
   ch2:{phases:[2,1,3,3.2],tenirs:{2:{wail:d},1:{wave:d,lame:d},3:{beam:d,wall:d,giant:d,kwave:d},3.2:{lbeam:d,moon:d,burst:d,reform:d,trap:d,gulf:d,implode:d,wheel:d}}},
   ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
-  ch6:{phases:[1,2,3],tenirs:{1:{etole:a,flammes:a,rage1:a},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}},   // phase I : l'étole et le cercle de flammes tournent autour du dôme ; II et III : modèle, à remplacer
+  ch6:{phases:[1,2,3,3.2,3.3],tenirs:{1:{etole:a,flammes:a,rage1:a},2:{'rang 1':d},3:{plaques:a},3.2:{boit:a},3.3:{ailes:a,coeur:a,rage3:a}}},   // phase I : l'étole et le cercle de flammes tournent autour du dôme ; II : modèle, à remplacer ; III : en selle, à terre (3.2), le Monstre (3.3)
   modele:{phases:[1,2,3],tenirs:{1:{},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}}
 };
 /* ---------- ce qui est attendu d'un tenir, façon par façon ---------- */

@@ -7,7 +7,8 @@ const masse=(c,B,tn,v)=>{if(!B.length)return;for(const [dx,dy,k,q,g] of [[.04,.1
 const MASSE=masse;
 const grainsM=(c,tn,P,v,a)=>{c.fillStyle=T(tn,cl(v),a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()};
 const flocM=tn=>(c,x,y,a,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s*2.1,s*2.1);poly(c,[[-7,-1],[-3,-4],[3,-3],[7,0],[3,3.6],[-4,3]],T(tn,.2));poly(c,[[-7,-1],[-3,-4],[3,-3],[6,-.6],[1,.8],[-4,1]],T(tn,.62));c.restore()};
-const DOM={r:LB.DOME_FX.r+2,a:-.6},surD=(a,r)=>[HX+Math.cos(a)*r,HY+Math.sin(a)*r],COGNE=surD(DOM.a,DOM.r);
+/* nu : 0 le dôme est là, 1 rien ne l'arrête (20-combat.js) : la masse ne contourne plus rien, elle passe à travers lui, à hauteur de poitrine */
+const DOM={r:LB.DOME_FX.r+2,a:-.6,nu:0},surD=(a,r)=>[HX+Math.cos(a)*r*(1-.5*DOM.nu),lp(HY+Math.sin(a)*r,HY-58+Math.sin(a)*r*.22,DOM.nu)],COGNE=surD(DOM.a,DOM.r);
 /* une coulée de cendre lancée : P = [x, y, nx, ny, dedans, dehors] ; deux tons mats aux bords déchirés par la vitesse, puis des filets clairs et sombres qui filent dedans. fuite : vitesse (px/s) ; nf : filets */
 const dent=q=>{q-=Math.floor(q);return q<.72?Math.pow(q/.72,1.5):1-ez((q-.72)/.28)};
 function bandeC(c,P,t,v,fuite,nf,ra,tn){tn=tn||'etole';const n=P.length-1;if(n<2)return;ra=ra==null?1:ra;const L=[0];for(let i=1;i<=n;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=L[n],at=l=>{let i=1;while(i<n&&L[i]<l)i++;const f=cl((l-L[i-1])/((L[i]-L[i-1])||1));return P[i].map((x,j)=>lp(P[i-1][j],x,f))},m=Math.max(4,Math.min(46,Math.round(tot/7))),bord=(l,h)=>(.62+ra*(.62*dent((l-t*fuite)/47+h)+.24*dent((l-t*fuite*1.25)/19+h*3)));
@@ -51,7 +52,7 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||'etole',el=o.el||flo
   /* u0 à u1 : la part du chemin où la cendre passe */part=(P,u0,u1,w)=>{const n=P.length-1,Q=[],m=Math.max(4,Math.round((u1-u0)*30));for(let i=0;i<=m;i++){const u=lp(u0,u1,i/m),f=u*n,k=Math.min(n-1,f|0),g=f-k,p=[lp(P[k][0],P[k+1][0],g),lp(P[k][1],P[k+1][1],g)],a=P[Math.max(0,k-1)],b=P[Math.min(n,k+2)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l,z=w*(.55+.45*S01(u,0,.2))*(1-.35*S01(u,.7,.3))*Math.min(1,(u-u0)*9+(u0>0?.05:.5),(u1-u)*9+.05);Q.push([p[0],p[1],nx,ny,-z,z])}return Q};
   const fil=(e,w,q,r,vit,j,nf)=>{const u1=tete(t-(T0-av+r)),u0=bout((t-(T1-.24+r))/.62);if(u1<=.03||u0>=.97||u1-u0<.05)return;bandeC(c,part(voie(e,j),u0,u1,w*K*(1+.12*Math.sin(t*15+j*2))),t,cl(v+q),vit,nf,1.15,tn)};
   const Q={k:S01(t,T0-.05,.26)*(1-S01(t,T1-.05,.3)),e:K*S01(t,T0-.05,.1)};
-  const hors=()=>{/* rien n'entre dans le dôme : il coupe net */c.beginPath();c.rect(-400,-200,1900,900);c.moveTo(HX-R-1,HY+2);c.arc(HX,HY,R+1,PI,0);c.lineTo(HX-R-1,HY+2);c.clip('evenodd')},
+  const hors=()=>{/* rien n'entre dans le dôme : il coupe net */if(DOM.nu>.3)return;c.beginPath();c.rect(-400,-200,1900,900);c.moveTo(HX-R-1,HY+2);c.arc(HX,HY,R+1,PI,0);c.lineTo(HX-R-1,HY+2);c.clip('evenodd')},
     /* ce qui voyage avec le vent : q passage, u place sur le chemin */court=(n,vie,h,f)=>{for(let i=0;i<n;i++){const d=vie*(.8+.4*H2(i,h)),a=t/d+H2(i,h+1),k=Math.floor(a),u=a-k,t0=(k-H2(i,h+1))*d;if(t0>T1-.32||u>tete(t-T0+av))continue;f(i,u,H2(i*3+k,h+2),H2(i*5+k,h+3))}},
     lieu=(e,j,u)=>{const P=voie(e,j),f=cl(u)*(P.length-1),k=Math.min(P.length-2,f|0);return[lp(P[k][0],P[k+1][0],f-k),lp(P[k][1],P[k+1][1],f-k),Math.atan2(P[k+1][1]-P[k][1],P[k+1][0]-P[k][0])]};
   c.save();hors();

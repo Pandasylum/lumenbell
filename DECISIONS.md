@@ -265,3 +265,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C1 à C3 : l'esprit du Veilleur bouge de tout son corps pendant les contres (appuis, bassin, buste), jamais penché d'un bloc ; outil commun `E.pas` · docs/decisions/2026-12-25-esprit-corps.md
 - 2026-12-25 · Hub et comptine du terrain d'entraînement : même mélodie, le thème du Veilleur (mêmes durées et boucles) · docs/decisions/2026-12-25-theme-veilleur.md
 - 2026-12-25 : C7, voix du Premier (deux phrases, voix n° 1) → docs/decisions/2026-12-25-c7-voix-premier.md
+- 2026-12-26 · C6 : phase III dans le jeu, trois parties, PV par difficulté (Facile et Difficile à valider) · docs/decisions/2026-12-26-c6-p3-code.md
