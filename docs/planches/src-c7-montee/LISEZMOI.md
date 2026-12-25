@@ -1,0 +1,22 @@
+# C7, phase I : la montée (planche, à valider par Kevin)
+
+Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--muet` sans musique ; les musiques viennent du dossier partagé `son/theme-c7/mp3/choeur/`). Fantômes, géants, esprits : ceux de `src-c7-communs/`, appelés tels quels. Requin : le vrai du C4. Escalier : `src-c7-premier/`.
+
+| Fichier | Contenu |
+|---|---|
+| `lieu.js`, `volee.js`, `tour.js` | paliers et lumière (`PA`), escalier (`VO`), tour en coupe (`TO`) |
+| `jeu.js` | gestes du Veilleur, difficultés (`NIV`), flot par-dessus le dôme, marques qui restent |
+| `sorts.js` | `SO7[k][v]` : deux sorts par Veilleur, instants dans `mk(D, d)` |
+| `contres.js` | six contres (`EK`), lumière (`monteeL`) et encre (`encre`) |
+| `palier.js`, `pieges.js` | déroulé d'un palier (`suite`), cinq pièges (`piegeT`) |
+| `scenes.js` | entrée, défaite, fin, montée entière, liste des boutons |
+
+## Proposé, pas encore validé
+- Douze sorts, un des deux tiré par palier : I feu du corps, danse des chaînes ; II lame de fond, rouille puis ancre ; III harde, chant qui s'arrête ; IV page recopiée, requin des feuillets ; V marches arrachées, secousse à deux mains ; VI vent des ailes, souffle d'obsidienne.
+- Marteler contre le souffle d'obsidienne : écart à écrire dans `docs/GRAMMAIRE-SORTS.md` si la planche est validée.
+- Une arme par contre : bâton, hache, faux, lame, ancre, harpon.
+- Ombre brisée : elle devient lumière si la tour est gardée (I, III, VI scellée), elle coule entre les dalles vers le puits si la tour est perdue (II, IV, V, VI sacrifiée) ; la chaîne s'assombrit.
+- Pièges : la marche, le bloc, le vent du vitrail, la chaîne puis le maillon, deux marches puis le vent. Ratés : un lumen, sans reprise. En Facile, les deux derniers gardent leur premier geste.
+- PV du Veilleur 6, 4, 3 ; appui 0,67, 0,33, 0,25 s. En Difficile, un geste de plus par sort.
+- Défaite : les lanternes s'éteignent une à une, il se relève en bas ; la marche tombée le reste.
+- Fin : fenêtre sur le ciel, la cloche sonne deux fois plus haut, il monte vers la lumière.
