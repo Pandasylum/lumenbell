@@ -8,7 +8,7 @@ Kevin, 25 déc., 12 h 33 UTC : planches de sorts validées (« Oui, tout le C5 �
 - Le décor abîmé reste, outro comprise : pilier abattu, dalles brûlées, chambre éventrée.
 - Durées : passage 26 s (+3,1), fin III 25,2 s (+1,6) ; fins I et II inchangées. Musique de la fin III recalée sur ces temps.
 
-Rendu de ces scènes : en attente de l'avis de Kevin.
+Rendu validé par Kevin le 25 déc., 16 h 41 UTC : « Cinématique C5... Je pleure, c'est beau ».
 
 Reprise du 25 déc., 14 h 35 UTC (Kevin, fin de la phase II : l'Argenté « disparaît des bras », puis « se téléporte derrière sa main ») :
 - Il reste visible d'un bout à l'autre ; sa main reste dans le dos du géant, seuls les bouts des doigts se voient.
