@@ -1,5 +1,5 @@
 /* ---------- le combat du C6 : il tient l'horloge d'un plan, juge les gestes, choisit la suite ----------
-   Un plan (19-pN-plans.js) est une fonction du temps ; ici, on dit où en est son horloge et ce que le joueur a réussi. Commun aux phases : une phase neuve apporte sa table (comme P1T) et ses plans.
+   Un plan (19-plans-pN.js) est une fonction du temps ; ici, on dit où en est son horloge et ce que le joueur a réussi. Commun aux phases : une phase neuve apporte sa table (comme P1T) et ses plans.
    S.f = { T table de la phase, p plan en cours, t0 (horloge du plan = gt - t0), file sorts à venir du combo, bl état du boss (0, 1, 2 : blessures et décor cassé), av plan d'avant qui s'éteint, k contre en cours }
    Une phase peut se jouer en parties : TABLES[n]={sons, dit, restes, parties:[{id, sorts, premier, combo, rages, fin, repos, dernier, bl, mus}]}. Chaque partie a ses PV et ses seuils (LB.BOSS_OVERRIDE.ch6[id]), sa jauge et ses sorts ; entre deux, SC[n].passages[i] (27-p1-scenes.js).
      rages : l'id d'un plan, ou { id, bl } quand la blessure n'est pas celle de son rang. fin : l'ultime ; une partie sans fin se joue jusqu'à 0 PV, dernier : le sort qui finit alors le combo. repos : le plan d'attente s'il n'est pas « repos ». bl : l'état du boss à son début.
@@ -13,10 +13,11 @@ const partieT=(T,i)=>T.parties?Object.assign({},T,T.parties[i]):T,bdDe=(dk,ph,i)
 const neufC=T0=>({T:partieT(T0,0),et:[],p:null,t0:0,file:[],bl:partieT(T0,0).bl||0,av:null,k:null,der:null,n:0,rate:false,ok:0,parf:0,vises:0,nu:0,saut:-9,cast:-9,dos:-9,mart:null,frappe:null,tr:null,fini:0});
 /* ---------- les plans : un exemplaire par sort et par état du décor, refait seulement quand il change ---------- */
 const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
-  const vide=()=>{L=new Map();C6.oublie()},libere=()=>{vide();uns.clear();pret=sc=0};LB.mem.set('plans6',{uses:['p1','p2','p3'],free:libere});
+  const vide=()=>{L=new Map();C6.oublie()},libere=()=>{if(sc)C6.rend(pret);vide();uns.clear();pret=sc=0;C6.libere()};
+  for(const n of [1,2,3])LB.mem.set('plans6-'+n,{uses:['p'+n],free(){if(pret===n)libere()}});
   /* une même casse, un même calque : chaque reste a son numéro */
   const num=new WeakMap();let N=0;const cle=R=>R.map(r=>num.get(r)||(num.set(r,++N),N)).join('.'),uns=new Map(),un=(k,f)=>uns.get(k)||(uns.set(k,f()),uns.get(k)),restes=(F,id)=>F.T.restes?F.T.restes(F.et,id,S.part,F.bl):[];
-  const base=ph=>{LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph;sc=0}},
+  const base=ph=>{LB.mem.use('plans6-'+ph);if(pret!==ph){if(pret)libere();C6.init(ph);pret=ph;sc=0}},
   /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
     scenes=ph=>{base(ph);if(sc!==ph){for(const _ of C6.scenes());sc=ph}},rend=ph=>{if(sc){sc=0;C6.rend(ph)}},
     avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes();sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};

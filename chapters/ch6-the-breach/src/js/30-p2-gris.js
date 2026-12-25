@@ -1,5 +1,5 @@
 /* ---------- phases II et III : BLOCS GRIS du modèle (tools/modele-chapitre), le temps que leurs plans soient portés ----------
-   À retirer phase par phase : une phase dont les plans sont dans C6.PLANS (19-p2-plans.js, 19-p3-plans.js) et la table dans TABLES (21-p1-tables.js) se joue avec 20-combat.js, plus rien d'ici ne sert. */
+   À retirer phase par phase : une phase dont les plans sont dans C6.PLANS (19-plans-p2.js, 19-plans-p3.js) et la table dans TABLES (21-p1-tables.js) se joue avec 20-combat.js, plus rien d'ici ne sert. */
 const GRIS=(()=>{
 const HY=432,BX=712;
 const COUPS={

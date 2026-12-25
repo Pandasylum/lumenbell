@@ -1,6 +1,6 @@
 /* ---------- bruitages : des enregistrements listés dans chapter.json, jamais de son fabriqué, aucune réverbération ----------
    Un moment du jeu = une ligne : [nom du son, volume, hauteur]. Un son commence sur son image et finit avec elle. Le volume se règle ici, nulle part ailleurs.
-   Un plan (19-p1-plans.js) cite ses bruits par leur clé : sons:[[clé, instant, volume, 1 si seulement quand le contre part]]. */
+   Un plan (19-plans-p1.js) cite ses bruits par leur clé : sons:[[clé, instant, volume, 1 si seulement quand le contre part]]. */
 const SFX={
   arret:['veilleur-blocage',.7,1],touche:['veilleur-touche',.8,1],casse:['bouclier-brise',.8,1],riposte:['riposte',.6,1],impact:['impact',.8,1],elan:['veilleur-esquive',.7,1],
   foudre:['foudre',.7,1],rage:['cri-rage',.6,.8],pousse:['contre-leger',.5,1],annonce:['lancer',.5,1],chute:['cri',.8,1],
