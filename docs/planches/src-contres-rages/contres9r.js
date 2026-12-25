@@ -173,3 +173,16 @@ CFK.finPluie=(c,e)=>{if(!CFK.on||CFK.k!=='fin'||e<0||e>3.2)return;const P=[575,2
 /* le ciel de papier se dore avec lui, plaie après plaie */
 CFK.finOr=()=>CFK.on&&CFK.k==='fin'?sm(w(CFK.u,2.05,3.2)):0;
 const gt_=()=>CFK.finT||0}}
+
+/* ======== la lune et les nuées (Kevin, 25 déc.) : au ciel elle reste derrière elles ; quand elle tombe, elles se déchirent une fois ======== */
+/* la lune dorée du contre, rognée par les nuées comme la blanche */
+CFK.sousNuees=(o,x,y,R,V)=>{if(!o)return o;const k=CFK.nueeT||(CFK.nueeT=document.createElement('canvas')),n=o.width,f=n/(2*R);if(k.width!==n)k.width=k.height=n;const g=k.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,n,n);g.drawImage(o,0,0);g.globalCompositeOperation='destination-out';g.drawImage(V.Q.hor,(V.X0-(x-R))*f,(182-(y-R))*f,V.WW*f,190*f);return k};
+/* dy : de combien la lune a quitté sa place. La déchirure s'ouvre en une fois (dy de 4 à 124) et reste ouverte tant que la lune est en bas */
+CFK.nuees=(c,H1,lm,dy,moon)=>{const HZ=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)},u=Math.max(0,Math.min(1,(dy-4)/120)),q=moon>0?u*u*(3-2*u):0;if(q<=0){H1();return}
+ const X=lm.x-27,N=7,Y=i=>176+i*(214/N),bord=s=>{const P=[];for(let i=0;i<=N;i++){const forme=.72+.28*Math.sin(Math.PI*Math.min(1,i/N*1.25));P.push([X+s*(q*232*forme+(HZ(i,s>0?3:5)-.5)*46*Math.min(1,q*3)),Y(i)])}return P},G=bord(-1),D=bord(1);
+ /* les deux lèvres, en festons : la nuée elle-même se découpe en bourrelets, avec un liseré de lune, sans rien coller par-dessus */
+ const feston=(P,s)=>{for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],r=(9+7*HZ(i,s>0?7:9))*Math.min(1,q*3);c.bezierCurveTo(a-s*r*1.6,b-4,x-s*r*1.6,y+4,x,y)}};
+ c.save();c.beginPath();c.rect(-400,-100,1800,700);c.moveTo(...G[0]);feston(G,-1);const R=D.slice().reverse();c.lineTo(...R[0]);feston(R,1);c.closePath();c.clip('evenodd');H1();c.restore();
+ c.save();c.beginPath();c.rect(-400,206,1800,112);c.clip();c.lineCap='round';c.globalAlpha*=Math.min(1,q*3)*.75;c.strokeStyle='#d6ece8';c.lineWidth=2.6;for(const[P,s]of[[G,-1],[D,1]]){c.beginPath();c.moveTo(...P[0]);feston(P,s);c.stroke()}c.restore();
+ /* quelques lambeaux s'effilochent pendant l'ouverture, puis s'effacent */
+ if(q<1)for(const[P,s]of[[G,-1],[D,1]])for(let i=1;i<5;i++){const[x,y]=P[i],a=Math.sin(Math.PI*q);c.save();c.globalAlpha*=.55*a;c.fillStyle='#c3e2e2';c.beginPath();c.ellipse(x-s*(18+60*HZ(i,11)),y-8+22*HZ(i,13)+26*q,(22+20*HZ(i,15))*(1-q*.4),3.5+3*HZ(i,17),s*.18,0,7);c.fill();c.restore()}};

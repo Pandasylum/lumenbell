@@ -55,3 +55,5 @@ Ancien, rage 2 : les mâts entrent par la plaie du bélier et par la cage, puis 
 - C2 DÉJÀ DANS LE JEU (PR 622) : les bras de l'entrée du Phare (`40-phare-bras.js`) et sa matière (`40-phare-matiere.js`, objet `RPR`) ; les réutiliser au codage, ne pas les recoder.
 
 25 déc., soir, Kevin : le réverbère des Frères (rage 1) passait par-dessus eux. Une fois au sol, il est dessiné sous eux (`CFK.fr1.chute`, `../src-contres-rages/contres8r.js`), couché à y 402 au lieu de 424. Au choc il reste par-dessus.
+
+25 déc., soir, Kevin : la lune du Grand Blanc passait devant puis derrière les nuées. Scène `lune` : au ciel elle reste derrière (dorée comprise, `CFK.sousNuees`), à la chute les nuées se déchirent une seule fois et restent ouvertes (`CFK.nuees`, `../src-contres-rages/contres9r.js`). Au codage : `voidBack` (`42-p3-vide.js`) et `astre` (`37-contres-rage.js`).
