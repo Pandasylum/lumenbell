@@ -2,9 +2,11 @@
 ("SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);","SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);if(CFK.on&&CFK.k==='forge')CFK.tole.vole(c,CFK.u);"),
 ("calque(c,bl?'buste'+bl:'buste')","(bl>1&&CFK.perce?c.drawImage(CFK.tole.cuit(),...BU):calque(c,bl?'buste'+bl:'buste'))"),
 ("calque(x,'buste2')","(CFK.perce?x.drawImage(CFK.tole.cuit(),...BU):calque(x,'buste2'))"),
-("const B=F.br,ST=B.map(b=>etat(b,T))","if(CFK.on&&CFK.k==='freres')CFK.freres.derriere(c,CFK.u,cam);const B=F.br,ST=B.map(b=>etat(b,T))"),
-("FIN1.effets(c,T,ST,out);","FIN1.effets(c,T,ST,out);if(CFK.on&&CFK.k==='freres')CFK.freres.devant(c,CFK.u,L0,cam);"),
-("FIN1.gestes(T,h);if(e)","FIN1.gestes(T,h);if(CFK.on&&CFK.k==='freres')CFK.freres.gestes(h,CFK.u);if(e)"),
+("const B=F.br,ST=B.map(b=>etat(b,T))","if(CFK.on&&/^fr/.test(CFK.k))CFK[CFK.k].derriere(c,CFK.u,cam,F.br);const B=F.br,ST=B.map(b=>etat(b,T))"),
+("FIN1.effets(c,T,ST,out);","FIN1.effets(c,T,ST,out);if(CFK.on&&/^fr/.test(CFK.k))CFK[CFK.k].devant(c,CFK.u,L0,cam,F.br);"),
+("FIN1.gestes(T,h);if(e)","FIN1.gestes(T,h);if(CFK.on&&/^fr/.test(CFK.k))CFK[CFK.k].gestes(h,CFK.u);if(e)"),
 ("if(d1>=0&&d1<1){G4.bris(c,X-60*z,Y,d1,16,130,611,.8)}","if(CFK.on&&CFK.k==='freres'){CFK.o.N.debris(c,X-60*z,Y-4,d1,{n:12,r0:12,v:190,s:.34,dir:-1.5,ouv:2.2,sol:Y+6,vie:1.2,seed:71,ech:.5})}else if(d1>=0&&d1<1){G4.bris(c,X-60*z,Y,d1,16,130,611,.8)}"),
 ("flash(c,.5*ec(e,0));","flash(c,CFK.on&&CFK.k==='freres'?0:.5*ec(e,0));"),
-("const tt=t-Tc,H=P2T.contre[k];if(tt<H+1.6)","if(CFK.on&&CFK.k==='sent2'){CFK.sent2.devant(c,t-Tc,L,()=>[604,190]);return}const tt=t-Tc,H=P2T.contre[k];if(tt<H+1.6)")]
+("const tt=t-Tc,H=P2T.contre[k];if(tt<H+1.6)","if(CFK.on&&CFK.k==='sent2'){CFK.sent2.devant(c,t-Tc,L,()=>[604,190]);return}const tt=t-Tc,H=P2T.contre[k];if(tt<H+1.6)"),
+("NS1.contre(c,b,T,L0,l,d,ST[i],out[i])}","if(!(CFK.on&&/^fr[12]/.test(CFK.k)))NS1.contre(c,b,T,L0,l,d,ST[i],out[i])}"),
+("c.drawImage(Q.rev,x-66,126,96,246);lanternePendue","if(CFK.on&&/^fr[12]/.test(CFK.k)){(CFK.lamp=CFK.lamp||{})[i]=x;CFK.revI=Q.rev;CFK.fanI=Q.fan;if(CFK[CFK.k].mat&&CFK[CFK.k].mat(c,i,x,CFK.u))return}c.drawImage(Q.rev,x-66,126,96,246);lanternePendue")]

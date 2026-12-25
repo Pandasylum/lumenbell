@@ -28,8 +28,10 @@
 # la Fonderie, rage : le creuset poussé par l'esprit (fonderie1.js)
 ("function fdCr1(t,sw){","fdCr1.jeu=(t,sw)=>fdCr1(t,sw,1);function fdCr1(t,sw,jeu_){if(CD.on&&!jeu_&&Q&&Q.cn)return CD.fonte.cr(t-1.05);"),
 ("function fdPoseRip(o,c){","function fdPoseRip(o,c){if(CD.on)return CD.fonte.pose(o,c);"),
+("function fdCr2(t){","function fdCr2(t){if(CD.on&&Q&&Q.cn)return CD.fonte.cr(t-1.05);"),
+("function fdFx2(c,t,tt,g,F0,K,LF){","function fdFx2(c,t,tt,g,F0,K,LF){if(CD.on)return CD.fonte.fx(c,t,tt,g,F0,K,LF);"),
 ("function fdFx1(c,t,tt,g,F,K,LF){","function fdFx1(c,t,tt,g,F,K,LF){if(CD.on)return CD.fonte.fx(c,t,tt,g,F,K,LF);"),
 ("  DYN.cam(Q,2);\n","  DYN.cam(Q,2);if(CD.on)CD.fonte.cam(ctx,CD.fonte.u);\n"),
 ("  drawBoss2();VIVANT.apres(2);","  if(CD.on)CD.fonte.sous(ctx,CD.fonte.u);drawBoss2();VIVANT.apres(2);"),
-("SP=jeu(n);try{const q=posture","SP=CD.on&&CD.k==='fo'?CD.fonte.etat(jeu,n):jeu(n);try{const q=posture"),
+("SP=jeu(n);try{const q=posture","SP=CD.on&&(CD.k==='fo'||CD.k==='fo2')?CD.fonte.etat(jeu,n):jeu(n);try{const q=posture"),
 ]

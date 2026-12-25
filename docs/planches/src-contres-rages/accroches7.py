@@ -53,4 +53,4 @@
 ("if(br>0)FEN.forEach(","if(br>0&&!CFK.on)FEN.forEach("),
 ("g.globalAlpha=v;FEN.forEach(","g.globalAlpha=v;if(!CFK.on)FEN.forEach("),
 ("const n=T.coups.filter(h=>u>=h).length;FL.forEach(","const n=T.coups.filter(h=>u>=h).length;if(!CFK.on)FL.forEach("),
-]
+("const u=C.u;if(u<0||u>3.4)return;const v=u-RI;","const u=C.u;if(u<0||u>(CFK.on?9:3.4))return;const v=u-RI;")]
