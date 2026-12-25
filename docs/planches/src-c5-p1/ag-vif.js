@@ -48,12 +48,12 @@ function blesse(){const r=rn(5),B0=q=>c=>c.drawImage(q,...q._b);Q.mant0=AG.Q.man
   for(const [n,q] of [['tronc',Q.tronc],['corps',Q.corps0]]){Q[n+'1']=cale(160,190,80,180,c=>{B0(q)(c);chemise(c);ceint(c,q)},2.2);Q[n+'2']=cale(160,190,80,180,c=>{B0(Q[n+'1'])(c);fendu(c)},2.2)}
   Q.baton1=cale(60,200,30,190,c=>{B0(AG.Q.baton)(c);ote(c,[[-30,-190],[30,-190],[30,-112],[2.4,-112],[1.4,-124],[.3,-115],[-.8,-131],[-1.7,-118],[-2.6,-126],[-30,-126]]);for(const [x,y,z] of [[-2.2,-124,-108],[-.8,-130,-104],[1.4,-123,-106]]){brise(c,[[x,y],[x+.5,z]],T('cuir',.95),.9);brise(c,[[x+.9,y+2],[x+1.2,z]],T('cuir',.05),.7)}},2.6)}
 /* le vieil homme assis ou couché (AG) garde ses blessures */
-const porte=bl=>{AG.Q.mant=bl?Q['mant'+bl]:Q.mant0;AG.Q.corps=bl?Q['corps'+bl]:Q.corps0;AG.Q.cape=bl>1?Q.cape2:Q.cape0};
+const porte=bl=>{AG.Q.mant=bl?Q['mant'+bl]:Q.mant0;AG.Q.corps=bl?Q['corps'+bl]:Q.corps0;AG.Q.cape=bl>1?Q.cape2:Q.cape0;/* assis, il garde aussi sa manche de lin à nu et son verre fêlé */AG.Q.lin=bl?FAB.lin:null;AG.Q.fele=bl>1};
 /* posture : après la rage 1 il se voûte ; après la rage 2 il pèse sur son bâton, la lanterne descend. n de 0 à 2, continu. Ne joue que quand il se tient, bâton au sol : ses coups gardent leur portée */
 function voute(P,n){if(n<=0)return P;const e=Math.abs(Math.atan2(Math.sin(P.ba+3.5),Math.cos(P.ba+3.5))),w=cl(1.25-e/.9)*cl(1.3-Math.abs(Math.atan2(Math.sin(P.st+.22),Math.cos(P.st+.22)))/.4)*(1-cl(P.deux))*(1-cl((P.saut||0)/20));if(w<=0)return P;const a=Math.min(1,n)*w,b=Math.max(0,n-1)*w,q=(k,x,y)=>lp(lp(P[k],x,a),y,b);
   return Object.assign({},P,{rot:P.rot+.12*a+.13*b,dy:P.dy+6*a+9*b,ec:P.ec+3*a+5*b,tx:P.tx+.06*a+.14*b,la:P.la-.24*a-.62*b,lr:P.lr-7*a-9*b,st:P.st-.05*a-.1*b,g:q('g',90,98),ba:P.ba+.04*a+.2*b})}
-/* un morceau d'étoffe arraché : il claque, tourne sur lui-même, plane, se pose à plat et reste. L calque, o son centre, A départ, Z arrivée au sol, d âge, D durée du vol */
-function envol(c,L,o,A,Z,d,D,s,q0,h0){if(d<0)return;const [x,y,w,h]=L._b,k=L.width/w,u=Math.min(1,d/D),p=ez2(cl((d-D*.8)/(D*.35))),X=lp(A[0],Z[0],1-Math.pow(1-u,1.7))+Math.sin(d*4.2)*16*(1-u)*u*2,H=(h0||110)*s,Y=lp(A[1],Z[1],u*u)-H*4*u*(1-u)*.62,f=(1-p),rot=lp((q0||0)+Math.sin(d*3.1)*.5-d*1.5,Math.round(((q0||0)-D*1.5)/PI)*PI+.12,p),sy=lp(.45+.55*Math.abs(Math.cos(d*3.6)),.3,p);
+/* un morceau d'étoffe arraché : il claque, tourne sur lui-même, plane, se pose à plat et reste. L calque, o son centre, A départ, Z arrivée au sol, dx écart en chemin, d âge, D durée du vol */
+function envol(c,L,o,A,Z,d,D,s,q0,h0,dx){if(d<0)return;const [x,y,w,h]=L._b,k=L.width/w,u=Math.min(1,d/D),p=ez2(cl((d-D*.8)/(D*.35))),X=lp(A[0],Z[0],1-Math.pow(1-u,1.7))+Math.sin(d*4.2)*16*(1-u)*u*2+(dx||0)*4*u*(1-u),H=(h0||110)*s,Y=lp(A[1],Z[1],u*u)-H*4*u*(1-u)*.62,f=(1-p),rot=lp((q0||0)+Math.sin(d*3.1)*.5-d*1.5,Math.round(((q0||0)-D*1.5)/PI)*PI+.12,p),sy=lp(.45+.55*Math.abs(Math.cos(d*3.6)),.3,p);
   if(p>0){c.save();c.globalAlpha*=.5*p;c.fillStyle='#050508';c.beginPath();c.ellipse(Z[0]+3,Z[1]+5,w*.2*s,5*s,0,0,TAU);c.fill();c.restore()}
   c.save();c.translate(X,Y);c.scale(s,s*sy);c.rotate(rot);const n=18,F=v=>Math.sin(v*5-d*11)*9*f*cl(d*5)+Math.sin(v*7+1)*4*p;for(let i=0;i<n;i++){const v=i/n,a=F(v),b=F((i+1)/n),hh=h/n;c.save();c.transform(1,0,(b-a)/hh,1,0,0);const Y0=y+i*hh-o[1];c.drawImage(L,0,i*L.height/n,L.width,Math.min(L.height/n+1.5,L.height-i*L.height/n),x-o[0]+a-(b-a)/hh*Y0,Y0,w,hh+1.5/k);c.restore()}c.restore()}
 const ez2=u=>u*u*(3-2*u);
@@ -65,12 +65,14 @@ const REPOS={x:505,y:456,rot:0,dy:0,ec:0,la:3.7,lr:82,ba:-3.5,br:68,st:-.22,g:84
 /* son port : un vieil homme se tient le buste devant les hanches ; seul un coup reçu le renverse */
 const PORT=r=>r>=0?.13*(1-cl(r/.45)):lp(.13-r*.35,0,cl((-r-.22)/.2)),port=P=>P.pt?P:Object.assign({},P,{rot:P.rot+PORT(P.rot),pt:1});
 function canne(P){P=port(P);if(!(P.cw>0)||P.cx==null)return P;const g=q=>{const G=geo0(q);return Math.atan2(G.b2.Z[0]-(P.cx-P.x)/K,Math.max(40,-G.b2.Z[1]))},b=Math.atan2(Math.sin(P.st),Math.cos(P.st)),/* un bâton encore couché par un coup n'est pas planté */ap=P.cw*cl(1.5-Math.abs(b+.22)/.5),d=(g(P)-b)*ap,Q1=Object.assign({},P,{ba:P.ba+Math.max(-.16,Math.min(.16,d*.35))}),z=Math.max(-.5,Math.min(.5,(g(Q1)-b)*ap));return Object.assign(Q1,{st:b+z,lb:(P.cl||0)*ap,cw:0})}
-function geo(P){return geo0(canne(P))}
-/* le bâton se pose devant les pieds, plus près de nous : plus bas à l'image */const TAL=5;
+/* mi 1 : il regarde vers la droite. Le même corps, vu de l'autre côté ; ses points et ses pieds restent donnés dans le monde */
+const autre=P=>Object.assign({},P,{mi:0,pieds:P.pieds&&P.pieds.map(q=>({...q,x:2*P.x-q.x}))});
+function geo(P){if(!P.mi)return geo0(canne(P));const G=geo0(canne(autre(P))),m=q=>[2*P.x-q[0],q[1]],W=G.W;for(const n of ['crosse','talon','main2','flanc','poitrine','lant','tete'])G[n]=m(G[n]);G.W=p=>m(W(p));return G}
+/* le bâton se pose devant les pieds, plus près de nous : plus bas à l'image */const TAL=5,SOLB=2;
 function geo0(P){const co=Math.cos(-P.rot),si=Math.sin(-P.rot),U=p=>[(p[0])*co-(p[1]-HY)*si,(p[0])*si+(p[1]-HY)*co+HY+P.dy],W=p=>[P.x+p[0]*K,P.y+p[1]*K];
-  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),-1),u=[Math.sin(P.st),-Math.cos(P.st)],g0=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]+TAL-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,/* jamais sous la dalle : la main glisse vers le bas du bâton */cg=Math.cos(P.st),g=cg>.3&&!P.deux?Math.min(g0,Math.max(24,(TAL+3-b2.Z[1]+(P.saut||0)/K)/cg)):g0,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
+  /* bâton planté (sol 1) : le talon reste sur la dalle, la main glisse */const a1=U(S1),a2=U(S2),h2=[a2[0]+Math.cos(P.ba)*P.br,a2[1]+Math.sin(P.ba)*P.br],b2=pli(a2,h2,L2.map(q=>q*P.kb),-1),/* la crosse traînée glisse SUR la dalle : elle ne passe jamais dessous. D'un côté à l'autre, elle décrit un arc de notre côté, et le bâton se voit en raccourci (kz) */lc=(P.casse?122:180)-P.g,hs=SOLB+(P.saut||0)/K-b2.Z[1],aS=Math.atan2(Math.sin(P.st),Math.cos(P.st)),aM=hs>0&&hs<lc?Math.acos(-hs/lc):9,ras=(()=>{if(Math.abs(aS)<=aM)return null;const R=Math.sqrt(lc*lc-hs*hs),q=Math.sin(PI/2*(PI-Math.abs(aS))/(PI-aM)),x=R*q*Math.sign(aS),y=hs+R*.24*Math.sqrt(1-q*q);return[Math.atan2(x,-y),Math.hypot(x,y)/lc]})(),st=ras?ras[0]:P.st,kz=ras?ras[1]:1,u=[Math.sin(st)*kz,-Math.cos(st)*kz],g0=P.sol>0?lp(P.g,Math.max(40,Math.min(150,(-b2.Z[1]+TAL-(P.lb||0))/Math.max(.5,Math.cos(P.st)))),P.sol):P.g,/* jamais sous la dalle : la main glisse vers le bas du bâton */cg=Math.cos(P.st),g=cg>.3&&!P.deux?Math.min(g0,Math.max(24,(TAL+3-b2.Z[1]+(P.saut||0)/K)/cg)):g0,at=k=>[b2.Z[0]+u[0]*k,b2.Z[1]+u[1]*k];
   let h1=[a1[0]+Math.cos(P.la)*P.lr,a1[1]+Math.sin(P.la)*P.lr];if(P.deux>0){const q=at(P.d2==null?30:P.d2);h1=[lp(h1[0],q[0],P.deux),lp(h1[1],q[1],P.deux)]}/* à deux mains, la main lointaine mène, devant son épaule : ce coude non plus ne change jamais de côté */const b1=pli(a1,h1,L1,-1);
-  return{U,W,a1,a2,b1,b2,u,at,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
+  return{U,W,a1,a2,b1,b2,u,at,st,kz,h1:b1.Z,h2:b2.Z,g,crosse:W(at((P.casse?128:186)-g-6)),talon:W(at(-g)),main2:W(b2.Z),flanc:W(U([-24,-112])),poitrine:W(U([-4,-120])),lant:W([b1.Z[0]-2,b1.Z[1]+36]),tete:W(U([-6,-162]))}}
 /* écart des pieds voulu par une pose, en local ; le pied lointain est un peu plus haut que le proche */const ECART=P=>[-15-P.ec+(P.p1||0),16+P.ec*.8+(P.p2||0)],SOL=[-2.500,1.500];
 /* la cape cuite, recopiée par bandes penchées : le bas d'une bande est le haut de la suivante, aucun escalier */
 function cape(c,P,t,G){const L=P.bl>1?Q.cape2:Q.cape0,[x,y,w,h]=L._b,n=26,k=L.width/w,top=G.U([6,-146]),dx0=top[0]-6,dy0=top[1]+146,W=P.vent||0,lv=P.lev||0,
@@ -79,7 +81,7 @@ function cape(c,P,t,G){const L=P.bl>1?Q.cape2:Q.cape0,[x,y,w,h]=L._b,n=26,k=L.wi
 /* le buste en deux parts : le haut suit le bassin ; la jupe s'écrase quand il se baisse */
 function tronc(c,P,L){const [x,y,w,h]=L._b,k=L.width/w,cut=(HY-y),q=lp(Math.max(.35,1-P.dy/62),.92,P.ju||0);/* ju 1 : couché, la jupe n'est plus tassée */c.drawImage(L,0,0,L.width,cut*k,x,y,w,cut+.4);c.drawImage(L,0,cut*k,L.width,(h-cut)*k,x,HY,w,(h-cut)*q)}
 /* v vitesse du corps, vl vitesse de la main à la lanterne (balancement) */
-function draw(c,P,t,o){o=o||{};P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
+function draw(c,P,t,o){o=o||{};if(P.mi){c.save();c.translate(2*P.x,0);c.scale(-1,1);draw(c,autre(P),t,o);c.restore();return geo(P)}P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1.7)*.9*(1-Math.min(1,Math.abs(v)/50)),bl=P.bl|0;c.save();c.translate(P.x,P.y);
   /* appui : une ombre large et légère, puis une ombre franche sous chaque semelle */
   const E0=ECART(P),pd=[0,1].map(i=>{const f=P.pieds&&P.pieds[i];return f?{x:(f.x-P.x)/K,h:f.h,r:f.r}:{x:E0[i],h:0,r:0}}),air=P.saut||0,al=o.sansOmbre?0:1-.6*cl(air/60);
   c.fillStyle='rgba(6,5,8,'+.3*al+')';c.beginPath();c.ellipse((pd[0].x+pd[1].x)/2*K+6,1,(56+Math.abs(pd[1].x-pd[0].x)*.4)*(1-.25*cl(air/80)),6,0,0,TAU);c.fill();
@@ -89,17 +91,17 @@ function draw(c,P,t,o){o=o||{};P=canne(P);const G=geo(P),v=o.v||0,b=Math.sin(t*1
   [[G.U([-13,-72]),.34,P.l1,P.g1],[G.U([15,-72]),.5,P.l2,P.g2]].forEach(([h,vv,l,ge],i)=>{const q=pli(h,[pd[i].x,SOL[i]-pd[i].h-(l||0)],LJ,1,1);membre(c,'cuisse',vv,h,q.E);c.save();c.translate(q.Z[0],q.Z[1]);c.rotate((ge||0)+pd[i].r);pose(c,botte(vv));c.restore();membre(c,'tibia',vv,q.E,[q.Z[0],q.Z[1]-3])});
   const haut=f=>{c.save();c.translate(0,HY+P.dy);c.rotate(-P.rot);c.translate(0,-HY+b*.6);f();c.restore()};
   haut(()=>tronc(c,P,bl>1?Q.tronc2:bl?Q.tronc1:Q.tronc));
-  const lan=P.pose2?null:G.h1,bat=()=>{c.save();c.translate(G.h2[0],G.h2[1]);c.rotate(P.st);c.translate(0,G.g);pose(c,P.casse?Q.baton1:AG.Q.baton);c.restore()};
+  const lan=P.pose2?null:G.h1,bat=()=>{c.save();c.translate(G.h2[0],G.h2[1]);c.rotate(G.st);if(G.kz<1)c.scale(1,G.kz);c.translate(0,G.g);pose(c,P.casse?Q.baton1:AG.Q.baton);c.restore()};
   /* une épaule : le bras passe devant le buste et un pan du mantelet le suit : l'épaule reste couverte et attachée dans toutes les poses */
   const epaule=(S,E,v,nu)=>{membre(c,nu?'lin':'haut',nu?.56:v,S,E);if(!nu)pan(c,S,E,.5)};
   const dx=P.deux,/* à deux mains, bras levés : le bras lointain passe derrière la tête */haut1=dx>.02&&G.h1[1]<G.U([0,-146])[1]&&G.h1[0]>G.a1[0]-6;
-  const loin=()=>{membre(c,'avant',.44,G.b1.E,G.h1)},ml=()=>AG.main(c,G.h1[0],G.h1[1]+1,dx>.5?P.st+PI/2:-.2,.66);
+  const loin=()=>{membre(c,'avant',.44,G.b1.E,G.h1)},ml=()=>AG.main(c,G.h1[0],G.h1[1]+1,dx>.5?G.st+PI/2:-.2,.66);
   membre(c,bl?'lin':'haut',bl?.5:.44,G.a1,G.b1.E);if(haut1)loin();
   haut(()=>pose(c,bl>1?Q.mant2:bl?Q.mant1:Q.mant0));
   if(!haut1&&dx>.15)epaule(G.a1,G.b1.E,.44,bl>0);
   haut(()=>{c.save();c.translate(-3,-143);c.rotate(-.03+.03*Math.sin(t*.7)+P.rot*.55+P.tx);pose(c,AG.Q.tete);AG.paupiere(c,t);if(P.clos){c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill()}c.restore()});
   if(!haut1)loin();
   if(lan&&dx<.5){/* elle pend de la main et tourne autour d'elle */const a=cl(Math.abs(o.bal||0)/.9)*Math.sign(o.bal||0)*.8+Math.sin(t*1.3)*.06;lanterne(c,lan[0]-2*Math.cos(a)-36*Math.sin(a),lan[1]-2*Math.sin(a)+36*Math.cos(a),1.05*(1+.14*(P.ch||0)),P.lant,{t,a,halo:1,fele:bl>1,ch:P.ch||0})}
-  /* le bâton est dans la main proche, donc plus près de nous que l'épaule : il passe devant elle et devant la lanterne, sous l'avant-bras, les doigts par-dessus */if(dx<.5)ml();epaule(G.a2,G.b2.E,.46,bl>1);if(!P.sans)bat();if(dx>=.5)ml();membre(c,'avant',.46,G.b2.E,G.h2);AG.main(c,G.h2[0],G.h2[1],P.st+PI/2,.52);
+  /* le bâton est dans la main proche, donc plus près de nous que l'épaule : il passe devant elle et devant la lanterne, sous l'avant-bras, les doigts par-dessus */if(dx<.5)ml();epaule(G.a2,G.b2.E,.46,bl>1);if(!P.sans)bat();if(dx>=.5)ml();membre(c,'avant',.46,G.b2.E,G.h2);AG.main(c,G.h2[0],G.h2[1],G.st+PI/2,.52);
   c.restore();return G}
 return{voute,envol,porte,init,draw,geo,ECART,REPOS,K,Q}})();
