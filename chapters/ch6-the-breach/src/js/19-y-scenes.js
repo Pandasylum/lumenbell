@@ -26,7 +26,7 @@ const noirceur=(c,n,H,col)=>{if(n<.01)return;const M=c.getTransform(),z=Math.hyp
 const ondeCendre=(c,x,y,d,k,seed,dv)=>{if(d<0||d>1.8)return;const bas=[0,7,2,9,4,8];for(let i=0;i<6;i++)for(const s of [-1,1]){const j=(i+(s>0?3:0))%6;if(dv)CD.bouffee(c,x+s*(70+i*104),y+13+bas[j],d-i*.075,86,17*k*(1-i*.09),seed+40+i*2+(s>0?1:0),{dur:.95,n:9,vx:s*120});else CD.bouffee(c,x+s*(46+i*92),y-20+bas[j],d-i*.065,100,64*k*(1-i*.1),seed+i*2+(s>0?1:0),{dur:1.1,n:17,vx:s*110})}
   if(!dv)for(let i=0;i<2;i++)LB.fx.onde(c,x,y,60+760*(1-Math.pow(1-cl((d-i*.09)/.7),2)),10+50*cl((d-i*.09)/.7),cl((d-i*.09)/.7),12-4*i,['#6a4aa0','#eadcff'],i*2)};
 const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{const r=g+.07*Math.sin(t*.7+i*2.1),w=.05+.035*(i%3),L=l*(.72+.28*Math.sin(t*1.3+i*1.7)),g0=c.createRadialGradient(x,y,6,x,y,L);g0.addColorStop(0,'rgba(244,234,255,'+a+')');g0.addColorStop(.4,'rgba(204,168,255,'+a*.42+')');g0.addColorStop(1,'rgba(150,96,250,0)');c.fillStyle=g0;c.beginPath();c.moveTo(x+Math.cos(r+1.57)*5,y+Math.sin(r+1.57)*5);c.lineTo(x+Math.cos(r-w)*L,y+Math.sin(r-w)*L);c.lineTo(x+Math.cos(r+w)*L,y+Math.sin(r+w)*L);c.lineTo(x-Math.cos(r+1.57)*5,y-Math.sin(r+1.57)*5);c.fill()});
-return{H2,ez,S01,nuage,grains,bouffee,contreJour,devantObjectif,noirceur,onde:ondeCendre,rayons}})();
+return{LC,H2,ez,S01,nuage,grains,bouffee,contreJour,devantObjectif,noirceur,onde:ondeCendre,rayons}})();
 const P6=(()=>{const {T,TAU,cl,lp,poly}=K6,
  {H2,ez,S01,grains,contreJour,onde}=M6,
  {GY,F,met,plein,pulse,brume,PX,LP}=D6,
@@ -176,4 +176,4 @@ const N={6:(c,p,t)=>{const b=.5+.5*Math.sin(t*2.6),r=S(t,2.6,5.2);film(c,[[0,2.0
   voile(c,'#efe0ff',LB.access.voile()*.34*choc(t,7.8,.12)*(e>0));devantObjectif(c,t0,S01(e,0,.2)*(1-S(e,1.4,3.4))*(e>0),-420,-60,22,.7);D6.poussiere(c,t0,26);etalon(c,600,270,720,.6)}};
 const TAU_=PI*2;
 /* libere : ses calques rendus (le Roi et le Monstre compris si roi) ; init les refait */
-return{*init(){MO.init();yield;RS.init();P6.init();yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};LC.forEach(LB.mem.zero);LC.length=0;for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1'])},draw(c,n,t,d){c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)}}})();
+return{*init(){MO.init();yield;RS.init();P6.init();yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};M6.LC.forEach(LB.mem.zero);M6.LC.length=0;for(const o of [P6.Q,D6.F])for(const k of o===D6.F?['q0','qn','q1']:Object.keys(o))if(o[k]&&o[k].getContext)LB.mem.zero(o[k]);for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1'])},draw(c,n,t,d){c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)}}})();
