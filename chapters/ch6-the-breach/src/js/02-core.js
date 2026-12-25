@@ -4,11 +4,11 @@ const $=LB.$;
 LB.setup({id:'ch6',audio:{master:1,sfx:.8,mus:1}});
 const _=LB._,W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
-/* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). À fixer par la planche ; color = LB.CH_COL. */
+/* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). color = LB.CH_COL, palette VI du kit validé (11-kit6.js). */
 const CHAPTER={n:6,id:'ch6',
   title:'The Breach',
   color:'#bb8bff',color2:'#f0e6ff',rgb:'187,139,255',
-  menu:{bg:'#080a10',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
+  menu:{bg:'#08060f',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
   trial:{name:()=>_('Trial · TO WRITE','Épreuve · À ÉCRIRE')},
   lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},

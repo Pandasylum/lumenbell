@@ -50,7 +50,7 @@ const rangsT=k=>{const [a,b]=k?[432,492]:[820,884],r=rn(31+k),B_=[a-8,-10,b-a+16
 /* un trou en escalier : [y du rang, x0, x1] ; seules les pierres dont le milieu tombe dedans manquent */
 const trouT=(k,L)=>{const R_=rangsT(k),D_=[],G_=[];for(const [y,x0,x1] of L){const n=R_.find(q=>y>=q.y&&y<q.y+q.h),Q=n.Q.filter(q=>(q[0]+q[1])/2>=x0&&(q[0]+q[1])/2<=x1);if(!Q.length)continue;const a=Q[0][0]+.8,b=Q[Q.length-1][1]-.8;D_.push([b,n.y+.8],[b,n.y+n.h]);G_.unshift([a,n.y+n.h],[a,n.y+.8])}return D_.concat(G_)};
 /* ---- la dalle de la phase III ---- elle est déjà rompue quand on arrive : la faille (D6.FS) n'est plus un trait, ce sont ses dalles qui ont joué. Cuite dans le calque ; la lueur de la brèche passe dessous */
-const FAILLE6=D6.FS.map(L=>L.slice());D6.FS.length=0;let EF6=null;{const f=D6.init;D6.init=function(){f.apply(this,arguments);LIEU6=3;EF6=casseS(620,470,46,2601,1,{faille:FAILLE6,leger:1});const c=D6.F.b2.getContext('2d'),s=D6.F.b2.width/(D6.W+2*D6.AI);c.save();c.setTransform(s,0,0,s,D6.AI*s,0);c.drawImage(EF6.S,...EF6.b);c.restore()}}
+const FAILLE6=D6.FS.map(L=>L.slice());D6.FS.length=0;let EF6=null;{const f=D6.init;D6.init=function(l){f.apply(this,arguments);if(l&&l!==3)return;LIEU6=3;EF6=casseS(620,470,46,2601,1,{faille:FAILLE6,leger:1});const c=D6.F.b2.getContext('2d'),s=D6.F.b2.width/(D6.W+2*D6.AI);c.save();c.setTransform(s,0,0,s,D6.AI*s,0);c.drawImage(EF6.S,...EF6.b);c.restore()}}
 {const f=D6.breche;D6.breche=function(c,t,o){f.call(this,c,t,o);if(EF6)chaleur6(c,EF6,D6.BX,440,270,['206,160,255','120,60,220'],.55+.4*D6.pulse(t))}}
 
 /* une fente du ciel : elle part du bord de la déchirure, large au pied, et se ferme en pointe ; le noir du vide dedans, un bord éclairé, la nuée voisine qui s'y courbe */

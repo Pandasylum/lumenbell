@@ -175,4 +175,5 @@ const N={6:(c,p,t)=>{const b=.5+.5*Math.sin(t*2.6),r=S(t,2.6,5.2);film(c,[[0,2.0
   else{const sr=lp(.72,1,S(t,8.9,11.6));/* le Roi se dresse dans l'éclat, d'abord en noir plein */contreJour(c,.97*(1-S(e,1.4,3.6)),1-.8*S(e,1.6,4),c=>roiS(c,naitRoi(e),t0,sr));jet(c,640,300,cl(e/1.7),26,330,7,'acier');jet(c,640,330,cl(e/1.3),18,210,19,'obs');souffle(c,640,e,1.1,11,1)}
   voile(c,'#efe0ff',LB.access.voile()*.34*choc(t,7.8,.12)*(e>0));devantObjectif(c,t0,S01(e,0,.2)*(1-S(e,1.4,3.4))*(e>0),-420,-60,22,.7);D6.poussiere(c,t0,26);etalon(c,600,270,720,.6)}};
 const TAU_=PI*2;
-return{init(){RS.init();P6.init();DY.init()},draw(c,n,t,d){c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)}}})();
+/* libere : ses calques rendus (le Roi et le Monstre compris si roi) ; init les refait */
+return{*init(){MO.init();yield;RS.init();P6.init();yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};LC.forEach(LB.mem.zero);LC.length=0;for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1'])},draw(c,n,t,d){c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)}}})();

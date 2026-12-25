@@ -82,11 +82,11 @@ const DALLES=o=>{const n=8,x0=262,PORTE=.42;return{coups:[0,PORTE],chute:1.12,
 
 /* ---- 3. rage 2 du Doyen (Difficile) : le contrepoids de la porte ----
    La lumière monte le long de la chaîne et la débraye : la masse de fer recule, puis revient à pleine volée dans sa poitrine. */
-let POI=null;const initPoids=()=>{POI=D6.plein(c=>{D6.met(c,D6.F.p2);c.clearRect(388,-20,52,270)})};
+let POI=null;const initPoids=()=>{POI=null},poiF=()=>POI||(POI=D6.plein(c=>{D6.met(c,D6.F.p2);c.clearRect(388,-20,52,270)}));
 const POIDS=()=>{const O=[414,-40];let G0=null;const but=X=>{if(G0)return G0;const C=X.coeur,a=C[0]-46-O[0],b=C[1]-14-O[1];return G0=[Math.atan2(a,b),Math.hypot(a,b)]};
  const etat=(d,X)=>{const [th,R]=but(X),r0=262;if(d<-.95)return[0,r0];if(d<-.36){const u=ez((d+.95)/.59);return[-.46*u,lp(r0,300,u)]}if(d<0){const u=(d+.36)/.36;return[lp(-.46,th,u*u*(1.6-.6*u)),lp(300,R,ez(u))]}const q=S(d,.5,2.8);return[th*Math.exp(-1.15*d)*Math.cos(4.1*d),lp(R-30*S01(d,.1,.8),r0,q)]};
  let F0=null;return{coups:[0],
- avant(){F0=D6.F.p2;D6.F.p2=POI},apres(){D6.F.p2=F0},
+ avant(){F0=D6.F.p2;D6.F.p2=poiF()},apres(){D6.F.p2=F0},
  poids(c,d,X){const [a,r]=etat(d,X),P=[O[0]+Math.sin(a)*r,O[1]+Math.cos(a)*r],L=[];for(let i=0;i<=16;i++)L.push([lp(O[0],P[0],i/16),lp(O[1],P[1],i/16)]);CD.maillons(c,L,9,.5);court(c,[[X.L[0],X.L[1]],[330,120],[404,150],[414,60],[414,-60]],S01(d,-1.05,.55)*1.3,X.t,1.2);
   if(d>-.36&&d<.12)for(let j=1;j<9;j++){const [a1,r1]=etat(d-j*.016,X);c.save();c.globalAlpha*=.2*(1-j/9);c.translate(O[0]+Math.sin(a1)*r1,O[1]+Math.cos(a1)*r1);c.rotate(-a1);poly(c,[[-20,-6],[20,-6],[24,60],[-24,60]],OR3[1]);c.restore()}
   c.save();c.translate(...P);c.rotate(-a);const s=1.12+.5*S(d,-.6,0)*(1-S(d,.8,2.4));c.scale(s,s);piece(c,'M-16 -4L16 -4L20 46L-20 46Z',.34,{r:'fer',w:4});c.fillStyle=T('fer',.72);c.fillRect(-15,-3,30,3);poly(c,[[-17,8],[17,8],[17.6,13],[-17.6,13]],T('fer',.16));poly(c,[[-19,34],[19,34],[19.4,39],[-19.4,39]],T('fer',.16));poly(c,[[-14,14],[-8,14],[-10,33],[-17,33]],T('fer',.6));const lu=S(d,-.8,-.3)*(1-S(d,.3,1.2));if(lu>0){c.globalAlpha*=lu;for(const y of [10,36])poly(c,[[-17,y-1.5],[17,y-1.5],[17,y+1.5],[-17,y+1.5]],OR3[1])}c.restore();return P},

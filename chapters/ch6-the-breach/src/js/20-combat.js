@@ -8,11 +8,14 @@ const secoue=n=>{S.shake=Math.max(S.shake,n)};
 const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const neufC=T=>({T,p:null,t0:0,file:[],bl:0,av:null,k:null,der:null,n:0,rate:false,ok:0,parf:0,vises:0,nu:0,saut:-9,cast:-9,dos:-9,mart:null,frappe:null,tr:null,fini:0});
 /* ---------- les plans : un exemplaire par sort et par état du décor, refait seulement quand il change ---------- */
-const PLANS=(()=>{let L=new Map(),pret=0;
-  const libere=()=>{L=new Map();pret=0};LB.mem.set('plans6',{uses:['p1','p2','p3'],free:libere});
+const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
+  const libere=()=>{L=new Map();pret=sc=0};LB.mem.set('plans6',{uses:['p1','p2','p3'],free:libere});
   const restes=(ph,bl)=>ph===1?[...(bl>0?C6.restes.porte():[]),...(bl>1?C6.restes.gardiens():[])]:[];
-  const base=ph=>{LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph}};
-  return{base,get(ph,id,bl){base(ph);const c=ph+id+bl+(id==='rage1'&&S.dk==='easy'?'f':'');let p=L.get(c);
+  const base=ph=>{LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph;sc=0}},
+  /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
+    scenes=ph=>{base(ph);if(sc!==ph){for(const _ of C6.scenes());sc=ph}},rend=ph=>{if(sc){sc=0;C6.rend(ph)}},
+    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes();sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
+  return{base,scenes,rend,avance,get(ph,id,bl){base(ph);const c=ph+id+bl+(id==='rage1'&&S.dk==='easy'?'f':'');let p=L.get(c);
     if(!p){p=C6.PLANS[ph][id](id==='rage1'&&S.dk==='easy');p.restes=[...(p.restes||[]),...restes(ph,bl)];p.cleR=bl?ph+'-'+bl:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
 const hor=()=>gt-S.f.t0;
@@ -67,7 +70,7 @@ function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
   if(!dernier()){if(t>=fin+COMBAT.souffle)lance(F.file.shift());return}
   if(t>=fin+COMBAT.rate)repos(LB.recup('rate',F.grand?null:F.T.sorts[F.id].poids)-COMBAT.rate)}
 function repos(d){S.suite=gt+Math.max(0,d-0);plan('repos',0)}
-function riposte(){const F=S.f,p=F.p,K=p.K0;p.contre=K;K.im=null;p.guide=true;F.k={t0:F.t0,coup:F.t0+K.hit+(F.grand===3?K.scene.use||0:0),n:LB.hitDmg(1,LB.perfSeries(F.vises,F.parf)),fait:false,grand:F.grand};son('riposte');LB.feats.unlock('k-riposte')}
+function riposte(){const F=S.f,p=F.p,K=p.K0;p.contre=K;K.im=null;p.guide=true;F.k={t0:F.t0,coup:F.t0+K.hit+(F.grand===3?K.scene.use||0:0),n:LB.hitDmg(1,LB.perfSeries(F.vises,F.parf)),fait:false,grand:F.grand};son('riposte');if(F.grand===3&&!S.d.trial&&SC[S.ph])PLANS.avance(S.ph,SC[S.ph].fin);LB.feats.unlock('k-riposte')}
 function contre(){const F=S.f,k=F.k;if(!k.fait&&gt>=k.coup)frappe(k);
   if(S.mode!=='play'||!k.fait)return;const K=F.p.K0,fin=K.scene?K.hit+(K.scene.fin||1.6)+.2:K.hit+1.3;
   if(F.grand===3)return;if(hor()>=fin&&gt>=k.suite-.35){F.k=null;F.p.guide=false;let s=k.suite;repos(0);const D=F.T.dit;if(D&&!F.dit&&!S.d.trial){F.dit={a:gt+D.apres,b:gt+D.apres+D.dure};s=Math.max(s,F.dit.b+COMBAT.souffle)}S.suite=s;if(F.grand)F.bl=Math.max(F.bl,F.grand);F.av=null}}

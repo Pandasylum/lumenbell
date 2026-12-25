@@ -18,7 +18,7 @@ function avanceS(){const e=gt-S.t0;
   if(t>=X.d)S.mode==='intro'?carteEntree():cartePhase()}
 /* vrai quand l'image est celle de la scène ; après elle, sa dernière image reste derrière la carte */
 const enScene=()=>S.sc&&!S.d.trial&&tScene()>=(scene6().de||0);
-function peintScene(c){const X=scene6(),t=tScene();PLANS.base(S.ph);c.save();c.translate(DEC,0);C6.scene.draw(c,X.n,t,X.d);c.restore();if(S.mode!=='card')legende6(c,X,t)}
+function peintScene(c){const X=scene6(),t=tScene();PLANS.scenes(S.ph);c.save();c.translate(DEC,0);C6.scene.draw(c,X.n,t,X.d);c.restore();if(S.mode!=='card')legende6(c,X,t)}
 /* ce qu'il dit, au bas de l'image */
 function legende6(c,X,t){const i=X.dit.findIndex(([a,b])=>t>=a&&t<b);if(i<0)return;const L=TXT[S.ph][S.sc.q]().split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ])/),[a,b]=X.dit[i];phrase6(c,X.dit.length>1?L[i]:L.join(' '),t,a,b)}
 function phrase6(c,txt,t,a,b){const k=Math.min(1,(t-a)/LEG.fondu,(b-t)/LEG.fondu);if(k<=0)return;

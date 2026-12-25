@@ -4,7 +4,7 @@
 // node calques.js [ch1|ch2|ch3|ch4|hub ...]   (sans argument : tout)   Sortie attendue : errs []
 const path=require('path');const launch=require('./launch');
 const ROOT=path.resolve(__dirname,'../site');
-const want=process.argv.slice(2),IDS=want.length?want:['ch1','ch2','ch3','ch4','hub'];
+const want=process.argv.slice(2),IDS=want.length?want:['ch1','ch2','ch3','ch4','ch6','hub'];
 const SCENES=IDS.flatMap(id=>id==='hub'?[['hub','hub']]:[[id,'menu'],[id,1],[id,2],[id,3]]);
 const PAR=+process.env.PAR||3;   // pages ouvertes à la fois
 
