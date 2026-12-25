@@ -14,3 +14,4 @@ Reprise du 25 déc., 14 h 35 UTC (Kevin, fin de la phase II : l'Argenté « disp
 - Il reste visible d'un bout à l'autre ; sa main reste dans le dos du géant, seuls les bouts des doigts se voient.
 - Règle : chaque personnage est suivi de la première à la dernière image, dans toutes les scènes.
 - Fin III : la lanterne éteinte du géant tombe de sa poitrine et roule ; l'outro la retrouve là, sur le même sol cassé.
+- Au codage : la chambre de l'outro suit la difficulté jouée. En Difficile, la fin III laisse deux blocs et un trou de plus à gauche de la petite lanterne ; l'outro de la planche montre le Normal, comme les films.
