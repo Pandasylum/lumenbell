@@ -1,7 +1,9 @@
 /* ===== le Clocher : la neige du premier plan portée par la caméra, la neige qui se pose sur le Colosse éteint, le nuage de cendre de la grêle (planche docs/planches/c1-defauts.html, validée le 25 décembre) ===== */
 const HIVER=(()=>{const {ez,cl,lerp,sin,cos,choc,TAU}=DEF,LG=LB.grands,HZ=LG.HZ,HV={};
 /* la neige au premier plan : même cadrage que le lieu, un peu amplifié (elle est plus près de nous), secousse comprise */
-HV.flocons=(c,tm,k,SEC,t)=>{const z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),Z=1+(z-1)*1.2,s=reduce||!LB.access.get('shake')?0:Math.max(0,...SEC.map(([a,f,d])=>f*choc(t,a,d,0)));c.save();c.translate(480+sin(t*83)*s*.6,270+cos(t*71)*s*1.1);c.scale(Z,Z);c.translate(-x,-y);BEL3.neige(c,tm);c.restore()};
+HV.flocons=(c,tm,k,SEC,t,g)=>{const z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),Z=1+(z-1)*1.2,s=reduce||!LB.access.get('shake')?0:Math.max(0,...SEC.map(([a,f,d])=>f*choc(t,a,d,0)));c.save();c.translate(480+sin(t*83)*s*.6,270+cos(t*71)*s*1.1);c.scale(Z,Z);c.translate(-x,-y);BEL3.neige(c,tm,g);c.restore()};
+/* gros plan : les flocons s'écartent avec le lieu, mais ne deviennent pas des disques */
+HV.gros=z=>1/Math.sqrt(z);
 /* petites toiles de travail, à la taille réduite où la neige se peint ; rendues dès que la scène est finie */
 const TL={};LB.mem.set('c1-hiver',{uses:[],free:()=>{for(const n in TL){LB.mem.zero(TL[n]);delete TL[n]}}});
 const toile=(n,w,h)=>{LB.mem.use('c1-hiver');const o=TL[n]||(TL[n]=document.createElement('canvas'));if(o.width!==w||o.height!==h){o.width=w;o.height=h}const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);return x};

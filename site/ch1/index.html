@@ -8284,7 +8284,7 @@ const BEL3=(()=>{
     const a=R&&R.bellAt!=null?R.time-R.bellAt:99;K.crows.forEach((o,i)=>{if(i)corbeau(c,o,t,a-i*.12<0?0:a-i*.12,i)});
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,al]=K.wisps[i],s=XW+w*2,x=XL+s-((i*s*.41+t*sp)%s)-w;c.globalAlpha=al;c.drawImage(L.wisp,x-w/2,y-8,w,16)}c.globalAlpha=1}
   const FL=K.neige.n.map((n,j)=>{const r=rnd(77+j*9),a=[];for(let i=0;i<n;i++)a.push([r()*1000,r()*560,K.neige.r[j][0]+r()*(K.neige.r[j][1]-K.neige.r[j][0]),.7+r()*.6,r()*6]);return a});
-  function neige(c,t){const N=K.neige,S=XW+40,LX=PX+62,LY=DY-148;for(let j=0;j<3;j++){for(const pass of [0,1]){c.fillStyle=pass?'#ffe2a6':'#e9ecff';c.globalAlpha=pass?.95:N.a[j];c.beginPath();for(const f of FL[j]){const x=((f[0]*S/1000-t*N.vx[j]*f[3]+Math.sin(t*.9+f[4])*6)%S+S)%S+XL-20,y=(f[1]+t*N.vy[j]*f[3])%570-14,ch=j<2&&(x-LX)*(x-LX)+(y-LY)*(y-LY)<5200;if(ch!==!!pass)continue;c.moveTo(x+f[2],y);c.arc(x,y,f[2],0,TAU)}c.fill()}}c.globalAlpha=1}
+  function neige(c,t,g=1){const N=K.neige,S=XW+40,LX=PX+62,LY=DY-148;for(let j=0;j<3;j++){for(const pass of [0,1]){c.fillStyle=pass?'#ffe2a6':'#e9ecff';c.globalAlpha=pass?.95:N.a[j];c.beginPath();for(const f of FL[j]){const x=((f[0]*S/1000-t*N.vx[j]*f[3]+Math.sin(t*.9+f[4])*6)%S+S)%S+XL-20,y=(f[1]+t*N.vy[j]*f[3])%570-14,ch=j<2&&(x-LX)*(x-LX)+(y-LY)*(y-LY)<5200;if(ch!==!!pass)continue;c.moveTo(x+f[2]*g,y);c.arc(x,y,f[2]*g,0,TAU)}c.fill()}}c.globalAlpha=1}
   function draw(c,t,q=1){build();pose(c,L.ciel);sky(c,t);pose(c,L.loin);mer(c,t);const Q=K.recul;
     c.save();c.translate(Q.o[0]+Q.dx,Q.o[1]);c.scale(Q.s,Q.s);c.translate(-Q.o[0],-Q.o[1]);pose(c,L.beff);vieBeff(c,t);c.restore();cloche(c,bellAng(),Q.s,L.clo);
     pose(c,L.sol);lum(c,t);TRACES.pose(c,'e3',q);front(c,t)}
@@ -9122,7 +9122,8 @@ function renderR(){
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
 }
 const HIVER=(()=>{const {ez,cl,lerp,sin,cos,choc,TAU}=DEF,LG=LB.grands,HZ=LG.HZ,HV={};
-HV.flocons=(c,tm,k,SEC,t)=>{const z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),Z=1+(z-1)*1.2,s=reduce||!LB.access.get('shake')?0:Math.max(0,...SEC.map(([a,f,d])=>f*choc(t,a,d,0)));c.save();c.translate(480+sin(t*83)*s*.6,270+cos(t*71)*s*1.1);c.scale(Z,Z);c.translate(-x,-y);BEL3.neige(c,tm);c.restore()};
+HV.flocons=(c,tm,k,SEC,t,g)=>{const z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),Z=1+(z-1)*1.2,s=reduce||!LB.access.get('shake')?0:Math.max(0,...SEC.map(([a,f,d])=>f*choc(t,a,d,0)));c.save();c.translate(480+sin(t*83)*s*.6,270+cos(t*71)*s*1.1);c.scale(Z,Z);c.translate(-x,-y);BEL3.neige(c,tm,g);c.restore()};
+HV.gros=z=>1/Math.sqrt(z);
 const TL={};LB.mem.set('c1-hiver',{uses:[],free:()=>{for(const n in TL){LB.mem.zero(TL[n]);delete TL[n]}}});
 const toile=(n,w,h)=>{LB.mem.use('c1-hiver');const o=TL[n]||(TL[n]=document.createElement('canvas'));if(o.width!==w||o.height!==h){o.width=w;o.height=h}const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);return x};
 HV.pose=(c,o,t,E)=>{const {corps,p,T,X3,CS,D}=E,k=ez((t-1.45)/1.7)*(1-.3*ez((t-T.oeil)/.6)); if(k<=.01||t>=T.eclat+.02)return;
@@ -9231,7 +9232,6 @@ const ez=k3ez,cl=k3cl,lerp=k3l,choc=COLFX.choc,etoile=COLFX.etoile,glow=colGlow,
 const rnd=k3rnd;
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
-const air=(c,t)=>{BEL3.neige(c,reduce?0:t);BEL3.vig(c)};
 
 function dessineCol(c){c.save();c.translate(BX3,DECK3);c.scale(CS,CS);const o=K3_DOS;
  const rig=COLOSSE.draw(c,{lean:-.17,drop:KD,sx:1,dF:0,dN:0,off:[-32,94],nn:[-50,-4],plie:0,tete:.85,jaw:0,flash:0,fissure:.2,rage:0,eteint:.55,t:reduce?0:10.2,brise:true,enclume:true,warm:.05,kneel:1,kdk:KD,out:1,sansMarteau:true,
@@ -9281,7 +9281,8 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  c.save();c.translate(262,SOLF);c.scale(1.12,1.12);c.translate(-262,-SOLF);ombre_(c,262,SOLF);
  LB.drawWatcher(c,262,SOLF,'idle',t,{hand:[28,-94],sa:-1.5,sy:1,rot:0,glow:.55,L:76,anim:false,id:1,lit:true,breath:true});c.restore();
  const q=rnd(41);for(let i=0;i<26;i++){const k_=(q()+tm*(.03+q()*.04))%1,x=SPX-170+q()*340+Math.sin(tm+i)*14,y=SOLF-k_*300;c.fillStyle='rgba(255,170,90,'+.7*(1-k_)+')';c.fillRect(x,y,2,2)}
- c.restore();air(c,t);
+ BEL3.neige(c,tm,HIVER.gros(z));   
+ c.restore();BEL3.vig(c);
  const b=69*ez(u/1.2);rect(c,0,0,960,b,'#000');rect(c,0,540-b,960,b,'#000')}
 
 let AV=null;LB.mem.onLost(()=>{AV=null});
@@ -9497,11 +9498,11 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   {const k=ez((t-T.braise-.25)/.5);if(k>0){c.save();c.globalAlpha*=k;FINCINE.anneau(c,MAIN_=Wd(g.loin));c.restore()}}
   {const u=t-T.glas;if(u>0&&u<2.4)for(let i=0;i<4;i++){const v=(u-i*.28)/1.4,r=46+v*250;if(v>0)X.onde(c,BELL[0],BELL[1]+60,r,r,v,15,K3SON,i*1.6)}}
   FINCINE.FENETRES.forEach(({x,y,k},i)=>{if(x>520&&x<860)return;   const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
-  c.restore();if(nu)return;BEL3.neige(c,tm);BEL3.vig(c);
+  c.restore();HIVER.flocons(c,tm,reduce?{z:1,x:480,y:270}:CAM(t),S,t,nu);if(nu)return;BEL3.vig(c);
   const e=t>T.foudre&&t<T.foudre+.07?.3:0;if(e&&!reduce){c.fillStyle='rgba(228,234,255,'+e*LB.access.voile()+')';c.fillRect(-130,0,1220,540)}}
  const VISE={outro:[421,303,2.97],statue:[465.6,284.4,3.6]};
  function approche(c,t){const [X1,Y1,Z]=VISE[avecOutro()||R.outro?'outro':'statue'],z=Math.pow(Z,ez((t-T.approche[0])/(T.approche[1]-T.approche[0]))),k=(z-1)/(Z-1),x=MAIN_?MAIN_[0]-4:BX3-150,y=MAIN_?MAIN_[1]+4:D-60;
-  c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,true);c.restore();BEL3.neige(c,reduce?0:R.time);BEL3.vig(c)}
+  c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,HIVER.gros(z));c.restore();BEL3.vig(c)}
  return{
  render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.approche[0]&&!court){approche(c,t);return}
   c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);if(court)DEF.noir(c,cl((t-T.debut-court+.5)/.5))},

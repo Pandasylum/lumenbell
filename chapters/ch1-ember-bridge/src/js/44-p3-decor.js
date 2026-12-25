@@ -186,9 +186,9 @@ const BEL3=(()=>{
   function front(c,t){const F=K.flag;[[F.x,F.y,66,.6],[K.flag2[0],K.flag2[1],62,2.4]].forEach(([x,y,h,p])=>{rect(c,x-1.4,y,2.8,h,'#1a1430');rect(c,x+.6,y,.9,h,'rgba(236,222,250,.6)');fanion(c,x,y+1,F,t,p,'#6a5a9c')});
     const a=R&&R.bellAt!=null?R.time-R.bellAt:99;K.crows.forEach((o,i)=>{if(i)corbeau(c,o,t,a-i*.12<0?0:a-i*.12,i)});
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,al]=K.wisps[i],s=XW+w*2,x=XL+s-((i*s*.41+t*sp)%s)-w;c.globalAlpha=al;c.drawImage(L.wisp,x-w/2,y-8,w,16)}c.globalAlpha=1}
-  /* neige : trois profondeurs ; près de la lanterne les flocons prennent sa couleur */
+  /* neige : trois profondeurs ; près de la lanterne les flocons prennent sa couleur. g : grosseur des flocons, réduite quand la caméra est très proche */
   const FL=K.neige.n.map((n,j)=>{const r=rnd(77+j*9),a=[];for(let i=0;i<n;i++)a.push([r()*1000,r()*560,K.neige.r[j][0]+r()*(K.neige.r[j][1]-K.neige.r[j][0]),.7+r()*.6,r()*6]);return a});
-  function neige(c,t){const N=K.neige,S=XW+40,LX=PX+62,LY=DY-148;for(let j=0;j<3;j++){for(const pass of [0,1]){c.fillStyle=pass?'#ffe2a6':'#e9ecff';c.globalAlpha=pass?.95:N.a[j];c.beginPath();for(const f of FL[j]){const x=((f[0]*S/1000-t*N.vx[j]*f[3]+Math.sin(t*.9+f[4])*6)%S+S)%S+XL-20,y=(f[1]+t*N.vy[j]*f[3])%570-14,ch=j<2&&(x-LX)*(x-LX)+(y-LY)*(y-LY)<5200;if(ch!==!!pass)continue;c.moveTo(x+f[2],y);c.arc(x,y,f[2],0,TAU)}c.fill()}}c.globalAlpha=1}
+  function neige(c,t,g=1){const N=K.neige,S=XW+40,LX=PX+62,LY=DY-148;for(let j=0;j<3;j++){for(const pass of [0,1]){c.fillStyle=pass?'#ffe2a6':'#e9ecff';c.globalAlpha=pass?.95:N.a[j];c.beginPath();for(const f of FL[j]){const x=((f[0]*S/1000-t*N.vx[j]*f[3]+Math.sin(t*.9+f[4])*6)%S+S)%S+XL-20,y=(f[1]+t*N.vy[j]*f[3])%570-14,ch=j<2&&(x-LX)*(x-LX)+(y-LY)*(y-LY)<5200;if(ch!==!!pass)continue;c.moveTo(x+f[2]*g,y);c.arc(x,y,f[2]*g,0,TAU)}c.fill()}}c.globalAlpha=1}
   /* q : ouverture du trou de son arrivée (TRACES, 27-casse.js) ; ouvert, il reste jusqu'à la fin du chapitre */
   function draw(c,t,q=1){build();pose(c,L.ciel);sky(c,t);pose(c,L.loin);mer(c,t);const Q=K.recul;
     c.save();c.translate(Q.o[0]+Q.dx,Q.o[1]);c.scale(Q.s,Q.s);c.translate(-Q.o[0],-Q.o[1]);pose(c,L.beff);vieBeff(c,t);c.restore();cloche(c,bellAng(),Q.s,L.clo);
