@@ -5,7 +5,7 @@
 ("  VIVANT.sol(3);drawBoss3();VIVANT.apres(3);\n  drawHits3();","  if(CFK.on&&COL3.cs){const x=CFK[CFK.k],u=x.u=CFK.k==='cloche'?CFK.uu:R.time-COL3.cs.t0;x.derriere(ctx,u,R.time,COL3.k.x0,DECK-170);CFK.corps(drawBoss3,x)}else{VIVANT.sol(3);drawBoss3();VIVANT.apres(3)}\n  drawHits3();"),
 ("const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);","const or_=CFK.on?0:bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);const cu=CFK.uu;if(CFK.on)CFK.cloche.derriere(c,cu,t,BX3,D-170);"),
 ("if(t>T.foudre&&t<T.pas)p.flash=","if(CFK.on)CFK.cloche.fin(p,CORPS(T.genou+.14),t<T.genou+.14?Math.min(1,(cu-CFK.cloche.IMP)/.07):0);if(t>T.foudre&&t<T.pas&&!CFK.on)p.flash="),
-("const g=colosse(c,t,p);masse(c,t,true);","let g;if(CFK.on&&cu<7.5)CFK.cloche.corps(c,x=>{g=colosse(x,t,p);CFK.K={loin:Wd(g.loin),proche:Wd(g.proche),cou:Wd(g.tete),coeur:Wd(g.coeur)}},cu);else g=colosse(c,t,p);masse(c,t,true);"),
+("const g=colosse(c,t,p);masse(c,t,true);","let g;if(CFK.on&&cu<8.8)CFK.cloche.corps(c,x=>{g=colosse(x,t,p);CFK.K={loin:Wd(g.loin),proche:Wd(g.proche),cou:Wd(g.tete),coeur:Wd(g.coeur)}},cu);else g=colosse(c,t,p);masse(c,t,true);"),
 ("  k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu","  if(CFK.on)CFK.cloche.devant(c,cu,t,BX3,D-170,[0,0],tt,co);else{k3ondesCloche(c,t-T.foudre+R_CN.bolt.hit-R_CN.bolt.ring,tt,1.35);k3solFendu"),
 ("k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}","k3fumee(c,BX3+x,D+y,u-.4-i*.17,6,80+i))}}}"),
 ("const e=t>T.foudre&&t<T.foudre+.07?.3:0;","const e=!CFK.on&&t>T.foudre&&t<T.foudre+.07?.3:0;"),
