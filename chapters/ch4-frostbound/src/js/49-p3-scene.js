@@ -1,6 +1,6 @@
 /* ---------- P3 : gestes, trajets, sorts, rages, passages ; un tour = {w, beats, contre} joué par render ---------- */
 const K={sign:{tap:.9,saut:.95,tenir:1.05},block:[.12,.4],jump:[.22,.4,84],hold:.9,lag:.12,stop:.09,
-  hit:{meche:.75,oiseau:1.25,rature:.85,colonne:.8,couture:1.25,comete:.9,livre:1.15,pages:1.0,hamecon:.8,brasier:1.1,const:1.25,delie:1.6,foudre:1.5,eclat:1.5,fin:1.7},cam:{z:.05,att:.05}};
+  hit:{meche:.75,oiseau:1.25,rature:.85,colonne:.8,couture:1.25,comete:.9,livre:1.15,pages:1.0,hamecon:.8,brasier:1.1,const:1.25,delie:1.6,foudre:1.5,eclat:1.5,fin:3.25},cam:{z:.05,att:.05}};
 const GEST={fouet:'saut',plume:'tap',feuillet:'tenir',dard:'tap',fauche:'saut',aileron:'saut',surgit:'tap',croc:'tap',flanc:'tenir',larme:'relache',gicle:'saut',livre:'tap',rase:'saut',
   mirF:'tap',mirB:'tap',retour:'saut',mach:'tap',queue:'saut',tempete:'tenir',etoile:'relache',souv:'rien',souvTap:'tap',lune:'libre',copie:'tenir',chute:'tenir',vague:'tenir',presse:'tenir',arrache:'rien'};
 const B1=[620,416];
@@ -16,6 +16,8 @@ function pose(beats){let e=.7;beats.forEach((b,i)=>{const av=beats[i-1],T=+Math.
 /* ---------- pistes de pose ---------- */
 const HOV=()=>({X:W_.adv>0?722:702,Y:W_.adv>0?226:186,a:0,jaw:.32,bite:0,gash:-1,tear:0,fl:1,eyesK:1});
 const nx=x=>x+.45*SL*SC();
+/* l'instant du choc dans le temps du dessin : le dernier coup ralentit le sien (CF4.finU) */
+const vth=sg=>sg.contre.k==='fin'?sg.contre.t+CF4.finU(sg.th-sg.contre.t):sg.th;
 function track(sg){const H0=HOV(),L=[[0,H0,1,sg.c0||{}]];
   const add=(t,o,cv,c,base)=>{while(L.length>1&&L[L.length-1][0]>=t-.015)L.pop();L.push([t,Object.assign({},base||H0,o),cv||1,c||{}])},hold=t=>{const p=L[L.length-1];if(t>p[0]+.02)L.push([t,p[1],1,p[3]]);else if(L.length>1&&t<p[0]){while(L.length>1&&L[L.length-1][0]>t)L.pop();const q=L[L.length-1];L.push([t,q[1],1,q[3]])}};
   const emerge=t=>{add(t,{X:820,Y:640,a:1.0,jaw:.6},1,{beh:1,clipY:396});L[L.length-1][4]=1;add(t+1.15,{X:H0.X+10,Y:H0.Y-10,a:.1,jaw:.5},1,{beh:1,clipY:396});add(t+1.2,{X:H0.X+10,Y:H0.Y-10,a:.1,jaw:.5})};
@@ -38,7 +40,7 @@ function track(sg){const H0=HOV(),L=[[0,H0,1,sg.c0||{}]];
     if(k==='etoile'){hold(T-2.7);add(T-2.0,{X:600,Y:196,a:.05,jaw:.5});add(T-1.6,{X:592,Y:204,a:-.04,jaw:1});add(T-.5,{X:606,Y:200,jaw:.4})}
     if(k==='souvTap'){hold(T-.2);add(T+.55,{X:600,Y:214,a:-.05,jaw:1});add(T+.95,{X:592,Y:222,a:-.1,jaw:1});add(T+1.03,{X:596,Y:218,a:-.02,jaw:.04},2);add(T+1.5,{X:620,Y:196,a:.05,jaw:.1,gash:.9});add(T+2.3,{})}
     if(k==='chute'||k==='vague'||k==='presse'){const f=b.from||T-1.2;hold(f-1.1);add(f-.5,{X:660,Y:150,a:.24,jaw:1});add(f+.3,{X:656,Y:158,a:.18,jaw:.9});add(T,{X:650,Y:176,a:.05,jaw:.3})}}
-  if(sg.th!=null&&sg.contre.k!=='rate'){const Tc=sg.contre.t,Th=sg.th,k=sg.contre.k;
+  if(sg.th!=null&&sg.contre.k!=='rate'){const Tc=sg.contre.t,Th=vth(sg),k=sg.contre.k;
     if(k==='colonne'){add(Tc+.35,{X:560,Y:220,a:.16},1,{clipY:B2[1]+40});add(Th,{X:548,Y:224,a:.1,jaw:.4});add(Th+.12,{X:566,Y:120,a:.42,jaw:1,eyesK:.1},2);add(Th+.8,{X:600,Y:140,a:.3,jaw:.9,eyesK:.2});add(Th+1.8,{})}
     else if(k==='couture'){add(Tc,{X:566,Y:210,gash:1.3,jaw:.4});add(Tc+.35,{X:566,Y:208,gash:1.3,jaw:.8});add(Th-.2,{X:572,Y:206,gash:.8,jaw:1,a:.05});add(Th,{X:568,Y:208,gash:.03,jaw:1,a:0},2);add(Th+.8,{X:612,Y:190,gash:.03,jaw:1,a:.2,eyesK:.15});add(Th+1.8,{gash:.05})}
     else if(k==='comete'){hold(Tc+.2);add(Th,{X:620,Y:196,jaw:.4});add(Th+.08,{X:680,Y:186,a:.3,jaw:1,eyesK:.04},2);add(Th+1.1,{X:676,Y:184,a:.22,jaw:.9,eyesK:.04});add(Th+1.9,{})}
@@ -144,7 +146,7 @@ const DRESS={
   copie:{back(c,t,T,sg){const k=ez(S01(t,.4,1.2))*(1-S01(t,sg.contre.t-.35,.5));murmur(c,T,k);pal(c,.36*k);
       if(k>0){const r=rn(31);for(let i=0;i<54;i++){const ph=r(),x0=100+r()*760,y0=80+r()*230,u=(T*.22+ph)%1,e=u*u;glyph(c,lp(x0,600,e)+Math.sin(u*8+i)*9*(1-e),lp(y0,320,e),6.5*(1-.5*e),u*3,'rgba(206,231,241,'+(.75*k*Math.sin(u*Math.PI))+')',i)}}}},
   biblio:{dark:.25,back(c,t,T,sg){const k=ez(S01(t,.3,1.1))*(1-ez(S01(t,sg.th+.2,1))),pour=1-S01(t,sg.beats[0].t-.1,.5);if(k<=0)return;/* les rayonnages se renversent au-dessus de lui et versent leurs livres */
-      [[60,0,.95],[230,1,1.12],[420,2,1.0],[590,3,1.12],[790,4,1.0]].forEach(([x,i,s])=>{const kk=ez(cl(k*1.7-i*.14));c.save();c.translate(x+60,lp(-170,62+((i*29)%34),kk)+Math.sin(T*.8+i)*4);c.rotate(Math.PI+(1-kk)*1.2*(i%2?1:-1)+Math.sin(T*.6+i)*.05);c.scale(s,s);c.translate(-70,-104);c.drawImage(V4.Q.bris[0],-20,-20,190,230);c.restore();
+      [[60,0,.95],[230,1,1.12],[420,2,1.0],[590,3,1.12],[790,4,1.0]].forEach(([x,i,s])=>{if(CF4.bib())return;const kk=ez(cl(k*1.7-i*.14));c.save();c.translate(x+60,lp(-170,62+((i*29)%34),kk)+Math.sin(T*.8+i)*4);c.rotate(Math.PI+(1-kk)*1.2*(i%2?1:-1)+Math.sin(T*.6+i)*.05);c.scale(s,s);c.translate(-70,-104);c.drawImage(V4.Q.bris[0],-20,-20,190,230);c.restore();
         for(let j=0;j<4&&pour>0;j++){const u=(T*.75+j*.27+i*.13)%1,xx=x+30+((j*37+i*11)%70),yy=130+u*u*330;if(yy<404)gros(c,xx,yy,u*7+j,i+j,k*pour*Math.min(1,u*5))}});}},
   maree:{back(c,t,T,sg){/* la mer de feuillets se dresse en vague ; le requin nage dedans */},wave:1},
   ventre:{dark:.62,back(){}},
@@ -155,7 +157,7 @@ const DRESS={
 /* aileron brisé (contre final) : la plume casse en vraies pièces : pointe, barbes, hampe, œil */
 const FPIECES=[[[[.34,-1.2],[1.1,-1.2],[1.1,-.72],[.62,-.66],[.42,-.74],[.2,-.66]],150,-300,3.2],[[[.2,-.66],[.42,-.74],[.62,-.66],[1.1,-.72],[1.1,-.34],[.58,-.4],[.36,-.3],[.05,-.36]],70,-210,-2.4],[[[.05,-.36],[.36,-.3],[.58,-.4],[1.1,-.34],[1.1,.4],[.5,.4],[.44,-.02]],210,-150,2.2],[[[-.2,-.36],[.05,-.36],[.36,-.3],[.44,-.02],[.5,.4],[-.2,.4]],-90,-190,-2.8]];
 function finBreak0(e,glow){return(c,L,H)=>{for(const [P,vx,vy,w] of FPIECES){c.save();if(e>0){c.translate(vx*e,vy*e+520*e*e);c.translate(.5*L,-.4*H);c.rotate(w*e);c.translate(-.5*L,.4*H);c.globalAlpha=1-S01(e,1.5,.5)}const pa=PP(P.map(q=>[q[0]*L,q[1]*H]));c.save();c.clip(pa);if(e>0)c.clip(PP(VANE.map(([u,v])=>[u*L,v*H])));vane(c,L,H,{deep:e>0?0:40,eye:e>0?0:1});if(glow>0){c.globalAlpha*=glow;c.globalCompositeOperation='source-atop';c.restore();c.save();c.clip(pa);const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.clip(f);c.fillStyle='rgba(255,196,96,'+.42*glow+')';c.fillRect(-L,-2*H,4*L,4*H)}c.restore();if(glow>.3||e>0){const f=PP(VANE.map(([u,v])=>[u*L,v*H]));c.save();c.clip(f);c.strokeStyle='rgba(255,251,234,'+Math.min(1,glow+.4)+')';c.lineWidth=2.6;c.stroke(pa);c.restore()}c.restore()}}}
-const FOU=LB.foudre.make('255,232,170');GC4.lie({W_,sPt,chips,spray,V4});
+GC4.lie({W_,sPt,chips,spray,V4});
 /* le ponton : entier, bout arraché (dernier contre avant la lune), brisé en deux (sa mort) ; NV.pe : secondes depuis la cassure */
 function ponton(sg,t){const G=S.g3,C=sg.contre,K=GC4_T.ponton;NV.pont=0;NV.pe=99;
   if(sg.draw===FIN3.scene){const e=t-K.brise;NV.pont=e<0?1:2;if(e>=0)NV.pe=e}
@@ -163,23 +165,32 @@ function ponton(sg,t){const G=S.g3,C=sg.contre,K=GC4_T.ponton;NV.pont=0;NV.pe=99
   else if(G.part===3)NV.pont=1;
   else if(C&&C.k==='eclat'&&t>=C.t+K.bout){NV.pont=1;NV.pe=t-C.t-K.bout}}
 function world0(sg){wReset();if(sg.w==='adv'){W_.adv=1;W_.moon=0;W_.dark=.22}}
-function render(c,sg,t,T){TTG=T;BLT=t;
+/* quel contre porté par l'esprit, depuis quand : le tour en cours, sinon celui qui finit de s'effacer (S.g3.cf) ; sa mort continue le dernier coup */
+CF4.QUEL.p3=T=>{const G=S.g3,sg=G.sg,t=T-G.t0;if(!sg)return null;if(sg.draw)return sg.draw===FIN3.scene?['fin',CF4.finTH+t]:null;
+  const C=sg.contre;if(C&&C.k!=='rate'&&t>C.t){const k=C.k==='eclat'?'lune':C.k==='fin'?'fin':sg.rage&&CF4_T.rage[sg.script];if(k)return[k,t-C.t]}
+  return G.cf&&!G.passage&&T-G.cf.t0<CF4_T.fin.blanc+CF4_T.efface?[G.cf.k,T-G.cf.t0]:null};
+function render(c,sg,t,T){CF4.maj(T);const C=sg.contre;
+  /* le dernier coup : tout ce qui suit lit le temps ralenti */if(C&&C.k==='fin'&&t>C.t){const q=sg.lent||(sg.lent=Object.create(sg));q.th=vth(sg);return peintTour(c,q,C.t+CF4.finU(t-C.t),T)}
+  peintTour(c,sg,t,T)}
+function peintTour(c,sg,t,T){TTG=T;BLT=t;
   world(sg);GC4.pose3(sg,t);ponton(sg,t);SCN4.suis(sg.w,sg.walk?'e3':null,t,T);if(sg.draw){sg.draw(c,t,T);return}
-  const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced();
+  const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced(),F4=arch?null:CF4[CF4.k],bl4=F4&&CF4.k.startsWith('blanc'),fin4=F4&&CF4.k==='fin';
   let dk=0;if(R&&R.dark){dk=R.dark*ez(S01(t,.3,1.2))*(1-ez(S01(t,Th+.5,1.2)));W_.dark=Math.max(W_.dark,dk)}
   if(sg.script==='ult2'){W_.bites=sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0);W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
-  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;W_.td=null;if(Rq){NV.vie(Rq,sg,t,T);GC4.requin(Rq,sg,t,()=>NV.encaisse(Rq,sg,t))}VTX4.secoue(Rq,sg,t);
+  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;W_.td=null;if(Rq){NV.vie(Rq,sg,t,T);GC4.requin(Rq,sg,t,()=>NV.encaisse(Rq,sg,t));if(F4&&F4.charge)F4.charge(Rq,CF4.u)}VTX4.secoue(Rq,sg,t);
   /* caméra et secousses ; le premier plan suit la caméra, plus vite que le décor (LUX.premier) */
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   if(fixe)sh=0;else sh=Math.max(sh,NV.sec(sg,t),GC4.on?GC4.sec(GC4.k,GC4.u):0);
   c.save();if(!SCN4.cam(c)){TF.cam(c,430,300,fixe);if(!arch)NV.cam(c,sg,t,T)}if(!fixe)sh+=S.shake*.35;if(sh>0&&LB.access.get('shake'))c.translate(Math.sin(T*91)*sh,Math.cos(T*73)*sh*.6);
   if(arch)roomBack(c,T);else{voidBack(c,T);NV.fond(c,sg,t,T,Rq);if(GC4.on)GC4[GC4.k].astre(c,GC4.u,T)}
   if(R&&R.back)R.back(c,t,T,sg);
-  if(sg.script==='ult3'){const p=sg.beats.reduce((s,b)=>s+ez(S01(t,b.t-.1,.35)),0)/sg.beats.length,o=1-ez(S01(t,Th+.05,.7));couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,touche&&t>Th)}
+  if(sg.script==='ult3'){const p=sg.beats.reduce((s,b)=>s+ez(S01(t,b.t-.1,.35)),0)/sg.beats.length,o=1-ez(S01(t,Th+.05,.7));couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,touche&&t>Th);/* le ciel de papier se dore avec lui, plaie après plaie */const or=CF4.finOr();if(or>0&&t<=Th){c.save();c.globalAlpha*=or;couvercle(c,(.16*ez(S01(t,.3,1.2))+.84*p)*o,T,true);c.restore()}}
+  if(bl4||fin4)F4.derriere(c,CF4.u);
   const X={T,S:Rq,R:H,wo:{lx:VX+60,ly:HY-140},back:[],front:[],books:[],mir:0},wo=X.wo;if(v.flip===1&&!v.opt.dx){const up=v.pose==='idle'?0:v.pose==='raise'?v.k*26:26;wo.ly-=up}
   const wave=R&&R.wave;
   if(Rq&&(Rq.beh||wave)&&!wave)drawShark(c,Rq,T);
   if(wave)vagueLame(c,t,T,sg);if(Rq&&Rq.beh&&wave)drawShark(c,Rq,T);
+  if(fin4)F4.mer(c);
   if(!arch){isle4(c,T);snow(c,T,.35)}
   for(const b of sg.beats)ARMS.sign(c,b,t,sg);
   /* sorts : ce qui passe derrière le Veilleur se dessine ici ou, s'il passe devant le boss, s'empile dans back ; le reste dans front */
@@ -187,7 +198,7 @@ function render(c,sg,t,T){TTG=T;BLT=t;
   for(const b of sg.beats)if(ARMS[b.k]){const F=X.front;X.front=[];RATE=b.res==='rate';ARMS[b.k](c,b,t,X,sg);RATE=false;const N=X.front,r=b.res==='rate';X.front=F;if(N.length)F.push(()=>{RATE=r;for(const f of N)f();RATE=false})}
   if(Rq){for(const q of X.books){flatBook(c,q[0],q[1],q[2],q[3],T,false)}
     if(X.mir>0&&!(Rq.clipL===MF))standPage(c,MF,X.mir,T);if(X.mir>0&&Rq.clipL===MF)standPage(c,MF,X.mir,T);
-    if(!Rq.beh){if(sg.script==='ventre')rayons(c,Rq,T,ez(S01(t,.6,1))*(1-S01(t,Th,.3)));if(C&&C.k==='fin'){Rq.fin=0;Rq.finFx=finBreak(t-Th,ez(S01(t,C.t+.7,Th-C.t-.75)))}NV.derriere(c,sg,t);GC4.on?GC4[GC4.k].corps(c,g=>NV.dessine(g,Rq,T),GC4.u,Rq,T):NV.dessine(c,Rq,T)}
+    if(!Rq.beh){if(sg.script==='ventre')rayons(c,Rq,T,ez(S01(t,.6,1))*(1-S01(t,Th,.3)));if(C&&C.k==='fin'){Rq.fin=0;Rq.finFx=finBreak(t-Th,ez(S01(t,C.t+.7,Th-C.t-.75)))}NV.derriere(c,sg,t);const nu=g=>NV.dessine(g,Rq,T);if(fin4&&GC4.on)F4.eau(c,CF4.u,()=>GC4.fin.corps(c,nu,GC4.u,Rq,T));else if(GC4.on)GC4[GC4.k].corps(c,nu,GC4.u,Rq,T);else if(bl4&&F4.corps_)F4.corps_(c,nu,CF4.u);else nu(c)}
     BLW.scene(c,sg,t,T);
     for(const q of X.books)flatBook(c,q[0],q[1],q[2],q[3],T,true)}
   for(const f of X.back)f();const feu=touche&&C.k==='brasier'&&t>C.t;if(feu)TOUR3.brasier(c,S01(t,C.t,Th-C.t),t-Th,T,sPt(Rq,T,.45,0),true);
@@ -205,8 +216,8 @@ function render(c,sg,t,T){TTG=T;BLT=t;
     if(k==='meche')NS3.meche(c,u,e,T);if(k==='oiseau')NS3.oiseau(c,u,e,T);if(k==='rature')NS3.rature(c,u,e,T,wo);if(k==='delie')NS3.delie(c,u,e,T,wo,[H.x,H.y],t);
     if(k==='colonne')NS3.colonne(c,u,e,T,B2[0],B2[1],e<0?sPt(Rq,T,.42,.7):[540,266]);if(k==='couture')NS3.couture(c,u,e,T,Rq,wo);if(k==='comete')NS3.comete(c,u,e,T,wo,e<0?sPt(Rq,T,.1,-.3):[446,176]);if(k==='livre')cLivre(c,u,e,T,bd);
     if(k==='pages')NS3.pages(c,u,e,T,bd,wo);if(k==='hamecon')NS3.hamecon(c,u,e,T,gueule2(Rq,T),wo);if(feu)TOUR3.brasier(c,u,e,T,bd,false);if(k==='const')NS3.constell(c,u,e,T,bd,wo);
-    if(k==='foudre'){const P=arch?[H.x,H.y]:bd,tt=t-C.t;if(tt<K.hit[k]+1.5){FOU.charge(c,tt,[wo.lx,wo.ly],1.2);FOU.foudre(c,tt,K.hit[k],P,false,HY+4)}}
     if(GC4.on)GC4[GC4.k].devant(c,GC4.u,T,[wo.lx,wo.ly],Rq)}
+  if(bl4&&Rq){const a=CF4.o.fondu(CF4.u,CF4_T.fin.blanc);if(a>0){c.save();c.globalAlpha*=a;F4.devant(c,CF4.u,[wo.lx,wo.ly],o=>sPt(Rq,T,...o.b),T);c.restore()}}
   LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);const vol=arch?0:NV.devant(c,sg,t,T,Rq);
   c.restore();
   if(arch)roomFront(c,T);else{voidFront(c,T);NV.bas(c,sg);if(vol>0)NV.vol(c,T,Math.min(1,vol),-560,90,16,3)}
