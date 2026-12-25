@@ -33,7 +33,7 @@ js/70-texts.js
 js/74-flow.js
 js/80-cine.js
 js/82-spectacle.js
-js/83-p1-entree.js
-js/84-p1-fin.js
+js/83-entree-p1.js
+js/84-fin-p1.js
 js/96-loop.js
 page/end.html
