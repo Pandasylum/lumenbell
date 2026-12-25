@@ -20,5 +20,5 @@ T={'1':'Chapitre VI · Phase I · Le Doyen','2':'Chapitre VI · Phase II · Le R
 # un seul dessin de chaîne pour les scènes et les sorts (Kevin, 25 déc., 11 h 10 : « elles ressortent trop »)
 sys.dont_write_bytecode=True;sys.path.insert(0,str(E));import chaine6;js=chaine6.poser(js)
 # le Roi garde les blessures du Doyen, même dessin pour les scènes et les sorts
-sys.path.insert(0,str(H));import memoire6;js=memoire6.poser(js)
+sys.path.insert(0,str(H));import memoire6,selle6;js=selle6.poser(memoire6.poser(js))
 out.write_text(rd(H/'page.html').replace('/*TITRE*/',T).replace('/*PV*/',rd(H/f'pv{n}.html')).replace('/*FONTS*/',rd(R/'build/fonts.css')).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)

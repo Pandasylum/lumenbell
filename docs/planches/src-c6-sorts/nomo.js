@@ -20,14 +20,15 @@ function draw(c,P,t,o){o=o||{};const G=geo(P,t),{b,L}=G,bl=o.bl||0,Q=NO.Q,bt=Mat
   membre(c,Q.patte2,[-34,-184+b*.4],ft(f0,P.fx,P.fy,[-96,-74+6*bt]),pl(P.fy));
   /* il respire : la cage se gonfle, le ventre descend */{const g=1+.016*Math.sin(t*1.05)+.02*(P.sg||0);c.save();c.translate(20,-236+b);c.scale(1,g);c.translate(-20,236);pose(c,DN.Q.corps);c.restore()}if(bl){c.save();c.translate(120,-166+b);BL.ouverte(c,Q.flanc,t);c.restore()}
   ar(DN.HA,184,P.kx,P.ky,0,[214,-22-5*bt]);
-  NO.aile(c,[104,-226+b],{t:t+.3,a:-.72+.1*Math.sin(t*1.4-.25)*(1-v)+P.a1+(bl?.2:0),k:1,dech:.35,vn:1,tp:P.a1*.35+(bl?.12:0),B:[222,-186+b],...(bl?{cas:{1:.46},trou:1}:0)});
+  /* le cavalier garde son aplomb quand la bête se cabre. Sa cape tombe derrière lui, sur la croupe : l'aile proche passe devant elle */const cav=f=>{const o_=[36,-262+b];c.save();c.translate(...o_);c.rotate(P.cav||0);c.translate(-o_[0],-o_[1]);f();c.restore()};if(!o.sansL)cav(()=>MO.capeLie(c,36,-262+b,t,.95,bl));
+  NO.aile(c,[104,-226+b],{t:t+.3,a:-.72+.1*Math.sin(t*1.4-.25)*(1-v)+P.a1+(bl?.2:0),k:1,dech:.35,vn:1,tp:P.a1*.35+(bl?.12:0),B:[222,-186+b],...(bl?{cas:{1:.46},trou:1}:0)});/* l'attache de l'aile : les écailles du dos montent sur l'os, elles roulent avec lui */{c.save();c.translate(104,-226+b);c.rotate(.82*(-.72+P.a1+(bl?.2:0))+.08*Math.sin(t*1.4-.25)*(1-v)-.06);pose(c,DN.Q.racine);c.restore()}
   if(o.cav)o.cav(c,b);const H=L(...G.H);
   const cl2=()=>{const d=Math.hypot(H[0]+18,H[1]+186),k=P.k*lp(1,.25,cl((d-210)/190)),C=[[-18,-186+b],[-108+30*(1-k),-196+b-10*(1-k)],[H[0]+126*k+40*(1-k),H[1]-66*k],[H[0]+18*Math.cos(P.ha-P.ro),H[1]+6+18*Math.sin(P.ha-P.ro)]];return C},C=cl2();G.L=C.map(p=>G.W(...p));
   /* l'omoplate glisse avec la patte, la patte sort de dessous */{const F=ft(n0,P.nx,P.ny,[-34,-62-6*bt]),av=Math.max(-1,Math.min(1,(F[0]-24)/90));membre(c,Q.patte,[38+4*av,-178+b*.4],F,pl(P.ny));pose(c,DN.Q.epaule,40+9*av,-186+b*.6-4*Math.abs(av),-.16*av+.02*Math.sin(t*1.05))}
   NO.echine(c,C,11,52,27,{v:.36,cr:1,nu:bl&&[3,4,5]});if(bl){const p=bz(C,.4),q=bz(C,.44);c.save();c.translate(...p);c.rotate(Math.atan2(q[1]-p[1],q[0]-p[0]));BL.ouverte(c,Q.nuque,t,{ph:.6});c.restore()}
   c.save();c.translate(...bz(C,.2));c.rotate(.25);NO.plaie(c);c.restore();
   const q=bz(C,.52),col=[q[0]+38,q[1]+8];chaine(c,[[q[0]-40,q[1]-8],[q[0]-26,q[1]+22],[q[0]+20,q[1]+30],[q[0]+42,q[1]+2]],8,9,.5);VH.anneau(c,q[0]-6,q[1]+40+2*Math.sin(t),17,.1*bt);
-  /* le cavalier garde son aplomb quand la bête se cabre ; sa main reste à la chaîne */if(!o.sansL){const e=P.cav||0,o_=[36,-262+b],u=col[0]-o_[0],w=col[1]-o_[1];c.save();c.translate(...o_);c.rotate(e);c.translate(-o_[0],-o_[1]);MO.lie(c,36,-262+b,t,.95,[o_[0]+u*Math.cos(e)+w*Math.sin(e),o_[1]-u*Math.sin(e)+w*Math.cos(e)],bl);c.restore()}G.lie=G.W(36,-330);G.col=G.W(...col);
+  /* sa main reste à la chaîne */if(!o.sansL){const e=P.cav||0,o_=[36,-262+b],u=col[0]-o_[0],w=col[1]-o_[1];cav(()=>MO.lie(c,36,-262+b,t,.95,[o_[0]+u*Math.cos(e)+w*Math.sin(e),o_[1]-u*Math.sin(e)+w*Math.cos(e)],bl,{sansCape:1}))}G.lie=G.W(36,-330);G.col=G.W(...col);
   NO.face(c,H,P.ha-P.ro,1.05,t,{g:P.g,oe:P.oe,bl});c.restore();return G}
 /* à terre : le corps reste couché, seuls le cou et la tête obéissent encore. x, tête (hx, hy, ha), gueule, œil */
 const RS_={x:882,hx:-201,hy:-31,ha:.03,g:.08,oe:.55,q:0};

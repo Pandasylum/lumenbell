@@ -15,6 +15,8 @@ const corps=()=>cale(420,290,115,280,c=>{NO.plaques(c,[...DOS,...VEN.slice().rev
   /* le jour tombe sur le dos, le bas du flanc rentre dans l'ombre */c.save();c.globalCompositeOperation='source-atop';const g=c.createLinearGradient(20,-262,60,-60);g.addColorStop(0,'rgba(176,182,238,.2)');g.addColorStop(.3,'rgba(120,120,190,.05)');g.addColorStop(.62,'rgba(6,4,14,.3)');g.addColorStop(1,'rgba(6,4,14,.5)');c.fillStyle=g;c.fillRect(-115,-280,420,290);c.restore();reflet(c,VEN.map(p=>[p[0],p[1]+3]),7,.35)},2);
 /* l'épaule : une masse de muscle sous les écailles, qui avance et recule avec la patte. Origine à l'articulation */
 const epaule=()=>cale(170,180,80,100,c=>NO.plaques(c,[[-52,-46],[-20,-82],[22,-78],[56,-44],[60,8],[38,54],[-10,58],[-50,28],[-62,-8]],[-66,-88,132,152],23,1.35,(x,y)=>.62-.0036*(y+70)-.0018*(x+50),71),2);
+/* racine de l'aile proche, couchée le long de l'os (+x) : large sur le dos, elle s'affine jusqu'à disparaître sous lui */
+const racine=()=>cale(170,130,80,65,c=>NO.plaques(c,[[-64,2],[-44,-22],[-8,-25],[30,-20],[62,-13],[74,-2],[56,12],[24,20],[-4,36],[-38,42],[-62,26]],[-70,-32,152,82],25,.42,(x,y)=>.47-.0052*(y+22)-.0008*Math.abs(x),53),2);
 /* cuisse et jambe, cuites couchées de l'articulation (0,0) vers (L,0). Le côté +y regarde la lumière */
 const cuisse=far=>cale(230,170,80,85,c=>{NO.plaques(c,[[-60,-26],[-34,-62],[14,-62],[58,-36],[94,-19],[98,14],[62,34],[16,62],[-36,60],[-64,22]],[-70,-68,175,136],24,.3,(x,y)=>.33+.0046*y-.0009*x,far?83:81);terni(c,far,-80,-85,230,170)},2);
 const jambe=far=>cale(140,90,34,45,c=>{NO.plaques(c,[[-20,-22],[22,-27],[78,-14],[84,11],[40,25],[-12,24]],[-26,-32,116,62],18,.4,(x,y)=>.27+.006*y,far?87:85);terni(c,far,-34,-45,140,90)},2);
@@ -34,5 +36,5 @@ function face(c,p,a,s,t,o){const g=o.g||0,N=NO.Q;if(g<=.12||N.mach===RIEN)return
   K6.lueur(c,-34,24,44*g,.75*g);pose(c,N.mach,-6,20,-w);c.restore();
   /* la tête est celle de src-c6-persos ; sa mâchoire est déjà posée, on la lui retire le temps du tracé */const M=N.mach;N.mach=RIEN;face0(c,p,a,s,t,{...o,g:0});N.mach=M}
 let face0,RIEN;
-function init(){if(Q.corps)return;if(!face0){face0=NO.face;NO.face=face;RIEN=cale(2,2,0,0,()=>{})}Q.corps=corps();Q.epaule=epaule();for(const [f,k] of [[0,''],[1,2]]){Q['cuisse'+k]=cuisse(f);Q['jambe'+k]=jambe(f);Q['canon'+k]=canon(f);Q['rotule'+k]=rotule(f);Q['pied'+k]=pied(f)}}
+function init(){if(Q.corps)return;if(!face0){face0=NO.face;NO.face=face;RIEN=cale(2,2,0,0,()=>{})}Q.corps=corps();Q.epaule=epaule();Q.racine=racine();for(const [f,k] of [[0,''],[1,2]]){Q['cuisse'+k]=cuisse(f);Q['jambe'+k]=jambe(f);Q['canon'+k]=canon(f);Q['rotule'+k]=rotule(f);Q['pied'+k]=pied(f)}}
 return{Q,init,arriere,HA:[226,-150],HL:[182,-158]}})();
