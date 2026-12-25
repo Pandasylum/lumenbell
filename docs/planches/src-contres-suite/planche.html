@@ -17,7 +17,7 @@ button{background:#23262e;color:#eeebe6;border:1px solid #3b3f49;border-radius:4
 <div id="b"><div id="tl" role="slider" aria-label="Instant" tabindex="0"><div><i></i></div></div><div id="d"><div class="r" id="vu"></div><div class="r" id="ge"></div><p id="ph"></p>
 <div class="r"><span class="r" id="bo" style="margin:0"></span><span class="sep"></span><button data-m="a">Avant</button><button data-m="b" class="on">Après</button><button data-m="p">Pause</button><button data-m="l">Ralenti</button><span id="ps"></span></div></div></div>
 <script>
-const PAGES={1:"@@1@@",2:"@@2@@",6:"@@6@@",7:"@@7@@"};
+const PAGES={1:"@@1@@",2:"@@2@@",6:"@@6@@",7:"@@7@@",8:"@@8@@",9:"@@9@@"};
 /* gestes : [début, fin, nom, or = la lumière du Veilleur] */
 const SC=[
 {n:6,k:'pu',avl:6,nom:'C1, pont, ultime',av:[[0,.6,'La lanterne se charge',1],[.6,1.12,'Le rayon le touche',1],[1.74,2.5,'À genoux'],[2.52,3.2,'Il prend sa masse'],[3.2,3.4,'Il frappe le pont'],[3.4,5.4,'Le pont cède']],
@@ -62,6 +62,18 @@ const SC=[
 {n:7,k:'cerf',nom:'C3, Cerf, ultime',pa:"Le contre d'aujourd'hui, dans le jeu.",av:[[0,.9,'La cloche s\'éveille',1],[.9,1.9,'Trois coups'],[1.9,13.2,'Sa fin']],
  ge:[[0,.4,'L\'esprit se dresse',1],[.4,.8,'Il bande son arc',1],[.8,1.17,'Elle entre et ressort en feu'],[1.17,1.62,'Il se cabre, la deuxième'],[1.62,2.4,'La troisième l\'embrase'],[2.4,2.9,'L\'esprit s\'efface',1],[2.9,13.2,'Sa fin, la forêt brûle derrière lui']],
  ph:"Trois flèches entrent par le poitrail, brûlent dans sa cage de bois et ressortent derrière. Il recule sur ses sabots à chaque coup, puis s'embrase. Deux grands arbres tombent et la tour perd ses pierres."},
+{n:8,k:'freres',nom:'C4, Frères, ultime',pa:"Le contre d'aujourd'hui, dans le jeu.",av:[[0,.2,'Il lève sa lanterne',1],[.2,.9,'Le feu rallume la sienne'],[.9,11,'Sa fin']],
+ ge:[[0,.4,'L\'esprit se dresse',1],[.4,.84,'Il tire sa lame de soleil',1],[.84,1.2,'La glace de son dos saute'],[1.2,1.4,'Il relève la lame',1],[1.4,2.2,'Sa lanterne de glace cède, le sol se fend'],[2.2,2.9,'L\'esprit s\'efface',1],[2.9,11,'Sa fin, il tend la main']],
+ ph:"Une lame de soleil. Elle fauche la glace de son dos, puis revient briser sa lanterne et ouvre la neige d'un bout à l'autre. Lui reste entier : on tranche le gel, pas le Frère."},
+{n:8,k:'forge',nom:'C4, Sentinelle, ultime',pa:"Le contre d'aujourd'hui, dans le jeu.",av:[[0,.7,'Elle est ouverte',1],[.7,1.6,'L\'armure chauffe'],[1.6,3,'Elle éclate'],[3,8.4,'Sa fin']],
+ ge:[[0,.6,'L\'esprit prend le soleil dans son bouclier',1],[.6,1.35,'Il chauffe l\'armure au rouge',1],[1.35,2.3,'Il la défonce'],[2.3,3,'L\'esprit s\'efface',1],[3,8.4,'Sa fin, trouée de part en part']],
+ ph:"Un bouclier de soleil. Il chauffe l'armure au rouge, puis entre dans la poitrine et crève le dos. On voit la salle à travers le trou, et il reste jusqu'à sa mort."},
+{n:9,k:'lune',nom:'C4, Grand Blanc, la lune',pa:"Le contre d'aujourd'hui, dans le jeu.",av:[[0,.7,'La lumière part',1],[.7,1.4,'La lune chauffe'],[1.4,3.4,'Il est frappé'],[3.4,19.1,'Il replonge']],
+ ge:[[0,.7,'L\'esprit se dresse',1],[.7,1.37,'Il arme son harpon',1],[1.37,2.3,'Le harpon se plante dans son dos'],[2.3,3,'L\'esprit s\'efface',1],[3,19.1,'Il replonge']],
+ ph:"Un harpon de soleil, lancé à pleine force. Il se plante dans son échine et y reste, là où s'ouvre sa plaie."},
+{n:9,k:'fin',nom:'C4, Grand Blanc, dernier coup',pa:"Le contre d'aujourd'hui, dans le jeu.",av:[[0,.45,'Il ouvre la gueule',1],[.45,1.3,'La flamme entre'],[1.3,3,'Il brûle du dedans'],[3,20.6,'Sa fin']],
+ ge:[[0,.35,'L\'esprit tend sa lanterne',1],[.35,1.3,'Il l\'enfonce dans la gueule'],[1.3,3,'Il brûle du dedans'],[3,20.6,'Sa fin']],
+ ph:"L'esprit lui met sa lanterne dans la gueule, et tout le soleil entre avec. Il s'allume entre les côtes, puis éclate."},
 {n:1,k:'masse',avl:5,nom:'C1, Clocher, rage',av:[[0,.5,'La lanterne se charge',1],[.55,1,'La cloche sonne',1],[1,1.5,'Foudre'],[1.5,3,'Il plie']],
  ge:[[0,.55,'La lanterne se charge',1],[.55,.62,'La cloche sonne',1],[.62,1.12,'Elle lui arrache sa masse',1],[1.12,1.56,'Un coup à gauche'],[1.56,1.7,'Un coup à droite'],[1.7,2.3,'Elle prend tout son élan',1],[2.3,2.76,'Le coup d\'en haut'],[2.76,4.1,'Elle retombe dans son dos'],[4.1,5.1,'Il se redresse']],
  ph:"La cloche sonne et lui arrache sa masse du dos. Elle devient le battant, et lui la cloche : elle le frappe à gauche, à droite, fait un grand tour de lumière autour de lui et s'abat sur son épaule. L'épaulière cède, les dalles s'enfoncent."}];
