@@ -23,6 +23,10 @@ for(const n of ['arc','chaine','toits','ruine'])une("  mk('"+n+"',","  if(V."+n+
 une('return{H2,ez,S01,nuage','return{LC,H2,ez,S01,nuage');
 // la brèche derrière eux ne bouge presque pas : elle passe par le calque de fond_ (c6_films_prep.js)
 une("()=>P6.breche(c,t*.4,","c=>P6.breche(c,t*.4,",3);une("const abime=(c,n,f,d,t)=>{const q=lieu(n);q.peint(c,f);q.traces(c,d,t)}","const abime=(c,n,f,d,t)=>fond_(c,t,c=>{const q=lieu(n);q.peint(c,()=>f(c));q.traces(c,d,t)})");
+
+// le rempart en deux temps, pour le menu : arriere = ce qui est derrière le parapet, avant = le parapet et ce qui est devant
+une("D6.rempart(c,t,{...o,fond:c=>{loin(c,14,F.s0)","const fond_r=c=>{loin(c,14,F.s0)");une("if(o.vide)o.vide(c)}})}","if(o.vide)o.vide(c)};if(o.arriere)fond_r(c);else D6.rempart(c,t,{...o,fond:o.avant?()=>{}:fond_r})}");
+src=src.replace(/lanternCol:'#ffe066'/g,'lanternCol:LB.BRAND.lantern');
 // la rue se cuit maison par maison, une par image
 une("const init=()=>{K6.R.pc6=","const init=function*(){K6.R.pc6=");une("M=[...GA.map((_,i)=>cuit(G,i,1)),...DR.map((_,i)=>cuit(D,i,0))].sort(","const N_=[];for(const [T_,L,g] of [[G,GA,1],[D,DR,0]])for(let i=0;i<L.length;i++){N_.push(cuit(T_,i,g));yield}M=N_.sort(");
 const AST=()=>acorn.parse('(()=>{'+src+'})()',{ecmaVersion:2022}).body[0].expression.callee.body.body,o6=6;

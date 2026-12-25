@@ -61,7 +61,7 @@ function tunnel(c,t,o){o=o||{};const ph=o.ph==null?t*.07:o.ph,w=o.w==null?t*.16:
 function porte(c,t,o){o=o||{};const p=o.pu==null?pulse(t):o.pu;
   D6.porte(c,t,{...o,pu:p,sansF:1,fond:c=>{met(c,F.q0);{const l=o.lune||[...LP,1],R=140*l[2];LB.vol&&c.drawImage(Q.lune,l[0]-R,l[1]-R,2*R,2*R)};aurore(c,t,{x0:-190,x1:560,y:262,h:190,k:o.au==null?.75:o.au,trou:o.trou,s:1});{met(c,F.qn,Math.sin(t*.05)*46);D6.vols(c,t,300,150,5,1)};met(c,F.q1);brume(c,366,60,.3,t*11,'190,140,215',3);{D6.CH.forEach(([x,y],s)=>{for(let i=0;i<8;i++){const u=(t*.07+i/8+s*.3)%1;LB.da.glow(c,x+Math.sin(u*5+s+t*.3)*8*u+u*26,y-u*90,5+u*20,'225,185,220',.3*Math.sin(PI*u))}})}brume(c,400,34,.3,-t*15,'150,110,200',6)}})}
 function force(c,t,k,o){if(k<=.01)return;o=o||{};const FX_=[-76,-52,-27,0,27,51,76];for(let i=0;i<7;i++){const x=PX+FX_[i],s=o.ombre==null?1:cl((Math.abs((FX_[i]/90)-o.ombre)-.16)*4),a=k*s*(i===3?1:.62)*(.85+.15*Math.sin(t*7+i*2));if(a<.02)continue;const w=i===3?5:2.4,d=FX_[i]*2.6;rai(c,[[x-w,60+Math.abs(i-3)*34],[x+w,60+Math.abs(i-3)*34],[x+d+w*13,560],[x+d-w*13,560]],a*.62,t,i===3?16:6,31+i);c.save();c.globalCompositeOperation='screen';c.fillStyle=T('lum',.86,.8*a);c.fillRect(x-w*.42,i===3?34:120+Math.abs(i-3)*20,w*.84,i===3?364:270-Math.abs(i-3)*20);c.restore()}}
-function rempart(c,t,o){o=o||{};const l=o.L||1.2,v=o.vent||1;D6.rempart(c,t,{...o,fond:c=>{loin(c,14,F.s0);plan(c,10,c=>{const [X,Y]=[LU[0]+(o.Lx||0),LU[1]+(o.Ly||0)];LB.da.glow(c,X,Y,330*l,'214,170,232',.42);c.drawImage(Q.luneR,X-200*l,Y-200*l,400*l,400*l)});plan(c,7,c=>{aurore(c,t,{x0:-190,x1:430,y:250,h:170,k:o.au==null?.6:o.au,trou:o.trou,s:4});met(c,F.rA,((t*7*v)%90)-45);D6.vols(c,t,430,130,6,1.1)});plan(c,4.5,c=>met(c,F.rB,Math.sin(t*.09*v+1)*60));met(c,F.s1);plan(c,2.6,c=>brume(c,352,54,.34,t*14*v,'232,170,205',4));met(c,F.s2);{const p=pulse(t);lueur(c,64,158,120,.8*p*(o.phare==null?1:o.phare));lueur(c,64,160,40,.8*p*(o.phare==null?1:o.phare))}plan(c,1.5,c=>brume(c,392,40,.26,-t*18*v,'190,140,215',8));if(o.vide)o.vide(c)}})}
+function rempart(c,t,o){o=o||{};const l=o.L||1.2,v=o.vent||1;const fond_r=c=>{loin(c,14,F.s0);plan(c,10,c=>{const [X,Y]=[LU[0]+(o.Lx||0),LU[1]+(o.Ly||0)];LB.da.glow(c,X,Y,330*l,'214,170,232',.42);c.drawImage(Q.luneR,X-200*l,Y-200*l,400*l,400*l)});plan(c,7,c=>{aurore(c,t,{x0:-190,x1:430,y:250,h:170,k:o.au==null?.6:o.au,trou:o.trou,s:4});met(c,F.rA,((t*7*v)%90)-45);D6.vols(c,t,430,130,6,1.1)});plan(c,4.5,c=>met(c,F.rB,Math.sin(t*.09*v+1)*60));met(c,F.s1);plan(c,2.6,c=>brume(c,352,54,.34,t*14*v,'232,170,205',4));met(c,F.s2);{const p=pulse(t);lueur(c,64,158,120,.8*p*(o.phare==null?1:o.phare));lueur(c,64,160,40,.8*p*(o.phare==null?1:o.phare))}plan(c,1.5,c=>brume(c,392,40,.26,-t*18*v,'190,140,215',8));if(o.vide)o.vide(c)};if(o.arriere)fond_r(c);else D6.rempart(c,t,{...o,fond:o.avant?()=>{}:fond_r})}
 function breche(c,t,o){o=o||{};if(V.M)V.f=[BX,BY];D6.breche(c,t,{...o,/* clos : la fente noire s'est refermée, le ciel tourne encore */...(o.clos?{k:.001}:{}),orb:0,plan,flot:1,fond:c=>{plan(c,5,c=>tunnel(c,t,o));plan(c,4,c=>{c.globalAlpha=.9;met(c,F.t1);brume(c,392,60,.4,t*16,'170,110,230',5)});plan(c,1.9,c=>essaim(c,t,{av:0,n:o.n||46,v:o.vit||.05,r0:60,tetes:o.tetes}))}})}
 const flou=(w,h,ox,oy,b,f)=>LB.cacheLayer(w,h,c=>{const k=c.getTransform().a;c.filter='blur('+b*k+'px)';c.translate(ox,oy);f(c)},{jet:true,k:1});
 const devant=(c,D,L,x,y,s,mir,a)=>plan(c,D,c=>{c.translate(x,y);if(a)c.rotate(a);c.scale(mir?-s:s,s);const b=Q[L];c.drawImage(b,-b._o[0],-b._o[1],b._w,b._h)});
@@ -79,7 +79,7 @@ function init(V){if(V.base){Q.aV=bande('150,84,255','232,206,255','96,40,200');Q
   if(V.toits)mk('toits',760,260,20,200,3,c=>{c.fillStyle='#070410';for(const [x,w,h] of [[0,240,120],[210,190,86],[430,280,140]]){poly(c,[[x-14,70],[x+w*.2,-h],[x+w*.82,-h-6],[x+w+14,70]],'#080512');poly(c,[[x+w*.6,-h-40],[x+w*.6+26,-h-40],[x+w*.6+26,-h+10],[x+w*.6,-h+10]],'#080512');brise(c,[[x-14,70],[x+w*.2,-h],[x+w*.82,-h-6]],T('etole',.6,.6),4)}});
   if(V.ruine)mk('ruine',460,300,10,250,3,c=>{poly(c,[[-20,60],[-20,-190],[40,-214],[70,-150],[120,-130],[150,-60],[230,-40],[270,16],[360,30],[420,60]],'#06040e');brise(c,[[-20,-190],[40,-214],[70,-150],[120,-130],[150,-60],[230,-40],[270,16],[360,30]],T('lum',.4,.55),4)});
 }
-return{raccord,cam,film,plan,ecran,aurore,rai,essaim,porte,force,rempart,breche,devant,bokeh,ombre,souffle,init,Q}})();
+return{V,raccord,cam,film,plan,ecran,aurore,rai,essaim,porte,force,rempart,breche,devant,bokeh,ombre,souffle,init,Q}})();
 const DY=(()=>{const {T,cl,ez,lp,poly,ligne,galon,cale,pose,etoffe,ruban,chaineT,lanterne,main,poing,coude,lueur,piece,P:Pa,lg}=K6,
  PI=Math.PI,
  Z={},
@@ -232,7 +232,7 @@ const S=(p,a,b)=>ez((p-a)/(b-a)),
  cam=(c,z,x,y)=>{c.translate(480,270);c.scale(z,z);c.translate(-x,-y)},
  voile=(c,col,a)=>{if(a<=0)return;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=Math.min(1,a);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()};
 const secoue=(c,t,a)=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540;c.translate(480+Math.sin(t*71)*a,270+Math.cos(t*57)*a);c.scale(z,z);c.translate(-480,-270)}};
-const veil=(c,x,y,t,pose,o)=>{c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x,y+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,y,pose||'idle',t,{id:'p',lanternCol:'#ffe066',...o})};
+const veil=(c,x,y,t,pose,o)=>{c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x,y+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,y,pose||'idle',t,{id:'p',lanternCol:LB.BRAND.lantern,...o})};
 const marche=(c,x,y,t)=>veil(c,x,y-Math.abs(Math.sin(t*4.200))*2.600,t,'walk',{k:t});
 const TX=640,
  TY=372,
@@ -445,7 +445,7 @@ const N={0:(c,p,t)=>{film(c,[[0,1,470,262],[9.4,1.46,610,236]],t,6);terres(c,t);
 20:(c,p,t)=>{film(c,[[0,1.06,430,280],[8.4,1.42,526,304]],t,4);plan(c,1.25,c=>{c.save();c.translate(480,540);c.scale(2.4,2.4);c.translate(-480,-540);met(c,D6.F.b2);c.restore()});const lx=lp(250,760,S(t,.2,7.6)),g=c.createRadialGradient(lx,190,20,lx,250,480);g.addColorStop(0,'rgba(255,206,130,.6)');g.addColorStop(1,'rgba(255,196,120,0)');c.fillStyle=g;c.fillRect(-300,-100,1600,800);chaine(c,[[-240,420],[60,300],[210,430],[436,331]],30,15,.5);anneauFer(c,560,286,122);/* le dernier maillon passe autour du fer de l'anneau */c.save();c.globalAlpha=.5;c.translate(4,7);c.strokeStyle='#05030a';c.lineWidth=15;c.lineCap='round';c.beginPath();c.moveTo(440,328);c.lineTo(478,312);c.stroke();c.restore();CH6.maille(c,460,318,-.38,28,.5,0);
   /* la lumière passe et fait courir un reflet sur le fer */const a=lp(3.7,5.9,S(t,.2,7.6));c.save();c.globalCompositeOperation='screen';for(const [q,w,al] of [[118,9,.24],[108,20,.2],[92,5,.3]]){c.strokeStyle='rgba(255,226,170,'+al+')';c.lineWidth=w;c.lineCap='round';for(let j=0;j<5;j++){c.beginPath();c.ellipse(560,286,q,q*.56,0,a-.34+j*.05,a+.34-j*.05);c.stroke()}}c.restore();
   const r=rn(3);for(let i=0;i<14;i++){const X=40+r()*860,Y=360+r()*150,s=7+r()*20;eclat(c,[[X-s,Y],[X-s*.4,Y-s*.8],[X+s*.6,Y-s*.7],[X+s,Y+s*.1],[X,Y+s*.4]],[X,Y-s*.2],.36,{ar:1.3})}D6.nuit(c,.62,lx,270,[[560,300,210,.5]]);devant(c,.5,'chaine',160,-40,1.5,0,.2);D6.poussiere(c,t,40,{vy:-.4});bokeh(c,t,14,1.3,'255,214,150',13);etalon(c,540,280,640,.66)},
-21:(c,p,t)=>{film(c,[[0,1.5,506,346],[10.4,1.03,480,270]],t,4);mondeC(c,t,0);const u=p,x=lp(470,496,u),y=lp(524,472,u),s=lp(1.05,.55,u);flaque(c,x+10,y+2,200*s,.6);c.save();c.translate(x,y-Math.abs(Math.sin(t*4))*2.5*s);c.scale(s,s);LB.drawWatcher(c,0,0,'walk',t,{id:'p',dos:1,lanternCol:'#ffe066'});c.restore();rebord(c,x+20*s,y-120*s,120*s,.4);D6.poussiere(c,t,24,{vx:1});plan(c,.72,c=>met(c,L_.c6));bokeh(c,t,9,.9,'235,214,240',14);etalon(c,500,230,740,.55)},
+21:(c,p,t)=>{film(c,[[0,1.5,506,346],[10.4,1.03,480,270]],t,4);mondeC(c,t,0);const u=p,x=lp(470,496,u),y=lp(524,472,u),s=lp(1.05,.55,u);flaque(c,x+10,y+2,200*s,.6);c.save();c.translate(x,y-Math.abs(Math.sin(t*4))*2.5*s);c.scale(s,s);LB.drawWatcher(c,0,0,'walk',t,{id:'p',dos:1,lanternCol:LB.BRAND.lantern});c.restore();rebord(c,x+20*s,y-120*s,120*s,.4);D6.poussiere(c,t,24,{vx:1});plan(c,.72,c=>met(c,L_.c6));bokeh(c,t,9,.9,'235,214,240',14);etalon(c,500,230,740,.55)},
 22:(c,p,t)=>{film(c,[[0,1.03,480,270],[8.4,2.7,520,208]],t,2);mondeC(c,t,1);plan(c,.72,c=>met(c,L_.c6));bokeh(c,t,8,.7,'235,224,250',14);etalon(c,500,230,700,.6);voile(c,'#07051a',.42*S(p,.2,1))}};
 const TAU_=PI*2;
 const mondeC=(c,t,b)=>{const q=Math.pow(.5+.5*Math.sin(t*1.7),3);plan(c,14,c=>met(c,L_.c0));plan(c,8,c=>met(c,L_.c1,Math.sin(t*.05)*60));plan(c,6,c=>{if(b){c.save();c.globalCompositeOperation='screen';LB.da.glow(c,520,196,40+190*q,'236,232,255',.2+.4*q);c.restore()}met(c,L_.c2);if(b){c.save();c.globalCompositeOperation='screen';rayons(c,520,196,[.1,.9,1.8,2.6,3.4,4.3,5.2],t,30+190*q,.34*q);LB.da.glow(c,520,196,20+70*q,'255,255,255',.3+.6*q);c.restore();c.fillStyle=`rgba(255,255,255,${.4+.6*q})`;c.beginPath();c.arc(520,196,1.8+1.2*q,0,7);c.fill()}});
@@ -454,17 +454,20 @@ const nappe=(c,y,h,s,n)=>{for(let j=0;j<3;j++)for(let i=0;i<n;i++)LB.da.banc(c,-
 const mer=(c,t,L,v,l,y)=>{met(c,L_[L],Math.sin(t*.09*v+v)*38);if(l>.02){c.save();c.globalCompositeOperation='screen';c.translate(520,y);c.scale(1,.2);LB.da.glow(c,0,0,260+420*l,'236,228,255',.62*l);c.restore()}};
 const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},
  rendL=(o,...K)=>{for(const k of K){const v=o[k];if(v){zero_(v);zero_(v.L)}delete o[k]}},
- calque=(k,f,q)=>({faire(){L_[k]=plein(f,q)},rend(){rendL(L_,k)}}),
+ serre=(o,...K)=>{for(const k of K){const L=o[k];if(L&&L.getContext&&!L._r)o[k]=D6.rogne(L)}},
+ LARGE=/^(loin|village|rue|centre|nues|cloche)/,
+ calque=(k,f,q)=>({faire(){L_[k]=plein(f,q);serre(L_,k)},rend(){rendL(L_,k)}}),
  premier=k=>({faire(){P6.init({[k]:1})},rend(){rendL(P6.Q,k)}}),
- lieu_=(n,K)=>({*faire(){D6.init(n,1);yield;P6.init({['l'+n]:1})},rend(){rendL(D6.F,...K);if(n===3){rendL(P6.Q,'an1','an2');delete LIEUX.breche}if(n===2){rendL(PS.Q,'r2','r3','rI','bas');rendL(P6.Q,'luneR')}}}),
+ lieu_=(n,K,fini)=>({*faire(){if(n===3){mur_();yield}D6.init(n,1);yield;P6.init({['l'+n]:1});fini()},rend(){rendL(D6.F,...K);if(n===3){rendL(P6.Q,'an1','an2');delete LIEUX.breche}if(n===2){rendL(PS.Q,'r2','r3','rI','bas');rendL(P6.Q,'luneR')}}}),
  PORTE_=['p0','p1','p2','p2a','pI','pJ','pK'],
+ mur_=()=>{if(!D6.F.p1){D6.init(1);rendL(D6.F,...PORTE_.filter(k=>k!=='p1'))}},
  PIECES={
   base:{faire(){P6.init({base:1})},rend(){rendL(P6.Q,'aV','aR')}},lune:premier('lune'),arc:premier('arc'),toits:premier('toits'),chaine:premier('chaine'),
-  porte:lieu_(1,[...PORTE_,'q0','qn','q1']),rempart:lieu_(2,['rI','r0','rA','rB','r2','r3','rp','rT','s0','s1','s2']),breche:lieu_(3,['b0','b1','b2','t1']),
+  porte:lieu_(1,[...PORTE_,'q0','qn','q1'],()=>{rendL(D6.F,'p0','p2');serre(D6.F,'p1','qn')}),rempart:lieu_(2,['rI','r0','rA','rB','r2','r3','rp','rT','s0','s1','s2'],()=>{const F=D6.F;rendL(F,'r0','rT','p1');serre(F,'rA','rB','rp','s1');/* le rempart ouvert se taille dans les calques entiers, qui ne servent plus ensuite */PS.rempartOuvert(document.createElement('canvas').getContext('2d'),0,{fond(){}});rendL(F,'r2','r3','rI');serre(PS.Q,'r2','r3','rI')}),breche:lieu_(3,['b0','b1','b2','t1'],()=>{rendL(D6.F,'b0','p1');serre(D6.F,'t1')}),
   /* les pans de mur tombés sont découpés dans le mur de la porte */
-  mur:{faire(){D6.init(1);rendL(D6.F,...PORTE_.filter(k=>k!=='p1'))},rend(){rendL(D6.F,'p1')}},ruine:premier('ruine'),
+  ruine:{faire(){mur_();P6.init({ruine:1})},rend(){rendL(P6.Q,'ruine')}},
   doyen:{*faire(){VH.init();yield;DY.init()},rend(){}},
-  loin0:calque('l0',c=>loin(c,0)),loin2:calque('l2',c=>loin(c,2)),loin3:calque('l3',c=>loin(c,3)),loin4:calque('l4',c=>loin(c,4)),loin4b:{faire(){L_.l4b=plein(PS.loinCasse)},rend(){rendL(L_,'l4b')}},
+  loin0:calque('l0',c=>loin(c,0)),loin2:calque('l2',c=>loin(c,2)),loin3:calque('l3',c=>loin(c,3)),loin4:calque('l4',c=>loin(c,4)),loin4b:{faire(){L_.l4b=plein(PS.loinCasse);rendL(L_,'l4');LA_.delete('loin4')},rend(){rendL(L_,'l4b')}},
   village:calque('av',c=>loinAv(c,0)),village2:calque('av2',c=>loinAv(c,1)),
   rue0:calque('r0',c=>ruelle(c,0)),rue1:calque('r1',c=>ruelle(c,1)),rue2:calque('r2',c=>ruelle(c,2)),maisons:{*faire(){yield*R6.init()},rend(){R6.rend()}},
   statue:{faire(){L_.st=statue();CEL.st=cellules(L_.st,[420,240,790,482],20,3,(x,y)=>1-(y-250)/215,[600-180,GY-200])},rend(){rendL(L_,'st');delete CEL.st}},
@@ -473,19 +476,20 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},
 const LOIN_=['base','lune','toits','loin0','loin2','loin3','loin4'],
  RUE_=['base','arc','rue0','rue1','rue2','maisons'],
  CENTRE_=[0,1,2,3,4,5,6].map(i=>'centre'+i).concat('nues1','nues2','nues3'),
- CHOIX_=['base','mur','ruine','breche','doyen'],
- BESOIN={0:[...LOIN_,'village'],1:RUE_,2:RUE_,3:[...RUE_,'doyen'],4:['base','lune','porte','doyen'],5:[...LOIN_.filter(k=>k!=='toits'),'village2'],15:CHOIX_,16:CHOIX_,17:[...LOIN_,'loin4b','village2'],18:[...CHOIX_,'statue'],19:['base','mur','ruine','rempart','chaine'],20:['base','mur','ruine','breche','chaine'],21:CENTRE_,22:CENTRE_,23:['cloche']},
+ CHOIX_=['base','breche','doyen'],
+ BESOIN={0:[...LOIN_,'village'],1:RUE_,2:RUE_,3:[...RUE_,'doyen'],4:['base','lune','porte','doyen'],5:[...LOIN_.filter(k=>k!=='toits'),'village2'],15:['ruine',...CHOIX_],16:CHOIX_,17:[...LOIN_,'loin4b','village2'],18:[...CHOIX_,'statue'],19:['base','ruine','rempart','chaine'],20:['base','breche','chaine'],21:CENTRE_,22:CENTRE_,23:['cloche']},
  LA_=new Set();
 const FOND_T={bandes:[0,.7,.8,.86,1],marge:14,zoom:.02,glisse:12,vieux:1.2},
- FD={a:null,b:null},
- calque_=(c,k)=>{const w=c.canvas.width+2*FOND_T.marge,h=c.canvas.height+2*FOND_T.marge;let o=FD[k];if(!o||o.L.width!==w||o.L.height!==h){o=FD[k]={L:document.createElement('canvas'),pret:0};o.L.width=w;o.L.height=h;o.c=o.L.getContext('2d',{alpha:false});if(LB.quality)LB.quality.attach(o.c)}return o},
- bande_=(o,i)=>{const c=o.c,h=o.L.height,y0=Math.round(FOND_T.bandes[i]*h),y1=Math.round(FOND_T.bandes[i+1]*h),M=o.M,m=FOND_T.marge;c.save();c.setTransform(1,0,0,1,0,0);c.beginPath();c.rect(0,y0,o.L.width,y1-y0);c.clip();c.setTransform(M.a,M.b,M.c,M.d,M.e+m,M.f+m);o.f(c);c.restore()},
- fond_=(c,t,f)=>{const M=c.getTransform(),T_=FOND_T,x=c.canvas.width/2,y=c.canvas.height/2;const a=calque_(c,'a'),b=calque_(c,'b');
+ FD0={a:null,b:null},
+ FM={a:null,b:null},
+ calque_=(c,k,FD)=>{const w=c.canvas.width+2*FOND_T.marge,h=c.canvas.height+2*FOND_T.marge;let o=FD[k];if(!o||o.L.width!==w||o.L.height!==h){o=FD[k]={L:document.createElement('canvas'),pret:0};o.L.width=w;o.L.height=h;o.c=o.L.getContext('2d',{alpha:false});if(LB.quality)LB.quality.attach(o.c)}return o},
+ bande_=(o,i,B)=>{const c=o.c,h=o.L.height,y0=Math.round(B[i]*h),y1=Math.round(B[i+1]*h),M=o.M,m=FOND_T.marge;c.save();c.setTransform(1,0,0,1,0,0);c.beginPath();c.rect(0,y0,o.L.width,y1-y0);c.clip();c.setTransform(M.a,M.b,M.c,M.d,M.e+m,M.f+m);const V=P6.V,G={...V};Object.assign(V,o.V);o.f(c);Object.assign(V,G);c.restore()},
+ fond_=(c,t,f,FD_,B)=>{const FD=FD_||FD0,M=c.getTransform(),T_=FOND_T,x=c.canvas.width/2,y=c.canvas.height/2;B=B||T_.bandes;const a=calque_(c,'a',FD),b=calque_(c,'b',FD);
   /* de l'image du calque à celle d'aujourd'hui */const suit=o=>M.multiply(o.M.inverse()),loin_=o=>{const D=suit(o);return Math.abs(D.a-1)>T_.zoom||Math.hypot(D.a*x+D.c*y+D.e-x,D.b*x+D.d*y+D.f-y)>T_.glisse||t<o.t||t-o.t>T_.vieux};
   if(a.pret&&!loin_(a)){c.save();c.setTransform(suit(a));c.drawImage(a.L,-T_.marge,-T_.marge);c.restore()}else f(c);
-  if(!b.f||loin_(b)){b.M=M;b.t=t;b.f=f;b.k=0}bande_(b,b.k++);if(b.k>=T_.bandes.length-1){b.pret=1;a.pret=0;a.f=b.f=null;FD.a=b;FD.b=a}},
- fondRend=()=>{for(const k of ['a','b']){if(FD[k])LB.mem.zero(FD[k].L);FD[k]=null}FD.t=null};
-const PREPARE=function*(n){LB.mem.use('films6');for(const k of BESOIN[n]){if(LA_.has(k))continue;const r=PIECES[k].faire();if(r&&r.next)yield*r;LA_.add(k);yield}},
+  if(!b.f||loin_(b)){b.M=M;/* la caméra de cet instant, décalée de la marge : les plans du lointain partent d'elle */b.V={...P6.V,M:P6.V.M&&new DOMMatrix().translate(T_.marge,T_.marge).multiply(P6.V.M)};b.t=t;b.f=f;b.k=0}bande_(b,b.k++,B);if(b.k>=B.length-1){b.pret=1;a.pret=0;a.f=b.f=null;FD.a=b;FD.b=a}},
+ fondRend=(FD=FD0)=>{for(const k of ['a','b']){if(FD[k])LB.mem.zero(FD[k].L);FD[k]=null}FD.t=null};
+const PREPARE=function*(n){LB.mem.use('films6');for(const k of BESOIN[n]){if(LA_.has(k))continue;D6.finesse(LB.coarse&&LARGE.test(k)?1.2:0);const r=PIECES[k].faire();D6.finesse();if(r&&r.next)yield*r;LA_.add(k);yield}},
  rend_=k=>{PIECES[k].rend();LA_.delete(k)},
  LIBERE=()=>{for(const k of [...LA_])rend_(k);for(const k in D6.F)rendL(D6.F,k);M6.LC.forEach(zero_);M6.LC.length=0;fondRend();for(const o of [US,LIEUX])for(const k in o)delete o[k];PLAN_=-1};
 let PLAN_=-1;
@@ -496,6 +500,7 @@ const pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;const V=new Set(BESOIN[
   const r=rn(91);for(let i=0;i<44;i++){const u=(r()+t*(.015+.03*r()))%1,x=-170+r()*1300+Math.sin(t*.6+i)*16,y=560-u*560,z=(.7+r()*1.8)*Math.sin(Math.PI*u);c.fillStyle=`rgba(244,244,255,${.75*Math.sin(Math.PI*u)})`;c.beginPath();c.arc(x,y,Math.max(.1,z),0,7);c.fill()}c.setTransform(M)};
 const MIENS=[{},{}],
  chez=f=>{const O=[D6.F,P6.Q],G=O.map((o,i)=>{const v={...o};for(const k in o)delete o[k];Object.assign(o,MIENS[i]);return v});try{f()}finally{O.forEach((o,i)=>{MIENS[i]={...o};for(const k in o)delete o[k];Object.assign(o,G[i])})}},
- MENU6={leve:44,cuit(){D6.haut(600);try{chez(()=>{D6.init(2);P6.init({base:1,l2:1})})}finally{D6.haut(540)}},rend(){for(const o of MIENS)for(const k in o)rendL(o,k)},
-  peint(c,t,vide){c.save();P6.cam(c,1,480,270+MENU6.leve,1);chez(()=>P6.rempart(c,t,{lev:0,vide}));c.restore()},bokeh:P6.bokeh};
+ MENU6={leve:44,bandes:[0,.3,.55,.8,1],cuit(){D6.haut(600);D6.finesse(LB.coarse?1.2:0);try{chez(()=>{D6.init(2);P6.init({base:1,l2:1});const F=D6.F;rendL(F,'r0','rT');serre(F,'rI','rA','rB','r2','r3','rp','s1')})}finally{D6.haut(540);D6.finesse()}},rend(){fondRend(FM);for(const o of MIENS)for(const k in o)rendL(o,k)},
+  calques:()=>[...MIENS,L_,D6.F,P6.Q,PS.Q].flatMap(o=>Object.entries(o)).map(([k,v])=>[k,v&&v.L||v]).filter(([,v])=>v&&v.getContext),
+  peint(c,t,vide){c.save();P6.cam(c,1,480,270+MENU6.leve,1);chez(()=>{fond_(c,t,c=>P6.rempart(c,t,{arriere:1}),FM,MENU6.bandes);vide();P6.rempart(c,t,{lev:0,avant:1})});c.restore()},bokeh:P6.bokeh};
 return{prepare:PREPARE,draw:DESSINE,suivre:SUIVRE,menu:MENU6}})();

@@ -268,3 +268,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 : C7, voix du Premier (deux phrases, voix n° 1) → docs/decisions/2026-12-25-c7-voix-premier.md
 - 2026-12-25 · C7 : les six fantômes et leurs géants en ombre, l'esprit blanc et les sept couleurs, dessins et mouvements validés · docs/decisions/2026-12-25-c7-fantomes.md
 - 2026-12-25 · Menus des C5, C6, C7 (C7 : salle vide, lune, fumée, sans cloche) et éléments des tours IV à VII du Hub ; Veilleur toujours posé sur la dalle · docs/decisions/2026-12-25-menus-c5-c7.md
+- 2026-12-25 · C6 dans le jeu : intro, choix final (8 s, un bouton, sans consigne), deux fins, menu sur le rempart, Épreuve de l'ombre · docs/decisions/2026-12-25-c6-films-menu-code.md

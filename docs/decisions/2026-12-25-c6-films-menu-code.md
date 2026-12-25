@@ -1,0 +1,17 @@
+# C6 dans le jeu : intro, choix, fin et menu (25 décembre 2026)
+
+Kevin : « pour cette nuit : priorité C5/C6 - tout coder et intégrer ». Rien de redessiné : cinématiques validées (`docs/planches/c6-cines.html`, PR 627) et menu validé (`docs/planches/menus-c5-c7.html`, PR 640).
+
+## Ce qui est en place
+- `chapters/ch6-the-breach/src/js/19-x-films.js` : plans 0 à 5 (intro) et 15 à 22 (choix, les deux fins, fin commune), fabriqués depuis la planche par `ACORN=<acorn> node tools/c6_films.js` ; jamais retouchés à la main. `tools/c6_films_prep.js` dit ce que chaque plan demande : chaque calque est cuit pendant le plan d'avant et rendu dès qu'il ne sert plus.
+- `80-cine.js` : durées, fenêtres des phrases (personne ne parle pendant un coup), bruits, musique. `61-menu-scene.js` : le menu. Épreuve de l'ombre / Trial by Shadow.
+- `shared/js/24-cine.js`, facultatif pour tous : `dit` (phrases à leur heure), `voix` (italique), `appui` et `st.suite` (un carton qui attend un geste et change la suite), `LB.CH_COL[7]`. Bouton de l'Épreuve élargi pour tous les chapitres.
+
+## Le choix
+Huit secondes, un seul bouton, aucune consigne. Appuyer : le Veilleur frappe et prend la lanterne (`sacrifier`). Ne rien faire : il scelle Vharos (`sceller`). `LB.choixVharos`, lu par le Chapitre VII ; revoir la fin permet de refaire le choix, le dernier compte.
+- Les 0,8 premières secondes n'écoutent pas (appui resté de la carte d'avant), ni une touche gardée, ni Échap. « Passer » n'existe pas pendant ces huit secondes.
+- Un appui pendant que Vharos parle attend la fin de sa phrase ; la lanterne s'avive un peu pour dire que c'est entendu ; le coup suit sans noir.
+
+## Écarts voulus
+- Corrections de décor des cinématiques reprises dans la brèche du jeu (battant qui flotte, blocs épais, fentes du ciel qui partent du dedans).
+- Téléphone : calques des plans larges à 1,2 pixel par unité ; fond de la brèche et lointain du menu peints par bandes, une par image.
