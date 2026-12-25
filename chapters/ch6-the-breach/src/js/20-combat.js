@@ -1,5 +1,5 @@
 /* ---------- le combat du C6 : il tient l'horloge d'un plan, juge les gestes, choisit la suite ----------
-   Un plan (19-pN-plans.js) est une fonction du temps ; ici, on dit où en est son horloge et ce que le joueur a réussi. Commun aux phases : une phase neuve apporte sa table (comme P1T) et ses plans.
+   Un plan (19-plans-pN.js) est une fonction du temps ; ici, on dit où en est son horloge et ce que le joueur a réussi. Commun aux phases : une phase neuve apporte sa table (comme P1T) et ses plans.
    S.f = { T table de la phase, p plan en cours, t0 (horloge du plan = gt - t0), file sorts à venir du combo, bl état du boss (0, 1, 2 : blessures et décor cassé), av plan d'avant qui s'éteint, k contre en cours }
    Tour du boss : ultime s'il est dû, sinon rage au seuil (LB.rageState), sinon un combo. Tout le combo arrêté : le dernier sort s'ouvre et le contre part ; un raté : il n'y a ni ouverture ni contre. Un contre par combo. */
 const TF=LB.fx.temps([[128,78],[180,140],255]);
@@ -9,9 +9,10 @@ const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const neufC=T=>({T,p:null,t0:0,file:[],bl:0,av:null,k:null,der:null,n:0,rate:false,ok:0,parf:0,vises:0,nu:0,saut:-9,cast:-9,dos:-9,mart:null,frappe:null,tr:null,fini:0});
 /* ---------- les plans : un exemplaire par sort et par état du décor, refait seulement quand il change ---------- */
 const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
-  const libere=()=>{L=new Map();pret=sc=0};LB.mem.set('plans6',{uses:['p1','p2','p3'],free:libere});
+  const libere=()=>{if(sc)C6.rend(pret);L=new Map();pret=sc=0;C6.libere()};
+  for(const n of [1,2,3])LB.mem.set('plans6-'+n,{uses:['p'+n],free(){if(pret===n)libere()}});
   const restes=(ph,bl)=>ph===1?[...(bl>0?C6.restes.porte():[]),...(bl>1?C6.restes.gardiens():[])]:[];
-  const base=ph=>{LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph;sc=0}},
+  const base=ph=>{LB.mem.use('plans6-'+ph);if(pret!==ph){if(pret)libere();C6.init(ph);pret=ph;sc=0}},
   /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
     scenes=ph=>{base(ph);if(sc!==ph){for(const _ of C6.scenes());sc=ph}},rend=ph=>{if(sc){sc=0;C6.rend(ph)}},
     avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes();sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};

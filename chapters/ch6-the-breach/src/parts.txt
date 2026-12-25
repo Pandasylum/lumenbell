@@ -9,7 +9,7 @@ js/04-sfx.js
 js/06-tables.js
 # le dessin : un seul bloc, ouvert par 10 et ferme par 19-z ; l'ordre est celui des planches ; les plans d'une phase neuve s'ajoutent juste avant 19-z
 js/10-dessin-ouvre.js
-js/11-kit4.js
+../../ch4-frostbound/src/js/08-matieres.js
 js/11-kit6.js
 js/11-chaine.js
 js/12-blessures.js
@@ -46,7 +46,7 @@ js/18-cassures.js
 js/18-elements.js
 js/18-puissance.js
 js/18-roi-2.js
-js/19-p1-plans.js
+js/19-plans-p1.js
 js/19-y-scenes.js
 js/19-z-dessin-ferme.js
 # le jeu
