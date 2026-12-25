@@ -89,6 +89,7 @@ const SON_E3=[['souffle-c1',3.2,.4],['grondement',5.3,.7],['pas-colosse',6.75,.7
 /* ---------- Phase II, fin ---------- la foudre le prend dans le dos, au-dessus de son ami. Il veut se relever ; son genou fend la salle. Puis il n'y a plus qu'une petite lanterne qui monte */
 const F2C=1.7,F2G=7.4,CAM_F2=[[0,1,480,270],[1.6,1.08,520,270],[3.0,1.02,500,270],[4.2,1.3,740,290],[5.4,1.36,720,240],[6.6,1.3,680,230],[7.36,1.44,720,300],[7.52,1,480,270],[8.6,1.06,560,290],[10.4,1.62,860,340],[13.45,1.6,850,310],/* le Veilleur les regarde, et ne lève plus rien */[13.46,2.1,215,365],[14.65,2.2,215,360],[14.66,1.22,760,250],[17.2,1.16,760,250],[19.2,1.0,480,270]];
 const sFin2=()=>{const U=pUltime2(),p=combat(pRage1b(),pRage2b(),U,pFin2b()),E={p,r:rendre2,len:19.4,sec:[],tf:temps([[F2C+2.9,0],[5.35,.75],[6.75,2.45],[7.18,3.05],[F2G,3.3],[7.55,3.31],[9.6,5.2],[14.66,10.13],[19.0,13.1]]),SEC:[[F2G,26],[F2G+.15,15],[F2G+.55,7]],cam:t=>cadre(CAM_F2,t),gr:T=>1.7*S01(T,5.4,.8)*(1-S01(T,F2G,.1))};
+  /* le vieil homme est dans le même contre-jour que le géant, qu'il soit dans ses bras ou devant lui */const m2=p.mil;p.mil=(c,t,X)=>CJ&&CJ[0]+CJ[1]>.01?contreJour(c,CJ[0],CJ[1],z=>m2.call(p,z,t,X)):m2.call(p,c,t,X);
   ultimeDe(E,U,rendre2,F2C,2.9);p.sec=[];p.len=16;pousse(E,[[F2G+.14,34]]);
   const monte=T=>ez(S01(T,14.4,3.0));
   E.cj=T=>[.3*S01(T,F2C+1,1)+.28*monte(T),S01(T,F2C+1,1)*(1-.3*monte(T))];

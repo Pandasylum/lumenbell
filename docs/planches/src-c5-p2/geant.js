@@ -277,9 +277,9 @@ function draw(c,P,t,o){o=o||{};IT=o.it||{};COU=o.cou?1:0;const bl=o.bl||0,k=o.k|
   if(fi<75)EPD(c,P,G,q,bl,e);if(fi<88)H(()=>fond(1-S(fi,58,88),()=>en(-36*dSn,Math.max(.5,cosD(ev)),()=>D(c,DZ.Q[k].col,0,b))));if(devant)tete();
   if(dos&&bl>1)for(const [x,y,w,s] of [[-6,-214,17,1],[30,-218,11,2],[-34,-220,9,3]]){const p=G.R([x,y]);coule(c,t,p[0],p[1],Math.min(190,sol(p[1])),w,s,1)}
   if(capeAv)Cape();
-  /* celui qu'il tient contre lui : devant le corps, derrière le seul avant-bras qui l'entoure. Rien d'autre ne le cache */if(o.sousMain){c.restore();o.sousMain(c,G);entrer(c,P,G)}
+  /* celui qu'il tient contre lui : devant le corps, derrière le seul avant-bras qui l'entoure. Rien d'autre ne le cache */if(o.sousMain){if(avD){DZ.hautBras(c,G.S2,G.E2,.5,0);EPD(c,P,G,q,bl,e)}c.restore();o.sousMain(c,G);entrer(c,P,G)}
   if(dv&&!avD)brasL(c,P,t,G,k);
-  if(avG){DZ.hautBras(c,G.S1,G.E1,k?.41:.52,0);EPG(c,P,G,q,bl,e,t)}if(avD){DZ.hautBras(c,G.S2,G.E2,.5,0);EPD(c,P,G,q,bl,e)}
+  if(avG){DZ.hautBras(c,G.S1,G.E1,k?.41:.52,0);EPG(c,P,G,q,bl,e,t)}if(avD&&!o.sousMain){DZ.hautBras(c,G.S2,G.E2,.5,0);EPD(c,P,G,q,bl,e)}
   if(bl>0){const w=G.ev,p=G.R([lp(118,-120,w)+P.bx,-284+P.by]);coule(c,t,p[0],p[1],Math.min(210,sol(p[1])),13,7,1)}
   if(P.bd<=.5&&!o.sansBarre&&!barD&&o.barreFond!==2)barre(c,P,t,G,o);if(avG)brasP(c,P,t,G,k);if(avD)brasL(c,P,t,G,k);
   /* soupir du heaume */if(ev<.26&&P.sf>.3){const Z=TAU/1.15,v=((t-1.5)%Z+Z)%Z/2.6;if(v<1){const m=G.R([-104+tx,-300+P.ty]);for(let i=0;i<7;i++){const w=cl(v*1.35-i*.05);if(w<=0||w>=1)continue;const X=m[0]-w*(34+i*7),Y=m[1]+i*2.4-w*i*2+w*w*10,R=(2+w*(9+i*1.3))*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),r=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${r},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${r},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}}}
