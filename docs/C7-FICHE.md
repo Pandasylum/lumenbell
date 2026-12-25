@@ -20,7 +20,7 @@ Comment lire :
 | 2 | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
 | 3 | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
 | 4 | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » |
-| 5 | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. « On peut aussi recup nos PV par arrivé de lumen. » |
+| 5 | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. « On peut aussi recup nos PV par arrivé de lumen », et même tous, « en facile c'est certain ». |
 
 ### Ce qui reste à trancher
 
@@ -389,18 +389,18 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - **La huitième ligne [DÉCIDÉ]** : sur la grande cloche sont gravés sept noms et une huitième ligne effacée, celle de l'Umbryn. C'est le grand indice du chapitre, et le huitième coup est le sien. **[PROPOSÉ]** La cloche tourne lentement pendant la partie : à chaque coup, un nom s'éclaire. Au huitième, la lumière passe sur la ligne effacée. Aucun texte ne l'explique, aucun zoom en combat. Les noms restent illisibles, comme l'anneau du Colosse.
 - **Le blanc arrive par étapes.** Chaque couleur éclate, puis reste comme une veine dans l'esprit, qui s'éclaircit. Le dôme garde ses couleurs habituelles, pour que la fatigue reste lisible.
 - **Raté** : 1 PV au Veilleur. Le fantôme attend, la couleur ne vient pas, la même attaque revient. Il faut donc réussir les huit. La pièce du décor casse au premier passage, réussi ou raté ; la reprise n'en casse pas d'autre.
-- **Chaque lumen soigne.** **[DÉCIDÉ]** « On peut aussi recup nos PV par arrivé de lumen. » **[PROPOSÉ]** 1 PV par lumen, sans dépasser le maximum : sept lumens, donc sept soins possibles. Il arrive avec la couleur, après le geste réussi. Le huitième coup n'en donne pas.
-  - Un raté par coup se rattrape toujours. On ne tombe qu'en ratant plusieurs fois le même coup, ou en ratant plus souvent qu'on ne réussit.
-  - Chances de tomber au final, en partant avec tous ses PV :
+- **Chaque lumen soigne.** **[DÉCIDÉ]** « On peut aussi recup nos PV par arrivé de lumen », « tout nos PV plutôt? (en facile c'est certain) ». **[PROPOSÉ]** Tous les PV aussi en Normal et en Difficile, à confirmer en jouant. Le soin arrive avec la couleur, après le geste réussi. Le huitième coup n'en donne pas, il ne reste rien à encaisser.
+  - Chaque coup devient une épreuve à part, commencée avec tous ses PV. On ne tombe qu'en ratant **le même coup** 6 fois de suite en Facile, 4 en Normal, 3 en Difficile.
+  - Chances de tomber sur l'ensemble du final :
 
-| Le joueur rate | Facile (6 PV) | Normal (4 PV) | Difficile (3 PV) | Normal, sans soin |
+| Le joueur rate | Facile | Normal | Difficile | Normal, sans soin |
 |---|---|---|---|---|
 | 1 essai sur 10 | presque jamais | presque jamais | 1 % | 2 % |
-| 1 essai sur 5 | presque jamais | 2 % | 7 % | 16 % |
-| 3 essais sur 10 | 1 % | 9 % | 22 % | 43 % |
-| 1 essai sur 2 | 27 % | 53 % | 71 % | 89 % |
+| 1 essai sur 5 | presque jamais | 1 % | 6 % | 16 % |
+| 3 essais sur 10 | presque jamais | 6 % | 20 % | 43 % |
+| 1 essai sur 2 | 12 % | 40 % | 66 % | 89 % |
 
-- Le final reste donc facile, mais perdable. C'est un calcul, où tous les coups se valent ; à vérifier en jouant. Rendre 2 PV n'y changerait presque rien : on serait déjà au maximum.
+- Le final est donc facile, mais perdable. C'est un calcul, où tous les coups se valent ; à vérifier en jouant.
 - **Le rythme du cinéma** : aucune coupure, aucun écran entre la partie 2, les huit coups et le choix. Gestes larges, un seul danger à la fois, une vraie respiration après chaque couleur. Aucun coup ne s'enchaîne avec le suivant avant que le joueur ait vu ce qu'il vient de gagner.
 - **Coup 8 raté** : même règle. L'attaque se lit plus longtemps que les autres : c'est une récompense, pas un piège.
 - **Facile, Normal, Difficile** (n° 19) : huit coups partout, on ne retire pas un Veilleur. Seules changent les fenêtres, la durée des tenirs, le nombre d'appuis pour marteler (4 / 6 / 8) et les PV du Veilleur (6 / 4 / 3). Pas de mécanique de plus en Difficile.
