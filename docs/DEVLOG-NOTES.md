@@ -555,3 +555,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre II : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec ce que le port lui offre : une membrure de la cale, le double de verre de la Voix, les canons d'une épave, le filet du quai, la foudre, puis l'épave entière. Ce qui casse reste cassé.
 - 25 déc. 2026 · Chapitre II : on voit enfin la créature s'arracher de la cloche morte de l'Ancien, poussée après poussée, avant de bâtir le Phare.
 - 25 déc. 2026 · Chapitre VII (règles seulement, rien dans le jeu) : dans la montée, chaque ancien Veilleur sort de son tableau avec l'ombre de son géant ; au sommet, le Premier a un esprit blanc, et le final réunit les couleurs de tous les Veilleurs.
+- 25 déc. 2026 · Hub et terrain d'entraînement : une même mélodie, qu'on reconnaît d'un lieu à l'autre.
