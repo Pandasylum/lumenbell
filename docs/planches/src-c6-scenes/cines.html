@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VI · les cinématiques</title><meta name="claude:search" content="Planche animée des cinématiques du chapitre VI : vingt-quatre plans avec musique et sous-titres français ou anglais. On enchaîne les plans, on met en pause, au ralenti, en plein écran, ou on compare avec la version d’avant.">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VI · les cinématiques</title><meta name="claude:search" content="Planche animée des cinématiques du chapitre VI : vingt-cinq plans avec musique et sous-titres français ou anglais. On enchaîne les plans, on met en pause, au ralenti, en plein écran, ou on compare avec la version d’avant.">
 <style>/*FONTS*/
 :root{--bg:#120f1c;--line:#43385e;--tx:#efeaf5;--mut:#aea4c0;--acc:#bb8bff}
 *{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
@@ -26,10 +26,10 @@ const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,
 /* la musique suit l'image et passe d'un plan à l'autre sans coupure ; au ralenti ou en pause elle se tait */
 const pistes={};for(const n in SON){const a=new Audio(SON[n]);a.preload='auto';pistes[n]=a}
 /* la suite enchaînée suit une seule des deux fins */
-const suite=i=>{const s=F[i].g==='Fin · sacrifier';let j=i+1;while(j<F.length&&s&&F[j].g==='Fin · sceller')j++;return j%F.length};
+/* la montée au rempart est écrite en dernier (24) mais se joue entre la phase I et la phase II */const suite=i=>{if(i===7&&F[24])return 24;if(i===24)return 8;if(i===23)return 0;const s=F[i].g==='Fin · sacrifier';let j=i+1;while(j<F.length&&s&&F[j].g==='Fin · sceller')j++;return j%F.length};
 const musique=()=>{const vu={},joue=son&&!stop&&vit===1,L=len(cur),apres=PL.sons(suite(cur),sceller,avant).map(q=>q[0]);if(joue)for(const [n,a,v] of PL.sons(cur,sceller,avant)){const p=pistes[n];if(!p)continue;const d=t-a;if(d>=0&&d<(p.duration||99)-.05){vu[n]=1;p.volume=v*(tout&&apres.includes(n)?1:Math.max(0,Math.min(1,(L-t)/.9)));if(Math.abs(p.currentTime-d)>.3)p.currentTime=d;if(p.paused)p.play().catch(()=>{})}}for(const n in pistes)if(!vu[n]&&!pistes[n].paused)pistes[n].pause()};
 const bs=[];const va=i=>{cur=i;t=0;if(F[i].g==='Fin · sceller')sceller=true;if(F[i].g==='Fin · sacrifier')sceller=false;bs.forEach((b,j)=>b.classList.toggle('on',j===i));dessine();musique()};
-let g='',bar=null;F.forEach((f,i)=>{if(f.g!==g){g=f.g;const h=document.createElement('h2');h.textContent=g;bar=document.createElement('div');bar.className='bar';$('#vues').append(h,bar)}const b=document.createElement('button');b.textContent=f.lab;b.onclick=()=>va(i);bs.push(b);bar.appendChild(b)});
+const rang=i=>i===24?7.5:i;let g='',bar=null;F.map((f,i)=>i).sort((a,b)=>rang(a)-rang(b)).forEach(i=>{const f=F[i];if(f.g!==g){g=f.g;const h=document.createElement('h2');h.textContent=g;bar=document.createElement('div');bar.className='bar';$('#vues').append(h,bar)}const b=document.createElement('button');b.textContent=f.lab;b.onclick=()=>va(i);bs[i]=b;bar.appendChild(b)});
 const bascule=(id,f)=>$(id).onclick=e=>{e.currentTarget.classList.toggle('on',f());dessine();musique()};bascule('#tout',()=>tout=!tout);bascule('#pause',()=>stop=!stop);bascule('#son',()=>son=!son);bascule('#lent',()=>{vit=vit===1?.35:1;return vit!==1});bascule('#avant',()=>{const q=len(cur);avant=!avant;t*=len(cur)/q;return avant});
 $('#lang').onclick=e=>{lang=lang==='fr'?'en':'fr';e.currentTarget.textContent=lang==='fr'?'English':'Français';dessine()};
 $('#ligne').onclick=e=>{const r=$('#ligne').getBoundingClientRect();t=(e.clientX-r.left)/r.width*len(cur);dessine();musique()};

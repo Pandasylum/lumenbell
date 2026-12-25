@@ -5,7 +5,7 @@ import sys,json,subprocess,pathlib,numpy as np
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];page,src,out=map(pathlib.Path,sys.argv[1:4]);seuls=sys.argv[4:];out.mkdir(parents=True,exist_ok=True);SR=48000;IPS=30
 js="""const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.addInitScript(()=>window.__arret=1);await p.goto('file://'+process.argv[1]);await p.waitForFunction(()=>window.etat,null,{timeout:90000,polling:200});console.log(JSON.stringify(await p.evaluate(()=>({f:PL.films.map(({g,lab,d,fr,en,v,ve,carte,des})=>({g,lab,d,fr,en,v,ve,carte,des})),a:PL.films.map((f,i)=>PL.sons(i,false)),b:PL.films.map((f,i)=>PL.sons(i,true))}))));await b.close()})()"""
 D=json.loads(subprocess.check_output(['node','-e',js,str(page.resolve())]))
-FIN=[20,21,22,23];FILMS={'intro':[0,1,2,3,4,5],'intro-en':[0,1,2,3,4,'5en'],'p1':[6,7],'p2':[8,9,10],'p3':[11,12,13,14],'sacrifier':[15,16,17]+FIN,'sceller':[15,18,19]+FIN}
+FIN=[20,21,22,23];FILMS={'intro':[0,1,2,3,4,5],'intro-en':[0,1,2,3,4,'5en'],'p1':[6,7],'p2':[24,8,9,10],'p3':[11,12,13,14],'sacrifier':[15,16,17]+FIN,'sceller':[15,18,19]+FIN}
 cache={}
 def son(n):
     if n not in cache:
