@@ -547,3 +547,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : au dernier coup, la verrière de la chambre éclate et le jour tombe enfin sur les deux amis. Il ne repart plus.
 - 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : à chaque grand contre, le Veilleur mène le geste et son esprit le suit. Quand le coup porte, il le sent jusque dans ses bottes.
 - 25 déc. 2026 · Chapitre III : les bras du chef crèvent vraiment la terre avant de frapper. Les ronces de la rage poussent, prennent feu par le haut et s'effondrent. Dans l'intro, on voit les racines étrangler la cloche, puis lâcher devant la lanterne.
+
+- C6 : la tour que le Roi arrache est la vraie tour du décor, pierre pour pierre, et son moignon reste ; les pierres lancées ont la taille de celles du mur.
