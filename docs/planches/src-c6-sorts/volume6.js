@@ -38,7 +38,7 @@ const souple=p=>{const b0=p.boss;if(!b0||!p.contre)return p;p.boss=function(c,t,
 /* ---- LA BORNE DES BRAS ---- (Kevin, 25 déc., 16 h 44 : « l'avant-bras du roi qui a tendance à partir en arrière, ça doit faire mal »)
    Le boss regarde à gauche : l'avant-bras ne se plie que vers l'avant. Deux exceptions vraies : le bras lointain ramené sur le ventre, et le bras proche levé sur le côté, coude dehors.
    tendre : une main proche partie derrière lui tend le bras au lieu de casser le coude. plier : la main garde sa distance de l'épaule. poignet : jamais plus de 57 degrés. Contrôle : aucun geste hors borne, mesuré tous les dixièmes de seconde. */
-const tendre=(S_,H,L)=>{const dx=H[0]-S_[0],dy=H[1]-S_[1],D=Math.hypot(dx,dy)||1,k=S(dx,L*.12,L*.42)*S(dy,-L*.5,-L*.2),m=lp(1,Math.max(1,.965*L/D),k);return[S_[0]+dx*m,S_[1]+dy*m]};
+const tendre=(S_,H,L)=>{const dx=H[0]-S_[0],dy=H[1]-S_[1],D=Math.hypot(dx,dy)||1,k=S(dx,L*.12,L*.42)*S(dy,-L*.66,-L*.36),m=lp(1,Math.max(1,.965*L/D),k);return[S_[0]+dx*m,S_[1]+dy*m]};
 /* jamais la main collée à l'épaule : un coude ne se referme pas à plus de 140 degrés */const plier=(S_,H,L)=>{const dx=H[0]-S_[0],dy=H[1]-S_[1],D=Math.hypot(dx,dy),m=L*.36,q=D<.5?1:Math.sqrt(D*D+m*m*Math.exp(-(D/m)*(D/m)*1.1))/D;return[S_[0]+dx*q,S_[1]+dy*q]};
-const poignet=a=>Math.tanh(a);
-const coudeB=(S_,H,a,b,pr)=>{const A=K6.coude(S_,H,a,b,-1),B=K6.coude(S_,H,a,b,1),dx=H[0]-S_[0],dy=H[1]-S_[1],w=pr?S(-dy,a*.12,a*.6)*S(dx,-a*1.3,-a*.6):S(dx,-a*.1,a*.35)*S(dy,-a*.15,a*.3);return[lp(A[0],B[0],w),lp(A[1],B[1],w)]};
+const poignet=a=>Math.tanh(a);/* la même borne pour une main dont l'angle est donné dans le corps : av, l'angle de l'avant-bras */const poignetA=(a,av)=>{const d=((a-av)%TAU+TAU+PI)%TAU-PI,m=Math.abs(d);return av+(m<.6?d:Math.sign(d)*(.6+.35*Math.tanh((m-.6)/.35)))};
+const coudeB=(S_,H,a,b,pr)=>{const A=K6.coude(S_,H,a,b,-1),B=K6.coude(S_,H,a,b,1),dx=H[0]-S_[0],dy=H[1]-S_[1],w=pr?S(-dy,a*.4,a*.95)*S(dx,-a*1.9,-a*1.2):S(dx,-a*.1,a*.35)*S(dy,-a*.15,a*.3);return[lp(A[0],B[0],w),lp(A[1],B[1],w)]};

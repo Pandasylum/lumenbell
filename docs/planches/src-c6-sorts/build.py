@@ -5,7 +5,7 @@ H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];n=sys.argv[1]
 out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c6-marteler.html' if n=='m' else f'c6-p{n}-sorts.html');P=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else H.parent/'src-c6-persos';E=H.parent/'src-c6-scenes'
 rd=lambda p:pathlib.Path(p).read_text(encoding='utf-8')
 SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','27-impact.js','27-contre.js','33-volume.js','39-vortex.js']
-F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',E/'chaine6.js',*[f for f in (P/'blessures.js',H/'fente6.js',H/'memoire6.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',H/'muraille6.js',H/'vie6.js',H/'doyen.js',H/'roi.js',H/'nocthrys6.js',H/'nomo.js',H/'vol6.js',H/'envol6.js',H/'victoire.js',H/'pousse.js',H/'masse.js',H/'pierre6.js',H/'volumeD6.js',H/'encaisse.js',H/'contres6.js',H/'volume6.js',H/'esprits6.js',H/'cassures6.js',H/'elements6.js',H/'puissance6.js',H/'roi2.js']
+F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',E/'chaine6.js',*[f for f in (P/'blessures.js',H/'fente6.js',H/'memoire6.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',H/'muraille6.js',H/'vie6.js',H/'doyen.js',H/'roi.js',H/'nocthrys6.js',H/'nomo.js',H/'vol6.js',H/'envol6.js',H/'victoire.js',H/'pousse.js',H/'masse.js',H/'pierre6.js',H/'volumeD6.js',H/'toits6.js',H/'ruines6.js',H/'encaisse.js',H/'contres6.js',H/'volume6.js',H/'esprits6.js',H/'cassures6.js',H/'elements6.js',H/'puissance6.js',H/'roi2.js']
 # la garde tenue après un coup (27-contre.js) suit l'horloge du jeu : coupée ici, où tout est fonction du temps
 # la planche « marteler » réunit les trois phases : leurs outils sont pris dans p1, p2, p3, jamais recopiés
 OUTILS={'1':'geoD,subir,decorP,bossP,feuV','2':'geoR,bossR,decR,subirR,bloc,blocs','3':'geoN,geoM,decB,bossN,bossM,recM,brisO,cristal'}
@@ -23,6 +23,14 @@ CIEL="for(const L of FI){brise(c,L,T('lum',.3,.6),7);brise(c,L,T('lum',.75),2.20
 VT="v=far?.2:.32,a=o.a,pt=";assert js.count(VT)==1;js=js.replace(VT,"v=o.vt!=null?o.vt:far?.2:.32,a=o.a,pt=")
 # le trou de la déchirure : une vraie épaisseur de nuée tout autour et un fond qui a de la profondeur, au lieu d'un aplat noir cerné de blanc
 i=js.index("for(const [k,v,a] of [[1.220,.2,.45]");j=js.index("c.fill();c.clip();",i)+len("c.fill();c.clip();");js=js[:i]+"creuxCiel(c,DE,t,p);"+js[j:]
+# la rue du Doyen : de vrais toits (toits6.js)
+RU="\n  village(c,arr);";assert js.count(RU)==1;js=js.replace(RU,"\n  T6.rue(c,arr);")
+for A,G in (("B6.rempart(c,[[418,70],","1"),("B6.rempart(c,[[880,70],","-1")):
+  i=js.index(A);k=js.index(",{r:10})",i);js=js[:i]+"T6.rempart"+js[i+len("B6.rempart"):k]+","+G+js[k+len(",{r:10}"):]
+# la pointe de la bannière garde son pan à l'ombre
+BA="[X(1,.1),Y(1)+3],[X(1,-.4),Y(1)+22]],T('etole',v-.06));";assert js.count(BA)==1;js=js.replace(BA,BA+"poly(c,[[X(1,.35),Y(1)],[X(1,1),Y(1)],[X(1,.6),Y(1)+16],[X(1,.35),Y(1)+9.5]],T('etole',v-.2));")
+# les pierres qui tournent devant la brèche : une seule lumière, la sienne (ruines6.js)
+i=js.index("c.save();c.translate(BX+Math.cos(a)*R*1.300,");k=js.index("c.restore()}}",i);js=js[:i]+"const X=BX+Math.cos(a)*R*1.3,Y=BY-20+z*R*.32+(r()-.5)*150,w=t*.3*(r()-.5)+i;c.save();c.translate(X,Y);RU6.volante(c,s,w,i,X,Y,av?.42:.58,i%3?'pierre':'obs');"+js[k:]
 # chaque merlon a sa propre joue, selon sa place (volumeD6.js)
 MER="pose(c,F.cr,x+dx,371+dy,a)";assert MER in js;js=js.replace(MER,"pose(c,F.crV?F.crV[i]:F.cr,x+dx,371+dy,a)")
 # la main qui tire la chaîne se referme dessus (p3.js, « Il lève la bête »)

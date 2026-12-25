@@ -24,7 +24,7 @@ function draw(c,P,t,o){o=o||{};const G=geo(P),bl=o.bl||0,b=Math.sin(t*1.3)*1.2,v
   const h=G.N,S_=[24,-110+b],dv=h[1]<-90,le=S01(-h[1],104,18),e=coudeB(S_,h,32,34,1);
   if(dv)pose(c,VH.Q.vol[bl],0,b);VH.manche(c,S_,e,h,.52,t+2,0,DECH[bl]);
   if(dv){const L=Math.hypot(e[0]-S_[0],e[1]-S_[1])||1,ux=(e[0]-S_[0])/L,uy=(e[1]-S_[1])/L,q=L*lp(.8,.12,le),P2=(x,y)=>[S_[0]+ux*x-uy*y,S_[1]+uy*x+ux*y],R=[P2(-18,-17),P2(q-3,-17),P2(q+4,-6),P2(q+5,5),P2(q-2,17),P2(-18,17)];c.save();c.beginPath();R.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.clip();pose(c,VH.Q.vol[bl],0,b);if(le>.2){ligne(c,R.slice(1,5),T('bure',.06,.8*le),3);ligne(c,R.slice(1,5).map(p=>[p[0]-ux*2.2,p[1]-uy*2.2]),T('bure',.74,.7*le),1)}c.restore()}
-  if(bl===1)ET.lambeau(c,44,-109+b,33,11,-.1-P.rot,t,{s:7,v:.42});if(bl>1)ET.lambeau(c,31,-124+b,44,13,-.2-P.rot,t,{s:9,v:.4});if(!dv)pose(c,VH.Q.vol[bl],0,b);const A=P.na-P.rot;
+  if(bl===1)ET.lambeau(c,44,-109+b,33,11,-.1-P.rot,t,{s:7,v:.42});if(bl>1)ET.lambeau(c,31,-124+b,44,13,-.2-P.rot,t,{s:9,v:.4});if(!dv)pose(c,VH.Q.vol[bl],0,b);const A=poignetA(P.na-P.rot,Math.atan2(h[1]-e[1],h[0]-e[0]));
   if(P.doigt>.5){/* le poing devant la barbe, l'index dressé sur les lèvres */poing(c,h[0],h[1],-2.3-P.rot,1,{v:.62,k:.64});const a=-1.72-P.rot,x=h[0]-6,y=h[1]-7;seg(c,x,y,a,8.5,2.5,2.2,'peau',.62);seg(c,x+Math.cos(a)*8,y+Math.sin(a)*8,a+.06,7,2.2,1.9,'peau',.66);seg(c,x+Math.cos(a)*14.5,y+Math.sin(a)*14.5,a+.1,5,1.9,1.5,'peau',.7)}
   else if(P.np>.5){if(P.cle>0){c.save();c.translate(h[0],h[1]);c.rotate(A);c.translate(12,1);c.rotate(P.cr_||0);clef(c,0,0,P.ck==null?.1:P.ck,.62);c.restore()}poing(c,h[0],h[1],A,1,{v:.62,k:.68})}else main(c,h[0],h[1],A,1,{v:.62,k:.62,f:P.nf,e:.25,t});
   c.restore();return G}
