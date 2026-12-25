@@ -25,4 +25,11 @@
 ("else if(z>=0){c.fillStyle='rgba(8,4,22,.38)'","else if(z>=0&&!(S.trou&&S.trou(x*s,i))){c.fillStyle='rgba(8,4,22,.38)'"),
 ("      c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);","      if(S.trou&&z>=0){const h=S.trou(x*s,i);y+=h/s;r+=h*.008}c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);"),
 ("  BLES.chute(c,G,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+20*S,false);","  {const rg_={pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},ch_=o=>BLES.chute(c,o,rg_,Wd,S,D+20*S,false);if(ge)ge.chutes(cu,ch_,HOLE_X);else ch_(G)}"),
+# la Fonderie, rage : le creuset poussé par l'esprit (fonderie1.js)
+("function fdCr1(t,sw){","fdCr1.jeu=(t,sw)=>fdCr1(t,sw,1);function fdCr1(t,sw,jeu_){if(CD.on&&!jeu_&&Q&&Q.cn)return CD.fonte.cr(t-1.05);"),
+("function fdPoseRip(o,c){","function fdPoseRip(o,c){if(CD.on)return CD.fonte.pose(o,c);"),
+("function fdFx1(c,t,tt,g,F,K,LF){","function fdFx1(c,t,tt,g,F,K,LF){if(CD.on)return CD.fonte.fx(c,t,tt,g,F,K,LF);"),
+("  DYN.cam(Q,2);\n","  DYN.cam(Q,2);if(CD.on)CD.fonte.cam(ctx,CD.fonte.u);\n"),
+("  drawBoss2();VIVANT.apres(2);","  if(CD.on)CD.fonte.sous(ctx,CD.fonte.u);drawBoss2();VIVANT.apres(2);"),
+("SP=jeu(n);try{const q=posture","SP=CD.on&&CD.k==='fo'?CD.fonte.etat(jeu,n):jeu(n);try{const q=posture"),
 ]
