@@ -10886,7 +10886,7 @@ return{decor,air,CA,GY,HY,init(){F.murs=plein(murs,2)}}})();
    Un plan : { g groupe, id, lab, len, gestes [[début, fin, libellé], ...], f(c, t, a) }. Tout est fonction de t : on peut s'arrêter, revenir, ralentir. a : temps d'ambiance, sans fin. */
 const {cl,sm,lp,w,HZ,meche}=OM,ESP=LB.esprit,GY=PA.GY,HX=196;
 let GU=null;ESP.guide(()=>GU);
-/* chacun à sa profondeur, sur la même fuite : Veilleur devant, fantôme au milieu, notre esprit, géant au fond */const ZV=486,ZF=462,ZE=448,ZG=434,KV=1.16,KF=1.18;
+/* chacun à sa profondeur, sur la même fuite : le Veilleur et le fantôme face à face sur la même ligne, notre esprit juste derrière, le géant au fond */const ZV=478,ZF=478,ZE=462,ZG=446,KV=1.16,KF=1.18;
 const veilP=(c,x,a,o)=>{c.save();c.translate(x,ZV);c.scale(KV,KV);c.translate(-x,-GY);const r=veil(c,x,a,o);c.restore();return r};
 const veil=(c,x,a,o,col)=>{c.fillStyle='rgba(6,8,24,.45)';c.beginPath();c.ellipse(x,GY+1,42,5,0,0,7);c.fill();return LB.drawWatcher(c,x,GY,o&&o.pose||'idle',a,{id:'v',lanternCol:col||'#ffe066',...o})};
 /* le coup du géant touche les dalles : le choc est froid, court, collé au sol */
