@@ -7,8 +7,8 @@ Object.assign(EL_T,{givre:{c:['#2f5f8c','#7fbde6','#c9ecff','#ffffff'],rgb:'159,
     front:[[-19,-92,-1.95,11,3.4,.15],[19,-92,-1.2,13,3.6,.05],[19,-128,-1.1,10,3,.5],[-19,-128,-2.05,9,3,.6]],
     ice:[[-20,-86,17,3.4,0],[-12,-86,9,2.4,.25],[-4,-86,12,2.6,.4],[5,-86,8,2.2,.3],[13,-86,14,3,.1],[20,-86,20,3.6,0],[-18,-125,12,2.8,.2],[-9,-125,7,2,.55],[10,-125,9,2.2,.45],[18,-125,14,3,.1]],
     snow:12,glint:5,breath:{n:4,life:6,fall:96,r:[3,7]}},
-  cendre:{c:['#2b2e35','#6b7079','#9aa0a8','#cfd4d8'],rgb:'201,206,211',filets:9,grains:90,flocons:26,panache:15},
-  ombre:{c:['#05030d','#150b2b','#2f1a5c','#b88cff'],rgb:'150,96,240',monte:26,coule:44,bribes:14},
+  cendre:{c:['#2b2e35','#6b7079','#9aa0a8','#cfd4d8'],rgb:'201,206,211',filets:9,grains:90,flocons:26,panache:4},
+  ombre:{c:['#05030d','#150b2b','#2f1a5c','#b88cff'],rgb:'150,96,240',monte:8,coule:8,bribes:14},
   lumiere:{rgb:'236,242,255',grains:34}});
 /* ---------- IV · le givre : la tour gèle. Cristaux derrière le toit, stalactites sous la galerie et l'égout, cloche prise dans la glace, souffle froid qui descend ---------- */
 function elGivre(c,t,f,B_){const E=EL_T.givre,C=E.c,{x,y,s,n}=t,p=spire(n),h=(n%3)*5,b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),side=x<W/2?1:-1;
@@ -42,7 +42,7 @@ function elGivre(c,t,f,B_){const E=EL_T.givre,C=E.c,{x,y,s,n}=t,p=spire(n),h=(n%
 function elCendre(c,t,f,B_){const E=EL_T.cendre,C=E.c,{x,y,s,n}=t,p=spire(n),b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),m=x<W/2?1:-1;
   c.save();c.translate(x,y);c.scale(s,s);
   /* derrière : le panache monte de la baie et part au vent */
-  c.save();c.clip(elOut(p),'evenodd');{const L=[];for(let i=0;i<E.panache;i++){const v=(T/8.2+i/E.panache)%1;L.push([-m*(4+Math.pow(v,1.25)*50)+Math.sin(i*2.6+T*.5)*4,-112-v*(70+22*big),12*Math.pow(Math.sin(Math.PI*Math.pow(v*.94+.05,.7)),.8)*(1+.25*big+.2*b)*k])}elNoir(c,L,['#3a3e46','#50555e','#747a84','#b9bfc6'],1,m)}
+  c.save();c.clip(elOut(p),'evenodd');{const R=[];for(let i=0;i<E.panache;i++){const o=i-(E.panache-1)/2;R.push([i,u=>[-m*(3+58*Math.pow(u,1.5))+o*(5+9*u)+Math.sin(u*6.5-T*.9+i*2)*7*u,-104-(96+24*big)*(1-.1*Math.abs(o))*u],u=>(5+13*Math.pow(u,.8))*(1+.25*big+.2*b)*k,1])}elVoiles(c,R,['#4a4f58','#6d737d','#949aa3','#d3d8dc'],.8,m,-128,-204-22*big,.42)}
   c.globalAlpha=1;c.restore();
   /* la pierre pâlit */
   c.save();c.clip(p);c.fillStyle='rgba(196,202,208,'+(.2*k)+')';c.fillRect(-30,-190,60,200);c.restore();
@@ -60,19 +60,28 @@ function elCendre(c,t,f,B_){const E=EL_T.cendre,C=E.c,{x,y,s,n}=t,p=spire(n),b=e
   {const r=rnd(71);for(let i=0;i<E.flocons;i++){const v=(T/6.5+r())%1,xx=-m*((r()-.35)*92+v*26)+Math.sin(T*.8+i*1.7)*6,yy=-188+v*196,z=(1.3+r()*1.2)/Math.max(.6,s);c.globalAlpha=Math.sin(v*Math.PI)*.9*k;c.fillStyle=i%3?C[3]:C[2];c.save();c.translate(xx,yy);c.rotate(T+i);c.fillRect(-z*.7,-z*.4,z*1.4,z*.8);c.restore()}}
   c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.7)}
 const lp_=(a,b,u)=>a+(b-a)*u;
-/* une seule masse d'ombre faite de bouffées fondues ensemble : la crête violette ne court que sur le dehors, le noir est au cœur. L : [x, y, rayon] */
-function elNoir(c,L,C,a,m){const B=[[0,0,.8],[-.62*m,.16,.52],[.6*m,.1,.56],[.1*m,-.5,.56]];c.globalAlpha=a;for(const [col,k,dx,dy] of [[C[3],1,1*m,-1],[C[2],1,0,0],[C[1],.8,-.1*m,.1],[C[0],.56,-.2*m,.2]]){c.fillStyle=col;c.beginPath();L.forEach(([x,y,r],i)=>{if(r<.6)return;for(const [u,v,z] of B){const ab=k===1?1:r,X=x+dx*ab+u*r*k*(1+.07*Math.sin(T*.9+i)),Y=y+dy*ab+v*r*k;c.moveTo(X+z*r*k,Y);c.arc(X,Y,z*r*k,0,TAU)}});c.fill()}}
+/* fumée peinte : des voiles qui s'étirent dans le sens du courant, s'élargissent, se croisent et s'effacent ; leurs bords roulent en volutes que le courant emporte. Jamais de boule, jamais de bout pointu.
+   R : [n, chemin(u) -> [x, y], largeur(u), force] ; C : du cœur sombre au liseré ; m côté de la lune ; [y0, y1] : la fumée s'efface de y0 à y1 ; vit : vitesse du courant */
+function elVoiles(c,R,C,a,m,y0,y1,vit,pli=1){const N=30,trace=G=>{const n=G.length;c.beginPath();c.moveTo((G[n-1][0]+G[0][0])/2,(G[n-1][1]+G[0][1])/2);for(let j=0;j<n;j++){const g=G[j],h=G[(j+1)%n];c.quadraticCurveTo(g[0],g[1],(g[0]+h[0])/2,(g[1]+h[1])/2)}c.fill()},voile=q=>{const g=c.createLinearGradient(0,y0,0,y1),n=parseInt(q.slice(1),16),z=(n>>16)+','+(n>>8&255)+','+(n&255);g.addColorStop(0,'rgba('+z+',1)');g.addColorStop(.45,'rgba('+z+',.62)');g.addColorStop(1,'rgba('+z+',0)');return g},V=C.map(voile);
+  for(const [i,ch,la,fo] of R){const P=[];for(let j=0;j<=N;j++){const u=j/N,[X,Y]=ch(u),[X2,Y2]=ch(u+.01),d=Math.hypot(X2-X,Y2-Y)||1;P.push([X,Y,-(Y2-Y)/d,(X2-X)/d,la(u),u])}
+    /* un bord : des rouleaux qui montent avec le courant, bossus d'un côté, creusés de l'autre */
+    const roul=(u,sg)=>{const q=u*(3.1+.5*(i%3))-T*vit+i*.37+(sg>0?.45:0),v=q-Math.floor(q);return Math.pow(Math.sin(Math.PI*Math.pow(v,1.7)),1)*.5+.18*Math.sin(u*23-T*vit*5+i)},
+      bande=(q,al,o,e,k)=>{c.globalAlpha=al*a*fo;c.fillStyle=q;const pt=(p,sg)=>{const w=p[4]*(o+sg*e*(.72+k*roul(p[5],sg)));return[p[0]+p[2]*w,p[1]+p[3]*w]};trace([...P.map(p=>pt(p,-1)),...P.map(p=>pt(p,1)).reverse()])};
+    bande(V[2],.34,.05*m,1.18,1.1);bande(V[1],.72,0,.95,1);bande(V[0],.7,-.14*m,.62,.8);
+    /* plis : filets clairs couchés dans le courant */
+    for(const [o,e,al,q] of [[.62*m,.055,.5,3],[.2*m,.06,.6,2],[-.5*m,.07,.6,2]]){c.globalAlpha=al*a*fo*pli;c.fillStyle=V[q];const pt=(p,sg)=>{const w=p[4]*(o*(1+.55*roul(p[5],1))+.22*Math.sin(p[5]*9-T*vit*4+i*2+o*3)+sg*e*Math.sin(Math.PI*Math.min(1,p[5]*1.05)));return[p[0]+p[2]*w,p[1]+p[3]*w]};trace([...P.map(p=>pt(p,-1)),...P.map(p=>pt(p,1)).reverse()])}}
+  c.globalAlpha=1}
 /* ---------- VI · l'ombre : une fumée noire ourlée de violet sort de la baie ; elle monte derrière le toit, roule par-dessus la galerie et se défait le long du fût ---------- */
 function elOmbre(c,t,f,B_){const E=EL_T.ombre,C=E.c,{x,y,s,n}=t,p=spire(n),b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),m=x<W/2?1:-1;
   c.save();c.translate(x,y);c.scale(s,s);
   c.save();c.clip(elOut(p),'evenodd');glow(c,0,-128,64,E.rgb,.45*k);
-  {const L=[];for(let i=0;i<E.monte;i++){const v=(T/7.4+i/E.monte)%1,sd=i%2?1:-1,l=1-v;L.push([sd*(24*Math.pow(l,.8)+2)*(1+.25*b)+Math.sin(T*.7+i*2.3)*3-m*26*v*v,-98-v*(92+26*big),12.5*Math.pow(Math.sin(Math.PI*Math.pow(v*.94+.05,.55)),.8)*(1+.25*big)*k])}elNoir(c,L,C,1,m)}
+  {const R=[];for(let i=0;i<E.monte;i++){const sd=i%2?1:-1,r=(i>>1)/((E.monte>>1)-1);R.push([i,u=>[sd*(8+(18+7*r)*Math.sin(Math.PI*Math.min(1,.05+u*.95))-13*u*u*(1-r))*(1+.15*b)-m*24*u*u+Math.sin(u*6-T*.85+i*1.7)*6*u,-92-(112+28*big)*(1-.16*r)*u],u=>(2+13*Math.pow(u,.6))*(1+.25*big+.12*b)*k,1])}elVoiles(c,R,C,.92,m,-146,-212-24*big,.4)}
   c.globalAlpha=1;c.restore();
   /* la pierre s'éteint du haut vers le bas */
   c.save();c.clip(p);const g=c.createLinearGradient(0,-180,0,6);g.addColorStop(0,'rgba(8,4,20,'+(.55*k)+')');g.addColorStop(.6,'rgba(10,5,26,'+(.36*k)+')');g.addColorStop(1,'rgba(10,5,26,0)');c.fillStyle=g;c.fillRect(-30,-190,60,200);c.restore();
   c.save();c.clip(B_.porte);c.fillStyle='#0a0418';c.fill(B_.porte);c.globalAlpha=(.5+.25*Math.sin(T*1.5)*Math.sin(T*.7))*k;c.fillStyle='#8a4dff';c.fill(B_.porte);c.globalAlpha=1;c.restore();B_.cloche();
   /* devant : elle roule hors de la baie, passe la galerie, descend et s'efface */
-  {const L=[];for(let i=0;i<E.coule;i++){const v=(T/8.4+i/E.coule)%1,q=((i*.618+.13)%1)*2-1,fin=(.45+.55*((i*.381+.4)%1))*(60+30*big);L.push([q*(v<.14?lp_(5,22,v/.14):22+2*v)+Math.sin(T*.8+i*1.9)*1.8,v<.14?lp_(-98,-92,v/.14):-92+(v-.14)/.86*fin,8.6*Math.pow(1-v,.6)*Math.min(1,v*8+.2)*(1+.2*big+.15*b)*k])}elNoir(c,L,C,1,m)}
+  {const R=[];for(let i=0;i<E.coule;i++){const q=i/(E.coule-1)*2-1,z=(i*.618+.3)%1;R.push([i,u=>[q*(u<.16?lp_(5,21,u/.16):21+13*Math.pow(u,1.3))+Math.sin(u*6-T*.8+i*1.9)*6*u,u<.16?lp_(-99,-91,Math.pow(u/.16,1.6)):-91+(u-.16)/.84*(70+8*z+26*big)],u=>(3+9*Math.pow(u,.7))*(1+.2*big+.15*b)*k,1])}elVoiles(c,R,C,.8,m,-88,-24+20*big,.36,.42)}
   {const r=rnd(53);for(let i=0;i<E.bribes;i++){const v=(T/3.6+r())%1,xx=(r()-.5)*74+Math.sin(T*1.1+i*2)*6,yy=-60-v*(110+20*big),z=(1.4+r()*1.6)*(1-v*.5)/Math.max(.6,s);c.globalAlpha=Math.sin(v*Math.PI)*k;c.fillStyle=i%3?C[3]:C[2];c.save();c.translate(xx,yy);c.rotate(T*1.2+i);c.beginPath();c.moveTo(-z,0);c.lineTo(0,-z*.6);c.lineTo(z,0);c.lineTo(0,z*.6);c.fill();c.restore()}}
   c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.8)}
 /* ---------- VII · la lumière : elle n'est pas un mal, elle appelle. La salle du sommet déborde de blanc, des lames sortent des arches, des grains montent. Seulement après la révélation ---------- */

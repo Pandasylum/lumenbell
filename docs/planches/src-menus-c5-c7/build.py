@@ -25,12 +25,23 @@ def menu(n):
     c=CH[n];Q=parts('ch4-frostbound');k=''.join(t for m,t in Q if ('/src/page/' in m and not m.endswith('end.html')) or m.startswith('shared/') or m.endswith('00-open.js'));fin=[t for m,t in Q if m.endswith('end.html')][0]
     k=k.replace('Frostbound',c['t']);k=rep(k,'--acc:#9fd2f0;--sky:#14283a;--night:#060b11;--matter:#1a2733;--lis:#cfe6f5;--ink:#0a1622;',c['pal']);k=rep(k,'--acc2:#e2f3fc;','--acc2:%s;'%c['acc2']);k=rep(k,'--teal:#9fd2f0;','--teal:%s;'%c['col'])
     k=k.replace('<style>','<style>\n'+rd('build/fonts.css')+'\n',1);L=biblio(c)
+    # le décor remonte de 44 pour que le Veilleur du menu (pieds à 412) soit posé sur la dalle comme en jeu (pieds à 452) : le sol est peint 60 plus bas
+    if n in (5,6):L=rep(L,'W=960,H=540,GY=452,AI=170;K4.R.pc5' if n==5 else 'W=960,H=540,GY=452,AI=170,F={}',('W=960,H=600,GY=452,AI=170;K4.R.pc5' if n==5 else 'W=960,H=600,GY=452,AI=170,F={}'))
+    if n==5:L=rep(L,'[-104,540],[-AI,540]],.0)','[-104,600],[-AI,600]],.0)')
+    if n==6:L=rep(L,'[[x,545],[x,540-h],[x+w,540-h],[x+w,545]]','[[x,600],[x,584-h],[x+w,584-h],[x+w,600]]');L=L.replace('lg(c,0,470,0,540,','lg(c,0,470,0,590,').replace('fillRect(-AI,470,1300,70)','fillRect(-AI,470,1300,130)')
+    if n==7:
+        L=rep(L,"plein=(f,k)=>LB.cacheLayer(960+2*AI,680,c=>{c.translate(AI,140);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.7)}),met=(c,L)=>c.drawImage(L,-AI,-140,960+2*AI,680)","plein=(f,k)=>LB.cacheLayer(960+2*AI,740,c=>{c.translate(AI,140);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.7)}),met=(c,L)=>c.drawImage(L,-AI,-140,960+2*AI,740)")
+        L=rep(L,"c.fillRect(-AI,404,1300,140);const q=rn(17)","c.fillRect(-AI,404,1300,200);const q=rn(17)");L=rep(L,"c.rect(-AI,-140,1300,680);c.clip();/* parallaxe","c.rect(-AI,-140,1300,740);c.clip();/* parallaxe")
+        L=rep(L,"lg(c,0,488,0,540,","lg(c,0,488,0,590,");L=rep(L,"c.fillRect(-AI,488,1300,54)","c.fillRect(-AI,488,1300,112)")
+        for a,b in (("{const A=og(9,8);","if(0){const A=og(9,8);"),("for(const [e,a] of [[7,.22],[4,.3],[0,.4]])","for(const [e,a] of [])"),("{const a=[npt(P7X-S+8,","if(0){const a=[npt(P7X-S+8,"),("bo=(x0,x1,h0,h1,p,v)=>{","bo=(x0,x1,h0,h1,p,v)=>{return;")):L=rep(L,a,b)   # menu : l'alcôve reste un mur nu, sans la place du septième portrait
+        L=rep(L,"if(FERME)filets(c,t,","if(o&&o.vide);else if(FERME)filets(c,t,")   # menu : aucun fil ne dépasse de la dalle
+        L=rep(L,"g.addColorStop(1,'rgba(8,7,22,.55)');c.fillStyle=g;c.fillRect(-AI,-140,1300,680)},","g.addColorStop(1,'rgba(8,7,22,.55)');c.fillStyle=g;c.fillRect(-AI,-140,1300,740)},")
     if n==6:
         e=(P/'src-c6-sorts/envol6.js').read_text(encoding='utf-8');e=e[e.index('const FACE6='):e.index('/* ---- le corps ---- */')]   # la tête de Nocthrys vue de face, sans le corps
         L+=e+"return{tete,init(){Q.crane||Object.assign(Q,{crane:crane(),arcade:arcade(),mufle:mufle(),crocsH:crocsH(),crocsB:crocsB(),mach:machoire()})}}})();\n"
     return k+"""LB.lang.cur='fr';LB.CH_COL[6]='#bb8bff';LB.CH_COL[7]='#ffffff';LB.DA_T.max=60;LB.dpr=%s;
 const CHAPTER={n:%d,id:'%s',title:'%s',lieux:n=>'',color:'%s',color2:'%s',rgb:'%s',menu:{bg:'%s',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5,spray:Object.assign({},LB.MENU_T.spray,{col:'%s',glow:'0 0 6px 1px rgba(%s,.5)'})}},trial:{name:()=>LB._('%s',"%s")},player:()=>LB._('The Watcher','Le Veilleur'),help:{},trialOpen:()=>true,endSeen:()=>false,best:()=>0,fmt:t=>t};
-"""%('Math.max(2,LB.dpr||1)' if n==7 else 'LB.dpr',n,c['id'],c['t'],c['col'],c['col2'],c['rgb'],c['bg'],c['grain'][1],c['grain'][0],*c['trial'])+L+(H/'commun.js').read_text(encoding='utf-8')+(H/('scene%d.js'%n)).read_text(encoding='utf-8')+"LB.menu.mount(CHAPTER,{onDiff:()=>{},onIntro:()=>{},onOutro:()=>{},onResume:()=>{},onLang:()=>{}});LB.menu.show(false);\n})();\n"+fin
+"""%('Math.max(2,LB.dpr||1)' if n==7 else 'LB.dpr',n,c['id'],c['t'],c['col'],c['col2'],c['rgb'],c['bg'],c['grain'][1],c['grain'][0],*c['trial'])+L+(H/'commun.js').read_text(encoding='utf-8')+(H/('scene%d.js'%n)).read_text(encoding='utf-8')+"document.head.insertAdjacentHTML('beforeend','<style>body #menu.ov.menu #mphM#mphM{grid-template-columns:1fr 1fr 1fr 1.7fr}body #menu.ov.menu #mphM#mphM [data-diff=trial]{padding-inline:clamp(12px,1.5vw,22px)}</style>');\nLB.menu.mount(CHAPTER,{onDiff:()=>{},onIntro:()=>{},onOutro:()=>{},onResume:()=>{},onLang:()=>{}});LB.menu.show(false);\n})();\n"+fin
 if len(sys.argv)>3 and sys.argv[2]=='--menus':
     o=pathlib.Path(sys.argv[3])
     for n in ([int(x) for x in sys.argv[4]] if len(sys.argv)>4 else CH):(o/('menu%d.html'%n)).write_text(menu(n),encoding='utf-8')

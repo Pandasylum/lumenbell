@@ -17,6 +17,6 @@ LB.menuScene('mScene',A=>{const {cl,ez,lp,ombre,degrade}=MENU7,G=M5_T.geant,O=M5
       tete=ombre(A,c=>DZ.draw(c,G.x,G.y,G.t,{s:G.s,oeil:0}),{x0:470,x1:1130,y0:60,y1:540,fond:G.fond,rive:G.rive,dx:-1.2,dy:1.8,a:.12,mat:.16,masque:[degrade(0,250,0,372,[[0,1],[.45,.6],[1,0]])]});
       vieux=ombre(A,c=>AG.draw(c,O.x,O.y,1,{s:O.s}),{x0:220,x1:370,y0:230,y1:360,k:3,fond:'#1a1d22',rive:'#eef2f4',dx:-.5,dy:.6,a:.1,mat:.12,masque:[degrade(0,318,0,350,[[0,1],[1,.0]])]})},
     libere(){tete=vieux=br=nuit=jour=null},
-    lent(c,t,R){S1.arriere(c,t,0,{chaine:0,barre:0,main:0,geant:c=>geant(c,t,R)});
-      A.pose(vieux,0,0);{const p=O.lan,g=.8+.2*Math.sin(t*1.9)*Math.sin(t*.7+1);LB.da.glow(c,p[0],p[1],26,'240,246,255',.75*g);c.fillStyle='#ffffff';c.beginPath();c.ellipse(p[0],p[1],1.7,2.7,0,0,7);c.fill()}c.drawImage(nuit,0,0,960,540)},
-    vif(c,t,R){MENU7.veilleur(c,x,M5_T.y,t,R,'8,10,16');S1.avant(c,t)}}});
+    lent(c,t,R){c.save();c.translate(0,-MENU7.LEVE);S1.arriere(c,t,0,{chaine:0,barre:0,main:0,geant:c=>{c.save();c.translate(0,24);geant(c,t,R);c.restore()}});
+      A.pose(vieux,0,0);{const p=O.lan,g=.8+.2*Math.sin(t*1.9)*Math.sin(t*.7+1);LB.da.glow(c,p[0],p[1],26,'240,246,255',.75*g);c.fillStyle='#ffffff';c.beginPath();c.ellipse(p[0],p[1],1.7,2.7,0,0,7);c.fill()}c.restore();c.drawImage(nuit,0,0,960,540)},
+    vif(c,t,R){MENU7.veilleur(c,x,M5_T.y,t,R,'8,10,16');c.save();c.translate(0,-MENU7.LEVE);S1.avant(c,t);c.restore()}}});

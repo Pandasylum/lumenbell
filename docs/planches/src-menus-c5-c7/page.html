@@ -34,7 +34,7 @@ button[aria-pressed=true]{background:#e2b566;border-color:#e2b566;color:#1a1420}
 const $=s=>document.querySelector(s),NOTE={
 5:["Dans le jour gris, l'ombre du Désenchaîné. Seuls ses deux yeux pâles s'ouvrent et se ferment.","Au fond du couloir, une petite silhouette lève sa lanterne blanche : L'Argenté veille.","Nom de l'épreuve à valider : « Épreuve de la cendre » / « Trial by Ash »."],
 6:["Devant la lune, la tête du dragon dans l'ombre, le bas perdu dans la brume. Ses yeux violets s'ouvrent et se ferment.","Vharos n'est pas montré, et rien n'annonce sa transformation.","Nom de l'épreuve à valider : « Épreuve de l'ombre » / « Trial by Shadow »."],
-7:["La grande cloche, la lune, et une vieille main fermée sur une chaîne. On ne voit rien d'autre de l'homme.","Le bas de la chaîne se perd dans les nuages : rien n'annonce ce qu'elle tient.","Nom de l'épreuve à valider : « Épreuve de la lumière » / « Trial by Light »."]};
+7:["La salle du sommet, vide, et la lune entière. Personne.","Une fumée légère sort de la dalle, monte en se tordant et passe devant la lune.","Nom de l'épreuve à valider : « Épreuve de la lumière » / « Trial by Light »."]};
 const st={c:5,t:innerWidth<760?'915x412':'1280x720',n:5,h:innerWidth<760?'915x412':'1920x1080',lo:true};let fm=null,fh=null,au=null,jeton=0;
 const lire=async k=>new Response(new Blob([Uint8Array.from(atob(PAGES[k]),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 function cadre(v,f,t){const [w,h]=t.split('x').map(Number),L=v.parentNode.clientWidth-32,k=Math.min(L/w,Math.max(260,innerHeight-110)/h);v.style.width=Math.round(w*k)+'px';v.style.height=Math.round(h*k)+'px';if(f){f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+k+')'}return[w,h,k]}
