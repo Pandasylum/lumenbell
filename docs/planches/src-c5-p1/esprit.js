@@ -1,6 +1,6 @@
 /* ================= L'esprit du Veilleur, C5 ================= (Kevin, 24 déc. 2026 : contres où un grand esprit se dresse derrière lui et frappe avec lui)
    Sa lumière et la cendre du sol se lèvent ensemble derrière le Veilleur. L'esprit a sa silhouette, et refait chacun de ses gestes, trois fois plus grand. À chaque contre, une autre arme naît au bout de son bâton.
-   Un contre qui l'appelle donne esprit = { G piste du geste, X abscisse, K échelle, A arme, f [il se forme], z [il s'en va], sil [départ, arrivée des élans], vise(u, X, h) point que tient la lanterne }. Temps : u secondes depuis l'appui.
+   Un contre qui l'appelle donne esprit = { G piste du geste, X abscisse, K échelle, A arme, f [il se forme], z [il s'en va], sil [départ, arrivée des élans], choc [[instant, force]] ses coups, vise(u, X, h) point que tient la lanterne }. Temps : u secondes depuis l'appui.
    Repère du geste : hx, hy la main (pieds en 0, y vers le bas) ; sa angle du bâton ; L main-lanterne ; le penché ; ca, ve cape, vent ; ar taille de l'arme */
 /* ultimes : la version avec l'esprit se compare à l'actuelle, bouton sur la page */const ESPRIT={on:1};
 const ESP=(()=>{const S=(v,a,b)=>cl((v-a)/(b-a)),so=k=>1-Math.pow(1-cl(k),3),REP={hx:40,hy:-62,sa:-1.394,L:79,le:0,ca:.1,ve:1,ar:0,x:HX,te:0,wx:250,wy:260,pli:.86};
@@ -18,8 +18,18 @@ const etat=(E,u,X)=>{const g=Object.assign({},E.G(u)),K=E.K||2.7;/* main nue : e
 const lant=(E,u,X,plus)=>{const g=etat(E,u,X);if(E.nu){const C=Math.cos(g.le),Z=Math.sin(g.le),K=E.K||2.7;return[g.x+K*(g.hx*C-g.hy*Z),HY+K*(g.hy*C+g.hx*Z)]}const K=E.K||2.7,l=g.L+(plus||0),h=main(E,g);return[h[0]+K*Math.cos(g.sa)*l,h[1]+K*Math.sin(g.sa)*l]};
 /* la lanterne telle qu'elle pend vraiment au bout du bâton : la flamme et l'élan partent d'elle, pas de l'axe du bâton */const pend=(E,u,X,plus)=>{if(!E.bras||E.A||!E.of)return lant(E,u,X,plus);const g=etat(E,u,X),K=E.K||2.7,h=main(E,g),C=Math.cos(g.sa),Z=Math.sin(g.sa),[x,y]=E.of;return[h[0]+K*(C*x-Z*y),h[1]+K*(Z*x+C*y)]};
 const opts=(g,gl)=>({hand:[g.hx,g.hy],sa:g.sa,L:g.L,glow:gl,lit:true,breath:false,anim:{lean:g.le,tete:g.te,cape:g.ca,capeUp:0,vent:g.ve}});
-/* le Veilleur fait le même geste, à sa taille */
-const geste=(E,u,X)=>{const g=etat(E,u,X),z=E.fin||E.z[1];if(u>=z)return null;const k=S(u,z-.3,z);const r=opts(g,.9);if(k>0){const e=k*k*(3-2*k);r.hand=[lp(g.hx,REP.hx,e),lp(g.hy,REP.hy,e)];let d=REP.sa-g.sa;d=Math.atan2(Math.sin(d),Math.cos(d));r.sa=g.sa+d*e;r.L=lp(g.L,REP.L,e);r.anim.lean*=1-e;r.anim.tete*=1-e}r.L=lp(r.L,79,.7);return r};
+/* le Veilleur fait le même geste, à sa taille, un court instant avant lui : il guide son esprit, de loin (Kevin, 25 déc. : « comme s'il le guidait en restant loin », essai validé).
+   AV son avance ; choc : [instant, force] de chaque coup de l'esprit. Au choc, il tient son coup jusqu'à ce que l'esprit l'ait donné, puis il encaisse le contrecoup */
+const AV=.08,avance=(E,u)=>{const z=E.fin||E.z[1],a=u+AV*S(u,0,.16)*(1-S(u,z-.4,z-.2));for(const [q] of E.choc||[])if(a>q+.1&&u<q+.26)return u<q+.1?q+.1:u+(a-u)*ez(S(u,q+.1,q+.26));return a};
+const geste=(E,u,X)=>{const z=E.fin||E.z[1];if(u>=z)return null;const a=avance(E,u),g=etat(E,a,X),h=etat(E,a+.03,X),k=S(u,z-.3,z),r=opts(g,.9);
+  let rec=0,vib=0;for(const [q,f] of E.choc||[])if(u>q){const w=f*Math.exp(-(u-q)*6.5)*Math.min(1,(u-q)/.025);if(w>rec){rec=w;vib=Math.sin((u-q)*70)}}
+  const ef=Math.min(1,Math.abs(g.le)*2.6)*(1-k),v=Math.min(1,Math.hypot(h.hx-g.hx,h.hy-g.hy,30*(h.sa-g.sa))/22),app=ez(S(u,0,.2))*(1-ez(k));
+  if(k>0){const e=k*k*(3-2*k);r.hand=[lp(g.hx,REP.hx,e),lp(g.hy,REP.hy,e)];let d=REP.sa-g.sa;d=Math.atan2(Math.sin(d),Math.cos(d));r.sa=g.sa+d*e;r.L=lp(g.L,REP.L,e);r.anim.lean*=1-e;r.anim.tete*=1-e}
+  /* la main cède, le bâton vibre, le buste recule ; les bottes s'écartent et tiennent */r.hand=[r.hand[0]-7*rec,r.hand[1]-3*rec];r.sa+=.1*rec*vib;r.glow=Math.min(1.2,r.glow+.3*rec);r.dx=-4*rec;
+  Object.assign(r.anim,{lean:r.anim.lean*.85-.16*rec,capeUp:.25*v*app+.5*rec,vent:r.anim.vent+3*rec,iy:1-app*(.04+.07*ef*v)-.06*rec,pr:-app*(8+9*ef)-3*rec,pv:app*(8+9*ef)});
+  /* le bâton passe sous le menton, jamais devant le visage : la main descend quand la hampe se couche */{const co=Math.cos(r.sa),w=ez(S(co,.3,.65));if(w>0)r.hand[1]=lp(r.hand[1],Math.max(r.hand[1],Math.min(-52,-79+(r.hand[0]-8)*Math.tan(r.sa)+105*(1-r.anim.iy))),w);
+    /* bâton dressé ou jeté en arrière, main haute : le bras s'ouvre vers le dehors ; bâton couché derrière lui : la main reste à la poitrine */const si=-Math.sin(r.sa),h=S(si,.45,.8)*S(-r.hand[1],80,96);if(h>0)r.hand[0]=lp(r.hand[0],Math.max(r.hand[0],45+8*Math.max(0,-co)),h),r.hand[1]=lp(r.hand[1],Math.max(r.hand[1],-101),h*S(-co,.1,.5));if(si>.6)r.hand[0]=lp(r.hand[0],Math.max(r.hand[0],37-Math.max(0,110+r.hand[1])*co/si),S(si,.6,.85));const d=S(-co,.7,.95);if(d>0)r.hand[1]=lp(r.hand[1],Math.max(r.hand[1],-66),d)}
+  r.L=lp(r.L,79,.7);return r};
 /* ---- contre de rage : un bras seul (Kevin, 24 déc. : « sur les contres de rage, peut être voir plus petit ») ----
    La lumière quitte la lanterne du Veilleur en rubans, devient une manche, puis une main qui prend l'arme. Elle y retourne ensuite. */
 const ruban=(c,P,l0,l1,col)=>{const N=22,A=[],B=[];for(let i=0;i<=N;i++){const k=i/N,p=P(k),q=P(Math.min(1,k+.02)),r=P(Math.max(0,k-.02)),dx=q[0]-r[0],dy=q[1]-r[1],n=Math.hypot(dx,dy)||1,l=lp(l0,l1,k);A.push([p[0]-dy/n*l,p[1]+dx/n*l]);B.unshift([p[0]+dy/n*l,p[1]-dx/n*l])}poly(c,A.concat(B),col)};

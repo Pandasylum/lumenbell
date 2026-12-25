@@ -541,3 +541,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : le vieil homme garde ses blessures de la première phase jusqu'à la fin, et chaque rage et chaque ultime a son propre contre.
 - 25 déc. 2026 · Cour d'entraînement : « Entraîne-toi » enchaîne trois gestes au hasard. Réussis-les tous, et ta petite lumière tente quelque chose de bien trop grand pour elle. Même le vieux maître lève un sourcil.
 - 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : au dernier coup, la verrière de la chambre éclate et le jour tombe enfin sur les deux amis. Il ne repart plus.
+- 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : à chaque grand contre, le Veilleur mène le geste et son esprit le suit. Quand le coup porte, il le sent jusque dans ses bottes.
