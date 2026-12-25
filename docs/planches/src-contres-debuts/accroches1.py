@@ -34,4 +34,5 @@
 ("  DYN.cam(Q,2);\n","  DYN.cam(Q,2);if(CD.on)CD.fonte.cam(ctx,CD.fonte.u);\n"),
 ("  drawBoss2();VIVANT.apres(2);","  if(CD.on)CD.fonte.sous(ctx,CD.fonte.u);drawBoss2();VIVANT.apres(2);"),
 ("SP=jeu(n);try{const q=posture","SP=CD.on&&(CD.k==='fo'||CD.k==='fo2')?CD.fonte.etat(jeu,n):jeu(n);try{const q=posture"),
+("pBridge=()=>{pEns();return bgBridge}","pBridge=()=>{pEns();return CD.bras.pont(bgBridge)}"),
 ]
