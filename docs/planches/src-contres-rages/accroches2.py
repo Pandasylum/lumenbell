@@ -45,4 +45,9 @@
 ("const[x,y]=CL[n][i];const X=","const[x,y]=CL[n][i];if(CFK.on&&n==='mi'&&!i)continue;const X="),
 ("const comboOf=(pool,n)=>","const comboOf=(pool,n)=>CFK.sort!=null?[pool[CFK.sort]]:"),
 ("eclats(c,t);souffle(c,t);","if(CFK.on)CFK.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);"),
+# la Voix déchiquetée : ses propres accrocs, poussés plus loin, et son miroir éclaté
+("const p=pTR[n],b=.78","const p=n>1&&CFK.trv&&CFK.trv()||pTR[n],b=.78"),
+("const Z=CAR=RO[N].map(L=>L.map(at));","const Z=CAR=(N>1&&CFK.robe?CFK.robe(RO[N]):RO[N]).map(L=>L.map(at));"),
+("return N>1?[.30,.44,.62,.38][r]:N","return N>1?[.30,.44,.62,.38][r]*(CFK.rub?CFK.rub():1):N"),
+("F.push(at([th,(i%2?.93:.80)-.09*H(i,31)]))","F.push(at([th,((i%2?.93:.80)-.09*H(i,31))*(CFK.dos?CFK.dos(i):1)]))"),
 ]
