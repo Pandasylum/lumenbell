@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menus des Chapitres V, VI, VII et tours du Hub</title>
+<style>
+*{box-sizing:border-box}html{background:#0c0f1c}body{margin:0;color:#e9e4d6;font:400 16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}h1{font-size:24px;line-height:1.2;margin:0 0 4px}h2{font-size:20px;line-height:1.25;margin:34px 0 8px}p{margin:0 0 10px;max-width:70ch}ul{margin:10px 0 0;padding-left:22px}li{margin:0 0 7px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}.g{display:flex;gap:4px;flex-wrap:wrap}
+button{font:600 14px/1 system-ui,sans-serif;color:#cfc9ba;background:#1d2340;border:1px solid #343c63;border-radius:6px;min-height:40px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:#e2b566;border-color:#e2b566;color:#1a1420}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.vue{position:relative;overflow:hidden;margin:0 auto;background:#05070f}.vue iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}.att{position:absolute;inset:0;display:grid;place-items:center;opacity:.7}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}img{width:100%;display:block}figcaption{font-size:14px;opacity:.8;margin-top:4px}@media(max-width:700px){.duo{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Menus des Chapitres V, VI, VII et tours du Hub</h1>
+<p>Rien n'est dans le jeu. C'est le vrai menu et le vrai Hub, avec seulement les dessins neufs ajoutés.</p>
+<h2>Les trois menus</h2>
+<div class="bar"><div class="g" id="ch"><button data-c="5">V · Ashen Vigil</button><button data-c="6">VI · The Breach</button><button data-c="7">VII · The First Bell</button></div><div class="g" id="fo"><button data-t="1280x720">PC</button><button data-t="915x412">Téléphone</button></div><button id="son" aria-pressed="false">Musique</button></div>
+<div class="vue" id="vm"></div>
+<ul id="note"></ul>
+<h2>À comparer avec le jeu</h2>
+<div class="duo"><figure><img src="/*IMG-c1*/" alt="Menu du Chapitre I dans le jeu"><figcaption>Chapitre I, dans le jeu</figcaption></figure><figure><img src="/*IMG-c4*/" alt="Menu du Chapitre IV dans le jeu"><figcaption>Chapitre IV, dans le jeu</figcaption></figure></div>
+<h2>Les éléments qui débordent des tours</h2>
+<p>Choisis la tour en péril. Comme dans le jeu, l'élément grandit si on ne touche à rien et répond quand on touche la tour.</p>
+<div class="bar"><div class="g" id="to"><button data-n="1">I feu</button><button data-n="2">II eau</button><button data-n="3">III ronce</button><button data-n="4">IV givre</button><button data-n="5">V cendre</button><button data-n="6">VI ombre</button><button data-n="7">VII lumière</button></div><div class="g" id="fh"><button data-t="1920x1080">PC</button><button data-t="915x412">Téléphone</button></div><button id="lo" aria-pressed="true">De près</button></div>
+<div class="vue" id="vh"></div>
+<ul>
+<li><b>I et II</b> : le jeu actuel, rien n'a changé.</li>
+<li><b>III, ronce</b> : dans le jeu actuel, on voit deux cloches l'une sur l'autre et une fausse fenêtre allumée. C'est corrigé ici.</li>
+<li><b>IV, givre</b> : tu l'avais validé le 18 décembre, mais il n'est pas dans le jeu. La tour IV n'a aucun élément aujourd'hui.</li>
+<li><b>V, cendre</b> : elle déborde de la cloche, coule le long de la tour et s'amasse sur les rebords. Un panache gris part au vent.</li>
+<li><b>VI, ombre</b> : une fumée noire bordée de violet monte autour du toit et roule par-dessus la galerie.</li>
+<li><b>VII, lumière</b> : proposition, tu n'avais pas choisi d'élément pour elle. Elle n'apparaît qu'après la révélation, qui ne change pas.</li>
+</ul>
+</main><script>
+/*DONNEES*/
+const $=s=>document.querySelector(s),NOTE={
+5:["Dans le jour gris, l'ombre du Désenchaîné. Seuls ses deux yeux pâles s'ouvrent et se ferment.","Au fond du couloir, une petite silhouette lève sa lanterne blanche : L'Argenté veille.","Nom de l'épreuve à valider : « Épreuve de la cendre » / « Trial by Ash »."],
+6:["Devant la lune, la tête du dragon dans l'ombre, le bas perdu dans la brume. Ses yeux violets s'ouvrent et se ferment.","Vharos n'est pas montré, et rien n'annonce sa transformation.","Nom de l'épreuve à valider : « Épreuve de l'ombre » / « Trial by Shadow »."],
+7:["La grande cloche, la lune, et une vieille main fermée sur une chaîne. On ne voit rien d'autre de l'homme.","Le bas de la chaîne se perd dans les nuages : rien n'annonce ce qu'elle tient.","Nom de l'épreuve à valider : « Épreuve de la lumière » / « Trial by Light »."]};
+const st={c:5,t:innerWidth<760?'915x412':'1280x720',n:5,h:innerWidth<760?'915x412':'1920x1080',lo:true};let fm=null,fh=null,au=null,jeton=0;
+const lire=async k=>new Response(new Blob([Uint8Array.from(atob(PAGES[k]),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+function cadre(v,f,t){const [w,h]=t.split('x').map(Number),L=v.parentNode.clientWidth-32,k=Math.min(L/w,Math.max(260,innerHeight-110)/h);v.style.width=Math.round(w*k)+'px';v.style.height=Math.round(h*k)+'px';if(f){f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+k+')'}return[w,h,k]}
+const pln=()=>{try{return fh&&fh.contentWindow.PLN}catch(e){return null}};
+function taille(){cadre($('#vm'),fm,st.t);const [w,h,k]=cadre($('#vh'),fh,st.h),p=pln();if(!p||!p.souffre||!st.lo)return;try{const t=p.tour(st.n),ht=st.n===7?400:215,z=Math.max(1,Math.min(3.6,h*.86/(ht*t.s))),X=Math.max(w/2/z,Math.min(w-w/2/z,t.x)),Y=Math.max(h/2/z,Math.min(h-h/2/z,t.y-ht*.47*t.s));fh.style.transform=`scale(${k*z}) translate(${w/2/z-X}px,${h/2/z-Y}px)`}catch(e){}}
+function maj(){for(const [s,d,v] of [['#ch','c',st.c],['#fo','t',st.t],['#to','n',st.n],['#fh','t',st.h]])document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[d]===String(v)));$('#lo').setAttribute('aria-pressed',st.lo);$('#son').setAttribute('aria-pressed',!!au);$('#note').innerHTML=NOTE[st.c].map(x=>'<li>'+x+'</li>').join('')}
+function poseFr(v,h,titre){const f=document.createElement('iframe');f.title=titre;f.srcdoc=h;v.replaceChildren(f);return f}
+async function menu(){const j=++jeton;$('#vm').innerHTML='<div class="att">Chargement…</div>';const h=await lire(st.c);if(j!==jeton)return;fm=poseFr($('#vm'),h,'Menu');taille()}
+function musique(on){if(au){au.pause();au=null}if(on){au=new Audio('data:audio/mpeg;base64,'+SONS[st.c]);au.loop=true;au.volume=.8;au.play().catch(()=>{})}}
+async function hub(){$('#vh').innerHTML='<div class="att">Chargement…</div>';fh=poseFr($('#vh'),await lire('hub'),'Hub');taille();const i=setInterval(()=>{const p=pln();if(p&&p.souffre){clearInterval(i);p.souffre(st.n);setTimeout(taille,60)}},150)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.c){st.c=+d.c;menu();musique(!!au)}else if(d.n){st.n=+d.n;const p=pln();if(p&&p.souffre)p.souffre(st.n);setTimeout(taille,60)}else if(d.t){if(b.closest('#fo'))st.t=d.t;else{st.h=d.t;setTimeout(()=>{const p=pln();if(p)p.souffre(st.n);taille()},400)}}else if(b.id==='lo')st.lo=!st.lo;else if(b.id==='son')musique(!au);maj();taille()});
+addEventListener('resize',taille);maj();taille();menu();hub();
+</script></body></html>
