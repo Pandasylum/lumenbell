@@ -257,6 +257,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C1 : contres de rage et d'ultime dans le jeu, l'esprit du Veilleur, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c1-contres-finaux.md
 - 2026-12-25 · C2 : contres de rage et d'ultime dans le jeu, naissance du Phare allongée, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c2-contres-finaux.md
 - 2026-12-25 · C7 : règles des combats (fantômes et géants en P1, esprit blanc du Premier en P2, rage et ultime sur les deux premières parties de la P3, final aux huit coups) · docs/decisions/2026-12-25-c7-combats.md
+- 2026-12-25 · C7 : l'esprit blanc du Premier porte une épée de lumière qui noircit à chaque rage · docs/decisions/2026-12-25-c7-esprit-blanc.md
 - 2026-12-25 · C7 : réponses de Kevin (trois choix qui scintillent, la cloche lie à nouveau le Premier, pièges dans l'escalier, jauge normale en duo puis figée au final, reprises de la phase III, final très cinéma) · docs/decisions/2026-12-25-c7-reponses.md
 - 2026-12-25 · Hub : révélation de la septième tour après la fin du C6, une seule fois, sans texte (planche validée, pas codée) · docs/decisions/2026-12-25-hub-septieme-tour.md
 - 2026-12-25 · C3 : contres de rage et d'ultime dans le jeu, sans foudre, décor cassé qui reste ; lanterne de l'esprit entière au C1, C2, C3 (planche validée) · docs/decisions/2026-12-25-c3-contres-finaux.md
@@ -265,3 +266,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C1 à C3 : l'esprit du Veilleur bouge de tout son corps pendant les contres (appuis, bassin, buste), jamais penché d'un bloc ; outil commun `E.pas` · docs/decisions/2026-12-25-esprit-corps.md
 - 2026-12-25 · Hub et comptine du terrain d'entraînement : même mélodie, le thème du Veilleur (mêmes durées et boucles) · docs/decisions/2026-12-25-theme-veilleur.md
 - 2026-12-25 : C7, voix du Premier (deux phrases, voix n° 1) → docs/decisions/2026-12-25-c7-voix-premier.md
+- 2026-12-25 · C7 : les six fantômes et leurs géants en ombre, l'esprit blanc et les sept couleurs, dessins et mouvements validés · docs/decisions/2026-12-25-c7-fantomes.md
+- 2026-12-25 · Menus des C5, C6, C7 (C7 : salle vide, lune, fumée, sans cloche) et éléments des tours IV à VII du Hub ; Veilleur toujours posé sur la dalle · docs/decisions/2026-12-25-menus-c5-c7.md
