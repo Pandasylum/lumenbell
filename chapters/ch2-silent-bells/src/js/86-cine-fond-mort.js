@@ -129,12 +129,7 @@ function grains(c,t){c.save();for(let i=0;i<GR.length;i++){const[a,b,d,e,f]=GR[i
 function hautes(c,t){const r=F_.rnd(14);for(let i=0;i<18;i++){const x=214+r()*300,y=-22+r()*150,a=eio(seg01(t,10.4+i*.12,.7))*(.82+.18*Math.sin(t*1.3+i*2.1)),q=1.1+.5*((i*7)%3);if(a<=0)continue;gl(c,x,y,8+q*2,'190,255,246',a*.6);c.save();c.globalAlpha*=a;c.fillStyle='#f4fffc';c.beginPath();c.ellipse(x,y,q*.8,q,0,0,TAU);c.fill();c.restore()}}
 const F_=CFX;
 /* ---------- la mer : le coup et la chute la soulèvent derrière le pont ---------- */
-function gerbeMer(c,x,t0,h,w,t,sd){const u=(t-t0)/1.25;if(u<=0||u>=1)return;const H_=h*(1-Math.pow(2*Math.min(1,u*1.12)-1,2))*(u<.45?1:.96),W_=w*(.7+.5*u);if(H_<2)return;c.save();c.beginPath();c.rect(x-w*3,-60,w*6,G-24+60);c.clip();const yb=G-20;
-  const pk=[[-.52,.62,.55],[.5,.74,.52],[-.04,1,.62]];
-  for(const[dx,kh,kw]of pk){const X=x+dx*W_,hh=H_*kh*(.86+.2*NV.H1(kh*9|0,sd)),ww=W_*kw*1.25,m=(k,col,sx)=>{c.fillStyle=col;c.beginPath();c.moveTo(X-ww*k+sx,yb);c.bezierCurveTo(X-ww*.42*k+sx,yb-hh*.06,X-ww*.14*k+sx,yb-hh*.52*k,X+sx*.4-1.5,yb-hh*k);c.quadraticCurveTo(X+sx*.4,yb-hh*k-3,X+sx*.4+2,yb-hh*k+1);c.bezierCurveTo(X+ww*.16*k+sx,yb-hh*.5*k,X+ww*.4*k+sx,yb-hh*.08,X+ww*k+sx,yb);c.closePath();c.fill()};m(1,'#79bdb4',0);m(.86,'#b9e6d9',-ww*.06);m(.6,'#e9fff5',-ww*.12)}
-  c.restore();
-  c.fillStyle='#d9fff2';for(let i=0;i<16;i++){const a=NV.H1(i,sd+9)*2-1,b=NV.H1(i,sd+4),v=cl(u*1.25-b*.2);if(v<=0||v>=1)continue;const px=x+a*W_*(.4+1.3*v),py=yb-h*(.45+1.0*NV.H1(i+3,sd+21))*4*v*(1-v)*.95;if(py>yb-2)continue;c.beginPath();c.ellipse(px,py,1.3+1.8*b*(1-v),(1.8+2.4*b)*(1-v*.5),a*.6,0,TAU);c.fill()}}
-function mer(c,t){[[2.78,330,62,26,1],[2.9,226,44,22,2],[2.92,560,48,22,3],[C_+.08,298,92,34,4],[C_+.16,196,58,26,5],[C_+.2,420,70,28,6],[C_+.34,110,40,22,7],[C_+.36,548,46,24,8]].forEach(q=>gerbeMer(c,q[1],q[0],q[2],q[3],t,q[4]));
+function mer(c,t){RPR.merMort(c,G,[[2.78,330,62,26,1],[2.9,226,44,22,2],[2.92,560,48,22,3],[C_+.08,298,92,34,4],[C_+.16,196,58,26,5],[C_+.2,420,70,28,6],[C_+.34,110,40,22,7],[C_+.36,548,46,24,8]],t);
   /* le reflet de la lumière qui monte, dans l'eau */const a=seg01(t,MZ.rompt+.1,.8)*(1-seg01(t,11.4,1.8));if(a>0){c.save();for(let i=0;i<9;i++){const y=G-43+i*2.6,w=(20+i*7)*(1+.2*Math.sin(t*1.7+i*2));c.globalAlpha=a*(.30-.02*i);c.fillStyle=i%3?'#8df0e2':'#eafffa';c.beginPath();c.ellipse(NAP[0]+Math.sin(t*1.3+i*1.4)*9,y,w,1.1,0,0,TAU);c.fill()}c.restore()}}
 /* ---------- le Phare : la tour encaisse, puis elle retient tout le poids du monstre ; ses fenêtres s'éteignent une à une ---------- */
 const LT=piste([[0,0],[MZ.agrippe,0],[4.3,.018],[MZ.cede,.05],[MZ.lache-.02,.095],[MZ.lache+.12,-.03],[MZ.lache+.32,.018],[MZ.lache+.55,-.008],[6.3,0],[MZ.fin,0]]);
@@ -142,7 +137,7 @@ function leanTour(t,u){return LT(t-.10*(1-u))*u}
 const HT={t0:.38,t1:.68,t2:1,rL0:.3,rL1:.5,rL2:.6,rR0:.45,poing:.35,harpon:.25,piedL:0,piedR:0};
 const secT=t=>pic(t,2.76,.03,.16)*5+pic(t,C_,.03,.2)*4+MZ.zaps.reduce((a,z)=>a+pic(t,z,.02,.08)*1.4,0);
 function poseS([n,,,T],t){const u=HT[n]||0,q=abs({...T}),L=leanTour(t,u),sec=secT(t);q.x+=-L*(G-q.y)*.9+Math.sin(t*78+u*9)*sec*u;q.y+=Math.abs(L)*12*u+Math.cos(t*66+u*5)*sec*.4*u;q.r=(q.r||0)-L*(n==='t2'?1.25:.9);return q}
-function socleP(c,t){
+function socleP(c,t){RPR.lumP=n=>1-eio(seg01(t,MZ.fenetres+(n==='t2'?0:n==='t1'?.5:1),.9));
   LISTE.forEach(l=>{const n=l[0];if(!SOUCHE.has(n))return;const q=poseS(l,t);mettre(c,PC[P_[n][1]],q);
     if(n==='t0'||n==='t1'||n==='t2'){const h=n==='t2'?96:n==='t1'?64:66;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx||1,q.sy||1);for(let i=-2;i<=2;i++){const k=eio(seg01(t,MZ.fenetres+(n==='t2'?0:n==='t1'?.5:1)+((i*3+12)%5)*.13,.35));if(k<=0||n==='t2')continue;c.globalAlpha=k;c.fillStyle='#0d1422';c.fillRect(Math.sin(i*.52)*44-3.4,-h-11.4,6.8,10.8)}c.restore()}})}
 const TUI=[];{const r=rnd(77);for(let i=0;i<15;i++)TUI.push([i<4?4.3+i*.17:i<9?MZ.lache+.02+(i-4)*.05:C_+.02+(i-9)*.05,592+r()*(i<9?40:150),i<9?246:232+r()*20,(r()-.62)*110,3.5+r()*4.5,r()*9])}
@@ -214,7 +209,7 @@ const scene=(c,t,rt_)=>{NV.G2=null;if(vu==null||t<vu||t<.05){BAT=rt_-t;liens()}v
   for(let i=0;i<9;i++){const u=(t-2.74-i*.02)/1.5;if(u<=0||u>=1)continue;const a=-2.9+i*.34,v=150+70*NV.H1(i,3),x=470+Math.cos(a)*v*eo(u)*1.1,y=236+Math.sin(a)*v*.8*eo(u)+190*u*u,s=(5+5*NV.H1(i,5))*(1-u*.35);c.save();c.globalAlpha=1-Math.pow(u,5);c.translate(x,y);c.rotate(i+u*7);c.beginPath();c.moveTo(-s,0);c.quadraticCurveTo(-s*.2,-s*.8,s,-s*.2);c.quadraticCurveTo(s*.2,s*.2,s*.5,s*.8);c.quadraticCurveTo(-s*.5,s*.6,-s,0);c.closePath();c.strokeStyle='#0a1e30';c.lineWidth=1.5;c.stroke();c.fillStyle=i%2?'#256a70':'#3f9d8f';c.fill();c.strokeStyle='#94606e';c.lineWidth=1.4;c.beginPath();c.moveTo(s*.9,-s*.15);c.quadraticCurveTo(s*.2,s*.2,s*.45,s*.7);c.stroke();c.restore()}
   /* la chute : le pont, l'eau, la poussière ; puis chaque bras qui claque */
   [[C_,374,120,0],[C_+.09,300,60,1],[C_+.13,452,64,2],[6.68,228,34,3],[7.38,204,34,4],[8.62,226,30,5]].forEach(([a,x,w,i])=>{const k=(t-a)/(i?.55:.9);if(k>0&&k<1){F.poussiere(c,x,SOLB+9,k,w,44+i);}});
-  {const u=(t-C_)/.75;if(u>0&&u<1){c.fillStyle='#d9fff2';for(let i=0;i<34;i++){const a=NV.H1(i,71)*2-1,b=NV.H1(i,72),x=374+a*(70+150*u),y=SOLB+6-(70+80*b)*4*u*(1-u)*(1-.5*Math.abs(a));c.globalAlpha=1-u*u;c.beginPath();c.ellipse(x,y,1.2+1.6*b,2+2.6*b*(1-u),a*.7,0,TAU);c.fill()}c.globalAlpha=1}}
+  RPR.embruns(c,374,SOLB+2,64,130,t-C_,1.05,71,34,i=>SOLB+4+22*RPR.H(i,73));
   voiles(c,t);grains(c,t);hautes(c,t);F.air(c,t);
   if(t>MZ.fin-1.6)gl(c,CLOCHE[0],CLOCHE[1],46,'190,255,240',.22*cl((t-MZ.fin+1.6)/.5));
   return{sh,dx:PASX(t)}};

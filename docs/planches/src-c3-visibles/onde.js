@@ -1,0 +1,20 @@
+/* OF : le bouclier et l'onde de feu du dernier contre des Égarés. La paroi est une cloche posée sur les dalles : son bord fait le tour devant le Veilleur (PL : le sol vu de biais), rien n'est coupé au sol. */
+const OF=(()=>{const {cl,sm,eo,lp,HZ,feu}=LB.grands,PL=.13,TT=[[1,'#b5521a',.72],[.62,'#ffae2a',.88],[.26,'#fff6d8',1]];
+  /* un tour complet : la voûte (demi-cercle), puis le bord posé au sol, du même trait ; k : +1 dehors, -1 dedans */
+  const N=96,br=(R,Ry,i,o)=>{const a=Math.PI+i/N*Math.PI*2,h=i<=N/2;return[HXF+Math.cos(a)*(R+o),HYF+Math.sin(a)*(h?Ry+o:R*PL+o*.3)]};
+  /* la jonction du sol et de la voûte est arrondie : la paroi tourne vers l'avant, elle ne fait pas un coin */
+  const PO=[1,2,3,4,5,6,7,6,5,4,3,2,1],pt=(R,Ry,i,o)=>{let x=0,y=0;const f=Math.min(1,Math.max(0,1.4-Math.min(Math.abs(i-N/2),i,N-i)/10)),p=br(R,Ry,i%N,o);if(f<=0)return p;for(let k=0;k<13;k++){const q=br(R,Ry,(i+k-6+N)%N,o);x+=q[0]*PO[k]/49;y+=q[1]*PO[k]/49}return[p[0]+(x-p[0])*f,p[1]+(y-p[1])*f]};
+  function paroi(R,Ry,w,t,al){for(const [m,col,a]of TT){X.globalAlpha=a*al;X.fillStyle=col;X.beginPath();for(let i=0;i<=N;i++){const o=w*m*(.55+.3*Math.sin(i*.785+t*14)+.12*Math.sin(i*1.309-t*19)),p=pt(R,Ry,i,o);i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.closePath();for(let i=N;i>=0;i--){const p=pt(R,Ry,i,-w*m*.55);i<N?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.closePath();X.fill()}X.globalAlpha=1}
+  /* le feu sur les dalles : des langues tout le long du bord, plus hautes vers le côté qui avance */
+  function pied(R,h,t,al,sd){const F=[],n=Math.min(46,Math.max(14,Math.round(R/14)));for(let i=0;i<=n;i++){const a=Math.PI*(i/n)*.98+.01,x=HXF+Math.cos(a)*R,y=HYF+Math.sin(a)*R*PL+4;if(x<-60||x>1030||y>H+60)continue;const c_=.5+1.1*Math.pow(Math.abs(Math.cos(a)),3)*(Math.cos(a)>0?1:.6)+.2*Math.sin(a);F.push([x+(HZ(i,sd)-.5)*10,y,(8+9*HZ(i,sd+1))*(.6+h/90),h*c_*(.45+.95*HZ(i,sd+2)+.12*Math.sin(t*17+i*2)),i*1.7])}
+    F.sort((a,b)=>a[1]-b[1]);X.save();X.globalAlpha=al;feu(X,F,t);X.restore()}
+  /* la lumière qu'elle pose sur le sol, sous les pieds de tous */
+  const sol=(R,al)=>{if(al<=.01)return;/* au fond, le sol s'arrête à la lisière : la lueur s'y tasse */for(const [k,a0]of[[PL,0],[.045,Math.PI]]){X.save();X.translate(HXF,HYF);X.scale(1,k);X.globalCompositeOperation='lighter';const g=X.createRadialGradient(0,0,R*.55,0,0,R*1.22);g.addColorStop(0,'rgba(255,170,60,0)');g.addColorStop(.68,'rgba(255,176,70,'+.15*al+')');g.addColorStop(1,'rgba(255,140,40,0)');X.fillStyle=g;X.beginPath();X.arc(0,0,R*1.25,a0,a0+Math.PI);X.fill();X.restore()}};
+  /* l'arrière de l'ovale, plus pâle : peint avant les Égarés, il passe derrière eux */
+  function dos(R,w,h,t,al){if(al<=.01||R>1400)return;X.save();const y=a=>HYF-4-Math.sin(a)*R*.05;for(const [m,col,a_]of TT){X.globalAlpha=a_*al*.55;X.strokeStyle=col;X.lineWidth=w*m;X.beginPath();for(let i=0;i<=40;i++){const a=Math.PI*i/40;X[i?'lineTo':'moveTo'](HXF+Math.cos(a)*R*.985,y(a))}X.stroke()}
+    const F=[],n=Math.min(34,Math.round(R/20));for(let i=1;i<n;i++){const a=Math.PI*i/n,x=HXF+Math.cos(a)*R*.985;if(x<-40||x>1000)continue;F.push([x,y(a)+2,5+4*HZ(i,21),h*(.35+.7*HZ(i,22)),i*2.1])}X.globalAlpha=.6*al;feu(X,F,t);X.restore()}
+  return{
+    arriere(t){if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;if(u<E.boom){const v=cl((u-E.channel)/(E.boom-E.channel));if(v>0){sol(lp(E.r0,E.r1,ez(v)),v);dos(lp(E.r0,E.r1,ez(v)),3+3*v,8+16*v,t,Math.min(1,v*2.4))}}else{const v=u-E.boom,z=1-sm(v/1.1);sol(E.r1+E.speed*v,z);dos(E.r1+E.speed*v,(5+5*eo(v/.12))*z,(24+34*eo(v/.12))*z,t,z)}},
+    bouclier(r,v,t){const sh=Math.sin(t*50)*2*v;X.save();X.translate(sh,0);X.globalAlpha=.1*v;X.fillStyle='#ffc65a';X.beginPath();for(let i=0;i<=N;i++){const p=pt(r,r,i,0);i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.fill();X.globalAlpha=1;paroi(r,r,20*v+4,t,Math.min(1,v*2.2));pied(r,10+34*v,t,Math.min(1,v*2.4),3);X.restore()},
+    onde(v,E,t){const R=E.r1+E.speed*v,z=1-sm(v/1.1);if(z<=0||R>1900)return;const Ry=E.r1+330*v,e=eo(v/.12);X.save();if(R<1300)paroi(R,Ry,(24+34*e)*z,t,z);
+      pied(R*.985,(44+92*e)*z,t,z,3);pied(R*.9,(30+40*e)*z*Math.min(1,v*8),t+1,.85*z,9);X.restore()}}})();

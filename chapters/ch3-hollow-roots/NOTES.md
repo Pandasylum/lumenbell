@@ -100,3 +100,7 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
   - `ZE` (24) : zoom que les égarés ignorent pour choisir leur finesse ; sans lui, un gros plan recuit leurs neuf corps (0,5 à 0,7 s d'arrêt sur le serveur).
   - `S.flashHit` ne redescend pas hors du combat : une scène qui rend la lumière elle-même le remet à zéro, sinon le combat reprend sombre.
   - Coût (serveur, sans carte graphique, 915 px) : phase II 37 ms par image au lieu de 34, Cerf 26 au lieu de 19 ; la forêt en fait l'essentiel (`bandes`, 13 : on ne cuit que les bandes où elle peint). Rien mesuré sur le Redmi.
+
+- 25 déc. 2026, défauts visibles (`docs/decisions/2026-12-25-c3-visibles.md`) :
+  - Bras-racines : `k` va de `-F` (pied dans le sol) à 1 (griffe) ; `RAM.brasPied` donne le pied et `F`. `SORTIE.liens` repeint les ronces de la masse devant les pieds, avec la même sève et la même ombre (`SORTIE.masse`) : sans cela, un raccord se voit.
+  - `ONDEF.arriere` se peint avant les égarés, `bouclier` et `onde` après.

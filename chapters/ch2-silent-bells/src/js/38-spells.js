@@ -360,8 +360,7 @@ const MIR_FX={verre:['#0e2f38','#25666c','#5fa6a4','#a6e3cc','#e4fff4'],tranche:
   unite:1.3,vrille:7,                                                           /* taille de l'éclat ; tours (rad) de vrille à la sortie du miroir */
   plonge:{dx:58,dur:.3},                                                         /* esquivé : plonge devant le Veilleur (dx depuis le point visé), en dur s (= le plouf du jeu) */
   bris:{n:14,v:230,g:420,vie:.95,miroir:[5,11]},                                 /* morceaux d'un miroir qui éclate */
-  felure:[[[0,0],[6,-14],[2,-26],[9,-38]],[[0,0],[13,-3],[22,-10],[34,-8]],[[0,0],[9,11],[12,24],[20,34]],[[0,0],[-11,7],[-24,12],[-30,22]],[[0,0],[-10,-9],[-17,-22],[-28,-26]]],
-  salle:{a:[.42,.16,.2,.14,.5]}};                                                 /* miroirs de la salle : alpha tranche, face, facette, reflet, liseré */
+  felure:[[[0,0],[6,-14],[2,-26],[9,-38]],[[0,0],[13,-3],[22,-10],[34,-8]],[[0,0],[9,11],[12,24],[20,34]],[[0,0],[-11,7],[-24,12],[-30,22]],[[0,0],[-10,-9],[-17,-22],[-28,-26]]]};
 let MIR_B=[];
 function mirP(P,col,k){k=k||1;ctx.fillStyle=col;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0]*k,p[1]*k):ctx.moveTo(p[0]*k,p[1]*k));ctx.closePath();ctx.fill()}
 function mirL(P,col,w,k){k=k||1;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0]*k,p[1]*k):ctx.moveTo(p[0]*k,p[1]*k));ctx.stroke()}
@@ -390,15 +389,6 @@ function mirFelures(x,y,k){if(k<=0)return;const T=MIR_FX;ctx.save();ctx.translat
     if(P.length<2)return;mirL(P,T.tranche,3.2);mirL(P,T.voix[1],1.8);mirL(P,T.verre[4],.9);
     if(q>1.4){const a=F[1],b=F[2],w=clamp(q-1.4,0,1),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],e=[m[0]+(b[1]-a[1])*.5*w,m[1]-(b[0]-a[0])*.5*w];mirL([m,e],T.tranche,2.4);mirL([m,e],T.verre[4],.8)}});
   const e=5*k;mirP([[0,-e],[e*.7,0],[0,e],[-e*.7,0]],T.voix[2]);ctx.restore()}
-/* un miroir de la salle, dans son repère (taille s) */
-const MIR_FORME=[[0,-1],[.62,-.15],[.28,.8],[-.3,.62],[-.55,.05]];
-function mirSalle(s){const F=MIR_FORME,A=MIR_FX.salle.a;
-  mirP(F.map(p=>[p[0]+.06,p[1]+.08]),'rgba(6,22,28,'+A[0]+')',s);mirP(F,'rgba(95,166,164,'+A[1]+')',s);
-  mirP([F[0],F[4],F[3],[.02,.12]],'rgba(166,227,204,'+A[2]+')',s);mirP([[-.2,-.62],[.02,-.78],[-.22,.5],[-.4,.36]],'rgba(228,255,244,'+A[3]+')',s);
-  mirL([F[3],F[4],F[0]],'rgba(228,255,244,'+A[4]+')',1.2,s);mirL([F[0],F[1],F[2]],'rgba(6,22,28,.4)',1,s)}
-/* le miroir traversé par la danse (ou qui va l'être) se teinte de violet : remplace le halo et l'ovale */
-function mirAllume(si,m,a){if(a<=0)return;const s=SHARDS[si],F=MIR_FORME;ctx.save();ctx.globalAlpha*=a;ctx.translate(m.x,m.y);ctx.rotate(s.r+rt*s.v);
-  mirP(F,'rgba(122,90,176,.55)',s.s);mirP([F[0],F[F.length-1],[.02,.1]],'rgba(201,162,255,.5)',s.s);mirL(F.concat([F[0]]),MIR_FX.voix[3],1.6,s.s);ctx.restore()}
 /* flight of the Voice's orbs (drawn in 39-voix-sorts.js): slow start then acceleration (`ease` = exponent of the flight, >1), a tremble of `jitter` px at the start */
 const ORB_MENACE={ease:1.45,jitter:1.6};
 /* the mirrors of the hall announce what they are going to do (maquette): lit before they let the orbs of the mirror dance through,
@@ -410,7 +400,7 @@ function mirrorTells(){
   for(const th of S.threats){if(th.k!=='shard'||!th.fly||th.fi!==0)continue;if(lit[th.si])lit[th.si].off=th.t0;
     if(gt>=th.t0-.45&&gt<th.t0){const m=th.fa?faceMirror():shardPos(th.si);craquelure(m.x,m.y,clamp((gt-th.t0+.45)/.4,0,1))}}
   for(const si in lit){const e=lit[si];if(gt<e.on||gt>=e.off)continue;const m=shardPos(+si),a=clamp((gt-e.on)/.4,0,1);
-    mirAllume(+si,m,a);WX.miroir(m,a,false)}}   // planche C2 P1 : son reflet apparaît dans l'eau en même temps
+    WX.miroir(m,a,false)}}   // planche C2 P1 : son reflet apparaît dans l'eau en même temps
 /* ---- Phase II · the Rust Elder ---- */
 function P1(stage,f,b,final,rage){
   const T=[],K=vdk();let t=b,sp='',gi=0;

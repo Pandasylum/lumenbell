@@ -2,10 +2,10 @@
    Dôme levé, le sort monte sur la courbe, passe par-dessus et redescend de l'autre côté ; rien n'entre dans le dôme. Dôme brisé (39-tenirs.js), la courbe tombe avec lui (z, 1 à 0) et le sort s'abat.
    Le dôme se forme en 0,27 s : la courbe à franchir monte avec lui, donc rien ne saute.
    Repère des maquettes (sol G = 424, tour TX = 686) ; X = le centre du dôme dans ce repère. H(x) : hauteur à franchir en x ; coupe(c) : interdit l'intérieur du dôme au dessin.
-   Réglages (px, s, rad) : mord, la nappe mord sur le bord ; monte, elan, spot, large, coupe : le rayon qui grimpe ; pied, bosse : la pente d'approche ; pente, fond : l'eau quitte le dôme en douceur ;
+   Réglages (px, s, rad) : mord, la nappe mord sur le bord ; monte, elan, large, coupe : le rayon qui grimpe ; pied, bosse : la pente d'approche ; pente, fond : l'eau quitte le dôme en douceur ;
    patte : l'ancre ; roue : son rayon ; leve, coule, coupeG, pont : le faisceau géant ; queue, queueF : part de la vague sortie du dôme à la fin du tenir (en hauteurs) ; tasse : ce que la lame de fond perd en passant. */
 const SUR=(()=>{const{TAU,PI,cl,lp,G,H1,lueur}=NV,R=DOME_R;
-const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,spot:.34,large:1.5,coupe:.14,pied:46,bosse:30,pente:.66,fond:26,patte:[185,.9],roue:116,leve:.2,coule:.24,coupeG:.2,pont:32,queue:.9,queueF:1.5,tasse:[.25,.5],
+const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,large:1.5,coupe:.14,pied:46,bosse:30,pente:.66,fond:26,patte:[185,.9],roue:116,leve:.2,coule:.24,coupeG:.2,pont:32,queue:.9,queueF:1.5,tasse:[.25,.5],
   nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
 /* l'état du dôme, lu une fois par image (au combat, et dans l'entrée de la phase III où le Veilleur montre le geste) : k, dôme levé (0 à 1) ; z, sa hauteur s'il tombe ; r, son rayon ; X, son centre ; pa, le sort qui vient de passer (le dôme reste sous lui, il ne retombe pas) */
 let E={t:null};
@@ -31,11 +31,11 @@ function nappe(c,r,b0,b1,h,g,p0,p1,t){if(b1-b0<.04)return;const n=44,cv=cl((b1-b
 /* rayon qui balaie vers la gauche : dès que sa tache touche le bord, la lumière monte sur la courbe et court devant lui. Le rayon se lève avec elle jusqu'à frôler le sommet, puis passe de l'autre côté et reprend le pont.
    Rend faux tant qu'il n'est pas au dôme : le dessin du jeu suffit */
 function versGauche(c,s,tx,w1,al,t){const e=etat(),X=e.X,fini=e.pa,r=(fini?R:e.r)+Z.marge,z0=fini?cl((gt-fini.okT)/Z.coupe):0;if(e.k<.06&&!fini||tx>X+r+w1)return false;
-  const[ox,oy]=s,sx=ox-X,sy=G-oy,d=Math.hypot(sx,sy),ras=sy<60,aT=ras?.16:Math.atan2(sy,sx)+Math.acos(cl(r/d)),q=cl((X+r-tx)/(2*r)),h=aT*(1-Math.pow(1-cl(q/Z.monte),2)),u=cl((X+r+w1-tx)/(2*r+w1)),a0=Math.max(0,h-Z.spot),a1=Math.min(aT+.05,h+Z.spot),
+  const[ox,oy]=s,sx=ox-X,sy=G-oy,d=Math.hypot(sx,sy),ras=sy<60,aT=ras?.16:Math.atan2(sy,sx)+Math.acos(cl(r/d)),q=cl((X+r-tx)/(2*r)),h=RPR.haut(aT)*(1-Math.pow(1-cl(q/Z.monte),2)),u=cl((X+r+w1-tx)/(2*r+w1)),
     tete=PI*Math.min(1,Math.max(q,u*Z.elan)),dz=e.z,px=(1-dz)*(tx-X-Math.cos(h)*r);   // px : dôme brisé, le pied du rayon rejoint le pont là où il en est
   if(tx>X+r){/* il touche encore le pont, au bord du dôme */c.save();coupe(c);NV.cone(c,s,tx,13,w1,al,t);c.restore()}
-  else{c.save();c.globalAlpha*=al*(1-z0);coupe(c);const ras0=cl((q*PI-aT+.7)/.7),B=pt(h,r),g=c.createLinearGradient(ox,oy,B[0],B[1]),
-      P=(u,v)=>{c.beginPath();c.moveTo(ox,oy-13*u);for(let i=0;i<=8;i++){const p=pt(lp(h+(a1-h)*v,h-(h-a0)*v,i/8),r+1+30*v*ras0*(1-i/8));c.lineTo(p[0]+px,p[1])}c.lineTo(ox,oy+13*u);c.closePath()};
+  else{c.save();c.globalAlpha*=al*(1-z0);coupe(c);const B=pt(h,r),g=c.createLinearGradient(ox,oy,B[0],B[1]),
+      P=(u,v)=>RPR.pied(c,ox,oy,[B[0]+px,B[1]],w1,u,v);
     c.globalCompositeOperation='screen';g.addColorStop(0,'rgba(96,214,240,.62)');g.addColorStop(1,'rgba(96,214,240,.3)');P(1.15,1);c.fillStyle=g;c.fill();P(.8,.68);c.fillStyle='rgba(150,240,255,.36)';c.fill();P(.42,.3);c.globalCompositeOperation='source-over';c.fillStyle='rgba(238,255,255,.82)';c.fill();
     c.fillStyle='#f4ffff';c.beginPath();for(let i=0;i<16;i++){const u=(H1(i,1)+t*(.10+.12*H1(i,2)))%1,q=(H1(i,3)*2-1)*lp(10,30,u),x=lp(ox,B[0],u)+q*.4,y=lp(oy,B[1],u)+q,z=(.5+1.2*H1(i,4))*Math.sin(PI*u);c.moveTo(x+z,y);c.arc(x,y,z,0,TAU)}c.fill();c.restore()}
   if(tx<X-r){/* sorti de l'autre côté : il court sur le pont */c.save();coupe(c);c.globalAlpha*=al*dz;const y=G+3,x0=lp(X-r+6,Math.min(X-r+6,tx+130),z0),L=x0-tx;
@@ -46,7 +46,7 @@ function versGauche(c,s,tx,w1,al,t){const e=etat(),X=e.X,fini=e.pa,r=(fini?R:e.r
     const b0=lp(0,PI,z0);nappe(c,r,b0,tete,h,Z.large*(.5+.5*dz),z0>0,tete<PI-.02,t);
     c.fillStyle='#eaffff';c.beginPath();for(let i=0;i<18;i++){const f=(t*2.3+i/18)%1,a=lp(Math.max(b0,h*.7),tete,H1(i,7))+f*.3,p=pt(Math.min(PI,a),r+10+Math.sin(PI*f)*(14+34*H1(i,8))),z=(1-f)*2.6;c.moveTo(p[0]+z,p[1]);c.arc(p[0],p[1],z,0,TAU)}c.fill();
     const p=pt(Math.max(h,.05),r+6);lueur(c,p[0]+px,p[1],52,'214,250,255',.7*(1-z0))});
-  lueur(c,ox,oy,13*3.6+16,'200,250,255',.85*al*(1-z0));return true}
+  lueur(c,ox,oy,35,'200,250,255',.85*al*(1-z0));return true}
 /* rayon qui balaie vers la droite (il part de derrière le Veilleur) : le dôme l'arrête là où il le touche, la lumière monte dans son dos, court par-dessus et redescend devant */
 function versDroite(c,s,tx,w1,al,t){const e=etat(),X=e.X,fini=e.pa,r=(fini?R:e.r)+Z.marge,z0=fini?cl((gt-fini.okT)/Z.coupe):0;if(e.k<.06&&!fini||tx>X+r+w1&&!fini)return false;
   c.save();coupe(c);NV.cone(c,s,tx,13,w1,al,t);c.restore();if(tx<X-r-w1)return true;

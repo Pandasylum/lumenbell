@@ -1,5 +1,7 @@
 /* ---------- backgrounds (Chapter II colour code: tide turquoise; no forge, no snow, no frozen lake, no aurora) ---------- */
 const R2=mulberry(22),SHARDS=[...Array(16)].map(()=>({x:R2()*W,y:30+R2()*330,s:14+R2()*30,r:R2()*6,v:(R2()-.5)*.6,o:R2()*6}));
+/* aucun éclat posé sur la capuche du Veilleur, ni figé dans le puits : ceux-là flottent plus haut, de part et d'autre de sa voûte */
+for(const s of SHARDS){if(s.y>200&&s.y<270&&s.x>400&&s.x<530){s.x+=s.x<460?-122:92;s.y-=160}else if(Math.abs(s.x-HX+6)<62&&s.y>GY-250){s.x-=104;s.y-=74}}
 /* rust on iron, verdigris on bronze */
 /* ---------- cached static layers ----------
    The parts of a background that never move (skies, seas, floors, stone, hull frames, rocks) are drawn once into an off-screen canvas
@@ -132,7 +134,7 @@ function bg2(){
   roomTick();   // the hall closes in (24-p1-boss.js): the mirrors count the rages
   for(const [si,s] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const ra=roomShard(si)*(S.reA>0&&behindClone(s.x,s.y)?1-.85*S.reA:1);if(ra<=0)continue;const cv=S.cine&&S.phase===2?CV.shard(si):null;   // cinematics of phase I (85-cine-voix.js): the mirrors light up, then go out one by one
     ctx.save();ctx.globalAlpha*=ra*(cv?1-CINE_V.die.off*cv.off:1);ctx.translate(s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8);ctx.rotate(s.r+rt*s.v);
-    mirSalle(s.s);roomCrack(si,s.s);if(cv)CV.shardLit(s.s,cv);ctx.restore()}
+    RPR.eclat(si,s.s);roomCrack(si,s.s);if(cv)CV.shardLit(s.s,cv);ctx.restore()}
   // the flooded floor, then the mist over the water
   DEC.SALLE.sol(ctx);
   for(const b of MIR_MIST)if(b.y>=400)mirMist(b);

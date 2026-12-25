@@ -30,20 +30,12 @@ function hole(o){
   battant(o);
   ctx.strokeStyle='#05090d';ctx.lineWidth=4;ctx.beginPath();Q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke()}
 /* the shadow of the Elder on the hull, from which tentacles ripple for a second (maquette `ombre`) */
-let TENT=null;
 function bras(x,p0,p1,p2,w){const f=u=>[0,1].map(k=>(1-u)*(1-u)*p0[k]+2*(1-u)*u*p1[k]+u*u*p2[k]),sp=[];for(let i=0;i<=20;i++)sp.push(f(i/20));
   let[px,py]=sp[20],ang=Math.atan2(py-sp[19][1],px-sp[19][0]);const sens=p2[0]<p0[0]?-1:1;for(let i=1;i<=22;i++){ang+=sens*(.1+i*.008);const d=5.5*(1-i/34);px+=Math.cos(ang)*d;py+=Math.sin(ang)*d;sp.push([px,py])}
   const N=sp.length-1,bord=(i,s)=>{const a=sp[Math.max(0,i-1)],b=sp[Math.min(N,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,e=w*(1-i/N*.88)/2*s;return[sp[i][0]-dy/n*e,sp[i][1]+dx/n*e]};
   x.beginPath();for(let i=0;i<=N;i++)x.lineTo(...bord(i,1));for(let i=N;i>=0;i--)x.lineTo(...bord(i,-1));x.closePath();x.fill()}
 function shadow(t){const A=CINE_A.shadow,v=sm(sg(t,A.t,A.fi))*(1-sm(sg(t,A.t+A.fi+A.hold,A.fo)));if(v<=0)return;
-  const g=sm(sg(t,A.t,A.grow)),w=i=>Math.sin(t*7+i*1.9)*30,AX=700,GR=GY-205;
-  ctx.save();ctx.translate(AX,GR);ctx.scale(1,.7);const n=ctx.createRadialGradient(0,0,60,0,0,370);n.addColorStop(0,`rgba(190,250,234,${.95*v})`);n.addColorStop(.7,`rgba(120,214,202,${.7*v})`);n.addColorStop(1,'rgba(110,200,190,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(0,0,370,0,TAU);ctx.fill();ctx.restore();
-  const L=LB.ailes.X,w0=W+2*L;if(!TENT)TENT=document.createElement('canvas');if(TENT.width!==w0||TENT.height!==H){TENT.width=w0;TENT.height=H}   // the shadow is soft: one pixel per unit is enough; the side wings are covered
-  const x=TENT.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,TENT.width,TENT.height);x.setTransform(1,0,0,1,L,0);x.fillStyle='#010a10';const o=[AX,GR];
-  [[-170,-130,-300,-40,48],[-190,10,-290,60,44],[-120,100,-230,135,38],[170,-130,265,-30,48],[180,20,250,70,44],[110,110,215,140,38]].forEach(([a,b,d,e,l],i)=>
-    bras(x,o,[o[0]+a*g+w(i),o[1]+b*g],[o[0]+d*g,o[1]+e*g+w(i+2)],l));
-  x.beginPath();x.ellipse(AX,GY-215,112,120,0,0,TAU);x.fill();x.fillRect(AX-95,GY-215,190,215);
-  ctx.save();ctx.globalAlpha=v;if(hasFilter)ctx.filter='blur(2px)';ctx.drawImage(TENT,-L,0);ctx.restore()}
+  const g=sm(sg(t,A.t,A.grow)),w=i=>Math.sin(t*7+i*1.9)*30,AX=700,GR=GY-205;RPR.ombreA(t,v,g,bras,LB.ailes.X,RPR.trou(0,0))}
 /* called by bg1 (after the hold, before the figures) */
 function ceiling(){const t=S.cine&&S.phase===1&&S.cine.k==='in'?gt-S.cine.t0:null;S.p2Open=t==null?0:leaf(t);
   ctx.save();ctx.translate(DX,0);plafond();hole(S.p2Open);ctx.restore();if(t!=null)shadow(t)}
@@ -69,7 +61,7 @@ function chain(t,p,hand){const m=p.m,ch=sm(sg(m,4,.2))*(1-sm(sg(m,5.45,.2)));if(
   ctx.save();ctx.globalAlpha=ch;for(let i=0;i<=11;i++){const k=i/11,x=lerp(hand.x,rx,k),y=lerp(hand.y,ry,k)+Math.sin(Math.PI*k)*mou;ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(ry-hand.y,rx-hand.x));ctx.beginPath();ctx.ellipse(0,0,i%2?7:9,i%2?3:6,0,0,TAU);ctx.strokeStyle='#14090c';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#a35f40';ctx.lineWidth=2.4;ctx.stroke();ctx.restore()}ctx.restore()}
 /* the anchor lying on the floor, with its thickness and its shadow (ANCIEN.place); `front` = in front of the Elder (until it goes behind his back) */
 function anchor(t,hand,front){const p=anchorPose(t),sol=1-clamp(p.k/.5,0,1);
-  if(front!==(p.k<.5))return;
+  const av_=1-sm(clamp((p.k-.5)/.3,0,1));if(front?av_<=0:p.k<.5)return;if(front&&av_<1){ctx.save();ctx.globalAlpha*=av_;ANCIEN.place(p,sol);ctx.restore();return}
   ANCIEN.place(p,sol);chain(t,p,hand)}
 /* the anchor planted behind him after the fall off his back (the game's pose, new drawing): clipped at the floor */
 function planted(q){ctx.save();if(q.f>.8){ctx.beginPath();ctx.rect(0,0,W,GY+6);ctx.clip()}ANCIEN.held(q.x,q.y,q.a);ctx.restore()}
@@ -100,7 +92,7 @@ function marche(t){const P=E.pas,X=P.x,q=X/P.n,T=t-P.t,i=max(0,min(P.n-1,Math.fl
   let app=-9;for(let s=0;s<P.n;s++){const a=(s+P.u)*P.d;if(T>=a)app=a}if(T>=z+P.fin-.05)app=z+P.fin-.05;const d=T-app,on=T>0&&T<z?1:0,sens=i%2?1:-1;
   return{dx,legs:[0,1].map(j=>({dx:w[j]-dx,dy:lv[j],r:rr[j]})),bb:(d<1?13*exp(-7*d)*sin(min(1,d*9)*PI/2+d*6):0)-5*sin(PI*c1(f/P.u))*on,
     sp:(-.055+.05*sin(PI*2*f))*on*sm(T/.3),ps:.13*sens*cos(PI*f)*on*-1,vx:on?-X/z*.8:0,n:T<P.u*P.d?0:1+Math.floor(T/P.d-P.u),j:i%2}}
-const poussiere=(n,big)=>{for(let i=0;i<n;i++)addPart({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*.25,vy:.2+Math.random()*.4,g:.28,t0:gt,life:1.4+Math.random()*.9,c:Math.random()<.25?'#6a5a48':'#9a8a76',r:big&&Math.random()<.3?3.5:1.6+Math.random()*1.4})};
+const poussiere=(n,big)=>{for(let i=0;i<n;i++)addPart({x:Math.random()*W,y:-4-Math.random()*70,vx:(Math.random()-.5)*.25,vy:.2+Math.random()*1.5,g:.28,t0:gt,life:1.4+Math.random()*.9,c:Math.random()<.25?'#6a5a48':'#9a8a76',r:big&&Math.random()<.3?3.5:1.6+Math.random()*1.4})};
 /* souffle au sol : deux bouffées basses qui filent de chaque côté */
 function souffle(x,y,k,w,a){if(k<=0||k>=1)return;const c=ctx,e=1-Math.pow(1-k,3);c.save();for(const s of[-1,1])for(let i=0;i<7;i++){const q=i/6,px=x+s*w*e*(.35+.65*q),r=(5+11*q)*(.6+.8*k),py=y-r*.45-10*k*q;c.fillStyle=`rgba(158,178,164,${a*.17*(1-k)*(1-.4*q)})`;c.beginPath();c.ellipse(px,py,r*1.7,r*.75,0,0,PI*2);c.fill()}c.restore()}
 function entree(t){const C=CINE_P2;if(ANCIEN.cuire())for(const n of[1,2])if(once('mur'+n)){DEC.CALE.cuireMur(ctx,n);break}   // pieces, then the two broken states of the wall, one per frame

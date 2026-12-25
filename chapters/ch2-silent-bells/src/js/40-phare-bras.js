@@ -1,0 +1,71 @@
+/* ===== Entrée du Phare : les trois bras sortent de la brèche, chacun par son écart entre deux barreaux =====
+   Reprise du dessin fait pour la planche des contres (naissance du Phare), sans temps ajouté : les instants du jeu ne bougent pas.
+   Chaque bras est une seule courbe, de sa racine sous la cloche jusqu'à la pointe. Quand elle tire, les barreaux ploient. */
+{const{TAU,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,RO=['#1a0d14','#43242a','#7d4238','#c98a66'];
+const EF=[[.12,.36]],D=1.9;
+const eff=e=>sm(w(e,.02,.3)),E=()=>.36*sm(w(RPR.tE,3.12,3.48));
+/* le corps, à peine visible derrière les barreaux */
+RPR.exB=(B,t)=>{if(t>=3.5)return;const e=E(),f=eff(e),Y=RPR.exY||{x:668,y:343},z=.5;B.x=Y.x+1.7*Math.sin(t*61)*f;B.y=Y.y+36-22*f;B.k=z;B.r=50*z;B.et=.12+.3*f;B.se=.5;B.rot=.1*Math.sin(t*3)*(.4+.6*f);B.lean=B.rot*.5};
+RPR.exO=t=>t>=4.05?0:t<3.5?.12+.3*w(t,1.6,2.4):.42+.58*sm(w(t,3.5,3.6));
+RPR.exEpave=(c,X,G,W)=>{RPR.cageOn=1;RPR.cageW=W;RPR.tE=W.t;RPR.cageB=c.getTransform();const f=eff(E());c.save();c.translate(X,G);c.transform(1,.005*Math.sin(W.t*61)*f,.004*Math.sin(W.t*77)*f,1+.014*f,0,0);c.translate(-X,-G)};
+/* ---- la vraie cage (Kevin, 25 déc., 11 h 22) : la brèche du torse et ses trois barreaux, repris du dessin du jeu dans leur propre repère. Rien n'est ajouté : les barreaux ploient, celui du milieu casse (le Phare n'en garde que deux), et le seul débris est le bout qui lui manque ---- */
+RPR.cage=(c,o)=>{if(!RPR.cageOn)return false;const K=RPR.cageK=Object.assign(o,{m:c.getTransform()}),e=E(),W=RPR.cageW,b=mo(-2,34),sort=sm(w(W.t,1.55,2.2));RPR.exY={x:b[0],y:b[1]+44*(1-sort)};
+ /* dans l'épave, à leur vraie place : elle derrière les barreaux, le collier et la tête devant */dedans(c,W);c.save();c.setTransform(K.m);barreaux(c,K,e,eff(e));c.restore();return true};
+const mo=(x,y)=>{const p=RPR.cageB.inverse().multiply(RPR.cageK.m).transformPoint(new DOMPoint(x,y));return[p.x,p.y]};
+/* elle, dans la brèche : le bord du bas la coupe, elle sort par le haut */
+const dedans=(c,W)=>{c.save();c.setTransform(RPR.cageK.m);c.beginPath();c.moveTo(-220,-300);c.lineTo(220,-300);c.lineTo(220,-3);BAS.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(-220,-6);c.closePath();c.clip();c.setTransform(RPR.cageB);bras(c,W,0);W.corps(c);c.restore()};
+const BA=[[[-34,-57],[-46,-14],[-37,8],[-30,28],[-33,57]],[[-5,-61],[-15,-22],[-6,2],[4,24],[-2,60]],[[24,-59],[17,-16],[25,6],[34,28],[29,55]]],
+ pb=(B,t)=>{const h=t<.5?0:2,u=(t<.5?t:t-.5)*2,a=1-u,[p,q,r]=[B[h],B[h+1],B[h+2]];return[a*a*p[0]+2*a*u*q[0]+u*u*r[0],a*a*p[1]+2*a*u*q[1]+u*u*r[1]]},
+ CAS=.9,F0=.44,F1=.57,recule=e=>EF.reduce((m,[a,b],i)=>m+[9,8,9][i]*eo(w(e,a+.02,b)),0)+10*eo(w(e,CAS,CAS+.14));
+/* un barreau, de t0 à t1, tel que le jeu le peint : encre, bronze, deux filets de lumière */
+const barre=(c,K,P)=>{const tr=(l,col,dx)=>{c.strokeStyle=col;c.lineWidth=l;c.lineCap='butt';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0]+dx,p[1]));c.stroke()};tr(7.6,K.ENCRE,0);tr(6.4,K.BR[1],0);tr(1.3,'rgba(130,240,255,.75)',-1.6);tr(1,'rgba(120,236,255,.45)',1.9)};
+const plie=(P,O,a)=>{const L=Math.hypot(P[P.length-1][0]-O[0],P[P.length-1][1]-O[1])||1;return P.map(p=>{const x=p[0]-O[0],y=p[1]-O[1],q=a*Math.pow(Math.hypot(x,y)/L,1.3),C=Math.cos(q),S_=Math.sin(q);return[O[0]+x*C-y*S_,O[1]+x*S_+y*C]})};
+const barreaux=(c,K,e,f,dv)=>{const n=16,px=recule(e)+7*f;BA.forEach((B,i)=>{if(dv&&!i)return;const t=Math.sin(e*83+i*2)*1.3*f,at=v=>{const p=pb(B,v),k=Math.pow(Math.sin(PI*v),.8);return[p[0]+k*((i-1)*Math.min(px,i?34:17)+(i===1?5*f:0)+t),p[1]]},R=(a,b)=>{const P=[];for(let j=0;j<=n;j++)P.push(at(lp(a,b,j/n)));return P},d=e-CAS;
+  if(i!==1||d<0)barre(c,K,R(0,1));else{/* cassé net : chaque moitié se rabat vers l'extérieur et vibre */const o=eo(w(d,0,.12)),v=.3*Math.exp(-d*5)*Math.sin(d*44);for(const[a,b,s]of[[0,F0,1],[1,F1,-1]]){const P=plie(R(a,b),pb(B,a),s*(.62*o+v)*(s>0?-1:-1));barre(c,K,P);const z=P[n];c.fillStyle='#e0a27c';c.beginPath();c.ellipse(z[0],z[1],3.1,1.6,s*.5,0,TAU);c.fill()}}
+  for(const v of[0,1]){const p=pb(B,v);K.rivet(c,p[0],p[1]+(v?-1:1),3.4)}})};
+const BAS=[[58,-3],[42,6],[54,21],[33,22],[27,37],[10,30],[0,42],[-14,33],[-33,41],[-34,24],[-54,20],[-41,6],[-57,-6]];
+/* ---- ses trois bras (Kevin, 25 déc., 11 h 58 : « tentacules qui sortent de nulle part ») ----
+   Une seule courbe par bras, de sa racine sous la cloche jusqu'à la pointe, qui passe par un écart précis entre deux barreaux. La part d'avant l'écart se dessine dans la brèche, derrière les barreaux ; la part d'après, devant l'épave. Le bras reste donc relié du début à la fin.
+   [racine u, v ; écart dans le repère de la cage ; sens de sortie ; largeur ; côté] */
+const BS=[{u:-.86,v:.2,p:[-23,4],d:[-.9,-.42],l:.4,s:-1,i:0},{u:.86,v:.2,p:[12,8],d:[.92,-.4],l:.4,s:1,i:1},{u:-.42,v:.16,p:[-22,-24],d:[-.35,-.94],l:.3,s:-1,i:2}],T_=[new Float32Array(128),new Float32Array(128),new Float32Array(128)],N_=26;
+const Q2=(a,b,c,u)=>(1-u)*(1-u)*a+2*u*(1-u)*b+u*u*c;
+const courbe=(b,W)=>{const e=E(),t=W.t+0,B=W.B(),ra=1-sm(w(e,1.45,D)),R=W.monde(B,lp(b.u,b.u*.5,ra),lp(b.v,-.12,ra)),P=mo(...b.p),pt=W.pointe(b.i),n=sm(w(W.t,pt.t,pt.t+.3));if(W.t<=pt.t)return null;const T=[lp(P[0],pt.x,n),lp(P[1],pt.y,n)],O=T_[b.i],l1=Math.hypot(P[0]-R[0],P[1]-R[1]),l2=Math.hypot(T[0]-P[0],T[1]-P[1]),m1=[P[0]-b.d[0]*l1*.5,P[1]-b.d[1]*l1*.5],m2=[P[0]+b.d[0]*l2*(b.i===2?.45:.62),P[1]+b.d[1]*l2*(b.i===2?.45:.62)],F=[];
+ for(let i=0;i<=60;i++){const v=i/60;F.push(v<.5?[Q2(R[0],m1[0],P[0],v*2),Q2(R[1],m1[1],P[1],v*2)]:[Q2(P[0],m2[0],T[0],v*2-1),Q2(P[1],m2[1],T[1],v*2-1)])}
+ /* points à égale distance, pour que le bras s'affine régulièrement */const L=[0];for(let i=1;i<=60;i++)L.push(L[i-1]+Math.hypot(F[i][0]-F[i-1][0],F[i][1]-F[i-1][1]));const LT=L[60]||1,onde=2.4*sm(w(l2,20,70))*(1+1.2*eff(e));let k=0;
+ for(let i=0;i<N_;i++){const g=LT*i/(N_-1);while(k<59&&L[k+1]<g)k++;const q=cl((g-L[k])/((L[k+1]-L[k])||1)),x=lp(F[k][0],F[k+1][0],q),y=lp(F[k][1],F[k+1][1],q),z=cl((g-l1)/(LT-l1||1)),o=onde*Math.sin(PI*z)*Math.sin(z*7-t*4+b.i*2);O[i*2]=x+o*b.d[1];O[i*2+1]=y-o*b.d[0]}
+ /* à la rupture, la courbe rejoint celle du jeu */const a=sm(w(e,1.15,D));if(a>0){const J=new Float32Array(128);CDA.arcB(J,R[0],R[1],T[0],T[1],b.i===2?1.32:1.12+.05*Math.sin(t*2.6+b.i*1.9),b.i===2?b.s:-b.s,t,b.i*1.9,b.i===2?.35:.1,b.i===2?1.4:.9);for(let i=0;i<N_*2;i++)O[i]=lp(O[i],J[i],a)}
+ return{O,P,T,W_:b.l*W.RB*(.5+.4)*n+3*(1-n),n}};
+const peint=(c,b,Z)=>NV.tentacule(c,Z.O,N_,Z.W_,Math.max(1,Z.W_*.09),{v:b.s,crocs:b.i<2,pw:.85,racine:.3});
+/* ou : 0 le bras entier, dans la brèche ; 1 la part sortie, devant l'épave : elle seule, fondue sur ses premiers pixels, là où la lueur de la brèche s'arrête */
+const TB=document.createElement('canvas');
+const bras=(c,W,ou)=>{for(const b of BS){const Z=courbe(b,W);if(!Z)continue;if(!ou){peint(c,b,Z);continue}
+ if(TB.width!==c.canvas.width||TB.height!==c.canvas.height){TB.width=c.canvas.width;TB.height=c.canvas.height}const x=TB.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,TB.width,TB.height);x.setTransform(c.getTransform());
+ let k=0,m=1e9;for(let i=0;i<N_;i++){const d=Math.hypot(Z.O[i*2]-Z.P[0],Z.O[i*2+1]-Z.P[1]);if(d<m){m=d;k=i}}if(k>=N_-2)continue;const g=[],h=[],l_=Z.W_*.9+7;for(let i=k;i<N_;i++){const l=l_*Math.min(1,(i-k+.2)/3.5);const a=Math.max(k,i-1),q=Math.min(N_-1,i+1),X=Z.O[q*2]-Z.O[a*2],Y=Z.O[q*2+1]-Z.O[a*2+1],D_=Math.hypot(X,Y)||1,f=i===N_-1?10:0;g.push([Z.O[i*2]-Y/D_*l+X/D_*f,Z.O[i*2+1]+X/D_*l+Y/D_*f]);h.unshift([Z.O[i*2]+Y/D_*l+X/D_*f,Z.O[i*2+1]-X/D_*l+Y/D_*f])}
+ x.save();x.beginPath();g.concat(h).forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0],p[1]));x.closePath();x.clip();peint(x,b,Z);
+ const e2=Math.min(N_-1,k+3),p=[Z.O[k*2],Z.O[k*2+1]],q=[Z.O[e2*2],Z.O[e2*2+1]],G=x.createRadialGradient(p[0],p[1],2,p[0],p[1],Math.max(8,Math.min(30,Math.hypot(q[0]-p[0],q[1]-p[1]))));G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');x.globalCompositeOperation='destination-in';x.fillStyle=G;x.fillRect(p[0]-1200,p[1]-1200,2400,2400);x.restore();
+ c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(TB,0,0);c.restore()}};
+RPR.extirpe=(c,W)=>{if(W.t>2.5)cuit(NV,W.TX,W.G);const e=E(),f=eff(e),K=RPR.cageK;if(!K)return;const base=c.getTransform(),inv=base.inverse(),M=K.m;
+ {const g=mo(0,30);W.gl(c,g[0],g[1],34+18*f,'120,244,236',.12+.2*f)}
+ /* le barreau cassé, le passage est libre : elle passe devant l'épave, bras compris */bras(c,W,1);};
+/* ---- la rupture : le corps éclate en morceaux, qui partent de leur vraie place et découvrent ce qu'il y avait dessous ---- */
+/* la lumière qu'elle retenait sort d'un coup : à son plus fort, elle couvre le corps ; dessous, l'échange se fait, rien ne se fond */
+const eclat_=(c,X,G,u)=>{const k=sm(w(u,.015,.085))*(1-sm(w(u,.1,.34)));if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(X-10,G-118);c.scale(1,.8);const R=lp(270,350,w(u,0,.2)),g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(240,255,251,1)');g.addColorStop(.35,'rgba(196,250,243,1)');g.addColorStop(.62,'rgba(128,222,220,.97)');g.addColorStop(.8,'rgba(86,184,190,.6)');g.addColorStop(1,'rgba(60,150,160,0)');c.fillStyle=g;c.fillRect(-R,-R,R*2,R*2);c.restore()};
+/* la cloche de tête part de sa pose penchée sur l'épave, puis rejoint la course du jeu */
+RPR.bascule=(P,t)=>{const k=1-sm(w(t,3.5,3.72)),q=P.tete;if(q&&t>=3.5&&k>0){q.x-=5*k;q.y-=24*k;q.r-=.05*k;q.sx*=1+.04*k;q.sy*=1+.04*k}};
+let EP=null;const Z=1.5,X0=-330,Y0=-330,LW=720,LH=420;
+/* les tôles du torse : place dans l'épave (repère X, G), taille, allongement. La cloche de tête et les bras restent entiers : ce sont déjà ceux du Phare */
+const TO=[[46,-178,40,1.3],[2,-190,28,1.1],[50,-108,38,.8],[-44,-86,34,1.2],[-100,-54,32,1.3],[-112,-18,30,1.5],[-8,-66,33,1.2],[64,-64,34,1],[98,-20,32,1.4],[-52,-20,34,1.4],[18,-14,34,1.2],[-6,-116,26,1]].map(([x,y,r,e],n)=>{const P=[],m=13;for(let i=0;i<m;i++){const a=i/m*TAU+.3*(HZ(i,n+81)-.5),k=r*(.72+.36*HZ(i>>1,n+83)+(i%2?.16:-.1)*HZ(i,n+82));P.push([Math.cos(a)*k*e,Math.sin(a)*k/Math.sqrt(e)])}return{x,y,r,P,d:.045*HZ(n,84),n}});
+const tole=(c,q,X,G,u)=>{const v=u-q.d,H_=k=>HZ(q.n,k);if(v<0)return;const ox=q.x+8,oy=q.y+66,l=Math.hypot(ox,oy)||1,V=430+330*H_(85),g=(1-Math.exp(-v*1.1))/1.1,x=X+q.x+((ox<0?-1:1)*(330+260*H_(86))+ox/l*V*.45)*g,y=G+q.y+(oy/l*V*.4-170-190*H_(87))*g+1250*v*v;if(y>G+190)return;
+ const f=Math.cos(v*(5+6*H_(88))+.0),z=1+.25*v,tr=(dx,dy)=>{c.beginPath();q.P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0]+dx,p[1]+dy));c.closePath()};
+ c.save();c.translate(x,y);c.rotate((H_(89)-.5)*7*v);c.scale(z*(Math.abs(f)<.1?.1*(f<0?-1:1):f),z);const ep=(3.2*Math.sqrt(1-f*f)+1.2)/Math.max(.25,Math.abs(f));
+ /* la tranche : sombre dessous, à vif du côté de la lumière */tr(ep,2.2);c.fillStyle='#24100f';c.fill();tr(-ep*.5,-1.3);c.fillStyle='#d99a6c';c.fill();tr(0,0);
+ if(f>0){c.save();c.clip();c.fillStyle='#6d3428';c.fillRect(-90,-90,180,180);c.drawImage(EP,X0-q.x,Y0-q.y,LW,LH);c.restore()}
+ else{/* le dos : tôle nue, une nervure, la lueur de la brèche sur un bord */c.fillStyle='#4a2420';c.fill();c.save();c.clip();c.fillStyle='#34181a';c.fillRect(-90,q.r*.12,180,90);c.fillStyle='#6b3a2e';c.fillRect(-90,-q.r*.22,180,q.r*.13);c.fillStyle='rgba(120,226,220,.35)';c.beginPath();c.moveTo(-90,q.r*.95);c.lineTo(90,q.r*.45);c.lineTo(90,90);c.lineTo(-90,90);c.fill();c.restore()}
+ c.restore()};
+/* l'image éclatée se prépare une seconde avant, une seule fois : rien à cuire à l'instant du choc */
+const cuit=(NV,X,G)=>{if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx,on=RPR.cageOn;RPR.cageOn=0;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49);/* sa cloche de tête quitte l'image : la vraie prend sa place */g.globalCompositeOperation='destination-out';for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]]){g.save();g.translate(a,b);NV.mettre(g,{nom:'tete'},{x:X-73,y:G-169,r:-.6,sx:1.06,sy:1.06});g.restore()}}finally{ctx=o;RPR.cageOn=on}}};
+RPR.eclate=(c,NV,X,G,t,tete)=>{const u=t-3.5;if(u<0||u>1)return;cuit(NV,X,G);
+ if(u<.1)c.drawImage(EP,X+X0,G+Y0,LW,LH);eclat_(c,X,G,u);
+ /* la cloche de tête, entière, est chassée par le coup ; les tôles partent chacune à son instant, poussées dehors, puis tombent */
+ if(u<.5&&tete)tete();for(const q of TO)tole(c,q,X,G,u)};
+}
