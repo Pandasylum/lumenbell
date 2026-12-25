@@ -9,9 +9,9 @@ const PV=[196,-90],geo=(P,t)=>{const ca=Math.cos(P.ro),sa=Math.sin(P.ro),Y=GY-P.
 /* même articulation que NO (épaule, tibia, coude, pied) */
 const KN=[-4,74],AN=[-14,166],membre=(c,P,S,F,ap)=>{const k=.98,l1=Math.hypot(...KN)*k,l2=Math.hypot(AN[0]-KN[0],AN[1]-KN[1])*k,d=Math.hypot(F[0]-S[0],F[1]-S[1]),m=Math.min(1,(l1+l2-.3)/d),G=[S[0]+(F[0]-S[0])*m,S[1]+(F[1]-S[1])*m],A=coude(S,G,l1,l2,-1),Z=coude(S,G,l1,l2,1),E=A[0]>Z[0]?A:Z,an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),r1=an(S,E)-an([0,0],KN),r2=an(E,G)-an(KN,AN),q=(L,p,o,a,w)=>{c.save();c.translate(...p);c.rotate(a);c.scale(k*(w||1),k);c.translate(-o[0],-o[1]);pose(c,L);c.restore()};q(P[0],S,[0,0],r1,1.22);q(P[1],E,KN,r2,1.2);q(P[2],E,KN,(r1+r2)/2,1.12);q(P[3],G,AN,ap||0,1.1);return r1};
 function draw(c,P,t,o){o=o||{};const G=geo(P,t),{b,L}=G,bl=o.bl||0,Q=NO.Q,bt=Math.sin(t*1.4),v=P.vol;
-  /* ombre */{const h=cl(P.alt/260);c.fillStyle=`rgba(5,3,10,${.55*(1-.55*h)})`;c.beginPath();c.ellipse(P.x+s*70,GY+3,s*300*(1-.3*h),11*(1-.2*h),0,0,TAU);c.fill()}
+  /* ombre */if(P.ec==null||P.vol<=.5){const h=cl(P.alt/260);c.fillStyle=`rgba(5,3,10,${.55*(1-.55*h)})`;c.beginPath();c.ellipse(P.x+s*70,GY+3,s*300*(1-.3*h),11*(1-.2*h),0,0,TAU);c.fill()}
   c.save();c.translate(P.x,G.Y);c.scale(s,s);c.translate(...PV);c.rotate(P.ro);c.translate(-PV[0],-PV[1]);
-  NO.aile(c,[34,-232+b],{t,a:-.8+.09*bt*(1-v)+P.a2+(bl?.08:0),mir:-1,k:.98,far:1,dech:.3,vn:1,tp:-.1+P.a2*.35,trou:bl});
+  NO.aile(c,[34,-232+b],{t,a:-.8+.09*bt*(1-v)+P.a2+(bl?.08:0),mir:-1*(o.ml==null?1:o.ml),k:.98,far:1,dech:.3,vn:1,tp:-.1+P.a2*.35,trou:bl});
   NO.echine(c,[[236,-120+b],[330,-70+P.q*.2],[400,-30+8*bt+P.q*.65],[452+10*bt,-120+12*Math.sin(t*1.4-1)+P.q]],13,34,4,{v:.22,cr:-1});
   /* pattes : posées dans le décor au sol, repliées sous lui en vol */
   const f0=[-49.6,-19],n0=[24,-17],ft=(q,dx,dy,air)=>{const p=L(X0+s*q[0]+dx,GY+s*q[1]-dy);return[lp(p[0],air[0]+(P.pt||0),v),lp(p[1],air[1],v)]},pl=d=>-.55*cl(d/60)-P.ro*(1-v)-.6*v;
@@ -21,7 +21,7 @@ function draw(c,P,t,o){o=o||{};const G=geo(P,t),{b,L}=G,bl=o.bl||0,Q=NO.Q,bt=Mat
   /* il respire : la cage se gonfle, le ventre descend */{const g=1+.016*Math.sin(t*1.05)+.02*(P.sg||0);c.save();c.translate(20,-236+b);c.scale(1,g);c.translate(-20,236);pose(c,DN.Q.corps);c.restore()}if(bl){c.save();c.translate(120,-166+b);BL.ouverte(c,Q.flanc,t);c.restore()}
   ar(DN.HA,184,P.kx,P.ky,0,[214,-22-5*bt]);
   /* le cavalier garde son aplomb quand la bête se cabre. Sa cape tombe derrière lui, sur la croupe : l'aile proche passe devant elle */const cav=f=>{const o_=[36,-262+b];c.save();c.translate(...o_);c.rotate(P.cav||0);c.translate(-o_[0],-o_[1]);f();c.restore()};if(!o.sansL)cav(()=>MO.capeLie(c,36,-262+b,t,.95,bl));
-  NO.aile(c,[104,-226+b],{t:t+.3,a:-.72+.1*Math.sin(t*1.4-.25)*(1-v)+P.a1+(bl?.2:0),k:1,dech:.35,vn:1,tp:P.a1*.35+(bl?.12:0),B:[222,-186+b],...(bl?{cas:{1:.46},trou:1}:0)});/* l'attache de l'aile : les écailles du dos montent sur l'os, elles roulent avec lui */{c.save();c.translate(104,-226+b);c.rotate(.82*(-.72+P.a1+(bl?.2:0))+.08*Math.sin(t*1.4-.25)*(1-v)-.06);pose(c,DN.Q.racine);c.restore()}
+  NO.aile(c,[104,-226+b],{t:t+.3,mir:o.ml==null?1:o.ml,a:-.72+.1*Math.sin(t*1.4-.25)*(1-v)+P.a1+(bl?.2:0),k:1,dech:.35,vn:1,tp:P.a1*.35+(bl?.12:0),B:[222,-186+b],...(bl?{cas:{1:.46},trou:1}:0)});/* l'attache de l'aile : les écailles du dos montent sur l'os, elles roulent avec lui */{c.save();c.translate(104,-226+b);c.rotate(.82*(-.72+P.a1+(bl?.2:0))+.08*Math.sin(t*1.4-.25)*(1-v)-.06);pose(c,DN.Q.racine);c.restore()}
   if(o.cav)o.cav(c,b);const H=L(...G.H);
   const cl2=()=>{const d=Math.hypot(H[0]+18,H[1]+186),k=P.k*lp(1,.25,cl((d-210)/190)),C=[[-18,-186+b],[-108+30*(1-k),-196+b-10*(1-k)],[H[0]+126*k+40*(1-k),H[1]-66*k],[H[0]+18*Math.cos(P.ha-P.ro),H[1]+6+18*Math.sin(P.ha-P.ro)]];return C},C=cl2();G.L=C.map(p=>G.W(...p));
   /* l'omoplate glisse avec la patte, la patte sort de dessous */{const F=ft(n0,P.nx,P.ny,[-34,-62-6*bt]),av=Math.max(-1,Math.min(1,(F[0]-24)/90));membre(c,Q.patte,[38+4*av,-178+b*.4],F,pl(P.ny));pose(c,DN.Q.epaule,40+9*av,-186+b*.6-4*Math.abs(av),-.16*av+.02*Math.sin(t*1.05))}

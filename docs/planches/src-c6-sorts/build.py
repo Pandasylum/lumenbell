@@ -5,7 +5,7 @@ H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];n=sys.argv[1]
 out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c6-marteler.html' if n=='m' else f'c6-p{n}-sorts.html');P=pathlib.Path(sys.argv[3]) if len(sys.argv)>3 else H.parent/'src-c6-persos';E=H.parent/'src-c6-scenes'
 rd=lambda p:pathlib.Path(p).read_text(encoding='utf-8')
 SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','27-impact.js','27-contre.js','33-volume.js','39-vortex.js']
-F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',E/'chaine6.js',*[f for f in (P/'blessures.js',H/'fente6.js',H/'memoire6.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',H/'muraille6.js',H/'vie6.js',H/'doyen.js',H/'roi.js',H/'nocthrys6.js',H/'nomo.js',H/'victoire.js',H/'pousse.js',H/'masse.js',H/'pierre6.js',H/'encaisse.js',H/'contres6.js',H/'volume6.js',H/'esprits6.js',H/'cassures6.js',H/'elements6.js',H/'puissance6.js',H/'roi2.js']
+F=[H.parent/'src-c4-refonte/kit4.js',P/'kit6.js',E/'chaine6.js',*[f for f in (P/'blessures.js',H/'fente6.js',H/'memoire6.js',P/'etoffes.js') if f.exists()],P/'vharos.js',P/'nocthrys.js',P/'monstre.js',E/'bati6.js',E/'decors6.js',H/'matiere.js',H/'moteur.js',H/'muraille6.js',H/'vie6.js',H/'doyen.js',H/'roi.js',H/'nocthrys6.js',H/'nomo.js',H/'vol6.js',H/'victoire.js',H/'pousse.js',H/'masse.js',H/'pierre6.js',H/'volumeD6.js',H/'encaisse.js',H/'contres6.js',H/'volume6.js',H/'esprits6.js',H/'cassures6.js',H/'elements6.js',H/'puissance6.js',H/'roi2.js']
 # la garde tenue après un coup (27-contre.js) suit l'horloge du jeu : coupée ici, où tout est fonction du temps
 # la planche « marteler » réunit les trois phases : leurs outils sont pris dans p1, p2, p3, jamais recopiés
 OUTILS={'1':'geoD,subir,decorP,bossP,feuV','2':'geoR,bossR,decR,subirR,bloc,blocs','3':'geoN,geoM,decB,bossN,bossM,recM,brisO,cristal'}
@@ -19,6 +19,10 @@ js="const PL=(()=>{'use strict';\n"+'\n'.join(rd(R/'shared/js'/f) for f in SH)+"
 T={'1':'Chapitre VI · Phase I · Le Doyen','2':'Chapitre VI · Phase II · Le Roi Spectral','3':'Chapitre VI · Phase III · Nocthrys et le Monstre','m':'Chapitre VI · Marteler pour repousser'}[n]
 # la déchirure du ciel (decors6.js) : ses six zigzags tracés deviennent des lambeaux ouverts, noirs dedans, éclairés sur un bord (Kevin, 25 déc., 13 h 13 : fissures « mal intégrées »)
 CIEL="for(const L of FI){brise(c,L,T('lum',.3,.6),7);brise(c,L,T('lum',.75),2.200)}";assert CIEL in js;js=js.replace(CIEL,"for(const L of FI)fenteCiel(c,L,t);")
+# chaque merlon a sa propre joue, selon sa place (volumeD6.js)
+MER="pose(c,F.cr,x+dx,371+dy,a)";assert MER in js;js=js.replace(MER,"pose(c,F.crV?F.crV[i]:F.cr,x+dx,371+dy,a)")
+# la main qui tire la chaîne se referme dessus (p3.js, « Il lève la bête »)
+TIR="if(o.h)main(c,H[0],H[1],a,1,{v:.54,m:'acier',k:1.400,L:1.450,G:13,f:.4,";assert TIR in js;js=js.replace(TIR,TIR.replace('f:.4,','f:o.f1==null?.4:o.f1,'))
 # un seul dessin de chaîne pour les scènes et les sorts (Kevin, 25 déc., 11 h 10 : « elles ressortent trop »)
 sys.dont_write_bytecode=True;sys.path.insert(0,str(E));import chaine6;js=chaine6.poser(js)
 # le Roi garde les blessures du Doyen, même dessin pour les scènes et les sorts
