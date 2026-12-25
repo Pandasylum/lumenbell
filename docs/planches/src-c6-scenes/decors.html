@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VI · les décors</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VI · les décors</title><meta name="claude:search" content="Planche animée des décors du chapitre VI. On passe d’un lieu à l’autre, on montre ou cache les personnages et les indices, on met en pause, en plein écran, ou on compare avec la version d’avant.">
 <style>/*FONTS*/
 :root{--bg:#120f1c;--line:#43385e;--tx:#efeaf5;--mut:#aea4c0;--acc:#bb8bff}
 *{box-sizing:border-box}body{margin:0 auto;max-width:1300px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
 h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}p{color:var(--mut);margin:4px 0 10px;max-width:72ch;min-height:3em}
 canvas{display:block;width:100%;border:1px solid var(--line);background:#120f1c}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{background:#261f38;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#54407f;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+#cadre{position:relative;margin:0 auto}#go{position:absolute;inset:0;width:100%;background:rgba(18,15,28,.72);border:0;font-size:20px;z-index:2}#go[hidden]{display:none}
+#cadre:fullscreen{background:#000;display:grid;place-content:center}#cadre:fullscreen canvas{width:min(100vw,222vh);border:0}
+@media(orientation:landscape) and (max-height:520px){body{padding:0 8px 16px}h1,#txt{display:none}#cadre{width:min(100%,calc(100vh*2.2))}canvas{border:0}}
 </style></head><body>
 <h1>Chapitre VI · les décors</h1><p id="txt"></p>
-<canvas id="cv"></canvas><div class="bar" id="vues"></div><div class="bar"><button id="p" class="on">Personnages</button><button id="ind" class="on">Indices</button><button id="pause">Pause</button></div>
+<div id="cadre"><canvas id="cv"></canvas><button id="go" disabled>Chargement…</button></div><div class="bar" id="vues"></div><div class="bar"><button id="p" class="on">Personnages</button><button id="ind" class="on">Indices</button><button id="avant">Avant</button><button id="plein">Plein écran</button><button id="pause">Pause</button></div>
 <script>/*JS*/
-(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),TX=['Le pied de la tour, au fond du village. La lumière bat derrière la porte, passe par les fentes et se couche sur les dalles.','En haut du rempart, la lune basse derrière le boss, la tour violette au loin.','Quand l’armure s’ouvre, les créneaux et les pierres quittent le sol.','Le rempart a éclaté. Le ciel tourne autour de la brèche, où quelque chose remue.','Le même lieu, le dragon à terre.','Dernier palier : tout s’éteint. Il ne reste que la lanterne du Veilleur et ce qui luit dans le monstre.'];
-let cur=0,t=0,last=0,stop=false;const o={p:1,ind:1};
-const fit=()=>{const r=cv.getBoundingClientRect().width,d=Math.min(2,devicePixelRatio||1);cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
+(async()=>{const $=q=>document.querySelector(q),cv=$('#cv'),TX=['Le pied de la tour, au fond du village. La lumière force les joints de la porte et tombe en rais sur les dalles ; une aurore flotte au-dessus des toits.','En haut du rempart, la lune basse derrière le boss, l’aurore de la tour, les nuages qui courent.','Quand l’armure s’ouvre, les créneaux et les pierres quittent le sol.','Le rempart a éclaté. Derrière, un tunnel tourne et vient vers nous ; les pierres s’en échappent.','Le même lieu, le dragon à terre.','Dernier palier : tout s’éteint. Il ne reste que la lanterne du Veilleur et ce qui luit dans le monstre.'];
+let cur=0,t=0,last=0,stop=false;const o={p:1,ind:1,avant:0};
+const fit=()=>{const r=cv.getBoundingClientRect().width,d=Math.min(2400/r,devicePixelRatio||1);cv.style.aspectRatio='1199/540';cv.width=Math.round(r*d);cv.height=Math.round(r*d*540/1199)};
 const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,o)};
 const va=i=>{cur=i;document.querySelectorAll('#vues button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#txt').textContent=TX[i];if(stop)dessine()};
 PL.plans.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.lab;b.onclick=()=>va(i);$('#vues').appendChild(b)});
-for(const n of ['p','ind'])$('#'+n).onclick=e=>{o[n]=o[n]?0:1;e.currentTarget.classList.toggle('on',!!o[n]);if(stop)dessine()};$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};
-PL.init();fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop)return;t+=dt;dessine()})(0);window.PL=PL})()
+for(const n of ['p','ind','avant'])$('#'+n).onclick=e=>{o[n]=o[n]?0:1;e.currentTarget.classList.toggle('on',!!o[n]);if(stop)dessine()};$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};
+const ple=$('#plein');if(!document.fullscreenEnabled)ple.hidden=true;ple.onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();$('#cadre').requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};document.addEventListener('fullscreenchange',()=>setTimeout(()=>{fit();dessine()},60));await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));PL.init();$('#go').hidden=true;fit();addEventListener('resize',()=>{fit();dessine()});va(0);(function f(n){requestAnimationFrame(f);const dt=Math.min(.12,(n-last)/1000||0);last=n;if(stop)return;t+=dt;dessine()})(0);window.PL=PL})()
 </script></body></html>

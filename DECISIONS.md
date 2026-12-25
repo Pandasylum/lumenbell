@@ -250,6 +250,9 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C2 : défauts visibles repris, eau, cloches du gouffre, faisceau, bras et matière du Phare, ombre de l'Ancien, éclats de la salle (validé) · docs/decisions/2026-12-25-c2-defauts.md
 - 2026-12-25 · C3 : défauts visibles repris, bras du chef, ronces en feu, onde du dernier contre, cloche de l'intro (validé) · docs/decisions/2026-12-25-c3-visibles.md
 - 2026-12-25 · C6 : dans la brèche (phase III) flotte une tourelle du rempart ; la tour VI reste debout. `docs/decisions/2026-12-23-c6-sorts.md`
+- 2026-12-24 · Chapitre VI : le village est devant, la porte au fond de la rue, au pied de la tour ; décor de la phase I redessiné · docs/decisions/2026-12-24-c6-porte-village.md
+- 2026-12-25 · Chapitre VI : les fins de phase suivent l'esprit géant ; les dégâts des boss et du décor restent dans les scènes suivantes · docs/decisions/2026-12-25-c6-cines-degats.md
+- 2026-12-25 · Chapitre VI : cinématiques refilmées ; porte et rempart restent cassés après la phase III, montée au rempart et chute ajoutées ; voix de Vharos, recouverte peu à peu par celle de l'Umbryn · docs/decisions/2026-12-25-c6-cines-refilmage.md
 - 2026-12-25 · Contres finaux : le Veilleur fait le même geste que son esprit, 0,08 s avant lui, du C1 au C6 · docs/decisions/2026-12-25-veilleur-guide-esprit.md
 - 2026-12-25 · C1 : contres de rage et d'ultime dans le jeu, l'esprit du Veilleur, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c1-contres-finaux.md
 - 2026-12-25 · C2 : contres de rage et d'ultime dans le jeu, naissance du Phare allongée, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c2-contres-finaux.md

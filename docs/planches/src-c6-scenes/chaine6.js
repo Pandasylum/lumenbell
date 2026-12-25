@@ -9,10 +9,11 @@ const CH6=(()=>{const {T,TAU,cl,lp,bz,rn}=K6,PI=Math.PI,R=(c,p,w,col)=>{c.lineWi
 const fer=(c,p,w,v,a,al)=>{const ux=-Math.sin(a),uy=-Math.cos(a);c.lineCap='round';R(c,p,w*1.42,T('fer',.02,.62*al));R(c,p,w,T('fer',v*.74));c.save();c.translate(-ux*w*.24,-uy*w*.24);R(c,p,w*.5,T('fer',v*.24));c.restore();c.save();c.translate(-ux*w*.34,-uy*w*.34);R(c,p,w*.16,'rgba(150,104,214,.34)');c.restore();c.save();c.translate(ux*w*.2,uy*w*.2);R(c,p,w*.3,T('fer',v*1.22,.85));c.restore()};
 const F_={},face=s=>{const k=s.toFixed(1);if(F_[k])return F_[k];const l=s*.95,h=s*.5,p=new Path2D();p.moveTo(-l+h,-h);p.lineTo(l-h,-h);p.arc(l-h,0,h,-PI/2,PI/2);p.lineTo(-l+h,h);p.arc(-l+h,0,h,PI/2,PI*1.5);p.closePath();return F_[k]=p},champ=(s,A,Z)=>{const p=new Path2D();p.moveTo(s*A,0);p.lineTo(s*Z,0);return p};
 const pose=(c,m,f)=>{c.save();c.translate(m[0],m[1]);c.rotate(m[2]);f();c.restore()};
-const tresse=(c,M,s,v)=>{const w=s*.34,al=c.globalAlpha;M.forEach((m,i)=>{if(i%2)pose(c,m,()=>fer(c,champ(s,-.84,.84),w*1.12,v*.84,m[2],1))});M.forEach((m,i)=>{if(!(i%2))pose(c,m,()=>fer(c,face(s),w,v,m[2],1))});
-  /* chaque maillon de champ ressort par-dessus son voisin de droite */M.forEach((m,i)=>{if(i%2&&i<M.length-1)pose(c,m,()=>fer(c,champ(s,.2,.62),w*1.12,v*.84,m[2],0))})};
-function fil(c,P,s,v,o){o=o||{};v=v||.45;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=D[D.length-1],n=Math.max(1,Math.round(tot/(s*1.56))),M=[];let j=0;
-  for(let i=0;i<n;i++){const d=tot*(i+.5)/n;while(j<D.length-2&&D[j+1]<d)j++;const f=(d-D[j])/((D[j+1]-D[j])||1),A=P[j],B=P[j+1];M.push([lp(A[0],B[0],f),lp(A[1],B[1],f),Math.atan2(B[1]-A[1],B[0]-A[0])])}
+const tresse=(c,M,s,v)=>{const w=s*.34,al=c.globalAlpha;const z=M.saut||0;M.forEach((m,i)=>{if((i+z)%2)pose(c,m,()=>fer(c,champ(s,-.84,.84),w*1.12,v*.84,m[2],1))});M.forEach((m,i)=>{if(!((i+z)%2))pose(c,m,()=>fer(c,face(s),w,v,m[2],1))});
+  /* chaque maillon de champ ressort par-dessus son voisin de droite */M.forEach((m,i)=>{if((i+z)%2&&i<M.length-1)pose(c,m,()=>fer(c,champ(s,.2,.62),w*1.12,v*.84,m[2],0))})};
+function fil(c,P,s,v,o){o=o||{};v=v||.45;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=D[D.length-1],M=[];let n=Math.max(1,Math.round(tot/(s*1.56))),j=0,p0=tot/n/2,pas=tot/n;
+  /* o.ancre : point d'où l'on compte, o.ph : ce qui a défilé dans la main ; les maillons glissent, ils ne se resserrent pas */if(o.ph!=null){pas=s*1.56;p0=(D[o.ancre||0]-o.ph)%(2*pas);if(p0<0)p0+=2*pas;p0-=2*pas;n=Math.ceil((tot-p0)/pas)}
+  for(let i=0;i<n;i++){const d=p0+i*pas;if(d<0||d>tot){if(d<0)M.saut=i+1;continue}while(j<D.length-2&&D[j+1]<d)j++;const f=(d-D[j])/((D[j+1]-D[j])||1),A=P[j],B=P[j+1];M.push([lp(A[0],B[0],f),lp(A[1],B[1],f),Math.atan2(B[1]-A[1],B[0]-A[0])])}
   if(o.sol!=null){c.fillStyle='rgba(5,4,10,.42)';for(const [x,y] of M){const h=o.sol-y;if(h>120)continue;c.beginPath();c.ellipse(x+3,o.sol+2,s*(1.25-h/260),s*.3,0,0,TAU);c.globalAlpha*=1;c.fill()}}
   tresse(c,M,s,v);return M}
 const pts=(L,n)=>{const P=[];for(let i=0;i<=n;i++)P.push(bz(L,i/n).slice(0,2));return P};
