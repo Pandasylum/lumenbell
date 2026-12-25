@@ -1,0 +1,14 @@
+/* OF : le bouclier et l'onde de feu du dernier contre des Égarés. La paroi est une cloche posée sur les dalles : son bord fait le tour devant le Veilleur (PL : le sol vu de biais), rien n'est coupé au sol. */
+const OF=(()=>{const {cl,sm,eo,lp,HZ,feu}=LB.grands,PL=.13,TT=[[1,'#b5521a',.72],[.62,'#ffae2a',.88],[.26,'#fff6d8',1]];
+  /* un tour complet : la voûte (demi-cercle), puis le bord posé au sol, du même trait ; k : +1 dehors, -1 dedans */
+  const N=96,pt=(R,Ry,i,o)=>{const a=Math.PI+i/N*Math.PI*2,h=i<=N/2;return[HXF+Math.cos(a)*(R+o),HYF+Math.sin(a)*(h?Ry+o:R*PL+o*.3)]};
+  function paroi(R,Ry,w,t,al){for(const [m,col,a]of TT){X.globalAlpha=a*al;X.fillStyle=col;X.beginPath();for(let i=0;i<=N;i++){const o=w*m*(.55+.3*Math.sin(i*.785+t*14)+.12*Math.sin(i*1.309-t*19)),p=pt(R,Ry,i,o);i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.closePath();for(let i=N;i>=0;i--){const p=pt(R,Ry,i,-w*m*.55);i<N?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.closePath();X.fill()}X.globalAlpha=1}
+  /* le feu sur les dalles : des langues tout le long du bord, plus hautes vers le côté qui avance */
+  function pied(R,h,t,al,sd){const F=[],n=Math.min(46,Math.max(14,Math.round(R/14)));for(let i=0;i<=n;i++){const a=Math.PI*(i/n)*.98+.01,x=HXF+Math.cos(a)*R,y=HYF+Math.sin(a)*R*PL+4;if(x<-60||x>1030||y>H+60)continue;const c_=.5+1.1*Math.pow(Math.abs(Math.cos(a)),3)*(Math.cos(a)>0?1:.6)+.2*Math.sin(a);F.push([x+(HZ(i,sd)-.5)*10,y,(8+9*HZ(i,sd+1))*(.6+h/90),h*c_*(.45+.95*HZ(i,sd+2)+.12*Math.sin(t*17+i*2)),i*1.7])}
+    F.sort((a,b)=>a[1]-b[1]);X.save();X.globalAlpha=al;feu(X,F,t);X.restore()}
+  /* la lumière qu'elle pose sur le sol */
+  const sol=(R,al)=>{if(al<=.01)return;/* au fond, le sol s'arrête à la lisière : la lueur s'y tasse */for(const [k,a0]of[[PL,0],[.045,Math.PI]]){X.save();X.translate(HXF,HYF);X.scale(1,k);X.globalCompositeOperation='lighter';const g=X.createRadialGradient(0,0,R*.55,0,0,R*1.22);g.addColorStop(0,'rgba(255,170,60,0)');g.addColorStop(.68,'rgba(255,176,70,'+.15*al+')');g.addColorStop(1,'rgba(255,140,40,0)');X.fillStyle=g;X.beginPath();X.arc(0,0,R*1.25,a0,a0+Math.PI);X.fill();X.restore()}};
+  return{
+    bouclier(r,v,t){const sh=Math.sin(t*50)*2*v;X.save();X.translate(sh,0);X.globalAlpha=.1*v;X.fillStyle='#ffc65a';X.beginPath();for(let i=0;i<=N;i++){const p=pt(r,r,i,0);i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.fill();X.globalAlpha=1;sol(r,v);paroi(r,r,20*v+4,t,Math.min(1,v*2.2));pied(r,10+34*v,t,Math.min(1,v*2.4),3);X.restore()},
+    onde(v,E,t){const R=E.r1+E.speed*v,z=1-sm(v/1.1);if(z<=0||R>1900)return;const Ry=E.r1+330*v,e=eo(v/.12);X.save();sol(R,z);if(R<1300){if(v>.05){const q=R-120*Math.min(1,v*6);paroi(q,Ry-70*Math.min(1,v*6),(20+10*e)*z,t+2,.5*z)}paroi(R,Ry,(24+34*e)*z,t,z)}
+      pied(R*.985,(44+92*e)*z,t,z,3);pied(R*.9,(30+40*e)*z*Math.min(1,v*8),t+1,.85*z,9);X.restore()}}})();
