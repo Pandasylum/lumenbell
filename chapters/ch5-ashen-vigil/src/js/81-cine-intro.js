@@ -2,11 +2,11 @@
    Un plan = f(c, t) : t secondes dans le plan. Textes et durées : FILM (80). Lieu : NEIGE et X5 (81). Fondu au noir et légende : LB.cine.
    pieces : ce que chaque plan garde en mémoire (CINE5.garde). */
 const FI5=(()=>{const {cl,lp,lisse}=K5,D=D5,{cad,cadrer,pas:S,tremble,heurt}=CINE5,poly=K5.poly;
-/* cadrages : [instant, agrandissement, x visé, y visé] */
+/* cadrages : [instant, agrandissement, x visé, y visé] ; i4 vise un peu plus bas que la planche, pour que la légende du téléphone ne touche pas les pieds du Veilleur */
 const CAM={i1:cad([0,1.12,520,268],[6.6,1.5,548,226]),
   i2:cad([0,1.42,430,260],[2.9,1.62,240,350],[4.6,1.55,262,356],[7.7,1.2,460,300]),
   i3:cad([0,2.3,690,170],[1.7,2.3,690,170],[4,2.15,690,235],[6.6,2.7,676,345],[8.3,2.9,672,352],[10.2,3.05,670,354]),
-  i4:cad([0,2.5,690,165],[1.7,2.4,690,170],[4,1.3,560,300],[6.6,1.42,560,310]),
+  i4:cad([0,2.5,690,165],[1.7,2.4,690,170],[4,1.3,560,309],[6.6,1.42,560,322]),
   i5:cad([0,2.15,520,180],[7.2,2.35,532,172])};
 /* le Veilleur sur le chemin : place, taille selon la distance */
 const surC=u=>{const p=X5.surCh(u);return[p[0],p[1]+2,.56*(p[1]-380)/92]};
