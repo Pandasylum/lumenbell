@@ -62,10 +62,9 @@ function pignon(c,i,arr,CH){const [Z,w,h,s,p,,m,R]=RUE[i],o=12,av=20,zm=Z+w/2,pe
  facade(c,i,arr);
  /* le dessous du versant du fond, qui déborde de la façade : planches et pannes */PO(c,[[zm,-av,top-ep],[z1,-av,bas-ep],[z1,0,bas-ep],[zm,0,top-ep]],T('ombre',.03));for(const u of [.1,.36,.62,.9]){const z=lp(zm,z1,u),y=lp(top,bas,u)-ep;PO(c,[[z,-av,y],[z,0,y],[z,0,y-9],[z,-av,y-9]],T('corne',.2));PO(c,[[z,-av,y],[z+9,-av,y-2],[z+9,-av,y-11],[z,-av,y-9]],T('corne',.46))}
  /* le versant vers nous : dans l'ombre, la lumière accroche le bas des rangs */pan(c,a,b,d,e,16,20,(u,k)=>.15+.13*u+.3*k*k+.05*k,s+9,arr?(u,k)=>dans_(B_,u,k):null);if(arr)plaie(c,P,B_,s+3);
- cheminee(c,zm-66,34,36,38,top+34,(z,D)=>bas+(z-z0)*pe,s+5,CH);
  /* bord bas du versant */rive(c,a,b,ep,.18,.7);
  /* planches de rive : elles encadrent le pignon, bois clair, épaisseur du toit au-dessus */rive(c,e,[z1,-av,bas],15,.5);rive(c,b,e,15,.42);
- faite(c,e,d,17,.46,7.5);/* l'about du faîtage */{const q=V(e),k=FO/zm;piece(c,`M${q[0]-5*k} ${q[1]+16*k}L${q[0]-5*k} ${q[1]-12*k}L${q[0]} ${q[1]-24*k}L${q[0]+5*k} ${q[1]-12*k}L${q[0]+5*k} ${q[1]+16*k}Z`,.5,{r:'corne',w:2})}}
+ faite(c,e,d,17,.46,7.5);/* elle est devant le faîtage : posée après lui */cheminee(c,zm-66,34,36,38,top+34,(z,D)=>bas+(z-z0)*pe,s+5,CH);/* l'about du faîtage */{const q=V(e),k=FO/zm;piece(c,`M${q[0]-5*k} ${q[1]+16*k}L${q[0]-5*k} ${q[1]-12*k}L${q[0]} ${q[1]-24*k}L${q[0]+5*k} ${q[1]-12*k}L${q[0]+5*k} ${q[1]+16*k}Z`,.5,{r:'corne',w:2})}}
 /* ---- le rempart qui part au loin ---- ses assises rapetissent, chaque merlon est un bloc : sa face, sa joue tournée vers la porte, son chaperon qui déborde et l'ombre qu'il fait. g : 1 à gauche de la porte, -1 à droite */
 function rempart(c,ha,ba,val,s,g){/* les teintes que les tourelles attendent */K4.R.pc6=K6.R.pierre;K4.R.tu6=['#130b20','#2b1a45','#4b3170','#7253a0','#9f83c8','#cdbbe6','#f1eafa'];const at=(L,x)=>{for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1];if((x-a[0])*(x-b[0])<=0)return lp(a[1],b[1],(x-a[0])/(b[0]-a[0]))}return L[L.length-1][1]},X0=ha[0][0],X1=ha[ha.length-1][0],N=14,r=rn(s),h=x=>at(ba,x)-at(ha,x),Y=(x,k)=>lp(at(ba,x),at(ha,x),k),vv=x=>val((x-X0)/(X1-X0)*(ha.length-1));
  poly(c,ha.concat(ba.slice().reverse()),T('pierre',.08));

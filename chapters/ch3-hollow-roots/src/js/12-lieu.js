@@ -4,25 +4,27 @@
    E.deg : 0 intact, 1 après l'ultime du Chef (trois arbres rompus, tour ébréchée), 2 après celui de la Souche (sol brûlé), 3 après celui du Cerf (tour éventrée) ; E.da : secondes depuis que l'état a commencé.
    E.marq : marques au sol, 0 rien, 1 les fentes du perdu, 2 et la charge du Chef, 3 et les restes de la souche. E.g : la forêt (0 clairière, 1 phase II, 2 phase III) ; E.ga, E.gb : d'où et vers où elle pousse.
    E.ar : arbres de plus en Difficile (ARBRES, 13-foret.js), leur étape, 0 sinon : un au départ, puis un à chaque rage ; E.arA : secondes depuis la dernière étape.
+   E.arbre : l'arbre du bord du chemin (Difficile) est tombé, sa souche reste. E.mur : le muret du chemin, 0 en place, 1 l'esprit le tient, 2 ses pierres sont au sol (contres des rages 2 : 29-contres-rages.js).
    LIEU.fixe : état imposé (intro, outro, préparation). LIEU.atelier : ce que le décor (13-decor.js) peint selon l'état ; FORET (13-foret.js) : les arbres qui poussent ; MARQ (51-scene-chef.js) : les fentes. ---------- */
 const LIEU_T={bande:.52,pousse:1.4,   /* la forêt après la première rage des Égarés, temps de la pousse */
   cerf:[1.6,2,2],                      /* fin de la naissance, combat du cerf, temps pour y arriver */
   rouvre:[7.9,12.2],                   /* mort du cerf : elle recule */
-  choc:[0,1.25,.95,.9],                /* départ de chaque état, en s depuis le dernier contre */
+  choc:[0,2.14,1.72,1.72],             /* départ de chaque état, en s depuis le dernier contre : le coup qui l'achève (29-contres-ultimes.js) */
   arbre:1.7,                           /* en Difficile, temps de la pousse d'un arbre */
   pose:4};                             /* un état ne bouge plus après (s) : ce qui est tombé se cuit */
 const LIEU=(()=>{
-const E={deg:0,da:99,marq:0,g:0,ga:0,gb:0,ar:0,arA:99},c1=v=>v<0?0:v>1?1:v,sm=v=>{v=c1(v);return v*v*(3-2*v)},eo=v=>1-Math.pow(1-c1(v),3),w=(u,a,b)=>c1((u-a)/(b-a)),T=LIEU_T;
+const E={deg:0,da:99,marq:0,g:0,ga:0,gb:0,ar:0,arA:99,arbre:false,mur:0},c1=v=>v<0?0:v>1?1:v,sm=v=>{v=c1(v);return v*v*(3-2*v)},eo=v=>1-Math.pow(1-c1(v),3),w=(u,a,b)=>c1((u-a)/(b-a)),T=LIEU_T;
 const met=(deg,da,marq,g,ga,gb)=>{E.deg=deg;E.da=da;E.marq=marq;E.g=g;E.ga=ga==null?g:ga;E.gb=gb==null?g:gb};
 const pousse=(deg,da,marq,a,b,k)=>k>=1?met(deg,da,marq,b):k<=0?met(deg,da,marq,a):met(deg,da,marq,a+(b-a)*k,a,b);
 let fixe=null;
 /* l'état à l'instant t du jeu */
 function arbres(t){E.ar=0;E.arA=99;if(S.dk!=='hard')return;const n=S.ragesN||0,p=S.ph||1,max=[0,1,2,1][p],k=Math.min(n,max);E.ar=1+[0,0,2,S.part===2?6:5][p]+k;if(k&&n<=max)E.arA=t-S.rageT}
-function regle(t){arbres(t);if(fixe){E.ar=fixe.ar||0;E.arA=99;met(fixe.deg||0,fixe.da==null?99:fixe.da,fixe.marq||0,fixe.g||0);return E}
+function objets(t){const n=CF3_T,c=S.cfx;E.arbre=S.dk==='hard'&&((S.ph||1)>1||S.abat!=null&&t>=S.abat+n.arbre);E.mur=S.ph!==3||S.part!==2?0:S.wd&&S.wd.mur&&!(CF3.k==='cerf2')?2:CF3.k==='cerf2'&&t>=c.t0+n.mur?1:0}
+function regle(t){arbres(t);objets(t);if(fixe){E.arbre=!!fixe.arbre;E.mur=fixe.mur||0;E.ar=fixe.ar||0;E.arA=99;met(fixe.deg||0,fixe.da==null?99:fixe.da,fixe.marq||0,fixe.g||0);return E}
   const ph=S.ph||1,m=S.mode,ko=m==='ko'||m==='card'&&!!S.cleared,u=t-S.koT,choc=n=>u>=T.choc[n]?[n,u-T.choc[n]]:[n-1,99];
   if(ph===1)pousse(0,99,1,0,T.bande,S.foretT==null?0:sm((t-S.foretT)/T.pousse));
   else if(ph===2){const d=ko?choc(1):[0,99];pousse(d[0],d[1],1,T.bande,1,m==='intro'?sm(w(t-S.cineT0,1,9)):1)}
-  else if(S.part!==2){const v=m==='trans'?t-S.transT:-1,d=v>=T.choc[2]?[2,v-T.choc[2]]:[1,99],N=SP.p3a.naiss.film;pousse(d[0],d[1],2,1,T.cerf[0],v<N.choc?0:eo(w(v,N.choc+.1,N.fin)))}
+  else if(S.part!==2){const v=m==='trans'?t-S.transT:-1,d=v>=T.choc[2]?[2,v-T.choc[2]]:[1,99],N=SP.p3a.naiss.film;pousse(d[0],d[1],2,1,T.cerf[0],v<N.retard+N.choc?0:eo(w(v-N.retard,N.choc+.1,N.fin)))}
   else if(ko){const d=choc(3);pousse(d[0],d[1],3,T.cerf[1],0,sm(w(u,...T.rouvre)))}
   else pousse(2,99,3,T.cerf[0],T.cerf[1],S.p2T==null?1:eo((t-S.p2T)/T.cerf[2]));
   return E}
@@ -31,7 +33,7 @@ const SUITE={2:()=>[{deg:1,da:0,marq:1,g:1},{deg:1,marq:1,g:1}],3:()=>S.part===2
 const avance=()=>{const L=SUITE[S.ph||1];if(!L)return;const c=ctxMain,ph=S.ph,t=gt,taches=L().map(e=>()=>LB.prep.sans(c,()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);dans(e,()=>decor(c,W,H,t,{ph,ici:1,noCortege:true,noSonneur:true,branch(){}}))}));
   if(ph===3&&S.part!==2&&!S.d.trial)taches.push(()=>LB.prep.sans(c,()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);NAIS3.cuire(c)}));LB.prep.lance(LB.mem.screen(),taches)};
 /* calques que l'état change : un jeu par état (13-decor.js) */
-const SUJET=new Set(['bois','v0','v1','v2','mil','milBr','chmil','chmilBr','sol','deb','debC']),cle=k=>E.deg&&SUJET.has(k)?k+'#'+E.deg:k;
+const SUJET=new Set(['bois','v0','v1','v2','mil','milBr','chmil','chmilBr','sol','deb','debC','debm','debCm']),cle=k=>{if(E.mur&&/^(deb|bor)/.test(k))k+='m';return E.deg&&SUJET.has(k)?k+'#'+E.deg:k};
 /* outils du décor, donnés une fois par DV */
 function atelier(A){const {bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin}=A;
 /* n : état qui casse ; x, y : cassure ; w : largeur là ; L : longueur tombée ; a0, a1 : angle au départ et couché (0 = debout) ; wa : ton lointain */
@@ -87,6 +89,9 @@ const braise=(c,t)=>{const d=age(2);if(d<0)return;const f=d>90?.3:.5+.5*Math.exp
 const noir=T=>E.deg<2?T:T.map((v,i)=>mix(v,'#0b0a0c',i===2?.3:.5));
 return{reste,dalles,coupe,cimes,pierres,tour,feuil,murs,sol,braise,noir,brule:x=>x>560&&x<900}}
 const dans=(e,fn)=>{const f=fixe;fixe=e;try{return fn()}finally{fixe=f}};
-return{E,regle,cle,atelier,avance,T,
+/* le contre de la rage 2 du cerf ôte le muret, celui des Égarés l'arbre : leurs calques se cuisent pendant la série qui le précède */
+const rage2=()=>{if(LB.prep.reste())return;const c=ctxMain,t=gt,ph=S.ph;if(ph===1&&S.dk==='hard')LB.prep.lance(LB.mem.screen(),[CF3.cuitArbre]);
+  else if(ph===3&&S.part===2)LB.prep.lance(LB.mem.screen(),[1,2].map(mur=>()=>LB.prep.sans(c,()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);dans({deg:2,marq:3,g:T.cerf[1],ar:E.ar,arbre:E.arbre,mur},()=>decor(c,W,H,t,{ph,ici:1,noCortege:true,noSonneur:true,branch(){}}))})))};
+return{E,regle,cle,atelier,avance,rage2,T,
   /* fn se joue dans un état imposé */
   dans,get fixe(){return fixe}}})();
