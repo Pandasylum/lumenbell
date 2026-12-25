@@ -9,3 +9,8 @@ Kevin, 25 déc., 12 h 33 UTC : planches de sorts validées (« Oui, tout le C5 �
 - Durées : passage 26 s (+3,1), fin III 25,2 s (+1,6) ; fins I et II inchangées. Musique de la fin III recalée sur ces temps.
 
 Rendu de ces scènes : en attente de l'avis de Kevin.
+
+Reprise du 25 déc., 14 h 35 UTC (Kevin, fin de la phase II : l'Argenté « disparaît des bras », puis « se téléporte derrière sa main ») :
+- Il reste visible d'un bout à l'autre ; sa main reste dans le dos du géant, seuls les bouts des doigts se voient.
+- Règle : chaque personnage est suivi de la première à la dernière image, dans toutes les scènes.
+- Fin III : la lanterne éteinte du géant tombe de sa poitrine et roule ; l'outro la retrouve là, sur le même sol cassé.
