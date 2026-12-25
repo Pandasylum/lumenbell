@@ -201,7 +201,7 @@ const explose=(c,d,P,k,ar,seed)=>{if(d<0||d>1.7)return;const [a0,a1]=ar,R=118*k,
 const AVANT=[-1.95,1.75],HAUT=[-PI-.05,.05];
 /* les lumières volées rentrent chez elles */
 const rendL=(c,t,a,A)=>{if(t<a||t>a+2.6)return;LUM.forEach(([x,y,k],i)=>{for(let j=0;j<2;j++){const u=S01(t,a+.5*H2(i,j+31),1.3);if(u<=0||u>=1)continue;const h=90+110*H2(i,j+33),f=v=>{const w=ez(v);return[lp(A[0],x,w)+Math.sin(v*5+i)*16*Math.sin(PI*v),lp(A[1],y,w)-h*Math.sin(PI*w)]};const p0=Math.max(0,u-.3);if(u-p0<.03)continue;if(k==='j')LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],p0,u,.5*S01(u,0,.25)*(1-u*.4),t,RUBO),tete3(c,f(u),f(u-.01),.5*(1-u*.4),RUBO);else lame(c,f,p0,u,11)}})};
-const pUltime=Sc=>{const SU=Sc||LUMIERES(),{serie,bf,jetFeu,tient}=POUSSE(null,null),a=1.3,b=2.7,A1=4.5,s=5.35,A2=6.3,A3=7.7,t0=9.15,J=t0+.16,L=serie(J+.3,10,.215),z=L[9],m=z+.12,e=z+.62,c0=e+.32,h=e+1.45,x=X1,u=bf(L,.36),
+const pUltime=Sc=>{const SU=Sc||sansE(LUMIERES(),LUMIERES_F,[0,.92]),{serie,bf,jetFeu,tient}=POUSSE(null,null),a=1.3,b=2.7,A1=4.5,s=5.35,A2=6.3,A3=7.7,t0=9.15,J=t0+.16,L=serie(J+.3,10,.215),z=L[9],m=z+.12,e=z+.62,c0=e+.32,h=e+1.45,x=X1,u=bf(L,.36),
   GU=[GARDE[0]+36,GARDE[1]-8],I1=[GARDE[0]+30,GARDE[1]-6],g=t=>S(t,a,b)*.5+.5*S(t,7.9,8.9),
   /* la lumière bue reste dans la lanterne : elle brûle pendant les coups, gonfle avant la fin, se vide dans le jet */fl=t=>S(t,b-.5,b+.2)*(t<7.95?.62-.12*S01(t,A1,.2)*(1-S01(t,A1+.5,.4)):lp(.62,1.3,S(t,7.95,8.95)))*(1-.62*S01(t,J,.25))*(1-S01(t,m-.1,.12));
  const leve={rot:.1,dy:-3,hx:-26,hy:-170,nx:16,ny:-168,na:-1.7,nf:.3,np:0,tete:.12,lib:0};
