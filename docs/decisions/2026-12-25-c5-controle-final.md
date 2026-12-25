@@ -20,6 +20,7 @@ Demande de Kevin (25 déc.) : « Fait un dernier check des sorts, voir si ça re
 Critères rappelés par Kevin (14 h 02 et 14 h 03 UTC, sur le dragon du C6) : direction et perspective d'un déplacement, « le décors aussi doit sentir son volume ». Rages, ultimes, relais, entrées, fins et principaux sorts suivis en 32 images chacun, en Difficile.
 - Fin de la phase II : le géant montait l'escalier sans s'élever (`marche`, `src-c5-p2/geant.js` : la hauteur ne pouvait pas devenir négative). Il monte marche par marche, d'une poussée continue. Au noir final, les pas, les débris et l'avant-plan s'éteignent avec le mur.
 - Rage 2 à deux (phase III) : la main du géant dépassait le vieil homme avant de le lancer. La paume reste sous ses pieds jusqu'au lâcher. Trajet et temps du vieil homme inchangés.
+- Sorts simples, 32 images chacun : la queue de la vague de cendre (I) était coupée droit, elle s'amincit jusqu'au sol ; avant de se planter, la lame de Cendre-Argent (III) passait sous le plancher, il la lève plus haut (`GL.dalle`). Temps inchangés.
 - Volume : pendant un contre, un appui ou un blocage, la lumière du coup allume les arêtes des murs, des arches et des meubles tournées vers elle (`relief5`, `src-c5-p1/contres.js`). Le décor au repos n'a pas changé.
 - Décors au repos : épaisseur, faces éclairées et faces à l'ombre présentes dans les trois phases. Rien changé.
 
