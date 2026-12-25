@@ -14,7 +14,7 @@ function dessHeros(c,t,p,X){const P=S.pl,o=p.ouv,T=S.jeu.T,es=T&&T.perce!=null?e
   else if(R>=0&&R<RV.H+.7){/* lanterne levée tant que la boule tournoie, puis il la lance */const s=RV.H-RV.TF;if(R<s-.03){pose='raise';k=ez(S01(R,0,.22))}else{pose='counter';k=Math.sin(S01(R,s-.03,.14)*PI/2)*(1-ez(S01(R,RV.H+.25,.45)))}}
   if(h>0)op.dy=(op.dy||0)-h;
   const dx=op.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*h/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*h/70,5,0,0,TAU);c.fill();
-  const w=LB.drawWatcher(c,HX,HY,pose,gt,Object.assign({id:'p1',lanternCol:P.deny>0?LB.DENY_COL:'#ffe066',k},op));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
+  const w=LB.drawWatcher(c,HX,HY,pose,gt,Object.assign({id:'p1',lanternCol:P.deny>0?LB.DENY_COL:LB.BRAND.lantern,k},op));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(pose==='block'){c.save();c.translate(0,-h);LB.drawBlock(c,HX,HY,P.t,LB.hero.dur('block').act);c.restore()}
   LB.tenir.dessine(c,HX,HY,S.dome,gt,DOM.a);
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,HX,HY,P)}
