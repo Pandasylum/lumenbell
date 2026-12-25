@@ -14,7 +14,7 @@ ESP.bout=(E,u,r)=>{const g=ESP.geste(E,u),L=(E.L||76)+(r||0),q=Math.cos(g.sa),a=
 ESP.main=(E,u)=>{const g=ESP.geste(E,u);return[g.x+E.K*g.hx,E.sol+E.K*g.hy]};
 ESP.vie=(E,u)=>eo(w(u,...E.ne))*(1-sm(w(u,...E.part)));
 /* son corps : le vrai dessin du Veilleur, teint en or, qui monte du sol puis se défait en poudre */
-ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,g=ESP.geste(E,u),x=g.x,LW=720,XX=E.mir<0?Math.round((x-370)*d)/d:Math.round((x-350)*d)/d;
+ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,g=ESP.geste(E,u),x=g.x,LW=ESP.LW||720,XX=E.mir<0?Math.round((x-370)*d)/d:Math.round((x-350)*d)/d;
   if(!E.bras){const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');c.save();c.translate(x+10,E.sol+4);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
   if(!T1)[T1,T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=LW*d;e.height=HB*d;return e});
   const t=T1.getContext('2d'),m=T2.getContext('2d');t.setTransform(d,0,0,d,-XX*d,240*d);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(XX,-240,LW,HB);

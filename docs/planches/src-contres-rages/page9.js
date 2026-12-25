@@ -12,5 +12,5 @@ window.__CFP={n:9,scenes:LEN,toile:()=>cnv,pose(k,v,on){const s=SC5_[k];if(cur!=
 window.__ev=x=>eval(x);
 /* l'esprit se pose par-dessus les contres du jeu */
 {const L=GC4.lune,N=GC4.fin,o={la:L.astre,lv:L.devant,na:N.astre,nv:N.devant};
-L.astre=function(c,u,T){o.la.call(L,c,u,T);if(CFK.on)CFK.lune.derriere(c,u,T)};L.devant=function(c,u,T,Lp,S){o.lv.call(L,c,u,T,Lp,S);if(CFK.on)CFK.lune.devant(c,u,T,Lp,S,__sPt(S,T,.36,.15))};
-N.astre=function(c,u,T){o.na.call(N,c,u,T);if(CFK.on)CFK.fin.derriere(c,u,T)};N.devant=function(c,u,T,Lp,S){if(!CFK.on)return o.nv.call(N,c,u,T,Lp,S);const b=CFK.fin.lampe(u);o.nv.call(N,c,u,T,[b[0],b[1]],S);CFK.fin.devant(c,u,T,Lp,S)}}
+L.astre=function(c,u,T){o.la.call(L,c,u,T);if(CFK.on)CFK.lune.derriere(c,u,T)};L.devant=function(c,u,T,Lp,S){o.lv.call(L,c,u,T,Lp,S);if(CFK.on)CFK.lune.devant(c,u,T,Lp,S,__sPt(S,T,.6,-1.75))};
+window.__finDos=()=>{if(CFK.on&&CFK.k==='fin'&&GC4.on&&GC4.k==='fin')return 1};N.devant=function(c,u,T,Lp,S){if(!CFK.on)return o.nv.call(N,c,u,T,Lp,S);const b=CFK.fin.lampe(u);o.nv.call(N,c,u,T,[b[0],b[1]],S);CFK.fin.devant(c,u,T,Lp,S)}}
