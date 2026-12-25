@@ -17,7 +17,7 @@ const forge=(c,p,u)=>{const q=sm(w(u,0,.09)),f=1-sm(w(u,.7,1.6)),E=.3;c.save();c
   c.save();c.globalCompositeOperation='screen';LB.da.glow(c,p[0],p[1]-20,240,'255,140,60',.6*Math.exp(-u*5));c.restore()};
 const CH=[forge];
 /* ---- les fantômes ---- */
-const T={sort:[.9,2.5],leve:[2.7,4.3],coup:6,contre:7.55,choc:8.72,libre:[10.2,11.2],valide:[11.3,13.3],rentre:[13.5,15.1],len:16.6};
+const T={sort:[.9,3.1],leve:[3.1,6.5],coup:7.9,contre:9.45,choc:10.62,libre:[12.1,13.1],valide:[13.2,15.2],rentre:[15.4,17.6],len:19};
 /* la nuit se ferme sur tout le lieu, bords compris ; sa lumière éclaire autour de lui */const nuit=(c,u,E,k)=>{const v=ESP.vie(E,u);if(v<=0)return;c.fillStyle=`rgba(6,5,16,${k*v})`;c.fillRect(-170,-10,1300,560);const g=ESP.geste(E,u);c.save();c.globalCompositeOperation='screen';LB.da.glow(c,g.x+40,E.sol-210,520,'255,190,96',.3*v);c.restore()};
 /* taille des géants, sur leur taille d'origine */const TG=[1.52,1.5,1.3,1.35,1.35,1.35];
 const GX=[806,676,712,706,712,738],FX_=592;
@@ -26,13 +26,13 @@ const EC=k=>{const D=T.choc-T.contre;return{K:2.3,pied:.85,sol:ZE,L:78,cour:.25,
 const E1=EC(),D_=T.choc-T.contre;
 /* un pas d'élan, puis la fente : la jambe arrière passe et pousse, la jambe avant part, se pose, son genou plie ; au retour il ramène ses pieds sous lui */
 E1.corps=MA(E1,{ar:[227,[.2,.42,206,5],[.6,.9,328,12],[1.55,1.84,374,7]],av:[280,[.84,D_-.01,458,10],[1.84,2.06,428,5]],iy:[[0,.98],[.42,.92],[.7,.86],[.92,.95],[D_,.88],[D_+.1,.85],[1.45,.87],[1.95,.97],[9,.98]],pousse:[[1,1.55,1]]});
-function combat(k){return(c,t,a)=>{const g=t-T.coup,u=t-T.contre,cs=t-T.choc,so=t<8?w(t,...T.sort):1-w(t,...T.rentre),li=sm(w(t,...T.libre)),dedans=so<=0,enG=g>-1.3&&g<1.52;
-  const G=GO.L[k],sec=g>=0&&g<.6?Math.exp(-g*8)*Math.sin(g*60)*5:cs>=0&&cs<.6?Math.exp(-cs*8)*Math.sin(cs*60)*4:0;c.save();c.translate(0,sec);
-  PA.decor(c,a);FA.toile(c,k,PA.CA,a,{la:t<8?1-sm(w(t,T.sort[0],T.sort[0]+.16)):sm(w(t,T.rentre[1]-.16,T.rentre[1])),lum:t<8?0:sm(w(t,T.rentre[1]-.5,T.rentre[1]))});PA.air(c,a);
+function combat(k){return(c,t,a)=>{const g=t-T.coup,u=t-T.contre,cs=t-T.choc,so=t<T.libre[1]?w(t,...T.sort):1-w(t,...T.rentre),li=sm(w(t,...T.libre)),dedans=so<=0,enG=g>-1.3&&g<1.52;
+  const G=GO.L[k],sec=g>=0&&g<.6?Math.exp(-g*8)*Math.sin(g*60)*5:cs>=0&&cs<.6?Math.exp(-cs*8)*Math.sin(cs*60)*4:0;/* les dalles tremblent à chaque appui du géant */const ap_=(G.APP||[]).reduce((m,[a,,f])=>{const v=t-T.leve[0]-a*(T.leve[1]-T.leve[0])/G.LV;return v>=0&&v<.4?m+Math.exp(-v*11)*Math.sin(v*62)*3.4*f:m},0);c.save();c.translate(0,sec+ap_);
+  PA.decor(c,a);FA.toile(c,k,PA.CA,a,{la:t<T.libre[1]?1-sm(w(t,T.sort[0],T.sort[0]+.2)):sm(w(t,T.rentre[1]-.2,T.rentre[1])),lum:t<T.libre[1]?0:sm(w(t,T.rentre[1]-.5,T.rentre[1]))});PA.air(c,a);
   let R=null;if(t>T.leve[0]&&cs<2.8)R=GO.geant(c,k,GX[k],ZG,a,{s:TG[k],jour:1,lev:w(t,...T.leve),g:enG?g:null,casse:cs>=0?cs:null,de:cs<0?FX_:null,dey:ZF,hit:cs>=0?PT(k):null});
   if(g>=0&&g<1.6&&R){const p=[Math.max(HX+150,Math.min(FX_-160,R.touche[0])),ZF-6];(CH[k]||choc)(c,p,g,1)}
   if(u>=0&&u<=E1.part[1]+.1){nuit(c,u,E1,.42);ESP.corps(c,u,E1);/* la poussière de chaque appui */const ap=u-.9;if(ap>0&&ap<.5){const q=ap/.5;for(let m=0;m<9;m++){const L=[];for(let j=0;j<=7;j++){const n=j/7;L.push([328-(20+(50+90*HZ(m,8))*Math.sqrt(q))*n-10*m*q,ZE+2-(6+16*HZ(m,9))*Math.sin(n*2.4)*(1-.4*q)])}meche(c,L,5*(1-q),'#ffcf7a',.6*(1-q))}}if(cs>=0&&cs<.7){const q=cs/.7,X=462;for(let m=0;m<12;m++){const v=m/11-.5,L=[];for(let j=0;j<=7;j++){const n=j/7;L.push([X+v*(70+190*Math.sqrt(q))+Math.sign(v)*30*n*(1+q),ZE+2-(6+10*HZ(m,3))*Math.sin(n*2.4)*(1-.4*q)])}meche(c,L,5*(1-q),'#ffcf7a',.6*(1-q))}}const b=touche(E1,T.choc-T.contre);{const a0=T.choc-T.contre-.12,a1=T.choc-T.contre;ESP.sillage(c,u,E1,a0,a1,trace(E1,a0,a1),.16)};if(cs>=0){ESP.eclat(c,b,cs,2.3,.1,5);ESP.traits(c,b,cs,34,640,23,.1,2.2,['#ffd27a','#fffdf0']);ESP.lumiere(c,b[0],b[1],Math.exp(-cs*2.6),560,'255,206,120')}}
-  if(so>0)FA.sort(c,k,PA.CA,a,so,{a:{x:FX_,y:ZF},s:KF,g:enG&&so>=1?g:null,libre:li,ok:w(t,...T.valide),plie:cs>=0?sm(w(cs,0,.16))*(1-sm(w(cs,1,1.7))):0});
+  if(so>0)FA.sort(c,k,PA.CA,a,so,{a:{x:FX_,y:ZF},s:KF,g:enG&&so>=1?g:null,plante:t-T.leve[0]+.3,libre:li,ok:w(t,...T.valide),plie:cs>=0?sm(w(cs,0,.16))*(1-sm(w(cs,1,1.7))):0});
   /* il encaisse le souffle, puis guide son esprit */const re=g<-.5||g>1.2?0:g<0?.5*sm(w(g,-.5,-.1)):Math.exp(-g*2.4);GU=u>=0&&u<=E1.part[1]+.12?{E:E1,C:[T.choc-T.contre],u}:null;veilP(c,HX-14*(g>=0&&g<1.6?Math.sin(Math.PI*w(g,0,1.6)):0),a,{anim:{lean:-.1*re,cape:.5*re,vent:.3+2.4*re}});if(GU)ESP.lien(c,[HX+36,ZV-150],u,E1);GU=null;c.restore()}}
 /* le point du coup : la lanterne de l'esprit, à l'instant du choc */const TL=new Map(),touche=(E,u)=>{if(!TL.has(E))TL.set(E,ESP.poingA(E,u)[1]);return TL.get(E)};
 /* là où elle touche, dans le repère du géant : la cassure part de là */const PT=k=>{const b=touche(E1,T.choc-T.contre),s=GO.L[k].s*TG[k];return[(b[0]-GX[k])/s,(b[1]-ZG)/s]};
@@ -66,7 +66,7 @@ function trois(c,t,a){PA.decor(c,a);PA.air(c,a);const E=EN.fiche({K:1.75,sol:GY-
 const NOM=['I · Le Colosse','II · L’Ancien de Rouille','III · Le Cerf','IV · Le Scribe de givre','V · Le Désenchaîné','VI · Le Dragon'];
 /* sa noirceur au fil du combat : elle monte à chaque rage et ne redescend jamais tout à fait */const OMB=OM.piste([[0,{n:0}],[.3,{}],[1.7,{n:.25}],[2.2,{}],[3.4,{n:.56}],[4.3,{}],[5.2,{n:.36}],[6.4,{}],[7.8,{n:.76}],[8.7,{}],[9.7,{n:.6}],[11,{}],[13.4,{n:1}]],{n:0});
 /* pour l'instant le Colosse et l'esprit blanc ; les autres reviennent quand ils sont validés */const PLANS=[...NOM.map((lab,k)=>({g:'Fantômes',id:'f'+k,lab,len:T.len,gestes:geste,f:combat(k)})),
- {g:'Esprit blanc',id:'b0',lab:'Il se lève',len:7,gestes:[[.8,2.6,'Il se lève'],[2.6,7,'Au repos']],f:blanc(t=>({b:{lev:w(t,.8,2.6)}}))},
+ {g:'Esprit blanc',id:'b0',lab:'Il se lève',len:7.6,gestes:[[.8,3.2,'Il se lève'],[3.2,7.6,'Au repos']],f:blanc(t=>({b:{lev:w(t,.8,3.2)}}))},
  {g:'Esprit blanc',id:'b1',lab:'Il frappe',len:5,gestes:[[1.2,2.5,'Il arme'],[2.5,2.9,'Le coup']],f:blanc(t=>{const g=t-2.5;return{b:{g:g>-1.35&&g<1.4?g:null},sur:c=>coup(c,g,0)}})},
  {g:'Esprit blanc',id:'b2',lab:'L’ombre le gagne',len:8.5,gestes:[[1,6.6,'Mains, manche, épaules'],[6.6,8.5,'Le visage reste blanc']],f:blanc(t=>({tir:.8*sm(w(t,.4,1.4)),b:{noir:w(t,1,6.6)},h:{tir:.6*sm(w(t,.4,1.4)),tr:.5*sm(w(t,.8,2))}}))},
  {g:'Esprit blanc',id:'b3',lab:'Libéré',len:7,gestes:[[.8,1.8,'Notre esprit saisit l’ombre'],[2.15,3.6,'Il l’arrache'],[3.6,7,'Libre']],f:blanc(t=>{const u=t-.8,ar=w(t,2.05,3.7),vu=u>=0&&u<=E2.part[1]+.1,ex=u>=1;let P=null;if(vu)P=ESP.poingA(E2,Math.max(1,u))[1];return{tir:.8*(1-sm(w(t,2.1,2.9))),b:{noir:1,arr:ar,reste:.16,prise:P&&[P[0],P[1]]},h:{tir:.6*(1-sm(w(t,2.1,2.9)))},sur:(c,a)=>{if(vu){ESP.corps(c,u,E2);if(ex&&u<1.6)ESP.eclat(c,touche(E2,1),u-1,1.5,.2,7)}},gu:vu?{E:E2,C:[1],u}:null}})},
