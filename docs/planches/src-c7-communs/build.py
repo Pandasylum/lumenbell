@@ -15,6 +15,8 @@ def esprit():  # shared/js/28-esprit.js : une teinte par fiche (E.teinte), sans 
     s=un(s,"(.25+.75*Math.min(1,-ay/24))","((E.pied||.25)+(1-(E.pied||.25))*Math.min(1,-ay/24))")  # E.pied : ce qu'il reste de ses pieds au sol
     # la lanterne pend plus loin que le bout du bâton : sans cette marge, la boîte la tranche quand le bâton est à plat. À porter aussi dans shared
     s=un(s,"return[Math.floor(x0),Math.floor(y0),Math.ceil(x1),Math.ceil(y1)]","const ma=K*(E.marge==null?34:E.marge);return[Math.floor(x0-ma),Math.floor(y0-ma),Math.ceil(x1+ma),Math.ceil(y1+ma)]")
+    # le Veilleur qui guide se penche depuis les hanches, bottes au sol, lui aussi
+    s=un(s,"lean:de('lean',g.le*.8-.2*rec,0)","q:de('q',g.le*.8-.2*rec,0)")
     return s
 def premier():  # l'esprit n'a pas d'ombre au sol ; le haut du bras à la lanterne se lit sur la nuit
     return un(un(rd(Q+'src-c7-premier/premier.js'),"os(c,Sl,El,9.500,10,8.500,'nuit',.3,1)","os(c,Sl,El,9.500,10,9.500,'acier7',.26)"),"c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)","c.fillStyle=o.sansO?'rgba(0,0,0,0)':'rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)")
@@ -31,7 +33,7 @@ def umb():  # le sommet validé a besoin de l'Umbryn et de son puits (même mont
     for x,y in (('140-60*(1-s.mar)','(140+UM_DH)-60*(1-s.mar)'),('lp(132+y-r*.4','lp(132+UM_DH+y-r*.4'),('fils,PUITS,','fils,doigts,paume,PUITS,')):u=un(u,x,y)
     return 'const UM_DH=-48,NB=K6.R.nuit;\n'+u+'\n'+un(rd(Q+'src-umbryn/lieu.js'),'BC=[214,110]','BC=[UM.X0,70]')+'\n'
 js="const PL=(()=>{'use strict';\n"+''.join((esprit() if f=='28-esprit.js' else rd('shared/js/'+f))+'\n' for f in geants.SHARED)+"LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"+geants.js(rd)
-js+='\n'.join(rd(Q+f) for f in C6)+'\n'+'\n'.join(rd(Q+'src-c7-premier/'+f) if f!='premier.js' else premier() for f in ['kit7.js','mains.js','premier.js','sommet.js'])+'\n'+umb()+rd(Q+'src-c7-premier/salle.js')+'\n'+portraits()+'\n'+'\n'.join(own(f) for f in ['ombre.js','geants.js','fantomes.js','blanc.js','notre.js','palier.js','scenes.js'] if (H/f).exists())+"\n})();\n"
+js+='\n'.join(rd(Q+f) for f in C6)+'\n'+'\n'.join(rd(Q+'src-c7-premier/'+f) if f!='premier.js' else premier() for f in ['kit7.js','mains.js','premier.js','sommet.js'])+'\n'+umb()+rd(Q+'src-c7-premier/salle.js')+'\n'+portraits()+'\n'+'\n'.join(own(f) for f in ['ombre.js','geants.js','fantomes.js','blanc.js','notre.js','marche.js','palier.js','scenes.js'] if (H/f).exists())+"\n})();\n"
 if __name__=='__main__':
     out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'c7-fantomes-esprits.html'
     out.write_text(own('page.html').replace('/*FONTS*/',rd('build/fonts.css')).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)

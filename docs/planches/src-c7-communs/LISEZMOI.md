@@ -25,6 +25,8 @@ Impact : un par boss, dans `CH` (`forge` pour le Colosse). Les autres gardent le
 Esprit blanc : l'épée est sa lanterne ouverte en lame (`lame`, clé `la` de `GE` pour l'angle). `noir` monte par étapes : 0,25 bras de la chaîne, 0,56 moitié de la lame et épaules, 0,76 corps, 1 tout sauf le visage. `puits` : d'où part l'ombre. `reste` : ce qui demeure après notre contre.
 La planche ne montre pour l'instant que le Colosse et l'esprit blanc : le filtre est à la fin de `PLANS`, dans `scenes.js`.
 
+Jambes de notre esprit : `marche.js`, `E.corps=MA(E,{ar,av,iy,pousse})`, réutilisable par tout contre. Dans le jeu (C1 et C2), `LB.esprit` penche le corps d'un bloc (`lean`) et le fait glisser, bottes figées ; ici le buste bascule depuis les hanches (`q`), chaque botte reste posée entre deux pas. À porter dans `shared` si Kevin le valide, avec la retouche du Veilleur qui guide (`esprit()` de `build.py`).
+
 À savoir
 - Au codage, porter dans `shared/js/28-esprit.js` deux retouches faites ici à la construction (`esprit()` de `build.py`) : la teinte par fiche, et la marge de la boîte. Sans la marge, la lanterne de l'esprit est tranchée net quand le bâton est à plat.
 - Le coude des fantômes est donné clé par clé, jamais calculé : sinon l'avant-bras se retourne. Tout nouveau geste s'ajoute dans `Gk`.
