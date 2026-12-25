@@ -10,7 +10,7 @@ const gerbes=(c,p,d,n,v,an,ou,larg,sd)=>{for(let g=0;g<4;g++){const q=(g-1.5)/1.
 const halo=(c,x,y,r,k,a,b)=>{if(k<.01)return;const G=c.createRadialGradient(x,y,2,x,y,r);G.addColorStop(0,'rgba('+(a||'255,248,214')+','+k+')');G.addColorStop(.35,'rgba('+(b||'255,206,110')+','+.4*k+')');G.addColorStop(1,'rgba(240,160,70,0)');c.fillStyle=G;c.fillRect(x-r,y-r,2*r,2*r)};
 /* ---------- les Frères : la lame du soleil ----------
    On ne le tue pas, on tranche son gel : le premier passage emporte les cristaux de son dos, le second la lanterne de glace qu'il tient. La lame touche aussi la terrasse : la neige s'ouvre jusqu'à la pierre, et reste ouverte. */
-{const C=[.98,1.5],E={K:2.3,sol:0,L:36,ne:[.05,.45],part:[2.0,2.7],cour:.15,cles:null,
+{const C=[.98,1.5],E={K:2.3,sol:0,L:36,ne:[.05,.45],part:[2.0,2.7],cour:.15,cles:null,lame:1,
  arme:{ne:[.25,.6],fn:(()=>{const P=new Path2D('M-8 -7L10 -8C44 -13 82 -10 116 12C84 7 48 7 10 9L-8 7Z'),F=new Path2D('M-8 0L10 1C48 -2 84 0 116 12C84 7 48 7 10 9L-8 7Z');return c=>{ESP.or(c,P,F,[0,-12,0,12]);c.fillStyle='#c9701f';c.fillRect(-9,-12,7,24);c.fillStyle='#fffbe6';c.fillRect(-9,-12,2.2,24)}})()}};
  const cl0=x=>[[0,18,-102,-1.45,0,.3,1,x],[.42,2,-70,.9,-.1,.5,1.6,x],[.74,-8,-60,1.2,-.18,.7,1.9,x-10],[C[0],34,-92,-.12,.16,1.7,5,x+16,1],[1.12,28,-124,-1.2,.04,1.2,3,x+18],[1.32,14,-132,-1.8,-.1,.8,2,x+34],[C[1],36,-66,.5,.34,1.9,5.6,x+74,1],[1.62,34,-58,.72,.36,1.7,4.6,x+76],[2.1,30,-74,.3,.16,.7,2,x+66],[9,26,-100,-1.3,0,.3,1,x+60]];
  const pt=ESP.pts(E,[116,12],[8,0]);

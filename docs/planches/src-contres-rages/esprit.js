@@ -24,7 +24,7 @@ ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)retu
   if(!E.bras){const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');c.save();c.globalAlpha*=1-.7*Math.min(1,-ay/110);c.translate(x+10,E.sol+4-ay);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
   if(!T1)[T1,T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=LW*d;e.height=HB*d;return e});
   const t=T1.getContext('2d'),m=T2.getContext('2d');t.setTransform(d,0,0,d,-XX*d,240*d);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(XX,-240,LW,HB);
-  t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const R_=dess(t,u,E,g,aj.M,aj.a);if(R_&&R_.lx!=null){ESP.lan=[x+E.K*(E.mir||1)*R_.lx,E.sol+E.K*R_.ly];if(LB.prise)ESP.prise=[x+E.K*(E.mir||1)*LB.prise[0],E.sol+E.K*LB.prise[1]]}t.restore();
+  t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);/* E.lame : la lame remplace le bâton, une seule arme dans sa main */LB.lame_=E.lame?sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))):0;const R_=dess(t,u,E,g,aj.M,aj.a);LB.lame_=0;if(R_&&R_.lx!=null){ESP.lan=[x+E.K*(E.mir||1)*R_.lx,E.sol+E.K*R_.ly];if(LB.prise)ESP.prise=[x+E.K*(E.mir||1)*LB.prise[0],E.sol+E.K*LB.prise[1]]}t.restore();
   m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='copy';m.drawImage(T1,0,0);
   let G;const pl=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(XX,-240,LW,HB)};pl('color','#ffb52e');pl('screen','#a8641a');
   G=t.createLinearGradient(0,30,0,E.sol);G.addColorStop(0,'rgba(255,240,190,.42)');G.addColorStop(.45,'rgba(255,206,110,.2)');G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G);
@@ -70,10 +70,10 @@ LB.drawWatcher=(c,x,y,pose,t,o)=>{const h=!o||o.id!=='esprit';if(h&&window.__VUE
  const S=h&&window.__GUI&&CFK.on&&CFK[CFK.k],E=S&&S.E;if(!E||!E.cles)return W0(c,x,y,pose,t,o);const u=CFK.u,k=sm(w(u,.02,.28))*(1-sm(w(u,E.part[0]-.05,E.part[1]+.1)));if(k<=0)return W0(c,x,y,pose,t,o);
  /* sa vraie pose de départ, relevée sur le jeu : la main et la lanterne ; tout part de là et y revient */
  TG_=TG_||Object.assign(document.createElement('canvas'),{width:4,height:4});const r0=W0(TG_.getContext('2d'),0,0,pose,t,o),p0=LB.prise||[30,-96],a0=Math.atan2(r0.ly-p0[1],r0.lx-p0[0]);
- const g=ESP.geste(E,Math.min(u+AV,E.part[1])),g2=ESP.geste(E,Math.min(u+AV+.03,E.part[1])),v=Math.min(1,Math.hypot(g2.hx-g.hx,g2.hy-g.hy,30*(g2.sa-g.sa))/22),
+ /* il mène l'élan, puis tient son coup aussi longtemps que l'esprit */const tau=u=>{let r=u+AV;for(const q of(S.C||[]).map(q=>Array.isArray(q)?q[0]:q))if(u+AV>q+.1&&u<q+.26)r=u<q+.1?q+.1:u+AV*sm(w(u,q+.1,q+.26));return Math.min(r,E.part[1])},g=ESP.geste(E,tau(u)),g2=ESP.geste(E,tau(u+.03)),v=Math.min(1,Math.hypot(g2.hx-g.hx,g2.hy-g.hy,30*(g2.sa-g.sa))/22),
   C=(S.C||(S.C=S.h!=null?[S.h]:[])).map(q=>Array.isArray(q)?q[0]:q),rec=C.reduce((a,q)=>u<q?a:Math.max(a,Math.exp(-(u-q)*6.5)*Math.min(1,(u-q)/.025)),0),ef=Math.min(1,Math.abs(g.le)*2.6);
  let sa=g.sa;while(sa-a0>PI)sa-=2*PI;while(sa-a0<-PI)sa+=2*PI;
  /* le contrecoup : la main cède, le bâton vibre, le buste recule, les bottes tiennent */
- const hand=[lp(p0[0],g.hx-7*rec,k),lp(p0[1],Math.max(lp(-130,-94,sm(w(g.hx,8,34))),g.hy)-3*rec,k)],q={...(o||{}),breath:false,hand,sa:lp(a0,sa+.1*rec*Math.sin((u-C[0])*70),k),L:78,glow:Math.max((o&&o.glow)||0,k*(.7+.3*rec)),
+ const hand=[lp(p0[0],g.hx-7*rec,k),lp(p0[1],Math.max(lp(-130,-74,sm(w(g.hx,8,34))),g.hy)-3*rec,k)],q={...(o||{}),breath:false,hand,sa:lp(a0,sa+.1*rec*Math.sin((u-C[0])*70),k),L:78,glow:Math.max((o&&o.glow)||0,k*(.7+.3*rec)),
   anim:Object.assign({},o&&typeof o.anim==='object'?o.anim:{},{lean:k*(g.le*.8-.2*rec),cape:k*g.ca,vent:k*(g.ve+3*rec)+(1-k)*.3,capeUp:k*(.25*v+.5*rec),iy:1-k*(.05+.07*ef*v+.06*rec),pr:-k*(8+9*ef+3*rec),pv:k*(8+9*ef)})};delete q.k;
  return W0(c,x-k*4*rec,y,'idle',t,q)}}
