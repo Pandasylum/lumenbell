@@ -254,3 +254,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C1 : contres de rage et d'ultime dans le jeu, l'esprit du Veilleur, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c1-contres-finaux.md
 - 2026-12-25 · C2 : contres de rage et d'ultime dans le jeu, naissance du Phare allongée, plaies et décor qui restent (planche validée) · docs/decisions/2026-12-25-c2-contres-finaux.md
 - 2026-12-25 · C7 : règles des combats (fantômes et géants en P1, esprit blanc du Premier en P2, rage et ultime sur les deux premières parties de la P3, final aux huit coups) · docs/decisions/2026-12-25-c7-combats.md
+- 2026-12-25 · Hub : révélation de la septième tour après la fin du C6, une seule fois, sans texte (planche validée, pas codée) · docs/decisions/2026-12-25-hub-septieme-tour.md
