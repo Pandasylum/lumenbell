@@ -16,7 +16,7 @@ Comment lire :
 
 | N° | Sujet | **[DÉCIDÉ]** |
 |---|---|---|
-| 1 | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. |
+| 1 | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. Les trois phrases sont validées (partie 10). |
 | 2 | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
 | 3 | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
 | 4 | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » |
@@ -26,7 +26,7 @@ Comment lire :
 
 | N° | Question | Ma recommandation | Pourquoi |
 |---|---|---|---|
-| 17 | Valides-tu les textes du choix ? | Ta phrase pour la cloche, les deux de la Direction, et le dernier texte de la fin « cloche » réécrit (parties 10 et 11). Une réserve sur la lanterne : pas « ni gardien ». | Dans la fin « porter » déjà validée, le Veilleur prend la place du Premier sous la cloche. Il devient donc le gardien. |
+| 17 | Valides-tu le dernier texte de la fin « cloche » ? | « Le vieil homme reprend sa place. Le Veilleur redescend seul. » (partie 11) | L'ancien texte laissait le Veilleur sous la cloche. Maintenant, c'est le Premier qui y reste. |
 | 18 | Les PV du Veilleur remontent-ils au début de chaque partie ? | Oui. Entre 1 et 2, le Premier nous rend notre lumière en se relevant. Entre 2 et 3, il nous couvre et tombe. | Les autres chapitres ne soignent pas entre deux parties. Mais ici on refait tout depuis la partie 1 : en Difficile, 24 PV et quatre rages avant les huit coups, avec 3 PV. |
 | 19 | La partie 3 est-elle la même dans les trois difficultés ? | Mêmes huit coups, même mise en scène, mêmes annonces longues. On garde les fenêtres et les PV de chaque difficulté. | Tout égaliser contredit la règle commune et rendrait le Facile plus dur qu'ailleurs. Ce sont les annonces longues qui la rendent douce. |
 | 21 | Combien de pièges ? | Cinq, un entre deux tableaux. Trois en Facile. | Onze épreuves sans soin, puis tout à refaire : assez long. |
@@ -452,23 +452,19 @@ La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à
 | La lanterne | **nous** | l'ombre se penche vers notre lumière ; le vieil homme lève la tête, plus rien ne le tient |
 
 - **[DÉCIDÉ]** L'idée de rendre son rôle au Premier, et « on surligne le blan (si on le voit et la cloche en même temps) ».
-- **[PROPOSÉ]** Tout le reste du tableau, et le cadre : l'image recule un peu, pour avoir la cloche en haut et le Premier couché sur notre dalle, juste dessous. Un même contour blanc les entoure. Sans lui à l'écran, « le lier » ne désigne personne.
+- **[PROPOSÉ]** Tout le reste du tableau, et le cadre : l'image recule un peu, pour avoir la cloche en haut et le Premier couché sur notre dalle, juste dessous. Un même contour blanc les entoure. On voit ainsi de qui parle la phrase.
 - Il n'est surligné que sur la cloche. Sur la lanterne, il bouge, sans contour.
 - Le trône vide ne peut pas s'éclairer : il est détruit avant les huit coups.
 
-**[À TRANCHER n° 17]** Les phrases :
+**[DÉCIDÉ]** Les phrases, validées le 25 décembre à 21 h 13 (heure de Paris). L'anglais reste **[PROPOSÉ]** :
 
-| Choix | Français | Anglais (proposé) | De qui |
-|---|---|---|---|
-| La cloche | « Refermer le sceau. Le lier à nouveau, tel est son rôle ? » | "Close the seal. Bind him once more: is that his role?" | Kevin |
-| Le sol | « Rompre le sceau. Que toutes les chaînes tombent. » | "Break the seal. Let every chain fall." | la Direction, pas encore validé |
-| La lanterne | « Ni sceau, ni gardien. Une seule lumière pour la porter. » | "No seal, no keeper. One light alone to bear it." | la Direction, pas encore validé |
+| Choix | Français | Anglais |
+|---|---|---|
+| La cloche | « Refermer le sceau. Le lier à nouveau, tel est le rôle du Premier ? » | "Close the seal. Bind him once more: is that the First's role?" |
+| Le sol | « Rompre le sceau. Que toutes les chaînes tombent. » | "Break the seal. Let every chain fall." |
+| La lanterne | « Libérer le Premier. Porter l'ombre à sa place. » | "Free the First. Bear the shadow in his place." |
 
-Deux défauts dans la phrase de la lanterne :
-- **« Ni gardien »** : le Veilleur le devient (voir n° 17).
-- **« la porter »** : on lit « porter la lumière », alors qu'il s'agit de l'ombre.
-
-Ma version : « Défaire ses chaînes. Une autre lumière peut porter l'ombre. » / "Undo his chains. Another light can bear the shadow." Elle répond à la phrase de la cloche : là on le lie, ici on le délie.
+À la cloche, c'est lui qui reste ; à la lanterne, c'est nous.
 
 ## 11. Les trois fins
 
@@ -482,12 +478,12 @@ Ma version : « Défaire ses chaînes. Une autre lumière peut porter l'ombre. �
 
 ### La fin « verrouiller », réécrite
 
-**[À TRANCHER n° 17]** Dernier texte, proposé par la Direction :
+**[À TRANCHER n° 17]** Dernier texte, raccourci à ta demande :
 
 | | Français | Anglais |
 |---|---|---|
 | Avant (validé) | « Le Veilleur s'assoit sous la cloche, sa lanterne près de lui. Il attendra celui qui viendra après. » | "The Watcher sits beneath the bell, his lantern beside him. He will wait for whoever comes next." |
-| Après (proposé) | « Le vieil homme reprend sa place sous la cloche. Le Veilleur redescend, et ne se retourne pas. » | "The old man takes his place beneath the bell again. The Watcher goes down, and does not look back." |
+| Après (proposé) | « Le vieil homme reprend sa place. Le Veilleur redescend seul. » | "The old man takes his place again. The Watcher goes down alone." |
 
 Les textes 1 à 4, relus avec ce changement :
 
