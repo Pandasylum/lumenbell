@@ -7,8 +7,9 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapit
 - Phase III verrouillée tant que la I n'est pas finie (`unlocked()`, clé `lb-ch3-unl`).
 
 ## Fichiers (`src/js/`)
-- Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`.
+- Tables de timings : `06-tables.js` (`PULSE`, `DG`, `SP`, `DIFFS` sur `LB.BOSS_DIFF`). Rages : `27-rages`, ronces de la phase I `27-ronces-feu` (`RONCES`). Onde du dernier contre : `29-onde-feu` (`ONDEF`). Grands contres sans foudre : `29-contres-rage` (`GC3`, `GC3_T`).
 - DA : `12-da` (pièces validées, `BRANCH`), `13-decor` (le paysage, `DV`, table `DV_T`), `14-villageois` (villageois et Sonneur du décor et des cinés, `PERSO`), `60-da-scenes` (repères communs). Égarés : `25-egares-corps` (`EG`, les neuf corps et l'outil de dessin : volumes, membres, tissus, pièces cuites), villageois du combat : `26-villageois` (`VI`, trois phases). Dessin : `28-p1-render`, `38-p2-render`. Sorts, contres et vortex de la P1 : `29-egares-sorts` (`SO`). Effets : `26-fx` (dont `DY3` : pauses habitées et temps forts, table `DY3_T`).
+- Lieu : `12-lieu` (`LIEU`, état du décor d'une phase à l'autre), `13-foret` (`FORET`, `ARBRES` du Difficile). Scènes : `50-scene-outils` (`OUT3`), `51` chef, `52` égarés, `53` naissance, `54` cerf en combat, `55-film` (laquelle se joue) ; intro et tour de l'outro : `80-cine-spectacle`.
 - Tenirs et vortex : règles dans `20-p1-logic` (`cedeC3`, `romptC3`, `tardC3`), table `TENIR` (06) ; dessin `CER` (`48-p3-fx`) et `TB`, la boule du chef (`38-p2-render`). Un tenir raté brise toujours le dôme (`docs/GRAMMAIRE-SORTS.md`).
 - Son : `64-music`, `84-sfx`. Ciné : `80-cine`. Textes d'interface : `70-texts`. Flux et boucle : `74-flow`, `96-loop`.
 - Ordre d'assemblage : `src/parts.txt`.

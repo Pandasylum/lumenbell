@@ -1,5 +1,7 @@
 /* ---------- phase I, état du dessin : qui est là, gestes de la bande (bossOv), marche des villageois, rages, Veilleur, caméra, image complète (drawScene).
    La bande est dessinée par 29-egares-bande.js, les sorts et les contres par 29-egares-sorts.js (planche docs/planches/c3-egares.html). L'état vient de S (20-p1-logic.js). ---------- */
+/* FILM : la scène spectaculaire en cours (film3, 55-film.js), ou null. Elle prend la caméra, le fond, le corps du boss, le Veilleur ; le reste du dessin est celui du combat */
+let FILM=null;
 const FX=P1.fx,CONTACT=HXF+DOMER+14,TOWER=[451,134];
 let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours */
 const resT=th=>th.okT||th.mT||th.ti;
@@ -196,7 +198,6 @@ const VT1=mkTangle(111,[],{depth:1,dur:.4,wig:.18,keep:0,kidL:36,kidF:[.55],keep
 const VT1B=[[250,438],[330,436],[610,436],[900,438],[960,440]];
 const VT1F=mkTangle(119,[],{depth:1,dur:.4,wig:.14,keep:0,kidL:90,kidF:[.5,.78],keepArc:0,
   arcs:[[[-20,580],[70,280],[330,-50],86,.2,1.0],[[60,590],[130,420],[20,220],46,.35,.8],[[985,580],[900,270],[650,-50],86,.28,1.0],[[905,590],[850,420],[950,230],46,.42,.8]]});
-const VT1Fo={col:'#0b0e08',rim:'rgba(214,214,160,.34)',vc:'120,150,60'};
 /* la rage en cours ou qui vient de finir : sa série, son départ (st), sa sorte (r1, r2, fin), le départ du contre (cv) et son coup (hit), ou la fin d'une rage ratée (end) */
 function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
   if(c&&c.ser&&c.ser.rage){ser=c.ser;cv=c.t0;hit=c.t0+(ser.fin?P1.end.boom:P1.riposte.hitRage)}
@@ -206,13 +207,12 @@ function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
   if((hit!=null&&t>hit+V[2]+1.2)||(end!=null&&t>end+F[0]+F[1]))return null;
   let k=RGs(RGp(t-st,V[0],V[1]));if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
   return{ser,kind,st,cv,hit,fade,vk:Math.min(1,k*fade)*(kind==='fin'?1.2:1)}}
-const rageBurn=R=>b=>{if(R.cv==null)return 0;const v=TN-R.cv;return R.kind==='fin'?(v<.8?0:RGc((v-.8-b.t0*.4)/.5,0,1.5)):(v<.7?0:RGc((v-.7-b.t0*.55)/.32,0,1.5))};
 /* sous la bande : le voile, la cloche fêlée de la tour (procession), les ronces du fond */
 function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tangle[R.kind],fall=R.hit!=null&&t>R.hit?t-R.hit:null;
   RG.veil(X,R.vk);
   if(R.kind==='r2')for(const q of[.1,.55]){const u=lt-q;for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;LB.fx.onde(X,TOWER[0],TOWER[1],14+v*60,14+v*60,v,4.5,OND_G,k*1.7)}}
   X.save();X.globalAlpha*=R.fade;
-  drawTangle(X,VT1,g,{col:'#28321f',rim:'rgba(214,214,160,.36)',rg:.2+.3*Math.min(1,R.vk)*(R.kind==='r1'?.6+.4*beat(t):1),burn:rageBurn(R),fall});
+  RONCES.peint(X,VT1,1,g,{rg:.6*Math.min(1,R.vk),v:R.cv==null?null:t-R.cv,fin:R.kind==='fin',fall});
   if(fall==null||fall<.8)VT1B.forEach(([x,y],i)=>{const k=RGe(RGc(g*1.6-i*.1,0,1));if(k<=0)return;X.fillStyle='#161a12';X.beginPath();X.ellipse(x,y+2,20*k,7*k,0,Math.PI,0);X.fill()});   /* le pied de chaque ronce : terre soulevée */
   X.restore();if(R.kind!=='r1')RG.dim(X,R.vk)}
 /* devant la bande, avant le Veilleur : la nuit sur les égarés (rage 1), les ronces de la rage 1 et du Semis, la racine qui pousse les villageois des rages */
@@ -223,7 +223,7 @@ function rageMid(t){const R=rageOf(t);if(R&&R.kind==='r1')RG.dim(X,R.vk);
       racinePousse(X,P,14,4)}}}
 /* par-dessus le Veilleur : les deux énormes ronces du premier plan */
 function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.fade;
-  drawTangle(X,VT1F,t-R.st+RGT.tangle[R.kind],Object.assign({rg:.25*Math.min(1,R.vk),burn:rageBurn(R),fall:R.hit!=null&&t>R.hit?t-R.hit:null},VT1Fo));X.restore()}
+  RONCES.peint(X,VT1F,2,t-R.st+RGT.tangle[R.kind],{gros:1,rg:Math.min(1,R.vk),v:R.cv==null?null:t-R.cv,fin:R.kind==='fin',fall:R.hit!=null&&t>R.hit?t-R.hit:null});X.restore()}
 /* une ronce du Semis : un seul signe, la poche de sève sous la ronce qui vient (groundTell), puis la ronce jaillit et culmine au coup */
 /* rage 1 (proposition de Kevin, 14 déc. 2026) : une seule ronce plantée au sol monte en colimaçon pendant la préparation, puis sa tête lance à chaque coup
    une épine (ou la rose : ne rien faire) qui vole une pulsation et arrive pile au coup. Un seul projectile en vol à la fois ; aucune annonce au sol. */
@@ -297,6 +297,7 @@ const enFin=p=>S.ph===p&&(S.mode==='ko'||S.mode==='card'&&!!S.cleared);
 /* ---------- le Veilleur ---------- */
 function heroPose(t){const p=S.pl;
   if(ENT1.on())return ENT1.hero(t-S.cineT0);if(D2.ENT2.on())return D2.ENT2.hero(t-S.cineT0);if(D3.ENT3.on())return D3.ENT3.hero(t-S.cineT0);
+  if(FILM&&FILM.hero){const h=FILM.hero(t);if(h)return h}
   if(S.mode==='dead')return{pose:'down',o:{k:1}};
   if(S.ph===3&&D3.GES.heros){const h=D3.GES.heros(t);if(h&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return h}
   if(S.ph===3){   /* phase III : le contre (orage, foudre) lève la lanterne 1,8 s ; ensuite il regarde le boss tomber (planche c3-boss-p3) */
@@ -354,6 +355,8 @@ function drawHero(t){if(LB.prep.actif())return[HXF+60,HYF-200];   /* préparatio
     LB.drawDome(X,HXF,HYF,{a:exp?.5:p.dome,warn:exp||S.held&&S.amb,t});if(p.full>=0&&!exp)charged(t,p.full,r?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200])}
   heroFeedback(t);
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}
+/* le fond vu par le film (le lointain qui vient vers nous), ou tel quel */
+const fondFilm=(D,t)=>FILM&&FILM.fond?FILM.fond(X,D,t):D();
 /* ---------- caméra et voiles des cinématiques ---------- */
 function camOf(t){ZG=1;
   if(S.ph===3)return D3.cam(t);
@@ -381,27 +384,29 @@ function drawCue(t){if(S.mode!=='play'||!LB.help.on())return;const m=[],A=dgv().
     else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs-(th.sig||0):th.ti-A-REL.min-AIDE3.hold)-t,b:d,g:'rel'});
     else m.push({a:d,b:d,g:'tap'})}
   LB.cue.track(X,HXF,HYF-LB.CUE_T.y-AIDE3.dy,m,A,!!S.held)}
-function drawScene(ctx2,now){
+function drawScene(ctx2,now){FILM=film3(now);ZG=ZE=1;
   X=ctx2;TN=now;const k=ctx2.canvas.width/W;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
-  const cm=camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
-  const sh=S.shake>0&&LB.access.get('shake')?Math.sin(now*90)*S.shake*.3:0;
-  X.save();X.translate(sh,0);DY3.cam(X,now);if(S.ph===1){decor(X,W,H,now,{});CTN.voile()}   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
+  const cm=FILM&&FILM.pose?(FILM.pose(X),null):camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
+  const sq=Math.max(S.shake,GC3.secousse(now)),sh=sq>0&&LB.access.get('shake')?Math.sin(now*90)*sq*.3:0,gc=GC3.cadre(now);
+  X.save();X.translate(sh,0);DY3.cam(X,now);if(gc){X.translate(480,270);X.scale(gc[0],gc[0]);X.translate(-gc[1],-gc[2])}if(FILM&&FILM.tout);else if(S.ph===1){fondFilm(()=>decor(X,W,H,now,{}),now);CTN.voile()}   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
-  if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
+  if(FILM&&FILM.tout)FILM.tout(X,now);
+  else if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
   else if(S.ph===3){D3.draw(X,now)}
   else{bandIds(now);ov=enFin(1)?FIN1.ov(now):bossOv(now);
-  drawBack(now);
-  drawBoss(now,ov,actors(now));
-  rageMid(now);const L=drawHero(now);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
+  drawBack(now);const Ld=FILM&&FILM.heroDerriere&&FILM.heroDerriere()?drawHero(now):null;   /* gros plan : son bras passe devant le Veilleur */
+  if(enFin(1))ONDEF.arriere(now);
+  {const u=GC3.u('egares',now),fn=()=>drawBoss(now,ov,actors(now));if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
+  rageMid(now);const L=Ld||drawHero(now);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */
   
   if(now-S.hurtT<.3){X.fillStyle='rgba(255,90,70,'+(.22*(1-(now-S.hurtT)/.3))+')';X.fillRect(0,0,W,H)}
-  drawCue(now);DY3.braises(X);X.restore();
+  if(FILM&&FILM.apres)FILM.apres(X,now);if(!(FILM&&FILM.tout)){drawCue(now);DY3.braises(X)}X.restore();
   X.setTransform(k,0,0,k,0,0);
-  const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');X.fillStyle=vg;X.fillRect(0,0,W,H);
-  drawOver(now)
+  const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');if(FILM&&FILM.vg)X.globalAlpha=FILM.vg();X.fillStyle=vg;X.fillRect(0,0,W,H);
+  X.globalAlpha=1;GC3.apres(X,now);if(!FILM||FILM.over)drawOver(now);if(FILM&&FILM.fin)FILM.fin(X)
   /* le nom du boss à la fin de chaque entrée (planche entrées, 22 déc.) */
-  if(S.mode==='intro'){const reste=PHs().intro.dur-(now-S.cineT0);LB.scene.nom(X,NOM_IN-reste,PHN().eye(),PHN().boss(),CHAPTER.color,reste)}}
+  if(S.mode==='intro'&&!(FILM&&FILM.sansNom)){const reste=PHs().intro.dur-(now-S.cineT0);LB.scene.nom(X,NOM_IN-reste,PHN().eye(),PHN().boss(),CHAPTER.color,reste)}}

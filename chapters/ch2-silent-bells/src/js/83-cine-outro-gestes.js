@@ -74,7 +74,7 @@
       c.fillStyle='#fff0cc';const r=rn(8);for(let i=0;i<26;i++){const X=(r()*1000+tm*(5+r()*8))%1040-40,y=120+r()*330+Math.sin(tm*.6+i)*9;c.globalAlpha=.2+.55*Math.abs(Math.sin(tm*.7+i));c.fillRect(X,y,2,2)}c.globalAlpha=1});
     G.L('avant');G.dep(1.2,()=>Q.brume(G,[[536,760,80,-6,.4]],BRA))});
   /* ---------- 3 : la vallée ---------- */
-  const T1=1.3,T2=2.1,cou3=[['#875a78','#ffd0a4','236,170,150',20],['#875a78','#ffd0a4','236,170,150',20],['#644668','#ffc79a','200,130,136',20],['#38294e','#ffbd8e','120,80,110',22],['#38294e','#ffbd8e','120,80,110',22]];
+  const [T1,T2]=Q.SECOUSSES=[1.3,2.1],cou3=[['#875a78','#ffd0a4','236,170,150',20],['#875a78','#ffd0a4','236,170,150',20],['#644668','#ffc79a','200,130,136',20],['#38294e','#ffbd8e','120,80,110',22],['#38294e','#ffbd8e','120,80,110',22]];
   VAL.forEach(([x,b,ty],i)=>{const by=b-cou3[i][3],w=(by-ty)*.36;O[2].L['fl'+i]={z:1.09,b:[x-w/2-2,ty-12,x+w/2+2,by+6],f:c=>fleche(c,x,by,ty,cou3[i][0],cou3[i][1],x<800?1:-1,cou3[i][2])}});
   Object.assign(O[2].L,{
     loinA:{z:1.09,y0:170,y1:480,f:(c,m)=>DK.crete(c,-m,W+m,322,26,3,['#e2a08c','#b27688','rgba(130,88,124,.7)','rgba(255,236,200,.8)'],1,480)},
@@ -82,7 +82,7 @@
     miA:{z:1.09,y0:280,y1:520,f:(c,m)=>DK.crete(c,-m,W+m,356,22,8,['#c28086','#855a7c','rgba(92,64,104,.75)','rgba(255,226,186,.7)'],1,520)},
     miB:{z:1.09,y0:290,y1:520,f:(c,m)=>{const [x,b,ty]=VAL[2];socle(c,x,b-20,ty,b+34,64,9,['#4e3860','#855a7c','#d99a86'],1);DK.crete(c,-m,W+m,382,10,33,['#a8707e','#744e72','rgba(80,56,96,.75)','rgba(255,226,186,.6)'],1,520)}}});
   /* oscillation : la secousse part du pied, la tour revient en deux ou trois balancements */
-  const osc=(t,i)=>[T1,T2].reduce((a,q,j)=>{const u=t-q-.05*i;return u<=0?a:a+(j?.017:.011)*Math.exp(-u*.95)*Math.sin(u*(5.2+.5*i))*(1-Math.exp(-u*9))},0)+.0012*Math.sin(t*23+i)*ez(t/.6);
+  const osc=(t,i)=>2.5*[T1,T2].reduce((a,q,j)=>{const u=t-q-.05*i;return u<=0?a:a+(j?.017:.011)*Math.exp(-u*.95)*Math.sin(u*(5.2+.5*i))*(1-Math.exp(-u*9))},0)+.0012*Math.sin(t*23+i)*ez(t/.6);
   const AL=[piste([[0,1],[2.9,1],[3.5,.52],[4.3,.72],[7,.66]]),piste([[0,1],[3.1,1],[3.8,.45],[4.6,.68],[7,.6]]),piste([[0,1],[2.1,1],[2.35,.62],[2.6,.7],[3.35,0],[7,0]]),piste([[0,1],[3.2,1],[3.9,.58],[4.9,.82],[7,.74]]),piste([[0,1],[3.0,1],[3.6,.6],[4.5,.84],[7,.78]])];
   neuf(2,(c,t,G)=>{const J=['#ffd27a','#fff3c8'],HJ='255,206,124',ch=1.1*ez(t/.8)+9*pic(t,T1,.04,.24)+11*pic(t,T2,.04,.3),dy=ch*.6*Math.sin(t*57),dx=ch*.22*Math.sin(t*43+1);
     const tour=i=>{const [x,b,ty]=VAL[i],by=b-cou3[i][3],h=by-ty,co=x<800?1:-1;c.save();c.translate(x,by);c.rotate(osc(t,i));c.translate(-x,-by);
@@ -95,17 +95,13 @@
     const pouss=(i,rgb,s0)=>{const [x,b]=VAL[i];for(const q of[T1,T2])for(let j=0;j<6;j++){const u=(t-q-.04*j)/1.9;if(u<=0||u>=1)continue;const d=j%2?1:-1;c.globalAlpha=.42*(1-u)*ez(u*6);const w=(46+80*u)*s0;c.drawImage(puff(rgb),x+d*(10+16*j+30*u)*s0-w/2,b-(6+20*u)*s0-w*.2,w,w*.42)}c.globalAlpha=1};
     c.save();c.translate(dx,dy);G.L('ciel');G.dep(.4,()=>Q.cielVivant(G,null,[[150,420,3.2,.9,0],[262,500,2.2,.85,1]],AU_N));
     G.dep(.6,()=>{pose(c,2,'loinA');tour(0);tour(1);pose(c,2,'loinB');pouss(0,'240,186,166',.7);pouss(1,'240,186,166',.7);Q.brume(G,[[340,460,40,4,.7]],BRA)});
-    G.dep(.8,()=>{pose(c,2,'miA');tour(2);pose(c,2,'miB');roule(2,7,.7,'#4a3450','#d99a86');pouss(2,'232,176,160',.85);
+    G.dep(.8,()=>{pose(c,2,'miA');tour(2);pose(c,2,'miB');roule(2,7,.7,'#4a3450','#d99a86');Q.faille(c,t,0);pouss(2,'232,176,160',.85);
       /* la fumée de la baie morte */if(t>3)for(let i=0;i<6;i++){const u=((t-3)*.34-i*.13);if(u<=0||u>=1)continue;c.globalAlpha=.34*Math.sin(Math.PI*u);const w=14+44*u;c.drawImage(puff('92,68,104'),560+22*u*u+4*Math.sin(t*2+i)-w/2,228-70*u-w*.3,w,w*.6)}c.globalAlpha=1;
       /* sapins : la secousse les couche l'un après l'autre */
       const r=rn(6),m=G.m;for(let i=0;i<70;i++){const x=-m+r()*(W+2*m),y=392+r()*20,h=7+r()*11,s=[T1,T2].reduce((a,q)=>{const u=t-q-Math.abs(x-480)/1600;return u<=0?a:a+Math.exp(-u*1.7)*Math.sin(u*13)},0)*h*.26;poly(c,[[x-h*.34,y],[x+s,y-h],[x+h*.34,y]],'#553a62');poly(c,[[x,y],[x+s,y-h],[x+h*.34,y]],'#9c6a80')}
       envol(c,t,230,392,9,T1+.12,'#3a2848',150);envol(c,t,690,394,11,T1+.2,'#3a2848',170);Q.brume(G,[[380,480,50,-4,.6]],'240,176,156')});
     G.dep(1,()=>{tour(3);tour(4);pose(c,2,'pres');roule(3,11,1.25,'#2a1f3e','#c98a78');roule(4,11,1.2,'#2a1f3e','#c98a78');pouss(3,'214,160,150',1.25);pouss(4,'214,160,150',1.2);
-      [[[452,566],[470,500],[436,466],[462,430],[448,408]],[[470,500],[540,478],[566,452],[618,440]],[[436,466],[360,458],[316,436],[262,430]],[[900,560],[806,498],[820,462],[766,432]]].forEach((pts,i)=>{const t0=[T1,T2,T2+.12,T2+.3][i],k=1-Math.pow(1-cl((t-t0)/(i?.8:.62)),2.2),n=(pts.length-1)*k;if(n<=0)return;const g=rn(i+3),A=[],D=[],ouv=.55+.45*ez((t-T2)/.5);let X=0,Y=0;
-        const N=(pts.length-1)*4;for(let j=0;j<=N;j++){const u=j/4;if(u>n)break;const a=Math.min(pts.length-2,Math.floor(u)),f=u-a,x=lp(pts[a][0],pts[a+1][0],f)+(j%4?(g()-.5)*9:0),y=lp(pts[a][1],pts[a+1][1],f)+(j%4?(g()-.5)*5:0),w=(8.5-i)*ouv*(.35+.65*cl((y-404)/110))*Math.pow(1-u/(n+.02),.4);A.push([x-w*.7,y-w*.16]);D.push([x+w*.7,y+w*.3]);X=x;Y=y}
-        if(A.length<2)return;const F=[...A,...D.reverse()];c.save();c.translate(-2,-2.4);poly(c,F,'rgba(255,190,146,.75)');c.restore();c.save();c.translate(2.4,2.6);poly(c,F,'rgba(20,12,30,.6)');c.restore();poly(c,F,'#0d0716');
-        /* terre soufflée à la tête de la fissure */if(k<1)for(let j=0;j<5;j++){c.globalAlpha=.3;c.drawImage(puff('214,160,150'),X-26+8*j-16,Y-20-5*(j%3),44,24)}c.globalAlpha=1;
-        for(let j=0;j<9;j++){const q=A[(j*3+i)%A.length|0],v=t-t0-.1-.05*j;if(v<0||v>.95)continue;const s=1.6+2.6*alea(j,i+4);c.globalAlpha=1-v/.95;c.fillStyle=j%3?'#7a5264':'#ffc79c';c.save();c.translate(q[0]+(alea(j,2)-.5)*70*v,q[1]-(90+60*alea(j,3))*v+210*v*v);c.rotate(v*8);c.fillRect(-s/2,-s/2,s,s);c.restore()}c.globalAlpha=1});
+      Q.faille(c,t,1);   /* la fissure court jusqu'à nous (83-cine-faille.js) */
       Q.mouettes(G,3,470,170,260,50,5.4,'#3a2848')});c.restore()});
   /* ---------- 4 : la forêt ---------- */
   for(const[a,al]of[['r1',.62],['r2',.68],['r3',.74]])O[3].L[a+'N']=Object.assign({},O[3].L[a],{f:teinte(3,a,'rgba(2,13,13,'+al+')')});

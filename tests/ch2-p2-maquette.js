@@ -1,5 +1,6 @@
 // Chapitre II, phase II (l'Ancien de Rouille) : lot 3b, sorts, ripostes et contres de rage de la maquette (docs/decisions/2026-11-30-c2-p2-maquette.md).
-// 1. les crans mécaniques sont appliqués à toute la scène (pas seulement au repos), hors entrée et mort ; le contre de rage garde sa charge et son apothéose (ANFX) ;
+// 1. les crans mécaniques sont appliqués à toute la scène (pas seulement au repos), hors entrée et mort ; le contre du nuage de rouille passe par SOUFFLE et ne dégage que le côté du
+//    Veilleur (docs/decisions/2026-12-25-c2-reveils-films.md) ;
 // 2. chaque riposte (harpon, onde, double onde, combo de l'ancre) et le contre de rage (nuage de rouille) se dessinent sans erreur, frappent à l'instant
 //    du jeu (hitAt) : S.kingHitT = début du contre + hitAt, et la durée du contre n'a pas changé ;
 // 3. 25 s de combat réel dessinées (planche, onde, poutre, ancre, glas) sans erreur ; aucun mot affiché.
@@ -10,7 +11,8 @@ const errs=[];
 const dist=fs.readFileSync(path.join(__dirname,'..','site/ch2/index.html'),'utf8');
 (async()=>{
  if(!dist.includes("meca:!S.cine&&S.mode!=='ko'"))errs.push('crans mecaniques : non appliques a toutes les scenes');
- if(!/charge\(k,Z\.charge\[0\]/.test(dist)||!/apo\(k,hk,Z\.end/.test(dist))errs.push('contre de rage : charge / apotheose (ANFX) absentes');
+ if(!/if\(sp==='rust'\)SOUFFLE\.contre\(\)/.test(dist)||!/SOUFFLE\.clair\(\)/.test(dist))errs.push('nuage de rouille : souffle du Veilleur (SOUFFLE) absent');
+ {const m=/SOUFFLE_T=\{[^}]*?x1:(\d+)/.exec(dist);if(!m||+m[1]>580)errs.push('nuage de rouille : le souffle dégage le côté de l\'Ancien (x1 '+(m&&m[1])+', 580 au plus)')}
  const b=await launch(),{pg,errs:perr}=await open(b,{leger:{calques:false}});
  const R=await pg.evaluate(()=>{const T=__t,o={};T.startRun('normal',true);T.jumpPhase(2);const S=T.S;
   for(let i=0;i<60*30&&S.mode!=='card'&&S.mode!=='play';i++)T.step(1/60,true);if(S.mode==='card')T.go();

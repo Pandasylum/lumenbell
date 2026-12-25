@@ -56,19 +56,18 @@
   },
   "jeu": {
    "intro calques": 33,
-   "intro mpx": 6,
-   "intro traces": 1076,
+   "intro mpx": 3.9,
    "menu calques": 32,
-   "outro calques": 36,
-   "outro mpx": 5.6,
-   "outro traces": 1060,
-   "phase1 calques": 24,
-   "phase1 mpx": 4.5,
-   "phase2 calques": 33,
-   "phase2 mpx": 5.6,
-   "phase2 traces": 1516,
-   "phase3 calques": 34,
-   "phase3 mpx": 4.9
+   "outro calques": 33,
+   "outro mpx": 3.7,
+   "phase1 calques": 26,
+   "phase1 mpx": 4.6,
+   "phase2 calques": 40,
+   "phase2 mpx": 6.3,
+   "phase2 traces": 1558,
+   "phase3 calques": 41,
+   "phase3 mpx": 6,
+   "phase3 traces": 1050
   }
  },
  "ch4": {

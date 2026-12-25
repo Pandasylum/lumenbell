@@ -446,11 +446,11 @@ LB.ROMAIN=['','I','II','III'];
    Reprendre, les quatre difficultés, le sous-menu de l'Épreuve (Normal, Difficile, Retour) et sa note, mode d'emploi, version,
    « Chapitres » vers le hub (seulement si LB.fromHub) ; aussi la carte (LB.card) et la pause (LB.pause) s'ils manquent.
    une difficulté ouvre le menu des phases (LB.phases ; #mphP, sur le modèle de l'Épreuve), une phase ouverte lance le combat.
-   h : {onDiff(dk, n) (n : phase choisie, absente en Épreuve), onIntro(), onOutro(), onResume(), onLang(), onStart(), onSet(id)} (onSet : un réglage de la roue a changé). show(reprendre), hide(), visible(), lang(),
+   h : {onDiff(dk, n) (n : phase choisie, absente en Épreuve), onChoix(n) (facultatif, sans combat à reprendre : au menu des phases pour la plus avancée, puis pour celle qu'on touche si c'en est une autre ; le chapitre la prépare avec LB.prep, LB.PREP_T.choix, ou arrête la préparation en cours), onIntro(), onOutro(), onResume(), onLang(), onStart(), onSet(id)} (onSet : un réglage de la roue a changé). show(reprendre), hide(), visible(), lang(),
    update() (verrou de l'Épreuve, records, « ▶ Outro »), trial(on). Plus d'écran de démarrage : le son est
    relancé (LB.audio.ensure ; si le navigateur le bloque, il part au premier appui) et onStart est appelé aussitôt (hub ou lien direct). */
 LB.menu=(()=>{
-  let C=null,h={},m=null,card=null,nb=3;const $=LB.ui.$;   /* nb : phases du chapitre (une seule dans la démo : pas de choix) */
+  let C=null,h={},m=null,card=null,nb=3,avance=0;const $=LB.ui.$;   /* nb : phases du chapitre (une seule dans la démo : pas de choix) ; avance : phase qui se prépare (LB.prep) */
   const DK=['easy','normal','hard'];
   const TX={easy:()=>LB._('Easy','Facile'),normal:()=>LB._('Normal','Normal'),hard:()=>LB._('Hard','Difficile'),
     sEasy:()=>LB._('Breathe','Respire'),sNormal:()=>LB._('Fair and square','À la loyale'),sHard:()=>LB._('No mercy','Sans pitié'),sTrial:()=>LB._('Ultimate challenge','Défi ultime')};
@@ -497,7 +497,8 @@ LB.menu=(()=>{
     }));
     m.querySelectorAll('#mphP [data-ph]').forEach(bt=>bt.addEventListener('click',()=>{const n=+bt.dataset.ph;
       if(!LB.phases.ouverte(LB.phases.dk,n)){bt.blur();return}   /* fermée : le cadenas suffit */
-      if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)}));
+      const part=()=>{if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)};
+      if(LB.prep.presse())return;prevoit(n);LB.prep.finit(part)}));
     $('mBackP').addEventListener('click',()=>retour());
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
@@ -551,8 +552,9 @@ LB.menu=(()=>{
     fitLabels();
     try{(on?$('mphT').querySelector('button'):$('mphM').querySelector('[data-diff=normal]')).focus({preventScroll:true})}catch(e){}}
   /* vues de second rang : Reprendre et Réessayer s'effacent (feuille de style), Retour et Échap ramènent aux difficultés */
-  function choix(){vue('P');fitLabels();try{m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]').focus({preventScroll:true})}catch(e){}}
-  function retour(){if(!$('mphT').hidden){trial(false);return true}if($('mphP').hidden)return false;vue('M');fitLabels();try{m.querySelector('#mphM [data-diff='+LB.phases.dk+']').focus({preventScroll:true})}catch(e){}return true}
+  const prevoit=n=>{if(h.onChoix&&n!==avance&&$('mResume').hidden){avance=n;h.onChoix(n)}};
+  function choix(){vue('P');fitLabels();avance=0;prevoit(Math.min(nb,LB.phases.loin(LB.phases.dk)));try{m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]').focus({preventScroll:true})}catch(e){}}
+  function retour(){if(LB.prep.presse())return true;if(!$('mphT').hidden){trial(false);return true}if($('mphP').hidden)return false;vue('M');fitLabels();try{m.querySelector('#mphM [data-diff='+LB.phases.dk+']').focus({preventScroll:true})}catch(e){}return true}
   /* Entrée ou Espace sans bouton choisi : Normal, ou la phase ouverte la plus avancée */
   function valide(){($('mphP').hidden?m.querySelector('#mphM [data-diff=normal]'):m.querySelector('#mphP [data-ph="'+Math.min(nb,LB.phases.loin(LB.phases.dk))+'"]')).click()}
   function show(resume){m.hidden=false;fitLabels();try{document.fonts.ready.then(fitLabels)}catch(e){}LB.card.el.ov&&LB.card.el.ov.classList.remove('clear');

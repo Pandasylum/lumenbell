@@ -114,7 +114,7 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,
   c.save();c.lineCap='round';c.lineJoin='round';
   /* épave prise dans les fondations, derrière le pied : coque brisée en volume */
   /* elle est échouée à côté de la tour, jamais dedans : o.epave = [décalage, hauteur] */
-  if(o.epave){const bo=o.bois,[ex,ey]=o.epave.length?o.epave:[56,2];c.save();c.translate(ex,ey);c.save();c.translate(62,8);c.rotate(-.36);
+  if(o.epave&&!o.nu){const bo=o.bois,[ex,ey]=o.epave.length?o.epave:[56,2];c.save();c.translate(ex,ey);c.save();c.translate(62,8);c.rotate(-.36);
     const HP=P('M-34 -2Q10 -44 96 -46L122 -58L116 -36L128 -30L112 -20Q70 16 -20 16Z');c.fillStyle=bo[0];c.fill(HP);c.save();c.clip(HP);
     for(let i=0;i<6;i++){const y=-44+i*10;c.fillStyle=ton(bo,.75-i*.13);c.beginPath();c.moveTo(-40,y+34);c.quadraticCurveTo(20,y+4,130,y-8);c.lineTo(130,y+1);c.quadraticCurveTo(20,y+13,-40,y+43);c.fill();c.strokeStyle='rgba(4,8,14,.6)';c.lineWidth=1.4;c.beginPath();c.moveTo(-40,y+43);c.quadraticCurveTo(20,y+13,130,y+1);c.stroke()}
     B(c,null,[-34,-58,160,74],36,'rgba(4,8,14,.24)',5,-.3,30,3);c.restore();c.strokeStyle=o.rim;c.globalAlpha=.7;c.lineWidth=1.5;c.stroke(P('M-34 -2Q10 -44 96 -46L122 -58'));c.globalAlpha=1;
@@ -122,7 +122,7 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,
     c.restore();
     c.strokeStyle=bo[0];c.lineWidth=7;c.beginPath();c.moveTo(108,-24);c.lineTo(134,-152);c.stroke();c.strokeStyle=ton(bo,.8);c.lineWidth=1.8;c.beginPath();c.moveTo(110,-28);c.lineTo(135.5,-150);c.stroke();
     c.strokeStyle=bo[0];c.lineWidth=5;c.beginPath();c.moveTo(108,-102);c.lineTo(156,-120);c.stroke();c.strokeStyle=ton(bo,.7);c.lineWidth=1.3;c.beginPath();c.moveTo(109,-104);c.lineTo(156,-121.5);c.stroke();
-    c.fillStyle=ton(bo,.45);c.fill(P('M112 -101L150 -115Q156 -92 146 -74L138 -84L134 -62L124 -78L118 -66Z'));c.fillStyle=ton(bo,.85);c.globalAlpha=.5;c.fill(P('M134 -109L150 -115Q156 -92 146 -74L142 -80Q146 -96 134 -109Z'));c.globalAlpha=1;c.restore()}
+    c.fillStyle=ton(bo,.45);c.fill(P('M112 -101L150 -115Q156 -92 146 -74L138 -84L134 -62L124 -78L118 -66Z'));c.fillStyle=ton(bo,.85);c.globalAlpha=.5;c.fill(P('M134 -109L150 -115Q156 -92 146 -74L142 -80Q146 -96 134 -109Z'));c.globalAlpha=1;c.restore();if(o.seul){c.restore();return}}   /* o.seul : l'épave sans la tour ; o.nu : la tour sans l'épave (elle tangue, 83-cine-houle.js) */
   /* ---- fût : pierres une à une sur le cylindre ---- */
   const H0=250,N=17,fut=new Path2D();fut.moveTo(-70,0);fut.lineTo(-46,-H0);fut.quadraticCurveTo(0,-H0-20,46,-H0);fut.lineTo(70,0);fut.quadraticCurveTo(0,8,-70,0);
   c.fillStyle=o.jo;c.fill(fut);c.save();c.clip(fut);

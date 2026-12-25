@@ -80,7 +80,7 @@ function qTurn(){
 }
 function qRage(dur,after){
   const b=Q.boss;
-  b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;
+  b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
   say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
@@ -101,7 +101,7 @@ function qLaunch(kind){
 }
 /* Cri du Colosse (Difficile, phase II) : il ouvre chaque rage par un éboulement de 5 rochers à rythme aléatoire. */
 function qRoar(label,n){
-  const b=Q.boss;Q.enraged=true;
+  const b=Q.boss;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=label?.35:.2;
   roar(true);
   const hits=[];let tt=Q_T.roar[0]+rand(0,Q_T.roar[1]);
@@ -145,7 +145,7 @@ function qAtkStep(dt){
 }
 function qAtkEnd(){
   const a=Q.atk,b=Q.boss,ok=a.miss===0||a.kind==='roar'; /* un caillou touché coûte une vie mais ne casse pas la chaîne finale */
-  Q.atk=null;if(!ok)repart(Q,'rate',a.t-a.hits[a.hits.length-1].at);
+  Q.atk=null;if(!ok)repart(Q,'rate',a.t-a.hits[a.hits.length-1].at,Q.chain||qEnRage()?null:a.kind);
   if(Q.chain){
     if(!ok)Q.chainMiss=true;
     if(Q.chainMiss){Q.chain=null;b.s='fail';b.t=0;return}
@@ -153,13 +153,14 @@ function qAtkEnd(){
     Q.chain=null;qFinal();return;
   }
   if(a.kind==='roar'){qIdle();return}
-  if(ok)qCounter(a.cn);else{b.s='fail';b.t=0}
+  if(ok)qCounter(a.cn,a.kind);else{b.s='fail';b.t=0}
 }
-function qCounter(k){
+const qEnRage=()=>(DIFF.q2?Q.rn:Q.enraged?1:0)>Q.rend;   /* une rage est en cours : sa riposte n'est pas encore passée */
+function qCounter(k,sort){
   const b=Q.boss,p=Q.pl;
   /* rg : numéro de la rage que cette riposte termine (0 = riposte ordinaire) ; le dernier assaut (qFinal) garde la sienne */
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
-  Q.cn={k,t:0,hit:false,rg};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
+  Q.cn={k,t:0,hit:false,rg,sort};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
   if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
 }
@@ -186,7 +187,7 @@ function qCnStep(dt){
     const a=rand(0,6.283),r=rand(40,80),tip=qSwordTip();
     Q.sparks.push({x:tip[0]+Math.cos(a)*r,y:tip[1]+Math.sin(a)*r,vx:-Math.cos(a)*r*4,vy:-Math.sin(a)*r*4,g:0,life:.25,max:.25,col:'#fff0b0',sz:2.5});
   }
-  if(!c.hit&&c.t>=sp.hit){c.hit=true;if(!c.rg)repart(Q,'ok');qDamage(c.k)}
+  if(!c.hit&&c.t>=sp.hit){c.hit=true;if(!c.rg)repart(Q,'ok',0,c.sort);qDamage(c.k)}
   if(c.t>=sp.end){if(c.rg){Q.rend=c.rg;repart(Q,'rate')}Q.cn=null;p.s='ready';p.t=0;b.s='hurt';b.t=0}
 }
 function qBoss(dt){
@@ -217,9 +218,9 @@ function qEnd(){
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
   go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
-  LB.card.show(win?o:deathCard(o));if(win)LB.prep.lance('p3',[()=>COLOSSE.prepare(3),BEL3.prepare]);   /* le Clocher se cuit sous la carte */
+  LB.card.show(win?o:deathCard(o));if(win)prepare(3);   /* le Clocher se cuit sous la carte */
 }
-function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;qEnd()}}
+function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;SCN.libere();qEnd()}}
 function qStep(dt){
   Q.time+=dt;Q.t+=dt;
   for(const s of Q.streaks){s.y-=s.v*dt*(Q.speed/320);if(s.y<-80){s.y=H+rand(0,80);s.x=rand(0,W)}}

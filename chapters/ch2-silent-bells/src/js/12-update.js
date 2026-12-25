@@ -57,6 +57,8 @@ function learnHold(dt){
 /* riposte after a clean series, in every phase (rule of Ember Bridge): dur = length of the Watcher's counter, hitAt = moment
    the boss is hit (s, internal phase number: 1 the King, 2 the Voice, 3 the Lighthouse); next = pause before the next series (glas only: counted from the series' end);
    ferme = the series closes this long after its last blow. The pause itself is common to every chapter: LB.RECUP (shared/js/18-boss-diff.js), from the hit of the riposte (ok) or from the last blow of a failed series (rate) */
+/* POIDS : vif, moyen (par défaut) ou lourd, d'après le dernier sort de la série (T.der quand deux sorts partagent un nom) ; une rage reste moyenne ; la Rouille ratée a déjà sa propre attente (SP.rust.pause) */
+const POIDS={rain:'vif',wail:'lourd',harpoon:'vif',sweep:'lourd',rust:'lourd',bolt:'vif',whip:'vif',beam:'lourd',kwave:'lourd',tide:'lourd',ring:'vif',anchor:'lourd',cross:'lourd',tempete:'lourd'};
 const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,ferme:.25};
 /* the ripostes given time and weight (decision of 1 Dec 2026, docs/decisions/2026-12-01-c2-phare-rages.md): before, the light hit at .32-.42 s and the rage counters
    (1,25 s of charge in the maquettes) were squeezed into that; now an ordinary riposte hits at .55 s (the maquettes'), a rage counter (and the final counter of the
@@ -72,19 +74,19 @@ function aimedAt(f){if(S.tenir)return false;const a=S.pl.at,d=Math.abs(a-f.ti);r
 function finishAt(i){const F=SP.finish;return F.first+i*F.step+(i===F.strikes-1?F.hold:0)}
 function finishStart(){const F=SP.finish,last=finishAt(F.strikes-1);S.cnt={t:gt,dmg:1,dur:last+F.hit+F.tail,hitAt:last+F.hit,k:1,spell:'finish'};LB.feats.unlock('k-riposte');S.nextAt=gt+99;MUSIC.fx('swell')}
 function closePat(){
-  const p=S.pat;S.pat=null;
+  const p=S.pat;S.pat=null;const poids=p.rage||p.fin?null:POIDS[p.ths.der||p.spell];
   // hauts faits : un sort marqué fx (Marée montante, Tempête de cloches) dont tous les éléments sont arrêtés, sans coup (« sans être touché », Normal ou plus)
   for(const id of new Set(p.ths.map(x=>x.fx).filter(Boolean)))if(p.ths.filter(x=>x.fx===id).every(x=>x.res==='ok'))LB.feats.award(id);
   // final assault of phase II (glas): no riposte; the Finish comes once enough glas are countered (total count), otherwise the glas start again
-  if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:LB.RECUP.rate-R_CNT.ferme);return}
+  if(p.spell==='glas'&&S.phase===1){if((S.glasN||0)>=SP.glas.need[vdk()])finishStart();else S.nextAt=gt+(p.ok?R_CNT.next:LB.recup('rate')-R_CNT.ferme);return}
   if(p.ok&&S.finalDone&&(VOICE_FX.direct&&S.phase===2||BEACON_FX.direct&&S.phase===3&&S.form===2)){damageBoss(LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)));return}   // Ultimate rage of the Voice: the finish chains the end animation, no riposte shot before
   if(p.ok){
     const rg=p.rage||(p.fin&&S.phase===3&&S.form!==2),c=rg?R_CNT.rage:S.phase===1&&p.spell==='harpoon'?R_CNT.harpoon:R_CNT[S.phase];   // harpoon: slower, so that the ray is seen climbing the chain; rage (and the Lighthouse's final counter): the maquettes' long charge
     if(rg)MUSIC.fx('charge');
    
-    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.hitAt+LB.RECUP.ok;play('counter');counterFx();
+    S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};LB.feats.unlock('k-riposte');S.nextAt=gt+c.hitAt+LB.recup('ok',poids);play('counter');counterFx();
     say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
-  }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.RECUP.rate-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
+  }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.recup('rate',p.spell==='rust'?null:poids)-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
 }
 
 

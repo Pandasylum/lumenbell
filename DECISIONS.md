@@ -210,3 +210,40 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · Chapitre III : le décor de la phase I se prépare au menu, plus d'écran figé au départ · docs/decisions/2026-12-24-c3-ouverture.md
 - 2026-12-24 · Phases II et III à débloquer, par difficulté ; une difficulté ouvre le menu des phases ; version d'essai « Tout ouvert » · docs/decisions/2026-12-24-choix-phase.md
 - 2026-12-24 · C5 à C7 : une mécanique propre au Difficile par phase, un geste de plus en fin de sort, aucune variante · docs/decisions/2026-12-24-c5-c7-difficile.md
+- 2026-12-24 · Chapitre IV : combos tirés comme au Chapitre II (un ou deux sorts avant la rage, deux ou trois ensuite) ; pas de variantes d'un sort · docs/decisions/2026-12-24-c4-combos.md
+- 2026-12-24 · Une pause fixe par type de sort (vif, moyen, lourd), chapitres I à IV · docs/decisions/2026-12-24-pauses-par-sort.md
+- 2026-12-24 · Départ direct en phase II ou III : la phase se prépare au menu des phases, plus de longue image figée · docs/decisions/2026-12-24-depart-phase.md
+- 2026-12-24 · Chapitre III : le cerf reprend le Semis et les Vesses de la souche, avec ses propres gestes · docs/decisions/2026-12-24-c3-cerf-sorts-souche.md
+- 2026-12-24 · Contres de rage et d'ultime sans la grande foudre : Égarés (rage 1), Chef, Souche et Cerf au Chapitre III ; jamais le sort du boss renvoyé · docs/decisions/2026-12-24-c3-contres-finaux.md
+- 2026-12-24 · Cour d'entraînement : bouton d'action rond au doigt, gestes rangés derrière un bouton sur téléphone · docs/decisions/2026-12-24-cour-bouton-action.md
+- 2026-12-24 · Chapitre I plus spectaculaire : seconde vie, fin de la Fonderie, repos vivants, décor marqué, intro reliée au pont, villages de l'outro · docs/decisions/2026-12-24-c1-spectacle.md
+- 2026-12-24 · Chapitre IV : entrées, fins, films et Grand Blanc refaits en spectaculaire, quatre grands contres sans foudre, décor qui garde la marque des chocs · docs/decisions/2026-12-24-c4-spectacle.md
+- 2026-12-25 : C3 plus spectaculaire, huit scènes, décor qui garde les coups, arbres en plus au Difficile : `docs/decisions/2026-12-25-c3-spectacle.md`
+- 2026-12-25 · Chapitre II : réveils de rage de la Voix, de l'Ancien et du Phare, intro et outro plus vivantes ; la rouille n'est soufflée que du côté du Veilleur · docs/decisions/2026-12-25-c2-reveils-films.md
+- 2026-12-22 · C5 : personnages et décors validés, un appui du joueur frappe dans les ouvertures · docs/decisions/2026-12-22-c5-personnages.md
+- 2026-12-23 · C5 phase III : deux parties, PV selon la règle de base (10 + 10, 12 + 12) · docs/decisions/2026-12-23-c5-p3-pv.md
+- 2026-12-23 · C5 : tenirs identiques en Normal et Difficile, plus courts en Facile, 1,7 s au plus de l'appel à la fin · docs/decisions/2026-12-23-c5-tenir.md
+- 2026-12-24 · C5 phase III : la silhouette du vieil homme s'efface à chaque rage, le géant finit seul avec son lumen · docs/decisions/2026-12-24-c5-silhouette.md
+- 2026-12-24 · C5, fin de la phase III : la silhouette ne revient pas, le lumen de l'ami s'éteint dans sa lanterne · docs/decisions/2026-12-24-c5-fin-lumen.md
+- 2026-12-24 · C5 phase I : la lanterne absorbe la riposte, puis L'Argenté lui-même est vulnérable et visé · docs/decisions/2026-12-24-c5-percer-argente.md
+- 2026-12-24 · C5 : l'éveil du géant fixe le niveau de toutes les cinématiques, et le dernier contre doit blesser à l'image · docs/decisions/2026-12-24-c5-niveau-cinematiques.md
+- 2026-12-24 · C5 : sorts mécaniques enchaînés en combos comme au C2, pauses fixes vif / moyen / lourd, aucune variante · docs/decisions/2026-12-24-c5-combos.md
+- 2026-12-24 · C5 : après l'éveil du géant la grande chaîne est au sol ; l'outro la montre et le dit (« la chaîne gît au sol, ouverte ») · docs/decisions/2026-12-24-c5-chaine-au-sol.md
+- 2026-12-24 · C5 : cinématiques de phase, intro et outro validées, musiques comprises ; références du codage · docs/decisions/2026-12-24-c5-cinematiques-validees.md
+- 2026-12-24 · C5, phase II : les rages arrachent de vrais morceaux du décor, qui ne reviennent pas · docs/decisions/2026-12-24-c5-decor-arrache.md
+- 2026-12-24 · C5 : le boss encaisse chaque contre, plus fort en rage et à l'ultime (validé) · docs/decisions/2026-12-24-c5-coups-encaisses.md
+- 2026-12-24 · C5 : contres de rage et d'ultime sans la grande foudre, un par rage et par ultime (validé) · docs/decisions/2026-12-24-c5-contres-finaux.md
+- 2026-12-24 · C5 : les mains du géant ne traversent jamais sa tête, la barre se lève au-dessus de lui · docs/decisions/2026-12-24-c5-mains-tete.md
+- 2026-12-24 · C5 phase III : la partie 2 reprend des sorts de la partie 1, rejoués par la silhouette · docs/decisions/2026-12-24-c5-p3-sorts-repris.md
+- 2026-12-24 · C5 phase III : la lanterne du point faible en fer forgé, argent puis or (validé) · docs/decisions/2026-12-24-c5-p3-lanterne.md
+- 2026-12-24 · C5 phases II et III : le géant garde son volume pendant ses demi-tours (validé) · docs/decisions/2026-12-24-c5-demi-tour-geant.md
+- 2026-12-24 · C5 : le décor garde la marque des ultimes (salle brûlée, chambre éclatée) (validé) · docs/decisions/2026-12-24-c5-decor-ultimes.md
+- 2026-12-24 · C5 : perspectives, ce qui passe devant et derrière, trois phases contrôlées (validé) · docs/decisions/2026-12-24-c5-perspectives.md
+- 2026-12-24 · C5 : l'esprit du Veilleur, entier aux ultimes, un bras et son arme aux rages (validé) · docs/decisions/2026-12-24-c5-contres-esprit.md
+- 2026-12-25 · C5 phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure (validé) · docs/decisions/2026-12-25-c5-p3-ultime-partie1.md
+- 2026-12-25 · C5 : cinématiques sur les contres validés, l'Argenté garde ses dégâts, décor abîmé jusqu'à l'outro (rendu validé) · docs/decisions/2026-12-25-c5-cines-contres-valides.md
+- 2026-12-25 · C5 : dernier contrôle, toit neuf et verrière brisée à l'ultime de la phase III (choisis), finitions reprises (validé) · docs/decisions/2026-12-25-c5-controle-final.md
+- 2026-12-25 · Cour d'entraînement : « Entraîne-toi », trois gestes au hasard et une lumière qui prend presque forme (validé) · docs/decisions/2026-12-25-entraine-toi.md
+- 2026-12-25 · C5 : le Veilleur guide son esprit dans les douze contres de rage et d'ultime, 0,08 s avant lui, puis contrecoup (validé en essai, étendu) · docs/decisions/2026-12-25-c5-veilleur-guide.md
+- 2026-12-25 · C4 : défauts visibles repris, aileron, dalles brisées, annonce des crevasses, givre et glace de l'intro (validé) · docs/decisions/2026-12-25-c4-visibles.md
+- 2026-12-25 · C3 : défauts visibles repris, bras du chef, ronces en feu, onde du dernier contre, cloche de l'intro (validé) · docs/decisions/2026-12-25-c3-visibles.md

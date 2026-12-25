@@ -32,8 +32,11 @@ const BRUIT={gel:[['gel','th',-1.2]],lance:[['lance','th',-.5]],pages:[['pages',
   dalle:[['gel','t',-2.2],['dalle','t',-1.3]],entree:[['murmure','t0',.2],['murmure','t0',1.9],['gel','t0',3.6],['gel','t0',4.65],['gel','t0',5.55],['ting','t0',7.7],['ting','t0',8],['eclat','t0',10.46],['pasNeige','t0',10.86],['pasNeige','t0',11.26],['pasNeige','t0',11.62],['murmure','t0',12.3],['gel','t0',14.45],['pasNeige','t0',15.17],['pasNeige','t0',15.62],['pasNeige','t0',16.06],['pasNeige','t0',16.48],['gel','t0',16.6]],fin:[['lanterne','t0',.56],['pasNeige','t0',1.02],['pasNeige','t0',1.62],['murmure','t0',2],['chaine','t0',3.95]],pas:TAU/7.6/2};   /* pas : demi-cycle de la marche commune (20-watcher.js, W.walk) */
 const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cote'},L:{k:'lance',g:'cote',hold:P1T.garde},b:{k:'boule',g:'saut'},B:{k:'boule',g:'lacher',big:1},p:{k:'pages',g:'cote'},P:{k:'pages',g:'tenir',long:P1T.flot},m:{k:'mur',g:'lacher'},
   G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
-/* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant. */
+/* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant.
+   Un crochet = un palier : l'ordre est tiré dedans à chaque combat (tirage, 20-p1-logic.js) ; en Facile, l'ordre écrit. */
+/* un combo est lourd (LB.repitLourd de plus avant le suivant) s'il porte une grosse boule, un mur ou un long flot */
+const LOURD1=/[BmP]/;
 const RANGS={
-  easy:['g','|l','b','|p','|lg','mp','bl'],
-  normal:['g','|lg','bl','|pg','Lge','|Blg','mPl','|bpg','Lge'],
-  hard:['gl','|lg','bGl','Lge','|pGl','Blg','mPDl','lGp','|bDg','mPl','LgeD','BlG']};
+  easy:[['g','|l','b','|p','|lg','mp','bl']],
+  normal:[['g'],['|lg','bl','|pg'],['Lge','|Blg','mPl','|bpg','Lge']],
+  hard:[['gl'],['|lg','bGl','Lge','|pGl'],['Blg','mPDl','lGp','|bDg','mPl','LgeD','BlG']]};

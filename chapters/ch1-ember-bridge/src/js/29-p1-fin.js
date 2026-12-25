@@ -49,7 +49,7 @@ const PONT=(()=>{const T=FP,{X,ez,cl,lerp,TAU,sin,cos,mix,cadre,ailes,charge,ray
  function ouverture(c,q){const k=ez(q/.22),P=new Path2D();P.rect(-140,-200,1240,D+212);if(k>0){const y0=6,L=(A,s)=>{const R=A.filter(p=>p[1]>y0).map(p=>[HOLE_X+BREACH.ptG(p,s)*k,D+p[1]]);return[[R[0][0],D+y0-3],...R]},a=L(BREACH.BD,1),b=L(BREACH.BG,-1);[...a,...b.reverse()].forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath()}c.clip(P)}
  let LAN=null;
  function scene(c,t){const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);
-  c.drawImage(pFar(),0,0,W,H);BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);drawEmbers(0,70,1);c.drawImage(pBridge(),0,0,W,H);BRD.lum(reduce?0:G.time,c,0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);
+  c.drawImage(pFar(),0,0,W,H);BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);drawEmbers(0,70,1);c.drawImage(MARQUES.pont(),0,0,W,H);BRD.lum(reduce?0:G.time,c,0,feuSol(),lanSol(),G.pl.x);BRD.front(reduce?0:G.time);
   if(q>=0)BREACH.draw(q);
   /* ombres : sous les pieds et sous le tronc tant qu'il est sur les dalles */
   if(t<T.glisse){const k=1-ez((t-T.cede)/.2),o=COLOSSE.os(p),A=Wd(o.coeur),e=(x,rx,a)=>{c.fillStyle='rgba(8,4,22,'+a*k+')';c.beginPath();c.ellipse(x,D+3,rx,Math.max(4,rx*.1),0,0,TAU);c.fill()};e(X0+p.hx*S,142,.26);e(A[0],86,.2+.3*cl(1-(D-A[1])/300));[p.F,p.P].forEach(f=>{const w=Wd(f);e(w[0]-8,52,.5*cl(1-(-f[1]-35)/60))});const h=Wd(p.H);if(-p.H[1]<90)e(h[0],30,.5*(1+p.H[1]/90));if(p.bo<.5||p.bt[1]>-40){const b=Wd(p.bo>.5?p.bt:[p.hx-70,0]);e(b[0],24,.45)}}

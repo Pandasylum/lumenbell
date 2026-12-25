@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entraîne-toi, dans la cour</title>
+<meta name="claude:search" content="Planche animée et jouable d'un combo d'entraînement : trois gestes au hasard contre un mannequin, puis une lumière qui prend presque forme et un maître surpris. Boutons pour voir la fin, voir un combo entier ou jouer.">
+<style>
+*{box-sizing:border-box}html{background:#121318}body{margin:0;color:#eeebe6;font:400 16px/1.5 system-ui,sans-serif}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#0b0e19}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center}#att[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px auto;padding:0 10px;max-width:1280px}.g{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+button{font:600 14px/1 system-ui,sans-serif;color:#d9d6d0;background:#262a35;border:1px solid #434857;border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#ffd58a;border-color:#ffd58a;color:#231a0a}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+main{max-width:900px;margin:0 auto;padding:6px 16px 50px}h2{font-size:19px;line-height:1.25;margin:22px 0 8px}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid #343947}th{font-weight:600;color:#b9b4ab}
+@media(max-height:480px){button{min-height:40px;padding:0 9px;font-size:13px}.bar{margin:5px auto;gap:4px 10px}}
+</style></head><body>
+<div id="vue"><div id="att">Chargement…</div></div>
+<div class="bar">
+<div class="g"><button data-s="final">Voir la fin</button><button data-s="voir">Voir un combo entier</button><button data-s="jouer">Jouer</button></div>
+<div class="g"><button data-p="1">De près</button></div>
+<div class="g"><button data-t="1280x720">PC</button><button data-t="915x412">Téléphone</button></div>
+</div>
+<main>
+<h2>Ce qui se passe</h2>
+<ul>
+<li>Un choix de plus, à côté des gestes. Le mannequin enchaîne trois gestes au hasard, parmi ceux que le joueur a déjà ouverts. Mêmes annonces, mêmes temps ; seule l'attente entre deux gestes est plus courte.</li>
+<li>Chaque geste réussi laisse une petite lueur derrière le novice. Un raté : les lueurs s'éteignent et tombent, puis trois autres gestes arrivent.</li>
+<li>Trois lueurs : elles se rejoignent dans son dos, la lumière monte et prend presque la forme d'une capuche. Puis elle n'y arrive pas, se ramasse en petite boule, sautille jusqu'au mannequin et éclate sur son nez.</li>
+<li>Vharos est surpris sans sursauter : ses sourcils montent, ses yeux s'ouvrent, il se penche, sa main reste en l'air. Il cligne des yeux quand il n'y a plus rien, puis finit la main à la barbe.</li>
+</ul>
+<h2>Textes à valider</h2>
+<table><tr><th></th><th>Français</th><th>Anglais</th></tr>
+<tr><th>Bouton</th><td>Entraîne-toi</td><td>Practice</td></tr>
+<tr><th>Phrase</th><td>Trois gestes au hasard, l'un après l'autre.</td><td>Three moves at random, one after another.</td></tr>
+<tr><th>Conseil</th><td>Regarde-le bien : il te dit lequel arrive.</td><td>Watch it closely: it tells you which one is coming.</td></tr></table>
+<p>Le bouton s'ouvre quand Bloquer, Esquiver et Le geste parfait sont appris, donc au Chapitre I. La planche est sans son. Rien n'est encore dans le jeu.</p>
+</main>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={s:'final',p:false,t:innerWidth<1000?'915x412':'1280x720'},vue=$('#vue');let fr=null,W=null;
+function maj(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.s)));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===st.t)));$('[data-p]').setAttribute('aria-pressed',String(st.p));if(W)W.PRES=st.p}
+function taille(){const [w,h]=st.t.split('x').map(Number),L=document.documentElement.clientWidth,k=Math.min(L/w,Math.max(210,innerHeight-(innerHeight<=480?56:120))/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+(async()=>{try{const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0)),html=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();fr=document.createElement('iframe');fr.title="La cour d'entraînement";fr.srcdoc=html;vue.append(fr);taille();
+ const q=setInterval(()=>{let w=null;try{w=fr.contentWindow}catch(e){}if(!w||!w.__pret)return;clearInterval(q);W=w;$('#att').hidden=true;maj();W.scene(st.s)},80)}catch(x){$('#att').textContent='Erreur : '+x.message}})();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.p){st.p=!st.p;if(st.p&&st.s==='jouer')st.s='voir'}if(d.t)st.t=d.t;if(d.s){st.s=d.s;if(d.s==='jouer')st.p=false}maj();if((d.s||d.p)&&W)W.scene(st.s);taille()});addEventListener('resize',taille);maj();taille();
+</script></body></html>

@@ -10,8 +10,10 @@ function newGame(){
 }
 /* Remet à zéro les variantes d'attaque du Colosse (durées modifiées, double crochet, souffle enchaîné…). */
 function clearMods(b){b.fli=0;b.fyb=false;b.sk=0;b.dbl=false}
-/* Récupération commune du boss (LB.RECUP) : comptée depuis l'impact du contre (ok) ou le dernier coup d'un sort raté (rate) ; d : temps déjà passé depuis. Sans contre ni raté (cri de la Fonderie) : T.wait. */
-function repart(S,k,d){S.rep=S.time+LB.RECUP[k]-(d||0)}
+/* Récupération commune du boss (LB.RECUP, selon le poids du sort) : comptée depuis l'impact du contre (ok) ou le dernier coup d'un sort raté (rate) ; d : temps déjà passé depuis. Sans contre ni raté (cri de la Fonderie) : T.wait. */
+/* POIDS : vif, moyen (par défaut) ou lourd, par sort ; une rage reste moyenne */
+const POIDS={marteau:'lourd',flamme:'vif',claws:'vif',wings:'lourd',greatsword:'lourd',sword2:'lourd',charge:'lourd',waves:'lourd',breath:'vif'};
+function repart(S,k,d,sort){S.rep=S.time+LB.recup(k,POIDS[sort])-(d||0)}
 function reprise(S){const r=S.rep;S.rep=null;return r==null?rand(T.wait[0],T.wait[1]):Math.max(0,r-S.time)}
 function toIdle(){
   const b=G.boss;b.s='idle';b.t=0;b.fury=0;clearMods(b);
@@ -45,13 +47,13 @@ function start(){
   say(fresh?_('The Watcher takes his post on the bridge. The Colossus arrives.','Le Veilleur prend position sur le pont. Le Colosse arrive.'):_('Fight started.','Combat lancé.'));
 }
 /* entrées de phase : la scène (LB.scene : passable une fois vue, rien en Épreuve), puis la carte, puis le combat, comme aux autres chapitres */
-function entre1(){G.mode='intro';G.it=0;if(!LB.scene.joue('p1in',finEntree1,RUN.on))finEntree1()}
+function entre1(){G.mode='intro';G.suite=SUITE.debut();G.it=G.suite?SUITE_T.depart:0;if(!LB.scene.joue(G.suite?'p1suite':'p1in',finEntree1,RUN.on))finEntree1()}   /* suite : l'intro vient d'être vue, l'entrée part de son dernier plan (49-entree-suite.js) */
 function finEntree1(){
-  LB.scene.fin();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
+  LB.scene.fin();SUITE.lache();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
   if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
-  const a=G.it;G.it+=dt;finPas(E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
+  const a=G.it;G.it+=dt;finPas(G.suite?SUITE_SON:E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */
 }
 function press(){
   if(paused)return;
@@ -70,6 +72,8 @@ function deathCard(o){
   if(LB.help.defeat()){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
   return o;
 }
+/* la phase II ou III se cuit d'avance (LB.prep) : sous la carte de victoire, ou au menu des phases */
+function prepare(n,ms){if(n<2)LB.prep.arrete();else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare],ms)}
 function showEnd(){
   const win=G.mode==='won';
   const o={onGo:start,onMenu:toMenu,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),
@@ -77,6 +81,6 @@ function showEnd(){
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the breach into the foundry beneath the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will open with its upcoming attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing holds the Colossus back now: the road to the valleys lies open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
   go:win?(G.p2?_('Continue','Continuer'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
-  LB.card.show(win?o:deathCard(o));if(win&&G.p2)LB.prep.lance('p2',[()=>COLOSSE.prepare(2),FDN.prepare]);   /* la Fonderie se cuit sous la carte */
+  LB.card.show(win?o:deathCard(o));if(win&&G.p2)prepare(2);   /* la Fonderie se cuit sous la carte */
 }
 

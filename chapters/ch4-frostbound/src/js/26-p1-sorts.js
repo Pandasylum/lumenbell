@@ -65,9 +65,9 @@ const murs=(c,T,cam,ph)=>{S.f.murs.forEach(m=>{const i=m.n%7;const xs=PG(m.u,VY,
 /* ultime : la déferlante. Les amas dorment dans le sol ; ils se dressent quand le front passe, puis se couchent derrière lui */
 const drawWave=(c,q,T,cam,ph)=>{const k=q.i,th=q.th,tall=k===1,vol=P1T.ult.vol,tl=th-vol,d=T-tl;if(d<-.05||d>3)return;const Ui=Uh(q.ch,VY),Ua=q.b.u-50,v=(Ui-Ua)/vol,Uf=Ua+v*Math.max(d,0),fin=1-es((d-1.9)/.9),yb=tall?VY-3:null;
   const env=(u,y,h)=>{const x=(u-Uf)/Math.sign(v)*-1;/* > 0 : le front l'a déjà franchi */const m=x<-26?0:x<14?es((x+26)/40):1-es((x-(tall?120:86)-h*50)/130);return m*fin*(u<Ua+8?1:0)*(.85+.3*h)};
-  if(ph==='sol'){const ys=tall?[372,384,396,407]:[372,385,398,411,425,440,455];/* la dalle gèle derrière le front ; les sillons courent devant */
-    c.globalAlpha=.75*fin;const y1=tall?VY+2:463;c.fillStyle='#bfe6ea';c.beginPath();const f=(y)=>PG(Uf,y,cam);c.moveTo(f(368),368);for(let j=0;j<=8;j++){const y=lerp(368,y1,j/8);c.lineTo(f(y)-(j%2?16:0),y)}const L0=Math.min(PG(Ua,y1,cam),f(y1)+330);c.lineTo(L0,y1);c.quadraticCurveTo(L0+16,lerp(368,y1,.4),Math.min(PG(Ua,368,cam),f(368)+300),368);c.closePath();c.fill();c.globalAlpha=1;
-    ys.forEach((y,j)=>{if(j%2&&!tall)return;const l=(90+P1D.HS(j,k)*150)*es(d/.3)*fin,p=[];let X=0;for(let q=0;q<=8;q++){const Y=y+(P1D.HS(j*9+q,k+4)-.5)*13*(q?1:0);p.push([PG(Uf-l*X,Y,cam),Y]);X+=.06+.13*P1D.HS(q+j*5,k+8)}G4.sillon(c,p,1,2.2+1.6*P1D.HS(j,9))});return}
+  if(ph==='sol'){/* la dalle gèle derrière le front, puis la nappe s'éteint en fondu ; le sol qui cède devant : DF */
+    c.globalAlpha=.75*fin;const y1=tall?VY+2:463,f=(y)=>PG(Uf,y,cam);c.fillStyle=LB.vol.lg(c,f(415)+40,0,Math.max(f(415)+70,Math.min(PG(Ua,415,cam)-20,f(415)+290)),0,[[0,'rgba(191,230,234,1)'],[.5,'rgba(191,230,234,.6)'],[1,'rgba(191,230,234,0)']]);c.beginPath();c.moveTo(f(368),368);for(let j=0;j<=8;j++){const y=lerp(368,y1,j/8);c.lineTo(f(y)-(j%2?16:0),y)}const L0=Math.min(PG(Ua,y1,cam),f(y1)+330);c.lineTo(L0,y1);c.quadraticCurveTo(L0+16,lerp(368,y1,.4),Math.min(PG(Ua,368,cam),f(368)+300),368);c.closePath();c.fill();c.globalAlpha=1;
+    return}
   champ(c,cam,Uf-30,Uf+320,tall?44:40,env,tall,k*17,ph,yb);
   if(ph===(tall?'dos':'dev')&&d<1.9){for(let j=0;j<4;j++){const y=lerp(374,tall?VY:456,j/3),q=((T*2.2+j*.27)%1);G4.poudre(c,PG(Uf,y,cam)-8,y,q*.7+.02,34,tall?60:30,j+k,.72)}}};
 /* rage 2 : le front de glace dans le dos du chœur ; il gagne à chaque coup */
@@ -76,9 +76,9 @@ const tide=(c,T,ph)=>{const R2=S.f.r2;if(!R2)return;const e=es((T-(R2.t0+1))/2.5
   if(ph==='sol'){c.globalAlpha=.7*e;c.fillStyle='#bfe6ea';c.beginPath();c.moveTo(-P1D.E,366);for(let j=0;j<=8;j++){const y=lerp(366,464,j/8);c.lineTo(PG(Uf+(j%2?70:44),y,cam),y)}c.lineTo(-P1D.E,464);c.fill();c.globalAlpha=1;for(let j=0;j<5;j++){const y=376+j*20,p=[];for(let q=0;q<=6;q++){const Y=y+(P1D.HS(j*7+q,6)-.5)*12;p.push([PG(Uf+30+(50+90*P1D.HS(j,5))*q/6,Y,cam),Y])}G4.sillon(c,p,1,2.6,e)}return}
   champ(c,cam,Uf-(xs+P1D.E)*1.1-60,Uf+20,46,(u,y,h)=>es((Uf-u+30)/60)*e*(.8+.3*h),true,5,ph);if(ph==='dev')for(let j=0;j<3;j++){const q=((T*1.3+j*.33)%1);G4.poudre(c,xs+20,390+j*28,q*.8+.02,46,40,j,.85)}};
 /* brèche : dalle effondrée en vraie fuite, assises de la terrasse en dessous, mer de nuages au fond du trou */
-const gaps=(c,T,cam)=>{const Q=P1D.Q,YT=369,YB=P1D.YF+2;S.f.gaps.forEach(g=>{const gi=g.n%9,sd=800+g.n,tq=g.t;const xm=PG(g.u+g.w/2,VY,cam);if(xm<-P1D.E-160||xm>960+P1D.E+160)return;let op=1;
-    if(T<tq+1){const a=es((T-(tq-2.2))/.6);if(a<=0)return;op=es((T-(tq-1.3))/.8);const rc=rnd(850+gi);if(op<1)for(let k=0;k<3;k++){const p=[];for(let i=0;i<=7;i++){const y=lerp(YT,YB,i/7);p.push([PG(g.u+g.w*(.25+.25*k)+(rc()-.5)*18,y,cam),y])}G4.sillon(c,p,a,3.4)}
-      G4.poudre(c,xm,VY+10,T-(tq-1.3),90,50,gi,1.2);G4.bris(c,xm,VY,T-(tq-1.3),18,150,900+gi,1);if(op<=.02)return}
+const gaps=(c,T,cam,lan)=>{const Q=P1D.Q,YT=369,YB=P1D.YF+2;S.f.gaps.forEach(g=>{const gi=g.n%9,sd=800+g.n,tq=g.t;const xm=PG(g.u+g.w/2,VY,cam);if(xm<-P1D.E-160||xm>960+P1D.E+160)return;let op=1;
+    if(T<tq+1){const a=es((T-(tq-2.2))/.6);if(a<=0)return;op=es((T-(tq-1.3))/.8);if(op<1){const r=rnd(sd),L=[],D=[];for(let i=0;i<=8;i++){const y=lerp(YT,YB,i/8);L.push([PG(g.u+(r()-.5)*11+(i%2)*6,y,cam),y]);D.push([PG(g.u+g.w+(r()-.5)*11-(i%2)*6,y,cam),y])}DF.annonce(c,S.f,g,cam,a,lan,[L,D],T)}
+      DF.saute(c,g,cam,T-(tq-1.3));if(op<=.02)return}
     const r=rnd(sd),L=[],D=[],n=8,u0=g.u+g.w*(1-op)/2,uw=g.w*op;for(let i=0;i<=n;i++){const y=lerp(YT,YB,i/n);L.push([PG(u0+(r()-.5)*11+(i%2)*6,y,cam),y]);D.push([PG(u0+uw+(r()-.5)*11-(i%2)*6,y,cam),y])}
     const h=new Path2D();h.moveTo(L[0][0],L[0][1]);L.forEach(q=>h.lineTo(q[0],q[1]));h.lineTo(L[n][0],560);h.lineTo(D[n][0],560);D.slice().reverse().forEach(q=>h.lineTo(q[0],q[1]));h.closePath();c.save();c.clip(h);const xa=Math.min(L[0][0],L[n][0])-20,xb=Math.max(D[0][0],D[n][0])+20;
     c.fillStyle=LB.vol.lg(c,0,YT,0,545,[[0,'#0c2148'],[.4,'#153c6e'],[.72,'#4a8db6'],[1,'#b4d9de']]);c.fillRect(xa,YT,xb-xa,200);

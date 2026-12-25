@@ -121,9 +121,9 @@ function init(){Q.loin=loin();Q.pres=pres();Q.cato=cato();Q.pied=pied();Q.clef=c
 /* clignements : jamais réguliers, parfois deux de suite */
 const paupiere=t=>{const n=Math.floor(t/3.700),q=rn(n*13+5),d=.4+q()*2.600,db=q()<.3,u=t-n*3.700-d,f=u=>u>0&&u<.17?Math.sin(Math.PI*u/.17):0;return 1-Math.max(f(u),db?f(u-.26):0)};
 function visage(c,t,o){pose(c,Q.tete);{c.save();c.translate(21,-19);c.rotate(o.cat||0);pose(c,Q.cato,-21,19);c.restore()}const k=(1-(o.clos||0))*paupiere(t);
-  if(k>.15){c.fillStyle=T('gris',.94);c.beginPath();c.ellipse(-10.500,-34,3.700,2.200*k,-.05,0,TAU);c.fill();const x=-11.300+Math.max(-1.700,Math.min(1.700,o.rx||0)),y=-34.100+(o.ry||0);c.fillStyle='#1c1018';c.beginPath();c.arc(x,y,1.800*k,0,TAU);c.fill();c.fillStyle='#ffe6b0';c.fillRect(x-1,y-1,.9,.9)}
-  ligne(c,[[-15.500,-34.200],[-10.500,-36.600*k-32.600*(1-k)],[-5,-33.600]],T('peau',.03),1.4);
-  /* sourcil lourd, il se lève */const s=-2.600*(o.sour||0)+1.300*(o.clos||0)*(1-(o.sour||0));poly(c,[[-21.500,-39.500+s*.6],[-13,-43.500+s],[-1,-40.500+s],[-3,-37.800+s],[-12,-40+s],[-20,-36.800+s*.6]],T('poil',.3));brise(c,[[-21.500,-39.500+s*.6],[-13,-43.500+s],[-1,-40.500+s]],T('poil',.9),.9)}
+  if(k>.15){c.fillStyle=T('gris',.94);c.beginPath();c.ellipse(-10.500,-34-.7*(o.ouvre||0),3.700+.5*(o.ouvre||0),(2.200+1.500*(o.ouvre||0))*k,-.05,0,TAU);c.fill();const x=-11.300+Math.max(-1.700,Math.min(1.700,o.rx||0)),y=-34.100+(o.ry||0);c.fillStyle='#1c1018';c.beginPath();c.arc(x,y,1.800*k,0,TAU);c.fill();c.fillStyle='#ffe6b0';c.fillRect(x-1,y-1,.9,.9)}
+  ligne(c,[[-15.500,-34.200],[-10.500,(-36.600-2.400*(o.ouvre||0))*k-32.600*(1-k)],[-5,-33.600]],T('peau',.03),1.4);
+  /* sourcil lourd, il se lève */if(o.bouche>.05){c.fillStyle=T('peau',.02);c.beginPath();c.ellipse(-13.200,-12.300+1.200*o.bouche,3.400,2.700*o.bouche,-.1,0,TAU);c.fill()}const s=-2.600*(o.sour||0)+1.300*(o.clos||0)*(1-(o.sour||0));poly(c,[[-21.500,-39.500+s*.6],[-13,-43.500+s],[-1,-40.500+s],[-3,-37.800+s],[-12,-40+s],[-20,-36.800+s*.6]],T('poil',.3));brise(c,[[-21.500,-39.500+s*.6],[-13,-43.500+s],[-1,-40.500+s]],T('poil',.9),.9)}
 function dessine(c,x,y,t,o){o=o||{};const s=o.s||.9,fr=o.front||0,ba=o.barbe||0,g=Math.max(fr,ba),ap=o.appui||0,pe=o.penche||0,ve=o.vent==null?.4:o.vent;
   /* souffle : on inspire plus vite qu'on n'expire ; le buste part, les épaules, la tête et les bras suivent en retard */
   const sf=u=>{const p=((u/4.300)%1+1)%1;return p<.4?ez(p/.4):1-ez((p-.4)/.6)},b=-2.400*sf(t)-1.800*(o.epaules||0)+2*(o.soupir||0),be=-2.400*sf(t-.18)-4.500*(o.epaules||0)+2.600*(o.soupir||0),bb=-1.900*sf(t-.32)+1.800*(o.soupir||0);
@@ -153,7 +153,7 @@ const VEILLE=(()=>{const {cl,ez}=LB.vol,VT={x:105,z:-60,taille:.92,apres:.35,oui
 let vu=null,juge=false,suite=0,G=null;
 /* fin du geste : réussi, raté, ou rien encore */
 function lit(J){const r=[].concat(J.res),fait=r.every(x=>x);if(J.g==='jump'?J.res2:fait){const ok=r.every(x=>x&&x!=='rate')&&(J.g!=='jump'||J.res2==='ok');return ok?(J.g==='parfait'&&r.every(x=>x==='parfait')?'parfait':'oui'):'non'}return J.touche>0?'non':null}
-function suit(J){if(vu!==J){vu=J;juge=false}if(juge||!J.app.length)return;const q=lit(J);if(!q)return;juge=true;const t=J.b+J.u+VT.apres;
+function suit(J){if(vu!==J){vu=J;juge=false}if(juge||!J.app.length)return;const q=lit(J);if(!q)return;juge=true;if(J.dern&&q!=='non'){suite=0;return}const t=J.b+J.u+VT.apres;
   suite=q==='non'?Math.min(suite,0)-1:Math.max(suite,0)+1;const k=q==='parfait'||suite>=VT.serie?'barbe':q==='oui'?'oui':suite<=-VT.serie?'front':'non';if(k==='barbe'||k==='front')suite=0;G={k,t}}
 /* ---------- ce qu'il fait en attendant ---------- */
 /* d'un pied sur l'autre : il reste, puis bascule en une seconde */
@@ -180,7 +180,7 @@ function peint(c,J,t,fixe){if(!VJ.pret)VJ.init();if(fixe)G=null;else suit(J);con
     else if(k==='epaules'){const a=f(1.500);o.epaules=Math.max(o.epaules||0,.9*a);o.penche-=.7*a;o.tete+=.05*a}
     else if(k==='chat'){const a=f(2.800);o.rx=o.rx*(1-a)-1.500*a;o.sour=Math.max(o.sour,.9*a);o.tete+=.1*a}
     else{const a=f(3);o.barbe=Math.max(o.barbe||0,a);o.tete+=.03*a}}
-  const p=COUR_D.P(VT.x,VT.z,0);VJ.dessine(c,p[0],p[1],t,o)}
+  if(J.g==='final'&&!fixe)COMBO.doyen(o,J.u);const p=COUR_D.P(VT.x,VT.z,0);VJ.dessine(c,p[0],p[1],t,o)}
 /* la cour se ferme : calques vidés, il oublie */
 function libere(){VJ.libere();vu=G=null;juge=false;suite=pli=avant=0}
 return{peint,libere,get dit(){return G&&G.k}}})();

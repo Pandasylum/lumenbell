@@ -205,25 +205,7 @@ function echoes(){if(!S.echoes||!S.echoes.length)return;S.echoes=S.echoes.filter
 /* ---- les contres : l'or du Lumen, en aplats ---- */
 const bez=(P)=>u=>{const w=1-u;return P.length===3?[w*w*P[0][0]+2*w*u*P[1][0]+u*u*P[2][0],w*w*P[0][1]+2*w*u*P[1][1]+u*u*P[2][1]]:[w*w*w*P[0][0]+3*w*w*u*P[1][0]+3*w*u*u*P[2][0]+u*u*u*P[3][0],w*w*w*P[0][1]+3*w*w*u*P[1][1]+3*w*u*u*P[2][1]+u*u*u*P[3][1]]};
 const suite=P=>{const l=[0];for(let i=1;i<P.length;i++)l.push(l[i-1]+hyp(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const L=l[l.length-1]||1;return u=>{const s=u*L;let i=1;while(i<P.length-1&&s>l[i])i++;const k=(s-l[i-1])/((l[i]-l[i-1])||1);return[lerp(P[i-1][0],P[i][0],k),lerp(P[i-1][1],P[i][1],k)]}};
-/* la lumière s'amasse à la lanterne : filets courbes qui convergent, un cœur mat qui grossit */
-function charge(k,ka,kb,x,y,dark){const u=(k-ka)/(kb-ka);if(u<=0||u>=1)return;const o=min(1,u*4,(1-u)*6+.2),c=ctx;plat(c,()=>{if(dark){c.fillStyle=`rgba(1,3,12,${dark*o})`;c.fillRect(-30,-30,W+60,H+60)}
-  for(let i=0;i<16;i++){const q=(u*2+i*.137)%1,a=i*2.399+q*1.1,r=(1-q*q)*(120+(i%5)*26)+14,P=[];for(let j=0;j<=6;j++){const s=j/6;const rr=r+(1-s)*(18+44*q),aa=a-(1-s)*.35;P.push([x+cos(aa)*rr,y+sin(aa)*rr])}const w=(2+3.6*q)*o;trait(c,P,w,OR[0],com);trait(c,P,w*.62,OR[2],com)}
-  etoile(c,x,y,(14+40*u)*o,6,OR,3,u*2)})}
-/* apothéose : colonne d'or qui se resserre, grandes lames, ondes brisées, parcelles qui montent */
-function apo(k,kb,kc,x,y,flash){const u=(k-kb)/(kc-kb);if(u<0||u>1)return;const c=ctx,z=1-c1((u-.08)/.42),w=92*eo(c1(u/.08))*z;plat(c,()=>{
-  if(w>1)for(const[m,i]of[[1,0],[.7,1],[.42,2],[.2,3]]){c.fillStyle=OR[i];c.globalAlpha=i?.95:.6;c.beginPath();const W_=w*m;c.moveTo(x-W_*.55,-40);c.quadraticCurveTo(x-W_*.5,y*.6,x-W_,y);c.quadraticCurveTo(x-W_*.6,y+(GY-y)*.5,x-W_*1.25,GY+8);c.lineTo(x+W_*1.25,GY+8);c.quadraticCurveTo(x+W_*.6,y+(GY-y)*.5,x+W_,y);c.quadraticCurveTo(x+W_*.5,y*.6,x+W_*.55,-40);c.closePath();c.fill()}
-  c.globalAlpha=1;eclat(c,x,y,u/.62,330,20,OR,8,0);for(let i=0;i<2;i++){const v=(u-i*.13)/.55;if(v>0&&v<1)onde(c,x,y,40+320*eo3(v),36+290*eo3(v),20*(1-v),OR,2+i*3,6)}
-  for(let i=0;i<22;i++){const t=u-.1*R(i,1),al=(1-c1((u-.6)/.4))*c1(t/.12);if(al<=0)continue;const X=x+(R(i,2)-.5)*320+sin(u*6+i)*12,Y=y+90-R(i,3)*150-u*(60+110*R(i,4)),s=(3+4.5*R(i,5))*al;c.fillStyle=OR[1+i%3];c.beginPath();c.moveTo(X,Y-s*1.5);c.lineTo(X+s*.7,Y);c.lineTo(X,Y+s*1.5);c.lineTo(X-s*.7,Y);c.closePath();c.fill()}
-  if(flash&&u<.22){c.fillStyle=`rgba(255,244,212,${.4*(1-u/.22)*LB.access.voile()})`;c.fillRect(-30,-30,W+60,H+60)}})}
-/* le coup porté : étoile, lames, fêlures d'or qui restent un instant, rouille arrachée, la tête qui résonne */
-const FEL=[[[0,0],[-6,-12],[6,-28],[-4,-48]],[[0,0],[-16,0],[-26,-12],[-46,-14]],[[0,0],[10,4],[28,0],[26,-12],[42,-24]],[[0,0],[12,22],[6,36]],[[0,0],[-14,16],[-30,20]]];
-function impact(k,hk,p,sp){const cn=S.cnt,e=(k-hk)*cn.dur;if(e<0)return;const c=ctx,h=S.kingHead||{x:694,y:GY-204};
-  if(!cn.kh)cn.kh=1;plat(c,()=>{const g=c1(e/.09),f=1-c1((e-.35)/.55);if(f>0)for(const L of FEL){const q=suite(L.map(v=>[p.x+v[0]*1.15,p.y+v[1]*1.15])),P=[];for(let j=0;j<=8;j++)P.push(q(g*j/8));const d=v=>1-v*.92;trait(c,P,5.4*f,OR[0],d);trait(c,P,3.6*f,OR[1],d);trait(c,P,1.7*f,OR[3],d)}
-    eclat(c,p.x,p.y,e/.5,185,17,OR,9,18);const q=e/.5;if(q<1)onde(c,p.x,p.y,26+128*eo3(q),20+96*eo3(q),19*(1-q),OR,5,5);
-    ecailles(c,p.x,p.y,e,20,300,14,60,70);
-    const r=e/.8;if(r<1)for(let i=0;i<2;i++){const v=r*1.25-i*.2;if(v>0&&v<1)for(const s of[-1,1])son(c,h.x-28,h.y-52,46+92*v,42+84*v,.55,9*(1-v),OR,s>0?-.35:PI+.35)}
-    })}
-/* le coup final et l'ultime de rouille ; les contres des autres sorts : 37-ancien-gestes.js */
+/* le coup final ; les contres des autres sorts : 37-ancien-gestes.js */
 function counter(k){const cn=S.cnt,sp=cn.spell,c=ctx,A={x:S.orbX,y:S.orbY},bx=S.orbX+24,by=S.orbY-30,h=headPos();
   if(sp==='finish'){const F=SP.finish,T=gt-cn.t,n=F.strikes,p=c1(T/finishAt(n-1)),FX=FINISH_FX.rows,hx=h.x-30,hy=h.y-34;
     if(n>1&&T>finishAt(n-2)&&T<finishAt(n-1))fadeAll(FINISH_FX.hold*sm01((T-finishAt(n-2))/(finishAt(n-1)-finishAt(n-2))));
@@ -231,16 +213,11 @@ function counter(k){const cn=S.cnt,sp=cn.spell,c=ctx,A={x:S.orbX,y:S.orbY},bx=S.
       const fil=(m,am)=>{const P=[];for(let i=0;i<=26;i++){const q=i/26;P.push([lerp(bx,hx,q),lerp(by,hy,q)+sin(q*30-gt*36)*(2+11*p)*am*sin(PI*q)-26*sin(PI*q)])}return P},w=1.8+4.6*p,un=u=>.7+.3*sin(u*18-gt*14),P=fil(1,1);trait(c,P,w,OR[0],un);trait(c,P,w*.66,OR[1],un);trait(c,P,w*.3,OR[3],un);
       for(let i=0;i<n;i++){const age=T-finishAt(i);if(age<0||age>.8)continue;const g=.4+.6*i/(n-1),Z=FX[min(i,FX.length-1)],u=c1(age/.75),r=Z[3]*eo3(u);onde(c,bx,by,r*.55+14,r*.5+14,(6+7*g)*(1-u),OR,2+i,5);onde(c,hx,hy,r+20,r*.92+20,(8+13*g)*(1-u),OR,5+i,6);eclat(c,hx,hy,age/.5,Z[1]*2.1,10+3*i,OR,3+i,8);ecailles(c,hx,hy+30,age,8+6*i,220+70*i,20+i,90,80)}
       const pl=1+.3*Math.exp(-6*max(0,T-finishAt(Math.floor(p*n))));etoile(c,bx,by,(12+15*p)*pl,6,OR,4,gt*.6)});return}
-  const hk=cn.hitAt/cn.dur,kk=(k-.12)/(hk-.12)*.8,Hh=heartPos();
-  if(sp==='rust'){const Z=KING_K,fl=k>Z.surge[0]?c1(1-(k-Z.surge[0])/.15):0,s=(k-Z.surge[0])/(Z.surge[1]-Z.surge[0]);charge(k,Z.charge[0],Z.charge[1],A.x,A.y,.62);
-    plat(c,()=>{if(fl>0){const g=c.createRadialGradient(HX,GY-90,0,HX,GY-90,RUST_HALO);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(255,240,200,${.42*fl*(1-halo(i/10))})`);c.fillStyle=g;c.fillRect(-20,-20,W+40,H+40)}
-      if(s>0&&s<1)onde(c,A.x,A.y,40+700*eo3(s),30+480*eo3(s),34*(1-s),OR,3,10);if(kk>0&&kk<.6){const v=kk/.6;ecailles(c,A.x+60,A.y,v*.9,24,520,7,160,160)}
-      ruban(c,bez([[A.x,A.y],[490,170],[Hh.x,Hh.y]]),(kk-.2)*1.67,16,OR,.55)});
-    impact(k,hk,Hh,sp);apo(k,hk,Z.end,Hh.x,Hh.y,true);return}}
+  if(sp==='rust')SOUFFLE.contre()}   // 51-rouille-souffle.js
 /* la grande onde de la chute */
 function fall(){if(S.phase!==1||!S.koFin||!(S.mode==='ko'||(S.cine&&S.cine.k==='out')))return;const Z=FINISH_FX.fall,tt=gt-S.koT;if(tt<0||tt>Z.dur)return;const u=tt/Z.dur,Hh=S.kingHeart||{x:700,y:GY-192},c=ctx;
   if(!S.koFinB){S.koFinB=true;S.shake=max(S.shake,Z.shake)}
   plat(c,()=>{for(let i=0;i<2;i++){const q=c1(u*1.15-i*.14);if(q>0&&q<1)onde(c,Hh.x,Hh.y,40+Z.ring*.8*eo3(q),36+Z.ring*.7*eo3(q),24*(1-q),OR,3+i*2,11)}
     onde(c,Hh.x,GY+6,40+Z.wave*eo3(u),6+Z.wave*.08*eo3(u),16*(1-u),EAU,6,5);eclat(c,Hh.x,Hh.y,u/.8,420,24,OR,11,40);ecailles(c,Hh.x,Hh.y,tt,40,420,31,120,160);gerbe(c,Hh.x-20,GY,tt,26,460,0,EAU,41)});
   fadeAll(Z.flash*.8*(1-c1(tt/.4)),'255,246,218')}
-return{etat,murSol,vague,scene,comboFx,rafter,rust,haze,toll,tollTete,glasFin,echoes,counter,charge,apo,fall,eclat,onde,etoile,ruban}})();
+return{etat,murSol,vague,scene,comboFx,rafter,rust,haze,toll,tollTete,glasFin,echoes,counter,fall,eclat,onde,etoile,ruban}})();

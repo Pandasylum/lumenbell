@@ -89,3 +89,18 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 24 déc. 2026, rythme commun (`docs/decisions/2026-12-24-rythme-commun.md`) : `DG.*.pause` supprimé, `reprise(t,ser)` (`20-p1-logic.js`) vise la pulsation la plus proche ; `plan` ajoute 0,25 s et arrondit au-dessus, d'où ce qu'elle retire.
 
 24 déc. 2026, ouverture (`docs/decisions/2026-12-24-c3-ouverture.md`) : `paintSky`, `paintFar`, `paintWood`, `paintTower`, `paintTrees`, `paintGround`, `paintDebout` sont des `function*` ; à appeler par `yield*` dans un `lay`, jamais seules (rien ne se peindrait).
+- 24 déc. 2026, pauses vif / moyen / lourd (`docs/decisions/2026-12-24-pauses-par-sort.md`) : `POIDS` (`06-tables.js`), `poidsC3` prend le dernier sort de la série ; 0,45 s = la pulsation.
+- 24 déc. 2026, sorts de la souche repris par le cerf (`docs/decisions/2026-12-24-c3-cerf-sorts-souche.md`) : `semisSc`, `vesSc` dessinent le sort pour les deux corps (`cerf` = 1) ; gestes `GES.semisC`, `GES.vesC` ; `fondu` (48) passe d'une pose de cerf à une autre.
+- 24 déc. 2026, contres sans foudre (`docs/decisions/2026-12-24-c3-contres-finaux.md`) : `GC3` (`29-contres-rage.js`), temps `GC3_T` (06), sons `GC3S` (84). `GC3.quel(t)` dit quel contre se joue ; il commence en mode `play` et finit en `ko` ou `trans`, d'où `S.cfx.t0` et non `S.koT`. `F.net` (48) : ni orage ni stroboscope. `corps` peint le boss à part : `X` y est échangé le temps du dessin.
+
+- 25 déc. 2026, C3 spectaculaire (`docs/decisions/2026-12-25-c3-spectacle.md`) :
+  - `film3(t)` (55) dit quelle scène se joue ; `drawScene` lit ses crochets (`pose`, `tout`, `fond`, `corps`, `hero`, `apres`, `over`, `vg`, `fin`). `tout` = la scène peint l'image entière, le reste du dessin est sauté.
+  - `LIEU` (12) déduit l'état du lieu de `S` seul ; un calque que l'état change porte `#état` (`SUJET`). État imposé : `LIEU.dans(e, fn)`.
+  - `LIEU.avance()` part au contre de l'ultime et cuit l'état suivant avant l'impact ; `lieu()` dans `phaseQuiVient` (74) fait de même entre deux phases. Un état de plus : l'ajouter aux deux, sinon l'image se fige au choc.
+  - `ZE` (24) : zoom que les égarés ignorent pour choisir leur finesse ; sans lui, un gros plan recuit leurs neuf corps (0,5 à 0,7 s d'arrêt sur le serveur).
+  - `S.flashHit` ne redescend pas hors du combat : une scène qui rend la lumière elle-même le remet à zéro, sinon le combat reprend sombre.
+  - Coût (serveur, sans carte graphique, 915 px) : phase II 37 ms par image au lieu de 34, Cerf 26 au lieu de 19 ; la forêt en fait l'essentiel (`bandes`, 13 : on ne cuit que les bandes où elle peint). Rien mesuré sur le Redmi.
+
+- 25 déc. 2026, défauts visibles (`docs/decisions/2026-12-25-c3-visibles.md`) :
+  - Bras-racines : `k` va de `-F` (pied dans le sol) à 1 (griffe) ; `RAM.brasPied` donne le pied et `F`. `SORTIE.liens` repeint les ronces de la masse devant les pieds, avec la même sève et la même ombre (`SORTIE.masse`) : sans cela, un raccord se voit.
+  - `ONDEF.arriere` se peint avant les égarés, `bouclier` et `onde` après.

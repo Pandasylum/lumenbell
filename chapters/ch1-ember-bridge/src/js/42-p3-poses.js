@@ -39,11 +39,6 @@ function bossPose3(){
   const o={x,dy:Math.sin(t*1.6)*2,lean:0,jaw:0,warm:R.rage>0?1.5:1,hands:rest,sword:null,wa:0,ws:1};
   if(b.s==='hurt'||b.s==='fail'){o.jaw=b.s==='hurt'?8:0}
   if(b.s==='dead'){o.dy=Math.min(70,b.t*45);o.warm=Math.max(.2,1-b.t*.4);o.lean=.05*Math.min(1,b.t)}
-  if(b.s==='heal'){
-    const k=clamp01(b.t/.5)*(1-clamp01((b.t-2.9)/.5));
-    o.warm=1.6+.8*k;o.jaw=(b.t>.5&&b.t<2.9)?16:6;o.wa=.6*k;o.ws=1+.9*k;o.lean=-.06*k;
-    o.hands=[lerp2(rest[0],[x-120,DECK-330],k),lerp2(rest[1],[x+120,DECK-330],k)];
-  }
   if(a){
     o.warm=Math.max(o.warm,1.25);
     let sp=0;
