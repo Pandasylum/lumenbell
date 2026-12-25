@@ -18,7 +18,7 @@ const couronne=(c,t,t0,k)=>{const d=t-t0;if(d<0||d>3)return;for(let i=0;i<7;i++)
 const apresChute=(c,t)=>{fissures(c,1);D.poser(c,C5||Q.ciel5);const G=c.createLinearGradient(0,0,0,480);G.addColorStop(0,'rgba(240,243,240,.1)');G.addColorStop(.3,'rgba(232,236,236,.42)');G.addColorStop(.6,'rgba(214,221,224,.42)');G.addColorStop(1,'rgba(190,199,206,.14)');poly(c,[[540,4],[975,4],[1125,470],[486,470]],G);D.rai(c,[[530,10],[965,10],[1170,470],[484,470]],.4,t,9,11);/* rien dans l'ouverture du bracelet : elle doit se lire */const loin=L=>L.filter(p=>p[1]<470||p[1]>590);tombe(c,99,loin(PL1),0,0);tombe(c,99,loin(PL2),0,0)};
 const crypte5=(c,t)=>{const a=D.cendres,b=D.coulee;D.cendres=D.coulee=()=>{};S1.arriere(c,t,1,{geant:c=>apresChute(c,t),chaine:0,tab:99,barre:0,dune:.34,pilier:0,feu:1,nu:1});/* le pilier abattu et les dalles brûlées pendant le combat sont restés là */creux5(c,{id:'fin'},t,S1,1);D.cendres=a;D.coulee=b};
 /* le ciel dans la brèche ; en le cuisant, on peint une fois la crypte hors de l'écran : ses marques sont prêtes quand elle paraît */
-let prete=0;piece('ciel5',()=>{const o=ciel(VOU2);if(!prete){prete=1;const k=document.createElement('canvas');k.width=1300;k.height=H;const c=k.getContext('2d');c.translate(170,0);C5=o;crypte5(c,3.1);C5=null}return o});let C5=null;
+let C5=null;piece('ciel5',()=>{const o=ciel(VOU2),k=document.createElement('canvas');k.width=1300;k.height=H;const c=k.getContext('2d');c.translate(170,0);C5=o;crypte5(c,3.1);C5=null;LB.mem.zero(k);return o});
 const chaineSol=c=>ferSol(c,1,440,0);
 /* ---- la chambre, après : le géant couché au pied du lit, le vieil homme dans les draps ; peinte une fois, sans Veilleur ni lanterne ---- */
 const PL_=.9,GL=1.2,LX1=267,LX2=237,LY=[444-15*GL,444-15*.9];

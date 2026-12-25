@@ -47,7 +47,9 @@ const baton=()=>cale(60,200,30,190,c=>{poly(c,[[-2.7,0],[-2.1,-134],[2.1,-134],[
 /* bras vivant : manche large, canon de cuir, main */
 function bras(c,S,E,H,v,o){let s=seg(S,E,9,10.5,8);if(o&&o.lin){c.save();c.translate(...S);o.lin(c,[E[0]-S[0],E[1]-S[1]],.6);c.restore()}else piece(c,s.d,s.bb,v,{...o,r:'drap',w:2.6});{const e=`M${E[0]-8.5} ${E[1]}A8.5 8.5 0 1 0 ${E[0]+8.5} ${E[1]}A8.5 8.5 0 1 0 ${E[0]-8.5} ${E[1]}Z`;piece(c,e,[E[0]-9,E[1]-9,18,18],v,{...o,r:'drap',w:2.2})}s=seg(E,H,7.8,8.5,5);piece(c,s.d,s.bb,v+.02,{...o,r:'drap',w:2.2});const g=seg([lp(E[0],H[0],.38),lp(E[1],H[1],.38)],[lp(E[0],H[0],.94),lp(E[1],H[1],.94)],8,7,5.3);piece(c,g.d,g.bb,v+.02,{...o,r:'cuir',w:2});for(const k of [.12,.88])galon(c,[g.at(k,7),g.at(k+.04,0),g.at(k,-7)],1.3,.44)}
 function main(c,x,y,a,v){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=T('peau',v-.34);lisse(c,[[-6,-5],[4,-6],[7,-1],[6,5],[-4,6],[-7,1]],1);c.fill();for(let i=0;i<4;i++){const q=-4.6+i*2.9;c.fillStyle=T('peau',v-.4);c.beginPath();c.ellipse(q+.3,1,1.9,4.6,0,0,TAU);c.fill();c.fillStyle=T('peau',v+.08*(2-i));c.beginPath();c.ellipse(q-.1,.4,1.4,4.1,0,0,TAU);c.fill()}ligne(c,[[5,-4],[2,-6.6],[-3,-6]],T('peau',v+.16),2.5);c.restore()}
-function init(){Q.cape=cape();Q.corps=corps();Q.mant=mant();Q.tete=tete();Q.baton=baton()}
+/* N : ses pièces neuves. Q : celles qu'il porte ; blessé (AV.porte), le manteau, le corps et la cape viennent des pièces déchirées */
+const N=ARGENTE5.cuve({cape,corps:()=>corps(),mant,tete:()=>tete(),baton});let bl=0;
+Object.defineProperties(Q,{tete:{get:()=>N.tete},baton:{get:()=>N.baton},mant:{get:()=>bl?AV.Q['mant'+bl]:N.mant},corps:{get:()=>bl?AV.Q['corps'+bl]:N.corps},cape:{get:()=>bl>1?AV.Q.cape2:N.cape},lin:{get:()=>bl?AV.lin:null},fele:{get:()=>bl>1}});
 /* la cape cuite, recopiée par bandes : chaque bande suit la précédente avec retard */
 function capeVive(c,t){const L=Q.cape,[x,y,w,h]=L._b,n=48,k=L.width/w;for(let i=0;i<n;i++){const u=(i+.5)/n,d=Math.sin(t*1.25-u*2.3)*5*u*u+Math.sin(t*2.1-u*3.4)*1.5*u*u;c.drawImage(L,0,Math.floor(i*L.height/n),L.width,Math.ceil(L.height/n)+1,x+d,y+i*h/n,w*(1+.02*u*Math.sin(t*1.25-1)),h/n+1/k+.35)}}
 function paupiere(c,t){const u=((t+1)%4.7)/.16;if(u<1){c.fillStyle=T('peau',.4);c.beginPath();c.ellipse(-7.5,-23.9,3,2.1*Math.sin(Math.PI*u),-.06,0,TAU);c.fill()}}
@@ -65,7 +67,7 @@ function assis(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.5)*1.1;c.save();
 /* couché, tête à gauche, bras le long du corps ; (x,y) : pieds */
 function couche(c,x,y,s){c.save();c.translate(x,y);c.rotate(-Math.PI/2);c.scale(-s*.8,s);pose(c,Q.corps);pose(c,Q.mant);c.save();c.translate(-3,-143);c.rotate(.12);pose(c,Q.tete);c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill();c.restore();bras(c,[14,-134],[18,-104],[4,-78],.5,/* il garde ses blessures : la manche de lin à nu */DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,3,-77,.4,.6);c.restore()}
 /* debout : une seule référence, la pose articulée des planches de sorts (ag-vif.js), dès qu'elle est chargée */
-/* o.pose1 : sa pose du menu, lanterne tendue, bâton derrière lui */function draw(c,x,y,t,o){o=o||{};if(typeof AV!=='undefined'&&AV.Q.tronc&&!o.pose1){const k=(o.s||1)/AV.K;c.save();c.translate(x,y);c.scale(k,k);AV.draw(c,Object.assign({},AV.REPOS,{x:0,y:0,sol:1,lant:o.lant==null?1:o.lant}),t,{});c.restore();return}const s=o.s||1,b=Math.sin(t*1.7)*.9,L=[LA[0]+Math.sin(t*.8)*1.5,LA[1]+b*1.5];c.save();c.translate(x,y);c.scale(s,s);
+function draw(c,x,y,t,o){o=o||{};if(!o.neuf){const k=(o.s||1)/AV.K;c.save();c.translate(x,y);c.scale(k,k);AV.draw(c,Object.assign({},AV.REPOS,{x:0,y:0,sol:1,lant:o.lant==null?1:o.lant}),t,{});c.restore();return}const s=o.s||1,b=Math.sin(t*1.7)*.9,L=[LA[0]+Math.sin(t*.8)*1.5,LA[1]+b*1.5];c.save();c.translate(x,y);c.scale(s,s);
   capeVive(c,t);
   /* bras du bâton, derrière */
   const pb=[50,-84];
@@ -77,4 +79,4 @@ function couche(c,x,y,s){c.save();c.translate(x,y);c.rotate(-Math.PI/2);c.scale(
   pose(c,Q.mant);c.save();c.translate(-3,-143);c.rotate(-.03+.03*Math.sin(t*.7)-.07*DZ.tic(t,11,6,2.6));pose(c,Q.tete);paupiere(c,t);c.restore();c.restore();
   /* la lanterne mouille le visage et le bras : liseré argent, seulement côté lampe */
   c.restore()}
-return{init,draw,assis,couche,LA,Q,corps,mant,cape,bras,main,paupiere}})();
+return{porte:n=>{bl=n||0},N,draw,assis,couche,LA,Q,corps,mant,cape,bras,main,paupiere}})();

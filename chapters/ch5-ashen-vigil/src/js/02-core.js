@@ -1,7 +1,7 @@
 /* ---------- socle : identité du chapitre, difficultés, état d'une partie ---------- */
 const $=LB.$;
-/* teinte : filtre des bruitages selon le lieu (shared/js/12-audio.js). Neutre ici. */
-LB.setup({id:'ch5',audio:{master:1,sfx:.8,mus:1}});
+/* teinte : filtre des bruitages selon le lieu (shared/js/12-audio.js) : la pierre et la cendre étouffent les aigus. */
+LB.setup({id:'ch5',audio:{master:1,sfx:1.2,mus:1,teinte:{grave:[240,2],aigu:[3800,-2],lp:8000}}});
 const _=LB._;
 const W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
