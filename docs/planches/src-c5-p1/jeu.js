@@ -293,7 +293,7 @@ const touche5=(c,P,d,k,tons)=>{if(d<0||d>=.2)return;const m=1+(k-1)*.4,f=1-d/.2;
 function rendre(c,p,t,amb){if(!p.f){const f=marcheur(piste(p.K,base0()),p.len);const L=chocsDe(p,'v','v');p.f=s=>encaisseV(p.bl?AV.voute(f(s),nBl(p,s)):f(s),s,L);p.pasA=f.pas}const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};
   let vent=P.vent||0;vent+=(cl(-v/420)*70-cl(v/420)*26)*(1-.6*(P.cw||0));const [sx,sy]=secoue(t,p.sec),o=p.ouv,oe=o?cloche(t,o.to+.35,o.tc,o.tc+1.6):0;
   const Pc=o&&o.gros?X.Gt(o.hit).poitrine:null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X,Pc,'cadre');const D=Object.assign({oeil:oe},p.decor?p.decor(t):{});/* l'ultime a brûlé la salle : cela reste jusqu'à la fin. Les cinématiques le demandent elles-mêmes par p.decor (feu:1) */if(CHOCS.on&&D.feu==null){if(p.id==='fin')D.feu=1;else if(o&&o.ult)D.feu=o.manque?0:t<o.hit?0:S01(t,o.hit+.05,.25)}if(pilier5(p,t))D.pilier=0;if(ferAuSol(p))D.chaine=0;D.bal=1.5*balance5(p.sec,t);if(!D.geant)D.geant=c=>dormeur(c,amb,Math.max(D.oeil||0,.62*DZ.tic(amb*.62,9,3,2.6)),p.BG?p.BG(t):null);S1.arriere(c,amb,1,D);creux5(c,p,t,S1,1);vie5(c,t,p.sec,CORN1);
-  if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}
+  if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}relief5(c,p,t,o,X,Pc,()=>X.Gt(o.hit).poitrine);
   if(p.bl)[1,2].forEach(n=>{if(t-quand(p)[n]>=PANS[n].D)pansAuSol(c,n)});if(!p.sansA)traces(c,t,p.pasA);traces(c,t,pasV(p));if(p.sol)p.sol(c,t,X);if(p.dos)p.dos(c,t,X);
   /* la lanterne du Veilleur éclaire : place connue avant le dessin des sorts */
   if(Pc)contre5(c,t,o,X,Pc,'fond');
