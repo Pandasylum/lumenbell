@@ -10,3 +10,5 @@ Planches validées par Kevin, reprises telles quelles : `docs/planches/c5-intro-
 - Commun : bouton de l'Épreuve élargi pour les noms longs (`35-charte.js`, `36-ecran.js`), couleurs du Chapitre VI dans `LB.CH_COL` et `LB.CH_LIS`.
 - Halos (`tests/da-baseline.json`) : plafonds des fichiers 61, 81 et 89 fixés au nombre que contiennent ces planches validées (lueur de la tour, lanterne du Veilleur, yeux du Désenchaîné, tour VI).
 - `81-cine-neige.js` recopie 29 lignes du Chapitre IV (tour, pics, neige de son dernier plan) : c'est l'image que l'intro reprend, le reste du fichier du IV n'est pas chargé ici.
+- Écarts avec la planche de la fin, plans 2 et 3 (la chambre) : la pièce est celle où la phase III s'arrête, verrière brisée (PR 620), donc des éclats de verre au sol et un jour plus clair, retenu à .42 pour garder le vieil homme lisible.
+- Écart, plan 4 de l'intro : caméra plus basse de 9 à 12 unités, pour que la légende ne touche pas les pieds.

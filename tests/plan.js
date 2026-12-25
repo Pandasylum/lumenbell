@@ -24,6 +24,7 @@ const GROUPES=[
  {nom:'Chapitre IV · phase II',t:DIF.map(d=>['ch4-p2.js '+d,'ch4'])},
  {nom:'Chapitre IV · phase III',t:DIF.map(d=>['ch4-p3.js '+d,'ch4'])},
  {nom:'Chapitre V · phase I',t:[...DIF.map(d=>['ch5-p1.js '+d,'ch5']),['texts.js ch5','ch5 textes']]},
+ {nom:'Chapitre V · intro et fin',t:[['ch5-cines.js intro','ch5'],['ch5-cines.js outro','ch5']]},
  {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5'].map(c=>['phases.js '+c,c])]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
