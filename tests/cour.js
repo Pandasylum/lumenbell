@@ -7,12 +7,13 @@
 // 4. tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
 //    Telephone : gestes ranges derriere le bouton du bas a gauche, bouton d'action rond ; toucher la cour range les gestes sans jouer ; PC : ni l'un ni l'autre ; tablette : bouton d'action seul.
 // 5. Vharos : il ne juge pas qui n'essaie pas ; reussi = oui, rate = non, trois de suite = main a la barbe ou au front, serie parfaite = barbe .
+// 6. « Entraîne-toi » : trois gestes reussis (n'importe lesquels) menent au final, puis a un nouveau tirage ; un rate en fait tirer d'autres ; chaque geste du combo se conclut ; ferme tant que Bloquer, Esquiver et Le geste parfait ne sont pas appris.
 // Usage : node cour.js (python3 build/build_site.py avant). Sortie attendue : errs []
 const http=require('http'),fs=require('fs'),path=require('path'),launch=require('./launch');
 const SITE=path.resolve(__dirname,'../site'),errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 const TYPE={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/webp','.js':'text/javascript'};
 /* le hub est dans une fonction : la copie servie ouvre au test la cour et ses sons */
-let HUB=fs.readFileSync(path.join(SITE,'index.html'),'utf8');for(const n of['COUR','COUR_SON','VEILLE']){check(HUB.split('const '+n+'=(()=>').length===2,n+' introuvable dans le hub');HUB=HUB.replace('const '+n+'=(()=>','const '+n+'=window.__'+n+'=(()=>')}
+let HUB=fs.readFileSync(path.join(SITE,'index.html'),'utf8');for(const n of['COUR','COUR_SON','VEILLE','COMBO']){check(HUB.split('const '+n+'=(()=>').length===2,n+' introuvable dans le hub');HUB=HUB.replace('const '+n+'=(()=>','const '+n+'=window.__'+n+'=(()=>')}
 check(HUB.split('LB.audio=(()=>').length===2,'LB.audio introuvable');HUB=HUB.replace('LB.audio=(()=>','LB.audio=window.__AUDIO=(()=>');
 const server=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(SITE,u);if(u==='/index.html'){r.writeHead(200,{'content-type':TYPE['.html']});return r.end(HUB)}
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
@@ -44,6 +45,15 @@ const DOYEN=()=>{const C=window.__COUR,V=window.__VEILLE,c=document.createElemen
  const joue=(g,ts)=>{C.neuf(g,'normal');let n=0;while(C.J.u<C.J.fin&&n++<3000){const u=C.J.u;C.pas();for(const x of ts){if(u<x&&C.J.u>=x)C.appui();if(u<x+.09&&C.J.u>=x+.09)C.lache()}if(n%6===0)V.peint(c,C.J,C.J.b+C.J.u,false)}V.peint(c,C.J,C.J.b+C.J.u,false);return V.dit||'rien'};
  const h=C.TG.block.hit,P=C.TG.parfait.hits;for(const [n,g,ts,k] of [['bien','block',[h-.13],4],['rate','block',[h+.13],4],['rien','block',[],4],['parfait','parfait',P.map(x=>x-.075),1]]){V.libere();R[n]=Array.from({length:k},()=>joue(g,ts)).join(' ')}
  return R};
+/* dans la page : « Entraine-toi ». Rend les suites jouees, et ce qui cloche */
+const ENTRAINE_TOI=()=>{const C=window.__COUR,K=window.__COMBO,c=document.createElement('canvas').getContext('2d'),pb=[],vus=new Set(),pool=['block','dodge','parfait','still','hold','release','jump'];let finals=0,rates=0;c.setTransform(.05,0,0,.05,0,0);
+ const plan=J=>{const T=J.T,h=T.hit,d=T.dur&&T.dur[J.dk],tap=t=>[t,t+.09];return J.g==='final'?[]:J.g==='parfait'?T.hits.map(x=>tap(x-.075)):J.g==='feinte'?J.S.filter(s=>s.k==='v').map(s=>tap(s.h-.13)):J.g==='release'?[[h+.08,h+d+.22]]:d?[[h-.16,h+d+.08]]:[tap(h-(J.g==='jump'?.2:.13))]};
+ for(const dk of['easy','normal','hard'])for(const rate of[0,1,2,3])for(let k=0;k<5;k++){K.neuf(C,dk,4,pool);const noms=[];
+  for(let i=1;i<=4;i++){const J=C.J,P=i===rate?[]:plan(J);if(J.g!=='final'){noms.push(J.g);vus.add(J.g)}let n=0;while(J.u<J.fin&&n++<2000){const u=J.u;C.pas();K.pas(J);for(const q of P){if(u<q[0]&&J.u>=q[0])C.appui();if(u<q[1]&&J.u>=q[1])C.lache()}if(k<1&&n%20===0){K.dos(c,J);K.face(c,J)}}
+   if(J.g==='final'){finals++;if(i!==4)pb.push('final au tour '+i);K.suite(C,dk,J.b+J.u,pool);if(C.J.combo!==1)pb.push('pas de nouveau tirage');break}
+   if(i===rate?J.perd==null:J.gagne==null)pb.push(dk+' '+J.g+' '+(i===rate?'pas rate':'pas reussi'));K.suite(C,dk,J.b+J.u,pool);if(i===rate){rates++;if(C.J.combo!==1)pb.push('le rate ne relance pas');break}}
+  if(new Set(noms).size!==noms.length)pb.push('geste en double '+noms)}
+ return{pb:[...new Set(pb)],vus:vus.size,finals,rates}};
 const DIT={bien:'oui oui barbe oui',rate:'non non front non',rien:'rien rien rien rien',parfait:'barbe'};
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await launch(),url='http://127.0.0.1:'+server.address().port+'/index.html?back=1';
  const ouvre=async(tag,[w,h],lang,keys,pad)=>{const tel=h<500,ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage(),vus=[];
@@ -53,7 +63,8 @@ const DIT={bien:'oui oui barbe oui',rate:'non non front non',rien:'rien rien rie
   await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');return{ctx,pg,vus}};
  const R=await (async()=>{const {ctx,pg}=await ouvre('robot',[1280,720],'fr',FINI(4));const r=await pg.evaluate(ROBOT);
   check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');
-  const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);await ctx.close();return r})();
+  const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);
+  const e=await pg.evaluate(ENTRAINE_TOI);check(!e.pb.length&&e.vus===8&&e.finals===15&&e.rates===45,'Entraine-toi : '+JSON.stringify(e));await ctx.close();return r})();
  for(const n in R)check(R[n].every(x=>x===(ATTENDU[n]||'rate touche')),n+' : '+R[n].join(' | '));
  const ecran=pg=>pg.evaluate(()=>({cour:!!document.querySelector('#hcour:not([hidden]) canvas'),tuto:!document.querySelector('#htuto').hidden,geste:(document.querySelector('#hcour [data-g][aria-pressed=true]')||{dataset:{}}).dataset.g,
   off:[...document.querySelectorAll('#hcour .co-g .off')].map(e=>e.textContent),larg:(document.querySelector('#hcour canvas')||{}).width,focus:!!document.activeElement.matches('#hcour canvas'),feats:Object.keys((JSON.parse(localStorage.getItem('lb-feats')||'{}').got)||{}),tu:localStorage.getItem('lb-tuto')}));
@@ -61,7 +72,7 @@ const DIT={bien:'oui oui barbe oui',rate:'non non front non',rien:'rien rien rie
  {const tag='joueur neuf',{ctx,pg,vus}=await ouvre(tag,[1280,720],'fr',{});check(!vus.some(u=>u.endsWith('sounds/cour.js')),tag+' : sons charges trop tot');
   await pg.click('.tu-li [data-id=dodge]');check(await pg.evaluate(()=>document.querySelector('.tu-go').hidden),tag+' : bouton montre sur un geste ferme');
   await pg.click('.tu-li [data-id=block]');await pg.click('.tu-go');await pg.waitForTimeout(200);let e=await ecran(pg);
-  check(e.cour&&e.geste==='block'&&e.focus&&e.off.length===8&&e.off[0]==='Accessible dansle Chapitre I'&&e.off[7]==='Accessible dansle Chapitre VI',tag+' : ouverture '+JSON.stringify(e));
+  check(e.cour&&e.geste==='block'&&e.focus&&e.off.length===9&&e.off[0]==='Accessible dansle Chapitre I'&&e.off[7]==='Accessible dansle Chapitre VI'&&e.off[8]==='Accessible dansle Chapitre I',tag+' : ouverture '+JSON.stringify(e));
   await pg.waitForFunction(()=>window.__COUR.J.u>1.37&&window.__COUR.J.u<1.44,null,{polling:'raf',timeout:15000});await pg.keyboard.down('Space');await pg.keyboard.up('Space');
   await pg.waitForFunction(()=>/V-cour/.test(localStorage.getItem('lb-feats')||''),null,{timeout:8000}).catch(()=>errs.push(tag+' : pas de Souvenir de jeunesse'));
   e=await ecran(pg);check(e.feats.join()==='V-cour'&&!e.tu,tag+' : note autre chose que le souvenir '+e.feats+' '+e.tu);
