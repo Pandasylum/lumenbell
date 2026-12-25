@@ -1,0 +1,19 @@
+# C2, défauts visibles : planche avant / après
+
+Lot de la relecture du 25 décembre 2026 (7 défauts « Il le verra »), plus le retour de Kevin sur le Phare rebâti. `node build.js` refait `../c2-defauts.html` : c'est le vrai jeu, rejoué, avec les reprises branchées par `accroches.js` (`D2.on` faux = jeu d'aujourd'hui). Aucun fichier du jeu n'est modifié. Timings inchangés.
+
+| Scène | Dessin | À coder dans |
+|---|---|---|
+| Écume du quai, gerbes de la mort de la Sans-Fond | `eau.js` | `19-decor-recifs.js`, `86-cine-fond-mort.js` |
+| Cloches du gouffre | `cloches.js` | `45-p3-form2-da.js` (`gouffre`) |
+| Faisceau aller et retour | `rayon.js` | `45-p3-form2-da.js` (`spotsPose`, `balaiS`), `49-p3-sorts.js`, `49-sur-dome.js` |
+| Bras de l'entrée du Phare | `bras.js` | `86-cine-phare-entree.js`, barreaux de l'épave |
+| Ombre de l'Ancien | `ombre.js` | `86-cine-ancien.js` (`shadow`) |
+| Éclats de la salle | `eclats.js` | `16-backgrounds.js`, `38-spells.js`, `52-rages.js`, `85-cine-voix.js` |
+| Matière du Phare | `matiere.js` | `48-p3-tour*.js`, `86-cine-phare-entree.js`, `86-cine-fond-mort.js` |
+
+Au codage :
+- `bras.js` et `matiere.js` viennent de la planche des contres (`src-contres-rages`, `contres2n.js` et `contres2m.js`). À coder une seule fois, avec ce lot ou avec les contres.
+- La matière suit les pièces partout : la cage que porte la Sans-Fond en seconde forme garde aussi ses griffes.
+- Les éclats changent de forme et passent derrière la Voix et le Veilleur, aussi dans l'entrée, la mort et le cri de la Voix.
+- La lampe de droite avance seulement pour le faisceau ; la tempête de cloches garde sa place.
