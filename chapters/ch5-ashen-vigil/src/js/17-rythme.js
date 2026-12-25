@@ -31,12 +31,17 @@ const PERCE={chaine:'tard',rassemblee:'semblant'},/* il reçoit la riposte là o
 const TAILLES={facile:[[1],[1]],normal:[[1,2],[2,2,2,3]],difficile:[[1,2],[2,2,2,3]]},SOUFFLE=.3,
   rythmer=(p,ph)=>{(p.beats||[]).forEach((b,i)=>{const r=((RY[ph]||{})[p.id]||[])[i];if(typeof r==='object'){b.e=facile()&&r.f||r.e;b.feinte=r.feinte&&!facile();b.deja=r.deja;b.ret=r.ret}else if(r)b.e=r});return p},
   /* un combo : les plans des sorts mis bout à bout, chacun dans son propre temps (D son décalage) */
-  enchaine=(L,ph,o,protege)=>{const S=[],K=[],B=[],SC=[];let D=0,fin=0;L.forEach((q,i)=>{const der=i===L.length-1,bt=q.beats.filter(b=>present(b.t)),t0=q.K.map(k=>k[0]).filter(t=>t>.01)[0];if(i){D=fin+.5-t0;K.push([t0+D,{}])}
-      for(const k of q.K)if(present(k[0])&&(!i||k[0]>t0)&&(der||k[0]<q.ouv.to))K.push([k[0]+D,...k.slice(1)]);
+  /* pistes : K le corps du boss, A le vieil homme et S la silhouette en phase III. Le premier signe est commun : q.signe, sinon la première pose, comme dans cadence() */
+  PIST5=['K','A','S'],DECAL5=['Gt','bout','base','At','crosse','crosseS'],enchaine=(L,ph,o,protege)=>{const S=[],T={},B=[],SC=[];let D=0,fin=0;L.forEach((q,i)=>{const der=i===L.length-1,bt=q.beats.filter(b=>present(b.t)),t0=q.signe||(q.K||[]).concat(q.A||[]).map(k=>k[0]).filter(t=>t>.01).sort((a,b)=>a-b)[0];if(i)D=fin+.5-t0;
+      for(const n of PIST5){if(!q[n])continue;const M=T[n]||(T[n]=[]);let N=q[n].filter(k=>present(k[0])&&(!i||k[0]>t0)&&(der||k[0]<q.ouv.to)).map(k=>[k[0]+D,...k.slice(1)]);
+        if(i){while(M.length&&M[M.length-1][0]>=t0+D)M.pop();/* la silhouette était sortie : elle rentre avant de ressortir */if(n==='S'&&M.reduce((v,k)=>k[1].av==null?v:k[1].av,0)>=.5){const z=N.length?N[0][0]:1e9;M.push(...rentre(t0+D).filter(k=>k[0]<z))}else M.push([t0+D,{}])}
+        M.push(...N)}
       bt.forEach((b,j)=>{const z=Object.assign({},b,{t:b.t+D});for(const n of ['c','from'])if(b[n]!=null)z[n]=b[n]+D;if(i&&!j)z.deb=t0+D;B.push(z)});for(const s of q.sec)if(present(s[0])&&(der||s[0]<q.ouv.to))SC.push([s[0]+D,...s.slice(1)]);
       fin=bt[bt.length-1].t+D;S.push({q,D})});
-    const d=S[S.length-1],O=Object.assign({},d.q.ouv);for(const n of ['to','tc','op','ts','hit','fe','gu','faux'])if(typeof O[n]==='number')O[n]+=d.D;
-    const P=Object.assign({K,beats:B,sec:SC,ouv:O,len:Math.max(d.q.len+d.D,O.gu+1),type:(TYPE[ph]||{})[d.q.id],sorts:S},o);for(const n of ['sol','dos','mil','dev'])P[n]=(c,t,X)=>S.forEach(({q,D})=>{if(q[n])q[n](c,t-D,Object.assign({},X,{t:t-D,Gt:s=>X.Gt(s+D),bout:s=>X.bout(s+D)}))});
+    const K=T.K,d=S[S.length-1],O=Object.assign({},d.q.ouv);for(const n of ['to','tc','op','ts','hit','fe','gu','faux'])if(typeof O[n]==='number')O[n]+=d.D;
+    const P=Object.assign({K,beats:B,sec:SC,ouv:O,len:Math.max(d.q.len+d.D,O.gu+1),type:(TYPE[ph]||{})[d.q.id],sorts:S},o);for(const n of ['sol','dos','mil','dev'])P[n]=(c,t,X)=>S.forEach(({q,D})=>{if(q[n]){const Y=Object.assign({},X,{t:t-D});for(const k of DECAL5)if(X[k])Y[k]=s=>X[k](s+D);if(X.sil)Y.sil=(s,n)=>X.sil(s+D,n);q[n](c,t-D,Y)}});
+    if(T.A)P.A=T.A;if(T.S)P.S=T.S;if(L[0].signe)P.signe=L[0].signe;for(const n of ['ca','base'])if(d.q[n])P[n]=d.q[n];if(d.q.K.plante)P.plantes=[d.q.K.plante.map(t=>t+d.D)];
+    const plus=n=>{const Z=S.filter(({q})=>q[n]);if(Z.length)P[n]=t=>Math.max(...Z.map(({q,D})=>q[n](t-D)))};plus('nuit');plus('ouvreS');
     if(BRAS){const T=fin+ATTENTE,G=protege(fin,T);B.push({k:'tap',t:T,e:1.1,prot:1});K.push(...G.K);surPlace(K.splice(0),O).forEach(k=>K.push(k));K.sort((a,b)=>a[0]-b[0]);SC.push(...G.sec);P.BG=G.BG;for(const n of ['sol','dos','mil','dev']){const f=P[n];P[n]=(c,t,X)=>{f(c,t,X);if(G[n])G[n](c,t,X)}}}return P};
 /* anciens temps -> nouveaux : A = [[dessin, jeu, 1 si un contact y passe à vitesse normale]] */
 const courbe=A=>{const n=A.length,R=[];for(let i=0;i<n-1;i++)R.push((A[i+1][0]-A[i][0])/(A[i+1][1]-A[i][1]));const M=A.map((a,i)=>a[2]?1:i===0?R[0]:i===n-1?R[n-2]:2/(1/R[i-1]+1/R[i])),P=A.map((a,i)=>Math.min(M[i],3*Math.min(R[i-1]||9,R[i]||9)));

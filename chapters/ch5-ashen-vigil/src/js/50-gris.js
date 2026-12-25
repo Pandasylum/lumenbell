@@ -19,4 +19,4 @@ const GRIS=(()=>{const TG={pas:.9,annonce:1.5,vol:.8,contre:[.55,1.1],entree:2.6
       for(const x of J.L||[]){const u=1-(x.t-gt)/TG.vol;if(!x.res&&u>0)LB.da.poly(c,[[-13,0],[0,-9],[13,0],[0,9]].map(q=>[q[0]+lp(BX-60,HX+80,u),q[1]+HY-150+70*u]),'#c9ced3')}
       if(J.k){const u=cl((gt-J.k.t)/TG.contre[0]);LB.da.poly(c,[[-13,0],[0,-9],[13,0],[0,9]].map(q=>[q[0]+lp(HX+50,BX,u),q[1]+HY-120]),'#ffd58a')}
       dessHeros(c,0,{beats:[],ouv:null},{})}})})();
-PHASES[2]=GRIS(2,170,190);PHASES[3]=GRIS(3,200,270);
+PHASES[2]=GRIS(2,170,190);

@@ -5,7 +5,10 @@
    - un sort raté n'ouvre rien : le boss se reprend (echec) ; une ouverture manquée se referme et il revient en garde ;
    - l'ouverture attend l'appui : le dessin retient son élan, puis file au coup quand le joueur frappe.
    Chaque phase s'inscrit : PHASES[n] = {debut(), avance(dt), appuie(), relache(), tenue(), dessine(c), reperes(), entree(), sortie(ultime)} ; une scène = {len, dec heure où elle commence, nom heure du nom, sons, cam(t), noir(t), bandes(t), dessine(c, t)}. Les phases jouées sur des plans s'écrivent avec combat5(D) :
-   D = { ph clé de RY et TYPE, SORTS {id : {f, tenir}}, rages [plan, plan], ultime, reprise [temps, pose] où l'ultime reprend après un échec, relais, protege, noms des contres dans etat5, rendre(c, p, t, amb), garde pose de repos, pose(p) prépare p.f } */
+   D = { ph clé de RY et TYPE, SORTS {id : {f, tenir}}, rages [plan, plan], ultime, reprise [temps, pose] où l'ultime reprend après un échec, relais, protege, noms des contres dans etat5, rendre(c, p, t, amb), garde pose de repos, pose(p) prépare p.f }
+   Une phase à plusieurs corps ou en deux parties (la III) ajoute, sans rien changer aux autres :
+   corps noms de ses pistes (['f'] par défaut) ; attente() plan de la garde ; retour(p, x) plan qui ramène chacun en garde après un échec, x = {P poses, t, ferme, ult, reste} ; fente(p, P, t, n) corps qui va au bout d'un coup que rien n'arrête ;
+   depart() ce qui est déjà cassé (etat5) ; note(p) contre qui vient de toucher ; vaincu(T) ce qui suit le dernier PV, à la place de la fin. Tout D peut être lu par des accesseurs : la partie en cours décide */
 const PHASES={},NIVEAU={easy:'facile',normal:'normal',hard:'difficile'};
 const VIT=.26,VITK=3.8;   /* l'ouverture attend l'appui : part de l'élan que le dessin s'autorise, et sa vitesse */
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>tremble(CHOC.parfait*k),cible:()=>S.cible||[GX,HY-110],fixe:()=>LB.motion.reduced()});
@@ -20,13 +23,15 @@ const ANGLES5=['ba','la','st'],melePose=(A,B,u)=>{if(u>=1)return B;if(u<=0)u=0;c
 /* l'inverse de vers() : à quel temps de jeu le dessin est-il en t ? */
 const tempsJeu=(C,t)=>{let a=0,b=C.len;for(let i=0;i<30;i++){const m=(a+b)/2;if(C.vers(m)<t)a=m;else b=m}return a};
 function combat5(D){
+  const CORPS=()=>D.corps||['f'],fente=D.fente||fente5,enveloppe=p=>{for(const n of CORPS()){const f=p[n];if(f)p[n]=p[n+'0']=s=>fente(p,f(s),s,n)}};
   const J=()=>S.jeu,N=()=>NORMES[NIV];
   /* ---- fabrique : le prochain tour est prêt avant qu'on en ait besoin, sa pose comprise ---- */
   const habille=(p,x)=>{const n=S.blesse;p.jeu=1;if(!p.bl||x)p.bl=()=>n;p.etat5=S.etat5;return p};
   const seul=(f)=>rythmer(f(),D.ph);
   function tire(){const rage=!!S.etat5[D.noms[0]],G=TAILLES[NIV][rage?1:0],n=G[Math.random()*G.length|0],L=[],ids=Object.keys(D.SORTS);
     if(rage&&D.relais&&NIV==='difficile'&&J().dernier!=='relais'&&Math.random()<.25)return['relais'];
-    while(L.length<n){const id=ids[Math.random()*ids.length|0];if(L.includes(id)||!L.length&&id===J().dernier||D.SORTS[id].tenir&&L.some(q=>D.SORTS[q].tenir))continue;L.push(id)}return L}
+    const libres=ids.filter(id=>!D.SORTS[id].tenir).length,max=Math.min(n,libres+(libres<ids.length?1:0));
+    while(L.length<max){const id=ids[Math.random()*ids.length|0];if(L.includes(id)||!L.length&&id===J().dernier||D.SORTS[id].tenir&&L.some(q=>D.SORTS[q].tenir))continue;L.push(id)}return L}
   function combo(L){if(L[0]==='relais')return habille(seul(D.relais),1);
     BRAS=S.etat5[D.noms[0]]&&NIV==='difficile'&&D.protege?1:0;const p=enchaine(L.map(id=>seul(D.SORTS[id].f)),D.ph,{id:'combo'},D.protege);BRAS=0;return habille(p,1)}
   function choisit(){const R=LB.rageState,n=R.check(S,seuils(),true);let p,g='sort',L=null;
@@ -34,7 +39,7 @@ function combat5(D){
     else if(n||S.rageNext){const r=n||S.rageNext;S.rageNext=0;p=habille(seul(D.rages[r-1]));g='rage'}
     else{L=J().force||tire();J().force=null;p=combo(L)}
     return prepare(p,{g,ids:L||[p.id],pv:S.bossHp})}
-  function prepare(p,x){const C=cadence(p),B=(p.beats||[]).filter(b=>present(b.t));D.pose(p);{const f=p.f;p.f=p.f0=s=>fente5(p,f(s),s)}p.sons=sonsDe(p);
+  function prepare(p,x){const C=cadence(p),B=(p.beats||[]).filter(b=>present(b.t));D.pose(p);enveloppe(p);p.sons=sonsDe(p);
     return Object.assign({p,C,L:C.beats.map((q,i)=>q.k==='tenir'?{k:q.k,g:q.rel?'rel':'hold',a:q.c,b:q.t,vortex:!!q.rel,res:null,src:B[i]}:{k:q.k,g:q.k==='rien'?'still':'tap',a:q.t,b:q.t,res:null,src:B[i]}),
       t0:0,rate:false,ok:0,parf:0,perce:null,ferme:null,fait:false,fin:null,td0:0},x)}
   /* ---- le temps de dessin d'un tour ---- */
@@ -45,17 +50,20 @@ function combat5(D){
   /* ---- un tour commence : la pose d'avant se fond dans la sienne ---- */
   function lance(T){const j=J(),av=j.T,P=pose();T.t0=gt;if(T.g==='ultime'&&j.reprise){T.t0=gt-tempsJeu(T.C,D.reprise[0]);j.reprise=false}
     if(av)j.prec={p:av.p,t:temps5(av),gt};T.td0=T.C.vers(gt-T.t0);fondDe(T,P,TPS.raccord);T.son=T.td0;for(const q of T.L){q.a+=T.t0;q.b+=T.t0}/* désormais à l'horloge du jeu */j.T=T;j.dernier=T.ids[T.ids.length-1]}
-  const fondDe=(T,P,d)=>{const f=T.p.f0,t0=T.td0,dx=Math.abs(P.x-f(t0).x);d=Math.min(.7,Math.max(d,dx/110));T.p.f=s=>s>=t0+d?f(s):melePose(P,f(s),ez((s-t0)/d))};
-  const pose=()=>{const T=J().T;if(!T)return J().garde.f(1);return T.p.f(temps5(T))};
+  const fondDe=(T,A,d0)=>{for(const n of CORPS()){const f=T.p[n+'0'],P=A[n],t0=T.td0;if(!f||!P)continue;const d=Math.min(.7,Math.max(d0,Math.abs(P.x-f(t0).x)/110));T.p[n]=s=>s>=t0+d?f(s):mele(P,f(s),ez((s-t0)/d))}};
+  /* une forme de lumière (av) ne glisse pas d'une place à l'autre : elle s'efface, puis revient */
+  const mele=(P,Q,u)=>P.av==null||Math.abs(P.x-Q.x)<30&&(P.av<.5)===(Q.av<.5)?melePose(P,Q,u):u<.5?Object.assign({},P,{a:P.a*(1-2*u)}):Object.assign({},Q,{a:Q.a*(2*u-1)});
+  const pose=()=>{const T=J().T,p=T?T.p:J().garde,t=T?temps5(T):1,A={};for(const n of CORPS())if(p[n])A[n]=p[n](t);return A};
   /* ---- le sort n'ouvre rien, ou l'ouverture est manquée : ses effets s'achèvent, son corps revient en garde ---- */
-  function echec(T,w){const t=temps5(T),P=T.p.f(t),p=T.p,o=p.ouv,ferme=T.ferme!=null,ult=T.g==='ultime',reste=Math.max(w-CAD.debut,p.rate||p.BG?TPS.bras:0);
+  function echec(T,w){const t=temps5(T),p=T.p,A=pose(),P=A.f,o=p.ouv,ferme=T.ferme!=null,ult=T.g==='ultime',reste0=Math.max(w-CAD.debut,p.rate||p.BG?TPS.bras:0);p.sec=(p.sec||[]).filter(s=>s[0]<=t);
     if(p.rate)p.rate(t);
     /* plus rien ne s'ouvre : ces instants n'arrivent jamais */
     const loin=(q,d)=>{q.manque=1;(ferme?['ts','hit']:['to','tc','op','ts','hit','fe']).forEach((n,i)=>{q[n]=LOIN+i});if(ferme)q.fe=t-d;q.gu=t-d+.9};
     loin(o,0);if(p.sorts)p.sorts.forEach(({q,D:d})=>loin(q.ouv,d));p.tb=null;{const n=S.blesse;p.bl=()=>n}
     if(p.nuit&&!ult){const n0=p.nuit(t);p.nuit=s=>n0*(1-ez(S01(s,t,.9)))}
-    const base=Object.assign({},P);delete base.pieds;const but=ult?D.reprise[1]:Object.assign({},D.garde,{pose2:0}),d=Math.min(reste,Math.max(TPS.retour*.6,Math.abs(P.x-but.x)/110)),r={K:[[0,base],[.12,{}],[d,but]],len:d+.6,bl:p.bl,chocs:[],jeu:1,etat5:p.etat5};D.pose(r);while(r.pousse&&!r.pousse(1e4));
-    const f0=p.f;p.f=s=>s<=t?f0(s):melePose(P,r.f(s-t),ez((s-t)/.3));p.f0=p.f;p.pasA=(p.pasA||[]).filter(z=>z.t<t).concat((r.pasA||[]).map(z=>Object.assign({},z,{t:z.t+t})));
+    const r0=D.retour&&D.retour(p,{P:A,t,ferme,ult,reste:reste0}),reste=r0?r0.dure:reste0,rr=r0||(()=>{const base=Object.assign({},P);delete base.pieds;const but=ult?D.reprise[1]:Object.assign({},D.garde,{pose2:0}),d=Math.min(reste,Math.max(TPS.retour*.6,Math.abs(P.x-but.x)/110));return{K:[[0,base],[.12,{}],[d,but]],len:d+.6}})(),r=Object.assign({bl:p.bl,chocs:[],jeu:1,etat5:p.etat5},rr);D.pose(r);while(r.pousse&&!r.pousse(1e4));
+    for(const n of CORPS()){const f0=p[n],g=r[n],Pn=A[n];if(f0&&g)p[n]=p[n+'0']=s=>s<=t?f0(s):mele(Pn,g(s-t),ez((s-t)/.3))}
+    for(const n of ['pasA','pasG'])if(p[n]||r[n])p[n]=(p[n]||[]).filter(z=>z.t<t).concat((r[n]||[]).map(z=>Object.assign({},z,{t:z.t+t})));p.pg=null;
     T.arret={t,gt};T.fin=gt+reste;if(ult)J().reprise=true}
   /* ---- jugement ---- */
   const tenus=()=>J().T?J().T.L.filter(q=>q.k==='tenir'):[],prochain=T=>T&&!T.arret&&T.L.find(q=>!q.res&&q.k!=='rien');
@@ -74,10 +82,10 @@ function combat5(D){
   function perce(T){T.tp=temps5(T);T.perce=gt;S.lanceT=gt;const o=T.p.ouv;son(o.gros?'appel':'riposte');LB.feats.unlock('k-riposte')}
   function frappe(T){T.fait=true;const p=T.p,o=p.ouv,taps=T.L.filter(q=>q.k==='tap'||q.k==='saut').length,n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(taps,T.parf)));S.cible=D.cible(p,o.hit);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
     son(o.gros?'foudroie':'impact');LB.impact.stop();tremble(CHOC.contre);
-    if(T.g==='rage'){const i=D.noms.indexOf(p.id);S.etat5=Object.assign({},S.etat5,{[p.id]:true});S.blesse=Math.max(S.blesse,i+1)}
-    vies();if(S.bossHp<=0)gagne()}
+    if(D.note)D.note(p);if(T.g==='rage'){const i=D.noms.indexOf(p.id);S.etat5=Object.assign({},S.etat5,{[p.id]:true});S.blesse=Math.max(S.blesse,i+1)}
+    vies();if(S.bossHp<=0)(D.vaincu||gagne)(T)}
   return{
-    debut(){NIV=NIVEAU[S.dk];S.blesse=0;S.etat5={};S.cible=null;const g={id:'attente',K:[[0,Object.assign({},D.garde)],[2,{}]],len:1,beats:[],sec:[],jeu:1};S.jeu={T:null,prec:null,suiv:null,dernier:null,garde:g};habille(g,1);D.pose(g)},
+    debut(){NIV=NIVEAU[S.dk];S.etat5=D.depart?D.depart():{};S.blesse=0;S.cible=null;const g=Object.assign({id:'attente',K:[[0,Object.assign({},D.garde)],[2,{}]],len:1,beats:[],sec:[],jeu:1},D.attente&&D.attente());S.jeu={T:null,prec:null,suiv:null,dernier:null,garde:g};habille(g,1);D.pose(g)},
     pret(){const j=J();if(S.mode==='menu')return;if(!j.suiv)j.suiv=choisit();else if(j.suiv.p.pousse)j.suiv.p.pousse(TPS.avance)},
     avance(dt){const j=J(),T=j.T;
       if(!T||T.fin!=null&&gt>=T.fin){if(!T&&gt<S.suite){this.pret();return}if(!j.suiv||j.suiv.pv!==S.bossHp)j.suiv=choisit();const n=j.suiv;j.suiv=null;lance(n);return}

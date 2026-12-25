@@ -12,4 +12,5 @@ const TXT={
     entree:()=>_('The stairs lead to a room beneath the great lantern. Ash covers everything, even the sheets. The old man and the Unchained stand before the bed, side by side.',"L'escalier mène à une chambre, sous la grande lanterne. La cendre y couvre tout, jusqu'aux draps. Le vieil homme et le Désenchaîné se tiennent devant le lit, côte à côte."),
     fin:()=>_('The ash settles in the room. The Unchained lies down at the foot of the bed where the old man rests.','La cendre retombe dans la chambre. Le Désenchaîné se couche au pied du lit où repose le vieil homme.'),
     mort:()=>_('Together, they have bested the Watcher. The room falls quiet again.','À deux, ils ont eu raison du Veilleur. La chambre retrouve son silence.')}};
+/* partie 2 de la phase III (docs/decisions/2026-12-22-lore-c5.md) */const NOM3B=()=>_('Silvergrave','Cendre-Argent');
 function applyLang(){document.documentElement.lang=LB.lang.cur;$('retryBtn').textContent=_('Retry','Réessayer');$('skip').textContent=_('Skip ›','Passer ›');LB.wardSym();if(S.mode!=='menu')vies()}
