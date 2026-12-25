@@ -2,7 +2,7 @@
 const $=LB.$;
 /* teinte : filtre des bruitages selon le lieu (shared/js/12-audio.js). Neutre ici. */
 LB.setup({id:'ch6',audio:{master:1,sfx:.8,mus:1}});
-const _=LB._,W=960,H=540;
+const _=LB._;const W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
 /* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). color = LB.CH_COL, palette VI du kit validé (11-kit6.js). */
 const CHAPTER={n:6,id:'ch6',

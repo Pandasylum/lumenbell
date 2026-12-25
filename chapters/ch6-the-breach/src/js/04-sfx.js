@@ -11,5 +11,5 @@ const SFX={
   /* l'intro et la fin (80-cine.js) */
   tremble:['flamme-baisse',.6,1],gronde:['grondement',.6,1],poing:['poing-sol',.8,1],oeil:['yeux-c6-intro',.5,1],tourL:['tour-lumiere',.6,1],vibre:['lanterne-vibre',.4,1],eteint:['lampe-eteinte',.7,1],
   /* les voix : le Doyen, puis le Doyen et l'Umbryn sous lui (docs/planches/src-c6-scenes/voix) */
-  doyen1:['voix-c6-porte',1,1],doyen2:['voix-c6-petit',1,1],doyen3:['voix-c6-entends',1,1],doyen4:['voix-c6-pousse',1,1],doyen5:['voix-c6-prends',1,1]};
+  doyen1:['voix-c6-porte',1,1],doyen2:['voix-c6-petit',1,1],doyen3:['voix-c6-entends',1,1],doyen4:['voix-c6-pousse',1,1],doyen5:['voix-c6-lanterne',1,1]};
 const son=(k,v,r)=>{const s=SFX[k];return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};
