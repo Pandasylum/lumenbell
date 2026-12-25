@@ -170,18 +170,18 @@ ESP.LW=900;const moitie=(c,u,E,av)=>{const X=ESP.main(E,u)[0]-4;c.save();c.begin
 /* ======== Cerf, rage 2 : l'esprit plonge les mains sous le muret du bord du chemin, l'arrache avec sa terre, le lève au-dessus de sa tête et l'abat sur son crâne ; il éclate pierre par pierre, un bois casse (muret7.js) ======== */
 {const H=1.3,T0=.26,T1=.62,HT=[506,172],E={K:2.25,sol:468,L:64,cour:.1,lame:1,arme:{ne:[.04,.2],fn(){}},ne:[0,.2],part:[1.85,2.4],lune:'110,150,190',
   corps:u=>({deux:sm(w(u,.06,.2))*(1-sm(w(u,1.85,2.1))),iy:1-.13*sm(w(u,.12,T0))*(1-sm(w(u,T1,.86)))-.06*sm(w(u,1.06,1.2))*(1-sm(w(u,1.5,1.9)))}),
-  cles:[[0,20,-104,-1.2,0,.3,1,214],[.13,40,-66,-.3,.24,.6,2,236],[T0,50,-14,0,.56,1.2,3,268,1],[.42,48,-19,-.05,.42,.7,1,264],[.52,49,-15,.04,.5,.7,1,264],[T1,46,-27,-.05,.24,.4,-2,258],[.8,42,-74,0,-.04,.4,-3,250],[.9,38,-108,0,-.14,.6,-3,250],[1.02,16,-128,-.05,-.18,.9,-3,256],[1.12,6,-128,-.1,-.3,1.2,-2,254],[1.21,18,-132,0,-.1,1.6,2,306],[H,40,-122,.3,.3,2.6,8,410,1],[1.44,50,-90,.62,.42,1.8,4,416],[1.95,26,-100,-.9,.05,.5,1,396],[9,20,-104,-1.2,0,.3,1,390]]};
+  cles:[[0,20,-104,-1.2,0,.3,1,214],[.13,40,-66,-.3,.24,.6,2,236],[T0,50,-14,0,.56,1.2,3,268,1],[.42,48,-19,-.05,.42,.7,1,264],[.52,49,-15,.04,.5,.7,1,264],[T1,46,-27,-.05,.24,.4,-2,258],[.8,42,-74,0,-.04,.4,-3,250],[.9,38,-108,0,-.14,.6,-3,250],[1.02,16,-128,-.05,-.18,.9,-3,256],[1.12,6,-128,-.1,-.3,1.2,-2,254],[1.21,18,-132,0,-.1,1.6,2,306],[H,40,-120,.3,.3,2.6,8,436,1],[1.44,50,-90,.62,.42,1.8,4,440],[1.95,26,-100,-.9,.05,.5,1,418],[9,20,-104,-1.2,0,.3,1,412]]};
  /* le Veilleur, lui, garde son bâton : il plonge, tire, lève, abat */
- const EV={cles:[[0,20,-104,-1.2,0,.3,1,0],[T0,38,-62,-.12,.44,1,3,0,1],[.42,32,-70,-.3,.24,.6,1,0],[.52,36,-64,-.1,.38,.6,1,0],[T1,26,-78,-.95,.02,.5,-2,0],[.82,18,-94,-1.4,-.12,.6,-3,0],[1.12,-8,-122,-2.4,-.3,1.2,-2,0],[H,44,-84,.3,.36,2.6,7,0,1],[1.44,44,-78,.4,.4,1.6,3,0],[1.95,24,-100,-1.1,0,.4,1,0],[9,20,-104,-1.2,0,.3,1,0]],part:[1.85,2.4]};
+ const EV={cles:[[0,20,-104,-1.2,0,.3,1,0],[.14,24,-88,-1.15,.1,.5,2,0],[T0,30,-66,-1,.42,1,3,0,1],[.42,25,-78,-1.25,.2,.6,1,0],[.52,29,-70,-1.05,.36,.6,1,0],[T1,22,-86,-1.4,0,.5,-2,0],[.82,18,-94,-1.4,-.12,.6,-3,0],[1.12,-8,-122,-2.4,-.3,1.2,-2,0],[H,44,-72,-.02,.34,2.6,7,0,1],[1.44,44,-68,.06,.38,1.6,3,0],[1.95,24,-100,-1.1,0,.4,1,0],[9,20,-104,-1.2,0,.3,1,0]],part:[1.85,2.4]};
  const M_=()=>CFK.MUR,ech=u=>lp(1,1.72,sm(w(u,T1-.04,.98)))+.38*Math.pow(w(u,1.15,H),1.5);
  /* le bloc : au sol il tremble et se soulève à peine ; arraché, il ne quitte plus les deux mains (P : les mains dessinées) */
  const TILT=[[0,0],[T1,0],[.8,-.07],[1,-.1],[1.12,-.3],[1.21,-.12],[H,.36]],tilt=u=>{for(let i=1;i<TILT.length;i++)if(u<=TILT[i][0]){const[a,x]=TILT[i-1],[b,y]=TILT[i],q=w(u,a,b);return lp(x,y,b===H?q*q:sm(q))}return .36};
  const bloc=(u,P)=>{const m=M_(),s=ech(u),k=sm(w(u,T1-.06,T1+.1)),tir=w(u,T0,T1),tr=tir>0&&tir<1?Math.sin(u*95)*.011*(1-.4*tir):0,sou=3.4*Math.max(0,Math.sin(PI*w(u,.34,.48)))+5*sm(w(u,.52,T1)),
-   rr=tilt(u),mid=[(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2],o=lp(9,19,sm(w(u,.66,.95)))*s,av=lp(6,11,w(u,1.12,H))*s*w(u,.66,.9),hx=mid[0]+o*Math.sin(rr)+av*Math.cos(rr),hy=mid[1]-o*Math.cos(rr)+av*Math.sin(rr);
+   rr=tilt(u),mid=[(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2],o=lp(9,19,sm(w(u,.66,.95)))*s+16*sm(w(u,1.04,1.16)),av=lp(6,2,sm(w(u,1.04,1.16)))*s*w(u,.66,.9),hx=mid[0]+o*Math.sin(rr)+av*Math.cos(rr),hy=mid[1]-o*Math.cos(rr)+av*Math.sin(rr);
    return{cx:lp(m.CX+tr*60,hx,k),cy:lp(m.CY-sou,hy,k),s,r:lp(tr+.06*sm(w(u,.34,.46))*(1-.6*w(u,.48,.56)),rr,k),p:.5*Math.sin(PI*w(u,T1,1))-.12*sm(w(u,.95,1.12))+.42*w(u,1.15,H),y:.42*sm(w(u,T1,.95))-.5*w(u,1.12,H)}};
  /* ses mains à un autre instant, sans toucher à celles de l'image */const mainsA=u=>{ESP.poingA(E,u);return ESP.mains};
  let MH=null;const auChoc=()=>{if(!MH){MH=bloc(H,mainsA(H))}return MH};
- const nu=u=>lp(.42,.12,sm(w(u,T1,1))),or=u=>.35+.65*sm(w(u,T0,.95));
+ const nu=u=>lp(.42,.12,sm(w(u,T1,1))),or=u=>.55+.45*sm(w(u,T0,.95));
  const pose=(c,u)=>{const m=M_();if(u>=H)return;const b=bloc(u,ESP.mains);if(u>T1)m.ombre(c,b.cx,b.s,30,1-.45*w(u,.7,1));
   /* l'élan : trois images qui s'effacent, dans le geste */if(u>1.2)for(let i=3;i>0;i--){const v=u-i*.018,q=bloc(v,mainsA(v));c.save();c.globalAlpha*=.1*(4-i);m.groupe(c,q,m.pierres(),nu(u),or(u));c.restore()}
   /* encore en terre, son pied reste enfoui : seul ce qui sort du sol se voit */c.save();if(u<T1){c.beginPath();c.rect(280,300,160,lp(147.5,152,w(u,.34,T1)));c.clip()}m.groupe(c,b,m.pierres(),nu(u),or(u));c.restore();return b};
@@ -191,15 +191,15 @@ ESP.LW=900;const moitie=(c,u,E,av)=>{const X=ESP.main(E,u)[0]-4;c.save();c.begin
  /* les racines qui le retiennent : elles se tendent, puis claquent une à une */
  const racines=(c,u)=>{const m=M_();for(let i=0;i<5;i++){const tc=T1-.06+i*.035,x=m.CX-24+i*12;if(u<.34)continue;const b=u<T1+.2?bloc(u,ESP.mains):null;if(!b)continue;const k=w(u,tc,tc+.09);if(k>=1)continue;const hp=[lp(x,b.cx+(x-m.CX)*b.s,.8),b.cy+14*b.s],bp=[x+(i-2)*3,m.CY+18],z=k>0?lp(1,.08,k):1,e=[lp(bp[0],hp[0],z)+(k>0?(i%2?1:-1)*9*k:0),lp(bp[1],hp[1],z)];for(const[l,col]of[[3.4,'#140d08'],[1.9,'#7b5b3a']]){c.strokeStyle=col;c.lineCap='round';c.lineWidth=l*(1-.4*k);c.beginPath();c.moveTo(...bp);c.quadraticCurveTo((bp[0]+e[0])/2+(k>0?6*k:0),(bp[1]+e[1])/2,...e);c.stroke()}}};
  const TR=3,PH=.86;/* avant, il est au loin, derrière la ramure ; ensuite il passe devant */
- CFK.muretReste=c=>{const m=M_();m.chaud=0;m.borne(c,0,9,.2,0);m.borne(c,1,9,.2,0);m.eclats(c,99,auChoc(),.2,0)};
+ CFK.muretReste=c=>{const m=M_();m.chaud=m.arete=0;m.borne(c,0,9,.2,0);m.borne(c,1,9,.2,0);m.eclats(c,99,auChoc(),.2,0)};
  CFK.cerf2={E,C:[H],GU:{E:EV,C:[H],part:[1.85,2.4]},zoom:[[H,.12]],fin:4.2,sec:u=>secs([T0,T1,H,H+.42],[7,13,32,9])(u)+(u>T0&&u<T1?1.8:0),
-  fond(c,u){ESP.nuit(c,u,E,.3);EL.noir(c,u,[H],[.5]);M_().chaud=ESP.vie(E,u)*(1-.75*sm(w(u,T1,1)));if(u>=.16&&u<PH){mainsA(u);racines(c,u)}
+  fond(c,u){ESP.nuit(c,u,E,.3);EL.noir(c,u,[H],[.5]);M_().chaud=ESP.vie(E,u)*(1-.75*sm(w(u,T1,1)));/* l'or de l'esprit accroche ses arêtes dès qu'il se penche */M_().arete=sm(w(u,.16,.24))*(1-.45*sm(w(u,.75,1.1)))*(1-w(u,H+.1,H+.7));if(u>=.16&&u<PH){mainsA(u);racines(c,u)}
    ESP.corps(c,u,E);if(u>=.16&&u<PH){pose(c,u);main(c,u)}if(u>=.16){const m=M_();m.borne(c,0,u,nu(u),.25*(1-w(u,1.5,2.4)));m.borne(c,1,u,nu(u),.25*(1-w(u,1.5,2.4)))}
    /* une fois tombées, elles sont au décor : elles y restent */if(u>=TR)M_().eclats(c,u-H,auChoc(),.2,0);
    if(u>=T0){poudre(c,m_x(),452,u-T0,.16,21);poudre(c,m_x(),452,u-T1,.34,5)}},
   corps:plie(E,[H],[-.13],{sol:500,y:u=>u<H?0:28*eo(w(u,H,H+.13))*(1-sm(w(u,2.2,2.9)))}),
   dev(c,q_,L){const u=CFK.u;charge(c,L,u,.2);if(u<2.1)EL.lien(c,L,u,E);const d=u-H;EL.lumiere(c,HT[0],HT[1],d<0?0:Math.exp(-d*2),420,'255,176,90');if(u>=.16)chute(c,u);
    if(u>=PH&&u<H){mainsA(u);pose(c,u);main(c,u)}
-   if(d>=0){const m=M_();if(u<TR)m.eclats(c,d,auChoc(),.12+.08*w(d,.6,1.6),.55*(1-sm(w(d,.3,1.5))));if(d<1.5){bois(c,HT[0],HT[1],d,60,680,19,-1.9,3,500,['#6d6a58','#a8a288','#d8d2b4','#fbf6dc']);bois(c,HT[0]-20,HT[1]-24,d,40,460,29,-1.4,3.2,500,['#1a2022','#3b4039','#5a5f50','#a19f84']);F.coup(c,HT,d,.8,7,{an:-1.7,ou:3});braises(c,HT[0],HT[1],d,30,480,9,-1.6,3,1.1,'#ffb050');poudre(c,HT[0]-16,HT[1]+10,d,.5,5)}poudre(c,500,500,d-.42,.55,12)}}};
+   if(d>=0){const m=M_();if(u<TR)m.eclats(c,d,auChoc(),.12+.08*w(d,.6,1.6),1-.35*sm(w(d,.04,.2))-.65*sm(w(d,.4,1.5)));if(d<1.5){bois(c,HT[0],HT[1],d,60,680,19,-1.9,3,500,['#6d6a58','#a8a288','#d8d2b4','#fbf6dc']);bois(c,HT[0]-20,HT[1]-24,d,40,460,29,-1.4,3.2,500,['#1a2022','#3b4039','#5a5f50','#a19f84']);F.coup(c,HT,d,.8,7,{an:-1.7,ou:3});braises(c,HT[0],HT[1],d,30,480,9,-1.6,3,1.1,'#ffb050');poudre(c,HT[0]-16,HT[1]+10,d,.5,5)}poudre(c,500,500,d-.42,.55,12)}}};
  const m_x=()=>CFK.MUR.CX}
 }

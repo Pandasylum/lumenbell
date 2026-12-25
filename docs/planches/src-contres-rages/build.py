@@ -3,13 +3,13 @@
 Usage : python3 build.py <dossier des pages> [n ...]. Pages 2 (C2), 7 (C3), 8 et 9 (C4)."""
 import sys,re
 from pathlib import Path
-H=Path(__file__).resolve().parent;R=H.parents[2];rd=lambda f:(H/f).read_text(encoding='utf-8') if (H/f).exists() else ''
+H=Path(__file__).resolve().parent;R=H.parents[2];sys.path.insert(0,str(H));from tete import tete;rd=lambda f:(H/f).read_text(encoding='utf-8') if (H/f).exists() else ''
 sys.path.insert(0,str(H))
 PRE=re.search(r'^PRE="(.*)"$',(H.parent/'src-contres-finaux/build.py').read_text(encoding='utf-8'),re.M).group(1)
 P={2:(2,"LB.loop.add(loop);"),7:(3,'applyLang();LB.loop.add(loop);'),8:(4,'LB.menu.show(false);applyLang();'),9:(4,'LB.menu.show(false);applyLang();')}
 def page(p):
     n,fin=P[p];s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8')
-    a=rd(f'accroches{p}.py')
+    s=tete(s);a=rd(f'accroches{p}.py')
     for x,y in (eval(a) if a else []):
         assert s.count(x)==1,(p,s.count(x),x[:110]);s=s.replace(x,y)
     assert s.count(fin)==1,(p,s.count(fin))

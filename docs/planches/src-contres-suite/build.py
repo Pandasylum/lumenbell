@@ -13,9 +13,10 @@ def page(n,subs,fin,ancre,s=None):
     s=re.sub(r'<link[^>]*href="\.\./fonts\.css"[^>]*>',lambda m:'<style>'+(R/'site/fonts.css').read_text(encoding='utf-8')+'</style>',s);s=re.sub(r'<script[^>]*src="\.\./sons\.js"[^>]*></script>','',s)
     i=s.index('<head>')+6;return s[:i]+PRE+s[i:]
 P={}
+sys.path.insert(0,str(H.parent/'src-contres-rages'));from tete import tete
 A1="const CN3={";F1='LB.loop.add(frame);\n})();'
 def bout(n,A,F):
-    s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8');a=rd(f'accroches{n}.py')
+    s=(R/f'site/ch{n}/index.html').read_text(encoding='utf-8');s=tete(s);a=rd(f'accroches{n}.py')
     return page(n,[(A,rd('../src-contres-rages/esprit.js')+rd('../src-contres-rages/elements.js')+rd('../src-contres-debuts/plaies.js')+rd(f'contres{n}.js')+rd(f'degats{n}.js')+rd('rages1.js')+A)]+(eval(a) if a else []),rd(f'page{n}.js'),F,s)
 P[1]=bout(1,A1,F1)
 # le Colosse sur le pont : sources à part (src-contres-debuts), son horloge est simulée

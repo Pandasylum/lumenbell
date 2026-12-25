@@ -66,7 +66,7 @@ ESP.ARMES={
 }
 /* LE VEILLEUR GUIDE SON ESPRIT (Kevin, 25 déc. : « comme s'il le guider en restant loin », puis « Veilleur qui guide ok ») : à chaque contre, il fait lui-même le geste de son esprit, de sa place.
    La scène donne E (l'esprit) et ses chocs : C, ou GU = {E, C, geste, part} quand elle les range autrement. */
-{const{sm,w,lp}=LB.grands,PI=Math.PI,W0=LB.drawWatcher;
+{const{sm,w,lp}=LB.grands,PI=Math.PI,W_=LB.drawWatcher,/* pendant un contre, l'avant-bras et le bâton passent derrière le capuchon dès qu'ils le touchent (tete.py) */W0=(c,x,y,pose,t,o)=>{LB.guide_=!(o&&o.id==='esprit')&&(typeof CD!=='undefined'&&CD.on||typeof CFK!=='undefined'&&CFK.on);try{return W_(c,x,y,pose,t,o)}finally{LB.guide_=0}};
 const GUIDE=ESP.GUIDE={avance:.08,/* il mène d'un court instant */tient:[.02,.1,.26],/* au choc : son avance fond, il tient son coup avec l'esprit, puis il reprend la tête */
  prise:[.02,.28],lache:[-.05,.1],/* depuis sa pose du jeu, et retour, autour de E.part */recul:[7,3,4],/* contrecoup : la main cède, monte, le corps recule */chute:6.5,vibre:70,menton:-90,bas:-74,hanche:-66,devant:36,haut:[-28,-140,-2.85]};
 /* deux brouillons : la pose du jeu et la sienne, jamais mêlées */let TG_=null,TH_=null;const scene=()=>{if(typeof CD!=='undefined'&&CD.on){const S=CD.GU[CD.k];return[S,CD.u,S&&S.geste]};if(typeof CFK!=='undefined'&&CFK.on){const S=CFK[CFK.k];return[S&&(S.GU||S),CFK.u==null?CFK.uu:CFK.u,S&&S.GU&&S.GU.geste]}return[]};
