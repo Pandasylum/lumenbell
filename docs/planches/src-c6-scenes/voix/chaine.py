@@ -93,6 +93,24 @@ def melange(doyen, umbryn, u0, u1=None, lufs=-18):
     y[:fo] *= np.linspace(0, 1, fo); y[-fo:] *= np.linspace(1, 0, fo)
     return niveau(y, lufs)
 
+ECHOS = {  # pas entre deux retours (s), nombre, perte par retour (dB), niveau du 1er (dB), traîne (s), son niveau (dB)
+    'leger':  (.19, 3, 7, -13, .9, -19),
+    'profond': (.31, 5, 5, -11, 2.2, -17),
+}
+
+def echo(y, sorte='leger'):
+    """Retours de plus en plus sourds, comme si la voix venait d'un grand creux. Les mots restent devant."""
+    pas, nb, perte, dep, long, niv = ECHOS[sorte]
+    n = len(y) + int((pas * nb + long) * S); z = np.zeros(n); z[:len(y)] = y
+    r = filtre(y, 180, 'high')
+    for k in range(1, nb + 1):
+        r = filtre(r, max(700, 3600 / k ** .7), 'low'); a = int(pas * k * S)
+        z[a:a + len(y)] += r * DB(dep - perte * (k - 1))
+    m = int(long * S); g = np.random.default_rng(6).standard_normal(m) * np.exp(-6.9 * np.arange(m) / m)
+    g[:int(.012 * S)] = 0; g = filtre(filtre(g, 2600, 'low'), 220, 'high'); g /= np.sqrt((g ** 2).sum())
+    q = fftconvolve(y, g); z[:len(q)] += q[:n] * DB(niv + 6)
+    return z
+
 def borner(y, crete=-1.5):
     """Arrondit les crêtes au lieu de les couper."""
     c = DB(crete); a = np.abs(y); g = .7 * c
