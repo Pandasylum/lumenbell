@@ -1,5 +1,5 @@
 /* ---------- phase II, le Roi Spectral : deux parties, armure close puis ouverte (docs/decisions/2026-12-23-c6-sorts.md ; planche docs/planches/c6-p2-sorts.html) ----------
-   Mêmes règles que la phase I (21-p1-tables.js). Un seul corps : ce que casse la rage de la partie 1 reste cassé en partie 2 (restes, 19-p2-plans.js). PV et rages : LB.BOSS_OVERRIDE.ch6, clos et ouvert. */
+   Mêmes règles que la phase I (21-p1-tables.js). Un seul corps : ce que casse la rage de la partie 1 reste cassé en partie 2 (restes, 19-plans-p2.js). PV et rages : LB.BOSS_OVERRIDE.ch6, clos et ouvert. */
 const P2S={   /* [clé de SFX, seconde du plan, volume, 1 si seulement quand le contre part, 1 si absent en Facile] ; le marteler finit en z = départ + 60 */
   anneau:[['boit',.95,.9],['lanceC',2.02,1],['dalles',2.82,.6],['lanceC',2.9,1],['feu',4.0,.7,1],['elanG',4.3,.5,1]],
   rappel:[['boit',.95,.9],['lanceC',2.02,1],['dalles',2.82,.6],['lanceC',2.9,1],['chaine',3.9,.8],['boit',4.5,1],['chaine',5.0,.7],['feu',6.4,.7,1],['elanG',6.7,.5,1]],

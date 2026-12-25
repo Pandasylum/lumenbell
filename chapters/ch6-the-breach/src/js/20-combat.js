@@ -1,5 +1,5 @@
 /* ---------- le combat du C6 : il tient l'horloge d'un plan, juge les gestes, choisit la suite ----------
-   Un plan (19-pN-plans.js) est une fonction du temps ; ici, on dit où en est son horloge et ce que le joueur a réussi. Commun aux phases : une phase neuve apporte sa table (comme P1T) et ses plans.
+   Un plan (19-plans-pN.js) est une fonction du temps ; ici, on dit où en est son horloge et ce que le joueur a réussi. Commun aux phases : une phase neuve apporte sa table (comme P1T) et ses plans.
    S.f = { T table de la phase, p plan en cours, t0 (horloge du plan = gt - t0), file sorts à venir du combo, bl état du boss (0, 1, 2 : blessures et décor cassé), av plan d'avant qui s'éteint, k contre en cours }
    Une phase peut se jouer en parties : TABLES[n]={sons, dit, restes, parties:[{id, sorts, premier, combo, rages, fin, repos, dernier, bl, mus}]}. Chaque partie a ses PV et ses seuils (LB.BOSS_OVERRIDE.ch6[id]), sa jauge et ses sorts ; entre deux, SC[n].passages[i] (27-p1-scenes.js).
      rages : l'id d'un plan, ou { id, bl } quand la blessure n'est pas celle de son rang. fin : l'ultime ; une partie sans fin se joue jusqu'à 0 PV, dernier : le sort qui finit alors le combo. repos : le plan d'attente s'il n'est pas « repos ». bl : l'état du boss à son début.
@@ -12,21 +12,23 @@ const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const partieT=(T,i)=>T.parties?Object.assign({},T,T.parties[i]):T,bdDe=(dk,ph,i)=>{const P=TABLES[ph]&&TABLES[ph].parties;return LB.bossDiff(dk,'ch6',P?P[i].id:undefined)};
 const neufC=T0=>({T:partieT(T0,0),et:[],p:null,t0:0,file:[],bl:partieT(T0,0).bl||0,av:null,k:null,der:null,n:0,rate:false,ok:0,parf:0,vises:0,nu:0,saut:-9,cast:-9,dos:-9,mart:null,frappe:null,tr:null,fini:0});
 /* ---------- les plans : un exemplaire par sort et par état du décor, refait seulement quand il change ---------- */
-const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
-  const vide=()=>{L=new Map();C6.oublie()},libere=()=>{vide();uns.clear();pret=sc=0};LB.mem.set('plans6',{uses:['p1','p2','p3'],free:libere});
+const PLANS=(()=>{let L=new Map(),pret=0,sc=0,lege=0;
+  const vide=()=>{L=new Map();C6.oublie()},libere=()=>{if(sc)C6.rend(pret);vide();uns.clear();pret=sc=lege=0;C6.libere()};
+  for(const n of [1,2,3])LB.mem.set('plans6-'+n,{uses:['p'+n],free(){if(pret===n)libere()}});
   /* une même casse, un même calque : chaque reste a son numéro */
   const num=new WeakMap();let N=0;const cle=R=>R.map(r=>num.get(r)||(num.set(r,++N),N)).join('.'),uns=new Map(),un=(k,f)=>uns.get(k)||(uns.set(k,f()),uns.get(k)),restes=(F,id)=>F.T.restes?F.T.restes(F.et,id,S.part,F.bl):[];
-  const base=ph=>{LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph;sc=0}},
+  const base=ph=>{LB.mem.use('plans6-'+ph);if(pret!==ph){if(pret)libere();C6.init(ph);pret=ph;sc=0}},
   /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
-    scenes=ph=>{base(ph);if(sc!==ph){for(const _ of C6.scenes());sc=ph}},rend=ph=>{if(sc){sc=0;C6.rend(ph)}},
-    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes();sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
-  return{base,scenes,rend,avance,vide,un,get(ph,nom,F){base(ph);const id=nom==='repos'&&F.T.repos||nom,f=S.dk==='easy'&&(F.T.facile||[]).includes(id),R=restes(F,id),q=cle(R),c=id+'|'+q+(f?'f':'');let p=L.get(c);
+    scenes=(ph,X)=>{if(lege&&lege!==X)libere();base(ph);if(sc!==ph){for(const _ of C6.scenes(X&&X.lieux));sc=ph}},rend=ph=>{if(lege)libere();else if(sc){sc=0;C6.rend(ph)}},
+    /* une scène de fin qui change de lieu : dès sa première image, le combat ne sert plus, ses calques sont rendus */allege=X=>{if(lege===X||!X.lieux)return;lege=X;vide();uns.clear();if(S.f)S.f.av=null;C6.quitte(pret)},
+    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes(X.lieux);sc=ph}yield;C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
+  return{base,scenes,rend,allege,avance,vide,un,get(ph,nom,F){base(ph);const id=nom==='repos'&&F.T.repos||nom,f=S.dk==='easy'&&(F.T.facile||[]).includes(id),R=restes(F,id),q=cle(R),c=id+'|'+q+(f?'f':'');let p=L.get(c);
     if(!p){p=C6.PLANS[ph][id](f);const R0=p.restes||[];p.restes=[...R0,...R];p.cleR=!R0.length&&q?ph+'-'+q:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
 const hor=()=>gt-S.f.t0;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
-  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.rompu=null}
+  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.rompu=null}
   p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05&&!(s[4]&&S.dk==='easy')).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
@@ -50,7 +52,7 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;F.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir'&&t>=x.a-COMBAT.attaque)LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel)F.cast=gt}else{rateC(g);if(S.mode!=='play')return}}

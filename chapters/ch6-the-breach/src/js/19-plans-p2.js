@@ -53,7 +53,7 @@ const planAnneau=(dif)=>()=>{const t0=.95,tl=2.05,T1=2.35,tf=3.45,T2=4.05,H0=T2+
   const z=S01(t,tl,T1-tl),fo=t>=tl&&t<T1?{on:46*Math.pow(1-z,.7)*S01(t,tl,.05),ph:z*1.5,n:1.2}:t>=T1&&t<T1+.8?{on:26*Math.exp(-(t-T1)*4.5),ph:-(t-T1)*3.2,n:1.6}:t>tf-.3&&t<T2+.5?{on:30*S(t,tf-.3,tf-.02)*(1-S(t,T2,T2+.5)),ph:(t-tf)*2.6,n:1.7}:null;X.CH=chaineR(c,G.pr,p,m,t,HYs,fo);anneauG(c,p,18,sol?0:.2)},
  dos(c,t,X){if(this.vis(t,X)&&t<tl&&X.A[2]<0)this.lie(c,t,X)},boss:bossR(()=>({})),
  mil(c,t,X){if(noue(t))spire(c,t,X,false);else if(this.vis(t,X)&&(t>=tl||X.A[2]>=0))this.lie(c,t,X);/* la chaîne râpe la dalle */if(t>tf&&t<T2+.3){for(let i=0;i<5;i++)LB.fx.gerbe(c,X.A[0]+18+i*46,HYs,(t*4+i*.21)%1,6,40,i%2?'#d9c4f6':'#ffd58a',i+3)}CD.bouffee(c,X.A[0]+60,HYs+2,t-tf-.1,120,34,41,{vx:-160,dur:.9});/* le fer claque sur la garde, puis arrache des éclats à la dalle */LB.fx.gerbe(c,GARDE[0]+20,GARDE[1]-8,(t-T1)/.55,20,130,'#ffd58a',7);for(let i=0;i<3;i++)gerbe3(c,[400-i*120,HYs-2],t-tf-.22-i*.13,611+i,{r:'pierre',n:5,z:4.5,f:.42,dir:[-160,-60],av:.4,vie:2.6})},
- dev(c,t,X){if(noue(t)){spire(c,t,X,true);/* le fer frotte sur la garde */if(t>H0&&t<H1)for(let i=0;i<4;i++){const p=tour(t,.25+i*.75);LB.fx.gerbe(c,p[0],p[1],(t*2.4+i*.27)%1,6,46,'#ffd58a',i+2)}}if(t>c0&&t<h+.12&&X.CH)court(c,X.CH.slice().reverse(),(t-c0)/(h-c0),t,1.2)}}};
+ dev(c,t,X){if(noue(t)){spire(c,t,X,true);/* le fer frotte sur la garde */if(t>H0&&t<H1)for(let i=0;i<4;i++){const p=tour(t,.25+i*.75);LB.fx.gerbe(c,p[0],p[1],(t*2.4+i*.27)%1,6,46,'#ffd58a',i+2)}}if(X.p.contre&&t>c0&&t<h+.12&&X.CH)court(c,X.CH.slice().reverse(),(t-c0)/(h-c0),t,1.2)}}};
 
 /* ---- la traversée ---- */
 let TRV=null;
@@ -86,7 +86,7 @@ const jet=(c,t,b,X)=>{const [i,x0,px,py,t0,T1,Z,s,arc=18]=b,q=ez(S01(t,t0,.8)),r
 const pPierres=()=>{const x=598,A1=2.5,A2=3.35,A3=4.75,c0=A3+.02,h=5.55,Z=[GARDE[0]+30,GARDE[1]-6];
  const B=[[0,440,430,150,.9,A1,Z,1],[1,530,520,92,1.05,A2,[Z[0],Z[1]-22],1],[2,826,784,80,1.2,A3,[Z[0]+12,Z[1]],1.12,150]];return{id:'pierres',len:9.4,base:{...R0,...OUVERT},beats:[{k:'tap',t:A1,p:Z},{k:'tap',t:A2,p:[Z[0],Z[1]-20]},{k:'tap',t:A3,f:1.5,p:Z}],contre:{t:c0+.2,hit:h,sansT:1,P:X=>X.G.coeur},sec:[[.95,3],[A1,7],[A2,7],[A3,11],[h,12]],
  K:[[0,{}],[.5,{}],[.85,{rot:-.12,rb:.1,hx:-120,hy:-120,nx:80,ny:-90,f2:.6}],[1.5,{rot:.12,rb:-.08,hx:-150,hy:-262,nx:150,ny:-262,f2:.1,ra:.1,gr:.5}],[A1-.42,{rot:.2,hx:-96,hy:-306,x:x+8}],[A1-.16,{rot:-.26,rb:.16,hx:-184,hy:-196,x:x-10},'vif'],[A2-.44,{rot:.18,rb:-.06,hx:-100,hy:-306,x:x+6}],[A2-.16,{rot:-.26,rb:.16,hx:-184,hy:-196,x:x-10},'vif'],[A3-.62,{rot:.3,rb:-.14,hx:-70,hy:-316,nx:80,ny:-320,x:x+22}],[A3-.34,{rot:.32,hx:-66,hy:-318,nx:84,ny:-322}],[A3-.1,{rot:-.34,rb:.24,hx:-176,hy:-176,nx:-40,ny:-180,x:x-22},'vif'],[h-.1,{rot:-.1,rb:0,hx:-150,hy:-220,nx:60,ny:-190}],[h,{}],...subirR(h,x-10,{ouv:1,gr:0,ch:1}).map(([a,o,e])=>[a,{...o,ch:1},e])],
- decor:decR(.32),geo:geoR,dos(c,t,X){for(const b of B)if(t<b[5]-.3)jet(c,t,b,X)},boss:bossR(()=>({main:1})),mil(c,t,X){for(const b of B)if(t>=b[5]-.3)jet(c,t,b,X);/* le dernier se brise sur la garde, son cœur repart */if(t>A3&&t<h){const u=S01(t,A3,h-A3),v=u*.55+u*u*.45,q=arc(Z,X.G.coeur,70),p=q(v),B2=[];for(let j=1;j<10;j++){const e=q(Math.max(0,v-j*.05));B2.push([e[0],e[1]+3*Math.sin(j*4),13-j])}LB.fx.ruban(c,s=>q(s)[0],s=>q(s)[1],Math.max(0,v-.45),v,1.7,t,RUBO);bloc(c,1,p[0],p[1],-t*9,.86);LB.fx.lames(c,p[0],p[1],16,34,9,t*5,5,OR3)}},
+ decor:decR(.32),geo:geoR,dos(c,t,X){for(const b of B)if(t<b[5]-.3)jet(c,t,b,X)},boss:bossR(()=>({main:1})),mil(c,t,X){for(const b of B)if(t>=b[5]-.3)jet(c,t,b,X);/* le dernier se brise sur la garde, son cœur repart */if(X.p.contre&&t>A3&&t<h){const u=S01(t,A3,h-A3),v=u*.55+u*u*.45,q=arc(Z,X.G.coeur,70),p=q(v),B2=[];for(let j=1;j<10;j++){const e=q(Math.max(0,v-j*.05));B2.push([e[0],e[1]+3*Math.sin(j*4),13-j])}LB.fx.ruban(c,s=>q(s)[0],s=>q(s)[1],Math.max(0,v-.45),v,1.7,t,RUBO);bloc(c,1,p[0],p[1],-t*9,.86);LB.fx.lames(c,p[0],p[1],16,34,9,t*5,5,OR3)}},
  dev(c,t,X){eclatsB(c,Z[0],Z[1],t-A1,12,3);eclatsB(c,Z[0],Z[1]-20,t-A2,12,13);eclatsB(c,Z[0]+10,Z[1],t-A3,18,23,1.4);eclatsB(c,...X.G.coeur,t-h,16,33,1.2);for(const b of B)CD.bouffee(c,b[1],400,t-b[4]-.05,80,60,b[1],{dur:1.1})}}};
 
 /* ---- les bras de l'Umbryn ---- */
@@ -165,7 +165,7 @@ const pRage1=facile=>{const x=610,A1=2.4,la=3.3,ar=4.7,T2=5.35,s0=6.0,s1=7.5,A4=
 /* ---- ultime : il se lève devant la lune ---- */
 const boitT=(c,t,a,b,X)=>{for(let i=0;i<16;i++){const t0=lp(a,b,H2(i,2)*.85),u=S01(t,t0,1.05);if(u<=0||u>=1)continue;const A=[64+(H2(i,4)-.5)*34,160+(H2(i,5)-.5)*26],Z=X.G.coeur,M=[lp(A[0],Z[0],.5),40-50*H2(i,6)],f=v=>{const w=v*v*(3-2*v),q=1-w;return[q*q*A[0]+2*q*w*M[0]+w*w*Z[0]+Math.sin(v*8+i)*8*Math.sin(PI*v),q*q*A[1]+2*q*w*M[1]+w*w*Z[1]]};const k=.7+.5*H2(i,8);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,u-.4),u,k,t,RUBV);const p=f(u),q=f(u-.012),an=Math.atan2(p[1]-q[1],p[0]-q[0]);for(const [r,v] of RUBV){const l=r*k;c.fillStyle=v;c.beginPath();c.moveTo(p[0]-Math.sin(an)*l,p[1]+Math.cos(an)*l);c.quadraticCurveTo(p[0]+Math.cos(an)*l*1.4,p[1]+Math.sin(an)*l*1.4,p[0]+Math.cos(an)*l*3.2,p[1]+Math.sin(an)*l*3.2);c.quadraticCurveTo(p[0]+Math.cos(an)*l*1.4,p[1]+Math.sin(an)*l*1.4,p[0]+Math.sin(an)*l,p[1]-Math.cos(an)*l);c.fill()}}};
 /* rayon mat : un faisceau d'étoffe de lumière, trois tons, qui ondule */
-const {planRayon,initTB,rayonU}=POUSSE({geoR,bossR,decR,subirR},null);
+const {planRayon,initTB,rayonU}=POUSSE({geoR,bossR,decR,subirR},{cristal,brisO});
 /* le même rayon en sort simple : six appuis, pas de foudre */
 const pRayonB=()=>{const p=planRayon()(),d=p.decor;p.queue=.5;p.decor=(c,t,amb)=>{d(c,t,amb);glisse('corps',p.en(t)-1,9,9)};return p};
 /* la lune de l'ultime : le même astre que le décor, qui grandit jusqu'à remplir le ciel derrière lui */
@@ -220,7 +220,7 @@ const restes=(et,o,id,un)=>{const a=k=>et.includes(k),L=[],r1=o||a('rage1');ETAT
 let RONDE=()=>ECL.vide;const pRonde=()=>{const p=pRage1B();RONDE=p.r3;return p};
 /* anneau : dans la planche 1,7 s séparent la garde du saut ; le retour du fer est serré, la fauche presque intacte */
 const serre=(p,a,b,z)=>cadence(p,[[a,a],[b,a+LB.ECART-z],[b+.6,a+LB.ECART]]);
-return{init(){RS.init();initECL();initTB()},restes,anneau:()=>serre(planAnneau(0)(),2.35,3.45,.45),rappel:()=>serre(planAnneau(1)(),2.35,3.45,.45),traverse:pTraverse,couture:pCouture,
+return{init(){RS.init();initECL();initTB()},quitte(){for(const k in ECL){LB.mem.zero(ECL[k]);delete ECL[k]}},restes,/* pour les scènes 8 à 10 : la garde a cassé */R1:()=>restes6([[GARDE_F(),{xc:720,xf:720,calques:()=>({r3:ECL.vide})}]]),anneau:()=>serre(planAnneau(0)(),2.35,3.45,.45),rappel:()=>serre(planAnneau(1)(),2.35,3.45,.45),traverse:pTraverse,couture:pCouture,
  pierres:()=>cadence(pPierres(),[[3.35,3.35],[4.75,3.35+LB.ECART]]),bras:()=>cadence(pBras(),[[2.85,2.85],[4.25,2.85+LB.ECART]]),oeil:pOeil,rayon:pRayonB,
  rage1:pRage1,rage1B:pRonde,rage2:pRage2,rage2B:pRage2B,ultime:pUltime,repos:pRepos(0),repos2:pRepos(1)};
 })();
