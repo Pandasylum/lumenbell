@@ -1,0 +1,26 @@
+# C7 : dessins communs (fantômes, géants en ombre, esprits)
+
+Un seul dessin de chacun, pour la P1, la P2 et les trois parties de la P3. Ne pas les recopier ni les redessiner : prendre ces fichiers tels quels.
+Planche : `docs/planches/c7-fantomes-esprits.html`. Construire : `python3 build.py [sortie]`. Aucun code du jeu n'est modifié.
+
+Ordre dans la page : voir `js` dans `build.py` (chaque sorte y est lue dans ses sources : boss du jeu et des planches C5 et C6, portraits, Premier, salle, `LB.esprit`). Tout dépend du temps donné, sans mémoire : on peut s'arrêter, revenir, ralentir. Une planche voisine peut importer ce `build.py` et remplacer seulement `palier.js` (décor d'essai) et `scenes.js`.
+
+`g` : secondes par rapport au coup (de -1,25 à 1,3), `null` au repos. Le fantôme et son géant prennent le même `g`. `x, y` : les pieds. Tous regardent à gauche.
+
+| Dessin | Appel |
+|---|---|
+| Géant en ombre, k de 0 à 5 | `GO.geant(c,k,x,y,t,{lev,g,casse,hit,de,dey,al,s})`. `lev` 0 à 1 : il sort du sol. `casse` : secondes depuis qu'on l'a brisé, `hit` : point touché dans son repère. `de, dey` : pieds du fantôme, d'où part son ombre. Rend `touche` (où tombe son coup), `coeur`, `det`, `s`. |
+| Fantôme | `FA.fantome(c,k,x,y,t,{g,libre,ok,plie,al,s,mir,vers,tend})`. `libre` : sa lanterne se rallume. `ok` 0 à 1 : il nous valide. `vers, tend` : il pose la main sur ce point. Rend `lan`, `main`. |
+| Sortir du tableau, y rentrer | `FA.sort(c,k,{x,y,s},t,u,{a:{x,y},...})` : `u` de 0 à 1, puis de 1 à 0. `FA.toile(c,k,{x,y,s},t,{la,lum})` : le tableau, plein ou vide, lanterne peinte éteinte ou vivante. |
+| Esprit blanc du Premier | `EB.esprit(c,x,y,t,{lev,g,noir,arr,prise,eteint,al,s,mir,vers,tend,chaine})`. `noir` : l'ombre le gagne. `arr, prise` : elle est arrachée vers ce point. |
+| Le Premier, même geste | `EB.homme(c,x,y,t,{g,...options de PR.premier})` |
+| Esprit du héros, sept couleurs | `E=EN.fiche({x,sol,K,cles,ne,part,n,q,pt})`, puis `EN.corps(c,u,E)`. `n` couleurs reçues, `q` celle qui entre, `pt` la main posée. `EN.passe(c,A,Z,i,k,t)` : la couleur qui passe. `EN.COUL` : les sept, dans l'ordre des tours. |
+
+Ordre des plans : décor, géant, notre esprit, fantôme, Veilleur, éclats. Au sommet : esprit blanc, notre esprit, le Premier, Veilleur. L'esprit ne couvre jamais le Veilleur.
+Chaque scène complète est dans `scenes.js` : `combat(k)` (P1), `blanc` (P2), `sept` (P3), avec ses instants dans `T`, `S7_`, `E1`, `E2`.
+
+À savoir
+- Au codage, porter dans `shared/js/28-esprit.js` deux retouches faites ici à la construction (`esprit()` de `build.py`) : la teinte par fiche, et la marge de la boîte. Sans la marge, la lanterne de l'esprit est tranchée net quand le bâton est à plat.
+- Le coude des fantômes est donné clé par clé, jamais calculé : sinon l'avant-bras se retourne. Tout nouveau geste s'ajoute dans `Gk`.
+- L'épée du Dragon se tient pointe en bas et se plante : levée pointe en haut, la main se retournait.
+- Coût : 30 à 150 ms par image sur serveur sans carte graphique, à alléger au codage. Jamais mesuré sur le Redmi.

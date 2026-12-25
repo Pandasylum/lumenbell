@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre VII · Fantômes et esprits</title>
+<style>/*FONTS*/
+:root{--bg:#0d1022;--line:#39426e;--tx:#f2ecdf;--mut:#a9aec6;--acc:#f1e8d5}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1400px;background:var(--bg);color:var(--tx);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;padding:16px}
+h1{font:600 24px/1.25 "Alegreya SC",serif;margin:0 0 4px}
+canvas{display:block;width:100%;border:1px solid var(--line);background:#0d1022}
+#tl{height:26px;display:flex;align-items:center;cursor:pointer}#tl div{position:relative;height:6px;background:#1b2143;width:100%}#tl i{display:block;height:100%;background:var(--acc);width:0}#tl s{position:absolute;top:-3px;height:12px;min-width:3px;background:#6c84c2;opacity:.75}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar b{font:600 17px "Alegreya SC",serif;color:var(--acc);width:116px}
+button{background:#1b2143;color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;min-height:42px;cursor:pointer}button.on{background:#41508c;border-color:var(--acc)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ge{min-height:36px}#ge span{border:1px solid var(--line);border-radius:14px;padding:3px 12px;color:var(--mut);cursor:pointer}#ge span.on{background:var(--acc);color:#121318}
+@media(max-width:600px){.bar b{width:100%}}
+</style></head><body>
+<h1>Chapitre VII · Fantômes et esprits</h1>
+<canvas id="cv"></canvas><div id="tl"><div><i></i></div></div><div class="bar" id="ge"></div>
+<div class="bar"><b>Lecture</b><button id="pause">Pause</button><button id="lent">Ralenti</button></div><div id="vues"></div>
+<script>/*JS*/
+(()=>{const $=q=>document.querySelector(q),cv=$('#cv'),x=cv.getContext('2d');let cur=0,t=0,amb=3,last=0,stop=false,vit=1,G=[],fin=1,lents=0;const DP=devicePixelRatio||1,larg=()=>cv.getBoundingClientRect().width||900,haute=()=>Math.min(DP,Math.max(1,1920/larg())),basse=()=>Math.min(haute(),Math.max(.8,960/larg()));
+const fit=()=>{const r=larg();fin=Math.min(haute(),Math.max(basse(),fin));cv.style.aspectRatio='1199/540';cv.width=Math.round(r*fin);cv.height=Math.round(r*fin*540/1199)};
+const dessine=()=>{const k=cv.height/540,p=PL.plans[cur];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,amb);$('#tl i').style.width=t/p.len*100+'%';G.forEach(g=>g[3].classList.toggle('on',t>=g[0]&&t<=g[1]))};
+const saute=v=>{amb+=v-t;t=v;dessine()};
+const va=i=>{cur=i;t=0;const p=PL.plans[i];document.querySelectorAll('#vues button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#ge').innerHTML='';const d=$('#tl div');d.querySelectorAll('s').forEach(e=>e.remove());G=p.gestes.map(g=>[...g]);G.forEach(g=>{const s=document.createElement('span');s.textContent=g[2];s.onclick=()=>saute(g[0]);$('#ge').appendChild(s);g[3]=s;const m=document.createElement('s');m.style.left=g[0]/p.len*100+'%';m.style.width=(g[1]-g[0])/p.len*100+'%';d.appendChild(m)});dessine()};
+let gr='';PL.plans.forEach((p,i)=>{if(p.g!==gr){gr=p.g;const r=document.createElement('div');r.className='bar';r.innerHTML='<b></b>';r.firstChild.textContent=gr;$('#vues').appendChild(r)}const b=document.createElement('button');b.textContent=p.lab;b.onclick=()=>va(i);$('#vues').lastChild.appendChild(b)});
+$('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop)};$('#lent').onclick=e=>{vit=vit===1?.35:1;e.currentTarget.classList.toggle('on',vit!==1)};
+$('#tl').onclick=e=>{const r=$('#tl').getBoundingClientRect();saute((e.clientX-r.left)/r.width*PL.plans[cur].len)};
+PL.init();fin=haute();fit();addEventListener('resize',()=>{fit();dessine()});va(0);PL.pret=1;(function f(n){requestAnimationFrame(f);if(window.__arret)return;const dt=Math.min(.05,(n-last)/1000||0);last=n;if(stop)return;/* l'appareil peine : image un peu moins fine plutôt que saccadée */lents=dt>.03?lents+1:Math.max(0,lents-.5);if(lents>30&&fin>basse()){fin=Math.max(basse(),fin*.85);lents=0;fit()}t+=dt*vit;amb+=dt*vit;if(t>PL.plans[cur].len)t=0;dessine()})(0);window.PL=PL})()
+</script></body></html>
