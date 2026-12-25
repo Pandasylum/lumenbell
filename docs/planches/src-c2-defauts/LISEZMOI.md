@@ -17,3 +17,10 @@ Au codage :
 - La matière suit les pièces partout : la cage que porte la Sans-Fond en seconde forme garde aussi ses griffes.
 - Les éclats changent de forme et passent derrière la Voix et le Veilleur, aussi dans l'entrée, la mort et le cri de la Voix.
 - La lampe de droite avance seulement pour le faisceau ; la tempête de cloches garde sa place.
+
+## Reprises après la première relecture
+- Rupture de l'épave : `D2.eclate` découpe la dernière image de l'épave et fait partir les morceaux de leur place.
+- Phare : `D2.pose` (bouche derrière l'anneau, jupe devant), `D2.fut` (col du fût lié à l'étage), clous fixes portés par t0 et t2.
+- Gouffre : `D2.avale` et `D2.clape` remplacent le disque et l'anneau ; fermeture de la gueule sur 0,56 s, même départ.
+- Eau : `D2.houle` arrive avant chaque gerbe ; morceaux tombés à l'eau dans la mort. Miroirs : `D2.dec` écarte l'éclat du Veilleur (dessin et sorts).
+- Fissures au codage : `LB.fx.fente` et `LB.fx.casse` de `shared/js/23-fx-kit.js`, sans en recréer.

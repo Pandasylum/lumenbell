@@ -6,7 +6,7 @@ const EF=[[.12,.36]],D=1.9;
 const eff=e=>sm(w(e,.02,.3)),E=()=>.36*sm(w(D2.tE,3.12,3.48));
 /* le corps, à peine visible derrière les barreaux */
 D2.exB=(B,t)=>{if(!D2.on||t>=3.5)return;const e=E(),f=eff(e),Y=D2.exY||{x:668,y:343},z=.5;B.x=Y.x+1.7*Math.sin(t*61)*f;B.y=Y.y+36-22*f;B.k=z;B.r=50*z;B.et=.12+.3*f;B.se=.5;B.rot=.1*Math.sin(t*3)*(.4+.6*f);B.lean=B.rot*.5};
-D2.exO=t=>D2.on&&t<3.5?.12+.3*w(t,1.6,2.4):0;
+D2.exO=t=>!D2.on||t>=4.05?0:t<3.5?.12+.3*w(t,1.6,2.4):.42+.58*sm(w(t,3.5,3.6));
 D2.exEpave=(c,X,G,W)=>{D2.cageOn=1;D2.cageW=W;D2.tE=W.t;D2.cageB=c.getTransform();const f=eff(E());c.save();c.translate(X,G);c.transform(1,.005*Math.sin(W.t*61)*f,.004*Math.sin(W.t*77)*f,1+.014*f,0,0);c.translate(-X,-G)};
 /* ---- la vraie cage (Kevin, 25 déc., 11 h 22) : la brèche du torse et ses trois barreaux, repris du dessin du jeu dans leur propre repère. Rien n'est ajouté : les barreaux ploient, celui du milieu casse (le Phare n'en garde que deux), et le seul débris est le bout qui lui manque ---- */
 D2.cage=(c,o)=>{if(!D2.cageOn)return false;const K=D2.cageK=Object.assign(o,{m:c.getTransform()}),e=E(),W=D2.cageW,b=mo(-2,34),sort=sm(w(W.t,1.55,2.2));D2.exY={x:b[0],y:b[1]+44*(1-sort)};
@@ -47,4 +47,10 @@ const bras=(c,W,ou)=>{for(const b of BS){const Z=courbe(b,W);if(!Z)continue;if(!
 D2.extirpe=(c,W)=>{const e=E(),f=eff(e),K=D2.cageK;if(!K)return;const base=c.getTransform(),inv=base.inverse(),M=K.m;
  {const g=mo(0,30);W.gl(c,g[0],g[1],34+18*f,'120,244,236',.12+.2*f)}
  /* le barreau cassé, le passage est libre : elle passe devant l'épave, bras compris */bras(c,W,1);};
+/* ---- la rupture : le corps éclate en morceaux, qui partent de leur vraie place et découvrent ce qu'il y avait dessous ---- */
+let EP=null;const Z=1.5,X0=-330,Y0=-330,LW=720,LH=420;
+D2.eclate=(c,NV,X,G,t)=>{const u=t-3.5;if(u<0||u>.62)return;if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49)}finally{ctx=o}}
+ const O=[X-18,G-66],N=11;for(let r=1;r>=0;r--)for(let i=0;i<N;i++){const a0=i/N*TAU,a1=(i+1)/N*TAU,j=(k,s)=>(HZ(k%N,s)-.5)*.3,A=a0+j(i,3),B=a1+j(i+1,3),R0=r?70+34*HZ(i,5):0,R0b=r?70+34*HZ((i+1)%N,5):0,R1=r?520:70+34*HZ(i,5),R1b=r?520:70+34*HZ((i+1)%N,5),m=(A+B)/2,d=r?130:44,
+  f=1-sm(w(u,r?.1:.06,r?.34:.26));if(f<=0)continue;const v=(r?150:330)*(.75+.5*HZ(i,7+r)),e=(1-Math.exp(-u*5))/5,dx=Math.cos(m)*v*e*1.6,dy=Math.sin(m)*v*e*1.2+(r?170:330)*u*u,ro=(HZ(i,9+r)-.5)*(r?1.1:3)*u,p=[O[0]+Math.cos(m)*d,O[1]+Math.sin(m)*d];
+  c.save();c.globalAlpha*=f;c.translate(p[0]+dx,p[1]+dy);c.rotate(ro);c.translate(-p[0],-p[1]);c.beginPath();if(r){c.moveTo(O[0]+Math.cos(A)*R0,O[1]+Math.sin(A)*R0);c.lineTo(O[0]+Math.cos(A)*R1,O[1]+Math.sin(A)*R1);c.lineTo(O[0]+Math.cos(B)*R1b,O[1]+Math.sin(B)*R1b);c.lineTo(O[0]+Math.cos(B)*R0b,O[1]+Math.sin(B)*R0b)}else{c.moveTo(O[0],O[1]);c.lineTo(O[0]+Math.cos(A)*R1,O[1]+Math.sin(A)*R1);c.lineTo(O[0]+Math.cos(B)*R1b,O[1]+Math.sin(B)*R1b)}c.closePath();c.clip();c.drawImage(EP,X+X0,G+Y0,LW,LH);c.restore()}};
 }
