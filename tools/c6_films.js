@@ -20,6 +20,9 @@ une("Lx_(3,S6.BRECHE_J())","Object.assign(S6.BRECHE_J(),{xc:653.208,xf:653.208})
 une("  F.s0=plein(","  if(V.l2){F.s0=plein(");une("F.s2=plein(c=>D6.rempFond(c,2));F.t1=plein(c=>D6.brFond(c,1));","F.s2=plein(c=>D6.rempFond(c,2))}");
 for(const n of ['arc','chaine','toits','ruine'])une("  mk('"+n+"',","  if(V."+n+")mk('"+n+"',");for(const n of ['griffe','branche']){const a=src.indexOf("  mk('"+n+"',"),b=src.indexOf('\n',a);src=src.slice(0,a)+(n==='branche'?'}':'')+src.slice(b+1)}
 {const a=src.indexOf('const R6=('),b=src.indexOf('\nreturn{',a);if(a<0||b<0)throw new Error('R6');src=src.slice(0,b)+"\nconst rend=()=>{for(const m of M||[])LB.mem.zero(m.L);for(const L of [...(RV||[]),FU])LB.mem.zero(L);M=DAL=RV=FU=null};\nreturn{rend,"+src.slice(b+8)}
+une('return{H2,ez,S01,nuage','return{LC,H2,ez,S01,nuage');
+// la brèche derrière eux ne bouge presque pas : elle passe par le calque de fond_ (c6_films_prep.js)
+une("()=>P6.breche(c,t*.4,","c=>P6.breche(c,t*.4,",3);une("const abime=(c,n,f,d,t)=>{const q=lieu(n);q.peint(c,f);q.traces(c,d,t)}","const abime=(c,n,f,d,t)=>fond_(c,t,c=>{const q=lieu(n);q.peint(c,()=>f(c));q.traces(c,d,t)})");
 // la rue se cuit maison par maison, une par image
 une("const init=()=>{K6.R.pc6=","const init=function*(){K6.R.pc6=");une("M=[...GA.map((_,i)=>cuit(G,i,1)),...DR.map((_,i)=>cuit(D,i,0))].sort(","const N_=[];for(const [T_,L,g] of [[G,GA,1],[D,DR,0]])for(let i=0;i<L.length;i++){N_.push(cuit(T_,i,g));yield}M=N_.sort(");
 const AST=()=>acorn.parse('(()=>{'+src+'})()',{ecmaVersion:2022}).body[0].expression.callee.body.body,o6=6;
@@ -29,12 +32,12 @@ const filtre=(nom,clefs)=>{for(const st of AST())if(st.type==='VariableDeclarati
 filtre('N',PL);filtre('RESTES',['breche']);filtre('USES',['doyen']);
 // ce que chaque plan demande : écrit ici, avant de secouer l'arbre, pour que rien d'autre ne soit gardé
 const PREP=fs.readFileSync(__dirname+'/c6_films_prep.js','utf8');src+='\n'+PREP;
-const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','PREPARE','DESSINE','SUIVRE','S'],txt);
+const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','PREPARE','DESSINE','SUIVRE','MENU6','S'],txt);
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-x-films.js',`/* ---------- l'intro et la fin, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------
-   Fabriqué par tools/c6_films.js, ne pas retoucher ici. draw(c, n, t, d) : le plan n à t secondes, comme dans la planche ; prepare(n) : cuit d'avance ce que le plan n demande, une étape par yield ; suivre(c, t) : le fond du carton « à suivre ». */
+   Fabriqué par tools/c6_films.js, ne pas retoucher ici. draw(c, n, t, d) : le plan n à t secondes, comme dans la planche ; prepare(n) : cuit d'avance ce que le plan n demande, une étape par yield ; suivre(c, t) : le fond du carton « à suivre » ; menu : le rempart du menu. */
 const FILMS_F=(()=>{const S6={${S6.map(x=>({carcasse:'carcasse:VD.carcasse',VI:'VI:()=>restes6([[VITRAIL_L(),{xf:760}]])[0]',JO:'JO:()=>restes6([[JOUR_L(),{xf:650}]])[0]'})[x]||x).join(',')}};
 `+g.txt+`
-return{prepare:PREPARE,draw:DESSINE,suivre:SUIVRE}})();
+return{prepare:PREPARE,draw:DESSINE,suivre:SUIVRE,menu:MENU6}})();
 `);
 console.log(g.txt.length,S6.join(' '));

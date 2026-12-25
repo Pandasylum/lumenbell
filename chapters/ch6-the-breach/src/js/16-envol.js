@@ -42,7 +42,8 @@ const bras=()=>cale(130,80,25,40,c=>NO.plaques(c,[[-14,-24],[26,-28],[78,-16],[9
 /* la serre ouverte, paume vers nous : quatre doigts et le pouce, chacun fini par une griffe */
 const serre=()=>cale(200,190,100,60,c=>{const D=[[-1.05,44,10],[-.42,58,11.5],[.12,60,12],[.66,50,11]];NO.corne(c,-24,2,2.75,58,9,-.004,.6);for(const [a,l,w] of D){const A=Math.PI/2-a*.95,ca=Math.cos(A),sa=Math.sin(A),p=(k,d)=>[ca*k-sa*d,14+sa*k+ca*d];NO.corne(c,...p(l*.82,0),A+.06,l*1.05,w*.8,a*.004,.62);eclat(c,[p(l*.5,-w),p(l*.94,-w*.8),p(l*1.02,w*.3),p(l*.9,w),p(l*.48,w*.9)],p(l*.72,-w*.2),.42,{ar:1.4});eclat(c,[p(8,-w),p(l*.52,-w*1.08),p(l*.62,w*.2),p(l*.5,w),p(8,w)],p(l*.3,-w*.2),.32,{ar:1.3})}
   eclat(c,[[-30,-14],[-8,-26],[24,-20],[34,6],[20,28],[-12,32],[-32,14]],[-4,-2],.36,{ar:1.5});eclat(c,[[-16,-6],[4,-12],[18,2],[8,18],[-12,16]],[0,2],.2,{ar:1.1})},2.5);
-function init(){if(Q.crane)return;VOL6.init();DN.init();Object.assign(Q,{crane:crane(),arcade:arcade(),mufle:mufle(),crocsH:crocsH(),crocsB:crocsB(),mach:machoire(),poit:poitrail(),ep:epaule(),bras:bras(),serre:serre()})}
+/* seule : la tête sans le corps (menu) */
+function init(seule){if(!Q.crane)Object.assign(Q,{crane:crane(),arcade:arcade(),mufle:mufle(),crocsH:crocsH(),crocsB:crocsB(),mach:machoire()});if(seule||Q.poit)return;VOL6.init();DN.init();Object.assign(Q,{poit:poitrail(),ep:epaule(),bras:bras(),serre:serre()})}
 /* l'aile bat de l'épaule : le bras part, la main suit un temps après */
 const aileF=(c,m,P,t)=>{const a=P.a||0,b=P.a2==null?a:P.a2;NO.aile(c,[40*m,-58],{t:t+(m>0?.3:0),a:lp(-1.02,.06,(a+1)/2),mir:m,k:1.12,ou:1,dech:.3,vn:1,tp:lp(.34,-.3,(b+1)/2),pli:lp(.12,-.1,(b+1)/2),B:[58*m,46]});c.save();c.translate(44*m,-54);c.scale(m*.95,.95);c.rotate(lp(-.75,.1,(a+1)/2));pose(c,DN.Q.racine);c.restore()};
 /* où sont l'épaule, le coude, la serre. Serre levée : le coude passe d'un côté à l'autre par le bras tendu vers nous, et la paume tourne avec lui, sans jamais basculer d'un coup */
@@ -73,4 +74,4 @@ function peint(c,P,t){init();const pr=P.pr||0,a=P.a||0,b=-9*a,K=1+.5*pr,hx=(P.hx
 let tF=null;function draw(c,P,t){if(P.e<=0)return;const n=toile(tF,c);tF=n.canvas;const G=peint(n,P,t),v=cl(P.v==null?1-P.e*1.5:P.v);n.globalCompositeOperation='source-atop';if(v>0){n.fillStyle=`rgba(20,9,46,${.86*v})`;n.fillRect(-400,-400,1800,1400)}
   if(P.g>.2&&P.e>.12){const r=250*G.k*P.g,g=n.createRadialGradient(G.gueule[0],G.gueule[1],4,G.gueule[0],G.gueule[1],r);g.addColorStop(0,`rgba(190,120,255,${.2*P.g})`);g.addColorStop(1,'rgba(120,60,230,0)');n.fillStyle=g;n.fillRect(-400,-400,1800,1400)}
   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=P.al==null?1:P.al;c.drawImage(tF,0,0);c.restore();return G}
-return{draw,init,pointes}})();
+return{draw,init,tete,pointes}})();

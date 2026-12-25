@@ -1,8 +1,10 @@
 /* ================= C6 · décors vivants =================
    Une grande source par lieu, derrière le boss : la lumière sous la porte (I), la lune basse (II), la brèche (III). La lanterne du Veilleur reste la seule lumière chaude.
    Fixe cuit une fois ; en direct : nuages, bannières, pierres, lueurs, poussière. ind : indices de décor, montrés sauf si 0 (docs/decisions/2026-12-22-lore-c6.md § 5) */
-const D6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,tent,eclat,chaine,galon,fen,tic,cale,pose,main}=K6,W=960,H=540,GY=452,AI=216,F={};
-const plein=(f,k)=>LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.500)}),met=(c,L,dx,dy)=>L._r?c.drawImage(L,L._r[0]+(dx||0),L._r[1]+(dy||0),L._r[2],L._r[3]):c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,H);
+const D6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,tent,eclat,chaine,galon,fen,tic,cale,pose,main}=K6,W=960,GY=452,AI=216,F={};
+/* hauteur peinte : 540 ; le menu remonte le décor et demande un sol plus long (haut(600), le temps de cuire ses calques) */
+let H=540;const haut=h=>{if(h)H=h;return H};
+const plein=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.500)});L._h=H;return L},met=(c,L,dx,dy)=>L._r?c.drawImage(L,L._r[0]+(dx||0),L._r[1]+(dy||0),L._r[2],L._r[3]):c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,L._h||H);
 /* un calque presque vide : seule la partie peinte est gardée, à la même finesse (L._r : sa place) */
 const rogne=L=>{const q=8,w=Math.ceil(L.width/q),h=Math.ceil(L.height/q),m=document.createElement('canvas');m.width=w;m.height=h;const x=m.getContext('2d',{willReadFrequently:true});x.drawImage(L,0,0,w,h);const D=x.getImageData(0,0,w,h).data;let a=w,b=h,e=-1,f=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(D[(j*w+i)*4+3]>0){if(i<a)a=i;if(i>e)e=i;if(j<b)b=j;if(j>f)f=j}if(e<0)return L;a=Math.max(0,a-1)*q;b=Math.max(0,b-1)*q;const l=Math.min(L.width,(e+2)*q)-a,z=Math.min(L.height,(f+2)*q)-b,s=L.width/(W+2*AI),R=LB.cacheLayer(l,z,c=>c.drawImage(L,-a,-b),{k:1});R._r=[a/s-AI,b/s,l/s,z/s];LB.mem.zero(L);return R};
 /* ciel peint : dégradé, larges coups de pinceau, étoiles */
@@ -209,4 +211,4 @@ function init(l,av){const ici=n=>!l||l===n;
  if(ici(3)){F.b0=plein(brFond,1);F.b1=plein(ruines);F.b2=plein(brSol)}
  if(l!==1){F.cr=cale(90,70,45,60,creneau);F.po=cale(120,170,60,164,potence);F.cl=cale(60,60,30,12,clocheA);F.ft=cale(180,300,90,220,teteTour);F.fp=cale(230,170,120,90,panRemp);F.fpl=cale(230,170,120,90,c=>voileL(c,panRemp,.6));F.fel=cale(160,120,70,70,c=>voileL(c,escal,.5));F.fe=cale(160,120,70,70,escal)}}
 const vign=(c,a)=>{c.save();c.translate(480,270);c.scale(1.360,1);c.translate(-480,-270);const g=c.createRadialGradient(480,260,210,480,270,560);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()};
-return{brFond,LP,porteFond,rempFond,nuA,nuB,CR,creneau,vol,RAC,FS,chicot,sceau,bornes,orbite,CH,FE,FA,fenP,LA,HO,EC,vign,lavis,vols,DE,init,porte,rempart,breche,dechirure,nuit,poussiere,brume,ciel,sol,mur,maison,rocher,herbe,banniere,lueur,pulse,plein,met,rogne,chem,porteMur,PX,PW,BX,BY,LU,F,W,H,GY,AI}})();
+return{haut,brFond,LP,porteFond,rempFond,nuA,nuB,CR,creneau,vol,RAC,FS,chicot,sceau,bornes,orbite,CH,FE,FA,fenP,LA,HO,EC,vign,lavis,vols,DE,init,porte,rempart,breche,dechirure,nuit,poussiere,brume,ciel,sol,mur,maison,rocher,herbe,banniere,lueur,pulse,plein,met,rogne,chem,porteMur,PX,PW,BX,BY,LU,F,W,H,GY,AI}})();

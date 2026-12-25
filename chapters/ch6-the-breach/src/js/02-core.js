@@ -7,9 +7,9 @@ const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitr
 /* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). color = LB.CH_COL, palette VI du kit validé (11-kit6.js). */
 const CHAPTER={n:6,id:'ch6',
   title:'The Breach',
-  color:'#bb8bff',color2:'#f0e6ff',rgb:'187,139,255',
-  menu:{bg:'#08060f',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
-  trial:{name:()=>_('Trial · TO WRITE','Épreuve · À ÉCRIRE')},
+  color:'#bb8bff',color2:'#e6d2ff',rgb:'187,139,255',
+  menu:{bg:'#08050f',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5,spray:Object.assign({},LB.MENU_T.spray,{col:'#dcc2ff',glow:'0 0 6px 1px rgba(187,139,255,.5)'})}},
+  trial:{name:()=>_('Trial by Shadow',"Épreuve de l'ombre")},
   lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||LB.endSeen(),endSeen:LB.endSeen,
