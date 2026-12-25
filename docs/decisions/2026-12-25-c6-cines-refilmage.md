@@ -25,3 +25,4 @@ Décidé par Kevin le 25 décembre 2026 (« Ok », 17 h 55 UTC). Planche : `docs
 - « ouverture de l'armiure : […] Il a des spamse ? » : un seul geste, ses poings tiennent les deux bords et les écartent. Aucun réglage de combat (spasme, tremblement) dans une cinématique.
 - « les débrits ont l'air tout plat » : blocs découpés dans le haut de la tour, trois faces maçonnées, qui tournent en tombant ; pans épais, cassés le long des joints.
 - Règle : tout objet solide montre son dessus, son côté et sa face à l'ombre, dans la perspective du lieu. Tour des 25 plans fait là-dessus : trou de la porte, pans flottants et montants de la dernière scène épaissis ; plan 13, bras du Roi rattaché à son épaule.
+- Contrôle en mouvement (suites d'images à 24 et 60 par seconde) : cape du Veilleur pendant la chute, bloc qui défonce l'escalier, gravats, lumière et Veilleur au raccord après la chute, lueur dans la main du Roi (plan 13), secousse de la montée adoucie.
