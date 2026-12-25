@@ -267,3 +267,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · Hub et comptine du terrain d'entraînement : même mélodie, le thème du Veilleur (mêmes durées et boucles) · docs/decisions/2026-12-25-theme-veilleur.md
 - 2026-12-25 : C7, voix du Premier (deux phrases, voix n° 1) → docs/decisions/2026-12-25-c7-voix-premier.md
 - 2026-12-25 · C7 : les six fantômes et leurs géants en ombre, l'esprit blanc et les sept couleurs, dessins et mouvements validés · docs/decisions/2026-12-25-c7-fantomes.md
+- 2026-12-25 · C5 : base du chapitre et phase I codées, tour fermée ; écarts à juger · docs/decisions/2026-12-25-c5-p1-code.md

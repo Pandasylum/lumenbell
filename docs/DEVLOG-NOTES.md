@@ -565,3 +565,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre IV : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec le lieu : le réverbère du pont, les stalactites de la voûte, une lame et un disque de lumière. Ce qui casse reste cassé.
 - 25 déc. 2026 · Chapitre IV : la lune reste derrière les nuages.
 - 25 déc. 2026 · Chapitres I à III : quand l'esprit de lumière frappe, il prend appui, avance, plie les genoux et met tout son poids dans le coup, au lieu de basculer d'un bloc.
+- 25 déc. 2026 · Chapitre V (tour encore fermée) : sous la tour, L'Argenté se bat au bâton, à la chaîne et à la cendre, pendant que le géant dort derrière lui ; à chaque rage, la salle se casse et le reste.
