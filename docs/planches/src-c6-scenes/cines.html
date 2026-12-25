@@ -22,7 +22,7 @@ const SON=/*SON*/{};
 const len=i=>avant?F[i].d0:F[i].d;
 const fit=()=>{const r=cv.getBoundingClientRect().width;cv.style.aspectRatio='1199/540';cv.width=Math.round(r*fin);cv.height=Math.round(r*fin*540/1199)};
 const dessine=()=>{const x=cv.getContext('2d'),k=cv.height/540;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(x,cur,t,{lang,avant});$('#ligne div').style.width=100*t/len(cur)+'%';
-  const f=F[cur],key=cur+lang;if(key!==old){old=key;const c=$('#cap'),n=lang==='en'?f.en:f.fr,v=lang==='en'?f.ve:f.v;c.textContent=n;c.style.color=f.carte?'#fff':'';if(v){const i=document.createElement('i');i.textContent=lang==='en'?'\u201c'+v+'\u201d':'« '+v+' »';c.appendChild(i)}}};
+  const f=F[cur],n=lang==='en'?f.en:f.fr,v=lang==='en'?f.ve:f.v,r=avant?{txt:v||n,voix:!!v}:PL.replique(cur,t,lang),key=cur+lang+(r?r.txt:'');if(key!==old){old=key;const c=$('#cap');c.textContent=r&&!r.voix?r.txt:'';c.style.color=f.carte?'#fff':'';if(r&&r.voix&&r.txt){const i=document.createElement('i');i.textContent=lang==='en'?'\u201c'+r.txt+'\u201d':'« '+r.txt+' »';c.appendChild(i)}}};
 /* la musique suit l'image et passe d'un plan à l'autre sans coupure ; au ralenti ou en pause elle se tait */
 const pistes={};for(const n in SON){const a=new Audio(SON[n]);a.preload='auto';pistes[n]=a}
 /* la suite enchaînée suit une seule des deux fins */
