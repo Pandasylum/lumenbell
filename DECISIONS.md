@@ -218,13 +218,13 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 : après l'éveil du géant la grande chaîne est au sol ; l'outro la montre et le dit (« la chaîne gît au sol, ouverte ») · docs/decisions/2026-12-24-c5-chaine-au-sol.md
 - 2026-12-24 · C5 : cinématiques de phase, intro et outro validées, musiques comprises ; références du codage · docs/decisions/2026-12-24-c5-cinematiques-validees.md
 - 2026-12-24 · C5, phase II : les rages arrachent de vrais morceaux du décor, qui ne reviennent pas · docs/decisions/2026-12-24-c5-decor-arrache.md
-- 2026-12-24 · C5 : le boss encaisse chaque contre, plus fort en rage et à l'ultime (proposé) · docs/decisions/2026-12-24-c5-coups-encaisses.md
-- 2026-12-24 · C5 : contres de rage et d'ultime sans la grande foudre, un par rage et par ultime (phase I décidée, II et III à valider) · docs/decisions/2026-12-24-c5-contres-finaux.md
+- 2026-12-24 · C5 : le boss encaisse chaque contre, plus fort en rage et à l'ultime (validé) · docs/decisions/2026-12-24-c5-coups-encaisses.md
+- 2026-12-24 · C5 : contres de rage et d'ultime sans la grande foudre, un par rage et par ultime (validé) · docs/decisions/2026-12-24-c5-contres-finaux.md
 - 2026-12-24 · C5 : les mains du géant ne traversent jamais sa tête, la barre se lève au-dessus de lui · docs/decisions/2026-12-24-c5-mains-tete.md
 - 2026-12-24 · C5 phase III : la partie 2 reprend des sorts de la partie 1, rejoués par la silhouette · docs/decisions/2026-12-24-c5-p3-sorts-repris.md
-- 2026-12-24 · C5 phase III : la lanterne du point faible en fer forgé, argent puis or (proposé) · docs/decisions/2026-12-24-c5-p3-lanterne.md
-- 2026-12-24 · C5 phases II et III : le géant garde son volume pendant ses demi-tours (proposé) · docs/decisions/2026-12-24-c5-demi-tour-geant.md
-- 2026-12-24 · C5 : le décor garde la marque des ultimes (salle brûlée, chambre éclatée), à juger · docs/decisions/2026-12-24-c5-decor-ultimes.md
-- 2026-12-24 · C5 : perspectives, ce qui passe devant et derrière, trois phases contrôlées (à juger) · docs/decisions/2026-12-24-c5-perspectives.md
-- 2026-12-24 · C5 : l'esprit du Veilleur, entier aux ultimes, un bras et son arme aux rages (à valider) · docs/decisions/2026-12-24-c5-contres-esprit.md
-- 2026-12-25 · C5 phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure (à juger) · docs/decisions/2026-12-25-c5-p3-ultime-partie1.md
+- 2026-12-24 · C5 phase III : la lanterne du point faible en fer forgé, argent puis or (validé) · docs/decisions/2026-12-24-c5-p3-lanterne.md
+- 2026-12-24 · C5 phases II et III : le géant garde son volume pendant ses demi-tours (validé) · docs/decisions/2026-12-24-c5-demi-tour-geant.md
+- 2026-12-24 · C5 : le décor garde la marque des ultimes (salle brûlée, chambre éclatée) (validé) · docs/decisions/2026-12-24-c5-decor-ultimes.md
+- 2026-12-24 · C5 : perspectives, ce qui passe devant et derrière, trois phases contrôlées (validé) · docs/decisions/2026-12-24-c5-perspectives.md
+- 2026-12-24 · C5 : l'esprit du Veilleur, entier aux ultimes, un bras et son arme aux rages (validé) · docs/decisions/2026-12-24-c5-contres-esprit.md
+- 2026-12-25 · C5 phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure (validé) · docs/decisions/2026-12-25-c5-p3-ultime-partie1.md

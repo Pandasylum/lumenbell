@@ -1,6 +1,6 @@
 # C5, phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure
 
-Demandé par Kevin le 25 déc. 2026 : « Manque pas un ultime partie 1 P3 ? », « Y a une rage à 5pv et un ultime à 1 comme tout le temps », « Donc ultime - transition - partie 2 faut que ça soit fluide ». La règle (`2026-12-23-c5-p3-pv.md`) le prévoyait, la planche l'avait oublié. **Le dessin est proposé, à juger** ; aucun code du jeu.
+Demandé par Kevin le 25 déc. 2026 : « Manque pas un ultime partie 1 P3 ? », « Y a une rage à 5pv et un ultime à 1 comme tout le temps », « Donc ultime - transition - partie 2 faut que ça soit fluide ». La règle (`2026-12-23-c5-p3-pv.md`) le prévoyait, la planche l'avait oublié. **Validé par Kevin le 25 déc. 2026 (carte « Oui, tout le C5 »)** ; aucun code du jeu.
 
 - Sort, à 1 PV : bloquer, bloquer, sauter, tenir, bloquer. Facile : bloquer, tenir, bloquer. Au dernier coup, pour la première fois, la barre et le bâton tombent ensemble.
 - Point faible : leurs deux armes croisées, où la riposte se loge. Un seul point brillant, rien n'en déborde le long des armes (Kevin, le même jour : « juste laisser le point brillant »).

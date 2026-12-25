@@ -4,7 +4,7 @@ Demande de Kevin (24 déc. 2026, 17 h 38 UTC) : « pour la rage du P2, s'il pren
 
 Décidé : ce que le boss prend est une pièce visible du décor, prise là où elle est ; elle manque ensuite jusqu'à la fin de la phase, cinématique de fin comprise.
 
-Rendu proposé, à juger sur `docs/planches/c5-p2-sorts.html` :
+Validé par Kevin le 25 déc. 2026 (carte « Oui, tout le C5 »), sur `docs/planches/c5-p2-sorts.html` :
 - rage 1 : le bout de la balustrade, trois marches de l'escalier du fond avec leur rampe, puis une dalle du palier (pas de dalle en Facile). Trous et débris restent ;
 - rage 2 (Difficile) : l'escalier du fond, déjà ouvert, s'écroule marche après marche dans le vide ; les deux dernières pendent, tombent sur le palier et rebondissent vers le Veilleur (c'est le coup à bloquer) ;
 - les temps n'ont pas changé.
