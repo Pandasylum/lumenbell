@@ -4,7 +4,7 @@
    Q.L : un état par geste, dans l'ordre {k, g, ti contact, a et b d'un sort à tenir, res 'ok' ou 'rate'}, au format de LB.tenir. */
 const JEU1=(()=>{
   const SORTS={baton:{f:pBaton},chaine:{f:pChaine},vague:{f:pVague,tenir:1},rassemblee:{f:pRass,tenir:1}},NOM={easy:'facile',normal:'normal',hard:'difficile'};
-  let Q=null,der=null,filme=null,pret=false,bul=1,passe=null,passeT=-9;
+  const lit=lecteur();let Q=null,der=null,filme=null,pret=false,bul=1,passe=null,passeT=-9;
   LB.mem.set('p1-passe',{uses:['p1'],free(){LB.mem.zero(passe);passe=null}});
   const plaies=()=>FAITS.rage2?2:FAITS.rage1?1:0,monteP=p=>{p.type=p.type||TYPE.p1[p.id];if(!p.bl){const n=plaies();if(n)p.bl=()=>n}return p};
   function monte(q){ISSUE=q.iss;BRAS=q.bras;q.p=monteP(q.fab());q.C=cadence(q.p);ISSUE={};BRAS=0;
@@ -54,6 +54,7 @@ const JEU1=(()=>{
     avance(){if(Q.C.ouv)pas();else if(gt>=S.suite)tour()},
     /* le Veilleur est tombé : ce qui arrivait sur lui passe, puis le vieil homme se remet en garde */
     meurt(){if(!Q.C.ouv)return;const L=gestes(),en=L.some(x=>x.g!=='tap'&&gt>=x.a&&gt<x.b),n=L.find(x=>!x.res&&x.ti>gt);if(!en&&(!n||n.ti-gt>TPS.repli.marge))lance(repli())},
+    sons(){const f=S.mode==='intro'?'entree':S.mode==='ko'?'fin':null;if(f&&!S.d.trial)return lit(f+S.t0,gt-S.t0,FILM1.SON[f],([n,,v])=>LB.audio.play(n,{vol:v}));if(Q)lit(Q,heure(Q,gt),Q.p.son||[],([k,,v,r])=>son(k,v,r))},
     tenus:()=>gestes().filter(x=>x.g!=='tap'),
     appuie(){if(ouvert()&&S.pl.s==='ready'){perce();return null}const n=gestes().find(x=>!x.res);return n&&n.k==='saut'?'dodge':'block'},
     appuye(){if(S.pl.g==='dodge')S.sautT=gt},

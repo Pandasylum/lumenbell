@@ -105,6 +105,10 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const S4=path.join(ROOT,'chapters/ch4-frostbound/src/js'),N4={};for(const m of rd(path.join(S4,'04-sfx.js')).matchAll(/([A-Za-z0-9]+):\['([a-z0-9-]+)',/g))N4[m[1]]=[m[2]];
   const ph4=k=>fs.readdirSync(S4).filter(f=>f[0]===k).map(f=>[...rd(path.join(S4,f)).matchAll(/(?:\bson\(|\[)'([A-Za-z0-9]+)'\s*(?:,\s*(?:-?[.\d]|'t|1)|\))/g)].map(m=>"['"+m[1]+"']").join('')).join('');
   check('ch4',N4,G('ch4-frostbound'),[['phase1',ph4('2')],['phase2',ph4('3')],['phase3',ph4('4')]]);
+  /* Chapitre V : mêmes règles ; les scènes de phase nomment leurs fichiers (24-p1-films.js), les sorts passent par SFX (25-p1-sons.js) */
+  const S5=path.join(ROOT,'chapters/ch5-ashen-vigil/src/js'),N5={};for(const m of rd(path.join(S5,'04-sfx.js')).matchAll(/([A-Za-z0-9]+):\['([a-z0-9-]+)',/g))N5[m[1]]=[m[2]];
+  const g5=G('ch5-ashen-vigil'),f5=[...rd(path.join(S5,'24-p1-films.js')).matchAll(/const SON_E[1V]=(\[.*?\]\])/g)].flatMap(m=>[...m[1].matchAll(/\['([a-z0-9-]+)'/g)].map(x=>x[1])),s5=[...rd(path.join(S5,'25-p1-sons.js')).matchAll(/\['([a-z]+)',/g)].map(m=>m[1]);
+  check('ch5',N5,g5,[['phase1',s5.map(n=>"['"+n+"']").join('')]]);ok(f5.length>20&&f5.every(n=>['commun','phase1'].includes(g5[n]))&&s5.every(n=>N5[n]),'ch5 src : chaque son de scene et de sort est connu et charge ('+f5.length+' + '+s5.length+')');
   /* Chapitre I : chaque nom des tables de sorts (lancement, geste, elan, impact) est dans SFX */
   const s1=rd(path.join(CH.ch1.src,'04-sfx.js')),noms=[...s1.slice(s1.indexOf('const SPELL_L=')).split('const sfxFire')[0].matchAll(/\['([a-z0-9-]+)'|,'([a-z0-9-]+)'/g)].map(m=>m[1]||m[2]),tab=s1.split('const SFX={')[1].split('\n};')[0],inc=[...new Set(noms)].filter(n=>!tab.includes("'"+n+"':"));
   ok(noms.length>30&&!inc.length,'ch1 src : chaque son des tables de sorts est dans SFX ('+noms.length+(inc.length?', inconnus : '+inc.join(','):'')+')');

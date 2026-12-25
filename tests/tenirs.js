@@ -41,6 +41,11 @@ const LIEN={
       if(S.g){const s=S.g.sc[S.g.sc.length-1];return s&&S.g.etat==='serie'?s.b.map(b=>({q:b,k:b.k,g:g(b.g),s:s.t0+b.t-(b.long||F[b.k]||0),e:s.t0+b.t,fini:fin(b.res)||!!b.tot})):[]}
       const G=S.g3,s=G.sg;return s&&!G.passage?s.beats.map(b=>({q:b,k:b.k,g:g(GEST[b.k]),s:G.t0+(b.from!=null?b.from:b.t-(F[b.k]||0)),e:G.t0+b.t,fini:fin(b.res)||!!b.tot})):[]},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.brise?S.brise.t:null,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
+  ch5:`(()=>{${MUET}LB.scene.joue=()=>false;return{
+    neuf(ph,dk){commence(dk,true);combat()},
+    pas(){gt+=1/60;avance(1/60)},
+    coups(){const Q=COMBAT[1].Q;return Q&&Q.C.ouv?Q.L.filter(x=>x.k!=='rien').map(x=>({q:x,k:x.g==='hold'?(Q.rage?Q.p.id:'vague'):x.k,g:{hold:'tenir',rel:'lacher'}[x.g]||'tap',s:x.ti,e:x.b||x.ti,fini:!!x.res})):[]},
+    bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   modele:`(()=>{${MUET}LB.scene.joue=()=>false;return{
     neuf(ph,dk){S=neuf(dk,1);LB.menu.hide();LB.card.hide();entre(Math.floor(ph));combat()},
     pas(){gt+=1/60;avance(1/60)},
@@ -53,6 +58,7 @@ const CHAPITRES={
   ch2:{phases:[2,1,3,3.2],tenirs:{2:{wail:d},1:{wave:d,lame:d},3:{beam:d,wall:d,giant:d,kwave:d},3.2:{lbeam:d,moon:d,burst:d,reform:d,trap:d,gulf:d,implode:d,wheel:d}}},
   ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
+  ch5:{phases:[1],tenirs:{1:{vague:d,rage1:d}}},   // phases II et III : à ajouter quand leurs planches seront codées
   modele:{phases:[1,2,3],tenirs:{1:{},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}}
 };
 /* ---------- ce qui est attendu d'un tenir, façon par façon ---------- */

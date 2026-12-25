@@ -39,7 +39,7 @@ function tour(){const n=LB.rageState.check(S,seuils(),true),C=COUPS[S.ph];
   if(n||S.rageNext){const r=n||S.rageNext;S.rageNext=0;crie(C.rages[r-1],LB.rageState.dur(r));return}
   lance({n:C.serie[S.dk],pas:C.pas},false)}
 function crie(o,d){S.cri={t0:gt,fin:gt+d,o};son('rage');TF.rage();secousse(FORT.rage)}
-function lance(o,rage){const C=COUPS[S.ph];let t=gt+C.annonce;son('annonce');
+function lance(o,rage){const C=COUPS[S.ph];let t=gt+C.annonce;son('elan');
   S.serie={t0:gt,rage,rate:false,ok:0,parf:0,coups:Array.from({length:o.n},(_,i)=>{const h=C.tenus[i],a=h&&i?t+Math.max(0,G.ecart-o.pas):t,b=h?a+h.d[S.dk]:a;t=b+o.pas;return h?{g:h.vortex?'rel':'hold',ti:a,a,b,autour:h.autour,vortex:h.vortex,res:null}:{g:'tap',ti:a,res:null}})}}
 const tenus=()=>S.serie?S.serie.coups.filter(x=>x.g!=='tap'):[];
 function tient(){const x=S.serie.coups.find(x=>!x.res);for(const y of dome(x,tenus()))if(y.res==='ok'){LB.hero.stopped(S.pl,y.vortex?'release':true);son('arret')}else{rate(y);if(!S.serie)return}}
@@ -49,7 +49,7 @@ function juge(x){const s=S.serie,p=S.pl;
   else rate(x)}
 function rate(x){const s=S.serie,y=s.coups[s.coups.indexOf(x)+1];x.res='rate';s.rate=true;blesse(y?y.ti-gt:99,x.g==='tap'?'tap':'hold')}
 function riposte(s){const [hit,fin]=G.contre[s.rage?'rage':'simple'];S.contre={t0:gt,hit,fin,rage:s.rage,n:LB.hitDmg(1,LB.perfSeries(s.coups.filter(x=>x.g==='tap').length,s.parf)),fait:false};son('riposte');LB.feats.unlock('k-riposte')}
-function porte(k){k.fait=true;S.coup={t:gt,rage:k.rage};son(k.rage?'foudre':'impact');secousse(FORT.contre);TF.coup(BX,HY-120,LB.motion.reduced());if(frappe(k.n)){son('chute');secousse(FORT.fin)}else S.coup.rage=k.rage}
+function porte(k){k.fait=true;S.coup={t:gt,rage:k.rage};son(k.rage?'lourd':'impact');secousse(FORT.contre);TF.coup(BX,HY-120,LB.motion.reduced());if(frappe(k.n)){son('poing');secousse(FORT.fin)}else S.coup.rage=k.rage}
 function pas(){
   const k=S.contre,s=S.serie;
   if(k){if(!k.fait&&gt-k.t0>=k.hit)porte(k);if(gt-k.t0>=k.fin){S.contre=null;S.suite=Math.max(gt,k.t0+k.hit+LB.recup('ok'))}return}

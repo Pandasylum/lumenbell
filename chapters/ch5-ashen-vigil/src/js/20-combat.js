@@ -3,6 +3,7 @@
      debut()     la phase commence (ou recommence) ; prepare() : ses dessins se cuisent, une seule fois ;
      avance(dt)  un pas de jeu, en mode 'play' ; meurt(dt) : la même chose une fois le Veilleur tombé (facultatif) ;
      tenus()     les sorts à tenir en cours (LB.tenir) ; appuie() : rend le geste de l'appui, 'block' ou 'dodge', ou rien s'il s'en charge ;
+     sons()      ses bruits, à chaque pas, scènes comprises (facultatif) ;
      peint(c,t)  toute l'image ; marques() : les gestes à venir, pour la frise ; cible() : le point du boss que visent les éclats ;
      film        {entree, fin} : durées de ses deux scènes (s) }.
    Phase I : 23-p1-jeu.js. Phases II et III : 40-gris.js, en attendant leurs planches. */
@@ -18,7 +19,7 @@ function meurt(){S.mode='dead';S.t0=gt;S.serie=null;LB.feats.lost(CHAPTER.n,S.ph
 function tombe(){S.mode='ko';S.t0=gt;S.serie=null;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 /* le dôme : levé quand le bouton est gardé et que le prochain geste se tient. Rend les sorts tenus qui viennent de finir (LB.tenir) */
 function dome(suivant,L){if(S.held&&suivant&&suivant.g!=='tap'&&gt>=suivant.a-TPS.tenir)LB.tenir.leve(S.dome,gt);const R=LB.tenir.pas(S.dome,L,gt);if(S.held&&S.dome.brise===gt)S.held=false;return R}
-function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,K=COMBAT[S.ph];
+function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,K=COMBAT[S.ph];if(K.sons)K.sons();
   if(S.mode==='intro'){if(S.d.trial||e>=K.film.entree)carteEntree();return}
   if(S.mode==='dead'){if(K.meurt)K.meurt(dt);if(e>=TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){if(e>=(S.d.trial?Math.min(LB.scene.chute(),K.film.fin):K.film.fin))cartePhase();return}
