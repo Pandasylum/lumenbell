@@ -23,6 +23,7 @@ src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.vo
 // comme au combat : les vrais contreforts du rempart
 une('F.q1=plein(c=>D6.porteFond(c,1))','F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})');
 const LIEU_DE={7:'porte',8:'rempart1',9:'rempart1B',10:'rempart2',12:'dalle',13:'dalle',14:'breche'},US_DE={7:['doyen'],8:['roi1'],9:['roi1B'],10:['roi2'],11:['selle'],12:['terre'],13:['terre','mons'],14:['doyen','terre','mons2']};
+une("lanternCol:'#ffe066'",'lanternCol:LB.BRAND.lantern',6);
 /* ---- secoue l'arbre : une déclaration reste si son nom est cité par ce qui reste (prudent : un homonyme garde tout) ---- */
 const directs=n=>{const L=[];for(const st of n.type==='Program'||n.type==='BlockStatement'?n.body:n.type==='ForStatement'?[n.init]:/^For(Of|In)/.test(n.type)?[n.left]:[])if(st){if(st.type==='VariableDeclaration')L.push(...st.declarations.flatMap(d=>noms(d.id)));else if(st.type==='FunctionDeclaration')L.push(st.id.name)}return L};
 const ids=(n,o,out)=>{if(!n||typeof n.type!=='string')return;if(n.type==='Identifier'){out.add(n.name);return}

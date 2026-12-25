@@ -4,7 +4,7 @@
    passages[i] : entre la partie i+1 et la suivante (S.sc.q = 'passage1'… est aussi la clé de son texte) ; mêmes champs, tue négatif : secondes laissées au contre avant la première image. fondu : la dernière image du combat s'efface sur la scène.
    La musique (musique-s-pNin, musique-s-pNout, musique-s-pNmid1…) part avec la scène et baisse d'elle-même sous les phrases. */
 const SC={1:{entree:{n:6,d:9.4,dit:[[2.1,5.1],[5.6,8.3]],sons:[['doyen1',2.1],['doyen2',5.6]]},
-  fin:{n:7,d:17.65,tue:3.12,de:5.3,dit:[[8.2,10.1]],sons:[['doyen3',7.85],['lourd',12.42,1],['fracas',12.47,.85]]}}};
+  fin:{n:7,d:17.65,tue:3.12,de:5.3,dit:[[8.2,10.1]],sons:[['doyen3',8.2],['lourd',12.42,1],['fracas',12.47,.85]]}}};
 const LEG={y:496,corps:23,ligne:29,large:620,fondu:.25,haut:96,ombre:.72};
 /* la scène en cours : q entree ou fin ; t secondes de son plan */
 const scene6=()=>S.sc.X,tScene=()=>gt-S.sc.t0;
