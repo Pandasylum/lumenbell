@@ -2059,6 +2059,34 @@ BL.fente=(c,L,w,un)=>{const q=rn(Math.round(Math.abs(L[0][0]*13+L[0][1]*7+L[1][0
 BL.sillon=(c,L,w,k)=>{const n=L.length-1,z=i=>w*Math.pow(Math.sin(Math.PI*(.08+.84*i/n)),.8)*(i%2?1.15:.85),f=(a,b,dx,col)=>poly(c,L.map((p,i)=>[p[0]-z(i)*a+dx,p[1]]).concat(L.map((p,i)=>[p[0]+z(i)*b+dx,p[1]+.8]).reverse()),col),A=L[0],Z=L[n],g=c.createLinearGradient(...A,...Z);for(const [u,v,a] of [[0,.2,0],[.3,.4,.8],[.55,.56,1],[.8,.36,.7],[1,.2,0]])g.addColorStop(u,T('lum',v+.12*k,a));f(1.3,1.3,0,T('ombre',.01));f(.35,.95,.3,g)};
 BL.arbre=(c,x,y,a,l,w,o)=>{o=o||{};const q=rn(Math.round(Math.abs(x*17+y*31+l*7))+(o.s||1)),go=(x,y,a,l,w,g)=>{const n=Math.max(3,Math.round(l/9)),P=[[x,y]];let A=a;for(let i=0;i<n;i++){A=a+(q()-.5)*1.1;const d=l/n*(.5+q());x+=Math.cos(A)*d;y+=Math.sin(A)*d;P.push([x,y])}if(g){const i=n>4?2:1,s=q()<.5?-1:1;go(...P[i],a+s*(.5+.5*q()),l*(.25+.2*q()),w*.55,0)}BL.fente(c,P,w,1)};go(x,y,a,l*.86,w,o.g==null?2:o.g)}}
 
+/* ================= Un seul homme, du Doyen au Monstre =================
+   Ses blessures de la phase I restent sur le Roi, dès sa naissance (règle des blessures : celles d'une phase restent aux suivantes).
+   - visage : le front, l'arcade et la joue du Doyen, au même endroit (VH.marques) ; la nuit les a recousues, la première rage les rouvre ;
+   - bras proche : le bandage dépasse de l'avant-bras de fer ;
+   - épaulière proche : la lame du bas a été forgée sur une plaie, une moitié manque et la bure du Doyen en sort ;
+   - cape : déchirée derrière cette épaule, là où la robe l'était.
+   Chargé après blessures.js. Branché dans vharos.js et monstre.js par memoire6.py, sans toucher aux sources des boss. */
+{const {T,poly,ligne,piece,galon,rn,lp}=K6,
+/* bande le long d'un tracé, qui s'amincit aux deux bouts ; k largeur, d décalage */
+fus=(c,L,w,k,d,col)=>{const n=L.length-1,A=[],Z=[];L.forEach((p,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,z=w*k*Math.sin(Math.PI*(.1+.82*i/n));A.push([p[0]-(b[1]-a[1])/l*z+d,p[1]+(b[0]-a[0])/l*z]);Z.unshift([p[0]+(b[1]-a[1])/l*z+d,p[1]-(b[0]-a[0])/l*z])});poly(c,A.concat(Z),col)},
+/* les coupures du Doyen, au même endroit que VH.marques : [tracé, largeur] */
+PL=[[[[-3,-58],[-5,-53],[-6,-49],[-9,-45]],1.35],[[[-8,-45],[-5.6,-43.2],[-3,-40]],1],[[[-14.6,-26.6],[-12,-24.9],[-10.9,-22.4],[-8.6,-21],[-7,-17.4]],1.05]];
+BL.memoire={
+ /* bl 0 : refermées sur la nuit, la chair encore rouge autour ; 1 et plus : rouvertes, elle luit au fond */
+ visage(c,t,st,bl){const v=st>1?-.12:0,bat=.5+.5*Math.sin(t*2.4);
+  c.fillStyle='rgba(44,16,54,.3)';c.beginPath();c.ellipse(-9,-29,7.4,2.6,-.1,0,Math.PI*2);c.fill();
+  for(const [L,w] of PL){const W=w*(bl?1.25:1);fus(c,L,W,2.2,.2,'rgba(92,26,48,.34)');fus(c,L,W,1.5,.6,T('peau',.9+v,.75));fus(c,L,W,1.2,0,'#3a1322');fus(c,L,W,.82,-.1,'#7d2c40');fus(c,L,W,.5,.25,T('ombre',.06));if(bl)fus(c,L,W,.36,.3,T('lum',.42+.16*bat))}},
+ /* entre le poing et l'avant-bras de fer : deux tours de lin salis, et le bout qui pend. k : 0 armure close, 1 ouverte (il s'est défait) */
+ bandage(c,E,H,a,t,k){c.save();c.translate(H[0],H[1]);c.rotate(a);const s=1.15+.25*k;for(const [x,g,v] of [[4.6,9.4,.44],[.4,10.2,.52]]){piece(c,`M${x-3} ${-g*s}Q${x+1.6} 0 ${x-1} ${g*s}L${x+4} ${g*s*.94}Q${x+6.6} 0 ${x+2.6} ${-g*s*.95}Z`,v-.12*k,{r:'lin',w:1.3,n:3,t:.4,e:.8});ligne(c,[[x,-g*s*.7],[x+3.4,0],[x+1.4,g*s*.7]],T('lin',v-.26,.8),.9)}c.restore();
+  const b=[-Math.sin(a),Math.cos(a)],d=b[1]/Math.sqrt(b[1]*b[1]+.05)/* le bout pend toujours du bas du poignet, sans sauter quand le bras se retourne */;ET.lambeau(c,H[0]+Math.cos(a)*3+b[0]*d*8*s,H[1]+Math.sin(a)*3+b[1]*d*8*s,25+13*k,6.4,.1+.1*Math.sin(t*1.7),t,{r:'lin',v:.5-.14*k,s:11,feu:k?1:0})},
+ /* la lame du bas, côté dos, a cédé : tranche visible, et la bure prise dessous */
+ lame(c,v){ET.lambeau(c,14,27,46,19,-.2,0,{s:9,v:.46});ET.lambeau(c,3,32,27,11,.08,0,{s:4,v:.38});
+  const B=[[2,24],[-1,30],[4,34],[0,39],[3,46]],w=25,y=30;piece(c,`M${-w} ${y-14}Q-12 ${y-8} 2 24L-1 30L4 34L0 39L3 46L0 ${y+18}L${-w*.6} ${y+9}L${-w-1} ${y+1}Z`,v-.16,{t:.6,w:2.6});galon(c,[[-w+1,y-4],[-12,y+1],[-1,y+3.4]],1.5,.42);
+  for(let i=0;i<B.length-1;i++){const A=B[i],Z=B[i+1];poly(c,[A,Z,[Z[0]+3,Z[1]+1.4],[A[0]+3,A[1]+1.4]],T('acier',i%2?.16:.4));ligne(c,[A,Z],T('acier',.82,.8),.9)}},
+ /* cape : ce qui manque au bord du dehors, langue x, à la hauteur u */
+ mord(x,u,W){const d=(a,m,b,k)=>u<=a||u>=b?0:W*k*(u<m?Math.pow((u-a)/(m-a),1.6):Math.pow((b-u)/(b-m),.7));return x===40?Math.max(d(.3,.5,.74,1.5),d(.12,.24,.33,.5)):x===24?d(.46,.62,.8,1.15):0}};
+}
+
 /* Vêtements du Doyen : manches en cloche, étoffe qui se déchire pour de vrai.
    Règle : une déchirure part d'un bord et change la silhouette, on voit ce qu'il y a dessous. Jamais une forme fermée posée au milieu d'un pan. */
 const ET=(()=>{const {T,piece,cale,pose,bz,etoffe,galon,osP,cl,lp,rn,lg,poly,ligne,brise}=K6;
@@ -2193,7 +2221,7 @@ function visage(c,t,o){const st=o.st||0,L=Q['t'+st];pose(c,L);const k=o.clos!=nu
   if(!o.lum||k<=.15)ligne(c,[[-15,-34.600],[-10,-36.800*k+(1-k)*-33],[-4.500,-34]],T('peau',.02),1.5);
   if(st===2){const ou=o.oe==null?1:o.oe;oeil(c,14,-38,.86,ou*cligne(t,3.7,2),-.7+.5*Math.sin(t*.9),.3*Math.sin(t*1.3),-.1)}
   barbe(c,t,o.mu||0,o.lb,o.br);
-  if(o.cour)pose(c,o.bl?Q['cour'+Math.min(2,+o.bl)]:Q.cour,1,-48,-.06);if(o.bl){fis(c,[[-13,-56],[-9,-50],[-12,-45]],1.200,.9);fis(c,[[-6,-20],[-2,-24],[2,-20]],1,.7)}}
+  if(st&&o.cour)BL.memoire.visage(c,t,st,+o.bl||0);if(o.cour)pose(c,o.bl?Q['cour'+Math.min(2,+o.bl)]:Q.cour,1,-48,-.06);if(o.bl){}}
 
 /* ---------- P1 : le Doyen ---------- */
 /* les pièces de ses vêtements sont dans etoffes.js ; 0 entier, 1 et 2 après les rages */
@@ -2265,7 +2293,7 @@ const mordue=(c,v)=>{const n=7,I=MOR.slice(0,n).map(([x,y],i)=>[x+5.500-(i>4?1:0
   c.save();c.clip(sh);for(const [A,M,Z,w] of [[[4,-26],[22,-20],[34,4],1.500],[[4,-14],[20,-10],[30,12],1.400],[[10,-2],[20,2],[26,14],1.200]]){c.strokeStyle=T('ombre',.62,.9);c.lineWidth=w*.8;c.beginPath();c.moveTo(A[0]-.8,A[1]-1.600);c.quadraticCurveTo(M[0]-.8,M[1]-1.600,Z[0]-.8,Z[1]-1.600);c.stroke();c.strokeStyle=T('ombre',.1);c.lineWidth=w*3;c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...M,...Z);c.stroke()}c.fillStyle=g;c.fill(sh);c.restore();c.fillStyle=T('ombre',.04);c.save();c.translate(1.200,-.8);c.fill(sh);c.restore();c.restore();
   for(let i=0;i<n-1;i++){const A=MOR[i],B=MOR[i+1],d=I[i+1],e=I[i],up=Math.abs(B[0]-A[0])>Math.abs(B[1]-A[1]);poly(c,[A,B,d,e],T('acier',up?v+.3:v-.12));poly(c,[[lp(A[0],e[0],.6),lp(A[1],e[1],.6)],[lp(B[0],d[0],.6),lp(B[1],d[1],.6)],d,e],T('lum',.3,.6));brise(c,[A,B],T('acier',up?1:.7,.95),1.200)}
   BL.arbre(c,4,-15,2.900,34,2.600);BL.arbre(c,12,1,2.700,24,2.200,{g:1})};
-const epaule=(far,bl)=>cale(120,130,60,90,c=>{const v=far?.36:.54,o={far,t:.6};for(let i=2;i>=1;i--){const y=i*15,w=33-i*4;piece(c,`M${-w} ${y-14}Q0 ${y-4} ${w} ${y-16}L${w+2} ${y+3}L${w*.4} ${y+11}L0 ${y+18}L${-w*.6} ${y+9}Z`,v-.08*i,{...o,w:2.600});galon(c,[[-w+1,y-4],[0,y+5],[w+1,y-6]],1.500,far?.26:.42)}
+const epaule=(far,bl)=>cale(120,170,60,90,c=>{const v=far?.36:.54,o={far,t:.6};for(let i=2;i>=1;i--){if(i>1&&!far){BL.memoire.lame(c,v);continue}const y=i*15,w=33-i*4;piece(c,`M${-w} ${y-14}Q0 ${y-4} ${w} ${y-16}L${w+2} ${y+3}L${w*.4} ${y+11}L0 ${y+18}L${-w*.6} ${y+9}Z`,v-.08*i,{...o,w:2.600});galon(c,[[-w+1,y-4],[0,y+5],[w+1,y-6]],1.500,far?.26:.42)}
   if(!(bl>=1))piece(c,'M8 -8Q30 -24 34 -78Q44 -40 36 -4Z',v-.02,{...o,w:3});if(!bl)piece(c,'M-14 -10Q4 -34 6 -62Q18 -32 18 -4Z',v+.02,{...o,w:3});else{piece(c,'M-14 -10Q-3 -26 1 -43L6 -40L12 -44Q18 -28 18 -4Z',v+.02,{...o,w:3});BL.coupe(c,6.500,-43,-1.450,5.600,.4,{r:'acier',ec:2,k:.42})}
   piece(c,'M-37 2Q-40 -24 -16 -32Q14 -38 32 -20Q42 -8 38 6Q12 16 -12 12Q-30 10 -37 2Z',v+.02,{...o,w:5,n:6});fen(c,[[-26,4],[-20,-14],[-6,-28]],1.900);fen(c,[[8,8],[12,-10],[10,-32]],1.900);galon(c,[[-36,2],[-12,11],[12,12],[37,4]],2.400,far?.3:.52);if(bl>=1)mordue(c,v);else if(bl){/* phase II : la petite pointe cassée, le dôme fêlé */BL.arbre(c,5,-31,1.500,44,1.700);BL.arbre(c,-4,-29,2.600,28,1.500,{g:1})}},2.2);
 /* haut col de fer, derrière la tête */const colH=()=>cale(140,120,70,335,c=>{for(const [d,v] of [['M20 -240Q56 -254 62 -312Q40 -290 22 -286Z',.26],['M-26 -240Q-52 -252 -56 -288Q-38 -276 -24 -272Z',.34],['M-26 -242Q-30 -280 -14 -300Q0 -290 6 -296Q26 -300 40 -326Q42 -270 34 -240Z',.3]])piece(c,d,v,{w:4});for(const L of [[[24,-246],[36,-280],[39,-318]],[[4,-250],[8,-276],[8,-294]],[[-16,-250],[-18,-276],[-14,-296]]])fen(c,L,2);galon(c,[[40,-324],[26,-300],[6,-295]],1.600,.4)},2.2);
@@ -2277,9 +2305,9 @@ const osB=far=>cale(120,60,24,30,c=>{const v=far?.4:.55;piece(c,'M-8 -14Q26 -21 
 const os=(c,L,A,Z,w)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1]);pose(c,L,A[0],A[1],Math.atan2(Z[1]-A[1],Z[0]-A[0]),l/62,w||1)};
 /* l'épaulière suit le bras : ses lames restent dans l'axe, le bras en sort toujours. r : angle du bras au repos */const suit=(S,E,r)=>{const a=Math.atan2(E[1]-S[1],E[0]-S[0])-r,d=Math.atan2(Math.sin(a),Math.cos(a));return Math.max(-.85,Math.min(.85,d*.62))};
 /* cape : longues langues d'étoffe noires, bord violet */
-const LANG=[[-10,-244,120,-6,30,.2,0],[24,-246,168,-46,32,.26,1.2],[40,-244,186,-104,28,.34,2.1],[44,-240,190,-168,22,.3,3.3],[10,-244,96,8,34,.16,5]];
+const LANG=[[-10,-244,120,-6,30,.2,0],[24,-246,168,-46,32,.26,1.2],[40,-244,186,-104,28,.34,2.1],[44,-240,146,-196,22,.3,3.3],[10,-244,96,8,34,.16,5]];
 function cape(c,t,am){for(const [x,y,X,Y,w,v,p] of LANG){const s=Math.sin(t*1.2+p)*am,q=Math.sin(t*1.8+p*1.7)*am,L=[[x,y],[lp(x,X,.4),lp(y,Y,.1)+s*5],[lp(x,X,.72)+q*6,lp(y,Y,.6)+s*12],[X+q*13,Y+s*15]],N=16,A=[],Z=[],M=[];
-    for(let i=0;i<=N;i++){const u=i/N,a=bz(L,u),b=bz(L,Math.min(1,u+.02)),d=bz(L,Math.max(0,u-.02)),l=Math.hypot(b[0]-d[0],b[1]-d[1])||1,nx=-(b[1]-d[1])/l,ny=(b[0]-d[0])/l,W=w*(.7+.5*Math.sin(Math.PI*u))*Math.pow(1-u,.6),e=i%3===1&&u>.3?-7*u:0;A.push([a[0]+nx*(W+e),a[1]+ny*(W+e)]);Z.push([a[0]-nx*(W-e),a[1]-ny*(W-e)]);M.push([a[0]-nx*W*.3,a[1]-ny*W*.3])}
+    for(let i=0;i<=N;i++){const u=i/N,a=bz(L,u),b=bz(L,Math.min(1,u+.02)),d=bz(L,Math.max(0,u-.02)),l=Math.hypot(b[0]-d[0],b[1]-d[1])||1,nx=-(b[1]-d[1])/l,ny=(b[0]-d[0])/l,W=w*(.7+.5*Math.sin(Math.PI*u))*Math.pow(1-u,.6),e=i%3===1&&u>.3?-7*u:0;A.push([a[0]+nx*(W+e),a[1]+ny*(W+e)]);{const m=BL.memoire.mord(x,u,W);Z.push([a[0]-nx*(W-e-m),a[1]-ny*(W-e-m)])}M.push([a[0]-nx*W*.3,a[1]-ny*W*.3])}
     const g=c.createLinearGradient(x,y,X,Y);g.addColorStop(0,T('etole',v*.5));g.addColorStop(.6,T('etole',v));g.addColorStop(1,T('ombre',v+.1));c.fillStyle=g;c.beginPath();A.concat(Z.slice().reverse()).forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.fill();c.fillStyle=T('etole',v+.24,.6);c.beginPath();Z.concat(M.slice().reverse()).forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.fill();
     for(const f of [.25,.6]){const Pp=M.map((m,i)=>[lp(m[0],A[i][0],f),lp(m[1],A[i][1],f)]).slice(1,13);ligne(c,Pp,T('ombre',.03,.6),3);ligne(c,Pp.map(z=>[z[0]-2,z[1]-1]),T('etole',v+.36,.45),1.100)}brise(c,Z,T('etole',.86,.7),1.300)}}
 /* pierres soulevées : av devant ou derrière */
@@ -2316,7 +2344,7 @@ function roi(c,x,y,t,o){o=o||{};/* blessé : il flotte plus bas, penché, la tê
   if(o.av)o.av(c,H2,E2);if(o.dev)brasL();/* bras proche : la chaîne au poing, l'anneau au nom effacé au bout */
   const S=[50+8*k,-230+b],H=o.h||rp.h,E=pliM(S,H,46*al,48*al,o.pli==null?-1:o.pli),a=Math.atan2(H[1]-E[1],H[0]-E[0]);os(c,Q.osA,S,E,1.300);
   const ch=o.chaine==null?1:o.chaine;if(!o.sansC&&ch>0){c.save();c.globalAlpha=ch;const w=Math.sin(t*1.100)*7,cx=H[0]+Math.cos(a)*12,cy=H[1]+Math.sin(a)*12,fy=-py-4,n=Math.max(4,Math.round((fy-cy+42)/11.5)),L=[[cx,cy],[cx+2,lp(cy,fy,.5)],[cx+w*.6-4,fy+4],[cx-52+w,fy]];chaine(c,L,7.400,n,.46);CH6.anneau(c,cx-64+w,fy+1,13,.04*Math.sin(t*1.100),{k:.36});c.restore()}
-  poing(c,H[0],H[1],a,1,{v:.54,m:k>.5?'acier':'peau',k:1.150+.3*k,G:5+8*k});os(c,Q.osB,E,H);
+  poing(c,H[0],H[1],a,1,{v:.54,m:k>.5?'acier':'peau',k:1.150+.3*k,G:5+8*k});BL.memoire.bandage(c,E,H,a,t,k);os(c,Q.osB,E,H);
   /* chaîne enroulée à l'avant-bras */if(!o.sansC)CH6.bras(c,E,H,a);
   pose(c,o.bl?Q.epA:Q.ep,54+11*k,-236+b,.16+.2*k*(1-(o.geste||0))+suit(S,E,1.050),1);
   c.translate(0,-py);if(k)pierres(c,t,k,true);
@@ -2518,7 +2546,7 @@ function lie(c,x,y,t,s,B,bl){const q=VH.Q,b=Math.sin(t*1.250)*1.600,tire=tic(t,7
   {const n=rot([-14,-98]);c.save();c.translate(...n);c.rotate(d*.6+.03*Math.sin(t*.8));VH.visage(c,t,{st:2,mu:1,lum:1,cour:1,lb:.62,clos:0,bl:2});c.restore()}
   const S=rot([10,-80]),E=coude(S,h,50,56,-1),a=Math.atan2(h[1]-E[1],h[0]-E[0]),D=[(B[0]-x)/s,(B[1]-y)/s],G=[h[0]-6,h[1]+2],my=14*(1-tire);
   chaine(c,[G,[lp(G[0],D[0],.35),lp(G[1],D[1],.35)+my],[lp(G[0],D[0],.7),lp(G[1],D[1],.7)+my],D],7,Math.max(5,Math.round(Math.hypot(D[0]-G[0],D[1]-G[1])/11)),.5);
-  VH.os(c,q.osA,S,E);poing(c,h[0],h[1],a,1,{v:.54,m:'acier',k:1.200,G:9});VH.os(c,q.osB,E,h);{const p=rot([9,-88]);pose(c,bl?q.epB:q.epA,p[0],p[1],.12,.8);}c.restore()}
+  VH.os(c,q.osA,S,E);poing(c,h[0],h[1],a,1,{v:.54,m:'acier',k:1.200,G:9});BL.memoire.bandage(c,E,h,a,t,1);VH.os(c,q.osB,E,h);{const p=rot([9,-88]);pose(c,bl?q.epB:q.epA,p[0],p[1],.12,.8);}c.restore()}
 /* ================= à terre ================= */
 function buste(c,t,b,o){const q=VH.Q;c.save();c.translate(0,150);pose(c,q.colH,0,b);pose(c,q.ep2B,-52,-236+b,-.22);c.fillStyle=T('ombre',.03);c.beginPath();c.ellipse(0,-198+b,38,56,0,0,TAU);c.fill();c.fillStyle=T('lum',.14);c.beginPath();c.ellipse(0,-198+b,26,48,0,0,TAU);c.fill();lueur(c,0,-200+b,60,.7);
   for(let i=0;i<3;i++)tent(c,-10+i*10,-148+b,-1.570+.1*(i-1),94,8,{t,amp:.24,ph:i*1.700,curl:.25*(i%2?1:-1),v:.4,suc:i%2?1:-1,min:3,eff:.35});oeil(c,-1,-206+b,1.350,cligne(t,6.1,.5),-.8,.2*Math.sin(t),.1);
@@ -2556,7 +2584,7 @@ const corneC=(P,W,v)=>c=>{piece(c,tr(cont(P,W,12)),v,{r:'obs',w:5,n:5,t:.3,ar:1,
 /* n : cornes cassées (0, 1, 2). On voit la coupe, l'anneau et la moelle */
 const cornes=n=>cale(130,130,40,130,c=>{if(n>0){corneC([[20,-44],[41,-51],[52,-66]],[10,9.4,8],.34)(c);coupe(c,52.500,-67,-.95,8.200,.34,{ec:1.700,k:.56});arbre(c,49,-62,2.400,30,2.600,{g:1})}else corneC([[20,-44],[56,-66],[51,-114]],[10,7.500,.6],.34)(c);
   if(n>1){corneC([[2,-58],[-8,-70],[-13,-82]],[10,9.200,7.800],.42)(c);coupe(c,-13.500,-83,-2,8,.42,{ec:1.900,k:.52,s:8});arbre(c,-12,-78,1.100,24,2.500,{g:1})}else corneC([[2,-58],[-17,-88],[3,-122]],[10,7.500,.6],.42)(c)},3);
-const epo=(far,bl)=>cale(170,170,80,120,c=>{const v=far?.28:.38;for(const q of far?[[-10,-24,-2.050,76,15,.16],[-34,-10,-2.700,54,13,.2]]:[[6,-28,-1.100,86,16,.18],[34,-14,-.5,62,14,-.2]]){if(bl&&!far)continue;corne(c,...q,v)};c.save();c.scale(1.360,1.360);pose(c,far?VH.Q.ep2B:VH.Q.epB);if(bl&&far){arbre(c,-34,-16,.7,50,3.600);arbre(c,14,-26,1.900,34,3)}else if(far){fis(c,[[-30,-14],[-16,-8],[-20,4],[-6,12],[-10,26]],far?.5:1);if(!far)fis(c,[[-16,-8],[-4,-16],[2,-28]],1.400)}c.restore();if(!far)corne(c,-26,-40,-1.900,40,11,.1,v)},2.2);
+const epo=(far,bl)=>cale(170,230,80,120,c=>{const v=far?.28:.38;for(const q of far?[[-10,-24,-2.050,76,15,.16],[-34,-10,-2.700,54,13,.2]]:[[6,-28,-1.100,86,16,.18],[34,-14,-.5,62,14,-.2]]){if(bl&&!far)continue;corne(c,...q,v)};c.save();c.scale(1.360,1.360);pose(c,far?VH.Q.ep2B:VH.Q.epB);if(bl&&far){arbre(c,-34,-16,.7,50,3.600);arbre(c,14,-26,1.900,34,3)}else if(far){fis(c,[[-30,-14],[-16,-8],[-20,4],[-6,12],[-10,26]],far?.5:1);if(!far)fis(c,[[-16,-8],[-4,-16],[2,-28]],1.400)}c.restore();if(!far)corne(c,-26,-40,-1.900,40,11,.1,v)},2.2);
 /* plaies ouvertes : flanc de Vharos en selle (cote), cuisse du Colosse (cuis), et la grande, côté armure arrachée (torx) */
 const cote=()=>breche([90,90,45,45],[[-9,-16],[-1,-12],[6,-19],[12,-8],[9,0],[13,10],[4,12],[1,20],[-7,13],[-6,3],[-12,-4]],{m:[1,1],ep:3,r:'acier',v:.2,R:20,gl:.3,fibres:3,s:4,cotes:[[[[-6,-14],[2,0],[-4,14]],1.800],[[[5,-14],[10,0],[4,14]],1.700]],fi:[[-11,-4,-2.700,18,2.400],[12,10,.9,18,2.200]]});
 const cuis=()=>breche([110,130,55,65],[[-11,-37],[2,-33],[11,-17],[15,3],[10,23],[2,38],[-7,26],[-14,8],[-17,-14]],{chair:1,m:[-1,2],ep:6,r:'chair',v:.4,R:30,fibres:6,s:9,fi:[[14,3,-.2,20,3],[-15,10,2.500,22,3]]});
@@ -3227,7 +3255,7 @@ const geo=(P,t)=>{const b=2.9*Math.sin(t*1.7)+.7*Math.sin(t*3.4+.6)/* son souffl
   return{b,py,al,air,desc,tw,S1,S2,H1,H2:H2_,B,loin:B(...H2_),pr:B(...H1),coeur:B(-2,-204),tete:B(-10,-270),sol:[P.x,GY]}};
 /* cape : les langues de VH, que la vitesse couche */
 function cape(c,t,w,am,bl,P_){P_=P_||{};for(const [i_,[x,y,X0,Y0,wd,v,p]] of VH.LANG.entries()){if(bl>1&&i_===1)continue;const Wm=.62*Math.tanh(Math.abs(w)*1.25)/* une étoffe lourde : elle se soulève, elle ne claque pas à l'horizontale */,X=lp(X0,x+Math.sign(w||1)*(190+20*p),Wm)*(bl&&i_===2?.62:1),Y=lp(Y0+(P_.dy||0),y-10+p*24,Wm),s=Math.sin(t*(1.2+3*Math.abs(w))+p)*am,q=Math.sin(t*(1.8+4*Math.abs(w))+p*1.7)*am,L=[[x,y],[lp(x,X,.4),lp(y,Y,.1)+s*5],[lp(x,X,.72)+q*6,lp(y,Y,.6)+s*12],[X+q*13,Y+s*15]],N=16,A=[],Z=[],M=[];
-    for(let i=0;i<=N;i++){const u=i/N,a=bz(L,u),b=bz(L,Math.min(1,u+.02)),d=bz(L,Math.max(0,u-.02)),l=Math.hypot(b[0]-d[0],b[1]-d[1])||1,nx=-(b[1]-d[1])/l,ny=(b[0]-d[0])/l,W=wd*(.7+.5*Math.sin(PI*u))*Math.pow(1-u,.6),e=i%3===1&&u>.3?-7*u:0;A.push([a[0]+nx*(W+e),a[1]+ny*(W+e)]);Z.push([a[0]-nx*(W-e),a[1]-ny*(W-e)]);M.push([a[0]-nx*W*.3,a[1]-ny*W*.3])}
+    for(let i=0;i<=N;i++){const u=i/N,a=bz(L,u),b=bz(L,Math.min(1,u+.02)),d=bz(L,Math.max(0,u-.02)),l=Math.hypot(b[0]-d[0],b[1]-d[1])||1,nx=-(b[1]-d[1])/l,ny=(b[0]-d[0])/l,W=wd*(.7+.5*Math.sin(PI*u))*Math.pow(1-u,.6),e=i%3===1&&u>.3?-7*u:0;A.push([a[0]+nx*(W+e),a[1]+ny*(W+e)]);{const m=BL.memoire.mord(x,u,W);Z.push([a[0]-nx*(W-e-m),a[1]-ny*(W-e-m)])}M.push([a[0]-nx*W*.3,a[1]-ny*W*.3])}
     poly(c,A.concat(Z.slice().reverse()),lg(c,x,y,X,Y,[[0,T('etole',v*.5)],[.6,T('etole',v)],[1,T('ombre',v+.1)]]));poly(c,Z.concat(M.slice().reverse()),T('etole',v+.24,.6));
     for(const f of [.25,.6]){const Pp=M.map((m,i)=>[lp(m[0],A[i][0],f),lp(m[1],A[i][1],f)]).slice(1,13);ligne(c,Pp,T('ombre',.03,.6),3);ligne(c,Pp.map(z=>[z[0]-2,z[1]-1]),T('etole',v+.36,.45),1.1)}brise(c,Z,T('etole',.86,.7),1.3)}}
 function draw(c,P,t,o){o=o||{};const G=geo(P,t),k=P.ouv,bl=o.bl||0,{b,al}=G,V=VH.Q;if(P.al<=0)return G;const M0=c.getTransform();c.save();c.globalAlpha*=P.al;c.translate(P.x,GY);
@@ -3256,7 +3284,7 @@ function draw(c,P,t,o){o=o||{};const G=geo(P,t),k=P.ouv,bl=o.bl||0,{b,al}=G,V=VH
     const S=G.S1,H=G.H1,E=coudeB(S,H,46*al,48*al,1),a=Math.atan2(H[1]-E[1],H[0]-E[0]);VH.os(c,V.osA,S,E,1.3);
    const avB=()=>{
     if(P.ch>.3){const g1=c.globalAlpha;c.globalAlpha=g1*S01(P.ch,.3,.4);const fy=-G.py-4,u=(x,y)=>{const q=[x*Math.cos(P.rot)+(y-HP)*Math.sin(P.rot),HP-x*Math.sin(P.rot)+(y-HP)*Math.cos(P.rot)];return q},m=[H[0]+Math.cos(a)*12,H[1]+Math.sin(a)*12],w=Math.sin(t*1.1)*7-(P.tn||0)/* la chaîne qui pend traîne derrière la main */,mx=m[0]*Math.cos(P.rot)-(m[1]-HP)*Math.sin(P.rot),my=HP+m[0]*Math.sin(P.rot)+(m[1]-HP)*Math.cos(P.rot),long=Math.min(1,(fy-my)/160),L=long>.99&&fy-my>190?[m,u(mx+3,my+60),u(mx+w*.6,my+120),u(mx+w,my+178)]:[m,u(mx+2,lp(my,fy,.5)),u(mx+w*.6-4,fy+4),u(mx-52+w,fy)],n=Math.max(4,Math.round((long>.99&&fy-my>190?178:fy-my+42)/11.5));chaine(c,L,7.4,n,.46);const e=L[3];VH.anneau(c,e[0]-10,e[1]-1,13,.12*Math.sin(t*1.1)-P.rot);c.globalAlpha=g1}
-    if(o.main===1)main(c,H[0],H[1],a+(P.a1||0),1,{v:.54,m:k>.5?'acier':'peau',k:1.15+.3*k,L:1.15+.45*k,G:5+8*k,f:P.f1==null?.3:P.f1,e:.7,t});else poing(c,H[0],H[1],a,1,{v:.54,m:k>.5?'acier':'peau',k:1.15+.3*k,G:5+8*k});VH.os(c,V.osB,E,H);
+    if(o.main===1)main(c,H[0],H[1],a+(P.a1||0),1,{v:.54,m:k>.5?'acier':'peau',k:1.15+.3*k,L:1.15+.45*k,G:5+8*k,f:P.f1==null?.3:P.f1,e:.7,t});else poing(c,H[0],H[1],a,1,{v:.54,m:k>.5?'acier':'peau',k:1.15+.3*k,G:5+8*k});BL.memoire.bandage(c,E,H,a,t,k);VH.os(c,V.osB,E,H);
     if(!o.sansB)CH6.bras(c,E,H,a);};
     const r1=9*k/Math.hypot(E[0]-S[0],E[1]-S[1]);const epB=()=>pose(c,Q.ep[bl],S[0]+4+3*k-(E[0]-S[0])*r1,S[1]-6+6*(P.im||0)-(E[1]-S[1])*r1,.16+.2*k+VH.suit(S,E,1.05)+.022*so,1);
     /* main haute ou devant la poitrine : l'avant-bras passe devant l'épaulière ; bras pendant : elle le couvre */const dv=Math.max(S01(S[1]-H[1],6,26),S01(S[0]-H[0],14,26));if(dv<1)avB();epB();if(dv>0){const g0=c.globalAlpha;c.globalAlpha=g0*dv;avB();c.globalAlpha=g0}});
