@@ -189,5 +189,3 @@ const BRECHE_E=()=>{const GE=gesteE([[-1.5,{}],[-.95,{hx:20,hy:-116,sa:-1.9,le:-
  return{...B,G,geste:GE,fin:2.8,fond(c,d,X){B.fond.call(this,c,d,X);if(d>-1.6)G.sol(c,d);if(d<-.05)G.dessine(c,d,X)},
  dev(c,d,X){if(d>=-.05)G.dessine(c,d,X);G.poudre(c,d);const P=G.LP(d),C=[D6.BX,D6.BY],k0=S01(d,-.04,.1)*(1-S01(d,.55,.2));/* sa lanterne tient la brèche ouverte */if(k0>0){c.save();c.globalCompositeOperation='screen';lueur(c,P[0],P[1],190,k0,'255,206,120');for(let i=0;i<11;i++)rai(c,P,i/11*TAU+d*.7,220+160*H2(i,1561),4,24,.5*k0);c.restore()}
   sillageE(c,G.LP,d,.86,1.14,36);B.dev.call(this,c,d,X);const q=d-1.02;if(q>0&&q<.4){const k=1-q/.4;c.save();c.globalCompositeOperation='screen';for(const a of [-PI/2,PI/2]){rai(c,C,a,420*ez(cl(q/.08)),26*k,5,k,'255,208,122');rai(c,C,a,360*ez(cl(q/.08)),9*k,2,k,'255,252,236')}lueur(c,C[0],C[1],150*k,k,'255,240,200');c.restore();}}}};
-/* un plan qui commence plus tard : la même suite, ouverte sur sa fin */
-const depuis=(p,t0,o)=>Object.assign(p,{t0},o);
