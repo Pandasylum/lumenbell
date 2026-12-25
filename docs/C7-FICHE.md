@@ -217,6 +217,7 @@ Quatre points à garder pour ce jour-là :
 - Il a un vrai esprit, vivant et blanc, plus grand et plus calme que le nôtre, avec les mêmes gestes. Les six autres n'avaient qu'une ombre. « On comprendra pourquoi c'était le plus fort » : c'est le seul qui n'a pas cédé.
 - L'esprit se lève à la première rage. L'Umbryn remonte la chaîne et le noircit peu à peu. L'esprit frappe malgré le Premier, qui essaie de le retenir.
 - Contre : les deux esprits se heurtent, le nôtre arrache l'ombre du sien. On le libère, on ne le détruit pas.
+- **Sa voix [DÉCIDÉ, 25 déc.]** : deux phrases dans tout le chapitre, voix n° 1 (grave, lente, éraillée). Au début de la phase II, quand il se lève : « Je ne tiens plus… Approche. » (il nous teste). Au septième coup, couché sur notre dalle : « Tu dois tenir. » Le reste du temps, il se tait. Voir `docs/decisions/2026-12-25-c7-voix-premier.md`.
 
 ### Ses sorts
 
