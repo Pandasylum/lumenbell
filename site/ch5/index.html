@@ -118,7 +118,7 @@ canvas.mscene{object-fit:cover;object-position:50% 100%}
 </main>
 
 <script src="../sons.js"></script>
-<script>window.LB_PACKS=["commun", "intro", "menu", "outro", "phase1"];
+<script>window.LB_PACKS=["commun", "intro", "menu", "outro", "phase1", "phase2"];
 
 (()=>{
 'use strict';
@@ -5410,7 +5410,7 @@ const SONS5={
 const CONTRE5={bras:o=>[[o.ts+.5,'embrase',.8],[o.hit+.02,'roche']],chaine:o=>[[o.ts+.3,'chaine'],[o.hit-.1,'lancechaine'],[o.hit+.05,'verre']],cendre:o=>[[o.ts+.35,'embrase'],[o.hit+.06,'verre'],[o.hit+.6,'braises']]};
 function sonsDe(p){const L=[],un=(q,d,to)=>{const f=(SONS5['p'+S.ph]||SONS5)[q.id];if(f)for(const s of f(q))if(present(s[0])&&s[0]<to)L.push([s[0]+d,...s.slice(1)])};
   if(p.sorts){p.sorts.forEach(({q,D},i)=>un(q,D,i<p.sorts.length-1?q.ouv.to:LOIN));for(const b of p.beats)if(b.prot)L.push([b.t-1.2,'roche',.7],[b.t-.32,'poing',.8])}else un(p,0,LOIN);
-  const o=p.ouv;if(o){L.push([o.tc-.02,'avale',.7]);if(o.faux)L.push([o.op-.3,'avale',.7,1.15]);if(o.gros)L.push(...CONTRE5[o.fin](o))}return L.sort((a,b)=>a[0]-b[0])}
+  const o=p.ouv;if(o){L.push([o.tc-.02,'avale',.7]);if(o.faux||o.op2)L.push([(o.op2||o.op)-.3,'avale',.7,1.15]);if(o.gros)L.push(...CONTRE5[o.fin](o))}return L.sort((a,b)=>a[0]-b[0])}
 const GT=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,piece,croute,etoffe,galon,nappe,depot,volume,lanterne,chaine}=K5,{cale,calc,pose,pl,fen,clou,ecailles,PRISE,jambe}=DZ,PI=Math.PI,W0=[6,-186],ez=u=>{u=cl(u);return u*u*(3-2*u)},os=DV.os,an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),ec=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),Q={},P2=d=>new Path2D(d);
 const C1=[[-26,-160],[-74,-98],[-72,0]],C2=[[46,-160],[84,-90],[106,0]];
 const REPOS={gc:0,gl:0,lame:0, x:610,Y:458,s:.9,dy:0,rot:0,bas:0,tx:0,ty:0,tr:-.04,ax:0,ay:0,ar:0,bx:0,by:0,br:0,gx:70,gy:-208,ba:.6,pg:62,prise:1,nx:150,ny:-150,na:0,nf:.5,ne:.5,n1:81,n2:52,ns:-1,bd:0,fx:-184,fy:-146,fa:-.16,ff:.72,fe:.25,f1:87,f2:73,fs:1,fd:0,fl:0,fp:0, deux:0,p2:128,u:0,oeil:1,eff:0,ec:0,
@@ -6080,6 +6080,21 @@ const DEF2={ph:'p2',
   PHASES[2]=Object.assign(P,{uses:['jeu','p2'],debut(){LOT2={};AV.porte(2); d0.call(P)},
   entree:()=>GRIS(2,170,190).entree(),sortie:()=>GRIS(2,170,190).sortie()})}
 
+Object.assign(SFX,{barre:['lancer',.7,.62],dalle:['poing-sol',.95,.86],racle:['trainee-eau',.6,.7],talon:['pas-colosse',.9,.9],pas2:['pas-colosse',.45,1],fer:['chaine-c1',.45,.8],
+  arrache2:['roche-arrache',.9,.8],bloc:['chute-bloc',.9,.9],ecroule:['pont-brise',.9,.85],vole:['grand-elan',.6,.8],tonnerre:['tonnerre',.8,1.05],tole:['fracas-c1',.8,1],pluieverre:['pluie-verre',.9,1],lumiere:['tour-lumiere',.7,1]});
+const PILON2=b=>[[b.c-AVD-.2,'barre',.9,.95],[b.c-AVD-.02,'dalle'],[b.c-AVD+.06,'vague',.9,1.1]],coup2=(b,v,r)=>[b.t-.22,'barre',v||1,r];
+SONS5.p2={
+  barre:p=>{const [a,b]=p.beats;return[...PILON2(a),coup2(b,.9,1.08)]},
+  ras:p=>{const [a,f,b]=p.beats;return[[a.t-.65,'barre'],[a.t-.49,'dalle',.8],[a.t-.36,'racle'],[f.t-.02,'fer'],[f.t,'pas2',.8],coup2(b)]},
+  pas:p=>{const [a,b,s]=p.beats;return[[a.t-.42,'pas2'],[a.t-.2,'barre',.8,1.15],[b.t-.4,'pas2'],coup2(b,.9),[s.t-.55,'talon'],[s.t-.5,'fissure']]},
+  traine:p=>{const [a,b]=p.beats;return[[1.15,'racle',.9],[1.9,'souffle'],[a.c-.12,'vague',.8,1.1],[a.t+.8,'renvoi'],[a.t+RV.H,'impact',.8],coup2(b)]},
+  relais:p=>{const [a,b,s,d]=p.beats;return[coup2(a),[b.t-.75,'souffle',.7],[b.t-.5,'renvoi',.6],[s.t-.62,'barre'],[s.t-.47,'dalle',.8],[s.t-.34,'racle'],[d.t-.75,'souffle',.7],[d.t-.5,'renvoi',.6]]},
+  rage1:p=>{const [a,b,s,h,d]=p.beats;return[[1.18,'dalle'],[2.2,'gronde',.7],[2.53,'arrache2'],[a.t-.32,'vole'],[a.t-.02,'bloc',.8],[4.58,'arrache2',1,1.1],[b.t-.3,'vole',1,1.1],[b.t-.02,'bloc',.8,1.1],...(present(s.t)?[[s.t-1.24,'arrache2',1,.85],[s.t-.42,'bloc'],[s.t-.38,'fissure'],[h.c-.6,'vague'],coup2(d,1,.94)]:[])]},
+  rage2:p=>{const [a,b,h,s,d]=p.beats;return[[1.78,'barre'],[1.98,'dalle'],[2.1,'ecroule'],[2.5,'gronde'],[2.4,'vague',.6],[4.3,'fissure',.8],[b.t-.52,'bloc'],[b.t-.02,'bloc',.8,1.1],[h.c-1,'vague',1,.85],[h.c-.05,'gronde',.8],[s.t-1.2,'vague',.6],coup2(d,1,.94)]},
+  ultime:p=>{const [a,b,s,h,d]=p.beats;return[[1.72,'fer'],[1.75,'pas2'],coup2(a,1.1,.9),coup2(b,1,1),[s.t-.72,'barre',1.1,.9],[s.t-.52,'dalle'],[s.t-.46,'fissure'],...(present(h.t)?[...PILON2(h),coup2(d,1.1,.86)]:[])]}};
+Object.assign(CONTRE5,{barre:o=>[[o.ts+.3,'verre',.8],[o.ts+ORA.coup,'tonnerre'],[o.hit,'tole'],[o.hit+.4,'dalle'],[o.hit+.42,'arrache2'],[o.hit+.9,'braises']],
+  eboulis:o=>[[o.ts+.36,'fissure'],[o.ts+.4,'gronde'],[o.hit+.02,'bloc'],[o.hit+.13,'bloc',.7,1.15],[o.hit+.27,'tole',.8],[o.hit+.42,'dalle']],
+  verriere:o=>[[o.ts+.2,'lumiere'],[o.ts+.6,'verre',.7],[o.hit,'pluieverre'],[o.hit+.03,'tole',.7],[o.hit+.36,'verre'],[o.hit+.4,'arrache2',.7]]});
 const GRIS=(()=>{const TG={pas:.9,annonce:1.5,vol:.8,contre:[.55,1.1],entree:2.6,ko:2.4},NB={easy:2,normal:3,hard:4},BX=712;
   const bloc=(c,l,h,t)=>{c.save();c.translate(BX,HY);LB.da.poly(c,[[-l/2,0],[-l*.42,-h],[l*.36,-h],[l/2,0]],t?'#8b95a8':'#4a5468');LB.da.poly(c,[[-l*.24,-h*.8],[-l*.04,-h*.8],[-l*.04,-h*.78],[-l*.24,-h*.78]],'#dfe5f0');c.restore()};
   const fini=(x)=>x.res;

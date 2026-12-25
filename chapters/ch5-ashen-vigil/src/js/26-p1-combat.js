@@ -25,4 +25,4 @@ const SONS5={
 const CONTRE5={bras:o=>[[o.ts+.5,'embrase',.8],[o.hit+.02,'roche']],chaine:o=>[[o.ts+.3,'chaine'],[o.hit-.1,'lancechaine'],[o.hit+.05,'verre']],cendre:o=>[[o.ts+.35,'embrase'],[o.hit+.06,'verre'],[o.hit+.6,'braises']]};
 function sonsDe(p){const L=[],un=(q,d,to)=>{const f=(SONS5['p'+S.ph]||SONS5)[q.id];if(f)for(const s of f(q))if(present(s[0])&&s[0]<to)L.push([s[0]+d,...s.slice(1)])};
   if(p.sorts){p.sorts.forEach(({q,D},i)=>un(q,D,i<p.sorts.length-1?q.ouv.to:LOIN));for(const b of p.beats)if(b.prot)L.push([b.t-1.2,'roche',.7],[b.t-.32,'poing',.8])}else un(p,0,LOIN);
-  const o=p.ouv;if(o){L.push([o.tc-.02,'avale',.7]);if(o.faux)L.push([o.op-.3,'avale',.7,1.15]);if(o.gros)L.push(...CONTRE5[o.fin](o))}return L.sort((a,b)=>a[0]-b[0])}
+  const o=p.ouv;if(o){L.push([o.tc-.02,'avale',.7]);if(o.faux||o.op2)L.push([(o.op2||o.op)-.3,'avale',.7,1.15]);if(o.gros)L.push(...CONTRE5[o.fin](o))}return L.sort((a,b)=>a[0]-b[0])}
