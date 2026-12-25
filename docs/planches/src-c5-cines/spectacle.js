@@ -16,18 +16,13 @@ const noirceur=(c,n,H,col)=>{if(n<.01)return;const M=c.getTransform(),z=Math.hyp
 const ondeCendre=(c,x,y,d,k,seed,dv)=>{if(d<0||d>1.8)return;const bas=[0,7,2,9,4,8];for(let i=0;i<6;i++)for(const s of [-1,1]){const j=(i+(s>0?3:0))%6;if(dv)CD.bouffee(c,x+s*(70+i*104),y+13+bas[j],d-i*.075,86,17*k*(1-i*.09),seed+40+i*2+(s>0?1:0),{dur:.95,n:9,vx:s*120});else CD.bouffee(c,x+s*(46+i*92),y-20+bas[j],d-i*.065,100,64*k*(1-i*.1),seed+i*2+(s>0?1:0),{dur:1.1,n:17,vx:s*110})}
   if(!dv)for(let i=0;i<2;i++)LB.fx.onde(c,x,y,60+760*(1-Math.pow(1-cl((d-i*.09)/.7),2)),10+50*cl((d-i*.09)/.7),cl((d-i*.09)/.7),12-4*i,['#77808c','#eef1f2'],i*2)};
 const pluie=(c,T,L,t0,a,b)=>{for(const [d0,x,z,s] of L){const d=T-t0-d0;if(d>0&&d<.8)roc(c,x,-90+1500*d*d,z,d*2.4+s,s,.0)}};
-/* le dernier contre : e, secondes depuis le coup ; q, où il porte ; corps(c), celui qui le prend */
-const dernierCoup=(c,e,q,corps,L)=>{if(e>1.9||e<-1.5)return;large(c,()=>{FD.charge(c,e+1.5,L||[HX+48,HY-142],1.5);FD.foudre(c,e+1.5,1.5,q,1,HY+4)});
-  /* son corps, noir dans le blanc, puis suivi dans l'orage */if(e>=0&&e<1.75){c.save();c.globalAlpha=1-S01(e,1.3,.45);contreJour(c,lp(.97,.1,S01(e,.12,.3)),1-S01(e,.7,.6),corps);c.restore()}
-  if(e>=0&&e<.24){LB.fx.lames(c,q[0],q[1],20+60*e,170,15,.4,17*(1-e/.24),OR3);LB.fx.etoile(c,q[0],q[1],72*(1-e/.24),6,.3,'#fffaf0',.34)}};
-/* ce qui fume encore après le coup */
-const fume=(c,q,d,D)=>{if(d<0||d>D)return;const a=1-ez(d/D);for(let i=0;i<14;i++){const u=(d*.7+i/14)%1;c.fillStyle='rgba(176,170,164,'+.3*a*Math.sin(PI*u)+')';c.beginPath();c.ellipse(q[0]+(H2(i,3)-.5)*90+20*u,q[1]-10-110*u,9+20*u,8+15*u,0,0,TAU);c.fill()}for(let i=0;i<26;i++){const u=(d*1.1+H2(i,6))%1;c.fillStyle='rgba(255,'+(200-70*u|0)+',110,'+a*(1-u)+')';c.beginPath();c.arc(q[0]+(H2(i,7)-.5)*130+22*u,q[1]+(H2(i,8)-.4)*90-60*u,2.6*(1-u*.5),0,TAU);c.fill()}};
 /* le Veilleur est poussé : il glisse, les pieds dans la cendre */
 const pousse=(E,L)=>{const p=E.p,m0=p.mil,dx=T=>{let x=0;for(const [t0,k,d] of L)x-=k*ez(S01(T,t0,d||.4));return x};E.dx=dx;p.sansV=1;p.mil=(c,t,X)=>{if(m0)m0.call(p,c,t,X);const x=dx(E.T);for(const [t0,k] of L)CD.bouffee(c,HX+x+34,HY+5,E.T-t0-.04,30+k*1.6,12+k*.4,61,{dur:.9,n:9,vx:-40});c.save();c.translate(x,0);dessVeilleur(c,t,p,X);c.restore()}};
-const geste=t=>({k:'tenir',rel:1,from:1e9,t:t-RV.H});
-/* le géant prend un coup : k force, d âge */
-/* les scènes ont leurs propres chocs, validés : ceux des sorts ne s'y ajoutent pas */CHOCS.on=0;
-const encaisse=(P,d,k)=>{if(d<0||d>2.4)return P;const a=d<.1?1-Math.pow(1-d/.1,3):Math.exp(-(d-.1)*2.6),b=Math.sin(Math.min(d,1.2)*9)*Math.exp(-d*3.2);return Object.assign({},P,{rot:P.rot+k*(.13*a+.05*b),dy:P.dy+k*30*a,bas:Math.min(.6,P.bas+k*.16*a),tr:P.tr-k*(.3*a-.14*b),ty:P.ty+k*8*a,ax:P.ax-k*9*a,by:P.by-k*10*a,br:P.br-k*.14*a,eff:Math.min(1,(P.eff||0)+k*a)})};
+/* le dernier contre de chaque phase est celui de la planche des sorts, joué tel quel : le plan de l'ultime, de son point faible jusqu'à la pose où la fin commence.
+   coup : instant du choc dans le film ; dure : ce qui en est montré ensuite ; dec : ce que cela ajoute, toute la suite de la scène garde sa propre horloge */
+const ultimeDe=(E,U,r,coup,dure,dec)=>{E.av={fin:coup+dure,dec:dec||0,joue:(c,T,amb)=>r(c,U,U.ouv.hit+T-coup,amb)};E.p.chocs=[];E.p.beats=[]};
+/* les plans d'un même combat se connaissent : ce qui est tombé avant est encore là */
+const combat=(...L)=>{const lot={};for(const p of L){p.lot=lot;lot[p.id]=p}return L[L.length-1]};
 /* la cendre qu'un corps secoue : des flocons qui se détachent et tombent, jamais un ruban posé sur lui */
 let EFFR=0;{const c0=D5.coulee;D5.coulee=(c,x,y,h,t,p,s)=>{if(!EFFR)return c0(c,x,y,h,t,p,s);s=s||1;const G=[],n=Math.round(9*Math.min(3,s)+1);for(let i=0;i<n;i++){const u=(t*(.75+.3*H2(i,71))+H2(i,72)+p*.37)%1,d=u*.95,Y=y-44+14*H2(i,73)+560*d*d;if(Y>y+h)continue;G.push([x+(H2(i,74)-.5)*46+(H2(i,75)-.5)*70*d,Y,(1.3+2.2*H2(i,76))*Math.min(1,s)*(1-u*.45),i+t*5])}CD.grains(c,G,.92,.95)}}
 /* un choc en l'air, sur un corps : la poussière part de tous côtés, puis retombe. Aucune base plate */
@@ -36,11 +31,11 @@ const nuee=(c,x,y,d,r,seed,dur)=>{const D=dur||1.1,u=d/D;if(u<=0||u>=1)return;co
 const plans=E=>{if(E.pl)return;E.pl=1;const p=E.p,s0=p.sol,v0=p.dev,W={};const X0=(o,X)=>W[o[0]]||(E.T<o[0]?0:W[o[0]]=typeof o[1]==='function'?o[1](X):o[1]);
   p.sol=(c,t,X)=>{if(s0)s0.call(p,c,t,X);const T=E.T;POUS.ici=1;for(const [a,n,g,z] of E.pous||[])poussiere(c,T,a,n,g,z);POUS.ici=0;for(const o of E.ondes||[])ondeCendre(c,X0(o,X),HY+5,T-o[0],o[2],o[3],0);for(const [a,f] of E.tas||[])if(T-a>=1.15)f(c,T-a)};
   p.dev=(c,t,X)=>{const T=E.T;EFFR=1;v0.call(p,c,t,X);EFFR=0;for(const [a,f] of E.tas||[])if(T>=a&&T-a<1.15)f(c,T-a);for(const o of E.ondes||[])ondeCendre(c,X0(o,X),HY+5,T-o[0],o[2],o[3],1)}};
-function rendreFilm(c,E,T,amb){FILM5=1;plans(E);const vo=E.r===rendre3?58:-34;POUS.y=vo;POUS.l=408-vo;POUS.ici=0;E.T=T;const t=E.tf(T),p=E.p,gr=E.gr?E.gr(T):0,[sx,sy]=secoue(T,E.SEC||[]);c.save();c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);if(E.cj){const q=E.cj(T);CJ=q}
+function rendreFilm(c,E,T,amb){if(E.av){if(T<E.av.fin)return E.av.joue(c,T,amb);T-=E.av.dec}FILM5=1;plans(E);const vo=E.r===rendre3?58:-34;POUS.y=vo;POUS.l=408-vo;POUS.ici=0;E.T=T;const t=E.tf(T),p=E.p,gr=E.gr?E.gr(T):0,[sx,sy]=secoue(T,E.SEC||[]);c.save();c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);if(E.cj){const q=E.cj(T);CJ=q}
   E.r(c,p,t,amb);CJ=null;
   if(gr>.1)for(let i=0;i<30;i++){const x=60+i*33+9*H2(i,5),y=HY-14+50*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],T5('pierre',.8))}
   if(E.nuit)noirceur(c,E.nuit(T),E.trous(T,t,c));if(E.apres)E.apres(c,T,t,amb);c.restore();
-  if(E.pres){const q=E.cam(T);c.save();c.translate(q[1],q[2]);const k=Math.pow(q[0],.35)/q[0];c.scale(k,k);c.translate(-480,-270);E.pres(c,T);c.restore()}FILM5=0;POUS.y=70;POUS.l=310;POUS.ici=1}
+  if(E.pres){const q=E.cam(T+(E.av?E.av.dec:0));c.save();c.translate(q[1],q[2]);const k=Math.pow(q[0],.35)/q[0];c.scale(k,k);c.translate(-480,-270);E.pres(c,T);c.restore()}FILM5=0;POUS.y=70;POUS.l=310;POUS.ici=1}
 const T5=T;
 
 /* ---------- Phase I, entrée ---------- la crypte est noire. Il se lève, et quand son bâton touche la dalle, sa lanterne découvre ce qu'il garde */
@@ -89,49 +84,43 @@ const sEntree3=()=>{const p=pEntree3(),E={p,r:rendre3,len:12.9,sec:[],tf:temps([
 const SON_E3=[['souffle-c1',3.2,.4],['grondement',5.3,.7],['pas-colosse',6.75,.7],['impact-lourd-c1',E3F-.03,1],['tour-lumiere',E3F,.7],['grondement-c1',E3F+.05,.7]];
 
 /* ---------- Phase II, fin ---------- la foudre le prend dans le dos, au-dessus de son ami. Il veut se relever ; son genou fend la salle. Puis il n'y a plus qu'une petite lanterne qui monte */
-const F2C=1.7,F2G=7.4,CAM_F2=[[0,1,480,270],[1.6,1.16,660,290],[1.7,1.5,760,280],[1.88,1.48,760,280],[1.96,1.04,540,280],[3.4,1.5,790,300],[5.4,1.36,720,240],[6.6,1.3,680,230],[7.36,1.44,720,300],[7.52,1,480,270],[8.6,1.06,560,290],[10.4,1.62,860,340],[13.45,1.6,850,310],/* le Veilleur les regarde, et ne lève plus rien */[13.46,2.1,215,365],[14.65,2.2,215,360],[14.66,1.22,760,250],[17.2,1.16,760,250],[19.2,1.0,480,270]];
-const sFin2=()=>{const p=pFin2b(),CPT=-1.2,E={p,r:rendre2,len:19.4,sec:[],tf:temps([[0,-2.9],[F2C,CPT],[1.88,CPT+.01],[3.1,0],[5.6,2.45],[6.6,2.92],[7.15,3.2],[F2G,3.3],[7.55,3.31],[9.6,5.2],[14.66,10.13],[19.0,13.1]]),SEC:[[F2C,24],[F2C+.16,14],[F2C+.6,6],[F2G,26],[F2G+.15,15],[F2G+.55,7]],cam:t=>cadre(CAM_F2,t),gr:T=>1.7*S01(T,5.4,.8)*(1-S01(T,F2G,.1))};
-  const f0=p.f;p.f=Object.assign(t=>encaisse(f0(t),t-CPT,1.05),{pas:f0.pas});p.beats=[geste(CPT)];p.sec=[];p.len=16;pousse(E,[[F2G+.14,34]]);
-  const dosQ=()=>E.q||(E.q=GT.geo(f0(CPT),0,barreDe(p,CPT)).dos.slice()),monte=T=>ez(S01(T,14.4,3.0));
+const F2C=1.7,F2G=7.4,CAM_F2=[[0,1,480,270],[1.6,1.08,520,270],[3.0,1.02,500,270],[4.2,1.3,740,290],[5.4,1.36,720,240],[6.6,1.3,680,230],[7.36,1.44,720,300],[7.52,1,480,270],[8.6,1.06,560,290],[10.4,1.62,860,340],[13.45,1.6,850,310],/* le Veilleur les regarde, et ne lève plus rien */[13.46,2.1,215,365],[14.65,2.2,215,360],[14.66,1.22,760,250],[17.2,1.16,760,250],[19.2,1.0,480,270]];
+const sFin2=()=>{const U=pUltime2(),p=combat(pRage1b(),pRage2b(),U,pFin2b()),E={p,r:rendre2,len:19.4,sec:[],tf:temps([[F2C+2.9,0],[5.35,.75],[6.75,2.45],[7.18,3.05],[F2G,3.3],[7.55,3.31],[9.6,5.2],[14.66,10.13],[19.0,13.1]]),SEC:[[F2G,26],[F2G+.15,15],[F2G+.55,7]],cam:t=>cadre(CAM_F2,t),gr:T=>1.7*S01(T,5.4,.8)*(1-S01(T,F2G,.1))};
+  ultimeDe(E,U,rendre2,F2C,2.9);p.sec=[];p.len=16;pousse(E,[[F2G+.14,34]]);
+  const monte=T=>ez(S01(T,14.4,3.0));
   E.cj=T=>[.3*S01(T,F2C+1,1)+.28*monte(T),S01(T,F2C+1,1)*(1-.3*monte(T))];
   const so=p.sol;p.sol=(c,t,X)=>{const T=E.T;so.call(p,c,t,X);noirceur(c,.44*S01(T,F2C+1,1.2),[[392,170,330,.95],[470,300,300,.7],[900,360,240,.8],[HX+48,HY-120,230,.95]]);tombe(c,T,[[.55,560,440,20,24],[.3,470,442,18,22],[.12,330,447,24,21],[.2,258,452,15,23]],F2G,0);fissure(c,700,HY+10,250,ez(S01(T,F2G+.04,.2)),73,.9)};
-  const dv=p.dev;p.dev=(c,t,X)=>{dv.call(p,c,t,X);const T=E.T,q=dosQ(),d=T-F2C,g=T-F2G;/* ses plaques sautent sous le coup */nuee(c,q[0],q[1],d-.02,112,111,1.5);fume(c,q,d-.2,3.4)};
-  E.ondes=[[F2G,760,1.7,390]];E.pous=[[F2C+.05,10,4],[F2G+.03,16,5]];E.tas=[[F2C,(c,d)=>{const q=dosQ();for(const w of [-1,1])eclats(c,q[0]+w*20,q[1],d,7,101+w,{k:.85,dx:w*.9})}],[F2G,(c,d)=>{for(const w of [-1,1])eclats(c,760,HY-6,d,8,107+w,{m:'pierre',k:.66,dx:w*.8})}]];
+  E.ondes=[[F2G,760,1.7,390]];E.pous=[[F2G+.03,16,5]];E.tas=[[F2G,(c,d)=>{for(const w of [-1,1])eclats(c,760,HY-6,d,8,107+w,{m:'pierre',k:.66,dx:w*.8})}]];
   E.nuit=T=>.93*monte(T);E.trous=(T,t,c)=>{const l=lantA(c),f=1+.06*Math.sin(T*9)*Math.sin(T*4.1);return[[l[0],l[1],210*f,1],[HX+48+E.dx(T),HY-120,lp(260,190,monte(T)),1]]};
-  E.apres=(c,T,t,amb)=>dernierCoup(c,T-F2C,dosQ(),z=>{const G=DERG;if(G)GT.nu(z,G[0],G[1],Object.assign({},G[2],{milieu:0}))});
   E.pres=(c,T)=>{devantObjectif(c,T,.8*S01(T,F2G+.08,.15)*(1-S01(T,F2G+.6,.9)),-1100,30,40,.72);devantObjectif(c,T,.4,-14,44,12,.5)};
   return E};
-const SON_F2=[['surcharge',.2,.5],['foudre-c1',F2C-.05,.9],['tonnerre',F2C+.1,.6],['garde-claque',F2C+.08,.6],['grondement',5.4,.7],['poing-sol',F2G-.03,1],['fracas-c1',F2G+.04,1],['impact-lourd-c1',F2G+.1,.9],['chute-bloc',F2G+.62,.6],['souffle-c1',9.8,.3]];
+const SON_F2=[['surcharge',.2,.5],['verre-brise-c23',F2C-.06,.8],['impact-lourd-c1',F2C-.03,1],['tour-lumiere',F2C,.6],['garde-claque',F2C+.36,.7],['grondement',5.4,.7],['poing-sol',F2G-.03,1],['fracas-c1',F2G+.04,1],['impact-lourd-c1',F2G+.1,.9],['chute-bloc',F2G+.62,.6],['souffle-c1',9.8,.3]];
 
 /* ---------- Passage vers Cendre-Argent ---------- le vieil homme prend le dernier coup, bras ouverts, devant son ami. La chambre s'éteint ; toute la lumière qui reste passe de l'un à l'autre, puis il ne répond plus */
-const PSC=1.6,PSP=13.5,PSL=19.8,CAM_PS=[[0,1,480,270],[1.5,1.2,600,290],[1.6,1.55,620,320],[1.77,1.52,620,320],[1.86,1.06,540,290],[3.0,1.4,640,330],[5.2,1.5,640,340],[7.2,1.3,560,310],[9.4,1.65,440,340],[11,1.6,500,320],[13.4,1.42,540,300],[15.4,1.7,520,320],[18.2,1.8,520,320],[19.4,1.45,640,280],[19.8,1.5,640,280],[19.95,1,480,270],[23,1.04,510,268]];
-const sPassage=()=>{const p=pPassage(),N=PS,CPT=-.55,E={p,r:rendre3,len:22.9,sec:[],tf:temps([[0,-2.2],[PSC,CPT],[1.77,CPT+.01],[2.6,0],[5.1,2.5],[10.7,8.0],[PSP,N.plein],[13.7,N.plein+.02],[15.0,11.2],[18.9,15.1],[PSL-.1,15.6],[PSL,15.9],[PSL+.12,15.91],[22.6,18.5]]),SEC:[[PSC,20],[PSC+.16,11],[PSP,6],[PSL,18],[PSL+.14,10]],cam:t=>cadre(CAM_PS,t),gr:T=>1.2*S01(T,18.9,.5)*(1-S01(T,PSL,.1))};
-  const A=[[0,{...PO.capte,x:588,casse:1,saut:0}],[1.65,{...PO.capte,x:590,rot:-.02,casse:1,saut:0}],[1.75,{...PO.touche,x:606,rot:-.8,dy:2,saut:26,casse:1,vent:-40,tx:-.4,la:3.2},'out'],[2.2,{...PO.touche,x:634,rot:-.34,saut:0,casse:1,vent:0},'in'],...p.A.slice(1).map(([t,...k])=>[t+2.2,...k])],fA=marcheur(piste(A,Object.assign(base0(),{casse:1})),p.len+3);
-  p.fa=t=>AV.voute(fA(t+2.2),2);p.beats=[geste(CPT)];p.sec=[];p.len=19.5;pousse(E,[[PSL+.1,30]]);
-  const qA=()=>E.q||(E.q=AV.geo(p.fa(CPT)).poitrine.slice());
-  E.ondes=[[PSL,X=>X.G.X,1.15,420]];E.tas=[[PSC,(c,d)=>{const q=qA();eclats(c,q[0],q[1],d,8,123,{m:'cuir',k:.34})}]];const solo=T=>ez(S01(T,14.6,1.4))*(1-ez(S01(T,PSL,.5)));
+/* PSU : après le choc, le vieil homme s'effondre et le géant vient vers lui ; PSD : ce que cela ajoute à la scène */const PSC=1.6,PSU=4.1,PSD=3.1,PSP=13.5,PSL=19.8,CAM_PS=[[-PSD,1,480,270],[-1.6,1.16,590,290],[-1.5,1.2,590,290],[-1.3,1,480,270],[.5,1.12,640,300],[1.4,1.5,650,340],[2.6,1.36,650,330],[3.6,1.4,640,330],[5.2,1.5,640,340],[7.2,1.3,560,310],[9.4,1.65,440,340],[11,1.6,500,320],[13.4,1.42,540,300],[15.4,1.7,520,320],[18.2,1.8,520,320],[19.4,1.45,640,280],[19.8,1.5,640,280],[19.95,1,480,270],[23,1.04,510,268]].map(([t,...q])=>[t+PSD,...q]);
+const sPassage=()=>{const U=pU1(),p=combat(pR1(),pR2(),U,pPassage()),N=PS,E={p,r:rendre3,len:22.9+PSD,sec:[],tf:temps([[2.6,0],[5.1,2.5],[10.7,8.0],[PSP,N.plein],[13.7,N.plein+.02],[15.0,11.2],[18.9,15.1],[PSL-.1,15.6],[PSL,15.9],[PSL+.12,15.91],[22.6,18.5]]),SEC:[[PSP,6],[PSL,18],[PSL+.14,10]],cam:t=>cadre(CAM_PS,t),gr:T=>1.2*S01(T,18.9,.5)*(1-S01(T,PSL,.1))};
+  ultimeDe(E,U,rendre3,PSC,PSU,PSD);p.sec=[];p.len=19.5;pousse(E,[[PSL+.1,30]]);
+  E.ondes=[[PSL,X=>X.G.X,1.15,420]];const solo=T=>ez(S01(T,14.6,1.4))*(1-ez(S01(T,PSL,.5)));
   E.cj=T=>{const k=ez(S01(T,2.6,1.6))*(1-S01(T,12.6,.8));return[.42*k,.9*k]};
-  const so=p.sol;p.sol=(c,t,X)=>{if(so)so.call(p,c,t,X);const T=E.T;noirceur(c,.45*ez(S01(T,2.6,1.6))*(1-S01(T,12.8,.7)),[[690,150,300,.8],[830,150,240,.7],[380,360,260,.8],[HX+48,HY-120,230,.95]]);fissure(c,592,HY+8,130,ez(S01(T,PSC,.16)),79,.9)};
-  const dv=p.dev;p.dev=(c,t,X)=>{const q=qA(),T=E.T,d=T-PSC;dv.call(p,c,t,X);CD.bouffee(c,600,HY+16,d,190,26,121,{dur:1.1,n:14});nuee(c,q[0],q[1],d-.02,54,122,1.1);if(d>=0)lambeaux(c,q[0]+8,q[1]-6,d-.02,8,85);if(T<5.2)fume(c,X.A.poitrine,d-.2,2.6);
+  const so=p.sol;p.sol=(c,t,X)=>{if(so)so.call(p,c,t,X);const T=E.T;noirceur(c,.45*ez(S01(T,2.6,1.6))*(1-S01(T,12.8,.7)),[[690,150,300,.8],[830,150,240,.7],[380,360,260,.8],[HX+48,HY-120,230,.95]])};
+  const dv=p.dev;p.dev=(c,t,X)=>{const T=E.T;dv.call(p,c,t,X);
     /* la cendre s'arrête en l'air quand la lumière est passée, et retombe avec le silence */{const u=S01(T,11.2,2)*(1-S01(T,17.5,1.5));if(u>0){const w=ez(S01(T,14.8,2.6)),G=[];for(let i=0;i<150;i++){const x=-40+1060*H2(i,21)+Math.sin(T*.35+i)*6,y=40+390*H2(i,22)+(HY-40-390*H2(i,22))*w*(.6+.4*H2(i,23));G.push([x,y,(1.8+3.2*H2(i,24))*u,i+T*.5*w])}CD.grains(c,G,1,.9)}}
     /* la barre s'allume : un seul éclat, bas, qui balaie la chambre */const e=T-PSL;if(e>0&&e<1.5){const h=X.G.coeur,a=Math.pow(1-cl(e/1.5),1.6);CA.lueur(c,h[0],h[1],460,.8*a);rayons(c,h[0],h[1],[-2.8,-2.2,-1.6,-1,-.4,2.8],T,600,.55*a)}};
   E.nuit=T=>Math.max(.72*ez(S01(T,5.2,4))*(1-ez(S01(T,PSP-.7,.6))),.74*solo(T));
   E.trous=(T,t)=>{const h=GT.geo(p.f(t),T).coeur,v=ez(S01(T,10.7,2.6));return[[380,345,230,T<14.4?.95:.5],[h[0],h[1],T<14?60+320*v:300,T<10.6?.0:1],[HX+48+E.dx(T),HY-120,230,1]]};
-  E.apres=(c,T,t,amb)=>{const b=S01(T,12.9,.5)*(1-S01(T,13.75,.75));if(b>0&&DERG){c.save();c.globalAlpha=b;contreJour(c,.93*b,1,z=>GT.nu(z,DERG[0],DERG[1],DERG[2]));const h=GT.geo(p.f(t),T).coeur;CA.lueur(c,h[0],h[1],200,b);CA.lueur(c,h[0],h[1],70,b);c.restore()}dernierCoup(c,T-PSC,qA(),z=>{if(T<4)AV.draw(z,Object.assign({},p.fa(t),{bl:2}),amb,{v:0,bal:0})})};
+  E.apres=(c,T,t,amb)=>{const b=S01(T,12.9,.5)*(1-S01(T,13.75,.75));if(b>0&&DERG){c.save();c.globalAlpha=b;contreJour(c,.93*b,1,z=>GT.nu(z,DERG[0],DERG[1],DERG[2]));const h=GT.geo(p.f(t),T).coeur;CA.lueur(c,h[0],h[1],200,b);CA.lueur(c,h[0],h[1],70,b);c.restore()}};
   E.pres=(c,T)=>{devantObjectif(c,T,.42*(1-S01(T,12,1.4)),-12,40,12,.6);devantObjectif(c,T,.8*S01(T,PSL+.05,.15)*(1-S01(T,PSL+.5,.8)),-1100,-30,34,.95)};
   return E};
-const SON_PS=[['surcharge',.1,.5],['foudre-c1',PSC-.05,.9],['tonnerre',PSC+.1,.6],['veilleur-chute',PSC+.7,.7],['tour-lumiere',PSL,.8],['impact-lourd-c1',PSL-.02,.7]];
+const SON_PS=[['surcharge',.1,.5],['impact-lourd-c1',PSC-.03,1],['fracas-c1',PSC+.24,.9],['baton-plante',PSC+.6,.5],['villageois-tombe',PSC+2.38,.7],['pas-colosse',PSC+3.1,.5],['tour-lumiere',PSL+PSD,.8],['impact-lourd-c1',PSL+PSD-.02,.7]];
 
 /* ---------- Phase III, fin ---------- le dernier coup le traverse. Puis la chambre se vide de sa lumière, jusqu'à ne laisser que le lumen de son ami ; et quand il s'éteint, plus rien */
-const F3C=1.6,F3G=5.8,F3N=13.0,CAM_F3=[[0,1,480,270],[1.5,1.22,640,280],[1.6,1.6,690,250],[1.78,1.56,690,250],[1.88,1.02,500,275],[3.4,1.22,640,270],[5.0,1.3,660,250],[5.78,1.4,660,330],[5.92,1,480,270],[7.6,1.3,560,310],[9.6,1.85,440,325],[11.6,2.15,390,350],[13.6,2.1,384,350],[15.6,1.1,500,300],[17.4,1,480,270],[20,1,480,270],[23.6,1.32,560,370]];
-const sFin3=()=>{const p=pFin3b(),N=FN,E={p,r:rendre3,len:23.6,sec:[],tf:temps([[0,-1.7],[F3C,-.02],[1.78,0],[2.7,.6],[4.9,2.45],[F3G,N.genou],[5.94,N.genou+.01],[6.35,N.paume],[8.2,LU.sort],[12.8,10.1],[14.6,10.9],[15.2,N.cede],[16.0,N.flanc],[16.12,N.flanc+.01],[23.6,19]]),SEC:[[F3C,24],[F3C+.16,14],[F3C+.6,7],[F3G,22],[F3G+.14,12],[6.35,9],[16.0,18],[16.14,10]],cam:t=>cadre(CAM_F3,t),gr:T=>1.5*S01(T,3.6,.8)*(1-S01(T,F3G,.1))};
-  p.cam=null;p.sec=[];p.beats=[geste(0)];p.len=20;pousse(E,[[F3C+.3,22],[F3G+.14,26]]);
-  const qC=()=>E.q||(E.q=GT.geo(p.f(0),0).coeur.slice()),vide=T=>ez(S01(T,6.2,2.6));
-  const dv=p.dev;p.dev=(c,t,X)=>{dv.call(p,c,t,X);const T=E.T,q=qC(),d=T-F3C,g=T-F3G;nuee(c,q[0],q[1],d-.02,120,133,1.5);fume(c,q,d-.3,2.6);if(d>0&&d<1.6){const a=Math.pow(1-cl(d/1.6),1.5);rayons(c,q[0],q[1],[-2.9,-2.4,-1.9,-1.3,-.7,-.1,2.6],T*2,720,.8*a)}};
-  E.ondes=[[F3G,690,1.6,450],[16.0,620,1.2,480]];E.pous=[[F3G+.03,14,5]];E.tas=[[F3C,(c,d)=>{const q=qC();for(const w of [-1,1])eclats(c,q[0]+w*24,q[1]-20,d,8,131+w,{k:.9,dx:w*.9})}],[F3G,(c,d)=>{for(const w of [-1,1])eclats(c,700,HY-6,d,7,137+w,{m:'pierre',k:.6,dx:w*.8})}]];
+/* F3U : ce qu'on voit du contre après le coup ; F3D : ce que cela ajoute à la scène */const F3C=1.6,F3U=3.3,F3D=1.6,F3G=5.8,F3N=13.0,CAM_F3=[[-F3D,1,480,270],[-.1,1.1,560,285],[1.2,1.06,540,280],[3.2,1.1,560,280],[4.9,1.3,660,250],[5.78,1.4,660,330],[5.92,1,480,270],[7.6,1.3,560,310],[9.6,1.85,440,325],[11.6,2.15,390,350],[13.6,2.1,384,350],[15.6,1.1,500,300],[17.4,1,480,270],[20,1,480,270],[23.6,1.32,560,370]].map(([t,...q])=>[t+F3D,...q]);
+const sFin3=()=>{const U=pBU(),p=combat(pR1(),pR2(),pU1(),pPassage(),pBR1(),pBR2(),U,pFin3b()),N=FN,E={p,r:rendre3,len:23.6+F3D,sec:[],tf:temps([[F3C+F3U-F3D,1.0],[4.9,2.5],[F3G,N.genou],[5.94,N.genou+.01],[6.35,N.paume],[8.2,LU.sort],[12.8,10.1],[14.6,10.9],[15.2,N.cede],[16.0,N.flanc],[16.12,N.flanc+.01],[23.6,19]]),SEC:[[F3G,22],[F3G+.14,12],[6.35,9],[16.0,18],[16.14,10]],cam:t=>cadre(CAM_F3,t),gr:T=>1.5*S01(T,3.6,.8)*(1-S01(T,F3G,.1))};
+  p.cam=null;p.sec=[];p.len=20;ultimeDe(E,U,rendre3,F3C,F3U,F3D);pousse(E,[[F3G+.14,26]]);
+  const vide=T=>ez(S01(T,6.2,2.6));
+  E.ondes=[[F3G,690,1.6,450],[16.0,620,1.2,480]];E.pous=[[F3G+.03,14,5]];E.tas=[[F3G,(c,d)=>{for(const w of [-1,1])eclats(c,700,HY-6,d,7,137+w,{m:'pierre',k:.6,dx:w*.8})}]];
   E.nuit=T=>T<F3N?.84*vide(T):lp(.95,.42,ez(S01(T,14.6,3.2)))+.5*ez(S01(T,20.6,2.6));
   E.trous=(T,t,c)=>{const H=[[HX+48+E.dx(T),HY-120,lp(260,170,vide(T)),1]],k=T<8.2?GT.geo(p.f(t),T).coeur:null;if(k)H.push([k[0],k[1],300,1-.3*vide(T)]);else if(t<LU.entre+.1&&p.at){const z=p.at(t);H.push([z[0],z[1],210,1])}if(t>LU.entre-.1&&t<LU.noir+.2)H.push([320,430,210,(1-ez(S01(t,LU.meurt-.1,.6)))]);if(T>14.6)H.push([700,330,360,.75*(1-S01(T,20.4,2.4))]);return H};
-  E.apres=(c,T,t)=>dernierCoup(c,T-F3C,qC(),z=>{const G=DERG;if(G)GT.nu(z,G[0],G[1],G[2])});
   E.pres=(c,T)=>{devantObjectif(c,T,.8*S01(T,F3G+.08,.15)*(1-S01(T,F3G+.6,.9)),-1100,30,40,.8);devantObjectif(c,T,.5*S01(T,15.5,2),-8,38,16,.7)};
   return E};
-const SON_F3=[['surcharge',.1,.5],['foudre-c1',F3C-.05,.9],['tonnerre',F3C+.1,.6],['verre-brise-c23',F3C+.08,.7],['chaine-lance',5.4,.5],['poing-sol',F3G-.03,1],['fracas-c1',F3G+.04,.9],['bougie-eteinte',F3N-.2,.8],['pas-colosse',15.97,1]];
+const SON_F3=[['surcharge',.1,.5],['explosion',F3C-.03,1],['verre-brise-c23',F3C+.05,.7],['fracas-c1',F3C+.2,.6],['chaine-lance',5.4+F3D,.5],['poing-sol',F3G+F3D-.03,1],['fracas-c1',F3G+F3D+.04,.9],['bougie-eteinte',F3N+F3D-.2,.8],['pas-colosse',15.97+F3D,1]];
