@@ -31,6 +31,9 @@
 ("x.lineWidth=74+e;x.strokeStyle='#000';x.beginPath();x.moveTo(a[0]-8,a[1]+80);x.lineTo(a[0]-8,a[1]+14);","x.lineWidth=(AV.on?60:74)+e;x.strokeStyle='#000';x.beginPath();if(AV.on&&e<30)x.moveTo(a[0]-26,a[1]+30);else{x.moveTo(a[0]-8,a[1]+80);x.lineTo(a[0]-8,a[1]+14)}"),
 ("function enduit(x,O,f,t){if(f>=1.35)return;","function enduit(x,O,f,t){if(f>=1.35)return;if(AV.on)return AV.enduit(x,O,f,t);"),
 ("&&p.Y<L+250){const w=t<T.monte+.1?26:96,","&&p.Y<L+250){if(AV.on){const q=ez((t-T.monte)/.45);c.save();AV.lac(c);AV.pied(c,lerp(Wd(o.far)[0]-20,O[0]-6,q),L-2,t-T.sort,t,1+.75*q,(t-T.bond+.02)/.12);c.restore()}const w=AV.on?0:t<T.monte+.1?26:96,"),
+("gerbeL(c,430,L+7,m/.8,100,120,7,t,.35);","if(AV.on)AV.gerbe(c,448,L+7,m/.62,84,92,7,t);else gerbeL(c,430,L+7,m/.8,100,120,7,t,.35);"),
+("gerbeL(c,366,L+6,u/.7,46,110,3,t,.5);gouttes(c,366,L-10,u,22,400,61);","if(AV.on){const X_=Wd(o.far)[0]-28;AV.gerbe(c,X_,L+7,(u+.07)/.42,40,120,3,t);gouttes(c,X_,L-6,u+.05,9,330,61)}else{gerbeL(c,366,L+6,u/.7,46,110,3,t,.5);gouttes(c,366,L-10,u,22,400,61)}"),
+(".46*ez((t-TA-.05)/.35)*(1-ez((t-T.sort+.05)/.12))",".46*ez((t-TA-.05)/.35)*(1-ez((t-T.sort+(AV.on?.24:.05))/.12))"),
 ("gerbeL(c,470,L+6,u/.75,140,230,2,t,.6);gerbeL(c,520,L+10,(u-.06)/.8,190,100,4,t,.5);","if(AV.on)AV.arrache(c,u,t,T.ouvre-T.bond,X0);else{gerbeL(c,470,L+6,u/.75,140,230,2,t,.6);gerbeL(c,520,L+10,(u-.06)/.8,190,100,4,t,.5)}"),
 ("o.lan==null?1:o.lan,o.x==null?PX:o.x);BRD.front(t,c)","o.lan==null?1:o.lan,o.x==null?PX:o.x);AV.creuxSol&&AV.creuxSol(c);BRD.front(t,c)"),
 #    le premier plan de lave, ses gerbes et ses coulures

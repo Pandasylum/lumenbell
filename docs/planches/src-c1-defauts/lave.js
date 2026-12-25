@@ -17,7 +17,13 @@ AV.tornade=(c,x,y,h,w,t,d)=>{const u=Math.min(1,(d+.55)/.55),v=Math.max(0,d/.55)
  /* sa naissance : la surface éclate */const n=(d+.55);if(n<.4){AV.gerbe(c,x+(n*20),LY+4,n/.4,54,74,Math.round(t*0)+5,t,.5);FONDE.gouttes(c,x,LY-6,n,12,240,33)}};
 S.ailes={len:3.3,va(v){SP.rejoue('ai',v,jeu2('wings'),{garde:()=>{SP.pare();Q.php=4}})}};
 /* au pied du bras, la lave se soulève et l'entoure : il sort d'elle ; elle s'efface quand le corps arrive */
-AV.pied=(c,X,Y,u,t,G=1,fin=0)=>{const k=ez(u/.12)*(1-ez(fin));if(k<=.01)return;c.save();const B=sin(t*9)*.05;[['#b8401d',68,12,17],['#e2682a',63,10,16],['#f68f34',50,7,12],['#ffc068',30,3.5,7]].map(([a,w,b,h])=>[a,w*G,b*(.6+.4*G),h]).forEach(([col,w,b,h],i)=>{c.fillStyle=col;c.beginPath();const y=Y+9-i*1.5;c.moveTo(X-w,y);for(let j=1;j<24;j++){const q=j/24*2-1;c.lineTo(X+q*w,y-h*k*Math.pow(1-q*q,.72)*(1+B+.2*sin(q*6+t*6+i*.7)+.1*sin(q*13-t*9)))}c.lineTo(X+w,y);for(let j=1;j<12;j++){const a=j/12*Math.PI;c.lineTo(X+cos(a)*w,y+sin(a)*b*k)}c.closePath();c.fill()});c.restore()};
+AV.pied=(c,X,Y,u,t,G=1,fin=0)=>{const k=ez(u/.12)*(1-ez(fin));if(k<=.01)return;const w=66*G,g=Math.max(20,Math.min(w,X-QEDGE-4)),R=(i,s)=>LB.grands.HZ(i,s),W=q=>X+(q<0?q*g:q*w),n=(q,s)=>.5+.27*sin(q*5.3+s+t*3.1)+.17*sin(q*11.7+s*2-t*4.3)+.1*sin(q*23+s*3+t*5);
+ c.save();c.globalAlpha*=k;
+ /* la chaleur s'étale dans le lac sans bord */{c.save();c.translate(X+(w-g)*.3,Y+10);c.scale(1,.16);const r=w*1.25,d=c.createRadialGradient(0,0,r*.15,0,0,r);d.addColorStop(0,'rgba(255,190,96,.95)');d.addColorStop(.5,'rgba(246,146,56,.7)');d.addColorStop(1,'rgba(236,120,44,0)');c.fillStyle=d;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.restore()}
+ /* le bourrelet : la lave remonte contre lui en vaguelettes inégales, plus hautes au centre, qui meurent dans le lac */
+ [['#c04a20',1,17,0],['#ee7f30',.93,14,2.5],['#fbb052',.74,9,5]].forEach(([col,z,h,dy],i)=>{c.fillStyle=col;c.beginPath();const N=36;for(let j=0;j<=N;j++){const q=j/N*2-1,e=Math.pow(1-q*q,1.5);c[j?'lineTo':'moveTo'](W(q*z),Y+8+dy*.6-h*e*(.35+.9*n(q,i*.35)))}for(let j=N;j>=0;j--){const q=j/N*2-1,e=Math.pow(1-q*q,1.2);c.lineTo(W(q*z),Y+8+dy*.6+(6-1.4*i)*e*(.2+1.5*n(q+3,i*.5+2)))}c.fill()});
+ /* remous qui s'en éloignent : courts, effilés, jamais fermés */for(let i=0;i<7;i++){const v=(t*.7+R(i,81))%1,sg=i%2?1:-1,x=sg<0?X-g*(.35+.6*v):X+w*(.35+.85*v),y=Y+9+9*R(i,82),l=(9+15*R(i,83))*(.6+.6*G)*(1-.4*v),a=Math.sin(Math.PI*v);if(x-l<QEDGE)continue;c.globalAlpha=k*a*.85;c.fillStyle=i%3?'#ffd388':'#c04a20';c.beginPath();c.moveTo(x-l,y+1);c.quadraticCurveTo(x,y-2.4,x+l,y+.4);c.quadraticCurveTo(x,y+.6,x-l,y+1);c.fill()}
+ c.restore()};
 /* ---- 8. la lave qui le recouvre : une couche épaisse et opaque qui suit le bras, brille d'un côté, coule en langues, et se retire par plaques ; la pierre reparaît dessous ---- */
 AV.enduit=(x,O,f,t)=>{const cv=x.canvas,A=SP.calque('end');A.canvas.width!==cv.width&&(A.canvas.width=cv.width);A.canvas.height!==cv.height&&(A.canvas.height=cv.height);
  const T=x.getTransform();A.setTransform(1,0,0,1,0,0);A.clearRect(0,0,cv.width,cv.height);A.setTransform(T);
@@ -43,5 +49,5 @@ AV.enduit=(x,O,f,t)=>{const cv=x.canvas,A=SP.calque('end');A.canvas.width!==cv.w
  const B=SP.calque('enb');B.canvas.width=cv.width;B.canvas.height=cv.height;const z=T.a,ombre=(dx,dy,col,al)=>{B.setTransform(1,0,0,1,0,0);B.globalCompositeOperation='source-over';B.clearRect(0,0,cv.width,cv.height);B.drawImage(A.canvas,0,0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,dx*z,dy*z);B.globalCompositeOperation='source-in';B.fillStyle=col;B.fillRect(0,0,cv.width,cv.height);A.globalCompositeOperation='source-atop';A.globalAlpha=al;A.drawImage(B.canvas,0,0);A.globalAlpha=1};
  ombre(-9,-3,'#7c2214',.55);ombre(-4.5,-1.5,'#541410',.5);{const m=f>0?.42:1;ombre(6*m,3*m,'#ffb04e',.8);ombre(2.4*m,1.4*m,'#ffe6a4',.95)}
  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.drawImage(A.canvas,0,0);x.restore();};
-const D8=7.2;S.bras={len:3.2,va(v){if(!Q||v<.02){SP.p2();Q.mode='lake';Q.boss.s='idle';Q.bhp=0;SP.seme(5)}Q.lt=D8+v;Q.time=v+17;FONDE.render(ctx,D8+v,0)}};
+const D8=7.2;S.bras={len:3.7,va(v){if(!Q||v<.02){SP.p2();Q.mode='lake';Q.boss.s='idle';Q.bhp=0;SP.seme(5)}Q.lt=D8+v;Q.time=v+17;FONDE.render(ctx,D8+v,0)}};
 }
