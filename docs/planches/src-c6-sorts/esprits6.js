@@ -124,11 +124,6 @@ const GARDE6=()=>{const E=[0,.52,1.04],AV=.3,B=[236,296],CL=CLOCHE(),APP=[-1.12,
 
 /* ---- rage du Roi, armure ouverte : le bras du rempart ----
    Les pierres qu'il tenait en l'air lui échappent. Elles se rassemblent derrière le parapet en un seul bras, plus gros que lui, la lumière dans les joints. Le poing l'écrase, puis le renvoie en l'air. */
-/* un pan d'appareil : contour P (repère du morceau), x le long du bras */
-const pan6=(c,P,v,h,w,seed,b)=>{const x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));poly(c,P,T('pierre',v));c.save();trace6b(c,P);c.clip();
- /* volume : clair en haut, sombre dessous */const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,T('pierre',Math.min(1,v+.34)));g.addColorStop(.3,T('pierre',v+.08));g.addColorStop(1,T('pierre',Math.max(.02,v-.24)));c.fillStyle=g;c.fillRect(x0,y0,x1-x0,y1-y0);
- let n=0;for(let x=x0;x<x1;x+=w,n++){const X=x+(H2(n,seed)-.5)*w*.2;c.fillStyle=T('ombre',.02);c.fillRect(X,y0,2.4,y1-y0);c.fillStyle=T('pierre',v+.4,.55);c.fillRect(X+2.4,y0,1.2,y1-y0);for(let y=y0+(n%2)*h*.5;y<y1;y+=h){const or=H2(n*17+(y|0),seed+1)>.62;c.fillStyle=T('ombre',.02);c.fillRect(X,y,w,2.4);if(or){c.fillStyle=`rgba(226,131,42,${.9*b})`;c.fillRect(X+3,y-.4,w-4,3.2);c.fillStyle=`rgba(255,240,192,${b})`;c.fillRect(X+5,y+.4,w-8,1.4)}else{c.fillStyle=T('pierre',v+.4,.5);c.fillRect(X+3,y+2.4,w-4,1.1)}if(H2(n*13+(y|0),seed+2)>.7){c.fillStyle=T('pierre',v+(H2(n+y,seed+3)>.5?.14:-.14),.6);c.fillRect(X+3.6,y+3.5,w-3.6,h-3.5)}}}c.restore();c.strokeStyle=T('ombre',.02);c.lineWidth=2.4;c.lineJoin='round';trace6b(c,P);c.stroke()};
-const trace6b=(c,P)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()};
 const BRAS6=o=>{const E=[0,.7],HAUT=1.0,SOL=1.42,MUR=371,EP=[292,452],LA_=228,LB_=196;
  const FP_=piste([[-1.2,{x:300,y:400}],[-.75,{x:318,y:210}],[-.3,{x:286,y:92}],[-.12,{x:290,y:82}],[0,{x:0,y:0,m:1},'vif'],[.09,{m:1,y:126}],[.42,{m:1,y:122}],[.58,{m:1,x:-56,y:128}],[.7,{m:1,x:-6,y:10}],[.9,{m:1,x:26,y:-128},'out'],[1.35,{m:1,x:-60,y:-60}],[1.9,{m:0,x:440,y:250}],[2.6,{x:420,y:420}]],{x:300,y:400,m:0});
  const n=30,Q=[...Array(n)].map((_,i)=>({a:-PI*.96+PI*.92*((i*.618)%1),R:210+150*H2(i,651),s:.42+.5*H2(i,652),z:[lp(286,330,H2(i,1301)),MUR-10-190*H2(i,1302)],t:-1.4+.42*H2(i,1303)}));
@@ -139,13 +134,9 @@ const BRAS6=o=>{const E=[0,.7],HAUT=1.0,SOL=1.42,MUR=371,EP=[292,452],LA_=228,LB
  pierres(c,d,X){const C=X.c6||(X.c6=X.coeur.slice());Q.forEach((q,i)=>{if(d>q.t+.72)return;const A=[C[0]+Math.cos(q.a)*q.R*1.12+Math.sin(X.t*2+i)*4,Math.max(18,C[1]+20+Math.sin(q.a)*q.R*.95)],u=S01(d,q.t,.7),e=u*u*(3-2*u),f=v=>[lp(A[0],q.z[0],v),lp(A[1],q.z[1],v)-90*Math.sin(PI*v)],p=f(e);if(u>0)LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,e-.3),e,.9,X.t,RUBO);o.bloc(c,i%3===2?2:i%2,p[0],p[1],i*1.7+u*3,q.s*(1-.25*u),.8*S(d,-1.5,-1.1))})},
  bras(c,d,X){const k=S01(d,-1.12,.3)*(1-S(d,2.05,2.35));if(k<=0)return;const H=this.poing(d,X),dx=H[0]-EP[0],dy=H[1]-EP[1],D=Math.hypot(dx,dy),et=Math.max(1,D/(LA_+LB_)*1.02),C=K6.coude(EP,H,LA_*et,LB_*et,-1)/* un seul côté : il arme en arrière, puis frappe */,b=.55+.45*Math.sin(X.t*6),g0=c.globalAlpha;
   c.save();c.beginPath();c.rect(-300,-200,1600,200+MUR);if(H[0]>400)c.rect(396,MUR-2,900,400);c.clip();c.globalAlpha=g0*k;
-  const seg=(A,B,w0,w1,v,s)=>{const l=Math.hypot(B[0]-A[0],B[1]-A[1]);c.save();c.translate(...A);c.rotate(Math.atan2(B[1]-A[1],B[0]-A[0]));if(B[0]<A[0])c.scale(1,-1);pan6(c,[[-14,-w0],[l+8,-w1],[l+8,w1],[-14,w0]],v,30,46,s,b);c.restore()};
-  seg(EP,C,58,50,.3,1401);
-  /* le coude : une clé de voûte */c.save();c.translate(...C);c.rotate(Math.atan2(H[1]-EP[1],H[0]-EP[0]));pan6(c,[...Array(8)].map((_,i)=>[Math.cos(i*PI/4+.39)*60,Math.sin(i*PI/4+.39)*60]),.44,40,60,1407,b);c.restore();
-  const a=Math.atan2(H[1]-C[1],H[0]-C[0]);seg(C,[H[0]-Math.cos(a)*40,H[1]-Math.sin(a)*40],48,38,.4,1411);
-  /* poignet cerclé, puis le poing : quatre doigts repliés, le pouce par-dessus */c.save();c.translate(...H);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);pan6(c,[[-52,-46],[-34,-48],[-34,48],[-52,46]],.52,24,40,1413,b);pan6(c,[[-36,-52],[34,-60],[50,-44],[50,50],[30,60],[-36,50]],.42,36,44,1417,b);
-  for(let i=0;i<4;i++){const y=-58+i*29,v=.56-.07*i;pan6(c,[[22,y],[64,y+1],[74,y+7],[74,y+22],[64,y+27],[22,y+27]],v,60,60,1421+i,0);ligne(c,[[25,y+2.4],[63,y+3.2],[72,y+8]],T('pierre',.95,.9),2)}
-  pan6(c,[[-22,20],[12,8],[48,12],[56,24],[46,38],[10,38],[-20,46]],.62,60,60,1427,0);ligne(c,[[-20,22],[12,10],[47,14]],T('pierre',1,.9),2.2);c.restore();c.restore();
+  /* un fût de tour pour chaque os, un pan de rempart au coude, un haut de rempart crénelé pour le poing (muraille6.js) */const a0=Math.atan2(C[1]-EP[1],C[0]-EP[0]),a=Math.atan2(H[1]-C[1],H[0]-C[0]),l0=Math.hypot(C[0]-EP[0],C[1]-EP[1]),l1=Math.hypot(H[0]-C[0],H[1]-C[1]);
+  pieceB(c,'a',EP,a0,(l0+10)/250,b);pieceB(c,'b',C,a,(l1-34)/190,b);pieceB(c,'c',C,(a0+a)/2,1,0);pieceB(c,'p',[H[0]-Math.cos(a)*44,H[1]-Math.sin(a)*44],a,1,0);c.save();
+  c.restore();c.restore();
   c.save();c.globalCompositeOperation='screen';lueur(c,EP[0],MUR-8,170,.6*k,'255,180,90');lueur(c,H[0],H[1],130,.34*k,'255,190,100');c.restore()},
  fond(c,d,X){if(d<-1.6)return;nuitE(c,.32*S(d,-1.4,-.8)*(1-S(d,1.7,2.5)));ombreV(c,X,80);if(d<-.1)this.bras(c,d,X)},
  dos(c,d,X){if(d>-1.55&&d<0)this.pierres(c,d,X)},
