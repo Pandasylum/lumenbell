@@ -633,17 +633,10 @@ Tu as dit « Avant C7 - nettoyage projets, code, optimisation et fluidité ». J
 
 ## 17. Ce qui se contredit dans les documents
 
-Rien n'a été modifié ailleurs. À corriger quand tu le demandes :
+`LORE.md` est à jour depuis le 25 décembre au soir. À corriger quand tu le demandes :
 
 | Où | Ce qui est écrit | Ce qui vaut maintenant |
 |---|---|---|
-| `LORE.md` § 9 | feintes des lanternes, sort de tableau au hasard, tours perdues muettes | la décision du 25 décembre |
-| `LORE.md` § 6 | une tour perdue peut retirer sa teinte au blanc | le blanc est toujours complet, les sept Veilleurs viennent ; seules leurs cloches se taisent |
-| `LORE.md` § 11 | la fin se choisit par le contre du dernier coup | trois choix qui scintillent, après le huitième coup |
-| `LORE.md` § 11, tableau des trois issues | verrouiller : le Veilleur « reste son gardien », ton « Devoir » | le Premier est lié à nouveau, le Veilleur redescend ; le ton « Devoir » reste |
-| `LORE.md` § 11, images des fins | « le Veilleur s'assoit sous la cloche, sa lanterne près de lui » | le Premier y reprend sa place |
-| `LORE.md` § 8 | un Lié ne reste scellé que si un Veilleur veille | une exception de plus, comme au C6 scellé |
-| `2026-12-22-lore-c7.md` | dernier texte de la fin « cloche » | réécrit |
 | `2026-12-25-c7-combats.md` | la lanterne vire au blanc quand l'esprit du Premier s'éteint, puis au septième coup | au septième coup |
 | `2026-12-25-c7-combats.md` | le portrait et le trône détruits coup par coup | selon tes réponses n° 6 et 7 |
 | `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, et la montée si le souffle du dragon est gardé |
