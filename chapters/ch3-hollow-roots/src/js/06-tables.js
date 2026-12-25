@@ -29,7 +29,7 @@ const RGT={feu:{r:.66,fin:.8,ecart:.3,descend:.42},   /* ronces de la phase I : 
   bell:{r1:.2,r2:.1,fin:.1},   /* la cloche fêlée de la tour (celle de la Procession) sonne une fois à l'entrée des rages de la souche, en s depuis le départ */
   vc:{r1:[.5,1.7,1.1],r2:[.2,1.4,1.1],fin:[.2,1.4,1.3],finK:1.1,bond:.6,eveil:.45},   /* vc : voile du cerf (même lecture que v3) ; bond : un cerf de la harde part bond s avant le coup de sabot qu'il porte */
   veil:{r1:[.3,1.4,1],r2:[.2,1.3,1],fin:[.1,1.6,1.2],fail:[.3,1]},tangle:{r1:-.15,r2:.3,fin:.1},
-  /* phase II : voile [début, plein, levée après la foudre] depuis le départ de la série ; r1 : s'assombrit avec les bras plantés (w = poids du voile d'entrée, des bras) ; fin : plus noir (k) ; ram : décalage de pousse de la ramure */
+  /* phase II : voile [début, plein, levée après le coup du contre] depuis le départ de la série ; r1 : s'assombrit avec les bras plantés (w = poids du voile d'entrée, des bras) ; fin : plus noir (k) ; ram : décalage de pousse de la ramure */
   v2:{r1:[.2,1.2,1],r2:[.2,1.1,1],fin:[.2,1.4,1.2],w:[.45,.6],k:1.2,ram:{r2:0,fin:-.2}}};
 /* vrai tenir (Kevin, 23 déc. 2026) : la garde se prend quand l'effet commence (th.hs), avec grace s de marge, et se garde jusqu'au choc ; prise plus tard, le vortex ne naît pas et le sort touche.
    En Facile la tenue est plus courte (0,9 s au lieu de 1,05 à 1,2).
@@ -80,7 +80,7 @@ const SP={p1:{
          
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]],
           hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]]},
-  riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; contres de rage (foudre, planche c3-rages) : la lanterne se charge, la foudre touche à hitRage, durRage = durée de l'animation (pause, jamais un rythme) ; dernier assaut : hitFin = 0, la cinématique de fin (end) est le contre */
+  riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   /* 1 PV par contre, comme au C1 et au C2 (Kevin, 7 déc.) ; contres de rage (29-contres-finaux.js) : le coup touche à hitRage, durRage = durée de l'animation (pause, jamais un rythme) ; dernier assaut : hitFin = 0, la cinématique de fin (end) est le contre */
   ko:{end:14.2},                /* fin de phase : cinématique de fin (SP.p1.end), puis la carte */
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
@@ -123,7 +123,7 @@ const SP={p1:{
      win = [départ avant ti, durée du claquement après ti, fin du retour] ; arc = creux de la courbe [au départ, au coup] */
   ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},
   final:{easy:['fouet','boule'],normal:['fouet','racine','boule','fouet'],hard:['fouet','racine','boule','fouet']},   /* Double Ramure : F 2 sorts (20 déc. 2026), N 4, D 4 (Fouet à 4 coups) et un villageois final */
-  riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : la grande foudre (charge 0,7 s, impact 1,25 s) */
+  riposte:{dur:1.05,durBig:3.2,hit:.42,hitBig:1.25,dmg:1},   /* contre normal : touche à 0,42 s ; contres de rage et ultime : le grand contre (charge 0,7 s, impact 1,25 s) */
   lag:{marcheur:.25,fouet:.25,racine:.25,boule:0,bouleRate:.65,rage:.25},   /* départ du contre (lanterne levée) après la dernière menace résolue ; sorts simples : comme la P3 (dessin du contre dès .25 s, ctr.off) */
   fx:{keep:2.2,len:{boule:1.6,onde:1.6,rage:3.2,ult:3.4}},
   /* contres des sorts simples (planche c3-contres v3 validée, 13 déc. 2026) : temps u de la planche, u = gt - départ du contre + off (la lanterne se lève à u .25) ;
@@ -134,17 +134,17 @@ const SP={p1:{
     liens:{fl:.55,run:[.6,1.15],amb:[1.15,1.45],cut:[1.5,1.65,1.8],grow:[2.5,3.6],hit:1.8,d:4.2},
     fouet:{amb:[.45,.8],up:[.8,1.08],hit:1.08,fall:[1.25,1.9],d:3.8},
     pluie:{lit:[.4,.55],up:[.55,1],hang:[1,1.15],rain:[1.15,1.9],hit:1.3,n:70,d:3.9}},
-  /* branche maîtresse (contre de décor) : temps depuis l'impact de la grande foudre (big.hit). swing = bascule (rage 1) ; whack = elle frappe sa tête [rage 1, chute] ;
+  /* branche maîtresse (contre de décor) : temps depuis l'impact du grand contre (big.hit). swing = bascule (rage 1) ; whack = elle frappe sa tête [rage 1, chute] ;
      fall = durée de la chute (rage 2 en Difficile ; Facile et Normal : pendant l'ultime, ult s après l'impact, quand la masse se déchire) */
   /* ramure arrachée (38-p2-render.js) : durée de la chute, rebond, le bout s'efface de reste à efface (s) ; ech = taille sur la tête ; sol = où chaque morceau se pose [x, y, angle] (le second est repris en phase III) */
   ramure:{chute:.75,rebond:.24,reste:2.4,efface:3,ech:.75,sol:[[610,480,-.5],[520,474,-.62]]},
   branch:{swing:.5,whack:[.24,.32],fall:.85,ult:.1},
-  /* grande foudre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
+  /* grand contre (planche) : run = charge, hit = impact, bind = les quatre racines d'ambre de l'Étreinte retournée */
   big:{run:.7,hit:1.25,bind:[.72,.84,.96,1.08]},
   /* cinématique d'entrée : le chef sort de la forêt (arrive), plante son bâton, puis la fusion (fusion) : racines, égarés hissés, rugissement */
   intro:{dur:13.6,arrive:4.95,cri:4.62,plante:5.95,coups:[7.3,8,8.7],pese:10.3,rug:11.4,bandes:[11.6,.8]},
   ko:{end:14},               /* chute : cinématique de fin (fin, plus bas), puis la carte */
-  /* fin de la phase (s depuis le contre, la foudre tombe à big.hit ; planche docs/planches/c3-defaites.html) : les trois ronces cèdent, il rugit, plante son bâton pour retenir la souche, elle éclate (lache),
+  /* fin de la phase (s depuis le contre, le coup porte à big.hit ; planche docs/planches/c3-defaites.html) : les trois ronces cèdent, il rugit, plante son bâton pour retenir la souche, elle éclate (lache),
      il touche le sol (sol), fait deux pas (pas1, pas2), lève le bâton (arme), la sève le quitte (perd), il tombe à genoux, le bâton bascule, la tête tombe, les racines passent sous le Veilleur (sous). cam = [instant, zoom, x, y] */
   fin:{ronces:[3.72,2.4,1.95],rug:2.3,plante:3.02,lache:3.8,sol:4.52,pas1:[5.62,6.06],pas2:[6.2,6.68],arme:7.2,perd:7.6,genou:8.12,baton:[8.95,9.8],tete:[10.2,10.62],sous:10.7,bandes:2.2,
     cam:[[0,1,480,270],[2.6,1,480,270],[3.7,1.03,590,264],[4.3,1,480,262],[4.62,1.05,560,300],[5.6,1.06,580,290],[7.1,1.02,520,268],[7.6,1.03,520,268],[8.5,1.24,560,360],[10.6,1.3,556,362],[11.8,1.1,430,325],[12.8,1.08,430,322]]}},p3a:{
@@ -163,7 +163,7 @@ const SP={p1:{
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
   ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85,6.3]},x:[430,370,310]},
-  riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (orage, foudre, sol fendu) */
+  riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (29-contres-finaux.js) */
   lag:{n:.25,rage:.3},                                   /* départ du contre après la dernière menace résolue */
   fx:{keep:2.2},
   /* la souche vit (retours Kevin 13 déc. 2026, esprit de la rage 1 « La souche se réveille ») : br = respiration [pulsation rad/s, étirement vertical, élargissement] ;
@@ -179,11 +179,11 @@ const SP={p1:{
     bougies:{grow:[.3,.6],fly:.62,dur:.55,gap:.14,n:{easy:1,normal:2,hard:2},d:3.6}},   /* comètes à la file : trois par bougie, le coup porté = la dernière */
   /* réveil par le chef (cinématique d'entrée, planche v7) : il ramasse son bâton (grab, up), recule (back), invoque (inv, cloche fêlée r), plante (slam), la souche jaillit (rise0 → rise1), il part à droite (exit0 → exit1), la souche rugit (roar) ; d = durée */
   reveil:{yeux:.8,main:1.85,tire:2.15,bute:2.95,genou:3.4,debout:4.4,r:[6.7,7.15,7.6],plante:8.15,perce:8.62,mains:[[9.3,9.84],[9.72,10.24]],efforts:[[10.5,10.82],[11.02,11.38],[11.62,12.02]],eveil:12.25,cri:12.75,abat:13.9,d:15.3},
-  /* de la souche au cerf, une seule créature, à vue (45-p3-corps.js, naissance) : u = secondes depuis la foudre du dernier contre (riposte.hit). Elle s'affaisse, son bras claque au sol (bras), trois battements (bat), elle éclate en deux coups (fente),
+  /* de la souche au cerf, une seule créature, à vue (45-p3-corps.js, naissance) : u = secondes depuis le coup du dernier contre (riposte.hit). Elle s'affaisse, son bras claque au sol (bras), trois battements (bat), elle éclate en deux coups (fente),
      l'œil se rallume, le crâne tourne (tour), la ramure repousse (ram), un sabot puis l'autre (fn, ff), il bondit (saut ; dehors : il a quitté le creux), s'ébroue (ebr), se cabre (cabre : plie, monte, haut, tient, retombe) */
   naiss:{bras:.98,bat:[1.5,1.95,2.3],fente:[2.52,3.02],oeil:2.72,tour:[3.06,3.8],ram:[3.4,4.85],fn:[4.12,4.5],ff:[4.6,4.92],saut:[5.18,5.78],dehors:5.46,ebr:[5.98,6.6],cabre:[6.62,6.84,7.14,7.54,7.68],
-    film:{nuit:[1.98,2.4],yeux:3.95,clin:4.5,gronde:[4.75,5.55],eclat:5.6,cabre:[5.75,6.75],brame:[7.0,8.2],choc:8.62,fin:11.4}},
-  intro:{dur:15.3},ko:{end:11.4},                          /* la transition vers le cerf, comptée depuis le départ du contre : naiss.film.fin */
+    film:{retard:.9,nuit:[1.98,2.4],yeux:3.95,clin:4.5,gronde:[4.75,5.55],eclat:5.6,cabre:[5.75,6.75],brame:[7.0,8.2],choc:8.62,fin:11.4}},
+  intro:{dur:15.3},ko:{end:12.3},                          /* la transition vers le cerf, comptée depuis le départ du contre : naiss.film.retard + fin ; retard : la hache finit, la souche ouverte brûle, puis la nuit (contres finaux, 25 déc. 2026) */
 },p3b:{
   /* Phase III · partie 2 : le cerf de bois. luc : s = droites, a = par-dessus, E = essaim [cercle fermé, relâcher, début de la tenue : dès que les premières lucioles l'entourent]. bois : instants des claquements de la liane (tap). chg : C = charge [départ, choc] (tenue jusqu'au choc, sans relâcher), f = coup de bois abattu (tap).
      brame : w = rafales, big = la grande (tenir de bigFrom à big, relâcher sur elle ; relâcher avant, dans un silence, coûte un PV : Relâche piégée). */
@@ -196,7 +196,7 @@ const SP={p1:{
   combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
   rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[1.05,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
-  /* dernier assaut « Le chant s'arrête » ; f = instants de la mort du cerf, en secondes après le départ du contre (planche c3-cerf-fin) : trois coups de foudre (hit, b2, b3), il retombe (pose), brame muet jusqu'à muet, les trois racines de la lanterne cèdent (l1 à l3), elle touche le sol (lant), genoux, flanc, tête, yeux éteints (nuit), la forêt le reprend (pousse), marche du Veilleur [départ, arrivée], glas (glasN coups, tous les glasP s), fin du plan */
+  /* dernier assaut « Le chant s'arrête » ; f = instants de la mort du cerf, en secondes après le départ du contre (planche c3-cerf-fin) : trois coups (hit, b2, b3), il retombe (pose), brame muet jusqu'à muet, les trois racines de la lanterne cèdent (l1 à l3), elle touche le sol (lant), genoux, flanc, tête, yeux éteints (nuit), la forêt le reprend (pousse), marche du Veilleur [départ, arrivée], glas (glasN coups, tous les glasP s), fin du plan */
   ultc:{hold:[[1.05,2.25],[5.55,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05],hold:[[1.35,2.25],[5.55,6.75]]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.25,rage:.3},
@@ -232,6 +232,9 @@ const DY3_T={k:1,monte:.7,lisse:.18,
   souche:{vein:.9,dig:1,coude:[26,14],open:.5,f:3.1},
   cerf:{neck:-.24,head:-.12,toss:-.2,f:3.4,drop:9,bx:-10,ear:.8,jaw:.5,vein:.4},
   cam:{vers:.7,haut:130},gerbe:{1:[690,400],2:[720,300],3:[690,300],4:[640,330]}};
-/* contres de rage et d'ultime sans foudre (29-contres-rage.js), en s depuis le départ du contre. coups : les chocs, aux instants du jeu (hitRage, P2.big.hit, SP.p3a / p3b.riposte.hit et CT.b2) */
-const GC3_T={cerf:{coups:[.9,1.24,1.58],trait:[.1,.46],recule:[.4,.62],sonne:[.78,1.12,1.46],eteint:[2.3,3.3],fin:4.6},souche:{coups:[.9,1.24,1.58],racine:[.3,.86],eteint:[1.95,2.3]},
-  chef:{coups:[1.25,1.44,1.62,1.82],casse:[.72,.84,.96,1.08],vol:.3},egares:{coups:[1.25,1.42,1.58,1.75,1.92],meche:[.24,.8],voute:[.78,1.2],mur:[1.22,1.6,2.05,2.75]}};
+/* ce qui reste de GC3 (29-contres-rage.js), en s depuis le départ du contre : Égarés, rage 1 ; la lune du Chef (chocs, branches qui cèdent) ; la harde du Cerf */
+const GC3_T={chef:{coups:[1.25],casse:[.72,.84,.96,1.08]},egares:{coups:[1.25,1.42,1.58,1.75,1.92],meche:[.24,.8],voute:[.78,1.2],mur:[1.22,1.6,2.05,2.75]},harde:.78};
+/* contres finaux (29-contres-finaux.js), en s depuis le départ du contre. fin : plus rien ne bouge ; pose : la blessure de la rage 2 passe du contre à l'état du boss ; vue : le point fixe de la vue ;
+   bras : en Facile et Normal, le bras de la souche cède au premier coup de l'ultime, et en combien de temps ; arbre : l'arbre du chemin cède ; mur : le muret quitte le décor ; cerf2 : son coup, et ce que l'arrachage ajoute au contre ;
+   ult : la scène rend le boss à sa fin de phase */
+const CF3_T={efface:.6,fin:{egares2:3.4,chef1:3.6,souche1:3.4,cerf1:3.6,chef2:3.8,souche2:3.8,cerf2:4.2},guide:.12,pose:3.1,vue:[633.6,324],bras:[.9,.5],arbre:.74,mur:.16,restes:[230,300,980,540],cerf2:{H:1.3,plus:.4},ult:{chef:3.2,souche:3.1,cerf:4.2}};

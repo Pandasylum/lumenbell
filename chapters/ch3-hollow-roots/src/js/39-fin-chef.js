@@ -1,4 +1,4 @@
-/* ---------- la fin de la phase II : la défaite du chef (planche validée docs/planches/c3-defaites.html, 23 déc. 2026). u : temps depuis le contre, la foudre tombe à P2.big.hit.
+/* ---------- la fin de la phase II : la défaite du chef (planche validée docs/planches/c3-defaites.html, 23 déc. 2026). u : temps depuis le contre, le coup porte à P2.big.hit.
    Les ronces cèdent une à une et chaque égaré tombe de sa place ; il rugit, retient sa souche, elle éclate et le jette au sol ; il se relève, veut frapper, la sève le quitte, il s'effondre.
    Il finit en x 700, pose PO.kneel, bâton au sol : le réveil de la phase III repart de là. Temps forts et caméra : SP.p2.fin (06-tables.js) ; dessin : RAM, EG ; appelé par 38-p2-render.js. ---------- */
 const FIN2=(()=>{

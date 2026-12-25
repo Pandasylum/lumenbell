@@ -57,9 +57,9 @@ function deathCard(){const tr=S.d.trial,o={eye:S.ph===3?_('Defeat · Phase III',
    III : son décor (branche cassée comprise) et le boss ; I : son décor, préparé au menu (96-loop.js) */
 function phaseQuiVient(n,ms){const c=ctxMain,blanc=f=>()=>LB.prep.sans(c,f),t=gt-1e4,
     lieu=e=>blanc(()=>LIEU.dans(e,()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{ph:n,noCortege:true,noSonneur:true,branch:n===3?()=>{}:null})}));   /* le décor dans l'état où la phase le trouve (12-lieu.js) */
-  if(n===2){const N=Object.assign(fresh(S.key,2),{mode:'intro',cineT0:t});LB.prep.lance('p2',[blanc(()=>{const s=S,x=X;S=N;try{EG.amorce(1e9,()=>drawScene(c,t))}finally{S=s;X=x;HZ=0}}),lieu({marq:1,g:LIEU_T.bande}),()=>GC3.cuire(2)],ms)}
+  if(n===2){const N=Object.assign(fresh(S.key,2),{mode:'intro',cineT0:t});LB.prep.lance('p2',[blanc(()=>{const s=S,x=X;S=N;try{EG.amorce(1e9,()=>drawScene(c,t))}finally{S=s;X=x;HZ=0}}),lieu({marq:1,g:LIEU_T.bande,arbre:S.dk==='hard'}),()=>GC3.cuire(2)],ms)}
   else if(n===1)LB.prep.lance('p1',[blanc(()=>{const s=S,x=X;S=Object.assign({},s,{ph:1});X=c;try{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{})}finally{S=s;X=x}})],ms||LB.PREP_T.menu);
-  else LB.prep.lance('p3',[lieu({deg:1,marq:2,g:1,ar:S.dk==='hard'?6:0}),D3.prepare],ms)}
+  else LB.prep.lance('p3',[lieu({deg:1,marq:2,g:1,ar:S.dk==='hard'?6:0,arbre:S.dk==='hard'}),D3.prepare],ms)}
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;if(next)phaseQuiVient(ph+1);
   if(S.d.trial){if(next)enterPhase(ph+1);else victory();return}
   showCard(Object.assign({eye:ph===3?_('Phase III cleared','Phase III terminée'):ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},

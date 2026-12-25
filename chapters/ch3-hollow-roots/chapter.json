@@ -83,10 +83,6 @@
     "etincelle": "commun",
     "explosion": "commun",
     "foret-vent": "intro",
-    "foudre": {
-      "fichier": "foudre-c1",
-      "groupe": "commun"
-    },
     "fusion-egares": "phase2",
     "gerbe-pose": "intro",
     "glas-court": "commun",
@@ -172,7 +168,6 @@
     "souche-jaillit": "commun",
     "souche-rugit": "phase3",
     "sourd-profond": "phase2",
-    "tonnerre": "commun",
     "toucher": {
       "fichier": "toucher-c1",
       "groupe": "commun"
