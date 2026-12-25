@@ -1,0 +1,11 @@
+# C5 : les cinématiques reprennent les contres et le décor validés (25 déc. 2026)
+
+Kevin, 25 déc., 12 h 33 UTC : planches de sorts validées (« Oui, tout le C5 ») ; « l'argenté devra garder ses dégâts P1 entre les phases ».
+
+- Fins I, II, III et passage : l'ouverture joue le vrai contre de l'ultime (`ultimeDe`, `combat`, src-c5-cines/spectacle.js), plus de coup propre aux cinématiques. Raccord en 0,26 s.
+- Passage : le vieil homme tombe sur le dos, tête vers le lit ; le géant l'y porte, puis pose sa lanterne au pied du lit.
+- L'Argenté garde ses blessures de la phase I jusque dans le lit, verre fêlé compris.
+- Le décor abîmé reste, outro comprise : pilier abattu, dalles brûlées, chambre éventrée.
+- Durées : passage 26 s (+3,1), fin III 25,2 s (+1,6) ; fins I et II inchangées. Musique de la fin III à recaler.
+
+Rendu de ces scènes : en attente de l'avis de Kevin.

@@ -239,3 +239,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 : perspectives, ce qui passe devant et derrière, trois phases contrôlées (validé) · docs/decisions/2026-12-24-c5-perspectives.md
 - 2026-12-24 · C5 : l'esprit du Veilleur, entier aux ultimes, un bras et son arme aux rages (validé) · docs/decisions/2026-12-24-c5-contres-esprit.md
 - 2026-12-25 · C5 phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure (validé) · docs/decisions/2026-12-25-c5-p3-ultime-partie1.md
+- 2026-12-25 · C5 : cinématiques sur les contres validés, l'Argenté garde ses dégâts, décor abîmé jusqu'à l'outro (rendu à juger) · docs/decisions/2026-12-25-c5-cines-contres-valides.md

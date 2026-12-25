@@ -50,7 +50,7 @@ const pEveil=()=>{const p=pFin1(),U=pUltime(),d0=p.decor,s0=p.dos,m0=p.mil,v0=p.
   E.avant=(c,T,amb)=>rendre(c,U,U.ouv.hit+T-EV.frappe,amb);p.chocs=[];p.sansV=1;p.nuit=null;p.beats=[{k:'tenir',c:9.25,from:8.75,t:10.35}];
   const recul=T=>-34*ez(S01(T,EV.abat+.02,.4))-30*ez(S01(T,14.95,1.0)),b1=()=>S01(E.T,EV.breche,.12),b2=()=>E.T>=EV.h2?1:0;
   E.jour=T=>ez(S01(T,EV.breche,.45));E.recul=recul;
-  p.decor=t=>{const D=d0.call(p,t),T=E.T,g0=D.geant;if(b2())D.chaine=0;if(g0)D.geant=c=>{fissures(c,.55*ez(S01(T,EV.gronde+.1,.9))+.45*ez(S01(T,EV.abat,.25)));
+  p.decor=t=>{const D=d0.call(p,t),T=E.T,g0=D.geant;if(b2())D.chaine=0;if(T>=EV.breche+.08)D.nu=1;if(g0)D.geant=c=>{fissures(c,.55*ez(S01(T,EV.gronde+.1,.9))+.45*ez(S01(T,EV.abat,.25)));
     if(T>EV.breche-.02){if(!CIEL)CIEL=[ciel(VOU1),ciel(VOU2)];D5.poser(c,CIEL[b2()]);const k=E.jour(T);
       /* le jour descend d'un bloc : un pan large, plein, où la cendre brille */const w=b2()?1:.86,q=[[lp(740,540,w),4],[lp(770,975,w),4],[lp(800,1125,w),470],[lp(700,486,w),470]],G=c.createLinearGradient(0,0,0,480);G.addColorStop(0,'rgba(240,243,240,'+.12*k+')');G.addColorStop(.3,'rgba(232,236,236,'+.6*k+')');G.addColorStop(.6,'rgba(214,221,224,'+.6*k+')');G.addColorStop(1,'rgba(190,199,206,'+.2*k+')');poly(c,q,G);CA.lueur(c,762,190,360,.5*k);D5.rai(c,[[530,10],[965,10],[1170,470],[484,470]],.5*k,T,9,11);
       D5.cendres(c,T,{n:90,b:[500,40,520,390],z:3.2,vy:95,vx:10,v:1,a:.95*k,seed:51})}
@@ -70,7 +70,8 @@ const pEveil=()=>{const p=pFin1(),U=pUltime(),d0=p.decor,s0=p.dos,m0=p.mil,v0=p.
   for(const n of ['dos','mil','dev']){const f=p[n];p[n]=(c,t,X)=>{EFFR=1;f(c,t,X);EFFR=0}}
   return E};
 const SEC_EV=[[6.9,5],[EV.abat,22],[EV.abat+.14,12],[EV.jaillit,15],[EV.jaillit+.3,9],[EV.ecrase,15],[EV.breche-.05,10],[EV.breche+.35,17],[EV.breche+.75,8],[EV.h1,11],[EV.h2,24],[EV.h2+.13,14],[EV.h3,13]];
-function rendreEveil(c,E,T0,amb,q){const T=E.T=T0-DEC;if(T<EV.frappe+DU)return E.avant(c,T,amb);SANSCH=1;const t=enPlan(T),p=E.p,[k,cx,cy]=q;c.save();const [sx,sy]=secoue(T,SEC_EV),gr=S01(T,EV.gronde,.5)*(1-S01(T,EV.gronde+.8,.3))*2.6+S01(T,13.4,.5)*(1-S01(T,14.4,.2))*2.6+S01(T,EV.cede,.2)*(1-S01(T,EV.h1,.3))*2.2;c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);
+function rendreEveil(c,E,T0,amb,q){const T=T0-DEC,F=EV.frappe+DU;if(T<F)return E.avant(c,T,amb);suiteEveil(c,E,T0,amb,q);fonduAv(c,T-F,o=>E.avant(o,T,amb))}
+function suiteEveil(c,E,T0,amb,q){const T=E.T=T0-DEC;SANSCH=1;const t=enPlan(T),p=E.p,[k,cx,cy]=q;c.save();const [sx,sy]=secoue(T,SEC_EV),gr=S01(T,EV.gronde,.5)*(1-S01(T,EV.gronde+.8,.3))*2.6+S01(T,13.4,.5)*(1-S01(T,14.4,.2))*2.6+S01(T,EV.cede,.2)*(1-S01(T,EV.h1,.3))*2.2;c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);
   rendre(c,p,t,amb);SANSCH=0;
   /* gravillons qui sautent sur les dalles */if(gr>.1)for(let i=0;i<34;i++){const x=300+i*21+8*H2(i,5),y=HY-20+58*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],TN('pierre',.8))}
   /* la lanterne meurt : la salle s'éteint avec elle, le Veilleur seul garde sa lumière */

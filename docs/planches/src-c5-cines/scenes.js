@@ -42,8 +42,7 @@ const pFin2b=()=>{const p=pFin2(1);
 const PS={prend:2.6,porte:3.7,lit:5.7,pose:6.5,pied:7.3,verse:8.0,plein:10.1,leve:15.1,lame:15.9,fin:17.3};
 const pPassage=()=>{const N=PS,p=pNais(),B={q:[906,HY-8],a:.09},V0=vit5(),m1=p.mil,d1=p.dos,l0=p.sol,P0=p.K.filter(k=>k[0]<=NA.pose+(V0?.97:.01)).map(([t,o,...e])=>[t,{...o,/* la main passe sous lui, doigts relevés */...(t>=NA.prend?{fa:.95}:0),/* il plante la barre à bout de bras, derrière lui : rien ne la croise ensuite */...(t===1.25?{x:772,gx:96}:t===1.5?{x:776,n1:112,n2:116}:t===1.9?{x:752,nx:100,ny:-46,na:-.6,n1:88,n2:88}:0)},...e]),
   ge=(x,P,L,o)=>tient(E5({x,rot:-.4,dy:60,ec:26,bas:.5,tr:-.2,tx:-6,ty:14,by:6,br:-.06,bx:-8,ax:-10,ay:6,ar:-.1,prise:0,na:.5,nf:.45,ne:.6,ns:-1,n1:110,n2:114,fa:.95,ff:.45,fe:.6,f1:110,f2:118,fd:0,gx:92,gy:-196,ba:.1,pg:170},o),{p:P,l:L}),
-  /* la main sur lui : elle se pose, appuie, attend, recommence */touche=(y,o)=>ge(690,[676,HY-92],[446,y],{rot:-.42,dy:62,tr:-.3,ff:.1,fe:.6,nf:.4,fa:.1,f1:88,f2:92,n1:104,n2:100,...o}),
-  Z0=0;
+  /* la main sur lui : elle se pose, appuie, attend, recommence */touche=(y,o)=>ge(690,[676,HY-92],[446,y],{rot:-.42,dy:62,tr:-.3,ff:.1,fe:.6,nf:.4,fa:.1,f1:88,f2:92,n1:104,n2:100,...o});
   const K=[...P0,
    [N.verse+.35,ge(676,[640,HY-120],[532,HY-96],{rot:-.28,dy:58,tr:-.34})],[N.verse+1.3,{rot:-.2,dy:56,tr:-.42,nx:-40,ny:-190,fx:-150,fy:-150,eff:.4}],[N.plein-.1,{rot:-.14,dy:58,tr:-.4,eff:.7,nx:-20,ny:-190,fx:-130,fy:-160}],
    /* la lumière est là ; il ne se redresse pas. Il regarde ses mains, puis son ami */[N.plein+.5,{rot:-.12,dy:58,tr:-.42,ty:16,eff:0,nx:-60,ny:-176,na:.2,nf:.15,fx:-150,fy:-176,ff:.15,fe:.6}],[N.plein+1.0,{rot:-.2,dy:60,tr:-.2,ty:10}],
