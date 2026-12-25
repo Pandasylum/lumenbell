@@ -13,9 +13,12 @@ const une=(x,y,n)=>{const k=src.split(x).length-1;if(k!==(n||1))throw new Error(
 une('const LC=[];','');
 if(PL.includes(6))une('D6.PX+lp(-545,-340,u)*s','D6.PX+lp(-545,185-D6.PX,u)*s');
 if(PL.includes(7))une("if(t1<COUPE[7]){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z+3,1,480,270],[COUPE[7],1.12,590,290]],t1,2);contreUl(c,1,t1-Z,t1+3);return}",'');
+if(PL.includes(10))une("if(t0<OF){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z+2.6,1,480,270],[OF,1.2,640,262]],t0,2);contreUl(c,2,t0-Z,t0+3);voile(c,'#05030b',S(t0,OF-.35,OF));return}",'');
 une("[...S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}]]),Lx_(1,S6.LUMIERES_F())]","S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}],[S6.GARDIENS_F(),{}],[S6.LUMIERES_F(),{}]])");
 une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540");
 if(PL.includes(7))src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
+// le village de l'intro : son « loin » porte le même nom que celui des plans de combat, et ferait garder toute la rue
+if(Math.min(...PL)>5)une('function loin(c,pl){const P=n=>','function loinVillage(c,pl){const P=n=>');
 const LIEU_DE={7:'porte',8:'rempart1',9:'rempart1B',10:'rempart2'},US_DE={7:'doyen',8:'roi1',9:'roi1B',10:'roi2'};
 /* ---- secoue l'arbre : une déclaration reste si son nom est cité par ce qui reste (prudent : un homonyme garde tout) ---- */
 const directs=n=>{const L=[];for(const st of n.type==='Program'||n.type==='BlockStatement'?n.body:n.type==='ForStatement'?[n.init]:/^For(Of|In)/.test(n.type)?[n.left]:[])if(st){if(st.type==='VariableDeclaration')L.push(...st.declarations.flatMap(d=>noms(d.id)));else if(st.type==='FunctionDeclaration')L.push(st.id.name)}return L};

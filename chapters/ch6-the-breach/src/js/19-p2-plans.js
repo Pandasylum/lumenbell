@@ -212,10 +212,11 @@ const pRepos=o=>()=>{const g=grandir({id:'repos',len:1e9,base:o?{...R0,...OUVERT
  g.boss=function(c,t,X){const k=1+glisse('corps',0,.5,.5);c.save();if(k>1.001){c.translate(X.P.x,GY);c.scale(k,k);c.translate(-X.P.x,-GY)}b.call(this,c,t,X);c.restore()};return g};
 /* ---- ce qui reste cassé ---- et : rages gagnées ; o : armure ouverte (la partie 1 est finie, sa rage aussi) ; id : le plan qui les montre.
    La lampe et la tour manquent au décor (r3), les entailles restent dans les pièces du Roi, le parapet garde ses trous */
-const restes=(et,o,id)=>{const a=k=>et.includes(k),L=[],r1=o||a('rage1');ETAT.bras=a('rage2B')?1:0;
- const r3=()=>a('rage1B')?ECL.vide2:ECL.vide;if(r1)L.push(...restes6([[GARDE_F(),{xc:720,xf:720,calques:()=>({r3:id==='rage1B'?RONDE():r3()})}]]));else if(a('tour'))L.push({marque(){},calques:()=>({r3:ECL.vide})});
- if(a('rage1B'))L.push(...restes6([[LAMPE_L(),{xf:500}]]));else if(o)L.push(usure6(LAMPE_B));
- if(a('rage2'))L.push(...restes6([[BRAS_F({bloc}),{x1:600,xf:600}]]));if(a('rage2B'))L.push(...restes6([[ARRACHE_F(),{xf:486}]]));return L};
+const restes=(et,o,id,un)=>{const a=k=>et.includes(k),L=[],r1=o||a('rage1');ETAT.bras=a('rage2B')?1:0;
+ const n=a('rage1B')?2:id==='rage1B'?1:0;/* 0 : la tour manque ; 1 : pendant la ronde, le réverbère part en route ; 2 : il manque aussi */
+ const r3=[()=>ECL.vide,()=>RONDE(),()=>ECL.vide2][n];if(r1)L.push(...un('garde'+n,()=>restes6([[GARDE_F(),{xc:720,xf:720,calques:()=>({r3:r3()})}]])));else if(a('tour'))L.push(...un('tour',()=>[{marque(){},calques:()=>({r3:ECL.vide})}]));
+ if(a('rage1B'))L.push(...un('lampe',()=>restes6([[LAMPE_L(),{xf:500}]])));else if(o)L.push(...un('ouvert',()=>[usure6(LAMPE_B)]));
+ if(a('rage2'))L.push(...un('poing',()=>restes6([[BRAS_F({bloc}),{x1:600,xf:600}]])));if(a('rage2B'))L.push(...un('etreinte',()=>restes6([[ARRACHE_F(),{xf:486}]])));return L};
 let RONDE=()=>ECL.vide;const pRonde=()=>{const p=pRage1B();RONDE=p.r3;return p};
 /* anneau : dans la planche 1,7 s séparent la garde du saut ; le retour du fer est serré, la fauche presque intacte */
 const serre=(p,a,b,z)=>cadence(p,[[a,a],[b,a+LB.ECART-z],[b+.6,a+LB.ECART]]);

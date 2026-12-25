@@ -2,7 +2,7 @@
    Musiques validées le 23 déc. (docs/decisions/2026-12-23-c6-musiques.md). Phases II et III : la première boucle de chacune, le temps du chantier ; les autres attendent dans tools/son/ch6/jeu. Intro et outro : encore celles du modèle (Chapitre I).
    P : durée exacte d'un tour (s), lue dans la partition ; avec P les tours s'enchaînent sans trou (LB.audio.tours), sans P le fichier boucle tel quel. */
 const MUSIQUE=(()=>{
-  const F={menu:{n:'musique-menu',P:64},phase1:{n:'musique-p1',P:41.739},phase2:{n:'musique-p2',P:38.4},phase3:[{n:'musique-p3-1',P:32.542},{n:'musique-p3-2',P:30},{n:'musique-p3-3',P:29.091}],intro:{n:'musique-intro',une:1},outro:{n:'musique-outro',une:1}};
+  const F={menu:{n:'musique-menu',P:64},phase1:{n:'musique-p1',P:41.739},phase2:[{n:'musique-p2-1',P:38.4},{n:'musique-p2-2',P:35.556}],phase3:[{n:'musique-p3-1',P:32.542},{n:'musique-p3-2',P:30},{n:'musique-p3-3',P:29.091}],intro:{n:'musique-intro',une:1},outro:{n:'musique-outro',une:1}};
   const AMB={phase1:'ambiance-p1',phase2:'ambiance-p2',phase3:'ambiance-p3'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08};
   const SUITE={menu:['intro','phase1'],intro:'phase1',phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   let piste=null,amb=null;

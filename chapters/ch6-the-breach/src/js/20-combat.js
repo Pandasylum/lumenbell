@@ -26,8 +26,8 @@ const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
 const hor=()=>gt-S.f.t0;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
-  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0}
-  p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
+  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.rompu=null}
+  p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05&&!(s[4]&&S.dk==='easy')).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
 function saute(t,d){const F=S.f,p=F.p,P=copie(p.f(hor())),d0=gt-t-F.t0;F.t0+=d0;for(const g of F.G)if(g.h){g.h.a+=d0;g.h.b+=d0}/* les tenirs suivent l'horloge */p.lie={P,t0:t,d:d||.12};F.sons=F.sons.filter(s=>s[1]>=t-.05)}
@@ -65,7 +65,7 @@ const immobile=()=>LB.feats.gesture('still');
 /* marteler : chaque appui repousse d'un cran, elle regagne entre deux ; sans appui elle revient, le bouclier se fend puis se brise */
 function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:M[F.grand?'fin':'base'][S.dk]}),dt=S.dt,rep=gt-m.der;V.L.n=m.n;
   m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));V.k+=(m.but-V.k)*Math.min(1,dt/M.pas*1.6);V.fend=borne((rep-M.souple)/(M.brise-M.souple));
-  if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');rateC(g);return}
+  if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;V.rompu=t;son('casse');rateC(g);return}
   if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl)}}
 /* ---------- fin d'un sort, contre ---------- */
 function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
@@ -73,8 +73,8 @@ function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
   const reste=F.G.filter(g=>!g.res&&(g.k!=='ouv'||!F.rate&&dernier()));if(reste.length)return;
   const fin=Math.max(...F.G.filter(g=>g.k!=='ouv').map(g=>g.k==='mart'?g.fin||0:g.t));
   if(!F.rate&&dernier()){const K=p.K0;if(!F.G.some(g=>g.k==='ouv')&&t>=K.t-.02)riposte();return}
-  if(!dernier()){if(t>=fin+COMBAT.souffle)lance(F.file.shift());return}
-  if(t>=fin+COMBAT.rate)repos(LB.recup('rate',F.grand?null:F.T.sorts[F.id].poids)-COMBAT.rate)}
+  const Q=p.queue||0;/* queue : temps que le sort met à se retirer après son dernier coup */if(!dernier()){if(t>=fin+Math.max(COMBAT.souffle,Q))lance(F.file.shift());return}
+  const R=Math.max(COMBAT.rate,Q);if(t>=fin+R)repos(LB.recup('rate',F.grand?null:F.T.sorts[F.id].poids)-R)}
 function repos(d){S.suite=gt+Math.max(0,d-0);plan('repos',0)}
 function riposte(){const F=S.f,p=F.p,K=p.K0;p.contre=K;K.im=null;p.guide=true;F.k={t0:F.t0,coup:F.t0+K.hit+(F.grand===3?K.scene.use||0:0),n:LB.hitDmg(1,LB.perfSeries(F.vises,F.parf)),fait:false,grand:F.grand};son('riposte');const X=F.grand===3?SC[S.ph]&&SC[S.ph].fin:LB.bossDmg(S.bossHp,seuils(),F.k.n)>=S.bossHp?passage6():null;if(X&&X.n!=null&&!S.d.trial)PLANS.avance(S.ph,X);LB.feats.unlock('k-riposte')}
 function contre(){const F=S.f,k=F.k;if(!k.fait&&gt>=k.coup)frappe(k);
@@ -92,7 +92,9 @@ function tombe(){const X=passage6();if(X){S.mode='ko';S.t0=gt;S.held=false;LB.sc
 /* ---------- une image du combat ---------- */
 function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
   if(!p)return;
-  if(F.id&&p.bond&&hor()>=p.bond[0]&&hor()<p.bond[1])saute(p.bond[1],.5);
+  /* bond : [de, à, de, à…], ce que la version Facile d'une rage saute ; laisse : [instant, casse], ce qui est détruit même si la rage est ratée */
+  if(F.id&&p.bond)for(let i=0;i<p.bond.length;i+=2)if(hor()>=p.bond[i]&&hor()<p.bond[i+1]-.01)saute(p.bond[i+1],.5);
+  if(p.laisse&&hor()>=p.laisse[0]&&!F.et.includes(p.laisse[1]))F.et.push(p.laisse[1]);
   const v=p.nuit0&&!F.rate?p.nuit0(hor()):0;F.nu+=(v-F.nu)*Math.min(1,dt*COMBAT.nuit*2);
   while(F.sons&&F.sons.length&&hor()>=F.sons[0][1]){const s=F.sons.shift();if(!s[3]||F.k)son(s[0],s[2])}
   if(F.av&&gt-F.av.a>COMBAT.reste)F.av=null;
