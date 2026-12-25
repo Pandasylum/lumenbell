@@ -1,0 +1,11 @@
+# C5, phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure
+
+Demandé par Kevin le 25 déc. 2026 : « Manque pas un ultime partie 1 P3 ? », « Y a une rage à 5pv et un ultime à 1 comme tout le temps », « Donc ultime - transition - partie 2 faut que ça soit fluide ». La règle (`2026-12-23-c5-p3-pv.md`) le prévoyait, la planche l'avait oublié. **Le dessin est proposé, à juger** ; aucun code du jeu.
+
+- Sort, à 1 PV : bloquer, bloquer, sauter, tenir, bloquer. Facile : bloquer, tenir, bloquer. Au dernier coup, pour la première fois, la barre et le bâton tombent ensemble.
+- Point faible : leurs deux armes croisées, où la riposte se loge.
+- Contre : l'esprit du Veilleur, entier, main nue. Il ferme le poing sur la croix, tire (les talons du géant labourent la dalle), puis renvoie la barre dans son corps et le jette dans le mur.
+- Blessure neuve, dans toutes les difficultés : les lames de la hanche. En Facile et Normal, la crosse et le coude cassent ici, et non plus à la rage 1 (remplace ce point de `2026-12-24-c5-contres-esprit.md`) ; en Difficile, toujours à la rage 2.
+- Décor : troisième baie soufflée, trumeau percé, deux sillons dans la dalle. Gardés jusqu'à la fin ; ce sont les mêmes pierres qui manquent quand la chambre éclate à l'ultime de la partie 2.
+- Raccords : la dernière image de l'ultime est la première de la transition, et la dernière de la transition la première de la partie 2. Le genou cassé à la rage 1 et l'acier tombé à la naissance restent en partie 2 (ils disparaissaient). Bouton « D'un seul tenant » sur la planche.
+- Les cinématiques gardent l'ancien départ de la transition tant que la planche n'est pas validée.

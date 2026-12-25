@@ -227,3 +227,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-24 · C5 : le décor garde la marque des ultimes (salle brûlée, chambre éclatée), à juger · docs/decisions/2026-12-24-c5-decor-ultimes.md
 - 2026-12-24 · C5 : perspectives, ce qui passe devant et derrière, trois phases contrôlées (à juger) · docs/decisions/2026-12-24-c5-perspectives.md
 - 2026-12-24 · C5 : l'esprit du Veilleur, entier aux ultimes, un bras et son arme aux rages (à valider) · docs/decisions/2026-12-24-c5-contres-esprit.md
+- 2026-12-25 · C5 phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure (à juger) · docs/decisions/2026-12-25-c5-p3-ultime-partie1.md
