@@ -68,7 +68,7 @@ function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.
   /* la montagne du Clocher, ses deux épaules devant */
   function mont2(c,L){const x=667,y=168;roc(c,x,y,1,R2,0);c.save();c.translate(x,y+1);c.scale(1.08,1.08);c.translate(-x,-160);clocher2(c);c.restore();
     pic(c,x-88,y+42,150,190,43,L,AUBE.p2,.6);pic(c,x+96,y+34,170,200,47,L,AUBE.p2,.6)}
-  function oVal(c,p,t){CK.scene('o2');const z=1.14-.1*ez(p),x=480+30*(.5-p),y=300+16*p,Lo=[1100,250];
+  function oVal(c,p,t){CK.scene('o2');const [z,x,y]=reduce?[1.1,480,308]:BRAISES.cam(p),Lo=[1100,250];
     CK.plan(c,z,x,y,.3,c=>{CK.put(c,'ciel',[XA,-70,XB,420],c=>{cielAube(c,330,null,90);lune(c,[170,96,34],{t:['#f4e6e2','#d6c2d2','#a99cc4'],m:['rgba(150,128,176,.32)','rgba(136,116,168,.34)'],b:['rgba(255,250,250,.14)','rgba(120,108,164,.12)'],r:'rgba(255,252,250,.85)'});banc(c,360,150,380,48,12,'#665f94','#cf9ea4','rgba(66,60,108,.5)',Lo);banc(c,980,120,340,50,22,'#857aa4','#f8c0a8','rgba(84,76,122,.45)',Lo);banc(c,60,236,300,44,31,'#a287aa','#ffcfb4','rgba(110,90,136,.45)',Lo)});CK.scint(c,t,12,8,120)});
     CK.plan(c,z,x,y,.8,c=>CK.put(c,'loin',[XA,60,XB,470],c=>{[[-120,222,300,3],[40,190,300,7],[190,236,240,11],[330,206,300,13],[860,204,320,5],[980,238,240,15],[1100,188,320,23]].forEach(([a,b,w,s])=>pic(c,a,b,w,420-b,s,Lo,AUBE.p1,.32));CK.voile(c,230,330,'255,206,178',.7);
         mont2(c,Lo);CK.voile(c,262,360,'238,184,180',.75);
@@ -82,7 +82,7 @@ function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.
         /* chemin de neige tassée entre les maisons */ V2=a});
       if(V2)CK.vieVillage(c,V2,t,['#9a8db8','#c3adc6'])});
     CK.plan(c,z,x,y,1.7,c=>CK.put(c,'pre',[XA,370,XB,660],c=>{CK.crete(c,[[XA,494],[-60,500],[90,516],[260,534],[480,542],[700,534],[850,514],[980,500],[XB,492]],['#a39cca','#5c568e','#38325f','rgba(255,236,232,.08)','rgba(24,18,60,.16)'],83,1,660,'rgba(255,232,226,.8)');CK.foret(c,XA,170,514,88,26,17,1,'#1d183f','rgba(190,168,204,.75)');CK.foret(c,850,XB,508,96,27,29,1,'#1d183f','rgba(206,176,204,.75)')}));
-    neige(c,t,.6);vign(c,.4)}
+    if(!reduce)BRAISES.dessine(c,p,t,z,x,y,V2);neige(c,t,.6);vign(c,.4)}
   /* ------------------------------------------------ 3 : de sommet en sommet ------------------------------------------------ */
   const SP=[[300,250,13],[720,196,17],[1150,262,11],[1580,180,19],[2010,236,14]],AT=[.05,.13,.30,.46,.62],L3=[790,100,48];
   const NU3={p1:{sh:'#4f4680',mid:'rgba(70,60,112,.65)',lit:'#8a74a8',ns:'#6f68a6',nl:'#d6c2e4',nm:'rgba(118,110,170,.7)',rim:'rgba(244,232,255,.75)'},p2:{sh:'#352e62',mid:'rgba(48,42,88,.75)',lit:'#6d5e96',ns:'#5a5694',nl:'#c2b6e2',nm:'rgba(100,96,156,.75)',rim:'rgba(240,230,255,.75)'},p3:{sh:'#221c46',mid:'rgba(34,28,66,.8)',lit:'#54487e',ns:'#474384',nl:'#b2abde',nm:'rgba(84,80,140,.8)',rim:'rgba(236,228,255,.8)'}};

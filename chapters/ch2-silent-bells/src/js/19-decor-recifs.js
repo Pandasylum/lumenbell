@@ -105,8 +105,7 @@ DEC.RECIFS=(()=>{const {TAU,cl,rn,lg,rect,B,P,XL,XR,XW,AX,still,pp,poly,line,ton
   function vieAvant(c,t){const R=still(),tm=R?0:t;
     corde(c,tm,K.cordes[1]);
     /* la vague qui tape le bord : une lame claire se lève, se défait en gouttes */
-    if(!R){const Gb=K.gerbe,n=Math.floor(tm/Gb.every),u=(tm%Gb.every)/Gb.dur;if(u<1){const x0=Gb.xs[n%Gb.xs.length],q=rn(n+3),h=34*Math.sin(Math.PI*Math.min(1,u*1.25)),y=PG+1;if(h>1){const f=(z,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(x0-58*z,y);c.quadraticCurveTo(x0-34*z,y-h*.3*z,x0-20*z,y-h*z);c.quadraticCurveTo(x0-12*z,y-h*.55*z,x0-4*z,y-h*1.15*z);c.quadraticCurveTo(x0+6*z,y-h*.5*z,x0+16*z,y-h*.86*z);c.quadraticCurveTo(x0+28*z,y-h*.3*z,x0+58*z,y);c.fill()};f(1,'#6fb9b0');f(.72,'#c9f2e0')}
-        c.fillStyle='#eafff6';for(let i=0;i<Gb.n;i++){const vx=(q()-.5)*110,vy=40+q()*46,x=x0+vx*u,yy=y-vy*4*u*(1-u),z=(1-u)*(1.4+q()*2.4);c.beginPath();c.ellipse(x,yy,z,z*1.3,0,0,TAU);c.fill()}}}}
+    if(!R)RPR.quai(c,tm,K.gerbe,PG,H);}
   const LA=[70,PG,460,H+10];
   function lanterne(c,t,id){const dx=S.heroDX||0,a=cl(1-Math.abs(dx)/150)*(S.mode==='dead'?.4:1);if(a<=0)return;const L=K.lan,f=still()?1:.9+.1*Math.sin(t*L.f[0])*Math.sin(t*L.f[1]+1),o=c.globalAlpha;c.globalAlpha=o*a*f;bande(c,id,solD(true),LA[1],LA[3],LA[0],LA[2]+90);c.globalAlpha=o}
   /* Morse : la mer s'aplatit et noircit derrière le pont, jamais une bande par-dessus (k de 0 à 1, donné par 43-p3-da-game.js) */

@@ -162,7 +162,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  /* ---- l'image en cours ---- */
  const E={S:null,ph:0,g:null,actif:false,neuf:false,dep:-9,off:null,p:null,o:null,M:null};
  function suit(S,ph){const t=S.time;if(E.S!==S||t<E.t-.2){Object.assign(E,{S,g:null,actif:false,neuf:false,dep:-9,off:null,p:null,o:null});E.pou=[];ck=null;av='';repose()}
-  E.t=t;E.ph=ph;E.M=ctx.getTransform();const r=ph===1?pont():ph===2?fonderie():tour(),g=r&&{K:r[0],t:r[1]},p=E.g;
+  E.t=t;E.ph=ph;E.M=ctx.getTransform();const r=VIVANT.geste(ph)||(ph===1?pont():ph===2?fonderie():tour()),g=r&&{K:r[0],t:r[1]},p=E.g;
   if(g?!p||p.K!==g.K||g.t<p.t-.002||g.t>p.t+.12:p){E.neuf=!!(E.p||E.o);E.dep=t}
   if(g)(PAS.get(g.K)||[]).forEach(([a,x,k],i)=>{if(p&&p.K===g.K&&p.t<=a&&g.t>a){E.pou.push({t,x,k,i});if(k>=PIED.min[ph])snd('pas-colosse',PIED.v*k,{rate:PIED.r})}});
   E.g=g;E.actif=!!g||t-E.dep<FONDU&&!!(E.p||E.off);if(!E.actif){E.off=null;repose()}return E.actif}
@@ -263,14 +263,14 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   if(p.bt){p.bt[0]-=sx;p.bt[1]-=sy;if(o.feu)p.bfeu=(k,x,y)=>{k.save();k.translate(-sx,-sy);o.feu(k,x+sx,y+sy);k.restore()}}
   if(K===MARTEAU)manche(p,d,g.t,ex,ey,s,sx,sy);
   if(dp){DEPART.corps(p,ph,dp);AL={bat:lerp(AL.bat,DEPART.ailes(ph),dp),env:lerp(AL.env,1,dp)}}   /* fin de phase : il va jusqu'à la première image de la scène */
-  p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);if(ph===1)feuDos(k,M,t)};
+  p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);if(ph===1)feuDos(k,M,t);else if(ph===2)LAVES.feuDos(k,M,t,QR.rage||0)};
   c.save();c.translate(sx,sy);const r=COLOSSE.vif(c,p);
   if(o.breath!=null&&p.ja<6){const N=[r.T(-63.6,-218.9),r.T(-48.8,-219.8),r.T(-49.7,-202.2)];for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;c.fillStyle='rgba(72,52,80,'+(.42*(1-age)*env*(o.smoke||1))+')';c.beginPath();c.arc(x,y,q,0,TAU);c.fill()}}
-  if(ph===1)feuCorps(c,r,p,t);c.restore();
+  if(ph===1)feuCorps(c,r,p,t);c.restore();E.vue={r,p,s,X:ex+sx*s,Y:ey+sy*s};
   const S=q=>[q[0]+sx,q[1]+sy],br=([a,b])=>({E:S(a),W:S(b)}),rig={far:S(r.far),near:S(r.near),fa:br(r.plaies.bras[0]),na:br(r.plaies.bras[1]),hpt:(x,y)=>S(r.T((x+46)/1.08-46,(y+230)/1.08-230)),mouth:S(r.T(-49.6,-200+p.ja*.4)),gueule:S(r.gueule),coeur:S(r.coeur),pt:(x,y)=>S(r.A(x,y)),head:S(p.ham?[p.ham.x,p.ham.y]:r.A(94,-256)),P:S(p.main||r.A(94,-256)),dir:[1,0],applyM:()=>{}};
   if(ph===1)bouches(r,q=>[ex+(q[0]+sx)*s,ey+(q[1]+sy)*s]);if(o.front)o.front(rig);return rig}
  /* une ombre sous chaque pied, là où il est vraiment ; la poussière de ses appuis */
  function ombres(c,o,x0,y0,s,k){if(!E.g)return COLOSSE.ombres(c,o,x0,y0,s,k);const [X0,Y0]=org(),d=E.g.K(E.g.t);COLOSSE.ombres(c,{fx:(o.fx||0)+d.F[0],fl:(o.fl||0)-d.F[1],fa:o.fa,nx:(o.nx||0)+d.P[0],nl:(o.nl||0)-d.P[1],na:o.na},X0+d.hx*.4*s,Y0,s,1)}
  const PAS=new Map([[MARTEAU,[[1.02,-94,.9],[2.17,-108,1]]],[BOULE,[[.9,-98,.8],[1.94,112,.7]]],[SOUFFLE,[[.65,-92,.8],[1.5,112,.7]]],[RAGE,[[RK0+.86,-88,1]]],[SOUFFLE3,[[.55,-92,.8]]],[ONDES,[[.63,-150,.6],[1.13,-150,.6],[1.63,-150,.7]]],[ONDES2,[[.63,-150,.6],[1.13,-150,.6]]]]);
  function poussiere(){const P=E.pou;if(!P||!P.length)return;const [X0,,s]=org();E.pou=P.filter(q=>E.t-q.t<1.3);for(const q of E.pou)rouleau(ctx,D,X0+q.x*s,E.t-q.t,q.k,500+q.i*7,0,.8,E.ph===3?['#6d74a6','#aab2d8']:null)}
- return{suit,calme,neutre,fond,clocher,dessine,ombres,ailes,aileVol,poussiere,charge,jet:depart,get g(){return E.g},get actif(){return E.actif},PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,QUEUE,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
+ return{suit,calme,neutre,fond,clocher,dessine,ombres,ailes,aileVol,poussiere,charge,jet:depart,get g(){return E.g},get vue(){return E.vue},get actif(){return E.actif},PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,QUEUE,CRI2,CHOC2,SOUFFLE3,ONDES}}})();

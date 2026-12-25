@@ -194,7 +194,7 @@ function cretes(c,base,amp,seed,cols,k){const [lit,mid,sh]=cols,p=ridge(c,base,a
     for(let bi=0;bi<2;bi++){let x=((bi?1-t:t)*MP-120)%MP;while(x>XL)x-=MP;for(;x<XR;x+=MP)ctx.drawImage(mb[bi],x,MY[bi],MP,MH)}}
   /* lueur chaude sous les arches, seule (menu, cinématique d'intro) : tgt = contexte cible */
   function archGlow(time,tgt){arches(tgt||ctx,reduce?.9:.9+.1*Math.sin(time*4.2))}
-  return{build,mist,archGlow,sky,front,lum,free(){if(sol)for(const k in sol)LB.mem.zero(sol[k].e);if(mb)mb.forEach(LB.mem.zero);sol=mb=null}};
+  return{outils:{dalles,rect,poly,FY,NY,LU,LAYER},build,mist,archGlow,sky,front,lum,free(){if(sol)for(const k in sol)LB.mem.zero(sol[k].e);if(mb)mb.forEach(LB.mem.zero);sol=mb=null}};
 })();
 /* mémoire (LB.mem) : calques du pont (ciel, pont, vignette) libérés pendant la phase III (25 Mo à dpr 2, inutiles au sommet), refaits au prochain accès ;
    accès toujours par pFar() / pBridge() / pVig() */

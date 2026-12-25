@@ -109,7 +109,7 @@ const Q=cuve('salle',{salle,bas,lus:P2D.lustre},['p3','intro','outro']);
 return{livres,feuille,cla,travee,colonne,glac:glacons,E,X0,WW,Q,og}})();
 if(!K4.R.verre)Object.assign(K4.R,{verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4']});
 /* ---------- la vie de la salle : lustre, neige par la vitre, givre en suspens, gouttes, rouleau ---------- */
-const roomBack=(c,T)=>{const Q=A4.Q;c.drawImage(Q.salle,A4.X0,0,A4.WW,H);
+const roomBack=(c,T)=>{LUX.note(c);const Q=A4.Q;c.drawImage(Q.salle,A4.X0,0,A4.WW,H);
   {const a=.045*Math.sin(T*.85)+.015*Math.sin(T*2.1);c.save();c.translate(DEC_T.lustre.x-116,-26);c.rotate(a);P1D.chaine(c,[0,0],[0,58],0,.6);c.drawImage(Q.lus,-75,48,150,140);c.restore()}
   {const r=rn(9);c.fillStyle='#eef8f2';c.beginPath();for(let i=0;i<34;i++){const v=lp(16,30,r()),u=(T*v/150+r())%1,x=440+u*lp(-80,110,r())+Math.sin(T*.8+i)*7,y=266+u*150,s=(.7+r()*1.1)*Math.sin(u*Math.PI);c.moveTo(x+s,y);c.arc(x,y,Math.max(.1,s),0,TAU)}c.fill()}
   for(const [x,y,P,o] of DEC_T.drip){const u=((T+o)%P)/P;if(u<.16){const k=u/.16;c.fillStyle='#d6eef0';c.beginPath();c.ellipse(x,y+k*k*(BY+20-y),1.1,3.4,0,0,TAU);c.fill()}else if(u<.24)LB.fx.gerbe(c,x,BY+22,(u-.16)/.08,6,12,'#d6eef0',x)}
@@ -119,7 +119,7 @@ const roomBack=(c,T)=>{const Q=A4.Q;c.drawImage(Q.salle,A4.X0,0,A4.WW,H);
 const RWA=[1,1.1,1.23,1.4,1.62,1.9,2.28];
 function chaleur3(c,x,rows,f){for(let i=0;i<rows.length-1;i++){const ya=sy(rows[i])+.8,yb=sy(rows[i+1])-.9,off=(i%2)*40;for(let u=-600+off;u<1500;u+=80){const a=fx(u,ya)+.8,b=fx(u+80,ya)-.8,d=fx(u+80,yb)-1,e=fx(u,yb)+1,q=Math.hypot(((a+b+d+e)/4-x)/172,((ya+yb)/2-412)/58);if(q>=1)continue;c.fillStyle='rgba(255,172,92,'+(f*.5*(1-q)*(.75+.25*P1D.HS(u|0,i)))+')';c.beginPath();c.moveTo(a,ya);c.lineTo(b,ya);c.lineTo(d,yb);c.lineTo(e,yb);c.fill()}}}
 const lumRoom=(c,T)=>{const vx=W_.vx||0;chaleur3(c,VX+vx+46,RWA,W_.lan==null?1:W_.lan);c.save();c.beginPath();c.rect(-A4.E,378,A4.WW,162);c.clip();ombre4(c,VX+vx,[480,190],OMBV,.4,W_.vy||0);c.fillStyle='rgba(4,14,42,.42)';c.beginPath();c.moveTo(606,GY+1);c.quadraticCurveTo(700,GY+20,770,GY+52);c.lineTo(1010,GY+44);c.quadraticCurveTo(900,GY+10,836,GY+1);c.fill();c.restore()};
-const roomFront=(c,T)=>{const g=c.globalAlpha;c.drawImage(A4.Q.bas,A4.X0,410,A4.WW,130);
+const roomFront=(c,T)=>LUX.premier(c,()=>roomFront0(c,T)),roomFront0=(c,T)=>{const g=c.globalAlpha;c.drawImage(A4.Q.bas,A4.X0,410,A4.WW,130);
   /* registre ouvert sur la table : une page se soulève */
   c.save();c.translate(896,464);c.rotate(-.15);const k=.5+.5*Math.sin(T*DEC_T.page.f),P=v=>K4.T('papier',v),q=K4.poly;q(c,[[-42,2],[42,2],[45,9],[-45,9]],K4.T('cuir3',.3));q(c,[[-40,-3],[0,-1],[0,6],[-40,3]],P(.5));q(c,[[0,-1],[40,-3],[40,3],[0,6]],P(.38));q(c,[[-40,-3],[0,-1],[0,1],[-40,-1]],P(.8));c.fillStyle=P(.06);for(let i=0;i<3;i++)c.fillRect(-34,-1+i*1.5,26-i*3,.7);
   const l=k*17;c.fillStyle=P(.72);c.beginPath();c.moveTo(0,-1);c.quadraticCurveTo(18,-5-l,38-k*8,-4-l*.8);c.lineTo(39,-2.6);c.quadraticCurveTo(18,-3,0,.6);c.fill();c.strokeStyle=P(1);c.lineWidth=1.2;c.beginPath();c.moveTo(0,-1);c.quadraticCurveTo(18,-5-l,38-k*8,-4-l*.8);c.stroke();c.restore();c.globalAlpha=g};

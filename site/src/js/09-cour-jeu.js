@@ -3,7 +3,7 @@
    TG : secondes depuis le début du tour ; hit = contact ; dur = durée à tenir (Facile plus courte, Normal et Difficile égales). La difficulté ne change ni l'annonce ni la vitesse. */
 const COUR=(()=>{const {TAU,cl,ez,lp,rn,poly,css,ramp,mx}=LB.vol,{trait,SOL,POU}=COUR_D,FX=LB.fx,{corde,boule,PA}=MANN;
 const HX=300,MX=664,Y0=.5,N=1/60,R=120,GX=HX+114,GY=SOL-74,REPOS=[592,SOL-12],CO=[HX,SOL-64];
-const TG={block:{len:3.200,hit:1.500,tell:.35},dodge:{len:3.900,hit:1.550,tell:.35,vol:.36},parfait:{len:5.400,hits:[1.450,2.100,2.750],tell:.35,tir:.75},
+const TG={final:{len:COMBO.TF.len,hit:99,tell:99},block:{len:3.200,hit:1.500,tell:.35},dodge:{len:3.900,hit:1.550,tell:.35,vol:.36},parfait:{len:5.400,hits:[1.450,2.100,2.750],tell:.35,tir:.75},
  feinte:{len:5,hits:[1.550,3.250],tell:.4,arme:1.150,retour:.35},
  dessus:{len:4.300,hit:1.650,tell:.4,dur:{easy:.7,normal:1,hard:1}},autour:{len:4.700,hit:1.550,tell:.4,dur:{easy:.8,normal:1.200,hard:1.200}},
  release:{len:5,hit:1.450,tell:.4,dur:{easy:.9,normal:1.300,hard:1.300},vol:.42,apres:2.100},
@@ -26,9 +26,9 @@ const esq=g=>g==='dodge'||g==='jump',libre=g=>g==='pierce'||g==='hammer',tenu=g=
 function neuf(g,dk,b){H+=5000;const c0=J&&b!=null?(z=>z<=b?z:J.c0)(chocJ(J,J.u)):-99;LB.diff.use(LB.diff.apply(dk));horloge(()=>{LB.parfait.init({scene:true,cible:but,fixe:()=>LB.motion.reduced(),stop:d=>{J.gel=Math.max(J.gel,d)}});LB.parfait.reset()});
   J={c0,S:g==='feinte'?suite(b):null,jets:[],b:b==null?4:b,g,dk,T:TG[g],u:0,gel:0,pl:LB.hero.create(),held:false,pressT:-9,relT:-9,ev:{},res:g==='parfait'?[null,null,null]:null,app:[],k:0,cail:[],coups:[],f:TG[g].base||0,fq:0,fin:TG[g].len,touche:-9,casse:-9};J.M=corps(0)}
 const dit=(n,t)=>{if(J.ev[n]==null)J.ev[n]=t==null?J.u:t};
-function appui(){if(J.held)return;J.held=true;const u=J.u,p=J.pl;J.app.push([u,null]);
+function appui(){if(J.held||J.g==='final')return;J.held=true;const u=J.u,p=J.pl;J.app.push([u,null]);
   /* une grosse botte arrive : tenir charge le saut, relâcher bondit (comme au Chapitre IV) */
-  if(J.g==='jump'&&u>J.T.hit+.4&&u<J.T.gros.hit&&!J.bond){if(p.s==='ready')J.chg={t:u};else p.deny=LB.HERO_T.deny;return}
+  if(J.g==='jump'&&!J.combo&&u>J.T.hit+.4&&u<J.T.gros.hit&&!J.bond){if(p.s==='ready')J.chg={t:u};else p.deny=LB.HERO_T.deny;return}
   if(J.g==='hammer'){if(!J.res&&u>=J.T.hit&&J.coups.length<J.T.n[J.dk]){J.coups.push(u);J.fq+=J.T.cran}return}
   if(tenu(J.g)){if(J.ev.casse!=null&&u-J.ev.casse<.6)return;const h=J.T.hit,rate=J.res==='rate'&&u<h+J.T.dur[J.dk]+.2;/* trop tard : le dôme éclate dès l'appui */if(rate){if(J.ev.casse==null){dit('casse');J.bleu=1}return}if(p.s==='hurt')return;
     if(p.s!=='ready'){p.deny=LB.HERO_T.deny;return}J.pressT=u;J.dome=1;return}
@@ -61,11 +61,11 @@ function pas(){H+=1000/60;if(J.gel>0){J.gel-=N;return}const u0=J.u,u=J.u+=N,T=J.
   else{const h=T.hit,d=T.dur[J.dk],m=J.g==='dessus'?REGLE.touche:REGLE.grace;if(!J.res&&u>=h){if(J.dome)J.res='tient';else if(u>=h+m){J.res='rate';J.mal=u+(J.g==='dessus'?0:.1)}}
     if(J.dome){const f=LB.HERO_T.release.fatigue[J.dk];J.warn=u-J.pressT>f*REGLE.alerte;if(u-J.pressT>f){if(J.res==='tient')casse(1);else{J.dome=0;dit('casse');J.bleu=0}}else if(J.res==='tient'&&J.g!=='release'&&u>=h+d&&J.ev.fin==null)fini()}
     if(J.ev.rel!=null&&u0<J.ev.rel+T.vol&&u>=J.ev.rel+T.vol){dit('tete');J.gel=.06}}
-  bottes();J.M=corps(u);if(J.g==='block'||J.g==='feinte'||J.g==='autour'||J.g==='parfait'||J.g==='jump')boulePos(u);if(J.g==='release'&&J.res==='tient'){const h0=Math.max(T.hit,J.pressT);J.pris=cl((u-h0)/(T.hit+T.dur[J.dk]-h0))}}
+  if(J.g==='final'&&u0<COMBO.TF.touche&&u>=COMBO.TF.touche){dit('contre');J.gel=.04}bottes();J.M=corps(u);if(J.g==='block'||J.g==='feinte'||J.g==='autour'||J.g==='parfait'||J.g==='jump')boulePos(u);if(J.g==='release'&&J.res==='tient'){const h0=Math.max(T.hit,J.pressT);J.pris=cl((u-h0)/(T.hit+T.dur[J.dk]-h0))}}
 /* ---------- le mannequin, à chaque instant ---------- */
 const eo=v=>1-Math.pow(1-cl(v),3),ei=v=>{v=cl(v);return v*v*v},ress=(d,w,z)=>d<0?0:Math.exp(-z*d)*Math.sin(w*d);
 function lacet(u){const y=lacet0(u),q=ez((u-J.fin+.85)/.75);if(!q)return y;const n=Y0+TAU*Math.round((y-Y0)/TAU);return lp(y,n,q)}
-function lacet0(u){const T=J.T,E=J.ev,h=T.hit;
+function lacet0(u){const T=J.T,E=J.ev,h=T.hit;if(J.g==='final')return COMBO.lacet(u,Y0);
   if(J.g==='block'){const a=ez((u-T.tell)/.62),b=ei((u-h+.44)/.34);let y=lp(Y0,2.750+.035*Math.sin(u*46)*a*(1-b),a);y=lp(y,.14,b);return lp(y,Y0,ez((u-h-.12)/.8))}
   if(J.g==='feinte'){let y=Y0;for(const s of J.S){const r=s.k==='r',a=r?ez((u-s.h+.66)/.24):ez((u-s.h+T.arme)/.56);if(a<=0)break;y=lp(y,2.750+.035*Math.sin(u*46)*a,a);y=lp(y,s.k==='f'?.3:.14,ei((u-s.h+.44)/.34));y=lp(y,Y0,ez((u-s.h-.12)/.5))}return y}
   if(J.g==='jump'){const t0=h-T.vol,a=ez((u-T.tell)/.62),b=ei((u-t0+.3)/.34);let y=lp(Y0,2.750+.035*Math.sin(u*46)*a*(1-b),a);y=lp(y,.05,b);return lp(y,Y0,ez((u-h-T.ret[0])/.9))-TAU*ei((u-T.gros.hit+T.gros.vol+.5)/.5)*.55-TAU*.45*eo((u-T.gros.hit+T.gros.vol)/1.100)}
@@ -82,7 +82,7 @@ const FIXE=.45,AILLEURS=3.9;
 function corps(u){const E=J.ev,y=lacet(u),sp=(y-lacet(Math.max(0,u-.03)))/.03;let lean=0,hy=0,hl=.03*Math.sin((u+J.b)*1.100),lu=.55,oeil=0,bal=0,maigre=0;const T=J.T,h=T.hit;
   lean+=-.0045*sp*(Math.abs(sp)>1?1:Math.abs(sp));lean=Math.max(-.1,Math.min(.1,lean));
   if(J.g==='block'&&u>h+.02)lean+=-.03*ress(u-h,14,5);
-  if(E.contre!=null&&J.g==='hammer'){const d=u-E.contre;/* un renvoi de débutant : il se balance, c'est tout */lean+=.07*ress(d,9,2.400);hl+=.12*ress(d,8,2.400);bal=.3*ress(d,8,2)}else if(E.contre!=null){const d=u-E.contre;lean+=.24*ress(d,13,3.200);hl+=.3*ress(d,10,3);oeil=ez(d/.12)*(1-ez((d-.5)/1));lu=lp(lu,1,ez(d/.1)*(1-ez((d-.9)/1)));bal=.6*ress(d,9,2)}
+  if(E.contre!=null&&(J.g==='hammer'||J.g==='final')){const d=u-E.contre;/* un renvoi de débutant : il se balance, c'est tout */lean+=.07*ress(d,9,2.400);hl+=.12*ress(d,8,2.400);bal=.3*ress(d,8,2)}else if(E.contre!=null){const d=u-E.contre;lean+=.24*ress(d,13,3.200);hl+=.3*ress(d,10,3);oeil=ez(d/.12)*(1-ez((d-.5)/1));lu=lp(lu,1,ez(d/.1)*(1-ez((d-.9)/1)));bal=.6*ress(d,9,2)}
   if(E.tete!=null){const d=u-E.tete;lean+=.17*ress(d,13,3.200);hy=-TAU*2*eo(d/1.250);hl+=.34*ress(d,9,2.600);bal=.5*ress(d,9,2)}
   /* le vrai coup : le masque ne le quitte pas des yeux ; la feinte : il regarde ailleurs */
   const vise=(v,k)=>{hy+=(v-y-hy)*k};if(J.g==='feinte')for(const s of J.S){const k=ez((u-s.h+T.arme)/.34)*(1-ez((u-s.h-.12)/.4));if(s.k!=='f')vise(FIXE,k);else{vise(AILLEURS+.12*Math.sin(u*5),k);hl-=.1*k}}
@@ -127,7 +127,7 @@ function boulePos0(u){const T=J.T,A=bras(),P=pend(A),pr=ez((u-T.tell)/.34),rl=J.
     if(i===0){const v=(u-t0)/.3,e=v*(.55+.45*v);return{p:[lp(J.jet[0],g[0],e),lp(J.jet[1],g[1],e)-26*Math.sin(Math.PI*e)],z:1,v:1}}
     if(i>0){const d=H3[i]-H3[i-1],t=u-H3[i-1],b=d-.24,rt=J.res[i-1]==='rate',o=rt?[HX+34,GY]:g,t1=rt?.1:TOUCHE,a=.3;if(t<t1)return rt?{p:[lp(g[0],o[0],cl(t/.05)),GY],z:1,v:t<.05?1:0,sq:t<.05?0:.6}:{p:g,z:1,sq:1-.35*t/t1};if(t<a){const v=eo((t-t1)/(a-t1));return{p:[lp(o[0],P[0],v),lp(o[1],P[1],v)-34*Math.sin(Math.PI*v)],z:lp(1,A[2],v),v:.6}}if(t<b)return{p:P,z:A[2],v:.6};if(J.jn!==i){J.jn=i;J.jl=P}const v=(t-b)/.24,e=v*(.55+.45*v);return{p:[lp(J.jl[0],g[0],e),lp(J.jl[1],g[1],e)-18*Math.sin(Math.PI*e)],z:1,v:1}}
     const t=u-H3[2];if(rl.contre!=null&&u>rl.contre){const w=ez((u-rl.contre)/.2);if(!J.pc)J.pc=J.pB||REPOS;return leve({p:J.pc,z:1},A,P,w)}if(J.res[2]==='rate'){const X=HX+34;if(t<.05)return{p:[lp(g[0],X,t/.05),GY],z:1,v:1};const r=rebond(t-.05,[X,GY],X+46,-120,.6),b=ez((t-.75)/.75);return{p:[lp(r[0],REPOS[0],b),r[1]],z:1}}return t<TOUCHE?{p:g,z:1,sq:1-.35*t/TOUCHE}:{p:rebond(t-TOUCHE,g,REPOS[0]-46,-330,.95),z:1}}
-  return leve({p:REPOS,z:1},A,P,ez((u-.05)/.45))}
+  return leve({p:REPOS,z:1},A,P,ez((u-.05-(J.g==='final'?COMBO.TF.touche-.7:0))/.45))}
 /* avant de tourner, il remonte la boule sous son bras : elle tourne avec lui, corde courte, au lieu de traîner par terre ; w : 0 au sol, 1 pendue */
 const leve=(B,A,P,w)=>w<=0?B:{p:[lp(B.p[0],P[0],w),lp(B.p[1],P[1],w)],z:w<.6?1:A[2],v:Math.abs(J.M.sp)>7?.6:0};
 /* ---------- dessin ---------- */
@@ -294,7 +294,7 @@ function ouille(c,m){if(m>=AIE.reste)return V(c,'walk',{vit:-(J.aie?J.aie[1]:AIE
   const o=V(c,'idle',{dy:-6*bo,apres:A=>{const g=(n,x)=>{A[n]=(A[n]||0)+x};A.deux=0;g('iy',-.02*choc-.12*plie);g('q',-.2*choc+.13*plie);g('tete',-.22*choc+.14*plie+.13*non*Math.sin((m-.24)*30));g('pr',-10*choc-9*plie);g('pv',5*choc+3*plie);g('lv',12*choc);g('av',-.4*choc);g('lr',2*bo);
     g('mx',14*choc-8*plie);g('my',-24*choc-6*plie);A.mf=lp(A.mf,choc>.3?0:.8,Math.max(choc,plie));g('til',-.05*choc+.07*plie);g('lampe',.35*Math.sin(m*16)*Math.exp(-3*m));A.capeUp=lp(A.capeUp||0,.08,choc);A.vent=1.050}});NOVICE.plisse=0;return o}
 function heros(c){const u=J.u,p=J.pl,E=J.ev,md=u-J.touche;
-  if(enMal(u))return ouille(c,md);
+  if(J.g==='final')return COMBO.heros(V,c,J);if(enMal(u))return ouille(c,md);
   if(J.g==='release'&&E.rel!=null&&u-E.rel<.8){const r=u-E.rel;return V(c,'counter',{k:ez(r/.1)*(1-ez((r-.4)/.4))})}
   if(J.dome){return V(c,'hold',{apres:encaisse(u)})}
   if(E.tir!=null&&u-E.tir<1.250){const r=u-E.tir;return V(c,'cast',{k:1,anim:LB.contre.corpsTir(r,.24,.5)})}
@@ -334,7 +334,7 @@ const encaisse=u=>A=>{const g=J.g,t=u-J.pressT,h=J.T.hit,d=J.T.dur?J.T.dur[J.dk]
 function poussePas(c){if(J.g!=='dodge'||!(J.pressT>0))return;const a=J.u-J.pressT;LB.contre.poudre(c,HX,SOL+4,a-.02,1,.5,4);LB.contre.poudre(c,HX+PASC.x-6,SOL+4,a-PASC.d*.9,0,.7,6);if(J.res!=='ok')LB.contre.poudre(c,HX,SOL+4,a-PASC.reste-PASC.revient,0,.5,3)}
 /* la garde se replie peu après un arrêt */
 const garde=()=>{const D=LB.hero.dur('block').act,hs=J.g==='parfait'?J.T.hits:J.S?J.S.filter(s=>s.k!=='f').map(s=>s.h):[J.T.hit],h=hs.find(h=>h>=J.pressT-.01&&h<=J.pressT+D+.06);return h!=null&&J.u>=h?Math.min(D,h-J.pressT+.2):D};
-function peint(c){horloge(()=>{LB.contre.novice(true,{terre:TERRE});const u=J.u,M=J.M,g=J.g,Bd=boulePos(u),A=bras(),md=u-J.touche;const fixe=LB.motion.reduced(),t=fixe?CALME:u+J.b;COUR_D.dessine(c,.42+.05*Math.sin(t*2.300)+(J.dome||E_tir()?.28:0),t,fixe?99:u+J.b-chocJ(J,u));VEILLE.peint(c,J,t,fixe);ombreLongue(c,MX,34,92);const px=(g==='dodge'?pasCote(u).x:0)+aieX(u);ombreLongue(c,HX+px,17,80);
+function peint(c){horloge(()=>{LB.contre.novice(true,{terre:TERRE});const u=J.u,M=J.M,g=J.g,Bd=boulePos(u),A=bras(),md=u-J.touche;const fixe=LB.motion.reduced(),t=fixe?CALME:u+J.b;COUR_D.dessine(c,.42+.05*Math.sin(t*2.300)+(J.dome||E_tir()?.28:0)+COMBO.clair(J),t,fixe?99:u+J.b-chocJ(J,u));VEILLE.peint(c,J,t,fixe);ombreLongue(c,MX,34,92);const px=(g==='dodge'?pasCote(u).x:0)+aieX(u);ombreLongue(c,HX+px,17,80);
   ombreSac(c);const dx=px;LB.watcherShadow(c,HX+dx+(g==='hammer'?recul(u):0),SOL,.42*(g==='dodge'?1-.03*pasCote(u).y:g==='jump'?1-.55*Math.max(J.pressT>0?Math.sin(Math.PI*cl((u-J.pressT)/J.T.saut[0])):0,J.bond?1.250*Math.sin(Math.PI*cl((u-J.bond.t)/J.bond.D)):0):1));
   /* passes de derrière */
   if(g==='hammer')remous(c,true,J.T.tell,Math.min(u,fini4()));if(g==='dessus'){remous(c,true,J.T.tell,J.T.hit+J.T.dur[J.dk]);bourrasque(c,true)}if(g==='release')ronde(c,true);
@@ -348,7 +348,7 @@ function peint(c){horloge(()=>{LB.contre.novice(true,{terre:TERRE});const u=J.u,
   const der=!Bd.orb&&A[2]<0&&(Bd.z||0)<0;if(der){tir();nue()}
   MANN.dessine(c,MX,SOL,Object.assign({},M,{tr:Bd.p[0]*.05}),u);if(g==='dessus')remous(c,false,J.T.tell,J.T.hit+J.T.dur[J.dk]);if(g==='hammer')remous(c,false,J.T.tell,Math.min(u,fini4()));
   if(!der&&!Bd.orb){tir();if(Bd.p[0]>HX+60||g==='jump'&&Bd.z<0)nue()}if(Bd.orb)tir();if(g==='jump')rase(c);
-  sac(c);if(g==='hammer')poussee(c,1);if(J.bot)for(const [t,x,w,f] of J.bot.po)if(u-t<.8)LB.contre.poudre(c,HX+w+x*.9,SOL+4,u-t,f<.3?1:0,f,Math.round(t*60)%9);if(g==='jump')elan(c,true);poussePas(c);const L=heros(c);
+  sac(c);if(g==='hammer')poussee(c,1);if(J.bot)for(const [t,x,w,f] of J.bot.po)if(u-t<.8)LB.contre.poudre(c,HX+w+x*.9,SOL+4,u-t,f<.3?1:0,f,Math.round(t*60)%9);if(g==='jump')elan(c,true);poussePas(c);COMBO.dos(c,J);const L=heros(c);
   const da=J.dome?LB.domeAlpha(u-J.pressT):J.relT>0&&J.ev.casse==null&&u-J.relT<.2?1-ez((u-J.relT)/.18):0;if(da>0)LB.drawDome(c,HX,SOL,{r:R,a:da,t:u,warn:J.dome&&J.warn});
   if(J.ev.casse!=null){const q=(u-J.ev.casse)/LB.DOME_CRUSH;if(q<1)LB.domeCrush(c,HX+(g==='hammer'?46:0),SOL,g==='hammer'?84:R,q,{ca:-.7,bleu:J.bleu})}
   if(!tenu(g)&&!esq(g)&&!libre(g)&&J.pressT>0){const t=u-J.pressT;if(t>=0&&t<garde())LB.drawBlock(c,HX,SOL,t,LB.hero.dur('block').act)}
@@ -356,7 +356,7 @@ function peint(c){horloge(()=>{LB.contre.novice(true,{terre:TERRE});const u=J.u,
   if(Bd.orb){enr(false);if(Bd.z>=0)nue()}else if(!der&&Bd.p[0]<=HX+60&&!(g==='jump'&&Bd.z<0))nue();if(g==='jump'){atterrit(c);elan(c,false);rond(c)}if(g==='pierce')cailloux(c);if(g==='hammer')poussee(c);
   if(g==='dessus')bourrasque(c,false);if(g==='release'){ronde(c,false);vortex(c)}
   if(J.ev.tir!=null){petitSort(c,u-J.ev.tir)}
-  if(J.ev.contre!=null){if(g==='hammer')pouf(c,u-J.ev.contre);else LB.impact.draw(c,u-J.ev.contre,[MX-14,SOL-148],.5,3)}choc(c);LB.parfait.draw(c);if(Bd.sq)balle();COUR_D.devant(c,t);J.pB=Bd.p.slice();LB.contre.novice(false)})}
+  if(J.ev.contre!=null&&g!=='final'){if(g==='hammer')pouf(c,u-J.ev.contre);else LB.impact.draw(c,u-J.ev.contre,[MX-14,SOL-148],.5,3)}choc(c);LB.parfait.draw(c);if(Bd.sq)balle();COMBO.face(c,J);COUR_D.devant(c,t);J.pB=Bd.p.slice();LB.contre.novice(false)})}
 const E_tir=()=>J.ev.tir!=null&&J.u-J.ev.tir<.7;
 /* rien n'est noté dans la cour : le code du héros (LB.hero) écrirait sinon hauts faits et tutoriel. Seul « Souvenir de jeunesse » se gagne ici (09-cour.js) */
 const muet=f=>(...a)=>{const F=LB.feats,T=LB.tuto;LB.feats=LB.tuto=null;try{return f(...a)}finally{LB.feats=F;LB.tuto=T}};

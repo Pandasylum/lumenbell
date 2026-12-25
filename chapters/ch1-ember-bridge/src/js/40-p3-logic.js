@@ -200,7 +200,7 @@ function rDamage(k,c){
       if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.cut3) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
         qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
-        R.boss.s='heal';R.boss.t=0;say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
+        R.boss.s='heal';R.boss.t=0;R.atk=null;RACCORD.prend(.12);say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
     }
@@ -214,7 +214,7 @@ function rDamage(k,c){
   if(k==='bell')R.dizzy=R.time+1.3;
   /* Pas de mot : l'effet se voit et s'entend, propre à chaque contre. Le rayon et les comètes frappent le torse, là où le rendu les dessine ;
      l'onde de la cloche étourdit, elle ne fait ni éclats ni anneau d'impact (rendu : 48-p3-render.js). */
-  const tg=(k==='plant'&&typeof col3CibleCn==='function'&&col3CibleCn())||cn3Point('coeur',[R.bx-30,DECK-170]);   /* contre du marteau : sur le marteau */
+  const tg=(k==='plant'&&typeof col3CibleCn==='function'&&col3CibleCn())||cn3Point('coeur',[R.bx-30,DECK-170]);   /* contre du marteau : au torse */
   if(k!=='bell'){qBurst(tg[0],tg[1],32,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);R.flash=.6;qRing(tg[0],tg[1])}else R.flash=Math.max(R.flash,.2);
   if(k==='bell'){ringBell(.55);snd('grondement-c1',.5,{layer:true})}
   else stoneHit();   /* contre du marteau (modèle) et de la chauve-souris : même recette de pierre */
@@ -250,14 +250,9 @@ function rBoss(dt){
       break;}
     case 'cn':rCnStep(dt);break;
     case 'heal':{
-      const t=b.t;
-      if(t>=.5&&!b.ro){b.ro=true;roar(true);R.shake=reduce?0:12;R.flash=.5}
-      if(t>=.5&&t<2.9&&Math.random()<.35)R.fbs.push({x:R.bx+rand(-90,60),y:DECK-rand(60,320),t:0,big:rand(.9,1.5)});
-      if(t>=.9){
-        const n=Math.min(DIFF.bd.hp3-1,Math.floor((t-.9)/.2)+1);
-        while(R.bhp<1+n)R.bhp++;   /* la barre se remplit en silence : le rugissement porte le moment */
-      }
-      if(t>=3.4){b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
+      const t=VT.hit+b.t;finPas(VIE_SON,t-dt,t);   /* la scène : 49-p3-vie.js */
+      R.bhp=Math.max(R.bhp,1+Math.round((DIFF.bd.hp3-1)*clamp01((t-VT.barre[0])/(VT.barre[1]-VT.barre[0]))));   /* la barre se remplit avec le feu qui remonte */
+      if(t>=VT.fin){RACCORD.prend(.2);R.repris=R.time;SCN.libere();b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
     case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=reprise(R)}break;
     case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=reprise(R)}break;

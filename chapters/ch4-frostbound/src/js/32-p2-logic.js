@@ -24,7 +24,7 @@ function frappeur(s,b){let m=0,d=9;for(let j=0;j<12;j++){const f=RON.reflet(s,j,
 /* ---------- tour de jeu ---------- */
 function tourP2(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultimeP2();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1P2();else if(r)rage2P2();else suite()}
 function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(visees(s.b),s.parf))),p=['couronne','orbe','foudre'].includes(s.c.k)?P2G.heaume:s.c.k==='talon'?P2G.motte:P2G.cuirasse;
-  s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son(rage?'foudre':'impact');if(!rage)son('flamme');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));TF.coup(p[0],p[1],LB.motion.reduced());vies();
+  s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son(s.k==='rage2'?'foudre':'impact');if(!rage)son('flamme');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));if(!rage||s.k==='rage2')TF.coup(p[0],p[1],LB.motion.reduced());vies();
   if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tire=neufTir();G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   /* sans rage 2, l'ultime laisse la même blessure */
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part]+LB.repit()+s.lourd)}
@@ -61,12 +61,16 @@ function relacheP2(){const G=S.g,c=G.charge,d=gt-S.pressT;if(!c){lacheBoule();re
   if(a)a.rel=gt;const b=c.b;if(!b.res&&heureP2(scene())<b.t-LB.hero.dur('dodge').act){romptP2(b);return}
   if(LB.hero.judgeRelease(d,S.dk)!=='ok'||!LB.hero.press(S.pl,'dodge',gt))return;G.lache=gt;son('bond')}
 /* ---------- les bruits suivent l'image ---------- */
+function bruitsC4(o,t0,L){for(let i=o.nC||0;i<L.length&&gt>=t0+L[i][1];i++){o.nC=i+1;if(gt<t0+L[i][1]+.3)son(L[i][0],1,L[i][2])}}
 function bruitsP2(){const G=S.g;for(const s of G.sc){const t=heureP2(s);if(s.k==='entree'){while(S.mode==='intro'&&s.son<P2E.length&&t>=P2E[s.son][1]){const [k,x,r]=P2E[s.son++];if(t<x+.3)son(k,1,r)}if(S.mode==='intro'&&t<P2T.entree.marche){const n=Math.floor(t/BRUIT.pas);if(n!==s.pas){s.pas=n;son('pasNeige',.7,n%2?1:.93)}}continue}
     if(S.mode==='play')for(const b of s.b){const L=P2B[b.k];while(b.son<L.length&&t>=b.t+L[b.son][1]){const [k,d,r]=L[b.son++];if(t<b.t+d+.3&&b.res!=='renvoye')son(k,b.big?1.2:1,r)}}}
+  /* le contre de rage 1 et celui de l'ultime : bougies, chaîne, coups, eau sur le fer */
+  for(const x of G.sc)if(x.c&&GC4S[x.k])bruitsC4(x,x.t0+x.c.t,GC4S[x.k]);
   const joue=(n,t0,L)=>{for(let i=G[n]||0;i<L.length&&gt>=t0+L[i][1];i++){G[n]=i+1;if(gt<t0+L[i][1]+.3)son(L[i][0],1,L[i][2])}};joue('nS',G.tS,P2C.fend);joue('nB',G.tB,P2C.epaule);joue('nF',G.tF,P2C.brise)}
 /* entre deux figures : les pièces de la prochaine blessure, une par image ; puis on rend celles qui ne serviront plus */
 function cuisineP2(){const G=S.g,P=SE4.PL4;if(S.mode==='intro')return;const calme=S.mode!=='play'||G.etat==='pause',L=!calme?null:S.bossHp<=2?P.L2:G.bl?gt>G.tS+P2T.casse.pose+.2?P.L2:null:S.bossHp<S.bossMax?P.L1:null;
   if(G.bl&&gt>G.tS+P2T.r1.part+1.5)RON.vide();else if(!G.bl&&calme&&L&&!SE4.prepare(L)&&RON.prepare())return;
+  if(calme&&S.bossHp<=2&&FS4.prepare())return;
   if(!(L&&SE4.prepare(L))&&G.bl&&gt>(G.bl>1?G.tB:G.tS)+.1)P.allege(G.bl)}
 /* ---------- une image du monde ---------- */
 function mondeP2(dt){const G=S.g;if(!G.pret){if(cuitP2()){S.t0=gt;S.suite+=dt;return false}G.pret=true;S.t0=gt;if(S.mode==='intro')ouvre('entree',[],{son:0})}

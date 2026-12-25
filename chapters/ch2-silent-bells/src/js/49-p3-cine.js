@@ -12,5 +12,5 @@ NV.glasOnde=(c,x,y,sc,fa,w)=>{const g=c.globalAlpha;for(let j=2;j>=0;j--){const 
 NV.glasTon=(c,x,y,a,R)=>{const rr=R*(1-a)+40;NV.onde(c,x,y,rr,rr*.7,'rgba(20,8,4,.55)',13);NV.onde(c,x,y,rr,rr*.7,`rgba(255,226,140,${.55+.45*a})`,7+3*a);if(a>.55)eclat(c,x,y-34,30*(a-.55)/.45,'#fff6d2',a*3)};
 /* l'éveil de la tour montée : la Sans-Fond, dans la lanterne, étend ses bras autour du fût */
 NV.eveil=1;
-NV.montee=(c,t,tour)=>{NV.eveil=es(S01(t,10.1,1.5));const lam=[];if(t>11.2)lam.push({ts:11.7,D:1.4,side:0,pre:.6,dir:-1});try{tour(c,t,{cast:[],vise:[],woundTs:[]},lam)}finally{NV.eveil=1}};
+NV.montee=(c,t,tour)=>{NV.eveil=es(S01(t,10.1,1.5));const lam=[];if(t>10.8)lam.push({ts:11.7,D:1.4,side:0,pre:.6,dir:-1});try{tour(c,t,{cast:[],vise:[],woundTs:[]},lam)}finally{NV.eveil=1}};
 })();

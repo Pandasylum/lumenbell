@@ -20,7 +20,6 @@ const YT=(t,d)=>1-e3(S1(t,d+.15,.8)),YC=(t,d)=>1-.46*e3(S1(t,d+.42,.4))-.54*e3(S
 const lu=(t,i)=>Math.max(e3(S1(t,E.leve+.35+(i?.28+i*.17:0),.3))*(1-(i?1:.72)*e3(S1(t,9.5+i*.1,.6))),0);
 const froid=(t,i)=>e3(S1(t,E.froid+i*.13,.14))*(1-e3(S1(t,16.5,.9)));
 return{
- cam(c,e,T){const z=LB.motion.reduced()?1:Z(e),k=(e>14.5&&e<14.85?3*(1-(e-14.5)/.35):0)*Math.sin(T*70),w=480/z,h=270/z;c.translate(480+k,270);c.scale(z,z);c.translate(-Math.max(w,Math.min(960-w,FX(e)+1.5*Math.sin(e*.9))),-Math.max(h,Math.min(540-h,FY(e))))},
  warm(i,x,lan,e,w){const k=Math.pow(Math.max(0,1-Math.abs(x-lan)/360),1.25)*.8*(e<1?0:1);return Math.max(w,k,i===0?.9*e3(S1(e,12,.5))*(1-e3(S1(e,13.3,.5))):0)},
  frere(b,i,t,o){const pair=i%2===0,d=E.tour[i],dit=(i%2===0?bo(t,-.2,1.9):bo(t,1.5,1.7))*(t<d?1:0),ph=t*7.4+i*1.7;o.genou=.001;o.bob=0;o.w=Math.max(lu(t,i),froid(t,i));o.talk=dit*Math.max(0,Math.sin(ph*.5));o.dx=0;
   const pas=pair?bo(t,d+.42,.4)+bo(t,d+.95,.45):0;

@@ -10,8 +10,6 @@ const ez=k3ez,cl=k3cl,lerp=k3l,choc=COLFX.choc,etoile=COLFX.etoile,glow=colGlow,
 const rnd=k3rnd;
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
-/* la neige et le vignettage, par-dessus tout */
-const air=(c,t)=>{BEL3.neige(c,reduce?0:t);BEL3.vig(c)};
 
 /* la statue : la dernière pose de la mort, à genoux, la main ouverte ; renvoie ses points (monde) */
 function dessineCol(c){c.save();c.translate(BX3,DECK3);c.scale(CS,CS);const o=K3_DOS;
@@ -70,7 +68,8 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  LB.drawWatcher(c,262,SOLF,'idle',t,{hand:[28,-94],sa:-1.5,sy:1,rot:0,glow:.55,L:76,anim:false,id:1,lit:true,breath:true});c.restore();
  /* braises */
  const q=rnd(41);for(let i=0;i<26;i++){const k_=(q()+tm*(.03+q()*.04))%1,x=SPX-170+q()*340+Math.sin(tm+i)*14,y=SOLF-k_*300;c.fillStyle='rgba(255,170,90,'+.7*(1-k_)+')';c.fillRect(x,y,2,2)}
- c.restore();air(c,t);
+ BEL3.neige(c,tm,HIVER.gros(z));   /* dans le lieu : elle suit le recul de la caméra */
+ c.restore();BEL3.vig(c);
  /* format scope */
  const b=69*ez(u/1.2);rect(c,0,0,960,b,'#000');rect(c,0,540-b,960,b,'#000')}
 

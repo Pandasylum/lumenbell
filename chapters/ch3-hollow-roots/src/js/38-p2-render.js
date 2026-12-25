@@ -115,7 +115,8 @@ function ctrDraw(C,L,ch,feet,t){const u=C.u;if(u<0||u>3.4)return;const v=u-RI;
     X.save();X.globalAlpha=al;const Q=[];for(let j=0;j<=14;j++)Q.push(bz2(T0,[(T0[0]+p[0])/2,Math.max(T0[1],p[1])+(v>=0?30:4)],[p[0],p[1]-r*.6],j/14));chain(X,Q,.7,-u*30);
     ballDraw(p[0],p[1]+r*.3,r,-p[0]/BR*2,t);X.restore();
     if(v>=0){hitStar(X,Hh,v,115);eclats(X,Hh[0],Hh[1],v,26,['#5a3d1c','#2b1e12',AMB[2]],340,53,feet[1]+4);for(let i=0;i<2;i++){const q=(v-i*.1)/.5,r=20+120*E3(clp(q,0,1));LB.fx.onde(X,Hh[0],Hh[1],r,r,q,13-i*4,OND_A,i*2.2)}}}
-  if(C.kind==='rage'||C.kind==='ult'){const ult=C.kind==='ult',cxC=CXc,gy=GY,two=!ult&&C.rg>1,p=ult?[cxC,Math.min(ch[1],330)-10]:two?[784,150]:[BRANCH.PIV[0]-6,BRANCH.PIV[1]+4];   /* rage : la foudre fend (rage 1) ou coupe (rage 2) la branche au-dessus de lui */
+  if(C.kind==='ult')GC3.chef.devant(X,u,t,L,CR.head,GY);   /* sa ramure lui tombe dessus (29-contres-rage.js) */
+  else if(C.kind==='rage'){const ult=C.kind==='ult',cxC=CXc,gy=GY,two=!ult&&C.rg>1,p=ult?[cxC,Math.min(ch[1],330)-10]:two?[784,150]:[BRANCH.PIV[0]-6,BRANCH.PIV[1]+4];   /* rage : la foudre fend (rage 1) ou coupe (rage 2) la branche au-dessus de lui */
     GF.charge(X,u,L,BIG.run);if(u<BIG.hit+.5)bindRoots(cxC,gy,[cxC,300],u,BIG.bind,1-clp((u-BIG.hit-.1)/.4,0,1));
     if(u<BIG.hit){const q=clp((u-BIG.run+.1)/(BIG.hit-BIG.run+.1),0,1);if(q>0)LB.lanternBeam(X,L,L2(L,p,E3(q)),ult?9:6,1)}
     GF.apotheose(X,u,BIG.hit,p,gy);GF.foudre(X,u,BIG.hit,p,ult,gy);
@@ -206,6 +207,12 @@ const BRUME_ARCHE={col:'84,112,98',fond:{e:[770,440,470,215],a:.42},pied:{e:[760
 function brumeArche(N,k){if(k<=0)return;const [x,y,rx,ry]=N.e,c=BRUME_ARCHE.col;X.save();X.translate(x,y);X.scale(rx,ry);const g=X.createRadialGradient(0,0,0,0,0,1),a=N.a*Math.min(1,k);
   g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(.55,'rgba('+c+','+a*.72+')');g.addColorStop(1,'rgba('+c+',0)');X.fillStyle=g;X.fillRect(-1,-1,2,2);X.restore()}
 const ETR=P2.etreinte,GLD=P2.glands,V2=RGT.v2,SHQ=[VX+82,VY-76],ei3=u=>{u=clp(u,0,1);return u*u*u};
+/* rage 1, les bras-racines (planche validée c3-visibles) : liens : les ronces qui ceinturent la masse repassent devant le pied de chaque bras : il en sort, il n'est pas posé dessus */
+const SORTIE={cv:null,masse:null,
+  /* la terre crevée : des mottes de tailles inégales, face claire et face à l'ombre, jetées par la sortie du bras */
+  crever(c,E,t){E.forEach((th,i)=>{const v=t-(th.ti-ETR.sort);if(v<-.04||v>.95)return;const G=RAM.brasPied(ETR.arch[i%ETR.arch.length],i),x0=G.B[0],r=rndS(210+i*9);for(let q=0;q<24;q++){const a=r(),b=r(),s=2.6+7*b*b,d=q*.011,w=v-d,vx=(a-.5)*230,vy=190+210*r()*(1-Math.abs(a-.5)),rt=(r()-.5)*9;if(w<=0)continue;const T1=2*vy/760,e=Math.min(w,T1),x=x0+(a-.5)*46+vx*e,y=GY+7-vy*e+380*e*e,z=1-clp((w-T1)/.35,0,1);if(z<=0)continue;c.save();c.translate(x,y);c.rotate(rt*e);c.scale(z,z);const K=[];for(let j=0;j<7;j++){const g=j/7*TAU+r()*.5,l=s*(.62+.5*r());K.push([Math.cos(g)*l,Math.sin(g)*l*.72])}const F=(k,dx,dy,col)=>{c.fillStyle=col;c.beginPath();K.forEach((p,j)=>c[j?'lineTo':'moveTo'](p[0]*k+dx,p[1]*k+dy));c.fill()};F(1,0,0,'#1e190e');F(.8,-s*.08,-s*.12,'#3a2f1b');F(.45,-s*.2,-s*.24,'#64512f');c.restore()}})},
+  liens(c,E,t){c.save();c.beginPath();let n=0;E.forEach((th,i)=>{if(t<th.ti-ETR.sort-.06)return;n++;const G=RAM.brasPied(ETR.arch[i%ETR.arch.length],i),m=Math.round(G.F*54),P=G.P.slice(0,m+1);P.forEach((p,j)=>{const w=38+44*(1-j/m);c.moveTo(p[0]+w,p[1]);c.ellipse(p[0],p[1],w,18,0,0,TAU)})});if(n){c.clip();const [g,rg,vk]=SORTIE.masse,m=c.getTransform(),x0=Math.floor(m.a*440+m.e),y0=Math.floor(m.d*290+m.f),W_=Math.ceil(m.a*520)+2,H_=Math.ceil(m.d*225)+2,L=SORTIE.cv||(SORTIE.cv=document.createElement('canvas'));LB.mem.use('c3-liens');if(L.width!==W_||L.height!==H_){L.width=W_;L.height=H_}/* même sève et même ombre que la masse : aucun raccord visible */const l=L.getContext('2d');l.setTransform(1,0,0,1,0,0);l.clearRect(0,0,W_,H_);l.setTransform(m.a,0,0,m.d,m.e-x0,m.f-y0);const X0=X;X=l;RAM.binds(g,t,rg);RAM.volShade(l,GY,vk);X=X0;c.setTransform(1,0,0,1,0,0);c.drawImage(L,x0,y0)}c.restore()}};
+LB.mem.set('c3-liens',{uses:['p2'],free:()=>{if(SORTIE.cv)LB.mem.zero(SORTIE.cv);SORTIE.cv=null}});
 const TG2=mkTangle(221,[],{depth:2,dur:.34,wig:.32,kidL:100,
   arcs:[[[640,210],[560,40],[700,30],22,0,.7],[[680,190],[720,20],[860,80],22,.1,.7],[[720,200],[880,150],[890,290],20,.18,.7],[[630,230],[520,170],[540,60],18,.26,.6],[[700,190],[640,90],[600,150],14,.3,.5],[[700,190],[800,80],[760,30],14,.36,.5]]});
 const TG2o={col:'#20180f',rim:'rgba(214,214,160,.4)'};
@@ -224,16 +231,16 @@ function rageOf2(t){if(S.ph!==2)return null;const c=S.cfx,ko=S.mode==='ko'||(S.m
   const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
   return{ser,kind,lt,cv,hit,fade,vk:Math.min(1,k*fade)*(kind==='fin'?V2.k:1)}}
 /* sous la masse : le voile et la ramure (rages 2 et ultime) */
-function rageUnder(t){const R=rageOf2(t);if(!R)return;RG.veil(X,R.vk);
+function rageUnder(t){GC3.chef.faite=false;const R=rageOf2(t);if(!R)return;RG.veil(X,R.vk);if(R.kind==='fin'&&R.cv!=null&&t>=R.cv)GC3.chef.lune(X,t-R.cv,t);
   if(R.kind!=='r1'){X.save();X.globalAlpha*=R.fade;drawTangle(X,TG2,R.lt+V2.ram[R.kind],Object.assign({rg:.3+.5*Math.min(1,R.vk)*(.6+.4*beat(t)),fall:R.hit!=null&&t>R.hit?t-R.hit:null},TG2o));X.restore()}}
 /* un bras-racine en volume (rubanV, 26-fx.js) : part de la masse, passe devant la lune et s'abat au sol ; la fissure de sève avance vers la pointe ; plantée, trois doigts soulèvent la terre ; fall : brisée en deux, bois clair à la cassure */
 /* devant la masse, avant le Veilleur : la nuit sur le chef, la cage de bras de la rage 1 */
 function rageMid2(t){const R=rageOf2(t);if(!R)return;RG.dim(X,R.vk);if(R.kind!=='r1')return;
   const E=R.ser.th.filter(x=>x.k==='etr'),v=R.cv==null?-1:t-R.cv;brumeArche(BRUME_ARCHE.fond,R.vk);X.save();X.globalAlpha*=R.fade;
-  E.forEach((th,i)=>{const a=ETR.arch[i%ETR.arch.length],ti=th.ti,g=E3(clp((t-(ti-ETR.grow[0]))/(ETR.grow[0]-ETR.grow[1]),0,1)),sl=clp((t-(ti-ETR.grow[1]))/ETR.grow[1],0,1),
-    uu=t<ti-ETR.grow[0]?0:t<ti-ETR.grow[1]?.12+.6*g:.72+.28*ei3(sl),sap=t<ti?.5+.5*bump(t,ti-.7,ti-.35,ti):.35*(.6+.4*beat(t)),
+  E.forEach((th,i)=>{const a=ETR.arch[i%ETR.arch.length],ti=th.ti,sl=clp((t-(ti-ETR.grow[1]))/ETR.grow[1],0,1),
+    G=RAM.brasPied(a,i),q=(t-ti+ETR.sort)/(ETR.sort-ETR.grow[1]),z=Math.pow(clp(q,0,1),.85),uu=q<=0?null:q<1?lerp(-G.F+.03,.72,z*z*(3-2*z)):.72+.28*ei3(sl),sap=t<ti?.5+.5*bump(t,ti-.7,ti-.35,ti):.35*(.6+.4*beat(t)),
     burn=v<.3?0:RGc((v-.3-i*.08)/.45,0,1)*(1-RGp(v,BIG.hit+.4,BIG.hit+.9));
-    armQ(X,a,i,uu,R.hit!=null&&t>=R.hit?0:sap,burn,R.hit!=null&&t>R.hit?t-R.hit-i*.05:0,t)});X.restore();brumeArche(BRUME_ARCHE.pied,R.vk*R.fade)}
+    armQ(X,a,i,uu,R.hit!=null&&t>=R.hit?0:sap,burn,R.hit!=null&&t>R.hit?t-R.hit-i*.05:0,t)});X.restore();if(R.cv==null){SORTIE.crever(X,E,t);SORTIE.liens(X,E,t)}brumeArche(BRUME_ARCHE.pied,R.vk*R.fade)}
 /* Double Ramure : la ronce-fouet part de la masse et claque sur le bouclier, tour à tour haut et bas (planche c3-rages, whipQ) */
 function whipU(th,t){const U=P2.ultWhip,ti=th.ti,q=RGp(t,ti-U.win[0],ti)*(1-RGp(t,ti+U.win[1],ti+U.win[2]));if(q<=0)return;const i=th.ser.th.filter(x=>x.k==='fouet').indexOf(th),s=U.from,
   e=[lerp(s[0],SHQ[0]+18,RGe(q)),lerp(s[1],SHQ[1]+(i%2?-16:12),RGe(q))],Q=[];
@@ -315,7 +322,7 @@ function draw(t){
   if(CN)shake+=CN.K.hits().reduce((a,[h,,k])=>a+LB.impact.shake(CN.u-h,k),0);   /* coup porté (LB.impact) */
   const land=branchAt(t,ko);
   X.save();if(shake)X.translate(Math.sin(t*71)*shake,Math.cos(t*53)*shake*.6);
-  decor(X,W,H,t,BRANCH.broken()?{branch:BRANCH.back}:{});CTN.voile();   /* branche maîtresse cassée : le décor la peint en direct (12-da.js) */
+  fondFilm(()=>decor(X,W,H,t,BRANCH.broken()?{branch:BRANCH.back}:{}),t);CTN.voile();   /* branche maîtresse cassée : le décor la peint en direct (12-da.js) */
   rageUnder(t);RAM.armVide(t);   /* rages : le voile, la ramure (au-dessus de la masse) */
   /* racines qui courent du bâton vers chaque égaré (fusion) */
   if(f&&fu>1&&fu<5.8)RAM.cordes(fu,t,feetY);
@@ -330,23 +337,23 @@ function draw(t){
     if(ko)FIN2.baton(ku,t);
     if(fx.thud!=null){const p=[CH.toG(o,o.hN)[0]-20,0];groundRings(X,p,fx.thud/.6,2,140);eclats(X,p[0],0,fx.thud,10,EARTH,180,33,4,600)}
     X.restore();
-    const sc2=p=>[cxh+p[0]*sc,feetY+p[1]*sc],cc=sc2(CH.toG(o,[-14,-90]));CR={ch:cc,top:sc2(R.top||[-120,-300]),hand:sc2(CH.toG(o,o.hN)),head:sc2(CH.toG(o,[-40,-170]))};return cc};
+    const sc2=p=>[cxh+p[0]*sc,feetY+p[1]*sc],cc=sc2(CH.toG(o,[-14,-90]));if(FILM)FILM.toW=p=>sc2(CH.toG(o,p));CR={ch:cc,top:sc2(R.top||[-120,-300]),hand:sc2(CH.toG(o,o.hN)),head:sc2(CH.toG(o,[-40,-170]))};return cc};
   const collar=()=>{if(lift>.2)RAM.collar(clp((lift-.2)/.6,0,1),t,rgm)};
   const AC=play?actors(t):[];for(const a of AC)if(a.der)a.fn();   /* encore derrière le flanc : peints avant la masse */
   let ch;
-  if(ko){FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)}
-  else{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);
+  if(ko){const corps=()=>{FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)};FILM&&FILM.seul&&FILM.seul()?FILM.corps(corps):GC3.chef.corps(corps,ku,t)}
+  else{const corps=()=>{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);
     const vk=TRZ.volK(gather),calme=play&&!Bs&&!ms&&!RAM.EGT.some((E,i)=>raiseOf(i,t)>0);RAM.tasImage(t);
     RAM.tas(0,calme,arr||f,()=>{mound(gather,t,rgm);EGS.forEach(i=>{if(i<7)drawEg(i)});front(gather,t,rgm);RAM.volShade(X,GY,vk)});
     ch=drawChef();
-    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()}
+    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});SORTIE.masse=[bind,rgm,vk];TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()};FILM&&FILM.corps?FILM.corps(corps):corps()}
   /* poussière pendant la fusion */
   if(f&&fu>2.2&&fu<5)for(let i=0;i<3;i++)eclats(X,560+i*150,GY,((fu*1.3+i*.27)%.8),8,['#2a1f13','#3a2c1a','#46513c'],150,(fu*1.3|0)+i*5,GY+4,600);
   /* la branche tombée : devant la masse ; à l'atterrissage, éclats d'écorce et de terre */
   ramureTombe(t,ko);RAM.CB.choc(X,t,P.brk,uB,CR.head,GY);
   BRANCH.front(X);if(land!=null)eclats(X,720,GY,land,16,['#2a1f13','#3a2c1a','#46513c'],220,71,GY+6);
   if(CN&&CN.K.mid)CN.K.mid(X,CN.u,CN.cf);
-  if(ko)FIN2.dessous(ku);if(intro)ENT2.sol(ci);rageMid2(t);   /* rages : la masse s'assombrit, la cage de bras de la rage 1 */
+  if(ko)CHEF3.charge(ku);if(intro)ENT2.sol(ci);rageMid2(t);   /* rages : la masse s'assombrit, la cage de bras de la rage 1 */
   const feet=[cxh-20,GY];
   /* les sorts : impacts, sillons, racines, boule, glands */
   if(play){

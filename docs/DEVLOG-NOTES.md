@@ -422,6 +422,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre IV : sur la page des carnets, une enclume et une chaîne en tête et un nom en signes anciens ; à l'entrée, on voit enfin le Frère tendre la main vers la lanterne.
 - Nouvelles entrées au Chapitre I : la caméra vient sur le Colosse, puis son nom s'affiche ; au Chapitre III, le nom du boss apparaît aussi.
 - Pendant les scènes de phase, l'interface disparaît.
+- Chapitre VI (pas encore jouable) : tous les sorts et les rages de Vharos dessinés et animés, du Doyen à la porte jusqu'au Monstre ; parfois, quand quelque chose vous regarde, il faut ne plus bouger.
 
 - Leçons : les mêmes aux quatre chapitres (pointillés, bouton qui bat, phrase, « Appuie sur A » à la manette). Chacune se joue une fois, jusqu'à la réussite, puis plus.
 - C2 : plus d'arc en pointillés autour du Veilleur pendant la scène de fin de la phase III.
@@ -442,6 +443,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I, outro : le fanal tient sous la bourrasque, les cloches des Flèches se balancent, une ombre passe sous l'eau et éteint le Phare.
 - C2, l'Ancien de Rouille bouge comme une machine : il arme cran par cran, frappe de tout son poids et vibre ; ses bras sortent de ses cloches d'épaule.
 - C2 : chaque contre lui renvoie son propre sort (son ancre, ses planches, son harpon, ses vagues), et sa défaite est rejouée en entier.
+- C6 (planche, pas encore dans le jeu) : une attaque qui pousse sans s'arrêter, à repousser en tapant plusieurs fois. Le souffle du dragon finit par lui rentrer dans la gueule. Le dragon, le Roi transformé et le Monstre finissent ainsi leurs rages et leurs ultimes. Le Doyen, lui, cache un point faible sous sa main : on le frappe quand elle s'écarte.
 
 - C2, la Voix Creuse lance ses sorts de ses mains et de son miroir ; chaque contre lui renvoie son propre sort et la touche autrement.
 - C2 : la fin du Cri et des Échos tourne autour du Veilleur avant l'impact.
@@ -525,7 +527,27 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 24 déc. 2026 · Chapitre I : à la fin des phases I et II, le combat s'enchaîne avec la défaite du Colosse d'un seul mouvement, sans image qui saute.
 - 24 déc. 2026 · Une phase s'ouvre quand on a battu celle d'avant ; la battre en Difficile l'ouvre aussi en Normal et en Facile. En choisissant sa difficulté, on choisit maintenant sa phase. Les phases déjà atteintes restent ouvertes.
 - 24 déc. 2026 · Menu des réglages : sur une petite fenêtre, son fond couvre maintenant toutes les lignes, et les barres grises de Windows ont disparu.
+- 24 déc. 2026 · Chapitres V à VII, en préparation : en Difficile, chaque boss aura un geste à lui en plus, au même rythme qu'en Normal.
 - 24 déc. 2026 · Chapitre IV, en Normal et en Difficile : les combats ne se jouent plus deux fois dans le même ordre. Les boss enchaînent un ou deux sorts, puis deux ou trois après leur rage, comme au Chapitre II.
 - 24 déc. 2026 · Chapitres I à IV : le boss reprend plus vite après un sort vif et souffle un peu plus longtemps après un sort lourd. Le combat a moins le même battement d'une attaque à l'autre.
 - 24 déc. 2026 · Partir du menu droit en phase II ou III ne fige presque plus l'image (Chapitres I à III).
 - 24 déc. 2026 · Chapitre III, phase III : le cerf a deux sorts de plus, repris de la souche dont il est né. Il secoue ses bois pour semer des ronces, et fait pousser et crever des vesses à coups de sabot.
+- 24 déc. 2026 · Chapitre III : quatre grands contres refaits, sans la foudre. La voûte des Égarés brûle et leur tombe dessus, la ramure du chef s'écroule devant la lune, la souche s'embrase de l'intérieur et le cerf en naît, et la vieille cloche de la tour sonne trois fois pour fendre le cerf.
+- 24 déc. 2026 · Entraînement sur téléphone : le bouton rond des combats est là, au même endroit. Les gestes à essayer se rangent derrière un bouton en bas à gauche, et la cour se voit en entier.
+- 24 déc. 2026 · Chapitre I : le Colosse vit entre deux attaques (il souffle, griffe les dalles, secoue ses ailes), et le pont comme la Fonderie gardent les marques de ses rages.
+- 24 déc. 2026 · Chapitre I : sa seconde vie au Clocher et sa sortie de la Fonderie, où il crève la voûte, sont de vraies scènes. L'intro mène au pont sans coupure, et les braises s'éteignent sur les toits des villages à la fin.
+- 24 déc. 2026 · Chapitre IV : intro, fin, entrées et défaites des boss refaites, avec une caméra qui s'approche et de vraies lumières. Quatre contres neufs remplacent la foudre, et le décor reste abîmé après les plus gros coups.
+- 25 déc. 2026 · Chapitre III : la forêt se referme sur la clairière de phase en phase, et le décor garde les coups : arbres rompus, tour ébréchée, sol brûlé. En Difficile, un arbre de plus pousse à chaque rage.
+- 25 déc. 2026 · Chapitre III : la chute des Égarés, la fusion et la fin du chef, la naissance du Cerf, l'intro et la tour rallumée sont de vraies scènes. Entre deux attaques, le Cerf souffle, gratte le sol et s'ébroue ; touché, il recule et plie le genou.
+- 25 déc. 2026 · Chapitre II : quand un boss entre en rage, ça se voit. La Voix hurle et tous les miroirs se tournent vers toi, l'Ancien se frappe le torse comme un gong, le Phare s'éteint puis se rallume d'un coup.
+- 25 déc. 2026 · Chapitre II : dans l'intro, quelque chose d'immense passe sous le Phare ; à la fin, la fissure court jusqu'à nos pieds. Le nuage de rouille se souffle d'un coup de bâton, mais l'Ancien y reste caché.
+- 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : le vieil homme garde ses blessures de la première phase jusqu'à la fin, et chaque rage et chaque ultime a son propre contre.
+- 25 déc. 2026 · Cour d'entraînement : « Entraîne-toi » enchaîne trois gestes au hasard. Réussis-les tous, et ta petite lumière tente quelque chose de bien trop grand pour elle. Même le vieux maître lève un sourcil.
+- 25 déc. 2026 · Chapitre IV : les vagues de glace des Frères brisent vraiment la terrasse, et elle reste brisée ; les dalles qui vont tomber blanchissent de givre avant de céder. L'aileron fait le tour de la lune et se perd à l'horizon. Dans l'intro, le givre gagne la table et la glace casse sous les pas du Veilleur.
+- 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : au dernier coup, la verrière de la chambre éclate et le jour tombe enfin sur les deux amis. Il ne repart plus.
+- 25 déc. 2026 · Chapitre V (planches, pas encore dans le jeu) : à chaque grand contre, le Veilleur mène le geste et son esprit le suit. Quand le coup porte, il le sent jusque dans ses bottes.
+- 25 déc. 2026 · Chapitre I : le pont et le Clocher cassent pour de vrai sous le Colosse, et restent cassés. Il sort du lac couvert d'une lave épaisse qui se déchire sur lui, et quand il s'éteint, la neige se pose sur ses épaules. Le Veilleur, lui, plonge à sa suite sans hésiter.
+- 25 déc. 2026 · Chapitre II : la mer se brise en gouttes sur le quai et mouille les planches. Le Phare garde ses fenêtres et ses rouages du premier morceau au dernier. Les miroirs de la salle sont de vrais éclats de verre, et la lumière passe dedans.
+- 25 déc. 2026 · Chapitre III : les bras du chef crèvent vraiment la terre avant de frapper. Les ronces de la rage poussent, prennent feu par le haut et s'effondrent. Dans l'intro, on voit les racines étrangler la cloche, puis lâcher devant la lanterne.
+
+- C6 : la tour que le Roi arrache est la vraie tour du décor, pierre pour pierre, et son moignon reste ; les pierres lancées ont la taille de celles du mur.
