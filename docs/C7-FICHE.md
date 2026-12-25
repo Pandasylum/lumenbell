@@ -27,6 +27,7 @@ Comment lire :
 | I | La montée en Difficile | Les rages du Difficile de chaque boss, avec sa mécanique propre quand elle existe. |
 | J | Le final : facile ou dur ? | « Très cinématique plus que dur ». D'après ta règle, on reprend donc à la partie 1. |
 | K | Le fantôme vaincu | Il nous « valide » : il acquiesce et reprend sa place dans le tableau. |
+| L | Le poids des tours | L'Umbryn lance une attaque de chaque tour perdue. Une tour gardée n'aide pas : c'est une attaque de moins. Le choix du C6 change donc le combat (partie 11). |
 
 ### Ce qui reste à trancher
 
@@ -297,6 +298,7 @@ Les contres : la chaîne se tend trop et le tire vers le puits ; les éclats blo
 | Le coup de lanterne | l'onde blanche part, l'ombre la suit | tenir, une seule garde pour les deux |
 | L'esprit noirci | il frappe à deux mains, tiré comme un pantin | bloquer, bloquer |
 | Difficile, « ses fils » **[DÉCIDÉ]** | ils descendent et nous entourent | tenir, puis relâcher : ils cassent |
+| Les ombres des géants perdus | l'Umbryn lève celle de l'Ancien de Rouille, puis celle du Scribe (partie 11) | celui de leur chapitre |
 | Rage | voir ci-dessous | |
 | Ultime | il lutte et baisse sa garde un instant ; l'Umbryn abat l'esprit devant nous, l'ombre déferle sur le dôme | tenir ; contre : notre esprit coupe les fils |
 
@@ -346,12 +348,12 @@ Les chaînes, une fois pour toutes :
 |---|---|---|
 | La main d'ombre | elle s'abat, il la bloque de son dôme blanc, la paume reste ouverte | un appui pour frapper |
 | La nuée de fils | elle fond sur nous, il la retient, des fils passent | bloquer, un par un |
-| Les pantins | des ombres nous encerclent, dos à dos avec lui | bloquer, bloquer, tenir |
+| Les ombres des géants perdus | l'Umbryn lève celle du Désenchaîné, et celle du Dragon si la VI est perdue | celui de leur chapitre |
 | Rage | il arrache l'arche et la lune se ferme ; il ne reste que nos deux lanternes | à dessiner |
 | Ultime | il nous vise tous les deux, dos à dos sous les deux dômes | tenir ; contre : les deux esprits ensemble, la jauge tombe à zéro |
 
 Trois points à corriger, le jour des planches :
-- **Les pantins ne peuvent pas être les six anciens Veilleurs.** On vient de les délivrer, et ils reviennent nous aider juste après. Plutôt nos deux ombres à nous, celle du Premier et la nôtre, décollées du sol.
+- **Les pantins des six deviennent les ombres des géants perdus** (partie 11). Les six Veilleurs, eux, sont libres : ils reviennent nous aider juste après.
 - **La nuée ne doit pas nous entourer.** Des fils qui entourent veulent déjà dire « tiens, puis relâche » en Difficile. Une même image ne peut pas demander deux gestes.
 - **La lune fermée à la rage doit se rouvrir.** C'est elle qui devient l'œil de l'Umbryn juste après.
 
@@ -382,7 +384,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - Chaque attaque demande le geste appris contre le boss qui vient aider.
 - Au septième, la lanterne devient blanche. Au huitième, le coup de l'Umbryn, rien ne casse : un seul appui, la lumière l'arrête net.
 - La grande cloche flotte, ses chaînes rompues pendent. L'œil aspire les débris, les cloches les repoussent (planche validée).
-- Les Veilleurs des tours perdues viennent aussi. Seules leurs cloches restent muettes.
+- Les Veilleurs des tours perdues viennent aussi, mais en silence et d'une couleur pâle. Ceux des tours gardées arrivent avec leur cloche et leur couleur pleine.
 
 **[PROPOSÉ] Où l'on tape :** après chaque geste réussi, notre esprit rend le coup. Le choc a son poids et son son, la jauge tremble, mais ne perd rien. Puis la couleur arrive : c'est elle, la vraie récompense. Le joueur voit ainsi que son geste était bon, même si la jauge dit non. Au huitième, elle ne se vide pas, elle se brise : on ne l'a pas battu, on a cessé de jouer à ce jeu-là.
 
@@ -530,15 +532,32 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 
 ### Ce que les chapitres précédents changent
 
-Les sources le disent, il n'y a rien à inventer :
-- Le sort des tours est écrit d'avance : I et III gardées, II, IV et V perdues. Bien ou mal jouer n'y change rien.
-- **Un seul choix du joueur compte : la fin du C6.** Sceller garde la tour VI, sacrifier la perd.
-- Ce choix change l'image et le son de la fin, jamais les issues possibles.
+**[DÉCIDÉ]** Une seule règle : **l'Umbryn lance une attaque de chaque tour perdue.** Aucune aide et aucun soin dans les parties 1 et 2 : les tours gardées ne simplifient pas le combat.
 
-**[PROPOSÉ]** Où on le sent :
-- au sixième coup, la cloche de la tour VI répond ou reste muette ;
-- à la fin « verrouiller », trois tours répondent, ou deux ;
-- si on a sacrifié, le sceau du centre paraît plus fragile sur les plans de la fin, comme le demande le lore.
+| | Tour gardée | Tour perdue |
+|---|---|---|
+| Lesquelles | I, III, et VI si on l'a scellée | II, IV, V, et VI si on l'a sacrifiée |
+| Phase III, parties 1 et 2 | rien de plus, rien de moins | l'Umbryn a gardé l'ombre de son géant et lance une de ses attaques |
+| Partie 3 | son Veilleur vient, cloche et couleur pleine | son Veilleur vient aussi, en silence, couleur pâle |
+
+- **Les sept Veilleurs viennent toujours** en partie 3, et chacun nous rend nos PV en arrivant. On les a libérés dans la montée. Ce que l'Umbryn garde, c'est l'ombre du géant, jamais le Veilleur.
+- **Le choix du C6** : sacrifiée, la tour VI donne à l'Umbryn une quatrième attaque. Scellée, non.
+- **Au sixième coup**, si la VI est gardée, la cloche sonne et le violet arrive plein. Si elle est perdue, silence : le violet arrive pâle et tremblant, et le coup nous met presque à genoux.
+- **À la fin « verrouiller »**, trois tours répondent, ou deux.
+- Le sort des tours I à V est écrit d'avance : bien ou mal jouer ne le change pas. Seul le choix du C6 est au joueur.
+- Les trois fins restent possibles dans tous les cas. Au septième coup, la lanterne devient blanche même si des couleurs sont arrivées pâles.
+
+**[PROPOSÉ]** À fixer aux planches :
+
+| Partie | Attaques des tours perdues |
+|---|---|
+| 1, le Premier possédé | l'Ancien de Rouille, le Scribe de givre |
+| 2, ensemble | le Désenchaîné, et le souffle du Dragon si la VI est perdue |
+
+- **Quelle attaque** : une seule par géant, la plus reconnaissable, avec le geste de son chapitre.
+- Si on a sacrifié, le sceau du centre paraît plus fragile sur les plans de la fin, comme le demande le lore.
+
+**[PLUS TARD]** À montrer dessiné. Dans la montée, notre esprit brise l'ombre du géant. Comment l'Umbryn peut-il encore l'avoir ? Ma version : devant une tour gardée, l'ombre se dissout dans la lumière. Devant une tour perdue, elle s'effondre et coule dans le puits, vers lui. On le voit sans comprendre, puis elle revient en phase III.
 
 Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a été rejoué, le dernier choix compte. S'il manque (ancienne sauvegarde), on prend « scellée ».
 
@@ -639,7 +658,7 @@ Tu as dit « Avant C7 - nettoyage projets, code, optimisation et fluidité ». J
 |---|---|---|
 | `2026-12-25-c7-combats.md` | la lanterne vire au blanc quand l'esprit du Premier s'éteint, puis au septième coup | au septième coup |
 | `2026-12-25-c7-combats.md` | le portrait et le trône détruits coup par coup | selon tes réponses n° 6 et 7 |
-| `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, et la montée si le souffle du dragon est gardé |
+| `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, la montée si le souffle du dragon est gardé, et la phase III si la tour VI est perdue |
 | `GRAMMAIRE-SORTS.md` | « ça pèse sur lui » : tenir | depuis le C5, un poids sur le dôme se lit « bloquer » ; pour faire tenir, la matière passe par-dessus ou tourne autour |
 | `2026-12-24-c5-c7-difficile.md` | un geste de Difficile jamais en rage ni en ultime | une exception pour la montée : le fantôme finit son sort par la mécanique du Difficile de son boss |
 | `2026-12-25-c7-combats.md` | un seul piège dans la montée | plusieurs, voir `2026-12-25-c7-reponses.md` |
@@ -647,4 +666,4 @@ Tu as dit « Avant C7 - nettoyage projets, code, optimisation et fluidité ». J
 
 ## 18. Sources
 
-`docs/decisions/` : `2026-12-25-c7-reponses.md`, `2026-12-25-c7-combats.md`, `2026-12-22-lore-c7.md`, `2026-12-23-c7-portraits.md`, `2026-12-23-umbryn-apparence.md`, `2026-12-24-c5-c7-difficile.md`, `2026-12-22-lore-c6.md`, `2026-12-24-c5-combos.md`, `2026-12-24-c5-contres-esprit.md`. Et `docs/LORE.md`, `docs/GRAMMAIRE-SORTS.md`, `docs/PRINCIPES.md`, `shared/js/18-boss-diff.js`.
+`docs/decisions/` : `2026-12-25-c7-tours.md`, `2026-12-25-c7-reponses.md`, `2026-12-25-c7-combats.md`, `2026-12-22-lore-c7.md`, `2026-12-23-c7-portraits.md`, `2026-12-23-umbryn-apparence.md`, `2026-12-24-c5-c7-difficile.md`, `2026-12-22-lore-c6.md`, `2026-12-24-c5-combos.md`, `2026-12-24-c5-contres-esprit.md`. Et `docs/LORE.md`, `docs/GRAMMAIRE-SORTS.md`, `docs/PRINCIPES.md`, `shared/js/18-boss-diff.js`.

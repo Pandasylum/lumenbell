@@ -126,7 +126,7 @@ Le Doyen de la phase I du chapitre VI est Vharos avant sa transformation : un se
 - **Le héros** a un jaune neutre, sans élément. Quand il tire, le jaune vire vers le jaune-blanc (rendu à tester à l'écran). Son sceptre-lanterne contient un fragment du Lumen plus ancien que celui des autres, c'est pourquoi il peut lier et délier. Son Lumen est affaibli : le blanc d’origine, atténué, se teinte de jaune. Il reste supérieur à celui des autres, et cela se sent dans ses attaques : le blanc ressort dans ses tirs. Le blanc total est réservé au Premier Lié.
 - **Chaque Veilleur porte son Lumen dans une lanterne.** Une lanterne qui s'éteint marque la chute d'un Veilleur ; dans les textes, une lanterne s'éteint, elle n'est jamais « brisée ».
 - Le Lumen vivant pulse ; un Lumen mangé par un parasite ne pulse pas. Au chapitre I, la lanterne du Colosse brille faiblement, en orange, et pulse lentement : il n'est pas totalement consumé. Quand la Sans-Fond est terrassée, le Lumen qu’elle avait mangé s’évapore : c’est la Rémanence. Il ne retourne pas dans la lanterne ; sa couleur s’éclaircit vers le blanc en montant, le blanc étant son état principal, montré sans être dit.
-- Les lumières des tours gardées ou perdues ne changent que le rendu de la fin (image, ton), jamais le choix de l'issue. Le blanc de la fin est toujours complet : les sept Veilleurs apportent leur couleur, ceux des tours perdues aussi. Seules les cloches des tours perdues restent muettes.
+- Les tours gardées ou perdues pèsent sur le dernier combat et sur le rendu de la fin (image, ton), jamais sur le choix de l'issue. Le blanc de la fin est toujours complet : les sept Veilleurs apportent leur couleur, ceux des tours perdues aussi, d'une teinte pâle et sans cloche.
 
 ## 7. L'ordre des Veilleurs
 
@@ -153,7 +153,7 @@ Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière pe
 | VI | The Breach | Choix : sceller (gardée) ou sacrifier (perdue) | Il n’y a pas de bon choix : sceller tient la tour par le sceau seul, au prix d’un Lumen et d’une lanterne ; sacrifier sauve le Lumen et perd la tour. Dans les deux cas, personne ne veille |
 | VII | The First Bell | Dénouement | La place du centre : le héros succède au Premier Lié |
  
-Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois perdues ; sacrifier en donne deux gardées et quatre perdues. Le menu peut montrer la Couronne : six points autour d'un septième, allumés, éteints ou fragiles. Sacrifier ébranle en plus la tour centrale : le sceau de la tour VII paraît plus fragile à l’image (rendu de la fin seulement, jamais le choix de l’issue).
+Après le chapitre VI : sceller donne trois tours gardées (I, III, VI) et trois perdues ; sacrifier en donne deux gardées et quatre perdues. Le menu peut montrer la Couronne : six points autour d'un septième, allumés, éteints ou fragiles. Sacrifier ébranle en plus la tour centrale : le sceau de la tour VII paraît plus fragile à l’image (jamais le choix de l’issue). **Une tour perdue est à l'Umbryn** : au chapitre VII, elle a gardé l'ombre de son géant et s'en sert contre le héros.
  
 ## 9. Les sept chapitres
  
@@ -303,7 +303,7 @@ Phase I, La tour se souvient / The Tower Remembers : on monte la tour, elle se d
 
 Phase II, Le Premier / The First : il a un vrai esprit, vivant et blanc, le seul qui n'a pas cédé. En rage, l'Umbryn remonte la chaîne et le noircit ; le héros le libère, il ne le détruit pas.
 
-Phase III, en trois parties : le Premier possédé ; les deux ensemble ; le héros seul. Rien ne blesse l'Umbryn. À deux, on croit gagner ; puis l'Umbryn se relève entière, et le Premier se met devant le héros et tombe (il reste vivant). Le héros seul encaisse huit coups : à chacun des sept premiers, un ancien Veilleur pose la main sur son esprit et lui donne sa couleur, le Premier en dernier, et la lanterne devient blanche. Le huitième coup est celui de l'Umbryn, la ligne effacée de la cloche : la lumière blanche l'arrête et le tient. Les cloches des tours gardées répondent ; celles des tours perdues restent muettes, mais leurs Veilleurs viennent. Une cinématique entre les parties, aucun panneau.
+Phase III, en trois parties : le Premier possédé ; les deux ensemble ; le héros seul. Rien ne blesse l'Umbryn. À deux, on croit gagner ; puis l'Umbryn se relève entière, et le Premier se met devant le héros et tombe (il reste vivant). Le héros seul encaisse huit coups : à chacun des sept premiers, un ancien Veilleur pose la main sur son esprit et lui donne sa couleur, le Premier en dernier, et la lanterne devient blanche. Le huitième coup est celui de l'Umbryn, la ligne effacée de la cloche : la lumière blanche l'arrête et le tient. Dans les deux premières parties, l'Umbryn lance contre lui l'ombre des géants des tours perdues. Dans la dernière, les sept Veilleurs viennent toujours : ceux des tours gardées avec leur cloche et leur couleur pleine, ceux des tours perdues en silence et pâles. L'Umbryn garde l'ombre des géants, jamais les Veilleurs, libérés dans la montée. Une cinématique entre les parties, aucun panneau.
 
 Fragment principal : sur la grande cloche, sept noms et une huitième ligne effacée, celle de l'Umbryn. L'Umbryn : genre sans importance. Le lumen blanc et les cloches doivent peser à la fin. Le choix final (§ 11).
 
@@ -379,7 +379,7 @@ Images des trois fins (chapitre VII) :
 - **Briser** : la lumière blanche fend la grande cloche, les chaînes tombent, ceux qui restaient retrouvent leur nom ; l'ombre recouvre le monde, sans que ses conséquences soient expliquées, et les villages allument des lanternes ; le Veilleur marche vers la nuit, lanterne blanche.
 - **Porter** : le Veilleur ouvre sa lanterne à l'ombre ; le septième portrait, celui du Premier, devient le sien ; le Premier redescend en homme, sans lanterne ; sous la grande cloche, une lumière blanche bat doucement.
 
-L'issue de référence est **Porter** : la seule qui s'accorde avec le sceptre-lanterne, qui contient déjà un fragment de la flamme. Elle boucle l'histoire : le héros fait ce que firent les anciens, mais en sachant ce qu'ils sont devenus. Les lumières gardées ou perdues ne changent que le rendu (image, ton), jamais le choix de l'issue.
+L'issue de référence est **Porter** : la seule qui s'accorde avec le sceptre-lanterne, qui contient déjà un fragment de la flamme. Elle boucle l'histoire : le héros fait ce que firent les anciens, mais en sachant ce qu'ils sont devenus. Les tours gardées ou perdues changent le dernier combat et le rendu (image, ton), jamais le choix de l'issue.
  
 ## 12. Thèmes
  
@@ -497,3 +497,4 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 
 ### 25 décembre 2026
 - Chapitre VII, d'accord avec les décisions de Kevin du jour (docs/decisions/2026-12-25-c7-combats.md et 2026-12-25-c7-reponses.md). § 6 : le blanc de la fin est toujours complet (avant : une tour perdue pouvait lui retirer sa teinte ; remplace la ligne « Rendu du blanc selon les tours perdues » des points résolus). § 8 : seconde exception au principe du Veilleur (avant : une seule, au chapitre VI). § 9 : fantômes et géants en ombre, pièges de l'escalier, esprit blanc du Premier, huit coups (avant : sort au hasard, feintes de lanternes, tours perdues muettes). § 11 : trois choix qui scintillent et leurs phrases (avant : le contre du dernier coup) ; verrouiller lie à nouveau le Premier (avant : le Veilleur restait gardien, assis sous la cloche).
+- Chapitre VII : l'Umbryn se sert de l'ombre des géants des tours perdues, y compris la VI selon le choix du chapitre VI (§ 6, 8, 9 et 11 ; avant : les tours ne changeaient que le rendu de la fin). Voir docs/decisions/2026-12-25-c7-tours.md.
