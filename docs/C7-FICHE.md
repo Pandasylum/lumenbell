@@ -19,7 +19,7 @@ Comment lire :
 | 1 | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. |
 | 2 | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
 | 3 | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
-| 4 | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : on reprend à la partie 3. « Je pars comme ça pour le moment. » |
+| 4 | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » |
 | 5 | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. |
 
 ### Ce qui reste à trancher
@@ -27,10 +27,11 @@ Comment lire :
 | N° | Question | Ma recommandation | Pourquoi |
 |---|---|---|---|
 | 17 | Valides-tu les textes du choix ? | Ta phrase pour la cloche, les deux de la Direction, et le dernier texte de la fin « cloche » réécrit (parties 10 et 11). Une réserve sur la lanterne : pas « ni gardien ». | Dans la fin « porter » déjà validée, le Veilleur prend la place du Premier sous la cloche. Il devient donc le gardien. |
-| 18 | Les PV du Veilleur remontent-ils entre les parties 1 et 2 ? | Oui : le Premier nous rend notre lumière en se relevant. | Les autres chapitres ne soignent pas entre deux parties. Mais ici, perdre la 2 renvoie à la 1 : en Difficile, ce serait 24 PV, quatre rages et deux ultimes avec 3 PV. |
+| 18 | Les PV du Veilleur remontent-ils au début de chaque partie ? | Oui. Entre 1 et 2, le Premier nous rend notre lumière en se relevant. Entre 2 et 3, il nous couvre et tombe. | Les autres chapitres ne soignent pas entre deux parties. Mais ici on refait tout depuis la partie 1 : en Difficile, 24 PV et quatre rages avant les huit coups, avec 3 PV. |
 | 19 | La partie 3 est-elle la même dans les trois difficultés ? | Mêmes huit coups, même mise en scène, mêmes annonces longues. On garde les fenêtres et les PV de chaque difficulté. | Tout égaliser contredit la règle commune et rendrait le Facile plus dur qu'ailleurs. Ce sont les annonces longues qui la rendent douce. |
 | 21 | Combien de pièges ? | Cinq, un entre deux tableaux. Trois en Facile. | Onze épreuves sans soin, puis tout à refaire : assez long. |
 | 22 | En Difficile, que veut dire « les anciens Veilleurs jouent leurs sorts de Difficile » dans la montée ? | Le jeu tire dans leurs **rages du Difficile** (la rage 2) quand elles existent. Aucun geste ajouté. | Les sorts de la montée viennent des rages et ultimes, et ta règle dit qu'un geste de Difficile ne s'ajoute jamais là. |
+| 23 | Le final est-il « facile » ou « dur » ? C'est ce qui décide de la reprise. | Très lisible et facile, donc reprise à la partie 1 en Normal et en Difficile. En Facile, reprise à la partie 3. À confirmer en jouant. | Le Facile est une exception à ta règle : refaire trois parties y serait trop long pour ceux qui l'ont choisi. |
 
 ### Les petits, que j'applique si tu ne dis rien
 
@@ -350,7 +351,7 @@ Trois points à corriger, le jour des planches :
 | Rages, à | 3 PV | 5 PV | 8 PV, puis 5 |
 | Ultime, à | 1 PV | 1 PV | 1 PV |
 
-En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un ultime » : la seconde vient de la règle commune, et reste à inventer aux planches. **[À TRANCHER n° 18]** Les PV du Veilleur entre les parties 1 et 2. Ils remontent de toute façon avant la partie 3, et après chaque défaite.
+En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un ultime » : la seconde vient de la règle commune, et reste à inventer aux planches. **[À TRANCHER n° 18]** Les PV du Veilleur remontent au début de chaque partie, et après chaque défaite.
 
 À la reprise de la partie 1, la possession ne se rejoue pas. L'arche, les bannières, la margelle et les chaînes redeviennent comme au début de la partie 1.
 
@@ -391,7 +392,16 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - **Le rythme du cinéma** : aucune coupure, aucun écran entre la partie 2, les huit coups et le choix. Gestes larges, un seul danger à la fois, une vraie respiration après chaque couleur. Aucun coup ne s'enchaîne avec le suivant avant que le joueur ait vu ce qu'il vient de gagner.
 - **Coup 8 raté** : même règle. L'attaque se lit plus longtemps que les autres : c'est une récompense, pas un piège.
 - **Facile, Normal, Difficile** (n° 19) : huit coups partout, on ne retire pas un Veilleur. Seules changent les fenêtres, la durée des tenirs, le nombre d'appuis pour marteler (4 / 6 / 8) et les PV du Veilleur (6 / 4 / 3). Pas de mécanique de plus en Difficile.
-- **Défaite 3 [DÉCIDÉ]** : reprise au premier coup de cette partie, jauge pleine, sans rejouer la bascule. Le décor et la lanterne jaune reviennent à cet instant. Texte validé : « La dernière lueur disparaît, et les cloches se taisent. »
+- **Défaite 3 [DÉCIDÉ]**, la règle : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » « La P1 » est lu comme la partie 1 de la phase III, pas le bas de l'escalier.
+- **[PROPOSÉ]** (n° 23) Le final est fait pour être très lisible et facile :
+
+| Tombé en partie 3 | Facile | Normal | Difficile |
+|---|---|---|---|
+| On reprend à | la partie 3 | la partie 1 | la partie 1 |
+
+- La bascule déjà vue peut se passer. La jauge, elle, se remplit toujours d'un coup. À la reprise, le décor, les chaînes et la lanterne jaune reviennent comme au début de la partie où l'on repart.
+- Si aux essais le final se révèle dur, la reprise passe à la partie 3 partout. Une seule valeur à changer.
+- Texte validé : « La dernière lueur disparaît, et les cloches se taisent. »
 
 ## 10. Le choix
 
@@ -587,7 +597,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 
 **[PROPOSÉ]** L'ordre que la Direction t'a proposé (dessins communs, puis les phases en parallèle, puis les cinématiques), avec un changement. Les phases ne peuvent pas toutes se dessiner en parallèle : la partie 1 de la phase III reprend les attaques de la phase II, et la partie 3 reprend les fantômes de la phase I.
 
-1. **Tes réponses** aux points 17, 18, 19, 21 et 22, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
+1. **Tes réponses** aux points 17, 18, 19 et 21 à 23, puis ta liste de sorts de la montée. Titre de la phase III au projet Lore.
 2. **Dessins communs** : fantômes et géants en ombre, pièges de l'escalier, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
 3. **Un essai de fluidité sur le Redmi**, avec la forme finale et l'esprit ensemble. Les dessins du C7 coûtent de 14 à 57 ms par image pour l'Umbryn et jusqu'à 100 ms pour la salle et le Premier (serveur sans carte graphique, notes du projet). Rien n'est mesuré sur téléphone. Mieux vaut le savoir avant de tout dessiner.
 4. **Phase I et phase II**, en parallèle.
