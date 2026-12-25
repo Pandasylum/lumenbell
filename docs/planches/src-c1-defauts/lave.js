@@ -14,7 +14,7 @@ AV.tornade=(c,x,y,h,w,t,d)=>{const u=Math.min(1,(d+.55)/.55),v=Math.max(0,d/.55)
   /* l'anneau qui s'éloigne */for(let i=0;i<2;i++){const q=(t*1.5+i*.5)%1;c.globalAlpha=sur*k*(1-q)*.8;c.strokeStyle='#ffd98a';c.lineWidth=2.4*(1-q)+.4;c.beginPath();c.ellipse(x,py+3,r*(1.5+1.7*q),r*(.27+.32*q),0,0,TAU);c.stroke()}c.restore()}
  FXN.tornade(c,x,py,h,w,t,d<0?1:1-v*v);
  /* les gouttes arrachées par la rotation */if(sur>.02&&!reduce){c.save();c.globalAlpha=sur*k;for(let i=0;i<9;i++){const q=(t*1.7+HZ(i,3))%1,s=i%2?1:-1,X=x+s*(w*.8+q*(46+30*HZ(i,5))),Y=py-(70+50*HZ(i,7))*q+120*q*q,z=(2.2+2*HZ(i,8))*(1-q*.6);if(Y>py+3)continue;c.fillStyle='#d8501c';c.beginPath();c.ellipse(X,Y,z*1.2,z*1.5,s*.5,0,TAU);c.fill();c.fillStyle='#ffc862';c.beginPath();c.ellipse(X-.4,Y-.5,z*.62,z*.85,s*.5,0,TAU);c.fill()}c.restore()}
- /* sa naissance : la surface éclate */const n=(d+.55);if(n<.4){AV.gerbe(c,x+(n*20),LY+4,n/.4,54,74,Math.round(t*0)+5,t,.5);FONDE.gouttes(c,x,LY-6,n,12,240,33)}};
+ /* sa naissance : la surface éclate */const n=(d+.55);if(n<.4){AV.gerbe(c,x+(n*20),LY+4,n/.4,40,62,5,t,.85);FONDE.gouttes(c,x,LY-6,n,12,240,33)}};
 S.ailes={len:3.3,va(v){SP.rejoue('ai',v,jeu2('wings'),{garde:()=>{SP.pare();Q.php=4}})}};
 /* au pied du bras, la lave se soulève et l'entoure : il sort d'elle ; elle s'efface quand le corps arrive */
 AV.pied=(c,X,Y,u,t,G=1,fin=0)=>{const k=ez(u/.12)*(1-ez(fin));if(k<=.01)return;const w=66*G,g=Math.max(20,Math.min(w,X-QEDGE-4)),R=(i,s)=>LB.grands.HZ(i,s),W=q=>X+(q<0?q*g:q*w),n=(q,s)=>.5+.27*sin(q*5.3+s+t*3.1)+.17*sin(q*11.7+s*2-t*4.3)+.1*sin(q*23+s*3+t*5);
@@ -33,21 +33,27 @@ AV.enduit=(x,O,f,t)=>{const cv=x.canvas,A=SP.calque('end');A.canvas.width!==cv.w
  /* 2. des masses qui descendent, sombres et claires, arrondies : la lave qui coule, pas des rayures */
  A.globalCompositeOperation='source-atop';
  /* 2 a. le relief de ce qu'il y a dessous se devine : la couche épouse le poignet, le brassard, l'épaule */
- A.save();A.setTransform(1,0,0,1,0,0);A.globalCompositeOperation='luminosity';A.globalAlpha=lerp(.28,.09,ez((t-8.3)/.25));A.drawImage(cv,0,0);A.restore();A.globalCompositeOperation='source-atop';
+ A.save();A.setTransform(1,0,0,1,0,0);A.globalCompositeOperation='luminosity';A.globalAlpha=lerp(.28,.05,ez((t-8.3)/.25));A.drawImage(cv,0,0);A.restore();A.globalCompositeOperation='source-atop';
  /* 2 b. une langue de lave : effilée derrière, gonflée devant, posée le long d'un chemin P(u) ; ombre dessous, éclat dessus */
  const langue=(P,u,l,r,cols)=>{const n=7,L=[],R=[];for(let i=0;i<=n;i++){const q=i/n,a=P(u-l*(1-q)),b=P(u-l*(1-q)+.012),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,w=r*(q<.8?Math.pow(q/.8,.8)*.9+.06:Math.sqrt(Math.max(0,1-Math.pow((q-.8)/.2,2)))*.96+.02);L.push([a[0]-dy/d*w,a[1]+dx/d*w]);R.push([a[0]+dy/d*w,a[1]-dx/d*w])}
   const f=(k,ox,oy,col)=>{A.fillStyle=col;A.beginPath();const Z=L.map((p,i)=>[lerp((p[0]+R[i][0])/2,p[0],k)+ox,lerp((p[1]+R[i][1])/2,p[1],k)+oy]).concat(R.map((p,i)=>[lerp((p[0]+L[i][0])/2,p[0],k)+ox,lerp((p[1]+L[i][1])/2,p[1],k)+oy]).reverse());A.moveTo((Z[0][0]+Z[Z.length-1][0])/2,(Z[0][1]+Z[Z.length-1][1])/2);Z.forEach((p,i)=>{const e=Z[(i+1)%Z.length];A.quadraticCurveTo(p[0],p[1],(p[0]+e[0])/2,(p[1]+e[1])/2)});A.fill()};
   f(1.25,r*.22,r*.3,cols[0]);f(1,0,0,cols[1]);f(.5,-r*.14,-r*.12,cols[2])},CL=[['#a5311a','#ee7a2a','#ffb552'],['#a5311a','#f68f34','#ffd27a'],['#8c2717','#c8461a','#e2662a']];
+ /* 2 c. sur le corps, l'épaisseur : des plis qui descendent, creux sombres et arêtes claires, bombés autour de la tête et tombant de l'épaule */
+ const corps=ez((t-8.3)/.22),PG=3,NX=Math.ceil((X1-X0)/PG)+1,NY=Math.ceil((Y1-Y0)/PG)+1,champ=g=>{const F=AV.CE&&AV.CE.length>=NX*NY?AV.CE:(AV.CE=new Float32Array(NX*NY));for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)F[j*NX+i]=g(X0+i*PG-O[0],Y0+j*PG-O[1]);return F};
+ if(corps>.02){A.globalAlpha=corps;A.fillStyle='#cf4a1a';A.fillRect(X0-200,Y0-200,X1-X0+400,Y1-Y0+400);
+  const TX=-44,TY=-205,F=champ((X,Y)=>{const dx=X-TX,dy=Y-TY,d=Math.hypot(dx,dy*.9),b=dx*Math.max(0,1-d/150)*.55;/* les plis s'écartent sur le crâne */return AV.bruit((X+b+9*sin(Y*.021+X*.01))/12.5,(Y-t*62-d*.25)/88,61)*.7+AV.bruit((X+b)/6,(Y-t*92)/46,67)*.3});
+  for(const [k,sg,col,o] of [[.42,-1,'#a5311a',0],[.3,-1,'#7c2214',1],[.58,1,'#ee7a2a',0],[.68,1,'#ffb04e',-.7],[.79,1,'#ffd98e',-1.2]]){A.fillStyle=col;if(sg<0){for(let q=0;q<NX*NY;q++)F[q]=-F[q]}AV.contour(A,F,NX,NY,X0+o,Y0+o,PG,sg*k);if(sg<0){for(let q=0;q<NX*NY;q++)F[q]=-F[q]}}
+  A.globalCompositeOperation='source-atop';A.globalAlpha=1}
  /* sur le corps, elles tombent ; sur le bras, elles courent de la main vers l'épaule en tournant autour */
- for(let i=0;i<96;i++){const X=X0+((i*37%96)+.7*HZ(i,21))/96*(X1-X0),v=(t*(.3+.2*HZ(i,23))+HZ(i,22))%1.25,r=4+9*HZ(i,24)*HZ(i,26)+3,m=i;langue(u=>[X+13*sin(u*7+m*1.7)+3*sin(t*1.6+m),Y0+u*(Y1-Y0)],v,.12+.16*HZ(i,25),r,CL[i%3])}
+ for(let i=0;i<96;i+=corps>.9?7:1){const X=X0+((i*37%96)+.7*HZ(i,21))/96*(X1-X0),v=(t*(.3+.2*HZ(i,23))+HZ(i,22))%1.25,r=4+9*HZ(i,24)*HZ(i,26)+3,m=i;langue(u=>[X+13*sin(u*7+m*1.7)+3*sin(t*1.6+m),Y0+u*(Y1-Y0)],v,.12+.16*HZ(i,25),r,CL[i%3])}
  if(AV.axe&&f<=.25){const [m,e]=AV.axe,dx=e[0]-m[0],dy=e[1]-m[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;for(let i=0;i<9;i++){const v=(t*(.55+.35*HZ(i,31))+HZ(i,32))%1.4,s0=(((i*5)%9)/8-.5)*1.7,r=3+3.4*HZ(i,33);langue(u=>{const w=(s0+.45*sin(u*5+i))*(13+9*u);return[m[0]+dx*(u*1.25-.2)+nx*w,m[1]+dy*(u*1.25-.2)+ny*w]},v,.22+.22*HZ(i,34),r,CL[[2,1,2,0,2,2,1,2,0][i]])}}
  A.globalAlpha=1;
- /* 3. elle cède par trous, d'en haut vers le bas : entre eux restent des plaques et des coulures qui glissent et s'amincissent */
- if(f>0){A.globalCompositeOperation='destination-out';A.fillStyle='#000';const P=25;for(let r=0,n=0;r*P<Y1-Y0+90;r++)for(let k=0;k*P<X1-X0+P;k++){n++;const h=r*P/(Y1-Y0),q=cl((f-.02-.5*h-.46*HZ(n,57))/.3);if(q<=0)continue;const X=X0+(k+(r%2)*.5+.7*(HZ(n,58)-.5))*P,Y=Y0+(r+.6*(HZ(n,53)-.5))*P+26*f,R=P*1.15*Math.pow(q,.8);A.beginPath();const Q=[];const al=.9+1.3*HZ(n,55);for(let j=0;j<11;j++){const a=j/11*TAU,z=R*(.5+.8*HZ(n*11+j,54));Q.push([X+cos(a)*z*.85+5*sin(Y*.05+n),Y+sin(a)*z*al])}for(let j=0;j<11;j++){const u=Q[j],w=Q[(j+1)%11];A[j?'quadraticCurveTo':'moveTo'](...(j?[u[0],u[1],(u[0]+w[0])/2,(u[1]+w[1])/2]:[(u[0]+w[0])/2,(u[1]+w[1])/2]))}A.closePath();A.fill()}}
+ /* 3. elle se déchire d'en haut vers le bas : fentes étirées, inégales, qui se rejoignent ; restent des lambeaux qui glissent et s'amincissent */
+ if(f>0){A.globalCompositeOperation='destination-out';A.fillStyle='#000';const F=champ((X,Y)=>{const h=(Y+420)/490,g=40*f*(.6+.8*AV.bruit(X/30,3,73));return f*1.22+.02-.78*h-.34*AV.bruit((X+7*sin(Y*.03))/14,(Y-g)/78,71)-.16*AV.bruit(X/8,(Y-g)/25,72)});AV.contour(A,F,NX,NY,X0,Y0,PG,0)}
  /* 4. seulement sur lui ; puis le volume : côté lave éclairé, l'autre dans l'ombre, tirés de sa propre silhouette */
  A.globalCompositeOperation='destination-in';A.setTransform(1,0,0,1,0,0);A.drawImage(cv,0,0);
  const B=SP.calque('enb');B.canvas.width=cv.width;B.canvas.height=cv.height;const z=T.a,ombre=(dx,dy,col,al)=>{B.setTransform(1,0,0,1,0,0);B.globalCompositeOperation='source-over';B.clearRect(0,0,cv.width,cv.height);B.drawImage(A.canvas,0,0);B.globalCompositeOperation='destination-out';B.drawImage(A.canvas,dx*z,dy*z);B.globalCompositeOperation='source-in';B.fillStyle=col;B.fillRect(0,0,cv.width,cv.height);A.globalCompositeOperation='source-atop';A.globalAlpha=al;A.drawImage(B.canvas,0,0);A.globalAlpha=1};
- ombre(-9,-3,'#7c2214',.55);ombre(-4.5,-1.5,'#541410',.5);{const m=f>0?.42:1;ombre(6*m,3*m,'#ffb04e',.8);ombre(2.4*m,1.4*m,'#ffe6a4',.95)}
+ if(corps>.02)ombre(-20,-9,'#8c2717',.5*corps);ombre(-9,-3,'#7c2214',.55);ombre(-4.5,-1.5,'#541410',.5);{const m=f>0?.42:1;ombre(6*m,3*m,'#ffb04e',.8);ombre(2.4*m,1.4*m,'#ffe6a4',.95)}
  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.drawImage(A.canvas,0,0);x.restore();};
 const D8=7.2;S.bras={len:3.7,va(v){if(!Q||v<.02){SP.p2();Q.mode='lake';Q.boss.s='idle';Q.bhp=0;SP.seme(5)}Q.lt=D8+v;Q.time=v+17;FONDE.render(ctx,D8+v,0)}};
 }
