@@ -5,10 +5,14 @@ const pas=n=>{for(let i=0;i<n;i++){gt+=D;avance(D)}},cale=()=>{if(pret)return;pr
 const serie=(n,bl)=>{const P=PARTIES[n],o=P.ult,mk=on=>{NVa.on=on;try{const sg=P3.seg(P.w,coups3(o.b),o.c,Object.assign({bl:bl.slice(),gain:o.bl},o.o));sg.rage=3;sg.beats.forEach(b=>{b.res='ok';b.tr=b.t});sg.ok=sg.beats.length;return sg}finally{NVa.on=false}};return[mk(false),mk(true)]};
 /* suite : la scène du jeu qui prend la relève à l'instant k du contre */
 const SC5_={lune:{n:2,bl:['mus','nag'],k:sg=>sg.len-sg.contre.t,len:15.5,draw:()=>P3.luneDraw},fin:{n:3,bl:['mus','nag','dos','fin','queue'],k:sg=>sg.th-sg.contre.t,len:18.9,draw:()=>P3.finDraw}};
-const LEN={lune:19.1,fin:20.6};
-window.__CFP={n:9,scenes:LEN,toile:()=>cnv,pose(k,v,on){const s=SC5_[k];if(cur!==k){cale();cur=k;const G=S.g3;partie3(s.n);S.rageI=9;S.bossHp=1;q={sg:serie(s.n,s.bl),fin:{w:'void',beats:[],len:s.len,draw:s.draw(),bl:s.bl.concat(PARTIES[s.n].ult.bl||[])}};q.fin.ok=q.fin.parf=0}
- const G=S.g3,sg=q.sg[on?1:0],k0=s.k(sg);S.shake=0;S.mode='play';G.act=[];CFK.on=on;CFK.k=k;CFK.u=v;NVa.on=on;const t=sg.contre.t+v+1e-6;gt=40+t;x5.setTransform(4/3,0,0,4/3,0,0);
+/* ses quatre rages : la figure du jeu déjà parée, puis son contre ; la blessure vient au choc */
+[[2,0,[]],[2,1,['mus']],[3,0,['mus','nag','dos']],[3,1,['mus','nag','dos','fin']]].forEach(([n,i,bl],j)=>{SC5_['blanc'+(j+1)]={n,i,bl,rage:1}});
+const serieR=s=>{const P=PARTIES[s.n],o=P.rages[s.i],sg=P3.seg(P.w,coups3(o.b),'foudre',Object.assign({bl:s.bl.slice(),gain:o.bl},o.o));sg.rage=s.i+1;sg.beats.forEach(b=>{b.res='ok';b.tr=b.t});sg.ok=sg.beats.length;sg.len=1e3;return[sg,sg]};
+const LEN={blanc1:3.6,blanc2:3.6,blanc3:3.6,blanc4:3.6,lune:19.1,fin:20.6};
+window.__CFP={n:9,scenes:LEN,toile:()=>cnv,pose(k,v,on){const s=SC5_[k];if(s.rage&&!s.k){s.k=()=>1e3;s.draw=()=>null;s.len=1}if(cur!==k){cale();cur=k;const G=S.g3;partie3(s.n);S.rageI=9;S.bossHp=1;q={sg:s.rage?serieR(s):serie(s.n,s.bl),fin:{w:'void',beats:[],len:s.len,draw:s.draw(),bl:s.bl.concat(PARTIES[s.n].ult.bl||[])}};q.fin.ok=q.fin.parf=0}
+ const G=S.g3,sg=q.sg[on?1:0],k0=s.k(sg);S.shake=0;S.mode='play';G.act=[];CFK.on=on;CFK.k=k;CFK.u=v;NVa.on=on&&!s.rage;const t=sg.contre.t+v+1e-6;gt=40+t;x5.setTransform(4/3,0,0,4/3,0,0);
  try{if(v<k0){G.sg=sg;G.t0=40;P3.render(x5,sg,t,gt)}else{G.sg=q.fin;G.t0=gt-(v-k0);P3.render(x5,q.fin,v-k0+1e-6,gt)}}finally{NVa.on=false}}}}
+{const g=LB.fx.gerbe;LB.fx.gerbe=(...a)=>{if(!(CFK.on&&/^blanc/.test(CFK.k)))return g(...a)}}
 window.__ev=x=>eval(x);
 /* l'esprit se pose par-dessus les contres du jeu */
 {const L=GC4.lune,N=GC4.fin,o={la:L.astre,lv:L.devant,na:N.astre,nv:N.devant};

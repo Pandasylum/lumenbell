@@ -1,2 +1,3 @@
 [("function sPt(S,T,u,v){","window.__sPt=sPt;function sPt(S,T,u,v){"),
-("const X={T,S:Rq,R:H,wo:","if(window.__finDos&&__finDos())CFK.fin.derriere(c,GC4.u);const X={T,S:Rq,R:H,wo:")]
+("const X={T,S:Rq,R:H,wo:","if(window.__finDos&&__finDos())CFK.fin.derriere(c,GC4.u);const X={T,S:Rq,R:H,wo:"),
+("if(k==='foudre'){const P=arch","if(k==='foudre'&&CFK.on)CFK[CFK.k].devant(c,t-C.t,[wo.lx,wo.ly],(o,u,fixe)=>{const p=sPt(Rq,T,...o.b);if(fixe){if(u>=1.5&&t-C.t>=1.5){return o.P0||p}o.P0=p}return p},T);else if(k==='foudre'){const P=arch")]
