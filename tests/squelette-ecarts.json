@@ -100,7 +100,9 @@
  "ch6": {
   "jeu": {
    "phase1 calques": 32,
-   "phase1 mpx": 3.7
+   "phase1 mpx": 3.7,
+   "phase2 calques": 89,
+   "phase2 mpx": 4
   },
   "code": {
    "texte à écrire": 4
