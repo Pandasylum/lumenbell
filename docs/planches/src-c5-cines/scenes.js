@@ -30,8 +30,9 @@ const pFin1=()=>{const p=pFin(),V=SU,R0={x:700,Y:460,s:.95},q=o=>({...R0,...o}),
    decor(t){const D=deco.call(p,t);if(ch)D.chaine=0;return D},
    sol(c,t){if(ch)ch.chaine(c,20,{},0)},
    mil(c,t,X){if(t<V.lant)mil0.call(p,c,t,X);else{/* sa lanterne, au bout des doigts du géant, puis posée sur lui */const P=g(t),G=GT.geo(P,t+3);if(t<V.donne){const m=G.mainL;K5.lanterne(c,m[0]+1,m[1]+36,lp(1.16,.98,S01(t,V.garde,1)),.1+.25*cloche(t,V.lant,V.garde+.2,V.donne),{t,a:.06*Math.sin(t*3),halo:1,fele:1})}else if(t<V.prend)K5.lanterne(c,812,436,.98,.1,{a:.5})}
-    CD.bouffee(c,810,HY+2,t-V.prend+.22,230,96,151,{dur:1.5,n:60});CD.bouffee(c,770,HY+8,t-V.donne,150,30,152,{dur:1.1,n:22})},
-   dos(c,t,X){if(t<TG)return dos0.call(p,c,t,X);if(t<V.prend)p.crosse(c,t);const P=g(t);p.sansA=t>=V.prend;GT.draw(c,P,t+3,{pieds:P.pieds,milieu:t>=V.prend?c=>corps(c,t,P):0});for(const z of g.pas){const d=t-z.t;if(z.t>TG&&d>0&&d<1)CD.bouffee(c,z.x-10,HY+9,d,62,20,(z.t*10|0)%90,{dur:.7,n:8})}}})};
+    /* couché sur le ventre, il roule dans les deux paumes : les deux poses se fondent au même endroit, on ne le quitte jamais des yeux */{const u=t-V.prend;if(u>=0&&u<.32){const z=1-ez(u/.32),P=p.f(V.prend-.01);c.save();c.globalAlpha*=z;c.translate(0,-10*(1-z));AV.draw(c,Object.assign({},P,{vent:0,bl:p.bl?p.bl(V.prend-.01):0}),t,{});c.restore()}}
+    CD.bouffee(c,810,HY+20,t-V.prend+.1,240,8,151,{dur:1,n:18});CD.bouffee(c,770,HY+18,t-V.donne,130,9,152,{dur:1,n:14})},
+   dos(c,t,X){if(t<TG)return dos0.call(p,c,t,X);if(t<V.prend)p.crosse(c,t);const P=g(t);p.sansA=t>=V.prend;CD.bouffee(c,810,HY-8,t-V.prend+.22,250,84,153,{dur:1.5,n:46});GT.draw(c,P,t+3,{pieds:P.pieds,milieu:t>=V.prend?c=>{c.save();c.globalAlpha*=ez(S01(t,V.prend,.16));corps(c,t,P);c.restore()}:0});for(const z of g.pas){const d=t-z.t;if(z.t>TG&&d>0&&d<1)CD.bouffee(c,z.x-10,HY+9,d,62,20,(z.t*10|0)%90,{dur:.7,n:8})}}})};
 
 /* ================= Phase II ================= */
 const pFin2b=()=>{const p=pFin2();

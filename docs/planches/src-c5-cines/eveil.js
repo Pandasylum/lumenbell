@@ -33,6 +33,7 @@ const PL1=[[0,560,424,30,1],[.08,980,414,38,2],[.2,522,436,20,3],[.32,1036,424,2
 const tombe=(c,T,L,t0,av)=>{for(const [d0,x,y,z,s] of L){const d=T-t0-d0;if(d<0)continue;const g=1500,D=Math.sqrt(2*(y+90)/g);let Y,a=(H2(s,4)-.5)*7,q;if(d<D){Y=-90+g*d*d/2;q=a*d}else{const e=d-D,v=170,u=Math.min(e,2*v/g);Y=y-z*.5-v*u+g*u*u/2;q=a*D+a*.25*Math.min(1,e*3)}if(d>=D){c.fillStyle='rgba(5,6,11,.5)';c.beginPath();c.ellipse(x+4,y+2,z*1.35,z*.24,0,0,TAU);c.fill()}else{/* la poussière qu'elle traîne */CD.grains(c,Array.from({length:9},(_,i)=>[x+(H2(i,s)-.5)*z*1.6,Y-14-i*17-20*H2(i,s+1),3.4*(1-i/10),i+T*6]),.86,.7)}roc(c,x,Math.min(Y,y-z*.5),z,q,s,.3);if(d>D)CD.bouffee(c,x,y+4,d-D,z*2.6,z*1.5,s+20,{dur:1.2,n:12})}};
 /* contre-jour : f est peint à part, assombri, et sa crête reprend la lumière du ciel */
 const LC=[];const toile=(i,c)=>{const o=LC[i]||(LC[i]=document.createElement('canvas'));if(o.width!==c.canvas.width||o.height!==c.canvas.height){o.width=c.canvas.width;o.height=c.canvas.height}const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,o.width,o.height);return x};
+/* l'ombre du géant gagne le vieil homme quand il se penche pour le prendre : même lumière au sol et dans ses mains */let ARGCJ=null;
 const contreJour=(c,om,re,f)=>{if(om<.01&&re<.01)return f(c);const M=c.getTransform(),a=toile(0,c),b=toile(1,c),z=Math.hypot(M.a,M.b),A=a.canvas,B=b.canvas;a.save();a.setTransform(M);f(a);a.restore();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='source-atop';
   b.drawImage(A,0,0);b.globalCompositeOperation='source-in';b.fillStyle='#f4f6f3';b.fillRect(0,0,B.width,B.height);b.globalCompositeOperation='destination-out';b.drawImage(A,-1.6*z,3.6*z);b.drawImage(A,1.2*z,3.6*z);
   a.fillStyle='rgba(13,15,26,'+om+')';a.fillRect(0,0,A.width,A.height);a.globalAlpha=re;a.drawImage(B,0,0);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(A,0,0);c.restore()};
@@ -57,9 +58,9 @@ const pEveil=()=>{const p=pFin1(),U=pUltime(),d0=p.decor,s0=p.dos,m0=p.mil,v0=p.
     tombe(c,T,PL1,EV.breche-.12,0);tombe(c,T,PL2,EV.cede+.3,0);g0(c)};return D};
   /* en Difficile la chaîne était déjà rompue : le bout resté au mur tombe avec lui et s'affaisse au sol */
   const so=p.sol;if(diff)p.sol=(c,t,X)=>{const d=E.T-EV.h2;if(d<0)return so.call(p,c,t,X);const zone=(y,h,dy)=>{c.save();c.beginPath();c.rect(-190,y,1340,h);c.clip();c.translate(0,dy);so.call(p,c,t,X);c.restore()};zone(400,200,0);if(d<.8)zone(-60,460,750*d*d);CD.bouffee(c,590,430,d-.5,120,40,67,{dur:1.2,n:18})};
-  p.dos=(c,t,X)=>{const T=E.T,k=E.jour(T),r=1-ez(S01(T,24.4,2.2)),om=k*lp(.3,.66,r),t2=S01(T,EV.breche-.4,.4);
+  p.dos=(c,t,X)=>{const T=E.T,k=E.jour(T),r=1-ez(S01(T,24.4,2.2)),om=k*lp(.3,.66,r),kA=ez(S01(t,SU.pas-.4,SU.prend-SU.pas+.2)),t2=S01(T,EV.breche-.4,.4);
     /* la grande chaîne, arrachée avec son mur */if(T>=EV.h2&&!diff){const d=T-EV.h2,D=.62,u=cl(d/D),y=lp(244,440,u*u),b=d>D?Math.abs(Math.sin((d-D)*13))*Math.exp(-(d-D)*7)*16*(d-D<1?1:0):0;const e5=d-D;ferSol(c,u,y-b,e5>1?0:.1*Math.exp(-Math.max(0,e5)*5)*(d>D?Math.sin(d*22):0));CD.bouffee(c,510,444,d-D,150,46,66,{dur:1.3,n:20})}
-    contreJour(c,om,k,c=>s0.call(p,c,t,X));
+    contreJour(c,om,k,c=>s0.call(p,c,t,X));ARGCJ=kA>.01?[om*kA,k*kA]:null;
     if(om>.1){const P=g(t);if(t>TG){regard(c,GT.geo(P,t+3),P,t+3,cl(om*1.6)*P.oeil,60)}else{const P=p.LV(t-1.75);regard(c,DV.geo(P,t-1.75),P,t-1.75,cl(om*1.6),60)}}};
   p.mil=(c,t,X)=>{m0.call(p,c,t,X);const T=E.T;
     const dx=recul(T);CD.bouffee(c,HX+dx+36,HY+5,T-EV.abat-.05,90,24,61,{dur:.9,n:10,vx:-40});c.save();c.translate(dx,0);dessVeilleur(c,t,p,X);c.restore()};
@@ -72,7 +73,7 @@ const pEveil=()=>{const p=pFin1(),U=pUltime(),d0=p.decor,s0=p.dos,m0=p.mil,v0=p.
 const SEC_EV=[[6.9,5],[EV.abat,22],[EV.abat+.14,12],[EV.jaillit,15],[EV.jaillit+.3,9],[EV.ecrase,15],[EV.breche-.05,10],[EV.breche+.35,17],[EV.breche+.75,8],[EV.h1,11],[EV.h2,24],[EV.h2+.13,14],[EV.h3,13]];
 function rendreEveil(c,E,T0,amb,q){const T=T0-DEC,F=EV.frappe+DU;if(T<F)return E.avant(c,T,amb);suiteEveil(c,E,T0,amb,q);fonduAv(c,T-F,o=>E.avant(o,T,amb))}
 function suiteEveil(c,E,T0,amb,q){const T=E.T=T0-DEC;SANSCH=1;const t=enPlan(T),p=E.p,[k,cx,cy]=q;c.save();const [sx,sy]=secoue(T,SEC_EV),gr=S01(T,EV.gronde,.5)*(1-S01(T,EV.gronde+.8,.3))*2.6+S01(T,13.4,.5)*(1-S01(T,14.4,.2))*2.6+S01(T,EV.cede,.2)*(1-S01(T,EV.h1,.3))*2.2;c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);
-  rendre(c,p,t,amb);SANSCH=0;
+  rendre(c,p,t,amb);SANSCH=0;ARGCJ=null;
   /* gravillons qui sautent sur les dalles */if(gr>.1)for(let i=0;i<34;i++){const x=300+i*21+8*H2(i,5),y=HY-20+58*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],TN('pierre',.8))}
   /* la lanterne meurt : la salle s'éteint avec elle, le Veilleur seul garde sa lumière */
   const n=.8*ez(S01(T,5.6,1.7))*(1-.62*ez(S01(T,EV.gronde,.8)))*(1-ez(S01(T,EV.breche-.05,.2))*.9)*(1-S01(T,EV.breche+.2,1));if(n>.01){const lx=HX+48+E.recul(T),g=c.createRadialGradient(lx,HY-120,30,lx,HY-120,330);g.addColorStop(0,'rgba(5,6,13,'+n*.12+')');g.addColorStop(.45,'rgba(5,6,13,'+n*.55+')');g.addColorStop(1,'rgba(5,6,13,'+n+')');c.fillStyle=g;c.fillRect(-190,-40,1340,640);

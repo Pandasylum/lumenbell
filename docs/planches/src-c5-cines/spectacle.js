@@ -2,10 +2,11 @@
    Un temps de film (tf) étire, retient ou presse le plan ; la nuit se perce autour des lanternes ; le géant se découpe sur le jour ; le dernier contre fait mal avant chaque fin.
    Une scène de film = { p plan, r son rendu, len, tf, SEC secousses, gr(T) tremblement, cj(T) contre-jour [ombre, liseré], nuit(T), trous(T,t) lumières [x, y, rayon, force], apres(c,T,t), pres(c,T) tout près de l'objectif, cam }. */
 const temps=K=>T=>{for(let i=1;i<K.length;i++)if(T<=K[i][0]){const a=K[i-1],b=K[i];return lp(a[1],b[1],(T-a[0])/(b[0]-a[0]))}const a=K[K.length-2],b=K[K.length-1];return b[1]+(T-b[0])*(b[1]-a[1])/(b[0]-a[0])};
-let CJ=null,DERG=null,DERA=null,FILM5=0;
+let CJ=null,DANS=0,DERG=null,DERA=null,FILM5=0;
 /* le géant passe par ici dès qu'une scène le met à contre-jour */
-{const d0=GT.draw;GT.draw=(c,P,t,o)=>{if(FILM5)DERG=[P,t,o];return CJ&&CJ[0]+CJ[1]>.01?contreJour(c,CJ[0],CJ[1],z=>d0(z,P,t,o)):d0(c,P,t,o)};GT.nu=d0;
-/* où est la lanterne du vieil homme, d'où qu'il soit dessiné */const a0=AV.draw;AV.draw=(c,P,...r)=>{if(FILM5)DERA=[c.getTransform(),AV.geo(P).lant];return a0(c,P,...r)}}
+{const d0=GT.draw;GT.draw=(c,P,t,o)=>{if(FILM5)DERG=[P,t,o];if(!(CJ&&CJ[0]+CJ[1]>.01))return d0(c,P,t,o);DANS=1;const R=contreJour(c,CJ[0],CJ[1],z=>d0(z,P,t,o));DANS=0;return R};GT.nu=d0;
+/* où est la lanterne du vieil homme, d'où qu'il soit dessiné */const a0=AV.draw;AV.draw=(c,P,...r)=>{if(FILM5)DERA=[c.getTransform(),AV.geo(P).lant];return ARGCJ?contreJour(c,ARGCJ[0],ARGCJ[1],z=>a0(z,P,...r)):a0(c,P,...r)}}
+/* posé sur le lit, il sort de l'ombre du géant peu à peu, sans saut de lumière */let LITCJ=0;{const a0=AG.couche;AG.couche=(c,...r)=>LITCJ>.01&&CJ&&!DANS?contreJour(c,CJ[0]*LITCJ,CJ[1]*LITCJ,z=>a0(z,...r)):a0(c,...r)}
 const lantA=c=>{if(!DERA)return[-999,-999];const q=new DOMPoint(...DERA[1]).matrixTransform(DERA[0]).matrixTransform(c.getTransform().inverse());return[q.x,q.y]};
 
 /* la nuit, percée de lumières */
@@ -35,7 +36,7 @@ const plans=E=>{if(E.pl)return;E.pl=1;const p=E.p,s0=p.sol,v0=p.dev,W={};const X
 const FONDU=.26;let TOILE=null;const fonduAv=(c,d,f)=>{if(d>=FONDU)return;const q=TOILE||(TOILE=document.createElement('canvas')),w=c.canvas.width,h=c.canvas.height;if(q.width!==w||q.height!==h){q.width=w;q.height=h}const o=q.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,w,h);o.setTransform(c.getTransform());o.save();f(o);o.restore();c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1-S01(d,0,FONDU);c.drawImage(q,0,0);c.restore()};
 function rendreFilm(c,E,T,amb){const A=E.av;if(!A)return suiteFilm(c,E,T,amb);if(T<A.fin)return A.joue(c,T,amb);suiteFilm(c,E,T-A.dec,amb);fonduAv(c,T-A.fin,o=>A.joue(o,T,amb))}
 function suiteFilm(c,E,T,amb){FILM5=1;plans(E);const vo=E.r===rendre3?58:-34;POUS.y=vo;POUS.l=408-vo;POUS.ici=0;E.T=T;const t=E.tf(T),p=E.p,gr=E.gr?E.gr(T):0,[sx,sy]=secoue(T,E.SEC||[]);c.save();c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);if(E.cj){const q=E.cj(T);CJ=q}
-  E.r(c,p,t,amb);CJ=null;
+  E.r(c,p,t,amb);CJ=null;LITCJ=0;
   if(gr>.1)for(let i=0;i<30;i++){const x=60+i*33+9*H2(i,5),y=HY-14+50*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],T5('pierre',.8))}
   if(E.nuit)noirceur(c,E.nuit(T),E.trous(T,t,c));if(E.apres)E.apres(c,T,t,amb);c.restore();
   if(E.pres){const q=E.cam(T+(E.av?E.av.dec:0));c.save();c.translate(q[1],q[2]);const k=Math.pow(q[0],.35)/q[0];c.scale(k,k);c.translate(-480,-270);E.pres(c,T);c.restore()}FILM5=0;POUS.y=70;POUS.l=310;POUS.ici=1}
@@ -58,6 +59,7 @@ const SON_E1=[['vent-froid',0,.3],['baton-plante',E1F-.03,1],['grondement-c1',E1
 /* ---------- Phase II, entrée ---------- de tout près, une main immense dépose un vieil homme. Puis il se relève, et le jour derrière lui disparaît */
 const E2F=8.7,CAM_E2=[[0,2.3,880,345],[3.0,2.15,885,345],[4.5,1.6,800,290],[6.4,1.36,650,235],[8.3,1.26,570,250],[8.7,1.3,560,260],[8.82,1,480,270],[13,1.04,500,268]];
 const sEntree2=()=>{const p=pEntree2(),E={p,r:rendre2,len:12.8,sec:[],tf:temps([[0,0],[3,2.4],[4.4,3.5],[5.5,4.3],[6.5,5.15],[7.3,6.0],[8.0,6.4],[8.45,6.5],[E2F,7.05],[8.84,7.06],[12.8,11]]),SEC:[[3.1,4],[E2F,24],[E2F+.14,14],[E2F+.5,6]],cam:t=>cadre(CAM_E2,t),gr:T=>1.6*S01(T,7.4,.4)*(1-S01(T,E2F,.1))};
+  /* hors des bras du géant, le vieil homme sort de son ombre peu à peu */{const v0=p.vieux;p.vieux=(c,t,X,amb)=>{const k=1-ez(S01(E.T,6.0,1.5));if(DANS||!CJ||k*(CJ[0]+CJ[1])<.01)return v0.call(p,c,t,X,amb);contreJour(c,CJ[0]*k,CJ[1]*k,z=>v0.call(p,z,t,X,amb))}}
   p.len=13;p.sec=[];p.beats=[{k:'tap',t:7.2,muet:1}];pousse(E,[[E2F+.12,40]]);
   /* il se penche sans jamais passer l'épaule devant le visage de son ami : le corps recule, la main ne bouge pas */const f0=p.f||GT.marche(pisteG(p.K,GT.REPOS),p.len,{pas:p.pas}),Z=[[0,.35],[.9,.5],[2.0,1],[2.8,1],[3.6,0],[99,0]],rec=t=>{for(let i=1;i<Z.length;i++)if(t<=Z[i][0])return lp(Z[i-1][1],Z[i][1],ez((t-Z[i-1][0])/(Z[i][0]-Z[i-1][0])));return 0};
   p.f=Object.assign(t=>{const P=f0(t),k=rec(t),b=S01(t,2.75,.45)*(1-S01(t,4.0,.5));if(k<=0&&b<=0)return P;const g0=GT.geo(P,t+3),z=g0.mainL.slice(),Q0=/* puis elle quitte son ami par en bas, sous sa barbe */z[1]+=46*b,Q=Object.assign({},P,{x:P.x-52*k,rot:P.rot-.2*k});for(let j=0;j<6;j++){const G=GT.geo(Q,t+3),m=G.mainL,x=(z[0]-m[0])/P.s,y=(z[1]-m[1])/P.s,co=Math.cos(Q.rot),si=Math.sin(Q.rot);Q.fx+=x*co+y*si;Q.fy+=-x*si+y*co;const d=Math.hypot(G.H2[0]-G.S2[0],G.H2[1]-G.S2[1])/P.s,l=Math.max(P.f1+P.f2,d*1.04);Q.f1=P.f1*l/(P.f1+P.f2);Q.f2=P.f2*l/(P.f1+P.f2)}return Q},{pas:f0.pas});p.secP=[];const haut=T=>ez(S01(T,3.6,2.2)),ap=T=>ez(S01(T,E2F,3.4));
@@ -105,7 +107,7 @@ const SON_F2=[['surcharge',.2,.5],['verre-brise-c23',F2C-.06,.8],['impact-lourd-
 const sPassage=()=>{const U=pU1(),p=combat(pR1(),pR2(),U,pPassage()),N=PS,E={p,r:rendre3,len:22.9+PSD,sec:[],tf:temps([[2.6,0],[5.1,2.5],[10.7,8.0],[PSP,N.plein],[13.7,N.plein+.02],[15.0,11.2],[18.9,15.1],[PSL-.1,15.6],[PSL,15.9],[PSL+.12,15.91],[22.6,18.5]]),SEC:[[PSP,6],[PSL,18],[PSL+.14,10]],cam:t=>cadre(CAM_PS,t),gr:T=>1.2*S01(T,18.9,.5)*(1-S01(T,PSL,.1))};
   ultimeDe(E,U,rendre3,PSC,PSU,PSD);p.sec=[];p.len=19.5;pousse(E,[[PSL+.1,30]]);
   E.ondes=[[PSL,X=>X.G.X,1.15,420]];const solo=T=>ez(S01(T,14.6,1.4))*(1-ez(S01(T,PSL,.5)));
-  E.cj=T=>{const k=ez(S01(T,2.6,1.6))*(1-S01(T,12.6,.8));return[.42*k,.9*k]};
+  E.cj=T=>{const k=ez(S01(T,2.6,1.6))*(1-S01(T,12.6,.8));LITCJ=T>5&&T<14?1-.8*ez(S01(T,9.5,1.6)):0;return[.42*k,.9*k]};
   const so=p.sol;p.sol=(c,t,X)=>{if(so)so.call(p,c,t,X);const T=E.T;noirceur(c,.45*ez(S01(T,2.6,1.6))*(1-S01(T,12.8,.7)),[[690,150,300,.8],[830,150,240,.7],[380,360,260,.8],[HX+48,HY-120,230,.95]])};
   const dv=p.dev;p.dev=(c,t,X)=>{const T=E.T;dv.call(p,c,t,X);
     /* la cendre s'arrête en l'air quand la lumière est passée, et retombe avec le silence */{const u=S01(T,11.2,2)*(1-S01(T,17.5,1.5));if(u>0){const w=ez(S01(T,14.8,2.6)),G=[];for(let i=0;i<150;i++){const x=-40+1060*H2(i,21)+Math.sin(T*.35+i)*6,y=40+390*H2(i,22)+(HY-40-390*H2(i,22))*w*(.6+.4*H2(i,23));G.push([x,y,(1.8+3.2*H2(i,24))*u,i+T*.5*w])}CD.grains(c,G,1,.9)}}
