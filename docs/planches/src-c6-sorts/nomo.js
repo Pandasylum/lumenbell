@@ -67,6 +67,6 @@ function draw(c,P,t,o){o=o||{};const N=o.bl||0,q=VH.Q,Q=MO.Q,G=geo(P,t),{b,I}=G,
   const ep=()=>pose(c,N>0?Q.eb0:Q.eo0,90-20*tw,(N>1?-282:-290)+b*1.1+4*tw+8*im,(N>1?.24:.1)+.05*cri-.12*tw);
   /* bras proche tendu devant : la tête passe derrière lui */if(P.td>.5){bras2();ep();tete()}else if(P.nx<-30){tete();bras2();ep()}else{bras2();ep();tete()}
   if(o.dev1)bras1();
-  /* ailes refermées devant lui, en rempart */if(P.f>=.5){const f=(P.f-.5)*2,z=(a,b2)=>lp(a,b2,f),W_={dech:.5,vn:1,dl:1.02,trou:N>0};NO.aile(c,[-80,-284+b],{...W_,t:t+.4,a:z(-.6,-1.5),mir:-1,k:z(.9,1.06),pli:z(0,-1.62),dgs:[z(1.5,2.1),z(1.35,1.84),z(1.2,1.58),z(1.05,1.32)],B:[-70,-90],...cas2});NO.aile(c,[84,-284+b],{...W_,t,a:z(-.6,-1.36),k:z(.9,1.1),pli:z(0,-1.7),dgs:[z(1.5,2.12),z(1.35,1.84),z(1.2,1.56),z(1.05,1.28)],B:[84,-90],...cas1});pose(c,N>1?Q.eb1:Q.eo1,-86,-288+b*1.1,-.12);ep()}
+  /* ailes refermées devant lui, en rempart */if(P.f>=.5){const f=(P.f-.5)*2,z=(a,b2)=>lp(a,b2,f),W_={dech:.5,vn:1,dl:1.02,trou:N>0};NO.aile(c,[-80,-284+b],{...W_,t:t+.4,vt:z(.2,.1),a:z(-.6,-1.5),mir:-1,k:z(.9,1.06),pli:z(0,-1.62),dgs:[z(1.5,2.1),z(1.35,1.84),z(1.2,1.58),z(1.05,1.32)],B:[-70,-90],...cas2});NO.aile(c,[84,-284+b],{...W_,t,vt:z(.32,.16),a:z(-.6,-1.36),k:z(.9,1.1),pli:z(0,-1.7),dgs:[z(1.5,2.12),z(1.35,1.84),z(1.2,1.56),z(1.05,1.28)],B:[84,-90],...cas1});pose(c,N>1?Q.eb1:Q.eo1,-86,-288+b*1.1,-.12);ep()}
   c.restore();c.restore();return G}
 return{REP,X0,geo,draw}})();

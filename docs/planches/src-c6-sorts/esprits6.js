@@ -124,25 +124,27 @@ const GARDE6=()=>{const E=[0,.52,1.04],AV=.3,B=[236,296],CL=CLOCHE(),APP=[-1.12,
 
 /* ---- rage du Roi, armure ouverte : le bras du rempart ----
    Les pierres qu'il tenait en l'air lui échappent. Elles se rassemblent derrière le parapet en un seul bras, plus gros que lui, la lumière dans les joints. Le poing l'écrase, puis le renvoie en l'air. */
-const BRAS6=o=>{const E=[0,.7],HAUT=1.0,SOL=1.42,MUR=371,EP=[292,452],LA_=228,LB_=196;
+const BRAS6=o=>{const E=[0,.7],HAUT=1.0,SOL=1.42,MUR=371,EP0=[292,452],LA_=228,LB_=196;
  const FP_=piste([[-1.2,{x:300,y:400}],[-.75,{x:318,y:210}],[-.3,{x:286,y:92}],[-.12,{x:290,y:82}],[0,{x:0,y:0,m:1},'vif'],[.09,{m:1,y:126}],[.42,{m:1,y:122}],[.58,{m:1,x:-56,y:128}],[.7,{m:1,x:-6,y:10}],[.9,{m:1,x:26,y:-128},'out'],[1.35,{m:1,x:-60,y:-60}],[1.9,{m:0,x:440,y:250}],[2.6,{x:420,y:420}]],{x:300,y:400,m:0});
  const n=30,Q=[...Array(n)].map((_,i)=>({a:-PI*.96+PI*.92*((i*.618)%1),R:210+150*H2(i,651),s:.42+.5*H2(i,652),z:[lp(286,330,H2(i,1301)),MUR-10-190*H2(i,1302)],t:-1.4+.42*H2(i,1303)}));
  return{coups:E,force:2.3,chute:SOL,geste:COLG,fin:2.4,
  /* place du poing : près du mur, ou contre lui */poing(d,X){const p=FP_(d),C=this.C||(this.C=(()=>{const q=X.Pt(X.t-d);return[q.x-34,228]})());return[p.x+p.m*C[0],p.y+p.m*C[1]]},
- marque(c,d,X){if(d>.06){if(this.x1==null)this.x1=X.Pt(X.t-d+.06).x;cratere(c,this.x1,HYm+14,110,1321,.7*S01(d,.06,.14)+.3*S01(d,SOL,.14),{n:13})}},
+ marque(c,d,X){if(d>=2.44)this.pied(c,1);if(d>.06){if(this.x1==null)this.x1=X.Pt(X.t-d+.06).x;cratere(c,this.x1,HYm+14,110,1321,.7*S01(d,.06,.14)+.3*S01(d,SOL,.14),{n:13})}},
  porte:vol6([[0,0,0,0],[.09,0,34,-.16,'in'],[.6,0,30,-.12],[.7,4,0,0,'in'],[HAUT,60,-160,.7,'out'],[SOL,46,0,0,'in']]),
  pierres(c,d,X){const C=X.c6||(X.c6=X.coeur.slice());Q.forEach((q,i)=>{if(d>q.t+.72)return;const A=[C[0]+Math.cos(q.a)*q.R*1.12+Math.sin(X.t*2+i)*4,Math.max(18,C[1]+20+Math.sin(q.a)*q.R*.95)],u=S01(d,q.t,.7),e=u*u*(3-2*u),f=v=>[lp(A[0],q.z[0],v),lp(A[1],q.z[1],v)-90*Math.sin(PI*v)],p=f(e);if(u>0)LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,e-.3),e,.9,X.t,RUBO);o.bloc(c,i%3===2?2:i%2,p[0],p[1],i*1.7+u*3,q.s*(1-.25*u),.8*S(d,-1.5,-1.1))})},
- bras(c,d,X){const k=S01(d,-1.12,.3)*(1-S(d,2.05,2.35));if(k<=0)return;const H=this.poing(d,X),dx=H[0]-EP[0],dy=H[1]-EP[1],D=Math.hypot(dx,dy),et=Math.max(1,D/(LA_+LB_)*1.02),C=K6.coude(EP,H,LA_*et,LB_*et,-1)/* un seul côté : il arme en arrière, puis frappe */,b=.55+.45*Math.sin(X.t*6),g0=c.globalAlpha;
-  c.save();c.beginPath();c.rect(-300,-200,1600,200+MUR);if(H[0]>400)c.rect(396,MUR-2,900,400);c.clip();c.globalAlpha=g0*k;
+ bras(c,d,X){const k=S01(d,-1.12,.34)*(1-S(d,1.95,2.45));if(k<=0)return;/* il monte de derrière le parapet, il y redescend : jamais un fondu */const H0=this.poing(d,X),dY=270*Math.pow(1-k,2),EP=[EP0[0],EP0[1]+dY],H=[H0[0],H0[1]+dY],dx=H[0]-EP[0],dy=H[1]-EP[1],D=Math.hypot(dx,dy),et=Math.max(1,D/(LA_+LB_)*1.02),C=K6.coude(EP,H,LA_*et,LB_*et,-1)/* un seul côté : il arme en arrière, puis frappe */,b=.55+.45*Math.sin(X.t*6),g0=c.globalAlpha;
+  c.save();c.beginPath();c.rect(-300,-200,1600,200+MUR);if(H[0]>400&&d<1.6)c.rect(396,MUR-2,900,400);c.clip();c.globalAlpha=g0*Math.min(1,k*6);
   /* un fût de tour pour chaque os, un pan de rempart au coude, un haut de rempart crénelé pour le poing (muraille6.js) */const a0=Math.atan2(C[1]-EP[1],C[0]-EP[0]),a=Math.atan2(H[1]-C[1],H[0]-C[0]),l0=Math.hypot(C[0]-EP[0],C[1]-EP[1]),l1=Math.hypot(H[0]-C[0],H[1]-C[1]);
-  pieceB(c,'a',EP,a0,(l0+10)/250,b);pieceB(c,'b',C,a,(l1-34)/190,b);pieceB(c,'c',C,(a0+a)/2,1,0);pieceB(c,'p',[H[0]-Math.cos(a)*44,H[1]-Math.sin(a)*44],a,1,0);c.save();
-  c.restore();c.restore();
+  pieceB(c,'a',EP,a0,(l0+10)/250,b);pieceB(c,'b',C,a,(l1-34)/190,b);pieceB(c,'c',C,(a0+a)/2,1,0);pieceB(c,'p',[H[0]-Math.cos(a)*44,H[1]-Math.sin(a)*44],a,1,0);
+  /* son pied : le noir du trou d'où il sort */{const g=lg(c,0,MUR-46,0,MUR,[[0,'rgba(5,3,14,0)'],[1,'rgba(5,3,14,.72)']]);c.globalCompositeOperation='source-atop';c.fillStyle=g;c.fillRect(200,MUR-46,190,46)}c.restore();
+  /* il a soulevé le haut du mur : les pierres du parapet s'écartent autour de lui et restent sur l'arase */this.pied(c,S01(d,-1.12,.3));
   c.save();c.globalCompositeOperation='screen';lueur(c,EP[0],MUR-8,170,.6*k,'255,180,90');lueur(c,H[0],H[1],130,.34*k,'255,190,100');c.restore()},
+ /* elles restent à droite du Veilleur, à la nuit du rempart */pied(c,u){if(u<=0)return;c.save();c.fillStyle=`rgba(5,3,12,${.55*u})`;c.beginPath();c.ellipse(312,MUR+2,74*u,5,0,0,TAU);c.fill();for(let i=0;i<9;i++){const r2=i>4,r=(r2?(i-5)/1.5-1:(i-2)/2),z=(r2?.34:.52)*(.85+.4*H2(i,1361)),x=314+r*(r2?46:62)*(.6+.4*u),y=MUR-13*z+(r2?3:0)-20*Math.sin(PI*u)*H2(i,1363);o.bloc(c,i%3,x,y,(H2(i,1364)-.5)*1.1,z*Math.min(1,u*3),0)}c.restore()},
  fond(c,d,X){if(d<-1.6)return;nuitE(c,.32*S(d,-1.4,-.8)*(1-S(d,1.7,2.5)));ombreV(c,X,80);if(d<-.1)this.bras(c,d,X)},
  dos(c,d,X){if(d>-1.55&&d<0)this.pierres(c,d,X)},
  dev(c,d,X){const LP=q=>this.poing(q,X);sillageE(c,LP,d,-.13,.07,34);sillageE(c,LP,d,.6,.9,30);if(d>=-.1)this.bras(c,d,X);const x=this.x1==null?X.P.x:this.x1;
-  /* il s'en va pierre à pierre */for(let i=0;i<16;i++){const v=d-1.95-.35*H2(i,1331);if(v<0||v>.8)continue;const y=MUR-40-170*H2(i,1332)+520*v*v;if(y<MUR)o.bloc(c,i%2,250+120*H2(i,1333),y,i+v*2,.3+.25*H2(i,1334),.3)}poudreE(c,310,MUR,160,200,d,1.9,1337,40);
-  E.forEach((e,j)=>{const q=d-e,n='Q'+j;if(q<0){this[n]=null;return}const P=this[n]||(this[n]=(p=>[p[0]+44,p[1]+4])(this.poing(e,X)));chocE(c,P,q,1.3,17+j);if(q<5){gerbe3(c,P,q,1341+j*9,{r:'acier',n:10+4*j,z:7,f:1,av:.35,vie:9});lambeaux(c,...X.coeur,q-.02,7,1345+j*7,'acier',{fer:1,vx:50,z:7})}});
+  /* il s'en va pierre à pierre */for(let i=0;i<16;i++){const v=d-1.95-.35*H2(i,1331);if(v<0||v>.8)continue;const y=MUR-40-170*H2(i,1332)+520*v*v;if(y<MUR)o.bloc(c,i%2,274+100*H2(i,1333),y,i+v*2,.3+.25*H2(i,1334),.3)}poudreE(c,310,MUR,160,200,d,1.9,1337,40);
+  E.forEach((e,j)=>{const q=d-e,n='Q'+j;if(q<0){this[n]=null;return}if(j&&q<.12)this[n]=null;/* l'éclat reste collé au poing tant qu'il pousse */const P=this[n]||(this[n]=(p=>[p[0]+44,p[1]+4])(this.poing(j?Math.min(d,e+.12):e,X)));chocE(c,P,q,1.3,17+j);if(q<5){gerbe3(c,P,q,1341+j*9,{r:'acier',n:10+4*j,z:7,f:1,av:.35,vie:9});lambeaux(c,...X.coeur,q-.02,7,1345+j*7,'acier',{fer:1,vx:50,z:7})}});
   for(const [a,k,s0] of [[.06,1.1,1351],[SOL,.85,1361]]){const s=d-a;if(s<=0)continue;gerbe3(c,[x,HYm-8],s,s0,{r:'pierre',n:20,z:9,f:1.1*k,av:.4,vie:9});versNous(c,[x,HYm-30],s,s0+3,'pierre',1.4*k);ondeSol(c,x,HYm+14,s,.85*k);CD.bouffee(c,x,HYm+6,s,190,76,s0+5,{dur:1.3})}}}};
 const COLG=gesteE([[-1.5,{}],[-1.0,{hx:26,hy:-112,sa:-1.6,le:-.04}],[-.45,{hx:12,hy:-120,sa:-2.5,le:-.14,ca:.4,ve:1.6}],[-.14,{hx:10,hy:-120,sa:-2.7,le:-.12}],[0,{hx:46,hy:-98,sa:-.3,le:.26,ca:1.5,ve:4},'vif'],[.1,{hx:48,hy:-80,sa:.4,le:.32}],[.42,{hx:44,hy:-80,sa:.5,le:.3,ca:.5,ve:1.4}],[.58,{hx:42,hy:-78,sa:.6,le:.3}],[.7,{hx:46,hy:-96,sa:-.1,le:.2,ca:1.4,ve:4}],[.86,{hx:38,hy:-114,sa:-1.1,le:0},'out'],[1.5,{hx:30,hy:-100,sa:-1.5,le:0,ca:.4,ve:1.2}],[2.4,{hx:28,hy:-94}]]);
 

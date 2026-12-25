@@ -18,7 +18,7 @@ const LAMPE6=()=>{const E=[0,.6],SOL=.72,K=1.95,S_=1.36,YB=-30,PIED=[892,424],HA
  let L_=null;const lampe=()=>L_||(L_=cale(100,190,40,176,c=>B6.reverbere(c,0,0,1,0,1))),ZB=[[-40,-84],[-6,-88],[-2,-78],[2,-90],[6,-80],[60,-84]],
   moitie=(c,k)=>{c.save();c.beginPath();c.moveTo(-40,k<0?-180:20);ZB.forEach(q=>c.lineTo(...q));c.lineTo(60,k<0?-180:20);c.clip();pose(c,lampe());c.restore()};
  /* il lâche le pied brisé avant de s'effacer : le fer tombe, il ne reste pas en l'air */const LACHE=1.25;
- return{coups:E,chute:SOL,force:2.2,geste:GE,fin:2.1,PIED,
+ return{coups:E,chute:SOL,force:2.2,geste:GE,fin:2.1,PIED,/* l'œil se tourne vers le réverbère le temps qu'il l'arrache, puis revient avec le coup */travelC:d=>112*S(d,-1.85,-1.25)*(1-S(d,-.5,.02)),
  /* il s'avance d'un pas pour que chaque coup porte où il faut */
  E(d,X){if(!this.XX){const M=mainE(GE(-1)),q=X.Pt(X.t-d),but=(e,x)=>x-boutE({x:0,y:0,k:K,g:GE(e),mir:1},S_,YB,...HAUT_)[0];this.XX=[PIED[0]+K*M[0],but(0,q.x+46),but(.6,q.x-34)]}const[a,b,e]=this.XX;return{x:lp(lp(a,b,S(d,-.62,-.02)),e,S(d,.2,.58)),y:HYm-8,k:K,g:GE(d),mir:1,f:S01(d,-1.7,.42),z:S01(d,1.35,.6),mat:'or',buste:2,u:X.t}},
  bout(d,X){return boutE(this.E(d,X),S_,YB,...HAUT_)},

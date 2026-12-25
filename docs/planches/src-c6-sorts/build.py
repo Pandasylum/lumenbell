@@ -19,6 +19,8 @@ js="const PL=(()=>{'use strict';\n"+'\n'.join(rd(R/'shared/js'/f) for f in SH)+"
 T={'1':'Chapitre VI · Phase I · Le Doyen','2':'Chapitre VI · Phase II · Le Roi Spectral','3':'Chapitre VI · Phase III · Nocthrys et le Monstre','m':'Chapitre VI · Marteler pour repousser'}[n]
 # la déchirure du ciel (decors6.js) : ses six zigzags tracés deviennent des lambeaux ouverts, noirs dedans, éclairés sur un bord (Kevin, 25 déc., 13 h 13 : fissures « mal intégrées »)
 CIEL="for(const L of FI){brise(c,L,T('lum',.3,.6),7);brise(c,L,T('lum',.75),2.200)}";assert CIEL in js;js=js.replace(CIEL,"for(const L of FI)fenteCiel(c,L,t);")
+# ailes refermées devant le Monstre : la toile s'assombrit en se fermant, elle se détache du ciel violet
+VT="v=far?.2:.32,a=o.a,pt=";assert js.count(VT)==1;js=js.replace(VT,"v=o.vt!=null?o.vt:far?.2:.32,a=o.a,pt=")
 # le trou de la déchirure : une vraie épaisseur de nuée tout autour et un fond qui a de la profondeur, au lieu d'un aplat noir cerné de blanc
 i=js.index("for(const [k,v,a] of [[1.220,.2,.45]");j=js.index("c.fill();c.clip();",i)+len("c.fill();c.clip();");js=js[:i]+"creuxCiel(c,DE,t,p);"+js[j:]
 # chaque merlon a sa propre joue, selon sa place (volumeD6.js)
