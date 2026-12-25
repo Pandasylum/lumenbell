@@ -19,7 +19,8 @@ def esprit():  # shared/js/28-esprit.js : une teinte par fiche (E.teinte), sans 
     s=un(s,"lean:de('lean',g.le*.8-.2*rec,0)","q:de('q',g.le*.8-.2*rec,0)")
     return s
 def premier():  # l'esprit n'a pas d'ombre au sol ; le haut du bras à la lanterne se lit sur la nuit
-    return un(un(rd(Q+'src-c7-premier/premier.js'),"os(c,Sl,El,9.500,10,8.500,'nuit',.3,1)","os(c,Sl,El,9.500,10,9.500,'acier7',.26)"),"c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)","c.fillStyle=o.sansO?'rgba(0,0,0,0)':'rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)")
+    # la main ouverte, quand il donne sa lumière (o.ouverte)
+    return un(un(un(rd(Q+'src-c7-premier/premier.js'),"else{poing(c,Hl[0]-Math.cos(al2)*3,","else if(o.ouverte){MN.repos(c,Hl[0]-Math.cos(al2)*9,Hl[1]-Math.sin(al2)*9,al2,.86,-1,{v:.64});canon(c,El,m2(El,Hl,.93),.36,1)}else{poing(c,Hl[0]-Math.cos(al2)*3,"),"os(c,Sl,El,9.500,10,8.500,'nuit',.3,1)","os(c,Sl,El,9.500,10,9.500,'acier7',.26)"),"c.fillStyle='rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)","c.fillStyle=o.sansO?'rgba(0,0,0,0)':'rgba(8,9,24,.45)';c.beginPath();c.ellipse(lp(14,14,S)")
 def portraits():  # les figures seules, sans leur toile : les mêmes pièces, rendues au-dehors
     s=rd(Q+'src-c7-premier/portraits.js')
     s='const PO_L={v:null};\n'+un(s,"const L=vif===0?.6:","const L=PO_L.v!=null?PO_L.v:vif===0?.6:")
