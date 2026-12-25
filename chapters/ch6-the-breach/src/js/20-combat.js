@@ -20,9 +20,11 @@ const PLANS=(()=>{let L=new Map(),pret=0,sc=0;
     if(!p){p=C6.PLANS[ph][id](id==='rage1'&&S.dk==='easy');p.restes=[...(p.restes||[]),...restes(ph,bl)];p.cleR=bl?ph+'-'+bl:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
 const hor=()=>gt-S.f.t0;
+/* temps que met le sort d'avant à s'effacer : plus long quand un grand contre a jonché le sol */
+const dureeR=p=>p.contre&&p.contre.scene?COMBAT.resteG:COMBAT.reste;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
-  const p=PLANS.get(S.ph,id,F.bl);p.contre=null;p.guide=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0}
+  const p=PLANS.get(S.ph,id,F.bl);p.contre=null;p.guide=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.x=null}p.chute=p.lache=null;
   p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
@@ -45,10 +47,10 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;F.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel)F.p.chute=t;F.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir'&&t>=x.a-COMBAT.attaque)LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
-  for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel)F.cast=gt}else{rateC(g);if(S.mode!=='play')return}}
+  for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel){F.cast=gt;F.p.lache=t}}else{rateC(g);if(S.mode!=='play')return}}
   if(S.held&&S.dome.brise===gt)S.held=false;
   for(const g of F.G){if(g.res)continue;
     if((g.k==='tap'||g.k==='saut')&&t>=g.t){if(LB.hero.stops(pl)&&(pl.g==='dodge')===(g.k==='saut')){const parf=LB.hero.perfect(pl,gt);LB.hero.stopped(pl);if(parf)S.perfects++;reussi(g,parf);if(g.k==='tap')son('arret');LB.parfait.arret(HX+84,HY-76,HY+2,parf,F.parf===F.ok&&!F.rate)}else rateC(g);if(S.mode!=='play')return}
@@ -60,7 +62,7 @@ const immobile=()=>LB.feats.gesture('still');
 /* marteler : chaque appui repousse d'un cran, elle regagne entre deux ; sans appui elle revient, le bouclier se fend puis se brise */
 function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:M[F.grand?'fin':'base'][S.dk]}),dt=S.dt,rep=gt-m.der;V.L.n=m.n;
   m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));V.k+=(m.but-V.k)*Math.min(1,dt/M.pas*1.6);V.fend=borne((rep-M.souple)/(M.brise-M.souple));
-  if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');rateC(g);return}
+  if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');V.x=t;rateC(g);g.fin=t+.2/* le temps qu'il déferle */;return}
   if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl)}}
 /* ---------- fin d'un sort, contre ---------- */
 function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
@@ -74,7 +76,7 @@ function repos(d){S.suite=gt+Math.max(0,d-0);plan('repos',0)}
 function riposte(){const F=S.f,p=F.p,K=p.K0;p.contre=K;K.im=null;p.guide=true;F.k={t0:F.t0,coup:F.t0+K.hit+(F.grand===3?K.scene.use||0:0),n:LB.hitDmg(1,LB.perfSeries(F.vises,F.parf)),fait:false,grand:F.grand};son('riposte');if(F.grand===3&&!S.d.trial&&SC[S.ph])PLANS.avance(S.ph,SC[S.ph].fin);LB.feats.unlock('k-riposte')}
 function contre(){const F=S.f,k=F.k;if(!k.fait&&gt>=k.coup)frappe(k);
   if(S.mode!=='play'||!k.fait)return;const K=F.p.K0,fin=K.scene?K.hit+(K.scene.fin||1.6)+.2:K.hit+1.3;
-  if(F.grand===3)return;if(hor()>=fin&&gt>=k.suite-.35){F.k=null;F.p.guide=false;let s=k.suite;repos(0);const D=F.T.dit;if(D&&!F.dit&&!S.d.trial){F.dit={a:gt+D.apres,b:gt+D.apres+D.dure};s=Math.max(s,F.dit.b+COMBAT.souffle)}S.suite=s;if(F.grand)F.bl=Math.max(F.bl,F.grand);F.av=null}}
+  if(F.grand===3)return;if(hor()>=fin&&gt>=k.suite-.35){F.k=null;F.p.guide=false;let s=k.suite;if(F.grand)F.bl=Math.max(F.bl,F.grand);repos(0);const D=F.T.dit;if(D&&!F.dit&&!S.d.trial){F.dit={a:gt+D.apres,b:gt+D.apres+D.dure};s=Math.max(s,F.dit.b+COMBAT.souffle)}S.suite=s}}
 function frappe(k){const F=S.f;k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);k.suite=gt+LB.recup('ok',F.grand?null:F.T.sorts[F.id].poids);
   if(!k.grand)son('impact');LB.impact.stop();vies();if(S.bossHp<=0)tombe()}
 function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
@@ -84,10 +86,11 @@ function tombe(){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',c
 function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
   if(!p)return;
   if(F.id&&p.bond&&hor()>=p.bond[0]&&hor()<p.bond[1])saute(p.bond[1],.5);
-  const v=p.nuit0&&!F.rate?p.nuit0(hor()):0;F.nu+=(v-F.nu)*Math.min(1,dt*COMBAT.nuit*2);
+  const v=p.nuit0?p.nuit0(hor()):0;F.nu+=(v-F.nu)*Math.min(1,dt*COMBAT.nuit*2);
   while(F.sons&&F.sons.length&&hor()>=F.sons[0][1]){const s=F.sons.shift();if(!s[3]||F.k)son(s[0],s[2])}
-  if(F.av&&gt-F.av.a>COMBAT.reste)F.av=null;
+  if(F.av&&gt-F.av.a>dureeR(F.av.p))F.av=null;
   if(F.dit&&!F.dit.fait&&gt>=F.dit.a){F.dit.fait=1;son(F.T.dit.son)}
+  /* le Veilleur à terre, le boss finit son geste et se remet en garde */if(S.mode==='dead'&&p.id!=='repos'&&gt-S.t0>.7){F.k=null;plan('repos',0)}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);if(p.id==='repos'){if(gt>=S.suite)tour();return}
   if(!F.k)juger();if(S.mode==='play')suite()}
@@ -104,7 +107,7 @@ function relacheC(){LB.tenir.relache(S.dome,gt)}
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
 const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0)v.o.lanternCol=LB.DENY_COL;
-    if(S.hp<=0){v.pose='fall';v.k=gt-S.t0;return v}
+    /* sur la pierre, il s'affaisse, comme au C3 */if(S.hp<=0){v.pose='down';v.k=doux((gt-S.t0)/.5);return v}
     const M=F.mart&&!F.k&&S.mode==='play'?F.G.find(g=>g.k==='mart'):null;
     if(gt-S.hurtT<.42){v.pose='hurt';v.k=1-borne((gt-S.hurtT-.1)/.32);return v}
     if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=-.035+.075*puissance(F.p.vif.L,t);return v}

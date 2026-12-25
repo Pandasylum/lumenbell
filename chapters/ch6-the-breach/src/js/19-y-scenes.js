@@ -52,7 +52,7 @@ const recul=(t,L)=>{let x=0;for(const [a,k,d] of L){const u=S01(t,a,d||.45);x-=k
 const souffle=(c,x,d,k,seed,dv)=>onde(c,x,GY+5,d,k,seed,dv);
 function init(){Q.aV=bande('150,84,255','232,206,255','96,40,200');Q.aR=bande('206,96,214','255,206,240','120,40,170');
   const lune=(R)=>LB.cacheLayer(400,400,c=>LB.vol.lune(c,200,200,R,['#fff4f4','#f0d6e4','#cba6cf','#8f6cab'],9),{jet:true,k:2});Q.lune=lune(150);
-  F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>D6.porteFond(c,1));
+  F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});
 }
 return{film,ecran,aurore,rai,porte,force,bokeh,ombre,recul,souffle,init,Q}})();
 const DY=(()=>{const {T,cl,ez,lp,poly,ligne,galon,cale,etoffe,ruban,chaineT,lanterne,main,poing,coude,lueur,piece,P:Pa,lg}=K6,
