@@ -86,6 +86,17 @@
    "contour 26-p1-sorts.js": 1
   }
  },
+ "ch5": {
+  "code": {
+   "copie 08-matieres.js = ch4/08-matieres.js": 11,
+   "pièce LB.nomPhase": 1,
+   "texte à écrire": 2
+  },
+  "jeu": {
+   "phase1 calques": 34,
+   "phase1 mpx": 4
+  }
+ },
  "sons": {
   "rangement": {},
   "fichiers": {

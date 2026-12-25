@@ -41,6 +41,12 @@ const LIEN={
       if(S.g){const s=S.g.sc[S.g.sc.length-1];return s&&S.g.etat==='serie'?s.b.map(b=>({q:b,k:b.k,g:g(b.g),s:s.t0+b.t-(b.long||F[b.k]||0),e:s.t0+b.t,fini:fin(b.res)||!!b.tot})):[]}
       const G=S.g3,s=G.sg;return s&&!G.passage?s.beats.map(b=>({q:b,k:b.k,g:g(GEST[b.k]),s:G.t0+(b.from!=null?b.from:b.t-(F[b.k]||0)),e:G.t0+b.t,fini:fin(b.res)||!!b.tot})):[]},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.brise?S.brise.t:null,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
+  /* un robot qui ne frappe jamais ne verrait que les premiers sorts : à chaque tour, la phase I passe à un autre moment du combat (combo, rage 1, rage 2 en Difficile, ultime) */
+  ch5:`(()=>{${MUET}LB.scene.joue=()=>false;let av=null,n=0;const J=()=>S.jeu,moment=()=>{const L=seuils(),m=n++%(L.length+3),r=m-2;S.rageHp0=null;S.rageNext=0;S.finalDone=false;S.sortieDe=null;S.jeu.reprise=false;J().suiv=null;const k=m<2?0:Math.min(r,L.length);S.rageN=k;S.etat5={rage1:k>0,rage2:k>1};S.blesse=k;S.bossHp=m<2?S.bossMax:r<L.length?L[r]:LB.BOSS_RULES.finalHp};return{
+    neuf(ph,dk){commence(dk,true);finEntree();commenceCombat();n=0;av=null},
+    pas(){const T=J().T;if(T&&T!==av&&T.fin!=null){av=T;moment()}gt+=1/60;avance(1/60)},
+    coups(){const T=J().T;if(!T)return[];const nom=q=>T.g!=='sort'?T.ids[0]:q.vortex?'rassemblee':'vague';return T.L.map(q=>({q,k:q.k==='tenir'?nom(q):q.k,g:q.k==='rien'?'rien':q.vortex?'lacher':q.k==='tenir'?'tenir':'tap',s:q.a,e:q.b,fini:!!q.res}))},
+    bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   modele:`(()=>{${MUET}LB.scene.joue=()=>false;return{
     neuf(ph,dk){S=neuf(dk,1);LB.menu.hide();LB.card.hide();entre(Math.floor(ph));combat()},
     pas(){gt+=1/60;avance(1/60)},
@@ -53,6 +59,7 @@ const CHAPITRES={
   ch2:{phases:[2,1,3,3.2],tenirs:{2:{wail:d},1:{wave:d,lame:d},3:{beam:d,wall:d,giant:d,kwave:d},3.2:{lbeam:d,moon:d,burst:d,reform:d,trap:d,gulf:d,implode:d,wheel:d}}},
   ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
+  ch5:{phases:[1],tenirs:{1:{vague:d,rassemblee:d,rage1:d,rage2:d,ultime:d}}},   // phases II et III : blocs gris, à déclarer avec elles
   modele:{phases:[1,2,3],tenirs:{1:{},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}}
 };
 /* ---------- ce qui est attendu d'un tenir, façon par façon ---------- */
