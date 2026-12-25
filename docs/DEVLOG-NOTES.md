@@ -565,3 +565,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre IV : à chaque grande rage bloquée, l'esprit de lumière du Veilleur frappe avec le lieu : le réverbère du pont, les stalactites de la voûte, une lame et un disque de lumière. Ce qui casse reste cassé.
 - 25 déc. 2026 · Chapitre IV : la lune reste derrière les nuages.
 - 25 déc. 2026 · Chapitres I à III : quand l'esprit de lumière frappe, il prend appui, avance, plie les genoux et met tout son poids dans le coup, au lieu de basculer d'un bloc.
+- 25 déc. 2026 · Menus des Chapitres V et VI (dessins seulement, rien dans le jeu) : l'ombre du Désenchaîné sous le jour gris, la tête du dragon devant la grande lune. Dans le Hub, les tours en péril déborderont de givre, de cendre ou d'ombre.
