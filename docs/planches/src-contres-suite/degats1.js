@@ -2,7 +2,7 @@
 /* ---------- le sommet garde la trace des gros contres (Kevin, 24 déc. : « marque-le visuellement ») ----------
    CFK.deg : 0 intact, 1 après la rage (dalles enfoncées sous lui), 2 après l'ultime (créneaux arrachés, toit du beffroi mis à nu, bannière déchirée, rebord cassé).
    Le décor abîmé est cuit une fois par état, comme le décor neuf : rien de plus à dessiner pendant le combat. */
-const ABIME={1:{698:1},2:{468:1,514:2,560:2,606:2,652:1,698:2,790:1,836:2,882:2,928:1}};
+const ABIME={1:{},2:{468:1,514:2,560:2,606:2,652:1,698:2,790:1,836:2,882:2,928:1}};
 CFK.deg=0;CFK.dg={
  etat:x=>(ABIME[CFK.deg]||{})[x]||0,
  /* cassure d'un créneau : ligne brisée, la même à chaque dessin */
@@ -12,7 +12,7 @@ CFK.deg=0;CFK.dg={
   else{/* la souche : quelques pierres restées dans le mortier */for(let i=0;i<4;i++){const w=6+4*HZ(i,x),X=x-2+i*8.4,h=3+6*HZ(i,x+1);c.fillStyle=['#3a386c','#4c4a82','#2c2a56'][i%3];c.beginPath();c.moveTo(X,343);c.lineTo(X+.5,343-h);c.lineTo(X+w*.6,343-h-2*HZ(i,x+2));c.lineTo(X+w,343-h*.7);c.lineTo(X+w,343);c.fill();c.fillStyle='rgba(232,222,250,.55)';c.fillRect(X+.5,343-h-.6,w*.6,1.2)}}},
  /* une pierre taillée tombée : trois faces, la lune à droite */
  pierre(c,x,y,s,a,sd){c.save();c.translate(x,y);c.fillStyle='rgba(12,9,42,.45)';c.beginPath();c.ellipse(-3*s,1,11*s,2.6*s,0,0,TAU);c.fill();c.rotate(a);const w=9*s,h=7.5*s,k=2+2*HZ(sd,1);const P=(q,f)=>{c.fillStyle=f;c.beginPath();q.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.fill()};P([[-w,0],[-w+k,-h],[w-k,-h-1],[w,0]],'#3d3b70');P([[w,0],[w-k,-h-1],[w+3*s,-h*.8],[w+4*s,-1]],'#8d88be');P([[-w+k,-h],[-w+k+4*s,-h-3.4*s],[w+1*s,-h-3.6*s],[w+3*s,-h*.8],[w-k,-h-1]],'#aaa5d2');c.restore()},
- sol(c,T){const n=CFK.deg,cx=712,R=n>1?300:195,{dalles,poly,FY,NY}=T;c.save();c.beginPath();c.rect(300,FY+5,860,NY-FY-5);c.clip();let i=0;
+ sol(c,T){const n=CFK.deg,cx=n>1?712:606,R=n>1?300:195,{dalles,poly,FY,NY}=T;c.save();c.beginPath();c.rect(300,FY+5,860,NY-FY-5);c.clip();let i=0;
   dalles((q,m,y,j)=>{i++;const d=Math.hypot((m-cx)/R,(y-408)/(R*.19))+.28*(HZ(i,2)-.5);if(d>1)return;const k=1-d,h=HZ(i,3),cen=[m,y],ro=(HZ(i,4)-.5)*(.05+.2*k),dy=(HZ(i,5)-.55)*(3+11*k),z=1-.14*k-.08*h;
    poly(c,[[q[0][0]-1.6,q[0][1]-1.6],[q[1][0]+1.6,q[1][1]-1.6],[q[2][0]+2,q[2][1]+1.8],[q[3][0]-2,q[3][1]+1.8]],'#100d26');if(h<.16+.22*k){/* dalle en miettes */for(let g=0;g<7;g++){const x=lp(q[0][0]+5,q[1][0]-5,HZ(i,20+g)),Y=lp(q[0][1]+3,q[2][1]-1,HZ(i,30+g)),s=3+5*HZ(i,40+g);poly(c,[[x-s,Y],[x-s*.3,Y-s*.5],[x+s*.8,Y-s*.4],[x+s,Y+s*.1],[x,Y+s*.3]],['#4c4a82','#6a669c','#34325f'][g%3])}return}
    const pt=p=>{const X=(p[0]-m)*z,Y=(p[1]-y)*z;return[m+X-Y*ro*2,y+Y+X*ro+dy]},Q=q.map(pt),l=Math.max(0,1-Math.abs(m-700)/330);

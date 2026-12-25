@@ -1,7 +1,7 @@
 [
 ("function col3CnFoudre(u,T){","function col3CnFoudre(u,T){if(CFK.on)return CFK[CFK.k].pose(u,T);"),
 ("if(S&&S.k==='bolt'&&!a){","if(S&&S.k==='bolt'&&!a&&!CFK.on){"),
-("  else if(S.k==='bolt'){\n    k3ondesCloche","  else if(S.k==='bolt'){\n    if(CFK.on){CFK.k==='masse'?CFK.masse.devant(c,u,tm,k.x0,lant3(),k.tete):CFK.cloche.devant(c,CFK.uu,tm,k.x0,DECK-170,lant3(),k.tete,k.coeur,{loin:k.loin,proche:k.proche,cou:k.tete,coeur:k.coeur});return}\n    k3ondesCloche"),
+("  else if(S.k==='bolt'){\n    k3ondesCloche","  else if(S.k==='bolt'){\n    if(CFK.on){CFK.k!=='cloche'?CFK[CFK.k].devant(c,u,tm,k.x0,lant3(),k.tete):CFK.cloche.devant(c,CFK.uu,tm,k.x0,DECK-170,lant3(),k.tete,k.coeur,{loin:k.loin,proche:k.proche,cou:k.tete,coeur:k.coeur});return}\n    k3ondesCloche"),
 ("  VIVANT.sol(3);drawBoss3();VIVANT.apres(3);\n  drawHits3();","  if(CFK.on&&COL3.cs){const x=CFK[CFK.k],u=x.u=CFK.k==='cloche'?CFK.uu:R.time-COL3.cs.t0;x.derriere(ctx,u,R.time,COL3.k.x0,DECK-170);CFK.corps(drawBoss3,x)}else{VIVANT.sol(3);drawBoss3();VIVANT.apres(3)}\n  drawHits3();"),
 ("const or_=bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);","const or_=CFK.on?0:bosse(t,.2,T.foudre+1,.5);if(or_)k3orage(c,tm,or_);const cu=CFK.uu;if(CFK.on)CFK.cloche.derriere(c,cu,t,BX3,D-170);"),
 ("if(t>T.foudre&&t<T.pas)p.flash=","if(CFK.on)CFK.cloche.fin(p,CORPS(T.genou+.14),t<T.genou+.14?Math.min(1,(cu-CFK.cloche.IMP)/.07):0);if(t>T.foudre&&t<T.pas&&!CFK.on)p.flash="),
@@ -26,13 +26,21 @@
 ("for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;","for(let x=XL+8;x<XR;x+=14+r()*44){const h=6+r()*20,w=1.8+h*.07;if(CFK.deg>1&&x>646&&x<796)continue;"),
 ("if(!reduce&&a<1.4&&amp>.2){","if(!reduce&&a<1.4&&amp>.2&&!(CFK.on&&CFK.deg>1)){"),
 # la masse n'est plus dans son dos pendant qu'elle vole
-("p.hamAv=a<-66*DG_&&gf>.5;p.main=m;","p.hamAv=a<-66*DG_&&gf>.5;p.main=m;if(CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76)p.ham=null;"),
+("p.hamAv=a<-66*DG_&&gf>.5;p.main=m;","p.hamAv=a<-66*DG_&&gf>.5;p.main=m;if(CFK.on&&CFK.k==='masse2'&&CFK.masse2.tenue(CFK.uu))p.ham=null;"),
 # les chaînes passent devant lui, derrière le Veilleur
 ("const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);","if(CFK.on)CFK.cloche.liens(c,cu,t,CFK.K);const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);"),
-("p.enclume=o.enclume;p.dosM=1;","p.enclume=o.enclume;p.dosM=CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76?0:1;"),
-("back:()=>{\n      GST.ailes","sansMarteau:CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76,back:()=>{\n      GST.ailes"),
+("p.enclume=o.enclume;p.dosM=1;","p.enclume=o.enclume;p.dosM=CFK.on&&CFK.k==='masse2'&&CFK.masse2.tenue(CFK.uu)?0:1;"),
+("back:()=>{\n      GST.ailes","sansMarteau:CFK.on&&CFK.k==='masse2'&&CFK.masse2.tenue(CFK.uu),back:()=>{\n      GST.ailes"),
 # le corps casse pour de vrai sous chaque coup de cloche (casse1 dans contres1.js)
-("return{vif,os,voute,draw,","return{outils:()=>({PLC,ouvreP,arrache,cuit,sans,fente,breche,BASE,SP:()=>SP,CR}),vif,os,voute,draw,"),
-("SP=jeu(n);try{const g=libre","SP=CFK.casse1(jeu(n));try{const g=libre"),
-("SP=jeu(n);try{const q=posture","SP=CFK.casse1(jeu(n));try{const q=posture"),
+("return{vif,os,voute,draw,","return{outils:()=>({PLC,ouvreP,arrache,cuit,sans,fente,breche,chaine,BASE,SP:()=>SP,CR}),vif,os,voute,draw,"),
+("SP=jeu(n);try{const g=libre","SP=CFK.casse1(CFK.on?PLAIES.sur(jeu(n),CFK.plaies()):jeu(n));try{const g=libre"),
+("SP=jeu(n);try{const q=posture","SP=CFK.casse1(CFK.on?PLAIES.sur(jeu(n),CFK.plaies()):jeu(n));try{const q=posture"),
+# l'esprit le prend par la chaîne de son torse ; il s'écrase la tête dans les dalles
+("  if(K===MARTEAU)manche(p,d,g.t,ex,ey,s,sx,sy);","  if(K===MARTEAU)manche(p,d,g.t,ex,ey,s,sx,sy);if(ph===3&&CFK.on&&CFK.k!=='cloche')CFK[CFK.k].libre(p,CFK.uu);"),
+("const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121);","const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121);if(CFK.on&&CFK.tire){const q=CFK.tire(ap(A,-6,-178));if(q){for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],Math.max(6,Math.round(Math.hypot(z[0]-q[0],z[1]-q[1])/13)),.92);return}}"),
+("if(!sil&&j>.5){const G=(L,col)=>{","if(!sil&&CFK.on&&PLAIES.la)PLAIES.gueule(c,j);else if(!sil&&j>.5){const G=(L,col)=>{"),
+("if(!sil&&j>.5){c.fillStyle='#5a120e';c.beginPath();c.moveTo(-76,-204);","if(!sil&&CFK.on&&PLAIES.la)PLAIES.gueule(c,j);else if(!sil&&j>.5){c.fillStyle='#5a120e';c.beginPath();c.moveTo(-76,-204);"),
+("if(!E.actif||o0.tour){E.p=null;","if((!E.actif||o0.tour)&&!(E.ph===3&&CFK.on&&CFK.k!=='cloche')){E.p=null;"),
+("if(o.flm>.01)COLFX.rageDerriere(","if(o.flm>.01&&!(CFK.on&&CFK.k!=='cloche'&&CFK.uu>.8))COLFX.rageDerriere("),
+("p.dos=(k,M)=>{voilure(k,M,p,d,e,t,ph);","p.dos=(k,M)=>{const cl_=ph===3&&CFK.on&&CFK.k!=='cloche';if(cl_){k.save();k.beginPath();k.rect(-2000,-2000,4000,2006);k.clip()}voilure(k,M,p,d,e,t,ph);if(cl_)k.restore();"),
 ]

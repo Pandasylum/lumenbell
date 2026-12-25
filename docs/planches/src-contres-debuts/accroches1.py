@@ -1,10 +1,12 @@
 [
+# la rage 2 : il quitte le sol, même quand un geste du jeu tient ses pieds
+("sy=((dp?lerp(WY,au[1],dp):WY)-ey)/s;E.p=garde(p,WX,WY);","sy=((dp?lerp(WY,au[1],dp):WY)-ey)/s+(ph===1&&CD.on&&CD.k==='po2'?CD.R().vol(p,CD.u)/s:0);E.p=garde(p,WX,WY);"),
 # la rage : la pose, les jambes, ce qui est peint sous lui et par-dessus
-("  DYN.cam(G,1);\n","  DYN.cam(G,1);if(CD.on)CD.bras.cam(ctx,CD.u);\n"),
-("dx+=R.dx*COL_S;","let rotC=0;if(CD.on){const q=CD.bras.corps(R,CD.u);dy=q.dy;dx=0;rotC=q.rot}dx+=R.dx*COL_S;"),
-("ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]","if(CD.on)CD.bras.jambes(legs,CD.u);ctx.save();ctx.translate(X0,Y0);ctx.rotate(rotC);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]"),
-("  drawRpEvents(rig,toW,X0,Y0,s);","  if(!CD.on)drawRpEvents(rig,toW,X0,Y0,s);"),
-("  VIVANT.sol(1);drawBoss();VIVANT.apres(1);MARQUES.chocPont();drawPlayer();","  if(CD.on)CD.bras.sous(ctx,CD.u);VIVANT.sol(1);drawBoss();if(!CD.on)VIVANT.apres(1);MARQUES.chocPont();if(CD.on)CD.bras.sur(ctx,CD.u);if(!(CD.on&&CD.bras.heros(ctx,CD.u)))drawPlayer();"),
+("  DYN.cam(G,1);\n","  DYN.cam(G,1);if(CD.on)CD.R().cam(ctx,CD.u);\n"),
+("dx+=R.dx*COL_S;","let rotC=0;if(CD.on){const q=CD.R().corps(R,CD.u);dy=q.dy;dx=0;rotC=q.rot}dx+=R.dx*COL_S;"),
+("ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]","if(CD.on)CD.R().jambes(legs,CD.u);ctx.save();ctx.translate(X0,Y0);ctx.rotate(rotC);ctx.scale(s,s);\n  const rig=GST.dessine(ctx,{lean:p[0]"),
+("  drawRpEvents(rig,toW,X0,Y0,s);","  if(CD.on)CD.apres(ctx,rig,toW,s);else drawRpEvents(rig,toW,X0,Y0,s);"),
+("  VIVANT.sol(1);drawBoss();VIVANT.apres(1);MARQUES.chocPont();drawPlayer();","  if(CD.on)CD.R().sous(ctx,CD.u);VIVANT.sol(1);drawBoss();if(!CD.on)VIVANT.apres(1);MARQUES.chocPont();if(CD.on)CD.R().sur(ctx,CD.u);if(!(CD.on&&CD.R().heros(ctx,CD.u)))drawPlayer();"),
 ("SRT.bague();drawBarrier","if(!CD.on)SRT.bague();drawBarrier"),
 # l'ultime : le géant dans la scène de fin
 ("const p=pose(t),q=t-T.frappe;c.save();cadre(c,t,CAM,SEC);","const p=pose(t),q=t-T.frappe,cu=CD.u,ge=CD.on&&CD.geant;c.save();if(ge)ge.cam(c,cu);cadre(c,t,ge?ge.camera(CAM,cu):CAM,ge?SEC.filter(s=>s[0]>2.5):SEC);"),
@@ -19,7 +21,10 @@
 # l'éclair blanc du coup : la pierre frappe sans blanchir tout le corps
 ("flash:Math.max(o.flash||0,u>=0&&u<.06?.55:0)","flash:Math.max(o.flash||0,!CD.on&&u>=0&&u<.06?.55:0)"),
 # le corps casse pour de vrai, au point touché : les crans du jeu, une moitié par coup
-("SP=jeu(n);try{const g=libre","SP=CD.on&&CD.k==='pu'?CD.geant.etat(jeu,n):jeu(n);try{const g=libre"),
+("return{vif,os,voute,draw,","return{outils:()=>({PLC,ouvreP,arrache,cuit,sans,fente,breche,BASE,SP:()=>SP,CR}),vif,os,voute,draw,"),
+("if(!sil&&j>.5){c.fillStyle='#5a120e';c.beginPath();c.moveTo(-76,-204);","if(!sil&&CD.on&&PLAIES.la)PLAIES.gueule(c,j);else if(!sil&&j>.5){c.fillStyle='#5a120e';c.beginPath();c.moveTo(-76,-204);"),
+("if(!sil&&j>.5){const G=(L,col)=>{","if(!sil&&CD.on&&PLAIES.la)PLAIES.gueule(c,j);else if(!sil&&j>.5){const G=(L,col)=>{"),
+("SP=jeu(n);try{const g=libre","SP=CD.on&&CD.k==='pu'?CD.geant.etat(jeu,n):jeu(n);if(CD.on)SP=PLAIES.sur(SP,CD.plaies());try{const g=libre"),
 ("{const T=BLES.T,G=BLES.G;for(const k in BLES.CRAN)","{const T=S.T||BLES.T,G=BLES.G;for(const k in BLES.CRAN)"),
 ("n=BLES.CRAN[k],L=COLOSSE.eclats(n);","n=BLES.CRAN[k],L=(S.sel||(q=>q))(COLOSSE.eclats(n));"),
 ("else if(z>=0){c.fillStyle='rgba(8,4,22,.38)'","else if(z>=0&&!(S.trou&&S.trou(x*s,i))){c.fillStyle='rgba(8,4,22,.38)'"),
@@ -33,6 +38,6 @@
 ("function fdFx1(c,t,tt,g,F,K,LF){","function fdFx1(c,t,tt,g,F,K,LF){if(CD.on)return CD.fonte.fx(c,t,tt,g,F,K,LF);"),
 ("  DYN.cam(Q,2);\n","  DYN.cam(Q,2);if(CD.on)CD.fonte.cam(ctx,CD.fonte.u);\n"),
 ("  drawBoss2();VIVANT.apres(2);","  if(CD.on)CD.fonte.sous(ctx,CD.fonte.u);drawBoss2();VIVANT.apres(2);"),
-("SP=jeu(n);try{const q=posture","SP=CD.on&&(CD.k==='fo'||CD.k==='fo2')?CD.fonte.etat(jeu,n):jeu(n);try{const q=posture"),
+("SP=jeu(n);try{const q=posture","SP=CD.on&&(CD.k==='fo'||CD.k==='fo2')?CD.fonte.etat(jeu,n):jeu(n);if(CD.on)SP=PLAIES.sur(SP,CD.plaies());try{const q=posture"),
 ("pBridge=()=>{pEns();return bgBridge}","pBridge=()=>{pEns();return CD.bras.pont(bgBridge)}"),
 ]
