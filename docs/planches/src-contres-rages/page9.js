@@ -9,9 +9,9 @@ const SC5_={lune:{n:2,bl:['mus','nag'],k:sg=>sg.len-sg.contre.t,len:15.5,draw:()
 [[2,0,[]],[2,1,['mus']],[3,0,['mus','nag','dos']],[3,1,['mus','nag','dos','fin']]].forEach(([n,i,bl],j)=>{SC5_['blanc'+(j+1)]={n,i,bl,rage:1}});
 const serieR=s=>{const P=PARTIES[s.n],o=P.rages[s.i],sg=P3.seg(P.w,coups3(o.b),'foudre',Object.assign({bl:s.bl.slice(),gain:o.bl},o.o));sg.rage=s.i+1;sg.beats.forEach(b=>{b.res='ok';b.tr=b.t});sg.ok=sg.beats.length;sg.len=1e3;return[sg,sg]};
 const LEN={blanc1:3.6,blanc2:3.6,blanc3:3.6,blanc4:3.6,lune:19.1,fin:20.6};
-window.__CFP={n:9,scenes:LEN,toile:()=>cnv,pose(k,v,on){const s=SC5_[k];if(s.rage&&!s.k){s.k=()=>1e3;s.draw=()=>null;s.len=1}if(cur!==k){cale();cur=k;const G=S.g3;partie3(s.n);S.rageI=9;S.bossHp=1;q={sg:s.rage?serieR(s):serie(s.n,s.bl),fin:{w:'void',beats:[],len:s.len,draw:s.draw(),bl:s.bl.concat(PARTIES[s.n].ult.bl||[])}};q.fin.ok=q.fin.parf=0}
+window.__CFP={n:9,scenes:LEN,toile:()=>cnv,pose(k,v,on){const s=SC5_[k];if(s.rage&&!s.k){s.k=()=>1e3;s.draw=()=>null;s.len=1}if(window.__NEUF||cur!==k){cale();cur=k;const G=S.g3;partie3(s.n);S.rageI=9;S.bossHp=1;/* en Normal, les rages 2 et 4 n'existent pas : la nageoire part avec le harpon, la queue avec le dernier coup */const nr=!s.rage&&!window.__DV,b0=nr?s.bl.filter(x=>x!==(k==='lune'?'nag':'queue')):s.bl;q={sg:s.rage?serieR(s):serie(s.n,b0),fin:{w:'void',beats:[],len:s.len,draw:s.draw(),bl:s.bl.concat(PARTIES[s.n].ult.bl||[])}};q.fin.ok=q.fin.parf=0;if(nr)q.sg.forEach(z=>{if(k==='lune')z.plus='nag';else z.gain='queue'})}
  const G=S.g3,sg=q.sg[on?1:0],k0=s.k(sg);S.shake=0;S.mode='play';G.act=[];CFK.on=on;CFK.k=k;CFK.u=v;NVa.on=on&&!s.rage;const t=sg.contre.t+v+1e-6;gt=40+t;x5.setTransform(4/3,0,0,4/3,0,0);
- try{if(v<k0){G.sg=sg;G.t0=40;P3.render(x5,sg,t,gt)}else{G.sg=q.fin;G.t0=gt-(v-k0);P3.render(x5,q.fin,v-k0+1e-6,gt)}}finally{NVa.on=false}}}}
+ try{if(v<k0){G.sg=sg;G.t0=40;P3.render(x5,sg,t,gt)}else{G.sg=q.fin;G.t0=gt-(v-k0);P3.render(x5,q.fin,v-k0+1e-6,gt)}if(on&&k==='fin'&&!window.__DV)CFK.queueN(x5,v-k0)}finally{NVa.on=false}}}}
 {const g=LB.fx.gerbe;LB.fx.gerbe=(...a)=>{if(!(CFK.on&&/^blanc/.test(CFK.k)))return g(...a)}}
 window.__ev=x=>eval(x);
 /* l'esprit se pose par-dessus les contres du jeu */

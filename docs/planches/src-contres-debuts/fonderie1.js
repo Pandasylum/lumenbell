@@ -76,4 +76,4 @@ CD.fonte=(()=>{const{cl,sm,eo,lp,w,HZ,sec,braises}=LB.grands,TAU=Math.PI*2,PI=Ma
  function cam(c,u){const h=[[T.pousse,.35],[T.cogne,.8],[T.tombe,1.25],[T.jette,.4]].reduce((a,[t,k])=>u>=t?a+k*Math.exp(-(u-t)*6.5):a,0),z=1+.09*sm(w(u,.2,T.cogne))*(1-sm(w(u,3.6,4.8)))+.04*h,v=u-T.tombe;c.translate(600,300);c.scale(z,z);c.translate(-600+Math.sin(u*83)*8*h,-300+Math.cos(u*71)*7*h+(v>0?18*Math.exp(-v*8)*Math.cos(v*32):0))}
  /* son crâne cède au premier choc, son épaule sous la cuve : les vraies pièces cassées du jeu */
  const etat=(jeu,n)=>{if(!D2()){const u=Q&&Q.cn?Q.cn.t:9;if(u<T.cogne)return jeu(n);const X=Object.create(jeu(n));X.corL=jeu(2).corL;return X}const u=Q&&Q.cn?Q.cn.t:9;if(u<T.cogne)return jeu(n);const D=jeu(2),X=Object.create(jeu(n));for(const k of u<T.tombe?['corL']:['corL','tet','tetB','mac'])X[k]=D[k];return X};
- return{T,cr,pose,sous,fx,cam,etat,get u(){return Q&&Q.cn?Q.cn.t:9}}})();
+ return{T,cr,pose,sous,decor,fx,cam,etat,get u(){return Q&&Q.cn?Q.cn.t:9}}})();

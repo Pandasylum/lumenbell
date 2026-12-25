@@ -11,6 +11,8 @@ const eclats=(c,p,d,n,v,sd,an,ou,sol,z,T)=>{if(d<0)return;T=T||GL;for(let i=0;i<
 const givre=(c,x,y,d,k,sd)=>{if(d<0||d>1.5)return;const q=d/1.5,A=c.globalAlpha;for(let i=0;i<14;i++){const s=i%2?1:-1,X=x+s*(10+190*HZ(i,sd))*k*eo(q*1.6),R=(16+30*HZ(i,sd+1))*k*(.5+eo(q*1.4)),Y=y-(4+40*HZ(i,sd+2))*k*eo(q),G=c.createRadialGradient(X,Y,1,X,Y,R),a=.4*Math.min(1,d*12)*(1-sm(q));G.addColorStop(0,'rgba(214,236,246,'+a+')');G.addColorStop(1,'rgba(120,160,196,0)');c.fillStyle=G;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=A};
 const secousse=(u,C)=>Math.min(26,C.reduce((a,[t,k])=>u>=t?a+k*Math.exp(-(u-t)*7):a,0));
 const bouge=(c,u,C)=>{const s=secousse(u,C);if(s>.3)c.translate(Math.sin(u*83)*s*.4,Math.cos(u*71)*s*.4)};
+/* Grand Blanc, dernier coup en Normal : le feu ressort par la queue, dont le bord part en morceaux */
+CFK.queueN=(c,d)=>{if(d<0||d>1.6)return;c.save();c.globalAlpha*=1-sm(w(d,1.1,1.6));const p=[884,176];EL.lumiere(c,p[0],p[1],Math.exp(-d*3),170,'255,180,90');eclats(c,p,d,16,520,41,-.9,2.6,520,15,['#04070f','#0b1322','#1b2a44','#3a5678','#9fc4de']);eclats(c,[p[0],p[1]-30],d,10,420,63,-1.4,2.2,520,11);braises(c,p[0],p[1],d,40,460,51,-1,2.6,1.3,'#ffcf7a');c.restore()};
 const fini={C:[[h,.09]]};
 /* où tombe chaque coup, relevé dans le jeu à l'instant du choc */
 const CHOC={blanc1:[509,161],blanc2:[671.4,257.7],blanc3:[661,109.5],blanc4:[863.7,288.7],fr1:[508.8,222.8]};

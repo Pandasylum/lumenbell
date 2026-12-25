@@ -56,4 +56,12 @@
 ("const u=C.u;if(u<0||u>3.4)return;const v=u-RI;","const u=C.u;if(u<0||u>(CFK.on?9:3.4))return;const v=u-RI;"),
 # Chef, rage 2 : la branche maîtresse suit la crosse
 ("function back(c){if(st.k==='fendue'){","function back(c){if(CFK.bra&&CFK.bra(c,outer,fibres,false)){scar(c);return}if(st.k==='fendue'){"),
-("function front(c){if(st.k!=='tombe')return;","function front(c){if(CFK.bra&&CFK.bra(c,outer,fibres,true))return;if(st.k!=='tombe')return;")]
+("function front(c){if(st.k!=='tombe')return;","function front(c){if(CFK.bra&&CFK.bra(c,outer,fibres,true))return;if(st.k!=='tombe')return;"),
+# en Normal, le bras de la Souche et le bois du Cerf tombent sous le premier coup de l'ultime
+("tk=GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);","tk=CFK.bras?CFK.bras(lt-ca):GS().wd&&GS().wd.armR?1:pg(lt,.2,.7);"),
+("const A=armsRest(T);if(tk>=.5)delete A.R;const dig","const A=armsRest(T);if(tk>=(CFK.bras?.001:.5))delete A.R;const dig"),
+("under:c=>{RG.veil(c,vk);armDown(c,tk);chunks(","under:c=>{RG.veil(c,vk);if(tk>0||!CFK.bras)armDown(c,tk);chunks("),
+("lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=.5?'torn':1}","lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>=(CFK.bras?.001:.5)?'torn':1}"),
+("grow:1,trail:.6,vein:.4,antN:ANT_REST,","grow:1,trail:.6,vein:.4,antN:CFK.bois_?null:ANT_REST,"),
+("function boisTombe(v){return","function boisTombe(v){if(CFK.bois_)return CFK.bois_(v,ANTW,{x:AX(v),y:AY(v),rot:AR(v)});return"),
+]

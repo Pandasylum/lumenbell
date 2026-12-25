@@ -52,4 +52,11 @@
 ("const Z=CAR=RO[N].map(L=>L.map(at));","const Z=CAR=(N>1&&CFK.robe?CFK.robe(RO[N]):RO[N]).map(L=>L.map(at));"),
 ("return N>1?[.30,.44,.62,.38][r]:N","return N>1?[.30,.44,.62,.38][r]*(CFK.rub?CFK.rub():1):N"),
 ("F.push(at([th,(i%2?.93:.80)-.09*H(i,31)]))","F.push(at([th,((i%2?.93:.80)-.09*H(i,31))*(CFK.dos?CFK.dos(i):1)]))"),
+# en Normal, la Voix arrive à l'ultime avec la seule blessure de la rage 1 : le verre ouvre sa robe, le dernier coup sa capuche et son miroir
+("const n=BLC.niv(),im=verre(n);","const n=CFK.tete_?CFK.tete_(BLC.niv()):BLC.niv(),im=verre(n);"),
+("function capuAv(c,s,T,m,tp,N){","function capuAv(c,s,T,m,tp,N){if(CFK.tete_)N=CFK.tete_(N);"),
+("function capuAp(c,s,T,N){","function capuAp(c,s,T,N){if(CFK.tete_)N=CFK.tete_(N);"),
+("function souffle(c,T,N,x0,y0){","function souffle(c,T,N,x0,y0){if(CFK.tete_)N=CFK.tete_(N);"),
+("function robeAv(c,s,T,P,a,N,tour,pt){","function robeAv(c,s,T,P,a,N,tour,pt){if(CFK.robe_)N=CFK.robe_(N);"),
+("function robeAp(c,s,T,N){","function robeAp(c,s,T,N){if(CFK.robe_)N=CFK.robe_(N);"),
 ]
