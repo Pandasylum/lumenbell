@@ -56,5 +56,5 @@ arg=[a for a in sys.argv[2:] if not a.startswith('--')];out=pathlib.Path(arg[0])
 son='{}'
 if q=='cines' and '--sans-son' not in sys.argv:
     b=lambda p:'data:audio/mpeg;base64,'+base64.b64encode(p.read_bytes()).decode();x=own('films6.js');x=x[x.index('const FO='):x.index('const sons=')]
-    son='{'+','.join('"%s":"%s"'%z for z in [('m-'+f.stem[len('musique-c6-cine-'):],b(f)) for f in sorted((R/'tools/son/ch6/jeu').glob('musique-c6-cine-*.mp3'))]+[(n,b(R/'shared/sounds'/(n+'.mp3'))) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)',",x))-{'m-'})])+'}'
+    son='{'+','.join('"%s":"%s"'%z for z in [('m-'+f.stem[len('musique-c6-cine-'):],b(f)) for f in sorted((R/'tools/son/ch6/jeu').glob('musique-c6-cine-*.mp3'))]+[(n,b(R/'shared/sounds'/(n+'.mp3'))) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)',",x))-{'m-'})]+[(f.stem,b(f)) for f in sorted((H/'voix').glob('v-*.mp3'))])+'}'
 out.write_text(own(f'{q}.html').replace('/*FONTS*/',rd('build/fonts.css')).replace('/*JS*/',js,1).replace('/*SON*/{}',son,1),encoding='utf-8');print(out,out.stat().st_size)

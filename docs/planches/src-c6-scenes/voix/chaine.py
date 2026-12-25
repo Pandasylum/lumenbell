@@ -71,10 +71,13 @@ def monde(y, ton=1., gorge=1., souffle=None):
 def retard(y, s):
     n = int(s * S); return np.pad(y, (n, 0))[:len(y)]
 
-def melange(doyen, umbryn, u0, u1=None, lufs=-18):
+def melange(doyen, umbryn, u0, u1=None, lufs=-18, mene=False):
+    """mene : c'est l'Umbryn qui donne le rythme de la phrase, le Doyen suit."""
     d = niveau(rogner(doyen)); u1 = u0 if u1 is None else u1
     if max(u0, u1) <= 0: return niveau(filtre(d, 70, 'high'), lufs)
-    m = niveau(caler(rogner(umbryn), d))
+    m = niveau(rogner(umbryn))
+    if mene: d = niveau(caler(d, m))
+    else: m = niveau(caler(m, d))
     d, m = (np.pad(x, (int(.35 * S), int(.45 * S))) for x in (d, m))
     n = len(d); u = np.interp(np.linspace(0, 1, n), [.15, .85], [u0, u1])
     parasite = m + .5 * monde(m, .5, 1.12)                       # sa voix, et une plus grave dessous
@@ -85,7 +88,7 @@ def melange(doyen, umbryn, u0, u1=None, lufs=-18):
     env = np.exp(-np.linspace(0, 7, int(.3 * S))) * np.random.default_rng(6).standard_normal(int(.3 * S))
     avant = fftconvolve(souf[::-1], env)[:n][::-1]; avant = niveau(avant, -20)
     # à faible dose on entend surtout le souffle, puis la seconde voix, puis plus qu'elle
-    g_d = np.cos(np.clip((u - .35) / .65, 0, 1) * np.pi / 2 * .9)
+    g_d = np.maximum(.38, np.cos(np.clip((u - .35) / .65, 0, 1) * np.pi / 2))   # le Doyen reste toujours dessous
     g_p = np.sin(np.clip((u - .1) / .75, 0, 1) * np.pi / 2)
     y = d * g_d + retard(parasite, .018) * g_p * 1.05 \
         + retard(souf, .03) * DB(-11) * np.minimum(1, u * 4) + avant * DB(-17) * np.minimum(1, u * 3)
@@ -98,17 +101,17 @@ ECHOS = {  # pas entre deux retours (s), nombre, perte par retour (dB), niveau d
     'profond': (.31, 5, 5, -11, 2.2, -17),
 }
 
-def echo(y, sorte='leger'):
+def echo(y, sorte='leger', force=0):
     """Retours de plus en plus sourds, comme si la voix venait d'un grand creux. Les mots restent devant."""
     pas, nb, perte, dep, long, niv = ECHOS[sorte]
     n = len(y) + int((pas * nb + long) * S); z = np.zeros(n); z[:len(y)] = y
     r = filtre(y, 180, 'high')
     for k in range(1, nb + 1):
         r = filtre(r, max(700, 3600 / k ** .7), 'low'); a = int(pas * k * S)
-        z[a:a + len(y)] += r * DB(dep - perte * (k - 1))
+        z[a:a + len(y)] += r * DB(dep + force - perte * (k - 1))
     m = int(long * S); g = np.random.default_rng(6).standard_normal(m) * np.exp(-6.9 * np.arange(m) / m)
     g[:int(.012 * S)] = 0; g = filtre(filtre(g, 2600, 'low'), 220, 'high'); g /= np.sqrt((g ** 2).sum())
-    q = fftconvolve(y, g); z[:len(q)] += q[:n] * DB(niv + 6)
+    q = fftconvolve(y, g); z[:len(q)] += q[:n] * DB(niv + force + 6)
     return z
 
 def borner(y, crete=-1.5):

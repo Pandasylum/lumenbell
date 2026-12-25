@@ -27,3 +27,10 @@ Décidé par Kevin le 25 décembre 2026 (« Ok », 17 h 55 UTC). Planche : `docs
 - Règle : tout objet solide montre son dessus, son côté et sa face à l'ombre, dans la perspective du lieu. Tour des 25 plans fait là-dessus : trou de la porte, pans flottants et montants de la dernière scène épaissis ; plan 13, bras du Roi rattaché à son épaule.
 - Contrôle en mouvement (suites d'images à 24 et 60 par seconde) : cape du Veilleur pendant la chute, bloc qui défonce l'escalier, gravats, lumière et Veilleur au raccord après la chute, lueur dans la main du Roi (plan 13), secousse de la montée adoucie.
 - Paroles et récit calés (Kevin, 20 h 59 UTC : « Il parle en se faisant tabasser le doyen ? […] il va y avoir de la voix ») : chaque phrase a sa fenêtre en secondes (`REP`, films6.js), textes inchangés. Personne ne parle pendant un contre, un coup ou un grand choc. Ces fenêtres servent aux voix ; la première phrase de l'intro est la plus serrée (80 signes en 5 s).
+
+## Voix de Vharos (25 déc., soir)
+Demandes de Kevin : « tu peux faire la voix du perso ? Avec la transition sur la voix de l'umbryn ? » ; « Prends ce que tu veux de moi - Le doyen qui cède totalement », « donc couvert par l'umbryn » ; « doyen pas assez vieux et fatigué » ; écho sur la voix ; « on peut cumuler avec celle du doyen ».
+- Voix choisies par lui : Doyen 6 et Umbryn 3, créées sur son compte ElevenLabs (offre Creator, usage commercial permis). Français seulement, sous-titres dans les deux langues, textes inchangés.
+- Les deux voix disent la phrase ensemble (`src-c6-scenes/voix/chaine.py`), le Doyen toujours audible dessous. Dosage, bornes et écho par phrase : `voix/repliques.py`. Une vraie voix enregistrée peut remplacer la prise du Doyen.
+- À juger : porte, le Doyen seul ; « je t'entends », un souffle derrière lui ; « Tais-toi ! », seul ; « Parle », la seconde voix monte ; dragon, deux voix à égalité ; phase III, l'Umbryn couvre tout, écho profond ; le choix, le vieil homme seul, sans écho.
+- La musique et les bruits baissent de moitié pendant une phrase. Fenêtres reprises : plans 6 et 8 (`REP`).
