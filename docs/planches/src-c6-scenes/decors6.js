@@ -137,7 +137,7 @@ function rempMeubles(c){/* échauguette : elle ferme le cadre à droite */{const
 /* cloche d'alarme : potence cuite, cloche vivante */
 const potence=c=>{for(const x of [-34,34]){piece(c,`M${x-5} 0L${x-4} -124L${x+4} -124L${x+5} 0Z`,.32,{r:'corne',w:3});piece(c,`M${x} -92L${x-Math.sign(x)*24} -120L${x-Math.sign(x)*17} -122L${x} -102Z`,.28,{r:'corne',w:2})}piece(c,'M-50 -124L50 -124L46 -134L-46 -134Z',.42,{r:'corne',w:3});piece(c,'M-46 -136L0 -160L46 -136L40 -133L0 -152L-40 -133Z',.34,{r:'corne',w:2})},
  clocheA=c=>{piece(c,'M-6 0Q-7 -8 0 -8Q7 -8 6 0L12 8Q17 26 25 40L-25 40Q-17 26 -12 8Z',.42,{r:'laiton',w:4,n:6});galon(c,[[-24,38],[0,41],[24,38]],3,.5);galon(c,[[-13,12],[0,14],[13,12]],1.600,.5)};
-const vol=(t,i,m)=>[Math.sin(t*.5+i*1.900)*5*m,-(46+((i*37)%70))*m+Math.sin(t*.8+i*2.300)*9*m,(.1+.12*Math.sin(t*.4+i))*m*(i%2?1:-1)];
+const vol=(t,i,m)=>[Math.sin(t*.7+i*1.900)*8*m,-(46+((i*37)%70))*m+Math.sin(t*1.25+i*2.300)*14*m,(.08+.2*Math.sin(t*.8+i*1.7))*m*(i%2?1:-1)];
 /* frise du parapet : quatre Veilleurs muets, une bouche martelée (indice) */const friseR=c=>{poly(c,[[384,378],[532,378],[532,406],[384,406]],T('pierre',.23));poly(c,[[384,378],[532,378],[532,379.500],[384,379.500]],T('ombre',.03));poly(c,[[384,404.500],[532,404.500],[532,406],[384,406]],T('pierre',.66));[402,440,477,515].forEach((x,i)=>muet(c,x,394.500,.54,0,.4+.05*i,i===2))};
 function rempart(c,t,o){o=o||{};const m=o.lev==null?0:o.lev;if(o.fond)o.fond(c);else{met(c,F.r0);lueur(c,LU[0],LU[1],260,.16);met(c,F.rA,Math.sin(t*.05)*34);
   vols(c,t,430,130,6,1.100);/* la chambre de la tour bat */{const p=pulse(t);lueur(c,64,158,96,.7*p);lueur(c,64,160,34,.7*p)}met(c,F.rB,Math.sin(t*.07+1)*44)}
