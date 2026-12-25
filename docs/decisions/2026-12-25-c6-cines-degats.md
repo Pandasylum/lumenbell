@@ -13,7 +13,8 @@
 - Phase II, fin : Vharos arme l'anneau au-dessus de l'épaule, le jette, puis tire à deux poings. Durées inchangées.
 
 ## Traction et porte (fin de la phase II, 25 déc. 2026)
-Kevin : « Animation des bras pitié, quand il tire la chaîne ». Rendu à valider.
+Kevin : « Animation des bras pitié, quand il tire la chaîne ». Bras validés (« les bras ça me semble bien la », 12 h 49 UTC) : ne plus y toucher. Le reste à valider.
+- « Juste le bout de la chaine à faire disparaitre dans le vortex » : l'anneau et les derniers maillons s'enfoncent dans le noir et s'y perdent (`TI.avale`) ; on revoit l'anneau au cou du dragon quand il rugit.
 - Le geste part du corps (`traction6.js`) : pieds plantés, il se penche, tire du dos, puis la main lointaine et la main proche repartent devant l'une après l'autre. Une main ne lâche que si l'autre tient.
 - Mains : doigts articulés qui s'ouvrent et se referment, jamais deux dessins échangés. L'anneau est tenu par son bord, puis lancé.
 - Le dragon sort à chaque coup de traction. Rien ne passe devant les bras pendant le geste.
