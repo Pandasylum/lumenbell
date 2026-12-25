@@ -78,4 +78,5 @@ module.exports=[
  [" const ouvre=S01(t,tl-av,av*.7)*(1-S01(t,tl+.15,.2));if(ouvre>0)gueule("," if(D2.on){D2.crach(c,NV,t,rt_);CR=null}const ouvre=S01(t,tl-av,av*.7)*(1-S01(t,tl+.15,.2));if(ouvre>0&&!D2.on)gueule("],
  [" gueule(c,rt_,R_,"," if(!D2.on||t<5)gueule(c,rt_,R_,"],
  ["NV.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{","NV.corps=(c,x,y,r,t,a=1,o=1,Q={})=>{D2.m0=c.getTransform();"],
+ ["P[l[0]]=poseP(l,i,t)});\n","P[l[0]]=poseP(l,i,t)});D2.bascule(P,t);\n"],
 ];

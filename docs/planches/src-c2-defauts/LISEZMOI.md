@@ -26,3 +26,4 @@ Au codage :
 - Fissures au codage : `LB.fx.fente` et `LB.fx.casse` de `shared/js/23-fx-kit.js`, sans en recréer.
 - Seconde relecture : `D2.eclate` jette des morceaux pleins sous la lumière qui sort (plus de fondu) ; `D2.haut` et `D2.pied` gardent le rayon posé sur l'épaule du dôme ; la tête du Gouffre se resserre avec sa gueule (49-fond-gestes.js, clés après `z`) ; `D2.dec` sort les deux éclats du puits.
 - Troisième relecture : `D2.eclate` lance douze tôles déchirées (tranche, dos, départs inégaux), la cloche de tête reste entière ; `D2.bouche` ouvre la gueule de la tête elle-même (48-p3-meduse.js) du claquement au crachat, `D2.dedans` pose la cloche derrière les crocs. Plus de seconde gueule posée par `crache`.
+- `D2.bascule` : la cloche de tête bascule depuis sa pose sur l'épave, l'ancienne est retirée de l'image éclatée.

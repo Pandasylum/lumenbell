@@ -50,6 +50,8 @@ D2.extirpe=(c,W)=>{const e=E(),f=eff(e),K=D2.cageK;if(!K)return;const base=c.get
 /* ---- la rupture : le corps éclate en morceaux, qui partent de leur vraie place et découvrent ce qu'il y avait dessous ---- */
 /* la lumière qu'elle retenait sort d'un coup : à son plus fort, elle couvre le corps ; dessous, l'échange se fait, rien ne se fond */
 const eclat_=(c,X,G,u)=>{const k=sm(w(u,.015,.085))*(1-sm(w(u,.1,.34)));if(k<=0)return;c.save();c.globalAlpha*=k;c.translate(X-10,G-118);c.scale(1,.8);const R=lp(270,350,w(u,0,.2)),g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(240,255,251,1)');g.addColorStop(.35,'rgba(196,250,243,1)');g.addColorStop(.62,'rgba(128,222,220,.97)');g.addColorStop(.8,'rgba(86,184,190,.6)');g.addColorStop(1,'rgba(60,150,160,0)');c.fillStyle=g;c.fillRect(-R,-R,R*2,R*2);c.restore()};
+/* la cloche de tête part de sa pose penchée sur l'épave, puis rejoint la course du jeu */
+D2.bascule=(P,t)=>{const k=1-sm(w(t,3.5,3.72)),q=P.tete;if(D2.on&&q&&t>=3.5&&k>0){q.x-=5*k;q.y-=24*k;q.r-=.05*k;q.sx*=1+.04*k;q.sy*=1+.04*k}};
 let EP=null;const Z=1.5,X0=-330,Y0=-330,LW=720,LH=420;
 /* les tôles du torse : place dans l'épave (repère X, G), taille, allongement. La cloche de tête et les bras restent entiers : ce sont déjà ceux du Phare */
 const TO=[[46,-178,40,1.3],[2,-190,28,1.1],[50,-108,38,.8],[-44,-86,34,1.2],[-100,-54,32,1.3],[-112,-18,30,1.5],[-8,-66,33,1.2],[64,-64,34,1],[98,-20,32,1.4],[-52,-20,34,1.4],[18,-14,34,1.2],[-6,-116,26,1]].map(([x,y,r,e],n)=>{const P=[],m=13;for(let i=0;i<m;i++){const a=i/m*TAU+.3*(HZ(i,n+81)-.5),k=r*(.72+.36*HZ(i>>1,n+83)+(i%2?.16:-.1)*HZ(i,n+82));P.push([Math.cos(a)*k*e,Math.sin(a)*k/Math.sqrt(e)])}return{x,y,r,P,d:.045*HZ(n,84),n}});
@@ -60,7 +62,7 @@ const tole=(c,q,X,G,u)=>{const v=u-q.d,H_=k=>HZ(q.n,k);if(v<0)return;const ox=q.
  if(f>0){c.save();c.clip();c.fillStyle='#6d3428';c.fillRect(-90,-90,180,180);c.drawImage(EP,X0-q.x,Y0-q.y,LW,LH);c.restore()}
  else{/* le dos : tôle nue, une nervure, la lueur de la brèche sur un bord */c.fillStyle='#4a2420';c.fill();c.save();c.clip();c.fillStyle='#34181a';c.fillRect(-90,q.r*.12,180,90);c.fillStyle='#6b3a2e';c.fillRect(-90,-q.r*.22,180,q.r*.13);c.fillStyle='rgba(120,226,220,.35)';c.beginPath();c.moveTo(-90,q.r*.95);c.lineTo(90,q.r*.45);c.lineTo(90,90);c.lineTo(-90,90);c.fill();c.restore()}
  c.restore()};
-D2.eclate=(c,NV,X,G,t,tete)=>{const u=t-3.5;if(u<0||u>1)return;if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49)}finally{ctx=o}}
+D2.eclate=(c,NV,X,G,t,tete)=>{const u=t-3.5;if(u<0||u>1)return;if(!EP||!EP.w){EP=document.createElement('canvas');EP.width=LW*Z;EP.height=LH*Z;EP.w=1;const g=EP.getContext('2d'),o=ctx;g.setTransform(Z,0,0,Z,-(X+X0)*Z,-(G+Y0)*Z);ctx=g;try{NV.dessineEpave(g,3.49);/* sa cloche de tête quitte l'image : la vraie prend sa place */g.globalCompositeOperation='destination-out';for(const[a,b]of[[0,0],[7,0],[-7,0],[0,7],[0,-7]]){g.save();g.translate(a,b);NV.mettre(g,{nom:'tete'},{x:X-73,y:G-169,r:-.6,sx:1.06,sy:1.06});g.restore()}}finally{ctx=o}}
  if(u<.1)c.drawImage(EP,X+X0,G+Y0,LW,LH);eclat_(c,X,G,u);
  /* la cloche de tête, entière, est chassée par le coup ; les tôles partent chacune à son instant, poussées dehors, puis tombent */
  if(u<.5&&tete)tete();for(const q of TO)tole(c,q,X,G,u)};
