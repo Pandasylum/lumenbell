@@ -93,4 +93,4 @@ function combatSfx(){
       if(th.hold&&!th.e2&&gt>=th.ta+EAU_SUR&&gt<th.tb&&th.res!=='hit'){th.e2=1;MUSIC.fx('waveOver')}}
   }
 }
-function counterFx(){MUSIC.fx(S.phase===3&&S.form===2&&S.cnt&&S.cnt.rage?'goldReturn':[null,'impactLight','throw','thunder'][S.phase])}   // planche P3 : le Gouffre et la roue (contres de rage de la Sans-Fond) renvoient l'or dans la gueule
+function counterFx(){MUSIC.fx([null,'impactLight','throw','thunder'][S.phase])}   // les rages et l'ultime ont leurs sons : RIP_SON (18-contres-finaux.js)

@@ -152,12 +152,6 @@ WX.voiceCounter=function(){const c=S.cnt;if(!c||c.k!==2||S.cine)return;const B=W
     if(k>=KH&&k<KH+.3){const f=1-(k-KH)/.3;for(const q of WX.st().sp)if(gt-q.t>V.plouf.fall&&gt-q.t<V.plouf.fall+V.plouf.glint)wxHalo(q.x,GY+V.plouf.y,20,7,AM,.9*f)}}
   else if(sp==='wail'){if(k>CNT2.from&&k<CNT2.to){const e=(k-CNT2.from)/(CNT2.to-CNT2.from),u=Math.min(1,e*CNT2.reach);   // les larmes d'or tombent dans l'eau en tintant, de petites rides dorées
       if(u>=.35)for(let i=0;i<wxN(Z.tint.n);i++){const x=vp.x-22+(i*29)%46,v=(gt*1.7+i*.21)%1;wxRide(x,v,Z.tint.w,.9,WX.V.or)}}}
-  else if(sp==='cri'){const Q=FRZ.dome;if(k>=0&&k<SPEC.end){const r=Q.r*eout(clamp(k/KH,0,1)),al=k<KH?1:1-clamp((k-KH)/(SPEC.end-KH),0,1);   // le bord du dôme se pose sur l'eau, chaque anneau de choc devient une ride qui file jusqu'aux murs
-      ctx.save();ctx.lineCap='round';ctx.strokeStyle=`rgba(255,214,130,${Z.dome.a*al*wxRM()})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(L.x,GY+4,r,r*Z.dome.ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();wxHalo(L.x,GY+5,r*1.05,r*.12,AM,.3*al);
-      for(let j=0;j<3;j++){const v=(k-KH*.55-j*.07)/.42;if(v>0&&v<1){const rr=Q.r+560*eout(v);ctx.strokeStyle=`rgba(255,200,100,${.6*(1-v)*wxRM()})`;ctx.lineWidth=Z.choc.w*(1-v)+1;ctx.beginPath();ctx.ellipse(L.x,GY+4,rr,rr*Z.choc.ry,0,0,Math.PI*2);ctx.stroke()}}}}
-  else if(sp==='echo'){if(k>=KH&&k<SPEC.end){const t=specT(k);   // la colonne arrache une gerbe d'eau en montant ; l'eau retombe en pluie dorée autour de la Voix
-      if(t<.6)wxDrops(vp.x,t/.6,Z.gerbe.n,Z.gerbe.w,Z.gerbe.h,5,WX.V.or);
-      if(t>.25)wxRain(vp.x,Z.pluie.w,(t-.25)/.75,Z.pluie.n,9,WX.V.or)}}
 };
 /* ================================ PHASE II · l'Ancien ================================ */
 /* 0..1 : jusqu'où l'eau de cale s'est retirée vers l'Ancien (profond : lame de fond, double vague) */

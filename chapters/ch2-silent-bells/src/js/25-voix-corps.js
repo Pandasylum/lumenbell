@@ -215,7 +215,7 @@ function verre(n){return cuit('verre'+(n>1?2:''),72,84,x=>{x.translate(36,42);if
 /* blessures des rages (planche docs/planches/blessures-rages.html) : 1, une facette est tombée ; 2, tout un côté est parti et le cadre est rompu */
 const TROU={1:'M8 -7L12 13L7 40L36 36L34 3L20 1.5Z',2:'M9 -9L6.5 -22L12 -40L40 -40L40 40L5 40L7 30L2 24L10.4 13L6 3Z'};let pTR=null;
 /* le verre manque : derrière, plus rien, une lueur violette au fond ; tranche claire du verre resté */
-function casse(c,T,n,ch){if(!pTR)pTR={1:P2(TROU[1]),2:P2(TROU[2])};const p=pTR[n],b=.78+.22*sin(T*2.3)+.3*ch;
+function casse(c,T,n,ch){if(!pTR)pTR={1:P2(TROU[1]),2:P2(TROU[2])};const p=n>1&&RIP.trv()||pTR[n],b=.78+.22*sin(T*2.3)+.3*ch;
   c.save();c.clip(pFO);c.save();c.clip(p);c.fillStyle='#04010a';c.fillRect(-30,-36,60,72);
   gl(c,n>1?20:22,n>1?6:20,n>1?34:22,'150,96,245',.8*b);gl(c,n>1?17:20,n>1?2:18,n>1?15:9,'226,206,255',.75*b);
   /* tain arraché : languettes sombres au bord du trou */
@@ -230,7 +230,7 @@ function visage(c,s,T,P,F,at0,main){
   if(!pFO){pFO=P2(FO);pFE=P2(FEL);pF2=P2(FEL2);pFA=FAC.map(f=>P2(f[0]))}
   const tu=sin(s.turn)*3+s.L[0]*.05,sx=1-Math.min(.14,Math.abs(s.turn)*.12),ch=P.choc,hot=.8+.2*sin(T*4)+ch*.9;
   c.save();c.translate(at0[0]+tu,at0[1]);c.scale(sx,1);
-  const n=BLC.niv(),im=verre(n);/* P.fac : les facettes encore tenues (la défaite), l'œil n'est peint que sur elles */
+  const n=RIP.tete_(BLC.niv()),im=verre(n);/* P.fac : les facettes encore tenues (la défaite), l'œil n'est peint que sur elles */
   const VIF=P.fac?MV.glace(c,im,P,pFO,pFA):null;if(!VIF)c.drawImage(im,-36,-42,72,84);
   c.save();c.clip(pFO);if(VIF)c.clip(VIF);
   /* une lumière glisse d'une facette à l'autre : le miroir vit */

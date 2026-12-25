@@ -64,7 +64,7 @@ const RIM_=[[-34,-60],[30,-62]];
 function parBord(out,r,q,cg,x,y,s,i,t){const ca=Math.cos(cg.r),sa=Math.sin(cg.r),e=RIM_[i],bx=cg.x+e[0]*ca-e[1]*sa,by=cg.y+e[0]*sa+e[1]*ca,loin=Math.min(1,Math.hypot(x-bx,y-by)/70),K=[r,[bx-s*3,by-4],[lp(bx,x,.52)+s*8*loin,Math.min(by-26*loin,lp(by,y,.62))+2*Math.sin(t*5+i)],[x,y]],n=26,T_=[0,.34,.66,1];
   for(let j=0;j<n;j++){const u=j/(n-1);let a=u<.34?0:u<.66?1:2;const P=k=>K[Math.max(0,Math.min(3,k))],v=(u-T_[a])/(T_[a+1]-T_[a]),v2=v*v,v3=v2*v,f=m=>.5*(2*P(a)[m]+(P(a+1)[m]-P(a-1)[m])*v+(2*P(a-1)[m]-5*P(a)[m]+4*P(a+1)[m]-P(a+2)[m])*v2+(3*P(a)[m]-P(a-1)[m]-3*P(a+1)[m]+P(a+2)[m])*v3),X=f(0),Y=f(1);out[j*2]=lp(X,out[j*2],q);out[j*2+1]=lp(Y,out[j*2+1],q)}}
 function appuis(c,B,t,cg){APP.forEach(([d,S_],i)=>{if(t<d.t)return;const ret=1-ez(sg(t,5.5,.4));if(ret<=.02)return;const s=i?1:-1;let x=d.x(t),y=d.y(t);for(const a of S_){const u=ez(sg(t,a[0]-.3,.3));x=lp(x,a[1],u);y=lp(y,a[2],u)-54*Math.sin(Math.PI*u)}
-    const r=mondeB(B,s*.62,.14),x0=lp(r[0],x,ret*ez(sg(t,d.t,.12)+.2)),n=arcB(TA[i],r[0],r[1],lp(r[0],x,ret),lp(r[1],y,ret),1.16+.04*Math.sin(t*2.6+i*2),s*-1,t,i*2,.10,.9);const sortie=ez(sg(t,SORT-.02,.26));if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);const w=(12+13*ez(sg(t,3.9,.5)))*(.4+.6*ret);
+    const r=mondeB(B,s*.62,.14),x0=lp(r[0],x,ret*ez(sg(t,d.t,.12)+.2)),n=arcB(TA[i],r[0],r[1],lp(r[0],x,ret),lp(r[1],y,ret),1.16+.04*Math.sin(t*2.6+i*2),s*-1,t,i*2,.10,.9);const sortie=ez(sg(t,SORT-.02,.26));if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);/* bras lissé : plus de coude au bord */for(let z=0;z<14;z++)for(let j=1;j<n-1;j++)for(const m of[0,1]){const q=j*2+m;TA[i][q]=.5*TA[i][q]+.25*(TA[i][q-2]+TA[i][q+2])}const w=(12+13*ez(sg(t,3.9,.5)))*(.4+.6*ret);
     NV.tentacule(c,TA[i],n,w,Math.max(1,w*.10),{v:s,crocs:1,pw:.85,racine:.2})})}
 function monstre(c,t,rt_,B){const fin=t>5.95,o=B.o;if(!fin)B.def=defD(B,rt_);B.t=rt_;
   const J=(X,Y)=>{const a=B.def(X,Y),b=B.def(X+.3,Y),d=B.def(X-.3,Y),h=B.def(X,Y-.3),g=B.def(X,Y+.3);return[(b[0]-d[0])/.6,(b[1]-d[1])/.6,(g[0]-h[0])/.6,(g[1]-h[1])/.6,a[0],a[1]]};
@@ -88,6 +88,8 @@ function souffle(c,t){const x0=BXC-10,y0=G-150,u=(t-SORT)/.8;if(u<=0||u>=1)retur
 function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),bas=[B.x,B.y+RB*B.k*.2],ca=Math.cos(cg.r),sa=Math.sin(cg.r);c.lineCap='round';[-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=[bas[0]+dx*B.k*1.4,bas[1]];if(b[1]>a[1]-10)return;c.strokeStyle=i%2?'#bff6ea':'#5fc9bd';c.lineWidth=(1.4+(i%2)*1.2)*(1-.6*casse);c.beginPath();
     if(casse<=0){const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l<8)return;c.moveTo(...a);c.quadraticCurveTo((a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4,...b)}
     else if(casse<1){const h=26*(1-casse);c.moveTo(...a);c.quadraticCurveTo(a[0]+dx*.3,a[1]-h,a[0]+dx*.5*casse,a[1]-h+30*casse);c.moveTo(...b);c.quadraticCurveTo(b[0],b[1]+h*.6,b[0]+dx*.1,b[1]+h)}c.stroke()})}
+/* la gerbe de la sortie : ses deux pieds à l'écran, avant et après le recul de la vue */
+const GERBE_=t=>({m:cam(t),a:[448,236],b:[505,292],z:.72,v:560,t:5.87});
 /* ---------- la scène ---------- */
 const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pic(t,h,.01,.12));sh=Math.max(sh,9*pic(t,RU,.01,.2),4*pic(t,2.40,.01,.1),5*pic(t,2.74,.01,.1),4*pic(t,2.95,.01,.1),15*pic(t,SORT,.01,.24),5*pic(t,4.4,.1,.4),7*pic(t,5.0,.01,.1),9*pic(t,BR0,.05,.22));for(const h of HI)sh=Math.max(sh,3*pic(t,h,.02,.1));for(const p of PR)sh=Math.max(sh,8*p.m*pic(t,p.t0,.01,.1),5*p.m*pic(t,p.t0+p.d,.01,.1));if(sh<.4)sh=0;
   c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();lambeau(c,rt_);
@@ -97,9 +99,9 @@ const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pi
   /* la souche reste debout ; les chocs la font frémir */
   const f=CHOC.reduce((v,[h,a])=>v+(t>h&&t<h+.5?a*.32*Math.exp(-(t-h)*9)*Math.sin((t-h)*36):0),0)+4*pic(t,5.0,.02,.12);
   const S0=NOMS.filter(n=>SOUCHE.has(n)),socle=x=>{for(const n of S0)mettre(x,PC[P_[n][1]],P0[n]);NV.ceinture2(x)},ps={};S0.forEach(n=>ps[n]=P0[n]);c.save();c.translate(0,f);NV.lot('souche',c,[...NV.clePose(ps,S0),1],TX-260,110,540,G-78,socle);c.restore();
-  const B=corpsB(t,rt_),med={x:B.x,y:B.y,r:RB*B.k},cg=P.cage,dedans=t<SORT+.16&&t>.0,TE=.75;
+  c.save();c.translate(0,f);RIP.plaiesPh(c,P0,1);c.restore();const B=corpsB(t,rt_),med={x:B.x,y:B.y,r:RB*B.k},cg=P.cage,dedans=t<SORT+.16&&t>.0,TE=.75;if(t<2.3){const z=1-ez(sg(t,1.9,.36)),o_=1-ez(sg(t,.35,.9));B.x=med.x=lp(B.x,cg.x,z);B.y=med.y=lp(B.y,cg.y+5,z);B.rot=lp(B.rot,cg.r,z);B.o=lp(B.o,.62,o_)}
   const une=n=>{const q=P[n],v=prise(n,q,B,t);if(v){NV.sansJupe=n==='cage'?false:NV.sansJupe;SF.lien(c,n,v,med,TE,0,rt_)}
-    if(n==='cage'){mettre(c,PC.cageFond,q);if(dedans&&t>1.75){const k=ez(sg(t,1.75,.6));c.save();c.globalAlpha*=k;c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();if(t>3.02)c.rect(-400,-54,800,54-44*cg.sy);else c.rect(-400,-700,800,700-44*cg.sy);/* au-dessus du bord, elle est redessinée par-dessus la façade : pas deux fois */c.rect(-40*cg.sx,-46*cg.sy,80*cg.sx,84*cg.sy);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);gl(c,cg.x,cg.y,56+20*sg(t,2.2,.8),'111,240,255',.55);if(t>=2.5){appuis(c,B,t,cg)}monstre(c,t,rt_,B);c.restore()}mettre(c,PC.cageFace,q);if(dedans&&t>=2.5){c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-500,-700,1000,1300);c.moveTo(-47,-56);c.lineTo(-50,62);c.lineTo(50,62);c.lineTo(47,-56);c.closePath();c.clip('evenodd');c.rotate(-cg.r);c.translate(-cg.x,-cg.y);appuis(c,B,t,cg);c.restore();
+    if(n==='cage'){mettre(c,PC.cageFond,q);if(dedans){const k=1;c.save();c.globalAlpha*=k;c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();if(t>3.02)c.rect(-400,-54,800,54-44*cg.sy);else c.rect(-400,-700,800,700-44*cg.sy);/* au-dessus du bord, elle est redessinée par-dessus la façade : pas deux fois */c.rect(-40*cg.sx,-46*cg.sy,80*cg.sx,84*cg.sy);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);gl(c,cg.x,cg.y,56+20*sg(t,2.2,.8),'111,240,255',.55);if(t>=2.5){appuis(c,B,t,cg)}monstre(c,t,rt_,B);c.restore()}mettre(c,PC.cageFace,q);if(dedans&&t>=2.5){c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-500,-700,1000,1300);c.moveTo(-47,-56);c.lineTo(-50,62);c.lineTo(50,62);c.lineTo(47,-56);c.closePath();c.clip('evenodd');c.rotate(-cg.r);c.translate(-cg.x,-cg.y);appuis(c,B,t,cg);c.restore();
       c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-300,-700,600,648);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);if(t>3.02)monstre(c,t,rt_,B);c.restore()}if(t>3&&dedans)fils(c,t,B,cg)}
     else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)};
   if(t<RU+.62)lache(c,t,cg);
@@ -108,7 +110,7 @@ const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pi
   if(!dedans&&dev.some(n=>prise(n,P[n],B,t))&&t>5.95){NV.sansJupe=true;dev.forEach(n=>{const v=prise(n,P[n],B,t);if(v)SF.lien(c,n,v,med,TE,0,rt_)});NV.sansJupe=false;NV.jupe(c);
     dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
   else dev.forEach(une);
-  eclats(c,t);souffle(c,t);
+  RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);RIP.gerbe(c,t-SORT+.14,GERBE_(t));
   /* poussière et rouille à chaque choc */
   for(const n in TB){const k=(t-TB[n][0]-TB[n].t)/.6;if(k>0&&k<1)CFX.poussiere(c,SOLP[n].x,G+Math.max(3,TB[n][2]),k,n[0]==='e'?46:30,TB[n][0]*90|0)}
   for(const[h,r]of[[1.3,64],[1.52,34],[2.44,26],[2.78,26]]){const k=(t-h)/.65;if(k>0&&k<1)CFX.poussiere(c,TX-134,G+6,k,r,h*31|0)}
