@@ -23,6 +23,7 @@ js/19-esprit.js
 js/20-combat.js
 js/21-p1-plans.js
 js/23-image.js
+js/25-p1-sons.js
 js/26-p1-combat.js
 js/30-p2-geant.js
 js/31-p2-jeu.js

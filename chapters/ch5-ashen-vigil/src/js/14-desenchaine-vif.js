@@ -5,7 +5,7 @@
    main lointaine : fx, fy, fam angle, ff repli, fe écart, f1, f2 longueurs (raccourci), fs côté du coude ;
    main proche : nx, ny, nam, nf, prise 0 ou 1 (1 : elle tient la barre), inc inclinaison du poing, pg prise sur la barre (62 debout), n1, n2, ns ; barre : ba angle, qx, qy sa base ; pieds : p1x, p1y, p2x, p2y ; oeil ; eff effort (tremblement). */
 const DV=(()=>{const {T,TAU,cl,lp,poly,lanterne,chaine}=K5,{cale,pose,J,PRISE}=DZ,W0=[6,-186],C1=[[-26,-160],[-74,-98],[-72,0]],C2=[[46,-160],[84,-90],[106,0]],Q={},an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
-function init(){[[C1,.34,1,11],[C2,.5,0,13]].forEach(([C,v,far,sd],i)=>[1,2,3].forEach(p=>{const o=C[p-1];Q[i+'-'+p]=cale(200,190,100,p===3?120:80,c=>{c.translate(-o[0],-o[1]);DZ.jambe(c,...C,v,0,far,sd,p)},1.9)}));Q.bas=DZ.bas(0,1)}
+const REC={bas:()=>DZ.bas(0,1)};[[C1,.34,1,11],[C2,.5,0,13]].forEach(([C,v,far,sd],i)=>[1,2,3].forEach(p=>{const o=C[p-1];REC[i+'-'+p]=()=>cale(200,190,100,p===3?120:80,c=>{c.translate(-o[0],-o[1]);DZ.jambe(c,...C,v,0,far,sd,p)},1.9)}));GEANT5.cuve(REC,Q,f=>DZ.ton(0,f));
 /* deux os, a vers z ; s côté du pli */
 const os=(a,z,l1,l2,s)=>{const dx=z[0]-a[0],dy=z[1]-a[1],l=Math.hypot(dx,dy)||1,m=(l1+l2)*.998,k0=l>m?l/m:1;l1*=k0;l2*=k0;const k=Math.max(-l1,Math.min(l1,(l1*l1-l2*l2+l*l)/(2*l))),h=Math.sqrt(Math.max(0,l1*l1-k*k))*s;return[a[0]+dx/l*k-dy/l*h,a[1]+dy/l*k+dx/l*h]};
 function geo(P,t){const s=P.s,X=P.hx-10*s,Y=P.hy+172*s,co=Math.cos(P.rot),si=Math.sin(P.rot),br=Math.sin(t*1.15)*2.6,R=p=>[W0[0]+(p[0]-W0[0])*co-(p[1]-W0[1])*si,W0[1]+(p[0]-W0[0])*si+(p[1]-W0[1])*co],L=(x,y)=>[(x-X)/s,(y-Y)/s],M=p=>[X+p[0]*s,Y+p[1]*s];
@@ -37,4 +37,4 @@ function bras(c,P,t,G,lointain,proche,dune){entrer(c,P,G);
   c.restore()}
 /* la barre, et le bout de chaîne qui y pend */
 function barre(c,P,t,G){const {u,q,h}=G;entrer(c,P,G);c.save();c.translate(q[0],q[1]);c.rotate(P.ba);DZ.barre(c);c.restore();if(P.prise>0){const k=P.prise,n=[-u[1],u[0]],m=[h[0]+u[0]*232+n[0]*20,h[1]+u[1]*232+n[1]*20],w=Math.sin(t*1.1)*8;c.globalAlpha=k;chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],9,9,.5)}c.restore()}
-return{init,geo,corps,bras,barre,Q,os}})();
+return{geo,corps,bras,barre,Q,os}})();

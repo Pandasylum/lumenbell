@@ -1,7 +1,7 @@
 /* ---------- déroulé : menu, intro, entrée de phase, combat, carte de fin, outro ---------- */
 let carte=null;   /* carte en cours, reprise au retour du menu */
 const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB.card.hide()},vu=k=>LB.store.get(LB.key(k),'0')==='1';
-/* phase III : le nom change avec la partie */const nomBoss=()=>S.ph===3&&S.part===2?NOM3B():TXT[S.ph].boss();
+/* phase III : le nom change avec la partie */const nomBoss=()=>S.ph===3&&S.part===2?TXT[3].boss2():TXT[S.ph].boss();
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:nomBoss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
 /* nouvelle partie : l'intro une fois, puis la phase I */
@@ -36,7 +36,7 @@ function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.he
 const tenueQuiVient=()=>S.mode==='play'&&!S.paused&&PHASES[S.ph].tenue();
 /* ---- un pas de jeu ---- */
 function sonsFilm(t){const f=S.film;while(f&&f.i<f.sons.length&&f.sons[f.i][1]<=t){const q=f.sons[f.i++];if(t-q[1]<.25)LB.audio.play(q[0],{vol:q[2],rate:q[3]||1})}}
-function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,f=S.film;
+function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,f=S.film,P=PHASES[S.ph];if(P.devance&&S.mode!=='ko')P.devance();
   if(S.mode==='intro'){if(!f||e>=f.len)carteEntree();else sonsFilm(e);return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){const suite=S.apres||cartePhase;if(!f){if(e>=LB.scene.chute())suite()}else if(e+(f.dec||0)>=f.len)suite();else sonsFilm(e+(f.dec||0));return}
