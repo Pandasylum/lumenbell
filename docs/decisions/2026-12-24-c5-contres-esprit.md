@@ -43,3 +43,16 @@ Kevin, sur l'Ancien du C2 : « que les cassures soit réaliste, pas une simple i
 - Le morceau qui vole est celui qui manque, découpé dans la même pièce (`morceauxG`, idée reprise du C6) ; il finit sur la dalle.
 - Mur de la phase III : des pierres parties, blocage visible au fond ; les fentes s'affinent en s'éloignant.
 - Les cinématiques, déjà validées, gardent leurs dessins (`DZ.casse` à 0) jusqu'à son avis. La version validée de la phase I reste identique.
+
+## Revue des onze contres (25 déc. 2026, 1 h 37 et 1 h 40 UTC)
+
+Kevin : « Original, avec des éléments, de vrai effet, de vrai dégât visible, de la cohérence sur la durée, de la violence », « que ça s'intègre bien au combat, pas comme un effet rajouter, on peut utiliser les éléments du décors », « que les chocs donnent de la vie », « tout éléments peut être ajouter ». À juger.
+
+- Tenaient déjà, gardés : I ultime et rage 2 ; II ultime et rage 2 ; III rage 2 à deux, rage 1 de Cendre-Argent et ultime.
+- I, rage 1, refait : le bras de lumière abat le pilier où le vieil homme comptait les jours ; la colonne prend le bras levé du géant, puis écrase le vieil homme et se brise. Le moignon et les deux tronçons restent jusqu'à la fin.
+- I, après la rage 2 : le fer et la chaîne arrachés restent au sol, au lieu de reparaître au mur.
+- II, rage 1, refait : la hallebarde levée appelle la foudre de l'orage de cendre, qui entre par la verrière, traverse le géant et ressort par le mur. Rosace et pierres manquent ensuite.
+- III, rage 1 à deux, refait : le bras de lumière plante son bâton dans la plaie du dos ; la lumière fait sauter les jointures l'une après l'autre et sort en coupant la baie, le mur et la poutre. Les trois marques restent.
+- III, rage 2 de Cendre-Argent, refait : le bras bloque la roue de fer du toit, un rayon casse, tombe avec le jour, fend le heaume et reste planté dans la dalle. La roue ne tourne plus et garde son rayon manquant.
+- À chaque choc, la salle répond : chaînes et corde balancent, la cendre et les éclats tombent des corniches. La cloche et sa corde ne servent jamais d'arme (lore : elle a été tue exprès).
+- Les temps des sorts, les cinématiques validées et la version validée de la phase I ne changent pas.
