@@ -18,3 +18,10 @@ Décidé par Kevin le 25 décembre 2026 (« Ok », 17 h 55 UTC). Planche : `docs
 - « Plans qui bougent n'importe comment » en phase III : un `restore` de trop dans la déchirure (`src-c6-sorts/retouches6.py`) annulait la caméra pour les personnages, seul le décor zoomait. Corrigé. Toute retouche de calque doit garder autant de `save` que de `restore`.
 - Les planches de sorts du C6 partagent ces fichiers (`retouches6.py`, `toits6.js`, `volume6.js`) et n'ont pas été reconstruites : les correctifs y viendront à leur prochaine construction.
 - Deuxième relecture, en mouvement : le mur qui s'effondre ne perd plus de pan, l'éclat de la brèche couvre le changement d'image quand le Roi devient monstre, la lanterne du Doyen ne change plus de place quand le Veilleur la prend, les créneaux arrachés dérivent, chaque pied a son ombre dans l'escalier, l'aurore n'a plus de bord droit.
+
+## Reprise après les remarques de Kevin (25 déc., 20 h 31 à 20 h 33 UTC)
+- « les lampadaire de l'intro détonne dans le style » : poteau de bois sur socle de pierre (`B6.poteau`), le même partout (rue, porte, rempart, bout des terres) ; l'ancien tube de fer disparaît des scènes.
+- « le remprt à l'air tout plat en haut » : dessus du parapet, dalles et merlons épais, dans la perspective de la montée.
+- « ouverture de l'armiure : […] Il a des spamse ? » : un seul geste, ses poings tiennent les deux bords et les écartent. Aucun réglage de combat (spasme, tremblement) dans une cinématique.
+- « les débrits ont l'air tout plat » : blocs découpés dans le haut de la tour, trois faces maçonnées, qui tournent en tombant ; pans épais, cassés le long des joints.
+- Règle : tout objet solide montre son dessus, son côté et sa face à l'ombre, dans la perspective du lieu. Tour des 25 plans fait là-dessus : trou de la porte, pans flottants et montants de la dernière scène épaissis ; plan 13, bras du Roi rattaché à son épaule.

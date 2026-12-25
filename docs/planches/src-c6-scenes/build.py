@@ -41,6 +41,10 @@ if q=='cines':
             t_=pathlib.Path(d)/'s.html';subprocess.check_call([sys.executable,str(so/'build.py'),n,str(t_)],stdout=subprocess.DEVNULL);x=t_.read_text(encoding='utf-8')
         i=x.index("const PL=(()=>{'use strict'");j=x.index('\n(()=>{const $=',i);ul.append('(()=>{'+x[i:j]+'\nreturn PL})()')
     js='const UL=[null,'+',\n'.join(ul)+'];\n'+js
+# aucun réglage de combat dans une cinématique : le spasme de vie6.js y passait pour un tic (Kevin, 25 déc. : « Il a des spasmes ? »)
+a_='const spasme=(t,per,g)=>{';assert js.count(a_)>=1;js=js.replace(a_,a_+'return 0;') if q=='cines' else js
+# les pans qui flottent dans la brèche ont l'épaisseur d'un mur
+for a_,b_ in [('120,90,-9,9,S_','120,90,-22,15,S_'),('90,220,9,6,S_','90,220,15,9,S_'),("120,90,7,8,'","120,90,24,17,'"),("70,70,-6,7,'","70,70,-17,13,'"),('70,70,-6,7,S_','70,70,-14,11,S_')]:assert js.count(a_)>=1,a_;js=js.replace(a_,b_)
 # --net=2.2 : calques cuits plus fins, pour filmer (filmer.js) ; trop lourd pour un téléphone
 net=next((a[6:] for a in sys.argv if a.startswith('--net=')),None)
 if net:a_='const k=o.k||LB.dpr,rd';assert js.count(a_) in (1,4);js=js.replace(a_,f'const k=(o.k||LB.dpr)*{float(net)},rd')
