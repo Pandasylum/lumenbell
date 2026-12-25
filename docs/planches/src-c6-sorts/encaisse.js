@@ -8,12 +8,12 @@
 const EN={blanc:.17,fel:1.25,amorti:2.7,puls:10.5,simple:1,fort:1.55,ult:2.1};
 /* une scène de contre peut frapper plusieurs fois */const coupsDe=p=>p.contre&&p.contre.scene&&p.contre.scene.coups||[0];
 const force=p=>{const K=p.contre;return!K?0:K.scene&&K.scene.force?K.scene.force:K.ult?EN.ult:K.gros||K.fort||(p.beats||[]).some(b=>b.k==='mart')?EN.fort:EN.simple};
-/* quel corps : le champ de pose le dit. rot, tete : champs qui plient ; m : ce qui casse ; pied : où le sol fume ; cote : clip, quand un autre corps est couché à côté ; r : taille de la tache ; fl : éclat du blanc, plus doux sur un corps qui remplit l'image */
-const CORPS=b=>!b?null:'ca'in b?{rot:['rot',.05],tete:['tete',.16],x:'x',dx:9,m:'bure',r:.62,pied:P=>P.x}
+/* quel corps : le champ de pose le dit. rot, tete : champs qui plient ; m : ce qui casse ; pied : où le sol fume ; cote : clip, quand un autre corps est couché à côté ; r : taille de la tache ; lu : portée de la lumière du choc sur lui */
+const CORPS=b=>!b?null:'ca'in b?{rot:['rot',.05],tete:['tete',.16],x:'x',dx:9,m:'bure',r:.62,lu:150,pied:P=>P.x}
  :'rb'in b?{rot:['rot',.075],tete:['ra',.1],x:'x',dx:11,m:'acier',pied:null}
  :'h2x'in b?{rot:['pe',.07],tete:['ra',.13],x:'vx',dx:7,m:'acier',pied:P=>P.vx,cote:[-200,860]}
- :'ha'in b?{rot:['ro',.032],tete:['ha',.2],x:'x',dx:12,m:'obs',fl:.62,pied:P=>P.x+60}
- :{rot:['ro',.06],tete:['ra',.12],x:'x',dx:12,m:'obs',pied:P=>P.x};
+ :'ha'in b?{rot:['ro',.032],tete:['ha',.2],x:'x',dx:12,m:'obs',lu:270,pied:P=>P.x+60}
+ :{rot:['ro',.06],tete:['ra',.12],x:'x',dx:12,m:'obs',lu:260,pied:P=>P.x};
 /* la pose secouée : s'ajoute aux clés, nulle à l'instant du coup et éteinte 2 s après */
 const secouP=(p,P,D)=>{for(const a of coupsDe(p))P=secou1(p,P,D-a);return P};
 const secou1=(p,P,d)=>{const B=p.corps;if(!B||d<=0||d>2.4)return P;const k=force(p),o=u=>u<=0?0:Math.exp(-u*EN.amorti)*Math.sin(u*EN.puls),v=d<.3?Math.sin(d*118)*3.2*k*(1-d/.3):0,R=Object.assign({},P),fin=1-S01(d,1.9,.5);
@@ -27,7 +27,8 @@ let enC=null;const creux6=(c,I,R,z)=>{if(z<=.02)return;const M=c.getTransform(),
 const encaisse=(c,p,t,X)=>{const K=p.contre,B=p.corps;if(!K||!B||!p.boss)return;const D=t-K.hit,Sc=K.scene,d=coupsDe(p).reduce((m,a)=>D>=a?D-a:m,-1);if((d<0||d>EN.fel)&&!(Sc&&Sc.peau&&D>-.2&&D<(Sc.peauFin||3)))return;const k=force(p),I=K.P&&!K.auCorps&&!Sc?K.P(X):X.coeur,a=toile(enA,c);enA=a.canvas;if(B.cote){a.save();a.beginPath();a.rect(B.cote[0]-300,-100,B.cote[1]-B.cote[0],800);a.clip()}p.boss(a,t,X);if(B.cote)a.restore();
  let CR=null;const b=toile(enB,c);enB=b.canvas;const fl=1-S01(d,.05,EN.blanc-.05),ch=1-S01(d,.08,.34);
  if(Sc&&Sc.peau){b.save();Sc.peau(b,D,X);b.restore()}
- if(d>=0&&d<=EN.fel){/* 1. tout le corps, blanc puis ambre *//* quand le corps casse pour de vrai, la lumière ne doit pas cacher la cassure */if(ch>0){b.globalAlpha=(Sc||B.m==='bure'?.16:.34)*ch*ch;b.fillStyle=OR3[0];b.fillRect(-300,-100,1600,800)}if(fl>0){b.globalAlpha=(B.fl||.8)*fl*(D-d>.05?.5:1)*(Sc||B.m==='bure'?.7:1);/* les chocs suivants d'une scène blanchissent moins */b.fillStyle=OR3[2];b.fillRect(-300,-100,1600,800)}
+ if(d>=0&&d<=EN.fel){/* 1. tout le corps, blanc puis ambre *//* quand le corps casse pour de vrai, la lumière ne doit pas cacher la cassure */{/* la lumière part du point touché et se perd sur le corps, ajoutée à sa matière (son image, puis la lumière en écran) : jamais une silhouette de papier */const Z=I||X.coeur,R=(B.lu||200)*(.86+.2*k)*(.7+.3*ez(S01(d,0,.09))),q=(L,f)=>{const g=b.createRadialGradient(Z[0],Z[1],4,Z[0],Z[1],R);for(const [u,C,z] of L)g.addColorStop(u,`rgba(${C},${z*f})`);b.fillStyle=g;b.fillRect(-300,-100,1600,800)},w=(D-d>.05?.55:1)*(Sc||B.m==='bure'?.8:1);
+  if(ch>0||fl>0){b.save();b.globalAlpha=1;b.save();b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='destination-over';b.drawImage(enA,0,0);b.restore();b.globalCompositeOperation='screen';if(ch>0)q([[0,'255,150,64',.7],[.45,'190,84,40',.34],[1,'90,30,40',0]],w*ch*ch);if(fl>0)q([[0,'255,244,214',1],[.16,'255,214,140',.86],[.42,'240,140,66',.56],[.75,'170,74,50',.24],[1,'110,40,50',0]],w*fl);b.restore()}}
  /* 2. la tache de choc et ses fêlures, prises dans la matière */if(I&&!(Sc&&Sc.fel===0)){const r=(74+34*k)*(B.r||1)*(K.boule?.66:1)*(Sc?Sc.fel==null?.62:Sc.fel:1),u=ez(S01(d,0,.1)),z=1-S(d,.35,EN.fel);b.globalAlpha=cl(z*5);const N=22,et=(R,s)=>{const L=[];for(let i=0;i<N;i++){const q=i/N*TAU,m=R*(i%2?.62:1)*(.75+.5*H2(i,s));L.push([I[0]+Math.cos(q)*m,I[1]+Math.sin(q)*m])}return L};/* la lumière est dans le corps : elle rayonne sous la matière, les fêlures s'ouvrent autour, fines et creuses */const R2=r*(1.5+.5*u),gr=b.createRadialGradient(I[0],I[1],2,I[0],I[1],R2);const zb=z*(Sc?B.m==='bure'?.3:.42:1);const zc=zb*(B.m!=='bure'&&!Sc?.42:1);gr.addColorStop(0,`rgba(255,214,130,${.95*zc})`);gr.addColorStop(.3,`rgba(238,140,50,${.62*zc})`);gr.addColorStop(1,'rgba(150,60,30,0)');b.globalAlpha=1;b.fillStyle=gr;b.fillRect(I[0]-R2,I[1]-R2,2*R2,2*R2);/* l'étoffe ne se fêle pas comme la pierre : elle ne fait que laisser passer la lumière */if(B.m!=='bure'&&!Sc){CR=[I,r*1.9*(.5+.5*u),z]}}}
  b.setTransform(1,0,0,1,0,0);b.globalAlpha=1;b.globalCompositeOperation='destination-in';b.drawImage(enA,0,0);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(enB,0,0);c.restore();if(CR)creux6(c,...CR)};
 /* ce qui casse et vole derrière lui */

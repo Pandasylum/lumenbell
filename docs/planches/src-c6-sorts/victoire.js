@@ -17,7 +17,7 @@ const arrache6=(c,t,x0,x1,k,seed)=>{if(k<=.02)return;const g0=c.globalAlpha;for(
 /* il recule en labourant la dalle : deux sillons devant ses pieds, la poussière derrière ses talons ; g recul (négatif) */
 const recule6=(c,t,g,L)=>{if(g>-2)return;for(const [x,y] of [[-14,3],[24,8]]){ligne(c,[[HX+x+g,HYm+y],[HX+x+4,HYm+y+.6]],'rgba(6,3,14,.72)',3);ligne(c,[[HX+x+g,HYm+y+2],[HX+x+2,HYm+y+2.4]],T('pierre',.62,.5),1)}};
 /* ---- 3. l'entrée ---- de z (dernier appui) à b : le fleuve frappe au fond, puis sa queue quitte la garde et disparaît à son tour. À dessiner DANS la source */
-const entre=(c,t,jet,z,b,G,P,w)=>{if(t<z||t>=b)return;const n=b-z,q=S01(t,z+.42*n,.58*n),e=q*q,A=[lp(G[0],P[0],e),lp(G[1],P[1],e)],s=S01(t,z,.07);jet(c,t*1.25,A,P,w*(.75+.45*s)*(1-.45*e),{or:1,plein:1})};
+const entre=(c,t,jet,z,b,G,P,w)=>{if(t<z||t>=b)return;const n=b-z,q=S01(t,z+.42*n,.58*n),e=q*q,A=[lp(G[0],P[0],e),lp(G[1],P[1],e)],s=S01(t,z,.07);jet(c,t*1.25,A,P,w*(.75+.45*s)*(1-.45*e),{or:1,plein:1,queue:q})};
 /* ce que l'entrée arrache au bord : un éclat au choc, la lumière rejaillit autour de la source */
 const heurte=(c,P,d,k,seed)=>{if(d<0||d>.6)return;const f=1-d/.6;c.save();c.globalCompositeOperation='screen';lueur(c,P[0],P[1],230*k*f,.9*f,ORL);c.restore();if(d<.3){const e=1-d/.3;LB.fx.etoile(c,P[0],P[1],46*k*e,7,seed,'#fffaf0',.2);for(const [n,w,z,q] of [[9,6,1,0],[8,3.4,1.45,5],[5,8,.6,9]])LB.fx.lames(c,P[0],P[1],(34+110*z*ez(d/.2))*k,(80+110*z*ez(cl(d/.1)))*k,n,seed+q,w*k*e,OR3)}LB.fx.gerbe(c,P[0],P[1],d/.6,20,170*k,'#ffd58a',seed*7|0)};
 /* ---- 4. elle déborde ---- q 0 à 1 : la lumière gonfle, bat de plus en plus vite et sort par les fentes ; an : sens de l'ouverture */

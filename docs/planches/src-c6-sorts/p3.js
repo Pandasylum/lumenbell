@@ -32,7 +32,7 @@ const pics=(c,xa,xb,u,h,seed,d,o)=>{if(u<=0||d>=1)return;o=o||{};const n=o.n||17
 /* éclats qui sautent et retombent */
 
 /* lames d'air de la gueule ou de la griffe */
-const croc=(c,t,h,C,k,bas)=>{const u=S01(t,h-.1,.28);if(u<=0||u>=1)return;for(const s of [-1,1])for(let i=0;i<2;i++){const r=(58+i*18)*(k||1),a=lp(1.5,.2,ez(cl(u*1.6)));LB.fx.virgule(c,C[0]+34,C[1],r*1.5,r,PI+s*a,PI+s*(a+.9*(1-u)),(9-3*i)*(1-u),T('lum',i?.8:.4))}};
+const croc=(c,t,h,C,k,bas)=>{const u=S01(t,h-.1,.28);if(u<=0||u>=1)return;for(const s of [-1,1])for(let i=0;i<2;i++){const r=(58+i*18)*(k||1),a=lp(1.5,.2,ez(cl(u*1.6)));LB.fx.virgule(c,C[0]-14+i*12+r*1.5,C[1],r*1.5,r,PI+s*a,PI+s*(a+.9*(1-u)),(9-3*i)*(1-u),T('lum',i?.8:.4))}};
 /* ---- 1. la gueule ---- */
 const recule=(h,x,o)=>[[h,{}],[h+.14,{x:x+26,ro:.13,hx:-112,hy:-352,ha:.42,g:.95,a1:-.3,a2:-.24,q:-40,ny:30,fy:0,...o},'out'],[h+.6,{x:x+34,ro:.08,hx:-128,hy:-330,ha:.3,g:.7,a1:-.1,ny:0}],[h+1.3,{x,ro:-.03,hx:-190,hy:-222,ha:-.2,g:.35,a1:.1,a2:.05,q:16,fy:0}],[h+2.4,{...DR,x}]];
 const G1=[GARDE[0]+20,GARDE[1]-14];
@@ -97,7 +97,7 @@ const pBoit=()=>{const a=1.1,b=2.7,t0=3,tp=4.4,tr=4.55,c0=tr,h=5.7,C=BOULE_C,RO=
 const recM=(h,x,o)=>[[h,{}],[h+.12,{x:x+22,ro:.2,ra:.18,hx:-90,hy:-330,nx:150,ny:-260,f1:.02,f2:.05,cri:1,w:.3,de:0,...o},'out'],[h+.6,{x:x+28,ro:.14,hx:-100,hy:-300,ny:-230,cri:.7}],[h+1.3,{x:x+14,ro:-.2,ra:-.12,de:14,hx:-150,hy:-74,nx:84,ny:-60,f1:.7,f2:.7,cri:0,w:-.1}],[h+2.4,{...MR0,x}]];
 const {planSouffle,planLanterne,nuee,serie,bf,tient,jetFeu,GF}=POUSSE(null,{geoN,geoM,decB,bossN,bossM,recM,brisO,cristal});
 const G2=[GARDE[0]+16,GARDE[1]-12],bM={f:1.4};
-const griffeM=(c,t,h,C,rev)=>{const u=S01(t,h-.12,.3);if(u<=0||u>=1)return;for(let i=0;i<4;i++){const r=(92+i*22),a=(rev?-1:1)*(-1.9+2.3*ez(cl(u*1.5))),l=(rev?-1:1)*1.5*(1-u);LB.fx.virgule(c,C[0]+100,C[1]-6+i*5,r*1.3,r,-PI-a*.6-l,-PI-a*.6+.1,(13-1.6*i)*(1-u),T('lum',[.16,.42,.8,.42][i]))}};
+const griffeM=(c,t,h,C,rev)=>{const u=S01(t,h-.12,.3);if(u<=0||u>=1)return;for(let i=0;i<4;i++){const r=(92+i*22),a=(rev?-1:1)*(-1.9+2.3*ez(cl(u*1.5))),l=(rev?-1:1)*1.5*(1-u);LB.fx.virgule(c,C[0]-18+i*15+r*1.3,C[1]-6+i*5,r*1.3,r,-PI-a*.6-l,-PI-a*.6+.1,(13-1.6*i)*(1-u),T('lum',[.16,.42,.8,.42][i]))}};
 /* coup de la main lointaine (1) ou proche (2) : élan, frappe à T1 */
 const coup=(T1,x,m,o)=>m===1?[[T1-.42,{x:x+16,ro:.16,ra:.08,hx:-96,hy:-392,f1:.05,nx:120,ny:-110,w:.12,p1:0,l1:0,...o}],[T1-.15,{ro:.18,hx:-90,hy:-398}],[T1,{x:x-34,ro:-.3,ra:-.12,hx:-226,hy:-94,f1:.3,p1:-46,l1:0,w:-.1,de:10},'vif'],[T1+.22,{hx:-196,hy:-70,ro:-.28}]]:[[T1-.42,{x:x+6,ro:.12,ra:.06,nx:96,ny:-392,f2:.05,hx:-150,hy:-120,w:.12,de:0,...o}],[T1-.15,{ro:.14,nx:90,ny:-398}],/* le bras part par le dehors et passe sous le menton, jamais devant le visage */[T1-.075,{x:x-14,ro:-.08,nx:92,ny:-196,f2:.1},'in'],[T1,{x:x-46,ro:-.38,ra:-.1,nx:-206,ny:-104,f2:.3,p2:-40,w:-.1,de:12},'out'],[T1+.22,{nx:-176,ny:-76,ro:-.34}]];
 const abat=(TS,x)=>[/* la main proche repasse par le bas et le dehors avant de se lever */[TS-.84,{ro:-.14,nx:128,ny:-130,hx:-170,hy:-150}],[TS-.55,{x:x+4,ro:.12,ra:.1,hx:-70,hy:-404,nx:110,ny:-404,f1:.1,f2:.1,de:0,w:.35,cri:1,p1:-20,p2:0}],[TS-.18,{ro:.15,hx:-66,hy:-412,nx:104,ny:-412}],[TS,{x:x-26,ro:-.42,ra:-.1,hx:-196,hy:-14,nx:-90,ny:-10,f1:.6,f2:.6,de:26,w:-.2,cri:.2},'vif'],[TS+.35,{ro:-.4,de:24}]];
