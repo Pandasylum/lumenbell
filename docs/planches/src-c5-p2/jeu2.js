@@ -17,7 +17,7 @@ const plP=x0=>vise({x:x0+6,rot:-.1,dy:10,ba:.16,pg:150,gx:64,gy:-150,n1:104,n2:1
 /* ---- ouverture ---- to : départ de la riposte vers le vieil homme ; il lâche tout, plante sa barre, tourne le dos et le couvre ; ts : l'appui ; hit : le coup dans son dos */
 /* double (Difficile) : l'armure se referme sous le premier coup et cède ailleurs, un second appui l'achève */
 const ouvG=(to,o)=>{const R=ouv(to,Object.assign({av:.34},o)),h=R.hit;R.gu=R.manque?R.ts+2.4:h+(R.gros?3.15:2.7);if(R.double){R.op2=h+.6;R.ts2=R.op2+.28;R.hit2=R.ts2+.17;R.gu=R.hit2+2.7}return R};
-const COU={u:1,x:738,dy:26,rot:.4,tx:6,ty:10,tr:.3,prise:0,deux:0,fd:0,nx:176,ny:-250,na:.35,nf:.5,ne:.4,n1:112,n2:118,ns:.9,fx:196,fy:-150,fa:-.75,ff:.45,fe:.45,f1:112,f2:118,fs:1,ec:0,ax:6,by:0,oeil:0};
+const COU={u:1,ay:0,ar:0,bx:0,br:0,x:738,dy:26,rot:.4,tx:6,ty:10,tr:.3,prise:0,deux:0,fd:0,nx:176,ny:-250,na:.35,nf:.5,ne:.4,n1:112,n2:118,ns:.9,fx:196,fy:-150,fa:-.75,ff:.45,fe:.45,f1:112,f2:118,fs:1,ec:0,ax:6,by:0,oeil:0};
 const clesG=(O,x0,fin)=>{const pl=plP(x0),h=O.gros?1.5:1.05,K=[[O.to+.02,{}],[O.to+.2,E5(pl,{gy:pl.gy-26,rot:-.02,tr:.12})],[O.to+.33,E5(pl,{tr:.2}),'vif'],[O.to+.46,{prise:0,nx:70,ny:-200,u:.12,x:x0+30,tr:.24}],[O.to+.68,{u:.55,x:x0+96,rot:.1,dy:18,nx:-20,ny:-170,ns:0,n1:110,n2:112,fx:20,fy:-150,na:0,nf:.4,oeil:0,tr:.1}],[O.tc-.02,E5(COU,{rot:.32,dy:18})],[O.tc+.1,E5(COU,{rot:.46,dy:34})],[(O.manque?O.ts+.4:O.hit)-.02,E5(COU)]];
   const ret=(t)=>[[t,{u:.96}],[t+.24,{u:.52,x:x0+108,rot:.06,dy:14,nx:30,ny:-160,ns:0,fx:-10,fy:-150,tr:.02,tx:0,ty:0}],[t+.68,{u:.05,x:x0+34,rot:-.06,dy:10,nx:80,ny:-190,ns:-1,fx:-130,fy:-160,tr:-.06}],[t+.84,E5(pl,{oeil:1})],[t+1.05,E5(pl,{rot:-.16,dy:14})],[t+1.6,RG({x:x0})]];
   if(O.manque)K.push(...ret(O.ts+.75));else{if(O.double){K.push([O.hit+.08,E5(COU,{x:750,rot:.24,dy:16,tr:.06,ty:-4}),'out'],[O.hit+.36,E5(COU,{x:750,rot:.46,dy:36,tr:.36,ax:-8,by:-10})],[O.hit2-.02,E5(COU,{x:748,rot:.44,dy:34,tr:.32,by:-14})]);O=Object.assign({},O,{hit:O.hit2})}K.push([O.hit+.09,E5(COU,{x:756,rot:.12,dy:10,tr:-.1,ty:-6,tx:-10,ax:-4,nf:.05,ff:.05}),'out'],[O.hit+.42,E5(COU,{x:764,rot:.56,dy:46,tr:.42,ty:20})],[O.hit+h,E5(COU,{x:760,rot:.5,dy:40,tr:.36,ty:16})],...(fin||ret(O.hit+h)))}
@@ -73,7 +73,7 @@ function rendre2(c,p,t,amb){pretG(p);
   const V=c=>{if(p.vieux)p.vieux(c,t,X,amb);else{const r=o?cloche(t,o.to+.1,o.to+.5,(o.manque?o.ts:o.hit)+1.8):0;vieux(c,amb,{re:r,tr:.1*r})}},dv=P.u>.45||p.vieuxDevant&&p.vieuxDevant(t);
   if(Pc)contre5(c,t,o,X,ouG(X.G,o),'fond');if(!dv)V(c);
   /* ses pas : la semelle reste dans la cendre */c.save();c.globalAlpha*=jr;if(!p.sansG)traces(c,t,pasG(p));traces(c,t,pasV(p));c.restore();
-  /* la poussière de chaque pas */if(!p.sansG)(X.corps=c=>GT.draw(c,P,amb,{pieds:P.pieds,barre:B,bl,it:CHOCS.on&&p.tient?p.tient(t):null,elan:0,milieu:dv?V:0,cendre:p.cendre,barreFond:p.barreFond}))(c);if(Pc)contre5(c,t,o,X,ouG(X.G,o),'habit');
+  /* la poussière de chaque pas */if(!p.sansG)(X.corps=c=>GT.draw(c,P,amb,{pieds:P.pieds,barre:B,bl,it:CHOCS.on&&p.tient?p.tient(t):null,elan:0,sousMain:dv?V:0,cendre:p.cendre,barreFond:p.barreFond}))(c);if(Pc)contre5(c,t,o,X,ouG(X.G,o),'habit');
   if(!p.sansG)for(const q of p.f.pas){const d=t-q.t;if(d>0&&d<1)CD.bouffee(c,q.x-10,HY+9-(p.marches?p.marches(q.x):0),d,(q.k>1?120:62),(q.k>1?44:20),(q.t*10|0)%90,{dur:q.k>1?1:.7,n:q.k>1?20:8})}
   if(p.mil)p.mil(c,t,X);if(p.sansV!==1)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet)CD.choc(c,...(b.p||GARDE),t-b.t,b.f||1.2,b.t|0);

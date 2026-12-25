@@ -257,7 +257,7 @@ function draw(c,P,t,o){o=o||{};IT=o.it||{};COU=o.cou?1:0;const bl=o.bl||0,k=o.k|
   if(P.bd>.5&&!o.sansBarre)barre(c,P,t,G,o);
   G.t=t;jambes(c,P,G,F,k,bl);
   c.save();if(P.ro)pencher(c,P.ro,P.ap);c.translate(0,-172);c.scale(1,1-.4*P.bas);c.translate(0,172);if(fi<80)en(0,Math.max(.72,cosD(ev)),()=>pose(c,q.bas));if(fi>60)fond(S(fi,60,78),()=>en(0,lp(.8,1,S(fi,80,150)),()=>pose(c,Q.basDos)));c.restore();
-  /* devant le buste seulement si la main y est : un bras tendu vers le dehors sort de sous l'épaulière */const dv=P.fd&&(P.ap!==1||G.H2[0]>G.S2[0]-34)||/* la barre levée à deux mains passe devant le heaume : la main qui la tient aussi, jamais derrière */(P.deux>.5||P.fd>.5)&&P.ap===1&&G.ev<.3&&(()=>{const T=G.R([-56+P.tx,-306+P.ty]);return Math.abs(G.H2[0]-T[0])<78&&G.H2[1]-T[1]>-96&&G.H2[1]-T[1]<70})();
+  /* devant le buste seulement si la main y est : un bras tendu vers le dehors sort de sous l'épaulière */const dv=o.sousMain||P.fd&&(P.ap!==1||G.H2[0]>G.S2[0]-34)||/* la barre levée à deux mains passe devant le heaume : la main qui la tient aussi, jamais derrière */(P.deux>.5||P.fd>.5)&&P.ap===1&&G.ev<.3&&(()=>{const T=G.R([-56+P.tx,-306+P.ty]);return Math.abs(G.H2[0]-T[0])<78&&G.H2[1]-T[1]>-96&&G.H2[1]-T[1]<70})();
   const barD=!avG&&(P.prise>.5&&!o.barre||o.barreFond===1);if(!avG){if(barD&&!o.sansBarre)barre(c,P,t,G,o);DZ.hautBras(c,G.S1,G.E1,.38,1);brasP(c,P,t,G,k)}
   if(!avD){DZ.hautBras(c,G.S2,G.E2,k?.31:.36,1);if(!dv)brasL(c,P,t,G,k)}
   if(o.milieu){c.restore();o.milieu(c,G);entrer(c,P,G)}
@@ -277,6 +277,7 @@ function draw(c,P,t,o){o=o||{};IT=o.it||{};COU=o.cou?1:0;const bl=o.bl||0,k=o.k|
   if(fi<75)EPD(c,P,G,q,bl,e);if(fi<88)H(()=>fond(1-S(fi,58,88),()=>en(-36*dSn,Math.max(.5,cosD(ev)),()=>D(c,DZ.Q[k].col,0,b))));if(devant)tete();
   if(dos&&bl>1)for(const [x,y,w,s] of [[-6,-214,17,1],[30,-218,11,2],[-34,-220,9,3]]){const p=G.R([x,y]);coule(c,t,p[0],p[1],Math.min(190,sol(p[1])),w,s,1)}
   if(capeAv)Cape();
+  /* celui qu'il tient contre lui : devant le corps, derrière le seul avant-bras qui l'entoure. Rien d'autre ne le cache */if(o.sousMain){c.restore();o.sousMain(c,G);entrer(c,P,G)}
   if(dv&&!avD)brasL(c,P,t,G,k);
   if(avG){DZ.hautBras(c,G.S1,G.E1,k?.41:.52,0);EPG(c,P,G,q,bl,e,t)}if(avD){DZ.hautBras(c,G.S2,G.E2,.5,0);EPD(c,P,G,q,bl,e)}
   if(bl>0){const w=G.ev,p=G.R([lp(118,-120,w)+P.bx,-284+P.by]);coule(c,t,p[0],p[1],Math.min(210,sol(p[1])),13,7,1)}
@@ -298,4 +299,6 @@ function marche(f,len,o){o=o||{};const DT=1/120,N=Math.ceil((len+.6)/DT),L=[],pa
 const COUPE={capDos:CAPD,ep:[...EC,[110,0],[110,-140],[-22,-140]],ep2:[[-3,-140],[-3,-72],[-7,-63],[2,-57],[1,-39],[9,-35],[14,-24],[29,-19],[31,-8],[37,-9],[44,-3],[60,-7],[92,-4],[110,-10],[110,-140]].map(q=>[-q[0],q[1]]),front:[[-24,-140],[-22,-108],[-15,-99],[-23,-91],[-11,-84],[-17,-74],[-6,-68],[-13,-58],[-26,-62],[-31,-54],[-43,-58],[-49,-52],[-80,-58],[-90,-140]],capuche:[[100,-165],[100,-104],[84,-112],[74,-100],[66,-116],[54,-106],[48,-122],[34,-114],[30,-165]],
   plastron:[...BH,[104,-240],...BB.slice().reverse(),[26,-246]],plastron2:[...GH,[-104,-240],...GB.slice().reverse(),[-26,-246]],face:[[-20,-93],[-14,-80],[-22,-70],[-13,-60],[-20,-50],[-11,-44],[-18,-33],[-12,-24],[-23,-16],[-17,-4],[-28,6],[8,28],[4,16],[14,8],[10,-4],[18,-14],[13,-26],[20,-36],[13,-46],[17,-58],[8,-68],[12,-78],[3,-90]]};
 COUPE.hanche=[...HA5,[-12,-122],[-26,-104],[-24,-88],[-100,-84],[-100,-140]];
-return{cubi:()=>Q.cubi||(Q.cubi=cubi()),COUPE,tranche,init,geo,draw,marche,poing,PG,REPOS,Q,bless}})();
+/* sa main par-dessus une épaule : le bras est déjà passé derrière celui qu'il tient, ici seuls les doigts, qui retombent devant. a : ce qu'on en voit */
+const agrippe=(c,P,t,bl,a)=>{if(a<=0)return;if(bl)P=Object.assign({},P,{fy:P.fy+(bl>1&&!P.deux?4:0),by:P.by+7,br:P.br+.06});const G=geo(P,t),A=an(G.E2,G.H2),v=lp(.42,.54,G.ev),m=A+P.fa;c.save();c.globalAlpha*=a;entrer(c,P,G);c.fillStyle='rgba(4,4,8,.3)';c.beginPath();c.ellipse(G.H2[0]+Math.cos(m)*34+6,G.H2[1]+Math.sin(m)*34+3,40,24,m,0,TAU);c.fill();DZ.mainLibre(c,G.H2[0]+Math.cos(A)*8,G.H2[1]+Math.sin(A)*8,m,-1,v+.08,{t,f:P.ff,e:P.fe,k:0});DZ.poignet(c,...G.H2,A+P.fa/2,v+.04);c.restore()};
+return{agrippe,cubi:()=>Q.cubi||(Q.cubi=cubi()),COUPE,tranche,init,geo,draw,marche,poing,PG,REPOS,Q,bless}})();
