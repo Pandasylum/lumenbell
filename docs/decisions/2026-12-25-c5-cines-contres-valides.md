@@ -6,6 +6,6 @@ Kevin, 25 déc., 12 h 33 UTC : planches de sorts validées (« Oui, tout le C5 �
 - Passage : le vieil homme tombe sur le dos, tête vers le lit ; le géant l'y porte, puis pose sa lanterne au pied du lit.
 - L'Argenté garde ses blessures de la phase I jusque dans le lit, verre fêlé compris.
 - Le décor abîmé reste, outro comprise : pilier abattu, dalles brûlées, chambre éventrée.
-- Durées : passage 26 s (+3,1), fin III 25,2 s (+1,6) ; fins I et II inchangées. Musique de la fin III à recaler.
+- Durées : passage 26 s (+3,1), fin III 25,2 s (+1,6) ; fins I et II inchangées. Musique de la fin III recalée sur ces temps.
 
 Rendu de ces scènes : en attente de l'avis de Kevin.
