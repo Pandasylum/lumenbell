@@ -5,7 +5,7 @@
  RON=[0,1,2].map(k=>{const P=[];for(let i=0;i<=N;i++){const x=-92+i*PA,v=(x-480)/480;P.push([x,[50,38,74][k]+[46,62,34][k]*v*v+Math.sin(x*.0125+k*2.1)*[20,24,20][k]+Math.sin(x*.029+k*1.3)*6,EP[k]*(.72+.3*Math.sin(x*.017+k*2)**2+.14*Math.sin(x*.05+k))])}return P}),
  NO=RON.map(P=>P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[-(b[1]-a[1])/l,(b[0]-a[0])/l]})),
  /* où elles rompent, et quand chaque morceau lâche */
- CO=RON.map((_,k)=>{const C=[0];while(C[C.length-1]<N-13)C.push(C[C.length-1]+8+Math.floor(7*HZ(C.length,k+31)));C[C.length-1]=N;return C.slice(1).map((b,n)=>({a:C[n],b,t:1.32+.34*HZ(n,k+17)+.05*k,r:(HZ(n,k+23)-.5)*3.4}))}),
+ CO=RON.map((_,k)=>{const C=[0];while(C[C.length-1]<N-13)C.push(C[C.length-1]+8+Math.floor(7*HZ(C.length,k+31)));C[C.length-1]=N;return C.slice(1).map((b,n)=>({a:C[n],b,t:1.3+.32*((n*5+k*3)%8+.5*HZ(n,k+17))/8+.02*k,/* il cède par un bout, l'autre tient un instant */g:(n+k)%2?1:-1,r:1.7+1.5*HZ(n,k+23)}))}),
  EPI=RON.map((_,k)=>{const E=[];for(let i=3;i<N-2;i+=4+Math.floor(5*HZ(i,k+3)))E.push([i,HZ(i,k+9)>.45?1:-1,.7+.8*HZ(i,k+12),HZ(i,k+15)>.5?1:-1]);return E}),
  bas=(u,k)=>-190*(1-sm(w(u,.02+.07*k,.46+.08*k)))+5*Math.sin(u*9+k*2)*Math.exp(-Math.max(0,u-.5)*3)*w(u,.4,.55),
  at=(k,i,m)=>{const p=RON[k][i],n=NO[k][i],h=p[2]/2*m;return[p[0]+n[0]*h,p[1]+n[1]*h]},
@@ -26,12 +26,13 @@ CFK.voute=(c,u,t,{T,feu,braises})=>{if(u<0||u>2.75)return;const q=w(u,T.voute[0]
    fl=(a,b,z)=>{const F=[];for(let i=a+(a%2);i<=b;i+=2){const a_=f(i)*z;if(a_<.04)continue;const p=P[i],r=Math.max(0,Math.sin(p[0]*.013+k*2.2)*.6+.6*HZ(i,k+8));F.push([p[0]+(HZ(i,k+5)-.5)*18,p[1]+6,(18+15*HZ(i,k))*(.5+.6*r)*(.35+.65*a_),(20+92*r+12*Math.sin(t*13+i*2+k))*a_,i*1.7+k])}if(F.length)feu(c,F,t)};
   if(u<CO[k].reduce((m,s)=>Math.min(m,s.t),9)){c.save();c.translate(0,dy);fl(0,N,1);ronce(c,k,0,N,1,f);c.restore();return}
   /* brûlée à cœur, elle rompt et tombe morceau par morceau, en se consumant ; à gauche, elle n'atteint jamais le Veilleur */
-  CO[k].forEach((s,n)=>{const d=u-s.t,m=P[(s.a+s.b)>>1],vie=m[0]<360?.34:.62,g=d<0?0:cl(d/vie),z=1-sm(w(g,.45,1)),l=(s.b-s.a)/2*(1-z)*.85,a=Math.round(s.a+l),b=Math.round(s.b-l);/* le feu le mange aussi par les bouts */if(g>=1||b-a<2)return;c.save();if(d>0){c.translate(m[0]+(HZ(n,k+27)-.5)*60*d,m[1]+40*d+820*d*d);c.rotate(s.r*d*(1+d));c.translate(-m[0],-m[1])}fl(a,b,(1+.5*g)*z);ronce(c,k,a,b,Math.max(.3,z),f,n>0,n<CO[k].length-1);c.restore();
-   if(d>0)braises(c,m[0],m[1]+820*d*d*.8,d,9,120,k*31+n*7+3,-1.57,2.8,.8)})});
+  CO[k].forEach((s,n)=>{const d=u-s.t,m=P[(s.a+s.b)>>1],vie=m[0]<360?.34:.62,g=d<0?0:cl(d/vie),z=1-sm(w(g,.45,1)),l=(s.b-s.a)/2*(1-z)*.85,a=Math.round(s.a+l),b=Math.round(s.b-l);/* le feu le mange aussi par les bouts */if(g>=1||b-a<2)return;c.save();if(d>0){const p=P[s.g>0?s.a:s.b],e=Math.max(0,d-.07);c.translate(p[0]+(HZ(n,k+27)-.5)*70*e,p[1]+60*e+1250*e*e);c.rotate(s.g*s.r*(d*d*5/(1+d*3.2)));c.translate(-p[0],-p[1])}fl(a,b,(1+.5*g)*z);ronce(c,k,a,b,Math.max(.3,z),f,n>0,n<CO[k].length-1);c.restore();
+   if(d>0)braises(c,m[0],m[1]+1000*d*d,d,9,120,k*31+n*7+3,-1.57,2.8,.8)})});
  /* au front, des tisons sautent ; puis il en pleut */if(q>0&&q<1)for(const s of[-1,1])braises(c,X0+s*R,60,(t*2.6+(s>0?.2:0))%.45,14,120,s*7+9,-1.57,3.4,.5);
  if(k0>0){c.save();c.fillStyle='#ffb84a';for(let i=0;i<40;i++){const v=(t*(.55+.5*HZ(i,2))+HZ(i,1))%1,x=X0+(HZ(i,6)-.5)*2*Math.min(R,575)+Math.sin(t*4+i)*9,y=60+v*410,z=(1.4+2.6*HZ(i,4))*(1-v);c.globalAlpha=k0;c.beginPath();c.moveTo(x,y-z*4);c.lineTo(x+z,y);c.lineTo(x,y+z*1.4);c.lineTo(x-z,y);c.fill()}c.restore()}};
 /* la ronce qui pend : le feu la prend de la pointe à la racine, puis elle rompt et tombe en morceaux (elle s'effaçait). i/n = place dans la ronce, 0 à la racine */
-CFK.pend={feu:s=>{const e=w(CFK.vr,.24,.8),q=e*e*(1.6-.6*e);return cl((q-.34-.66*(1-s))*7)},
- bout:(X,s,x,y,fn)=>{const v=CFK.vr,h=1.42+.4*(1-s)+.08*Math.sin(s*40),d=v-h;if(d<=0)return fn(1);const z=1-sm(w(d,.25,.6));if(z<=0)return;X.save();X.translate(x,y+30*d+900*d*d);X.rotate(3*d*Math.sin(s*23));X.scale(z,z);X.translate(-x,-y);fn(z);X.restore()}};
+CFK.pend={/* le bois noircit une fois brûlé */noir:X=>{const q=sm(w(CFK.vr,.95,1.35));if(q>0)X.filter='brightness('+(1-.5*q)+') saturate('+(1-.35*q)+')'},feu:s=>{const e=w(CFK.vr,.24,.8),q=e*e*(1.6-.6*e);return cl((q-.34-.66*(1-s))*7)},
+ rompt:s=>1.3+.2*(1-s)+.05*Math.sin(s*40),
+ bout:(X,s,x,y,fn)=>{const d=CFK.vr-CFK.pend.rompt(s);if(d<=0)return fn(1);const z=1-sm(w(d,.16,.42));if(z<=0)return;X.save();X.translate(x,y+30*d+1250*d*d);X.rotate(3*d*Math.sin(s*23));X.scale(z,z);X.translate(-x,-y);fn(z);X.restore()}};
 /* le gros bout d'un tronc tombé de la voûte : rompu, en échardes, jamais coupé net */
 CFK.bout=(c,P,g,i)=>{const a=Math.atan2(P[1][1]-P[0][1],P[1][0]-P[0][0]),h=g*.6;c.save();c.translate(P[0][0],P[0][1]);c.rotate(a);const D=[];for(let j=0;j<=7;j++)D.push([-(j%2?.35+.75*HZ(j,i+3):.08*HZ(j,i))*g,lp(-h,h,j/7)]);for(const[k,col]of[[1,'#170d07'],[.62,'#8a3a16'],[.3,'#ffb04a']]){c.fillStyle=col;c.beginPath();c.moveTo(3,-h*(.4+.6*k));D.forEach(p=>c.lineTo(p[0]*k,p[1]*(.4+.6*k)));c.lineTo(3,h*(.4+.6*k));c.closePath();c.fill()}c.restore()}}

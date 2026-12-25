@@ -39,9 +39,9 @@
 ("n:i%2?[]:[[.52,.2]]})","n:i%2?[]:[[.52,.2]]},arbre)"),
 ("yield*paintTower(q);yield;","yield*paintTower(q);D3_().tour(q);yield;"),
 # la ronce qui pend : elle s'embrase quand le feu la touche, de la pointe à la racine, puis tombe en morceaux
-("  if(!i){drawCoil(g,t,bu,gone);","  if(!i){if(CFK.on)CFK.vr=v;drawCoil(g,t,bu,CFK.on&&v>=0?RGp(v,1.75,1.95):gone);"),
-("const C=P1.rage1.coil,burn=bu>1?1:bu,k=Math.min(1,g*2.2);X.save();X.globalAlpha*=1-gone;\n  CTN.voute(t,k,burn);","const F_=CFK.on&&CFK.vr>=0,C=P1.rage1.coil,burn=F_?CFK.pend.feu(1):bu>1?1:bu,k=Math.min(1,g*2.2);X.save();X.save();X.globalAlpha*=1-gone;\n  CTN.voute(t,k,F_?CFK.pend.feu(0):burn);X.restore();if(!F_)X.globalAlpha*=1-gone;"),
-("const out=()=>{if(cur.length>1)vineS(cur.map(q=>[q[0],q[1]]),wd(cur[0][4]),wd(cur[cur.length-1][4]),front,burn,front);cur=[]};","const out=()=>{if(cur.length>1){const K_=cur,m=K_[K_.length>>1],s=m[4]/n,go=()=>vineS(K_.map(q=>[q[0],q[1]]),wd(K_[0][4]),wd(K_[K_.length-1][4]),front,F_?CFK.pend.feu(s):burn,front);F_?CFK.pend.bout(X,s,m[0],m[1],go):go()}cur=[]};"),
+("  if(!i){drawCoil(g,t,bu,gone);","  if(!i){if(CFK.on)CFK.vr=v;drawCoil(g,t,bu,CFK.on&&v>=0?RGp(v,1.3,1.42):gone);"),
+("const C=P1.rage1.coil,burn=bu>1?1:bu,k=Math.min(1,g*2.2);X.save();X.globalAlpha*=1-gone;\n  CTN.voute(t,k,burn);","const F_=CFK.on&&CFK.vr>=0,C=P1.rage1.coil,burn=F_?CFK.pend.feu(1):bu>1?1:bu,k=Math.min(1,g*2.2);X.save();X.save();X.globalAlpha*=1-gone;\n  if(F_)CFK.pend.noir(X);CTN.voute(t,k,F_?CFK.pend.feu(0):burn);X.restore();if(!F_)X.globalAlpha*=1-gone;"),
+("const out=()=>{if(cur.length>1)vineS(cur.map(q=>[q[0],q[1]]),wd(cur[0][4]),wd(cur[cur.length-1][4]),front,burn,front);cur=[]};","const out=()=>{if(cur.length>1){const K_=cur,m=K_[K_.length>>1],s=m[4]/n,go=()=>{const Q=K_.map(q=>[q[0],q[1]]),g0=wd(K_[0][4]),g1=wd(K_[K_.length-1][4]);if(F_&&CFK.vr>1)flammeA(X,m[0],m[1]+4,g0*.8,26+12*Math.sin(t*15+m[4]),4*Math.sin(t*7+m[4]),t*13+m[4],.95);X.save();if(F_)CFK.pend.noir(X);vineS(Q,g0,g1,front,F_?CFK.pend.feu(s):burn,front);X.restore();if(F_&&CFK.vr>CFK.pend.rompt(s)){CFK.bout(X,Q,g0*.8,m[4]);CFK.bout(X,Q.slice().reverse(),g1*.8,m[4]+3)}};F_?CFK.pend.bout(X,s,m[0],m[1],go):go()}cur=[]};"),
 ("const Hd=S[0][n],tip=","if(F_&&CFK.vr>1.42){X.restore();return}const Hd=S[0][n],tip="),
 ("if(!p||p[2]<0)continue;const sd=i%2?1:-1;","if(!p||p[2]<0)continue;const burn=F_?CFK.pend.feu(s):bu>1?1:bu;const sd=i%2?1:-1;"),
 ("VOUTE[n].forEach(([x,y,rx,ry],i)=>touffe(","VOUTE[n].forEach(([x,y,rx,ry],i)=>D3_().feuil(n)([x])&&touffe("),
