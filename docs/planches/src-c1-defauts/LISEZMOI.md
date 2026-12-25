@@ -6,4 +6,4 @@ Planche : `docs/planches/c1-defauts.html`. Construite par `python3 build.py ../c
 - `casse.js` : la cassure du sol (méthode de `EL.fente`, `src-contres-rages/elements.js`) ; `saut.js`, `fissures.js`, `lave.js`, `premier.js` (lave du lac, gerbes, coulures, flocons : portés par la caméra), `tour.js`, `intro.js` : les onze scènes.
 - `outils.js`, `barre.js` : repris de `src-c1-spectacle/` ; `page1.js` : lien avec la page.
 
-Au codage : `casse.js` va dans `shared/` (utile aux autres chapitres, à noter dans `DEMANDES.md`), le reste ne touche que le C1. Aucun timing ne change.
+Codée le 25 décembre (`docs/decisions/2026-12-25-c1-defauts.md`) : les textes d'`accroches.py` n'existent plus dans le jeu, la planche construite reste la référence et ne se reconstruit plus.

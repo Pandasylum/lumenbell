@@ -5,24 +5,34 @@ const MARQUES_T={pont:.98,fond:.45};   /* du cri de rage au choc (s) */
 const MARQUES=(()=>{const {ez,cl,lerp,sin,cos,TAU,heurt}=DEF,rn=s=>k3rnd(s),HZ=LB.grands.HZ,P=BRD.outils,{poly,FY,NY}=P,CX=BX-24,TC=.62;   /* TC : le pan de voûte touche la lave (s après le choc) */
 const etat=S=>S&&S.marque?S.marque.n-(S.time<S.marque.t0?1:0):0;
 /* une rage commence : palier = les PV du boss, qui ne comptent qu'une fois */
-function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.vus.includes(palier)||m.n>1)return;m.vus.push(palier);m.n++;m.t0=S.time+d;if(S===G)cuit(m.n)}
+function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.vus.includes(palier)||m.n>1)return;m.vus.push(palier);m.n++;m.t0=S.time+d;if(S===G){cuit(m.n);braises(m.n)}}
 /* le pont abîmé, un calque par état ; celui d'avant est rendu dès que le suivant paraît */
-const CUIT={};LB.mem.set('c1-marques',{uses:['p1'],free:()=>{for(const n in CUIT){LB.mem.zero(CUIT[n]);delete CUIT[n]}}});
-const cuit=n=>{LB.mem.use('c1-marques');return CUIT[n]&&CUIT[n].width?CUIT[n]:(CUIT[n]=LB.ailes.layer(W,H,c=>{c.drawImage(pBridge(),0,0,W,H);abime(c,n)},P.LAYER))};
-function pont(){const n=etat(G);if(!n)return pBridge();if(n>1&&CUIT[1]){LB.mem.zero(CUIT[1]);delete CUIT[1]}return cuit(n)}
+const CUIT={};let braise=null;const neuf=()=>{for(const n in CUIT){LB.mem.zero(CUIT[n]);delete CUIT[n]}if(braise){LB.mem.zero(braise.o);LB.mem.zero(braise.f);braise=null}};LB.mem.set('c1-marques',{uses:['p1'],free:neuf});
+/* le pont et les traces de ses chocs (27-casse.js) : la boule de l'entrée ; le trou de l'intro, si elle vient d'être vue */
+const traces=c=>{if(G&&G.suite)TRACES.pose(c,'intro');TRACES.pose(c,'e1')};
+const cuit=n=>{LB.mem.use('c1-marques');const s=!!(G&&G.suite);if(CUIT[n]&&CUIT[n].suite!==s)neuf();if(!CUIT[n]||!CUIT[n].width)(CUIT[n]=LB.ailes.layer(W,H,c=>{c.drawImage(pBridge(),0,0,W,H);traces(c);abime(c,n);TRACES.pose(c,'r'+n)},P.LAYER)).suite=s;return CUIT[n]};
+/* le sol du combat : pont neuf et ses traces, ou pont abîmé, tout cuit */
+function pont(c){const n=etat(G);if(!n){c.drawImage(pBridge(),0,0,W,H);traces(c);return}if(n>1&&CUIT[1]){LB.mem.zero(CUIT[1]);delete CUIT[1]}c.drawImage(cuit(n),0,0,W,H)}
+/* la braise de la rage : au fond des joints ouverts et des fentes, entre les dalles déjà cassées ; un calque à part et sa lueur, qui s'éteignent */
+const feuJoint=(k,i)=>k>.55?(i%3?'#ff962f':'#f47a22'):k>.25?'#ee6a1f':'#b83c16';
+const braises=n=>{LB.mem.use('c1-marques');if(braise&&braise.n===n)return braise;const d=TRACES.m('r'+n),b=CASSE.calque(...CASSE.etendue(d),LB.ailes.k(pBridge()),c=>{sol(c,n,feuJoint);CASSE.sol(c,d,1,.8)}),f=LB.mem.watch(document.createElement('canvas'));f.width=Math.max(1,b.o.width>>3);f.height=Math.max(1,b.o.height>>3);const x=f.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b.o,0,0,f.width,f.height);return braise={...b,f,n}};
+function rougit(c){for(const n of [1,2]){const u=depuis(G,n);if(u<0||u>3.4)continue;const k=(1-ez((u-.5)/2.7))*ez(u/.06)*(.9+(reduce?0:.1*sin(u*11)));if(k<=.01)continue;const b=braises(n);c.save();c.globalAlpha=k;CASSE.pose(c,b);c.globalCompositeOperation='lighter';c.globalAlpha=.26*k;CASSE.pose(c,{...b,o:b.f});c.restore()}}
 const lit=(c,q,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.beginPath();q.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.stroke()};
 const TOMBE={1:[506],2:[506,568,630,692,754]},BRE={1:[],2:[[520,642]]};
 const gravat=(c,x,y,s,sd)=>{c.fillStyle='rgba(14,6,24,.5)';c.beginPath();c.ellipse(x+2*s,y+1,11*s,2.4*s,0,0,TAU);c.fill();const w=8*s,h=(6+3*HZ(sd,1))*s,k=2*s;poly(c,[[x-w,y],[x-w+k,y-h],[x+w*.6,y-h-1],[x+w*.7,y]],'#3a2645');poly(c,[[x+w*.7,y],[x+w*.6,y-h-1],[x+w+2*s,y-h*.7],[x+w+3*s,y-1]],'#6d4a62');poly(c,[[x-w+k,y-h],[x-w+k+4*s,y-h-3*s],[x+w*.8,y-h-3.2*s],[x+w+2*s,y-h*.7],[x+w*.6,y-h-1]],'#a87a7e')};
-function sol(c,n){const R=n>1?285:175;c.save();c.beginPath();c.rect(LB.ailes.XL,FY+4,LB.ailes.XR-LB.ailes.XL,NY-FY-4);c.clip();
+/* fe : teinte du fond des joints ; donnée, on ne garde que lui, les dalles sont évidées */
+function sol(c,n,fe){const R=n>1?285:175;c.save();c.beginPath();c.rect(LB.ailes.XL,FY+4,LB.ailes.XR-LB.ailes.XL,NY-FY-4);c.clip();
  /* la lune passe maintenant par la brèche et se pose sur les dalles */
- if(n>1){const pj=(x,y)=>P.LU[0]+(x-P.LU[0])*(y-250)/(FY-250);poly(c,[[524,FY+4],[638,FY+4],[pj(638,NY),NY],[pj(524,NY),NY]],'rgba(255,214,184,.17)')}
+ if(n>1&&!fe){const pj=(x,y)=>P.LU[0]+(x-P.LU[0])*(y-250)/(FY-250);poly(c,[[524,FY+4],[638,FY+4],[pj(638,NY),NY],[pj(524,NY),NY]],'rgba(255,214,184,.17)')}
  let i=0;P.dalles((q,m,y)=>{i++;const d=Math.hypot((m-CX)/R,(y-412)/(R*.2))+.3*(HZ(i,2)-.5);if(d>1)return;const k=1-d,h=HZ(i,3),ro=(HZ(i,4)-.5)*(.05+.18*k),dy=(HZ(i,5)-.55)*(2+10*k),z=1-.13*k-.07*h,l=Math.max(0,1-Math.abs(m-P.LU[0])/330);
-  poly(c,[[q[0][0]-1.4,q[0][1]-1.4],[q[1][0]+1.4,q[1][1]-1.4],[q[2][0]+2,q[2][1]+1.6],[q[3][0]-2,q[3][1]+1.6]],'#150a1c');
-  if(h<.1+.2*k){for(let g=0;g<7;g++){const x=lerp(q[0][0]+5,q[1][0]-5,HZ(i,20+g)),Y=lerp(q[0][1]+3,q[2][1]-1,HZ(i,30+g)),s=3+5*HZ(i,40+g);poly(c,[[x-s,Y],[x-s*.3,Y-s*.5],[x+s*.8,Y-s*.4],[x+s,Y+s*.1],[x,Y+s*.3]],['#6d4a62','#8d6472','#4a3050'][g%3])}return}
+  poly(c,[[q[0][0]-1.4,q[0][1]-1.4],[q[1][0]+1.4,q[1][1]-1.4],[q[2][0]+2,q[2][1]+1.6],[q[3][0]-2,q[3][1]+1.6]],fe?fe(k,i):'#150a1c');if(fe)c.globalCompositeOperation='destination-out';
+  if(h<.1+.2*k){for(let g=0;g<7;g++){const x=lerp(q[0][0]+5,q[1][0]-5,HZ(i,20+g)),Y=lerp(q[0][1]+3,q[2][1]-1,HZ(i,30+g)),s=3+5*HZ(i,40+g);poly(c,[[x-s,Y],[x-s*.3,Y-s*.5],[x+s*.8,Y-s*.4],[x+s,Y+s*.1],[x,Y+s*.3]],['#6d4a62','#8d6472','#4a3050'][g%3])}c.globalCompositeOperation='source-over';return}
   const pt=p=>{const X=(p[0]-m)*z,Y=(p[1]-y)*z;return[m+X-Y*ro*2,y+Y+X*ro+dy]},Q=q.map(pt);
   poly(c,[Q[3],Q[2],[Q[2][0],Q[2][1]+3+3*k],[Q[3][0],Q[3][1]+3+3*k]],'#2a1833');poly(c,Q,['#8a6172','#6f4c62','#9a6c78','#5f4058'][i%4]);if(l>.25)poly(c,Q,'rgba(255,206,172,'+.2*l+')');
-  if(h>.45){const a=pt([lerp(q[0][0],q[1][0],.3+.4*HZ(i,6)),q[0][1]]),b=pt([m+8*(HZ(i,7)-.5),y+2]),e=pt([lerp(q[3][0],q[2][0],.25+.5*HZ(i,8)),q[2][1]]);lit(c,[a,b,e],1.8,'#150a1c')}
+  if(h>.45){const a=pt([lerp(q[0][0],q[1][0],.3+.4*HZ(i,6)),q[0][1]]),b=pt([m+8*(HZ(i,7)-.5),y+2]),e=pt([lerp(q[3][0],q[2][0],.25+.5*HZ(i,8)),q[2][1]]);c.globalCompositeOperation='source-over';lit(c,[a,b,e],fe?1.5:1.8,fe?fe(k,i):'#150a1c')}
+  c.globalCompositeOperation='source-over';if(fe)return;
   lit(c,[[Q[0][0]+1,Q[0][1]+.4],[Q[1][0]-1,Q[1][1]+.4]],1.1,'rgba(255,226,198,'+(.25+.35*l)+')')});
+ if(fe){c.restore();return}
  /* brûlé sous lui */c.save();c.translate(CX,412);c.scale(1,.2);const r=n>1?215:165,G=c.createRadialGradient(0,0,16,0,0,r);G.addColorStop(0,'rgba(18,6,12,.84)');G.addColorStop(.55,'rgba(26,8,18,.6)');G.addColorStop(1,'rgba(26,10,26,0)');c.fillStyle=G;c.fillRect(-r,-r,2*r,2*r);c.restore();c.restore()}
 function abime(c,n){/* parapet : créneaux arrachés, brèche ouverte sur le ciel */
  c.save();c.globalCompositeOperation='destination-out';for(const x of TOMBE[n]){const e=n===1;poly(c,e?[[x+9,330],[x+13,344],[x+22,341],[x+26,348],[x+36,346],[x+38,330]]:[[x-6,330],[x-6,348],[x+4,350.5],[x+20,349],[x+28,351],[x+37,350],[x+37,330]],'#000')}
@@ -37,7 +47,6 @@ function choPont(c,u,n){if(u<0)return;const q=rn(40+n);
  if(u<1.5)for(let i=0;i<(n>1?34:12);i++){const x0=n>1?510+q()*280:512+q()*30,vx=(q()-.3)*170-40,vy=-(110+q()*260),X=x0+vx*u,Y=346+vy*u+460*u*u,s=3+q()*7;if(Y<372||X<PX)FXN.pierre(c,X,Math.min(Y,600),s,u*(i%2?6:-5)+i,'feu',0,i)}
  if(u<1.1)for(let i=0;i<(n>1?26:14);i++){const s=q()<.5?-1:1,x0=CX+s*(20+q()*(n>1?230:130)),v=130+q()*190,y0=396+q()*34,Y=y0-v*u+520*u*u;if(Y<y0)FXN.pierre(c,x0+s*40*u,Y,3+q()*6,u*7*s+i,'feu',0,i+9)}
  heurt(c,DECK,CX,u,n>1?1.5:1.1,50+n);
- const k=(1-ez((u-.6)/2.6))*ez(u/.08);if(k>0){let i=0;c.save();c.beginPath();c.rect(LB.ailes.XL,FY+4,LB.ailes.XR-LB.ailes.XL,NY-FY-4);c.clip();P.dalles((Q,m,y)=>{i++;const d=Math.hypot((m-CX)/(n>1?190:140),(y-412)/30);if(d>1||HZ(i,60)<.5)return;const a=k*(1-d);lit(c,[Q[0],Q[3],Q[2]],3.4*(1-d)+1,'rgba(214,72,24,'+a+')');lit(c,[Q[0],Q[3],Q[2]],1.5*(1-d)+.4,'rgba(255,200,110,'+a+')')});c.restore();}
  if(u>.5&&u<5){const f=ez((u-.5)/.8)*(1-ez((u-3)/2));for(let i=0;i<4;i++)FXN.fumee(c,CX-110+i*76,DECK+6-i%2*14,(u*.5+i*.25)%1.1,3,70+i,{l:20,vent:-26,h:70*f,r0:3,r1:11*f,c:'#3a2742',k:'#6d4d68',pas:.09})}}
 /* ---- la Fonderie : la brèche s'élargit, un pan de voûte tombe et fond dans le lac, le bloc du Veilleur est fendu ---- */
 const TR=[[384,-20],[378,14],[392,25],[388,37],[410,44],[424,36],[440,41],[452,27],[474,30],[486,14],[481,-4],[490,-20]],IL=[[-46,8],[-40,-8],[-30,-15],[-22,-34],[-8,-40],[4,-31],[14,-36],[26,-18],[38,-12],[46,8]],IX=466;
@@ -59,5 +68,5 @@ function choFond(c,u,n){if(u<0||u>2.4)return;const q=rn(80+n),s=n>1?1.15:.72,g=u
  if(g>0){const G=FONDE;G.gerbeL(c,IX,QLAKE+6,g/.8,120*s,150*s,3,u,.4);G.gouttes(c,IX,QLAKE-12,g,24,420*s,81);G.rides(c,IX,g,1)}
  const x1=QH[0]+64,t1=QH[1]+54;for(let i=0;i<9;i++){const w=u-.1,x=x1-6+(60+90*q())*w,y=t1+4-(60+90*q())*w+440*w*w;if(w>0&&(y<QLAKE))FXN.pierre(c,x,y,3+4*q(),w*8+i,'feu',0,i)}}
 const depuis=(S,n)=>S&&S.marque&&S.marque.n===n?S.time-S.marque.t0:-1;
-return{rage,pont,fond,chocPont(){for(const n of [1,2]){const u=depuis(G,n);if(u>=0&&u<5){if(!G.marque['s'+n]){G.marque['s'+n]=1;VIVANT.efface(G);snd('impact-lourd-c1',.8,{rate:.75});G.shake=Math.max(G.shake,reduce?0:12)}choPont(ctx,u,n)}}},
+return{rage,pont,rougit,fond,chocPont(){for(const n of [1,2]){const u=depuis(G,n);if(u>=0&&u<5){if(!G.marque['s'+n]){G.marque['s'+n]=1;VIVANT.efface(G);snd('impact-lourd-c1',.8,{rate:.75});G.shake=Math.max(G.shake,reduce?0:12)}choPont(ctx,u,n)}}},
  chocFond(){for(const n of [1,2]){const u=depuis(Q,n);if(u>=0&&u<2.4){if(!Q.marque['s'+n]){Q.marque['s'+n]=1;snd('impact-lourd-c1',.7,{rate:.8})}choFond(ctx,u,n)}}}}})();

@@ -244,3 +244,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · Cour d'entraînement : « Entraîne-toi », trois gestes au hasard et une lumière qui prend presque forme (validé) · docs/decisions/2026-12-25-entraine-toi.md
 - 2026-12-25 · C5 : le Veilleur guide son esprit dans les douze contres de rage et d'ultime, 0,08 s avant lui, puis contrecoup (validé en essai, étendu) · docs/decisions/2026-12-25-c5-veilleur-guide.md
 - 2026-12-25 · C4 : défauts visibles repris, aileron, dalles brisées, annonce des crevasses, givre et glace de l'intro (validé) · docs/decisions/2026-12-25-c4-visibles.md
+- 2026-12-25 · C1 : onze défauts visibles repris, saut, dalles brisées, lave, mains de l'intro, neige, nuage de cendre (validé) · docs/decisions/2026-12-25-c1-defauts.md

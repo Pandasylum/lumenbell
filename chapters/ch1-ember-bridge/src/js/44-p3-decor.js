@@ -189,9 +189,10 @@ const BEL3=(()=>{
   /* neige : trois profondeurs ; près de la lanterne les flocons prennent sa couleur */
   const FL=K.neige.n.map((n,j)=>{const r=rnd(77+j*9),a=[];for(let i=0;i<n;i++)a.push([r()*1000,r()*560,K.neige.r[j][0]+r()*(K.neige.r[j][1]-K.neige.r[j][0]),.7+r()*.6,r()*6]);return a});
   function neige(c,t){const N=K.neige,S=XW+40,LX=PX+62,LY=DY-148;for(let j=0;j<3;j++){for(const pass of [0,1]){c.fillStyle=pass?'#ffe2a6':'#e9ecff';c.globalAlpha=pass?.95:N.a[j];c.beginPath();for(const f of FL[j]){const x=((f[0]*S/1000-t*N.vx[j]*f[3]+Math.sin(t*.9+f[4])*6)%S+S)%S+XL-20,y=(f[1]+t*N.vy[j]*f[3])%570-14,ch=j<2&&(x-LX)*(x-LX)+(y-LY)*(y-LY)<5200;if(ch!==!!pass)continue;c.moveTo(x+f[2],y);c.arc(x,y,f[2],0,TAU)}c.fill()}}c.globalAlpha=1}
-  function draw(c,t){build();pose(c,L.ciel);sky(c,t);pose(c,L.loin);mer(c,t);const Q=K.recul;
+  /* q : ouverture du trou de son arrivée (TRACES, 27-casse.js) ; ouvert, il reste jusqu'à la fin du chapitre */
+  function draw(c,t,q=1){build();pose(c,L.ciel);sky(c,t);pose(c,L.loin);mer(c,t);const Q=K.recul;
     c.save();c.translate(Q.o[0]+Q.dx,Q.o[1]);c.scale(Q.s,Q.s);c.translate(-Q.o[0],-Q.o[1]);pose(c,L.beff);vieBeff(c,t);c.restore();cloche(c,bellAng(),Q.s,L.clo);
-    pose(c,L.sol);lum(c,t);front(c,t)}
+    pose(c,L.sol);lum(c,t);TRACES.pose(c,'e3',q);front(c,t)}
   /* le fanal est au premier plan : posé après le Veilleur ; un corbeau y perche, sauf pendant le final (la flamme y prend) */
   function fanalDevant(c){build();pose(c,L.fan);if(R&&R.fin)return;const t=R?R.time:0,a=R&&R.bellAt!=null?R.time-R.bellAt:99;corbeau(c,K.crows[0],reduce?0:t,a,0)}
   function vig(c){build();c.drawImage(L.vig,0,0,W,H)}
