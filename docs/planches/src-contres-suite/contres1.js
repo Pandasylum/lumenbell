@@ -44,8 +44,8 @@ CFK.cloche={
   let G;const plein=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(0,-160,W,B[1])};plein('color','#ffb52e');plein('screen','#a8641a');
   G=t.createLinearGradient(0,30,0,DECK);G.addColorStop(0,'rgba(255,240,190,.42)');G.addColorStop(.45,'rgba(255,206,110,.2)');G.addColorStop(1,'rgba(240,140,40,.3)');plein('source-over',G);
   t.globalCompositeOperation='destination-in';t.drawImage(this.T2,0,-160,W,B[1]);
-  const top=lp(DECK+30,-210,f);G=t.createLinearGradient(0,top-60,0,top+20);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');plein('destination-in',G);G=t.createLinearGradient(0,DECK-70,0,DECK+6);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,.25)');plein('destination-in',G);
-  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])c.drawImage(this.T1,p,q-160,W,B[1]);c.restore();c.save();c.globalAlpha=.94*(1-sm(z));c.drawImage(this.T1,0,-160,W,B[1]);c.restore();
+  /* en entier, plus clair vers le bas d'abord */const top=lp(DECK+30,-210,Math.min(1,f*2.2));G=t.createLinearGradient(0,top-430,0,top+20);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');plein('destination-in',G);G=t.createLinearGradient(0,DECK-70,0,DECK+6);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,.25)');plein('destination-in',G);
+  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])c.drawImage(this.T1,p,q-160,W,B[1]);c.restore();c.save();c.globalAlpha=.94*(1-sm(z))*sm(Math.min(1,f*1.15));c.drawImage(this.T1,0,-160,W,B[1]);c.restore();
   this.poudre(c,u,x)},
  poudre(c,u,x){for(let i=0;i<84;i++){const n=i%2,t0=i<42?TT.sonne[n]+.3*HZ(i,1):TT.part[0]+.75*HZ(i,1),v=u-t0;if(v<0||v>1)continue;const X=x+(HZ(i,2)-.45)*220+Math.sin(v*6+i)*8,Z=(i<42?DECK-90*n:DECK-350*(1-HZ(i,3)))-(120+190*HZ(i,4))*v,q=(2+3.6*HZ(i,5))*(1-v);c.fillStyle=i%3?'#ffcf6e':'#fff6d6';c.beginPath();c.moveTo(X,Z-q*1.7);c.lineTo(X+q*.8,Z);c.lineTo(X,Z+q*1.7);c.lineTo(X-q*.8,Z);c.fill()}},
  /* ---- la cloche de lumière : l'esprit la dresse au-dessus de lui, elle tombe, l'enferme, et vibre ---- */

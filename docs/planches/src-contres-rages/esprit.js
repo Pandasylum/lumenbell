@@ -5,7 +5,7 @@
    (x le long du bâton, y du côté où il frappe, même unité que lui). Tout est fonction de u. */
 const ESP={};
 {const {TAU,W,H,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
-let T1=null,T2=null;const D=()=>LB.dpr||4/3;
+let T1=null,T2=null,TP=null;const D=()=>LB.dpr||4/3;
 /* clés reliées par une courbe continue : la vitesse passe d'une clé à l'autre sans arrêt ; 8e valeur d'une clé : 1 = elle arrive sec (coup), puis l'élan se prolonge un peu */
 const TG=(K,i,k)=>{const n=K.length,s=j=>j<0||j>=n-1?0:(K[j+1][k]-K[j][k])/(K[j+1][0]-K[j][0]),a=s(i-1),b=s(i);if(i<=0||i>=n-1)return[0,0];if(K[i][8])return[2.5*a,.3*a];if(K[i+1]&&K[i+1][8])return[a*b>0?.5*Math.min(Math.abs(a),Math.abs(b))*Math.sign(a):0,0];const m=a*b>0?2*a*b/(a+b):0;return[m,m]};
 ESP.geste=(E,u)=>{const P=E.cles;let i=0;while(i<P.length-2&&u>=P[i+1][0])i++;const A=P[i],B=P[i+1],T=B[0]-A[0],q=w(u,A[0],B[0]),T_=E.tg||(E.tg=P.map((_,n)=>[0,1,2,3,4,5,6,7].map(k=>k?TG(P,n,k):0))),q2=q*q,q3=q2*q,f=k=>(2*q3-3*q2+1)*A[k]+(q3-2*q2+q)*T*T_[i][k][1]+(3*q2-2*q3)*B[k]+(q3-q2)*T*T_[i+1][k][0];return{hx:f(1),hy:f(2),sa:f(3),le:f(4),ca:f(5),ve:f(6),x:f(7)}};
@@ -14,14 +14,17 @@ ESP.bout=(E,u,r)=>{const g=ESP.geste(E,u),L=(E.L||76)+(r||0),q=Math.cos(g.sa),a=
 ESP.main=(E,u)=>{const g=ESP.geste(E,u);return[g.x+E.K*g.hx,E.sol+E.K*g.hy]};
 /* la main telle qu'elle est dessinée, corps penché compris ; ESP.corps doit avoir été posé dans l'image */
 ESP.poing=(E,u)=>ESP.prise||ESP.main(E,u);
-let TP=null;ESP.poingA=(E,u)=>{const l=ESP.lan,p=ESP.prise;TP=TP||Object.assign(document.createElement('canvas'),{width:4,height:4});ESP.corps(TP.getContext('2d'),u,E);const r=[ESP.prise||ESP.main(E,u),ESP.lan];ESP.lan=l;ESP.prise=p;return r};
+ESP.poingA=(E,u)=>{const l=ESP.lan,p=ESP.prise;TP=TP||Object.assign(document.createElement('canvas'),{width:4,height:4});ESP.corps(TP.getContext('2d'),u,E);const r=[ESP.prise||ESP.main(E,u),ESP.lan];ESP.lan=l;ESP.prise=p;return r};
 ESP.vie=(E,u)=>eo(w(u,...E.ne))*(1-sm(w(u,...E.part)));
 /* son corps : le vrai dessin du Veilleur, teint en or, qui monte du sol puis se défait en poudre */
-ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,ay=E.air?E.air(u):0,g=ESP.geste(E,u),x=g.x,LW=940,XX=E.mir<0?Math.round((x-560)*d)/d:Math.round((x-380)*d)/d;/* toile assez large : le bâton tendu et la cape ne sont jamais coupés */
+const dess=(q,u,E,g,M,A)=>LB.drawWatcher(q,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:M,sa:A,L:E.L||76,anim:Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null)}),
+/* avec une arme à part : corps penché, sa main reste sur la hampe ; c'est lui qui se place derrière elle, pas l'arme qui bouge */
+cale=(E,u,g)=>{let M=[g.hx,g.hy],a=g.sa,dx=0;if(E.arme){LB.prise=null;TP=TP||Object.assign(document.createElement('canvas'),{width:4,height:4});dess(TP.getContext('2d'),u,E,g,M,a);if(LB.prise){const[,,cr,sr,X,Y,gx,gy,R]=LB.prise,k=sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))),y=(g.hy-gy-sr*X*g.hx)/(cr*Y);M=[g.hx,lp(g.hy,y,k)];a-=R*k;dx=k*E.K*(E.mir||1)*(g.hx-(gx+g.hx*X*cr-y*Y*sr))}}return{M,a,dx}};
+ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)return;const d=D(),HB=H+320,ay=E.air?E.air(u):0,g=ESP.geste(E,u),aj=cale(E,u,g),x=g.x+aj.dx,LW=940,XX=E.mir<0?Math.round((x-560)*d)/d:Math.round((x-380)*d)/d;/* toile assez large : le bâton tendu et la cape ne sont jamais coupés */
   if(!E.bras){const k=f*(1-z),G=c.createRadialGradient(0,0,4,0,0,220);G.addColorStop(0,'rgba(255,214,120,'+.6*k+')');G.addColorStop(1,'rgba(255,170,70,0)');c.save();c.globalAlpha*=1-.7*Math.min(1,-ay/110);c.translate(x+10,E.sol+4-ay);c.scale(1,.16);c.fillStyle=G;c.fillRect(-230,-230,460,460);c.restore()}
   if(!T1)[T1,T2]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=LW*d;e.height=HB*d;return e});
   const t=T1.getContext('2d'),m=T2.getContext('2d');t.setTransform(d,0,0,d,-XX*d,240*d);t.globalAlpha=1;t.globalCompositeOperation='source-over';t.clearRect(XX,-240,LW,HB);
-  t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const R_=LB.drawWatcher(t,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:E.L||76,anim:Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null)});if(R_&&R_.lx!=null){ESP.lan=[x+E.K*(E.mir||1)*R_.lx,E.sol+E.K*R_.ly];if(LB.prise)ESP.prise=[x+E.K*(E.mir||1)*LB.prise[0],E.sol+E.K*LB.prise[1]]}t.restore();
+  t.save();t.translate(x,E.sol);t.scale(E.K*(E.mir||1),E.K);const R_=dess(t,u,E,g,aj.M,aj.a);if(R_&&R_.lx!=null){ESP.lan=[x+E.K*(E.mir||1)*R_.lx,E.sol+E.K*R_.ly];if(LB.prise)ESP.prise=[x+E.K*(E.mir||1)*LB.prise[0],E.sol+E.K*LB.prise[1]]}t.restore();
   m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='copy';m.drawImage(T1,0,0);
   let G;const pl=(op,col)=>{t.globalCompositeOperation=op;t.fillStyle=col;t.fillRect(XX,-240,LW,HB)};pl('color','#ffb52e');pl('screen','#a8641a');
   G=t.createLinearGradient(0,30,0,E.sol);G.addColorStop(0,'rgba(255,240,190,.42)');G.addColorStop(.45,'rgba(255,206,110,.2)');G.addColorStop(1,'rgba(240,140,40,.3)');pl('source-over',G);
@@ -31,9 +34,9 @@ ESP.corps=(c,u,E)=>{const f=eo(w(u,...E.ne)),z=w(u,...E.part);if(f<=0||z>=1)retu
     /* l'avant-bras et la main, sans la tête ni la cape : fondu vers l'épaule */{const e=[x+E.K*(4+g.le*60),E.sol-E.K*92],q=[lp(h[0],e[0],1.05),lp(h[1],e[1],1.05)];G=m.createLinearGradient(h[0],h[1],q[0],q[1]);G.addColorStop(0,'rgba(0,0,0,.42)');G.addColorStop(.5,'rgba(0,0,0,.36)');G.addColorStop(1,'rgba(0,0,0,0)');m.lineCap='round';m.strokeStyle=G;for(const l of[34,30,26,22,18,14]){m.lineWidth=l*E.K*(E.br||1);m.beginPath();m.moveTo(h[0]+(h[0]-q[0])*.12,h[1]+(h[1]-q[1])*.12);m.lineTo(q[0],q[1]);m.stroke()}}
     m.lineCap='round';m.strokeStyle='rgba(0,0,0,.3)';for(const l of[34,27,21,15,10]){m.lineWidth=l*E.K*.9;m.beginPath();m.moveTo(lp(h[0],ta[0],.7),lp(h[1],ta[1],.7));m.lineTo(b[0],b[1]);m.stroke()}
     t.globalCompositeOperation='destination-in';t.drawImage(T2,XX,-240,LW,HB)}
-  const top=lp(E.sol+130,-300,f);G=t.createLinearGradient(0,top-170,0,top+50);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G);if(!E.bras)G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);if(!E.bras){G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,'+(.25+.75*Math.min(1,-ay/24))+')');pl('destination-in',G)}
+  /* il paraît en entier, plus clair d'abord vers le bas : jamais un corps sans tête */const top=lp(E.sol+130,-300,Math.min(1,f*2.2));G=t.createLinearGradient(0,top-520,0,top+50);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G);if(!E.bras)G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);if(!E.bras){G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,'+(.25+.75*Math.min(1,-ay/24))+')');pl('destination-in',G)}
   /* la lanterne quitte la crosse (E.lache : l'instant) */if(E.lache!=null&&u>=E.lache&&ESP.lan){t.globalCompositeOperation='destination-out';const l=ESP.lan;t.fillStyle='#000';t.beginPath();t.ellipse(l[0],l[1]+5*E.K,10.5*E.K,15*E.K,0,0,TAU);t.fill()}ESP.toile=[T1,XX,d];
-  const P=(a,b)=>c.drawImage(T1,a+XX,b-240,LW,HB);c.save();const A=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=A*.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])P(p,q);c.restore();c.save();c.globalAlpha*=.94*(1-sm(z));P(0,0);c.restore();
+  const P=(a,b)=>c.drawImage(T1,a+XX,b-240,LW,HB);c.save();const A=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=A*.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])P(p,q);c.restore();c.save();c.globalAlpha*=.94*(1-sm(z))*sm(Math.min(1,f*1.15));P(0,0);c.restore();
   for(let i=0;i<84;i++){const t0=i<42?E.ne[0]+(E.ne[1]-E.ne[0])*HZ(i,1):E.part[0]+(E.part[1]-E.part[0])*HZ(i,1),v=u-t0;if(v<0||v>1)continue;const X=x+(HZ(i,2)-.45)*220+Math.sin(v*6+i)*8,Z=(i<42?E.sol-240*HZ(i,6):E.sol-350*(1-HZ(i,3)))-(120+190*HZ(i,4))*v,q=(2+3.6*HZ(i,5))*(1-v);c.fillStyle=i%3?'#ffcf6e':'#fff6d6';c.beginPath();c.moveTo(X,Z-q*1.7);c.lineTo(X+q*.8,Z);c.lineTo(X,Z+q*1.7);c.lineTo(X-q*.8,Z);c.fill()}};
 /* une pièce d'or : halo, corps en dégradé, facette claire, arête vive. P et F : Path2D (contour, facette) ; z : [x0,y0,x1,y1] du dégradé */
 ESP.or=(c,P,F,z,e)=>{const A=c.globalAlpha;c.save();c.lineJoin='round';c.globalAlpha=A*.2;c.strokeStyle='#ffb648';c.lineWidth=9;c.stroke(P);c.lineWidth=4.5;c.stroke(P);c.globalAlpha=A;const G=c.createLinearGradient(...z);G.addColorStop(0,OR[1]);G.addColorStop(.45,OR[2]);G.addColorStop(.8,OR[3]);G.addColorStop(1,OR[4]);c.fillStyle=G;c.fill(P);if(F){c.fillStyle=OR[1];c.globalAlpha=A*.55;c.fill(F);c.globalAlpha=A}c.strokeStyle=OR[3];c.lineWidth=.55;c.globalAlpha=A*.8;c.stroke(P);c.globalAlpha=A;if(e>.02){c.globalAlpha=A*e;c.fillStyle='#fffbe6';c.fill(P)}c.restore()};
@@ -61,3 +64,16 @@ ESP.ARMES={
  /* le harpon : pointe à deux barbes */
  harpon:(()=>{const P=P2('M-6 -3H34L22 -16C40 -14 60 -8 82 0C60 8 40 14 22 16L34 3H-6Z'),F=P2('M-6 0H82C60 8 40 14 22 16L34 3H-6Z');return c=>ESP.or(c,P,F,[0,-14,0,14])})()};
 }
+/* ESSAI (Kevin, 25 déc. : « comme s'il le guidait en restant loin ») : le Veilleur fait le geste de son esprit, un court instant avant lui. Seulement si window.__GUI. */
+{const{sm,w,lp}=LB.grands,PI=Math.PI,W0=LB.drawWatcher,AV=.08;/* AV : son avance sur l'esprit */let TG_=null;
+LB.drawWatcher=(c,x,y,pose,t,o)=>{const h=!o||o.id!=='esprit';if(h&&window.__VUE)window.__VUE(pose,x,y,o);
+ const S=h&&window.__GUI&&CFK.on&&CFK[CFK.k],E=S&&S.E;if(!E||!E.cles)return W0(c,x,y,pose,t,o);const u=CFK.u,k=sm(w(u,.02,.28))*(1-sm(w(u,E.part[0]-.05,E.part[1]+.1)));if(k<=0)return W0(c,x,y,pose,t,o);
+ /* sa vraie pose de départ, relevée sur le jeu : la main et la lanterne ; tout part de là et y revient */
+ TG_=TG_||Object.assign(document.createElement('canvas'),{width:4,height:4});const r0=W0(TG_.getContext('2d'),0,0,pose,t,o),p0=LB.prise||[30,-96],a0=Math.atan2(r0.ly-p0[1],r0.lx-p0[0]);
+ const g=ESP.geste(E,Math.min(u+AV,E.part[1])),g2=ESP.geste(E,Math.min(u+AV+.03,E.part[1])),v=Math.min(1,Math.hypot(g2.hx-g.hx,g2.hy-g.hy,30*(g2.sa-g.sa))/22),
+  C=(S.C||(S.C=S.h!=null?[S.h]:[])).map(q=>Array.isArray(q)?q[0]:q),rec=C.reduce((a,q)=>u<q?a:Math.max(a,Math.exp(-(u-q)*6.5)*Math.min(1,(u-q)/.025)),0),ef=Math.min(1,Math.abs(g.le)*2.6);
+ let sa=g.sa;while(sa-a0>PI)sa-=2*PI;while(sa-a0<-PI)sa+=2*PI;
+ /* le contrecoup : la main cède, le bâton vibre, le buste recule, les bottes tiennent */
+ const hand=[lp(p0[0],g.hx-7*rec,k),lp(p0[1],Math.max(lp(-130,-94,sm(w(g.hx,8,34))),g.hy)-3*rec,k)],q={...(o||{}),breath:false,hand,sa:lp(a0,sa+.1*rec*Math.sin((u-C[0])*70),k),L:78,glow:Math.max((o&&o.glow)||0,k*(.7+.3*rec)),
+  anim:Object.assign({},o&&typeof o.anim==='object'?o.anim:{},{lean:k*(g.le*.8-.2*rec),cape:k*g.ca,vent:k*(g.ve+3*rec)+(1-k)*.3,capeUp:k*(.25*v+.5*rec),iy:1-k*(.05+.07*ef*v+.06*rec),pr:-k*(8+9*ef+3*rec),pv:k*(8+9*ef)})};delete q.k;
+ return W0(c,x-k*4*rec,y,'idle',t,q)}}

@@ -22,7 +22,7 @@ const bouche=()=>{const v=voVu(0,'vis');if(v)return[v.x,v.y];const p=voicePos(0)
 const mur=u=>{if(u<DG)return null;const q=Math.pow(w(u,DG,H),1.25),d=Math.max(0,u-H),A=pt(DG,LO+6,0);return[lp(A[0],BC[0]-34,q)+d*560,lp(A[1],BC[1],q),lp(A[2],0,q),lp(92,186,q)+d*150,q,1-sm(w(d,0,.26))]};
 CFK.vr1={E,C:[DG,H],H,zoom:[[DG,.02],[H,.07]],fin:3.4,sec:u=>Math.min(30,(u>.22&&u<.62?3.5:0)+sec(u,[DG],9)+sec(u,[H],26)),
  bras(u){const a=eo(w(u,0,.24)),b=sm(w(u,.62,1.05)),z=eo(w(u,DG-.1,DG+.02)),f=sm(w(u,2.1,2.8)),p=w(u,.24,.6)*(1-w(u,.62,.9));return{staffA:lp(-1.42+.85*a-1.35*b+1.75*z,-1.42,f)+.02*p*Math.sin(u*90),lean:lp(.12*a-.18*p-.14*b+.34*z,0,f)}},
- sol(c,u){CFK.vitre(c,u-H-.03);if(u>H)EL.jour(c,738,190,.55*Math.exp(-(u-H)*2.6),360,'255,226,160','200,120,50')},
+ sol(c,u){CFK.vitre(c,u-H-.03);/* le verre de la verrière entre dans l'eau, éclat par éclat */for(let i=0;i<14;i++)EL.eau.gouttes(c,[610+250*HZ(i,291),450],u-H-.45-.55*HZ(i,292),9,150,i*5+293,-PI/2,1.3,454);if(u>H)EL.jour(c,738,190,.55*Math.exp(-(u-H)*2.6),360,'255,226,160','200,120,50')},
  fond(c,u){const v=ESP.vie(E,u);if(v>0){Z.nuit(c,.3*v);EL.noir(c,u,[H],[.8])}ESP.corps(c,u,E);
   /* passé derrière elle, ce qui reste du son frappe la verrière */if(u>H){const M=mur(u);if(M[5]>0)lame(c,M[0],M[1],M[2],M[3],30,OA,.7*M[5],.6)}},
  corps(c,fn,u){const v=ESP.vie(E,u),d=u-H,cri=sm(w(u,-.05,.08))*(1-sm(w(u,.4,.62)));let x=-13*cri,ro=-.05*cri,y=0;if(d>=0){const e=Math.min(1,d/.05)*(1-sm(w(d,.35,1.2)));x+=40*e+Math.exp(-d*3.4)*7*Math.sin(d*105);ro+=.13*e;y=-10*e}

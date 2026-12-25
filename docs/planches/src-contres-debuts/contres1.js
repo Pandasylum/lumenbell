@@ -41,9 +41,9 @@ const geant=(()=>{const TP={leve:.3,forme:[.32,.98],coups:[1.3,1.97],chute:2.03,
   g=t.createLinearGradient(0,30,0,Y);g.addColorStop(0,'rgba(255,240,190,.42)');g.addColorStop(.45,'rgba(255,206,110,.2)');g.addColorStop(1,'rgba(240,140,40,.3)');plein('source-over',g);
   t.globalCompositeOperation='destination-in';t.drawImage(masque,0,-160,W,H+160);
   /* il monte du sol, puis s'efface par le haut */
-  t.globalCompositeOperation='destination-in';const top=lp(Y+40,-200,eo(f));g=t.createLinearGradient(0,top-70,0,top+10);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');t.fillStyle=g;t.fillRect(0,-160,W,H+160);
+  t.globalCompositeOperation='destination-in';const top=lp(Y+40,-200,Math.min(1,eo(f)*2.2));g=t.createLinearGradient(0,top-430,0,top+10);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');t.fillStyle=g;t.fillRect(0,-160,W,H+160);
   g=t.createLinearGradient(0,Y-70,0,Y+6);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,.25)');t.fillStyle=g;t.fillRect(0,-160,W,H+160);
-  /* halo doux, puis le corps */c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])c.drawImage(toile,p,q-160,W,H+160);c.restore();c.save();c.globalAlpha=.94*(1-sm(z));c.drawImage(toile,0,-160,W,H+160);c.restore();
+  /* halo doux, puis le corps */c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.16*(1-z);for(const[p,q]of[[-5,0],[5,0],[0,-5],[0,5]])c.drawImage(toile,p,q-160,W,H+160);c.restore();c.save();c.globalAlpha=.94*(1-sm(z))*sm(Math.min(1,eo(f)*1.15));c.drawImage(toile,0,-160,W,H+160);c.restore();
   /* sa lanterne éclaire */{const L=lant(u),k=f*(1-z),g=c.createRadialGradient(L[0],L[1],6,L[0],L[1],150);g.addColorStop(0,'rgba(255,244,200,'+.75*k+')');g.addColorStop(.35,'rgba(255,196,96,'+.28*k+')');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(L[0]-150,L[1]-150,300,300)}
   /* poussière de lumière : elle monte quand il se forme, et quand il s'en va */
   for(let i=0;i<76;i++){const t0=i<26?a+.7*HZ(i,1):TP.part[0]+.75*HZ(i,1),v=u-t0;if(v<0||v>1)continue;const X=x+(HZ(i,2)-.45)*190+Math.sin(v*6+i)*8,Z=(i<26?Y:Y-330*(1-HZ(i,3)))-(120+190*HZ(i,4))*v,q=(2+3.4*HZ(i,5))*(1-v);c.fillStyle=i%3?'#ffcf6e':'#fff6d6';c.beginPath();c.moveTo(X,Z-q*1.7);c.lineTo(X+q*.8,Z);c.lineTo(X,Z+q*1.7);c.lineTo(X-q*.8,Z);c.fill()}}

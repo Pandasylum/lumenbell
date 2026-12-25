@@ -89,8 +89,10 @@
 ("  {const A=[40,-6],D=[236,-6],Q=[98,226];","  if(CFK.haub&&CFK.haub())CFK.haubR(c,LIS);else{const A=[40,-6],D=[236,-6],Q=[98,226];"),
 ("bande(c,'r-coque',coque","bande(c,'r-coque'+(CFK.haub&&CFK.haub()?'h':''),coque"),
 # Voix, rage 1 : la verrière tombe au moment du choc, sans traits d'or posés sur la pierre (ses fentes sont dans les plombs : CFK.vitre)
+# Voix, rage 1 : le verre tombé entre dans l'eau, sans rangée de dents dressées
 ("if(!M||M.k!==2||M.sp!=='cri')return;const v=gt-M.t-M.h;if(v<0)return;const A=ARCH_C;","if(!M||M.k!==2||M.sp!=='cri')return;const vr=window.CFK&&CFK.on&&CFK.k==='vr1',v=vr?CFK.u-CFK.vr1.H:gt-M.t-M.h;if(v<0)return;const A=ARCH_C;"),
-("pal:'verre',pal2:'or',eau:1,sd:140","pal:'verre',pal2:vr?'verre':'or',eau:1,sd:140"),
+("ctx.save();ctx.globalCompositeOperation='source-over';glowC(A.x,A.y+30","ctx.save();if(vr){ctx.beginPath();ctx.rect(-60,-60,1080,507);ctx.clip()}ctx.globalCompositeOperation='source-over';glowC(A.x,A.y+30"),
+("pal:'verre',pal2:'or',eau:1,sd:140","pal:'verre',pal2:vr?'verre':'or',eau:vr?0:1,sol:vr?900:undefined,sd:140"),
 ("for(let i=0;i<11;i++)CK.fente(A.x+","if(!vr)for(let i=0;i<11;i++)CK.fente(A.x+"),
 # Phare, ultime : les deux bras qui passent la couronne de la lanterne ne se froissent plus
 ("if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);","if(sortie<1)parBord(TA[i],r,sortie,cg,x,y,s,i,t);if(window.CFK&&CFK.on)for(let z=0;z<14;z++)for(let j=1;j<n-1;j++)for(const m of[0,1]){const q=j*2+m;TA[i][q]=.5*TA[i][q]+.25*(TA[i][q-2]+TA[i][q+2])}"),

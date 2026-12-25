@@ -1,4 +1,4 @@
-[("return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}","{const h=g.hand||[46,-66];LB.prise=[G.X+h[0]*G.SX*cr-h[1]*G.SY*sr,G.Y+h[0]*G.SX*sr+h[1]*G.SY*cr]}return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}"),
+[("return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}","{const h=g.hand||[46,-66];LB.prise=[G.X+h[0]*G.SX*cr-h[1]*G.SY*sr,G.Y+h[0]*G.SX*sr+h[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]}return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc}"),
 ("function scene(c,sg,t,T0){","function scene(c,sg,t,T0){if(sg.plus&&sg.th!=null&&t>=sg.th)chute(c,sg.plus,t-sg.th,sampleS(sg.keys,sg.th-.001,sg.th),sg.th);"),
 ("b[sg.gain]=1;W_.bl=b};","b[sg.gain]=1;if(sg.plus&&sg.th!=null&&BLT>=sg.th)b[sg.plus]=1;W_.bl=b};"),
 ("function sPt(S,T,u,v){","window.__sPt=sPt;window.__SC=()=>SC();function sPt(S,T,u,v){"),
