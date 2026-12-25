@@ -24,6 +24,7 @@ js/24-p1-boss.js
 js/25-p1-fin.js
 js/25-p1-gestes.js
 js/25-p1-entree.js
+js/26-p1-cassures.js
 js/26-p1-sorts.js
 js/26-p1-pages.js
 js/27-p1-contres.js
