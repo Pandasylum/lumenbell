@@ -12,6 +12,10 @@ sys.dont_write_bytecode=True;sys.path[:0]=[str(so),str(H)];import chaine6,retouc
 bs=(so/'build.py').read_text(encoding='utf-8');L=[f for f in re.findall(r"H/'([A-Za-z0-9]+\.js)'",bs[bs.index('F=['):bs.index('OUTILS=')]) if f not in ('fente6.js','memoire6.js')];rs=lambda f:(so/f).read_text(encoding='utf-8')
 ph=lambda k,o:f"const P{k}=(()=>{{{rs(f'p{k}.js').rsplit('return planche(',1)[0]}return{{{o}}}}})();"
 js=js.replace('/*SORTS6*/',rd('shared/js/39-vortex.js')+"\nconst S6=(()=>{"+'\n'.join(map(rs,L))+'\n'+ph(3,'geoN,geoM,decB,bossN,bossM,recM,brisO,cristal,VI,JO')+'\n'+ph(2,'R1,initECL,bloc,blocs')+"\nreturn{piste,init(){blocs();brasInit();P2.initECL();RS.init();DN.init();FACE6.init();VD.init()},RS,VD,DN,NR,MR,FACE6,VOL6,VD6,RU6,T6,fenteCiel,creuxCiel,coudeB,vieDe,spasme,lent,dalleO,morceau,...P2,...P3,entaille,brise6,decorCasse_,restes6,usure6,LAMPE_B,USURE_ROI,USURE_M,PORTE_L,LUMIERES_F,BRAS_F,CHAINES_F,BRECHE_J,carcasse:VD.carcasse,gerbe3,versNous,surLuiF,feuSol}})(),{fenteCiel,creuxCiel,coudeB,T6,RU6,DN}=S6;",1)
+# les fentes du ciel partent du dedans de la déchirure : sinon, quand elle se resserre, leur pied reste en l'air
+a_='O=[L[0][0]*.86,L[0][1]*.86]';assert js.count(a_)==1;js=js.replace(a_,'O=[L[0][0]*.5,L[0][1]*.5]')
+# et celle de droite descend : couchée, elle coiffait le Roi au plan 13
+a_='[[84,20],[116,10],[132,30],[168,22]]';assert js.count(a_)==1;js=js.replace(a_,'[[84,20],[110,46],[124,80],[150,98]]')
 assert js.count('meche,manche,LANG}')==1;js=js.replace('meche,manche,LANG}','meche,manche,marques,suit,LANG}')
 # deux prises dans leur Roi, pour traction6.js : les pieds posés où la scène les veut, et la chaîne entre la cuirasse et les bras
 for a_,b_ in [('const appuis=(P,py)=>{','const appuis=(P,py)=>{if(P.pieds)return{av:[-P.pieds[0][0]-P.x,-py-CH-P.pieds[0][1]],ar:[P.pieds[1][0]-P.x,-py-CH-P.pieds[1][1]]};'),('if(o.dev)brasL();pose(c,V.gorg,0,b);','if(o.av){c.save();c.setTransform(M0);o.av(c,G);c.restore()}if(o.dev)brasL();pose(c,V.gorg,0,b);')]:assert js.count(a_)==1,a_;js=js.replace(a_,b_)
