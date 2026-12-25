@@ -44,7 +44,9 @@
 ("if(z<.3)continue;const s=Math.sin(a),y=-h*.30,","if(z<.3)continue;const s=Math.sin(a);if(CFK.on&&nom==='t2'&&s<-.6)continue;const y=-h*.30,"),
 ("const[x,y]=CL[n][i];const X=","const[x,y]=CL[n][i];if(CFK.on&&n==='mi'&&!i)continue;const X="),
 ("const comboOf=(pool,n)=>","const comboOf=(pool,n)=>CFK.sort!=null?[pool[CFK.sort]]:"),
-("eclats(c,t);souffle(c,t);","if(CFK.on)CFK.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);"),
+("  if(pose.veilleuse&&pose.cage&&Math.abs(","  if(CFK.plaiesPh)CFK.plaiesPh(c,pose);if(pose.veilleuse&&pose.cage&&Math.abs("),
+("const B=corpsB(t,rt_),med=","if(CFK.plaiesPh){c.save();c.translate(0,f);CFK.plaiesPh(c,P0,1);c.restore()}const B=corpsB(t,rt_),med="),
+("eclats(c,t);souffle(c,t);","if(CFK.plaiesPh)CFK.plaiesPh(c,P,2);if(CFK.on)CFK.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);"),
 # la Voix déchiquetée : ses propres accrocs, poussés plus loin, et son miroir éclaté
 ("const p=pTR[n],b=.78","const p=n>1&&CFK.trv&&CFK.trv()||pTR[n],b=.78"),
 ("const Z=CAR=RO[N].map(L=>L.map(at));","const Z=CAR=(N>1&&CFK.robe?CFK.robe(RO[N]):RO[N]).map(L=>L.map(at));"),

@@ -4,7 +4,7 @@
 ("  r2(u,L,ser){","  r2(u,L,ser){{const F_=CFK.f();if(F_){F_.dev(X,u,L);return}}"),
 # Chef, rage 1
 ("else if(C.kind==='rage'){const ult=","else if(C.kind==='rage'&&CFK.f())CFK.f().dev(X,u,L);else if(C.kind==='rage'){const ult="),
-("  rageUnder(t);RAM.armVide(t);","  rageUnder(t);RAM.armVide(t);const F_=CFK.k==='chef1'&&CFK.f();if(F_)F_.fond(X,CFK.u);"),
+("  rageUnder(t);RAM.armVide(t);","  rageUnder(t);RAM.armVide(t);const F_=(CFK.k==='chef1'||CFK.k==='chef2')&&CFK.f();if(F_)F_.fond(X,CFK.u);"),
 ("  else{X.save();if(ms)X.translate(","  else{const masse_=()=>{X.save();if(ms)X.translate("),
 ("binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()}\n","binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()};if(F_)CFK.ens(F_,masse_,CFK.u,()=>X,q=>{X=q});else masse_()}\n"),
 # Souche et Cerf, rage 1
@@ -53,4 +53,7 @@
 ("if(br>0)FEN.forEach(","if(br>0&&!CFK.on)FEN.forEach("),
 ("g.globalAlpha=v;FEN.forEach(","g.globalAlpha=v;if(!CFK.on)FEN.forEach("),
 ("const n=T.coups.filter(h=>u>=h).length;FL.forEach(","const n=T.coups.filter(h=>u>=h).length;if(!CFK.on)FL.forEach("),
-("const u=C.u;if(u<0||u>3.4)return;const v=u-RI;","const u=C.u;if(u<0||u>(CFK.on?9:3.4))return;const v=u-RI;")]
+("const u=C.u;if(u<0||u>3.4)return;const v=u-RI;","const u=C.u;if(u<0||u>(CFK.on?9:3.4))return;const v=u-RI;"),
+# Chef, rage 2 : la branche maîtresse suit la crosse
+("function back(c){if(st.k==='fendue'){","function back(c){if(CFK.bra&&CFK.bra(c,outer,fibres,false)){scar(c);return}if(st.k==='fendue'){"),
+("function front(c){if(st.k!=='tombe')return;","function front(c){if(CFK.bra&&CFK.bra(c,outer,fibres,true))return;if(st.k!=='tombe')return;")]
