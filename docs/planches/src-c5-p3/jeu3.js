@@ -72,5 +72,5 @@ function rendre3(c,p,t,amb){const ca=typeof p.ca==='function'?p.ca(t):p.ca?1:0;
   if(X.S&&X.S.av>=.5&&X.S.a>.01)devantSil(c,p,t,amb,X);
   if(p.mil)p.mil(c,t,X);if(p.sansV!==1)dessVeilleur(c,t,p,X);
   for(const b of p.beats||[])if(b.k==='tap'&&!b.muet){const z=b.p||GARDE;CD.choc(c,z[0],z[1],t-b.t,b.f||1.2,b.t|0)}
-  if(p.dev)p.dev(c,t,X);if(o){if(o.par==='vieux')dessOuv(c,t,o,Object.assign({},X,{G:X.A,Gt:X.At}));else if(p.ca&&p.ca!==0&&ca)dessCoeur(c,t,o,X);else dessOuvG(c,t,o,X)}if(p.chocs){if(!p.sansG)debrisG(c,t,p,X,(e,G)=>e.g==='tete'?visage(G.tete):p.ca?G.coeur:o?ouG(G,o):G.dos);if(V)debris(c,t,p.chocs,'v',[X.A.W(X.A.a1),X.A.W(X.A.a2)],[V.x-16,V.x+18],()=>X.A.poitrine,e=>e.p||(e.p=X.At(e.t+.1).poitrine))}
+  if(p.dev)p.dev(c,t,X);if(o){if(o.par==='vieux')dessOuv(c,t,o,Object.assign({},X,{G:X.A,Gt:X.At}));else if(p.ca&&p.ca!==0&&ca)dessCoeur(c,t,o,X);else dessOuvG(c,t,o,X)}if(p.chocs){if(!p.sansG)debrisG(c,t,p,X,(e,G)=>e.g==='tete'?visage(G.tete):o&&o.gros&&C5F[o.fin].point?C5F[o.fin].point(G):p.ca?G.coeur:o?ouG(G,o):G.dos);if(V)debris(c,t,p.chocs,'v',[X.A.W(X.A.a1),X.A.W(X.A.a2)],[V.x-16,V.x+18],()=>X.A.poitrine,e=>e.p||(e.p=X.At(e.t+.1).poitrine))}
   S3.avant(c,amb,mode);if(p.fin)p.fin(c,t,X);c.restore()}

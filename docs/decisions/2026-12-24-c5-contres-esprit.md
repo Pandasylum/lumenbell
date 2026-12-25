@@ -24,3 +24,11 @@ Retours de Kevin (24 déc., 23 h 31 et 23 h 32) : « l'intégration c'est pas en
 - Un éclat au sol est couché dans le plan de la dalle et pousse fin ; les rayons ont des bords fondus ; la fumée ne couvre plus le Veilleur.
 - Ultime de la phase II : le boss ne saute plus d'une pose à l'autre 1,5 s après le choc.
 - Les temps des sorts ne changent pas.
+
+## Un coup, un dégât, au contact
+Retours de Kevin (24 déc., 23 h 53 à 23 h 58, sur le C2) : « ça explose sans raison », « exploser par morceau à chaque coup », « un impact direct et physique, pas à retardement », puis « tu peux la garder si c'est bien emmené ». Proposé au C5 :
+- Le coup touche, la matière part et le corps réagit à la même image. Les frappes de l'esprit sont calées sur l'instant du dégât.
+- Phase II, rage 1 : l'estoc fait sauter l'épaulière, le coup abattu fend le manteau puis la dalle. Rage 2 : le dos, le manteau, l'épaulière, un bloc chacun ; le dernier casse la dalle. Ultime : la lance perce le dos, puis arrache l'autre épaulière en ressortant.
+- Phase I, ultime : la lanterne de l'esprit cueille le vieil homme en remontant, le feu part à ce contact.
+- Gardés avec leur temps d'écart, parce qu'on voit la cause monter : la lumière qui descend dans l'armure jusqu'au genou (III, rage 1 à deux), le trait qui gonfle pendant que l'armure glisse (III, rage 1 de Cendre-Argent).
+- Colonne de jour : elle tombe sur le heaume, c'est lui qui se fend, et le corps plie.
