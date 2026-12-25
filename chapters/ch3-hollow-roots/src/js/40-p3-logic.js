@@ -37,25 +37,28 @@ const part3=()=>S.part===2?1:0;
 function turn3(){
   const n=LB.rageState.check(S,thrKeys(),true);
   if(n){S.ragesN=n;S.rageT=gt;S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
-  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([RAGES3[r][part3()]],gt,{rage:r});return}
+  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([RAGES3[r][part3()]],gt,{rage:r});if(r===2)LIEU.rage2();return}
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan([RAGES3[9][part3()]],S.roar.t1,{fin:true,rage:9});return}
   comboSeries()}
-/* contre d'une série (fin de série réussie) : touche à riposte.hit ; rages et ultime : la grande scène (orage, foudre) */
+/* contre d'une série (fin de série réussie) : touche à riposte.hit ; rages et ultime : la grande scène (29-contres-finaux.js) */
 function counter3(ser){const Z=PHs(),big=!!ser.rage,t0=gt+(big?Z.lag.rage:Z.lag.n),ct=big?null:D3.ctrTime(ser.cn);
   /* sort simple : son contre propre (48-p3-fx.js, planche c3-contres) touche à ct.hit, avec le coup porté commun (arrêt sur image) */
-  const hitAt=ct?ct.hit:Z.riposte.hit,dur=ct?ct.dur:big?Z.riposte.durBig:Z.riposte.dur;
+  const long=ser.rage===2&&S.part===2,hitAt=ct?ct.hit:long?CF3_T.cerf2.H:Z.riposte.hit,dur=ct?ct.dur:big?Z.riposte.durBig+(long?CF3_T.cerf2.plus:0):Z.riposte.dur;   /* long : l'esprit arrache le muret */
   S.cnt={t0,cn:ser.fin?'ult':big?'rage':'n',ser,dmg:LB.hitDmg(Z.riposte.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt,dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
-  S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur};if(ser.fin)LIEU.avance();
+  S.cfx={t0,kind:ser.cn||'cloche',ser,len:dur,nrm:!!ser.fin&&!(S.wd&&S.wd[S.part===2?'ant':'armR'])};   /* nrm : l'ultime fait aussi la blessure de la rage 2 (Facile, Normal) */
+  if(ser.fin)LIEU.avance();
   /* l'ultime reste affiché jusqu'à la fin de la transition ou de la chute ; un sort simple laisse la place à son contre dès que la lanterne se lève */
   if(!big)for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+(ct?Z.lag.n-Z.ctr.off:1.8)}
 /* la série a échoué : ses scènes s'arrêtent vite */
 function cut3(ser){for(const sp of S.sps||[])if(sp.ser===ser)sp.cut=gt+.8}
 /* le contre touche : les blessures qui restent (couronne, bras, poitrail, bois) ; le dernier PV de la partie 1 ouvre la transition, celui de la partie 2 la chute */
 function wound3(){const ser=S.cnt&&S.cnt.ser,wd=S.wd=S.wd||{};
-  if(ser&&ser.rage&&!ser.fin){const k=S.part===2?(ser.rage===1?'open':'ant'):(ser.rage===1?'crown':'armR');wd[k]=1}}
+  if(ser&&ser.rage&&!ser.fin){const k=S.part===2?(ser.rage===1?'open':'ant'):(ser.rage===1?'crown':'armR');if(ser.rage===2)S.wdT=S.cfx.t0+CF3_T.pose+(k==='ant'?CF3_T.cerf2.plus:0);else wd[k]=1}}
+/* rage 2 : la scène du contre montre le bras ou le bois qui part ; l'état du boss le prend à la fin */
+function pose3(){if(S.wdT==null||gt<S.wdT)return;S.wdT=null;S.wd[S.part===2?'ant':'armR']=1;if(S.part===2)S.wd.mur=1}
 function bossDown3(){S.ser=null;S.held=false;$('ward').classList.remove('down');
   if(S.part!==2){S.mode='trans';S.transT=S.cnt.t0;S.wd=S.wd||{};S.wd.armR=1;scene3('trans',startPart2);return}
-  S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt.t0;scene3('out',fin3)}
+  S.mode='ko';S.wd=S.wd||{};S.wd.ant=1;LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt.t0;scene3('out',fin3)}
 /* la souche s'est fendue, le cerf en est sorti : seconde partie, PV du boss remis à neuf, blessures gardées (la souche et le bras restent au sol) */
 function startPart2(){LB.scene.fin();S.part=2;S.p2T=gt;S.ragesN=0;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.roar=null;S.last=null;S.sn=0;if(!S.d.trial)S.flashHit=0;   /* la naissance a déjà rendu la lumière */
   S.mode='play';S.held=false;S.nextAt=gt+1.2;hud()}

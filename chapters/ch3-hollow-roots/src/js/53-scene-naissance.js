@@ -1,5 +1,5 @@
 /* ---------- NAIS3 : la naissance du Cerf (planche docs/planches/src-c3-spectacle, scène 1, validée le 25 déc. 2026) ----------
-   v : secondes depuis le départ du dernier contre (S.transT). Le feu s'éteint, tout devient noir ; deux yeux s'ouvrent dans le bois ; la souche éclate en ses vrais morceaux ; il se cabre, noir, devant une lune énorme ;
+   v : secondes depuis le départ du dernier contre (S.transT), moins film.retard (la hache finit d'abord). Le feu s'éteint, tout devient noir ; deux yeux s'ouvrent dans le bois ; la souche éclate en ses vrais morceaux ; il se cabre, noir, devant une lune énorme ;
    ses sabots retombent et la lumière revient. Instants : SP.p3a.naiss.film (06-tables.js). Jusqu'à la nuit, l'image est celle de la souche (48-p3-fx.js) ; ensuite la scène peint tout elle-même. ---------- */
 const NAIS3=(()=>{
 const {HZ:hz,cl:c1,sm:lis,eo:vif,w:fen,lp:mel,rais:rais_,bouffee:bouf,brume:brum,nuee:nue,poudre:poud,bois:gbois,corps:gcorps}=LB.grands,{TAU_,piste,bmp_,chocs,camera,coupeCam,vise,voile,noir,halo,bandes,veilleur,lointain,contreJour,couper,chemin,cuireMorceaux,poserMorceau,oeilCerf,crete,toile_,poud5,yeux1,geo}=OUT3;let v=0;

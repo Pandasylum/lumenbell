@@ -27,6 +27,7 @@
      ink           contre-jour de dos, d'une seule encre
      dos           vue de dos en couleurs (carton titre du Chapitre II), même bâton et même lanterne ;  scale vaut aussi pour ink et dos
      visage        rien ne barre sa visière : le bras et le bâton passent par-dessus le capuchon (il guide son esprit, 28-esprit.js)
+     sansBaton     0 à 1 : son bâton s'efface, il prend à deux mains une pierre ou une lame (28-esprit.js)
      Rend {lx, ly : la lanterne, shake, prise : [x, y] de la main telle qu'elle est dessinée, puis le repère du corps}.
      inFrame(ctx, g)  dessin du chapitre dans le repère du Veilleur, après lui (rayon d'un contre, anneau de prise)
      anim          false : ni suivi ni retombée ; objet : remplace des valeurs des courbes du corps (x, y, sx, sy, lean, souffle, tete,
@@ -527,7 +528,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     /* geste trop loin pour le bras : c'est le bâton qui vient à la main, jamais la main qui le quitte */
     let hN2=far?SN:tient(SN,long(G.h,-68*G.cnt),RG.bN[0]+RG.bN[1]-1.5);{const ex=SN[0]-hN2[0],ey=SN[1]-hN2[1],d=Math.hypot(ex,ey),k=(d-RG.bN[0]-RG.bN[1]+1.5)/d;if(k>.001){const mv=p=>[p[0]+ex*k,p[1]+ey*k];hN2=mv(hN2);G=Object.assign({},G,{h:mv(G.h),sb:mv(G.sb),st:mv(G.st)})}}
     const pF=tient(SF,long(G.h,far?0:-21*(1-G.cnt)-27*G.cnt),38.5),fr=T(mL),k2=far?1:G.deux,hF2=[fr[0]+(pF[0]-fr[0])*k2,fr[1]+(pF[1]-fr[1])*k2];
-    const BF=bras(c,SF,hF2,RG.bF,1,true,rim,-1);if(k2<.9)mainL(c,[BF.H[0]-BF.u[0]*2,BF.H[1]-BF.u[1]*2],BF.u,G.mf+(1-G.mf)*k2);if(JN&&JN.main)JN.main(c,BF.H,BF.u);
+    const BF=bras(c,SF,hF2,RG.bF,1,true,rim,-1);m.mains=[null,BF.H];if(k2<.9)mainL(c,[BF.H[0]-BF.u[0]*2,BF.H[1]-BF.u[1]*2],BF.u,G.mf+(1-G.mf)*k2);if(JN&&JN.main)JN.main(c,BF.H,BF.u);
     /* jupe de la tunique : suit les genoux */
     const w0=T([-12,-5]),w1=T([15,-5]),bas=Math.min(-5.5,Math.max(kN[1],kF[1])+1.5),xa=Math.min(kN[0]-10,HP[0]-14),xb=Math.max(kF[0]+7,HP[0]+15),sw=m.jx,gx=Math.max(w1[0]+3+sw*.2,kF[0]+13),gy=Math.min((w1[1]+bas)/2,kF[1]-4);
     const jup=()=>{c.beginPath();c.moveTo(w0[0],w0[1]);c.quadraticCurveTo(w0[0]-3+sw*.2,(w0[1]+bas)/2,xa+sw*.6,bas+1);c.quadraticCurveTo((xa*2+xb)/3+sw,bas+4.6,(xa+xb)/2+sw,bas+1);c.quadraticCurveTo((xa+xb*2)/3+sw,bas+4,xb+sw*.8,bas-2);c.quadraticCurveTo(gx,gy,w1[0],w1[1]);c.closePath()};
@@ -566,7 +567,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const der=m.vis&&!far&&(()=>{const C=Math.cos(rt),S=Math.sin(rt),E=ik(SN,hN2,RG.bN[0],RG.bN[1],1),l=p=>{const x=p[0]-N[0],y=p[1]-N[1];return[(x*C+y*S-2)/19,(-x*S+y*C+19)/21]},touche=(a,b)=>{a=l(a);b=l(b);const dx=b[0]-a[0],dy=b[1]-a[1],k=Math.max(0,Math.min(1,-(a[0]*dx+a[1]*dy)/(dx*dx+dy*dy||1)));return Math.hypot(a[0]+dx*k,a[1]+dy*k)<1};return touche(E[0],E[1])||touche(G.sb,G.st)})();if(!der)capuchon();
     /* bâton ; doigts de la main du fond quand elle le tient ; bras de devant, qui passe devant tout */
     baton(G);if(k2>=.9)poing(c,BF.H,an,1);
-    const B=bras(c,SN,far?T([-9+mL[0]*.2,8+mL[1]*.4]):hN2,RG.bN,1,false,rim*.8,far?1:-1);if(far)mainL(c,[B.H[0]-B.u[0]*2,B.H[1]-B.u[1]*2],B.u,G.mf);else poing(c,B.H,an,1);if(der)capuchon();
+    const B=bras(c,SN,far?T([-9+mL[0]*.2,8+mL[1]*.4]):hN2,RG.bN,1,false,rim*.8,far?1:-1);m.mains=[B.H,BF.H,[B.H[0]-B.u[0]*21,B.H[1]-B.u[1]*21]];if(far)mainL(c,[B.H[0]-B.u[0]*2,B.H[1]-B.u[1]*2],B.u,G.mf);else poing(c,B.H,an,1);if(der)capuchon();
     const ea=Math.atan2(B.E[1]-SN[1],B.E[0]-SN[0])-PI/2;c.save();c.translate(SN[0],SN[1]);c.rotate(ta+(ea-ta)*.24);if(JN){JN.ep(c,rim);c.restore();return}
     pc(c,'M-9.4 1C-9.6 9 -4 12.6 1 12.4C6 12 9 8 8.6 1Z',KP.acierS,['M-9.4 6C-6 12 4 13 9 5L9 14H-10Z','rgba(143,157,219,.25)']);tr(c,'M-8.4 7.4C-5 12.4 4.6 12.8 8 6.4',KP.laiton,1.2);
     pc(c,'M-10.6 2.6C-12 -7 -5 -11.4 1 -11C8 -10.6 11.4 -4.6 10 2.4C6 7.6 -6 8 -10.6 2.6Z',KP.acier,['M-11 0C-12 -8 -5 -12 1 -11.6C4 -11.4 6 -10 7.6 -8C0 -9 -6 -6 -7.4 3Z','rgba(178,194,255,.55)','M-9 3C-3 5 5 4 10 -2L11 9H-9Z','rgba(6,7,30,.42)']);
@@ -886,7 +887,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     /* fin d'un demi-tour : la cape ouverte, l'élan des pans et de la lanterne passent au dessin courant */
     if(tu&&!tu.on&&tu.fini){tu.fini=false;if(m.pan){const d=tu.dir;m.cp=m.pan[d];m.pan=null;m.ac=0;m.tx+=m.sj*d;m.vtx=(m.vtx||0)+m.sjv*d;if(s){const x=W.anim.swing.max;s.sw=Math.max(-x,Math.min(x,m.pl*d));s.sv=m.plv*d;G.lampe+=s.sw}}}
     if(tu&&tu.on){if(tu.neuf||!m.pan){tu.neuf=false;m.pan={};m.pan[-tu.dir]=m.cp;m.tp=m.lx0=null;m.sj=m.sjv=m.pl=m.plv=0}LC=veilleurT(c,Gb,m,t,rm?0:dt,rim,mL,tu,{gl,col,lamp})}
-    else veilleur(c,Gb,m,t,rm?0:dt,G.X/sc,rim,mL,!!g.far,G=>{LC=(JN?JN.hampe:hampe)(c,G.sb,G.st,gl,col,G.lampe,lamp);
+    else veilleur(c,Gb,m,t,rm?0:dt,G.X/sc,rim,mL,!!g.far,G=>{if(o.sansBaton){c.save();c.globalAlpha*=1-o.sansBaton}LC=(JN?JN.hampe:hampe)(c,G.sb,G.st,gl,col,G.lampe,lamp);if(o.sansBaton)c.restore();
       const a=Math.atan2(G.st[1]-G.sb[1],G.st[0]-G.sb[0]),bx=Math.cos(a),by=Math.sin(a);
       /* lumière rassemblée au bout du bâton (contres de la phase II du C1), rayon court */
       if(au>0){const gr=36*au,og=c.createRadialGradient(LC[0],LC[1],0,LC[0],LC[1],gr*2);og.addColorStop(0,'rgba(255,255,255,1)');og.addColorStop(.4,'rgba(255,240,176,.7)');og.addColorStop(1,'rgba(255,217,102,0)');c.fillStyle=og;c.beginPath();c.arc(LC[0],LC[1],gr*2,0,6.283);c.fill()}
@@ -901,8 +902,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(o.lanternCol===LB.DENY_COL||o.lanternCol===LB.access.T.violet){const h=LB.heure();c.save();   /* appui refusé : la lanterne fume (Kevin, 22 déc. 2026), en plus de sa couleur */
       for(let i=0;i<3;i++){const u=rm?(i+.5)/3:(h*1.6+i/3)%1;c.fillStyle='rgba(176,166,192,'+(.85*(1-u))+')';c.beginPath();c.arc(lx+Math.sin(i*2.1+u*5)*5*k,ly-(20+34*u)*k,(3.5+4*u)*k,0,6.283);c.fill()}c.restore()}
     if(o.fx!==false||o.id==null)LB.contre.veilleur(c,x,y,lx,ly,pose);
-    /* prise : la main telle qu'elle est dessinée, corps penché compris, puis le repère du corps (28-esprit.js) */const pr=g.hand||[46,-66];
-    return{lx,ly,shake:rm?0:(A.shake||0)*ZR*sc,prise:[G.X+pr[0]*G.SX*cr-pr[1]*G.SY*sr,G.Y+pr[0]*G.SX*sr+pr[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]};
+    /* prise : la main telle qu'elle est dessinée, corps penché compris, puis le repère du corps ; mains : celle de devant, celle du fond, l'avant-bras de devant (28-esprit.js) */const pr=g.hand||[46,-66],pt=p=>{const a=(sub?p[0]*G.bs:p[0])*G.SX,b=(sub?p[1]*G.bs+G.bdy:p[1])*G.SY;return[G.X+a*cr-b*sr,G.Y+a*sr+b*cr]};
+    return{lx,ly,mains:o.id==='esprit'&&m.mains&&m.mains[0]?m.mains.map(pt):null,shake:rm?0:(A.shake||0)*ZR*sc,prise:[G.X+pr[0]*G.SX*cr-pr[1]*G.SY*sr,G.Y+pr[0]*G.SX*sr+pr[1]*G.SY*cr,cr,sr,G.SX,G.SY,G.X,G.Y,G.R]};
   };
 })();
 /* Dôme de la garde tenue (déplacé du Chapitre II, phase III ; rayon 136 depuis le 8 novembre pour envelopper la tête du Veilleur (92 avant : la tête, à ~130 px, dépassait) ; utilisé aussi par l'onglet Tuto). LB.DOME_FX : rayon r, délai puis

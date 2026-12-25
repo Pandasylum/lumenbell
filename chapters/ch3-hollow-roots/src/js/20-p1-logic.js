@@ -114,7 +114,7 @@ const thrKeys=()=>LB.rageHp(S.d.bd,S.ph===3?3:1);
 function turn(){
   const n=LB.rageState.check(S,thrKeys(),true);
   if(n){arrive(n);S.ragesN=n;S.rageT=gt;S.roar={t0:gt,t1:gt+LB.rageState.dur(n),n};S.nextAt=S.roar.t1;S.shake=10;return}
-  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'sentier':'procession'],gt,{rage:r});return}
+  if(S.rageNext&&!S.finalDone){const r=S.rageNext;S.rageNext=0;plan([r===1?'sentier':'procession'],gt,{rage:r});if(r===2)LIEU.rage2();return}
   if(!S.finalDone&&LB.rageState.isFinal(S,true)){S.finalDone=true;arrive(S.ga);S.roar={t0:gt,t1:gt+LB.BOSS_RULES.rageDur2,n:9};S.shake=10;plan(['foret'],S.roar.t1,{fin:true,rage:9});return}
   if(learning()){plan(['promeneur'],gt,{learn:true});return}   /* la première série : le Promeneur qui apprend le relâcher */
   comboSeries()}
@@ -131,13 +131,13 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
     S.cnt={t0,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ct?ct.hit:big?R.hitBig:R.hit,dur:ct?ct.dur:big?R.durBig:R.dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
     S.cfx={t0,kind,ser,len:ct?ct.len:P2.fx.len[kind]};if(ser.fin)LIEU.avance();
     if(kind==='liens')S.cfx.src=ser.th.filter(x=>x.k==='vill'&&x.res==='ok').sort((a,b)=>b.ti-a.ti)[0]||null;   /* la bougie dont la flamme part (28-p1-render.js) */
-    if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : la foudre de la rage 1 la fend, celle de la rage 2 la fait tomber (38-p2-render.js) */
+    if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : le contre de la rage 1 la fend, celui de la rage 2 la fait tomber (38-p2-render.js) */
     return}
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
-  const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : la foudre touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
-  /* blessures (25-egares-corps.js) : instants où la foudre des rages 1 et 2 les casse ; ce qui manque casse au dernier assaut */
+  const R=P1.riposte;S.cnt={t0:gt,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ser.fin?R.hitFin:ser.rage?R.hitRage:R.hit,dur:ser.rage&&!ser.fin?R.durRage:R.dur};LB.feats.unlock('k-riposte');   /* rages : le coup touche à hitRage ; dernier assaut : la cinématique de fin part tout de suite */
+  /* blessures (25-egares-corps.js) : instants où le contre des rages 1 et 2 les casse ; ce qui manque casse au dernier assaut */
   if(ser.fin)S.ble=[0,1].map(i=>S.ble&&S.ble[i]!=null?S.ble[i]:gt+P1.end.boom);else if(ser.rage){S.ble=S.ble||[];S.ble[ser.rage-1]=gt+R.hitRage}
-  S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]}}
+  S.cfx={t0:gt,kind,ser,len:P1.fx.len[kind]};if(kind==='r2')S.abat=gt}   /* l'arbre du chemin tombe (12-lieu.js) */
 /* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js) : sons, arrêt sur image et secousse du Chapitre III ; le point visé est celui de la gerbe du boss (DY3_T.gerbe). */
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:14};
 LB.impact.T.mat=['#3a2b19','#1e2116','#ffd27a'];   /* bois sombre et ambre */
@@ -149,7 +149,7 @@ function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);LB.parfait.contre(n>=2);  
   hud();
   /* la chute : cinématique de fin (28-p1-render.js, SP.p1.end) ; l'onde du bouclier couche chaque égaré à son passage, et ce qui tombe reste au sol */
   if(S.ph===3){wound3();if(S.bossHp<=0)bossDown3();return}   /* phase III : blessures durables, transition souche → cerf, chute du cerf */
-  if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');return}   /* phase II : la chute est la fin de l'ultime (grande foudre, la masse se déchire), comptée depuis son départ */
+  if(S.bossHp<=0&&S.ph===2){S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt?S.cnt.t0:gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');return}   /* phase II : la chute est la fin de l'ultime (grand contre, la masse se déchire), comptée depuis son départ */
   if(S.bossHp<=0){const E=P1.end;S.mode='ko';LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=gt;scene3('out',fin3);S.ser=null;S.held=false;$('ward').classList.remove('down');
     for(let i=0;i<9;i++)if(S.fall[i]<-8&&gt>=S.arr[i])S.fall[i]=gt+E.boom+TRZ.fallD(SL[i].x-hx,E)}}
 function update(dt){
@@ -187,6 +187,7 @@ function update(dt){
   if(S.cnt){if(!S.cnt.hit&&gt>=S.cnt.t0+S.cnt.hitAt){S.cnt.hit=true;damage(S.cnt.dmg);if(S.cnt.stop)LB.impact.stop(S.cnt.stop)}
     if(S.mode==='play'&&gt>=S.cnt.t0+S.cnt.dur){S.nextAt=reprise(S.cnt.t0+S.cnt.hitAt+LB.recup('ok',poidsC3(S.cnt.ser)),S.cnt.ser);S.cnt=null}}
   if(S.mode==='play'&&!S.ser&&!S.cnt&&!S.roar&&gt>=S.nextAt){if(S.ph===3)turn3();else if(S.ph===2)turn2();else turn()}
+  if(S.ph===3)pose3();
   /* ménage : un effet résolu reste à l'écran (P1.fx.keep), et jusqu'à la fin du contre de sa série (épines plantées, liane tombée, dormeurs, ronces) ; puis il s'efface (gone) */
   const live=th=>th.ser&&(th.ser===S.ser||(S.cfx&&th.ser===S.cfx.ser&&gt<S.cfx.t0+S.cfx.len));
   for(const th of S.th)if(th.res&&th.gone==null&&!live(th))th.gone=Math.max(gt,(th.okT||th.mT||th.ti)+PHs().fx.keep-.6);

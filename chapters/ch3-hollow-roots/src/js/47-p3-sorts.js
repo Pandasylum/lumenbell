@@ -1,7 +1,7 @@
 /* ===================== SORTS3 : la matière des sorts et des contres de la phase III, faite avec les brins du boss (BN, 45-p3-corps.js) =====================
    Mêmes signatures, mêmes instants et mêmes places que les dessins d'origine : seul le trait change.
    Tout part de la terre ou du boss, pousse, frappe, puis se retire par où il est venu : rien n'apparaît ni ne s'efface sur place. */
-const SORTS3=scene=>{const{LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt,lueurB,eclair}=scene,{rnd,pg,sm,ez,cl}=B3;
+const SORTS3=scene=>{const{LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt}=scene,{rnd,pg,sm,ez,cl}=B3;
 const {rub,sp,spc,forme,fil,tr,mousse,mix,m2,EC,EO,CO,SEV,SEH}=BN;
 const TIGE={s:'#1c2518',b:'#425331',l:'#748a4c',h:'#abbe89',k:'#0e150f'},RON={s:'#121211',b:'#3a2e22',l:'#6f583a',h:'#aa9a7b',k:'#0b0c0c'};
 const LC=[['#7f5323','#b7833d','#cba166'],['#966628','#ba8945','#ecc070'],['#ad7e3a','#c7a264','#f6d592'],['#5c3f1c','#916832','#b3874a'],['#345a2c','#5c9445','#83ae65'],['#477736','#7ab05b','#9bc875'],['#5e8e47','#83ae65','#b5dd97'],['#c67c28','#ffb84a','#fff0b8']];
@@ -102,24 +102,8 @@ function gust(c,d,big,seed,bare){if(d<0||d>.75)return;const v=d/.75,r=rnd(seed),
 /* la racine qui pousse le Porteur : elle rampe derrière lui, deux doigts d'écorce au creux de son dos */
 function pousse(c,tip,b,rk,T){const m=[mix(b[0],tip[0],.5),GYW-2],N=20,e=N*rk,n=Math.floor(e),P=[];for(let i=0;i<=n;i++){const q=bzAt(b,m,tip,i/N);P.push([q[0],q[1]+Math.sin(i*.7+T*2)*3*Math.sin(i/N*Math.PI)])}if(n<N)P.push(bzAt(b,m,tip,rk));if(P.length<4)return;const t=P[P.length-1];
   rub(c,P.map((q,i)=>[q[0],q[1]+5+Math.sin(i*.8)*3]),[8,7,5,3.4,1],EO,{n:1,seed:71,li:.6,sec:1});rub(c,P,[12,10.5,8.4,6,4],EC,{n:2,seed:72,nl:1,li:.7,rim:1.2,warm:.4,sec:1});for(const s of[-1,1])rub(c,sp([t,[t[0]-7,t[1]+s*9],[t[0]-17,t[1]+s*7]],4),[4,3.2,.5],EC,{li:.8});BN.flux(c,P,.55,T,.2,1.4)}
-/* nuées d'orage : des masses rondes à trois tons, le ventre éclairé quand la foudre gronde */
-function storm(c,T,k){if(k<=.01)return;c.save();c.fillStyle='rgba(6,8,26,'+.55*k+')';c.fillRect(-60,-60,W+120,H+120);const x0=DEC.MOON[0],fl=Math.sin(T*31)>.75?1:0;
-  for(let i=0;i<9;i++){const r=rnd(140+i),dep=i%3,x=x0-300+i*76+Math.cos(T*.9+i*.7)*(26+i*5)-(1-k)*(150+dep*50),y=6+dep*25-(1-k)*70+Math.sin(T*1.3+i)*5,w=120+r()*80,F=[];for(let j=0;j<=8;j++){const u=j/8;F.push([x-w+2*w*u,y+(10+r()*16+5*Math.sin(T*2+j+i))*Math.sin(u*Math.PI)+(j%2?9:0)])}const Q=spc(F.concat([[x+w*.8,y-40],[x,y-58],[x-w*.8,y-40]]),4),C=[['#171932','#272a4a','#4b4f7c'],['#1e2140','#31345a','#5b6090'],['#262a4c','#3d416c','#737aae']][dep];
-    c.globalAlpha=.94*k;fil(c,Q,C[0]);fil(c,Q.map(q=>[q[0]+8,q[1]-13]),C[1]);if(fl){c.globalAlpha=.5*k;fil(c,Q.map(q=>[q[0]+4,q[1]-22]),C[2])}c.globalAlpha=.55*k;tr(c,Q.slice(2,30),C[2],1.4)}
-  c.globalAlpha=1;if(fl)lueurB(c,x0,40,170,.35*k);c.restore()}
 /* la terre remuée au bord des moitiés de souche qui s'enfoncent */
 function enfouir(c,k,a){if(k<=0||a<=0)return;c.save();c.globalAlpha*=a*Math.min(1,k*6);for(const [x,w,sd] of[[STX-150,175,3],[STX+160,175,8]]){const r=rnd(sd),F=[];for(let i=0;i<=10;i++){const u=i/10;F.push([x-w+2*w*u,STY+4-(5+r()*9)*Math.sin(u*Math.PI)])}for(let i=10;i>=0;i-=2)F.push([x-w+2*w*i/10,STY+9+(i%4)]);forme(c,spc(F,3),'#16201e',[[spc(F,3).map(q=>[q[0]+4,q[1]-7]),'#27352f']],'#495c4e',1)}c.restore()}
-/* tornade de foudre : des nappes de vent qui s'enroulent l'une dans l'autre, le ventre sombre, l'arête claire ; elle monte du sol, aspire, puis se défait vers le ciel */
-function tornado(c,x,gy,h,w,T,ch,al){if(h<=4||al<=0)return;c.save();c.globalAlpha*=al;c.lineCap='round';const N=15,sx=v=>x+Math.sin(v*3.2+T*1.7)*16*v+Math.sin(v*7-T*3)*5*v,rad=v=>mix(w*.15,w,Math.pow(v,.9))*(1+.07*Math.sin(v*9-T*6));
-  const croi=(v,a0,len,ep,col)=>{const y=gy-v*h,R=rad(v),A=[],B=[];for(let i=0;i<=12;i++){const u=i/12,a=a0+len*u,e=Math.sin(u*Math.PI)*ep;A.push([sx(v)+Math.cos(a)*R,y+Math.sin(a)*R*.17-e*.5]);B.push([sx(v)+Math.cos(a)*R*.985,y+Math.sin(a)*R*.17+e*.5])}fil(c,A.concat(B.reverse()),col)};
-  const cor=(k,col)=>{const A=[],B=[];for(let i=0;i<=22;i++){const v=i/22,q=1+.05*Math.sin(v*24-T*9);A.push([sx(v)-rad(v)*k*q,gy-v*h]);B.push([sx(v)+rad(v)*k*q*(k<1?.72:1),gy-v*h])}fil(c,A.concat(B.reverse()),col)};
-  for(let i=0;i<N;i++){const v=(i+.5+(T*1.1)%1)/N;if(v<1)croi(v,Math.PI+.2+Math.sin(i*2.1+T*2)*.3,2.6,13+15*v,'rgba(18,20,40,.6)')}
-  cor(1,'rgba(24,27,52,.6)');cor(.7,'rgba(44,49,84,.5)');cor(.34,'rgba(86,95,142,.4)');
-  for(let i=0;i<N;i++){const v=(i+(T*1.1)%1)/N,f=Math.sin(Math.min(1,v)*Math.PI);croi(v,-.35+Math.sin(i*1.7+T*3)*.5,2.9,(15+17*v),i%2?'rgba(33,37,68,.8)':'rgba(66,73,116,.72)');if(i%3!==1){const b=(i*2.3+T*5)%2.6;croi(v+.012,-.3+b*.5,.7+1.3*Math.abs(Math.sin(i*2.7+T*2)),2+4*v,'rgba(206,216,255,'+(.3+.45*ch)*f+')')}}
-  const r=rnd(41);for(let i=0;i<22;i++){const v=(r()+T*.7)%1,a=T*8+r()*TAU,q=rad(v)*(.8+r()*.45),X=sx(v)+Math.cos(a)*q,Y=gy-v*h+Math.sin(a)*q*.17,z=r();if(Math.sin(a)<-.2)continue;if(i%3)leaf(c,X,Y,6+z*4,a*2,LEAF[i%4]);else fil(c,[[X-5,Y-1],[X+1,Y-3],[X+6,Y+1],[X,Y+3]],'#323526')}
-  for(let i=0;i<9;i++){const a=i/9*TAU+T*4,X=x+Math.cos(a)*w*.55,Y=gy+Math.sin(a)*9;c.fillStyle=i%2?'rgba(58,54,44,.75)':'rgba(34,34,34,.8)';c.beginPath();c.ellipse(X,Y-4,17+5*Math.sin(T*6+i),8,0,0,TAU);c.fill()}
-  if(ch>0){const q=rnd(3+((T*18)|0)),n=1+Math.round(ch*5);for(let i=0;i<n;i++){const v1=.1+q()*.8,v2=Math.min(1,v1+.08+q()*.2),d=q()<.5?-1:1;eclair(c,[sx(v1)+d*rad(v1)*q(),gy-v1*h],[sx(v2)-d*rad(v2)*q(),gy-v2*h],(q()*900|0)+1,6,24,1+ch*1.3)}}
-  c.restore()}
 /* fleur d'ambre du contre : six pétales pleins, chacun s'ouvre à son tour */
 function flowerA(c,x,y,r,rot,al){if(r<1||al<=0)return;c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(rot);for(const [n,R,o,C] of[[6,1.1,.52,['#a3541d','#c97a26','#f0b45a']],[6,.78,0,['#d47e31','#f0a23c','#ffe9a6']]])for(let m=0;m<n;m++){c.save();c.rotate(o+m*TAU/n);const q=r*R;fil(c,spc([[q*.12,0],[q*.42,-q*.27],[q*.86,-q*.2],[q,0],[q*.86,q*.2],[q*.42,q*.27]],4),C[0]);fil(c,spc([[q*.14,-q*.02],[q*.42,-q*.25],[q*.84,-q*.18],[q*.97,-q*.02],[q*.6,q*.1]],4),C[1]);fil(c,spc([[q*.44,-q*.18],[q*.8,-q*.14],[q*.9,-q*.05],[q*.56,-q*.06]],4),C[2]);tr(c,[[q*.2,0],[q*.8,q*.02]],C[0],1.1);c.restore()}
   for(let i=0;i<9;i++){const a=i*.7,z=r*(.1+.13*(i%3)/2);c.fillStyle=i%2?'#fff6d0':'#ffc85a';c.beginPath();c.arc(Math.cos(a)*z,Math.sin(a)*z,r*.05,0,TAU);c.fill()}c.restore()}
@@ -147,4 +131,4 @@ function tourbillon(c,m,cols,C,r,k,on,lt,full,spin){const al=c.globalAlpha,a=on*
 function bord(c,C,r,on,full,lt){c.save();const al=c.globalAlpha*on,q=r*1.16;c.lineCap='round';
   for(let j=0;j<3;j++){const a0=lt*(full>0?1.2:3)+j*TAU/3;for(let i=0;i<6;i++){const a=a0+i*.255,z=Math.sin((i+.5)/6*Math.PI);c.globalAlpha=al*(.35+.6*z);c.strokeStyle=full>0?'#ffcf74':'#e1e6d2';c.lineWidth=(full>0?4.4:2.4)*z+.5;c.beginPath();c.arc(C[0],C[1],q+(j-1)*1.6,a,a+.275);c.stroke()}}
   if(full>0){c.strokeStyle='#ffe0a0';c.lineWidth=2.4;for(let i=0;i<9;i++){const a=i*TAU/9+.35*Math.sin(i*5),z=((lt*3.1+i*.37)%1),k=r*(1.28+.5*z);c.globalAlpha=al*(1-z);c.beginPath();c.moveTo(C[0]+Math.cos(a)*k,C[1]+Math.sin(a)*k);c.lineTo(C[0]+Math.cos(a)*(k+9*(1-z)+2),C[1]+Math.sin(a)*(k+9*(1-z)+2));c.stroke()}}c.restore()}
-return{VM,tourbillon,bord,enfouir,tornado,leaf,petale,blossom,petals,shards,spike,onde,etau,sapling,acorn,puffball,spores,firefly,bramble,ronce,rameau,seveSol,gust,pousse,storm,flowerA,vesseL,chip,ghost,hardeVient,motte,RON,pieces:K}};
+return{VM,tourbillon,bord,enfouir,leaf,petale,blossom,petals,shards,spike,onde,etau,sapling,acorn,puffball,spores,firefly,bramble,ronce,rameau,seveSol,gust,pousse,flowerA,vesseL,chip,ghost,hardeVient,motte,RON,pieces:K}};
