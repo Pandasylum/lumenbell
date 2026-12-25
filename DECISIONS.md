@@ -263,4 +263,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C3 : contres de rage et d'ultime dans le jeu, sans foudre, décor cassé qui reste ; lanterne de l'esprit entière au C1, C2, C3 (planche validée) · docs/decisions/2026-12-25-c3-contres-finaux.md
 - 2026-12-25 · C7 : l'Umbryn lance une attaque de l'ombre du géant de chaque tour perdue ; une tour gardée n'aide pas; le choix du C6 change le combat · docs/decisions/2026-12-25-c7-tours.md
 - 2026-12-25 · Hub et comptine du terrain d'entraînement : même mélodie, le thème du Veilleur (mêmes durées et boucles) · docs/decisions/2026-12-25-theme-veilleur.md
-- 2026-12-25 · C7 : les six fantômes et leurs géants en ombre, sortie du sol et mouvement validés · docs/decisions/2026-12-25-c7-fantomes.md
+- 2026-12-25 · C7 : les six fantômes et leurs géants en ombre, l'esprit blanc et les sept couleurs, dessins et mouvements validés · docs/decisions/2026-12-25-c7-fantomes.md
