@@ -57,7 +57,7 @@ function peintP1(c,T){const F=S.f,cam=F.cam,R=F.r1,fixe=LB.motion.reduced(),kx=c
   const z=1+.075*r[0]+.045*r[1]+.06*r[2],px=VX+150,py=VY-60,av=1-S.bossHp/S.bossMax,storm=cl(.1+.3*Math.pow(av,1.5)+.55*r[0]+.6*r[1]+.6*r[2]);
   c.setTransform(kx,0,0,kx,0,0);{const m=F.ent||F.mort;SCN4.suis(F,F.ent?'e1':m?'f1':null,m?T-m.t0:0,T)}c.save();if(!SCN4.cam(c))TF.cam(c,px,py,fixe);c.translate(px,py);c.scale(z,z);c.translate(sh-px,sh*.4-py);const vu=F.ent&&cadreX(c),hors=(x,g,d)=>vu&&(x+d<vu[0]||x-g>vu[1]);
   const D=P1T.fin,f=F.fin==null?-9:T-F.fin,ds={pull:es((f-D.tire)/.5),open:es((f-D.ouvre[0])/D.ouvre[1]),lt:f-D.tire+2.8};
-  LUX.note(c);P1D.decor(c,T,cam,ds,lan,F.END);SCN4.dos(c);gaps(c,T,cam);
+  LUX.note(c);P1D.decor(c,T,cam,ds,lan,F.END);SCN4.dos(c);if(F.ult)for(const q of F.ult.q)if(T>=q.th-P1T.ult.vol)DF.note(F,q,T);DF.sol(c,F,T,cam,lan);gaps(c,T,cam,lan);
   const B=F.br,ST=B.map(b=>etat(b,T)),PT=B.map((b,i)=>broPts(b,ST[i])),out=[],ord=B.map((b,i)=>i).filter(i=>ST[i].x>-E-60&&ST[i].x<W+E+60).sort((a,b)=>ST[a].y-ST[b].y);
   const sorts=ph=>{B.forEach((b,i)=>b.c.forEach(q=>{if(T>q.t0-1.2)drawCast(c,b,q,ST[i],GE1.main(b,q,ST[i],PT[i],T),T,cam,ph)}));if(F.ult)F.ult.q.forEach(q=>drawWave(c,q,T,cam,ph))};
   tide(c,T,'sol');murs(c,T,cam,'sol');sorts('sol');
