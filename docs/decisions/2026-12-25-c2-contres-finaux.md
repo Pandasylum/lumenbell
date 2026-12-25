@@ -15,9 +15,9 @@ Planche validée par Kevin le 25 décembre 2026 (« Le reste me semble ok ») : 
 Table `RIP_T`, une seule source. Le dégât tombe entre 1,25 et 1,8 s après le départ du contre dans les rages, à 3,65 s pour l'ultime de l'Ancien. La naissance du Phare dure 1,9 s de plus. Le boss attend la fin de la scène pour relancer. Dégâts, paliers et gestes du joueur inchangés.
 
 ## Écarts avec la planche
-- Naissance et chute du Phare : la rupture garde l'éclat de lumière et les tôles de la PR 622, déjà validés, au lieu du fondu et de la gerbe d'eau de la planche.
+- Naissance et chute du Phare : l'éclat de lumière et les tôles de la PR 622 restent, et la gerbe d'eau de la planche jaillit par-dessus (demandé par Kevin, 25 déc., 20 h 41) ; pas de fondu entre les deux images.
 - Le dégât tombe à l'image du choc ; la planche l'avançait d'environ 0,15 s par son ralenti.
-- Pendant le combat, les roues vues par la brèche de l'Ancien ne tournent pas (dessin cuit une fois) ; elles tournent à l'ultime.
+- La brèche de l'Ancien est cuite une fois pendant le combat : on n'y voit aucune roue. Les engrenages visibles sont ceux du cœur, qui tournent toujours, d'un cran toutes les 0,4 s ; ceux de derrière la brèche tournent à l'ultime.
 - Le verre du double de la Voix est repeint trente fois par seconde, à la finesse de l'écran.
 - Deux morceaux de l'Ancien restent au quai pendant tout le combat du Phare.
 
@@ -32,3 +32,4 @@ Une image, serveur sans carte graphique, médiane / la plus lourde pendant le co
 | Sans-Fond, rage 1, rage 2, ultime | 30 / 44, 31 / 47, 29 / 46 | 75 / 106, 72 / 94, 56 / 74 |
 
 Hors des contres : 0 à 5 ms de plus, sauf l'Ancien après une rage (17 à 26 ms, 29 avant que sa brèche soit cuite). Pas mesuré sur le Redmi. Les calques des trois phases restent sous leurs plafonds (`tests/squelette.js`).
+- La gerbe du Phare coûte 15 à 20 ms par image pendant 0,7 s (serveur sans carte graphique), à la naissance et à la chute seulement.

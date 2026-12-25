@@ -37,6 +37,16 @@ const jet=(c,p,a,l,L,u,ph)=>{if(L<6)return;const A=c.globalAlpha,N=8,TO=['31,102
 /* ce qu'elle encaisse se voit sur elle : la pénombre de la nuit, l'éclat au choc */
 const corps=(E,C)=>(c,fn,u)=>EL.corps(c,fn,{sombre:.22*ESP.vie(E,u),nuit:'8,14,20',bord:[6,-3,'#ffe0a0',Math.max(.6*ESP.vie(E,u),cl(sec(u,C,1)))],z:ZB});
 
+/* à la rupture, l'eau qu'elle retenait jaillit devant elle, monte, retombe et la découvre. d : temps depuis le premier filet ; o : { m: caméra de la scène, a: pied au départ, b: pied après la rupture (écran 960 x 540), z: échelle } */
+const EMB=['#4f9aa0','#a5dad4','#ecf8f0'];
+RIP.gerbe=(c,d,o)=>{if(d<=0||d>1.1)return;const z=o.z,q=sm(w(d,.14,.26)),X=lp(o.a[0],o.b[0],q),Y=lp(o.a[1],o.b[1],q),A=c.globalAlpha;c.save();c.translate(o.m.x-phOx(),o.m.y-phOy()-ACT_DY[3]);c.scale(1/o.m.z,1/o.m.z);c.translate(-W/2,-H/2);
+ /* l'embrun roule au pied, large et bas ; les jets en sortent */
+ const embrun=(i0,i1,al)=>{for(let i=i0;i<i1;i++){const t=d-.06*HZ(i,1);if(t<=0)continue;const f=(1-sm(w(t,.1+.16*HZ(i,4),.45+.4*HZ(i,5))))*Math.min(1,t*14);if(f<.01)continue;const g=(HZ(i,2)-.5)*2,e=eo(t/.35),r=(26+40*HZ(i,3))*z*(.35+.95*e);c.save();c.globalAlpha=A*al*f;c.translate(X+g*(60+120*e)*z,Y+(64-(18+88*HZ(i,6)*(1-.7*g*g))*e)*z+120*t*t);c.scale(1.35,.8);c.rotate(i);c.drawImage(LB.grands.bouffee(EMB,i%4),-r,-r,2*r,2*r);c.restore()}};
+ embrun(0,16,.5);
+ /* un rideau crevé, large comme la brèche : chaque jet sort à son moment, à sa hauteur */
+ for(let i=0;i<11;i++){const t=d-.012*((i*5)%11),b=(i-5)/5,f=eo(cl(t/.13))*(1-sm(w(t,.16+.05*HZ(i,7),.6+.2*HZ(i,8))));if(t<=0||f<.03)continue;jet(c,[X+(b*98+14*(HZ(i,9)-.5))*z,Y+(52+26*Math.abs(b)*HZ(i,11)-22*b*b)*z],-1.57+b*.62+(HZ(i,10)-.5)*.42,(17+9*HZ(i,12))*z,(330-150*b*b)*(.62+.5*HZ(i,13))*z*f,d+o.t,i*3+20)}
+ embrun(16,28,.42);for(const b of[-1,-.4,.3,.9])O.gouttes(c,[X+b*80*z,Y+30*z],d-.03-.02*Math.abs(b),34,o.v,25+Math.round(b*10),-1.57+b*.5,1.1,Y+170*z);c.restore()};
+
 /* ======== rage 1 : la mer crève la tour sous elle ======== */
 {const{H,V}=RIP_T.sf1,C=.62,X=760,ET=[[1.18,424,86],[1.36,372,72],[1.54,324,62]],PL=[322,390],QU=388,/* le bord du quai : la mer est derrière */
  E={K:2.4,sol:434,L:56,cour:0,ne:[.02,.32],part:[2.3,2.9],lune:'104,190,200',cles:[[0,18,-100,-1.4,0,.3,1,190],[.34,14,-124,-1.75,-.2,.9,2.4,178],[.48,14,-126,-1.8,-.22,.8,2,177],[C,34,-46,.95,.34,2,6,196,1],[1.1,34,-46,.98,.34,1.1,3,196],[1.62,34,-44,1,.36,.9,2.4,196],[H,26,-108,-1.2,-.1,1.8,-3,192,1],[2.3,24,-104,-1.35,-.04,.6,1.6,190],[9,20,-102,-1.4,0,.3,1,190]]};

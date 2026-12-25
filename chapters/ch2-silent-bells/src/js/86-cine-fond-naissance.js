@@ -88,6 +88,8 @@ function souffle(c,t){const x0=BXC-10,y0=G-150,u=(t-SORT)/.8;if(u<=0||u>=1)retur
 function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),bas=[B.x,B.y+RB*B.k*.2],ca=Math.cos(cg.r),sa=Math.sin(cg.r);c.lineCap='round';[-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=[bas[0]+dx*B.k*1.4,bas[1]];if(b[1]>a[1]-10)return;c.strokeStyle=i%2?'#bff6ea':'#5fc9bd';c.lineWidth=(1.4+(i%2)*1.2)*(1-.6*casse);c.beginPath();
     if(casse<=0){const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l<8)return;c.moveTo(...a);c.quadraticCurveTo((a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4,...b)}
     else if(casse<1){const h=26*(1-casse);c.moveTo(...a);c.quadraticCurveTo(a[0]+dx*.3,a[1]-h,a[0]+dx*.5*casse,a[1]-h+30*casse);c.moveTo(...b);c.quadraticCurveTo(b[0],b[1]+h*.6,b[0]+dx*.1,b[1]+h)}c.stroke()})}
+/* la gerbe de la sortie : ses deux pieds à l'écran, avant et après le recul de la vue */
+const GERBE_=t=>({m:cam(t),a:[448,236],b:[505,292],z:.72,v:560,t:5.87});
 /* ---------- la scène ---------- */
 const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pic(t,h,.01,.12));sh=Math.max(sh,9*pic(t,RU,.01,.2),4*pic(t,2.40,.01,.1),5*pic(t,2.74,.01,.1),4*pic(t,2.95,.01,.1),15*pic(t,SORT,.01,.24),5*pic(t,4.4,.1,.4),7*pic(t,5.0,.01,.1),9*pic(t,BR0,.05,.22));for(const h of HI)sh=Math.max(sh,3*pic(t,h,.02,.1));for(const p of PR)sh=Math.max(sh,8*p.m*pic(t,p.t0,.01,.1),5*p.m*pic(t,p.t0+p.d,.01,.1));if(sh<.4)sh=0;
   c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();lambeau(c,rt_);
@@ -108,7 +110,7 @@ const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pi
   if(!dedans&&dev.some(n=>prise(n,P[n],B,t))&&t>5.95){NV.sansJupe=true;dev.forEach(n=>{const v=prise(n,P[n],B,t);if(v)SF.lien(c,n,v,med,TE,0,rt_)});NV.sansJupe=false;NV.jupe(c);
     dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
   else dev.forEach(une);
-  RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);
+  RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);RIP.gerbe(c,t-SORT+.14,GERBE_(t));
   /* poussière et rouille à chaque choc */
   for(const n in TB){const k=(t-TB[n][0]-TB[n].t)/.6;if(k>0&&k<1)CFX.poussiere(c,SOLP[n].x,G+Math.max(3,TB[n][2]),k,n[0]==='e'?46:30,TB[n][0]*90|0)}
   for(const[h,r]of[[1.3,64],[1.52,34],[2.44,26],[2.78,26]]){const k=(t-h)/.65;if(k>0&&k<1)CFX.poussiere(c,TX-134,G+6,k,r,h*31|0)}

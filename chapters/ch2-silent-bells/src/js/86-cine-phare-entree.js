@@ -73,6 +73,8 @@ function monstreP(c,t,P,enCage){const B=corpsB(t);RPR.exB(B,t);B.def=defD(B);con
   const J=(X,Y)=>{const a=B.def(X,Y),b=B.def(X+.3,Y),d=B.def(X-.3,Y),h=B.def(X,Y-.3),g=B.def(X,Y+.3);return[(b[0]-d[0])/.6,(b[1]-d[1])/.6,(g[0]-h[0])/.6,(g[1]-h[1])/.6,a[0],a[1]]},m=J(0,-.34);m[0]=Math.min(m[0],1.35);const gy=-.34*RB,fa=[m[0],m[1],m[2],Math.max(.12,m[3]),m[4]*RB-m[2]*gy,m[5]*RB-Math.max(.12,m[3])*gy];
   c.save();c.translate(B.x,B.y);c.scale(B.k,B.k);NV.corps(c,0,0,RB,t+20+RPR.exT(t),1,RPR.exG(GU(t),t),{rot:B.rot,def:B.def,bras:enCage?()=>{}:(c,av)=>{c.save();c.rotate(-B.rot);c.scale(1/B.k,1/B.k);c.translate(-B.x,-B.y);brasT(c,av,B,t,P);c.restore()},yeux:y,vise:[vx,vy],face:fa,lum:1,ys:Math.max(.3,Math.min(1,Math.abs(m[3])*1.15))});c.restore()}
 function piecesP(c,P,t){const dans=t>9.62;NV.tT=Math.max(AL,t);NV.thT=0;RPR.lumP=null;RPR.grifP=1;for(const[n,cal]of RPR.ordreP(LISTE)){const q=P[n];if(!q||n==='cape')continue;if(n==='cage'){mettre(c,PC.cageFond,q);if(dans){c.save();c.translate(q.x,q.y);c.rotate(q.r);c.beginPath();c.rect(-41*q.sx,-44*q.sy,82*q.sx,82*q.sy);c.clip();c.rotate(-q.r);c.translate(-q.x,-q.y);monstreP(c,t,P,true);c.restore()}mettre(c,PC.cageFace,q);continue}if(!RPR.pose(NV,c,P,n,q,mettre))mettre(c,PC[cal],q);if(n==='tete'&&P.cage)NV.griffP(c,P.cage,q)}RPR.grifP=0}
+/* la gerbe de la rupture : ses deux pieds à l'écran, avant et après le recul de la vue */
+const GERBE_=t=>({m:cam(t),a:[588,300],b:[612,370],z:1,v:720,t:5.27});
 /* ---------- la scène ---------- */
 const AL=10.1;
 const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p of PLAQ)sh=Math.max(sh,5*pic(t,p[0],.01,.13));sh=Math.max(sh,15*pic(t,BU,.01,.26),7*pic(t,4.0,.01,.14),4*pic(t,4.45,.1,.4));for(const l of SEG)if(LOURD[l[0]])sh=Math.max(sh,LOURD[l[0]]*.75*pic(t,l[4]+l[5],.01,.12));if(sh<.4)sh=0;
@@ -84,7 +86,7 @@ const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p 
   if(t<BU){const W_={C0,G,TX,gl,RB,t,corps:g=>monstreP(g,t,P,true),B:()=>{const B=corpsB(t);RPR.exB(B,t);B.def=defD(B);return B},monde:mondeB,pointe:i=>{const e=TOT[i];return{t:e.t,x:e.x(t),y:e.y(t)}}},ex_=t>1.55;if(ex_)RPR.exEpave(c,TX,G,W_);NV.dessineEpave(c,t);RPR.cageOn=0;if(ex_)c.restore();if(t>1.6)gl(c,C0.x,C0.y,60+90*sg(t,1.6,1.9),'111,240,255',.45*(.25+.45*sg(t,1.6,1.9)));if(ex_)RPR.extirpe(c,W_)}
   else if(t<AL){piecesP(c,P,t);if(t<=9.62)monstreP(c,t,P,false)}
   else{RPR.tAl=t-AL;try{NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)})}finally{RPR.tAl=null}}
-  RPR.eclate(c,NV,TX,G,t,()=>{mettre(c,PC.tete,P.tete);NV.vifP(c,NV.PC.tete,P.tete)},()=>monstreP(c,t,P,false));toles(c,t);souffle(c,t);RIP.raf(c,t,NV,TX,G);
+  RPR.eclate(c,NV,TX,G,t,()=>{mettre(c,PC.tete,P.tete);NV.vifP(c,NV.PC.tete,P.tete)},()=>monstreP(c,t,P,false));toles(c,t);souffle(c,t);RIP.gerbe(c,t-BU+.14,GERBE_(t));RIP.raf(c,t,NV,TX,G);
   /* poussière et écailles de rouille quand une pièce se pose */
   SEG.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.6;if(k<=0||k>=1)return;const q=P[n],L_=LOURD[n]||2;if(T.y>-40)CFX.poussiere(c,q.x,G+2,k,30+4*L_,i);c.save();for(let j=0;j<4+L_*.7;j++){const s=hz(j,i+60)*2-1,v=k*.6,x=q.x+s*(26+60*v),y=q.y+8*hz(j,i+61)-70*v*hz(j,i+62)+330*v*v;c.globalAlpha=1-k;c.fillStyle=j%3?'#c47046':'#ffcf96';c.beginPath();c.ellipse(x,y,1.1+1.3*hz(j,i+63),.8+hz(j,i+64),s,0,TAU);c.fill()}c.restore()});
   /* la lanterne prend : lueur, sans étoile */

@@ -5989,6 +5989,13 @@ const jet=(c,p,a,l,L,u,ph)=>{if(L<6)return;const A=c.globalAlpha,N=8,TO=['31,102
  c.fillStyle='#d5f1e8';for(let i=0;i<22;i++){const v=.4+((u*1.9+HZ(i,ph+7))%1)*.8,q=at(a+(HZ(i,ph+8)-.5)*.8,v);c.globalAlpha=A*.85*(1.25-v);c.beginPath();c.arc(q[0],q[1],(1+1.9*HZ(i,ph+9))*(1.35-v),0,TAU);c.fill()}c.restore()};
 const corps=(E,C)=>(c,fn,u)=>EL.corps(c,fn,{sombre:.22*ESP.vie(E,u),nuit:'8,14,20',bord:[6,-3,'#ffe0a0',Math.max(.6*ESP.vie(E,u),cl(sec(u,C,1)))],z:ZB});
 
+const EMB=['#4f9aa0','#a5dad4','#ecf8f0'];
+RIP.gerbe=(c,d,o)=>{if(d<=0||d>1.1)return;const z=o.z,q=sm(w(d,.14,.26)),X=lp(o.a[0],o.b[0],q),Y=lp(o.a[1],o.b[1],q),A=c.globalAlpha;c.save();c.translate(o.m.x-phOx(),o.m.y-phOy()-ACT_DY[3]);c.scale(1/o.m.z,1/o.m.z);c.translate(-W/2,-H/2);
+ const embrun=(i0,i1,al)=>{for(let i=i0;i<i1;i++){const t=d-.06*HZ(i,1);if(t<=0)continue;const f=(1-sm(w(t,.1+.16*HZ(i,4),.45+.4*HZ(i,5))))*Math.min(1,t*14);if(f<.01)continue;const g=(HZ(i,2)-.5)*2,e=eo(t/.35),r=(26+40*HZ(i,3))*z*(.35+.95*e);c.save();c.globalAlpha=A*al*f;c.translate(X+g*(60+120*e)*z,Y+(64-(18+88*HZ(i,6)*(1-.7*g*g))*e)*z+120*t*t);c.scale(1.35,.8);c.rotate(i);c.drawImage(LB.grands.bouffee(EMB,i%4),-r,-r,2*r,2*r);c.restore()}};
+ embrun(0,16,.5);
+ for(let i=0;i<11;i++){const t=d-.012*((i*5)%11),b=(i-5)/5,f=eo(cl(t/.13))*(1-sm(w(t,.16+.05*HZ(i,7),.6+.2*HZ(i,8))));if(t<=0||f<.03)continue;jet(c,[X+(b*98+14*(HZ(i,9)-.5))*z,Y+(52+26*Math.abs(b)*HZ(i,11)-22*b*b)*z],-1.57+b*.62+(HZ(i,10)-.5)*.42,(17+9*HZ(i,12))*z,(330-150*b*b)*(.62+.5*HZ(i,13))*z*f,d+o.t,i*3+20)}
+ embrun(16,28,.42);for(const b of[-1,-.4,.3,.9])O.gouttes(c,[X+b*80*z,Y+30*z],d-.03-.02*Math.abs(b),34,o.v,25+Math.round(b*10),-1.57+b*.5,1.1,Y+170*z);c.restore()};
+
 {const{H,V}=RIP_T.sf1,C=.62,X=760,ET=[[1.18,424,86],[1.36,372,72],[1.54,324,62]],PL=[322,390],QU=388,
  E={K:2.4,sol:434,L:56,cour:0,ne:[.02,.32],part:[2.3,2.9],lune:'104,190,200',cles:[[0,18,-100,-1.4,0,.3,1,190],[.34,14,-124,-1.75,-.2,.9,2.4,178],[.48,14,-126,-1.8,-.22,.8,2,177],[C,34,-46,.95,.34,2,6,196,1],[1.1,34,-46,.98,.34,1.1,3,196],[1.62,34,-44,1,.36,.9,2.4,196],[H,26,-108,-1.2,-.1,1.8,-3,192,1],[2.3,24,-104,-1.35,-.04,.6,1.6,190],[9,20,-102,-1.4,0,.3,1,190]]};
  const xh=u=>lp(PL[0],X-60,Math.pow(w(u,C,1.16),1.25));
@@ -12028,6 +12035,7 @@ function monstreP(c,t,P,enCage){const B=corpsB(t);RPR.exB(B,t);B.def=defD(B);con
   const J=(X,Y)=>{const a=B.def(X,Y),b=B.def(X+.3,Y),d=B.def(X-.3,Y),h=B.def(X,Y-.3),g=B.def(X,Y+.3);return[(b[0]-d[0])/.6,(b[1]-d[1])/.6,(g[0]-h[0])/.6,(g[1]-h[1])/.6,a[0],a[1]]},m=J(0,-.34);m[0]=Math.min(m[0],1.35);const gy=-.34*RB,fa=[m[0],m[1],m[2],Math.max(.12,m[3]),m[4]*RB-m[2]*gy,m[5]*RB-Math.max(.12,m[3])*gy];
   c.save();c.translate(B.x,B.y);c.scale(B.k,B.k);NV.corps(c,0,0,RB,t+20+RPR.exT(t),1,RPR.exG(GU(t),t),{rot:B.rot,def:B.def,bras:enCage?()=>{}:(c,av)=>{c.save();c.rotate(-B.rot);c.scale(1/B.k,1/B.k);c.translate(-B.x,-B.y);brasT(c,av,B,t,P);c.restore()},yeux:y,vise:[vx,vy],face:fa,lum:1,ys:Math.max(.3,Math.min(1,Math.abs(m[3])*1.15))});c.restore()}
 function piecesP(c,P,t){const dans=t>9.62;NV.tT=Math.max(AL,t);NV.thT=0;RPR.lumP=null;RPR.grifP=1;for(const[n,cal]of RPR.ordreP(LISTE)){const q=P[n];if(!q||n==='cape')continue;if(n==='cage'){mettre(c,PC.cageFond,q);if(dans){c.save();c.translate(q.x,q.y);c.rotate(q.r);c.beginPath();c.rect(-41*q.sx,-44*q.sy,82*q.sx,82*q.sy);c.clip();c.rotate(-q.r);c.translate(-q.x,-q.y);monstreP(c,t,P,true);c.restore()}mettre(c,PC.cageFace,q);continue}if(!RPR.pose(NV,c,P,n,q,mettre))mettre(c,PC[cal],q);if(n==='tete'&&P.cage)NV.griffP(c,P.cage,q)}RPR.grifP=0}
+const GERBE_=t=>({m:cam(t),a:[588,300],b:[612,370],z:1,v:720,t:5.27});
 const AL=10.1;
 const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p of PLAQ)sh=Math.max(sh,5*pic(t,p[0],.01,.13));sh=Math.max(sh,15*pic(t,BU,.01,.26),7*pic(t,4.0,.01,.14),4*pic(t,4.45,.1,.4));for(const l of SEG)if(LOURD[l[0]])sh=Math.max(sh,LOURD[l[0]]*.75*pic(t,l[4]+l[5],.01,.12));if(sh<.4)sh=0;
   c.fillStyle='rgba(1,8,12,.6)';c.beginPath();c.ellipse(TX,G+6,210,11,0,0,TAU);c.fill();
@@ -12037,7 +12045,7 @@ const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p 
   if(t<BU){const W_={C0,G,TX,gl,RB,t,corps:g=>monstreP(g,t,P,true),B:()=>{const B=corpsB(t);RPR.exB(B,t);B.def=defD(B);return B},monde:mondeB,pointe:i=>{const e=TOT[i];return{t:e.t,x:e.x(t),y:e.y(t)}}},ex_=t>1.55;if(ex_)RPR.exEpave(c,TX,G,W_);NV.dessineEpave(c,t);RPR.cageOn=0;if(ex_)c.restore();if(t>1.6)gl(c,C0.x,C0.y,60+90*sg(t,1.6,1.9),'111,240,255',.45*(.25+.45*sg(t,1.6,1.9)));if(ex_)RPR.extirpe(c,W_)}
   else if(t<AL){piecesP(c,P,t);if(t<=9.62)monstreP(c,t,P,false)}
   else{RPR.tAl=t-AL;try{NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)})}finally{RPR.tAl=null}}
-  RPR.eclate(c,NV,TX,G,t,()=>{mettre(c,PC.tete,P.tete);NV.vifP(c,NV.PC.tete,P.tete)},()=>monstreP(c,t,P,false));toles(c,t);souffle(c,t);RIP.raf(c,t,NV,TX,G);
+  RPR.eclate(c,NV,TX,G,t,()=>{mettre(c,PC.tete,P.tete);NV.vifP(c,NV.PC.tete,P.tete)},()=>monstreP(c,t,P,false));toles(c,t);souffle(c,t);RIP.gerbe(c,t-BU+.14,GERBE_(t));RIP.raf(c,t,NV,TX,G);
   SEG.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.6;if(k<=0||k>=1)return;const q=P[n],L_=LOURD[n]||2;if(T.y>-40)CFX.poussiere(c,q.x,G+2,k,30+4*L_,i);c.save();for(let j=0;j<4+L_*.7;j++){const s=hz(j,i+60)*2-1,v=k*.6,x=q.x+s*(26+60*v),y=q.y+8*hz(j,i+61)-70*v*hz(j,i+62)+330*v*v;c.globalAlpha=1-k;c.fillStyle=j%3?'#c47046':'#ffcf96';c.beginPath();c.ellipse(x,y,1.1+1.3*hz(j,i+63),.8+hz(j,i+64),s,0,TAU);c.fill()}c.restore()});
   const ig=sg(t,AL-.05,.25);if(ig>0)gl(c,TX,G-284,120+130*pic(t,AL,.12,.4),'140,244,248',.13*ez(sg(t,AL,.25))*(1-sg(t,AL+.3,1.1)));
   const s=(t-11.7)/1.4;if(s>0&&s<1.1){const o=NV.bouche0||[TX-142,G-273],x=lp(940,-60,s),al=1-sg(s,1,.1);if(!SUR.rayon(c,o,x,52,al,t))NV.cone(c,o,x,9,52,al,t,G+4)}
@@ -12121,6 +12129,7 @@ function souffle(c,t){const x0=BXC-10,y0=G-150,u=(t-SORT)/.8;if(u<=0||u>=1)retur
 function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),bas=[B.x,B.y+RB*B.k*.2],ca=Math.cos(cg.r),sa=Math.sin(cg.r);c.lineCap='round';[-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=[bas[0]+dx*B.k*1.4,bas[1]];if(b[1]>a[1]-10)return;c.strokeStyle=i%2?'#bff6ea':'#5fc9bd';c.lineWidth=(1.4+(i%2)*1.2)*(1-.6*casse);c.beginPath();
     if(casse<=0){const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l<8)return;c.moveTo(...a);c.quadraticCurveTo((a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4,...b)}
     else if(casse<1){const h=26*(1-casse);c.moveTo(...a);c.quadraticCurveTo(a[0]+dx*.3,a[1]-h,a[0]+dx*.5*casse,a[1]-h+30*casse);c.moveTo(...b);c.quadraticCurveTo(b[0],b[1]+h*.6,b[0]+dx*.1,b[1]+h)}c.stroke()})}
+const GERBE_=t=>({m:cam(t),a:[448,236],b:[505,292],z:.72,v:560,t:5.87});
 const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pic(t,h,.01,.12));sh=Math.max(sh,9*pic(t,RU,.01,.2),4*pic(t,2.40,.01,.1),5*pic(t,2.74,.01,.1),4*pic(t,2.95,.01,.1),15*pic(t,SORT,.01,.24),5*pic(t,4.4,.1,.4),7*pic(t,5.0,.01,.1),9*pic(t,BR0,.05,.22));for(const h of HI)sh=Math.max(sh,3*pic(t,h,.02,.1));for(const p of PR)sh=Math.max(sh,8*p.m*pic(t,p.t0,.01,.1),5*p.m*pic(t,p.t0+p.d,.01,.1));if(sh<.4)sh=0;
   c.fillStyle='rgba(1,8,12,.55)';c.beginPath();c.ellipse(TX,G+6,230,11,0,0,TAU);c.fill();lambeau(c,rt_);
   const P={};for(const n of HAUT)P[n]=poseC(n,t,tombe);
@@ -12138,7 +12147,7 @@ const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pi
   if(!dedans&&dev.some(n=>prise(n,P[n],B,t))&&t>5.95){NV.sansJupe=true;dev.forEach(n=>{const v=prise(n,P[n],B,t);if(v)SF.lien(c,n,v,med,TE,0,rt_)});NV.sansJupe=false;NV.jupe(c);
     dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
   else dev.forEach(une);
-  RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);
+  RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);RIP.gerbe(c,t-SORT+.14,GERBE_(t));
   for(const n in TB){const k=(t-TB[n][0]-TB[n].t)/.6;if(k>0&&k<1)CFX.poussiere(c,SOLP[n].x,G+Math.max(3,TB[n][2]),k,n[0]==='e'?46:30,TB[n][0]*90|0)}
   for(const[h,r]of[[1.3,64],[1.52,34],[2.44,26],[2.78,26]]){const k=(t-h)/.65;if(k>0&&k<1)CFX.poussiere(c,TX-134,G+6,k,r,h*31|0)}
   {const k=(t-.82)/.5;if(k>0&&k<1)CFX.poussiere(c,TX-74,G-170,k,26,5)}for(const[h,x,y]of[[2.96,BXC-92,G+8],[3.06,TX-74,G-96],[4.78,TX+50,G-190],[4.98,TX-66,G-190]]){const k=(t-h)/.5;if(k>0&&k<1)CFX.poussiere(c,x,y,k,22,h*13|0)}
