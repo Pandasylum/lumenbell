@@ -8,7 +8,7 @@ const MUSIQUE=(()=>{
   let piste=null,amb=null;
   const scene=()=>FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':!$('menu').hidden||S.mode==='menu'?'menu':'phase'+S.ph;
   /* silence pendant l'entrée, la défaite et la chute : il ne reste que l'ambiance */
-  const voulue=s=>s.startsWith('phase')&&S.mode!=='play'?null:Array.isArray(F[s])?F[s][Math.min(S.finalDone?2:S.rageN,2)]:F[s];
+  const voulue=s=>{if(s.startsWith('phase')&&S.mode!=='play')return null;let f=F[s];/* un rang par partie, puis un par rage */if(Array.isArray(f))f=f[Math.min(S.f?S.part:S.rageN,f.length-1)];return Array.isArray(f)?f[Math.min(S.rageN,f.length-1)]:f};
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   function pas(){const c=LB.audio.ctx;if(!c)return;const s=scene(),f=voulue(s);LB.audio.sceneIf(s,SUITE[s]);
     if(!f||(piste&&piste.f!==f))arrete();

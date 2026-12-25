@@ -1,6 +1,6 @@
 /* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans 6, 7 ----------
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
-const SCENES_F=(()=>{const S6={restes6,PORTE_L,GARDIENS_F,LUMIERES_F,decorCasse_,entaille,gerbe3,carcasse:VD.carcasse,vieDe,piste,RS,surLuiF,feuSol};
+const SCENES_F=(()=>{const LC=[];const S6={restes6,PORTE_L,GARDIENS_F,LUMIERES_F,decorCasse_,entaille,gerbe3,carcasse:VD.carcasse,vieDe,piste,RS,surLuiF,feuSol};
 K6.R.poudre=['#0d0916','#241b36','#443859','#6f6085','#a08fb4','#d2c3dd','#f6edf8'];
 const M6=(()=>{const {T,TAU,cl}=K6,
  PI=Math.PI,
@@ -15,7 +15,6 @@ function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u
     B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r])}
   B.sort((p,q)=>p[1]-q[1]);nuage(c,B,v,Math.min(1,(1-u)*2.2));for(let i=0;i<(o.g||24);i++){const a=H2(i,seed+7),b=H2(i,seed+9),s=a*2-1,t=u*D;G.push([x+s*l*1.5*e+vx*1.3*e,Math.min(y+4,y-h*2.3*(.35+b)*t*1.7+h*2.4*t*t*1.5),(1.2+2.6*b)*(1-u*.6),i+t*9])}grains(c,G,cl(v+.22),Math.min(1,(1-u)*2))}
 const CD={nuage,grains,bouffee,jour};
-const LC=[];
 const toile=(i,c)=>{const o=LC[i]||(LC[i]=document.createElement('canvas'));if(o.width!==c.canvas.width||o.height!==c.canvas.height){o.width=c.canvas.width;o.height=c.canvas.height}const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,o.width,o.height);return x};
 const contreJour=(c,om,re,f)=>{if(om<.01&&re<.01)return f(c);const M=c.getTransform(),a=toile(0,c),b=toile(1,c),z=Math.hypot(M.a,M.b),A=a.canvas,B=b.canvas;a.save();a.setTransform(M);f(a);a.restore();a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='source-atop';
   b.drawImage(A,0,0);b.globalCompositeOperation='source-in';b.fillStyle='#ecdcff';b.fillRect(0,0,B.width,B.height);b.globalCompositeOperation='destination-out';b.drawImage(A,-1.6*z,3.6*z);b.drawImage(A,1.2*z,3.6*z);
