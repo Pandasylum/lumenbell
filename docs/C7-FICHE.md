@@ -26,7 +26,7 @@ Comment lire :
 
 | N° | Question | Ma recommandation | Pourquoi |
 |---|---|---|---|
-| 17 | Quelles phrases sur les trois choix ? | Voir la partie 10. Une retouche : « **la** lumière » au lieu de « **ma** lumière ». | Le Veilleur ne parle jamais (lore). « Ma » le ferait parler. |
+| 17 | Valides-tu les textes du choix ? | Ta phrase pour la cloche, les deux de la Direction, et le dernier texte de la fin « cloche » réécrit (parties 10 et 11). Une réserve sur la lanterne : pas « ni gardien ». | Dans la fin « porter » déjà validée, le Veilleur prend la place du Premier sous la cloche. Il devient donc le gardien. |
 | 18 | Les PV du Veilleur remontent-ils entre les parties 1 et 2 ? | Oui : le Premier nous rend notre lumière en se relevant. | Les autres chapitres ne soignent pas entre deux parties. Mais ici, perdre la 2 renvoie à la 1 : en Difficile, ce serait 24 PV, quatre rages et deux ultimes avec 3 PV. |
 | 19 | La partie 3 est-elle la même dans les trois difficultés ? | Mêmes huit coups, même mise en scène, mêmes annonces longues. On garde les fenêtres et les PV de chaque difficulté. | Tout égaliser contredit la règle commune et rendrait le Facile plus dur qu'ailleurs. Ce sont les annonces longues qui la rendent douce. |
 | 20 | La jauge à deux : figée dès le départ, ou un faux espoir ? | Au tout premier contre, elle descend puis se remplit aussitôt. Ensuite, plus rien ne bouge. | Une jauge figée dès le début peut passer pour un bug. Mais ton mot est « rien ne bouge » : à toi de dire. |
@@ -39,7 +39,6 @@ Comment lire :
 |---|---|---|
 | 6 | Le septième portrait est détruit au final, mais la fin « porter » le montre avec un nouveau visage. | Il se décroche, tombe sans se déchirer et finit sur notre dalle. |
 | 7 | La salle se détruit d'un coup (planche validée) ou coup par coup (règle des huit coups) ? | Les deux : l'Umbryn arrache murs et toit en sortant, puis chaque coup prend une pièce de ce qui reste. |
-| 8 | Que devient le Premier si on verrouille ? Aucun texte ne le dit. | Il reste Lié, mais il n'est plus seul : le Veilleur s'assoit près de lui. Image seulement. |
 | 9 | Que montre le Hub une fois le jeu fini ? | La dernière fin choisie. On peut rejouer la phase III pour voir les autres. |
 | 10 | Nom de la phase III au menu, et nom sur la jauge ? | « Le Premier » en partie 1, aucun nom ensuite. Le titre de la phase manque : à demander au projet Lore. |
 | 11 | Où va le sort du Difficile, « ses fils nous entourent » ? | En partie 1, après la première rage. |
@@ -399,7 +398,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 1. La lumière tient l'Umbryn. Plus rien ne menace, aucun chrono.
 2. Le texte validé s'affiche en légende sur l'image, sans carte ni bouton « Continuer ».
 3. Trois choses scintillent ensemble : **la grande cloche**, **une fissure** dans notre dalle, ouverte par le septième coup, **la lanterne** ouverte du Veilleur.
-4. La lumière passe de l'une à l'autre, trois secondes chacune, en boucle. Celle qu'elle touche se réveille et montre sa phrase ; les deux autres baissent. L'image aide : les tours répondent au loin ; la cloche tremble et se fendille ; l'ombre est attirée vers la lanterne.
+4. La lumière passe de l'une à l'autre, trois secondes chacune, en boucle. Celle qu'elle touche se réveille et montre sa phrase ; les deux autres baissent. Les images sont plus bas.
 5. Souris et doigt n'attendent pas : ils appellent la lumière où ils veulent.
 6. **Tenir** une seconde et demie confirme : la lumière s'arrête, la chose se remplit de blanc à vue d'œil. Lâcher avant : le blanc s'en va, rien n'est fait, la lumière repart.
 
@@ -413,25 +412,80 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - Les choix ne répondent qu'une fois le bouton relâché depuis le huitième coup.
 - Sur téléphone, les trois zones restent loin des pouces et des bords.
 
+### Ce que chaque choix montre
+
+La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à une seule question : **qui paie ?**
+
+| Choix | Qui paie | Ce qu'on voit quand la lumière passe |
+|---|---|---|
+| La cloche | **le Premier**, lié à nouveau | la cloche **et le vieil homme** s'éclairent ensemble ; le puits commence à se refermer ; les chaînes rompues de la cloche glissent vers lui |
+| Le sol | **tout le monde** | la fissure s'ouvre, les chaînes se fendent, l'ombre se redresse |
+| La lanterne | **nous** | l'ombre se penche vers notre lumière ; le vieil homme lève la tête, plus rien ne le tient |
+
+- **[DÉCIDÉ]** L'idée de rendre son rôle au Premier, et « on surligne le blan (si on le voit et la cloche en même temps) ».
+- **[PROPOSÉ]** Tout le reste du tableau, et le cadre : l'image recule un peu, pour avoir la cloche en haut et le Premier couché sur notre dalle, juste dessous. Un même contour blanc les entoure. Sans lui à l'écran, « le lier » ne désigne personne.
+- Il n'est surligné que sur la cloche. Sur la lanterne, il bouge, sans contour.
+- Le trône vide ne peut pas s'éclairer : il est détruit avant les huit coups.
+
 **[À TRANCHER n° 17]** Les phrases :
 
-| Choix | Français | Anglais |
-|---|---|---|
-| La cloche | « Refermer la porte, et rester devant. » | "Close the door, and stay before it." |
-| La fissure | « Que plus rien ne reste caché. » | "Let nothing stay hidden." |
-| La lanterne | « Lui laisser une place dans la lumière. » | "Leave it a place in the light." |
+| Choix | Français | Anglais (proposé) | De qui |
+|---|---|---|---|
+| La cloche | « Refermer le sceau. Le lier à nouveau, tel est son rôle ? » | "Close the seal. Bind him once more: is that his role?" | Kevin |
+| Le sol | « Rompre le sceau. Que toutes les chaînes tombent. » | "Break the seal. Let every chain fall." | la Direction, pas encore validé |
+| La lanterne | « Ni sceau, ni gardien. Une seule lumière pour la porter. » | "No seal, no keeper. One light alone to bear it." | la Direction, pas encore validé |
 
-Aucune ne dit ce qui arrivera au Veilleur, aux Liés ni au Premier.
+Deux défauts dans la phrase de la lanterne :
+- **« Ni gardien »** : le Veilleur le devient (voir n° 17).
+- **« la porter »** : on lit « porter la lumière », alors qu'il s'agit de l'ombre.
+
+Ma version : « Défaire ses chaînes. Une autre lumière peut porter l'ombre. » / "Undo his chains. Another light can bear the shadow." Elle répond à la phrase de la cloche : là on le lie, ici on le délie.
 
 ## 11. Les trois fins
 
-**[DÉCIDÉ]** Les cinq textes de chaque fin sont validés et ne changent pas.
+**[DÉCIDÉ]** Les cinq textes de chaque fin ont été validés le 22 décembre. Un seul est à réécrire : le dernier de « verrouiller ».
 
 | Fin | Le geste | L'image de la fin |
 |---|---|---|
-| **Verrouiller**, la cloche | il fait sonner la grande cloche | le chant descend de tour en tour, le Veilleur s'assoit sous la cloche et attend |
-| **Briser**, le rayon | la lumière fend la grande cloche | les chaînes tombent, l'ombre gagne les terres, chacun allume sa lanterne |
+| **Verrouiller**, la cloche | il fait sonner la grande cloche | le chant descend de tour en tour, le Premier est lié à nouveau, le Veilleur redescend seul |
+| **Briser**, le rayon | la lumière fend la grande cloche | les chaînes tombent, l'ombre recouvre le monde, des lanternes s'allument |
 | **Porter**, les éclats | il ouvre sa lanterne à l'ombre | le Premier redescend en homme, le septième portrait devient celui du Veilleur |
+
+### La fin « verrouiller », réécrite
+
+**[À TRANCHER n° 17]** Dernier texte, proposé par la Direction :
+
+| | Français | Anglais |
+|---|---|---|
+| Avant (validé) | « Le Veilleur s'assoit sous la cloche, sa lanterne près de lui. Il attendra celui qui viendra après. » | "The Watcher sits beneath the bell, his lantern beside him. He will wait for whoever comes next." |
+| Après (proposé) | « Le vieil homme reprend sa place sous la cloche. Le Veilleur redescend, et ne se retourne pas. » | "The old man takes his place beneath the bell again. The Watcher goes down, and does not look back." |
+
+Les textes 1 à 4, relus avec ce changement :
+
+| Texte | Verdict |
+|---|---|
+| 1. La grande cloche sonne | tient |
+| 2. Le fanal brille plus fort, la berceuse au village | tient |
+| 3. « Il faudra veiller pour elles aussi. » | tient, et devient la raison de redescendre |
+| 4. « Nul ne sait quelle porte reste close, ni qui la tient. » | tient, et devient plus dur : nous, nous le savons |
+
+**Ce que cela change dans le lore**, à accepter en validant :
+- **Le devoir change de camp.** Avant, le Veilleur se sacrifiait. Maintenant, il condamne un autre.
+- **Personne ne veille plus au sommet.** Le lore dit qu'un Lié ne reste scellé que si un Veilleur veille. Ici, comme en scellant au C6, seul le sceau tient. **[PROPOSÉ]** On garde cette exception : c'est elle qui rend la fin inquiétante, et le mensonge recommence.
+- **Le Premier perdait déjà le contrôle.** Pourquoi tiendrait-il cette fois ? **[PROPOSÉ]** Le blanc des sept passe de notre lanterne au sceau. À l'image seulement : elle redescend jaune.
+
+### La fin « briser » : l'ombre sur le monde
+
+**[DÉCIDÉ]** « On doit montrer une ombre qui recouvre le monde sur la cinématique de fin sans en expliquer les conséquences. »
+
+**[PROPOSÉ]** Les cinq textes validés restent, dans leur ordre :
+- Texte 3 : l'ombre passe les montagnes, éteint les étoiles, recouvre les vallées.
+- Texte 4 : des lanternes s'allument une à une, toutes petites. L'ombre ne recule pas.
+- Texte 5 : la lanterne blanche s'éloigne dans le noir. On coupe là. Personne n'est attaqué, rien n'est expliqué.
+
+### La fin « porter »
+
+Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanche bat « sous la grande cloche », là où le Premier est assis dans « verrouiller ». **[PROPOSÉ]** Deux cadrages opposés : le vieil homme enchaîné, de face et de près ; ici, personne en vue, seulement la lumière et le portrait.
 
 ### Ce que les chapitres précédents changent
 
@@ -451,9 +505,9 @@ Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a �
 
 **[PROPOSÉ]**
 - **Le portrait** (n° 6) : la fin « porter » le montre « Au sommet », il doit donc survivre au combat.
-- **La salle** : elle est détruite, et pourtant on s'y assoit et on y redescend un escalier. Les plans de fin montrent le sommet en ruine et calmé : la dalle, la cloche reposée, l'escalier ouvert sur le ciel. Rien ne se répare par magie.
+- **La salle** : elle est détruite, et pourtant le Premier y reprend sa place et on y redescend un escalier. Les plans de fin montrent le sommet en ruine et calmé : la dalle, la cloche reposée, l'escalier ouvert sur le ciel. Rien ne se répare par magie.
 - **La huitième ligne** : un gros plan de la grande cloche dans « verrouiller » et « porter ». Les cinématiques ont le droit de cadrer un indice.
-- **Le Premier** : relevé dans « porter », où il laisse sa lanterne derrière lui, libéré avec les autres dans « briser », toujours Lié mais accompagné dans « verrouiller » (n° 8).
+- **Le Premier** : relevé dans « porter », où il laisse sa lanterne derrière lui, libéré avec les autres dans « briser », lié à nouveau et laissé seul dans « verrouiller ».
 
 ## 12. Retour au Hub
 
@@ -545,6 +599,10 @@ Rien n'a été modifié ailleurs. À corriger quand tu le demandes :
 | `LORE.md` § 9 | feintes des lanternes, sort de tableau au hasard, tours perdues muettes | la décision du 25 décembre |
 | `LORE.md` § 6 | une tour perdue peut retirer sa teinte au blanc | le blanc est toujours complet, les sept Veilleurs viennent ; seules leurs cloches se taisent |
 | `LORE.md` § 11 | la fin se choisit par le contre du dernier coup | trois choix qui scintillent, après le huitième coup |
+| `LORE.md` § 11, tableau des trois issues | verrouiller : le Veilleur « reste son gardien », ton « Devoir » | le Premier est lié à nouveau, le Veilleur redescend ; ton à redéfinir (n° 17) |
+| `LORE.md` § 11, images des fins | « le Veilleur s'assoit sous la cloche, sa lanterne près de lui » | le Premier y reprend sa place (n° 17) |
+| `LORE.md` § 8 | un Lié ne reste scellé que si un Veilleur veille | une exception de plus, comme au C6 scellé (n° 17) |
+| `2026-12-22-lore-c7.md` | dernier texte de la fin « cloche » | réécrit (n° 17) |
 | `2026-12-25-c7-combats.md` | la lanterne vire au blanc quand l'esprit du Premier s'éteint, puis au septième coup | au septième coup |
 | `2026-12-25-c7-combats.md` | le portrait et le trône détruits coup par coup | selon tes réponses n° 6 et 7 |
 | `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, et la montée si le souffle du dragon est gardé |
