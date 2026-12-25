@@ -6,7 +6,7 @@
    FA.sort(c, k, C, t, u, o) : il sort du tableau (u de 0 à 1) ou y rentre (u de 1 à 0). C = {x, y, s} le cadre ; o.a = {x, y} où il se tient ; o comme plus haut.
    Rend {lan : sa lanterne à l'écran, main : sa main libre}. */
 const FA=(()=>{const {cl,sm,lp,w,calque,pose,plein,garde,fin,lisere,vrai,fond,brume,meche,piste,TAU}=OM,{bz,etoffe,coude,lg}=K6,S=Math.sin,C=Math.cos;
-const N=['I','II','III','IV','V','VI'],K=.74,SOL=150,B=[-245,-255,245,170];
+const N=['I','II','III','IV','V','VI'],K=.74,SOL=150,B=[-265,-255,330,170];
 /* l'arme : [x, y, angle, lean] main et arme dans le repère du portrait. Le geste est celui du géant, à sa taille */
 /* l'arme et son bras : [x, y] la main, a l'arme, l le buste, [ex, ey] le coude, n la tête qui s'incline. Le coude est donné, jamais calculé : il ne se retourne pas en route.
    r au repos ; arm levée, dehors et haut ; mi elle passe devant ; fr le coup ; ok le signe qu'il nous fait une fois libre */
@@ -19,7 +19,7 @@ const Gk=[
  {r:{x:34,y:48,a:.1,l:0},arm:{x:88,y:-40,a:.6,l:.09},fr:{x:-22,y:34,a:-1.42,l:-.2},ok:{x:34,y:50,a:.1,l:.04,n:0.32}},
  {r:{x:32,y:44,a:0,l:0},arm:{x:74,y:-46,a:-.35,l:.1},fr:{x:-26,y:24,a:.7,l:-.2},ok:{x:28,y:58,a:0,l:-.13,n:0.23}}];
 Gk.forEach((g,i)=>{const [A,B]=EP[i];Object.assign(g.r,{ex:A+16,ey:B+58,n:0,fx:0,fy:0,gx:0,gy:0,dx:0,dy:0,sk:0,tw:1});/* f : le pied avant, g : le pied arrière, d : le bassin. Il recule sur la jambe arrière, puis se fend */Object.assign(g.arm,{ex:g.arm.x+24,ey:4,fx:6,fy:0,dx:17,dy:13,gx:10,sk:.13,tw:.93});Object.assign(g.fr,{ex:26,ey:g.fr.y+10,n:0,fx:-52,fy:0,dx:-32,dy:16,gx:10,sk:-.17,tw:1.07});Object.assign(g.ok,{ex:lp(A+16,g.ok.x+34,.5),ey:Math.max(B+50,g.ok.y+16)})});
-const G=Gk.map(g=>piste([[-1.25,{}],[-.42,g.arm],[-.24,{x:g.arm.x+3,y:g.arm.y-4,a:g.arm.a+.08}],[-.14,{fx:-34,fy:-20,dx:-16,dy:2,sk:.05,tw:1,x:40,y:-52,a:lp(g.arm.a,g.fr.a,.3),l:-.02,ex:78,ey:-6},'vif'],[0,g.fr],[.09,{dy:22,sk:-.24},'out'],[.4,{y:g.fr.y+4,ey:g.fr.ey+4,dy:15,sk:-.15}],[.85,{fx:-26,fy:-11,dx:-10,dy:4,gx:6,sk:.03}],[1.3,g.r]],g.r));
+const G=Gk.map(g=>piste([[-1.25,{}],[-.62,g.arm],[-.24,{x:g.arm.x+5,y:g.arm.y-5,a:g.arm.a+.2,l:g.arm.l+.05,dx:27,dy:21,sk:.19}],[-.14,{fx:-34,fy:-20,dx:-16,dy:2,sk:.05,tw:1,x:40,y:-52,a:lp(g.arm.a,g.fr.a,.3),l:-.02,ex:78,ey:-6},'vif'],[0,g.fr],[.09,{dy:22,sk:-.24},'out'],[.4,{y:g.fr.y+4,ey:g.fr.ey+4,dy:15,sk:-.15}],[.85,{fx:-26,fy:-11,dx:-10,dy:4,gx:6,sk:.03}],[1.3,g.r]],g.r));
 /* il nous valide : il se redresse, incline la tête, garde, se relève. Chacun à sa façon : il abaisse son marteau, dresse sa lance, s'incline bas, porte la plume au cœur, un seul signe lourd, pose la pointe de l'épée */
 const OKK=Gk.map((g,i)=>piste([[0,{}],[.2,{l:.03,n:-.05}],[i===4?.62:.5,g.ok],[i===2?.76:.68,{}],[1,g.r]],g.r));
 /* le bras de l'arme : épaule, coude plié, poignet dans l'axe de l'avant-bras */
