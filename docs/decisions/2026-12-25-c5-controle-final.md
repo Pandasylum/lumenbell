@@ -24,6 +24,19 @@ Critères rappelés par Kevin (14 h 02 et 14 h 03 UTC, sur le dragon du C6) : di
 - Volume : pendant un contre, un appui ou un blocage, la lumière du coup allume les arêtes des murs, des arches et des meubles tournées vers elle (`relief5`, `src-c5-p1/contres.js`). Le décor au repos n'a pas changé.
 - Décors au repos : épaisseur, faces éclairées et faces à l'ombre présentes dans les trois phases. Rien changé.
 
+## Toit neuf et verrière brisée (phase III), choisis par Kevin
+Kevin, 14 h 14 UTC : « Le toit de la chambre C5 est pas dans ma DA je trouve, et une rage ou un ultime qui brise la verrière au dessus et illumine la salle ? » Réponse sur carte, 14 h 28 UTC : « Toit neuf + verrière brisée ».
+- Toit : charpente et verrière redessinées, avec leur épaisseur (`TOIT`, `src-c5-decors/d3.js`).
+- Ultime final : la lumière remonte et brise la verrière ; le jour tombe sur l'ami et reste jusqu'à la fin (`src-c5-p3/verriere3.js`).
+- Règle (Kevin, 14 h 30 UTC : « si pas de vitre, doit pas y avoir de marque ») : une marque s'arrête où s'arrête la pierre ou le verre. Entaille de la grande lame taillée dans le mur, coupée au bord des baies et du trumeau percé (`tailleMur`, `BAIES5`).
+
+## Relecture par un regard neuf, corrigée (à voir)
+- Partout : plus d'étoile de fentes posée sur l'acier ; la vague naît basse et se dresse en roulant ; la braise dort au fond des fentes (`D5.chaleur`), plus de bandes orange.
+- Phase I : chaîne accrochée à la crosse, derrière le Veilleur ; bracelet arrêté par la garde ; géant plein à la fin, son bras sort de la cendre ; voûte épaisse au bord du trou ; coulées de la cendre rassemblée en mèches ; suie et éclats du mur après l'ultime.
+- Phase II : balustrade lancée de haut, bras qui suivent ; bloc de marches lourd, qui culbute au sol avec son ombre ; coulée arrondie au pied de l'escalier, blocs pris dedans ; retournement du géant moins brusque.
+- Phase III : chute du vieil homme en deux temps ; souvenir qui ne monte plus à la verrière ; voile blanc qui couvre tout ; paume sous le vieil homme avant le lancer ; étagère cassée qui tient à ses consoles.
+- Laissé tel quel : la boule de « Cendre à deux » (vortex validé), la forme de la crosse.
+
 ## Reste ouvert
 - Fluidité sur le Redmi : jamais mesurée, à faire au codage.
 - Les cinématiques lisent la même poussière : elles la prendront à leur prochaine construction. Tout appel à `CD.nuage` sur une liste triée ou filtrée doit donner le numéro de la mèche (4e valeur) et son sens (5e).

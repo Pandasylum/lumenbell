@@ -241,4 +241,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C5 phase III : l'ultime de la partie 1, puis transition et partie 2 sans coupure (validé) · docs/decisions/2026-12-25-c5-p3-ultime-partie1.md
 - 2026-12-25 · C5 : cinématiques sur les contres validés, l'Argenté garde ses dégâts, décor abîmé jusqu'à l'outro (rendu à juger) · docs/decisions/2026-12-25-c5-cines-contres-valides.md
 - 2026-12-25 · C5 : dernier contrôle des sorts, effets, décors et animations, finitions reprises (à voir) · docs/decisions/2026-12-25-c5-controle-final.md
+- 2026-12-25 · C5 : dernier contrôle, toit neuf et verrière brisée à l'ultime de la phase III (choisis), finitions reprises (à voir) · docs/decisions/2026-12-25-c5-controle-final.md
 - 2026-12-25 · Cour d'entraînement : « Entraîne-toi », trois gestes au hasard et une lumière qui prend presque forme (validé) · docs/decisions/2026-12-25-entraine-toi.md
