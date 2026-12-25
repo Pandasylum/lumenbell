@@ -243,3 +243,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C5 : dernier contrôle des sorts, effets, décors et animations, finitions reprises (à voir) · docs/decisions/2026-12-25-c5-controle-final.md
 - 2026-12-25 · C5 : dernier contrôle, toit neuf et verrière brisée à l'ultime de la phase III (choisis), finitions reprises (à voir) · docs/decisions/2026-12-25-c5-controle-final.md
 - 2026-12-25 · Cour d'entraînement : « Entraîne-toi », trois gestes au hasard et une lumière qui prend presque forme (validé) · docs/decisions/2026-12-25-entraine-toi.md
+- 2026-12-25 · C4 : défauts visibles repris, aileron, dalles brisées, annonce des crevasses, givre et glace de l'intro (validé) · docs/decisions/2026-12-25-c4-visibles.md

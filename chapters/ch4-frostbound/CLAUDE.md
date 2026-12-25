@@ -18,6 +18,7 @@ Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `doc
 | `20-p1-logic` | ce que les trois phases partagent ; la phase I vit dans `S.f`, la II dans `S.g`, la III dans `S.g3` |
 | `21-p1-tables` | places, durées, combos (`RANGS`), instants des bruits (`BRUIT`) de la phase I |
 | `22-p1-logic`, `23-p1-blessures` (`FB`), `24-p1-boss`, `25-p1-fin` (`FIN1`), `25-p1-entree` (`ENT1`), `26-p1-sorts`, `26-p1-pages`, `28-p1-render` | marche et jugement, blessures, Frères, défaite, entrée, sorts, long flot de pages, image |
+| `26-p1-cassures` (`DF`) | dalles brisées par les déferlantes (la trace reste) et annonce des crevasses |
 | `21-p1-marche` (`RET`), `25-p1-gestes` (`GE1`), `27-p1-contres` (`NS1`) | marche des Frères et passage de la boule ; gestes de combat ; contres, souffle, éclats, boule |
 | `30-p2-tables` | places, durées, coups (`P2S`), figures (`P2F`), suites (`P2R`), bruits (`P2B`) de la phase II |
 | `31-p2-salle` (`P2D`), `34-p2-boss`, `34-p2-blessures` (`PL4`), `34-p2-gestes` (`GE2`), `35-p2-fin` et `35-p2-entree` (`SE4`, une seule fermeture) | salle et rosace ; armure, blessures, poses et gestes ; défaite (`FIN2`), entrée (`ENT2`) |
