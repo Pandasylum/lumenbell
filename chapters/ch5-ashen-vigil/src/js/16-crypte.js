@@ -16,7 +16,7 @@ function troncon(c,n,x,y,a,or,suie){const w=cl((Math.abs(a)-.5)/.8),cy=n==='A'?2
 let PP=null;const pilPatch=c=>{PP=PP||LB.cacheLayer(130,430,x=>{x.translate(-380,0);PILC=1;fond(x);PILC=0},{jet:true,k:LB.finDecor||Math.min(LB.dpr,1.5)});c.drawImage(PP,380,0,130,430)};
 const NEF=D.ogive(262,98,222,394,112),ALC=D.ogive(752,236,190,394,166,12);
 /* le pan de jour : de la brèche au sol */const JR=[[596,20],[748,20],[968,404],[588,404]],JS=[[600,392],[962,392],[1040,545],[520,545]],BR=[[560,-12],[588,20],[606,34],[640,30],[664,46],[700,40],[722,50],[748,34],[770,24],[790,-12]];
-function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,D.HC);
+function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
   /* ---- nef : quatre travées noyées dans le jour ---- */
   {const N=5,e=NEF.map(p=>D.rec(V,p,.26));poly(c,e,'#e9ebe6');for(let i=0;i<7;i++){c.fillStyle=T('pierre',.62+.05*i);c.fillRect(290,341-i*4.4,42-i*2,3.4);c.fillStyle=T('pierre',.36+.07*i);c.fillRect(290,344.2-i*4.4,42-i*2,1.2)}
     for(let j=N-1;j>=0;j--){const a=Math.pow(.76,j),b=Math.pow(.76,j+1),Q=NEF.map(p=>D.rec(V,p,a)),z=.1+.13*j;D.voute(c,V,Q,b/a,2,(u,v)=>z+(u<.3?.16:u>.7?.02:.05)+.12*v,11+j);
@@ -26,7 +26,7 @@ function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,D.HC);
       D.brume(c,V[0]-8,V[1]-26,70*a+22,84*a+16,.13,'226,230,228')}}
   /* ---- alcôve ---- */
   {const k=.72;c.save();c.beginPath();ALC.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.clip();
-    const mf=q=>K5.rangs(c,null,[430,20,420,380],31,66,q,31,{r:'pierre',bruit:.09,touche:.06,joint:.0});
+    const mf=q=>K4.rangs(c,null,[430,20,420,380],31,66,q,31,{r:'pc5',bruit:.09,touche:.06,joint:.0});
     mf((x,y)=>.13+.1*Math.max(0,1-Math.hypot((x-700)/260,(y-230)/240)));
     D.voute(c,V,ALC,k,3,(u,v)=>u<.3?.05:u<.62?.07+.08*v:.2+.3*(1-Math.abs(u-.82)*2.6)+.06*v,41);
     /* pénombre, puis plein jour, découpés dans les mêmes pierres */

@@ -1,10 +1,39 @@
+/* ---------- matières du chapitre : outils de peinture et toiles de travail ----------
+   Les dessins viennent des planches validées du C5 (docs/planches/src-c5-*), repris tels quels : mêmes noms, une seule portée pour tout le chapitre. */
+/* pixels bruts de l'écran, ailes comprises (LB.ailes décale le monde sur l'arène) : à prendre dès qu'on peint à part puis qu'on recolle */
+const LW=c=>LB.ailes.rw(c.canvas),RAW=c=>LB.ailes.raw(c),MC=c=>{const m=c.getTransform();if(c.canvas.id==='c')m.e+=(LB.ailes.E||0)*c.canvas.width/960;return m};
+/* toiles de travail à la taille de l'écran, partagées par numéro, rendues dès que plus personne ne s'en sert */
+let TOILES5=[];LB.mem.set('toiles5',{uses:[],free(){TOILES5.forEach(LB.mem.zero);TOILES5=[]}});
+const toile5=(i,c,q)=>{LB.mem.use('toiles5');const e=TOILES5[i]||(TOILES5[i]=LB.mem.watch(document.createElement('canvas'))),w=Math.ceil(LW(c)/(q||1)),h=Math.ceil(c.canvas.height/(q||1)),x=e.getContext('2d');
+  if(e.width!==w||e.height!==h){e.width=w;e.height=h}else x.reset?x.reset():(e.width=w);return x};
+/* ne travailler que là où il y a quelque chose : [x0, y0, x1, y1] du plan, m sa transformation, q le rapport de la toile */
+const borne5=(x,m,B,q)=>{q=q||1;x.setTransform(1,0,0,1,0,0);x.beginPath();x.rect(Math.floor((B[0]*m.a+m.e)/q),Math.floor((B[1]*m.d+m.f)/q),Math.ceil((B[2]-B[0])*m.a/q)+1,Math.ceil((B[3]-B[1])*m.d/q)+1);x.clip();return x};
+/* outils du kit commun (kit4 des planches) : tons, tracés souples ou brisés, rangs de pierres */
+const K4=(()=>{
+const D=LB.da,V=LB.vol,{TAU,cl,ez,lp,rn,lg,poly,brush:B}=D,{ramp,css,mx}=V;
+const R={
+  pierre:['#071229','#10244a','#1d3d6b','#356391','#5f96b8','#a3cfdc','#e8f5ee'],
+  chaud:['#3a1c12','#8a4a20','#d98a38','#ffc768','#fff0c0']};
+const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a);
+const lisse=(c,P,ferme)=>{const n=P.length;c.beginPath();if(ferme){c.moveTo((P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2);for(let i=0;i<n;i++){const q=P[(i+1)%n];c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+q[0])/2,(P[i][1]+q[1])/2)}c.closePath()}
+  else{c.moveTo(P[0][0],P[0][1]);for(let i=1;i<n-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[n-1][0],P[n-1][1])}};
+const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
+const brise=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
+const forme=pts=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();return p};
+/* rangs de pierres dans une forme : ton par bloc (vf(x,y) de 0 à 1), arête claire dessus, joint sombre, éclats, touches */
+function rangs(c,p,b,hh,sw,vf,seed,o){o=o||{};const r=rn(seed),rr=o.r||'pierre',J=o.j||1.4;c.save();if(p)c.clip(p);c.fillStyle=T(rr,o.joint==null?.06:o.joint);c.fillRect(b[0],b[1],b[2],b[3]);
+  for(let y=b[1]-r()*hh*.4;y<b[1]+b[3];){const h=hh*(.84+r()*.32);for(let x=b[0]-r()*sw;x<b[0]+b[2];){const w=sw*(.6+r()*.8),m=x+w/2,v=vf(m,y+h/2)+(r()-.5)*(o.bruit==null?.1:o.bruit),j=J/2;
+      const q=[[x+j,y+j+r()],[x+w-j,y+j+r()],[x+w-j-r(),y+h-j],[x+j+r(),y+h-j]];poly(c,q,T(rr,v));
+      c.fillStyle=T(rr,v+.2,.75);c.fillRect(x+j+1,y+j+.3,w-J-2,J*.8);if(r()<.6){c.fillStyle=T(rr,v-.12,.6);c.fillRect(x+j+1,y+h-J*1.6,w-J-2,J)}
+      if(r()<.35){const u=x+w*(.2+r()*.5);c.fillStyle=T(rr,v+(r()<.5?.12:-.12),.6);poly(c,[[u,y+h*.35],[u+w*.24,y+h*.3],[u+w*.18,y+h*.6],[u-2,y+h*.62]],c.fillStyle)}
+      x+=w}y+=h}
+  B(c,null,b,Math.round(b[2]*b[3]/900),T(rr,.95,o.touche==null?.13:o.touche),seed*3+1,o.an==null?-.3:o.an,hh*1.6,hh*.16);B(c,null,b,Math.round(b[2]*b[3]/800),T(rr,0,.2),seed*5+1,o.an==null?-.3:o.an,hh*1.8,hh*.22);c.restore()}
+return{R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs}})();
 /* ================= C5 · kit des planches (Ashen Vigil) =================
-   Même méthode que le C4 : une rampe par matière, plans nets, arête claire côté source, touches dans la forme.
+   Même méthode que le C4 (kit4.js, repris tel quel) : une rampe par matière, plans nets, arête claire côté source, touches dans la forme.
    La cendre : gris neutre à ombres chaudes, mate, sans facette brillante. Seul le Lumen (rampe argent) brille. */
-/* écran large : le canvas de l'arène a deux ailes (LB.ailes). Un dessin fait à part puis reposé d'un bloc doit les compter : largeur, repère et pose en pixels vrais, pour toute toile */
-const brut={l:c=>LB.ailes.rw(c.canvas),m(c){const m=c.getTransform();if(c.canvas.id==='c')m.e+=(LB.ailes.rw(c.canvas)-c.canvas.width)/2;return m},id:c=>LB.ailes.raw(c)};
 const K5=(()=>{
-const {TAU,cl,ez,lp,rn,lg,poly,brush:B}=LB.da,{ramp,css}=LB.vol;
+const {TAU,cl,ez,lp,rn,lg,poly,brush:B}=LB.da,{ramp,css}=LB.vol,{lisse,ligne,brise,forme}=K4;
 const R={
   cendre:['#151217','#29252b','#454147','#6e696c','#9d9896','#cbc7c2','#f3f0ea'],
   suie:['#0b0a0e','#18161b','#29262c','#413d43','#625d62','#8b8687'],
@@ -19,19 +48,6 @@ const R={
   poil:['#4b484e','#7d7a80','#acaaad','#d5d3d2','#f4f2ee','#ffffff'],
   pierre:['#0e1119','#1e242f','#323b49','#4f5a67','#79858c','#b0b7b6','#f0eee6']};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a),P=d=>typeof d==='string'?new Path2D(d):d;
-const lisse=(c,P,ferme)=>{const n=P.length;c.beginPath();if(ferme){c.moveTo((P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2);for(let i=0;i<n;i++){const q=P[(i+1)%n];c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+q[0])/2,(P[i][1]+q[1])/2)}c.closePath()}
-  else{c.moveTo(P[0][0],P[0][1]);for(let i=1;i<n-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[n-1][0],P[n-1][1])}};
-const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
-const brise=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
-const forme=pts=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();return p};
-/* rangs de pierres dans une forme : ton par bloc (vf(x,y) de 0 à 1), arête claire dessus, joint sombre, éclats, touches */
-function rangs(c,p,b,hh,sw,vf,seed,o){o=o||{};const r=rn(seed),rr=o.r||'pierre',J=o.j||1.4;c.save();if(p)c.clip(p);c.fillStyle=T(rr,o.joint==null?.06:o.joint);c.fillRect(b[0],b[1],b[2],b[3]);
-  for(let y=b[1]-r()*hh*.4;y<b[1]+b[3];){const h=hh*(.84+r()*.32);for(let x=b[0]-r()*sw;x<b[0]+b[2];){const w=sw*(.6+r()*.8),m=x+w/2,v=vf(m,y+h/2)+(r()-.5)*(o.bruit==null?.1:o.bruit),j=J/2;
-      const q=[[x+j,y+j+r()],[x+w-j,y+j+r()],[x+w-j-r(),y+h-j],[x+j+r(),y+h-j]];poly(c,q,T(rr,v));
-      c.fillStyle=T(rr,v+.2,.75);c.fillRect(x+j+1,y+j+.3,w-J-2,J*.8);if(r()<.6){c.fillStyle=T(rr,v-.12,.6);c.fillRect(x+j+1,y+h-J*1.6,w-J-2,J)}
-      if(r()<.35){const u=x+w*(.2+r()*.5);c.fillStyle=T(rr,v+(r()<.5?.12:-.12),.6);poly(c,[[u,y+h*.35],[u+w*.24,y+h*.3],[u+w*.18,y+h*.6],[u-2,y+h*.62]],c.fillStyle)}
-      x+=w}y+=h}
-  B(c,null,b,Math.round(b[2]*b[3]/900),T(rr,.95,o.touche==null?.13:o.touche),seed*3+1,o.an==null?-.3:o.an,hh*1.6,hh*.16);B(c,null,b,Math.round(b[2]*b[3]/800),T(rr,0,.2),seed*5+1,o.an==null?-.3:o.an,hh*1.8,hh*.22);c.restore()}
 /* pièce peinte : ton d'ombre, couches de plus en plus claires vers la source (en haut à gauche), arêtes, touches */
 function piece(c,d,bb,v,o){o=o||{};const p=P(d),r=o.r||'cendre',n=o.n||4,s=o.w||Math.min(bb[2],bb[3])*.085,f=o.far?.55:1,sx=o.sx==null?-1:o.sx,sd=(Math.abs(bb[0]*7+bb[1]*3)+301)|0;
   c.fillStyle=T(r,v-.3*f);c.fill(p);c.save();c.clip(p);for(let k=1;k<=n;k++){c.save();c.translate(sx*k*s,-k*s*.55);c.fillStyle=T(r,v-.3*f+k/n*.42*f);c.fill(p);c.restore()}
@@ -81,4 +97,4 @@ function lanterne(c,x,y,s,k,o){o=o||{};c.save();c.translate(x,y);c.rotate(o.a||0
   if(ch<.05)m('M-14 -8.600Q0 -5.4 14 -8.6',1.2,.8);m('M-10.6 11.400Q0 14.4 10.6 11.4',1,.75);c.strokeStyle=T('fer',.6);c.lineWidth=1.8;c.beginPath();c.arc(0,-30,3.4,0,TAU);c.stroke();c.restore()}
 /* maillon et chaîne de fer */
 function chaine(c,L,s,n,v){for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),a=Math.atan2(q[1]-p[1],q[0]-p[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.04,0],[s*.38,v||.4,0],[s*.12,(v||.4)+.4,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
-return{rangs,R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
+return{R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();

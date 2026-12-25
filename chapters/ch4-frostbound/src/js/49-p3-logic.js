@@ -2,7 +2,7 @@
    Tout vit dans S.g3. Un tour (sg) est une figure de la planche : ses coups (beats), chacun jugé à son instant b.t, puis le contre si tous sont arrêtés. P3.render dessine le même tour, au même instant.
    Un coup manqué coûte un PV et le contre ; la figure va au bout, puis le boss enchaîne. */
 const {GEST}=P3;
-const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,tire:neufTir(),act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,recu:0,souvN:0,passage:null,plein:null,fin:0,frappe:-9});
+const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,tire:neufTir(),act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,recu:0,cf:null,qN:0,souvN:0,passage:null,plein:null,fin:0,frappe:-9});
 const temps3=()=>gt-S.g3.t0;
 /* une partie : ses PV, ses seuils, ses rages neuves */
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.tire=neufTir();G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
@@ -10,10 +10,12 @@ function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.tire=neufTir();G.
 function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
   if(P3T.de[k]){b.t=0;b.from=-(P3T.de[k][S.dk]||P3T.de[k])}if(k==='souv'||k==='arrache')b.im=DESSINS[G.souvN++%DESSINS.length];return b})}
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
+/* sans deuxième rage (Facile, Normal), ce qu'elle lui aurait arraché part avec l'ultime de la partie */
+const PLUS3={2:'nag',3:'queue'};
 function lance3(o,rage,mots,poids){const G=S.g3,P=PARTIES[G.part],start=G.sg&&G.sg.w===P.w?P3.depart(G.sg,temps3(),gt):null;
   const sg=P3.seg(P.w,coups3(mots||mots3(o)),o.c,Object.assign({start:start||undefined,bl:G.bl.slice(),gain:o.bl||null},o.o));
   /* contre de la lune : elle finit de s'éteindre avant qu'il file vers elle, la scène suit sans coupe */
-  if(sg.contre&&o.c!=='eclat')sg.len=sg.th+LB.recup('ok',poids)-P3T.suite.signe;sg.poids=poids;sg.rage=rage||0;if(S.dk==='easy'&&o.f)sg.entier=o.b.split(' ').pop();   /* Facile raccourcit la figure : après un raté, son répit reste au moins celui de la figure entière (P3.perdu) */
+  if(sg.contre&&o.c!=='eclat')sg.len=sg.th+LB.recup('ok',poids)-P3T.suite.signe;sg.poids=poids;sg.rage=rage||0;if(rage===3&&!G.bl.includes(PLUS3[G.part]))sg.plus=PLUS3[G.part];if(S.dk==='easy'&&o.f)sg.entier=o.b.split(' ').pop();   /* Facile raccourcit la figure : après un raté, son répit reste au moins celui de la figure entière (P3.perdu) */
   if(o.im)sg.beats.forEach(b=>{if(b.k==='souv')b.im=o.im});sg.ok=sg.parf=0;
   pose3(sg);return sg}
 function pose3(sg){const G=S.g3;G.sg=sg;G.t0=gt;G.act=G.act.filter(a=>gt-a.t0<1);G.charge=null}
@@ -72,9 +74,9 @@ function rompt3(b){b.t=temps3()+CASSE.boule;b.tot=S.g3.t0+b.t;b.h0=null;S.g3.act
 /* ---------- le contre touche ---------- */
 function frappe3(){const G=S.g3,sg=G.sg;sg.frappe=true;G.frappe=gt;const n=sg.rage===3?P3T.ultime:LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(sg.ok,sg.parf)));   /* le contre de l'ultime : assez pour achever le boss même s'il vient de reprendre un PV sur un souvenir renvoyé */
   LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
-  son(sg.contre.k==='delie'?'lettres':sg.contre.k==='foudre'?'foudre':'impact');if(sg.contre.k==='delie'||!sg.rage)son('flamme');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}
+  son(sg.contre.k==='delie'?'lettres':'impact');if(sg.contre.k==='delie'||!sg.rage)son('flamme');LB.impact.stop();if(sg.rage)TF.coup(...P3.cible(sg),LB.motion.reduced());if(sg.gain&&!G.bl.includes(sg.gain)){G.bl.push(sg.gain);son('casse');son('gronde')}if(sg.plus&&!G.bl.includes(sg.plus)){G.bl.push(sg.plus);G.qN=sg.plus==='queue'?1:0;son('casse')}
   if(!sg.rage)G.n++;LB.feats.unlock('k-riposte');vies();
-  if(S.bossHp<=0&&G.part===3){const tard=temps3()-sg.th;S.mode='ko';S.t0=gt;passage3('fin');G.t0-=tard;LB.scene.joue('p3out',()=>{G.fin=1;saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
+  if(S.bossHp<=0&&G.part===3){const tard=temps3()-sg.th;if(sg.contre.k==='fin')CF4.finPrend(cx);S.mode='ko';S.t0=gt;passage3('fin');G.t0-=tard;LB.scene.joue('p3out',()=>{G.fin=1;saute3();cartePhase()},S.d.trial);if(LB.feats.hits()===G.recu)LB.feats.award('4-mordu');LB.feats.won(CHAPTER.n,3,{hp:S.hp,final:true})}}
 /* ---------- passages, sans arrêt ni carton : la plume quitte la main ; la lune est avalée ; la salle revient ---------- */
 function passage3(k){const G=S.g3,C=G.sg&&G.sg.contre,casse=k==='lune'&&C?Math.max(0,temps3()-C.t-GC4_T.ponton.bout):0;pose3(k==='naissance'?P3.trSeg():{w:'void',beats:[],len:k==='lune'?P3.LU.len:P3.finLen,draw:k==='lune'?P3.luneDraw:P3.finDraw,bl:G.bl.slice()});G.passage=k;G.sg.casse=casse;G.sg.ok=G.sg.parf=0;S.held=false;G.act=[];
   if(k==='naissance'){$('live').textContent=TXT[3].naissance();if(!LB.feats.hits())LB.feats.award('4-copie');G.recu=LB.feats.hits();partie3(2);S.bossHp=0;G.plein=[P3.NAIT[0],P3.NAIT[1]]}
@@ -91,7 +93,7 @@ function cuit3(){const G=S.g3,sg=G.sg,t=temps3();if(!sg)return;
     if(P3.prepare(G.part>1||S.bossHp<=P3T.avance?'requin':'sorts'))return;   /* le vide et le requin n'attendent en mémoire qu'à la fin du Scribe */
   if(G.passage==='lune'){P3.BLW.prevoir(1,{mus:1,dos:1});return}
   /* le corps blessé de la rage qui vient : prêt avant qu'elle commence */
-  if(G.part>1){const P=PARTIES[G.part],k=seuils().indexOf(S.bossHp),o=S.bossHp<=LB.BOSS_RULES.finalHp?P.ult:k>=0?P.rages[k]:null,b=sac3(G.bl);if(o&&o.bl)b[o.bl]=1;if(P3.BLW.prevoir(G.part===3?1:0,b))return}
+  if(G.part>1){const P=PARTIES[G.part],k=seuils().indexOf(S.bossHp),o=S.bossHp<=LB.BOSS_RULES.finalHp?P.ult:k>=0?P.rages[k]:null,b=sac3(G.bl);if(o&&o.bl)b[o.bl]=1;if(o===P.ult)b[PLUS3[G.part]]=1;if(P3.BLW.prevoir(G.part===3?1:0,b))return}
   if(G.part===3&&S.bossHp<=P3T.avance)P3.prepare('salle')}
 /* ---------- une image de jeu ---------- */
 function entree3(){const E=P3T.entree,sg=P3.seg('arch',[],null,{walk:true});sg.len=E.len;sg.ok=sg.parf=0;pose3(sg);S.g3.passage='entree'}
@@ -113,10 +115,10 @@ function avance3(dt){const G=S.g3;if(!pret3())return;monde3();
   const sg=G.sg,t=temps3();
   if(G.passage){remplit3();if(t>=sg.len){LB.scene.fin();G.passage=null;if(sg.w==='arch')P3.vide('salle');const s=P3.seg(PARTIES[G.part].w,[],null,{bl:G.bl.slice()});s.len=.1;s.ok=s.parf=0;pose3(s)}return}
   juger3();if(S.mode!=='play')return;
-  if(sg.contre&&!sg.rate&&!sg.frappe){if(!sg.riposte&&t>=sg.contre.t){sg.riposte=1;son('riposte');if(sg.rage&&sg.contre.k!=='delie')son('charge',1,.85)}if(!sg.matiere&&CONTRE3[sg.contre.k]&&t>=sg.th+CONTRE3[sg.contre.k][1]){sg.matiere=1;son(CONTRE3[sg.contre.k][0])}if(t>=sg.th)frappe3()}
+  if(sg.contre&&!sg.rate&&!sg.frappe){if(!sg.riposte&&t>=sg.contre.t){sg.riposte=1;{const k=CF4_T.rage[sg.script];if(sg.rage&&k)G.cf={k,t0:G.t0+sg.contre.t}}son('riposte');if(sg.rage&&sg.contre.k!=='delie')son('charge',1,.85)}if(!sg.matiere&&CONTRE3[sg.contre.k]&&t>=sg.th+CONTRE3[sg.contre.k][1]){sg.matiere=1;son(CONTRE3[sg.contre.k][0])}if(t>=sg.th)frappe3()}
   if(S.mode==='play'&&t>=sg.len){if(S.bossHp<=0)passage3(G.part===1?'naissance':'lune');else tour3()}}
 /* ---------- les bruits suivent l'image : chacun sonne à son instant, une fois ---------- */
 function bruits3(){const G=S.g3,sg=G.sg;if(!sg)return;const t=temps3();
   for(const b of sg.beats){const L=BRUIT3[b.k];if(!L)continue;b.sons=b.sons||0;while(b.sons<L.length&&t>=(b.from!=null&&L[b.sons][2]?b.from:b.t)+L[b.sons][1]){const x=L[b.sons++];if(t<(b.from!=null&&x[2]?b.from:b.t)+x[1]+.3)son(x[0])}}
-  if(sg.contre&&!sg.rate&&GC4S[sg.contre.k])bruitsC4(sg,G.t0+sg.contre.t,GC4S[sg.contre.k]);
+  {const L=sg.contre&&!sg.rate&&GC4S[sg.rage&&CF4_T.rage[sg.script]||sg.contre.k];if(L)bruitsC4(sg,G.t0+sg.contre.t,L)}
   const L=BRUIT3['_'+(G.passage||'')];if(L){sg.sons=sg.sons||0;while(sg.sons<L.length&&t>=L[sg.sons][1]){const x=L[sg.sons++];if(t<x[1]+.3)son(x[0])}}}

@@ -8,9 +8,11 @@ function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre */
 function entre(ph,garde){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro'});
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
-  LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();COMBAT[ph].debut();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
-function carteEntree(){const T=TXT[S.ph];LB.scene.fin();if(S.d.trial){combat();return}montre({eye:T.eye(),title:T.boss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
-function combat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;vies()}
+  LB.leconBouton(false);LB.parfait.reset();FORTS.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();PHASES[ph].debut();S.film=S.d.trial?null:PHASES[ph].entree();if(S.film)S.film.i=0;LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
+/* une entrée passée va à sa dernière image, et plus aucun bruit de la scène ne part ; la caméra finit de se poser derrière la fiche */
+function finEntree(){if(S.film){const f=S.film;S.t0=Math.min(S.t0,gt-f.len);const q=f.cam(f.len);if(q)S.cam0=[gt,q];S.film=null}S.mode='card'}
+function carteEntree(){const T=TXT[S.ph];LB.scene.fin();finEntree();if(S.d.trial){commenceCombat();return}montre({eye:T.eye(),title:T.boss(),desc:T.entree(),go:_('Start','Commencer'),onGo:commenceCombat})}
+function commenceCombat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;vies()}
 function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:T.boss(),desc:T.mort(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
@@ -23,9 +25,19 @@ function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
-function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph);combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph);LB.scene.coupe();finEntree();commenceCombat()}
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
+/* pause du jeu ; le nom pause est celui du rythme des sorts (17-rythme.js) */
 function suspend(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
-/* un seul bouton : un appui bloque ; gardé, il lève le dôme quand le prochain coup est un sort à tenir (dome, 20-combat.js) */
-function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');const K=COMBAT[S.ph];if(LB.tenir.tard(S.dome,K.tenus(),gt))return;const g=K.appuie();if(g&&LB.hero.press(S.pl,g,gt)){S.held=true;S.pressT=gt;if(K.appuye)K.appuye()}}
-function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.held=false;LB.tenir.relache(S.dome,gt)}
+/* un seul bouton : un appui bloque, saute ou frappe selon ce qui vient ; gardé, il lève le dôme quand le prochain coup est un sort à tenir */
+function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');PHASES[S.ph].appuie()}
+function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.held=false;if(S.mode==='play')PHASES[S.ph].relache();else S.dome.t0=null}
+const tenueQuiVient=()=>S.mode==='play'&&!S.paused&&PHASES[S.ph].tenue();
+/* ---- un pas de jeu ---- */
+function sonsFilm(t){const f=S.film;while(f&&f.i<f.sons.length&&f.sons[f.i][1]<=t){const q=f.sons[f.i++];if(t-q[1]<.25)LB.audio.play(q[0],{vol:q[2],rate:q[3]||1})}}
+function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,f=S.film;
+  if(S.mode==='intro'){if(!f||e>=f.len)carteEntree();else sonsFilm(e);return}
+  if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
+  if(S.mode==='ko'){if(!f){if(e>=LB.scene.chute())cartePhase()}else if(e+(f.dec||0)>=f.len)cartePhase();else sonsFilm(e+(f.dec||0));return}
+  if(S.mode!=='play'){PHASES[S.ph].pret();return}
+  S.runT+=dt;LB.hero.step(S.pl,dt);PHASES[S.ph].avance(dt)}

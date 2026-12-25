@@ -72,6 +72,7 @@
  },
  "ch4": {
   "code": {
+   "pièce LB.foudre": 1,
    "vortex 39-vortex.js": 1
   },
   "jeu": {
@@ -84,6 +85,16 @@
   "avis": {
    "contour 26-p1-sorts.js": 1
   }
+ },
+ "ch5": {
+  "code": {
+   "copie 08-matieres.js = ch4/08-matieres.js": 11,
+   "musique phase2": 1,
+   "musique phase3": 1,
+   "pièce LB.nomPhase": 1,
+   "texte à écrire": 2
+  },
+  "jeu": {}
  },
  "sons": {
   "rangement": {},

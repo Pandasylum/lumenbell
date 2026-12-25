@@ -1,15 +1,16 @@
 /* ---------- socle : identité du chapitre, difficultés, état d'une partie ---------- */
 const $=LB.$;
 /* teinte : filtre des bruitages selon le lieu (shared/js/12-audio.js). Neutre ici. */
-LB.setup({id:'ch5',audio:{master:1,sfx:1.2,mus:1,teinte:{grave:[240,2],aigu:[3800,-2],lp:8000}}});
-const _=LB._,W=960,H=540;
+LB.setup({id:'ch5',audio:{master:1,sfx:.8,mus:1}});
+const _=LB._;
+const W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
 /* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). À fixer par la planche ; color = LB.CH_COL. */
 const CHAPTER={n:5,id:'ch5',
   title:'Ashen Vigil',
   color:'#c9ced3',color2:'#f0f3f8',rgb:'201,206,211',
   menu:{bg:'#080a10',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
-  trial:{name:()=>_('Trial · TO WRITE','Épreuve · À ÉCRIRE')},
+  trial:{name:()=>_('Trial','Épreuve')},
   lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||LB.endSeen(),endSeen:LB.endSeen,
@@ -25,8 +26,10 @@ let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur i
 /* état d'une partie, remis à neuf à chaque phase */
 function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),pv=ph===3?d.bd.hp3:d.bd.hp;
   return Object.assign({key,dk,d,ph,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
-    pl:LB.hero.create(),held:false,pressT:-9,dome:LB.tenir.neuf({fatigue:()=>LB.HERO_T.release.fatigue[dk],bris:()=>son('casse')}),serie:null,cri:null,contre:null,suite:0,shake:0,hurtT:-9,coup:null,
-    t0:gt,runT:0,hits:0,perfects:0},LB.rageState.fresh())}
+    pl:LB.hero.create(),held:false,pressT:-9,dome:LB.tenir.neuf({fatigue:()=>LB.HERO_T.release.fatigue[dk],bris:()=>son('casse')}),saut:null,suite:0,shake:0,hurtT:-9,
+    jeu:null,     /* état du combat, propre à la phase (PHASES[ph].debut) */
+    film:null,    /* scène en cours, entrée ou fin */
+    blesse:0,etat5:{},t0:gt,runT:0,hits:0,perfects:0},LB.rageState.fresh())}
 let S=Object.assign(neuf('normal',1),{mode:'menu'});
 const seuils=()=>LB.rageHp(S.d.bd,S.ph);
 LB.feats.busy=()=>['intro','ko'].includes(S.mode);   /* la cloche d'un haut fait attend la fin d'une scène */

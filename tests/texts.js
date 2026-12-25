@@ -49,7 +49,7 @@ const shape=s=>{const t=s.replace(/[\s  »”"']+$/,'');return{empty:!s.trim(
 let nLit=0;
 for(const c of rows){const en=lit(c.args[0]),fr=lit(c.args[1]);if(en===null||fr===null)continue;nLit++;
  const a=shape(en),b=shape(fr);
- for(const k of CH==='ch4'?['empty','dots','ell','end']:['empty','dots','ell','sent','end'])if(a[k]!==b[k]){errs.push('structure ('+k+'): '+JSON.stringify(en)+' / '+JSON.stringify(fr));break}}
+ for(const k of CH==='ch4'||CH==='ch5'?['empty','dots','ell','end']:['empty','dots','ell','sent','end'])if(a[k]!==b[k]){errs.push('structure ('+k+'): '+JSON.stringify(en)+' / '+JSON.stringify(fr));break}}
 // cahier des charges (Chapitre II seulement)
 if(CH==='ch2'){const sp=specTexts(),have=new Set(rows.map(c=>JSON.stringify([lit(c.args[0]),lit(c.args[1])])));
  const need=[...sp.pairs,...sp.titles,...sp.bosses];

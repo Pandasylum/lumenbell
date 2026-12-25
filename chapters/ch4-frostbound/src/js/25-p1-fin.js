@@ -26,7 +26,7 @@ const F1={
   if(e<.35){h.glow=Math.max(h.glow,1-e/.35)}},
  apres(T){const M=S.f.mort;return M?e3(S1(T-M.t0,4,5.2)):0},
  effets(c,T,ST,out){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0)return;const b=M.b,i=S.f.br.indexOf(b),s=ST[i];if(!s)return;const z=s.k*s.sc,X=s.x+s.o.dx,Y=s.y+b.dy,d1=e-TF1.lanterne[1];
-  if(d1>=0&&d1<1){G4.bris(c,X-60*z,Y,d1,16,130,611,.8)}for(const [t,n] of [[TF1.genou1,40],[TF1.genou2,62]])G4.poudre(c,X-6,Y+2,e-t,n,16,612+n,1);
+  if(d1>=0&&d1<1.2)FEU4.debris(c,X-60*z,Y-4,d1,{n:12,r0:12,v:190,s:.34,dir:-1.5,ouv:2.2,sol:Y+6,vie:1.2,seed:71,ech:.5});for(const [t,n] of [[TF1.genou1,40],[TF1.genou2,62]])G4.poudre(c,X-6,Y+2,e-t,n,16,612+n,1);
   /* l'eau du gel : gouttes qui prennent la couleur de la flamme, petite flaque qui reste */
   const f=S1(e,...TF1.fonte);if(f>0){c.fillStyle='rgba(20,52,84,.55)';c.beginPath();c.ellipse(X-4,Y+3,52*z*e3(S1(e,2.5,4)),6*z*e3(S1(e,2.5,4)),0,0,Math.PI*2);c.fill();c.fillStyle='rgba(255,205,140,.35)';c.beginPath();c.ellipse(X-24*z,Y+2,18*z*e3(S1(e,2.6,3.4))*(1-.75*S1(e,4,5)),1.6*z,0,0,Math.PI*2);c.fill();
    for(let j=0;j<15;j++){const t=TF1.fonte[0]+.12+j*.115,d=e-t,x=X+[-27,24,-20,-31,17,-12,28][j%7]*z,y0=Y-(j%3?64:78)*z;if(d<0||d>.62)continue;const pend=Math.min(1,d/.22),y=y0+(d>.22?.5*900*(d-.22)*(d-.22):0),r=1.9*pend;if(y>Y+3)continue;c.fillStyle=x<X?'#ffdca6':'#d6f2f4';c.beginPath();c.moveTo(x,y-r*2.4);c.quadraticCurveTo(x+r*1.3,y,x,y+r);c.quadraticCurveTo(x-r*1.3,y,x,y-r*2.4);c.fill()}}

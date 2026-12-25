@@ -26,7 +26,7 @@ function espion(){
 
 async function scene(b,[id,ph]){
   const pg=await b.newPage({viewport:{width:1100,height:760}}),errs=[];pg.on('pageerror',e=>errs.push(e.message));
-  await pg.addInitScript(()=>{localStorage.setItem('lb-lang','fr');for(const n of [1,2,3,4])localStorage.setItem('lb-ch'+n+'-unl','3')});await pg.addInitScript(espion);
+  await pg.addInitScript(()=>{localStorage.setItem('lb-lang','fr');for(const n of [1,2,3,4,5])localStorage.setItem('lb-ch'+n+'-unl','3')});await pg.addInitScript(espion);
   await pg.goto('file://'+path.join(ROOT,id==='hub'?'':id,'index.html'));await pg.waitForTimeout(1500);
   if(typeof ph==='number'){
     const clic=s=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.disabled&&e.offsetParent!==null){e.click();return true}return false},s);

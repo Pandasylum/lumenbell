@@ -1,14 +1,10 @@
-/* ================= Rythme du chapitre (planche docs/planches/c5-p1-sorts.html, « Rythme commun » de docs/GRAMMAIRE-SORTS.md) =================
-   Un plan (22-p1-plans.js) est écrit dans son temps de dessin ; cadence() le recale sur les normes du jeu : le dessin passe à vitesse normale à chaque contact, ce sont les temps morts entre deux contacts qui se resserrent.
-   NIV : difficulté du combat. LOIN : instant d'un geste absent ; ses clés, ses effets et ses secousses n'arrivent jamais.
-   ISSUE : ce que le joueur a fait, que le plan en montage doit montrer.
-     {}                 la suite n'est pas connue : le point faible s'ouvre et se referme (rien ne l'a touché) ;
-     {rate:1}           un coup est passé : aucun point faible, il se remet en garde ;
-     {touche:d, e}      l'appui est venu d secondes de dessin après l'ouverture, à l'heure e du plan ;
-     lache              heure du relâcher, quand il est venu avant la fin de la boule ; perdu : la boule n'a pas été renvoyée. */
-let NIV='normal',ISSUE={};const LOIN=1e6,present=t=>t<1e5,facile=()=>NIV==='facile',enFacile=(a,b)=>facile()?a:b,sansFacile=t=>facile()?LOIN:t;
-/* percer : le point faible reste ouvert ; tenir : du contact à la fin du sort. Fenêtres, pauses et fatigue : LB.hero, LB.recup, LB.HERO_T */
-const NORMES={facile:{tenir:.9,rel:1.3,percer:1.3},normal:{tenir:1.2,rel:1.6,percer:1},difficile:{tenir:1.2,rel:1.6,percer:1}};
+/* ================= Rythme commun et difficultés =================
+   Les plans sont écrits dans leur temps de dessin ; cadence() les recale sur les normes du jeu (docs/GRAMMAIRE-SORTS.md, « Rythme commun ») : le dessin passe à vitesse normale à chaque contact, et ce sont les temps morts entre deux contacts qui se resserrent.
+   NIV : difficulté montrée. LOIN : instant d'un geste absent de cette difficulté ; ses clés, ses effets et ses secousses n'arrivent jamais. */
+let NIV='normal';const LOIN=1e6,present=t=>t<1e5,facile=()=>NIV==='facile',enFacile=(a,b)=>facile()?a:b,sansFacile=t=>facile()?LOIN:t;
+const NORMES={
+  /* tenir, rel : du contact à la fin d'un sort tenu, d'un vortex ; percer : le point faible reste ouvert. Les pauses du boss sont celles de tous les chapitres (LB.recup), la garde et la fatigue celles du Veilleur (LB.HERO_T) */
+  facile:{tenir:.9,rel:1.3,percer:1.3},normal:{tenir:1.2,rel:1.6,percer:1},difficile:{tenir:1.2,rel:1.6,percer:1}};
 const CAD={ecart:.9,avantTenir:1.5,apresTenir:1.1,apresRel:1.9,rien:1.2,riposte:.45,ouvre:1.25,appui:.3,debut:.35,vite:1.95,/* annonce du premier geste : part du temps de dessin, et plafond */appel:{sort:[.74,1.6],rel:[.9,1.9],rage:[.85,2.6]}};
 /* ---- le rythme propre à chaque sort ---- (Kevin, 24 déc. 2026 : ne plus parer toujours au même temps)
    Une valeur par geste, dans l'ordre des gestes du plan : le temps depuis le coup d'avant. Rien écrit : la valeur commune de CAD.
@@ -18,10 +14,11 @@ const FEINTE=1.3,RY={
   p1:{baton:[0,.7],chaine:[0,{e:1.2,ret:[.42,.3]}],vague:[0,{feinte:1,e:1.1},{e:FEINTE,f:1.1}],rage1:[0,.8,.7,1.5,1.4],ultime:[0,.9,.75,1.7,1.1],relais:[0,.8,.9,1.1],rage2:[0,.8,.9,1.5,1.3]},
   p2:{ras:[0,{feinte:1,e:.95},{e:FEINTE,f:.86}],pas:[0,.7,{e:1.2,ret:[.93,.67]}],rage1:[0,.86,.9,1.5,1.4],ultime:[0,.75,.9,1.7,1.1],relais:[0,.7,.8,.9],rage2:[0,.8,1.5,1.1,.9]},
   p3:{barrebaton:[0,.7],chainebarre:[0,1.7],cendre:[0,0,.85],rage1a:[0,.82,.72,1.5,1.4],coupecho:[0,.7],doublefauche:[0,{e:1.2,ret:[.76,.64]}],chute:[0,1.5],aspire:[0,0,.7],/* repris de la partie 1 : mêmes gestes, mêmes temps */chaine2:[0,1.7],cendre2:[0,0,.85],rage1b:[0,.7,.9,.86,1.5],rage2a:[0,.86,1.5,1.3,.85],ultime1:[0,.76,.88,1.6,1.25],rage2b:[0,.9,1.5,1.1,.75],relais2:[0,.8,.9,.81],ultime2:[0,.8,.84,1.7,{feinte:1,deja:1,e:1.1},FEINTE]}};
-/* le poids de chaque sort donne la pause avant l'attaque suivante (LB.RECUP) ; les rages gardent la valeur commune */
-const TYPE={p1:{baton:'vif',chaine:'moyen',vague:'lourd',rassemblee:'lourd',relais:'moyen'},
-    p2:{ras:'vif',barre:'moyen',pas:'lourd',traine:'lourd',relais:'moyen'},
-    p3:{barrebaton:'vif',coupecho:'vif',chainebarre:'moyen',doublefauche:'moyen',chute:'moyen',relais2:'moyen',chaine2:'moyen',cendre:'lourd',aspire:'lourd',cendre2:'lourd'}},
+/* ---- types de sort ---- (Kevin, 24 déc. 2026 : des temps fixes, mais pas les mêmes d'un type à l'autre)
+   Un sort est mécanique : toujours le même déroulé, toujours les mêmes temps. Son poids règle la pause avant l'attaque suivante ; les rages gardent la valeur commune */
+/* poids des sorts, LB.RECUP (shared/js/18-boss-diff.js) */const TYPE={p1:{baton:'vif',manquee:'vif',chaine:'moyen',vague:'lourd',rassemblee:'lourd',relais:'moyen'},
+    p2:{ras:'vif',manquee:'vif',barre:'moyen',pas:'lourd',traine:'lourd',relais:'moyen'},
+    p3:{barrebaton:'vif',coupecho:'vif',manque1:'vif',manque2:'vif',chainebarre:'moyen',doublefauche:'moyen',chute:'moyen',relais2:'moyen',chaine2:'moyen',cendre:'lourd',aspire:'lourd',cendre2:'lourd'}},
   pause=(ty,n)=>LB.recup(n,ty);
 /* le moment où il devient vulnérable, propre à chaque sort et toujours le même : rien d'écrit, dès que la lanterne est pleine ; tard, il tient bon, puis elle déborde ; semblant, il fait mine de céder d'abord. Facile : toujours sans attendre */
 /* la mécanique du Difficile en phase I (Décidé, Kevin, 24 déc. 2026) : après la rage 1, un allié tombe entre eux avant l'ouverture ; bloquer, puis percer sans attendre. BRAS : le plan en cours de montage l'emploie ; ATTENTE : place qu'il prend, en temps de dessin */
@@ -32,42 +29,39 @@ const PERCE={chaine:'tard',rassemblee:'semblant'},/* il reçoit la riposte là o
    Jamais deux fois le même sort, jamais deux sorts à tenir. Le contre (percer) vient à la fin du combo, un seul par combo, comme au C2.
    SOUFFLE : du dernier coup d'un sort au premier signe du suivant ; son annonce dure ensuite ce qu'elle dure quand il est seul */
 const TAILLES={facile:[[1],[1]],normal:[[1,2],[2,2,2,3]],difficile:[[1,2],[2,2,2,3]]},SOUFFLE=.3,
-  /* rage : 0 avant la première, 1 après ; sauf : le sort qui vient de finir ; SORTS : {id : {f plan, tenir}} */
-  tire=(SORTS,rage,sauf)=>{const T=TAILLES[NIV][rage],n=T[Math.random()*T.length|0],L=[],R=Object.keys(SORTS);for(let i=R.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[R[i],R[j]]=[R[j],R[i]]}for(const id of R)if(L.length<n&&!(id===sauf&&!L.length)&&!(SORTS[id].tenir&&L.some(q=>SORTS[q].tenir)))L.push(id);return L},
-  rythmer=(p,ph)=>{(p.beats||[]).forEach((b,i)=>{const r=((RY[ph]||{})[p.id]||[])[i];if(typeof r==='object'){b.e=facile()&&r.f||r.e;b.feinte=r.feinte&&!facile();b.deja=r.deja;b.ret=r.ret}else if(r)b.e=r});p.son=sonsDe(p,ph);return p},
+  rythmer=(p,ph)=>{(p.beats||[]).forEach((b,i)=>{const r=((RY[ph]||{})[p.id]||[])[i];if(typeof r==='object'){b.e=facile()&&r.f||r.e;b.feinte=r.feinte&&!facile();b.deja=r.deja;b.ret=r.ret}else if(r)b.e=r});return p},
   /* un combo : les plans des sorts mis bout à bout, chacun dans son propre temps (D son décalage) */
-  enchaine=(L,ph,o,protege)=>{const S=[],K=[],B=[],SC=[],SN=[];let D=0,fin=0;L.forEach((q,i)=>{const der=i===L.length-1,bt=q.beats.filter(b=>present(b.t)),t0=q.K.map(k=>k[0]).filter(t=>t>.01)[0];if(i){D=fin+.5-t0;K.push([t0+D,{}])}
-      for(const k of q.K)if(present(k[0])&&(!i||k[0]>t0)&&(der||k[0]<q.ouv.to0))K.push([k[0]+D,...k.slice(1)]);
-      bt.forEach((b,j)=>{const z=Object.assign({},b,{t:b.t+D});for(const n of ['c','from'])if(b[n]!=null)z[n]=b[n]+D;if(i&&!j)z.deb=t0+D;B.push(z)});for(const s of q.sec)if(present(s[0])&&(der||s[0]<q.ouv.to0))SC.push([s[0]+D,...s.slice(1)]);for(const s of q.son||[])if(der||s[1]<q.ouv.to0)SN.push([s[0],s[1]+D,...s.slice(2)]);
+  enchaine=(L,ph,o,protege)=>{const S=[],K=[],B=[],SC=[];let D=0,fin=0;L.forEach((q,i)=>{const der=i===L.length-1,bt=q.beats.filter(b=>present(b.t)),t0=q.K.map(k=>k[0]).filter(t=>t>.01)[0];if(i){D=fin+.5-t0;K.push([t0+D,{}])}
+      for(const k of q.K)if(present(k[0])&&(!i||k[0]>t0)&&(der||k[0]<q.ouv.to))K.push([k[0]+D,...k.slice(1)]);
+      bt.forEach((b,j)=>{const z=Object.assign({},b,{t:b.t+D});for(const n of ['c','from'])if(b[n]!=null)z[n]=b[n]+D;if(i&&!j)z.deb=t0+D;B.push(z)});for(const s of q.sec)if(present(s[0])&&(der||s[0]<q.ouv.to))SC.push([s[0]+D,...s.slice(1)]);
       fin=bt[bt.length-1].t+D;S.push({q,D})});
-    const d=S[S.length-1],O=Object.assign({},d.q.ouv);for(const n of ['to0','to','tc','op','ts','hit','fe','gu','faux'])if(typeof O[n]==='number'&&present(O[n]))O[n]+=d.D;
-    const P=Object.assign({K,beats:B,sec:SC,son:SN,ouv:O,len:Math.max(d.q.len+d.D,O.gu+1),type:(TYPE[ph]||{})[d.q.id]},o);for(const n of ['sol','dos','mil','dev'])P[n]=(c,t,X)=>S.forEach(({q,D})=>{if(q[n])q[n](c,t-D,Object.assign({},X,{t:t-D,Gt:s=>X.Gt(s+D),bout:s=>X.bout(s+D)}))});
-    if(BRAS){const T=fin+ATTENTE,G=protege(fin,T);B.push({k:'tap',t:T,e:1.1,prot:1});K.push(...G.K);surPlace(K.splice(0),O).forEach(k=>K.push(k));K.sort((a,b)=>a[0]-b[0]);SC.push(...G.sec);SN.push(...SONS5.bras(T));P.BG=G.BG;for(const n of ['sol','dos','mil','dev']){const f=P[n];P[n]=(c,t,X)=>{f(c,t,X);if(G[n])G[n](c,t,X)}}}return P};
+    const d=S[S.length-1],O=Object.assign({},d.q.ouv);for(const n of ['to','tc','op','ts','hit','fe','gu','faux'])if(typeof O[n]==='number')O[n]+=d.D;
+    const P=Object.assign({K,beats:B,sec:SC,ouv:O,len:Math.max(d.q.len+d.D,O.gu+1),type:(TYPE[ph]||{})[d.q.id],sorts:S},o);for(const n of ['sol','dos','mil','dev'])P[n]=(c,t,X)=>S.forEach(({q,D})=>{if(q[n])q[n](c,t-D,Object.assign({},X,{t:t-D,Gt:s=>X.Gt(s+D),bout:s=>X.bout(s+D)}))});
+    if(BRAS){const T=fin+ATTENTE,G=protege(fin,T);B.push({k:'tap',t:T,e:1.1,prot:1});K.push(...G.K);surPlace(K.splice(0),O).forEach(k=>K.push(k));K.sort((a,b)=>a[0]-b[0]);SC.push(...G.sec);P.BG=G.BG;for(const n of ['sol','dos','mil','dev']){const f=P[n];P[n]=(c,t,X)=>{f(c,t,X);if(G[n])G[n](c,t,X)}}}return P};
 /* anciens temps -> nouveaux : A = [[dessin, jeu, 1 si un contact y passe à vitesse normale]] */
 const courbe=A=>{const n=A.length,R=[];for(let i=0;i<n-1;i++)R.push((A[i+1][0]-A[i][0])/(A[i+1][1]-A[i][1]));const M=A.map((a,i)=>a[2]?1:i===0?R[0]:i===n-1?R[n-2]:2/(1/R[i-1]+1/R[i])),P=A.map((a,i)=>Math.min(M[i],3*Math.min(R[i-1]||9,R[i]||9)));
   return t=>{if(t<=A[0][1])return A[0][0]+(t-A[0][1])*P[0];for(let i=0;i<n-1;i++){const [a,x]=A[i],[b,y]=A[i+1];if(t<y){const h=y-x,u=(t-x)/h,v=u*u,w=v*u;return a*(2*w-3*v+1)+h*P[i]*(w-2*v+u)+b*(3*v-2*w)+h*P[i+1]*(w-v)}}return A[n-1][0]+t-A[n-1][1]}};
-function cadence(p){const N=NORMES[NIV],B=(p.beats||[]).filter(b=>present(b.t)),o=p.ouv;if(!B.length||!o)return{len:p.len,beats:B,vers:t=>t};if(ISSUE.lache!=null)B.forEach(b=>{if(b.rel)b.lache=ISSUE.lache});
+function cadence(p){const N=NORMES[NIV],B=(p.beats||[]).filter(b=>present(b.t)),o=p.ouv;if(!B.length||!o)return{len:p.len,beats:B,vers:t=>t};
   const sg=p.signe||(p.K||[]).concat(p.A||[]).map(k=>k[0]).filter(t=>t>.01).sort((a,b)=>a-b)[0],A=[[sg-CAD.debut,0],[sg,CAD.debut]],L=[],rage=!!o.gros,
     /* le temps voulu, sans jamais presser le corps au-delà de CAD.vite */va=(old,neuf,t0,c)=>{const [a,x]=A[A.length-1],d=Math.max(neuf,(old-a)/CAD.vite);A.push([old,x+(t0==null?d:Math.max(t0-x,(old-a)/CAD.vite)),c]);return A[A.length-1][1]};
   let fin=0,prev=null;
-  for(const b of B){if(b.deb!=null)va(b.deb,0,fin+SOUFFLE);const Q={b,prot:b.prot,entre:b.deb!=null,k:b.k,rel:b.rel,feinte:b.feinte,ret:!!b.ret},c=b.k==='tenir'?b.c:b.t,seul=(d,k,m)=>Math.max(1,Math.min((c-d)*k,m)),apl=CAD.appel[rage&&b.deb==null?'rage':b.rel?'rel':'sort'],avant=prev==null?seul(sg,...apl):b.deb!=null?Math.max(b.k==='tenir'?CAD.avantTenir:0,SOUFFLE+seul(b.deb,...apl)):b.k==='tenir'?Math.max(CAD.avantTenir,prev.rel?1.9:0):prev.k==='tenir'?(prev.rel?CAD.apresRel:CAD.apresTenir):b.k==='rien'||prev.k==='rien'?CAD.rien:Math.min(CAD.ecart,c-prev.o),vu=prev&&b.e?b.e:avant;
+  for(const b of B){if(b.deb!=null)va(b.deb,0,fin+SOUFFLE);const Q={prot:b.prot,entre:b.deb!=null,k:b.k,rel:b.rel,feinte:b.feinte,ret:!!b.ret},c=b.k==='tenir'?b.c:b.t,seul=(d,k,m)=>Math.max(1,Math.min((c-d)*k,m)),apl=CAD.appel[rage&&b.deb==null?'rage':b.rel?'rel':'sort'],avant=prev==null?seul(sg,...apl):b.deb!=null?Math.max(b.k==='tenir'?CAD.avantTenir:0,SOUFFLE+seul(b.deb,...apl)):b.k==='tenir'?Math.max(CAD.avantTenir,prev.rel?1.9:0):prev.k==='tenir'?(prev.rel?CAD.apresRel:CAD.apresTenir):b.k==='rien'||prev.k==='rien'?CAD.rien:Math.min(CAD.ecart,c-prev.o),vu=prev&&b.e?b.e:avant;
     const base=prev?fin:CAD.debut,but=base+vu;
     if(b.ret){/* l'arme monte à son allure, reste en l'air, puis tombe d'un coup */const [a,x]=A[A.length-1],l=b.ret[1],y=but-l/1.12;A.push([c-b.ret[0],Math.min(y-.12,x+(c-b.ret[0]-a)/1.5)],[c-l,y])}
-    if(b.k==='tenir'){Q.c=va(c,0,but,1);Q.from=Q.c-(c-b.from);Q.t=va(b.t,0,b.lache!=null?b.lache:Q.c+(NIV==='facile'?(b.rel?N.rel:N.tenir):b.t-c),1);if(b.rel)va(b.t+RV.H,0,Q.t+RV.H,1)}else Q.t=va(c,0,but,1);
+    if(b.k==='tenir'){Q.c=va(c,0,but,1);Q.from=Q.c-(c-b.from);Q.t=va(b.t,0,Q.c+(NIV==='facile'?(b.rel?N.rel:N.tenir):b.t-c),1);if(b.rel)va(b.t+RV.H,0,Q.t+RV.H,1)}else Q.t=va(c,0,but,1);
     Q.o=b.t;if(prev)Q.gap=(Q.k==='tenir'?Q.c:Q.t)-fin;L.push(Q);fin=Q.t;prev=Q}
   const O={manque:o.manque,gros:o.gros,ult:o.ult,tard:o.tard,cede:o.cede};
-  if(o.rate){const w=pause(p.type,'rate'),f=va(o.gu,0,fin+w-CAD.debut);O.rate=1;O.suite=fin+w;return{type:p.type,len:f,beats:L,ouv:O,vers:courbe(A),A}}
   O.to=va(o.to,0,fin+CAD.riposte);
   if(o.faux){O.faux=va(o.faux,0,fin+CAD.ouvre);O.op=va(o.op,0,O.faux+(o.cede||1.05),1)}else O.op=va(o.op,0,fin+CAD.ouvre+(o.tard||0),1);
   if(o.manque){O.fe=va(o.fe,0,O.op+N.percer);O.ts=null;const w=pause(p.type,'rate'),f=va(o.gu,0,O.fe+w-CAD.debut);O.suite=O.fe+w;return{type:p.type,len:f,beats:L,ouv:O,vers:courbe(A),A}}
-  O.ts=va(o.ts,0,ISSUE.e!=null?Math.max(O.op+.02,ISSUE.e):O.op+CAD.appui,1);O.hit=va(o.hit,0,O.ts+(o.gros?.8:o.hit-o.ts),1);O.fe=O.op+N.percer;
+  O.ts=va(o.ts,0,O.op+CAD.appui,1);O.hit=va(o.hit,0,O.ts+(o.gros?.8:o.hit-o.ts),1);O.fe=O.op+N.percer;
   if(o.ts2){O.op2=va(o.op2,0,O.hit+.6,1);O.ts2=va(o.ts2,0,O.op2+CAD.appui,1);O.hit2=va(o.hit2,0,O.ts2+.17,1);O.fe2=O.op2+N.percer}
   const H=O.hit2||O.hit;const w=pause(p.type,'ok');O.suite=o.ult?null:H+w;const f=o.ult?va(p.len,0,H+p.len-(o.hit2||o.hit)):va(o.gu,0,H+w-CAD.debut);
   return{type:p.type,len:f,beats:L,ouv:O,vers:courbe(A),A}}
 /* ---- le point faible ---- la lumière du Veilleur, qu'il vient d'arrêter, ressort par l'endroit abîmé : c'est la seule chaleur sur ce corps gris. Rien n'est posé par-dessus :
    chez le vieil homme, lui tout entier, baigné par sa lanterne trop pleine (expose, jeu.js) ; chez le géant, la plaque que la riposte vient de fendre ; chez Cendre-Argent, la lanterne de sa poitrine.
    La lumière grandit jusqu'à l'instant où l'on peut frapper, bat tant que c'est ouvert, puis la matière se referme. k ouverture 0 à 1, vu présence de la matière */
-const ouvertDe=(t,a,op,fe)=>{if(!present(op))return 0;const k=S01(t,a,op-a);return(.14*k+.86*Math.pow(k,2.4)+(t>op?.14*Math.exp(-(t-op)*5)*Math.sin((t-op)*16):0))*(1-ez(S01(t,fe-.02,.16)))};
+const ouvertDe=(t,a,op,fe)=>{const k=S01(t,a,op-a);return(.14*k+.86*Math.pow(k,2.4)+(t>op?.14*Math.exp(-(t-op)*5)*Math.sin((t-op)*16):0))*(1-ez(S01(t,fe-.02,.16)))};
 const CHAUD=(c,x,y,r,a,b)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,226,160,'+a+')');g.addColorStop(b||.35,'rgba(250,178,84,'+a*.5+')');g.addColorStop(1,'rgba(190,96,34,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)},
   poly2=(c,L)=>{c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()},
   /* le fond du trou : blanc chaud au coeur, braise au bord, une lueur qui remue */
