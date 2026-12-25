@@ -42,4 +42,15 @@
 ("[60,40,1.05,4]].forEach(([x,y,s,i])=>{","[60,40,1.05,4]].forEach(([x,y,s,i])=>{if(CFK.deg&&(i===2||i===3||CFK.deg>2&&i===1))return;"),
 ("[RIM(.26),RIM(.17),RIM(.09)]),1-cov*.85)","[RIM(.26),RIM(.17),RIM(.09)]),(1-cov*.85)*(CFK.deg>1?.35:1))"),
 ("pose(c,lay(c,o.calme?'debC':'deb',","D3_().braise(c,tr);pose(c,lay(c,o.calme?'debC':'deb',"),
+# le bois ôté l'est pour de vrai, dans les pièces mêmes du corps (casse7.js) : la Souche ouverte par la hache, le Cerf percé par les flèches
+("function drawStump(c,S){nd();","function drawStump(c,S){nd();const put=(c,s)=>put_(c,CFK.sou?CFK.sou(s,SP):s);"),
+("const put=(c,s)=>c.drawImage(s.e,s.x0,s.y0,s.w,s.h);","const put=(c,s)=>c.drawImage(s.e,s.x0,s.y0,s.w,s.h),put_=put;"),
+("c.translate(0,300);put(c,SP[k]);c.restore()}","c.translate(0,300);put(c,CFK.tor?CFK.tor(SP[k]):SP[k]);c.restore()}"),
+(",mwz?1:0,fond);",",(mwz?1:0)+2*(CFK.nc?CFK.nc():0),fond);"),
+("  c.restore();\n  VITE=false;","  if(CFK.trous)CFK.trous(c,tb);c.restore();\n  VITE=false;"),
+("  petalesFin(c,v,true);c.restore();return P}","  if(CFK.trous)CFK.trous(c,P.tb);petalesFin(c,v,true);c.restore();return P}"),
+("flux(c,T(sp([[-120,-296],","if(!(CFK.nc&&CFK.nc()>2))flux(c,T(sp([[-120,-296],"),
+("if(br>0)FEN.forEach(","if(br>0&&!CFK.on)FEN.forEach("),
+("g.globalAlpha=v;FEN.forEach(","g.globalAlpha=v;if(!CFK.on)FEN.forEach("),
+("const n=T.coups.filter(h=>u>=h).length;FL.forEach(","const n=T.coups.filter(h=>u>=h).length;if(!CFK.on)FL.forEach("),
 ]
