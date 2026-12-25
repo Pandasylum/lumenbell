@@ -1,7 +1,7 @@
 /* ===== C4, les ultimes portés par l'esprit : le plein soleil contre la glace (planche seule ; rien dans le jeu avant validation) =====
    Les contres validés restent dessous (l'acier qui rougit, la lune dans le ventre) : c'est l'esprit qui apporte maintenant la chaleur et qui frappe. */
 {const {TAU,W,H,cl,sm,eo,w,lp,HZ,sec,rais,braises,coup}=LB.grands,PI=Math.PI;
-const SOL=['#5d7389','#b4c0cb','#ffe2ae','#fff4cc','#fffefa'],OR4=['#e8a24a','#ffe08a','#fffdf0'];
+const GLA=['#173c63','#4f93bd','#a6d6e6','#f4fdff'],SOL=['#5d7389','#b4c0cb','#ffe2ae','#fff4cc','#fffefa'],OR4=['#e8a24a','#ffe08a','#fffdf0'];
 const halo=(c,x,y,r,k,a,b)=>{if(k<.01)return;const G=c.createRadialGradient(x,y,2,x,y,r);G.addColorStop(0,'rgba('+(a||'255,248,214')+','+k+')');G.addColorStop(.35,'rgba('+(b||'255,206,110')+','+.4*k+')');G.addColorStop(1,'rgba(240,160,70,0)');c.fillStyle=G;c.fillRect(x-r,y-r,2*r,2*r)};
 /* ---------- la Sentinelle : le bouclier du soleil ---------- */
 {const h=1.5,E={K:2.8,sol:424,L:16,ne:[.05,.5],part:[2.3,2.95],cour:0,capeUp:.2,
@@ -20,7 +20,7 @@ const halo=(c,x,y,r,k,a,b)=>{if(k<.01)return;const G=c.createRadialGradient(x,y,
  devant(c,u,T,L){const v=ESP.vie(E,u);if(u<5)EL.lien(c,L,u,E);if(v<=0&&u>4)return;const b=cen(u),k=feu(u);if(k>0&&u<h+.1){const a=k*(1-w(u,h-.06,h+.1));for(let n=0;n<11;n++){const z=1-n*.088,X=690,G=c.createLinearGradient(b[0]-10,0,X+110,0),r=n<4?'255,196,96':n<8?'255,222,146':'255,248,220',al=.06*a;G.addColorStop(0,'rgba('+r+',0)');G.addColorStop(.16,'rgba('+r+','+al*1.5+')');G.addColorStop(.6,'rgba('+r+','+al+')');G.addColorStop(1,'rgba('+r+',0)');c.fillStyle=G;c.beginPath();c.moveTo(b[0]-10,b[1]-96*z);c.lineTo(X+110,230-190*z);c.lineTo(X+110,230+190*z);c.lineTo(b[0]-10,b[1]+96*z);c.fill()}
    for(let i=0;i<26;i++){const q=(u*1.5+HZ(i,1))%1,x=lp(b[0]+20,660,q),y=lp(b[1]+(HZ(i,2)-.5)*170,230+(HZ(i,2)-.5)*260,q);c.globalAlpha=a*Math.sin(PI*q);c.fillStyle=i%2?'#fff6d6':'#ffd27a';c.beginPath();c.ellipse(x,y,5+4*HZ(i,4),1.4,Math.atan2(230-b[1],660-b[0]),0,TAU);c.fill()}c.globalAlpha=1}
   if(v>0)halo(c,b[0]+20,b[1],190,.5*v*Math.max(k,.25));
-  ESP.sillage(c,u,E,h-.12,h+.02,pt,.22);ESP.arme(c,u,E);const d=u-h;if(d>=0&&d<1.4){const p=[598,228];EL.eclat(c,p,d,3.1,0,7,OR4);EL.boum(c,p,d-.015,1.1,9,SOL,{d:.38,an:0,ou:3.6});EL.traits(c,p,d,60,980,8,-.15,2.6,['#ffd27a','#fffdf0']);braises(c,p[0],p[1],d,44,520,31,0,2.4,1.3)}
+  ESP.sillage(c,u,E,h-.12,h+.02,pt,.22);ESP.arme(c,u,E);const d=u-h;if(d>=0&&d<1.4){const p=[598,228];EL.eclat(c,p,d,3.1,0,7,OR4);EL.buches(c,p,d,12,620,31,0,2.6,444,{T:GLA,k:1.1});EL.traits(c,p,d,60,980,8,-.15,2.6,['#ffd27a','#fffdf0']);braises(c,p[0],p[1],d,44,520,31,0,2.4,1.3)}
   EL.lumiere(c,620,230,Math.max(.45*k,d<0?0:Math.exp(-d*1.6)),700,'255,220,150')}};}
 /* ---------- le Grand Blanc : le harpon de soleil, lancé dans le flanc ---------- */
 {const h=1.5,E={K:2.7,sol:404,L:74,ne:[.05,.5],part:[2.3,2.95],cour:.1,
@@ -33,7 +33,7 @@ const halo=(c,x,y,r,k,a,b)=>{if(k<.01)return;const G=c.createRadialGradient(x,y,
  derriere(c,u,T){if(ESP.vie(E,u)<=0)return;EL.noir(c,u,[h],[.8]);ESP.corps(c,u,E)},
  devant(c,u,T,L,S,P){if(u<5)EL.lien(c,L,u,E);const v=ESP.vie(E,u);if(v<=0)return;const B=[P[0]-14,P[1]],k=sm(w(u,...HP.ne)),e=u<h?.35*w(u,.8,1.35):Math.exp(-(u-h)*5),al=k*v;const[x,y,a]=pose(u,B);
   if(u>t0)for(let i=5;i>0;i--){const t=u-i*.013;if(t<t0||t>h)continue;const q=pose(t,B);harpon(c,q[0],q[1],q[2],1,.16*al,0)}halo(c,x,y,170,.55*al*(u<h?1:.7));harpon(c,x+(u>h?6*Math.sin((u-h)*60)*Math.exp(-(u-h)*9):0),y,a,.4+.6*k,al,e);
-  const d=u-h;if(d>=0&&d<1.4){EL.eclat(c,B,d,2.9,PI*.9,5,OR4);EL.boum(c,B,d-.015,1,6,SOL,{d:.5});EL.traits(c,B,d,54,900,8,-PI/2,5,['#ffd27a','#fffdf0']);braises(c,B[0],B[1],d,40,460,33,-PI/2,5,1.3)}
+  const d=u-h;if(d>=0&&d<1.4){EL.eclat(c,B,d,2.9,PI*.9,5,OR4);EL.buches(c,B,d,11,520,33,-PI/2,3.6,470,{T:GLA,k:1.1});EL.traits(c,B,d,54,900,8,-PI/2,5,['#ffd27a','#fffdf0']);braises(c,B[0],B[1],d,40,460,33,-PI/2,5,1.3)}
   EL.lumiere(c,B[0],B[1],Math.max(.3*v,d<0?0:Math.exp(-d*1.6)),700,'255,220,150')}};}
 /* ---------- le Grand Blanc, dernier coup : l'esprit tend sa lanterne, tout son soleil entre par la gueule ---------- */
 {const E={K:2.7,sol:404,L:80,ne:[-.1,.26],part:[1.5,2.1],cour:.3,
