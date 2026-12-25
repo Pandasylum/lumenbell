@@ -9,7 +9,7 @@ const neufF=on=>{S.f=structuredClone(F0);gt=g0;nf=0;mo=on;S.mode='play';S.bossHp
 /* les deux rages des Frères : le vrai jeu jusqu'à l'instant où le Veilleur s'élance, puis rejoué ; Après, l'élan laisse à l'esprit le temps de frapper */
 const EL0=P1T.r1.elan,VO0=P1T.contre.vol,prendR=n=>{LB.hero.stops=()=>true;commence('hard',true);LB.scene.fin();for(let i=0;i<400&&P1D.prepare(true);i++);G4.init();LB.lecon.faite=()=>true;combat();for(let i=0;i<40;i++)pas(1);S.hp=S.hpMax=99;S.bossHp=n===1?9:4;S.rageI=n===1?1:2;if(n===2){S.f.bl=1;S.f.br.forEach(b=>{b.bl=1})}
   (n===1?rage1:rage2)();let P=null;for(let i=0;i<6000;i++){P=structuredClone(S.f);const g=gt,bh=S.bossHp,su=S.suite;S.f.q.forEach(q=>{if(q.g==='tenir'&&gt>=q.th-.03)q.res='ok'});pas(1);if(n===1?S.f.r1&&S.f.r1.lunge:S.f.r2&&S.f.r2.fini){g0=g;S.bossHp=bh;S.suite=su;CFK.fr0={bh,su};break}}F0=P;CFK.o={PX:P1D.PX,N:FEU4,G4}};
-const neufR=(on,n)=>{S.f=structuredClone(F0);gt=g0;nf=0;mo=on;S.mode='play';S.bossHp=CFK.fr0.bh;S.suite=CFK.fr0.su;S.shake=0;S.rageNext=0;for(const k of['fr1','fr2'])if(CFK[k])CFK[k].p=null;CFK.lamp={};if(CFK.fr1)CFK.fr1.i=null;P1T.r1.elan=on?1.5:EL0;P1T.contre.vol=on?1.5:VO0};
+const neufR=(on,n)=>{S.f=structuredClone(F0);gt=g0;nf=0;mo=on;S.mode='play';S.bossHp=CFK.fr0.bh;S.suite=CFK.fr0.su;S.shake=0;S.rageNext=0;for(const k of['fr1','fr2'])if(CFK[k])CFK[k].p=null;CFK.lamp={};if(CFK.fr1){CFK.fr1.i=null;CFK.fr1.cam0=F0.cam}P1T.r1.elan=on?1.5:EL0;P1T.contre.vol=on?1.5:VO0};
 const SC4={
  fr1:{len:4.6,p1:1,r:1,pose(){prendR(1);mo=null;return{d:0}}},
  fr2:{len:4.6,p1:1,r:2,pose(){prendR(2);mo=null;return{d:0}}},
