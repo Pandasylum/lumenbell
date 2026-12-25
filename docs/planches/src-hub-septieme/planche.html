@@ -24,7 +24,7 @@ main{max-width:980px;margin:0 auto;padding:20px 16px 50px}h2{font-size:20px;line
 <div class="g" id="fi"><span>Fin du C6</span><button data-s="1">Sceller</button><button data-s="0">Sacrifier</button></div>
 </div>
 <div id="vue"><div id="att">Chargement…</div><button id="go" hidden>Jouer la scène</button></div>
-<div id="lec" hidden><button id="pp">Pause</button><button id="re">Reprendre au début</button><div id="piste" role="slider" tabindex="0" aria-label="Instant de la scène" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0"><div id="cur"></div></div><span id="t"></span></div>
+<div id="lec" hidden><button id="pp">Pause</button><button id="re">Reprendre au début</button><div id="piste" role="slider" tabindex="0" aria-label="Instant de la scène" aria-valuemin="0" aria-valuemax="27.4" aria-valuenow="0"><div id="cur"></div></div><span id="t"></span></div>
 <main>
 <h2>Ce qui se passe</h2>
 <ol>
@@ -43,7 +43,7 @@ main{max-width:980px;margin:0 auto;padding:20px 16px 50px}h2{font-size:20px;line
 </ul>
 <h2>Règles</h2>
 <ul>
-<li>La scène se joue une seule fois, au premier retour sur le Hub après la fin du C6. Elle dure 32 secondes et ne se passe pas. Aucun texte.</li>
+<li>La scène se joue une seule fois, au premier retour sur le Hub après la fin du C6. Elle dure 27 secondes et ne se passe pas. Aucun texte.</li>
 <li>Ensuite, la tour reste. On la touche comme les autres pour entrer.</li>
 <li>Avant, rien ne change sur le Hub : le même point blanc, impossible à toucher.</li>
 <li>Sceller ou sacrifier : seule la cloche de la tour VI change. Les fenêtres se rallument toutes, car une fenêtre allumée veut dire « chapitre fini », pas « tour gardée ».</li>
@@ -53,15 +53,15 @@ main{max-width:980px;margin:0 auto;padding:20px 16px 50px}h2{font-size:20px;line
 <h2>Deux écarts à connaître</h2>
 <ul>
 <li>La fiche du C7 disait « cachée par la nuit ». Elle se trouve juste devant la lune : on l'aurait vue. Ici elle est cachée sous les nuages.</li>
-<li>À la fin du C6, la tour au loin est une silhouette à toit pointu. Si celle-ci te plaît, il faudra lui donner la même forme là-bas.</li>
+<li>À la fin du C6, la tour au loin est une silhouette à toit pointu. Il faudra lui donner la même forme là-bas.</li>
 </ul>
 <p>Les toits des tours IV, V et VI ont encore la forme commune : leur couleur sera faite avec leurs chapitres. Les sons viennent du jeu.</p>
 </main>
 <script>
 /*PAGE*/
-const $=s=>document.querySelector(s),st={v:'scene',t:innerWidth<760?'915x412':'1920x1080',s:'1'},vue=$('#vue');let fr=null,pret=false,FIN=32;
+const $=s=>document.querySelector(s),st={v:'scene',t:innerWidth<760?'915x412':'1920x1080',s:'1'},vue=$('#vue');let fr=null,pret=false,FIN=27.4;
 const P=()=>{try{return fr&&fr.contentWindow.PLN}catch(e){return null}};
-const SEG=[[0,4.8,'Le cercle se ferme',''],[5,11.9,'Tout s’éteint','b'],[12,14.4,'Le noir',''],[14.6,17.8,'Battements','b'],[18,25.2,'Elle monte','l'],[26.8,29.4,'Sa cloche','l'],[29.6,32,'Retour','']];
+const SEG=[[0,3,'Le cercle se ferme',''],[3.1,8.4,'Tout s’éteint','b'],[8.5,9.9,'Le noir',''],[10,13.2,'Battements','b'],[13.4,20.6,'Elle monte','l'],[22.2,24.8,'Sa cloche','l'],[25,27.4,'Retour','']];
 for(const [a,b,n,k] of SEG){const i=document.createElement('i'),e=document.createElement('em');i.className=k;i.style.left=a/FIN*100+'%';i.style.width=(b-a)/FIN*100+'%';e.style.left=a/FIN*100+'%';e.textContent=n;$('#piste').prepend(i,e)}
 function maj(){for(const [s,k,d] of [['#vu','v','v'],['#fo','t','t'],['#fi','s','s']])document.querySelectorAll(s+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[d]===st[k]));$('#lec').hidden=st.v!=='scene'}
 function taille(){const [w,h]=st.t.split('x').map(Number),W=document.documentElement.clientWidth,k=Math.min(W/w,Math.max(200,innerHeight-$('#bar').offsetHeight-60)/h);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
@@ -70,7 +70,7 @@ function joue(t){const p=P();if(!p)return;p.RV.scelle=st.s==='1';son();p.va('sce
 function voir(v){const p=P();st.v=v;if(p&&pret){if(v==='scene')joue(0);else{son();p.va(v);$('#go').hidden=true}}maj();taille()}
 function aller(t){const p=P();if(!p||st.v!=='scene')return;$('#go').hidden=true;t=Math.max(0,Math.min(FIN-.05,t));if(!p.RV.on){p.va('scene',t);p.RV.play=false}p.RV.t=t;p.RV.coupe()}
 /* suit la scène : aiguille, bouton, fin */
-function suit(){const p=P();if(p&&pret&&st.v==='scene'){const R=p.RV,t=R.on?R.t:$('#go').hidden?FIN:0;$('#cur').style.left=t/FIN*100+'%';$('#t').textContent=t.toFixed(1).replace('.',',')+' / 32 s';$('#piste').setAttribute('aria-valuenow',t.toFixed(1));$('#pp').textContent=R.on&&R.play?'Pause':R.on?'Lire':'Rejouer'}requestAnimationFrame(suit)}
+function suit(){const p=P();if(p&&pret&&st.v==='scene'){const R=p.RV,t=R.on?R.t:$('#go').hidden?FIN:0;$('#cur').style.left=t/FIN*100+'%';$('#t').textContent=t.toFixed(1).replace('.',',')+' / 27,4 s';$('#piste').setAttribute('aria-valuenow',t.toFixed(1));$('#pp').textContent=R.on&&R.play?'Pause':R.on?'Lire':'Rejouer'}requestAnimationFrame(suit)}
 async function ouvre(){const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0));try{const h=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();fr=document.createElement('iframe');fr.title='Hub';fr.allow='autoplay';fr.srcdoc=h;vue.append(fr);taille();
   const i=setInterval(()=>{const p=P();if(p&&p.va){clearInterval(i);p.va('avant');pret=true;$('#att').remove();if(st.v==='scene')$('#go').hidden=false;else p.va(st.v)}},150)}catch(x){$('#att').textContent='Erreur : '+x.message}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=P();

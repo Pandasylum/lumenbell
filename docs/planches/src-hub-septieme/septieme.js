@@ -111,7 +111,7 @@ function penombre(c,o){const n=RV.nuit();if(n<=.004)return;const q=6,w=Math.ceil
   const r=RV.onde();if(r>0){const a=1-cl((r-1.2)/1.2);L(X,t.y,r*geo.towers[4].s*0+Math.max(1,r*rx7()*1.5),.42,'#ffffff',.5*a*n)}
   c.save();c.globalCompositeOperation='multiply';c.drawImage(lm,-4*q,-4*q,w*q,h*q);c.restore()}
 /* le point blanc du hub : la nuit ne l'éteint pas ; aux battements il se perd dans la lueur qui monte des nuages */
-function point7(c,o){const k=1-vsm((RV.t-15.9)/1.4);if(k<=0)return;const n=RV.nuit(),p=.5+.5*Math.sin(T*TAU/HUB_T.beat),u=geo.cen.u,x=geo.cen.x+o*.6,y=geo.cen.y;glow(c,x,y,(20+10*n)*u,'255,255,255',(.08+.12*p+.22*n)*k);c.fillStyle='rgba(255,255,255,'+(.35+.35*p+.25*n*p)*k+')';c.beginPath();c.arc(x,y,Math.max(2,2.6*u),0,TAU);c.fill()}
+function point7(c,o){const k=1-vsm((RV.t-RV_T.bat[1]+.1)/1.4);if(k<=0)return;const n=RV.nuit(),p=.5+.5*Math.sin(T*TAU/HUB_T.beat),u=geo.cen.u,x=geo.cen.x+o*.6,y=geo.cen.y;glow(c,x,y,(20+10*n)*u,'255,255,255',(.08+.12*p+.22*n)*k);c.fillStyle='rgba(255,255,255,'+(.35+.35*p+.25*n*p)*k+')';c.beginPath();c.arc(x,y,Math.max(2,2.6*u),0,TAU);c.fill()}
 const H7=()=>380,rx7=()=>Math.max(...geo.towers.slice(0,6).map(t=>Math.abs(t.x-geo.towers[6].x))),ry7=()=>Math.max(...geo.towers.slice(0,6).map(t=>Math.abs(t.y-geo.towers[6].y)));
 /* onde de la cloche : une crête de nuages qui court sur la mer, en perspective ; y0, y1 : bande à dessiner */
 const PIED7=78;
@@ -131,7 +131,7 @@ function ruisselle(c,x,y,s){const E=passages(),t=RV.t;if(!RV.on||t<E[0]||t>RV_T.
     const Y0=y+((1-RV.monte(b))*H7()+ly)*s,yy=Y0+(u*14+u*u*95*v)*s,X=x+(Math.sin(a)*R+a*u*13)*s,sf=y+10*s;if(yy>sf+10*s)continue;const fin=Math.min(cl((1.9-u)/.8),cl((sf+10*s-yy)/(30*s))),k=z*(.45+u*.55)*(.25+.75*Math.pow(fin,.6)),al=cl(u*6)*cl(fin*5),g=nu7.p[q],l=nu7.q[q],wd=g.w*k,hd=g.h*k*(1.05+1.1*Math.min(1,u));
     c.globalAlpha=al;c.drawImage(g,X-wd/2,yy-hd*.6,wd,hd);c.globalAlpha=al*.5*cl(1.2-Math.abs(ly+268)/160);c.drawImage(l,X-wd/2,yy-hd*.6,wd,hd)}});c.globalAlpha=1}
 /* la tour et ses nuages, à sa place dans la profondeur */
-function septieme(c,par){if(!RV.on&&!RV.out)return;const t=geo.towers[6],x=t.x+par,s=t.s,y=t.y,up=RV.up(),w=RV.blanc(),dy=(1-up)*H7()*s,[a,b]=RV_T.leve,tt=RV.on?RV.t:1e3,pre=vsm((tt-13)/1.4);if(pre<=0)return;
+function septieme(c,par){if(!RV.on&&!RV.out)return;const t=geo.towers[6],x=t.x+par,s=t.s,y=t.y,up=RV.up(),w=RV.blanc(),dy=(1-up)*H7()*s,[a,b]=RV_T.leve,tt=RV.on?RV.t:1e3,pre=vsm((tt-RV_T.bat[0]+1.6)/1.4);if(pre<=0)return;
   const wy=y+dy-268*s,out=cl((y-wy)/(50*s)),pousse=RV.on?vsm((tt-a)/1.6)*(1-vsm((tt-b+.6)/2.4)):0,dans=cl(w)*(1-.8*out)+.14*cl(w),pose7=(e,k,kx,ky,al,oy)=>{if(al<=.004)return;c.globalAlpha=al;c.drawImage(e,x-e.w/2*kx,y+(oy||0)*s-80*s*ky,e.w*kx,e.h*ky)};
   const ar=.72+.12*pousse;pose7(nu7.b,0,.9+.2*pousse,ar,pre,-8);pose7(nu7.l,0,.9+.2*pousse,ar,pre*dans,-8);c.globalAlpha=1;
   if(up>0){c.save();c.beginPath();c.rect(x-W,-H,2*W,y+H+17*s);c.clip();dessine7(c,x,y+dy,s,w);c.restore()}
