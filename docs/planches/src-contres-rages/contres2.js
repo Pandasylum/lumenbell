@@ -147,7 +147,7 @@ CFK.breches=(c,t,P,P0,NV,X,Y)=>{const ef=HI_.reduce((a,h)=>Math.max(a,t<h-.1?0:t
   const d=Math.atan2(p[7]-R[1],p[6]-R[0]),L=dech(R[0],R[1],ep*.75,ep*.68,.3,i+21);CFK.ombre(c,p,8,ep,.7);NV.tentacule(c,p,30,ep*(.55+.45*k),2.6,{v:-v,crocs:1,pw:.9,rond:1,ep:f=>1-.12*te*Math.sin(PI*f)});CFK.levre(c,L,R[0],R[1],d);
   /* la fonte éclate quand il la crève, puis à chaque traction */for(const[z,N_]of[[a,16],...HI_.filter(z=>z>b).map(z=>[z,3])]){const e=t-z;if(e>0&&e<1.1)bois(c,R[0],R[1],e,N_,N_>9?330:190,i*31+(z*20|0),d,1.5,Y+8,ROU)}
   const e=t-b;if(e>0&&e<.6)poudre(c,T[0],Y+(g[1]>0?8:g[1]),e,.4,i+5)})};
-CFK.naiss={};
+CFK.naiss={};CFK.K2={chaine,FER_};
 /* le morceau ôté : il part de sa place, tourne, retombe lourdement, reste couché */
 const piece_=(c,q,x,y,r,e,s)=>{c.save();c.translate(x,y);/* il tourne aussi sur sa tranche */c.scale(s,s*e);c.rotate(r);c.translate(-q.o[0],-q.o[1]);for(const[k,f]of[[4,'brightness(.32)'],[2,'brightness(.7) saturate(1.2)']]){c.filter=f;c.drawImage(q.im,q.b[0]+Math.sin(r)*k,q.b[1]+Math.cos(r)*k,q.b[2],q.b[3])}c.filter='none';c.drawImage(q.im,q.b[0],q.b[1],q.b[2],q.b[3]);c.restore()};
 const RA={2.08:[230,-420,884,455],1.54:[-150,-430,505,476],1.78:[-210,-250,428,474],1.83:[190,-520,812,466],2.25:[250,-260,930,446]};
@@ -285,6 +285,7 @@ CFK.fond={E,C:[T],fond(c,u){const v=ESP.vie(E,u);ESP.nuit(c,u,E,.26);
    c.save();c.translate(CI[0]-30,440);c.scale(1,.13);const R=c.createRadialGradient(0,0,10,0,0,380);R.addColorStop(0,'rgba(255,224,150,'+.7*a+')');R.addColorStop(1,'rgba(230,140,60,0)');c.fillStyle=R;c.fillRect(-380,-380,760,760);c.restore()}
   if(d>=0&&d<1.6){braises(c,CI[0],CI[1],d,80,460,9,-1.5,5,1.5)}},
  zoom:[[T,.085]],sol(c,u){const d=u-T;EL.feu.marque(c,[[500,452,170,12,4],[330,462,50,6,9]],d,1);EL.planches(c,[[470,454,100,.55,42],[640,460,76,.6,30],[372,466,56,.45,22]],d,['#141c22','#33424a','#6f8790'])},sec:u=>sec(u,Zp,5)+sec(u,[T],26),fin:4.8}}
+Object.assign(CFK.K2||(CFK.K2={}),{poudre,eclair,brise,plie,ROU,ruban});
 CFK.f=()=>{const F=CFK.on&&CFK[CFK.k];return F&&F.dev&&CFK.u<F.fin?F:null};
 CFK.boite=(F,u,f)=>{if(!F.corps)return f();const o=ctx;F.corps(o,g=>{ctx=g;try{f()}finally{ctx=o}},u)};
 }
