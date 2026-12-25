@@ -143,9 +143,9 @@ const RB_=wing([[158,20,438,.06],[338,15,437,-.04],[588,16,438,-.05]],[[-62,19,4
 function buissons(c,y,h,seed,T,x0,x1,k){const r=rn(seed);let x=x0;while(x<x1){const w=26+r()*34,z=h*(.6+r()*.7);touffe(c,x,y-z*.28,w,z*.62,seed+Math.round(x),T,5,k||4,{c:.7});x+=w*(.8+r()*.6)}}
 function* paintWood(c){
   foret(c,402,30,13,C.r3,{pas:24,pin:.35,k:4,lu:.42});pied(c,380,430,.34);yield;
-  for(const [i,[x,w,b,l]]of RA.entries()){arbre(c,x,w,b,l,C.wA,{nb:3,pa:i%2,rim:.34,vei:4,w:1});yield}pied(c,250,430,.42);yield;
+  for(const [i,[x,w,b,l]]of RA.entries()){LD.coupe(c,x,w,b,l,LD.brule(x)?LD.noir(C.wA):C.wA,{nb:3,pa:i%2,rim:.34,vei:4,w:1},arbre);yield}pied(c,250,430,.42);yield;
   buissons(c,428,20,341,[C.wA[1],C.wA[0],C.wA[2],C.r1[0]],XL-10,XR+10,3.4);yield;pied(c,404,436,.4);yield;
-  for(const [i,[x,w,b,l]]of RB_.entries()){arbre(c,x,w,b,l,C.wB,{nb:3,pa:i%2+1,rim:.5,vei:9,n:i%2?[]:[[.52,.2]]});yield}
+  for(const [i,[x,w,b,l]]of RB_.entries()){LD.coupe(c,x,w,b,l,LD.brule(x)?LD.noir(C.wB):C.wB,{nb:3,pa:i%2+1,rim:.5,vei:9,n:i%2?[]:[[.52,.2]]},arbre);yield}
   c.save();c.beginPath();c.rect(XL,300,XW,150);c.clip();pied(c,330,446,.3);c.restore();yield;
   buissons(c,440,19,371,[C.wB[1],C.wB[0],C.wA[0],C.wA[2]],XL-10,372,3.6);yield;buissons(c,440,19,377,[C.wB[1],C.wB[0],C.wA[0],C.wA[2]],540,XR+10,3.6)}
 
@@ -271,7 +271,7 @@ function* paintDebout(c){
   /* racines du grand arbre, en relief sur les dalles */
   RTS.forEach(({p,w},i)=>{const K=p.map((q,j)=>[q[0],q[1],j===p.length-1?1.5:w*(j?1-j/p.length*.72:.3)]);const s=new Path2D(),S=cour(K,20);const A=S.map(q=>[q[0]-4,q[1]+q[2]*.55]);c.strokeStyle=C.omb;c.lineCap='round';for(let j=1;j<A.length;j++)line(c,[A[j-1],A[j]],C.omb,S[j][2]*.5);bois(c,K,18,[mix(C.mid[0],C.fg[0],.4),C.fg[1],mix(C.mid[2],C.sol[0],.25)],{seed:130+i,rim:.75,vei:7,w:1.5,s:1});void s});yield;
   /* muret ruiné : pierres rondes, dessus de lune, ombre au pied */
-  WALL.forEach(([x0,x1,h0,h1,e0,e1],si)=>{const WY=446,rw=rn(570+si);poly(c,[[x0-6,WY-1],[x1,WY-1],[x1-12+(x1-SOL[0])*.05,WY+8],[x0-18+(x0-SOL[0])*.05,WY+8]],C.omb);const lit=x0>470;
+  LD.murs().forEach(([x0,x1,h0,h1,e0,e1],si)=>{const WY=446,rw=rn(570+si);poly(c,[[x0-6,WY-1],[x1,WY-1],[x1-12+(x1-SOL[0])*.05,WY+8],[x0-18+(x0-SOL[0])*.05,WY+8]],C.omb);const lit=x0>470;
     for(let k=3;k>=0;k--){let x=x0+(k%2)*-3;while(x<x1-3){const w=Math.min(x1-x,13+rw()*13),u=(x-x0)/(x1-x0),hh=lp(h0,h1,u)*(1-(e0?Math.max(0,1-(x-x0)/30)*.75:0)-(e1?Math.max(0,1-(x1-x-w)/30)*.75:0)),h=hh/4,y=WY-h*(k+1),top=k===3;if(h>3){const f=rw();c.fillStyle=mix(mix(C.st[1],C.st[0],.35+f*.4),C.sol[1],lit?.12:0);c.beginPath();c.roundRect(x+.6,y+.5,w-1.2,h-.6,2.4);c.fill();c.fillStyle=lit||top?mix(C.st[2],C.sol[0],top?.5:.1):mix(C.st[1],C.st[2],.3);c.globalAlpha=top?1:.5;c.beginPath();c.roundRect(x+1.4,y+.5,w-2.8,top?3:1.5,1.4);c.fill();c.globalAlpha=1;if(top){c.fillStyle=RIM(lit?.8:.5);c.fillRect(x+2,y+.3,w-4,1);if(f<.4){c.fillStyle=C.mousse[f<.2?1:0];c.beginPath();c.ellipse(x+w*.5,y+1,w*.55,2.6,0,0,TAU);c.fill();c.beginPath();c.ellipse(x+w*.3,y+4,2,4+f*8,0,0,TAU);c.fill()}}}x+=w}}});
   [[166,450,7],[178,454,5],[322,451,7],[744,452,9],[764,449,6],[782,455,7],[732,457,5]].forEach(([x,y,w])=>{poly(c,[[x-w-3,y+1],[x+w,y+1],[x+w-6,y+4],[x-w-9,y+4]],C.omb);poly(c,[[x-w,y],[x-w*.7,y-w*.7],[x+w*.5,y-w*.85],[x+w,y]],C.st[1]);poly(c,[[x-w*.7,y-w*.7],[x+w*.5,y-w*.85],[x+w*.6,y-w*.45],[x-w*.4,y-w*.3]],mix(C.st[2],C.sol[0],.3))});
   yield;/* piliers de la porte */
@@ -313,13 +313,14 @@ function paintHeave(c){const r=rn(133);
 /* ---- voûte : deux nappes de feuillage ---- */
 const VOUTE=[wing([[-10,14,96,62],[70,34,84,58],[150,30,80,54],[222,18,70,44],[300,8,70,38],[372,-2,58,28],[446,-8,60,24],[520,-10,54,24],[600,-14,60,24],[840,-10,60,30],[900,14,70,52],[968,26,76,66],[116,74,44,34],[24,84,52,40],[946,86,44,36]],[[-90,24,80,58],[-160,34,80,60],[1040,24,80,58],[1110,36,80,62]]),
   wing([[-14,6,84,58],[58,2,74,44],[132,-6,66,36],[206,-12,60,28],[-6,62,48,36],[930,-8,64,36],[980,14,70,56],[966,70,40,34]],[[-86,8,80,54],[-160,18,80,60],[1050,10,80,56],[1120,22,80,62]])];
-function paintVoute(c,n){VOUTE[n].forEach(([x,y,rx,ry],i)=>touffe(c,x,y,rx,ry,(n?910:900)+i*13,n?C.lf:C.lb,8,n?8:7,{c:.75}))}
+function paintVoute(c,n){VOUTE[n].forEach(([x,y,rx,ry],i)=>LD.feuil(n)([x])&&touffe(c,x,y,rx,ry,(n?910:900)+i*13,n?C.lf:C.lb,8,n?8:7,{c:.75}))}
 
 /* ---- calques : un seul jeu, à la finesse du canvas qui dessine ; posé pixel pour pixel quand le repère le permet, sinon étiré ---- */
 /* AV : jeu de la phase qui vient, cuit pendant la carte de victoire (LB.prep) ; adopté au premier dessin qui a sa signature */
+const LD=LIEU.atelier({bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C});   /* l'état du lieu : 12-lieu.js */
 let L={},SIG='',spr={},AV=null;const vide=J=>{for(const k in J.L)LB.mem.zero(J.L[k].e);for(const k in J.spr)if(J.spr[k]&&J.spr[k].width)LB.mem.zero(J.spr[k])},jeu=J=>{({L,SIG,spr}=J||{L:{},SIG:'',spr:{}})},free=()=>{vide({L,spr});if(AV)vide(AV);AV=null;jeu()};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
 LB.mem.set('c3-fond-av',{uses:['p1','p2','p3'],free:()=>{if(AV)vide(AV);AV=null}});   /* préparé au menu puis film lancé : rendu à la porte */
-function lay(c,key,x0,y0,x1,y1,paint,F){const u=F.u;let D=L[key];
+function lay(c,key,x0,y0,x1,y1,paint,F){key=LIEU.cle(key);const u=F.u;let D=L[key];
   if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);const p=paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0,p:p&&p.next?p:null}}
   while(D.p){LB.prep.point();if(D.p.next().done)D.p=null}   /* peinture en étapes (yield) : une préparation peut s'arrêter entre deux ; sinon tout d'un trait, comme avant */
   return D}
@@ -351,9 +352,10 @@ const flamme=(c,x,y,h,t,i)=>{const f=.86+.14*Math.sin(t*9+i*2.3)*Math.sin(t*5.1+
 let rmV=false,rmAt=-1e9;
 /* couverture de la lune par les nuages (0 à 1) : le parvis respire avec elle */
 function nuages(c,t,PH,dess){let cov=0;DV_T.clouds.forEach(([y,w,v,a,k],i)=>{const h=w*.32,span=XW+w*1.3,x=span-((i*span*.41+span*.2+t*v*PH.nuage)%span)-w*1.15-AX;if(dess){c.globalAlpha=a;c.drawImage(spr['nu'+k],x,y-h*.6,w,h)}const d=Math.abs(x+w/2-MX);if(Math.abs(y-MY)<MR)cov=Math.max(cov,1-d/(w*.7))});c.globalAlpha=1;return cl(cov,0,1)}
-function draw(c,t,o){if(!LB.prep.actif())return peint(c,t,o);
+/* o.ici : l'état suivant de cette phase-ci se prépare parmi les calques en cours */
+function draw(c,t,o){if(!LB.prep.actif()||o&&o.ici)return peint(c,t,o);
   LB.mem.use('c3-fond-av');const G={L,SIG,spr},t0=lastT;jeu(AV);AV=null;try{return peint(c,t,o)}finally{AV={L,SIG,spr};({L,SIG,spr}=G);lastT=t0}}
-function peint(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]||DV_T.ph[1],tr=t;C=PALS[ph];
+function peint(c,t,o){o=o||{};lastT=t;const LE=o.cine?LIEU.dans(o.lieu||{},()=>LIEU.regle(t)):LIEU.regle(t),vif=LE.deg&&LE.da<LIEU.T.pose;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]||DV_T.ph[1],tr=t;C=PALS[ph];
   const now=performance.now();if(now-rmAt>1000){rmAt=now;rmV=!!(LB.motion&&LB.motion.reduced())}if(rmV)t=0;
   const F=repere(c,o),sig=[F.u,F.off,C===P1_?1:ph].join();LB.mem.use('c3-fond');if(sig!==SIG){const A=AV;AV=null;free();if(A&&A.SIG===sig)jeu(A);else if(A)vide(A);SIG=sig}sprites(C===P1_?1:ph);
   const eco=LB.lowMem,v=PH.vent,brk=!!o.branch;
@@ -366,23 +368,27 @@ function peint(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]
   bancs(0,eco?2:4);if(o.far)o.far(c,tr);
   pose(c,lay(c,'bois',XL,0,XR,450,function*(q){yield*paintWood(q);yield;paintVoute(q,0)},F),F);   /* feuillage du fond : peint avec le bois ; celui de devant et les rameaux se balancent */
   const vo=(n,ph0)=>{const D=lay(c,'v'+n,XL-20,-30,XR+20,150,q=>paintVoute(q,n),F),s=DV_T.sway[n];c.save();const k=BN.FC.choc.v;c.transform(1,0,Math.sin(t*s[0]*v+ph0)*s[2]*4*v+k*.02,1,Math.sin(t*s[0]*v*.8+ph0+1)*s[1]*.6*v+k*5,k*3);c.drawImage(D.e,(D.X0-F.off)/F.u,D.Y0/F.u,D.e.width/F.u,D.e.height/F.u);c.restore()};
-  bancs(1,eco?2:4);if(o.back)o.back(c,tr);
-  pose(c,lay(c,brk?'milBr':'mil',XL,0,XR,H,function*(q){yield*paintTower(q);yield;yield*paintTrees(q,brk)},F),F);
-  if(o.lan!==0){const mk_=brk?'milBr':'mil',D=lay(c,'ch'+mk_,176,190,430,450,q=>{const M=L[mk_],u=F.u,x0=(M.X0-F.off)/u,put=()=>q.drawImage(M.e,x0,M.Y0/u,M.e.width/u,M.e.height/u);put();q.globalCompositeOperation='overlay';q.fillStyle='rgba(255,176,92,.9)';q.fillRect(170,180,270,280);q.globalCompositeOperation='screen';q.fillStyle='#4a2c10';q.fillRect(170,180,270,280);q.globalCompositeOperation='destination-in';put();const g=q.createRadialGradient(300,338,6,300,338,122);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.45,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(170,180,270,280)},F);c.globalAlpha=(o.lan==null?1:o.lan)*(.9+.1*Math.sin(t*5.1)*Math.sin(t*3.3+1));pose(c,D,F);c.globalAlpha=1}   /* la lanterne prend le tronc et la pierre proches : même dessin, réchauffé une fois pour toutes */
-  if(brk)o.branch(c,tr);if(o.baie)o.baie(c,tr);{const p=TP(TX,-160);c.save();c.clip(baie());c.translate(p[0],p[1]);c.scale(.84,.84);c.translate(-p[0],-p[1]);DEC.bell2(c,tr);c.restore()}   /* la cloche tient dans sa baie, sans mordre les montants */
+  if(LE.deg){   /* cimes rompues : couchées, elles sont cuites ; celles qui tombent se peignent en direct */
+    const n=vif?LE.deg:LE.deg+1;if(n>1)pose(c,lay(c,'cimes'+n,60,160,1100,GY+14,q=>LD.cimes(q,true,n),F),F);if(vif)LD.cimes(c,false,LE.deg)}
+  bancs(1,eco?2:4);if(o.back)o.back(c,tr);const fo=o.cine?null:{tuile:(...a)=>lay(c,...a),pose:(D,G)=>pose(c,D,G),garde,F,t,ph,e:LE};if(fo){FORET.fond(c,fo);ARBRES.plan(c,fo,0)}
+  pose(c,lay(c,brk?'milBr':'mil',XL,0,XR,H,function*(q){yield*paintTower(q);LD.tour(q);yield;yield*paintTrees(q,brk)},F),F);
+  if(o.lan!==0){const mk_=brk?'milBr':'mil',D=lay(c,'ch'+mk_,176,190,430,450,q=>{const M=L[LIEU.cle(mk_)],u=F.u,x0=(M.X0-F.off)/u,put=()=>q.drawImage(M.e,x0,M.Y0/u,M.e.width/u,M.e.height/u);put();q.globalCompositeOperation='overlay';q.fillStyle='rgba(255,176,92,.9)';q.fillRect(170,180,270,280);q.globalCompositeOperation='screen';q.fillStyle='#4a2c10';q.fillRect(170,180,270,280);q.globalCompositeOperation='destination-in';put();const g=q.createRadialGradient(300,338,6,300,338,122);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.45,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(170,180,270,280)},F);c.globalAlpha=(o.lan==null?1:o.lan)*(.9+.1*Math.sin(t*5.1)*Math.sin(t*3.3+1));pose(c,D,F);c.globalAlpha=1}   /* la lanterne prend le tronc et la pierre proches : même dessin, réchauffé une fois pour toutes */
+  if(fo)ARBRES.plan(c,fo,1);if(brk)o.branch(c,tr);if(o.baie)o.baie(c,tr);{const p=TP(TX,-160);c.save();c.clip(baie());c.translate(p[0],p[1]);c.scale(.84,.84);c.translate(-p[0],-p[1]);DEC.bell2(c,tr);c.restore()}   /* la cloche tient dans sa baie, sans mordre les montants */
    const b=Math.pow(.5+.5*Math.sin(t*TAU/DV_T.berceuse),2);c.fillStyle='rgba(185,207,90,'+((ph===3?.16:.07)+.08*b)+')';c.fill(NICHE)
   hibou(c,rmV?ringT+99:tr);
-  [[148,-6,1.25,0],[330,-30,.8,1],[566,-34,.85,2],[838,-26,.7,3],[60,40,1.05,4]].forEach(([x,y,s,i])=>{c.save();c.translate(x,y);c.rotate(Math.sin(t*.7*v+i*1.4)*.05*v+Math.sin(t*1.9*v+i)*.012*v);c.scale(s*(i%2?-1:1),s);c.drawImage(spr.ra,-45,0,90,170);c.restore()});
+  [[148,-6,1.25,0],[330,-30,.8,1],[566,-34,.85,2],[838,-26,.7,3],[60,40,1.05,4]].forEach(([x,y,s,i])=>{if(LE.deg&&(i===2||i===3||LE.deg>2&&i===1))return;c.save();c.translate(x,y);c.rotate(Math.sin(t*.7*v+i*1.4)*.05*v+Math.sin(t*1.9*v+i)*.012*v);c.scale(s*(i%2?-1:1),s);c.drawImage(spr.ra,-45,0,90,170);c.restore()});
   vo(1,1.3);
-  pose(c,lay(c,'sol',XL,384,XR,H,q=>paintGround(q),F),F);
+  pose(c,lay(c,'sol',XL,384,XR,H,function*(q){yield*paintGround(q);LD.sol(q)},F),F);
   if(ph===3&&!o.calme){CRK.forEach((P,i)=>line(c,P.slice(0,4),'rgba(196,220,118,'+(.16+.4*Math.pow(.5+.5*Math.sin(t*TAU/DV_T.pas*.5-i*.5),3))+')',1.4))}
   /* la lune sur le parvis : elle baisse quand un nuage passe ; la lanterne du Veilleur chauffe ses dalles */
   const nap=(k,cx,cy,rx,ry,cols)=>{if(!L[k]){LB.prep.point();const N=LB.da.nappe(dalles,cx,cy,rx,ry,cols,{y0:GY,y1:H,k:Math.min(1.5,F.u)});L[k]=N}return L[k]};
   const im=(N,a,dx)=>{if(a<.02)return;c.globalAlpha=Math.min(1,a);c.drawImage(N.e,N.x+(dx||0),N.y,N.w,N.h)};
-  im(nap('nL',700,474,330,66,[RIM(.26),RIM(.17),RIM(.09)]),1-cov*.85);if(cov>.03){c.globalAlpha=cov*.2;c.fillStyle=C.fg[0];c.fillRect(XL,GY,XW,H-GY)}
+  im(nap('nL',700,474,330,66,[RIM(.26),RIM(.17),RIM(.09)]),(1-cov*.85)*(LE.deg>1?.35:1));if(cov>.03){c.globalAlpha=cov*.2;c.fillStyle=C.fg[0];c.fillRect(XL,GY,XW,H-GY)}
   if(o.nappes)o.nappes.forEach(q=>im(nap(q[0],q[1],q[2],q[3],q[4],q[5]),q[6]));
   if(o.lan!==0)im(nap('nV',282,474,170,48,['rgba(255,204,122,.5)','rgba(246,184,110,.32)','rgba(226,160,100,.17)']),(o.lan==null?1:o.lan)*(.93+.07*Math.sin(t*5.1)*Math.sin(t*3.3+1)));c.globalAlpha=1;if(ph===3&&!o.calme){const q=c.createLinearGradient(0,352,0,476);q.addColorStop(0,'rgba(14,38,50,0)');q.addColorStop(.55,'rgba(14,38,50,.46)');q.addColorStop(1,'rgba(14,38,50,0)');c.fillStyle=q;c.fillRect(XL,352,XW,124)}   /* couloir des sorts plus sombre en phase III : les vesses pâles s'y détachent */
-  pose(c,lay(c,o.calme?'debC':'deb',XL,384,XR,H,function*(q){yield*paintDebout(q);if(ph===3&&!o.calme)paintHeave(q)},F),F);
+  LD.braise(c,tr);pose(c,lay(c,o.calme?'debC':'deb',XL,384,XR,H,function*(q){yield*paintDebout(q);if(ph===3&&!o.calme)paintHeave(q)},F),F);
+  /* marques au sol : fentes et pierres posées, cuites ensemble ; les pierres qui tombent, en direct */
+  if(LE.marq||LE.deg){const n=vif?LE.deg:LE.deg+1;pose(c,lay(c,'marq'+LE.marq+'.'+n,...(LE.deg||LE.marq>1?[230,384,XR,H]:[430,450,670,500]),q=>{LD.pierres(q,true,n);MARQ.sol(q,LE.marq)},F),F);if(vif)LD.pierres(c,false,LE.deg)}
   if(o.perso){o.perso(c,tr);pose(c,lay(c,'bor',320,380,590,500,paintBornes,F),F)}
   RTS.forEach((R,i)=>{const pu=Math.pow(.5+.5*Math.sin(t*TAU/DV_T.pas*.4-i*.7),3),S=R.S||(R.S=cour(R.p.map(q=>[q[0],q[1],0]),16));c.strokeStyle='rgba(196,220,118,'+((ph===3?.2:.08)+.34*pu)+')';c.lineWidth=1.8;c.lineCap='round';c.beginPath();S.forEach((q,j)=>j?c.lineTo(q[0],q[1]+1):c.moveTo(q[0],q[1]+1));c.stroke()});
   for(let i=0;i<4;i++){const u=((t*.08)+i/4)%1,x=108+u*92,y=501+i*3.4;c.fillStyle=RIM(.55*Math.sin(u*Math.PI));c.fillRect(x,y,12+i*3,1.1)}
@@ -395,7 +401,11 @@ function peint(c,t,o){o=o||{};lastT=t;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]
   if(o.luc!==0){const wa=DEC.warm();for(let i=0;i<(eco?7:DV_T.luc);i++){const q=rn(500+i),x=(q()*W+Math.sin(t*(.25+q()*.2)+i*2)*46+t*(2+q()*3))%W,y=GY-60+q()*(H-GY+36)+Math.sin(t*(.6+q()*.5)+i)*12,bl=Math.max(0,Math.sin(t*(.9+q()*.8)+i*1.9)),z=.6+.6*(y-GY+60)/(H-GY+90);if(bl<.04)continue;c.globalAlpha=.6*bl;c.drawImage(wa,x-8*z,y-8*z,16*z,16*z);c.globalAlpha=bl;c.fillStyle='#fff4b8';c.beginPath();c.arc(x,y,1.3*z,0,TAU);c.fill()}c.globalAlpha=1}
   bancs(2,eco?2:4);
   if(!o.noVig&&!LB.prep.actif())front(c);
-  return GY}
+  if(fo){FORET.devant(c,fo);menage(LE,vif)}return GY}
+/* la forêt ne garde que sa taille du moment, et les suivantes déjà cuites */
+function garde(k0,g){if(LB.prep.actif()||LIEU.fixe)return;for(const k in L)if(k.startsWith(k0)&&parseFloat(k.slice(3))<g){LB.mem.zero(L[k].e);delete L[k]}}
+/* un état passé ne revient pas : ses calques sont rendus dès que le suivant est posé */
+function menage(LE,vif){if(vif||!LE.deg||LB.prep.actif()||LIEU.fixe)return;for(const k in L){const i=k.indexOf('#'),m=/^(?:cimes|marq\d\.)(\d)$/.exec(k),n=m?m[1]-1:i<0?(L[k+'#'+LE.deg]?0:9):+k.slice(i+1);if(n<LE.deg){LB.mem.zero(L[k].e);delete L[k]}}}
 /* vignette : dans l'arène elle est fixe à l'écran, ailes comprises, quelle que soit la caméra (sinon un trait net paraît au bord pendant le zoom des rugissements) ; copiée une fois à la finesse de l'écran */
 let vg=null,VD=null;LB.mem.set('c3-vig',{uses:['p1','p2','p3'],free:()=>{if(VD)LB.mem.zero(VD.e);VD=null}});
 function front(c){if(!vg)vg=LB.cacheLayer(W,H,q=>{const g=q.createRadialGradient(W*.52,H*.52,H*.56,W*.5,H*.5,H*1.06);g.addColorStop(0,'rgba(6,20,30,0)');g.addColorStop(1,'rgba(4,14,22,.72)');q.fillStyle=g;q.fillRect(0,0,W,H)},{k:.5});
@@ -407,6 +417,6 @@ function sonn(c,t,F){const u=F.u,id=u+'|'+Math.floor(t*20);let q=spr.so;if(!q){q
   const w=Math.ceil(84*u),h=Math.ceil(92*u);if(spr.soId!==id||!q.width){if(q.width!==w||q.height!==h){q.width=w;q.height=h}const x=q.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(u,0,0,u,-866*u,-(GY-34)*u);PERSO.sonneur(x,912,GY+50,.82,t,{});spr.soId=id}
   c.drawImage(q,866,GY-34,w/u,h/u)}
 function cortege(c,t){const K=DV_T.cort;for(let i=0;i<K.n;i++){const u=((t*K.v+i/K.n)%1),y=K.y0+(GY+2-K.y0)*u,s=K.s0+K.ds*(y-GY),a=gx(300,y),b=gx(600,y),x=a+(b-a)*K.lane[i%4];c.globalAlpha=Math.min(1,u*6,(1-u)*7);PERSO.vill(c,x,y,s,t,{k:i,ph:t*4+i*1.3,gris:.55,dos:1});c.globalAlpha=1}}
-return{draw,front,ring:a=>{if(a&&a.length&&Math.min.apply(null,a.filter(u=>u>=0).concat([9]))<.08&&lastT-ringT>8)ringT=lastT},envol:t=>{ringT=t},pal:()=>C,
+return{draw,front,dalles,reste:c=>LD.reste(c),ring:a=>{if(a&&a.length&&Math.min.apply(null,a.filter(u=>u>=0).concat([9]))<.08&&lastT-ringT>8)ringT=lastT},envol:t=>{ringT=t},pal:()=>C,
   /* pièces du décor pour une autre scène (menu) : fn reçoit la palette de la phase ph et les outils */
   pieces:(ph,fn)=>{const c0=C;C=PALS[ph];try{return fn(C,{lune,foret,arbre,bois,touffe,maison,noeud,mix})}finally{C=c0}},bois,gerbe,flamme,suite,mix,baie}})();

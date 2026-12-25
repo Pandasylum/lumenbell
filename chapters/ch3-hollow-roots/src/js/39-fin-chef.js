@@ -97,12 +97,8 @@ function eclat(u,t){CUT.forEach((c,i)=>{const m=bindPts(i)[8];eclats(X,m[0],m[1]
   {const v=u-Q.lache-.45;poudre(560,GY+2,v,.6,71);poudre(880,GY+2,v,.6,83)}
   debris(u,true);
   leafRain(X,700,120,u-BIG.hit-.4,26,5);leafRain(X,560,90,u-Q.sol,16,9);leafRain(X,640,110,u-Q.genou,14,4)}
-/* fin : sous les dalles, quelque chose passe du chef vers le Veilleur ; des racines bombent le sol et replongent */
-function dessous(u){const T0=Q.sous;if(u<T0)return;for(let i=0;i<12;i++){const x=590-i*37,v=u-T0-i*.085;if(v<=0||v>1.15)continue;const h=Math.sin(cl(v/1.15)*Math.PI),y=GY+9+(i%3)*5,W_=30+(i*7%11),Q=[];for(let j=0;j<=10;j++){const q=j/10;Q.push([x+(q-.5)*W_*2,y+4-Math.sin(q*Math.PI)*(20+i%4*4)*h])}X.save();X.beginPath();X.rect(x-90,y-60,180,62);X.clip();
-    RAM.rz(X,Q,0,0,{w:q=>(13+i%3*2)*Math.sin(Math.PI*(.08+.84*q))*(.4+.6*h),sd:i});X.restore();
-    X.fillStyle='#1c160d';X.beginPath();for(const d of[-1,1]){X.moveTo(x+d*W_-13,y+5);X.lineTo(x+d*W_-4,y+4-7*h);X.lineTo(x+d*W_+3,y+4-4*h);X.lineTo(x+d*W_+12,y+5)}X.fill();if(v<.7){eclats(X,x-W_*.8,y,v,5,TER,120,300+i,y+4,600);eclats(X,x+W_*.8,y,v,4,TER,110,330+i,y+4,600)}}}
 function hero(u){const H=BIG.hit;if(u<H+1.2)return null;if(u<H+2.4)return{pose:'counter',o:{k:1-sm((u-H-1.2)/1.1)}};/* bras levés du chef : le Veilleur se met en garde, puis comprend */if(u>6.75&&u<8.6)return{pose:'raise',o:{k:.8*sm(w(u,6.75,7.1))*(1-sm(w(u,7.9,8.6)))}};const q=sm(w(u,11.3,11.7))*(1-sm(w(u,12.2,12.7)));if(u>11.05&&u<11.37){return{pose:'walk',o:{vit:-40},dx:-12*sm(w(u,11.05,11.37))}}
   return q>0?{pose:'raise',o:{k:.55*q},dx:-12}:{pose:'idle',o:{lamp:1},dx:u>11.3?-12:0}}
 const CAM=Q.cam;
 function cam(u){let n=1;while(n<CAM.length-1&&CAM[n][0]<u)n++;const A=CAM[n-1],B=CAM[n],q=sm(w(u,A[0],B[0]));return[mix(A[1],B[1],q),mix(A[2],B[2],q),mix(A[3],B[3],q)]}
-return{chef,place,pris,baton,masse,secousse,eclat,dessous,hero,cam,chute}})();
+return{chef,place,pris,baton,masse,secousse,eclat,hero,cam,chute}})();

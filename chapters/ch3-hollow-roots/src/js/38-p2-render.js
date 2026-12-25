@@ -316,7 +316,7 @@ function draw(t){
   if(CN)shake+=CN.K.hits().reduce((a,[h,,k])=>a+LB.impact.shake(CN.u-h,k),0);   /* coup porté (LB.impact) */
   const land=branchAt(t,ko);
   X.save();if(shake)X.translate(Math.sin(t*71)*shake,Math.cos(t*53)*shake*.6);
-  decor(X,W,H,t,BRANCH.broken()?{branch:BRANCH.back}:{});CTN.voile();   /* branche maîtresse cassée : le décor la peint en direct (12-da.js) */
+  fondFilm(()=>decor(X,W,H,t,BRANCH.broken()?{branch:BRANCH.back}:{}),t);CTN.voile();   /* branche maîtresse cassée : le décor la peint en direct (12-da.js) */
   rageUnder(t);RAM.armVide(t);   /* rages : le voile, la ramure (au-dessus de la masse) */
   /* racines qui courent du bâton vers chaque égaré (fusion) */
   if(f&&fu>1&&fu<5.8)RAM.cordes(fu,t,feetY);
@@ -331,23 +331,23 @@ function draw(t){
     if(ko)FIN2.baton(ku,t);
     if(fx.thud!=null){const p=[CH.toG(o,o.hN)[0]-20,0];groundRings(X,p,fx.thud/.6,2,140);eclats(X,p[0],0,fx.thud,10,EARTH,180,33,4,600)}
     X.restore();
-    const sc2=p=>[cxh+p[0]*sc,feetY+p[1]*sc],cc=sc2(CH.toG(o,[-14,-90]));CR={ch:cc,top:sc2(R.top||[-120,-300]),hand:sc2(CH.toG(o,o.hN)),head:sc2(CH.toG(o,[-40,-170]))};return cc};
+    const sc2=p=>[cxh+p[0]*sc,feetY+p[1]*sc],cc=sc2(CH.toG(o,[-14,-90]));if(FILM)FILM.toW=p=>sc2(CH.toG(o,p));CR={ch:cc,top:sc2(R.top||[-120,-300]),hand:sc2(CH.toG(o,o.hN)),head:sc2(CH.toG(o,[-40,-170]))};return cc};
   const collar=()=>{if(lift>.2)RAM.collar(clp((lift-.2)/.6,0,1),t,rgm)};
   const AC=play?actors(t):[];for(const a of AC)if(a.der)a.fn();   /* encore derrière le flanc : peints avant la masse */
   let ch;
-  if(ko)GC3.chef.corps(()=>{FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)},ku,t);
-  else{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);
+  if(ko){const corps=()=>{FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)};FILM&&FILM.seul&&FILM.seul()?FILM.corps(corps):GC3.chef.corps(corps,ku,t)}
+  else{const corps=()=>{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);
     const vk=TRZ.volK(gather),calme=play&&!Bs&&!ms&&!RAM.EGT.some((E,i)=>raiseOf(i,t)>0);RAM.tasImage(t);
     RAM.tas(0,calme,arr||f,()=>{mound(gather,t,rgm);EGS.forEach(i=>{if(i<7)drawEg(i)});front(gather,t,rgm);RAM.volShade(X,GY,vk)});
     ch=drawChef();
-    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()}
+    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()};FILM&&FILM.corps?FILM.corps(corps):corps()}
   /* poussière pendant la fusion */
   if(f&&fu>2.2&&fu<5)for(let i=0;i<3;i++)eclats(X,560+i*150,GY,((fu*1.3+i*.27)%.8),8,['#2a1f13','#3a2c1a','#46513c'],150,(fu*1.3|0)+i*5,GY+4,600);
   /* la branche tombée : devant la masse ; à l'atterrissage, éclats d'écorce et de terre */
   ramureTombe(t,ko);RAM.CB.choc(X,t,P.brk,uB,CR.head,GY);
   BRANCH.front(X);if(land!=null)eclats(X,720,GY,land,16,['#2a1f13','#3a2c1a','#46513c'],220,71,GY+6);
   if(CN&&CN.K.mid)CN.K.mid(X,CN.u,CN.cf);
-  if(ko)FIN2.dessous(ku);if(intro)ENT2.sol(ci);rageMid2(t);   /* rages : la masse s'assombrit, la cage de bras de la rage 1 */
+  if(ko)CHEF3.charge(ku);if(intro)ENT2.sol(ci);rageMid2(t);   /* rages : la masse s'assombrit, la cage de bras de la rage 1 */
   const feet=[cxh-20,GY];
   /* les sorts : impacts, sillons, racines, boule, glands */
   if(play){

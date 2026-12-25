@@ -10198,7 +10198,7 @@ const boite=(Q,l,h,r_,b)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of Q){x
 function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0():MC,t=S.t;hor(m,t);if(fig)m.neuf=true;
   const g=S.gal||0,ph=(S.gp||0)*TAU,W=(k,v,w,z)=>S.sec===0?v:res(m,k,v,w,z);
   const pitch=W('p',S.pitch,20,.75)+g*.05*Math.sin(ph+.6),nk=W('n',S.neck,17,.62)-g*.07*Math.sin(ph+1.1),hd=W('h',S.head,14,.5)+g*.06*Math.sin(ph+1.9),drop=S.drop-g*9*Math.max(0,Math.sin(ph))+(g?0:0),bx=S.drop>70?S.bx:W('b',S.bx,16,.8);
-  const br=Math.sin(t*1.5),fx=g*Math.cos(ph+.4)*13,pd=g?0:Math.sin(t*.55)*4;   
+  const br=S.br==null?Math.sin(t*1.5):S.br,fx=g*Math.cos(ph+.4)*13+(S.dos||0),pd=g?0:Math.sin(t*.55)*4;   
   c.save();c.translate(S.x,S.y);c.scale(S.sc,S.sc);
   const cp=Math.cos(pitch),sn=Math.sin(pitch),fl=x=>{const u=(x+140)/300;return-fx*4*u*(1-u)},tb=p=>{const x=p[0]-HIP[0]+pd*(p[0]<0?.4:1),y=p[1]+fl(p[0])-HIP[1];return[HIP[0]+x*cp-y*sn+bx,HIP[1]+x*sn+y*cp+drop]};
   const want={};for(const k in JB){const f=S.feet[k]||JB[k].foot;want[k]=[f[0]+(S.feet[k]?0:S.bx),f[1]]}
@@ -10208,7 +10208,7 @@ function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0()
   {const q=tb([166,-264]),d=pend(m,'q',q[0],t,2,30),w=Math.max(0,Math.sin(t*.9))**8*Math.sin(t*22)*7;rub(c,sp([q,[q[0]+13+d[0]*.3+w*.4,q[1]+8],[q[0]+15+d[1]*.4+w,q[1]+34]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
   VITE=S.gal>0;const oT=tb([0,-300]),xT=tb([100,-300]),yT=[0,br*2.2*1.2];
   const fond=c=>{
-  if(S.drop<200&&!S.vole){c.fillStyle='rgba(10,28,38,.3)';c.beginPath();c.ellipse(16+bx,3,186,15,0,0,TAU);c.fill();for(const k in F){const h=cl(-(F[k][1]-JB[k].foot[1])/70,0,1);c.fillStyle='rgba(8,24,34,'+(.55*(1-h))+')';c.beginPath();c.ellipse(F[k][0]-2,JB[k].foot[1]+1.5,(17+10*h)*(JB[k].far?.85:1),4*(1-.4*h),0,0,TAU);c.fill()}}
+  if(S.drop<200&&!S.vole){c.fillStyle='rgba(10,28,38,'+.3*(S.ob==null?1:S.ob)+')';c.beginPath();c.ellipse(16+bx,3,186,15,0,0,TAU);c.fill();for(const k in F){const h=cl(-(F[k][1]-JB[k].foot[1])/70,0,1);c.fillStyle='rgba(8,24,34,'+(.55*(1-h))+')';c.beginPath();c.ellipse(F[k][0]-2,JB[k].foot[1]+1.5,(17+10*h)*(JB[k].far?.85:1),4*(1-.4*h),0,0,TAU);c.fill()}}
   for(const k of['hf','ff'])jambe(c,JB[k],tb(JB[k].A),F[k],S,t,JB[k].foot[1],S.lie?0:0);
   if(!(S.gal>0))torse(c,oT,xT,br*2.2,mwz)};
   const QF=pf.concat([tb(JB.hf.A),tb(JB.ff.A),oT,xT]);tenu(c,vif||S.drop>70,'fond',QF.concat([yT]),boite([[-186+bx,-338+drop],[210+bx,6]],24,24,24,16),mwz?1:0,fond);

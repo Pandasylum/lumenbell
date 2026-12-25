@@ -51,6 +51,14 @@ const SND_FX={
   deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
   /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
+  /* scènes du 25 déc. 2026 (50 à 55, 79) : mélanges du stock */
+  lash:[['liane-claque',.6]],lashB:[['liane-claque',.57,1.05]],burst:[['souche-jaillit',.6]],under:[['grondement',.6],['racines',.7,1,.13],['roche-arrache',.5,1,.28]],slabs:[['racines-brisees',.5],['roche-arrache',.5,.9,.4]],
+  rattle:[['lanterne-vibre',.4]],hand:[['egare-souffre',.35,.85]],handFall:[['egare-tombe',.5,.9]],out:[['bougie-eteinte',.35]],thud:[['coup-sourd',.6]],rumble:[['grondement',.5]],pull:[['racines',.6]],
+  gleam:[['yeux',.6]],gleam2:[['yeux',.3,.9]],strain:[['souche-craque',.5],['grondement',.55,1,.05]],birth:[['souche-jaillit',.8],['explosion',.6,.8,.05],['ecorce-eclat',.5,1,.1],['racines-brisees',.6,1,.15]],
+  bellow:[['cerf-brame',.8]],land:[['poing-sol',.8],['impact',.6,1,.01]],breath:[['cerf-souffle',.4,[.92,1.05]]],paw:[['cerf-pietine',.45,[.92,1.05]]],
+  cHurtDeer:[['cerf-brame',.4,1.1],['racines',.4,1.2,.23],['poing-sol',.55,1,.58],['cerf-souffle',.45,.9,1.38],['cerf-pietine',.4,1,1.9]],   /* le cerf chassé en arrière par un contre simple */
+  grow:[['racines',.45],['bois-craque',.5,1,.3],['souche-craque',.35,1,1]],   /* la forêt se referme (rage des égarés, rages en Difficile) */
+  flame:[['embrasement',.45]],bigBell:[['grosse-cloche',.6]],chimes:[['carillon',.35]],windFar:[['vent-froid',.45]],
   /* intro et outro */
   gust:[['charge',.35,1.2]],   /* rafale du contre (phase III) */
   wind:[['foret-vent',.3]],sheaf:[['gerbe-pose',.57]],bellDull:[['cloche-sourde',.25]],candleOut:[['bougie-eteinte',.4]],transform:[['transformation',.45]],eyes:[['yeux',.3,[.9,1.2]]],swell:[['montee',.3]],
@@ -82,7 +90,9 @@ function idleSfx(){if(S.mode!=='play')return;
   if(!(S.idleT>0)){S.idleT=gt+IDLE.gap[0]+Math.random()*(IDLE.gap[1]-IDLE.gap[0]);return}
   if(gt<S.idleT)return;S.idleT=gt+IDLE.gap[0]+Math.random()*(IDLE.gap[1]-IDLE.gap[0]);
   const L=S.ph===3?(S.part===2?IDLE.p3b:IDLE.p3):S.ph===2?IDLE.p2:IDLE.p1;sfx(L[Math.floor(Math.random()*L.length)])}
-function sfxStep(){idleSfx();
+/* la forêt pousse : après la première rage des égarés ; en Difficile, un arbre de plus à chaque rage */
+function foretSfx(){if(S.mode!=='play')return;const r=Math.max(S.foretT==null?-9:S.foretT,S.dk==='hard'&&S.ragesN&&S.rageT!=null?S.rageT:-9);if(r>0&&S.fsx!==r){S.fsx=r;if(gt-r<.25)sfx('grow')}}
+function sfxStep(){idleSfx();foretSfx();
   if(S.ph===2)return sfxStep2();
   if(S.ph===3)return sfxStep3();
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],is:[]});
@@ -173,7 +183,7 @@ function sfxStep2(){
   const m=S.mode,I=SP.p2.intro;
   if(m==='intro'){const ct=gt-S.cineT0;
     /* chaque pas pèse ; il voit les siens, rugit, plante son bâton à deux mains ; trois à-coups, les ronces se serrent, il rugit encore */
-    z.en=z.en||{};ENT2L=ENT2L||D2.ENT2.PAS.flatMap((a,i)=>[[a,'stepLeaf'],[a+.01,'slap',.5+.08*i]]).concat([[I.cri,'chefRoar'],[I.plante-.6,'chefEffort2'],[I.plante,'staff'],[I.plante+.02,'sol'],[I.plante+.5,'moan'],[I.coups[0]-.35,'merge'],[I.pese-1.3,'roots'],[I.pese,'rootsBreak'],[I.pese+.02,'chefEffort2'],[I.rug,'chefRoar'],[I.rug+.05,'rage']],I.coups.flatMap(a=>[[a-.05,'chefEffort1'],[a,'massEffort']]));
+    z.en=z.en||{};ENT2L=ENT2L||D2.ENT2.PAS.flatMap((a,i)=>[[a,'stepLeaf'],[a+.01,'slap',.5+.08*i]]).concat([[I.cri,'chefRoar'],[I.plante-.6,'chefEffort2'],[I.plante,'staff'],[I.plante+.02,'sol'],[I.plante+.5,'moan'],[I.coups[0]-.35,'merge'],[I.pese-1.3,'roots'],[I.pese,'rootsBreak'],[I.pese+.02,'chefEffort2'],[I.rug,'chefRoar'],[I.rug+.05,'rage'],[6.95,'lash'],[7.95,'chefGrab'],[8.26,'lashB'],[8.5,'chefHurt',.8],[8.76,'burst',.9]],I.coups.flatMap(a=>[[a-.05,'chefEffort1'],[a,'massEffort']]));
     ENTSON(z,ct,ENT2L);return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
   if(S.pressT!==z.pt){z.pt=S.pressT;if(m==='play')sfx('raise')}guardSfx(z);
@@ -201,8 +211,8 @@ function sfxStep2(){
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko')finSfx2(z)}
 /* fin de la phase II : la foudre, les ronces, le cri, le bâton dans la souche, la chute, les pas, le dernier coup qui ne part pas, les genoux, le bâton au sol, les profondeurs (instants : SP.p2.fin) */
-const FIN2_S=(F=>[[SP.p2.big.hit+.05,'chefCry'],...F.ronces.map(a=>[a,'rootsBreak']),[F.rug-.12,'chefRoar'],[F.plante,'staff'],[F.plante+.2,'chefEffort1'],[F.lache,'massTear'],[F.lache+.1,'chefHurt'],[F.sol,'staff'],[F.sol+.03,'fall'],
-  [F.sol+.75,'chefEffort2'],[F.pas1[1],'staff'],[F.pas2[1],'staff'],[F.arme-.3,'chefCall'],[F.perd,'chefMoan'],[F.genou,'kneel'],[F.genou+.02,'fall'],[F.baton[1],'staff'],[F.sous,'deep']].sort((a,b)=>a[0]-b[0]))(SP.p2.fin);
+const S4C=CHEF3.S4,FIN2_S=(F=>[[SP.p2.big.hit+.05,'chefCry'],...F.ronces.map(a=>[a,'rootsBreak']),[F.rug-.12,'chefRoar'],[F.plante,'staff'],[F.plante+.2,'chefEffort1'],[F.lache,'massTear'],[F.lache+.1,'chefHurt'],[F.sol,'staff'],[F.sol+.03,'fall'],
+  [F.sol+.75,'chefEffort2'],[F.pas1[1],'staff'],[F.pas2[1],'staff'],[F.arme-.3,'chefCall'],[F.perd,'chefMoan'],[F.genou,'kneel'],[F.genou+.02,'fall'],[F.baton[1],'staff'],[S4C.yeux,'chefPart'],[S4C.charge,'under'],[S4C.front[0]+.55,'slabs'],[S4C.cabre[0]+.05,'burst'],[S4C.cabre[1],'rattle'],[S4C.plonge[0]+.3,'land',.75],[S4C.plonge[1],'vineDrop']].sort((a,b)=>a[0]-b[0]))(SP.p2.fin);
 function finSfx2(z){const u=gt-S.koT;z.f2=z.f2||0;while(z.f2<FIN2_S.length&&u>=FIN2_S[z.f2][0])sfx(FIN2_S[z.f2++][1])}
 /* ---------- phase III : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const COUNTER3={rage:'cR1',ult:'cFin'};
@@ -242,8 +252,14 @@ const FIN3CUE=(F=>[[F.pose,'hoof'],[F.pose,'fist',.7],[F.pose+.75,'hoof',.6],[F.
   .concat(Array.from({length:F.glasN},(_,i)=>[F.glas+i*F.glasP,'knell'])))(SP.p3b.ultc.f);
 function groundTap3(th){const Q=SP.p3a,r=Math.round((th.ti-th.st)*100)/100,L=th.sp==='rage1s'?[Q.rage1s.fists[1]].concat(Q.rage1s.roots):th.sp==='rage2s'?Q.rage2s.slamR.concat([Q.rage2s.trap]):th.sp==='ults'?Q.ults.roots:null;return!!L&&L.some(t=>Math.abs(t-r)<.03)}
 let ENT3L=null;
-/* de la souche au cerf : son bras claque, trois battements de plus en plus forts, elle éclate en deux coups, un sabot, l'autre, il bondit, s'ébroue, se cabre, brame et retombe (secondes depuis la foudre) */
-const NAISL=(N=>[[N.bras,'fist',.7],...N.bat.map((b,i)=>[b,'fist',.6+.2*i]),[N.fente[0],'split'],[N.fente[0]+.02,'barkBreak'],[N.fente[1],'rootsBreak'],[N.fn[1],'hoof',.7],[N.ff[1],'hoof',.8],[N.saut[0]+.06,'barkBreak'],[N.saut[1],'hoof'],[N.saut[1]+.02,'fist',.7],[N.ebr[0],'idleDeer'],[N.cabre[2]-.1,'deerCall'],[N.cabre[4],'fist'],[N.cabre[4]+.02,'hoof'],[N.cabre[4]+.03,'sol']])(SP.p3a.naiss);
+/* de la souche au cerf (53-scene-naissance.js) : la foudre, son bras claque, la nuit ; deux yeux, un clignement, elle gronde, éclate, il se cabre, brame et retombe (secondes depuis le départ du contre) */
+const NAISL=(N=>[[N.nuit[0]-.1,'fist',.7],[N.nuit[1],'veil'],[N.yeux,'gleam'],[N.clin,'gleam2'],[N.gronde[0],'strain'],[N.eclat-.05,'birth'],[N.brame[0],'bellow'],[N.choc,'land'],[N.choc+.03,'hoof'],[N.choc+.28,'breath'],[N.choc+1.78,'breath',.9]])(SP.p3a.naiss.film);
+/* le cerf en combat (54-scene-cerf.js) : il souffle, gratte, s'ébroue ; chaque contre simple le chasse en arrière */
+function cerfSfx(z){if(S.part!==2||S.mode!=='play')return;const V=CERF3.vie();
+  if(V.hit>0&&z.ch!==V.hit){z.ch=V.hit;if(gt-V.hit<.25)sfx('cHurtDeer')}
+  if(!V.geste)return;if(z.cg!==V.t0){z.cg=V.t0;z.cn=0}
+  if(V.geste==='gratte'){while(z.cn<V.R.length&&gt>=V.t0+V.R[z.cn][0]){z.cn++;sfx('paw')}}
+  else if(!z.cn&&gt>=V.t0+CERF_T.ebroue.at){z.cn=1;sfx('breath',V.geste==='ebroue'?1:.7)}}
 function sfxStep3(){
   if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil;
@@ -271,10 +287,10 @@ function sfxStep3(){
   if(S.perfects>z.perf)z.perf=S.perfects;
   if(S.roar!==z.roar){z.roar=S.roar;if(S.roar){sfx('rage');sfx(S.part===2?'deerCall':'stumpRoar')}}   /* le rugissement de la rage : la souche rugit, le cerf brame (comme le cri du C1) */
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
-  ctrSfx(z);gcSfx(z);
+  ctrSfx(z);gcSfx(z);cerfSfx(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k){sfx(k);if(S.cnt.cn==='rage')sfx('thunder')}sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */   /* tonnerre : rages et ultime seulement (contres avec foudre) */
   if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
-  if(m==='trans'){const n=gt-S.transT-SP.p3a.riposte.hit;z.en=z.en||{};if(n>0)ENTSON(z,n,NAISL)}
+  if(m==='trans'){z.en=z.en||{};ENTSON(z,gt-S.transT,NAISL)}
   if(m==='ko'){const u=gt-S.koT;z.fd=z.fd||{};FIN3CUE.forEach(([a,k,v],j)=>{if(u>=a&&!z.fd[j]){z.fd[j]=1;if(u-a<.25)sfx(k,v)}})}}
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */
 function koSfx(z){const E=P1.end,u=gt-S.koT;
@@ -282,9 +298,9 @@ function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('bossHit');sfx('egareHurt')}   /* l'onde de choc du dôme seule, plus de foudre (planche c3-boss-transitions) */
   if(u>=E.boom+.12&&!(z.ko&16)){z.ko|=16;sfx('rootsBreak')}   /* les racines de leur dos se rompent */
   for(let i=0;i<9;i++)if(u>=FIN1.sol(i)&&!z.fl[i]){z.fl[i]=1;sfx('fall')}   /* chacun touche le sol à son tour */
-  if(u>=FIN1.sol(0)+1.34&&!z.fl[9]){z.fl[9]=1;sfx('fall')}   /* le bûcheron, à genoux, s'étend */
-  if(u>=E.glas-E.sigh&&!(z.ko&8)){z.ko|=8;sfx('fallSigh')}   /* les égarés couchés soupirent, juste avant le glas */
-  if(u>=E.glas&&!(z.ko&4)){z.ko|=4;sfx('knell')}}
+  z.en=z.en||{};FIN1_S.forEach(([a,k,v],j)=>{if(u>=a&&!z.en['f'+j]){z.en['f'+j]=1;if(u-a<.25)sfx(k,v)}})}
+/* il se penche sur le dernier : la main, les bougies qui meurent, la main qui retombe, puis les trois glas (instants : SP.p1.end) */
+const FIN1_S=(E=>[[E.main[0]+.2,'hand'],[E.eteint[0],'fallSigh'],[E.eteint[0]+.5,'out'],[E.lache+.75,'handFall'],[E.glas,'knell'],[E.glas+E.ecart,'knell',.85],[E.glas+2*E.ecart,'knell',.8]])(P1.end);
 /* entrée de la phase : les pas des trois villageois, leurs bougies soufflées, les racines qui jaillissent, chaque coup au sol, le grondement (instants de ENT1) */
 const ENTSON=(z,ct,L)=>L.forEach(([a,k,v],j)=>{if(ct>=a&&!z.en[j]){z.en[j]=1;if(ct-a<.25)sfx(k,v)}});
 let ENT1L=null;
@@ -300,13 +316,14 @@ const CUE3={
     [[.1,'wind'],...stepsAt(.4,5.6,.7)],                                                                                      /* A : la forêt ; les trois bougies montent */
     [...stepsAt(.1,CT.b.arrive[2]),...CT.b.arrive.flatMap(a=>[[+(a+.62).toFixed(2),'villFall',.4],[+(a+CT.b.pose).toFixed(2),'sheaf']])],   /* B : le pas des porteurs, les genoux, les gerbes */
     [...CT.c.tir.map((a,i)=>[a,'bellDull',[1,.8,.5][i]]),[CT.c.chime,'chime']],                                               /* C : la cloche tire sur ses racines ; la clochette du Sonneur */
-    [[CT.d.souffle-.3,'wind'],[CT.d.souffle,'candleOut'],[CT.d.tombe,'villFall'],[CT.d.perce,'transform'],...[0,1,2,3].map(i=>[+(CT.d.yeux[0]+i*CT.d.yeux[1]).toFixed(2),'eyes'])],   /* D : la rafale, la bougie, les genoux, les racines, les yeux */
+    [[CT.d.souffle-.3,'wind'],[CT.d.souffle,'candleOut'],[CT.d.tombe,'villFall'],[CT.d.perce-.25,'rumble',.8],[CT.d.perce,'burst',.85],[CT.d.tire[0],'lash'],[CT.d.tire[0]+.05,'pull'],[CT.d.noir[0]+.15,'thud'],
+      [CT.d.yeux,'gleam',.85],[CT.d.autres,'gleam2',1.3],[CT.d.autres+.25,'gleam2'],[CT.d.autres+.45,'mob',.8],[CT.d.mort,'candleOut',.7]],   /* D : la rafale, la bougie, il tombe, les racines l'emportent ; deux yeux, puis tous les autres */
     [[.3,'swell'],...stepsAt(0,CT.e.walk),[CT.e.leve,'raise']]                                                                /* E : le Veilleur entre, lève sa lanterne */
   ],
   outro:[
     [...stepsAt(0,1.7),[1.7,'raise'],[CT.o1.spark,'spark'],[CT.o1.ig,'ignite'],[CT.o1.clochette[0],'chime']],                 /* 1 : il marche, la lanterne se rallume */
     [[.2,'morning'],...stepsAt(Math.min(...CT.o2.part)+.2,6.8,.5)],                                                           /* 2 : le matin, ils rentrent */
-    [[CT.o3.mont[0],'towerLight'],...Array.from({length:CT.o3.n},(_,i)=>[+(CT.o3.cercle[0]+i*CT.o3.cercle[1]).toFixed(2),'candle']),[+(CT.o3.cercle[0]+CT.o3.n*CT.o3.cercle[1]).toFixed(2),'ringClose']],   /* 3 : la tour, le cercle de bougies */
+    [[.2,'towerLight',1.5],[CT.o3.film.eclat-1.02,'flame'],[CT.o3.film.eclat,'bigBell'],...[0,.4,.8].map(a=>[+(CT.o3.film.eclat+CT.o3.film.bougies[0]+a).toFixed(2),'candle',.75]),[CT.o3.film.eclat+.45,'windFar'],[CT.o3.film.plaine,'chimes']],   /* 3 : la lumière monte, la tour se rallume, la cloche, la plaine */
     [...CT.o4.glas.map(t=>[t,'knell']),[CT.o4.reponse,'chime']],                                                              /* 4 : la cloche ; le Sonneur s'arrête, écoute, répond */
     [[.1,'cold']],                                                                                                            /* 5 : le nord, le vent froid */
     [[.2,'book']]                                                                                                             /* 6 : le livre de glace */
