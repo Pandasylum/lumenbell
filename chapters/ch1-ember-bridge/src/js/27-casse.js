@@ -15,7 +15,7 @@ function chemin(R,x,y,an,L,sd){const E=.3,P=[[x,y]];let X=x,Y=y,a=an,l=0,i=0;con
   const g=R[rang(ny)];for(const q of g){const w=(ny-q[0][1])/((q[3][1]-q[0][1])||1),vx=lp(q[0][0],q[3][0],w)-1;if(Math.abs(vx-nx)<7){nx=vx;break}}
   if(ny<R[0][0][0][1]+1||ny>R[R.length-1][0][3][1]-1)break;P.push([nx,ny]);X=nx;Y=ny}
  return P}
-const mel=(a,b,k)=>{const h=(x,i)=>parseInt(x.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(lp(h(a,i),h(b,i),k)).toString(16).padStart(2,'0')).join('')};
+const mel=LB.esprit.mel;
 /* froid, puis chaud : la braise est au fond de la fente, pas sur la pierre */
 const FROID={pont:['#150a1c','#4a2d45','rgba(255,214,186,.42)'],tour:['#0b0923','#34336a','rgba(226,224,255,.45)']},CHAUD=['#e0631f','#8a2a14','rgba(255,190,120,.85)'],VIF=['#ffc562','#cf4c18','rgba(255,222,160,.95)'];
 const teinte=(n,k)=>{const F=FROID[n];if(k<=.01)return F;const a=k>.6?[mel(CHAUD[0],VIF[0],(k-.6)/.4),mel(CHAUD[1],VIF[1],(k-.6)/.4)]:[mel(F[0],CHAUD[0],k/.6),mel(F[1],CHAUD[1],k/.6)];return[a[0],a[1],k>.4?CHAUD[2]:F[2]]};

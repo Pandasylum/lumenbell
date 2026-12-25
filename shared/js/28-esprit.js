@@ -79,7 +79,7 @@ ESP.ARMES={
  /* le harpon : pointe à deux barbes */
  harpon:(()=>{const P=P2('M-6 -3H34L22 -16C40 -14 60 -8 82 0C60 8 40 14 22 16L34 3H-6Z'),F=P2('M-6 0H82C60 8 40 14 22 16L34 3H-6Z');return c=>ESP.or(c,P,F,[0,-14,0,14])})()};
 /* ---- ce qui accompagne un choc de lumière, commun à tous les contres ---- */
-const mel=(a,b,k)=>{const h=(x,i)=>parseInt(x.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(lp(h(a,i),h(b,i),k)).toString(16).padStart(2,'0')).join('')};
+/* deux couleurs #rrggbb mêlées */const mel=ESP.mel=(a,b,k)=>{const h=(x,i)=>parseInt(x.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(lp(h(a,i),h(b,i),k)).toString(16).padStart(2,'0')).join('')};
 const TS={};const tons=T=>TS[T.join()]||(TS[T.join()]=[[T[0],mel(T[0],T[1],.45),mel(T[1],T[2],.25)],[mel(T[0],T[1],.7),mel(T[1],T[2],.6),T[3]],[T[2],T[3],T[4]]]);
 /* la nuée qui s'ouvre (peinte en petit puis agrandie) : fumée sombre dehors, matière au milieu, cœur vif dedans. T : cinq tons, du plus sombre au plus clair ; o = {d durée, an sens, ou ouverture, mt montée} */
 ESP.boum=(c,p,u,k,sd,T,o)=>{o=o||{};const D=(o.d||.95)*1.25;if(u<0||u>D)return;const q=u/D,A=c.globalAlpha,Z=250*k+40,an=o.an==null?-PI/2:o.an,ou=o.ou||TAU,J=tons(T),mt=o.mt==null?1:o.mt;

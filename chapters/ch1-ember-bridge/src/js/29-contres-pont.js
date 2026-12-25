@@ -151,7 +151,7 @@ const coule=(c,rig,toW,k,u)=>{for(let i=0;i<26;i++){const v=u-.12-i*.085-.05*HZ(
 const scenes={bras,levier,geant};
 /* le contre en cours, ou null ; ph : seulement s'il est de cette phase */
 const cours=()=>{const S=R||Q||G;return Q&&!R?Q.cn&&Q.cn.rg?{k:'fonte',u:Q.cn.t}:null:R&&R.mode==='finale'?{k:'cloche',u:RIP.fin(R.fin.t)}:S&&S.rip||null},p1=()=>!R&&!Q&&G&&G.rip||null;
-const lance=(S,k)=>{S.rip={k,u:0}};
+const lance=(S,k,u=0)=>{S.rip={k,u}};
 /* chaque pas : u avance, ce que le contre fait entendre et change part à son heure (sons : {nom : [[u, fn]]}) */
 const pas=(S,dt)=>{const r=S.rip;if(!r)return;const a=r.u;r.u+=dt;finPas(RIP_SON[r.k]||[],a,r.u);if(T[r.k]&&r.k!=='geant'&&r.u>=T[r.k].fin)S.rip=null};
 ESP.guide(()=>{const r=cours(),s=r&&scenes[r.k];if(!s)return null;const g=s.guide||s;return r.u>(g.part||g.E.part)[1]+GUIDE_FIN?null:{E:g.E,C:g.C,geste:g.geste,part:g.part,u:r.u}});

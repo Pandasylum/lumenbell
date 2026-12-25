@@ -2019,7 +2019,7 @@ ESP.ARMES={
  lame:(()=>{const P=P2('M-4 -9L10 -11L78 -7L104 0L78 7L10 11L-4 9Z'),F=P2('M-4 0L104 0L78 7L10 11L-4 9Z');return c=>{ESP.or(c,P,F,[0,-10,0,10]);c.fillStyle=OR[1];c.fillRect(-5,-13,6,26);c.fillStyle=OR[4];c.fillRect(-5,-13,2,26)}})(),
  ancre:(()=>{const P=P2('M-6 -3.6H46C45 -16 38 -28 27 -34L8 -29L11 -57L30 -48C46 -42 57 -28 60 -9L69 0L60 9C57 28 46 42 30 48L11 57L8 29L27 34C38 28 45 16 46 3.6H-6Z'),F=P2('M-6 0H69L60 9C57 28 46 42 30 48L11 57L21 40C40 34 50 20 52 3.6H-6Z'),J=P2('M-1 -21C3 -23 6 -21 5.4 -17L5 17C6 21 3 23 -1 21C-4 20 -4 17 -2.6 15L-2.6 -15C-4 -17 -4 -20 -1 -21Z');return c=>{ESP.or(c,P,F,[0,-50,40,50]);c.strokeStyle=OR[0];c.lineWidth=1.3;const A=c.globalAlpha;c.globalAlpha=A*.55;c.beginPath();c.moveTo(14,-50);c.lineTo(25,-36);c.moveTo(14,50);c.lineTo(25,36);c.stroke();c.globalAlpha=A;ESP.or(c,J,null,[0,-22,0,22])}})(),
  harpon:(()=>{const P=P2('M-6 -3H34L22 -16C40 -14 60 -8 82 0C60 8 40 14 22 16L34 3H-6Z'),F=P2('M-6 0H82C60 8 40 14 22 16L34 3H-6Z');return c=>ESP.or(c,P,F,[0,-14,0,14])})()};
-const mel=(a,b,k)=>{const h=(x,i)=>parseInt(x.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(lp(h(a,i),h(b,i),k)).toString(16).padStart(2,'0')).join('')};
+const mel=ESP.mel=(a,b,k)=>{const h=(x,i)=>parseInt(x.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(lp(h(a,i),h(b,i),k)).toString(16).padStart(2,'0')).join('')};
 const TS={};const tons=T=>TS[T.join()]||(TS[T.join()]=[[T[0],mel(T[0],T[1],.45),mel(T[1],T[2],.25)],[mel(T[0],T[1],.7),mel(T[1],T[2],.6),T[3]],[T[2],T[3],T[4]]]);
 ESP.boum=(c,p,u,k,sd,T,o)=>{o=o||{};const D=(o.d||.95)*1.25;if(u<0||u>D)return;const q=u/D,A=c.globalAlpha,Z=250*k+40,an=o.an==null?-PI/2:o.an,ou=o.ou||TAU,J=tons(T),mt=o.mt==null?1:o.mt;
  LB.grands.brume(c,[p[0]-Z,p[1]-Z-60*k*q,p[0]+Z,p[1]+Z-20*k*q],g=>{[[k>2?26:18,1.12,.62,1.15,[.1,1]],[k>2?24:16,.86,.9,.95,[.16,.72]],[k>2?14:9,.5,.95,.8,[.06,.42]]].forEach(([N,R0,al,rz,[a,b]],j)=>{const f=Math.min(1,u*22)*(1-sm(w(q,a,b)));if(f<=.01)return;for(let i=0;i<N;i++){const v=HZ(i,sd+j*3),t=an+((i+HZ(i,sd+1+j))/N-.5)*ou,d=(18+130*Math.sqrt(v))*k*R0*eo(q*2.3+.06),r=(34+34*HZ(i,sd+2+j))*k*rz*(.4+.6*eo(q*3.2))*(1+.25*q),m=mt*(j?46:86)*k*q*q*(.6+.8*v),x=p[0]+Math.cos(t)*d,y=p[1]+Math.sin(t)*d-m;g.globalAlpha=A*al*f*(.62+.38*HZ(i,sd+7));g.save();g.translate(x,y);g.rotate(i*2.1+(i%2?1:-1)*q*1.1);g.drawImage(LB.grands.bouffee(J[j],i%4),-r*1.35,-r*1.35,r*2.7,r*2.7);g.restore()}});});
@@ -5648,7 +5648,7 @@ function chemin(R,x,y,an,L,sd){const E=.3,P=[[x,y]];let X=x,Y=y,a=an,l=0,i=0;con
   const g=R[rang(ny)];for(const q of g){const w=(ny-q[0][1])/((q[3][1]-q[0][1])||1),vx=lp(q[0][0],q[3][0],w)-1;if(Math.abs(vx-nx)<7){nx=vx;break}}
   if(ny<R[0][0][0][1]+1||ny>R[R.length-1][0][3][1]-1)break;P.push([nx,ny]);X=nx;Y=ny}
  return P}
-const mel=(a,b,k)=>{const h=(x,i)=>parseInt(x.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(lp(h(a,i),h(b,i),k)).toString(16).padStart(2,'0')).join('')};
+const mel=LB.esprit.mel;
 const FROID={pont:['#150a1c','#4a2d45','rgba(255,214,186,.42)'],tour:['#0b0923','#34336a','rgba(226,224,255,.45)']},CHAUD=['#e0631f','#8a2a14','rgba(255,190,120,.85)'],VIF=['#ffc562','#cf4c18','rgba(255,222,160,.95)'];
 const teinte=(n,k)=>{const F=FROID[n];if(k<=.01)return F;const a=k>.6?[mel(CHAUD[0],VIF[0],(k-.6)/.4),mel(CHAUD[1],VIF[1],(k-.6)/.4)]:[mel(F[0],CHAUD[0],k/.6),mel(F[1],CHAUD[1],k/.6)];return[a[0],a[1],k>.4?CHAUD[2]:F[2]]};
 function dalle(c,d,q,i,k,o){const m=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,y=(q[0][1]+q[2][1])/2,h=HZ(i,d.sd+3),e=(q[2][1]-q[0][1]),O=[[q[0][0]-1.4,q[0][1]-1.4],[q[1][0]+1.4,q[1][1]-1.4],[q[2][0]+1.8,q[2][1]+1.4],[q[3][0]-1.8,q[3][1]+1.4]],T=FROID[d.lieu];
@@ -6869,7 +6869,7 @@ const levier=(()=>{const{bascule:C,choc:F}=T.levier,PV=[572,Y+6],GA=128,DR=212,A
 const coule=(c,rig,toW,k,u)=>{for(let i=0;i<26;i++){const v=u-.12-i*.085-.05*HZ(i,91);if(v<0||v>1)continue;const p=k==='levier'?toW(rig.pt(56,-150)):toW(rig.hpt(-54,-186));if(i%2&&k==='levier')p[0]+=14;const X=p[0]+(HZ(i,92)-.5)*9,z=2.2+3*HZ(i,93),y=p[1]+450*v*v;if(y>=Y+6)continue;c.fillStyle='#c63d17';c.beginPath();c.ellipse(X,y,z*.8,z*(1.1+3*v),0,0,TAU);c.fill();c.fillStyle='#ffc25a';c.beginPath();c.ellipse(X-.4,y+1,z*.4,z*(.7+2*v),0,0,TAU);c.fill()}};
 const scenes={bras,levier,geant};
 const cours=()=>{const S=R||Q||G;return Q&&!R?Q.cn&&Q.cn.rg?{k:'fonte',u:Q.cn.t}:null:R&&R.mode==='finale'?{k:'cloche',u:RIP.fin(R.fin.t)}:S&&S.rip||null},p1=()=>!R&&!Q&&G&&G.rip||null;
-const lance=(S,k)=>{S.rip={k,u:0}};
+const lance=(S,k,u=0)=>{S.rip={k,u}};
 const pas=(S,dt)=>{const r=S.rip;if(!r)return;const a=r.u;r.u+=dt;finPas(RIP_SON[r.k]||[],a,r.u);if(T[r.k]&&r.k!=='geant'&&r.u>=T[r.k].fin)S.rip=null};
 ESP.guide(()=>{const r=cours(),s=r&&scenes[r.k];if(!s)return null;const g=s.guide||s;return r.u>(g.part||g.E.part)[1]+GUIDE_FIN?null:{E:g.E,C:g.C,geste:g.geste,part:g.part,u:r.u}});
 const finis=()=>(G.restes||[]).filter(k=>!(G.rip&&G.rip.k===k)),fond=c=>{if(finis().includes('levier'))levier.trou(c)};
@@ -7994,7 +7994,8 @@ function rNew(){LB.feats.phase(1,3,featRun());
     rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,
     rip:null,bl:{},deg:0};   
 }
-function combat3(){R.mode='play';R.boss.wait=T.calme;R.bx=BX}
+const abime3=()=>{if(!LB.prep.reste())LB.prep.lance(LB.mem.screen(),[BEL3.abimer])};
+function combat3(){abime3();R.mode='play';R.boss.wait=T.calme;R.bx=BX}
 function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
@@ -8522,8 +8523,8 @@ const BEL3=(()=>{
     for(const n of ['lan','bra']){yield;const S=K.sol[n];L[n]=nappe(dalles,S.x,DY+3,S.rx,S.ry,S.cols,{y0:FY,y1:NY})}
     IT=null}
   const CU={beff:()=>bande(210,-82,588,430,beffroi,LB.dpr*K.recul.s),sol:()=>bande(XL,300,XR,540,terrasse,LB.dpr)};
-  function du(nom,n){if(n==null)n=DEGATS.vu();if(nom==='beff')n=n>1?2:0;const k=nom+(n||'');return L[k]||(L[k]=DEGATS.avec(n,CU[nom]))}
-  function* abimer(){for(const n of[1,2]){if(!L||IT)return;du('sol',n);yield;if(!L||IT)return;du('beff',n);yield}}
+  function du(nom,n){const vu=n==null;if(vu)n=DEGATS.vu();const suit=n+1;if(nom==='beff')n=n>1?2:0;const k=nom+(n||'');if(vu)for(const m of['','1','2'])if(L[nom+m]&&+m!==n&&+m!==suit){LB.mem.zero(L[nom+m].e||L[nom+m]);L[nom+m]=null}return L[k]||(L[k]=DEGATS.avec(n,CU[nom]))}
+  function* abimer(){const n=DEGATS.vu()+1;if(n>2||!L||IT)return;du('sol',n);yield;if(L&&!IT)du('beff',n)}
   function sky(c,t){{const r=rnd(77);c.fillStyle='#f2f0ff';for(let i=0;i<K.stars.n;i++){const x=XL+r()*XW,y=r()*r()*170,f=K.stars.f[0]+r()*K.stars.f[1];c.globalAlpha=.2+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
     if(!reduce){const S=K.shoot,n=Math.floor(t/S.every),u=(t-n*S.every)/S.dur;if(u<1){const r=rnd(11+n*7),x0=60+r()*360,y0=14+r()*70,e=1-(1-u)*(1-u),x=x0+170*e,y=y0+64*e,a=Math.sin(u*Math.PI);poly(c,[[x-60*a,y-22*a],[x,y-1.2],[x+2,y+1],[x-1,y+1.4]],'rgba(244,240,255,'+.85*a+')')}
       oiseaux(c,K.birds,t,'rgba(28,20,54,.85)')}
@@ -9548,7 +9549,7 @@ const lourd=(v,r)=>snd('impact-lourd-c1',v,{rate:r,layer:true}),volee=(a,v,rate)
 Object.assign(RIP_SON,{
  masse:[[.05,()=>snd('orbe',.8,{rate:.7})],[TT.sonne[0],()=>volee(.7,.8)],[T1.prend,()=>{anvil();whoosh(.5,.08,true)}],
   [T1.choc,()=>{VIVANT.efface(R);ouvre(2,1);R.deg=Math.max(R.deg,1);thud(1.8);boom(1.2,.22);lourd(.9,.85);painCry(1.1,.16)}],[T1.leve-.24,()=>anvil()],
-  [T1.choc2-.14,()=>whoosh(.5,.08,true)],[T1.choc2,()=>{thud(2);boom(1.4,.26);lourd(1,.75);painCry(1.3,.16)}]],
+  [T1.choc2-.14,()=>whoosh(.5,.08,true)],[T1.choc2,()=>{thud(2);boom(1.4,.26);lourd(1,.75);painCry(1.3,.16)}],[T1.pose-.6,abime3]],
  masse2:[[.05,()=>snd('orbe',.8,{rate:.7})],[.56,()=>volee(.7,.8)],[T2.prend,()=>anvil()],[T2.choc-.2,()=>whoosh(.6,.08,true)],
   [T2.choc,()=>{ouvre(3,1);anvil();sRock();lourd(1,.8);boom(1.4,.26);painCry(1.4,.2)}],[T2.choc+.1,()=>thud(1.4)],[T2.lache+.12,()=>thud(.7)],[T2.saisit,()=>snd('impact-lourd-c1',.35,{rate:1.3})],[T2.range,()=>thud(.4)]],
  cloche:[[TT.trait[0],()=>snd('orbe',1,{rate:.85})],[TT.sonne[0],()=>volee(.9,1)],[TT.sonne[1],()=>snd('cloche-c1',1,{layer:true})],[TT.prend[0],()=>snd('orbe',1,{rate:.55})],[1.86,()=>whoosh(.7,.08,true)],

@@ -154,10 +154,10 @@ const BEL3=(()=>{
     yield;L.vig=LB.cacheLayer(W,H,c=>{const v=c.createRadialGradient(500,262,280,480,290,640);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(6,4,24,.56)');c.fillStyle=v;c.fillRect(0,0,W,H)},{round:Math.floor,k:Math.max(.5,k/4)});
     for(const n of ['lan','bra']){yield;const S=K.sol[n];L[n]=nappe(dalles,S.x,DY+3,S.rx,S.ry,S.cols,{y0:FY,y1:NY})}
     IT=null}
-  /* le beffroi ('beff') et la terrasse ('sol') dans l'état n du lieu (DEGATS, 43) : un calque par état, le beffroi ne change qu'à 2 ; abimer : les états à venir, cuits d'avance, un par image */
+  /* le beffroi ('beff') et la terrasse ('sol') dans l'état n du lieu (DEGATS, 43) : un calque par état, le beffroi ne change qu'à 2. Dessiné, un état rend les autres, sauf le suivant ; abimer : l'état suivant, cuit d'avance, un calque par image */
   const CU={beff:()=>bande(210,-82,588,430,beffroi,LB.dpr*K.recul.s),sol:()=>bande(XL,300,XR,540,terrasse,LB.dpr)};
-  function du(nom,n){if(n==null)n=DEGATS.vu();if(nom==='beff')n=n>1?2:0;const k=nom+(n||'');return L[k]||(L[k]=DEGATS.avec(n,CU[nom]))}
-  function* abimer(){for(const n of[1,2]){if(!L||IT)return;du('sol',n);yield;if(!L||IT)return;du('beff',n);yield}}
+  function du(nom,n){const vu=n==null;if(vu)n=DEGATS.vu();const suit=n+1;if(nom==='beff')n=n>1?2:0;const k=nom+(n||'');if(vu)for(const m of['','1','2'])if(L[nom+m]&&+m!==n&&+m!==suit){LB.mem.zero(L[nom+m].e||L[nom+m]);L[nom+m]=null}return L[k]||(L[k]=DEGATS.avec(n,CU[nom]))}
+  function* abimer(){const n=DEGATS.vu()+1;if(n>2||!L||IT)return;du('sol',n);yield;if(L&&!IT)du('beff',n)}
   /* ---- vie ---- */
   function sky(c,t){{const r=rnd(77);c.fillStyle='#f2f0ff';for(let i=0;i<K.stars.n;i++){const x=XL+r()*XW,y=r()*r()*170,f=K.stars.f[0]+r()*K.stars.f[1];c.globalAlpha=.2+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
     if(!reduce){const S=K.shoot,n=Math.floor(t/S.every),u=(t-n*S.every)/S.dur;if(u<1){const r=rnd(11+n*7),x0=60+r()*360,y0=14+r()*70,e=1-(1-u)*(1-u),x=x0+170*e,y=y0+64*e,a=Math.sin(u*Math.PI);poly(c,[[x-60*a,y-22*a],[x,y-1.2],[x+2,y+1],[x-1,y+1.4]],'rgba(244,240,255,'+.85*a+')')}

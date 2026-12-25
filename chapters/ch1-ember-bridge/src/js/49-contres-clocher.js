@@ -169,7 +169,7 @@ const lourd=(v,r)=>snd('impact-lourd-c1',v,{rate:r,layer:true}),volee=(a,v,rate)
 Object.assign(RIP_SON,{
  masse:[[.05,()=>snd('orbe',.8,{rate:.7})],[TT.sonne[0],()=>volee(.7,.8)],[T1.prend,()=>{anvil();whoosh(.5,.08,true)}],
   [T1.choc,()=>{VIVANT.efface(R);ouvre(2,1);R.deg=Math.max(R.deg,1);thud(1.8);boom(1.2,.22);lourd(.9,.85);painCry(1.1,.16)}],[T1.leve-.24,()=>anvil()],
-  [T1.choc2-.14,()=>whoosh(.5,.08,true)],[T1.choc2,()=>{thud(2);boom(1.4,.26);lourd(1,.75);painCry(1.3,.16)}]],
+  [T1.choc2-.14,()=>whoosh(.5,.08,true)],[T1.choc2,()=>{thud(2);boom(1.4,.26);lourd(1,.75);painCry(1.3,.16)}],[T1.pose-.6,abime3]],
  masse2:[[.05,()=>snd('orbe',.8,{rate:.7})],[.56,()=>volee(.7,.8)],[T2.prend,()=>anvil()],[T2.choc-.2,()=>whoosh(.6,.08,true)],
   [T2.choc,()=>{ouvre(3,1);anvil();sRock();lourd(1,.8);boom(1.4,.26);painCry(1.4,.2)}],[T2.choc+.1,()=>thud(1.4)],[T2.lache+.12,()=>thud(.7)],[T2.saisit,()=>snd('impact-lourd-c1',.35,{rate:1.3})],[T2.range,()=>thud(.4)]],
  cloche:[[TT.trait[0],()=>snd('orbe',1,{rate:.85})],[TT.sonne[0],()=>volee(.9,1)],[TT.sonne[1],()=>snd('cloche-c1',1,{layer:true})],[TT.prend[0],()=>snd('orbe',1,{rate:.55})],[1.86,()=>whoosh(.7,.08,true)],
