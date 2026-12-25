@@ -10,12 +10,9 @@
     "bois-craque-c3": "phase1",
     "bouclier-brise": "commun",
     "braises": "phase1",
-    "chaine-arme": "phase1",
     "chaine-c1": "phase1",
     "chaine-lance": "phase1",
     "chute-bloc": "phase1",
-    "cloche": "commun",
-    "clochette": "commun",
     "contre-leger": "commun",
     "coup-sourd": "phase1",
     "cri": "commun",
@@ -93,6 +90,7 @@
     "voix-c6-entends": "phase1",
     "voix-c6-petit": "phase1",
     "voix-c6-porte": "phase1",
+    "voix-c6-pousse": "phase1",
     "yeux": "phase1"
   }
 }

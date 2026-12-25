@@ -20,7 +20,8 @@ function avanceS(){const e=gt-S.t0;
 const enScene=()=>S.sc&&!S.d.trial&&tScene()>=(scene6().de||0);
 function peintScene(c){const X=scene6(),t=tScene();PLANS.base(S.ph);c.save();c.translate(DEC,0);C6.scene.draw(c,X.n,t,X.d);c.restore();if(S.mode!=='card')legende6(c,X,t)}
 /* ce qu'il dit, au bas de l'image */
-function legende6(c,X,t){const i=X.dit.findIndex(([a,b])=>t>=a&&t<b);if(i<0)return;const L=TXT[S.ph][S.sc.q]().split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ])/),[a,b]=X.dit[i],k=Math.min(1,(t-a)/LEG.fondu,(b-t)/LEG.fondu),txt=X.dit.length>1?L[i]:L.join(' ');
+function legende6(c,X,t){const i=X.dit.findIndex(([a,b])=>t>=a&&t<b);if(i<0)return;const L=TXT[S.ph][S.sc.q]().split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ])/),[a,b]=X.dit[i];phrase6(c,X.dit.length>1?L[i]:L.join(' '),t,a,b)}
+function phrase6(c,txt,t,a,b){const k=Math.min(1,(t-a)/LEG.fondu,(b-t)/LEG.fondu);if(k<=0)return;
   c.save();c.globalAlpha=k;const g=c.createLinearGradient(0,H-LEG.haut,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+LEG.ombre+')');c.fillStyle=g;c.fillRect(0,H-LEG.haut,W,LEG.haut);
   c.font='500 '+LEG.corps+'px '+LB.FONT.body;c.textAlign='center';c.fillStyle='#f1e8dc';const M=[''];for(const m of txt.split(' ')){const q=M[M.length-1],n=q?q+' '+m:m;if(q&&c.measureText(n).width>LEG.large)M.push(m);else M[M.length-1]=n}
   M.forEach((m,j)=>c.fillText(m,W/2,LEG.y+(j-(M.length-1)/2)*LEG.ligne+8));c.restore()}

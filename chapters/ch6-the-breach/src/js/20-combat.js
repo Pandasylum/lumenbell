@@ -19,7 +19,7 @@ const hor=()=>gt-S.f.t0;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
   const p=PLANS.get(S.ph,id,F.bl);p.contre=null;p.guide=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0}
-  p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(p.sons||[]).filter(s=>s[1]>=t-.05).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
+  p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
 function saute(t,d){const F=S.f,p=F.p,P=copie(p.f(hor()));F.t0=gt-t;p.lie={P,t0:t,d:d||.12};F.sons=F.sons.filter(s=>s[1]>=t-.05)}
@@ -70,9 +70,9 @@ function repos(d){S.suite=gt+Math.max(0,d-0);plan('repos',0)}
 function riposte(){const F=S.f,p=F.p,K=p.K0;p.contre=K;K.im=null;p.guide=true;F.k={t0:F.t0,coup:F.t0+K.hit+(F.grand===3?K.scene.use||0:0),n:LB.hitDmg(1,LB.perfSeries(F.vises,F.parf)),fait:false,grand:F.grand};son('riposte');LB.feats.unlock('k-riposte')}
 function contre(){const F=S.f,k=F.k;if(!k.fait&&gt>=k.coup)frappe(k);
   if(S.mode!=='play'||!k.fait)return;const K=F.p.K0,fin=K.scene?K.hit+(K.scene.fin||1.6)+.2:K.hit+1.3;
-  if(F.grand===3)return;if(hor()>=fin&&gt>=k.suite-.35){F.k=null;F.p.guide=false;const s=k.suite;repos(0);S.suite=s;if(F.grand)F.bl=Math.max(F.bl,F.grand);F.av=null}}
+  if(F.grand===3)return;if(hor()>=fin&&gt>=k.suite-.35){F.k=null;F.p.guide=false;let s=k.suite;repos(0);const D=F.T.dit;if(D&&!F.dit&&!S.d.trial){F.dit={a:gt+D.apres,b:gt+D.apres+D.dure};s=Math.max(s,F.dit.b+COMBAT.souffle)}S.suite=s;if(F.grand)F.bl=Math.max(F.bl,F.grand);F.av=null}}
 function frappe(k){const F=S.f;k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);k.suite=gt+LB.recup('ok',F.grand?null:F.T.sorts[F.id].poids);
-  son(k.grand?'foudre':'impact');LB.impact.stop();vies();if(S.bossHp<=0)tombe()}
+  if(!k.grand)son('impact');LB.impact.stop();vies();if(S.bossHp<=0)tombe()}
 function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
 /* le dernier contre finit de se jouer, puis la scène de fin le reprend sur la même image */
 function tombe(){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);lanceScene('fin');LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
@@ -83,6 +83,7 @@ function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
   const v=p.nuit0&&!F.rate?p.nuit0(hor()):0;F.nu+=(v-F.nu)*Math.min(1,dt*COMBAT.nuit*2);
   while(F.sons&&F.sons.length&&hor()>=F.sons[0][1]){const s=F.sons.shift();if(!s[3]||F.k)son(s[0],s[2])}
   if(F.av&&gt-F.av.a>COMBAT.reste)F.av=null;
+  if(F.dit&&!F.dit.fait&&gt>=F.dit.a){F.dit.fait=1;son(F.T.dit.son)}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);if(p.id==='repos'){if(gt>=S.suite)tour();return}
   if(!F.k)juger();if(S.mode==='play')suite()}
