@@ -44,7 +44,7 @@ const geant=(()=>{const TP=T.geant,K=2.75;
  const XG=u=>lp(150,lp(320,300,w(u,2.3,2.9)),eo(w(u,1.16,1.34)))+22*sm(w(u,1.86,2))-0;
  /* où passe sa lanterne à l'instant u */
  const lant=u=>{const g=GE(u),q=Math.cos(g.sa),a=g.sa+(q>0||Math.sin(g.sa)<0?.35*q:-.1*q),l=[76+18*Math.max(0,q)];return[XG(u)+K*(g.hx+Math.cos(a)*l[0]),Y+K*(g.hy+Math.sin(a)*l[0])]};
- const E={K,sol:Y,L:76,ne:TP.forme,part:TP.part,geste:u=>({...GE(u),x:XG(u)})};
+ const E={pas:{ar:[123,[1.12,1.37,261,9],[1.86,2.07,305,5]],av:[186,[1.06,1.27,409,12],[1.8,1.94,457,7],[2.46,2.73,373,5]],plie:[[0,1],[.9,2],[1.12,8],[1.3,2],[1.7,2],[1.97,6],[2.05,11],[2.5,6],[2.9,1]]},K,sol:Y,L:76,ne:TP.forme,part:TP.part,geste:u=>({...GE(u),x:XG(u)})};
  function heros(c,u){if(u>=2.95)return 0;const g=GE(u);c.fillStyle='rgba(6,3,14,.42)';c.beginPath();c.ellipse(PX,Y+2,34,5,0,0,TAU);c.fill();LB.drawWatcher(c,PX,Y,'idle',u,{id:42,sy:1,glow:g.gl,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:0,vent:g.ve}});return 1}
  function grand(c,u){const f=w(u,...TP.forme),z=w(u,...TP.part);if(f<=0||z>=1)return;ESP.corps(c,u,E);
   /* sa lanterne éclaire */const L=lant(u),k=f*(1-z),g=c.createRadialGradient(L[0],L[1],6,L[0],L[1],150);g.addColorStop(0,'rgba(255,244,200,'+.75*k+')');g.addColorStop(.35,'rgba(255,196,96,'+.28*k+')');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(L[0]-150,L[1]-150,300,300)}
@@ -83,7 +83,7 @@ const geant=(()=>{const TP=T.geant,K=2.75;
 
 /* ================= la rage : le parapet =================
    L'esprit prend son élan, sa lanterne rase le dallage, arrache un pan du parapet et l'envoie sous le menton du Colosse. Le pan est découpé dans le vrai décor ; la brèche reste. */
-const bras=(()=>{const{choc:C,mur:D}=T.bras,Q_=[624,199],XA=252,XB=406,E={K:2.15,sol:Y+4,L:54,ne:[.04,.36],part:[1.7,2.3],cour:.1,
+const bras=(()=>{const{choc:C,mur:D}=T.bras,Q_=[624,199],XA=252,XB=406,E={pas:{ar:[99,[.08,.25,53,5],[.7,.89,134,6],[1.32,1.57,142,4]],av:[148,[.58,.8,252,9],[1.04,1.27,203,5]],plie:[[0,1],[.58,5],[.84,10],[1.05,0],[1.3,3],[1.7,1]]},K:2.15,sol:Y+4,L:54,ne:[.04,.36],part:[1.7,2.3],cour:.1,
   cles:[[0,20,-104,-1.4,.0,.3,1,120],[.3,8,-92,-2.0,-.16,.9,2,104],[.58,-10,-70,-3.5,-.06,1,3,98],[.7,0,-66,-4.1,.12,1.2,3,112],[D,44,-64,-5.75,.4,2.2,-6,158,1],[C,46,-104,-6.7,.16,2,-4,172,1],[1.28,36,-116,-7.5,-.06,1,2,170],[1.7,30,-110,-7.68,0,.5,1.4,166],[9,22,-104,-7.7,0,.3,1,164]]};
  const POSE=piste([[0,{lean:0,tete:0,plie:0,dx:0,dy:0,rot:0,nn:[0,0],ff:[0,0]}],[C-.1,{lean:-.02,tete:.1,plie:.15,dx:3}],[C-.01,{lean:.01,tete:.12,plie:.2,dx:5}],[C+.07,{lean:.24,tete:.66,plie:0,dx:20,dy:-7,rot:.04,nn:[44,-74],ff:[22,-70]},'o'],[C+.42,{lean:.2,tete:.5,plie:.3,dx:54,dy:0,rot:.03,nn:[50,-70],ff:[26,-66]},'o'],[1.9,{lean:-.14,tete:-.2,plie:.8,dx:50,dy:2,rot:0,nn:[2,14],ff:[8,16]}],[2.5,{lean:-.12,tete:-.14,plie:.6,dx:40,dy:1,nn:[-4,12],ff:[8,12]}],[3.3,{lean:0,tete:0,plie:0,dx:0,dy:0,nn:[0,0],ff:[0,0]}]]);
 /* les gros morceaux retombent sur les dalles et y restent */
@@ -108,7 +108,7 @@ const bras=(()=>{const{choc:C,mur:D}=T.bras,Q_=[624,199],XA=252,XB=406,E={K:2.15
   reste(c,trou){morceaux(c,99,trou);machoire(c,99,trou)}}})();
 /* ================= la rage 2 (Difficile) : la dalle =================
    Le tablier est déjà fendu. L'esprit abat sa crosse sur le bout d'une grande dalle : elle bascule, le jette en l'air, et il retombe de tout son poids sur l'arête dressée. Elle lui ouvre le flanc, casse, et reste plantée. */
-const levier=(()=>{const{bascule:C,choc:F}=T.levier,PV=[572,Y+6],GA=128,DR=212,AM=-.84,E={K:2.05,sol:Y+4,L:60,ne:[.04,.36],part:[1.75,2.35],cour:.1,
+const levier=(()=>{const{bascule:C,choc:F}=T.levier,PV=[572,Y+6],GA=128,DR=212,AM=-.84,E={pas:{ar:[130,[.82,1,201,6],[1.4,1.67,199,4]],av:[177,[.72,.94,293,10]],plie:[[0,1],[.7,0],[.98,10],[1.2,8],[1.7,2]]},K:2.05,sol:Y+4,L:60,ne:[.04,.36],part:[1.75,2.35],cour:.1,
   cles:[[0,20,-104,-1.4,.0,.3,1,150],[.3,14,-112,-1.8,-.1,.8,2,168],[.7,4,-122,-2.2,-.2,1,2.4,176],[C,46,-74,.36,.4,2,-5,222,1],[1.2,46,-72,.42,.4,.8,1.4,224],[1.7,36,-94,-.7,.1,.5,1.4,214],[9,30,-100,-1.2,0,.3,1,208]]};
  const POSE=piste([[0,{lean:0,tete:0,plie:0,dx:0,dy:0,rot:0,nn:[0,0],ff:[0,0]}],[C-.12,{lean:-.02,tete:.08,plie:.2,dx:2}],[C,{lean:.02,tete:.1,plie:.45,dx:2,dy:0}],
   [C+.09,{lean:.16,tete:.4,plie:0,dx:0,dy:-56,rot:.08,nn:[40,-60],ff:[20,-60]},'o'],[C+.36,{lean:.1,tete:.2,plie:0,dx:-12,dy:-104,rot:.1,nn:[52,-88],ff:[34,-92]},'o'],[F,{lean:-.16,tete:-.14,plie:.35,dx:-26,dy:-14,rot:-.06,nn:[30,-50],ff:[20,-50]},'i'],

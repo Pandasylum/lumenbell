@@ -259,3 +259,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C3 : contres de rage et d'ultime dans le jeu, sans foudre, décor cassé qui reste ; lanterne de l'esprit entière au C1, C2, C3 (planche validée) · docs/decisions/2026-12-25-c3-contres-finaux.md
 - 2026-12-25 · C7 : l'Umbryn lance une attaque de l'ombre du géant de chaque tour perdue ; une tour gardée n'aide pas; le choix du C6 change le combat · docs/decisions/2026-12-25-c7-tours.md
 - 2026-12-25 · C4 : contres de rage et d'ultime dans le jeu, sans foudre, décor cassé qui reste ; la lune toujours derrière les nuées (planche validée) · docs/decisions/2026-12-25-c4-contres-finaux.md
+- 2026-12-25 · C1 à C3 : l'esprit du Veilleur bouge de tout son corps pendant les contres (appuis, bassin, buste), jamais penché d'un bloc ; outil commun `E.pas` · docs/decisions/2026-12-25-esprit-corps.md
+- 2026-12-25 · Hub et comptine du terrain d'entraînement : même mélodie, le thème du Veilleur (mêmes durées et boucles) · docs/decisions/2026-12-25-theme-veilleur.md
