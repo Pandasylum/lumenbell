@@ -278,7 +278,7 @@ function MOYEU(c,k){c.save();c.scale(k,k);for(const[x,y,r,i]of[[0,0,8.5,0],[0,0,
 const COEUR=ps=>{const p=sur(CH,-.12-ps*TORS,COEUR_V);return[p[0]-5*sin(ps),p[1]]};
 function COEURB(c,q){const n=BLC.niv()>1,H=n?HOLE2:HOLE,k=n?.78:.88;pose(c,CH,-.12-q.ps*TORS,COEUR_V,()=>{put(c,n?'trouB':'trou');c.save();c.clip(P(H));TRAVERSE(c);
     c.save();c.translate(-2,2);c.save();c.rotate(q.roue);put(c,'roue');c.restore();MOYEU(c,1);c.translate(24,-26*k);c.save();c.rotate(-q.roue*1.6);c.scale(.6,.6);put(c,'roue');c.restore();MOYEU(c,.7);c.restore();c.restore();
-    PATTES(c,k);c.scale(1,k*.96);put(c,n?'barB':'barreaux');AB.tripes(c,q)})}
+    PATTES(c,k);c.scale(1,k*.96);if(!RPR.cage(c,{ENCRE,BR,rivet}))put(c,n?'barB':'barreaux');AB.tripes(c,q)})}
 /* sous la tête, avant elle : le cou, l'ombre qu'elle pose sur le buste, le collier qui la suit à moitié (cardan) */
 function COU(c,q,n,r,sp){const D=q.B([12-12*sin(q.ps),-272]),u=r-.3,N=[n[0]+14*cos(u)+40*sin(u),n[1]+14*sin(u)-40*cos(u)],a=at2(N[1]-D[1],N[0]-D[0])+PI/2;
   for(let i=0;i<5;i++){const w=i/4;c.save();c.translate(D[0]+(N[0]-D[0])*w,D[1]+(N[1]-D[1])*w);c.rotate(sp+ad(a,sp)*.6+(u-sp)*.3*w);c.scale(1.16-.3*w,.95);put(c,'anneauC');c.restore()}

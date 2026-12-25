@@ -55,15 +55,11 @@ function brasT(c,av,B,t,P){const ret=1-ez(sg(t,9.28,.5));if(ret<=.02)return;
     if(b.i<2){[x,y]=appui(b,t);rho=1.12+.05*Math.sin(t*2.6+b.ph);on=.10;cu=.9}
     else for(const l of b.T){const st=l[4],d=l[5],p=prise(l,t,P),va=ez(sg(t,st-.42,.3)),lache=ez(sg(t,st+d+.06,.3));if(va<=0)break;x=lp(x,p[0],va);y=lp(y,p[1],va)-26*Math.sin(Math.PI*va);rho=lp(rho,1.09,va);on=lp(on,.09,va);cu=lp(cu,2.6,va);
       if(lache>0){x=lp(x,rx,lache);y=lp(y,ry,lache)-20*Math.sin(Math.PI*lache);rho=lp(rho,1.32,lache);on=lp(on,.35,lache);cu=lp(cu,1.4,lache)}}
-    if(b.i===2&&t<BU+.9){const k=1-ez(sg(t,BU+.3,.5));x=lp(x,TX-150,k);y=lp(y,G-60,k)}
+    if(b.i===2&&t<BU+.9){const k=1-ez(sg(t,BU+.3,.5));const z_=1-ez(sg(t,BU,.35));x=lp(x,lp(TX-150,TX-66,z_),k);y=lp(y,lp(G-60,G-158,z_),k)}
     x=lp(r[0],x,g*ret);y=lp(r[1],y,g*ret);const w=b.w*RB*Math.min(1,.5+.5*B.k)*(.45+.55*g)*(.4+.6*ret),n=arcB(TA[b.i],r[0],r[1],x,y,rho,b.i===2||b.i===3?-b.s*-1:b.s*-1,t,b.ph,on,cu);
     NV.tentacule(c,TA[b.i],n,w,Math.max(.8,w*.07),{v:b.s,crocs:b.i<2,pw:.85,racine:.3})}}
 /* ---------- avant la rupture ---------- */
 const PLAQ=[[2.55,TX-128,G+4],[2.88,TX+128,G+4],[3.12,TX-66,G-150]];
-function dehors(c,t){for(const e of TOT){const u=t-e.t;if(u<=0||t>=BU)continue;const te=sg(t,3.14,.34),x=e.x(t),y=e.y(t),s=e.b===1?1:-1,rx=C0.x+s*(e.b===2?-3:10),ry=C0.y+4,w=(e.b===2?14:18)*ez(sg(t,e.t,.4)),rho=lp(1.28,1.05,ez(te))+.02*Math.sin(t*50)*te;
-    const n=arcB(TA[10+e.b],rx,ry,x+Math.sin(t*61)*1.2*te,y,rho,e.b===2?1:-s,t,e.b*2,.34*(1-te),1.7*(1-.4*te));NV.tentacule(c,TA[10+e.b],n,w,Math.max(1.2,w*.12),{v:s,crocs:e.b<2,pw:.85,racine:0})}
-  /* la gueule du cœur recouvre les racines */if(t>1.75&&t<BU)gl(c,C0.x,C0.y+3,26,'120,244,236',.95*ez(sg(t,1.75,.4)));
-  for(const[h,x,y]of PLAQ){const k=(t-h)/.55;if(k>0&&k<1)CFX.poussiere(c,x,y,k,34,h*10|0)}}
 /* tôles arrachées, encre et eau : ce que la rupture jette, chaque morceau suit sa courbe et touche le sol */
 const TOL=[];for(let i=0;i<26;i++){const a=-2.95+2.75*hz(i,5),v=210+300*hz(i,6);TOL.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,s:4+9*hz(i,7),w:(hz(i,8)-.5)*16,yf:G+6+34*hz(i,9),k:i})}
 function toles(c,t){const u=t-BU;if(u<=0||u>3.2)return;const g=880;for(const q of TOL){const y0=C0.y,a=.5*g,b=q.vy,d=y0-q.yf,tf=(-b+Math.sqrt(b*b-4*a*d))/(2*a),v=Math.min(u,tf),r=u-tf,x=C0.x+q.vx*(v+(r>0?Math.min(.25,r)*.3:0)),y=y0+b*v+a*v*v-(r>0&&r<.25?9*Math.sin(r/.25*Math.PI):0),ro=q.w*(v+(r>0?Math.min(.25,r)*.4:0)),al=1-sg(u,2.2,.9);
@@ -72,30 +68,27 @@ function souffle(c,t){const u=(t-BU)/.75;if(u<=0||u>=1)return;const e=1-(1-u)**3
   /* gouttes d'encre et d'eau de cale, en gerbe haute */c.save();for(let i=0;i<46;i++){const a=-Math.PI/2+(hz(i,41)-.5)*2.5,v=170+330*hz(i,42),q=u*.75*1.25,q0=.06+.10*hz(i,44),x=C0.x+Math.cos(a)*v*(q+q0),y=C0.y+Math.sin(a)*v*(q+q0)+420*q*q,s=(1.6+3.4*hz(i,43)**2)*(1-u*.7)*Math.min(1,.4+u*8);if(y>G+30)continue;c.fillStyle=i%3===0?'#0f3b48':i%3===1?'#5fd6cc':'#d9fff2';c.beginPath();c.ellipse(x,y,s*.62,s*1.35,Math.atan2(Math.sin(a)*v+840*q,Math.cos(a)*v)-Math.PI/2,0,TAU);c.fill()}
   c.restore();ring(c,C0.x,G+5,60+330*e,9+26*e,`rgba(214,255,244,${.55*(1-u)})`,5*(1-u)+1)}
 /* ---------- la Sans-Fond ---------- */
-function monstreP(c,t,P,enCage){const B=corpsB(t);B.def=defD(B);const o=t<4.05?.15+.85*ez(sg(t,3.85,.25)):1,cl0=pic(t,4.2,.05,.12);let vx=-.72,vy=.35,w=.001,sx=0,sy=0;for(const l of SEG){const st=l[4],a=ez(sg(t,st-.3,.3))*(1-ez(sg(t,st+l[5],.2)));if(a>0){const q=P[l[0]];sx+=a*Math.max(-1,Math.min(1,(q.x-B.x)/170));sy+=a*Math.max(-.6,Math.min(1,(q.y-B.y)/170));w+=a}}
+function monstreP(c,t,P,enCage){const B=corpsB(t);RPR.exB(B,t);B.def=defD(B);const o=RPR.exO(t)?RPR.exO(t):t<4.05?.15+.85*ez(sg(t,3.85,.25)):1,cl0=pic(t,4.2,.05,.12);let vx=-.72,vy=.35,w=.001,sx=0,sy=0;for(const l of SEG){const st=l[4],a=ez(sg(t,st-.3,.3))*(1-ez(sg(t,st+l[5],.2)));if(a>0){const q=P[l[0]];sx+=a*Math.max(-1,Math.min(1,(q.x-B.x)/170));sy+=a*Math.max(-.6,Math.min(1,(q.y-B.y)/170));w+=a}}
   const f=ez(cl1(w))*(t<9?1:0);vx=lp(vx,sx/w,f*.85);vy=lp(vy,sy/w,f*.85);const y=[0,1,2,3].map(i=>Math.max(0,(o*(1-.8*cl0)+.18*pic(t,4.45,.1,.4))*(1-(((t+i*.05)%2.9)<.12?.9:0))));
   const J=(X,Y)=>{const a=B.def(X,Y),b=B.def(X+.3,Y),d=B.def(X-.3,Y),h=B.def(X,Y-.3),g=B.def(X,Y+.3);return[(b[0]-d[0])/.6,(b[1]-d[1])/.6,(g[0]-h[0])/.6,(g[1]-h[1])/.6,a[0],a[1]]},m=J(0,-.34);m[0]=Math.min(m[0],1.35);const gy=-.34*RB,fa=[m[0],m[1],m[2],Math.max(.12,m[3]),m[4]*RB-m[2]*gy,m[5]*RB-Math.max(.12,m[3])*gy];
   c.save();c.translate(B.x,B.y);c.scale(B.k,B.k);NV.corps(c,0,0,RB,t+20,1,GU(t),{rot:B.rot,def:B.def,bras:enCage?()=>{}:(c,av)=>{c.save();c.rotate(-B.rot);c.scale(1/B.k,1/B.k);c.translate(-B.x,-B.y);brasT(c,av,B,t,P);c.restore()},yeux:y,vise:[vx,vy],face:fa,lum:1,ys:Math.max(.3,Math.min(1,Math.abs(m[3])*1.15))});c.restore()}
-function piecesP(c,P,t){const dans=t>9.62;for(const[n,cal]of LISTE){const q=P[n];if(!q||n==='cape')continue;if(n==='cage'){mettre(c,PC.cageFond,q);if(dans){c.save();c.translate(q.x,q.y);c.rotate(q.r);c.beginPath();c.rect(-41*q.sx,-44*q.sy,82*q.sx,82*q.sy);c.clip();c.rotate(-q.r);c.translate(-q.x,-q.y);monstreP(c,t,P,true);c.restore()}mettre(c,PC.cageFace,q);continue}mettre(c,PC[cal],q)}}
+function piecesP(c,P,t){const dans=t>9.62;NV.tT=Math.max(AL,t);NV.thT=0;RPR.lumP=null;RPR.grifP=1;for(const[n,cal]of RPR.ordreP(LISTE)){const q=P[n];if(!q||n==='cape')continue;if(n==='cage'){mettre(c,PC.cageFond,q);if(dans){c.save();c.translate(q.x,q.y);c.rotate(q.r);c.beginPath();c.rect(-41*q.sx,-44*q.sy,82*q.sx,82*q.sy);c.clip();c.rotate(-q.r);c.translate(-q.x,-q.y);monstreP(c,t,P,true);c.restore()}mettre(c,PC.cageFace,q);continue}if(!RPR.pose(NV,c,P,n,q,mettre))mettre(c,PC[cal],q);if(n==='tete'&&P.cage)NV.griffP(c,P.cage,q)}RPR.grifP=0}
 /* ---------- la scène ---------- */
-const AL=10.1,DA_=.95;
+const AL=10.1;
 const entree=(c,t,rt_)=>{let sh=t>1.75&&t<BU?1+3*ez(sg(t,3.1,.4)):0;for(const p of PLAQ)sh=Math.max(sh,5*pic(t,p[0],.01,.13));sh=Math.max(sh,15*pic(t,BU,.01,.26),7*pic(t,4.0,.01,.14),4*pic(t,4.45,.1,.4));for(const l of SEG)if(LOURD[l[0]])sh=Math.max(sh,LOURD[l[0]]*.75*pic(t,l[4]+l[5],.01,.12));if(sh<.4)sh=0;
   c.fillStyle='rgba(1,8,12,.6)';c.beginPath();c.ellipse(TX,G+6,210,11,0,0,TAU);c.fill();
-  const P={};LISTE.forEach((l,i)=>{if(l[0]!=='cape')P[l[0]]=poseP(l,i,t)});
+  const P={};LISTE.forEach((l,i)=>{if(l[0]!=='cape')P[l[0]]=poseP(l,i,t)});RPR.bascule(P,t);
   /* la cape de l'Ancien : soulevée par le souffle, elle retombe à gauche, comme dans le jeu */
   {const E=NV.epave('cape',P_.cape[2]),k=sg(t,BU,1.3);if(t>=BU){c.save();c.filter=`brightness(${lp(1,.62,k)})`;mettre(c,PC.cape,abs({...E,x:lp(E.x,-228,k)+Math.sin(k*TAU*1.5)*18*(1-k),y:lp(E.y,-14,k*k*.4+k*.6)-46*Math.sin(Math.PI*k)*(1-k),r:lp(E.r||0,1.48,ez(k)),sx:lp(E.sx,E.sx*.68,k),sy:lp(E.sy,E.sy*.55,k)}));c.restore()}}
   chaines(c,ez(sg(t,8.9,1.1)),sg(t,8.9,.4));
-  if(t<BU){NV.dessineEpave(c,t);if(t>1.6)gl(c,C0.x,C0.y,60+90*sg(t,1.6,1.9),'111,240,255',.25+.45*sg(t,1.6,1.9));dehors(c,t)}
-  else if(t<AL+DA_){const k=sg(t,AL,DA_),y=lp(G-440,G+40,ez(k));if(k>0){c.save();c.beginPath();c.rect(TX-420,y,900,900);c.clip()}piecesP(c,P,t);if(t<=9.62)monstreP(c,t,P,false);if(k>0){c.restore();
-      c.save();c.beginPath();c.rect(TX-420,-400,900,y+400);c.clip();NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)});c.restore();
-      /* la lumière descend : une bande douce, collée à la largeur de la tour */
-      const w=lp(46,150,cl1((y-(G-400))/400)),a=Math.sin(Math.PI*Math.min(1,k*1.02));c.save();c.translate(TX,y);c.scale(1,.24);gl(c,0,0,w*1.7,'150,248,238',.9*a);c.restore();for(let i=0;i<14;i++){const v=(t*2.3+hz(i,51))%1;c.fillStyle=`rgba(214,255,244,${a*(1-v)})`;c.beginPath();c.arc(TX+(hz(i,52)*2-1)*w,y-6-34*v*hz(i,53)+10*v,1+1.4*hz(i,54),0,TAU);c.fill()}}}
-  else NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)});
-  toles(c,t);souffle(c,t);
+  if(t<BU){const W_={C0,G,TX,gl,RB,t,corps:g=>monstreP(g,t,P,true),B:()=>{const B=corpsB(t);RPR.exB(B,t);B.def=defD(B);return B},monde:mondeB,pointe:i=>{const e=TOT[i];return{t:e.t,x:e.x(t),y:e.y(t)}}},ex_=t>1.55;if(ex_)RPR.exEpave(c,TX,G,W_);NV.dessineEpave(c,t);RPR.cageOn=0;if(ex_)c.restore();if(t>1.6)gl(c,C0.x,C0.y,60+90*sg(t,1.6,1.9),'111,240,255',.45*(.25+.45*sg(t,1.6,1.9)));if(ex_)RPR.extirpe(c,W_)}
+  else if(t<AL){piecesP(c,P,t);if(t<=9.62)monstreP(c,t,P,false)}
+  else{RPR.tAl=t-AL;try{NV.montee(c,t,(c,t,s,l)=>{s.cast=l;sceneTour(c,t,s)})}finally{RPR.tAl=null}}
+  RPR.eclate(c,NV,TX,G,t,()=>{mettre(c,PC.tete,P.tete);NV.vifP(c,NV.PC.tete,P.tete)});toles(c,t);souffle(c,t);
   /* poussière et écailles de rouille quand une pièce se pose */
   SEG.forEach(([n,,,T,st,d],i)=>{const k=(t-st-d)/.6;if(k<=0||k>=1)return;const q=P[n],L_=LOURD[n]||2;if(T.y>-40)CFX.poussiere(c,q.x,G+2,k,30+4*L_,i);c.save();for(let j=0;j<4+L_*.7;j++){const s=hz(j,i+60)*2-1,v=k*.6,x=q.x+s*(26+60*v),y=q.y+8*hz(j,i+61)-70*v*hz(j,i+62)+330*v*v;c.globalAlpha=1-k;c.fillStyle=j%3?'#c47046':'#ffcf96';c.beginPath();c.ellipse(x,y,1.1+1.3*hz(j,i+63),.8+hz(j,i+64),s,0,TAU);c.fill()}c.restore()});
   /* la lanterne prend : lueur, sans étoile */
-  const ig=sg(t,AL-.05,.25);if(ig>0)gl(c,TX,G-284,120+130*pic(t,AL,.12,.4),'140,244,248',.40+.22*pic(t,AL,.1,.4));
+  const ig=sg(t,AL-.05,.25);if(ig>0)gl(c,TX,G-284,120+130*pic(t,AL,.12,.4),'140,244,248',.13*ez(sg(t,AL,.25))*(1-sg(t,AL+.3,1.1)));
   /* premier faisceau : il passe par-dessus le dôme, comme au combat (49-sur-dome.js) */
   const s=(t-11.7)/1.4;if(s>0&&s<1.1){const o=NV.bouche0||[TX-142,G-273],x=lp(940,-60,s),al=1-sg(s,1,.1);if(!SUR.rayon(c,o,x,52,al,t))NV.cone(c,o,x,9,52,al,t,G+4)}
   if(t>=BU)CFX.eclair(c,.35*(1-sg(t,BU,.5)));CFX.air(c,t);return sh};

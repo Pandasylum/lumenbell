@@ -107,9 +107,9 @@ function piegeFx(c,t,T,t0,tOut){if(!T)return;const v=T[0].v;FDP.ombres(c,{HXM,G}
 
 /* ---------- Faisceaux croisés : les cloches d'épaule se placent comme des projecteurs et pivotent avec leur faisceau ---------- */
 /* k = présence des projecteurs (0..1) ; list = les balayages {side, ts, D, pre, x0, x1} en temps de scène ; x0 -> x1 = course du faisceau */
-function spotsPose(t,p,list,k){['epL','epR'].forEach((nm,i)=>{const o=p[nm],B=list.filter(b=>b.side===i).pop();if(!o)return;NV.allume(nm,k);const[px,py]=POSTE[i];
+function spotsPose(t,p,list,k){['epL','epR'].forEach((nm,i)=>{const o=p[nm],B=list.filter(b=>b.side===i).pop();if(!o)return;NV.allume(nm,k*RPR.feuB(t,list.filter(b=>b.side===i)));const[px,py]=RPR.POSTE(POSTE[i],i,TX,G);
     let bx=B?B.x0:TX;if(B)bx=lp(B.x0,B.x1,S01(t,B.ts,B.D));o.x=lp(o.x,px,k);o.y=lp(o.y,py,k);o.r=lp(o.r,aimR(px,py,B&&t>B.ts-.8?bx:TX-120),k);o.sx=lp(o.sx,1.12,k);o.sy=lp(o.sy,1.12,k);o.z=1})}
-const balaiS=(c,t,last,B)=>{const nm=B.side?'epR':'epL',q=last[nm];if(!q)return;const pre=B.pre??.6,bx=lp(B.x0,B.x1,S01(t,B.ts,B.D)),src=bouche(q);oeil(c,q,.9);if(t>=B.ts-pre&&t<B.ts)faisceau(c,src,B.x0,false,S01(t,B.ts-pre,.2));if(t>=B.ts&&t<B.ts+B.D)faisceau(c,src,bx,true,1)};
+const balaiS=(c,t,last,B)=>{const nm=B.side?'epR':'epL',q=last[nm];if(!q)return;const pre=B.pre??.6,bx=lp(B.x0,B.x1,S01(t,B.ts,B.D)),src=bouche(q);if(t>=B.ts-pre&&t<B.ts+B.D+.2)oeil(c,q,.9);if(t>=B.ts-pre&&t<B.ts)faisceau(c,src,B.x0,false,S01(t,B.ts-pre,.2));if(t>=B.ts&&t<B.ts+B.D)faisceau(c,src,bx,true,1)};
 /* signature : l'éclair part du gouffre (crépitement, puis trait) */
 function signature(c,t,t0,ti){if(t>t0&&t<ti-.15)gl(c,MED.x,MED.y-27,30+30*S01(t,t0,Math.max(.1,ti-.15-t0)),'190,250,255',.9);if(t>ti-.15&&t<ti+.12)bolt(c,[MED.x,MED.y-27],[IMP.x,IMP.y],4,1,5)}
 
@@ -164,10 +164,10 @@ function planche(c,x,y,a,L){NV.planche(c,x,y,a,L)}
 function gueule(c,t,r,a,jour){if(a<=0||r<3)return;SF.gouffre(c,t,r,a,IM_(),jour)}
 /* le Gouffre, phase d'aspiration (temps de scène de la maquette : ouverture .4, aspiration de 1,4 à 4,92, cloches avalées à 2,5 / 3,5 / 4,75, la gueule claque à 5) */
 const GOUFFRE_B=[[1.5,2.5,110,90,1.9],[2.5,3.5,430,385,1.9],[3.4,4.75,925,345,4.2]];
-function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,.24)),asp=S01(t,1.5,.5)*(1-S01(t,4.92,.09)),R_=34+104*ouv;
+function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-eio(S01(t,4.94,.34))),asp=S01(t,1.5,.5)*(1-S01(t,4.92,.09)),R_=34+104*ouv;
  if(ouv>0)for(let i=0;i<10;i++){const sg=i<5?-1:1,j=i%5,an=-1.15+j*.55,L_=(240+(j%2)*40)*ouv,bx=M_[0]+sg*R_*.7,by=M_[1]+30+j*14,onde=Math.sin(rt_*4+i)*26;
   tentacule(c,[bx,by],[bx+sg*L_*.45,by+Math.sin(an)*L_*.3+onde],[bx+sg*L_*.8,by+Math.sin(an)*L_*.9-onde],[bx+sg*L_,by+Math.sin(an)*L_+onde],20-j*1.5,S01(ouv,.03,.09))}
- gueule(c,rt_,R_,ouv>.14?Math.max(.85,ouv):0);
+ if(t<5)gueule(c,rt_,R_,t>4.9?S01(ouv,.02,.3):ouv>.14?Math.max(.85,ouv):0);
  const sp=(u,r0,a0)=>{const r=r0*Math.pow(1-u,1.35),a=a0+u*u*3.4;return[M_[0]+Math.cos(a)*r,M_[1]+Math.sin(a)*r*.78]};
  if(asp>0){for(let i=0;i<46;i++){const u=(rt_*(.55+R01(i,1)*.5)+R01(i,2))%1,r0=300+R01(i,3)*520,a0=R01(i,4)*TAU,p=[0,1,2,3].map(j=>sp(Math.max(0,u-j*.022),r0,a0));NV.souffle(c,p,`rgba(${i%5?'120,226,214':'236,255,250'},${asp*Math.min(1,u*2.5)*.75})`,(1-u)*(i%7?3:7.5)+.8);}
   for(let i=0;i<8;i++){const u=(rt_*.42+i/8)%1,[x,y]=sp(u,560,1.4+R01(i,6)*2.6);c.save();c.globalAlpha=asp*Math.min(1,u*4);planche(c,x,y,rt_*4+i,95*(1-u*.8));c.restore()}
@@ -175,16 +175,13 @@ function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-S01(t,4.92,.2
    c.strokeStyle=`rgba(214,255,244,${asp*Math.min(1,u*3)*(1-u)*.85})`;c.lineWidth=i<11?1.8:2.4;c.beginPath();c.moveTo(x+sd*l,y);c.lineTo(x,y);c.stroke()}
   for(let i=0;i<24;i++){const u=(rt_*1.1+R01(i,8))%1,x=lp(LAMP.x,M_[0],u*u),y=lp(LAMP.y,M_[1],u)+Math.sin(u*9+i)*22*(1-u);gl(c,x,y,14*(1-u)+4,'255,214,120',asp*(1-u*.6))}}   // la lumière du Veilleur est tirée vers elle
  GOUFFRE_B.forEach(([a,b,x0,y0,tl],i)=>{const k=cl((t-a)/(b-a));if(t<b){const q=k*k,tr=S01(t,a-.45,.45)*(1-k),an=Math.sin(rt_*30)*.18*tr+q*(i%2?-5:5),x=lp(x0,M_[0],q),y=lp(y0,M_[1],q)-Math.sin(Math.PI*q)*(i===1?110:i?90:-40),sz=tl*lp(1,.3,q*q);
-   gl(c,x,y,34*sz,'255,214,140',.4*S01(t,.2,.5));bronze(c,x,y,sz,an,S01(t,.2,.5))}
-  const e=t-b;if(e>0&&e<.35){gl(c,...M_,120+40*tl,'255,226,170',1-e/.35);ring(c,...M_,R_*(1-e*1.8),R_*(1-e*1.8),`rgba(255,240,200,${1-e/.35})`,9)}});
- const cl_=t-5.0;if(cl_>0&&cl_<.5)ring(c,...M_,34+cl_*260,34+cl_*220,`rgba(214,255,244,${1-cl_*2})`,8)}
+   RPR.cloche(c,i,t,{x,y,sz,an,k,a,x0,y0,tl},G,bronze)}
+  const e=t-b;if(e>0&&e<.35)RPR.avale(c,M_,R_,e,tl,NV.lueur)});
+ const cl_=t-5.0;if(cl_>0)RPR.clape(c,M_,G,cl_)}
 /* le Gouffre, une cloche recrachée : déjà avalée pendant l'aspiration, elle remonte du fond de la gueule (tl - av .. tl, sans être réaspirée), la gueule s'ouvre, elle est crachée (tl .. ti) ;
    i = rang, big = la dernière (la plus grosse) */
-function crache(c,t,tl,ti,av,i,big,rt_){let CR=null;const M_=IM_(),taille=big?5.2:1.9,monte=(t-(tl-av))/av,vol=(t-tl)/Math.max(.1,ti-tl);
- if(monte>0&&vol<0){const k=eio(cl(monte)),sz=taille*(big?.55:.9)*lp(.25,1,k),tr=Math.sin(rt_*40)*2*k;CR={k,sz,tr}}
- const ouvre=S01(t,tl-av,av*.7)*(1-S01(t,tl+.15,.2));if(ouvre>0)gueule(c,rt_,30+(big?84:58)*ouvre,ouvre,CR?S01(CR.k,.1,.8):1-S01(vol,0,.25));
- /* l'eau du fond s'éclaire derrière la cloche qui remonte : la lumière grandit dans la gueule jusqu'au crachat */
- if(CR){const{k,sz,tr}=CR;bronze(c,M_[0]+tr,M_[1]+lp(10,4,k),sz,Math.sin(rt_*8)*.2,lp(.35,1,k*1.5),k*1.4)}
+function crache(c,t,tl,ti,av,i,big,rt_){const M_=IM_(),taille=big?5.2:1.9,vol=(t-tl)/Math.max(.1,ti-tl);
+ RPR.crach(c,NV,t,rt_);   // la gueule et la cloche derrière les crocs : RPR.bouche (40-fond-cloches.js)
  if(vol>=0&&vol<1){const k=cl(vol),x=lp(M_[0],IMP.x,k),y=lp(M_[1],IMP.y,k*k)-Math.sin(Math.PI*k)*60,sz=lp(taille*.7,taille,k)*(big?.6:1);
   NV.bave(c,u=>[lp(M_[0],IMP.x,u),lp(M_[1],IMP.y,u*u)-Math.sin(Math.PI*u)*60],k,13*sz);bronze(c,x,y,sz,k*(big?2.2:7),1,1,Math.atan2(2*k*(IMP.y-M_[1])-Math.PI*Math.cos(Math.PI*k)*60,IMP.x-M_[0]))}
  const e=(t-ti)/.6;if(e>0&&e<1){sparks(c,IMP.x,IMP.y,e,big?40:18,big?330:120,'#eafff8',3);ring(c,HXM(),G+4,e*(big?760:200),e*(big?150:44),`rgba(190,250,236,${1-e})`,(big?14:7)*(1-e)+1)}}

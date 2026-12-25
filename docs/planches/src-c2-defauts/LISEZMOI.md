@@ -1,5 +1,7 @@
 # C2, défauts visibles : planche avant / après
 
+**Codé dans le jeu le 25 décembre 2026** (`RPR`, fichiers `15-eau.js` et `40-*.js` du C2). `../c2-defauts.html` reste la référence ; ne pas relancer `build.js` : `accroches.js` vise l'ancien code.
+
 Lot de la relecture du 25 décembre 2026 (7 défauts « Il le verra »), plus le retour de Kevin sur le Phare rebâti. `node build.js` refait `../c2-defauts.html` : c'est le vrai jeu, rejoué, avec les reprises branchées par `accroches.js` (`D2.on` faux = jeu d'aujourd'hui). Aucun fichier du jeu n'est modifié. Timings inchangés.
 
 | Scène | Dessin | À coder dans |

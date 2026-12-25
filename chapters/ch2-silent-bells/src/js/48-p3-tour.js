@@ -65,7 +65,7 @@ function vifTete(c,q,th,t,feu){c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.
 /* les griffes : les six colonnes de la lanterne se prolongent jusqu'à la cloche et se referment sur sa lèvre. Cloche tombée : elles restent ouvertes, tordues */
 function griffes(c,g,q,th){const S_=g.sx,ici=q&&Math.abs(q.x-g.x)<22&&g.y-q.y<92&&g.y-q.y>50,ca=Math.cos(q?q.r||0:0),sa=Math.sin(q?q.r||0:0),W=(x,y)=>[q.x+(x*ca-y*sa)*q.sx,q.y+(x*sa+y*ca)*q.sy];c.lineCap='round';c.lineJoin='round';
   for(let i=0;i<6;i++){const a=th+PI/6+i*PI/3,z=Math.cos(a),s=Math.sin(a);if(z<.06)continue;const A=[g.x+45*S_*s,g.y-(38-5*z)*S_],w=3.4+3.4*z;let M,B,C;
-    if(ici){B=W(61*s,30+NV.ET*61*z+3);C=W(54*s,30+NV.ET*54*z-11);M=[Math.max(-1,Math.min(1,s*1.2))*8+(A[0]+B[0])/2,(A[1]+B[1])/2+1]}else{B=[A[0]+20*s*S_,A[1]-20];C=[B[0]+(9+i%3*3)*s,B[1]-13];M=[A[0]+14*s,A[1]-8]}
+    if(ici){B=W(61*s,30+NV.ET*61*z+3);C=W(54*s,30+NV.ET*54*z-11);M=[Math.max(-1,Math.min(1,s*1.2))*8+(A[0]+B[0])/2,(A[1]+B[1])/2+1]}else{B=[A[0]+20*s*S_,A[1]-20];[B,C]=RPR.casse(A,B,C,i,s);M=[A[0]+5*s,A[1]-5]}
     const tr=()=>{c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...M,...B);c.lineTo(...C)};tr();c.strokeStyle=FER.encre;c.lineWidth=w+2.2;c.stroke();c.strokeStyle=s>.3?FER.ombre:FER.base;c.lineWidth=w;c.stroke();c.save();c.translate(-w*.22,-.3);tr();c.strokeStyle=s>.3?FER.clair:FER.vif;c.lineWidth=w*.28;c.stroke();c.restore();
     ANCIEN.o.rivet(c,C[0],C[1],w*.52);ANCIEN.o.rivet(c,A[0],A[1],w*.5)}}
 /* la petite lanterne pend à une potence rivée sur la galerie, plus jamais dans le vide quand les lampes tournent */
@@ -111,7 +111,7 @@ function remet(c,t,u,k,z){if(u<DB.bras||u>DB.fin)return;const E=u<DB.prise?eio(c
   for(let i=0;i<m;i++){const p=at(E*i/(m-1));RP[i*2]=p[0];RP[i*2+1]=p[1]}const x=RP[m*2-2],y=RP[m*2-1],an=Math.atan2(y-RP[m*2-3],x-RP[m*2-4]),b=NV.pousse(x,y,an,34*E+10,n-m+1,v=>2.2+3.2*v*E+.3*Math.sin(t*8));for(let i=1;i<=n-m;i++){RP[(m-1+i)*2]=b[i*2];RP[(m-1+i)*2+1]=b[i*2+1]}
   NV.tentacule(c,RP,n,z==='haut'?17:21,3,{v:-1,pw:1.5,rond:1,ep:v=>1-.10*ten*Math.sin(PI*v)})}
 /* V = {pose, LQ, s, t, corps, assise, voile, nuit, bas, sansBras} */
-NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);let dx=(pose.cage?pose.cage.x:TX)-TX;const th=LQ.th+NV.spin;
+NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.thT=LQ.th+NV.spin;let dx=(pose.cage?pose.cage.x:TX)-TX;const th=LQ.th+NV.spin;
   /* il se dresse (dernier assaut) : les étages se déploient comme une longue-vue, le cœur de lumière paraît entre eux */
   const lv=.24*NV.leve;if(lv){for(const n in pose)if(!FIXE.has(n)){const h=G-pose[n].y;pose[n].y-=h*lv*(n==='brasLH'||n==='brasRH'?.45:1)}for(let i=0;i<2;i++)LQ[i].y-=284*lv}
   /* coup reçu : rien ne bascule. Le socle, les pieds, l'ancre, les chaînes et le tissu tiennent ; les anneaux tintent l'un après l'autre, les étages se tordent d'un cran et reviennent, les lampes balancent au bout de leur bras, la cloche oscille dans ses griffes */
@@ -121,7 +121,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);let dx=(pose.
   /* un morceau se déboîte : celui que le contre a frappé ; sans contre, chacun son tour */
   if(S.bossFlash!==dbT){dbT=S.bossFlash;dbN++;dbZ=zoneDe(s)||ZO[dbN%3]}let zq=dbZ;if(zq==='haut'&&!(pose.tete&&Math.abs(pose.tete.x-TX)<60))zq='bas';const kd=cu<DB.fin?deboite(cu):0;if(kd){deplace(pose,LQ,kd,MORC[zq]);if(pose.cage)dx=pose.cage.x-TX}
   PHG.tour(c,s,pose,LQ);PHC.tour(c,s,pose,LQ);const cf=cu>=0&&cu<.9?1-S01(cu,.25,.65):0;NV.flash=!PHC.joue()&&cu>=0&&cu<.16?1-cu/.16:0;
-  for(let i=0;i<2;i++){const q=LQ[i],bl=on(.02+.05*i,2.7,11+i*2)*(i?-1:1);q.r+=.20*bl;q.y+=5*bl;q.bat=cu>=0&&cu<2?-.7*on(.08,2.2,9+i):0;q.ouv=NV.lampeOuv(s,t,i);if(cf>0)q.ouv*=1-.85*cf;q.feu=s.eteinte&&s.eteinte(t,i)?0:1}
+  for(let i=0;i<2;i++){const q=LQ[i],bl=on(.02+.05*i,2.7,11+i*2)*(i?-1:1);q.r+=.20*bl;q.y+=5*bl;q.bat=cu>=0&&cu<2?-.7*on(.08,2.2,9+i):0;q.ouv=NV.lampeOuv(s,t,i);if(cf>0)q.ouv*=1-.85*cf;q.feu=s.eteinte&&s.eteinte(t,i)?0:RPR.allum('lampe')}
   amarres(c);
   const axe=(q)=>{const yb=(pose.cage?pose.cage.y:G-286)+38+8*q.z,xa=TX+dx+(q.z<0?33:42)*Math.sin(q.al),r=q.r,my=(27-60*((q.sx+q.sy)/2)*(.42+.58*Math.abs(Math.sin(q.al))))*1,xb=q.x-Math.sin(r)*my*.86,ybb=q.y+Math.cos(r)*my*.86;return[xa,yb-26,xb,ybb]},cons=(q)=>{const a=axe(q);NV.etreinte(c,q,...a,0);NV.console_(c,...a,q.z);NV.etreinte(c,q,...a,1)};
   const lam=(q,i)=>{NV.lampe(c,q,q.ouv,q.feu*(1-bas*.5));/* la bouche reste devant le bras */const av=Math.cos(q.al)>=-.12;c.save();if(av){const s=(q.sx+q.sy)/2,y=27*q.sy,R=38.5*s;c.beginPath();c.rect(q.x-300,q.y-300,600,600);c.ellipse(q.x-y*Math.sin(q.r),q.y+y*Math.cos(q.r),R,R*(.26+.6*Math.abs(Math.cos(q.al))),q.r,0,TAU);c.clip('evenodd')}NV.etreinte(c,q,...axe(q),2);c.restore()};
@@ -137,7 +137,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);let dx=(pose.
   
   NV.lot('socle',c,[...NV.clePose(pose,['piedR','t0']),lv*300,hausse?1:0],TX-160,G-290,350,330,c=>{mt(c,pose,'piedR','pied');
   if(lv){c.save();c.translate(0,G);c.scale(1,1+lv);c.translate(0,-G)}if(hausse){c.save();c.beginPath();c.rect(TX-90,G-218,180,240);c.clip()}fut(c);if(hausse)c.restore();if(lv)c.restore();mt(c,pose,'t0','t0f')});etages('bas',['t1','rL0','rL1'],G-160,120);
-  const et=(n)=>{if(pose[n])vifEtage(c,pose[n],n,t,lum)},an=(n,k)=>{const q=pose[n];if(!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx*.5,q.sy*1.25);rivets(c,0,60,-.12,14,ROT[k](t)*1.5+1,2.7);c.restore()};
+  const et=(n)=>{if(pose[n])vifEtage(c,pose[n],n,t,lum*RPR.allum(n))},an=(n,k)=>{const q=pose[n];if(!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx*.5,q.sy*1.25);rivets(c,0,60,-.12,14,ROT[k](t)*1.5+1,2.7);c.restore()};
   et('t0');an('rL0','t1');an('rL1','t0');brasDroit(c,t);etages('mi',['t1','t2','rL2','rR0'],G-250,190);et('t1');an('rL2','t2');an('rR0','t1');c.save();c.translate(suit*1.07,suit*-.5);if(!PHC.gauche(c,t,s,V)&&!PHG.gauche(c,t))NV.brasGauche(c,t,s,V);c.restore();etages('hauts',['t2','rR1','rR2'],G-310,190);et('t2');an('rR1','t0');an('rR2','t2');
   PHG.monte(c,LQ);helice(c,t,true,dx);
   /* les deux bras serrent la tour : épaule boulonnée sur la fonte ; la main gauche tient le harpon, la droite s'appuie au quai */
@@ -148,7 +148,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);let dx=(pose.
   /* la lanterne du sommet : verre, la Sans-Fond dedans, colonnes qui tournent */
   if(pose.cage){const q=pose.cage;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx,q.sy);{const b=NV.piece('cageFond');c.drawImage(b.img,b.ox,b.oy,b.w,b.h)}NV.colonnes(c,th,false);c.save();c.beginPath();c.rect(-41,-40,82,78);c.clip();NV.cale('cage',c,-41,-40,82,78,V.corps,s.riposte||(gt-S.bossFlash<1)||s.gueule?null:'r');c.restore();
     c.save();c.beginPath();c.rect(-40,-37,80,72);c.clip();c.globalAlpha=.16;c.fillStyle='#eafeff';const g=((th*20+t*7)%150+150)%150-75;for(const[o,w]of[[0,9],[14,3]]){c.beginPath();c.moveTo(g+o,40);c.lineTo(g+o+w,40);c.lineTo(g+o+w+26,-40);c.lineTo(g+o+26,-40);c.fill()}c.restore();
-    c.globalAlpha=1;{const z=NV.piece('roue');c.save();c.beginPath();c.rect(-41,-38,82,76);c.clip();for(const[x,y,k,d]of[[-27,22,.86,1],[26,25,.78,-1.1]]){lueur(c,x,y,38,'190,248,255',1);c.save();c.translate(x,y);c.rotate(ROT.t1(t)*d*1.4+x);c.scale(k,k);c.drawImage(z.img,z.ox,z.oy,z.w,z.h);c.restore()}c.restore()}NV.socleCage(c);NV.colonnes(c,th,true);NV.corniche(c);c.restore()}
+    c.globalAlpha=1;{const z=NV.piece('roue');c.save();c.beginPath();c.rect(-41,-38,82,76);c.clip();for(const[x,y,k,d]of[[-27,22,.86,1],[26,25,.78,-1.1]]){lueur(c,x,y,38,'190,248,255',RPR.allum('cage'));c.save();c.translate(x,y);c.rotate(ROT.t1(t)*d*1.4+x);c.scale(k,k);c.drawImage(z.img,z.ox,z.oy,z.w,z.h);c.restore()}c.restore()}NV.socleCage(c);NV.colonnes(c,th,true);NV.corniche(c);c.restore()}
   if(pose.tete){mt(c,pose,'tete');vifTete(c,pose.tete,th,t,s.ripSp&&OU[s.ripSp]==='haut'&&s.riposte?S01(t,s.riposte-.5,.4)*(1-S01(t,s.riposte+.1,.5)):0);const q=pose.tete;lueur(c,q.x-Math.sin(q.r||0)*34,q.y+Math.cos(q.r||0)*34,46,'255,190,104',.32*(1-nuit))}
   if(pose.cage)griffes(c,pose.cage,pose.tete,th);
   if(zq==='haut'&&pose.cage&&cu<DB.fin){/* il sort de derrière la lanterne, passe devant la cloche */const g=pose.cage;c.save();c.beginPath();c.rect(0,-300,1400,1300);c.rect(g.x-47*g.sx,g.y-44*g.sy,94*g.sx,90*g.sy);c.clip('evenodd');remet(c,t,cu,kd,zq);c.restore()}
@@ -159,10 +159,13 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);let dx=(pose.
   for(let i=0;i<2;i++)if(LQ[i].z>=-.08){duo(LQ[i],i)}
   ceinture(c,pose.ancre);
   if(nuit>0)V.voile(nuit);
-  for(let i=0;i<2;i++){const q=LQ[i];if(q.z>=-.12&&q.feu){const m=V.bouche(q);if(!i)NV.bouche0=m;lueur(c,m[0],m[1],34+34*q.ouv,'150,244,255',(.3+.35*q.ouv)*(1-bas*.6))}}
-  lueur(c,TX+dx,G-282*(1+lv),96,CY,.22*lum);
+  for(let i=0;i<2;i++){const q=LQ[i];if(q.z>=-.12&&q.feu){const m=V.bouche(q);if(!i)NV.bouche0=m;lueur(c,m[0],m[1],34+34*q.ouv,'150,244,255',(.3+.35*q.ouv)*(1-bas*.6)*RPR.allum('lampe'))}}
+  lueur(c,TX+dx,G-282*(1+lv),96,CY,.22*lum*RPR.allum('cage'));
   if(NV.flash>0)for(const n of['ancre','piedL','brasLH','brasLB','harpon','t0','t1','t2','brasRH','poing','cage','tete'])if(pose[n])NV.blanc(c,n==='piedL'?'pied':n==='cage'?'cageFace':/^t\d/.test(n)?n+'f':n,pose[n],.42*NV.flash);NV.flash=0};
 /* contre de l'anneau, voir sorts.js */NV.ROT=ROT;NV.lambeau=lambeau;
+/* ce que le combat dessine sur chaque pièce, prêté aux cinématiques (40-phare-matiere.js) */
+{const K_={TX,G,ROT,vifEtage,vifTete,plateau,griffes,crochet,rivets,fut,clouP:(c,n)=>{const b=clou();for(const[x,y]of CL[n])c.drawImage(b.e,TX+x+b.ox,G+y+b.oy,b.w,b.h)}};NV.vifP=(c,p,q)=>RPR.matP(K_,NV,c,p,q);NV.futP=(c,n,q)=>RPR.fut(K_,c,n,q);NV.consP=(c,d)=>RPR.consP(NV,c,d);NV.griffP=(c,g,q)=>griffes(c,g,q,NV.thT||0);NV.rouesP=(c,p,q)=>RPR.rouesP(K_,NV,c,p,q)}
+
 /* forme II : la chaîne s'arrête à la jambe (l'ancre vole avec la ronde) */
 NV.ceinture2=c=>{ceinture(c,null);chaine(c,[[689,G-19],[740,G-2],[790,G-6],[828,G-30]],10,7)};NV.NB=NB;
 /* l'épave de l'Ancien, telle que la fin de la phase II la laisse ; puis chaque pièce part de la place qu'elle y occupe (repère du Phare) */

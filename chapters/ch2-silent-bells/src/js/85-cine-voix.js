@@ -9,9 +9,7 @@ function shard(si){const c=S.cine;if(!c||S.phase!==2)return null;const t=gt-c.t0
   if(c.k==='in')return EV.eclaire(si,t);
   const o=CINE_V.die.order.indexOf(si),m=sg(t,MV.PRE+MV.VZ.miroirs[0]+(o<0?si:o)*MV.VZ.miroirs[1],CINE_V.die.d);return{on:1-m,off:m}}
 /* laid inside bg2 on a mirror already translated / rotated to its centre (size s) */
-function shardLit(s,st){const c=ctx,on=st.on,off=st.off;if(st.u!=null)EV.passante(s,st);
-  if(on>0){gl(c,0,0,s*1.8,'166,227,204',.28*on);c.save();c.globalAlpha*=on*(1-off);c.fillStyle='rgba(214,250,238,.55)';c.fill(P2(`M0 ${-s}L${s*.5} ${-s*.1}L0 ${s*.1}Z`));c.strokeStyle='#e4fff4';c.lineWidth=1.4;c.stroke(P2(`M${-s*.46} ${s*.18}L0 ${-s}L${s*.5} ${-s*.1}`));c.restore()}
-  if(off>0&&off<1)gl(c,0,0,s*4*(1-off)+4,'235,255,250',.9*(1-off))}
+function shardLit(s,st){const c=ctx,on=st.on,off=st.off;if(st.u!=null)EV.passante(s,st);RPR.lanterne(s,on,off,gl)}
 /* ---- the water shows the keeper late (entry, defeat): a clean copy of the hall behind the Voice + the keeper and her / his lantern, reflected in place of the Voice ---- */
 const BAND=288,SRC=220,LAG_A=.95;   // LAG_A: opacity of the late reflection (the maquette's water: .62 -> .95)
 let snap=null,keep=null;

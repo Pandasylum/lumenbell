@@ -119,7 +119,7 @@ const BL=NV.reserve(new Map());NV.blanc=(c,n,q,a)=>{const b=NV.piece(n);if(!b)re
 Object.assign(NV,{TIER,rayon,lampe,console_,colonnes,socleCage,corniche,creux,LUM,LUV,CY,PT,ET});
 /* mettre : la pièce neuve à la place de l'ancienne ; les lampes sont vivantes */
 const FEU={};NV.allume=(n,k)=>{const f=FEU[n]||(FEU[n]={k:0,t:0});f.k=Math.max(k,f.k*Math.exp(-Math.max(0,rt-f.t)*7));f.t=rt};const feuDe=n=>{const f=FEU[n];return f?cl(f.k*Math.exp(-Math.max(0,rt-f.t)*7)):0};
-NV.mettre=(c,p,q)=>{NV.vive();const n=p.nom;q.nom=n;if(n==='yL'||n==='yR'){const d=n==='yL'?-1:1;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(Math.abs(q.sx),q.sy);console_(c,-d*34,2,d*34,2,0);c.restore();return true}
+NV.mettre=(c,p,q)=>{NV.vive();const n=p.nom;q.nom=n;if(n==='yL'||n==='yR'){const d=n==='yL'?-1:1;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(Math.abs(q.sx),q.sy);NV.consP(c,d);c.restore();return true}
   if(n==='epL'||n==='epR'){const o=c.globalAlpha;if(q.a!=null)c.globalAlpha*=q.a;lampe(c,q.al!=null?q:{...q,al:n==='epL'?-PI/2:PI/2},q.ouv??(.22+.74*feuDe(n)),q.feu??feuDe(n));c.globalAlpha=o;return true}
-  const b=NV.piece(n);if(!b)return false;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx??q.s??1,q.sy??q.s??1);if(q.a!=null)c.globalAlpha*=q.a;c.drawImage(b.img,b.ox,b.oy,b.w,b.h);c.restore();if(NV.flash2>0)NV.blanc(c,n,q,.55*NV.flash2);return true};
+  const b=NV.piece(n);if(!b)return false;NV.rouesP(c,p,q);c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx??q.s??1,q.sy??q.s??1);if(q.a!=null)c.globalAlpha*=q.a;c.drawImage(b.img,b.ox,b.oy,b.w,b.h);c.restore();NV.vifP(c,p,q);if(NV.flash2>0)NV.blanc(c,n,q,.55*NV.flash2);return true};
 })();

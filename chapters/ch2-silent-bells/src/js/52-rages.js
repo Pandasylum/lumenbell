@@ -29,7 +29,7 @@ const RAGE=(()=>{const{TAU,c1,vif,lp,H}=CK,cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);re
   const vise=(i,u)=>{const d=.10+.22*H(i,41);return u<d?0:u<1.35?1-Math.exp(-(u-d)*9)*Math.cos((u-d)*17):1-ez((u-1.35-.3*H(i,42))/.7)};
   const mir=(s)=>[s.x+Math.sin(rt*.4+s.o)*12,s.y+Math.cos(rt*.5+s.o)*8];
   const salle=()=>{const b2=bg2,u=u_();if(u==null||S.phase!==2)return b2();const o=SHARDS.map(s=>({...s}));SHARDS.forEach((s,i)=>{const k=vise(i,u),m=mir(s),an=Math.atan2(HY-20-m[1],HX+10-m[0])+Math.PI/2,a0=s.r+rt*s.v,d=Math.atan2(Math.sin(an-a0),Math.cos(an-a0)),q=u>E2&&u<1.4?Math.sin(u*70+i*2)*.05:0;s.r+=d*k+q*k;s.s=lp(s.s,Math.min(38,s.s*1.4),cl(k))});
-    try{b2();SHARDS.forEach((s,i)=>{const k=cl(vise(i,u));if(k>.02){const m=mir(s);mirAllume(i,{x:m[0],y:m[1]},k*(u>E2?.72:.35))}})}finally{SHARDS.forEach((s,i)=>Object.assign(s,o[i]))}
+    try{SHARDS.forEach((s,i)=>{const k=cl(vise(i,u));if(k>.02)RPR.force(i,k*(u>E2?.72:.35))});b2()}finally{SHARDS.forEach((s,i)=>Object.assign(s,o[i]))}
     /* la salle retient son souffle : elle s'assombrit, puis la verrière prend le violet du cri */
     const n=.42*cle(u,[[0,0],[.3,1],[E2,1],[E2+.12,.35,1],[1.3,.5],[2.1,0]]);src(c=>{c.fillStyle=`rgba(9,3,24,${n})`;c.fillRect(-40,-40,W+80,H_+80)});};
   /* l'eau se creuse sous elle et file vers le Veilleur, en crêtes couchées sur le sol */
