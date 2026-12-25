@@ -1,0 +1,30 @@
+{
+  "id": "ch5-ashen-vigil",
+  "title": "LumenBell · Ashen Vigil",
+  "dist": "build/out/chapters/ch5-ashen-vigil/index.html",
+  "zip": "build/out/ashen-vigil-itch.zip",
+  "sounds": {
+    "ambiance-p1": "phase1",
+    "ambiance-p2": "phase2",
+    "ambiance-p3": "phase3",
+    "bouclier-brise": "commun",
+    "cloche": "commun",
+    "clochette": "commun",
+    "cri": "commun",
+    "cri-rage": "commun",
+    "foudre": {"fichier": "foudre-c1", "groupe": "commun"},
+    "impact": "commun",
+    "lancer": "commun",
+    "musique-intro": {"fichier": "musique-c1-intro", "groupe": "intro"},
+    "musique-menu": {"fichier": "musique-c1-menu", "groupe": "menu"},
+    "musique-outro": {"fichier": "musique-c1-outro", "groupe": "outro"},
+    "musique-p1": {"fichier": "musique-c1-p1", "groupe": "phase1"},
+    "musique-p2": {"fichier": "musique-c1-p2", "groupe": "phase2"},
+    "musique-p3-1": {"fichier": "musique-c1-p3-1", "groupe": "phase3"},
+    "musique-p3-2": {"fichier": "musique-c1-p3-2", "groupe": "phase3"},
+    "musique-p3-3": {"fichier": "musique-c1-p3-3", "groupe": "phase3"},
+    "riposte": "commun",
+    "veilleur-blocage": "commun",
+    "veilleur-touche": "commun"
+  }
+}
