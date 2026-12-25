@@ -18,4 +18,11 @@
 ("jaw,hurt:G.recoil>.3,","jaw,hurt:!CD.on&&G.recoil>.3,"),
 # l'éclair blanc du coup : la pierre frappe sans blanchir tout le corps
 ("flash:Math.max(o.flash||0,u>=0&&u<.06?.55:0)","flash:Math.max(o.flash||0,!CD.on&&u>=0&&u<.06?.55:0)"),
+# le corps casse pour de vrai, au point touché : les crans du jeu, une moitié par coup
+("SP=jeu(n);try{const g=libre","SP=CD.on&&CD.k==='pu'?CD.geant.etat(jeu,n):jeu(n);try{const g=libre"),
+("{const T=BLES.T,G=BLES.G;for(const k in BLES.CRAN)","{const T=S.T||BLES.T,G=BLES.G;for(const k in BLES.CRAN)"),
+("n=BLES.CRAN[k],L=COLOSSE.eclats(n);","n=BLES.CRAN[k],L=(S.sel||(q=>q))(COLOSSE.eclats(n));"),
+("else if(z>=0){c.fillStyle='rgba(8,4,22,.38)'","else if(z>=0&&!(S.trou&&S.trou(x*s,i))){c.fillStyle='rgba(8,4,22,.38)'"),
+("      c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);","      if(S.trou&&z>=0){const h=S.trou(x*s,i);y+=h/s;r+=h*.008}c.translate(x,y);c.rotate(r);c.translate(-C[0],-C[1]);"),
+("  BLES.chute(c,G,{pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},Wd,S,D+20*S,false);","  {const rg_={pt:g.A,hpt:g.T,fa:{W:g.loin},na:{W:g.proche}},ch_=o=>BLES.chute(c,o,rg_,Wd,S,D+20*S,false);if(ge)ge.chutes(cu,ch_,HOLE_X);else ch_(G)}"),
 ]

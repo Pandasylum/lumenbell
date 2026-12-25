@@ -31,4 +31,8 @@
 ("const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);","if(CFK.on)CFK.cloche.liens(c,cu,t,CFK.K);const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);"),
 ("p.enclume=o.enclume;p.dosM=1;","p.enclume=o.enclume;p.dosM=CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76?0:1;"),
 ("back:()=>{\n      GST.ailes","sansMarteau:CFK.on&&CFK.k==='masse'&&CFK.uu>=.62&&CFK.uu<2.76,back:()=>{\n      GST.ailes"),
+# le corps casse pour de vrai sous chaque coup de cloche (casse1 dans contres1.js)
+("return{vif,os,voute,draw,","return{outils:()=>({PLC,ouvreP,arrache,cuit,sans,fente,breche,BASE,SP:()=>SP,CR}),vif,os,voute,draw,"),
+("SP=jeu(n);try{const g=libre","SP=CFK.casse1(jeu(n));try{const g=libre"),
+("SP=jeu(n);try{const q=posture","SP=CFK.casse1(jeu(n));try{const q=posture"),
 ]
