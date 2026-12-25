@@ -56,3 +56,15 @@ Kevin : « Original, avec des éléments, de vrai effet, de vrai dégât visible
 - III, rage 2 de Cendre-Argent, refait : le bras bloque la roue de fer du toit, un rayon casse, tombe avec le jour, fend le heaume et reste planté dans la dalle. La roue ne tourne plus et garde son rayon manquant.
 - À chaque choc, la salle répond : chaînes et corde balancent, la cendre et les éclats tombent des corniches. La cloche et sa corde ne servent jamais d'arme (lore : elle a été tue exprès).
 - Les temps des sorts, les cinématiques validées et la version validée de la phase I ne changent pas.
+
+## Second passage, image par image (25 déc. 2026, 1 h 55 UTC)
+
+Kevin : « Vraiment, essaye d'être parfait, j'en ai marre de vérifier de petit détail ». Les onze contres repris un par un. À juger.
+
+- Bras de lumière : il sort du dos du Veilleur et arrive dans l'axe de l'épaule, d'une seule masse qui s'affine ; il s'efface avant le ruban. Armé, l'esprit tient une hampe droite, l'arme emmanchée dessus.
+- I : le bâton de l'esprit ne passe plus devant son visage ; les flammes suivent la vraie lanterne ; les pans du manteau partent de côté.
+- II : la pointe de la lance disparaît dans la plaie, la main est visible sur la hampe, l'esprit se penche hors de la baie sans être coupé ; plaques d'armure et pierres de la voûte redessinées.
+- III : garde de la grande lame redessinée ; le jour sort par le bord de la roue ; les plaques de l'ultime retombent, rebondissent et restent ; la main du géant n'est plus sur le visage de l'esprit.
+- D'une scène à l'autre : l'ultime de la II arrache la barre du géant et la plante là où la fin la reprend ; le vieil homme est déjà assis comme la fin le montre ; l'acier et le verre tombés restent sur la dalle jusqu'à la fin de la phase (II et III).
+- En Difficile, l'ultime garde ce que la rage 2 a pris : la traîne de la cape (I) ; l'épaule, le bas et le tabard (II). Le heaume de la II tient à la rage 2 et cède à l'ultime.
+- Les temps, les cinématiques et la version validée de la phase I ne changent pas. Pas contrôlé : la fluidité sur téléphone, l'accord avec les sons, la sensation en jouant.
