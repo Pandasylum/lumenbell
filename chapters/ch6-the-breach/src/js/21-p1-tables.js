@@ -5,7 +5,5 @@ const P1T={
   sorts:{encensoir:{poids:'vif'},cle:{poids:'moyen'},etole:{poids:'moyen',tient:1},flammes:{poids:'lourd',tient:1,seul:1},flamme:{poids:'lourd',seul:1},silence:{poids:'moyen'},mesure:{poids:'moyen',dur:1,apres:1}},
   premier:'encensoir',
   combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
-  rages:['rage1','rage2'],fin:'ultime',
-  /* la fin : l'instant du dernier contre où la scène de fin prend la suite */
-  scene:{fin:3.6}};
+  rages:['rage1','rage2'],fin:'ultime'};
 TABLES[1]=P1T;S=Object.assign(neuf('normal',1),{mode:'menu'});

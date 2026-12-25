@@ -47,6 +47,7 @@ js/18-elements.js
 js/18-puissance.js
 js/18-roi-2.js
 js/19-p1-plans.js
+js/19-y-scenes.js
 js/19-z-dessin-ferme.js
 # le jeu
 js/20-combat.js

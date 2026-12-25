@@ -11,7 +11,8 @@ const neufC=T=>({T,p:null,t0:0,file:[],bl:0,av:null,k:null,der:null,n:0,rate:fal
 const PLANS=(()=>{let L=new Map(),pret=0;
   const libere=()=>{L=new Map();pret=0};LB.mem.set('plans6',{uses:['p1','p2','p3'],free:libere});
   const restes=(ph,bl)=>ph===1?[...(bl>0?C6.restes.porte():[]),...(bl>1?C6.restes.gardiens():[])]:[];
-  return{get(ph,id,bl){LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph}const c=ph+id+bl+(id==='rage1'&&S.dk==='easy'?'f':'');let p=L.get(c);
+  const base=ph=>{LB.mem.use('plans6');if(pret!==ph){C6.init(ph);pret=ph}};
+  return{base,get(ph,id,bl){base(ph);const c=ph+id+bl+(id==='rage1'&&S.dk==='easy'?'f':'');let p=L.get(c);
     if(!p){p=C6.PLANS[ph][id](id==='rage1'&&S.dk==='easy');p.restes=[...(p.restes||[]),...restes(ph,bl)];p.cleR=bl?ph+'-'+bl:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
 const hor=()=>gt-S.f.t0;
@@ -74,9 +75,10 @@ function frappe(k){const F=S.f;k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),
   son(k.grand?'foudre':'impact');LB.impact.stop();vies();if(S.bossHp<=0)tombe()}
 function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
 /* le dernier contre finit de se jouer, puis la scène de fin le reprend sur la même image */
-function tombe(){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
+function tombe(){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);lanceScene('fin');LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 /* ---------- une image du combat ---------- */
 function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
+  if(!p)return;
   if(F.id&&p.bond&&hor()>=p.bond[0]&&hor()<p.bond[1])saute(p.bond[1],.5);
   const v=p.nuit0&&!F.rate?p.nuit0(hor()):0;F.nu+=(v-F.nu)*Math.min(1,dt*COMBAT.nuit*2);
   while(F.sons&&F.sons.length&&hor()>=F.sons[0][1]){const s=F.sons.shift();if(!s[3]||F.k)son(s[0],s[2])}

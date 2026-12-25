@@ -42,7 +42,7 @@
       "groupe": "intro"
     },
     "musique-menu": {
-      "fichier": "musique-c1-menu",
+      "fichier": "musique-c6-menu",
       "groupe": "menu"
     },
     "musique-outro": {
@@ -50,24 +50,32 @@
       "groupe": "outro"
     },
     "musique-p1": {
-      "fichier": "musique-c1-p1",
+      "fichier": "musique-c6-p1",
       "groupe": "phase1"
     },
     "musique-p2": {
-      "fichier": "musique-c1-p2",
+      "fichier": "musique-c6-p2-1",
       "groupe": "phase2"
     },
     "musique-p3-1": {
-      "fichier": "musique-c1-p3-1",
+      "fichier": "musique-c6-p3-1",
       "groupe": "phase3"
     },
     "musique-p3-2": {
-      "fichier": "musique-c1-p3-2",
+      "fichier": "musique-c6-p3-2",
       "groupe": "phase3"
     },
     "musique-p3-3": {
-      "fichier": "musique-c1-p3-3",
+      "fichier": "musique-c6-p3-3",
       "groupe": "phase3"
+    },
+    "musique-s-p1in": {
+      "fichier": "musique-c6-s-p1in",
+      "groupe": "phase1"
+    },
+    "musique-s-p1out": {
+      "fichier": "musique-c6-s-p1out",
+      "groupe": "phase1"
     },
     "planches": "phase1",
     "pluie-verre": "phase1",
@@ -82,6 +90,9 @@
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
     "verre-brise-c23": "phase1",
+    "voix-c6-entends": "phase1",
+    "voix-c6-petit": "phase1",
+    "voix-c6-porte": "phase1",
     "yeux": "phase1"
   }
 }

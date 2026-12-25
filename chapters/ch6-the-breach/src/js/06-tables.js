@@ -1,7 +1,7 @@
 /* ---------- tables du chapitre : toutes les durées (secondes) et toutes les places (unités, écran 960 × 540) ---------- */
 /* DEC : les planches ont le Veilleur à x 185 ; tout le tableau est posé DEC plus à droite, pour qu'il soit à HX, comme dans toute la série */
 const DEC=45,HX=230,HY=452,BX=640+DEC;
-const TPS={entree:9.4,debut:1,mort:1.3,ko:2.4};
+const TPS={debut:1,mort:1.3,fondu:.6};
 const CHOC={touche:9,parfait:14,rage:8,baisse:40};   /* secousses de l'écran (unités), puis leur baisse par seconde ; celles des sorts et des contres sont dans leurs plans */
 /* COMBAT : les mêmes règles pour toute phase jouée par 20-combat.js.
    signe : où commence un sort sur l'horloge de son plan (avant, le boss est au repos) ; souffle : d'un sort au suivant dans un combo, après le dernier coup ; lie : fondu d'une pose à l'autre ; reste : les effets du sort d'avant s'éteignent ;
