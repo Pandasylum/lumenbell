@@ -39,7 +39,7 @@ function lueur(c,x,y,r,t,a){if(r<.6)return;c.save();c.globalAlpha*=a==null?1:a;h
    h de 0 (au sol) à 1 (en haut) ; f : 0 une flamme, 1 presque une silhouette ; elle garde son volume : les rubans de derrière sont peints avant, plus sombres */
 const FL=[[0,0],[.2,.34],[.45,.5],[.7,.36],[.88,.16],[1,0]],SI=[[0,0],[.14,.13],[.32,.34],[.5,.68],[.6,.78],[.665,.62],[.71,.4],[.79,.6],[.88,.52],[.955,.22],[1,0]];
 const prof=(T,h)=>{let i=0;while(i<T.length-2&&h>T[i+1][0])i++;const a=T[i],b=T[i+1];return lp(a[1],b[1],ez((h-a[0])/(b[0]-a[0])))};
-const B0=[HX-34,SOL-156],B1=[MX-22,SOL-162],C0=[HX-88,SOL-22],HA_=196,LA=54;
+const B0=[HX-34,SOL-156],B1=[MX-19,SOL-201],C0=[HX-88,SOL-22],HA_=196,LA=54;
 function etat(u){const mo=ez((u-TF.monte)/(TF.forme-TF.monte)),f=ez((u-1.25)/(TF.forme-1.15)),fo=ez((u-TF.tient)/(TF.fond-TF.tient));return{mo,f:f*(1-fo),fo,k:mo*(1-.93*fo)}}
 /* point de la surface à la hauteur h, angle a. En se défaisant, tout est repris par la petite boule : le haut d'abord, la queue en dernier */
 function pt(E,u,h,a,g){const H=HA_*E.mo,w=LA*lp(prof(FL,h),prof(SI,h),E.f)*(.35+.65*E.mo)*(g||1),
