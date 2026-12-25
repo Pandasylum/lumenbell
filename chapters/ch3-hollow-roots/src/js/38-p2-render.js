@@ -1,10 +1,10 @@
 /* ---------- Phase II · La Ramure : dessin de l'agglomérat (le chef hissé sur la masse des égarés), ses sorts, ses contres, l'entrée et la chute.
    Planches validées par Kevin : c3-boss-p2-agglomerat (skin, fusion, ultime) et c3-boss-p2 v2 (sorts, poses, contres). Le chef (34-p2-boss.js), les égarés (24-p1-boss.js),
-   le pinceau des contres (26-fx.js) et le Veilleur (28-p1-render.js) sont ceux du jeu ; la grande foudre est celle de la série (LB.foudre, shared/js/26-foudre.js), teinte ambre.
+   le pinceau des contres (26-fx.js) et le Veilleur (28-p1-render.js) sont ceux du jeu ; ses contres de rage et d'ultime : 29-contres-finaux.js.
    Dessin seul : l'état vient de S (20-p1-logic.js, branche S.ph===2). ---------- */
 const D2=(()=>{
-const {HANDPOS,mound,front,binds,bindPts,tellRoots,spike,ronceJet,ballDraw,orb,chain,bindRoots,flame2,spike2,whip2,leafRain,ecl,armQ,acornQ}=RAM;   /* le dessin : 36-chef-masse.js et 37-chef-sorts.js */
-const GY=474,CXc=712,VX=HXF,VY=HYF,RI=P2.riposte.hit,BIG=P2.big,GF=LB.foudre.make('255,232,170');
+const {HANDPOS,mound,front,binds,bindPts,tellRoots,spike,ronceJet,ballDraw,orb,chain,flame2,spike2,whip2,leafRain,ecl,armQ,acornQ}=RAM;   /* le dessin : 36-chef-masse.js et 37-chef-sorts.js */
+const GY=474,CXc=712,VX=HXF,VY=HYF,RI=P2.riposte.hit,BIG=P2.big;
 const E3=ez,EIO=u=>{u=clp(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2},win=pg;
 const bmp=(d,up,down)=>d<-up?0:d<0?E3((d+up)/up):1-E3(d/down);
 const L2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
@@ -95,14 +95,15 @@ function playPose(t){CTN.g=0;const g=groupAt(t),o={P:Object.assign({},IDLE),fx:{
     else if(g.sp==='etreinte'){CTN.g=1;P=CTN.arme(P,u,g.list.filter(x=>x.g==='tap').map(x=>x.ti-g.st),{lp,PO});}
     else if(g.sp==='glands'){const J=GLD.jerk;let jk=0;g.list.forEach(x=>jk=Math.max(jk,bump(u,x.ti-g.st-J[0],x.ti-g.st-J[1],x.ti-g.st-J[2])));CTN.g=1;P=CTN.jette(P,u,g.list.map(x=>x.ti-g.st),J);}}   /* il secoue violemment la tête : un gland se détache de sa ramure */
   if(S.roar){const ru=t-S.roar.t0,dur=S.roar.t1-S.roar.t0,r=EIO(win(ru,0,.45))*(1-EIO(win(ru,dur-.35,dur)));P=lp(P,PO.roar,r);o.shake=Math.max(o.shake,r*(.6+.4*Math.sin(t*40))*2.6)}
-  const c=S.cnt;if(c){if(c.cn==='rage'||c.cn==='ult'){const bd=t-c.t0;o.hurt=Math.max(...BIG.bind.map(b=>hurtK(bd,b)*.5),c.cn==='ult'?hurtK(bd,BIG.hit):0);   /* rage : la foudre frappe la branche, pas lui ; il plie sous la branche (plus bas) */if(bd>0)o.shake=Math.max(o.shake,...BIG.bind.map(b=>bmp(bd-b,.02,.2)*2.5),bmp(bd-BIG.hit,.02,.8)*9)}
+  const c=S.cnt;if(c){if(c.cn==='rage'||c.cn==='ult'){const bd=t-c.t0;o.hurt=Math.max(...BIG.bind.map(b=>hurtK(bd,b)*.5),c.cn==='ult'?hurtK(bd,BIG.hit):0);   /* rage : le contre frappe la branche, pas lui ; il plie sous la branche (plus bas) */if(bd>0)o.shake=Math.max(o.shake,...BIG.bind.map(b=>bmp(bd-b,.02,.2)*2.5),bmp(bd-BIG.hit,.02,.8)*9)}
     else if(CTR2[c.cn]||c.cn==='boule')P=CTN.chef(P,c.cn,t-c.t0-c.hitAt,{lp,PO,IDLE});   /* contre d'un sort simple : il chancelle sous le coup porté (planche c3-contres) */
     else o.hurt=hurtK(t-c.t0,c.hitAt);
     if(c.cn==='rage'&&c.ser.rage){CTN.g=1;o.hurt=0;P=CTN.foudre2(P,t-c.t0,BIG,P2.branch.whack[c.ser.rage>1?1:0],{lp,PO})}}   /* la branche lui balaie / lui tombe sur la tête */
   o.P=P;return o}
 /* ---------- contres (écran ; ambre du Veilleur, pinceau des contres de la phase I) ---------- */
 let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330],head:[CXc-40,170]};   /* repères du chef à l'écran, relevés à chaque image */
-function ctrDraw(C,L,ch,feet,t){const u=C.u;if(u<0||u>3.4)return;const v=u-RI;
+function ctrDraw(C,L,ch,feet,t){const u=C.u;if(C.kind==='ult'||C.kind==='rage'){CF3.dev(X,L);return}   /* 29-contres-rages.js, 29-contres-ultimes.js */
+  if(u<0||u>3.4)return;const v=u-RI;
   if(C.kind==='onde'){const x0=VX+40,x1=feet[0]-30,f=E3(clp(u/RI,0,1)),xf=lerp(x0,x1,f),fade=1-clp((u-RI)/.7,0,1);
     for(let k=0;k<3;k++){const xx=xf-k*26,r=lerp(70,120,f)-k*12;if(xx<x0||fade<=0)continue;X.save();X.globalAlpha=fade*(1-k*.2);X.translate(xx,VY+4);X.scale(1,1.15);croissant(X,0,-r*.55,0,r,'rgba(255,190,80,.4)',.55);croissant(X,0,-r*.55,0,r*.88,'rgba(255,224,138,.85)',.45);croissant(X,0,-r*.55,0,r*.62,'rgba(255,251,234,.9)',.32);X.restore()}
     if(v>=0){for(let i=0;i<3;i++){const q=(v-i*.12)/.7,r=24+110*E3(clp(q,0,1));LB.fx.onde(X,ch[0],ch[1],r,r,q,11-i*2,OND_A,i*1.9)}petalsFall(X,ch[0],ch[1]-40,v,77,['#ffe08a','#fffbea','#ffae2a'])}}
@@ -115,16 +116,9 @@ function ctrDraw(C,L,ch,feet,t){const u=C.u;if(u<0||u>3.4)return;const v=u-RI;
     X.save();X.globalAlpha=al;const Q=[];for(let j=0;j<=14;j++)Q.push(bz2(T0,[(T0[0]+p[0])/2,Math.max(T0[1],p[1])+(v>=0?30:4)],[p[0],p[1]-r*.6],j/14));chain(X,Q,.7,-u*30);
     ballDraw(p[0],p[1]+r*.3,r,-p[0]/BR*2,t);X.restore();
     if(v>=0){hitStar(X,Hh,v,115);eclats(X,Hh[0],Hh[1],v,26,['#5a3d1c','#2b1e12',AMB[2]],340,53,feet[1]+4);for(let i=0;i<2;i++){const q=(v-i*.1)/.5,r=20+120*E3(clp(q,0,1));LB.fx.onde(X,Hh[0],Hh[1],r,r,q,13-i*4,OND_A,i*2.2)}}}
-  if(C.kind==='ult')GC3.chef.devant(X,u,t,L,CR.head,GY);   /* sa ramure lui tombe dessus (29-contres-rage.js) */
-  else if(C.kind==='rage'){const ult=C.kind==='ult',cxC=CXc,gy=GY,two=!ult&&C.rg>1,p=ult?[cxC,Math.min(ch[1],330)-10]:two?[784,150]:[BRANCH.PIV[0]-6,BRANCH.PIV[1]+4];   /* rage : la foudre fend (rage 1) ou coupe (rage 2) la branche au-dessus de lui */
-    GF.charge(X,u,L,BIG.run);if(u<BIG.hit+.5)bindRoots(cxC,gy,[cxC,300],u,BIG.bind,1-clp((u-BIG.hit-.1)/.4,0,1));
-    if(u<BIG.hit){const q=clp((u-BIG.run+.1)/(BIG.hit-BIG.run+.1),0,1);if(q>0)LB.lanternBeam(X,L,L2(L,p,E3(q)),ult?9:6,1)}
-    GF.apotheose(X,u,BIG.hit,p,gy);GF.foudre(X,u,BIG.hit,p,ult,gy);
-    if(ult&&u>BIG.hit&&u<BIG.hit+.6){const al=1-clp((u-BIG.hit)/.6,0,1);bolt(X,p,[feet[0]-20,gy],79,7,al)}
-    if(!ult){const dh=u-BIG.hit,ws=dh-P2.branch.whack[two?1:0];   /* la cassure : écorce, bois clair, feuilles ; puis le coup de la branche sur sa tête */
-      eclats(X,p[0],p[1],dh,22,['#0a110d','#1b2a22','#8a7f61',AMB[2]],320,57,gy+6);leafRain(X,p[0]-60,p[1],dh,26,5);eclats(X,C.head[0],C.head[1],ws,20,['#2b2014','#3a2b19','#c9bd94',AMB[2]],300,63,gy+6)}}}
+}
 /* ===================== contres des sorts simples (planche c3-contres v3 validée par Kevin, 13 déc. 2026) =====================
-   Aucun ne passe par la foudre ni le tonnerre (réservés aux rages et à l'ultime). Chaque contre reprend la matière du sort que le Veilleur vient de repousser,
+   Chaque contre reprend la matière du sort que le Veilleur vient de repousser,
    la teinte d'ambre à la lanterne et la rend au chef, qui chancelle sous le coup porté commun (LB.impact, shared/js/27-impact.js). La Boule garde son contre.
    u : temps de la planche (P2.ctr), u = t - départ du contre + off ; la lanterne se lève à u = off. mid : avant le Veilleur ; over : après lui. */
 const CT2=P2.ctr,CA2=CT2.off;
@@ -179,7 +173,7 @@ function ctrTime(kind){const K=CTR2[kind];if(!K)return null;return{hit:K.Q.hit-C
 /* le contre simple en cours : {K, u, cf} ou null */
 function ctrNow(t){const cf=S.cfx;if(!cf||S.mode!=='play')return null;const K=CTR2[cf.kind];if(!K)return null;const u=t-cf.t0+CA2;return u<0||u>K.Q.d?null:{K,u,cf}}
 /* ---------- la branche maîtresse (contre de décor, principe du creuset du C1) : son état à l'instant t, d'après les contres de rage (S.brk) et l'ultime ----------
-   rage 1 : la foudre la fend, la partie cassée bascule sur la fourche (lui balaie la tête) et pend ; rage 2 (Difficile) : elle tombe sur lui et reste au sol ;
+   rage 1 : le contre la fend, la partie cassée bascule sur la fourche (lui balaie la tête) et pend ; rage 2 (Difficile) : elle tombe sur lui et reste au sol ;
    Facile et Normal : elle tombe pendant l'ultime, quand la masse se déchire. Elle tombe aussi depuis l'arbre si la rage 1 a été ratée. */
 /* ---------- la ramure du chef, blessée par les contres de rage (planche docs/planches/blessures-rages.html) : rage 1, brisée à mi-longueur ; rage 2 (Difficile) ou ultime, tout ce côté arraché ----------
    Les morceaux partent de la tête, tournent, tombent devant la masse ; le bout s'efface, le merrain reste au sol, à la place où la phase III le retrouve. */
@@ -199,7 +193,7 @@ function branchAt(t,ko){const B=S.brk||{},Q=P2.branch,H=BIG.hit;let st={k:'entie
   BRANCH.set(st);return land}
 /* ---------- rages de la phase II (planche validée c3-rages, 13 déc. 2026 ; docs/decisions/2026-12-13-c3-rages-spectaculaires.md) ----------
    La matière du chef prend la lune : la nuit tombe sur le décor (voile), la masse s'assombrit (dim) ; rage 1 : quatre bras-racines montent devant la lune et s'abattent
-   tour à tour, plantés ils font une cage ; rages 2 et ultime : la ramure du chef couvre la lune (en entier à l'ultime) ; la grande foudre (contre) embrase la cage, brise la
+   tour à tour, plantés ils font une cage ; rages 2 et ultime : la ramure du chef couvre la lune (en entier à l'ultime) ; le grand contre embrase la cage, brise la
    ramure, lève la nuit. Le chef reste assis sur sa masse. Temps : P2.etreinte, P2.glands, P2.finalAt, RGT.v2. Dessin seul. */
 /* rage 1 : la brume qui donne de la profondeur à l'arche (Kevin, 22 déc. 2026 ; planche « arche, essai 2 »). Deux nappes en ellipse, plus denses en bas, sous la tête du chef :
    fond (derrière les bras, sur la foule) et pied (devant le départ des racines). e = [x, y, rayon x, rayon y], a = opacité. */
@@ -323,7 +317,7 @@ function draw(t){
   const land=branchAt(t,ko);
   X.save();if(shake)X.translate(Math.sin(t*71)*shake,Math.cos(t*53)*shake*.6);
   fondFilm(()=>decor(X,W,H,t,BRANCH.broken()?{branch:BRANCH.back}:{}),t);CTN.voile();   /* branche maîtresse cassée : le décor la peint en direct (12-da.js) */
-  rageUnder(t);RAM.armVide(t);   /* rages : le voile, la ramure (au-dessus de la masse) */
+  rageUnder(t);RAM.armVide(t);const F3=ko?null:CF3.f();if(F3)CF3.fond(X);   /* rages : le voile, la ramure (au-dessus de la masse) */
   /* racines qui courent du bâton vers chaque égaré (fusion) */
   if(f&&fu>1&&fu<5.8)RAM.cordes(fu,t,feetY);
   const drawEg=i=>RAM.eg(i,{t,f,fu,arr,gather,split:0,rgm,Bt,eyes,rz:raiseOf(i,t),B0:X.getTransform()}),EGS=RAM.EGT.map((E,i)=>i);
@@ -341,12 +335,12 @@ function draw(t){
   const collar=()=>{if(lift>.2)RAM.collar(clp((lift-.2)/.6,0,1),t,rgm)};
   const AC=play?actors(t):[];for(const a of AC)if(a.der)a.fn();   /* encore derrière le flanc : peints avant la masse */
   let ch;
-  if(ko){const corps=()=>{FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)};FILM&&FILM.seul&&FILM.seul()?FILM.corps(corps):GC3.chef.corps(corps,ku,t)}
+  if(ko){const corps=()=>{FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)};const F=CF3.f();if(FILM&&FILM.seul&&FILM.seul())FILM.corps(corps);else if(ku<CF3_T.ult.chef){if(!GC3.chef.faite)GC3.chef.lune(X,ku,t);F.fond(X,ku);CF3.ens(F,corps)}else{F.sol(X,ku);GC3.chef.corps(corps,ku,t)}}
   else{const corps=()=>{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);
     const vk=TRZ.volK(gather),calme=play&&!Bs&&!ms&&!RAM.EGT.some((E,i)=>raiseOf(i,t)>0);RAM.tasImage(t);
     RAM.tas(0,calme,arr||f,()=>{mound(gather,t,rgm);EGS.forEach(i=>{if(i<7)drawEg(i)});front(gather,t,rgm);RAM.volShade(X,GY,vk)});
     ch=drawChef();
-    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});SORTIE.masse=[bind,rgm,vk];TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()};FILM&&FILM.corps?FILM.corps(corps):corps()}
+    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});SORTIE.masse=[bind,rgm,vk];TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()};FILM&&FILM.corps?FILM.corps(corps):F3?CF3.ens(F3,corps):corps()}
   /* poussière pendant la fusion */
   if(f&&fu>2.2&&fu<5)for(let i=0;i<3;i++)eclats(X,560+i*150,GY,((fu*1.3+i*.27)%.8),8,['#2a1f13','#3a2c1a','#46513c'],150,(fu*1.3|0)+i*5,GY+4,600);
   /* la branche tombée : devant la masse ; à l'atterrissage, éclats d'écorce et de terre */
@@ -380,7 +374,7 @@ function draw(t){
   const L=drawHero(t);
   if(play&&TB.la(gr))TB.dessine(gr,t,CR.top,0);if(play){drawGesture(t)}
   if(ko)ctrDraw({kind:'ult',u:ku,top:CR.top},L,ch,feet,t);
-  else if(S.cfx&&S.mode==='play'&&!CTR2[S.cfx.kind]){const u=t-S.cfx.t0;if(u>=0&&u<=S.cfx.len)ctrDraw({kind:S.cfx.kind,u,top:CR.top,rg:S.cfx.ser.rage,head:CR.head},L,ch,feet,t)}
+  else if(S.cfx&&S.mode==='play'&&!CTR2[S.cfx.kind]){const u=t-S.cfx.t0;if(u>=0&&(S.cfx.kind==='rage'||u<=S.cfx.len))ctrDraw({kind:S.cfx.kind,u,top:CR.top,rg:S.cfx.ser.rage,head:CR.head},L,ch,feet,t)}
   if(CN){const H_=CN.K.hits();CN.K.over(X,CN.u,L,CN.cf);H_.forEach(([h,p,k],j)=>LB.impact.draw(X,CN.u-h,p,k,j));
     }
   X.restore();return L}

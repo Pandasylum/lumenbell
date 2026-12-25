@@ -69,11 +69,12 @@ const BRANCH=(()=>{const COL=()=>DV.pal().fg[0],RIM=a=>DEC.RIM(a),TAU2=Math.PI*2
   function fallP(p,f,a0){const e=f*f,TP=[lp(PIV[0],812,f),lp(PIV[1],490,e)],a=a0+(LIE-a0)*ezc(f*1.2)+(f>.92?Math.sin((f-.92)*60)*.02*(1-f)*12:0),r=rot(p,a,PIV);return[r[0]-PIV[0]+TP[0],r[1]-PIV[1]+TP[1]]}
   const a0=()=>st.a0==null?HANG:st.a0;
   /* le crochet du décor (après le calque fixe) */
-  function back(c){if(st.k==='fendue'){const a=st.a||0;fibres(c,a);outer(c,p=>rot(p,a,PIV));scar(c)}
+  function back(c){if(CF3.bra(c,outer,fibres,false)){scar(c);return}   /* rage 2 du chef : l'esprit la tient (29-contres-rages.js) */
+    if(st.k==='fendue'){const a=st.a||0;fibres(c,a);outer(c,p=>rot(p,a,PIV));scar(c)}
     else if(st.k==='tombe'){if((st.f||0)<.08&&a0()<-1)fibres(c,a0());scar(c)}
     else if(st.k==='sol')scar(c)}
   /* tombée : dessinée par la scène après le boss (devant la masse) */
-  function front(c){if(st.k!=='tombe')return;const f=st.f||0;outer(c,p=>fallP(p,f,a0()),.45,f>.6?'#2a2419':COL())}
+  function front(c){if(CF3.bra(c,outer,fibres,true)||st.k!=='tombe')return;const f=st.f||0;outer(c,p=>fallP(p,f,a0()),.45,f>.6?'#2a2419':COL())}
   /* P3 : couchée au pied du grand arbre, en partie derrière le boss (dessinée après le décor, avant lui) */
   function ground(c){if(st.k!=='sol')return;const f=p=>{const q=rot(p,LIE-.04,PIV);return[q[0]-PIV[0]+958,q[1]-PIV[1]+486]};
     c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(880,490,90,6,0,0,TAU2);c.fill();outer(c,f,.7,'#4d4433')}

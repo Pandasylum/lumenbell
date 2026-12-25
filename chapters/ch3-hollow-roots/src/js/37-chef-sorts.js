@@ -69,11 +69,6 @@
   RAM.chain=(c,Q,al,run)=>{const F=spl(Q,2),n=F.length-1;const tw=s=>F.map((p,i)=>{const a=F[Math.max(0,i-1)],b=F[Math.min(n,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=Math.sin(i*1.15+(run||0))*3.4*s;return[p[0]-dy/l*w,p[1]+dx/l*w]});
     rz(c,tw(1),7.5,6,{back:1,nu:1});rz(c,tw(-1),7.5,6,{nu:1});if(al>.3)for(let i=6;i<n-2;i+=9)sv(c,F.slice(i,i+3),al*.8,1.4)};
 
-  /* ---------- racines d'ambre qui le lient (rages, ultime) ---------- */
-  RAM.bindRoots=(cxC,gy,ch,u,t0s,fade)=>{if(fade<=0)return;const c=X;t0s.forEach((b0,i)=>{const d=u-b0;if(d<0)return;const sd=i%2?1:-1,q=E3(clp(d/.34,0,1)),P=[],N=40;
-      for(let j=0;j<=N;j++){const s=j/N,a=(sd<0?Math.PI:0)+sd*s*Math.PI*2.2,r=lerp(168-i*8,58,Math.pow(s,.8));P.push(s<.14?L2([cxC+sd*(196+i*10),gy+2],[cxC+Math.cos(a)*r,lerp(gy-6,ch[1]-70-i*16,s)+Math.sin(a)*r*.2],s/.14):[cxC+Math.cos(a)*r,lerp(gy-6,ch[1]-70-i*16,s)+Math.sin(a)*r*.2])}
-      const Q=sub(P,q);c.save();c.globalAlpha*=fade;rz(c,Q,0,0,{w:k=>(15-9*k*q)*Math.min(1,(1-k)*7+.2),amb:1,epi:1,pas:5,le:9,nu:1});c.restore();
-      if(d<.45){const b=P[0];hitStar(c,[b[0],b[1]-8],d,60);eclats(c,b[0],b[1]-4,d,12,[AMB[2],AMB[1],BK[2]],260,30+i,gy+4)}})};
   /* flamme de la bougie : langues courbes, quatre tons d'ambre, elle penche avec sa course */
   RAM.flame2=(c,x,y,h,an,al,t)=>{if(h<1||al<=0)return;const T=t==null?S.t0t||gt:t,l=((an==null?-Math.PI/2:an)+Math.PI/2);c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(l);
     for(const [k,col,o] of[[1,'#c9701c',0],[.74,'#ffae2a',.7],[.48,'#ffe08a',1.3],[.24,'#fffbea',2]]){const w=h*.34*k,H=h*(.35+.65*k),s=Math.sin(T*19+o)*w*.5,s2=Math.sin(T*13+o+1)*w*.3;c.fillStyle=col;c.beginPath();c.moveTo(-w*.55,0);c.bezierCurveTo(-w*1.25,-H*.28,-w*.5+s2,-H*.5,s,-H);c.bezierCurveTo(w*.5+s2,-H*.62,w*1.3,-H*.34,w*.55,0);c.quadraticCurveTo(0,w*.55,-w*.55,0);c.fill()}
