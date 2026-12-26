@@ -1,5 +1,5 @@
 /* pose(html, sons) : la page du jeu (site/ch6/index.html) rendue autonome, avec le banc et l'après. Chaque remplacement doit tomber une fois, sinon la planche ne se fait pas. */
-const fs=require('fs'),path=require('path'),ICI=__dirname,R=path.join(ICI,'../../../site/');
+const fs=require('fs'),path=require('path'),ICI=__dirname,R=process.env.SITE||path.join(ICI,'../../../site/');/* SITE : le site/ d'une autre copie du dépôt, finir par / */
 module.exports=()=>{let h=fs.readFileSync(R+'ch6/index.html','utf8');const un=(a,b)=>{const n=h.split(a).length-1;if(n!==1)throw new Error(n+' × '+a.slice(0,90));h=h.split(a).join(b)};
   const G=['commun','phase1'];
   un('<link rel="stylesheet" href="../fonts.css">','<style>'+fs.readFileSync(R+'fonts.css','utf8')+'</style>');
