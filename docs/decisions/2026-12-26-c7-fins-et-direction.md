@@ -32,8 +32,11 @@ Remplace les fins du 25 déc. (`2026-12-25-c7-reponses.md`, `2026-12-25-c7-comba
 2. Porter fait scintiller la lanterne (le trône est détruit avant les huit coups).
 3. Textes et images des fins : à proposer dans un fil Sonnet 5.6, puis validation.
 
-## Encore à trancher par Kevin (rien n'a été inventé)
-4. LORE § 8 : « Héros : devient le Lié principal » ne vaut plus que pour Porter.
-5. Fin « Partager » : garde-t-on les tours gardées qui répondent à la cloche ? Retour au Hub (fiche partie 12) : à reposer pour les trois fins.
-6. Kevin a écrit « P2 : un sort par tour perdue » ; la fiche mettait les attaques des tours perdues dans les parties 1 et 2 (Ancien, Scribe, Désenchaîné, Dragon). À réaligner.
-7. Anglais des trois phrases.
+## Tranché le 26 déc., 6 h 45 UTC
+4. LORE § 8 : « Héros : devient le Lié principal » ne vaut que pour Porter : oui.
+5. Partager : les tours gardées répondent à la cloche : oui, sauf cas précis (ex. la tour II est fêlée, elle ne répond pas comme les autres). Cas à lister au fil des textes.
+6. Retour au Hub (fiche partie 12) : à reposer pour les trois fins : ok.
+7. Attaques des tours perdues : la fiche les mettait en parties 1 et 2 pour ne pas surcharger ; Kevin ne sait pas. Garder la fiche telle quelle jusqu'aux planches.
+
+## Reste à valider
+- Anglais des trois phrases.
