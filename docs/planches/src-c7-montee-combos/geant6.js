@@ -68,3 +68,4 @@ const ferme=t=>[[t,{ouv:0,ete:0}],[t+.6,{...base}]];
 return{dessine,a,base,PO,HAUT,envol,ouvre,perce,ferme,chute,ton:'vent',encaisse:t=>[[t+.1,{...PO.recule,hx:-124,hy:-318,vi:1},'out'],[t+.5,{dx:14,ro:.02,hx:-150,hy:-230,ha:-.1,g:.4,a1:.1,a2:.06,ny:0,q:10,vi:0}]],point:q=>ecr(q,q.R.I.foyer),
  vit:P=>({...P,omb:1-w(P.alt,20,320),emb:Math.max(P.emb,1.33*w(P.alt,150,420))}),
  ouvert(c,s,q){const P=GS.P,k=sm(w(P.ouv,.3,1))*(1-P.ete);if(k<=.02)return;const p=ecr(q,q.R.I.foyer),b=.5+.5*Math.sin(s*6.5);c.save();c.globalCompositeOperation='screen';LB.da.glow(c,p[0]-14,p[1],120,'150,96,255',(.12+.16*b)*k);LB.da.glow(c,p[0],p[1],30+8*b,'222,200,255',(.18+.25*b)*k);c.restore()}}})();
+GS.chute=G6.chute;

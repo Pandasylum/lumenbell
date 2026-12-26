@@ -67,6 +67,24 @@ if N>1:
     js=un(js,"P=SO!=null?G.sor(SO):G.p(g==null?-9:g)","P=SO!=null?G.sor(SO):GS.P&&k===SALLE&&k?GS.P:G.p(g==null?-9:g)")
     # le détail coloré suit la pose : q[4], s'il est donné, le règle seul
     js=un(js,"const D=I.det.map(q=>[q[0],q[1],q[2],(.34+.66*arme)*","const D=I.det.map(q=>[q[0],q[1],q[2],(q[5]!=null?1:.34+.66*arme)*")
+if N>1:
+    # sa chute à lui après le contre (chutes.js, geantN.js), aux temps de la casse commune
+    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
+    js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?cs:null,de:")
+if N>1:
+    # notre esprit : un geste par salle, le choc au même instant (DC). Hache : il bondit et l'abat en retombant ; faux : du ras des dalles vers le haut ; lame : de haut en bas, jusqu'au sol
+    def cles(k,debut,neuf):
+        global js
+        i=js.index(debut);j=js.index('...fin_]',i);js=js[:i]+neuf+js[j:]
+    if N==2:
+        cles(1,"[.42,-18,-126,-1.95,-.16,.7,2,242]","[.36,-10,-84,-1.7,-.2,.7,2,240],[.62,-30,-128,-2.5,-.3,1.4,2.4,268],[.96,24,-142,-1.75,-.06,2.2,2,350],[DC,66,-98,-.36,.34,2.3,-6,392,1],[1.36,60,-66,.3,.42,1.2,2,397],[1.6,58,-66,.34,.4,.9,2,397],")
+        js=un(js,"if(k)ESP.arme(c,u,E);ESP.corps(c,u,E);","const bond=128*Math.sin(Math.PI*Math.pow(w(u,.5,DC),.85));c.save();c.translate(0,-bond);if(k)ESP.arme(c,u,E);ESP.corps(c,u,E);c.restore();")
+        js=un(js,"if(k)ESP.entaille(c,[[b[0]-70,b[1]-[0,46,-40,-4,40,-30][k]],[b[0],b[1]],[b[0]+80,b[1]+[0,60,-60,-22,56,-62][k]]],cs,13);","if(k)ESP.entaille(c,[[b[0]-172,b[1]-120],[b[0]-168,b[1]-30],[b[0]-150,b[1]+70]],cs,13);")
+    if N==3:
+        cles(2,"[.42,-34,-84,-3.5,-.12,.7,2,240]","[.4,-6,-86,.7,-.06,.7,2,240],[.72,-46,-74,2.2,-.24,1,2.4,238],[.98,14,-70,1.35,-.02,1.9,3,322],[DC,64,-104,-.5,.28,2.4,-6,392,1],[1.4,34,-146,-1.7,.04,1.6,-2,397],[1.62,30,-146,-1.78,.02,.9,0,397],")
+    if N==4:
+        cles(3,"[.42,-20,-100,-.42,-.12,.6,1.6,238]","[.42,-18,-124,-1.7,-.14,.6,1.6,238],[.74,-26,-142,-2.1,-.24,1,2.2,226],[.99,34,-140,-1.3,.02,1.9,2,262],[DC,70,-112,-.5,.26,2.4,-6,304,1],[1.36,58,-58,.62,.44,1.4,2,309],[1.62,56,-58,.66,.42,.9,2,309],")
+        js=un(js,"if(k)ESP.entaille(c,[[b[0]-70,b[1]-[0,46,-40,-4,40,-30][k]],[b[0],b[1]],[b[0]+80,b[1]+[0,60,-60,-22,56,-62][k]]],cs,13);","if(k)ESP.entaille(c,[[b[0]-46,b[1]-150],[b[0]-66,b[1]],[b[0]-92,b[1]+170]],cs,13);")
 def bout(t,a,b):i=t.index(a);return t[i:t.index(b,i)]
 CH=lambda c,f:(RD/'chapters'/c/'src/js'/f).read_text(encoding='utf-8')
 PIECES=''  # les pièces du chapitre de chaque géant, lues dans ses sources, jamais recopiées
@@ -75,15 +93,15 @@ if N==2:
     js=un(js,"BLC={niv:()=>0}","OUV2={o:0},BLC={niv:()=>0}");js=un(js,"RPR={cage:()=>0}","RPR={cage:(c,k)=>OUV2.o>.02?(OUV2.barres(c,k),1):0}")
     js=un(js,"{S,ANCIEN,CRANS,","{S,ANCIEN,CRANS,OUV2,");js=un(js,"const n=BLC.niv()>1,H=n?HOLE2:HOLE,k=n?.78:.88;pose(c,CH,-.12-q.ps*TORS,COEUR_V,()=>{","const n=BLC.niv()>1||OUV2.o>.02,H=n?HOLE2:HOLE,k=n?.78:.88;pose(c,CH,-.12-q.ps*TORS,COEUR_V,()=>{c.scale(1+.22*OUV2.o,1+.3*OUV2.o);")
     js=un(js,"const ancien=(g,P,t,u)=>{","const ancien=(g,P,t,u)=>{if(P.combo)return G2.dessine(g,P,t);")
+if N in(2,4):
+    # la vraie vague du Chapitre II : l'Ancien la lâche, le Scribe la recopie à l'encre (vague2.js)
     a=CH('ch2-silent-bells','36-ancien-sorts.js');v=a.index('function vague(');v=a.index('\n  c.restore()}',v)+len('\n  c.restore()}')
     b=CH('ch2-silent-bells','49-sur-dome.js');d=CH('ch2-silent-bells','38-spells.js')
     PIECES="const A2=(()=>{const GY=424,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k;"+a[a.index('const PI='):v]+bout(a,'const GLA=','\nfunction toll')+'\nconst ANCIEN=BOSS.ch2.ANCIEN;'+bout(a,'const NU=','\nconst HUL=')+";return{vague,onde,son,gerbe,ecailles,goutte,croissant,trait,GLA,ROU}})();\n"
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"
+if N==2:
     PIECES+="const B2=(()=>{let ctx=null;"+bout(d,'const CALE_FX=','/* clou forg')+";return{planche:(c,x,y,a,L)=>{ctx=c;plancheCale(x,y,a,L)}}})();\n"
 if N==6:  # le Dragon
-    # sa chute à lui, en attendant la prise commune (contres2.js)
-    js=un(js,"fini=casse(c,O,mort,","fini=(o.casse!=null&&o.chute||casse)(c,O,mort,")
-    js=un(js,"casse:cs>=0?cs:null,de:","chute:G6.chute,casse:cs>=0?cs:null,de:")
     # la pose vient du combo ; son poitrail s'ouvre dans le corps, avant l'aile, la patte et le cou ; la plaie est celle du Chapitre VI
     js=un(js,"const dragon=(g,P,t)=>{","const dragon=(g,P,t)=>{if(P.combo)return G6.dessine(g,P,t);")
     js=un(js,"...{NR,NO,DN}}","...{NR,NO,DN,BL,K6}}")
@@ -105,6 +123,13 @@ if N==3:
     # le premier arbre passe devant les sorts jusqu'à son chapiteau
     js=un(js,"p.moveTo(x-r*1.02,Y(260));p.lineTo(x+r*1.02,Y(260));","p.moveTo(x-r*1.02,Y(372));p.lineTo(x+r*1.02,Y(372));")
     PIECES="const A3=(()=>{const {B3,BN}=BOSS.ch3,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,GYW=ZV,VX=HX,DOME=RD,STX=700;"+'const RGT={'+bout(CH('ch3-hollow-roots','06-tables.js'),'grow:',',')+'};\n'+bout(f,'const LEAF=','\n')+'\n'+bout(f,'const LEAFV=','\n')+'\n'+bout(f,'const IVY=','\n')+'\n'+CH('ch3-hollow-roots','47-p3-sorts.js')+"\nreturn{...SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH:[480,260],STX,STY:474,CX:700,CY:498,bzAt:(a,m,b,u)=>[(1-u)*(1-u)*a[0]+2*u*(1-u)*m[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*u*(1-u)*m[1]+u*u*b[1]]}),LEAF,LEAFV}})();\n"
+if N==4:
+    # la bure se fend au milieu du corps, du col à l'ourlet ; ses pièces d'encre et ses livres viennent de 47-p3-sorts.js
+    js=un(js,"c.drawImage(Q.pele,p[0],p[1],p[2],p[3])}","c.drawImage(Q.pele,p[0],p[1],p[2],p[3])}if(S5.fend)S5.fend(c);")
+    js=un(js,"const scribe=(g,P,t)=>{","const scribe=(g,P,t)=>{if(P.combo)return G4.dessine(g,P,t);")
+    f=CH('ch4-frostbound','47-p3-sorts.js')
+    A4="const A4=(()=>{const FXC=LB.fx,K_=K4.T;"+bout(CH('ch4-frostbound','46-p3-signes.js'),'const GLY=','\n')+'\n'+bout(f,'const S3=','/* ---------- traits')+bout(f,'const glyph=','\n')+'\n'+bout(f,'const morceau=','\n')+'\n'+bout(f,'const pearl=','\n')+'\n'+bout(f,'const gros=','\n')+'\n'+bout(f,'const jawBook=','const skimBook=')+"return{S3,glyph,morceau,pearl,gros,jawBook,quill,K4}})();"
+    js=un(js,"return{scribe,GE3,SC4,S5,shark,finCut}})();",A4+"return{scribe,GE3,SC4,S5,shark,finCut,A4}})();")
 # le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
 def c6(f,neuf):
     q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
@@ -129,18 +154,18 @@ if N>1:
         'eau':((10,40,50),(22,84,98),(47,143,152),(92,184,186),(158,222,216),(228,249,245),(251,255,253)),
         'rouille':((32,18,14),(66,36,26),(112,66,42),(160,102,66),(206,152,108),(238,206,172),(252,240,222)),
         'feuilles':((20,30,12),(42,66,26),(84,122,42),(134,164,66),(184,208,106),(232,246,178),(252,255,236)),
-        'fleurs':((52,24,40),(110,46,78),(178,84,122),(220,132,160),(242,182,196),(252,226,228),(255,250,248)),
+        'fleurs':((48,31,42),(94,60,78),(150,102,118),(196,150,158),(230,198,200),(248,233,230),(255,251,248)),
         'encre':((6,10,30),(12,24,62),(26,50,110),(52,92,164),(110,160,214),(196,226,246),(248,253,255)),
         'pages':((44,66,100),(86,122,162),(136,172,206),(180,208,230),(214,232,244),(240,249,253),(255,255,255)),
         'cendre':((34,30,42),(70,62,78),(112,102,116),(156,146,154),(200,190,192),(236,228,222),(255,252,246)),
         'vent':((22,14,42),(53,33,95),(96,66,160),(142,108,204),(188,160,236),(232,220,255),(253,250,255)),
-        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'255,190,206',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
+        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
     F6=un(F6,"voil6=tn=>VOIL6[tn]||(VOIL6[tn]=LB.voiles((v,a)=>TM(tn,v,a),cale).nuage)","voil6=tn=>{const t=TN,id=tn+t;return VOIL6[id]||(VOIL6[id]=LB.voiles((v,a)=>ton(t,()=>TM(tn,v,a)),cale).nuage)}")
     F6=un(F6,"if(h<3||w<1)return;","if(h<3||w<1||TN!=='feu')return;");F6=un(F6,"if(l<5)return;","if(l<5||TN!=='feu')return;")
     F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")
     jeu1=jeu1.replace('LB.da.glow(','F6.halo(').replace("'#ffd58a'","F6.vif('#ffd58a')").replace("'#ffc27a'","F6.vif('#ffc27a')").replace("'#2c0a18'","F6.sombre('#2c0a18')")
 JEU=F6
-i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js',f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 # le Dragon range ses écailles en deux rangs autour du dôme
 if N==6:js=un(js,"const place=(i,s,a,o)=>{","const place=(i,s,a,o)=>{if(o.place)return o.place(i,s,a,o);")
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
