@@ -7,7 +7,7 @@ const AMB=['#8a4a1e','#d98a34','#ffcf7a','#fff6dc'];
 /* la lanterne se charge : l'or s'enroule jusque dans la flamme, puis part d'un trait. e depuis l'appui, run jusqu'au choc */
 const charge6=(c,e,run,L)=>{if(e<0||e>run+.5)return;const k=S01(e,0,run*.8),z=1-S01(e,run,.4),g=c.globalAlpha;c.save();c.globalCompositeOperation='screen';lueur(c,L[0],L[1],70+110*k,.8*k*z,'255,196,110');c.restore();if(e<run)for(let i=0;i<11;i++){const u=(k*2.1+i/11)%1,r=(1-u)*(190+(i%4)*34)+12,a=i*2.399+u*3.6;c.globalAlpha=g*k*Math.sin(PI*u);LB.fx.virgule(c,L[0],L[1],r,r*.86,a,a+.95,(3+3.2*u)*(i%3?1:1.5),OR3[0],.72);LB.fx.virgule(c,L[0],L[1],r*.985,r*.845,a+.12,a+.85,1.8+1.4*u,OR3[2],.74)}c.globalAlpha=g*z;LB.fx.lames(c,L[0],L[1],8,26+66*k,13,e*.9,3+5*k,OR3);LB.fx.foyer(c,L[0],L[1],6+13*k,e*2,OR3);c.globalAlpha=g};
 /* un rai : large au loin, qui se perd */
-const rai=(c,P,a,l,w0,w1,al,rgb)=>{if(al<=.01)return;const X=P[0]+Math.cos(a)*l,Y=P[1]+Math.sin(a)*l,nx=-Math.sin(a),ny=Math.cos(a),g=c.createLinearGradient(P[0],P[1],X,Y);rgb=rgb||'255,206,120';g.addColorStop(0,`rgba(${rgb},${al})`);g.addColorStop(.55,`rgba(${rgb},${al*.45})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.moveTo(P[0]+nx*w0,P[1]+ny*w0);c.lineTo(X+nx*w1,Y+ny*w1);c.lineTo(X-nx*w1,Y-ny*w1);c.lineTo(P[0]-nx*w0,P[1]-ny*w0);c.fill()};
+const rai=(c,P,a,l,w0,w1,al,rgb)=>K6.faisceau(c,P[0],P[1],a,l,w0,w1,al,rgb||'255,206,120');
 /* l'éclat d'un choc, sans contour : un cœur qui aveugle et des rais inégaux qui se fondent dans l'air. EL6 : l'élément du contre en cours */
 let EL6=null;const TEINTE6={feu:'255,150,62',foudre:'255,228,160',lum:'255,208,122'},rgb6=()=>TEINTE6[EL6]||TEINTE6.lum;
 const lames6=(c,x,y,r0,r1,n,rot,h)=>{if(r1<=r0||h<=0)return;const v=rgb6(),z=cl(h/9);c.save();c.globalCompositeOperation='screen';lueur(c,x,y,r1*1.15,.8*z,v);lueur(c,x,y,r1*.42,z,'255,250,232');for(let i=0;i<n;i++){const a=rot+(i+.75*(H2(i,1801)-.5))/n*TAU,L=r1*(.55+.95*Math.pow(H2(i,1802),1.6));rai(c,[x,y],a,L,h*(.5+.6*H2(i,1803)),h*.16,.92*z,v);if(i%3===0)rai(c,[x,y],a+.03,L*.6,h*.28,1,z,'255,250,232')}c.restore()};
@@ -40,7 +40,7 @@ const LANT={
   if(d<.22)LB.fx.etoile(c,P[0],P[1],150*ez(cl(d/.05))*(1-ez(cl((d-.07)/.15))),9,.4,'#fffaf0',.4);
   gerbe3(c,P,d,957,{r:'verre',n:22,z:5.5,f:1.25,av:.4,vie:9});gerbe3(c,P,d,961,{r:'laiton',n:8,z:6,f:1.05,av:.5,vie:9});gerbe3(c,P,d,965,{r:'fer',n:8,z:6.5,f:1.15,av:.4,vie:9});versNous(c,P,d,969,'laiton',1);
   LB.fx.gerbe(c,P[0],P[1],cl(d/.9),40,330,'#ffd58a',13);
-  /* flammèches qui finissent sur la dalle */for(let i=0;i<9;i++){const f=S01(d,.22+.05*i,.2)*(1-S01(d,1.1+1.2*H2(i,973),.6));if(f>0)langueO(c,P[0]-60+230*H2(i,974),HYm+10+22*H2(i,975),(8+9*H2(i,976))*f,(18+26*H2(i,977))*f,d*10+i*2)}
+  /* flammèches qui finissent sur la dalle */for(let i=0;i<9;i++){const f=S01(d,.22+.05*i,.2)*(1-S01(d,1.1+1.2*H2(i,973),.6));if(f>0){const s=.45+1.1*Math.pow(H2(i,976),1.6);foyer6(c,P[0]-110+330*H2(i,974),HYm+4+38*H2(i,975),12*s*f,38*s*f,d,i+430,5*(H2(i,977)-.3))}}
   if(d<.1){eblouit(c,P,d,.8,.26)}}};
 /* ce que l'ultime laisse sur la porte : les planches écartées et noircies, elle tient toujours */
 /* rien n'est tracé sur le bois : ce sont les vrais joints des planches (decors6.js) qui s'écartent, en fuseau, avec le chant de la planche d'un côté et la lumière de derrière au fond. Ni les pentures de fer, ni la barre, ni l'écusson ne bougent */

@@ -592,3 +592,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre II : plus de bande au bord de l'écran quand ça tremble.
 - 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
 - 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : le feu, la poussière, la lumière et les pierres bougent mieux ; sur téléphone, le Veilleur ne saute plus de côté pendant les grands contres.
