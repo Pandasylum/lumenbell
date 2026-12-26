@@ -27,3 +27,9 @@ Accords cités par le catalogue : métal, 15 h 37 UTC, « effet chaîne, crochet
 
 ## Réglages
 Image de 480 × 216, 2,7 Mo en tout. Une image a changé si trois carrés de 8 × 8 bougent de plus de 6 sur 255 ; à cinq reprises, machine chargée comprise, aucune fausse alerte. Une différence est rejouée avant d'échouer. Le lissage des lettres est imposé au navigateur (`--font-render-hinting=none`) : sans lui, six titres sur 217 images changeaient dans la CI. Une chaîne grossie de 15 % ou une tour élargie de 8 % est vue. Coût : une image de sort ou de scène validée exige un accord à chaque changement voulu, y compris quand un effet commun change partout.
+
+## Tenir et relâcher (ajout du 26 décembre, 16 h 40)
+Kevin, 16 h 20 : « Le fonctionnement tenir et relâcher est bien noté dans le commun ? » Oui pour la règle, les suites et les PV (`docs/GRAMMAIRE-SORTS.md`, `tests/tenirs.js`) ; l'image s'en écarte à 14 endroits, corrigés dans un autre lot. La page de règles et le catalogue disent maintenant les quatre images à voir.
+- `tools/tenirs-images.js` photographie chaque tenir dans tous ses cas ; on regarde à l'œil. Un test qui compte les pixels entrés dans le dôme a été essayé sur 131 tenirs et écarté : des sorts justes, qui passent devant la vitre, y sortaient plus mauvais que le souffle fautif du C4.
+- « Trop tard » : la règle écrite reste (23 décembre), le sort a déjà touché, puis le dôme éclate dès l'appui. Le C3 fait l'inverse : à aligner.
+- Trois contradictions de la page de règles réglées par la parole la plus récente de Kevin (sorts peints en couches, liseré sur la pierre et le bois seulement, halo de la seule lanterne).

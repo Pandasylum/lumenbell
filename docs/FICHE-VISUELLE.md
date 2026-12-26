@@ -10,6 +10,7 @@ Images : {images}
 | Perspective en mouvement | ralenti : taille selon la distance, appui au sol, ombre au sol, ordre devant et derrière | | |
 | DA | carreaux : aucun contour noir, matière peinte, fers rouillés, palette du lieu | | |
 | Effets des sorts | effets et ralenti : pièce du catalogue, naissance et disparition progressives, bord sans découpe nette, contact avec la vitre du dôme | | |
+| Tenir et relâcher | pages de `tools/tenirs-images.js` : réussi, rien n'entre dans le dôme ; sans dôme, le sort le touche vraiment ; dôme brisé visible ; coup compté quand le sort arrive | | |
 | Animation | ralenti : appui, genou, bassin, pas de bloc qui bascule ; anticipation, impact, réaction | | |
 | Mains | veilleur et carreaux : épaule, coude, poignet, prise ; objet tenu par une main visible | | |
 | Décors | entière et carreaux : volume, côté ombre et côté lumière, niveau de la crypte du C5 | | |

@@ -30,7 +30,7 @@ Pièces déjà validées, avec leur image et leur fonction : `docs/catalogue/REA
 - **Tenir, quatre images, partout les mêmes** (modèle : la cour d'entraînement, ![](catalogue/tenir.webp) ; suites et temps : `docs/GRAMMAIRE-SORTS.md`) :
   - réussi : dès qu'il touche le **bord** du dôme, le sort passe par-dessus ou tourne autour ; jamais dedans, jamais arrêté net ; la matière touche la vitre partout, sa base n'est pas coupée ;
   - sans dôme : le même sort **traverse le Veilleur et le touche** ; ce qui tourne se referme sur lui. Un coup compté sans rien sur lui est un défaut ;
-  - relâché trop tôt ou levé trop tard : le dôme se brise **toujours**, et on le voit se briser ; puis le sort touche sans coupure ;
+  - relâché trop tôt : le dôme se brise **toujours**, et on le voit se briser ; puis le sort touche sans coupure. Levé trop tard : le sort l'a déjà touché, et le dôme éclate dès l'appui ;
   - tenir puis relâcher : le vortex commun grossit avec ce qu'il absorbe, jamais d'un coup, jamais pour un saut (saut chargé du C4 : aucun vortex) ; dernier geste d'un sort, il repart dans la **tête** du boss.
 - Le contre répond dans la forme et le ton du sort.
 - Validé : ![](catalogue/feu.webp) Refusé (feu et chaîne refaits pour la planche) : ![](catalogue/refuse-feu-chaine.webp)
@@ -66,17 +66,17 @@ Pièces déjà validées, avec leur image et leur fonction : `docs/catalogue/REA
 ## Avant de montrer
 1. Planche validée avant tout code ; un correctif visuel ne touche ni timing, ni PV, ni fenêtre. Ce qui ne bouge pas est cuit dans un calque ; coût par image donné avant et après (`tests/draw-cost.js`).
 2. `node tools/gros-plans.js …` pour chaque scène touchée : téléphone, pleine définition, carreaux, bords, mains, effets, ralenti.
+   Un sort tenu touché : `node tools/tenirs-images.js chN phase normal dossier`, tous ses cas en une page.
 3. **Un fil qui n'a pas dessiné** remplit `docs/FICHE-VISUELLE.md` ; il relit aussi après les corrections. Une relecture du code ou d'une image réduite ne compte pas.
 4. **Toute remarque de Kevin se cherche tout de suite dans toutes les scènes semblables**, et la fiche dit lesquelles.
 5. On compare à l'œil avec la référence d'abord, on coche ensuite : appliquer la liste à la lettre a déjà fait refuser une planche. Si une image validée contredit une règle, l'image gagne.
 
-## Ce qui se contredit (à trancher par Kevin, rien n'est décidé ici)
-| Une règle dit | Une autre dit | En attendant |
-|---|---|---|
-| C1, 7 décembre : sorts en « aplats découpés », sans flou | 26 décembre : feu et explosions peints en couches, « on part sur ce modèle » | la plus récente |
-| 7 décembre : liseré clair sur les formes | 22 décembre : pas de contour clair sur un sort ; 26 : chaînes à double contour « hors DA » | arête claire sur la pierre et le bois, pas sur les sorts ni les fers |
-| Pas de grand halo | une planche refusée parce que le halo de la lanterne était perdu | la lanterne du Veilleur garde le sien |
-| Décor arraché par un boss, qui ne revient pas (C5) | pas encore d'avis de Kevin | rien de plus sur ce modèle |
+## Contradictions réglées (26 décembre : la parole la plus récente de Kevin prime)
+- **Sorts** : peints en couches, partout. Les « aplats découpés » du 7 décembre ne valent plus.
+- **Liseré clair** : sur la pierre et le bois seulement, jamais sur un sort ni sur un fer.
+- **Halo** : seule la lanterne du Veilleur garde le sien.
+
+En attente de son avis : le décor qu'un boss arrache et qui ne revient pas (C5). Rien de plus sur ce modèle d'ici là.
 
 ## Références
 Décors : `c1-p1-da-plus.html`, `c1-fonds.html`, `c2-fonds.html`, `c3-fonds-cines.html`. Personnages : `c2-voix.html`, `veilleur.html`, `c1-colosse.html`, `c2-ancien.html`, `c3-chef-ramures.html`. Menus : `hub-affiche.html`, `ui-charte.html` (tous dans `docs/planches/`). Dessin commun : `shared/js/22-da-kit.js`, `23-fx-kit.js`, `33-volume.js`, `33-bati.js`, `20-watcher.js`. Placements et échelles : `docs/PRINCIPES.md`.
