@@ -9,7 +9,10 @@ Les dessins viennent de `src-c7-premier/` et `src-c7-communs/`, lus sans être r
 | `manteau.js` | sa marche et ce qui pend : pieds posés en profondeur (`pied`), bassin porté par les jambes, manteau, chaîne et lanterne simulés une fois au chargement puis relus (`peint`, `ombre`) |
 | `entree.js` | levée du trône, marche, arrêt au sceau, arrivée : temps dans `T_`, dessin `EA.peint(c,t,a)` |
 | `sorts.js` | chaîne, éclats, rayon, cloche de lumière, leur contre et leur raté ; `pareC` : il pare (Difficile) ; pauses `PAUSE`, `PAUSEF` |
-| `rages.js` | esprit blanc au combat, `rage('r1','r2','ult')`, nos trois contres (`NE`) |
+| `rages.js` | esprit blanc au combat : `deroule` (la liste des gestes d'une rage), `rage('fei','r1','r2','ult')`, nos trois contres (`NE`) |
+| `finir.js` | ce qui conclut : vortex d'encre, cape, marteler, point faible, percer |
+| `impacts.js` | ce que ses coups laissent : dalles soulevées, poussière, secousse, bruits (`SONS`) |
+| `matiere6.js` | explosions, chocs et jets : outils du C6 (PR 678) repris tels quels, à remplacer par ceux de `shared/js` au codage |
 | `scenes.js` | `suite([...sorts],mode,{us,contre})` : un sort ou un combo ; entrée, blessures, défaite, passage vers la III ; `PLANS` : les boutons |
 | `page.html` | page, barre des timings, musique et voix |
 
@@ -45,8 +48,8 @@ Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance »,
 | Sort | Table | Déroulé et gestes |
 |---|---|---|
 | Cloche de lumière | `CL_` | il plante la hallebarde, les dalles se soulèvent en houle : sauter (1,8). Silence, il frappe la grande cloche (2,8), une cloche de son descend autour du dôme : tenir (3,42), relâcher (5) |
-| Chaîne | `CH` | il fauche au ras du sol : sauter (1,2). La chaîne arrache un pan de balustrade (1,74), il le fait tourner derrière lui et l'abat : bloquer (2,78). Le trou reste ; le bloc aussi, au sol (`reste`, `pose_`) : ensuite il reprend toujours le même (`suite(...,{deja:1})`) |
-| Éclats | `EC` | trois tailles, trois éclats portés chacun par un Veilleur d'avant : bloquer (1,2 ; 1,85 ; 2,5). Les éclats plantés se rallument, les trois se lèvent (3,02) et tournent autour du dôme : tenir (4,02), relâcher (5,3) |
+| Chaîne | `CH` | il fauche au ras du sol : sauter (1,2). La chaîne arrache un pan de balustrade et le fait tourner autour de nous : tenir (jusqu'à 2,78). Le trou reste ; le bloc aussi, au sol (`reste`, `pose_`) : ensuite il reprend toujours le même (`suite(...,{deja:1})`) |
+| Éclats | `EC` | deux tailles, deux éclats portés chacun par un Veilleur d'avant : bloquer (1,2 ; 1,85). Les éclats plantés se rallument, se lèvent (2,37) et tournent autour du dôme : tenir (3,37), relâcher (4,65) |
 | Rayon | `RY` | il ouvre la lanterne de sa ceinture, le sommet s'éteint, la lumière coule sur le dôme : tenir (1,42 à 2,62). Il fend le sol, une faille court dans les vraies dalles, la lumière en jaillit (`faille`) : sauter (3,92) |
 
 Outils d'un sort : `cam(u)` ([zoom, X, Y]), `vent(u)` (drapeaux et nuages), `ba(u)` (grande cloche), `sec` (secousses), `reste(c,u)` (dégât du décor qui ne revient pas), `apres` (attente avant le contre), `rate.avant` (les deux gestes sont ratés), `rate.tombe` (le sort retombe entre le dôme brisé et le choc). `son()` : ruban de lumière qui vibre, commun à la cloche et au rayon. `F.nuC` : son corps seul, pour son ombre au mur. `EA.points().ceint` : la lanterne de sa ceinture.
@@ -55,8 +58,8 @@ Le contre d'un sort tenu part de la lanterne levée : première clé de `contre.
 Ce qui le frappe se brise sur lui en éclats et rubans clairs (`brisure`), jamais en gerbe dorée. Un ruban `son` prend `fi` pour s'effiler : un courant n'a jamais de bout droit.
 Le bloc (`MOR`, `morceau`) a les profils et les tons de `balustre` (salle.js), jamais une photo agrandie du décor.
 
-## Proposé, pas dessiné (réponse à Kevin, 26 déc., 13 h 16 UTC : « rage trop bateau », « un percer pour conclure les rages », « 5/6 mouvement »)
-Chaîne : sauter, puis tenir (le bloc tourne autour de nous). Éclats : deux blocages au lieu de trois. Rage 1 : bloquer, feinte, tenir, sauter, percer le poignet. Rage 2 : sauter, tenir et relâcher, bloquer, feinte, tenir, percer le dos. Ultime : bloquer, tenir, feinte, sauter, tenir et relâcher, percer le cœur ; en Difficile, marteler avant de percer. Feinte : l'arme de l'esprit reste blanche. Aucune en Facile.
+## Les rages (gestes validés par Kevin, 26 déc., 13 h 31 UTC)
+Rage 1 : bloquer, feinte, tenir, sauter, percer le poignet. Rage 2 (Difficile) : sauter, tenir et relâcher, bloquer, feinte, tenir, percer le dos. Ultime : bloquer, tenir, feinte, sauter, tenir et relâcher sa cape, percer la poitrine ; en Difficile, il rattrape la boule et on martèle avant de percer. Facile : aucune feinte, pas de rage 2. Percer s'ajoute toujours aux autres gestes. Tout part de `deroule` : une ligne par geste.
 
 ## Le fond vivant (`vivant.js`, demande de Kevin du 26 décembre)
 
@@ -66,3 +69,6 @@ Coût mesuré sans carte graphique, 1440 x 810 : 50 ms par image avant, 63 aprè
 ## La feinte (`rages.js`, plan `fei`)
 
 `image(t,d)` : une image transparente de l'esprit frappe et nous traverse ; lui ne bouge pas. Ni ombre au sol, ni secousse. Vrai coup : l'encre prend toute l'arme (`G.arme`), lueur violette (`feuO`), ombre sur la dalle (`ombreA`). Bloquer l'image coûte 1 PV. Dans une rage : `['feinte', t, d]` dans la liste `L`. La lecture reste à juger par Kevin.
+
+## Les effets (Kevin, 26 déc., 13 h 45 et 14 h 03 UTC)
+« Onde, fissure, etc. bien intégré dans le décor » : un coup soulève les vraies dalles, découpées dans l'image du sol ; elles se reposent en 5 s. « Tous les effets pareils partout », sur le modèle des nouvelles explosions du C5 et du C6 : `choc` et `traits` (kit2.js) passent par `M6`. Vortex : `LB.vortex` ; étoile du point faible : `LB.fx` ; poussière : `LB.voiles` ; rayon de la lanterne, garde, dôme : `LB.contre`. Propres au Premier : ses cristaux, sa chaîne, sa cape, le rayon et la cloche de lumière.

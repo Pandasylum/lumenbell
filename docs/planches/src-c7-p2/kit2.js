@@ -6,7 +6,7 @@ const GY=452,HX=120,PX=450,E1=1.18,BX=668,BY=GY-12,RD=LB.DOME_FX.r,GARDE=[HX+114
 /* lumière blanche, puis ombre de l'Umbryn : du plus sombre au plus clair */
 const BL=['#33407a','#7f92cb','#c3d0f3','#f0f5ff','#ffffff'],OB=['#07051a','#1a1240','#3a2a78','#7a64c8','#e4dcff'],AM=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];
 const lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()},mil=(a,b,u)=>[lp(a[0],b[0],u),lp(a[1],b[1],u)];
-const NOMG={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher'};
+const NOMG={tap:'Bloquer',saut:'Sauter',tenir:'Tenir',rel:'Relâcher',percer:'Percer',mart:'Marteler'};
 const cloche=(t,a,m,b)=>t<=a||t>=b?0:t<m?sm((t-a)/(m-a)):1-sm((t-m)/(b-m));
 /* ---------- pièces de dessin ---------- */
 /* bande effilée le long d'un chemin f(v), v de a à b : trois tons mats, du bord sombre au cœur clair */
@@ -20,11 +20,10 @@ function fil(c,P,s,v,so){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Ma
   PR.filP(c,P,s,v>.42?.29:.24)}
 /* une lumière qui court le long de points ; u : 0 à 1 */
 const surP=(P,u)=>{const m=cl(u)*(P.length-1),i=Math.min(P.length-2,Math.floor(m));return mil(P[i],P[i+1],m-i)};
-function court(c,P,u,k,col){if(u<=0||u>1.35)return;const f=v=>surP(P,v);bande(c,f,cl(u-.42),cl(u),15*k,col||AM.slice(1),u>1?1-(u-1)/.35:1,20);if(u<1){const p=f(u);lueur(c,p[0],p[1],60*k,col===BL?'226,234,255':'255,206,120',.9)}}
-/* les traits d'un choc meurent sur la dalle, ils ne passent pas au travers */
-const traits=(c,...q)=>{c.save();c.beginPath();c.rect(-220,-200,1500,GY+214);c.clip();LB.esprit.traits(c,...q);c.restore()};
-/* choc de lumière : la même grammaire que les contres du jeu */
-const choc=(c,p,u,k,an,sd,col)=>{ESP.eclat(c,p,u,k,an==null?PI:an,sd||3,col||[AM[1],AM[2],AM[4]]);traits(c,p,u,Math.round(8+7*k),300+170*k,sd||3,an==null?-1.2:an,2.6,col?[col[1],col[2]]:['#ffcf6e','#fffbe6'])};
+function court(c,P,u,k,col){if(u<=0||u>1.35)return;const A=[],a=cl(u-.42),b=cl(u),e=9*k*(u>1?1-(u-1)/.35:1);if(b-a>.03){for(let i=0;i<=14;i++){const v=lp(a,b,i/14),p=surP(P,v),q=surP(P,Math.min(1,v+.03)),o=surP(P,Math.max(0,v-.03)),h=Math.hypot(q[0]-o[0],q[1]-o[1])||1,l=e*(.25+.75*i/14);A.push([p[0],p[1],(q[1]-o[1])/h,-(q[0]-o[0])/h,-l,l])}for(const [z,v] of [[1,.45],[.55,.9]])M6.bande(c,A.map(p=>[p[0],p[1],p[2],p[3],p[4]*z,p[5]*z]),u*2,v,420,3,tonDe(col),1.2)}if(u<1){const p=surP(P,u);lueur(c,p[0],p[1],60*k,col===BL?'226,234,255':'255,206,120',.9)}}
+/* tout ce qui éclate a la matière des explosions du C5 et du C6 (matiere6.js). col : la teinte de celui qui frappe ; sans elle, c'est notre lumière qui touche son corps */
+const tonDe=col=>!col?'or':col.some(x=>OB.includes(x))?'encre7':col.some(x=>BL.includes(x))?'lum7':'or',traits=(c,p,u,n,v,sd,an,ou,col)=>M6.jets(c,p,u,n,v,sd,an,ou,tonDe(col)),
+ choc=(c,p,u,k,an,sd,col)=>{if(!col&&k>=.8)return M6.explose(c,p,u,k,'acier',sd||3);M6.choc(c,p,u,k,tonDe(col),sd||3);traits(c,p,u,Math.round(6+5*k),300+170*k,sd||3,an==null?-1.2:an,2.6,col)};
 const BLC=[BL[1],BL[2],BL[4]],OBC=[OB[2],OB[3],OB[4]];
 /* poussière en mèches, au ras de la dalle */
 function poudre(c,x,u,n,sd,k,col){if(u<=0||u>1)return;const A=[];for(let i=0;i<n;i++){const s=i%2?1:-1,v=.4+.6*HZ(i,sd),d=(60+90*v)*k*(1-Math.pow(1-u,2.4))*(.35+.65*HZ(i,sd+5));A.push([x+s*(d+8),GY+4-(5+20*HZ(i,sd+1))*k*sm(u*2),(9+9*HZ(i,sd+2))*k*(.6+.7*u),i,s])}IMP_.PO.b.nuage(c,A,col?.7:.6,.6*Sn(PI*Math.min(1,Math.pow(u,.7))))}
@@ -64,6 +63,8 @@ const H0={hx:40,hy:-62,sa:-1.394,q:0,iy:1,cape:0,capeUp:0,vent:1,pr:0,pv:0,lr:0,
 function veilleur(c,F,t,a){let ps='idle',o={},dy=0,dx=0,al=1,dome=null,garde=null;const opt=(k,q)=>{ps=k;o=q};const N=K.corpsGarde;
   for(const b of F.beats){if(b.rate)continue;if(b.k==='tap'&&t>b.t-.13&&t<b.t+.5){const u=t-(b.t-.13);opt('block',{k:1,anim:N(Math.min(u,.2),t-b.t>=0&&!b.vide?t-b.t:-1)});if(t<b.t+.42)garde=[u,t<b.t+.2?1e3:(.13+.2),b.vide?-1:t-b.t]}
     if(b.k==='saut'){const u=(t-(b.t-SAUT[0]))/(SAUT[0]+SAUT[1]),v=(t-(b.t-SAUT[0]-.1))/.1;if(u>0&&u<1){dy=-SAUT[2]*Sn(PI*Math.pow(u,.92));const f=Sn(PI*u);opt('idle',{breath:false,anim:{iy:1-.1*f,capeUp:.3*(u<.5?-.3:1)*f+.1,cape:.2*f,vent:2.4,lr:12*f,lv:7*f,pr:5*f,pv:-6*f,q:-.05*Sn(TAU*u)}})}else{const g=v>0&&v<1?Sn(PI*v*.5):t>=b.t+SAUT[1]&&t<b.t+SAUT[1]+.22?1-(t-b.t-SAUT[1])/.22:0;if(g>0)opt('idle',{breath:false,anim:{iy:1-.13*g,capeUp:.1*g}})}}
+    if(b.k==='percer'){const d=t-b.t;if(d>-.42&&d<.75)opt('cast',{anim:K.corpsTir(d+.42,.42,.62)})}
+    if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){const u=t-b.t+.13,i=b.tc.filter(h=>t>=h).length-1,e=i>=0?t-b.tc[i]:-1,an=N(Math.min(u,.13+Math.max(0,t-b.t1)),e>=0&&e<.2?e:-1,1);an.x=(an.x||0)-6*w(u,0,.3)*(1-w(t,b.t1,b.t1+.3));an.iy=(an.iy||1)*.95;opt(t<b.t1+.1?'block':'idle',{k:1,anim:an});garde=[.2,t<b.t1?9:Math.max(0,.2-(t-b.t1)),e]}
     if(b.k==='tenir'&&t>b.de&&t<b.t+.22){dome=sm(w(t,b.de,b.de+.16))*(1-sm(w(t,b.t,b.t+.2)));if(t<b.t+.05)opt('hold',{anim:K.corpsDome(t-b.de,b.coups?b.coups.reduce((m,h)=>t>=h?t-h:m,-1):-1,.5*w(t,b.t-.5,b.t))})}}
   const H=F.H&&F.H.find(h=>t>=h.t&&t<h.t+h.d);let l=null;/* l'image passe : sa cape et rien d'autre */for(const h of F.passe||[]){const d=t-h;if(ps==='idle'&&d>-.05&&d<.95){const f=Sn(PI*w(d,-.05,.95));opt('idle',{breath:true,anim:{iy:1-.03*f,cape:.35*f,capeUp:.3*f,vent:1+2*f}})}}if(H){const p=H.f(t-H.t);dx=p.dx;opt('idle',{breath:false,hand:[p.hx,p.hy],sa:p.sa,L:79,glow:p.glow,anim:{q:p.q,iy:p.iy,cape:p.cape,capeUp:p.capeUp,vent:p.vent,pr:p.pr,pv:p.pv,lr:p.lr,lv:p.lv,tete:p.tete}})}
   for(const h of F.mals||(F.mal?[F.mal]:[])){const d=t-h;if(d>=0&&d<.95){dome=null;garde=null;const e=Math.exp(-d*3.2);dx=-44*(1-Math.exp(-d*9))*(1-sm(w(d,.5,.95)));ps='hurt';o={k:sm(1-w(d,.1,.95)),rot:-.2*e}}}
