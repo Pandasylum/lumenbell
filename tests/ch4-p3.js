@@ -20,7 +20,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message)){errs.push(d+' : '+e.message);if(process.env.PILE)console.log(e.stack)}});await pg.goto('file://'+path.resolve(__dirname,'../site/ch4/index.html'));await pg.evaluate(()=>window.__avance(500));
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
-    const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;if(!Z.dessine)Z.dessine=Z.LB.still.skip;Z.LB.still.skip=o.image?Z.dessine:()=>true;Z.commence(d,true);Z.entre(3);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
+    const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;if(!Z.dessine)Z.dessine=Z.LB.still.skip;Z.LB.still.skip=o.image?Z.dessine:()=>true;Z.commence(d,true);Z.entre(3);Z.reessaie();if(o.image)Z.LB.help.enable();/* la frise se dessine aussi */return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     const barres={easy:'3+5+5',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,nag,fin'/* le harpon de lumière emporte aussi la nageoire */,seul=process.env.SEUL;
     let r;

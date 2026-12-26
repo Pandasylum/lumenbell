@@ -86,10 +86,12 @@ function combat5(D){
     for(const q of LB.tenir.pas(d,tenus(),gt)){if(q.res==='ok'){LB.hero.stopped(S.pl,q.vortex?'release':true);q.src.res='ok';son('arret');if(q.vortex)S.lance=gt}else{q.res=null;rate(T,q)}if(S.mode!=='play')return}
     if(S.held&&d.brise===gt)S.held=false}
   /* ---- frapper : l'ouverture est là, un appui suffit ---- */
-  const ouverte=T=>{const O=T&&T.C.ouv;if(!O||T.rate||T.perce!=null||T.arret||T.L.some(q=>!q.res&&q.k!=='rien'))return false;const g=gt-T.t0;return g>=O.op-.02&&g<=O.op+N().percer};
+  /* leçon (Percer) : phase I, Facile et Normal, jamais en Épreuve ; l'ouverture attend l'appui sans limite, jusqu'à la première réussite (LB.lecon) */
+  const enLecon=()=>S.ph===1&&S.dk!=='hard'&&!S.d.trial&&!LB.lecon.faite(),delai=()=>enLecon()?LOIN:N().percer;
+  const ouverte=T=>{const O=T&&T.C.ouv;if(!O||T.rate||T.perce!=null||T.arret||T.L.some(q=>!q.res&&q.k!=='rien'))return false;const g=gt-T.t0;return g>=O.op-.02&&g<=O.op+delai()};
   /* la seconde plaque d'une ouverture double */
   const ouverte2=T=>{const O=T&&T.C.ouv;if(!O||!O.ts2||T.perce==null||T.perce2!=null||T.arret)return false;const g=tg(T);return g>=O.op2-.02&&g<=O.op2+N().percer};
-  function perce(T){T.tp=temps5(T);if(T.perce!=null)T.perce2=gt;else T.perce=gt;S.lanceT=gt;const o=T.p.ouv;son('riposte',o.gros?.6:1);LB.feats.unlock('k-riposte')}
+  function perce(T){T.tp=temps5(T);if(T.perce!=null)T.perce2=gt;else T.perce=gt;LB.tuto.note('pierce');if(enLecon())LB.lecon.reussie();S.lanceT=gt;const o=T.p.ouv;son('riposte',o.gros?.6:1);LB.feats.unlock('k-riposte')}
   function frappe(T){T.fait=true;const p=T.p,o=p.ouv,taps=T.L.filter(q=>q.k==='tap'||q.k==='saut').length,n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(taps,T.parf)));T.coup=gt;S.cible=D.cible(p,o.hit);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
     son('impact');LB.impact.stop();tremble(CHOC.contre);
     if(D.note)D.note(p);if(T.g==='rage'){const i=D.noms.indexOf(p.id);S.etat5=Object.assign({},S.etat5,{[p.id]:true});S.blesse=Math.max(S.blesse,i+1)}
@@ -105,7 +107,7 @@ function combat5(D){
         for(const q of T.L)if(q.k!=='tenir'&&!q.res&&gt>=q.a){if(q.k==='rien')q.res='rien';else juge(T,q);if(S.mode!=='play')return}
         if(T.L.every(q=>q.res)){const der=T.L[T.L.length-1].b;
           if(T.rate){if(gt>=der+TPS.echec)echec(T,pause(T.p.type,'rate')-(gt-der))}
-          else if(g>O.op+N().percer){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}}
+          else if(g>O.op+delai()){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}}
       else if(T.perce!=null){if(O.ts2&&T.perce2==null){/* le premier coup d'une double porte sans rien ôter */if(!T.coup1&&g>=O.hit){T.coup1=true;son('impact',.7);tremble(CHOC.contre*.6)}if(!T.arret&&g>O.op2+N().percer){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}
         else{if(!T.fait&&g>=(O.hit2||O.hit))frappe(T);if(S.mode==='play'&&T.fait&&T.fin==null)T.fin=T.perce2!=null?T.perce2+(T.C.len-O.ts2):T.perce+(T.C.len-O.ts)}}
       /* le prochain sort se prépare pendant un temps calme, sa marche un peu à chaque image ; puis la scène de fin, pendant l'ultime */
@@ -124,7 +126,10 @@ function combat5(D){
       if(q.vortex){TENU5.tombe=q.tombe!=null&&!q.res?S01(gt,q.tombe-LB.TENIR_T.boule,LB.TENIR_T.boule):0;TENU5.perdu=q.res==='rate'||q.pris==null&&gt>q.a+LB.TENIR_T.grace?1:0}},
     dessine(c){const j=J(),T=j.T;this.etatTenir(T);if(S.mode==='play'&&!S.paused)this.sons();
       const p=T?T.p:j.garde,t=T?temps5(T):gt-S.t0+1;p.prec=j.prec&&gt-j.prec.gt<1?j.prec:null;D.rendre(c,p,t,gt);TENU5.k=1;TENU5.tombe=TENU5.perdu=0},
-    reperes(){const T=J().T;if(!T||T.arret)return[];if(T.perce!=null){const O=T.C.ouv;if(!O.ts2||T.perce2!=null)return[];const d=O.op2+.12-tg(T);return d>-N().percer?[{a:d,b:d,g:'tap',w:N().percer}]:[]}const g=gt-T.t0,m=T.L.filter(q=>!q.res).map(q=>({a:q.a-gt,b:q.b-gt,g:q.g})),O=T.C.ouv;if(O&&!T.rate&&g<O.op+N().percer)m.push({a:O.op+.12-g,b:O.op+.12-g,g:'tap',w:N().percer});return m},
+    reperes(){const T=J().T;if(!T||T.arret)return[];if(T.perce!=null){const O=T.C.ouv;if(!O.ts2||T.perce2!=null)return[];const d=O.op2+.12-tg(T);return d>-N().percer?[{a:d,b:d,g:'tap',w:N().percer}]:[]}const g=gt-T.t0,m=T.L.filter(q=>!q.res).map(q=>({a:q.a-gt,b:q.b-gt,g:q.g})),O=T.C.ouv;if(O&&!T.rate&&g<O.op+delai()){const d=Math.max(O.op+.12-g,enLecon()?0:-LOIN);m.push({a:d,b:d,g:'tap',w:N().percer})}return m},
+    /* la phrase de la leçon et le bouton qui bat ; en Difficile rien n'attend, la phrase précède chaque ouverture jusqu'à la première réussie */
+    lecon(){const T=J().T,O=T&&S.mode==='play'&&T.C.ouv,g=O?gt-T.t0-O.op:0,vient=!!O&&!T.rate&&T.perce==null&&!T.arret,att=vient&&enLecon()&&g>-LB.CONSIGNE_T.juste;
+      if(att||vient&&S.dk==='hard'&&!S.d.trial&&LB.consigne.neuf('pierce')&&g>-LB.CONSIGNE_T.avant&&g<=N().percer)LB.consigne('pierce');LB.leconBouton(att)},
     get T(){return J().T},temps:()=>J().T?temps5(J().T):0,ouverte:()=>ouverte(J().T)||ouverte2(J().T),
     ultime:()=>J().T.p}}
 /* la trace d'un plan d'avant s'efface, elle ne disparaît pas d'un coup */

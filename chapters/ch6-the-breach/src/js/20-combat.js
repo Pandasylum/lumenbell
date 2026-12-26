@@ -66,11 +66,17 @@ function juger(){const F=S.f,t=hor(),pl=S.pl;
     else if(g.k==='ouv'&&g.ouvert&&t>=g.fin){g.res='rate';F.manque=true}
     else if(g.k==='ouv'&&!g.ouvert&&t>=g.from){if(F.rate||!dernier())g.res='passe';else{g.ouvert=1;g.fin=g.from+COMBAT.ouvre[S.dk]}}}}
 const immobile=()=>LB.feats.gesture('still');
+/* leçon (Marteler) : phase I, Facile et Normal, jamais en Épreuve ; le jet reste contre le bouclier sans le briser, jusqu'à la première réussite (LB.lecon) */
+const enLecon=()=>S.ph===1&&S.dk!=='hard'&&!S.d.trial&&!LB.lecon.faite();
+/* la phrase et le bouton qui bat ; en Difficile rien n'attend, la phrase précède chaque jet jusqu'au premier repoussé */
+function lecon6(){const F=S.f,g=S.mode==='play'&&F.G&&!F.k?F.G.find(g=>g.k==='mart'&&!g.res):null,d=g?hor()-g.from:0,att=!!g&&enLecon()&&d>-LB.CONSIGNE_T.juste;
+  if(att||g&&S.dk==='hard'&&!S.d.trial&&LB.consigne.neuf('hammer')&&d>-LB.CONSIGNE_T.avant)LB.consigne('hammer');LB.leconBouton(att)}
 /* marteler : chaque appui repousse d'un cran, elle regagne entre deux ; sans appui elle revient, le bouclier se fend puis se brise */
 function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:g.n||M[F.grand?'fin':'base'][S.dk]}),dt=S.dt,rep=gt-m.der;V.L.n=m.n;
   m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));V.k+=(m.but-V.k)*Math.min(1,dt/M.pas*1.6);V.fend=borne((rep-M.souple)/(M.brise-M.souple));
+  if(enLecon()){V.fend=0;/* le plan ne dure pas sans fin : il attend en revenant sur ses pas */if(rep>M.brise&&!m.but&&t>g.from+M.attend){V.L.length=0;saute(t-M.attend/2,.4)}}else
   if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');V.x=t;rateC(g);g.fin=t+.2/* le temps qu'il déferle */;return}
-  if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl)}}
+  if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl);LB.tuto.note('hammer');if(enLecon())LB.lecon.reussie()}}
 /* ---------- fin d'un sort, contre ---------- */
 function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
   if(F.grand===0&&!F.rate&&dernier()){const o=F.G.find(g=>g.k==='ouv');if(o&&o.res==='rate'){F.p.manque=1;repos(LB.recup('rate',F.T.sorts[F.id].poids),.4);return}}
@@ -111,7 +117,7 @@ function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
 function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?suivant():null;
   if(F.k)return;
   if(g&&g.k==='rien'&&t>=g.from&&g.tombe==null){g.tombe=t+COMBAT.silence.coup;LB.hero.press(pl,'block',gt);return}
-  if(g&&g.k==='ouv'){g.res='ok';F.p.beats.push(g.b);saute(F.p.K0.t,.1);riposte();return}
+  if(g&&g.k==='ouv'){g.res='ok';LB.tuto.note('pierce');F.p.beats.push(g.b);saute(F.p.K0.t,.1);riposte();return}
   if(g&&g.k==='mart'&&t>=g.from-.25){if(t<g.from)return;const M=COMBAT.mart,V=F.p.vif,m=F.mart;if(!m)return;m.but+=(1+M.dr*(m.n-1)/M.cad)/m.n;m.der=gt;V.L.push(t);son('pousse',.7+.3*borne(m.but));return}
   if(LB.tenir.tard(S.dome,tenus(),gt))return;
   const s=g&&g.k==='saut'&&g.t-t<COMBAT.vue;if(!LB.hero.press(pl,s?'dodge':'block',gt))return;

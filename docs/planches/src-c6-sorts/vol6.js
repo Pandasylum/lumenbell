@@ -27,7 +27,7 @@ const buste=dos=>cale(190,250,95,215,c=>{if(!dos){deux(c,[[4,-64],[30,-66],[46,-
 function init(){if(Q.crane)return;Q.crane=crane();Q.museau=museau();Q.mach=machoire();Q.poitrail=poitrail();Q.croupe=croupe();Q.cape=capeR(0);Q.capeD=capeR(1);Q.buste=buste(0);Q.busteD=buste(1)}
 function tete(c,x,y,s,a,g,t,dv){dv=dv||0;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);pose(c,Q.crane);if(g>.1){const h=34*g;const gr=c.createLinearGradient(0,14,0,34+h);gr.addColorStop(0,T('lum',.1));gr.addColorStop(.6,T('lum',.42));gr.addColorStop(1,T('ombre',.06));c.fillStyle=gr;c.beginPath();c.moveTo(-17,12);c.lineTo(17,12);c.lineTo(20,20+h*.7);c.lineTo(10,28+h);c.lineTo(-10,28+h);c.lineTo(-20,20+h*.7);c.fill()}pose(c,Q.mach,dv*.8,16+34*g,0,1-Math.abs(dv)*.006,1);pose(c,Q.museau,dv,0,0,1-Math.abs(dv)*.006,1);for(const s_ of [-1,1]){poly(c,[[s_*9,-3],[s_*27,-13],[s_*25,-3],[s_*15,2]],T('lum',.8));poly(c,[[s_*17,-8],[s_*20,-9],[s_*19,0],[s_*17,0]],T('obs',.02))}LB.da.glow(c,0,-5,46,'170,110,255',.5);c.restore()}
 /* deux dessins qui se relaient en tournant : l'ancien s'efface sur le nouveau, à la même place, sans jamais claquer */
-let toileR=null;const fondu=(c,k,A,B)=>{if(k<=0)return A(c);if(k>=1)return B(c);A(c);const n=toile(toileR,c);toileR=n.canvas;B(n);c.save();c.globalAlpha*=k;c.setTransform(1,0,0,1,0,0);c.drawImage(toileR,0,0);c.restore()};
+let toileR=null;const fondu=(c,k,A,B)=>{if(k<=0)return A(c);if(k>=1)return B(c);A(c);const n=toile(toileR,c);toileR=n.canvas;B(n);c.save();c.globalAlpha*=k;LB.plein.raw(c);c.drawImage(toileR,0,0);c.restore()};
 /* de trois quarts, de face ou de dos ; mêmes coordonnées et mêmes attaches que NR.draw : au profil, les deux dessins se superposent */
 const PIV=[196,-90];
 function vire(c,P,t,co,si){init();const b=Math.sin(t*1.05)*4,Y=GY-P.alt,s=.92,ac=Math.abs(co),as=Math.abs(si),pr=S(ac,.55,.95),X=(x,z)=>CX+(x-CX)*co+(z||0)*si,K=x=>1-(x-CX)*si/950,sg=co>=0?1:-1,w=Math.max(.5,ac),q=P.q||0,
@@ -48,12 +48,12 @@ function vire(c,P,t,co,si){init();const b=Math.sin(t*1.05)*4,Y=GY-P.alt,s=.92,ac
   if(si>=0){aile(-sg);queue();patteR();corps();aile(sg);cav();pan(Q.poitrail,-46,1.04,-146);patteA();cou();tt()}
   else{aile(-sg);tt();cou();patteA();corps();for(const [x,k,y] of [[20,.8,-158],[84,.9,-156],[150,.98,-150]])pan(Q.croupe,x,k,y);cav();aile(sg);patteR();pan(Q.croupe,214,1.02,-146);queue()}
   c.restore()}
-let toileV=null,toileP=null;/* le profil et le trois quarts se relaient eux aussi : une toile à part, l'autre sert aux pièces */const fondu2=(c,k,A,B)=>{if(k<=0)return A(c);if(k>=1)return B(c);A(c);const n=toile(toileP,c);toileP=n.canvas;B(n);c.save();c.globalAlpha*=k;c.setTransform(1,0,0,1,0,0);c.drawImage(toileP,0,0);c.restore()};
+let toileV=null,toileP=null;/* le profil et le trois quarts se relaient eux aussi : une toile à part, l'autre sert aux pièces */const fondu2=(c,k,A,B)=>{if(k<=0)return A(c);if(k>=1)return B(c);A(c);const n=toile(toileP,c);toileP=n.canvas;B(n);c.save();c.globalAlpha*=k;LB.plein.raw(c);c.drawImage(toileP,0,0);c.restore()};
 /* à la place de NR.draw quand il vole : cap, taille, voile, ombre au sol */
 function draw(c,P,t,o){const th=(P.th||0)*RAD,co=Math.cos(th),si=Math.sin(th),e=P.ec==null?1:P.ec,de=n=>{if(co>.999)return NR.draw(n,P,t,o);const px=P.x+.92*CX;const k=S(Math.abs(co),.74,.95);let G=NR.geo(P,t);fondu2(n,k,m=>vire(m,P,t,co,si),m=>{m.save();m.translate(px,0);m.scale(co,1);m.translate(-px,0);G=NR.draw(m,P,t,{...o,ml:1});m.restore()});return G};
   if(e>.998&&co>.999)return de(c);const n=toile(toileV,c);toileV=n.canvas;n.save();n.translate(D6.BX,330);n.scale(e,e);n.translate(-D6.BX,-330);const G=de(n);n.restore();n.save();n.setTransform(1,0,0,1,0,0);n.globalCompositeOperation='source-atop';n.fillStyle=`rgba(46,24,88,${.72*(1-e)})`;n.fillRect(0,0,toileV.width,toileV.height);n.restore();
   /* l'ombre : sur la dalle seulement, sous lui, plus étroite quand il se présente de face */if(P.vol>.5&&e>.62){const h=cl(P.alt/420),x=D6.BX+e*(P.x+92-D6.BX),y=330+e*(GY+3-330),k=S(e,.62,.74);c.save();c.fillStyle=`rgba(4,2,9,${.62*(1-.6*h)*k})`;for(const q of [1,.72]){c.beginPath();c.ellipse(x,y,270*e*q*lp(.55,1,Math.abs(co))*(1-.25*h),13*e*q,0,0,TAU);c.fill()}c.restore()}
-  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(toileV,0,0);c.restore();return G}
+  c.save();LB.plein.raw(c);c.drawImage(toileV,0,0);c.restore();return G}
 /* une pose de vol, dite en écran : sx, sy centre du corps, e taille, th cap */
 const en=(sx,sy,e,th,o)=>{const x=(sx-D6.BX)/e+D6.BX-92,alt=GY-150-330-(sy-330)/e;return{vol:1,ec:e,th,x,alt,hx:-206,hy:-alt-214,ha:-.06,ro:0,rl:0,g:.25,cav:0,nx:0,ny:0,fx:0,fy:0,...(o||{})}};
 return{draw,vire,en,init,Q}})();

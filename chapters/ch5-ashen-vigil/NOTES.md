@@ -9,3 +9,4 @@
 - 26 déc. 2026, reprise du rendu : cendre par `K5.tas` / `K5.monceau`, fer par `K5.tore`, ombres au sol par `K5.ombre` (fondues, jamais une ellipse nette), jour au bord fondu par `D5.penombre`. La tour vue de près est dans `81-cine-tour.js` (`TOUR5`).
 - 26 déc. 2026, chambre : tout meuble par `MEUB5` (`40-p3-meubles.js`), bois par `veines` et `arete` (`TOIT`), mur taillé par `tailleMur`. Un tas qui monte pendant un sort se cuit une fois (`tasC`).
 - 26 déc. 2026, escalier : `D5.peau`, `balafre`, `cavite`, `pas`, `K5.arete` ; tout débris de pierre par `caillou5` (31), ombre au sol par `K5.ombre`.
+- 26 déc. 2026 : leçon Percer (`enLecon`, `delai`, `lecon()` dans `20-combat.js`) : en phase I, l'ouverture attend l'appui jusqu'à la première réussite.

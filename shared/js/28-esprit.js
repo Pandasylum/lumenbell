@@ -117,7 +117,7 @@ ESP.lumiere=(c,x,y,k,r,rgb)=>{if(k<=.02)return;c.save();c.globalCompositeOperati
 /* traits fins qui jaillissent du choc et se fondent à leur bout */
 ESP.traits=(c,p,u,n,v,sd,an,ou,T,g)=>{if(u<0||u>1.1)return;g=g==null?620:g;T.forEach((col,j)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<n;i++){const vi=.5+.6*HZ(i,sd),t=u/vi;if(t>=1)continue;const a=an+(HZ(i,sd+1)-.5)*ou,s=v*(.4+.8*HZ(i,sd+2)),at=z=>[p[0]+Math.cos(a)*s*z*(1-.25*z),p[1]+Math.sin(a)*s*z*(1-.25*z)+g*z*z],B=at(u),C=at(Math.max(0,u-.11*(1-t*.5))),m=at(Math.max(0,u-.05)),dx=B[0]-C[0],dy=B[1]-C[1],l=Math.hypot(dx,dy)||1,h=(2.6+4.4*HZ(i,sd+3))*(1-t*t)*[1,.5][j];c.moveTo(C[0],C[1]);c.quadraticCurveTo(m[0]-dy/l*h,m[1]+dx/l*h,B[0]+dx/l*h,B[1]+dy/l*h);c.quadraticCurveTo(m[0]+dy/l*h,m[1]-dx/l*h,C[0],C[1])}c.fill()})};
 /* le lieu s'assombrit d'un coup à chaque choc C, force k */
-ESP.noir=(c,u,C,k)=>{let e=0;C.forEach((h,i)=>{const d=u-h;if(d>=0)e=Math.max(e,(k&&k[i]||1)*(d<.06?1:1-sm(w(d,.06,.4))))});if(e>.02){c.fillStyle='rgba(6,3,5,'+.62*e+')';c.fillRect(-150,-150,1260,860)}};
+ESP.noir=(c,u,C,k)=>{let e=0;C.forEach((h,i)=>{const d=u-h;if(d>=0)e=Math.max(e,(k&&k[i]||1)*(d<.06?1:1-sm(w(d,.06,.4))))});if(e>.02){c.fillStyle='rgba(6,3,5,'+.62*e+')';c.fillRect(-260,-150,1480,860)}};
 /* le jour du choc derrière le boss */
 ESP.jour=(c,x,y,e,r,a,b)=>{if(e<.012)return;const G=c.createRadialGradient(x,y,10,x,y,r);G.addColorStop(0,'rgba('+(a||'255,190,96')+','+.85*e+')');G.addColorStop(.4,'rgba('+(b||'224,92,28')+','+.42*e+')');G.addColorStop(1,'rgba(90,24,8,0)');c.fillStyle=G;c.fillRect(-150,-150,1260,860)};
 /* le lien de lumière entre la lanterne du Veilleur et son esprit, à la naissance et au retour */
