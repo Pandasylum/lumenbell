@@ -429,7 +429,7 @@ function renderQ(){
   ctx.save();
   if(Q.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*Q.shake,rand(-1,1)*Q.shake);
   DYN.cam(Q,2);
-  fdRec();if(QR.rg&&Q.cn)FONTE.cam(ctx,Q.cn.t);
+  fdRec();if(QR.rg&&Q.cn)FONTE.cam(ctx,Q.cn.t);const bords=LB.ailes.bords(ctx);
   FDN.back();
   /* rage : voile sombre pendant le cri */
   if(Q.boss.s==='rage'){const b=Q.boss,v=.45*fdE(b.t/.5)*(1-fdE((b.t-(b.dur-.4))/.4));if(v>.01){ctx.fillStyle='rgba(40,4,14,'+v+')';ctx.fillRect(-20,-20,W+40,H+40)}}
@@ -444,7 +444,7 @@ function renderQ(){
   drawHints2();
   drawFx2();drawPfx();
   DYN.braises();
-  ctx.restore();
+  ctx.restore();bords();
   ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(Q.hurt);
 }

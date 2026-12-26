@@ -583,5 +583,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VI : la tour violette et son rempart ont un vrai volume, les fenêtres sont creusées, le village et la rue ne glissent plus sur leur sol. À la fin du Chapitre V, on voit enfin Vharos à sa fenêtre.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : sur téléphone, l'image remplit tout l'écran jusque dans les effets ; le rempart casse pierre par pierre, le chemin du village mène vraiment à la porte de la tour.
 - 26 déc. 2026 · Chapitre IV : sur téléphone, l'ombre du grand contre et le givre de l'intro vont jusqu'aux vrais bords de l'écran. L'épée de la Sentinelle tient enfin d'un seul morceau.
+- 26 déc. 2026 · Chapitre I : la scène de fin garde le sommet comme le combat l'a laissé, avec le marteau, les blocs et les dalles brisées. Rien ne se découvre plus au bord de l'écran quand ça tremble.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : la porte, le rempart et la brèche sont repeints ; le bois casse en fibres, la pierre en vraies pierres, la poussière s'étire au lieu de rouler en boules.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : dans les grands contres, ce sont de vrais morceaux du rempart qui volent ; à la fin, l'anneau de fer est rouillé et sa gravure se lit mieux.

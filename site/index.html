@@ -3166,6 +3166,10 @@ LB.ailes=(()=>{
     const re=()=>{geo();apply()};addEventListener('resize',re);addEventListener('orientationchange',re);re()}
   attach();
   A.raw=X_=>o.sT.call(X_,1,0,0,1,0,0);
+  A.bords=c=>{const m=o.gT.call(c);return()=>{const w=A.rw(c.canvas),h=c.canvas.height,L=m.e-X*m.a,R=m.e+(W+X)*m.a,Hh=m.f,B=m.f+H*m.d,g=v=>v>.5?Math.min(80,Math.ceil(v)+1):0,l=g(L),r=g(w-R),t=g(Hh),b=g(h-B);
+    if(!(l||r||t||b))return;c.save();c.globalAlpha=1;c.globalCompositeOperation='source-over';
+    const f=(sx,sy,ex,ey,x,y,dw,dh)=>{o.sT.call(c,sx,0,0,sy,ex,ey);o.dI.call(c,c.canvas,x,y,dw,dh,x,y,dw,dh)};
+    if(l)f(-1,1,2*l,0,l,0,l,h);if(r)f(-1,1,2*(w-r),0,w-2*r,0,r,h);if(t)f(1,-1,0,2*t,0,t,w,t);if(b)f(1,-1,0,2*(h-b),0,h-2*b,w,b);c.restore()}};
   A.rw=c=>c===cv?wd.get.call(cv):c.width;
   return A;
 })();

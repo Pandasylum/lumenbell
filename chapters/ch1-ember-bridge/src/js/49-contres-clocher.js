@@ -158,6 +158,8 @@ Object.assign(RIP,{
  p3(){const r=R&&R.mode==='play'&&R.rip;return r?{k:r.k,u:r.u,s:RIP.scenes[r.k]}:null},
  /* au sol, sous lui, une fois retombés ; en l'air, devant lui */
  auSol(c){if(R&&R.bl&&R.bl.vol)for(const o of R.bl.vol)if(R.time-o.t>=POSE_AU_SOL)morceau(c,o)},
+ /* tous posés, comme à la fin du combat (statue, outro) ; sans combat avant (outro depuis le menu) : la joue et l'épaule */
+ reste(c){const V=R&&R.bl&&R.bl.vol||[{m:2,p:[BX+C3X+20,DECK-30],v:[-210,-430],tour:11,S:DECK+16,s:1.15},{m:3,p:[BC[0]-120,DECK-190],v:[-250,-330],tour:-8,S:DECK+20,s:1.05}];for(const o of V)PLAIES.vole(c,PLAIES.morceau(o.m),o.p,o.v,o.tour,o.S,99,o.s)},
  enLair(c){if(R.bl.vol)for(const o of R.bl.vol)if(R.time-o.t<POSE_AU_SOL)morceau(c,o)},
  /* la grande cloche pendant l'ultime : son angle, sinon null ; sonne : le bronze qui chauffe autour de son dessin */
  cloche(){const r=R&&RIP.cours();return r&&r.k==='cloche'?cloche.ang(r.u):null},
