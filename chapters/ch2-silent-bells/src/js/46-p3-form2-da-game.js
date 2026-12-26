@@ -46,13 +46,13 @@ const P4DA=(()=>{
             const E=DA3();E.ride(c,D.HXM(),(gt-h)/.8,120);E.ride(c,D.HXM(),(gt-h-.12)/.8,80,.8)}});   // planche : l'eau ondule en cercles à chaque coup de la cloche
         if(!th.done&&gt>th.ta)S.shake=Math.max(S.shake,3)}
       else if(th.k==='burst'){
-        const tau=D.warp(gt,[[th.t0,.4],[th.ta,1.6],[th.ta+1.1,2.7]]),post=gt>th.ta?clamp((gt-th.ta)/1.1,0,1):0;
-        meds.push(m=>D.eclatMed(tau,m));eds.push(p=>D.eclatPose(tau,p));fxs.push(c=>D.eclatFx(c,tau));
+        const tau=D.warp(gt,[[th.t0,.4],[th.ta-.3,1.6],[th.ta,2],[th.ta+.7,2.7]]),post=gt>th.ta?clamp((gt-th.ta)/1.1,0,1):0;
+        meds.push(m=>D.eclatMed(tau,m));eds.push(p=>D.eclatPose(tau,p));fxs.push(c=>{c.save();if(SUR.porteur()>.06)SUR.coupe(c);D.eclatFx(c,tau);c.restore();const F=[];for(let h=th.ta;h<th.tb-.12;h+=.24)F.push(h);SUR.souffle(c,th,{source:[D.MED.x,D.MED.y],contact:th.ta,fin:th.tb,fronts:F,col:'206,250,255'})});
         if(post>0&&!th.bf){th.bf=1;S.shake=14;burst(LX,MEDY(),40,'#bff6ff',9,.9);MUSIC.fx('bellCascade')}}
-      else if(th.k==='implode'){const IF=IMPLODE_FX,c=clamp((gt-th.t0)/(th.tb-th.t0),0,1),calm=gt>=th.tb-IF.quiet&&gt<th.tb,post=gt>th.tb?clamp((gt-th.tb)/1.1,0,1):0;
-        const tau=D.warp(gt,[[th.t0,4.2],[th.tb,5.9],[th.tb+1.1,7]]);
-        if(S.p4glas){S.p4glas.tb=th.tb;S.p4glas.t0=th.t0;meds.push(m=>D.glasMed(tau,m))}   // glas chevauché : les pièces restent au sol (dessin plus bas)
-        else{meds.push(m=>D.glasMed(tau,m));eds.push(p=>D.glasPose(tau,p));fxs.push(c=>D.glasFx(c,tau))}if(tau>4.2&&tau<5.9)s.tent=1;
+      else if(th.k==='implode'){const IF=IMPLODE_FX,c=clamp((gt-th.t0)/(th.tb-th.t0),0,1),tc=S.p4glas?th.tb:th.tb-.28,calm=gt>=tc-IF.quiet&&gt<tc,post=gt>tc?clamp((gt-tc)/1.1,0,1):0;   // tc : le souffle touche le bord du dôme ; il a fini de passer quand la garde peut se rouvrir
+        const tau=D.warp(gt,S.p4glas?[[th.t0,4.2],[th.tb,5.9],[th.tb+1.1,7]]:[[th.t0,4.2],[tc-.27,5.9],[tc,6.24],[tc+.8,7]]);
+        if(S.p4glas){S.p4glas.tb=th.tb;S.p4glas.t0=th.t0;meds.push(m=>D.glasMed(tau,m));fxs.push(c=>SUR.souffle(c,th,{source:[D.MED.x,D.MED.y],contact:th.ta,fin:th.tb,inv:1,col:'226,252,250'}))}   // glas chevauché : les pièces restent au sol (dessin plus bas)
+        else{meds.push(m=>D.glasMed(tau,m));eds.push(p=>D.glasPose(tau,p));fxs.push(c=>{c.save();if(SUR.porteur()>.06)SUR.coupe(c);D.glasFx(c,tau);c.restore();const o={source:[D.MED.x,D.MED.y],col:'214,252,255'};SUR.souffle(c,th,{...o,contact:th.ta,fin:tc-.1,inv:1,fronts:[]});SUR.souffle(c,th.bl||(th.bl={}),{...o,contact:tc,fin:th.tb,fronts:[tc,tc+.09,tc+.18]})})}if(tau>4.2&&tau<5.9)s.tent=1;
         S.shake=Math.max(S.shake,calm?0:c*(1-post)*IF.rumble);
         if(post>0&&!th.bf){th.bf=1;S.shake=22;S.flashT=gt;burst(LX,MEDY(),70,'#e8fdff',11,1.1);burst(LX,MEDY(),IMPLODE_FX.sprayN,'#ffffff',IMPLODE_FX.sprayV,1.4,.1);MUSIC.fx('explosion')}
         if(post>0&&post<1){const dist=Math.hypot(HX+20-LX,GY-80-MEDY()),rw=dist*IF.reach*eout(clamp(post/IF.waveT,0,1));
@@ -66,7 +66,7 @@ const P4DA=(()=>{
       else if(th.k==='disp'){
         if(gt<th.ti+.05)fxs.push(c=>D.recompFragment(c,D.ei(D.S01(gt,th.t0,Math.max(.1,th.ti-th.t0)))));
         if(th.done&&!th.sf){th.sf=1;S.shake=12;burst(LX,MEDY(),40,'#9ff2ff',8,.9);MUSIC.fx('bellCascade')}}
-      else if(th.k==='gulf'){if(gt<th.tb+.6){const tau=D.warp(gt,[[th.t0,.4],[th.ta,2.0],[th.tb,5.0],[th.tb+.5,5.5]]);fxs.push(c=>D.gouffre(c,tau,RT(gt)));meds.push(m=>{m.o+=.25*D.S01(tau,.4,1)})}
+      else if(th.k==='gulf'){if(gt<th.tb+.6){const tau=D.warp(gt,[[th.t0,.4],[th.ta,2.0],[th.tb,5.0],[th.tb+.5,5.5]]);fxs.push(c=>{D.gouffre(c,tau,RT(gt));SUR.souffle(c,th,{source:[D.MED.x,D.MED.y+10],contact:th.ta,fin:th.tb,inv:1,col:'196,255,240',coul:Math.round((th.tb-th.ta)*5)})});meds.push(m=>{m.o+=.25*D.S01(tau,.4,1)})}
         if(gt>=th.ta&&!th.s1){th.s1=1;MUSIC.fx('swell')}if(gt>=th.tb&&!th.s2){th.s2=1;S.shake=Math.max(S.shake,14);MUSIC.fx('bellBig')}}
       else if(th.k==='spit'){if(gt<th.ti+.7)fxs.push(c=>D.crache(c,gt,th.tl,th.ti,th.tl-th.t0,th.i,th.big,RT(gt)));
         if(th.done&&!th.bf){th.bf=1;burst(hit.x,hit.y,th.res==='ok'?(th.big?30:14):8,'#dff8ff',th.big?8:5,.5);MUSIC.fx(th.big?'bellBig':'bellHit');if(th.big)S.shake=Math.max(S.shake,16)}}
