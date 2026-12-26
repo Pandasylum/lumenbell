@@ -4,7 +4,7 @@ Demande : la Direction, nuit du 26 au 27 décembre. Pas encore jugé : Kevin voi
 Aucun geste, temps, fenêtre, son ni texte ne change.
 
 ## Chapitre IV (14 points)
-Ombres, eau et esprit bien placés autour du dôme ; vague et encre sans bord découpé ; chaîne, reflet, rayonnage et éclats qui reposent sur quelque chose ; lune derrière les nuées. 16 images de référence changent : à reprendre seulement après l'accord de Kevin.
+Ombres, eau et esprit bien placés autour du dôme ; vague et encre sans bord découpé ; chaîne, reflet, rayonnage et éclats qui reposent sur quelque chose ; le meuble tombé sur le quai se couche, avec son épaisseur ; lune derrière les nuées. 16 images de référence changent : à reprendre seulement après l'accord de Kevin.
 
 ## Chapitre V (3 points)
 - Phase II : le vieil homme respire, sa barbe bouge, il se protège le visage aux grands chocs (`sec` de force 9 et plus).
@@ -17,7 +17,7 @@ Ombres, eau et esprit bien placés autour du dôme ; vague et encre sans bord d�
 - Contres de la phase III : lumières sans bord net.
 - Passage à la partie 3 : la lumière suit le bras jusqu'au cœur.
 - Entrée de la phase III : le titre se place à gauche de la gueule (`LB.scene.nom` reçoit un décalage facultatif `dec`).
-- Fin de la phase I : la lumière noie l'image au lieu d'une coupe sèche ; cinq cassures d'obsidienne au lieu d'une.
+- Fin de la phase I : la lumière part du Roi au lieu d'une coupe sèche, les bords restent sombres ; cinq cassures d'obsidienne au lieu d'une.
 - Vent des ailes raté : le dôme brisé passe devant la brume. Étole reçue sans dôme : le Veilleur se voit entre les pans.
 
 Laissés au fil des effets : traînée de la lanterne, traits de l'aspiration, couleur du coup raté.
