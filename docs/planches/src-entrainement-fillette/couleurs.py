@@ -35,6 +35,8 @@ APPUIS=[
   for(const z of GZ)OL(GX0,z-12,12,24,1.45);OL(CHAT_B[0],CHAT_B[1],46.4,44,1.3);botte(c,1106,560,0,.86,5);"""),
  # la lune est droit derrière le mannequin : l'ombre de la meule vient vers nous, pas de côté
  ("c.ellipse(-14,5,74,13,0,0,TAU)","c.ellipse(0,6,62,14,0,0,TAU)"),
+ # le pan tombé où le chaton s'assoit : le lierre part plus bas, on voit le dessus de la pierre, son bout cassé et son arête claire
+ ("lierre(c,[P(556,ZR,104),P(540,ZR,84),P(548,ZR,60),P(530,ZR,34)],15,46,5,2.5);","lierre(c,[P(572,ZR,80),P(554,ZR,66),P(556,ZR,44),P(536,ZR,20)],13,46,5,2.5);{const [a,b,h]=MER[3],e=b-30;poly(c,w(a,e,ZR2,h,ZR,h),css(ramp(PI_,.86)));trait(c,[P(a,ZR,h),P(e,ZR,h)],RIM+'.95)',1.5)}"),
  # les touffes grandissent en approchant
  ("touffe(c,p[0],p[1],s,d)}","touffe(c,p[0],p[1],(s*.3+.7)*F(z),d)}")]
 def accorde(s):

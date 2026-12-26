@@ -35,6 +35,8 @@ rep("else if(E.m==='a'){","""else if(E.m==='a'){if(r>=0){/* il s'assoit près d'
       const F=RIEUSE.FT,b=ez((r-F.front[0])/.28)*(1-ez((r-F.front[0]-F.front[1]+.4)/.4)),g=RIEUSE.calin,v=ez((r-6.300)/.16);o.dx=5.500*b+1.200*g-1*v;o.dy=1.500*b-1.200*g-1.500*v+.5*g*Math.sin(t*11);o.r=.3*b-.42*g-.1*v+.04*g*Math.sin(t*5.500);o.rx=1;if(g>.5||b>.6)o.dort=1}
     else """)
 rep("E.m!=='dodo'?Math.sin","E.m!=='dodo'&&r<0?Math.sin")
+# assis sur le pan tombé, son ombre s'arrête au bord de la pierre
+rep("c.fillStyle='rgba(20,9,22,.42)';c.beginPath();c.ellipse(E.x,E.y+.8,11*s,2.300,0,0,TAU);c.fill()","c.save();if(r>=0){c.beginPath();c.rect(503.300,295,32.700,4);c.clip()}c.fillStyle='rgba(20,9,22,.42)';c.beginPath();c.ellipse(E.x,E.y+.8,11*s,2.300,0,0,TAU);c.fill();c.restore()")
 rep("o={clin:(t%4.300)<.11,rx:1}","o={clin:(t%4.300)<.11,rx:1,inv:E.dir<0}")
 rep("c.arc(0,0,5.900,-1.150,.35);c.stroke();c.restore()}\nconst queue","o.inv?c.arc(0,0,5.900,Math.PI-.35,Math.PI+1.150):c.arc(0,0,5.900,-1.150,.35);c.stroke();c.restore()}\nconst queue")
 rep("const age=(t,k)=>{const q=((t%TC.tour)+TC.tour)%TC.tour;","const age=(t,k)=>{const q=cal(t).q;")
