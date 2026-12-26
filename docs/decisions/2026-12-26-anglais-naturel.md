@@ -152,7 +152,7 @@ L'anglais du C7 (`2026-12-26-c7-textes-des-fins.md`) a été relu dans le même 
 | Out there, a white light beats faintly. | Out there, a white light pulses faintly. |
 | The Watcher strikes and takes the lantern. A small violet glow stirs inside. | The Watcher strikes and takes the lantern. Inside it, a small violet light comes back to life. |
 | The tower goes dark. Those below will not see it again. | The tower goes dark. The people below will never see it again. |
-| The Watcher holds back. The lantern seals Vharos into the stone. | The Watcher holds back his blow. The lantern seals Vharos in the stone. |
+| The Watcher holds back. The lantern seals Vharos into the stone. | The Watcher holds back. The lantern seals Vharos in the stone. |
 | The tower still shines. No footstep echoes on the rampart now. | The tower still shines. No one walks on the rampart anymore. |
 
 ## Menus et réglages (13)

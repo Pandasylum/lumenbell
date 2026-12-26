@@ -25,7 +25,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
     plan(16,12,[[4,7.4],[8.4,11.4]],_('The Watcher strikes and takes the lantern. Inside it, a small violet light comes back to life.',"Le Veilleur frappe et prend la lanterne. Une petite lueur violette s'y ranime."),{enter:choisit('sacrifier'),sons:[['impact',1.27,.9],['vibre',8]],suite:17}),
     plan(17,8,[[3.8,5.4],[5.5,7.6]],_('The tower goes dark. The people below will never see it again.',"La tour s'éteint. En bas, on ne la reverra plus."),{sons:[['eteint',3.2]],suite:20}),...commun()];
   const sceller=()=>[
-    plan(18,9,[[.7,2.8],[3.2,7]],_('The Watcher holds back his blow. The lantern seals Vharos in the stone.',"Le Veilleur retient son bras. La lanterne scelle Vharos dans la pierre."),{enter:choisit('sceller'),suite:19}),
+    plan(18,9,[[.7,2.8],[3.2,7]],_('The Watcher holds back. The lantern seals Vharos in the stone.',"Le Veilleur retient son bras. La lanterne scelle Vharos dans la pierre."),{enter:choisit('sceller'),suite:19}),
     plan(19,8,[[.8,3.3],[3.6,7.6]],_('The tower still shines. No one walks on the rampart anymore.',"La tour brille encore. Aucun pas ne résonne plus sur le rempart."),{suite:20}),...commun()];
   const frappe=st=>{if(st.choix&&st.lt>=CHOIX_T.dit&&!st.pris){st.pris=1;st.suite(sacrifier())}};
   const choix=()=>plan(15,8,[[1,5.6]],_('“Take the lantern, if you can bear what comes with it.”',"« Prends la lanterne, si tu en supportes les conséquences. »"),{voix:1,suite:18,

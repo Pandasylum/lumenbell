@@ -48,6 +48,6 @@ Genere par `node tests/texts.js ch6 --write` depuis `site/ch6/index.html` : tous
 | 42 | Chapter VII · The First Bell. To be continued. | Chapitre VII · The First Bell. À suivre. |
 | 43 | The Watcher strikes and takes the lantern. Inside it, a small violet light comes back to life. | Le Veilleur frappe et prend la lanterne. Une petite lueur violette s'y ranime. |
 | 44 | The tower goes dark. The people below will never see it again. | La tour s'éteint. En bas, on ne la reverra plus. |
-| 45 | The Watcher holds back his blow. The lantern seals Vharos in the stone. | Le Veilleur retient son bras. La lanterne scelle Vharos dans la pierre. |
+| 45 | The Watcher holds back. The lantern seals Vharos in the stone. | Le Veilleur retient son bras. La lanterne scelle Vharos dans la pierre. |
 | 46 | The tower still shines. No one walks on the rampart anymore. | La tour brille encore. Aucun pas ne résonne plus sur le rempart. |
 | 47 | “Take the lantern, if you can bear what comes with it.” | « Prends la lanterne, si tu en supportes les conséquences. » |
