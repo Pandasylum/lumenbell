@@ -21,6 +21,9 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(o.ph),J={coups:0,co
     const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);if(o.ph>1)Z.entre(o.ph);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,{...o,ph:PH,pas:PH===1?42:60},ROBOT.toString()]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
+    /* leçon (Percer) : Facile et Normal, la première ouverture attend l'appui, la phrase et le bouton qui bat le disent ; percée une fois, tout est noté. Difficile : elle se referme */
+    const L=await part({joue:1,passe:1,max:40}),o=await pg.evaluate(async()=>{const Z=window.__lbTest.chap,P=Z.phase(1),bat=()=>document.getElementById('ward').classList.contains('hint'),o=[P.ouverte(),!!document.querySelector('.lbcons'),bat()];if(P.ouverte()){Z.appuie();Z.relache();await window.__avance(200)}return o.concat(Z.LB.lecon.faite(),Z.LB.tuto.seen().includes('pierce'),bat()).join(' ')});
+    if(PH===1&&d!=='hard')dit('leçon',{...L,o},L.perdus===0&&L.contres===0&&o==='true true true true true false');
     let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.bond===0&&/rage1/.test(r.vus)&&/ultime/.test(r.vus)&&(d!=='hard'||/rage2/.test(r.vus)));
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(36000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
