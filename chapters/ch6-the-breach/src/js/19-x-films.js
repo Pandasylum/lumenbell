@@ -231,7 +231,7 @@ const {T,cl,ez,lp,rn,lg,poly,brise,ligne,lueur,eclat,chaine,lanterne,oeil,main,B
 const S=(p,a,b)=>ez((p-a)/(b-a)),
  cam=(c,z,x,y)=>{c.translate(480,270);c.scale(z,z);c.translate(-x,-y)},
  voile=(c,col,a)=>{if(a<=0)return;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=Math.min(1,a);c.fillStyle=col;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()};
-const secoue=(c,t,a)=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540;c.translate(480+Math.sin(t*71)*a,270+Math.cos(t*57)*a);c.scale(z,z);c.translate(-480,-270)}};
+const secoue=(c,t,a)=>{if(a>0&&!LB.motion.reduced()&&LB.access.get('shake')){const z=1+a*2.200/540;c.translate(480+Math.sin(t*71)*a,270+Math.cos(t*57)*a);c.scale(z,z);c.translate(-480,-270)}};
 const veil=(c,x,y,t,pose,o)=>{c.fillStyle='rgba(6,4,14,.42)';c.beginPath();c.ellipse(x,y+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,y,pose||'idle',t,{id:'p',lanternCol:LB.BRAND.lantern,...o})};
 const marche=(c,x,y,t)=>veil(c,x,y-Math.abs(Math.sin(t*4.200))*2.600,t,'walk',{k:t});
 const TX=640,

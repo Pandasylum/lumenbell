@@ -21,7 +21,7 @@ const pPassage=()=>{const N=PS,p=pNais(),B={q:[906,HY-8],a:.09},V0=vit5(),m1=p.m
     if(t<N.verse-.5)m1.call(p,c,t,X);
     const k=S01(t,N.verse,.9)*(1-S01(t,N.plein,.5));if(k>0)versement(c,t,[352,336],X.G.coeur,k,S01(t,N.verse,N.plein-N.verse))},
    dev(c,t,X){CD.bouffee(c,640,HY+6,t-NA.prend-.2,150,34,82,{dur:1.2,n:20});CD.bouffee(c,320,HY+2,t-N.pied,50,16,84,{dur:.7,n:8});
-    /* la lumière gagne la chambre, puis retombe : ni éclat, ni souffle */const g=X.G.coeur,d=t-N.plein,m=d<0?Math.pow(cl(1+d/.9),2):Math.pow(1-cl(d/1.7),1.5);if(m>0){CA.lueur(c,g[0],g[1],460,m);c.save();c.globalAlpha*=cl(m*1.25-.12);c.fillStyle='#eceff2';c.fillRect(-190,-20,1340,600);c.restore()}
+    /* la lumière gagne la chambre, puis retombe : ni éclat, ni souffle */const g=X.G.coeur,d=t-N.plein,m=d<0?Math.pow(cl(1+d/.9),2):Math.pow(1-cl(d/1.7),1.5);if(m>0){CA.lueur(c,g[0],g[1],460,m);c.save();c.globalAlpha*=cl(m*1.25-.12)*LB.access.voile();c.fillStyle='#eceff2';c.fillRect(-190,-20,1340,600);c.restore()}
     for(const a of [N.plein+1.75,N.plein+2.2])nuee(c,436,338,t-a,15,86,.8);
     /* la cendre retombe sur eux pendant qu'il attend */{const u=ez(S01(t,N.plein+.8,1))*(1-ez(S01(t,N.lame,1.2)));if(u>0){const G=[];for(let i=0;i<90;i++){const w=(H2(i,11)+t*(.09+.07*H2(i,12)))%1;G.push([270+470*H2(i,13)+Math.sin(t+i)*10,70+380*w,(1.5+2.2*H2(i,14))*Math.sin(PI*w),i+t])}c.save();c.globalAlpha*=u;CD.grains(c,G,.86,.85);c.restore()}}
     /* la lumière qui monte dans la barre */{const u=S01(t,N.lame,.95);if(u>0&&u<1){const b=X.G.base,e=X.G.bout,q=[lp(b[0],e[0],u),lp(b[1],e[1],u)];CA.lueur(c,q[0],q[1],90,.8*Math.sin(PI*Math.min(1,u*1.1)))}}}})};

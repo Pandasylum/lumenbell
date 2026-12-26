@@ -10,7 +10,7 @@ const r0=s.indexOf('const T6R=',a),r1=s.indexOf('\nreturn{RUE,rempart,q3,longue,
 let src=s.slice(i,a)+'\n'+T6R+'\n'+s.slice(s.indexOf('\n',j)+1,e);
 const une=(x,y,n)=>{const k=src.split(x).length-1;if(k!==(n||1))throw new Error(k+' × '+x.slice(0,70));src=src.split(x).join(y)};
 une('S6.T6R(','T6R(',2);
-une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540");
+une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()&&LB.access.get('shake')){const z=1+a*2.200/540");
 une("voile(c,'#fff2d8',q>0?.22*","voile(c,'#fff2d8',q>0?LB.access.voile()*.22*");
 // P6.init ne cuit que ce qu'on lui nomme ; R6 sait rendre ses maisons
 une("function init(){Q.aV=","function init(V){if(V.base){Q.aV=");une("Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);","}if(V.l3){Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);F.t1=plein(c=>D6.brFond(c,1))}");
