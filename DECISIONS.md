@@ -283,3 +283,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C7 : trois fins remplacées (Porter · trône, Briser · sol, Partager · cloche), phrases du choix, brief de direction du chapitre · docs/decisions/2026-12-26-c7-fins-et-direction.md
 - 2026-12-26 · C5 : chambre, lit, escalier, village et fin repeints au niveau de la crypte (`MEUB5`, `caillou5`, `D5.peau`) · docs/decisions/2026-12-26-c5-chambre-escalier.md
 - 2026-12-26 · C6 : images reprises (téléphone sans coupure, chute, rempart, village), `LB.plein` pour tout effet plein écran · docs/decisions/2026-12-26-c6-images-reprises.md
+- 2026-12-26 · C6 : tous les décors au niveau de la crypte du C5, matières communes, casse en fibres, poussière en voiles · docs/decisions/2026-12-26-c6-niveau-crypte.md
