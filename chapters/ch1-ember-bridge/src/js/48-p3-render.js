@@ -270,14 +270,14 @@ function col3Ciel(){
 function drawHits3(){GST.poussiere();col3Fx();drawHits3a();k3bombes();drawHitsX()}
 /* ===== coup de queue en pivot et onde de flammes (maquette validée colosse-queue-onde.js) : aplats nets, ni flou ni ombre ===== */
 /* traînée de feu derrière la pointe de la queue */
-const k3sillage=(c,pts,al)=>{if(pts.length<3||al<=0)return;const D=[];for(let i=pts.length-1;i>=Math.floor(pts.length*.4);i--)D.push(pts[i]);FXN.sillage(c,D,17*al)};
+const k3sillage=(c,pts,al)=>{if(pts.length<3||al<=0)return;const D=[];for(let i=pts.length-1;i>=0;i--)D.push(pts[i]);FXN.sillage(c,D,17*al)};
 function drawQueueFx(a,h,d,i){
   const k=COL3.k,Z=k&&k.Z;if(!Z)return;
   const c=ctx,t=a.t,H=h.at,haut=i%2===1,a0=H-(haut?.2:.16);
-  if(t>a0&&d<.22){const pts=[],fin=Math.min(t,H),deb=Math.max(a0,t-.09);if(fin>deb)for(let j=0;j<=10;j++)pts.push(col3QTip(Z,k3l(deb,fin,j/10),k.x0));k3sillage(c,pts,(d<0?1:1-d/.22)*.8)}
-  k3contact(c,[PX+118,DECK-(haut?70:46)],d,haut?110:92,41+i);
-  if(!haut)k3pas(c,PX+150,d,1.3,44+i);
-  else if(d>0)k3fente(c,PX+120,PX+196,d/.15,1-k3ez((d-.3)/.5));
+  if(t>a0&&d<.22){const pts=col3QFeu(Z,t,k.x0);k3sillage(c,pts,(d<0?1:1-d/.22)*.95)}   /* le feu naît du bout de la queue et la suit */
+  const gx=garde3(h,PX+118);k3contact(c,[gx,DECK-(haut?70:46)],d,haut?110:92,41+i);
+  if(!haut)k3pas(c,gx+32,d,1.3,44+i);
+  else if(d>0)k3fente(c,gx+2,gx+78,d/.15,1-k3ez((d-.3)/.5));
   if(i===0)k3pas(c,k.x0,t-(Z.P0+.22),1,45);   /* il retombe du pivot */
   if(H===Z.HL)k3pas(c,k.x0,t-(Z.R1-.04),1.6,46);   /* il se retourne et retombe lourdement */
 }
@@ -293,7 +293,7 @@ function k3aspire(c,p,m,tm){const k=k3bump(m,.25,1.15,.2);if(k<=0)return;c.save(
   c.restore()}
 const k3ondeSol=(...a)=>RET.ondeSol(...a);
 function drawOnde(a,h,d){
-  const k=COL3.k;if(!k)return;const c=ctx,tm=reduce?0:R.time,m=col3OndeM(a,h),x1=PX+122;
+  const k=COL3.k;if(!k)return;const c=ctx,tm=reduce?0:R.time,m=col3OndeM(a,h),x1=garde3(h,PX+122);
   if(m<.2||m>3.4)return;
   k3aspire(c,k.coeur,m,tm);
   if(m>ONDE.imp){
@@ -303,7 +303,7 @@ function drawOnde(a,h,d){
     k3ondeSol(c,h.bx,v,x1,u,1-k3ez((m-2.8)/.6),61);
     k3vague(c,h.bx-6,x1,u,m-ONDE.vg,tm);
   }
-  k3contact(c,[PX+118,DECK-62],d,96,63,['#ff9a35','#ffe08a','#fff6d8']);
+  k3contact(c,[garde3(h,PX+118),DECK-62],d,96,63,['#ff9a35','#ffe08a','#fff6d8']);
 }
 function drawHitsX(){
   const a=R.atk;if(!a)return;
@@ -355,7 +355,6 @@ function renderR(){
   DYN.braises();
   ctx.restore();bords();
   BEL3.vig(ctx);
-  if(R.repris!=null)RACCORD.pose(ctx,R.time-R.repris);   /* la dernière image de sa seconde vie se fond dans le combat */
   fxBlesse(R.hurt);
   let fade=0;
   if(R.mode==='won'&&R.boss.t>1.6)fade=clamp01((R.boss.t-1.6)/1.2)*.6;

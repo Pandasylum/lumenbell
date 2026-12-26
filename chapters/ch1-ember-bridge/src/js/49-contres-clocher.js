@@ -31,6 +31,7 @@ const SOL1={hx:18,hy:34,b:-.62,v:-.5,a:-.56,te:.34,ja:16,F:[34,-44,-1],kf:[-24,-
  VA={hx:-10,hy:26,b:-.34,v:-.36,a:-.42,te:.1,ja:15,H:[-170,-120],ho:1,N:[-30,-70],no:1};
 const cles=(L,u)=>{let i=0;while(i<L.length-2&&u>=L[i+1][0])i++;const A=L[i],B=L[i+1],q=w(u,A[0],B[0]);return[A,B,B[2]==='i'?q*q*q:B[2]==='o'?eo(q):sm(q)]};
 const pose=(L,u,p)=>{const[A,B,q]=cles(L,u),ka=A[1]?1:0,kb=B[1]?1:0;if(A[1]&&B[1]){const g={};for(const f in{...A[1],...B[1]}){const a=A[1][f]==null?p[f]:A[1][f],b=B[1][f]==null?p[f]:B[1][f];g[f]=typeof b==='number'?lp(a||0,b,q):b.map((x,i)=>lp(a?a[i]:x,x,q))}mele(p,g,1)}else mele(p,A[1]||B[1]||{},lp(ka,kb,q))};
+/* arête du parapet enneigé du premier plan : rien de l'esprit ne passe devant */const BORD=452;
 const plus=(A,B)=>({...A,...B});
 const P1=[[0,0],[T1.prend+.04,0],[T1.choc-.1,VA,'i'],[T1.choc,SOL1,'i'],[T1.choc+.07,plus(SOL1,{hy:28,te:.6,b:-.56}),'o'],[T1.choc+.2,SOL1],[1.46,SOL1],[T1.leve,HAUT],[1.84,plus(HAUT,{te:.2,a:-.1})],[T1.choc2,plus(SOL1,{te:.2,hy:38}),'i'],[T1.choc2+.07,plus(SOL1,{hy:30,te:.56,b:-.54}),'o'],[T1.choc2+.22,plus(SOL1,{hy:38})],[2.75,plus(SOL1,{hy:38,te:.44})],[3.3,plus(HAUT,{te:.24,H:[-130,-26],N:[60,-30],ja:10})],[4.3,0]];
 const masse={E:E1,C:[T1.choc,T1.choc2],
@@ -40,7 +41,7 @@ const masse={E:E1,C:[T1.choc,T1.choc2],
  libre(p,u,vers){pose(P1,u,p);if(u<T1.prend-.02||u>T1.lache)return;const t=vers(ESP.bout(E1,u,-4)),k=1-sm(w(u,T1.lache-.14,T1.lache));p.tire=q=>[lp(q[0],t[0],k),lp(q[1],t[1],k)]},
  corps:(c,fn,u)=>corpsR(c,u,E1,masse.C,fn),
  derriere(c,u){ESP.nuit(c,u,E1,.36);if(!(u>.72&&u<T1.lache))ESP.corps(c,u,E1)},
- /* devant le Colosse, derrière le Veilleur */milieu(c,u){if(u>.72&&u<T1.lache)ESP.corps(c,u,E1)},
+ /* devant le Colosse, derrière le Veilleur */milieu(c,u){if(u>.72&&u<T1.lache)RIP.sousBord(c,BORD,()=>ESP.corps(c,u,E1))},
  devant(c,u){const b=ESP.bout(E1,u);
   /* la crosse passe devant lui quand elle tient la chaîne */
   [T1.prend].forEach(h=>{const d=u-h;if(d>=0&&d<.6){ESP.traits(c,b,d,14,420,7,-.3,2,['#ffd27a','#fffdf0']);k3eclats(c,b[0],b[1],d,10,['#cfd8ff','#8d86b8','#fff0c2'],260,19,DECK+5)}});
@@ -63,7 +64,7 @@ const masse2={E:E2,C:[T2.choc],
  libre(p,u,vers){pose(P2_,u,p);if(tenue(u)){p.dosM=0;p.ham=null}if(u>T2.saisit-.35&&u<T2.range+.1){const k=sm(w(u,T2.saisit-.35,T2.saisit))*(1-sm(w(u,T2.range-.1,T2.range+.1))),m=MA_(u),l=u<T2.saisit?70:lp(70,96,w(u,T2.saisit,T2.range)),q=vers([m[0]-Math.cos(m[2])*l,m[1]-Math.sin(m[2])*l]);p.N=[lp(p.N[0],q[0],k),lp(p.N[1],q[1],k)];p.no=lp(p.no||.4,0,k);p.ng=lp(p.ng||0,1,k);/* il la relève : son poing se referme sur le manche, par-dessus */if(u>=T2.saisit&&u<T2.range){{const z=vers(m);p.ham={x:z[0],y:z[1],a:m[2]}};p.hamDer=dessous(u);p.hamAv=!p.hamDer;p.nDev=!p.hamDer;p.ng=1}}},
  corps:(c,fn,u)=>corpsR(c,u,E2,masse2.C,fn),
  derriere(c,u){ESP.nuit(c,u,E2,.36);if(u<.5||u>=T2.lache)ESP.corps(c,u,E2);if(tenue(u)&&u<T2.saisit&&dessous(u))masseDe(c,u)},
- milieu(c,u){if(u>=.5&&u<T2.lache)ESP.corps(c,u,E2)},
+ milieu(c,u){if(u>=.5&&u<T2.lache)RIP.sousBord(c,BORD,()=>ESP.corps(c,u,E2))},
  devant(c,u){
   if(tenue(u)&&u<T2.saisit&&!dessous(u)){for(let i=5;i>0;i--){const t=u-i*.012;if(t>1.24&&u<T2.choc+.04&&t<T2.choc){c.save();c.globalAlpha*=.1*(6-i)/2;masseDe(c,t);c.restore()}}masseDe(c,u);
    /* sa main se referme par-dessus le manche : c'est lui qui la tient */if(u>=T2.arr-.06&&u<T2.lache){const h=ESP.main(E2,u);c.save();c.beginPath();c.ellipse(h[0],h[1],26,24,0,0,TAU);c.clip();ESP.corps(c,u,E2);c.restore()}}

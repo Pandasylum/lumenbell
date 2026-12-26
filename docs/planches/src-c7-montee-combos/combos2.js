@@ -1,0 +1,42 @@
+/* ================= Salle II · l'Ancien de Rouille : ses deux combos ================= */
+const EAU2={ton:'eau',puce:(c,i,x,y,a)=>goutte(c,i,x,y,a),n:46};
+/* la planche qu'elle portait : elle flotte sur son dos, puis nous arrive dessus en tournant */
+const PL2=118,planche2=(c,s,a,m)=>{const W=m.L[a.i-1],T=a.t,t0=T-.8,P=[PG[0]+14,ZV-a.g.h*KV],L=W.k==='tenir'?W:null;if(!L||s<L.f-1.1||s>T+1.5)return;const po=t=>{if(t<t0)return[Math.max(430,lameX(L,t)+HV2*(1.1+.2*Math.sin(t*2))+90*w(t,L.f,t0)),ZV-lp(70,34,w(t,L.f,t0))-6*Math.sin(t*5)];const v=w(t,t0,T),q=po(t0-.001);return[lp(q[0],P[0],Math.pow(v,1.25)),lp(q[1],P[1],v)-150*Math.sin(Math.PI*Math.pow(v,.9))]};
+ const u=s-T;let p,r;if(u<0){p=po(s);r=s<t0?-.12+.1*Math.sin(s*4):-.12-6.1*w(s,t0,T)}else if(a.g.rate){const v=w(u,0,.3);p=[lp(P[0],HX-110,v),lp(P[1],ZV-20,v*v)];r=-6.2-3*v;c.globalAlpha*=1-w(u,.3,.6)}
+ else{/* la garde la casse en deux : chaque moitié tombe et reste un instant */for(const d of [-1,1]){const v=Math.min(u,.62),x=P[0]+d*24+(d>0?210:40)*v,y=Math.min(ZV-5,P[1]-(d>0?190:130)*v+720*v*v);c.save();c.globalAlpha*=1-w(u,1,1.5);B2.planche(c,x,y,-6.2+d*3.2*v+(v>=.62?.1:0),PL2*.5);c.restore()}eclatsP(c,P[0],P[1],u,12,250,-.6,2.4,71,ZV,5,['#514941','#9c8468','#262423']);return}
+ c.save();if(s>t0&&u<0)for(let i=0;i<8;i++){const q=po(s-.02*i-.02);goutte(c,i,q[0]+8*Math.sin(i*3),q[1]+10*Math.cos(i*5),2.6)}B2.planche(c,p[0],p[1],r,PL2);c.restore()};
+/* l'eau restée sur les dalles se lève et tourne */
+const RONDE2={...EAU2,N:46,S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.2,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(170,236,228,.5)',puce:(c,i,x,y,z,s)=>{c.save();c.translate(x,y);c.scale(3.6*z,3.6*z);goutte(c,i,0,0,(z>.95?Math.PI:0)+.4*Math.sin(s*4+i));c.restore()}};
+/* l'anneau du glas : l'onde de la cloche du Chapitre II, droit sur nous. z sa taille */
+const glas2=(c,s,a,q,z)=>{const T0=.85,t0=a.t-T0,u=s-t0;if(u<0||s>a.t+.45)return;const H=ecr(q,q.R.I.bouche),I=[PG[0]+6,PG[1]],an=Math.atan2(I[1]-H[1],I[0]-H[0]),hq=w(u,0,.45);if(hq<1)A2.onde(c,H[0],H[1],(30+90*hq)*z,(26+78*hq)*z,12*(1-hq)*z,A2.GLA,3,5);
+ const k=a.g.rate?u/T0:Math.min(1,u/T0),x=lp(H[0],I[0],Math.pow(k,1.3)),y=lp(H[1],I[1],Math.pow(k,1.3)),f=1-w(s,a.t+(a.g.rate?.12:0),a.t+(a.g.rate?.4:.28)),vib=1.8*Math.sin(s*46),rx=(24+30*k)*z,ry=(30+52*k)*z;for(let i=4;i>=0;i--){const b=(19+4*k)*i*z,e=(10+5*k)*(1-i*.17)*f*z;if(k*1.5<i*.16)continue;A2.son(c,x-Math.cos(an)*(b+rx)+(i%2?vib:-vib),y-Math.sin(an)*(b+rx),rx*(1-i*.08),ry*(1-i*.12),1.12,e,A2.GLA,an)}
+ if(u>T0&&!a.g.rate)A2.onde(c,I[0]+6,I[1],30+100*w(s,a.t,a.t+.4),36+90*w(s,a.t,a.t+.4),11*z*(1-w(s,a.t,a.t+.4)),A2.GLA,7,5)};
+/* son souffle, craché en pleine face */
+/* la nappe de rouille : écailles et poudre serrées ; ce qui tombe reste sur les dalles en plaques */
+const ROUILLE2=q=>({ton:'rouille',S:()=>ecr(q,q.R.I.bouche),ep:126,nappe:{genre:'rouille',bouche:44,taille:7,reste:110,pose:(c,i,g,r)=>LB.matiere.eclat(c,'rouille',i%8,0,0,r,g*.045)}});
+/* une chaîne tombe de la voûte (Difficile) */
+const tombe2=(c,s,a)=>{const t0=a.t-.55,u=w(s,t0,a.t),ra=a.g.rate,X=PG[0]-18;if(s<a.t-1||s>a.t+1.3)return;/* des grains de rouille l'annoncent */for(let i=0;i<12;i++){const v=(s-a.t+1-.4*HZ(i,1))/.6;if(v>0&&v<1){c.fillStyle='rgba(200,138,92,.8)';c.fillRect(X-30+60*HZ(i,2),-70+520*v*v,2.4,3+6*v)}}if(s<t0)return;const Y=ra&&s>a.t?ZV-14:lp(-160,ZV-150,u*u),v=s-a.t,reb=v>0&&!ra?34*Math.exp(-v*5)*Math.abs(Math.sin(v*11)):0,al=1-w(v,.7,1.2),L=[];const xb=X+(v>0?60*sm(w(v,0,.5)):0);for(let i=0;i<4;i++)L.push([lp(X,xb,i/3)+(v>0?14*Math.sin(i*2+v*14)*Math.exp(-v*3):0),lp(-110,Y-reb,i/3)]);c.save();c.globalAlpha*=al;avecFer(ROUILLE,()=>K6.chaine(c,L,11,Math.max(4,Math.round((Y+110)/18)),.45));crochet(c,[xb,Y-reb],Math.PI/2,1.25,ROUILLE);c.restore();if(v>0)eclatsP(c,X,Y,v,9,200,-1.2,2.8,81,ZV,4,ROUILLE.slice(1,5))};
+const G2P=G2.PO;
+const coupAncre=(t,dx)=>[[t-.72,{...G2P.haut,dX:dx*.12,Nx:-14,Ny:0}],[t-.34,{arm:-.98,clap:-.98,X:20,lean:.16,dX:dx*.2}],/* il avance d'un grand pas et l'abat */[t-.2,{arm:-1.7,clap:-1.6,lean:0,dX:dx*.55,Lx:-34,Ly:22},'vif'],[t,{...G2P.frappe,dX:dx,Lx:0,Ly:0,Nx:10},'vif'],[t+.3,{vi:.5,arm:-3.38,clap:-3.38}],[t+.5,{vi:0,arm:-3,clap:-3,lean:-.08}],[t+.9,{...G2.base}]];
+/* son fantôme mène le son : il s'enfonce sur ses jambes, arrache le harpon du sol à l'instant où la cloche sonne, le tient, puis en replante le talon quand l'onde arrive. t : le son */
+const FANT2={x:34,y:44,a:.13,l:0,ex:63,ey:66,n:0,fx:0,fy:0,gx:0,gy:0,dx:0,dy:0,sx:0,sy:0},
+ leve2=t=>[[t-1.15,{...FANT2}],[t-.5,{y:32,ey:56,a:.15,l:-.07,n:.12,dy:15,dx:-3}],[t-.3,{y:30,dy:17}],[t+.02,{x:52,y:-62,a:.1,ex:86,ey:-20,l:.08,n:-.07,dy:1,dx:5,gx:8},'vif'],[t+.5,{x:54,y:-66,a:.13,l:.1,dy:4}],[t+.84,{x:36,y:34,a:.12,ex:65,ey:58,l:-.06,n:.14,dy:13,dx:-3,gx:4},'in'],[t+1.1,{y:36,dy:11}],[t+1.75,{...FANT2}]],
+ /* le second coup, plus lourd : il recule d'un pas, arme de tout le corps, et frappe du pied sous le harpon dressé */
+ dresse2=t=>[[t-1.3,{...FANT2}],[t-.75,{x:42,y:32,a:.26,ex:73,ey:54,l:.09,n:.02,gx:18,gy:0,dx:12,dy:12}],[t-.45,{x:46,y:25,a:.32,ey:50,l:.12,n:.1,dx:14,dy:21}],[t-.16,{x:66,y:-34,a:.3,ex:98,ey:6,l:.1,n:-.04,fx:-30,fy:-20,dx:2,dy:5},'vif'],[t+.03,{x:44,y:-70,a:-.06,ex:80,ey:-30,l:-.09,n:-.1,fx:-46,fy:0,dx:-14,dy:15},'lin'],[t+.75,{x:47,y:-66,a:0,l:-.05,dy:10,n:-.05}],[t+1.25,{x:38,y:37,a:.1,ex:67,ey:60,l:-.05,n:.12,fx:-30,fy:-6,dx:-7,dy:10}],[t+1.8,{...FANT2}]];
+const DIFF2={k:'taper',d2:1,h:116,haut:.6,plus:-.1,muet:1,chocs:[[0,.5]],derr:(c,s,a)=>tombe2(c,s,a),geste:a=>[[a.t-.8,{lean:.05,te:.3,ar:.6}],[a.t-.3,{te:.36}],[a.t+.1,{te:-.05,lean:-.04}],[a.t+.4,{...G2.base}]]};
+SO7[1]=[MC.combo({lab:'La lame de fond',geant:G2,actes:[
+ {k:'tenir',plus:.25,ca:-.45,chocs:[[-1,.9]],
+  geste:a=>[[a.f-1.75,{ar:.4}],/* il lève l'ancre et la plante dans la dalle : la mer répond */[a.f-1.35,{...G2P.haut}],[a.f-1,{arm:-3.05,clap:-4.2,lean:-.14,ps:-.1,bb:22,ar:1,fl:1,X:-10},'vif'],[a.f-.7,{vi:.6,bb:24}],[a.f-.2,{lean:-.2,ps:-.2,vi:.2}],[a.f1-.4,{lean:-.12,vi:0}],[a.f1+.1,{...G2.base}]],
+  derr:(c,s,a)=>{const u=w(s,a.f-1.55,a.f-1)*(1-w(s,a.f-.7,a.f-.35));if(u>0)houle(c,s,.7*sm(u))},dev:(c,s,a)=>lameG(c,s,a),trac:(c,s,a)=>mouille(c,s-a.f-.2)},
+ {k:'taper',h:84,plus:.1,muet:1,chocs:[[0,.5]],geste:a=>[[a.t-.7,{lean:-.06,ar:.5}],[a.t-.2,{lean:-.12,ps:-.12}],[a.t+.3,{...G2.base}]],dev:(c,s,a,q,m)=>{planche2(c,s,a,m);if(!a.g.rate)EF.coup(c,s,a,{ton:'eau',z:.85})}},
+ {k:'relâcher',nait:1.05,geste:(a,m)=>[[a.nb-.5,{ar:.5}],/* il tire l'eau à lui, l'ancre au ras des dalles */[a.nb-.1,{arm:-2.7,clap:-3.9,lean:-.14,bb:20,ps:-.16,ar:.8}],[a.v+.1,{arm:-1.7,clap:-2.6,lean:.1,ps:.16,bb:4,ar:1,fl:.8}],[a.vh-.4,{lean:.04,bb:18}],[a.vh-.1,{te:-.1,ar:.4,bb:26,ps:.05}],...(m.rv&&a.g.rate?[[a.vh+.2,{...G2.base}]]:G2.encaisse(a.vh)),[a.vh+.7,{...G2.base}]],
+  derr:(c,s,a,q)=>EF.ronde(c,s,a,RONDE2,0),dev:(c,s,a,q)=>EF.vortex(c,s,a,q,RONDE2)},
+ {k:'taper',lourd:18,d0:1,h:92,haut:.45,plus:.3,chocs:[[0,1]],geste:a=>coupAncre(a.t,a.g.rate?-122:-62),dev:(c,s,a)=>EF.lourd(c,s,a,{ton:'rouille',z:1.05,ne:16})},DIFF2]}),
+MC.combo({lab:'Le glas',geant:G2,fant0:FANT2,actes:[
+ {k:'taper',h:86,plus:.35,muet:1,chocs:[[-.85,.6]],geste:a=>sonne2(a.t-.85,1),fant:a=>leve2(a.t-.85),derr:(c,s,a,q)=>glas2(c,s,a,q,1)},
+ {k:'tenir',ca:-.5,geste:a=>[[a.f-1.2,{...G2.base,ar:.5}],/* il se remplit, la tête en arrière, puis crache */[a.f-.62,{lean:.2,te:.42,ps:.12,bb:-4,ro:0,ar:1,fl:.8,vi:.3}],[a.f-.4,{lean:-.2,te:-.12,ps:-.14,bb:14,ro:.7,vi:.7},'vif'],[a.f1-.55,{lean:-.18,vi:.6}],[a.f1-.15,{ro:0,vi:0,lean:-.05,te:-.1}],[a.f1+.3,{...G2.base}]],
+  trac:(c,s,a,q)=>EF.sol(c,s,a,q,ROUILLE2(q)),dev:(c,s,a,q)=>EF.souffle(c,s,a,q,ROUILLE2(q))},
+ {k:'feinte',d0:1,plus:.35,/* la cloche balance, le battant ne la touche pas : aucun anneau */geste:a=>[[a.t-1,{...G2.base}],[a.t-.72,{gl:.34,ar:.5,lean:.04}],[a.t-.4,{gl:-.3,bat:.0}],[a.t-.05,{gl:.2}],[a.t+.25,{gl:-.1,ar:.2}],[a.t+.5,{gl:0,ar:0}]]},
+ {k:'taper',h:88,pf:1,plus:.25,muet:1,chocs:[[-.85,1.2],[0,.6]],geste:a=>sonne2(a.t-.85,1.6),fant:a=>dresse2(a.t-.85),derr:(c,s,a,q)=>glas2(c,s,a,q,1.7)},DIFF2]})];
+/* il sonne : la tête part en arrière, revient, le battant cogne */
+function sonne2(t,f){return[[t-.7,{ar:.5}],[t-.3,{gl:.36*f,lean:.06*f,bat:-.5,ar:1,lit:1,bb:-3}],[t-.02,{gl:-.4*f,lean:-.08*f,bat:.8,bb:8*f},'vif'],[t+.16,{gl:.16*f,bat:-.5,vi:.7*f}],[t+.36,{gl:-.1*f,bat:.3,vi:.3}],[t+.62,{gl:.04,bat:0,vi:0}],[t+.85,{...G2.base}]]}

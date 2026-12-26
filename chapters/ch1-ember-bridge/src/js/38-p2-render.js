@@ -29,6 +29,7 @@ function fdRebordAnim(t){
 }
 /* rocher lancé (phases II et III) : bloc de la pierre du Colosse, à facettes (face éclairée, face d'ombre, liseré chaud), veiné de braise quand il est brûlant ;
    aplats nets, ni flou ni ombre portée. r : rayon, rot : rotation, hot : veines de braise */
+const QRATE=.18;   /* rocher raté : fin de vol qui vise le Veilleur (s) ; image seule */
 const qrock=(x,y,r,rot,hot)=>FXN.pierre(ctx,x,y,r,rot,'feu',hot?1:0,2);
 /* traînée d'un rocher brûlant : braises découpées qui s'éteignent derrière lui (remplace les ronds flous) */
 const qrockTrail=(pts,r)=>FXN.sillage(ctx,pts,r*.95,reduce?0:Q?Q.time:0);
@@ -195,7 +196,7 @@ function drawBoss2(){
     plie:P.plie,tete:P.tete,fissure:P.fissure,rage:P.rage,eteint:P.eteint,flash:P.flash,tip:null,sag:0,heat:0,vol:1,griffe:P.griffe,t:tt,warm:Q.enraged?1.4:1,jaw:P.jaw,hurt:Q.recoil>.3,wound:0,bl:Q.bl,tb:Q.time,poids:Q.poids=(Q.poids==null?1:Q.poids)*.88+(Q.mode==='play'&&!Q.atk&&!Q.cn?.12:0),sol:(QLAKE+4-Y0)/s,
     back:applyM=>{
       ctx.save();applyM();ctx.scale(.92/s,.92/s);   /* une paire d'ailes articulées */
-      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);GST.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo);ctx.restore()}
+      for(const sd of [1,-1]){ctx.save();ctx.translate(sd*46,-262);GST.aileVol(ctx,sd,wa*.9+.12+P.flap*.3+P.wA,P.wS*1.02,wo,P.wP);ctx.restore()}
       ctx.restore()},
     front:rig=>{
       const W=f=>(x,y)=>{const p=f(x,y);return fdW([X0+p[0]*s,Y0+p[1]*s])};QR.tete=W((x,y)=>rig.hpt(-46+(x+46)*1.08,-230+(y+230)*1.08));QR.buste=W(rig.pt);   /* repères de la tête et du buste, pour la lave qui les épouse */
@@ -249,13 +250,13 @@ function drawHits2(){
       if(!reduce)COLFX.eclats(ctx,x+14,gy+4,(Q.time*2.2)%.5,6,['#ff9a35','#ffe08a'],150,60,gy+8,420);
     }else if(h.k==='rock'){
       if(d<-.45||d>.5)continue;
-      const e0=[QH[0]+30,QH[1]+20],rl=QR.rel&&QR.rel[a.hits.indexOf(h)%2?'B':'A'];
+      const rt=h.ok===false||(h.ok==null&&Q.pl.s!=='act')?fdE((d+QRATE)/QRATE):0,e0=lerp2([QH[0]+30,QH[1]+20],[QH[0]+10,QH[1]-6],rt),rl=QR.rel&&QR.rel[a.hits.indexOf(h)%2?'B':'A'];
       if(d<0){
         const u=(d+.45)/.45,s0=rl?[rl[0],rl[1]]:[Q.bx-120,Q.by-90];
         {const T=[];for(let i=1;i<=5;i++){const uu=Math.max(0,u-i*.06),q=lerp2(s0,e0,uu);q[1]-=60*Math.sin(Math.PI*uu);T.push(q)}qrockTrail(T,22)}
         const pos=lerp2(s0,e0,u);pos[1]-=60*Math.sin(Math.PI*u);qrock(pos[0],pos[1],26,tt*14,true);qflame(pos[0]+10,pos[1]-18,10,34,3,'rgba(255,170,70,.85)');
       }else{
-        /* le bloc se fracasse sur celui du Veilleur */
+        /* esquivé, le bloc se fracasse sur celui du Veilleur ; raté, il éclate sur lui */
         if(d<.14)COLFX.etoile(ctx,e0[0],e0[1],80*(1-d*5),9,.3,'#ff9a35',.45);
         if(!reduce)COLFX.eclats(ctx,e0[0],e0[1],d,26,['#7a4048','#2a1224','#ff9a35','#4a2438'],320,70,gy+8,520);
         fdPuff(ctx,e0[0],e0[1]+6,d,5,17);

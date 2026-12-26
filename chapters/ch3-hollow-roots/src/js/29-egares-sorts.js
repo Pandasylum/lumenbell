@@ -102,7 +102,7 @@ const drawEcorce=(th,t,ov)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;
     const v=sm((u0-.5)/.22);if(v>0){X.save();X.translate(hp[0],hp[1]);X.rotate(rot);spr(X,'plV',BXP,plqV,0,0,0,S1,S1,v*(.75+.25*Math.sin(t*20)));X.restore()}
     /* poussière d'écorce qui tombe du dos */
     const r=rndS(((A*10)|0)+7);for(let n=0;n<(LB.lowMem?4:9);n++){const s0=r()*.4,z=(u0-s0)/.55,x=a.sn[0]+(16+r()*52)*a.s,y=a.sn[1]+r()*50*a.s;if(z>0&&z<1){X.save();X.globalAlpha*=1-z;X.translate(x+(r()-.3)*22*z,y+110*z*z);X.rotate(z*6+n);X.fillStyle=n%2?'#5f4b30':'#3f301e';X.fillRect(-3,-1.4,6,2.8);X.restore()}else{r()}}}
-  if(t>=L&&t<A){const h0=m.h||(()=>{const H0=handW(i,{raise:1},TN);return[H0[0]+4,H0[1]-15]})(),q=(t-L)/.42,ei=q*q*.35+q*.65,mm=[lerp(h0[0],PIMP[0],.5),Math.min(h0[1],PIMP[1])-70],[fx,fy]=traj(h0,mm,PIMP),x=fx(ei),y=fy(ei);
+  if(t>=L&&t<A){const h0=m.h||(()=>{const H0=handW(i,{raise:1},TN);return[H0[0]+4,H0[1]-15]})(),q=(t-L)/.42,ei=q*q*.35+q*.65,mm=[lerp(h0[0],PIMP[0],.5),Math.min(h0[1],PIMP[1])-70],[fx,fy]=traj(h0,mm,PIMP),[x,y]=versLui(th,t,[fx(ei),fy(ei)]);
     FX_.ruban(X,fx,fy,Math.max(0,ei-.5),ei,sm(q*5),t*.6,TR.bois);
     const r=rndS(((A*10)|0)+3);for(let n=0;n<(LB.lowMem?3:7);n++){const v=ei-.08-n*.06;if(v<0)break;const w=(r()-.5)*24*(ei-v)*4;X.save();X.globalAlpha*=1-n/8;X.translate(fx(v),fy(v)+w+30*(ei-v));X.rotate(t*9+n*2);X.fillStyle=n%2?'#b09563':'#5f4b30';X.fillRect(-4+n*.3,-1.6,8-n*.6,3.2);X.restore()}
     plaque(X,x,y,(m.r==null?-.16:m.r)*(1-q)+Math.PI*.95*Math.min(1,q*1.05)*-1+.0*q,.95+.12*Math.sin(q*Math.PI),t<L?0:q*Math.PI*5,1)}
@@ -131,7 +131,7 @@ const drawThorn=(th,t,ov)=>{const A=th.ti,d=t-A,k=th.k,sd=((A*10)|0)%97,m=me(th)
     const h0=m.h||(()=>{const H=handW(th.src,{raise:1,reach:0},TN);return[H[0]-10,H[1]-12]})();
     if(t>=L&&t<A){const q=(t-L)/.55;
       if(k==='thorn'){const fx=v=>lerp(h0[0],PIMP[0],v),fy=v=>lerp(h0[1],PIMP[1],v)-Math.sin(v*Math.PI)*30,a1=Math.atan2(fy(Math.min(1,q+.03))-fy(Math.max(0,q-.03)),fx(Math.min(1,q+.03))-fx(Math.max(0,q-.03)));
-        FX_.ruban(X,fx,fy,Math.max(0,q-.34),q,sm(q*7),t,TR.epine);const a=m.a==null?a1:m.a+Math.atan2(Math.sin(a1-m.a),Math.cos(a1-m.a))*sm(q*5);epine(X,fx(q),fy(q),a,1.4)}
+        FX_.ruban(X,fx,fy,Math.max(0,q-.34),q,sm(q*7),t,TR.epine);const a=m.a==null?a1:m.a+Math.atan2(Math.sin(a1-m.a),Math.cos(a1-m.a))*sm(q*5);epine(X,...versLui(th,t,[fx(q),fy(q)]),a,1.4)}
       else if(!(th.res==='err'&&t>=th.okT)){const f=v=>[lerp(h0[0],PIMP[0],v),lerp(h0[1],PIMP[1],v)-Math.sin(v*Math.PI)*50+Math.sin(v*Math.PI*3)*10];
         for(let j=1;j<6;j++){const v=q-j*.075;if(v<0)break;const p=f(v);spr(X,'pe',BXT,petP,p[0]+Math.sin(t*6+j*2)*6,p[1]+j*3.4+Math.cos(t*5+j)*4,t*5+j*1.9,.62-j*.05,(.62-j*.05)*(.35+.65*Math.abs(Math.cos(t*4+j))),1-j/7)}
         const p=f(q);roseV(X,p[0],p[1],t*2.4,1.5,0,1)}}
@@ -139,8 +139,9 @@ const drawThorn=(th,t,ov)=>{const A=th.ti,d=t-A,k=th.k,sd=((A*10)|0)%97,m=me(th)
     if(k==='rose'&&d>=0){if(th.res==='ok'&&d<1.35){/* laissée passer : elle glisse au-delà de lui, fane et tombe d'un seul mouvement */const p0=[PIMP[0],PIMP[1]],vx=(PIMP[0]-h0[0])/.55,q=1-Math.exp(-d*3.2),x=p0[0]+vx/3.2*q*.9,y=Math.min(HYF+2,p0[1]+10*d+95*d*d);roseV(X,x,y,A*2.4+t*2.4-(t-A)*1.2,1.5*(1-.12*cl(d)),cl((d-.1)/.5),1-cl((d-.95)/.4));for(let i=0;i<5;i++){const z=d-.2-i*.09;if(z<0||z>.9)continue;spr(X,'peF',BXT,petF,x+20+i*9-30*z+Math.sin(z*7+i)*8,Math.min(HYF+3,y-12+40*z+70*z*z),z*5+i,.6,.6*(.3+.7*Math.abs(Math.cos(z*5+i))),1-cl((z-.5)/.4))}}
       return}}
   if(d<0)return;
-  if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],21+sd);const [land,an]=thornLand(th),q=cl(d/.45),p=bz2(PIMP,[PIMP[0]+34,PIMP[1]-74],land,q),c=cfxOf(th.ser,'shards'),viv=d>.45&&d<.8?Math.sin((d-.45)*60)*.12*Math.exp(-(d-.45)*9):0;
-    epine(X,p[0],p[1],lerp(Math.PI,an-TAU,q)+viv,1.3,(c&&t>=c.t0?0:1)*fadeOf(th,t))}
+  if(th.res==='ok'){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3]],21+sd);const [land,an]=thornLand(th),q=cl(d/.45),p=bz2(PIMP,[PIMP[0]+34,PIMP[1]-74],land,q),c=cfxOf(th.ser,'shards'),e=d-.45,viv=e>0&&e<.6?-Math.abs(Math.sin(e*13))*Math.exp(-e*8):0,al=(c&&t>=c.t0?0:1)*fadeOf(th,t);   /* elle retombe de tout son long, rebondit une fois, reste couchée sur son ombre */
+    if(q>.5&&al>0){X.save();X.globalAlpha*=al*sm(cl((q-.5)/.5));X.fillStyle='rgba(8,24,34,.42)';X.beginPath();X.ellipse(land[0]+4,land[1]+17,42,4.6,0,0,TAU);X.fill();X.restore()}
+    epine(X,p[0],p[1]+9*viv,lerp(Math.PI,an-TAU,q)+.16*viv,1.3,al)}
   else if(th.res==='miss'){if(d<HITG){const p=hitGlide(PIMP,d);epine(X,p[0],p[1],Math.PI,1.4)}missFx(X,PIMP,d,[VE[3],'#c33'],22)}};
 /* rose bloquée : elle s'ouvre et se défait en pétales qui tournent */
 const roseBurst=(c,p,d,seed)=>{if(d<0||d>1.4)return;shieldHit(c,d);rayons(c,p,d/.4,70,12,seed,['#e2a9a8','#fff4ec']);if(d<.16)roseV(c,p[0],p[1],TN*2.4,1.5+d*5,0,1-d/.16);const r=rndS(seed*13+7);for(let i=0;i<20;i++){const a=i/20*TAU+r()*.3,v=120+r()*170,f=(1-Math.exp(-d*4))/4*1.9,x=p[0]+Math.cos(a)*v*f+Math.sin(d*5+i)*9*d,y=Math.min(HYF+4,p[1]+Math.sin(a)*v*f*.8+70*d*d*(1+r()));spr(c,'pe'+(i%3?'':'R'),BXT,i%3?petP:petR,x,y,a+d*7*(i%2?1:-1),.5+r()*.35,(.5)*(.3+.7*Math.abs(Math.cos(d*8+i))),1-cl((d-.75)/.6))}};
