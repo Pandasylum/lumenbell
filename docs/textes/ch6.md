@@ -14,22 +14,24 @@ Genere par `node tests/texts.js ch6 --write` depuis `site/ch6/index.html` : tous
 | 8 | Move! Let me open this door! | Pousse-toi ! Laisse-moi ouvrir cette porte ! |
 | 9 | Phase II | Phase II |
 | 10 | Vharos, the Spectral King | Vharos, le Roi Spectral |
-| 11 | Phase III | Phase III |
-| 12 | Retry | Réessayer |
-| 13 | Skip › | Passer › |
-| 14 | Start | Commencer |
-| 15 | Defeat | Défaite |
-| 16 | Restart | Recommencer |
-| 17 | Retry phase | Réessayer la phase |
-| 18 | Phase I cleared | Phase I terminée |
-| 19 | Phase II cleared | Phase II terminée |
-| 20 | Phase III cleared | Phase III terminée |
-| 21 | Continue | Continuer |
-| 22 | Victory | Victoire |
-| 23 | Play again | Rejouer |
-| 24 | Time | Temps |
-| 25 | Hits taken | Coups subis |
-| 26 | Perfects | Parfaits |
-| 27 | Best time | Meilleur temps |
-| 28 | Chapter  | Chapitre  |
-| 29 | TO WRITE | À ÉCRIRE |
+| 11 | Be quiet! … No. Speak. Tell me what to do. | Tais-toi ! … Non. Parle. Dis-moi quoi faire. |
+| 12 | Rise, beast! Your master calls. | Lève-toi, bête ! Ton maître t'appelle. |
+| 13 | Phase III | Phase III |
+| 14 | Retry | Réessayer |
+| 15 | Skip › | Passer › |
+| 16 | Start | Commencer |
+| 17 | Defeat | Défaite |
+| 18 | Restart | Recommencer |
+| 19 | Retry phase | Réessayer la phase |
+| 20 | Phase I cleared | Phase I terminée |
+| 21 | Phase II cleared | Phase II terminée |
+| 22 | Phase III cleared | Phase III terminée |
+| 23 | Continue | Continuer |
+| 24 | Victory | Victoire |
+| 25 | Play again | Rejouer |
+| 26 | Time | Temps |
+| 27 | Hits taken | Coups subis |
+| 28 | Perfects | Parfaits |
+| 29 | Best time | Meilleur temps |
+| 30 | Chapter  | Chapitre  |
+| 31 | TO WRITE | À ÉCRIRE |

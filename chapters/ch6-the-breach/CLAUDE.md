@@ -1,23 +1,24 @@
 # Chapitre VI · The Breach (fiche)
 
-Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décision : `docs/decisions/2026-12-25-c6-p1-code.md`.
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décisions : `docs/decisions/2026-12-25-c6-p1-code.md`, `2026-12-26-c6-p2-code.md`.
 Tour fermée au public (ni dans `HUB_CH` ni dans `HUB_ESSAI`) tant que le chapitre n'est pas fini.
 
 ## État
 - [x] Base, phase I (le Doyen), ses deux scènes, palette, voix, musiques
-- [ ] Phases II et III (blocs gris : `30-p2-gris.js`), intro, choix, outro (`80-cine`), menu (`61-menu-scene`), textes « À ÉCRIRE » (`70-texts`)
+- [x] Phase II (le Roi Spectral), en deux parties, ses trois scènes, voix, musiques
+- [ ] Phase III (blocs gris : `30-p2-gris.js`), intro, choix, outro (`80-cine`), menu (`61-menu-scene`), textes « À ÉCRIRE » (`70-texts`)
 
 ## Où est quoi (`src/js/`)
 - `10` à `18` : dessins des planches (boss, lieux, contres, cassures), déjà là pour les trois phases. `19-plans-pN.js` : les sorts d'une phase ; un plan est une image en fonction du temps. `19-z` ferme le bloc (objet `C6`).
 - `19-y-scenes.js` : fabriqué par `tools/c6_scenes.js` depuis la planche des cinématiques, jamais retouché à la main.
-- `20-combat.js` : le combat commun aux phases (horloge du plan, gestes, combos, rages, ultime, marteler, contre). `06-tables` : `COMBAT`. `21-p1-tables.js` : sorts, combos et sons de la phase I. `27-p1-scenes.js` : table des scènes.
+- `20-combat.js` : le combat commun aux phases (horloge du plan, gestes, combos, rages, ultime, marteler, contre). `06-tables` : `COMBAT`. `21-p1-tables.js`, `31-p2-tables.js` : sorts, combos et sons d'une phase. `27-p1-scenes.js` : table des scènes.
 - L'ordre des fichiers est celui de `src/parts.txt`.
 
 ## Brancher une phase
 1. `19-plans-pN.js` sur le modèle de `19-plans-p1.js` ; `PLANS6` dans `19-z` ; `restes` dans `20-combat`.
-2. `21-pN-tables.js` puis `TABLES[N]` ; scènes : `node tools/c6_scenes.js 6,7,…` et `SC[N]`.
+2. `41-p3-tables.js` puis `TABLES[N]` ; scènes : `node tools/c6_scenes.js 6,7,…` et `SC[N]`.
 3. Un lieu cuit par phase : `D6.init(n)` ; jeu `plans6-N`, rendu en quittant la phase. Les calques des scènes sont rendus pendant le combat.
 4. Un raté va jusqu'au bout : `p.chute` (boule qui retombe sur lui), `vif.x` (jet qui déferle).
 
 ## Tests
-`ch6-p1.js easy|normal|hard`, `tenirs.js ch6`, `squelette.js ch6`, `texts.js ch6`, `calques-oubli.js ch6`.
+`ch6-p1.js`, `ch6-p2.js` (`easy|normal|hard`, robot commun : `ch6-robot.js`), `tenirs.js ch6`, `squelette.js ch6`, `texts.js ch6`, `calques-oubli.js ch6`.
