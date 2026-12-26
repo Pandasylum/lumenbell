@@ -81,7 +81,9 @@ js=un(js,"if(q&&actif)S.derr(","if(cs>0&&q)GS.apres(c,cs,R,q,a);if(q&&actif&&R&&
 js=un(js,"if(gar&&cs>0)monteeL(c,k,cs,a);","if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);")
 js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:")
 js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
-js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>1?GS.vent(cs):{})}:{})")
+js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>0&&Q.valide?GS.pas(cs,Q.valide[0]-Q.choc):{})}:{})")
+# il s'écarte vers nous pendant la mort, puis revient à sa place (GS.ecart, chutes.js)
+js=un(js,"a:{x:FX_,y:ZF}","a:{x:FX_+(cs>0&&Q.valide?GS.ecart(cs,Q.valide[0]-Q.choc).x:0),y:ZF}")
 # au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
 js=un(js,"q.g.globalAlpha=.75;plein(q,'source-atop'","q.g.globalAlpha=.75*(1-.85*VR);plein(q,'source-atop'")
 js=un(js,"O.g.globalCompositeOperation='color';O.g.globalAlpha=.8;","O.g.globalCompositeOperation='color';O.g.globalAlpha=.8*(1-.9*VR);")
@@ -155,7 +157,7 @@ if N==5:
     js=un(js,"const GT=(()=>{","const CHOCS={on:0},C5F={};const GT=(()=>{")
     # ses deux chaînes : relevées à chaque image, et rendues à sa chute au moment du choc (elles cassent à leur attache)
     js=un(js,"const pend=(c,m,l,n,s,v,w,sol,d)=>{","const PEND={on:1,L:[]};const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;")
-    js=un(js,"return{agrippe,cubi:","return{PEND,agrippe,cubi:")
+    js=un(js,"return{agrippe,cubi:","return{pose,PEND,agrippe,cubi:")
 # le feu, les explosions, la poussière, les coups : la matière commune (LB.matiere), sous les noms des combos
 F6=own('matiere7.js')+'\n';jeu1=own('jeu1.js')
 if N==6:
