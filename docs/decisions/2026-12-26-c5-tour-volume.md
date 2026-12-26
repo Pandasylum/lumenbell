@@ -9,3 +9,8 @@ Retours de Kevin du 26 déc., 6 h 29 à 6 h 34 UTC : tour « tout plat sans volu
 - **Lumière** : bords fondus (`D5.penombre`, `D5.rai`). Plus de triangles nets.
 - **Tour V** (`81-cine-tour.js`) : tout suit l'arrondi du mur ; baies en creux ; sa lumière s'ajoute sur la pierre qu'elle touche.
 - Avant / après : `c5-crypte/crypte-avant-apres.html` (dossier du projet).
+
+## Niveau accepté (Kevin, 26 décembre 2026)
+« crypte c'est le jour et la nuit, tellement mieux ». La crypte du menu et de la phase I est la référence du reste du chapitre : tours, chambre, lit et autres décors sont repris avec les mêmes recettes.
+- La salle brûlée suit : bords de lumière fondus, bracelet et chaîne tombés dans le même fer rouillé que pendus, nuages et moellons de la voûte tous différents.
+- Fluidité : les rayons (`D5.rai`) sont cuits en deux moitiés ; une image de la crypte coûte autant qu'avant la reprise.
