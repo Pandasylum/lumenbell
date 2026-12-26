@@ -80,8 +80,8 @@ const SOMMET=(()=>{
   const combat=(c,o,fn)=>{const k=o.stat[1]/C3;c.save();c.translate(o.stat[0],SOL);c.scale(k,k);c.translate(-BX-C3X,-DECK);fn(c);c.restore()};
   const trou=c=>{const M=c.getTransform().inverse(),e=LB.da.mk(c.canvas.width,c.canvas.height);e.getContext('2d').drawImage(c.canvas,0,0);CASSE.sol(c,{...TRACES.m('e3'),src:x=>{x.save();x.transform(M.a,M.b,M.c,M.d,M.e,M.f);x.drawImage(e,0,0);x.restore()}});LB.mem.zero(e)};
   const teinte=(c,o)=>{if(o.voileSol){c.save();c.globalCompositeOperation='source-atop';o.voileSol(c);c.restore()}};
-  /* la terrasse au cadrage du combat ; à droite, où la statue l'a décalée, la même glissée de trois créneaux */
-  const sol=(c,o)=>{combat(c,o,c=>{c.save();c.translate(138,0);DEGATS.avec(0,()=>CL.terrasse(c));c.restore();DEGATS.avec(2,()=>CL.terrasse(c));trou(c);FINV.reste.derriere(c)});teinte(c,o)};
+  /* la terrasse au cadrage du combat, prolongée à droite, où la statue l'a décalée */
+  const sol=(c,o)=>{combat(c,o,c=>{DEGATS.avec(2,()=>CL.terrasseLarge(c,150));trou(c);FINV.reste.derriere(c)});teinte(c,o)};
   /* le beffroi : de près (z0, début du plan), à sa place du combat, pour que le fondu ne montre rien en double ; la caméra recule, il gagne sa place du tableau */
   const vers=(o,z)=>{const k=o.stat[1]/C3,q=LB.da.ez((z-1.04)/(o.z0-1.04)),l=LB.da.lp,B=[o.stat[0]+(BELL[0]-BX-C3X)*k,SOL+(BELL[1]-18-DECK)*k,DK.T.p3.recul.s*k];return o.beff.map((v,i)=>l(v,B[i],q))};
   /* z : zoom de la caméra (déjà posée) ; ang : angle de la cloche */
