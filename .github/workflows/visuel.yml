@@ -1,0 +1,22 @@
+name: Planches
+# Les sources d'une planche ne lancent pas tests.yml (docs/ y est ignoré) : ici, le seul contrôle des pièces validées, sans navigateur, en quelques secondes.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths:
+      - 'docs/planches/src-*/**'
+      - 'docs/catalogue/**'
+permissions:
+  contents: read
+concurrency:
+  group: visuel-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pieces:
+    name: Pièces validées
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rien de redessiné, aucun contour noir (docs/DA-REGLES.md)
+        run: node tests/pieces.js

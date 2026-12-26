@@ -1,0 +1,35 @@
+# Catalogue des pièces validées
+
+Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, on ne redessine pas : ni dans un chapitre, ni dans une planche. Contrôle : `node tests/pieces.js` (données : `tests/pieces.json`). Règles : `docs/DA-REGLES.md`.
+
+| Pièce | Image | Dessin à reprendre | Accord de Kevin |
+|---|---|---|---|
+| Crochet, anneau, platine : vieux fer rouillé | ![](fers.webp) | `shared/js/33-bati.js#crochet6`<br>`shared/js/33-bati.js#anneauMur6`<br>`shared/js/33-bati.js#anneauSol6`<br>`shared/js/33-bati.js#platine6`<br>`shared/js/33-bati.js#tige6`<br>(arrive avec : PR 680) | « effet chaîne, crochet 100% mieux », 2026-12-26 |
+| Chaîne : maillons posés un à un | ![](chaine.webp) | `ch6-the-breach/11-kit6.js#chaine`<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
+| Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
+| Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
+| Vague : corps et reflets d'origine, écume neuve | ![](vague.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « Oui, bien la », 2026-12-26 |
+| Glace, givre, cristaux | ![](glace.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
+| Ronce, liane, pousse | ![](plante.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
+| Foudre | ![](foudre.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
+| Vortex du Veilleur | ![](vortex.webp) | `shared/js/39-vortex.js#make` | « vorxte inclu », 2026-12-26 |
+| Pilier et voûte | ![](crypte.webp) | `ch5-ashen-vigil/09-decor-kit.js#pilier` | « c'est le jour et la nuit, tellement mieux », 2026-12-26 |
+| Voûte et nef | ![](crypte.webp) | `ch5-ashen-vigil/09-decor-kit.js#voute` | « c'est le jour et la nuit, tellement mieux », 2026-12-26 |
+| Porte, vantaux, ferrures | ![](porte.webp) | `ch6-the-breach/14-decors.js#porteMur` | « Ok », 2026-12-25 |
+| Tour et rempart | ![](tour.webp) | `ch1-ember-bridge/22-p1-decor.js#tour` | « nickel », 2026-12-21 |
+| Plaie, cassure du corps | ![](plaie.webp) | `ch6-the-breach/18-elements.js#plaie`<br>`ch1-ember-bridge/27-plaies.js#PLAIES` | « c'est ça que je veux », 2026-12-26 |
+| Mains et prise | ![](mains.webp) | `ch6-the-breach/11-kit6.js#main` | « exactement ce que je veux », 2026-12-26 |
+
+- **Escalier** : aucun dessin commun validé. Le plus abouti est celui de la salle du C2 (`17-decors.js`) : ![](escalier.webp)
+- **Poussière** : celle des C5 et C6 passe dans les effets communs, chaque chapitre garde sa couleur : ![](poussiere.webp)
+- **Porte** : les bustes de l’arc attendent encore l’avis de Kevin (PR 680).
+- **Mains** : chaque boss a les siennes ; celle-ci est le modèle de prise et d’articulation, pas un dessin à recopier.
+- Même fer, posé au sol : ![](fers-sol.webp)
+
+## Ajouter une pièce
+1. Kevin l’a validée : ses mots sont dans une décision (`docs/decisions/`).
+2. Une entrée dans « catalogue » de `tests/pieces.json`, une image ici (480 px au plus), une ligne dans ce tableau.
+3. Un dessin neuf qui n’est pas une pièce commune (la porte d’un nouveau lieu) : une ligne dans « neuves », avec les mots de Kevin.
+
+## Pièce commune du moteur ou du Veilleur (`shared/js/`)
+Une fonction `LB.x` neuve s’inscrit dans « commun » avec les chapitres qui ne s’en servent pas. Un chapitre neuf emploie tout ce que la moitié des autres emploient (saut, dôme, lanterne…). Les façons connues de passer à côté sont dans « contourne ». Relevé complet du 26 décembre : quatorze écarts, tolérés jusqu’au lot de correction.

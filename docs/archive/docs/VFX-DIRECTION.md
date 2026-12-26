@@ -1,5 +1,7 @@
 # Direction VFX et animations
 
+Remplacée le 26 décembre 2026 par `docs/DA-REGLES.md` (une seule page). Gardée pour l'histoire.
+
 Écrite le 18 déc. 2026. Lots 1 à 9 faits et fusionnés (18 et 19 déc.) ; reste la mesure sur téléphone, reprise par la refonte graphique, dont la méthode prime (`docs/decisions/2026-12-21-refonte-da.md`). Ce fichier ne traite que du mouvement ; rendu : `docs/DA-REGLES.md`.
 
 ## Les huit règles

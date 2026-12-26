@@ -602,3 +602,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : les vagues de cendre glissent sur le dôme, et quand il cède trop tôt, tout retombe sur le Veilleur.
 - 26 déc. 2026 · Partout, suite : la cloche des bannières du beffroi, l'ancre des tentures de la salle des reflets et l'emblème du Désenchaîné sont tissés à leur tour.
 - 26 déc. 2026 · Hauts faits : douze cloches pour le Chapitre V et douze pour le Chapitre VI (visibles à l'ouverture de leur tour), et trois de plus dans Compétences, dont une pour qui réussit les neuf gestes.
+- 26 déc. 2026 · Rien de visible : un contrôle garde maintenant chaque image validée des Chapitres I à IV, et refuse un feu, une chaîne ou un pilier redessiné à part.
