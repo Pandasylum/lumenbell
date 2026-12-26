@@ -18,3 +18,5 @@ PLANS.push({g:'II. L’Ancien',id:'arr1',lab:'Il arrive et cloue',rate:0,fait:vi
  {g,id:'pou'+k,lab:'Il pousse au rayon',rate:0,fait:vide(4,(c,t,a)=>{E7.pousse(c,k,HX-105,GY-6,1.1,elan(t,1,2.4),a,[HX+60,GY-120])})},
  {g,id:'vit'+k+'p',lab:'Tour perdue',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,k,HX-95,GY-6,a,{s:1.1,pale:1,P:E7.vie(FA7.Gk[k].r,a,k)})})}];
 PLANS.push({g:'III. Le Cerf',id:'arr2',lab:'Il arrive et jette',rate:0,fait:vide(5.6,(c,t,a)=>{E7.cerf(c,t-2.2,a)},()=>[1.12,300,240])},{g:'III. Le Cerf',id:'a3',lab:'Dans l’attaque des fils',rate:0,dif:'FND',noms:{},fait:AI7(3)},...RESTE('III. Le Cerf',2));
+/* le trait de gel, seul : ce que l'attaque du regard dessine */
+PLANS.push({g:'IV. Le Scribe',id:'arr3',lab:'Il arrive et gèle',rate:0,fait:vide(6,(c,t,a)=>{E7.scribe(c,t-2.3,a)},()=>[1.12,300,240])},{g:'IV. Le Scribe',id:'a4',lab:'Dans l’attaque du regard',rate:0,dif:'FND',noms:{},fait:AI7(4)},...RESTE('IV. Le Scribe',3));
