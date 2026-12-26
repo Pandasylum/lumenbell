@@ -47,3 +47,5 @@ Sons décodés dès l’écran de démarrage (`LB.audio.prime`), montée de l’
 `LB_ESSAI=1` ouvre toutes les tours, les phases et l'Épreuve ; réglage « Tout ouvert » (hub et chapitres), absent du jeu publié. « Réinitialiser la progression » referme aussi les phases (`lb-chN-phases` = `{}`).
 ## 2026-12-25 · « Entraîne-toi » dans la cour
 Dixième choix : trois gestes au hasard puis un petit final (`09-cour-combo.js`). Sur téléphone, sous 950 px, un geste fermé n'affiche que son chapitre. Décision `docs/decisions/2026-12-25-entraine-toi.md`.
+## 2026-12-26 · Petite fille du rempart, teintes de la cour
+`09-cour-fillette.js` (`FI`, `RIEUSE`) ; la ronde du chaton passe près d'elle. Décision `docs/decisions/2026-12-26-entrainement-fillette.md`.
