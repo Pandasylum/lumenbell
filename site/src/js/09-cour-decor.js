@@ -3,7 +3,7 @@
    P(X, Z, h) : du sol de la cour (X en px à la hauteur des personnages, Z profondeur, h hauteur) à l'image.
    Fin du jour : la lune se lève derrière le mannequin, tout ce qui la regarde prend un bord pêche ; le vent va vers la gauche, pour tout le monde (cape, feuilles, fumée, bannière, nuages).
    Calques cuits, du fond vers nous : ciel, citadelle, cour, branche. Entre eux, le vivant : nuages, oiseaux, fumée, fanions, novices, mer de nuages, bannière, cloche, chat, corbeau, brume, feuilles. */
-const COUR_D=(()=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,css,ramp,teinte,crete,lune,nuee,piton,decoupe,pose}=LB.vol;
+const COUR_D=(()=>{const {TAU,cl,ez,lp,rn,mk,mx,lg,poly,B,css,ramp,teinte,crete,lune,nuee,piton,decoupe,pose}=LB.vol;
 const SOL=436,HZ=258,VX=480,D_=900,MG=160,L=[668,150,122],W=960+2*MG;
 const F=Z=>D_/(D_+Z),P=(X,Z,h)=>{const f=F(Z);return[VX+(X-VX)*f,HZ+(SOL-HZ-(h||0))*f]};
 /* tons, de l'ombre à la lumière */
@@ -234,7 +234,8 @@ function banniere(c,t){const za=300,zb=420,h1=214,h0=62,v=vent(t),N=9,G=(u,k)=>{
   const bas=u=>1-(Math.abs(u-.5)<.02?-.02:.09*(1-Math.abs(u-.5)*2)*0+ .1*Math.abs(Math.sin(u*Math.PI*2)));
   const A=u=>{const a=[];for(let i=0;i<=N;i++)a.push(G(u,i/N*bas(u)));return a},tr=[[0,'#2c3a86',.0],[.2,'#4355b0',0],[.38,'#27347a',0],[.6,'#3b4ca4',0],[.82,'#222d6c',0],[1,'',0]];for(let i=0;i<5;i++){const a=A(tr[i][0]),b=A(tr[i+1][0]);poly(c,a.concat(b.reverse()),tr[i][1]);c.strokeStyle=tr[i][1];c.lineWidth=.7;c.stroke()}
   trait(c,A(.07),'#d9a656',1.500);trait(c,A(.93),'#a87c46',1.500);{const p=[];for(let i=0;i<=8;i++){const u=i/8;p.push(G(u,bas(u)-.03))}trait(c,p,'#d9a656',1.500)}
-  /* l'emblème suit le tissu */const e=(x,y)=>G(.5+x/60,.36+y/110),g='#e9bd70';trait(c,[e(-14,-6),e(0,-19),e(14,-6),e(-14,-6)],g,1.700);trait(c,[e(-10,-5),e(-9,17),e(9,17),e(10,-5)],g,1.700);poly(c,[e(0,-1),e(4.500,7),e(0,13),e(-4.500,7)],g)}
+  /* l'emblème, tissé dans l'étoffe : il prend le ton de chaque pli et se creuse à ses arêtes */LB.tisse(c,EMB_C,(x,y)=>{const u=.5+x/60,i=u<.2?0:u<.38?1:u<.6?2:u<.82?3:4,a=tr[i][0],r=(u-a)/(tr[i+1][0]-a),p=G(u,.36+y/110);return[p[0],p[1]-.5*Math.cos(r*TAU),TON_C[i]+(r<.12?.12:r>.86?-.12:0)]},EMB_C)}
+const TON_C=[-.2,.16,-.18,.06,-.3],EMB_C={l:[[[[-14,-6],[0,-19],[14,-6]],1],[[[-10,-5],[-9,17],[9,17],[10,-5]],0]],p:[[[0,-1],[4.5,7],[0,13],[-4.5,7]]],w:2.6,pas:2,ton:l=>css(l<0?mx('#e9bd70','#7a5468',-l*1.7):mx('#e9bd70','#ffe6a8',l*2.4))};
 /* la cloche de la cour, sous la potence ; un choc la met en branle */
 const branle=(t,ch)=>.05*Math.sin(t*1.700)*vent(t)+(ch>0&&ch<7?.3*Math.exp(-.55*ch)*Math.sin(ch*5.400):0);
 function cloche(c,t,ch){const a=branle(t,ch),/* le battant pend tout seul : il part après la cloche, va plus loin qu'elle et bute sur le bord */bt=Math.max(-.3,Math.min(.3,1.500*branle(t-.2,ch-.2)+.075*Math.sin(t*1.700-1.100)-a));c.save();c.translate(CLO[0],CLO[1]-4);trait(c,[[0,-1],[0,5]],'#1c1320',4);c.rotate(a);const p=new Path2D('M-5 5C-3 1 3 1 5 5C10 8 11 18 13 27C14 32 17 35 19 38H-19C-17 35 -14 32 -13 27C-11 18 -10 8 -5 5Z');
