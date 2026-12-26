@@ -611,9 +611,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Dans la cour du Hub, le saut est celui du jeu (genoux ramassés, cape levée) ; au Chapitre VI, marteler a les jambes de la cour (bottes qui traînent, qui regagnent du terrain) et un saut réussi est compté.
 - 26 déc. 2026 · Chapitres V et VI : la lanterne prend sa teinte de récupération et suit le mode daltonien quand l'appui est refusé ; au IV, V et VI le blocage et le coup reçu sonnent à deux voix, comme aux trois premiers.
 - 26 déc. 2026 · Partout : quand tu perds, le Veilleur s'effondre vraiment. Ses genoux lâchent, la lanterne heurte le sol et sa lumière faiblit. Même chute et même son dans tous les chapitres.
-<<<<<<< HEAD
 - 26 déc. 2026 · Partout : les consignes de Relâcher et de Percer disent ce qui tremble (la boule) et ce qui s'ouvre (le point faible).
 - 26 déc. 2026 · Chapitre VII (planche) : dans la première salle de la montée, l'ombre du Colosse enchaîne un vrai combo, chaînes et feu ou marteau de guerre, avec une feinte à lire sur la braise de son marteau.
-=======
 - 26 déc. 2026 · Chapitre VI et cour du Hub : quand un sort se martèle, un appui le repousse d'un coup, puis il revient cran par cran cogner contre le bouclier, qui se fend et éclate comme le dôme. La leçon du Doyen explique l'appui unique et le bouton tenu.
->>>>>>> origin/claude/project-thread-u17y90
