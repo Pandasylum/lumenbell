@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La petite fille du rempart</title>
+<style>
+*{box-sizing:border-box}html{background:#121318}body{margin:0;color:#eeebe6;font:400 16px/1.5 system-ui,sans-serif}
+#vue{position:relative;overflow:hidden;margin:0 auto;background:#0b0e19}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#att{position:absolute;inset:0;display:grid;place-items:center}#att[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px auto;padding:0 10px;max-width:1280px}.g{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+button{font:600 14px/1 system-ui,sans-serif;color:#d9d6d0;background:#262a35;border:1px solid #434857;border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#ffd58a;border-color:#ffd58a;color:#231a0a}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+main{max-width:900px;margin:0 auto;padding:6px 16px 50px}h2{font-size:19px;line-height:1.25;margin:22px 0 8px}p{max-width:68ch;margin:0 0 9px}.lo{max-width:1200px;margin:14px auto 6px;padding:0 10px}#loupe{display:block;margin:0 auto;width:min(100%,860px);height:auto}li{margin:0 0 7px;max-width:68ch}ul{padding-left:20px;margin:0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid #343947}th{font-weight:600;color:#b9b4ab}
+#cmp{position:relative;max-width:1280px;margin:0 auto;aspect-ratio:16/9;touch-action:pan-y;overflow:hidden}#cmp img{position:absolute;inset:0;width:100%;height:100%;display:block}#ap{clip-path:inset(0 0 0 var(--x,50%))}#cmp i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff}#cmp b{position:absolute;top:10px;padding:3px 9px;background:#121318cc;border-radius:5px;font-size:14px;font-weight:600}#cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}#cmp input:focus-visible~i{outline:2px solid #ffd58a}
+@media(max-height:480px){button{min-height:40px;padding:0 9px;font-size:13px}.bar{margin:5px auto;gap:4px 10px}}
+</style></head><body>
+<div class="bar">
+<div class="g"><button data-s="tour">Il rate, puis il réussit</button><button data-s="attend">Elle attend</button><button data-s="non">Il rate</button><button data-s="oui">Il réussit</button><button data-s="chat">Avec le chaton</button><button data-s="jouer">Jouer</button></div>
+<div class="g"><button data-t="915x412">Téléphone</button><button data-t="1280x720">PC</button></div>
+<div class="g"><button data-r="1">Ralenti</button><button data-r="0">Pause</button></div>
+</div>
+<div id="vue"><div id="att">Chargement…</div></div>
+<h2 class="lo">La cour entière, avant et après : glisse sur l'image</h2>
+<div id="cmp"><img id="av" alt="La cour aujourd'hui dans le jeu" src="/*AVANT*/"><img id="ap" alt="La cour avec les couleurs accordées" src="/*APRES*/"><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"><i></i><b style="left:10px">Avant</b><b style="right:10px">Après</b></div>
+<h2 class="lo">De près, au même instant</h2>
+<canvas id="loupe" width="1200" height="780" role="img" aria-label="La petite fille sur le rempart, en gros plan"></canvas>
+<main>
+<h2>Ce qu'elle fait</h2>
+<ul>
+<li>Elle attend, assise au bord du mur, une jambe après l'autre. Elle regarde le novice, la lune, ses pieds, le corbeau.</li>
+<li>Le chaton la rejoint par le pan de mur tombé, s'assoit et pousse son front contre sa capuche. Elle rit, puis lui gratte le menton. Il voit le corbeau, se glisse dans son dos et saute. Il redescend devant le mur et file sous ses pieds.</li>
+<li>Si le novice rate ou réussit pendant ce temps, elle se retourne vers lui : le jeu passe d'abord.</li>
+<li>Un coup part : ses jambes ralentissent, elle se penche et retient son souffle.</li>
+<li>Il rate : une main devant la bouche, inquiète pour lui, puis elle rit en se tenant le ventre.</li>
+<li>Il réussit : elle applaudit, et ses jambes s'emballent. À la troisième réussite de suite, elle lève les mains plus haut.</li>
+</ul>
+<h2>Le clin d'œil</h2>
+<p>Le violet de la Voix Creuse, sa capuche en pointe, les plis de sa robe, son mantelet avant les lambeaux et la glace bleue de son œil. Aucun texte n'est ajouté.</p>
+<h2>Les couleurs de la cour</h2>
+<p>Tout ce qui tirait vers le vert, l'orange vif ou le jaune prend la lumière pêche de la lune et l'ombre violette du soir.</p>
+<ul>
+<li>Le lierre, la mousse et les touffes d'herbe : du vert-gris au brun mauve.</li>
+<li>Les feuilles d'automne et le pot du chaton : de l'orange à la rouille rosée.</li>
+<li>Les bottes, le sac, les cordes, la boule et la paille du mannequin : du jaune-vert au blond chaud.</li>
+<li>La cloche : un bronze plus sourd. Le grand chat reste gris-brun, avec une ombre mauve.</li>
+<li>La petite fille : un violet plus fondu dans le soir, surtout les jambes, à l'ombre du mur.</li>
+<li>Pas touchés : le bleu du novice et du mannequin, Vharos, la pierre, le ciel, et la bannière, refaite à part.</li>
+</ul>
+<h2>La perspective</h2>
+<p>Le rempart, la tour, la porte, les dalles et l'appentis filent bien tous vers le même point. Quatre appuis étaient faux, ils sont corrigés :</p>
+<ul>
+<li>La botte du haut flottait entre les deux autres : elle est posée sur celle du fond.</li>
+<li>La botte du chat et les poteaux n'avaient pas d'ombre au sol : elle part maintenant de la lune.</li>
+<li>L'ombre de la meule partait de côté : elle vient vers nous.</li>
+<li>Les touffes d'herbe et le chaton suivent la distance. Le chaton marche sur le haut du mur, au lieu de passer devant le pan tombé.</li>
+<li>Le lierre part plus bas : on voit la pierre où le chaton s'assoit.</li>
+</ul>
+<p>La ronde du chaton dure 7 secondes de plus. La planche est sans son. Rien n'est encore dans le jeu. De près, le mur est flou parce qu'il est grossi.</p>
+</main>
+<script>
+/*PAGE*/
+const $=s=>document.querySelector(s),st={s:'tour',t:'915x412',r:1},vue=$('#vue');let fr=null,W=null;
+function maj(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.s)));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===st.t)));document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===(st.r===.35?1:st.r===0?0:-1))));if(W)W.ALLURE=st.r}
+/* à sa vraie taille : jamais agrandi */
+function taille(){const [w,h]=st.t.split('x').map(Number),L=document.documentElement.clientWidth,k=Math.min(1,L/w);vue.style.width=Math.round(w*k)+'px';vue.style.height=Math.round(h*k)+'px';if(fr){fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')'}}
+(async()=>{try{const b=Uint8Array.from(atob(PAGE),c=>c.charCodeAt(0)),html=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();fr=document.createElement('iframe');fr.title="La cour d'entraînement";fr.srcdoc=html;vue.append(fr);taille();
+ const q=setInterval(()=>{let w=null;try{w=fr.contentWindow}catch(e){}if(!w||!w.__pret)return;clearInterval(q);W=w;W.LOUPE=$('#loupe');$('#att').hidden=true;maj();W.scene(st.s)},80)}catch(x){$('#att').textContent='Erreur : '+x.message}})();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.t)st.t=d.t;if(d.r){const v=+d.r?.35:0;st.r=st.r===v?1:v}if(d.s){st.s=d.s;if(!st.r)st.r=1}maj();if(d.s&&W)W.scene(st.s);taille()});addEventListener('resize',taille);$('#cmp input').oninput=e=>$('#cmp').style.setProperty('--x',e.target.value+'%');maj();taille();
+</script></body></html>
