@@ -4,7 +4,7 @@
 const VV=138,KE=.84,RE=LB.DOME_FX.r*KE,solE=x=>VO.sy(x)+5;
 /* le Veilleur dans l'escalier : une botte par marche */
 const HM=VO.LA*.22;function monteE(c,x,a,dy){const LA=VO.LA,ph=(x+174.4)/LA,n=Math.floor(ph),u=ph-n,p=ph+.5,m=Math.floor(p),v=p-m,D=.6,ez=q=>{q=cl(q);return q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2},sw=w_=>w_<D?0:ez(cl((w_-D)/.24)),La=n+sw(u),Lb=m-1+sw(v),Lc=n-1+ez(cl((u-.08)/.42)),h=HM/KE,y=512-Lc*HM+3+(dy||0);LB._mo={ph,h,pas:D*LA/KE/2,yr:-(La-Lc)*h,yv:-(Lb-Lc)*h};c.fillStyle='rgba(6,8,22,.45)';c.beginPath();c.ellipse(x+4,solE(x+4)+5,30,4,-.2,0,7);c.fill();const r=LB.drawWatcher(c,x,y,'walk',a,{id:'e',lanternCol:'#ffe066',scale:KE});LB._mo=null;return r}
-const PIE={};function piegeT(j){const id=[j,ET.n,ET.rate].join();if(PIE[id])return PIE[id];const N=NI(),ra=ET.rate,F=ET.n===0;/* H : ses haltes [début, fin] ; hors d'elles, il court */
+const PIE={};function piegeT(j){const id=[j,EJ.n,EJ.rate].join();if(PIE[id])return PIE[id];const N=NI(),ra=EJ.rate,F=EJ.n===0;/* H : ses haltes [début, fin] ; hors d'elles, il court */
  const P={j,H:[],g:[],B:{},pv:[]},tx=(x,H)=>{let t=(x+150)/VV;for(const [a,b] of H||P.H)if(t>=a)t+=b-a;return t},halte=(x,d)=>{const t=tx(x);P.H.push([t,t+d]);return t};
  const saute=(i,rate)=>{const x=VO.mx(i)+24,t=tx(x)-.4;if(rate){const t1=tx(x-4);P.H.push([t1,t1+1.5]);P.g.push({k:'sauter',t,rate:1,tc:[t+.3]});P.B[i]=t1-.02;P.pv.push(t1+.1);P.tombe=t1;P.xt=x-4}else{P.g.push({k:'sauter',t,tc:[t+.3]});P.B[i]=t+.12}return t};
  if(j===0)saute(12,ra);

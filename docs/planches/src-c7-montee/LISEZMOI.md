@@ -1,5 +1,7 @@
 # État au 26 déc. 2026
-Première version REFUSÉE par Kevin (plate, sombre, salles pareilles). Nouvelle direction : un temple, chaque salle différente et resplendissante. Refaite : la salle I (Colosse), arrêt complet. Les cinq autres, l'entrée, l'escalier et la fin attendent son avis, dans l'ancien style.
+Les SIX SALLES sont VALIDÉES par Kevin (« Ui », 26 déc., 13 h 21 UTC) : `docs/decisions/2026-12-26-c7-salles-montee.md`. Une salle validée ne change pas, sauf ce qu'il demande pour elle.
+**Sorts et contres de la page : REMPLACÉS, voir le fil des sorts (« Refaire les sorts de la montée »).** `sorts.js` et `contres.js` restent pour leurs outils. L'entrée, l'escalier, les pièges, la défaite et la fin sont encore dans l'ancien style, pas validés.
+- L'état de la page (difficulté, réussi ou raté) s'appelle `EJ` dans les sources, `PL.ET` au dehors : `ET` est pris par `src-c6-persos/etoffes.js`.
 - `temple.js` (TP) : matières et architecture en vraie perspective, à reprendre pour chaque salle ; `salle1.js` (S1) : la salle I, ses rais, l'impact et la blessure du sol (les vraies dalles découpées). Une salle neuve : un fichier, une ligne dans `SA` (palier.js).
 - `vif1.js` (VI) : ce qui vit dans la salle : feu (mêmes tons mats emboîtés que le jet du C1, en langues souples, bords fondus par de petites toiles réagrandies), matière et réactions du fantôme, arrivée et modelé du géant et lumière du coup. Les dessins communs validés ne sont pas modifiés : `build.py` y pose des crochets, actifs seulement dans les salles de `SA`.
 - Perspective (corrigée le 26 déc., idée validée par Kevin) : un seul horizon, à hauteur des yeux du Veilleur, un seul point de fuite (VX, VY). Au-dessus des colonnes, une poutre continue (`poutre`) porte la voûte, jamais de blocs empilés. Bord du puits droit (`margelle`), joints dans le prolongement des dalles. Le Veilleur entre et sort sur sa ligne de sol : `devant` repasse la première colonne et son mur par-dessus la scène. Rien n'est plus près que ce bord.
@@ -8,7 +10,7 @@ Première version REFUSÉE par Kevin (plate, sombre, salles pareilles). Nouvelle
 - Pas de chaîne au premier plan dans les salles du temple (jugée hors DA). Pour une tour perdue, l'encre du géant devra couler ailleurs : à dessiner avec ces salles.
 - Page de la salle I seule : `python3 build.py ../c7-salle-colosse.html --salle1`.
 
-# C7, phase I : la montée (planche, à valider par Kevin)
+# C7, phase I : la montée (planche)
 
 Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--muet` sans musique ; les musiques viennent du dossier partagé `son/theme-c7/mp3/choeur/`). Fantômes, géants, esprits : ceux de `src-c7-communs/`, appelés tels quels. Requin : le vrai du C4. Escalier : `src-c7-premier/`.
 
@@ -16,22 +18,22 @@ Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--mue
 |---|---|
 | `lieu.js`, `volee.js`, `tour.js` | paliers et lumière (`PA`), escalier (`VO`), tour en coupe (`TO`) |
 | `jeu.js` | gestes du Veilleur, difficultés (`NIV`), flot par-dessus le dôme, marques qui restent |
-| `sorts.js` | `SO7[k][v]` : deux sorts par Veilleur, instants dans `mk(D, d)` |
-| `contres.js` | six contres (`EK`), lumière (`monteeL`) et encre (`encre`) |
+| `sorts.js` | remplacés, voir le fil des sorts : `SO7[k][v]` : deux sorts par Veilleur, instants dans `mk(D, d)` |
+| `contres.js` | remplacés, voir le fil des sorts : six contres (`EK`), lumière (`monteeL`) et encre (`encre`) |
 | `palier.js`, `pieges.js` | déroulé d'un palier (`suite`), cinq pièges (`piegeT`) |
 | `scenes.js` | entrée, défaite, fin, montée entière, liste des boutons |
 
 ## Proposé, pas encore validé
-- Douze sorts, un des deux tiré par palier : I feu du corps, danse des chaînes ; II lame de fond, rouille puis ancre ; III harde, chant qui s'arrête ; IV page recopiée, requin des feuillets ; V marches arrachées, secousse à deux mains ; VI vent des ailes, souffle d'obsidienne.
-- Marteler contre le souffle d'obsidienne : écart à écrire dans `docs/GRAMMAIRE-SORTS.md` si la planche est validée.
-- Une arme par contre : bâton, hache, faux, lame, ancre, harpon.
+- REMPLACÉ, voir le fil des sorts. Douze sorts, un des deux tiré par palier : I feu du corps, danse des chaînes ; II lame de fond, rouille puis ancre ; III harde, chant qui s'arrête ; IV page recopiée, requin des feuillets ; V marches arrachées, secousse à deux mains ; VI vent des ailes, souffle d'obsidienne.
+- REMPLACÉ, voir le fil des sorts. Marteler contre le souffle d'obsidienne : écart à écrire dans `docs/GRAMMAIRE-SORTS.md` si la planche est validée.
+- REMPLACÉ, voir le fil des sorts. Une arme par contre : bâton, hache, faux, lame, ancre, harpon.
 - Ombre brisée : elle devient lumière si la tour est gardée (I, III, VI scellée), elle coule entre les dalles vers le puits si la tour est perdue (II, IV, V, VI sacrifiée) ; la chaîne s'assombrit.
 - Pièges : la marche, le bloc, le vent du vitrail, la chaîne puis le maillon, deux marches puis le vent. Ratés : un lumen, sans reprise. En Facile, les deux derniers gardent leur premier geste.
 - PV du Veilleur 6, 4, 3 ; appui 0,67, 0,33, 0,25 s. En Difficile, un geste de plus par sort.
 - Défaite : les lanternes s'éteignent une à une, il se relève en bas ; la marche tombée le reste.
 - Fin : fenêtre sur le ciel, la cloche sonne deux fois plus haut, il monte vers la lumière.
 
-## Les cinq autres salles du temple (26 déc. 2026, à juger)
+## Les cinq autres salles du temple (26 déc. 2026, validées)
 - Même temple que la salle du Colosse (validée), une idée par salle : l'Ancien (`salle2.js`, rotonde, chutes d'eau, coupole d'écailles, lentille de phare), le Cerf (`salle3.js`, colonnes en arbres de marbre), le Scribe (`salle4.js`, bibliothèque de glace à deux étages, livre ouvert), le Désenchaîné (`salle5.js`, sanctuaire aux cierges, soleil d'épées), le Dragon (`salle6.js`, voûte en ailes de verre, géodes, rose).
 - `galbe.js` : colonnes, socles et disques en volume calculé (`GB.fut`, `GB.disque`), teintes par salle (`GB.teinte`).
 - Décors cuits d'avance : `cuire.js` peint chaque salle vide et la range dans `cuites/N.webp`. Après toute retouche d'une salle : `python3 build.py /tmp/cru.html --muet --cru`, puis `node cuire.js /tmp/cru.html N`, puis reconstruire. Sinon la page montre l'ancienne image.

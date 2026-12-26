@@ -291,3 +291,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Cour du tutoriel : petite fille sur le rempart, le chaton près d'elle, teintes et appuis accordés à la lune · docs/decisions/2026-12-26-entrainement-fillette.md
 - 2026-12-26 · Symbole sur un tissu : tissé dans l’étoffe par `LB.tisse`, il suit les plis et la lumière (Veilleur, bannières, étoles) · docs/decisions/2026-12-26-symboles-tisses.md
 - 2026-12-26 · Hauts faits du C5 et du C6 : douze par chapitre, Percer et Marteler dans Compétences, « Je connais le kung-fu » pour les neuf gestes ; « Tournée des bars » en réserve pour le C7 · docs/decisions/2026-12-26-succes-c5-c6.md
+- 2026-12-26 · C7, montée : les six salles du temple validées ; un pilier a un seul axe, ce qu’il porte file au-dessus du chapiteau, une salle acceptée ne change pas ; sorts de la page remplacés · docs/decisions/2026-12-26-c7-salles-montee.md
