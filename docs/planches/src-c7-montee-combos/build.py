@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Planche des combos de la montée (C7, phase I), salle du Colosse. Usage : python3 build.py [sortie] [--muet].
+Reprend tels quels la salle, les personnages et les outils de src-c7-montee (rien n'y est modifié ni recopié) ; les crochets posés ici ne servent qu'à cette page."""
+import sys,pathlib,importlib.util
+sys.dont_write_bytecode=True
+H=pathlib.Path(__file__).resolve().parent;MO=H.parent/'src-c7-montee'
+if '--salle1' not in sys.argv:sys.argv.append('--salle1')  # la salle du Colosse seule : son image, sa musique
+sp=importlib.util.spec_from_file_location('montee',MO/'build.py');M=importlib.util.module_from_spec(sp);sp.loader.exec_module(M)
+own=lambda f:(H/f).read_text(encoding='utf-8');un=M.un;js=M.js
+# le Colosse : un geste par action (gestes1.js), au lieu du seul coup de marteau
+js=un(js,"const colosse=(g,P,t)=>{","const colosse=(g,P,t)=>{if(GS.P&&P.D==null)return GS.dessine(g,t);")
+js=un(js,"return{outils:()=>({ouvreP,","return{outils:()=>({boulet,ouvreP,")
+# la chaîne tenue en main n'est plus fondue dans l'ombre du corps
+js=un(js,"const G=g.createRadialGradient(S[0],S[1],16,S[0],S[1],105);","const G=g.createRadialGradient(S[0],S[1],o.pres?3:16,S[0],S[1],o.pres?16:105);")
+# son corps embrasé garde sa matière : pas de halo par-dessus
+js=un(js,"LB.da.glow(c,p[0],p[1],q[2]*2.2*s*(.8+.4*arme),q[3],a)","LB.da.glow(c,p[0],p[1],q[2]*2.2*s*(.8+.4*arme),q[3],a*(q[5]==null?1:q[5]*q[4]))")
+js=un(js,"(SO!=null?w(SO,3.15,3.6):1)]);if(D.some","(SO!=null?w(SO,3.15,3.6):1)*(q[5]==null?1:q[4])]);if(D.some")
+js=un(js,"{s:TG[k],jour:1,","{s:TG[k],jour:gP?1-.75*gP.emb:1,")
+# une garde levée pour rien : aucun coup ne la touche
+js=un(js,"an=CN.corpsGarde(t0,d>=0?d:-1,g.pf);","an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);")
+js=un(js,"{ch:d>=0?d:-1,pf:g.pf,L:g.haut","{ch:d>=0&&!g.vide?d:-1,pf:g.pf,L:g.haut")
+js=un(js,"if(d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(","if(!g.vide&&d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(")
+# l'arrêt : la pose du géant, les secousses et les marques viennent du combo
+js=un(js,"function suite(k,v,o){","function suite_(k,v,o){")
+js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gx=GX[k]+(gP?gP.X*EGT:0),gy=ZG-86*vol-(gP?gP.Y*EGT:0);")
+js=un(js,"const sec=Q.coups.reduce((n,C)=>t>=C&&t<C+.6?n+Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)","const sec=(Q.chocs||Q.coups.map(C=>[C,1])).reduce((n,[C,f])=>t>=C&&t<C+.6?n+f*Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)")
+js=un(js,"if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)","if(Q.sols)Q.sols.forEach((C,i)=>S1.blessure(c,SOLX+(i%2)*9,ZF-10,t-C,96,11+i,IMPACT[0].G));else if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)")
+js=un(js,"if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)","if(Q.sols)Q.sols.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)S1.frappe(c,[SOLX+(i%2)*9,ZF-6],e,1)});else if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)")
+js=un(js,"{s:TG[k],jour:gP?1-.75*gP.emb:1,lev:w(t,...Q.leve),g,casse:","{s:TG[k],jour:gP?1-.75*gP.emb:1,lev:w(t,...Q.leve),g:gP?-.4-.7*(1-Math.max(gP.foy,gP.br)):g,casse:")
+js=un(js," let R=null;if(t>Q.leve[0]&&cs<2.9)R="," if(gP&&S.fond&&cs<0){const s_=s;S.fond(c,s_,{m,gx,gy})}\n let R=null;if(t>Q.leve[0]&&cs<2.9)R=")
+js=un(js,"al=w(s,b-.25,b-.05)*(1-w(s,tc+.8,tc+1.12))","al=w(s,b-.25,b-.05)*(o.pres?1-w(s,tc+.4,tc+.62):1-w(s,tc+.8,tc+1.12))")
+js=un(js,"const q=m?{m,R,D:NI().pas,","const q=m?{m,R,Q,gx,gy,D:NI().pas,")
+# notre esprit frappe deux fois : sous le menton, puis sur le crâne, où l'ombre se brise
+js=un(js,"const DC=1.17,PAS_={ar:[227,[.2,.42,206,5],[.6,.9,328,12],[1.55,1.84,374,7]],av:[280,[.84,DC-.01,458,10],[1.84,2.06,428,5]],iy:[[0,.98],[.42,.92],[.7,.86],[.92,.95],[DC,.88],[DC+.1,.85],[1.45,.87],[1.95,.97],[9,.98]],pousse:[[1,1.55,1]]};","const DC=2.02,DM=.98,PAS_={ar:[227,[.2,.42,206,5],[.56,.82,352,12],[1.2,1.42,322,5],[2.4,2.69,374,7]],av:[280,[.72,DM-.01,474,12],[1.62,DC-.01,466,12],[2.69,2.91,428,5]],iy:[[0,.98],[.42,.96],[.66,.98],[DM,1.02],[1.14,1.03],[1.5,.95],[1.7,.97],[DC,.88],[DC+.1,.85],[2.3,.87],[2.8,.97],[9,.98]],pousse:[[1.85,2.4,1]]};")
+js=un(js,"fE([deb_,[.42,-42,-102,-2.15,-.2,.8,2,240],[.7,-48,-99,-2.35,-.27,1,2.6,238],[.98,40,-116,-1.2,.05,1.8,2,320],[DC,63,-86,-.46,.32,2.2,-6,392,1],[1.45,62,-85,-.44,.3,.9,2,397],...fin_],{cour:.25})","fE([deb_,[.38,-24,-112,.1,-.1,.7,2,240],[.62,-40,-104,.74,-.24,1,2.6,240],[.82,2,-104,.8,-.02,1.8,2,326],[DM,62,-104,-.38,.14,2.2,-4,408,1],[1.14,62,-116,-.58,.06,1,1,410],[1.46,-6,-128,-2.02,-.2,.9,2,384],[1.7,-20,-126,-2.34,-.26,1,2.4,378],[1.88,38,-122,-1.22,.06,1.8,2,384],[DC,63,-86,-.46,.32,2.2,-6,400,1],[2.3,62,-85,-.44,.3,.9,2,404],[2.8,30,-108,-.9,.03,.5,1.4,398],[9.9,26,-102,-1.2,0,.3,1,396]],{cour:.25,part:[2.9,3.45]})")
+js=un(js,"const ap=u-.9;if(ap>0","if(!k)premier(c,u,E);const ap=u-(DC-.27);if(ap>0")
+js=un(js,"const E1=EK[0],","const TR0=[];/* le premier coup : la trace du bâton, l'éclat sous le menton */function premier(c,u,E){const n=16,t0=DM-.24;if(!TR0.length)for(let i=0;i<=n;i++)TR0.push(ESP.poingA(E,lp(t0,DM,i/n)));const tr=t=>{const q=w(t,t0,DM)*n,i=Math.min(n-1,Math.floor(q)),m=j=>[lp(TR0[i][j][0],TR0[i+1][j][0],q-i),lp(TR0[i][j][1],TR0[i+1][j][1],q-i)],M=m(0),Z=m(1);return[[lp(M[0],Z[0],1.06),lp(M[1],Z[1],1.06)],[lp(M[0],Z[0],.45),lp(M[1],Z[1],.45)]]};c.save();c.globalAlpha*=.4;ESP.sillage(c,u,E,t0,DM,tr,.2);c.restore();if(u>=DM&&u<DM+1.4)VI.choc(c,TR0[n][1],u-DM)}\nconst E1=EK[0],")
+js=un(js,"V.reagit=u=>{","V.reagit=u_=>{const u=u_-(DC-1.17);")
+# la première salle garde la pierre du temple telle quelle : l'onde y lève aussi ses vraies dalles
+js=un(js,"VI.S.te(()=>{const im=","(VI.S.te||(f=>f()))(()=>{const im=")
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+'\n'.join(own(f) for f in ['feu6.js','gestes1.js','combo1.js','combo2.js','suite6.js'])+'\n'+js[i:]
+a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
+js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(planCombo(0),planCombo(1))}"+js[j:]
+def page():
+    p=M.own('page.html');T='Chapitre VII · Phase I · Les combos du Colosse'
+    assert p.count('Chapitre VII · Phase I · La montée')==2;p=p.replace('Chapitre VII · Phase I · La montée',T)
+    # le résultat, geste par geste : un bouton « Raté » pour chaque action du combo
+    p=un(p,'<span class="sep"></span><button data-r="0">Réussi</button><button data-r="1">Raté une fois</button></div>','</div><div class="bar" id="res"></div>')
+    p=un(p,'<div class="bar" id="six"><b>Tour du Chapitre VI</b><button data-s="1">Gardée</button><button data-s="0">Sacrifiée</button></div>','')
+    p=un(p,"const va=(i,garde)=>{cur=i;","const resultat=()=>{const N=PL.plans[cur].noms(),vu={};if(PL.ET.rate>N.length)PL.ET.rate=0;const B=['Réussi'].concat(N.map(n=>{const k=N.filter(q=>q===n).length;vu[n]=(vu[n]||0)+1;return n==='Ne rien faire'?'Tapé sur la feinte':'Raté : '+n.toLowerCase()+(k>1?' ('+vu[n]+')':'')}));$('#res').innerHTML='<b>Résultat</b>';B.forEach((n,r)=>{const b=document.createElement('button');b.textContent=n;b.classList.toggle('on',r===PL.ET.rate);b.onclick=()=>{PL.ET.rate=r;va(cur)};$('#res').appendChild(b)})};\nconst va=(i,garde)=>{if(cur!==i)PL.ET.rate=0;cur=i;resultat();")
+    p=un(p,"va(1);PL.pret=1","va(0);PL.pret=1")
+    return p
+if __name__=='__main__':
+    A=[a for a in sys.argv[1:] if a[0]!='-'];out=pathlib.Path(A[0]) if A else H.parent/'c7-combos-colosse.html'
+    out.write_text(page().replace('/*FONTS*/',M.rd('build/fonts.css')).replace('/*SONS*/null',M.sons(),1).replace('/*CUITES*/',M.cuites(),1).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)

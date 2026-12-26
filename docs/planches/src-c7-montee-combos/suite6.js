@@ -1,0 +1,15 @@
+/* ================= Le déroulé d'un combo =================
+   Règles validées (docs/decisions/2026-12-26-c7-combos-montee.md) : un raté coûte 1 PV, le combo va au bout, le boss ne s'ouvre pas, le même combo repart. Tout arrêté : il s'ouvre, un appui le perce, notre esprit brise l'ombre. Percer manqué : aucun PV, il se referme, le même combo repart.
+   EJ.rate : 0 réussi ; n : le n-ième geste est raté. */
+function suite(k,v,o){o=o||{};if(!SO7[k][v].corps)return suite_(k,v,o);const id=['c',k,v,!!o.long,EJ.n,EJ.rate].join();if(MEM[id])return MEM[id];const N=NI(),S=SO7[k][v],Q={k,v,S,sort:[.9,3.1],leve:[3.1,6.5],passes:[],coups:[],pv:[],chocs:[],sols:[]},mk=()=>{const m=S.mk(N.pas,EJ.n);m.gv=m.g;return m};let t=6.55;
+ const passe=(m,fin)=>{Q.passes.push({t,m,fin});for(const c of m.coups)Q.coups.push(t+c);for(const [c,f] of m.chocs)Q.chocs.push([t+c,f]);for(const c of m.sols)Q.sols.push(t+c)};
+ if(EJ.rate){const m=mk(),i=Math.min(EJ.rate,m.g.length)-1,g=m.g[i];g.rate=1;let fin;
+  if(g.k==='percer'){m.rp=1;fin=m.op+FEN_[EJ.n]+.9;g.t1=m.op+FEN_[EJ.n]}
+  else{if(g.k==='tenir'){g.casse=g.t+.62*(g.t1-g.t);g.tt=g.casse+.14}else if(g.k==='relâcher'){g.casse=m.plein+.95;g.tt=g.casse+.2}else if(g.k==='sauter')g.tt=g.imp;else if(g.k==='ne rien faire'){/* il a gardé pour rien : la garde retombe, le vrai coup passe */m.g.push({k:'bloquer',t:m.fe-.02,vide:1});const n=m.g.find(q=>q.k==='sauter');n.rate=2;n.tt=n.imp}else g.tt=g.t+.03;
+   m.rv=1;const P=m.g.find(q=>q.k==='percer');m.g=m.g.filter(q=>q!==P);m.gv=m.g;Q.pv.push(t+Math.max(...m.g.map(q=>q.tt||0)));const L=m.g.filter(q=>!q.vide).reduce((n,q)=>Math.max(n,q.casse||0,q.t1||0,q.t),0);fin=L+N.repris[1]+.1;if(g.k==='relâcher')fin=g.tt+N.repris[1]}
+  m.fin=fin;passe(m,t+fin);t+=fin}
+ const m=mk();passe(m,1e9);Q.contre=t+m.dur+.42;Q.choc=Q.contre+DC;Q.libre=[Q.choc+1.48,Q.choc+2.48];Q.valide=[Q.choc+2.58,Q.choc+4.58];Q.rentre=[Q.choc+4.78,Q.choc+6.98];Q.pars=Q.rentre[1]+.5;Q.len=o.long?Q.pars+4.3:Q.choc+2.6;return MEM[id]=Q}
+/* la barre des temps : ce que fait le joueur, en toutes lettres, et rien d'autre que ce qu'on voit */
+const NOMC={bloquer:'Taper',sauter:'Taper (sauter)',tenir:'Tenir','relâcher':'Tenir, relâcher','ne rien faire':'Ne rien faire',percer:'Percer'},gestesC=(Q,D)=>{const G=[];for(const p of Q.passes)for(const g of p.m.gv){if(g.vide)continue;let a=p.t+g.t,b=g.casse!=null?p.t+g.casse:g.t1?p.t+g.t1:a+.3,n=NOMC[g.k];if(g.k==='bloquer')a-=.12;if(g.k==='percer'){a=p.t+g.op;b=p.t+g.op+FEN_[EJ.n]}if(g.rate===1)n=g.k==='ne rien faire'?'Tapé sur la feinte':n+' : raté';if(g.rate===2)n='Touché';G.push([a-D,b-D,n,1])}G.push([Q.contre-D,Q.choc+.5-D,'Contre'],[Q.choc+.5-D,Q.choc+2.4-D,'L’ombre se brise']);return G.sort((a,b)=>a[0]-b[0])};
+const DEC_=6.1;/* on arrive quand le géant est debout */
+const planCombo=v=>({g:'Les deux combos',id:'c'+'ab'[v],lab:SO7[0][v].lab,mus:0,len:()=>suite(0,v).len-DEC_,ge:()=>gestesC(suite(0,v),DEC_),noms:()=>{const m=SO7[0][v].mk(NI().pas,EJ.n);return m.g.map(g=>NOMC[g.k])},f:(c,t,a)=>palier(c,t+DEC_,a,suite(0,v))});
