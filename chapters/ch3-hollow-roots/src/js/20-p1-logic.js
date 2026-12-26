@@ -65,8 +65,10 @@ function cedeC3(th,d){th.choc=1;th.ser.fail=true;LB.parfait.fin();briseC3(th.ser
 const margeC3=h=>h.pa?TENIR.passe:TENIR.grace;   /* le temps de lever le dôme : court sous un souffle qui passe sur lui (pa), plus long sous ce qui l'entoure */
 const manqueC3=h=>gt<h.ti&&(h.g==='pass'?h.res==='miss'&&!h.vu:h.vtx&&h.vx==null&&(h.res==='miss'||!h.res&&gt>h.hs+margeC3(h)));
 function tardC3(){if(S.ph<2||S.th.some(h=>!h.res&&h.g==='tap'&&h.ti>gt&&h.ti-gt<TENIR.tap))return false;const h=S.th.find(manqueC3);if(!h)return false;if(!h.tard){h.tard=gt;briseC3(h.ser,1)}return true}
-function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!=null&&th.tot==null)th.tot=gt;   /* boule gardée sans jamais relâcher : le dôme cède, elle retombe sur lui, puis touche */
-  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,th.tot!=null?TENIR.boule:TENIR.chute);S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
+const chuteC3=th=>th.chute||(th.tot!=null?TENIR.boule:TENIR.chute);   /* du dôme brisé au coup */
+const totC3=th=>th.tot+chuteC3(th)-TENIR.boule;   /* pour le dessin : début de la chute de la boule, pour qu'elle touche au coup */
+function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!=null&&th.tot==null){th.tot=gt;th.chute=TENIR.chute}   /* boule gardée sans jamais relâcher : le dôme cède, elle retombe sur lui (chute : en combien de temps), puis touche */
+  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,chuteC3(th));S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}

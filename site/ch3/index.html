@@ -5311,8 +5311,10 @@ function cedeC3(th,d){th.choc=1;th.ser.fail=true;LB.parfait.fin();briseC3(th.ser
 const margeC3=h=>h.pa?TENIR.passe:TENIR.grace;   
 const manqueC3=h=>gt<h.ti&&(h.g==='pass'?h.res==='miss'&&!h.vu:h.vtx&&h.vx==null&&(h.res==='miss'||!h.res&&gt>h.hs+margeC3(h)));
 function tardC3(){if(S.ph<2||S.th.some(h=>!h.res&&h.g==='tap'&&h.ti>gt&&h.ti-gt<TENIR.tap))return false;const h=S.th.find(manqueC3);if(!h)return false;if(!h.tard){h.tard=gt;briseC3(h.ser,1)}return true}
-function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!=null&&th.tot==null)th.tot=gt;   
-  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,th.tot!=null?TENIR.boule:TENIR.chute);S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   
+const chuteC3=th=>th.chute||(th.tot!=null?TENIR.boule:TENIR.chute);   
+const totC3=th=>th.tot+chuteC3(th)-TENIR.boule;   
+function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!=null&&th.tot==null){th.tot=gt;th.chute=TENIR.chute}   
+  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,chuteC3(th));S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
@@ -7999,7 +8001,7 @@ const hurtK=(u,at)=>bmp(u-at,.04,.8);
 const BR=36,DOME=LB.DOME_FX.r+BR;
 const TB=(()=>{const A={},W3=(u,a,b)=>clp((u-a)/((b-a)||1),0,1),sm=k=>k*k*(3-2*k),C=()=>D3.CER,T0=()=>P2.boule.contact[0]-P2.boule.fly,ARR=.34,FE=.66,E={R:DOME+4,h:46};
 A.o=top=>{const b=P2.boule.contact[0],f0=T0()+ARR;return{key:'boule2',mat:'bark',N:70,seed:77,a:f0+.2,b,f0,fe:FE,fin:b-dgv().act-.12,src:i=>[top[0]+((i*.37)%1-.5)*30,top[1]+((i*.61)%1-.5)*30],M:12,W:13,nu:1,ar:'rgba(70,76,48,.4)',av:'rgba(168,172,120,.28)',fil:'rgba(226,226,180,.22)'}};
-A.st=(bt,g)=>{if(!bt)return null;const z=x=>x==null?null:x-g.st;return{b:P2.boule.contact[0],hs:z(bt.hs),ch:z(bt.vx),res:bt.tot!=null?'tot':bt.res==='ok'?'ok':bt.res?'none':null,rt:bt.tot!=null?z(bt.tot):bt.res==='ok'?z(bt.okT):bt.res?z(bt.mT):null}};
+A.st=(bt,g)=>{if(!bt)return null;const z=x=>x==null?null:x-g.st;return{b:P2.boule.contact[0],hs:z(bt.hs),ch:z(bt.vx),res:bt.tot!=null?'tot':bt.res==='ok'?'ok':bt.res?'none':null,rt:bt.tot!=null?z(totC3(bt)):bt.res==='ok'?z(bt.okT):bt.res?z(bt.mT):null}};
 A.balle=(o,st,u,top)=>{const c=C(),R=E.R*(1-.1*W3(u,o.f0+FE,o.b))*(1-.6*c.ferme(st,u)),ang=x=>c.ENT+c.tour(x-o.f0,o.fe),ch=st&&st.ch!=null?st.ch:1e9;
   if(u<o.f0){const q=W3(u,T0(),o.f0),e=c.orb(c.ENT,R,E.h),p=bz2(top,[lerp(top[0],e[0],.5),Math.max(top[1],e[1])+10],e,q*(.5+.5*q));return{p:[p[0],p[1],0],a:c.ENT,k:0}}
   if(u<=ch){const p=c.orb(ang(u),R,E.h),f=c.ferme(st,u);return{p:[lerp(p[0],VX+18,f),lerp(p[1],VY-78,f),lerp(p[2],.2,f)],a:ang(u),k:0}}
@@ -9355,7 +9357,7 @@ const DF=o=>o[S.dk];
 
 const IVY=[-1,1].map(s=>{const P=[];for(let i=0;i<=30;i++){const v=i/30;if(v<.45){const u=v/.45;P.push([lerp(STX-150,VX+s*DOME*.95,u)+Math.sin(u*9)*8,GYW+6-Math.sin(u*Math.PI)*6])}else{const u=(v-.45)/.55,a=s<0?Math.PI-u*Math.PI*.5:u*Math.PI*.5;P.push([VX+Math.cos(a)*DOME,GYW-Math.sin(a)*DOME])}}return P});
 
-const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tot:.24,tard:.26};   
+const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tot:TENIR.boule,tard:.26};   
 const HB=[VX+18,GYW-80];   
 const VMAT={
   thorn:{cols:['#c9bd94','#22200f','#a89a6e','#3a3320'],sh:'tri',core:'#22200f',mid:'#3a3320',sz:8},
@@ -9926,7 +9928,7 @@ reg('reveil',R_.d,scene);
 return{on:()=>S.mode==='intro'&&S.ph===3,hero,PF,PN}})();
 function vHolds(g,sp){const out=[];for(const th of g.th||[]){if(th.g!=='rel'||th.ser!==sp.ser||th.sp!==sp.nm||Math.abs(th.st-sp.st)>1e-6)continue;
   const vv=th.vx!=null?th.vx:th.vy,ch=vv!=null?vv-sp.st:null;let res=null,rt=null;
-  if(th.tot!=null){res='tot';rt=th.tot-sp.st}else if(th.res==='ok'){res='ok';rt=th.okT-sp.st}
+  if(th.tot!=null){res='tot';rt=totC3(th)-sp.st}else if(th.res==='ok'){res='ok';rt=th.okT-sp.st}
   else if(ch!=null&&CRV<99&&CRV>=ch-.01){res='tard';rt=CRV}else if(th.res){res='none';rt=(th.mT!=null?th.mT:th.okT!=null?th.okT:th.ti)-sp.st}
   out.push({b:th.ti-sp.st,hs:th.hs!=null&&th.vtx===1&&!th.pa?th.hs-sp.st:null,ch,res,rt})}return out}
 function thList(g,sp){const out=[];for(const th of g.th||[]){if(th.ser!==sp.ser||th.sp!==sp.nm||Math.abs(th.st-sp.st)>1e-6)continue;
