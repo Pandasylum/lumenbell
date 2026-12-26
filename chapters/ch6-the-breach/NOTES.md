@@ -14,4 +14,4 @@
 - 26 déc. 2026, effets en mouvement : feu = `foyer6` / `feuSol` / `surLuiF` (18-elements), rayon = `K6.faisceau` (11-kit6), masse d'un souffle = `voil6(ton)` (17-masse), tas de pierres = `tasP` / `eboulis` ; toile de travail reposée = `LB.plein.raw(c)`. `RND6` : ce qui se dessine en ce moment, pour un effet du sort d'avant.
 - 26 déc. 2026 : tours lointaines reprises (docs/decisions/2026-12-26-tours-lointaines.md).
 - 26 déc. 2026 : poussière = `LB.voiles`, mer de nuages = `LB.vol.houle` (communs).
-- 26 déc. 2026, raccords (docs/decisions/2026-12-26-raccords-c5-c6-bis.md) : clé de l'arc = `cleMuette6`, fers = `crochet6`, `anneauMur6` (communs) ; `muet` ne reste que pour la frise du parapet ; `nu` sur une cassure = trou sans stries.
+- 26 déc. 2026, raccords (docs/decisions/2026-12-26-raccords-c5-c6-bis.md) : trois figures de l'arc = `cleMuette6`, fers = `crochet6`, `anneauMur6` (communs) ; `muet` ne reste que pour la frise du parapet ; `nu` sur une cassure = trou sans stries.
