@@ -29,8 +29,8 @@ const choc6D=(c,x,u,f)=>{if(u<0||u>1.4)return;eclatsP(c,x,ZG+14,u,Math.round(14*
 /* un coup sur la garde ; quand il vient d'en haut, elle est levée vers lui et le choc est là-haut */
 const coup6=(c,s,a,z)=>{const h=a.g.haut,u=s-a.t;if(a.g.rate||!h)return EF.coup(c,s,a,{ton:TON6,z});if(u<0||u>1.8)return;const x=HX+8*KV,y=ZV-58*KV,X=PG[0]+8-x,Y=-(a.g.h-58)*KV;F6.ton(TON6,()=>F6.choc6(c,[x+X*Math.cos(h)+Y*Math.sin(h),y-X*Math.sin(h)+Y*Math.cos(h)],u,z,'feu',3))};
 /* ---- le souffle d'obsidienne ---- le jet du dragon du Chapitre VI ; il bute devant le bouclier, chaque appui le repousse d'un coup, il revient cran par cran */
-const GF6=[303,372],JET=.18,COLLE6=30;
-const front6=(a,s,q)=>{const e=MT.etat(a.g,s),V=e.V,A=a6(ecr(q,q.R.I.gueule)),a0=w(s,a.f-JET,a.f),/* tant qu'il n'a pas répondu, le souffle est collé au bouclier ; le premier appui l'en décolle */v=V.L.length?V.k*(V.L.length>1?1:w(s-V.L[0],0,.07)):.012*Math.sin(s*31),F0=J6.buteV(V,GF6,A,v,lp(COLLE6,62,w(v,0,.3)),14);return{V,A,a0,v,F:[lp(A[0],F0[0],a0),lp(A[1],F0[1],a0)]}};
+const GF6=[303,372],JET=.18;
+const front6=(a,s,q)=>{const e=MT.etat(a.g,s),V=e.V,A=a6(ecr(q,q.R.I.gueule)),a0=w(s,a.f-JET,a.f),v=V.k,F0=J6.buteV(V,GF6,A,v,62,14);return{V,A,a0,v,F:[lp(A[0],F0[0],a0),lp(A[1],F0[1],a0)]}};
 /* il s'écrase contre la face du bouclier : jamais dessus, jamais derrière */
 const face6=(h,V)=>{const cx=253+(V.dx||0),cy=GY-78;h.beginPath();h.moveTo(1400,-400);h.lineTo(cx-120,-400);h.lineTo(cx-60,cy-150);h.lineTo(cx,cy-90);for(let i=0;i<=20;i++){const A=-Math.PI/2+Math.PI*i/20;h.lineTo(cx+46*Math.cos(A),cy+91*Math.sin(A))}h.lineTo(cx,GY+60);h.lineTo(1400,GY+60);h.closePath();h.clip()};
 const souffle6=(c,s,a,q)=>{const g=a.g,T0=a.f-JET,ca=g.casse,fin=ca!=null?ca+.62:g.t1+.12;if(s<T0||!q.R||!q.R.I)return;const X=front6(a,Math.min(s,ca!=null?ca:s),q),{V,A}=X;
