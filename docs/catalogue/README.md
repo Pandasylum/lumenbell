@@ -42,4 +42,4 @@ Exceptions assumées, laissées telles quelles (image validée, on ne la change 
 - ombre au sol du Veilleur : ovales à la main au C1 et dans les films des C4, C5, C6 (`LB.watcherShadow` sert aux menus) ;
 - arrêt sur image du coup porté : compteur `hitstop` propre aux C1 et C2, plus ancien que `LB.impact.hold` ;
 - vortex fabriqué deux fois au C6 : au fil « Unifier les effets de tout le jeu ».
-À faire après la PR des tenirs ratés, en petite PR à part : le passage du sort sur le dôme des C5 et C6 (`LB.flot`), si l’image reste identique au pixel.
+Passage du sort sur le dôme des C5 et C6 : laissé tel quel, exception assumée (26 déc.). Ce ne sont pas deux copies d'une pièce commune : le C5 dessine le jet qui s'écrase et le souffle (18-jeu.js, matière de cendre), le C6 les reprend avec sa propre matière (17-masse.js, gamme K6) et, depuis la PR 689, son dôme qui se serre (DOM.serre, serreDome). Les fusionner changerait l'image de planches validées (tenirs-14-sorts) sans qu'on puisse la prouver identique au pixel. La pièce commune `LB.flot` sert aux sorts soufflés des C3 et C4. À reprendre seulement si Kevin valide un dessin commun du jet.
