@@ -593,5 +593,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
 - 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
 - 26 déc. 2026 · Tout le jeu : l'anglais a été relu et réécrit en mots simples, des cinématiques aux hauts faits.
+- 26 déc. 2026 · Le Veilleur prend son élan, saute genoux ramassés et amortit sa chute, dans tous les chapitres où il saute.
 - 26 déc. 2026 · Tutoriel : dans la cour d'entraînement, une petite fille assise sur le rempart rit quand tu rates et applaudit quand tu réussis ; le chaton vient la voir. Les couleurs de la cour sont plus douces.
 - 26 déc. 2026 · Partout : les symboles des tabards, des bannières et des étoles sont tissés dans l'étoffe, ils plient et s'assombrissent avec elle. Les bannières de la crypte du Chapitre V bougent un peu.
