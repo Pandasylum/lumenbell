@@ -46,7 +46,9 @@ js/18-cassures.js
 js/18-elements.js
 js/18-puissance.js
 js/18-roi-2.js
+js/18-cristal.js
 js/19-plans-p1.js
+js/19-plans-p2.js
 js/19-plans-p3.js
 js/19-y-scenes.js
 js/19-z-dessin-ferme.js
@@ -56,6 +58,7 @@ js/21-p1-tables.js
 js/27-p1-scenes.js
 js/28-rendu.js
 js/30-p2-gris.js
+js/31-p2-tables.js
 js/41-p3-tables.js
 js/61-menu-scene.js
 js/64-music.js
