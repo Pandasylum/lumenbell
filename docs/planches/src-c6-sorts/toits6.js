@@ -79,5 +79,6 @@ function rempart(c,ha,ba,val,s,g){/* les teintes que les tourelles attendent */K
  /* sous la couronne des tours : l'ombre, jamais le ciel */for(const [x,y,q,h_] of g>0?[[318,408,25,262],[104,386,12,122],[-20,378,8,84]]:[[1066,410,22,214]]){c.fillStyle=T('ombre',.05);c.beginPath();c.ellipse(x,y-h_-q*.12,q*1.12,q*.42,0,0,TAU);c.fill()}}
 function rue(c,arr){K6.R.pc6=K6.R.pc6||K6.R.pierre;const CH=D6.CH,FE=D6.FE;FE.length=CH.length=0;/* l'ombre des murs sur les dalles */{const A=q3(1470,0,0),D=q3(560,0,0);poly(c,[[A[0],A[1]-2],[A[0]+16,A[1]+5],[D[0]+120,D[1]+26],[D[0],D[1]]],'rgba(6,4,16,.5)')}
  longue(c,0,arr,CH);pignon(c,1,arr,CH);longue(c,2,arr,CH);
+ /* là où les deux maisons se touchent : un seul poteau d'angle, franc, au lieu de deux demi-poteaux qui semblent transparents */{const Z=822,b=(a,z,y,v)=>PO(c,[[Z+a,0,0],[Z+a,0,y],[Z+z,0,y],[Z+z,0,0]],T('corne',v)),y=203;PO(c,[[Z+17,0,0],[Z+17,0,y],[Z+26,0,y],[Z+26,0,0]],'rgba(5,3,14,.4)');b(-17,17,y,.14);b(-6,17,y,.27);b(14.5,17,y,.46)}
  D6.FA.forEach((q,k)=>{const on=(k*7+3)%9<6;if(on)FE.push(q);D6.fenP(c,k,on?1:0)});D6.herbe(c,284,408,5,31);D6.herbe(c,212,424,6,33)}
 return{rue,rempart,q3}})();
