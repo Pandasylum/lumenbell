@@ -119,7 +119,7 @@ const reste=()=>{const e=etat();return e.pa?1-cl((gt-e.pa.okT)/TENIR.apres):0},p
 const tenuPar=(th,fin)=>{if(gt<fin||th.kd==null)th.kd=porteur();return th.kd};   // ce que le dôme porte est gardé à la fin : le sort finit sur ce qu'il a trouvé
 /* un souffle (ou une aspiration : inv) de la Sans-Fond : un jet d'eau (LB.matiere.jet, l'eau commune à tout le jeu) sur le trajet de LB.flot. Dôme levé, elle l'épouse par-dessus ; absent ou brisé, elle traverse le Veilleur.
    o : source, contact, fin, fronts (heures où une vague touche le bord : la nappe s'y gonfle), coul (planches emportées) ; ce que le dôme porte est gardé à la fin, le sort finit sur ce qu'il a trouvé */
-const SF_T={D:[.3,.28,.3],ep:78,mi:.44,corps:36,bec:.3,v:560,al:.96,bras:[.2,.36,.92],gonfle:.5};let FL=null;
+const SF_T={D:[.3,.28,.3],ep:78,mi:.44,corps:36,bec:.3,v:560,al:.96,bras:[.2,.4,.96],gonfle:.5};let FL=null;
 function souffle(c,th,o){const D=SF_T.D,X=centre();if(!FL||FL.X!==X)FL=Object.assign(LB.flot(X,G,R,D,TENIR.passe),{X});if(gt<o.contact-D[0]-.05||gt>o.fin+D[1]+D[2])return;
   const k=tenuPar(th,o.fin),T=FL.fin,S0=o.source,M=LB.matiere,at=(l,a)=>FL.chemin(S0,l,SF_T.ep,cl((o.inv?T-a:a)/T)*T,k),av=o.inv?D[2]+D[1]:D[0]+.05;   // av : de sa sortie au bord du dôme
   const d0=o.contact-av,d1=o.fin-(o.inv?D[1]+D[2]-.12:D[0]-.14),a1=Math.min(T,gt-d0),a0=Math.max(0,gt-Math.max(d1,d0+.2));if(a1-a0<.05)return;
@@ -128,12 +128,13 @@ function souffle(c,th,o){const D=SF_T.D,X=centre();if(!FL||FL.X!==X)FL=Object.as
     pres=a=>{const e=(o.inv?T-a:a)/D[0];return.3+.7*cl(e)},W=a=>SF_T.corps*bout(a)*bosse(a)*pres(a),lig=(l,w)=>M.trajet(u=>at(l,lp(a0,a1,u)),u=>w(lp(a0,a1,u)),0,1,26);
   /* la nappe, d'un seul dessin : par-dessus le dôme quand il est levé ; sans dôme, derrière le Veilleur, qui garde sa silhouette dans l'eau (il ne passe devant lui que de l'écume) */
   const nappe=f=>{const g0=c.globalAlpha;c.save();if(k>.06)coupe(c,etat().r+1);c.globalAlpha=g0*SF_T.al*f;
-    M.jet(c,lig(SF_T.mi,W),gt,'mer',SF_T.v,{tete:a1<T-.02,queue:a0>.02,sol:G+4,lampe:k>.5?[X+58,G-150]:[X+58,G-118]});
+    M.jet(c,lig(SF_T.mi,W),gt,'mer',SF_T.v,{tete:a1<T-.02,queue:a0>.02,sol:G+4,fils:k<.5?.5:1,lampe:k>.5?[X+58,G-150]:[X+58,G-118]});
     c.restore()};
   if(k<.98)nappe(1-k);
   poser(c,()=>{const g0=c.globalAlpha;if(k>.02)nappe(k);
     /* sans dôme : l'eau se fend sur lui, un bras plus mince passe devant sa poitrine, sous son visage */
-    if(k<.98){const[l,z,al]=SF_T.bras;c.save();c.globalAlpha=g0*(1-k)*al;M.jet(c,lig(l,a=>W(a)*z),gt+.37,'mer',SF_T.v*1.08,{tete:a1<T-.02,queue:a0>.02,sol:G+4,gros:.8});c.restore()}
+    if(k<.98){const[l,z,al]=SF_T.bras;c.save();c.globalAlpha=g0*(1-k)*al;M.jet(c,lig(l,a=>W(a)*z),gt+.37,'mer',SF_T.v*1.08,{tete:a1<T-.02,queue:a0>.02,sol:G+4,gros:.8,fils:.4});
+      /* là où elle frappe sa poitrine, elle éclate : deux gerbes qui se relaient, de son côté frappé */const xc=X+(o.inv?-20:20),f=cl((a1-D[0]-D[1]*.3)/.05)*cl((D[0]+D[1]*.7-a0)/.1);if(f>0){c.globalAlpha*=f;for(let i=0;i<3;i++){const b=gt/.36+i/3,n=Math.floor(b);M.jaillit(c,'mer',xc,G-44,(b-n)*.42,46,50,n%7*20+i*5+1,.42,true)}}c.restore()}
     if(o.coul)for(let i=0;i<o.coul;i++){const a=gt-(d0+Math.max(.1,d1-d0)*(i+.5*H1(i,8))/o.coul);if(a<0||a>T)continue;const p=at(.35+.6*H1(i,9),a);c.save();c.globalAlpha=g0*Math.min(1,a*6,(T-a)*4);NV.planche(c,p[0],p[1],gt*5+i,34+22*H1(i,3));c.restore()}
   })}
 /* le son des cloches qui l'encerclent : de chaque gueule partent des ondes qui touchent le bord du dôme à l'heure du coup, s'y écrasent et courent dessus ; sans dôme, elles se referment sur lui.

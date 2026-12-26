@@ -17,7 +17,7 @@ function chemin(R,x,y,an,L,sd){const E=.3,P=[[x,y]];let X=x,Y=y,a=an,l=0,i=0;con
  return P}
 const mel=LB.esprit.mel;
 /* froid, puis chaud : la braise est au fond de la fente, pas sur la pierre */
-const FROID={pont:['#150a1c','#4a2d45','rgba(255,214,186,.42)'],tour:['#0b0923','#34336a','rgba(226,224,255,.45)']},CHAUD=['#e0631f','#8a2a14','rgba(255,190,120,.85)'],VIF=['#ffc562','#cf4c18','rgba(255,222,160,.95)'];
+const FROID={pont:['#150a1c','#4a2d45','rgba(255,214,186,.42)'],tour:['#0b0923','#34336a','rgba(226,224,255,.45)'],foudre:['#dfe9ff','#6f86ee','rgba(255,255,255,.95)']},CHAUD=['#e0631f','#8a2a14','rgba(255,190,120,.85)'],VIF=['#ffc562','#cf4c18','rgba(255,222,160,.95)'];
 const teinte=(n,k)=>{const F=FROID[n];if(k<=.01)return F;const a=k>.6?[mel(CHAUD[0],VIF[0],(k-.6)/.4),mel(CHAUD[1],VIF[1],(k-.6)/.4)]:[mel(F[0],CHAUD[0],k/.6),mel(F[1],CHAUD[1],k/.6)];return[a[0],a[1],k>.4?CHAUD[2]:F[2]]};
 /* une dalle : enfoncée dans son trou, ou basculée ; c'est le vrai sol qu'on déplace */
 function dalle(c,d,q,i,k,o){const m=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,y=(q[0][1]+q[2][1])/2,h=HZ(i,d.sd+3),e=(q[2][1]-q[0][1]),O=[[q[0][0]-1.4,q[0][1]-1.4],[q[1][0]+1.4,q[1][1]-1.4],[q[2][0]+1.8,q[2][1]+1.4],[q[3][0]-1.8,q[3][1]+1.4]],T=FROID[d.lieu];
@@ -60,6 +60,7 @@ const rage=(j,o)=>{const d={lieu:'pont',R:rp(),src:pont,x:BX-24,y:412,sansDalles
 const DEF_={intro:()=>({lieu:'pont',R:rp(),src:pont,x:640,y:416,r:158,ry:27,L:L8(12,1.7),sd:33,eclats:14}),
  e1:()=>({lieu:'pont',R:rp(),src:pont,x:428,y:414,r:92,ry:23,L:L8(9,1.15),sd:3,eclats:7}),
  e3:()=>({lieu:'tour',R:rt(),src:tour,x:BX+C3X-60*C3-28,y:DECK+6,r:112,ry:26,L:L8(6.2,1.05),sd:23,eclats:8}),
+ /* la foudre du contre de la cloche ouvre le sol sous lui : une vraie fente dans les joints, qui reste ; braisée de bleu, elle s'éteint */f3:()=>({lieu:'tour',R:rt(),src:tour,x:BX+C3X,y:DECK+9,r:64,ry:15,L:L8(4.6,1.25),sd:41,eclats:6}),
  r1:()=>rage(0,{r:150,ry:30,sd:14}),r2:()=>rage(1,{r:250,ry:44,sd:19})};
 const M={},m=n=>M[n]||(M[n]=DEF_[n]()),CUIT={p1:{},p3:{}};for(const e in CUIT)LB.mem.set('c1-traces-'+e,{uses:[e],free:()=>{for(const n in CUIT[e]){LB.mem.zero(CUIT[e][n].o);delete CUIT[e][n]}}});
 /* la finesse du sol du Clocher, lue sur son état du moment : les autres états sont rendus (BEL3.du, 44) */const fin3=()=>{const q=BEL3.plan.du('sol');return q.e.width/q.w};
@@ -67,4 +68,5 @@ const cuit=n=>{const e=m(n).lieu==='tour'?'p3':'p1',C=CUIT[e];LB.mem.use('c1-tra
 const pose=(c,n,q=1)=>{if(q>=1)CASSE.pose(c,cuit(n));else if(q>0)CASSE.sol(c,{...m(n),eclats:0},q)};
 /* des éclats sautent du trou et retombent ; n combien, k force */
 const sautent=(c,x,y,u,n,k,sd,mat)=>{if(u<=0||u>1)return;for(let i=0;i<n;i++){const a=HZ(i,sd)-.5,v=130+200*HZ(i,sd+1),X=x+a*110*k+a*300*k*u,Y=y-v*k*u+560*u*u,y1=y+(HZ(i,sd+2)-.5)*22;if(Y<y1)FXN.pierre(c,X,Y,3+6*HZ(i,sd+3)*k,u*(i%2?8:-7)+i,mat,0,i)}};
-return{m,cuit,pose,ouvre:u=>u<=0?0:u>=TRACES_T.ouvre?1:ez(u/TRACES_T.ouvre)*.999,saute:(c,n,u,q,k,sd)=>sautent(c,m(n).x,m(n).y,u,q,k,sd,m(n).lieu==='tour'?'nuit':'feu')}})();
+/* la même fente, encore pleine de foudre (al : ce qu'il en reste) */const brule=(c,n,q,al)=>{if(al<=.01||q<=0)return;const d=m(n);c.save();c.globalAlpha*=al;CASSE.sol(c,{...d,lieu:'foudre',sansDalles:1,eclats:0},q);c.restore()};
+return{m,cuit,pose,brule,ouvre:u=>u<=0?0:u>=TRACES_T.ouvre?1:ez(u/TRACES_T.ouvre)*.999,saute:(c,n,u,q,k,sd)=>sautent(c,m(n).x,m(n).y,u,q,k,sd,m(n).lieu==='tour'?'nuit':'feu')}})();

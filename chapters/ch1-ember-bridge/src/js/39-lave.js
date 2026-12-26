@@ -97,6 +97,7 @@ LV.enduit=(x,O,f,t,axe)=>{if(f>LV.part)return;const cv=x.canvas,A=toile('A').get
  const ombre=(dx,dy,col,al)=>{B.globalCompositeOperation='source-over';B.fillStyle=col;B.fillRect(0,0,hw,hh);B.globalCompositeOperation='destination-out';B.drawImage(M.canvas,0,0,hw,hh,dx*z,dy*z,hw,hh);C.globalAlpha=al;C.drawImage(B.canvas,0,0,hw,hh,0,0,hw,hh)};
  if(corps>.02)ombre(-20,-9,'#8c2717',.5*corps);ombre(-9,-3,'#7c2214',.55);ombre(-4.5,-1.5,'#541410',.5);{const m=f>0?.42:1;ombre(6*m,3*m,'#ffb04e',.8);ombre(2.4*m,1.4*m,'#ffe6a4',.95)}
  A.globalCompositeOperation='source-atop';A.globalAlpha=1;A.drawImage(C.canvas,0,0,hw,hh,DX,DY,hw*2,hh*2);
+ /* sa matière : des courants clairs et des croûtes sombres descendent sous la surface, en voiles */if(corps>.02&&!LB.lowMem){const N=(sd,n,r,v,al)=>{const Q=[];for(let i=0;i<n;i++){const b=t*(.22+.2*HZ(i,sd))+HZ(i,sd+1),v_=b-Math.floor(b),X=X0+HZ(i,sd+2)*(X1-X0),Y=Y0+v_*(Y1-Y0),z=r*(.6+.8*HZ(i,sd+3));if(X+z>VX&&X-z<VX1&&Y+z>VY&&Y-z<VY1)Q.push([X,Y,z],[X+z*.2,Y+z*.9,z*.7])}LB.matiere.nuage(A,'feu',Q,v,al)};A.setTransform(T);N(341,24,34,.08,.8*corps);N(351,18,20,.82,.8*corps);N(361,12,9,1,.7*corps)}
  A.restore();x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(A.canvas,DX,DY,DW,DH,DX/QF,DY/QF,DW/QF,DH/QF);x.restore();};
 LV.part=1.06;   /* f : au-delà, toute la couche est tombée */
 LV.gerbe=gerbe;return LV})();
