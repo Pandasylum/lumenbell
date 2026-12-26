@@ -12,6 +12,7 @@ js/14-quality.js
 js/16-hero.js
 js/18-boss-diff.js
 js/19-phases.js
+js/19-tisse.js
 js/20-watcher.js
 js/22-da-kit.js
 js/23-fx-kit.js
