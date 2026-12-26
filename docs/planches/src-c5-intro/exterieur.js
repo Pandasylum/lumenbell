@@ -5,7 +5,7 @@ const X5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,nappe}=K5
 const TX=690,TY=386,TS=.8,Lu={ciel:null};
 const og=(x,w,yb,h)=>new Path2D(`M${x-w} ${yb}V${yb-h+w*1.1}Q${x-w} ${yb-h+w*.2} ${x} ${yb-h}Q${x+w} ${yb-h+w*.2} ${x+w} ${yb-h+w*1.1}V${yb}Z`);
 /* baies et fentes de la tour, dans son repère (pied en 0, 430 de haut) */
-const CHB=[[-25,7.5,-264,40],[0,9.5,-262,47],[25,7.5,-264,40]],FEN=[[13,-226],[-15,-206],[17,-176]],VER=[-1,12,-104,60],FE2=[[-20,-84],[16,-62]],SOU=[-31,-1];
+const CHB=[[-25,7.5,-264,40],[0,9.5,-262,47],[25,7.5,-264,40]],FEN=[[13,-226],[-15,-206],[17,-176]],VER=[-1,12,-104,60],FE2=[[-20,-84],[16,-62]],SOU=[-20.5,-1];
 /* tour V : talus, fût, grande verrière de l'escalier, couronne, chambre à trois baies, toit d'ardoise crevé */
 const tour=()=>LB.cacheLayer(180,480,c=>{c.translate(90,440);const b={eye:-90,D:520,side:-1,R:Rp},lum=(k,q)=>a=>q+.09*Math.cos(a)+k*Math.pow(Math.max(0,(-Math.sin(a)-.05)/.95),1.25);let v;
   c.fillStyle='rgba(5,6,12,.5)';c.beginPath();c.ellipse(10,5,70,8,0,0,TAU);c.fill();

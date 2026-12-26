@@ -113,7 +113,7 @@ return{REP,TOIT,chem,mur,ogive,tourelle,tour,rempart,statue,reverbere,balustre,p
    Une grande source par lieu, derrière le boss : la lumière sous la porte (I), la lune basse (II), la brèche (III). La lanterne du Veilleur reste la seule lumière chaude.
    Fixe cuit une fois ; en direct : nuages, bannières, pierres, lueurs, poussière. ind : indices de décor, montrés sauf si 0 (docs/decisions/2026-12-22-lore-c6.md § 5) */
 const D6=(()=>{const {T,TAU,lp,rn,lg,poly,B,ligne,brise,piece,lueur,eclat,chaine,galon,main}=K6,W=960,H=540,AI=170;
-const {contrefort6:contrefort,banniere,vantaux6,poids6,rais6}=LB.vol.matieres6(K6);
+const {contrefort6:contrefort,banniere,vantaux6,claveaux6,poids6,rais6}=LB.vol.matieres6(K6);
 const plein=(f,k)=>LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.500)}),met=(c,L,dx,dy)=>c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,H);
 /* ciel peint : dégradé, larges coups de pinceau, étoiles */
 const ciel=(c,S,o)=>{o=o||{};c.fillStyle=lg(c,0,0,0,o.h||420,S);c.fillRect(-AI,0,1300,H);B(c,null,[-AI,0,1300,o.h||420],46,'rgba(255,220,255,.05)',o.s||3,-.12,240,22);B(c,null,[-AI,0,1300,o.h||420],46,'rgba(8,4,30,.13)',(o.s||3)+4,-.1,260,26);if(o.et)LB.da.stars(c,0,o.et,o.h*.7,o.s||5,.8)};
@@ -156,13 +156,7 @@ function porteMur(c){/* contrefort en retrait, puis le rempart, dont on ne voit 
   /* arc : trois voussures en retrait */for(const [m,h,v] of [[46,26,.44],[32,17,.3],[17,8,.5]]){const p=chem(OG(m,h));c.fillStyle=T('pierre',v-.24);c.fill(p);c.save();c.clip(p);const L=OG(m-8,h-6);for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/20));for(let j=0;j<n;j++){const q=[lp(a[0],b[0],(j+.5)/n),lp(a[1],b[1],(j+.5)/n)],d=q[0]<PX?.12:-.06;c.save();c.translate(...q);c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));c.fillStyle=T('pierre',v+d+((i*3+j)%3-1)*.05);c.fillRect(-9.300,-10,18.600,20);c.fillStyle=T('pierre',v+d+.26,.8);c.fillRect(-9.300,-10,18.600,1.600);c.restore()}}c.restore();c.strokeStyle=T('pierre',v+.36,.75);c.lineWidth=1.400;c.stroke(p)}
   vantaux6(c,chem(OG(0,0)),PX,PW)
 }
-/* Veilleur gravé, en buste : capuche, visage baissé, l'index dressé sur les lèvres ; m : bouche martelée */
-const muet=(c,x,y,s,a,v,m)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);const g=(d,z)=>{c.fillStyle=T('pierre',z);c.fill(K6.P(d))},l=(d,w,z,al)=>{c.strokeStyle=T('pierre',z,al);c.lineWidth=w;c.lineCap='round';c.stroke(K6.P(d))};
-  g('M-19 22Q-19 5 -9 1L9 1Q19 5 19 22Z',v-.06);g('M-13 4Q-15 -14 -2 -25Q13 -16 13 4Q7 11 0 12Q-8 11 -13 4Z',v+.05);l('M-19 22Q-19 5 -11 2Q-15 -13 -2 -25',1.500,v+.36,.9);l('M19 22Q19 5 11 2Q14 -14 -2 -25',1.500,v-.3,.9);
-  g('M-8 2Q-9 -13 0 -15Q9 -13 8 2Q5 9 0 10Q-5 9 -8 2Z',v-.3);g('M-7 0Q-8 -11 0 -12.500Q8 -11 7 0Q5 7 0 8.500Q-5 7 -7 0Z',v+.22);g('M-7 -4Q-7 -11 0 -12.500Q7 -11 7 -4Q0 -8 -7 -4Z',v-.12);l('M-5.200 -3.600Q-3.400 -1.900 -1.600 -3.400M1.600 -3.400Q3.400 -1.900 5.200 -3.600',1.300,v-.38,1);l('M0 -3L-.8 .6L.6 .8',.9,v-.12,.9);
-  if(m){/* bouche martelée : la pierre éclatée, le doigt cassé */g('M-7 -1L-3 -3L1 -1L6 -3L8 3L4 8L0 6L-4 9L-8 5Z',v-.34);for(const d of ['M-7 -1L-3 -3L1 -1L6 -3','M-3 2L0 5L3 1','M-6 4L-3 6'])l(d,1,v+.5,.85)}else l('M-3.400 3.600L3.400 3.600',1.200,v-.36,1);
-  /* la main, l'index */if(!m)g('M-.8 13L-1 2.500Q.3 .8 1.700 2.500L2.300 13Z',v-.3);g('M-1.200 13L-1.100 '+(m?8:2)+'Q0 '+(m?7:.7)+' 1.100 '+(m?8.500:2)+'L1.400 13Z',v+.46);g('M-5 11Q-5 9 -1 9L3 9.500Q7 11 6 15L4 22L-5 22Z',v+.24);l('M-1.500 13L4 13.400M-1.500 16L4 16.400',.8,v-.3,.8);c.restore()};
-/* dans les voussures de la porte */const friseV=c=>{for(const k of [.2,.43,.66])for(const g of [-1,1])muet(c,PX+g*(PW+27)*Math.pow(1-k,.62),186-180*Math.pow(k,.8),.84,g*(.1+.5*k),g<0?.5:.36)};
+/* dans les voussures de la porte */const friseV=c=>claveaux6(c,(m,h)=>OG(m,h).slice(1,12),PX);
 function porteSol(c){sol(c,404,(x,y)=>.27+.36*Math.pow(Math.max(0,1-Math.abs(x-PX)/(150+(y-404)*2.200)),1.200)*(1-(y-404)/210)+.2*Math.pow(Math.max(0,1-Math.abs(x-60)/440),1.500),15);sceau(c,PX-20,468,236,1);
   /* balustrade du parvis, au-dessus du village */B6.balustre(c,-AI,384,412,46,x=>.34+.16*Math.max(0,1-Math.abs(x-60)/300));for(const x of [-128,22,172,388])B6.pilier(c,x,416,13,56,.42);
   /* trois degrés */for(let i=0;i<3;i++){const w=172+i*22,y=398+i*10;piece(c,`M${PX-w} ${y}L${PX+w} ${y}L${PX+w+8} ${y+10}L${PX-w-8} ${y+10}Z`,.56-.05*i,{r:'pierre',w:3});poly(c,[[PX-w,y],[PX+w,y],[PX+w,y+1.600],[PX-w,y+1.600]],T('etole',.98,.8))}
