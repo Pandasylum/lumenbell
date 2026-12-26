@@ -18,7 +18,7 @@ const ogive=(x,y,w,h)=>new Path2D(`M${x-w} ${y}L${x-w} ${y-h*.52}Q${x-w*.9} ${y-
 function tourelle(c,x,y,q,h,v,s,o){o=o||{};const g=o.g||1;/* g : taille des pierres */c.save();c.translate(x,y);const base={eye:-60,D:420,side:-1,R:K6.R.pierre},lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(-Math.sin(a)-.1)/.9),1.300);let z;
   LB.vol.revol(c,{...base,prof:()=>q,y0:0,y1:-h,hh:q*.42*g,sw:q*.62*g,seed:s,lum:lum(.6,v)});z=LB.vol.revol(c,{...base,prof:()=>q*1.220,y0:-h,y1:-h-q*.5,hh:q*.25*g,sw:q*.4*g,seed:s+3,lum:lum(.6,v+.06)});LB.vol.arete(c,z,-h-q*.5,K6.R.pierre,-1,1,1);
   LB.vol.revol(c,{...base,R:K4.R.tu6,prof:Y=>{const u=(-h-q*.5-Y)/(q*2.900);return Math.max(.6,q*1.260*(1-u)*(1-.2*Math.sin(Math.PI*u)))},y0:-h-q*.5,y1:-h-q*3.400,hh:q*.3*g,sw:q*.34*g,j:.35,bruit:.14,ecaille:1,seed:s+7,lum:lum(.62,.14)});
-  if(o.fen){c.fillStyle=T('lum',.6);c.fillRect(-q*.34,-h*.7,q*.22,q*.6)}c.restore()}
+  if(o.fen){/* une baie creusée : cintre de pierre, joue éclairée du dedans, la lumière au fond */const X=-q*.24,Y=-h*.7+q*.6,w=q*.2,H_=q*.92;c.fillStyle=T('pierre',.62);c.fill(ogive(X,Y+1.5,w*1.55,H_*1.16));c.fillStyle=T('pierre',.12);c.fill(ogive(X,Y,w*1.08,H_));c.save();c.clip(ogive(X,Y,w*1.08,H_));c.fillStyle=T('lum',.3);c.fillRect(X+w*.45,Y-H_,w,H_);const g=c.createLinearGradient(0,Y-H_,0,Y);g.addColorStop(0,T('lum',.34));g.addColorStop(.7,T('lum',.74));g.addColorStop(1,T('lum',.6));c.fillStyle=g;c.fill(ogive(X-w*.12,Y-1.5,w*.66,H_*.84));c.fillStyle=T('ombre',.03);c.fillRect(X-w*.2,Y-H_,w*.18,H_);c.restore();c.fillStyle=T('pierre',.8);c.fillRect(X-w*1.7,Y,w*3.4,2)}c.restore()}
 /* ---------- la tour de la porte ---------- pied au sol, ~340 de haut à s=1 ; k lumière de la chambre ; pt 0 : sans porte */
 const TOIT=['#130b20','#2b1a45','#4b3170','#7253a0','#9f83c8','#cdbbe6','#f1eafa'];
 const REP={};/* repères de la dernière tour cuite, par lieu : la lumière qui bat s'y pose */
@@ -36,7 +36,7 @@ function statue(c,x,y,s,v,o){o=o||{};c.save();c.translate(x,y);c.scale(s*(o.mir?
 const poteau=(c,k,chaud)=>{const r=rn(61),V='corne',q=(P,k,v)=>poly(c,P,T(k,v)),
  /* une pièce de bois : face, joue à gauche, et ses veines */bois=(x0,x1,y0,y1,e,v)=>{q([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],V,v);q([[x0,y0],[x0,y1],[x0-e,y1-e*.5],[x0-e,y0-e*.5]],V,v+.26);q([[x1-2.6,y0],[x1,y0],[x1,y1],[x1-2.6,y1]],V,v-.12);for(let k=0;k<7;k++){const x=x0+1.5+r()*(x1-x0-5),a=lp(y0,y1,r()*.8),b=a+(y1-y0)*(.1+.16*r());ligne(c,[[x,a],[x+.8,(a+b)/2],[x,b]],T(V,v+(k%2?.14:-.12),.75),.9)}},
  /* une pierre taillée, vue un peu d'en haut */dalle=(w,y,h,e,v)=>{q([[-w-e,y-e*.5],[-w,y],[-w,y-h],[-w-e,y-h-e*.5]],'pierre',v+.2);q([[-w,y],[w,y],[w,y-h],[-w,y-h]],'pierre',v);q([[-w,y-h],[w,y-h],[w-e,y-h-e*.5],[-w-e,y-h-e*.5]],'pierre',v+.32);ligne(c,[[-w-e,y-h-e*.5],[-w,y-h],[w,y-h]],T('etole',.9,.6),1)};
- c.fillStyle='rgba(5,3,14,.55)';c.beginPath();c.ellipse(5,1,36,8,0,0,7);c.fill();
+ {/* son ombre, sous sa base */const g=c.createRadialGradient(0,0,0,0,0,1);for(const [u,a] of [[0,.85],[.5,.7],[.78,.2],[1,0]])g.addColorStop(u,`rgba(5,3,14,${a})`);c.save();c.translate(-3,0);c.scale(40,9);c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}
  dalle(17,2,13,9,.24);dalle(12.5,-14,12,7,.3);ligne(c,[[2,1],[4,-5],[1,-11]],T('pierre',.06,.7),1);
  bois(-6,6,-29,-196,5,.24);
  /* le bras, et l'écharpe qui le porte, chevillés dans le poteau */q([[4,-150],[10,-153],[41,-178],[33,-178]],V,.2);q([[4,-150],[33,-178],[31,-180],[3,-154]],V,.46);
