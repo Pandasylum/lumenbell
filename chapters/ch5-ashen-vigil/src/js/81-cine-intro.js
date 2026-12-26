@@ -21,13 +21,23 @@ const front=(c,t,t0,y,h,v,k,seed)=>{if(t<t0||t>t0+7)return;const s=v>0?1:-1,x0=v
   /* le pied se fond dans la neige : une brume rase, aucune pointe */for(let i=0;i<14;i++){const u=(i+.5)/14,x=X-s*(u*L*1.05-10),r=h*.62,yy=y+h*.2,q=.62*Math.min(1,cr(u)*1.2);c.globalAlpha=fin*q;c.drawImage(CINE5.Q.rase5,x-1.5*r,yy-.42*r,3*r,.84*r)}
   c.globalAlpha=fin;/* traînes et grains arrachés à la crête */for(let i=0;i<150;i++){const a=H2(i,seed+1),u=H2(i,seed+2),x=X-s*u*L*1.2+s*(40+90*a)*Math.sin(t*2+i)*.4,q=cr(u);G.push([x,y-h*(.15+1.45*H2(i,seed+3))*q+14*Math.sin(t*3+i),(1.3+3.2*a)*k,i+t*6])}CD.grains(c,G,.95,.85);
   c.lineCap='round';for(let i=0;i<16;i++){const u=H2(i,seed+6),x=X-s*u*L*1.1,yy=y-h*(.25+1.0*H2(i,seed+7))*cr(u),l=70+120*H2(i,seed+8),g=c.createLinearGradient(x,yy,x-s*l,yy);g.addColorStop(0,'rgba(206,203,207,0)');g.addColorStop(.3,'rgba(206,203,207,.3)');g.addColorStop(1,'rgba(206,203,207,0)');c.strokeStyle=g;c.lineWidth=1.5+3*H2(i,seed+9);c.beginPath();c.moveTo(x,yy);c.quadraticCurveTo(x-s*l*.5,yy-9,x-s*l,yy+5);c.stroke()}c.restore()};
-/* la charge d'un toit glisse et s'écrase devant la porte */
-const charge=(c,t,t0,x0,x1,y0,y1)=>{const d=t-t0;if(d<-.5)return;if(d<0){const G=[];for(let i=0;i<22;i++){const u=(d+.5+H2(i,3)*.4)%.5;G.push([lp(x0,x1,H2(i,1)),y0+4+260*u*u,1.4+1.6*H2(i,2),i+t*4])}CD.grains(c,G,1,.95);return}
-  /* là où elle tenait : le bord du toit, nu */X5.nu(c,S(d,0,.12));
-  /* une plaque souple qui se plie, se fend et se défait en poudre ; chaque morceau est un tas de cendre, pas un cube */const n=13,w=(x1-x0)/11;for(let i=0;i<n;i++){const e=d-.03*Math.abs(i-4)-.13*H2(i,4);if(e<0)continue;const X=x0+(x1-x0)*(i+.2+.6*H2(i,17))/n+(H2(i,16)-.5)*26*e,y=y0+520*e*e+20*e;if(y>=y1)continue;const u=cl((y-y0)/(y1-y0)),r=w*(.3+.75*H2(i,5))*(1-.35*u),q=(H2(i,6)-.5)*1.1*e,m=9,P=[];for(let j=0;j<m;j++){const a=j*TAU/m,z=r*(.72+.42*H2(j,i+31));P.push([Math.cos(a)*z*1.35,Math.sin(a)*z*(.6-.1*u)])}
-    CD.grains(c,Array.from({length:16},(_,j)=>[X+(H2(j,i+7)-.5)*w*(1.5+u),y-(4+66*H2(j,i+11))*Math.min(1,e*3.5),(1.2+2.4*H2(j,i+15))*(1-.4*H2(j,i+11)),e*7+j]),.95,.9);
-    c.save();c.translate(X,y);c.rotate(q);const f=(dy,k,v)=>{c.fillStyle=T('cendre',v);c.beginPath();P.forEach((p,j)=>{const z=P[(j+1)%m],M=[(p[0]+z[0])/2*k,(p[1]+z[1])/2*k+dy];if(!j){const o=P[m-1];c.moveTo((o[0]+p[0])/2*k,(o[1]+p[1])/2*k+dy)}c.quadraticCurveTo(p[0]*k,p[1]*k+dy,...M)});c.fill()};f(r*.16,1,.46);f(0,.96,.66);f(-r*.13,.74,.84);c.restore()}
-  const b=d-Math.sqrt((y1-y0)/520);if(b>0){CD.bouffee(c,(x0+x1)/2,y1+4,b,(x1-x0)*1.7,104,301,{dur:2.4,n:44});CD.bouffee(c,x1,y1+8,b-.07,150,56,302,{dur:1.9,n:22,vx:150});CD.bouffee(c,x0,y1+8,b-.07,130,48,303,{dur:1.9,n:18,vx:-120})}};
+/* la charge d'un toit : la nappe glisse du bord, se casse de gauche à droite, tombe en se défaisant en poudre, et le tas grossit au pied du mur */
+const NAP={n:5,fente:.5,glisse:.3,chute:113},pile=(c,x0,x1,y,h)=>{if(h>.6)K5.tas(c,[[x0-8,y],[lp(x0,x1,.5),y+2],[x1+10,y+1]],h,163,{v:.62,sol:1})};
+const charge=(c,t,t0,x0,x1,y0,y1)=>{const d=t-t0;if(d<-.7)return;const L=x1-x0,fil=(X,Y,l,r,n,v,a)=>{/* poudre qui file vers le bas, sa queue reste en l'air */c.save();c.translate(X,Y);c.rotate(PI/2);CD.nuage(c,[[0,0,r,n,1],[-l*.5,r*.2,r*.8,n+3,1]],v,a);c.restore()};
+  if(d<0){/* un filet de poudre annonce la chute */for(let i=0;i<4;i++){const u=cl((d+.7)/.7-.12*i);if(u>0)fil(x0+L*(.08+.2*i),y0+10+26*u,26,5+3*u,i+40,.8,.55*u)}return}
+  X5.nu(c,cl(d/NAP.fente));/* là où elle tenait : le bord du toit, nu */
+  const NX=i=>x0+L*(i+(i&&i<NAP.n?(H2(i,61)-.5)*.6:0))/NAP.n;let pose=0;const Bk=[];
+  for(let i=0;i<NAP.n;i++){const a=NX(i),b=NX(i+1),w=b-a,e=d-NAP.fente*(i+.4*H2(i,62))/NAP.n;if(e<=0){continue}
+    const g=Math.max(0,e-NAP.glisse),y=y0+7*Math.pow(Math.min(1,e/NAP.glisse),2)+46*g+430*g*g,u=cl((y-y0)/(y1-y0));if(u>=1){pose+=1;continue}
+    const X=(a+b)/2+(H2(i,63)-.5)*22*g,q=(H2(i,64)-.5)*1.3*g+.12*Math.min(1,e/NAP.glisse)*(i%2?1:-1);
+    /* la poudre arrachée au bord, qui suit */for(let k=0;k<3;k++){const z=u*(.25+.3*k);if(u>.04)Bk.push([X+(H2(i*3+k,65)-.5)*w*1.2,lp(y0+6,y,.2+.38*k)-4,12+15*u+6*H2(i*3+k,66),i*3+k,.7*Math.min(1,u*5)*(1-.25*k)])}
+    /* le pan : un vrai morceau de la nappe du bord. Deux voisins partagent la même cassure, oblique ; il ne se fend en deux qu'une fois dans le vide, puis se défait */
+    const casse=(x,n)=>{const s=(H2(n,80)-.5)*26;return[0,1,2,3,4,5].map(j=>[x+s*(j/5-.5)+(H2(j+n*7,81)-.5)*9,y0-20+j*8])},ouvre=S(g,0,.16);
+    for(let m=0;m<2;m++){const mi=lp(a,b,.42+.2*H2(i,83)),A=m?mi:a,Z=m?b:mi,mx=(A+Z)/2,s=m?1:-1;
+      c.save();c.globalAlpha*=1-S(u,.3,1)*.9;c.translate(X+(mx-(a+b)/2)+s*9*ouvre*u,y+(m?16:-4)*ouvre*u*(H2(i,67)-.2)*2);c.rotate(q*.7+s*.3*ouvre*u);c.scale(1-.35*u,1-.3*u);c.translate(-mx,-y0);poly(c,[...casse(m?mi:a,m?i+20:i),...casse(m?b:mi,m?i+1:i+20).reverse()],'rgba(0,0,0,0)');c.clip();X5.nappe(c);c.restore()}
+    const G=[];for(let j=0;j<9;j++)G.push([X+(H2(j,i+7)-.5)*w*(1.4+u),y-(4+60*H2(j,i+11))*Math.min(1,g*3.5),(.7+1.3*H2(j,i+15))*Math.min(1,g*6),e*7+j]);CD.grains(c,G,.92,.85)}
+  for(const [X,Y,r,n,a] of Bk)fil(X,Y,22,r,n,.74,a*.8);
+  /* le tas grossit à mesure qu'ils arrivent */const tb=NAP.glisse+.41,b=d-tb;if(b>0){const m=Math.pow(cl(b/(NAP.fente+.35)),.8);c.save();c.globalAlpha*=cl(b/.25);pile(c,x0+4,x1*.96,y1+16,6+17*m);c.restore();for(const [k,dt,l,h] of [[.15,0,110,60],[.5,.2,150,78],[.85,.42,120,58]])CD.bouffee(c,x0+L*k,y1+10,b-dt,l,h,301+k*20|0,{dur:2.1,n:18,g:14,v:.66,vx:(k-.5)*150})}};
 /* la couronne de la tour lâche sa cendre */
 const couronne=(c,t,t0,k)=>{const [x,y]=X5.pt(0,-243);D.lache(c,x,y,38,t-t0,31,.62*k)};
 /* i3 : la lumière descend l'escalier ; temps de passage derrière chaque ouverture */

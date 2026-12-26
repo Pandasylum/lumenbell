@@ -13,3 +13,4 @@
 - 26 déc. 2026, dehors : nuages `D5.nuee`, crêtes `D5.crete`, cendre qui se détache `D5.lache`, nappe au sol `CINE5.rase` (garder la pièce `rase5`). Dans `X5.lieu`, nuages et crêtes sont deux pièces (`x5n`, `x5c`), le ciel est un simple dégradé.
 - 26 déc. 2026, débris : `CAIL5.r` (31) dit la pierre des débris, posé par `arriere()` de chaque décor ; fente dans un mur par `D5.felure(c, points, demi-largeur, graine)`.
 - 26 déc. 2026 : tours lointaines reprises (docs/decisions/2026-12-26-tours-lointaines.md).
+- 26 déc. 2026 : cendre qui vole = `LB.voiles` (commun, `traine:1`) ; `R5`, `tour5`, `cretes`, `nues`, `plaine5` sont dans `LB.vol`. Attention : `K4.R.pierre` (bleu du givre) n'est pas `K5.R.pierre`.

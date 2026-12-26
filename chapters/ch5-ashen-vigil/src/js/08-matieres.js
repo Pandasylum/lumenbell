@@ -23,11 +23,10 @@ const R={
   pierre:['#071229','#10244a','#1d3d6b','#356391','#5f96b8','#a3cfdc','#e8f5ee'],
   chaud:['#3a1c12','#8a4a20','#d98a38','#ffc768','#fff0c0']};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a);
-const lisse=(c,P,ferme)=>{const n=P.length;c.beginPath();if(ferme){c.moveTo((P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2);for(let i=0;i<n;i++){const q=P[(i+1)%n];c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+q[0])/2,(P[i][1]+q[1])/2)}c.closePath()}
-  else{c.moveTo(P[0][0],P[0][1]);for(let i=1;i<n-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[n-1][0],P[n-1][1])}};
+const {lisse}=LB.vol.trace;
 const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
 const brise=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
-const forme=pts=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();return p};
+const {forme}=LB.vol.trace;
 /* rangs de pierres dans une forme : ton par bloc (vf(x,y) de 0 à 1), arête claire dessus, joint sombre, éclats, touches */
 function rangs(c,p,b,hh,sw,vf,seed,o){o=o||{};const r=rn(seed),rr=o.r||'pierre',J=o.j||1.4;c.save();if(p)c.clip(p);c.fillStyle=T(rr,o.joint==null?.06:o.joint);c.fillRect(b[0],b[1],b[2],b[3]);
   for(let y=b[1]-r()*hh*.4;y<b[1]+b[3];){const h=hh*(.84+r()*.32);for(let x=b[0]-r()*sw;x<b[0]+b[2];){const w=sw*(.6+r()*.8),m=x+w/2,v=vf(m,y+h/2)+(r()-.5)*(o.bruit==null?.1:o.bruit),j=J/2;
@@ -43,11 +42,11 @@ return{R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,ran
 const K5=(()=>{
 const {TAU,cl,ez,lp,rn,lg,poly,brush:B}=LB.da,{ramp,css}=LB.vol,{lisse,ligne,brise,forme}=K4;
 const R={
-  cendre:['#151217','#29252b','#454147','#6e696c','#9d9896','#cbc7c2','#f3f0ea'],
-  suie:['#0b0a0e','#18161b','#29262c','#413d43','#625d62','#8b8687'],
+  cendre:LB.vol.R5.cendre,
+  suie:LB.vol.R5.suie,
   argent:['#2b2e35','#596069','#8f979f','#c9ced3','#eef1f3','#ffffff'],
-  acier:['#0b090b','#1d191c','#363136','#595357','#8b8584','#c4bfba','#f3f0ea'],
-  fer:['#0a0a0d','#1a1a1f','#302f36','#525158','#85848a','#c6c5c8'],
+  acier:LB.vol.R5.acier,
+  fer:LB.vol.R5.fer,
   rouille:['#150e0d','#2f1f1b','#4c332b','#6b4b3e','#8f6d5c','#b89a88'],
   bois:['#110d0c','#241b18','#3d2f29','#5b4a41','#7f6c60','#a89689','#cfc2b5'],
   drap:['#101114','#1f2126','#373a40','#5a5d64','#868a8f','#b7b9ba','#e4e4e2'],
@@ -56,7 +55,7 @@ const R={
   laiton:['#1a1512','#3b322a','#655747','#92826a','#bfb093','#e8dec6'],
   peau:['#2d2223','#5c4844','#927268','#bd9b8b','#dcc0ae','#f3e2d4'],
   poil:['#4b484e','#7d7a80','#acaaad','#d5d3d2','#f4f2ee','#ffffff'],
-  pierre:['#0e1119','#1e242f','#323b49','#4f5a67','#79858c','#b0b7b6','#f0eee6']};
+  pierre:LB.vol.R5.pierre};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a),P=d=>typeof d==='string'?new Path2D(d):d;
 /* touches d'une pièce : celles de LB.da.brush, tracées par lots de même force et même largeur (un bras vivant en compte deux mille par image) */
 function touches(c,b,n,col,seed,an,len,w){const r=rn(seed),G=n<10?2:4,L=[];for(let i=0;i<n;i++){const x=b[0]+r()*b[2],y=b[1]+r()*b[3],l=len*(.4+r()),a=an+(r()-.5)*.5,al=.25+r()*.75,la=w*(.4+r()),g=L[i%G]=L[i%G]||{p:new Path2D(),al,la},dx=Math.cos(a)*l,dy=Math.sin(a)*l;g.p.moveTo(x,y);g.p.quadraticCurveTo(x+dx*.5+(r()-.5)*5,y+dy*.5,x+dx,y+dy)}
@@ -88,12 +87,14 @@ function volume(c,x0,y0,x1,y1,a){c.save();c.globalCompositeOperation='source-ato
 /* ---- cendre ---- elle se dépose sur le dessus des formes, en tas inégaux : un corps, une crête claire du côté du jour, une ombre dessous, du grain, et çà et là un filet qui déborde. Jamais de feston.
    courbe : ligne lisse par les points P, u de 0 à 1 */
 const courbe=P=>u=>{const k=cl(u)*(P.length-1),i=Math.min(P.length-2,k|0),f=k-i,a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)],q=j=>.5*((2*b[j])+(d[j]-a[j])*f+(2*a[j]-5*b[j]+4*d[j]-e[j])*f*f+(3*b[j]-a[j]-3*d[j]+e[j])*f*f*f);return[q(0),q(1)]};
-/* bruit doux, de -1 à 1, sans période visible */const onde=r=>{const L=[];for(let i=0;i<5;i++)L.push([(2.3+i*3.7)*(.8+.5*r()),r()*TAU,1/(1+i*.8)]);return u=>L.reduce((a,[f,p,k])=>a+k*Math.sin(u*f+p),0)/2.2};
-const trait=(c,L)=>{c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]))},grain=(c,n,f,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<n;i++){const [x,y,z]=f(i);c.moveTo(x+z,y);c.ellipse(x,y,z,z*.72,0,0,TAU)}c.fill()};
+const {onde,grain}=LB.vol.trace;   /* bruit doux, grain : shared/js/33-lointains.js */
+const trait=(c,L)=>{c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]))};
 /* monceau : H et B, haut et bas du tas (mêmes abscisses) ; v ton ; s côté du jour (-1 gauche, 1 droite) */
 function monceau(c,H,B,v,r,s,o){o=o||{};const n=H.length-1,q=onde(r),w=Math.hypot(H[n][0]-H[0][0],H[n][1]-H[0][1]),e=i=>B[i][1]-H[i][1],hm=Math.max(...H.map((_,i)=>e(i))),pente=H.map((p,i)=>{const a=H[Math.max(0,i-2)],b=H[Math.min(n,i+2)];return cl(.5+s*(b[1]-a[1])/(Math.abs(b[0]-a[0])+.01)*.9)});
   const nap=(k,ton,al)=>{const Z=H.map((p,i)=>{const z=cl(k*(.45+1.1*pente[i])+.16*q(i/n*(1+k)+k*3)+(o.ride?.07*q(i/n*(5+4*k)+k*9):0));return[lp(p[0],B[i][0],z),p[1]+e(i)*z]});trait(c,H.concat(Z.reverse()));c.fillStyle=T('cendre',ton,al);c.fill()};
-  c.save();trait(c,H.concat(B.slice().reverse()));c.closePath();c.fillStyle=T('cendre',v-.3);c.fill();c.clip();for(const [k,d] of [[.94,-.22],[.78,-.13],[.6,-.04],[.43,.05],[.27,.13],[.13,.2]])nap(k,v+d);
+  c.save();trait(c,H.concat(B.slice().reverse()));c.closePath();c.fillStyle=T('cendre',v-.3);c.fill();c.clip();if(o.fondu){/* un manteau de toit : sa clarté baisse d'un trait continu, sans étages ; seule la lèvre du bas, ronde, tourne à l'ombre */const Z=k=>H.map((p,i)=>[lp(p[0],B[i][0],k),p[1]+e(i)*k]),P=26;for(let j=0;j<P;j++){const a=j/P,b=Math.min(1,(j+1.6)/P),q_=a<.84?lp(.2,-.02,Math.pow(a/.84,.8)):lp(-.02,-.3,(a-.84)/.16);trait(c,Z(a).concat(Z(b).reverse()));c.fillStyle=T('cendre',v+q_);c.fill()}
+    /* bosses du vent, larges et molles */for(let i=0;i<16;i++){const u=r(),m=Math.min(n-1,u*n|0),k=.1+.66*r(),x=lp(H[m][0],B[m][0],k),y=H[m][1]+e(m)*k,R=w*(.05+.08*r());ombre(c,x,y,R,R*.24,.13);c.save();c.translate(x-R*.2*-s,y-R*.16);c.scale(1,.22);const g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,T('cendre',v+.32,.3));g.addColorStop(1,T('cendre',v+.32,0));c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,TAU);c.fill();c.restore()}
+  }else for(const [k,d] of [[.94,-.22],[.78,-.13],[.6,-.04],[.43,.05],[.27,.13],[.13,.2]])nap(k,v+d);
   /* rides du vent : elles suivent la forme, se cassent, jamais d'un bord à l'autre */if(o.ride)for(let j=0;j<o.ride;j++){const k=.12+.8*(j+.6*r())/o.ride,a=r()*.92,b=a+.03+.1*r()*(1+r()),L=[];for(let i=0;i<=10;i++){const u=Math.min(1,lp(a,b,i/10)),z=u*n,m=Math.min(n-1,z|0),y0=lp(H[m][1],H[m+1][1],z-m),x0=lp(H[m][0],H[m+1][0],z-m),h=lp(e(m),e(m+1),z-m);L.push([x0,y0+h*cl(k+.05*q(u*3+j))])}const g=lg(c,L[0][0],0,L[10][0],0,[[0,T('cendre',v-.26,0)],[.5,T('cendre',v-.26,.34)],[1,T('cendre',v-.26,0)]]),G=lg(c,L[0][0],0,L[10][0],0,[[0,T('cendre',v+.3,0)],[.5,T('cendre',v+.3,.34)],[1,T('cendre',v+.3,0)]]);ligne(c,L,g,(1.1+.02*hm)*(.5+.7*r()));ligne(c,L.map(p=>[p[0],p[1]+1.3+.02*hm]),G,1)}
   /* grain : la poudre accroche */const N=Math.min(o.ride?2600:900,w*hm/9)|0,pt=()=>{const i=r()*n|0,f=r();return[lp(H[i][0],H[i+1][0],f),lp(H[i][1],B[i][1],Math.pow(r(),.8)),(.25+.55*r()*r())*(o.z||1)]};grain(c,N,pt,T('cendre',v+.34,.5));grain(c,N,pt,T('cendre',v-.34,.42));c.restore()}
 /* tas posé le long de P (le dessus d'une forme), h épaisseur. o : v ton, s côté du jour, sol 1 posé à plat par terre, deb filets qui débordent */

@@ -8,11 +8,7 @@ const M6=(()=>{const {T,TAU,cl,rn}=K6,
  ez=u=>{u=cl(u);return u*u*(3-2*u)},
  S01=(t,a,d)=>cl((t-a)/d);
 const jour=()=>.52;
-const VOILES={},
- voileP=(v,n)=>{const q=Math.max(0,Math.min(20,Math.round(v*20))),K=q*4+n;return VOILES[K]||(VOILES[K]=K6.cale(120,120,60,60,c=>{const r=rn(n*97+11),V=q/20,tache=(x,y,R,col)=>{const g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,col(1));g.addColorStop(.45,col(.55));g.addColorStop(1,col(0));c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,TAU);c.fill()};
-  for(let i=0;i<34;i++){const a=r()*TAU,d=34*Math.sqrt(r()),y=Math.sin(a)*d*.8;tache(Math.cos(a)*d,y,9+13*r(),k=>T('poudre',cl(V+.05-y*.0042+(r()-.5)*.05),.2*k))}
-  /* déchirures et filets, dans le sens où elle roule */c.globalCompositeOperation='destination-out';for(let i=0;i<11;i++){const a=r()*TAU,d=20+26*r();tache(Math.cos(a)*d,Math.sin(a)*d*.85,5+9*r(),k=>`rgba(0,0,0,${.5*k})`)}c.globalCompositeOperation='source-atop';for(let i=0;i<16;i++){const a=r()*TAU,d=8+26*r(),b=r()*TAU;c.strokeStyle=T('poudre',cl(V+(i%2?.13:-.13)),.16);c.lineWidth=1.5+3*r();c.lineCap='round';c.beginPath();c.arc(Math.cos(a)*10,Math.sin(a)*8,d,b,b+.6+r());c.stroke()}c.globalCompositeOperation='source-over'},1))};
-function nuage(c,B,v,a){if(!B.length)return;c.save();const g0=c.globalAlpha*(a==null?1:a);B.forEach(([x,y,r],i)=>{if(r<.8)return;const h=H2(i,43),L=voileP(v+.12*(H2(i,29)-.5),i%4),k=r/60*(2.5+.9*h),w=(h-.5)*1.4+(x-y)*.004;c.globalAlpha=g0*(.62+.25*H2(i,31));c.save();c.translate(x,y);c.rotate(w*.6);c.scale(k*1.45*(i%2?1:-1),k*.82);c.drawImage(L,...L._b);c.restore()});c.restore()}
+const {nuage}=LB.voiles((v,a)=>T('poudre',v,a),K6.cale);
 function grains(c,P,v,a){c.fillStyle=T('poudre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
 function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.6),R=l*.24+h*.15,n=Math.round((o.n?o.n+6:22)*Math.max(1,Math.min(2.6,R/17))),B=[],G=[],v=(o.v==null?jour(x):o.v),vx=o.vx||0;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+3),w=H2(i,seed+5),s=(a+w-1),q=cl(u*1.25-b*.16);if(q<=0)continue;const m=1-s*s,r=Math.min(R,15+R*.18)*(.3+.95*b*b)*Math.sin(PI*Math.min(1,.2+q*.8))*(.55+.45*m);if(r<1)continue;
     B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r])}

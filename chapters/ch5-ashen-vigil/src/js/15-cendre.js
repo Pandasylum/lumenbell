@@ -4,15 +4,8 @@
 const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne}=K5,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
 /* ton de la cendre selon l'endroit : plein jour sous la brèche, pénombre ailleurs, un peu de chaud près du Veilleur */
 const jour=x=>.5+.16*ez((x-470)/140)*(1-ez((x-960)/90));
-/* nuage peint : B = amas [x, y, r, n, sens] ; n = numéro stable de la mèche (sa forme en dépend : le donner dès que la liste est triée ou filtrée, sinon elle change de forme en route), sens = -1 ou 1, le côté où elle roule. Chaque amas est une mèche qui roule vers le dehors et traîne vers la source, jamais une boule ;
-   une seule masse par ton : dessous sombre, corps, puis des croissants de jour couchés sur le dessus. v ton */
-const meche=(c,x,y,r,i,cx,l,s)=>{const q=cl(Math.abs(x-cx)/l),d=s||(x<cx?-1:1),L=1.05+1.25*q*(.5+.8*H2(i%31,43)),h=.62+.34*H2(i%29,44),b=.44+.2*H2(i%23,45),p=.3*q,g=(H2(i%17,49)-.5)*.75,z=(u,w)=>[x+u*d*r,y+(w+g*u)*r],k=(a,b1,u,w)=>c.quadraticCurveTo(...z(a,b1),...z(u,w));
-  c.moveTo(...z(-L,.3+p));k(-.72,-h*.55,-.3,-h*.8);k(.28,-h*1.22,.72,-h*.62);k(1.22,-h*.3,1.08,.12);k(.86,b*1.15,.1,b);k(-.5,b*.95,-L,.3+p)};
-const amas=(c,B,cx,l,dx,dy,k)=>{c.beginPath();B.forEach(([x,y,r,n,s],i)=>{if(r>=.8)meche(c,x+r*dx,y+r*dy,r*k,n==null?i:n,cx,l,s)});c.fill()};
-const croissants=(c,B,k,g,e)=>{c.beginPath();B.forEach(([x,y,r,n],i)=>{if(n!=null)i=n;if(r<2.2||H2(i,41)<g)return;const h=(.62+.34*H2(i%29,44))*k,w=.62+.5*H2(i,47),o=(H2(i,48)-.5)*.5,X=u=>x+(u*w+o)*r*k,Y=v=>y+v*r;c.moveTo(X(-1),Y(-h*.1));c.quadraticCurveTo(X(-.42),Y(-h*1.02),X(.9),Y(-h*.74));c.quadraticCurveTo(X(-.1),Y(-h*(1.02-e)),X(-1),Y(-h*.1))});c.fill()};
-function nuage(c,B,v,a){if(!B.length)return;let x0=1e9,x1=-1e9;for(const [x] of B){if(x<x0)x0=x;if(x>x1)x1=x}const cx=(x0+x1)/2,l=Math.max(24,(x1-x0)/2);c.save();c.globalAlpha*=a==null?1:a;
-  for(const [dx,dy,k,q] of [[.05,.16,1.12,-.2],[0,0,1.04,-.1],[-.06,-.2,.72,-.03]]){c.fillStyle=T('cendre',cl(v+q));amas(c,B,cx,l,dx,dy,k)}
-  c.fillStyle=T('cendre',cl(v+.05));croissants(c,B,.92,.5,.5);c.fillStyle=T('cendre',cl(v+.13));croissants(c,B,.84,.8,.36);c.restore()}
+/* la cendre en l'air : des voiles qui s'effilent du côté d'où ils viennent (LB.voiles, shared/js/22-da-kit.js) ; B = amas [x, y, r, n, sens], n = numéro stable de l'amas, à donner dès que la liste est triée ou filtrée */
+const {nuage}=LB.voiles((v,a)=>T('cendre',v,a),(w,h,ox,oy,f,k)=>{const L=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);f(c)},{k});L._b=[-ox,-oy,w,h];return L},{traine:1});
 /* grains : éclats de cendre en l'air, P = [x, y, taille, angle] */
 function grains(c,P,v,a){c.fillStyle=T('cendre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
 /* bouffée : la cendre saute, gonfle, puis retombe en grains. d âge (s), l largeur, h hauteur, o.vx dérive, o.dur */

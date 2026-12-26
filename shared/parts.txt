@@ -31,6 +31,8 @@ js/31-feats.js
 js/32-ailes.js
 js/33-volume.js
 js/33-bati.js
+js/33-tour5.js
+js/33-lointains.js
 js/34-menu-scene.js
 js/35-charte.js
 js/36-ecran.js
