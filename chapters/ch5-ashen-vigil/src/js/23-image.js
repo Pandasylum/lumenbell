@@ -24,8 +24,9 @@ const noirScene=(c,a)=>{if(a<=.003)return;c.fillStyle='rgba(8,8,11,'+Math.min(1,
 function peint(c){const F=PHASES[S.ph],k=c.canvas.width/W,d=gt-S.hurtT,sh=LB.motion.reduced()||!LB.access.get('shake')?0:S.shake;
   c.setTransform(k,0,0,k,0,0);c.save();
   const sc=S.film;
-  /* derrière la fiche de fin, la scène reste à sa dernière image */if(sc&&(S.mode==='intro'||S.mode==='ko'||S.mode==='card')){const t=S.mode==='card'?sc.len:Math.min(gt-S.t0+(sc.dec||0),sc.len);recadre(c,sc.cam(t));sc.dessine(c,t);c.restore();noirScene(c,sc.noir(t));
-    LB.scene.plan(c,null,sc.bandes(t));if(sc.nom!=null)LB.scene.nom(c,t-sc.nom,TXT[S.ph].eye(),TXT[S.ph].boss(),CHAPTER.color,sc.len-t);return}
+  /* derrière la carte de fin : la dernière image de la scène, jamais le boss debout */const carteFin=S.mode==='card';
+  if(sc&&(S.mode==='intro'||S.mode==='ko'||carteFin)){const t=Math.min(gt-S.t0+(sc.dec||0),sc.len);recadre(c,sc.cam(t));sc.dessine(c,t);c.restore();if(carteFin)return;noirScene(c,sc.noir(t));
+    LB.scene.plan(c,null,sc.bandes(t));if(sc.nom!=null)LB.scene.nom(c,t-sc.nom,TXT[S.ph].eye(),S.apres?TXT[3].boss2():TXT[S.ph].boss(),CHAPTER.color,sc.len-t);return}
   c.translate(Math.sin(gt*71)*sh*.5,Math.cos(gt*57)*sh*.35);FORTS.cam(c,(HX+GX)/2,HY-90,LB.motion.reduced());
   /* la dernière image de la scène d'entrée est un peu plus serrée : la caméra se pose */
   if(S.cam0){const u=ez(S01(gt,S.cam0[0],.9));if(u<1)recadre(c,[lp(S.cam0[1][0],1,u),S.cam0[1][1],S.cam0[1][2]])}

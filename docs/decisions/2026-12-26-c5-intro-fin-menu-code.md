@@ -13,3 +13,5 @@ Planches validées par Kevin, reprises telles quelles : `docs/planches/c5-intro-
 - Écarts avec la planche de la fin, plans 2 et 3 (la chambre) : la pièce est celle où la phase III s'arrête, verrière brisée (PR 620), donc des éclats de verre au sol et un jour plus clair, retenu à .42 pour garder le vieil homme lisible.
 - Écart, plan 4 de l'intro : caméra plus basse de 9 à 12 unités, pour que la légende ne touche pas les pieds.
 - `89-cine-breche.js` recopie environ 100 lignes du décor du Chapitre VI (la tour VI et sa porte, derniers plans de la fin) : un chapitre ne charge pas les fichiers d'un autre, et les mettre dans `shared/` alourdirait tous les chapitres pour deux plans.
+- Mémoire : menu 4,9 Mpx et 27 Mo, intro 4 Mpx et 27 Mo, fin 43 Mo, dans la fourchette des Chapitres I à IV (21 à 51 Mo). La chambre de la fin se cuit pendant la carte de fin de la phase III (`LB.prep`), sinon avant le premier plan.
+- Commun : un nom de boss de plus de 20 lettres (« L'Argenté et le Désenchaîné ») s'écrit plus petit sur téléphone ; il passait sous le bouton Menu (`28-ui.js`, `35-charte.js`).

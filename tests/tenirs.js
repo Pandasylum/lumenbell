@@ -42,10 +42,10 @@ const LIEN={
       const G=S.g3,s=G.sg;return s&&!G.passage?s.beats.map(b=>({q:b,k:b.k,g:g(GEST[b.k]),s:G.t0+(b.from!=null?b.from:b.t-(F[b.k]||0)),e:G.t0+b.t,fini:fin(b.res)||!!b.tot})):[]},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.brise?S.brise.t:null,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   /* un robot qui ne frappe jamais ne verrait que les premiers sorts : à chaque tour, la phase I passe à un autre moment du combat (combo, rage 1, rage 2 en Difficile, ultime) */
-  ch5:`(()=>{${MUET}LB.scene.joue=()=>false;let av=null,n=0;const J=()=>S.jeu,moment=()=>{const L=seuils(),m=n++%(L.length+3),r=m-2;S.rageHp0=null;S.rageNext=0;S.finalDone=false;S.sortieDe=null;S.jeu.reprise=false;J().suiv=null;const k=m<2?0:Math.min(r,L.length);S.rageN=k;S.etat5={rage1:k>0,rage2:k>1};S.blesse=k;S.bossHp=m<2?S.bossMax:r<L.length?L[r]:LB.BOSS_RULES.finalHp};return{
-    neuf(ph,dk){commence(dk,true);if(ph>1)entre(ph);finEntree();commenceCombat();n=0;av=null},
+  ch5:`(()=>{${MUET}LB.scene.joue=()=>false;let av=null,n=0;const J=()=>S.jeu,moment=()=>{const L=seuils(),m=n++%(L.length+3),r=m-2;S.rageHp0=null;S.rageNext=0;S.finalDone=false;S.sortieDe=null;S.jeu.reprise=false;J().suiv=null;const k=m<2?0:Math.min(r,L.length);S.rageN=k;S.etat5=S.ph<3?{rage1:k>0,rage2:k>1}:S.part===1?{rage1a:k>0,rage2a:k>1}:{rage1a:true,ultime1:true,naissance:true,rage2a:L.length>1,rage1b:k>0,rage2b:k>1};S.blesse=k;S.bossHp=m<2?S.bossMax:r<L.length?L[r]:LB.BOSS_RULES.finalHp};return{
+    neuf(ph,dk){commence(dk,true);if(ph>1)entre(Math.floor(ph),null,ph===3.2?2:1);finEntree();commenceCombat();n=0;av=null},
     pas(){const T=J().T;if(T&&T!==av&&T.fin!=null){av=T;moment()}gt+=1/60;avance(1/60)},
-    coups(){const T=J().T;if(!T)return[];const nom=q=>T.g!=='sort'?T.ids[0]:S.ph===1?q.vortex?'rassemblee':'vague':q.vortex?'traine':'barre';return T.L.map(q=>({q,k:q.k==='tenir'?nom(q):q.k,g:q.k==='rien'?'rien':q.vortex?'lacher':q.k==='tenir'?'tenir':'tap',s:q.a,e:q.b,fini:!!q.res}))},
+    coups(){const T=J().T;if(!T)return[];const nom=q=>T.g!=='sort'?T.ids[0]:S.ph===3?((T.p.sorts||[]).filter(s=>s.D<=q.src.t).pop()||{q:T.p}).q.id:S.ph===1?q.vortex?'rassemblee':'vague':q.vortex?'traine':'barre';return T.L.map(q=>({q,k:q.k==='tenir'?nom(q):q.k,g:q.k==='rien'?'rien':q.vortex?'lacher':q.k==='tenir'?'tenir':'tap',s:q.a,e:q.b,fini:!!q.res}))},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   /* C6 : les trois phases sont codées (S.f ; 2.2 : armure ouverte ; 3.2 : à terre ; 3.3 : le Monstre). Marteler : la page martèle elle-même, il n'y a rien à tenir */
   ch6:`(()=>{${MUET}LB.scene.joue=()=>false;let mp=0;const saut=v=>{const F=S.f,p=F.p,u=gt-F.t0;let d=0;for(let i=0;i<(p.bond||[]).length;i+=2)if(u<p.bond[i+1]&&v>p.bond[i])d+=Math.max(u,p.bond[i])-p.bond[i+1];return d};return{
@@ -66,7 +66,7 @@ const CHAPITRES={
   ch2:{phases:[2,1,3,3.2],tenirs:{2:{wail:d},1:{wave:d,lame:d},3:{beam:d,wall:d,giant:d,kwave:d},3.2:{lbeam:d,moon:d,burst:d,reform:d,trap:d,gulf:d,implode:d,wheel:d}}},
   ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
-  ch5:{phases:[1,2],tenirs:{1:{vague:d,rassemblee:d,rage1:d,rage2:d,ultime:d},2:{barre:d,traine:d,rage1:d,rage2:d,ultime:d}}},   // phase III : blocs gris, à déclarer avec elle
+  ch5:{phases:[1,2,3,3.2],tenirs:{1:{vague:d,rassemblee:d,rage1:d,rage2:d,ultime:d},2:{barre:d,traine:d,rage1:d,rage2:d,ultime:d},3:{chainebarre:d,cendre:d,rage1a:d,rage2a:d,ultime1:d},3.2:{chute:d,aspire:d,chaine2:d,cendre2:d,rage1b:d,rage2b:d,ultime2:d}}},
   ch6:{phases:[1,2,2.2,3,3.2,3.3],tenirs:{1:{etole:a,flammes:a,rage1:d},2:{traverse:a,couture:a,rappel:a,rage1B:a},2.2:{rage2:d,rage2B:a},3:{plaques:a},3.2:{boit:a},3.3:{ailes:a,coeur:a,rage3:a}}},   // phase I : l'étole et le cercle de flammes tournent autour du dôme ; phase II : la cape, les fils, la chaîne et l'étreinte l'entourent, le rempart lui passe dessus ; III : en selle, à terre (3.2), le Monstre (3.3), tout l'entoure
   modele:{phases:[1,2,3],tenirs:{1:{},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}}
 };
