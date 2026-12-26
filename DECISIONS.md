@@ -313,3 +313,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C7, montée, salle du Dragon : les deux combos validés (« dragon ok ») ; la fin refaite, validée avec les cinq autres (« fusionne ») · docs/decisions/2026-12-26-c7-combos-montee.md
 - 2026-12-26 · C7 phase III, partie 3 de l'Umbryn : attaque 1 validée (« 😮 oui »), c'est le niveau des sept autres ; blessures gardées jusqu'à la fin, une image par attaque · docs/decisions/2026-12-26-umbryn-attaque-1.md
 - 2026-12-27 · C7 phase III, partie 3 : les six esprits du final validés (« yes… CINEMA ») ; à l'ultime, tenir plus quand le Premier arrive ; débris de la fin à refaire au codage · docs/decisions/2026-12-27-c7-esprits-final.md
+- 2026-12-26 · C7 phase III, partie 3 : attaques 2 à 8 refaites au niveau de la 1 (à juger) ; le Premier pousse 2,1 s de plus, les fils de l'œil percent la paupière et laissent un moignon · docs/decisions/2026-12-26-umbryn-attaques-2-a-8.md
