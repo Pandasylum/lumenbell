@@ -1,7 +1,7 @@
 /* ---------- l'image de la phase II (planche docs/planches/c4-p2-da.html) : même déroulé, tout est tiré de S.g (32-p2-logic.js) ---------- */
 /* le Veilleur : une pose à la fois, d'après ce que fait le joueur */
 function etatP2(T){const G=S.g,{S01}=O2,v={pose:'idle',k:1,o:{},bloc:-1,dome:0,x:VX},p=S.pl,s=scene(),t=s?heureP2(s):0,D=P2T.geste;
-  if(S.hp<=0)return Object.assign(v,{pose:'down'});
+  if(S.hp<=0)return Object.assign(v,{pose:'chute'});
   if(s&&s.k==='entree')return SE4.ENT2.heros(v,t);
   const h=T-G.touche;if(h<.6){const k=1-S01(h,0,.6);v.pose='hurt';v.k=k;v.x=VX-P2T.recul*k;return v}
   if(T-G.garde<.6&&(p.s==='act'||p.s==='ready'||T-G.garde<LB.hero.dur('block').act)){v.pose='block';v.k=S01(T,G.garde,D.leve);v.bloc=T-G.garde}
@@ -96,7 +96,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   P2D.clair(c,.75*lune+.25*nuit);
   if(nuit>0){const R=P2G.RO;c.fillStyle='rgba(3,12,40,'+.5*nuit+')';c.fillRect(X0-20,-20,WW+40,H+40);c.save();c.clip(P2D.ROSEP);c.fillStyle='rgba(226,238,247,'+.75*nuit+')';c.beginPath();c.arc(R.x+10,R.y-6,104+8*nuit,0,TAU);c.fill();c.restore();P2D.clair(c,.6*nuit)}
   /* ombres et signes au sol */
-  SE4.sol(c);if(v.pose!=='down')P2D.chaleur(c,v.x+46);
+  SE4.sol(c);if(v.pose!=='chute')P2D.chaleur(c,v.x+46);
   c.save();c.translate(v.x-VX,0);SO4.ombreVeilleur(c,lune);if(nuit>0){c.globalAlpha=nuit;SO4.etire(c,nuit);SO4.ombreVeilleur(c,1)}c.restore();
   if(ent)SE4.ENT2.ombre(c,t1);
   const dev=[];for(const s of G.sc)coupsP2(c,s,heureP2(s),T,st,nuit,dev);

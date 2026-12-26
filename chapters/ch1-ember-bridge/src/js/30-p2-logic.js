@@ -130,7 +130,7 @@ function qHurt(k){
   const p=Q.pl;Q.sideT=-9; /* un coup reçu interrompt le pas de côté (dessin seulement) */
   Q.php=Math.max(0,Q.php-1);Q.taken++;LB.feats.hit(k);Q.shake=reduce?0:13;Q.hurt=.35;Q.hitstop=.07;sHurt();
   qBurst(QH[0],QH[1],26,['#ff8a4a','#ffc15a','#ff5252']);
-  if(Q.php<=0){p.s='down';p.t=0;Q.mode='lost';sFall();Q.endIn=1.3;say(_('Struck down at the bottom of the Foundry. Defeat.','Terrassé au fond de la Fonderie. Défaite.'))}
+  if(Q.php<=0){p.s='down';p.t=0;Q.mode='lost';tombe();Q.endIn=LB.CHUTE_T.ecran;say(_('Struck down at the bottom of the Foundry. Defeat.','Terrassé au fond de la Fonderie. Défaite.'))}
   else{
     /* enchaînement : l'étourdissement s'arrête assez tôt pour esquiver le coup suivant */
     const a=Q.atk,nx=a&&a.hits.find(x=>!x.done),gap=nx?nx.at-a.t:99;

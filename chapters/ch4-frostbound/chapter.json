@@ -56,6 +56,7 @@
     "souffle-c1": "commun",
     "riposte": "commun",
     "veilleur-blocage": "commun",
+    "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
     "verre-brise-c23": "commun",
