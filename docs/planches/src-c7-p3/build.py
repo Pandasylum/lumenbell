@@ -83,8 +83,8 @@ def geants():  # les géants de la montée, dans l'encre de l'Umbryn (encre.js) 
 def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme de portrait, et l'endroit exact de la tête et de l'arme
     js=un(js,"etoffe(c,[tomb(-40*L,-6,-52*L,0)","if(o.que!=='nu')etoffe(c,[tomb(-40*L,-6,-52*L,0)")
     js=un(js,"seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});","seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});if(o.que==='cape')return{};")
-    js=un(js,"if(p.vifT)p.vifT(c,t,0);c.restore();","if(o.surT)o.surT(c);else if(p.vifT)p.vifT(c,t,0);c.restore();")
-    js=un(js,"  /* la cape, de l'épaule au sol, derrière lui */","  if(o.que==='bras'){const h=p.hp,bA=brasArme(i,P);rep(()=>{PO.manche(c,bA);p.hp=()=>[P.x,P.y,P.a];if(i===3)PO.plume(c,P.x-3*C(P.a),P.y+5,-1.12+P.a,66,7.5,.86);else p.arme(c,t,0);p.hp=h;PO.avant(c,bA)});return{}}\n  /* la cape, de l'épaule au sol, derrière lui */")
+    js=un(js,"if(p.vifT)p.vifT(c,t,0);c.restore();","if(p.vifT&&(!o.surT||i))p.vifT(c,t,0);if(o.surT)o.surT(c);c.restore();")
+    js=un(js,"  /* la cape, de l'épaule au sol, derrière lui */","  if(o.que==='bras'){const h=p.hp,bA=brasArme(i,P);rep(()=>{PO.manche(c,bA);p.hp=()=>[P.x,P.y,P.a];if(i===3)PO.plume(c,P.x-3*C(P.a),P.y+5,-1.12+P.a,66,7.5,.86);else p.arme(c,t,0);p.hp=h;if(o.plusA)o.plusA(c);PO.avant(c,bA)});return{}}\n  /* la cape, de l'épaule au sol, derrière lui */")
     js=un(js,"const arme=()=>{const h=p.hp,","const arme=()=>{if(o.surA)o.surA(c);const h=p.hp,")
     return un(js,"return{fantome,sort,toile,K,SOL,N,init(){}}})();","return{fantome,sort,toile,dessin,G,Gk,K,SOL,N,init(){}}})();\nconst FA7=FA;")
 def script(p):
