@@ -1,0 +1,127 @@
+{
+  "id": "ch6-the-breach",
+  "title": "LumenBell · The Breach",
+  "dist": "build/out/chapters/ch6-the-breach/index.html",
+  "zip": "build/out/the-breach-itch.zip",
+  "sounds": {
+    "ambiance-p1": "phase1",
+    "ambiance-p2": "phase2",
+    "ambiance-p3": "phase3",
+    "bois-craque-c3": "phase1",
+    "bouclier-brise": "commun",
+    "braises": "phase1",
+    "chaine-arme": "phase2",
+    "chaine-c1": "commun",
+    "chaine-lance": "commun",
+    "chute-bloc": "commun",
+    "chute-siffle": "phase2",
+    "cloche-felee": "phase2",
+    "contre-leger": "commun",
+    "coup-sourd": "commun",
+    "cri": "commun",
+    "cri-rage": "commun",
+    "decharge": "commun",
+    "embrasement": "commun",
+    "explosion": "commun",
+    "feu-jet": "phase1",
+    "foudre": {
+      "fichier": "foudre-c1",
+      "groupe": "commun"
+    },
+    "foudre-c1": "phase2",
+    "fracas-c1": "commun",
+    "garde-claque": "phase2",
+    "grand-elan": "commun",
+    "grondement-c1": "phase2",
+    "impact": "commun",
+    "impact-lourd-c1": "commun",
+    "lancer": "commun",
+    "liane-claque-c3": "commun",
+    "liane-fouet-c3": "commun",
+    "montee": "commun",
+    "murmure": "commun",
+    "musique-intro": {
+      "fichier": "musique-c1-intro",
+      "groupe": "intro"
+    },
+    "musique-menu": {
+      "fichier": "musique-c6-menu",
+      "groupe": "menu"
+    },
+    "musique-outro": {
+      "fichier": "musique-c1-outro",
+      "groupe": "outro"
+    },
+    "musique-p1": {
+      "fichier": "musique-c6-p1",
+      "groupe": "phase1"
+    },
+    "musique-p2-1": {
+      "fichier": "musique-c6-p2-1",
+      "groupe": "phase2"
+    },
+    "musique-p2-2": {
+      "fichier": "musique-c6-p2-2",
+      "groupe": "phase2"
+    },
+    "musique-p3-1": {
+      "fichier": "musique-c6-p3-1",
+      "groupe": "phase3"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c6-p3-2",
+      "groupe": "phase3"
+    },
+    "musique-p3-3": {
+      "fichier": "musique-c6-p3-3",
+      "groupe": "phase3"
+    },
+    "musique-s-p1in": {
+      "fichier": "musique-c6-s-p1in",
+      "groupe": "phase1"
+    },
+    "musique-s-p1out": {
+      "fichier": "musique-c6-s-p1out",
+      "groupe": "phase1"
+    },
+    "musique-s-p2in": {
+      "fichier": "musique-c6-s-p2in",
+      "groupe": "phase2"
+    },
+    "musique-s-p2mid1": {
+      "fichier": "musique-c6-s-p2mid1",
+      "groupe": "phase2"
+    },
+    "musique-s-p2out": {
+      "fichier": "musique-c6-s-p2out",
+      "groupe": "phase2"
+    },
+    "planches": "commun",
+    "pluie-verre": "commun",
+    "porte-pierre-c4": "commun",
+    "racines": "phase2",
+    "rayon": "phase2",
+    "riposte": "commun",
+    "roche-arrache": "commun",
+    "ronde-tourne": "commun",
+    "souffle-c1": "commun",
+    "surcharge": "commun",
+    "tintement-c1": "phase1",
+    "tonnerre": "phase2",
+    "veilleur-blocage": "commun",
+    "veilleur-esquive": "commun",
+    "veilleur-touche": "commun",
+    "vent-froid": "phase2",
+    "verre-brise-c23": "commun",
+    "voix-c6-appelle": "phase2",
+    "voix-c6-dismoi": "phase2",
+    "voix-c6-entends": "phase1",
+    "voix-c6-levetoi": "phase2",
+    "voix-c6-parle": "phase2",
+    "voix-c6-petit": "phase1",
+    "voix-c6-porte": "phase1",
+    "voix-c6-pousse": "phase1",
+    "voix-c6-taistoi": "phase2",
+    "yeux": "commun"
+  }
+}

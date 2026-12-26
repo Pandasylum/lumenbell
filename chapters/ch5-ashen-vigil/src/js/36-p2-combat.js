@@ -20,7 +20,7 @@ const DEF2={ph:'p2',
   PHASES[2]=Object.assign(P,{uses:['jeu','p2'],debut(){LOT2={};AV.porte(2);/* assis, le vieil homme garde ses blessures de la phase I */d0.call(P)},
   /* ce qui servira bientôt se cuit d'avance, une pièce par image : son dos dès l'entrée, la salle que la rage ou l'ultime va casser */
   devance(){const j=S.jeu,g=S.mode==='play'&&j&&(j.T&&j.T.g!=='sort'?j.T.g:j.suiv&&j.suiv.g),k=NIV==='difficile'&&S.casse2?2:1,p=enFacile(1,2);
-    if(devance5([[GT.Q,'dos flanc basDos teteDos teteMi tetePr talon cubP'],[S2.Q,'F0 CF0 P0 CP0 A']]))return;
+    if(devance5([[GT.Q,'dos flanc basDos teteDos teteMi tetePr talon cubP'],[S2.Q,'F0 CF0 P0 CP0 A E']]))return;
     if(g==='rage')devance5([[S2.Q,`F${k} CF${k} P${p} CP${p}`],[GT.Q,'epC epT plaque fl2 br0 taille petF petD genou dos2 flanc2 teteDos2 teteMi2 tetePr2 fl3 br1']]);else if(g==='ultime')devance5([[S2.Q,`F${k+3} CF${k+3}`]])},
   entree(){const E=sEntree2();return{E,len:E.len,nom:9.8,sons:SON_E2,cam:t=>cadre(CAM_E2,t),noir:t=>ez(1-S01(t,.1,.8)),bandes:t=>1-S01(t,E.len-.4,.35),dessine(c,t){rendreFilm(c,E,t,t+3)}}},
   /* la fin part de l'ultime qui vient d'être joué, à l'instant du dernier contre */

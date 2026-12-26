@@ -1,0 +1,5 @@
+# Chapitre VI · journal
+
+- Créé depuis `tools/modele-chapitre/` (`python3 tools/nouveau_chapitre.py`).
+- 25 déc. 2026 : base et phase I codées depuis les planches validées. Mémoire de la phase I : 240 Mo au premier jet, 32 Mo ensuite (un seul lieu cuit, calques des scènes rendus au combat). Relue en images par un œil neuf : dix défauts, sept corrigés, trois laissés (tirés des planches) ; le Veilleur vaincu s’affaisse au lieu de tomber à travers la dalle.
+- 26 déc. 2026 : phase II codée (deux parties, `parties` dans `31-p2-tables.js`). Pour la phase III : `bond` accepte plusieurs sauts, `laisse` casse le décor même si la rage est ratée, `queue` laisse un sort se retirer, `s[4]` tait un son en Facile, `VIE.cine` coupe les spasmes en scène, `lieux` et `de` d'une scène de fin rendent les calques du combat dès sa première image. `19-y-scenes.js` se refait avec TOUS les plans : `node tools/c6_scenes.js 6,7,8,9,10,24,…`. Retouches de `src-c6-scenes/build.py` pas encore dans les dessins du jeu : `NO.chute` (jambes) et `DN.Q.epaule` dans `13-nocthrys.js`, vantail et fentes des décors.
