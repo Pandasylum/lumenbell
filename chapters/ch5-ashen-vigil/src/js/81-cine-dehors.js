@@ -71,4 +71,4 @@ function lieu(c,t,o){o=o||{};ciel(c);loin(c,'n',.6,.5,-3*((t||0)%60)*.4);loin(c,
   chambre(c,o.k||0,o.ecl||0);soupirail(c,o.sou||0);if(o.d)o.d(c);D5.bancs(c,t,392,.12*(1-.5*n),5,6);pose(c,'a');if(n>0){c.fillStyle=lg(c,0,440,0,540,[[0,'rgba(10,12,24,0)'],[1,'rgba(10,12,24,'+.5*n+')']]);c.fillRect(-170,440,1300,120)}
   if(o.cendre!==0){const a=o.cendre||1;D5.cendres(c,t,{n:Math.round(150*a),z:1.9,vy:26,vx:16,v:.62,a:.8,seed:5});D5.cendres(c,t,{n:Math.round(60*a),z:2.8,vy:38,vx:24,v:.96,a:.85,seed:9})}
   CINE5.vignette(c)}
-return{lieu,nu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5l','x5r','x5n','x5c','x5s','x5a','x5b','vig']}})();
+return{lieu,maison,nu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5l','x5r','x5n','x5c','x5s','x5a','x5b','vig']}})();

@@ -591,3 +591,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : dans les grands contres, ce sont de vrais morceaux du rempart qui volent ; à la fin, l'anneau de fer est rouillé et sa gravure se lit mieux.
 - 26 déc. 2026 · Chapitre II : plus de bande au bord de l'écran quand ça tremble.
 - 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
+- 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la tour gelée de la première image a sa vraie pierre et son village ; à la fin du VI, la tour au loin et les cyprès ont du volume.
