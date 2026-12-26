@@ -73,5 +73,5 @@ function peint(c,P,t){init();const pr=P.pr||0,a=P.a||0,b=-9*a,K=1+.5*pr,hx=(P.hx
 /* voile de distance, feu de la gueule sur le poitrail, contre-jour de la brèche */
 let tF=null;function draw(c,P,t){if(P.e<=0)return;const n=toile(tF,c);tF=n.canvas;const G=peint(n,P,t),v=cl(P.v==null?1-P.e*1.5:P.v);n.globalCompositeOperation='source-atop';if(v>0){n.fillStyle=`rgba(20,9,46,${.86*v})`;n.fillRect(-400,-400,1800,1400)}
   if(P.g>.2&&P.e>.12){const r=250*G.k*P.g,g=n.createRadialGradient(G.gueule[0],G.gueule[1],4,G.gueule[0],G.gueule[1],r);g.addColorStop(0,`rgba(190,120,255,${.2*P.g})`);g.addColorStop(1,'rgba(120,60,230,0)');n.fillStyle=g;n.fillRect(-400,-400,1800,1400)}
-  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=P.al==null?1:P.al;c.drawImage(tF,0,0);c.restore();return G}
+  c.save();LB.plein.raw(c);c.globalAlpha=P.al==null?1:P.al;c.drawImage(tF,0,0);c.restore();return G}
 return{draw,init,tete,pointes}})();

@@ -594,6 +594,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la tour gelée de la première image a sa vraie pierre et son village ; à la fin du VI, la tour au loin et les cyprès ont du volume.
 - 26 déc. 2026 · Chapitre IV : la tour de la dernière image est la vraie tour du chapitre suivant. Chapitres V et VI (tours encore fermées) : la neige glisse vraiment des toits, la cendre vole en voiles, et la fin du VI s'ouvre sur une vraie mer de nuages.
 - 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : le feu, la poussière, la lumière et les pierres bougent mieux ; sur téléphone, le Veilleur ne saute plus de côté pendant les grands contres.
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la cendre lancée est une vraie poudre qui retombe, les flocons ne se ressemblent plus. Chapitre IV : de vrais pas dans la neige à la fin.
 - 26 déc. 2026 · Tout le jeu : l'anglais a été relu et réécrit en mots simples, des cinématiques aux hauts faits.
 - 26 déc. 2026 · Le Veilleur prend son élan, saute genoux ramassés et amortit sa chute, dans tous les chapitres où il saute.
@@ -602,3 +603,6 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : les vagues de cendre glissent sur le dôme, et quand il cède trop tôt, tout retombe sur le Veilleur.
 - 26 déc. 2026 · Partout, suite : la cloche des bannières du beffroi, l'ancre des tentures de la salle des reflets et l'emblème du Désenchaîné sont tissés à leur tour.
 - 26 déc. 2026 · Hauts faits : douze cloches pour le Chapitre V et douze pour le Chapitre VI (visibles à l'ouverture de leur tour), et trois de plus dans Compétences, dont une pour qui réussit les neuf gestes.
+- 26 déc. 2026 · La tour de la Brèche a retrouvé le haut de sa chambre : le dessous du toit ne cache plus le mur, et la corniche se voit.
+- 26 déc. 2026 · Chapitres V et VI : la tour de la Brèche, le rempart et deux portes ont repris leur perspective ; plus rien ne flotte ni ne se coupe.
+- 26 déc. 2026 · Chapitres V et VI : trois Veilleurs muets sont sculptés sur l'arc de la grande porte, deux aux départs et leur ancien barbu à la clé ; chaînes, anneaux et crochet sont en vieux fer, et la tour de la Brèche est vraiment posée sur sa terrasse.
