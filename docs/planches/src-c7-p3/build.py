@@ -21,7 +21,15 @@ def finale():  # la forme finale validée, enfermée : ses noms (salle, Umbryn s
     e=un(e,"CO.barbe(c,t,s);CO.main(c,s,1,t);CO.main(c,s,-1,t);","CO.barbe(c,t,s);if(s.mainG!==0)CO.main(c,s,1,t);if(s.mainD!==0)CO.main(c,s,-1,t);if(s.arriere)s.arriere(c);")
     e=un(e,"CO.pouce(c,s,1,t);CO.pouce(c,s,-1,t);DB.pres(c,t,s);","if(s.mainG!==0)CO.pouce(c,s,1,t);if(s.mainD!==0)CO.pouce(c,s,-1,t);if(!s.jeu)DB.pres(c,t,s);")
     e=un(e,'},draw};','},draw,finale,avant,lampe,vign,CO,DB,UM,SL,S7,LI,NU,VX,avec(f){const g=K6.R.nuit;K6.R.nuit=NU;try{return f()}finally{K6.R.nuit=g}}};')
+    s,e=cloche7(s,e)
     return 'const FIN=(()=>{'+s+'\n'+e+'\n})();\n'
+def cloche():  # la grande cloche (cloche7.js) : ses signes sont lus dans sommet7.js
+    S=rd(Q+'src-umbryn/sommet7.js').split('\n');sg='\n'.join(next(l for l in S if l.startswith(k)) for k in ('const PROF=','const GLY=','const RU='))
+    return '\n'+un(own('cloche7.js'),'/*SIGNES*/',sg)+'\nSL.cloche=CL7.cloche;\n'
+def cloche7(s,e):  # partie 3 : elle remplace l'ancienne, ses chaînes et son balancement
+    a=e.index('const fl=ba+');z=e.index('c.translate(-dx,-dy)',a)+len('c.translate(-dx,-dy)')
+    e=e[:a]+'CL7.scene(c,t,s)'+e[z:];e=un(e,'NU,VX,avec(f)','NU,VX,CL7,avec(f)')
+    return s+cloche(),e
 GAINE=r'''/* l'articulation : la peau du premier os s'emboîte dans le second. Un fourreau de muscles passe le pli, une pointe d'os sort au dos du coude, la peau se plisse au creux. a, b : directions des deux os ; wa, we, wb : demi-largeurs avant, au pli, après */
 const GA={};function gaine(c,E,a,b,wa,we,wb,l,v,po){let d=b-a;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;const q=Math.round(d/.09),dq=q*.09,k=[q,wa,we,wb,l,v,po].join();if(!GA[k]){const R=l+we+34;GA[k]=cale(R*2,R*2,R,R,x=>{const u=[Math.cos(dq),Math.sin(dq)],sg=dq>=0?-1:1,m=dq/2,no=[-Math.sin(m)*sg,Math.cos(m)*sg],f=Math.min(1,Math.abs(dq)/1.4),pt=(t,h)=>{const e=t<0?[1,0]:u,z=Math.max(0,1-Math.abs(t))*f*5,n=t<0?[-Math.sin(m*(1+t)),Math.cos(m*(1+t))]:[-Math.sin(m+m*t),Math.cos(m+m*t)];const W=t<0?lp(we,wa,-t):lp(we,wb,t);return[e[0]*l*t+n[0]*W*h+no[0]*z,e[1]*l*t+n[1]*W*h+no[1]*z]};
  if(po&&f>.3)corne(x,no[0]*we*.55,no[1]*we*.55,Math.atan2(no[1],no[0])-.35*sg,we*(.75+.55*f),we*.42,.18*sg,v+.05);
@@ -137,6 +145,9 @@ def script(p):
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
     js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n'+own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    if p<3:js=un(js,'\nconst US={};const C7=',cloche()+'\nconst US={};const C7=')  # parties 1 et 2 : la même, pendue sous le dôme, à sa place
+    if p==3:  # la grande cloche suit l'œil et sent les chocs de l'attaque
+        js=un(js,'blanc:0,gx:5*Sn(a*.5)','blanc:0,sec:F.sec,gx:5*Sn(a*.5)');js=un(js,'\nconst AIDE=','\nFIN.CL7.oeil=()=>[...P3.oeilA(),(P3.etat().face||[1])[0]];\nconst AIDE=')
     if p==3:  # les esprits des anciens Veilleurs (esprits7.js) : le fantôme nu, et leurs toiles relues point par point gardées en mémoire centrale
         js=fantomes(js);js=un(js,'PR.init();ARM.init();','PO.init();PR.init();ARM.init();');js=un(js,"q.g=q.e.getContext('2d')}if(q.e.width<W","q.g=q.e.getContext('2d',n.startsWith('e7-')?{willReadFrequently:true}:undefined)}if(q.e.width<W")
     return js
