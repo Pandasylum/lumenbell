@@ -221,7 +221,7 @@ const pUltime=()=>{const SU=LUMIERES_F(),{serie,bf,jetFeu,tient}=POUSSE(null,nul
   houleP(c,t,s+.1,A2,60)},
  dev(c,t,X){CD.bouffee(c,X.P.x-60,GY+6,t-s,90,56,91,{dur:1.1});
   explose(c,t-A1,I1,1,AVANT,301);{const G=VD.geo(X.Pt(s)).lant;explose(c,t-s,[G[0],HY+2],1.25,HAUT,331)}explose(c,t-A3,I1,1.12,AVANT,361);
-  const A=X.G.lant;if(t>J-.02&&t<m){const q=ez(S01(t,J,.22)),v=u(t),F0=[lp(GU[0],A[0]-10,v),lp(GU[1],A[1],v)],F=[lp(A[0],F0[0],q),lp(A[1],F0[1],q)],GG=[GU[0]+glU(t),GU[1]],w=(88+14*puls(L,t)-26*v+24*(1-S01(t,J+.2,.35)))*(1-S01(t,m-.1,.1));jetFeu(c,t,A,F,w,{libre:q<1});arrache6(c,t,A[0]-20,HX+90,S01(t,J+.1,.15)*(1-.75*v),179);if(t<z+.03)tient(c,t,GG,F,L,m,1.05);const e=t-J-.2;if(e>0&&e<.4)LB.fx.lames(c,GG[0],GG[1],20+80*ez(e/.4),70+130*ez(cl(e/.2)),16,.8,14*(1-e/.4),[T('lum',.2),T('lum',.62),'#ffffff'])}
+  const A=X.G.lant;if(t>J-.02&&t<m){const q=ez(S01(t,J,.22)),v=u(t),F0=[lp(GU[0],A[0]-10,v),lp(GU[1],A[1],v)],F=[lp(A[0],F0[0],q),lp(A[1],F0[1],q)],GG=[GU[0]+glU(t),GU[1]],w=(88+14*puls(L,t)-26*v+24*(1-S01(t,J+.2,.35)))*(1-S01(t,m-.1,.1));jetFeu(c,t,A,F,w,{libre:q<1});arrache6(c,t,A[0]-20,HX+90,S01(t,J+.1,.15)*(1-.75*v),179);if(t<z+.03)tient(c,t,GG,F,L,m,1.05);const e=t-J-.2;if(e>0&&e<.4)choc6(c,GG,e,1.15,'lum',2)}
   /* au dernier appui, sa lumière lui rentre tout entière dans la lanterne */entre(c,t,jetFeu,z,z+.44,[GU[0]+glU(t),GU[1]],[A[0]-4,A[1]],46);heurte(c,A,t-z-.05,1.2,9);
   /* tout est rentré : la lanterne déborde. Le violet vire à l'or, le verre se fend, la lumière sort par les fentes ; au contre, elle éclate (LUMIERES) */
   const o=S01(t,m-.04,h-m);if(t>m-.04&&t<h){const q=ez(o),bat=.5+.5*Math.sin(Math.pow(t-m,1.7)*24),B=[A[0],A[1]+4];

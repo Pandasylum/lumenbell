@@ -12,3 +12,10 @@ Suite de la relecture en images (points 1 à 14 du fil de contrôle). Temps, dé
 - **Contre simple** : la matière qui vole prend la teinte du boss (`MAT6`, `20-combat.js`).
 
 Coût par image : comme avant (déchirure cuite en deux calques).
+
+## Les rayons et les jets à marteler (relecture de la Direction)
+- Une seule recette pour tous (`17-pousse.js`) : `filJ` donne le fil, `bandeC` le remplit de voiles, `flammeJ` couche les langues, `rejailJ` fait rejaillir le front, `choc6` ouvre le contact en gerbe. Plus de bande à bord net, de trait en spirale ni de fleur de pétales.
+- Le rayon noir (`rayonU`) : fumée au bord, torsade peinte qui passe derrière puis devant, noir plus profond au milieu.
+- La lumière du Veilleur a la même matière, en or (ton `or` de `TM`, `17-masse.js`).
+- Tant qu'aucun dôme n'est levé, un jet craché arrive sur sa poitrine (`cogne`) ; il ne se courbe que sur la vitre.
+- Temps, gestes et dégâts inchangés.
