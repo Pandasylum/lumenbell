@@ -26,10 +26,14 @@ nv='\n'.join(l for l in rd('chapters/ch4-frostbound/src/js/49-p3-requin.js').spl
 ra=rd('chapters/ch4-frostbound/src/js/41-p3-archives.js');ra=ra[ra.index('Object.assign(K4.R,{papier'):];ra=ra[:ra.index('});')+3]+next(l for l in rd('chapters/ch4-frostbound/src/js/31-p2-salle.js').split('\n') if l.startswith('Object.assign(K4.R,{acier'))+'\n'
 f4=rd('chapters/ch4-frostbound/src/js/42-p3-vide.js');f4=f4[f4.index("const FEU={}"):f4.index("const V4=")]
 js=un(js,"return{scribe,GE3,SC4,S5}})();",ra+f4+"const V4={Q:{lune:document.createElement('canvas')}},NV=(()=>{const O={pont:0,pe:99,amp:1};"+nv+"O.ouies=ouies;return O})(),W_={moon:1,bel:1,adv:0,bl:null,S:null},BLW={};return{scribe,GE3,SC4,S5,shark,finCut}})();")
-js+=own('lieu.js')+'\n'+rd(Q+'src-c7-premier/escalier.js')+'\n'+own('volee.js')+'\n'+own('jeu.js')+'\n'+repris+'\n'.join(own(f) for f in ['sorts.js','contres.js','palier.js','pieges.js','tour.js','scenes.js'] if (H/f).exists())+"\n})();\n"
+js+=own('lieu.js')+'\n'+own('temple.js')+'\n'+own('salle1.js')+'\n'+rd(Q+'src-c7-premier/escalier.js')+'\n'+own('volee.js')+'\n'+own('jeu.js')+'\n'+repris+'\n'.join(own(f) for f in ['sorts.js','contres.js','palier.js','pieges.js','tour.js','scenes.js'] if (H/f).exists())+"\n})();\n"
 def sons():
     if '--muet' in sys.argv or not SON.exists():return 'null'
     return '['+','.join('"'+base64.b64encode((SON/f'c7-p1-{n}.mp3').read_bytes()).decode()+'"' for n in range(1,8))+']'
+if '--salle1' in sys.argv:  # la première salle seule, son arrêt complet
+    js=un(js,"/*FILTRE*/","{const G=['l0','s0a','s0b','salle'],K=PLANS.filter(p=>G.includes(p.id)).sort((a,b)=>G.indexOf(a.id)-G.indexOf(b.id));PLANS.length=0;PLANS.push(...K);PLANS[0].lab='L’arrêt complet'}")
 if __name__=='__main__':
     A=[a for a in sys.argv[1:] if a[0]!='-'];out=pathlib.Path(A[0]) if A else H.parent/'c7-montee.html'
-    out.write_text(own('page.html').replace('/*FONTS*/',rd('build/fonts.css')).replace('/*SONS*/null',sons(),1).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)
+    pg=own('page.html')
+    if '--salle1' in sys.argv:pg=pg.replace('La montée</','La salle du Colosse</').replace('va(1);','va(0);');i=pg.index('<div class="bar" id="six">');pg=pg[:i]+pg[pg.index('<div id="vues">'):]
+    out.write_text(pg.replace('/*FONTS*/',rd('build/fonts.css')).replace('/*SONS*/null',sons(),1).replace('/*JS*/',js,1),encoding='utf-8');print(out,out.stat().st_size)
