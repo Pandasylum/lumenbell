@@ -53,7 +53,7 @@ const flou=(w,h,ox,oy,b,f)=>LB.cacheLayer(w,h,c=>{const k=c.getTransform().a;c.f
 const devant=(c,D,L,x,y,s,mir,a)=>plan(c,D,c=>{c.translate(x,y);if(a)c.rotate(a);c.scale(mir?-s:s,s);const b=Q[L];c.drawImage(b,-b._o[0],-b._o[1],b._w,b._h)});
 const mk=(n,w,h,ox,oy,b,f)=>{const L=flou(w,h,ox,oy,b,f);L._o=[ox,oy];L._w=w;L._h=h;Q[n]=L};
 /* poussière éclairée de tout près */
-const bokeh=(c,t,n,a,rgb,seed)=>ecran(c,c=>{for(let i=0;i<n;i++){const z=H2(i,seed),x=((H2(i,seed+1)*1500+t*(14+40*z))%1500)-270,y=((H2(i,seed+2)*760-t*(10+26*z))%760+760)%760-110,r=5+17*z*z;c.fillStyle='rgba('+rgb+','+a*(.1+.13*H2(i,seed+3))*(.7+.3*Math.sin(t*1.7+i))+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}});
+const bokeh=(c,...a)=>ecran(c,c=>D6.bokeh(c,...a));
 /* ---------- la grande foudre du dernier contre ---------- e secondes depuis le coup, q où il porte, corps(c) celui qui le prend, L la lanterne du Veilleur */
 const FD=LB.foudre.make('255,232,170'),OR=['#c97a2a','#ffcf7a','#fffaf0'],large=(c,f)=>{const r=c.fillRect;c.fillRect=function(x,y,w,h){return x===-60&&w===1080?r.call(c,-190,y,1340,h):r.call(c,x,y,w,h)};f();delete c.fillRect};
 const dernierCoup=(c,e,q,corps,L)=>{if(e>1.9||e<-1.5)return;large(c,()=>{FD.charge(c,e+1.5,L,1.5);FD.foudre(c,e+1.5,1.5,q,1,GY+4)});if(e>=0&&e<1.75){c.save();c.globalAlpha=1-S01(e,1.3,.45);contreJour(c,lp(.97,.1,S01(e,.12,.3)),1-S01(e,.7,.6),corps);c.restore()}if(e>=0&&e<.24){LB.fx.lames(c,q[0],q[1],20+60*e,170,15,.4,17*(1-e/.24),OR);LB.fx.etoile(c,q[0],q[1],72*(1-e/.24),6,.3,'#fffaf0',.34)}};

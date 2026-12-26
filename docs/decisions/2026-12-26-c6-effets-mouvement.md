@@ -32,3 +32,4 @@ Le dessous du toit et des corniches était peint après le mur : il mangeait le 
 
 ## Surface peinte
 - Un calque de décor du C6 ne recopie à l'écran que sa bande peinte (`recopie`, 14-decors.js) ; `c.entier6` rend le calque entier quand il doit être reconnu (décor entaillé, films). Les voiles communs sont cuits au plus près de leur matière. Images de combat identiques au pixel près ; phase II 5,7 → 4,6 Mpx par image, phase III 6,2 → 5,8.
+- Films du C6 : les retouches de la PR 670 faites dans le fichier fabriqué (19-x-films.js) sont reportées dans leur source (`docs/planches/src-c6-scenes`, `tools/c6_films_prep.js`) ; ce fichier ne se retouche jamais à la main.
