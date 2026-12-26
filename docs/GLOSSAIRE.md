@@ -79,6 +79,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. La Couronne garde sept places. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
 | Le Premier | The First | — | Le Premier Lié tel qu’on le nomme au Chapitre VII ; titre de sa phase II. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
 | La tour se souvient | The Tower Remembers | — | Titre de la phase I du Chapitre VII. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
+| Le serment | The Oath | — | Titre de la phase III du Chapitre VII. Pas encore dans le jeu | `docs/decisions/2026-12-26-c7-textes-des-fins.md` |
 | The First Bell | The First Bell | — | Titre du Chapitre VII, en anglais y compris en français | `docs/LORE.md` (§ 9) |
 
 ## Éléments de jeu
