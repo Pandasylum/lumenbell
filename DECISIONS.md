@@ -299,6 +299,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Tenirs ratés, C2 à C6 : l'image touche à l'instant où le coup compte ; dans la cendre du C5, le Veilleur et son dôme brisé restent visibles, sans trou · docs/decisions/2026-12-26-tenirs-image-du-coup.md
 - 2026-12-26 · Commun pour de vrai : saut de la cour, lanternes C3 à C6, sons bloquer/encaisser C4 à C6, saut compté et marteler complet au C6 (`LB.marteler`) · docs/decisions/2026-12-26-commun-ecarts.md
 - 2026-12-26 · Défaite du Veilleur : une seule chute pour tout le jeu (`LB.chute`), son commun, écran de défaite à 1,3 s partout ; au C1 phase II il s'écroule sur son bloc · docs/decisions/2026-12-26-defaite-veilleur.md
+- 2026-12-26 · Images de référence stables : chaque sort est photographié dans une page neuve, même image seul ou en série · docs/decisions/2026-12-26-images-stables.md
 - 2026-12-26 · Consignes Relâcher et Percer : « la boule » et « le point faible » au lieu de « elle » et « il » · docs/decisions/2026-12-26-consignes-relacher-percer.md
 - 2026-12-26 · C7, montée : quatorze combos à la place des douze petits sorts, tous finis par percer, feintes admises ; mêmes gestes et mêmes signes que dans le jeu ; dessin du Colosse à juger · docs/decisions/2026-12-26-c7-combos-montee.md
 - 2026-12-26 · Marteler lisible : le sort bute devant le bouclier, un appui le repousse, il revient cran par cran, le bouclier se brise comme le dôme ; une seule pièce (`LB.marteler`), appui en avance compté · docs/decisions/2026-12-26-marteler-lisible.md

@@ -38,18 +38,21 @@ async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./hor
   else await dit(def.va);
   let t=0;for(const i of def.t){await avance(pg,Math.round((i-t)*1000)-VUE);await peint(true);await avance(pg,VUE-40);if(o.pieds)await pg.evaluate(()=>{__sq.pieds=[];__sq.note=true});await avance(pg,40);if(o.pieds)o.pieds[i]=await pg.evaluate(()=>{const P=__sq.pieds.pop();__sq.note=false;if(!P)return null;const f=document.getElementById('cineC'),r=(f&&f.offsetParent!==null&&f.width>1?f:document.getElementById('c')).getBoundingClientRect();return[(P[0]-r.left)/r.width,(P[1]-r.top)/r.height,P[2]/r.width]});out[i]=octets(await pg.evaluate(PHOTO,T_(o)));await peint(false);t=i}
   await cx.close();return out}
-/* les sorts : la page de tools/timings, qui sait lancer chacun d'eux et jouer sans faute. t : secondes depuis le premier coup */
+/* les sorts : la page de tools/timings, qui sait lancer chacun d'eux et jouer sans faute. t : secondes depuis le premier coup.
+   Une page neuve par sort : même Veilleur, même décor, même heure et même tirage, qu'il soit joué seul ou avec les autres. Dans une page commune, un sort héritait des précédents :
+   rejoué seul, il donnait une autre image, et un changement vu au premier passage pouvait se perdre au second */
 async function sorts(b,ch,defs,errs,o={}){const {chapitre}=require('../tools/timings/page_chapitre'),{espion}=require('./squelette-page'),d=path.join(SORTIE,'page');fs.mkdirSync(d,{recursive:true});
-  const f=path.join(d,ch+'.html');fs.writeFileSync(f,chapitre(ch));const cx=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:o.dpr||1});await cx.addInitScript('window.__graine='+espion+';{const f=Math.random;__graine();}');
-  const pg=await cx.newPage(),out={};pg.on('pageerror',e=>errs.push(`${ch} sorts : ${e.message}`));await pg.goto('file://'+f);await pg.waitForFunction(()=>window.__M);await pg.evaluate(()=>{__sq.peindre=true});
-  for(const [sc,def] of defs){out[sc]={};const r=await pg.evaluate(([id,dk,T,L,H,q,P,js])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
+  const f=path.join(d,ch+'.html');fs.writeFileSync(f,chapitre(ch));const out={},file=defs.slice();for(const [sc] of defs)out[sc]={};
+  await Promise.all(Array.from({length:3},async()=>{for(let x;x=file.shift();){const [sc,def]=x,cx=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:o.dpr||1});await cx.addInitScript('window.__graine='+espion+';{const f=Math.random;__graine();}');
+    const pg=await cx.newPage();pg.on('pageerror',e=>errs.push(`${ch} ${sc} : ${e.message}`));await pg.goto('file://'+f);await pg.waitForFunction(()=>window.__M);await pg.evaluate(()=>{__sq.peindre=true});
+    const r=await pg.evaluate(([id,dk,T,L,H,q,P,js])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
       let tenu=false;A.neuf(s[1],dk);A.vie();A.lance(s);if(js)__dedans(js);const G={tap:[.1,-.02],tenir:[.3,.04],lacher:[.3,-.12],bond:[.45,-.13]};let t1=null;
       for(let i=0;i<60*30&&Object.keys(O).length<T.length;i++){A.vie();const C=A.coups(),t=A.t();if(t1==null&&C.length)t1=Math.min(...C.map(c=>c.s));
         let v=false;for(const h of C){const g=G[h.g];if(g&&!h.fini&&t>=h.s-g[0]&&t<(h.g==='tap'||h.g==='bond'?h.s:h.e)+g[1]){v=true;break}}if(v&&!tenu){A.bas();tenu=true}else if(!v&&tenu){A.haut();tenu=false}
         __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,A.cv()])}}
       if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans]);
-    if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t])out[sc][t]=octets(r[t]);else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`)}
-  await cx.close();return out}
+    if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t])out[sc][t]=octets(r[t]);else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`);
+    await cx.close()}}));return out}
 
 /* ---------- comparer ---------- */
 /* dans la page : blocs qui bougent (moyenne et détail de chaque bloc), le plus gros groupe d'un seul tenant, et l'image de l'écart */
