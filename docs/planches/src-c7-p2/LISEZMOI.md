@@ -39,13 +39,16 @@ Esprit blanc : la même hallebarde, première rage (`ARM.esprit` ; `la` : où re
 Cape ouverte : trois lés manquent dans l'étoffe simulée (`DI`, `DJ`, `reste`, manteau.js), les deux pans vivent chacun de leur côté.
 
 ## Taille et nouveaux sorts (Kevin, 26 déc. 2026)
-Taille : « entre le haut et le bas qui pivote mal ». Le bassin prend 42 % de l'inclinaison, un peu avant le buste ; le dos courbe le reste (`taille`, manteau.js, aussi pour l'esprit blanc) ; les tassettes suivent les cuisses.
+Taille : « entre le haut et le bas qui pivote mal ». Le bassin prend 34 % de l'inclinaison (`taille`, manteau.js), le ventre plie le reste sur une vraie hauteur (`US.VE`, `US.g`, `US.G`), jamais sur la ligne de la ceinture. Le haut du tabard est une étoffe plissée qui passe sur la ceinture (`US.tabard`, kit2.js) ; le pan du bas part du même angle et change de largeur sans saut. `ec` arrondit le dos, négatif vers l'avant.
 
-Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance », « avec 2 actions par sort au moins ». À JUGER, un seul refait :
-- **La cloche de lumière** (`clocheS`, temps dans `CL_`) : il plante la hallebarde, les vraies dalles se soulèvent en vague (`dalles`) : sauter. Il brandit, la grande cloche branle (`ba`), quatre bandeaux en tombent et forment une cloche de lumière autour du dôme (`anneaux`) : tenir, relâcher quand la boule est pleine.
-- Raté : les deux gestes sont manqués (`rate.avant`, `F.mals`), la vague nous renverse, puis le dôme se brise. `sec` : secousses propres au sort.
+Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance », « avec 2 actions par sort au moins ». Les quatre sont dessinés, À JUGER. Temps comptés depuis le début du sort (une seconde de plus dans la scène) :
+| Sort | Table | Déroulé et gestes |
+|---|---|---|
+| Cloche de lumière | `CL_` | il plante la hallebarde, les dalles se soulèvent en houle : sauter (1,8). Silence, il frappe la grande cloche (2,8), une cloche de son descend autour du dôme : tenir (3,42), relâcher (5) |
+| Chaîne | `CH` | il fauche au ras du sol : sauter (1,2). La chaîne arrache un pan de balustrade (1,74), il le fait tourner derrière lui et l'abat : bloquer (2,78). Le trou reste (`reste`) |
+| Éclats | `EC` | trois tailles, trois éclats portés chacun par un Veilleur d'avant : bloquer (1,2 ; 1,85 ; 2,5). Les éclats plantés se rallument, les trois se lèvent (3,02) et tournent autour du dôme : tenir (4,02), relâcher (5,3) |
+| Rayon | `RY` | il ouvre la lanterne de sa ceinture, le sommet s'éteint, la lumière coule sur le dôme : tenir (1,42 à 2,62). Il fend le sol, une lame de lumière court au ras des dalles : sauter (3,92) |
 
-Proposés, pas dessinés :
-- La chaîne : il la fauche au ras du sol (sauter), puis la ramène d'un coup de reins avec un pan de balustrade au bout (bloquer).
-- Les éclats : il brise sa propre lumière sur le fer, trois éclats partent, chacun avec la silhouette d'un Veilleur d'avant (bloquer trois fois), puis ils se rallument derrière nous et reviennent vers lui en nous traversant (tenir, relâcher).
-- Le rayon : il ouvre la lanterne à sa ceinture, le rayon passe sur le dôme (tenir, relâcher), puis il fauche le sol de la hallebarde (sauter).
+Outils d'un sort : `cam(u)` ([zoom, X, Y]), `vent(u)` (drapeaux et nuages), `ba(u)` (grande cloche), `sec` (secousses), `reste(c,u)` (dégât du décor qui ne revient pas), `apres` (attente avant le contre), `rate.avant` (les deux gestes sont ratés), `rate.tombe` (le sort retombe entre le dôme brisé et le choc). `son()` : ruban de lumière qui vibre, commun à la cloche et au rayon. `F.nuC` : son corps seul, pour son ombre au mur. `EA.points().ceint` : la lanterne de sa ceinture.
+Dans un combo, la boule relâchée se dissout (`X.court`), seul le dernier sort est renvoyé.
+Le contre d'un sort tenu part de la lanterne levée : première clé de `contre.H`, sinon elle retombe d'un coup.

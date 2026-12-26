@@ -20,7 +20,7 @@ function poingO(c,F,G,t,h,amb){const v=t<h?Math.pow(w(t,h-.24,h),1.6):1-sm(w(t,h
 function chaineE(c,G,t,h){const u=t-h,b=u<-.2?0:u<.3?Math.pow(w(u,-.2,.13),.85):1-sm(w(u,.3,.8));if(b<=.02)return;const q=corpsE(G,t),M=q.main2,x0=M[0]-60,X=lp(x0,-160,b),P=[],n=44,sy=GY+1;for(let i=0;i<=n;i++){const v=i/n;if(v<.2){const p=bz([M,[M[0]-16,M[1]+(sy-M[1])*.6],[x0+6,sy-8],[lp(x0,X,.14)-8,sy]],v/.2);P.push([p[0],p[1]])}else{const k=(v-.2)/.8,x=lp(lp(x0,X,.14)-8,X,k);P.push([x,sy-Math.max(0,Sn(k*15-u*24))*13*(.35+.65*k)*(1-sm(w(u,.3,.7)))])}}
  fil(c,P,13,.4,GY);/* l'ombre court sur les maillons */bande(c,v=>{const p=surP(P,v);return[p[0],p[1]-5+4*Sn(v*30-t*20)]},0,1,9,OB.slice(1),.75,40);const x=P[n][0];if(u<.2)for(let i=0;i<5;i++){const d=u+.15-i*.055;if(d>0&&d<.3)traits(c,[lp(PX-60,-160,cl(w(-.15+i*.055,-.2,.13))),GY+2],d*1.4,8,250,241+i,-.6,1.5,[OB[3],OB[4]],700)}}
 /* l'ombre déferle : elle sort de la dalle devant lui et passe par-dessus le dôme. t0 : elle touche, t1 : elle cesse */
-const nappeO=(c,t,t0,t1,k,dev)=>{const S=[PX-74,GY-8],u=t-t0+RY.part+FL.D[0];if(u>RY.part&&t<t1+1.2){nappe(c,S,u,t1-t0+RY.part+FL.D[0]-.18,k,dev,OB.slice(1))}};
+const nappeO=(c,t,t0,t1,k,dev)=>{const S=[PX-74,GY-8],u=t-t0+RY.part+FL.D[0];if(u>RY.part&&t<t1+1.2){nappeM(c,S,u,t1-t0+RY.part+FL.D[0]-.18,k,dev,OB.slice(1))}};
 /* de la lame plantée jusqu'à nous, la dalle noircit */
 const fissO=(c,x0,t,h,t1)=>{const k=w(t,h,h+.36),al=1-sm(w(t,t1,t1+.7));if(k<=0||al<=0)return;c.save();c.globalAlpha*=al;for(let j=0;j<5;j++)bande(c,v=>[lp(x0,PX-80,v)+7*Sn(v*9+j),GY-8+12*v+(j-2)*5*Sn(PI*v)+2*Sn(v*17+j*2)],0,k,11-Math.abs(j-2)*2,OB.slice(0,3),.95,22);c.restore()};
 /* il hurle : pas un mot, un souffle qui part de lui */
