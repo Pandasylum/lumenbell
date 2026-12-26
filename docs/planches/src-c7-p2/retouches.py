@@ -28,6 +28,7 @@ def courbe(s):  # une lisière simulée a plus de quatre points : on la suit tel
     return un(s,"const bz=(r,k)=>{","const bz=(r,k)=>{if(r.length>4){const f=Math.max(0,Math.min(.99999,k))*(r.length-1),i=Math.floor(f),u=f-i;return[r[i][0]+(r[i+1][0]-r[i][0])*u,r[i][1]+(r[i+1][1]-r[i][1])*u]}")
 def sommet(s):  # les drapeaux : l'emblème suit la même ondulation que l'étoffe
     s=un(s,"const oriflamme=(c,x,y,w,h,t,ph,v)=>{const N=16,","const oriflamme=(c,x,y,w,h,t,ph,v)=>{const N=28,");s=un(s,"poly(c,L,T('ivoire',v-.12));embleme","poly(c,L,T('ivoire',v+Math.cos(t*1.250+ph-3.4)*.16));embleme")  # l'ombre glisse sans marches, jusqu'aux pointes
+    s=un(s,"X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16","vt=SL.vent||[0,0],T0=t;t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0])*u*u+u*u*(16-62*vt[0])")  # le souffle d'un coup les couche
     return un(s,"embleme(c,X(.42,0),y+h*.42,w/22,.62);","{const k=w/22;K6.tisse(c,(a,b)=>{const u=.42+b*k/h;return[X(u,a*k*2/w),y+h*u,Math.cos(t*1.25+ph-u*3.4)*.3*u]},1.8*k);/* les plis passent sur l'emblème comme sur l'étoffe */for(const [a,b,o] of [[-.62,-.2,.13],[.2,.52,.1]]){const A=[],Z=[];for(let i=0;i<=14;i++){const u=i/14,d=.12*Math.sin(t*1.25+ph-u*3.4);A.push([X(u,a+d*u),y+h*u]);Z.push([X(u,b+d*u-.1*u),y+h*u])}poly(c,A.concat(Z.reverse()),`rgba(40,40,84,${o})`)}}")
 def chaines(s):  # la même chaîne partout où il est
     i=s.index('function premier(c,x,y,t,o){');h,b=s[:i],s[i:]
@@ -35,13 +36,13 @@ def chaines(s):  # la même chaîne partout où il est
         assert b.count(a)==1,(b.count(a),a);b=b.replace(a,'filB(c,'+a[9:])
     j=h.rindex('/* ---------- le corps');return h[:j]+"Object.assign(K6.R,{fer7:['#0c0d1f','#1c1f3b','#343956','#565c78','#868ba0','#bfc2cb','#efeee9']});\n"+FIL+TISSE+h[j:]+b
 def dos(s):  # o.ec : le dos plie, du bassin (0) aux épaules ; la tête, les bras et le manteau suivent
-    s=un(s,"const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};","const ec=o.ec||0,EP=68,V=(X,Y)=>{if(!ec||Y>=0)return[bx+X*ca-Y*sa,by+X*sa+Y*ca];const h=Math.min(EP,-Y),q=A+ec*h/EP/2,z=A+ec*h/EP,r=-Y-h;return[bx+h*Math.sin(q)+r*Math.sin(z)+X*Math.cos(z),by-h*Math.cos(q)-r*Math.cos(z)+X*Math.sin(z)]},repB=(f,Y)=>{const h=Math.min(EP,-(Y||0)),p=V(0,-h);c.save();c.translate(p[0],p[1]);c.rotate(A+ec*h/EP);c.translate((o.tw||0)*.28*h/EP,h);f();c.restore()};")
+    s=un(s,"const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};","const ec=o.ec||0,V=(X,Y)=>{if(!ec||Y>=0)return[bx+X*ca-Y*sa,by+X*sa+Y*ca];const h=-Y,q=A+ec*US.G(h)/h,z=A+ec*US.g(h);return[bx+h*Math.sin(q)+X*Math.cos(z),by-h*Math.cos(q)+X*Math.sin(z)]},repB=(f,Y)=>{const h=-(Y||0),p=V(0,-h);c.save();c.translate(p[0],p[1]);c.rotate(A+ec*US.g(h));c.translate((o.tw||0)*.28*US.g(h),h);f();c.restore()};")
     # les tassettes pendent à la ceinture : chacune se lève avec sa cuisse
     s=un(s,"/* tassettes */piece(c,'M8 0","/* tassettes */const TS=(h,k,X,Y,g)=>{const r=Math.max(-.25,Math.min(.95,(Math.atan2(h[0]-k[0],k[1]-h[1])-A)*.55));c.save();c.translate(X,Y);c.rotate(r);c.translate(-X,-Y);g();c.restore()};TS(hp,kp,19,-2,()=>{piece(c,'M8 0")
     s=un(s,"[31,22]],1.500,.5,'or7');piece(c,'M-24 0","[31,22]],1.500,.5,'or7')});TS(hl,kl,-18,1,()=>{piece(c,'M-24 0")
     s=un(s,"[-15,22]],1.500,.6,'or7');","[-15,22]],1.500,.6,'or7')});")
-    s=un(s,"pose(c,Q.buste);\n","if(!ec)pose(c,Q.buste);});if(ec)for(let j=0;j<27;j++){const Y=5-3.5*j;repB(()=>{c.beginPath();c.rect(-60,Y-5,120,j?6.5:40);c.clip();pose(c,Q.buste)},Math.min(0,Y-1.75))}repB(()=>{\n")
-    s=un(s,"pose(c,Q.cein);\n","pose(c,Q.cein)});repB(()=>{\n")
+    s=un(s,"pose(c,Q.buste);\n","if(!ec)pose(c,Q.buste);});if(ec){for(let j=0;j<37;j++){const Y=4-1.28*j;repB(()=>{c.beginPath();c.rect(-60,j<36?Y-2.6:-140,120,j?j<36?4:Y+140.8:40);c.clip();pose(c,Q.buste)},Math.min(0,Y-.9))}}repB(()=>{\n")
+    s=un(s,"pose(c,Q.cein);\n","c.rotate(ec*.24);pose(c,Q.cein)});US.tabard(c,V,ec,o.tw||0,plis,galon);repB(()=>{\n")
     s=un(s,"{r:o.cr||'ivoire',w:2.200})});","{r:o.cr||'ivoire',w:2.200})},-64);")
     s=un(s,"c.fillRect(X-1.400,Y-1.600,1.100,1.100)}});","c.fillRect(X-1.400,Y-1.600,1.100,1.100)}},-56);")
     s=un(s,"-A*.75-.06*lv","-(A+ec)*.75-.06*lv")
@@ -114,7 +115,7 @@ def salle(s):  # le décor fixe est peint une fois, en deux calques (SL.cuire) :
     # quand la caméra voyage (SL.voyage), chaque point glisse selon sa distance : la lune à peine, les poteaux du fond un peu, le sol rangée par rangée, le sceau reste le repère
     s=un(s,"const pj=(X,h,Z)=>{const s=DC/(DC-Z);return[VX+(X-VX)*s,","let VOY=0;const SCEAU=.932,glisse=s=>VOY*(1-s/SCEAU);\nconst pj=(X,h,Z)=>{const s=DC/(DC-Z);return[VX+(X-VX)*s+glisse(s),")
     s=un(s,"return[px+Math.cos(a)*rx*k,py+Math.sin(a)*ry*k+(d||0)]}","const y=py+Math.sin(a)*ry*k;return[px+Math.cos(a)*rx*k+glisse((y-HY)/132),y+(d||0)]}")
-    s=un(s,"fond(c,t,s,o){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680);c.save();","fond(c,t,s,o){if(SL.C&&!SL.cuit){c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();c.drawImage(SL.C0,-AI+glisse(0),-140,1300,680);plans(c);voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}if(SL.cuit!==2){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680)}c.save();")
+    s=un(s,"fond(c,t,s,o){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680);c.save();","fond(c,t,s,o){if(SL.C&&!SL.cuit){c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();c.drawImage(SL.C0,-AI+glisse(0),-140,1300,680);{const v=SL.vent?SL.vent[0]:0;/* le souffle chasse les nuages */if(v>.02){const k=SL.C0.width/1300;for(let y=322;y<430;y+=3){const u=cl((y-322)/40),d=-44*v*u*u*(3-2*u);c.drawImage(SL.C0,0,(y+140)*k,SL.C0.width,3*k,-AI+glisse(0)+d,y,1300,3.4)}}}plans(c);voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}if(SL.cuit!==2){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680)}c.save();")
     s=un(s,"/* parallaxe : le lointain suit un peu la caméra */c.save();","if(SL.cuit!==2){c.save();")
     s=un(s,"lune(c,t,s);c.restore();met(c,Q.sol);const r0","lune(c,t,s);c.restore()}if(SL.cuit===1){c.restore();return}met(c,Q.sol);const r0")
     s=un(s,"met(c,Q.bati);voiles(c,t);","met(c,Q.bati);if(!SL.cuit)voiles(c,t);")

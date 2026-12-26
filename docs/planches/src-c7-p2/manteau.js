@@ -21,11 +21,12 @@ function bake(F){const HZ_=60,n=Math.ceil((F.len+.1)*HZ_),brut=[];for(let i=0;i<
  return{HZ:HZ_,n,R}}
 const lire=(b,t)=>{const f=cl(t*b.HZ/b.n)*b.n,i=Math.min(b.n-1,Math.floor(f)),k=f-i,a=b.R[i],z=b.R[i+1];return{x:lp(a.x,z.x,k),z:lp(a.z,z.z,k),by:lp(a.by,z.by,k)}};
 /* le buste ne pivote pas d'un bloc sur les jambes : le bassin n'en prend qu'une part, un peu en avance (av), et la taille courbe le reste jusqu'aux épaules → [bassin, courbure] */
-const taille=(a,av)=>{const h=.42*av;return[h,1.1*(a-h)]};US.taille=taille;
+const taille=(a,av)=>{const h=.34*av;return[h,1.08*(a-h)]};US.taille=taille;
+/* il plie au ventre, pas aux épaules : g(h) part de l'angle pris à la hauteur h, G(h) sa somme depuis le bassin */US.VE=42;US.g=h=>sm(h/US.VE);US.G=h=>{const u=Math.min(1,h/US.VE);return US.VE*(u*u*u-u*u*u*u/2)+Math.max(0,h-US.VE)};
 /* la pose complète à l'instant t : bassin (monde), buste, pieds dans son repère, mains */
 function pose(F,t){const g=lire(F.b,t),A=pied(F.L[0],t),Z=pied(F.L[1],t),q=F.q(t),k=q.siege,bx=lp(3+q.bx,q.sx,k),by=lp(g.by+q.by,q.sy-sol(F.L[0][0],F.L[0][1]),k),TL=taille(q.a,F.q(Math.min(F.len,t+.07)).a),a=lp(-.1,-.03,k)+TL[0];q.ec=(q.ec||0)+TL[1];
  const O=ecran([g.x,0,g.z]),s=O[2]*U,loc=f=>{const p=ecran([f.x,f.h,f.z]),o=tour(f.th);return[(p[0]-O[0])/s+o[0],(p[1]-O[1])/s+o[1],f.th]};
- return{t,q,g,O,s,bx,by,a,S:k,pl:loc(A),pp:loc(Z),V:(x,y,z)=>{const e=q.ec||0,h=Math.min(68,Math.max(0,-y)),r=-y-h,m=a+e*h/136,n=a+e*h/68;return[g.x+bx+h*Math.sin(m)+r*Math.sin(n)+x*Math.cos(n),-(by-h*Math.cos(m)-r*Math.cos(n)+x*Math.sin(n)),g.z+(z||0)]}}}
+ return{t,q,g,O,s,bx,by,a,S:k,pl:loc(A),pp:loc(Z),V:(x,y,z)=>{const e=q.ec||0,h=Math.max(0,-y),r=-y-h,m=h?a+e*US.G(h)/h:a,n=a+e*US.g(h);return[g.x+bx+h*Math.sin(m)+r*Math.sin(n)+x*Math.cos(n),-(by-h*Math.cos(m)-r*Math.cos(n)+x*Math.sin(n)),g.z+(z||0)]}}}
 /* ---------- le manteau ---------- NB brins, NN points par brin, de l'épaule loin, par le dos, à l'épaule près */
 const NB=21,NN=22,DT=1/120;
 const col=v=>{const a=lp(-2.75,1.05,v);/* tour des épaules, vu de dessus */const x=8+24*Math.cos(a*.5-.05)*(1-.55*Math.abs(a/2.75)**3),z=lp(-23,19,Math.pow(v,.9));return[lp(lp(-15,x,sm(v*2.2)),15,sm((v-.72)/.28)),-66-4*Math.sin(Math.PI*v),z+3*v*v]};
@@ -38,13 +39,14 @@ function tisse(F){const pts=NB*NN,X=new Float64Array(pts*3),P=new Float64Array(p
  /* la chaîne monte les marches de l'estrade en pente douce : sur une arête vive, un maillon saute d'une marche à l'autre */const pente=(x,z)=>{const d=Math.hypot(x-EST[0],z-EST[1])*U;return(14*(1-sm((d-108)/26))+14*(1-sm((d-146)/26)))/U};
  /* le tabard : deux lisières de longueur fixe. Chacune part de la ceinture, tend jusqu'à son genou si le genou pousse, puis pend. p1, v1 : l'angle du haut ; p2, v2 : celui du bas ; zéro, droit vers le sol, plus vers l'avant */const NP=25,LT=78,tb=[0,1].map(()=>({p1:0,v1:0,p2:0,v2:0}));let neuf=1,vx0=0,ax_=0,gx0=null;
  const tabard=p=>{const gx=p.g.x;{const v=gx0==null?0:(gx-gx0)/DT;ax_+=((v-vx0)/DT-ax_)*.08;vx0=v;gx0=gx}
-  const S=tb.map((B,e)=>{const A=e?p.V(12,3,0):p.V(-17,2,0),a=[A[0]-gx,-A[1]],h=[p.bx+(e?11:-8),p.by+6],an=PR.chev(e?p.pp:p.pl),k=PR.genou(h,an),l=Math.hypot(k[0]-h[0],k[1]-h[1])||1,nx=-(k[1]-h[1])/l,ny=(k[0]-h[0])/l,R=e?lp(-5,9,cl(-ny*1.25)):lp(8,10,cl(-ny)),K=[k[0]+nx*R,k[1]+ny*R];
+  const S=tb.map((B,e)=>{const A=e?p.V(12,3,0):p.V(-17,2,0),a0=[A[0]-gx,-A[1]],/* l'étoffe sort de la ceinture dans l'axe du ventre, puis tourne sur la cuisse */a=[a0[0]-5*Math.sin(p.a),a0[1]+5*Math.cos(p.a)],h=[p.bx+(e?11:-8),p.by+6],an=PR.chev(e?p.pp:p.pl),k=PR.genou(h,an),l=Math.hypot(k[0]-h[0],k[1]-h[1])||1,nx=-(k[1]-h[1])/l,ny=(k[0]-h[0])/l,R=e?lp(-5,9,cl(-ny*1.25)):lp(8,10,cl(-ny)),K=[k[0]+nx*R,k[1]+ny*R];
    const d=Math.min(LT-8,Math.max(30,Math.hypot(K[0]-a[0],K[1]-a[1]))),q1=Math.atan2(a[0]-K[0],K[1]-a[1]),/* le devant du tibia */q2=Math.atan2(k[0]-an[0],an[1]-k[1])-(e?.12:.04);
-   /* un pendule lourd, retenu par la jambe : elle le pousse, elle ne le tire jamais */const pend=(f,v,w2,am,mi,sx)=>{let V=v+(-w2*Math.sin(f)+sx*Math.cos(f)-am*v)*DT,F_=f+V*DT;if(F_<mi){const g=(mi-F_)*.22;F_+=g;V=Math.max(V,Math.min(5,g/DT*.35))}return[F_,V]};
+   /* un pendule lourd, retenu par la jambe : elle le pousse, elle ne le tire jamais */const pend=(f,v,w2,am,mi,sx)=>{let V=v+(-w2*Math.sin(f)+sx*Math.cos(f)-am*v)*DT,F_=f+V*DT;if(F_<mi){const g=(mi-F_)*.14;F_+=g;V=Math.max(V,Math.min(4,g/DT*.35))}return[F_,V]};
    if(neuf){B.p1=q1;B.p2=Math.max(0,q2)}[B.p1,B.v1]=pend(B.p1,B.v1,24,6.5,q1,-Math.max(-2.5,Math.min(2.5,ax_/90))*-1);[B.p2,B.v2]=pend(B.p2,B.v2,34,6,Math.max(-.5,Math.min(q2,B.p1)),-B.v1*.9);B.p1=Math.min(B.p1,Math.max(q1,1.1));
-   return{a,d,B}});neuf=0;
-  const trace=()=>S.map(({a,d,B})=>{const P=[a.slice()],ds=LT/(NP-1);let x=a[0],y=a[1];for(let i=1;i<NP;i++){const s=(i-.5)*ds,f=lp(B.p1,B.p2,sm((s-d+11)/22));x-=Math.sin(f)*ds;y+=Math.cos(f)*ds;P.push([x,y])}return P});
-  /* les deux bords tiennent à la même étoffe : ni croisés, ni écartelés */let P=trace();for(let n=0;n<3;n++){const ecart=j=>{const l=P[1][j][0]-P[0][j][0];return l<23?23-l:l>33?33-l:0},m=Math.round(Math.min(S[0].d,LT-10)/LT*(NP-1)),a=ecart(m),b=S[0].B.p1>1.2?0:ecart(NP-1),k=v=>Math.max(-.05,Math.min(.05,v));if(!a&&!b)break;if(S[0].B.p1<1.2){S[0].B.p1+=k(a/55*.12);if(a<0)S[1].B.p1-=k(a/55*.12)}const r=Math.max(16,LT-S[0].d);S[0].B.p2+=k(b/r*.12);if(b<0)S[1].B.p2-=k(b/r*.12);P=trace()}
+   return{a:a0,d,B}});neuf=0;
+  const trace=()=>S.map(({a,d,B})=>{const P=[a.slice()],ds=LT/(NP-1);let x=a[0],y=a[1];for(let i=1;i<NP;i++){const s=(i-.5)*ds,f=lp(p.a,lp(B.p1,B.p2,sm((s-d+11)/22)),sm(s/13));x-=Math.sin(f)*ds;y+=Math.cos(f)*ds;P.push([x,y])}return P});
+  /* les deux bords tiennent à la même étoffe : sa largeur ne change jamais d'un coup, assis il la pose à plat sur ses deux cuisses */{const [A,Z]=S,q=1-sm(p.S*3),tire=(v,a,b)=>Math.max(-.03,Math.min(.03,(v<a?a-v:v>b?b-v:0)*.12))*q,l=29*Math.cos(A.B.p1),d=A.d,e=tire(A.B.p1-Z.B.p1,(23-l)/d,(36-l)/d);A.B.p1+=e*.4;Z.B.p1-=e*.6;const r=Math.max(18,LT-d),m=(P=>{const n=NP-1,f=A.B.p2;return(P[1][n][0]-P[0][n][0])*Math.cos(f)+(P[1][n][1]-P[0][n][1])*Math.sin(f)})(trace()),k=Math.max(-.03,Math.min(.03,(m<25?25-m:m>37?37-m:0)/r*.12))*q;A.B.p2+=k*.5;Z.B.p2-=k*.5}
+  const P=trace();
   return Float32Array.from(P.flatMap(L=>L.flat()))};
  const PRE=4,n=Math.round((F.len+PRE)/DT),FR=30,out=[],G=760;
  for(let s=0;s<=n;s++){const t=s*DT-PRE;p=ancre(Math.max(0,t));const pan=tabard(p);const ouvert=fendu(F,Math.max(0,t)),siege=p.S>.02,ouvre=sm(w(t,F.debout-.4,F.debout+2.4)),hx=p.V(0,0,0),dais=28/U,air=F.lourd?.984:.9972,vm=F.lourd?1.9:4,vh=F.lourd?.4:4;/* au combat, ses gestes sont vifs : l'étoffe reste lourde, elle ne s'envole pas et ne se met pas en boule */
