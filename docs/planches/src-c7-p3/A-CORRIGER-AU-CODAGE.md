@@ -18,3 +18,5 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 - Alléger le dessin : 50 à 150 ms par image sans carte graphique, jamais mesuré sur un vrai PC ni sur le téléphone. `rang` garde déjà une image de chaque esprit au rayon ultime.
 - Accroupi, l'arrière de la cape fait une marche plate.
 - Dragon : sa paume se perd devant son aile quand il pousse.
+- Débris à la DA du jeu, surtout à la fin : morceaux de la jauge et éclats du rayon ultime, attaque 8 (Kevin, 27 déc., « peu adapter à la DA »).
+- Fils qui sortent de l'œil de l'Umbryn : mal intégrés, « ça fait pas très propre » (Kevin, 27 déc.). Racine dans la chair, ombre au départ, épaisseur qui diminue ; aucun trait posé dessus.
