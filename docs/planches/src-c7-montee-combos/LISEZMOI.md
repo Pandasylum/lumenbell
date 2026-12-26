@@ -37,3 +37,4 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 - `chute` travaille dans le repère du géant : ses pieds sont à y = 0, pas à `ZV`.
 - L'esprit a un geste par salle (`cles`, build.py) : II il bondit et abat la hache, III la faux monte du sol, IV la lame descend, V l'ancre accroche et arrache. Le choc reste au même instant.
 - V, le Désenchaîné : son dos s'ouvre seul (`dosO`, crochet de build.py sur GT) ; en Difficile l'épaule cède ensuite. Toutes les pierres viennent de `dalleV`, la pierre de sa salle (`pierre5`).
+- Le saut est celui de tout le jeu (78 de haut) dans chaque salle : c'est l'obstacle qui se règle, jamais `hs`.
