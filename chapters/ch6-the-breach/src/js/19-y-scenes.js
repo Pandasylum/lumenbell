@@ -2,13 +2,13 @@
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
 const SCENES_F=(()=>{const S6={coudeB,RS,morceau,restes6,PORTE_L,GARDIENS_F,LUMIERES_F,R1:P2.R1,BRAS_F,bloc,CHAINES_F,VI:P3.restes.verre,JO:P3.restes.jour,BRECHE_J,decorCasse_,entaille,LAMPE_B,USURE_ROI,USURE_M,gerbe3,carcasse:VD.carcasse,vieDe,piste,NR,MR,surLuiF,feuSol,FACE6};
 K6.R.poudre=['#0d0916','#241b36','#443859','#6f6085','#a08fb4','#d2c3dd','#f6edf8'];
-const M6=(()=>{const {T,TAU,cl,rn}=K6,
+const M6=(()=>{const {T,cl}=K6,
  PI=Math.PI,
  H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},
  ez=u=>{u=cl(u);return u*u*(3-2*u)},
  S01=(t,a,d)=>cl((t-a)/d);
 const jour=()=>.52;
-const {nuage}=LB.voiles((v,a)=>T('poudre',v,a),K6.cale);
+const nuage=LB.voiles((v,a)=>T('poudre',v,a),K6.cale).nuage;
 function grains(c,P,v,a){c.fillStyle=T('poudre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
 function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.6),R=l*.24+h*.15,n=Math.round((o.n?o.n+6:22)*Math.max(1,Math.min(2.6,R/17))),B=[],G=[],v=(o.v==null?jour(x):o.v),vx=o.vx||0;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+3),w=H2(i,seed+5),s=(a+w-1),q=cl(u*1.25-b*.16);if(q<=0)continue;const m=1-s*s,r=Math.min(R,15+R*.18)*(.3+.95*b*b)*Math.sin(PI*Math.min(1,.2+q*.8))*(.55+.45*m);if(r<1)continue;
     B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r])}
@@ -24,7 +24,7 @@ const noirceur=(c,n,H,col)=>{if(n<.01)return;const M=LB.plein.m(c),z=Math.hypot(
   c.save();LB.plein.raw(c);c.globalAlpha=n;c.drawImage(A,0,0);c.restore()};
 const ondeCendre=(c,x,y,d,k,seed,dv)=>{if(d<0||d>1.8)return;const bas=[0,7,2,9,4,8];for(let i=0;i<6;i++)for(const s of [-1,1]){const j=(i+(s>0?3:0))%6;if(dv)CD.bouffee(c,x+s*(70+i*104),y+13+bas[j],d-i*.075,86,17*k*(1-i*.09),seed+40+i*2+(s>0?1:0),{dur:.95,n:9,vx:s*120});else CD.bouffee(c,x+s*(46+i*92),y-20+bas[j],d-i*.065,100,64*k*(1-i*.1),seed+i*2+(s>0?1:0),{dur:1.1,n:17,vx:s*110})}
   if(!dv)for(let i=0;i<2;i++)LB.fx.onde(c,x,y,60+760*(1-Math.pow(1-cl((d-i*.09)/.7),2)),10+50*cl((d-i*.09)/.7),cl((d-i*.09)/.7),12-4*i,['#6a4aa0','#eadcff'],i*2)};
-const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{const r=g+.07*Math.sin(t*.7+i*2.1),w=.09+.05*(i%3),L=l*(.72+.28*Math.sin(t*1.3+i*1.7)),g0=c.createRadialGradient(x,y,L*.05,x,y,L);g0.addColorStop(0,'rgba(232,212,255,'+a*.3+')');g0.addColorStop(.3,'rgba(196,158,255,'+a*.15+')');g0.addColorStop(.7,'rgba(166,116,252,'+a*.04+')');g0.addColorStop(1,'rgba(150,96,250,0)');c.fillStyle=g0;for(const k of [1,.78,.57,.37,.18]){c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(r-w*k)*L,y+Math.sin(r-w*k)*L);c.lineTo(x+Math.cos(r+w*k)*L,y+Math.sin(r+w*k)*L);c.fill()}});
+const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{for(let k=0;k<4;k++){const s=H2(i,k+31),r=g+(k?(s-.5)*.62:0)+(.05+.04*s)*Math.sin(t*(.35+.4*s)+i*2.1+k),w=k?.05+.09*H2(i,k+37):.21,L=l*(k?.5+.7*H2(i,k+41):1)*(.82+.18*Math.sin(t*(.8+s)+i*1.7+k*2));K6.faisceau(c,x,y,r,L,L*w*.12,L*w,a*(k?.62*(.5+.5*Math.sin(t*(.9+s)+k*2.4+i))+.14:.5),k%2?'232,212,255':'184,142,255')}});
 return{LC,H2,ez,S01,nuage,grains,bouffee,contreJour,devantObjectif,noirceur,onde:ondeCendre,rayons}})();
 const P6=(()=>{const {T,TAU,cl,lp,rn,poly,ligne,brise,lueur,tent,eclat}=K6,
  {H2,ez,S01,grains,contreJour,onde}=M6,
@@ -386,7 +386,7 @@ const entailles=(Z,B)=>{const M=new Map(),L=[...Z.map((e,i)=>[e,i+20]),...B.map(
  br=(...L)=>L.flatMap(S=>S.bris||[]),
  USES={doyen:()=>entailles([],S6.LUMIERES_F().bris),roi1:()=>entailles(br(...S6.R1()),[]),roi1B:()=>entailles([...br(...S6.R1()),...S6.LAMPE_B],[]),roi2:()=>entailles([...br(...S6.R1()),...S6.LAMPE_B,...br(S6.BRAS_F({bloc:S6.bloc}))],S6.CHAINES_F().bris),selle:()=>entailles(S6.USURE_ROI().bris,[]),terre:()=>entailles(br(S6.USURE_ROI(),S6.VI()),[]),mons:()=>entailles(br(S6.USURE_ROI(),S6.USURE_M(),S6.VI()),[]),mons2:()=>entailles(br(S6.USURE_ROI(),S6.USURE_M(),S6.VI(),S6.JO()),S6.BRECHE_J().bris)},
  US={};
-const use=(c,n,f)=>{const F=US[n]||(US[n]=USES[n]()),own=Object.prototype.hasOwnProperty.call(c,'drawImage'),o=c.drawImage;c.drawImage=function(L,...z){return o.call(this,z.length===4?F(L):L,...z)};try{DY.use(F,()=>f(c))}finally{if(own)c.drawImage=o;else delete c.drawImage}};
+const use=(c,n,f)=>{const F=US[n]||(US[n]=USES[n]()),own=Object.prototype.hasOwnProperty.call(c,'drawImage'),o=c.drawImage;c.drawImage=function(L,...z){return o.call(this,z.length===4?F(L):L,...z)};const n0=c.entier6;c.entier6=1;try{DY.use(F,()=>f(c))}finally{c.entier6=n0;if(own)c.drawImage=o;else delete c.drawImage}};
 const posesAuSol=(c,a,b)=>{for(const [x,w,h,k] of [[612,104,9,a],[604,78,5,a],[500,27,5,b],[498,17,3,b]])if(k>.01){c.fillStyle=`rgba(5,3,14,${.42*k})`;c.beginPath();c.ellipse(x,GY+3,w,h,0,0,7);c.fill()}};
 const debris=(c,L)=>{for(const [x,r,n,z,g] of L)S6.gerbe3(c,[x,GY-60],2.6,g,{r,n,z,f:.9,av:.2,vie:99,plat:1,/* rien autour de la lanterne posée : elle doit se lire ; pierre par pierre, jamais un bord coupé */evite:L===DEB[3]?[446,566]:null})};
 const carcasse=(c,x,y,s,k,o)=>{const t=o.t||0;c.save();c.translate(x,y);c.rotate(o.a||0);S6.carcasse(c,0,0,s,t,o.froid);if(k>.02){c.scale(s,s);c.translate(0,37);const h=(9+10*k)*(1+.12*Math.sin(t*11)),b=2.4*Math.sin(t*6.3);for(const [w,z,v] of [[6,1,.45],[3.9,.72,.72],[1.9,.42,.95]]){c.fillStyle=T('lum',v,.95);c.beginPath();c.moveTo(-w,2);c.quadraticCurveTo(-w*1.1,-h*z*.45,b*z,-h*z);c.quadraticCurveTo(w*1.1,-h*z*.4,w,2);c.quadraticCurveTo(0,6,-w,2);c.fill()}c.save();c.globalCompositeOperation='screen';lueur(c,0,-4,44,.6*k);c.restore()}c.restore()};

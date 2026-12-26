@@ -9,7 +9,9 @@ def poser(js):
   # ailes refermées devant le Monstre : la toile s'assombrit en se fermant, elle se détache du ciel violet
   VT="v=far?.2:.32,a=o.a,pt=";assert js.count(VT)==1;js=js.replace(VT,"v=o.vt!=null?o.vt:far?.2:.32,a=o.a,pt=")
   # le trou de la déchirure : une vraie épaisseur de nuée tout autour et un fond qui a de la profondeur, au lieu d'un aplat noir cerné de blanc
-  i=js.index("for(const [k,v,a] of [[1.220,.2,.45]");j=js.index("c.fill();c.clip();",i)+len("c.fill();c.clip();");js=js[:i]+"creuxCiel(c,DE,t,p);/* ce qui remue au fond reste dans le trou ; ce save répond au premier restore plus bas : sans lui, la caméra se perdait et les personnages ne suivaient plus les zooms */c.save();c.beginPath();DE.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath();c.clip();"+js[j:]
+  i=js.index("for(const [k,v,a] of [[1.220,.2,.45]");j=js.index("c.fill();c.clip();",i)+len("c.fill();c.clip();");js=js[:i]+"creuxCiel(c,DE,t,p,o.sf);/* ce save répond au premier restore plus bas : sans lui, la caméra se perdait et les personnages ne suivaient plus les zooms */c.save();c.beginPath();DE.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath();c.clip();"+js[j:]
+  # ce qui remue au fond est dessiné par creuxCiel : le pied sous le rouleau de nuée, la pointe libre
+  FO='/* au fond, des formes qui remuent */for(let i=0;i<6;i++)tent(c,-60+i*24,190,-1.570+.12*(i-2.500),210+i%3*40,15,{t:t*.6,amp:.4,ph:i*1.300,curl:i%2?.7:-.7,v:.2,suc:i%2?1:-1,n:20});';assert js.count(FO)==1;js=js.replace(FO,"")
   # la rue du Doyen : de vrais toits (toits6.js)
   RU="\n  village(c,arr);";assert js.count(RU)==1;js=js.replace(RU,"\n  T6.rue(c,arr);")
   for A,G in (("B6.rempart(c,[[418,70],","1"),("B6.rempart(c,[[880,70],","-1")):

@@ -287,6 +287,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C1 : ailes du Colosse posées au sol ; fins du C2 et du C3 inchangées, la composition prime · docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md
 - 2026-12-26 · C4, C5, C6 : tours lointaines, neige, cendre et mer de nuages reprises ; tour V commune · docs/decisions/2026-12-26-tours-lointaines.md
 - 2026-12-26 · C7 : plans et textes des trois fins, titre « Le serment », bilan du lore (huitième ligne = Umbryn seule, plus d'issue de référence, un Lié libéré repose en paix) · docs/decisions/2026-12-26-c7-textes-des-fins.md
+- 2026-12-26 · C6 : effets en mouvement refaits (feu, poussière, rayons, pierres), formes et temps inchangés · docs/decisions/2026-12-26-c6-effets-mouvement.md
 - 2026-12-26 · Anglais de tout le jeu réécrit en anglais courant, mots communs fixés · docs/decisions/2026-12-26-anglais-naturel.md
 - 2026-12-26 · Commun : saut du Veilleur animé partout (élan, envol, réception), défaite à la pose commune · docs/decisions/2026-12-26-saut-veilleur.md
 - 2026-12-26 · Cour du tutoriel : petite fille sur le rempart, le chaton près d'elle, teintes et appuis accordés à la lune · docs/decisions/2026-12-26-entrainement-fillette.md

@@ -3,7 +3,7 @@
    Même lieu, mêmes places. Chaque objet reçoit ce qui lui manquait : une épaisseur tournée vers le point de fuite, des faces claires et des faces à l'ombre, une ombre portée sur ce qui est derrière lui, une ombre de contact là où il pose.
    Tout est cuit une fois dans les calques de decors6.js ; ce fichier-là n'est pas touché. */
 const VP6=[[655,330],[620,330],[610,330]],/* point de fuite des trois lieux : l'horizon, à l'aplomb de la source */
- PRO6={mur:.11,merlon:.075,pav:.12,arche:.1};/* part du chemin vers le point de fuite, pour l'épaisseur de chaque objet */
+ PRO6={mur:.11,merlon:.05,pav:.12,arche:.1};/* part du chemin vers le point de fuite, pour l'épaisseur de chaque objet */
 const VD6=(()=>{const {mur,chem,ogive,bb}=B6,F=D6.F,AI=D6.AI,W=D6.W,PX=D6.PX,PW=D6.PW,LU=D6.LU,BX=D6.BX,fuitV=(p,k,V)=>[lp(p[0],V[0],k),lp(p[1],V[1],k)];
 /* peindre dans un calque déjà cuit */
 const dans=(L,f)=>{const c=L.getContext('2d'),s=L.width/(W+2*AI);c.save();c.setTransform(s,0,0,s,AI*s,0);f(c);c.restore()};
@@ -67,7 +67,7 @@ function solPorteV(c){
 
 /* ---------- II · sur le rempart ---------- */
 /* un merlon, vu de l'endroit où il est : sa joue tournée vers la lune la reçoit, son dessous se voit quand il monte */
-const merlon=(x,i)=>{const k=PRO6.merlon,dx=x<200?8:(VP6[1][0]-x)*k,dy=-2;/* à gauche : la joue laisse voir le ciel entre deux merlons (Kevin, 25 déc., 17 h 22 : « corrige ») */return solide(230,100,115,75,c=>D6.creneau(c,i+1),dx,dy,T('pierre',Math.abs(x-LU[0])<330?.74:.5),.46)};
+const merlon=(x,i)=>{const k=PRO6.merlon,dx=x<200?8:(VP6[1][0]-x)*k,dy=-2;/* à gauche : la joue laisse voir le ciel entre deux merlons (Kevin, 25 déc., 17 h 22 : « corrige ») */return solide(230,100,115,75,c=>D6.creneau(c,i+1),dx,dy,T('pierre',Math.abs(x-LU[0])<330?.6:.36),.86)};
 /* premier plan : quatre blocs du parapet, dessus et joue visibles */
 const AV6=[[-190,96,54],[-60,80,40],[952,80,40],[1066,96,56]];
 const avantR=c=>{for(const [x,w,h] of AV6){const y=540-h,dx=(VP6[1][0]-x-w/2)*.085,f=b=>{poly(b,[[0,64],[0,0],[w,0],[w,64]],T('pierre',.07));mur(b,chem([[0,64],[0,0],[w,0],[w,64]]),[0,0,w,64],20,44,(X,Y)=>.15-.001*Y,x+400);poly(b,[[-4,0],[w+4,0],[w+4,-8],[-4,-8]],T('pierre',.36));poly(b,[[-4,0],[w+4,0],[w+4,3],[0,3]],'rgba(6,3,16,.6)');};const L=solide(w+190,120,95,50,f,dx,-15,T('pierre',.3),.56);ombreSol(c,x+w/2-dx*.6,y+34,w*.95,16,.7);pose(c,L,x,y);
@@ -86,8 +86,7 @@ function solRempV(c){const V=VP6[1];
  D6.lavis(c,LU[0],440,420,.3,'255,195,205',.6);D6.lavis(c,170,440,190,.3,'180,120,255',.4);D6.lavis(c,910,440,190,.3,'180,120,255',.4);
  /* ombres de ce qui se dresse : la lune est derrière, elles viennent vers nous */for(const [x,y,w,l,q] of [[-112,420,30,54,1.500],[0,418,34,44,1.200],[150,424,8,60,.8],[892,424,8,60,.8],[202,421,5,46,.9],[270,421,5,46,.9],[1064,420,62,60,1.300]]){const d=(x-LU[0])*.34;portee(c,P2([[x-w,y],[x+w,y],[x+w*q+d,y+l],[x-w*q+d,y+l]]),0,0,.5,9);ombreSol(c,x,y+1,w*1.300+4,5,.75)}
  c.fillStyle=lg(c,0,470,0,D6.haut(),[[0,'rgba(6,4,18,0)'],[1,'rgba(6,4,18,.6)']]);c.fillRect(-AI,470,1300,D6.haut()-470)}
-function meublesV(c){/* échauguette : le dessous de sa couronne, sur ses corbeaux, au lieu d'un jour */c.save();c.globalCompositeOperation='destination-over';for(let i=0;i<=12;i++){const a=PI*(i/12),x=1064-Math.cos(a)*61,y=272-Math.sin(a)*9;poly(c,[[x-4,y-12],[x+4,y-12],[x+2.500,y+3],[x-2.500,y+3]],T('pierre',.5-.028*i))}c.fillStyle=T('ombre',.05);c.beginPath();c.ellipse(1064,262,64,17,0,0,TAU);c.fill();c.restore();
- /* sa porte : la joue de l'embrasure */c.save();c.clip(ogive(1051,412,16,76));c.fillStyle=T('pierre',.2);c.fill(ogive(1072,412,9,76));poly(c,[[1062,300],[1070,300],[1070,413],[1062,413]],T('pierre',.26));c.fillStyle='rgba(6,3,16,.5)';c.fillRect(1034,330,34,18);c.restore()}
+function meublesV(c){/* sa porte : la joue de l'embrasure */c.save();c.clip(ogive(1051,412,16,76));c.fillStyle=T('pierre',.2);c.fill(ogive(1072,412,9,76));poly(c,[[1062,300],[1070,300],[1070,413],[1062,413]],T('pierre',.26));c.fillStyle='rgba(6,3,16,.5)';c.fillRect(1034,330,34,18);c.restore()}
 
 /* ---------- III · la brèche ---------- */
 /* bord des deux moignons, du haut vers le bas : [y, x] */
