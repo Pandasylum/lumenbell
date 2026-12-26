@@ -618,3 +618,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Partout : les consignes de Relâcher et de Percer disent ce qui tremble (la boule) et ce qui s'ouvre (le point faible).
 - 26 déc. 2026 · Partout : vagues, glace, ronces, foudre et vortex sont peints de la même main du Chapitre II au Chapitre VI ; l'écume des vagues se déchire, la boule du vortex tourne avec ce qu'elle avale.
 - 26 déc. 2026 · Partout : plus de gouttes de feu cernées, des flammèches qui filent ; au Chapitre III, le filet de feu reste noué à la bougie.
+- 26 déc. 2026 · Chapitre II : l'eau de la Sans-Fond passe vraiment par-dessus le dôme quand on tient, et balaie le Veilleur quand on rate (Éclatement, Gouffre, Convergence).
