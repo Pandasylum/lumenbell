@@ -63,8 +63,7 @@ const plie=(E,C,P,o)=>(c,fn,u)=>{const v=ESP.vie(E,u),e=cl(sec(u,C,1));let pl=0,
 /* ---- l'éclair : une ligne brisée qui s'affine, cœur blanc, bord d'or, branches qui meurent en pointe ---- */
 const brise=(A,B,am,sd,n)=>{let P=[A,B];for(let k=0;k<(n||6);k++){const Q=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,o=(HZ(i*7+k*31,sd)-.5)*am*l;Q.push([(a[0]+b[0])/2-dy/l*o,(a[1]+b[1])/2+dx/l*o],b)}P=Q}return P};
 const ruban=(c,P,l0,l1,col)=>{const n=P.length-1,A=[],B=[];for(let i=0;i<=n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,l=lp(l0,l1,i/n)*(.8+.4*HZ(i,3));A.push([P[i][0]-dy/d*l,P[i][1]+dx/d*l]);B.unshift([P[i][0]+dy/d*l,P[i][1]-dx/d*l])}c.fillStyle=col;c.beginPath();A.concat(B).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.fill()};
-const eclair=(c,A,B,l,sd,al,br,fi)=>{if(al<=.01)return;const g=c.globalAlpha,P=brise(A,B,.42,sd),L=[[P,l,fi==null?l*.8:fi]];for(let i=0;i<(br||0);i++){const j=Math.floor(P.length*(.12+.7*HZ(i,sd+1))),p=P[j],q=P[Math.min(P.length-1,j+3)],an=Math.atan2(q[1]-p[1],q[0]-p[0])+(i%2?1:-1)*(.45+.6*HZ(i,sd+2)),r=(60+150*HZ(i,sd+3))*(.6+l*.06),e=[p[0]+Math.cos(an)*r,p[1]+Math.sin(an)*r],R=brise(p,e,.5,sd+i*5+9,5);L.push([R,l*.42,.2]);if(HZ(i,sd+4)>.4){const m=R[R.length>>1],b=an+(i%2?-.7:.7);L.push([brise(m,[m[0]+Math.cos(b)*r*.45,m[1]+Math.sin(b)*r*.45],.5,sd+i*3+77,4),l*.24,.15])}}
- for(const[k,col,a]of[[3.6,'#c9601a',.16],[2.1,'#f09a34',.34],[1.25,'#ffcf6e',.95],[.62,'#fffbe8',1]]){c.globalAlpha=g*al*a;for(const[Q,x,y]of L)ruban(c,Q,x*k,y*k,col)}c.globalAlpha=g};
+const eclair=(c,A,B,l,sd,al,br)=>{if(al>.01)LB.matiere.arc(c,A,B,l,sd,al,br)};
 /* le boss tient dans cette zone : seule repeinte à chaque image */
 const ZB=[280,-160,980,720];
 Object.assign(RIP.K,{Z,ESP,EL,TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,corps,brume,charge,PI,ROU,VER,poudre,plie,brise,ruban,eclair,ZB});}
