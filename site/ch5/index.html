@@ -2935,6 +2935,9 @@ LB.FEATS=[
  {id:"k-riposte",grp:"k",g:"riposte",t:{en:"My Turn",fr:"À mon tour"},h:{en:"One flawless combo, and the light strikes back.",fr:"Une série sans faute, et la lumière répond."},c:{en:"Stop every hit in a combo.",fr:"Arrête tous les coups d’une série."}},
  {id:"4-saut",grp:"k",g:"saut",t:{en:"Let’s-a Go!",fr:"Let’s-a go!"},h:{en:"Both boots off the ground for the very first time.",fr:"Les deux bottes en l’air, pour la toute première fois."},c:{en:"Jump once.",fr:"Fais un saut."}},
  {id:"4-bond",grp:"k",g:"bond",t:{en:"One Giant Leap",fr:"Un bond de géant"},h:{en:"One small press for the lantern.",fr:"Un petit appui pour la lanterne."},c:{en:"Clear an ice wall with a charged jump.",fr:"Franchis un mur de glace d’un saut chargé."}},
+ {id:"5-percer",grp:"k",g:"percer",t:{en:"How the Light Gets In",fr:"Touché, coulé !"},h:{en:"He dropped his guard for a second. That was enough.",fr:"Il a baissé sa garde une seconde. C’était assez."},c:{en:"Strike into an opening.",fr:"Frappe dans une ouverture."}},
+ {id:"6-marteler",grp:"k",g:"marteler",t:{en:"Stop! Hammer Time",fr:"Enfoncer le clou"},h:{en:"The flame pushed. You pushed harder.",fr:"La flamme poussait. Tu as poussé plus fort."},c:{en:"Hammer the button to push back a blast.",fr:"Repousse un jet en martelant."}},
+ {id:"6-kungfu",grp:"k",g:"ceinture",t:{en:"I Know Kung Fu",fr:"Je connais le kung-fu"},h:{en:"Nine moves, one button.",fr:"Neuf gestes, un seul bouton."},c:{en:"Land every move at least once.",fr:"Réussis tous les gestes au moins une fois."}},
  {id:"k-fall",grp:"k",g:"fall",t:{en:"I’ll Be Back",fr:"Je reviendrai"},h:{en:"A lantern goes out. It lights up again.",fr:"Une lanterne s’éteint. Elle se rallume."},c:{en:"Fall in a fight.",fr:"Tombe au combat."}},
  {id:"1-flame",grp:1,g:"flame",t:{en:"The Beacon Is Lit!",fr:"Le fanal est allumé !"},h:{en:"Up there, a light was waiting for its flame.",fr:"Là-haut, une lumière attendait sa flamme."},c:{en:"Finish Chapter I.",fr:"Termine le Chapitre I."}},
  {id:"1-arch",grp:1,g:"arch",t:{en:"Water Under the Bridge",fr:"Sur le pont, on y danse"},h:{en:"The bridge shows no sign that you were ever there.",fr:"Le pont ne garde aucune trace de ton passage."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
@@ -2984,10 +2987,34 @@ LB.FEATS=[
  {id:"4-mordu",grp:4,g:"dents",t:{en:"You Call Those Jaws?",fr:"C’est ça, les dents de la mer ?"},h:{en:"All those teeth, and not one mark on your cloak.",fr:"Une si grande gueule, et pas une marque sur ta cape."},c:{en:"Beat the Great White without being hit. Normal or higher.",fr:"Bats le Grand Blanc sans être touché. Normal ou plus."},s:1},
  {id:"4-bateau",grp:4,g:"aileron",t:{en:"A Bigger Boat",fr:"Un plus gros bateau"},h:{en:"You did not even have a small one. And no mercy.",fr:"Tu n’en avais même pas un petit. Et aucune pitié."},c:{en:"Finish Chapter IV on Hard.",fr:"Termine le Chapitre IV en Difficile."},s:1},
  {id:"4-trialG",grp:4,g:"trialG",t:{en:"Tried by Frost",fr:"Passé par le givre"},h:{en:"Three fights without a break. The cold was not enough.",fr:"Trois combats d’un seul souffle. Le froid n’a pas suffi."},c:{en:"Complete the Trial by Frost.",fr:"Réussis l’Épreuve du givre."}},
- {id:"L-spires",grp:"L",g:"spires",tiers:[{en:"One Spire",fr:"Une flèche"},{en:"Two Spires",fr:"Deux flèches"},{en:"Three Spires",fr:"Trois flèches"},{en:"Four Spires",fr:"Quatre flèches"}],h:{en:"One by one, the spires light up again.",fr:"Une à une, les flèches se rallument."},c:{en:"Finish chapters.",fr:"Termine des chapitres."},q:[1,2,3,4],u:"fin"},
+ {id:"5-poussiere",grp:5,g:"toit",t:{en:"Ashes to Ashes",fr:"Tu redeviendras poussière"},h:{en:"Up there, the snow fell gray.",fr:"Là-haut, la neige tombait grise."},c:{en:"Finish Chapter V.",fr:"Termine le Chapitre V."}},
+ {id:"5-vieux",grp:5,g:"crosse",t:{en:"No Country for Old Men",fr:"Le vieil homme et la cendre"},h:{en:"He barred the way. He never touched you.",fr:"Il t’a barré la route. Il ne t’a pas touché."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
+ {id:"5-baton",grp:5,g:"carotte",t:{en:"All Stick, No Carrot",fr:"Le bâton, sans la carotte"},h:{en:"One swing out, one swing back, and neither hit you.",fr:"Un coup à l’aller, un coup au retour, et rien pour toi."},c:{en:"Win Phase I without being hit by the staff. Normal or higher.",fr:"Gagne la phase I sans recevoir de coup de bâton. Normal ou plus."}},
+ {id:"5-main",grp:5,g:"main",t:{en:"Need a Hand?",fr:"Un coup de main"},h:{en:"The hand was as big as you. It missed.",fr:"La main était grande comme toi. Elle ne t’a pas eu."},c:{en:"Get through the first rage of Phase I without being hit. Normal or higher.",fr:"Traverse la première rage de la phase I sans être touché. Normal ou plus."},s:1},
+ {id:"5-marche",grp:5,g:"marches",t:{en:"Mind the Gap",fr:"Attention à la marche !"},h:{en:"The stairs fell apart. You landed on your feet.",fr:"L’escalier s’écroule. Toi, tu retombes sur tes pieds."},c:{en:"Win Phase II without missing a jump. Normal or higher.",fr:"Gagne la phase II sans rater un saut. Normal ou plus."}},
+ {id:"5-goliath",grp:5,g:"goliath",t:{en:"Pick on Someone Your Own Size",fr:"David contre Goliath"},h:{en:"He is much bigger than you. He never touched you.",fr:"Il est bien plus grand que toi. Il ne t’a pas touché."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
+ {id:"5-deux",grp:5,g:"croises",t:{en:"Two for the Price of One",fr:"Deux pour le prix d’un"},h:{en:"When one stepped back, the other struck. Neither got you.",fr:"Quand l’un recule, l’autre frappe. Aucun ne t’a eu."},c:{en:"Get through the first part of Phase III without being hit. Normal or higher.",fr:"Passe la première partie de la phase III sans être touché. Normal ou plus."},s:1},
+ {id:"5-vie",grp:5,g:"anneaux",t:{en:"Till Death Do Us Part",fr:"À la vie, à la mort"},h:{en:"Even fallen, the old man still fights at his side.",fr:"Même tombé, le vieil homme se bat encore à ses côtés."},c:{en:"Beat Silvergrave without being hit. Normal or higher.",fr:"Bats Cendre-Argent sans être touché. Normal ou plus."},s:1},
+ {id:"5-cendres",grp:5,g:"phenix",t:{en:"Rise from the Ashes",fr:"Renaître de ses cendres"},h:{en:"No mercy, from the first hit to the last.",fr:"Sans pitié, du premier coup au dernier."},c:{en:"Finish Chapter V on Hard.",fr:"Termine le Chapitre V en Difficile."}},
+ {id:"5-trialC",grp:5,g:"trialC",t:{en:"Tried by Ash",fr:"Passé par la cendre"},h:{en:"Three fights without a break. The ash was not enough.",fr:"Trois combats d’un seul souffle. La cendre n’a pas suffi."},c:{en:"Complete the Trial by Ash.",fr:"Réussis l’Épreuve de la cendre."}},
+ {id:"5-ferme",grp:5,g:"pancarte",t:{en:"Sorry, We’re Closed",fr:"Revenez aux heures d’ouverture"},h:{en:"His guard opened, then closed. You were looking elsewhere.",fr:"Sa garde s’est ouverte, puis refermée. Tu regardais ailleurs."},c:{en:"Let an opening close.",fr:"Laisse une ouverture se refermer."}},
+ {id:"5-cendrillon",grp:5,g:"pantoufle",t:{en:"Cinderella",fr:"Cendrillon"},h:{en:"Ash from head to boots.",fr:"De la cendre de la tête aux bottes."},c:{en:"Let an ash spell cover you.",fr:"Laisse un sort de cendre te recouvrir."}},
+ {id:"6-porte",grp:6,g:"porte",t:{en:"Knock Before Entering",fr:"Frappez avant d’entrer"},h:{en:"The gate had been shut for ages. Someone wanted it open.",fr:"Une porte close depuis des âges. Quelqu’un voulait l’ouvrir."},c:{en:"Finish Chapter VI.",fr:"Termine le Chapitre VI."}},
+ {id:"6-boomer",grp:6,g:"ok",t:{en:"OK Boomer",fr:"OK boomer"},h:{en:"“Go back where you came from, child.” You stayed.",fr:"« Retourne d’où tu viens, petit. » Tu es resté."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
+ {id:"6-nu",grp:6,g:"cintre",t:{en:"The Emperor’s New Clothes",fr:"Le roi est nu"},h:{en:"His armor broke open. Your cloak has not a single tear.",fr:"Son armure s’est ouverte. Ta cape n’a pas un accroc."},c:{en:"Get through the first part of Phase II without being hit. Normal or higher.",fr:"Passe la première partie de la phase II sans être touché. Normal ou plus."},s:1},
+ {id:"6-echec",grp:6,g:"echec",t:{en:"Checkmate",fr:"Échec et mat"},h:{en:"The king fell on his own rampart. You are still standing.",fr:"Le roi est tombé sur son rempart. Toi, tu es debout."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
+ {id:"6-silence",grp:6,g:"chut",t:{en:"The Sound of Silence",fr:"Le roi du silence"},h:{en:"He stares at you. You stay perfectly still.",fr:"Il te fixe. Tu ne bouges pas un cil."},c:{en:"Win Phase II without moving while he looks at you. Normal or higher.",fr:"Gagne la phase II sans bouger quand il te regarde. Normal ou plus."}},
+ {id:"6-dragon",grp:6,g:"dragon",t:{en:"Here Be Dragons",fr:"Donjon et dragon"},h:{en:"A tower, a dragon, and not one burn on your cloak.",fr:"Une tour, un dragon, et pas une brûlure sur ta cape."},c:{en:"Beat Nocthrys without being hit. Normal or higher.",fr:"Bats Nocthrys sans être touché. Normal ou plus."},s:1},
+ {id:"6-peur",grp:6,g:"fantome",t:{en:"I Ain’t Afraid of No Ghost",fr:"Même pas peur !"},h:{en:"Wings, claws, an eye in his chest. So what?",fr:"Des ailes, des griffes, un œil dans la poitrine. Et alors ?"},c:{en:"Beat Vharos, the Devoured, without being hit. Normal or higher.",fr:"Bats Vharos, le Dévoré, sans être touché. Normal ou plus."},s:1},
+ {id:"6-esperance",grp:6,g:"enfer",t:{en:"Abandon All Hope",fr:"Laissez toute espérance"},h:{en:"No mercy, all the way to the gate.",fr:"Sans pitié, jusqu’à la porte."},c:{en:"Finish Chapter VI on Hard.",fr:"Termine le Chapitre VI en Difficile."}},
+ {id:"6-trialO",grp:6,g:"trialO",t:{en:"Tried by Shadow",fr:"Passé par l’ombre"},h:{en:"Three fights without a break. The shadow was not enough.",fr:"Trois combats d’un seul souffle. L’ombre n’a pas suffi."},c:{en:"Complete the Trial by Shadow.",fr:"Réussis l’Épreuve de l’ombre."}},
+ {id:"6-choix",grp:6,g:"choix",t:{en:"The Road Not Taken",fr:"Un choix cornélien"},h:{en:"Strike, or hold back. You have seen both.",fr:"Frapper, ou retenir son bras. Tu as vu les deux."},c:{en:"See both endings of Chapter VI.",fr:"Vois les deux fins du Chapitre VI."},s:1},
+ {id:"6-soleil",grp:6,g:"soleil",t:{en:"Red Light, Green Light",fr:"Un, deux, trois, soleil !"},h:{en:"He was looking at you. You moved.",fr:"Il te regardait. Tu as bougé."},c:{en:"Move while he looks at you.",fr:"Bouge quand il te regarde."}},
+ {id:"6-mou",grp:6,g:"fanee",t:{en:"Out of Steam",fr:"Un petit coup de mou"},h:{en:"You stopped pressing. He did not.",fr:"Tu as arrêté d’appuyer. Pas lui."},c:{en:"Stop hammering and let the blast wash over you.",fr:"Arrête de marteler, et laisse le jet te passer dessus."}},
+ {id:"L-spires",grp:"L",g:"spires",tiers:[{en:"One Spire",fr:"Une flèche"},{en:"Two Spires",fr:"Deux flèches"},{en:"Three Spires",fr:"Trois flèches"},{en:"Four Spires",fr:"Quatre flèches"},{en:"Five Spires",fr:"Cinq flèches"},{en:"Six Spires",fr:"Six flèches"}],h:{en:"One by one, the spires light up again.",fr:"Une à une, les flèches se rallument."},c:{en:"Finish chapters.",fr:"Termine des chapitres."},q:[1,2,3,4,5,6],u:"fin"},
  {id:"L-tally",grp:"L",g:"tally",tiers:[{en:"A Hundred Blows",fr:"Cent coups"},{en:"More Than 400 Blows",fr:"Plus de quatre cents coups"},{en:"A Thousand Blows",fr:"Mille coups"},{en:"Who’s Counting?",fr:"On ne compte plus"}],h:{en:"Every hit you stop leaves a mark on the lantern.",fr:"Chaque coup arrêté laisse une trace sur la lanterne."},c:{en:"Stop hits in total.",fr:"Arrête des coups, au total."},q:[100,500,1000,2500],u:"tally"},
- {id:"L-glass",grp:"L",g:"glass",tiers:[{en:"No Mercy",fr:"Sans pitié"},{en:"Still No Mercy",fr:"Toujours sans pitié"},{en:"Never Any Mercy",fr:"Jamais de pitié"},{en:"Mercy? Never Heard of It",fr:"Pitié ? Connais pas"}],h:{en:"The same fight, but nothing is forgiven.",fr:"Le même combat, et plus rien n’est pardonné."},c:{en:"Finish chapters on Hard.",fr:"Termine des chapitres en Difficile."},q:[1,2,3,4],u:"hard"},
- {id:"L-trials",grp:"L",g:"trials",tiers:[{en:"One Trial",fr:"Une épreuve"},{en:"Two Trials",fr:"Deux épreuves"},{en:"Three Trials",fr:"Trois épreuves"},{en:"Four Trials",fr:"Quatre épreuves"}],h:{en:"Without a break, and with no going back.",fr:"D’un seul souffle, sans retour en arrière."},c:{en:"Complete Trials.",fr:"Réussis des Épreuves."},q:[1,2,3,4],u:"trial"},
+ {id:"L-glass",grp:"L",g:"glass",tiers:[{en:"No Mercy",fr:"Sans pitié"},{en:"Still No Mercy",fr:"Toujours sans pitié"},{en:"Never Any Mercy",fr:"Jamais de pitié"},{en:"Mercy? Never Heard of It",fr:"Pitié ? Connais pas"},{en:"Mercy Is Overrated",fr:"La pitié, c’est surfait"},{en:"Take No Prisoners",fr:"Pas de quartier"}],h:{en:"The same fight, but nothing is forgiven.",fr:"Le même combat, et plus rien n’est pardonné."},c:{en:"Finish chapters on Hard.",fr:"Termine des chapitres en Difficile."},q:[1,2,3,4,5,6],u:"hard"},
+ {id:"L-trials",grp:"L",g:"trials",tiers:[{en:"One Trial",fr:"Une épreuve"},{en:"Two Trials",fr:"Deux épreuves"},{en:"Three Trials",fr:"Trois épreuves"},{en:"Four Trials",fr:"Quatre épreuves"},{en:"Five Trials",fr:"Cinq épreuves"},{en:"Six Trials",fr:"Six épreuves"}],h:{en:"Without a break, and with no going back.",fr:"D’un seul souffle, sans retour en arrière."},c:{en:"Complete Trials.",fr:"Réussis des Épreuves."},q:[1,2,3,4,5,6],u:"trial"},
  {id:"L-perfect",grp:"L",g:"perfect",tiers:[{en:"Right on Time",fr:"Pile à l’heure"},{en:"Split Second",fr:"À la seconde près"},{en:"Clockwork",fr:"Comme une horloge"},{en:"Time Stands Still",fr:"Ô temps, suspends ton vol"}],h:{en:"Stop the hit at the last second.",fr:"Arrête le coup au dernier souffle."},c:{en:"Stop hits at the perfect moment.",fr:"Arrête des coups au moment parfait."},q:[25,100,250,500],u:"perfects"},
  {id:"L-crit",grp:"L",g:"crit",tiers:[{en:"Double Strike",fr:"Coup double"},{en:"Double Helping",fr:"Double ration"},{en:"Double or Nothing",fr:"Quitte ou double"}],h:{en:"A whole combo with perfect timing, and you strike back twice.",fr:"Toute une série parfaite, et la réponse frappe deux fois."},c:{en:"Stop every hit in a combo at the perfect moment.",fr:"Arrête tous les coups d’une série au moment parfait."},q:[1,10,50],u:"crits"},
  {id:"L-cloak",grp:"L",g:"cloak",t:{en:"Can’t Touch This",fr:"Intouchable"},h:{en:"A whole Trial, and not a scratch on your cloak.",fr:"Toute une Épreuve, et la cape intacte."},c:{en:"Complete a Trial without being hit.",fr:"Réussis une Épreuve sans être touché."}},
@@ -3056,12 +3083,16 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
     tOn=false;tEl.style.opacity=0;tCv.width=tCv.height=1;if(sp)sp.e.width=0;pump()};
   requestAnimationFrame(step)}
 const CHF={1:{end:'1-flame',hard:'1-horns',trial:'1-trialF'},2:{end:'2-tower',hard:'2-jelly',trial:'2-trialW'},3:{end:'3-antlers',hard:'3-roots',trial:'3-trialE'},
-  4:{end:'4-hiver',hard:'4-bateau',trial:'4-trialG'}};   // fin, fin en Difficile, Épreuve
+  4:{end:'4-hiver',hard:'4-bateau',trial:'4-trialG'},5:{end:'5-poussiere',hard:'5-cendres',trial:'5-trialC'},6:{end:'6-porte',hard:'6-esperance',trial:'6-trialO'}};   // fin, fin en Difficile, Épreuve
 const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible'],['1-wave','wave']],'1:3':[['1-bell'],['1-whip','whip']],
   '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[['2-beam','beam','lbeam']],
   '3:1':[['3-nine'],['3-vine','liane']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump'],['3-seed','semis']],
-  '4:1':[['4-freres']],'4:2':[['4-repos'],['4-piege','feinte']],'4:3':[['4-libere','souvenir']]};
-const RIRE={'1:ball':'1-boulet','2:fooled':'2-miroir','3:boule':'3-strike','4:souvenir':'4-oups'};
+  '4:1':[['4-freres']],'4:2':[['4-repos'],['4-piege','feinte']],'4:3':[['4-libere','souvenir']],
+  '5:1':[['5-vieux'],['5-baton','baton']],'5:2':[['5-goliath'],['5-marche','saut']],
+  '6:1':[['6-boomer']],'6:2':[['6-echec'],['6-silence','bouge']]};
+const RIRE={'1:ball':'1-boulet','2:fooled':'2-miroir','3:boule':'3-strike','4:souvenir':'4-oups','5:hold':'5-cendrillon','6:bouge':'6-soleil','6:mou':'6-mou'};
+const GESTES=['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'];
+const gestes=(id,s)=>{if(GESTES.includes(id)&&!s.got['6-kungfu']&&GESTES.every(g=>s.got[g]))LB.feats.unlock('6-kungfu')};
 const CNT={streak:50,relit:20,tot:5,cafe:60};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
 const RUN={help:false,ch:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,tot:0,fell3:false};
 const helpOn=()=>!!(LB.help&&LB.help.on());
@@ -3072,7 +3103,7 @@ function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
   if(RUN.dk==='hard'){F.unlock(C.hard);flag('hard'+c);F.unlock('L-glass',flags('hard'))}
   if(RUN.trial){F.unlock(C.trial);flag('trial'+c);F.unlock('L-trials',flags('trial'));
     if(!RUN.runHits)F.unlock('L-cloak');if(!RUN.denied)F.unlock('L-lantern');if(RUN.fell3)F.unlock('V-revenant');RUN.fell3=false}}
-const palier=(id,t)=>{const i=byId(id).q.indexOf(t);if(i>=0)LB.feats.unlock(id,i+1)};
+const palier=(id,t)=>{const n=byId(id).q.filter(q=>t>=q).length;if(n)LB.feats.unlock(id,n)};
 const rire=k=>{const id=RIRE[RUN.ch+':'+k];if(id)LB.feats.unlock(id)};
 let cafe=0;
 function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
@@ -3080,8 +3111,8 @@ function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 LB.feats={state(){return read()},
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
-    if(now<=was)return false;s.got[id]=now;save(s);
-    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);if(id!=='L-allbells')syncAll(true);return true},
+    if(now<=was){gestes(id,s);return false}s.got[id]=now;save(s);
+    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);gestes(id,s);if(id!=='L-allbells')syncAll(true);return true},
   add(k,n){const s=read();s.n[k]=(+s.n[k]||0)+(n==null?1:n);save(s);return s.n[k]},
   gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id);if(g==='still')return;
     palier('L-tally',LB.feats.add('tally',1));
@@ -3093,6 +3124,7 @@ LB.feats={state(){return read()},
   hit(kind){RUN.hits++;RUN.runHits++;RUN.streak=0;if(kind){RUN.kinds[kind]=(RUN.kinds[kind]||0)+1;rire(kind)}},
   spoil(kind){if(kind){RUN.kinds[kind]=(RUN.kinds[kind]||0)+1;rire(kind)}},
   hits(){return RUN.hits},
+  vu(id,v,fins){flag(id+':'+v);const n=read().n;if(fins.every(x=>n[id+':'+x]===1))LB.feats.unlock(id)},
   denied(){if(!RUN.ph)return;if(RUN.trial)RUN.denied++;if(++RUN.tot===CNT.tot)LB.feats.unlock('V-tortue')},   // appui refusé (lanterne rouge), appelé par LB.hero.press
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
@@ -3109,7 +3141,7 @@ LB.feats={state(){return read()},
   sync(){syncAll(false)},
   toast(id){Q.push(id);pump()},
   busy:null,
-  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(false)}return tours()},
+  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(true)}return tours()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},
@@ -3973,6 +4005,8 @@ const PG={
  2:{num:'II',n:{en:'Chapter II · Silent Bells',fr:'Chapitre II · Silent Bells'},lis:'#b5f5dc',C:['#1b2b2f','#2a4442','#3c645a','#56846e','#8aa97f','#c6c78a','#efe8b6','#fffbe8']},
  3:{num:'III',n:{en:'Chapter III · Hollow Roots',fr:'Chapitre III · Hollow Roots'},lis:'#e0f2ae',C:['#26281a','#404327','#5e6133','#827f41','#ab9f55','#d1c373','#f0e6a8','#fffbe2']},
  4:{num:'IV',n:{en:'Chapter IV · Frostbound',fr:'Chapitre IV · Frostbound'},lis:'#e4f6ff',C:['#1f2c49','#34496f','#527099','#7899c0','#a5c5e0','#cfe5f4','#eef8fd','#ffffff']},
+ 5:{num:'V',n:{en:'Chapter V · Ashen Vigil',fr:'Chapitre V · Ashen Vigil'},lis:'#eef1f3',C:['#25262b','#3b3c43','#585960','#7c7d83','#a5a5a8','#cbcac9','#ecebe8','#ffffff']},
+ 6:{num:'VI',n:{en:'Chapter VI · The Breach',fr:'Chapitre VI · The Breach'},lis:'#e2cbff',C:['#1d1430','#33234f','#4e3874','#70549c','#9a7cc4','#c4abe2','#e9dcf8','#ffffff']},
  L:{n:{en:'The long road',fr:'Longue haleine'},lis:'#ffe08a',C:BRZ},
  V:{n:{en:'Vigils',fr:'Veillées'},lis:'#ffe08a',C:BRZ}};
 const flocon=(c,x,y,r)=>{for(let i=0;i<6;i++){const a=i*TAU/6+TAU/12,X=Math.cos(a),Y=Math.sin(a);c.moveTo(x,y);c.lineTo(x+X*r,y+Y*r);const m=.6*r,q=.32*r;for(const s of[-1,1]){const b=a+s*.75;c.moveTo(x+X*m,y+Y*m);c.lineTo(x+X*m+Math.cos(b)*q,y+Y*m+Math.sin(b)*q)}}};
@@ -4059,7 +4093,34 @@ function glyph(c,g){c.beginPath();
    case'dents':c.moveTo(-11,28);c.quadraticCurveTo(0,20,11,28);for(let i=0;i<5;i++){const x=-9+i*4.5;c.moveTo(x-2,27.4-1.6*Math.cos(x*.12)-1);c.lineTo(x,33.6);c.lineTo(x+2,27.4-1.6*Math.cos(x*.12)-1)}c.moveTo(-11,41);c.quadraticCurveTo(0,49,11,41);for(let i=0;i<4;i++){const x=-6.8+i*4.5;c.moveTo(x-2,43.6);c.lineTo(x,37);c.lineTo(x+2,43.6)};break;
    case'aileron':c.moveTo(-6,39);c.quadraticCurveTo(-2,25,8,22);c.quadraticCurveTo(4,31,7,39);for(const y of[40,44.6]){c.moveTo(-11,y);c.quadraticCurveTo(-7.4,y-3,-3.7,y);c.quadraticCurveTo(0,y+3,3.7,y);c.quadraticCurveTo(7.4,y-3,11,y)};break;
    case'tasse':c.moveTo(-8,31);c.lineTo(6,31);c.quadraticCurveTo(6,43,-1,43);c.quadraticCurveTo(-8,43,-8,31);c.moveTo(6,33);c.quadraticCurveTo(11.6,32.6,10.6,36.6);c.quadraticCurveTo(9.4,39.6,4.8,38.8);c.moveTo(-10,46);c.lineTo(8,46);for(const x of[-4,1]){c.moveTo(x,28);c.quadraticCurveTo(x-2.4,25.6,x,23.6);c.quadraticCurveTo(x+2,22,x,20)};break;
-   case'tortue':c.moveTo(-9,40);c.quadraticCurveTo(-8,27,0,27);c.quadraticCurveTo(7,27,7.6,40);c.closePath();c.moveTo(7.4,38);c.quadraticCurveTo(9,31,11.6,33);c.quadraticCurveTo(13,35.6,10,37.6);c.moveTo(-6,40);c.lineTo(-6.6,44);c.moveTo(4,40);c.lineTo(4.6,44);c.moveTo(-3.6,40);c.lineTo(-2,33);c.lineTo(2,33);c.lineTo(3.6,40);c.moveTo(-2,33);c.lineTo(-4.6,29.6);c.moveTo(2,33);c.lineTo(4.4,29.6);break}
+   case'tortue':c.moveTo(-9,40);c.quadraticCurveTo(-8,27,0,27);c.quadraticCurveTo(7,27,7.6,40);c.closePath();c.moveTo(7.4,38);c.quadraticCurveTo(9,31,11.6,33);c.quadraticCurveTo(13,35.6,10,37.6);c.moveTo(-6,40);c.lineTo(-6.6,44);c.moveTo(4,40);c.lineTo(4.6,44);c.moveTo(-3.6,40);c.lineTo(-2,33);c.lineTo(2,33);c.lineTo(3.6,40);c.moveTo(-2,33);c.lineTo(-4.6,29.6);c.moveTo(2,33);c.lineTo(4.4,29.6);break;
+   case'percer':c.arc(1,34,10,-2.55,2.55);c.moveTo(-13,34);c.lineTo(3.4,34);c.moveTo(-.8,29.8);c.lineTo(3.6,34);c.lineTo(-.8,38.2);break;
+   case'marteler':c.save();c.translate(-1,29);c.rotate(-.5);c.rect(-7,-4,12,7.4);c.moveTo(5,-2.6);c.lineTo(8,-1);c.lineTo(8,1);c.lineTo(5,2);c.moveTo(-.6,-4);c.lineTo(-.6,-6);c.moveTo(-.6,3.4);c.lineTo(-.6,17);c.restore();c.moveTo(-10.6,38);c.lineTo(-4.4,38);c.moveTo(-7.5,38);c.lineTo(-7.5,46);break;
+   case'ceinture':c.moveTo(-12,28.6);c.quadraticCurveTo(-6,31,-3,30.6);c.moveTo(-12,34);c.quadraticCurveTo(-6,36,-3,35);c.moveTo(12,28.6);c.quadraticCurveTo(6,31,3,30.6);c.moveTo(12,34);c.quadraticCurveTo(6,36,3,35);c.moveTo(-3,29.4);c.lineTo(3,29.4);c.lineTo(3.4,36);c.lineTo(-3.4,36);c.closePath();c.moveTo(-3,36);c.lineTo(-9,45);c.lineTo(-4.6,47);c.lineTo(0,37.4);c.lineTo(4.6,47);c.lineTo(9,45);c.lineTo(3,36);break;
+   case'toit':c.moveTo(-9,40);c.lineTo(0,29);c.lineTo(9,40);c.moveTo(4.4,34.4);c.lineTo(4.4,29);c.lineTo(7.2,29);c.lineTo(7.2,37.6);c.moveTo(-12,42);c.quadraticCurveTo(-7,38.6,-2,41.6);c.quadraticCurveTo(4,45,12,40.6);c.moveTo(-8,46);c.quadraticCurveTo(0,44,8,46);for(const [x,y] of[[-9,25],[-3,22.4],[2,26],[10,23.6],[-10,32]]){c.moveTo(x+.5,y);c.arc(x,y,.5,0,TAU)}break;
+   case'crosse':c.moveTo(-6,47);c.lineTo(-3.4,29);c.bezierCurveTo(-2.6,20,8,19.6,8,27);c.moveTo(8,27);c.lineTo(8,30);c.moveTo(4.6,30.4);c.lineTo(11.4,30.4);c.lineTo(10.4,39.4);c.lineTo(5.6,39.4);c.closePath();c.moveTo(8,33);c.lineTo(8,36.6);break;
+   case'carotte':c.moveTo(-8.6,45);c.quadraticCurveTo(-5,34,1.4,29.4);c.quadraticCurveTo(7,29.6,6.2,35.4);c.quadraticCurveTo(1,41,-8.6,45);c.moveTo(3.8,31.8);c.quadraticCurveTo(3.6,25,6,22.4);c.moveTo(4.6,31);c.quadraticCurveTo(9,27.6,12,27.8);c.moveTo(-2.4,35.4);c.lineTo(.4,37.4);c.moveTo(-10.6,24);c.lineTo(11,45.6);break;
+   case'main':c.moveTo(-12,45);c.quadraticCurveTo(-8,42,-5.4,42);c.moveTo(12,45);c.quadraticCurveTo(8,42,6,42);c.moveTo(-5.4,43);c.lineTo(-5.8,37.6);c.quadraticCurveTo(-11.6,34,-9.4,31);c.quadraticCurveTo(-7.6,30.4,-5,33.6);c.lineTo(-5.4,25);c.quadraticCurveTo(-3.8,22.6,-2.2,25);c.lineTo(-2,31.6);c.lineTo(-1.6,22.6);c.quadraticCurveTo(0,20.2,1.6,22.6);c.lineTo(1.6,31.6);c.lineTo(2.4,24);c.quadraticCurveTo(4.2,22,5.4,24.4);c.lineTo(5,32.6);c.lineTo(6.4,28);c.quadraticCurveTo(8.2,26.8,9,29);c.quadraticCurveTo(8.4,37,6,43);break;
+   case'marches':c.moveTo(-12,46);c.lineTo(-12,40);c.lineTo(-6,40);c.lineTo(-6,34);c.lineTo(0,34);c.lineTo(0,28);c.lineTo(6,28);c.lineTo(6,22);c.lineTo(12,22);c.lineTo(12,46);c.closePath();c.moveTo(0,34);c.lineTo(3,37.4);c.lineTo(.6,40.6);c.lineTo(3.4,46);c.moveTo(3,37.4);c.lineTo(7,36);break;
+   case'goliath':{const f=(x,b,s)=>{c.moveTo(x+2.6*s,b-18.4*s);c.arc(x,b-18.4*s,2.6*s,0,TAU);c.moveTo(x-4.6*s,b);c.lineTo(x-3.8*s,b-13.6*s);c.lineTo(x+3.8*s,b-13.6*s);c.lineTo(x+4.6*s,b);c.closePath()};f(4,45,1.16);f(-8.4,45,.46);c.moveTo(-12,45);c.lineTo(12,45);break}
+   case'croises':c.moveTo(-9,46);c.lineTo(5,26);c.bezierCurveTo(8,20,13,24,9.6,28.4);c.moveTo(9,46);c.lineTo(-6.4,24);c.moveTo(-10,26.6);c.lineTo(-3,21.4);c.moveTo(-12,24.2);c.lineTo(-5,19.4);c.moveTo(-10,26.6);c.lineTo(-12,24.2);c.moveTo(-3,21.4);c.lineTo(-5,19.4);break;
+   case'anneaux':c.moveTo(3,34);c.arc(-4,34,7,0,TAU);c.moveTo(11,34);c.arc(4,34,7,0,TAU);break;
+   case'phenix':c.moveTo(0,40);c.quadraticCurveTo(-4,34,-1.6,29);c.quadraticCurveTo(-.6,25,2,24.6);c.lineTo(4.4,26.4);c.lineTo(2,27.4);c.quadraticCurveTo(3.6,34,0,40);for(const k of[-1,1]){c.moveTo(k*2,31);c.quadraticCurveTo(k*8,29,k*11.6,21.4);c.quadraticCurveTo(k*12.4,29,k*8.6,32);c.moveTo(k*8.6,32);c.quadraticCurveTo(k*7,36,k*2,37)}c.moveTo(-11,46);c.quadraticCurveTo(-5,41,0,43);c.quadraticCurveTo(5,41,11,46);break;
+   case'trialC':ring(11);c.moveTo(-9.6,39.4);c.lineTo(9.6,39.4);c.moveTo(-6.6,39.4);c.quadraticCurveTo(-2.6,38,0,31.6);c.quadraticCurveTo(2.6,38,6.6,39.4);for(const y of[25.4,28.2]){c.moveTo(.4,y);c.arc(0,y,.4,0,TAU)}break;
+   case'pancarte':c.moveTo(-8,32);c.lineTo(0,23);c.lineTo(8,32);c.moveTo(.9,22.4);c.arc(0,22.4,.9,0,TAU);c.rect(-11,32,22,12);c.moveTo(-3,35);c.lineTo(3,41);c.moveTo(3,35);c.lineTo(-3,41);break;
+   case'pantoufle':c.moveTo(-11,28);c.quadraticCurveTo(-9.4,25,-6.6,26);c.quadraticCurveTo(-2,38,5,37.4);c.quadraticCurveTo(12,38.6,12,42.6);c.lineTo(2,42.6);c.quadraticCurveTo(-4,41,-7.6,35);c.lineTo(-8.4,43);c.lineTo(-10.6,43);c.lineTo(-11,28);c.moveTo(6,29);c.lineTo(6,33);c.moveTo(4,31);c.lineTo(8,31);break;
+   case'porte':c.moveTo(-9.6,45);c.lineTo(-9.6,32);c.quadraticCurveTo(-9.6,23,0,22);c.quadraticCurveTo(9.6,23,9.6,32);c.lineTo(9.6,45);c.moveTo(-12,45);c.lineTo(12,45);c.moveTo(0,22);c.lineTo(0,45);for(const k of[-1,1]){c.moveTo(k*9.6,30);c.lineTo(k*4.6,30);c.moveTo(k*9.6,41);c.lineTo(k*4.6,41);c.moveTo(k*3.4+1.5,36);c.arc(k*3.4,36,1.5,0,TAU)}break;
+   case'ok':c.moveTo(-9,24);c.lineTo(9,24);c.quadraticCurveTo(12,24,12,27);c.lineTo(12,37);c.quadraticCurveTo(12,40,9,40);c.lineTo(-1.6,40);c.lineTo(-6.6,45.4);c.lineTo(-6.4,40);c.lineTo(-9,40);c.quadraticCurveTo(-12,40,-12,37);c.lineTo(-12,27);c.quadraticCurveTo(-12,24,-9,24);c.moveTo(-1.4,32);c.ellipse(-4.6,32,3.2,4,0,0,TAU);c.moveTo(2.4,28);c.lineTo(2.4,36);c.moveTo(7,28);c.lineTo(2.6,32.4);c.lineTo(7.2,36);break;
+   case'cintre':c.moveTo(-2.4,25);c.bezierCurveTo(-2.4,20,4,21,3,25.4);c.quadraticCurveTo(0,27.4,0,31);c.lineTo(-11,39.4);c.quadraticCurveTo(-12.6,42,-9.6,42);c.lineTo(9.6,42);c.quadraticCurveTo(12.6,42,11,39.4);c.lineTo(0,31);break;
+   case'echec':c.save();c.translate(0,36);c.rotate(1.08);c.translate(0,-35);c.moveTo(-5.4,47);c.lineTo(5.4,47);c.lineTo(4.4,43.6);c.lineTo(-4.4,43.6);c.closePath();c.moveTo(-3,43.6);c.quadraticCurveTo(-1.6,38,-2.4,33);c.moveTo(3,43.6);c.quadraticCurveTo(1.6,38,2.4,33);c.moveTo(-3.4,33);c.lineTo(3.4,33);c.moveTo(-2.6,33);c.lineTo(-4.4,27);c.quadraticCurveTo(0,24.4,4.4,27);c.lineTo(2.6,33);c.moveTo(0,25.4);c.lineTo(0,20.4);c.moveTo(-2,22.4);c.lineTo(2,22.4);c.restore();c.moveTo(-12,46);c.lineTo(12,46);break;
+   case'chut':ring(10.6);for(const x of[-3.8,3.8]){c.moveTo(x+.8,31);c.arc(x,31,.8,0,TAU)}c.moveTo(-5.4,38.4);c.lineTo(5.4,38.4);for(const x of[-3.6,0,3.6]){c.moveTo(x,36.4);c.lineTo(x,40.4)}break;
+   case'dragon':c.moveTo(4.4,28);c.quadraticCurveTo(-1,25.4,-4,29);c.lineTo(-9.6,30.4);c.quadraticCurveTo(-12.4,31.6,-11.6,34.6);c.lineTo(-8.4,34.4);c.lineTo(-7.4,36.6);c.lineTo(-5.8,34.4);c.lineTo(-1,35.4);c.lineTo(-8.6,39.4);c.quadraticCurveTo(-4,42.6,1.4,40.4);c.quadraticCurveTo(3.4,43,2.4,46.6);c.moveTo(4.4,28);c.quadraticCurveTo(11.6,33,11.4,46.6);c.moveTo(1.4,26.8);c.quadraticCurveTo(4,22.4,10,21.4);c.quadraticCurveTo(8,24.6,6.4,29.4);c.moveTo(9.2,33.6);c.lineTo(12.8,32.6);c.lineTo(10.8,37.6);c.moveTo(-1.4,30.8);c.lineTo(1,30.4);break;
+   case'fantome':c.moveTo(-8,45);c.lineTo(-8,31);c.quadraticCurveTo(-7.6,22,0,22);c.quadraticCurveTo(7.6,22,8,31);c.lineTo(8,45);c.lineTo(4,41.6);c.lineTo(0,45);c.lineTo(-4,41.6);c.closePath();for(const x of[-3,3]){c.moveTo(x+.9,30);c.ellipse(x,30,.9,1.5,0,0,TAU)}c.moveTo(1.6,36);c.ellipse(0,36,1.6,2,0,0,TAU);break;
+   case'enfer':c.moveTo(-10,45);c.lineTo(-10,31);c.quadraticCurveTo(-9,22,0,21.4);c.quadraticCurveTo(9,22,10,31);c.lineTo(10,45);c.moveTo(-12,45);c.lineTo(12,45);c.moveTo(-6.4,45);c.quadraticCurveTo(-7.4,39,-4.4,34.6);c.quadraticCurveTo(-3.8,37.6,-2.4,38.4);c.quadraticCurveTo(-2.4,32,.6,27.6);c.quadraticCurveTo(1.2,33,2.8,37.6);c.quadraticCurveTo(4.2,36.6,4.4,34);c.quadraticCurveTo(7.6,39,6.4,45);break;
+   case'trialO':ring(11);c.moveTo(2.4,27.4);c.arc(0,34,7,-1.22,1.22,true);c.quadraticCurveTo(-4.6,34,2.4,27.4);break;
+   case'choix':c.moveTo(0,21);c.lineTo(0,47);c.moveTo(-3.6,47);c.lineTo(3.6,47);c.moveTo(-1,23.6);c.lineTo(8,23.6);c.lineTo(11.6,26.8);c.lineTo(8,30);c.lineTo(-1,30);c.closePath();c.moveTo(1,33);c.lineTo(-8,33);c.lineTo(-11.6,36.2);c.lineTo(-8,39.4);c.lineTo(1,39.4);c.closePath();break;
+   case'soleil':c.moveTo(6,34);c.arc(0,34,6,0,TAU);for(let i=0;i<8;i++){const a=i*TAU/8;c.moveTo(Math.cos(a)*8.8,34+Math.sin(a)*8.8);c.lineTo(Math.cos(a)*12,34+Math.sin(a)*12)}c.moveTo(-3.8,34);c.quadraticCurveTo(0,30.4,3.8,34);c.quadraticCurveTo(0,37.6,-3.8,34);c.moveTo(.6,34);c.arc(0,34,.6,0,TAU);break;
+   case'fanee':c.moveTo(-8,38);c.lineTo(3,38);c.lineTo(1.6,46);c.lineTo(-6.6,46);c.closePath();c.moveTo(-2.5,38);c.bezierCurveTo(-3.4,26,0,21.6,4.4,22.6);c.quadraticCurveTo(7.6,23.6,7.8,27.4);c.moveTo(9.6,30);c.arc(7.8,30,1.8,0,TAU);for(const [a,b] of[[-4,31],[-2.4,36],[1.6,37],[4.4,33.6]]){c.moveTo(7.8+a*.42,30+(b-30)*.42);c.lineTo(7.8+a,b)}c.moveTo(-2.9,32);c.quadraticCurveTo(-8,29.6,-9.6,33.6);c.quadraticCurveTo(-6,35,-2.9,32);break;}
 }
 const PR=[[12,15],[15,21.5],[20,26],[30,29.5],[44,32.5],[58,35.5],[70,39],[82,45],[92,53],[99,60],[103,63]],lar=y=>{for(let i=1;i<PR.length;i++)if(y<=PR[i][0]){const a=PR[i-1],b=PR[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return 63};
 const ST=[[-1,-.9,2],[-.9,-.74,1],[-.74,-.5,0],[-.5,-.22,1],[-.22,.06,2],[.06,.3,3],[.3,.5,4],[.5,.62,5],[.62,.74,6],[.74,.86,4],[.86,.95,3],[.95,1,7]];
@@ -5519,12 +5580,12 @@ function combat5(D){
     if(T.perce!=null){if(O.ts2&&T.perce2==null&&g>O.op2)return attend(o.op2,O.op2);const u=S01(gt,T.perce2!=null?T.perce2:T.perce,TPS.appui),v=T.C.vers(g);return u<1?lp(T.tp,v,ez(u)):v}
     return O&&g>O.op?attend(o.op,O.op):T.C.vers(g)}
   function lance(T){const j=J(),av=j.T,P=pose();T.t0=gt;if(T.g==='ultime'&&j.reprise){T.t0=gt-tempsJeu(T.C,D.reprise[0]);j.reprise=false}
-    if(av)j.prec={p:av.p,t:temps5(av),gt};T.td0=T.C.vers(gt-T.t0);fondDe(T,P,TPS.raccord);T.son=T.td0;for(const q of T.L){q.a+=T.t0;q.b+=T.t0} j.T=T;j.dernier=T.ids[T.ids.length-1]}
+    if(av)j.prec={p:av.p,t:temps5(av),gt};T.td0=T.C.vers(gt-T.t0);fondDe(T,P,TPS.raccord);T.son=T.td0;if(T.g==='rage'&&S.rage1==null)S.rage1=S.hits; for(const q of T.L){q.a+=T.t0;q.b+=T.t0} j.T=T;j.dernier=T.ids[T.ids.length-1]}
   const fondDe=(T,A,d0)=>{for(const n of CORPS()){const f=T.p[n+'0'],P=A[n],t0=T.td0;if(!f||!P)continue;const d=Math.min(.7,Math.max(d0,Math.abs(P.x-f(t0).x)/110));T.p[n]=s=>s>=t0+d?f(s):mele(P,f(s),ez((s-t0)/d))}};
   const mele=(P,Q,u)=>P.av==null||Math.abs(P.x-Q.x)<30&&(P.av<.5)===(Q.av<.5)?melePose(P,Q,u):u<.5?Object.assign({},P,{a:P.a*(1-2*u)}):Object.assign({},Q,{a:Q.a*(2*u-1)});
   const pose=()=>{const T=J().T,p=T?T.p:J().garde,t=T?temps5(T):1,A={};for(const n of CORPS())if(p[n])A[n]=p[n](t);return A};
   function echec(T,w){const t=temps5(T),p=T.p,A=pose(),P=A.f,o=p.ouv,ferme=T.ferme!=null,ult=T.g==='ultime',reste0=Math.max(w-CAD.debut,p.rate||p.BG?TPS.bras:0,D.reste?D.reste(P):0);p.sec=(p.sec||[]).filter(s=>s[0]<=t);
-    if(p.rate)p.rate(t);if(!ferme)LB.parfait.fin();if(p.chocs)p.chocs=p.chocs.filter(e=>e.t<=t);
+    if(p.rate)p.rate(t);if(ferme)LB.feats.unlock('5-ferme');else LB.parfait.fin();if(p.chocs)p.chocs=p.chocs.filter(e=>e.t<=t);
     const loin=(q,d)=>{q.manque=1;(ferme?['ts','hit']:['to','tc','op','ts','hit','fe']).forEach((n,i)=>{q[n]=LOIN+i});if(ferme)q.fe=t-d;q.gu=t-d+.9};
     if(T.perce!=null){o.ts2=LOIN;o.hit2=LOIN+1;o.fe2=t}else loin(o,0);if(p.sorts)p.sorts.forEach(({q,D:d})=>loin(q.ouv,d));p.tb=null;{const n=S.blesse;p.bl=()=>n}
     if(p.nuit&&!ult){const n0=p.nuit(t);p.nuit=s=>n0*(1-ez(S01(s,t,.9)))}
@@ -5534,7 +5595,7 @@ function combat5(D){
     T.arret={t,gt};T.fin=gt+reste;if(ult)J().reprise=true}
   const tenus=()=>J().T?J().T.L.filter(q=>q.k==='tenir'):[],prochain=T=>T&&!T.arret&&T.L.find(q=>!q.res&&q.k!=='rien');
   function reussi(T,q,parf){q.res=q.src.res='ok';T.ok++;if(parf){T.parf++;S.perfects++}}
-  function rate(T,q){const y=T.L[T.L.indexOf(q)+1];q.res=q.src.res='rate';T.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.a-gt:99);S.hp--;S.hits++;S.hurtT=gt;son('touche');tremble(CHOC.touche);LB.feats.hit(q.k==='tenir'?'hold':'tap');vies();
+  function rate(T,q){const y=T.L[T.L.indexOf(q)+1];q.res=q.src.res='rate';T.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.a-gt:99);S.hp--;S.hits++;S.hurtT=gt;son('touche');tremble(CHOC.touche);LB.feats.hit(q.k==='tenir'?'hold':q.k==='saut'?'saut':q.src.baton?'baton':'tap');vies();
     if(S.hp<=0){echec(T,9);perd()}}
   function juge(T,q){const p=S.pl;if(!LB.hero.stops(p))return rate(T,q);
     const parf=LB.hero.perfect(p,gt),saut=q.k==='saut';LB.hero.stopped(p);if(saut)LB.hero.saute();reussi(T,q,parf);
@@ -5546,10 +5607,10 @@ function combat5(D){
   const enLecon=()=>S.ph===1&&S.dk!=='hard'&&!S.d.trial&&!LB.lecon.faite(),delai=()=>enLecon()?LOIN:N().percer;
   const ouverte=T=>{const O=T&&T.C.ouv;if(!O||T.rate||T.perce!=null||T.arret||T.L.some(q=>!q.res&&q.k!=='rien'))return false;const g=gt-T.t0;return g>=O.op-.02&&g<=O.op+delai()};
   const ouverte2=T=>{const O=T&&T.C.ouv;if(!O||!O.ts2||T.perce==null||T.perce2!=null||T.arret)return false;const g=tg(T);return g>=O.op2-.02&&g<=O.op2+N().percer};
-  function perce(T){T.tp=temps5(T);if(T.perce!=null)T.perce2=gt;else T.perce=gt;LB.tuto.note('pierce');if(enLecon())LB.lecon.reussie();S.lanceT=gt;const o=T.p.ouv;son('riposte',o.gros?.6:1);LB.feats.unlock('k-riposte')}
+  function perce(T){T.tp=temps5(T);if(T.perce!=null)T.perce2=gt;else T.perce=gt;LB.tuto.note('pierce');if(enLecon())LB.lecon.reussie();S.lanceT=gt;const o=T.p.ouv;son('riposte',o.gros?.6:1);LB.feats.unlock('k-riposte');LB.feats.unlock('5-percer')}
   function frappe(T){T.fait=true;const p=T.p,o=p.ouv,taps=T.L.filter(q=>q.k==='tap'||q.k==='saut').length,n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(taps,T.parf)));T.coup=gt;S.cible=D.cible(p,o.hit);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
     son('impact');LB.impact.stop();tremble(CHOC.contre);
-    if(D.note)D.note(p);if(T.g==='rage'){const i=D.noms.indexOf(p.id);S.etat5=Object.assign({},S.etat5,{[p.id]:true});S.blesse=Math.max(S.blesse,i+1)}
+    if(D.note)D.note(p);if(T.g==='rage'){const i=D.noms.indexOf(p.id);S.etat5=Object.assign({},S.etat5,{[p.id]:true});S.blesse=Math.max(S.blesse,i+1);if(S.ph===1&&i===0&&S.hits===S.rage1)LB.feats.award('5-main')}
     vies();if(S.bossHp<=0)(D.vaincu||gagne)(T)}
   return{
     debut(){NIV=NIVEAU[S.dk];S.etat5=D.depart?D.depart():{};S.blesse=0;S.cible=null;const g=Object.assign({id:'attente',K:[[0,Object.assign({},D.garde)],[2,{}]],len:1,beats:[],sec:[],jeu:1},D.attente&&D.attente());S.jeu={T:null,prec:null,suiv:null,dernier:null,garde:g};habille(g,1);D.pose(g)},
@@ -7361,15 +7422,15 @@ const combat3=combat5({ph:'p3',get corps(){return deux3()?['f','fs']:['f','fa']}
   pose(p){if(p.K&&p.K.plante&&!p.plante0)p.plante0=p.K.plante;if(p.plantes&&p.sorts)p.plante0=p.plantes[0];pose3(p)},
   revient:retour3,fente:(p,P,t,n)=>fente3(p,P,t,n==='f'?'g':n==='fa'?'v':'s'),
   cible:(p,h)=>{if(p.ouv.par==='vieux')return AV.geo(p.fa(h)).poitrine;const G=GT.geo(p.f(h),0,barreDe(p,h));return p.ca?G.coeur:ouG(G,p.ouv)},
-  note(p){if(p.ouv.gros)S.lot3[p.id]=p},vaincu:()=>deux3()?gagne():passe3(),
+  note(p){if(p.ouv.gros)S.lot3[p.id]=p},vaincu(){if(!deux3())return passe3();if(LB.feats.hits()===S.recu2)LB.feats.award('5-vie');gagne()},
   rendre:(c,p,t,amb)=>rendre3(c,p,t,amb)});
-function passe3(){const T=S.jeu.T;S.mode='ko';S.t0=gt;S.film=S.d.trial?null:S.sortie||film3(T.p);if(S.film)$('live').textContent=TXT[3].union();S.apres=partie2;LB.scene.joue('p3mid',partie2,S.d.trial)}
+function passe3(){const T=S.jeu.T;if(!LB.feats.hits())LB.feats.award('5-deux');S.mode='ko';S.t0=gt;S.film=S.d.trial?null:S.sortie||film3(T.p);if(S.film)$('live').textContent=TXT[3].union();S.apres=partie2;LB.scene.joue('p3mid',partie2,S.d.trial)}
 function partie2(){LB.scene.fin();const f=S.film,q=f&&f.cam(f.len),av=S.jeu;Object.assign(S,{apres:null,film:null,sortie:null,sortieDe:null,part:2,mode:'play',finalDone:false,suite:gt+TPS.debut},LB.rageState.fresh());S.bossMax=S.bossHp=S.d.bd.hp3;S.lot3=Object.assign({naissance:f?f.E.p:pNais()},S.lot3);PHASES[3].debut(); GT.rends(0);S3.Q.jette('FLA');if(q)S.cam0=[gt,q];vies()}
 const film3=U=>{const E=sPassage(U&&U.id==='ultime1'?U:null);return{E,len:E.len,dec:PSC,nom:20.3+PSD,sons:SON_PS,mus:19.3+PSD,cam:t=>cadre(CAM_PS,t),noir:()=>0,bandes:t=>S01(t,PSC,.35)*(1-S01(t,E.len-.4,.35)),dessine(c,t){rendreFilm(c,E,t,gt)}}},
   fin3=U=>{const E=sFin3(U&&U.id==='ultime2'?U:null);return{E,len:E.len,dec:F3C,sons:SON_F3,cam:t=>cadre(CAM_F3,t),noir:t=>ez(S01(t,E.len-1.5,1.4)),bandes:t=>S01(t,F3C,.35),dessine(c,t){rendreFilm(c,E,t,gt)}}};
 const debut3=combat3.debut;
 PHASES[3]=Object.assign(combat3,{uses:['jeu','p3'],
-  debut(){S.part=S.part||1;S.lot3=S.lot3||{};if(deux3())for(const id in PLAN3)if(!S.lot3[id]&&(id!=='rage2a'||S.dk==='hard'))S.lot3[id]=PLAN3[id]();CAG=garde3();debut3.call(this)},
+  debut(){S.part=S.part||1;S.recu2=LB.feats.hits(); S.lot3=S.lot3||{};if(deux3())for(const id in PLAN3)if(!S.lot3[id]&&(id!=='rage2a'||S.dk==='hard'))S.lot3[id]=PLAN3[id]();CAG=garde3();debut3.call(this)},
   entree(){const E=sEntree3();return{E,len:E.len,nom:10,sons:SON_E3,cam:t=>cadre(CAM_E3,t),noir:t=>ez(1-S01(t,.1,.8)),bandes:t=>1-S01(t,E.len-.4,.35),dessine(c,t){rendreFilm(c,E,t,t+3)}}},
   devance(){const T=S.jeu&&S.jeu.T;if(S.mode==='play'&&deux3()&&T&&T.g==='ultime')devance5([[S3.Q,'CAS LIV CL']])},
   sortie:U=>S.part===1?film3(U):fin3(U)});
