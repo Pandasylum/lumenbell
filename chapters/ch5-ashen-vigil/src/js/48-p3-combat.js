@@ -42,4 +42,6 @@ const debut3=combat3.debut;
 PHASES[3]=Object.assign(combat3,{uses:['jeu','p3'],
   debut(){S.part=S.part||1;S.lot3=S.lot3||{};if(deux3())for(const id in PLAN3)if(!S.lot3[id]&&(id!=='rage2a'||S.dk==='hard'))S.lot3[id]=PLAN3[id]();CAG=garde3();debut3.call(this)},
   entree(){const E=sEntree3();return{E,len:E.len,nom:10,sons:SON_E3,cam:t=>cadre(CAM_E3,t),noir:t=>ez(1-S01(t,.1,.8)),bandes:t=>1-S01(t,E.len-.4,.35),dessine(c,t){rendreFilm(c,E,t,t+3)}}},
+  /* la salle abîmée et le plein jour servent au dernier contre de Cendre-Argent : cuits pendant l'ultime, une pièce par image */
+  devance(){const T=S.jeu&&S.jeu.T;if(S.mode==='play'&&deux3()&&T&&T.g==='ultime')devance5([[S3.Q,'CAS LIV CL']])},
   sortie:U=>S.part===1?film3(U):fin3(U)});
