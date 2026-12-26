@@ -29,6 +29,6 @@ PLANS.push({g:'La montée',id:'fin',lab:'Fin de la phase',mus:6,len:()=>FI.len,g
 for(let k=0;k<6;k++){for(const v of [0,1])PLANS.push({g:NOM[k],id:'s'+k+'ab'[v],lab:SO7[k][v].lab,mus:k,len:()=>suite(k,v).len-DE,ge:()=>gestesDe(suite(k,v)).map(g=>[g[0]-DE,g[1]-DE,g[2],g[3]]),f:(c,t,a)=>palier(c,t+DE,a,suite(k,v))});
  PLANS.push({g:NOM[k],id:'l'+k,lab:'Le palier entier',mus:k,len:()=>suite(k,TIR[k],{long:1}).len,ge:()=>gestesDe(suite(k,TIR[k],{long:1}),1),f:(c,t,a)=>palier(c,t,a,suite(k,TIR[k],{long:1}),{long:1})})}
 for(let j=0;j<5;j++)PLANS.push({g:'Les pièges',id:'p'+j,lab:TRA[j],mus:j,len:()=>piegeT(j).len,ge:()=>gestesP(piegeT(j)),f:(c,t,a)=>volee(c,t,a,piegeT(j))});
-PLANS.push({g:NOM[0],id:'salle',lab:'La salle, vide',mus:0,len:()=>8,ge:()=>[],f:(c,t,a)=>{S1.decor(c,a);FA.toile(c,0,S1.CA,a,{la:1,lum:.4});S1.air(c,a)}});
+SA.forEach((S,k)=>PLANS.push({g:NOM[k],id:k?'salle'+(k+1):'salle',lab:'La salle, vide',mus:k,len:()=>8,ge:()=>[],f:(c,t,a)=>{S.decor(c,a);FA.toile(c,k,S.CA,a,{la:1,lum:.4});S.air(c,a)}}));
 /*FILTRE*/for(const p of PLANS)Object.defineProperty(p,'duree',{get(){return p.len()}});
-return{plans:PLANS,ET,NIV,init(){PR.init();SL.init({ferme:1});PO.init();PA.init();GO.init();FA.init()},draw(c,i,t,a){SL.cx=480;c.save();PLANS[i].f(c,t,a);c.restore()}};
+return{plans:PLANS,ET,NIV,salle(n){PR.init();SL.init({ferme:1});return SA[n-1].image()},init(){PR.init();SL.init({ferme:1});PO.init();PA.init();GO.init();FA.init()},draw(c,i,t,a){SL.cx=480;c.save();PLANS[i].f(c,t,a);c.restore()}};

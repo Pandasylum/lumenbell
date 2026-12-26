@@ -16,7 +16,8 @@ button{background:#1b2143;color:var(--tx);border:1px solid var(--line);border-ra
 <div class="bar"><b>Lecture</b><button id="pause">Pause</button><button id="lent">Ralenti</button><button id="mus">Musique</button></div>
 <div class="bar" id="niv"><b>Difficulté</b><button data-n="0">Facile</button><button data-n="1">Normal</button><button data-n="2">Difficile</button><span class="sep"></span><button data-r="0">Réussi</button><button data-r="1">Raté une fois</button></div>
 <div class="bar" id="six"><b>Tour du Chapitre VI</b><button data-s="1">Gardée</button><button data-s="0">Sacrifiée</button></div><div id="vues"></div>
-<script>/*JS*/
+<script>/*CUITES*/
+/*JS*/
 (()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],cv=$('#cv'),x=cv.getContext('2d');let cur=0,t=0,amb=3,last=0,stop=false,vit=1,G=[],fin=1,lents=0;const DP=devicePixelRatio||1,larg=()=>cv.getBoundingClientRect().width||900,haute=()=>Math.min(DP,Math.max(1,1920/larg())),basse=()=>Math.min(haute(),Math.max(.8,960/larg()));
 const fit=()=>{const r=larg();fin=Math.min(haute(),Math.max(basse(),fin));cv.style.aspectRatio='1199/540';cv.width=Math.round(r*fin);cv.height=Math.round(r*fin*540/1199)};
 const pose=(y,t)=>{const k=cv.height/540;y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,cv.width,cv.height);y.setTransform(k,0,0,k,(cv.width-960*k)/2,0);PL.draw(y,cur,t,t===undefined?0:amb)};
@@ -30,5 +31,6 @@ $$('[data-n]').forEach(b=>b.onclick=()=>{PL.ET.n=+b.dataset.n;regle();va(cur)});
 let gr='';PL.plans.forEach((p,i)=>{if(p.g!==gr){gr=p.g;const r=document.createElement('div');r.className='bar';r.innerHTML='<b></b>';r.firstChild.textContent=gr;$('#vues').appendChild(r)}const b=document.createElement('button');b.textContent=p.lab;b.onclick=()=>va(i);$('#vues').lastChild.appendChild(b)});
 $('#pause').onclick=e=>{stop=!stop;e.currentTarget.classList.toggle('on',stop);son()};$('#lent').onclick=e=>{vit=vit===1?.35:1;e.currentTarget.classList.toggle('on',vit!==1)};$('#mus').onclick=e=>{ouvre=!ouvre;e.currentTarget.classList.toggle('on',ouvre);son()};
 $('#tl').onclick=e=>{const r=$('#tl').getBoundingClientRect();saute((e.clientX-r.left)/r.width*PL.plans[cur].duree)};
-PL.init();regle();fin=haute();fit();addEventListener('resize',()=>{fit();dessine()});va(1);PL.pret=1;(function f(n){requestAnimationFrame(f);if(window.__arret)return;const dt=Math.min(.05,(n-last)/1000||0);last=n;if(chauffe.length)return tiede();if(stop)return;/* l'appareil peine : image un peu moins fine plutôt que saccadée */lents=dt>.023?lents+1:Math.max(0,lents-.5);if(lents>30&&fin>basse()){fin=Math.max(basse(),fin*.85);lents=0;fit()}t+=dt*vit;amb+=dt*vit;if(t>PL.plans[cur].duree)t=0;dessine();if(ouvre)son()})(0);window.PL=PL})()
+(async()=>{/* les salles, déjà peintes : on les ouvre avant de commencer */for(const n in window.CUITES||{}){const i=new Image();i.src=CUITES[n];await i.decode();const e=document.createElement('canvas');e.width=i.width;e.height=i.height;e.getContext('2d').drawImage(i,0,0);CUITES[n]=e}
+PL.init();regle();fin=haute();fit();addEventListener('resize',()=>{fit();dessine()});va(1);PL.pret=1;(function f(n){requestAnimationFrame(f);if(window.__arret)return;const dt=Math.min(.05,(n-last)/1000||0);last=n;if(chauffe.length)return tiede();if(stop)return;/* l'appareil peine : image un peu moins fine plutôt que saccadée */lents=dt>.023?lents+1:Math.max(0,lents-.5);if(lents>30&&fin>basse()){fin=Math.max(basse(),fin*.85);lents=0;fit()}t+=dt*vit;amb+=dt*vit;if(t>PL.plans[cur].duree)t=0;dessine();if(ouvre)son()})(0)})();window.PL=PL})()
 </script></body></html>

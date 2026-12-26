@@ -1,5 +1,5 @@
 /* les salles du temple déjà refaites ; les autres gardent l'ancien palier en attendant */
-const SA=[S1],CAD=k=>SA[k]?SA[k].CA:PA.CA;
+const SA=[S1,...(typeof S2==='object'?[S2]:[]),...(typeof S3==='object'?[S3]:[]),...(typeof S4==='object'?[S4]:[]),...(typeof S5==='object'?[S5]:[]),...(typeof S6==='object'?[S6]:[])],CAD=k=>SA[k]?SA[k].CA:PA.CA;
 /* ================= Un palier, du premier pas à la porte =================
    suite(k, v, o) : tous les instants, d'après la difficulté et le geste raté. o.long : il entre à pied et repart ; sinon on arrive quand le géant est debout. */
 const L_=86,V_=240,marcheV=(c,x,a,o)=>{o=o||{};const y=o.y==null?ZV:o.y,z=o.k||KV,L=L_*z/KV;LB._mo={ph:x/L,h:0,pas:.6*L/z/2,yr:0,yv:0};c.save();c.fillStyle='rgba(6,8,24,.45)';c.beginPath();c.ellipse(x,y+1,46*z/KV,5,0,0,7);c.fill();const r=LB.drawWatcher(c,x,y,'walk',a,{id:o.id||'v',lanternCol:'#ffe066',scale:z,lamp:o.lamp});LB._mo=null;c.restore();return r};
@@ -17,7 +17,7 @@ function palier(c,t,a,Q,o){o=o||{};VI.on=SA[Q.k]?1:0;VI.L=null;const {k,S}=Q,g=g
  /* les dalles tremblent : chaque appui du géant, chaque coup, le choc */const sec=Q.coups.reduce((n,C)=>t>=C&&t<C+.6?n+Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)+(cs>=0&&cs<.6?Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(SA[k]?VI.APP.map(q=>[q[0]*GO.L[k].LV,0,q[1]]):GO.L[k].APP||[]).reduce((n,[b,,f])=>{const v=t-Q.leve[0]-b*(Q.leve[1]-Q.leve[0])/GO.L[k].LV;return v>=0&&v<.4?n+Math.exp(-v*11)*Math.sin(v*62)*1.5*f:n},0);
  c.save();c.translate(0,sec);(SA[k]?SA[k].decor(c,a):PA.decor(c,a,k,{porte:o.porte||0}));const rl=Q.rentre?sm(w(t,Q.rentre[1]-.5,Q.rentre[1])):0;FA.toile(c,k,CAD(k),a,{la:!Q.libre||t<Q.libre[1]?1-sm(w(t,Q.sort[0],Q.sort[0]+.2)):sm(w(t,Q.rentre[1]-.2,Q.rentre[1])),lum:Q.rentre&&t>Q.libre[1]?rl:o.eveil||0});SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);
  /* les marques d'abord : elles restent jusqu'à la fin */const pi=i=>[Math.max(HX+150,FX_-210+18*i),ZF-6];if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)(SA[k]?SA[k].blessure:cassure)(c,pi(i)[0],pi(i)[1]-4,t-C,SA[k]?96:62+8*(k===4?1:0),11+k*3+i,IMPACT[k].G)});c.save();if(SA[k]){/* rien ne déborde sur la bordure de marbre */c.beginPath();c.rect(-200,-100,1500,582.5);c.clip()}Q.passes.forEach(q=>{if(t>=q.t)S.trac(c,t-q.t,{m:q.m})});c.restore();
- if(!gar&&cs>0)encre(c,k,cs,a);
+ if(!gar&&cs>0)(SA[k]?VI.encre:encre)(c,k,cs,a);
  if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);
  let R=null;if(t>Q.leve[0]&&cs<2.9)R=(SA[k]&&t<Q.leve[1]?(c,k,x,y,a,o)=>VI.leve(c,k,x,y,a,o.lev,o):GO.geant)(c,k,gx,gy,a,{s:TG[k],jour:1,lev:w(t,...Q.leve),g,casse:cs>=0?cs:null,de:cs<0?FX_:null,dey:ZF,hit:cs>=0?PTk(k,gx):null,fin:gar?'lum':'encre',teinte:K7.HA[COL[k]]});
  if(vol>.02){c.fillStyle=`rgba(5,7,24,${.5*Math.min(1,vol)})`;c.beginPath();c.ellipse(gx,ZG+2,230*(1-.3*vol),14,0,0,7);c.fill()}
