@@ -30,3 +30,11 @@ Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--mue
 - PV du Veilleur 6, 4, 3 ; appui 0,67, 0,33, 0,25 s. En Difficile, un geste de plus par sort.
 - Défaite : les lanternes s'éteignent une à une, il se relève en bas ; la marche tombée le reste.
 - Fin : fenêtre sur le ciel, la cloche sonne deux fois plus haut, il monte vers la lumière.
+
+## Les cinq autres salles du temple (26 déc. 2026, à juger)
+- Même temple que la salle du Colosse (validée), une idée par salle : l'Ancien (`salle2.js`, rotonde, chutes d'eau, coupole d'écailles, lentille de phare), le Cerf (`salle3.js`, colonnes en arbres de marbre), le Scribe (`salle4.js`, bibliothèque de glace à deux étages, livre ouvert), le Désenchaîné (`salle5.js`, sanctuaire aux cierges, soleil d'épées), le Dragon (`salle6.js`, voûte en ailes de verre, géodes, rose).
+- `galbe.js` : colonnes, socles et disques en volume calculé (`GB.fut`, `GB.disque`), teintes par salle (`GB.teinte`).
+- Décors cuits d'avance : `cuire.js` peint chaque salle vide et la range dans `cuites/N.webp`. Après toute retouche d'une salle : `python3 build.py /tmp/cru.html --muet --cru`, puis `node cuire.js /tmp/cru.html N`, puis reconstruire. Sinon la page montre l'ancienne image.
+- `--cru` : sans les images cuites (la page les repeint, lent). `--salle1` : la salle du Colosse seule.
+- Encre d'une tour perdue : épaisse, elle suit les joints des dalles et reflète un peu la salle. Dalles arrachées : découpées dans le vrai sol de la salle. Poussière et rouille : des voiles et des grains.
+- Un arc se découpe plus fin vers ses pieds (sinus), sinon il paraît cassé. Une porte ouverte montre toujours un lieu derrière.
