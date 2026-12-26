@@ -7,8 +7,8 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 
 | Fichier | Contenu |
 |---|---|
-| `jeu1.js` (`C1`) | les pièces du jeu dont les combos sont faits : chaîne, boulet et plaie de la poitrine du Colosse (C1) ; `souffle`, `langues`, `boulette`, `queue`, `tison`, `explose` avec la matière du C6 (`F6`) |
-| `gestes1.js` (`GS`) | le corps du Colosse par pistes de clés : marteau, main gauche libre, boule, poitrine ouverte |
+| `jeu1.js` (`C1`) | les pièces du jeu dont les combos sont faits : chaîne et boulet du Colosse (C1) ; `poitrine` = la lueur devant le trou ; `souffle`, `langues`, `boulette`, `queue`, `tison`, `explose` avec la matière du C6 (`F6`) |
+| `gestes1.js` (`GS`) | le corps du Colosse par pistes de clés : marteau, main gauche libre, boule, poitrine ouverte ; `trou` = le trou dans la carapace |
 | `combo1.js` | outils communs (éclat `creve`, ronde de braises, vortex, poitrine à percer) et La danse des chaînes |
 | `combo2.js` | Le marteau de guerre : la braise du marteau dit si le coup part |
 | `suite6.js` | déroulé, ratés, barre des temps, liste des plans |
@@ -21,5 +21,5 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 - Contre en deux coups : `DM` le menton, `DC` le crâne, où l'ombre se brise.
 - Marques au sol (Kevin, 26 déc. : « onde, fissure, ect bien intégré dans le décors, pas en effet moche mis par dessus ») : l'onde lève les vraies dalles, la fissure est découpée dans l'image du sol, `suie` teinte ces dalles et la braise rougeoie dans leurs vrais joints, lus dans l'image. Jamais d'ellipse floue posée dessus.
 - **Une seule famille d'effets** (Kevin, 26 déc., 14 h 03) : `F6` (build.py) lit `masse`, `bandeC`, `flammeJ`, `foyer6`, `choc6`, `boule6` dans les sources du Chapitre VI, à une seule rampe de feu. Pour une autre salle : changer la rampe (`GF`), jamais la matière. Tant que la PR 678 n'est pas dans `main`, build.py lit sa branche (`git fetch origin claude/project-thread-vbk8m0`).
-- La plaie de la poitrine : `breche` et le contour `PO` du Chapitre I, posés dans le repère du torse (`I.A`). La traînée de la boule passe derrière le géant (`file`, dans `fond`).
+- Le trou de la poitrine (`trou`, gestes1.js) est peint DANS le corps, par un crochet de build.py dans `vifCore_` : avant les bras, la bandoulière et la tête, coupé au bord du corps, teinté comme lui. Jamais posé par-dessus le géant fini. Bord `TL`, fissures `FI` dans les joints des plaques ; la bandoulière glisse sur la hanche (`trouK`) ; la braise s'éteint après le percer (`ete`). La traînée de la boule passe derrière le géant (`file`, dans `fond`).
 - Touché sans dôme : `surLui` laisse toujours voir le Veilleur au travers du feu.

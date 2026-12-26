@@ -45,11 +45,14 @@ js=un(js,"VI.S.te(()=>{const im=","(VI.S.te||(f=>f()))(()=>{const im=")
 # la braise sous les dalles levées : un creux sombre au fond, le feu couve vers nous et rougit la tranche des dalles
 js=un(js,"c.fillStyle=o.lum;c.fillRect(E0[0],y0+3,C0[0]-E0[0]+9,y1-y0);c.restore()}","{const G=c.createLinearGradient(0,y0+1,0,y1+1);G.addColorStop(0,'#1a0c18');G.addColorStop(.45,'#5e2018');G.addColorStop(.85,'#c8561f');G.addColorStop(1,'#7a2c1a');c.fillStyle=G}c.fillRect(Math.min(A0[0],E0[0])-2,y0-1,U+60,y1-y0+3);c.restore()}")
 js=un(js,"K6.ligne(c,[[E[0],E[1]+ep],[C[0],C[1]+ep]],T('temple',.1),1.2);","if(o.lum&&z>3){const Y=Math.max(E[1],C[1])+ep,G=c.createLinearGradient(0,Y-ep,0,Y);G.addColorStop(0,'rgba(255,130,56,0)');G.addColorStop(1,'rgba(255,130,56,.5)');c.save();c.globalAlpha*=Math.min(1,k);K6.poly(c,[E,C,[C[0],C[1]+ep],[E[0],E[1]+ep]],G);c.restore()}K6.ligne(c,[[E[0],E[1]+ep],[C[0],C[1]+ep]],T('temple',.1),1.2);")
-# les pièces du Chapitre I : la chaîne, que son module ne rendait pas encore, et la plaie de la poitrine, lue dans ses plaies
+# les pièces du Chapitre I : la chaîne, que son module ne rendait pas encore
 js=un(js,"return{outils:()=>({boulet,ouvreP,","return{outils:()=>({boulet,chaine,ouvreP,")
-RD=H.parents[2];PL=(RD/'chapters/ch1-ember-bridge/src/js/27-plaies.js').read_text(encoding='utf-8')
+# le trou de la poitrine se peint dans le torse, avant les bras, la bandoulière et la tête
+js=un(js,"halo(c,...ap(A,-24,-200),44,.42*pul);","halo(c,...ap(A,-24,-200),44,.42*pul);if(p.trou&&!sil)p.trou(c,(x,y)=>ap(A,x,y));")
+# la bandoulière glisse sur la hanche quand la carapace cède : elle ne barre pas le trou
+js=un(js,"m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121),q=","m1=ap(A,40+cha*.5+40*(p.trouK||0),-186+26*(p.trouK||0)),m2=ap(V,cha+44*(p.trouK||0),-140+46*(p.trouK||0)),sl=ap(B,-46,-121),q=")
+RD=H.parents[2]
 def bout(t,a,b):i=t.index(a);return t[i:t.index(b,i)]
-C1P='const C1P={'+bout(PL,'PO=[[',';').replace('PO=','PO:',1)+',o:'+bout(PL,'{m:[-8,-187]','))')+'};\n'
 # le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
 def c6(f,neuf):
     q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
@@ -61,7 +64,7 @@ F6="""const F6=(()=>{const {poly,cale,TAU,cl,ez,lp}=K6,PI=Math.PI,H2=(i,k)=>{con
 """+'\n'.join([bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const flammeJ=','/* ce qui rejaillit'),bout(pu,'const choc6=','const POUSSE='),bout(vi,'const boule6=','/* des crocs'),bout(mo,'const filet=','\n')])+"""
 return{T,H2,masse,grainsM,bandeC,flammeJ,foyer6,choc6,boule6,filet}})();
 """
-JEU=C1P+F6
+JEU=F6
 i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+'\n'.join(own(f).replace('/*JEU1*/',own('jeu1.js') if f=='combo1.js' else '') for f in ['gestes1.js','combo1.js','combo2.js','suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(planCombo(0),planCombo(1))}"+js[j:]
