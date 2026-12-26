@@ -18,7 +18,7 @@ une("Q.lune=lune(150);Q.luneR=lune(172);","if(V.lune)Q.lune=lune(150);if(V.l2)Q.
 // les traces du septième coup : leur place est celle du contre de l'ultime (phase III), écrite ici pour ne pas dépendre de ses plans
 une("Lx_(3,S6.BRECHE_J())","Object.assign(S6.BRECHE_J(),{xc:653.208,xf:653.208})");une("  F.q0=plein(","  if(V.l1){F.q0=plein(");une("F.q1=plein(c=>D6.porteFond(c,1));","F.q1=plein(c=>D6.porteFond(c,1))}");
 une("  F.s0=plein(","  if(V.l2){F.s0=plein(");une("F.s2=plein(c=>D6.rempFond(c,2));F.t1=plein(c=>D6.brFond(c,1));","F.s2=plein(c=>D6.rempFond(c,2))}");
-for(const n of ['arc','chaine','toits','ruine'])une("  mk('"+n+"',","  if(V."+n+")mk('"+n+"',");for(const n of ['griffe','branche']){const a=src.indexOf("  mk('"+n+"',"),b=src.indexOf('\n',a);src=src.slice(0,a)+(n==='branche'?'}':'')+src.slice(b+1)}
+for(const n of ['chaine','ruine'])une("  mk('"+n+"',","  if(V."+n+")mk('"+n+"',");for(const n of ['griffe','branche']){const a=src.indexOf("  mk('"+n+"',"),b=src.indexOf('\n',a);src=src.slice(0,a)+(n==='branche'?'}':'')+src.slice(b+1)}
 {const a=src.indexOf('const R6=('),b=src.indexOf('\nreturn{',a);if(a<0||b<0)throw new Error('R6');src=src.slice(0,b)+"\nconst rend=()=>{for(const m of M||[])LB.mem.zero(m.L);for(const L of [...(RV||[]),FU])LB.mem.zero(L);M=DAL=RV=FU=null};\nreturn{rend,"+src.slice(b+8)}
 une('return{H2,ez,S01,nuage','return{LC,H2,ez,S01,nuage');
 // la brèche derrière eux ne bouge presque pas : elle passe par le calque de fond_ (c6_films_prep.js)
