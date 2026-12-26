@@ -24,6 +24,8 @@ const eclat=(c,x,y,z,r,i)=>{const C=Math.cos(r)*z,S=Math.sin(r)*z,q=.62+.3*HZ(i,
 const tombe=(c,i,x0,y0,vx,vy,S,l,h,r0,f,trou)=>{const T_=(-vy+Math.sqrt(vy*vy+4*620*(S-y0)))/1240,t=Math.min(f,T_),r=Math.max(0,f-T_),X=x0+vx*t+vx*.12*(1-Math.exp(-r*6)),d=trou?trou(X,i):0,Z=y0+vy*t+620*t*t-12*Math.abs(Math.sin(r*11))*Math.exp(-r*7)+d;if(d>260)return;if(f>T_&&!d){c.fillStyle='rgba(10,4,20,.45)';c.beginPath();c.ellipse(X,S+2,l*.6,3.4,0,0,TAU);c.fill()}bloc(c,X,Z-h*.42,l,h,f>T_?r0+d*.008:t*(i%2?7:-6),i+40,0)};
 /* poussière de pierre, mauve comme la nuit du pont */
 const poudre=(c,x,y,u,k,sd)=>{if(u<0||u>1.5)return;const A=c.globalAlpha,q=u/1.5,e=eo(q*1.3);for(let i=0;i<10;i++){const a=-Math.PI*(.02+.96*HZ(i,sd)),d=(26+120*HZ(i,sd+1))*k*e,R=(20+34*HZ(i,sd+2))*k*(.45+.9*e);c.globalAlpha=A*.62*(1-sm(q))*Math.min(1,u*22);c.drawImage(G_.bouffee(['#4b3450','#87667f','#c9a6a8'],i%4),x+Math.cos(a)*d-R,y+Math.sin(a)*d*.5-R,2*R,2*R)}c.globalAlpha=A};
+/* le parapet du premier plan passe devant l'esprit : rien de lui ne descend sous l'arête y */
+const sousBord=(c,y,f)=>{c.save();c.beginPath();c.rect(-400,-900,1800,900+y);c.clip();f();c.restore()};
 const P_=()=>({...BRD.outils,XL:LB.ailes.XL,XR:LB.ailes.XR});
 /* secousse d'un choc ; rien en mouvement réduit ou si le réglage la coupe */
 const secoue=(u,L)=>reduce||!LB.access.get('shake')?0:G_.sec(u,L,1);
@@ -46,12 +48,12 @@ const geant=(()=>{const TP=T.geant,K=2.75;
  const lant=u=>{const g=GE(u),q=Math.cos(g.sa),a=g.sa+(q>0||Math.sin(g.sa)<0?.35*q:-.1*q),l=[76+18*Math.max(0,q)];return[XG(u)+K*(g.hx+Math.cos(a)*l[0]),Y+K*(g.hy+Math.sin(a)*l[0])]};
  const E={pas:{ar:[123,[1.12,1.37,261,9],[1.86,2.07,305,5]],av:[186,[1.06,1.27,409,12],[1.8,1.94,457,7],[2.46,2.73,373,5]],plie:[[0,1],[.9,2],[1.12,8],[1.3,2],[1.7,2],[1.97,6],[2.05,11],[2.5,6],[2.9,1]]},K,sol:Y,L:76,ne:TP.forme,part:TP.part,geste:u=>({...GE(u),x:XG(u)})};
  function heros(c,u){if(u>=2.95)return 0;const g=GE(u);c.fillStyle='rgba(6,3,14,.42)';c.beginPath();c.ellipse(PX,Y+2,34,5,0,0,TAU);c.fill();LB.drawWatcher(c,PX,Y,'idle',u,{id:42,sy:1,glow:g.gl,lit:true,breath:false,hand:[g.hx,g.hy],sa:g.sa,L:76,anim:{lean:g.le,cape:g.ca,capeUp:0,vent:g.ve}});return 1}
- function grand(c,u){const f=w(u,...TP.forme),z=w(u,...TP.part);if(f<=0||z>=1)return;ESP.corps(c,u,E);
+ function grand(c,u){const f=w(u,...TP.forme),z=w(u,...TP.part);if(f<=0||z>=1)return;sousBord(c,P_().NY,()=>ESP.corps(c,u,E));
   /* sa lanterne éclaire */const L=lant(u),k=f*(1-z),g=c.createRadialGradient(L[0],L[1],6,L[0],L[1],150);g.addColorStop(0,'rgba(255,244,200,'+.75*k+')');g.addColorStop(.35,'rgba(255,196,96,'+.28*k+')');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(L[0]-150,L[1]-150,300,300)}
  /* la traînée de la lanterne pendant les deux coups */
  /* bout de la lanterne et milieu du bâton : la traînée se fond vers la main */
  const lame=u=>{const g=GE(u),q=Math.cos(g.sa),a=g.sa+(q>0||Math.sin(g.sa)<0?.35*q:-.1*q),l=76+18*Math.max(0,q),p=r=>[XG(u)+K*(g.hx+Math.cos(a)*r),Y+K*(g.hy+Math.sin(a)*r)];return[p(l+9),p(l-30)]};
- function sillage(c,u){ESP.sillage(c,u,null,1.17,1.4,lame,.3);ESP.sillage(c,u,null,1.84,TP.chute+.02,lame,.3);
+ function sillage(c,u){sousBord(c,P_().NY,()=>{ESP.sillage(c,u,null,1.17,1.4,lame,.3);ESP.sillage(c,u,null,1.84,TP.chute+.02,lame,.3)});
   /* en remontant, elle racle le dallage */const v=u-1.24;if(v>0&&v<.7){G_.braises(c,XG(1.24)+30,Y+4,v,16,300,91,-.7,.8,1.2);for(let i=0;i<8;i++){const X=XG(1.24)+20+(120+220*HZ(i,3))*v,Z=Y-(120+230*HZ(i,4))*v+620*v*v;if(Z<Y+6)eclat(c,X,Z,3+4*HZ(i,5),v*9+i,i)}}}
  /* le tablier après sa chute : dalles enfoncées, joints ouverts */
  function enfonce(c,e){const P=P_(),img=MARQUES.image(),K_=LB.ailes.k(img),X=CX+58;c.save();c.beginPath();c.rect(P.XL,P.FY+3,P.XR-P.XL,P.NY-P.FY-3);c.clip();let i=0;P.dalles((q,m,y)=>{i++;const d=Math.hypot((m-X)/185,(y-412)/34)+.3*(HZ(i,2)-.5);if(d>1)return;const k=(1-d)*e,ro=(HZ(i,4)-.5)*.26*k,dy=(HZ(i,5)-.35)*9*k,z=1-.13*k;poly(c,[[q[0][0]-1,q[0][1]-1],[q[1][0]+1,q[1][1]-1],[q[2][0]+2,q[2][1]+1],[q[3][0]-2,q[3][1]+1]],'#150a1c');const rt=p=>{const a=(p[0]-m)*z,b=(p[1]-y)*z;return[m+a-b*ro*2,y+b+a*ro+dy]},Q=q.map(rt);poly(c,[Q[3],Q[2],[Q[2][0],Q[2][1]+3+3*k],[Q[3][0],Q[3][1]+3+3*k]],'#2a1833');
@@ -96,7 +98,7 @@ const bras=(()=>{const{choc:C,mur:D}=T.bras,Q_=[624,199],XA=252,XB=406,E={pas:{a
   perce(q){q.globalCompositeOperation='destination-out';q.beginPath();[[XA,330],[XA+3,346],[XA-6,352],[XA+7,358],[XA+4,364],[XA+20,368],[XA+44,366],[XA+70,370],[XA+104,367],[XB+4,370],[XB+4,330]].forEach((z,i)=>i?q.lineTo(...z):q.moveTo(...z));q.fill();q.globalCompositeOperation='source-over';for(const[x,y,z,r]of[[XA+16,369,.7,1],[XA+58,370,1,2],[XA+96,369,.6,3],[XA+130,371,.9,4]])gravat(q,x,y,z,r);trait(q,[[XA+3,346],[XA-6,352],[XA+7,358],[XA+4,364],[XA+20,368]],1.6,TON[4])},
   /* le pan : la pierre du parapet elle-même, avec son épaisseur */
   pan(c,x,y,r,k){const bg=pBridge(),K_=LB.ailes.k(bg),L=XB-XA,F=[[-L/2+5,-19],[-L/2+38,-18],[-L/2+60,-6],[L/2-46,-7],[L/2-30,-18],[L/2-6,-16],[L/2,2],[L/2-12,15],[L/2-52,12],[-20,17],[-L/2+26,13],[-L/2,16],[-L/2+8,0]];c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);for(let i=5;i>0;i--)poly(c,F.map(p=>[p[0]+i*1.7,p[1]+i*1.5]),i>3?TON[0]:TON[1]);c.save();c.beginPath();F.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath();c.clip();c.fillStyle=TON[2];c.fillRect(-90,-30,180,60);c.drawImage(bg,(XA-LB.ailes.XL)*K_,334*K_,L*K_,36*K_,-L/2,-19,L,36);c.fillStyle='rgba(255,206,150,.16)';c.fillRect(-90,-30,180,60);c.restore();trait(c,[...F,F[0]],1.2,TON[4]);c.restore()},
-  sous(c,u){ESP.nuit(c,u,E,.34);ESP.corps(c,u,E)},
+  sous(c,u){ESP.nuit(c,u,E,.34);sousBord(c,P_().NY,()=>ESP.corps(c,u,E))},
   sur(c,u){const lan=ESP.lan,v0=ESP.vie(E,u);if(v0>0&&lan){const L=lan,v=v0,g=c.createRadialGradient(L[0],L[1],4,L[0],L[1],120);g.addColorStop(0,'rgba(255,244,200,'+.6*v+')');g.addColorStop(.35,'rgba(255,196,96,'+.26*v+')');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(L[0]-120,L[1]-120,240,240)}
    const e=u-D,M=[(XA+XB)/2,353];
    /* le mur saute : mortier, moellons, poussière */if(e>=0){G_.coup(c,[M[0],M[1]+6],e,.9,-.7,5,['#ffb347','#ffdf8e','#fffbe6']);poudre(c,M[0],Y-34,e,.9,71);if(e<1.6)for(let i=0;i<16;i++){const a=-1.1+(HZ(i,23)-.5)*2.2,s=140+260*HZ(i,24),X=M[0]+(HZ(i,25)-.5)*130+Math.cos(a)*s*e,T=(-Math.sin(a)*s+Math.sqrt(Math.sin(a)**2*s*s+4*600*60))/1200,q=Math.min(e,T),X_=X-Math.cos(a)*s*(e-q),Z=M[1]+Math.sin(a)*s*q+600*q*q;c.save();c.globalAlpha*=1-w(e,1.2,1.6);eclat(c,X_,Z,4+7*HZ(i,26),q*(i%2?9:-8)+i,i);c.restore()}}
@@ -137,7 +139,7 @@ const levier=(()=>{const{bascule:C,choc:F}=T.levier,PV=[572,Y+6],GA=128,DR=212,A
   /* en l'air, ses jambes pendent et battent */
   vol(q,u){const y=POSE(u).dy,e=y<0?Math.min(1,-y/60):0;if(e>0){const z=Math.sin(u*10)*6;q.F=[q.F[0]-12*e,q.F[1]+18*e+z*e,q.F[2]+.45*e];q.P=[q.P[0]-22*e,q.P[1]+22*e-z*e,q.P[2]+.55*e]}return y},
   cam(c,u){const z=1+.05*sm(w(u,C-.1,C+.05))*(1-sm(w(u,2.2,3)))+.05*sm(w(u,F-.06,F+.05))*(1-sm(w(u,2.1,2.9))),k=Math.max(.6*secoue(u,[C]),1.4*secoue(u,[F])),x=580,y=290-34*sm(w(u,C,C+.3))*(1-sm(w(u,F-.2,F)));c.translate(480+Math.sin(u*83)*k*7,270+Math.cos(u*71)*k*8);c.scale(z,z);c.translate(-Math.max(480/z,Math.min(960-480/z,x)),-Math.max(270/z,Math.min(540-270/z,y)))},
-  sous(c,u){ESP.nuit(c,u,E,.34);if(u>=C)trou(c);ESP.corps(c,u,E)},
+  sous(c,u){ESP.nuit(c,u,E,.34);if(u>=C)trou(c);sousBord(c,P_().NY,()=>ESP.corps(c,u,E))},
   sur(c,u){const v=u-C,f=u-F;if(v<0)return;
    /* la dalle ; après sa chute, le bout est parti */const q=[PV[0]-GA+16,Y+2];
    dalle(c,u);
@@ -160,7 +162,7 @@ const finis=()=>(G.restes||[]).filter(k=>!(G.rip&&G.rip.k===k)),fond=c=>{if(fini
 const devant=(c,q)=>{const L=finis();if(!L.length)return;if(q>0){if(q<1.2)L.forEach(k=>scenes[k].reste(c,sousLui(q)));return}const k=L.join();if(!RS||RS.k!==k||!RS.o.width){LB.mem.use('c1-contres');if(RS)LB.mem.zero(RS.o);RS=CASSE.calque(180,860,240,480,LB.ailes.k(pBridge()),x=>L.forEach(n=>scenes[n].reste(x)));RS.k=k}CASSE.pose(c,RS)};
 /* en l'air, ses jambes pendent ; p : la pose du corps (27-gestes.js). Rend de combien il est levé */
 const vol=p=>{const r=p1();return r&&r.k==='levier'?levier.vol(p,r.u):0},pieds=()=>{const r=p1();return r&&r.k==='levier'?1-w(r.u,.92,1.05):1};
-return{scenes,cours,p1,lance,pas,fond,devant,coule,machoire,vol,pieds,secoue,outils:{TON,poly,trait,bloc,gravat,eclat,poudre,tombe}}})();
+return{scenes,cours,p1,lance,pas,fond,devant,coule,machoire,vol,pieds,secoue,sousBord,outils:{TON,poly,trait,bloc,gravat,eclat,poudre,tombe}}})();
 const GUIDE_FIN=.12;   /* le Veilleur a repris sa pose (s après la fin du départ de l'esprit) */
 /* ce qu'on entend, et ce que chaque coup change. Les dégâts tombent au choc */
 const RIP_SON={

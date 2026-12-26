@@ -5,7 +5,7 @@
 const FONTE_T={pousse:.46,cogne:.74,four:.9,charge:1.02,tire:1.5,tombe:1.75,jette:3.9};
 const FONTE=(()=>{const{cl,sm,eo,lp,w,HZ,braises}=LB.grands,ESP=LB.esprit,TAU=Math.PI*2,PI=Math.PI,T=FONTE_T,REP=584,LOIN=800;
  const D2=()=>!!(Q&&Q.cn&&Q.cn.rg>1),E1={pas:{ar:[193,[.06,.21,145,5],[.38,.53,261,8]],av:[242,[.28,.43,301,7],[.5,.64,377,8]],plie:[[0,1],[.36,5],[.46,4],[.68,8],[1,6],[1.6,2]]},K:2.15,sol:QFLOOR-2,L:60,ne:[0,.26],part:[1.15,1.75],cour:.1,cles:[[0,22,-106,-1.7,0,.3,1,214],[.3,-2,-104,-2.5,-.24,.6,1.6,204],[.36,-2,-104,-2.55,-.25,.5,1.4,204],[T.pousse,30,-106,-.72,.2,1.7,5,226,1],[T.cogne-.06,46,-108,-.62,.3,2,6,292],[1,46,-106,-.66,.24,.9,2.6,298],[2,38,-108,-.9,.1,.3,1,296]]},
- E2={pas:{ar:[189,[.06,.23,107,5],[.49,.63,328,12]],av:[247,[.43,.55,240,10],[.58,.71,461,12]],plie:[[0,1],[.46,8],[.6,3],[.74,8],[.92,7],[1.3,2]]},K:2.5,sol:QFLOOR-2,L:56,ne:[0,.24],part:[1.2,1.8],cour:0,cles:[[0,18,-104,-1.6,0,.3,1,214],[.28,-14,-96,-.5,-.26,.7,1.8,186],[.46,-20,-94,-.42,-.32,.6,1.6,178],[T.cogne,50,-92,-.3,.36,2.4,7,356,1],[.92,54,-92,-.28,.4,1.6,5,374],[1.2,44,-98,-.5,.2,.7,2,374],[2,34,-104,-.9,.1,.3,1,372]]},EN=()=>D2()?E2:E1;
+ E2={pas:{ar:[189,[.06,.23,107,5],[.49,.63,328,12]],av:[247,[.43,.55,240,10],[.58,.71,461,12]],plie:[[0,1],[.46,8],[.6,3],[.74,8],[.92,7],[1.3,2]]},K:2.5,sol:QFLOOR-2,L:56,ne:[0,.24],part:[1.2,1.8],cour:0,cles:[[0,18,-104,-1.6,0,.3,1,214],[.28,-2,-78,.1,-.22,.7,1.8,200],[.46,-10,-68,.26,-.26,.6,1.6,186],[T.cogne,50,-92,-.3,.36,2.4,7,356,1],[.92,54,-92,-.28,.4,1.6,5,374],[1.2,44,-98,-.5,.2,.7,2,374],[2,34,-104,-.9,.1,.3,1,372]]},EN=()=>D2()?E2:E1;
  const FER=['#24132e','#5e3050','#a4566a','#ffc08c'],BRI=['#2a1636','#54304c','#7d4a58','#b57668'],FEU=['#d4501f','#ff9a35','#ffe08a'];
  const poly=(c,P,col)=>{c.fillStyle=col;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
  /* le creuset, dans le repère de la maquette */
@@ -33,7 +33,7 @@ const tremble=u=>u>2.6&&u<T.jette?Math.sin(u*47)*sm(w(u,2.6,3.6)):0;
   o.tete=-.2*cr_-.62*a*(1-bas)*j+(-.42*sm(w(u,1.3,1.55))*(1-ec)+.82*ec)*j+tremble(u)*.03;
   o.plie=(.5*bas+.5*ec)*j;o.jaw=u<T.cogne?6*cr_:u<1.2?18:v<0?14:v<.5?20:lp(6,16,w(u,2.8,T.jette))*j+18*Math.sin(PI*w(u,T.jette-.1,4.6));
   o.off=[-62-50*cr_-40*a*(1-bas)+30*ec*j,92-70*cr_-90*a*(1-bas)*j+10*ec*j-150*Math.sin(PI*w(u,T.jette-.25,4.4))];o.nn=[20*cr_-10*ec*j,-20*cr_-50*a*(1-bas)*j-8*ec*j-120*Math.sin(PI*w(u,T.jette-.25,4.4))];
-  o.flap=-.6*ec*j;o.wA=-(.5*a*(1-bas)+.95*ec)*j;o.wS=1-.12*ec*j;o.eteint=.5*ec*j*(1-w(u,2.6,3.8));o.flash=0;o.griffe=.55}
+  /* écrasé, ses ailes s'affaissent de chaque côté, repliées : le corps reste lisible */o.flap=.3*ec*j;o.wA=(-.5*a*(1-bas)+.62*ec)*j;o.wP=.75*ec*j;o.wS=1-.22*ec*j;o.eteint=.5*ec*j*(1-w(u,2.6,3.8));o.flash=0;o.griffe=.55}
  /* le four garde la trace : briques parties, feu couvert dans le trou */
  const TROU=[[-30,-16],[-20,-19],[-6,-22],[9,-19],[20,-21],[31,-13],[35,-2],[29,7],[32,16],[17,21],[4,17],[-9,22],[-22,17],[-33,8],[-29,-3]],OX=757,OY=163;
  function troue(c,q){c.save();c.translate(OX,OY);c.scale(q,q);poly(c,TROU.map(p=>[p[0]*1.08,p[1]*1.1]),'#1c0c22');c.save();c.beginPath();TROU.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.clip();const G=c.createRadialGradient(4,16,2,4,10,40);G.addColorStop(0,'#c65a2a');G.addColorStop(.45,'#6a2526');G.addColorStop(1,'#23102a');c.fillStyle=G;c.fillRect(-45,-35,90,70);

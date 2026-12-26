@@ -30,6 +30,15 @@ const K3_CRI={...K3_DOS,off:[-92,40],nn:[48,-60],lean:.17,tete:.32,sx:1.08,jaw:1
 const COL3={rf:0,rfT:-9,ko:0,last:null,lastT:-9,f:{x0:0,y0:DECK,bx:0,flip:false},k:null,m:{},mouth:null};
 /* pose -> monde (le Colosse retourné pour la charge Difficile se reflète autour de R.bx, comme l'ancien corps) */
 const col3W=p=>{const f=COL3.f;return f.flip?[2*f.bx-(f.x0+p[0]*C3),f.y0+p[1]*C3]:[f.x0+p[0]*C3,f.y0+p[1]*C3]};
+/* ---- coup raté : rien n'arrête le sort à la garde (PX+118 environ), l'image va jusqu'au Veilleur au moment exact où la blessure compte. Image seule : temps et fenêtres inchangés. ----
+   monte : fin de l'élan (s) ; tenu, fuit : le corps reste sur lui, puis revient ; x : où tombe l'impact ; corps, bras : allonge du Colosse (px, unités de pose) ; queue : allonge de la queue (px) */
+const RATE3={monte:.09,tenu:.14,fuit:.2,x:PX+30,corps:{gs:-66,stab:-66,claw:-54,ram:-46},bras:-16,queue:78};
+const rate3=h=>h.ok===false||(h.ok==null&&R.pl.s!=='act')?k3ez((R.atk.t-h.at+RATE3.monte)/RATE3.monte):0;
+const garde3=(h,x)=>k3l(x,RATE3.x,rate3(h));
+const allonge3=h=>rate3(h)*(1-k3ez((R.atk.t-h.at-RATE3.tenu)/RATE3.fuit));
+function col3Rate(a,o){let d=0,b=0;a.hits.forEach(h=>{const m=RATE3.corps[h.k];if(!m)return;const k=allonge3(h);d=Math.min(d,m*k);if(h.k==='gs'||h.k==='stab')b=Math.max(b,k)});
+  if(d){o.dx+=d;if(b){o.P=[o.P[0]+RATE3.bras*b,o.P[1]];o.nx-=d/C3*.6}}   /* marteau : il se fend, le pied d'appui reste derrière */
+  return o}
 /* ---- poses d'attaque : chacune rend une pose complète d'après R.atk, calée sur les impacts ---- */
 function col3Hammer(a){
   /* garde, armé, frappe, combo : 2 coups (combo) ou 3 coups */
@@ -139,7 +148,7 @@ function col3QZ(a){
 function col3QPts(Z,t,fx){const K=Z.ks;let P=K[K.length-1][1];
   if(t<=K[0][0])P=K[0][1];else for(let i=1;i<K.length;i++)if(t<=K[i][0]){let u=k3cl((t-K[i-1][0])/(K[i][0]-K[i-1][0]));u=K[i][2]?u*u:k3ez(u);P=K[i-1][1].map((p,j)=>[k3l(p[0],K[i][1][j][0],u),k3l(p[1],K[i][1][j][1],u)]);break}
   return P.map((p,i)=>i?[p[0]*fx,p[1]]:p)}
-const col3QFx=x0=>Math.max(.6,(x0-(GUARD[0]+4))/C3/304);
+const col3QFx=x0=>{const a=R.atk;let k=0;if(a)a.hits.forEach(h=>{if(h.flap)k=Math.max(k,allonge3(h))});return Math.max(.6,(x0-(GUARD[0]+4)+RATE3.queue*k)/C3/304)};
 /* ---- demi-tour du coup de queue, face à nous : début et durée de chaque pièce, en s ; d = 0 au début du pivot (Z.P0 à l'aller, Z.R0 au retour). Les impacts ne bougent pas. ---- */
 const Q3D={tete:[-.12,.25],buste:[-.05,.27],bassin:[0,.26],pied1:[0,.15],pied2:[.1,.16],leve:34,ailes:.0123,ouvre:.3,fin:.3};
 const q3u=(t,d,[a,l])=>{const u=k3cl((t-d-a)/l);return .45*u+.55*u*u*(3-2*u)};
@@ -173,8 +182,9 @@ function col3Queue(a,base,ob){
   else if(t<Z.R0+Q3D.fin){const T=o.tour=col3Tour(Z,t);T.q=col3TourQ(Z,t,x0,o.lean);o.tz=t;o.fl=T.fr.y;o.nl=T.fl.y}
   o.Z=Z;return o;
 }
-/* pointe de la queue dans le monde à l'instant t (traînée de feu) */
-function col3QTip(Z,t,x0){const p=col3QPts(Z,t,col3QFx(x0))[3];return [x0-p[0]*C3,DECK+p[1]*C3]}
+/* le feu de la queue, dans le monde : de son dernier tiers à la pointe, chaque point un peu en retard sur la pièce ; rien tant qu'elle est derrière lui */
+const Q3FEU={bout:.5,retard:.012,n:12,corps:70};
+function col3QFeu(Z,t,x0){const L=[];for(let j=0;j<=Q3FEU.n;j++){const v=j/Q3FEU.n,s=1-Q3FEU.bout*(1-v),P=col3QPts(Z,t-Q3FEU.retard*(1-v),col3QFx(x0)),a=1-s,q=i=>a*a*a*P[0][i]+3*a*a*s*P[1][i]+3*a*s*s*P[2][i]+s*s*s*P[3][i],X=q(0)*C3;if(X>Q3FEU.corps)L.push([x0-X,DECK+q(1)*C3])}return L}
 /* ===== onde de flammes (maquette validée) : il aspire le feu, abat ses poings, la vague court sur les dalles jusqu'à la garde =====
    Coups 'blast' sans flap (et pré-coups des ultimes). Temps de la maquette m : aspiration .25, poings abattus 1.65 (IMP), vague à la garde 2.1 (VG) = l'impact du jeu.
    Préparation raccourcie quand le coup précédent est proche (trajet de la vague raccourci sous 1,2 s de marge). */
@@ -309,6 +319,7 @@ function col3Pose(ob){
   const rf=col3RageF(a);
   if(rf>0){o.rage=Math.max(o.rage||0,rf);o.flm=Math.max(o.flm||0,rf*(col3CriA(a)?k3ez((a.t-CN3.rage.cri)/.25)*(1-.45*k3ez((a.t-CN3.rage.cri-.75)/.6)):.55*(1-.55*(COL3.ko||0))));if(rf>.5&&col3CriA(a))o.yeux=Math.max(o.yeux,1)}
   if(col3CriA(a)&&rk>0)o.plie=(o.plie||0)+.5*k3ez(a.t/.5)*(1-k3ez((a.t-.45)/.15));   /* il se ramasse avant le cri */
+  if(a&&po)o=col3Rate(a,{...o});
   o.ported=!!po;
   return o;
 }
@@ -460,19 +471,19 @@ function col3Fx(){
   let wi=0,ci=0;
   a.hits.forEach(h=>{
     const d=t-h.at;
-    if(h.k==='gs'||h.k==='stab'){k3contact(c,G3,d,56,5+wi);k3pas(c,PX+128,d,1.1,8+wi);wi++}
+    if(h.k==='gs'||h.k==='stab'){k3contact(c,[garde3(h,G3[0]),G3[1]],d,56,5+wi);k3pas(c,garde3(h,PX+128),d,1.1,8+wi);wi++}
     else if(h.k==='wave'){
       const dep=h.at-.5,u=(t-dep)/.5,v=(t-h.at)/.4,j=wi++;if(u<0||v>1)return;
-      const gx=PX+128,x=t<h.at?k3l(f.x0-150,gx,u*u*.4+u*.6):k3l(gx,gx+40,v);
+      const rt=rate3(h),gx=k3l(PX+128,PX+14,rt),x=t<h.at?k3l(f.x0-150,gx,u*u*.4+u*.6):k3l(gx,gx+k3l(40,-90,rt),v);   /* parée, elle recule ; ratée, elle lui passe dessus */
       k3tornade(c,x,DECK+6,t<h.at?170*k3ez(u*1.7):170*(1-v),34*(t<h.at?k3ez(u*1.8):1-v*.6),tm+j,t<h.at?1:1-v*v);
       if(!reduce)k3shards(c,x+16,DECK,(R.time*2.2+j*.3)%.5,7,['#ff9a35','#ffe08a'],170,60+j,DECK+6);
-      k3contact(c,[PX+118,DECK-70],d,70,30+j,['#ff9a35','#ffe08a','#fff6d8']);
+      k3contact(c,[garde3(h,PX+118),DECK-70],d,70,30+j,['#ff9a35','#ffe08a','#fff6d8']);
     }else if(h.k==='claw'){
-      const j=ci++;k3trois(c,PX+128,DECK-80,j%2?-1:1,(d+.07)/.5);k3contact(c,[PX+116,DECK-70],d,50,21+j);
-      if(d>0&&d<1.4){c.save();c.globalAlpha=1-d/1.4;[0,1,2].forEach(i=>k3slash(c,PX+108+i*24+j*8,DECK+4,PX+86+i*24+j*8,DECK+30,4.5,'#ff9a35'));c.restore()}
+      const j=ci++,gx=garde3(h,PX+128)-PX-128;k3trois(c,PX+128+gx,DECK-80,j%2?-1:1,(d+.07)/.5);k3contact(c,[PX+116+gx,DECK-70],d,50,21+j);
+      if(d>0&&d<1.4){c.save();c.globalAlpha=1-d/1.4;[0,1,2].forEach(i=>k3slash(c,PX+108+gx+i*24+j*8,DECK+4,PX+86+gx+i*24+j*8,DECK+30,4.5,'#ff9a35'));c.restore()}
     }else if(h.k==='whip'){k3contact(c,[PX+10,DECK-72],d,60,5+wi);wi++}
-    else if(h.k==='breath'){k3contact(c,[PX+104,DECK-80],d,60,9)}
-    else if(h.k==='ram'){k3contact(c,[PX+122,DECK-84],d,110,23)}
+    else if(h.k==='breath'){k3contact(c,[garde3(h,PX+104),DECK-80],d,60,9)}
+    else if(h.k==='ram'){k3contact(c,[garde3(h,PX+122),DECK-84],d,110,23)}
     else if(h.k==='geyser'){
       const g=d+.1,x=PX+14;
       if(d<0)k3boue(c,x,(d+.7)/.6,tm);
@@ -481,7 +492,7 @@ function col3Fx(){
     }
   });
   /* souffle : le jet part de la gueule vers le Veilleur (temps canonique du souffle) */
-  if((a.kind==='breath'||a.cf!=null&&a.pt>=a.cf)&&a.pt>=0)k3souffle(c,tm,k.gueule,[PX+96,DECK-82],col3BreathQ(a));
+  if((a.kind==='breath'||a.cf!=null&&a.pt>=a.cf)&&a.pt>=0){const h=a.hits.find(h=>h.k==='breath');k3souffle(c,tm,k.gueule,[h?garde3(h,PX+96):PX+96,DECK-82],col3BreathQ(a))}
   /* charge : fente de braise, poussière des pas, traits de vitesse, coup de pied */
   if(a.kind==='charge'&&m.sl){
     const q=m.q,st=a.hits.filter(h=>h.k==='stomp'),ge=a.hits.filter(h=>h.k==='geyser');

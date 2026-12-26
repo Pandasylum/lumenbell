@@ -1,6 +1,6 @@
 /* ===== sa seconde vie (Clocher ; planche docs/planches/c1-spectacle.html, validée le 24 décembre) : la foudre l'éteint, silence, son cœur rebat, le feu remonte veine par veine, il se déploie devant la lune.
    Tout est une fonction du temps t ; la foudre tombe à VT.hit, l'état « heal » (40-p3-logic.js) commence là : t = VT.hit + R.boss.t. barre : la vie remonte avec le feu ; chrono : part comptée en Épreuve (s d'état) ===== */
-const VT={hit:.45,eteint:1.05,genou:1.12,main:1.95,bat:[2.45,3.05,3.45,3.72,3.92,4.06],veine:3.08,oeil:4.2,eclat:4.72,cri:5.05,fin:6.75,barre:[3.05,4.7],chrono:3.4};
+const VT={hit:.45,eteint:1.05,genou:1.12,main:1.95,bat:[2.45,3.05,3.45,3.72,3.92,4.06],veine:3.08,oeil:4.2,eclat:4.72,cri:5.05,fin:6.75,barre:[3.05,4.7],chrono:3.4,rejoint:.55};   /* rejoint : de sa dernière pose à sa garde de combat (s) */
 const VIE3=(()=>{const {X,ez,cl,lerp,choc,TAU,sin,cos,jaillit,rouleau,heurt,ailes}=DEF,{calque,vers,colle,cam,borne,eclair}=SCN,rn=k3rnd,B=BEL3.plan;
 const D=DECK,CS=C3,T=VT;
 const CORPS=piste([
@@ -83,7 +83,9 @@ function scene(c,t){const p=pose(t),o=COLOSSE.os(p),k=vise(CAM(t),o),tm=reduce?0
  HIVER.flocons(c,tm,k,SEC,t);BEL3.vig(c);
  if(nuit>0){const g=c.createRadialGradient(480,270,150,480,270,560);g.addColorStop(0,'rgba(5,3,20,0)');g.addColorStop(1,'rgba(5,3,20,'+1.5*nuit+')');c.fillStyle=g;c.fillRect(0,0,W,H)}
  const f=t>T.hit&&t<T.hit+.07?.3:0;if(f)eclair(c,'#e4eaff',f);{const u=t-T.eclat-.02;if(u>0&&u<.12)eclair(c,'#ffd9a0',.42*(1-u/.12))}}
-return{render(c,t){c.setTransform(dpr,0,0,dpr,0,0);c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.hit)}}})();
+return{render(c,t){c.setTransform(dpr,0,0,dpr,0,0);c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.hit)},
+ /* le combat reprend le même corps là où la scène le laisse : il rejoint sa garde sans image fondue (les ailes du combat partent de .14, 27-gestes.js) */
+ rend(){const p=pose(T.fin);p.wL-=.14;p.wR-=.14;GST.vient(R,3,p,X3(),D,T.rejoint)}}})();
 /* ce qu'on entend pendant sa seconde vie */
 const VIE_SON=[[VT.genou,()=>{snd('impact-lourd-c1',.9,{rate:.7});boom(.7,.14)}],[VT.main,()=>snd('coup-sourd',.5,{rate:.7})],...VT.bat.map((t,i)=>[t,()=>snd('coup-sourd',.75+.08*i,{rate:.6+.03*i})]),[VT.veine,()=>snd('feu-preparation',.6)],
  [VT.oeil,()=>snd('tintement-c1',.45,{rate:.8})],[VT.eclat,()=>{boom(1.2,.2);snd('feu-jet',1,{rate:.8});snd('ailes',1,{rate:.7})}],[VT.cri,()=>{roar(true);boom(.8,.14)}],[VT.fin-.18,()=>footfall(true)],[VT.fin-.04,()=>footfall(true)]];
