@@ -97,7 +97,10 @@
    "phase1 mpx": 3.5,
    "phase2 calques": 50,
    "phase2 mpx": 3.9,
-   "phase2 traces": 1577
+   "phase2 traces": 1577,
+   "phase3 calques": 57,
+   "phase3 mpx": 4.5,
+   "phase3 traces": 1404
   }
  },
  "ch6": {

@@ -232,5 +232,17 @@
  },
  "ch6-the-breach/80-cine.js": {
   "halo": 1
+ },
+ "ch5-ashen-vigil/41-p3-lanterne.js": {
+  "halo": 2
+ },
+ "ch5-ashen-vigil/42-p3-jeu.js": {
+  "halo": 1
+ },
+ "ch5-ashen-vigil/43-p3-contres.js": {
+  "halo": 2
+ },
+ "ch5-ashen-vigil/47-p3-verriere.js": {
+  "halo": 1
  }
 }

@@ -572,4 +572,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 25 déc. 2026 · Chapitre VI : l'intro et la fin sont dans le jeu, avec leur musique et la voix de Vharos ; le menu montre le rempart sous la grande lune, et une tête cornue qui ouvre les yeux. Le chapitre reste fermé.
 - 26 déc. 2026 · Chapitre VI (pas encore ouvert) : la deuxième phase se joue. Le Roi Spectral attend sur le rempart, dans son armure close ; quand elle s'ouvre, ce qu'elle retenait se bat avec lui.
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : le Désenchaîné arrache la barre qui l'enchaînait et se bat dans la salle haute, le vieil homme assis derrière lui ; la verrière, l'escalier et la dalle cassent et restent cassés.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : dans la chambre, L'Argenté et le Désenchaîné se battent côte à côte, puis ne font plus qu'un ; à la fin, la verrière cède et le jour entre.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : la troisième phase se joue. Un dragon d'obsidienne et son cavalier, puis le cavalier à terre, puis ce qu'il devient ; chaque blessure reste jusqu'à la fin.
