@@ -13898,6 +13898,7 @@ MC.combo({lab:"Les plaques d'obsidienne",geant:G6,actes:[
    Deux battements le retiennent encore, puis ses ailes ne plient plus. Il tombe d'un bloc et se rompt sur les dalles, le long de ses fêlures ; ses lames restent plantées, et leur lueur rejoint notre lanterne.
    u : secondes depuis le choc. TF : ses instants. */
 {const TF={souffle:1.06,tarit:1.86,verre:1.72,gel:2.6,lache:2.7,cede:3.16,part:4.9,fin:6.5};
+/* sa bascule en tombant, poitrail en premier */const FR=-.46;/* notre esprit s'efface avant que le souffle parte */EK[5].part=[1.68,2.16];
 let FP_={cle:null};const chuteU=u=>{const v=w(u,TF.lache,TF.cede);return v*v*(.35+.65*v)};
 const agonie=(u,P0)=>{const cle=[P0.dx,P0.alt,P0.hx,P0.hy].map(v=>v.toFixed(1)).join();if(FP_.cle!==cle)FP_={cle,p:OM.piste([[-2,{}],[0,{}],
  [.08,{dx:56,ro:.28,hx:-76,hy:-318,ha:-.3,g:.5,a1:-.5,a2:-.42,q:-60,vi:1,oe:1,ete:0,ouv:1,nx:60,ny:40},'out'],[.22,{dx:66,ro:.32,alt:80,hx:-70,hy:-322,ha:-.42,g:.35,a1:-.72,a2:-.6,vi:.7}],
@@ -13905,9 +13906,9 @@ const agonie=(u,P0)=>{const cle=[P0.dx,P0.alt,P0.hx,P0.hy].map(v=>v.toFixed(1)).
  /* et le redresse, gueule à la voûte, toutes ailes ouvertes */[1.04,{dx:2,ro:.34,alt:62,hx:-150,hy:-346,ha:.4,g:1,a1:.3,a2:.26,q:20,ch:1,vi:1,nx:-10,ny:0},'out'],[1.62,{dx:12,ro:.37,alt:76,hx:-140,hy:-358,ha:.46,g:1,a1:.38,a2:.34,q:34,ch:1,vi:1}],
  /* le souffle meurt : il retombe, un battement l'arrête */[TF.tarit,{dx:-10,ro:.2,alt:26,hx:-164,hy:-262,ha:.3,g:.7,a1:.62,a2:.56,ch:.3,vi:.2},'in'],[2.06,{ro:.36,alt:128,hx:-138,hy:-398,ha:.2,g:.4,a1:-.34,a2:-.3,ch:0,vi:0,q:-20,oe:.8},'out'],
  /* le second est plus court : le verre est déjà dans ses ailes */[2.32,{ro:.24,alt:52,hx:-158,hy:-290,ha:.1,a1:.36,a2:.3,q:6,oe:.5}],[2.52,{ro:.3,alt:104,hx:-148,hy:-358,ha:.16,g:.5,a1:.1,a2:.06,oe:.3},'out'],[TF.gel,{oe:0,a1:.12,a2:.08}],[9,{}]],P0)};
- const v=chuteU(u);return{...FP_.p(u),u,tu:Math.max(0,u-TF.gel),fy:104*v,fr:-.3*v}};
+ const v=chuteU(u);return{...FP_.p(u),u,tu:Math.max(0,u-TF.gel),fy:132*v,fr:FR*Math.pow(v,.62)}};
 /* le verre qui le gagne : les mêmes lames que celles où il se rompra */
-const verreO=(O,I,u)=>{const F=I.foyer,L=G6.lames(),g=O.g,an=I.fr+.3,C=Math.cos(an),S=Math.sin(an);g.save();g.globalCompositeOperation='source-atop';g.lineJoin='round';
+const verreO=(O,I,u)=>{const F=I.foyer,L=G6.lames(),g=O.g,an=I.fr-FR,C=Math.cos(an),S=Math.sin(an);g.save();g.globalCompositeOperation='source-atop';g.lineJoin='round';
  for(const p of L){const k=sm(w(u,TF.verre+p.d/560,TF.verre+p.d/560+.2));if(k<=0)continue;const Q=p.P.map(([x,y])=>[F[0]+x*C-y*S,F[1]+x*S+y*C]),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),z=HZ(p.k,65),f=k*(1-k)*4*Math.min(1,.25+p.d/160);
   g.beginPath();Q.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();const G=g.createLinearGradient(x0,y0,x1,y1),m=.2+.4*z;
   G.addColorStop(0,`rgba(16,10,44,${.72*k})`);G.addColorStop(Math.max(.01,m-.13),`rgba(46,38,112,${.34*k})`);G.addColorStop(m,`rgba(${lp(196,240,f)|0},${lp(200,220,f)|0},255,${(.24+.3*z)*k+.4*f})`);G.addColorStop(m+.05,`rgba(96,88,190,${.16*k})`);G.addColorStop(1,`rgba(8,5,28,${.74*k})`);g.fillStyle=G;g.fill();
@@ -13941,7 +13942,7 @@ let DER=null;const apres=(c,u,R,q,a)=>{const I=R&&R.I;if(I)DER={fo:ecr(q,I.foyer
  F6.ton('obsidienne',()=>{/* 1. le poitrail crache */if(u<1.4){F6.boom(c,fo,u-.2,150,61,{an:null,dur:.7});if(u>.22)M.eclats(c,fo[0],fo[1],u-.22,24,640,71,{n:V,sol:G,s:1.7,vie:1.4})}
   /* 2. le souffle part vers la voûte, s'y écrase et court le long ; puis il se tarit */const k=w(u,TF.souffle-.04,TF.souffle+.16),z=1-sm(w(u,1.56,1.98));if(k>.02&&z>.03)en6(c,h=>{const A=a6(gu),F=[lp(A[0],A[0]-760,k*(.45+.55*z)),lp(A[1],A[1]-236,k*(.45+.55*z))],L=Array.from({length:9},(_,i)=>[lp(A[0],F[0],i/8),lp(A[1],F[1],i/8)-26*Math.sin(Math.PI*i/8)]),e=v=>lp(13,62,Math.pow(v,.7))*(.25+.75*z)*Math.min(1,k*2);encre6(h,a,L,v=>e(v)*1.5,Math.min(1,z*1.6));feu6(h,a,L,e,Math.min(1,z*1.6),{libre:1,sp:null})})
   /* il hoquette encore, deux fois */for(const [t,z] of [[2,.5],[2.26,.34]])if(u>t&&u<t+.8)F6.boom(c,[gu[0]-18,gu[1]-6],u-t,120*z,83+t*10,{an:-2.4,dur:.6})});
- /* 3. l'impact */const v=u-TF.cede;if(v>=0){const pou=(x,t,l,h,s,o)=>M.poussiere(c,x,G+4,v-t,l,h,s,{n:POU,...o});if(v<2.6){pou(X-20,0,460,130,7,{dur:1.7,dense:1});const e=1-Math.exp(-v*2.6);for(const [d,s] of [[-1,8],[1,9]])pou(X+d*(120+230*e),.03,260+90*e,100,s,{dur:1.9,dense:1,vx:d*60});for(const [x,d] of [[-130,0],[110,.05]])S6.frappe(c,[X+x,G+27],v-d,1)}
+ /* 3. l'impact */const v=u-TF.cede;if(v>=0){const pou=(x,t,l,h,s,o)=>M.poussiere(c,x,G+4,v-t,l,h,s,{n:POU,...o});if(v<2.6){pou(X-20,0,460,130,7,{dur:1.25,dense:1});const e=1-Math.exp(-v*2.6);for(const [d,s] of [[-1,8],[1,9]])pou(X+d*(120+230*e),.03,260+90*e,100,s,{dur:1.35,dense:1,vx:d*60});for(const [x,d] of [[-130,0],[110,.05]])S6.frappe(c,[X+x,G+27],v-d,1)}
   F6.ton('obsidienne',()=>{F6.boom(c,[X-20,G-50],v,185,29,{an:-1.57,dur:.75});M.eclats(c,X-20,G-60,v+.1,28,900,43,{n:PEAU,an:-1.57,ouv:2.7,sol:G+2,s:1.9,vie:1.7,g:1100})});M.eclats(c,X,G-120,v-.12,22,520,47,{n:PEAU,sol:G+5,s:1.3,vie:1.6,g:1100})}
  /* 4. ses lueurs quittent les lames, violettes, et deviennent or en approchant de notre lanterne */const P=[],Q=[],B=[],[lx,ly]=C1.lan(),D0=TF.part-.1;for(let i=0;i<54;i++){const t0=TF.cede+.5+1.5*HZ(i,91),z=(u-t0)/(1.2+.9*HZ(i,92));if(z<=0||z>=1)continue;P.push([X-230+460*HZ(i,93)+20*Math.sin(z*5+i),G-10-90*HZ(i,94)-230*Math.pow(z,1.25)*(.5+.5*HZ(i,95)),(2+3*HZ(i,96))*(1-z*z),i+u*5])}
  for(let i=0;i<210;i++){const z=(u-D0-1.05*HZ(i,71))/(1.1+.35*HZ(i,72));if(z<=0||z>=1)continue;const e=sm(z),x0=X-250+500*HZ(i,73),y0=G-10-120*HZ(i,74)*(1-Math.abs(x0-X)/320),hx=lp(x0,lx,.5),hy=110+110*HZ(i,75),m=1-e,p=[m*m*x0+2*m*e*hx+e*e*lx+9*Math.sin(z*9+i)*m,m*m*y0+2*m*e*hy+e*e*ly,(3+4.8*HZ(i,76))*(1-.5*e)*Math.min(1,z*8),i+u*5];(e+.2*(HZ(i,78)-.5)<.45?P:Q).push(p);if(i%3===0)B.push([p[0],p[1],(9+9*HZ(i,77))*(1-.5*e)*Math.min(1,z*6)*Math.min(1,(1-z)*6),e])}
@@ -13951,6 +13952,7 @@ let DER=null;const apres=(c,u,R,q,a)=>{const I=R&&R.I;if(I)DER={fo:ecr(q,I.foyer
 const avant=(c,u,q)=>{const f=u-TF.cede;if(f>0)S6.blessure(c,q.gx+20,ZG+6,f,160,23,'186,110,255');const v=u-TF.part-.35;if(v>0)VI.choc(c,[q.gx-30,ZG-90],v*.6,1)};
 const vent=u=>{const v=u-TF.cede-.05;if(v<0||v>1.6)return{};const f=sm(w(v,0,.12))*Math.exp(-v*2.2);return{souffle:1.2*f,add:{l:-.09*f,n:-.12*f,dx:-5*f}}};
 const secousse=u=>[[1.08,4],[TF.cede,13],[TF.cede+.3,5]].reduce((n,[t,f])=>u>=t&&u<t+.8?n+f*Math.exp(-(u-t)*6.5)*Math.sin((u-t)*58):n,0);
+/* le fantôme s'écarte dès le premier souffle et revient quand il ne reste rien */Object.assign(GS.EC,{t0:1.2,p:46,d:.27,fin:7});GS.DL=4.5;
 G6.verreO=verreO;GS.TEINTE='170,110,255';GS.agonie=agonie;GS.TF=TF;GS.brise=u=>u<TF.cede?null:u-TF.cede;GS.chute=chute;GS.apres=apres;GS.avant=avant;GS.vent=vent;GS.sec=secousse}
 
 /* ================= Le déroulé d'un combo =================
