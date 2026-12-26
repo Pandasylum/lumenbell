@@ -15,7 +15,7 @@ def poser(js):
   for A,G in (("B6.rempart(c,[[418,70],","1"),("B6.rempart(c,[[880,70],","-1")):
     i=js.index(A);k=js.index(",{r:10})",i);js=js[:i]+"T6.rempart"+js[i+len("B6.rempart"):k]+","+G+js[k+len(",{r:10}"):]
   # les pierres qui tournent devant la brèche : une seule lumière, la sienne (ruines6.js)
-  i=js.index("c.save();c.translate(BX+Math.cos(a)*R*1.300,");k=js.index("c.restore()}}",i);js=js[:i]+"const X=BX+Math.cos(a)*R*1.3,Y=BY-20+z*R*.32+(r()-.5)*150,w=t*.3*(r()-.5)+i;c.save();c.translate(X,Y);RU6.volante(c,s,w,i,X,Y,av?.42:.58,i%3?'pierre':'obs');"+js[k:]
+  i=js.index("c.save();c.translate(BX+Math.cos(a)*R*1.300,");k=js.index("c.restore()}}",i);js=js[:i]+"const X=BX+Math.cos(a)*R*1.3,Y=BY-20+z*R*.32+(r()-.5)*150,w=t*.3*(r()-.5)+i;c.save();c.translate(X,Y);RU6.volante(c,s,w,i,X,Y,av?.42:.58,i%5?'pierre':'obs');"+js[k:]
   # phase II : le nuage passe derrière la grande tour ; phase I : les oiseaux volent devant la lune, jamais devant la pierre
   RA="met(c,F.rA,Math.sin(t*.05)*34);";assert js.count(";"+RA)==1;js=js.replace(";"+RA,";"+RA+"if(F.rT)met(c,F.rT);")
   # le réverbère est plus près de nous que l'abri de la cloche : sa lanterne reste devant le toit
