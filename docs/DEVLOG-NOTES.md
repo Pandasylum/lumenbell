@@ -622,3 +622,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VII (planches) : dans la montée, l'Ancien, le Cerf, le Scribe et le Désenchaîné ont chacun leurs combos. Le Désenchaîné arrache ses dalles, fait tomber la voûte et crève son mur ; son dos finit par céder. Chaque ombre tombe à sa façon.
 - 26 déc. 2026 · Chapitre II : l'eau de la Sans-Fond passe vraiment par-dessus le dôme quand on tient, et balaie le Veilleur quand on rate (Éclatement, Gouffre, Convergence).
 - C7 (planche) : à la fin de son combat, le Premier perd le bas de sa cape ; on le retrouve en phase III la cape en lambeaux, les fils de l'Umbryn noués aux poignets.
+- C7 (planche) : l'Umbryn abat une vraie main de monstre, qui se referme sur le Veilleur ; chaque appui la fait reculer d'un cran, et le contre lui arrache deux doigts.
