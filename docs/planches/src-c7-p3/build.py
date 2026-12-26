@@ -72,6 +72,12 @@ def geants():  # les géants de la montée, dans l'encre de l'Umbryn (encre.js) 
     s=un(s,"}else pose(c,O);\n  c.restore();","}else{const k=o.fr==null?1:o.fr;ENCRE.bord(c,O,t,0,cle,k);pose(c,O);ENCRE.bord(c,O,t,1,cle,k)}\n  c.restore();")
     s=un(s,"'#24356e'","'#2a1a5e'")
     i=s.index("function geant(c,k,x,y,t,o)");return s[:i]+own('encre.js')+s[i:]
+def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme de portrait, et l'endroit exact de la tête et de l'arme
+    js=un(js,"etoffe(c,[tomb(-40*L,-6,-52*L,0)","if(o.que!=='nu')etoffe(c,[tomb(-40*L,-6,-52*L,0)")
+    js=un(js,"seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});","seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});if(o.que==='cape')return{};")
+    js=un(js,"if(p.vifT)p.vifT(c,t,0);c.restore();","if(o.surT)o.surT(c);else if(p.vifT)p.vifT(c,t,0);c.restore();")
+    js=un(js,"const arme=()=>{const h=p.hp,","const arme=()=>{if(o.surA)o.surA(c);const h=p.hp,")
+    return un(js,"return{fantome,sort,toile,K,SOL,N,init(){}}})();","return{fantome,sort,toile,dessin,G,Gk,K,SOL,N,init(){}}})();\nconst FA7=FA;")
 def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
@@ -122,11 +128,14 @@ def script(p):
     # les mèches d'ombre passent à la langue commune (corps.js)
     js=un(js,"{cl,sm,lp,w,HZ,meche,piste,TAU}=OM,","{cl,sm,lp,w,HZ,piste,TAU}=OM,");js=un(js,"\nfunction bande(c,f,a,b,e,col,al,n){","\nlet meche=OM.meche;function bande(c,f,a,b,e,col,al,n){")
     js=un(js,"const lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()},mil=","let lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()};const mil=")
+    js=un(js,"lueur(c,q.fx||x,q.fy||y-30,330*q.k,","lueur(c,q.fx||x,q.fy||y-30,330*(q.r||q.k),")
     # un coup d'ombre éclaire moins : il ne délave pas l'Umbryn
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n'+own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    if p==3:  # les esprits des anciens Veilleurs (esprits7.js) : le fantôme nu, et leurs toiles relues point par point gardées en mémoire centrale
+        js=fantomes(js);js=un(js,'PR.init();ARM.init();','PO.init();PR.init();ARM.init();');js=un(js,"q.g=q.e.getContext('2d')}if(q.e.width<W","q.g=q.e.getContext('2d',n.startsWith('e7-')?{willReadFrequently:true}:undefined)}if(q.e.width<W")
     return js
 if __name__=='__main__':
     p=int(sys.argv[1]);out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c7-umbryn-partie%d.html'%p)
