@@ -12,4 +12,8 @@
 - 26 déc. 2026 : leçon Percer (`enLecon`, `delai`, `lecon()` dans `20-combat.js`) : en phase I, l'ouverture attend l'appui jusqu'à la première réussite.
 - 26 déc. 2026, dehors : nuages `D5.nuee`, crêtes `D5.crete`, cendre qui se détache `D5.lache`, nappe au sol `CINE5.rase` (garder la pièce `rase5`). Dans `X5.lieu`, nuages et crêtes sont deux pièces (`x5n`, `x5c`), le ciel est un simple dégradé.
 - 26 déc. 2026, débris : `CAIL5.r` (31) dit la pierre des débris, posé par `arriere()` de chaque décor ; fente dans un mur par `D5.felure(c, points, demi-largeur, graine)`.
+- 26 déc. 2026 : tours lointaines reprises (docs/decisions/2026-12-26-tours-lointaines.md).
+- 26 déc. 2026 : cendre qui vole = `LB.voiles` (commun, `traine:1`) ; `R5`, `tour5`, `cretes`, `nues`, `plaine5` sont dans `LB.vol`. Attention : `K4.R.pierre` (bleu du givre) n'est pas `K5.R.pierre`.
+- 26 déc. 2026 : poudre en mouvement = `bandeC` (18-jeu.js) et `CD.nuage` ; flocon de cendre = `LB.vol.eclat`, jamais un losange ; poussière d'un coup = `LB.impact.T.mat` (tons du chapitre) ; avant-plan au ras du sol = `D5.bande(f, k, y0)`, qui ne cuit que le bas du décor.
+- 26 déc. 2026 : `TENU5.choc` = secondes depuis qu'un sort à boule a touché le Veilleur, dôme cédé ; `creve5` le dessine, `referme` ramène sur lui ce qui tenait au dôme. Une vague (`CD.vague`) reçoit le vrai cercle du dôme, jamais un creux plus large.
 - 26 déc. 2026, symboles tissés : `10-desenchaine.js` : tabard à plis et emblème tissé (`EMB2`, `LB.tisse.etoffe`).

@@ -11,3 +11,5 @@
 - 26 déc. 2026, images reprises : effet plein écran = `LB.plein`, jamais 960 en dur ; lueur ajoutée après un calque cuit = `loin6`, sinon le décor lointain se dessine deux fois ; les façades de la rue du Doyen sont dans `17-toits.js` (elles recouvrent celles de `14-decors.js`) ; `rogne` se fait après toute retouche du décor.
 - 26 déc. 2026, niveau de la crypte : bois, fer, clous, bannières et vantaux = `LB.vol.matieres6(K6)` (`shared/js/33-bati.js`), partagés avec le dernier plan du C5 ; `moellon6` et `creneau(graine)` dans `14-decors.js`.
 - 26 déc. 2026, points 52 à 55 : `fendre` (doyen6.js), `faceMur` (18-volume.js), `ferP` (11-chaine.js, chaîne vue de près), `dalle20` (films6.js), `trancheB` (18-esprits.js). Coût du grand contre inchangé (119 ms au PC sans carte graphique, avant comme après).
+- 26 déc. 2026 : tours lointaines reprises (docs/decisions/2026-12-26-tours-lointaines.md).
+- 26 déc. 2026 : poussière = `LB.voiles`, mer de nuages = `LB.vol.houle` (communs).
