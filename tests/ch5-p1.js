@@ -1,0 +1,30 @@
+// Chapitre V, phase I (l'Argenté), en temps simulé : node tests/ch5-p1.js [easy|normal|hard ...]   Sortie attendue : errs []
+// Par difficulté : 1. un joueur qui réussit tout et frappe à chaque ouverture va de la première attaque à la carte de fin sans perdre un PV (rages, ultime, scène de fin) ;
+// 2. un joueur qui ne touche à rien perd un PV par coup, jusqu'à la défaite ; 3. un joueur qui rate un coup sur sept finit aussi (sorts qui n'ouvrent rien, rages et ultime rejoués) ;
+// 4. un joueur qui bloque tout sans jamais frapper n'enlève aucun PV et n'en perd aucun (ouvertures qui se referment).
+const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
+const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
+const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(1),J={coups:0,contres:0,vus:new Set(),bond:0};let tenu=null,n=0,vus=new Set(),pv=Z.S().bossHp,av=null;
+  for(let i=0;i<o.max*30;i++){const S=Z.S(),gt=Z.gt(),T=P.T;if(S.mode!=='play')break;if(o.soigne&&S.hp<S.hpMax)S.hp=S.hpMax;if(S.bossHp<pv){J.contres++;pv=S.bossHp}
+    if(T){T.ids.forEach(k=>J.vus.add(k));
+      /* rien ne saute : d'une image à l'autre, son corps ne se déplace jamais d'un bond (sauf quand le contre le repousse) */
+      const x=T.p.f(P.temps()).x;if(av!=null&&T.perce==null&&Math.abs(x-av)>42)J.bond=Math.max(J.bond,Math.round(Math.abs(x-av)));av=x;
+      if(o.joue){const q=T.L.find(q=>!q.res&&q.k!=='rien');
+        if(tenu){const v=tenu.vortex?gt>=tenu.b-.06:tenu.k==='tenir'?gt>=tenu.b+.03:gt-S.pressT>.08;if(v||tenu.res==='rate'){Z.relache();tenu=null}}
+        else if(P.ouverte()){if(!o.passe&&gt-T.t0>T.C.ouv.op+.15){Z.appuie();Z.relache()}}
+        else if(q&&S.pl.s==='ready'&&q.a-gt<=(q.k==='tenir'?.3:.08)){if(!vus.has(q)){vus.add(q);n++;q.laisse=o.rate&&n%o.rate===0}if(!q.laisse){Z.appuie();tenu=q;J.coups++}}}}
+    await window.__avance(1000/30)}
+  const S=Z.S();return{mode:S.mode,pv:S.hp,perdus:S.hits,boss:S.bossHp,temps:+S.runT.toFixed(1),coups:J.coups,contres:J.contres,parfaits:S.perfects,bond:J.bond,vus:[...J.vus].join(' ')}};
+(async()=>{const b=await launch();
+  await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
+    pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message))errs.push(d+' : '+e.message)});await pg.goto('file://'+path.resolve(__dirname,'../site/ch5/index.html'));await pg.evaluate(()=>window.__avance(500));
+    const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.reessaie();return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
+    const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
+    if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
+    let r=await part({joue:1,max:260});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.bond===0&&/rage1/.test(r.vus)&&/ultime/.test(r.vus)&&(d!=='hard'||/rage2/.test(r.vus)));
+    if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(36000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
+    r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
+    r=await part({joue:1,soigne:1,rate:7,max:420});dit('un coup sur sept raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);
+    r=await part({joue:1,passe:1,max:40});dit('ne frappe jamais',r,r.mode==='play'&&r.perdus===0&&r.contres===0&&r.bond===0);
+    await ctx.close()}));
+  await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

@@ -58,6 +58,7 @@ const FINS={
   ch2:{vie:'S.hp=99',attente:3300,va:n=>`enterPhase(ORDER[${n}-1],{first:true})`,fins:[['2out',1,'S.bossHp=1;damageBoss(1)'],['1out',2,'S.bossHp=1;damageBoss(1)'],['3p2',3,'S.bossHp=1;damageBoss(1)'],['3out',0,'S.bossHp=1;damageBoss(1)',true]]},
   ch3:{vie:'S.hp=99',va:n=>`enterPhase(${n},{first:true})`,fins:[['p1out',1,'S.bossHp=1;damage(1)'],['p2out',2,'S.bossHp=1;damage(1)'],['p3trans',3,'S.cnt={t0:gt};S.bossHp=1;damage(1)'],['p3out',0,'S.cnt={t0:gt};S.bossHp=1;damage(1)',true]]},
   ch4:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3naissance',3,"passage3('naissance')"],['p3lune',0,"passage3('lune')"],['p3out',0,'G3().sg.contre={t:0,th:0};S.bossHp=1;frappe3()'.replace('G3()','S.g3'),true]]},
+  ch5:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'S.bossHp=0;gagne()'],['p2out',2,'S.bossHp=0;gagne()'],['p3out',3,'S.bossHp=0;gagne()',true]]},
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
