@@ -4,11 +4,11 @@
 // 4. un joueur qui bloque tout sans jamais frapper n'enlève aucun PV et n'en perd aucun (ouvertures qui se referment).
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[],PH=global.PHASE_C5||1;
-const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(o.ph),J={coups:0,contres:0,vus:new Set(),bond:0};let tenu=null,n=0,vus=new Set(),pv=Z.S().bossHp,av=null;
+const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(o.ph),J={coups:0,contres:0,vus:new Set(),bond:0};let tenu=null,n=0,vus=new Set(),pv=Z.S().bossHp,av=null,tav=0;
   for(let i=0;i<o.max*30;i++){const S=Z.S(),gt=Z.gt(),T=P.T;if(S.mode!=='play')break;if(o.soigne&&S.hp<S.hpMax)S.hp=S.hpMax;if(S.bossHp<pv){J.contres++;pv=S.bossHp}
     if(T){T.ids.forEach(k=>J.vus.add(k));
-      /* rien ne saute : d'une image à l'autre, son corps ne se déplace jamais d'un bond (sauf quand le contre le repousse) ; le géant fait de plus grands pas que le vieil homme */
-      const x=T.p.f(P.temps()).x;if(av!=null&&T.perce==null&&Math.abs(x-av)>o.pas)J.bond=Math.max(J.bond,Math.round(Math.abs(x-av)));av=x;
+      /* rien ne saute : d'une image à l'autre, son corps ne se déplace jamais d'un bond (sauf quand le contre le repousse) ; le géant fait de plus grands pas que le vieil homme ; o.pas vaut pour .06 s, une image simulée peut en durer un peu plus */
+      const te=P.temps(),x=T.p.f(te).x;if(av!=null&&T.perce==null&&Math.abs(x-av)>o.pas*Math.max(1,(te-tav)/.06))J.bond=Math.max(J.bond,Math.round(Math.abs(x-av)));av=x;tav=te;
       if(o.joue){const q=T.L.find(q=>!q.res&&q.k!=='rien');
         if(tenu){const v=tenu.vortex?gt>=tenu.b-.06:tenu.k==='tenir'?gt>=tenu.b+.03:gt-S.pressT>.08;if(v||tenu.res==='rate'){Z.relache();tenu=null}}
         else if(P.ouverte()){if(!o.passe&&gt-T.t0>T.C.ouv.op+.15){Z.appuie();Z.relache()}}

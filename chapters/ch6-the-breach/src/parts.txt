@@ -51,6 +51,7 @@ js/19-plans-p1.js
 js/19-plans-p2.js
 js/19-plans-p3.js
 js/19-y-scenes.js
+js/19-x-films.js
 js/19-z-dessin-ferme.js
 # le jeu
 js/20-combat.js

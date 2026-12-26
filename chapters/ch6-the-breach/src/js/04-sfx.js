@@ -9,8 +9,11 @@ const SFX={
   porte:['coup-sourd',.95,1],lourd:['impact-lourd-c1',.85,1],explose:['explosion',.6,1],surcharge:['surcharge',.45,1],verre:['verre-brise-c23',.6,1],pluie:['pluie-verre',.5,1],montee:['montee',.5,1],decharge:['decharge',.6,1],elanG:['grand-elan',.7,1],
   bois:['bois-craque-c3',.6,1],planches:['planches',.8,1],braises:['braises',.45,1],boit:['ronde-tourne',.6,.9],tinte:['tintement-c1',.6,1],bloc:['chute-bloc',.7,1],
   grondement:['grondement-c1',.6,1],siffle:['chute-siffle',.5,1],tonnerre:['tonnerre',.5,1],froid:['vent-froid',.6,1],foudreC:['foudre-c1',.8,1],arme:['chaine-arme',.65,1],garde:['garde-claque',.6,1],cloche:['cloche-felee',.6,1],rayon:['rayon',.6,1],racines:['racines',.6,1],gronde:['grondement-c1',.7,1],ailes:['ailes',.65,1],vent:['vent-froid',.55,1],obsi:['verre-brise-c23',.45,.8],lampe:['lampe-eteinte',.6,1],tour:['tour-lumiere',.65,1],porte2:['porte-pierre-c4',.65,1],onde6:['contre-onde',.75,1],roche:['roche-arrache',.65,.85],mue:['transformation',.6,1],
+  /* l'intro et la fin (80-cine.js) */
+  tremble:['flamme-baisse',.6,1],grondeI:['grondement',.6,1],poing:['poing-sol',.8,1],oeil:['yeux',.5,1],tourL:['tour-lumiere',.6,1],vibre:['lanterne-vibre',.4,1],eteint:['lampe-eteinte',.7,1],
   /* les voix : le Doyen, puis le Doyen et l'Umbryn sous lui (docs/planches/src-c6-scenes/voix) */
   doyen1:['voix-c6-porte',1,1],doyen2:['voix-c6-petit',1,1],doyen3:['voix-c6-entends',1,1],doyen4:['voix-c6-pousse',1,1],
+  doyen5:['voix-c6-lanterne',1,1],
   roi1:['voix-c6-taistoi',1,1],roi2:['voix-c6-parle',1,1],roi3:['voix-c6-dismoi',1,1],roi4:['voix-c6-levetoi',1,1],roi5:['voix-c6-appelle',1,1],
   prends1:['voix-c6-prends',1,1],prends2:['voix-c6-ouvre',1,1],prends3:['voix-c6-donne',1,1],prends4:['voix-c6-tout',1,1]};
 const son=(k,v,r)=>{const s=SFX[k];return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};

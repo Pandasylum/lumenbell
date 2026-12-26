@@ -123,23 +123,31 @@
  },
  "ch6": {
   "jeu": {
-   "phase1 calques": 32,
+   "intro calques": 65,
+   "intro mpx": 7.7,
+   "menu calques": 55,
+   "menu mpx": 9.6,
+   "outro calques": 78,
+   "outro légende 7": 23,
+   "outro mpx": 7.5,
+   "phase1 calques": 34,
    "phase1 mpx": 3.7,
    "phase2 calques": 89,
    "phase2 mpx": 4,
-   "phase3 calques": 66,
+   "phase3 calques": 68,
    "phase3 mpx": 5.3,
    "phase3 traces": 1923
   },
   "code": {
    "copie 11-kit6.js = ch5/08-matieres.js": 5,
-   "copie 11-kit6.js = ch5/89-cine-breche.js": 25,
+   "copie 11-kit6.js = ch5/89-cine-breche.js": 24,
    "copie 14-bati.js = ch5/89-cine-breche.js": 37,
    "copie 14-decors.js = ch5/89-cine-breche.js": 44,
    "copie 15-matiere.js = ch5/15-cendre.js": 10,
    "copie 15-moteur.js = ch5/18-jeu.js": 4,
-   "copie 17-masse.js = ch5/18-jeu.js": 17,
-   "texte à écrire": 4
+   "copie 17-masse.js = ch5/18-jeu.js": 15,
+   "copie 19-x-films.js = ch5/89-cine-breche.js": 7,
+   "texte à écrire": 1
   },
   "avis": {
    "demi-tour 16-muraille.js": 1

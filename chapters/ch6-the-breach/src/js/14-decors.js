@@ -1,8 +1,10 @@
 /* ================= C6 · décors vivants =================
    Une grande source par lieu, derrière le boss : la lumière sous la porte (I), la lune basse (II), la brèche (III). La lanterne du Veilleur reste la seule lumière chaude.
    Fixe cuit une fois ; en direct : nuages, bannières, pierres, lueurs, poussière. ind : indices de décor, montrés sauf si 0 (docs/decisions/2026-12-22-lore-c6.md § 5) */
-const D6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,tent,eclat,chaine,galon,fen,tic,cale,pose,main}=K6,W=960,H=540,GY=452,AI=216,F={};
-const plein=(f,k)=>LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.500)}),met=(c,L,dx,dy)=>L._r?c.drawImage(L,L._r[0]+(dx||0),L._r[1]+(dy||0),L._r[2],L._r[3]):c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,H);
+const D6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,tent,eclat,chaine,galon,fen,tic,cale,pose,main}=K6,W=960,GY=452,AI=216,F={};
+/* hauteur peinte : 540 ; le menu remonte le décor et demande un sol plus long (haut(600), le temps de cuire ses calques) */
+let H=540,KM=9;const haut=h=>{if(h)H=h;return H},finesse=k=>{KM=k||9};   /* finesse : plafond des calques cuits ensuite (plans larges des films, sur téléphone) */
+const plein=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,KM,k||1.500)});L._h=H;return L},met=(c,L,dx,dy)=>L._r?c.drawImage(L,L._r[0]+(dx||0),L._r[1]+(dy||0),L._r[2],L._r[3]):c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,L._h||H);
 /* un calque presque vide : seule la partie peinte est gardée, à la même finesse (L._r : sa place) */
 const rogne=L=>{const q=8,w=Math.ceil(L.width/q),h=Math.ceil(L.height/q),m=document.createElement('canvas');m.width=w;m.height=h;const x=m.getContext('2d',{willReadFrequently:true});x.drawImage(L,0,0,w,h);const D=x.getImageData(0,0,w,h).data;let a=w,b=h,e=-1,f=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(D[(j*w+i)*4+3]>0){if(i<a)a=i;if(i>e)e=i;if(j<b)b=j;if(j>f)f=j}if(e<0)return L;a=Math.max(0,a-1)*q;b=Math.max(0,b-1)*q;const l=Math.min(L.width,(e+2)*q)-a,z=Math.min(L.height,(f+2)*q)-b,s=L.width/(W+2*AI),R=LB.cacheLayer(l,z,c=>c.drawImage(L,-a,-b),{k:1});R._r=[a/s-AI,b/s,l/s,z/s];LB.mem.zero(L);return R};
 /* ciel peint : dégradé, larges coups de pinceau, étoiles */
@@ -165,7 +167,7 @@ const teteTour=c=>{B6.tourelle(c,0,52,46,92,.2,53,{g:.72});c.save();c.globalComp
 const panRemp=c=>{B6.bloc(c,-86,58,26,40,-46,13,28,.36,5,0);B6.corniche(c,-86,58,26,-46,10,.4);for(let i=0;i<4;i++)B6.bloc(c,-88+i*40,-66+i*40,12,-54,-76,9,14,.44,i+3,0);/* des meurtrières, pas de porte : une porte donnerait à ce pan la taille d'un jouet */for(const X of [-58,-14,30]){c.fillStyle=T('ombre',.02);c.fill(B6.ogive(X,14,2.600,26));brise(c,[[X-3.600,14],[X-3.600,-8]],T('pierre',.85,.7),1)}chicot(c,[[-120,60],[-120,8],[-86,8],[-70,30],[-52,18],[-34,46],[-14,36],[8,50],[26,30],[44,44],[62,16],[90,30],[90,80],[-120,80]])};
 const escal=c=>{for(let i=0;i<6;i++)B6.bloc(c,-52+i*17,-34+i*17,10,26-i*3,8-i*13,8,15,.4,i+9,0);chicot(c,[[-60,40],[-60,20],[-40,30],[-20,16],[0,28],[20,12],[40,24],[70,6],[70,40]])};
 /* la déchirure : bord d'éclats, vide noir */const DE=(()=>{const r=rn(77),G=[],D_=[];for(let i=0;i<=22;i++){const u=i/22,y=-188+u*372,w=82*Math.pow(Math.sin(Math.PI*u),.85)*(.86+.3*Math.sin(u*9+1)),x=16*Math.sin(u*5.500);G.push([x-w*(.8+r()*.36)-(i%4===1?9:0),y+(r()-.5)*12]);D_.push([x+w*(.8+r()*.36)+(i%5===2?10:0),y+(r()-.5)*12])}return G.concat(D_.reverse())})(),
- FI=[[[8,-182],[20,-214],[6,-236],[24,-268]],[[-4,180],[-16,206],[2,224]],[[-78,-70],[-112,-84],[-128,-70],[-160,-88]],[[84,20],[116,10],[132,30],[168,22]],[[-70,70],[-104,92],[-118,84]],[[70,-90],[100,-116],[122,-110]]];
+ FI=[[[8,-182],[20,-214],[6,-236],[24,-268]],[[-4,180],[-16,206],[2,224]],[[-78,-70],[-112,-84],[-128,-70],[-160,-88]],[[84,20],[110,46],[124,80],[150,98]],[[-70,70],[-104,92],[-118,84]],[[70,-90],[100,-116],[122,-110]]];
 function dechirure(c,x,y,s,t,o){if(s<.002)return;/* fermée : 450 tracés pour rien */o=o||{};c.save();c.translate(x,y);c.rotate(.1);c.scale(s,s);const p=pulse(t);lueur(c,0,0,330,.7);
   for(const L of FI)fenteCiel(c,L,t);creuxCiel(c,DE,t,p);/* ce qui remue au fond reste dans le trou ; ce save répond au premier restore plus bas : sans lui, la caméra se perdait et les personnages ne suivaient plus les zooms */c.save();c.beginPath();DE.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath();c.clip();
   /* au fond, des formes qui remuent */for(let i=0;i<6;i++)tent(c,-60+i*24,190,-1.570+.12*(i-2.500),210+i%3*40,15,{t:t*.6,amp:.4,ph:i*1.300,curl:i%2?.7:-.7,v:.2,suc:i%2?1:-1,n:20});
@@ -206,11 +208,11 @@ let NU=null;function nuit(c,n,x,y,S){if(n<=0)return;NU=NU||LB.da&&document.creat
 /* ce qui est loin prend la couleur de la nuée ; a : force du voile */
 const voileL=(c,f,a)=>{f(c);c.globalCompositeOperation='source-atop';c.fillStyle=`rgba(92,54,156,${a})`;c.fillRect(-400,-400,800,800);c.globalCompositeOperation='source-over'};
 /* les calques de chaque lieu */const LIEU={1:['p0','p1','p2','pI','pJ','pK'],2:['r0','rI','rA','rB','r2','r3','rT','rp'],3:['b0','b1','b2']};
-/* un lieu à la fois : l 1 la porte, 2 le rempart, 3 la brèche ; sans l, tout (planches) */
-function init(l){const ici=n=>!l||l===n;
- if(ici(1)){F.p0=plein(c=>porteFond(c));F.p1=plein(porteMur);F.p2=plein(c=>porteSol(c,1));if(!l)F.p2a=plein(c=>porteSol(c,0));F.pI=plein(friseV);F.pJ=plein(forme);F.pK=plein(c=>{crochet(c);poudre(c)})}
+/* un lieu à la fois : l 1 la porte, 2 le rempart, 3 la brèche ; sans l, tout (planches) ; av : aussi le sol sans traces (l'intro, avant le combat) */
+function init(l,av){const ici=n=>!l||l===n;
+ if(ici(1)){F.p0=plein(c=>porteFond(c));F.p1=plein(porteMur);F.p2=plein(c=>porteSol(c,1));if(!l||av)F.p2a=plein(c=>porteSol(c,0));F.pI=plein(friseV);F.pJ=plein(forme);F.pK=plein(c=>{crochet(c);poudre(c)})}
  if(ici(2)){F.rI=plein(friseR);F.r0=plein(rempFond);F.rA=plein(nuA,1);F.rB=plein(nuB,1);F.r2=plein(rempSol);F.r3=plein(rempMeubles)}
  if(ici(3)){F.b0=plein(brFond,1);F.b1=plein(ruines);F.b2=plein(brSol)}
  if(l!==1){F.cr=cale(90,70,45,60,creneau);F.po=cale(120,170,60,164,potence);F.cl=cale(60,60,30,12,clocheA);F.ft=cale(180,300,90,220,teteTour);F.fp=cale(230,170,120,90,panRemp);F.fpl=cale(230,170,120,90,c=>voileL(c,panRemp,.6));F.fel=cale(160,120,70,70,c=>voileL(c,escal,.5));F.fe=cale(160,120,70,70,escal)}}
 const vign=(c,a)=>{c.save();c.translate(480,270);c.scale(1.360,1);c.translate(-480,-270);const g=c.createRadialGradient(480,260,210,480,270,560);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()};
-return{LIEU,brFond,LP,porteFond,rempFond,nuA,nuB,CR,creneau,vol,RAC,FS,chicot,sceau,bornes,orbite,CH,FE,FA,fenP,LA,HO,EC,vign,lavis,vols,DE,init,porte,rempart,breche,dechirure,nuit,poussiere,brume,ciel,sol,mur,maison,rocher,herbe,banniere,lueur,pulse,plein,met,rogne,chem,porteMur,PX,PW,BX,BY,LU,F,W,H,GY,AI}})();
+return{LIEU,haut,finesse,brFond,LP,porteFond,rempFond,nuA,nuB,CR,creneau,vol,RAC,FS,chicot,sceau,bornes,orbite,CH,FE,FA,fenP,LA,HO,EC,vign,lavis,vols,DE,init,porte,rempart,breche,dechirure,nuit,poussiere,brume,ciel,sol,mur,maison,rocher,herbe,banniere,lueur,pulse,plein,met,rogne,chem,porteMur,PX,PW,BX,BY,LU,F,W,H,GY,AI}})();

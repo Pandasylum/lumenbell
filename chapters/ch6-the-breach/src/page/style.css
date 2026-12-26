@@ -3,9 +3,9 @@
 /* Mise en page commune à la série. Seules les couleurs de :root changent d'un chapitre à l'autre : à fixer par la planche validée. */
 :root{
   /* palette du chapitre (cadres « A · Estampe », shared/js/28-ui.js : LB.FRAME_CSS) : seules ces couleurs changent d'un chapitre à l'autre */
-  --acc:#bb8bff;--sky:#1d1538;--night:#08060f;--matter:#231c33;--lis:#e2cbff;--ink:#120a22;
+  --acc:#bb8bff;--sky:#24163f;--night:#0a0614;--matter:#241a38;--lis:#e2cbff;--ink:#150a26;
   --line:#2a303c;--fg:#ece6dc;--muted:#bfb4b6;
-  --acc2:#f0e6ff;--ward:#d9b36a;--teal:#bb8bff;
+  --acc2:#eadcff;--ward:#d9b36a;--teal:#bb8bff;
   --font-display:"Alegreya SC",Georgia,serif;
   --font-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;

@@ -270,6 +270,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-25 · C5 : base du chapitre et phase I codées, tour fermée ; écarts à juger · docs/decisions/2026-12-25-c5-p1-code.md
 - 2026-12-25 · Menus des C5, C6, C7 (C7 : salle vide, lune, fumée, sans cloche) et éléments des tours IV à VII du Hub ; Veilleur toujours posé sur la dalle · docs/decisions/2026-12-25-menus-c5-c7.md
 - 2026-12-25 · C6 dans le jeu : base et phase I (le Doyen), tour fermée, écarts avec la planche · docs/decisions/2026-12-25-c6-p1-code.md
+- 2026-12-25 · C6 dans le jeu : intro, choix final (8 s, un bouton, sans consigne), deux fins, menu sur le rempart, Épreuve de l'ombre · docs/decisions/2026-12-25-c6-films-menu-code.md
 - 2026-12-26 · C6 dans le jeu : phase II (le Roi Spectral) en deux parties, écarts avec la planche · docs/decisions/2026-12-26-c6-p2-code.md
 - 2026-12-26 · C5 : phase II (Le Désenchaîné) codée, tour fermée ; trois petits écarts avec la planche · docs/decisions/2026-12-26-c5-p2-code.md
 - 2026-12-26 · C5 : phase III codée en deux parties, tour fermée ; petits écarts avec la planche · docs/decisions/2026-12-26-c5-p3-code.md
