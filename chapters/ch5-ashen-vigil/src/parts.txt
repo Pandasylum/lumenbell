@@ -27,6 +27,11 @@ js/25-p1-sons.js
 js/26-p1-combat.js
 js/30-p2-geant.js
 js/31-p2-jeu.js
+js/32-p2-decor.js
+js/33-p2-contres.js
+js/34-p2-plans.js
+js/35-p2-sons.js
+js/36-p2-combat.js
 js/50-gris.js
 js/61-menu-scene.js
 js/64-music.js
@@ -36,5 +41,7 @@ js/80-cine.js
 js/82-spectacle.js
 js/83-entree-p1.js
 js/84-fin-p1.js
+js/85-entree-p2.js
+js/86-fin-p2.js
 js/96-loop.js
 page/end.html
