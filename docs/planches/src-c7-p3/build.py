@@ -25,6 +25,10 @@ def finale():  # la forme finale validée, enfermée : ses noms (salle, Umbryn s
 def fils(s):  # sa main du haut suit le jeu (mx, my), un doigt peut tirer seul (dj) : même dessin, mêmes doigts
     s=un(s,"W=[lp(R[0],WM[0],s.mar),lp(R[1],WM[1],s.mar)]","W=[lp(R[0],WM[0]+(s.mx||0),s.mar),lp(R[1],WM[1]+(s.my||0),s.mar)]")
     s=un(s,"P=[lp(R[0]-20,PM[0],s.mar),lp(R[1]+30,PM[1],s.mar)]","P=[lp(R[0]-20,PM[0]+(s.mx||0),s.mar),lp(R[1]+30,PM[1]+(s.my||0),s.mar)]")
+    # son autre main du haut descend tenir un deuxième pantin (nx, ny, fl : les doigts se tournent vers le bas)
+    s=un(s,"lp(640,128+b*3+10*son,s.corps)]","lp(640,128+b*3+10*son,s.corps)+(s.ny||0)]");s=un(s,"W=[lp(X0+190,968-14*faim+vib,s.corps),","W=[lp(X0+190,968-14*faim+vib,s.corps)+(s.nx||0),")
+    s=un(s,"let hx=W[0]+16,hy=W[1]-26;","let hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);") if "let hx=W[0]+16,hy=W[1]-26;" in s else un(s,"hx=W[0]+16,hy=W[1]-26;","hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);")
+    s=un(s,"[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,y])","[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,lp(y,-y*.95,s.fl||0)])");s=un(s,"mainU(c,W,[hx,hy],ti,","s._d=ti;mainU(c,W,[hx,hy],ti,")
     return un(s,"const doigts=(s)=>{","const doigts=s=>doigts_(s).map((d,i)=>[d[0]+(s.mx||0),d[1]+(s.my||0)-(s.dj?s.dj[i]||0:0)]),doigts_=(s)=>{")
 def script(p):
     js=B['js'];G=B['C']['geants']
@@ -38,6 +42,16 @@ def script(p):
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
     js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S);if(hal)")
+    # marteler dans une suite : le duel de LB.marteler, ses appuis selon la difficulté, et le raté « arrêté »
+    js=un(js,"for(const b of s.gestes()){const q={...b,t:b.t+t0};","for(const b of s.gestes(m.d)){const q={...b,t:b.t+t0};if(b.k==='mart'){q.tc=b.tc.map(x=>x+t0);q.t1=b.t1+t0;q.duel=t=>US_.duelV(q,t)}")
+    js=un(js,"const Q=beats.slice(-s.gestes().length),b=Q.find(q=>q.k==='tenir'),r=s.rate;","const Q=beats.slice(-s.gestes(m.d).length),b=Q.find(q=>q.k==='tenir')||Q.find(q=>q.k==='mart'),r=s.rate;")
+    js=un(js,"rater(F,b,m.rate,b.coups[0]+r.touche,m.rate===4?b.t+GARDEE:d.t0+r.tot,r.chute);","if(b.k==='mart')US_.cede(F,b);else rater(F,b,m.rate,b.coups[0]+r.touche,m.rate===4?b.t+GARDEE:d.t0+r.tot,r.chute);")
+    js=un(js,"if(m.rate===1)/* il ne fait rien : l'autre geste du sort est raté aussi */","if(m.rate===1&&b.k!=='mart')")
+    js=un(js,"}else gestes.push([b.t-(b.k==='saut'?.27:.2),b.t+.16,NOMG[b.k],b.rate?'x':'g'])});if(!m.rate){if(o.tp)","}else if(b.k==='mart')gestes.push([b.t-.1,b.t1,NOMG.mart,b.tot?'x':'g']);else gestes.push([b.t-(b.k==='saut'?.27:.2),b.t+.16,NOMG[b.k],b.rate?'x':'g'])});if(!m.rate){if(o.tp)")
+    js=un(js,"F={av,ar,beats,chocs,deja:o.deja?1:0,","F={av,ar,beats,chocs,ct:CT,opt:o,suite:S,m,deja:o.deja?1:0,")
+    js=un(js,"F.H=[{t:d.tc,d:CT.taps?1.6:CT.dur,","F.H=[{t:d.tc,d:!CT.H?0:CT.taps?1.6:CT.dur,")
+    js=un(js,"if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){","if(b.k==='mart'&&b.duel){if(t>b.t-.3&&t<b.t1+.3){const q={o:{},dx:0};LB.marteler.pose(q,t,b,b.duel(t),w(t,b.t-.3,b.t-.1)*(1-w(t,b.t1,b.t1+.3)));opt('hold',q.o);dx+=q.dx}}else if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){")
+    js=un(js,"const lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()},mil=","let lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()};const mil=")
     k=js.index("const PLANS=[{g:'Entrée'")
     js=js[:k]+own('corps.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
     return js

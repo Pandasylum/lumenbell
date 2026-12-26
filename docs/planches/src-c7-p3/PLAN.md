@@ -38,19 +38,20 @@ Le Premier prend le premier choc, on finit le geste. Jauge : la prise de ses mai
 - Ultime : dos à dos sous deux dômes. Tenir, marteler, tenir et relâcher. Contre : les deux esprits ensemble, la jauge se vide. Une seconde de silence, elle se remplit, le Premier se met devant nous et tombe.
 
 ## Partie 3 : les huit attaques
-[Kevin] Très lisibles, terrifiantes de puissance ; beaucoup de martelers ; un seul percer, à la huitième ; chaque contre porte la marque de l'aide reçue. Les sept viennent toujours et rendent tous les PV. Chaque attaque part de ce que la précédente a laissé : aucune pause, aucun retour à une pose neutre.
+[Kevin] Très lisibles, terrifiantes de puissance ; plus d'une action par attaque ; des martelers longs ; un seul percer, à la huitième ; chaque contre porte la marque de l'aide reçue. Les enchaînements ci-dessous sont validés (26 déc., 18 h 24 UTC). Les sept viennent toujours et rendent tous les PV. Chaque attaque part de ce que la précédente a laissé : aucune pause, aucun retour à une pose neutre. Un geste à la fois, chacun a sa cause visible dans l'attaque même.
 
-| n° | Attaque | Geste | Ce qui fait peur | Qui aide, son contre | Ce qui casse |
+| n° | Attaque | Gestes | Ce qui cause chaque geste | Qui aide, son contre | Ce qui casse |
 |---|---|---|---|---|---|
-| 1 | La paume | marteler | la main entière avance et pousse les dalles devant elle | Colosse, orange : ses deux poings frappent avec notre esprit, les doigts se retournent | les pans de mur |
-| 2 | Le bras | sauter | l'avant-bras balaie toute la salle au ras du sol | Ancien, turquoise : son ancre tombe et cloue le poignet | la colonne |
-| 3 | Les mille fils | tenir, relâcher | tous ses fils à la fois, un cocon qui se serre sur le dôme | Cerf, vert mousse : ses bois poussent dans la boule et l'ouvrent dans son œil | le reste des murs |
-| 4 | Le regard | marteler | la lune noire s'ouvre et nous regarde : un rayon large comme la salle | Scribe, bleu pâle : le rayon gèle depuis le bouclier jusqu'à l'œil, et casse | le bord du sol |
-| 5 | La tour | marteler | il arrache un pan de tour et le pousse sur nous | Désenchaîné, gris argent : sa chaîne prend le bloc et le lui renvoie | les dalles du fond |
-| 6 | Le cri | marteler | la fente s'ouvre jusqu'en bas, tout est aspiré puis soufflé | Dragon, violet : son feu passe par notre bouclier et entre dans la gueule | la margelle |
-| 7 | La nuit | tenir | l'ombre se referme, il ne reste qu'une lanterne et du silence | le Premier, blanc : sa main sur la nôtre, le dôme s'ouvre et rend le ciel | tout, sauf notre dalle |
-| 8 | Les deux mains | marteler, percer | les deux mains se referment sur nous, puis l'œil est à découvert | personne : les sept lumens dans notre lanterne, la grande cloche sonne | rien |
+| 1 | La paume | sauter, marteler | les doigts frappent le sol, l'onde court ; puis la main entière avance et pousse les dalles devant elle | Colosse, orange : ses deux poings frappent avec notre esprit, les doigts se retournent | les pans de mur |
+| 2 | Le bras | bloquer, sauter, sauter | les blocs arrachés au mur volent sur nous ; l'avant-bras balaie toute la salle au ras du sol, puis revient | Ancien, turquoise : son ancre tombe et cloue le poignet | la colonne |
+| 3 | Les mille fils | bloquer, bloquer, tenir, relâcher | deux volées droites ; puis tous ses fils à la fois, un cocon qui se serre sur le dôme | Cerf, vert mousse : ses bois poussent dans la boule et l'ouvrent dans son œil | le reste des murs |
+| 4 | Le regard | tenir, marteler | la lune noire s'ouvre, une première nappe balaie toute la salle ; puis son rayon se fixe sur nous, de face, fin et froid : il annonce le dernier sans le voler | Scribe, bleu pâle : le rayon gèle depuis le bouclier jusqu'à l'œil, et casse | le bord du sol |
+| 5 | La tour | bloquer, sauter, marteler | un éclat de la tour qu'il arrache ; la dalle qui se soulève sous le poids ; puis le pan entier, poussé sur nous | Désenchaîné, gris argent : sa chaîne prend le bloc et le lui renvoie | les dalles du fond |
+| 6 | Le cri | sauter, bloquer, marteler | la fente aspire les dalles sous nos pieds, puis un bloc au passage ; puis tout est soufflé de face | Dragon, violet : son feu passe par notre bouclier et entre dans la gueule | la margelle |
+| 7 | La nuit | bloquer, bloquer, tenir | deux griffes sortent du noir ; puis l'ombre se referme, il ne reste qu'une lanterne et du silence (tenir long) | le Premier, blanc : sa main sur la nôtre, le dôme s'ouvre et rend le ciel | tout, sauf notre dalle |
+| 8 | Les deux mains, puis l'œil | sauter, tenir, marteler, percer | les deux mains frappent la dalle ; elles se referment sur nous ; coincé entre elles, l'œil s'ouvre et tire à bout portant, repoussé cran par cran jusque dans l'œil ; l'œil se fend (proposé par la Direction, à confirmer) | personne : les sept lumens dans notre lanterne nourrissent la poussée, la grande cloche sonne au percer | rien |
 
-Les cinq martelers n'ont pas la même poussée : une main, un regard, de la pierre, un souffle, deux mains à la fois.
+Les cinq martelers n'ont pas la même poussée : une main, un regard, de la pierre, un souffle, son œil à bout portant.
+[Kevin] Martelers longs, « pour la puissance ». Proposé : 3 s à la première, 3,4 au regard, 3,8 à la tour, 4,2 au cri, 5,5 à la huitième ; un tiers de moins en Facile. Il recule d'abord, puis regagne le terrain cran par cran ; l'aide arrive quand il l'a presque repoussé. Pendant l'effort, la poussée, le sol et la lumière changent en trois temps : jamais deux secondes pareilles.
 Deux versions : tour gardée = géant en couleur pleine, sa cloche sonne ; tour perdue = géant pâle, muet, on n'entend que le coup. Colosse et Cerf toujours pleins ; Ancien, Scribe, Désenchaîné toujours pâles ; Dragon selon le choix du C6 (pâle : le contre passe de justesse, presque à genoux). Même contre, mêmes temps, mêmes PV rendus.
 Puis le choix, déjà validé : la cloche, la fissure, la lanterne.
