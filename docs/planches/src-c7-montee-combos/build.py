@@ -75,6 +75,13 @@ if N>1:
     js=un(js,"P=SO!=null?G.sor(SO):G.p(g==null?-9:g)","P=SO!=null?G.sor(SO):GS.P&&k===SALLE&&k?GS.P:G.p(g==null?-9:g)")
     # le détail coloré suit la pose : q[4], s'il est donné, le règle seul
     js=un(js,"const D=I.det.map(q=>[q[0],q[1],q[2],(.34+.66*arme)*","const D=I.det.map(q=>[q[0],q[1],q[2],(q[5]!=null?1:.34+.66*arme)*")
+if N==1:
+    # sa fin (fin1.js) : il vit encore après le choc, puis sa pierre se défait
+    js=un(js,"GS.P=S.corps&&m&&s>=0?","GS.P=(q=>cs>0&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?");js=un(js,"Math.min(s,Q.choc-p.t):s,m):null,gF=","Math.min(s,Q.choc-p.t):s,m):null),gF=")
+    js=un(js,"if(q&&actif)S.derr(","if(cs>0&&q)GS.apres(c,cs,R,q,a);if(q&&actif&&R&&R.I)S.derr(");js=un(js,"if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);","if(SA[k]&&cs>=0){VI.choc(c,frappe(k),cs,1);GS.avant(c,cs,{gx})}");js=un(js,"Math.exp(-cs*8)*Math.sin(cs*60)*4:0)","Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(cs>0?GS.sec(cs):0)");js=un(js,"if(q&&actif)S.dev(","if(q&&actif&&R&&R.I)S.dev(")
+    js=un(js,"if(gar&&cs>0)monteeL(c,k,cs,a);","if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);")
+    js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:")
+    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
 if N>1:
     # sa chute à lui après le contre (chutes.js, geantN.js), aux temps de la casse commune
     js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
@@ -138,7 +145,7 @@ if N==5:
 # le feu, les explosions, la poussière, les coups : la matière commune (LB.matiere), sous les noms des combos
 F6=own('matiere7.js')+'\n';jeu1=own('jeu1.js')
 JEU=F6
-i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+(['chutes.js','fin1.js'] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(...SO7[SALLE].map((_,v)=>planCombo(SALLE,v)))}"+js[j:]
 import base64

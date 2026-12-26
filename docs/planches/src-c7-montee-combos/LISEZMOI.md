@@ -42,3 +42,6 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 - Le saut est celui de tout le jeu (78 de haut) dans chaque salle : c'est l'obstacle qui se règle, jamais `hs`.
 - Un fantôme peut suivre le combo sans frapper : `fant0` (son repos) sur le combo et `fant:a=>[clés]` sur l'action (moteur.js, `fan`). Fait pour les deux sons de cloche de l'Ancien. Quand il s'enfonce, sa main monte d'autant, sinon le talon de l'arme traverse le sol.
 - Ce qui brûle sur le Colosse (`C1.langues`) est la coulée du souffle dressée (`LB.matiere.flot`), pas `foyer` : cuit en petit puis agrandi, il fait des aplats.
+
+## Le finish (retour de Kevin, 26 déc. : « juste un vrai beau finish, c'est un peu plat »)
+`fin1.js`, celui du Colosse, sert de modèle : après le choc, le géant n'est plus figé, son vrai corps joue encore (`GS.agonie(u, pose du choc)`, instants dans `TF`). `GS.brise` dit quand il se défait, `GS.chute` ce qu'il devient, `GS.apres` et `GS.avant` les effets autour (matière commune), `GS.sec` les secousses. La page va jusqu'à « Il nous valide ».
