@@ -577,3 +577,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : l'intro, la fin et le menu sont dans le jeu, avec leurs musiques. La lumière descend l'escalier de fente en fente, la tour s'éteint, la chaîne reste ouverte.
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : les réglages d'accessibilité y marchent comme ailleurs ; « Tenir en deux appuis » au VI, secousses coupées et flashs réduits dans les deux.
 - 26 déc. 2026 · Version d'essai seulement : la tour VI s'ouvre et le Chapitre VI se joue en entier.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : la crypte est repeinte, du menu au combat. Dalles usées, fer rouillé, bois sec, cendre en vrais tas ; la tour a un volume rond et sa lumière se pose sur la pierre.

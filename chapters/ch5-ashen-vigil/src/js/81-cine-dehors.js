@@ -4,30 +4,7 @@
 K5.R.bois5=K5.R.bois5||['#100e10','#211d1e','#393233','#574d4b','#7f736e','#b0a49b'];   /* vieux bois gris : le même que dans la chambre */
 const X5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,nappe}=K5,D=D5,V=LB.vol,Rp=K5.R.pierre;
 const TX=690,TY=386,TS=.8;
-const og=(x,w,yb,h)=>new Path2D(`M${x-w} ${yb}V${yb-h+w*1.1}Q${x-w} ${yb-h+w*.2} ${x} ${yb-h}Q${x+w} ${yb-h+w*.2} ${x+w} ${yb-h+w*1.1}V${yb}Z`);
-/* baies et fentes de la tour, dans son repère (pied en 0, 430 de haut) */
-const CHB=[[-25,7.5,-264,40],[0,9.5,-262,47],[25,7.5,-264,40]],FEN=[[13,-226],[-15,-206],[17,-176]],VER=[-1,12,-104,60],FE2=[[-20,-84],[16,-62]],SOU=[-31,-1];
-/* tour V : talus, fût, grande verrière de l'escalier, couronne, chambre à trois baies, toit d'ardoise crevé */
-const tour=()=>LB.cacheLayer(180,480,c=>{c.translate(90,440);const b={eye:-90,D:520,side:-1,R:Rp},lum=(k,q)=>a=>q+.09*Math.cos(a)+k*Math.pow(Math.max(0,(-Math.sin(a)-.05)/.95),1.25);let v;
-  c.fillStyle='rgba(5,6,12,.5)';c.beginPath();c.ellipse(10,5,70,8,0,0,TAU);c.fill();
-  V.revol(c,{...b,prof:y=>40+(y+52)/58*13,y0:6,y1:-52,hh:9.5,sw:16,seed:31,lum:lum(.52,.12)});v=V.revol(c,{...b,prof:()=>42,y0:-52,y1:-57,hh:5,sw:14,seed:33,lum:lum(.56,.2)});V.arete(c,v,-57,Rp,-1,1,1.1);
-  V.revol(c,{...b,prof:y=>31+(y+232)/175*6,y0:-57,y1:-232,hh:8.4,sw:13,seed:41,lum:lum(.56,.12)});
-  /* contreforts */for(const [x,s] of [[-38,1],[36,-1]]){poly(c,[[x-6,4],[x+7,4],[x+4,-86],[x-3,-92]],T('pierre',s>0?.44:.1));poly(c,[[x-6,4],[x-2,4],[x-1,-88],[x-3,-92]],T('pierre',s>0?.72:.2));poly(c,[[x-5,-84],[x-1,-104],[x+6,-82]],T('pierre',s>0?.6:.16));depot(c,x-7,x+8,-82,5,71+x)}
-  /* couronne en encorbellement, corbeaux dessous */v=V.revol(c,{...b,prof:y=>31+(-228-y)*.8,y0:-228,y1:-244,hh:5.4,sw:9,seed:43,lum:lum(.5,.1)});for(let i=0;i<9;i++){const a=-1.4+i*.35,x=Math.sin(a)*38;poly(c,[[x-3,-232],[x+3,-232],[x+2.4,-222],[x-2.4,-222]],T('pierre',.12+.4*cl(-Math.sin(a))))}
-  v=V.revol(c,{...b,prof:()=>45,y0:-244,y1:-252,hh:8,sw:12,seed:45,lum:lum(.58,.18)});V.arete(c,v,-252,Rp,-1,1.1,1.3);
-  /* chambre */V.revol(c,{...b,prof:()=>38,y0:-252,y1:-322,hh:8,sw:12,seed:51,lum:lum(.58,.13)});
-  /* toit : ardoises, une brèche où l'on voit la charpente */v=V.revol(c,{...b,prof:()=>44,y0:-322,y1:-328,hh:6,sw:10,seed:53,lum:lum(.56,.12)});
-  V.revol(c,{...b,R:K5.R.suie.concat(['#aeb2b6']),prof:y=>{const u=(-327-y)/98;return Math.max(1,44*(1-u)*(1-.2*Math.sin(Math.PI*u)))},y0:-327,y1:-425,hh:6.4,sw:7.4,j:.4,bruit:.14,ecaille:1,seed:57,lum:lum(.6,.1)});
-  poly(c,[[7,-356],[15,-374],[13,-388],[22,-368],[25,-352],[16,-348]],T('suie',.0));for(const q of [[[10,-354],[17,-382]],[[16,-350],[21,-370]],[[9,-364],[23,-360]]])ligne(c,q,T('bois5',.4),1.5);
-  ligne(c,[[0,-424],[0,-438]],T('fer',.3),1.6);
-  /* baies : ébrasement, vide */for(const [x,w,y,h] of CHB){c.fillStyle=T('pierre',.62);c.fill(og(x,w+3.2,y+2,h+5));c.fillStyle=T('pierre',.2);c.fill(og(x+1,w+1.4,y+1,h+2.4));c.fillStyle=lg(c,0,y-h,0,y,[[0,T('acier',.12)],[.6,T('acier',.3)],[1,T('acier',.2)]]);c.fill(og(x,w,y,h));c.save();c.clip(og(x,w,y,h));c.fillStyle=T('fer',.04);c.fillRect(x-.6,y-h,1.2,h);c.fillRect(x-w,y-h*.52,2*w,1.1);c.restore()}
-  {const [x,w,y,h]=VER;c.fillStyle=T('pierre',.56);c.fill(og(x,w+4,y+3,h+6));c.fillStyle=T('pierre',.05);c.fill(og(x,w,y,h));c.save();c.clip(og(x,w,y,h));for(let j=0;j<8;j++)for(let i=0;i<3;i++){c.fillStyle=T('acier',.18+.1*((i*3+j*5)%4)/3);c.fillRect(x-w+i*8.2+.6,y-h+j*8+.6,7,6.8)}c.restore()}
-  for(const [x,y] of [...FEN,...FE2]){c.fillStyle=T('pierre',.6);c.fillRect(x-3.4,y-15,6.8,17);c.fillStyle=T('pierre',.02);c.fillRect(x-1.7,y-13.5,3.4,13.5)}
-  /* porte basse, fermée ; soupirail de la salle sous la tour */{c.fillStyle=T('pierre',.5);c.fill(og(4,13,5,35));c.fillStyle=T('pierre',.02);c.fill(og(4,10,5,30));c.fillStyle=T('bois5',.24);c.fill(og(4,8.6,5,28));for(const x of [-1,4,9])ligne(c,[[x,4],[x,-19]],T('bois5',.04),.9);for(const y of [-5,-15])ligne(c,[[-4,y],[12,y]],T('fer',.4),1.6)}
-  {const [x,y]=SOU;c.fillStyle=T('pierre',.66);c.fill(og(x,9,y+2,14));c.fillStyle='#050609';c.fill(og(x,7,y,10.5))}
-  /* cendre : couronne, corniche, toit au vent, appuis */depot(c,-46,44,-251,6,61);depot(c,-43,43,-327,5,63);for(const [x,w,y] of CHB)depot(c,x-w-2,x+w+2,y+2,3.4,x+90);depot(c,-15,13,-101,4,67);depot(c,-54,52,6,9,69);
-  poly(c,[[0,-424],[-5,-402],[-14,-376],[-24,-352],[-41,-330],[-26,-333],[-17,-340],[-12,-352],[-6,-366],[-5,-384],[-1,-400]],T('cendre',.74));poly(c,[[0,-424],[-5,-402],[-14,-376],[-24,-352],[-41,-330],[-34,-332],[-20,-352],[-9,-378],[-3,-402]],T('cendre',.93));
-  B(c,null,[-45,-330,90,330],70,T('cendre',.8,.12),7,1.5,30,3)},{jet:true,k:4});
+const {FEN,FE2,SOU,VER}=TOUR5;   /* la tour : 81-cine-tour.js */
 /* bourrelet de cendre posé sur un rebord, sans miettes autour */
 function bourr(c,x0,x1,y,h,s){const r=rn(s),n=Math.max(4,Math.round((x1-x0)/(h*1.6))),P=[[x0,y+h*.3]];for(let i=0;i<=n;i++){const u=i/n;P.push([lp(x0,x1,u),y-h*(.35+.65*Math.pow(Math.sin(Math.PI*(.08+.84*u)),.6))*(.75+.3*r())])}P.push([x1,y+h*.3]);for(let i=n;i>0;i-=2)P.push([lp(x0,x1,(i-.5)/n),y+h*(.3+.35*r())]);lisse(c,P,1);c.fillStyle=T('cendre',.56);c.fill();c.save();c.clip();c.translate(-h*.12,-h*.34);lisse(c,P,1);c.fillStyle=T('cendre',.84);c.fill();c.restore()}
 /* maison : (x,y) pied gauche de la façade, w large, h jusqu'au toit ; d fuite du pignon, vers la gauche (-) ou la droite (+) ; p 1 : porte à droite */
@@ -62,7 +39,7 @@ function fond(c){ciel(c);
   /* crêtes sous la neige grise */V.crete(c,-170,1130,318,50,17,['#3f434c','#5a5f69','#7c818a','#a3a6aa','#d2d2cf'],-100,560);c.fillStyle=lg(c,0,270,0,390,[[0,'rgba(190,190,188,0)'],[1,'rgba(190,190,188,.6)']]);c.fillRect(-170,270,1300,130);V.crete(c,-170,1130,372,24,29,['#363a44','#4c515c','#6b707a','#92969b','#c4c5c4'],-100,560)}
 function sol(c){const ch=(P,v0,v1,s)=>{const Z=[...P,[1130,560],[-170,560]];c.save();const p=new Path2D();P.forEach((q,i)=>{const n=P[i+1];i?0:p.moveTo(...q);n&&p.quadraticCurveTo(q[0],q[1],(q[0]+n[0])/2,(q[1]+n[1])/2)});p.lineTo(1130,560);p.lineTo(-170,560);p.closePath();const y=Math.min(...P.map(q=>q[1]));c.fillStyle=lg(c,0,y,0,y+120,[[0,T('cendre',v0)],[1,T('cendre',v1)]]);c.fill(p);c.clip(p);B(c,null,[-170,y,1300,150],90,T('cendre',1,.16),s,-.05,90,6);B(c,null,[-170,y,1300,150],70,T('pierre',.1,.16),s+3,-.06,110,6);c.restore();c.strokeStyle=T('cendre',1,.7);c.lineWidth=1.4;c.stroke(p)};
   ch([[-170,384],[60,380],[300,386],[520,382],[700,380],[900,384],[1130,380]],.6,.44,3);
-  c.drawImage(CINE5.Q.x5t,TX-90*TS,TY-440*TS,180*TS,480*TS);
+  dansTour(c,()=>TOUR5.pose(c));
   /* rangs du fond, petits, serrés */for(const [x,y,w,h,s,d,p] of [[812,394,52,36,31,-15,1],[566,392,50,34,33,15,0],[500,396,56,40,35,17,1],[874,402,66,46,37,-20,0]])maison(c,x,y,w,h,s,.46,{d,p});
   ch([[-170,408],[200,404],[460,406],[620,400],[760,402],[900,408],[1130,404]],.7,.48,7);
   for(const [x,y,w,h,s,d,p] of [[402,414,84,60,41,26,0],[956,424,100,70,43,-32,1],[256,430,118,86,45,38,1]])maison(c,x,y,w,h,s,.42,{d,p});
@@ -72,20 +49,20 @@ function sol(c){const ch=(P,v0,v1,s)=>{const Z=[...P,[1130,560],[-170,560]];c.sa
 function avant(c){D.congere(c,-190,120,528,40,.4,83,-1);D.congere(c,860,1150,526,46,.42,85,-1)}
 /* lumière à une ouverture ; m : clarté 0 à 1, blanche au cœur */
 const dansTour=(c,f)=>{c.save();c.translate(TX,TY);c.scale(TS,TS);f();c.restore()};
-function chambre(c,t,k){if(k<=.01)return;dansTour(c,()=>{CA.lueur(c,0,-284,150,.42*k);CHB.forEach(([x,w,y,h],i)=>{const p=og(x,w,y,h),g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,T('argent',.55,k));g.addColorStop(.55,T('argent',.98,k));g.addColorStop(1,T('argent',.72,k));c.fillStyle=g;c.fill(p);c.save();c.clip(p);c.fillStyle='rgba(20,22,30,'+.8*k+')';c.fillRect(x-.6,y-h,1.2,h);c.fillRect(x-w,y-h*.52,2*w,1.1);c.restore();c.strokeStyle=T('argent',.95,.8*k);c.lineWidth=.9;c.stroke(og(x,w+.8,y,h+1))});
-    /* la couronne reçoit la lumière */ligne(c,[[-42,-251],[-20,-248],[0,-247.500],[20,-248],[42,-251]],T('argent',.95,.7*k),1.4)})}
-const fente=(c,x,y,k)=>{if(k<=.01)return;dansTour(c,()=>{CA.lueur(c,x,y-7,34,.7*k);c.fillStyle=T('argent',.95,k);c.fillRect(x-1.7,y-13.5,3.4,13.5)})};
-function verriere(c,k,u){if(k<=.01)return;dansTour(c,()=>{const [x,w,y,h]=VER,p=og(x,w,y,h);CA.lueur(c,x,y-h*u,60,.5*k);c.save();c.clip(p);const Y=y-h*u,g=c.createRadialGradient(x,Y,1,x,Y,34);g.addColorStop(0,T('argent',1,k));g.addColorStop(.4,T('argent',.7,.8*k));g.addColorStop(1,T('argent',.4,0));c.fillStyle=g;c.fillRect(x-w,y-h,2*w,h);for(let i=1;i<3;i++){c.fillStyle=T('fer',.1);c.fillRect(x-w+i*8.2-.4,y-h,1,h)}for(let j=1;j<8;j++)c.fillRect(x-w,y-h+j*8-.4,2*w,1);c.restore()})}
+/* k : clarté ; e : éclat, quand elle flambe d'un coup */
+const chambre=(c,k,e)=>dansTour(c,()=>TOUR5.devant(c,k,e));
+const fente=(c,x,y,k)=>{if(k<=.01)return;dansTour(c,()=>{const o=TOUR5.fenO(x,y),[X,Y]=TOUR5.surO(o,0,7);CA.lueur(c,X,Y,34,.6*k);c.fillStyle=T('argent',.8,.7*k);c.fill(TOUR5.forme(o,0));c.fillStyle=T('argent',1,k);c.fill(TOUR5.forme(o,-.4,o[4]))})};
+function verriere(c,k,u){if(k<=.01)return;dansTour(c,()=>{const [,w,,h,d]=VER,p=TOUR5.forme(VER,0,d),[X,Y]=TOUR5.surO(VER,0,h*u,d);CA.lueur(c,X,Y,60,.42*k);c.save();c.clip(TOUR5.forme(VER,0));let g=c.createRadialGradient(X,Y,1,X,Y,40);g.addColorStop(0,T('argent',.9,.8*k));g.addColorStop(1,T('argent',.5,0));c.fillStyle=g;c.fillRect(X-40,Y-40,80,80);c.clip(p);g=c.createRadialGradient(X,Y,1,X,Y,34);g.addColorStop(0,T('argent',1,k));g.addColorStop(.4,T('argent',.7,.8*k));g.addColorStop(1,T('argent',.4,0));c.fillStyle=g;c.fillRect(X-34,Y-34,68,68);c.strokeStyle=T('fer',.08);c.lineWidth=.8;for(const s of [-.5,0,.5]){c.beginPath();c.moveTo(...TOUR5.surO(VER,s*w,0,d));c.lineTo(...TOUR5.surO(VER,s*w,h,d));c.stroke()}for(let j=1;j<7;j++){c.beginPath();c.moveTo(...TOUR5.surO(VER,-w,j*h/7,d));c.lineTo(...TOUR5.surO(VER,0,j*h/7,d));c.lineTo(...TOUR5.surO(VER,w,j*h/7,d));c.stroke()}c.restore()})}
 /* soupirail : la lumière sort au ras du sol, barreaux devant */
-function soupirail(c,k){dansTour(c,()=>{const [x,y]=SOU,p=og(x,7,y,10.5);if(k>.01){CA.lueur(c,x,y-4,46,.75*k);const g=c.createLinearGradient(0,y-10,0,y+22);g.addColorStop(0,T('argent',.95,.5*k));g.addColorStop(1,T('argent',.8,0));poly(c,[[x-7,y+1],[x+7,y+1],[x+16,y+20],[x-26,y+20]],g);c.fillStyle=T('argent',.9,k);c.fill(p)}for(const d of [-3.4,0,3.4])ligne(c,[[x+d,y],[x+d,y-10]],T('fer',.05),1.1)})}
+function soupirail(c,k){dansTour(c,()=>{const [x,y]=SOU,p=TOUR5.forme(TOUR5.SOUO,-.3,4);if(k>.01){CA.lueur(c,x,y-4,46,.75*k);const g=c.createLinearGradient(0,y-10,0,y+22);g.addColorStop(0,T('argent',.95,.5*k));g.addColorStop(1,T('argent',.8,0));poly(c,[[x-7,y+1],[x+7,y+1],[x+16,y+20],[x-26,y+20]],g);c.fillStyle=T('argent',.9,k);c.fill(p)}for(const d of [-3.4,0,3.4])ligne(c,[[x+d,y],[x+d,y-10]],T('fer',.05),1.1)})}
 const pt=(x,y)=>[TX+x*TS,TY+y*TS];
 /* les pièces ne couvrent que ce qu'elles peignent : [x, y, l, h] ; le fût de la tour dépasse seul au-dessus des toits */
-const BX={f:[-170,0,1300,470],s:[-170,150,1300,410],h:[600,20,180,220],a:[-170,478,1300,82]};
+const BX={f:[-170,0,1300,470],s:[-170,150,1300,410],a:[-170,478,1300,82]};
 const cuit=(n,f,k)=>CINE5.piece('x5'+n,()=>{const [x,y,w,h]=BX[n];return LB.cacheLayer(w,h,c=>{c.translate(-x,-y);f(c)},{jet:true,k})}),pose=(c,n)=>c.drawImage(CINE5.Q['x5'+n],...BX[n]);
-CINE5.piece('x5t',tour);cuit('f',fond,1.5);cuit('s',sol,2.4);cuit('h',sol,2.4);cuit('a',avant,1.5);
-/* le lieu entier. o : k chambre, nuit 0 à 1, d(c) dessine entre le sol et l'avant-plan */
-function lieu(c,t,o){o=o||{};pose(c,'f');LB.da.glow(c,TX,TY-230,300,'214,218,222',.1);pose(c,'s');pose(c,'h');const n=o.nuit||0;if(n>0){c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(58,64,92,'+n+')';c.fillRect(-190,-20,1340,600);c.restore()}
-  chambre(c,t,o.k==null?0:o.k);soupirail(c,o.sou||0);if(o.d)o.d(c);D5.bancs(c,t,392,.12*(1-.5*n),5,6);pose(c,'a');if(n>0){c.fillStyle='rgba(10,12,24,'+.45*n+')';c.fillRect(-170,500,1300,60)}
+cuit('f',fond,1.5);cuit('s',sol,2.4);cuit('a',avant,1.5);
+/* le lieu entier. o : k chambre, ecl éclat 0 à 1, nuit 0 à 1, d(c) dessine entre le sol et l'avant-plan */
+function lieu(c,t,o){o=o||{};pose(c,'f');LB.da.glow(c,TX,TY-230,300,'214,218,222',.1);dansTour(c,()=>TOUR5.derriere(c,o.k||0,o.ecl||0,t));pose(c,'s');/* de près, la tour a son propre grain ; les toits et la neige du pied restent devant */dansTour(c,()=>TOUR5.pose(c,-20));const n=o.nuit||0;if(n>0){c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(58,64,92,'+n+')';c.fillRect(-190,-20,1340,600);c.restore()}
+  chambre(c,o.k||0,o.ecl||0);soupirail(c,o.sou||0);if(o.d)o.d(c);D5.bancs(c,t,392,.12*(1-.5*n),5,6);pose(c,'a');if(n>0){c.fillStyle='rgba(10,12,24,'+.45*n+')';c.fillRect(-170,500,1300,60)}
   if(o.cendre!==0){const a=o.cendre||1;D5.cendres(c,t,{n:Math.round(150*a),z:1.9,vy:26,vx:16,v:.62,a:.8,seed:5});D5.cendres(c,t,{n:Math.round(60*a),z:2.8,vy:38,vx:24,v:.96,a:.85,seed:9})}
   CINE5.vignette(c)}
-return{lieu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5f','x5s','x5h','x5a','vig']}})();
+return{lieu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5l','x5r','x5f','x5s','x5a','vig']}})();
