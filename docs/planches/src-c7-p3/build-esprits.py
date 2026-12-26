@@ -6,10 +6,6 @@ H=pathlib.Path(__file__).resolve().parent
 B={'__file__':str(H/'build.py'),'__name__':'p3'};exec(compile((H/'build.py').read_text(encoding='utf-8'),'p3','exec'),B)
 un,own=B['un'],B['own']
 AIDES=[
- (" const DES=(c,t)=>{"," const DES=(c,t)=>{if(!rate)E7.desenchaine(c,t-h,t,{chez:44})};"),
- ("const chaine=(c,t,p)=>{","const chaine=(c,t,p)=>{if(!rate&&t<=hv)E7.enchaine(c,t-h,p,{chez:44})};"),
- (",DRA=(c,t)=>{",",DRA=(c,t)=>{if(!rate)E7.dragon(c,t-h+.12,t,{chez:44,pale:perdu?1:0})};"),
- ("A=[-60+250*L,GY-14-(perdu?200:240)*L]","A=E7.gueule(t-h+.12,{chez:44})"),
  # derrière nous et au rayon ultime : les esprits, plus les géants ; seul le Premier garde son dessin
  ("PL=[[5,56,-36,1.04],[2,160,-30,.68],[3,-140,-74,.92],[4,-18,-32,.68],[1,-134,-6,.44],[0,24,-8,.45],[6,-62,5,.58]]","PL=[[3,44,-72,.64],[4,-76,-60,.7],[5,-14,-84,.78],[1,164,-60,.56],[2,-134,-38,.74],[0,98,-48,.62],[6,-62,5,.58]]"),
  ("dessin(c,i,al,f,t){if(al<=0)return;const [k,x,y,s]=PL[i],","dessin(c,i,al,f,t){if(al<=0)return;if(PL[i][0]<6){const [k,x,y,s]=PL[i];E7.rang(c,k,HX+x,GY+y,s,al,f,t,[HX+60,GY-120]);return}const [k,x,y,s]=PL[i],")]
