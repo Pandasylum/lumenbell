@@ -78,6 +78,8 @@ def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme 
     js=un(js,"if(p.vifT)p.vifT(c,t,0);c.restore();","if(p.vifT&&(!o.surT||i))p.vifT(c,t,0);if(o.surT)o.surT(c);c.restore();")
     js=un(js,"  /* la cape, de l'épaule au sol, derrière lui */","  if(o.que==='bras'){const h=p.hp,bA=brasArme(i,P);rep(()=>{PO.manche(c,bA);p.hp=()=>[P.x,P.y,P.a];if(i===3)PO.plume(c,P.x-3*C(P.a),P.y+5,-1.12+P.a,66,7.5,.86);else p.arme(c,t,0);p.hp=h;if(o.plusA)o.plusA(c);PO.avant(c,bA)});return{}}\n  /* la cape, de l'épaule au sol, derrière lui */")
     js=un(js,"const arme=()=>{const h=p.hp,","const arme=()=>{if(o.surA)o.surA(c);const h=p.hp,")
+    # le Scribe peut lever son livre (P.lb)
+    js=un(js,"[-48,62],'sous',{x:-26,y:78+g*.6","[-48,62-(P.lb||0)*.5],'sous',{x:-26,y:78-(P.lb||0)+g*.6");js=un(js,"const ly=54+g*.6;MN","const ly=54-(P.lb||0)+g*.6;MN")
     return un(js,"return{fantome,sort,toile,K,SOL,N,init(){}}})();","return{fantome,sort,toile,dessin,G,Gk,K,SOL,N,init(){}}})();\nconst FA7=FA;")
 def script(p):
     js=B['js'];G=B['C']['geants']

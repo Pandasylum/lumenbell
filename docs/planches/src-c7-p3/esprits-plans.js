@@ -14,9 +14,12 @@ PLANS.push({g:'II. L’Ancien',id:'arr1',lab:'Il arrive et cloue',rate:0,fait:vi
  {g:'II. L’Ancien',id:'vit1',lab:'Il vit',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,1,HX-95,GY-6,a,{s:1.1,P:E7.vie(FA7.Gk[1].r,a,1),oeil:E7.oeil7(a,1)})})},
  {g:'II. L’Ancien',id:'pou1',lab:'Il pousse au rayon',rate:0,fait:vide(4,(c,t,a)=>{E7.pousse(c,1,HX-105,GY-6,1.1,elan(t,1,2.4),a,[HX+60,GY-120])})},
  {g:'II. L’Ancien',id:'vit1p',lab:'Tour perdue',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,1,HX-95,GY-6,a,{s:1.1,pale:1,P:E7.vie(FA7.Gk[1].r,a,1)})})});
-/* les plans communs à chaque esprit */const RESTE=(g,k)=>[{g,id:'vit'+k,lab:'Il vit',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,k,HX-95,GY-6,a,{s:1.1,P:E7.vie(FA7.Gk[k].r,a,k),oeil:E7.oeil7(a,k)})})},
- {g,id:'pou'+k,lab:'Il pousse au rayon',rate:0,fait:vide(4,(c,t,a)=>{E7.pousse(c,k,HX-105,GY-6,1.1,elan(t,1,2.4),a,[HX+60,GY-120])})},
- {g,id:'vit'+k+'p',lab:'Tour perdue',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,k,HX-95,GY-6,a,{s:1.1,pale:1,P:E7.vie(FA7.Gk[k].r,a,k)})})}];
+/* les plans communs à chaque esprit */const TA7=[1,1,1,1.16,1,1],RESTE=(g,k)=>[{g,id:'vit'+k,lab:'Il vit',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,k,HX-95,GY-6,a,{s:1.1*TA7[k],P:E7.vie(FA7.Gk[k].r,a,k),oeil:E7.oeil7(a,k)})})},
+ {g,id:'pou'+k,lab:'Il pousse au rayon',rate:0,fait:vide(4,(c,t,a)=>{E7.pousse(c,k,HX-105,GY-6,1.1*TA7[k],elan(t,1,2.4),a,[HX+60,GY-120])})},
+ {g,id:'vit'+k+'p',lab:'Tour perdue',rate:0,fait:vide(6,(c,t,a)=>{E7.esprit(c,k,HX-95,GY-6,a,{s:1.1*TA7[k],pale:1,P:E7.vie(FA7.Gk[k].r,a,k)})})}];
 PLANS.push({g:'III. Le Cerf',id:'arr2',lab:'Il arrive et jette',rate:0,fait:vide(5.6,(c,t,a)=>{E7.cerf(c,t-2.2,a)},()=>[1.12,300,240])},{g:'III. Le Cerf',id:'a3',lab:'Dans l’attaque des fils',rate:0,dif:'FND',noms:{},fait:AI7(3)},...RESTE('III. Le Cerf',2));
 /* le trait de gel, seul : ce que l'attaque du regard dessine */
 PLANS.push({g:'IV. Le Scribe',id:'arr3',lab:'Il arrive et gèle',rate:0,fait:vide(6,(c,t,a)=>{E7.scribe(c,t-2.3,a)},()=>[1.12,300,240])},{g:'IV. Le Scribe',id:'a4',lab:'Dans l’attaque du regard',rate:0,dif:'FND',noms:{},fait:AI7(4)},...RESTE('IV. Le Scribe',3));
+/* un pan de tour pour rien : ce qu'il arrache dans l'attaque 5 */
+PLANS.push({g:'V. Le Désenchaîné',id:'arr4',lab:'Il arrive et arrache',rate:0,fait:vide(6.6,(c,t,a)=>{E7.desenchaine(c,t-3,a)},()=>[1.06,320,236])},{g:'V. Le Désenchaîné',id:'a5',lab:'Dans l’attaque de la tour',rate:0,dif:'FND',noms:{},fait:AI7(5)},...RESTE('V. Le Désenchaîné',4));
+PLANS.push({g:'VI. Le Dragon',id:'arr5',lab:'Il arrive et souffle',rate:0,fait:vide(6.4,(c,t,a)=>{E7.dragon(c,t-3,a)},()=>[1.06,320,226])},{g:'VI. Le Dragon',id:'a6',lab:'Dans l’attaque du cri',rate:0,dif:'FND',noms:{},fait:AI7(6)},{g:'VI. Le Dragon',id:'a6p',lab:'Dans l’attaque du cri, tour perdue',rate:0,dif:'FND',noms:{},fait:m=>P3.scene(A6(m.d,m.rate,1),m)},...RESTE('VI. Le Dragon',5));
