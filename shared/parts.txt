@@ -44,6 +44,7 @@ js/38-affichage.js
 js/39-flot.js
 js/39-vortex.js
 js/39-manette.js
+js/39-marteler.js
 js/40-cloches.js
 js/41-scene-musique.js
 js/42-apercu.js
