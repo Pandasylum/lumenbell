@@ -38,3 +38,10 @@ Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--mue
 - `--cru` : sans les images cuites (la page les repeint, lent). `--salle1` : la salle du Colosse seule.
 - Encre d'une tour perdue : épaisse, elle suit les joints des dalles et reflète un peu la salle. Dalles arrachées : découpées dans le vrai sol de la salle. Poussière et rouille : des voiles et des grains.
 - Un arc se découpe plus fin vers ses pieds (sinus), sinon il paraît cassé. Une porte ouverte montre toujours un lieu derrière.
+
+## Jonctions des piliers (Kevin, 26 déc. 2026)
+- Un pilier = un seul axe du pied au sommet ; bague, corbeille et tailloir centrés dessus. Ce qui est porté (arc, poutre, nervure) part du tailloir, à sa largeur, avec une ombre de contact.
+- Une feuille ou une griffe de chapiteau se place par rapport à l'axe du fût (`P(X,0,Z)`), jamais par la perspective de sa propre profondeur : sinon toute la couronne glisse d'un côté.
+- `TP.tas` : pile de blocs dans le bon ordre de peinture. `TP.bloc` : bloc tourné. `TP.fondu` : pièce qui se fond dans la suivante. `TP.met` : pose l'image cuite réduite proprement (sinon lignes en escalier sur téléphone).
+- Mur du fond : il s'arrête à `W*F/(F+ZE)`, même plinthe que les côtés, un pilier dans l'angle.
+- `page.html` refait l'image plus fine quand on agrandit la page avec les doigts.
