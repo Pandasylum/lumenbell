@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planches des sorts de l'Umbryn (C7, phase III). Usage : python3 build.py 1|2|3 [sortie].
+"""Planches des sorts de l'Umbryn (C7, phase III). Usage : python3 build.py 1|2|3 [sortie] [n]. n : une page courte, cette attaque seule (partie 3).
 Tout le combat de la phase II (src-c7-p2) est lu par son propre build.py, sans copie : une retouche faite là-bas arrive ici. S'y ajoutent la forme finale (src-umbryn) et les géants (src-c7-communs)."""
 import sys,pathlib,json,re
 sys.dont_write_bytecode=True
@@ -72,6 +72,13 @@ def geants():  # les géants de la montée, dans l'encre de l'Umbryn (encre.js) 
     s=un(s,"}else pose(c,O);\n  c.restore();","}else{const k=o.fr==null?1:o.fr;ENCRE.bord(c,O,t,0,cle,k);pose(c,O);ENCRE.bord(c,O,t,1,cle,k)}\n  c.restore();")
     s=un(s,"'#24356e'","'#2a1a5e'")
     i=s.index("function geant(c,k,x,y,t,o)");return s[:i]+own('encre.js')+s[i:]
+def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme de portrait, et l'endroit exact de la tête et de l'arme
+    js=un(js,"etoffe(c,[tomb(-40*L,-6,-52*L,0)","if(o.que!=='nu')etoffe(c,[tomb(-40*L,-6,-52*L,0)")
+    js=un(js,"seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});","seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});if(o.que==='cape')return{};")
+    js=un(js,"if(p.vifT)p.vifT(c,t,0);c.restore();","if(p.vifT&&(!o.surT||i))p.vifT(c,t,0);if(o.surT)o.surT(c);c.restore();")
+    js=un(js,"  /* la cape, de l'épaule au sol, derrière lui */","  if(o.que==='bras'){const h=p.hp,bA=brasArme(i,P);rep(()=>{PO.manche(c,bA);p.hp=()=>[P.x,P.y,P.a];if(i===3)PO.plume(c,P.x-3*C(P.a),P.y+5,-1.12+P.a,66,7.5,.86);else p.arme(c,t,0);p.hp=h;if(o.plusA)o.plusA(c);PO.avant(c,bA)});return{}}\n  /* la cape, de l'épaule au sol, derrière lui */")
+    js=un(js,"const arme=()=>{const h=p.hp,","const arme=()=>{if(o.surA)o.surA(c);const h=p.hp,")
+    return un(js,"return{fantome,sort,toile,K,SOL,N,init(){}}})();","return{fantome,sort,toile,dessin,G,Gk,K,SOL,N,init(){}}})();\nconst FA7=FA;")
 def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
@@ -122,19 +129,24 @@ def script(p):
     # les mèches d'ombre passent à la langue commune (corps.js)
     js=un(js,"{cl,sm,lp,w,HZ,meche,piste,TAU}=OM,","{cl,sm,lp,w,HZ,piste,TAU}=OM,");js=un(js,"\nfunction bande(c,f,a,b,e,col,al,n){","\nlet meche=OM.meche;function bande(c,f,a,b,e,col,al,n){")
     js=un(js,"const lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()},mil=","let lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()};const mil=")
+    js=un(js,"lueur(c,q.fx||x,q.fy||y-30,330*q.k,","lueur(c,q.fx||x,q.fy||y-30,330*(q.r||q.k),")
     # un coup d'ombre éclaire moins : il ne délave pas l'Umbryn
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n'+own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    if p==3:  # les esprits des anciens Veilleurs (esprits7.js) : le fantôme nu, et leurs toiles relues point par point gardées en mémoire centrale
+        js=fantomes(js);js=un(js,'PR.init();ARM.init();','PO.init();PR.init();ARM.init();');js=un(js,"q.g=q.e.getContext('2d')}if(q.e.width<W","q.g=q.e.getContext('2d',n.startsWith('e7-')?{willReadFrequently:true}:undefined)}if(q.e.width<W")
     return js
 if __name__=='__main__':
     p=int(sys.argv[1]);out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c7-umbryn-partie%d.html'%p)
-    js=script(p);bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('esprit.js')+own('partie%d.js'%p)
+    js=script(p);seule=int(sys.argv[3]) if len(sys.argv)>3 else 0
+    if seule:js=un(js,'return{SONS:IMP_.SONS,plans:PLANS','PLANS.splice(0,PLANS.length,PLANS[%d]);\nreturn{SONS:IMP_.SONS,plans:PLANS'%(seule-1))
+    bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('esprit.js')+own('partie%d.js'%p)
     bruits=json.dumps({n:b64(R/'shared/sounds'/(n+'.mp3')) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)'",bl))) if (R/'shared/sounds'/(n+'.mp3')).exists()})
     mus=H/('musique-%d.mp3'%p)
     page=(P2/'page.html').read_text(encoding='utf-8')
-    page=page.replace('Chapitre VII · Le Premier','Chapitre VII · Phase III, '+NOM[p])
+    page=page.replace('Chapitre VII · Le Premier','Chapitre VII · Phase III, '+NOM[p]+(', attaque %d'%seule if seule else ''))
     page=un(page,"if(r===1)b.textContent=un?'Raté':'Ne fait rien';","b.textContent=(p.noms||{})[r]||['Réussi',un?'Raté':'Ne fait rien','Dôme lâché trop tôt','Dôme trop tard','Jamais relâché'][r];if(p.cas&&r>p.cas)b.disabled=true;")
     page=page.replace('/*BRUITS*/',bruits).replace('/*FONTS*/',rd('build/fonts.css')).replace('/*VOIX*/','').replace('/*MUS*/','data:audio/mpeg;base64,'+b64(mus) if mus.exists() else '').replace('/*JS*/',js,1)
     out.write_text(page,encoding='utf-8');print(out,out.stat().st_size)
