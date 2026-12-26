@@ -27,6 +27,8 @@ js/27-contre.js
 js/28-esprit.js
 js/28-elements.js
 js/29-matiere.js
+js/29-matiere-eau.js
+js/29-matiere-glace.js
 js/28-ui.js
 js/29-parfait.js
 js/29-tenir.js

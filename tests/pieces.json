@@ -83,10 +83,9 @@
    "nom": "Glace, givre, cristaux",
    "famille": "givre",
    "dessin": [
-    "shared/js/29-matiere.js"
+    "shared/js/29-matiere-glace.js#cristal"
    ],
    "image": "docs/catalogue/glace.webp",
-   "attend": "fil « Unifier les effets »",
    "accord": {
     "date": "2026-12-26",
     "mots": "glace, plante ect à mettre sur ce modèle",
