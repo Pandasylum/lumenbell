@@ -65,7 +65,7 @@ function fond(c,z,t){const m=Q&&Q.marque,n=etat(Q);if(!n)return;c.save();
   poly(c,IL,'#2c1738');poly(c,[IL[1],IL[2],[-14,-6],[-24,10],IL[0]],'#4a2a4c');poly(c,[IL[2],IL[3],IL[4],[-6,-14],[-14,-6]],'#7d6a9c');poly(c,[IL[4],IL[5],[8,-10],[-6,-14]],'#5c4678');poly(c,[IL[5],IL[6],IL[7],[18,-4],[8,-10]],'#6d3a50');poly(c,[IL[7],IL[8],IL[9],[20,8],[18,-4]],'#b0503c');poly(c,[[-24,10],[-14,-6],[-6,-14],[8,-10],[18,-4],[20,8]],'#3b1f42');
   lit(c,IL.slice(1,7),1.6,'rgba(226,220,255,.85)');lit(c,IL.slice(6),1.6,'rgba(255,180,110,.9)');lit(c,[[-40,8-bas],[-22,5-bas],[-4,8-bas],[16,5-bas],[40,8-bas]],3,'#ff9a3c')}
  else{/* le bloc : fendu le long de ses joints, un coin parti */const x1=QH[0]+64,t1=QH[1]+54,F=n>1?[[[x1-4,t1+12],[x1-4,t1+32],[x1-26,t1+32],[x1-26,t1+52],[x1-14,t1+52],[x1-14,t1+72]],[[x1-26,t1+32],[x1-50,t1+32],[x1-50,t1+14]]]:[[[x1-4,t1+12],[x1-4,t1+32],[x1-26,t1+32]]];
-  F.forEach(q=>{lit(c,q,3,'#170a20');lit(c,q.map(p=>[p[0]+1.4,p[1]+1.6]),1,'rgba(244,214,236,.55)')});
+  F.forEach((q,i)=>LB.fx.fente(c,LB.fx.casse(q,7,4.6,71+i),(j,u)=>(n>1?3.4:2.6)*Math.pow(1-u,.6)+.5,['#170a20','#5a3956','rgba(244,214,236,.6)'],73+i,1));
   /* le coin éclaté, puis ses morceaux au pied */const a=n>1?1:.6;poly(c,[[x1-22*a,t1],[x1-14*a,t1+6*a],[x1-9*a,t1+15*a],[x1+2,t1+22*a],[x1+14,t1+8*a],[x1+14,t1-8],[x1-14*a,t1-3]],'#3a2140');poly(c,[[x1-22*a,t1],[x1-14*a,t1+6*a],[x1-9*a,t1+15*a],[x1+2,t1+22*a],[x1+2,t1+15*a],[x1-4*a,t1+6*a],[x1-14*a,t1-1]],'#80618c');poly(c,[[x1+2,t1+22*a],[x1+14,t1+8*a],[x1+14,t1+1*a],[x1+2,t1+15*a]],'#e0683a');lit(c,[[x1-22*a,t1],[x1-14*a,t1+6*a],[x1-9*a,t1+15*a],[x1+2,t1+22*a],[x1+14,t1+8*a]],1.4,'rgba(255,224,204,.85)')}
  c.restore()}
 function choFond(c,u,n){if(u<0||u>2.4)return;const q=rn(80+n),s=n>1?1.15:.72,g=u-TC;

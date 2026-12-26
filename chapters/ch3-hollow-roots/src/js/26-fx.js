@@ -27,7 +27,7 @@ const chest=i=>{const S=SL[i],s=S.s*SZ[i];return[S.x-30*s,S.y-150*s]};
 
 /* ondes peintes (LB.fx.onde) : ambre, sève, glas ; lames d'ambre */
 const OND_A=['#eba63e','#fff0b8'],OND_V=['rgba(150,186,84,.7)','rgba(222,240,160,.8)'],OND_G=['rgba(186,176,120,.8)','#efe8b8'],LAM_A=['#e2932f','#ffd67a','#fffbea'];
-function shieldHit(c,d){if(d<0||d>.4)return;const u=d/.4;c.save();c.strokeStyle='rgba(205,238,255,'+(1-u)+')';c.lineWidth=6*(1-u)+1;c.beginPath();c.ellipse(HXF+82*HS,HYF-76*HS,(34+14*u)*HS,(92+10*u)*HS,0,-1.3,1.3);c.stroke();c.restore()}
+function shieldHit(c,d){if(d<0||d>.4)return;const u=d/.4;c.save();c.globalAlpha*=1-u*u;LB.matiere.cri(c,HXF+(100+16*u)*HS,HYF-76*HS,0,(86+10*u)*HS,(20+6*u)*HS,(9*(1-u)+2)*HS,d,'claire',5);c.restore()}
 /* coup reçu (principe commun, docs/PRINCIPES.md) : il ne surgit pas sur le Veilleur, il part du point de blocage p et glisse jusqu'à lui en HITG s, l'impact le suit */
 const HITG=.14,HITV=[HXF+20,HYF-90],hitGlide=(p,d)=>{const u=clp(d/HITG,0,1),k=u*u*(3-2*u);return[lerp(p[0],HITV[0],k),lerp(p[1],HITV[1],k)]};
 function missFx(c,p,d,cols,seed){if(d<0)return;impactV(c,hitGlide(p,d),d,cols,seed)}
