@@ -1,0 +1,25 @@
+# C7, phase I : les combos de la montée (planche)
+
+Page : `docs/planches/c7-combos-colosse.html`, salle du Colosse, deux combos. Construction : `python3 build.py [sortie] [--muet]` (les musiques viennent du dossier partagé, comme pour `src-c7-montee`).
+**État (26 déc. 2026)** : le texte des combos est validé sous condition par Kevin, le dessin est à juger. Règles : `docs/decisions/2026-12-26-c7-combos-montee.md`. Les cinq autres salles viennent après l'accord sur celle-ci.
+
+Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses crochets sur le texte assemblé (`un` échoue si un repère a bougé). La salle, le fantôme, le Veilleur, le géant et les cuites sont ceux des salles validées, inchangés.
+
+| Fichier | Contenu |
+|---|---|
+| `jeu1.js` (`C1`) | les pièces du jeu dont les combos sont faits : chaîne et boulet du Colosse (C1) ; `poitrine` = la lueur devant le trou ; `souffle`, `langues`, `boulette`, `queue`, `tison`, `explose` avec la matière du C6 (`F6`) |
+| `gestes1.js` (`GS`) | le corps du Colosse par pistes de clés : marteau, main gauche libre, boule, poitrine ouverte ; `trou` = le trou dans la carapace |
+| `combo1.js` | outils communs (éclat `creve`, ronde de braises, vortex, poitrine à percer) et La danse des chaînes |
+| `combo2.js` | Le marteau de guerre : la braise du marteau dit si le coup part |
+| `suite6.js` | déroulé, ratés, barre des temps, liste des plans |
+
+## À savoir
+- Un combo : `SO7[salle][n] = {lab, mk(D, d), corps(s, m), fond, derr, dev, trac}`. `mk` rend les instants et les gestes `g`, `corps` la pose à l'instant `s`.
+- `PL.ET.rate` : 0 réussi, n le n-ième geste raté. `plan.noms()` donne les gestes du réglage en cours ; la page en fait ses boutons.
+- L'arme se lève devant lui (`PO7.arme`) : derrière l'épaule, elle sort du cadre et la feinte ne se lit plus.
+- `det` d'un géant : le cinquième nombre est la force de la teinte, le sixième celle du halo, pour ce qui n'est pas son point faible.
+- Contre en deux coups : `DM` le menton, `DC` le crâne, où l'ombre se brise.
+- Marques au sol (Kevin, 26 déc. : « onde, fissure, ect bien intégré dans le décors, pas en effet moche mis par dessus ») : l'onde lève les vraies dalles, la fissure est découpée dans l'image du sol, `suie` teinte ces dalles et la braise rougeoie dans leurs vrais joints, lus dans l'image. Jamais d'ellipse floue posée dessus.
+- **Une seule famille d'effets** (Kevin, 26 déc., 14 h 03) : `F6` (build.py) lit `masse`, `bandeC`, `flammeJ`, `foyer6`, `choc6`, `boule6` dans les sources du Chapitre VI, à une seule rampe de feu. Pour une autre salle : changer la rampe (`GF`), jamais la matière. Tant que la PR 678 n'est pas dans `main`, build.py lit sa branche (`git fetch origin claude/project-thread-vbk8m0`).
+- Le trou de la poitrine (`trou`, gestes1.js) est peint DANS le corps, par un crochet de build.py dans `vifCore_` : avant les bras, la bandoulière et la tête, coupé au bord du corps, teinté comme lui. Jamais posé par-dessus le géant fini. Bord `TL`, fissures `FI` dans les joints des plaques ; la bandoulière glisse sur la hanche (`trouK`) ; la braise s'éteint après le percer (`ete`). La traînée de la boule passe derrière le géant (`file`, dans `fond`).
+- Touché sans dôme : `surLui` laisse toujours voir le Veilleur au travers du feu.
