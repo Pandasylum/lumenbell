@@ -47,11 +47,10 @@ const toitR=y=>{const u=cl((-329-y)/97);return Math.max(.8,(AV-1)*Math.pow(1-u,1
 const TROU=[[.3,-352],[.42,-364],[.36,-374],[.62,-380],[.78,-369],[.95,-363],[.88,-353],[.62,-348]];
 const trou=d=>TROU.map(([a,y])=>p(a,y,toitR(y)-(d||0)));
 function eteinte(c){const r=rn(77);
-  c.fillStyle='rgba(5,6,12,.5)';c.beginPath();c.ellipse(10,5,64,8,0,0,TAU);c.fill();
   /* talus, cordon, fût */fut(c,rT,6,-52,{hh:9.5,sw:16,s:31});anneau(c,-51,40,43,5,33);const f=fut(c,rF,-56,-232,{hh:8.4,sw:13,s:41});
   /* pierres en saillie et joints creusés : le mur a été repris mille fois */for(let i=0;i<20;i++){const a=-1.2+2.3*r(),y=-66-158*r(),w=(6+6*r())/rF(y),h=5+2*r(),k=rF(y)+.6,P=[p(a,y,k),p(a+w,y,k),p(a+w,y-h,k),p(a,y-h,k)],v=.17+.4*jour(a+w/2);poly(c,P.map(q=>[q[0]+.7,q[1]+.9]),'rgba(4,7,18,.42)');poly(c,P,T('pierre',v));ligne(c,[P[3],P[2]],T('pierre',v+.16),.6);ligne(c,[P[0],P[3]],T('pierre',v+.1),.4)}
   portee(c,f.S,-231,31,22,.75);
-  /* contreforts : une face au jour, une face à l'ombre, un glacis */for(const [x,s] of [[-39,1],[37,-1]]){const v=s>0?.6:.12;c.fillStyle='rgba(4,7,18,.45)';c.beginPath();c.ellipse(x+5,5,12,3,0,0,TAU);c.fill();poly(c,[[x-7,5],[x-1,6],[x,-86],[x-4,-90]],T('pierre',v+.2));poly(c,[[x-1,6],[x+8,4],[x+5,-84],[x,-86]],T('pierre',v*.42));poly(c,[[x-4,-90],[x,-86],[x+5,-84],[x+2,-104]],T('pierre',v+.06));for(let j=1;j<10;j++){ligne(c,[[x-7+j*.3,5-j*9.4],[x-1,6-j*9.2],[x+8-j*.3,4-j*8.9]],'rgba(5,8,20,.6)',.6);ligne(c,[[x-7+j*.3,5.8-j*9.4],[x-1,6.8-j*9.2]],T('pierre',v+.34,.5),.5)}
+  /* contreforts : une face au jour, une face à l'ombre, un glacis */for(const [x,s] of [[-39,1],[37,-1]]){const v=s>0?.6:.12;K5.ombre(c,x+5,5,(12)*1.25,(3)*1.5,0.63);poly(c,[[x-7,5],[x-1,6],[x,-86],[x-4,-90]],T('pierre',v+.2));poly(c,[[x-1,6],[x+8,4],[x+5,-84],[x,-86]],T('pierre',v*.42));poly(c,[[x-4,-90],[x,-86],[x+5,-84],[x+2,-104]],T('pierre',v+.06));for(let j=1;j<10;j++){ligne(c,[[x-7+j*.3,5-j*9.4],[x-1,6-j*9.2],[x+8-j*.3,4-j*8.9]],'rgba(5,8,20,.6)',.6);ligne(c,[[x-7+j*.3,5.8-j*9.4],[x-1,6.8-j*9.2]],T('pierre',v+.34,.5),.5)}
     poly(c,[[x-6,-88],[x-3,-96],[x+1,-106],[x+4,-98],[x+7,-84],[x+1,-85],[x-2,-88]],T('cendre',s>0?.66:.28));poly(c,[[x-6,-88],[x-3,-96],[x+1,-106],[x+1.500,-96],[x,-88]],T('cendre',s>0?.96:.44))}
   /* ouvertures du fût */const noir=q=>{q.fillStyle='#04060d';q.fillRect(-80,-440,160,460)};noir.appui=0;for(const [x,y] of [...FEN,...FE2]){ouvre(c,fenO(x,y),noir);const [X,Y]=surO(fenO(x,y),0,0);poly(c,[[X-4.200,Y+1.2],[X-3.4,Y-.8],[X-1,Y-1.9],[X+2.6,Y-1.3],[X+4,Y+1]],T('cendre',.36+.56*jour(Math.asin(x/rF(y)))))}
   const vv=q=>verre(q,VER,0);vv.appui=1;ouvre(c,VER,vv);const pt=q=>{noir(q);q.fillStyle=T('bois5',.2);q.fill(forme(PORTE,-.8,5));for(const a of [-6,-3,0,3,6])ligne(q,[surO(PORTE,a,0,5),surO(PORTE,a,27,5)],T('bois5',.03),.8);for(const b of [7,18])ligne(q,[surO(PORTE,-8.6,b,5),surO(PORTE,8.6,b,5)],T('fer',.42),1.7)};pt.appui=0;ouvre(c,PORTE,pt);ouvre(c,SOUO,noir);
@@ -75,7 +74,7 @@ function eteinte(c){const r=rn(77);
     /* restes accrochés aux rangs de droite */for(let i=0;i<22;i++){const y=-335-5.5*Math.floor(13*r()),a=lp(0,1.35,r()),w=(3+6*r())/toitR(y);if(a+w>.24&&a<1&&y<-344&&y>-384)continue;const A=arc(y,toitR(y)+.5,a,Math.min(1.5,a+w),6),D=A.map((q,j)=>[q[0],q[1]-1.8*Math.sin(Math.PI*(j+.4)/7)]);trace(c,A.concat(D.reverse()));c.fillStyle=T('cendre',.3+.5*jour(a));c.fill()}}
   cendre(c,-329,AV,6.5,63);
   /* épi : boule et pointe */{ligne(c,[[0,-422],[0,-439]],T('fer',.16),2);ligne(c,[[-.5,-422],[-.5,-438]],T('fer',.7),.7);const g=c.createRadialGradient(-1,-428,.3,0,-427,3);g.addColorStop(0,T('fer',.9));g.addColorStop(1,T('fer',.12));c.fillStyle=g;c.beginPath();c.arc(0,-427,2.7,0,TAU);c.fill();c.fillStyle=T('cendre',.95);c.beginPath();c.ellipse(-.3,-429.3,2.2,1.100,0,Math.PI,TAU);c.fill()}
-  /* pied : la cendre remonte contre le talus */cendre(c,5,54,7,69)}
+}
 /* sa lumière : le dessin de la tour, éclairé là où elle touche ; à poser par addition */
 function lumiere(c){const [bx,by,bw,bh]=BL,s=CINE5.Q.x5t,k=s.width/BT[2],centre=o=>surO(o,0,o[3]*.45);
   c.drawImage(s,(bx-BT[0])*k,Math.max(0,(by-BT[1])*k),bw*k,bh*k,bx,by,bw,bh);

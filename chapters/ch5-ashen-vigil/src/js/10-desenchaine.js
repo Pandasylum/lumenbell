@@ -34,7 +34,7 @@ function jambe(c,h,g,a,v,k,far,s,p){const o=far?{far:1}:{};let q=seg(h,g,31,35,2
   /* soleret à griffes */const [e,f]=a,[x,y]=g;if(!p||p===3){pl(c,`M${e-20} ${f-22}L${e+24} ${f-24}Q${e+34} ${f-8} ${e+31} ${f+2}L${e-66} ${f+2}Q${e-58} ${f-14} ${e-20} ${f-22}Z`,[e-66,f-24,98,26],v+.02,{...o,w:4});for(const z of [-8,-24,-39])fen(c,[[e+z,f-19],[e+z-8,f+1]],2);for(const z of [-44,-57,-68])poly(c,[[e+z+8,f-8],[e+z+10,f+3],[e+z-9,f+4]],T('acier',far?.45:.76))}
   if(!p||p===2)nappe(c,[[x-26,y-24],[x-10,y-36],[x+10,y-35],[x+25,y-20]],5,s)}
 /* nu : le bassin seul, sans jambes ni ombre */
-const bas=(k,nu)=>calc(c=>{if(!nu){c.fillStyle='rgba(6,5,9,.55)';c.beginPath();c.ellipse(20,4,176,11,0,0,TAU);c.fill()}
+const bas=(k,nu)=>calc(c=>{if(!nu){K5.ombre(c,20,4,(176)*1.25,(11)*1.5,0.77)}
   if(!nu)jambe(c,[-26,-160],[-74,-98],[-72,0],.34,k,1,11);
   /* pans du fond */etoffe(c,[[[-50,-176],[-56,-140],[-66,-110],[-60,-66]],[[0,-172],[-2,-130],[4,-96],[0,-54]],[[56,-176],[72,-140],[84,-100],[96,-62]]],7,{r:'suie',seed:62,v:u=>.46-.1*u,pt:22,f:.5,ar:2});
   if(!nu)jambe(c,[46,-160],[84,-90],[106,0],.5,k,0,13);
