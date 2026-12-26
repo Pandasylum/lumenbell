@@ -824,8 +824,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.strokeStyle=omb;c.lineWidth=w[1]*1.15;c.beginPath();c.moveTo(O[0],O[1]);c.quadraticCurveTo(ko[0],ko[1],O[4],O[5]);c.stroke();
     c.strokeStyle=lum;c.lineWidth=w[1]*.5;c.beginPath();c.moveTo(L[0],L[1]);c.quadraticCurveTo(kl[0],kl[1],L[4],L[5]);c.stroke();c.restore();
     return b}
-  function jambe(c,h,f,up,loin,rim,an){
-    const F=[f[0]+(an>0?Math.sin(an)*4:0),f[1]-7.5-up-(an>0?Math.sin(an)*11:-Math.sin(an)*6)],K=ik(h,F,RG.cu,RG.ti,-1),k=K[0],e=K[1];
+  function jambe(c,h,f,up,loin,rim,an,ras){
+    const F=[f[0]+(an>0?Math.sin(an)*4:0),f[1]-7.5-up-(an>0?Math.sin(an)*11:-Math.sin(an)*6)],K=ik(h,F,RG.cu,RG.ti,-1),k=K[0],e=K[1];if(ras&&k[1]>f[1]-9)k[1]=f[1]-9;   
     membre(c,h,[(h[0]+k[0])/2,(h[1]+k[1])/2],k,[7,6.4,5.4],loin?'#0f1230':KP.braie,'rgba(3,3,18,.5)','rgba(96,112,190,.25)',-1);
     const u=[(e[0]-k[0])/RG.ti,(e[1]-k[1])/RG.ti],n=[-u[1],u[0]],at=(d,w)=>[k[0]+u[0]*d+n[0]*w,k[1]+u[1]*d+n[1]*w];
     const cu=loin?'#3d2829':KP.cuir,a=at(2,6.2),b=at(2,-6.2),g=at(12,5.4),d=at(12,-4.6);
@@ -840,6 +840,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     if(!JN){c.save();c.translate(k[0],k[1]);c.rotate(Math.atan2(u[1],u[0])-PI/2);c.fillStyle=loin?'#262e56':KP.acier;c.fill(Pd('M-6.4 -4Q0 -8 6.8 -4.4Q8 1 4.6 5Q0 7.6 -4.8 5Q-7.8 1 -6.4 -4Z'));
     c.fillStyle=loin?'rgba(143,157,219,.22)':'rgba(160,176,240,.5)';c.fill(Pd('M.6 -6Q5 -6 6.8 -4.4Q8 1 4.6 5Q4 0 .6 -6Z'));tr(c,'M-5.4 4.4Q0 7.4 5 4.6',KP.laiton,1);c.restore()}
     return k}
+  let CSOL=-1.5;   
   const CN=7,CL=[17.5,17,14.5];
   function capeInit(A,sc){const p=[];for(let j=0;j<3;j++)for(let i=0;i<CN;i++){const x=A[j][0]-i*CL[j]*(.86-.2*j),y=A[j][1]+i*CL[j]*(.45+.3*j);p.push([x,Math.min(-1,y),x,Math.min(-1,y)])}return p}
   function capePas(p,A,t,v,fx,up){const h=1/60,h2=h*h;
@@ -852,7 +853,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
           if(i===1){q[0]-=dx*e;q[1]-=dy*e}else{u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}}
       for(let j=0;j<2;j++)for(let i=1;i<CN;i++){const u=p[j*CN+i],q=p[j*CN+CN+i],dx=q[0]-u[0],dy=q[1]-u[1],d=Math.hypot(dx,dy)||1,M=9+i*4.6,m=M*.62,e=d>M?(d-M)/d:d<m?(d-m)/d:0;
         if(e){u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}
-      for(let k=0;k<p.length;k++)if(p[k][1]>-1.5){p[k][1]=-1.5;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.5}}}
+      for(let k=0;k<p.length;k++)if(p[k][1]>CSOL){p[k][1]=CSOL;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.5}}}
   const crb=LB.crb=(c,P,first)=>{if(first)c.moveTo(P[0][0],P[0][1]);else c.lineTo(P[0][0],P[0][1]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],d=P[i+1],e=P[i+2]||d;c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}};
   function cape(c,p,rim,dbl){
     const R=j=>p.slice(j*CN,j*CN+CN),K0=R(0),K1=R(1),K2=R(2),mi=(A,B,k)=>A.map((a,i)=>[a[0]+(B[i][0]-a[0])*k,a[1]+(B[i][1]-a[1])*k]),z=CN-1,
@@ -996,11 +997,11 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const fN=[RG.pied[0]+G.pr,1.6],fF=[RG.pied[1]+G.pv,0],hN=[HP[0]-5,HP[1]+3],hF=[HP[0]+7,HP[1]+2];
     const A=[T([-15,-40]),T([-10,-36]),T([-5,-30])];
     if(!m.cp||(dt!==0&&Math.abs(wx-m.wx)>60)||dt<0||dt>.25){m.cp=capeInit(A);for(let i=0;i<150;i++)capePas(m.cp,A,t-2.5+i/60,1,0,0);m.wx=wx;m.ac=0}
-    else if(dt>0){const sh=wx-m.wx;if(sh)for(const p of m.cp){p[0]-=sh*.8;p[2]-=sh*.8}m.wx=wx;m.ac=Math.min(.05,m.ac+dt);while(m.ac>=1/60-1e-6){capePas(m.cp,A,t,Math.min(2,G.vent),-G.cape*900,G.capeUp*1500);m.ac-=1/60}}
-    for(let j=0;j<3;j++){m.cp[j*CN][0]=A[j][0];m.cp[j*CN][1]=A[j][1]}
+    else if(dt>0){const sh=wx-m.wx;if(sh)for(const p of m.cp){p[0]-=sh*.8;p[2]-=sh*.8}const av=(m.saut||0)-(m.sautA||0);if(av)for(const p of m.cp){p[1]+=av*.2;p[3]+=av*.2}CSOL=-1.5+(m.saut||0);m.wx=wx;m.ac=Math.min(.05,m.ac+dt);while(m.ac>=1/60-1e-6){capePas(m.cp,A,t,Math.min(2,G.vent),-G.cape*900,G.capeUp*1500);if(m.sautS)LB.saut.cape(m.cp,A,m.sautS,CN,CL,CSOL);m.ac-=1/60}}
+    CSOL=-1.5;m.sautA=m.saut;for(let j=0;j<3;j++){m.cp[j*CN][0]=A[j][0];m.cp[j*CN][1]=A[j][1]}
     for(const [f,u] of[[fF,G.lv],[fN,G.lr]]){c.fillStyle='rgba(0,0,0,'+.5*Math.max(0,1-(u+(m.air||0))/8)+')';c.beginPath();c.ellipse(f[0]+4,f[1]+.6,13,2.3,0,0,6.283);c.fill()}
     cape(c,m.cp,rim);
-    const kF=jambe(c,hF,fF,G.lv,true,rim,G.av),kN=jambe(c,hN,fN,G.lr,false,rim,G.an);
+    const kF=jambe(c,hF,fF,G.lv,true,rim,G.av,m.sautS),kN=jambe(c,hN,fN,G.lr,false,rim,G.an,m.sautS);
     const an=Math.atan2(G.st[1]-G.sb[1],G.st[0]-G.sb[0]),ux=Math.cos(an),uy=Math.sin(an),SN=T(RG.sN),SF=T(RG.sF),long=(q,d)=>[q[0]+ux*d,q[1]+uy*d],
       tient=(S,q,R0)=>{const fx=S[0]-q[0],fy=S[1]-q[1];if(Math.hypot(fx,fy)<=R0)return q;const p=fx*ux+fy*uy,d2=fx*fx+fy*fy-p*p,k=d2<R0*R0?p-Math.sign(p)*Math.sqrt(R0*R0-d2):p;return long(q,k)};
     let hN2=far?SN:tient(SN,long(G.h,-68*G.cnt),RG.bN[0]+RG.bN[1]-1.5);{const ex=SN[0]-hN2[0],ey=SN[1]-hN2[1],d=Math.hypot(ex,ey),k=(d-RG.bN[0]-RG.bN[1]+1.5)/d;if(k>.001){const mv=p=>[p[0]+ex*k,p[1]+ey*k];hN2=mv(hN2);G=Object.assign({},G,{h:mv(G.h),sb:mv(G.sb),st:mv(G.st)})}}
@@ -1244,6 +1245,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const A=curves(pose,k,t,o,s&&AUTO[pose]?s:null,rm,s?t-s.t0:0);
     if(o.anim&&typeof o.anim==='object')Object.assign(A,o.anim);
     LB.contre.corps(c,x,pose,o,A);if(o.apres)o.apres(A);
+    if(o.saut){g.dy=(g.dy||0)-o.saut.y;if(!rm)LB.saut.corps(A,o.saut)}   
     const sc=g.scale||1,bd=g.body,bs=bd?(bd.s||1):1,bdy=bd?(bd.dy||0):0;
     if(bd&&!o.hand&&!o.staff&&o.sa==null){const p=q=>[q[0]*bs,q[1]*bs+bdy];if(g.hand)g.hand=p(g.hand);if(g.staff)g.staff=g.staff.map(p);else g.L=(g.L||76)*bs}   
     const pv=[W.arm.pivot[0]*bs,W.arm.pivot[1]*bs+bdy],
@@ -1297,7 +1299,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const wd=rm?0:Math.sin(t*2.3)*.9+Math.sin(t*3.9)*.4;
     res('tx',-G.q*34-vX*.05+wd*(.6+.5*G.vent)-1,9,.28);res('jx',-G.q*14-(JN?Math.max(-130,Math.min(130,vX)):vX)*.03+wd*.5*G.vent,11,.35);
     const qv=(G.q-(m.pq==null?G.q:m.pq))/(h1||1);m.pq=G.q;res('hd',-Math.max(-.22,Math.min(.22,qv*.09)),13,.4);res('tw',0,10,.5);
-    m.air=Math.max(0,(y-G.Y)/sc);const b=W.bras.main[pose]||W.bras.main.idle,Q=W.bras.ressort,mL=[res('lx',b[0]+A.mx,Q[0],Q[1]),res('ly',b[1]+A.my,Q[0],Q[1])];
+    m.sautS=o.saut;m.saut=o.saut?o.saut.y/sc:0;m.air=Math.max(0,(y-G.Y)/sc);const b=W.bras.main[pose]||W.bras.main.idle,Q=W.bras.ressort,mL=[res('lx',b[0]+A.mx,Q[0],Q[1]),res('ly',b[1]+A.my,Q[0],Q[1])];
     m.mt=t;
     let Gb=G;const sub=G.bdy!==0||G.bs!==1;
     if(sub){const k=1/G.bs,p=q=>[q[0]*k,(q[1]-G.bdy)*k];Gb=Object.assign({},G,{h:p(G.h),sb:p(G.sb),st:p(G.st)});c.translate(0,G.bdy);c.scale(G.bs,G.bs)}
@@ -1334,6 +1336,28 @@ LB.drawWatcherSil=(c,ink,o)=>{
   c.fillStyle=ink;c.beginPath();c.moveTo(242,314);c.lineTo(250,306);c.lineTo(258,314);c.closePath();c.fill();c.fillRect(241,331,18,4);
   c.fillStyle='#ffd27a';c.fillRect(243,314,14,17);c.fillStyle=ink;c.fillRect(247,314,1.5,17);c.fillRect(251.5,314,1.5,17);
 };
+LB.SAUT_T={elan:.15,monte:.8,recep:.32,
+  cles:[[0,{}],
+    [.45,{iy:.79,q:.24,ct:.98,cb:.15,cf:.12,ba:3,ti:.12,pr:-2,pv:1,w:.6}],
+    [.6,{iy:.78,q:.25,ct:1,cb:.15,cf:.12,ba:3,ti:.12,pr:-2,pv:1,w:.7}],
+    [1,{iy:1.1,q:-.02,lr:-1,lv:-1,an:.62,av:.56,pr:-1,pv:-3,ct:.62,cb:-.1,cf:.18,ba:0,ti:-.01,w:1}],
+    [1.16,{iy:1.12,q:-.06,lr:-4,lv:-2,an:.72,av:.66,pr:-2,pv:-5,ct:.3,cb:0,cf:.24,ba:-4,ti:-.06,w:1}],
+    [1.5,{iy:.94,q:.08,lr:12,lv:15,an:.46,av:.4,pr:-5,pv:-1,ct:.5,cb:.3,cf:.2,ba:-7,ti:-.07,w:1}],
+    [1.78,{iy:1,q:.05,lr:4,lv:6,an:.24,av:.16,pr:-3,pv:0,ct:.86,cb:.35,cf:.2,ba:-5,ti:-.04,w:1}],
+    [2,{iy:1.03,q:.02,an:.08,av:.04,pr:-1,pv:0,ct:1.02,cb:.2,cf:.2,ba:-1,ti:0,w:1}],
+    [2.24,{iy:.8,q:.2,pr:-2,pv:2,ct:1.06,cb:-.25,cf:.16,ba:1.5,ti:.05,w:1}],
+    [2.62,{iy:.96,q:.03,pr:-1,pv:1,ct:.88,cb:-.15,cf:.1,ba:.5,ti:.01,w:.5}],
+    [3,{}]]};
+{const Z={iy:1,q:0,lr:0,lv:0,an:0,av:0,pr:0,pv:0,ct:.75,cb:0,cf:0,ba:0,ti:0,w:0},es=u=>u*u*(3-2*u);
+const lit=p=>{const K=LB.SAUT_T.cles;let i=0;while(i<K.length-2&&K[i+1][0]<=p)i++;const [a,A]=K[i],[b,B]=K[i+1],u=es(Math.max(0,Math.min(1,(p-a)/(b-a)))),r={};for(const n in Z){const x=A[n]==null?Z[n]:A[n],y=B[n]==null?Z[n]:B[n];r[n]=x+(y-x)*u}return r};
+LB.saut=(e,d,h,o)=>{o=o||{};const T=LB.SAUT_T,el=o.elan==null?T.elan:o.elan,R=T.recep;if(!(e>=0&&e<d+R))return null;
+  const v=e<el?0:Math.min(1,(e-el)/(d-el)),m=Math.pow(v,o.monte||T.monte),air=e>=d?0:4*m*(1-m),p=e<el?(o.plie?.6+.4*e/el:e/el):e<d?1+m:2+(e-d)/R;
+  return Object.assign(lit(p),{y:h*air,air,p})};
+LB.saut.ramasse=k=>{const r=lit(.6);for(const n in Z)r[n]=Z[n]+(r[n]-Z[n])*k;return Object.assign(r,{y:0,air:0,p:0})};
+LB.saut.cape=(p,A,S,n,L,sol)=>{const f=S.cf;if(f>0)for(let j=0;j<3;j++){let x=A[j][0],y=A[j][1];for(let i=1;i<n;i++){const a=S.ct+S.cb*(i/(n-1)*2-1)-.16*(j-1);x-=Math.sin(a)*L[j];y+=Math.cos(a)*L[j];
+  const q=p[j*n+i],dx=(x-q[0])*f,dy=(Math.min(sol,y)-q[1])*f;q[0]+=dx;q[1]+=dy;q[2]+=dx*.8;q[3]+=dy*.8}}};
+LB.saut.corps=(A,S)=>{const w=1-S.w;for(const n of ['lr','lv','an','av','pr','pv'])A[n]=(A[n]||0)*w+S[n];
+  A.iy=(A.iy==null?1:A.iy)*S.iy;A.q=(A.q||0)+S.q;A.til=(A.til||0)+S.ti;const t=A.talon||[0,0];A.talon=[t[0],t[1]+S.ba]}}
 LB.da=(()=>{
 const TAU=Math.PI*2;
 const cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},lp=(a,b,u)=>a+(b-a)*u;
@@ -5159,7 +5183,7 @@ const puls=(L,t)=>{let q=0;for(const a of L)if(t>a-.05&&t<a+.24)q=Math.max(q,t<a
 
 function veilleur(t,p){if(p.jeu&&!p.guide){const v=p.jeu.pose(t,p);if(v)return v}const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},K=p.contre;
   for(const b of p.beats||[]){const Tt=b.t;if(b.k==='tap'&&t>Tt-.13&&t<Tt+.36){v.pose='block';v.k=S01(t,Tt-.13,.08);v.bl=t-(Tt-.13);v.ba=1-ez(S01(t,Tt+.16,.2))}
-    if(b.k==='saut'){const u=(t-(Tt-SAUT[0]))/(SAUT[0]+SAUT[1]);if(u>0&&u<1){v.saut=SAUT[2]*Math.sin(PI*Math.pow(u,.92));v.o.rot=-.06*Math.sin(TAU*u);v.o.dy=-v.saut}}
+    if(b.k==='saut'){const s=LB.saut(t-Tt+SAUT[0],SAUT[0]+SAUT[1],SAUT[2]);if(s){v.o.saut=s;v.saut=s.y}}
     if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel;v.tenu=1}
     if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+.55){v.pose='cast';v.k=1-ez(S01(t,Tt+.3,.25))}}
   for(const b of p.beats||[])if(b.k==='mart'&&t>b.from-.1&&t<b.t+(b.reste||.14)){ const q=Math.max(puls(b.L,t),b.reste&&t>b.t?1-S01(t,b.t+b.reste-.12,.12):0),r=S01(t,b.from-.1,.12);v.pose=b.pose||'hold';v.k=1;v.dome=b.sansG?0:r*(.4+.6*q)*(1-S01(t,b.t+(b.reste||.14)-.1,.1));v.o.rot=r*((b.tire?-.13:-.035)+(b.tire?-.07:.075)*q)}
@@ -8369,7 +8393,7 @@ const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
     if(gt-F.cast<.55){v.pose='cast';v.k=1-doux((gt-F.cast-.3)/.25);return v}
     if(S.dome.t0!=null&&gt-S.dome.t0>=.06){v.pose='hold';return v}
     if(pl.s==='act'&&pl.g!=='dodge'){v.pose='block';v.k=Math.min(1,pl.t/LB.WATCHER_T.raise);v.bl=pl.t;v.act=LB.hero.dur('block').act;v.ba=1}
-    const u=(gt-F.saut)/T[1];if(u>0&&u<1){v.saut=T[2]*Math.sin(Math.PI*Math.pow(u,.92));v.o.rot=-.06*Math.sin(2*Math.PI*u);v.o.dy=-v.saut}
+    const s=LB.saut(gt-F.saut,T[1],T[2]);if(s){v.o.saut=s;v.saut=s.y}
     return v}};
 const puissance=(L,t)=>{let q=0;for(const a of L)if(t>=a&&t<a+.24)q=Math.max(q,1-doux((t-a)/.24));return q};
 const P1S={   

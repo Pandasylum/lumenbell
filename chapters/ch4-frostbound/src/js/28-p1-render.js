@@ -15,32 +15,33 @@ function etat(b,T){const F=S.f,o={yaw:RET.yaw(b),marche:b.vit,w:0,br:b.tc==null?
   o.pose=GE1.frere(b,T,o,pz);FIN1.frere(b,T,o);GE1.raccord(b,T,o);if(b.bl&&!(F.mort&&F.mort.b===b))o.dx=(o.dx||0)+FB.recul(b);const X=P1D.PX(b.u-F.cam,y);
   return{o,x:X,wx:X+F.cam,uu:b.u,y:b.y,sc:b.sc||1,k:b.s*(.94+.06*P1D.S(y)/P1D.S(VY))}}
 /* le Veilleur : il marche toujours ; saut, pas de côté, élan ramassé et chute se posent par-dessus la marche */
-function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,sq:1,pose:'walk',k:1,glow:0,dome:0},p=S.pl,R=F.r1,e=F.ent;
+function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,saut:null,pose:'walk',k:1,glow:0,dome:0},p=S.pl,R=F.r1,e=F.ent;
   for(const a of F.act){const d=T-a.t0,r=a.rel==null?-1:T-a.rel;
-    if(a.k==='saut'){const u=cl((d-.06)/(a.lg||.52));h.air=Math.max(h.air,4*u*(1-u));h.sq-=.09*bell((d-.03)/.07)+.11*bell((d-.12-(a.lg||.52))/.13)}
+    if(a.k==='saut'){const s=LB.saut(d,.06+(a.lg||.52),P1T.saut.h,{elan:.14});if(s){h.saut=s;h.air=Math.max(h.air,s.air)}}
     else if(a.k==='cote')h.side=Math.max(h.side,es(d/.2)*(1-es((d-.48)/.38)));
     else if(a.k==='tenir'){if(r<.1)h.pose='hold';h.dome=Math.max(h.dome,LB.domeAlpha(d)*(r<0?1:1-cl(r/.22)))}
-    else if(a.k==='charge')h.sq-=.2*es(d/.25)*(1-es(r/.07));
-    else{const u=cl((d-.04)/(a.lg||.72));h.air=Math.max(h.air,4*u*(1-u)*P1T.saut.grand);h.sq-=.13*bell((d-.12-(a.lg||.72))/.14)}}
-  h.y=VY-P1T.saut.h*h.air+P1T.saut.cote*h.side;h.gy=VY+P1T.saut.cote*h.side;
+    else if(a.k==='charge'){if(r<0)h.saut=LB.saut.ramasse(es(d/.25))}   /* il se ramasse sur ses jambes tant que l'appui est tenu */
+    else{const s=LB.saut(d,.04+(a.lg||.72),P1T.saut.h*P1T.saut.grand,{elan:.1,plie:1});if(s){h.saut=s;h.air=Math.max(h.air,s.air*P1T.saut.grand)}}}
+  h.y=VY+P1T.saut.cote*h.side;h.gy=VY+P1T.saut.cote*h.side;
   if(mAt(F.m,T)<.12&&!e&&h.pose!=='hold')h.pose='idle';
   if(R&&S.mode==='play'&&h.pose!=='hold'){if(F.etat==='rage1'&&p.s==='act'&&T-F.garde<.4){h.pose='block';h.blk=T-F.garde}else if(R.lunge&&T>=R.lunge&&T<R.lunge+2.2){h.pose='lunge';h.k=T-R.lunge}}
   if(T-F.touche<.5)h.pose='hurt';
   if(F.chute&&!F.chute.fait){const d=T-F.chute.t0;h.pose='fall';h.k=d*.55;h.fall=d;h.y=VY+560*d*d;h.air=cl(d*3)}
-  else if(S.hp<=0){h.pose='fall';h.k=T-S.t0}
+  else if(S.hp<=0){h.pose='down';h.saut=null;h.o=null}
   for(const b of F.br)if(b.tc!=null&&!b.bar&&!b.suit)h.glow=Math.max(h.glow,bell((T-b.tc+.05)/.3));
   FIN1.gestes(T,h);CF4.p1.gestes(h,T);if(e)ENT1.gestes(T-e.t0,h);
   return h}
 function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   if(h.fall==null){const z=1-.4*h.air;c.fillStyle='rgba(8,26,66,'+.36*z+')';c.beginPath();c.moveTo(x-20*z,h.gy);c.quadraticCurveTo(x,h.gy-5,x+20*z,h.gy);c.lineTo(x-24,h.gy+40);c.quadraticCurveTo(x-44,h.gy+46,x-62,h.gy+40);c.closePath();c.fill()}   /* ombre couchée vers nous par la lune */
   c.fillStyle='rgba(6,12,20,'+.4*k+')';c.beginPath();c.ellipse(x,h.gy+1,30*k,5*k,0,0,TAU);c.fill();
-  if(h.pose==='walk'||h.pose==='idle'){if(h.sq!==1)o.anim={sy:h.sq,sx:2-h.sq};if(h.glow>.02){o.glow=.25+.75*h.glow;o.lit=h.glow>.45?1:0}}
+  if((h.pose==='walk'||h.pose==='idle')&&h.glow>.02){o.glow=.25+.75*h.glow;o.lit=h.glow>.45?1:0}
   if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);
+  if(h.saut&&h.fall==null)o.saut=h.saut;
   c.save();if(h.fall!=null){c.beginPath();c.rect(-P1D.E,0,W+2*P1D.E,VY+8);c.rect(x-70,VY,190,H);c.clip()}
   if(h.o)Object.assign(o,h.o);const r=LB.drawWatcher(c,x,h.y,h.pose,T,o);c.restore();
   domeC4(c,VX,VY,h.dome,T);if(h.pose==='block')LB.drawBlock(c,VX,VY,h.blk,.4);
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,h.gy,S.pl);
-  return r&&r.lx!=null?[r.lx,r.ly]:[x+45,h.y-140]}
+  return r&&r.lx!=null?[r.lx,r.ly]:[x+45,h.y-140-(o.saut?o.saut.y:0)]}
 /* saut chargé (mur, grosse boule) : pas de vortex, rien n'est renvoyé ; la neige se soulève à ses pieds, reste suspendue, puis part sous le bond (LB.fx.neigeSaut) */
 function chargeP1(c,T,cam,devant){const F=S.f;for(const a of F.act){if(a.k!=='charge'&&a.k!=='grand'||a.k==='charge'&&F.act.some(x=>x.k==='grand'&&x.c===a.t0))continue;const g=a.k==='grand',t0=g?a.c:a.t0;
   LB.fx.neigeSaut(c,g?PG(Uh(a.cam,VY),VY,cam):VX,VY,T,{t0,tp:t0+P1T.charge,tr:g?a.t0:a.rel==null?1e9:a.rel,seed:1+Math.round(t0*7)%50,bond:g},devant)}}
