@@ -183,7 +183,7 @@ function actors(t){const held=S.held&&!S.tired&&t-S.pressT>.06,out=[];
 /* ---------- les sorts ---------- */
 function lianePath(th){const Q=SL[th.src],end=[Q.x-40,Q.y-2],p=[];for(let i=0;i<=12;i++){const u=i/12;p.push([lerp(PIMP[0]+40,end[0],u),lerp(HYF+6,end[1],u)+Math.sin(u*9)*4])}return p}
 function bramPos(th){return[th.px,HYF+14]}   /* ronce du Semis : à sa graine */
-function thornLand(th){const n=th.ser.th.filter(x=>x.k==='thorn'||x.k==='back').indexOf(th);return[[HXF+130+n*26,HYF+3],1.95+n*.25]}
+function thornLand(th){const n=th.ser.th.filter(x=>x.k==='thorn'||x.k==='back').indexOf(th);return[[HXF+122+n*46,HYF-6+(n%2)*11],n%2?Math.PI-.05:.05]}   /* couchée au sol, de tout son long : l'une pointe à droite, l'autre à gauche */
 /* derrière la bande : la liane tombée dans la mousse (elle brûle au contre) */
 function drawBack(t){rageBack(t);
   for(const th of S.th){if((th.k!=='liane'&&th.k!=='lianeB')||th.res!=='ok'||t-th.ti<.4)continue;const R=S.th.find(x=>x.par===th);

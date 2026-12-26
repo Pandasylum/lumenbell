@@ -32,7 +32,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 - Fluidité : tout glisse, de l'arrivée du sort au contre.
   - Le dessin réagit au geste à son heure réelle, jamais à l'heure prévue du contact ; il lit l'issue réelle (bloqué, manqué, raté).
   - Un projectile suit un trajet continu et touche pile à l'impact : il accélère vers le coup, il n'attend pas devant le Veilleur.
-  - Un coup reçu part du point de blocage et glisse jusqu'au Veilleur (≈ 0,14 s) ; un coup bloqué repart loin de lui.
+  - Un coup reçu passe le point de blocage et touche le Veilleur à l'instant où la blessure compte (C1, C3 : il glisse dans ses 0,09 dernières secondes) ; un coup bloqué repart loin de lui.
   - Ce qui annonce le moment d'agir arrive exactement à l'ouverture de la fenêtre.
 - Rythme (`2026-12-19-c1-dynamique.md`) : un boss n'attend jamais debout.
   - Pauses habitées : il prépare ou porte le coup. Dessin seul, éteint en glissant avant l'annonce ; des pieds posés ne glissent pas.
