@@ -113,7 +113,7 @@ function rage(k,m){const F_=m.d==='F',D=m.d==='D',seul=k==='fei',nc=m.rate||seul
     scene(c,F,t,a,{n1:k==='r1'?nz:1,n2:k==='ult'?nz:0,
      fond(c){/* la nuit se ferme quand il hurle */const n=sm(w(t,TR.cri,1.6))*(1-sm(w(t,nc?bout+1.5:t2+.6,nc?bout+2.4:t2+2)));c.fillStyle=`rgba(5,5,20,${.34*n})`;c.fillRect(-190,-20,1340,600);
       const ar_=sword?G.arme(t)*G.lev(t):0;if(ar_){ombreA(c,G,t,ar_);feuO(c,G,t,ar_)}/* la cape passe derrière lui : ses épaules et sa tête en cachent l'attache */if(CP)capeO(c,G,t,CP,2);blanc(c,G,t,a,X);if(CP){/* d'une cape à l'autre, sans saut */const z=t-CP.t+CPD,k=z>=0&&z<.18?1-z/.18:t<capeFin(CP)?w(t,capeFin(CP)-.18,capeFin(CP)):0;if(k>0)blanc(c,{...G,sansCape:0,al:()=>k},t,a,X)}if(ar_)feuO(c,G,t,ar_,1);for(const q of FE)if(t>q.t-q.d&&t<q.t+.5)blanc(c,q,t,a);
-      for(const O of OM_)if(!O.cape){const xo=xP(O),d=t-O.t+.44;fissO(c,xo,t,O.t-.44,O.r+.1);if(sword&&d>0){/* la lame entre dans la dalle : lumière et pierres jaillissent de part et d'autre de lui */if(d<1.6)lueur(c,xo,GY-14,170,'226,234,255',.9*Math.exp(-d*6));M6.choc(c,[xo,GY-16],d,.8,tonDe(OBC),251)}}
+      for(const O of OM_)if(!O.cape){const xo=xP(O),d=t-O.t+.44;fissO(c,xo,t,O.t-.44,O.r+.1);if(sword&&d>0){/* la lame entre dans la dalle : lumière et pierres jaillissent de part et d'autre de lui */if(d<1.6)lueur(c,xo,GY-14,170,'226,234,255',.9*Math.exp(-d*6));EF.choc(c,[xo,GY-16],d,.95,'encre7',251)}}
       for(const [n,q] of L){if(n==='poing')poingO(c,F,G,t,q,a);if(n==='chaine')chaineE(c,G,t,q)}
       if(mart)pousseM(c,t,mart,corpsE(G,t).main);
       if(!nc){ouvertO(c,t,PF(t),op,tp,c0);perceO(c,t,tp,PF(t),a)}

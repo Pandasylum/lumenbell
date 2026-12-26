@@ -10,13 +10,16 @@ def un(s,x,y):
 # les retouches communes (esprit, Premier, Umbryn, portraits) viennent de src-c7-communs/build.py
 C={'__file__':str(COM/'build.py'),'__name__':'communs'}
 src=(COM/'build.py').read_text(encoding='utf-8');exec(compile(src[:src.index('js="const PL=')],'communs','exec'),C)
+# la coulée du C6, prise dans son source
+m6=rd('chapters/ch6-the-breach/src/js/17-masse.js');BANDE=m6[m6.index('function bandeC('):m6.index('const JET=')]
 PATCH={};exec(own('retouches.py'),PATCH)
-SH=C['geants'].SHARED
+# les effets et le marteler communs, que les géants n'utilisent pas encore
+SH=list(C['geants'].SHARED);SH[SH.index('29-parfait.js'):SH.index('29-parfait.js')]=[f for f in ['29-matiere.js'] if f not in SH];SH+=[f for f in ['39-marteler.js'] if f not in SH]
 js="const PL=(()=>{'use strict';\n"+''.join((C['esprit']() if f=='28-esprit.js' else rd('shared/js/'+f))+'\n' for f in SH)
 js+="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"
 js+='\n'.join(PATCH['courbe'](rd(Q+f)) if f.endswith('kit6.js') else rd(Q+f) for f in C['C6'])+'\n'+un(rd('chapters/ch6-the-breach/src/js/11-chaine.js'),'return{maille,','return{ferL,ferP,face,champ,maille,')+'\n'+'\n'.join(un(PATCH['grand'](PATCH['premier'](C['premier']())),'return{Q,init,premier','return{filP,chev,genou,Q,init,premier') if f=='premier.js' else PATCH['sommet'](rd(Q+'src-c7-premier/'+f)) if f=='sommet.js' else rd(Q+'src-c7-premier/'+f) for f in ['kit7.js','mains.js','premier.js','sommet.js'])
 js+='\n'+C['umb']()+PATCH['salle'](rd(Q+'src-c7-premier/salle.js'))+'\n'+C['portraits']()+'\n'+(COM/'ombre.js').read_text(encoding='utf-8')+'\n'+PATCH['blanc']((COM/'blanc.js').read_text(encoding='utf-8'))+'\n'
-js+=own('vivant.js')+"\nconst US={};const C7=(()=>{\n"+'\n'.join(own(f) for f in ['kit2.js','matiere6.js','manteau.js','armes.js','impacts.js','sorts.js','finir.js','rages.js','entree.js','scenes.js'])+"\n})();return C7})();\n"
+js+=own('vivant.js')+"\nconst US={};const C7=(()=>{\n"+'\n'.join(own(f).replace('/*BANDE6*/',BANDE) for f in ['kit2.js','effets.js','manteau.js','armes.js','impacts.js','sorts.js','finir.js','rages.js','entree.js','scenes.js'])+"\n})();return C7})();\n"
 b64=lambda p:base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 if __name__=='__main__':
     out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'c7-p2-premier.html'
