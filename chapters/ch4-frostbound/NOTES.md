@@ -58,3 +58,5 @@
 - 25 déc. 2026, contres finaux (`docs/decisions/2026-12-25-c4-contres-finaux.md`) : `CF4` (`29-contres-finaux`) dit quel contre se joue (`CF4.k`) et depuis quand (`CF4.u`) ; tout le dessin en dépend, une scène par nom. Le même esprit posé deux fois dans une image passe par `ESP.encore`, jamais par un second `ESP.corps`. La clarté de la lune est un calque posé sur le ponton : tout ce qui creuse le ponton doit y échapper (`CF4.horsTrou`), sinon le trou paraît rebouché. Appuis de l'esprit : `pas` dans chaque fiche `E`, sauf la rage 2 du Grand Blanc, dont le saut a son propre `corps(u)`. Le dernier coup de la phase III continue dans la mort : `CF4.finU`, `CF4_T.raccord`.
 
 - 26 déc. 2026, relecture en images : un voile plein écran se dessine de -260 à 1220 (les ailes du téléphone, image penchée comprise), sinon il s'arrête net au 16:9 dès que la caméra penche (`LB.ailes` n'élargit pas un aplat penché). Dans une cinématique, un effet de bord part de `-LB.cine.wing()`.
+
+- 26 déc. 2026 : la tour V et sa plaine (`o4`, `83-cine-outro`) viennent du commun (`33-tour5.js`, `33-lointains.js`), partagées avec le C5 ; `lisse` et `forme` aussi (`LB.vol.trace`).
