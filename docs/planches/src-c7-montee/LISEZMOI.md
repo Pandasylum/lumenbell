@@ -46,3 +46,4 @@ Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--mue
 - Mur du fond : il s'arrête à `W*F/(F+ZE)`, même plinthe que les côtés, un pilier dans l'angle.
 - `page.html` refait l'image plus fine quand on agrandit la page avec les doigts.
 - `GB.fut` : `sous` (demi-largeur du fût) peint le dessous d'une bague plus haute que l'œil, sinon elle finit en crochets sur les côtés ; `or` peut rendre une valeur entre 0 et 1 pour un bord doré fondu.
+- PORTER (Kevin, 26 déc. 2026, « ils tiennent plus la terrasse ? ») : ce qui est porté passe d'un seul tenant au-dessus du chapiteau, visible devant ; aucun dé ni tambour ne le coupe. La face de la poutre passe à l'aplomb du chapiteau (`AP` plus petit que le fût). Tailloir mince, centré à l'écran (`GB.fut` ou `tail`), jamais une dalle carrée en perspective : elle paraît de travers.
