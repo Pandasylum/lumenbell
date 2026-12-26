@@ -110,14 +110,14 @@ const devantObjectif=(c,T,a,vx,vy,n,v)=>{if(a<=0)return;const G=[];for(let i=0;i
   return E};
 const SEC_EV=[[6.9,5],[EV.abat,22],[EV.abat+.14,12],[EV.jaillit,15],[EV.jaillit+.3,9],[EV.ecrase,15],[EV.breche-.05,10],[EV.breche+.35,17],[EV.breche+.75,8],[EV.h1,11],[EV.h2,24],[EV.h2+.13,14],[EV.h3,13]];
 function rendreEveil(c,E,T0,amb,q){const T=T0-DEC,F=EV.frappe+DU;if(T<F)return E.avant(c,T,amb);suiteEveil(c,E,T0,amb,q);fonduAv(c,T-F,o=>E.avant(o,T,amb))}
-function suiteEveil(c,E,T0,amb,q){const T=E.T=T0-DEC;SANSCH=1;const t=enPlan(T),p=E.p,[k,cx,cy]=q;c.save();const [sx,sy]=secoue(T,SEC_EV),gr=S01(T,EV.gronde,.5)*(1-S01(T,EV.gronde+.8,.3))*2.6+S01(T,13.4,.5)*(1-S01(T,14.4,.2))*2.6+S01(T,EV.cede,.2)*(1-S01(T,EV.h1,.3))*2.2;c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);
+function suiteEveil(c,E,T0,amb,q){const T=E.T=T0-DEC;SANSCH=1;const t=enPlan(T),p=E.p,[k,cx,cy]=q;c.save();const [sx,sy]=secoue(T,SEC_EV),gr=S01(T,EV.gronde,.5)*(1-S01(T,EV.gronde+.8,.3))*2.6+S01(T,13.4,.5)*(1-S01(T,14.4,.2))*2.6+S01(T,EV.cede,.2)*(1-S01(T,EV.h1,.3))*2.2;const gv=bouge5()?gr:0;c.translate(sx+Math.sin(T*61)*gv,sy+Math.cos(T*73)*gv*.7);
   rendre(c,p,t,amb);SANSCH=0;ARGCJ=null;
   /* gravillons qui sautent sur les dalles */if(gr>.1)for(let i=0;i<34;i++){const x=300+i*21+8*H2(i,5),y=HY-20+58*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],TN('pierre',.8))}
   /* la lanterne meurt : la salle s'éteint avec elle, le Veilleur seul garde sa lumière */
   const n=.8*ez(S01(T,5.6,1.7))*(1-.62*ez(S01(T,EV.gronde,.8)))*(1-ez(S01(T,EV.breche-.05,.2))*.9)*(1-S01(T,EV.breche+.2,1));if(n>.01){const lx=HX+48+E.recul(T),g=c.createRadialGradient(lx,HY-120,30,lx,HY-120,330);g.addColorStop(0,'rgba(5,6,13,'+n*.12+')');g.addColorStop(.45,'rgba(5,6,13,'+n*.55+')');g.addColorStop(1,'rgba(5,6,13,'+n+')');c.fillStyle=g;c.fillRect(-190,-40,1340,640);
     const z=t-1.75;if(T<EV.breche&&t>4.6){const P=p.LV(z),G=DV.geo(P,z);regard(c,G,P,z,P.oeil*S01(n,0,.2),120)}
     /* la dernière lueur, dans la main du vieil homme */const w=(1-S01(T,5.4,1.9))*S01(T,5,.4);if(w>0)CA.lueur(c,LP[0],LP[1]-20,120,.5*w)}
-  /* la voûte s'ouvre : le blanc, un instant */const f=S01(T,EV.breche,.1)*(1-ez(S01(T,EV.breche+.1,.6)));if(f>0){c.fillStyle='rgba(247,248,244,'+.82*f+')';c.fillRect(-190,-40,1340,640)}
+  /* la voûte s'ouvre : le blanc, un instant */const f=S01(T,EV.breche,.1)*(1-ez(S01(T,EV.breche+.1,.6)));if(f>0){c.fillStyle='rgba(247,248,244,'+.82*f*LB.access.voile()+')';c.fillRect(-190,-40,1340,640)}
   c.restore();
   /* tout près de l'objectif : plus grand et plus vite que le décor */c.save();c.translate(cx,cy);const kk=Math.pow(k,.35)/k;c.scale(kk,kk);c.translate(-480,-270);devantObjectif(c,T,.8*S01(T,EV.jaillit,.3)*(1-S01(T,EV.jaillit+1.3,.9)),-900,120,46,.7);devantObjectif(c,T,.62*S01(T,EV.breche+.3,1.4)*(1-.35*S01(T,EV.calme,2)),-26,64,20,.94);
   for(const [t0,x,z,s] of /* sur les bords de l'image : jamais devant un visage ni devant le Veilleur */[[EV.breche+.12,-20,60,51],[EV.breche+.5,985,74,52],[EV.cede+.5,-60,64,53],[EV.h2-.42,1030,80,54]]){const d=T-t0;if(d>0&&d<.8){rocher(c,x,-160+1500*d*d,z,d*1.5*(s%2?1:-1)+.2,s,d)}}

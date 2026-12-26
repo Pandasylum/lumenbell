@@ -270,7 +270,8 @@ const dormeur=(c,t,oe,B)=>{const [X,Y]=DORX(),pose=n=>c.drawImage(DOR[n],480,-8,
   else{const G=bras3(B,t);pose('a');c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();DZ.hautBras(c,G.S,G.E,.44,1);c.restore();
     /* l'épaulière coiffe le bras et roule avec lui */c.save();c.translate(EP[0]+(B.sx||0),EP[1]+(B.sy||0));c.rotate((B.sx||0)*.006);c.translate(-EP[0],-EP[1]);pose('e');c.restore();yeux('h');if(!(B.av>0)){/* enfoui : jamais plus bas que le pied de la dune, qui le couvre */c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();avantBrasGeant(c,B,t);c.restore()}}c.restore()};
 /* secousse d'écran : S = [[instant, force]] */
-const secoue=(t,S)=>{let x=0,y=0;if(LB.motion.reduced())return[0,0];for(const [a,k] of S||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
+/* l'écran a le droit de trembler : ni mouvement réduit, ni secousses coupées dans les réglages */const bouge5=()=>!LB.motion.reduced()&&LB.access.get('shake');
+const secoue=(t,S)=>{let x=0,y=0;if(!bouge5())return[0,0];for(const [a,k] of S||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
 /* ---- il encaisse ---- commun aux trois phases (Kevin, 24 déc. 2026 : « vérifie que les boss ont bien des sensations de dégâts avec les contres » ; modèle : le C2).
    S'ajoute à la pose, sans toucher aux temps : le corps part avec le coup, la tête et les bras suivent avec un retard, les genoux cèdent, puis tout revient à zéro en 1,2 s.
    Un choc = { t, k force, g où : 'corps' le point faible, 'tete' la boule renvoyée, 'bloc' l'arme qui rebondit sur la garde, q qui : 'v' le vieil homme, 'g' le géant } */

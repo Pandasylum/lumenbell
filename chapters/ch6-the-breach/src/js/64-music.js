@@ -13,7 +13,7 @@ const MUSIQUE=(()=>{
   const palier3=()=>{const n=S.bd.rages3.length,p=S.part<2?S.part+1:3+S.rageN;return[['phase3','palier'+p],p<3+(S.part<2?1:n)?'palier'+(p+1):'outro']};
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   function pas(){const c=LB.audio.ctx;if(!c)return;const s=scene(),f=voulue(s);s==='phase3'?LB.audio.sceneIf(...palier3()):LB.audio.sceneIf(s,SUITE[s]);
-    if(!f||(piste&&piste.f!==f))arrete();
+    if(f)LB.scene.tais();if(!f||(piste&&piste.f!==f))arrete();
     if(f&&!piste){const g=c.createGain();g.gain.value=f.une?VOL.film:s==='menu'?VOL.menu:VOL.theme;g.connect(LB.audio.mus);piste={f,g,hs:[],n:0,t:c.currentTime+T.delai}}
     if(piste&&f.P){if(piste.t<c.currentTime-.05)piste.t=c.currentTime+T.delai;LB.audio.tours(piste,f.n,f.P,T.avance)}
     else if(piste&&!piste.n){const h=LB.audio.play(f.n,{bus:piste.g,loop:!f.une});if(h){piste.hs.push(h);piste.n=1}}

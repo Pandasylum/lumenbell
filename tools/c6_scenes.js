@@ -19,9 +19,11 @@ const I14=x=>{const k=src.indexOf('CEL.'+x+'=cellules(L_.'+x+','),z=src.indexOf(
 if(PL.includes(14))une('const CEL={},','const CEL_={},CEL={get co(){return CEL_.co=CEL_.co||'+I14('co')+'},get rs(){return CEL_.rs=CEL_.rs||'+I14('rs')+'}},');
 if(PL.includes(14))une("Lx_(3,S6.BRECHE_J())","Object.assign(S6.BRECHE_J(),{xc:653.2,xf:653.2})");
 if(PL.includes(10))une('Lx_(2,S6.CHAINES_F())','...S6.restes6([[S6.CHAINES_F(),{xf:780}]])');// là où il s'abat, à la fin de l'ultime
-une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()){const z=1+a*2.200/540");
+une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()&&LB.access.get('shake')){const z=1+a*2.200/540");
 if(PL.includes(14)){const k=src.indexOf('if(t1<COUPE[14]){'),z=src.indexOf('return}',k);if(k<0||z<0)throw new Error('COUPE[14]');src=src.slice(0,k)+src.slice(z+7);
   for(const x of [".5*choc(t,A,.18)",".98*Math.pow(1-cl((t1-COUPE[14]-.03)/.6),1.6)"])une("voile(c,'#efe0ff',"+x,"voile(c,'#efe0ff',LB.access.voile()*"+x)}
+// la lumière qui avale l'image en ouvrant puis en quittant le tunnel (plan 10) : réglage « éclairs réduits »
+src=src.replace("voile(c,'#efe0ff',.97*Math.pow(","voile(c,'#efe0ff',LB.access.voile()*.97*Math.pow(").replace("voile(c,'#efe0ff',Math.max(.97*","voile(c,'#efe0ff',LB.access.voile()*Math.max(.97*");
 src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
 // le village de l'intro : son « loin » porte le même nom que celui des plans de combat, et ferait garder toute la rue
 if(Math.min(...PL)>5)une('function loin(c,pl){const P=n=>','function loinVillage(c,pl){const P=n=>');

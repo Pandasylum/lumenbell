@@ -1,6 +1,6 @@
 // Chapitre VI, phase I (le Doyen devant la porte), en temps simulé : node tests/ch6-p1.js [easy|normal|hard ...]   Sortie attendue : errs []
 // Par difficulté : 1. un joueur qui réussit tout va de la carte à la fin sans perdre un PV (rages dues, ultime, scène de fin, carte) ; 2. un joueur qui ne touche à rien : chaque sort lui coûte un PV, jusqu'à la défaite,
-// et le silence, lui, se gagne sans rien faire ; 3. un joueur qui rate un geste sur sept finit aussi (PV remis) ; 4. un joueur qui martèle sans regarder perd ; 5. chaque sort joué seul : réussi il coûte au Doyen, raté il coûte un PV et se termine.
+// et le silence, lui, se gagne sans rien faire ; 3. un joueur qui rate un geste sur sept finit aussi (PV remis) ; 4. un joueur qui martèle sans regarder perd ; 5. chaque sort joué seul : réussi il coûte au Doyen, raté il coûte un PV et se termine ; 6. « tenir en deux appuis » garde le dôme.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge'),ROBOT=require('./ch6-robot');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
 (async()=>{const b=await launch();
@@ -19,5 +19,10 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
     for(const s of ['encensoir','cle','etole','flammes','flamme','silence',...(d==='hard'?['mesure']:[]),'rage1','rage2','ultime']){
       r=await part({seul:s,joue:1,max:30});if(r.perdus||r.boss>=(s==='ultime'?1:pv))dit(s+' réussi',r,false);
       r=await part({seul:s,max:30});if(s!=='silence'&&!r.perdus||r.temps>27)dit(s+' raté',r,false)}
+    /* réglage « tenir en deux appuis » : un appui bref garde le dôme d'un sort à tenir (l'étole), le suivant le relâche */
+    const deux=await pg.evaluate(async()=>{const Z=window.__lbTest.chap,ev=t=>document.body.dispatchEvent(new KeyboardEvent(t,{key:' ',code:'Space',bubbles:true,cancelable:true})),o=[];
+      for(const v of [false,true]){Z.LB.access.set('deux',v);Z.reessaie();await window.__avance(100);Z.lance('etole');for(let i=0;i<200&&!(Z.S().f.p&&Z.S().f.p.id==='etole');i++)await window.__avance(30);await window.__avance(300);
+        if(document.activeElement)document.activeElement.blur();ev('keydown');ev('keyup');o.push(Z.S().held);ev('keydown');ev('keyup');o.push(Z.S().held)}Z.LB.access.set('deux',false);return o.join(' ')});
+    if(deux!=='false false true false')errs.push(d+' : tenir en deux appuis '+deux);
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

@@ -16,4 +16,4 @@ const CINE5=(()=>{const REC={},Q={};let C={};
     /* une lanterne qui tremble */
     tremble:(t,k)=>k*(1-.16*(.5+.5*Math.sin(t*9.7)*Math.sin(t*4.1))-.1*Math.max(0,Math.sin(t*23)*Math.sin(t*2.3))),
     /* la terre bouge sous l'image : [instant, force] */
-    heurt:(c,t,L)=>{if(LB.motion.reduced())return;let x=0,y=0;for(const [t0,k] of L){const d=t-t0;if(d>0&&d<.7){const a=k*Math.pow(1-d/.7,2);x+=a*Math.sin(d*62);y+=a*Math.cos(d*51)}}c.translate(x,y)}}})();
+    heurt:(c,t,L)=>{if(!bouge5())return;let x=0,y=0;for(const [t0,k] of L){const d=t-t0;if(d>0&&d<.7){const a=k*Math.pow(1-d/.7,2);x+=a*Math.sin(d*62);y+=a*Math.cos(d*51)}}c.translate(x,y)}}})();

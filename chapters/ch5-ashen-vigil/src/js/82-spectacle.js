@@ -41,7 +41,7 @@ const plans=E=>{if(E.pl)return;E.pl=1;const p=E.p,s0=p.sol,v0=p.dev,W={};const X
 /* le coup et la suite n'ont pas tout à fait la même pose : la fin du coup s'efface en un quart de seconde, sans saut */
 const FONDU=.26,fonduAv=(c,d,f)=>{if(d>=FONDU)return;const o=toile5(9,c);o.setTransform(MC(c));o.save();f(o);o.restore();c.save();RAW(c);c.globalAlpha=1-S01(d,0,FONDU);c.drawImage(o.canvas,0,0);c.restore()};
 function rendreFilm(c,E,T,amb){const A=E.av;if(!A)return suiteFilm(c,E,T,amb);if(T<A.fin)return A.joue(c,T,amb);suiteFilm(c,E,T-A.dec,amb);fonduAv(c,T-A.fin,o=>A.joue(o,T,amb))}
-function suiteFilm(c,E,T,amb){FILM5=1;plans(E);const vo=E.voute!=null?E.voute:-34;/* d'où tombe la cendre de la voûte ; phase III : 58 */POUS.y=vo;POUS.l=408-vo;POUS.ici=0;E.T=T;const t=E.tf(T),p=E.p,gr=E.gr?E.gr(T):0,[sx,sy]=secoue(T,E.SEC||[]);c.save();c.translate(sx+Math.sin(T*61)*gr,sy+Math.cos(T*73)*gr*.7);if(E.cj){const q=E.cj(T);CJ=q}
+function suiteFilm(c,E,T,amb){FILM5=1;plans(E);const vo=E.voute!=null?E.voute:-34;/* d'où tombe la cendre de la voûte ; phase III : 58 */POUS.y=vo;POUS.l=408-vo;POUS.ici=0;E.T=T;const t=E.tf(T),p=E.p,gr=E.gr?E.gr(T):0,[sx,sy]=secoue(T,E.SEC||[]);c.save();const gv=bouge5()?gr:0;c.translate(sx+Math.sin(T*61)*gv,sy+Math.cos(T*73)*gv*.7);if(E.cj){const q=E.cj(T);CJ=q}
   E.r(c,p,t,amb);CJ=null;LITCJ=0;
   if(gr>.1)for(let i=0;i<30;i++){const x=60+i*33+9*H2(i,5),y=HY-14+50*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],T5('pierre',.8))}
   if(E.nuit)noirceur(c,E.nuit(T),E.trous(T,t,c));if(E.apres)E.apres(c,T,t,amb);c.restore();
