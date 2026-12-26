@@ -62,6 +62,8 @@ function cadre(c,w,h,e,v,om){/* baguette de laiton moulurée, coins à l'emblèm
   const q=e*1.500;piece(c,`M${-q} ${-h-e}Q${-q*.8} ${-h-e-q*1.300} 0 ${-h-e-q*1.700}Q${q*.8} ${-h-e-q*1.300} ${q} ${-h-e}Z`,V+.06,{r:'or7',w:3});embleme(c,0,-h-e-q*.55,e*.062,.95)}
 /* ---------- vivant ---------- */
 /* longue bannière de l'ordre, blanchie */
+/* la lanterne des drapeaux : cadre fin, mèche haute, elle se lit de loin */
+const FANAL={l:[TISSU.l[0],[[[0,-7],[0,4.5]],0]]};
 /* une seule silhouette, du haut aux pointes déchirées : plis, liserés et ombres la suivent d'un trait, sans tranche */
 const oriflamme=(c,x,y,w,h,t,ph,v)=>{const X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16,Y=u=>y+h*u,BAS=1+24/h,N=26,
     onde=u=>Math.cos(t*1.250+ph-u*3.400)*Math.min(1,u),pd=u=>.12*Math.sin(t*1.250+ph-u*3.400)*Math.min(1,u),
@@ -74,7 +76,7 @@ const oriflamme=(c,x,y,w,h,t,ph,v)=>{const X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-
   /* deux plis souples, qui vont jusqu'aux pointes */for(const [a,b,o] of PL_)pan(u=>a+pd(u),u=>b+pd(u)-.1*u,`rgba(40,40,84,${o})`);
   pan(()=>.86,()=>1.1,ton('nuit',.46));pan(()=>-1.1,()=>-.86,ton('nuit',.34));c.restore();
   /* l'emblème tissé dedans : il suit la même onde que l'étoffe */
-  {const k=w/22;LB.tisse(c,TISSU,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.9*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
+  {const k=w/22;LB.tisse(c,FANAL,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.3*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
 /* tout le fond ; o.v : bord du cadre */
 function fond(c,t,o){o=o||{};met(c,F.ciel);const d=Math.sin(t*.05)*40;
   c.drawImage(F.n0,-270-70+d*.4,284-HN,1500,250+HN);met(c,F.tours);

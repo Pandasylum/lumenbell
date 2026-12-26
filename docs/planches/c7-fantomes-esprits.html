@@ -10386,7 +10386,7 @@ function visage(c,t,o){pose(c,o.j?Q.tj:Q.t);const k=(o.clos==null?1:1-o.clos)*cl
 const buste=()=>cale(100,110,50,92,c=>{
   piece(c,'M-23 4Q-27 -24 -28 -44Q-26 -64 -10 -68L18 -70Q31 -62 31 -42Q29 -20 25 4Z',.46,{r:'acier7',w:4,n:6});
   for(const Y of [-14,-24])for(const [w,v,d] of [[2.200,.05,0],[1,.85,1.500]])ligne(c,[[-26,Y-1+d],[0,Y+5+d],[28,Y-3+d]],T('acier7',v,.8),w);
-  /* tabard : le blanc de l'ordre, l'emblème */piece(c,'M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z',.74,{r:'ivoire',w:3.200,n:5});galon(c,[[-19,-57],[-19.500,-28],[-17.500,4]],1.700,.52,'or7');galon(c,[[13,-59],[14,-28],[13,4]],1.700,.42,'or7');for(const L of [[[-9,-22],[-10,-10],[-8,3]],[[5,-20],[6,-9],[4,3]]])ligne(c,L,T('ivoire',.36,.7),1.500);/* l'emblème, tissé dans ses plis */c.save();c.clip(P('M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z'));c.globalAlpha=.5;const SB=etoffe(c,[[[-18,-59],[-18.4,-40],[-18,-18],[-16,5]],[[12,-60],[13,-40],[13,-18],[12,5]]],5,{r:'ivoire',seed:23,v:u=>.78-.16*u,f:.5,ar:1});c.globalAlpha=1;LB.tisse.etoffe(c,TISSU,SB,{...TISSU,s:1.05,u:.5,y:-34,relief:.35});c.restore();
+  /* tabard : le blanc de l'ordre, l'emblème */piece(c,'M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z',.74,{r:'ivoire',w:3.200,n:5});galon(c,[[-19,-57],[-19.500,-28],[-17.500,4]],1.700,.52,'or7');galon(c,[[13,-59],[14,-28],[13,4]],1.700,.42,'or7');for(const L of [[[-9,-22],[-10,-10],[-8,3]],[[5,-20],[6,-9],[4,3]]])ligne(c,L,T('ivoire',.36,.7),1.500);/* l'emblème, tissé dans ses plis */c.save();c.clip(P('M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z'));c.globalAlpha=.5;const SB=etoffe(c,[[[-18,-59],[-18.4,-40],[-18,-18],[-16,5]],[[12,-60],[13,-40],[13,-18],[12,5]]],5,{r:'ivoire',seed:23,v:u=>.78-.16*u,f:.5,ar:1});c.globalAlpha=1;LB.tisse.etoffe(c,TISSU,SB,{...TISSU,ton:l=>T('or7',cl(.27+l*.7)),s:1.05,u:.5,y:-34,relief:.35});c.restore();
   /* gorgerin */piece(c,'M-19 -62Q-4 -53 17 -61L15 -73Q-2 -67 -16 -72Z',.6,{r:'acier7',w:2.200});galon(c,[[-19,-62],[-3,-55.500],[17,-61]],1.700,.5,'or7')},2.800);
 const ceinture=()=>cale(80,34,40,14,c=>{piece(c,'M-24 -5Q0 2 26 -6L26 3Q0 11 -24 4Z',.3,{r:'corne',w:2});piece(c,'M-11 -4L4 -4L4 7L-11 7Z',.56,{r:'or7',w:1.600});c.fillStyle=T('corne',.1);c.fillRect(-7,-.5,7,4);
   /* anneau du serment : encore lisible, lui n'a rien oublié */for(const [w,v] of [[4,.05],[2.200,.6],[.8,.95]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.arc(18,8,5.500,0,TAU);c.stroke()}},2.800);
@@ -10514,6 +10514,8 @@ function cadre(c,w,h,e,v,om){/* baguette de laiton moulurée, coins à l'emblèm
   const q=e*1.500;piece(c,`M${-q} ${-h-e}Q${-q*.8} ${-h-e-q*1.300} 0 ${-h-e-q*1.700}Q${q*.8} ${-h-e-q*1.300} ${q} ${-h-e}Z`,V+.06,{r:'or7',w:3});embleme(c,0,-h-e-q*.55,e*.062,.95)}
 /* ---------- vivant ---------- */
 /* longue bannière de l'ordre, blanchie */
+/* la lanterne des drapeaux : cadre fin, mèche haute, elle se lit de loin */
+const FANAL={l:[TISSU.l[0],[[[0,-7],[0,4.5]],0]]};
 /* une seule silhouette, du haut aux pointes déchirées : plis, liserés et ombres la suivent d'un trait, sans tranche */
 const oriflamme=(c,x,y,w,h,t,ph,v)=>{const X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16,Y=u=>y+h*u,BAS=1+24/h,N=26,
     onde=u=>Math.cos(t*1.250+ph-u*3.400)*Math.min(1,u),pd=u=>.12*Math.sin(t*1.250+ph-u*3.400)*Math.min(1,u),
@@ -10526,7 +10528,7 @@ const oriflamme=(c,x,y,w,h,t,ph,v)=>{const X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-
   /* deux plis souples, qui vont jusqu'aux pointes */for(const [a,b,o] of PL_)pan(u=>a+pd(u),u=>b+pd(u)-.1*u,`rgba(40,40,84,${o})`);
   pan(()=>.86,()=>1.1,ton('nuit',.46));pan(()=>-1.1,()=>-.86,ton('nuit',.34));c.restore();
   /* l'emblème tissé dedans : il suit la même onde que l'étoffe */
-  {const k=w/22;LB.tisse(c,TISSU,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.9*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
+  {const k=w/22;LB.tisse(c,FANAL,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.3*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
 /* tout le fond ; o.v : bord du cadre */
 function fond(c,t,o){o=o||{};met(c,F.ciel);const d=Math.sin(t*.05)*40;
   c.drawImage(F.n0,-270-70+d*.4,284-HN,1500,250+HN);met(c,F.tours);
