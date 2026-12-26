@@ -12,7 +12,7 @@ Les dessins viennent de `src-c7-premier/` et `src-c7-communs/`, lus sans être r
 | `rages.js` | esprit blanc au combat : `deroule` (la liste des gestes d'une rage), `rage('fei','r1','r2','ult')`, nos trois contres (`NE`) |
 | `finir.js` | ce qui conclut : vortex d'encre, cape, marteler, point faible, percer |
 | `impacts.js` | ce que ses coups laissent : dalles soulevées, poussière, secousse, bruits (`SONS`) |
-| `effets.js` (`EF`) | choisit les tons, ne dessine rien : feu, explosion, poussière, éclats = `LB.matiere` ; coup reçu par lui = `LB.contre.coup` ; `flot` = la coulée du C6 (`bandeC`), lue dans son source. Reste à passer aux pièces communes (lot 2) : boule du vortex, ses traînées, l'ombre qui déferle, la cloche |
+| `effets.js` (`EF`) | choisit les tons, ne dessine rien : feu, explosion, poussière, éclats = `LB.matiere` ; coup reçu par lui = `LB.contre.coup` ; `flot` = la coulée du C6 (`bandeC`), lue dans son source. `boule`, `bras`, `traine` = le vortex commun (29-matiere-vortex.js, qui a besoin de 29-matiere-foudre.js) |
 | `scenes.js` | `suite([...sorts],mode,{us,contre})` : un sort ou un combo ; entrée, blessures, défaite, passage vers la III ; `PLANS` : les boutons |
 | `page.html` | page, barre des timings, musique et voix |
 
@@ -93,3 +93,5 @@ Référence : `docs/GRAMMAIRE-SORTS.md`. Les boutons montrent chaque cas ; `m.ra
 - Choc sur le Veilleur : bref et ramassé (`moi`, effets.js), on doit toujours voir le corps qui l'encaisse.
 - Manteau : la doublure porte le galon de l'ourlet, le bord de devant descend jusqu'à lui ; la ligne d'or ne s'interrompt pas du talon à la traîne.
 - `src-c7-communs/geants.py` : liste commune complétée comme dans la PR 679, même ligne.
+- L'ombre qui déferle (`nappeM`) : une coulée d'encre en voiles, une moitié devant le dôme, l'autre derrière, son ombre au sol ; jamais dans le dôme.
+- La cloche de lumière (`lumiereCloche`) : un corps moulé sur le galbe (`S(z, a)`), l'intérieur dans l'ombre, des voiles qui coulent dedans, l'épaule et la lèvre pleines. Aucun cercle tracé.

@@ -12,11 +12,11 @@ const coup=(c,p,u,k,an,sd)=>{pierre();if(k<1.5)return K.coup(c,u,p,k,sd,an,GY+6,
 const caillou=(c,i,x,y,a,s,couche)=>{c.save();c.translate(x,y);c.scale(1,1-.34*couche);M.eclat(c,de('dalle7'),i,0,0,a,s);c.restore()};
 /* ce qui gicle d'un coup, sans explosion : des éclats taillés et des grains */
 const eclats=(c,p,u,n,v,sd,an,ou,tn)=>{if(u<0||u>1.05)return;/* du métal qui racle ne jette que des étincelles */if(tn!=='or')M.eclats(c,p[0],p[1],u,Math.round(n*.7),v,sd,{n:de(tn==='lum7'?'cristal':tn),an,ouv:ou,sol:GY+7,s:.62,g:980});const G=[];for(let i=0;i<n*2;i++){const L=.35+.5*HZ(i,sd+7),z=u/L;if(z>=1)continue;const a=an+(HZ(i,sd+8)-.5)*ou,s=v*(.35+.8*HZ(i,sd+9));G.push([p[0]+Cs(a)*s*u*(1-.25*u),Math.min(GY+7,p[1]+Sn(a)*s*u*(1-.25*u)+560*u*u),(1.2+2.2*HZ(i,sd+10))*(1-z*z),i+u*13])}M.grains(c,de(tn),G,tn==='encre7'?.72:.9,.95)};
-/* ce qui file d'un point à l'autre : la coulée du Chapitre VI (bandeC), lue dans son source par build.py. X(v) le chemin, l(v) sa demi-largeur, v de a à b ; o : clair 0 à 1 le ton du cœur, vit px/s, nl langues sur ses flancs */
+/* ce qui file d'un point à l'autre : la coulée du Chapitre VI (bandeC), lue dans son source par build.py. X(v) le chemin, l(v) sa demi-largeur, v de a à b ; o : clair 0 à 1 le ton du cœur, vit px/s, leger 1 ou 2 : trois ou deux couches au lieu de quatre, nl langues sur ses flancs */
 const H2=HZ,GAMME6=n=>{const r=de(n);return typeof r==='string'?M.R[r]:r};
 /*BANDE6*/
 const flot=(c,X,l,a,b,t,tn,o)=>{if(b-a<.02)return;o=o||{};const n=20,P=[],z=[],vi=o.vit||620,q=o.clair==null?.6:o.clair;for(let i=0;i<=n;i++){const v=lp(a,b,i/n),p=X(v),e=X(Math.min(1,v+.02)),d=X(Math.max(0,v-.02)),h=Math.hypot(e[0]-d[0],e[1]-d[1])||1;P.push([p[0],p[1],(e[1]-d[1])/h,-(e[0]-d[0])/h,-l(v),l(v)])}
- for(const[k,v,f,g]of[[1.12,q-.36,.85,4],[.78,q-.12,1.1,7],[.46,q+.14,1.35,7],[.22,q+.34,1.6,3]])bandeC(c,P.map(p=>[p[0],p[1],p[2],p[3],p[4]*k,p[5]*k]),t,cl(v),vi*f,g,tn);
+ for(const[k,v,f,g]of[[1.12,q-.36,.85,4],[.78,q-.12,1.1,7],[.46,q+.14,1.35,7],[.22,q+.34,1.6,3]].filter((_,i)=>!o.leger||(o.leger>1?i%2===0:i!==1)))bandeC(c,P.map(p=>[p[0],p[1],p[2],p[3],p[4]*k,p[5]*k]),t,cl(v),vi*f,g,tn);
  for(let i=0;i<(o.nl||0);i++){const u=(t*(1.5+.6*HZ(i,941))+HZ(i,942))%1,s=i%2?1:-1,p=P[Math.round(u*n)],w=p[5];M.langue(c,p[0]+p[2]*w*s*.6,p[1]+p[3]*w*s*.6,Math.atan2(p[2],-p[3])+PI+s*.34,Math.min(46,14+w*(1+HZ(i,944)))*Sn(PI*Math.min(1,u*1.1+.08)),i+3,t,de(tn),1)}
  const G=[];for(let i=0;i<(o.nf||0);i++){const u=(HZ(i,951)+t*(1.8+HZ(i,952)))%1,p=P[Math.round(u*n)],k=(HZ(i,953)-.5)*2.7*p[5];G.push([p[0]+p[2]*k,p[1]+p[3]*k,1.1+2*HZ(i,954),i+t*9])}M.grains(c,de(tn),G,cl(q+.3),.9)};
 /* la boule du vortex et ce qui l'amène : le dessin commun (29-matiere-vortex.js) */
