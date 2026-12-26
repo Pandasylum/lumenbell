@@ -14,7 +14,7 @@ Conclusion du jeu, dans l'ordre où le joueur la vit. Écrite le 25 décembre 20
 - « P2 » : un sort par tour perdue revisité, plus ceux de base qu'il avait, rage 1, rage 2, ultime.
 - « P3 » : 8 attaques scriptées, lourdes, impactantes, rythmées, époustouflantes. « Plus du cinéma que de la difficulté : on arrive à la fin, si l'on tient, le choix de fin s'offre à nous. »
 
-**[PROPOSÉ]** Lecture de la Direction : « P1, P2, P3 » sont les trois parties de la phase III (le Premier possédé, les deux ensemble, les huit coups). À confirmer par Kevin.
+**[DÉCIDÉ]** « P1, P2, P3 » sont les trois parties de la phase III : le Premier possédé, les deux ensemble, les huit coups (Kevin, « oui », 6 h 42 UTC).
 
 **[DÉCIDÉ]** Les trois fins du 26 déc. remplacent celles du 25 : voir parties 10 et 11 et `docs/decisions/2026-12-26-c7-fins-et-direction.md`.
 
@@ -461,7 +461,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 **[PROPOSÉ]** Le déroulé :
 1. La lumière tient l'Umbryn. Plus rien ne menace, aucun chrono.
 2. Le texte validé s'affiche en légende sur l'image, sans carte ni bouton « Continuer ».
-3. Trois choses scintillent ensemble : **la grande cloche** (Partager), **une fissure** dans notre dalle, ouverte par le septième coup (Briser), et une troisième pour Porter. **[À TRANCHER]** Avant, c'était la lanterne ouverte du Veilleur ; Porter est maintenant « le trône », et le trône est détruit avant les huit coups. Que fait scintiller Porter : la lanterne, ou la place du trône ?
+3. Trois choses scintillent ensemble : **la grande cloche** (Partager), **une fissure** dans notre dalle, ouverte par le septième coup (Briser), et **la lanterne** ouverte du Veilleur pour Porter (**[DÉCIDÉ]** « La lanterne du coup », 6 h 42 UTC : le trône est détruit avant les huit coups).
 4. La lumière passe de l'une à l'autre, trois secondes chacune, en boucle. Celle qu'elle touche se réveille et montre sa phrase ; les deux autres baissent. Les images sont plus bas.
 5. Souris et doigt n'attendent pas : ils appellent la lumière où ils veulent.
 6. **Tenir** une seconde et demie confirme : la lumière s'arrête, la chose se remplit de blanc à vue d'œil. Lâcher avant : le blanc s'en va, rien n'est fait, la lumière repart.
@@ -525,7 +525,7 @@ Aucune n'est la bonne : le devoir, la liberté et la confiance. Le texte à l'é
 - **« Verrouiller » (la cloche)** disparaît : le Premier n'est plus lié à nouveau. La cloche devient « Partager » et dit l'inverse : on appelle les vivants, plus personne n'est enchaîné.
 - **Le dernier texte de verrouiller** (« Ne pouvant se défaire de son serment, le vieil homme reprend sa place. Mais pour combien de temps ? ») n'a plus sa place : personne n'est enchaîné.
 - **« Porter » n'est plus la lanterne** mais le trône : on prend la place du Premier, qui est libéré.
-- **Les cinq textes de chaque fin** (validés le 22 déc.) décrivaient les anciennes fins. Aucun nouveau texte n'est écrit ici : **[À ÉCRIRE]**, à proposer à Kevin avant tout code ou dessin.
+- **Les cinq textes de chaque fin** (validés le 22 déc.) décrivaient les anciennes fins. Aucun nouveau texte n'est écrit ici : **[À ÉCRIRE]** : Kevin a dit oui (6 h 42 UTC), à proposer dans un fil Sonnet 5.6, puis validation avant tout code ou dessin.
 - **Les images** de « verrouiller » (chant de tour en tour, fanal, berceuse, Veilleur qui redescend seul) ne sont plus la fin « Partager » telle quelle. À redessiner, sans rien inventer avant validation.
 - **L'exception du principe du Veilleur** (« personne ne veille plus au sommet, seul le sceau tient ») tombe avec « verrouiller ». Pour « Partager », le lore dit qu'un Lié ne reste scellé que si un Veilleur veille : ici, ce sont les vivants qui veillent.
 

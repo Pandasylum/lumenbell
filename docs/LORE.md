@@ -361,7 +361,7 @@ Un petit vocabulaire d'objets que le joueur peut recouper sans explication.
  
 ## 11. La fin : trois issues
  
-Après le huitième coup, trois choses scintillent : la grande cloche, une fissure du sol, et une troisième pour Porter (à fixer : la lanterne ou la place du trône). Le joueur choisit au clic, au doigt, ou au bouton quand la lumière passe dessus. Chacune montre sa phrase, qui laisse comprendre ce qu'elle implique sans dire la conclusion :
+Après le huitième coup, trois choses scintillent : la grande cloche, une fissure du sol, et la lanterne pour Porter. Le joueur choisit au clic, au doigt, ou au bouton quand la lumière passe dessus. Chacune montre sa phrase, qui laisse comprendre ce qu'elle implique sans dire la conclusion :
 
 - Le trône (Porter) : « Prendre la place du Premier. Porter l'ombre, et le silence avec elle. »
 - Le sol (Briser) : « Rompre le sceau. Que toutes les chaînes tombent. »
@@ -375,7 +375,7 @@ Après le huitième coup, trois choses scintillent : la grande cloche, une fissu
  
 Images des trois fins (chapitre VII) :
 
-Les images et les textes de fin des trois issues du 26 décembre sont **à écrire** (propositions à valider, rien n'est inventé ici). Les anciennes images (verrouiller : chant de tour en tour, vieil homme sous la cloche ; porter : lanterne ouverte à l'ombre, septième portrait) sont périmées. Le Premier n'est lié à nouveau dans aucune issue.
+Les images et les textes de fin des trois issues du 26 décembre sont **à écrire** (propositions d'un fil Sonnet 5.6, à valider par Kevin, rien n'est inventé ici). Les anciennes images (verrouiller : chant de tour en tour, vieil homme sous la cloche ; porter : lanterne ouverte à l'ombre, septième portrait) sont périmées. Le Premier n'est lié à nouveau dans aucune issue.
 
 L'issue de référence est **Porter** (le trône) : la seule qui s'accorde avec le sceptre-lanterne, qui contient déjà un fragment de la flamme. Elle boucle l'histoire : le héros fait ce que firent les anciens, mais en sachant ce qu'ils sont devenus. Les tours gardées ou perdues changent le dernier combat et le rendu (image, ton), jamais le choix de l'issue.
  
