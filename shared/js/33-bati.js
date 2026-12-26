@@ -26,7 +26,7 @@ function nappe(c,S,W,H,o){const r=rn(o.seed||5),R=o.R,hh=o.hh||8,sw=o.sw||15,J=o
   c.restore()}
 /* boîte dans le repère de p : seules ses faces visibles ; t = [face, flanc droit, dessus, flanc gauche, dessous] */
 function boite(c,p,x0,x1,y0,y1,z0,z1,col,t,lis){const q=(L,v)=>{const Q=L.map(k=>p(...k));if(v!=null&&face_(Q)){poly(c,Q,col(v));return Q}};
-  q([[x0,y0,z0],[x0,y0,z1],[x1,y0,z1],[x1,y0,z0]].reverse(),t[4]==null?t[1]*.5:t[4]);q([[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]],t[2]);q([[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[x0,y0,z0]],t[3]==null?t[0]:t[3]);q([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],t[1]);
+  if(t[4]!==-1)q([[x0,y0,z0],[x0,y0,z1],[x1,y0,z1],[x1,y0,z0]].reverse(),t[4]==null?t[1]*.5:t[4]);q([[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]],t[2]);q([[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[x0,y0,z0]],t[3]==null?t[0]:t[3]);q([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],t[1]);
   const F=q([[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]],t[0]);if(F&&lis)trace(c,[F[1],F[2]],col(t[0]+.32,.85),lis);return F}
 /* contour d'une ogive, pied en (x, y), demi-largeur w, hauteur h */
 const arc=(x,y,w,h,n)=>{const L=[[x-w,y]],N=n||7,m=Math.min(h*.5,w*1.75),a=h-m,q=(m*m+w*w)/(2*w),t=Math.asin(m/q);for(let i=0;i<=N;i++){const e=t*i/N;L.push([x-w+q*(1-Math.cos(e)),y+a+q*Math.sin(e)])}for(let i=N-1;i>=0;i--){const q=L[1+i];L.push([2*x-q[0],q[1]])}L.push([x+w,y]);return L};
@@ -76,12 +76,13 @@ function tour6(c,o){let porte=null;const petits=[],V=vue({a:.46,...o}),{P,s}=V,R
   const mur=(x0,x1,y0,y1,z0,z1,sd,p)=>{p=p||{};const h=y1-y0,occ=v=>-.2*lisse_(v,h-(p.ap||16),h)-.1*cl(1-v/(p.pi||18));if(face_([[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]].map(q=>P(...q))))nappe(c,(u,v)=>P(x0+u,y0+v,z0),x1-x0,h,{R:R.pierre,hh:p.hh||8,sw:p.sw||15,seed:sd,ton:(u,v)=>vF+J*-.2*(.5-u/(x1-x0))+occ(v)+.05*v/h});
     if(face_([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]].map(q=>P(...q))))nappe(c,(u,v)=>P(x1,y0+v,z0+u),z1-z0,h,{R:R.pierre,hh:p.hh||8,sw:p.sw||15,seed:sd+1,ton:(u,v)=>vD+.05*(1-u/(z1-z0))+occ(v)});trace(c,[P(x1,y0,z0),P(x1,y1,z0)],S(Math.max(vF,vD)+.34,.7),s*.9);if(J<0)trace(c,[P(x0,y0,z0),P(x0,y1,z0)],S(.95,.6),s*.9)};
   const bx=(x0,x1,y0,y1,z0,z1,dv,lis)=>boite(c,P,x0,x1,y0,y1,z0,z1,S,[vF+dv,vD+dv*.8,vF+dv+.26,vF+dv,.03],lis==null?s*.7:lis);
+  /* le dessous d'une dalle qui déborde : peint AVANT le mur qu'elle coiffe, qui le cache ; il ne reste que le débord. Peint après, il mangeait le haut du mur */const sous=(e,y,z0,z1,R_)=>{const Q=[[-e,z0],[-e,z1],[e,z1],[e,z0]].reverse().map(([x,z])=>P(x,y,z));if(face_(Q))poly(c,Q,css(ramp(R_,.07)))};
   const flancP=(x)=>(X,Y,Z)=>P(x-Z,Y,X);
   /* le rempart passe derrière */if(o.murs){const m=o.murs,om=J<0?X=>.24*(1-lisse_(X,60,190)):X=>.24*(1-lisse_(-X,60,190));if(m.g)rempart6(c,V,m.g,{R,jour:J,air:o.air,k,seed:81,v:.36,ombre:J<0?null:om,...m.o});if(m.d)rempart6(c,V,m.d,{R,jour:J,air:o.air,k,seed:91,v:.3,ombre:J<0?om:null,...m.o})}
   if(o.sol!==0){const Q=[[-70,-62],[66,-62],[60,40],[150,70],[110,-30]].map(([x,z])=>P(x,0,z));c.save();c.filter='none';poly(c,Q,'rgba(5,3,14,.34)');c.restore()}
-  /* corps de garde */const gx=54,gz=-50;mur(-gx,gx,0,HG,gz,32,11);
+  /* corps de garde */const gx=54,gz=-50;sous(gx+3.6,HG-3,gz-3.6,32,R.pierre);mur(-gx,gx,0,HG,gz,32,11);
   /* sa terrasse, puis la corniche sur corbeaux et les créneaux */{const Q=[[-gx,gz],[-gx,32],[gx,32],[gx,gz]].map(([x,z])=>P(x,HG,z));if(V.E>HG)poly(c,Q,S(vF-.1))}
-  const cor=(x0,x1,z0,z1,y,h,n,m)=>{/* corbeaux du flanc, de la façade, puis la dalle */for(let i=0;i<m;i++){const z=lp(z1-4,z0+1,i/(m-1));bx(x1,x1+3.4,y-h*1.1,y,z,z+3,-.04,0)}for(let i=0;i<n;i++){const x=lp(x0+.5,x1-3.5,i/(n-1));bx(x,x+3,y-h*1.1,y,z0-3.4,z0,.02,0)}bx(x0-3.6,x1+3.6,y,y+h*.62,z0-3.6,z1,.12,s*1)};
+  const cor=(x0,x1,z0,z1,y,h,n,m)=>{/* corbeaux du flanc, de la façade, puis la dalle */for(let i=0;i<m;i++){const z=lp(z1-4,z0+1,i/(m-1));bx(x1,x1+3.4,y-h*1.1,y,z,z+3,-.04,0)}for(let i=0;i<n;i++){const x=lp(x0+.5,x1-3.5,i/(n-1));bx(x,x+3,y-h*1.1,y,z0-3.4,z0,.02,0)}boite(c,P,x0-3.6,x1+3.6,y,y+h*.62,z0-3.6,z1,S,[vF+.12,vD+.096,vF+.38,vF+.12,-1],s)};
   /* ---------- la porte, creusée ---------- */if(o.porte!==0){const g=1+gr/62,p=(X,Y,Z)=>P(X*g,Y*g,gz+Z),SS=(L,z)=>L.map(([x,y])=>p(x,y,z));for(const [w,h,z,t] of [[24.5,64,-.2,vF-.26],[23,62,-3,vF+.18],[18.5,56,-1.5,vF-.08]]){const Q=SS(arc(0,0,w,h,10),z);poly(c,Q,S(t));if(t>vF)trace(c,Q.slice(0,14),S(.92,.85),s*1.1)}
     /* claveaux */for(let i=1;i<10;i++){const A=arc(0,0,23,62,10),B=arc(0,0,18.5,56,10),j=1+i*2;if(j<A.length)trace(c,[p(...A[j],-3),p(...B[j],-3)],S(vF-.22,.8),s*.7)}
     porte=creux(c,p,arc(0,0,16.5,52,10),11,0,(c,B)=>{c.fillStyle=css(ramp(R.corne,.16));c.fill(B);c.save();c.clip(B);for(let i=-4;i<5;i++){const x=i*4;poly(c,[p(x+.3,0,11),p(x+.3,54,11),p(x+3.6,54,11),p(x+3.6,0,11)],css(ramp(R.corne,.2+.06*((i*i)%3))));trace(c,[p(x+.4,0,11),p(x+.4,54,11)],css(ramp(R.corne,.42),.6),s*.5)}for(const Y of [9,24,38]){boite(c,(X,Y_,Z)=>p(X,Y_,Z),-17,17,Y,Y+3,10,11,(v,a)=>css(ramp(R.fer,v),a),[.42,.2,.6],s*.5);for(let i=-3;i<4;i++){const q=p(i*4.6+1,Y+1.5,10);c.fillStyle=css(ramp(R.fer,.8));c.fillRect(q[0]-s*.5,q[1]-s*.5,s,s)}}
@@ -90,7 +91,7 @@ function tour6(c,o){let porte=null;const petits=[],V=vue({a:.46,...o}),{P,s}=V,R
       (nx,ny)=>[S(vF+.1-.24*Math.abs(ny)),S(vF-.2),S(vF-.24)]);
     /* seuil */boite(c,(X,Y,Z)=>p(X,Y,Z),-20,20,0,2,-7,0,S,[vF+.06,vD,vF+.34],s*.8)}
   cor(-gx,gx,gz,32,HG-3,6,17,9);
-  /* ---------- le fût ---------- */const a=33;/* la tourelle d'escalier sort de l'angle du fond */
+  /* ---------- le fût ---------- */const a=33,b=a+2,m=b+6;sous(m+1,272.6,-m-1,m+1,R.toit);sous(b+3.6,268,-b-3.6,b,R.pierre);sous(a+4.6,199,-a-4.6,a+1,R.pierre);/* la tourelle d'escalier sort de l'angle du fond */
   mur(-a,a,HG-2,200,-a,a,3,{ap:22,pi:26});
   /* l'ombre que le fût pose sur la terrasse et le corps de garde pose au pied */
   const fente=(p,x,y,v)=>petits.push(creux(c,p,arc(x,y,2.6,18,5),6,0,(c,B)=>{c.fillStyle=U(.34+.34*k);c.fill(B)},()=>[S(v-.12),mel(R.pierre,R.lum,v+.1,.5+.3*k,.45),U(.6,.7)]));const pF=(X,Y,Z)=>P(X,Y,-a+Z),pD=(X,Y,Z)=>P(a-Z,Y,X);
@@ -101,15 +102,14 @@ function tour6(c,o){let porte=null;const petits=[],V=vue({a:.46,...o}),{P,s}=V,R
   {const y=HG+.8;for(let z=26;z>gz+6;z-=13)bx(gx-3,gx+3.4,y,y+10,z-6.5,z,.04);for(let i=0;i<9;i++){const x=lp(-gx-3,gx-4.6,i/8);bx(x,x+8,y,y+10,gz-3.4,gz+2.6,.1)}}
   /* tourelle d'angle, à gauche : prise dans le coin du corps de garde */tourelle6(c,V,-gx-1,gz+8,13,HG+34,{R,v:vF-.16,cote:J,seed:37,k,fen:[[HG*.8,-.25]]});
   tourelle6(c,V,a+3,a-1,12,HG+92,{R,v:vD+.02,cote:J,seed:31,k,fen:[[HG+34,.1]]});
-  /* ---------- la chambre de la cloche ---------- */cor(-a-1,a+1,-a-1,a+1,199,6.5,11,9);const b=a+2;mur(-b,b,203,271,-b,b,21,{ap:14,pi:1,hh:7,sw:12});
+  /* ---------- la chambre de la cloche ---------- */cor(-a-1,a+1,-a-1,a+1,199,6.5,11,9);mur(-b,b,203,271,-b,b,21,{ap:14,pi:1,hh:7,sw:12});
   const B=[],pf=(X,Y,Z)=>P(X,Y,-b+Z),pd=(X,Y,Z)=>P(b-Z,Y,X),bo={R:R.pierre,L:R.lum,k,ep:7};for(const [z,w,h] of [[17,6.2,38],[-17,6.2,38]])B.push(baie(c,pd,z,207,w,h,{...bo,v:vD,lampe:[lp(z,0,.6),232]}));
   for(const [x,w,h] of CH)B.push(baie(c,pf,x,207,w,h,{...bo,v:vF,lampe:[x*.5-9*Math.tan(V.o.a),232],dans:(c,p)=>{if(x===0&&!o.vide){/* la grande lanterne, au fond de la pièce */const q=(X,Y)=>p(X-22*Math.tan(V.o.a),Y,22);poly(c,[q(-4,240),q(4,240),q(3,226),q(-3,226)],U(1,.55+.4*k));trace(c,[q(0,262),q(0,244)],css(ramp(R.fer,.05)),s*.9);poly(c,[q(-5.6,240),q(0,247),q(5.6,240)],css(ramp(R.fer,.08)));poly(c,[q(-4.6,226),q(4.6,226),q(3.6,223),q(-3.6,223)],css(ramp(R.fer,.08)))}if(o.dans)o.dans(c,p,x)}}));
   cor(-b,b,-b,b,268,6,12,10);
-  /* ---------- le toit : quatre pans d'ardoises, évasés au bas ---------- */{const m=b+6,y0=275,H=80,q=v=>{const u=v/H;return m*(1-u)*(1-.16*Math.sin(Math.PI*u))+.6},pan=(S_,v,sd)=>nappe(c,S_,m*2,H,{R:R.toit,hh:6.4,sw:8,j:.45,ecaille:1,bruit:.13,seed:sd,ton:(u,y)=>v+.12*y/H-.1*cl(1-y/8)});
-    /* le dessous de l'avant-toit */poly(c,[[-m,-m],[m,-m],[m,m],[b,b],[b,-b],[-b,-b]].map(([x,z])=>P(x,y0-1,z)),css(ramp(R.toit,.05)));
+  /* ---------- le toit : quatre pans d'ardoises, évasés au bas ---------- */{const y0=275,H=80,q=v=>{const u=v/H;return m*(1-u)*(1-.16*Math.sin(Math.PI*u))+.6},pan=(S_,v,sd)=>nappe(c,S_,m*2,H,{R:R.toit,hh:6.4,sw:8,j:.45,ecaille:1,bruit:.13,seed:sd,ton:(u,y)=>v+.12*y/H-.1*cl(1-y/8)});
     pan((u,v)=>P(q(v),y0+v,lp(-q(v),q(v),u/m/2)),J<0?.14:.42,43);pan((u,v)=>P(lp(-q(v),q(v),u/m/2),y0+v,-q(v)),J<0?.44:.24,41);
     for(const [e,g,v,w] of [[-1,-1,J<0?1:.5,1.5],[1,-1,.8,1.2],[1,1,J<0?.4:1,1.2]]){const L=[];for(let i=0;i<=8;i++)L.push(P(e*q(H*i/8),y0+H*i/8,g*q(H*i/8)));trace(c,L,css(ramp(R.toit,v),.85),w*s)}
-    boite(c,P,-m-1,m+1,y0-2.4,y0+.6,-m-1,m+1,(v,a)=>css(ramp(R.toit,v),a),[J<0?.34:.16,J<0?.12:.34,.5],s*.8);
+    boite(c,P,-m-1,m+1,y0-2.4,y0+.6,-m-1,m+1,(v,a)=>css(ramp(R.toit,v),a),[J<0?.34:.16,J<0?.12:.34,.5,null,-1],s*.8);
     /* lucarnes : joue, façade, petit toit, creux éclairé */for(const [x,y] of [[-14,16],[13,16]]){const z=-q(y),z1=-q(y+17),Y=y0+y,t=(L,v)=>poly(c,L.map(p=>P(...p)),css(ramp(R.toit,v)));t([[x+6,Y,z-3],[x+6,Y+11,z-3],[x+6,Y+11,z1+3]],.12);t([[x-6,Y-1,z-3],[x-6,Y+11,z-3],[x,Y+19,z-3],[x+6,Y+11,z-3],[x+6,Y-1,z-3]],J<0?.5:.3);creux(c,(X,Y_,Z)=>P(X,Y_,z-3+Z),arc(x,Y+1,3,12,4),4,0,(c,B)=>{c.fillStyle=U(.34+.4*k);c.fill(B)},()=>[css(ramp(R.toit,.2)),U(.5,.8)]);t([[x-8,Y+9,z-5],[x,Y+20.5,z-5],[x,Y+20.5,z1+8],[x-8,Y+9,z1]],J<0?.72:.4);t([[x+8,Y+9,z-5],[x,Y+20.5,z-5],[x,Y+20.5,z1+8],[x+8,Y+9,z1]],J<0?.24:.6);trace(c,[P(x-8,Y+9,z-5),P(x,Y+20.5,z-5),P(x+8,Y+9,z-5)],css(ramp(R.toit,.95),.8),s*.8)}
     /* épi de fer */const e=P(0,y0+H-2,0);trace(c,[e,[e[0],e[1]-24*s]],css(ramp(R.fer,.16)),2.4*s);trace(c,[[e[0]-.6*s,e[1]],[e[0]-.6*s,e[1]-24*s]],css(ramp(R.fer,.75)),.8*s);poly(c,[[e[0]-5*s,e[1]-13*s],[e[0],e[1]-17*s],[e[0]+5*s,e[1]-13*s],[e[0],e[1]-9*s]],css(ramp(R.fer,.6)));poly(c,[[e[0],e[1]-17*s],[e[0]+5*s,e[1]-13*s],[e[0],e[1]-9*s]],css(ramp(R.fer,.24)))}
   return{V,B,petits,porte,centre:P(0,232,0)}}

@@ -20,3 +20,6 @@ Coût par image : comme avant (déchirure cuite en deux calques).
 - Tant qu'aucun dôme n'est levé, un jet craché arrive sur sa poitrine (`cogne`) ; il ne se courbe que sur la vitre.
 - Temps, gestes et dégâts inchangés.
 - L'explosion des contres (`deflagre`, `boule6`) et les coups de lanterne du Doyen (`explose`) suivent la même recette : voiles du sombre au clair, langues qui en sortent, grains. Plus de pétales plats. Mêmes temps, même taille.
+
+## Toit de la tour VI (Kevin, 26 déc.)
+Le dessous du toit et des corniches était peint après le mur : il mangeait le haut de la chambre de la cloche. Dans `tour6` (`shared/js/33-bati.js`), `sous()` le peint avant le mur : il ne reste que le débord, et les corbeaux se voient. Vaut pour l'intro, le combat et la fin, au C5 et au C6.
