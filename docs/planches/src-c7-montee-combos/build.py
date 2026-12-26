@@ -75,20 +75,15 @@ if N>1:
     js=un(js,"P=SO!=null?G.sor(SO):G.p(g==null?-9:g)","P=SO!=null?G.sor(SO):GS.P&&k===SALLE&&k?GS.P:G.p(g==null?-9:g)")
     # le détail coloré suit la pose : q[4], s'il est donné, le règle seul
     js=un(js,"const D=I.det.map(q=>[q[0],q[1],q[2],(.34+.66*arme)*","const D=I.det.map(q=>[q[0],q[1],q[2],(q[5]!=null?1:.34+.66*arme)*")
-if N<6:
-    # sa fin (fin1.js, finN.js) : il vit encore après le choc, puis il se défait à sa façon (GS.chute)
-    js=un(js,"GS.P=S.corps&&m&&s>=0?","GS.P=(q=>cs>0&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?");js=un(js,"Math.min(s,Q.choc-p.t):s,m):null,gF=","Math.min(s,Q.choc-p.t):s,m):null),gF=")
-    js=un(js,"if(q&&actif)S.derr(","if(cs>0&&q)GS.apres(c,cs,R,q,a);if(q&&actif&&R&&R.I)S.derr(");js=un(js,"if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);","if(SA[k]&&cs>=0){VI.choc(c,frappe(k),cs,1);GS.avant(c,cs,{gx})}");js=un(js,"Math.exp(-cs*8)*Math.sin(cs*60)*4:0)","Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(cs>0?GS.sec(cs):0)");js=un(js,"if(q&&actif)S.dev(","if(q&&actif&&R&&R.I)S.dev(")
-    js=un(js,"if(gar&&cs>0)monteeL(c,k,cs,a);","if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);")
-    js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:")
-    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
-    js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>1?GS.vent(cs):{})}:{})")
-    # au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
-    js=un(js,"const D=I.det.map(q=>","const VR=GS.P&&k===SALLE&&GS.P.vrai||0;if(VR>.02&&!I.det.length)I.det=[[0,-200,0,GS.TEINTE,0,1]];const D=(VR>.02?I.det.concat([[0,-190,560,GS.TEINTE,VR,0]]):I.det).map(q=>")
-if N==6:
-    # sa chute à lui après le contre (chutes.js, geantN.js), aux temps de la casse commune
-    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
-    js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?cs:null,de:")
+# sa fin (fin1.js, finN.js) : il vit encore après le choc, puis il se défait à sa façon (GS.chute)
+js=un(js,"GS.P=S.corps&&m&&s>=0?","GS.P=(q=>cs>0&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?");js=un(js,"Math.min(s,Q.choc-p.t):s,m):null,gF=","Math.min(s,Q.choc-p.t):s,m):null),gF=")
+js=un(js,"if(q&&actif)S.derr(","if(cs>0&&q)GS.apres(c,cs,R,q,a);if(q&&actif&&R&&R.I)S.derr(");js=un(js,"if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);","if(SA[k]&&cs>=0){VI.choc(c,frappe(k),cs,1);GS.avant(c,cs,{gx})}");js=un(js,"Math.exp(-cs*8)*Math.sin(cs*60)*4:0)","Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(cs>0?GS.sec(cs):0)");js=un(js,"if(q&&actif)S.dev(","if(q&&actif&&R&&R.I)S.dev(")
+js=un(js,"if(gar&&cs>0)monteeL(c,k,cs,a);","if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);")
+js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:")
+js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
+js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>1?GS.vent(cs):{})}:{})")
+# au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
+js=un(js,"const D=I.det.map(q=>","const VR=GS.P&&k===SALLE&&GS.P.vrai||0;if(VR>.02&&!I.det.length)I.det=[[0,-200,0,GS.TEINTE,0,1]];const D=(VR>.02?I.det.concat([[0,-190,560,GS.TEINTE,VR,0]]):I.det).map(q=>")
 if N>1:
     # notre esprit : un geste par salle, le choc au même instant (DC). Hache : il bondit et l'abat en retombant ; faux : du ras des dalles vers le haut ; lame : de haut en bas, jusqu'au sol
     def cles(k,debut,neuf):
@@ -173,7 +168,7 @@ if N==6:
     F6N="const J6=(()=>{const {poly,cale,TAU,cl,ez,lp,T,brise,lueur}=K6,PI=Math.PI,H2=F6.H2,S01=(t,a,d)=>cl((t-a)/d),ORL='255,196,104';\n"+'\n'.join([bout(vi,'const GO=','const ORL'),bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const repere=','const POUSSE='),un(bout(pu,'const jetFeu=','/* flammèches laissées'),"LB.fx.etoile(c,F[0],F[1],(17+24*q)*k*(1+.4*pr),7,t*6,'#fffaf0',.36)",''),bout(mo,'const puls=','\n'),bout(mo,'const filet=','\n'),bout(vi,'const entre=','\n'),bout(p3,'const ECLATS_O=','const PUCE_O=')+bout(p3,'const PUCE_O=',',PUCE_F=')+';'])+"\nreturn{H2,masse,bandeC,jetFeu,tient,entre,choc6,buteV,largeV,choqueV,PUCE_O,lueur}})();\n"
     PIECES+=F6N
 JEU=F6
-i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+(['chutes.js','fin1.js'] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js']+([] if N==6 else ['fins.js',f'fin{N}.js']))+['suite6.js'])+'\n'+js[i:]
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+(['chutes.js','fin1.js'] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js']+(['fin6.js'] if N==6 else ['fins.js',f'fin{N}.js']))+['suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(...SO7[SALLE].map((_,v)=>planCombo(SALLE,v)))}"+js[j:]
 import base64
