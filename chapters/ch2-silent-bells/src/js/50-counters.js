@@ -86,7 +86,7 @@ function draw(){
   if(S.cine&&ph===1&&S.cine.k==='out'){const c=AM.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // la défaite de l'Ancien (86-cine-ancien-mort.js)
   if(S.cine&&ph===3&&S.cine.k==='in'){const c=DA3().cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // l'entrée du Phare (86-cine-phare-entree.js)
   if(S.cine&&ph===3&&S.cine.k==='p2'){const c=DA4().NAI.cam(gt-S.cine.t0);ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y)}   // le passage à la Sans-Fond (86-cine-fond-naissance.js)
-  if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
+  if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}const bords=LB.ailes.bords(ctx);   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
   [bg1,RAGE.salle,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
   {const L=RIP.lieu();if(L&&L.sol)L.sol(ctx,RIP.u)}RIP.reste(ctx);if(F_&&!(S.cine&&F_.milieu&&S.cine.k==='p2'))F_.fond(ctx,RIP.u);RIP.verriere(ctx);cineNuit();
@@ -119,7 +119,7 @@ function draw(){
   ctx.restore();
   DYN.braises();
   drawHelp();
-  ctx.globalAlpha=1;ctx.restore();ctx.restore();
+  ctx.globalAlpha=1;ctx.restore();ctx.restore();bords();
   // vignette & hurt flash
   const vg=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   if(S.cine)cineOverlay();

@@ -636,7 +636,7 @@ function render(){
   ctx.save();
   if(G.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*G.shake,rand(-1,1)*G.shake);
   DYN.cam(G,1);
-  const rp=RIP.p1(),sc=rp&&RIP.scenes[rp.k],trou=(G.restes||[]).includes('levier')||rp&&rp.k==='levier'&&rp.u>=RIP_T.levier.bascule;if(sc)sc.cam(ctx,rp.u);   /* contre de la rage : 29-contres-pont.js */
+  const rp=RIP.p1(),sc=rp&&RIP.scenes[rp.k],trou=(G.restes||[]).includes('levier')||rp&&rp.k==='levier'&&rp.u>=RIP_T.levier.bascule;if(sc)sc.cam(ctx,rp.u);const bords=LB.ailes.bords(ctx);   /* contre de la rage : 29-contres-pont.js */
   ctx.drawImage(pFar(),0,0,W,H);
   BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);
   drawEmbers(0,70,1);
@@ -645,7 +645,7 @@ function render(){
   RIP.fond(ctx);if(sc)sc.sous(ctx,rp.u);if(!trou)VIVANT.sol(1);MARQUES.rougit(ctx);drawBoss();if(!sc)VIVANT.apres(1);if(!trou)MARQUES.chocPont();RIP.devant(ctx,0);if(sc)sc.sur(ctx,rp.u);drawPlayer();drawFlame();drawJets();drawRock();drawBarrier();SRT.orbe();drawHints();drawFx();drawPfx();
   drawEmbers(0,18,.9);
   DYN.braises();
-  ctx.restore();
+  ctx.restore();bords();
   ctx.drawImage(pVig(),0,0,W,H);
   fxBlesse(G.hurt);   /* l'éclair d'impact est la nuit qui se referme (fxNuit, sous les personnages) */
 }
