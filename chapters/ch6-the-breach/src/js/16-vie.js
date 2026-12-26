@@ -5,8 +5,8 @@
    2. en mouvement, rien ne part ni ne s'arrête d'un bloc : la tête, les poignets, la robe et la cape traînent derrière le geste, puis le rattrapent.
    f : pose à l'instant t ; A, B : la pose 0,09 et 0,18 s plus tôt. */
 const VIE={pas:.09,/* le corps entier est agité sous ces vitesses, calme en dessous (unités par seconde) */calme:[90,460]};
-/* un spasme bref, à intervalles irréguliers : ce qui l'habite tire dessus */
-const spasme=(t,per,g)=>{const n=Math.floor(t/per),d=t-n*per-per*.55*H2(n,g);return d<0||d>.7||H2(n,g+1)<.25?0:Math.exp(-d*7)*Math.sin(d*34)};
+/* un spasme bref, à intervalles irréguliers : ce qui l'habite tire dessus. Jamais dans une scène (VIE.cine), où il passe pour un tic */
+const spasme=(t,per,g)=>{if(VIE.cine)return 0;const n=Math.floor(t/per),d=t-n*per-per*.55*H2(n,g);return d<0||d>.7||H2(n,g+1)<.25?0:Math.exp(-d*7)*Math.sin(d*34)};
 /* un geste lent, à intervalles irréguliers : 0, monte, tient, redescend */
 const lent=(t,per,g,l)=>{const n=Math.floor(t/per),d=t-n*per-(per-l)*H2(n,g);return d<0||d>l?0:S(d,0,l*.35)*(1-S(d,l*.6,l))};
 const borne=(v,m)=>m*Math.tanh(v/m);

@@ -65,9 +65,10 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||'etole',el=o.el||flo
   for(const s of [-1,1])for(let i=0;i<4;i++){const a=T0+.1+i*.3;if(a>T1)break;CD.bouffee(c,HX+s*(R+26),HY+8,t-a,70,34,181+i*2+s,{vx:s<0?-150:-10,dur:.6,n:9,g:10})}c.restore()}
 /* la boule du tenir puis relâcher, née au point du choc, sur le dôme ; o = {tc, tp, tr, C, R, mat, puce} */
 const BOULE_C=[HX+Math.cos(-.6)*162,HY+Math.sin(-.6)*162];
-const boit6=(c,t,o)=>{if(t<o.tc+.12||t>=o.tr)return;const q=.2+.8*ez(S01(t,o.tc+.15,o.tp-o.tc-.15)),pl=t>=o.tp,B=[o.C[0]+(pl?Math.sin(t*70)*2:0),o.C[1]+(pl?Math.cos(t*83)*1.6:0)],r=o.R*q*S01(t,o.tc+.12,.15);if(r<1)return;VO.noyau(c,o.mat,B[0],B[1],r,{seed:21,time:t});const n=Math.round(16*q);for(let i=0;i<n;i++){const b=i*2.4+t*5.2;o.puce(c,B[0]+Math.cos(b)*r*.86,B[1]+Math.sin(b)*r*.68,b+PI/2,.45)}VO.noyauDessus(c,o.mat,B[0],B[1],r,pl?S01(t,o.tp,.3):0,21)};
+/* p : le plan. Garde brisée (p.perdu), la boule ne se forme pas ; tenu, mais sans contre au bout, elle se referme sur elle-même */
+const boit6=(c,t,o,p)=>{const fd=t>=o.tr?1-S01(t,o.tr,.28):1;if(t<o.tc+.12||p.perdu||fd<=0||t>=o.tr&&(p.contre||!p.K0))return;const q=.2+.8*ez(S01(t,o.tc+.15,o.tp-o.tc-.15)),pl=t>=o.tp,B=[o.C[0]+(pl?Math.sin(t*70)*2:0),o.C[1]+(pl?Math.cos(t*83)*1.6:0)],r=o.R*q*fd*S01(t,o.tc+.12,.15);if(r<1)return;VO.noyau(c,o.mat,B[0],B[1],r,{seed:21,time:t});const n=Math.round(16*q);for(let i=0;i<n;i++){const b=i*2.4+t*5.2;o.puce(c,B[0]+Math.cos(b)*r*.86,B[1]+Math.sin(b)*r*.68,b+PI/2,.45)}VO.noyauDessus(c,o.mat,B[0],B[1],r,pl?S01(t,o.tp,.3):0,21)};
 /* un sort craché, entier : mil et dev à brancher dans le plan ; src(X) d'où il sort */
-const crache=o=>{const J=JET(o);return{mil(c,t,X){J.dos(c,t)},dev(c,t,X){J.jet(c,t,o.src(X));J.dev(c,t);boit6(c,t,o)}}};
+const crache=o=>{const J=JET(o);return{mil(c,t,X){J.dos(c,t)},dev(c,t,X){J.jet(c,t,o.src(X));J.dev(c,t);boit6(c,t,o,X.p)}}};
 /* l'éboulement : des pierres roulent dans la masse, par-dessus le dôme, et restent en tas de part et d'autre. blocs(c, i, x, y, angle, taille) */
 const eboule=(c,t,S,T0,T1,dev,o)=>{const K=o.k||1,R=DOM.r,N=o.n||34;for(let i=0;i<N;i++){const av=i%3!==0;if(av!==dev)continue;const a=T0-.28+(T1-T0-.05)*(i+.6*H2(i,201))/N,d=(t-a)/(.95+.35*H2(i,202));if(d<=0)continue;const s=(.34+.5*H2(i,203))*(av?1:.72)*K,e=(16+62*H2(i,204))*K+24*s,cote=H2(i,205)<.3?1:-1,A0=-.75-.5*H2(i,206),p0=[S[0]+(H2(i,207)-.5)*150,S[1]+(H2(i,208)-.5)*130];let x,y,an=(t-a)*(4+4*H2(i,209))*-cote+i;
    if(d<.32){const u=d/.32,q=surD(A0,R+e*.6);x=lp(p0[0],q[0],u);y=lp(p0[1],q[1],u*u)-26*Math.sin(PI*u)}

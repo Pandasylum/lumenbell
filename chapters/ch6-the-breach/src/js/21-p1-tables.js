@@ -22,5 +22,6 @@ const P1T={
   sorts:{encensoir:{poids:'vif'},cle:{poids:'moyen'},etole:{poids:'moyen',tient:1},flammes:{poids:'lourd',tient:1,seul:1},flamme:{poids:'lourd',seul:1},silence:{poids:'moyen'},mesure:{poids:'moyen',dur:1,apres:1}},
   premier:'encensoir',
   combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
-  rages:['rage1','rage2'],fin:'ultime'};
+  rages:['rage1','rage2'],fin:'ultime',facile:['rage1'],
+  restes:(et,id,i,bl)=>[...(bl>0?PLANS.un('porte',C6.restes.porte):[]),...(bl>1?PLANS.un('gardiens',C6.restes.gardiens):[])]};
 TABLES[1]=P1T;S=Object.assign(neuf('normal',1),{mode:'menu'});

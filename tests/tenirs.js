@@ -47,11 +47,11 @@ const LIEN={
     pas(){const T=J().T;if(T&&T!==av&&T.fin!=null){av=T;moment()}gt+=1/60;avance(1/60)},
     coups(){const T=J().T;if(!T)return[];const nom=q=>T.g!=='sort'?T.ids[0]:q.vortex?'rassemblee':'vague';return T.L.map(q=>({q,k:q.k==='tenir'?nom(q):q.k,g:q.k==='rien'?'rien':q.vortex?'lacher':q.k==='tenir'?'tenir':'tap',s:q.a,e:q.b,fini:!!q.res}))},
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
-  /* C6 : seule la phase I est codée (S.f) ; II et III sont encore les blocs gris du modèle (S.serie). Marteler : la page martèle elle-même, il n'y a rien à tenir */
-  ch6:`(()=>{${MUET}LB.scene.joue=()=>false;let mp=0;const saut=()=>{const F=S.f,p=F.p,u=gt-F.t0;return p.bond&&u<p.bond[1]?Math.max(u,p.bond[0])-p.bond[1]:0};return{
-    neuf(ph,dk){commence(dk,true);if(ph>1)entre(ph);combat()},
+  /* C6 : les phases I et II sont codées (S.f ; 2.2 : armure ouverte) ; la III est encore les blocs gris du modèle (S.serie). Marteler : la page martèle elle-même, il n'y a rien à tenir */
+  ch6:`(()=>{${MUET}LB.scene.joue=()=>false;let mp=0;const saut=v=>{const F=S.f,p=F.p,u=gt-F.t0;let d=0;for(let i=0;i<(p.bond||[]).length;i+=2)if(u<p.bond[i+1]&&v>p.bond[i])d+=Math.max(u,p.bond[i])-p.bond[i+1];return d};return{
+    neuf(ph,dk){commence(dk,true);if(ph>1)entre(Math.floor(ph));if(ph%1)partie(1);combat()},
     pas(){gt+=1/60;if(S.f)avanceC(1/60);else GRIS.avance(1/60);const F=S.f,m=F&&F.G&&!F.k&&F.G.find(g=>!g.res&&g.k!=='rien');if(m&&m.k==='mart'&&gt-F.t0>=m.from&&gt-mp>.15&&S.mode==='play'){mp=gt;appuie();relache()}},
-    coups:()=>S.f?(S.f.k||!S.f.G?[]:S.f.G.filter(g=>g.k!=='mart').map(g=>({q:g,k:g.k==='tenir'?S.f.id:g.k,g:{tenir:g.rel?'lacher':'tenir',tap:'tap',saut:'tap'}[g.k]||'rien',s:saut()+S.f.t0+(g.a!=null?g.a:g.t!=null?g.t:g.from),e:saut()+S.f.t0+(g.t!=null?g.t:g.from),fini:!!g.res})))
+    coups:()=>S.f?(S.f.k||!S.f.G?[]:S.f.G.filter(g=>g.k!=='mart').map(g=>[g,saut(g.t!=null?g.t:g.from)+S.f.t0]).map(([g,t0])=>({q:g,k:g.k==='tenir'?S.f.id:g.k,g:{tenir:g.rel?'lacher':'tenir',tap:'tap',saut:'tap'}[g.k]||'rien',s:t0+(g.a!=null?g.a:g.t!=null?g.t:g.from),e:t0+(g.t!=null?g.t:g.from),fini:!!g.res})))
       :S.serie?S.serie.coups.map(x=>({q:x,k:x.g==='tap'?'coup':'rang '+S.serie.coups.indexOf(x),g:{hold:'tenir',rel:'lacher'}[x.g]||'tap',s:x.ti,e:x.b||x.ti,fini:!!x.res})):[],
     bas:()=>appuie(),haut:()=>relache(),brise:()=>S.dome.brise,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   modele:`(()=>{${MUET}LB.scene.joue=()=>false;return{
@@ -67,7 +67,7 @@ const CHAPITRES={
   ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
   ch5:{phases:[1],tenirs:{1:{vague:d,rassemblee:d,rage1:d,rage2:d,ultime:d}}},   // phases II et III : blocs gris, à déclarer avec elles
-  ch6:{phases:[1,2,3],tenirs:{1:{etole:a,flammes:a,rage1:d},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}},   // phase I : l'étole et le cercle de flammes tournent autour du dôme ; II et III : modèle, à remplacer
+  ch6:{phases:[1,2,2.2,3],tenirs:{1:{etole:a,flammes:a,rage1:d},2:{traverse:a,couture:a,rappel:a,rage1B:a},2.2:{rage2:d,rage2B:a},3:{'rang 0':a,'rang 2':a}}},   // phase I : l'étole et le cercle de flammes tournent autour du dôme ; phase II : la cape, les fils, la chaîne et l'étreinte l'entourent, le rempart lui passe dessus ; III : modèle, à remplacer
   modele:{phases:[1,2,3],tenirs:{1:{},2:{'rang 1':d},3:{'rang 0':a,'rang 2':a}}}
 };
 /* ---------- ce qui est attendu d'un tenir, façon par façon ---------- */
