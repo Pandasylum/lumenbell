@@ -12,7 +12,7 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 | Un ennemi marche sur lui, une petite boule se forme (C3) | **Tenir, puis relâcher** au contact | il est repoussé |
 | Ça arrive au ras du sol | **Sauter** : un appui ; mur ou grosse boule (C4 phase I), tenir puis relâcher, sans vortex | il passe par-dessus |
 | Un reflet, un leurre, un souvenir | **Ne rien faire** | il s'efface |
-| Ça pousse longtemps vers lui, rayon ou souffle (C6 seulement) | **Marteler**, jamais pour ce qui entoure | raté : le bouclier se brise |
+| Ça pousse longtemps vers lui, rayon ou souffle (C6 seulement) | **Marteler**, jamais pour ce qui entoure | il bute devant le bouclier ; un appui le repousse d'un coup, il revient cran par cran (`LB.marteler`) ; raté : le bouclier se fend, puis se brise comme le dôme |
 | Un point faible s'ouvre (C5, C6) | **Un appui** frappe | le boss est touché |
 
 - Le geste se devine à l'image avant de se faire, même quand il change à l'intérieur d'un sort. Un même signe ne demande jamais deux gestes.
