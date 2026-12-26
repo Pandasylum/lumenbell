@@ -111,8 +111,7 @@ const fermoir=()=>DZ.cale(200,180,100,24,c=>{const R=43,Y=56,arc=(a0,a1)=>{for(c
   pr(Z,x=>{const [X,V]=polar(.12,R+.5);x.translate(X,V);x.rotate(.46);x.scale(1.75,1.75);x.fillStyle=K;/* paume, talon, quatre doigts écartés, pouce */x.beginPath();x.moveTo(-3.6,-1.6);x.quadraticCurveTo(0,-3,3.4,-1.5);x.quadraticCurveTo(4,2,2.6,5);x.quadraticCurveTo(0,6.2,-2.6,4.8);x.quadraticCurveTo(-4.2,2,-3.6,-1.6);x.fill();
     for(let k=0;k<4;k++){const a=(k-1.5)*.17,l=[4.4,5.4,5.1,3.9][k];x.save();x.translate(-2.9+k*1.95,-2.7+Math.abs(k-1.4)*.35);x.rotate(a);x.beginPath();x.ellipse(0,-l*.28,.86,l*.27,0,0,TAU);x.ellipse(0,-l*.82,.8,l*.23,0,0,TAU);x.fill();x.restore()}x.save();x.translate(4.6,.6);x.rotate(.85);x.beginPath();x.ellipse(0,-1.4,.98,2.7,0,0,TAU);x.fill();x.restore()},[[47,50,18,34]],.8);
   /* le bord du fer reprend sa lumière par-dessus */const re=(q,a0,a1)=>dans(q,()=>{c.strokeStyle=T('fer',1,.6);c.lineWidth=1.8;c.beginPath();c.arc(0,Y,R+15.6,a0,a1);c.stroke()});re(G,PI*.62,PI*1.2);re(Z,-.1,.5)},3);
-function avant(c){/* avant-plan : pilier rompu à gauche, maillons géants à droite, à contre-jour */
-  D.masse(c,[[-AI,0],[-120,0],[-112,140],[-124,300],[-104,D.bas()],[-AI,D.bas()]],.0);brise(c,[[-120,0],[-112,140],[-124,300],[-104,540]],T('pierre',.4,.8),2);
+function avant(c){/* avant-plan : cendre et pierre à gauche, maillons géants à droite, à contre-jour */
   D.talus(c,-AI-60,150,46,61);D.bloc(c,-34,530,90,44,.1,-.06);D.talus(c,770,W+AI+80,46,62);for(let i=0;i<8;i++){const x=842+i*34,y=520-Math.sin(i*1.1)*9;K5.ombre(c,x+3,y+15,30,7,.5);K5.tore(c,x,y,24,i%2?6:13,11,.27,{ro:i%2?.12:-.16,seed:i+31,nr:7})}depot(c,830,1100,546,18,63,.36)}
 /* ---- après l'ultime : la salle a brûlé, et cela reste ---- (Kevin, 24 déc. 2026 : « quand l'ultime fait une énorme animation qui peut détruire le décor, le marquer visuellement »)
    Mur noirci en langues, là où le feu a léché ; dalles et dune calcinées, fendues ; tabouret brûlé. o.feu : 0 à 1 */
