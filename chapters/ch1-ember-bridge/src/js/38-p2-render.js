@@ -310,8 +310,7 @@ function heroPose(){
   }else if(p.s==='hurt'){
     const u=Math.min(1,p.t/p.rd);x-=34*(1-u);rot=-.35*(1-u);
   }else if(p.s==='down'){
-    /* défaite : le Veilleur s'effondre du bloc sur le rebord (DG.drop plus bas) */
-    x-=Math.min(p.t,.8)*40;y+=Math.min(DG.drop,p.t*140);rot=-Math.min(1.45,p.t*5);
+    /* défaite : le choc le recule, il s'effondre sur son bloc */x-=22*eo(Math.min(1,p.t/.4))
   }
   return{x,y,rot,sa,glow};
 }
@@ -326,10 +325,11 @@ function drawHero2(){
   const h=heroPose(),t=Q.time,p=Q.pl,c=Q.cn;
   /* le Veilleur commun (LB.drawWatcher), corps réduit pendant la chute dans le puits ; la phase donne sa géométrie */
   const c2=Q.cn,hitk=c2?qBeamAl(c2):0;
-  const sk=qSideK(),pose=c?'counter':sk>0?'dodgeSide':p.s==='hurt'?'hurt':p.s==='down'?'fall':'idle';
+  const sk=qSideK(),pose=c?'counter':sk>0?'dodgeSide':p.s==='hurt'?'hurt':p.s==='down'?'chute':'idle';
   const opt={k:sk,recul:-DG.side.dx-44*Math.sin(DG.side.rot),dx:0,dy:0,rot:h.rot,rot2:0,sx:1,sy:1,breath:!c,body:{dy:44,s:.8},aura:h.glow,
     glow:Math.max(.35,h.glow,hitk),lanternCol:LB.watcherLanternCol(Q.pl,h.glow>0||hitk>0)};
   /* bâton planté au repos (garde commune) ; pointé vers la cible pendant un contre */
+  if(pose==='chute')opt.bord=-39;   /* bord du bloc : la cape pend au-delà */
   if(c){Object.assign(opt,{hand:WH,sa:h.sa,L:80});SRT.corps(opt)}
   else if(!sk&&pose==='idle'){const u=DEPART.k(2),W=LB.WATCHER_REST,B=opt.body,C=([x,y])=>[x*B.s,y*B.s+B.dy];if(u)DEPART.main(opt,2,u,C(W.hand),C(W.staff[1]))}   /* fin de phase : jusqu'à la première image de la scène */
   /* image rémanente du pas de côté, vers sa place de départ, comme au Chapitre II */

@@ -369,7 +369,7 @@ function drawPlayer(){
   const dashing=p.s==='dash'||p.s==='stab'||p.s==='back',low=p.s==='down'||p.s==='hurt';
   /* garde commune (LB.WATCHER_REST) : géométrie de la pose partagée « block » (garde levée, r = levée) ; les poses de lumière portent la leur */
   const Q=LB.WATCHER_POSES.block(r),hand=Q.hand,sb=Q.staff[0],st=Q.staff[1];
-  const pose=mvn||(up?(p.s==='act'?'block':'cast'):dashing?(p.s==='back'?'idle':'cast'):low?(p.s==='down'?'down':'hurt'):'idle');
+  const pose=mvn||(up?(p.s==='act'?'block':'cast'):dashing?(p.s==='back'?'idle':'cast'):low?(p.s==='down'?G.mode==='lost'?'chute':'down':'hurt'):'idle');
   const b=G.boss,ring=(b.s==='lift'&&b.t>=.12)||b.s==='hold'||b.s==='slam';
   const oW={
     k:mvn?mvk:undefined,

@@ -34,7 +34,7 @@ function veilleur(t,p){if(p.jeu&&!p.guide){const v=p.jeu.pose(t,p);if(v)return v
     if(b.k==='saut'){const s=LB.saut(t-Tt+SAUT[0],SAUT[0]+SAUT[1],SAUT[2]);if(s){v.o.saut=s;v.saut=s.y}}
     if(b.k==='tenir'&&t>b.from&&t<Tt+.2){v.pose='hold';v.dome=ez(S01(t,b.from,.18))*(1-S01(t,Tt,.2));v.relache=b.rel;v.tenu=1}
     if(b.k==='tenir'&&b.rel&&t>=Tt&&t<Tt+.55){v.pose='cast';v.k=1-ez(S01(t,Tt+.3,.25))}}
-  for(const b of p.beats||[])if(b.k==='mart'&&t>b.from-.1&&t<b.t+(b.reste||.14)){/* reste : il pousse encore, le temps que tout soit rentré */const q=Math.max(puls(b.L,t),b.reste&&t>b.t?1-S01(t,b.t+b.reste-.12,.12):0),r=S01(t,b.from-.1,.12);v.pose=b.pose||'hold';v.k=1;v.dome=b.sansG?0:r*(.4+.6*q)*(1-S01(t,b.t+(b.reste||.14)-.1,.1));v.o.rot=r*((b.tire?-.13:-.035)+(b.tire?-.07:.075)*q)}
+  for(const b of p.beats||[])if(b.k==='mart'&&t>b.from-.1&&t<b.t+(b.reste||.14)){/* reste : il pousse encore, le temps que tout soit rentré */const q=Math.max(puls(b.L,t),b.reste&&t>b.t?1-S01(t,b.t+b.reste-.12,.12):0),r=S01(t,b.from-.1,.12);v.pose=b.pose||'hold';v.k=1;v.dome=b.sansG?0:r*(.4+.6*q)*(1-S01(t,b.t+(b.reste||.14)-.1,.1));v.o.rot=r*((b.tire?-.13:-.035)+(b.tire?-.07:.075)*q);LB.marteler.pose(v,t,b,p.vif,r*(1-S01(t,b.t+(b.reste||.14)-.1,.1)))}
   /* ouverture : l'appui part aussitôt */for(const b of p.beats||[])if(b.k==='ouv'&&!b.manque&&t>b.t-.03&&t<b.t+.8){v.pose='counter';v.k=ez(S01(t,b.t-.03,.11))*(1-ez(S01(t,b.t+.42,.36)))}
   if(p.mal&&t>p.mal&&t<p.mal+.75){v.pose='hurt';v.k=1-S01(t,p.mal+.1,.6);v.dome=0;v.o={}}
   if(K&&K.boule){const s=K.hit-FR.vol;if(t>=K.t&&t<s-.03){v.pose='raise';v.k=ez(S01(t,K.t,.2))}else if(t>=s-.03&&t<K.hit+.6){v.pose='counter';v.k=ez(S01(t,s-.03,.14))*(1-ez(S01(t,K.hit+.2,.36)))}return v}

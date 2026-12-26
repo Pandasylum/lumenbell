@@ -40,8 +40,8 @@ function avisDA(src){const A={};
         if(k&&w&&+w[1]>=TRAIT&&!/strokeText/.test(autour))contour.push(i+1)}
       if(/\.scale\(\s*(?:-?[\w.]+\s*\*\s*)?Math\.(?:cos|sin)\(/.test(l))plat.push(i+1)});
     const dit=(k,L,m)=>{if(L.length)A[k+' '+f]={v:L.length,m:m+` (ligne ${L.join(', ')})`,f,l:L[0]}};
-    dit('contour',contour,'trait noir ou blanc dans un fichier de sorts : DA-REGLES 9, un sort se lit par sa matière, pas par un contour');
-    dit('demi-tour',plat,'largeur multipliée par un cosinus : le personnage s\'aplatit en se retournant, DA-REGLES 11 (poses intermédiaires en volume)')}
+    dit('contour',contour,'trait noir ou blanc dans un fichier de sorts : docs/DA-REGLES.md, sujets 2 et 3, un sort se lit par sa matière, pas par un contour');
+    dit('demi-tour',plat,'largeur multipliée par un cosinus : le personnage s\'aplatit en se retournant, docs/DA-REGLES.md, sujet 4 (poses intermédiaires en volume)')}
   return A}
 
 /* ---------- sans navigateur ---------- */

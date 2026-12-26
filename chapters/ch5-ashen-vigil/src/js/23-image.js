@@ -5,7 +5,7 @@ function dessHeros(c,t,p,X){const P=S.pl,o=p.ouv,T=S.jeu.T,es=T&&T.perce!=null?e
   /* il saute : il monte vite, l'appui peut venir tard */
   let sauteJ=null;if(S.saut){const u=(gt-S.saut.t0)/S.saut.d;sauteJ=LB.saut(gt-S.saut.t0,S.saut.d,SAUT[2],{monte:TPS.chute+.2});if(sauteJ)h=sauteJ.y;if(u>=1)CD.bouffee(c,HX+4,HY+4,gt-S.saut.t0-S.saut.d,58,16,(S.saut.t0*13|0)%70,{dur:.75,n:10})}
   const tient=S.dome.t0!=null&&gt-S.dome.t0>=.05;
-  if(S.hp<=0){pose='down';if(S.saut)S.saut=null}
+  if(S.hp<=0){pose='chute';if(S.saut)S.saut=null}
   else if(gt-S.hurtT<TPS.sang)pose='hurt';
   else if(es){ESP.draw(c,es[0],es[1],t,X);const g=ESP.geste(es[0],es[1],X);if(g)op=g}
   else if(T&&T.perce!=null&&!o.gros&&t>o.ts-.06&&t<o.hit+.55){pose='counter';k=ez(S01(t,o.ts-.06,.14))*(1-ez(S01(t,o.hit+.2,.33)))}
@@ -14,7 +14,7 @@ function dessHeros(c,t,p,X){const P=S.pl,o=p.ouv,T=S.jeu.T,es=T&&T.perce!=null?e
   else if(R>=0&&R<RV.H+.7){/* lanterne levée tant que la boule tournoie, puis il la lance */const s=RV.H-RV.TF;if(R<s-.03){pose='raise';k=ez(S01(R,0,.22))}else{pose='counter';k=Math.sin(S01(R,s-.03,.14)*PI/2)*(1-ez(S01(R,RV.H+.25,.45)))}}
   if(sauteJ)op.saut=sauteJ;
   const dx=op.dx||0;c.fillStyle='rgba(5,5,9,'+(.42-.2*h/70)+')';c.beginPath();c.ellipse(HX+dx,HY+1,42-12*h/70,5,0,0,TAU);c.fill();
-  const w=LB.drawWatcher(c,HX,HY,pose,gt,Object.assign({id:'p1',lanternCol:P.deny>0?LB.DENY_COL:LB.BRAND.lantern,k},op));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
+  const w=LB.drawWatcher(c,HX,HY,pose,gt,Object.assign({id:'p1',lanternCol:LB.watcherLanternCol(P),k},op));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(pose==='block'){c.save();c.translate(0,-h);LB.drawBlock(c,HX,HY,P.t,LB.hero.dur('block').act);c.restore()}
   LB.tenir.dessine(c,HX,HY,S.dome,gt,DOM.a);
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,HX,HY,P)}
