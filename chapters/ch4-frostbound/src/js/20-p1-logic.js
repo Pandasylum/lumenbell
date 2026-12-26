@@ -2,6 +2,7 @@
    La mécanique de chacune : 22-p1-logic.js, 32-p2-logic.js, 49-p3-logic.js. */
 const TF=LB.fx.temps([[150,215],[190,225],255]);   /* temps forts : caméra qui se resserre et gerbe d'éclats, teinte du chapitre */
 LB.impact.T.mat=['#a9c7da','#4d6a80','#e8f4fb'];   /* givre */
+Object.assign(LB.matiere.sol,{n:'glacee',v:.66,a:.8});   /* neige claire */
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.f?[VX+230,VY-60]:S.g?P2G.cuirasse:P3.cible(S.g3.sg),fixe:()=>LB.motion.reduced()});
 /* les combos, comme au C2 (PHARE_COMBO, comboOf ; Kevin, 24 déc. 2026, docs/decisions/2026-12-24-c4-combos.md) : à chaque tour, un nombre de sorts tiré dans tailles, puis autant de sorts différents, enchaînés ; un contre pour toute la série.
    T : les sorts, par paliers, les plus simples d'abord ; l'ordre est tiré dans chaque palier, puis tous se mêlent. Jamais deux fois de suite le même. En Facile, l'ordre écrit. va(L, x) : x peut-il suivre la série L ?

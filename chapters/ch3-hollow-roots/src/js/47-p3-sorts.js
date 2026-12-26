@@ -29,9 +29,7 @@ function blossom(c,x,y,s,a){if(a<=0)return;const g=c.globalAlpha;c.globalAlpha=g
 function petals(c,T,a,b,from,wil){const r=rnd(77),F=BN.BM.list,on=F.length&&Math.abs(F[0].x-from[0])<340;for(let i=0;i<70;i++){const v=.9+r()*.5,ph=r(),h=r(),z=3.4+r()*2.6,u=(T*.45*v+ph)%1;if(u<a||u>b)continue;const o=on?F[i%F.length]:{x:from[0],y:from[1]},g=Math.min(1,(u-a)/.05)*(1-pg(u,Math.max(a,b-.08),b));
   petale(c,mix(o.x,-40,u)+Math.sin(T*2+i)*16*u,mix(o.y,GYW-90+h*80,Math.pow(u,.8))+Math.sin(T*3+i*1.7)*16*Math.min(1,u*4),z*(.3+.7*g),T*4*v+i,i,wil)}}
 /* éclats : deux faces, une prend la lumière */
-function shards(c,x,y,d,n,cols,v,seed,dir,spr_){if(d<0||d>.6)return;const r=rnd(seed),a0=dir==null?-Math.PI/2:dir,w=spr_==null?4:spr_;for(let i=0;i<n;i++){const a=a0+(r()-.5)*w,s=v*(.4+r()),px=x+Math.cos(a)*s*d,py=y+Math.sin(a)*s*d+420*d*d,z=(3+r()*6)*(1-d/.6),q=r()*6+d*9,cq=Math.cos(q),sq=Math.sin(q),col=cols[i%cols.length],P=(u,h)=>[px+(u*cq-h*sq)*z,py+(u*sq+h*cq)*z];
-  if(LI[col]!=null){leaf(c,px,py,z*1.3,q,col);continue}
-  fil(c,[P(-1.6,.1),P(-.5,-.42),P(1.7,-.12),P(.1,.42)],col);if(z>2.4)fil(c,[P(-1.6,.1),P(-.5,-.42),P(1.7,-.12),P(0,.02)],'rgba(246,232,190,.3)')}}
+function shards(c,x,y,d,n,cols,v,seed,dir,spr_){if(d<0||d>.8)return;LB.matiere.eclats(c,x,y,d,n,v*1.25,seed%90,{n:LB.matiere.rampe(cols),g:840,vie:.8,s:.62})}
 /* la terre qui se soulève au pied d'une racine : mottes, dalles qui basculent, poussière mate */
 function motte(c,x,y,k,w,seed){if(k<=0)return;const r=rnd(seed);for(let i=0;i<5;i++){const v=i/4-.5,X=x+v*w*(.7+.3*k),h=(7+r()*7)*k*(1-Math.abs(v)*.8),W2=(9+r()*7)*(.6+.4*k),F=spc([[X-W2,y+5],[X-W2*.5,y-h],[X+W2*.3,y-h*1.15],[X+W2,y+5]],3);forme(c,F,i%2?'#20201b':'#302c21',[[F.map(p=>[p[0]+W2*.3,p[1]-h*.55]),'#504532']],'#8f855f',.9)}}
 /* racine qui jaillit : trois brins qui se vrillent, sortis du même trou ; elle frémit à l'impact puis rentre sous terre */

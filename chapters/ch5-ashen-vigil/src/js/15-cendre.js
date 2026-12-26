@@ -4,14 +4,13 @@
 const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne}=K5,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
 /* ton de la cendre selon l'endroit : plein jour sous la brèche, pénombre ailleurs, un peu de chaud près du Veilleur */
 const jour=x=>.5+.16*ez((x-470)/140)*(1-ez((x-960)/90));
-/* la cendre en l'air : des voiles qui s'effilent du côté d'où ils viennent (LB.voiles, shared/js/22-da-kit.js) ; B = amas [x, y, r, n, sens], n = numéro stable de l'amas, à donner dès que la liste est triée ou filtrée */
-const {nuage}=LB.voiles((v,a)=>T('cendre',v,a),(w,h,ox,oy,f,k)=>{const L=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);f(c)},{k});L._b=[-ox,-oy,w,h];return L},{traine:1});
+/* la cendre en l'air, ses grains et sa bouffée : ceux de tout le jeu (LB.matiere, shared/js/29-matiere.js), au ton du chapitre ; B = amas [x, y, r] */
+const M=LB.matiere,CE=LB.vol.R5.cendre;M.sol.n=CE;
+function nuage(c,B,v,a){M.nuage(c,CE,B,v,a)}
 /* grains : éclats de cendre en l'air, P = [x, y, taille, angle] */
-function grains(c,P,v,a){c.fillStyle=T('cendre',v,a==null?.9:a);c.beginPath();P.forEach(([x,y,z,q],i)=>LB.vol.eclat(c,x,y,z,q,.4+.6*Math.abs(Math.sin(q*.7+i)),i));c.fill()}
+function grains(c,P,v,a){M.grains(c,CE,P,v,a)}
 /* bouffée : la cendre saute, gonfle, puis retombe en grains. d âge (s), l largeur, h hauteur, o.vx dérive, o.dur */
-function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.6),R=l*.24+h*.15,n=Math.round((o.n?o.n+6:22)*Math.max(1,Math.min(2.6,R/17))),B=[],G=[],v=(o.v==null?jour(x):o.v),vx=o.vx||0;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+3),w=H2(i,seed+5),s=(a+w-1),q=cl(u*1.25-b*.16);if(q<=0)continue;const m=1-s*s,r=Math.min(R,15+R*.18)*(.3+.95*b*b)*Math.sin(PI*Math.min(1,.2+q*.8))*(.55+.45*m);if(r<1)continue;
-    B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r,i,s<0?-1:1])}
-  B.sort((p,q)=>p[1]-q[1]);nuage(c,B,v,Math.min(1,(1-u)*2.2));for(let i=0;i<(o.g||24);i++){const a=H2(i,seed+7),b=H2(i,seed+9),s=a*2-1,t=u*D;G.push([x+s*l*1.5*e+vx*1.3*e,Math.min(y+4,y-h*2.3*(.35+b)*t*1.7+h*2.4*t*t*1.5),(1.2+2.6*b)*(1-u*.6),i+t*9])}grains(c,G,cl(v+.22),Math.min(1,(1-u)*2))}
+function bouffee(c,x,y,d,l,h,seed,o){o=o||{};M.bouffee(c,CE,x,y,d,l*1.12,h*1.25,seed,{dense:1,dur:(o.dur||1.1)*1.2,vx:o.vx,v:(o.v==null?jour(x):o.v)+.07,g:o.g||24})}
 /* ce que le bout du bâton emporte : la cendre décrochée le long du geste, qui retombe. f(t) -> bout */
 function emporte(c,t,t0,t1,f,k,seed){if(t<t0||t>t1+.8)return;const G=[],F=[],N=22;for(let i=0;i<=N;i++){const s=lp(t0,t1,i/N),d=t-s;if(d<0)break;const p=f(s),q=f(s-.02),vx=(p[0]-q[0])/.02,vy=(p[1]-q[1])/.02,m=cl((Math.hypot(vx,vy)-220)/900);if(m<.05)continue;
     for(let j=0;j<Math.round(3+3*k);j++){const a=H2(i*7+j,seed)-.5,b=H2(i*7+j,seed+1),e=1-Math.exp(-d*6),vie=.35+.45*b;if(d>vie)continue;const u=d/vie,x=p[0]+a*(10+30*u)*k+vx*.05*b*e,y=p[1]+(b-.5)*(8+20*u)+vy*.04*b*e+230*d*d;(j%4?G:F).push([x,y,(j%4?1.2+2.4*b:.2+.26*b)*(1-u*.55)*Math.sqrt(k),i+j+d*9])}}
@@ -56,5 +55,5 @@ function maillons(c,P,s,v,o){o=o||{};const L=[0];for(let i=1;i<P.length;i++)L.pu
   if(o.sol){c.fillStyle='rgba(5,5,9,.34)';c.beginPath();for(const [x,y] of M){const h=o.sol-y;if(h>230)continue;c.moveTo(x+s,o.sol+2);c.ellipse(x,o.sol+2,s*(1.1-h/400),s*.26,0,0,TAU)}c.fill()}
   M.forEach(([x,y,a],i)=>{const f=i%2;c.save();c.translate(x,y);c.rotate(a);for(const [w,z,d] of [[s*.5,v*.42,0],[s*.38,v*.86,-s*.04],[s*.12,v+.26,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()});return M}
 /* choc sur la garde : ce qui frappe repart vers lui ; lumière chaude de la lanterne au contact, cendre renvoyée */
-function choc(c,x,y,d,k,seed){if(d<0||d>.9)return;const e=cl(d/.12),f=1-cl(d/.32);if(f>0){LB.fx.lames(c,x,y,5+26*k*cl(d/.4),(20+58*ez(e))*k,11,.4+seed,8*f*k,['#d98a34','#ffd58a','#fffaf0']);LB.fx.etoile(c,x,y,22*f*k,6,.3+seed,'#fffaf0',.34)}LB.fx.gerbe(c,x+6,y,cl(d/.7),14,110*k,'#ffd58a',seed+3)}
+function choc(c,x,y,d,k,seed){if(d<0||d>.9)return;LB.contre.coup(c,d,[x,y],.55*k,seed*7,.12);LB.fx.gerbe(c,x+6,y,cl(d/.7),14,110*k,'#ffd58a',seed+3)}
 return{tourbillon,nuage,grains,bouffee,emporte,sillon,crete,vague,flocon,VX,fouet,maillons,choc,jour,H2,ez,bz,cle}})();

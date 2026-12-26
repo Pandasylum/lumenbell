@@ -284,8 +284,7 @@ const secousse=u=>CHOC.reduce((a,[c,f])=>a+bmp(u-c,.02,.3+.2*f)*7*f,0)+2.2*sm(w(
 /* les corps à terre sursautent sous les coups */
 const saut=(i,u)=>{let y=0;const E=RAM.EGT[i],d=Math.abs(E.d[0]-640)/900;for(const [c,f]of CHOC){if(f<.3)continue;const v=u-c-d*.5;if(c<6.2&&v>0&&v<.3)y+=Math.sin(v/.3*Math.PI)*9*f*(1-d*.6)}return y};
 const TER=['#5b4a33','#3b2f20','#7c6847'],ECO=['#c9a869','#8f6d3c','#5c4a30'];
-let PSP=null;function poudre(x,y,v,s,seed){if(v<=0||v>=1.5)return;if(!PSP){PSP=document.createElement('canvas');PSP.width=PSP.height=64;const c=PSP.getContext('2d'),g=c.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(140,150,116,.62)');g.addColorStop(.5,'rgba(112,126,98,.34)');g.addColorStop(1,'rgba(90,106,84,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}
-  X.save();for(let i=0;i<10;i++){const a=RN(seed+i*3),b=RN(seed+i*3+1),e=1-Math.pow(1-v/1.5,3),d=(i%2?1:-1)*(20+150*a)*s*e,h=(8+46*b)*s*e*(1-.5*a),R=(14+44*e*(.6+.6*b))*s;X.globalAlpha=.8*(1-v/1.5)*Math.min(1,v/.06);X.drawImage(PSP,x+d-R*1.3,y-h-R*.75,R*2.6,R*1.5)}X.restore()}
+function poudre(x,y,v,s,seed){LB.matiere.poussiere(X,x,y+3,v,(s||1)*140,(s||1)*56,(seed|0)%50,{dur:1.5,v:.55,g:14})}
 const xPas=i=>i%2?N0+2*L*(2-(i-1)/2):F0+2*L*(2-i/2);
 function sol(u){PAS.forEach((p,i)=>{const x=xPas(i),v=u-p;if(x>990)return;if(v>0&&v<.8)eclats(X,x-6,GY+2,v,9,TER,150,30+i,GY+7,620);poudre(x-6,GY+4,v*1.2,.5,i*31)});
   {const v=u-A.plante,x=640;if(v>0&&v<.9)for(let j=0;j<3;j++)eclats(X,x+(j-1)*46,GY+2,v,12,j===1?ECO:TER,230+j*20,60+j,GY+8,640);poudre(x,GY+5,v*.95,1.35,77);

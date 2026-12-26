@@ -9,37 +9,32 @@ const FXN=(()=>{
   /* Fonderie : fumée brune que le feu laisse derrière lui (ton, face claire, opacité) et feu plus clair, pour qu'il se détache de la lave sans contour */
   const FUM=['#4a2540','#6d3a50',.8],TC=['#a82c18','#ea6a24','#ffb84e','#fff0b4'];
   /* flamme : langue souple, pied arrondi, pointe qui fouette, une petite langue sur le côté */
-  function flamme(c,x,y,w,h,l,ph,a){if(h<2||a===0)return;const A=c.globalAlpha;if(a!=null)c.globalAlpha=A*a;const pied=Math.min(w*.3,h*.08);
-    for(let j=0;j<4;j++){const s=[1,.72,.44,.2][j],ww=w*s*1.04,hh=h*(.22+.78*[1,.8,.56,.36][j]),q=Math.sin(ph+j*.55)*w*.8*s,q2=Math.sin(ph*1.3+1.4+j*.5)*w*.3*s,tx=x+l*(.2+.8*s)+q,ty=y-hh;
-      c.fillStyle=T4[j];c.beginPath();c.moveTo(x,y+pied*s);c.bezierCurveTo(x-ww*.8,y+pied*s,x-ww*1.25,y-hh*.2,x-ww*.72+q2*.5,y-hh*.42);c.bezierCurveTo(x-ww*.35+q2,y-hh*.62,x+l*.35*s+q2-ww*.3,y-hh*.72,tx,ty);
-      c.bezierCurveTo(x+l*.4*s+ww*.42+q*.3,y-hh*.74,x+ww*.25-q2*.4,y-hh*.56,x+ww*.62+q2*.4,y-hh*.36);
-      if(j<2&&w>7){c.quadraticCurveTo(x+ww*.95+q2*.6,y-hh*.46,x+ww*1.02+q2*1.4+l*.15,y-hh*.62);c.quadraticCurveTo(x+ww*1.3,y-hh*.34,x+ww*1.02,y-hh*.16)}
-      c.quadraticCurveTo(x+ww*.9,y+pied*s,x,y+pied*s);c.fill()}
-    c.globalAlpha=A}
+  function flamme(c,x,y,w,h,l,ph,a){if(h<3||a===0)return;const A=c.globalAlpha,z=h<44?1.22:1;if(a!=null)c.globalAlpha=A*a;LB.matiere.foyer(c,x,y+1,w*1.25*z,h*1.12*z,ph/7,3+(Math.round(w)%5),l);c.globalAlpha=A}
   /* lambeau : flamme arrachée, effilée aux deux bouts, qui ondule en montant */
-  function lambeau(c,x,y,w,h,l,ph){if(h<4||w<.6)return;const s=Math.sin(ph)*w*1.1,s2=Math.sin(ph+1.6)*w;for(let j=0;j<3;j++){const k=[1,.62,.3][j],ww=w*k,hh=h*(.5+.5*k),y0=y-(h-hh)*.34;c.fillStyle=T4[j+(j?1:0)];c.beginPath();c.moveTo(x-l*.3*k-s2*.7*k,y0+hh*.2);c.bezierCurveTo(x-ww*1.3-s2*.3,y0-hh*.06,x-ww*.7+s2*.5,y0-hh*.42,x+l*k+s*k,y0-hh);c.bezierCurveTo(x+ww*.55+s2*.6+l*.3,y0-hh*.52,x+ww*1.25-s2*.2,y0-hh*.2,x-l*.3*k-s2*.7*k,y0+hh*.2);c.fill()}}
+  function lambeau(c,x,y,w,h,l,ph){if(h<4||w<.6)return;LB.matiere.foyer(c,x,y,w*1.35,h,ph/7,7,l)}
   const etoile=LB.fx.etoile;
   /* éclats : pierres à deux faces qui tournent, et étincelles étirées par leur vitesse */
-  function eclats(c,x,y,t,nb,col,v,seed,sol,g){if(t<0||t>.8)return;g=g==null?500:g;const r=rnd(seed),L=Array.isArray(col);
-    for(let i=0;i<nb;i++){const a=-Math.PI*.5+(r()-.5)*4,s=v*(.4+r()),vx=Math.cos(a)*s,vy=Math.sin(a)*s,px=x+vx*t,y0=y+vy*t+g*t*t,bas=sol!=null&&y0>sol,py=bas?sol:y0,d=(3+r()*7)*(1-t/.8),q=bas?r()*6:r()*6+t*9;c.fillStyle=L?col[i%col.length]:col;
-      if(i%3===0&&!bas){const wx=vx,wy=vy+2*g*t,m=Math.hypot(wx,wy)||1,ux=wx/m,uy=wy/m,l=d*(1.2+m*.0052),w=d*.34;c.beginPath();c.moveTo(px+ux*d,py+uy*d);c.quadraticCurveTo(px-uy*w,py+ux*w,px-ux*l,py-uy*l);c.quadraticCurveTo(px+uy*w,py-ux*w,px+ux*d,py+uy*d);c.fill();continue}
-      const A=Math.cos(q)*d,B=Math.sin(q)*d;c.beginPath();c.moveTo(px+A,py+B);c.lineTo(px-B*.72,py+A*.72);c.lineTo(px-A*.9,py-B*.9);c.lineTo(px+B*.6,py-A*.6);c.closePath();c.fill();
-      c.fillStyle='rgba(255,236,214,.34)';c.beginPath();c.moveTo(px+A,py+B);c.lineTo(px-B*.72,py+A*.72);c.lineTo(px-A*.9,py-B*.9);c.closePath();if(B<0||A<0)c.fill()}}
+  function eclats(c,x,y,t,nb,col,v,seed,sol,g){if(t<0||t>.8)return;LB.matiere.eclats(c,x,y,t,nb,v*1.25,seed%90,{n:LB.matiere.rampe(col),sol,g:g==null?1000:g*2,vie:.8,s:.62})}
   /* flammes de rage : dans le dos et au ras du sol, elles suivent le vacillement de la couronne */
   const DOS=[[-92,-246,20,104,-34],[-54,-272,26,150,-40],[0,-280,30,176,-14],[52,-276,26,146,22],[96,-262,21,116,40],[130,-238,17,86,44],[-120,-214,15,72,-40]],SOL=[-170,-128,-92,88,124,170];
   function rageDerriere(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);DOS.forEach(([x,y,w,h,l],i)=>{const v=(t*1.15+i*.37)%1;flamme(c,x,y,w,h*f*(.86+.14*Math.sin(t*9+i*2)),l,t*11+i*1.7);lambeau(c,x+l*(.7+v*.9)+Math.sin(t*6+i)*6,y-h*f*(.8+v*.75),w*.34*(1-v),h*.24*(1-v)*f,l*.2,t*13+i)});c.restore()}
   function rageSol(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);if(typeof Q!=='undefined'&&Q&&!R){for(let i=0;i<8;i++){const v=(t*1.05+i*.125)%1,sd=i%2?1:-1;lambeau(c,sd*(52+(i%3)*24)+Math.sin(t*5+i)*7,-16-v*120,8*(1-v)*f,60*Math.sin(Math.PI*(v*.8+.14))*f,sd*12,t*8+i)}c.restore();return}SOL.forEach((x,i)=>flamme(c,x,2,11+(i%3)*3,(34+(i%3)*18)*f*(.8+.2*Math.sin(t*15+i)),x<0?-9:9,t*13+i));c.restore()}
   /* geyser : la colonne jaillit, s'ouvre en couronne et retombe en langues ; pied brûlant sur les dalles */
-  function geyser(c,x,u,t,Y0){if(u<0||u>1)return;const m=eo(u/.16),f=sm((u-.68)/.32),H=330*m*(1-f*.55),W=58*(1-f)*(1+.25*(1-m)),y=Y0;if(W<2||H<4)return;
-    for(let j=0;j<5;j++){const w=W*[1,.77,.54,.3,.12][j],hk=H*[1,.95,.87,.76,.6][j],N=9,dx=i=>Math.sin(t*15-i*1.25+j*.4)*(3+i*.9);
-      for(let i=0;i<=N;i++){const v=i/N,q=w*(1.3-1.25*v+1.05*v*v)*(1+.2*Math.sin(t*19-i*2.1+j));p(x-q+dx(i),y-v*hk)}
-      const tp=w*1.1;p(x-tp*.62+dx(N),y-hk-26*m*(1+.3*Math.sin(t*21)));p(x-tp*.28+dx(N),y-hk-6);p(x+tp*.05+dx(N),y-hk-46*m*(1+.25*Math.sin(t*18+2)));p(x+tp*.38+dx(N),y-hk-4);p(x+tp*.7+dx(N),y-hk-22*m);
-      for(let i=N;i>=0;i--){const v=i/N,q=w*(1.3-1.25*v+1.05*v*v)*(1+.2*Math.sin(t*19-i*2.1+j+2.4));p(x+q+dx(i),y-v*hk)}
-      lisse(c,j<4?T4[j]:'#fff6d8')}
-    /* langues qui retombent de la couronne */
-    const ch=sm((u-.1)/.25)*(1-f);if(ch>.05)for(let i=0;i<10;i++){const v=(t*1.35+i*.1)%1,sd=i%2?1:-1,e=.6+((i*7)%5)*.16,px=x+sd*W*(.55+1.5*v*e),py=y-H*(.9+.34*v*e-1.05*v*v),z=ch*(1-v);lambeau(c,px,py,9*z*e+1,46*z*e,-sd*14*v,t*9+i)}
-    for(let i=0;i<7;i++){const k=(i-3)/3;flamme(c,x+k*W*1.75,y+3,12,(66-Math.abs(k)*30)*m*(1-f)*(1+.22*Math.sin(t*17+i)),k*34,t*13+i)}
-    const r=rnd(88);for(let i=0;i<18;i++){const v=(r()+t*1.9)%1,px=x+(r()-.5)*W*3.6*(.5+v),py=y-v*(H+70),z=4.4*(1-v*.7)*(1-f);c.fillStyle=i%2?'#ffe08a':'#ff9a35';c.beginPath();c.moveTo(px,py-z*2.2);c.quadraticCurveTo(px+z*1.1,py,px,py+z);c.quadraticCurveTo(px-z*1.1,py,px,py-z*2.2);c.fill()}}
+  function geyser(c,x,u,t,Y0){if(u<0||u>1)return;const M=LB.matiere,HZ=M.H,PI=Math.PI,m=eo(u/.16),f=sm((u-.68)/.32),H=330*m*(1-f*.55),W=58*(1-f)*(1+.25*(1-m)),y=Y0+3;if(W<2||H<8)return;
+    const X_=v=>x+Math.sin(t*15-v*8)*(3+v*7),large=v=>1.3-1.25*v+1.05*v*v;
+    /* une nappe : le fût s'évase, cinq pointes en haut ; j de 0 (dehors) à 3 (le cœur) */
+    const nappe=j=>{const w=W*[1,.8,.58,.34][j],h=H*[1,.9,.77,.6][j],N=9,D=i=>Math.sin(t*15-i*1.25+j*.4)*(3+i*.9),d=D(N),tp=w*[1.1,1,.9,.8][j],pz=[1,1.2,1.5,1.9][j]*m,V=[.12,.4,.62,.92][j],bord=(i,s)=>{const v=i/N;p(x+s*w*large(v)*(1+.16*Math.sin(t*19-i*2.1+j+(s>0?2.4:0)))+D(i),y-v*h)};
+      for(let i=0;i<=N;i++)bord(i,-1);
+      p(x-tp*.72+d,y-h-34*pz*(1+.3*Math.sin(t*21)));p(x-tp*.34+d,y-h+8);p(x-tp*.02+d,y-h-56*pz*(1+.25*Math.sin(t*18+2)));p(x+tp*.34+d,y-h+10);p(x+tp*.74+d,y-h-30*pz*(1+.3*Math.sin(t*16+4)));
+      for(let i=N;i>=0;i--)bord(i,1);
+      const g=c.createLinearGradient(0,y,0,y-h-50*m);g.addColorStop(0,M.T('feu',V+.05,.96));g.addColorStop(.62,M.T('feu',V,.96));g.addColorStop(1,M.T('feu',V-.05,j?.8:.9));lisse(c,g)};
+    /* les langues qui montent le long du fût, puis celles du haut */
+    const cote=(nb,k,z,sd)=>{for(let i=0;i<nb;i++){const b=t*(1.5+.6*HZ(i,sd))+HZ(i,sd+1),v=b-Math.floor(b),q=i%2?1:-1;M.langue(c,X_(v)+q*W*large(v)*k,Y0-v*H*.93,-PI/2+q*(.32-.12*v),W*z*(.75+.7*HZ(i,sd+2))*Math.sin(PI*(.16+.8*v)),i+sd,t)}};
+    for(let i=0;i<7;i++){const k=(i+.5)/7*2-1;M.langue(c,X_(1)+k*W*1.05,Y0-H*.9-12*HZ(i,61),-PI/2+k*.3+.1*Math.sin(t*11+i*2),H*.27*(1-.3*k*k)*(.75+.5*HZ(i,62))*(1+.12*Math.sin(t*17+i*2.3)),i+61,t*1.2)}
+    nappe(0);cote(16,.86,1.35,71);nappe(1);cote(8,.5,1,91);nappe(2);nappe(3);
+    /* le pied brûle sur les dalles */
+    for(let i=0;i<7;i++){const k=(i-3)/3;M.foyer(c,x+k*W*1.75,y,17,(88-Math.abs(k)*34)*m*(1-f),t,i,k*30)}
+    const G=[];for(let i=0;i<26;i++){const b=t*1.9+HZ(i,111),v=b-Math.floor(b);G.push([x+(HZ(i,112)-.5)*W*3.6*(.5+v),Y0-v*(H+70),(1.6+3*HZ(i,113))*(1-v*.7)*(1-f),i+t*8])}M.grains(c,'feu',G,.86,.95)}
   /* lame : croissant qui file le long d'un arc (P0, bombé, P1), la queue rattrape la tête */
   function lame(c,x0,y0,x1,y1,bo,k0,k1,w,tons){if(k1-k0<.03)return;const dx=x1-x0,dy=y1-y0,cx=(x0+x1)/2-dy*bo,cy=(y0+y1)/2+dx*bo,N=9;
     for(const [s,col] of tons){for(let q=0;q<2;q++)for(let i=0;i<=N;i++){const e=(q?N-i:i)/N,u=lp(k0,k1,e),v=1-u,px=v*v*x0+2*v*u*cx+u*u*x1,py=v*v*y0+2*v*u*cy+u*u*y1,tx=2*v*(cx-x0)+2*u*(x1-cx),ty=2*v*(cy-y0)+2*u*(y1-cy),L=Math.hypot(tx,ty)||1,ww=w*s*Math.pow(Math.sin(Math.PI*Math.min(1,Math.pow(e,1.5)*.94+.03)),.8)*(q?-.35:1);p(px-ty/L*ww,py+tx/L*ww)}lisse(c,col)}}
@@ -52,9 +47,7 @@ const FXN=(()=>{
   function fuseau(c,x0,y0,x1,y1,w,col){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;c.fillStyle=col;c.beginPath();c.moveTo(x0,y0);c.bezierCurveTo(x0+dx*.25+nx*w*1.1,y0+dy*.25+ny*w*1.1,x0+dx*.55+nx*w*.8,y0+dy*.55+ny*w*.8,x1,y1);c.bezierCurveTo(x0+dx*.55-nx*w*.3,y0+dy*.55-ny*w*.3,x0+dx*.25-nx*w*.5,y0+dy*.25-ny*w*.5,x0,y0);c.fill()}
   /* volutes : une seule masse mate (aucune transparence qui se superpose), éclairée d'en haut, qui se défait en rapetissant */
   const VX=new Float32Array(192);let vn=0;const vol=(x,y,r)=>{if(!(r>.6)||vn>174)return;const h=(vn*1.7)%6.28;VX[vn++]=x;VX[vn++]=y;VX[vn++]=r;if(r<5)return;for(let i=0;i<2;i++){const a=h+i*2.3,k=.52+.16*i;VX[vn++]=x+Math.cos(a)*r*.82;VX[vn++]=y+Math.sin(a)*r*.5-r*.12;VX[vn++]=r*k}};
-  function volutes(c,col,clair,a){if(!vn)return;const A=c.globalAlpha;c.globalAlpha=A*(a==null?.9:a);
-    c.fillStyle=col;c.beginPath();for(let i=0;i<vn;i+=3){const r=VX[i+2];c.moveTo(VX[i]+r,VX[i+1]);c.ellipse(VX[i],VX[i+1],r,r*.82,0,0,TAU)}c.fill();
-    c.fillStyle=clair;c.beginPath();for(let i=0;i<vn;i+=3){const r=VX[i+2]*.62;if(r<2)continue;const x=VX[i]-r*.34,y=VX[i+1]-r*.46;c.moveTo(x+r,y);c.ellipse(x,y,r,r*.74,0,0,TAU)}c.fill();c.globalAlpha=A;vn=0}
+  function volutes(c,col,clair,a){if(!vn)return;const D=[];for(let i=0;i<vn;i+=3)if(VX[i+2]>2.5&&(i%9===0||VX[i+2]>9))D.push([VX[i],VX[i+1],VX[i+2]*1.25]);vn=0;LB.matiere.masse(c,LB.matiere.rampe([col,clair]),D,.46,a==null?.9:a)}
   const vie=v=>v<.28?sm(v/.28):1-sm((v-.42)/.58);
   /* fumée qui monte (mêmes départs que l'ancienne) */
   function fumee(c,x,y,u,nb,seed,o){if(u<0)return;const r=rnd(seed);for(let i=0;i<nb;i++){const v=(u-i*(o.pas||.07))/(o.dur||.95),q=r();if(v<=0||v>=1)continue;vol(x+(q-.5)*o.l+v*o.vent+Math.sin(v*5+i*2)*7,y-(1-Math.pow(1-v,1.6))*o.h,(o.r0+(o.r1-o.r0)*Math.sqrt(v))*vie(v)*(.75+q*.4))}volutes(c,o.c,o.k)}
@@ -77,16 +70,12 @@ const FXN=(()=>{
   /* boule de feu : cœur qui bout, chevelure qui traîne */
   function boule(c,s,e,u,t){const D=[];for(let i=0;i<=8;i++){const v=Math.max(0,u-i*.045);D.push([lp(s[0],e[0],v),lp(s[1],e[1],v)+Math.sin(v*14-t*3)*2.5*i*.4])}sillage(c,D,17);const q=D[0];for(let j=0;j<4;j++){const r=[19,15.5,11,6][j];for(let i=0;i<10;i++){const a=i*TAU/10+t*5*(j%2?-1:1);p(q[0]+Math.cos(a)*r*(1+.13*Math.sin(i*2.6+t*17+j)),q[1]+Math.sin(a)*r*(1+.13*Math.sin(i*2.6+t*17+j)))}lisse(c,T4[j])}}
   /* braise : le feu qui colle à un projectile, quatre tons, bord qui bout */
-  function braise(c,x,y,R,t){for(let j=0;j<4;j++){const r=R*[1.16,1.07,.96,.86][j];for(let i=0;i<11;i++){const a=i*TAU/11+t*3*(j%2?-1:1),k=1+.12*Math.sin(i*2.6+t*17+j);p(x+Math.cos(a)*r*k,y+Math.sin(a)*r*k)}lisse(c,T4[j])}}
+  function braise(c,x,y,R,t){const M=LB.matiere,L=[];for(let i=0;i<9;i++)L.push([x+Math.cos(i*2.4+t*4)*R*.5,y+Math.sin(i*2.4+t*4)*R*.5,R*.62]);M.masse(c,'feu',L,.5);M.nuage(c,'feu',[[x,y,R*.7]],.95,.95);for(let i=0;i<7;i++)M.langue(c,x+Math.cos(i*.9+t)*R*.6,y+Math.sin(i*.9+t)*R*.6,i*.9+t+.4,R*1.3,i,t)}
   /* onde de flammes : une crête qui déferle, penchée vers sa cible, et sa traîne basse */
-  function vague(c,x,y,H,sg,t){const M=7,L=235;for(let j=0;j<4;j++){const k=[1,.77,.52,.3][j],l=L*[1,.9,.76,.56][j],b=j*7;p(x+sg*(16-b),y+4-j*2);p(x+sg*(30-b),y-H*k*.16);p(x+sg*(24-b),y-H*k*.44);
-      for(let i=0;i<=M;i++){const v=i/M,r=((i*4+2)%5)/4,h=H*k*Math.pow(1-v*.93,1.15)*(i?.72+.3*r:1)*(1+.09*Math.sin(t*15+i*2.3+j*.5)),px=x-sg*(l*v+b),pe=h*(.3+.05*Math.sin(t*10+i));if(i){p(px+sg*l*.5/M+sg*h*.05,y-h*.36)}p(px+sg*(l*.035+pe*.55),y-h*.66);p(px+sg*pe*1.35,y-h*1.13);p(px+sg*(pe*.3-l*.035),y-h*.7)}
-      p(x-sg*(l*1.02+b),y-3);for(let i=6;i>0;i--)p(x-sg*(l*i/6+b),y+4+(i%2?2:-2)-j*2);lisse(c,T4[j])}
-    for(let i=0;i<7;i++){const v=(t*1.7+i/7)%1;lambeau(c,x+sg*(46-v*150)-sg*i*9,y-H*(1.02-v*.42)-24*v,8*(1-v),58*(1-v),-sg*22,t*9+i)}}
+  function vague(c,x,y,H,sg,t){const M=LB.matiere,P=[],haut=v=>H*Math.pow(1-v*.93,1.15);for(let i=0;i<16;i++){const v=i/15,h=haut(v)*(.78+.3*M.H(i,3));P.push([x-sg*235*v,y-h*.42,h*.34+4])}M.masse(c,'feu',P,.2,.95);
+    for(let i=15;i>=0;i--){const v=i/15,h=haut(v)*(.72+.34*M.H(i,4));M.foyer(c,x-sg*235*v,y+4,20+h*.14,h*1.12,t,i+3,sg*h*.42)}}
   /* gerbe d'explosion : une masse de feu à langues courbes qui s'ouvre, se creuse et se défait en lambeaux */
-  function gerbe(c,u,B,t){if(u>=1)return;const o=eo(u*2.2),f=1-sm((u-.3)/.66),M=13;for(let j=0;j<4;j++){const k=[1,.8,.56,.32][j]*(1-.35*u*Math.min(1,j));if(f<=.03)break;for(let i=0;i<M;i++){const a=-Math.PI+(i+.5)/M*TAU+Math.sin(i*5.3)*.16,up=.72+.38*Math.max(0,-Math.sin(a)),R=(46+72*((i*7)%5+1)/5)*B*o*k*up*(.55+.45*f),r=(26+20*f)*B*o*k*f,w=.5*TAU/M*(.25+.75*f),tw=.05+.1*Math.sin(t*11+i);
-        p(Math.cos(a-w)*r,Math.sin(a-w)*r);p(Math.cos(a-w*.35+tw*.25)*R*.78,Math.sin(a-w*.35+tw*.25)*R*.78);p(Math.cos(a+tw)*R*1.16,Math.sin(a+tw)*R*1.16);p(Math.cos(a+w*.4+tw*.1)*R*.62,Math.sin(a+w*.4+tw*.1)*R*.62)}lisse(c,T4[j])}
-    for(let i=0;i<8;i++){const a=-Math.PI*(.06+.88*i/7),v=cl((u-.12)/.8);if(v<=0||v>=1)continue;const d=(70+34*(i%3))*B*(.6+.8*eo(v)),z=1-v;lambeau(c,Math.cos(a)*d,Math.sin(a)*d-26*v,7*z*B,44*z*B,Math.cos(a)*16,t*9+i)}}
+  function gerbe(c,u,B,t){if(u<1)LB.matiere.boom(c,0,0,u*.9,112*B,{ton:'feu',dur:.9,seed:5})}
   return{lame,braise,lambeau,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,geyser,trois,fuseau,fumee,poussiere,pierre,sillage,boule,vague,volutes,vol};
 })();
 
