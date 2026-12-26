@@ -23,7 +23,7 @@ function phareNoye(c){path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'
 /* ---- plan final « cinéma », de l'anneau dans la main jusqu'au grand plan, contre une lune immense ---- */
 /* le sommet du Clocher de nuit (SOMMET, 78-cine-kit.js) : les mêmes pierres qu'en combat, la lune immense derrière la statue, les tours qui ont répondu ; le Phare Noyé, vitre grise, entre les piliers */
 const LUNE=[628,262,212],SS=1.16,SPX=648,SOLF=452;
-const NUIT1={beff:[318,100,1],stat:[SPX,SS],
+const NUIT1={beff:[318,100,1],stat:[SPX,SS],z0:3.6,
  fond(c){BEL3.pieces.ciel(c,undefined,LUNE);const X0=CK.XA,XW=CK.XB-CK.XA;
   c.save();c.translate(388,376);c.scale(.52,.52);c.translate(-738,-452);phareNoye(c);c.restore();
   c.save();c.translate(0,40);BEL3.pieces.loin(c);
@@ -57,7 +57,7 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  NUIT1.main=MAIN;SOMMET.draw(c,tm,z,.05*Math.exp(-u*.35)*Math.sin(u*3),NUIT1);
  /* la statue (un seul calque, calculé une fois), les dalles dressées, l'anneau, le Veilleur */
  c.drawImage(BK.cv,BK.x,BK.y,BK.w,BK.h);SOMMET.devant(c,NUIT1);
- anneau(c,BK.main);
+ c.save();c.translate(...MAIN);c.scale(SS/CS,SS/CS);anneau(c,[0,0]);c.restore();
  etoile(c,BK.main[0]+8,BK.main[1]-8,11*choc(t,FIN_T+1.2,.9,.4)+7*Math.max(0,Math.sin(u*1.4-5))**12,4,.2,'#fffbea',.18);
  c.save();c.translate(262,SOLF);c.scale(1.12,1.12);c.translate(-262,-SOLF);ombre_(c,262,SOLF);
  LB.drawWatcher(c,262,SOLF,'idle',t,{hand:[28,-94],sa:-1.5,sy:1,rot:0,glow:.55,L:76,anim:false,id:1,lit:true,breath:true});c.restore();

@@ -242,7 +242,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   FINCINE.FENETRES.forEach(({x,y,k},i)=>{if(x>520&&x<860)return;   /* cachée par le Colosse */const a=T.glas+FIN.echo[0]+i*FIN.echo[1],q=choc(t,a,.9,.25);if(t>a&&q>0)colGlow(c,x,y,70*k/.66,'255,214,130',.8*q)});
   c.restore();HIVER.flocons(c,tm,reduce?{z:1,x:480,y:270}:CAM(t),S,t,nu);if(!nu)BEL3.vig(c)}
  /* la caméra s'approche de l'anneau et s'arrête là où l'image suivante le montre, à la même place et à la même taille ; la neige avance avec le lieu, seule la vignette reste à l'écran (repère de c : 960x540) */
- const VISE={outro:[421,303,2.97],statue:[465.6,284.4,3.6]};
+ const VISE={outro:[419.9,303.7,3.480],statue:[464.8,285.2,3.796]};
  function approche(c,t){const [X1,Y1,Z]=VISE[avecOutro()||R.outro?'outro':'statue'],z=Math.pow(Z,ez((t-T.approche[0])/(T.approche[1]-T.approche[0]))),k=(z-1)/(Z-1),x=MAIN_?MAIN_[0]-4:BX3-150,y=MAIN_?MAIN_[1]+4:D-60;
   c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,HIVER.gros(z));c.restore();BEL3.vig(c)}
  /* ce que la mort laisse, pour la statue et l'outro (SOMMET, 78-cine-kit.js), au repère du combat : le corps de la dernière image, plaies comprises, sans ailes ; derrière lui les morceaux et la masse ; devant, les dalles dressées par la cloche de lumière */

@@ -67,4 +67,4 @@ const cuit=n=>{const e=m(n).lieu==='tour'?'p3':'p1',C=CUIT[e];LB.mem.use('c1-tra
 const pose=(c,n,q=1)=>{if(q>=1)CASSE.pose(c,cuit(n));else if(q>0)CASSE.sol(c,{...m(n),eclats:0},q)};
 /* des éclats sautent du trou et retombent ; n combien, k force */
 const sautent=(c,x,y,u,n,k,sd,mat)=>{if(u<=0||u>1)return;for(let i=0;i<n;i++){const a=HZ(i,sd)-.5,v=130+200*HZ(i,sd+1),X=x+a*110*k+a*300*k*u,Y=y-v*k*u+560*u*u,y1=y+(HZ(i,sd+2)-.5)*22;if(Y<y1)FXN.pierre(c,X,Y,3+6*HZ(i,sd+3)*k,u*(i%2?8:-7)+i,mat,0,i)}};
-return{m,cuit,pose,/* la marque sur un sol recopié, glissée de dx (SOMMET) */glisse(c,n,src,dx){const d=DEF_[n]();CASSE.sol(c,{...d,src,x:d.x+dx})},ouvre:u=>u<=0?0:u>=TRACES_T.ouvre?1:ez(u/TRACES_T.ouvre)*.999,saute:(c,n,u,q,k,sd)=>sautent(c,m(n).x,m(n).y,u,q,k,sd,m(n).lieu==='tour'?'nuit':'feu')}})();
+return{m,cuit,pose,ouvre:u=>u<=0?0:u>=TRACES_T.ouvre?1:ez(u/TRACES_T.ouvre)*.999,saute:(c,n,u,q,k,sd)=>sautent(c,m(n).x,m(n).y,u,q,k,sd,m(n).lieu==='tour'?'nuit':'feu')}})();
