@@ -158,3 +158,4 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - 26 déc. 2026, secousses : `draw` prend `LB.ailes.bords(ctx)` une fois la caméra posée et le rend avant la vignette, plus de bande au bord.
 - 26 déc. 2026, symboles tissés : `17-decors.js` : l'ancre des tentures passe par `LB.tisse` (`ANCRE`) ; elle est cuite avec la tenture, coût nul.
 - 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : `th.sans` = contact sans dôme, le coup compte `TENIR.passe` après ; `SUR.porteur` (le dôme porte le sort), `SUR.reste` (dôme qui s'efface sous ce qui coule encore).
+- 26 déc. 2026, tenirs, second lot (docs/decisions/2026-12-26-tenirs-14-sorts.md) : `SUR.cloches` (ondes des cloches de la Sans-Fond), `tenuPar` garde ce que le dôme portait à la fin du sort.

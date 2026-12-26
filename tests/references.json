@@ -107,7 +107,7 @@
  "p1-souffle":{"sort":"souffle","t":[0,2],"sha":{"0":"0fe9b63fb870","2":"f429a017c2f6"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
  "p1-vagues":{"sort":"vagues","t":[0,2],"sha":{"0":"ea78253d50ea","2":"823dfe139120"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
  "p2-estoc":{"sort":"estoc","t":[-0.1],"sha":{"-0.1":"df0df729ceca"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
- "p2-taille":{"sort":"taille","t":[-0.1,0.5],"sha":{"-0.1":"80f7ea910f17","0.5":"447b3f81010b"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
+ "p2-taille":{"sort":"taille","t":[-0.1,0.5],"sha":{"-0.1":"80f7ea910f17","0.5":"93ab98b8e8ad"},"accord":{"date":"2026-12-26","mots":"sorts avant pret top valide","decision":"docs/decisions/2026-12-26-tenirs-14-sorts.md"}},
  "p2-ronde":{"sort":"ronde","t":[0,2],"sha":{"0":"b121822e5705","2":"81f53781a3a6"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
  "p2-nuit":{"sort":"nuit","t":[0,2],"sha":{"0":"9195f2d209f3","2":"87a67b209b14"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
  "p3-feuillet":{"sort":"feuillet","t":[-0.1,0.5],"sha":{"-0.1":"a7e6fe501636","0.5":"ba2fdfe494c1"},"accord":{"date":"2026-12-26","mots":"c'est différent du rouge de l'erreur, ça indique la recup, ça me va pour uniformiser ça","decision":"docs/decisions/2026-12-26-commun-ecarts.md"}},

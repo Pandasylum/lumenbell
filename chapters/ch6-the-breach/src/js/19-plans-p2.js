@@ -39,7 +39,7 @@ const planAnneau=(dif)=>()=>{const t0=.95,tl=2.05,T1=2.35,tf=3.45,T2=4.05,H0=T2+
  /* Difficile : l'anneau passé derrière lui se lève et s'enroule. ang : angle de l'anneau (PI à gauche, au-delà il passe derrière lui) ; la chaîne déjà posée va de 0, côté Roi, jusqu'à lui.
     tour(t,a) : point de la spire, [x, y, profondeur] ; elle monte du sol, se resserre sans toucher la garde, puis se desserre et se déroule */
  const lev=t=>ez(S01(t,T2+.55,H0-T2-.55)),ang=t=>t<H1?PI+TAU*(.5*ez(S01(t,H0-.5,.5))+S01(t,H0-.12,H1-H0+.12)):(PI+TAU*1.5)*(1-ez(S01(t,H1,.5))),
- tour=(t,a)=>{const q=lev(t)*(1-.75*S01(t,H1,.5)),m=Math.sin(a),R=lp(178,lp(168,156,S01(t,H0,1)),lev(t))+70*S01(t,H1,.5)+2.5*Math.sin(t*31)*S01(t,H0,.2)*(1-S01(t,H1,.1));return[HX+6+Math.cos(a)*R,lp(HYs,HY-56+m*24-17*(a/TAU-.5),q),m]},
+ tour=(t,a)=>{const q=lev(t)*(1-.75*S01(t,H1,.5)),m=Math.sin(a),R=lp(178,lp(168,156,S01(t,H0,1)),lev(t))+70*S01(t,H1,.5)+2.5*Math.sin(t*31)*S01(t,H0,.2)*(1-S01(t,H1,.1));return[HX+6+Math.cos(a)*R*(1-.78*serreD()*lev(t)),lp(HYs,HY-56+m*24-17*(a/TAU-.5),q),m]},
  noue=t=>dif&&t>=T2+.35&&t<H1+.5;
  /* la chaîne nouée, d'un seul côté de lui : devant large, derrière fine et sombre */
  const spire=(c,t,X,dev)=>{const a=ang(t),n=Math.max(6,Math.ceil(a/.12)),A=X.G.pr,B=tour(t,0),k=lev(t);let L=[];const sort=()=>{if(L.length>1)CD.maillons(c,L,dev?7.8:5.6,dev?.66:.26,k<.2?{sol:HYs+2}:{});L=[]};
@@ -199,7 +199,7 @@ const pRage1B=()=>{const x=600,A1=1.75,A2=2.6,F0=decale(planAnneau(1)(),2.45),c1
 /* ---- Difficile, partie 2, rage 2 : l'étreinte ---- une griffe, les bras sous la dalle, le grand bras, une griffe, puis tous les bras se referment sur la garde */
 const pRage2B=()=>{const x=590,D=1.1,B=pBras(),A1=1.55,T2=2.85+D,A3=4.25+D,A4=6.35,H0=A4+1.5,H1=H0+1.25,c0=H1+.12,h=c0+1.75,Sc=ARRACHE_F(),kE=t=>S01(t,H0-.55,.4)*(1-S01(t,c0+.02,.22)),b=f=>function(c,t,X){f.call(B,c,t-D,X)};
  /* un bras : de la poitrine au bord du dôme, puis autour de lui, d'abord derrière */
- const tour=(t,i,X,v)=>{const A=X.G.B(...ARR6.R[i].slice(0,2)),R=[150,136,120][i],y=[HY-14,HY-52,HY-104][i],ry=[24,20,16][i],w=ez(S01(t,H0-.4+.06*i,.75))*[1.32,1.2,.62][i]*TAU,se=1-.05*S01(t,H0,H1-H0)*(1+Math.sin(t*26+i)),a=-w*v;return[HX+6+Math.cos(a)*R*se,y+Math.sin(a)*ry-8*v,Math.sin(a),A,w]};
+ const tour=(t,i,X,v)=>{const A=X.G.B(...ARR6.R[i].slice(0,2)),R=[150,136,120][i],y=[HY-14,HY-52,HY-104][i],ry=[24,20,16][i],w=ez(S01(t,H0-.4+.06*i,.75))*[1.32,1.2,.62][i]*TAU,se=1-.05*S01(t,H0,H1-H0)*(1+Math.sin(t*26+i)),a=-w*v;return[HX+6+Math.cos(a)*R*se*(1-.76*serreD()),y+Math.sin(a)*ry*(1-.5*serreD())-8*v,Math.sin(a),A,w]};
  const enlace=(c,t,X,av)=>{const k=kE(t);if(k<=0)return;ARR6.R.forEach(([,,W],i)=>{const p0=tour(t,i,X,0),A=p0[3],u=ez(k),P=[],n=16;
    /* l'approche */if(!av){const Z=[lp(A[0],p0[0],u),lp(A[1],p0[1],u)],Q=[];for(let j=0;j<=n;j++){const v=j/n,q=1-v,m=[lp(A[0],Z[0],.45),Math.min(A[1],Z[1])-30+22*i+5*Math.sin(t*6+i)];Q.push([q*q*A[0]+2*q*v*m[0]+v*v*Z[0],q*q*A[1]+2*q*v*m[1]+v*v*Z[1]])}ruban(c,enRuban(Q),W*1.05,{v:.42,suc:i%2?1:-1,lueS:.6,eff:.12});racineU(c,Q[0],Q[3],W*Math.min(1,k*3),t+i)}
    if(p0[4]<.1||k<.9)return;let L=[];const N=46,sort=()=>{if(L.length>2){const fin=L.fin;ruban(c,enRuban(L),W*(av?1.15:.86),{v:av?.46:.24,suc:i%2?1:-1,lueS:av?.7:.2,eff:fin?.8:.08})}L=[]};
