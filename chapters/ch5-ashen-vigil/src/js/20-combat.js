@@ -62,7 +62,7 @@ function combat5(D){
     const loin=(q,d)=>{q.manque=1;(ferme?['ts','hit']:['to','tc','op','ts','hit','fe']).forEach((n,i)=>{q[n]=LOIN+i});if(ferme)q.fe=t-d;q.gu=t-d+.9};
     if(T.perce!=null){o.ts2=LOIN;o.hit2=LOIN+1;o.fe2=t}else loin(o,0);if(p.sorts)p.sorts.forEach(({q,D:d})=>loin(q.ouv,d));p.tb=null;{const n=S.blesse;p.bl=()=>n}
     if(p.nuit&&!ult){const n0=p.nuit(t);p.nuit=s=>n0*(1-ez(S01(s,t,.9)))}
-    const base=Object.assign({},P);delete base.pieds;const but=ult?D.reprise[1]:Object.assign({},D.garde,{pose2:0}),d=Math.min(reste,Math.max(TPS.retour*.6,Math.abs(P.x-but.x)/110)),r={K:D.retour?D.retour(p,t,base,but,d):[[0,base],[.12,{}],[d,but]],len:d+.6,bl:p.bl,chocs:[],jeu:1,etat5:p.etat5};if(D.echoue)D.echoue(p,t,d);D.pose(r);while(r.pousse&&!r.pousse(1e4));
+    const base=Object.assign({},P);delete base.pieds;const but=ult?D.reprise[1]:Object.assign({},D.garde,{pose2:0}),d=Math.min(reste,Math.max(TPS.retour*.6,Math.abs(P.x-but.x)/110,/* le Veilleur tombe : rien ne presse son demi-tour */S.hp<=0&&D.reste&&D.reste(P)?TPS.demiTour:0)),r={K:D.retour?D.retour(p,t,base,but,d):[[0,base],[.12,{}],[d,but]],len:d+.6,bl:p.bl,chocs:[],jeu:1,etat5:p.etat5};if(D.echoue)D.echoue(p,t,d);D.pose(r);while(r.pousse&&!r.pousse(1e4));
     const f0=p.f;p.f=s=>s<=t?f0(s):melePose(P,r.f(s-t),ez((s-t)/.3));p.f0=p.f;p.pasA=(p.pasA||[]).filter(z=>z.t<t).concat((r.pasA||[]).map(z=>Object.assign({},z,{t:z.t+t})));
     T.arret={t,gt};T.fin=gt+reste;if(ult)J().reprise=true}
   /* ---- jugement ---- */

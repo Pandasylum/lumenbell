@@ -94,7 +94,10 @@
   },
   "jeu": {
    "phase1 calques": 34,
-   "phase1 mpx": 4
+   "phase1 mpx": 3.5,
+   "phase2 calques": 50,
+   "phase2 mpx": 3.9,
+   "phase2 traces": 1577
   }
  },
  "sons": {
