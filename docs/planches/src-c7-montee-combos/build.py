@@ -38,6 +38,9 @@ js=un(js,"const E1=EK[0],","const TR0=[];/* le premier coup : la trace du bâton
 js=un(js,"V.reagit=u=>{","V.reagit=u_=>{const u=u_-(DC-1.17);")
 # la première salle garde la pierre du temple telle quelle : l'onde y lève aussi ses vraies dalles
 js=un(js,"VI.S.te(()=>{const im=","(VI.S.te||(f=>f()))(()=>{const im=")
+# la braise sous les dalles levées : un creux sombre au fond, le feu couve vers nous et rougit la tranche des dalles
+js=un(js,"c.fillStyle=o.lum;c.fillRect(E0[0],y0+3,C0[0]-E0[0]+9,y1-y0);c.restore()}","{const G=c.createLinearGradient(0,y0+1,0,y1+1);G.addColorStop(0,'#1a0c18');G.addColorStop(.45,'#5e2018');G.addColorStop(.85,'#c8561f');G.addColorStop(1,'#7a2c1a');c.fillStyle=G}c.fillRect(Math.min(A0[0],E0[0])-2,y0-1,U+60,y1-y0+3);c.restore()}")
+js=un(js,"K6.ligne(c,[[E[0],E[1]+ep],[C[0],C[1]+ep]],T('temple',.1),1.2);","if(o.lum&&z>3){const Y=Math.max(E[1],C[1])+ep,G=c.createLinearGradient(0,Y-ep,0,Y);G.addColorStop(0,'rgba(255,130,56,0)');G.addColorStop(1,'rgba(255,130,56,.5)');c.save();c.globalAlpha*=Math.min(1,k);K6.poly(c,[E,C,[C[0],C[1]+ep],[E[0],E[1]+ep]],G);c.restore()}K6.ligne(c,[[E[0],E[1]+ep],[C[0],C[1]+ep]],T('temple',.1),1.2);")
 i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+'\n'.join(own(f) for f in ['feu6.js','gestes1.js','combo1.js','combo2.js','suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(planCombo(0),planCombo(1))}"+js[j:]

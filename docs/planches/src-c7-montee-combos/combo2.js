@@ -21,4 +21,4 @@ SO7[0][1]={lab:'Le marteau de guerre',mk:(D,d)=>{const h=1.55,fe=d?h+.98:0,st=(d
  dev(c,s,a,q){const m=q.m,o=this.fl(s,q),k=o.k;
   /* 1. le marteau s'arrête sur la garde : gerbe du fer rougi */const g0=m.g[0],p=g0.rate?[HX+24,ZV-86]:[PG[0]+10,PG[1]-18];creve(c,p,(s-m.h)*1.9,.62,17,g0.rate?null:-.5);
   /* 4. le torrent : il sort de la poitrine et nous arrive en pleine face */if(s>m.e[0]&&s<m.f1+1){VI.lueur(c,s,o,1);const S=o.S,G=FE.flot(s,{S:i=>[S[0]-6+18*(HZ(i,91)-.5),S[1]+34*(HZ(i,92)-.5)],t0:m.e[0],t1:m.e[1],k,ep:112,sd:31,D:[.42,.32,.4]});FE.peint(c,G.F,G.B,{vitre:k});contactV(c,s,m.f,m.f1,k)}},
- trac(c,s,q){brule(c,s-q.m.f-.3)}};
+ trac(c,s,q){suie(c,s-q.m.f-.3,HX+RD+6)}};

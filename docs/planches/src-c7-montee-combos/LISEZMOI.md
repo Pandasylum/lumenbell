@@ -19,3 +19,4 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 - L'arme se lève devant lui (`PO7.arme`) : derrière l'épaule, elle sort du cadre et la feinte ne se lit plus.
 - `det` d'un géant : le cinquième nombre est la force de la teinte, le sixième celle du halo, pour ce qui n'est pas son point faible.
 - Contre en deux coups : `DM` le menton, `DC` le crâne, où l'ombre se brise.
+- Marques au sol (Kevin, 26 déc. : « onde, fissure, ect bien intégré dans le décors, pas en effet moche mis par dessus ») : l'onde lève les vraies dalles, la fissure est découpée dans l'image du sol, `suie` teinte ces dalles et la braise rougeoie dans leurs vrais joints, lus dans l'image. Jamais d'ellipse floue posée dessus.

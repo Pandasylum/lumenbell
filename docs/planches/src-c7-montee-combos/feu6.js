@@ -40,4 +40,4 @@ function langues(s,o){const F=[],B=[],k=o.k;if(k<=.02)return{F,B};const n=o.n||4
 const trainee=(s,f,e,du,n,sd)=>{const F=[];for(let i=0;i<n;i++){const P=[],d=(HZ(i,sd+1)-.5)*e*1.5,D=du*(.5+.7*HZ(i,sd+2));for(let j=0;j<=M;j++){const u=j/M,p=f(s-D*u-.012*i/n);P.push([p[0]+d*(1-.3*u)*.7+5*u*Math.sin(u*6+i-s*14),p[1]+d*.7-26*u*u*(.4+HZ(i,sd+3))])}F.push({P,e:e*(.45+.4*HZ(i,sd+4)),m:0,c:Math.abs(d)/e,i})}return F};
 /* braises : des points chauds portés, jamais des traits */
 const braises=(c,L)=>{for(const [x,y,r,a,n] of L){if(r<.3||a<=0)continue;c.globalAlpha=Math.min(1,a);c.fillStyle=n%3?'#ffb24a':'#ffecb8';c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.globalAlpha=1};
-return{peint,flot,langues,trainee,braises,nuee,forme}})();
+return{peint,flot,langues,trainee,braises,nuee,forme,bruit:br2}})();
