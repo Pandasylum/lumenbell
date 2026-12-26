@@ -160,9 +160,9 @@ function mainsE(g,E){return ESP.mains&&ESP.mains[0]||ESP.main(E,g)}
 /* la hampe sonne la dalle, l'ombre en sort et passe sur le dôme */
 const DF={pl:.95,t:1.4,r:2.6};const defS=tempsR({nom:'L’ombre déferle',dur:DF.r,coups:P=>ombre([{t:DF.pl,sorte:'dalle',x:P(DF.pl).lan[0]-10,k:1.35,son:'ombre'}]),gestes:()=>[{k:'tenir',de:DF.t-.24,t:DF.r,ca:-.5,ca3:-.62,coups:[DF.t,DF.t+.4,DF.t+.8]}],sec:[[DF.pl,12]],vent:u=>.6*sm(w(u,DF.pl,DF.pl+.2))*(1-sm(w(u,DF.r-.3,DF.r+.3))),
  clesH:[[0,{}],[.25,{dm:1,tw:-6,a:-.05,x:-58,by:3}],[.55,{x:-49,y:-188,ap:0,an:1.72,tw:-9,a:.1,bx:6,by:-2,ra:.1,v:.6}],[.78,{x:-46,y:-201,an:1.82,a:.16,bx:9,by:-5}],[DF.pl,{x:-80,y:-112,gl:12,ap:1,an:1.55,a:-.32,bx:-15,by:21,ra:.12,tw:-11,v:1.2},'in'],[1.15,{by:28,a:-.36}],[2.4,{by:22,a:-.28}],REV(3)],
- marque(c,u,X){if(X.F.opt.fort)US_.vague(c,u,vagO(X),0)},dos(c,u,X){if(!X.F.opt.fort)nappeO(c,u,DF.t,DF.r-.5,X.k,false)},dev(c,u,X){if(X.F.opt.fort)US_.vague(c,u,vagO(X),1);else nappeO(c,u,DF.t,DF.r-.5,X.k,true)},
+ marque(c,u,X){if(X.F.opt.fort)US_.deborde(c,u,vagO(X),0)},dos(c,u,X){if(!X.F.opt.fort)nappeO(c,u,DF.t,DF.r-.5,X.k,false)},dev(c,u,X){if(X.F.opt.fort)US_.deborde(c,u,vagO(X),1);else nappeO(c,u,DF.t,DF.r-.5,X.k,true)},
  rate:{touche:.14,tot:DF.t+.6,chute:.14,dev(c,g){choc(c,[HX+10,GY-60],g,1.2,PI,291,OBC)}}});
-/* l'ultime : le puits déborde (US_.vague) */
+/* l'ultime : le puits déborde (US_.deborde) */
 const vagO=X=>({l0:.2,l1:DF.pl-.06,t:DF.t,r:DF.r,H:340,k:()=>X.k});
 /* la main s'abat, et rentre */
 const abatS=tempsR({nom:'La main s’abat',dur:MU.saut,coups:mainS.coups,bruits:[[.1,'arrache',.7]],gestes:()=>[{k:'saut',t:MU.saut}],sec:[[.2,5],[MU.T,15]],vent:mainS.vent,susp:u=>{const k=sm(w(u,.25,.75))*(1-sm(w(u,2.2,2.7)));return[112*k+5*Sn(u*2)*k,-64*k]},clesH:[[0,{}],[.4,{a:.14,by:2,ra:-.4,hx:16,hy:-120,x:-60}],[1.9,{a:.1}]],marque:mainS.marque,dev:mainS.dev,

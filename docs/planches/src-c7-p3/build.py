@@ -65,6 +65,13 @@ def jetfeu():  # le jet du Dragon du Chapitre VI, lu dans ses planches
     r=k('const repere=','const POUSSE=');j=k('const jetFeu=','/* la lumière du Veilleur');import re
     i=r.index('const flammeJ=');n=r.index('\n',i);r=r[:i]+'const flammeJ=langue;'+r[n:]
     return r+j
+def geants():  # les géants de la montée, dans l'encre de l'Umbryn (encre.js) : teinte, bords, fin ; le reste est lu tel quel
+    s=(COM/'geants.js').read_text(encoding='utf-8')
+    a=s.index("plein(O,'color','#4f6ba6')");z=s.index("/* le seul détail coloré */",a);s=s[:a]+"ENCRE.teinte(O,F,G,tq);\n  "+s[z:]
+    s=un(s,"if(mort!=null)fini=casse(c,O,mort,o.hit||I.coeur,{cle,sol:4,sens:o.sens==null?-.3:o.sens,chaud:o.chaud,dur:1.75});","if(mort!=null)fini=ENCRE.coule(c,O,mort,o.hit||I.coeur,t,o.sans&&o.sans.map(v=>v/s));")
+    s=un(s,"}else pose(c,O);\n  c.restore();","}else{const k=o.fr==null?1:o.fr;ENCRE.bord(c,O,t,0,cle,k);pose(c,O);ENCRE.bord(c,O,t,1,cle,k)}\n  c.restore();")
+    s=un(s,"'#24356e'","'#2a1a5e'")
+    i=s.index("function geant(c,k,x,y,t,o)");return s[:i]+own('encre.js')+s[i:]
 def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
@@ -73,7 +80,7 @@ def script(p):
     mart=rd('shared/js/39-marteler.js')
     i=js.index("LB.lang.cur='fr';");js=js[:i]+('' if 'LB.CHUTE_T=' in js else rd('shared/js/20-chute.js')+'\n')+('' if 'LB.marteler=' in js else mart+'\n')+js[i:]  # la chute commune du Veilleur, puis le marteler
     # les géants : seulement là où ils servent
-    if p>1:js=un(js,"\nconst US={};const C7=","\n"+('' if '33-lointains.js' in G.SHARED else rd('shared/js/33-lointains.js')+'\n')+G.js(rd)+(COM/'geants.js').read_text(encoding='utf-8')+'\n'+(COM/'fantomes.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
+    if p>1:js=un(js,"\nconst US={};const C7=","\n"+('' if '33-lointains.js' in G.SHARED else rd('shared/js/33-lointains.js')+'\n')+G.js(rd)+geants()+'\n'+(COM/'fantomes.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
     if p>1:  # le vortex commun du lot 2 n'a plus de table de formes : les géants du C6 gardent seulement leurs tons
         i=js.index("Object.assign(VO.NOY.sh,");js=js[:i]+js[js.index("});",i)+3:]
     js=un(js,"\nconst US={};const C7=","\n"+finale()+(COM/'notre.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
@@ -84,7 +91,7 @@ def script(p):
     # l'étoffe : la largeur de chaque maille ne change jamais, elle se calcule une fois
     js=un(js,"const larg=(i,j)=>{const a=col(","const LM=[],larg=(i,j)=>LM[i*NN+j]??(LM[i*NN+j]=larg_(i,j)),larg_=(i,j)=>{const a=col(")
     # la matière de ses sorts : les effets communs (LB.matiere), ce fichier ne choisit que les tons
-    js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
+    js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js','29-matiere-plante.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
     js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S,F);if(hal)")
