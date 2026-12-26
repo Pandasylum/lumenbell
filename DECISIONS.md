@@ -307,3 +307,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Images de référence : un seul navigateur les prend et les juge (`NAVIGATEUR`), en ligne comme sur nos machines ; seuils inchangés · docs/decisions/2026-12-26-images-stables.md
 - 2026-12-26 · Effets communs, lot 2 : eau, glace, plante, foudre, boule du vortex, un seul dessin ; nappe à bords nets pour le C7 (`LB.matiere.nappe`) · docs/decisions/2026-12-26-effets-communs.md
 - 2026-12-26 · C7 phase II, le combat contre le Premier (planche validée) : hallebarde au lieu de l'épée, quatre sorts, deux rages et l'ultime, percer pour conclure, feinte par image transparente, effets communs · docs/decisions/2026-12-26-c7-combat-premier.md
+- 2026-12-26 · C7, la cape du Premier s'arrache à la fin de la phase II ; courte et déchirée en phase III, botte et cheville redessinées, fils noués aux poignets (planches) · docs/decisions/2026-12-26-cape-du-premier.md
