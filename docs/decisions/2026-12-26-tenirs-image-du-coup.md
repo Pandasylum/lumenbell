@@ -14,3 +14,5 @@ Ce qui change, par chapitre :
 - C6 : la boule touche à l'instant du coup (elle arrivait 0,3 s après) ; sans dôme, les flammes se referment sur lui à la fin de la grâce, et rien ne forme de boule.
 
 Pas touché, à montrer d'abord en planche : les sorts dont le dessin lui-même doit changer (C2 phase III, C4 phases II et III, C3 `ults 1`, C6 `etole` et rages).
+
+Images de référence du C2 (`p3-faisceau`, `p3-vagueroi`, `p3-maree`) : le dôme reste visible pendant que le sort finit de passer. Accord de Kevin le 26 déc. 2026, 17 h 52 UTC, choix fait sur une carte (« Accepter les trois images du C2 où le dôme reste visible ? ») : « Oui, le dôme reste visible ».
