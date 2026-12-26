@@ -287,3 +287,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C1 : ailes du Colosse posées au sol ; fins du C2 et du C3 inchangées, la composition prime · docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md
 - 2026-12-26 · C4, C5, C6 : tours lointaines, neige, cendre et mer de nuages reprises ; tour V commune · docs/decisions/2026-12-26-tours-lointaines.md
 - 2026-12-26 · C7 : plans et textes des trois fins, titre « Le serment », bilan du lore (huitième ligne = Umbryn seule, plus d'issue de référence, un Lié libéré repose en paix) · docs/decisions/2026-12-26-c7-textes-des-fins.md
+- 2026-12-26 · Symbole sur un tissu : tissé dans l’étoffe par `LB.tisse`, il suit les plis et la lumière (Veilleur, bannières, étoles) · docs/decisions/2026-12-26-symboles-tisses.md
