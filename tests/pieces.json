@@ -19,7 +19,6 @@
     "shared/js/33-bati.js#tige6"
    ],
    "image": "docs/catalogue/fers.webp",
-   "attend": "PR 680",
    "accord": {
     "date": "2026-12-26",
     "mots": "effet chaîne, crochet 100% mieux",
@@ -680,7 +679,7 @@
    "feu": 1
   },
   "chapters/ch5-ashen-vigil/src/js/89-cine-breche.js": {
-   "fers": 3,
+   "fers": 2,
    "mains": 1,
    "tour": 2,
    "porte": 4
@@ -702,7 +701,6 @@
   },
   "chapters/ch6-the-breach/src/js/14-decors.js": {
    "porte": 4,
-   "fers": 1,
    "tour": 1
   },
   "chapters/ch6-the-breach/src/js/15-matiere.js": {
@@ -710,7 +708,6 @@
    "fers": 1
   },
   "chapters/ch6-the-breach/src/js/17-pousse.js": {
-   "feu": 1,
    "pilier": 1
   },
   "chapters/ch6-the-breach/src/js/17-ruines.js": {
@@ -735,8 +732,7 @@
   },
   "chapters/ch6-the-breach/src/js/19-plans-p1.js": {
    "feu": 1,
-   "porte": 1,
-   "explosion": 1
+   "porte": 1
   },
   "chapters/ch6-the-breach/src/js/19-plans-p2.js": {
    "fers": 1
@@ -895,13 +891,12 @@
    "fers": 2
   },
   "docs/planches/src-c6-scenes": {
-   "fers": 5
+   "fers": 4
   },
   "docs/planches/src-c6-sorts": {
    "vague": 1,
    "fers": 2,
    "feu": 2,
-   "explosion": 1,
    "givre": 1
   },
   "docs/planches/src-c7-montee": {
@@ -1041,13 +1036,11 @@
   "chapters/ch5-ashen-vigil/src/js/11-argente.js": 1,
   "chapters/ch5-ashen-vigil/src/js/12-cendre-argent.js": 1,
   "chapters/ch5-ashen-vigil/src/js/21-p1-plans.js": 1,
-  "chapters/ch5-ashen-vigil/src/js/30-p2-geant.js": 2,
   "chapters/ch5-ashen-vigil/src/js/33-p2-contres.js": 1,
-  "chapters/ch5-ashen-vigil/src/js/89-cine-breche.js": 3,
+  "chapters/ch5-ashen-vigil/src/js/89-cine-breche.js": 1,
   "chapters/ch6-the-breach/src/js/13-monstre.js": 1,
-  "chapters/ch6-the-breach/src/js/14-decors.js": 7,
+  "chapters/ch6-the-breach/src/js/14-decors.js": 3,
   "chapters/ch6-the-breach/src/js/16-dragon.js": 1,
-  "chapters/ch6-the-breach/src/js/17-volume-decor.js": 2,
   "chapters/ch6-the-breach/src/js/19-x-films.js": 1,
   "chapters/ch6-the-breach/src/js/19-y-scenes.js": 1,
   "shared/js/33-bati.js": 1,
@@ -1060,11 +1053,11 @@
   "docs/planches/src-c5-cines": 1,
   "docs/planches/src-c5-decors": 7,
   "docs/planches/src-c5-p1": 1,
-  "docs/planches/src-c5-p2": 3,
+  "docs/planches/src-c5-p2": 1,
   "docs/planches/src-c5-persos": 6,
   "docs/planches/src-c6-persos": 3,
-  "docs/planches/src-c6-scenes": 8,
-  "docs/planches/src-c6-sorts": 4,
+  "docs/planches/src-c6-scenes": 4,
+  "docs/planches/src-c6-sorts": 2,
   "docs/planches/src-c7-communs": 4,
   "docs/planches/src-c7-montee": 19,
   "docs/planches/src-c7-premier": 15,

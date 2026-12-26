@@ -19,7 +19,7 @@ const lum=(b,k)=>a=>b+k*jour(a);
 /* rayons */const rT=y=>40+(y+52)/58*13,rF=y=>31+(y+232)/175*6,rM=y=>y>-57?rT(y):y>-232?rF(y):38;
 const CH=38,DAL=47,AV=48;   /* chambre, dalle de la galerie, avant-toit */
 /* ouvertures : [x, demi-largeur, bas, haut, profondeur, arrondi] */
-const BAIES=[[-24.5,8.2,-256,38,5,1],[0,9.6,-255,46,5,1],[24.5,8.2,-256,38,5,1]],FEN=[[13,-203],[-15,-187],[17,-166]],VER=[-1,12,-103,60,4.5,1],FE2=[[-20,-84],[16,-62]],SOU=[-31,-1];
+const BAIES=[[-24.5,8.2,-256,38,5,1],[0,9.6,-255,46,5,1],[24.5,8.2,-256,38,5,1]],FEN=[[13,-203],[-15,-187],[17,-166]],VER=[-1,12,-103,60,4.5,1],FE2=[[-20,-84],[16,-62]],SOU=[-20.5,-1];
 const fenO=(x,y)=>[x,2,y,14,4,0],SOUO=[SOU[0],7.4,SOU[1],10.5,4,1],PORTE=[4,9.4,3,30,5,1];
 /* contour d'une ouverture, agrandi de e, à la profondeur d dans le mur */
 const forme=(o,e,d)=>{const [x,w0,y,h,,rond]=o,r=rM(y-h*.4),a0=Math.asin(x/r),w=w0+e,q=new Path2D(),P=[[-w,-e*.6]],n=10;if(rond)for(let i=0;i<=n;i++){const u=-1+2*i/n;P.push([w*u,h+e-w*1.12*(1-Math.pow(1-Math.abs(u),.62))])}else P.push([-w,h+e],[w,h+e]);P.push([w,-e*.6]);

@@ -4,7 +4,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 
 | Pièce | Image | Dessin à reprendre | Accord de Kevin |
 |---|---|---|---|
-| Crochet, anneau, platine : vieux fer rouillé | ![](fers.webp) | `shared/js/33-bati.js#crochet6`<br>`shared/js/33-bati.js#anneauMur6`<br>`shared/js/33-bati.js#anneauSol6`<br>`shared/js/33-bati.js#platine6`<br>`shared/js/33-bati.js#tige6`<br>(arrive avec : PR 680) | « effet chaîne, crochet 100% mieux », 2026-12-26 |
+| Crochet, anneau, platine : vieux fer rouillé | ![](fers.webp) | `shared/js/33-bati.js#crochet6`<br>`shared/js/33-bati.js#anneauMur6`<br>`shared/js/33-bati.js#anneauSol6`<br>`shared/js/33-bati.js#platine6`<br>`shared/js/33-bati.js#tige6` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Chaîne : maillons posés un à un | ![](chaine.webp) | `ch6-the-breach/11-kit6.js#chaine`<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
 | Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
@@ -22,7 +22,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 
 - **Escalier** : aucun dessin commun validé. Le plus abouti est celui de la salle du C2 (`17-decors.js`) : ![](escalier.webp)
 - **Poussière** : celle des C5 et C6 passe dans les effets communs, chaque chapitre garde sa couleur : ![](poussiere.webp)
-- **Porte** : les bustes de l’arc attendent encore l’avis de Kevin (PR 680).
+- **Porte** : les bustes de l’arc (`shared/js/33-bati.js#cleMuette6`) sont choisis par Kevin, « Mais bien » (`docs/decisions/2026-12-26-raccords-c5-c6-bis.md`).
 - **Mains** : chaque boss a les siennes ; celle-ci est le modèle de prise et d’articulation, pas un dessin à recopier.
 - Même fer, posé au sol : ![](fers-sol.webp)
 

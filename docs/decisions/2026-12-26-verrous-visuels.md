@@ -26,4 +26,4 @@ Accords cités par le catalogue : métal, 15 h 37 UTC, « effet chaîne, crochet
 - Une planche en une seule page sans dossier `src-…` : rien ne la lit.
 
 ## Réglages
-Image de 480 × 216, 2,7 Mo en tout. Une image a changé si trois carrés de 8 × 8 bougent de plus de 6 sur 255 ; à cinq reprises, machine chargée comprise, aucune fausse alerte. Une différence est rejouée avant d'échouer. Une chaîne grossie de 15 % ou une tour élargie de 8 % est vue. Coût : une image de sort ou de scène validée exige un accord à chaque changement voulu, y compris quand un effet commun change partout.
+Image de 480 × 216, 2,7 Mo en tout. Une image a changé si trois carrés de 8 × 8 bougent de plus de 6 sur 255 ; à cinq reprises, machine chargée comprise, aucune fausse alerte. Une différence est rejouée avant d'échouer. Le lissage des lettres est imposé au navigateur (`--font-render-hinting=none`) : sans lui, six titres sur 217 images changeaient dans la CI. Une chaîne grossie de 15 % ou une tour élargie de 8 % est vue. Coût : une image de sort ou de scène validée exige un accord à chaque changement voulu, y compris quand un effet commun change partout.

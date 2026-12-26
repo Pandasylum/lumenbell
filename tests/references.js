@@ -13,6 +13,7 @@ const L=480,H=216,QUAL=.72,HZ=30,VUE=120;   /* VUE : ms peintes avant chaque pho
 /* tolérance : un bloc de 8 × 8 a changé si sa couleur moyenne ou son détail bouge de plus de BLOC (sur 255) ; l'image a changé s'il y en a au moins BLOCS.
    Réglé sur les défauts du 26 décembre : docs/decisions/2026-12-26-verrous-visuels.md */
 const TOL={bloc:6,blocs:3};
+const POLICE='--font-render-hinting=none';   /* sinon chaque machine ajuste les lettres à sa façon : six titres changeaient dans la CI */
 const lis=()=>JSON.parse(fs.readFileSync(BASE,'utf8')),ecris=J=>fs.writeFileSync(BASE,'{\n'+Object.entries(J).map(([c,C])=>`${JSON.stringify(c)}:{\n`+Object.entries(C).map(([k,d])=>` ${JSON.stringify(k)}:${JSON.stringify(d)}`).join(',\n')+'\n}').join(',\n')+'\n}\n')   /* une scène par ligne */;
 const fichier=(ch,sc,t)=>`${ch}/${sc}-${String(t).replace('.','_')}.webp`;
 
@@ -80,7 +81,7 @@ module.exports={film,sorts,PHOTO,octets,compare,verif,TOL,L,H};
 if(require.main===module)(async()=>{const a=process.argv.slice(2);
   if(a[0]==='--verif'){const errs=verif(a[1]);console.log('errs',JSON.stringify(errs,null,1));process.exitCode=errs.length?1:0;return}
   const ch=a.shift(),i=a.indexOf('--accord'),ac=i>=0?accord(a.splice(i,2)[1]):null,J=lis();if(!J[ch]){console.log("voir l'en-tête de tests/references.js");process.exitCode=2;return}
-  const D=Object.entries(J[ch]).filter(([k])=>!a.length||a.includes(k)),errs=[],T0=Date.now(),b=await require('./launch')(),pg=await b.newPage();fs.rmSync(path.join(SORTIE,ch),{recursive:true,force:true});fs.mkdirSync(path.join(SORTIE,ch),{recursive:true});
+  const D=Object.entries(J[ch]).filter(([k])=>!a.length||a.includes(k)),errs=[],T0=Date.now(),b=await require('./launch')([POLICE]),pg=await b.newPage();fs.rmSync(path.join(SORTIE,ch),{recursive:true,force:true});fs.mkdirSync(path.join(SORTIE,ch),{recursive:true});
   const joue=async D=>{const R={},F=D.filter(([,d])=>!d.sort),S=D.filter(([,d])=>d.sort);
     await Promise.all([...Array.from({length:3},async()=>{for(let x;x=F.shift();)try{R[x[0]]=await film(b,ch,x[0],x[1],errs)}catch(e){errs.push(`${ch} ${x[0]} : ${e.message.split('\n')[0]}`)}}),S.length?sorts(b,ch,S,errs).then(o=>Object.assign(R,o)):0]);return R};
   const ecarts=async(D,R,vieille)=>{const E=[];for(const [sc,d] of D)for(const t of d.t){const n=(R[sc]||{})[t],v=vieille(sc,t);if(!n)continue;const r=v?await compare(pg,v,n):{n:1e9};if(r.n>=TOL.blocs)E.push({sc,d,t,n,r,f:fichier(ch,sc,t)})}return E};
