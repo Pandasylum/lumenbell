@@ -210,7 +210,7 @@
   "halo": 4
  },
  "ch6-the-breach/19-y-scenes.js": {
-  "halo": 26
+  "halo": 35
  },
  "ch6-the-breach/19-z-dessin-ferme.js": {
   "halo": 1
@@ -220,5 +220,8 @@
  },
  "ch5-ashen-vigil/33-p2-contres.js": {
   "halo": 4
+  },
+ "ch6-the-breach/19-plans-p3.js": {
+  "halo": 10
  }
 }
