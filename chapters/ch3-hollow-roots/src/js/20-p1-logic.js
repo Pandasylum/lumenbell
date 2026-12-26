@@ -159,7 +159,7 @@ function update(dt){
   S.shake=Math.max(0,S.shake-dt*40);S.flashHit=Math.max(0,S.flashHit-dt*2.2);
   S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&(S.cnt.cn==='fin'||S.cnt.cn==='ult'))?dt/.7:-dt/1.2)));
   if(S.mode==='ko'){if(gt-S.koT>(S.d.trial?LB.scene.chute():PHs().ko.end)&&!S.cleared)fin3();return}
-  if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
+  if(S.mode==='dead'){if(gt-S.deadT>LB.CHUTE_T.ecran&&!S.deadShown){S.deadShown=true;deathCard()}return}
   S.runT+=dt;   /* temps de la run (tableau de l'Épreuve) : seulement le combat, pas les cartes ni les cinématiques */
   LB.hero.step(S.pl,dt,{gesture:'block'});if(S.choc&&gt>=S.choc.t){const h=S.choc.th;S.choc=null;hurt(h);if(S.mode!=='play')return}
   if(S.held)S.amb=gt-S.pressT>TENIR.ambre*FAT()&&!S.th.some(th=>th.learn&&!th.res);   /* la fatigue prévient : le dôme passe à l'ambre */

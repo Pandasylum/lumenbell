@@ -297,7 +297,7 @@ const enFin=p=>S.ph===p&&(S.mode==='ko'||S.mode==='card'&&!!S.cleared);
 function heroPose(t){const p=S.pl;
   if(ENT1.on())return ENT1.hero(t-S.cineT0);if(D2.ENT2.on())return D2.ENT2.hero(t-S.cineT0);if(D3.ENT3.on())return D3.ENT3.hero(t-S.cineT0);
   if(FILM&&FILM.hero){const h=FILM.hero(t);if(h)return h}
-  if(S.mode==='dead')return{pose:'down',o:{k:1}};
+  if(S.mode==='dead')return{pose:'chute',o:{k:1}};
   if(S.ph===3&&D3.GES.heros){const h=D3.GES.heros(t);if(h&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return h}
   if(S.ph===3){   /* phase III : le contre lève la lanterne 1,8 s ; ensuite il regarde le boss tomber (planche c3-boss-p3) */
     const h=D3.finHero(t);if(h)return h;   /* mort du cerf : sa pose vient de la scène */
