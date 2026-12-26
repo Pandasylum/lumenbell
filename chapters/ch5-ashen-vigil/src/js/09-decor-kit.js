@@ -56,13 +56,14 @@ function talus(c,x0,x1,h,seed){const r=rn(seed),n=6,L=[];for(let i=0;i<=n;i++)L.
 /* ---- volume et lumière ---- */
 /* même maçonnerie, deux clartés : l'ombre partout, puis le jour, découpé net, sur les mêmes pierres */
 const eclat=(c,P,f)=>{c.save();c.beginPath();P.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath();c.clip();f();c.restore()};
-/* le jour au bord fondu : la même pierre, d'un ton à l'autre par petits pas ; e largeur de la pénombre, f(ton de 0 à 1) */
-const penombre=(c,P,e,f)=>{const x=P.reduce((a,p)=>a+p[0],0)/P.length,n=4;for(let i=0;i<n;i++)eclat(c,P.map(p=>[p[0]+Math.sign(p[0]-x)*e*(1-2*i/(n-1)),p[1]]),()=>f((i+1)/n))};
+/* le jour au bord fondu : f(x) peint la pierre en plein jour sur un calque à part, découpé par un masque qui s'efface sur e de large, sans palier */
+const penombre=(c,P,e,f)=>{const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X)-e,y0=Math.min(...Y),w=Math.max(...X)+e-x0,h=Math.min(H+20,Math.max(...Y))-y0,k=c.getTransform().a,cx=X.reduce((a,b)=>a+b,0)/X.length,n=28,ca=(g,q)=>LB.cacheLayer(w,h,x=>{x.translate(-x0,-y0);g(x)},{jet:true,k:q}),
+  M=ca(x=>{x.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const d=e*(1-2*(i+.5)/n);poly(x,P.map(p=>[p[0]+Math.sign(p[0]-cx)*d,p[1]]),'rgba(0,0,0,'+(1/n+.002)+')')}},k),L=ca(x=>{f(x);x.globalCompositeOperation='destination-in';x.drawImage(M,x0,y0,w,h)},k);c.drawImage(L,x0,y0,w,h);LB.mem.zero(M);LB.mem.zero(L)};
 /* pilier rond : socle, fût d'assises, corbeille, tailloir ; sd côté du jour, k sa force, v ton de l'ombre */
 function pilier(c,x,b,h,q,o){const V=LB.vol,R=K5.R.pierre,s=Math.abs(x*7+b)|0,sd=o.sd||1,k=o.k==null?.5:o.k,v=o.v==null?.12:o.v,lum=m=>a=>v+.05*Math.cos(a)+m*k*Math.pow(Math.max(0,(Math.sin(a)*sd+.05)/1.05),1.25),E={eye:300-b,D:900,side:sd,R},j=(prof,y0,y1,hh,sw,m,n)=>V.revol(c,{...E,prof,y0,y1,hh,sw,bruit:.08,j:.7,seed:s+n,lum:lum(m)});
   c.save();c.translate(x,b);ombre(c,-sd*q*.4,4,q*2.7,q*.5,.7);
-  let w=j(()=>q*1.72,3,-q*.5,q*.6,q*1.3,1,1);V.arete(c,w,-q*.5,R,sd,.4+k,1);w=j(y=>q*(1.55-.4*cl((-y-q*.5)/(q*.7))),-q*.5,-q*1.2,q*.4,q*1.1,1,2);j(()=>q,-q*1.2,-h+q*1.5,q*.86,q*1.05,1,3);
-  w=j(()=>q*1.14,-h+q*1.62,-h+q*1.38,q*.3,q,1.05,4);V.arete(c,w,-h+q*1.38,R,sd,1.3,1);w=j(y=>q*(1+.72*Math.pow(cl((-y-h+q*1.38)/(q*.96)),1.7)),-h+q*1.38,-h+q*.42,q*.5,q*.6,1.05,5);w=j(()=>q*1.92,-h+q*.42,-h,q*.5,q*1.2,1.1,6);V.arete(c,w,-h,R,sd,.4+k,1.1);
+  let w=j(()=>q*1.72,3,-q*.5,q*.6,q*1.3,1,1);V.arete(c,w,-q*.5,R,sd,.16+.4*k,1);w=j(y=>q*(1.55-.4*cl((-y-q*.5)/(q*.7))),-q*.5,-q*1.2,q*.4,q*1.1,1,2);j(()=>q,-q*1.2,-h+q*1.5,q*.86,q*1.05,1,3);
+  w=j(()=>q*1.14,-h+q*1.62,-h+q*1.38,q*.3,q,1.05,4);V.arete(c,w,-h+q*1.38,R,sd,.2+.5*k,1);w=j(y=>q*(1+.72*Math.pow(cl((-y-h+q*1.38)/(q*.96)),1.7)),-h+q*1.38,-h+q*.42,q*.5,q*.6,1.05,5);w=j(()=>q*1.92,-h+q*.42,-h,q*.5,q*1.2,1.1,6);V.arete(c,w,-h,R,sd,.2+.5*k,1.1);
   if(o.cendre!==0){/* la cendre tient sur le tailloir : on la voit par la tranche, d'en bas ; au pied, elle a glissé des deux côtés, plus d'un que de l'autre */const cv=cl(v+.16+k*.62),Y=-h-q*.4;tas(c,[[-q*1.8,-h-q*.06],[-q*.9,-h-q*.33],[0,Y],[q*.9,-h-q*.33],[q*1.8,-h-q*.06]],q*.5,s,{v:cv,s:sd,deb:2});depot(c,-q*2.5,-q*(.3+.5*(s%3)/2),6,q*.34,s+3,cv*.82);depot(c,q*(.7-.4*(s%2)),q*2.4,6,q*.42,s+5,cv*.92)}c.restore()}
 /* nervure de voûte : dessous sombre, arête du côté du jour, joints */
 function nervure(c,P,w,k){ligne(c,P,T('pierre',.03,.55),w+3);ligne(c,P,T('pierre',.13+.2*k),w);ligne(c,P.map(p=>[p[0],p[1]+w*.27]),T('pierre',.16+.5*k),w*.28);ligne(c,P.map(p=>[p[0],p[1]-w*.3]),T('pierre',.05),w*.22);for(let i=1;i<11;i++){const u=i/11,v=1-u,x=v*v*P[0][0]+2*u*v*P[1][0]+u*u*P[2][0],y=v*v*P[0][1]+2*u*v*P[1][1]+u*u*P[2][1];brise(c,[[x-1,y-w*.42],[x+1,y+w*.42]],T('pierre',.05+.1*k,.8),1.2)}}
