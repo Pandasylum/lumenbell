@@ -23,15 +23,16 @@ def finale():  # la forme finale validée, enfermée : ses noms (salle, Umbryn s
     e=un(e,'},draw};','},draw,finale,avant,lampe,vign,CO,DB,UM,SL,S7,LI,NU,VX,avec(f){const g=K6.R.nuit;K6.R.nuit=NU;try{return f()}finally{K6.R.nuit=g}}};')
     return 'const FIN=(()=>{'+s+'\n'+e+'\n})();\n'
 def fils(s):  # sa main du haut suit le jeu (mx, my), un doigt peut tirer seul (dj) : même dessin, mêmes doigts
-    s=un(s,"W=[lp(R[0],WM[0],s.mar),lp(R[1],WM[1],s.mar)]","W=[lp(R[0],WM[0]+(s.mx||0),s.mar),lp(R[1],WM[1]+(s.my||0),s.mar)]")
+    s=un(s,"W=[lp(R[0],WM[0],s.mar),lp(R[1],WM[1],s.mar)]","W=[lp(R[0],WM[0]+(s.mx||0)+(s.wx||0),s.mar),lp(R[1],WM[1]+(s.my||0)+(s.wy||0),s.mar)]")
     s=un(s,"P=[lp(R[0]-20,PM[0],s.mar),lp(R[1]+30,PM[1],s.mar)]","P=[lp(R[0]-20,PM[0]+(s.mx||0),s.mar),lp(R[1]+30,PM[1]+(s.my||0),s.mar)]")
+    # quand notre contre le touche : le poignet recule (wx, wy), les doigts s'ouvrent (ouv)
     # ses doigts lâchent la margelle, un par un (la : main de gauche, lb : main de droite)
     s=un(s,"P[1]+y+h-6*tic(","P[1]+y+h-((pl>0?s.la:s.lb)?.[i]||0)*(34+5*Math.sin(t*2.3+i))-6*tic(")
     # son autre main du haut descend tenir un deuxième pantin (nx, ny, fl : les doigts se tournent vers le bas)
     s=un(s,"lp(640,128+b*3+10*son,s.corps)]","lp(640,128+b*3+10*son,s.corps)+(s.ny||0)]");s=un(s,"W=[lp(X0+190,968-14*faim+vib,s.corps),","W=[lp(X0+190,968-14*faim+vib,s.corps)+(s.nx||0),")
     s=un(s,"let hx=W[0]+16,hy=W[1]-26;","let hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);") if "let hx=W[0]+16,hy=W[1]-26;" in s else un(s,"hx=W[0]+16,hy=W[1]-26;","hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);")
     s=un(s,"[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,y])","[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,lp(y,-y*.95,s.fl||0)])");s=un(s,"mainU(c,W,[hx,hy],ti,","s._d=ti;mainU(c,W,[hx,hy],ti,")
-    return un(s,"const doigts=(s)=>{","const doigts=s=>doigts_(s).map((d,i)=>[d[0]+(s.mx||0),d[1]+(s.my||0)-(s.dj?s.dj[i]||0:0)]),doigts_=(s)=>{")
+    return un(s,"const doigts=(s)=>{","const doigts=s=>doigts_(s).map((d,i)=>[d[0]+(s.mx||0)+(s.ouv||0)*(i-2)*17,d[1]+(s.my||0)-(s.dj?s.dj[i]||0:0)-(s.ouv||0)*(14+7*Math.abs(i-2))]),doigts_=(s)=>{")
 def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
