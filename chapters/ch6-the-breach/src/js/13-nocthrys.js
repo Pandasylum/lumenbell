@@ -1,6 +1,6 @@
 /* Nocthrys, dragon d'obsidienne. Il regarde à gauche, origine au sol sous le poitrail. Cou, queue et ailes sont vivants (chaînes de plaques), corps, pattes et tête sont cuits.
    La plaie, l'anneau et la chaîne sont ceux du Lié (indices, jamais dits). */
-const NO=(()=>{const {T,piece,cale,pose,bz,lueur,tent,eclat,chaine,tic,cligne,main,coude,TAU,cl,ez,lp,rn,poly,B,ligne,brise}=K6;const Q={};
+const NO=(()=>{const {T,cale,pose,bz,lueur,tent,eclat,chaine,tic,cligne,main,coude,TAU,cl,ez,lp,rn,poly,ligne,brise}=K6;const Q={};
 /* cuirasse d'écailles brisées : rangs d'éclats posés dans une forme ; dir sens des pointes, vf(x,y) clarté, luit : joints violets */
 function plaques(c,S,b,q,dir,vf,seed,o){o=o||{};const r=rn(seed),p=new Path2D();S.forEach((z,i)=>i?p.lineTo(...z):p.moveTo(...z));p.closePath();c.save();c.clip(p);c.fillStyle=o.luit?T('lum',.16):T('obs',.02);c.fillRect(...b);const u=[Math.cos(dir),Math.sin(dir)],n=[-u[1],u[0]],cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,R=Math.hypot(b[2],b[3])/2+q,N=Math.ceil(R/q);
   for(let i=N;i>=-N;i--)for(let j=-N;j<=N;j++){const w=q*(.92+r()*.34),X=cx+u[0]*i*q*.86+n[0]*(j+(i&1)*.5)*q*1.02,Y=cy+u[1]*i*q*.86+n[1]*(j+(i&1)*.5)*q*1.02,g=(a,d)=>[X+u[0]*a*w+n[0]*d*w,Y+u[1]*a*w+n[1]*d*w],jt=()=>(r()-.5)*.16;if(X<b[0]-q||X>b[0]+b[2]+q||Y<b[1]-q||Y>b[1]+b[3]+q)continue;

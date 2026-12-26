@@ -5,7 +5,7 @@
    - épaulière proche : la lame du bas a été forgée sur une plaie, une moitié manque et la bure du Doyen en sort ;
    - cape : déchirée derrière cette épaule, là où la robe l'était.
    Chargé après blessures.js. Branché dans vharos.js et monstre.js par memoire6.py, sans toucher aux sources des boss. */
-{const {T,poly,ligne,piece,galon,rn,lp}=K6,
+{const {T,poly,ligne,piece,galon,rn}=K6,
 /* bande le long d'un tracé, qui s'amincit aux deux bouts ; k largeur, d décalage */
 fus=(c,L,w,k,d,col)=>{const n=L.length-1,A=[],Z=[];L.forEach((p,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,z=w*k*Math.sin(Math.PI*(.1+.82*i/n));A.push([p[0]-(b[1]-a[1])/l*z+d,p[1]+(b[0]-a[0])/l*z]);Z.unshift([p[0]+(b[1]-a[1])/l*z+d,p[1]-(b[0]-a[0])/l*z])});poly(c,A.concat(Z),col)},
 /* les coupures du Doyen, au même endroit que VH.marques : [tracé, largeur] */

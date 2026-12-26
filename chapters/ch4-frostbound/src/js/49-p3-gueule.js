@@ -1,5 +1,5 @@
 /* ---------- la gueule de face (dans P3) : même tête que de profil (plaques de glace, grappe d'yeux, plume d'encre), vue par celui qu'elle va avaler ---------- */
-const GU=(()=>{const {S01:S1,H:h2,lueur,cl,ez,lp}=LUX,PI=Math.PI,T=K4.T,poly=K4.poly,brise=K4.brise;
+const GU=(()=>{const {S01:S1,H:h2,lueur,cl,lp}=LUX,PI=Math.PI,T=K4.T,poly=K4.poly,brise=K4.brise;
 /* demi-tête, à droite ; l'autre est son reflet, un ton plus bas : la lune vient de la droite */
 const YX=[[34,-54,11],[62,-40,8],[84,-20,6.4],[24,-82,5.6],[52,-72,6.8],[80,-54,5],[104,-34,5.6],[116,-4,4.6],[97,4,4],[70,-88,4],[10,-64,4.4]];
 /* o : j ouverture 0-1, regard 0-1, fond (au fond de la gorge), dev (dans la gueule, devant les anneaux de dents), nag, fin */

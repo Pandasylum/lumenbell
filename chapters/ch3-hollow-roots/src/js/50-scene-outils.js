@@ -1,7 +1,7 @@
 /* ---------- OUT3 : outils des scènes spectaculaires du C3 (planche docs/planches/src-c3-spectacle, validée le 25 déc. 2026) ----------
    Tout est fonction du temps de la scène : aucune mémoire d'une image à l'autre. Les aplats de tout l'écran (nuit, bandes, voile) passent par geo : ailes comprises (LB.ailes), arène ou film (LB.cine). ---------- */
 const OUT3=(()=>{
-const {HZ:hz,cl:c1,sm:lis,eo:vif,w:fen,lp:mel,rais:rais_,bouffee:bouf,brume:brum,nuee:nue,poudre:poud,bois:gbois,corps:gcorps}=LB.grands,TAU_=Math.PI*2;
+const {HZ:hz,cl:c1,sm:lis,eo:vif,w:fen,lp:mel,rais:rais_,bouffee:bouf,brume:brum,nuee:nue,poudre:poud,corps:gcorps}=LB.grands,TAU_=Math.PI*2;
 const piste=BN.FC.piste,bmp_=(v,a,b)=>v<=0||v>=a+b?0:v<a?lis(v/a):1-lis((v-a)/b),chocs=(v,L)=>L.reduce((z,[t,f])=>v<t?z:z+f*Math.exp(-(v-t)*6.5),0);
 /* caméra : [temps, zoom, x, y] ; un quatrième terme 'c' coupe (le plan saute) */
 const camera=K=>{const z=piste(K.map(k=>[k[0],Math.log(k[1]),k[4]])),x=piste(K.map(k=>[k[0],k[2],k[4]])),y=piste(K.map(k=>[k[0],k[3],k[4]]));return v=>[Math.exp(z(v)),x(v),y(v)]};

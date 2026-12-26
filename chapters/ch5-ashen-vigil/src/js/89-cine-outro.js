@@ -1,7 +1,7 @@
 /* ---------- FO5 : les six plans de la fin (planche validée docs/planches/c5-intro-outro.html), repris trait pour trait ----------
    Un plan = f(c, t) : t secondes dans le plan. Textes et durées : FILM (80). Lieux : X5 (81), la chambre de la phase III, la crypte de la fin de phase I (84), BR6 (89). Fondu au noir et légende : LB.cine.
    pieces : ce que chaque plan garde en mémoire (CINE5.garde). */
-const FO5=(()=>{const {cl,lp,lg}=K5,D=D5,{cad,cadrer,pas:S,heurt,voile,Q,piece}=CINE5,poly=K5.poly;
+const FO5=(()=>{const {cl,lp}=K5,D=D5,{cad,cadrer,pas:S,heurt,voile,Q,piece}=CINE5,poly=K5.poly;
 /* cadrages : [instant, agrandissement, x visé, y visé] */
 const CAM={o1:cad([0,2.35,532,172],[6.6,2.6,560,168]),
   o2:cad([0,2.5,330,400],[3.4,2.4,390,400],[9.2,1.75,360,370]),

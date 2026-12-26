@@ -225,7 +225,7 @@ function rempart(c,ha,ba,val,s,g){/* les teintes que les tourelles attendent */K
   /* le chaperon : ombre dessous, chant, joue, arête à la lune */{const o=g*H_*.014,k0=m-.008,k1=m+.028,a2=a+o,b2=b-o,yy=(x,k)=>F(x,k)[1],A=[a2,yy(a,k0)],B=[b2,yy(b,k0)],C=[b2,yy(b,k1)],D=[a2,yy(a,k1)];poly(c,[P[3],P[2],[P[2][0],P[2][1]+H_*.018],[P[3][0],P[3][1]+H_*.018]],'rgba(5,3,14,.6)');poly(c,[A,[A[0]+dx*1.1,A[1]+dy],[D[0]+dx*1.1,D[1]+dy],D],T('pierre',cl(v+(g>0?.34:-.08))));poly(c,[A,B,C,D],T('pierre',cl(v+.16)));ligne(c,[A,B],T('ombre',.02,.8),1.2);ligne(c,[[D[0]+dx*1.1,D[1]+dy],D,C],T('etole',.92,.85),1.4)}}
 }
 return{RUE,rempart,q3,longue,pignon}};
-const {T,cl,ez,lp,rn,lg,poly,brise,ligne,lueur,eclat,chaine,lanterne,oeil,main,B,tic}=K6,
+const {T,cl,ez,lp,rn,lg,poly,brise,ligne,lueur,eclat,chaine,lanterne,oeil,B,tic}=K6,
  {GY,AI,met,plein}=D6,
  L_={};
 const S=(p,a,b)=>ez((p-a)/(b-a)),

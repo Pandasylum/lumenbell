@@ -3,7 +3,7 @@
    le pinceau des contres (26-fx.js) et le Veilleur (28-p1-render.js) sont ceux du jeu ; ses contres de rage et d'ultime : 29-contres-finaux.js.
    Dessin seul : l'état vient de S (20-p1-logic.js, branche S.ph===2). ---------- */
 const D2=(()=>{
-const {HANDPOS,mound,front,binds,bindPts,tellRoots,spike,ronceJet,ballDraw,orb,chain,flame2,spike2,whip2,leafRain,ecl,armQ,acornQ}=RAM;   /* le dessin : 36-chef-masse.js et 37-chef-sorts.js */
+const {HANDPOS,mound,front,binds,bindPts,tellRoots,spike,ronceJet,ballDraw,orb,chain,flame2,spike2,whip2,ecl,armQ,acornQ}=RAM;   /* le dessin : 36-chef-masse.js et 37-chef-sorts.js */
 const GY=474,CXc=712,VX=HXF,VY=HYF,RI=P2.riposte.hit,BIG=P2.big;
 const E3=ez,EIO=u=>{u=clp(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2},win=pg;
 const bmp=(d,up,down)=>d<-up?0:d<0?E3((d+up)/up):1-E3(d/down);

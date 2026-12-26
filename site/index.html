@@ -2000,7 +2000,7 @@ LB.contre=(()=>{
   LB.impact.draw=(c,d,p,k,seed)=>coup(c,d,p,k,seed||0,.12,null,typeof LB.impact.T.mat==='function'?LB.impact.T.mat():LB.impact.T.mat);
   return{novice,garde,arret,cristal,rayon,coup,dome,brise,jet,poudre,corpsGarde,corpsTir,corpsFoudre,corpsDome,note,finit,orage,tient,corps,veilleur,relache(){relache=now()},reset(){BL=D=H=F_=null;AR.length=0}}})();
 LB.esprit=(()=>{const ESP={};
-const {TAU,W,H,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
+const {TAU,W,H,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
 let T1=null,T2=null,TP=null;LB.mem.set('esprit',{uses:[],free(){LB.mem.zero(T1);LB.mem.zero(T2);T1=T2=null}});LB.mem.onLost(()=>{T1=T2=TP=TG=TH=null});let TG=null,TH=null;const D=()=>LB.dpr||4/3;
 const pente=(K,i,k)=>{const n=K.length,s=j=>j<0||j>=n-1?0:(K[j+1][k]-K[j][k])/(K[j+1][0]-K[j][0]),a=s(i-1),b=s(i);if(i<=0||i>=n-1)return[0,0];if(K[i][8])return[2.5*a,.3*a];if(K[i+1]&&K[i+1][8])return[a*b>0?.5*Math.min(Math.abs(a),Math.abs(b))*Math.sign(a):0,0];const m=a*b>0?2*a*b/(a+b):0;return[m,m]};
 ESP.geste=(E,u)=>{if(E.geste)return E.geste(u);const P=E.cles;let i=0;while(i<P.length-2&&u>=P[i+1][0])i++;const A=P[i],B=P[i+1],T=B[0]-A[0],q=w(u,A[0],B[0]),T_=E.tg||(E.tg=P.map((_,n)=>[0,1,2,3,4,5,6,7].map(k=>k?pente(P,n,k):0))),q2=q*q,q3=q2*q,f=k=>(2*q3-3*q2+1)*A[k]+(q3-2*q2+q)*T*T_[i][k][1]+(3*q2-2*q3)*B[k]+(q3-q2)*T*T_[i+1][k][0];return{hx:f(1),hy:f(2),sa:f(3),le:f(4),ca:f(5),ve:f(6),x:f(7)}};
@@ -4431,7 +4431,7 @@ function dessine(c,t,ch){const q=((t%TC.tour)+TC.tour)%TC.tour,E=etat(q);pot(c,q
   c.restore()}
 const age=(t,k)=>{const q=((t%TC.tour)+TC.tour)%TC.tour;return q>=k?q-k:99};
 return{dessine,TC,corbeau:t=>age(t,TC.corbeau),chat:t=>Math.min(age(t,TC.oeil),age(t,TC.pot[3]+.45)),queue:t=>{let v=0;for(const k of TC.queue){const d=age(t,k);if(d<.5)v+=Math.sin(d*22)*(1-d/.5)*6}return v}}})();
-const COUR_D=(()=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,mx,css,ramp,teinte,crete,lune,nuee,piton,decoupe,pose}=LB.vol;
+const COUR_D=(()=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,css,ramp,teinte,crete,lune,nuee,piton,decoupe,pose}=LB.vol;
 const SOL=436,HZ=258,VX=480,D_=900,MG=160,L=[668,150,122],W=960+2*MG;
 const F=Z=>D_/(D_+Z),P=(X,Z,h)=>{const f=F(Z);return[VX+(X-VX)*f,HZ+(SOL-HZ-(h||0))*f]};
 const PI_=['#140d21','#281a37','#432c4c','#704a66','#b48083','#ffdcbf'],DA=['#170e21','#2c1c38','#4b3150','#7a5269','#ba8883','#ffe0c4'],BO=['#150c12','#321f22','#573831','#84583f','#b98659','#f0c890'],AR=['#150f26','#251b3b','#3b2c52','#5d466c','#a07a8a','#f3cdb8'],
@@ -4847,7 +4847,7 @@ function peint(c,J,t,fixe){if(!VJ.pret)VJ.init();if(fixe)G=null;else suit(J);con
   if(J.g==='final'&&!fixe)COMBO.doyen(o,J.u);const p=COUR_D.P(VT.x,VT.z,0);VJ.dessine(c,p[0],p[1],t,o)}
 function libere(){VJ.libere();vu=G=null;juge=false;suite=pli=avant=0}
 return{peint,libere,get dit(){return G&&G.k}}})();
-const COMBO=(()=>{const {TAU,cl,ez,lp,rn}=LB.vol,FX=LB.fx,SOL=436,HX=300,MX=664;
+const COMBO=(()=>{const {TAU,cl,ez,lp}=LB.vol,FX=LB.fx,SOL=436,HX=300,MX=664;
 const TF={monte:.55,forme:1.95,tient:2.45,fond:3.05,part:3.3,touche:4.2,len:6.4};
 const APRES={block:1.15,dodge:2,parfait:1.2,feinte:1.15,dessus:1.35,autour:1.3,release:1.75,jump:2.8,rate:1.55};
 const GESTES={block:['block'],dodge:['dodge'],parfait:['parfait'],still:['feinte'],hold:['dessus','autour'],release:['release'],jump:['jump']};
@@ -4918,7 +4918,7 @@ function doyen(o,u){const k=fen(u,.25,.75,TF.len-.45,TF.len-.05),E=etat(u),m=(n,
   m('doigts',0);m('pied',0);m('epaules',.5*vu);m('soupir',0);m('hoche',.16*fen(u,4.95,5.2,5.3,5.6));m('sour',Math.max(2*vu,.75*av,.5*ba));m('ouvre',Math.max(vu,.35*av));m('clos',Math.max(cligne(2.62),cligne(2.92)));
   m('penche',1.7*vu+.5*av);m('rx',-1.500);m('ry',u<TF.fond?-1.2*E.mo:-.8*av);m('tete',.17*vu*E.mo+.05*av+.03*ba);m('barbe',Math.max(.42*fen(u,1.25,1.75,2.7,3.3),ba));o.bouche=k*vu}
 return{TF,neuf,suite,pas,dos,face,clair,lacet,heros,doyen,libere(){LB.mem.zero(HA);HA=null;lu=[]}}})();
-const COUR=(()=>{const {TAU,cl,ez,lp,rn,poly,css,ramp,mx}=LB.vol,{trait,SOL,POU}=COUR_D,FX=LB.fx,{corde,boule,PA}=MANN;
+const COUR=(()=>{const {TAU,cl,ez,lp,rn,poly,css,ramp}=LB.vol,{trait,SOL,POU}=COUR_D,FX=LB.fx,{corde,boule,PA}=MANN;
 const HX=300,MX=664,Y0=.5,N=1/60,R=120,GX=HX+114,GY=SOL-74,REPOS=[592,SOL-12],CO=[HX,SOL-64];
 const TG={final:{len:COMBO.TF.len,hit:99,tell:99},block:{len:3.200,hit:1.500,tell:.35},dodge:{len:3.900,hit:1.550,tell:.35,vol:.36},parfait:{len:5.400,hits:[1.450,2.100,2.750],tell:.35,tir:.75},
  feinte:{len:5,hits:[1.550,3.250],tell:.4,arme:1.150,retour:.35},

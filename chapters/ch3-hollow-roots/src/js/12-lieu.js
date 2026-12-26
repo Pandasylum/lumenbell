@@ -35,7 +35,7 @@ const avance=()=>{const L=SUITE[S.ph||1];if(!L)return;const c=ctxMain,ph=S.ph,t=
 /* calques que l'état change : un jeu par état (13-decor.js) */
 const SUJET=new Set(['bois','v0','v1','v2','mil','milBr','chmil','chmilBr','sol','deb','debC','debm','debCm']),cle=k=>{if(E.mur&&/^(deb|bor)/.test(k))k+='m';return E.deg&&SUJET.has(k)?k+'#'+E.deg:k};
 /* outils du décor, donnés une fois par DV */
-function atelier(A){const {bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin}=A;
+function atelier(A){const {bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb}=A;
 /* n : état qui casse ; x, y : cassure ; w : largeur là ; L : longueur tombée ; a0, a1 : angle au départ et couché (0 = debout) ; wa : ton lointain */
 const TRONC=[{n:1,k:588,x:586,y:206,w:13,L:228,a:.36,b:.95,t0:.12},{n:1,k:574,x:573,y:268,w:6.5,L:190,a:.46,b:.7,t0:.22,wa:1},{n:1,k:866,x:864,y:236,w:6.5,L:204,a:-.4,b:.8,t0:.3,wa:1},
  {n:3,k:338,x:336,y:182,w:12,L:244,a:-.3,b:1.0,t0:.16},{n:3,k:352,x:352,y:252,w:6,L:180,a:.3,b:.8,t0:.3,wa:1}];

@@ -1,6 +1,6 @@
 /* ================= Le jeu des planches de sorts du C6 : horloge, gestes du Veilleur, contres =================
    Un plan = { len, K : clés de pose du boss, beats : gestes à leur instant d'impact, contre, decor / boss / sol / dos / mil / dev : dessins du fond vers l'avant }. Tout est fonction du temps : on peut s'arrêter et revenir. */
-const {T,TAU,cl,ez,lp,rn,lg,poly,brise,lisse,ligne,piece,cale,pose,bz,lueur,tent,ruban,chaineT,eclat,chaine,tic,main,poing,seg,accroc,fis}=K6,{H2}=CD,{GY}=D6,PI=Math.PI,HX=185,HY=GY,GARDE=[269,376],ALL={};
+const {T,TAU,cl,ez,lp,rn,lg,poly,brise,lisse,ligne,piece,cale,pose,bz,lueur,tent,ruban,chaineT,eclat,chaine,tic,main,poing,seg,accroc}=K6,{H2}=CD,{GY}=D6,PI=Math.PI,HX=185,HY=GY,GARDE=[269,376],ALL={};
 const S01=(t,a,d)=>cl((t-a)/d),S=(t,a,b)=>ez((t-a)/(b-a)),cloche=(t,a,m,b)=>t<a||t>b?0:t<m?ez((t-a)/(m-a)):1-ez((t-m)/(b-m)),E4=(o,...k)=>Object.assign({},o,...k);
 /* piste : clés [t, {champs}, allure] ; un champ absent garde sa valeur. allure : 'in' part doucement et frappe, 'vif', 'out' part vite et se pose, 'lin' ; sans allure, la pose traverse la clé sans s'arrêter */
 function piste(K,base){const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);F.push([t,P,e])}/* sans allure nommée, la pose traverse la clé sans s'arrêter (Hermite monotone) : le geste coule, et ne dépasse jamais une clé */

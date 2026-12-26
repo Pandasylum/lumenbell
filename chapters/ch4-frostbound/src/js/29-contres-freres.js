@@ -1,6 +1,6 @@
 /* ---------- contres des Frères : le réverbère de la terrasse (rage 1), le jour rendu à leurs fanaux (rage 2, Difficile), la lame de soleil (ultime) ----------
    Tout vient de S.f.cf : {fr1, fr2, freres : {t0, ...}}, posé par CF4.p1 au départ du contre (22-p1-logic.js). Restent jusqu'à la fin de la phase : le pied du réverbère et son mât couché, les fanaux allumés, les dalles descellées. ---------- */
-{const {ESP,EL,PI,cl,sm,eo,w,lp,HZ,pol,trait,halo,gerbes,nuit,eclats,givre,fondu}=CF4.o;
+{const {ESP,EL,PI,sm,eo,w,lp,HZ,pol,trait,halo,gerbes,nuit,eclats,givre,fondu}=CF4.o;
 /* ======== Frères, rage 1 : le réverbère ======== */
 {const h=1.5,GG=['#10305a','#3a78a2','#86c3da','#dff6fc','#ffffff'],{braises}=LB.grands;/* L4 : où est chaque réverbère de l'image, relevé par le décor */const L4=CF4.lamp={};
 {const E={pas:{ar:[107,[.06,.22,93,5],[.68,.84,87,5],[1.12,1.28,186,8],[1.5,1.67,211,6]],av:[156,[.16,.3,183,6],[.84,1,180,5],[1.32,1.47,317,11]],plie:[[0,1],[.34,5],[.6,8],[.9,1],[1.2,2],[1.52,10],[1.7,9],[2.1,2]]},K:2.15,sol:404,L:52,cour:.1,ne:[.04,.34],part:[2.1,2.7],cles:[[0,20,-104,-1.4,0,.3,1,128],[.3,30,-94,-.72,.12,.9,3,128],[.52,32,-92,-.68,.14,.8,2,128],[.62,34,-88,-.64,.3,1,-2,130,1],[.84,18,-92,-1.1,-.14,1.6,-5,136,1],[1.18,6,-84,-1.75,-.24,1.4,-2,176],[1.3,10,-86,-1.6,-.18,1.6,3,190],[h,48,-84,.04,.3,2.6,-7,232,1],[1.66,50,-70,.2,.38,2,-5,240,1],[2.1,34,-98,-.5,.16,.6,2,232],[9,22,-104,-1.4,0,.3,1,226]]},AR=.62,GR=146,
