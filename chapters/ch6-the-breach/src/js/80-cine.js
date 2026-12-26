@@ -10,7 +10,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
   const intro=()=>[
     plan(0,9,[[.5,5.5],[5.6,8.7]],_('At the far end of the land, a tower of violet light watched over a last rampart. Its gate had stayed shut for ages.',"Au bout des terres, une tour à la lumière violette gardait un dernier rempart. Sa porte était restée close depuis des âges."),{suite:1}),
     plan(1,9,[[.7,3.6],[3.9,8.5]],_('At its foot, people slept without fear. So long as it held, they said, no great harm could come.',"À son pied, on dormait sans crainte. Tant qu'elle tiendrait, disait-on, rien de grave ne pourrait arriver."),{suite:3}),
-    plan(2,6,[[1.6,5.4]],_('Yet one evening, the light trembled.',"Un soir, pourtant, la lumière a tremblé."),{sons:[['tremble',1.4],['gronde',4.2]],suite:3}),
+    plan(2,6,[[1.6,5.4]],_('Yet one evening, the light trembled.',"Un soir, pourtant, la lumière a tremblé."),{sons:[['tremble',1.4],['grondeI',4.2]],suite:3}),
     plan(3,8,[[1,6.6]],_('The order sent the eldest of its Priors there.',"L'ordre a envoyé là-bas le plus ancien de ses Doyens."),{suite:4}),
     plan(4,9,[[.9,3.2],[4.3,8.4]],_('He never came down. That night, behind the gate, something answered.',"Il n'est jamais redescendu. Cette nuit-là, derrière la porte, quelque chose a répondu."),{sons:[['poing',.37,.75],['poing',1.87,.87],['poing',3.37],['oeil',5.6]],suite:5}),
     plan(5,7,null,'',{sons:[['tourL',4.25]]})];
