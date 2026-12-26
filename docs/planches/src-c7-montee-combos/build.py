@@ -105,7 +105,7 @@ if N==2:
     js=un(js,"const ancien=(g,P,t,u)=>{","const ancien=(g,P,t,u)=>{if(P.combo)return G2.dessine(g,P,t);")
 if N in(2,4):
     # la vraie vague du Chapitre II : l'Ancien la lâche, le Scribe la recopie à l'encre (vague2.js)
-    a=CH('ch2-silent-bells','36-ancien-sorts.js');v=a.index('function vague(');v=a.index('\n  c.restore()}',v)+len('\n  c.restore()}')
+    a=CH('ch2-silent-bells','36-ancien-sorts.js');v=a.index('function vague(');v=a.index('\n',v)
     b=CH('ch2-silent-bells','49-sur-dome.js');d=CH('ch2-silent-bells','38-spells.js')
     PIECES="const A2=(()=>{const GY=424,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k;"+a[a.index('const PI='):v]+bout(a,'const GLA=','\nfunction toll')+'\nconst ANCIEN=BOSS.ch2.ANCIEN;'+bout(a,'const NU=','\nconst HUL=')+";return{vague,onde,son,gerbe,ecailles,goutte,croissant,trait,GLA,ROU}})();\n"
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"

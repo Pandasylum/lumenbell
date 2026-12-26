@@ -11,9 +11,11 @@ const queue=(c,s,f,r,du)=>{const P=sillon(f,s,(du||.17)*1.25,r*1.05);if(!P)retur
  c.save();c.globalAlpha*=.7;for(let i=0;i<6;i++){const u=(s*2.6+H2(i,71))%1,q=P[Math.min(n-1,1+Math.floor(u*(n-1)))],z=P[Math.min(n,2+Math.floor(u*(n-1)))],h=(H2(i,72)-.5)*1.1*q[5];flammeJ(c,q[0]+q[2]*h,q[1]+q[3]*h,Math.atan2(z[1]-q[1],z[0]-q[0]),r*(1.6+1.2*H2(i,73))*Math.sin(PI*Math.min(1,u+.2)),i+2,s)}c.restore();bandeC(c,mince(.32,.6),s,.86,700,0,'feu',.8);
  const G=[];for(let i=0;i<16;i++){const u=(s*1.9+H2(i,74))%1,q=P[Math.floor(u*n)];G.push([q[0]+(H2(i,75)-.5)*r*2.4,q[1]+(H2(i,76)-.5)*r*2.4-14*u,(1.4+2.2*H2(i,77))*(1-u),i+s*9])}grainsM(c,'feu',G,.86)};
 /* une boule de feu tenue ou lancée : elle roule sur elle-même */
-const boulette=(c,x,y,r,s,vol)=>{if(r<3)return;c.save();c.globalCompositeOperation='screen';F6.halo(c,x,y,r*3.2,'255,140,60',.5);c.restore();const R=(n,j,q,z)=>Array.from({length:n},(_,i)=>{const a=i*2.4+s*(5+2*H2(i,j)),d=r*q*(.6+.6*H2(i,j+1));return[x+Math.cos(a)*d*.8,y+Math.sin(a)*d*1.1,r*z*(.8+.4*H2(i,j+2))]});nue(c,R(14,81,.85,.4),'feu',.26);
- const F=(n,j,q,l)=>{for(let i=0;i<n;i++){const a=i/n*TAU+s*4.2+.5*H2(i,j),h=a+.95;flammeJ(c,x+Math.cos(a)*r*q,y+Math.sin(a)*r*q,h+(vol?0:.5*Math.sin(-PI/2-h)),r*l*(.7+.6*H2(i,j+1)),i+j,s,1)}};F(14,84,.55,1.75);nue(c,R(10,87,.5,.32),'feu',.5);F(10,91,.28,1.3);nue(c,R(7,94,.24,.24),'feu',.86);nue(c,[[x,y,r*.24],[x,y-r*.12,r*.18]],'feu',.98);
- const G=[];for(let i=0;i<14;i++){const u=(s*1.5+H2(i,97))%1,a=i*2.4-s*3;G.push([x+Math.cos(a)*r*(.8+.9*u),y+Math.sin(a)*r*(.8+.9*u)-r*.5*u,(1.3+2*H2(i,98))*(1-u),i+s*9])}grainsM(c,'feu',G,.9)};
+/* la boule du vortex : celle de tout le jeu (LB.vortex, LB.matiere.boule). Elle se forme en `du` secondes de ce qui part de src(i) ; age : depuis combien de temps elle prend. Relâchée ou lâchée trop tôt, son âge se fige : elle part ou retombe telle quelle, avec ce qu'elle a pris. bras 0 à 1 : la matière qui vient encore */
+const VX=LB.vortex.make({});Object.assign(VX.NOY.t,F6.TONS);
+const vortex=(c,s,x,y,R,age,du,o)=>{const m=F6.feu()?'flame':F6.nom(),u=cl(age/du),r=R*(.25+.75*sm(u));c.save();c.globalCompositeOperation='screen';F6.halo(c,x,y,r*3,'255,140,60',.42);c.restore();
+ if(o.bras>.02)LB.matiere.bras(c,F6.R('feu'),x,y,r,r+74*(1-.5*u),s,o.bras);
+ VX.charge(c,s,{t0:s-age,tp:s-age+du,tr:1e9,C:[x,y],src:o.src,seed:9,mat:m,R,sillage:o.sillage,puce:o.puce})};
 /* la boule au bout de sa chaîne ; ch : combien elle brûle ; f(t) son trajet */
 const boule=(c,s,f,main,mou,ch,a)=>{const p=f(s),R=37*.8*EGT;if(ch>.02){c.save();c.globalAlpha*=Math.min(1,ch*1.4);c.save();c.globalCompositeOperation='screen';F6.halo(c,p[0],p[1],R*3.4,'255,130,56',.5*ch);c.restore();const z=f(s-.02),v=[z[0]-p[0],z[1]-p[1]],av=Math.min(1,Math.hypot(...v)/18),d0=Math.atan2(v[1]*av-8*(1-av),v[0]*av);for(let i=0;i<9;i++){const h=(i-4)/4*1.7,b=d0+h;flammeJ(c,p[0]+Math.cos(b)*R*.7,p[1]+Math.sin(b)*R*.7,d0+h*.45,R*(1.9-.5*Math.abs(h))*ch*(.8+.4*H2(i,61)),i+11,s,1)}c.restore()}
  chaine(c,serree(main,p),p,mou); GS.boulet(c,p[0],p[1],a,.86*EGT);if(ch>.02){c.save();c.globalAlpha*=ch;const L=[];for(let i=0;i<5;i++){const b=i*1.26+s*3;L.push([p[0]+Math.cos(b)*R*.82,p[1]+Math.sin(b)*R*.82,R*.2])}nue(c,L,'feu',.62);c.restore()}};
@@ -53,4 +55,4 @@ const happee=(c,x,y,A,r,s,i)=>{flammeJ(c,x,y,A+PI,r*5.2,i,s,1);flammeJ(c,x,y,A+P
 const points=(c,L,s)=>{for(const m of [0,1]){const G=L.filter((q,i)=>i%2===m&&q[3]>.05).map(q=>[q[0],q[1],q[2]*1.25*Math.min(1,q[3]*1.3),q[4]+s*9]);if(G.length)grainsM(c,'feu',G,m?.72:.92)}};
 /* la fumée du fer froid : la même poudre, grise */const fumee=(c,L,a)=>{c.save();c.globalAlpha*=a;nue(c,L,'fer',.5);c.restore()};
 /* sa traînée : elle passe derrière le géant et sa main */const file=(c,s,f,ch)=>{if(ch>.02){c.save();c.globalAlpha*=Math.min(1,ch*1.4);queue(c,s,f,37*.8*EGT*1.05*ch,.12);c.restore()}};
-return{chaine,serree,file,surLui,corps,boule,boulette,explose,poitrine,souffle,langues,queue,tison,happee,points,fumee,nue}})();
+return{chaine,serree,file,surLui,corps,boule,vortex,explose,poitrine,souffle,langues,queue,tison,happee,points,fumee,nue}})();
