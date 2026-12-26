@@ -723,7 +723,7 @@ A.main=L=>[STX+L.fi[0]-20,STY+L.fi[1]];
 /* la charge du cerf : il recule plus loin, et ce sont ses bois qui touchent le bord du dôme, au choc, jamais avant ; il est repoussé d'autant */
 A.recul=150;
 /* la boule du chef (phase II) prête sa tenue et son heure à l'anneau */
-A.pour=(st,f)=>{const x=VXS;VXS=[st];f();VXS=x};A.vb=vballC;A.ferme=ferme;A.vk=vk;A.bord=(...a)=>SN.bord(...a);A.tour=tour;A.orb=orb;A.prof=prof;A.D=D_;A.ENT=ENT;A.ball=()=>BALL;
+A.pour=(st,f)=>{const x=VXS;VXS=[st];f();VXS=x};A.vb=vballC;A.ferme=ferme;A.vk=vk;A.bord=(c,C,r,on,full)=>{const g=c.globalAlpha;c.globalAlpha=g*on;noyauDessus(c,'bark',C[0],C[1],r,full,5);c.globalAlpha=g};A.tour=tour;A.orb=orb;A.prof=prof;A.D=D_;A.ENT=ENT;A.ball=()=>BALL;
 return A})();
 const chgBloom=(lt,H_)=>LEC.fleurs(lt,H_[0][1]);
 
