@@ -90,7 +90,7 @@ const PORTE6=()=>{const E=[0,.62],SOL=.76,FERME=1.75,X0=300,K=2.75,F_=381,HOR=33
   const q=d-.32;if(q>0){gerbe3(c,[850,250],q,1055,{r:'pierre',n:16,z:7.5,f:.9,av:.35,vie:9});CD.bouffee(c,850,270,q,110,90,1057,{dur:1.1})}
   const r=d-E[1];if(r>0)chocE(c,this.P2||(this.P2=LP(E[1]+.03)),r,1.25,7);else this.P2=null;
   const s=d-SOL;if(s>0){const x=this.xc==null?X.P.x:this.xc;gerbe3(c,[x,HYm-8],s,1061,{r:'pierre',n:22,z:8,f:1.05,av:.35,vie:9});versNous(c,[x,HYm-30],s,1063,'pierre',1);ondeSol(c,x,HYm+14,s,.75);CD.bouffee(c,x,HYm+6,s,160,64,1065,{dur:1.3})}
-  const v=d-FERME;if(v>0){/* elle claque */CD.bouffee(c,D6.PX,404,v,190,40,1067,{dur:1.2});if(v<.3){c.save();c.globalCompositeOperation='screen';c.fillStyle=`rgba(255,236,190,${1-v/.3})`;c.fillRect(D6.PX-3,70,6,330);c.restore()}}}}};
+  const v=d-FERME;if(v>0){/* elle claque */CD.bouffee(c,D6.PX,404,v,190,40,1067,{dur:1.2});if(v<.3){c.save();c.globalCompositeOperation='screen';c.fillStyle=`rgba(255,236,190,${1-v/.3})`;c.fillRect(D6.PX-3,60,6,340);c.restore()}}}}};
 
 /* ---- rage 2 du Doyen (Difficile) : les deux gardiens de pierre ----
    Les statues qu'il a fait taire s'allument. Elles descendent de leur socle, à leur taille : l'une le soulève d'un coup de bâton, l'autre l'abat. */
