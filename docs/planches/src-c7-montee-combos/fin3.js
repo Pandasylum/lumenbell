@@ -1,0 +1,3 @@
+FINS({T:{cede:1.95,fin:4.7,lueur:2.3},teinte:'206,238,120',chocs:[[1.1,4],[1.6,6]],
+K:[[.08,{x:14,pitch:.12,neck:-.5,head:-.4,drop:46,jaw:.8,eyes:1,vein:1,ete:0,ouv:1},'out'],[.46,{x:34,pitch:.36,neck:.36,head:.42,drop:0,fnx:-46,fny:-150,ffx:-40,ffy:-112,jaw:1,vrai:.9},'out'],[.74,{pitch:.4,neck:.42,head:.5,fny:-164,ffy:-124}],[1.1,{x:10,pitch:-.12,neck:.02,head:-.1,drop:66,fnx:10,fny:0,ffx:14,ffy:0,jaw:.5},'in'],[1.3,{drop:78,neck:-.2}],[1.6,{x:0,pitch:-.05,neck:-.72,head:-.4,drop:128,hn:-24,hf:-20,jaw:.2,eyes:.3,vrai:.8},'in'],[1.95,{drop:124,neck:-.78,eyes:0}],[9,{}]],
+apres(c,u,fo,q,I,a){}});
