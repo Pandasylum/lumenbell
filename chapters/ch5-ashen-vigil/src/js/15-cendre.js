@@ -10,7 +10,7 @@ function nuage(c,B,v,a){M.nuage(c,CE,B,v,a)}
 /* grains : éclats de cendre en l'air, P = [x, y, taille, angle] */
 function grains(c,P,v,a){M.grains(c,CE,P,v,a)}
 /* bouffée : la cendre saute, gonfle, puis retombe en grains. d âge (s), l largeur, h hauteur, o.vx dérive, o.dur */
-function bouffee(c,x,y,d,l,h,seed,o){o=o||{};M.bouffee(c,CE,x,y,d,l,h,seed,{dur:o.dur,vx:o.vx,v:o.v==null?jour(x):o.v,g:o.g||24})}
+function bouffee(c,x,y,d,l,h,seed,o){o=o||{};M.bouffee(c,CE,x,y,d,l*1.12,h*1.25,seed,{dense:1,dur:(o.dur||1.1)*1.2,vx:o.vx,v:(o.v==null?jour(x):o.v)+.07,g:o.g||24})}
 /* ce que le bout du bâton emporte : la cendre décrochée le long du geste, qui retombe. f(t) -> bout */
 function emporte(c,t,t0,t1,f,k,seed){if(t<t0||t>t1+.8)return;const G=[],F=[],N=22;for(let i=0;i<=N;i++){const s=lp(t0,t1,i/N),d=t-s;if(d<0)break;const p=f(s),q=f(s-.02),vx=(p[0]-q[0])/.02,vy=(p[1]-q[1])/.02,m=cl((Math.hypot(vx,vy)-220)/900);if(m<.05)continue;
     for(let j=0;j<Math.round(3+3*k);j++){const a=H2(i*7+j,seed)-.5,b=H2(i*7+j,seed+1),e=1-Math.exp(-d*6),vie=.35+.45*b;if(d>vie)continue;const u=d/vie,x=p[0]+a*(10+30*u)*k+vx*.05*b*e,y=p[1]+(b-.5)*(8+20*u)+vy*.04*b*e+230*d*d;(j%4?G:F).push([x,y,(j%4?1.2+2.4*b:.2+.26*b)*(1-u*.55)*Math.sqrt(k),i+j+d*9])}}

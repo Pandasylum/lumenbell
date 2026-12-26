@@ -33,7 +33,7 @@ return{qui,recul,plie,
  tenu(c,t,p){const m=qui(p).main;for(const b of p.beats||[])if(b.k==='tenir'){const d=t-b.t;if(d<=0||d>1)continue;CD.bouffee(c,HX-64,HYm+10,d,80*m,30*m,(b.t*10|0)+11,{vx:-90*m,dur:.9});CD.bouffee(c,HX+84,HYm+12,d,80*m,30*m,(b.t*10|0)+13,{vx:90*m,dur:.9})}}}
 })();
 /* l'éclat d'un choc : une lumière qui s'ouvre du côté d'où vient le coup, fondue à son bout, jamais une fleur découpée. an : sens (null : tout autour) */
-const impact6=(c,x,y,d,k,seed,an)=>LB.contre.coup(c,d,[x,y],.52*k,seed,an);
+const impact6=(c,x,y,d,k,seed,an)=>LB.contre.coup(c,d,[x,y],.54*k,seed,an);
 /* la rue de la phase I, qui ne vivait que par sa porte : les bougies tremblent derrière les vitres, chacune à son rythme, des papillons de nuit tournent autour du réverbère. Rien n'est déplacé ; tout s'efface quand le Doyen éteint la rue */
 {const f=D6.porte;D6.porte=function(c,t,o){f.apply(this,arguments);const k=1-cl(MU.nuit*4);if(k<=.02)return;c.save();c.globalCompositeOperation='screen';D6.FE.forEach(([x,y,s],i)=>{const b=.5+.28*Math.sin(t*5.3+i*2.1)+.22*Math.sin(t*11.7+i*4.3)*Math.sin(t*1.9+i);LB.da.glow(c,x+2*Math.sin(t*3+i),y,40*(s||1),'255,176,92',.3*b*k)});c.restore();
   const [X,Y]=D6.LA;for(let i=0;i<4;i++){const a=t*(1.9+.5*i)+i*1.7,x=X+Math.cos(a)*(15+6*i)+5*Math.sin(t*3.1+i),y=Y-2+Math.sin(a*1.3+i)*(11+3*i),z=1.5+2.2*Math.abs(Math.sin(t*17+i*2)),d=Math.sin(a)>0?1:.5;c.fillStyle=`rgba(226,204,250,${.8*k*d})`;c.beginPath();c.moveTo(x,y+1);c.lineTo(x-z,y-1.6);c.lineTo(x-z*.4,y+1.4);c.lineTo(x+z*.4,y+1.4);c.lineTo(x+z,y-1.6);c.fill()}}}

@@ -86,7 +86,7 @@ LB.contre=(()=>{
 
   /* ---- 5. le coup porté : la lumière entre dans le corps (éclair serré), éclate, une onde passe, la matière du boss vole et retombe. d secondes, p point, k taille, an direction du coup, M tons de la matière */
   const MAT=['#7c4c58','#3f2440','#ff9a35'],MATC=()=>{const m=LB.impact.T.mat;return(typeof m==='function'?m():m)||MAT};
-  function coup(c,d,p,k,seed,an,sol,M){if(d<0||d>1.1)return;k=k||1;const m=LB.matiere;m.boom(c,p[0],p[1],d,96*k,{ton:'or',nuit:m.sol.n,an:an===null?null:an||0,dur:.54,seed:3+(seed|0)%7,ec:m.rampe(M||MATC()),ne:Math.round(12*k),sol,sansF:k<.8})}
+  function coup(c,d,p,k,seed,an,sol,M){if(d<0||d>1.1)return;k=k||1;const m=LB.matiere;m.boom(c,p[0],p[1],d,116*k,{ton:'or',bord:'feu',nuit:m.sol.n==='brune'?'rouille':m.sol.n,an:an===null?null:an||0,dur:.54,seed:3+(seed|0)%7,ec:m.rampe(M||MATC()),ne:Math.round(12*k),sol,sansF:k<.8})}
 
   /* ---- 6. le dôme : sept pétales de lumière montent du sol et se referment au-dessus de lui ; les coutures brillent, la lumière y grimpe. Un coup y fait courir une ride ; la fatigue le fend d'ambre.
      a 0 à 1 (LB.domeAlpha), r rayon, warn fatigue, t horloge ; o.ch secondes depuis le dernier coup, o.ca son angle sur le dôme */

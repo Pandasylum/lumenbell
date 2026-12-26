@@ -313,7 +313,7 @@ function debris(c,t,L,q,H,pieds,pt,pt0){for(const e of L){if(t<=e.t||e.q!==q||ra
 /* pris dans le grand éclair : le corps passe devant le voile, éclairé par le point touché ; on le voit se tordre */
 function dansEclair(c,t,o,P,corps){const d=t-o.hit;if(!corps||d<=0||d>=.95)return;const a=.92*cl(d/.05)*(1-ez(cl((d-.55)/.4))),m=MC(c),y=toile5(6,c),k=y.canvas;y.setTransform(m);corps(y);y.globalCompositeOperation='source-atop';const f=1-ez(cl(d/.7)),r=o.ult?250:200,g=y.createRadialGradient(P[0],P[1],0,P[0],P[1],r);g.addColorStop(0,'rgba(255,214,140,'+.8*f+')');g.addColorStop(.35,'rgba(236,160,76,'+.42*f+')');g.addColorStop(1,'rgba(28,20,22,'+.5*f+')');y.fillStyle=g;y.fillRect(-400,-300,1800,1200);c.save();RAW(c);c.globalAlpha*=a;c.drawImage(k,0,0);c.restore()}
 /* l'éclair du coup : bref, pour qu'on voie le corps le prendre */
-const touche5=(c,P,d,k)=>LB.contre.coup(c,d,P,.62+.3*k,P[0]|0,.12);
+const touche5=(c,P,d,k)=>LB.contre.coup(c,d,P,.54+.24*k,P[0]|0,.12);
 /* la pose d'un plan, fabriquée une fois : la marche, la posture du blessé, les chocs */
 const poseDe=p=>{if(p.f)return;const f=marcheur(piste(p.K,base0()),p.len);const L=chocsDe(p,'v','v');p.f=s=>encaisseV(p.bl?AV.voute(f(s),nBl(p,s)):f(s),s,L);p.pasA=f.pas;p.pousse=f.pousse};
 function rendre(c,p,t,amb){poseDe(p);const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};

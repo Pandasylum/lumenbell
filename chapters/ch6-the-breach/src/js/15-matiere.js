@@ -49,5 +49,5 @@ function maillons(c,P,s,v,o){return CH6.fil(c,P,s*.92,v,o);o=o||{};const L=[0];f
   if(o.sol){c.fillStyle='rgba(5,5,9,.34)';c.beginPath();for(const [x,y] of M){const h=o.sol-y;if(h>230)continue;c.moveTo(x+s,o.sol+2);c.ellipse(x,o.sol+2,s*(1.1-h/400),s*.26,0,0,TAU)}c.fill()}
   M.forEach(([x,y,a],i)=>{const f=i%2;c.save();c.translate(x,y);c.rotate(a);for(const [w,z,d] of [[s*.5,v*.42,0],[s*.38,v*.86,-s*.04],[s*.12,v+.26,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()});return M}
 /* choc sur la garde : ce qui frappe repart vers lui ; lumière chaude de la lanterne au contact, cendre renvoyée */
-function choc(c,x,y,d,k,seed){if(d<0||d>.9)return;const e=cl(d/.12),f=1-cl(d/.32);if(f>0)impact6(c,x,y,d,.45+.3*k,seed+3,-.12);LB.fx.gerbe(c,x+6,y,cl(d/.7),14,110*k,'#ffd58a',seed+3)}
+function choc(c,x,y,d,k,seed){if(d<0||d>.9)return;const e=cl(d/.12),f=1-cl(d/.32);if(f>0)impact6(c,x,y,d,.5+.3*k,seed+3,-.12);LB.fx.gerbe(c,x+6,y,cl(d/.7),14,110*k,'#ffd58a',seed+3)}
 return{tourbillon,nuage,grains,bouffee,emporte,sillon,crete,vague,flocon,VX,fouet,maillons,choc,jour,H2,ez,bz,cle}})();

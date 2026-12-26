@@ -10,3 +10,5 @@ Demande de Kevin (14 h 04 UTC) : « je peux pas avoir des effets differents par 
 **Coût.** Voiles, petites flammes et images d'explosion sont cuits une fois et bornés (voir `shared/NOTES.md`). Pas encore mesuré sur téléphone.
 
 **Images de référence.** 99 images des C1 à C4 changent, relues une à une (avant, après) : seuls le feu, la poussière, la fumée et l'éclat des coups diffèrent. Au C2, l'état du jeu a été comparé à 27 instants : identique.
+
+**Relecture de la Direction (26 déc., 18 h 24 UTC).** Les coups frappent au moins aussi fort qu'avant : cœur blanc, bord de feu, fumée légère et chaude. Le feu de Vharos passe par `LB.matiere.criniere` (langues de hauteurs différentes, cœur jaune). Le souffle reste un jet dirigé jusqu'à son front.

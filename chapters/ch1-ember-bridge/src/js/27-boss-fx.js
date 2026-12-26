@@ -20,7 +20,7 @@ const FXN=(()=>{
   function rageDerriere(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);DOS.forEach(([x,y,w,h,l],i)=>{const v=(t*1.15+i*.37)%1;flamme(c,x,y,w,h*f*(.86+.14*Math.sin(t*9+i*2)),l,t*11+i*1.7);lambeau(c,x+l*(.7+v*.9)+Math.sin(t*6+i)*6,y-h*f*(.8+v*.75),w*.34*(1-v),h*.24*(1-v)*f,l*.2,t*13+i)});c.restore()}
   function rageSol(c,t,f){if(!(f>.01))return;c.save();c.scale(.8,.8);if(typeof Q!=='undefined'&&Q&&!R){for(let i=0;i<8;i++){const v=(t*1.05+i*.125)%1,sd=i%2?1:-1;lambeau(c,sd*(52+(i%3)*24)+Math.sin(t*5+i)*7,-16-v*120,8*(1-v)*f,60*Math.sin(Math.PI*(v*.8+.14))*f,sd*12,t*8+i)}c.restore();return}SOL.forEach((x,i)=>flamme(c,x,2,11+(i%3)*3,(34+(i%3)*18)*f*(.8+.2*Math.sin(t*15+i)),x<0?-9:9,t*13+i));c.restore()}
   /* geyser : la colonne jaillit, s'ouvre en couronne et retombe en langues ; pied brûlant sur les dalles */
-  function geyser(c,x,u,t,Y0){if(u<0||u>1)return;const M=LB.matiere,HZ=M.H,PI=Math.PI,m=1-Math.pow(1-cl(u/.16),2),f=sm((u-.68)/.32),H=330*m*(1-f*.55),W=58*(1-f)*(1+.25*(1-m)),y=Y0+3;if(W<2||H<8)return;
+  function geyser(c,x,u,t,Y0){if(u<0||u>1)return;const M=LB.matiere,HZ=M.H,PI=Math.PI,m=eo(u/.16),f=sm((u-.68)/.32),H=330*m*(1-f*.55),W=58*(1-f)*(1+.25*(1-m)),y=Y0+3;if(W<2||H<8)return;
     const X_=v=>x+Math.sin(t*15-v*8)*(3+v*7),large=v=>1.3-1.25*v+1.05*v*v;
     /* une nappe : le fût s'évase, cinq pointes en haut ; j de 0 (dehors) à 3 (le cœur) */
     const nappe=j=>{const w=W*[1,.8,.58,.34][j],h=H*[1,.9,.77,.6][j],N=9,D=i=>Math.sin(t*15-i*1.25+j*.4)*(3+i*.9),d=D(N),tp=w*[1.1,1,.9,.8][j],pz=[1,1.2,1.5,1.9][j]*m,V=[.12,.4,.62,.92][j],bord=(i,s)=>{const v=i/N;p(x+s*w*large(v)*(1+.16*Math.sin(t*19-i*2.1+j+(s>0?2.4:0)))+D(i),y-v*h)};
