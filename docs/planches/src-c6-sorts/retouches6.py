@@ -19,7 +19,7 @@ def poser(js):
   # phase II : le nuage passe derrière la grande tour ; phase I : les oiseaux volent devant la lune, jamais devant la pierre
   RA="met(c,F.rA,Math.sin(t*.05)*34);";assert js.count(";"+RA)==1;js=js.replace(";"+RA,";"+RA+"if(F.rT)met(c,F.rT);")
   # le réverbère est plus près de nous que l'abri de la cloche : sa lanterne reste devant le toit
-  PO="c.arc(-a*46,50,4,0,TAU);c.fill();c.restore()}\n  brume(c,440";assert js.count(PO)==1;js=js.replace(PO,PO.replace("\n","\n  if(F.rv)pose(c,F.rv,150,424);"))
+  PO="battant6(c,-a*46,56);pose(c,F.cl,0,0);c.restore()}\n  brume(c,440";assert js.count(PO)==1;js=js.replace(PO,PO.replace("\n","\n  if(F.rv)pose(c,F.rv,150,424);"))
   OI="vols(c,t,300,150,5,1);";assert js.count(OI)==1;js=js.replace(OI,"vols(c,t,226,84,5,.6);")
   # chaque merlon a sa propre joue, selon sa place (volumeD6.js)
   MER="pose(c,F.cr,x+dx,371+dy,a)";assert MER in js;js=js.replace(MER,"pose(c,F.crV?F.crV[i]:F.cr,x+dx,371+dy,a)")
