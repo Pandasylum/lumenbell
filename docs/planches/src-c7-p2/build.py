@@ -16,10 +16,14 @@ js="const PL=(()=>{'use strict';\n"+''.join((C['esprit']() if f=='28-esprit.js' 
 js+="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"
 js+='\n'.join(PATCH['courbe'](rd(Q+f)) if f.endswith('kit6.js') else rd(Q+f) for f in C['C6'])+'\n'+'\n'.join(un(PATCH['grand'](PATCH['premier'](C['premier']())),'return{Q,init,premier','return{filP,chev,genou,Q,init,premier') if f=='premier.js' else PATCH['sommet'](rd(Q+'src-c7-premier/'+f)) if f=='sommet.js' else rd(Q+'src-c7-premier/'+f) for f in ['kit7.js','mains.js','premier.js','sommet.js'])
 js+='\n'+C['umb']()+PATCH['salle'](rd(Q+'src-c7-premier/salle.js'))+'\n'+C['portraits']()+'\n'+(COM/'ombre.js').read_text(encoding='utf-8')+'\n'+PATCH['blanc']((COM/'blanc.js').read_text(encoding='utf-8'))+'\n'
-js+=own('vivant.js')+"\nconst US={};const C7=(()=>{\n"+'\n'.join(own(f) for f in ['kit2.js','manteau.js','armes.js','sorts.js','rages.js','entree.js','scenes.js'])+"\n})();return C7})();\n"
+js+=own('vivant.js')+"\nconst US={};const C7=(()=>{\n"+'\n'.join(own(f) for f in ['kit2.js','manteau.js','armes.js','impacts.js','sorts.js','rages.js','entree.js','scenes.js'])+"\n})();return C7})();\n"
 b64=lambda p:base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 if __name__=='__main__':
     out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'c7-p2-premier.html'
     voix='data:audio/mpeg;base64,'+b64(H.parent/'src-c7-voix/premier-1-approche.mp3');mus=H/'musique-p2.mp3'
-    page=own('page.html').replace('/*FONTS*/',rd('build/fonts.css')).replace('/*VOIX*/',voix).replace('/*MUS*/','data:audio/mpeg;base64,'+b64(mus) if mus.exists() else '').replace('/*JS*/',js,1)
+    # les bruits : ceux du jeu, seulement ceux que la planche joue (impacts.js, SONS)
+    import json,re
+    bloc=own('impacts.js');bloc=bloc[bloc.index('const SONS={'):bloc.index('const sons=')]
+    bruits=json.dumps({n:b64(R/'shared/sounds'/(n+'.mp3')) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)'",bloc)))})
+    page=own('page.html').replace('/*BRUITS*/',bruits).replace('/*FONTS*/',rd('build/fonts.css')).replace('/*VOIX*/',voix).replace('/*MUS*/','data:audio/mpeg;base64,'+b64(mus) if mus.exists() else '').replace('/*JS*/',js,1)
     out.write_text(page,encoding='utf-8');print(out,out.stat().st_size)
