@@ -38,7 +38,7 @@ function adieu(c,t){const A=AD,x=A.x,g1=S(t,A.pose1-1.3,A.pose1),g2=S(t,A.pose2-
   if(t<A.tour){const q=.05+.3*bas,iy=1-.13*bas,hX=2+q*26,hY=-45.5+(1-iy)*105,ta=q*.95,dx=M[0]-hX,dy=M[1]-hY,X=dx*Math.cos(ta)+dy*Math.sin(ta),Y=-dx*Math.sin(ta)+dy*Math.cos(ta);
     LB.drawWatcher(c,x,HY,'idle',t,{...o,hand:[lp(-40,-62,av),lp(-58,-62,av)],staff:[[lp(-29,-31,av),0],[lp(-54,-26,av),-140]],anim:{q,iy,deux:0,mx:X-25,my:Y-2,mf:.5,til:0,gl:0,by0:0,tete:.12*S(t,1.2,2.4)*(1-fin)+.16*bas}})}
   else{const N=LB.watcherTour(1),at=N.at;N.va(-1,A.tour);/* le bâton est déjà de ce côté : lui seul ne tourne pas */N.at=t=>{const r=at(t);if(r){N.v.baton=1;N.p=-1;N.lS=0}return r};LB.drawWatcherTour(c,x-pas,HY,1,N,t>A.part+.1?'walk':'idle',t,{...o,vit:74})}}
-return{pieces:[X5.pieces,['chambre5'],['chambre5'],[...X5.pieces,'ciel5'],BR6.pieces.tour,BR6.pieces.porte],plans:[
+/* la chambre, longue à cuire, l'est avant le premier plan : pendant la carte de fin (74-flow.js) si l'on vient du combat */return{pieces:[[...X5.pieces,'chambre5'],['chambre5'],['chambre5'],[...X5.pieces,'ciel5'],BR6.pieces.tour,BR6.pieces.porte],plans:[
 /* la tour s'éteint : un dernier éclat, puis la nuit tombe sur le village */
 (c,t)=>{const k=MEURT(t).k;const mort=S(t,4.85,5.5),ecl=cl((k-.6)/.4);c.save();heurt(c,t,[[4.95,4]]);cadrer(c,CAM.o1,t);X5.lieu(c,t+40,{nuit:.42+.2*(1-cl(k/.6))-.3*ecl,k:Math.min(1,k*(1+.05*Math.sin(t*11)*Math.sin(t*7)))});const [x,y]=X5.pt(0,-284);/* un dernier éclat, puis la nuit descend sur le village */if(ecl>0){CA.lueur(c,x,y,300,.8*ecl);rayons(c,x,y,[-3,-2.6,-2.1,-1.5,-.9,-.3,.2,2.9],t,430,.55*ecl)}couronne(c,t,4.95,1);noirceur(c,.55*mort,[[x,y,120,.25*(1-mort)]]);c.restore()},
 /* deux lanternes mortes, dans la chambre où finit la phase III */
