@@ -37,7 +37,7 @@ def fils(s):  # sa main du haut suit le jeu (mx, my), un doigt peut tirer seul (
     s=un(s,"let hx=W[0]+16,hy=W[1]-26;","let hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);") if "let hx=W[0]+16,hy=W[1]-26;" in s else un(s,"hx=W[0]+16,hy=W[1]-26;","hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);")
     s=un(s,"[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,y])","[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,lp(y,-y*.95,s.fl||0)])");s=un(s,"mainU(c,W,[hx,hy],ti,","s._d=ti;mainU(c,W,[hx,hy],ti,")
     # sa main qui tient les fils : la grande main (US_.marionnette), vue de côté, chaque doigt courbé jusqu'à son fil
-    s=un(s,"s._m=[W,P];bras2(c,S,W,166,176,1,Q.hautG,Q.avG,150,150);mainU(","s._m=[W,P];if(s.mainM)s.mainM(c,s,S,(W,a,b)=>bras2(c,S,W,a,b,1,Q.hautG,Q.avG,150,150));else{bras2(c,S,W,166,176,1,Q.hautG,Q.avG,150,150);mainU(")
+    s=un(s,"s._m=[W,P];bras2(c,S,W,166,176,1,Q.hautG,Q.avG,150,150);mainU(","s._m=[W,P];s.rotM=(E,an,k)=>pose(c,Q.rotG,E[0],E[1],an,k,k);if(s.mainM)s.mainM(c,s,S,(W,a,b)=>bras2(c,S,W,a,b,1,Q.hautG,Q.avG,150,150));else{bras2(c,S,W,166,176,1,Q.hautG,Q.avG,150,150);mainU(")
     s=un(s,"min:1.5*Math.min(1,(1-s.mar)*4),plis:[1,1,1,-1,-1]})}","min:1.5*Math.min(1,(1-s.mar)*4),plis:[1,1,1,-1,-1]})}}")
     # il vit : son souffle gonfle le torse, tout le buste suit sa main (ox, oy, oa), la tête après (tx, ty, ta), l'œil vise (vx, vy), les tentacules traînent (lag)
     s=un(s,"dy=(1-corps)*550+b*3+","dy=(1-corps)*550+b*5.5+(s.oy||0)+");s=un(s,"const O=[X0+px*.5+vb-roi*14,","const O=[X0+px*.5+vb-roi*14+(s.ox||0),")
