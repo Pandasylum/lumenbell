@@ -35,7 +35,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 ## Pièce commune du moteur ou du Veilleur (`shared/js/`)
 Une fonction `LB.x` neuve s’inscrit dans « commun » avec les chapitres qui ne s’en servent pas. Un chapitre neuf emploie tout ce que la moitié des autres emploient (saut, dôme, lanterne…). Les façons connues de passer à côté sont dans « contourne ». Relevé complet du 26 décembre : quatorze écarts, tolérés jusqu’au lot de correction.
 
-Corrigés le 26 décembre (PR 683) : saut de la cour (`LB.saut`), lanterne d’appui refusé et teinte de récupération (`LB.watcherLanternCol`), sons `bloquer` et `encaisser` aux C4 à C6, saut compté au C6 (`LB.hero.saute`), marteler (`LB.marteler`, cour et C6).
+Corrigés le 26 décembre (PR 683) : saut de la cour (`LB.saut`), lanterne d’appui refusé (C5, C6) et teinte de récupération (C5, C6 ; C3 et C4 restent à faire, petite PR à part) (`LB.watcherLanternCol`), sons `bloquer` et `encaisser` aux C4 à C6, saut compté au C6 (`LB.hero.saute`), marteler (`LB.marteler`, cour et C6).
 
 Exceptions assumées, laissées telles quelles (image validée, on ne la change pas) :
 - esprit de lumière : corps redessiné aux C5 et C6, seuls les appuis viennent de `LB.esprit` ;
