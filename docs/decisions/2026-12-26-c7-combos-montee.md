@@ -32,3 +32,7 @@
 ## Le dessin des effets (Kevin, 26 déc., 14 h 01 et 14 h 03)
 - « la chaine pas dans la DA, l'ouverture du torse, pas dans la DA, l'explosion, pas dans la DA » : on part toujours des pièces du jeu, jamais d'une chaîne, d'un feu ou d'une explosion redessinés pour l'occasion.
 - « comme les nouvelles explosion du C5/C6, mais faut que tout les effets soit pareil partout x) Et que ça reste fluide comme ça mais dans la DA » : une seule famille d'effets, celle des explosions neuves des Chapitres V et VI.
+
+## Salle VI, le Dragon (Kevin, 26 déc., 22 h 09 UTC)
+- « dragon ok » : les deux combos sont validés tels que dans `docs/planches/c7-combos-dragon.html`.
+- Pas validée : la fin, du percer à sa disparition. Elle sera refaite au niveau de celle du Colosse (« un vrai beau finish »), une fois celle-ci validée.

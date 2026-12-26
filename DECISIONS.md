@@ -307,3 +307,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Images de référence : un seul navigateur les prend et les juge (`NAVIGATEUR`), en ligne comme sur nos machines ; seuils inchangés · docs/decisions/2026-12-26-images-stables.md
 - 2026-12-26 · Effets communs, lot 2 : eau, glace, plante, foudre, boule du vortex, un seul dessin ; nappe à bords nets pour le C7 (`LB.matiere.nappe`) · docs/decisions/2026-12-26-effets-communs.md
 - 2026-12-26 · C7, montée : quatorze combos à la place des douze petits sorts, tous finis par percer, feintes admises ; mêmes gestes et mêmes signes que dans le jeu ; dessin du Colosse à juger · docs/decisions/2026-12-26-c7-combos-montee.md
+- 2026-12-26 · C7, montée, salle du Dragon : les deux combos validés (« dragon ok ») ; la fin, du percer à sa disparition, reste à refaire · docs/decisions/2026-12-26-c7-combos-montee.md

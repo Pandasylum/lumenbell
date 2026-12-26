@@ -6,7 +6,7 @@ const CHU=(()=>{const D=1.75;
 const bout=(c,O,P,m,al)=>{if(al<=0)return;c.save();c.globalAlpha*=al==null?1:al;c.translate(m[3]+m[0],m[4]+m[1]);c.rotate(m[2]);c.scale(m[5]==null?1:m[5],m[6]==null?1:m[6]);c.translate(-m[3],-m[4]);c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.clip();OM.pose(c,O);c.restore()};
 /* un bout épais : sa tranche derrière lui, de sa matière, la couleur du dedans tout au fond. N1, N2 : le corps en aplat (teint), k : l'épaisseur, de 0 à 1 */
 const teint=(n,O,col)=>OM.calque(n,O.B,O.d*.6,g=>{OM.pose(g,O);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(O.B[0],O.B[1],O.B[2]-O.B[0],O.B[3]-O.B[1])});
-const epais=(c,O,P,m,al,N1,N2,k)=>{if(k>.02)for(let z=9;z>0;z--)bout(c,z>6?N1:N2,P,[m[0]+z*.75*k,m[1]+z*k,...m.slice(2)],al);bout(c,O,P,m,al)};
+const epais=(c,O,P,m,al,N1,N2,k)=>{if(k>.02)for(let z=9;z>0;z--)bout(c,z>6?N1:N2,P,[m[0]+z*.75*k,m[1]+z*k,...m.slice(2)],Math.pow(al,7));bout(c,O,P,m,al)};
 /* la lumière du coup dans une fente, qui s'éteint. dans : seulement sur ce qui est déjà peint */
 const fente=(c,L,k,dans)=>{if(k<=0)return;c.save();c.globalCompositeOperation=dans?'source-atop':'screen';c.lineJoin='round';for(const [l,a,q] of [[16,.16,'#ffb84a'],[7,.36,'#ffcf7a'],[2.4,.95,'#fffdf0']]){c.globalAlpha=a*k;c.strokeStyle=q;c.lineWidth=l;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}c.restore()};
 /* des points pris dans sa vraie silhouette, tirés une fois par chute */
@@ -25,6 +25,6 @@ return{D,vers,bas,bout,teint,epais,fente,points,ronge,coupure}})();
 
 /* ================= Le fantôme laisse voir la mort =================
    ecart(u, fin) : dès le coup passé il recule de quelques pas vers nous, et revient à sa place quand il va acquiescer (fin). Les pieds se posent un à un et ne glissent pas. pas(u, fin) : ce pas, ajouté au souffle de la chute (GS.vent). */
-GS.EC={n:4,p:34,t0:.5,d:.24};
-GS.ecart=(u,fin)=>{const {n,p,t0,d}=GS.EC,D=n*d*1.35,r0=fin-D-.12,al=u<r0,v=al?(u-t0)/d:n-(u-r0)/(D/n),k=cl(v/n)*n,i=Math.min(n-1,Math.floor(k)),f=k-i,X=-p*(i+sm(f));return{x:X,k,i,f,al,bouge:v>0&&v<n}};
+GS.EC={n:4,p:34,t0:.5,d:.24};/* n pas de p, le premier à t0 après le choc, d chacun ; fin (facultatif) : l'instant où il est revenu, sinon juste avant d'acquiescer */
+GS.ecart=(u,fin)=>{if(GS.EC.fin!=null)fin=GS.EC.fin;const {n,p,t0,d}=GS.EC,D=n*d*1.35,r0=fin-D-.12,al=u<r0,v=al?(u-t0)/d:n-(u-r0)/(D/n),k=cl(v/n)*n,i=Math.min(n-1,Math.floor(k)),f=k-i,X=-p*(i+sm(f));return{x:X,k,i,f,al,bouge:v>0&&v<n}};
 GS.pas=(u,fin)=>{const E=GS.ecart(u,fin),b=u>1?GS.vent(u):{},a=b.add||{};if(!E.bouge)return b;const z=1.42*FA.K,h=Math.sin(Math.PI*E.f),e=sm(E.f)-.5,im=E.i%2?1:-1;/* un pied porte (il reste où il est), l'autre passe */const por=GS.EC.p*e/z,pas_=-GS.EC.p*e/z;return{...b,add:{...a,fx:(a.fx||0)+(im<0?pas_:por),fy:im<0?-9*h:0,gx:(a.gx||0)+(im<0?por:pas_),gy:im<0?0:-9*h,dy:(a.dy||0)+2.5*h,l:(a.l||0)+(E.al?-.05:.03)*Math.min(1,E.k,GS.EC.n-E.k),n:(a.n||0)-(E.al?0:.04)}}};

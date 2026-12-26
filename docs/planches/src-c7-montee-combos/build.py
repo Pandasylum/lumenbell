@@ -75,24 +75,19 @@ if N>1:
     js=un(js,"P=SO!=null?G.sor(SO):G.p(g==null?-9:g)","P=SO!=null?G.sor(SO):GS.P&&k===SALLE&&k?GS.P:G.p(g==null?-9:g)")
     # le détail coloré suit la pose : q[4], s'il est donné, le règle seul
     js=un(js,"const D=I.det.map(q=>[q[0],q[1],q[2],(.34+.66*arme)*","const D=I.det.map(q=>[q[0],q[1],q[2],(q[5]!=null?1:.34+.66*arme)*")
-if N<6:
-    # sa fin (fin1.js, finN.js) : il vit encore après le choc, puis il se défait à sa façon (GS.chute)
-    js=un(js,"GS.P=S.corps&&m&&s>=0?","GS.P=(q=>cs>0&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?");js=un(js,"Math.min(s,Q.choc-p.t):s,m):null,gF=","Math.min(s,Q.choc-p.t):s,m):null),gF=")
-    js=un(js,"if(q&&actif)S.derr(","if(cs>0&&q)GS.apres(c,cs,R,q,a);if(q&&actif&&R&&R.I)S.derr(");js=un(js,"if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);","if(SA[k]&&cs>=0){VI.choc(c,frappe(k),cs,1);GS.avant(c,cs,{gx})}");js=un(js,"Math.exp(-cs*8)*Math.sin(cs*60)*4:0)","Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(cs>0?GS.sec(cs):0)");js=un(js,"if(q&&actif)S.dev(","if(q&&actif&&R&&R.I)S.dev(")
-    js=un(js,"if(gar&&cs>0)monteeL(c,k,cs,a);","if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);")
-    js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:")
-    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
-    js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>1?GS.vent(cs):{})}:{})")
-    # il s'écarte vers nous pendant la mort, puis revient à sa place (GS.ecart, chutes.js)
-    js=un(js,"a:{x:FX_,y:ZF}","a:{x:FX_+(cs>0&&Q.valide?GS.ecart(cs,Q.valide[0]-Q.choc).x:0),y:ZF}");js=un(js,"...(cs>1?GS.vent(cs):{})}:{})","...(cs>0&&Q.valide?GS.pas(cs,Q.valide[0]-Q.choc):{})}:{})")
-    # au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
-    js=un(js,"q.g.globalAlpha=.75;plein(q,'source-atop'","q.g.globalAlpha=.75*(1-.85*VR);plein(q,'source-atop'")
-    js=un(js,"O.g.globalCompositeOperation='color';O.g.globalAlpha=.8;","O.g.globalCompositeOperation='color';O.g.globalAlpha=.8*(1-.9*VR);")
-    js=un(js,"const D=I.det.map(q=>","const VR=GS.P&&k===SALLE&&GS.P.vrai||0;if(VR>.02&&!I.det.length)I.det=[[0,-200,0,GS.TEINTE,0,1]];const D=(VR>.02?I.det.concat([[0,-190,560,GS.TEINTE,VR,0]]):I.det).map(q=>")
-if N==6:
-    # sa chute à lui après le contre (chutes.js, geantN.js), aux temps de la casse commune
-    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
-    js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?cs:null,de:")
+# sa fin (fin1.js, finN.js) : il vit encore après le choc, puis il se défait à sa façon (GS.chute)
+js=un(js,"GS.P=S.corps&&m&&s>=0?","GS.P=(q=>cs>0&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?");js=un(js,"Math.min(s,Q.choc-p.t):s,m):null,gF=","Math.min(s,Q.choc-p.t):s,m):null),gF=")
+js=un(js,"if(q&&actif)S.derr(","if(cs>0&&q)GS.apres(c,cs,R,q,a);if(q&&actif&&R&&R.I)S.derr(");js=un(js,"if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);","if(SA[k]&&cs>=0){VI.choc(c,frappe(k),cs,1);GS.avant(c,cs,{gx})}");js=un(js,"Math.exp(-cs*8)*Math.sin(cs*60)*4:0)","Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(cs>0?GS.sec(cs):0)");js=un(js,"if(q&&actif)S.dev(","if(q&&actif&&R&&R.I)S.dev(")
+js=un(js,"if(gar&&cs>0)monteeL(c,k,cs,a);","if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);")
+js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:")
+js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
+js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>0&&Q.valide?GS.pas(cs,Q.valide[0]-Q.choc):{})}:{})")
+# il s'écarte vers nous pendant la mort, puis revient à sa place (GS.ecart, chutes.js)
+js=un(js,"a:{x:FX_,y:ZF}","a:{x:FX_+(cs>0&&Q.valide?GS.ecart(cs,Q.valide[0]-Q.choc).x:0),y:ZF}")
+# au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
+js=un(js,"q.g.globalAlpha=.75;plein(q,'source-atop'","q.g.globalAlpha=.75*(1-.85*VR);plein(q,'source-atop'")
+js=un(js,"O.g.globalCompositeOperation='color';O.g.globalAlpha=.8;","O.g.globalCompositeOperation='color';O.g.globalAlpha=.8*(1-.9*VR);")
+js=un(js,"const D=I.det.map(q=>","const VR=GS.P&&k===SALLE&&GS.P.vrai||0;if(VR>.02&&!I.det.length)I.det=[[0,-200,0,GS.TEINTE,0,1]];const D=(VR>.02?I.det.concat([[0,-190,560,GS.TEINTE,VR,0]]):I.det).map(q=>")
 if N>1:
     # notre esprit : un geste par salle, le choc au même instant (DC). Hache : il bondit et l'abat en retombant ; faux : du ras des dalles vers le haut ; lame : de haut en bas, jusqu'au sol
     def cles(k,debut,neuf):
@@ -125,6 +120,20 @@ if N in(2,4):
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"
 if N==2:
     PIECES+="const B2=(()=>{let ctx=null;"+bout(d,'const CALE_FX=','/* clou forg')+";return{planche:(c,x,y,a,L)=>{ctx=c;plancheCale(x,y,a,L)}}})();\n"
+if N==6:  # le Dragon
+    # la pose vient du combo ; son poitrail s'ouvre dans le corps, avant l'aile, la patte et le cou ; la plaie est celle du Chapitre VI
+    js=un(js,"const dragon=(g,P,t)=>{","const dragon=(g,P,t)=>{if(P.combo)return G6.dessine(g,P,t);")
+    js=un(js,"...{NR,NO,DN}}","...{NR,NO,DN,BL,K6}}")
+    js=un(js,"ar(DN.HA,184,P.kx,P.ky,0,[214,-22-5*bt]);","ar(DN.HA,184,P.kx,P.ky,0,[214,-22-5*bt]);if(P.poi)P.poi(c,b);")
+    # en vol, son ombre au sol s'en va avec lui
+    js=un(js,"else{c.save();c.globalAlpha*=so;{const W=G.h*.62*s*","else{c.save();c.globalAlpha*=so*(o.omb==null?1:o.omb);{const W=G.h*.62*s*")
+    js=un(js,"{s:TG[k],jour:gP?1-.75*gP.emb:1,","{s:TG[k],omb:gP?gP.omb:1,jour:gP?1-.75*gP.emb:1,")
+    # marteler : le geste et le bouclier du jeu (LB.marteler), à la place de l'ancien
+    k=js.index("if(g.k==='marteler'&&s>=g.t-.1");js=js[:k]+"if(g.k==='marteler')MT.veille(c,x,a,s,g,op,apres,f=>arr=f,p=>pose=p);"+js[js.index("\n",k):]
+    js=un(js,"const X=x+(an?0:0);","const X=x+(op.dx||0);")
+    # sous les dalles levées, la lumière de la salle et non la braise du Colosse
+    for a,b in [("'#1a0c18'","'#0c0718'"),("'#5e2018'","'#2c1a58'"),("'#c8561f'","'#8a5ae0'"),("'#7a2c1a'","'#46307e'"),("'rgba(255,130,56,0)'","'rgba(168,120,240,0)'"),("'rgba(255,130,56,.5)'","'rgba(168,120,240,.5)'")]:js=un(js,a,b)
+    PIECES=M.rd('shared/js/39-marteler.js')
 if N==3:
     # le cerf entier du chapitre : son poitrail s'ouvre (le trou de sa dernière partie), il galope ; les pièces de ses sorts viennent de 47-p3-sorts.js
     js=un(js,"  if(S.open>0){/* l'écorce du poitrail","  if(S.trou)S.trou(c,tb([-66,-220]));\n  if(S.open>0){/* l'écorce du poitrail")
@@ -151,8 +160,19 @@ if N==5:
     js=un(js,"return{agrippe,cubi:","return{pose,PEND,agrippe,cubi:")
 # le feu, les explosions, la poussière, les coups : la matière commune (LB.matiere), sous les noms des combos
 F6=own('matiere7.js')+'\n';jeu1=own('jeu1.js')
+if N==6:
+    # le jet du dragon, lu dans les sources du Chapitre VI
+    def c6(f,neuf):
+        q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
+        if neuf in t:return t
+        import subprocess;return subprocess.run(['git','show','origin/claude/project-thread-vbk8m0:'+q],cwd=RD,capture_output=True,text=True,check=True).stdout  # tant que la PR 678 n'est pas dans main
+    ma=c6('17-masse.js','un ton : les gammes');pu=c6('17-pousse.js','const choc6');vi=c6('17-victoire.js','flammeJ(');el=c6('18-elements.js','PAL_F');mo=c6('15-moteur.js','const filet=')
+    # le souffle du dragon garde la lumière du Chapitre VI : les mêmes pièces que F6, dans leur propre rampe, plus son jet et ses éclats, sans l'étoile du front
+    p3=c6('19-plans-p3.js','const PUCE_O=')
+    F6N="const J6=(()=>{const {poly,cale,TAU,cl,ez,lp,T,brise,lueur}=K6,PI=Math.PI,H2=F6.H2,S01=(t,a,d)=>cl((t-a)/d),ORL='255,196,104';\n"+'\n'.join([bout(vi,'const GO=','const ORL'),bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const repere=','const POUSSE='),un(bout(pu,'const jetFeu=','/* flammèches laissées'),"LB.fx.etoile(c,F[0],F[1],(17+24*q)*k*(1+.4*pr),7,t*6,'#fffaf0',.36)",''),bout(mo,'const puls=','\n'),bout(mo,'const filet=','\n'),bout(vi,'const entre=','\n'),bout(p3,'const ECLATS_O=','const PUCE_O=')+bout(p3,'const PUCE_O=',',PUCE_F=')+';'])+"\nreturn{H2,masse,bandeC,jetFeu,tient,entre,choc6,buteV,largeV,choqueV,PUCE_O,lueur}})();\n"
+    PIECES+=F6N
 JEU=F6
-i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+(['chutes.js','fin1.js'] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js']+([] if N==6 else ['fins.js',f'fin{N}.js']))+['suite6.js'])+'\n'+js[i:]
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+(['chutes.js','fin1.js'] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js']+(['fin6.js'] if N==6 else ['fins.js',f'fin{N}.js']))+['suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(...SO7[SALLE].map((_,v)=>planCombo(SALLE,v)))}"+js[j:]
 import base64
