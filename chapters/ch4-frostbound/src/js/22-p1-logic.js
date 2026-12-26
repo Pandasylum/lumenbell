@@ -109,7 +109,7 @@ function juger(){const F=S.f,p=S.pl;let n=null;for(const q of F.q)if(!q.res&&(!n
   for(const q of F.q.slice()){if(q.res==='ok'||q.res==='rate')continue;
     if(q.res==='tient'){if(lacheC4(q,q.th+q.long-CASSE.fin)){if(briseC4(q))rate(q)}else if(gt>=q.th+q.long)reussi(q,false,true);continue}
     if(gt<q.th)continue;
-    if(q.g==='tenir'){if(tenuC4())q.res='tient';else if(gt>=q.th+(q.k==='souffle'?0:CASSE.grace))rate(q);continue}
+    if(q.g==='tenir'){if(q.k!=='souffle')serreC4(q,gt,q.th+CASSE.grace);if(tenuC4())q.res='tient';else if(gt>=q.th+(q.k==='souffle'?0:CASSE.grace))rate(q);continue}
     if(!q.nul&&LB.hero.stops(p))reussi(q,LB.hero.perfect(p,gt),q.g==='lacher'?'release':false);else if(q.k==='mur'&&gt<q.th+P1T.marche.tard)q.nul=1;else rate(q)}
   F.q=F.q.filter(q=>!(q.res==='ok'||q.res==='rate'))}
 /* ---------- un seul bouton : le prochain danger décide du geste ---------- */

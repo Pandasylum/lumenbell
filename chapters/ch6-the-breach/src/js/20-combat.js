@@ -130,6 +130,9 @@ function relacheC(){LB.tenir.relache(S.dome,gt)}
 /* p.chute : le dôme cède, la boule tombe et le touche à l'instant où le coup compte. p.serre, 0 à 1 : sans dôme, ce qui tourne autour de lui se referme et le touche à la fin de la grâce ; un dôme levé à temps le repousse */
 function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e);
   const p=F.p,h=g&&g.rel&&g.h;if(!h)return;if(h.tombe!=null&&p.chute==null)p.chute=h.tombe-LB.TENIR_T.boule-F.t0;p.serre=h.tombe==null&&g.res!=='ok'?Math.pow(borne((hor()-g.a)/LB.TENIR_T.grace),1.5)*D.nu:0}
+/* C6.DOM.serre, 0 à 1 : ce qui entoure le Veilleur se referme sur son corps ; sans dôme, à l'instant où le coup compte ; dôme brisé, le temps que le coup arrive ; puis il le tient jusqu'à la fin du sort */
+function serreDome(){const F=S.f,D=C6.DOM,V=LB.TENIR_T,g=F&&F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,h=g&&g.h;D.serre=0;if(!h||g.res==='ok')return;if(g.res){D.serre=1;return}
+  if(h.tombe!=null){D.serre=Math.pow(borne(1-(h.tombe-gt)/V.chute),1.6);return}const m=h.autour?0:.12,d=h.autour?V.grace:V.passe+m;D.serre=Math.pow(borne((hor()-g.a+m)/d),1.6)*D.nu}
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
 const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0||pl.s==='recover')v.o.lanternCol=LB.watcherLanternCol(pl);

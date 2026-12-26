@@ -107,7 +107,7 @@
  "p1-souffle":{"sort":"souffle","t":[0,2],"sha":{"0":"ca72af3db311","2":"ed4ab76729a5"},"accord":{"date":"2026-12-23","mots":"OK","decision":"docs/decisions/2026-12-23-c4-combat-p1-p3.md"}},
  "p1-vagues":{"sort":"vagues","t":[0,2],"sha":{"0":"dad3fa8502e8","2":"bc9a7294ab5d"},"accord":{"date":"2026-12-23","mots":"OK","decision":"docs/decisions/2026-12-23-c4-combat-p1-p3.md"}},
  "p2-estoc":{"sort":"estoc","t":[-0.1],"sha":{"-0.1":"0b7c99b8b13e"},"accord":{"date":"2026-12-23","mots":"OK","decision":"docs/decisions/2026-12-23-c4-combat-p2.md"}},
- "p2-taille":{"sort":"taille","t":[-0.1,0.5],"sha":{"-0.1":"64da297d28f8","0.5":"718dbf508b0f"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c4-tenirs.md"}},
+ "p2-taille":{"sort":"taille","t":[-0.1,0.5],"sha":{"-0.1":"64da297d28f8","0.5":"954d1b8a9b6c"},"accord":{"date":"2026-12-26","mots":"sorts avant pret top valide","decision":"docs/decisions/2026-12-26-tenirs-14-sorts.md"}},
  "p2-ronde":{"sort":"ronde","t":[0,2],"sha":{"0":"11fcddcae8e8","2":"8b2c557be700"},"accord":{"date":"2026-12-23","mots":"OK","decision":"docs/decisions/2026-12-23-c4-combat-p2.md"}},
  "p2-nuit":{"sort":"nuit","t":[0,2],"sha":{"0":"2e1cf297194c","2":"15bb796dc010"},"accord":{"date":"2026-12-23","mots":"OK","decision":"docs/decisions/2026-12-23-c4-combat-p2.md"}},
  "p3-feuillet":{"sort":"feuillet","t":[-0.1,0.5],"sha":{"-0.1":"ab91b2e73939","0.5":"a9b11cf40b7c"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c4-tenirs.md"}},
