@@ -19,6 +19,11 @@ Noirceur de l'esprit blanc (`noir`) : rage 1 de .12 à .54, rage 2 de .34 à .74
 Blessures (`us`) : 1 la manche, 2 la cape ; `vo` : dos ployé. En Facile et Normal, pas de rage 2 : la cape s'ouvre à l'ultime.
 26 déc. 2026 : le sommet refait en temple est REFUSÉ par Kevin (« ma salle parfait ç changé ») ; la salle est celle de `src-c7-premier/salle.js`, inchangée. Levée, marche et arrivée redessinées : le dos plie (`ec`, `dos()` dans retouches.py), pas de procession. Chaîne repeinte partout (`filP`, fer sombre sans double contour). Les sorts, rages et ultime gardent l'ancien manteau, à reprendre ensuite avec `manteau.js`.
 Il longe le sceau par derrière sans y poser le pied (`CH`). `EA.garde(P,pas,len)` : le nouveau corps debout à sa place de combat, déjà employé par « Il nous éprouve », à reprendre pour les sorts.
+26 déc., 2e retour (perspective, effets, chaîne, démarche, poteaux) :
+- Chaîne : une seule, du poing au collier (`o.fil`, `F.mou` : son mou ; tendue après `AC`). Dos peint sous le bras, devant le manteau ; plus de bout libre ni de lueur dans ce corps.
+- Pas : `allure(t)` donne ploie, monte, tw, rl ; `AC` la chaîne l'arrête, `TI` il tire.
+- Trajet `CH` : une seule diagonale vers nous. Ombre couchée vers nous (`ombre`), traîne en éventail (`traine`).
+- Poteaux : `SL.voyage(v)` pendant un voyage de caméra, chaque plan glisse selon sa distance (`plans`, `glisse`), zéro en combat. `piles` : mur plein entre deux baies, derrière chaque colonne (on voyait le ciel au travers). Rien d'autre ne change dans la salle.
 Musique : phase II validée (note c7-musique). Voix : `src-c7-voix/premier-1-approche.mp3`.
 Deux cadres : téléphone et PC en 16:9 (`VUE.pc`, boutons dans la page). Sur PC, la caméra va chercher le Premier sur son trône (`vise`, `sur`) à l'entrée et à la défaite ; le trône et le cadre du téléphone ne bougent pas.
 Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (la fiche proposait un choc front contre front).

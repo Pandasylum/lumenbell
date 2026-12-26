@@ -51,6 +51,13 @@ const piedB=f=>cale(60,40,34,30,c=>{const v=f?.24:.42;piece(c,'M-9 -17Q0 -21 10 
 const tibia=f=>cale(50,70,25,54,c=>{const v=f?.24:.42;piece(c,'M-9 -32Q0 -36 10 -32L9 1Q0 7 -9 1Z',v,{r:'acier7',w:2.8,n:5});piece(c,'M-11 -38Q0 -45 12 -38Q12 -28 1 -24Q-10 -28 -11 -38Z',v+.12,{r:'acier7',w:2});galon(c,[[-9,-21],[0,-19],[9.5,-21]],1.5,f?.3:.5,'or7')},2.8);
 function os(c,A,Z,""")
     s=chaines(dos(s))
+    # o.tw : les épaules tournent à contretemps des hanches ; o.rl : elles basculent ; o.fil : une seule chaîne, de sa main au collier, peinte par la scène
+    s=un(s,"const Sl=V(-20,-56),","const tw=o.tw||0,rl=o.rl||0,Sl=V(-20-tw,-56-rl),")
+    s=un(s,"const Sp=V(24,-56+hs)","const Sp=V(24+tw,-56+hs+rl)")
+    s=un(s,"pose(c,Q.ep,...V(27,-61+hs)","pose(c,Q.ep,...V(27+tw,-61+hs+rl)")
+    s=un(s,"pt=V(29,-74+hs)","pt=V(29+tw,-74+hs+rl)")
+    a=s.index("if(!o.sansC){filB(c,dev,")
+    s=s[:a]+"if(o.fil){/* elle monte de son poing, passe par-dessus l'épaulière et redescend dans son dos */const kf=Math.max(0,Math.min(1,(V(20,-40)[0]-Hp[0])/20)),e1=V(27-7*kf+tw,-82+hs+rl),e2=V(36+tw,-79+hs+rl),e3=V(43+tw,-62+hs+rl),D=[[Hp[0]+1,Hp[1]+4],[Hp[0]+2,Hp[1]-14],[e1[0]-13*kf,e1[1]+13],e1,e2,e3],P=[[Hp[0]+1,Hp[1]+6]];for(let i=0;i<D.length-1;i++){const g=k=>D[Math.max(0,Math.min(D.length-1,k))],a=g(i-1),b=g(i),q=g(i+1),z=g(i+2);for(let j=0;j<4;j++){const u=j/4,f=d=>.5*(2*b[d]+(q[d]-a[d])*u+(2*a[d]-5*b[d]+4*q[d]-z[d])*u*u+(3*b[d]-a[d]-3*q[d]+z[d])*u*u*u);P.push([f(0),f(1)])}}P.push(e3);c.save();c.scale(1/E1,1/E1);c.translate(-x,-y);o.fil(c,P.map(p=>[x+p[0]*E1,y+p[1]*E1]));c.restore()}else "+s[a:]
     return un(s,"Q.bp=botte(0);Q.bl=botte(1)}","Q.bp=botte(0);Q.bl=botte(1);Q.pdp=piedB(0);Q.pdl=piedB(1);Q.tbp=tibia(0);Q.tbl=tibia(1)}")
 def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 : ses pieds levés ; o.nu : ni épée ni lanterne, le poing
     s=un(s,"const P={...GE(g)},sa=lev_(g),","const P={...GE(g),...(o.P||{})},L1=o.P?P.l1||0:lev_(g),L2=o.P?P.l2||0:lev_(g)*.6,")
@@ -58,12 +65,31 @@ def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 :
     s=un(s,"[[P.pl,lq-lev_(g)],[P.pp,lr-sa*.6]]","[[P.pl,lq-L1],[P.pp,lr-L2]]")
     s=un(s,"sansL:o.vers||lame>0?1:0","sansL:o.vers||o.nu||lame>0?1:0")
     return un(s,"return{esprit,homme,E1,IMP}","return{esprit,homme,E1,IMP,R0,LL}")
-ACC=r'''function accoudoir(c){const q=(a,b,h)=>tp(a,b,h),L=[q(-30,56,28),q(-30,56,126),q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,59,126),q(30,56,126),q(30,44,126),q(30,44,28),q(30,56,28)],b=q(33,50,139);c.save();c.beginPath();/* face, bout avant, tablette */for(const P of [[q(-30,56,28),q(-30,56,126),q(30,56,126),q(30,56,28)],[q(30,56,28),q(30,56,126),q(30,44,126),q(30,44,28)],[q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,41,126),q(36,59,126)]]){let s=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length];s+=p[0]*n[1]-n[0]*p[1]});if(s<0)P.reverse();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()}c.moveTo(b[0]+8.4*b[2],b[1]);c.arc(b[0],b[1],8.4*b[2],0,TAU);c.clip();if(SL.C)c.drawImage(SL.C,-AI,-140,1300,680);else met(c,Q.bati);c.restore()}'''
-def salle(s):  # le décor fixe est peint une fois (SL.cuire) ; ce qui vit reste peint à chaque image. La place du combat est décalée
-    s=un(s,"fond(c,t,s,o){","fond(c,t,s,o){if(SL.C&&SL.cuit!==1){c.drawImage(SL.C,-AI,-140,1300,680);c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}")
-    s=un(s,"met(c,Q.bati);voiles(c,t);","met(c,Q.bati);if(SL.cuit!==1)voiles(c,t);")
-    s=un(s,"if(FERME)filets(c,t,(o.sc","if(SL.cuit===1);else if(FERME)filets(c,t,(o.sc")
-    s=un(s,"decor(c,t,o){o=o||{};","cuire(k){const e=document.createElement('canvas');e.width=Math.round(1300*k);e.height=Math.round(680*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,170*k,140*k);SL.cuit=1;SL.C=null;SL.fond(g,3.1,{t:3.1},{sc:.5});SL.cuit=0;SL.C=e},\ndecor(c,t,o){o=o||{};")
+ACC=r'''const EC_=()=>DC/(DC-EC[1]);function accoudoir(c){const q=(a,b,h)=>tp(a,b,h),L=[q(-30,56,28),q(-30,56,126),q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,59,126),q(30,56,126),q(30,44,126),q(30,44,28),q(30,56,28)],b=q(33,50,139);c.save();c.beginPath();/* face, bout avant, tablette */for(const P of [[q(-30,56,28),q(-30,56,126),q(30,56,126),q(30,56,28)],[q(30,56,28),q(30,56,126),q(30,44,126),q(30,44,28)],[q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,41,126),q(36,59,126)]]){let s=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length];s+=p[0]*n[1]-n[0]*p[1]});if(s<0)P.reverse();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()}c.moveTo(b[0]+8.4*b[2],b[1]);c.arc(b[0],b[1],8.4*b[2],0,TAU);c.clip();if(SL.C)c.drawImage(SL.C,-AI+glisse(EC_()),-140,1300,680);else met(c,Q.bati);c.restore()}'''
+PLANS=r"""/* le mur plein entre deux baies : la colonne y est adossée. Sans lui on voyait le ciel entre le poteau et l'arche */
+function piles(c){for(const i of COLS){if(Math.sin(AC(i))>.05||i===COLS[0])continue;const P0=PB(i-1),P1=PB(i);if(!(P0>0)||!(P1>0))continue;const a0=AC(i)-P0*(.5-geo(i-1).DW),a1=AC(i)+P1*(.5-geo(i).DW),q=rn(i*13+91),p=(u,h)=>pa(lp(a0,a1,u),R0,h),z=p(.5,100);if(z[0]<-260||z[0]>1280)continue;
+  poly(c,[p(0,0),p(1,0),p(1,HS+4),p(0,HS+4)],M(.05));for(let r=0;r<11;r++){const h0=r*27.6,h1=h0+26.4,m=r%2?.4:.62;for(const [u,v] of [[0,m-.02],[m,1]]){const L=[p(u,h0),p(v,h0),p(v,h1),p(u,h1)];poly(c,L,M(.17+.07*q()+.05*r/11));brise(c,[L[3],L[2]],M(.46,.6),1)}}
+  /* l'arête que la lune accroche */for(const u of [0,1])brise(c,[p(u,0),p(u,HS)],M(u===(Math.cos(AC(i))<0?1:0)?.92:.34,.85),1.5*z[2]);
+  /* l'ombre de la colonne sur la pierre */const b=pj(VX+Math.cos(AC(i))*(R0-22),0,Math.sin(AC(i))*(R0-22)),r=25*b[2];c.save();c.beginPath();[p(0,0),p(1,0),p(1,HS),p(0,HS)].forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.clip();c.fillStyle='rgba(5,6,24,.34)';c.fillRect(b[0]-r*1.32,b[1]-320*b[2],r*2.64,320*b[2]);c.restore()}}
+/* la distance du mur derrière chaque x de l'image, puis les bandes : le mur et ses poteaux par colonnes, le sol par rangées ; ils se rejoignent au pied des poteaux */
+let MURS=null;const mur=x=>{if(!MURS){MURS=[];for(let i=0;i<=720;i++){const p=pa(-Math.PI+Math.PI*i/720,R0-22,0);MURS.push([p[0],p[2]])}}let i=1;while(i<720&&MURS[i][0]<x)i++;const a=MURS[i-1],b=MURS[i];return lp(a[1],b[1],cl((x-a[0])/((b[0]-a[0])||1)))};let COLX=null;
+function plans(c){if(!VOY){c.drawImage(SL.C,-AI,-140,1300,680);return}const C=SL.C,k=C.width/1300,n=100,b=1300/n;if(!COLX){const v=VOY;VOY=0;COLX=[];for(let i=0;i<=n;i++)COLX.push(mur(-AI+i*b));VOY=v}
+  for(let i=0;i<n;i++){const x0=-AI+i*b,a=x0+glisse(COLX[i]),e=x0+b+glisse(COLX[i+1]);c.drawImage(C,i*b*k,0,b*k,592*k,a,-140,e-a+.6,592)}
+  for(let y=402;y<540;y+=2){const s=(y+1-HY)/132,o=glisse(s);let u=0,v=n;while(u<n&&COLX[u]>s)u++;while(v>u&&COLX[v]>s)v--;if(y>=450){u=0;v=n}if(v>u)c.drawImage(C,u*b*k,(y+140)*k,(v-u)*b*k,2*k,-AI+u*b+o,y,(v-u)*b,2.5)}}"""
+def salle(s):  # le décor fixe est peint une fois, en deux calques (SL.cuire) : le ciel, puis le sol et le bâti. La place du combat est décalée
+    # quand la caméra voyage (SL.voyage), chaque point glisse selon sa distance : la lune à peine, les poteaux du fond un peu, le sol rangée par rangée, le sceau reste le repère
+    s=un(s,"const pj=(X,h,Z)=>{const s=DC/(DC-Z);return[VX+(X-VX)*s,","let VOY=0;const SCEAU=.932,glisse=s=>VOY*(1-s/SCEAU);\nconst pj=(X,h,Z)=>{const s=DC/(DC-Z);return[VX+(X-VX)*s+glisse(s),")
+    s=un(s,"return[px+Math.cos(a)*rx*k,py+Math.sin(a)*ry*k+(d||0)]}","const y=py+Math.sin(a)*ry*k;return[px+Math.cos(a)*rx*k+glisse((y-HY)/132),y+(d||0)]}")
+    s=un(s,"fond(c,t,s,o){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680);c.save();","fond(c,t,s,o){if(SL.C&&!SL.cuit){c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();c.drawImage(SL.C0,-AI+glisse(0),-140,1300,680);plans(c);voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}if(SL.cuit!==2){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680)}c.save();")
+    s=un(s,"/* parallaxe : le lointain suit un peu la caméra */c.save();","if(SL.cuit!==2){c.save();")
+    s=un(s,"lune(c,t,s);c.restore();met(c,Q.sol);const r0","lune(c,t,s);c.restore()}if(SL.cuit===1){c.restore();return}met(c,Q.sol);const r0")
+    s=un(s,"met(c,Q.bati);voiles(c,t);","met(c,Q.bati);if(!SL.cuit)voiles(c,t);")
+    s=un(s,"if(FERME)filets(c,t,(o.sc","if(SL.cuit);else if(FERME)filets(c,t,(o.sc")
+    s=un(s,"decor(c,t,o){o=o||{};","""voyage(v){VOY=v},glisse,cuire(k){const f=q=>{const e=document.createElement('canvas');e.width=Math.round(1300*k);e.height=Math.round(680*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,170*k,140*k);SL.cuit=q;SL.fond(g,3.1,{t:3.1},{sc:.5});return e};VOY=0;SL.C=null;const a=f(1),b=f(2);SL.cuit=0;SL.C0=a;SL.C=b},
+decor(c,t,o){o=o||{};""")
+    s=un(s,"breche(c);estrade(c);","breche(c);piles(c);estrade(c);")
+    s=un(s,"function baie(c,i){",PLANS+"\nfunction baie(c,i){")
+    s=un(s,"c.translate(-(SL.cx-480)*.3,0);met(c,Q.cadre)","const z=SL.zoom||1,q=1+(z-1)*1.7;c.translate(SL.cx,270);c.scale(q,q);c.translate(-SL.cx-(SL.cx-480)*.3,-270);met(c,Q.cadre)")
     a=s.index("function traine(");b=s.index("for(let i=0;i<n;i++){const a=pt(i/n)",a);e=s.index("/* le blanc y court",b)
     s=s[:b]+"{const L=[];for(let i=0;i<=48;i++){const p=pt(i/48);L.push([p[0],p[1],Math.min(1.05,p[2]*1.05)])}PR.filP(c,L,8.6)}\n    "+s[e:]
     # l'accoudoir proche et les pointes du bord lointain repassent devant lui ; la salle elle-même ne change pas
