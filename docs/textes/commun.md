@@ -108,15 +108,15 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 102 | *Click* or press {t} to hold, then *press again* after the attack. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
 | 103 | *Tap* the screen to hold, then *tap again* after the attack. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
 | 104 | *Press* A to hold, then *press again* after the attack. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
-| 105 | *Hold* the mouse button or {t}, then *let go* when it shakes. | *Maintiens* le clic ou {t}, puis *relâche* quand elle tremble. |
-| 106 | *Hold* your finger on the screen, then *let go* when it shakes. | *Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble. |
-| 107 | *Hold* A, then *let go* when it shakes. | *Maintiens* A, puis *relâche* quand elle tremble. |
-| 108 | *Click* or press {t}, then *press again* when it shakes. | *Clique* ou appuie sur {t}, puis *recommence* quand elle tremble. |
-| 109 | *Tap* the screen, then *tap again* when it shakes. | *Touche* l'écran, puis *recommence* quand elle tremble. |
-| 110 | *Press* A, then *press again* when it shakes. | *Appuie* sur A, puis *recommence* quand elle tremble. |
-| 111 | *Click* or press *{t}* when it opens. | *Clique* ou appuie sur *{t}* quand il s'ouvre. |
-| 112 | *Tap* the screen when it opens. | *Touche* l'écran quand il s'ouvre. |
-| 113 | Press *A* when it opens. | Appuie sur *A* quand il s'ouvre. |
+| 105 | *Hold* the mouse button or {t}, then *let go* when the ball shakes. | *Maintiens* le clic ou {t}, puis *relâche* quand la boule tremble. |
+| 106 | *Hold* your finger on the screen, then *let go* when the ball shakes. | *Maintiens* le doigt sur l'écran, puis *relâche* quand la boule tremble. |
+| 107 | *Hold* A, then *let go* when the ball shakes. | *Maintiens* A, puis *relâche* quand la boule tremble. |
+| 108 | *Click* or press {t}, then *press again* when the ball shakes. | *Clique* ou appuie sur {t}, puis *recommence* quand la boule tremble. |
+| 109 | *Tap* the screen, then *tap again* when the ball shakes. | *Touche* l'écran, puis *recommence* quand la boule tremble. |
+| 110 | *Press* A, then *press again* when the ball shakes. | *Appuie* sur A, puis *recommence* quand la boule tremble. |
+| 111 | *Click* or press *{t}* when the weak spot opens. | *Clique* ou appuie sur *{t}* quand le point faible s'ouvre. |
+| 112 | *Tap* the screen when the weak spot opens. | *Touche* l'écran quand le point faible s'ouvre. |
+| 113 | Press *A* when the weak spot opens. | Appuie sur *A* quand le point faible s'ouvre. |
 | 114 | *Click* or press *{t}* quickly, over and over. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
 | 115 | *Tap* the screen quickly, over and over. | *Touche* l'écran, vite et plusieurs fois. |
 | 116 | Press *A* quickly, over and over. | Appuie sur *A*, vite et plusieurs fois. |
