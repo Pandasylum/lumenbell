@@ -124,6 +124,9 @@ if N==5:
     js=un(js,"D(c,bl>1?Q.dos2:Q.dos,0,b);if(bl>1)fond(","D(c,bl>1||o.dosO?Q.dos2:Q.dos,0,b);if(bl>1||o.dosO)fond(")
     js=un(js,"if(dos&&bl>1)for(","if(dos&&(bl>1||o.dosO))for(");js=un(js,"D(c,bl>1?Q.flanc2:Q.flanc,0,b)","D(c,bl>1||o.dosO?Q.flanc2:Q.flanc,0,b)")
     js=un(js,"const GT=(()=>{","const CHOCS={on:0},C5F={};const GT=(()=>{")
+    # ses deux chaînes : relevées à chaque image, et rendues à sa chute au moment du choc (elles cassent à leur attache)
+    js=un(js,"const pend=(c,m,l,n,s,v,w,sol,d)=>{","const PEND={on:1,L:[]};const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;")
+    js=un(js,"return{agrippe,cubi:","return{PEND,agrippe,cubi:")
 # le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
 def c6(f,neuf):
     q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
