@@ -31,6 +31,7 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 |---|---|
 | `moteur.js` (`MC`) | un combo décrit action par action ; les temps, ouvertures et ratés du Colosse, calculés pour tous. `double:1` : deux percers en Difficile (`ouvre2`, `perce2`, `ferme2`) |
 | `effets.js` (`EF`) | souffle, ronde, vortex, éclat, coup, sur `F6`. `lourd` = coup d'arme ou de masse (poussière au sol des deux côtés, éclats ; mettre aussi `lourd:` sur l'action, le Veilleur recule d'autant). Lot 2 (vortex qui grossit, nappes à bords nets) : seulement `ronde`, `vortex`, `boule` et `souffle`. Tons par salle dans build.py (`GA`) |
+| | `C1.vortex` (jeu1.js) = la boule commune (`LB.vortex`) au ton du sort, rayon `RVX` 44 dans toutes les salles, elle grossit avec ce qu'elle avale. `o.nappe` d'un souffle = nappe commune à bords nets (`LB.matiere.nappe` : rouille, pétales, feuilles, pierre) ; `EF.sol` pose son ombre et ce qu'elle laisse sur les dalles, sauf là où était le dôme. `pierreN` (combos5.js) = la nappe de pierre |
 | `chutes.js` (`CHU`) | découper, ronger, fendre le corps figé ; `GS.chute` = la chute du géant de la salle |
 | `geantN.js`, `combosN.js` | le corps du chapitre (`dessine`, `ouvre`, `perce`, `ferme`, `chute`) et ses combos |
 | `vague2.js` | la vraie vague du C2, pour l'Ancien et le Scribe |
