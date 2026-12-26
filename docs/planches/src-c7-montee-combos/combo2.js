@@ -10,7 +10,7 @@ SO7[0][1]={lab:'Le marteau de guerre',mk:(D,d)=>{const h=1.55,fe=d?h+.98:0,st=(d
    if(m.rv)K.push(...referme(m.f1+.35));else{K.push(...perceK(m.op,m.g[m.g.length-1].t).map((q,i)=>i?q:[m.op-.3,{...OFFERT,ouv:1}]));if(m.rp){K.length-=8;K.push([m.op+FEN_[EJ.n],{...OFFERT}],...referme(m.op+FEN_[EJ.n]+.28))}}m.kp=GS.pose(K)}return m.kp(s)},
  gauche(c,s,m,q){if(this.G&&this.G[0]===s)passeGauche(c,this.G[1])},
  fl(s,q){const m=q.m;return{S:ecr(q,q.R.I.foyer),t0:m.e[0],t1:m.e[1],k:q.kd(s)}},
- derr(c,s,a,q){const m=q.m,P=GS.P,fo=ecr(q,q.R.I.foyer),H=q.R.I.ham,h=ecr(q,H),o=this.fl(s,q);
+ derr(c,s,a,q){if(!q.R)return;const m=q.m,P=GS.P,fo=ecr(q,q.R.I.foyer),H=q.R.I.ham,h=ecr(q,H),o=this.fl(s,q);
   /* la braise du marteau : le fer rougit, des langues le lèchent */this.braise(c,s,m,h,P.br,H[2]);
   VI.lueur(c,s,o,0);
   /* l'onde : les vraies dalles se lèvent l'une après l'autre, la braise dessous */for(const [t0,t1] of [[m.st,m.w1],[m.st2,m.w2]])if(t0&&s>t0&&s<t0+2.4)secousse(c,s,t0,t1,SOLX-6,{h:34,lum:'#ff8a3a'});

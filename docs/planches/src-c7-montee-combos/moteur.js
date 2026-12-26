@@ -9,7 +9,7 @@ const MARTELER={n:[5,6,6],pas:.34};
 function combo(C){return{lab:C.lab,
  mk(D,d){const m={g:[],coups:[],chocs:[],sols:[],L:C.actes.filter(a=>!(a.d0&&!d)&&!(a.d2&&d<2)).map(a=>({...a})),lourd:1,C};let p=null,t=0;
   for(const a of m.L){t+=ecart(p,a,D,d)+(a.plus||0);a.t=t;const ch=(u,f)=>m.chocs.push([u,f]);
-   if(a.k==='taper')a.g={k:'bloquer',t,h:a.h||84,pf:a.pf,haut:a.haut};
+   if(a.k==='taper')a.g={k:'bloquer',t,h:a.h||84,pf:a.pf,haut:a.haut,lourd:a.lourd};
    else if(a.k==='sauter')a.g={k:'sauter',t:t-SAUTE,imp:t,hs:a.hs};
    else if(a.k==='feinte')a.g={k:'ne rien faire',t:t-.42,t1:t+.3,fe:t};
    else if(a.k==='tenir'){a.f=t;t=a.f1=t+TEN[d];a.e=[a.f-.42,a.f1-.6];a.g={k:'tenir',t:a.f-.12,t1:a.f1,f:a.f,tc:[a.f,a.f+.4,a.f+.8].filter(q=>q<a.f1),ca:a.ca==null?-.5:a.ca};ch(a.f-.3,.45)}

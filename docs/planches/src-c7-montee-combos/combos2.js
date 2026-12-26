@@ -22,10 +22,10 @@ SO7[1]=[MC.combo({lab:'La lame de fond',geant:G2,actes:[
  {k:'tenir',plus:.25,ca:-.45,chocs:[[-1,.9]],
   geste:a=>[[a.f-1.75,{ar:.4}],/* il lève l'ancre et la plante dans la dalle : la mer répond */[a.f-1.35,{...G2P.haut}],[a.f-1,{arm:-3.05,clap:-4.2,lean:-.14,ps:-.1,bb:22,ar:1,fl:1,X:-10},'vif'],[a.f-.7,{vi:.6,bb:24}],[a.f-.2,{lean:-.2,ps:-.2,vi:.2}],[a.f1-.4,{lean:-.12,vi:0}],[a.f1+.1,{...G2.base}]],
   derr:(c,s,a)=>{const u=w(s,a.f-1.55,a.f-1)*(1-w(s,a.f-.7,a.f-.35));if(u>0)houle(c,s,.7*sm(u))},dev:(c,s,a)=>lameG(c,s,a),trac:(c,s,a)=>mouille(c,s-a.f-.2)},
- {k:'taper',h:84,plus:.1,muet:1,chocs:[[0,.5]],geste:a=>[[a.t-.7,{lean:-.06,ar:.5}],[a.t-.2,{lean:-.12,ps:-.12}],[a.t+.3,{...G2.base}]],dev:(c,s,a,q,m)=>{planche2(c,s,a,m);if(!a.g.rate)EF.coup(c,s,a,{ton:'eau',z:.7})}},
+ {k:'taper',h:84,plus:.1,muet:1,chocs:[[0,.5]],geste:a=>[[a.t-.7,{lean:-.06,ar:.5}],[a.t-.2,{lean:-.12,ps:-.12}],[a.t+.3,{...G2.base}]],dev:(c,s,a,q,m)=>{planche2(c,s,a,m);if(!a.g.rate)EF.coup(c,s,a,{ton:'eau',z:.85})}},
  {k:'relâcher',nait:1.05,geste:(a,m)=>[[a.nb-.5,{ar:.5}],/* il tire l'eau à lui, l'ancre au ras des dalles */[a.nb-.1,{arm:-2.7,clap:-3.9,lean:-.14,bb:20,ps:-.16,ar:.8}],[a.v+.1,{arm:-1.7,clap:-2.6,lean:.1,ps:.16,bb:4,ar:1,fl:.8}],[a.vh-.4,{lean:.04,bb:18}],[a.vh-.1,{te:-.1,ar:.4,bb:26,ps:.05}],...(m.rv&&a.g.rate?[[a.vh+.2,{...G2.base}]]:G2.encaisse(a.vh)),[a.vh+.7,{...G2.base}]],
   derr:(c,s,a,q)=>EF.ronde(c,s,a,RONDE2,0),dev:(c,s,a,q)=>EF.vortex(c,s,a,q,RONDE2)},
- {k:'taper',d0:1,h:92,haut:.45,plus:.3,chocs:[[0,1]],geste:a=>coupAncre(a.t,a.g.rate?-122:-62),dev:(c,s,a)=>EF.coup(c,s,a,{ton:'rouille',z:.9,gerbe:(c,p,u)=>LB.fx.gerbe(c,p[0],p[1],u/.7,16,160,'#f0c8a0',29)})},DIFF2]}),
+ {k:'taper',lourd:18,d0:1,h:92,haut:.45,plus:.3,chocs:[[0,1]],geste:a=>coupAncre(a.t,a.g.rate?-122:-62),dev:(c,s,a)=>EF.lourd(c,s,a,{ton:'rouille',z:1.05,ne:16})},DIFF2]}),
 MC.combo({lab:'Le glas',geant:G2,actes:[
  {k:'taper',h:86,plus:.35,muet:1,chocs:[[-.85,.6]],geste:a=>sonne2(a.t-.85,1),derr:(c,s,a,q)=>glas2(c,s,a,q,1)},
  {k:'tenir',ca:-.5,geste:a=>[[a.f-1.2,{...G2.base,ar:.5}],/* il se remplit, la tête en arrière, puis crache */[a.f-.62,{lean:.2,te:.42,ps:.12,bb:-4,ro:0,ar:1,fl:.8,vi:.3}],[a.f-.4,{lean:-.2,te:-.12,ps:-.14,bb:14,ro:.7,vi:.7},'vif'],[a.f1-.55,{lean:-.18,vi:.6}],[a.f1-.15,{ro:0,vi:0,lean:-.05,te:-.1}],[a.f1+.3,{...G2.base}]],

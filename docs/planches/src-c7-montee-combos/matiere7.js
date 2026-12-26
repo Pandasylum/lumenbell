@@ -3,7 +3,7 @@
    TONS : six couleurs, du sombre au clair ; 'feu', 'rouille', 'pierre' et 'suie' sont déjà dans la matière commune. */
 const F6=(()=>{const M=LB.matiere,{H:H2}=M,PI=Math.PI;
 const TONS={eau:['#0a2832','#165462','#2f8f98','#5cb8ba','#9eded8','#fbfffd'],feuilles:['#141e0c','#2a421a','#547a2a','#86a442','#b8d06a','#fcffec'],fleurs:['#301f2a','#5e3c4e','#966676','#c4969e','#e6c6c8','#fffbf8'],
- encre:['#060a1e','#0c183e','#1a326e','#345ca4','#6ea0d6','#f8fdff'],pages:['#2c4264','#567aa2','#88acce','#b4d0e6','#d6e8f4','#ffffff'],cendre:['#1c1822','#3a323e','#5e5460','#857a84','#b4a8ac','#f4ece4'],gravat:['#3a3140','#5e5262','#867a88','#aea2a8','#d2c6c6','#fffcf6'],
+ encre:['#060a1e','#0c183e','#1a326e','#345ca4','#6ea0d6','#f8fdff'],pages:['#2c4264','#567aa2','#88acce','#b4d0e6','#d6e8f4','#ffffff'],cendre:['#120f17','#29232c','#453c46','#675b63','#978a8c','#d8cbc4'],gravat:['#3a3140','#64535f','#8f7a80','#b8a3a2','#dccac4','#fffaf4'],
  vent:['#160e2a','#35215f','#6042a0','#8e6ccc','#bca0ec','#fdfaff'],obsidienne:['#0c0718','#1e123a','#3e2474','#6e46b2','#a67aea','#fcf6ff']},
  HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'226,208,186',gravat:'240,230,216',vent:'180,140,250',obsidienne:'170,110,255'};
 let TN='feu';

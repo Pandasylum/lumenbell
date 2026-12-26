@@ -24,6 +24,8 @@ js=un(js,"(SO!=null?w(SO,3.15,3.6):1)]);if(D.some","(SO!=null?w(SO,3.15,3.6):1)*
 js=un(js,"{s:TG[k],jour:1,","{s:TG[k],jour:gP?1-.75*gP.emb:1,")
 # une garde levée pour rien : aucun coup ne la touche
 js=un(js,"an=CN.corpsGarde(t0,d>=0?d:-1,g.pf);","an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);")
+# un coup lourd le fait reculer d'un pas, bouclier compris ; il revient ensuite
+js=un(js,"an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);","an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);if(g.lourd&&d>=0){const r=(1-Math.pow(1-w(d,0,.11),2))*(1-sm(w(d,.38,.88)));an.x-=g.lourd*r;an.q-=.05*r}")
 js=un(js,"{ch:d>=0?d:-1,pf:g.pf,L:g.haut","{ch:d>=0&&!g.vide?d:-1,pf:g.pf,L:g.haut")
 js=un(js,"if(d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(","if(!g.vide&&d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(")
 # les ratés d'un tenir : sans dôme, appuyé trop tard (le dôme éclate dès l'appui), l'alerte de fatigue au même instant que LB.tenir

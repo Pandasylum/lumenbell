@@ -7,8 +7,9 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 
 | Fichier | Contenu |
 |---|---|
-| `jeu1.js` (`C1`) | les pièces du jeu dont les combos sont faits : chaîne et boulet du Colosse (C1) ; `poitrine` = la lueur devant le trou ; `souffle`, `langues`, `boulette`, `queue`, `tison`, `explose` avec la matière du C6 (`F6`) |
-| `gestes1.js` (`GS`) | le corps du Colosse par pistes de clés : marteau, main gauche libre, boule, poitrine ouverte ; `trou` = le trou dans la carapace |
+| `jeu1.js` (`C1`) | les pièces du jeu dont les combos sont faits : chaîne et boulet du Colosse (C1) ; `poitrine` = la lueur devant le trou ; `souffle`, `langues`, `boulette`, `queue`, `tison`, `explose` avec la matière commune (`F6`) |
+| `gestes1.js` (`GS`) | le corps du Colosse par pistes de clés : marteau, main gauche libre, boule, poitrine ouverte ; `trou` = le trou dans la carapace ; `gorge` = la gorge éclairée du dedans, dents et cornes en contre-jour ; `tc` = le poing fermé sur la chaîne |
+| `matiere7.js` (`F6`) | les effets communs du jeu (`LB.matiere`) avec les tons de la montée : eau, feuilles, fleurs, encre, pages, cendre, gravat. Aucune matière redessinée ici |
 | `combo1.js` | outils communs (éclat `creve`, ronde de braises, vortex, poitrine à percer) et La danse des chaînes |
 | `combo2.js` | Le marteau de guerre : la braise du marteau dit si le coup part |
 | `suite6.js` | déroulé, ratés, barre des temps, liste des plans |
@@ -29,7 +30,7 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 | Fichier | Contenu |
 |---|---|
 | `moteur.js` (`MC`) | un combo décrit action par action ; les temps, ouvertures et ratés du Colosse, calculés pour tous. `double:1` : deux percers en Difficile (`ouvre2`, `perce2`, `ferme2`) |
-| `effets.js` (`EF`) | souffle, ronde, vortex, éclat, coup : **emplacement en attendant `LB.matiere`**, le seul fichier à changer quand les effets communs seront là. Tons par salle dans build.py (`GA`) |
+| `effets.js` (`EF`) | souffle, ronde, vortex, éclat, coup, sur `F6`. `lourd` = coup d'arme ou de masse (poussière au sol des deux côtés, éclats ; mettre aussi `lourd:` sur l'action, le Veilleur recule d'autant). Lot 2 (vortex qui grossit, nappes à bords nets) : seulement `ronde`, `vortex`, `boule` et `souffle`. Tons par salle dans build.py (`GA`) |
 | `chutes.js` (`CHU`) | découper, ronger, fendre le corps figé ; `GS.chute` = la chute du géant de la salle |
 | `geantN.js`, `combosN.js` | le corps du chapitre (`dessine`, `ouvre`, `perce`, `ferme`, `chute`) et ses combos |
 | `vague2.js` | la vraie vague du C2, pour l'Ancien et le Scribe |
