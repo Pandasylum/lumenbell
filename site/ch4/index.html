@@ -5577,7 +5577,7 @@ function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   if(h.fall==null){const z=1-.4*h.air;c.fillStyle='rgba(8,26,66,'+.36*z+')';c.beginPath();c.moveTo(x-20*z,h.gy);c.quadraticCurveTo(x,h.gy-5,x+20*z,h.gy);c.lineTo(x-24,h.gy+40);c.quadraticCurveTo(x-44,h.gy+46,x-62,h.gy+40);c.closePath();c.fill()}   
   c.fillStyle='rgba(6,12,20,'+.4*k+')';c.beginPath();c.ellipse(x,h.gy+1,30*k,5*k,0,0,TAU);c.fill();
   if((h.pose==='walk'||h.pose==='idle')&&h.glow>.02){o.glow=.25+.75*h.glow;o.lit=h.glow>.45?1:0}
-  if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);
+  if(S.pl.deny>0||S.pl.s==='recover')o.lanternCol=LB.watcherLanternCol(S.pl);
   if(h.saut&&h.fall==null)o.saut=h.saut;
   c.save();if(h.fall!=null){c.beginPath();c.rect(-P1D.E,0,W+2*P1D.E,VY+8);c.rect(x-70,VY,190,H);c.clip()}
   if(h.o)Object.assign(o,h.o);const r=LB.drawWatcher(c,x,h.y,h.pose,T,o);c.restore();
@@ -6763,7 +6763,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1-(b.long||0),.6)),b.big)}}}
   SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);if(CF4.est('forge'))CF4.tole.vole(c,CF4.u);if(CF4.est('sent2'))CF4.sent2.derriere(c,CF4.u);
-  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
+  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0||S.pl.s==='recover')o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);domeC4(c,VX,VY,v.dome,T);if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
   for(const q of ronde)if(q.dev)refletP2(c,q);if(vr>0)anneau(60,false);for(const f of dev)f();
@@ -8028,7 +8028,7 @@ function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,
     else if(k==='comete'||k==='const'){if(t>Tc&&t<Th+.1){v.pose='cast';v.k=1}}
     else{const g=/foudre|delie|fin|eclat/.test(k);up(g?.4:.2,g?.6:.2)}
     const q=P3T.tir[k];if(q!=null&&t>Tc-.2&&v.dome<=0&&!enAir&&!LB.motion.reduced())v.opt.anim=LB.contre.corpsTir(t-Tc+.2,.24+q*(Th-Tc),Th-Tc+.2)}
-  if(S.pl.deny>0)v.opt.lanternCol=LB.watcherLanternCol(S.pl);
+  if(S.pl.deny>0||S.pl.s==='recover')v.opt.lanternCol=LB.watcherLanternCol(S.pl);
   return v}
 const mir=p=>[2*VX-p[0]+6,p[1]];
 const ARMS={
