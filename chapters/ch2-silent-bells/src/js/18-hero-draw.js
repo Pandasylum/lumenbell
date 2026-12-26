@@ -25,7 +25,7 @@ function drawHero(){
   // the shield of the block (phase II, and the tap of phase III), as in Ember Bridge: it lasts as long as the action
   if(ph===1&&!S.tenir&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
   // hold: the blue dome, only while the gesture is held (domeAlpha: fade-in; a tap shows the block above, not the dome), thin outline, light fill, the Watcher stays visible
-  const da=domeAlpha();
+  const da=Math.max(domeAlpha(),play?SUR.reste():0);   // held to the end: the dome fades under what still flows over it
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
   if(!S.cine||DEC.RECIFS.passe())SUR.avant();   // the light that flows over the dome
   // the written instruction (LB.consigne): while the first wave waits; in Hard nothing waits, it shows before each held blow until the first success

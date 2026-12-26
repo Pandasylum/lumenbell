@@ -94,7 +94,8 @@ const P3DA=(()=>{
     NV.eau(ctx,x,h,gt,i);
     if(fall>0&&fall<1)D.sparks(ctx,x,MG,fall,12,70,'#dffcff',i+2);if(up<1)D.sparks(ctx,x,MG,up,10,50,'#dffcff',i+5)}
   /* ultime : dressé de toute sa hauteur, il verse un faisceau géant sur le Veilleur (annonce : la lampe charge, un trait fin vise) */
-  function geant(D,th){if(gt>th.tb+.6)return;const top=[D.TX,MG-280*(1+.24*giantK())],k=clamp((gt-th.t0)/(th.ta-th.t0),0,1),tx=D.IMP.x+10;
+  const GEANT_X=80;
+  function geant(D,th){if(gt>th.tb+.6)return;const top=[D.TX,MG-280*(1+.24*giantK())],k=clamp((gt-th.t0)/(th.ta-th.t0),0,1),/* sans dôme, il traverse le Veilleur et finit derrière lui ; le dôme levé l'arrête */kd=th.res==='ok'?1:SUR.porteur(),tx=lerp(SUR.centre()-GEANT_X,D.IMP.x+10,kd*kd*(3-2*kd));
     {const ab=S.holding?D.S01(gt,th.ta,.25)*(1-D.S01(gt,th.tb,.3)):0;if(ab>0)D.pleinCadre(ctx,`rgba(0,3,10,${.5*ab})`)}   // planche : le ciel s'assombrit pendant l'absorption, la lumière bue ressort
     D.gl(ctx,top[0],top[1],60+120*k,'220,252,255',.5+.5*k);
     if(gt<th.ta){D.faisceau(ctx,top,tx,false,k);return}

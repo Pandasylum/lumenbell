@@ -1,6 +1,6 @@
 /* ---------- l'image du combat : le vrai Veilleur dans les plans, les repères, la caméra ---------- */
 /* le Veilleur en combat : ce que fait le joueur, jamais ce que prévoit le plan. t : temps de dessin (l'esprit, la riposte et le renvoi du vortex le suivent) */
-function dessHeros(c,t,p,X){const P=S.pl,o=p.ouv,T=S.jeu.T,es=T&&T.perce!=null?espritDe(p,t):null,q=(p.beats||[]).find(b=>b.rel&&b.res==='ok'),R=q?t-q.t:-1;
+function dessHeros(c,t,p,X){if(TENU5.sous){c.save();TENU5.sous(c);c.restore();TENU5.sous=null}const P=S.pl,o=p.ouv,T=S.jeu.T,es=T&&T.perce!=null?espritDe(p,t):null,q=(p.beats||[]).find(b=>b.rel&&b.res==='ok'),R=q?t-q.t:-1;
   let pose='idle',k=1,op={},h=0;
   /* il saute : il monte vite, l'appui peut venir tard */
   let sauteJ=null;if(S.saut){const u=(gt-S.saut.t0)/S.saut.d;sauteJ=LB.saut(gt-S.saut.t0,S.saut.d,SAUT[2],{monte:TPS.chute+.2});if(sauteJ)h=sauteJ.y;if(u>=1)CD.bouffee(c,HX+4,HY+4,gt-S.saut.t0-S.saut.d,58,16,(S.saut.t0*13|0)%70,{dur:.75,n:10})}
