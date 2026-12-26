@@ -21,6 +21,8 @@ function combo(C){return{lab:C.lab,
  corps(s,m){if(!m.kp){const G=C.geant,B=[],mets=L=>{if(!L||!L.length)return;const t0=L[0][0];while(B.length&&B[B.length-1][0]>=t0-.01)B.pop();B.push(...L)};for(const a of m.L)if(a.geste)mets(a.geste(a,m));
    if(m.rv)mets(G.ferme(m.fin-1));else{const p=m.per[0];mets(G.ouvre(m.op));if(m.rp){mets(G.ferme(p.t1+.1))}else{mets(G.perce(p.t));if(m.op2){mets(G.ouvre2(m.op2,p.t));m.rp2?mets((G.ferme2||G.ferme)(m.per[1].t1+.1)):mets((G.perce2||G.perce)(m.per[1].t))}}}
    m.kp=OM.piste([[-2,{}],...B],G.base)}const P=m.kp(s);return C.geant.vit?C.geant.vit(P,s,m):P},
+ /* le fantôme : ses clés à lui, action par action (`fant`), en écart de son repos ; null quand il se repose */
+ fan(s,m){if(m.kf===undefined){const B=[];for(const a of m.L)if(a.fant)B.push(...a.fant(a,m));m.kf=B.length?{f:OM.piste(B,C.fant0),L:m.L.filter(a=>a.fant).map(a=>{const q=a.fant(a,m);return[q[0][0],q[q.length-1][0]]})}:null}return m.kf&&m.kf.L.some(([a,b])=>s>a&&s<b+.1)?[m.kf.f(s),m.kf.f(s-.09)]:null},
  calque(n,c,s,q){for(const a of q.m.L)if(a[n]&&s>a.t-3.2)a[n](c,s,a,q,q.m)},
  fond(c,s,q){this.calque('fond',c,s,q)},
  derr(c,s,A,q){this.calque('derr',c,s,q);const m=q.m,G=C.geant;if(!q.R)return;if(G.ouvert)G.ouvert(c,s,q,m);m.per.forEach((p,i)=>{if(!m.gv.includes(p))return;p.P=G.point(q,i);perceG(c,p.P,p.rate?-1:s-p.t-.07,G.ton)})},

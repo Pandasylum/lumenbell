@@ -37,7 +37,7 @@ js=un(js,"if(arr)arr(r);for(const f of apres)f(r)});return","if(!o.sil){if(arr)a
 js=un(js,"veilleur(c,a,s,A,occ||GU","C1.corps(c,a,s,A,occ||GU")
 # l'arrêt : la pose du géant, les secousses et les marques viennent du combo
 js=un(js,"function suite(k,v,o){","function suite_(k,v,o){")
-js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gx=GX[k]+(gP?(k?gP.dX:gP.X)*EGT:0),gy=ZG-86*vol-(gP?(k?gP.dY:gP.Y)*EGT:0);")
+js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gF=GS.fan=S.fan&&m&&s>=0?S.fan(s,m):null,gx=GX[k]+(gP?(k?gP.dX:gP.X)*EGT:0),gy=ZG-86*vol-(gP?(k?gP.dY:gP.Y)*EGT:0);")
 js=un(js,"const sec=Q.coups.reduce((n,C)=>t>=C&&t<C+.6?n+Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)","const sec=(Q.chocs||Q.coups.map(C=>[C,1])).reduce((n,[C,f])=>t>=C&&t<C+.6?n+f*Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)")
 js=un(js,"if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)","if(Q.sols)Q.sols.forEach((C,i)=>SA[k].blessure(c,SOLX+(i%2)*9,ZF-10,t-C,96,11+i,IMPACT[k].G));else if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)")
 js=un(js,"if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)","if(Q.sols)Q.sols.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)SA[k].frappe(c,[SOLX+(i%2)*9,ZF-6],e,1)});else if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)")
@@ -54,6 +54,9 @@ if N==1:
     js=un(js,"V.reagit=u=>{","V.reagit=u_=>{const u=u_-(DC-1.17);")
 # le chapiteau de gauche : deux tracés de sens contraire s'annulaient au découpage et laissaient un trou
 js=un(js,"p.moveTo(x-R*1.05,Y(HV-78));p.lineTo(x+R*1.05,Y(HV-78));p.lineTo(x+R*1.5,Y(HV-10));p.lineTo(x+R*1.5,Y(HV));p.lineTo(x-R*1.5,Y(HV));p.closePath()","p.moveTo(x-R*1.05,Y(HV-78));p.lineTo(x-R*1.5,Y(HV-10));p.lineTo(x-R*1.5,Y(HV));p.lineTo(x+R*1.5,Y(HV));p.lineTo(x+R*1.5,Y(HV-10));p.lineTo(x+R*1.05,Y(HV-78));p.closePath()")
+# le fantôme suit le combo quand celui-ci lui donne un geste (moteur.js, `fan`) : [sa pose, la même un instant plus tôt pour l'étoffe]
+js=un(js,"const P={...(o.ok>0&&o.ok<1?OKK[i](o.ok):G[i](g))};P.der=g>-1.3&&g<1.65?G[i](g-.09):P;","const fan=i===SALLE&&!(o.ok>0)&&!(g>-1.3&&g<1.65)&&GS.fan,P={...(fan?{...Gk[i].r,...fan[0]}:o.ok>0&&o.ok<1?OKK[i](o.ok):G[i](g))};P.der=fan?{...Gk[i].r,...fan[1]}:g>-1.3&&g<1.65?G[i](g-.09):P;")
+js=un(js,"calme=!(g>-1.3&&g<1.65)&&","calme=!fan&&!(g>-1.3&&g<1.65)&&")
 # le feu passe derrière la colonne de gauche et ressort devant la niche
 js=un(js,"if(cs>=0)VI.choc(c,frappe(k),cs,1)});","if(cs>=0)VI.choc(c,frappe(k),cs,1)});if(!k&&S.gauche&&s>=0&&cs<0)S.gauche(c,s,m,q);")
 # la première salle garde la pierre du temple telle quelle : l'onde y lève aussi ses vraies dalles
