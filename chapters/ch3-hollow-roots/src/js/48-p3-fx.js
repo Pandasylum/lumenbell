@@ -688,7 +688,7 @@ const semer=o=>{const k=o.key+'|'+S.dk;if(FS[k])return FS[k];const r=rnd(o.seed)
 A.flot=(c,lt,o)=>{const st=o.vtx?vstOf(o.b):THS.find(h=>Math.abs(h.b-o.b)<.03&&h.g==='pass'),F=o.F||(o.F=LB.flot(VX,GYW,DOME,o.D,o.vtx?TENIR.passe:null)),J=semer(o),ok=st&&st.res==='ok',al=ok?1-W3(lt,st.rt+(o.reste||0),st.rt+(o.reste||0)+.22):1;if(al<=0||lt<o.f0||lt>o.f1+F.fin+.4||!st&&lt>o.b+.3)return;   /* tenue finie et rangée : il ne reste rien à dessiner */
   const k=leve(st,o.vtx,lt,o),dos=!!LEC.dos,on=i=>k>=.5?!dos:(i%2===0)===dos,remous=(a,l,s)=>Math.sin(a*17-lt*5+s*6.3)*(.05+.05*l);c.save();c.globalAlpha*=al;
   /* le corps du souffle : la pièce commune, au ton du sort (LB.passe, shared/js/29-passe.js) */
-  const M0=[0,0];for(let i=0;i<8;i++){const g=o.src(i*5);M0[0]+=g[0]/8;M0[1]+=g[1]/8}LB.passe.flot(c,F,{n:o.n,v:o.v,t:lt,f0:o.f0,f1:o.f1,S:M0,ep:o.ep*(o.monte?.8:1),k,dos,tons:o.tons,fils:22,lampe:[VX+80-24*Math.min(1,k),GYW-141-28*Math.min(1,k)]});
+  const M0=[0,0];for(let i=0;i<8;i++){const g=o.src(i*5);M0[0]+=g[0]/8;M0[1]+=g[1]/8}LB.passe.flot(c,F,{n:o.n,v:o.v,t:lt,f0:o.f0,f1:o.f1,S:M0,ep:o.ep*(o.monte?.8:1),k,dos,tons:o.tons,fils:22,lampe:[VX+80-24*Math.min(1,k),GYW-141-28*Math.min(1,k),o.monte?1.8:1]});
   /* ce que le souffle emporte */
   const M=Object.assign({},VMAT[o.mat],SN.VM[o.mat]);for(const e of J.P){const a=lt-e.tb;if(a<0||a>F.fin||!on(e.i))continue;const p=F.chemin(o.src(e.i),Math.max(0,e.l*1.08+.06+remous(a,e.l,e.q)),o.ep,a,k);vchip(c,M,e.i,p[0],p[1]+Math.sin(a*19+e.i)*5-3,(o.z+o.zz*e.z)*Math.min(1,.3+a*5),a*(7+6*e.q)+e.i,1-W3(a,F.fin-.12,F.fin))}
   c.restore();
