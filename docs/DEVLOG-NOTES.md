@@ -597,3 +597,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la cendre lancée est une vraie poudre qui retombe, les flocons ne se ressemblent plus. Chapitre IV : de vrais pas dans la neige à la fin.
 - 26 déc. 2026 · Le Veilleur prend son élan, saute genoux ramassés et amortit sa chute, dans tous les chapitres où il saute.
 - 26 déc. 2026 · Partout : les symboles des tabards, des bannières et des étoles sont tissés dans l'étoffe, ils plient et s'assombrissent avec elle. Les bannières de la crypte du Chapitre V bougent un peu.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : les vagues de cendre glissent sur le dôme, et quand il cède trop tôt, tout retombe sur le Veilleur.

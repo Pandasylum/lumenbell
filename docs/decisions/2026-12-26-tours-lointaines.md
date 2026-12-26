@@ -21,5 +21,8 @@ Effets en mouvement, vus par Kevin et la Direction le même jour :
 - coup porté (`shared/js/27-contre.js`, `coup`) : sa poussière est peinte et prend les tons de `LB.impact.T.mat`, plus de ronds violets à plat ; le C5 donne son fer ;
 - sillon dans la dalle (`CD.sillon`) : une fente à deux parois et des éclats inégaux ;
 - fin du C6 : la brume reste derrière le bord du plateau, `D6.bokeh` commun aux films et aux scènes.
+- sort sur le dôme (C5) : la cendre se découpe au cercle exact de la vitre, sans jour ni morsure ; crête, nez et pied se défont en rouleaux, aucune ligne sur les dalles ;
+- dôme lâché trop tôt : la nappe et la boule se referment sur le Veilleur, puis crèvent (`TENU5.choc`, `creve5`) ; rage 2 de la phase II sans dôme : la vague passe devant lui ;
+- liseré d'un corps qui sort de l'écran : rien le long du bord (`habille`).
 
 Avant / après : `docs/planches/tours-lointaines/avant-apres.jpg`. Neige, cendre, C4 et C6 : `neige-cendre-nuages.jpg`, même dossier.
