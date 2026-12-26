@@ -24,7 +24,7 @@ Il longe le sceau par derrière sans y poser le pied (`CH`). `EA.garde(P,pas,len
 - Pas : `allure(t)` donne ploie, monte, tw, rl ; `AC` la chaîne l'arrête, `TI` il tire.
 - Trajet `CH` : une seule diagonale vers nous. Ombre couchée vers nous (`ombre`), traîne en éventail (`traine`).
 - Poteaux : `SL.voyage(v)` pendant un voyage de caméra, chaque plan glisse selon sa distance (`plans`, `glisse`), zéro en combat. `piles` : mur plein entre deux baies, derrière chaque colonne (on voyait le ciel au travers). Rien d'autre ne change dans la salle.
-26 déc., 3e retour : la chaîne sautait au repos (maillons coincés sur l'arête des marches) ; `pente` lisse l'estrade pour elle, vitesse bornée. Tabard simulé (`tabard`, `MA.pan`) : chaque lisière a une longueur fixe, tend jusqu'à son genou, puis pend ; mesuré de 0 à 34 s, elle ne change jamais. Emblèmes du tabard et des drapeaux : `K6.tisse`, chaque point pris dans l'étoffe.
+26 déc., 3e retour : la chaîne sautait au repos (maillons coincés sur l'arête des marches) ; `pente` lisse l'estrade pour elle, vitesse bornée. Tabard simulé (`tabard`, `MA.pan`) : chaque lisière a une longueur fixe, tend jusqu'à son genou, puis pend ; mesuré de 0 à 34 s, elle ne change jamais. Emblèmes du tabard et des drapeaux : `LB.tisse` (commun), chaque point pris dans l'étoffe.
 Musique : phase II validée (note c7-musique). Voix : `src-c7-voix/premier-1-approche.mp3`.
 Deux cadres : téléphone et PC en 16:9 (`VUE.pc`, boutons dans la page). Sur PC, la caméra va chercher le Premier sur son trône (`vise`, `sur`) à l'entrée et à la défaite ; le trône et le cadre du téléphone ne bougent pas.
 Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (la fiche proposait un choc front contre front).
