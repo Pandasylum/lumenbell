@@ -157,16 +157,11 @@ function rond(c){if(J.g!=='jump')return;const G=J.T.gros,u=J.u,t1=G.hit-G.vol,E=
 function elan(c,dos){const o=J.bond||J.chg||J.lache;if(!o||J.g!=='jump')return;const u=J.u,t0=J.chg===o?o.t:o.c,tr=J.chg===o?1e9:o.t,q=u-tr,D=J.T.gros.charge,p=cl((Math.min(u,tr)-t0)/D);if(q>.7)return;const w=2.600*(1-(1-p)*(1-p)),fl=q>0?1-ez((q-.25)/.45):1,bo=J.bond===o;
   for(let i=0;i<44;i++){const z=cl((p-.5*i/44)/.5);if(z<=0)continue;const a=i*2.399+w,sn=Math.sin(a);if((sn<0)!==!!dos)continue;const e=1-(1-z)*(1-z),R=26+38*((i*.7548)%1),h=(8+58*((i*.5698)%1))*e,k=Math.max(0,q),X=HX+Math.cos(a)*R*(.6+.4*e)*(1+1.200*k),Y=Math.min(SOL+4+sn*R*.22,SOL+4+sn*R*.22-h-(bo?110*k:0)+430*k*k);(i%3?brin:feuille)(c,X,Y,a*1.500+u*(1-p)*4+k*9+Math.sin(u*3+i)*.15,.42+.3*((i*.377)%1),Math.min(1,z*3)*fl,i)}
   if(!dos&&q>0&&bo&&q<.8){LB.contre.poudre(c,HX,SOL+5,q,0,1.350,3);LB.contre.poudre(c,HX,SOL+3,q-.03,0,.8,6)}}
-/* un vrai saut : il fléchit, pousse, replie les jambes, les redescend, amortit. t depuis l'appui, D en l'air, H hauteur, g = 1 pour le grand */
-const amorti=t=>ez(t/.055)*(1-ez((t-.07)/.3)),haut=(t,D)=>Math.sin(Math.PI*Math.pow(cl((t-.03)/(D-.03)),.85));
-function bondit(c,t,D,H,g,deny){const a=t/D,pli=g?1-ez(t/.07):Math.sin(Math.PI*cl(t/.09)),jet=ez(t/.08)*(1-ez((a-.16)/.2)),rep=ez((a-.14)/.2)*(1-ez((a-.66)/.24)),des=ez((a-.62)/.2)*(1-ez((a-1)/.08)),am=t>D?amorti(t-D):0,A0=g?1:.8;
-  return V(c,'idle',{dy:-H*(t<D?haut(t,D):0),dx:(g?16:5)*Math.sin(Math.PI*cl(a))*(g?1:1),lanternCol:deny,apres:A=>{const m=(n,v)=>{A[n]=(A[n]||0)+v};A.deux=0;
-    m('iy',-.14*pli+.05*jet-.03*rep+.02*des-(g?.2:.15)*am);m('ix',.03*am);m('q',.07*jet+.09*rep*A0-.03*des+(g?.17:.11)*am);m('tete',-.08*jet+.07*rep+.1*des+.1*am);
-    m('lr',19*rep*A0);m('lv',27*rep*A0);m('pr',-9*jet-11*rep+2*des-6*am);m('pv',-7*jet+5*rep+4*des+6*am);m('an',.75*jet+.85*rep-.15*des);m('av',.7*jet+.1*rep-.3*des);
-    m('mx',-4*jet+19*rep+17*des+8*am);m('my',8*jet-26*rep-30*des-4*am);A.mf=lp(A.mf,.1,cl(rep+des));A.talon=[-5*rep-3*des,-9*rep-5*des];m('til',.05*rep-.04*des+.05*am);
-    A.cape=lp(A.cape,.3,cl(jet+rep));A.capeUp=lp(A.capeUp||0,.5,cl(des+.35*rep));A.vent=1.100;m('lampe',-.2*jet+.28*des-.2*am)}})}
-/* il charge : tout le corps se ramasse, les deux mains au bâton, il tremble un peu quand c'est prêt */
-const ramasse=t=>A=>{const k=ez(t/.26),P=ez(t/J.T.gros.charge),m=(n,v)=>{A[n]=lp(A[n]||0,v,k)};m('iy',.85-.025*P+.004*Math.sin(t*44)*P);m('ix',1.030);m('q',.11+.03*P);m('tete',-.07);m('deux',1);m('pr',-9);m('pv',7);m('an',.22*P);m('cape',.12);m('vent',1.100);A.til=(A.til||0)+.05*k};
+const amorti=t=>ez(t/.055)*(1-ez((t-.07)/.3));
+/* le saut est LB.saut (20-saut.js), le même que dans les chapitres et le tutoriel : g = 1 pour le grand (appui tenu puis relâché) */
+function bondit(c,t,D,H,g,deny){const s=g?LB.saut(t,D,H,{elan:.1,plie:1}):LB.saut(t,D,H,{elan:.14});return V(c,'idle',{lanternCol:deny,saut:s||undefined})}
+/* il charge : LB.saut.ramasse, comme au Chapitre IV */
+const ramasse=t=>LB.saut.ramasse(ez(t/.25));
 /* ---- percer : le caillou. Il part de sa main, monte un peu, et frappe la pièce cousue ; manteau fermé, il rebondit ---- */
 const PIECE=()=>{const M=J.M,a=M.y;return[MX-Math.cos(a)*24-6,SOL-150]};
 function caillou(c,x,y,r,a){c.save();c.translate(x,y);c.rotate(a);const p=[[-1,-.2],[-.55,-.85],[.3,-.95],[1,-.3],[.85,.5],[.1,.95],[-.8,.6]].map(q=>[q[0]*r,q[1]*r]);poly(c,p,'#54445a');poly(c,[p[0],p[1],p[2],[.1*r,-.1*r],[-.5*r,.15*r]],'#f0dccb');poly(c,[p[2],p[3],p[4],[.1*r,-.1*r]],'#a98f94');c.restore()}
@@ -299,9 +294,9 @@ function heros(c){const u=J.u,p=J.pl,E=J.ev,md=u-J.touche;
   if(J.dome){return V(c,'hold',{apres:encaisse(u)})}
   if(E.tir!=null&&u-E.tir<1.250){const r=u-E.tir;return V(c,'cast',{k:1,anim:LB.contre.corpsTir(r,.24,.5)})}
   const deny=p.deny>0?LB.watcherLanternCol({deny:1}):p.s==='recover'?LB.WATCHER_T.lantern.recover:undefined;
-  if(J.g==='jump'){const G=J.T.gros;if(J.bond&&u-J.bond.t<J.bond.D+.42)return bondit(c,u-J.bond.t,J.bond.D,G.saut[1],1,deny);if(J.chg)return V(c,'idle',{lanternCol:deny,apres:ramasse(u-J.chg.t)});
+  if(J.g==='jump'){const G=J.T.gros;if(J.bond&&u-J.bond.t<J.bond.D+.42)return bondit(c,u-J.bond.t,J.bond.D,G.saut[1],1,deny);if(J.chg)return V(c,'idle',{lanternCol:deny,saut:ramasse(u-J.chg.t)});
     const a=u-J.pressT;if(J.pressT>0&&a>=0&&a<J.T.saut[0]+.42)return bondit(c,a,J.T.saut[0],J.T.saut[1],0,deny);
-    if(J.lache&&u-J.lache.t<.3){const v=ez((u-J.lache.t)/.3);return V(c,'idle',{lanternCol:deny,apres:A=>{const B=Object.assign({},A);ramasse(J.lache.t-J.lache.c)(B);for(const n of['iy','ix','q','tete','deux','pr','pv','an'])A[n]=lp(B[n]||0,A[n]||0,v)}})}
+    if(J.lache&&u-J.lache.t<.3){return V(c,'idle',{lanternCol:deny,saut:LB.saut.ramasse(ez((J.lache.t-J.lache.c)/.25)*(1-ez((u-J.lache.t)/.3)))})}
     /* le ballon rentre en roulant : appuyé sur son bâton, il lève juste le pied et le regarde passer */const t=u-J.T.hit-J.T.ret[0];if(J.res==='ok'&&t>0){const x=(J.pB||REPOS)[0]-HX,k=ez((x+84)/36)*(1-ez((x-14)/34)),v=ez(t/.25)*(1-ez((x-60)/90));return V(c,'idle',{lanternCol:deny,anim:{lr:25*k+1.500*k*Math.sin(u*17),pr:-17*k,an:.75*k,q:.03*v+.05*k,iy:1+.03*k,tete:.15*v+.06*k,deux:0,mx:22*k,my:-24*k+2*k*Math.sin(u*17+1),mf:lp(.45,.05,k)}})}return V(c,'idle',{lanternCol:deny})}
   if(J.g==='pierce'){const m=mainC(u),w=m.r<.8;NOVICE.main=m.en?(c,H,d)=>caillou(c,H[0]+d[0]*5+1,H[1]+d[1]*5-2-m.s,RC/.9,m.s*.09+(m.r<.16?m.r*9:.4)):null;
     const o=V(c,'idle',{lanternCol:deny,anim:Object.assign({deux:0,mx:m.x-25,my:m.y-2,mf:m.f},w?{q:m.q,tete:m.t,cape:.35*ez(m.r/.1)*(1-ez((m.r-.3)/.4))}:{})});NOVICE.main=null;return o}
@@ -310,22 +305,11 @@ function heros(c){const u=J.u,p=J.pl,E=J.ev,md=u-J.touche;
   if(J.pressT>0){const t=u-J.pressT,D=LB.hero.dur('block').act;const stop=garde();if(t>=0&&t<stop)return V(c,'block',{k:cl(t/.07)})}
   return V(c,'idle',{lanternCol:deny})}
 /* marteler : battement de chaque appui, recul de ses pieds, fin de l'effort */
-const bat=u=>{let q=0;for(const b of J.coups)if(u>=b)q=Math.max(q,ez((u-b)/.035)*(1-ez((u-b-.05)/.14)));return q},fini4=()=>J.ev.casse!=null?J.ev.casse:J.ev.renvoi!=null?J.ev.renvoi+.35:1e9,
- recul=u=>{const a=ez((u-J.T.hit)/.12)*(1-ez((u-fini4())/.5));return a*(-36*Math.max(0,J.f-.2)+8*bat(u)+(J.res?0:.8*Math.sin(u*43)))};
-/* ses jambes (Kevin, 24 déc. 2026 : « ses jambes restent fixes ») : bottes plantées, qui traînent quand le souffle le repousse ; à chaque appui, l'une après l'autre, elles regagnent du terrain.
-   J.bot : place de chaque botte au sol (n = arrière, f = avant), pas en cours, poussière */
-const BOT={n:-12,f:9,pas:.17,jeu:[-4,8],leve:8,perd:13};
-function bottes(){const u=J.u;if(J.g!=='hammer'||u<J.T.hit-.35||u>fini4()+.3)return;const X=recul(u),B=J.bot||(J.bot={n:X+BOT.n,f:X+BOT.f,st:null,k:0,tr:0,po:[],c:0});
-  const part=(w,av)=>{B.st={w,t0:u,de:B[w],av};B.c++};
-  if(J.coups.length>B.k){B.k=J.coups.length;part(B.k%2?'n':'f',6)}
-  for(const w of['n','f']){const but=X+BOT[w];if(B.st&&B.st.w===w){const v=(u-B.st.t0)/BOT.pas;B[w]=lp(B.st.de,but+B.st.av,ez(v));if(v>=1){B.po.push([u,w==='n'?-20:14,B[w],.42]);B.st=null}}
-    else{const d=B[w]-but,q=Math.max(BOT.jeu[0],Math.min(BOT.jeu[1],d));if(q<d){B.tr+=d-q;if(B.tr%4<d-q)B.po.push([u,w==='n'?-20:14,B[w],.24])}B[w]=but+q}}
-  /* trop repoussé : un pas de rattrapage en arrière */
-  if(!B.st&&B.tr>BOT.perd){B.tr=0;part(B.c%2?'n':'f',-3)}}
-/* le corps qui pousse : bassin bas, dos droit dans l'effort, talon arrière qui décolle ; q = poids de la pose */
-const pousse=(u,k)=>A=>{const B=J.bot,q=bat(u),P=cl((J.f-.25)/.65),X=recul(u),t=Math.sin(u*41)*P,L=w=>B&&B.st&&B.st.w===w?BOT.leve*Math.sin(Math.PI*cl((u-B.st.t0)/BOT.pas)):0,m=(n,v)=>{A[n]=lp(A[n]||0,v,k)};
-  m('iy',.885-.035*P+.05*q+.006*t);m('ix',1.02);m('q',.075+.05*P+.1*q+.006*Math.sin(u*37)*P);m('tete',.06+.07*P-.1*q+.012*t);m('deux',1);if(B){m('pr',(B.n-X)/.9);m('pv',(B.f-X)/.9);m('lr',L('n'));m('lv',L('f'));m('an',L('n')>.5?.3:.16+.3*q);m('av',L('f')>.5?-.3:-.1*P*(1-q))}
-  m('cape',.38+.18*P);m('capeUp',.04);m('vent',1.15)};
+/* le geste est LB.marteler (shared/js/39-marteler.js), le même qu'au Chapitre VI */
+const bat=u=>LB.marteler.bat(J.coups,u),fini4=()=>J.ev.casse!=null?J.ev.casse:J.ev.renvoi!=null?J.ev.renvoi+.35:1e9,
+ recul=u=>LB.marteler.recul(J.coups,u,J.f,ez((u-J.T.hit)/.12)*(1-ez((u-fini4())/.5)),!!J.res);
+function bottes(){const u=J.u;if(J.g!=='hammer'||u<J.T.hit-.35||u>fini4()+.3)return;J.bot=J.bot||LB.marteler.pieds();LB.marteler.bottes(J.bot,u,recul(u),J.coups)}
+const pousse=(u,k)=>LB.marteler.corps(J.bot,u,k,J.coups,J.f,recul(u));
 /* sous le dôme : il encaisse, genoux souples, une botte puis l'autre se recale */
 const encaisse=u=>A=>{const g=J.g,t=u-J.pressT,h=J.T.hit,d=J.T.dur?J.T.dur[J.dk]:0,k=ez(t/.16),P=ez((u-h+.1)/.2)*(1-ez((u-h-d+.05)/.25)),c=Math.max(0,u-h)/.46,i=Math.floor(c),v=(c-i)/.42,l=P>.05&&v<1?Math.sin(Math.PI*v):0,n=i%2===0,vague=Math.sin(u*(g==='autour'?9:6.5)),m=(x,y)=>{A[x]=lp(A[x]||0,y,k)};
   m('iy',.915-.04*P+.022*vague*P+.004*Math.sin(u*39)*P);m('q',.02+(g==='autour'?.045:.06)*P*(g==='autour'?vague:.6+.4*vague));A.tete=(A.tete||0)+(.05*P+.02*vague*P)*k;

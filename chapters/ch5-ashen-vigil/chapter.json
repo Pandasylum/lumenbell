@@ -4,6 +4,8 @@
   "dist": "build/out/chapters/ch5-ashen-vigil/index.html",
   "zip": "build/out/ashen-vigil-itch.zip",
   "sounds": {
+    "bloquer": {"fichier": "bloquer-c1", "groupe": "commun"},
+    "encaisser": {"fichier": "encaisser-c1", "groupe": "commun"},
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
     "ambiance-p3": "phase3",

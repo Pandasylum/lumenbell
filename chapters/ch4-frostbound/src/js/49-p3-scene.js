@@ -70,7 +70,7 @@ function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,
     else if(k==='comete'||k==='const'){if(t>Tc&&t<Th+.1){v.pose='cast';v.k=1}}
     else{const g=/foudre|delie|fin|eclat/.test(k);up(g?.4:.2,g?.6:.2)}
     const q=P3T.tir[k];if(q!=null&&t>Tc-.2&&v.dome<=0&&!enAir&&!LB.motion.reduced())v.opt.anim=LB.contre.corpsTir(t-Tc+.2,.24+q*(Th-Tc),Th-Tc+.2)}
-  if(S.pl.deny>0)v.opt.lanternCol=LB.watcherLanternCol(S.pl);
+  if(S.pl.deny>0||S.pl.s==='recover')v.opt.lanternCol=LB.watcherLanternCol(S.pl);
   return v}
 const mir=p=>[2*VX-p[0]+6,p[1]];
 const ARMS={

@@ -606,3 +606,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · La tour de la Brèche a retrouvé le haut de sa chambre : le dessous du toit ne cache plus le mur, et la corniche se voit.
 - 26 déc. 2026 · Chapitres V et VI : la tour de la Brèche, le rempart et deux portes ont repris leur perspective ; plus rien ne flotte ni ne se coupe.
 - 26 déc. 2026 · Chapitres V et VI : trois Veilleurs muets sont sculptés sur l'arc de la grande porte, deux aux départs et leur ancien barbu à la clé ; chaînes, anneaux et crochet sont en vieux fer, et la tour de la Brèche est vraiment posée sur sa terrasse.
+- 26 déc. 2026 · Dans la cour du Hub, le saut est celui du jeu (genoux ramassés, cape levée) ; au Chapitre VI, marteler a les jambes de la cour (bottes qui traînent, qui regagnent du terrain) et un saut réussi est compté.
+- 26 déc. 2026 · Chapitres III à VI : la lanterne prend sa teinte de récupération, et au V et VI elle suit le mode daltonien quand l'appui est refusé ; au IV, V et VI le blocage et le coup reçu sonnent à deux voix, comme aux trois premiers.
