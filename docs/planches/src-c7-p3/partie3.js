@@ -96,7 +96,7 @@ const A1=(d,rate)=>{const T0=1.6,SA=2.3,M0=4.25,n={F:4,N:6,D:7}[d],b=US_.mart(M0
   B.push([P.po+.1*lt+.02*Sn(a*1.4),P.pp-.45*lt,P.pc-.2*lt+.03*Sn(a*2),.4+.35*Math.max(0,P.c)*.5+.03*ef*Sn(a*27)]);
   const g=BR(t-.05*net),W=[P.x+tr*Sn(a*61)-7*ch,P.y+tr*.7*Cs(a*53)+4*ch,P.w],E=[g.x+g.ex,g.y+g.ey+4*Sn(a*1.3),g.w+g.ew],lu=.55+.45*s01(t,M0-.5,M0+.1)*(1-s01(t,b.t1+.6,b.t1+1.2))+.3*ap;
   return{W,E,S:[1560,E[1]*.8+70,820],a:P.a+.02*ef*Sn(a*23),de:P.d,ro:P.r,z:P.z,B,L:[HX+58,GY-112,lu],t:a,derriere:t>M0-.02?[0,1]:[],v:.25,/* brisée : la paume se fend, l'index et le majeur sont arrachés */...(!rate&&t>=h?{mort:s01(t,h,h+.14),braise:.35+.65*Math.exp(-(t-h)*1.1),coupe:[0,0,.25+.75*Math.exp(-(t-h)*1.3),.25+.75*Math.exp(-(t-h)*1.3)]}:{})}};
- let G=null,TI=null;const tips=o=>GM.os3(o).dg.map(f=>{const n=f.P[3],u=f.P.u;return GM.pr([n[0]+u[0]*f.g,n[1]+u[1]*f.g,n[2]+u[2]*f.g])});
+ let G=null,TI=null,MO=null;const tips=o=>GM.os3(o).dg.map(f=>{const n=f.P[3],u=f.P.u;return GM.pr([n[0]+u[0]*f.g,n[1]+u[1]*f.g,n[2]+u[2]*f.g])});
  const visible=t=>t>.42&&(t<b.t1+(rate?1.9:h-b.t1+2.1));
  const loin=(c,t,a)=>{if(!visible(t)){G=null;return}G=main(t,a);if(G.derriere.length)GM.dessin(c,G,'loin')},pres=(c,t,a)=>{if(G)GM.dessin(c,G,'pres')};
  /* son ombre : une main ouverte, sur la dalle, bien avant elle */
@@ -131,7 +131,8 @@ const A1=(d,rate)=>{const T0=1.6,SA=2.3,M0=4.25,n={F:4,N:6,D:7}[d],b=US_.mart(M0
    /* chaque fois que la paume cogne, le bouclier s'allume sous elle */if(t>M0&&t<b.t1){const V=b.duel(t),k=Math.max(0,1-Math.min(V.fr,t-M0)/.2);if(k>0){lueur(c,HX+106,GY-88,46+60*k,'206,238,255',.75*k);EF.poussiere(c,HX+120,GY+12,.2-.2*k,60,44,1655,{dur:.6,v:.6,a:.6*k,g:14})}}
    /* des gravats tombent de sa paume quand elle se relève */if(t>2.5&&t<4)pierres(c,560,250,t-2.62,16,1621,.5,260);
    if(t>M0)for(const z_ of [M0,...(rate?[]:b.tc)])EF.eclats(c,[HX+100,GY-104],t-z_,z_===M0?9:6,260,(z_*10)|0,-.5,2.2,z_===M0?'pierre7':'or');
-   if(!rate&&g>-.02){EF.coup(c,VP,g,1.1,-.5,61);pierres(c,VP[0]+30,VP[1],g,26,951,1.2,300)}}}};
+   if(!rate&&g>-.02){EF.coup(c,VP,g,1.1,-.5,61);pierres(c,VP[0]+30,VP[1],g,26,951,1.2,300)}
+   /* les deux phalanges arrachées retombent sur la dalle ; elles s'en vont en ombre avec la main */if(!rate&&g>=0){const al=1-s01(g,2,2.7);if(al>0){MO=MO||(()=>{const o=main(h-.001,3);return{z:o.z,dg:GM.os3(o).dg}})();for(const [i,sol,vx] of [[2,GY+12,-150],[3,GY+30,-45]])GM.bout(c,MO.dg[i],MO.z,g,sol,vx,al)}}}}};
 /* ================= 8. Les deux mains, puis l'œil ================= */
 /* ce qui reste du sol : notre dalle, seule au-dessus du vide. Le même marbre, sa tranche de pierre en dessous */
 const ILE=(()=>{let L=null;const D=[[-112,452],[-92,432],[-40,418],[50,411],[150,407],[262,410],[360,419],[432,434],[462,452],[440,474],[396,482],[352,497],[270,501],[176,509],[70,505],[-8,500],[-56,484],[-98,472]],BAS_=[[440,474],[396,482],[352,497],[270,501],[176,509],[70,505],[-8,500],[-56,484],[-98,472]],
