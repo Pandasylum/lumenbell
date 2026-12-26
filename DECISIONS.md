@@ -277,3 +277,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C6 : phase III dans le jeu, trois parties, PV par difficulté (Facile et Difficile à valider) · docs/decisions/2026-12-26-c6-p3-code.md
 - 2026-12-26 · C5 : intro, fin et menu dans le jeu, repris des planches validées ; bouton de l'Épreuve élargi partout · docs/decisions/2026-12-26-c5-intro-fin-menu-code.md
 - 2026-12-26 · Relecture complète du code (C1 à C6, Hub, commun) : réglages d'accessibilité du C5 et du C6 corrigés, listes pour Kevin et pour le nettoyage · docs/decisions/2026-12-26-relecture-oeil-neuf.md
+- 2026-12-26 · Percer et Marteler : leçon en combat, Tutoriel, « Entraîne-toi » ; C6 : « Vharos, le Dévoré », nom de phase, reprise à la partie, choix gardé ; aide visuelle alignée du C1 au C6 · docs/decisions/2026-12-26-percer-marteler-c6-corrections.md

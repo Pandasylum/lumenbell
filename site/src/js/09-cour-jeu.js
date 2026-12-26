@@ -54,7 +54,7 @@ function pas(){H+=1000/60;if(J.gel>0){J.gel-=N;return}const u0=J.u,u=J.u+=N,T=J.
   else if(J.g==='pierce'){const k=J.cail.find(k=>k.ok);if(k&&!J.res&&u>=k.t+T.jet+T.vol){J.res='ok';dit('perce');J.gel=.05;LB.hero.stopped(p)}if(!k&&!J.res&&u>T.hit+T.dur[J.dk])J.res='rate'}
   else if(J.g==='hammer'){if(!J.res&&u>=T.hit){const d=Math.min(J.fq,T.cran*N/.09);J.fq-=d;J.f=Math.max(0,J.f+T.pousse*N-d);
       if(J.coups.length>=T.n[J.dk]&&J.fq<=1e-6){J.res='ok';dit('renvoi');J.fin=u+T.retour+T.apres;LB.hero.stopped(p)}else if(J.f>=1)casse()}
-    if(J.res==='rate'&&J.touche>0)J.fin=J.touche+T.apres;if(J.ev.renvoi!=null&&J.ev.contre==null&&u>=J.ev.renvoi+T.retour){dit('contre');J.gel=.02}}
+    if(J.res==='rate'&&J.touche>0&&!J.combo)J.fin=J.touche+T.apres;if(J.ev.renvoi!=null&&J.ev.contre==null&&u>=J.ev.renvoi+T.retour){dit('contre');J.gel=.02}}
   else if(!tenu(J.g)){if(u0<T.hit&&u>=T.hit)juge(0,T.hit);
     if(J.g==='jump'){if(J.chg&&u-J.chg.t>LB.HERO_T.release.fatigue[J.dk]){J.lache={t:u,c:J.chg.t};J.chg=null}
       if(u0<T.gros.hit&&u>=T.gros.hit){J.res2=J.bond&&LB.hero.stops(p)?'ok':'rate';if(J.res2==='ok')LB.hero.stopped(p);else{J.chg=null;dit('eclat');blesse()}}}}

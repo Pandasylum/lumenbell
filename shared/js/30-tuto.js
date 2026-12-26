@@ -1,11 +1,11 @@
 /* ---------- LB.tuto : les gestes réussis et les textes de l'écran « Tutoriel » (décision du 22 déc. 2026, docs/decisions/2026-12-22-tutoriel.md) ----------
-   Neuf entrées. Une entrée s'ouvre à la première réussite du geste, puis reste (clé commune lb-tuto, liste des identifiants) ; fermée, elle dit
+   Onze entrées. Une entrée s'ouvre à la première réussite du geste, puis reste (clé commune lb-tuto, liste des identifiants) ; fermée, elle dit
    « À débloquer » et son chapitre (LB.TUTO_T.ch). Les gestes sont notés dans le code commun : LB.hero.stopped ('block', 'dodge', 'hold', 'release'),
-   LB.hero.press refusé ('tot'), LB.hero.saute ('jump'), LB.parfait.arret ('parfait') et LB.parfait.contre ('riposte') ; le seul signal propre à un
-   chapitre est 'still' (cible à ne pas esquiver laissée passer). note() écrit puis émet l'événement EV (window, detail {id}).
+   LB.hero.press refusé ('tot'), LB.hero.saute ('jump'), LB.parfait.arret ('parfait') et LB.parfait.contre ('riposte') ; signaux propres
+   à un chapitre : 'still' (C2, cible à ne pas esquiver laissée passer), 'pierce' (C5 et C6, frapper une ouverture), 'hammer' (C6, un jet repoussé). note() écrit puis émet l'événement EV (window, detail {id}).
    Le dessin (panneau, scènes jouées par le moteur) est au hub, seul endroit où l'écran existe : site/src/js/09-tuto.js. */
-LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump'],ev:'lb-gesture',
-  ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   /* chapitre qui ouvre l'entrée ; pierce et hammer : cour d'entraînement seule, ils rejoindront ids avec leurs chapitres */
+LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
+  ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   /* chapitre qui ouvre l'entrée */
   libre:['block']};   /* ouvert dès le début, sans avoir rien joué (Kevin, 24 déc. 2026) */
 /* Leçons en combat (décision du 23 déc. 2026, docs/decisions/2026-12-23-lecons.md) : chacune se joue jusqu'à sa première réussite, gardée par chapitre
    (lb-chN-lecon, effacée par « Réinitialiser la progression »), puis plus jamais. leconBouton(on) : le bouton d'action bat tant que la leçon attend. */
@@ -30,7 +30,7 @@ LB.tuto={
   }[id]},
   /* entrée fermée : [état, phrase entière, puis la même en trois morceaux pour un médaillon] */
   ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('To unlock','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
-  /* commande : m = 'pc' (souris et clavier), 'tel' (doigt) ou 'pad' (manette) ; *mot* en couleur, {t} = touche choisie. Bloquer, Tenir et Relâcher : les phrases des leçons (LB.CONSIGNE) */
+  /* commande : m = 'pc' (souris et clavier), 'tel' (doigt) ou 'pad' (manette) ; *mot* en couleur, {t} = touche choisie. Bloquer, Tenir, Relâcher, Percer et Marteler : les phrases des leçons (LB.CONSIGNE) */
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
       parfait:{pc:LB._("*Click* or press *{t}* at the very last instant.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
@@ -39,12 +39,6 @@ LB.tuto={
       jump:{pc:LB._("*Click* or press *{t}* at the edge.","*Clique* ou appuie sur *{t}* arrivé au bord."),
         tel:LB._("*Tap* the screen at the edge.","*Touche* l'écran arrivé au bord."),
         pad:LB._("Press *A* at the edge.","Appuie sur *A* arrivé au bord.")}[m],
-      pierce:{pc:LB._("*Click* or press *{t}* when it opens.","*Clique* ou appuie sur *{t}* quand il s'ouvre."),
-        tel:LB._("*Tap* the screen when it opens.","*Touche* l'écran quand il s'ouvre."),
-        pad:LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")}[m],
-      hammer:{pc:LB._("*Click* or press *{t}*, fast, again and again.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
-        tel:LB._("*Tap* the screen, fast, again and again.","*Touche* l'écran, vite et plusieurs fois."),
-        pad:LB._("Press *A*, fast, again and again.","Appuie sur *A*, vite et plusieurs fois.")}[m],
       jump2:{pc:LB._("*Click* or press *{t}* just before it reaches you.","*Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne."),
         tel:LB._("*Tap* the screen just before it reaches you.","*Touche* l'écran juste avant qu'il t'atteigne."),
         pad:LB._("Press *A* just before it reaches you.","Appuie sur *A* juste avant qu'il t'atteigne.")}[m],

@@ -6,7 +6,7 @@ const TXT={
     entree:()=>_('I must open this door. Go back where you came from, child.',"Cette porte, je dois l'ouvrir. Retourne d'où tu viens, petit."),fin:()=>_('Yes… I hear you.',"Oui… je t'entends."),dit:()=>_('Move! Let me open this door!',"Pousse-toi ! Laisse-moi ouvrir cette porte !"),mort:RIEN},
   2:{eye:()=>_('Phase II','Phase II'),boss:()=>_('Vharos, the Spectral King','Vharos, le Roi Spectral'),
     entree:()=>_('Be quiet! … No. Speak. Tell me what to do.',"Tais-toi ! … Non. Parle. Dis-moi quoi faire."),fin:()=>_('Rise, beast! Your master calls.',"Lève-toi, bête ! Ton maître t'appelle."),mort:RIEN},
-  3:{eye:()=>_('Phase III','Phase III'),boss:()=>'Nocthrys',
+  3:{eye:()=>_('Phase III','Phase III'),boss:()=>'Nocthrys',boss2:()=>_('Vharos, the Spectral King','Vharos, le Roi Spectral'),boss3:()=>_('Vharos, the Devoured','Vharos, le Dévoré'),
     entree:()=>_('A dragon of obsidian spreads its wings over the ruins.',"Un dragon d'obsidienne déploie ses ailes sur les ruines."),passage2:()=>_('Take what you will of me. Only open it! Give! Give me everything!',"Prends ce que tu veux de moi. Mais ouvre-la ! Donne ! Donne-moi tout !"),
     fin:()=>_('The obsidian falls, the voice goes silent. Only a kneeling old man remains, with his dark lantern.',"L'obsidienne tombe, la voix se tait. Il ne reste qu'un vieil homme à genoux et sa lanterne éteinte."),mort:RIEN}};
 function applyLang(){document.documentElement.lang=LB.lang.cur;$('retryBtn').textContent=_('Retry','Réessayer');$('skip').textContent=_('Skip ›','Passer ›');LB.wardSym();if(S.mode!=='menu')vies()}

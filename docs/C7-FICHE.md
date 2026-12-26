@@ -560,7 +560,7 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 
 **[PLUS TARD]** À montrer dessiné. Dans la montée, notre esprit brise l'ombre du géant. Comment l'Umbryn peut-il encore l'avoir ? Ma version : devant une tour gardée, l'ombre se dissout dans la lumière. Devant une tour perdue, elle s'effondre et coule dans le puits, vers lui. On le voit sans comprendre, puis elle revient en phase III.
 
-Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a été rejoué, le dernier choix compte. S'il manque (ancienne sauvegarde), on prend « scellée ».
+Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a été rejoué, le dernier choix compte ; revoir la fin depuis le menu n'y touche pas (26 déc.). S'il manque (ancienne sauvegarde), on prend « scellée ».
 
 ### Raccords à prévoir
 
