@@ -595,4 +595,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre IV : la tour de la dernière image est la vraie tour du chapitre suivant. Chapitres V et VI (tours encore fermées) : la neige glisse vraiment des toits, la cendre vole en voiles, et la fin du VI s'ouvre sur une vraie mer de nuages.
 - 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la cendre lancée est une vraie poudre qui retombe, les flocons ne se ressemblent plus. Chapitre IV : de vrais pas dans la neige à la fin.
+- 26 déc. 2026 · Le Veilleur prend son élan, saute genoux ramassés et amortit sa chute, dans tous les chapitres où il saute.
 - 26 déc. 2026 · Partout : les symboles des tabards, des bannières et des étoles sont tissés dans l'étoffe, ils plient et s'assombrissent avec elle. Les bannières de la crypte du Chapitre V bougent un peu.
