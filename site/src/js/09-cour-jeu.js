@@ -1,7 +1,7 @@
 /* ---------- la cour d'entraînement : les gestes ----------
    Le jeu décide (LB.hero : garde, récupération, parfait, relâcher, fatigue) ; la cour ne fait que lancer. Jamais de PV : un raté fait mal, puis tout recommence.
    TG : secondes depuis le début du tour ; hit = contact ; dur = durée à tenir (Facile plus courte, Normal et Difficile égales). La difficulté ne change ni l'annonce ni la vitesse. */
-const COUR=(()=>{const {TAU,cl,ez,lp,rn,poly,css,ramp,mx}=LB.vol,{trait,SOL,POU}=COUR_D,FX=LB.fx,{corde,boule,PA}=MANN;
+const COUR=(()=>{const {TAU,cl,ez,lp,rn,poly,css,ramp}=LB.vol,{trait,SOL,POU}=COUR_D,FX=LB.fx,{corde,boule,PA}=MANN;
 const HX=300,MX=664,Y0=.5,N=1/60,R=120,GX=HX+114,GY=SOL-74,REPOS=[592,SOL-12],CO=[HX,SOL-64];
 const TG={final:{len:COMBO.TF.len,hit:99,tell:99},block:{len:3.200,hit:1.500,tell:.35},dodge:{len:3.900,hit:1.550,tell:.35,vol:.36},parfait:{len:5.400,hits:[1.450,2.100,2.750],tell:.35,tir:.75},
  feinte:{len:5,hits:[1.550,3.250],tell:.4,arme:1.150,retour:.35},

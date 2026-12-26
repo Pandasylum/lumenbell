@@ -15,7 +15,7 @@
    Coût : seule la boîte du corps est peinte et mélangée ; les toiles sont rendues dès que plus personne ne s'en sert (LB.mem). Un très grand esprit est peint plus petit que l'écran (PIXELS) ; mode économe : résolution 1 au plus.
    E.lame : le bâton s'efface quand l'arme naît, il la tient à deux mains ; ESP.mains : ses deux mains à l'écran [devant, fond], ESP.coude : l'avant-bras de devant, posés par ESP.corps. ---------- */
 LB.esprit=(()=>{const ESP={};
-const {TAU,W,H,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
+const {TAU,W,H,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
 let T1=null,T2=null,TP=null;LB.mem.set('esprit',{uses:[],free(){LB.mem.zero(T1);LB.mem.zero(T2);T1=T2=null}});LB.mem.onLost(()=>{T1=T2=TP=TG=TH=null});let TG=null,TH=null;const D=()=>LB.dpr||4/3;
 /* clés reliées par une courbe continue : la vitesse passe d'une clé à l'autre sans arrêt ; 8e valeur d'une clé : 1 = elle arrive sec (coup), puis l'élan se prolonge un peu */
 const pente=(K,i,k)=>{const n=K.length,s=j=>j<0||j>=n-1?0:(K[j+1][k]-K[j][k])/(K[j+1][0]-K[j][0]),a=s(i-1),b=s(i);if(i<=0||i>=n-1)return[0,0];if(K[i][8])return[2.5*a,.3*a];if(K[i+1]&&K[i+1][8])return[a*b>0?.5*Math.min(Math.abs(a),Math.abs(b))*Math.sign(a):0,0];const m=a*b>0?2*a*b/(a+b):0;return[m,m]};

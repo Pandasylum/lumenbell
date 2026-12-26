@@ -2,7 +2,7 @@
    perdu (intro, plan D) : les racines le prennent, le traînent dans le noir du bois ; un silence ; des yeux s'ouvrent. tour (outro, plan 3) : la lumière monte, éclate au clocher et balaie toute la forêt.
    Durées et légendes inchangées (CINE3_D). K5 : les outils du film (80-cine.js), qui appelle ces deux plans. Instants : CT.d et CT.o3 (80-cine.js), lus aussi par les sons. ---------- */
 const FILMS3=(K5,T5,V5)=>{
-const {HZ:hz,cl:c1,sm:lis,eo:vif,w:fen,lp:mel,rais:rais_}=LB.grands,{TAU_,bmp_,chocs,camera,vise,geo,plein,voile,noir,halo,crete,poud5,yeux1}=OUT3;
+const {HZ:hz,sm:lis,eo:vif,w:fen,lp:mel,rais:rais_}=LB.grands,{TAU_,bmp_,chocs,camera,vise,geo,plein,voile,noir,halo,crete,poud5,yeux1}=OUT3;
 /* le perdu, jusqu'au craquement : le vent souffle sa bougie, il tombe à genoux */
 const PD0=[[0,{lean:.06,k:0,g:[-28,-58],r:0}],[1.1,{lean:-.04,k:0,g:[-26,-64],r:0}],[T5.souffle,{lean:.2,k:0,g:[-20,-56],r:-.2},2],[1.75,{lean:.3,k:.1,g:[-17,-52],r:-.1}],[2.02,{lean:.12,k:.15,g:[-19,-54],r:0}],[T5.tombe,{lean:.55,k:1,g:[-26,-22],r:-.7},1],[2.55,{lean:.72,k:1,g:[-24,-12],r:-.9}],[2.9,{lean:.8,k:1,g:[-22,-10],r:-1}]];
 const PD5=PD0.concat([[T5.perce+.12,{lean:-.5,k:.8,g:[-34,-62],r:-1},2],[3.3,{lean:-.36,k:.9,g:[-36,-54],r:-1}],[3.5,{lean:.92,k:1,g:[-46,-10],r:-1},1],[99,{lean:.98,k:1,g:[-48,-7],r:-1}]]);

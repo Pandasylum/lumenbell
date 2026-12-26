@@ -1,6 +1,6 @@
 /* ---------- le Grand Blanc, vivant (dans P3) ----------
    Mêmes dessins, mêmes coups, mêmes instants. Ce qui change : sa taille, la lumière, le corps au repos, ce que chaque coup et chaque contre font au lieu. */
-const NV=(()=>{const {pis,S01:S1,H:h2,eclaire,nuit,lueur,rayons,flash,secoue,cadre}=LUX,PI=Math.PI,bosse=(t,a,b,d)=>ez(S1(t,a,b))*(1-ez(S1(t,a+b,d)));
+const NV=(()=>{const {pis,S01:S1,H:h2,eclaire,nuit,lueur,rayons,flash,secoue}=LUX,PI=Math.PI,bosse=(t,a,b,d)=>ez(S1(t,a,b))*(1-ez(S1(t,a+b,d)));
 const O={mot:false,pont:0,pe:99,taille:1.3,tailleL:1.26,amp:1};
 const MIRX=[430,45];
 const MORD=/^(croc|surgit|mirF|mirB|mach|queue)$/;

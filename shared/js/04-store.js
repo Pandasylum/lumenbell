@@ -11,6 +11,8 @@ LB.oldKeys=k=>{const o=(LB.OLD_KEYS[k]||[]).concat(LB.old[k]||[]);
 LB.store={get(k,d){try{let v=localStorage.getItem(k);
   if(v==null)for(const o of LB.oldKeys(k)){v=localStorage.getItem(o);if(v!=null){try{localStorage.setItem(k,v)}catch(e){}break}}
   return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* Le choix de la fin du Chapitre VI, gardé pour le Chapitre VII : LB.choixVharos('sceller' | 'sacrifier') l'écrit, LB.choixVharos() le rend, null si le Chapitre VI n'est pas fini. Le dernier choix fait compte. */
+LB.choixVharos=v=>{const k='lb-ch6-choix';if(v==='sceller'||v==='sacrifier')LB.store.set(k,v);const r=LB.store.get(k,null);return r==='sceller'||r==='sacrifier'?r:null};
 /* Vraie fin vue (lb-<id>-end) : ouvre l'Épreuve quand le chapitre ne l'ouvre pas d'office (TRIAL_OPEN du chapitre) */
 LB.endSeen=()=>LB.store.get(LB.key('end'),'0')==='1';
 /* À appeler en tête du chapitre, avant toute lecture : id (préfixe lb-<id>-), old ({nouvelle clé:[anciennes]}),

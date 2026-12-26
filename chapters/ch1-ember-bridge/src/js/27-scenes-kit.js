@@ -1,5 +1,5 @@
 /* ===== outils des scènes à caméra libre (planche docs/planches/c1-spectacle.html, validée le 24 décembre) : seconde vie, sortie de la Fonderie, raccord de l'intro ===== */
-const SCN=(()=>{const {choc,sin,cos,lerp}=DEF,CAL={};
+const SCN=(()=>{const {choc,sin,cos}=DEF,CAL={};
  LB.mem.set('c1-scene',{uses:[],free:()=>{for(const n in CAL){LB.mem.zero(CAL[n]);delete CAL[n]}}});
  /* calque de travail, vide, aux dimensions de l'image (ailes comprises) et dans le repère de c ; repère : null = pixels bruts */
  function calque(n,c,repere=true){LB.mem.use('c1-scene');const o=CAL[n]||(CAL[n]=document.createElement('canvas')),w=LB.ailes.rw(c.canvas),h=c.canvas.height;if(o.width!==w||o.height!==h){o.width=w;o.height=h}
