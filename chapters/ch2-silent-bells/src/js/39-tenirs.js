@@ -4,9 +4,9 @@
    Les vagues de la Voix (wail) et de l'Ancien (wave, lame) se tiennent aussi : même arrivée (ti) qu'avant, puis le temps de passer.
    vague, fond : temps à tenir (s réelles), vague ordinaire et grande lame de fond ; ecart : du dernier instant tenu au coup suivant (poussé s'il tombe plus tôt) ;
    vise : le bouton lève un dôme si le prochain coup est une vague qui arrive dans moins de `vise` s, sinon il esquive (Voix) ou bloque (Ancien) ;
-   chute : du dôme brisé au coup ; bord : le dôme compte déjà quand le sort touche son bord ; leve : opacité à partir de laquelle un dôme existe ;
+   passe : sans dôme, du contact avec son bord au corps du Veilleur, là où le coup compte (th.sans : depuis quand) ; chute : du dôme brisé au coup ; bord : le dôme compte déjà quand le sort touche son bord ; leve : opacité à partir de laquelle un dôme existe ;
    apres : le dôme reste un instant sous le sort qui s'en va ; lecon : la première vague de larmes, tout premier sort du chapitre, attend le dôme à `lead` s de lui. */
-const TENIR={vague:{easy:.42,normal:.6,hard:.6},fond:{easy:.7,normal:1,hard:1},ecart:.45,vise:1.4,chute:.14,bord:.12,leve:.25,apres:.3,
+const TENIR={vague:{easy:.42,normal:.6,hard:.6},fond:{easy:.7,normal:1,hard:1},ecart:.45,vise:1.4,passe:.1,chute:.14,bord:.12,leve:.25,apres:.3,
   lecon:{on:{easy:true,normal:true,hard:false},lead:.26},cles:['t0','tl','ti','tw','tb','rc','p1','p2','ret']};
 const DOME_R=LB.DOME_FX.r;   // un sort qui balaie se tient jusqu'à ce qu'il ait quitté le bord du dôme
 /* un sort produit par P1 ou P2 : ses vagues deviennent des tenirs ; ce qui les suit de trop près est poussé, et tout le reste avec */
@@ -32,9 +32,9 @@ const angleChoc=th=>th.k==='wheel'?Math.PI*.5:th.ts==null?Math.PI*.42:Math.acos(
 function briseDome(th,k,bleu,eclats){S.brise={t:gt,k,h:angleChoc(th),bleu};if(!eclats)return;S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5)}
 const domeTombe=()=>!!S.brise&&gt-S.brise.t<TENIR.chute;
 /* le tenir est-il raté ? 0 non, 1 le dôme vient de se briser et le sort tombe, 2 il touche. Sans dôme, la règle du jeu suit son cours */
-function domeRate(th){if(th.safe)return 0;
+function domeRate(th){if(th.safe||th.sans!=null)return 0;
   if(th.br==null){const a=domeAlpha();if(gt<th.ta-(th.ts!=null?TENIR.bord:0)||gt>th.tb)return 0;if(S.held&&a>TENIR.leve){th.dk=a;return 0}if(!th.dk)return 0;
     const fat=S.domeBurst!=null&&gt-S.domeBurst<.1;th.br=gt;briseDome(th,th.dk,!fat&&!domeWarn(),!fat)}
   return gt<Math.max(th.ta,th.br+TENIR.chute)?1:2}
 /* trop tard : le sort l'a touché et passe encore. L'appui lève un dôme qui éclate aussitôt ; rien ne se tient, un seul coup compté */
-function domeTard(){const th=S.threats.find(h=>h.hold&&h.res==='hit'&&gt<=h.tb);if(!th)return false;if(!th.tard){th.tard=1;briseDome(th,0,true,true)}return true}
+function domeTard(){const th=S.threats.find(h=>h.hold&&(h.res==='hit'||h.sans!=null)&&gt<=h.tb);if(!th)return false;if(!th.res)th.sans=-99;   /* il allait le toucher : le coup compte tout de suite */if(!th.tard){th.tard=1;briseDome(th,0,true,true)}return true}
