@@ -27,9 +27,14 @@ Pièces déjà validées, avec leur image et leur fonction : `docs/catalogue/REA
 - **Un seul dessin par matière** dans tout le jeu : feu, explosion, vague, glace, plante, foudre, vortex, poussière. Un chapitre garde sa couleur, pas sa façon de dessiner. Jamais un feu, une chaîne ou une explosion dessinés exprès pour une planche.
 - Plusieurs couches peintes, des bords qui se déchirent ; quatre temps : annonce, trajet, impact, retombée. Rien n'apparaît ni ne disparaît en une image (0,12 s au moins).
 - **Se lit par sa matière** et par ce qu'il dérange (eau, fumée, feuilles). Ne jamais enlaidir le boss ou le fond pour le détacher. Pas de geste de lancer sans projectile.
-- Sur le dôme, la matière touche la vitre partout et sa base n'est pas coupée net. Le contre répond dans la forme et le ton du sort. Tenir puis relâcher : le vortex commun, qui grossit avec ce qu'il absorbe (exception : le saut chargé du C4). Gestes et temps : `docs/GRAMMAIRE-SORTS.md`.
+- **Tenir, quatre images, partout les mêmes** (modèle : la cour d'entraînement, ![](catalogue/tenir.webp) ; suites et temps : `docs/GRAMMAIRE-SORTS.md`) :
+  - réussi : dès qu'il touche le **bord** du dôme, le sort passe par-dessus ou tourne autour ; jamais dedans, jamais arrêté net ; la matière touche la vitre partout, sa base n'est pas coupée ;
+  - sans dôme : le même sort **traverse le Veilleur et le touche** ; ce qui tourne se referme sur lui. Un coup compté sans rien sur lui est un défaut ;
+  - relâché trop tôt ou levé trop tard : le dôme se brise **toujours**, et on le voit se briser ; puis le sort touche sans coupure ;
+  - tenir puis relâcher : le vortex commun grossit avec ce qu'il absorbe, jamais d'un coup, jamais pour un saut (saut chargé du C4 : aucun vortex) ; dernier geste d'un sort, il repart dans la **tête** du boss.
+- Le contre répond dans la forme et le ton du sort.
 - Validé : ![](catalogue/feu.webp) Refusé (feu et chaîne refaits pour la planche) : ![](catalogue/refuse-feu-chaine.webp)
-- Vérifié : pièce refaite ou feu écrit sur place (`tests/pieces.js`, bloque, planches comprises), sort validé qui change (`tests/references.js`, bloque) ; la beauté à l'œil, au ralenti.
+- Vérifié : pièce refaite ou feu écrit sur place (`tests/pieces.js`, bloque, planches comprises), sort validé qui change (`tests/references.js`, bloque), suites et PV d'un tenir (`tests/tenirs.js`, bloque ; il ne voit pas l'image) ; la beauté à l'œil, au ralenti.
 
 ## 4. Animation (5 fois)
 « pourquoi mon esprit fait un énorme bascule sans animation du bas du corps » · « les bras fonctionnent mal, que ça manque de peps » · modèle : le C2, « tellement absolute cinema »
