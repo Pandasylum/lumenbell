@@ -3,27 +3,27 @@
    Tout est placé par angle autour du poteau (a = lacet + angle de la pièce ; x = -cos a, z = sin a vers nous) : il tourne en gardant son volume, dessiné à plat pièce par pièce.
    M = {y lacet (0 : il regarde le Veilleur), sp vitesse de rotation (rad/s, soulève la cape), lean penché (rad), hy lacet de la tête en plus, hl tête penchée, lu lumière reçue 0 à 1, maigre paille perdue 0 à 1} */
 const MANN=(()=>{const {TAU,cl,ez,lp,rn,poly,css,ramp,mx}=LB.vol,{trait,bois,lanterneBois,BO}=COUR_D;
-const PA=['#1f1720','#453538','#7a6349','#b0935d','#dcc07c','#f8e8b4'],TI=['#0c1024','#1a2142','#2b3868','#465688','#7888b8','#bcc8ea'],PI_=['#140d21','#2a1b39','#48304f','#785069','#bb8686','#ffdcbf'];
-const BR=[88,64],HE=-168,CO=['#2a1c18','#6e553a','#b2925e'];   /* traverse : longueurs ; hauteur ; corde */
+const PA=['#1f1523','#47323b','#7e5d4d','#b48a65','#e2b98a','#fbe2bc'],TI=['#0c1024','#1a2142','#2b3868','#465688','#7888b8','#bcc8ea'],PI_=['#140d21','#2a1b39','#48304f','#785069','#bb8686','#ffdcbf'];
+const BR=[88,64],HE=-168,CO=['#2a1920','#6e4e44','#b88a6c'];   /* traverse : longueurs ; hauteur ; corde */
 const AX=(a,r)=>[-Math.cos(a)*r,Math.sin(a)*r];
 /* lumière d'une pièce tournée vers a : lanterne à gauche (chaude), lune à droite derrière */
 const lum=(a,lu)=>{const x=-Math.cos(a),z=Math.sin(a);return .3+.12*z+.3*Math.pow(cl(-x),1.4)*(.55+.45*lu)+.24*Math.pow(cl(x),2.2)};
 const chaud=(c,k)=>css(mx(c,'#ffb060',k));
 function corde(c,p,w){w=w||2.6;trait(c,p,CO[0],w+1);trait(c,p,CO[1],w);c.save();c.setLineDash([2.4,3.4]);trait(c,p,CO[2],w*.5);c.restore()}
 /* la meule et le treuil, qui ne tournent pas ; tr = angle du treuil */
-function socle(c,x,y,tr){c.save();c.translate(x,y);c.fillStyle='rgba(16,7,28,.55)';c.beginPath();c.ellipse(-14,5,74,13,0,0,TAU);c.fill();
+function socle(c,x,y,tr){c.save();c.translate(x,y);c.fillStyle='rgba(16,7,28,.55)';c.beginPath();c.ellipse(0,6,62,14,0,0,TAU);c.fill();
   const E=(ry,rx,y0)=>{c.beginPath();c.ellipse(0,y0,rx,ry,0,0,TAU)};c.fillStyle=css(ramp(PI_,.2));E(12,52,0);c.fill();c.fillRect(-52,-15,104,15);const r=rn(5);for(let i=0;i<13;i++){const a=Math.PI*(i+.5)/13,b=Math.PI/26*.92,p=[[-Math.cos(a-b)*52,-15+Math.sin(a-b)*12],[-Math.cos(a+b)*52,-15+Math.sin(a+b)*12],[-Math.cos(a+b)*52,Math.sin(a+b)*12],[-Math.cos(a-b)*52,Math.sin(a-b)*12]];poly(c,p,css(ramp(PI_,.2+.2*cl(Math.cos(a))+.22*cl(-Math.cos(a-.5))+(r()-.5)*.09)))}
   c.fillStyle=css(ramp(PI_,.5));E(12,52,-15);c.fill();c.fillStyle=css(ramp(PI_,.6));c.beginPath();c.ellipse(4,-15.6,44,9.4,0,0,TAU);c.fill();for(let i=0;i<14;i++){const a=i/14*TAU+.1;trait(c,[[Math.cos(a)*18,-15.5+Math.sin(a)*4],[Math.cos(a+.16)*46,-15.5+Math.sin(a+.16)*10.4]],css(ramp(PI_,.32)),1.3)}
   c.strokeStyle='rgba(255,214,182,.7)';c.lineWidth=1.3;c.beginPath();c.ellipse(0,-15,52,12,0,-2.2,-.1);c.stroke();c.strokeStyle='rgba(255,196,130,.4)';c.beginPath();c.ellipse(0,-15,52,12,0,2,3.3);c.stroke();
   /* treuil : deux joues, un tambour où la corde s'enroule, une manivelle */
-  const tx=32,ty=-29;bois(c,[[tx+10,ty-10],[tx+15,ty-10],[tx+17,-14],[tx+9,-14]],.24,7,3);c.fillStyle=CO[0];c.fillRect(tx-11,ty-8,22,16);for(let i=0;i<7;i++){c.strokeStyle=i%2?CO[1]:'#8d7148';c.lineWidth=2.6;c.beginPath();c.moveTo(tx-9+i*3,ty-7.4);c.quadraticCurveTo(tx-7.4+i*3,ty,tx-9+i*3,ty+7.4);c.stroke()}
+  const tx=32,ty=-29;bois(c,[[tx+10,ty-10],[tx+15,ty-10],[tx+17,-14],[tx+9,-14]],.24,7,3);c.fillStyle=CO[0];c.fillRect(tx-11,ty-8,22,16);for(let i=0;i<7;i++){c.strokeStyle=i%2?CO[1]:'#8f6955';c.lineWidth=2.6;c.beginPath();c.moveTo(tx-9+i*3,ty-7.4);c.quadraticCurveTo(tx-7.4+i*3,ty,tx-9+i*3,ty+7.4);c.stroke()}
   bois(c,[[tx-16,ty-11],[tx-10,ty-11],[tx-9,-12],[tx-18,-12]],.4,8,3);trait(c,[[tx-16,ty-11],[tx-18,-12]],css(ramp(BO,.66)),1);c.fillStyle='#1c1320';c.beginPath();c.arc(tx-13,ty,3.6,0,TAU);c.fill();const m=[tx-13+Math.cos(tr)*9,ty+Math.sin(tr)*9];trait(c,[[tx-13,ty],m],'#33232f',3.4);trait(c,[m,[m[0]-7,m[1]+1]],css(ramp(BO,.55)),3.6);
   c.restore()}
 /* la petite lanterne posée sur la meule et les entailles du poteau : le seul clin d'œil. h : hauteurs, de plus en plus serrées, comme on grandit */
 const ENT=[43,56,67,76.500,84,90];
 function poteau(c,lu){const w=8.500;bois(c,[[-w,-150],[w,-150],[w+1,-12],[-w-1,-12]],.34,13,7);poly(c,[[3,-150],[w,-150],[w+1,-12],[4,-12]],css(ramp(BO,.12),.6));poly(c,[[w-2,-150],[w,-150],[w+1,-12],[w-1,-12]],'rgba(255,214,182,.55)');poly(c,[[-w,-150],[-w+2.400,-150],[-w+1.600,-12],[-w-1,-12]],css(mx(ramp(BO,.72),'#ffb060',.3*lu)));
   poly(c,[[-w-2.500,-24],[w+2.500,-24],[w+3,-15],[-w-3,-15]],'#1c1320');trait(c,[[-w-2.500,-24],[w+2.500,-24]],'rgba(255,214,182,.7)',1);
-  ENT.forEach((h,i)=>{const y=-h,l=9+(i%2)*1.500;poly(c,[[-w-.8,y-1.900],[-w+l,y-.5],[-w+l,y+.6],[-w-.8,y+1.900]],'#140c10');trait(c,[[-w-.6,y+2.200],[-w+l-1,y+1.100]],css(mx('#d9b277','#fff0c0',lu)),1.100)})}
+  ENT.forEach((h,i)=>{const y=-h,l=9+(i%2)*1.500;poly(c,[[-w-.8,y-1.900],[-w+l,y-.5],[-w+l,y+.6],[-w-.8,y+1.900]],'#140c10');trait(c,[[-w-.6,y+2.200],[-w+l-1,y+1.100]],css(mx('#d9a985','#ffe9cb',lu)),1.100)})}
 /* corps : profil de la botte de paille */
 const PR=[[-186,8],[-178,18],[-164,27],[-146,25],[-130,18.500],[-122,21],[-104,33]],prof=y=>{let i=0;while(i<PR.length-2&&y>PR[i+1][0])i++;const a=PR[i],b=PR[i+1];return lp(a[1],b[1],ez(cl((y-a[0])/(b[0]-a[0]))))};
 function paille(c,M){const mg=M.maigre||0,kr=1-.22*mg;c.fillStyle=css(ramp(PA,.24+.05*M.lu));c.beginPath();for(let i=0;i<=16;i++){const y=lp(-186,-106,i/16);i?c.lineTo(-prof(y)*kr,y):c.moveTo(-prof(y)*kr,y)}for(let i=16;i>=0;i--){const y=lp(-186,-106,i/16);c.lineTo(prof(y)*kr,y)}c.closePath();c.fill();c.lineCap='round';
@@ -45,8 +45,8 @@ function cape(c,M,av,t){const sp=Math.abs(M.sp||0),op=cl(sp/11),r=rn(29),bas=[],
     if(!ded){/* pli : un pan plus clair d'un seul côté, puis l'usure */
       poly(c,[g[2],[lp(g[3][0],d[3][0],.42),g[3][1]],[lp(g[5][0],m[0],.7),lp(g[5][1],m[1],.7)],g[5],g[4],g[3]],css(ramp(TI,k+.13),.75));if(tr[i]>.72)poly(c,[[lp(g[3][0],d[3][0],.3),lp(g[3][1],g[4][1],.3)],[lp(g[3][0],d[3][0],.85),lp(g[3][1],g[4][1],.36)],[lp(g[4][0],d[4][0],.8),g[4][1]],[lp(g[4][0],d[4][0],.28),lp(g[3][1],g[4][1],.92)]],css(mx(ramp(TI,k+.05),'#7a6a70',.4)));
       /* reste du galon doré, usé */
-      if(tr[i]<.6)trait(c,[[lp(G[0],m[0],.06),lp(G[1],m[1],.06)-2.500],[lp(G[0],m[0],.94),lp(G[1],m[1],.94)-2.500]],css(mx('#6a5434','#c69a52',cl(k*1.4))),1.700)}}
-  if(av){/* bord du mantelet sur les épaules */c.lineCap='round';for(let i=0;i<NL;i++){const p=pt(i,.27),q=pt(i+1,.27);if(p[2]+q[2]<0)continue;trait(c,[[p[0],p[1]+3],[q[0],q[1]+3]],css(ramp(TI,.1),.8),2.400);trait(c,[[p[0],p[1]],[q[0],q[1]]],css(mx('#5c4a34','#c69a52',cl(lum(p[3],M.lu)))),1.500)}}}
+      if(tr[i]<.6)trait(c,[[lp(G[0],m[0],.06),lp(G[1],m[1],.06)-2.500],[lp(G[0],m[0],.94),lp(G[1],m[1],.94)-2.500]],css(mx('#6c4d42','#c8946a',cl(k*1.4))),1.700)}}
+  if(av){/* bord du mantelet sur les épaules */c.lineCap='round';for(let i=0;i<NL;i++){const p=pt(i,.27),q=pt(i+1,.27);if(p[2]+q[2]<0)continue;trait(c,[[p[0],p[1]+3],[q[0],q[1]+3]],css(ramp(TI,.1),.8),2.400);trait(c,[[p[0],p[1]],[q[0],q[1]]],css(mx('#5e4440','#c8946a',cl(lum(p[3],M.lu)))),1.500)}}}
 /* un bras de la traverse, et ce qu'il porte ; rend le bout */
 const bout=(M,s)=>{const a=M.y+(s?Math.PI:0),R=BR[s],z=Math.sin(a);return[-Math.cos(a)*R,HE+z*12,z,a]};
 function bras(c,M,s,t){const b=bout(M,s),a=b[3],e=4.600,z=1+.14*b[2],n=Math.abs(Math.cos(a)),k=.3+.2*lum(a+(s?0:0),M.lu)+(s?0:.1);const x0=-Math.cos(a)*14,y0=HE+b[2]*2;
@@ -75,11 +75,11 @@ function tete(c,M,t){const a=M.y+(M.hy||0),C=-Math.cos(a),z=Math.sin(a),lu=M.lu;
     c.fillStyle='#07081a';c.beginPath();c.ellipse(0,0,18.500,22.500,0,0,TAU);c.fill();c.save();c.beginPath();c.ellipse(C*2,1,15.500,19.500,0,0,TAU);c.clip();
     const v=.42+.14*lu;for(let i=0;i<4;i++){const x=-16+i*8.200;bois(c,[[x+.4,-21],[x+7.800,-21],[x+7.800,22],[x+.4,22]],v+[.12,.02,-.05,-.17][i],30+i,3)}
     poly(c,[[-10.500,-8.500],[10.500,-8.500],[10,-2.600],[3,-2.600],[2.200,13],[-2.200,13],[-3,-2.600],[-10,-2.600]],'#0a0810');trait(c,[[-10,-2.200],[-3.200,-2.200],[-2.400,13.300],[2.300,13.300]],css(mx(ramp(BO,.8),'#ffd9a0',.4*lu)),1);if(M.oeil>0){c.globalAlpha=M.oeil;poly(c,[[-9.500,-7.500],[9.500,-7.500],[9,-3.500],[2.300,-3.500],[1.600,12],[-1.600,12],[-2.300,-3.500],[-9,-3.500]],'#ffdf8c');c.globalAlpha=1}
-    trait(c,[[7,-20],[5.500,-13],[8,-9]],'#140c10',1.200);c.restore();c.strokeStyle=css(mx('#5c4a34','#c69a52',.6+.3*lu));c.lineWidth=2;c.beginPath();c.ellipse(0,0,18.500,22.500,0,0,TAU);c.stroke();c.restore()}
+    trait(c,[[7,-20],[5.500,-13],[8,-9]],'#140c10',1.200);c.restore();c.strokeStyle=css(mx('#5e4440','#c8946a',.6+.3*lu));c.lineWidth=2;c.beginPath();c.ellipse(0,0,18.500,22.500,0,0,TAU);c.stroke();c.restore()}
   /* paille qui sort du col */
   const r=rn(8);for(let i=0;i<13;i++){const b=r()*TAU+M.y,x=-Math.cos(b)*15;if(Math.sin(b)<-.1)continue;trait(c,[[x,2],[x*1.400+(r()-.5)*5,9+r()*7]],css(ramp(PA,.4+r()*.35)),1.500)}c.restore()}
 /* boule de cuir bourrée de paille, r rayon, a rotation, v clarté */
-function boule(c,x,y,r,a,v){v=v==null?.5:v;const R=['#1a1016','#3c2422','#6b4230','#9c6a42','#cd9d68','#f0d3a0'];c.save();c.translate(x,y);c.fillStyle=css(ramp(R,v*.5));c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.save();c.clip();c.fillStyle=css(ramp(R,v));c.beginPath();c.arc(-r*.2,-r*.24,r*.92,0,TAU);c.fill();c.fillStyle=css(ramp(R,v+.2));c.beginPath();c.arc(-r*.34,-r*.4,r*.52,0,TAU);c.fill();
+function boule(c,x,y,r,a,v){v=v==null?.5:v;const R=['#1a101b','#3c2229','#6b3f3a','#9c654e','#cf9877','#f2cfab'];c.save();c.translate(x,y);c.fillStyle=css(ramp(R,v*.5));c.beginPath();c.arc(0,0,r,0,TAU);c.fill();c.save();c.clip();c.fillStyle=css(ramp(R,v));c.beginPath();c.arc(-r*.2,-r*.24,r*.92,0,TAU);c.fill();c.fillStyle=css(ramp(R,v+.2));c.beginPath();c.arc(-r*.34,-r*.4,r*.52,0,TAU);c.fill();
   c.rotate(a);c.strokeStyle=css(ramp(R,v*.3));c.lineWidth=Math.max(1,r*.1);for(const s of[-1,1]){c.beginPath();c.ellipse(s*r*.95,0,r*.75,r*1.050,0,0,TAU);c.stroke()}c.strokeStyle=css(ramp(R,v+.36));c.lineWidth=Math.max(.7,r*.07);for(const s of[-1,1])for(let i=-2;i<=2;i++){const q=i*.34,X=s*(r*.95-r*.75*Math.cos(q)),Y=r*1.050*Math.sin(q);c.beginPath();c.moveTo(X-r*.1,Y);c.lineTo(X+r*.1,Y+r*.03);c.stroke()}c.restore();
   c.strokeStyle='rgba(255,214,182,.7)';c.lineWidth=Math.max(1,r*.09);c.beginPath();c.arc(0,0,r*.95,-.9,.75);c.stroke();c.restore()}
 /* tout le mannequin, pieds en (x, y) ; rend le bout du bras à la corde et la tête, dans le repère de la cour */
