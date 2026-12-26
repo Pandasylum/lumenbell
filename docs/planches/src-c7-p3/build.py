@@ -50,6 +50,7 @@ def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
     u0=B['C']['umb']();js=un(js,u0,fils(u0))
+    js=un(js,"if(P.deux)an.deux=suit(P.deux,u);return{an","if(P.deux)an.deux=suit(P.deux,u);if(P.libre)Object.assign(an,P.libre(u));return{an");js=un(js,"mL=[res('lx',","mL=A.net?[b[0]+A.mx,b[1]+A.my]:[res('lx',")  # l'autre main va où la fiche le dit : la corde de l'arc
     mart=rd('shared/js/39-marteler.js')
     i=js.index("LB.lang.cur='fr';");js=js[:i]+('' if 'LB.CHUTE_T=' in js else rd('shared/js/20-chute.js')+'\n')+('' if 'LB.marteler=' in js else mart+'\n')+js[i:]  # la chute commune du Veilleur, puis le marteler
     # les géants : seulement là où ils servent
