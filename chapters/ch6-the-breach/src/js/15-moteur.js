@@ -9,7 +9,7 @@ function piste(K,base){const F=[];let P=Object.assign({},base||{});for(const [t,
 const OR3=['#c97a2a','#ffcf7a','#fffaf0'],RUBO=[[12,'#b4632a',.9],[8.5,'#f2a43a',.75],[4.4,'#ffe6a8',.55]],RUBV=[[11,T('lum',.16),.95],[7.6,T('lum',.44),.75],[3.8,T('lum',.8),.5]],FD=LB.foudre.make('255,232,170');
 /* langue de feu violette, trois tons mats, qui ondule */
 const langue=(c,x,y,w,h,l,ph,a)=>{const g=c.globalAlpha;c.globalAlpha=g*(a==null?1:a);LB.matiere.foyer(c,x,y,w*1.15,h*1.05,ph/9,Math.abs(Math.round(x))%23,l||0,K6.R.lum);c.globalAlpha=g};
-const VO=LB.vortex.make({rim:a=>'rgba(238,226,250,'+a+')',flamme:langue});Object.assign(VO.NOY.t,{flamme6:[T('lum',.02),T('lum',.3),T('lum',.55),T('lum',.85)],fil6:[T('ombre',.1),T('lum',.2),T('lum',.45),T('lum',.85)],obs6:['#0b0a16','#25263f','#4a5080','#dfe5ff'],ame6:[T('ombre',.02),T('ombre',.3),T('ombre',.52),T('lum',.8)]});Object.assign(VO.NOY.sh,{flamme6:'flame',fil6:'fibre',obs6:'leaf',ame6:'fibre'});
+const VO=LB.vortex.make();VO.NOY.feu.flamme6=1;Object.assign(VO.NOY.t,{flamme6:[T('lum',.02),T('lum',.3),T('lum',.55),T('lum',.85)],fil6:[T('ombre',.1),T('lum',.2),T('lum',.45),T('lum',.85)],obs6:['#0b0a16','#25263f','#4a5080','#dfe5ff'],ame6:[T('ombre',.02),T('ombre',.3),T('ombre',.52),T('lum',.8)]});
 const arc=(A,B,h)=>{const M=[(A[0]+B[0])/2,Math.min(A[1],B[1])-h];return u=>{const v=1-u;return[v*v*A[0]+2*u*v*M[0]+u*u*B[0],v*v*A[1]+2*u*v*M[1]+u*u*B[1]]}};
 /* la foudre commune voile un écran de 960 : la planche montre plus large */
 const large=(c,f)=>{const r=c.fillRect;c.fillRect=function(x,y,w,h){return x===-60&&w===1080?r.call(c,-190,y,1340,h):r.call(c,x,y,w,h)};f();delete c.fillRect};
@@ -73,7 +73,7 @@ const prepare=p=>{const K=p.contre,Sc=K&&K.scene;p.dome=1;if(Sc&&Sc.porte)porter
   const f0=vieDe(piste(p.K,p.base||{}),p.base);p.corps=CORPS(p.base);p.f0=f0;p.f=s=>{let P=f0(s);const V=p.vif;if(V&&s>V.j&&s<V.z)P=mele(f0(V.j),f0(V.z),V.k);if(p.contre&&p.corps)P=secouP(p,P,s-K.hit);const L=p.lie;if(L&&s<L.t0+L.d)P=mele(L.P,P,S(s,L.t0,L.t0+L.d));return P};
   p.tous=p.beats;p.beats=[];p.K0=K;p.contre=null;return p};
 /* boule de lumière rendue : elle part de A vers B entre ts et hit */
-const rendue=(c,t,ts,hit,A,B,mat,R)=>{if(t<ts||t>=hit)return;const u=(t-ts)/(hit-ts),k=u*u*.6+u*.4,f=s=>[lp(A[0],B[0],s),lp(A[1],B[1],s)-34*Math.sin(PI*s)],p=f(k);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.4),k,1.5,t,RUBO);VO.noyau(c,mat,p[0],p[1],(R||15)*.9,{seed:3,time:t*3});LB.fx.lames(c,p[0],p[1],(R||15)*.7,(R||15)*1.7,9,t*5,4,OR3)};
+const rendue=(c,t,ts,hit,A,B,mat,R)=>{if(t<ts||t>=hit)return;const u=(t-ts)/(hit-ts),k=u*u*.6+u*.4,f=s=>[lp(A[0],B[0],s),lp(A[1],B[1],s)-34*Math.sin(PI*s)],p=f(k);LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,k-.4),k,1.5,t,RUBO);VO.noyau(c,mat,p[0],p[1],(R||15)*.9,{seed:3,time:t*3});if(VO.NOY.feu[mat])VO.noyauDessus(c,mat,p[0],p[1],(R||15)*.9,0,3);LB.fx.lames(c,p[0],p[1],(R||15)*.7,(R||15)*1.7,9,t*5,4,OR3)};
 /* ---- la boule du vortex renvoyée dans la tête : même geste qu'au C3 (src-c3-cerf-gestes/renvoi.js). Elle tournoie au-dessus du Veilleur, derrière lui petite et sombre, devant lui plus grande, puis file.
    b = { C départ, mat, R, puce élément du sort, v vitesse de retombée } ; k = contre { t relâcher, hit, P tête } ---- */
 const FR={vol:.34,demi:3,rx:78,ry:30,h:206};
@@ -84,7 +84,7 @@ const boule=(c,t,k,X,av)=>{const b=k.boule;if(!b||t<k.t||t>=k.hit)return;const p
   for(let i=0;i<=8;i++){const z=boulePos(k,X,Math.max(k.t,t-i*.016));L.push(z)}const f=v=>{const m=v*8,i=Math.min(7,m|0);return[lp(L[i][0],L[i+1][0],m-i),lp(L[i][1],L[i+1][1],m-i)]};
   if(vit>120)LB.fx.ruban(c,v=>f(1-v)[0],v=>f(1-v)[1],0,1,(b.R/24)*p[2],t,av?RUBO:RUBV);
   /* des éléments arrachés à la boule, sur le chemin qu'elle vient de prendre */if(vit>160)for(let i=0;i<9;i++){const l=.03+.11*(i+H2(i,61))/9;if(x-l<0)continue;const z=boulePos(k,X,t-l);c.globalAlpha=g0*(1-l/.16)*(av?1:.6);b.puce(c,z[0]+(H2(i,62)-.5)*40,z[1]+(H2(i,63)-.5)*40,x*9+i,.34*(1-l*4)*p[2])}
-  c.globalAlpha=g0;VO.noyau(c,b.mat,p[0],p[1],r,{seed:3,time:t*3});if(av)LB.fx.lames(c,p[0],p[1],r*.8,r*1.75,9,t*5,3.4,OR3);else{c.save();c.globalAlpha=g0*.42;c.fillStyle=T('ombre',.05);c.beginPath();c.arc(p[0],p[1],r*1.04,0,TAU);c.fill();c.restore()}};
+  c.globalAlpha=g0;VO.noyau(c,b.mat,p[0],p[1],r,{seed:3,time:t*3});if(VO.NOY.feu[b.mat])VO.noyauDessus(c,b.mat,p[0],p[1],r,0,3);if(av)LB.fx.lames(c,p[0],p[1],r*.8,r*1.75,9,t*5,3.4,OR3);else{c.save();c.globalAlpha=g0*.42;c.fillStyle=T('ombre',.05);c.beginPath();c.arc(p[0],p[1],r*1.04,0,TAU);c.fill();c.restore()}};
 /* ---- la ronde, puis la boule ---- (Kevin, 23 déc., 17 h 50) ce qui tourne autour du Veilleur dit « tiens », la boule qui se remplit dit « relâche ».
    o = {e0 le boss lance, t0 la ronde se ferme (le tenir s'ouvre), tp tout est dans la boule, tr relâchée, C, R, mat, puce(c,x,y,angle,taille), src(i,X) départ, k taille, ry profondeur, sil couleur du sillage}.
    libre : pas de boule, un simple « tenir » ; à tr la ronde se défait et les éléments sont jetés au loin.
@@ -99,7 +99,7 @@ const ronde=o=>{const RX=o.rx||RD.rx,RY=o.ry||RD.ry;if(o.libre)o.C=[HX,HY];const
   if(z>0){const g=ez(z),r=o.R*.82*plein(t),b=q.i*2.4+t*5.2;x=lp(x,o.C[0]+Math.cos(b)*r,g);y=lp(y,o.C[1]+Math.sin(b)*r*.8,g);k=lp(k,.42*(o.kb||1),g);if(z>.55)av=Math.sin(b)>0;return{x,y,k,av,a,an:z<1?an+PI*0:b+PI/2,z,m:lp(m,1,g),u}}
   return{x,y,k,av,a,an,z:0,m,u}},
  plein=t=>.2+.8*ez(S01(t,TD+.12,o.tp-TD-.12));
- const el=(c,t,X,av)=>{const s=sort(X),e=Math.max(s?S01(t,s.t,s.d||1):0,X.p&&X.p.serre||0),ga=c.globalAlpha,g0=ga*(o.libre?1-S01(t,o.tr+.1,.35):1);for(const q of E){if(t<q.d)continue;const p=pt(q,t,X);if(p.av!==av)continue;if(e>0){if(!s||s.tombe||p.z<=0){p.x=lp(p.x,HX+6,e*e);p.y=lp(p.y,HY-74,e*e)}else{const a=q.i*2.4;p.x+=Math.cos(a)*90*e;p.y+=Math.sin(a)*60*e+50*e*e}}c.globalAlpha=(s&&!s.tombe?1-e:1)*g0*(p.z>=1?1:lp(.6,1,cl(p.m*1.4+.7)))*S01(t,q.d,.08);
+ const el=(c,t,X,av)=>{const s=sort(X),e=Math.max(s?S01(t,s.t,s.d||1):0,X.p&&X.p.serre||0),ga=c.globalAlpha,g0=ga*(o.libre?1-S01(t,o.tr+.1,.35):1);for(const q of E){if(t<q.d)continue;const p=pt(q,t,X);if(p.av!==av)continue;if(e>0){if(!s||s.tombe||p.z<=0){p.x=lp(p.x,HX+6,e*e);p.y=lp(p.y,HY-74,e*e)}else{const a=q.i*2.4;p.x+=Math.cos(a)*90*e;p.y+=Math.sin(a)*60*e+50*e*e}}c.globalAlpha=(s&&!s.tombe?1-e:1)*g0*(p.z>=1?1:lp(.6,1,cl(p.m*1.4+.7)))*S01(t,q.d,.08)*(p.z>=1&&o.mat==='flamme6'?1-S01(t,q.b+RD.trajet,.22):1);/* une flamme avalée se fond dans la boule de feu */if(c.globalAlpha<.02)continue;
    if(p.u>=1&&p.z<.3)LB.fx.virgule(c,CX,CY+(q.i%3-1)*13,RX,RY,p.a-.55,p.a-.06,(1.5+.9*p.m)*(1-p.z*3),o.sil||T('lum',.5,.6));
    o.puce(c,p.x,p.y,p.z>=1?p.an:p.an+(o.queue&&p.z<=0?PI:0),p.k)}c.globalAlpha=ga};
  const /* en jeu, la boule attend qu'on la lâche ; tenue trop longtemps ou lâchée trop tôt, elle retombe sur lui (p.chute) ; lâchée sans contre à suivre, elle se défait (p.lache) */sort=X=>{const p=X.p;return o.libre||!p||!p.jeu||p.contre?null:p.chute!=null?{t:p.chute,d:LB.TENIR_T.boule,tombe:1}/* elle touche quand le coup compte */:p.lache!=null?{t:p.lache,d:.35}:{t:1e9,d:0}},
