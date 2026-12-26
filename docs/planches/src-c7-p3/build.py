@@ -38,7 +38,7 @@ def script(p):
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
     u0=B['C']['umb']();js=un(js,u0,fils(u0))
     mart=rd('shared/js/39-marteler.js')
-    i=js.index("LB.lang.cur='fr';");js=js[:i]+('' if 'LB.marteler=' in js else mart+'\n')+js[i:]
+    i=js.index("LB.lang.cur='fr';");js=js[:i]+('' if 'LB.CHUTE_T=' in js else rd('shared/js/20-chute.js')+'\n')+('' if 'LB.marteler=' in js else mart+'\n')+js[i:]  # la chute commune du Veilleur, puis le marteler
     # les géants : seulement là où ils servent
     if p>1:js=un(js,"\nconst US={};const C7=","\n"+('' if '33-lointains.js' in G.SHARED else rd('shared/js/33-lointains.js')+'\n')+G.js(rd)+(COM/'geants.js').read_text(encoding='utf-8')+'\n'+(COM/'fantomes.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
     js=un(js,"\nconst US={};const C7=","\n"+finale()+(COM/'notre.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
