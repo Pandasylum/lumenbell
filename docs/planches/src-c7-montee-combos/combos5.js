@@ -16,7 +16,7 @@ const dalle5={k:'taper',lourd:16,h:84,plus:.4,chocs:[[-.62,.9]],geste:a=>[[a.t-1
 const coupBarre=(t,dx,av)=>[[t-(av||.78),{...G5P.arme}],[t-.24,{rot:.16,gx:136,gy:-348,ba:2.15,dX:dx*.15}],[t-.08,{rot:-.04,ec:20,gx:40,gy:-392,ba:.5,n1:116,n2:122,tr:-.08,by:-26,br:-.5,bx:-14,fx:-120,fy:-200,dX:dx*.7},'vif'],[t,{...G5P.frappe,dX:dx,rot:-.28,dy:28,gy:-162,ba:-1.74}],/* la garde l'arrête, la barre rebondit */[t+.1,{gy:-184,ba:-1.5,rot:-.22}],[t+.36,{rot:-.14,gy:-210,ba:-1.2,dy:22}],[t+.85,{...G5.base}]];
 const FER5={ton:'gravat',z:1.12,ne:20};
 /* ce qui tourne autour de nous : gravats et cendre */
-const RONDE5={ton:'gravat',N:44,R:42,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(230,220,208,.45)',S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.1,/* dans la boule, les gravats tournent, les plus gros devant */boule:(c,x,y,r,s)=>{for(let i=0;i<13;i++){const A=i*2.4+s*(5+2*HZ(i,36)),q=r*(.35+.75*HZ(i,37)),z=Math.sin(A);(i%2?pierre5:(c,x,y,r,a,i)=>flocon5(c,i,x,y,a,r/4))(c,x+Math.cos(A)*q,y+z*q*.55+(HZ(i,38)-.5)*r*.5,r*(.13+.15*HZ(i,39))*(1+.25*z),A,i)}},puce:(c,i,x,y,z,s)=>i%3?flocon5(c,i,x,y,s*2,z*1.25):pierre5(c,x,y,(6+7*HZ(i,33))*z,s*2.4+i,i)};
+const RONDE5={ton:'gravat',gros:2.4,N:44,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(230,220,208,.45)',S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.1,/* dans la boule, les gravats tournent */puce:(c,i,x,y,z,s)=>i%3?flocon5(c,i,x,y,s*2,z*1.25):pierre5(c,x,y,(6+7*HZ(i,33))*z,s*2.4+i,i)};
 /* il lève, sa main tremble, il se retient */
 const retient=t=>[[t-1.15,{...G5.base}],[t-.72,{...G5P.arme}],[t-.5,{rot:.16,gx:136,gy:-348,ba:2.15,eff:1}],[t-.2,{eff:2.6,fx:-168,fy:-246,rot:.13}],[t-.02,{eff:2.2,oeil:.5,rot:.1}],/* rien ne part : le bras retombe, la barre redescend */[t+.34,{...G5.base,rot:-.07,dy:16,oeil:.3,tr:-.14}],[t+.7,{...G5.base}]];
 /* le souffle de pierre et de cendre. gros : des moellons roulent dedans */
@@ -24,9 +24,11 @@ const puce5=gros=>(c,i,x,y,a,u,s)=>{if(i%3===0||gros&&i%2)pierre5(c,x,y,(gros?10
 const MONTRE=(x,h,p)=>({x,h,p});
 /* A. le mur derrière lui : la barre y cogne, les pierres sautent, la poussière nous arrive */
 const MUR5=q=>ecr(q,[150,-250]);
+/* la nappe de pierre : elle vient de derrière lui. Tant que le dôme tient, elle passe autour de lui, derrière le fantôme ; sans dôme, elle est devant, sur le Veilleur. Les gravats restent sur les dalles */
+const pierreN=f=>{const O=q=>({...f(q),nappe:{genre:'pierre',ep:200,bouche:100,taille:8,reste:110,pose:(c,i,g,r)=>LB.matiere.eclat(c,F6.R(i%3?'gravat':'cendre'),i%8,0,0,r,g*.05)}});return{fond:(c,s,a,q)=>{if(MC.kd(a,s)>=.5)EF.souffle(c,s,a,q,O(q))},dev:(c,s,a,q)=>{if(MC.kd(a,s)<.5)EF.souffle(c,s,a,q,O(q))},trac:(c,s,a,q)=>EF.sol(c,s,a,q,O(q))}};
 const mur5={k:'tenir',ca:-.5,plus:.2,chocs:[[-.62,1.3]],geste:a=>[[a.f-1.35,{...G5.base}],[a.f-.98,{rot:-.14,gx:-20,gy:-300,ba:-.5,n1:112,n2:112,dy:16,oeil:1}],/* il frappe derrière lui, sans regarder */[a.f-.62,{rot:.22,dy:10,gx:140,gy:-300,ba:1.72,pg:150,n1:116,n2:116,by:-12,br:-.3,tr:.12,tx:4},'vif'],[a.f-.5,{ba:1.6,gx:128}],[a.f-.3,{rot:-.2,dy:32,gx:60,gy:-230,ba:.9,pg:90,tr:-.2,ty:12,fx:-150,fy:-240,fa:-.4}],/* il courbe le dos, tout passe sur lui */[a.f1-.4,{rot:-.23,dy:35}],[a.f1+.2,{...G5.base}]],
  derr:(c,s,a,q)=>{const u=s-a.f+.62;if(u>0&&u<3){const M=MUR5(q);eclatsP(c,M[0],M[1],u,16,300,2.6,2.4,57,ZV,13);CN.poudre(c,M[0]-20,ZV,u-.5,-1,1.5,7)}},
- dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'cendre',v:.92,S:()=>MUR5(q),ep:176,n:96,puce:puce5(0)})};
+ ...pierreN(q=>({ton:'cendre',v:.92,S:()=>MUR5(q),ep:176,n:40,puce:puce5(0)}))};
 const relache=(o,geste,plus)=>({k:'relâcher',plus:plus||0,geste:(a,m)=>[...geste(a),[a.vh-.4,{rot:-.1,dy:14}],[a.vh-.1,{rot:.02,tr:-.1}],...(m.rv&&a.g.rate?[[a.vh+.2,{...G5.base}]]:G5.encaisse(a.vh)),[a.vh+.7,{...G5.base}]],derr:(c,s,a,q)=>EF.ronde(c,s,a,o,0),dev:(c,s,a,q)=>EF.vortex(c,s,a,q,o)});
 /* il broie une dalle dans son poing : les gravats tombent, roulent et nous entourent */
 const broie5=relache({...RONDE5,S:(i,s)=>{const M=broie5.M||[560,220];return[M[0]-20+44*(HZ(i,31)-.5),M[1]+30*HZ(i,32)]},saute:.5},a=>[[a.nb-.85,{...G5P.sol,oeil:1}],[a.nb-.6,{...G5P.sol,rot:-.38,dl:.01}],[a.nb-.56,{dl:1}],[a.nb-.2,{...G5P.tend,dl:1}],[a.nb-.02,{eff:1.4,ff:1,dl:.9}],[a.nb+.14,{dl:0,ff:1.1,rot:.04},'vif'],[a.nb+.5,{eff:0,rot:-.04}]],.35);
@@ -35,7 +37,7 @@ const broie5=relache({...RONDE5,S:(i,s)=>{const M=broie5.M||[560,220];return[M[0
 const VOUTE=()=>[HX+470,-70];
 const voute5={k:'tenir',ca:-.95,plus:.25,chocs:[[-.7,1.1]],geste:a=>[[a.f-1.4,{...G5.base}],[a.f-1.02,{...G5P.haut,gy:-370,dy:26,ba:.35}],/* la barre cogne la voûte */[a.f-.7,{...G5P.haut,gy:-456,dy:-6,ba:.16,rot:.02,pg:150},'vif'],[a.f-.55,{gy:-430,dy:6}],[a.f-.25,{...G5.base,deux:0,rot:-.18,dy:30,tr:-.24,ty:14,gx:50,gy:-190,ba:.9}],[a.f1-.4,{rot:-.2,dy:33}],[a.f1+.1,{rot:-.12,dy:24}]],
  derr:(c,s,a,q)=>{const u=s-a.f+.7;if(u>0&&u<2.4){const B=ecr(q,q.R.I.bout);eclatsP(c,560,30,u,10,130,1.57,2.4,59,ZV,9);for(let i=0;i<26;i++){const v=u-.05-.5*HZ(i,61);if(v>0&&v<1.1)flocon5(c,i,470+220*HZ(i,62)-20*v,-10+380*v*v,v*6,1.2)}}},
- dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'cendre',v:.92,S:VOUTE,ep:150,n:96,puce:(g,i,x,y,t,u,z)=>i%7?flocon5(g,i,x,y,t+z*4,1.5):pierre5(g,x,y,6+6*HZ(i,24),i+z*4,i)})};
+ ...pierreN(q=>({ton:'cendre',v:.92,S:VOUTE,ep:150,n:40,puce:(g,i,x,y,t,u,z)=>i%7?flocon5(g,i,x,y,t+z*4,1.5):pierre5(g,x,y,6+6*HZ(i,24),i+z*4,i)}))};
 /* le coup de barre qui remonte, sorti de la cendre */
 const remonte=(t,dx)=>[[t-.72,{...G5P.levier,rot:-.34,oeil:1,dX:dx*.2}],[t-.3,{...G5P.levier,rot:-.38,gx:-20,ba:-2.35,dy:42,dX:dx*.35}],[t,{...G5P.leve,rot:-.16,gx:-86,gy:-184,ba:-1.62,dX:dx},'vif'],[t+.1,{ba:-1.72,rot:-.2}],[t+.4,{ba:-1.6,rot:-.12}],[t+.9,{...G5.base}]];
 /* la cendre tombée se lève au pied de sa barre */
@@ -43,7 +45,7 @@ const cendre5=relache(RONDE5,a=>[[a.nb-.5,{rot:.06,gx:60,gy:-260,ba:.1,pg:200,oe
 /* C. l'éboulis : il cogne le sol, tout le mur roule */
 const eboulis5={k:'tenir',ca:-.3,plus:.3,chocs:[[-.8,1.4],[-.3,.8]],geste:a=>[[a.f-1.6,{...G5.base}],[a.f-1.15,{...G5P.poingA}],[a.f-.8,{...G5P.sol,dy:40,fy:-96},'vif'],[a.f-.55,{rot:-.4,dy:43}],[a.f1-.5,{rot:-.38,dy:42}],[a.f1+.1,{...G5.base}]],
  derr:(c,s,a,q)=>{const u=s-a.f+.8;if(u>0&&u<3){const M=ecr(q,q.R.I.main);if(u<.05||!a.M5)a.M5=[M[0],ZV];eclatsP(c,a.M5[0],a.M5[1]-6,u,10,220,-1.57,2.2,63,ZV+2,9);CN.poudre(c,a.M5[0],ZV+2,u,0,1.5,9)}},
- dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'cendre',v:.92,S:()=>ecr(q,[170,-120]),ep:150,n:84,puce:puce5(1)})};
+ ...pierreN(q=>({ton:'cendre',v:.92,S:()=>ecr(q,[170,-120]),ep:150,n:40,puce:puce5(1)}))};
 /* le saut est celui de tout le jeu (78) : c'est le tambour qui est réglé pour passer dessous, bas, long et lancé */
 /* le tambour de colonne : l'éboulis l'a arraché au mur ; même pierre et mêmes cannelures que les colonnes de la salle, vu de trois quarts, les arêtes mangées. Il roule, on saute. a : son tour */
 const CAN5=18,BO5=i=>{const m=((i%36)+36)%36;return 1-.045*HZ(m,91)-(m===4||m===5?.13:0)-(m===19?.1:0)-(m===27||m===28||m===29?.09:0)};

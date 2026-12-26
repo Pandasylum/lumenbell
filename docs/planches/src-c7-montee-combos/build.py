@@ -105,7 +105,7 @@ if N==2:
     js=un(js,"const ancien=(g,P,t,u)=>{","const ancien=(g,P,t,u)=>{if(P.combo)return G2.dessine(g,P,t);")
 if N in(2,4):
     # la vraie vague du Chapitre II : l'Ancien la lâche, le Scribe la recopie à l'encre (vague2.js)
-    a=CH('ch2-silent-bells','36-ancien-sorts.js');v=a.index('function vague(');v=a.index('\n  c.restore()}',v)+len('\n  c.restore()}')
+    a=CH('ch2-silent-bells','36-ancien-sorts.js');v=a.index('function vague(');v=a.index('\n',v)
     b=CH('ch2-silent-bells','49-sur-dome.js');d=CH('ch2-silent-bells','38-spells.js')
     PIECES="const A2=(()=>{const GY=424,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k;"+a[a.index('const PI='):v]+bout(a,'const GLA=','\nfunction toll')+'\nconst ANCIEN=BOSS.ch2.ANCIEN;'+bout(a,'const NU=','\nconst HUL=')+";return{vague,onde,son,gerbe,ecailles,goutte,croissant,trait,GLA,ROU}})();\n"
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"
@@ -164,8 +164,6 @@ if N==6:
     PIECES+=F6N
 JEU=F6
 i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
-# le Dragon range ses écailles en deux rangs autour du dôme
-if N==6:js=un(js,"const place=(i,s,a,o)=>{","const place=(i,s,a,o)=>{if(o.place)return o.place(i,s,a,o);")
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(...SO7[SALLE].map((_,v)=>planCombo(SALLE,v)))}"+js[j:]
 import base64

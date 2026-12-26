@@ -6,13 +6,14 @@ const PL2=118,planche2=(c,s,a,m)=>{const W=m.L[a.i-1],T=a.t,t0=T-.8,P=[PG[0]+14,
  else{/* la garde la casse en deux : chaque moitié tombe et reste un instant */for(const d of [-1,1]){const v=Math.min(u,.62),x=P[0]+d*24+(d>0?210:40)*v,y=Math.min(ZV-5,P[1]-(d>0?190:130)*v+720*v*v);c.save();c.globalAlpha*=1-w(u,1,1.5);B2.planche(c,x,y,-6.2+d*3.2*v+(v>=.62?.1:0),PL2*.5);c.restore()}eclatsP(c,P[0],P[1],u,12,250,-.6,2.4,71,ZV,5,['#514941','#9c8468','#262423']);return}
  c.save();if(s>t0&&u<0)for(let i=0;i<8;i++){const q=po(s-.02*i-.02);goutte(c,i,q[0]+8*Math.sin(i*3),q[1]+10*Math.cos(i*5),2.6)}B2.planche(c,p[0],p[1],r,PL2);c.restore()};
 /* l'eau restée sur les dalles se lève et tourne */
-const RONDE2={...EAU2,N:46,S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.2,R:42,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(170,236,228,.5)',puce:(c,i,x,y,z,s)=>{c.save();c.translate(x,y);c.scale(3.6*z,3.6*z);goutte(c,i,0,0,(z>.95?Math.PI:0)+.4*Math.sin(s*4+i));c.restore()}};
+const RONDE2={...EAU2,N:46,S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.2,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(170,236,228,.5)',puce:(c,i,x,y,z,s)=>{c.save();c.translate(x,y);c.scale(3.6*z,3.6*z);goutte(c,i,0,0,(z>.95?Math.PI:0)+.4*Math.sin(s*4+i));c.restore()}};
 /* l'anneau du glas : l'onde de la cloche du Chapitre II, droit sur nous. z sa taille */
 const glas2=(c,s,a,q,z)=>{const T0=.85,t0=a.t-T0,u=s-t0;if(u<0||s>a.t+.45)return;const H=ecr(q,q.R.I.bouche),I=[PG[0]+6,PG[1]],an=Math.atan2(I[1]-H[1],I[0]-H[0]),hq=w(u,0,.45);if(hq<1)A2.onde(c,H[0],H[1],(30+90*hq)*z,(26+78*hq)*z,12*(1-hq)*z,A2.GLA,3,5);
  const k=a.g.rate?u/T0:Math.min(1,u/T0),x=lp(H[0],I[0],Math.pow(k,1.3)),y=lp(H[1],I[1],Math.pow(k,1.3)),f=1-w(s,a.t+(a.g.rate?.12:0),a.t+(a.g.rate?.4:.28)),vib=1.8*Math.sin(s*46),rx=(24+30*k)*z,ry=(30+52*k)*z;for(let i=4;i>=0;i--){const b=(19+4*k)*i*z,e=(10+5*k)*(1-i*.17)*f*z;if(k*1.5<i*.16)continue;A2.son(c,x-Math.cos(an)*(b+rx)+(i%2?vib:-vib),y-Math.sin(an)*(b+rx),rx*(1-i*.08),ry*(1-i*.12),1.12,e,A2.GLA,an)}
  if(u>T0&&!a.g.rate)A2.onde(c,I[0]+6,I[1],30+100*w(s,a.t,a.t+.4),36+90*w(s,a.t,a.t+.4),11*z*(1-w(s,a.t,a.t+.4)),A2.GLA,7,5)};
-/* son souffle : le nuage de rouille du Chapitre II, craché en pleine face */
-const nue2=(c,i,x,y,a,u,s)=>{if(i%3){const z=2+4*HZ(i,21);c.fillStyle=A2.ROU[1+i%3];c.save();c.translate(x,y);c.rotate(a+u*9+i);c.beginPath();c.moveTo(-z,-z*.4);c.lineTo(z*.2,-z*.8);c.lineTo(z,z*.1);c.lineTo(0,z*.6);c.fill();c.restore();return}const R=(26+30*HZ(i,22))*(.6+1.1*u);c.save();c.globalAlpha*=.5;c.translate(x,y);c.rotate(i+s*(i%2?2:-2));c.scale(1,.7);c.drawImage(bouffeeE(RT[i%2],i%4),-R,-R,2*R,2*R);c.restore()};
+/* son souffle, craché en pleine face */
+/* la nappe de rouille : écailles et poudre serrées ; ce qui tombe reste sur les dalles en plaques */
+const ROUILLE2=q=>({ton:'rouille',S:()=>ecr(q,q.R.I.bouche),ep:126,nappe:{genre:'rouille',bouche:44,taille:7,reste:110,pose:(c,i,g,r)=>LB.matiere.eclat(c,'rouille',i%8,0,0,r,g*.045)}});
 /* une chaîne tombe de la voûte (Difficile) */
 const tombe2=(c,s,a)=>{const t0=a.t-.55,u=w(s,t0,a.t),ra=a.g.rate,X=PG[0]-18;if(s<a.t-1||s>a.t+1.3)return;/* des grains de rouille l'annoncent */for(let i=0;i<12;i++){const v=(s-a.t+1-.4*HZ(i,1))/.6;if(v>0&&v<1){c.fillStyle='rgba(200,138,92,.8)';c.fillRect(X-30+60*HZ(i,2),-70+520*v*v,2.4,3+6*v)}}if(s<t0)return;const Y=ra&&s>a.t?ZV-14:lp(-160,ZV-150,u*u),v=s-a.t,reb=v>0&&!ra?34*Math.exp(-v*5)*Math.abs(Math.sin(v*11)):0,al=1-w(v,.7,1.2),L=[];const xb=X+(v>0?60*sm(w(v,0,.5)):0);for(let i=0;i<4;i++)L.push([lp(X,xb,i/3)+(v>0?14*Math.sin(i*2+v*14)*Math.exp(-v*3):0),lp(-110,Y-reb,i/3)]);c.save();c.globalAlpha*=al;avecFer(ROUILLE,()=>K6.chaine(c,L,11,Math.max(4,Math.round((Y+110)/18)),.45));crochet(c,[xb,Y-reb],Math.PI/2,1.25,ROUILLE);c.restore();if(v>0)eclatsP(c,X,Y,v,9,200,-1.2,2.8,81,ZV,4,ROUILLE.slice(1,5))};
 const G2P=G2.PO;
@@ -34,7 +35,7 @@ SO7[1]=[MC.combo({lab:'La lame de fond',geant:G2,actes:[
 MC.combo({lab:'Le glas',geant:G2,fant0:FANT2,actes:[
  {k:'taper',h:86,plus:.35,muet:1,chocs:[[-.85,.6]],geste:a=>sonne2(a.t-.85,1),fant:a=>leve2(a.t-.85),derr:(c,s,a,q)=>glas2(c,s,a,q,1)},
  {k:'tenir',ca:-.5,geste:a=>[[a.f-1.2,{...G2.base,ar:.5}],/* il se remplit, la tête en arrière, puis crache */[a.f-.62,{lean:.2,te:.42,ps:.12,bb:-4,ro:0,ar:1,fl:.8,vi:.3}],[a.f-.4,{lean:-.2,te:-.12,ps:-.14,bb:14,ro:.7,vi:.7},'vif'],[a.f1-.55,{lean:-.18,vi:.6}],[a.f1-.15,{ro:0,vi:0,lean:-.05,te:-.1}],[a.f1+.3,{...G2.base}]],
-  dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'rouille',S:()=>ecr(q,q.R.I.bouche),ep:126,n:54,puce:nue2})},
+  trac:(c,s,a,q)=>EF.sol(c,s,a,q,ROUILLE2(q)),dev:(c,s,a,q)=>EF.souffle(c,s,a,q,ROUILLE2(q))},
  {k:'feinte',d0:1,plus:.35,/* la cloche balance, le battant ne la touche pas : aucun anneau */geste:a=>[[a.t-1,{...G2.base}],[a.t-.72,{gl:.34,ar:.5,lean:.04}],[a.t-.4,{gl:-.3,bat:.0}],[a.t-.05,{gl:.2}],[a.t+.25,{gl:-.1,ar:.2}],[a.t+.5,{gl:0,ar:0}]]},
  {k:'taper',h:88,pf:1,plus:.25,muet:1,chocs:[[-.85,1.2],[0,.6]],geste:a=>sonne2(a.t-.85,1.6),fant:a=>dresse2(a.t-.85),derr:(c,s,a,q)=>glas2(c,s,a,q,1.7)},DIFF2]})];
 /* il sonne : la tête part en arrière, revient, le battant cogne */

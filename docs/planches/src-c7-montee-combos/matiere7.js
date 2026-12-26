@@ -15,4 +15,4 @@ const masse=(c,B,n,v,a)=>M.masse(c,R(n),B,v,a),grainsM=(c,n,P,v,a)=>M.grains(c,R
 /* seul le feu a des langues */const flammeJ=(c,x,y,a,l,s,t)=>{if(feu())M.langue(c,x,y,a,l,s,t,'feu',1)},foyer6=(c,x,y,w,h,t,s,l)=>{if(feu())M.foyer(c,x,y,w,h,t,s,l)};
 /* une explosion de rayon r ; an : son sens */const boom=(c,p,u,r,sd,o)=>M.boom(c,p[0],p[1],u,r,{ton:R('feu'),nuit:feu()?'suie':R('feu'),dur:.9,seed:sd,...o});
 /* un coup : le même qu'aux six autres chapitres (LB.contre.coup), aux éclats ec de ce qui frappe */const choc6=(c,p,u,k,n,sd,o)=>{o=o||{};M.boom(c,p[0],p[1],u,116*k,{ton:'or',bord:feu()?'feu':R('feu'),nuit:feu()?'rouille':R('feu'),an:o.an==null?null:o.an,dur:.54,seed:3+(sd||0),ec:o.ec&&R(o.ec),ne:o.ne||Math.round(12*k),sol:o.sol,sansF:k<.8})};
-return{ton,halo,vif,sombre,feu,R,T,H2,masse,grainsM,bandeC,flammeJ,foyer6,boom,choc6}})();
+return{TONS,nom:()=>TN,ton,halo,vif,sombre,feu,R,T,H2,masse,grainsM,bandeC,flammeJ,foyer6,boom,choc6}})();

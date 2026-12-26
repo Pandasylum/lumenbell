@@ -79,11 +79,10 @@ const retombe=(T,dX,f)=>[[T-.3,{...BS6,...G6.HAUT,dX,dx:60}],[T-.28,{alt:560,hy:
 const place6=(i,s,a,o)=>{const N=o.N,haut=i%2,n=N/2,tb=a.nb,j=(i-haut)/2,th=j/n*TAU6+haut*.3+(H2_(i,52)-.5)*.16+(s-tb)*(haut?4.5:5.1),ser=sm(w(s,tb+.35,a.plein)),
   Rx=(haut?RD*.86:RD+12)+66*(1-ser)+7*H2_(i,53),z=Math.sin(th),X=HX+Math.cos(th)*Rx,Y=haut?ZV-122+8*Math.sin(th*2+i)+z*Rx*.17:ZV-16+z*Rx*.13,em=sm(w(s,tb+.16*H2_(i,54),tb+.5+.16*H2_(i,54))),P=o.S(i,s);return[lp(P[0],X,em),lp(P[1],Y,em)-46*Math.sin(Math.PI*em)*H2_(i,59),z,em]};
 const TAU6=Math.PI*2,H2_=(i,k)=>F6.H2(i,k);
-const RONDE6={ton:'vent',N:52,R:62,place:place6,sillage:'rgba(196,160,255,.6)',
+const RONDE6={ton:'vent',N:52,place:place6,sillage:'rgba(196,160,255,.6)',
  puce:(c,i,x,y,z,s)=>{const bas=!(i%2),av=y>ZV-14;/* chaque écaille traîne son filet ; celles du bas arrachent des étincelles à la dalle */
   if(bas&&av)for(let j=0;j<4;j++){const v=(s*3.4+HZ(i*5+j,45))%1,X=x+(14+46*v)*(1-.5*HZ(j,i)),Y=y+7-(10+16*HZ(i+j,46))*Math.sin(Math.PI*v);c.save();c.globalAlpha*=1-v;c.fillStyle=j%2?'#fff4ff':'#c89cff';c.beginPath();c.ellipse(X,Y,5*(1-v)+1,1.3,-.3+.6*v,0,7);c.fill();c.restore()}
   J6.PUCE_O(c,x,y,Math.sin(s*3+i)*.5+(bas?-.2:.3)+i,(.4+.24*HZ(i,7))*z)},
- boule:(c,x,y,r,s)=>{const n=Math.round(5+r*.24);c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r*1.1,'236,220,255',.7);c.restore();for(let i=0;i<n;i++){const A=i*2.4+s*(i%2?3.4:4.6),d=r*(.45+.65*HZ(i,8));J6.PUCE_O(c,x+Math.cos(A)*d,y+Math.sin(A)*d,A*2,(.2+.24*HZ(i,9))*(.35+.65*r/62))}},
  gerbe:(c,p,u)=>LB.matiere.eclats(c,p[0],p[1],u,18,330,77,{n:K6.R.obs,sol:ZV,s:1.1,vie:1.3})};
 /* elles se détachent de son dos ; la boule vise sa tête, là où elle est quand elle l'atteint */
 const ronde6=(a,q)=>{const m=q.m,D=G6.a(m,a.nb+.1,'dos');const o={...RONDE6,S:i=>D[i%D.length],H:()=>G6.a(m,a.vh,'oeil')};
