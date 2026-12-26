@@ -591,10 +591,14 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : dans les grands contres, ce sont de vrais morceaux du rempart qui volent ; à la fin, l'anneau de fer est rouillé et sa gravure se lit mieux.
 - 26 déc. 2026 · Chapitre II : plus de bande au bord de l'écran quand ça tremble.
 - 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
+- 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la tour gelée de la première image a sa vraie pierre et son village ; à la fin du VI, la tour au loin et les cyprès ont du volume.
+- 26 déc. 2026 · Chapitre IV : la tour de la dernière image est la vraie tour du chapitre suivant. Chapitres V et VI (tours encore fermées) : la neige glisse vraiment des toits, la cendre vole en voiles, et la fin du VI s'ouvre sur une vraie mer de nuages.
 - 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
+- 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la cendre lancée est une vraie poudre qui retombe, les flocons ne se ressemblent plus. Chapitre IV : de vrais pas dans la neige à la fin.
 - 26 déc. 2026 · Tout le jeu : l'anglais a été relu et réécrit en mots simples, des cinématiques aux hauts faits.
 - 26 déc. 2026 · Le Veilleur prend son élan, saute genoux ramassés et amortit sa chute, dans tous les chapitres où il saute.
 - 26 déc. 2026 · Tutoriel : dans la cour d'entraînement, une petite fille assise sur le rempart rit quand tu rates et applaudit quand tu réussis ; le chaton vient la voir. Les couleurs de la cour sont plus douces.
 - 26 déc. 2026 · Partout : les symboles des tabards, des bannières et des étoles sont tissés dans l'étoffe, ils plient et s'assombrissent avec elle. Les bannières de la crypte du Chapitre V bougent un peu.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : les vagues de cendre glissent sur le dôme, et quand il cède trop tôt, tout retombe sur le Veilleur.
 - 26 déc. 2026 · Partout, suite : la cloche des bannières du beffroi, l'ancre des tentures de la salle des reflets et l'emblème du Désenchaîné sont tissés à leur tour.
 - 26 déc. 2026 · Hauts faits : douze cloches pour le Chapitre V et douze pour le Chapitre VI (visibles à l'ouverture de leur tour), et trois de plus dans Compétences, dont une pour qui réussit les neuf gestes.

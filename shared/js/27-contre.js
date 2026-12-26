@@ -87,7 +87,7 @@ LB.contre=(()=>{
   /* ---- 5. le coup porté : la lumière entre dans le corps (éclair serré), éclate, une onde passe, la matière du boss vole et retombe. d secondes, p point, k taille, an direction du coup, M tons de la matière */
   const MAT=['#7c4c58','#3f2440','#ff9a35'];
   function coup(c,d,p,k,seed,an,sol,M){if(d<0||d>1.1)return;k=k||1;M=M||MAT;an=an||0;const x=p[0],y=p[1],A=c.globalAlpha,ca=Math.cos(an),sa=Math.sin(an);
-    if(d<.5){const q=d/.5;c.globalAlpha=A*(1-q);for(let i=0;i<8;i++){const a=i*TAU/8+HZ(i,seed),r=(16+70*eo(q))*k*(.6+.6*HZ(i,seed+1)),z=(13+15*HZ(i,seed+2))*k*(1-q*.4);c.fillStyle=i%2?'#5a3350':'#7a4658';c.beginPath();c.ellipse(x+Math.cos(a)*r,y+Math.sin(a)*r*.75-24*q,z,z*.8,0,0,TAU);c.fill()}c.globalAlpha=A}
+    if(d<.5){const q=d/.5,PO=[M[1],M[0],M[0]];/* sa poussière, aux tons de sa matière */c.globalAlpha=A*(1-q);for(let i=0;i<8;i++){const a=i*TAU/8+HZ(i,seed),r=(16+70*eo(q))*k*(.6+.6*HZ(i,seed+1)),z=(13+15*HZ(i,seed+2))*k*(1-q*.4);c.drawImage(LB.grands.bouffee(PO,i%4),x+Math.cos(a)*r-1.7*z,y+Math.sin(a)*r*.75-24*q-1.4*z,3.4*z,2.8*z)}c.globalAlpha=A}
     if(d<.34){const q=d/.34,g=.55+.45*eo(d/.06),f=1-Math.pow(q,1.6);FX.etoile(c,x+ca*14*q,y+sa*14*q,128*k*g*f,10,an+.12+seed,'#ee8a2c',.46);FX.etoile(c,x+ca*14*q,y+sa*14*q,104*k*g*f,10,an+.16+seed,'#ffd06a',.46);FX.etoile(c,x,y,66*k*g*(1-q),9,an+.6+seed,'#fff3bf',.5);FX.etoile(c,x,y,34*k*(1-q),7,.1,'#ffffff',.6)}
     /* la lame de lumière traverse : longue, dans le sens du coup */
     if(d<.2){const q=d/.2,l=(120+170*eo(q))*k,e=17*k*(1-q);for(let j=0;j<2;j++){const u=j?.5:1;poly(c,[x-ca*l*.55*u,y-sa*l*.55*u,x-sa*e*u,y+ca*e*u,x+ca*l*u,y+sa*l*u,x+sa*e*u,y-ca*e*u],j?'#ffffff':'#ffe08a')}}
