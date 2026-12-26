@@ -17,7 +17,7 @@ function dessine(c,t){const P=V.P,K=BOSS.ch1.COLOSSE,b=Math.sin(t*1.3),tx=P.tr*1
  const S=K.os(p),nr=S.A(70+p.dN/p.el,-215),fr=S.A(-70+p.dF/p.el,-215),a=P.ma*DG,D=[Math.cos(a),Math.sin(a)];let m=borne([P.mx,P.my],nr,130),B0=[m[0]-D[0]*34,m[1]-D[1]*34];const q=borne(B0,fr,130),u=1-P.lh;m=[m[0]+(q[0]-B0[0])*u,m[1]+(q[1]-B0[1])*u];B0=[m[0]-D[0]*34,m[1]-D[1]*34];const H=mi(B0,borne([P.Hx,P.Hy],fr,146),sm(P.lh));
  p.bt=[H[0]-6,H[1]+10];Object.assign(p,{ham:{x:m[0]+D[0]*P.mg,y:m[1]+D[1]*P.mg,a},hamDer:P.lh>.5?1:0,hamAv:P.lh<.5&&P.ma<-66,main:m,N:m,ng:1,H,hg:P.lh>.4?0:1,ns:-1,hs:-1});
  const Z=K.vif(c,p),e=P.emb,det=[[S.coeur[0],S.coeur[1],46+30*e,'255,140,60',1]];if(e>.02)for(const [x,y,r] of [[10,-120,130],[-50,-250,120],[70,-220,120],[-70,-40,90],[80,-40,90]]){const z=S.A(x,y);det.push([z[0],z[1],r,'255,120,50',.4*e,.25])}if(P.br>.02)det.push([p.ham.x,p.ham.y,58,'255,140,60',P.br]);
- return{det,pointe:[p.ham.x,p.ham.y],coeur:S.tete,ham:[p.ham.x,p.ham.y,a],loin:Z.loin,foyer:S.A(-20,-172),gueule:Z.gueule,tete:S.T(-52,-244),ang:S.ang}}
+ return{det,pointe:[p.ham.x,p.ham.y],coeur:S.tete,ham:[p.ham.x,p.ham.y,a],loin:Z.loin,foyer:S.A(-14,-152),A:S.A,gueule:Z.gueule,tete:S.T(-52,-244),ang:S.ang}}
 /* la boule de sa ceinture, vraie image du Chapitre I */
 const boulet=(c,x,y,a,z)=>{c.save();c.translate(x,y);BOSS.ch1.COLOSSE.outils().boulet(c,a,z);c.restore()};
 const V={P:null,corps,bord,R0,PO7,pose,dessine,boulet};return V})();

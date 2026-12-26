@@ -1,6 +1,6 @@
 """Les six géants du jeu, tirés du dépôt sans les recopier : chaque chapitre est enfermé dans sa fonction, avec un faux document (aucun bouton, aucun son), et ne rend que son dessin.
 js(rd) rend le texte JavaScript de l'objet BOSS = {ch1 à ch6} ; les géants des C5 et C6, pas encore codés, viennent de leurs planches validées."""
-SHARED=['00-lb.js','04-store.js','05-access.js','08-lang.js','09-mem.js','14-quality.js','16-hero.js','18-boss-diff.js','19-phases.js','19-tisse.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','25-scene.js','26-foudre.js','27-impact.js','27-grands-contres.js','27-contre.js','28-esprit.js','28-elements.js','29-parfait.js','29-tenir.js','32-ailes.js','33-volume.js','33-bati.js','39-flot.js','39-vortex.js']
+SHARED=['00-lb.js','04-store.js','05-access.js','08-lang.js','09-mem.js','14-quality.js','16-hero.js','18-boss-diff.js','19-phases.js','19-tisse.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','25-scene.js','26-foudre.js','27-impact.js','27-grands-contres.js','27-contre.js','28-esprit.js','28-elements.js','29-parfait.js','29-tenir.js','32-ailes.js','33-volume.js','33-lointains.js','33-bati.js','39-flot.js','39-vortex.js']
 FAUX="""
 /* faux document des chapitres : rien ne s'affiche, rien ne sonne ; seules les toiles sont vraies */
 const NUL=(()=>{const f=function(){};const p=new Proxy(f,{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:k==='length'?0:p,set:()=>true,apply:()=>p,construct:()=>p,has:()=>true});return p})();

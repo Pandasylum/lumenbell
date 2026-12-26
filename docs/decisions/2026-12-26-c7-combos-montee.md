@@ -28,3 +28,7 @@
 - « Jamais deux tenirs dans un combo » (proposé au C5) : tenir et relâcher peuvent se suivre, espacés.
 - « Aucun vortex contre l'Ancien » : il en a un ici, d'eau.
 - Percer (C5, C6) et marteler (C6) entrent dans la montée ; la mécanique du Difficile y joue dans un combo de rage.
+
+## Le dessin des effets (Kevin, 26 déc., 14 h 01 et 14 h 03)
+- « la chaine pas dans la DA, l'ouverture du torse, pas dans la DA, l'explosion, pas dans la DA » : on part toujours des pièces du jeu, jamais d'une chaîne, d'un feu ou d'une explosion redessinés pour l'occasion.
+- « comme les nouvelles explosion du C5/C6, mais faut que tout les effets soit pareil partout x) Et que ça reste fluide comme ça mais dans la DA » : une seule famille d'effets, celle des explosions neuves des Chapitres V et VI.
