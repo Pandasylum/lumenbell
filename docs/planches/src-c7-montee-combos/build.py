@@ -80,6 +80,20 @@ if N==2:
     PIECES="const A2=(()=>{const GY=424,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k;"+a[a.index('const PI='):v]+bout(a,'const GLA=','\nfunction toll')+'\nconst ANCIEN=BOSS.ch2.ANCIEN;'+bout(a,'const NU=','\nconst HUL=')+";return{vague,onde,son,gerbe,ecailles,goutte,croissant,trait,GLA,ROU}})();\n"
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"
     PIECES+="const B2=(()=>{let ctx=null;"+bout(d,'const CALE_FX=','/* clou forg')+";return{planche:(c,x,y,a,L)=>{ctx=c;plancheCale(x,y,a,L)}}})();\n"
+if N==6:  # le Dragon
+    # la pose vient du combo ; son poitrail s'ouvre dans le corps, avant l'aile, la patte et le cou ; la plaie est celle du Chapitre VI
+    js=un(js,"const dragon=(g,P,t)=>{","const dragon=(g,P,t)=>{if(P.combo)return G6.dessine(g,P,t);")
+    js=un(js,"...{NR,NO,DN}}","...{NR,NO,DN,BL,K6}}")
+    js=un(js,"ar(DN.HA,184,P.kx,P.ky,0,[214,-22-5*bt]);","ar(DN.HA,184,P.kx,P.ky,0,[214,-22-5*bt]);if(P.poi)P.poi(c,b);")
+    # en vol, son ombre au sol s'en va avec lui
+    js=un(js,"else{c.save();c.globalAlpha*=so;{const W=G.h*.62*s*","else{c.save();c.globalAlpha*=so*(o.omb==null?1:o.omb);{const W=G.h*.62*s*")
+    js=un(js,"{s:TG[k],jour:gP?1-.75*gP.emb:1,","{s:TG[k],omb:gP?gP.omb:1,jour:gP?1-.75*gP.emb:1,")
+    # marteler : le geste et le bouclier du jeu (LB.marteler), à la place de l'ancien
+    k=js.index("if(g.k==='marteler'&&s>=g.t-.1");js=js[:k]+"if(g.k==='marteler')MT.veille(c,x,a,s,g,op,apres,f=>arr=f,p=>pose=p);"+js[js.index("\n",k):]
+    js=un(js,"const X=x+(an?0:0);","const X=x+(op.dx||0);")
+    # sous les dalles levées, la lumière de la salle et non la braise du Colosse
+    for a,b in [("'#1a0c18'","'#0c0718'"),("'#5e2018'","'#2c1a58'"),("'#c8561f'","'#8a5ae0'"),("'#7a2c1a'","'#46307e'"),("'rgba(255,130,56,0)'","'rgba(168,120,240,0)'"),("'rgba(255,130,56,.5)'","'rgba(168,120,240,.5)'")]:js=un(js,a,b)
+    PIECES=M.rd('shared/js/39-marteler.js')
 # le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
 def c6(f,neuf):
     q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
@@ -91,6 +105,11 @@ F6="""const F6=(()=>{const {poly,cale,TAU,cl,ez,lp}=K6,PI=Math.PI,H2=(i,k)=>{con
 """+'\n'.join([bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const flammeJ=','/* ce qui rejaillit'),bout(pu,'const choc6=','const POUSSE='),bout(vi,'const boule6=','/* des crocs'),bout(mo,'const filet=','\n')])+"""
 return{T,H2,masse,grainsM,bandeC,flammeJ,foyer6,choc6,boule6,filet}})();
 """
+if N==6:
+    # le souffle du dragon garde la lumière du Chapitre VI : les mêmes pièces que F6, dans leur propre rampe, plus son jet et ses pics
+    p3=c6('19-plans-p3.js','const pics=')
+    F6N="const J6=(()=>{const {poly,cale,TAU,cl,ez,lp,T,brise,lueur}=K6,PI=Math.PI,HYs=GY+6,H2=F6.H2,S01=(t,a,d)=>cl((t-a)/d),ORL='255,196,104';\n"+'\n'.join([bout(vi,'const GO=','const ORL'),bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const repere=','const POUSSE='),bout(pu,'const jetFeu=','/* flammèches laissées'),bout(mo,'const puls=','\n'),bout(mo,'const filet=','\n'),bout(vi,'const entre=','\n'),bout(p3,'const cristal=','/* éclats qui sautent'),bout(p3,'const ECLATS_O=','const PUCE_O=')+bout(p3,'const PUCE_O=',',PUCE_F=')+';'])+"\nreturn{H2,masse,bandeC,jetFeu,tient,entre,choc6,buteV,largeV,choqueV,pics,PUCE_O,lueur}})();\n"
+    PIECES+=F6N
 # les cinq autres salles : la même matière aux tons de chaque sort, en attendant les pièces communes (effets.js). Sans flamme quand ce n'est pas du feu
 jeu1=own('jeu1.js')
 if N>1:
