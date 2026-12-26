@@ -32,7 +32,7 @@ function update(dt){
     if(S.cnt&&gt>=S.cnt.t+S.cnt.dur){S.cnt=null;S.bossHurtT=gt;S.frz=null}
   }
   if(S.mode==='ko'&&gt>S.koT+2.6&&!S.koShown){S.koShown=true;phaseCleared()}
-  if(S.mode==='dead'&&gt>S.deadT+1.1&&!S.deadShown){S.deadShown=true;deathCard()}
+  if(S.mode==='dead'&&gt>S.deadT+LB.CHUTE_T.ecran&&!S.deadShown){S.deadShown=true;deathCard()}
   S.threats=S.threats.filter(t=>gt<(t.tb||t.ti)+1.6);
   {const P=S.parts;let n=0;for(let i=0;i<P.length;i++){const p=P[i];if(gt-p.t0<p.life)P[n++]=p}P.length=n}   // in place: no array per frame
   S.shake*=Math.pow(.02,dt);

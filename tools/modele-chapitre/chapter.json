@@ -25,6 +25,7 @@
     "musique-p3-3": {"fichier": "musique-c1-p3-3", "groupe": "phase3"},
     "riposte": "commun",
     "veilleur-blocage": "commun",
+    "veilleur-chute": "commun",
     "veilleur-touche": "commun"
   }
 }

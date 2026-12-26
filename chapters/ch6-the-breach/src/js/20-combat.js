@@ -131,7 +131,7 @@ function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
 const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0)v.o.lanternCol=LB.DENY_COL;
-    /* sur la pierre, il s'affaisse, comme au C3 */if(S.hp<=0){v.pose='down';v.k=doux((gt-S.t0)/.5);return v}
+    if(S.hp<=0){v.pose='chute';return v}
     const M=F.mart&&!F.k&&S.mode==='play'?F.G.find(g=>g.k==='mart'):null;
     if(gt-S.hurtT<.42){v.pose='hurt';v.k=1-borne((gt-S.hurtT-.1)/.32);return v}
     if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=M.tire?-.13-.07*puissance(F.p.vif.L,t):-.035+.075*puissance(F.p.vif.L,t);return v}
