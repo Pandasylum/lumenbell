@@ -26,4 +26,4 @@
 
 **Pas refait** : l'image fixe `terrasse.webp` du Hub garde une bannière du C4 d'avant, minuscule. Au passage, la page `menus-c5-c7.html` n'a eu que son menu VII reconstruit : son Hub ne se reconstruit plus depuis que le vrai a changé.
 
-**État** : deuxième passage à juger par Kevin avant fusion.
+**État** : deuxième passage validé par Kevin le 26 décembre (« Ouiiii »). Tabard revu dans le nouveau saut du Veilleur : le symbole garde sa forme et suit l'étoffe.
