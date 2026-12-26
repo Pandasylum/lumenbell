@@ -15,12 +15,17 @@ js=un(js,"const colosse=(g,P,t)=>{","const colosse=(g,P,t)=>{if(GS.P&&P.D==null)
 js=un(js,"return{outils:()=>({ouvreP,","return{outils:()=>({boulet,ouvreP,")
 # la chaîne tenue en main n'est plus fondue dans l'ombre du corps
 js=un(js,"const G=g.createRadialGradient(S[0],S[1],16,S[0],S[1],105);","const G=g.createRadialGradient(S[0],S[1],o.pres?3:16,S[0],S[1],o.pres?16:105);")
+# sa gueule s'éclaire du dedans (gorge, gestes1.js)
+js=un(js,"O.g.globalCompositeOperation='color';pose(O.g,q);O.g.restore()}","O.g.globalCompositeOperation='color';pose(O.g,q);O.g.restore()}if(I.gorge)I.gorge(O,F);")
+for S_ in('S2','S'):js=un(js,"return{det:[[%s.coeur[0],%s.coeur[1],46,'255,140,60',1]],"%(S_,S_),"return{gorge:(O,F)=>GS.gorge(O,F,%s.T,{ja:P.ja,foy:P.foy,vide:0},t),det:[[%s.coeur[0],%s.coeur[1],46,'255,140,60',0,0]],"%(S_,S_,S_))
 # son corps embrasé garde sa matière : pas de halo par-dessus
 js=un(js,"LB.da.glow(c,p[0],p[1],q[2]*2.2*s*(.8+.4*arme),q[3],a)","LB.da.glow(c,p[0],p[1],q[2]*2.2*s*(.8+.4*arme),q[3],a*(q[5]==null?1:q[5]*q[4]))")
 js=un(js,"(SO!=null?w(SO,3.15,3.6):1)]);if(D.some","(SO!=null?w(SO,3.15,3.6):1)*(q[5]==null?1:q[4])]);if(D.some")
 js=un(js,"{s:TG[k],jour:1,","{s:TG[k],jour:gP?1-.75*gP.emb:1,")
 # une garde levée pour rien : aucun coup ne la touche
 js=un(js,"an=CN.corpsGarde(t0,d>=0?d:-1,g.pf);","an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);")
+# un coup lourd le fait reculer d'un pas, bouclier compris ; il revient ensuite
+js=un(js,"an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);","an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);if(g.lourd&&d>=0){const r=(1-Math.pow(1-w(d,0,.11),2))*(1-sm(w(d,.38,.88)));an.x-=g.lourd*r;an.q-=.05*r}")
 js=un(js,"{ch:d>=0?d:-1,pf:g.pf,L:g.haut","{ch:d>=0&&!g.vide?d:-1,pf:g.pf,L:g.haut")
 js=un(js,"if(d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(","if(!g.vide&&d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(")
 # les ratés d'un tenir : sans dôme, appuyé trop tard (le dôme éclate dès l'appui), l'alerte de fatigue au même instant que LB.tenir
@@ -32,7 +37,7 @@ js=un(js,"if(arr)arr(r);for(const f of apres)f(r)});return","if(!o.sil){if(arr)a
 js=un(js,"veilleur(c,a,s,A,occ||GU","C1.corps(c,a,s,A,occ||GU")
 # l'arrêt : la pose du géant, les secousses et les marques viennent du combo
 js=un(js,"function suite(k,v,o){","function suite_(k,v,o){")
-js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gx=GX[k]+(gP?(k?gP.dX:gP.X)*EGT:0),gy=ZG-86*vol-(gP?(k?gP.dY:gP.Y)*EGT:0);")
+js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gF=GS.fan=S.fan&&m&&s>=0?S.fan(s,m):null,gx=GX[k]+(gP?(k?gP.dX:gP.X)*EGT:0),gy=ZG-86*vol-(gP?(k?gP.dY:gP.Y)*EGT:0);")
 js=un(js,"const sec=Q.coups.reduce((n,C)=>t>=C&&t<C+.6?n+Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)","const sec=(Q.chocs||Q.coups.map(C=>[C,1])).reduce((n,[C,f])=>t>=C&&t<C+.6?n+f*Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)")
 js=un(js,"if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)","if(Q.sols)Q.sols.forEach((C,i)=>SA[k].blessure(c,SOLX+(i%2)*9,ZF-10,t-C,96,11+i,IMPACT[k].G));else if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)")
 js=un(js,"if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)","if(Q.sols)Q.sols.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)SA[k].frappe(c,[SOLX+(i%2)*9,ZF-6],e,1)});else if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)")
@@ -49,6 +54,9 @@ if N==1:
     js=un(js,"V.reagit=u=>{","V.reagit=u_=>{const u=u_-(DC-1.17);")
 # le chapiteau de gauche : deux tracés de sens contraire s'annulaient au découpage et laissaient un trou
 js=un(js,"p.moveTo(x-R*1.05,Y(HV-78));p.lineTo(x+R*1.05,Y(HV-78));p.lineTo(x+R*1.5,Y(HV-10));p.lineTo(x+R*1.5,Y(HV));p.lineTo(x-R*1.5,Y(HV));p.closePath()","p.moveTo(x-R*1.05,Y(HV-78));p.lineTo(x-R*1.5,Y(HV-10));p.lineTo(x-R*1.5,Y(HV));p.lineTo(x+R*1.5,Y(HV));p.lineTo(x+R*1.5,Y(HV-10));p.lineTo(x+R*1.05,Y(HV-78));p.closePath()")
+# le fantôme suit le combo quand celui-ci lui donne un geste (moteur.js, `fan`) : [sa pose, la même un instant plus tôt pour l'étoffe]
+js=un(js,"const P={...(o.ok>0&&o.ok<1?OKK[i](o.ok):G[i](g))};P.der=g>-1.3&&g<1.65?G[i](g-.09):P;","const fan=i===SALLE&&!(o.ok>0)&&!(g>-1.3&&g<1.65)&&GS.fan,P={...(fan?{...Gk[i].r,...fan[0]}:o.ok>0&&o.ok<1?OKK[i](o.ok):G[i](g))};P.der=fan?{...Gk[i].r,...fan[1]}:g>-1.3&&g<1.65?G[i](g-.09):P;")
+js=un(js,"calme=!(g>-1.3&&g<1.65)&&","calme=!fan&&!(g>-1.3&&g<1.65)&&")
 # le feu passe derrière la colonne de gauche et ressort devant la niche
 js=un(js,"if(cs>=0)VI.choc(c,frappe(k),cs,1)});","if(cs>=0)VI.choc(c,frappe(k),cs,1)});if(!k&&S.gauche&&s>=0&&cs<0)S.gauche(c,s,m,q);")
 # la première salle garde la pierre du temple telle quelle : l'onde y lève aussi ses vraies dalles
@@ -141,45 +149,19 @@ if N==5:
     # ses deux chaînes : relevées à chaque image, et rendues à sa chute au moment du choc (elles cassent à leur attache)
     js=un(js,"const pend=(c,m,l,n,s,v,w,sol,d)=>{","const PEND={on:1,L:[]};const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;")
     js=un(js,"return{agrippe,cubi:","return{PEND,agrippe,cubi:")
-# le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
-def c6(f,neuf):
-    q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
-    if neuf in t:return t
-    import subprocess;return subprocess.run(['git','show','origin/claude/project-thread-vbk8m0:'+q],cwd=RD,capture_output=True,text=True,check=True).stdout  # tant que la PR 678 n'est pas dans main
-ma=c6('17-masse.js','un ton : les gammes');pu=c6('17-pousse.js','const choc6');vi=c6('17-victoire.js','flammeJ(');el=c6('18-elements.js','PAL_F');mo=c6('15-moteur.js','const filet=')
-F6="""const F6=(()=>{const {poly,cale,TAU,cl,ez,lp}=K6,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},S01=(t,a,d)=>cl((t-a)/d);
-/* une seule rampe, de la suie prune au blanc ; 'lum' et 'or', les deux lumières du Chapitre VI, y tombent */const GF=[[0,34,17,42],[.16,92,30,36],[.34,176,58,28],[.52,238,122,42],[.74,255,190,96],[.9,255,232,176],[1,255,250,236]],TO=(v,a)=>{let i=0;while(i<GF.length-2&&v>GF[i+1][0])i++;const A=GF[i],B=GF[i+1],k=cl((v-A[0])/(B[0]-A[0]));return`rgba(${[1,2,3].map(j=>Math.round(lp(A[j],B[j],k))).join()},${a==null?1:a})`},T=(r,v,a)=>r==='feu'||r==='or'||r==='lum'?TO(r==='or'?.3+.7*v:v,a):K6.T(r,v,a);
-"""+'\n'.join([bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const flammeJ=','/* ce qui rejaillit'),bout(pu,'const choc6=','const POUSSE='),bout(vi,'const boule6=','/* des crocs'),bout(mo,'const filet=','\n')])+"""
-return{T,H2,masse,grainsM,bandeC,flammeJ,foyer6,choc6,boule6,filet}})();
-"""
-if N==6:  # la matière commune (LB.matiere) à la place de l'ancien F6
-    F6=own('matiere6.js').replace('/*C6*/\nreturn','\n'.join([bout(ma,'function bandeC(','const JET=').replace('GAMME6(tn)','rampe(tn)'),bout(pu,'const choc6=','const POUSSE='),bout(mo,'const filet=','\n')])+'\nreturn')
+# le feu, les explosions, la poussière, les coups : la matière commune (LB.matiere), sous les noms des combos
+F6=own('matiere7.js')+'\n';jeu1=own('jeu1.js')
 if N==6:
+    # le jet du dragon, lu dans les sources du Chapitre VI
+    def c6(f,neuf):
+        q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
+        if neuf in t:return t
+        import subprocess;return subprocess.run(['git','show','origin/claude/project-thread-vbk8m0:'+q],cwd=RD,capture_output=True,text=True,check=True).stdout  # tant que la PR 678 n'est pas dans main
+    ma=c6('17-masse.js','un ton : les gammes');pu=c6('17-pousse.js','const choc6');vi=c6('17-victoire.js','flammeJ(');el=c6('18-elements.js','PAL_F');mo=c6('15-moteur.js','const filet=')
     # le souffle du dragon garde la lumière du Chapitre VI : les mêmes pièces que F6, dans leur propre rampe, plus son jet et ses éclats, sans l'étoile du front
     p3=c6('19-plans-p3.js','const PUCE_O=')
     F6N="const J6=(()=>{const {poly,cale,TAU,cl,ez,lp,T,brise,lueur}=K6,PI=Math.PI,H2=F6.H2,S01=(t,a,d)=>cl((t-a)/d),ORL='255,196,104';\n"+'\n'.join([bout(vi,'const GO=','const ORL'),bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const repere=','const POUSSE='),un(bout(pu,'const jetFeu=','/* flammèches laissées'),"LB.fx.etoile(c,F[0],F[1],(17+24*q)*k*(1+.4*pr),7,t*6,'#fffaf0',.36)",''),bout(mo,'const puls=','\n'),bout(mo,'const filet=','\n'),bout(vi,'const entre=','\n'),bout(p3,'const ECLATS_O=','const PUCE_O=')+bout(p3,'const PUCE_O=',',PUCE_F=')+';'])+"\nreturn{H2,masse,bandeC,jetFeu,tient,entre,choc6,buteV,largeV,choqueV,PUCE_O,lueur}})();\n"
     PIECES+=F6N
-# les cinq autres salles : la même matière aux tons de chaque sort, en attendant les pièces communes (effets.js). Sans flamme quand ce n'est pas du feu
-jeu1=own('jeu1.js')
-if N>1 and N!=6:
-    F6=un(F6,"const {poly,cale,TAU,cl,ez,lp}=K6,","let TN='feu';const {poly,cale,TAU,cl,ez,lp}=K6,")
-    F6=un(F6,"TO=(v,a)=>{let i=0;while(i<GF.length-2&&v>GF[i+1][0])i++;const A=GF[i],B=GF[i+1],","GA="+__import__('json').dumps({k:[[v,*c] for v,c in zip((0,.16,.34,.52,.74,.9,1),r)] for k,r in {
-        'eau':((10,40,50),(22,84,98),(47,143,152),(92,184,186),(158,222,216),(228,249,245),(251,255,253)),
-        'rouille':((32,18,14),(66,36,26),(112,66,42),(160,102,66),(206,152,108),(238,206,172),(252,240,222)),
-        'feuilles':((20,30,12),(42,66,26),(84,122,42),(134,164,66),(184,208,106),(232,246,178),(252,255,236)),
-        'fleurs':((48,31,42),(94,60,78),(150,102,118),(196,150,158),(230,198,200),(248,233,230),(255,251,248)),
-        'encre':((6,10,30),(12,24,62),(26,50,110),(52,92,164),(110,160,214),(196,226,246),(248,253,255)),
-        'pages':((44,66,100),(86,122,162),(136,172,206),(180,208,230),(214,232,244),(240,249,253),(255,255,255)),
-        'cendre':((34,30,42),(70,62,78),(112,102,116),(156,146,154),(200,190,192),(236,228,222),(255,252,246)),
-        'gravat':((78,68,86),(112,100,116),(146,134,144),(182,170,174),(214,204,202),(240,232,226),(255,252,246)),
-        'vent':((22,14,42),(53,33,95),(96,66,160),(142,108,204),(188,160,236),(232,220,255),(253,250,255)),
-        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',gravat:'240,230,216',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',gravat:'#fff6e8',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
-    F6=un(F6,"voil6=tn=>VOIL6[tn]||(VOIL6[tn]=LB.voiles((v,a)=>TM(tn,v,a),cale).nuage)","voil6=tn=>{const t=TN,id=tn+t;return VOIL6[id]||(VOIL6[id]=LB.voiles((v,a)=>ton(t,()=>TM(tn,v,a)),cale).nuage)}")
-    F6=un(F6,"if(h<3||w<1)return;","if(h<3||w<1||TN!=='feu')return;");F6=un(F6,"if(l<5)return;","if(l<5||TN!=='feu')return;")
-    F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")
-if N>1:
-    jeu1=jeu1.replace('LB.da.glow(','F6.halo(').replace("'#ffd58a'","F6.vif('#ffd58a')").replace("'#ffc27a'","F6.vif('#ffc27a')").replace("'#2c0a18'","F6.sombre('#2c0a18')")
-if N==6:jeu1=un(jeu1,"const D=.95;if(u<0||u>2.6)return;","if(F6.boom)return F6.boom(c,p,u,165*B,sd,{an:an==null?undefined:an,dur:.95,ec:K6.R.obs,ne:Math.round(9*B)});const D=.95;if(u<0||u>2.6)return;")
 JEU=F6
 i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 # le Dragon range ses écailles en deux rangs autour du dôme

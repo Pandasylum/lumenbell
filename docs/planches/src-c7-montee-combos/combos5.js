@@ -3,18 +3,18 @@
 const G5P=G5.PO;
 /* une pierre du temple, peinte une fois (dalleV), puis posée à sa taille */
 const PI5=[];const pierre5=(c,x,y,r,a,i)=>{i=((i%5)+5)%5;if(!PI5[i]){const e=document.createElement('canvas');e.width=e.height=128;const g=e.getContext('2d');g.translate(64,60);dalleV(g,0,0,i<3?17:44,0,i);PI5[i]=[e,i<3?17:44]}const [e,z]=PI5[i],k=r/z;c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);c.drawImage(e,-64,-60);c.restore()};
-const flocon5=(c,i,x,y,a,z)=>{const r=(1.8+3.6*HZ(i,21))*(z||1);c.fillStyle=['#efe7dd','#c4bab4','#8c838a','#ffffff'][i%4];c.save();c.translate(x,y);c.rotate(a+i);c.beginPath();c.moveTo(-r,-r*.3);c.lineTo(r*.1,-r*.8);c.lineTo(r,r*.1);c.lineTo(-r*.1,r*.6);c.fill();c.restore()};
+const flocon5=(c,i,x,y,a,z)=>{const r=(1.8+3.6*HZ(i,21))*(z||1);c.fillStyle=['#e2d8ce','#a89c98','#5c525a','#3a323c'][i%4];c.save();c.translate(x,y);c.rotate(a+i);c.beginPath();c.moveTo(-r,-r*.3);c.lineTo(r*.1,-r*.8);c.lineTo(r,r*.1);c.lineTo(-r*.1,r*.6);c.fill();c.restore()};
 /* un bloc qui arrive, puis se casse sur la garde ou le traverse. o : r, T0, S d'où il part, arc, tour */
 const jet5=(c,s,a,S,o)=>{const T=a.t,t0=T-o.T0,P=[PG[0]+16,ZV-a.g.h*KV];if(s<t0||s>T+2.2)return;const u=s-T,R=o.r;if(u<0||a.g.rate&&u<.34){let x,y;if(u<0){const v=w(s,t0,T);x=lp(S[0],P[0],Math.pow(v,1.2));y=lp(S[1],P[1],v)-o.arc*Math.sin(Math.PI*Math.pow(v,.85))}else{const v=w(u,0,.3);x=lp(P[0],HX-120,v);y=lp(P[1],ZV-18,v*v)}for(let i=0;i<9;i++){const q=w(s,t0+.02*i,T),k=(s*3+i*.37)%1;if(s>t0+.05)flocon5(c,i,x+30*k+12*Math.sin(i*4),y-10*k+14*Math.cos(i*7)+30*k*k,s*5,1-k)}pierre5(c,x,y,R,o.tour*(s-T),3);return}
- eclatsP(c,P[0],P[1],u,12,310,-.75,2.5,51+a.i,ZV+2,14);CN.poudre(c,PG[0]+30,PG[1]+20,u,1,1.4,5)};
+ EF.poids(c,P,u,{ton:'gravat',z:1,ne:8,sd:5});eclatsP(c,P[0],P[1],u,12,310,-.75,2.5,51+a.i,ZV+2,14)};
 /* 1. la dalle arrachée au levier */
-const dalle5={k:'taper',h:84,plus:.4,chocs:[[-.62,.9]],geste:a=>[[a.t-1.5,{...G5.base}],[a.t-1.15,{...G5P.levier,rot:-.16,dy:22,gy:-230,ba:-1.9,oeil:1}],[a.t-.92,{...G5P.levier},'vif'],[a.t-.72,{rot:-.36,dy:42,eff:1,ec:48}],/* tout son poids sur la barre */[a.t-.56,{...G5P.leve,eff:0},'vif'],[a.t-.3,{rot:.1,dy:10}],[a.t+.35,{...G5.base}]],
+const dalle5={k:'taper',lourd:16,h:84,plus:.4,chocs:[[-.62,.9]],geste:a=>[[a.t-1.5,{...G5.base}],[a.t-1.15,{...G5P.levier,rot:-.16,dy:22,gy:-230,ba:-1.9,oeil:1}],[a.t-.92,{...G5P.levier},'vif'],[a.t-.72,{rot:-.36,dy:42,eff:1,ec:48}],/* tout son poids sur la barre */[a.t-.56,{...G5P.leve,eff:0},'vif'],[a.t-.3,{rot:.1,dy:10}],[a.t+.35,{...G5.base}]],
  fond:(c,s,a)=>{const X=a.X5;if(X&&s>a.t-.62&&s<a.t+9){c.save();c.globalAlpha*=w(s,a.t-.62,a.t-.58);arrache(c,X[0],1);c.restore()}},
  derr:(c,s,a,q)=>{if(s>a.t-.9&&s<a.t-.6)a.X5=[ecr(q,q.R.I.bout)[0],ZV+3];const X=a.X5=a.X5||[560,ZV+3],k=w(s,a.t-.92,a.t-.62);if(s<a.t-.6&&k>0){/* la dalle se soulève d'un côté */CN.poudre(c,X[0],X[1]+2,s-a.t+.92,0,.8,3);pierre5(c,X[0]-10,X[1]-12-9*k*k,37,-.26*k+.02*Math.sin(s*60)*k,3)}},
  dev:(c,s,a)=>{const X=a.X5||[560,ZV+3];if(s>a.t-.62&&s<a.t+1)eclatsP(c,X[0],X[1]-8,s-a.t+.62,9,230,-1.6,1.8,43,ZV+3,8);jet5(c,s,a,[X[0]-10,X[1]-21],{r:40,T0:.6,arc:120,tour:-7})}};
 /* le grand coup de barre */
 const coupBarre=(t,dx,av)=>[[t-(av||.78),{...G5P.arme}],[t-.24,{rot:.16,gx:136,gy:-348,ba:2.15,dX:dx*.15}],[t-.08,{rot:-.04,ec:20,gx:40,gy:-392,ba:.5,n1:116,n2:122,tr:-.08,by:-26,br:-.5,bx:-14,fx:-120,fy:-200,dX:dx*.7},'vif'],[t,{...G5P.frappe,dX:dx,rot:-.28,dy:28,gy:-162,ba:-1.74}],/* la garde l'arrête, la barre rebondit */[t+.1,{gy:-184,ba:-1.5,rot:-.22}],[t+.36,{rot:-.14,gy:-210,ba:-1.2,dy:22}],[t+.85,{...G5.base}]];
-const FER5={ton:'gravat',z:.8,gerbe:(c,p,u)=>LB.fx.gerbe(c,p[0],p[1],u/.7,16,170,'#ffe9c8',29)};
+const FER5={ton:'gravat',z:1.12,ne:20};
 /* ce qui tourne autour de nous : gravats et cendre */
 const RONDE5={ton:'gravat',N:44,R:42,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(230,220,208,.45)',S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.1,/* dans la boule, les gravats tournent, les plus gros devant */boule:(c,x,y,r,s)=>{for(let i=0;i<13;i++){const A=i*2.4+s*(5+2*HZ(i,36)),q=r*(.35+.75*HZ(i,37)),z=Math.sin(A);(i%2?pierre5:(c,x,y,r,a,i)=>flocon5(c,i,x,y,a,r/4))(c,x+Math.cos(A)*q,y+z*q*.55+(HZ(i,38)-.5)*r*.5,r*(.13+.15*HZ(i,39))*(1+.25*z),A,i)}},puce:(c,i,x,y,z,s)=>i%3?flocon5(c,i,x,y,s*2,z*1.25):pierre5(c,x,y,(6+7*HZ(i,33))*z,s*2.4+i,i)};
 /* il lève, sa main tremble, il se retient */
@@ -26,7 +26,7 @@ const MONTRE=(x,h,p)=>({x,h,p});
 const MUR5=q=>ecr(q,[150,-250]);
 const mur5={k:'tenir',ca:-.5,plus:.2,chocs:[[-.62,1.3]],geste:a=>[[a.f-1.35,{...G5.base}],[a.f-.98,{rot:-.14,gx:-20,gy:-300,ba:-.5,n1:112,n2:112,dy:16,oeil:1}],/* il frappe derrière lui, sans regarder */[a.f-.62,{rot:.22,dy:10,gx:140,gy:-300,ba:1.72,pg:150,n1:116,n2:116,by:-12,br:-.3,tr:.12,tx:4},'vif'],[a.f-.5,{ba:1.6,gx:128}],[a.f-.3,{rot:-.2,dy:32,gx:60,gy:-230,ba:.9,pg:90,tr:-.2,ty:12,fx:-150,fy:-240,fa:-.4}],/* il courbe le dos, tout passe sur lui */[a.f1-.4,{rot:-.23,dy:35}],[a.f1+.2,{...G5.base}]],
  derr:(c,s,a,q)=>{const u=s-a.f+.62;if(u>0&&u<3){const M=MUR5(q);eclatsP(c,M[0],M[1],u,16,300,2.6,2.4,57,ZV,13);CN.poudre(c,M[0]-20,ZV,u-.5,-1,1.5,7)}},
- dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'gravat',S:()=>MUR5(q),ep:176,n:58,puce:puce5(0)})};
+ dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'cendre',v:.92,S:()=>MUR5(q),ep:176,n:96,puce:puce5(0)})};
 const relache=(o,geste,plus)=>({k:'relâcher',plus:plus||0,geste:(a,m)=>[...geste(a),[a.vh-.4,{rot:-.1,dy:14}],[a.vh-.1,{rot:.02,tr:-.1}],...(m.rv&&a.g.rate?[[a.vh+.2,{...G5.base}]]:G5.encaisse(a.vh)),[a.vh+.7,{...G5.base}]],derr:(c,s,a,q)=>EF.ronde(c,s,a,o,0),dev:(c,s,a,q)=>EF.vortex(c,s,a,q,o)});
 /* il broie une dalle dans son poing : les gravats tombent, roulent et nous entourent */
 const broie5=relache({...RONDE5,S:(i,s)=>{const M=broie5.M||[560,220];return[M[0]-20+44*(HZ(i,31)-.5),M[1]+30*HZ(i,32)]},saute:.5},a=>[[a.nb-.85,{...G5P.sol,oeil:1}],[a.nb-.6,{...G5P.sol,rot:-.38,dl:.01}],[a.nb-.56,{dl:1}],[a.nb-.2,{...G5P.tend,dl:1}],[a.nb-.02,{eff:1.4,ff:1,dl:.9}],[a.nb+.14,{dl:0,ff:1.1,rot:.04},'vif'],[a.nb+.5,{eff:0,rot:-.04}]],.35);
@@ -35,7 +35,7 @@ const broie5=relache({...RONDE5,S:(i,s)=>{const M=broie5.M||[560,220];return[M[0
 const VOUTE=()=>[HX+470,-70];
 const voute5={k:'tenir',ca:-.95,plus:.25,chocs:[[-.7,1.1]],geste:a=>[[a.f-1.4,{...G5.base}],[a.f-1.02,{...G5P.haut,gy:-370,dy:26,ba:.35}],/* la barre cogne la voûte */[a.f-.7,{...G5P.haut,gy:-456,dy:-6,ba:.16,rot:.02,pg:150},'vif'],[a.f-.55,{gy:-430,dy:6}],[a.f-.25,{...G5.base,deux:0,rot:-.18,dy:30,tr:-.24,ty:14,gx:50,gy:-190,ba:.9}],[a.f1-.4,{rot:-.2,dy:33}],[a.f1+.1,{rot:-.12,dy:24}]],
  derr:(c,s,a,q)=>{const u=s-a.f+.7;if(u>0&&u<2.4){const B=ecr(q,q.R.I.bout);eclatsP(c,560,30,u,10,130,1.57,2.4,59,ZV,9);for(let i=0;i<26;i++){const v=u-.05-.5*HZ(i,61);if(v>0&&v<1.1)flocon5(c,i,470+220*HZ(i,62)-20*v,-10+380*v*v,v*6,1.2)}}},
- dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'gravat',S:VOUTE,ep:150,n:60,puce:(g,i,x,y,t,u,z)=>i%7?flocon5(g,i,x,y,t+z*4,1.5):pierre5(g,x,y,6+6*HZ(i,24),i+z*4,i)})};
+ dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'cendre',v:.92,S:VOUTE,ep:150,n:96,puce:(g,i,x,y,t,u,z)=>i%7?flocon5(g,i,x,y,t+z*4,1.5):pierre5(g,x,y,6+6*HZ(i,24),i+z*4,i)})};
 /* le coup de barre qui remonte, sorti de la cendre */
 const remonte=(t,dx)=>[[t-.72,{...G5P.levier,rot:-.34,oeil:1,dX:dx*.2}],[t-.3,{...G5P.levier,rot:-.38,gx:-20,ba:-2.35,dy:42,dX:dx*.35}],[t,{...G5P.leve,rot:-.16,gx:-86,gy:-184,ba:-1.62,dX:dx},'vif'],[t+.1,{ba:-1.72,rot:-.2}],[t+.4,{ba:-1.6,rot:-.12}],[t+.9,{...G5.base}]];
 /* la cendre tombée se lève au pied de sa barre */
@@ -43,7 +43,7 @@ const cendre5=relache(RONDE5,a=>[[a.nb-.5,{rot:.06,gx:60,gy:-260,ba:.1,pg:200,oe
 /* C. l'éboulis : il cogne le sol, tout le mur roule */
 const eboulis5={k:'tenir',ca:-.3,plus:.3,chocs:[[-.8,1.4],[-.3,.8]],geste:a=>[[a.f-1.6,{...G5.base}],[a.f-1.15,{...G5P.poingA}],[a.f-.8,{...G5P.sol,dy:40,fy:-96},'vif'],[a.f-.55,{rot:-.4,dy:43}],[a.f1-.5,{rot:-.38,dy:42}],[a.f1+.1,{...G5.base}]],
  derr:(c,s,a,q)=>{const u=s-a.f+.8;if(u>0&&u<3){const M=ecr(q,q.R.I.main);if(u<.05||!a.M5)a.M5=[M[0],ZV];eclatsP(c,a.M5[0],a.M5[1]-6,u,10,220,-1.57,2.2,63,ZV+2,9);CN.poudre(c,a.M5[0],ZV+2,u,0,1.5,9)}},
- dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'gravat',S:()=>ecr(q,[170,-120]),ep:150,n:54,puce:puce5(1)})};
+ dev:(c,s,a,q)=>EF.souffle(c,s,a,q,{ton:'cendre',v:.92,S:()=>ecr(q,[170,-120]),ep:150,n:84,puce:puce5(1)})};
 /* le saut est celui de tout le jeu (78) : c'est le tambour qui est réglé pour passer dessous, bas, long et lancé */
 /* le tambour de colonne : l'éboulis l'a arraché au mur ; même pierre et mêmes cannelures que les colonnes de la salle, vu de trois quarts, les arêtes mangées. Il roule, on saute. a : son tour */
 const CAN5=18,BO5=i=>{const m=((i%36)+36)%36;return 1-.045*HZ(m,91)-(m===4||m===5?.13:0)-(m===19?.1:0)-(m===27||m===28||m===29?.09:0)};
@@ -56,13 +56,15 @@ const tambour5=(c,x,y,r,a)=>VI.S.te(()=>{const T=(v,al)=>K6.T('temple',cl(v*.9-.
  /* le trou du goujon, qui tenait les tambours l'un sur l'autre */const m=r*.13;tr([[-m,-m],[m,-m],[m,m],[-m,m]],T(.1));tr([[-m,-m],[m,-m],[m*.6,-m*.5],[-m*.6,-m*.5]],T(.26));meche(c,[[-m,m],[0,m*1.05],[m,m]],2,T(.9),.7);c.restore();
  /* l'arête, prise par le jour */for(let i=0;i<N;i++){const b=a+(i+.5)/N*6.283,k=-Math.sin(b)*.8-Math.cos(b)*.3;if(k>.1){const p=P(i,0),o=P(i+1,0);c.strokeStyle=T(.97,.8*k);c.lineWidth=1.7;c.beginPath();c.moveTo(...p);c.lineTo(...o);c.stroke()}}});
 const RR=41,TR5=1.05,X05=690,rouX=u=>lp(X05,HX+36,Math.pow(Math.max(0,u)/TR5,1.6)),FIN5=HX-150,VR5=TR5*Math.pow((X05-FIN5)/(X05-HX-36),.625),CAH=[.22,.46,.64,.8,1.2];
+const choc5=(c,s,a)=>{if(a.g.rate)EF.poids(c,[HX+30,ZV-52],s-a.t+.02,{ton:'gravat',z:1,ne:18,sd:4})};
 const roue={k:'sauter',plus:.35,chocs:[[-TR5-.72,.8],[-TR5,1]],geste:a=>[[a.t-1.75,{...G5.base}],[a.t-1.42,{...G5P.arme}],/* il le pousse de toute sa barre */[a.t-TR5,{...G5P.frappe,rot:-.22,gy:-140,ba:-1.9},'vif'],[a.t-.8,{rot:-.26,ba:-1.95}],[a.t-.2,{...G5.base}]],
  dev:(c,s,a)=>{const u=s-a.t+TR5,ch=u+1.02;/* depuis qu'il quitte le mur, dans les dernières pierres de l'éboulis */if(ch<0||s>a.t+2)return;const Y0=ZV-RR+4;let x,y,an;if(u<0){const v=w(ch,0,.3),b=ch-.3,so=b>0?26*Math.exp(-b*5)*Math.abs(Math.sin(b*9)):0;x=lp(820,X05,w(ch,0,.62));y=lp(-90,Y0,v*v)-so;an=(x-X05)/RR;for(const [q,z] of [[.3,1.6],[.65,.9]])if(ch>q)CN.poudre(c,lp(820,X05,w(q,0,.62)),ZV+3,ch-q,0,z,31+q*10);eclatsP(c,lp(820,X05,.48),ZV-6,ch-.3,10,230,-1.57,2.4,79,ZV+3,8)}
   else{x=rouX(u);y=Y0;an=(x-X05)/RR;/* chaque arête mangée le fait sauter, arrache un éclat, soulève la poussière */for(const q of CAH){const v=u-q;if(v>0&&v<.24&&q!==.8&&q<1)y-=7*Math.sin(Math.PI*v/.24);if(v>0){const X=rouX(q);CN.poudre(c,X+20,ZV+4,v,1,1.05,33+q*7);eclatsP(c,X+14,ZV-3,v,4,190,-.9,1.5,90+Math.round(q*50),ZV+3,6)}}}
-  if(x<FIN5){eclatsP(c,FIN5,ZV-40,u-VR5,16,250,-1.9,2.6,77,ZV+2,15);CN.poudre(c,FIN5,ZV+2,u-VR5,-1,1.6,6);return}
-  const h=w(Y0-y,0,260);c.save();c.fillStyle=`rgba(10,8,22,${.46*(1-.7*h)})`;c.beginPath();c.ellipse(x+RR*.75,ZV+3,RR*1.8*(1-.4*h),8,0,0,7);c.fill();tambour5(c,x,y,RR,an);c.restore()}};
-const poing5={k:'taper',h:88,plus:.05,chocs:[[0,1.1]],geste:a=>{const x=a.g.rate?-150:-112;return[[a.t-.8,{...G5P.poingA}],[a.t-.26,{...G5P.poingA,rot:.22,fx:-90,dX:x*.15}],[a.t,{...G5P.poing,dX:x},'vif'],[a.t+.1,{rot:-.3,fx:-244}],[a.t+.38,{rot:-.2,dX:x*.8}],[a.t+.9,{...G5.base}]]},dev:(c,s,a)=>EF.coup(c,s,a,FER5)};
-const feinte5=plus=>({k:'feinte',d0:1,plus,geste:a=>retient(a.t)}),barre5=(plus,h)=>({k:'taper',h:h||92,haut:.45,plus,chocs:[[0,1]],geste:a=>coupBarre(a.t,a.g.rate?-116:-70),dev:(c,s,a)=>EF.coup(c,s,a,FER5)});
+  /* il ne saute pas : la pierre le percute, s'ébrèche, rebondit par-dessus lui et finit derrière */if(a.g.rate&&u>TR5){const v=u-TR5;y-=52*Math.sin(Math.PI*w(v,0,.34))}
+  if(x<FIN5){eclatsP(c,FIN5,ZV-40,u-VR5,16,250,-1.9,2.6,77,ZV+2,15);CN.poudre(c,FIN5,ZV+2,u-VR5,-1,1.6,6);choc5(c,s,a);return}
+  choc5(c,s,a);const h=w(Y0-y,0,260);c.save();c.fillStyle=`rgba(10,8,22,${.46*(1-.7*h)})`;c.beginPath();c.ellipse(x+RR*.75,ZV+3,RR*1.8*(1-.4*h),8,0,0,7);c.fill();tambour5(c,x,y,RR,an);c.restore()}};
+const poing5={k:'taper',lourd:22,h:88,plus:.05,chocs:[[0,1.1]],geste:a=>{const x=a.g.rate?-150:-112;return[[a.t-.8,{...G5P.poingA}],[a.t-.26,{...G5P.poingA,rot:.22,fx:-90,dX:x*.15}],[a.t,{...G5P.poing,dX:x},'vif'],[a.t+.1,{rot:-.3,fx:-244}],[a.t+.38,{rot:-.2,dX:x*.8}],[a.t+.9,{...G5.base}]]},dev:(c,s,a)=>EF.lourd(c,s,a,FER5)};
+const feinte5=plus=>({k:'feinte',d0:1,plus,geste:a=>retient(a.t)}),barre5=(plus,h)=>({k:'taper',lourd:18,h:h||92,haut:.45,plus,chocs:[[0,1]],geste:a=>coupBarre(a.t,a.g.rate?-116:-70),dev:(c,s,a)=>EF.lourd(c,s,a,FER5)});
 SO7[4]=[MC.combo({lab:'Il arrache les dalles',geant:G5,double:1,actes:[dalle5,broie5,feinte5(.25),barre5(.1),mur5]}),
-MC.combo({lab:'À deux mains',geant:G5,double:1,actes:[feinte5(.1),barre5(.1),voute5,{k:'taper',h:80,plus:.05,chocs:[[0,1]],geste:a=>remonte(a.t,a.g.rate?-120:-76),dev:(c,s,a)=>{EF.coup(c,s,a,FER5);/* la barre soulève la cendre avec elle */const u=s-a.t+.16;if(u>0&&u<1)CN.poudre(c,PG[0]+90,ZV+2,u,-1,1.3,8)}},cendre5]}),
+MC.combo({lab:'À deux mains',geant:G5,double:1,actes:[feinte5(.1),barre5(.1),voute5,{k:'taper',lourd:18,h:80,plus:.05,chocs:[[0,1]],geste:a=>remonte(a.t,a.g.rate?-120:-76),dev:(c,s,a)=>{EF.lourd(c,s,a,FER5);/* la barre soulève la cendre avec elle */const u=s-a.t+.16;if(u>0&&u<1)CN.poudre(c,PG[0]+90,ZV+2,u,-1,1.3,8)}},cendre5]}),
 MC.combo({lab:'Tout s’effondre',geant:G5,double:1,actes:[eboulis5,roue,cendre5,feinte5(.25),poing5]})];
