@@ -35,4 +35,8 @@
 
 ## Salle VI, le Dragon (Kevin, 26 déc., 22 h 09 UTC)
 - « dragon ok » : les deux combos sont validés tels que dans `docs/planches/c7-combos-dragon.html`.
-- Pas validée : la fin, du percer à sa disparition. Elle sera refaite au niveau de celle du Colosse (« un vrai beau finish »), une fois celle-ci validée.
+- Sa fin a été refaite ensuite, avec celles des cinq autres salles (ci-dessous).
+
+## Les fins (Kevin, 26 déc., 22 h 01 puis 22 h 25 UTC)
+- « juste un vrai beau finish, c'est un peu plat » : une mort par géant, jamais deux fois la même chute (LISEZMOI des combos, « Le finish »). Pendant la mort, le fantôme s'écarte, puis revient acquiescer.
+- « fusionne » : les six planches `docs/planches/c7-combos-*.html` font foi pour le code.
