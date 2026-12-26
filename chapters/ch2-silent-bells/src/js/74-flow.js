@@ -80,9 +80,9 @@ const DEFEAT=[null,
  {eye:()=>_('Defeat · Phase I','Défaite · Phase I'),title:()=>_('Lost in the Mirror Hall.','Perdu dans la salle des reflets.'),
   body:()=>_('The echoes confused him. He followed a light with no shadow, a reflection, and the water closed over him.',"Les échos l'ont troublé. Il a suivi une lueur sans ombre, un reflet, et l'eau s'est refermée sur lui.")},
  {eye:()=>_('Defeat · Phase II','Défaite · Phase II'),title:()=>_('Struck down in the Hold.','Terrassé dans la cale.'),
-  body:()=>_("Swept into the rust, he hears only the Elder's toll.","Emporté dans la rouille, il n'entend plus que le glas de l'Ancien.")},
+  body:()=>_("Dragged down into the rust, he hears nothing but the Elder's bell.","Emporté dans la rouille, il n'entend plus que le glas de l'Ancien.")},
  {eye:()=>_('Defeat · Phase III','Défaite · Phase III'),title:()=>_('Swept away on the Reefs.','Emporté sur les récifs.'),
-  body:()=>_('The sea takes the Watcher, then keeps him.','La mer emporte le Veilleur, puis le garde.')}];
+  body:()=>_('The sea takes the Watcher and keeps him.','La mer emporte le Veilleur, puis le garde.')}];
 function deathCard(){MUSIC.stop();const tr=S.d.trial,DF=DEFEAT[gpOf(S.phase)];
   const o={eye:DF.eye(),title:DF.title(),
     desc:DF.body()+(tr?' '+_('Trial: one death sends you back to Phase I.','Épreuve : une mort te renvoie à la phase I.'):''),

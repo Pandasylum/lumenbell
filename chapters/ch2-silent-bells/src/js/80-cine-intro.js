@@ -11,8 +11,8 @@ const PRO_SHOTS=CINE_D.intro.slice(0,4).reduce((a,d)=>(a.push(a[a.length-1]+d),a
 const PRO_TITLE=PRO_SHOTS[4]+PRO_T.titleAt;
 const PCAP_TXT=()=>[_('On the coast, the mist no longer lifts.','Sur la côte, la brume ne se lève plus.'),
   _('Out at sea, the Drowned Lighthouse stands dark. For centuries, its light guided the ships.','Au large, le Phare Noyé se dresse, éteint. Pendant des siècles, sa lumière a guidé les navires.'),
-  _('The ships no longer return. The fishermen have dragged their boats onto the sand. They say the sea keeps what it takes.',"Les navires ne reviennent plus. Les pêcheurs ont tiré leurs barques sur le sable. Ils disent que la mer garde ce qu'elle prend."),
-  _('They say its keeper still watches up there.','On dit que sa gardienne veille encore là-haut.')];
+  _('The ships no longer come back. The fishermen have pulled their boats up onto the sand. They say the sea keeps what it takes.',"Les navires ne reviennent plus. Les pêcheurs ont tiré leurs barques sur le sable. Ils disent que la mer garde ce qu'elle prend."),
+  _('They say its keeper is still up there, keeping watch.','On dit que sa gardienne veille encore là-haut.')];
 const PSFX=[[0,'swell'],[2,'foghorn'],[PRO_SHOTS[1],'rumble'],[PRO_SHOTS[1]+1.5,'crackedBell'],[PRO_SHOTS[2],'swell'],[PRO_SHOTS[2]+.8,'boats'],[PRO_SHOTS[3],'glints'],[PRO_SHOTS[3]+1.5,'lanternHum'],
   [PRO_SHOTS[4]+.35,'sandStep'],[PRO_SHOTS[4]+.85,'sandStep'],[PRO_SHOTS[4]+PRO_T.walk,'land'],[PRO_TITLE+.4,'sting']];   // A : corne de brume au loin ; B : « aucune cloche ne lui répond » (cloche fêlée) ; C : bateaux qui grincent ; D : la lueur vibre ; E : pas du Veilleur sur le sable
 /* the shots are drawn by CDA.intro (82-cine-da.js, 83-cine-plans-intro.js): the Stone Lighthouse of the game, the Watcher seen from behind in the title shot */

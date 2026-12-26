@@ -20,7 +20,7 @@ const F1={
  avance(){const F=S.f,M=F.mort,e=gt-M.t0;M.b.y=M.y0-14*e3(S1(e,.2,.62));F.cam=cam(M,e);F.r=M.r0.map(v=>v*(1-e3(S1(e,.2,1.8))))},
  frere(b,T,o){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0||b!==M.b)return;const trem=e>2.4&&e<3.6?1.1*Math.sin(T*19):0;o.br=0;o.w=0;o.marche=.8*Math.sin(Math.PI*S1(e,.2,.8));o.dx=P.dx(e);o.yaw=0;o.genou=P.g(e);o.pen=P.pen(e)+am(e,1.62,-.03,14,6);o.pose={hn:[P.nx(e),P.ny(e)+trem],hf:[P.fx(e),P.fy(e)],palm:e<.8?'up':e<1.75?'down':e<3.8?'up':'down'};
   o.tl=S1(e,...TF1.lanterne);o.fonte=e3(S1(e,...TF1.fonte))*.96;o.chaud=e3(S1(e,2.5,3.2));o.vie=(1-.35*e3(S1(e,.1,1.5))+.3*e3(S1(e,2.4,3)))*(1-e3(S1(e,...TF1.eteint)));o.bob=0;o.penche=.12*e3(S1(e,3.6,4))},
- gestes(T,h){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0)return;h.k=1;h.sq=1;h.air=0;h.side=0;h.y=h.gy=VY;h.pose=vit(e)>.12?'walk':'idle';
+ gestes(T,h){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0)return;h.k=1;h.saut=null;h.air=0;h.side=0;h.y=h.gy=VY;h.pose=vit(e)>.12?'walk':'idle';
   /* il baisse la lanterne à hauteur de la main tendue, puis la relève */
   const k=e3(S1(e,1.9,2.5))*(1-e3(S1(e,3.95,4.45))),q=am(e,2.5,.02,7,3)*k,mx=(a,b)=>a+(b-a)*k;if(k>0){h.pose='idle';h.o={hand:[mx(40,50),mx(-64,-50)],staff:[[mx(37,16),mx(0,-14)],[mx(43,90)+q*60,mx(-140,-98)]],glow:.25+.5*k,lit:k>.4?1:0,dx:4*k,anim:{lampe:-.6*k+am(e,2.45,.12,6,2.2)+.03*Math.sin(T*2.6)}}}else h.o={vit:TF1.pas*vit(e)};
   if(e<.35){h.glow=Math.max(h.glow,1-e/.35)}},

@@ -12,6 +12,7 @@ js/09-cour-chats.js
 js/09-cour-decor.js
 js/09-cour-mannequin.js
 js/09-cour-vharos.js
+js/09-cour-fillette.js
 js/09-cour-combo.js
 js/09-cour-jeu.js
 js/09-cour-son.js
