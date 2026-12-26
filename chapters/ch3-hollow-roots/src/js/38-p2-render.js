@@ -107,7 +107,7 @@ let CR={ch:[CXc,300],top:[CXc-100,200],hand:[CXc-80,330],head:[CXc-40,170]};   /
 function ctrDraw(C,L,ch,feet,t){const u=C.u;if(C.kind==='ult'||C.kind==='rage'){CF3.dev(X,L);return}   /* 29-contres-rages.js, 29-contres-ultimes.js */
   if(u<0||u>3.4)return;const v=u-RI;
   if(C.kind==='onde'){const x0=VX+40,x1=feet[0]-30,f=E3(clp(u/RI,0,1)),xf=lerp(x0,x1,f),fade=1-clp((u-RI)/.7,0,1);
-    for(let k=0;k<3;k++){const xx=xf-k*26,r=lerp(70,120,f)-k*12;if(xx<x0||fade<=0)continue;X.save();X.globalAlpha=fade*(1-k*.2);X.translate(xx,VY+4);X.scale(1,1.15);croissant(X,0,-r*.55,0,r,'rgba(255,190,80,.4)',.55);croissant(X,0,-r*.55,0,r*.88,'rgba(255,224,138,.85)',.45);croissant(X,0,-r*.55,0,r*.62,'rgba(255,251,234,.9)',.32);X.restore()}
+    for(let k=0;k<3;k++){const xx=xf-k*26,r=lerp(70,120,f)-k*12;if(xx<x0||fade<=0)continue;X.save();X.globalAlpha=fade*(1-k*.2);LB.matiere.cri(X,xx+r*.35,VY+4-r*.55,0,r*.95,r*.3,r*.13,u+k,'or',k);X.restore()}
     if(v>=0){for(let i=0;i<3;i++){const q=(v-i*.12)/.7,r=24+110*E3(clp(q,0,1));LB.fx.onde(X,ch[0],ch[1],r,r,q,11-i*2,OND_A,i*1.9)}petalsFall(X,ch[0],ch[1]-40,v,77,['#ffe08a','#fffbea','#ffae2a'])}}
   if(C.kind==='boule'){const W0=.1,T0=C.top,A=[D3.CER.ball()[0],D3.CER.ball()[1]+BR*.7],Hh=[ch[0],ch[1]-14];   /* la boule repoussée revient violemment : arrachée de la garde, elle fend l'air au bout de sa chaîne et s'écrase sur la tête du chef, puis rebondit dans le tas */
     let p,r=BR,al=1;
@@ -125,7 +125,7 @@ function ctrDraw(C,L,ch,feet,t){const u=C.u;if(C.kind==='ult'||C.kind==='rage'){
    u : temps de la planche (P2.ctr), u = t - départ du contre + off ; la lanterne se lève à u = off. mid : avant le Veilleur ; over : après lui. */
 const CT2=P2.ctr,CA2=CT2.off;
 /* départ : un trait d'ambre file de la lanterne à la matière du sort (court, net, aucun anneau) */
-function spark2(c,L,p,u){if(u<0||u>.32)return;const q=E3(u/.2),f=1-clp((u-.18)/.14,0,1),e=L2(L,p,q),s=L2(L,p,Math.max(0,q-.35));strk(c,[s,e],[[7,'rgba(255,190,80,'+.3*f+')'],[2.6,'rgba(255,224,138,'+f+')'],[1,'rgba(255,251,234,'+f+')']])}
+function spark2(c,L,p,u){if(u<0||u>.32)return;const q=E3(u/.2),f=1-clp((u-.18)/.14,0,1),e=L2(L,p,q),s=L2(L,p,Math.max(0,q-.35));LB.matiere.file(c,v=>L2(s,e,v),0,1,u*3,'or',5*f)}
 /* la bougie du dernier Marcheur repoussé (couché devant le Veilleur, 28-p1-render.js) : sa flamme part au contre */
 const candleOf=th=>{if(!th)return[VX+176,VY-17];const w=walkerOf(th,resT(th));return[w.x+46-14*w.s,w.y-17]};
 /* les racines plantées devant le bouclier (position des racines du sort, 38-p2-render : x = VX + 46 + j × 22) */

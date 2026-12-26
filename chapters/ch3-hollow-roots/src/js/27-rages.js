@@ -37,7 +37,7 @@ function ribbonR(c,P,w0,w1,col,rim,vein,thorn,amb){const n=P.length;if(n<2)retur
   if(thorn)for(let i=2;i<n-1;i+=2){const p=P[i],q=P[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),sd=i%4?1:-1,nx=-Math.sin(an)*sd,ny=Math.cos(an)*sd,w=(w0+(w1-w0)*i/(n-1))/2,L=w+4+w0*.12;
     c.fillStyle=col;c.beginPath();c.moveTo(p[0]+Math.cos(an)*4,p[1]+Math.sin(an)*4);c.lineTo(p[0]+nx*L+Math.cos(an)*6,p[1]+ny*L+Math.sin(an)*6);c.lineTo(p[0]-Math.cos(an)*4,p[1]-Math.sin(an)*4);c.fill()}
   if(vein){c.strokeStyle=vein;c.lineWidth=Math.max(1,w0*.12);c.lineCap='round';c.beginPath();P.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
-  if(amb>0){c.lineCap='round';c.lineJoin='round';for(const [k,cc] of[[1,'rgba(255,190,80,'+.35*amb+')'],[.45,'rgba(255,214,120,'+amb+')'],[.18,'rgba(255,251,234,'+amb+')']]){c.strokeStyle=cc;c.lineWidth=Math.max(1.2,w0*k);c.beginPath();P.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}}
+  if(amb>0)LB.matiere.coule(c,P,u=>Math.max(1.6,(w0+(w1-w0)*u)*.42),Math.min(1,amb*1.1),gt,'or')}
 /* g : s depuis le début de la pousse ; o.rg : sève 0..1 ; o.burn(b) : ambre 0..1 (1 et plus : brûlée) ; o.fall : s depuis la cassure ; o.col, o.rim, o.vc */
 function drawTangle(c,TG,g,o){o=o||{};const col=o.col||'#14180f',rim=o.rim||'rgba(214,214,160,.34)',vc=o.vc||'185,207,90';
   for(const b of TG){const rv=RGc((g-b.t0)/b.dur,0,1);if(rv<=0)continue;const n=b.pts.length-1,f=rv*n,i0=Math.floor(f),P=b.pts.slice(0,i0+1);

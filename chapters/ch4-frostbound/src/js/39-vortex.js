@@ -94,8 +94,7 @@ const torrent=(c,o,puce,dos)=>{const M=MAT.encre,{t,T}=o,hs=T-TV.encre.ferme,f0=
     /* le brin détourné : ce qui vient de l'œil entre dans la boule, ce qui avait déjà passé le dôme continue */
     const cou=[];if(q&&t-lim>0){const A=flot.filter(p=>p[3]/2<Math.min(EN.D[0]*.9,t-lim)),B=flot.filter(p=>p[3]/2>=t-lim);if(A.length)cou.push(A.concat(boit));else if(boit.length>1)cou.push(boit);if(B.length)cou.push(B)}else cou.push(flot);L.push([cou,i])});
   /* corps mat en trois tons, un reflet mouillé court dessus */
-  [1,.7,.4].forEach((m,j)=>{for(const [cou,i]of L)for(const r of cou)bande(c,r,M.av[j],m,j*.1,t+i)});
-  for(const [cou,i]of L)if(BRE[i][1]>9)for(const r of cou)for(let s=0;s<2;s++){const f=(t*1.1+s*.5+i*.3)%1,n=r.length;bande(c,r.map((p,j)=>[p[0],p[1],p[2]*Math.max(0,1-Math.abs(j/n-f)/.16),p[3]]).filter(p=>p[2]>.3),M.fil,.15,-.5,0)}
+  /* chaque brin est une coulée d'encre de la matière commune : pelures, filets, gouttes, sans bord découpé */for(const [cou,i]of L)for(const r of cou){const n=r.length-1;if(n>0)LB.matiere.coule(c,r,u=>{const q=u*n,k=Math.min(n-1,q|0);return lp(r[k][2],r[k+1][2],q-k)*1.05},1,t*1.4+i,'encreV',30)}
   /* les gouttes qu'il arrache et projette */
   if(!dos)for(let i=0;i<34;i++){const tb=lp(f0,f1,(i+.5)/34),a=t-tb;if(a<0||a>FE.fin)continue;const h=Math.max(0,a-FE.D[0])*(20+60*HZ(i,61)),p=FE.chemin(o.src,.1+1.15*HZ(i,62),EN.ep,a,k);puce(c,p[0]+8*HZ(i,63)-4,p[1]-h*.55+70*Math.pow(Math.max(0,a-FE.D[0]-FE.D[1]*.7),2),Math.atan2(1,-1)+a*2,.55+.6*HZ(i,64),1-w(a,FE.fin-.12,FE.fin),i,0)}
   /* là où il frappe le bord : l'écume d'encre */
