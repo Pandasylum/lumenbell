@@ -11,7 +11,7 @@ const TG={final:{len:COMBO.TF.len,hit:99,tell:99},block:{len:3.200,hit:1.500,tel
  pierce:{len:5,hit:1.500,tell:.4,dur:{easy:1.300,normal:1,hard:1},jet:.16,vol:.18,repos:1.500},             /* hit : le manteau s'ouvre ; dur : il reste ouvert ; jet, vol : le caillou part, puis touche */
  hammer:{len:6,hit:1.550,tell:.4,n:{easy:4,normal:6,hard:8},base:.55,pousse:.42,cran:.16,retour:.5,apres:2.200}};   /* n : appuis ; base : où le souffle s'arrête d'abord (1 : contre lui) ; il regagne pousse par seconde, un appui rend cran */
 const REGLE={touche:.1,grace:.3,casse:.14,fin:.12,alerte:.75};   /* sans dôme : touché après le contact ; marge si le sort l'entoure ; coup compté après la casse ; relâcher admis juste avant la fin ; alerte (part de la fatigue) */
-const FL=LB.flot(HX,SOL,R,[.34,.42,.36]),VX=LB.vortex.make({rim:a=>'rgba(244,236,206,'+a+')'});VX.NOY.t.paille=['#3a2630','#8a6352','#cba07c','#f6d9b4'];VX.NOY.sh.paille='fibre';
+const FL=LB.flot(HX,SOL,R,[.34,.42,.36]),VX=LB.vortex.make({rim:a=>'rgba(244,236,206,'+a+')'});VX.NOY.t.paille=['#3a2630','#8a6352','#cba07c','#f6d9b4'];
 let J=null,H=1e6;
 /* Feinte : deux temps par tour. f = feinte (corde courte, la boule s'arrête avant lui), v = vrai coup, r = le coup qui revient quand on a répondu à une feinte (même règle qu'au C4) */
 const SUITES=[['f','v'],['v','f'],['f','v'],['f','f'],['v','f']],suite=b=>SUITES[Math.floor((b==null?0:b)*1.37)%SUITES.length].map((k,i)=>({k,h:TG.feinte.hits[i]}));

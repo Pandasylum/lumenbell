@@ -6,9 +6,8 @@ const SO4=(()=>{const {T,TAU,lp,rn,poly,brise,ligne,lisse,cristal}=K4,{S01,P2,PP
 const pointe=(c,x,y,h,lean)=>{if(h<1)return;c.save();c.translate(x,y+2);c.rotate((lean||0)*.6);G4.gPt(c,Math.abs((x*7+y)|0),0,2,h/44,1);c.restore()};
 const glacon=(c,x,y,a,l)=>G4.dEclat(c,x,y,a,l/23);
 /* gerbe d'éclats de glace, u secondes après le choc. o : n, v vitesse, s taille, a0 et da secteur, sol, vie, seed, feu */
-function eclats(c,x,y,u,o){const n=o.n||14,vie=o.vie||.8;if(u<0||u>vie)return;const r=rn(o.seed||3),k=u/vie,g=c.globalAlpha,v0=o.v||260;c.globalAlpha=g*(1-k*k*k);
-  for(let i=0;i<n;i++){const a=(o.a0==null?-Math.PI:o.a0)+r()*(o.da==null?Math.PI:o.da),v=v0*(.35+r()),s=(o.s||7)*(.5+r()),w=(r()-.5)*16,ph=r()*TAU,px=x+Math.cos(a)*v*u;let py=y+Math.sin(a)*v*u+450*u*u,ro=ph+w*u;if(o.sol!=null&&py>o.sol){py=o.sol+(i%3)*2;ro=i%2?.1:-.1}glacon(c,px,py,ro,s*1.35)}
-  c.globalAlpha=g;FX.gerbe(c,x,y,Math.max(.001,k*.9),Math.round(n*.8),v0*.42,o.feu?'#ffc768':'#f7fffa',o.seed||3)}
+function eclats(c,x,y,u,o){const vie=(o.vie||.8)*1.1,a0=o.a0==null?-Math.PI:o.a0,da=o.da==null?Math.PI:o.da,s=o.s||7,v=o.v||260,n=o.n||14;if(u<0||u>vie)return;LB.matiere.eclats(c,x,y,u,Math.min(44,Math.round(n*1.2)),v*1.35,(o.seed||3)%90,{n:'givre',vie,g:640,s:.55+s*.115,fin:.88,an:a0+da/2,ouv:da,sol:o.sol});
+  if(n>5)LB.matiere.bouffee(c,'glacee',x,y+4,u,v*.34,v*.22,(o.seed||3)%80,{dur:vie*.8,v:.78,g:26,a:.8})}
 function choc(c,d,p){if(d<0||d>.3)return;const v=d/.3;LB.matiere.rais(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),FROID3);FX.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)}
 /* ---------- givre sur la lame ---------- */
 const surLame=(c,st,f)=>{c.save();c.beginPath();c.rect(-300,-300,1600,GY+297);c.clip();c.translate(SX+st.H[0],GY+st.H[1]);c.rotate(st.A);f();c.restore()},C_=cristal;
