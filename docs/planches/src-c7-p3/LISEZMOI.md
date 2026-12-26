@@ -9,3 +9,4 @@ Lire d'abord `PLAN.md` (sorts, gestes, temps), puis `A-CORRIGER-AU-CODAGE.md` (p
 - Le corps du Premier vient de `src-c7-p2/` (manteau, retouches) ; il ne se corrige que là.
 
 Règles de la phase : partie 1, nos coups ne cassent que les fils, jamais le Premier ; partie 2, il se bat avec nous et l'Umbryn est blessé, ses plaies restent ouvertes.
+- `esprits7.js` (E7) : au final, chaque ancien Veilleur revient en esprit géant fait de son élément (Kevin, 26 déc., « un esprit de leurs éléments qui reprends les codes »). Le dessin vient de FA (`src-c7-communs/fantomes.js`), jamais refait : `mue` change chaque point en matière. `python3 build-esprits.py` construit `../c7-esprits-final.html` (plans : `esprits-plans.js`) et y remplace l'aidant de l'attaque 1 ; `build.py` n'est pas touché.
