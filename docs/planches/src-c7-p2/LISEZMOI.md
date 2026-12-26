@@ -20,6 +20,7 @@ Tout dépend du temps donné, sans mémoire : on peut s'arrêter, revenir, ralen
 Noirceur de l'esprit blanc (`noir`) : rage 1 de .12 à .54, rage 2 de .34 à .74, ultime jusqu'à 1 (seul le visage reste blanc). Elle repart de ce que notre contre a laissé (`RE`).
 Blessures (`us`) : 1 la manche, 2 la cape ; `vo` : dos ployé. En Facile et Normal, pas de rage 2 : la cape s'ouvre à l'ultime.
 26 déc. 2026 : levée, marche, arrivée et sommet refaits après le refus de Kevin. Les sorts, rages et ultime gardent l'ancien manteau, à reprendre ensuite avec `manteau.js`.
+Trône presque de profil (`TF`, `TS`), comme celui qui s'y assoit. Il longe le sceau par derrière sans y poser le pied (`CH`). `EA.garde(P,pas,len)` : le nouveau corps debout à sa place de combat, déjà employé par « Il nous éprouve », à reprendre pour les sorts.
 Le dôme est entier pendant ce combat (proposition) : il ne s'ouvre qu'avec l'Umbryn.
 Musique : phase II validée (note c7-musique). Voix : `src-c7-voix/premier-1-approche.mp3`.
 Deux cadres : téléphone et PC en 16:9 (`VUE.pc`, boutons dans la page). Sur PC, la caméra va chercher le Premier sur son trône (`vise`, `sur`) à l'entrée et à la défaite ; le trône et le cadre du téléphone ne bougent pas.
