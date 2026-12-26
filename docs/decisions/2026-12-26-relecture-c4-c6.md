@@ -1,10 +1,10 @@
 # Relecture en images des Chapitres IV à VI (26 décembre 2026)
 
-Demande : la Direction, nuit du 26 au 27 décembre. Pas encore jugé : Kevin voit les avant/après avant la fusion.
+Demande : la Direction, nuit du 26 au 27 décembre. Validé par Kevin sur les avant/après, 26 déc., 23 h 50 UTC : « cloche, cerf, C4-C6 oui, tu pourras fusionner quand tu peux ».
 Aucun geste, temps, fenêtre, son ni texte ne change.
 
 ## Chapitre IV (14 points)
-Ombres, eau et esprit bien placés autour du dôme ; vague et encre sans bord découpé ; chaîne, reflet, rayonnage et éclats qui reposent sur quelque chose ; le meuble tombé sur le quai se couche, avec son épaisseur ; lune derrière les nuées. 16 images de référence changent : à reprendre seulement après l'accord de Kevin.
+Ombres, eau et esprit bien placés autour du dôme ; vague et encre sans bord découpé ; chaîne, reflet, rayonnage et éclats qui reposent sur quelque chose ; le meuble tombé sur le quai se couche, avec son épaisseur ; lune derrière les nuées. 16 images de référence changent : reprises avec cet accord.
 
 ## Chapitre V (3 points)
 - Phase II : le vieil homme respire, sa barbe bouge, il se protège le visage aux grands chocs (`sec` de force 9 et plus).

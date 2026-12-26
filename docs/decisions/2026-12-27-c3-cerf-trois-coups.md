@@ -12,4 +12,4 @@ Retour de Kevin, 0 h 28 : « plus de blessure logique (et il perd une corne déj
 - Chaque flèche laisse un trou où elle entre (épaule) et un plus large où elle ressort (cuisse, fibres poussées dehors). Le bois se fend dans le sens de son fil, couve, s'éteint, et reste ouvert jusqu'à la fin de la scène.
 - En Difficile, la corne perdue à la rage 2 reste au sol : le dernier coup la fait seulement glisser. En Facile et en Normal, elle tombe toujours ici, pour la première fois.
 
-À juger par Kevin sur le film et la suite serrée du 27 décembre.
+Validé par Kevin sur le film et la suite serrée, 26 déc., 23 h 50 UTC : « cloche, cerf, C4-C6 oui ».
