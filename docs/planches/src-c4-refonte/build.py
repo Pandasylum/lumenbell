@@ -6,7 +6,7 @@ import os,sys,re,pathlib,json
 part=sys.argv[1];R=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else '/home/user/lumenbell');H=pathlib.Path(__file__).resolve().parent
 rd=lambda p:(R/p).read_text(encoding='utf-8');own=lambda f:(H/f).read_text(encoding='utf-8')
 P='docs/planches/'
-SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','26-foudre.js','27-impact.js','33-volume.js']
+SH=['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','26-foudre.js','27-impact.js','33-volume.js']
 CHARTE=lambda:"LB.mem=LB.mem||{onLost(){},watch(){},keep(){}};\n"+rd('shared/js/35-charte.js')
 shared=''.join(rd('shared/js/'+f)+'\n' for f in SH)+"LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=60;\n"
 def sub(s,a,b,n=1):

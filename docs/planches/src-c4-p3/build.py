@@ -6,7 +6,7 @@ import sys,pathlib
 R=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell')
 H=pathlib.Path(__file__).parent
 rd=lambda p:(R/p).read_text(encoding='utf-8')
-shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js'])
+shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js'])
 own=''.join((H/f).read_text(encoding='utf-8')+'\n' for f in ['decor.js','boss.js','main.js'])
 js=f"""(()=>{{'use strict';
 {shared}

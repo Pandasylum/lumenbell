@@ -35,7 +35,7 @@ function resetRetryLabel(){abandonT=0;clearTimeout(abandonTm);try{$('retryBtn').
 function abandonRun(){
   if(abandonT){resetRetryLabel();restartRun();return}
   abandonT=1;$('retryBtn').textContent=_('Give up?','Abandonner ?');
-  say(_('Press Retry again to give up the run and start over from Phase I.','Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I.'));
+  say(_('Press Retry again to give up this run and start over from Phase I.','Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I.'));
   abandonTm=setTimeout(resetRetryLabel,3000);
 }
 /* Réessayer : relance la phase en cours, sans carte ni lore. */

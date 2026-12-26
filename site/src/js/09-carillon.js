@@ -12,7 +12,9 @@ const LIEU={
  1:{num:1,ciel:[[0,'#120c2a'],[.45,'#3d2a5c'],[.8,'#96587c'],[1,'#e0977f']],R:['#160f2c','#2c1f48','#54396e','#8a5f8c','#c795a4','#ffe0cc'],lu:['#fbeae6','#e6c5cc','#b98fae','#7e5d8c'],P:['#140c1e','#251833','#40294c','#644468','#98708a','#efc9bd'],sol:'pont'},
  2:{num:1,ciel:[[0,'#061a26'],[.5,'#124049'],[.85,'#3d8383'],[1,'#8cc2b2']],R:['#06181f','#0f2f38','#235358','#4b8783','#94c4b6','#e6faef'],lu:['#f3fbf2','#cfe7dc','#93bdb6','#548a8c'],P:['#07161c','#11282f','#214248','#3b6568','#74a09c','#d2efe4'],sol:'recifs'},
  3:{num:1,ciel:[[0,'#0a1712'],[.5,'#1d3a2b'],[.85,'#5a7d55'],[1,'#a9bd85']],R:['#0a1611','#172c20','#315039','#5f8158','#a4bd86','#f0f7d2'],lu:['#fbfae6','#e2e6bf','#aebb8d','#71875f'],P:['#0c140f','#1a271c','#2f402e','#4c6146','#84977a','#dbe6c4'],sol:'bois'},
- 4:{num:1,ciel:[[0,'#071634'],[.5,'#15376b'],[.85,'#4a82bb'],[1,'#a9d0ea']],R:['#0a1a3a','#173463','#33619a','#6b9dcb','#b3d7ef','#ffffff'],lu:['#ffffff','#e6eff8','#b1c9e2','#6f93bd'],P:['#0b1730','#172a50','#2c4677','#4d6da3','#8db0d8','#eaf6ff'],sol:'glace',neige:1}};
+ 4:{num:1,ciel:[[0,'#071634'],[.5,'#15376b'],[.85,'#4a82bb'],[1,'#a9d0ea']],R:['#0a1a3a','#173463','#33619a','#6b9dcb','#b3d7ef','#ffffff'],lu:['#ffffff','#e6eff8','#b1c9e2','#6f93bd'],P:['#0b1730','#172a50','#2c4677','#4d6da3','#8db0d8','#eaf6ff'],sol:'glace',neige:1},
+ 5:{num:1,ciel:[[0,'#14161c'],[.45,'#353941'],[.8,'#7b7f86'],[1,'#b5b6b7']],R:['#15171c','#2a2d34','#4b4f57','#7d8188','#b4b6b8','#f0efec'],lu:['#fbfaf6','#dfdfdd','#b3b5b8','#7c8087'],P:['#101217','#1f2127','#373a42','#5b5f68','#92959c','#e2e2e0'],sol:'cendre'},
+ 6:{num:1,ciel:[[0,'#0d0820'],[.45,'#2b1c50'],[.8,'#6a4c9a'],[1,'#b08ed0']],R:['#0e0922','#20163f','#40306c','#6e559f','#ab91d0','#eee2fb'],lu:['#f8f1fd','#dccdee','#a98fd0','#6b529b'],P:['#0f0a1e','#1d1534','#352957','#594782','#8d78b8','#dfd0f4'],sol:'rempart'}};
 LIEU.L=LIEU.V=LIEU.k;
 /* ---------- le lieu : une baie de clocher ouverte sur le pays du chapitre ---------- */
 function pierres(c,x,y,w,h,R,o){const r=rn(o.seed);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=css(R[0]);c.fillRect(x,y,w,h);
@@ -43,6 +45,17 @@ function lieu(c,G){const {W,H,g,u,bx0,bx1,yB}=G,P=LIEU[g],hz=yB*.78,mR=Math.min(
     [[.07,.9,.17],[.25,.55,.3],[.6,.5,.32],[.93,1,.14],[.79,.62,.26]].forEach(([x,k,v],i)=>{const X=bx0+w*x,q=w*.022*k*1.5,s=X<Mx?1:-1,q2=rn(60+i),top=-10,bot=hz*1.12+yB*.1*k,T0=css(ramp(P.R,v)),S=new Path2D();S.moveTo(X-q*2.4,bot);S.quadraticCurveTo(X-q*.9,bot-yB*.12*k,X-q*.8,hz*.6);S.lineTo(X-q*.55,top);S.lineTo(X+q*.55,top);S.lineTo(X+q*.8,hz*.6);S.quadraticCurveTo(X+q*.9,bot-yB*.12*k,X+q*2.6,bot);S.closePath();c.fillStyle=T0;c.fill(S);
       c.save();c.clip(S);c.fillStyle=css(ramp(P.R,v+.22));c.fill(S);c.save();c.translate(-s*q*.42,-q*.2);c.fillStyle=T0;c.fill(S);c.restore();B(c,S,[X-q*2,0,q*4,bot],26,css(P.R[0],.4),70+i,1.55,yB*.12,q*.14);c.restore();
       c.strokeStyle=T0;c.lineCap='round';for(let j=0;j<3;j++){const y=yB*(.12+j*.15+q2()*.06),d=j%2?1:-1,l=w*(.05+q2()*.05)*k;c.lineWidth=q*(.55-j*.1);c.beginPath();c.moveTo(X,y+q);c.quadraticCurveTo(X+d*l*.5,y,X+d*l,y-yB*.09);c.stroke();c.lineWidth=q*.22;c.beginPath();c.moveTo(X+d*l*.5,y+q*.2);c.quadraticCurveTo(X+d*l*.7,y+yB*.01,X+d*l*1.2,y-yB*.01);c.stroke()}});mer(hz*1.14,yB*.05,17,.18)}
+  else if(P.sol==='cendre'){/* le hameau au pied de la tour, sous la cendre : une seule pente, chaque maison posée dessus et enfouie au même niveau */
+    tr(bx0+w*.2,yB*.52,.34);const q=rn(5),K={pierre:P.R,etole:['#5b5f67','#9a9da1','#c3c4c5','#dededc','#f2f1ee','#ffffff'],corne:P.R.slice(0,4),ombre:P.R.slice(0,3)},pente=(y,a,v,s)=>{const S=new Path2D(),n=8;S.moveTo(0,H);S.lineTo(0,y);for(let i=0;i<n;i++)S.quadraticCurveTo(W*(i+.5)/n,y-a*(.5+q()),W*(i+1)/n,y+a*(q()-.5)*.6);S.lineTo(W,H);S.closePath();c.fillStyle=lg(c,0,y-a,0,y+a*5,[[0,css(ramp(P.R,v+.2))],[.35,css(ramp(P.R,v))],[1,css(ramp(P.R,v*.4))]]);c.fill(S);B(c,S,[0,y-a,W,a*6],40,css(P.R[5],.1),s,.03,W*.1,yB*.008)};
+    pente(hz*.98,yB*.02,.56,61);
+    for(const [x,y,l,s] of[[.34,1.015,.05,2],[.45,1.03,.056,5],[.66,1.02,.05,9],[.76,1.035,.058,12]])LB.vol.maison6(c,bx0+w*x,hz*y,w*l,w*l*.42,s,.42,{R:K,d:bx0+w*x<Mx?1:-1});
+    pente(hz*1.022,yB*.016,.5,71);
+    for(const [x,y,l,s] of[[.04,1.13,.1,3],[.24,1.115,.085,7],[.56,1.12,.09,11],[.86,1.13,.1,14]])LB.vol.maison6(c,bx0+w*x,hz*y,w*l,w*l*.42,s,.34,{R:K,d:bx0+w*x<Mx?1:-1});
+    pente(hz*1.105,yB*.024,.4,81);
+    for(let i=0;i<150;i++){c.globalAlpha=.2+q()*.5;c.fillStyle=q()<.6?'#d9d9d6':'#8b8e94';c.beginPath();c.ellipse(q()*W,q()*yB,(.8+q()*q()*2.6)*Math.max(.8,u),(.6+q()*1.2)*Math.max(.8,u),q()*3,0,TAU);c.fill()}c.globalAlpha=1}
+  else if(P.sol==='rempart'){/* la tour de la porte et son rempart : ceux des Chapitres V et VI (33-bati.js), une seule échelle */
+    const K={pierre:P.R,lum:['#3a1f6a','#7b4fd0','#b98bff','#ecd8ff','#ffffff'],corne:P.R.slice(0,5),etole:P.R,ombre:P.R.slice(0,4),fer:P.P,rouille:P.P,laiton:P.P,toit:['#130b20','#2b1a45','#4b3170','#7253a0','#9f83c8','#cdbbe6','#f1eafa']},k=yB/430,X=Math.max(bx0+w*.27,W-675*k);/* sur un écran large et bas, le rempart va jusqu'au bord */
+    c.save();c.translate(X,hz*1.08);c.scale(k,k);c.translate(-480,-440);LB.vol.terres6(c,480,440,.98,{k:1,R:K});c.restore();mer(hz*1.17,yB*.05,17,.2)}
   else{tr(bx0+w*.22,yB*.48,.42);const q=rn(4);[[.05,.24,.1],[.16,.13,.07],[.36,.1,.06],[.62,.12,.08],[.78,.2,.09],[.94,.3,.11]].forEach(([x,h,l],i)=>recif(c,bx0+w*x,hz*1.08,w*l,yB*h*1.3,30+i,bx0+w*x<Mx?1:-1,P.R,P.R[3]));
     for(let j=0;j<3;j++){const y=hz*(1.03+j*.09),S=new Path2D();S.moveTo(0,H);S.lineTo(0,y);for(let x=0;x<=W;x+=W/9)S.quadraticCurveTo(x+W/18,y-yB*(.02+q()*.04),x+W/9,y+yB*(q()-.5)*.02);S.lineTo(W,H);S.closePath();c.fillStyle=css(ramp(P.R,.72-j*.2));c.fill(S);c.save();c.clip(S);c.translate(0,yB*.022);c.fillStyle=css(ramp(P.R,.56-j*.18));c.fill(S);c.restore();B(c,S,[0,y,W,yB*.2],26,css(P.R[4],.16),80+j,.04,W*.08,yB*.01)}
     for(let i=0;i<130;i++){c.globalAlpha=.25+q()*.6;c.fillStyle='#fff';c.beginPath();c.arc(q()*W,q()*yB,(.7+q()*q()*2.4)*Math.max(.8,u),0,TAU);c.fill()}c.globalAlpha=1}
@@ -83,6 +96,7 @@ return box=>{const $q=s=>box.querySelector(s),cv=$q('#hfCv'),cx=cv.getContext('2
   function geom(){const W=innerWidth,H=innerHeight,droit=H>W,low=!droit&&H<=520,V=MES[droit?'droit':low?'tel':'pc'],S=droit?Math.min(W/412,H/740):low?H/412:Math.min(W/1920,H/1080),L=page(),n=L.length;
     const v=k=>Math.max(PLANCHER[k]||0,V[k]*S),plus=(k,q)=>(v(k)-V[k]*S)*q;box.classList.toggle('droit',droit);
     for(const k of['h0','f0','f1','f2','f3','gi','wi','f4','w4','h4','g4','b0'])box.style.setProperty('--'+k,v(k)+'px');
+    /* une rangée d'onglets tient toujours dans l'écran */if(!droit){const m=groupes().length,z=Math.min(1,(W-12-(m-1)*v('g4'))/m/v('w4'));if(z<1){box.style.setProperty('--w4',v('w4')*z+'px');box.style.setProperty('--f4',v('f4')*z+'px')}}
     const yB=H-V.bas*S-plus('f2',1.25)-plus('f3',1.3)-plus('h4',1),ap=V.ap*S,u=low||droit?.62*S:S*1.25,ep=V.ep*S,bx0=Math.max(W*V.mx,V.min)+ep,bx1=W-bx0,po=V.po*S;
     box.style.setProperty('--lp',Math.max(56,bx0-ep)+'px');box.style.setProperty('--yi',(yB+ap+V.dy*S)+'px');
     /* autant de poutres qu'il en faut pour les plus grandes cloches */

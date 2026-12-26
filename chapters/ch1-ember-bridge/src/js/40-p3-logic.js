@@ -11,7 +11,7 @@ const RATK={
   greatsword:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4},{k:'gs',at:2.05}],cn:'plant',get name(){return _('War hammer','Marteau de guerre')}},
   avalanche:{hits:[{k:'ice',at:.9},{k:'ice',at:1.2},{k:'ice',at:1.5},{k:'ice',at:1.8},{k:'ice',at:2.1}],cn:'bat',get name(){return _('Ember hail','Grêle de braise')}},
   charge:{hits:[{k:'ram',at:1.0},{k:'stomp',at:1.75},{k:'geyser',at:2.5}],cn:'bell',get name(){return _('Charge, stomp and geyser','Charge, piétinement et geyser')}},
-  whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('The Chained Ball','La boule enchaînée')}},
+  whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('Ball and Chain','La boule enchaînée')}},
   sword2:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4}],cn:'plant',get name(){return _("Hammer combo","Combo de marteau")}},
   breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},hq:true,cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
@@ -169,7 +169,7 @@ function rResolve(h){
     /* enchaînement : l'étourdissement s'arrête assez tôt pour pouvoir bloquer le coup suivant */
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
     LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:undefined});p.lasso=h.k==='whip';
-    if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
+    if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down at the top of the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }
 }
@@ -179,7 +179,7 @@ function rAtkEnd(){
   if(a.miss===0){
     if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
     const k=a.ult?contreRage(a.lv):RATK[a.kind].cn;R.cn={sort:a.ult?null:a.kind,k,t:0,hit:false,lv:a.lv||0};if(RIP_T[k])RIP.lance(R,k);b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
-    snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Riposte!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
+    snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Counterattack!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
   }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at,a.ult?null:a.kind);b.s='fail';b.t=0}
 }
 function startFinale(){
@@ -200,7 +200,7 @@ function rDamage(k,c){
     R.recoil=1;corneCede();
     if(k==='cloche'){R.u1=true;R.bhp=0;R.rip=null;startFinale();return}
     R.hitstop=.12;R.rep=Math.max(R.rep,R.time+RIP_T[k].pose-RIP_T[k].choc);ragePayee(c);
-    say(_('Riposte landed.','Riposte réussie.'));return;
+    say(_('Counterattack landed.','Riposte réussie.'));return;
   }
   if(k==='bolt'){   /* la foudre : la dernière rage de sa première vie, celle qui le ramène à la vie */
     const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   /* là où la foudre frappe : la tête, ou la grande corne à la première foudre de la seconde vie (rendu : 48-p3-render.js) */
@@ -213,12 +213,12 @@ function rDamage(k,c){
       if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.cut3) */
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
         qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
-        R.boss.s='heal';R.boss.t=0;R.atk=null;RACCORD.prend(.12);say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
+        R.boss.s='heal';R.boss.t=0;R.atk=null;RACCORD.prend(.12);say(_("With a dying cry, the Colossus gets all his health back.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
     }
     ragePayee(c);
-    say(_('The bell calls down the lightning on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
+    say(_('The bell calls lightning down on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
     return;
   }
   R.bhp=Math.max(0,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;sHit();
@@ -233,7 +233,7 @@ function rDamage(k,c){
   if(R.bhp<=0){
     R.boss.s='dead';R.boss.t=0;R.mode='won';R.endIn=3.2;R.cn=null;
     say(_('The Colossus collapses. Victory.','Le Colosse s\'effondre. Victoire.'));
-  }else say(_('Riposte landed.','Riposte réussie.'));
+  }else say(_('Counterattack landed.','Riposte réussie.'));
 }
 /* point du corps du Colosse tel que le rendu l'a dessiné à la dernière image (COL3.k : coeur, tete, corne…), sinon la valeur par défaut */
 function cn3Point(n,def){const k=typeof COL3!=='undefined'&&COL3.k;return k&&k[n]?k[n].slice():def}
@@ -283,9 +283,9 @@ function rEnd(){
   const sp=R.mode==='space',win=R.mode==='won'||sp;
   if(sp&&!R.apercu){LB.store.set(LB.key('end'),'1');LB.menu.update()}   /* accès par URL : aucune progression écrite */
   const o={onGo:start,onMenu:sp?null:toMenu,clear:sp,eye:sp?_('End of Chapter I · Next: Silent Bells','Fin du chapitre I · À suivre : Silent Bells'):win?_('Victory · Phase III','Victoire · Phase III'):_('Defeat · Phase III','Défaite · Phase III'),
-  title:sp?_(`The fire has gone out.`,`Le feu s'est éteint.`):win?_(`The Colossus collapses.`,`Le Colosse s'effondre.`):_('Struck down atop the tower.','Terrassé au sommet du Clocher.'),
+  title:sp?_(`The fire has gone out.`,`Le feu s'est éteint.`):win?_(`The Colossus collapses.`,`Le Colosse s'effondre.`):_('Struck down at the top of the tower.','Terrassé au sommet du Clocher.'),
   stats:_('Blocks ','Blocages ')+R.blocks+_(' · Perfects ',' · Parfaits ')+(R.pfs||0)+_(' · Hits taken ',' · Coups subis ')+R.taken+trStr(3),
-  desc:sp?_(`The Colossus is frozen in black stone, facing the bell. In his open hand lies a chain ring engraved with an erased name. In the beacon's light, the Watcher gazes at him for a long while.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. Atop the Bell Tower, the Colossus rules alone, and his fire will never die again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
+  desc:sp?_(`The Colossus has turned to black stone, facing the bell. In his open hand lies a link of chain, carved with a name that has been erased. In the light of the beacon, the Watcher looks at him for a long time.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. At the top of the Bell Tower, the Colossus rules alone, and his fire will never go out again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
   go:sp?_('Back to menu','Retour au menu'):win?_('Replay from Phase I','Rejouer depuis la phase I'):_('Retry Phase III','Réessayer la phase III')};
   if(R.apres!=null){o.desc='';o.bas=true}   /* l'outro vient de tout raconter : carte allégée, posée sur sa dernière image */
   if(sp&&RUN.on){o.eye=_('Trial by Fire · Complete','Épreuve du feu · Terminée');o.stats='';o.table=runTable()}
