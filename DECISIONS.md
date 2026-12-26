@@ -297,3 +297,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Verrous visuels : pièces validées à reprendre, images de référence, gros plans et fiche, une seule page de règles ; une image validée ne change plus sans les mots de Kevin · docs/decisions/2026-12-26-verrous-visuels.md
 - 2026-12-26 · Raccords des C5 et C6, œil neuf : tour posée sur sa terrasse, trois Veilleurs muets sculptés sur l'arc (`cleMuette6`), fers forgés sans cerne, arche arrachée entière ; un ornement appartient à une pierre · docs/decisions/2026-12-26-raccords-c5-c6-bis.md
 - 2026-12-26 · Défaite du Veilleur : une seule chute pour tout le jeu (`LB.chute`), son commun, écran de défaite à 1,3 s partout ; au C1 phase II il s'écroule sur son bloc · docs/decisions/2026-12-26-defaite-veilleur.md
+- 2026-12-26 · Consignes Relâcher et Percer : « la boule » et « le point faible » au lieu de « elle » et « il » · docs/decisions/2026-12-26-consignes-relacher-percer.md
