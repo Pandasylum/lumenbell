@@ -123,7 +123,7 @@ function vague(c,u,O,pl,D){const le=sm(w(u,O.l0,O.l1)),F=frontV(u,O),k=O.k(u);if
    for(const h of [O.t,O.t+.4,O.t+.8]){const d=u-h;if(d>0&&d<.45)M6.choc(c,[HX+RD+6,GY-58],d,.9,O.tn||'encre7',5)}}
   /* le pied de la lame passe devant tout le monde : on est dedans, pas devant */const X0=Math.max(-260,F-10),hs=22+10*le,sans=1-k;if(u>O.l1&&xb-X0>30){const P=[];for(let i=0;i<=26;i++){const x=lp(xb,X0,i/26),z=(hs+sans*92*Math.exp(-Math.pow((x-HX)/80,2)))*Math.min(1,(xb-x)/60+.05)*Math.min(1,(x-X0)/50+.15)+3*Sn(x*.05+u*15);P.push([x,B+12-z*.5,0,1,-z*.5,z*.5])}c.save();c.globalAlpha*=.94;M6.bande(c,P,u,.14,800,14,O.tn||'encre7');M6.bande(c,P.map(p=>[p[0],p[1]-p[5]*.7,0,1,-p[5]*.22,p[5]*.22]),u,.5,900,8,O.tn||'encre7');c.restore()}}}
 /* ce qui sort du puits passe devant son rebord du fond et derrière celui de devant */
-const duPuits=(c,f)=>{const [x,y,rx,ry]=UM.PUITS;c.save();c.beginPath();c.rect(-400,-300,1800,y+300);c.rect(-400,-300,400+x-rx+6,1200);c.ellipse(x,y,rx,ry,0,0,PI);c.clip();f();c.restore()};
+const duPuits=(c,f)=>{const [x,y,rx,ry]=UM.PUITS;c.save();c.beginPath();c.rect(-400,-300,1800,y+300);c.rect(-400,-300,400+x-rx+6,1200);c.ellipse(x,y,rx,ry,0,0,PI);/* couché vers nous, un bras passe par-dessus la margelle */c.moveTo(x-rx,y-9);c.lineTo(x-62,y-9);c.lineTo(x-62,y+31);c.lineTo(x-rx+30,y+60);c.lineTo(x-rx,y+150);c.closePath();c.clip();f();c.restore()};
 return{NU,umb,etat,brin,frange,doigtier,parNoeud,marionnette,clair:(...a)=>an0(...a),lieu,fils,main,volee,duelV,mart,cede,BOU,martDe,silhouette,colonne,garde,noir,cousu,cocon,brule,esprit,lien,dalle,vague,duPuits,init(){umb(()=>{UM.init();LI.init()});FIN.plans&&initF();umb(()=>{PA=pauM(.34,1);PD=pauM(.32,0);AV=avb()})}};
 function initF(){const g=K6.R.nuit;FIN.init();K6.R.nuit=g}
 })();
