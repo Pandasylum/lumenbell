@@ -15,7 +15,8 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 
 ## À savoir
 - Un combo : `SO7[salle][n] = {lab, mk(D, d), corps(s, m), fond, derr, dev, trac}`. `mk` rend les instants et les gestes `g`, `corps` la pose à l'instant `s`.
-- `PL.ET.rate` : 0 réussi, n le n-ième geste raté. `plan.noms()` donne les gestes du réglage en cours ; la page en fait ses boutons.
+- `PL.ET.rate` : 0 réussi, n le n-ième raté de `ratesC` (suite6.js) ; `plan.noms()` en donne la liste, la page en fait ses boutons.
+- **Tenir et relâcher** : tous les cas de `docs/GRAMMAIRE-SORTS.md`, avec les temps de `LB.TENIR_T`. Tenir : réussi, sans dôme, lâché trop tôt, appuyé trop tard. Relâcher : en plus, jamais relâché (la boule cède à `plein` + la garde du relâcher). Sans dôme, le souffle l'atteint 0,1 s après le bord. La boule du vortex grossit d'une braise à la fois (`pleineB`) ; lâchée trop tôt, elle retombe à la taille qu'elle a, et la ronde qui reste se referme sur lui. À reprendre tel quel dans les cinq autres salles.
 - L'arme se lève devant lui (`PO7.arme`) : derrière l'épaule, elle sort du cadre et la feinte ne se lit plus.
 - `det` d'un géant : le cinquième nombre est la force de la teinte, le sixième celle du halo, pour ce qui n'est pas son point faible.
 - Contre en deux coups : `DM` le menton, `DC` le crâne, où l'ombre se brise.

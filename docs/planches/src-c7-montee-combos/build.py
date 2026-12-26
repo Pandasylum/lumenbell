@@ -20,6 +20,11 @@ js=un(js,"{s:TG[k],jour:1,","{s:TG[k],jour:gP?1-.75*gP.emb:1,")
 js=un(js,"an=CN.corpsGarde(t0,d>=0?d:-1,g.pf);","an=CN.corpsGarde(t0,d>=0&&!g.vide?d:-1,g.pf);")
 js=un(js,"{ch:d>=0?d:-1,pf:g.pf,L:g.haut","{ch:d>=0&&!g.vide?d:-1,pf:g.pf,L:g.haut")
 js=un(js,"if(d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(","if(!g.vide&&d>=0&&d<1)apres.push(()=>{const f=()=>CN.arret(")
+# les ratés d'un tenir : sans dôme, appuyé trop tard (le dôme éclate dès l'appui), l'alerte de fatigue au même instant que LB.tenir
+js=un(js,"if(g.k==='tenir'||g.k==='relâcher'){const D0=s-g.t,","if((g.k==='tenir'||g.k==='relâcher')&&!g.sans){const D0=s-(g.tp||g.t),")
+js=un(js,"sm(w(D0,NI().tient*.62,NI().tient))","sm(w(D0,NI().tient*LB.TENIR_T.ambre,NI().tient))")
+js=un(js,"(s-f)/LB.DOME_CRUSH,{bleu:1,","(s-f)/LB.DOME_CRUSH,{bleu:g.amb?0:1,")
+js=un(js,"const G=m.gv.find(g=>g.k==='tenir'&&g.casse!=null);return G?1-w(","const G=m.gv.find(g=>g.k==='tenir'&&(g.nu||g.casse!=null));return G?G.nu?0:1-w(")
 # l'arrêt : la pose du géant, les secousses et les marques viennent du combo
 js=un(js,"function suite(k,v,o){","function suite_(k,v,o){")
 js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gx=GX[k]+(gP?gP.X*EGT:0),gy=ZG-86*vol-(gP?gP.Y*EGT:0);")
@@ -74,7 +79,7 @@ def page():
     # le résultat, geste par geste : un bouton « Raté » pour chaque action du combo
     p=un(p,'<span class="sep"></span><button data-r="0">Réussi</button><button data-r="1">Raté une fois</button></div>','</div><div class="bar" id="res"></div>')
     p=un(p,'<div class="bar" id="six"><b>Tour du Chapitre VI</b><button data-s="1">Gardée</button><button data-s="0">Sacrifiée</button></div>','')
-    p=un(p,"const va=(i,garde)=>{cur=i;","const resultat=()=>{const N=PL.plans[cur].noms(),vu={};if(PL.ET.rate>N.length)PL.ET.rate=0;const B=['Réussi'].concat(N.map(n=>{const k=N.filter(q=>q===n).length;vu[n]=(vu[n]||0)+1;return n==='Ne rien faire'?'Tapé sur la feinte':'Raté : '+n.toLowerCase()+(k>1?' ('+vu[n]+')':'')}));$('#res').innerHTML='<b>Résultat</b>';B.forEach((n,r)=>{const b=document.createElement('button');b.textContent=n;b.classList.toggle('on',r===PL.ET.rate);b.onclick=()=>{PL.ET.rate=r;va(cur)};$('#res').appendChild(b)})};\nconst va=(i,garde)=>{if(cur!==i)PL.ET.rate=0;cur=i;resultat();")
+    p=un(p,"const va=(i,garde)=>{cur=i;","const resultat=()=>{const N=PL.plans[cur].noms();if(PL.ET.rate>N.length)PL.ET.rate=0;const B=['Réussi'].concat(N);$('#res').innerHTML='<b>Résultat</b>';B.forEach((n,r)=>{const b=document.createElement('button');b.textContent=n;b.classList.toggle('on',r===PL.ET.rate);b.onclick=()=>{PL.ET.rate=r;va(cur)};$('#res').appendChild(b)})};\nconst va=(i,garde)=>{if(cur!==i)PL.ET.rate=0;cur=i;resultat();")
     p=un(p,"va(1);PL.pret=1","va(0);PL.pret=1")
     return p
 if __name__=='__main__':
