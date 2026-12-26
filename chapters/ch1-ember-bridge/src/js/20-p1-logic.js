@@ -110,7 +110,7 @@ function startOrb(){
   b.s='orb';b.t=0;p.s='cast';p.t=0;LB.feats.unlock('k-riposte');
   
   snd('orbe');
-  say(_('Combo blocked. The Watcher hurls an orb of light.','Combo bloqué. Le Veilleur lance une orbe de lumière.'));
+  say(_('Combo blocked. The Watcher throws an orb of light.','Combo bloqué. Le Veilleur lance une orbe de lumière.'));
 }
 function orbHit(){
   const b=G.boss;repart(G,'ok',0,'marteau');
@@ -118,7 +118,7 @@ function orbHit(){
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=T.hOrbe;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hOrbe;say(_('The orb of light hits dead center.','Orbe de lumière en plein cœur.'))}
 }
 function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   /* chaîne double : un second cliquetis, plus vif */
 function resolveFlame(){
@@ -147,7 +147,7 @@ function legHit(){
   sRock();cry1(false);
   for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:ORB_T[0]+rand(-14,14),y:ORB_T[1],vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=T.hEstoc;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hEstoc;say(_(`The lantern rises, and three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
 }
 /* j = jet de feu, b = souffle, r = rocher. Jets (+ rocher à 1 PV). Difficile : la 2e rage (lvl 6) glisse un souffle entre les jets (DIFFS.hard.fury2), au rythme des jets. */
 function furySeq(lvl){
@@ -159,7 +159,7 @@ function startFury(lvl){
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
   b.s='fy_roar';b.t=0;b.fury=lvl;
   furyRoar();MARQUES.rage(G,lvl,MARQUES_T.pont);
-  say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));
+  say(_('The Colossus flies into a rage.','Le Colosse entre en fureur.'));
 }
 function hurtPlayer(){
   const p=G.pl;
@@ -233,7 +233,7 @@ function ripHit(){
   const D=RIP_T[G.rip.k];G.rep=Math.max(G.rep,G.time+D.pose-D.choc);PLAIES.ouvre(G,0);G.pl.s='ready';G.pl.t=0;G.hitstop=.12;
   sOrbHit();cry1(true);
   b.s='hurt';b.t=0;b.hurtT=T.hRage;b.fury=0;
-  say(_('Riposte landed.','Riposte réussie.'));
+  say(_('Counterattack landed.','Riposte réussie.'));
 }
 function bossStep(dt){
   const b=G.boss;b.t+=dt;

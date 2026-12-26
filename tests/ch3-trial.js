@@ -14,7 +14,7 @@ for(const lang of ['fr','en']){
  ck(T.b===(lang==='fr'?"Épreuve de la terre":'Trial by Earth')&&T.dis!=='true',lang+': bouton de l\'Épreuve '+JSON.stringify(T));
  await pg.click('#mphM [data-diff=trial]');await avance(pg,100);
  const N=await pg.evaluate(()=>({lines:[...document.querySelectorAll('#trialNote li')].map(x=>x.textContent),sub:[...document.querySelectorAll('#mphT button')].map(x=>x.textContent)}));
- ck(N.lines.length===4&&N.lines[1]===(lang==='fr'?'Tu récupères toute ta vie entre les phases.':'You recover all your life between phases.'),lang+': note '+JSON.stringify(N.lines));
+ ck(N.lines.length===4&&N.lines[1]===(lang==='fr'?'Tu récupères toute ta vie entre les phases.':'You get all your health back between phases.'),lang+': note '+JSON.stringify(N.lines));
  ck(N.sub.length===3&&N.sub[0].endsWith(lang==='fr'?'Pas encore de record':'No record yet'),lang+': sous-menu '+JSON.stringify(N.sub));
  if(lang!=='fr'){await ctx.close();continue}
  const R=async()=>pg.evaluate(()=>{const c=window.__lbTest.c3,S=c.S();return{ph:S.ph,key:S.key,dk:S.dk,trial:!!S.d.trial,hp:S.hp,max:S.hpMax,runT:S.runT,hits:S.hits,mode:S.mode,perf:S.perfects,track:getComputedStyle(document.getElementById('phases')).display}});

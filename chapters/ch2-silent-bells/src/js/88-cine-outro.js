@@ -4,10 +4,10 @@
    of Chapter I, the earth trembling, one tower going dark; 4 the forest, the Spire's light failing. Carton 5 announces the next
    chapter (LB.nextCard) over a barely guessed stag's head: its caption is tinted with Chapter III's colour (CH_COL[3]).
    Times inside a shot are counted from the shot's start (EPI_SHOTS). */
-const ECAP_TXT=()=>[_('By morning, the Drowned Lighthouse still stands, mute. Its bell will never ring again.','Au matin, le Phare Noyé se dresse encore, muet. Sa cloche ne résonnera plus.'),
-  _('On it, a single word is engraved: Crown.','Sur celle-ci, un seul mot est gravé : Couronne.'),
-  _('And this time, the earth has not stopped trembling.',"Et cette fois, la terre n'a pas cessé de trembler."),
-  _("In the heart of the forest, a Spire's light is failing.","Au cœur de la forêt, la lumière d'une Flèche faiblit."),
+const ECAP_TXT=()=>[_('In the morning, the Drowned Lighthouse is still standing, silent. Its bell will never ring again.','Au matin, le Phare Noyé se dresse encore, muet. Sa cloche ne résonnera plus.'),
+  _('A single word is carved on it: Crown.','Sur celle-ci, un seul mot est gravé : Couronne.'),
+  _('And this time, the ground has not stopped trembling.',"Et cette fois, la terre n'a pas cessé de trembler."),
+  _("Deep in the forest, the light of a Spire is fading.","Au cœur de la forêt, la lumière d'une Flèche faiblit."),
   _('Chapter III · Hollow Roots. To be continued.','Chapitre III · Hollow Roots. À suivre.')];
 const EPI_SHOTS=CINE_D.outro.slice(0,3).reduce((a,d)=>(a.push(a[a.length-1]+d),a),[0]);   // starts of shots 1 to 4
 const EPI_TITLE=EPI_SHOTS[3]+CINE_D.outro[3];   // carton 5 (next chapter)

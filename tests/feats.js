@@ -99,7 +99,7 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
    ck(got('L-allbells'),'tour IV fermée : Toutes les cloches se gagne sans elle');F.tours(4);ck(!got('L-allbells')&&F.compte().all===75,'la tour IV s\'ouvre : elle se rééteint, 75 cloches')}
   fresh();F.phase(4,2,{dk:'normal'});F.spoil('feinte');F.won(4,2,{hp:4});ck(got('4-repos')&&!got('4-piege'),'C4 P2 : une feinte crue ruine C\'est un piège !');
   fresh();F.phase(4,3,{dk:'normal'});F.spoil('souvenir');F.won(4,3,{hp:4,final:true});ck(got('4-oups')&&!got('4-libere')&&got('4-hiver')&&!got('4-bateau'),'C4 P3 : un souvenir repoussé');
-  fresh();F.phase(4,3,{dk:'hard'});F.won(4,3,{hp:4,final:true});ck(got('4-libere')&&got('4-bateau')&&F.titre(LB.FEATS.find(f=>f.id==='4-mordu'))===LB._('To unlock','À débloquer'),'C4 en Difficile ; le Grand Blanc reste caché');
+  fresh();F.phase(4,3,{dk:'hard'});F.won(4,3,{hp:4,final:true});ck(got('4-libere')&&got('4-bateau')&&F.titre(LB.FEATS.find(f=>f.id==='4-mordu'))===LB._('Locked','À débloquer'),'C4 en Difficile ; le Grand Blanc reste caché');
   localStorage.removeItem('lb-feats-tours');
   // réinitialisation
   fresh();stops(5);F.reset();ck(!Object.keys(F.state().got).length&&!Object.keys(F.state().n).length,'reset : cloches et compteurs effacés');

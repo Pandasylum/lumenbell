@@ -79,6 +79,6 @@ const FP_SON=[
   [FP.frappe,()=>snd('pont-brise')],
   [FP.glisse,()=>snd('chute-bloc',1,{rate:.8})],
   [FP.prise,()=>snd('frappe',.9,{rate:.8})],
-  [FP.lache,()=>{snd('chute-bloc',.7);say(_(`The Colossus dives through the breach into the Foundry. The Watcher leaps after him.`,`Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite.`))}],
+  [FP.lache,()=>{snd('chute-bloc',.7);say(_(`The Colossus dives through the hole into the Foundry. The Watcher jumps in after him.`,`Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite.`))}],
   [FP.saut,()=>whoosh(.5,.08,true)],
   [FP.fond,()=>snd('feu-jet',.9,{rate:.75})]];

@@ -17,8 +17,8 @@ const fs=require('fs'),path=require('path'),os=require('os');const launch=requir
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html'),ch3:path.resolve(__dirname,'../site/ch3/index.html')};
 const NAME={ch1:{en:'Trial by Fire',fr:'Épreuve du feu'},ch2:{en:'Trial by Water',fr:"Épreuve de l'eau"},ch3:{en:'Trial by Earth',fr:'Épreuve de la terre'}};
 const SUB={en:['Easy','Breathe','Normal','Fair and square','Hard','No mercy','Ultimate challenge'],fr:['Facile','Respire','Normal','À la loyale','Difficile','Sans pitié','Défi ultime']};
-const RULES={en:['The three phases in a row, with no pause and no visual help.','A single death sends you back to Phase I.','One stats table at the end of the run.'],fr:["Les trois phases d'affilée, sans pause et sans aide visuelle.",'Une seule mort te renvoie à la phase I.','Un seul tableau de stats à la fin de la partie.']};
-const HEAL={en:'You recover all your life between phases.',fr:'Tu récupères toute ta vie entre les phases.'};
+const RULES={en:['All three phases in a row, with no breaks and no visual cues.','A single death sends you back to Phase I.','One stats screen at the end of the run.'],fr:["Les trois phases d'affilée, sans pause et sans aide visuelle.",'Une seule mort te renvoie à la phase I.','Un seul tableau de stats à la fin de la partie.']};
+const HEAL={en:'You get all your health back between phases.',fr:'Tu récupères toute ta vie entre les phases.'};
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
 function locked(ch){const h=fs.readFileSync(F[ch],'utf8'),a='const TRIAL_OPEN=true;';if(h.split(a).length!==2)throw new Error(ch+' : TRIAL_OPEN introuvable');
  const out=path.join(os.tmpdir(),'trial-locked-'+ch+'.html');fs.writeFileSync(out,require('./ch2-lib').absolu(h).replace(a,'const TRIAL_OPEN=false;'));return out}
