@@ -45,7 +45,7 @@ Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance »,
 | Sort | Table | Déroulé et gestes |
 |---|---|---|
 | Cloche de lumière | `CL_` | il plante la hallebarde, les dalles se soulèvent en houle : sauter (1,8). Silence, il frappe la grande cloche (2,8), une cloche de son descend autour du dôme : tenir (3,42), relâcher (5) |
-| Chaîne | `CH` | il fauche au ras du sol : sauter (1,2). La chaîne arrache un pan de balustrade (1,74), il le fait tourner derrière lui et l'abat : bloquer (2,78). Le trou reste (`reste`) |
+| Chaîne | `CH` | il fauche au ras du sol : sauter (1,2). La chaîne arrache un pan de balustrade (1,74), il le fait tourner derrière lui et l'abat : bloquer (2,78). Le trou reste ; le bloc aussi, au sol (`reste`, `pose_`) : ensuite il reprend toujours le même (`suite(...,{deja:1})`) |
 | Éclats | `EC` | trois tailles, trois éclats portés chacun par un Veilleur d'avant : bloquer (1,2 ; 1,85 ; 2,5). Les éclats plantés se rallument, les trois se lèvent (3,02) et tournent autour du dôme : tenir (4,02), relâcher (5,3) |
 | Rayon | `RY` | il ouvre la lanterne de sa ceinture, le sommet s'éteint, la lumière coule sur le dôme : tenir (1,42 à 2,62). Il fend le sol, une faille court dans les vraies dalles, la lumière en jaillit (`faille`) : sauter (3,92) |
 
@@ -53,3 +53,7 @@ Outils d'un sort : `cam(u)` ([zoom, X, Y]), `vent(u)` (drapeaux et nuages), `ba(
 Dans un combo, la boule relâchée se dissout (`X.court`), seul le dernier sort est renvoyé.
 Le contre d'un sort tenu part de la lanterne levée : première clé de `contre.H`, sinon elle retombe d'un coup.
 Ce qui le frappe se brise sur lui en éclats et rubans clairs (`brisure`), jamais en gerbe dorée. Un ruban `son` prend `fi` pour s'effiler : un courant n'a jamais de bout droit.
+Le bloc (`MOR`, `morceau`) a les profils et les tons de `balustre` (salle.js), jamais une photo agrandie du décor.
+
+## Proposé, pas dessiné (réponse à Kevin, 26 déc., 13 h 16 UTC : « rage trop bateau », « un percer pour conclure les rages », « 5/6 mouvement »)
+Chaîne : sauter, puis tenir (le bloc tourne autour de nous). Éclats : deux blocages au lieu de trois. Rage 1 : bloquer, feinte, tenir, sauter, percer le poignet. Rage 2 : sauter, tenir et relâcher, bloquer, feinte, tenir, percer le dos. Ultime : bloquer, tenir, feinte, sauter, tenir et relâcher, percer le cœur ; en Difficile, marteler avant de percer. Feinte : l'arme de l'esprit reste blanche. Aucune en Facile.
