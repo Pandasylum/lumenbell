@@ -59,7 +59,7 @@ function veilleur(c,F,t,a){let ps='idle',o={},dy=0,dx=0,al=1,dome=null,garde=nul
     if(b.k==='saut'){const u=(t-(b.t-SAUT[0]))/(SAUT[0]+SAUT[1]),v=(t-(b.t-SAUT[0]-.1))/.1;if(u>0&&u<1){dy=-SAUT[2]*Sn(PI*Math.pow(u,.92));const f=Sn(PI*u);opt('idle',{breath:false,anim:{iy:1-.1*f,capeUp:.3*(u<.5?-.3:1)*f+.1,cape:.2*f,vent:2.4,lr:12*f,lv:7*f,pr:5*f,pv:-6*f,q:-.05*Sn(TAU*u)}})}else{const g=v>0&&v<1?Sn(PI*v*.5):t>=b.t+SAUT[1]&&t<b.t+SAUT[1]+.22?1-(t-b.t-SAUT[1])/.22:0;if(g>0)opt('idle',{breath:false,anim:{iy:1-.13*g,capeUp:.1*g}})}}
     if(b.k==='tenir'&&t>b.de&&t<b.t+.22){dome=sm(w(t,b.de,b.de+.16))*(1-sm(w(t,b.t,b.t+.2)));if(t<b.t+.05)opt('hold',{anim:K.corpsDome(t-b.de,b.coups?b.coups.reduce((m,h)=>t>=h?t-h:m,-1):-1,.5*w(t,b.t-.5,b.t))})}}
   const H=F.H&&F.H.find(h=>t>=h.t&&t<h.t+h.d);let l=null;if(H){const p=H.f(t-H.t);dx=p.dx;opt('idle',{breath:false,hand:[p.hx,p.hy],sa:p.sa,L:79,glow:p.glow,anim:{q:p.q,iy:p.iy,cape:p.cape,capeUp:p.capeUp,vent:p.vent,pr:p.pr,pv:p.pv,lr:p.lr,lv:p.lv,tete:p.tete}})}
-  if(F.mal){const d=t-F.mal;if(d>=0&&d<.95){dome=null;garde=null;const e=Math.exp(-d*3.2);dx=-44*(1-Math.exp(-d*9))*(1-sm(w(d,.5,.95)));ps='hurt';o={k:sm(1-w(d,.1,.95)),rot:-.2*e}}}
+  for(const h of F.mals||(F.mal?[F.mal]:[])){const d=t-h;if(d>=0&&d<.95){dome=null;garde=null;const e=Math.exp(-d*3.2);dx=-44*(1-Math.exp(-d*9))*(1-sm(w(d,.5,.95)));ps='hurt';o={k:sm(1-w(d,.1,.95)),rot:-.2*e}}}
   if(F.chute&&t>F.chute){ps='down';o={}}
   c.save();c.translate(dx,0);c.fillStyle=`rgba(5,4,12,${.44+.24*dy/64})`;c.beginPath();c.ellipse(HX,GY+1,42+12*dy/64,5,0,0,TAU);c.fill();c.translate(0,dy);const r=LB.drawWatcher(c,HX,GY,ps,a,{id:'p',lanternCol:'#ffe066',...o});c.restore();if(r&&r.lx!=null)l=[r.lx+dx,r.ly+dy];
   return{l,dome,garde}}

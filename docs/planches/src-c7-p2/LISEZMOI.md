@@ -37,3 +37,15 @@ Usages : talon sur la dalle (cloche), taille (éclats, défaite), pointe tendue 
 Son bras lointain passe derrière son flanc, seule la main revient devant (Kevin, 26 déc. : le coude « lui rentre dans le flan ») ; à deux mains, la hampe passe devant lui (`DV`, retouches.py).
 Esprit blanc : la même hallebarde, première rage (`ARM.esprit` ; `la` : où regarde la pointe) ; il frappe ensuite des poings, comme avant.
 Cape ouverte : trois lés manquent dans l'étoffe simulée (`DI`, `DJ`, `reste`, manteau.js), les deux pans vivent chacun de leur côté.
+
+## Taille et nouveaux sorts (Kevin, 26 déc. 2026)
+Taille : « entre le haut et le bas qui pivote mal ». Le bassin prend 42 % de l'inclinaison, un peu avant le buste ; le dos courbe le reste (`taille`, manteau.js, aussi pour l'esprit blanc) ; les tassettes suivent les cuisses.
+
+Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance », « avec 2 actions par sort au moins ». À JUGER, un seul refait :
+- **La cloche de lumière** (`clocheS`, temps dans `CL_`) : il plante la hallebarde, les vraies dalles se soulèvent en vague (`dalles`) : sauter. Il brandit, la grande cloche branle (`ba`), quatre bandeaux en tombent et forment une cloche de lumière autour du dôme (`anneaux`) : tenir, relâcher quand la boule est pleine.
+- Raté : les deux gestes sont manqués (`rate.avant`, `F.mals`), la vague nous renverse, puis le dôme se brise. `sec` : secousses propres au sort.
+
+Proposés, pas dessinés :
+- La chaîne : il la fauche au ras du sol (sauter), puis la ramène d'un coup de reins avec un pan de balustrade au bout (bloquer).
+- Les éclats : il brise sa propre lumière sur le fer, trois éclats partent, chacun avec la silhouette d'un Veilleur d'avant (bloquer trois fois), puis ils se rallument derrière nous et reviennent vers lui en nous traversant (tenir, relâcher).
+- Le rayon : il ouvre la lanterne à sa ceinture, le rayon passe sur le dôme (tenir, relâcher), puis il fauche le sol de la hallebarde (sauter).
