@@ -74,6 +74,7 @@ const ogive=(x,y,w,h)=>new Path2D(`M${x-w} ${y}L${x-w} ${y-h*.52}Q${x-w*.9} ${y-
 /* tourelle ronde coiffée */
 function tourelle(c,x,y,q,h,v,s,o){o=o||{};c.save();c.translate(x,y);const base={eye:-60,D:420,side:-1,R:K6.R.pierre},lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(-Math.sin(a)-.1)/.9),1.300);let z;
   LB.vol.revol(c,{...base,prof:()=>q,y0:0,y1:-h,hh:q*.42,sw:q*.62,seed:s,lum:lum(.6,v)});z=LB.vol.revol(c,{...base,prof:()=>q*1.220,y0:-h,y1:-h-q*.5,hh:q*.25,sw:q*.4,seed:s+3,lum:lum(.6,v+.06)});LB.vol.arete(c,z,-h-q*.5,K6.R.pierre,-1,1,1);
+  /* la couronne porte sur des corbeaux, tout autour du fût ; le pied s'élargit et suit le rond */if(q>=20){const by=th=>-h+q*1.22*(60-h)/420*Math.cos(th),n=11;for(let i=0;i<=n;i++){const t0=-1.5+3*i/(n+1)+.03,t1=t0+3/(n+1)*.56,m=(t0+t1)/2,H_=q*.24,p=(t,R_,dy)=>[Math.sin(t)*R_,by(t)+dy];poly(c,[p(t0,q*1.17,-1),p(t1,q*1.17,-1),p(t1,q*1.02,H_),p(t0,q*1.02,H_)],T('pierre',cl(v+.12-.2*Math.sin(m))));poly(c,[p(t1,q*1.17,-1),p(t1+.07,q*1.17,-1),p(t1+.07,q*1.0,H_),p(t1,q*1.02,H_)],T('ombre',.05,.75))}{const L=[],M=[];for(let i=0;i<=14;i++){const t=-Math.PI/2+Math.PI*i/14;L.push([Math.sin(t)*q*1.2,by(t)-1]);M.push([Math.sin(t)*q*1.03,by(t)+q*.1])}poly(c,L.concat(M.reverse()),'rgba(5,3,14,.42)')}}
   LB.vol.revol(c,{...base,R:K4.R.tu6,prof:Y=>{const u=(-h-q*.5-Y)/(q*2.900);return Math.max(.6,q*1.260*(1-u)*(1-.2*Math.sin(Math.PI*u)))},y0:-h-q*.5,y1:-h-q*3.400,hh:q*.3,sw:q*.34,j:.35,bruit:.14,ecaille:1,seed:s+7,lum:lum(.62,.14)});
   if(o.fen){c.fillStyle=T('lum',.6);c.fillRect(-q*.34,-h*.7,q*.22,q*.6)}c.restore()}
 /* ---------- la tour de la porte ---------- pied au sol, ~340 de haut à s=1 ; k lumière de la chambre ; pt 0 : sans porte */
@@ -112,7 +113,7 @@ return{REP,TOIT,chem,mur,ogive,tourelle,tour,rempart,statue,reverbere,balustre,p
    Une grande source par lieu, derrière le boss : la lumière sous la porte (I), la lune basse (II), la brèche (III). La lanterne du Veilleur reste la seule lumière chaude.
    Fixe cuit une fois ; en direct : nuages, bannières, pierres, lueurs, poussière. ind : indices de décor, montrés sauf si 0 (docs/decisions/2026-12-22-lore-c6.md § 5) */
 const D6=(()=>{const {T,TAU,lp,rn,lg,poly,B,ligne,brise,piece,lueur,eclat,chaine,galon,main}=K6,W=960,H=540,AI=170;
-const {banniere,vantaux6,poids6,rais6}=LB.vol.matieres6(K6);
+const {contrefort6:contrefort,banniere,vantaux6,poids6,rais6}=LB.vol.matieres6(K6);
 const plein=(f,k)=>LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.500)}),met=(c,L,dx,dy)=>c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,H);
 /* ciel peint : dégradé, larges coups de pinceau, étoiles */
 const ciel=(c,S,o)=>{o=o||{};c.fillStyle=lg(c,0,0,0,o.h||420,S);c.fillRect(-AI,0,1300,H);B(c,null,[-AI,0,1300,o.h||420],46,'rgba(255,220,255,.05)',o.s||3,-.12,240,22);B(c,null,[-AI,0,1300,o.h||420],46,'rgba(8,4,30,.13)',(o.s||3)+4,-.1,260,26);if(o.et)LB.da.stars(c,0,o.et,o.h*.7,o.s||5,.8)};
@@ -142,7 +143,7 @@ function porteFond(c,arr){FE.length=CH.length=0;ciel(c,[[0,'#0f0f30'],[.35,'#2b2
   /* ce qui bat derrière le rempart, à droite */{const g=c.createRadialGradient(1010,300,10,1010,300,260);g.addColorStop(0,'rgba(170,110,255,.42)');g.addColorStop(1,'rgba(170,110,255,0)');c.fillStyle=g;c.fillRect(750,40,520,420)}
   /* le rempart part au loin, des deux côtés */B6.rempart(c,[[418,70],[318,176],[214,240],[104,280],[-20,304],[-170,318]],[[418,420],[318,410],[214,398],[104,386],[-20,376],[-170,368]],i=>.4+.035*i,81,{r:10});B6.rempart(c,[[880,70],[986,168],[1080,226],[1140,250]],[[880,420],[986,412],[1080,404],[1140,398]],i=>.3-.02*i,91,{r:10});
   for(const [x,y,q,h,v] of [[318,408,25,262,.2],[104,386,12,122,.24],[-20,378,8,84,.27]])B6.tourelle(c,x,y,q,h,v,x+400,{fen:1});B6.tourelle(c,1066,410,22,214,.1,55,{fen:1});
-  for(const x of [370,268,166])/* contreforts */{const u=(418-x)/200,yb=lp(420,398,u),h=lp(210,110,u),w=lp(15,8,u);poly(c,[[x-w,yb],[x-w*.7,yb-h],[x+w*.5,yb-h-w],[x+w,yb]],T('pierre',.32));poly(c,[[x-w,yb],[x-w*.7,yb-h],[x-w*.2,yb-h-w*.4],[x-w*.3,yb]],T('pierre',.72))}
+  /* contreforts : ceux du Chapitre VI (17-ruines.js) */for(const [x,yb,w,h] of [[372,420,17,196],[272,411,12,158],[166,401,8,112]])contrefort(c,x,yb,w,h,x,1,.34);
   c.fillStyle=lg(c,0,300,0,404,[[0,'rgba(200,150,200,0)'],[1,'rgba(200,150,200,.34)']]);c.fillRect(-AI,300,560,104);lavis(c,LP[0],250,420,.6,'255,190,200',.35);
   /* village au pied, en contrebas : deux rangs de toits */const r=rn(12);for(let i=0;i<11;i++){const w=36+r()*12,x=-172+i*44+r()*8,y=372+r()*8,h=w*.8;const f=B6.maison(c,x,y,w,h,i+3,.42,{f:[[.24,.5],[.7,.5]],g:.6,arr});if(r()<.7)FE.push(f[r()<.5?0:1]);if(i%4===1)CH.push(f.ch)}
   c.fillStyle=lg(c,0,340,0,404,[[0,'rgba(190,140,195,0)'],[1,'rgba(190,140,195,.4)']]);c.fillRect(-AI,340,560,64);for(let i=0;i<8;i++){const w=58+r()*22,x=-176+i*68+r()*10,y=400+r()*8,h=w*.8;const f=B6.maison(c,x,y,w,h,i+23,.34,{f:[[.24,.66],[.7,.66]],g:.7,arr});if(r()<.75)FE.push(f[r()<.5?0:1]);if(i%3===0)CH.push(f.ch)}

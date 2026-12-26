@@ -23,3 +23,12 @@ Coût par image : comme avant (déchirure cuite en deux calques).
 
 ## Toit de la tour VI (Kevin, 26 déc.)
 Le dessous du toit et des corniches était peint après le mur : il mangeait le haut de la chambre de la cloche. Dans `tour6` (`shared/js/33-bati.js`), `sous()` le peint avant le mur : il ne reste que le débord, et les corbeaux se voient. Vaut pour l'intro, le combat et la fin, au C5 et au C6.
+
+## Raccords et perspective du bâti, C5 et C6 (Kevin, 26 déc.)
+- Tour VI (`tour6`) : elle se regarde de plus loin que son rempart (`LOIN`), son flanc ne plonge plus. La petite tour pose sur la terrasse et s'arrête sous la chambre. Contreforts sous les corbeaux, dessus d'un appui caché quand on regarde d'en bas.
+- Rempart : la couronne d'une tourelle ronde porte sur des corbeaux tout autour, marches droites, une seule joue pleine par créneau.
+- Porte : le contrefort de l'intro du C6 et de la fin du C5 est celui du combat ; les montants de la fin sont droits.
+- C5 : la porte de l'escalier fuit avec son mur (cadre en pierres, marches, embrasure) ; le palier du haut est une dalle épaisse posée sur un chapiteau.
+
+## Surface peinte
+- Un calque de décor du C6 ne recopie à l'écran que sa bande peinte (`recopie`, 14-decors.js) ; `c.entier6` rend le calque entier quand il doit être reconnu (décor entaillé, films). Les voiles communs sont cuits au plus près de leur matière. Images de combat identiques au pixel près ; phase II 5,7 → 4,6 Mpx par image, phase III 6,2 → 5,8.
