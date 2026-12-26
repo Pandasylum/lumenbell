@@ -12,8 +12,8 @@ const BR=['#8e4a12','#e08a24','#ffc65a','#fff2c0'],brule=(P,u)=>u<=0?P:P.map((c,
 const TR={bois:[[15,'#0f1510',1],[10,'#2b2015',.86],[5,'#5f4b30',.6],[1.6,'#d6d6a0',.42]],epine:[[10,'#1a1d10',1],[6,'#5a5338',.85],[2.6,'#d9ee7e',.6]],
   flam:[[6,'#b5521a',1],[4.2,'#ffae2a',.9],[2,'#fff0b8',.7]],fort:[[13,'#a83c1c',1],[9,'#f2a43a',.82],[4.4,'#fff0b8',.58]],fin:[[4,'#c9701c',1],[2.2,'#ffe08a',.75]]};
 const traj=(a,m,b)=>[v=>(1-v)*(1-v)*a[0]+2*(1-v)*v*m[0]+v*v*b[0],v=>(1-v)*(1-v)*a[1]+2*(1-v)*v*m[1]+v*v*b[1]];
-/* petite flamme en goutte, couchée selon son mouvement */
-function goutte(c,x,y,an,r,a){if(a<=0||r<.3)return;const o=c.globalAlpha,C=Math.cos(an),Q=Math.sin(an);c.globalAlpha=o*a;for(const [k,l,col]of[[1,2.7,'#c9601c'],[.68,1.9,'#ffb648'],[.34,1,'#fff3c4']]){const q=r*k,L=r*l;c.fillStyle=col;c.beginPath();c.moveTo(x-C*L,y-Q*L);c.quadraticCurveTo(x-C*q*.5-Q*q*1.1,y-Q*q*.5+C*q*1.1,x+C*q*.6-Q*q*.75,y+Q*q*.6+C*q*.75);c.quadraticCurveTo(x+C*q*1.25,y+Q*q*1.25,x+C*q*.6+Q*q*.75,y+Q*q*.6-C*q*.75);c.quadraticCurveTo(x-C*q*.5+Q*q*1.1,y-Q*q*.5-C*q*1.1,x-C*L,y-Q*L);c.fill()}c.globalAlpha=o}
+/* flammèche de la matière commune : son cœur devant, sa pointe qui traîne derrière le mouvement */
+function goutte(c,x,y,an,r,a){if(a<=0||r<.3)return;const o=c.globalAlpha;c.globalAlpha=o*a*Math.min(1,r/1.2);LB.matiere.flammeche(c,x,y,an+Math.PI,r*4.6,r*7,TN);c.globalAlpha=o}
 /* ruban du jeu dont la tête finit en goutte de feu (quand aucun projectile ne la porte) */
 function feu(px,py,v0,v1,z,t,T){if(z<.06||v1-v0<.02)return;FX_.ruban(X,px,py,v0,v1,z,t,T);const a=Math.max(0,v1-.02),b=Math.min(1,v1+.001);goutte(X,px(v1),py(v1),Math.atan2(py(b)-py(a),px(b)-px(a)),T[0][0]*z*.74,1)}
 /* onde de lumière : un anneau en croissant qui s'amincit en s'ouvrant (jamais un cercle nu) */
@@ -75,10 +75,7 @@ function anneau(c,C,rx,ry,ph,t){const N=26,pt=a=>[C[0]+Math.cos(a)*rx,C[1]+Math.
   return pt(ph)}
 const liana=(c,pts,al,dry)=>{c.save();if(al!=null)c.globalAlpha*=al;corde(c,pts,8.4,7,dry?LS:LI);c.restore()};
 /* tige de la ronce en colimaçon : volume, fil du bois, piquants cuits ; elle s'embrase de bas en haut au contre */
-const vineS=(P0,w0,w1,front,burn,th)=>{if(P0.length<2)return;const Z=P0.length<4?cr(P0,3):P0,P=brule(front?['#0f1009','#23240f','#413f1f','#6b6735']:['#0a0b06','#14150a','#24240f','#343318'],burn);
-  membre(X,Z,u=>{const w=(w0+(w1-w0)*u)/2;return[w,w]},P,{f:!front,r:front?1.7:1});
-  if(front&&w0>6){X.save();X.strokeStyle=P[0];X.lineWidth=1.3;X.lineCap='round';X.globalAlpha*=.7;X.beginPath();for(const o of[-.16,.2])Z.forEach((p,i)=>{const w=(w0+(w1-w0)*i/(Z.length-1))*o;i>0&&i<Z.length-1?X.lineTo(p[0]+w,p[1]):X.moveTo(p[0]+w,p[1])});X.stroke();X.restore()}
-  if(th)for(let i=1;i<Z.length-1;i+=2){const p=Z[i],q=Z[i+1],an=Math.atan2(q[1]-p[1],q[0]-p[0]),sd=i%4<2?1:-1,w=(w0+(w1-w0)*i/(Z.length-1))*.42,s=.5+w0*.014;spr(X,'pq',[-10,-22,24,28],piquant,p[0]+Math.sin(an)*w*sd,p[1]-Math.cos(an)*w*sd,an+(sd>0?0:Math.PI),s*(sd>0?1:-1),s,1-cl(burn));if(burn>0)spr(X,'pqA',[-10,-22,24,28],c=>vol(c,'M-5 1 C-3 -5 -1 -12 7 -18 C5 -9 6 -3 5 1Z',BR,{s:2.4,l:1.4,r:.9,ra:.3}),p[0]+Math.sin(an)*w*sd,p[1]-Math.cos(an)*w*sd,an+(sd>0?0:Math.PI),s*(sd>0?1:-1),s,cl(burn))}};
+const vineS=(P0,w0,w1,front,burn)=>{if(P0.length>1)LB.matiere.ronce(X,P0,w0*.5,{seed:Math.abs(Math.round(P0[0][0]*.3+P0.length))%60,chaud:burn>.5?burn-.35:0,w1:Math.max(.5,w1*.5),nu2:1,ton:['#0d0d07','#262210','#49411f','#756a37','#a59a5e','#dcd6a2']})};
 /* racine qui pousse un villageois (procession) */
 const racinePousse=(c,P,w0,w1)=>{membre(c,P,u=>{const w=(w0+(w1-w0)*u)/2*(1+.09*Math.sin(u*21));return[w,w]},BOIS,{r:1.5});c.save();c.strokeStyle=SEVE;c.lineWidth=1.6;c.lineCap='round';c.globalAlpha*=.7;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore()};
 /* impact sur la garde : traits effilés, éclats de la matière du sort */
@@ -171,7 +168,7 @@ const drawLianeR=(th,t)=>{if(th.res==='skip'||!th.par||th.par.res!=='ok')return;
 /* ronce du Semis : trois tiges en volume */
 const ronce=(c,x,y,h,ph,seed,burn)=>{if(h<=0)return;const r=rndS(seed),X0=X;X=c;c.save();c.translate(x,y);
   for(let k=0;k<5;k++){const mx_=(k-2)*13,s=(4+(k*37%5))*Math.min(1,h*2.5);c.fillStyle='#1c2114';c.beginPath();c.ellipse(mx_,2,s*1.3,s*.7,0,0,TAU);c.fill();c.fillStyle='#2e3520';c.beginPath();c.ellipse(mx_-1,1-s*.2,s*.8,s*.34,0,0,TAU);c.fill()}
-  for(let k=0;k<3;k++){const sd=k-1,H=(118+r()*34)*(1-Math.abs(sd)*.22)*h,bend=(sd*26-10+(r()-.5)*10)*(.6+.4*h),cu=sd>0?1:-1,a=[sd*9,2],m=[sd*14+bend*.2-14,-H*.5],e=[bend+Math.sin(ph+k)*3,-H],P3=[];for(let i=0;i<=10;i++)P3.push(bz2(a,m,e,i/10));P3.push([e[0]+cu*12*h,e[1]-2*h],[e[0]+cu*22*h,e[1]+14*h]);vineS(P3,24-Math.abs(sd)*5,1.5,true,burn||0,true)}
+  for(let k=0;k<3;k++){const sd=k-1,H=(118+r()*34)*(1-Math.abs(sd)*.22)*h,bend=(sd*26-10+(r()-.5)*10)*(.6+.4*h),cu=sd>0?1:-1,a=[sd*9,2],m=[sd*14+bend*.2-14,-H*.5],e=[bend+Math.sin(ph+k)*3,-H],P3=[];for(let i=0;i<=10;i++)P3.push(bz2(a,m,e,i/10));P3.push([e[0]+cu*12*h,e[1]-2*h],[e[0]+cu*22*h,e[1]+14*h]);LB.matiere.ronce(c,P3,12-Math.abs(sd)*2.5,{seed:k+3,chaud:burn>.5?burn-.35:0})}
   c.restore();X=X0};
 
 /* ===== le villageois, son sommeil, sa bougie ===== */
@@ -182,7 +179,7 @@ function vor(th,t){if(th.vy==null||S.ph===2)return null;const Dg=dgv(),res=th.re
   else if(res){k=Math.min(k,cl((rT-th.vy)/F));d=t-rT;if(d>.9)return null;if(res!=='ok')al=1-cl(d/.3)}
   return{k,al,d,F,full:full&&d<0,tf:t-th.vy-F,C:CB(),ret:u}}
 /* chemin de la flamme : de la mèche à la boule, puis un tour et demi autour d'elle */
-const chem=(b,C,t)=>{const E=[C[0]+15,C[1]-7],m=[lerp(b[0],E[0],.45)+6,Math.min(b[1],E[1])-20];return v=>{if(v<=.62){const u=v/.62;return bz2(b,m,E,u)}const u=(v-.62)/.38,a=-.45-u*7.2,R=16.5*(1-u*.62);return[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R*.86]}};
+const chem=(b,C,t)=>{const E=[C[0]+15,C[1]-7],m=[lerp(b[0],E[0],.74),Math.min(b[1],E[1])-14];return v=>{if(v<=.62){const u=v/.62;return bz2(b,m,E,u)}const u=(v-.62)/.38,a=-.45-u*7.2,R=16.5*(1-u*.62);return[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R*.86]}};
 const drawWalker=(th,t,w,held)=>{const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y+CTN.pied(th,d),s=w.s,ph=w.still?0:w.ph!=null?w.ph:x*.065,id='w'+(th.ser?th.ser.id:0)+'.'+(th.i||0)+'.'+((th.ti*10)|0),m=me(th),V=!hid?vor(th,t):null;
   /* la flamme penche, s'étire, quitte la mèche */
   let fl=1,pen=null;if(V&&(d<0||r!=='ok')){const q=V.k;fl=1-sm((q-.62)/.3);const b=m.b||[x-30,y-60],a=Math.atan2(V.C[1]-b[1],V.C[0]-b[0]),z=15*sm(q/.3);pen=[Math.cos(a)*z,Math.sin(a)*z*.7-2*z*.2]}
@@ -206,13 +203,14 @@ const drawWalker=(th,t,w,held)=>{const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hi
 function prend(th){const c=S.cfx;return!!c&&c.ser===th.ser&&(c.kind==='wave'||c.kind==='petals')&&th.vy!=null&&okOf(c.ser,x=>x.k==='vill').pop()===th}
 /* la flamme d'un villageois couché pendant les contres qui la lui empruntent : elle part, puis revient */
 function cflam(th,t){const c=S.cfx;if(!c||c.ser!==th.ser||!(c.kind==='wave'||c.kind==='petals'))return 1;const u=t-c.t0;return u<0?1:1-sm(u/.12)*(1-sm((u-1.08)/.2))}
-/* le vortex : un filet de feu continu relie la mèche à la boule, des flammes y glissent, puis la queue quitte la mèche et tout s'enroule */
-const walkerVortex=(th,t)=>{const V=vor(th,t),m=me(th);if(!V)return;const C=V.C,b=m.b||[C[0]+60,C[1]+30],f=chem(m.bf||b,C,t),k=V.k,sd=th.ti*100|0,d=V.d;if(d<0)m.bf=b;
+/* le vortex : un filet de feu continu relie la mèche à la boule, des flammes y glissent, puis il s'amincit, noué à la mèche, et tout s'enroule */
+const walkerVortex=(th,t)=>{const V=vor(th,t),m=me(th);if(!V)return;const C=V.C,b=m.b||[C[0]+60,C[1]+30],d=V.d,f=chem(d<0?b:m.bf||b,C,t),k=V.k,sd=th.ti*100|0;if(d<0)m.bf=b;
   /* la boule naît étincelle quand la flamme l'atteint, puis grossit de ce qu'elle avale : une poussée par goutte reçue */
   let av=0,gb=0;for(let i=0;i<MVN;i++){const p=(k-i/MVN*.52)/.46;av+=sm((p-.72)/.28);gb=Math.max(gb,p>.8&&p<1.25?Math.sin((p-.8)/.45*Math.PI):0)}av/=MVN;const nz=sm((k-.3)/.12);
   const rb=MVR*nz*(.3+1.0*Math.pow(av,.75)+.12*gb*(k<1?1:0))*(1+(V.full?.05*Math.sin(V.tf*7):0)),sh=(V.full?Math.sin(t*50)*1.2:0)-7*av,ok=th.res==='ok'&&d>=0;
-  if(!ok){const v1=cl(k/.5),v0=sm((k-.6)/.4)*.96;if(v1-v0>.03){X.save();X.globalAlpha*=V.al;const L=Math.min(v1,.98);FX_.ruban(X,v=>f(v)[0],v=>f(v)[1],v0,L,(.62+.5*Math.sin(cl(k)*Math.PI))*(1-.5*sm((k-.85)/.15)),t,TR.flam);X.restore()}
-    if(rb>1){const o=X.globalAlpha;X.globalAlpha=o*V.al;for(const [q,col]of[[1.04,'#8e3c12'],[.8,'#d9731c'],[.5,'#ffb648']]){X.fillStyle=col;X.beginPath();X.arc(C[0]+sh-rb*.12*(1-q),C[1]-rb*.12*(1-q),rb*q,0,TAU);X.fill()}X.globalAlpha=o}if(rb>1)noyau(X,'flame',C[0]+sh,C[1],rb,{al:V.al,seed:sd,time:t,gy:HYF});
+  if(!ok){const v1=cl(k/.5),v0=0,fin=sm((k-.62)/.3);/* il reste noué à la mèche et s'éteint sur place, jamais devant le visage */if(v1>.03&&fin<1){X.save();X.globalAlpha*=V.al*(1-fin);const L=Math.min(v1,.98);/* un filet qui s'effile aux deux bouts et ondule, une fine brume de feu autour */const M=LB.matiere,e=(.62+.5*Math.sin(cl(k)*Math.PI))*(1-.6*fin),P=[];for(let i=0;i<=30;i++){const u=v0+(L-v0)*i/30,p=f(u);P.push([p[0],p[1]+Math.sin(u*13-t*9)*1.6*Math.sin(Math.PI*u)])}for(let q=0;q<5;q++)for(let i=1;i<30;i++)for(const z of[0,1])P[i][z]=P[i][z]*.5+(P[i-1][z]+P[i+1][z])*.25;
+      M.flot(X,M.trajet(f,u=>3*e*Math.min(1,(L-u)*6),v0,L,16),t,'feu',.4,70,0);const w=u=>Math.pow(Math.sin(Math.PI*u),.8)*(.75+.25*Math.sin(u*17-t*12));for(const[q,v]of[[2.9,.46],[1.8,.68],[.75,.92]])M.plein(X,P,q*e,M.T('feu',v),w);X.restore()}
+    if(rb>1)noyau(X,'flame',C[0]+sh,C[1],rb,{al:V.al,seed:sd,time:t,gy:HYF});
     for(let i=0;i<MVN;i++){const r=((i*.618)%1),s0=i/MVN*.52,p=cl((k-s0)/.46);if(p<=0)continue;const e=p*p*(1.6-.6*p);let q=f(Math.min(1,e)),q2=f(Math.min(1,e+.02));if(p>=1){const a=-7.65-t*(3.6+r)-i*2.4,R=Math.max(rb,MVR*.4)*(.35+r*.7);q=[C[0]+sh+Math.cos(a)*R,C[1]+Math.sin(a)*R*.86];q2=[q[0]+Math.sin(a)*4,q[1]-Math.cos(a)*4]}else{const w=Math.sin(e*9+i*2+t*5)*5*Math.sin(e*Math.PI);q=[q[0]+w*.4,q[1]+w];q2=[q2[0]+w*.4,q2[1]+w]}goutte(X,q[0],q[1],Math.atan2(q2[1]-q[1],q2[0]-q[0]),(1.7+r*1.3)*(.7+.3*Math.min(1,p*4)),V.al)}
     if(rb>1){X.save();X.globalAlpha*=V.al;noyauDessus(X,'flame',C[0]+sh,C[1],rb,V.full?cl(V.tf/.5):0,sd);X.restore()}return}
   /* relâché à temps : elle éclate ; une flamme repart et rallume sa bougie */

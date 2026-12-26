@@ -570,7 +570,7 @@ const COLOSSE=(()=>{
       jaw:Math.max(o.jaw||0,15*Math.sin(Math.PI*cl(u/.9))*(u>=0?1:0)),warm:(o.warm||1)*(1-.45*k),eyes:u>=0?(o.eyes||0)*(1-k):o.eyes})}
   /* ce qui vit dans les plaies : la braise bat, des gouttes de lave en tombent */
   function goutte(c,x,y,sol,T,ph,k){const v=(T*.62+ph)%1,ch=.42;let Y,s;if(v<ch){s=v/ch;Y=y+s*3;s=.35+.65*s}else{const z=(v-ch)/.62;s=1;Y=y+3+z*z*620*.36;if(Y>sol){const w=(Y-sol)/60;if(w<1)for(let i=0;i<4;i++){c.fillStyle=i%2?'#ffb45c':'#e9641f';c.beginPath();c.arc(x+(i-1.5)*7*w,sol-Math.sin(w*Math.PI)*(5+i%3*3),1.7*(1-w)*k+.3,0,TAU);c.fill()}return}}
-    const r=2.5*s*k,L=v<ch?r*1.4:r*3.4;[[1,'#c63d17'],[.72,'#ff8b35'],[.36,'#ffe2a0']].forEach(([z,col])=>{c.fillStyle=col;c.beginPath();c.moveTo(x,Y-L*z);c.quadraticCurveTo(x+r*1.3*z,Y+r*.2,x,Y+r*z);c.quadraticCurveTo(x-r*1.3*z,Y+r*.2,x,Y-L*z);c.fill()})}
+    const r=2.5*s*k;LB.matiere.flammeche(c,x,Y,-Math.PI/2,r*(v<ch?3.4:4.8),ph*9,T)}
   /* q : flanc (cœur et goutte), bras (coude, poignet) ; a : force de la braise ; sol : où les gouttes s'écrasent */
   function vie(c,t,n,q,a,sol){if(a<.05)return;const b=(.6+.4*Math.pow(Math.max(0,Math.sin(t*2.2-.6)),2))*a,pl=(x,y,ph,k)=>{if(!reduce&&a>.4&&y<sol-12)goutte(c,x,y,sol,t,ph,k)};
     if(n>=2){halo(c,q.flanc[0],q.flanc[1],44,.3*b);pl(q.bas[0],q.bas[1],.1,1.1)}

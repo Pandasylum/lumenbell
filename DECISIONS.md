@@ -305,3 +305,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Images de référence stables : chaque sort est photographié dans une page neuve, même image seul ou en série · docs/decisions/2026-12-26-images-stables.md
 - 2026-12-26 · Consignes Relâcher et Percer : « la boule » et « le point faible » au lieu de « elle » et « il » · docs/decisions/2026-12-26-consignes-relacher-percer.md
 - 2026-12-26 · Images de référence : un seul navigateur les prend et les juge (`NAVIGATEUR`), en ligne comme sur nos machines ; seuils inchangés · docs/decisions/2026-12-26-images-stables.md
+- 2026-12-26 · Effets communs, lot 2 : eau, glace, plante, foudre, boule du vortex, un seul dessin ; nappe à bords nets pour le C7 (`LB.matiere.nappe`) · docs/decisions/2026-12-26-effets-communs.md
