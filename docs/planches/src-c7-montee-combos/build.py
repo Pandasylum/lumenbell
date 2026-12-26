@@ -25,6 +25,8 @@ js=un(js,"if(g.k==='tenir'||g.k==='relâcher'){const D0=s-g.t,","if((g.k==='teni
 js=un(js,"sm(w(D0,NI().tient*.62,NI().tient))","sm(w(D0,NI().tient*LB.TENIR_T.ambre,NI().tient))")
 js=un(js,"(s-f)/LB.DOME_CRUSH,{bleu:1,","(s-f)/LB.DOME_CRUSH,{bleu:g.amb?0:1,")
 js=un(js,"const G=m.gv.find(g=>g.k==='tenir'&&g.casse!=null);return G?1-w(","const G=m.gv.find(g=>g.k==='tenir'&&(g.nu||g.casse!=null));return G?G.nu?0:1-w(")
+js=un(js,"if(arr)arr(r);for(const f of apres)f(r)});return","if(!o.sil){if(arr)arr(r);for(const f of apres)f(r)}});return")  # sil : sa seule silhouette, sans dôme ni éclats
+js=un(js,"veilleur(c,a,s,A,occ||GU","C1.corps(c,a,s,A,occ||GU")
 # l'arrêt : la pose du géant, les secousses et les marques viennent du combo
 js=un(js,"function suite(k,v,o){","function suite_(k,v,o){")
 js=un(js,"gx=GX[k],gy=ZG-86*vol;","gP=GS.P=S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t):s,m):null,gx=GX[k]+(gP?gP.X*EGT:0),gy=ZG-86*vol-(gP?gP.Y*EGT:0);")

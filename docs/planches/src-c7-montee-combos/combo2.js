@@ -21,5 +21,5 @@ SO7[0][1]={lab:'Le marteau de guerre',mk:(D,d)=>{const h=1.55,fe=d?h+.98:0,st=(d
  vit(s,m,h){const l=this.l;this.l=[s,h[0],h[1]];if(!l||s<=l[0]||s-l[0]>.2)return[0,0];return[(h[0]-l[1])/(s-l[0]),(h[1]-l[2])/(s-l[0])]},
  dev(c,s,a,q){const m=q.m,o=this.fl(s,q),k=o.k;
   /* 1. le marteau s'arrête sur la garde : gerbe du fer rougi */const g0=m.g[0],p=g0.rate?[HX+24,ZV-86]:[PG[0]+10,PG[1]-18];creve(c,p,(s-m.h)*1.3,.62,17);
-  /* 4. le torrent : il sort de la poitrine et nous arrive en pleine face */if(s>m.e[0]&&s<m.f1+1){VI.lueur(c,s,o,1);const S=o.S,f=(v,g=c)=>C1.souffle(g,s,{S:()=>S,t0:m.e[0],t1:m.e[1],f:m.f,f1:m.f1,k,ep:112,D:[.42,.32,.4]},v);this.G=[s,()=>f(0)];k<.5&&s>m.f?C1.surLui(c,g=>f(k,g)):f(k)}},
+  /* 4. le torrent : il sort de la poitrine et nous arrive en pleine face */if(s>m.e[0]&&s<m.f1+1){VI.lueur(c,s,o,1);const S=o.S,f=(v,g=c)=>C1.souffle(g,s,{S:()=>S,t0:m.e[0],t1:m.e[1],f:m.f,f1:m.f1,k,ep:112,D:[.42,.32,.4]},v);this.G=[s,()=>f(0)];k<.5&&s>m.f?C1.surLui(c,g=>f(k,g),{s,k:(1-k)*w(s,m.f+.06,m.f+.16)*lp(1,.45,w(s,m.f1-.1,m.f1+.1))*(1-w(s,m.f1+.3,m.f1+.8))}):f(k)}},
  trac(c,s,q){suie(c,s-q.m.f-.3,HX+RD+6)}};
