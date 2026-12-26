@@ -7698,7 +7698,7 @@ const surC=u=>{const p=X5.surCh(u);return[p[0],p[1]+2,.56*(p[1]-380)/92]};
 const veil=(c,x,y,s,t,pose,o)=>{c.save();c.translate(x,y);c.scale(s,s);K5.ombre(c,0,1,(42)*1.25,(5)*1.5,0.59);LB.drawWatcher(c,0,0,pose,t,{id:'c5',lanternCol:LB.BRAND.lantern,...o});c.restore()};
 const front=(c,t,t0,y,h,v,k,seed)=>{if(t<t0||t>t0+7)return;const s=v>0?1:-1,x0=v>0?-330:1290,T0=t-t0,X=x0+v*T0,L=620,G=[],B=[],F=[];
   const cr=u=>Math.pow(Math.sin(PI*Math.min(1,.16+u*.86)),.7)*(1-.35*u),fin=1-S(T0,4.6,6.6);if(fin<=0)return;c.save();
-  for(let i=0;i<15;i++){const u=i/14,x=X-s*u*L*1.25+30*Math.sin(t*.8+i),r=h*(.75+.55*H2(i,seed+20)),yy=y-h*(.35+.75*cr(u))+12*Math.sin(t*1.1+i*2);c.globalAlpha=fin*cr(u);c.drawImage(CINE5.Q.voile5,x-1.5*r,yy-r,3*r,2*r)}
+  for(let i=-9;i<15;i++){const u=i/14,x=X-s*u*L*1.25+30*Math.sin(t*.8+i),r=h*(.75+.55*H2(i+9,seed+20)),q=u<0?.72*Math.pow(1+i/10,1.25):cr(u),yy=y-h*(.35+.75*Math.max(q,.3))+12*Math.sin(t*1.1+i*2); c.globalAlpha=fin*q;c.drawImage(CINE5.Q.voile5,x-1.5*r,yy-r,3*r,2*r)}
   c.globalAlpha=fin; for(const [rg,n,hh,dy,ton,al] of [[0,30,1,-10,.6,.55],[1,34,.72,4,.5,.8],[2,15,.5,22,.49,.5]]){const M=[];for(let i=0;i<n;i++){const u=(i+.7*H2(i,seed+rg*9))/n,q=cr(u),b=H2(i,seed+rg*9+1),ro=T0*(1.1+.5*b)+i*2.1,R=h*hh*(.2+.2*H2(i,seed+rg*9+2))*(.45+.75*q);M.push([X-s*(u*L+rg*26)+s*Math.cos(ro)*R*.35,y+dy-h*hh*q*(.12+.78*b)+Math.sin(ro)*R*.22,R*k*.86,i+rg*40,s])}M.sort((a,b)=>a[1]-b[1]);CD.nuage(c,M,ton,al)}
   for(let i=0;i<14;i++){const u=(i+.5)/14,x=X-s*(u*L*1.05-10),r=h*.62,yy=y+h*.2,q=.62*Math.min(1,cr(u)*1.2);c.globalAlpha=fin*q;c.drawImage(CINE5.Q.rase5,x-1.5*r,yy-.42*r,3*r,.84*r)}
   c.globalAlpha=fin; for(let i=0;i<150;i++){const a=H2(i,seed+1),u=H2(i,seed+2),x=X-s*u*L*1.2+s*(40+90*a)*Math.sin(t*2+i)*.4,q=cr(u);G.push([x,y-h*(.15+1.45*H2(i,seed+3))*q+14*Math.sin(t*3+i),(1.3+3.2*a)*k,i+t*6])}CD.grains(c,G,.95,.85);
@@ -7717,7 +7717,8 @@ const charge=(c,t,t0,x0,x1,y0,y1)=>{const d=t-t0;if(d<-.7)return;const L=x1-x0,f
       c.save();c.globalAlpha*=1-S(u,.3,1)*.9;c.translate(X+(mx-(a+b)/2)+s*9*ouvre*u,y+(m?16:-4)*ouvre*u*(H2(i,67)-.2)*2);c.rotate(q*.7+s*.3*ouvre*u);c.scale(1-.35*u,1-.3*u);c.translate(-mx,-y0);poly(c,[...casse(m?mi:a,m?i+20:i),...casse(m?b:mi,m?i+1:i+20).reverse()],'rgba(0,0,0,0)');c.clip();X5.nappe(c);c.restore()}
     const G=[];for(let j=0;j<9;j++)G.push([X+(H2(j,i+7)-.5)*w*(1.4+u),y-(4+60*H2(j,i+11))*Math.min(1,g*3.5),(.7+1.3*H2(j,i+15))*Math.min(1,g*6),e*7+j]);CD.grains(c,G,.92,.85)}
   for(const [X,Y,r,n,a] of Bk)fil(X,Y,22,r,n,.74,a*.8);
-  const tb=NAP.glisse+.41,b=d-tb;if(b>0){const m=Math.pow(cl(b/(NAP.fente+.35)),.8);c.save();c.globalAlpha*=cl(b/.25);pile(c,x0+4,x1*.96,y1+16,6+17*m);c.restore();for(const [k,dt,l,h] of [[.15,0,110,60],[.5,.2,150,78],[.85,.42,120,58]])CD.bouffee(c,x0+L*k,y1+10,b-dt,l,h,301+k*20|0,{dur:2.1,n:18,g:14,v:.66,vx:(k-.5)*150})}};
+  const tb=NAP.glisse+.41,b=d-tb;if(b>0){const m=Math.pow(cl(b/(NAP.fente+.35)),.8);c.save();c.globalAlpha*=cl(b/.25);pile(c,x0+4,x1*.96,y1+16,6+17*m);c.restore(); const om=S(b,0,.5)*(1-S(b,1.1,2.3));if(om>0)for(const [k,l,a] of [[.02,150,.3],[.5,190,.34],[.95,150,.3]])K5.ombre(c,x0+L*k,y1+22,l,22,a*om);
+    for(const [k,dt,l,h] of [[.1,0,96,56],[.42,.2,130,78],[.72,.42,84,56]])CD.bouffee(c,x0+L*k,y1+10,b-dt,l,h,301+k*20|0,{dur:2.1,n:18,g:14,v:.66,vx:(k-.44)*(k>.44?60:150)})}};
 const couronne=(c,t,t0,k)=>{const [x,y]=X5.pt(0,-243);D.lache(c,x,y,38,t-t0,31,.62*k)};
 const DE={ch:1.9,f:[2.5,3.05,3.55],v:[3.9,5.3],g:[5.75,6.15],bas:6.7,voix:7.2,rep:8.5};
 const passe=(t,a,l)=>S(t,a-l,a)*(1-S(t,a,a+l));

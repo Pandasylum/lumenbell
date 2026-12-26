@@ -73,7 +73,7 @@ const TV=LB.vol.tour5((n,f)=>piece(n,f,['o4']),Q,kM(3,2.6)),EV=.46;
 function cendre4(c,t,n){for(let j=0;j<3;j++){const r=rn(13+j);c.fillStyle=[SU(.14,.9),SU(.5,.8),CE(.95,.75)][j];c.beginPath();for(let i=0;i<n;i++){const s=.8+r()*1.5,x0=r()*1300,y=(r()*560+t*(9+r()*15)*s)%560-10,x=-E+((x0+Math.sin(t*.9+i)*20*s+t*14*s)%1300+1300)%1300,a=t*(1+r()*2)+i,q=Math.cos(a)*2.9*s,w=Math.sin(a)*2.9*s,f=.35+.65*Math.abs(Math.sin(a*1.3));c.moveTo(x-q,y-w);c.lineTo(x-w*.5*f,y+q*.5*f);c.lineTo(x+q*.9,y+w*.9);c.lineTo(x+w*.42*f,y-q*.42*f)}c.fill()}}
 /* ---------- outro 4 : les pas qui s'éloignent, la cendre qui les comble ; on remonte jusqu'à la fenêtre, qui faiblit ---------- */
 const o4=(p,t,lt,st,c)=>{const O=CT4.o4,[tx,tby]=O.tw;c.save();cadre(c,O.cam,lt);c.drawImage(Q.ciel5,-E,0,1300,430);
-  const fl=cl(O.lueur(lt)+.05*Math.sin(t*11)*Math.sin(t*7)),dans=f=>{c.save();c.translate(tx,tby+4);c.scale(EV,EV);f();c.restore()};dans(()=>{TV.derriere(c,.8*fl,0,t);TV.pose(c);TV.devant(c,fl,0)});
+  const fl=cl(O.lueur(lt)+.05*Math.sin(t*11)*Math.sin(t*7)),dans=f=>{c.save();c.translate(tx,tby+4);c.scale(EV,EV);f();c.restore()};dans(()=>{TV.derriere(c,.8*fl,1.1*fl,t);TV.pose(c);TV.devant(c,fl,0)});
   c.drawImage(Q.sol5c,-E,290,1300,270);
   /* la cendre comble les pas, les plus proches d'abord */
   for(const [ph,dx] of [[0,0],[.4,34]])for(let k=0;k<13;k++){const u=(k+ph)/13,q=Math.pow(u,1.5),x=lp(tx-30,250,u)+dx*u+(k%2?6:-6)*lp(.4,1.4,u)-40*Math.sin(u*3),y=lp(tby+34,532,q),z=lp(.4,1.5,u),g=es(avancee(lt,O.comble[0]+(1-u)*O.comble[1],1.7));if(g<=.01)continue;c.fillStyle=neige5(.62+.2*u,.92*g);c.beginPath();c.ellipse(x,y+.6*z,8*z*(.5+.5*g),3.2*z*(.5+.5*g),-.12,0,TAU);c.fill();c.fillStyle=SU(.3,.34*g);c.beginPath();c.ellipse(x+2*z,y+1.2*z,5*z*g,1.3*z*g,-.12,0,TAU);c.fill()}
@@ -132,8 +132,8 @@ const m3=(p,t,lt,st,c)=>{const r=RI3(lt),yf=lp(510,50,r),k=q01(lt,4.4,5.5),[sx,s
 /* ---- 4 : la cendre avale les pas ; la fenêtre bat, et chaque battement éteint le pays ---- */
 const C4_=cam4([[0,2.7],[1.3,2.5],[3.3,1.95],[4.6,2.3],[5.6,2.2],[7,1.15]],[[0,280],[1.3,320],[3.3,548],[4.6,562],[7,520]],[[0,478],[1.3,462],[3.3,270],[4.6,262],[7,266]]);
 const cendre=(c,t,a,n)=>{if(a<=0)return;for(let i=0;i<n;i++){const z=1+3.4*h2(i,31),x=((h2(i,32)*1300-150*z*t)%1300+1300)%1300-170,y=((h2(i,33)*700+70*z*t)%700)-80,s=2.6*z,an=t*(1+2*h2(i,34))+i;c.save();c.globalAlpha=a*(.35+.5*h2(i,35));c.translate(x,y);c.rotate(an);c.scale(1,.35+.65*Math.abs(Math.sin(an*1.4)));poly(c,[[-s*1.4,-s*.3],[-s*.2,-s*.8],[s*1.3,-s*.1],[s*.3,s*.7]],i%3?SU(.1+.16*h2(i,36)):CE(.82));c.restore()}};
-const m4=(p,t,lt,st,c)=>{const O=CT4.o4,[tx,tby]=O.tw,fl=cl(O.lueur(lt)+.05*Math.sin(t*11)*Math.sin(t*7)),wx=tx,wy=tby-114;avec(O,'cam',C4_,()=>avec(VG,'tu',true,()=>o4(p,t,lt,st,c)));c.save();cadre(c,C4_,lt);
-  rayons(c,wx,wy,[.32,.12,-.12,-.32,PI-.3,PI-.1,PI+.12,PI+.32],t*.6,300,.4*fl,'226,232,240',.05);lueur(c,wx,wy,190,.6*fl,'226,232,240');nuit(c,lp(.86,.4,fl)*q01(lt,1.6,3.2)+.3*(1-q01(lt,1.6,3.2)),[[wx,wy,lp(70,300,fl),.95],[300,480,260,.8*(1-q01(lt,1.4,3))],[tx,tby+30,420,.45]],'#08080d',P1D.Q.vig);c.restore();
+const m4=(p,t,lt,st,c)=>{const O=CT4.o4,[tx,tby]=O.tw,fl=cl(O.lueur(lt)+.05*Math.sin(t*11)*Math.sin(t*7)),wx=tx,wy=tby-129;avec(O,'cam',C4_,()=>avec(VG,'tu',true,()=>o4(p,t,lt,st,c)));c.save();cadre(c,C4_,lt);
+  /* ses rayons : la lueur fondue de la tour (tour5, derriere) */lueur(c,wx,wy,190,.6*fl,'226,232,240');nuit(c,lp(.86,.4,fl)*q01(lt,1.6,3.2)+.3*(1-q01(lt,1.6,3.2)),[[wx,wy,lp(70,300,fl),.95],[300,480,260,.8*(1-q01(lt,1.4,3))],[tx,tby+30,420,.45]],'#08080d',P1D.Q.vig);c.restore();
   cendre(c,t,.35+.6*q01(lt,1,3),46)};
 /* ---- 5 : à suivre ; le tas cède, la cendre se soulève ---- */
 const m5=(p,t,lt,st,c)=>{const O=CT4.o5,z=O.z;c.save();const [a,b]=secoue(lt,[[O.choc[0],9,.8],[O.choc[1],5,.6]]);c.translate(a,b);avec(O,'z',l=>z(l)*lp(1.22,1,q01(l,.2,5)),()=>o5(p,t,lt,st,c));c.restore();
