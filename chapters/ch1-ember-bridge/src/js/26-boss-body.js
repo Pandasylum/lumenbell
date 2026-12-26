@@ -351,8 +351,14 @@ const COLOSSE=(()=>{
   const AIB=[[0,1,1,0,0],[1,0,1,0,0]];   /* cran 4 : membranes crevées, aile proche puis lointaine */
   const AIL={},WK={S:[0,-6],a1:Math.atan2(-90,70),l1:114,a2:Math.atan2(-52,78),l2:93.7,f:[[330,-178],[322,-84],[250,-46],[176,-24],[106,-6]].map(q=>[Math.atan2(q[1]+148,q[0]-148),Math.hypot(q[0]-148,q[1]+148)])};
   const trous=[[[.45,.62,.13],[.7,.35,.07]],[[.35,.55,.16],[.72,.72,.1]],[[.5,.6,.12],[.3,.32,.07]],[[.55,.66,.14]],[[.5,.6,.1]]];
-  function aileV(c,loin,rongee,w){const AB=!rongee&&NB>3?AIB[loin?1:0]:null;const q=w||{},l1=q.l1||0,l2=q.l2||0,pli=q.pli||0,cr=q.creux==null?.24:q.creux,e2=WK.a2+l1*.7+pli*.5,S=WK.S,E=[S[0]+WK.l1*Math.cos(WK.a1+l1*.25-pli*.25),S[1]+WK.l1*Math.sin(WK.a1+l1*.25-pli*.25)],W=[E[0]+WK.l2*Math.cos(e2),E[1]+WK.l2*Math.sin(e2)],
-      F=WK.f.map(([a,l],i)=>{const b=a+l1*.7+l2*(.55+.12*(4-i))+(1.75-a)*pli*.72;return[W[0]+l*Math.cos(b),W[1]+l*Math.sin(b)]});
+  /* la charpente : coude, poignet, bouts des doigts, au repère de l'aile */
+  const os_=q=>{const l1=q.l1||0,l2=q.l2||0,pli=q.pli||0,e2=WK.a2+l1*.7+pli*.5,S=WK.S,E=[S[0]+WK.l1*Math.cos(WK.a1+l1*.25-pli*.25),S[1]+WK.l1*Math.sin(WK.a1+l1*.25-pli*.25)],W=[E[0]+WK.l2*Math.cos(e2),E[1]+WK.l2*Math.sin(e2)];
+    return{S,E,W,F:WK.f.map(([a,l],i)=>{const b=a+l1*.7+l2*(.55+.12*(4-i))+(1.75-a)*pli*.72;return[W[0]+l*Math.cos(b),W[1]+l*Math.sin(b)]})}};
+  /* une aile ne passe pas à travers le sol : combien elle se lève (rad), puis se replie (échelle, 1 : pas du tout), pour que ses doigts se posent. sd côté, an son angle, kx, ky ses échelles, M la poitrine, w comme aileV */
+  const AILE_T={sol:16,leve:.26};
+  function aileSol(sd,x0,y0,an,kx,ky,M,w){const o=os_(w),P=[o.W,...o.F],ys=M[1]*x0+M[3]*y0+M[5],bas=d=>{const co=Math.cos(an-d),si=Math.sin(an-d);let m=-1e9;for(const p of P){const u=p[0]*kx,v=p[1]*ky;m=Math.max(m,M[1]*(x0+sd*(co*u-si*v))+M[3]*(y0+si*u+co*v)+M[5])}return m};
+    if(bas(0)<=AILE_T.sol)return[0,1];let a=0,b=AILE_T.leve;if(bas(b)>AILE_T.sol)return[b,(AILE_T.sol-ys)/(bas(b)-ys)];for(let i=0;i<9;i++){const m=(a+b)/2;bas(m)>AILE_T.sol?a=m:b=m}return[b,1]}
+  function aileV(c,loin,rongee,w){const AB=!rongee&&NB>3?AIB[loin?1:0]:null;const q=w||{},cr=q.creux==null?.24:q.creux,{S,E,W,F}=os_(q);
     const pts=[...F,[44,12]],B=[6,44],T=q.t||0;
     let g=(AIL.g||(AIL.g=new WeakMap())).get(c);if(!g){const G=(a)=>lg(c,20,20,310,-130,a);g=[G([[0,'#3a1631'],[.4,'#6f2f41'],[.72,'#5a2742'],[1,'#33183c']]),G([[0,'#401a33'],[.38,'#8a4048'],[.7,'#6a3048'],[1,'#3a1c42']])];AIL.g.set(c,g)}
     const bord=(i,k)=>{const a=pts[i],b=pts[i+1],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],o=i===4?E:W;return[m[0]+(o[0]-m[0])*k,m[1]+(o[1]-m[1])*k]};
@@ -389,8 +395,9 @@ const COLOSSE=(()=>{
   function ailes(c,o,w){accord();if(!SP)build();const dr=(o.drop||0)+(o.plie||0)*26,co=Math.cos(o.lean||0),si=Math.sin(o.lean||0),sx=o.sx||1,tb=w.tombe||0,env=w.env||1,bat=w.bat||0,tt=MV.t||0;
     const a1=res('a1',bat,13,.75),a2=res('a2',bat,8.5,.6),ln=res('al',(o.lean||0),7,.7);
     for(const sd of [1,-1]){const x=sd*34,y=-238,pli=cl((1-env)*.35)+tb*.42,k=(sd>0?.66:.68)*Math.max(.8,env),ph=Math.sin(tt*1.7+(sd>0?0:.5));
-      c.save();c.translate(sx*co*x-si*y+si*PY,sx*si*x+co*y+PY+dr-co*PY);c.scale(sd,1);c.rotate((w.dis||0)*sd+.14+bat*.8+tb*(sd>0?.5:.62)+(1-tb)*.012*ph);c.scale(k,k*(1-.1*tb));
-      aileV(c,sd<0,w.ronge,{l1:(a1-bat)*1.1+(1-tb)*.02*Math.sin(tt*1.7-.7),l2:(a2-bat)*1.2+(1-tb)*.03*Math.sin(tt*1.7-1.5)+sd*((o.lean||0)-ln)*.5,pli,creux:.24+Math.max(-.1,Math.min(.14,-vit('a2')*.03))-tb*.06,t:tt+sd});c.restore()}}
+      const X_=sx*co*x-si*y+si*PY,Y_=sx*si*x+co*y+PY+dr-co*PY,an=(w.dis||0)*sd+.14+bat*.8+tb*(sd>0?.5:.62)+(1-tb)*.012*ph,ky=k*(1-.1*tb),
+        v={l1:(a1-bat)*1.1+(1-tb)*.02*Math.sin(tt*1.7-.7),l2:(a2-bat)*1.2+(1-tb)*.03*Math.sin(tt*1.7-1.5)+sd*((o.lean||0)-ln)*.5,pli,creux:.24+Math.max(-.1,Math.min(.14,-vit('a2')*.03))-tb*.06,t:tt+sd},[lv,ta]=aileSol(sd,X_,Y_,an,k,ky,[1,0,0,1,0,0],v);
+      c.save();c.translate(X_,Y_);c.scale(sd,1);c.rotate(an-lv);c.scale(k*ta,ky*ta);aileV(c,sd<0,w.ronge,v);c.restore()}}
   /* phase II : le même battement, dans le repère de l'appelant */
   function aileVol(c,sd,ang,ech,wo){accord();if(!SP)build();const n='v'+sd,b1=res(n+'1',ang,15,.8),b2=res(n+'2',ang,9.5,.62),tt=MV.t||0;c.save();c.scale(sd,1);c.rotate(ang);const k=ech*Math.max(.001,lp(.55,1,wo));c.scale(k,k);
     aileV(c,sd<0,false,{l1:(b1-ang)*.9,l2:(b2-ang)*1.05,pli:1-wo,creux:.24+Math.max(-.12,Math.min(.16,-vit(n+'2')*.028)),t:tt+sd});c.restore()}
@@ -856,5 +863,5 @@ const COLOSSE=(()=>{
     const T_=(x,y)=>ap(M.T,x,y);return{A:(x,y)=>ap(A,x,y),B:(x,y)=>ap(B,x,y),T:T_,coeur:ap(A,-20,-185),tete:T_(-45,-262),gueule:T_(-56,-200),loin:fa.W,proche:na.W,far,near,genF:p._g1,genN:p._g0,boule:p._b,ang:an,plaies:{flanc:ap(A,56,-174),bas:ap(A,52,-146),bras:[[fa.E,fa.W],[na.E,na.W]]}}}
   /* la posture de ses blessures, pour le corps libre (27-gestes.js) */
   const voute=o=>{accord();const n=cranDe(o);return n?posture(o,n):o};
-  return{outils:()=>({ouvreP,arrache,cuit,sans,fente,breche,SP:()=>SP}),vif,os,voute,draw,prepare,eclats,cuireTour,ailes,aileV,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
+  return{outils:()=>({ouvreP,arrache,cuit,sans,fente,breche,SP:()=>{if(!SP){accord();build()}return SP}}),vif,os,voute,draw,prepare,eclats,cuireTour,ailes,aileV,aileSol,aileVol,ombres,marteauSeul,eclatCorne,eclatEnclume,mesure(brut){BRUT=brut;SP=null;build();return SP}};
 })();

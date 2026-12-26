@@ -337,7 +337,7 @@ function renderR(){
   ctx.save();
   if(R.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*R.shake,rand(-1,1)*R.shake);
   const rip=RIP.p3();
-  DYN.cam(R,3);if(rip)rip.s.cam(ctx,rip.u);
+  DYN.cam(R,3);if(rip)rip.s.cam(ctx,rip.u);const bords=LB.ailes.bords(ctx);
   r3Background();
   r3Ground();
   drawBellWaves();
@@ -353,7 +353,7 @@ function renderR(){
   drawFx2();drawPfx();
   BEL3.neige(ctx,reduce?0:R.time);
   DYN.braises();
-  ctx.restore();
+  ctx.restore();bords();
   BEL3.vig(ctx);
   if(R.repris!=null)RACCORD.pose(ctx,R.time-R.repris);   /* la dernière image de sa seconde vie se fond dans le combat */
   fxBlesse(R.hurt);

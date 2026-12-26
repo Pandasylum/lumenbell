@@ -76,7 +76,11 @@ const SOMMET=(()=>{
   const {rect,oiseaux}=DK,{XA,XB}=CK,DT=34,SOL=452,FX=150,CL=BEL3.pieces,XW=XB-XA;
   const au=(c,o,fn)=>{c.save();c.beginPath();c.rect(XA,-120,XW,DT+470);c.clip();c.translate(o.beff[0],o.beff[1]);c.scale(o.beff[2],o.beff[2]);c.translate(-398,-108);fn(c);c.restore()};
   const beffroi=(c,o)=>{au(c,o,x=>DEGATS.avec(2,()=>CL.beffroi(x)));if(o.voileBeff){c.save();c.globalCompositeOperation='source-atop';o.voileBeff(c);c.restore()}};
-  const sol=(c,o)=>{c.save();c.translate(0,DT);DEGATS.avec(2,()=>CL.terrasse(c));c.restore();if(o.voileSol){c.save();c.globalCompositeOperation='source-atop';o.voileSol(c);c.restore()}};
+  /* o.stat [x, échelle] : où pose la statue. Le sol défoncé, la masse, les morceaux et les dalles dressées du combat y sont à leur place autour d'elle (FINV.reste, 49-p3-fin.js) */
+  const combat=(c,o,fn)=>{const k=o.stat[1]/C3;c.save();c.translate(o.stat[0],SOL);c.scale(k,k);c.translate(-BX-C3X,-DECK);fn(c);c.restore()};
+  const trou=(c,d)=>{const M=c.getTransform().inverse(),e=LB.da.mk(c.canvas.width,c.canvas.height);e.getContext('2d').drawImage(c.canvas,0,0);TRACES.glisse(c,'e3',x=>{x.save();x.transform(M.a,M.b,M.c,M.d,M.e,M.f);x.drawImage(e,0,0);x.restore()},d);LB.mem.zero(e)};
+  const teinte=(c,o)=>{if(o.voileSol){c.save();c.globalCompositeOperation='source-atop';o.voileSol(c);c.restore()}};
+  const sol=(c,o)=>{const d=o.stat[0]-BX-C3X;c.save();c.translate(0,DT);DEGATS.avec(2,()=>CL.terrasse(c),d);trou(c,d);c.restore();combat(c,o,FINV.reste.derriere);teinte(c,o)};
   /* z : zoom de la caméra (déjà posée) ; ang : angle de la cloche */
   function draw(c,t,z,ang,o){const S=CK.S();
     CK.put(c,'fond',[XA,-60,XB,430],o.fond);if(!reduce)oiseaux(c,DK.T.p3.birds,t,'rgba(50,40,86,.8)');
@@ -90,4 +94,6 @@ const SOMMET=(()=>{
     c.save();c.translate(FX-FANAL3[0],SOL-FANAL3[1]-6);KT.pose(c,CK.cal('fanal',[24,326,112,448],CL.fanal));c.restore();
     const y=SOL-90,{vent:V,h:FH}=o.feu||{vent:0,h:1};c.save();c.translate(FX,y);c.transform(1,0,-1.5*V-.12*V*Math.sin(t*31),1,0,0);c.translate(-FX,-y);[[0,20,58,2,0],[-11,11,34,-4,1.7],[12,11,38,5,3.1]].forEach(([dx,w,hh,l,ph])=>LB.fx.flamme(c,FX+dx,y+2,w*(1+.15*V),hh*FH*(1+(reduce?0:.08*Math.sin(t*9+ph))),l+(reduce?0:4*Math.sin(t*2.3+ph)),reduce?ph:t*9+ph));c.restore();if(!reduce)LB.fx.braises(c,{n:9,life:2.2,rise:120,spread:26},t,FX+46*V,y-30+12*V,.9,3,31);c.globalAlpha=1;
     rect(c,FX-28,y-1,56,5,'#4a3244');rect(c,FX-28,y-1,56,1.6,'#ffc48a')}
-  return{draw,DT,SOL}})();
+  /* les dalles dressées, devant la statue */
+  const devant=(c,o)=>CK.put(c,'devant',[o.stat[0]-460,SOL-70,o.stat[0]+460,SOL+70],c=>{combat(c,o,FINV.reste.devant);teinte(c,o)},2);
+  return{draw,devant,DT,SOL}})();
