@@ -23,6 +23,7 @@ const GROUPES=[
  {nom:'Chapitre IV · phase I',t:[...DIF.map(d=>['ch4-p1.js '+d,'ch4']),['texts.js ch4','ch4 textes']]},
  {nom:'Chapitre IV · phase II',t:DIF.map(d=>['ch4-p2.js '+d,'ch4'])},
  {nom:'Chapitre IV · phase III',t:DIF.map(d=>['ch4-p3.js '+d,'ch4'])},
+ {nom:'Chapitre V · phase III',t:DIF.map(d=>['ch5-p3.js '+d,'ch5'])},
  {nom:'Chapitre V · phase II',t:DIF.map(d=>['ch5-p2.js '+d,'ch5'])},
  {nom:'Chapitre V · phase I',t:[...DIF.map(d=>['ch5-p1.js '+d,'ch5']),['texts.js ch5','ch5 textes']]},
  {nom:'Chapitre VI · phase I',t:[...DIF.map(d=>['ch6-p1.js '+d,'ch6']),['texts.js ch6','ch6 textes']]},
