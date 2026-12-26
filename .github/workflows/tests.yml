@@ -67,6 +67,12 @@ jobs:
         run: node tests/da-static.js
       - name: Squelette (pièces communes, copies, synthèse, rangement des sons)
         run: node tests/squelette.js statique
+      - name: Pièces validées et pièces communes (docs/catalogue)
+        run: node tests/pieces.js
+      - name: Images de référence, chacune avec l'accord de Kevin
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node tests/references.js --verif $([ -n "$BASE_SHA" ] && git merge-base "$BASE_SHA" HEAD)
       - name: Aucun test oublié
         run: node tests/plan.js --verif
       - name: Aperçu du jeu
