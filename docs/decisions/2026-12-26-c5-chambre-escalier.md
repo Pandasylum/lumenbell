@@ -24,3 +24,11 @@ Suite de `2026-12-26-c5-tour-volume.md` (niveau accepté par Kevin). Son retour 
 - **Cendre qui tombe** : `D5.lache`, mottes et poudre, à la place des filets droits ; `CINE5.rase`, nappe basse au sol.
 - **Brèche de la fin** : épaisseur du mur pierre par pierre, plus de moellons posés à cheval sur le bord ; braises effilées, arêtes usées.
 - Défauts réglés : 2, 5, 8, 9, 10, 11, 31. Restent au Chapitre VI : 1 et 32 (dernier plan, sa tour).
+
+## Relecture du fil de contrôle (points 33 à 42)
+- **Fentes** : `D5.felure`, un seul trait qui suit les joints, coupe les angles et s'arrête avant de dessiner un cadre ; `D5.balafre` est une gorge continue, plus un chapelet.
+- **Débris** : `caillou5` au bord ébréché, sans trait noir ; `CAIL5.r` dit de quelle pierre (mur, ou dalle cendrée de la chambre), réglé par le décor de chaque phase.
+- **Chambre** : murs de côté au même point de fuite que la pièce ; bande sombre du bord droit retirée.
+- **Le vieil homme couché** pèse : au milieu du matelas, l'oreiller et le drap remontent devant lui, sa cape se casse au bord et tombe (plus étroite quand elle est déchirée). Son dessin n'a pas changé.
+- **Première vue** : rocher pris dans une congère, neige grise à grain sur la tour et les monts, pas et ombres fondus.
+- **Escalier** : fissures en branches libres ; les pas du géant ne sont plus des ovales.
