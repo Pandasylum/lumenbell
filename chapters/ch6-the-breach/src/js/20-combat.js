@@ -32,7 +32,7 @@ const hor=()=>gt-S.f.t0;
 const dureeR=p=>p.contre&&p.contre.scene?COMBAT.resteG:COMBAT.reste;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
-  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.x=null}p.chute=p.lache=null;
+  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.x=null}p.chute=p.lache=null;p.serre=0;p.sans=false;
   p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05&&!(s[4]&&S.dk==='easy')).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
@@ -56,7 +56,7 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel)F.p.chute=t;F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel&&F.p.chute==null){F.p.chute=t-LB.TENIR_T.boule+.03;F.p.sans=true}/* sans dôme : c'est déjà sur lui */F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel){F.cast=gt;F.p.lache=t}}else{rateC(g);if(S.mode!=='play')return}}
@@ -127,7 +127,9 @@ function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?sui
   S.pressT=gt;if(s){F.saut=gt;son('elan')}else S.held=true}
 function relacheC(){LB.tenir.relache(S.dome,gt)}
 /* sans dôme (jamais levé, ou brisé), le sort tenu passe à travers lui ; un tenir réussi garde son tour du dôme jusqu'au bout. La bascule prend .12 s : un dôme levé tout juste repousse la masse */
-function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e)}
+/* p.chute : le dôme cède, la boule tombe et le touche à l'instant où le coup compte. p.serre, 0 à 1 : sans dôme, ce qui tourne autour de lui se referme et le touche à la fin de la grâce ; un dôme levé à temps le repousse */
+function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e);
+  const p=F.p,h=g&&g.rel&&g.h;if(!h)return;if(h.tombe!=null&&p.chute==null)p.chute=h.tombe-LB.TENIR_T.boule-F.t0;p.serre=h.tombe==null&&g.res!=='ok'?Math.pow(borne((hor()-g.a)/LB.TENIR_T.grace),1.5)*D.nu:0}
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
 const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0||pl.s==='recover')v.o.lanternCol=LB.watcherLanternCol(pl);

@@ -285,7 +285,7 @@ const IVY=[-1,1].map(s=>{const P=[];for(let i=0;i<=30;i++){const v=i/30;if(v<.45
    VT : durées et mesures du dessin (s, px) : inn = entrée d'un élément dans la spirale, spin = tours par seconde, R0 / Rs / Rr = rayons de départ, rb = rayon de la boule,
    rb = grosse boule des tenir qui absorbent les éléments (lisible) ; sm = échelle des petits vortex des renvois d'ennemis (porteurs : o.small) ;
    full = tassement de la boule pleine, tot / tard = trajet de la boule jusqu'au Veilleur / au dôme. */
-const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tot:.24,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
+const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tot:TENIR.boule,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
 const HB=[VX+18,GYW-80];   /* là où le sort touche le Veilleur */
 const VMAT={
   thorn:{cols:['#c9bd94','#22200f','#a89a6e','#3a3320'],sh:'tri',core:'#22200f',mid:'#3a3320',sz:8},
@@ -299,6 +299,8 @@ const VMAT={
   petal:{cols:['#ece08c','#d8a85a','#f2e8b0'],sh:'petal',core:'#4a3a18',mid:'#8a7a38',sz:6}};   /* charge fleurie : les fleurs semées par ses sabots */
 const RB=()=>VT.rb*(VK===1?1.2:1);let VXS=[],VK=1;   /* VK : échelle du vortex en cours (1, ou VT.sm pour un renvoi d'ennemi) */   /* tenues de la scène en cours (posées par layers) : {b, ch, res, rt} en secondes depuis le départ de la scène */
 const vstOf=b=>VXS.find(h=>Math.abs(h.b-b)<.03)||null;
+/* personne sous le dôme : ce qui tourne se referme sur lui et l'atteint quand la marge est passée, à l'heure du coup (0 à sa place, 1 sur lui) ; un dôme levé à temps le repousse */
+const ferme=(st,t)=>!st||st.hs==null||st.ch!=null?0:ez(cl((t-st.hs-TENIR.grace+.2)/.2))*(!st.res&&S.held?1-ez(cl((gt-S.pressT)/.13)):1);
 /* fin de l'objet du sort (ronce, branche) : cassé net au bon relâcher, il frappe sinon */
 const vEnd=st=>!st||!st.res?99:st.res==='tot'?st.rt+VT.tot:st.res==='tard'?st.rt+VT.tard:st.rt;
 const vAct=()=>dgv().act,vGrace=()=>LB.hero.dur('block').grace;
@@ -362,7 +364,7 @@ function semisSc(c,lt,T,cerf){
   const X=Q.h.map(([ti,k],i)=>k==='bas'?SHIELD[0]+44+(i%2)*22:430-(i%2)*20),R0=Q.R[0],R1=Q.R[1],gr=t=>ez(pg(t,R0-.5,R0)),rg=gr(lt);
   /* la ronce : ses épines sont les éléments du sort (vortex) ; la tige nue reste, cassée net au bon relâcher */
   const VS={mat:'thorn',N:26,seed:11,a:R0-.45,b:R1,birth:i=>R0-.5+(i/26)*.5,
-    nat(i,t,V){const R=V.rr[i],P=IVY[i%2],p=P[Math.max(2,Math.round(30*gr(V.tb[i])))],sq=ez(pg(t,R1-.22,R1));
+    nat(i,t,V){const R=V.rr[i],P=IVY[i%2],p=P[Math.max(2,Math.round(30*gr(V.tb[i])))],sq=ferme(vstOf(R1),t);
       return[lerp(p[0]+(R[0]-.5)*10,HB[0]+(R[1]-.5)*40,sq),lerp(p[1]-6+(R[2]-.5)*10,HB[1]+(R[3]-.5)*60,sq),R[0]*6,V.sz[i],ez(pg(t,V.tb[i],V.tb[i]+.12))]}},
     end=vEnd(vstOf(R1)),rb=lt-end;
   const F={hero:heroCombo(lt,hits,H_),
@@ -371,10 +373,10 @@ function semisSc(c,lt,T,cerf){
       if(fall>0&&fall<1)acorn(c,lerp(G0[0]+i*20,x,fall),lerp(G0[1],GYW+4,fall*fall)-Math.sin(fall*Math.PI)*60,7,fall*8);if(fall>=1&&g<=0)acorn(c,x,GYW+2,7,.4);
       c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
       /* le gland noir de la ronce */const fr=pg(lt,.9,1.3);if(fr>0&&lt<Q.R[0])acorn(c,lerp(G0[0]+20,VX+40,fr),lerp(G0[1],GYW+4,fr*fr)-Math.sin(fr*Math.PI)*50,8,fr*6);
-      const cv=CRX();   /* tenir raté : la ronce ne se dénoue pas, elle se resserre sur le dôme jusqu'à ce qu'il casse */
-      if(cv<99){if(lt<cv+.9){c.save();c.globalAlpha=1-pg(lt,cv+.6,cv+.9);bramble(c,lt<cv?rg:1,T,ez(pg(lt,cv,cv+.4)),1);c.restore()}}else if(rb<0)bramble(c,rg,T,0,1)},
+      const st=vstOf(R1),cv=CRX();   /* tenir raté : la ronce ne se dénoue pas, le dôme casse et elle se referme sur le Veilleur, à l'heure du coup ; sans dôme, de même quand la marge est passée */
+      if(cv<99&&!(st&&st.res==='none')){if(lt<cv+.9){c.save();c.globalAlpha=1-pg(lt,cv+.6,cv+.9);bramble(c,lt<cv?rg:1,T,2*sm(pg(lt,cv,cv+TENIR.boule)),1);c.restore()}}else if(rb<(st&&st.res==='none'?.45:0)){c.save();c.globalAlpha*=1-pg(rb,.15,.45);bramble(c,rg,T,2*ferme(st,lt),1);c.restore()}},
     over:c=>{if(sh>0)shards(c,cerf?ANTC[0]:STX-20,cerf?ANTC[1]:STY-330,lt-.2,10,LEAF,200,9);if(cerf)GES.solC(c,lt,GES.sabots(hits).concat([[R1,CX-104*B3.SC,1.3]]));
-      if(rb>=0&&rb<.6&&CRX()>=99)shards(c,VX,GYW-80,rb,22,['#22200f','#3a3320','#c9bd94'],300,19);hitFx(c,lt,hits,53);vortex(c,lt,'semis',VS)}};
+      if(rb>=0&&rb<.6&&(CRX()>=99||(vstOf(R1)||{}).res==='none'))shards(c,VX,GYW-80,rb,22,['#22200f','#3a3320','#c9bd94'],300,19);hitFx(c,lt,hits,53);vortex(c,lt,'semis',VS)}};
   if(cerf)sceneCerf(c,lt,T,'semisC',F);else sceneStump(c,lt,T,{nm:'semis',S:{shake:sh*2.5},A,hits:hits.concat(R1),F})}
 /* un sort de la souche porté par le cerf : la même scène, son corps à lui */
 function sceneCerf(c,lt,T,nm,F){const P=stagCombo(lt,T,{pal:2});GES[nm](P,lt);frame(c,T,Object.assign({shell:1,debris:99,under:c=>armDown(c,1),boss:c=>stag(c,P)},F))}
@@ -604,7 +606,7 @@ const TON=[[[0,'#5f5a47'],[.2,'#7d785c'],[.46,'#969175']],[[0,'#756e55'],[.18,'#
 const banc=(c,L,ton)=>{if(!L.length)return;for(const [o,col]of ton){c.fillStyle=col;c.beginPath();for(const b of L){const q=b[2]*(1-o),X=b[0]+b[2]*o*.45,Y=b[1]-b[2]*o*.95;c.moveTo(X+q,Y);c.arc(X,Y,q,0,TAU)}c.fill()}};
 const tour=u=>4.4*u+3.6*(1-Math.exp(-4.2*u));
 /* manquée (f = s depuis la faute) : l'anneau se referme sur lui et le roule, puis la fumée s'effiloche */
-A.fumee=(c,t0_,x0,G1,ti,dos)=>{const st=vstOf(ti),ch=st&&st.ch!=null?st.ch:99,ko=st&&st.res&&st.res!=='ok'?st.rt:null,f=ko!=null?t0_-ko:-1,lt=ko!=null?Math.min(t0_,ko):t0_,se=f>0?ez(w(f,0,.2)):0,fin=f>0?sm(w(f,.3,1)):0;if(t0_<G1||fin>=1||(ko==null&&(st&&st.res||t0_>=ti+.2)))return;const N_=132,G=[[],[],[]],sr=ch<99?0:sm(w(lt,G1+.85,ti));
+A.fumee=(c,t0_,x0,G1,ti,dos)=>{const st=vstOf(ti),ch=st&&st.ch!=null?st.ch:99,ko=st&&st.res&&st.res!=='ok'?st.rt:null,f=ko!=null?t0_-ko:-1,lt=ko!=null?Math.min(t0_,ko):t0_,se=Math.max(ferme(st,t0_),f>0?ez(w(f,0,.2)):0),fin=f>0?sm(w(f,.3,1)):0;if(t0_<G1||fin>=1||(ko==null&&(st&&st.res||t0_>=ti+.2)))return;const N_=132,G=[[],[],[]],sr=ch<99?0:sm(w(lt,G1+.85,ti));
   if(dos){const k=sm(w(lt,G1+.1,G1+.6))*(1-sm(w(lt,ch+.2,ch+.7)))*(1-fin);if(k>0){c.fillStyle='rgba(6,10,14,'+.34*k+')';c.beginPath();c.ellipse(VX+6,GYW+7,DOME+52,(DOME+52)*AP,0,0,TAU);c.fill()}}
   /* un serpent de fumée qui sort de la vesse : la tête mène, le reste suit à distance fixe, l'anneau se ferme quand elle a fait le tour. Trois sortes de bouffées : le gros du banc, les bourrelets du dessus, les flocons qui s'échappent */
   const tete=tour(lt-G1);
@@ -613,10 +615,10 @@ A.fumee=(c,t0_,x0,G1,ti,dos)=>{const st=vstOf(ti),ch=st&&st.ch!=null?st.ch:99,ko
     if(av>0){const k=ez(av);p=[lerp(p[0],BALL[0],k),lerp(p[1],BALL[1],k)];rr*=(1-.8*k)*(1-w(f,0,.22));z=1}
     if(se>0){p[1]=lerp(p[1],Math.min(p[1],GYW-20-e*80),se)-46*fin*q;rr*=1-fin}if((z<0)!==!!dos||rr<1)continue;G[z<-.3?0:z<.3?1:2].push([p[0],p[1],rr])}
   if(dos){banc(c,G[0],TON[0]);banc(c,G[1],TON[1])}else{banc(c,G[1],TON[1]);banc(c,G[2],TON[2])}};
-A.spore=(i,t,V,x0,G1,ti)=>{const R=V.rr[i],u=t-G1-.5*R[0];if(u<=0)return[x0,GYW-38,0,V.sz[i],0,1];const a=tour(u)*1.12+R[1],z0=Math.sin(a),O=orb(a,(DOME+34+R[2]*46)*(1-.3*sm(w(t,G1+.9,ti))),(12+R[3]*165)*sm(w(u,0,.4))*lerp(.3,1,(1-z0)/2)),s=sm(w(u,0,.2));return[lerp(x0,O[0],s),lerp(GYW-38,O[1],s),0,V.sz[i]*prof(O[2])*.9,.95*Math.min(1,u*6),O[2]]};
+A.spore=(i,t,V,x0,G1,ti)=>{const R=V.rr[i],u=t-G1-.5*R[0];if(u<=0)return[x0,GYW-38,0,V.sz[i],0,1];const a=tour(u)*1.12+R[1],z0=Math.sin(a),O=orb(a,(DOME+34+R[2]*46)*(1-.3*sm(w(t,G1+.9,ti)))*(1-.62*ferme(vstOf(ti),t)),(12+R[3]*165)*sm(w(u,0,.4))*lerp(.3,1,(1-z0)/2)),s=sm(w(u,0,.2));return[lerp(x0,O[0],s),lerp(GYW-38,O[1],s),0,V.sz[i]*prof(O[2])*.9,.95*Math.min(1,u*6),O[2]]};
 /* l'essaim : il quitte la ramure en ruban, passe devant le Veilleur, file derrière lui, et tourne sur trois étages ; il se resserre en accélérant */
 const vol=(i,t,V,E0,E1)=>{const R=V.rr[i],b=i%3,n=Math.floor(i/3)/10,fe=sm(w(t,E0+.15,E1)),d=t-E0+1.05,a=-.15+(n+(R[2]-.5)*.05)*TAU+b*.7+3.5*d+1.1*Math.max(0,d-.9)*Math.max(0,d-.9);
-  return orb(a,([140,128,106][b]+R[0]*20+Math.sin(t*3.1+i*2.3)*6)*(1-.34*fe),[24,82,142][b]+(R[1]-.5)*30+Math.sin(t*2.4+i)*6)};
+  return orb(a,([140,128,106][b]+R[0]*20+Math.sin(t*3.1+i*2.3)*6)*(1-.34*fe)*(1-.62*ferme(vstOf(E1),t)),[24,82,142][b]+(R[1]-.5)*30+Math.sin(t*2.4+i)*6)};
 const pris=(i,t,E0)=>{const n=((i*7)%30)/30;return sm(w(t,E0-1.05+n*.42,E0-.5+n*.42))};
 A.essaim=(i,t,V,h,E0,E1)=>{const v=pris(i,t,E0),q=vol(i,t,V,E0,E1),m=Math.sin(v*Math.PI),z=v>.55?q[2]:1;
   return[lerp(h[0],q[0],v)-14*m,lerp(h[1],q[1],v)-46*m,0,lerp(4.3,8.6*prof(q[2]*.95),v),h[2]*(.85+.15*Math.sin(t*6+i))*lerp(1,.86+.14*q[2],v),z]};
@@ -625,17 +627,17 @@ A.trainee=(c,lt,E0,E1,dos)=>{const V=vset('luc+',{mat:'fly',N:30,seed:14}),st=vs
   for(let i=0;i<30;i++){const v=pris(i,lt,E0);if(v<.9)continue;const P=[0,1,2,3].map(k=>vol(i,lt-k*.03,V,E0,E1)),z=P[0][2];if((z<0)!==!!dos)continue;const k=prof(z);
     for(let j=0;j<3;j++){c.strokeStyle='rgba(203,231,102,'+(.34-.1*j)*f*(z<0?.6:1)*(v-.9)*10+')';c.lineWidth=(2.6-.7*j)*k;c.beginPath();c.moveTo(P[j][0],P[j][1]);c.lineTo(P[j+1][0],P[j+1][1]);c.stroke()}}};
 /* le vent qui porte les feuilles : de longs traits effilés couchés sur l'orbite */
-A.vents=(c,lt,H,dos)=>{H.forEach(([a,b],w2)=>{const st=vstOf(b),ch=st&&st.ch!=null?st.ch:99,f=sm(w(lt,a-.55,a-.1))*(1-sm(w(lt,ch+.1,ch+.55)))*(1-w(lt,b-.05,b+.1));if(f<=0)return;
-  for(let i=0;i<11;i++){const r=rnd(77+i*5+w2),e=r(),q=r(),y=r(),a0=i/11*TAU+e*.5+lt*(4.6+q),R=DOME+34+e*34,h=10+((i*4)%11)/11*160,L=.75+q*.5,n=9,up=[],dn=[];
+A.vents=(c,lt,H,dos)=>{H.forEach(([a,b],w2)=>{const st=vstOf(b),ch=st&&st.ch!=null?st.ch:99,fe=ferme(st,lt),f=sm(w(lt,a-.55,a-.1))*(st&&st.res==='none'?1-w(lt,st.rt,st.rt+.25):1)*(1-sm(w(lt,ch+.1,ch+.55)))*(1-w(lt,b-.05,b+.1));if(f<=0)return;
+  for(let i=0;i<11;i++){const r=rnd(77+i*5+w2),e=r(),q=r(),y=r(),a0=i/11*TAU+e*.5+lt*(4.6+q),R=(DOME+34+e*34)*(1-.62*fe),h=10+((i*4)%11)/11*160,L=.75+q*.5,n=9,up=[],dn=[];
     for(let k=0;k<=n;k++){const g=a0-L*k/n,O=orb(g,R,h+k*1.5);if((O[2]<0)!==!!dos){if(up.length)break;continue}const t=Math.sin(Math.PI*Math.min(1,k/n*1.15+.02))*(2+2.2*prof(O[2]));up.push([O[0],O[1]-t*.5]);dn.push([O[0],O[1]+t*.5])}
     if(up.length<2)continue;c.fillStyle='rgba('+(dos?'122,128,104,':'232,204,142,')+(dos?.42:.72)*f+')';c.beginPath();up.forEach((p,k)=>k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));dn.reverse().forEach(p=>c.lineTo(p[0],p[1]));c.closePath();c.fill()}})};
 /* la ronde de feuilles : le grand cercle se referme en tourbillon autour de lui */
-A.ronde=(i,t,V,w2,a,b)=>{const R=V.rr[i],lift=w(t,V.tb[i],V.tb[i]+.55),tg=ez(w(t,w2?a-.5:.55,a-.02)),an=i*2.39996+R[0]*.5+3.1*t+1.6*Math.max(0,t-a+.5),z=Math.sin(an),Q=lerp(300,DOME+30+R[3]*34,tg),h=(14+R[2]*165)*lerp(1,.86,tg),l=Math.min(1,lift*1.3),
+A.ronde=(i,t,V,w2,a,b)=>{const R=V.rr[i],lift=w(t,V.tb[i],V.tb[i]+.55),tg=ez(w(t,w2?a-.5:.55,a-.02)),an=i*2.39996+R[0]*.5+3.1*t+1.6*Math.max(0,t-a+.5),z=Math.sin(an),fe=1-.62*ferme(vstOf(b),t),Q=lerp(300,DOME+30+R[3]*34,tg)*fe,h=(14+R[2]*165)*lerp(1,.86,tg),l=Math.min(1,lift*1.3),
   x=lerp(w2?VX+Math.cos(an)*360:STX-200+R[3]*300,VX+6+Math.cos(an)*Q,sm(l)),y=lerp(GYW+4,GYW-h+z*Q*lerp(.1,AP,tg),sm(l));return[x,y,an*2+i,V.sz[i]*1.5*lerp(1,prof(z),l*(.4+.6*tg)),1,l>.6?z:1]};
 /* la charge : les bois s'écrasent sur le dôme, toutes les fleurs sautent d'un coup ; elles roulent par-dessus le dôme ou retombent devant lui */
 A.fleurs=(lt,b)=>1-.88*ez(w(lt,b,b+.1))*(1-sm(w(lt,b+1,b+2.5)));
 A.choc=(c,lt,b)=>{const d=lt-b;if(d<0||d>1.5)return;const P=[VX+DOME+4,GYW-62];shards(c,P[0],P[1],d,16,['#c9bd94','#8a7f61','#5a4630'],300,31,-.5,2.6);if(d<.12&&gt-S.hurtT>=.3){c.fillStyle='rgba(255,236,170,'+.5*(1-d/.12)+')';c.beginPath();c.arc(P[0],P[1],30,0,TAU);c.fill()}
-  for(let i=0;i<46;i++){const r=rnd(600+i),a=r(),b1=r(),z=5.5+r()*3.5,t=r();let p,al=1-w(d,.95+.4*t,1.1+.4*t);if(al<=0)continue;
+  for(let i=0;i<46;i++){const r=rnd(600+i),a=r(),b1=r(),z=5.5+r()*3.5,t=r();let p,al=i%2?1-w(d,TENIR.reste*(.5+.5*t),TENIR.reste*(1+.4*t)):1-w(d,.95+.4*t,1.1+.4*t);   /* celles qui roulent sur le dôme s'en vont avec lui */if(al<=0)continue;
     if(i%2){const u=ez(w(d,0,.9+.4*t)),an=lerp(-.35-.3*a,-1.15-1.75*b1,u),R=DOME+8+a*34+10*Math.sin(d*7+i),h=Math.max(0,d-.45-.4*t);p=[VX+Math.cos(an)*R-60*h,GYW+Math.sin(an)*R+150*h*h+Math.sin(d*5+i)*8*h]}
     else{const an=-1.25+(a-.5)*2.2,v=130+b1*230;p=[P[0]+Math.cos(an)*v*Math.min(d,.5)*1.2+Math.sin(d*5+i)*10*d,Math.min(GYW+16+t*14,P[1]+Math.sin(an)*v*d+260*d*d)]}
     c.save();c.globalAlpha*=al;SN.petale(c,p[0],p[1],z,d*(4+t*5)+i,i);c.restore()}};
@@ -654,7 +656,7 @@ const jeu=o=>{const k=o.key+'|'+S.dk;if(SET[k])return SET[k];const r=rnd(o.seed+
   return SET[k]={E:L(o.N,.72),V:L(o.M,.6)}};
 const boule=(o,st,t)=>{const k=vk(o,st,t),B=vballC(o,t);return{C:B.C,r:RB()*B.sc*(.22+.78*k)}};
 /* où est l'élément e à l'instant t : [x, y, z, étape] (0 il arrive, 1 il tourne, 2 il est sur la boule) */
-A.place=(o,e,st,t)=>{const ch=st&&st.ch!=null?st.ch:1e9,fr=ch>1e8?ez(W3(t,o.b-.2,o.b+.06)):0,R=e.R*(1-.2*sm(W3(t,o.f0+o.fe,o.b)))*(1-.62*fr),H=lerp(e.h,76,.45*fr),   /* pas tenu : l'anneau se referme sur lui, et c'est là qu'il est touché */
+A.place=(o,e,st,t)=>{const ch=st&&st.ch!=null?st.ch:1e9,fr=ferme(st,t),R=e.R*(1-.2*sm(W3(t,o.f0+o.fe,o.b)))*(1-.62*fr),H=lerp(e.h,76,.45*fr),   /* pas tenu : l'anneau se referme sur lui, et c'est là qu'il est touché */
    ang=x=>ENT+tour(x-o.f0,o.fe)-e.lag,E0=()=>orb(ENT,R,e.h);
   const au=()=>{const B=boule(o,st,t),a=e.n*2.39996,q=B.r*.86*Math.sqrt((e.n+.5)/o.N);return[B.C[0]+Math.cos(a)*q,B.C[1]+Math.sin(a)*q]};
   if(t<e.tb){const u=1-(e.tb-t)/D_;if(u<0)return null;const s=o.src(e.i),E=E0(),m=[E[0]+Math.max(30,(s[0]-E[0])*.75),E[1]-(E[1]-s[1])*.16-8],p=bzAt(s,m,E,u);
@@ -678,11 +680,13 @@ A.anneau=(c,t,o)=>{const st=vstOf(o.b);if(t<o.f0-D_)return;const J=jeu(o);
 A.dos=f=>{LEC.dos=1;f();LEC.dos=0};
 /* ---- ce qui passe par-dessus (Kevin, 23 déc., 22 h 33) : le brame et la tempête de fleurs de la charge. Le flot touche le bord du dôme, l'épouse, s'en va derrière ; sans dôme il traverse le Veilleur (LB.flot, shared/js/39-flot.js) ----
    o = {key, mat, hs : contact, f0, f1 : le boss souffle, b : fin de la tenue, D : durées du flot, ep : épaisseur, NP éléments, NR rubans, W largeur, L longueur en s, monte : le flot forcit, vtx : NB éléments vont dans la boule, src(i), cols} */
-const FS={},leve=(st,vtx)=>{const C=GS().crush;if(st&&st.res==='ok')return 1;if(vtx&&st&&st.res&&st.ch==null)return 0;if(C&&gt>=C.t0&&gt-C.t0<1)return 1-ez(W3(gt,C.t0,C.t0+.16));return S.held?ez(W3(gt,S.pressT,S.pressT+.13)):0};
+const FS={},leve=(st,vtx,lt,o)=>{const C=GS().crush;if(st&&st.res==='ok')return 1;
+  if(!vtx&&C){const x=C.t0-gt+lt;if(x>=o.hs-.3&&x<=o.b+.05&&lt>=x)return 1-Math.pow(cl((lt-x)/Math.max(TENIR.chute,o.b-x)),2.2)}   /* la charge, dôme brisé : la tempête s'abat peu à peu et l'atteint avec les bois, à l'heure du coup */
+  if(vtx&&st&&st.res&&st.ch==null)return 0;if(C&&gt>=C.t0&&gt-C.t0<1)return 1-ez(W3(gt,C.t0,C.t0+.16));return S.held?ez(W3(gt,S.pressT,S.pressT+.13)):0};
 const semer=o=>{const k=o.key+'|'+S.dk;if(FS[k])return FS[k];const r=rnd(o.seed),q=x=>o.monte?Math.pow(x,.8):x,L=n=>Array.from({length:n},(_,i)=>({i,tb:lerp(o.f0,o.f1,q((i+.5*r())/n)),l:Math.pow((i*.618034+.13)%1,1.15),q:r(),z:r(),e:r()}));
   return FS[k]={P:L(o.NP),R:L(o.NR),B:Array.from({length:o.NB||0},(_,i)=>({i,tb:lerp(o.hs,o.b-vAct()-.17,(i+.5)/o.NB)-o.D[0]*.9,l:((i*.618034)%1)*.55,q:r()}))}};
-A.flot=(c,lt,o)=>{const st=o.vtx?vstOf(o.b):THS.find(h=>Math.abs(h.b-o.b)<.03&&h.g==='pass'),F=o.F||(o.F=LB.flot(VX,GYW,DOME,o.D)),J=semer(o),ok=st&&st.res==='ok',al=ok?1-W3(lt,st.rt+(o.reste||0),st.rt+(o.reste||0)+.22):1;if(al<=0||lt<o.f0||lt>o.f1+F.fin+.4)return;
-  const k=leve(st,o.vtx),dos=!!LEC.dos,on=i=>k>=.5?!dos:(i%2===0)===dos,G0=o.src(0),remous=(a,l,s)=>Math.sin(a*17-lt*5+s*6.3)*(.05+.05*l);c.save();c.globalAlpha*=al;
+A.flot=(c,lt,o)=>{const st=o.vtx?vstOf(o.b):THS.find(h=>Math.abs(h.b-o.b)<.03&&h.g==='pass'),F=o.F||(o.F=LB.flot(VX,GYW,DOME,o.D,o.vtx?TENIR.passe:null)),J=semer(o),ok=st&&st.res==='ok',al=ok?1-W3(lt,st.rt+(o.reste||0),st.rt+(o.reste||0)+.22):1;if(al<=0||lt<o.f0||lt>o.f1+F.fin+.4||!st&&lt>o.b+.3)return;   /* tenue finie et rangée : il ne reste rien à dessiner */
+  const k=leve(st,o.vtx,lt,o),dos=!!LEC.dos,on=i=>k>=.5?!dos:(i%2===0)===dos,G0=o.src(0),remous=(a,l,s)=>Math.sin(a*17-lt*5+s*6.3)*(.05+.05*l);c.save();c.globalAlpha*=al;
   /* la nappe : tout l'air qu'il pousse, d'un seul tenant */
   if(!dos){const a0=Math.max(0,lt-o.f1),a1=Math.min(F.fin,lt-o.f0);if(a1-a0>.05)for(const [l0,l1,w]of o.nappe){const U=[],V=[],n=26;for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n),m=(l0+l1)/2,h=(l1-l0)/2*sm(W3(a,a0,a0+.16))*sm(W3(a1,a,a+.2))*lerp(.35,1,W3(a,0,D_));U.push(F.chemin(G0,Math.max(0,m-h+remous(a,m,1)*.4),o.ep,a,k));V.push(F.chemin(G0,m+h+remous(a,m,2),o.ep,a,k))}c.fillStyle='rgba('+o.air+','+w+')';c.beginPath();U.concat(V.reverse()).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}}
   /* les lames d'air */
@@ -707,7 +711,7 @@ A.petales=(c,lt,[a,b])=>{const F=BN.BM.list;A.anneau(c,lt,{key:'petales',mat:'pe
 /* dernier assaut de la souche. Premier tenir : les deux racines qui se referment donnent leur écorce à la boule, de la pointe au pied, et rentrent sous terre ; second : le bras fauche, terre, écorce et feuilles se lèvent et tournent */
 const griffe=(s,v)=>bzAt([VX+s*100,GYW+10],[VX+s*150,GYW-120],[VX+s*34,GYW-150],v);
 A.etau=(c,lt,T,b)=>{const st=vstOf(b),rate=st&&st.res&&st.res!=='ok',tx=rate?Math.min(lt,st.rt):lt,pris=st&&st.ch!=null?ez(W3(tx,st.ch+.04,b-vAct()-.06)):0,rentre=rate?ez(W3(lt,Math.max(b,st.rt)+.2,Math.max(b,st.rt)+.6)):0,u=ez(pg(lt,1.6,2.4))*(1-pris)*(1-rentre);
-  if(u>.01)etau(c,u,pris?0:pg(lt,b-.6,b)*.6+3.4*ez(W3(lt,b-.16,b+.05)),T)};   /* pas tenu : elles se referment d'un coup sur lui, puis rentrent */
+  const z=st&&st.hs!=null?st.hs+TENIR.grace:b;if(u>.01)etau(c,u,pris?0:pg(lt,z-.6,z)*.6+3.4*ferme(st,lt),T)};   /* pas tenu : elles se referment d'un coup sur lui, puis rentrent */
 A.serres=(c,lt,[a,b])=>vortex(c,lt,'serres'+b,{mat:'bark',N:44,seed:29,a,b,nat:()=>null,soft:1,cer(i,t,V,st){if(!st||st.ch==null||t<st.ch)return null;const s=i%2?1:-1,v=.12+.86*((i*.618)%1),T=Math.max(.2,b-vAct()-st.ch-.34),tl=st.ch+.03+T*(1-v),u=W3(t,tl,tl+.3);if(u<=0)return null;
   const P=griffe(s,v),B=vballC({b},t),kk=RB()*B.sc*(.22+.78*vk({a,b},st,t)),an=i*2.39996,q=kk*.86*Math.sqrt((i+.5)/44),g=[B.C[0]+Math.cos(an)*q,B.C[1]+Math.sin(an)*q],k=sm(u),p1=Math.atan2(P[1]-GYW,P[0]-VX),p2=Math.atan2(g[1]-GYW,g[0]-VX),r1=Math.hypot(P[0]-VX,P[1]-GYW),r2=Math.hypot(g[0]-VX,g[1]-GYW),f=lerp(p1<-Math.PI/2*0-3.3?p1+TAU:p1,p2,k),r=lerp(r1,r2,k)+34*Math.sin(k*Math.PI);
   return u>=1?[g[0],g[1],an*2,V.sz[i]*1.3,1,1]:[VX+Math.cos(f)*r,GYW+Math.sin(f)*r,t*7+i,V.sz[i]*1.45*Math.min(1,.4+u*3),1,1]}});
@@ -719,7 +723,7 @@ A.main=L=>[STX+L.fi[0]-20,STY+L.fi[1]];
 /* la charge du cerf : il recule plus loin, et ce sont ses bois qui touchent le bord du dôme, au choc, jamais avant ; il est repoussé d'autant */
 A.recul=150;
 /* la boule du chef (phase II) prête sa tenue et son heure à l'anneau */
-A.pour=(st,f)=>{const x=VXS;VXS=[st];f();VXS=x};A.vb=vballC;A.vk=vk;A.bord=(...a)=>SN.bord(...a);A.tour=tour;A.orb=orb;A.prof=prof;A.D=D_;A.ENT=ENT;A.ball=()=>BALL;
+A.pour=(st,f)=>{const x=VXS;VXS=[st];f();VXS=x};A.vb=vballC;A.ferme=ferme;A.vk=vk;A.bord=(...a)=>SN.bord(...a);A.tour=tour;A.orb=orb;A.prof=prof;A.D=D_;A.ENT=ENT;A.ball=()=>BALL;
 return A})();
 const chgBloom=(lt,H_)=>LEC.fleurs(lt,H_[0][1]);
 
@@ -972,9 +976,9 @@ reg('reveil',R_.d,scene);
 return{on:()=>S.mode==='intro'&&S.ph===3,hero,PF,PN}})();
 function vHolds(g,sp){const out=[];for(const th of g.th||[]){if(th.g!=='rel'||th.ser!==sp.ser||th.sp!==sp.nm||Math.abs(th.st-sp.st)>1e-6)continue;
   const vv=th.vx!=null?th.vx:th.vy,ch=vv!=null?vv-sp.st:null;let res=null,rt=null;
-  if(th.tot!=null){res='tot';rt=th.tot-sp.st}else if(th.res==='ok'){res='ok';rt=th.okT-sp.st}
+  if(th.tot!=null){res='tot';rt=totC3(th)-sp.st}else if(th.res==='ok'){res='ok';rt=th.okT-sp.st}
   else if(ch!=null&&CRV<99&&CRV>=ch-.01){res='tard';rt=CRV}else if(th.res){res='none';rt=(th.mT!=null?th.mT:th.okT!=null?th.okT:th.ti)-sp.st}
-  out.push({b:th.ti-sp.st,ch,res,rt})}return out}
+  out.push({b:th.ti-sp.st,hs:th.hs!=null&&th.vtx===1&&!th.pa?th.hs-sp.st:null,ch,res,rt})}return out}
 function thList(g,sp){const out=[];for(const th of g.th||[]){if(th.ser!==sp.ser||th.sp!==sp.nm||Math.abs(th.st-sp.st)>1e-6)continue;
   out.push({b:th.ti-sp.st,g:th.g,res:th.res,rt:(th.okT!=null?th.okT:th.mT!=null?th.mT:th.ti)-sp.st})}return out}
 const DOS3=[238,238];   /* où la flamme du Veilleur quitte sa lanterne au dernier coup */

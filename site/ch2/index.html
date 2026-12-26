@@ -4127,15 +4127,16 @@ LB.LISTE_CSS=()=>`
 .hsmenu{position:absolute;right:-10px;top:calc(100% + 2px);z-index:3;display:grid;gap:4px;padding:10px;min-width:100%;background:linear-gradient(var(--matter),var(--night));box-shadow:0 0 0 1px color-mix(in srgb,var(--lis,#ffe2be) 45%,transparent),0 10px 22px rgba(0,0,0,.5)}.hsmenu[hidden]{display:none}
 :root .hsliste .hsmenu button{white-space:nowrap}
 `;
-LB.flot=(X,Y,R,D)=>{const lp=(a,b,k)=>a+(b-a)*k,cos=Math.cos,sin=Math.sin,BAS=-2.42,fin=D[0]+D[1]+D[2],
+LB.flot=(X,Y,R,D,passe)=>{const lp=(a,b,k)=>a+(b-a)*k,cos=Math.cos,sin=Math.sin,BAS=-2.42,fin=D[0]+D[1]+D[2],
   bz=(a,b,c,d,t)=>{const v=1-t,p=v*v*v,q=3*v*v*t,r=3*v*t*t,s=t*t*t;return[p*a[0]+q*b[0]+r*c[0]+s*d[0],p*a[1]+q*b[1]+r*c[1]+s*d[1]]};
   const sur=(S,l,ep,a,Z)=>{const r=R+7+l*ep,a0=-.3-.95*l;
     if(a<D[0]){const C=[X+cos(a0)*r,Y+sin(a0)*r],d=Math.hypot(C[0]-S[0],C[1]-S[1]),z=Math.min(64,d*.36);return bz(S,[lp(S[0],C[0],.4),lp(S[1],C[1],.4)-10],[C[0]-sin(a0)*z,Math.min(Y-5,C[1]+cos(a0)*z)],C,a/D[0])}
     if(a<D[0]+D[1]){const g=lp(a0,BAS,(a-D[0])/D[1]);return[X+cos(g)*r,Y+sin(g)*r]}
     const E=[X+cos(BAS)*r,Y+sin(BAS)*r];return bz(E,[E[0]+sin(BAS)*80,E[1]-cos(BAS)*80],[Z[0]+200,Z[1]],Z,Math.min(1,(a-D[0]-D[1])/D[2]))};
+  const part=(S,a)=>{if(passe==null)return Math.min(1,a/fin);let x=0,y=1;for(let i=0;i<14;i++){const m=(x+y)/2;bz([S[0],0],[lp(S[0],X+40,.62),0],[X-20,0],[X-R-340,0],m)[0]>X+18?x=m:y=m}const c=D[0]+passe;return a<c?x*a/c:Math.min(1,x+(1-x)*(a-c)/(fin-c))};
   return{D,fin,R,
     chemin:(S,l,ep,a,k)=>{const Z=[X-R-340,Y-16-l*(30+ep*.75)];if(k>=1)return sur(S,l,ep,a,Z);
-      const h=Y-30-l*Math.min(ep,95),q=bz(S,[lp(S[0],X+40,.62),lp(S[1],h,.8)],[X-20,h+16],Z,Math.min(1,a/fin));if(k<=0)return q;const p=sur(S,l,ep,a,Z);return[lp(q[0],p[0],k),lp(q[1],p[1],k)]},
+      const h=Y-30-l*Math.min(ep,95),q=bz(S,[lp(S[0],X+40,.62),lp(S[1],h,.8)],[X-20,h+16],Z,part(S,a));if(k<=0)return q;const p=sur(S,l,ep,a,Z);return[lp(q[0],p[0],k),lp(q[1],p[1],k)]},
     happe:(p,B,c,k)=>{const dx=p[0]-B[0],dy=p[1]-B[1],d=Math.hypot(dx,dy),g=Math.pow(k,1.2),b=Math.atan2(dy,dx)-2.6*g,r=d*(1-g);return[B[0]+cos(b)*r+(c[0]-B[0])*g,B[1]+sin(b)*r+(c[1]-B[1])*g]},
     lame:(c,P,q,col)=>{const n=P.length;if(n<3)return;c.fillStyle=col;c.beginPath();for(const sd of[1,-1])for(let j=0;j<n;j++){const i=sd>0?j:n-1-j,a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1,e=P[i][2]*q*sd;j||sd<0?c.lineTo(P[i][0]-y/m*e,P[i][1]+x/m*e):c.moveTo(P[i][0]-y/m*e,P[i][1]+x/m*e)}c.closePath();c.fill()}}};
 LB.vortex={make(op){const rim=(op&&op.rim)||(a=>'rgba(230,236,240,'+a+')'),flamme=(op&&op.flamme)||(()=>{}),TAU=Math.PI*2;
@@ -4743,7 +4744,8 @@ function update(dt){
       if(th.done)continue;
       if(th.hold){
         const rate=domeRate(th);if(rate===1)continue;   // the dome has just broken: the spell falls, then hits
-        if(gt>=th.ta&&(gt<=th.tb||rate)){if(rate||S.pl.s!=='act'||!S.held){if(!th.safe){th.done=true;th.res='hit';th.okT=gt;th.pat.ok=false;hurt(th);if(S.mode!=='play')break}}else if(!th.held){th.held=true;burst(HX,GY-110,10,'#b8fff4',4,.4)}}
+        if(gt>=th.ta&&(gt<=th.tb||rate||th.sans!=null)){if(rate||th.sans!=null||S.pl.s!=='act'||!S.held){if(!th.safe){if(!rate){if(th.sans==null)th.sans=gt;if(gt<th.sans+TENIR.passe)continue}   // no dome: it is too late to raise one, the blow counts when the spell reaches his body
+          th.done=true;th.res='hit';th.okT=gt;th.pat.ok=false;hurt(th);if(S.mode!=='play')break}}else if(!th.held){th.held=true;burst(HX,GY-110,10,'#b8fff4',4,.4)}}
         else if(gt>th.tb){th.done=true;th.res='ok';th.okT=gt;S.holdEnd=th.tb;if(S.pl.s==='act')LB.hero.stopped(S.pl,true)}
         continue;
       }
@@ -5405,7 +5407,7 @@ function drawHero(){
   {const h=Math.max(0,-(S.heroDY||0)),q=1-Math.min(1,h/300);ell(x+(pose==='dodgeSide'?LB.WATCHER_POSES.dodgeSide(o.k).dx:0),y+2+h,12+18*q,3+3*q,`rgba(0,0,0,${.45*q*q})`)}   // the shadow stays on the floor while he falls
   heroShape(x,y,pose,o,tint);
   if(ph===1&&!S.tenir&&p.s==='act'&&play||tap3)LB.drawBlock(ctx,x,y,p.t,PT().act);
-  const da=domeAlpha();
+  const da=Math.max(domeAlpha(),play?SUR.reste():0);   // held to the end: the dome fades under what still flows over it
   if(da>0)LB.drawDome(ctx,x,y,{a:da,warn:domeWarn(),t:gt});   // drawn in shared/js/20-watcher.js (same dome in the Tutorial tab)
   if(!S.cine||DEC.RECIFS.passe())SUR.avant();   // the light that flows over the dome
   if(play&&!S.d.trial&&(S.learn&&(S.learn.th||S.learn.suite&&!S.learn.suite.done)||vdk()==='hard'&&LB.consigne.neuf('hold')&&S.threats.some(o=>o.hold&&!o.done&&o.real!==false&&gt>o.ta-LB.CONSIGNE_T.avant)))LB.consigne('hold');
@@ -8073,7 +8075,7 @@ function P3(stage,f,b,final,rage){
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 
-const TENIR={vague:{easy:.42,normal:.6,hard:.6},fond:{easy:.7,normal:1,hard:1},ecart:.45,vise:1.4,chute:.14,bord:.12,leve:.25,apres:.3,
+const TENIR={vague:{easy:.42,normal:.6,hard:.6},fond:{easy:.7,normal:1,hard:1},ecart:.45,vise:1.4,passe:.1,chute:.14,bord:.12,leve:.25,apres:.3,
   lecon:{on:{easy:true,normal:true,hard:false},lead:.26},cles:['t0','tl','ti','tw','tb','rc','p1','p2','ret']};
 const DOME_R=LB.DOME_FX.r;   // un sort qui balaie se tient jusqu'à ce qu'il ait quitté le bord du dôme
 function vaguesTenues(T,K){
@@ -8094,11 +8096,11 @@ function viseTenir(){let n=null,a=1e9;for(const h of S.threats){if(h.done||h.rea
 const angleChoc=th=>th.k==='wheel'?Math.PI*.5:th.ts==null?Math.PI*.42:Math.acos((th.dir===1?-1:1)*lerp(.65,-1,clamp((gt-th.ta)/(th.tb-th.ta),0,1)));
 function briseDome(th,k,bleu,eclats){S.brise={t:gt,k,h:angleChoc(th),bleu};if(!eclats)return;S.domeBurst=gt;play('shatter');burst(HX,GY-50,28,'#bff0ff',8,.7);burst(HX,GY-50,12,'#ffffff',5,.5)}
 const domeTombe=()=>!!S.brise&&gt-S.brise.t<TENIR.chute;
-function domeRate(th){if(th.safe)return 0;
+function domeRate(th){if(th.safe||th.sans!=null)return 0;
   if(th.br==null){const a=domeAlpha();if(gt<th.ta-(th.ts!=null?TENIR.bord:0)||gt>th.tb)return 0;if(S.held&&a>TENIR.leve){th.dk=a;return 0}if(!th.dk)return 0;
     const fat=S.domeBurst!=null&&gt-S.domeBurst<.1;th.br=gt;briseDome(th,th.dk,!fat&&!domeWarn(),!fat)}
   return gt<Math.max(th.ta,th.br+TENIR.chute)?1:2}
-function domeTard(){const th=S.threats.find(h=>h.hold&&h.res==='hit'&&gt<=h.tb);if(!th)return false;if(!th.tard){th.tard=1;briseDome(th,0,true,true)}return true}
+function domeTard(){const th=S.threats.find(h=>h.hold&&(h.res==='hit'||h.sans!=null)&&gt<=h.tb);if(!th)return false;if(!th.res)th.sans=-99;   if(!th.tard){th.tard=1;briseDome(th,0,true,true)}return true}
 const VS=(()=>{
 const TAU=Math.PI*2,{ez,H}=VO,sin=Math.sin,cos=Math.cos;
 const TON={ambre:[[13,'#5a1f08',1],[9,'#c8641a',.84],[5.4,'#ffb342',.62],[2.2,'#fff4cc',.4]], slow:[[13,'#121a4c',1],[9,'#3a50b8',.84],[5.4,'#8aa4ff',.62],[2.2,'#eef3ff',.4]],normal:[[13,'#1d0c3c',1],[9,'#5f3aa8',.84],[5.4,'#ae82f6',.62],[2.2,'#f5eeff',.4]],fast:[[13,'#3c0c3a',1],[9,'#a83a94',.84],[5.4,'#ff98e2',.62],[2.2,'#fff1fb',.4]],
@@ -8798,7 +8800,8 @@ const P3DA=(()=>{
     D.ride(ctx,x,(gt-th.ti)/.6,52);D.ride(ctx,x,(gt-th.ti-.14)/.6,34,.8);D.ride(ctx,x,(gt-th.mEnd-.2)/.7,64);   // planche : un anneau d'eau au pied de chaque colonne (long-court-court), puis à sa chute
     NV.eau(ctx,x,h,gt,i);
     if(fall>0&&fall<1)D.sparks(ctx,x,MG,fall,12,70,'#dffcff',i+2);if(up<1)D.sparks(ctx,x,MG,up,10,50,'#dffcff',i+5)}
-  function geant(D,th){if(gt>th.tb+.6)return;const top=[D.TX,MG-280*(1+.24*giantK())],k=clamp((gt-th.t0)/(th.ta-th.t0),0,1),tx=D.IMP.x+10;
+  const GEANT_X=80;
+  function geant(D,th){if(gt>th.tb+.6)return;const top=[D.TX,MG-280*(1+.24*giantK())],k=clamp((gt-th.t0)/(th.ta-th.t0),0,1), kd=th.res==='ok'?1:SUR.porteur(),tx=lerp(SUR.centre()-GEANT_X,D.IMP.x+10,kd*kd*(3-2*kd));
     {const ab=S.holding?D.S01(gt,th.ta,.25)*(1-D.S01(gt,th.tb,.3)):0;if(ab>0)D.pleinCadre(ctx,`rgba(0,3,10,${.5*ab})`)}   // planche : le ciel s'assombrit pendant l'absorption, la lumière bue ressort
     D.gl(ctx,top[0],top[1],60+120*k,'220,252,255',.5+.5*k);
     if(gt<th.ta){D.faisceau(ctx,top,tx,false,k);return}
@@ -9780,7 +9783,7 @@ const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,large:1.5,coupe:.14,pied:46,bo
   nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
 let E={t:null};
 function etat(){if(E.t===gt&&E.s===S&&E.h===S.held)return E;
-  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
+  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&gt<(h.ts!=null?h.ts+h.D:h.k==='giant'?h.tb:-9)+TENIR.apres);
   const k=S.cine&&!en?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
   return E={t:gt,s:S,h:S.held,k,z:u>=1?1:1-u*u,r:R*(1-Math.pow(1-k,3)),X:HX-(LX-NV.TX),pa}}
 const pt=(a,r)=>{const e=etat();return[e.X+Math.cos(a)*r,G-Math.sin(a)*r*e.z]};
@@ -9858,7 +9861,8 @@ function lameFond(c,L,i,w,h,front,gr){const th=L.th.find(q=>q.vg===i&&q.hold);if
   if(x+gr*2.8>0){c.save();c.translate(0,-6);const f=ctx;ctx=c;portee(x-gr*1.2,x+gr*3.2,gr*1.5,u=>gr*profil((u-x)/gr),()=>drawWave(x,gr,1));bord(th,th.ti-.08,i?1.9:1.4);ctx=f;c.restore()}
   return th.res==='hit'?2:1}
 function retard(L,u){const p=L.th.find(q=>q.pousse&&q.k==='lame');return p&&u>6.8?6.8+(u-6.8)/(1+p.pousse/L.f):u}
-return{H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
+const reste=()=>{const e=etat();return e.pa?1-cl((gt-e.pa.okT)/TENIR.apres):0},porteur=()=>{const e=etat();return e.k*e.z},centre=()=>etat().X;
+return{reste,porteur,centre,H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
 (function(){
 const{TAU,PI,lp,S01,eo,H1,lueur,ruban,eclat,foudre,onde,gerbe}=NV;const OR='255,214,120',FR='150,240,255';
 NV.eclair=(c,t,t0,h,src,I,froid)=>{const a=h-.15;if(t>t0&&t<a){const k=S01(t,t0,Math.max(.1,a-t0)),q=Math.floor(t*22);lueur(c,src[0],src[1],24+46*k,FR,.95);eclat(c,src[0],src[1],(10+26*k)*(1+.15*Math.sin(t*50)),'#f4ffff',t*3);

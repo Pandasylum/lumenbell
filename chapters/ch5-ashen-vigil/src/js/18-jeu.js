@@ -137,7 +137,10 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
    o = { tl le jet part, tc il touche, tf la source est vide, tp boule pleine, v ton de la cendre, w demi-épaisseur du jet } ; at(t) d'où il part */
 /* le vrai dôme du joueur, en combat (20-combat.js) : k levé 0 à 1, tombe la boule qui retombe 0 à 1, perdu la boule n'est plus. Dans une scène, toujours levé */
 /* k le dôme ; tombe 0 à 1 : le dôme vient de céder, ce qu'il retenait tombe sur le Veilleur ; choc : secondes depuis que cela l'a touché */
-const TENU5={k:1,tombe:0,perdu:0,choc:null},CORPS5=[HX+8,HY-66],
+const TENU5={k:1,tombe:0,perdu:0,choc:null,sous:null,voile:.36},CORPS5=[HX+8,HY-66],
+  /* une masse de cendre que le dôme n'arrête pas l'engloutit sans le faire disparaître : elle passe d'abord entière derrière lui (sous5 la garde, 23-image.js la pose juste avant lui),
+     puis devant lui en voile (voile5 : sa force). On le voit dedans, et le dôme qui éclate aussi. Dôme levé, rien ne change */
+  sous5=f=>{if(TENU5.k<1)TENU5.sous=f},voile5=()=>lp(TENU5.voile,1,TENU5.k),
   /* ce qui tenait au dôme se referme sur lui */referme=c=>{const s=1-.72*Math.pow(TENU5.tombe,1.6);c.translate(CORPS5[0],CORPS5[1]);c.scale(s,s);c.translate(-CORPS5[0],-CORPS5[1])},rateB=b=>!!b&&b.res==='rate',
   /* le coup que rien n'a arrêté va jusqu'à lui : k 0 à 1, le temps qu'il passe. passe5 : la chaîne ; fente5 : le corps et son bâton */
   outre=(b,t)=>{const e=rateB(b)?t-b.t:-1;return e<=0||e>.7?0:ez(cl(e/.09))*(1-ez(S01(e,.18,.5)))},
