@@ -1,4 +1,4 @@
-# C5 · chambre et lit repeints au niveau de la crypte (26 déc. 2026)
+# C5 · chambre, lit et escalier repeints au niveau de la crypte (26 déc. 2026)
 
 Suite de `2026-12-26-c5-tour-volume.md` (niveau accepté par Kevin). Son retour sur la chambre : « perspective du lit horrible ».
 
@@ -8,3 +8,12 @@ Suite de `2026-12-26-c5-tour-volume.md` (niveau accepté par Kevin). Son retour 
 - **Verre et lanternes** : chaque éclat a sa forme et son ombre, plus d'ovale gris ; anneau forgé, fêlure en étoile fine.
 - **Empreinte du géant** : cendre tassée, sans contour blanc.
 - Défauts réglés de la liste de contrôle : 4, 12, 21 à 30.
+
+## Escalier (phase II)
+- **Verrière** : plombs et rosace en fer rouillé, soleil voilé sans bord, même ciel que la chambre (`S3.ciel`).
+- **Pierre** : `D5.peau` (touches et grain), `K5.arete` (arête usée, plus de filet blanc), `D5.balafre` (mur éraflé), `D5.cavite` (pierre partie), `D5.pas` (pas dans la cendre). Chaque marche est usée à sa façon ; colonnes et balustres ronds.
+- **Lumière** : au mur et au sol, bords fondus.
+- **Débris** : `caillou5`, facettes éclairées selon leur position réelle, dans les trois phases. Ombres au sol fondues partout.
+- **Le vieil homme assis** : deux jambes, pieds à plat.
+- Fluidité : l'escalier coûte autant par image qu'avant ; la chambre 5 % de plus.
+- Défauts réglés : 3, 7, 11, 13 à 20.

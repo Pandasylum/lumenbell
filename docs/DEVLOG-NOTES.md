@@ -580,3 +580,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : la crypte est repeinte, du menu au combat. Dalles usées, fer rouillé, bois sec, cendre en vrais tas ; la tour a un volume rond et sa lumière se pose sur la pierre.
 - 26 déc. 2026 · Chapitre VI : la tour violette et son rempart ont un vrai volume, les fenêtres sont creusées, le village et la rue ne glissent plus sur leur sol. À la fin du Chapitre V, on voit enfin Vharos à sa fenêtre.
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : la chambre est repeinte. Le lit est en vraie perspective et le vieil homme y repose vraiment ; bois à fibres, fer rouillé, pierre et verre qui cassent chacun à leur façon.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : l'escalier de la phase II est repeint. Verrière en fer rouillé, marches usées, vraie balustrade ; les pierres qui tombent ont des facettes et une ombre douce.

@@ -57,13 +57,20 @@ function paupiere(c,t){const u=((t+1)%4.7)/.16;if(u<1){c.fillStyle=T('peau',.4);
 /* assis sur une marche, la lanterne posée contre lui ; (x,y) : bord de la marche où il est assis */
 function assis(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.5)*1.1;c.save();c.translate(x,y);c.scale(s,s);
   c.save();c.translate(10,2);c.scale(.66,.4);capeVive(c,t*.6);c.restore();
-  const jb=(dx,v,o)=>{piece(c,`M${dx+14} -20Q${dx-8} -26 ${dx-24} -20Q${dx-30} -10 ${dx-22} -2L${dx+14} 0Z`,[dx-30,-26,46,28],v,{...o,r:'drap',w:3});piece(c,`M${dx-29} -14L${dx-10} -14Q${dx-16} 14 ${dx-31} 38L${dx-47} 36Q${dx-39} 12 ${dx-29} -14Z`,[dx-47,-14,38,52],v,{...o,r:'cuir',w:2.6});piece(c,`M${dx-47} 32L${dx-31} 32L${dx-30} 42L${dx-62} 42Q${dx-60} 35 ${dx-47} 32Z`,[dx-62,32,32,10],v+.04,{...o,r:'cuir',w:1.8})};
-  jb(-10,.34,{far:1});
-  c.save();c.translate(0,86);c.beginPath();c.rect(-60,-190,140,106);c.clip();pose(c,Q.corps);c.restore();jb(8,.52,{});
-  /* pan de tabard sur les genoux */piece(c,'M-22 -10Q-8 -21 9 -13L7 12L1 25L-4 16L-11 28L-16 17L-22 21Z',[-24,-20,34,48],.42,{r:'lin',w:3});
-  const lv=o.lv||0,re=o.re||0,mL=[lp(-26,-58,lv),lp(-88,-150,lv)];c.translate(0,86+b);c.translate(3*re,2*re);if(re||lv){c.translate(0,-86);c.rotate(.09*re-.05*lv);c.translate(0,86)}bras(c,[-18,-134],[lp(-34,-44,lv),lp(-108,-122,lv)],mL,.44,DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,mL[0],mL[1]+1,lp(.5,-.3,lv),.6);bras(c,[28,-134],[36,-106],[8,-94],.48,{});main(c,7,-94,.2,.56);pose(c,Q.mant);
+  /* une jambe : cuisse de laine posée sur la marche, genou, tibia, botte à revers, pied à plat. k le genou, f la cheville */
+  const jb=(k,f,v,o)=>{const M=(p)=>p.map(n=>n.toFixed(1)).join(' '),sx=(f-k)/40;
+    piece(c,`M${M([14,-25])}Q${M([k+22,-31,k+2,-27])}Q${M([k-11,-24,k-11,-12])}Q${M([k-9,-1,k+4,-1])}L${M([16,1])}Z`,[k-12,-31,30-k,33],v,{...o,r:'drap',w:2.4});
+    piece(c,`M${M([k-11,-14])}Q${M([k-13+20*sx,6,f-8,22])}L${M([f+8,22])}Q${M([k+13+18*sx,4,k+8,-8])}Z`,[Math.min(k-13,f-9),-14,26+Math.abs(f-k),37],v-.04,{...o,r:'drap',w:2});
+    /* botte : tige, pied, semelle */piece(c,`M${M([k-11+18*sx,4])}Q${M([f-10,18,f-9,30])}Q${M([f-18,32,f-23,37])}L${M([f-23,41])}L${M([f+9,41])}L${M([f+8,28])}Q${M([f+11,14,k+11+18*sx,2])}Z`,[f-24,2,36,40],v-.02,{...o,r:'cuir',w:2.2});
+    const a=k+18*sx;piece(c,`M${M([a-13,1])}Q${M([a,-3,a+12,-1])}L${M([a+12.5,7])}Q${M([a,5,a-12.5,9])}Z`,[a-13,-3,26,12],v+.1,{...o,r:'cuir',w:1.6});
+    poly(c,[[f-23.500,40],[f+9.500,40],[f+9.500,42.500],[f-23.500,42.500]],T('cuir',.06));for(const [y,d] of [[16,.4],[27,0]])ligne(c,[[f-9+d,y],[f,y+1.800],[f+8.500,y]],T('cuir',Math.max(0,v-.24),.8),1.100);
+    /* plis au genou, derrière la botte */ligne(c,[[k-6,-20],[k+2,-15],[k+4,-8]],T('drap',Math.max(0,v-.2),.7),1.200);ligne(c,[[k+8,-24],[k+12,-15],[k+9,-6]],T('drap',Math.max(0,v-.16),.6),1.100)};
+  K5.ombre(c,-44,43,44,5,.6);jb(-42,-58,.26,{far:1});
+  c.save();c.translate(0,86);c.beginPath();c.rect(-60,-190,140,101);c.clip();pose(c,Q.corps);c.restore();jb(-27,-31,.5,{});
+  /* pan de tabard sur les genoux */piece(c,'M14 -30Q-2 -36 -17 -30Q-24 -26 -23 -12Q-20 2 -21 14L-15 8L-10 19L-5 9L2 15L6 2Q15 -8 14 -30Z',[-24,-35,40,54],.5,{r:'lin',w:2.6});for(const [a,b] of [[-14,-13],[-5,-7],[3,-1]])ligne(c,[[a+4,-27],[a+1,-12],[b,5]],T('lin',.2,.55),1.2);
+  const lv=o.lv||0,re=o.re||0,mL=[lp(-9,-58,lv),lp(-88,-150,lv)];c.translate(0,86+b);c.translate(3*re,2*re);if(re||lv){c.translate(0,-86);c.rotate(.09*re-.05*lv);c.translate(0,86)}bras(c,[-18,-134],[lp(-31,-44,lv),lp(-108,-122,lv)],mL,.44,DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,mL[0],mL[1]+1,lp(.5,-.3,lv),.6);bras(c,[28,-134],[36,-106],[8,-94],.48,{});main(c,7,-94,.2,.56);pose(c,Q.mant);
   c.save();c.translate(-4,-141);c.rotate(-.12+.05*Math.sin(t*.6)+(o.tr||0));pose(c,Q.tete);paupiere(c,t);c.restore();c.restore();
-  c.save();c.translate(x,y);c.scale(s,s);lanterne(c,lp(-22,-59,o.lv||0),lp(20,-30,o.lv||0),1.0,o.lant==null?1:o.lant,{t,a:0,halo:1,fele:!!(DZ.casse&&Q.fele)});c.restore()}
+  c.save();c.translate(x,y);c.scale(s,s);lanterne(c,lp(-6,-59,o.lv||0),lp(20,-30,o.lv||0),1.0,o.lant==null?1:o.lant,{t,a:0,halo:1,fele:!!(DZ.casse&&Q.fele)});c.restore()}
 /* couché, tête à gauche, bras le long du corps ; (x,y) : pieds */
 function couche(c,x,y,s){c.save();c.translate(x,y);c.rotate(-Math.PI/2);c.scale(-s*.8,s);pose(c,Q.corps);pose(c,Q.mant);c.save();c.translate(-3,-143);c.rotate(.12);pose(c,Q.tete);c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill();c.restore();bras(c,[14,-134],[18,-104],[4,-78],.5,/* il garde ses blessures : la manche de lin à nu */DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,3,-77,.4,.6);c.restore()}
 /* debout : une seule référence, la pose articulée des planches de sorts (ag-vif.js), dès qu'elle est chargée */
