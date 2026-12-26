@@ -1653,7 +1653,7 @@ LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0)){if(u
   LB.charte.ligne(c,[[eye,lis]],480,T.y-T.eyeDy,T.eye,T.eyeLs,u/T.eyeIn);LB.charte.mots(c,'nom'+nom,[[nom,lis]],T.size,480,T.y,u-T.at,{maxW:T.maxW});
   LB.charte.filet(c,480,T.y+T.art.dy,T.art.w/LB.TITLE_ART.w,lis,u-T.art.at)};
 
-LB.CH_LIS={1:'#f3b072',2:'#a6e3cc',4:'#cfe6f5',6:'#e2cbff'};   
+LB.CH_LIS={1:'#f3b072',2:'#a6e3cc',4:'#cfe6f5',5:'#eef1f3',6:'#e2cbff'};   
 LB.lis=col=>{for(const n in LB.CH_COL)if(LB.CH_COL[n]===col)return LB.CH_LIS[n]||col;return col};
 LB.CH_COL={1:'#ff7a2b',2:'#4fe0cc',3:'#b9cf5a',4:'#9fd2f0',5:'#c9ced3',6:'#bb8bff'};   
 LB.NEXT_T={delay:1,in:.6,at:.35,y1:112,y2:190,size1:26,size2:78,maxW:820,x:480,ls1:2,ls2:3,
@@ -2602,7 +2602,7 @@ LB.hud={
   boss(n,max,marks){if(LB.parfait)n=LB.parfait.hud(n,max,marks);LB.hud.pips(document.getElementById('hpB'),n,max,marks);document.getElementById('hpBn').textContent=n+'/'+max},
   set(o){const s=(id,v)=>{if(v==null)return;const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
     const nm=(id,sel,v)=>{if(v==null)return;if(document.getElementById(id))return s(id,v);const t=(document.querySelector(sel)||{}).firstChild;if(t&&t.nodeType===3&&t.textContent!==v+' ')t.textContent=v+' '};
-    nm('nmB','.bars .bar.boss > span',o.boss);nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);LB.wardSym()},
+    nm('nmB','.bars .bar.boss > span',o.boss); if(o.boss!=null){const b=document.querySelector('.bars .bar.boss');if(b)b.classList.toggle('long',o.boss.length>20)}nm('nmP','.bars .bar:not(.boss) > span',o.player);s('hdEye',o.head);LB.wardSym()},
   track(n,o){o=o||{};if(LB.wardFx&&LB.hud._ph!=null&&LB.hud._ph!==n)LB.wardFx.tap();LB.hud._ph=n;const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     LB.hud._tr=!!o.trial;ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1;li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});LB.hud.verrous()},
   verrous(){document.querySelectorAll('#phases button').forEach(b=>{const n=+b.dataset.ph,tr=!!LB.hud._tr,f=!tr&&!LB.phases.ouverte(LB.phases.dk,n);b.disabled=tr||f;b.parentNode.classList.toggle('ferme',f);
@@ -3323,7 +3323,7 @@ ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
 @media (max-height:520px) and (orientation:landscape){
  ${U}.wv{inset:3px;clip-path:${W.cut}}
  ${U}.ov.menu .mcard{width:min(92vw,600px);gap:7px}
- ${U}.ov.menu .mph button{min-height:58px}${U}#mphM{grid-template-columns:1fr 1fr 1fr 1.32fr;gap:9px}
+ ${U}.ov.menu .mph button{min-height:58px}${U}#mphM{grid-template-columns:1fr 1fr 1fr 1.7fr;gap:9px}
  ${U}.ov.menu .mcard h2{font-size:clamp(34px,11.5vh,54px)}
  ${U}.ov:not(.menu) .card{padding:16px 30px 16px;gap:6px}${U}.ov:not(.menu) .card h2{font-size:25px}${U}.ov:not(.menu) .card .btn{min-height:48px;font-size:18px}
  ${U}.mcard .tnote{padding:9px 20px 11px;font-size:15px;color:var(--fg)}${U}.mcard .tnote b{font-size:17px}
@@ -3351,6 +3351,9 @@ ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
  :root .bars .bar:not(.boss){width:150px;left:min(calc(50vw - var(--aw)/2 + var(--aw)*.175 - 75px),calc(50vw - 222px))}
  :root .bars .bar.boss{width:calc(50vw - 192px);left:calc(50vw + 64px)}
 }
+/* nom du boss long (deux boss) : la barre garde sa largeur, le nom y tient */
+@media (max-height:520px) and (orientation:landscape){html:root .bars .bar.boss.long{grid-template-columns:minmax(0,1fr)}html:root .bars .bar.boss.long>span{font-size:13px;letter-spacing:0;white-space:nowrap}}
+@media (max-height:520px) and (max-width:840px) and (orientation:landscape){html:root .bars .bar.boss.long>span{font-size:11.5px}}
 html.lb-rm .lt,html.lb-rm .tt .clo,html.lb-rm .ccap i{animation:none!important}
 `};
 LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b:v,ez=v=>{v=cl(v,0,1);return v*v*(3-2*v)},
@@ -3433,7 +3436,7 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${M}.tt .orn{width:4.7em}
  ${M}#mEye{top:calc(168px*var(--u));font-size:calc(27px*var(--u))}
  ${M}.mph{width:calc(840px*var(--u));max-width:none;gap:calc(14px*var(--u))}
- ${M}#mphM{bottom:calc(var(--mb) + 66px*var(--u));grid-template-columns:1fr 1fr 1fr 1.3fr}${M}#mphT{bottom:var(--mb);width:calc(520px*var(--u))}${M}#mphP{width:calc(786px*var(--u))}${M}#mNiv{bottom:calc(var(--mb) + 162px*var(--u));font-size:calc(25px*var(--u))}
+ ${M}#mphM{bottom:calc(var(--mb) + 66px*var(--u));grid-template-columns:1fr 1fr 1fr 1.7fr}${M}#mphM [data-diff=trial]{padding-inline:clamp(12px,1.5vw,22px)}${M}#mphT{bottom:var(--mb);width:calc(520px*var(--u))}${M}#mphP{width:calc(786px*var(--u))}${M}#mNiv{bottom:calc(var(--mb) + 162px*var(--u));font-size:calc(25px*var(--u))}
  ${M}.mph button{min-height:calc(82px*var(--u));padding:calc(4px*var(--u)) calc(8px*var(--u)) calc(6px*var(--u))}
  ${M}.mph button b{font-size:calc(26px*var(--u))}${M}.mph button span,${M}#mphT button span{font-size:calc(17px*var(--u))}
  ${M}#mphT #mBackT,${M}#mphP #mBackP{min-height:calc(52px*var(--u));padding:0 0 2px}${M}:is(#mBackT,#mBackP) b{font-size:calc(20px*var(--u))}${M}#mphT #mBackT span{display:none}
@@ -3488,7 +3491,7 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${M}.tt .orn{width:4.9em}
  ${M}#mEye{top:80px;font-size:19px}
  ${M}.mph{width:min(600px,calc(100vw - 32px));gap:9px;max-width:none}
- ${M}#mphM{bottom:calc(var(--mb) + 53px);grid-template-columns:1fr 1fr 1fr 1.36fr}${M}#mphT{bottom:var(--mb);width:400px}${M}#mphP{width:min(600px,calc(100vw - 32px))}${M}#mphP button span{font-size:14px}${M}#mNiv{bottom:calc(var(--mb) + 118px);font-size:19px}
+ ${M}#mphM{bottom:calc(var(--mb) + 53px);grid-template-columns:1fr 1fr 1fr 1.7fr}${M}#mphM [data-diff=trial]{padding-inline:clamp(12px,1.5vw,22px)}${M}#mphT{bottom:var(--mb);width:400px}${M}#mphP{width:min(600px,calc(100vw - 32px))}${M}#mphP button span{font-size:14px}${M}#mNiv{bottom:calc(var(--mb) + 118px);font-size:19px}
  ${M}.mph button,${EP}.mcard .mph button{min-height:58px;padding-inline:5px}
  ${M}#mphT #mBackT,${EP}.mcard #mphT #mBackT,${EP}.mcard #mphP #mBackP{min-height:44px;padding:0 0 2px}${M}#mphT #mBackT span{display:none}
  ${M}.mlink,${EP}.mcard .mlink{min-height:44px;padding:0 10px 2px;font-size:18px}

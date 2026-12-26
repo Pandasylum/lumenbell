@@ -2,7 +2,7 @@
 
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décision : `docs/decisions/2026-12-25-c5-p1-code.md`. Textes validés : `docs/decisions/2026-12-22-lore-c5.md`.
 
-État : base et les trois phases codées. Films (`80-cine`) et menu (`61-menu-scene`) : un lot chacun. Tour fermée au hub (`HUB_ESSAI`).
+État : base, trois phases, menu, intro et fin codés. Tour fermée au hub (`HUB_ESSAI`).
 
 Une seule portée pour tout le chapitre : les noms des planches (`docs/planches/src-c5-*`) sont gardés. Le dessin vient des planches, jamais redessiné.
 
@@ -21,7 +21,8 @@ Une seule portée pour tout le chapitre : les noms des planches (`docs/planches/
 | `42-p3-jeu`, `43-p3-contres` | phase III : deux corps ou un corps et sa silhouette (`rendre3`), contres de rage et d'ultime |
 | `44-p3-partie1`, `45-p3-partie2`, `46-p3-fin` | phase III : plans des deux parties, dernier contre |
 | `48-p3-combat`, `49-p3-sons` | phase III : branchement, passage d'une partie à l'autre (`S.part`), bruits |
-| `82-spectacle`, `83` à `89` | outils des scènes ; entrée et fin de chaque phase, passage de la phase III (`88`) |
+| `82-spectacle`, `83` à `89-fin-p3` | outils des scènes ; entrée et fin de chaque phase, passage de la phase III (`88`) |
+| `61-menu-scene`, `80-cine`, `81-cine-*` (`CINE5`, `X5`, `NEIGE`, `FI5`), `89-cine-*` (`BR6`, `FO5`) | menu ; intro et fin : un plan = f(c, t), ses pièces dans `pieces`, cuites et rendues par `CINE5.garde` |
 
 ## Pièges
 - Un plan est écrit en temps de dessin ; seul `vers()` le relie au jeu. Un coup raté se note sur le coup du plan (`src.res`).
@@ -29,4 +30,4 @@ Une seule portée pour tout le chapitre : les noms des planches (`docs/planches/
 - Un calcul long se fait peu à peu (`p.pousse`, `PHASES[n].devance`), sinon à-coup.
 
 ## Tests
-`node tests/ch5-p1.js [easy|normal|hard]`, de même `ch5-p2.js` et `ch5-p3.js` (parties jouées par un robot), `tenirs.js ch5`, `texts.js ch5`, `squelette.js ch5` et `statique`, `audio.js`.
+`node tests/ch5-p1.js [easy|normal|hard]`, de même `ch5-p2.js` et `ch5-p3.js` (parties jouées par un robot), `ch5-cines.js` (intro et fin jouées en entier), `ch5-parcours.js` (tout le chapitre d’une traite ; `--images dossier` pour voir les raccords), `tenirs.js ch5`, `texts.js ch5`, `squelette.js ch5` et `statique`, `audio.js`.

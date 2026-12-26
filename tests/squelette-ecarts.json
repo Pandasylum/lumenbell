@@ -89,8 +89,9 @@
  "ch5": {
   "code": {
    "copie 08-matieres.js = ch4/08-matieres.js": 11,
-   "pièce LB.nomPhase": 1,
-   "texte à écrire": 2
+   "copie 81-cine-neige.js = ch4/08-matieres.js": 22,
+   "copie 81-cine-neige.js = ch4/83-cine-outro.js": 7,
+   "pièce LB.nomPhase": 1
   },
   "jeu": {
    "phase1 calques": 34,
@@ -100,7 +101,13 @@
    "phase2 traces": 1577,
    "phase3 calques": 57,
    "phase3 mpx": 4.5,
-   "phase3 traces": 1404
+   "phase3 traces": 1404,
+   "menu mpx": 4.9,
+   "menu calques": 27,
+   "intro mpx": 4,
+   "intro calques": 27,
+   "outro mpx": 3.2,
+   "outro calques": 43
   }
  },
  "sons": {
@@ -126,6 +133,9 @@
   },
   "code": {
    "copie 11-kit6.js = ch5/08-matieres.js": 5,
+   "copie 11-kit6.js = ch5/89-cine-breche.js": 25,
+   "copie 14-bati.js = ch5/89-cine-breche.js": 37,
+   "copie 14-decors.js = ch5/89-cine-breche.js": 44,
    "copie 15-matiere.js = ch5/15-cendre.js": 10,
    "copie 15-moteur.js = ch5/18-jeu.js": 4,
    "copie 17-masse.js = ch5/18-jeu.js": 17,
