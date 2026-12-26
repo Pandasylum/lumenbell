@@ -220,8 +220,17 @@
  },
  "ch5-ashen-vigil/33-p2-contres.js": {
   "halo": 4
-  },
+ },
  "ch6-the-breach/19-plans-p3.js": {
   "halo": 10
+ },
+ "ch6-the-breach/19-x-films.js": {
+  "halo": 36
+ },
+ "ch6-the-breach/61-menu-scene.js": {
+  "halo": 2
+ },
+ "ch6-the-breach/80-cine.js": {
+  "halo": 1
  }
 }
