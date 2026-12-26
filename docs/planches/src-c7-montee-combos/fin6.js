@@ -57,4 +57,5 @@ let DER=null;const apres=(c,u,R,q,a)=>{const I=R&&R.I;if(I)DER={fo:ecr(q,I.foyer
 const avant=(c,u,q)=>{const f=u-TF.cede;if(f>0)S6.blessure(c,q.gx+20,ZG+6,f,160,23,'186,110,255');const v=u-TF.part-.35;if(v>0)VI.choc(c,[q.gx-30,ZG-90],v*.6,1)};
 const vent=u=>{const v=u-TF.cede-.05;if(v<0||v>1.6)return{};const f=sm(w(v,0,.12))*Math.exp(-v*2.2);return{souffle:1.2*f,add:{l:-.09*f,n:-.12*f,dx:-5*f}}};
 const secousse=u=>[[1.08,4],[TF.cede,13],[TF.cede+.3,5]].reduce((n,[t,f])=>u>=t&&u<t+.8?n+f*Math.exp(-(u-t)*6.5)*Math.sin((u-t)*58):n,0);
+/* le fantôme s'écarte dès le premier souffle et revient quand il ne reste rien */Object.assign(GS.EC,{t0:1.2,p:46,d:.27,fin:7});GS.DL=4.5;
 G6.verreO=verreO;GS.TEINTE='170,110,255';GS.agonie=agonie;GS.TF=TF;GS.brise=u=>u<TF.cede?null:u-TF.cede;GS.chute=chute;GS.apres=apres;GS.avant=avant;GS.vent=vent;GS.sec=secousse}
