@@ -28,3 +28,6 @@ Il longe le sceau par derrière sans y poser le pied (`CH`). `EA.garde(P,pas,len
 Musique : phase II validée (note c7-musique). Voix : `src-c7-voix/premier-1-approche.mp3`.
 Deux cadres : téléphone et PC en 16:9 (`VUE.pc`, boutons dans la page). Sur PC, la caméra va chercher le Premier sur son trône (`vise`, `sur`) à l'entrée et à la défaite ; le trône et le cadre du téléphone ne bougent pas.
 Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (la fiche proposait un choc front contre front).
+
+## Son arme (26 déc. 2026, à juger)
+Kevin : « la lanterne remplacée par une arme qu'il prend en se levant ». Trois armes au choix sous l'image (`armes.js`, `ARM`), pour l'entrée et l'épreuve seulement : l'épée de son esprit blanc, une masse en battant de cloche, une hallebarde. La lanterne pend à l'anneau de sa ceinture et garde son pouls. L'épée et la hallebarde sont plantées dans la marche, la fente reste. Masse et hallebarde servent d'appui un pas sur deux, posées sans glisser. Les sorts, parades et rages gardent la lanterne en main jusqu'à son choix ; leurs temps ne changeront pas.

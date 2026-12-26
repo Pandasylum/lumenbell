@@ -61,6 +61,12 @@ const piedB=f=>cale(60,40,34,30,c=>{const v=f?.24:.42;piece(c,'M-9 -17Q0 -21 10 
 const tibia=f=>cale(50,70,25,54,c=>{const v=f?.24:.42;piece(c,'M-9 -32Q0 -36 10 -32L9 1Q0 7 -9 1Z',v,{r:'acier7',w:2.8,n:5});piece(c,'M-11 -38Q0 -45 12 -38Q12 -28 1 -24Q-10 -28 -11 -38Z',v+.12,{r:'acier7',w:2});galon(c,[[-9,-21],[0,-19],[9.5,-21]],1.5,f?.3:.5,'or7')},2.8);
 function os(c,A,Z,""")
     s=chaines(dos(s))
+    # o.arme : ce qu'il tient à la place de la lanterne (armes.js) ; peinte derrière lui, la main par-dessus ; la lanterne passe à l'anneau de sa ceinture
+    s=un(s,"El=o.mn?[Hl[0]+19,Hl[1]+30]:coude(","AM=o.arme?o.arme.bras([Sl[0],Sl[1]+hs]):null,El=AM?AM.El:o.mn?[Hl[0]+19,Hl[1]+30]:coude(")
+    s=un(s,"  cuisse(c,hl,[kl[0],kl[1]-1],.26,1);","  if(AM)o.arme.peint(c);cuisse(c,hl,[kl[0],kl[1]-1],.26,1);")
+    s=un(s,"if(!o.sansL)lanterne(c,Hl[0]","if(!o.sansL&&!AM)lanterne(c,Hl[0]")
+    s=un(s,"else{poing(c,Hl[0]-Math.cos(al2)*3","else if(AM){canon(c,El,m2(El,AM.W,.97),.36,1);o.arme.main(c,AM)}else{poing(c,Hl[0]-Math.cos(al2)*3")
+    s=un(s,"  /* tête */const N=","  if(AM){const z=V(26,13-34*(1-Math.max(0,Math.min(1,(-by-68)/18))));lanterne(c,z[0],z[1],.86,.25+.75*lt,'VII',{t,a:o.arme.bal,r:84})}/* tête */const N=")
     # o.tw : les épaules tournent à contretemps des hanches ; o.rl : elles basculent ; o.fil : une seule chaîne, de sa main au collier, peinte par la scène
     s=un(s,"const Sl=V(-20,-56),","const tw=o.tw||0,rl=o.rl||0,Sl=V(-20-tw,-56-rl),")
     s=un(s,"const Sp=V(24,-56+hs)","const Sp=V(24+tw,-56+hs+rl)")
