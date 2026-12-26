@@ -58,7 +58,6 @@ js/20-combat.js
 js/21-p1-tables.js
 js/27-p1-scenes.js
 js/28-rendu.js
-js/30-p2-gris.js
 js/31-p2-tables.js
 js/41-p3-tables.js
 js/61-menu-scene.js

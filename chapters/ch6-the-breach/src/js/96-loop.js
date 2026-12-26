@@ -19,8 +19,8 @@ let avantT=performance.now();
 LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
   if(film||!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}   /* l'arène est cachée : rien à calculer ni à dessiner */
   LB.mem.enter('p'+S.ph);
-  if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);if(S.f){avanceC(dt);avanceS()}else GRIS.avance(dt)}
-  if(!LB.still.skip(S.paused&&S.mode==='play',now))(S.f?peintC:GRIS.peint)(cx,gt)});
+  if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);avanceC(dt);avanceS()}
+  if(!LB.still.skip(S.paused&&S.mode==='play',now))peintC(cx,gt)});
 if(window.__lbTest)window.__lbTest.chap={S:()=>S,gt:()=>gt,appuie,relache,entre,commence,reessaie,menu,plan,lance,partie,PLANS,C6,FILM,LB};   /* crochet des tests, posé par la page de test */
 LB.menu.show(false);applyLang();
 
