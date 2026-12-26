@@ -102,7 +102,7 @@ ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
 @media (max-height:520px) and (orientation:landscape){
  ${U}.wv{inset:3px;clip-path:${W.cut}}
  ${U}.ov.menu .mcard{width:min(92vw,600px);gap:7px}
- ${U}.ov.menu .mph button{min-height:58px}${U}#mphM{grid-template-columns:1fr 1fr 1fr 1.32fr;gap:9px}
+ ${U}.ov.menu .mph button{min-height:58px}${U}#mphM{grid-template-columns:1fr 1fr 1fr 1.7fr;gap:9px}
  ${U}.ov.menu .mcard h2{font-size:clamp(34px,11.5vh,54px)}
  ${U}.ov:not(.menu) .card{padding:16px 30px 16px;gap:6px}${U}.ov:not(.menu) .card h2{font-size:25px}${U}.ov:not(.menu) .card .btn{min-height:48px;font-size:18px}
  ${U}.mcard .tnote{padding:9px 20px 11px;font-size:15px;color:var(--fg)}${U}.mcard .tnote b{font-size:17px}
@@ -130,6 +130,9 @@ ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
  :root .bars .bar:not(.boss){width:150px;left:min(calc(50vw - var(--aw)/2 + var(--aw)*.175 - 75px),calc(50vw - 222px))}
  :root .bars .bar.boss{width:calc(50vw - 192px);left:calc(50vw + 64px)}
 }
+/* nom du boss long (deux boss) : la barre garde sa largeur, le nom y tient */
+@media (max-height:520px) and (orientation:landscape){html:root .bars .bar.boss.long{grid-template-columns:minmax(0,1fr)}html:root .bars .bar.boss.long>span{font-size:13px;letter-spacing:0;white-space:nowrap}}
+@media (max-height:520px) and (max-width:840px) and (orientation:landscape){html:root .bars .bar.boss.long>span{font-size:11.5px}}
 html.lb-rm .lt,html.lb-rm .tt .clo,html.lb-rm .ccap i{animation:none!important}
 `};
 LB.charte=(()=>{const T=LB.CHARTE_T,L=T.lettre,F=T.filet,cl=(v,a,b)=>v<a?a:v>b?b:v,ez=v=>{v=cl(v,0,1);return v*v*(3-2*v)},

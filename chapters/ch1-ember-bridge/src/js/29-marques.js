@@ -2,7 +2,7 @@
    L'état vit dans le combat (G.marque, Q.marque : n, t0 l'instant du choc, vus : les paliers déjà joués) : une nouvelle partie repart d'un décor neuf ; une rage rejouée après un raté n'abîme rien de plus.
    Le pont abîmé est cuit une fois par état ; à la Fonderie, quelques aplats posés entre les calques (36-p2-decor.js). ===== */
 const MARQUES_T={pont:.98,fond:.45};   /* du cri de rage au choc (s) */
-const MARQUES=(()=>{const {ez,cl,lerp,sin,cos,TAU,heurt}=DEF,rn=s=>k3rnd(s),HZ=LB.grands.HZ,P=BRD.outils,{poly,FY,NY}=P,CX=BX-24,TC=.62;   /* TC : le pan de voûte touche la lave (s après le choc) */
+const MARQUES=(()=>{const {ez,cl,lerp,sin,TAU,heurt}=DEF,rn=s=>k3rnd(s),HZ=LB.grands.HZ,P=BRD.outils,{poly,FY,NY}=P,CX=BX-24,TC=.62;   /* TC : le pan de voûte touche la lave (s après le choc) */
 const etat=S=>S&&S.marque?S.marque.n-(S.time<S.marque.t0?1:0):0;
 /* une rage commence : palier = les PV du boss, qui ne comptent qu'une fois */
 function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.vus.includes(palier)||m.n>1)return;m.vus.push(palier);m.n++;m.t0=S.time+d;if(S===G){cuit(m.n);braises(m.n)}}

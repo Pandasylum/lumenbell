@@ -1,6 +1,6 @@
 /* ===== C3, Égarés, rage 1 : la voûte (25 déc., relecture : « le plafond de branches en feu apparaît au milieu de l'air, bouts coupés net »).
    Les ronces descendent des cimes, noires, avant le feu ; elles traversent tout le cadre, aucun bout ne se voit. Brûlées, elles rompent et tombent en morceaux. Le feu arrive par la ronce qui pend et court sur elles, de part et d'autre. Temps du jeu inchangés. ===== */
-{const{cl,sm,w,lp,HZ,W}=LB.grands,X0=404,N=88,PA=13,EP=[33,27,21],
+{const{cl,sm,w,lp,HZ}=LB.grands,X0=404,N=88,PA=13,EP=[33,27,21],
  /* trois ronces en berceau : rondes, elles montent au milieu et retombent sur les bords, s'enroulent l'une sur l'autre */
  RON=[0,1,2].map(k=>{const P=[];for(let i=0;i<=N;i++){const x=-92+i*PA,v=(x-480)/480;P.push([x,[50,38,74][k]+[46,62,34][k]*v*v+Math.sin(x*.0125+k*2.1)*[20,24,20][k]+Math.sin(x*.029+k*1.3)*6,EP[k]*(.72+.3*Math.sin(x*.017+k*2)**2+.14*Math.sin(x*.05+k))])}return P}),
  NO=RON.map(P=>P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[-(b[1]-a[1])/l,(b[0]-a[0])/l]})),

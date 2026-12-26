@@ -1,6 +1,6 @@
 /* ===== fin de la phase I : le Veilleur court, prend appui au bord et plonge après lui (planche docs/planches/c1-defauts.html, validée le 25 décembre). Instants : FP (court, saut, noir).
    Un pied posé ne glisse pas : sa place est au sol (px), le corps passe au-dessus. En l'air, les pieds sont donnés dans le repère du corps. ===== */
-const PLONGE=(()=>{const {ez,cl,lerp,sin}=DEF,T=FP,D=DECK,V1=312,V2=404,N0=-10,F0=13;   /* V1 : où il attend ; V2 : l'appui au bord */
+const PLONGE=(()=>{const {ez,cl,sin}=DEF,T=FP,D=DECK,V1=312,V2=404,N0=-10,F0=13;   /* V1 : où il attend ; V2 : l'appui au bord */
 const ST=T.saut,CHUTE=.52,VX=236,V0=452,GR=V0/CHUTE;
 /* le bassin au sol : il recule d'un rien pour s'armer, puis part */
 const XB=piste([[T.court,{x:V1}],[T.court+.09,{x:V1-7}],[T.court+.2,{x:V1+22}],[ST-.06,{x:V2-19}],[ST,{x:V2}]]);

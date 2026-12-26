@@ -2,7 +2,7 @@
    Égarés, rage 1 : leur voûte brûle (29-contres-voute.js) et leur retombe dessus. Chef : la lune perce derrière lui, ses branches l'ouvrent une à une. Souche : le cerf naît dans la braise, elle fume. Cerf : le premier coup souffle la harde fantôme.
    Dessin seul : u = secondes depuis le départ du contre (temps : GC3_T, 06-tables.js). Outils communs : LB.grands. Appelé par 28, 29, 38 et 48. L'esprit et ses armes : 29-contres-finaux.js. ---------- */
 const GC3=(()=>{
-const {TAU,W,H,cl,sm,eo,w,lp,HZ,FEU,VIF,sec,bouffee,brume,nuee,feu,tete:tete_,braises,bois,coup,corps,rais,poudre,nuit,charge}=LB.grands,FX=LB.fx,TC=GC3_T,A={};
+const {TAU,W,H,cl,sm,w,lp,HZ,FEU,VIF,sec,bouffee,brume,nuee,feu,tete:tete_,braises,bois,coup,corps,rais,nuit,charge}=LB.grands,FX=LB.fx,TC=GC3_T,A={};
 /* la harde fantôme : le premier coup la souffle */
 A.harde=(c,u,t,HA,ghost)=>{if(u<0)return;HA.concat(HA.map((g,i)=>({x1:g.x1-260-i*40,y:g.y+6,s:g.s*.85,ph:g.ph+.4}))).forEach((g,i)=>{const d=Math.max(0,u-TC.harde-(g.x1-451)/1500),a=.7*(1-sm(w(d,0,.3)));if(a>0)ghost(c,g.x1+520*d*d+160*d,g.y-30*d,g.s,t*1.9+g.ph,a)})};
 

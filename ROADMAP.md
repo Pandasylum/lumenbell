@@ -20,7 +20,7 @@ L'audit des chapitres I à IV est fait et fusionné (sorts et tenirs, code, sons
 2. Tableau des timings modifiable, chapitres I à IV côte à côte : changer une valeur, revoir le sort, l'appliquer au jeu.
 3. APK et `.exe` d'essai : juger sur téléphone tout ce qui a été fusionné depuis le 22 déc.
 4. Cinématiques en vidéo pour alléger le jeu, un essai d'abord pour voir la fluidité : intro, outro et entrées, puis passages et fins.
-5. Chapitres V à VII : lore validé, planches à juger par Kevin, puis code. Planches de sorts à relire face à `docs/GRAMMAIRE-SORTS.md` avant de les coder.
+5. Chapitres V à VII : lore validé, planches à juger par Kevin, puis code. Planches de sorts à relire face à `docs/GRAMMAIRE-SORTS.md` avant de les coder. C6 : base et phase I codées (25 déc.), phases II et III, intro, choix, fin et menu en cours ; tour fermée d'ici là.
 6. Demandes moteur ouvertes : `DEMANDES.md`.
 
 ## Idées notées pour plus tard

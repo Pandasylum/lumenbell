@@ -1,7 +1,7 @@
 /* ===== C3, Cerf, rage 2 : le muret qui borde le chemin de la tour (Kevin, 25 déc. : « autant prendre un muret au sol », « il borde le chemin de la route vers la tour », « attention à la perspective »).
    C'est WALL[2] du décor : mêmes pierres, mêmes tailles, mêmes couleurs, tirées du même hasard. Chaque pierre est un bloc à six faces posé dans la perspective du lieu (fuite VP, horizon HZ, taille en 1/z) :
    elle montre son dessus au sol, son dessous quand elle passe l'horizon, et grandit en venant vers nous. L'unité est le pixel du décor à la distance du muret (s = 1). ===== */
-{const{TAU,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,VX=451,HY=418,WY=446,FO=400,X0=330,X1=391,CX=(X0+X1)/2,CY=WY-16;
+{const{TAU,cl,sm,w,lp,HZ}=LB.grands,PI=Math.PI,VX=451,HY=418,WY=446,FO=400,X0=330,X1=391,CX=(X0+X1)/2,CY=WY-16;
 const A=()=>CF3.A3,mix=(a,b,k)=>A().mix(a,b,k);
 /* les pierres du décor, une à une (paintDebout) */
 let PI_=null;const pierres=()=>{if(PI_)return PI_;const rw=A().rn(572),L=[];for(let k=3;k>=0;k--){let x=330+(k%2)*-3;while(x<392){const W=Math.min(395-x,13+rw()*13),u=(x-330)/65,hh=lp(28,33,u)*(1-Math.max(0,1-(x-330)/30)*.75),h=hh/4;if(h>3){const f=rw(),i=L.length,r=Math.min(x+W,X1+2);if(r-x>4)L.push({x:(x+r)/2-CX,y:WY-h*(k+.5)-CY,z:(HZ(i,31)-.5)*3,w:r-x-.8,h:h-.4,d:14+5*HZ(i,32),f,top:k===3,k:1})}x+=W}}

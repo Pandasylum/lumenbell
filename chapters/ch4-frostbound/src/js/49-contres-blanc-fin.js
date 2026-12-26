@@ -1,5 +1,5 @@
 /* ---------- le Grand Blanc : le harpon de soleil (ultime, par-dessus GC4.lune), le dernier coup (par-dessus GC4.fin), la lune et les nuées ---------- */
-{const {ESP,EL,GL,NU,PI,TAU,cl,sm,eo,w,lp,HZ,pol,trait,halo,gerbes,bouge,vol,eclats,pages,givre}=CF4.o,{braises}=LB.grands;
+{const {ESP,EL,GL,NU,PI,TAU,cl,sm,eo,w,lp,HZ,pol,trait,halo,gerbes,bouge,vol,eclats,pages}=CF4.o,{braises}=LB.grands;
 /* ---------- le Grand Blanc : le harpon de soleil, lancé dans le flanc ---------- */
 {const h=1.5,E={pas:{ar:[75,[.5,.72,29,5],[1.38,1.57,168,10]],av:[137,[.74,.94,116,5],[1.27,1.47,308,13]],plie:[[0,1],[.9,3],[1.3,8],[1.42,4],[1.52,10],[1.7,8],[2.2,2]]},K:2.7,sol:404,L:74,ne:[.05,.5],part:[2.3,2.95],cour:.1,
  cles:[[0,24,-106,-1.5,-.02,.3,1,104],[.45,32,-76,-.9,-.04,.5,1.6,104],[.9,22,-74,-.42,-.14,.7,1.9,100],[1.32,8,-72,-.3,-.28,.8,2,86],[h-.02,34,-108,.0,.3,1.9,5.4,196,1],[1.62,32,-96,.1,.33,1.6,4,204],[2.1,30,-96,-.2,.2,.7,2,200],[9,30,-104,-1.3,0,.3,1,190]]};

@@ -1,6 +1,6 @@
 /* RONCES (planche validée c3-visibles) : les ronces des rages de la phase I (rageBack, rageFront), même tracé, mêmes instants (VT1, VT1F). Elles poussent en pointe ; le feu les prend par le haut et descend ;
    elles noircissent, rougeoient par leurs gerçures, cassent en tronçons et tombent. TG : la liste de mkTangle ; nk : rameaux par tige ; gros : premier plan */
-const RONCES=(()=>{const {cl,sm,eo,w:fen,lp,HZ,braises}=LB.grands;let K=null;
+const RONCES=(()=>{const {cl,sm,eo,w:fen,HZ,braises}=LB.grands;let K=null;
   const PAL={f:{t:['#080b06','#141b10','#232d1b','#35412a'],l:'214,214,160',a:.36},d:{t:['#161c11','#28321f','#374428','#4b5a36'],l:'214,214,160',a:.36},b:['#070504','#140c07','#26150b','#3b2212']};
   const lisse=(b,k)=>b._l||(b._l=(RAM.kit.spl(b.pts,k)));
   const coupe=(P,a,z)=>{const n=P.length-1,i=Math.round(a*n),j=Math.max(i+1,Math.round(z*n));return P.slice(i,j+1)};

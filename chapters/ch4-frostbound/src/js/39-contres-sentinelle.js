@@ -1,6 +1,6 @@
 /* ---------- contres de la Sentinelle : les stalactites de la voûte (rage 2, Difficile), le bouclier du soleil (ultime, par-dessus la forge de 37-contres-rage.js) ----------
    S.g.cf : {sent2, forge : l'instant du départ}, posé par 32-p2-logic.js. Restent : la voûte nue, le trou de la dossière et ses morceaux au sol, jusqu'à la fin de sa mort. ---------- */
-{const {ESP,EL,PI,TAU,cl,sm,eo,w,lp,HZ,pol,trait,halo,gerbes,nuit,bouge,eclats,givre,fondu}=CF4.o,{braises,rais}=LB.grands,h=1.5,GL=['#10305a','#3a78a2','#86c3da','#dff6fc','#ffffff'];
+{const {ESP,EL,PI,TAU,cl,sm,w,lp,HZ,pol,trait,halo,gerbes,nuit,bouge,eclats,givre,fondu}=CF4.o,{braises,rais}=LB.grands,h=1.5,GL=['#10305a','#3a78a2','#86c3da','#dff6fc','#ffffff'];
 /* ======== Sentinelle, rage 2 : les stalactites ======== */
 {const E={pas:{ar:[227,[.1,.3,227,5],[.98,1.14,272,6]],av:[280,[.28,.46,311,5],[1.12,1.26,396,9]],plie:[[0,1],[.6,1],[1.12,4],[1.3,11],[1.6,9],[2.1,2]]},K:2.3,sol:452,L:52,cour:.1,ne:[.05,.38],part:[2,2.6],cles:[[0,20,-104,-1.5,0,.3,1,250],[.4,18,-116,-1.4,-.08,.8,2.4,272],[.62,20,-120,-1.25,-.1,.8,2,280],[1.12,20,-120,-1.05,-.12,.9,2,282],[1.28,46,-86,.1,.36,2,-5,300,1],[1.6,46,-86,.14,.38,1.2,3,302],[2,30,-100,-.6,.14,.5,2,300],[9,22,-104,-1.4,0,.3,1,296]]},
  /* [x, longueur, demi-largeur, départ, arrivée, point touché, germe] */
