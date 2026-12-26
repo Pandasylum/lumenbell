@@ -626,4 +626,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre II : le Phare éclate en vrais morceaux de lui-même, et l'esprit se tient debout sur le pont, entier, avant que ses canons ne partent avec le navire.
 - 26 déc. 2026 · Chapitre II : l'ancre de la Sans-Fond racle le dôme et glisse au lieu de le traverser ; le miroir de la Voix épouse enfin son arche.
 - 26 déc. 2026 · Chapitre III : un coup raté touche vraiment le Veilleur (écorce, racine, tige, vesse), et ce qui tombe au sol reste couché.
-- 26 déc. 2026 · Partout : le souffle enveloppe vraiment le dôme, l'eau file en gerbes, la boule du vortex s'éclaire de l'intérieur ; la lumière court dans les branches du Chapitre III et dans les joints du Chapitre IV.
+- 26 déc. 2026 · Partout : l'eau file en gerbes, la boule du vortex s'éclaire de l'intérieur ; la lumière court dans les branches du Chapitre III et dans les joints du Chapitre IV.
