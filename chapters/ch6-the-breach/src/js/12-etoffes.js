@@ -42,7 +42,7 @@ const LIGN=[
  [[[-26,-108],[-32,-78],[-46,-46],[-41,-3]],[[-8,-116],[-10,-74],[-20,-40],[-14,0]],[[18,-116],[34,-76],[34,-38],[38,-1]],[[30,-104],[54,-76],[58,-36],[82,-2]]],
  [[[-36,-101],[-37,-74],[-56,-48],[-46,-2]],[[-16,-110],[-14,-70],[-30,-42],[-19,0]],[[12,-110],[38,-72],[34,-36],[38,-1]],[[26,-98],[60,-74],[60,-32],[92,-2]]]];
 const ombreS=c=>{c.fillStyle='rgba(6,4,12,.5)';c.beginPath();c.ellipse(12,1,70,5.500,0,0,TAU);c.fill()},TAU=Math.PI*2;
-const EMBL={w:1.9,s:.8,u:.5,relief:.22,pas:.8,ton:l=>T('laiton',cl(.68+l*1.1)),creux:'rgba(20,8,34,.5)'};
+const EMBL={w:2.4,s:.8,u:.5,relief:.22,pas:.8,ton:l=>T('laiton',cl(.6+l*(l<0?.8:.3))),creux:'rgba(20,8,34,.85)'};
 /* pièce recousue : un carré de laine plus claire, posé de travers, points de fil à cheval sur le bord */
 const rapiece=(c,P,v)=>{poly(c,P.map(p=>[p[0]+.8,p[1]+1]),T('bure',.08,.7));poly(c,P,T('bure',v));const m=[(P[0][0]+P[2][0])/2,(P[0][1]+P[2][1])/2];poly(c,[P[0],[lp(P[0][0],P[1][0],.45),lp(P[0][1],P[1][1],.45)],[lp(P[3][0],P[2][0],.3),lp(P[3][1],P[2][1],.3)],P[3]],T('bure',v+.1));for(let i=0;i<4;i++){const A=P[i],Z=P[(i+1)%4],n=3;for(let j=0;j<n;j++){const u=(j+.5)/n,x=lp(A[0],Z[0],u),y=lp(A[1],Z[1],u),d=un([x,y],m);c.strokeStyle=T('lin',.62,.9);c.lineWidth=.9;c.beginPath();c.moveTo(x-d[0]*1.200,y-d[1]*1.200);c.lineTo(x+d[0]*1.700,y+d[1]*1.700);c.stroke()}}};
 /* étole : un pan plissé ; y1 bas du pan, net : franges, sinon tranché */
