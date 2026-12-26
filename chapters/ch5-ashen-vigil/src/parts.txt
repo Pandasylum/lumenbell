@@ -48,6 +48,7 @@ js/70-texts.js
 js/74-flow.js
 js/80-cine.js
 js/81-cine-commun.js
+js/81-cine-tour.js
 js/81-cine-dehors.js
 js/81-cine-neige.js
 js/81-cine-intro.js
