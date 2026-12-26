@@ -1,10 +1,5 @@
 /* ================= Salle II · l'Ancien de Rouille : ses deux combos ================= */
 const EAU2={ton:'eau',puce:(c,i,x,y,a)=>goutte(c,i,x,y,a),n:46};
-/* la lame de fond du Chapitre II, sa vraie vague et sa vraie façon de passer le dôme (36-ancien-sorts.js, 49-sur-dome.js), à l'échelle de la salle */
-const HV2=178,lameX=(a,s)=>{const x0=GX[1]-96,xe=HX+RD+.56*HV2,v=(2*RD+1.35*HV2)/TEN[EJ.n],t0=a.f-.95;if(s<a.f)return lp(x0,xe,Math.pow(w(s,t0,a.f),1.35));return xe-v*(s-a.f)-(a.g.nu?(RD-24)*sm(w(s,a.f-.02,a.f+.1)):a.g.casse!=null?30*sm(w(s,a.g.casse,a.g.casse+.14)):0)};
-const lameG=(c,s,a)=>{const t0=a.f-.95;if(s<t0-.75)return;const u=sm(w(s,t0-.6,t0+.25)),x=lameX(a,s),h=HV2*(.16+.84*u)*(1-.35*w(s,a.f1,a.f1+1));if(x<-420)return;const g=a.g,z=g.casse!=null&&!g.nu?1-Math.pow(w(s,g.casse,g.casse+.14),2):1,k=g.nu?0:g.casse!=null?(s<g.casse+.14?1:0):1;
- const f=q=>{q.save();q.translate(0,ZV-424);D2.met({k:k*w(s,g.t,g.t+.2)*(1-w(s,a.f1+.25,a.f1+.5)),z});const p=o=>A2.vague(o,x,h,w(s,t0-.7,t0-.35),s);if(!D2.vague(q,x,h,p))p(q);q.restore()};
- k<.5&&s>a.f?F6.ton('eau',()=>C1.surLui(c,f,{s,k:.5*w(s,a.f+.06,a.f+.16)*(1-w(s,a.f+.5,a.f+.9))})):f(c)};
 /* la planche qu'elle portait : elle flotte sur son dos, puis nous arrive dessus en tournant */
 const PL2=118,planche2=(c,s,a,m)=>{const W=m.L[a.i-1],T=a.t,t0=T-.8,P=[PG[0]+14,ZV-a.g.h*KV],L=W.k==='tenir'?W:null;if(!L||s<L.f-1.1||s>T+1.5)return;const po=t=>{if(t<t0)return[Math.max(430,lameX(L,t)+HV2*(1.1+.2*Math.sin(t*2))+90*w(t,L.f,t0)),ZV-lp(70,34,w(t,L.f,t0))-6*Math.sin(t*5)];const v=w(t,t0,T),q=po(t0-.001);return[lp(q[0],P[0],Math.pow(v,1.25)),lp(q[1],P[1],v)-150*Math.sin(Math.PI*Math.pow(v,.9))]};
  const u=s-T;let p,r;if(u<0){p=po(s);r=s<t0?-.12+.1*Math.sin(s*4):-.12-6.1*w(s,t0,T)}else if(a.g.rate){const v=w(u,0,.3);p=[lp(P[0],HX-110,v),lp(P[1],ZV-20,v*v)];r=-6.2-3*v;c.globalAlpha*=1-w(u,.3,.6)}
