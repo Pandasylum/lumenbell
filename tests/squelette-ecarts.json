@@ -119,7 +119,10 @@
    "phase1 calques": 32,
    "phase1 mpx": 3.7,
    "phase2 calques": 89,
-   "phase2 mpx": 4
+   "phase2 mpx": 4,
+   "phase3 calques": 66,
+   "phase3 mpx": 5.3,
+   "phase3 traces": 1923
   },
   "code": {
    "copie 11-kit6.js = ch5/08-matieres.js": 5,

@@ -6,7 +6,8 @@ Tour fermée au public (ni dans `HUB_CH` ni dans `HUB_ESSAI`) tant que le chapit
 ## État
 - [x] Base, phase I (le Doyen), ses deux scènes, palette, voix, musiques
 - [x] Phase II (le Roi Spectral), en deux parties, ses trois scènes, voix, musiques
-- [ ] Phase III (blocs gris : `30-p2-gris.js`), intro, choix, outro (`80-cine`), menu (`61-menu-scene`), textes « À ÉCRIRE » (`70-texts`)
+- [x] Phase III : en selle, à terre, le Monstre (`19-plans-p3`, `41-p3-tables`, test `ch6-p3.js`)
+- [ ] Intro, choix, outro (`80-cine`, blocs gris : `30-p2-gris.js`), menu (`61-menu-scene`), textes « À ÉCRIRE » (`70-texts`)
 
 ## Où est quoi (`src/js/`)
 - `10` à `18` : dessins des planches (boss, lieux, contres, cassures), déjà là pour les trois phases. `19-plans-pN.js` : les sorts d'une phase ; un plan est une image en fonction du temps. `19-z` ferme le bloc (objet `C6`).
