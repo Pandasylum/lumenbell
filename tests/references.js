@@ -21,7 +21,7 @@ const fichier=(ch,sc,t)=>`${ch}/${sc}-${String(t).replace('.','_')}.webp`;
 /* dans la page : réduit l'image du film, ou celle du combat */
 const PHOTO=([L,H,q,id])=>{const f=document.getElementById('cineC'),c=id?(id.getContext?id:document.getElementById(id)):f&&f.offsetParent!==null&&f.width>1?f:document.getElementById('c');   /* jamais le fond du menu, qui s'efface en temps réel */
   const w=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get.call(c),t=document.createElement('canvas');t.width=L=L||w;t.height=H=H||c.height;const x=t.getContext('2d'),k=Math.max(L/w,H/c.height);x.imageSmoothingQuality='high';
-  CanvasRenderingContext2D.prototype.drawImage.call(x,c,(L-w*k)/2,(H-c.height*k)/2,w*k,c.height*k);return t.toDataURL('image/webp',q)};
+  CanvasRenderingContext2D.prototype.drawImage.call(x,c,(L-w*k)/2,(H-c.height*k)/2,w*k,c.height*k);(window.__brut=window.__brut||[]).push(t.toDataURL('image/png'));return t.toDataURL('image/webp',q)};
 const T_=o=>'L' in o?[o.L,o.H,o.q]:[L,H,QUAL];   /* taille de la photo : celle des références, ou celle demandée (0 : la pleine définition) */
 const octets=u=>Buffer.from(u.split(',')[1],'base64');
 /* une scène du jeu livré : entrée, combat au repos ou fin d'une phase, intro, fin du chapitre */
@@ -51,6 +51,7 @@ async function sorts(b,ch,defs,errs,o={}){const {chapitre}=require('../tools/tim
         let v=false;for(const h of C){const g=G[h.g];if(g&&!h.fini&&t>=h.s-g[0]&&t<(h.g==='tap'||h.g==='bond'?h.s:h.e)+g[1]){v=true;break}}if(v&&!tenu){A.bas();tenu=true}else if(!v&&tenu){A.haut();tenu=false}
         __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,A.cv()])}}
       if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans]);
+    if(ch==='ch4'&&sc==='p1-souffle'&&process.env.CI){const B=await pg.evaluate(()=>__brut);console.log('BRUT navigateur '+b.version());B.forEach((u,k)=>{const x=u.split(',')[1];for(let i=0;i*4000<x.length;i++)console.log(`BRUT ${k} ${i} ${x.slice(i*4000,i*4000+4000)}`)})}
     if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t])out[sc][t]=octets(r[t]);else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`);
     await cx.close()}}));return out}
 
