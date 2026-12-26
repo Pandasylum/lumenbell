@@ -18,7 +18,7 @@ function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défai
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
 const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','Phase II terminée'),_('Phase III cleared','Phase III terminée')][n-1];
-function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3)LB.store.set(LB.key('end'),'1');
+function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3){LB.store.set(LB.key('end'),'1');if(!S.d.trial)LB.prep.lance('outro',FO5.pieces[0].map(k=>()=>{CINE5.Q[k]}))}
   LB.scene.fin();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
   montre({eye:finie(S.ph),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?entre(n,true):S.d.trial?bilan():fin()})}
 function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}

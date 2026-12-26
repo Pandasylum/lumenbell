@@ -5,12 +5,12 @@ LB.setup({id:'ch5',audio:{master:1,sfx:1.2,mus:1,teinte:{grave:[240,2],aigu:[380
 const _=LB._;
 const W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
-/* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). À fixer par la planche ; color = LB.CH_COL. */
+/* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). color = LB.CH_COL. */
 const CHAPTER={n:5,id:'ch5',
   title:'Ashen Vigil',
-  color:'#c9ced3',color2:'#f0f3f8',rgb:'201,206,211',
-  menu:{bg:'#080a10',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
-  trial:{name:()=>_('Trial','Épreuve')},
+  color:'#c9ced3',color2:'#f0f3f5',rgb:'201,206,211',
+  menu:{bg:'#07080a',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5,spray:{...LB.MENU_T.spray,col:'#e4e8ea',glow:'0 0 6px 1px rgba(224,228,232,.5)'}}},
+  trial:{name:()=>_('Trial by Ash','Épreuve de la cendre')},
   lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},
   trialOpen:()=>TRIAL_OPEN||LB.endSeen(),endSeen:LB.endSeen,

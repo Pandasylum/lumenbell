@@ -574,3 +574,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : le Désenchaîné arrache la barre qui l'enchaînait et se bat dans la salle haute, le vieil homme assis derrière lui ; la verrière, l'escalier et la dalle cassent et restent cassés.
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : dans la chambre, L'Argenté et le Désenchaîné se battent côte à côte, puis ne font plus qu'un ; à la fin, la verrière cède et le jour entre.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : la troisième phase se joue. Un dragon d'obsidienne et son cavalier, puis le cavalier à terre, puis ce qu'il devient ; chaque blessure reste jusqu'à la fin.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : l'intro, la fin et le menu sont dans le jeu, avec leurs musiques. La lumière descend l'escalier de fente en fente, la tour s'éteint, la chaîne reste ouverte.

@@ -17,3 +17,5 @@ Huit secondes, un seul bouton, aucune consigne. Appuyer : le Veilleur frappe et 
 - Téléphone : calques des plans larges à 1,2 pixel par unité ; fond de la brèche et lointain du menu peints par bandes, une par image.
 - Plafonds de halos (`tests/da-baseline.json`) : `19-x-films.js` 36, `61-menu-scene.js` 2, `80-cine.js` 1 (la lanterne qui s'avive) ; les autres viennent des planches validées, sans en ajouter.
 - Poids (`tests/squelette-ecarts.json`) : menu 55 Mo et 9,6 Mpx par image, intro 65 Mo et 7,7 Mpx, fin 78 Mo et 7,5 Mpx. Du même ordre que le C1 (51 Mo, 8 Mpx). Légende sur 23 px des jambes du Veilleur au plan 21 : cadrage validé.
+- `19-x-films.js` et `ch5/89-cine-breche.js` ont sept lignes en commun : tous deux tirés de la même planche de la tour VI ; noté dans `tests/squelette-ecarts.json`.
+- `tests/ch6-parcours.js` : le chapitre d'une traite, trois difficultés, les deux choix.
