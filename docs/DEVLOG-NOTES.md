@@ -578,3 +578,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : les réglages d'accessibilité y marchent comme ailleurs ; « Tenir en deux appuis » au VI, secousses coupées et flashs réduits dans les deux.
 - 26 déc. 2026 · Version d'essai seulement : la tour VI s'ouvre et le Chapitre VI se joue en entier.
 - 26 déc. 2026 · Chapitre VI : la tour violette et son rempart ont un vrai volume, les fenêtres sont creusées, le village et la rue ne glissent plus sur leur sol. À la fin du Chapitre V, on voit enfin Vharos à sa fenêtre.
+- 26 déc. 2026 · Chapitre IV : sur téléphone, l'ombre du grand contre et le givre de l'intro vont jusqu'aux vrais bords de l'écran. L'épée de la Sentinelle tient enfin d'un seul morceau.
