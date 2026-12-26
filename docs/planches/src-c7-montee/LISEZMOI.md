@@ -1,8 +1,8 @@
 # État au 26 déc. 2026
 Première version REFUSÉE par Kevin (plate, sombre, salles pareilles). Nouvelle direction : un temple, chaque salle différente et resplendissante. Refaite : la salle I (Colosse), arrêt complet. Les cinq autres, l'entrée, l'escalier et la fin attendent son avis, dans l'ancien style.
 - `temple.js` (TP) : matières et architecture en vraie perspective, à reprendre pour chaque salle ; `salle1.js` (S1) : la salle I, ses rais, l'impact et la blessure du sol (les vraies dalles découpées). Une salle neuve : un fichier, une ligne dans `SA` (palier.js).
-- `vif1.js` (VI) : ce qui vit dans la salle : feu en flammes séparées, matière et réactions du fantôme, arrivée et modelé du géant, lumière du coup, chaîne. Les dessins communs validés ne sont pas modifiés : `build.py` y pose des crochets, actifs seulement dans les salles de `SA`.
-- La chaîne à gauche est celle du Premier : elle descend du sommet et tient le sceau ; tour perdue, l'encre du géant y grimpe.
+- `vif1.js` (VI) : ce qui vit dans la salle : feu (mêmes tons mats emboîtés que le jet du C1, en langues souples, bords fondus par de petites toiles réagrandies), matière et réactions du fantôme, arrivée et modelé du géant et lumière du coup. Les dessins communs validés ne sont pas modifiés : `build.py` y pose des crochets, actifs seulement dans les salles de `SA`.
+- Pas de chaîne au premier plan dans les salles du temple (jugée hors DA). Pour une tour perdue, l'encre du géant devra couler ailleurs : à dessiner avec ces salles.
 - Page de la salle I seule : `python3 build.py ../c7-salle-colosse.html --salle1`.
 
 # C7, phase I : la montée (planche, à valider par Kevin)
