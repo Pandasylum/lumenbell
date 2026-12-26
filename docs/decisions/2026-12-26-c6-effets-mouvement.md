@@ -19,3 +19,4 @@ Coût par image : comme avant (déchirure cuite en deux calques).
 - La lumière du Veilleur a la même matière, en or (ton `or` de `TM`, `17-masse.js`).
 - Tant qu'aucun dôme n'est levé, un jet craché arrive sur sa poitrine (`cogne`) ; il ne se courbe que sur la vitre.
 - Temps, gestes et dégâts inchangés.
+- L'explosion des contres (`deflagre`, `boule6`) et les coups de lanterne du Doyen (`explose`) suivent la même recette : voiles du sombre au clair, langues qui en sortent, grains. Plus de pétales plats. Mêmes temps, même taille.
