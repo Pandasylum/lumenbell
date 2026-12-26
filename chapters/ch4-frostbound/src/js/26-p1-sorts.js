@@ -31,7 +31,7 @@ const drawGel=(c,b,q,st,T,cam,ph)=>{if(T<q.t0||T>q.th+6.5)return;const ya=st.y+b
   G4.poudre(c,pts[n][0],pts[n][1],d+.03,44,34,b.i,.7);G4.bris(c,pts[n][0],pts[n][1]-26,d,12,110,300+b.i,.6)};
 /* lance de glace : elle pousse cristal par cristal au-dessus de la paume, recule, file avec un ruban de givre */
 const drawLance=(c,b,q,st,P,T,cam,ph)=>{if(T<q.t0||T>q.th+3.4)return;const g=es((T-q.t0)/.6),G=lanceGeo(b,q,P,T),X=G.x-cam;
-  if(q.hit&&G.s>=1){if(ph==='dev'){G4.bris(c,G.Hh[0]-cam,G.Hh[1],T-q.th,22,200,410,.8);LB.fx.lames(c,G.Hh[0]-cam,G.Hh[1],6,20+60*es((T-q.th)/.12),11,.5,9*(1-cl((T-q.th)/.3)),['#3f96bf','#c9f0f2','#fbfff6'])}return}
+  if(q.hit&&G.s>=1){if(ph==='dev'){G4.bris(c,G.Hh[0]-cam,G.Hh[1],T-q.th,22,200,410,.8);LB.matiere.rais(c,G.Hh[0]-cam,G.Hh[1],6,20+60*es((T-q.th)/.12),11,.5,9*(1-cl((T-q.th)/.3)),['#3f96bf','#c9f0f2','#fbfff6'])}return}
   if(ph==='sol'&&G.s>0&&G.s<2.5){c.fillStyle='rgba(8,26,66,.34)';c.beginPath();c.ellipse(X+q.dir*70,VY+6,62,3.6,0,0,TAU);c.fill()}
   if(ph!=='dos'||G.s>=2.6)return;const an=Math.atan2(Math.sin(G.a)*.5,Math.cos(G.a)),ca=Math.cos(an),sa=Math.sin(an);
   if(G.s>0){const L=60+170*cl(G.s*1.6),x0=X-ca*120,y0=G.y-sa*120;LB.fx.ruban(c,v=>x0-ca*L*(1-v),v=>y0-sa*L*(1-v)+Math.sin(v*9-T*16)*3*(1-v),0,1,1,T,G4.RUB)}

@@ -75,8 +75,7 @@ Pièces déjà validées, avec leur image et leur fonction : `docs/catalogue/REA
 - **Sorts** : peints en couches, partout. Les « aplats découpés » du 7 décembre ne valent plus.
 - **Liseré clair** : sur la pierre et le bois seulement, jamais sur un sort ni sur un fer.
 - **Halo** : seule la lanterne du Veilleur garde le sien.
-
-En attente de son avis : le décor qu'un boss arrache et qui ne revient pas (C5). Rien de plus sur ce modèle d'ici là.
+- **Décor arraché par un boss** : il reste cassé jusqu'à la fin du combat, scène de fin comprise (Kevin, « ui pour c5 », 26 décembre). Modèle : la phase II du C5, `docs/decisions/2026-12-24-c5-decor-arrache.md`.
 
 ## Références
 Décors : `c1-p1-da-plus.html`, `c1-fonds.html`, `c2-fonds.html`, `c3-fonds-cines.html`. Personnages : `c2-voix.html`, `veilleur.html`, `c1-colosse.html`, `c2-ancien.html`, `c3-chef-ramures.html`. Menus : `hub-affiche.html`, `ui-charte.html` (tous dans `docs/planches/`). Dessin commun : `shared/js/22-da-kit.js`, `23-fx-kit.js`, `33-volume.js`, `33-bati.js`, `20-watcher.js`. Placements et échelles : `docs/PRINCIPES.md`.

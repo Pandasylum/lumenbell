@@ -23,7 +23,7 @@ function lettres(c,p,e,n,v,s){if(e<=0||e>1)return;for(let i=0;i<n;i++){const h=H
 /* ---- le choc de chaque contre */
 const CH={1:{R:92,dir:-1.2,ouv:2.6,g:0,f:10},2:{R:96,dir:.1,ouv:2.6,g:6,f:16},4:{R:118,dir:-PI/2,ouv:2.5,g:18,l:8},5:{R:96,g:10,t:'OR'},6:{R:124,dir:.9,ouv:4.2,g:20},7:{R:116,dir:.15,ouv:2.7,g:12,f:14},8:{R:122,g:14,f:8,t:'OR'},9:{R:88,dir:PI,ouv:2.6,g:22},10:{R:140,g:12,f:30},11:{R:126,g:18,t:'OR'},12:{R:112,dir:-PI/2,ouv:3,g:20}};
 function choc(c,d,p,k,seed){if(d<0||d>1.25)return;let o=CH[seed];if(seed===3)o=k>1.12?{R:104,l:26,t:'OR'}:{R:0};const x=p[0],y=p[1],ouv=o.ouv||TAU,dir=o.dir||0;
-  if(seed===3&&k<=1.12){for(const a of [.62,PI+.62,2.5,2.5+PI])N.deflag(c,x,y,d,{R:98,dir:a,ouv:.95,n:5,seed:a*7|0,vie:.5,monte:36});N.braises(c,x,y,d,{n:30,R:180,seed:33,vie:1});feuillets(c,p,d,14,260,13,0,TAU);N.bouffee(c,x,y,d-.36,{n:8,d:60,r:16,monte:70,vie:.85,seed:3,tons:N.FUM,al:.7});return}
+  if(seed===3&&k<=1.12){N.deflag(c,x,y,d,{R:117,dir:.62,ouv:.95,seed:4,vie:.5});N.braises(c,x,y,d,{n:30,R:180,seed:33,vie:1});feuillets(c,p,d,14,260,13,0,TAU);N.bouffee(c,x,y,d-.36,{n:8,d:60,r:16,monte:70,vie:.85,seed:3,tons:N.FUM,al:.7});return}
   if(o.g)N.debris(c,x,y,d,{r0:26,n:o.g,v:400,s:.52,dir:ouv<5?dir:null,ouv:ouv<5?ouv+.5:TAU,vie:1.05,seed:100+seed,sol:AIR});
   N.deflag(c,x,y,d,{R:o.R,dir,ouv,n:ouv<5?10:13,seed:seed+20,vie:.62,monte:70,tons:o.t?N.OR:N.FEU});
   if(o.f)feuillets(c,p,d,o.f,300,seed,dir,ouv+.6);if(o.l)lettres(c,p,d,o.l,230,seed);

@@ -4,7 +4,7 @@ const part=(L,a,b)=>{const A=along(L,a),B=along(L,b);return[A.p].concat(L.slice(
 /* 1 · la mèche : l'encre du fouet prend feu, le feu remonte le trait jusqu'à la plume */
 const FUSE=[[VX+64,414],[380,420],[470,426],[548,424],[576,400],[588,360],[598,328]];
 const FUSE2=[[598,328],[640,316],[672,286],[704,262],[700,300],[660,330],[640,352]];
-function star8g(c,x,y,r,rot,a){LB.impact.star(c,x,y,r,8,rot,'rgba(255,190,80,'+.9*a+')',.35);LB.impact.star(c,x,y,r*.55,8,rot+.3,'rgba(255,251,234,'+a+')',.4)}
+function star8g(c,x,y,r,rot,a){LB.matiere.etoile(c,x,y,r,8,rot,'rgba(255,190,80,'+.9*a+')')}
 /* rage du Scribe · les lettres rendues : la lanterne allume les copies une à une, leurs lettres d'or reviennent dans la plume */
 /* 5 · la couture : un fil de lumière recoud le flanc ouvert et le serre */
 /* 6 · la comète : la larme rendue en or, dans l'orbite d'où elle est tombée */
