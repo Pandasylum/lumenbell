@@ -4238,7 +4238,7 @@ LB.marteler=(()=>{const cl=v=>Math.max(0,Math.min(1,v)),ez=u=>{u=cl(u);return u*
     m('iy',.885-.035*P+.05*q+.006*t);m('ix',1.02);m('q',.075+.05*P+.1*q+.006*Math.sin(u*37)*P);m('tete',.06+.07*P-.1*q+.012*t);m('deux',1);
     if(B&&B.init){m('pr',(B.n-X)/.9);m('pv',(B.f-X)/.9);m('lr',Lv('n'));m('lv',Lv('f'));m('an',Lv('n')>.5?.3:.16+.3*q);m('av',Lv('f')>.5?-.3:-.1*P*(1-q))}
     m('cape',.38+.18*P);m('capeUp',.04);m('vent',1.15)};
-  const pose=(v,t,b,V,a)=>{const L=V?V.L:b.L,f=V?V.k:.5,B=b.bot||(b.bot=pieds()),X=recul(L,t,f,a,false);bottes(B,t,X,L);v.dx=(v.dx||0)+X;v.o=v.o||{};v.o.apres=corps(B,t,Math.min(1,a*3),L,f,X);return v};
+  const pose=(v,t,b,V,a)=>{const L=V?V.L:b.L,f=V?.8*(1-V.k):.5,B=b.bot||(b.bot=pieds()),X=recul(L,t,f,a,false);bottes(B,t,X,L);v.dx=(v.dx||0)+X;v.o=v.o||{};v.o.apres=corps(B,t,Math.min(1,a*3),L,f,X);return v};
   return{BOT,bat,recul,pieds,bottes,corps,pose}})();
 LB.cloches=(()=>{const {TAU,poly,B,css,mx}=LB.vol;
 const BRZ=['#33202c','#4d3130','#6d4833','#8f623a','#b58446','#dbb066','#f6dfa6','#fff4e6'],FER=['#0f1326','#191f37','#242c49','#313b5b','#434f73','#5b688f','#8290b6','#b4bfde'];

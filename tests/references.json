@@ -77,7 +77,7 @@
  "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"4d1d99a50383","3":"9fa6e6c655a2"},"accord":{"date":"2026-12-22","mots":"valide","decision":"docs/decisions/2026-12-22-c3-sorts-lisibles.md"}},
  "p2-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"20fee89260f9"},"accord":{"date":"2026-12-22","mots":"valide","decision":"docs/decisions/2026-12-22-c3-sorts-lisibles.md"}},
  "p2-racine":{"sort":"racine","t":[-0.05],"sha":{"-0.05":"ee3bf6538a50"},"accord":{"date":"2026-12-22","mots":"valide","decision":"docs/decisions/2026-12-22-c3-sorts-lisibles.md"}},
- "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"9f368c29890d","0.6":"53969caadcb3"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c3-tenirs.md"}},
+ "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"878b1f3b88bf","0.6":"5bbbb251609b"},"accord":{"date":"2026-12-26","mots":"faut aussi vérifier que tout ce qui est commun le soit","decision":"docs/decisions/2026-12-26-commun-ecarts.md"}},
  "p2-etreinte":{"sort":"etreinte","t":[0,2],"sha":{"0":"a47ae4d13e0f","2":"b6f0183a5137"},"accord":{"date":"2026-12-22","mots":"valide","decision":"docs/decisions/2026-12-22-c3-sorts-lisibles.md"}},
  "p2-glands":{"sort":"glands","t":[0,2],"sha":{"0":"d0a307903609","2":"da44189dd1ab"},"accord":{"date":"2026-12-22","mots":"valide","decision":"docs/decisions/2026-12-22-c3-sorts-lisibles.md"}},
  "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"deef47d3116e","0.5":"9d4aeb6e9691"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c3-tenirs.md"}},

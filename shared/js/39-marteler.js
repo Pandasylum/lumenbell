@@ -22,6 +22,6 @@ LB.marteler=(()=>{const cl=v=>Math.max(0,Math.min(1,v)),ez=u=>{u=cl(u);return u*
     m('iy',.885-.035*P+.05*q+.006*t);m('ix',1.02);m('q',.075+.05*P+.1*q+.006*Math.sin(u*37)*P);m('tete',.06+.07*P-.1*q+.012*t);m('deux',1);
     if(B&&B.init){m('pr',(B.n-X)/.9);m('pv',(B.f-X)/.9);m('lr',Lv('n'));m('lv',Lv('f'));m('an',Lv('n')>.5?.3:.16+.3*q);m('av',Lv('f')>.5?-.3:-.1*P*(1-q))}
     m('cape',.38+.18*P);m('capeUp',.04);m('vent',1.15)};
-  /* tout le geste sur une pose du Veilleur : v {pose,o,dx}, b : l'objet qui garde l'état des bottes (b.bot) et, sans V, les appuis (b.L), V : le souffle {L, k} s'il y en a un, a : l'effort 0 à 1 */
-  const pose=(v,t,b,V,a)=>{const L=V?V.L:b.L,f=V?V.k:.5,B=b.bot||(b.bot=pieds()),X=recul(L,t,f,a,false);bottes(B,t,X,L);v.dx=(v.dx||0)+X;v.o=v.o||{};v.o.apres=corps(B,t,Math.min(1,a*3),L,f,X);return v};
+  /* tout le geste sur une pose du Veilleur : v {pose,o,dx}, b : l'objet qui garde l'état des bottes (b.bot) et, sans V, les appuis (b.L), V : {L les appuis, k le terrain gagné par le joueur, 0 à 1} s'il y en a un (la poussée du souffle est son contraire : plus il gagne, moins le corps recule), a : l'effort 0 à 1 */
+  const pose=(v,t,b,V,a)=>{const L=V?V.L:b.L,f=V?.8*(1-V.k):.5,B=b.bot||(b.bot=pieds()),X=recul(L,t,f,a,false);bottes(B,t,X,L);v.dx=(v.dx||0)+X;v.o=v.o||{};v.o.apres=corps(B,t,Math.min(1,a*3),L,f,X);return v};
   return{BOT,bat,recul,pieds,bottes,corps,pose}})();
