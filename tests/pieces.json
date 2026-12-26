@@ -233,16 +233,13 @@
    }
   },
   {
-   "motif": "veilleur-chute",
+   "motif": "LB\\.CHUTE_T\\.ecran\\b",
    "doit": true,
    "pas": [
     "hub"
    ],
-   "dit": "le son commun « veilleur-chute » ne sonne pas à la défaite",
-   "connus": {
-    "ch4": 0,
-    "ch6": 0
-   }
+   "dit": "la défaite commune n'est pas employée (LB.CHUTE_T, shared/js/20-chute.js)",
+   "connus": {}
   },
   {
    "motif": "['\"]bloquer['\"]",
@@ -324,6 +321,7 @@
   "chapterName": "ch1 ch2 ch3 ch5 ch6",
   "charte": "interne",
   "choixVharos": "ch1 ch2 ch3 ch4 ch5",
+  "chute": "interne",
   "cine": "",
   "cloches": "interne",
   "coarse": "ch1 ch2 ch5",
