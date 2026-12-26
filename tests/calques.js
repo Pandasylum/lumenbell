@@ -1,10 +1,10 @@
 // Décor qui disparaît : quand le téléphone reprend la mémoire de la carte graphique, tous les calques pré-rendus se vident.
 // Le test vide d'un coup tous les canvas hors écran, attend la réparation commune (LB.mem, shared/js/09-mem.js),
 // puis vérifie qu'aucun canvas encore dessiné n'est resté vide. Un nouveau calque est couvert d'office.
-// node calques.js [ch1|ch2|ch3|ch4|hub ...]   (sans argument : tout)   Sortie attendue : errs []
+// node calques.js [ch1|ch2|ch3|ch4|ch5|hub ...]   (sans argument : tout)   Sortie attendue : errs []
 const path=require('path');const launch=require('./launch');
 const ROOT=path.resolve(__dirname,'../site');
-const want=process.argv.slice(2),IDS=want.length?want:['ch1','ch2','ch3','ch4','ch6','hub'];
+const want=process.argv.slice(2),IDS=want.length?want:['ch1','ch2','ch3','ch4','ch5','ch6','hub'];
 const SCENES=IDS.flatMap(id=>id==='hub'?[['hub','hub']]:[[id,'menu'],[id,1],[id,2],[id,3]]);
 const PAR=+process.env.PAR||3;   // pages ouvertes à la fois
 
@@ -26,7 +26,7 @@ function espion(){
 
 async function scene(b,[id,ph]){
   const pg=await b.newPage({viewport:{width:1100,height:760}}),errs=[];pg.on('pageerror',e=>errs.push(e.message));
-  await pg.addInitScript(()=>{localStorage.setItem('lb-lang','fr');for(const n of [1,2,3,4])localStorage.setItem('lb-ch'+n+'-unl','3')});await pg.addInitScript(espion);
+  await pg.addInitScript(()=>{localStorage.setItem('lb-lang','fr');for(const n of [1,2,3,4,5])localStorage.setItem('lb-ch'+n+'-unl','3')});await pg.addInitScript(espion);
   await pg.goto('file://'+path.join(ROOT,id==='hub'?'':id,'index.html'));await pg.waitForTimeout(1500);
   if(typeof ph==='number'){
     const clic=s=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.disabled&&e.offsetParent!==null){e.click();return true}return false},s);
