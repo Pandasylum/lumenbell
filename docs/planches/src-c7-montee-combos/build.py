@@ -152,6 +152,8 @@ F6="""const F6=(()=>{const {poly,cale,TAU,cl,ez,lp}=K6,PI=Math.PI,H2=(i,k)=>{con
 """+'\n'.join([bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const flammeJ=','/* ce qui rejaillit'),bout(pu,'const choc6=','const POUSSE='),bout(vi,'const boule6=','/* des crocs'),bout(mo,'const filet=','\n')])+"""
 return{T,H2,masse,grainsM,bandeC,flammeJ,foyer6,choc6,boule6,filet}})();
 """
+if N==6:  # la matière commune (LB.matiere) à la place de l'ancien F6
+    F6=own('matiere6.js').replace('/*C6*/\nreturn','\n'.join([bout(ma,'function bandeC(','const JET=').replace('GAMME6(tn)','rampe(tn)'),bout(pu,'const choc6=','const POUSSE='),bout(mo,'const filet=','\n')])+'\nreturn')
 if N==6:
     # le souffle du dragon garde la lumière du Chapitre VI : les mêmes pièces que F6, dans leur propre rampe, plus son jet et ses éclats, sans l'étoile du front
     p3=c6('19-plans-p3.js','const PUCE_O=')
@@ -159,7 +161,7 @@ if N==6:
     PIECES+=F6N
 # les cinq autres salles : la même matière aux tons de chaque sort, en attendant les pièces communes (effets.js). Sans flamme quand ce n'est pas du feu
 jeu1=own('jeu1.js')
-if N>1:
+if N>1 and N!=6:
     F6=un(F6,"const {poly,cale,TAU,cl,ez,lp}=K6,","let TN='feu';const {poly,cale,TAU,cl,ez,lp}=K6,")
     F6=un(F6,"TO=(v,a)=>{let i=0;while(i<GF.length-2&&v>GF[i+1][0])i++;const A=GF[i],B=GF[i+1],","GA="+__import__('json').dumps({k:[[v,*c] for v,c in zip((0,.16,.34,.52,.74,.9,1),r)] for k,r in {
         'eau':((10,40,50),(22,84,98),(47,143,152),(92,184,186),(158,222,216),(228,249,245),(251,255,253)),
@@ -175,7 +177,9 @@ if N>1:
     F6=un(F6,"voil6=tn=>VOIL6[tn]||(VOIL6[tn]=LB.voiles((v,a)=>TM(tn,v,a),cale).nuage)","voil6=tn=>{const t=TN,id=tn+t;return VOIL6[id]||(VOIL6[id]=LB.voiles((v,a)=>ton(t,()=>TM(tn,v,a)),cale).nuage)}")
     F6=un(F6,"if(h<3||w<1)return;","if(h<3||w<1||TN!=='feu')return;");F6=un(F6,"if(l<5)return;","if(l<5||TN!=='feu')return;")
     F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")
+if N>1:
     jeu1=jeu1.replace('LB.da.glow(','F6.halo(').replace("'#ffd58a'","F6.vif('#ffd58a')").replace("'#ffc27a'","F6.vif('#ffc27a')").replace("'#2c0a18'","F6.sombre('#2c0a18')")
+if N==6:jeu1=un(jeu1,"const D=.95;if(u<0||u>2.6)return;","if(F6.boom)return F6.boom(c,p,u,165*B,sd,{an:an==null?undefined:an,dur:.95,ec:K6.R.obs,ne:Math.round(9*B)});const D=.95;if(u<0||u>2.6)return;")
 JEU=F6
 i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 # le Dragon range ses écailles en deux rangs autour du dôme
