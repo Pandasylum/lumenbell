@@ -134,7 +134,7 @@ function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g
 const HEROS={dome(c,x,y){const F=S.f,V=F.p&&F.p.vif,M=V&&F.G?F.G.find(g=>g.k==='mart'):null,B=LB.marteler;if(gt-S.hurtT>.42)F.dxV=0;
     /* le bouclier du marteler porte le choc, se fend, puis se brise là où le sort l'avait repoussé (bg : [quand, où]) */
     if(M&&!M.tire&&V.x!=null&&F.bg==null)F.bg=[gt-hor()+V.x,V.dx||0];
-    if(F.bg&&gt-F.bg[0]<1.5){c.save();c.translate(F.bg[1]-(F.dxV||0),0);B.bouclier(c,x,y,hor(),{casse:gt-F.bg[0]});c.restore();return}F.bg=null;
+    if(F.bg&&gt-F.bg[0]<LB.DOME_CRUSH){c.save();c.translate(F.bg[1]-(F.dxV||0),0);B.bouclier(c,x,y,hor(),{casse:gt-F.bg[0]});c.restore();return}F.bg=null;
     if(M&&!M.tire&&(!M.res||M.res==='ok'&&!F.k)&&hor()>M.from-B.BRAS.ouvre&&S.mode==='play'){B.bouclier(c,x,y,hor(),{u:hor()-M.from+B.BRAS.ouvre,rep:enLecon()||M.res?null:V.rep});return}
     if(!F.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0||pl.s==='recover')v.o.lanternCol=LB.watcherLanternCol(pl);
