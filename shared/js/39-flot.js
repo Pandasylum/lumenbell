@@ -11,7 +11,7 @@ LB.flot=(X,Y,R,D,passe)=>{const lp=(a,b,k)=>a+(b-a)*k,cos=Math.cos,sin=Math.sin,
     const E=[X+cos(BAS)*r,Y+sin(BAS)*r];return bz(E,[E[0]+sin(BAS)*80,E[1]-cos(BAS)*80],[Z[0]+200,Z[1]],Z,Math.min(1,(a-D[0]-D[1])/D[2]))};
   /* part du trajet sans dôme parcourue à l'âge a */
   const part=(S,a)=>{if(passe==null)return Math.min(1,a/fin);let x=0,y=1;for(let i=0;i<14;i++){const m=(x+y)/2;bz([S[0],0],[lp(S[0],X+40,.62),0],[X-20,0],[X-R-340,0],m)[0]>X+18?x=m:y=m}const c=D[0]+passe;return a<c?x*a/c:Math.min(1,x+(1-x)*(a-c)/(fin-c))};
-  return{D,fin,R,
+  return{D,fin,R,X,Y,
     chemin:(S,l,ep,a,k)=>{const Z=[X-R-340,Y-16-l*(30+ep*.75)];if(k>=1)return sur(S,l,ep,a,Z);
       const h=Y-30-l*Math.min(ep,95),q=bz(S,[lp(S[0],X+40,.62),lp(S[1],h,.8)],[X-20,h+16],Z,part(S,a));if(k<=0)return q;const p=sur(S,l,ep,a,Z);return[lp(q[0],p[0],k),lp(q[1],p[1],k)]},
     /* aspiré : k de 0 (sur le flot) à 1 (rangé en c, dans la boule), en vrille ; du bord droit, jamais à travers le dôme */
