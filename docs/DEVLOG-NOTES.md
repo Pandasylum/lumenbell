@@ -621,3 +621,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre I : un coup raté touche vraiment le Veilleur, au Clocher comme à la Fonderie ; le Colosse se relève pour sa seconde vie d'un seul mouvement.
 - 26 déc. 2026 · Chapitre I : la voûte de la Fonderie s'effondre en briques sous la lune ; à l'intro, les mains du Colosse ont enfin leurs bras.
 - 26 déc. 2026 · Chapitre II : l'eau de la Sans-Fond passe vraiment par-dessus le dôme quand on tient, et balaie le Veilleur quand on rate (Éclatement, Gouffre, Convergence).
+- 26 déc. 2026 · Chapitre II : le Phare éclate en vrais morceaux de lui-même, et l'esprit se tient debout sur le pont, entier, avant que ses canons ne partent avec le navire.
+- 26 déc. 2026 · Chapitre II : l'ancre de la Sans-Fond racle le dôme et glisse au lieu de le traverser ; le miroir de la Voix épouse enfin son arche.

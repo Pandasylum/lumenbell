@@ -75,8 +75,14 @@ function pluie(c,t,a){if(a<=0)return;c.strokeStyle=`rgba(180,240,230,${.42*a})`;
 /* the sea blade : la vague commune (LB.matiere.vague), au ton de la mer, des larmes (violet) ou du Veilleur (amber) */
 const TON={sea:'mer',violet:'larmes',amber:'or'},lame=(c,x,h,al,t)=>LB.matiere.vague(c,x,G_,h,al,t,'mer');
 /* the plank carried by a wave then thrown out of it: wave from `part` to `hit` (the wave's own times), shown from `pS`, thrown at `hit`, lands 1 s later; py = its height on the wave, ox = its place on the wave */
+const PL={recul:120,bas:62,dos:.75,pris:0};   // la planche dans la vague : recul et profondeur au départ, pente du dos, ligne d'eau sur elle
 function plank(c,u,part,hit,pS,py,ox,IMP,W0){const pa=sm_(u,pS,.25);if(pa<=0||u>=hit+1)return;let x,y,an;
-  if(u<hit){const k=clamp((u-part)/(hit-part)),front=lerp(870+XB,W0,k);x=Math.min(930+XB,front+ox);y=py+Math.sin(u*7)*12;an=-.35+Math.sin(u*5)*.15}
+  if(u<hit){/* portée par l'eau : elle remonte le dos de la vague avec les filets, roule, à moitié prise dedans ; elle n'en sort qu'à la crête, au moment d'être jetée */const k=clamp((u-part)/(hit-part)),front=lerp(870+XB,W0,k),r=1-sm_(u,hit-.45,.45),q=1-k;x=Math.min(930+XB,front+ox+PL.recul*q*q);y=py+PL.bas*q*q+Math.sin(u*7)*9*r;an=-.35+(PL.dos*q+Math.sin(u*5)*.13)*r;
+    const L=190,e=PL.pris*(.25+.75*r),n=14,F=v=>e-Math.sin(v*9+u*11)*2.6-Math.sin(v*4-u*6)*3.4,B=[];for(let i=0;i<=n;i++){const v=i/n;B.push([(v-.5)*(L+26),F(v)])}
+    c.save();c.translate(x,y);c.rotate(an);/* la part sous l'eau : on la devine */c.save();c.beginPath();c.rect(-L,-60,2*L,120);c.clip();plancheCale(0,0,0,L,pa*.26);c.restore();
+    c.save();c.beginPath();c.moveTo(-L,-60);c.lineTo(L,-60);c.lineTo(L,B[n][1]);for(let i=n;i>=0;i--)c.lineTo(B[i][0],B[i][1]);c.lineTo(-L,B[0][1]);c.closePath();c.clip();plancheCale(0,0,0,L,pa);c.restore();
+    /* l'eau qui la recouvre : un ourlet, puis l'écume qu'elle fend */c.globalAlpha*=pa*Math.min(1,.35+r);for(const[d,w,col]of[[3,5,'rgba(20,92,98,.85)'],[.5,2.6,'#9fe0cf'],[-.6,1.2,'#effff8']])LB.matiere.plein(c,B.map(p=>[p[0],p[1]+d]),w,col,v=>Math.sin(Math.PI*v)*(.55+.45*Math.sin(v*17+u*13)));
+    for(let i=0;i<9;i++){const q=(u*1.7+R_(i,6))%1;dot(c,-L*.5+R_(i,7)*L*.9+q*34,e-6*Math.sin(Math.PI*q)-3,(2+2.4*R_(i,8))*(1-q),'#effff8')}c.restore();return}
   else{const k=clamp((u-hit)/1.0),x0=W0+ox;x=lerp(x0,IMP.x+30,k);y=lerp(py,IMP.y,k*k)-Math.sin(Math.PI*k)*95;an=-.35+k*TAU*1.5;
     for(let j=1;j<5;j++){const v=Math.max(0,k-j*.045);plancheCale(lerp(x0,IMP.x+30,v),lerp(py,IMP.y,v*v)-Math.sin(Math.PI*v)*95,-.35+v*TAU*1.5,190,pa*(.22-j*.04))}}
   plancheCale(x,y,an,190,pa);c.save();c.globalAlpha=pa;for(let i=0;i<10;i++){const q=(u*2+R_(i,6))%1;dot(c,x+40+q*70,y+(R_(i,7)-.5)*40+q*q*50,3*(1-q),`rgba(224,255,246,${1-q})`)}c.restore();}
