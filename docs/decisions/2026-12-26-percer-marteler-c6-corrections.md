@@ -18,4 +18,5 @@ Kevin : « oui », puis « sinon apporte toute les corrections proposé ». Remp
 ## Aide visuelle
 - C6 : la frise montre l'ouverture (même éclat qu'au C5), « ne rien faire » (éclat creux) et marteler (un éclat par appui restant).
 - C4 : le leurre (phase II) et le souvenir (phase III) paraissent en éclat creux, comme les reflets du C2 et les roses du C3.
+- C4, phase III, aide visuelle active : les sorts à tenir arrêtaient l'image (table effacée, `P3T.tenue`). Corrigé ; `tests/ch4-p3.js` joue désormais avec l'aide.
 - C1 à C4 : le contre part seul, il n'y a pas d'ouverture à signaler.
