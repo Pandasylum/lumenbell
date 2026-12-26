@@ -83,6 +83,8 @@ js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chut
 js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
 js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>1?GS.vent(cs):{})}:{})")
 # au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
+js=un(js,"q.g.globalAlpha=.75;plein(q,'source-atop'","q.g.globalAlpha=.75*(1-.85*VR);plein(q,'source-atop'")
+js=un(js,"O.g.globalCompositeOperation='color';O.g.globalAlpha=.8;","O.g.globalCompositeOperation='color';O.g.globalAlpha=.8*(1-.9*VR);")
 js=un(js,"const D=I.det.map(q=>","const VR=GS.P&&k===SALLE&&GS.P.vrai||0;if(VR>.02&&!I.det.length)I.det=[[0,-200,0,GS.TEINTE,0,1]];const D=(VR>.02?I.det.concat([[0,-190,560,GS.TEINTE,VR,0]]):I.det).map(q=>")
 if N>1:
     # notre esprit : un geste par salle, le choc au même instant (DC). Hache : il bondit et l'abat en retombant ; faux : du ras des dalles vers le haut ; lame : de haut en bas, jusqu'au sol
