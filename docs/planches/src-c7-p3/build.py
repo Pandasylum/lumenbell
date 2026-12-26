@@ -52,6 +52,9 @@ def script(p):
     js=un(js,"F.H=[{t:d.tc,d:CT.taps?1.6:CT.dur,","F.H=[{t:d.tc,d:!CT.H?0:CT.taps?1.6:CT.dur,")
     js=un(js,"if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){","if(b.k==='mart'&&b.duel){if(t>b.t-.3&&t<b.t1+.3){const q={o:{},dx:0};LB.marteler.pose(q,t,b,b.duel(t),w(t,b.t-.3,b.t-.1)*(1-w(t,b.t1,b.t1+.3)));opt('hold',q.o);dx+=q.dx}}else if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){")
     js=un(js,"const lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()},mil=","let lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()};const mil=")
+    # un coup d'ombre éclaire moins : il ne délave pas l'Umbryn
+    js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
+    js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
     js=js[:k]+own('corps.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
     return js
