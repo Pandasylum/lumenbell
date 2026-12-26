@@ -27,6 +27,6 @@ function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph);combat(
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 /* un seul bouton : un appui bloque ; gardé, il lève le dôme quand le prochain coup est un sort à tenir (20-p1-logic.js) */
-function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.f)appuieC();else GRIS.appuie()}
+function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');appuieC()}
 const tenueQuiVient=()=>{const F=S.f,g=S.mode==='play'&&!S.paused&&F&&F.p&&F.p.id!=='repos'&&!F.k&&suivant();return!!g&&g.k==='tenir'};   /* réglage « tenir en deux appuis » */
 function relache(){$('ward').classList.remove('down');LB.hero.release(S.pl);S.held=false;LB.tenir.relache(S.dome,gt)}
