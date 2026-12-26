@@ -60,6 +60,11 @@ def tir():  # l'arc de lumière des contres du Cerf (C3), repris par appel : l'a
     s=rd(Q+'src-contres-rages/contres7.js');a=s.index("const AR=new Path2D('M0 -4C16");b=s.index('return R_};',a)+len('return R_};');z=s.index('const tir=(x,L0)=>',b);k=s[a:b]
     k=un(k,"LA.forEach((h,i)=>{const d=u-h,q=d/(TI[i]-h)","if(!E.vol)LA.forEach((h,i)=>{const d=u-h,q=d/(TI[i]-h)");k=un(k,'return R_};','R_.IM=IM;R_.dep=h=>ESP.main(E,h);return R_};')
     return "\nconst TIR=(()=>{const {TAU,cl,sm,eo,w,lp,HZ,sec,charge}=LB.grands,PI=Math.PI,ESP=LB.esprit,CFK={},plie=()=>null;"+k+s[z:s.index('\n',z)]+"return{arc,tir,fleche}})();\n"
+def jetfeu():  # le jet du Dragon du Chapitre VI, lu dans ses planches
+    s=rd(Q+'src-c6-sorts/pousse.js');k=lambda a,z:s[s.index(a):s.index(z,s.index(a))]
+    r=k('const repere=','const POUSSE=');j=k('const jetFeu=','/* la lumière du Veilleur');import re
+    i=r.index('const flammeJ=');n=r.index('\n',i);r=r[:i]+'const flammeJ=langue;'+r[n:]
+    return r+j
 def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
@@ -79,7 +84,7 @@ def script(p):
     # l'étoffe : la largeur de chaque maille ne change jamais, elle se calcule une fois
     js=un(js,"const larg=(i,j)=>{const a=col(","const LM=[],larg=(i,j)=>LM[i*NN+j]??(LM[i*NN+j]=larg_(i,j)),larg_=(i,j)=>{const a=col(")
     # la matière de ses sorts : les effets communs (LB.matiere), ce fichier ne choisit que les tons
-    js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js'] if f not in B['SH'])+own('matiere6.js')+"\nconst EF=(()=>{")
+    js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
     js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S,F);if(hal)")
