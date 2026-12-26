@@ -15,6 +15,9 @@ js=un(js,"const colosse=(g,P,t)=>{","const colosse=(g,P,t)=>{if(GS.P&&P.D==null)
 js=un(js,"return{outils:()=>({ouvreP,","return{outils:()=>({boulet,ouvreP,")
 # la chaîne tenue en main n'est plus fondue dans l'ombre du corps
 js=un(js,"const G=g.createRadialGradient(S[0],S[1],16,S[0],S[1],105);","const G=g.createRadialGradient(S[0],S[1],o.pres?3:16,S[0],S[1],o.pres?16:105);")
+# sa gueule s'éclaire du dedans (gorge, gestes1.js)
+js=un(js,"O.g.globalCompositeOperation='color';pose(O.g,q);O.g.restore()}","O.g.globalCompositeOperation='color';pose(O.g,q);O.g.restore()}if(I.gorge)I.gorge(O,F);")
+for S_ in('S2','S'):js=un(js,"return{det:[[%s.coeur[0],%s.coeur[1],46,'255,140,60',1]],"%(S_,S_),"return{gorge:(O,F)=>GS.gorge(O,F,%s.T,{ja:P.ja,foy:P.foy,vide:0},t),det:[[%s.coeur[0],%s.coeur[1],46,'255,140,60',0,0]],"%(S_,S_,S_))
 # son corps embrasé garde sa matière : pas de halo par-dessus
 js=un(js,"LB.da.glow(c,p[0],p[1],q[2]*2.2*s*(.8+.4*arme),q[3],a)","LB.da.glow(c,p[0],p[1],q[2]*2.2*s*(.8+.4*arme),q[3],a*(q[5]==null?1:q[5]*q[4]))")
 js=un(js,"(SO!=null?w(SO,3.15,3.6):1)]);if(D.some","(SO!=null?w(SO,3.15,3.6):1)*(q[5]==null?1:q[4])]);if(D.some")
