@@ -91,35 +91,35 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 85 | *Click* or press *{t}* at the edge. | *Clique* ou appuie sur *{t}* arrivé au bord. |
 | 86 | *Tap* the screen at the edge. | *Touche* l'écran arrivé au bord. |
 | 87 | Press *A* at the edge. | Appuie sur *A* arrivé au bord. |
-| 88 | *Click* or press *{t}* when it opens. | *Clique* ou appuie sur *{t}* quand il s'ouvre. |
-| 89 | *Tap* the screen when it opens. | *Touche* l'écran quand il s'ouvre. |
-| 90 | Press *A* when it opens. | Appuie sur *A* quand il s'ouvre. |
-| 91 | *Click* or press *{t}*, fast, again and again. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
-| 92 | *Tap* the screen, fast, again and again. | *Touche* l'écran, vite et plusieurs fois. |
-| 93 | Press *A*, fast, again and again. | Appuie sur *A*, vite et plusieurs fois. |
-| 94 | *Click* or press *{t}* just before it reaches you. | *Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne. |
-| 95 | *Tap* the screen just before it reaches you. | *Touche* l'écran juste avant qu'il t'atteigne. |
-| 96 | Press *A* just before it reaches you. | Appuie sur *A* juste avant qu'il t'atteigne. |
-| 97 | One blow, *one press*. | Un coup, *un appui*. |
-| 98 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
-| 99 | *Do not press.* | *N'appuie pas.* |
-| 100 | `o.en` | `o.fr` |
-| 101 | To unlock | À débloquer |
-| 102 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
-| 103 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
-| 104 | Press *A* as the blow lands. | Appuie sur *A* au moment du coup. |
-| 105 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
-| 106 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
-| 107 | *Hold* A until the blow is over. | *Maintiens* A jusqu'à la fin du coup. |
-| 108 | *Click* or press {t} to hold, then *press again* after the blow. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
-| 109 | *Tap* the screen to hold, then *tap again* after the blow. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
-| 110 | *Press* A to hold, then *press again* after the blow. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
-| 111 | *Hold* the click or {t}, then *let go* when it trembles. | *Maintiens* le clic ou {t}, puis *relâche* quand elle tremble. |
-| 112 | *Hold* your finger on the screen, then *let go* when it trembles. | *Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble. |
-| 113 | *Hold* A, then *let go* when it trembles. | *Maintiens* A, puis *relâche* quand elle tremble. |
-| 114 | *Click* or press {t}, then *press again* when it trembles. | *Clique* ou appuie sur {t}, puis *recommence* quand elle tremble. |
-| 115 | *Tap* the screen, then *tap again* when it trembles. | *Touche* l'écran, puis *recommence* quand elle tremble. |
-| 116 | *Press* A, then *press again* when it trembles. | *Appuie* sur A, puis *recommence* quand elle tremble. |
+| 88 | *Click* or press *{t}* just before it reaches you. | *Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne. |
+| 89 | *Tap* the screen just before it reaches you. | *Touche* l'écran juste avant qu'il t'atteigne. |
+| 90 | Press *A* just before it reaches you. | Appuie sur *A* juste avant qu'il t'atteigne. |
+| 91 | One blow, *one press*. | Un coup, *un appui*. |
+| 92 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
+| 93 | *Do not press.* | *N'appuie pas.* |
+| 94 | `o.en` | `o.fr` |
+| 95 | To unlock | À débloquer |
+| 96 | *Click* or press *{t}* as the blow lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 97 | *Tap* the screen as the blow lands. | *Touche* l'écran au moment du coup. |
+| 98 | Press *A* as the blow lands. | Appuie sur *A* au moment du coup. |
+| 99 | *Hold* the click or {t} until the blow is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 100 | *Hold* your finger on the screen until the blow is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 101 | *Hold* A until the blow is over. | *Maintiens* A jusqu'à la fin du coup. |
+| 102 | *Click* or press {t} to hold, then *press again* after the blow. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
+| 103 | *Tap* the screen to hold, then *tap again* after the blow. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
+| 104 | *Press* A to hold, then *press again* after the blow. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
+| 105 | *Hold* the click or {t}, then *let go* when it trembles. | *Maintiens* le clic ou {t}, puis *relâche* quand elle tremble. |
+| 106 | *Hold* your finger on the screen, then *let go* when it trembles. | *Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble. |
+| 107 | *Hold* A, then *let go* when it trembles. | *Maintiens* A, puis *relâche* quand elle tremble. |
+| 108 | *Click* or press {t}, then *press again* when it trembles. | *Clique* ou appuie sur {t}, puis *recommence* quand elle tremble. |
+| 109 | *Tap* the screen, then *tap again* when it trembles. | *Touche* l'écran, puis *recommence* quand elle tremble. |
+| 110 | *Press* A, then *press again* when it trembles. | *Appuie* sur A, puis *recommence* quand elle tremble. |
+| 111 | *Click* or press *{t}* when it opens. | *Clique* ou appuie sur *{t}* quand il s'ouvre. |
+| 112 | *Tap* the screen when it opens. | *Touche* l'écran quand il s'ouvre. |
+| 113 | Press *A* when it opens. | Appuie sur *A* quand il s'ouvre. |
+| 114 | *Click* or press *{t}*, fast, again and again. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
+| 115 | *Tap* the screen, fast, again and again. | *Touche* l'écran, vite et plusieurs fois. |
+| 116 | Press *A*, fast, again and again. | Appuie sur *A*, vite et plusieurs fois. |
 | 117 | Action | Action |
 | 118 | Pause | Pause |
 | 119 | Retry | Réessayer |
