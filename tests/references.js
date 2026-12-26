@@ -19,11 +19,13 @@ const fichier=(ch,sc,t)=>`${ch}/${sc}-${String(t).replace('.','_')}.webp`;
 
 /* ---------- jouer ---------- */
 /* dans la page : réduit l'image du film, ou celle du combat */
-const PHOTO=([L,H,q,id])=>{const f=document.getElementById('cineC'),c=id?(id.getContext?id:document.getElementById(id)):f&&f.offsetParent!==null&&f.width>1?f:document.getElementById('c');   /* jamais le fond du menu, qui s'efface en temps réel */
+const PHOTO=([L,H,q,bruits,id])=>{const f=document.getElementById('cineC'),c=id?(id.getContext?id:document.getElementById(id)):f&&f.offsetParent!==null&&f.width>1?f:document.getElementById('c');   /* jamais le fond du menu, qui s'efface en temps réel */
   const w=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get.call(c),t=document.createElement('canvas');t.width=L=L||w;t.height=H=H||c.height;const x=t.getContext('2d'),k=Math.max(L/w,H/c.height);x.imageSmoothingQuality='high';
-  CanvasRenderingContext2D.prototype.drawImage.call(x,c,(L-w*k)/2,(H-c.height*k)/2,w*k,c.height*k);return t.toDataURL('image/webp',q)};
-const T_=o=>'L' in o?[o.L,o.H,o.q]:[L,H,QUAL];   /* taille de la photo : celle des références, ou celle demandée (0 : la pleine définition) */
-const octets=u=>Buffer.from(u.split(',')[1],'base64');
+  CanvasRenderingContext2D.prototype.drawImage.call(x,c,(L-w*k)/2,(H-c.height*k)/2,w*k,c.height*k);
+  /* la même photo, reprise avec un grain d'un ou deux tons que personne ne voit : la compression ne tombe pas deux fois pareil, et c'est elle, pas le jeu, qui change d'un navigateur à l'autre */
+  const U=[t.toDataURL('image/webp',q)];if(bruits){const D=x.getImageData(0,0,L,H);let g=1;for(let n=0;n<bruits;n++){const E=x.createImageData(L,H);for(let i=0;i<E.data.length;i++){g=g*16807%2147483647;E.data[i]=D.data[i]+(i%4<3?g%5-2:0)}x.putImageData(E,0,0);U.push(t.toDataURL('image/webp',q))}}return bruits?U:U[0]};
+const BRUITS=5,T_=o=>'L' in o?[o.L,o.H,o.q,0]:[L,H,QUAL,BRUITS];   /* taille de la photo : celle des références, ou celle demandée (0 : la pleine définition) */
+const octets=u=>{if(!Array.isArray(u))return Buffer.from(u.split(',')[1],'base64');const b=octets(u[0]);b.bruits=u.slice(1).map(octets);return b};
 /* une scène du jeu livré : entrée, combat au repos ou fin d'une phase, intro, fin du chapitre */
 async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./horloge'),{copie,espion,FINS}=require('./squelette-page'),F=FINS[ch],out={};
   const cx=await b.newContext({viewport:{width:960,height:432},isMobile:true,hasTouch:true,locale:'fr-FR',deviceScaleFactor:o.dpr||1});
@@ -45,28 +47,30 @@ async function sorts(b,ch,defs,errs,o={}){const {chapitre}=require('../tools/tim
   const f=path.join(d,ch+'.html');fs.writeFileSync(f,chapitre(ch));const out={},file=defs.slice();for(const [sc] of defs)out[sc]={};
   await Promise.all(Array.from({length:3},async()=>{for(let x;x=file.shift();){const [sc,def]=x,cx=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:o.dpr||1});await cx.addInitScript('window.__graine='+espion+';{const f=Math.random;__graine();}');
     const pg=await cx.newPage();pg.on('pageerror',e=>errs.push(`${ch} ${sc} : ${e.message}`));await pg.goto('file://'+f);await pg.waitForFunction(()=>window.__M);await pg.evaluate(()=>{__sq.peindre=true});
-    const r=await pg.evaluate(([id,dk,T,L,H,q,P,js])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
+    const r=await pg.evaluate(([id,dk,T,L,H,q,br,P,js])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
       let tenu=false;A.neuf(s[1],dk);A.vie();A.lance(s);if(js)__dedans(js);const G={tap:[.1,-.02],tenir:[.3,.04],lacher:[.3,-.12],bond:[.45,-.13]};let t1=null;
       for(let i=0;i<60*30&&Object.keys(O).length<T.length;i++){A.vie();const C=A.coups(),t=A.t();if(t1==null&&C.length)t1=Math.min(...C.map(c=>c.s));
         let v=false;for(const h of C){const g=G[h.g];if(g&&!h.fini&&t>=h.s-g[0]&&t<(h.g==='tap'||h.g==='bond'?h.s:h.e)+g[1]){v=true;break}}if(v&&!tenu){A.bas();tenu=true}else if(!v&&tenu){A.haut();tenu=false}
-        __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,A.cv()])}}
+        __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,br,A.cv()])}}
       if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans]);
     if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t])out[sc][t]=octets(r[t]);else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`);
     await cx.close()}}));return out}
 
 /* ---------- comparer ---------- */
 /* dans la page : blocs qui bougent (moyenne et détail de chaque bloc), le plus gros groupe d'un seul tenant, et l'image de l'écart */
-const ECART=async([a,b,W,H,tol])=>{const lit=async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return[x.getImageData(0,0,W,H).data,c]};
+const ECART=async([a,b,W,H,tol,autres])=>{const lit=async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return[x.getImageData(0,0,W,H).data,c]};
   const [A,ca]=await lit(a),[B,cb]=await lit(b),nx=W>>3,ny=H>>3,D=new Float32Array(nx*ny);
   const st=(P,bx,by)=>{const m=[0,0,0];let v=0;for(let y=0;y<8;y++)for(let x=0;x<8;x++){const i=((by*8+y)*W+bx*8+x)*4;for(let k=0;k<3;k++)m[k]+=P[i+k]/64}for(let y=0;y<8;y++)for(let x=0;x<8;x++){const i=((by*8+y)*W+bx*8+x)*4;v+=Math.abs(P[i]+P[i+1]+P[i+2]-m[0]-m[1]-m[2])/192}return[...m,v]};
   for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=st(A,x,y),q=st(B,x,y);D[y*nx+x]=Math.max(...p.map((v,i)=>Math.abs(v-q[i])))}
+  /* un vrai changement se voit dans toutes les prises ; un effet de la compression, dans quelques-unes seulement */
+  for(const u of autres){const [C]=await lit(u);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const j=y*nx+x;if(D[j]<=tol)continue;const p=st(A,x,y),q=st(C,x,y);D[j]=Math.min(D[j],Math.max(...p.map((v,i)=>Math.abs(v-q[i]))))}}
   const vu=new Uint8Array(nx*ny);let gros=0,n=0,ou=null;for(let s=0;s<D.length;s++)if(D[s]>tol&&!vu[s]){const f=[s];vu[s]=1;let c=0,X0=99,X1=0,Y0=99,Y1=0;while(f.length){const i=f.pop(),x=i%nx,y=i/nx|0;c++;X0=Math.min(X0,x);X1=Math.max(X1,x);Y0=Math.min(Y0,y);Y1=Math.max(Y1,y);
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const u=x+dx,v=y+dy,j=v*nx+u;if(u>=0&&v>=0&&u<nx&&v<ny&&D[j]>tol&&!vu[j]){vu[j]=1;f.push(j)}}}n+=c;if(c>gros){gros=c;ou=[X0*8,Y0*8,(X1+1)*8,(Y1+1)*8]}}
   const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.drawImage(ca,0,0);x.drawImage(cb,W,0);x.drawImage(cb,0,H);x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,H,W,H);x.fillStyle='#ff3b3b';for(let i=0;i<D.length;i++)if(D[i]>tol){x.globalAlpha=Math.min(1,D[i]/60+.3);x.fillRect(i%nx*8,H+(i/nx|0)*8,8,8)}
   x.globalAlpha=1;x.strokeStyle='#ffd24a';if(ou)for(const [dx,dy] of [[0,0],[W,0],[0,H]])x.strokeRect(ou[0]+dx-1,ou[1]+dy-1,ou[2]-ou[0]+2,ou[3]-ou[1]+2);
   return{n,gros,ou,max:Math.max(...D),img:gros?c.toDataURL('image/webp',.85):null}};
 const url=b=>'data:image/webp;base64,'+b.toString('base64');
-async function compare(pg,a,b,tol=TOL){if(a.equals(b))return{n:0,gros:0,max:0};return pg.evaluate(ECART,[url(a),url(b),L,H,tol.bloc])}
+async function compare(pg,a,b,tol=TOL){if(a.equals(b))return{n:0,gros:0,max:0};return pg.evaluate(ECART,[url(a),url(b),L,H,tol.bloc,(b.bruits||[]).map(url)])}
 
 /* ---------- l'accord ---------- */
 const accord=s=>{const [date,mots,decision]=(s||'').split('|').map(x=>x.trim());if(!/^\d{4}-\d\d-\d\d$/.test(date)||!mots||!decision)throw new Error('accord attendu : "2026-12-26 | ses mots exacts | fichier de décision ou de planche"');

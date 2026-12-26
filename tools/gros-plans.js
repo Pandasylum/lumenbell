@@ -31,7 +31,7 @@ const FEUILLES=async([plein,suite,o])=>{const lit=async u=>{const i=new Image();
   {const w=o.LARGE/3,h=w*H/W,[c,x]=toile(o.LARGE,h*Math.ceil(S.length/3));S.forEach((i,j)=>x.drawImage(i,j%3*w,(j/3|0)*h,w-2,h-2));F.ralenti=rend(c)}
   return F};
 async function planche(b,f,T,errs){const cx=await b.newContext({viewport:{width:1280,height:800},deviceScaleFactor:2});await horloge(cx,60);const pg=await cx.newPage(),out={};pg.on('pageerror',e=>errs.push(e.message));
-  await pg.goto('file://'+path.resolve(f));await pg.waitForTimeout(1500);await avance(pg,200);let t=0;for(const i of T){await avance(pg,Math.max(1,Math.round((i-t)*1000)));out[i]=R.octets(await pg.evaluate(R.PHOTO,[0,0,.95,canvas]));t=i}await cx.close();return out}
+  await pg.goto('file://'+path.resolve(f));await pg.waitForTimeout(1500);await avance(pg,200);let t=0;for(const i of T){await avance(pg,Math.max(1,Math.round((i-t)*1000)));out[i]=R.octets(await pg.evaluate(R.PHOTO,[0,0,.95,0,canvas]));t=i}await cx.close();return out}
 (async()=>{const [quoi,nom0]=a;if(!quoi){console.log("voir l'en-tête de tools/gros-plans.js");process.exitCode=2;return}
   const page=/\.html$/.test(quoi),nom=page?path.basename(quoi,'.html'):nom0||'scene',J=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/references.json'),'utf8')),su=!page&&!va&&!phase&&!sort?(J[quoi]||{})[nom]:null;
   const def=su?{...su}:{phase,va:va||(phase&&T0?'repos':va),sort};if(!page&&!def.va&&!def.sort&&!def.phase)throw new Error('scène inconnue de tests/references.json : donner --phase, --va ou --sort, et --t');
