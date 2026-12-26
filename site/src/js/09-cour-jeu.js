@@ -24,12 +24,12 @@ const horloge=f=>{const h=LB.heure;LB.heure=()=>H/1000;try{return f()}finally{LB
 const esq=g=>g==='dodge'||g==='jump',libre=g=>g==='pierce'||g==='hammer',tenu=g=>g==='dessus'||g==='autour'||g==='release',but=()=>[MX,SOL-150];
 /* b : temps déjà passé dans la cour (la cape et le balancement ne sautent pas d'un tour à l'autre) */
 function neuf(g,dk,b){H+=5000;const c0=J&&b!=null?(z=>z<=b?z:J.c0)(chocJ(J,J.u)):-99;LB.diff.use(LB.diff.apply(dk));horloge(()=>{LB.parfait.init({scene:true,cible:but,fixe:()=>LB.motion.reduced(),stop:d=>{J.gel=Math.max(J.gel,d)}});LB.parfait.reset()});
-  J={c0,S:g==='feinte'?suite(b):null,jets:[],b:b==null?4:b,g,dk,T:TG[g],u:0,gel:0,pl:LB.hero.create(),held:false,pressT:-9,relT:-9,ev:{},res:g==='parfait'?[null,null,null]:null,app:[],k:0,cail:[],coups:[],f:TG[g].base||0,fq:0,fin:TG[g].len,touche:-9,casse:-9};J.M=corps(0)}
+  J={c0,S:g==='feinte'?suite(b):null,jets:[],b:b==null?4:b,g,dk,T:TG[g],u:0,gel:0,pl:LB.hero.create(),held:false,pressT:-9,relT:-9,ev:{},res:g==='parfait'?[null,null,null]:null,app:[],k:0,cail:[],coups:[],f:TG[g].base||0,fq:0,fin:TG[g].len,touche:-9,casse:-9,V:LB.marteler.arme({L:[]})};J.M=corps(0)}
 const dit=(n,t)=>{if(J.ev[n]==null)J.ev[n]=t==null?J.u:t};
 function appui(){if(J.held||J.g==='final')return;J.held=true;const u=J.u,p=J.pl;J.app.push([u,null]);
   /* une grosse botte arrive : tenir charge le saut, relâcher bondit (comme au Chapitre IV) */
   if(J.g==='jump'&&!J.combo&&u>J.T.hit+.4&&u<J.T.gros.hit&&!J.bond){if(p.s==='ready')J.chg={t:u};else p.deny=LB.HERO_T.deny;return}
-  if(J.g==='hammer'){if(!J.res&&u>=J.T.hit&&J.coups.length<J.T.n[J.dk]){J.coups.push(u);J.fq+=J.T.cran}return}
+  if(J.g==='hammer'){if(!J.res&&u>=J.T.hit)martele(u);else if(!J.res&&u>=J.T.hit-LB.marteler.BRAS.tot)J.tot=1;/* donné juste avant le contact : il compte comme le premier */return}
   if(tenu(J.g)){if(J.ev.casse!=null&&u-J.ev.casse<.6)return;const h=J.T.hit,rate=J.res==='rate'&&u<h+J.T.dur[J.dk]+.2;/* trop tard : le dôme éclate dès l'appui */if(rate){if(J.ev.casse==null){dit('casse');J.bleu=1}return}if(p.s==='hurt')return;
     if(p.s!=='ready'){p.deny=LB.HERO_T.deny;return}J.pressT=u;J.dome=1;return}
   LB.hero.press(p,esq(J.g)?'dodge':'block',u);const neuve=p.s==='act'&&p.t===0;J.pressT=neuve?u:J.pressT;if(neuve&&J.g==='pierce'&&J.res!=='ok')J.cail.push({t:u,ok:!J.res&&/* touché s'il arrive manteau ouvert */u+J.T.jet+J.T.vol>J.T.hit+.03&&u<=J.T.hit+J.T.dur[J.dk]});if(neuve&&J.g==='feinte')repond(u)}
@@ -40,6 +40,10 @@ function lache(){if(!J.held)return;J.held=false;const u=J.u;J.app[J.app.length-1
   else if(u<h+d-REGLE.fin)casse();else fini()}
 function casse(ambre){dit('casse');J.bleu=!ambre;J.res='rate';J.dome=0;J.mal=J.u+REGLE.casse;J.relT=J.u}
 function fini(){J.res='ok';dit('fin')}
+/* marteler : un appui repousse le souffle */
+function martele(u){if(J.coups.length<J.T.n[J.dk]){J.coups.push(u);J.fq+=J.T.cran}}
+/* l'image du bras de fer (LB.marteler.bras) : il revient cran par cran, le dernier juste avant que le bouclier cède au temps de la cour */
+function brasFer(u){const T=J.T,V=J.V,n=J.coups.length;if(J.res==='ok'){V.k+=(1-V.k)*.25;V.sp=null;V.fr=9;return}const rep=u-(n?J.coups[n-1]:T.hit),reste=(1-J.f+J.fq)/T.pousse;V.r=rep*LB.marteler.BRAS.brise/Math.max(.1,rep+reste);LB.marteler.bras(V,n,n/T.n[J.dk],V.r);J.x=front(u)}
 function blesse(){const x0=aieX(J.u);J.aie=[x0,x0<-6?x0-9:AIE.x];J.mal=null;J.touche=J.u;dit('touche');LB.hero.hurt(J.pl,99);J.dome=0;J.gel=Math.max(J.gel,.05)}
 function juge(i,h){const p=J.pl,u=J.u,ok=LB.hero.stops(p);if(esq(J.g)){J.res=ok?'ok':'rate';if(ok)LB.hero.stopped(p);else blesse();return}
   const pf=ok&&LB.hero.perfect(p,u);if(J.g==='parfait'){J.res[i]=ok?pf?'parfait':'ok':'rate'}else J.res=ok?'ok':'rate';
@@ -52,8 +56,8 @@ function pas(){H+=1000/60;if(J.gel>0){J.gel-=N;return}const u0=J.u,u=J.u+=N,T=J.
   if(J.g==='parfait'){T.hits.forEach((h,i)=>{if(u0<h&&u>=h)juge(i,h)});const h=T.hits[2]+T.tir;if(u0<h&&u>=h&&J.res.every(x=>x&&x!=='rate'))dit('tir');if(J.ev.tir!=null&&u0<J.ev.tir+.42&&u>=J.ev.tir+.42){dit('contre');J.gel=.07;horloge(()=>LB.parfait.contre(J.res.every(x=>x==='parfait')))}}
   else if(J.g==='feinte'){for(const s of J.S)if(!s.jug&&u>=s.h){s.jug=1;if(s.k!=='f'){juge(0,s.h);s.res=J.res}else if(!s.res)s.res='ok'}}
   else if(J.g==='pierce'){const k=J.cail.find(k=>k.ok);if(k&&!J.res&&u>=k.t+T.jet+T.vol){J.res='ok';dit('perce');J.gel=.05;LB.hero.stopped(p)}if(!k&&!J.res&&u>T.hit+T.dur[J.dk])J.res='rate'}
-  else if(J.g==='hammer'){if(!J.res&&u>=T.hit){const d=Math.min(J.fq,T.cran*N/.09);J.fq-=d;J.f=Math.max(0,J.f+T.pousse*N-d);
-      if(J.coups.length>=T.n[J.dk]&&J.fq<=1e-6){J.res='ok';dit('renvoi');J.fin=u+T.retour+T.apres;LB.hero.stopped(p)}else if(J.f>=1)casse()}
+  else if(J.g==='hammer'){if(!J.res&&u>=T.hit){if(J.tot){J.tot=0;martele(u)}const d=Math.min(J.fq,T.cran*N/.09);J.fq-=d;J.f=Math.max(0,J.f+T.pousse*N-d);
+      if(J.coups.length>=T.n[J.dk]&&J.fq<=1e-6){J.res='ok';dit('renvoi');J.fin=u+T.retour+T.apres;LB.hero.stopped(p)}else if(J.f>=1){J.xb=recul(u);casse()}}if(u>=T.hit&&J.ev.casse==null)brasFer(u);
     if(J.res==='rate'&&J.touche>0&&!J.combo)J.fin=J.touche+T.apres;if(J.ev.renvoi!=null&&J.ev.contre==null&&u>=J.ev.renvoi+T.retour){dit('contre');J.gel=.02}}
   else if(!tenu(J.g)){if(u0<T.hit&&u>=T.hit)juge(0,T.hit);
     if(J.g==='jump'){if(J.chg&&u-J.chg.t>LB.HERO_T.release.fatigue[J.dk]){J.lache={t:u,c:J.chg.t};J.chg=null}
@@ -157,16 +161,11 @@ function rond(c){if(J.g!=='jump')return;const G=J.T.gros,u=J.u,t1=G.hit-G.vol,E=
 function elan(c,dos){const o=J.bond||J.chg||J.lache;if(!o||J.g!=='jump')return;const u=J.u,t0=J.chg===o?o.t:o.c,tr=J.chg===o?1e9:o.t,q=u-tr,D=J.T.gros.charge,p=cl((Math.min(u,tr)-t0)/D);if(q>.7)return;const w=2.600*(1-(1-p)*(1-p)),fl=q>0?1-ez((q-.25)/.45):1,bo=J.bond===o;
   for(let i=0;i<44;i++){const z=cl((p-.5*i/44)/.5);if(z<=0)continue;const a=i*2.399+w,sn=Math.sin(a);if((sn<0)!==!!dos)continue;const e=1-(1-z)*(1-z),R=26+38*((i*.7548)%1),h=(8+58*((i*.5698)%1))*e,k=Math.max(0,q),X=HX+Math.cos(a)*R*(.6+.4*e)*(1+1.200*k),Y=Math.min(SOL+4+sn*R*.22,SOL+4+sn*R*.22-h-(bo?110*k:0)+430*k*k);(i%3?brin:feuille)(c,X,Y,a*1.500+u*(1-p)*4+k*9+Math.sin(u*3+i)*.15,.42+.3*((i*.377)%1),Math.min(1,z*3)*fl,i)}
   if(!dos&&q>0&&bo&&q<.8){LB.contre.poudre(c,HX,SOL+5,q,0,1.350,3);LB.contre.poudre(c,HX,SOL+3,q-.03,0,.8,6)}}
-/* un vrai saut : il fléchit, pousse, replie les jambes, les redescend, amortit. t depuis l'appui, D en l'air, H hauteur, g = 1 pour le grand */
-const amorti=t=>ez(t/.055)*(1-ez((t-.07)/.3)),haut=(t,D)=>Math.sin(Math.PI*Math.pow(cl((t-.03)/(D-.03)),.85));
-function bondit(c,t,D,H,g,deny){const a=t/D,pli=g?1-ez(t/.07):Math.sin(Math.PI*cl(t/.09)),jet=ez(t/.08)*(1-ez((a-.16)/.2)),rep=ez((a-.14)/.2)*(1-ez((a-.66)/.24)),des=ez((a-.62)/.2)*(1-ez((a-1)/.08)),am=t>D?amorti(t-D):0,A0=g?1:.8;
-  return V(c,'idle',{dy:-H*(t<D?haut(t,D):0),dx:(g?16:5)*Math.sin(Math.PI*cl(a))*(g?1:1),lanternCol:deny,apres:A=>{const m=(n,v)=>{A[n]=(A[n]||0)+v};A.deux=0;
-    m('iy',-.14*pli+.05*jet-.03*rep+.02*des-(g?.2:.15)*am);m('ix',.03*am);m('q',.07*jet+.09*rep*A0-.03*des+(g?.17:.11)*am);m('tete',-.08*jet+.07*rep+.1*des+.1*am);
-    m('lr',19*rep*A0);m('lv',27*rep*A0);m('pr',-9*jet-11*rep+2*des-6*am);m('pv',-7*jet+5*rep+4*des+6*am);m('an',.75*jet+.85*rep-.15*des);m('av',.7*jet+.1*rep-.3*des);
-    m('mx',-4*jet+19*rep+17*des+8*am);m('my',8*jet-26*rep-30*des-4*am);A.mf=lp(A.mf,.1,cl(rep+des));A.talon=[-5*rep-3*des,-9*rep-5*des];m('til',.05*rep-.04*des+.05*am);
-    A.cape=lp(A.cape,.3,cl(jet+rep));A.capeUp=lp(A.capeUp||0,.5,cl(des+.35*rep));A.vent=1.100;m('lampe',-.2*jet+.28*des-.2*am)}})}
-/* il charge : tout le corps se ramasse, les deux mains au bâton, il tremble un peu quand c'est prêt */
-const ramasse=t=>A=>{const k=ez(t/.26),P=ez(t/J.T.gros.charge),m=(n,v)=>{A[n]=lp(A[n]||0,v,k)};m('iy',.85-.025*P+.004*Math.sin(t*44)*P);m('ix',1.030);m('q',.11+.03*P);m('tete',-.07);m('deux',1);m('pr',-9);m('pv',7);m('an',.22*P);m('cape',.12);m('vent',1.100);A.til=(A.til||0)+.05*k};
+const amorti=t=>ez(t/.055)*(1-ez((t-.07)/.3));
+/* le saut est LB.saut (20-saut.js), le même que dans les chapitres et le tutoriel : g = 1 pour le grand (appui tenu puis relâché) */
+function bondit(c,t,D,H,g,deny){const s=g?LB.saut(t,D,H,{elan:.1,plie:1}):LB.saut(t,D,H,{elan:.14});return V(c,'idle',{lanternCol:deny,saut:s||undefined})}
+/* il charge : LB.saut.ramasse, comme au Chapitre IV */
+const ramasse=t=>LB.saut.ramasse(ez(t/.25));
 /* ---- percer : le caillou. Il part de sa main, monte un peu, et frappe la pièce cousue ; manteau fermé, il rebondit ---- */
 const PIECE=()=>{const M=J.M,a=M.y;return[MX-Math.cos(a)*24-6,SOL-150]};
 function caillou(c,x,y,r,a){c.save();c.translate(x,y);c.rotate(a);const p=[[-1,-.2],[-.55,-.85],[.3,-.95],[1,-.3],[.85,.5],[.1,.95],[-.8,.6]].map(q=>[q[0]*r,q[1]*r]);poly(c,p,'#54445a');poly(c,[p[0],p[1],p[2],[.1*r,-.1*r],[-.5*r,.15*r]],'#f0dccb');poly(c,[p[2],p[3],p[4],[.1*r,-.1*r]],'#a98f94');c.restore()}
@@ -194,11 +193,11 @@ function cailloux(c){const T=J.T,u=J.u;for(const k of J.cail){const t0=k.t+T.jet
     else if(t<.3)for(let i=0;i<6;i++){const a=Math.PI+(i-2.5)*.4;c.fillStyle='rgba(188,170,190,'+.6*(1-t/.3)+')';c.beginPath();c.arc(P[0]+Math.cos(a)*70*t,P[1]+Math.sin(a)*60*t,2.400*(1-t/.3)+.5,0,TAU);c.fill()}}
   /* le manteau s'ouvre : quelques brins s'échappent */
   const o=u-T.hit;if(o>0&&o<.7){const P=PIECE();for(let i=0;i<12;i++){const a=Math.PI+(i-5.500)*.24,v=40+80*((i*.618)%1);brin(c,P[0]+Math.cos(a)*(16+v*o),P[1]+Math.sin(a)*(16+v*o)+150*o*o,a+o*6,.48,1-ez((o-.3)/.4),i)}}}
-/* ---- marteler : un souffle étroit qui pousse droit sur lui ; chaque appui envoie un croissant de lumière qui le fait reculer d'un cran ---- */
-const YP=SOL-86,front=f=>lp(MX-104,GX+14,f);
+/* ---- marteler : un souffle étroit qui pousse droit sur lui et bute devant le bouclier (LB.marteler) ; chaque appui envoie un croissant de lumière qui le repousse d'un coup, il revient cran par cran ---- */
+const YP=SOL-86,front=u=>lp(HX+138+recul(u),MX-84,J.V.k);
 function poussee(c,dos){const T=J.T,u=J.u,h=T.hit,E=J.ev;if(u<h-.3||dos&&E.casse==null)return;/* bouclier brisé : le souffle le traverse, le gros passe derrière lui, la paille devant */const casse=E.casse!=null?u-E.casse:-1,ren=E.renvoi!=null?u-E.renvoi:-1,part=casse>=0?1-ez((casse-.45)/.35):ren>=0?1-ez((ren-T.retour+.05)/.05):1;if(part<=0&&ren<0)return;
-  const A=[MX-34,SOL-118],e=cl((u-h+.3)/.3),f0=front(J.f),x=casse>=0?lp(f0,HX-260,ez(casse/.32)):ren>=0?lp(f0,MX-40,1-Math.pow(1-cl(ren/T.retour),1.500)):lp(A[0],f0,e*(.6+.4*e)),q=bat(u),L=A[0]-x;
-  if(part>0&&L>6){c.save();c.globalAlpha*=part;const W=v=>lp(13,30-3*q,Math.pow(v,.7)),bas=casse>=0?ez(casse/.12)*30:0,Yc=v=>lp(A[1],YP,v)+bas*Math.sin(Math.PI*Math.min(1,v*1.25)*.62)+3*Math.sin(v*7+u*9)*v,bord=(s,k)=>{const P=[];for(let i=0;i<=14;i++){const v=i/14;P.push([lp(A[0],x,v),Yc(v)+s*W(v)*k*(1+.13*Math.sin(v*17+u*31+s))])}return P};
+  const A=[MX-34,SOL-118],e=cl((u-h+.3)/.3),V=J.V,f0=J.x==null?front(u):J.x,x=casse>=0?lp(f0,HX-260,ez(casse/.32)):ren>=0?lp(f0,MX-40,1-Math.pow(1-cl(ren/T.retour),1.500)):lp(A[0],f0,e*(.6+.4*e)),q=bat(u),L=A[0]-x;
+  if(part>0&&L>6){c.save();c.globalAlpha*=part;const onde=v=>casse>=0||ren>=0?1:(1+.2*(1-V.k)*v)*(1+(V.sp==null?0:.5*Math.exp(-Math.pow((v-V.sp)/.2,2)))),W=v=>lp(13,30-3*q,Math.pow(v,.7))*onde(v),bas=casse>=0?ez(casse/.12)*30:0,Yc=v=>lp(A[1],YP,v)+bas*Math.sin(Math.PI*Math.min(1,v*1.25)*.62)+3*Math.sin(v*7+u*9)*v,bord=(s,k)=>{const P=[];for(let i=0;i<=14;i++){const v=i/14;P.push([lp(A[0],x,v),Yc(v)+s*W(v)*k*(1+.13*Math.sin(v*17+u*31+s))])}return P};
     const corps=(k,col)=>{const a=bord(-1,k),b=bord(1,k).reverse();c.fillStyle=col;c.beginPath();c.moveTo(a[0][0],a[0][1]);for(const p of a.slice(1))c.lineTo(p[0],p[1]);c.quadraticCurveTo(x-13*k,Yc(1),b[0][0],b[0][1]);for(const p of b.slice(1))c.lineTo(p[0],p[1]);c.closePath();c.fill()};
     if(casse<0||dos){corps(1,'rgba(92,56,92,.62)');corps(.72,'rgba(150,98,112,.6)');corps(.36,'rgba(216,176,140,.5)');
     for(let i=0;i<15;i++){const l=((i*.618)%1)*2-1,p=(u*2.6+i*.377)%1.300,P=[];for(let j=0;j<=8;j++){const v=p-.32*j/8;if(v<0||v>1)continue;P.push([lp(A[0],x,v),Yc(v)+l*W(v)*.95,(1.600+2.4*((i*.29)%1))*Math.sin(Math.PI*(j+.5)/9)])}if(P.length>2)FL.lame(c,P,1,i%3?'rgba(255,220,188,.72)':'rgba(120,74,104,.7)')}}
@@ -208,8 +207,9 @@ function poussee(c,dos){const T=J.T,u=J.u,h=T.hit,E=J.ev;if(u<h-.3||dos&&E.casse
     c.restore()}
   if(casse<0&&u>h-.02&&(ren<0||ren<T.retour)){/* la lumière tient le front : un croissant pâle, plus vif à chaque appui */const X=ren>=0?x-10:x-12,k=ez((u-h)/.08),m=ren>=0?cl(ren/T.retour):0,g=.8*lp(1,.5,m),Y=YP+(ren>=0?lp(0,-26,m)+5*Math.sin(m*13)*m:0);c.save();c.globalAlpha*=k*(.62+.38*q)*(1-.4*m)*(1-.35*Math.max(0,J.f-.6)*(1+Math.sin(u*37)));FX.virgule(c,X-34*g,Y,(38+5*q)*g,(46+9*q)*g,-1.150,1.150,(9+5*q)*g,'#6fc6f2');FX.virgule(c,X-34*g,Y,(38+5*q)*g,(42+8*q)*g,-1,1,(4.500+3*q)*g,'#f4fcff');c.restore();
     if(u-h<.18){const z=1-(u-h)/.18;FX.etoile(c,x-4,YP,44*z,8,.35,'#d8c0a0',.4)}
+    /* chaque choc du souffle */if(ren<0&&V.fr<.16&&u-h>.2)FX.etoile(c,x-2,YP,34*(1-V.fr/.16),8,.35,'#f0dcc0',.42);
     /* le croissant de chaque appui court de la garde au front */
-    for(const b of J.coups){const d=(u-b)/.13;if(d<0||d>1.700)continue;const xx=lp(GX+4,X,cl(d));if(d<1){c.save();c.globalAlpha*=.9;FX.virgule(c,xx-22,YP,22,22,-1.100,1.100,6,'#bfe8fd');FX.virgule(c,xx-22,YP,22,19.500,-.9,.9,2.600,'#ffffff');c.restore()}else{const z=1-(d-1)/.7;FX.etoile(c,X+6,YP,21*z,7,b*3,'#dff5ff',.42)}}}}
+    for(const b of J.coups){const d=(u-b)/.13;if(d<0||d>1.700)continue;const xx=lp(HX+recul(u)+128,X,cl(d));if(d<1){c.save();c.globalAlpha*=.9;FX.virgule(c,xx-22,YP,22,22,-1.100,1.100,6,'#bfe8fd');FX.virgule(c,xx-22,YP,22,19.500,-.9,.9,2.600,'#ffffff');c.restore()}else{const z=1-(d-1)/.7;FX.etoile(c,X+6,YP,21*z,7,b*3,'#dff5ff',.42)}}}}
 /* le renvoi arrive à bout de souffle (Kevin, 24 déc. 2026 : « plus faible ») : un petit pouf de poussière, quelques brins, rien d'autre */
 function pouf(c,d){const x=MX-26,y=YP-26;if(d<0||d>1)return;if(d<.12)FX.etoile(c,x,y,17*(1-d/.12),7,.3,'#dff5ff',.42);if(d<.6)for(let i=0;i<8;i++){const a=i*2.399,e=eo(d/.6),v=(i*.618)%1;c.fillStyle='rgba('+(i%2?'214,190,160':'168,136,140')+','+.5*(1-ez(d/.6))+')';c.beginPath();c.arc(x+Math.cos(a)*(8+20*v)*e,y+Math.sin(a)*(6+15*v)*e-10*e,(4+5*v)*(.5+.7*e),0,TAU);c.fill()}
   for(let i=0;i<9;i++){const a=Math.PI+(i-4)*.42,v=34+46*((i*.7548)%1);brin(c,x+Math.cos(a)*v*d,Math.min(SOL+5,y+Math.sin(a)*v*d+190*d*d),a+d*5,.45,1-ez((d-.65)/.3),i)}}
@@ -299,9 +299,9 @@ function heros(c){const u=J.u,p=J.pl,E=J.ev,md=u-J.touche;
   if(J.dome){return V(c,'hold',{apres:encaisse(u)})}
   if(E.tir!=null&&u-E.tir<1.250){const r=u-E.tir;return V(c,'cast',{k:1,anim:LB.contre.corpsTir(r,.24,.5)})}
   const deny=p.deny>0?LB.watcherLanternCol({deny:1}):p.s==='recover'?LB.WATCHER_T.lantern.recover:undefined;
-  if(J.g==='jump'){const G=J.T.gros;if(J.bond&&u-J.bond.t<J.bond.D+.42)return bondit(c,u-J.bond.t,J.bond.D,G.saut[1],1,deny);if(J.chg)return V(c,'idle',{lanternCol:deny,apres:ramasse(u-J.chg.t)});
+  if(J.g==='jump'){const G=J.T.gros;if(J.bond&&u-J.bond.t<J.bond.D+.42)return bondit(c,u-J.bond.t,J.bond.D,G.saut[1],1,deny);if(J.chg)return V(c,'idle',{lanternCol:deny,saut:ramasse(u-J.chg.t)});
     const a=u-J.pressT;if(J.pressT>0&&a>=0&&a<J.T.saut[0]+.42)return bondit(c,a,J.T.saut[0],J.T.saut[1],0,deny);
-    if(J.lache&&u-J.lache.t<.3){const v=ez((u-J.lache.t)/.3);return V(c,'idle',{lanternCol:deny,apres:A=>{const B=Object.assign({},A);ramasse(J.lache.t-J.lache.c)(B);for(const n of['iy','ix','q','tete','deux','pr','pv','an'])A[n]=lp(B[n]||0,A[n]||0,v)}})}
+    if(J.lache&&u-J.lache.t<.3){return V(c,'idle',{lanternCol:deny,saut:LB.saut.ramasse(ez((J.lache.t-J.lache.c)/.25)*(1-ez((u-J.lache.t)/.3)))})}
     /* le ballon rentre en roulant : appuyé sur son bâton, il lève juste le pied et le regarde passer */const t=u-J.T.hit-J.T.ret[0];if(J.res==='ok'&&t>0){const x=(J.pB||REPOS)[0]-HX,k=ez((x+84)/36)*(1-ez((x-14)/34)),v=ez(t/.25)*(1-ez((x-60)/90));return V(c,'idle',{lanternCol:deny,anim:{lr:25*k+1.500*k*Math.sin(u*17),pr:-17*k,an:.75*k,q:.03*v+.05*k,iy:1+.03*k,tete:.15*v+.06*k,deux:0,mx:22*k,my:-24*k+2*k*Math.sin(u*17+1),mf:lp(.45,.05,k)}})}return V(c,'idle',{lanternCol:deny})}
   if(J.g==='pierce'){const m=mainC(u),w=m.r<.8;NOVICE.main=m.en?(c,H,d)=>caillou(c,H[0]+d[0]*5+1,H[1]+d[1]*5-2-m.s,RC/.9,m.s*.09+(m.r<.16?m.r*9:.4)):null;
     const o=V(c,'idle',{lanternCol:deny,anim:Object.assign({deux:0,mx:m.x-25,my:m.y-2,mf:m.f},w?{q:m.q,tete:m.t,cape:.35*ez(m.r/.1)*(1-ez((m.r-.3)/.4))}:{})});NOVICE.main=null;return o}
@@ -310,22 +310,11 @@ function heros(c){const u=J.u,p=J.pl,E=J.ev,md=u-J.touche;
   if(J.pressT>0){const t=u-J.pressT,D=LB.hero.dur('block').act;const stop=garde();if(t>=0&&t<stop)return V(c,'block',{k:cl(t/.07)})}
   return V(c,'idle',{lanternCol:deny})}
 /* marteler : battement de chaque appui, recul de ses pieds, fin de l'effort */
-const bat=u=>{let q=0;for(const b of J.coups)if(u>=b)q=Math.max(q,ez((u-b)/.035)*(1-ez((u-b-.05)/.14)));return q},fini4=()=>J.ev.casse!=null?J.ev.casse:J.ev.renvoi!=null?J.ev.renvoi+.35:1e9,
- recul=u=>{const a=ez((u-J.T.hit)/.12)*(1-ez((u-fini4())/.5));return a*(-36*Math.max(0,J.f-.2)+8*bat(u)+(J.res?0:.8*Math.sin(u*43)))};
-/* ses jambes (Kevin, 24 déc. 2026 : « ses jambes restent fixes ») : bottes plantées, qui traînent quand le souffle le repousse ; à chaque appui, l'une après l'autre, elles regagnent du terrain.
-   J.bot : place de chaque botte au sol (n = arrière, f = avant), pas en cours, poussière */
-const BOT={n:-12,f:9,pas:.17,jeu:[-4,8],leve:8,perd:13};
-function bottes(){const u=J.u;if(J.g!=='hammer'||u<J.T.hit-.35||u>fini4()+.3)return;const X=recul(u),B=J.bot||(J.bot={n:X+BOT.n,f:X+BOT.f,st:null,k:0,tr:0,po:[],c:0});
-  const part=(w,av)=>{B.st={w,t0:u,de:B[w],av};B.c++};
-  if(J.coups.length>B.k){B.k=J.coups.length;part(B.k%2?'n':'f',6)}
-  for(const w of['n','f']){const but=X+BOT[w];if(B.st&&B.st.w===w){const v=(u-B.st.t0)/BOT.pas;B[w]=lp(B.st.de,but+B.st.av,ez(v));if(v>=1){B.po.push([u,w==='n'?-20:14,B[w],.42]);B.st=null}}
-    else{const d=B[w]-but,q=Math.max(BOT.jeu[0],Math.min(BOT.jeu[1],d));if(q<d){B.tr+=d-q;if(B.tr%4<d-q)B.po.push([u,w==='n'?-20:14,B[w],.24])}B[w]=but+q}}
-  /* trop repoussé : un pas de rattrapage en arrière */
-  if(!B.st&&B.tr>BOT.perd){B.tr=0;part(B.c%2?'n':'f',-3)}}
-/* le corps qui pousse : bassin bas, dos droit dans l'effort, talon arrière qui décolle ; q = poids de la pose */
-const pousse=(u,k)=>A=>{const B=J.bot,q=bat(u),P=cl((J.f-.25)/.65),X=recul(u),t=Math.sin(u*41)*P,L=w=>B&&B.st&&B.st.w===w?BOT.leve*Math.sin(Math.PI*cl((u-B.st.t0)/BOT.pas)):0,m=(n,v)=>{A[n]=lp(A[n]||0,v,k)};
-  m('iy',.885-.035*P+.05*q+.006*t);m('ix',1.02);m('q',.075+.05*P+.1*q+.006*Math.sin(u*37)*P);m('tete',.06+.07*P-.1*q+.012*t);m('deux',1);if(B){m('pr',(B.n-X)/.9);m('pv',(B.f-X)/.9);m('lr',L('n'));m('lv',L('f'));m('an',L('n')>.5?.3:.16+.3*q);m('av',L('f')>.5?-.3:-.1*P*(1-q))}
-  m('cape',.38+.18*P);m('capeUp',.04);m('vent',1.15)};
+/* le geste est LB.marteler (shared/js/39-marteler.js), le même qu'au Chapitre VI */
+const bat=u=>LB.marteler.bat(J.coups,u),fini4=()=>J.ev.casse!=null?J.ev.casse:J.ev.renvoi!=null?J.ev.renvoi+.35:1e9,
+ recul=u=>LB.marteler.recul(J.coups,u,LB.marteler.force(J.V),ez((u-J.T.hit)/.12)*(1-ez((u-fini4())/.5)),!!J.res);
+function bottes(){const u=J.u;if(J.g!=='hammer'||u<J.T.hit-.35||u>fini4()+.3)return;J.bot=J.bot||LB.marteler.pieds();LB.marteler.bottes(J.bot,u,recul(u),J.coups)}
+const pousse=(u,k)=>LB.marteler.corps(J.bot,u,k,J.coups,LB.marteler.force(J.V),recul(u));
 /* sous le dôme : il encaisse, genoux souples, une botte puis l'autre se recale */
 const encaisse=u=>A=>{const g=J.g,t=u-J.pressT,h=J.T.hit,d=J.T.dur?J.T.dur[J.dk]:0,k=ez(t/.16),P=ez((u-h+.1)/.2)*(1-ez((u-h-d+.05)/.25)),c=Math.max(0,u-h)/.46,i=Math.floor(c),v=(c-i)/.42,l=P>.05&&v<1?Math.sin(Math.PI*v):0,n=i%2===0,vague=Math.sin(u*(g==='autour'?9:6.5)),m=(x,y)=>{A[x]=lp(A[x]||0,y,k)};
   m('iy',.915-.04*P+.022*vague*P+.004*Math.sin(u*39)*P);m('q',.02+(g==='autour'?.045:.06)*P*(g==='autour'?vague:.6+.4*vague));A.tete=(A.tete||0)+(.05*P+.02*vague*P)*k;
@@ -350,9 +339,9 @@ function peint(c){horloge(()=>{LB.contre.novice(true,{terre:TERRE});const u=J.u,
   if(!der&&!Bd.orb){tir();if(Bd.p[0]>HX+60||g==='jump'&&Bd.z<0)nue()}if(Bd.orb)tir();if(g==='jump')rase(c);
   sac(c);if(g==='hammer')poussee(c,1);if(J.bot)for(const [t,x,w,f] of J.bot.po)if(u-t<.8)LB.contre.poudre(c,HX+w+x*.9,SOL+4,u-t,f<.3?1:0,f,Math.round(t*60)%9);if(g==='jump')elan(c,true);poussePas(c);COMBO.dos(c,J);const L=heros(c);
   const da=J.dome?LB.domeAlpha(u-J.pressT):J.relT>0&&J.ev.casse==null&&u-J.relT<.2?1-ez((u-J.relT)/.18):0;if(da>0)LB.drawDome(c,HX,SOL,{r:R,a:da,t:u,warn:J.dome&&J.warn});
-  if(J.ev.casse!=null){const q=(u-J.ev.casse)/LB.DOME_CRUSH;if(q<1)LB.domeCrush(c,HX+(g==='hammer'?46:0),SOL,g==='hammer'?84:R,q,{ca:-.7,bleu:J.bleu})}
+  if(J.ev.casse!=null){const q=(u-J.ev.casse)/LB.DOME_CRUSH;if(q<1){if(g==='hammer')LB.marteler.bouclier(c,HX+J.xb,SOL,u,{casse:u-J.ev.casse});else LB.domeCrush(c,HX,SOL,R,q,{ca:-.7,bleu:J.bleu})}}
   if(!tenu(g)&&!esq(g)&&!libre(g)&&J.pressT>0){const t=u-J.pressT;if(t>=0&&t<garde())LB.drawBlock(c,HX,SOL,t,LB.hero.dur('block').act)}
-  if(g==='hammer'&&J.ev.casse==null&&u>J.T.hit-.25){const f=J.ev.renvoi!=null?J.ev.renvoi+.12:1e9;if(u<f+.25){const dx=recul(u);LB.drawBlock(c,HX+dx-6,SOL,u<f?u-J.T.hit+.25:9+u-f,u<f?1e3:9)}}
+  if(g==='hammer'&&J.ev.casse==null&&u>J.T.hit-.25){const f=J.ev.renvoi!=null?J.ev.renvoi+.12:1e9;if(u<f+.25){c.save();c.globalAlpha*=1-ez((u-f)/.25);LB.marteler.bouclier(c,HX+recul(u),SOL,u,{u:u-J.T.hit+.25,rep:J.res||u<J.T.hit?null:J.V.r});c.restore()}}
   if(Bd.orb){enr(false);if(Bd.z>=0)nue()}else if(!der&&Bd.p[0]<=HX+60&&!(g==='jump'&&Bd.z<0))nue();if(g==='jump'){atterrit(c);elan(c,false);rond(c)}if(g==='pierce')cailloux(c);if(g==='hammer')poussee(c);
   if(g==='dessus')bourrasque(c,false);if(g==='release'){ronde(c,false);vortex(c)}
   if(J.ev.tir!=null){petitSort(c,u-J.ev.tir)}

@@ -13,7 +13,7 @@ function etat(t){const eff=t>5&&t<5.6?1.3*Math.sin(t*70)*S1(t,5,.4):0,X=P.x(t)+e
 const Zc=pis([[0,2.25],[.5,2.25],[2.95,2.05],[4.2,1.95],[5.05,1.2],[5.5,1.27],[5.74,1.16,'d'],[6.7,1],[8.4,1],[8.75,1.05,'a'],[9.6,1]]),X_=pis([[0,646],[2.95,642],[4.2,636],[5.05,470],[5.5,486],[6.9,468],[9.5,480]]),Y_=pis([[0,356],[.5,350],[2.95,140],[4.2,142],[5.05,262],[9.5,270]]);
 /* sillage de la lame : le croissant entre deux instants */
 function sillage(c,t,a,b){if(t<a||t>b+.12)return;for(let k=0;k<5;k++){const u=Math.max(a,t-.028*(k+1)),v=Math.max(a,t-.028*k),p=etat(u),q=etat(v),z=(s,l)=>[s.H[0]+Math.cos(s.A)*l,s.H[1]+Math.sin(s.A)*l],m=(p.A+q.A)/2,h=[(p.H[0]+q.H[0])/2,(p.H[1]+q.H[1])/2],l=l=>[h[0]+Math.cos(m)*l,h[1]+Math.sin(m)*l],A=z(p,236),B=z(q,236),C=z(q,184+k*9),D=z(p,184+(k+1)*9);if(Math.abs(q.A-p.A)<.01)continue;c.fillStyle='rgba(206,238,246,'+.3*(1-k/5)*(1-k/5)+')';c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...l(236/Math.cos((q.A-p.A)/2)),...B);c.lineTo(...C);c.lineTo(...D);c.closePath();c.fill()}}
-const eclair=(c,x,y,r,a)=>{if(a<=0)return;c.save();c.globalAlpha*=a;c.fillStyle='#fffbe8';c.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.16:r*(i%4?.6:1),h=i*Math.PI/4;c.lineTo(x+Math.cos(h)*q,y+Math.sin(h)*q)}c.fill();c.restore()};
+const eclair=(c,x,y,r,a)=>{if(a>0)LB.matiere.etoile(c,x,y,r*a,8,.4,'#fffbe8')};
 return{
  heros(v,t){const o={id:1};
   if(t<E.marche)return{...v,pose:'walk',x:lerp(E.x,VX,t/E.marche),o:{}};const g=t>5.62&&t<6.5,r=es(S1(t,7.25,.45))*(1-es(S1(t,8.45,.3)));

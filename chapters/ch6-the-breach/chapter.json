@@ -4,6 +4,8 @@
   "dist": "build/out/chapters/ch6-the-breach/index.html",
   "zip": "build/out/the-breach-itch.zip",
   "sounds": {
+    "bloquer": {"fichier": "bloquer-c1", "groupe": "commun"},
+    "encaisser": {"fichier": "encaisser-c1", "groupe": "commun"},
     "ailes": "phase3",
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
@@ -150,6 +152,7 @@
     "tour-lumiere": "commun",
     "transformation": "phase3",
     "veilleur-blocage": "commun",
+    "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
     "vent-froid": "commun",

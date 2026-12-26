@@ -46,7 +46,7 @@ function drawCounter(){
   if(PHC.joue()){PHC.contre(false);return}   // le Phare (51-phare-contres.js) ; la marée passe derrière le Veilleur
   if(FDC.joue()){FDC.contre(false);return}   // la Sans-Fond (51-fond-contres.js)
   if(!S.cnt)return;const k=(gt-S.cnt.t)/S.cnt.dur;ctx.save();ctx.globalCompositeOperation='lighter';
-  {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare){const u=e/Z.flare;ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-u*u;LB.fx.lames(ctx,S.orbX,S.orbY,5,40+70*u,11,.3+u*.5,6.5*(1-u*.7),FLARE_T);LB.fx.foyer(ctx,S.orbX,S.orbY,17*(1-u*.5),e*4,FLARE_T);ctx.restore()}}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
+  {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare){const u=e/Z.flare;ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-u*u;LB.matiere.rais(ctx,S.orbX,S.orbY,5,40+70*u,11,.3+u*.5,6.5*(1-u*.7),FLARE_T);LB.fx.foyer(ctx,S.orbX,S.orbY,17*(1-u*.5),e*4,FLARE_T);ctx.restore()}}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
   if(S.cnt.k===1)ANFX.counter(k);   // one counter per spell of the Elder (36-ancien-sorts.js)
   ctx.restore();
 }
@@ -99,8 +99,7 @@ function draw(){
     else{const D=S.form===2?P4DA:P3DA;const P=PHC.joue();if(P&&!F_)PHC.fond();body(D.tour);if(D.ok()){if(P)PHC.sorts();D.fx();if(P&&!F_)PHC.contre(true);if(FDC.joue()&&!F_)FDC.contre(true)}}}   // cartes (entrée de phase, défaite), KO et combat : la même tour (43-p3-da-game.js, 46-p3-form2-da-game.js)
   if(ph===2){RONDE.passe(true);RV.perles(true)}   // ce qui tourne autour du Veilleur passe d'abord derrière lui
   if(F_&&F_.milieu)F_.milieu(ctx,RIP.u);if(F_&&F_.avant)F_.avant(ctx,RIP.u);
-  if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);RAGE.heros(drawHero);ctx.restore()}
-  else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'down',{},.3)}
+  ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);RAGE.heros(drawHero);ctx.restore();
   if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
   if(ph===1)CA.rim();
   if(S.post){const f=S.post;S.post=null;f()}

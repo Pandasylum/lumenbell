@@ -56,7 +56,7 @@ function sampleS0(keys,t,T){let i=1;while(i<keys.length-1&&keys[i][0]<=t)i++;con
 /* le Veilleur, tel que le joueur le mène (S.g3.act) ; pose, k, options du dessin commun, garde, dôme */
 function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,dome:0,flip:1},d=x=>gt-x;
   if(sg.walk)return ENT3.heros(t,v);
-  if(S.hp<=0){v.pose='down';return v}
+  if(S.hp<=0){v.pose='chute';return v}
   for(const b of sg.beats){if(b.k==='mirB')v.flip=lp(1,-1,ez(S01(t,b.t-.62,.16))*(1-ez(S01(t,b.t+.62,.16))));if(b.k==='souv'||b.k==='arrache')v.opt.glow=Math.max(v.opt.glow||0,lp(.25,1,ez(S01(t,b.t+.1,.5))*(1-ez(S01(t,b.t+.95,.45)))))}
   for(const a of G.act){const e=d(a.t0),r=a.rel==null?-1:d(a.rel);
     if(a.k==='block'){const f=LB.hero.dur('block').act,A=1-ez(S01(e,Math.max(.28,Math.min(f,.4)),.2));if(A>0){v.pose='block';v.k=S01(e,0,.08);v.blockT=e;v.blockA=A;v.opt.glow=lp(.25,1,Math.min(v.k,A))}}
@@ -70,7 +70,7 @@ function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,
     else if(k==='comete'||k==='const'){if(t>Tc&&t<Th+.1){v.pose='cast';v.k=1}}
     else{const g=/foudre|delie|fin|eclat/.test(k);up(g?.4:.2,g?.6:.2)}
     const q=P3T.tir[k];if(q!=null&&t>Tc-.2&&v.dome<=0&&!enAir&&!LB.motion.reduced())v.opt.anim=LB.contre.corpsTir(t-Tc+.2,.24+q*(Th-Tc),Th-Tc+.2)}
-  if(S.pl.deny>0)v.opt.lanternCol=LB.watcherLanternCol(S.pl);
+  if(S.pl.deny>0||S.pl.s==='recover')v.opt.lanternCol=LB.watcherLanternCol(S.pl);
   return v}
 const mir=p=>[2*VX-p[0]+6,p[1]];
 const ARMS={
@@ -102,7 +102,7 @@ const ARMS={
   retour(c,b,t,X){const T=b.t,P0=mir(ARC(0)),s=S01(t,T-.25,.5),al=1-S01(t,T+.3,.35);if(t<T-.8||al<=0)return;const u=S01(t,T-.8,.55),e=u*u*(1.6-.6*u);let x=lp(MB+24,P0[0],e),y=lp(HY+4,P0[1],e);if(t>T-.25){const E=mir(ARC(s));x=E[0];y=E[1]}const fn=()=>{c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);finCut(c,x+22,y-4,X.T,.95*ez(u*2)*al);c.restore()};crete(c,s,al,false,{h:16,ice:1,mir:1});if(s<.5)fn();X.front.push(()=>{crete(c,s,al,true,{h:18,ice:1,mir:1});if(s>=.5)fn()})},
   surgit(c,b,t,X){const T=b.t;X.books.push([B2[0],B2[1],98,ez(S01(t,T-.85,.4))*(1-ez(S01(t,T+(b.keep||1.1),.5)))]);X.front.push(()=>{NS3.eclabousse(c,B2[0],B2[1]-6,t-(T-.3),30,380,43);mors(c,t-T)})},
   croc(c,b,t){},
-  flanc(c,b,t,X){const T=b.t,p=ez(S01(t,b.from-P3T.appel.flanc,.5))*(1-S01(t,T-.03,.12)),fo=.55*Math.pow(Math.max(0,Math.min(t,T)-b.from),2),G=sPt(X.S,X.T,.55,.05);if(p>0){X.front.push(()=>{/* aspiration : feuillets, lettres et givre entrent vraiment dans la gueule du flanc */
+  flanc(c,b,t,X){const T=b.t,p=ez(S01(t,b.from-P3T.appel.flanc,.5))*(1-S01(t,T-.03,.12)),fo=.55*Math.pow(Math.max(0,Math.min(t,T)-b.from),2),G=sPt(X.S,X.T,.55,.05);if(t>b.from-.5&&t<T+.4){const kd=porteC4(b,t>=T);X.front.push(()=>happeFlanc(c,b,t,T,G,kd))}if(p>0){X.front.push(()=>{/* aspiration : feuillets, lettres et givre entrent vraiment dans la gueule du flanc */
         for(let i=0;i<150;i++){const r=rn(i*31+7),x0=-30+r()*460,y0=70+r()*380,u=(((X.T+fo)*(.6+.35*r())+r())%1),e=Math.pow(u,1.5),an=(1-e)*1.1*(i%2?1:-1),dx=(x0-G[0])*(1-e),dy=(y0-G[1])*(1-e),x=G[0]+dx*Math.cos(an*.35)-dy*Math.sin(an*.35),y=G[1]+dx*Math.sin(an*.35)+dy*Math.cos(an*.35),a=p*Math.sin(Math.min(1,u*5)*Math.PI/2),s=lp(1.15,.12,e);c.globalAlpha=a;if(i%3===0)glyph(c,x,y,7*s+1,u*6,FROST(.9),i);else if(i%3===1)leaf(c,x,y,u*9+i,s,PAPER[i%4],true);else rim(c,[[x,y],[x-dx*.12,y-dy*.12]],FROST(.6),1.6*s+.4);c.globalAlpha=1}})}
     X.front.push(()=>{const e=t-T;if(e>0&&e<.5){hitRing(c,G,e/.5,130,'214,236,250');NS3.eclabousse(c,G[0],G[1],e,20,300,53)}})},
   larme(c,b,t,X){VTX4.p3(c,b,t,X,{morceau,star8,pearl,sPt,eclabousse:NS3.eclabousse,m:'encre'})},
@@ -131,8 +131,12 @@ const ARMS={
   /* rages : tenues */
   chute(c,b,t,X){const f=b.from,T=b.t;if(t<f-.3||t>T+1)return;X.front.push(()=>{for(let i=0;i<26;i++){const t1=f+.05+i*(T-f-.15)/26,x=VX-130+((i*83)%270),R=136,dx=x-VX,yb=HY-Math.sqrt(Math.max(0,R*R-dx*dx)),d=t-(t1-.4),e=t-t1;if(d<0)continue;if(e<0)gros(c,x+(1-d/.4)*20,lp(-60,yb,Math.pow(d/.4,1.5)),i+d*5,i);else if(e<.8){const s=dx<0?-1:1;gros(c,x+s*150*e,yb-90*e+420*e*e,i+2+e*8*s,i,1-S01(e,.5,.3));if(e<.18)clash(c,e,[x,yb])}}})},
   /* la crête se défait au-dessus de lui : les feuillets s'abattent en nappe et glissent sur le dôme */
-  vague(c,b,t,X){const f=b.from,T=b.t;if(t<f-.3||t>T+.9)return;X.front.push(()=>{for(let i=0;i<110;i++){const h=q=>{const v=Math.sin(i*q)*43758.5;return v-Math.floor(v)},t1=f+.1+h(12.99)*(T-f),x=VX-150+h(78.23)*330,R=138,dx=x-VX-6,yb=Math.abs(dx)<R?HY-Math.sqrt(R*R-dx*dx):HY-4,d=t-(t1-.55),e=t-t1;if(d<0||e>.75)continue;c.save();if(e<0){const u=d/.55;c.globalAlpha=Math.min(1,u*4);leaf(c,x+(1-u)*120,lp(70,yb,u*u),i+u*5,1.7,PAPER[i%4],true)}else{const g=dx<0?-1:1;c.globalAlpha=1-S01(e,.35,.4);leaf(c,x+g*190*e,Math.min(HY+6,yb-40*e+420*e*e),i+5+e*7*g,1.6,PAPER[i%4],true)}c.restore()}})},presse(c,b,t,X){}
+  vague(c,b,t,X){const f=b.from,T=b.t;if(t<f-.3||t>T+.9)return;const kd=porteC4(b,t>=T);X.front.push(()=>{for(let i=0;i<110;i++){const h=q=>{const v=Math.sin(i*q)*43758.5;return v-Math.floor(v)},t1=f+.1+h(12.99)*(T-f),x=VX-150+h(78.23)*330,R=lp(30,138,kd),dx=x-VX-6,yb=Math.abs(dx)<R?HY-Math.sqrt(R*R-dx*dx)*lp(2.7,1,kd):HY-4,d=t-(t1-.55),e=t-t1;if(d<0||e>.75)continue;c.save();if(e<0){const u=d/.55;c.globalAlpha=Math.min(1,u*4);leaf(c,x+(1-u)*120,lp(70,yb,u*u),i+u*5,1.7,PAPER[i%4],true)}else{const g=dx<0?-1:1;c.globalAlpha=1-S01(e,.35,.4);leaf(c,x+g*190*e,Math.min(HY+6,yb-40*e+420*e*e),i+5+e*7*g,1.6,PAPER[i%4],true)}c.restore()}})},presse(c,b,t,X){}
 };
+/* le courant que le flanc avale : feuillets et filets de givre arrivent de derrière le Veilleur, passent par-dessus le dôme et finissent dans la plaie (LB.flot, pris à rebours). Sans dôme, ils le traversent */
+const FLH=LB.flot(VX+6,HY,LB.DOME_FX.r,[.34,.4,.36]),happeFlanc=(c,b,t,T,G,kd)=>{const S0=[G[0],G[1]],D=FLH.fin,at=(i,a,l,ep)=>FLH.chemin(S0,l,ep,D-a,kd),fin=T+.05;
+  for(let i=0;i<16;i++){const r=(n=>()=>FEU4.HZ(i,n++))(41),l=r(),ep=66,pe=.62+.3*r(),t0=b.from-.62+pe*r(),n=Math.floor((t-t0)/pe);for(const m of[n-1,n]){if(m<0)continue;const de=t0+m*pe;if(de>fin-.5)continue;const h=t-de,q=.3,P=[];for(let j=0;j<=14;j++){const a=h-q*(1-j/14);if(a<0||a>D)continue;const p=at(i,a,l,ep);P.push([p[0],p[1],(1.2+3.4*r())*Math.sin(Math.PI*j/14)*Math.min(1,(D-a)*4)])}if(P.length>3){c.globalAlpha=.75;FLH.lame(c,P,1.5,FROST(.5));FLH.lame(c,P,.7,FROST(.95));c.globalAlpha=1}}}
+  for(let i=0;i<64;i++){const r=(n=>()=>FEU4.HZ(i,n++))(51),l=r(),ep=88,de=b.from-.62+(T-b.from+.2)*(i+r())/64,a=(t-de)*(.9+.2*r());if(a<=0||a>=D)continue;const p=at(i,a,l,ep),s=(1.05+.75*r())*Math.min(1,a*8)*(.2+.8*Math.min(1,(D-a)*3));leaf(c,p[0],p[1],a*8+i,s,PAPER[i%4],true)}};
 /* le souvenir bu : e depuis le contact */
 function bu(c,im,x,y,s,al,e,X){const L=[X.wo.lx,X.wo.ly],p=S01(e,0,.85);if(e<.85)souvenir(c,im,x,y,s,Math.sin(X.T*.8)*.08*(1-p),al,X.T,{pull:p,to:L,gk:e>0?ez(p*1.8):0});
   if(e>.25&&e<1.35){const q=(e-.25)/1.1;star8g(c,L[0],L[1],(26+44*Math.sin(q*Math.PI))*(1-q*q),X.T,1-q*q);hitRing(c,L,(e-.75)/.55,100,'255,226,150');for(let i=0;i<12;i++){const u=cl((e-.7-i*.012)/.6);if(u<=0||u>=1)continue;const a=i*.524+u*1.4,r=16+74*eo(u);glyph(c,L[0]+Math.cos(a)*r,L[1]+Math.sin(a)*r*.9,5*(1-.4*u),a,i%3?'rgba(255,226,150,'+(1-u)+')':'rgba(255,251,234,'+(1-u)+')',i)}}}

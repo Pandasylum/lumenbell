@@ -15,7 +15,7 @@ const SND_FX={
   block:[['bloquer',.5],['veilleur-blocage',.3]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.43]],
   charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.57,1.5]],
   /* le vortex du tenir (phase III, planche c3-tenir-vortex) : son souffle quand il naît, puis la boule pleine se fend et crépite (le signal du relâcher, pour l'oreille) */
-  vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.38,1.7],['clochette',.45,1.5]],tapCue:[['etincelle',.48,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],defeat:[['veilleur-chute',.6]],
+  vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.38,1.7],['clochette',.45,1.5]],tapCue:[['etincelle',.48,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],
   /* les sorts : lancer, éclat, chute */
   launchBark:[['ecorce-lance',.4]],launchThorn:[['epine-lance',.35]],launchRose:[['rose-lance',.3]],launchVine:[['liane-fouet',.4]],vineWhip:[['liane-claque',.59]],
   barkBreak:[['ecorce-eclat',.45]],thornStick:[['epine-plante',.5]],roseBurst:[['rose-eclat',.45]],vineDrop:[['liane-sol',.4,1,.1]],rootsBreak:[['racines-brisees',.61]],
@@ -94,7 +94,7 @@ function foretSfx(){if(S.mode!=='play')return;const r=Math.max(S.foretT==null?-9
 function sfxStep(){idleSfx();foretSfx();
   if(S.ph===2)return sfxStep2();
   if(S.ph===3)return sfxStep3();
-  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,dead:false,ko:0,ar:[],ag:[],fl:[],is:[]});
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,roar:null,burn:null,ko:0,ar:[],ag:[],fl:[],is:[]});
   const m=S.mode;
   if(m==='intro'){introSfx(z);return}
   if(m!=='play'&&m!=='ko'&&m!=='dead')return;
@@ -129,7 +129,6 @@ function sfxStep(){idleSfx();foretSfx();
   {const r=S.ser&&S.ser.rage?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.th[0].st;z.rvB=r.rage===2&&!r.fin}
    if(z.rvT!=null&&gt>=z.rvT+RGT.veil.r2[0]){if(z.rvB)sfx('towerBell');z.rvB=false}
    if(z.rvT!=null&&gt>=z.rvT+RGT.veil.r1[0]+.6){z.rvT=null;sfx('veil')}}
-  if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko')koSfx(z)}
 /* résultat d'une menace (th.res fixé par la logique) */
 function resultSfx(th,z){const r=th.res,k=th.k;
@@ -183,7 +182,7 @@ function gcSfx(z){const q=CF3.quel(gt);if(!q||!GC3S[q[0]])return;if(z.gc!==q[0])
 const BIGCN={rage:1,ult:1};   /* contres de rage et ultime : il hurle */
 let ENT2L=null;
 function sfxStep2(){
-  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{},gs:{},q:[]});
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,ko:0,i:{},gs:{},q:[]});
   const m=S.mode,I=SP.p2.intro;
   if(m==='intro'){const ct=gt-S.cineT0;
     /* chaque pas pèse ; il voit les siens, rugit, plante son bâton à deux mains ; trois à-coups, les ronces se serrent, il rugit encore */
@@ -211,7 +210,6 @@ function sfxStep2(){
    if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}}
   ctrSfx2(z);gcSfx(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn])sfx('chefCry');else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
-  if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='ko')finSfx2(z)}
 /* fin de la phase II : les ronces, le cri, le bâton dans la souche, la chute, les pas, le dernier coup qui ne part pas, les genoux, le bâton au sol, les profondeurs (instants : SP.p2.fin) */
 const S4C=CHEF3.S4,FIN2_S=(F=>[[SP.p2.big.hit+.05,'chefCry'],...F.ronces.map(a=>[a,'rootsBreak']),[F.rug-.12,'chefRoar'],[F.plante,'staff'],[F.plante+.2,'chefEffort1'],[F.lache,'massTear'],[F.lache+.1,'chefHurt'],[F.sol,'staff'],[F.sol+.03,'fall'],
@@ -264,7 +262,7 @@ function cerfSfx(z){if(S.part!==2||S.mode!=='play')return;const V=CERF3.vie();
   if(V.geste==='gratte'){while(z.cn<V.R.length&&gt>=V.t0+V.R[z.cn][0]){z.cn++;sfx('paw')}}
   else if(!z.cn&&gt>=V.t0+CERF_T.ebroue.at){z.cn=1;sfx('breath',V.geste==='ebroue'?1:.7)}}
 function sfxStep3(){
-  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,dead:false,ko:0,i:{}});
+  if(!LB.audio.ctx)return;const z=S.sx||(S.sx={pt:S.pressT,chg:-9,perf:0,cnt:null,cfx:null,roar:null,ko:0,i:{}});
   const m=S.mode,R=SP.p3a.reveil;
   if(m==='intro'){const ct=gt-S.cineT0;
     /* ses yeux se rouvrent, il tire son bâton, se relève, boite, trois coups de cloche fêlée, plante ; les mains de racines frappent le sol, la souche se hisse en trois efforts, rugit et abat ses poings */
@@ -292,7 +290,6 @@ function sfxStep3(){
   if(S.cfx&&S.cfx!==z.cfx){z.cfx=S.cfx;sfx('cGo')}
   ctrSfx(z);gcSfx(z);cerfSfx(z);
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER3[S.cnt.cn];if(k)sfx(k);sfx('bossHit');if(S.part===2&&S.cnt.ser&&S.cnt.ser.rage)sfx('feuilles')}   /* au contre du cerf, la harde se défait en feuilles */
-  if(m==='dead'&&!z.dead){z.dead=true;sfx('defeat')}
   if(m==='trans'){z.en=z.en||{};ENTSON(z,gt-S.transT,NAISL)}
   if(m==='ko'){const u=gt-S.koT;z.fd=z.fd||{};FIN3CUE.forEach(([a,k,v],j)=>{if(u>=a&&!z.fd[j]){z.fd[j]=1;if(u-a<.25)sfx(k,v)}})}}
 /* fin de phase : bouclier, explosion, chute des égarés, glas de la tour */

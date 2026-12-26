@@ -2,9 +2,9 @@
    La forêt frappe avec le Veilleur : son esprit prend un vrai objet du lieu et le leur rend. Égarés 2 : l'arbre du bord du chemin. Chef 1 : le feu sous les dalles. Souche 1 : son propre bois. Cerf 1 : le bras de la souche, en feu.
    Chef 2 : la branche maîtresse. Souche 2 : le bâton en levier sous ses racines. Cerf 2 : le muret du chemin (29-contres-muret.js).
    Une scène : E l'esprit, C les coups, zoom et sec la vue, fond (derrière le boss), corps (le boss sous le coup), dev (devant). u : secondes depuis le départ du contre. ---------- */
-{const EL=CF3.EL,ESP=LB.esprit,Z=LB.grands,{TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,brume,charge}=Z,PI=Math.PI,F=EL.feu,BO=['#1a130c','#3a2a1a','#6b5233','#b8955c'],EC=['#17110e','#33261c','#57442f','#8f7450'];
+{const EL=CF3.EL,ESP=LB.esprit,Z=LB.grands,{TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,charge}=Z,PI=Math.PI,F=EL.feu,BO=['#1a130c','#3a2a1a','#6b5233','#b8955c'],EC=['#17110e','#33261c','#57442f','#8f7450'];
 const pol=(c,P,col)=>{c.fillStyle=col;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
-const poudre=(c,x,y,u,k,sd)=>{if(u<=0||u>1.4)return;const q=u/1.4,l=300*k,h=200*k;brume(c,[x-l,y-h,x+l,y+70*k],g=>{for(let i=0;i<22;i++){const s=i%2?1:-1,v=HZ(i,sd+1),d=(10+200*v)*k*eo(q*1.6),R=(30+34*HZ(i,sd+2))*k*(.4+.8*eo(q*1.5))*(1.15-.55*v),a=.3*Math.min(1,u*9)*(1-sm(w(q,.12,1)))*(1-.4*v),X=x+s*d,Y=y-(6+(70-40*v)*HZ(i,sd+3))*k*eo(q*1.3),G=g.createRadialGradient(X-R*.2,Y-R*.3,R*.08,X,Y,R);G.addColorStop(0,'rgba(206,176,130,'+a+')');G.addColorStop(.55,'rgba(150,118,80,'+a*.8+')');G.addColorStop(1,'rgba(96,72,48,0)');g.fillStyle=G;g.fillRect(X-R,Y-R,2*R,2*R)}})};
+const poudre=(c,x,y,u,k,sd)=>{if(u<=0||u>1.4)return;LB.matiere.bouffee(c,'brune',x,y+4,u,230*k,95*k,sd,{dur:1.45,v:.56})};
 /* le corps ploie et prend le feu sur lui */
 const plie=(E,C,P,o)=>(c,fn,u)=>{const v=ESP.vie(E,u),e=cl(sec(u,C,1));let pl=0,x=0;C.forEach((h,n)=>{const d=u-h;if(d<0)return;pl-=P[n]*Math.min(1,d/.04)*Math.exp(-d*3.4);x+=70*P[n]*Math.exp(-d*7)*Math.sin(d*80)});if(o&&o.tire)pl+=o.tire(u);EL.corps(c,g=>{g.save();g.transform(1,0,pl,1,-pl*(o&&o.sol||480)+x,o&&o.y?o.y(u):0);fn(g);g.restore()},{sombre:.3*v,nuit:'12,8,10',bord:[6,-2,'#ffcf7a',Math.max(.8*v,e)],z:[230,-200,1100,900]})};
 const secs=(C,f)=>u=>Math.min(30,C.reduce((a,h,i)=>a+(u>=h?f[i]*Math.exp(-(u-h)*7):0),0));

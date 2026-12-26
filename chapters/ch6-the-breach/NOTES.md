@@ -15,3 +15,6 @@
 - 26 déc. 2026 : tours lointaines reprises (docs/decisions/2026-12-26-tours-lointaines.md).
 - 26 déc. 2026 : poussière = `LB.voiles`, mer de nuages = `LB.vol.houle` (communs).
 - 26 déc. 2026, raccords (docs/decisions/2026-12-26-raccords-c5-c6-bis.md) : trois figures de l'arc = `cleMuette6`, fers = `crochet6`, `anneauMur6` (communs) ; `muet` ne reste que pour la frise du parapet ; `nu` sur une cassure = trou sans stries.
+- 26 déc. 2026, marteler lisible (docs/decisions/2026-12-26-marteler-lisible.md) : terrain, crans, bouclier et poussée viennent de `LB.marteler` (`bras`, `bouclier`, `force`) ; un jet reçoit `V.sp` (l'onde) et `buteV` (où il s'arrête) ; raté, `deferle` le fait passer.
+- 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : `p.chute` = heure où le dôme cède, la boule touche `LB.TENIR_T.boule` après ; `p.serre` 0 à 1, la ronde se referme sans dôme ; `p.sans` = touché sans dôme, pas de boule.
+- 26 déc. 2026, tenirs, second lot (docs/decisions/2026-12-26-tenirs-14-sorts.md) : `C6.DOM.serre` (0 à 1, `serreDome` dans 20-combat.js, lu par `serreD`) referme sur lui l'étole, les bras et l'anneau.

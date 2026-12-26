@@ -41,7 +41,7 @@ const lache3=()=>S.g3.act.forEach(a=>{if(a.rel==null)a.rel=gt});
 function juger3(){const G=S.g3,sg=G.sg,t=temps3(),p=S.pl,n=sg.beats.find(b=>!b.res||b.res==='tient');if(n&&GEST[n.k]==='tenir')leveC4(G,P3T.saut);else if(n&&GEST[n.k]==='relache'&&n===cible3()&&leveC4(G,P3T.saut,'charge'))absorbe3(n);
   for(const b of sg.beats){if(b.res==='ok'||b.res==='rate')continue;const g=GEST[b.k];
     if(b.res==='tient'){if(lacheC4(b,G.t0+b.t-CASSE.fin)){if(briseC4(b))rate3(b)}else if(t>=b.t)arrete3(b,false,true);if(S.mode!=='play')return;continue}
-    if(g==='tenir'&&b.from!=null){if(t<b.from+(b.k==='feuillet'?0:CASSE.grace))break;if(tenuC4())b.res='tient';else rate3(b);if(S.mode!=='play')return;continue}
+    if(g==='tenir'&&b.from!=null){if(b.k!=='feuillet'&&t<b.from+CASSE.grace)serreC4(b,t,b.from+CASSE.grace);if(t<b.from+(b.k==='feuillet'?0:CASSE.grace))break;if(tenuC4())b.res='tient';else rate3(b);if(S.mode!=='play')return;continue}
     if(t<b.t){if(g!=='relache'||b.tot||b.h0!=null)break;if(b.k!=='larme'){perduC4(b,VTX4.TV[b.k],G.t0+b.t);break}
       if(t<b.t-VTX4.TV.encre.ferme+VTX4.EN.passe)break;passeC4(G.t0+b.t);rate3(b);if(S.mode!=='play')return;continue}   /* l'encre passe sur lui : sans dôme au contact, il est touché tout de suite */
     if(g==='libre'){b.res='ok';continue}

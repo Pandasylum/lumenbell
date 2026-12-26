@@ -9,7 +9,8 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,J={n:0,ids:new Set(),court:9,
     if(o.fou){if(i%5===0){Z.appuie();Z.relache()}}
     else if(ten){if(ten.res||ten.k!=='tenir'&&gt-at>.09||ten.k==='tenir'&&ten.rel&&t>=ten.t-.12){Z.relache();ten=null}}
     else if(o.joue&&F.p&&F.p.id!=='repos'&&!F.k){const g=F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert));
-      if(g){if(!vus.has(g)){vus.add(g);J.n++;if(o.rate&&J.n%o.rate===0)rates.add(g)}
+      if(g){if(!vus.has(g)){vus.add(g);J.n++;/* il se fait toucher au moins une fois dans chaque partie : sinon, selon le tirage des sorts, il gagne pour de bon un succès « sans être touché » */const q=S.part||0;J.recu=J.recu||{};if(J.recu[q]==null)J.recu[q]=S.hits;
+        if(o.rate&&(J.n%o.rate===0||S.hits===J.recu[q]&&g.k!=='ouv'))rates.add(g)}
         if(!rates.has(g)){if(g.k==='mart'){if(t>=g.from&&gt-mp>.2){mp=gt;Z.appuie();Z.relache()}}
           else if(S.pl.s==='ready'&&((g.k==='tap'||g.k==='saut')&&g.t-t<.1||g.k==='tenir'&&g.a-t<.1||g.k==='ouv'&&t>g.from+.25)){if(g.k!=='ouv'){J.court=Math.min(J.court,gt-der);der=gt}Z.appuie();ten=g;at=gt}}}}
     await window.__avance(1000/30)}

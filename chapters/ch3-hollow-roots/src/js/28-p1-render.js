@@ -297,7 +297,7 @@ const enFin=p=>S.ph===p&&(S.mode==='ko'||S.mode==='card'&&!!S.cleared);
 function heroPose(t){const p=S.pl;
   if(ENT1.on())return ENT1.hero(t-S.cineT0);if(D2.ENT2.on())return D2.ENT2.hero(t-S.cineT0);if(D3.ENT3.on())return D3.ENT3.hero(t-S.cineT0);
   if(FILM&&FILM.hero){const h=FILM.hero(t);if(h)return h}
-  if(S.mode==='dead')return{pose:'down',o:{k:1}};
+  if(S.mode==='dead')return{pose:'chute',o:{k:1}};
   if(S.ph===3&&D3.GES.heros){const h=D3.GES.heros(t);if(h&&!(t-S.hurtT>=0&&t-S.hurtT<.45))return h}
   if(S.ph===3){   /* phase III : le contre lève la lanterne 1,8 s ; ensuite il regarde le boss tomber (planche c3-boss-p3) */
     const h=D3.finHero(t);if(h)return h;   /* mort du cerf : sa pose vient de la scène */
@@ -337,6 +337,7 @@ function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)retu
 function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
   /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
   const Cr=S.crush;if(Cr)LB.domeCrush(X,HXF,HYF,DOMER,(t-Cr.t0)/LB.DOME_CRUSH,{seed:(Cr.t0*10|0)+5,bleu:Cr.bleu});
+  if(F&&F.dome===1&&!S.held){const q=1-(t-F.t0)/TENIR.reste;if(q>0&&q<=1)LB.drawDome(X,HXF,HYF,{a:q,t})}   /* tenu jusqu'au bout : le dôme s'efface avec ce qui passe encore dessus */
   if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;
     if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.save();X.globalAlpha*=(1-u)*a;LB.fx.virgule(X,HXF,HYF,r,r,Math.PI-.02,TAU+.02,8*(1-u)+1.5,OND_A[0]);LB.fx.virgule(X,HXF,HYF,r,r,Math.PI+.3,TAU-.2,3.4*(1-u)+.6,OND_A[1]);X.restore()}
     X.restore()}
@@ -344,7 +345,7 @@ function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.
   }
 function drawHero(t){if(LB.prep.actif())return[HXF+60,HYF-200];   /* préparation : sa cape garde son élan */
   const p=heroPose(t);X.save();X.translate(HXF+(p.dx||0),HYF);X.scale(HS,HS);let r=null;
-  const o=S.mode==='play'&&S.pl&&S.pl.deny>0?Object.assign({},p.o,{lanternCol:LB.watcherLanternCol(S.pl)}):p.o;   /* appui refusé : même retour qu'aux chapitres I et II */
+  const o=S.mode==='play'&&S.pl&&(S.pl.deny>0||S.pl.s==='recover')?Object.assign({},p.o,{lanternCol:LB.watcherLanternCol(S.pl)}):p.o;   /* appui refusé : même retour qu'aux chapitres I et II */
   try{r=LB.drawWatcher(X,0,0,p.pose,t,o)}catch(e){r=null}
   if(p.shield)LB.drawBlock(X,0,0,p.shield[0],p.shield[1]);X.restore();
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(X,HXF,HYF,S.pl);   /* barre de récupération sous les pieds, repère d'aide commun (comme au C2) */

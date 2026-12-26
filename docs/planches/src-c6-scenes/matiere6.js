@@ -4,12 +4,10 @@
 K6.R.poudre=['#0d0916','#241b36','#443859','#6f6085','#a08fb4','#d2c3dd','#f6edf8'];
 const M6=(()=>{const {T,TAU,cl,lp,rn,poly,brise,ligne}=K6,PI=Math.PI,HY=452,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)},S01=(t,a,d)=>cl((t-a)/d);
 const jour=()=>.52;
-/* la poussière : des voiles sans bord, cuits une fois par ton, qui se recouvrent et se déchirent en s'étalant. Ni boule, ni reflet, ni contour (Kevin, 26 déc. 2026) */
-const nuage=LB.voiles((v,a)=>T('poudre',v,a),K6.cale).nuage;
-function grains(c,P,v,a){c.fillStyle=T('poudre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
-function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.6),R=l*.24+h*.15,n=Math.round((o.n?o.n+6:22)*Math.max(1,Math.min(2.6,R/17))),B=[],G=[],v=(o.v==null?jour(x):o.v),vx=o.vx||0;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+3),w=H2(i,seed+5),s=(a+w-1),q=cl(u*1.25-b*.16);if(q<=0)continue;const m=1-s*s,r=Math.min(R,15+R*.18)*(.3+.95*b*b)*Math.sin(PI*Math.min(1,.2+q*.8))*(.55+.45*m);if(r<1)continue;
-    B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r])}
-  B.sort((p,q)=>p[1]-q[1]);nuage(c,B,v,Math.min(1,(1-u)*2.2));for(let i=0;i<(o.g||24);i++){const a=H2(i,seed+7),b=H2(i,seed+9),s=a*2-1,t=u*D;G.push([x+s*l*1.5*e+vx*1.3*e,Math.min(y+4,y-h*2.3*(.35+b)*t*1.7+h*2.4*t*t*1.5),(1.2+2.6*b)*(1-u*.6),i+t*9])}grains(c,G,cl(v+.22),Math.min(1,(1-u)*2))}
+/* la poussière, les grains et la bouffée de tout le jeu (LB.matiere, shared/js/29-matiere.js), à la teinte du chapitre */
+const nuage=(c,B,v,a)=>LB.matiere.nuage(c,K6.R.poudre,B,v,a);
+const grains=(c,P,v,a)=>LB.matiere.grains(c,K6.R.poudre,P,v,a);
+const bouffee=(c,x,y,d,l,h,seed,o)=>{o=o||{};LB.matiere.bouffee(c,K6.R.poudre,x,y,d,l,h,seed,{dur:o.dur,vx:o.vx,v:o.v==null?jour(x):o.v,g:o.g||24})};
 const CD={nuage,grains,bouffee,jour},TN=T;
 const roc=(c,x,y,z,a,s,v)=>{c.save();c.translate(x,y);c.rotate(a);const L=[];for(let i=0;i<7;i++){const q=i*TAU/7+H2(i,s)*.5,r=z*(.78+.42*H2(i,s+2));L.push([Math.cos(q)*r*1.18,Math.sin(q)*r*.84])}poly(c,L.map(p=>[p[0]+z*.08,p[1]+z*.13]),TN('pierre',.02));poly(c,L,TN('pierre',v));poly(c,[L[3],L[4],L[5],L[6],[z*.35,-z*.2],[-z*.5,-z*.08]],TN('pierre',v+.34));if(v>0)brise(c,[L[3],L[4],L[5],L[6]],TN('pierre',.92),1.2);poly(c,[[-z*.3,z*.1],[z*.14,z*.04],[z*.02,z*.36]],TN('pierre',Math.max(0,v-.1)));c.restore()};
 const tombe=(c,T,L,t0,av)=>{for(const [d0,x,y,z,s] of L){const d=T-t0-d0;if(d<0)continue;const g=1500,D=Math.sqrt(2*(y+90)/g);let Y,a=(H2(s,4)-.5)*7,q;if(d<D){Y=-90+g*d*d/2;q=a*d}else{const e=d-D,v=170,u=Math.min(e,2*v/g);Y=y-z*.5-v*u+g*u*u/2;q=a*D+a*.25*Math.min(1,e*3)}if(d>=D){c.fillStyle='rgba(5,6,11,.5)';c.beginPath();c.ellipse(x+4,y+2,z*1.35,z*.24,0,0,TAU);c.fill()}else{/* la poussière qu'elle traîne */CD.grains(c,Array.from({length:9},(_,i)=>[x+(H2(i,s)-.5)*z*1.6,Y-14-i*17-20*H2(i,s+1),3.4*(1-i/10),i+T*6]),.86,.7)}roc(c,x,Math.min(Y,y-z*.5),z,q,s,.3);if(d>D)CD.bouffee(c,x,y+4,d-D,z*2.6,z*1.5,s+20,{dur:1.2,n:12})}};

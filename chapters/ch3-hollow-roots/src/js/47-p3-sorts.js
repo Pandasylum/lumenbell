@@ -29,9 +29,7 @@ function blossom(c,x,y,s,a){if(a<=0)return;const g=c.globalAlpha;c.globalAlpha=g
 function petals(c,T,a,b,from,wil){const r=rnd(77),F=BN.BM.list,on=F.length&&Math.abs(F[0].x-from[0])<340;for(let i=0;i<70;i++){const v=.9+r()*.5,ph=r(),h=r(),z=3.4+r()*2.6,u=(T*.45*v+ph)%1;if(u<a||u>b)continue;const o=on?F[i%F.length]:{x:from[0],y:from[1]},g=Math.min(1,(u-a)/.05)*(1-pg(u,Math.max(a,b-.08),b));
   petale(c,mix(o.x,-40,u)+Math.sin(T*2+i)*16*u,mix(o.y,GYW-90+h*80,Math.pow(u,.8))+Math.sin(T*3+i*1.7)*16*Math.min(1,u*4),z*(.3+.7*g),T*4*v+i,i,wil)}}
 /* éclats : deux faces, une prend la lumière */
-function shards(c,x,y,d,n,cols,v,seed,dir,spr_){if(d<0||d>.6)return;const r=rnd(seed),a0=dir==null?-Math.PI/2:dir,w=spr_==null?4:spr_;for(let i=0;i<n;i++){const a=a0+(r()-.5)*w,s=v*(.4+r()),px=x+Math.cos(a)*s*d,py=y+Math.sin(a)*s*d+420*d*d,z=(3+r()*6)*(1-d/.6),q=r()*6+d*9,cq=Math.cos(q),sq=Math.sin(q),col=cols[i%cols.length],P=(u,h)=>[px+(u*cq-h*sq)*z,py+(u*sq+h*cq)*z];
-  if(LI[col]!=null){leaf(c,px,py,z*1.3,q,col);continue}
-  fil(c,[P(-1.6,.1),P(-.5,-.42),P(1.7,-.12),P(.1,.42)],col);if(z>2.4)fil(c,[P(-1.6,.1),P(-.5,-.42),P(1.7,-.12),P(0,.02)],'rgba(246,232,190,.3)')}}
+function shards(c,x,y,d,n,cols,v,seed,dir,spr_){if(d<0||d>.8)return;LB.matiere.eclats(c,x,y,d,n,v*1.25,seed%90,{n:LB.matiere.rampe(cols),g:840,vie:.8,s:.62})}
 /* la terre qui se soulève au pied d'une racine : mottes, dalles qui basculent, poussière mate */
 function motte(c,x,y,k,w,seed){if(k<=0)return;const r=rnd(seed);for(let i=0;i<5;i++){const v=i/4-.5,X=x+v*w*(.7+.3*k),h=(7+r()*7)*k*(1-Math.abs(v)*.8),W2=(9+r()*7)*(.6+.4*k),F=spc([[X-W2,y+5],[X-W2*.5,y-h],[X+W2*.3,y-h*1.15],[X+W2,y+5]],3);forme(c,F,i%2?'#20201b':'#302c21',[[F.map(p=>[p[0]+W2*.3,p[1]-h*.55]),'#504532']],'#8f855f',.9)}}
 /* racine qui jaillit : trois brins qui se vrillent, sortis du même trou ; elle frémit à l'impact puis rentre sous terre */
@@ -47,7 +45,8 @@ function onde(c,x){const y=GYW+10,ph=x*.045;fil(c,spc([[x-78,y+7],[x-44,y-2],[x-
   for(let i=0;i<4;i++){const u=i/3,X=x+34+u*44,a=.5*(1-u)*(i%2?-1:1),k=1-u;c.save();c.translate(X,y+1-7*k);c.rotate(a);fil(c,[[-12,-2],[11,-3],[13,3],[-11,4]],'#40524e');fil(c,[[-12,-2],[11,-3],[11,-.6],[-10,.4]],'#677c76');c.restore()}
   const r=rnd(Math.floor(x/14));for(let i=0;i<6;i++){c.fillStyle=i%2?'#594b34':'#302c21';const X=x-40+r()*70,Y=y-20-r()*22;c.fillRect(X,Y,2+r()*3,2+r()*2)}}
 /* étau : deux troncs de racines tressées qui sortent de terre, se cambrent et se referment, doigts d'écorce au bout */
-function etau(c,u,sq,T){if(u<=0)return;for(const s of[-1,1]){const b=[VX+s*100,GYW+10],top=[VX+s*(34-3*sq),GYW-150-14*sq],m=[VX+s*(150-10*sq),GYW-120],n=Math.max(3,Math.round(24*u)+1),t=Math.sin(T*40)*2*sq,A=[];for(let i=0;i<n;i++)A.push(bzAt(b,m,top,i/24*Math.min(1,u*24/(n-1))));const g=i=>1-i/26;
+function etau(c,u,sq,T){if(u<=0)return;for(const s of[-1,1]){const f=Math.pow(Math.max(0,Math.min(1,(sq-1)/3)),2),k=Math.min(sq,1),w=(p,q)=>p+(q-p)*f,b=[VX+s*w(100,66),GYW+10],top=[VX+s*w(34-3*k,-22),GYW-w(150+14*k,74)],m=[VX+s*w(150-10*k,34),GYW-w(120,112)],   /* f : personne sous le dôme, elles se croisent sur lui */
+  n=Math.max(3,Math.round(24*u)+1),t=Math.sin(T*40)*2*sq,A=[];for(let i=0;i<n;i++)A.push(bzAt(b,m,top,i/24*Math.min(1,u*24/(n-1))));const g=i=>1-i/26;
   for(const [o,w,p,f] of[[1,9,EO,0],[-1,11,EC,2.1]])rub(c,A.map((q,i)=>[q[0]+t+o*s*7*Math.cos(i*.42+f)*g(i),q[1]+Math.sin(i*.42+f)*3]),[w+5,w+3,w,w*.7,2],p,{n:2,seed:60+o,li:.7,rim:1.1,warm:s>0?.3:0,sec:1});
   for(let i=4;i<n-1;i+=3){const q=A[i],k=Math.min(1,(n-1-i)/4);rub(c,sp([[q[0]+t,q[1]],[q[0]-s*9*k,q[1]+1],[q[0]-s*19*k,q[1]+9]],3),[4.5*k,3*k,.3],EC,{li:.8})}
   const V=A.map((q,i)=>[q[0]+t+Math.sin(i*.9)*4,q[1]]);BN.flux(c,V,.35+.6*sq,T,s>0?.3:0,1.8);motte(c,b[0],b[1]-2,Math.min(1,u*3),80,s+5)}}
@@ -82,7 +81,8 @@ function epine(c,q,an,z){c.save();c.translate(q[0],q[1]);c.rotate(an);c.scale(z,
 function ronce(c,Q,w,T,o){o=o||{};const n=Q.length;if(n<2)return;const P=n<5?sp(Q,3):Q,m=P.length,G=rub(c,P,[w,w*1.05,w*.95,w*.8,.6],o.p||RON,{n:1,seed:o.seed||3,li:.8,rim:1.3,warm:o.warm==null?.35:o.warm,sec:1});if(!G)return;
   for(let i=2,j=0;i<m-1;i+=o.pas||2,j++){const a=P[i-1],b=P[i+1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),sd=j%2?1:-1,z=Math.min(1,(m-1-i)/3)*w/6.4;if(z>.1){if(j%3===2&&!o.nu)leaf(c,P[i][0]+Math.cos(an+sd*1.2)*9*z,P[i][1]+Math.sin(an+sd*1.2)*9*z,7*z,an+sd*1.1,LEAFV[j%3]);else epine(c,P[i],an+sd*(1.95),.62*z)}}return G}
 /* la ronce du dôme : ses deux brins montent, se courbent et se cherchent ; la pointe tâtonne */
-function bramble(c,u,T,sq){if(u<=0)return;sq=sq||0;IVY.forEach((P,j)=>{const L=P.length-1,e=Math.max(1.2,L*u),n=Math.floor(e),f=1-.1*sq,at=i=>{const q=P[i];return i>=P.length*.45?[VX+(q[0]-VX)*f,GYW+(q[1]-GYW)*f]:[q[0],q[1]+Math.sin(i+j)*3]},Q=[];for(let i=0;i<=n;i++)Q.push(at(i));if(n<L)Q.push(m2(at(n),at(n+1),e-n));const k=Q.length;if(u<1&&k>3){const t=Q[k-1],a=Math.atan2(t[1]-Q[k-2][1],t[0]-Q[k-2][0])+(j?1:-1)*(.5+.4*Math.sin(T*9));Q.push([t[0]+Math.cos(a)*11,t[1]+Math.sin(a)*11])}
+/* sq : 0 à 1, elle serre le dôme ; 1 à 2, plus de dôme, elle se referme sur le Veilleur */
+function bramble(c,u,T,sq){if(u<=0)return;const sr=Math.max(0,(sq||0)-1);sq=Math.min(1,sq||0);IVY.forEach((P,j)=>{const L=P.length-1,e=Math.max(1.2,L*u),n=Math.floor(e),f=1-.1*sq-.56*sr,fy=1-.1*sq-.32*sr,at=i=>{const q=P[i];return i>=P.length*.45?[VX+(q[0]-VX)*f,GYW+(q[1]-GYW)*fy]:[q[0],q[1]+Math.sin(i+j)*3]},Q=[];for(let i=0;i<=n;i++)Q.push(at(i));if(n<L)Q.push(m2(at(n),at(n+1),e-n));const k=Q.length;if(u<1&&k>3){const t=Q[k-1],a=Math.atan2(t[1]-Q[k-2][1],t[0]-Q[k-2][0])+(j?1:-1)*(.5+.4*Math.sin(T*9));Q.push([t[0]+Math.cos(a)*11,t[1]+Math.sin(a)*11])}
   ronce(c,Q,5.4+1.6*sq,T,{seed:21+j});if(k>16)ronce(c,Q.slice(4).map((q,i)=>[q[0]+Math.sin(i*.8+j)*7,q[1]-3+Math.cos(i*.8)*4]),2.6+sq,T,{seed:31+j,p:TIGE,pas:3,warm:0})})}
 /* un rameau peint le long de P : ses brindilles et ses feuilles poussent derrière la pointe */
 function rameau(c,P,u,T,am){const n=P.length;if(n<3)return;const g=Math.min(1,n/8);

@@ -1,5 +1,5 @@
 /* ---------- tables du chapitre : toutes les durées (secondes) et toutes les places (unités, écran 960 × 540) ---------- */
-const TPS={debut:1.2,mort:1.3};   /* avant le premier coup ; de la défaite à sa carte */
+const TPS={debut:1.2,mort:LB.CHUTE_T.ecran};   /* avant le premier coup ; de la défaite à sa carte */
 const CHOC={touche:9,contre:12,rage:10,fin:18,baisse:40,parfait:14};   /* secousses de l'écran (unités), puis leur baisse par seconde */
 /* contres de rage et d'ultime (37-contres-rage.js) : secondes depuis le départ du contre ; le premier coup tombe à l'instant du jeu (P2T.contre, P3T : 1,5 s). fin : dans le temps ralenti du dernier coup (CF4.finU).
    ponton : le bout s'arrache, depuis le départ du contre de l'ultime ; il se brise en deux, depuis le coup qui le tue */

@@ -10,3 +10,5 @@ Validé par Kevin le 25 déc. 2026 (carte « Oui, tout le C5 »), sur `docs/plan
 - les temps n'ont pas changé.
 
 Outils : `S2.morceau`, `S2.poseM` (pièce découpée dans l'image même du décor), `GT.poing` (le poing fermé dessus) et l'état `{f, p}` de `S2.arriere` dans `src-c5-decors/d2.js` ; `etatDecor`, `restes`, `eclats2`, `volM` dans `src-c5-p2/jeu2.js`. Au codage : cuire l'état abîmé avant la rage, jamais pendant.
+
+Confirmé par Kevin le 26 déc. 2026, 17 h 06 UTC (« ui pour c5 », à la question : ce que le boss arrache doit-il rester cassé jusqu'à la fin du combat ?). Vérifié en images dans le jeu, combat gagné entier en Normal et en Difficile : balustrade, marches et volée du fond manquent de la rage à la dernière image de la scène de fin ; la verrière percée au premier contre finit brisée à l'ultime.

@@ -33,11 +33,11 @@ const BR=36,DOME=LB.DOME_FX.r+BR;
    grossie de tout ce qui tournait ; pleine, elle tremble : on relâche, elle repart dans la tête du chef. Planche docs/planches/audit-c3-tenirs.html. */
 const TB=(()=>{const A={},W3=(u,a,b)=>clp((u-a)/((b-a)||1),0,1),sm=k=>k*k*(3-2*k),C=()=>D3.CER,T0=()=>P2.boule.contact[0]-P2.boule.fly,ARR=.34,FE=.66,E={R:DOME+4,h:46};
 A.o=top=>{const b=P2.boule.contact[0],f0=T0()+ARR;return{key:'boule2',mat:'bark',N:70,seed:77,a:f0+.2,b,f0,fe:FE,fin:b-dgv().act-.12,src:i=>[top[0]+((i*.37)%1-.5)*30,top[1]+((i*.61)%1-.5)*30],M:12,W:13,nu:1,ar:'rgba(70,76,48,.4)',av:'rgba(168,172,120,.28)',fil:'rgba(226,226,180,.22)'}};
-A.st=(bt,g)=>{if(!bt)return null;const z=x=>x==null?null:x-g.st;return{b:P2.boule.contact[0],ch:z(bt.vx),res:bt.tot!=null?'tot':bt.res==='ok'?'ok':bt.res?'none':null,rt:bt.tot!=null?z(bt.tot):bt.res==='ok'?z(bt.okT):bt.res?z(bt.mT):null}};
+A.st=(bt,g)=>{if(!bt)return null;const z=x=>x==null?null:x-g.st;return{b:P2.boule.contact[0],hs:z(bt.hs),ch:z(bt.vx),res:bt.tot!=null?'tot':bt.res==='ok'?'ok':bt.res?'none':null,rt:bt.tot!=null?z(totC3(bt)):bt.res==='ok'?z(bt.okT):bt.res?z(bt.mT):null}};
 /* la boule de ronces : [x, y, z], angle fait, part rentrée au vortex (k) */
-A.balle=(o,st,u,top)=>{const c=C(),R=E.R*(1-.1*W3(u,o.f0+FE,o.b))*(1-.6*(st&&st.ch!=null?0:E3(W3(u,o.b-.18,o.b+.05)))),ang=x=>c.ENT+c.tour(x-o.f0,o.fe),ch=st&&st.ch!=null?st.ch:1e9;
+A.balle=(o,st,u,top)=>{const c=C(),R=E.R*(1-.1*W3(u,o.f0+FE,o.b))*(1-.6*c.ferme(st,u)),ang=x=>c.ENT+c.tour(x-o.f0,o.fe),ch=st&&st.ch!=null?st.ch:1e9;
   if(u<o.f0){const q=W3(u,T0(),o.f0),e=c.orb(c.ENT,R,E.h),p=bz2(top,[lerp(top[0],e[0],.5),Math.max(top[1],e[1])+10],e,q*(.5+.5*q));return{p:[p[0],p[1],0],a:c.ENT,k:0}}
-  if(u<=ch)return{p:c.orb(ang(u),R,E.h),a:ang(u),k:0};
+  if(u<=ch){const p=c.orb(ang(u),R,E.h),f=c.ferme(st,u);return{p:[lerp(p[0],VX+18,f),lerp(p[1],VY-78,f),lerp(p[2],.2,f)],a:ang(u),k:0}}
   const a0=ang(ch),d=(Math.PI*18-a0)%(Math.PI*2),tc=ch+.03+Math.max(.22,o.b-dgv().act-ch-.16)*d/(Math.PI*2),B=c.vb(o,u);if(u<tc){const v=(u-ch)/(tc-ch);return{p:c.orb(a0+d*v,R,E.h),a:a0+d*v,k:0,fin:a0+d}}
   const k=sm(W3(u,tc,tc+.14)),e=c.orb(0,R,E.h);return{p:[lerp(e[0],B.C[0],k),lerp(e[1],B.C[1],k),.01],a:a0+d,k,fin:a0+d}};
 /* la chaîne ne coupe jamais le dôme : elle file droit jusqu'au bord, puis l'épouse */
@@ -54,10 +54,12 @@ A.dessine=(g,t,top,dos)=>{const u=g.u,bt=g.list.find(x=>x.k==='ball');if(!bt)ret
     const n=Math.ceil((B.a-deb)/.16);if(n>2){let run=[];const pose=()=>{if(run.length>2)chain(X,run,dos?0:.5,u*6);run=[]};for(let j=0;j<=n;j++){const a=lerp(deb,B.a,j/n),q=c.orb(a,E.R-14*(1-j/n),E.h+4*(1-j/n));if((q[2]<0)===!!dos)run.push(q);else{if(run.length)run.push(q);pose()}}pose()}X.restore()}
   c.pour(st,()=>{const L=D3.LEC;L.dos=dos?1:0;c.anneau(X,u,o);L.dos=0});
   if((p[2]<0)!==!!dos)return;let r=BR*(B.k>0?.86+.14*c.vk(o,st,u):.86)*c.prof(p[2]*.6),rot=-u*9;
-  if(rate){const q=sm(clp(f/.24,0,1));p=[lerp(p[0],VX+18,q),lerp(p[1],VY-78,q)];if(f>.24){const w=f-.24;impactV(X,[VX+12,VY-74],w,[VE[3],'#c33',BK[2]],85);if(w>.5)return;p=[VX+18+110*w,VY-78-150*w+560*w*w];r*=1-W3(w,.3,.5)}}
+  if(rate){/* boule qui cède : elle retombe sur lui ; personne sous le dôme : elle y est déjà */const D=st.res==='tot'?TENIR.boule:0,q=D?sm(clp(f/D,0,1)):1;p=[lerp(p[0],VX+18,q),lerp(p[1],VY-78,q)];if(f>=D){const w=f-D;impactV(X,[VX+12,VY-74],w,[VE[3],'#c33',BK[2]],85);if(w>.5)return;p=[VX+18+110*w,VY-78-150*w+560*w*w];r*=1-W3(w,.3,.5)}}
   if(B.k>=1)rot=-6;
   ballDraw(p[0],p[1]+r,r,rot,t);if(B.k>0&&!rate){const v=c.vb(o,u);c.bord(X,p,r*.92,B.k,v.full?1:0,u)}};
 return A})();
+/* le même passage sans dôme : du bord droit au Veilleur le temps que le coup compte (TENIR.passe), puis à travers lui jusqu'au bord gauche */
+function droit(u){const [pa,pb]=P2.boule.pass[0],v=u-pa,q=v<TENIR.passe?v/TENIR.passe:1+(v-TENIR.passe)/(pb-pa-TENIR.passe),x=q<1?lerp(VX+DOME,VX+26,q):lerp(VX+26,VX-DOME,q-1);return[x,VY-34*Math.sin(Math.PI*q/2)]}
 function ballAt(u,top){
   /* la chaîne passe par-dessus le Veilleur (passage), puis le chef rappelle la boule vers le haut */
   const R=[VX+DOME,VY],Lf=[VX-DOME,VY],T=[top[0],top[1]],[pa,pb]=P2.boule.pass[0],C=P2.boule.contact[0],F=P2.boule.fly,tm=pa-.6;
@@ -282,8 +284,7 @@ const secousse=u=>CHOC.reduce((a,[c,f])=>a+bmp(u-c,.02,.3+.2*f)*7*f,0)+2.2*sm(w(
 /* les corps à terre sursautent sous les coups */
 const saut=(i,u)=>{let y=0;const E=RAM.EGT[i],d=Math.abs(E.d[0]-640)/900;for(const [c,f]of CHOC){if(f<.3)continue;const v=u-c-d*.5;if(c<6.2&&v>0&&v<.3)y+=Math.sin(v/.3*Math.PI)*9*f*(1-d*.6)}return y};
 const TER=['#5b4a33','#3b2f20','#7c6847'],ECO=['#c9a869','#8f6d3c','#5c4a30'];
-let PSP=null;function poudre(x,y,v,s,seed){if(v<=0||v>=1.5)return;if(!PSP){PSP=document.createElement('canvas');PSP.width=PSP.height=64;const c=PSP.getContext('2d'),g=c.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(140,150,116,.62)');g.addColorStop(.5,'rgba(112,126,98,.34)');g.addColorStop(1,'rgba(90,106,84,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}
-  X.save();for(let i=0;i<10;i++){const a=RN(seed+i*3),b=RN(seed+i*3+1),e=1-Math.pow(1-v/1.5,3),d=(i%2?1:-1)*(20+150*a)*s*e,h=(8+46*b)*s*e*(1-.5*a),R=(14+44*e*(.6+.6*b))*s;X.globalAlpha=.8*(1-v/1.5)*Math.min(1,v/.06);X.drawImage(PSP,x+d-R*1.3,y-h-R*.75,R*2.6,R*1.5)}X.restore()}
+function poudre(x,y,v,s,seed){LB.matiere.poussiere(X,x,y+3,v,(s||1)*140,(s||1)*56,(seed|0)%50,{dur:1.5,v:.55,g:14})}
 const xPas=i=>i%2?N0+2*L*(2-(i-1)/2):F0+2*L*(2-i/2);
 function sol(u){PAS.forEach((p,i)=>{const x=xPas(i),v=u-p;if(x>990)return;if(v>0&&v<.8)eclats(X,x-6,GY+2,v,9,TER,150,30+i,GY+7,620);poudre(x-6,GY+4,v*1.2,.5,i*31)});
   {const v=u-A.plante,x=640;if(v>0&&v<.9)for(let j=0;j<3;j++)eclats(X,x+(j-1)*46,GY+2,v,12,j===1?ECO:TER,230+j*20,60+j,GY+8,640);poudre(x,GY+5,v*.95,1.35,77);
@@ -364,9 +365,11 @@ function draw(t){
         if(d>=0&&d<.6&&th.res==='miss'){if(d<HITG){const p=hitGlide([SHQ[0]+16,SHQ[1]],d);acornQ(X,p[0],p[1],1.6,t*5+i,1)}missFx(X,[SHQ[0]+16,SHQ[1]],d,cols,70+i)}
         else if(d>=0&&d<.6){shieldHit(X,d);impactV(X,[SHQ[0]+16,SHQ[1]],d,cols,70+i);eclats(X,SHQ[0]+16,SHQ[1],d,18,['#3a2a16','#5a4126','#1f160d',VE[2]],260,80+i,VY+2)}}}
     if(TB.la(gr))TB.dessine(gr,t,CR.top,1);else if(gr&&gr.sp==='boule'){const u=gr.u;let B=ballAt(u,CR.top);
-      /* garde lâchée pendant le passage : la boule ne contourne plus le dôme, elle l'écrase sur le Veilleur */
-      const ms=S.th.find(x=>x.k==='pass'&&x.res==='miss'&&x.mT!=null&&t>=x.mT);
-      if(ms&&B.pass){const um=u-(t-ms.mT),B0=ballAt(um,CR.top),q=E3(clp((t-ms.mT)/.14,0,1)),tg=[VX+8,VY-30];B={p:[lerp(B0.p[0],tg[0],q),lerp(B0.p[1],tg[1],q)],r:BR*(1+.25*q),tether:1};if(t-ms.mT>.05)impactV(X,[VX+8,VY-70],t-ms.mT-.05,[VE[3],'#c33',BK[2]],85)}
+      /* sans dôme, la boule va droit sur le Veilleur, le touche à l'heure du coup et ressort de l'autre côté ; dôme brisé, elle lui tombe dessus et continue. k : ce que le dôme la porte encore */
+      const ps=S.th.find(x=>x.k==='pass'&&(!x.res||x.res==='miss')),rate=ps&&ps.res==='miss',h=rate?t-ps.mT-(ps.vu?TENIR.chute:0):-1,corps=[VX+26,VY-34];
+      if(rate&&ps.vu){const f=Math.pow(clp((t-ps.mT)/TENIR.chute,0,1),2)*(1-E3(h/.28));B.p=[lerp(B.p[0],corps[0],f),lerp(B.p[1],corps[1],f)]}
+      else if(ps&&B.pass){const k=!rate&&S.held?E3((t-S.pressT)/.13):0,p=droit(u);B.p=[lerp(p[0],B.p[0],k),lerp(p[1],B.p[1],k)]}
+      if(h>=0)impactV(X,[VX+8,VY-70],h,[VE[3],'#c33',BK[2]],85);
       B=orb(B,u);if(B.r>1){const sag=(1-B.tether)*90,m2=[(CR.top[0]+B.p[0])/2,Math.max(CR.top[1],B.p[1]-B.r)+sag-20],Q=[];for(let j=0;j<=16;j++)Q.push(bz2(CR.top,m2,[B.p[0],B.p[1]-B.r],j/16));chain(X,B.p[0]<VX+40&&TB.survol(CR.top,[B.p[0],B.p[1]-B.r])||Q,.3+.4*B.tether,u*6)}
       ballDraw(B.p[0],B.air?B.p[1]+B.r*.3:B.p[1],B.r,-B.p[0]/BR,t);}
     for(const a of AC)if(!a.der)a.fn()}

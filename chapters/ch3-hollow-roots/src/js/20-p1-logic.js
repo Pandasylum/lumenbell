@@ -62,9 +62,13 @@ function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th
 const briseC3=(ser,bleu)=>{S.crush={t0:gt,ser,bleu:bleu||!S.amb}};
 function cedeC3(th,d){th.choc=1;th.ser.fail=true;LB.parfait.fin();briseC3(th.ser);S.choc={t:gt+d,th}}
 /* trop tard : le sort l'a déjà touché, ou l'entoure depuis plus que la grâce ; rien ne se tient, l'appui lève un dôme qui éclate aussitôt */
-const manqueC3=h=>gt<h.ti&&(h.g==='pass'?h.res==='miss'&&!h.vu:h.pa&&h.res==='miss'?h.vx==null:!h.res&&h.vtx&&h.vx==null&&gt>h.hs+(h.pa?TENIR.passe:TENIR.grace));
+const margeC3=h=>h.pa?TENIR.passe:TENIR.grace;   /* le temps de lever le dôme : court sous un souffle qui passe sur lui (pa), plus long sous ce qui l'entoure */
+const manqueC3=h=>gt<h.ti&&(h.g==='pass'?h.res==='miss'&&!h.vu:h.vtx&&h.vx==null&&(h.res==='miss'||!h.res&&gt>h.hs+margeC3(h)));
 function tardC3(){if(S.ph<2||S.th.some(h=>!h.res&&h.g==='tap'&&h.ti>gt&&h.ti-gt<TENIR.tap))return false;const h=S.th.find(manqueC3);if(!h)return false;if(!h.tard){h.tard=gt;briseC3(h.ser,1)}return true}
-function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,th.tot!=null?TENIR.boule:TENIR.chute);S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
+const chuteC3=th=>th.chute||(th.tot!=null?TENIR.boule:TENIR.chute);   /* du dôme brisé au coup */
+const totC3=th=>th.tot+chuteC3(th)-TENIR.boule;   /* pour le dessin : début de la chute de la boule, pour qu'elle touche au coup */
+function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!=null&&th.tot==null){th.tot=gt;th.chute=TENIR.chute}   /* boule gardée sans jamais relâcher : le dôme cède, elle retombe sur lui (chute : en combien de temps), puis touche */
+  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,chuteC3(th));S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
@@ -141,6 +145,7 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
 /* Parfait et critique lisibles (commun : LB.parfait, shared/js/29-parfait.js) : sons, arrêt sur image et secousse du Chapitre III ; le point visé est celui de la gerbe du boss (DY3_T.gerbe). */
 const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:14};
 LB.impact.T.mat=['#3a2b19','#1e2116','#ffd27a'];   /* bois sombre et ambre */
+LB.matiere.sol.n='mousse';
 LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>LB.impact.stop(d),choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
   cible:()=>DY3_T.gerbe[S.ph===3?(S.part===2?4:3):S.ph||1],fixe:()=>!!(LB.motion&&LB.motion.reduced())});
 function damage(n){n=LB.bossDmg(S.bossHp,thrKeys(),n);LB.parfait.contre(n>=2);   /* 2 PV = critique */S.bossHp=Math.max(0,S.bossHp-n);   /* jamais sous le PV d'une rage */
@@ -159,7 +164,7 @@ function update(dt){
   S.shake=Math.max(0,S.shake-dt*40);S.flashHit=Math.max(0,S.flashHit-dt*2.2);
   S.rgE=Math.max(0,Math.min(1,S.rgE+((S.roar||(S.ser&&S.ser.rage)||S.cnt&&(S.cnt.cn==='fin'||S.cnt.cn==='ult'))?dt/.7:-dt/1.2)));
   if(S.mode==='ko'){if(gt-S.koT>(S.d.trial?LB.scene.chute():PHs().ko.end)&&!S.cleared)fin3();return}
-  if(S.mode==='dead'){if(gt-S.deadT>1.1&&!S.deadShown){S.deadShown=true;deathCard()}return}
+  if(S.mode==='dead'){if(gt-S.deadT>LB.CHUTE_T.ecran&&!S.deadShown){S.deadShown=true;deathCard()}return}
   S.runT+=dt;   /* temps de la run (tableau de l'Épreuve) : seulement le combat, pas les cartes ni les cinématiques */
   LB.hero.step(S.pl,dt,{gesture:'block'});if(S.choc&&gt>=S.choc.t){const h=S.choc.th;S.choc=null;hurt(h);if(S.mode!=='play')return}
   if(S.held)S.amb=gt-S.pressT>TENIR.ambre*FAT()&&!S.th.some(th=>th.learn&&!th.res);   /* la fatigue prévient : le dôme passe à l'ambre */
@@ -179,7 +184,7 @@ function update(dt){
       th.ti=gt+(1-(th.p||0))*L.walk+1e-3;continue}
     if(th.k==='lianeR'&&th.par&&th.par.res&&th.par.res!=='ok'){th.res='skip';th.okT=gt;continue}   /* liane manquée : elle n'est pas au sol, pas de retour */
     if(th.g==='pass'){passStep(th);continue}
-    if(th.g==='rel'){if(gt>th.ti+dgv().win-dgv().act||th.pa&&th.vx==null&&gt>th.hs+TENIR.passe&&!(S.held&&S.pressT<=th.hs+TENIR.passe))missTh(th)}   /* pa : le souffle passe sur lui ; sans dôme au contact, il est touché tout de suite */
+    if(th.g==='rel'){if(gt>th.ti+dgv().win-dgv().act||th.vtx&&th.vx==null&&gt>th.hs+margeC3(th)&&!(S.held&&S.pressT<=th.hs+margeC3(th)))missTh(th)}   /* sans dôme, il touche dès la marge passée ; lever le dôme ensuite ne fait que le briser (tardC3) */
     else if(gt>=th.ti)resolveTap(th)}
   for(const th of S.th)if(th.learn&&th.res==='ok'&&!th.seen){th.seen=1;LB.lecon.reussie()}
   if(S.mode!=='play')return;

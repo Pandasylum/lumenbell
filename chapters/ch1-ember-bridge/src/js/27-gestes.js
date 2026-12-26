@@ -237,18 +237,8 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function fente(c,x,y,e,t){if(e<.02)return;c.save();c.translate(x,y);c.rotate(BO.ang);['#8e2418','#d4501f','#ff9a35','#fff0b4'].forEach((q,j)=>{const w=(1.5-.36*j)*e*(1+.05*sin(t*21+j)),h=(1.12-.17*j)*(.35+.65*e);c.fillStyle=q;c.beginPath();FT.forEach(([a,b],n)=>n?c.lineTo(a*w,b*h):c.moveTo(a*w,b*h));c.closePath();c.fill()});c.restore();
   [[-8,-10,6,24],[8,-4,6,22]].forEach(([a,b,w,h],j)=>flE(c,x+a*e,y+b,w*e,h*e*(.8+.2*sin(t*18+j*3)),a,t*16+j*2))}
  /* le jet commun (LB.fx.jet), mais né aussi large que sa bouche : il l'emplit avant de s'étirer. lb : demi-largeur au départ */
- const LG=[1,.76,.52,.27],T4=['#8e2418','#d4501f','#ff9a35','#ffe08a'],BT=[-.72,.55,-.42,.2,-.12,.95,.16,.3,.44,.72,.78,.18];
- function jetL(c,o,f,wd,lb,t,al){const dx=f[0]-o[0],dy=f[1]-o[1],L=Math.hypot(dx,dy);if(L<4||al<.01)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,N=12,m=Math.min(1,L/50),b0=lb*(.5+.5*m),b1=Math.max(b0,wd*(.35+.65*Math.min(1,L/130)));c.save();c.globalAlpha=cl(al);
-  if(!LB.lowMem)for(let i=0;i<6;i++){const v=.24+i*.13,q=(t*1.6+i*.37)%1,w=b1*v*.7,r=(8+b1*.34*v)*(1-q*.35)*m;c.fillStyle=i%2?'#3b1c36':'#54263a';c.beginPath();c.ellipse(o[0]+dx*v+nx*w-ux*q*14,o[1]+dy*v+ny*w-q*22-b1*.24*v,r*1.35,r,0,0,TAU);c.fill()}
-  T4.forEach((col,j)=>{const g=LG[j],l=1-j*.045,B=[[],[]];for(let i=0;i<=N;i++){const v=i/N*l,W=lerp(b0,b1,Math.pow(v,.75))*g,sw=sin(t*17-v*8)*7*v;for(const n of [0,1]){const h=(n?-1:1)*W*(1+.12*v*sin(t*21-i*2.1+j*.6+n*2.4)+.04*sin(t*30+n))+sw;B[n].push([o[0]+dx*v+nx*h,o[1]+dy*v+ny*h])}}
-   const fw=b1*g,s=sin(t*17-l*8)*7*l,ex=o[0]+dx*l+nx*s,ey=o[1]+dy*l+ny*s,a=B[0],b=B[1],r0=b0*g,k=.9;
-   c.fillStyle=col;c.beginPath();c.moveTo(b[0][0],b[0][1]);c.bezierCurveTo(b[0][0]-ux*r0*k,b[0][1]-uy*r0*k,a[0][0]-ux*r0*k,a[0][1]-uy*r0*k,a[0][0],a[0][1]);
-   const bord=(P,i,q,sg)=>{const h=fw*(.1+.18*Math.max(i,q)/N)*Math.max(i,q)/N,x=P[q][0],y=P[q][1],z=P[i];c.quadraticCurveTo((z[0]+x)/2+sg*nx*h+ux*h*.5,(z[1]+y)/2+sg*ny*h+uy*h*.5,x,y)};
-   for(let i=1;i<=N;i++)bord(a,i-1,i,1);
-   for(let i=BT.length-2;i>=0;i-=2){const z=BT[i+1]*(1+.18*sin(t*24+i+j));c.lineTo(ex+nx*fw*BT[i]+ux*fw*z,ey+ny*fw*BT[i]+uy*fw*z)}
-   c.lineTo(b[N][0],b[N][1]);for(let i=N-1;i>=0;i--)bord(b,i+1,i,-1);c.closePath();c.fill()});
-  if(!LB.lowMem)for(let i=0;i<8;i++){const q=(t*2.4+i*.29)%1,v=.25+.7*((i*.37+q*.3)%1),w=(i%2?1:-1)*(b1*(.4+.6*v)*(1.05+q*.5)+4),x=o[0]+dx*v+nx*w,y=o[1]+dy*v+ny*w,z=(10-q*8)*(.5+v*.6);c.fillStyle=T4[i%3?1:2];c.beginPath();c.ellipse(x,y,z*1.5,z*.45,Math.atan2(uy,ux)+(i%2?.3:-.3),0,TAU);c.fill()}
-  c.restore()}
+ function jetL(c,o,f,wd,lb,t,al){const dx=f[0]-o[0],dy=f[1]-o[1],L=Math.hypot(dx,dy);if(L<4||al<.01)return;const g=c.globalAlpha,m=Math.min(1,L/50),b0=lb*(.5+.5*m),b1=Math.max(b0,wd*(.35+.65*Math.min(1,L/130)));c.globalAlpha=cl(al);
+  LB.matiere.souffle(c,u=>[o[0]+dx*u,o[1]+dy*u+sin(t*17-u*8)*7*u],u=>lerp(b0,b1,Math.pow(u,.75)),0,1,t);c.globalAlpha=g}
  function depart(o,f,al,w,t){const i=JET_O.indexOf(o),c=ctx;if(i===3){c.save();c.globalAlpha=cl(al);fente(c,o[0],o[1],1,t);c.restore()}jetL(c,o,f,14+w*30,[13,15,14,17][Math.max(0,i)],t,al)}
  const repose=()=>JO.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});
  function dessine(c,o0){const T_=c.getTransform(),ex=(T_.e-E.M.e)/E.M.a,ey=(T_.f-E.M.f)/E.M.d,ph=E.ph,rip=ph===3?RIP.p3():null,libre=rip&&rip.s.libre?rip:null;if((!E.actif||o0.tour)&&!libre){E.p=null;E.o={o:o0,X:ex,Y:ey};return COLOSSE.draw(c,o0)}

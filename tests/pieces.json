@@ -1,0 +1,1031 @@
+{
+ "chapitres": [
+  "ch1",
+  "ch2",
+  "ch3",
+  "ch4",
+  "ch5",
+  "ch6"
+ ],
+ "catalogue": {
+  "fers": {
+   "nom": "Crochet, anneau, platine : vieux fer rouillé",
+   "famille": "fers",
+   "dessin": [
+    "shared/js/33-bati.js#crochet6",
+    "shared/js/33-bati.js#anneauMur6",
+    "shared/js/33-bati.js#anneauSol6",
+    "shared/js/33-bati.js#platine6",
+    "shared/js/33-bati.js#tige6"
+   ],
+   "image": "docs/catalogue/fers.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "effet chaîne, crochet 100% mieux",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "chaine": {
+   "nom": "Chaîne : maillons posés un à un",
+   "famille": "fers",
+   "dessin": [
+    "chapters/ch6-the-breach/src/js/11-kit6.js#chaine",
+    "chapters/ch1-ember-bridge/src/js/26-boss-body.js#chaine"
+   ],
+   "image": "docs/catalogue/chaine.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "effet chaîne, crochet 100% mieux",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "feu": {
+   "nom": "Feu : flamme, souffle, braises",
+   "famille": "feu",
+   "dessin": [
+    "shared/js/29-matiere.js"
+   ],
+   "image": "docs/catalogue/feu.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "explosion": {
+   "nom": "Explosion et coup",
+   "famille": "explosion",
+   "dessin": [
+    "shared/js/29-matiere.js"
+   ],
+   "image": "docs/catalogue/explosion.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "vague": {
+   "nom": "Vague : corps et reflets d'origine, écume neuve",
+   "famille": "vague",
+   "dessin": [
+    "shared/js/29-matiere.js"
+   ],
+   "image": "docs/catalogue/vague.webp",
+   "attend": "fil « Unifier les effets »",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "Oui, bien la",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "glace": {
+   "nom": "Glace, givre, cristaux",
+   "famille": "givre",
+   "dessin": [
+    "shared/js/29-matiere-glace.js#cristal"
+   ],
+   "image": "docs/catalogue/glace.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "glace, plante ect à mettre sur ce modèle",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "plante": {
+   "nom": "Ronce, liane, pousse",
+   "famille": "ronce",
+   "dessin": [
+    "shared/js/29-matiere.js"
+   ],
+   "image": "docs/catalogue/plante.webp",
+   "attend": "fil « Unifier les effets »",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "glace, plante ect à mettre sur ce modèle",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "foudre": {
+   "nom": "Foudre",
+   "famille": "foudre",
+   "dessin": [
+    "shared/js/29-matiere.js"
+   ],
+   "image": "docs/catalogue/foudre.webp",
+   "attend": "fil « Unifier les effets »",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "glace, plante ect à mettre sur ce modèle",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "vortex": {
+   "nom": "Vortex du Veilleur",
+   "famille": "vortex",
+   "dessin": [
+    "shared/js/39-vortex.js#make"
+   ],
+   "image": "docs/catalogue/vortex.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "vorxte inclu",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "pilier": {
+   "nom": "Pilier et voûte",
+   "famille": "pilier",
+   "dessin": [
+    "chapters/ch5-ashen-vigil/src/js/09-decor-kit.js#pilier"
+   ],
+   "image": "docs/catalogue/crypte.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "c'est le jour et la nuit, tellement mieux",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "arc": {
+   "nom": "Voûte et nef",
+   "famille": "arc",
+   "dessin": [
+    "chapters/ch5-ashen-vigil/src/js/09-decor-kit.js#voute"
+   ],
+   "image": "docs/catalogue/crypte.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "c'est le jour et la nuit, tellement mieux",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "porte": {
+   "nom": "Porte, vantaux, ferrures",
+   "famille": "porte",
+   "dessin": [
+    "chapters/ch6-the-breach/src/js/14-decors.js#porteMur"
+   ],
+   "image": "docs/catalogue/porte.webp",
+   "accord": {
+    "date": "2026-12-25",
+    "mots": "Ok",
+    "decision": "docs/decisions/2026-12-25-c6-cines-refilmage.md"
+   }
+  },
+  "tour": {
+   "nom": "Tour et rempart",
+   "famille": "tour",
+   "dessin": [
+    "chapters/ch1-ember-bridge/src/js/22-p1-decor.js#tour"
+   ],
+   "image": "docs/catalogue/tour.webp",
+   "accord": {
+    "date": "2026-12-21",
+    "mots": "nickel",
+    "decision": "docs/decisions/2026-12-21-c1-fonds.md"
+   }
+  },
+  "plaie": {
+   "nom": "Plaie, cassure du corps",
+   "famille": "plaie",
+   "dessin": [
+    "chapters/ch6-the-breach/src/js/18-elements.js#plaie",
+    "chapters/ch1-ember-bridge/src/js/27-plaies.js#PLAIES"
+   ],
+   "image": "docs/catalogue/plaie.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "c'est ça que je veux",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  },
+  "mains": {
+   "nom": "Mains et prise",
+   "famille": "mains",
+   "dessin": [
+    "chapters/ch6-the-breach/src/js/11-kit6.js#main"
+   ],
+   "image": "docs/catalogue/mains.webp",
+   "accord": {
+    "date": "2026-12-26",
+    "mots": "exactement ce que je veux",
+    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+   }
+  }
+ },
+ "neuves": {
+  "chapters/ch6-the-breach/src/js/18-elements.js#foyer6": {
+   "date": "2026-12-26",
+   "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
+   "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+  }
+ },
+ "contourne": [
+  {
+   "motif": "LB\\.DENY_COL\\b",
+   "dit": "couleur de l'appui refusé écrite à la main : LB.watcherLanternCol, sinon le mode daltonien ne marche pas",
+   "connus": {}
+  },
+  {
+   "motif": "LB\\.CHUTE_T\\.ecran\\b",
+   "doit": true,
+   "pas": [
+    "hub"
+   ],
+   "dit": "la défaite commune n'est pas employée (LB.CHUTE_T, shared/js/20-chute.js)",
+   "connus": {}
+  },
+  {
+   "motif": "['\"]bloquer['\"]",
+   "doit": true,
+   "pas": [
+    "hub"
+   ],
+   "dit": "le son commun « bloquer » manque",
+   "connus": {
+    "ch4": 0,
+    "ch5": 0,
+    "ch6": 0
+   }
+  },
+  {
+   "motif": "['\"]encaisser['\"]",
+   "doit": true,
+   "pas": [
+    "hub"
+   ],
+   "dit": "le son commun « encaisser » manque",
+   "connus": {
+    "ch4": 0,
+    "ch5": 0,
+    "ch6": 0
+   }
+  },
+  {
+   "motif": "hero\\.saute\\(",
+   "doit": true,
+   "pas": [
+    "ch1",
+    "ch2",
+    "ch3",
+    "hub"
+   ],
+   "dit": "LB.hero.saute() jamais appelé : le saut n'est pas compté comme un saut",
+   "connus": {
+    "ch6": 0
+   }
+  },
+  {
+   "motif": "LB\\.vortex\\.make\\b",
+   "max": 1,
+   "pas": [
+    "hub"
+   ],
+   "dit": "vortex fabriqué plusieurs fois : un seul par chapitre",
+   "connus": {
+    "ch6": 2
+   }
+  },
+  {
+   "motif": "hitstop\\s*=(?!=)",
+   "dit": "arrêt sur image refait : LB.impact.hold",
+   "connus": {
+    "ch1": 20,
+    "ch2": 2
+   }
+  },
+  {
+   "motif": "\\b(?:bondit|sauteur|bonds?|jump(?!Phase)\\w*)\\s*=\\s*(?:function|\\([^()]*\\)\\s*=>|\\w+\\s*=>)|function\\s+(?:bondit|jump(?!Phase)\\w*)\\s*\\(",
+   "dit": "saut refait : LB.saut (shared/js/20-saut.js)",
+   "connus": {
+    "hub": 1
+   }
+  }
+ ],
+ "commun": {
+  "access": "",
+  "affichage": "interne",
+  "ailes": "",
+  "apercu": "interne",
+  "audio": "",
+  "bossDiff": "",
+  "bossDmg": "",
+  "cacheLayer": "",
+  "card": "",
+  "chapterName": "ch1 ch2 ch3 ch5 ch6",
+  "charte": "interne",
+  "choixVharos": "ch1 ch2 ch3 ch4 ch5",
+  "chute": "interne",
+  "cine": "",
+  "cloches": "interne",
+  "coarse": "ch1 ch2 ch5",
+  "consigne": "",
+  "consigneMot": "interne",
+  "contre": "",
+  "crb": "ch1 ch2 ch4 ch5 ch6",
+  "cue": "",
+  "da": "",
+  "diff": "",
+  "domeAlpha": "ch1 ch3 ch5 ch6",
+  "domeCrush": "ch1 ch5 ch6",
+  "domeNu": "interne",
+  "dpr": "ch2",
+  "drawBlock": "",
+  "drawBlockHint": "ch2 ch3 ch4 ch5 ch6",
+  "drawDome": "ch1",
+  "drawDomeHint": "ch1 ch5 ch6",
+  "drawLantern": "ch1 ch4 ch5 ch6",
+  "drawRecoveryBar": "",
+  "drawWatcher": "",
+  "drawWatcherSil": "interne",
+  "drawWatcherTour": "ch2 ch3 ch6",
+  "elements": "ch1 ch5 ch6",
+  "endSeen": "",
+  "esprit": "",
+  "feats": "",
+  "fit": "interne",
+  "flecheRoche": "ch2 ch3 ch4 ch5 ch6",
+  "flot": "ch1 ch5 ch6",
+  "foudre": "ch1 ch2 ch4",
+  "fps": "interne",
+  "fromHub": "interne",
+  "fx": "",
+  "fx_tf": "interne",
+  "gameGear": "interne",
+  "gearBtn": "interne",
+  "grands": "ch5 ch6",
+  "hdr": "interne",
+  "healFor": "",
+  "help": "",
+  "helpOffer": "",
+  "hero": "",
+  "heure": "interne",
+  "hitDmg": "",
+  "hubAgain": "ch3 ch4 ch5 ch6",
+  "hubEnd": "ch3 ch4 ch5 ch6",
+  "hubIcon": "interne",
+  "hud": "",
+  "id": "interne",
+  "impact": "ch1",
+  "input": "",
+  "key": "",
+  "lang": "",
+  "lanternBeam": "interne",
+  "lecon": "",
+  "leconBouton": "",
+  "libre": "interne",
+  "lift": "interne",
+  "lis": "ch1 ch2 ch4 ch5 ch6",
+  "liste": "interne",
+  "loop": "",
+  "lowMem": "ch6",
+  "manette": "interne",
+  "matiere": "",
+  "marteler": "ch1 ch2 ch3 ch4 ch5",
+  "mem": "",
+  "menu": "",
+  "menuScene": "",
+  "motion": "",
+  "nextCard": "",
+  "nomPhase": "ch1 ch3 ch5 ch6",
+  "old": "interne",
+  "oldKeys": "interne",
+  "oldPrefix": "interne",
+  "parfait": "",
+  "pause": "",
+  "pc": "interne",
+  "perfSeries": "",
+  "phases": "interne",
+  "plein": "ch1 ch2 ch3 ch4 ch5",
+  "prep": "ch4",
+  "quality": "",
+  "rageHp": "",
+  "rageState": "ch1",
+  "recup": "",
+  "repit": "ch1 ch2 ch3 ch5 ch6",
+  "repitLourd": "ch1 ch2 ch3 ch5 ch6",
+  "rgba": "interne",
+  "saut": "ch1 ch2 ch3",
+  "scene": "",
+  "settings": "interne",
+  "settingsPage": "interne",
+  "setup": "",
+  "slider": "interne",
+  "still": "",
+  "store": "",
+  "tenir": "ch1 ch2 ch3 ch4",
+  "tisse": "ch3",
+  "title": "",
+  "toHub": "interne",
+  "touches": "interne",
+  "tuto": "ch1 ch3 ch4",
+  "tx": "",
+  "ui": "interne",
+  "voiles": "interne",
+  "vol": "",
+  "vortex": "ch1 ch2",
+  "wardFx": "interne",
+  "wardSym": "ch1 ch2",
+  "watcherChoc": "ch2 ch3 ch4 ch5 ch6",
+  "watcherLanternCol": "",
+  "watcherShadow": "ch1",
+  "watcherTour": "ch2 ch3 ch6"
+ },
+ "dessins": {
+  "chapters/ch1-ember-bridge/src/js/22-p1-decor.js": {
+   "arc": 1
+  },
+  "chapters/ch1-ember-bridge/src/js/26-boss-body.js": {
+   "feu": 1,
+   "tour": 2
+  },
+  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js": {
+   "arc": 1
+  },
+  "chapters/ch1-ember-bridge/src/js/38-p2-render.js": {
+   "fers": 1
+  },
+  "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": {
+   "arc": 1
+  },
+  "chapters/ch1-ember-bridge/src/js/48-p3-render.js": {
+   "feu": 1
+  },
+  "chapters/ch1-ember-bridge/src/js/49-p3-end.js": {
+   "fers": 1
+  },
+  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": {
+   "arc": 1,
+   "fers": 2
+  },
+  "chapters/ch1-ember-bridge/src/js/80-cine-mains.js": {
+   "mains": 3
+  },
+  "chapters/ch1-ember-bridge/src/js/88-cine-outro.js": {
+   "fers": 1
+  },
+  "chapters/ch2-silent-bells/src/js/16-backgrounds.js": {
+   "fers": 2
+  },
+  "chapters/ch2-silent-bells/src/js/17-decors.js": {
+   "fers": 1,
+   "pilier": 1,
+   "arc": 1
+  },
+  "chapters/ch2-silent-bells/src/js/25-voix-corps.js": {
+   "mains": 1
+  },
+  "chapters/ch2-silent-bells/src/js/33-contres-ancien.js": {
+   "fers": 1
+  },
+  "chapters/ch2-silent-bells/src/js/35-ancien-corps.js": {
+   "fers": 1
+  },
+  "chapters/ch2-silent-bells/src/js/36-ancien-sorts.js": {
+   "vague": 1
+  },
+  "chapters/ch2-silent-bells/src/js/37-ancien-gestes.js": {
+   "fers": 1,
+   "vague": 1
+  },
+  "chapters/ch2-silent-bells/src/js/39-voix-sorts.js": {
+   "ronce": 1
+  },
+  "chapters/ch2-silent-bells/src/js/43-p3-da-game.js": {
+   "tour": 1
+  },
+  "chapters/ch2-silent-bells/src/js/48-p3-dessin.js": {
+   "fers": 1
+  },
+  "chapters/ch2-silent-bells/src/js/48-p3-tour-pieces.js": {
+   "pilier": 1
+  },
+  "chapters/ch2-silent-bells/src/js/48-p3-tour.js": {
+   "fers": 1
+  },
+  "chapters/ch2-silent-bells/src/js/49-sur-dome.js": {
+   "porte": 1
+  },
+  "chapters/ch2-silent-bells/src/js/83-cine-outro-gestes.js": {
+   "tour": 1
+  },
+  "chapters/ch2-silent-bells/src/js/84-cine-phases.js": {
+   "foudre": 1
+  },
+  "chapters/ch2-silent-bells/src/js/86-cine-ancien.js": {
+   "porte": 1,
+   "fers": 1
+  },
+  "chapters/ch2-silent-bells/src/js/86-cine-voix-entree.js": {
+   "arc": 1
+  },
+  "chapters/ch2-silent-bells/src/js/86-cine-voix-mort.js": {
+   "givre": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/12-lieu.js": {
+   "tour": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/13-decor.js": {
+   "feu": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/25-egares-corps.js": {
+   "mains": 1,
+   "plaie": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/26-villageois.js": {
+   "mains": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/29-contres-rages.js": {
+   "mains": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/29-contres-voute.js": {
+   "ronce": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/29-egares-sorts.js": {
+   "ronce": 5,
+   "vortex": 1,
+   "vague": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/38-p2-render.js": {
+   "arc": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/45-p3-corps.js": {
+   "plaie": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/47-p3-sorts.js": {
+   "vortex": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/51-scene-chef.js": {
+   "mains": 1
+  },
+  "chapters/ch3-hollow-roots/src/js/80-cine-spectacle.js": {
+   "tour": 1
+  },
+  "chapters/ch4-frostbound/src/js/08-matieres.js": {
+   "givre": 2,
+   "tour": 1
+  },
+  "chapters/ch4-frostbound/src/js/11-terrasse.js": {
+   "porte": 2,
+   "fers": 1
+  },
+  "chapters/ch4-frostbound/src/js/12-feu.js": {
+   "givre": 1
+  },
+  "chapters/ch4-frostbound/src/js/24-p1-boss.js": {
+   "mains": 1
+  },
+  "chapters/ch4-frostbound/src/js/26-p1-sorts.js": {
+   "vague": 1
+  },
+  "chapters/ch4-frostbound/src/js/29-contres-finaux.js": {
+   "givre": 1
+  },
+  "chapters/ch4-frostbound/src/js/31-p2-salle.js": {
+   "pilier": 1,
+   "porte": 1
+  },
+  "chapters/ch4-frostbound/src/js/34-p2-boss.js": {
+   "givre": 1
+  },
+  "chapters/ch4-frostbound/src/js/36-p2-sorts.js": {
+   "givre": 1
+  },
+  "chapters/ch4-frostbound/src/js/37-contres-rage.js": {
+   "feu": 1
+  },
+  "chapters/ch4-frostbound/src/js/40-p3-outils.js": {
+   "givre": 1
+  },
+  "chapters/ch4-frostbound/src/js/41-p3-archives.js": {
+   "pilier": 1
+  },
+  "chapters/ch4-frostbound/src/js/42-p3-vide.js": {
+   "feu": 1
+  },
+  "chapters/ch4-frostbound/src/js/45-p3-blessures.js": {
+   "plaie": 1
+  },
+  "chapters/ch4-frostbound/src/js/47-p3-sorts.js": {
+   "vague": 1
+  },
+  "chapters/ch4-frostbound/src/js/48-p3-contres.js": {
+   "fers": 1
+  },
+  "chapters/ch4-frostbound/src/js/49-contres-blanc.js": {
+   "givre": 1
+  },
+  "chapters/ch4-frostbound/src/js/49-p3-entree.js": {
+   "mains": 1
+  },
+  "chapters/ch4-frostbound/src/js/49-p3-scene.js": {
+   "tour": 1
+  },
+  "chapters/ch4-frostbound/src/js/81-cine-tour.js": {
+   "tour": 2
+  },
+  "chapters/ch4-frostbound/src/js/82-cine-intro.js": {
+   "mains": 1,
+   "tour": 1,
+   "givre": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/11-argente.js": {
+   "mains": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/15-cendre.js": {
+   "vague": 1,
+   "fers": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/17-rythme.js": {
+   "plaie": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/18-jeu.js": {
+   "foudre": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/21-p1-plans.js": {
+   "fers": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/40-p3-decor.js": {
+   "fers": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/40-p3-meubles.js": {
+   "fers": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/41-p3-lanterne.js": {
+   "feu": 1
+  },
+  "chapters/ch5-ashen-vigil/src/js/89-cine-breche.js": {
+   "fers": 2,
+   "mains": 1,
+   "tour": 2,
+   "porte": 4
+  },
+  "chapters/ch6-the-breach/src/js/11-chaine.js": {
+   "fers": 2
+  },
+  "chapters/ch6-the-breach/src/js/11-kit6.js": {
+   "mains": 1
+  },
+  "chapters/ch6-the-breach/src/js/13-nocthrys.js": {
+   "plaie": 1
+  },
+  "chapters/ch6-the-breach/src/js/13-vharos.js": {
+   "fers": 1
+  },
+  "chapters/ch6-the-breach/src/js/14-bati.js": {
+   "tour": 1
+  },
+  "chapters/ch6-the-breach/src/js/14-decors.js": {
+   "porte": 4,
+   "tour": 1
+  },
+  "chapters/ch6-the-breach/src/js/15-matiere.js": {
+   "vague": 1,
+   "fers": 1
+  },
+  "chapters/ch6-the-breach/src/js/17-pousse.js": {
+   "pilier": 1
+  },
+  "chapters/ch6-the-breach/src/js/17-ruines.js": {
+   "porte": 1
+  },
+  "chapters/ch6-the-breach/src/js/17-toits.js": {
+   "plaie": 1
+  },
+  "chapters/ch6-the-breach/src/js/17-volume-decor.js": {
+   "porte": 2
+  },
+  "chapters/ch6-the-breach/src/js/18-cristal.js": {
+   "givre": 1
+  },
+  "chapters/ch6-the-breach/src/js/18-elements.js": {
+   "pilier": 1,
+   "porte": 1,
+   "arc": 1
+  },
+  "chapters/ch6-the-breach/src/js/18-esprits.js": {
+   "porte": 1
+  },
+  "chapters/ch6-the-breach/src/js/19-plans-p1.js": {
+   "feu": 1,
+   "porte": 1
+  },
+  "chapters/ch6-the-breach/src/js/19-plans-p2.js": {
+   "fers": 1
+  },
+  "chapters/ch6-the-breach/src/js/19-plans-p3.js": {
+   "givre": 1
+  },
+  "chapters/ch6-the-breach/src/js/19-x-films.js": {
+   "fers": 2,
+   "porte": 1,
+   "plaie": 1
+  },
+  "chapters/ch6-the-breach/src/js/19-y-scenes.js": {
+   "fers": 1,
+   "porte": 3
+  },
+  "shared/js/20-watcher.js": {
+   "mains": 2
+  },
+  "shared/js/23-fx-kit.js": {
+   "foudre": 1
+  },
+  "shared/js/26-foudre.js": {
+   "foudre": 1
+  },
+  "shared/js/27-contre.js": {
+   "givre": 1
+  },
+  "shared/js/33-bati.js": {
+   "tour": 2,
+   "porte": 1
+  },
+  "shared/js/33-tour5.js": {
+   "tour": 1,
+   "fers": 1
+  },
+  "site/src/js/09-cour-decor.js": {
+   "tour": 2,
+   "porte": 1
+  },
+  "site/src/js/09-cour-fillette.js": {
+   "mains": 1
+  },
+  "site/src/js/09-cour-vharos.js": {
+   "mains": 1
+  },
+  "site/src/js/09-hub-scene.js": {
+   "tour": 1,
+   "feu": 1
+  },
+  "site/src/js/10-hub.js": {
+   "ronce": 1,
+   "givre": 1
+  },
+  "docs/planches/src-c1-cines": {
+   "fers": 1
+  },
+  "docs/planches/src-c2-ancien": {
+   "fers": 1,
+   "vague": 1
+  },
+  "docs/planches/src-c2-morts": {
+   "fers": 1,
+   "vague": 1,
+   "givre": 1
+  },
+  "docs/planches/src-c2-phare-sans-fond": {
+   "fers": 2
+  },
+  "docs/planches/src-c2-voix": {
+   "ronce": 1
+  },
+  "docs/planches/src-c3-egares": {
+   "feu": 1,
+   "ronce": 5,
+   "vortex": 1,
+   "vague": 1
+  },
+  "docs/planches/src-c3-fonds-cines": {
+   "feu": 1
+  },
+  "docs/planches/src-c3-p3-refonte": {
+   "feu": 1,
+   "vortex": 1
+  },
+  "docs/planches/src-c3-visibles": {
+   "feu": 1
+  },
+  "docs/planches/src-c4-cines": {
+   "givre": 2
+  },
+  "docs/planches/src-c4-entrees": {
+   "foudre": 1
+  },
+  "docs/planches/src-c4-orbites": {
+   "givre": 1
+  },
+  "docs/planches/src-c4-p1": {
+   "givre": 2,
+   "fers": 1
+  },
+  "docs/planches/src-c4-p1-gameplay": {
+   "givre": 2,
+   "vague": 1
+  },
+  "docs/planches/src-c4-p2": {
+   "givre": 1,
+   "fers": 1
+  },
+  "docs/planches/src-c4-p2-sorts": {
+   "vortex": 1,
+   "vague": 1
+  },
+  "docs/planches/src-c4-p3": {
+   "fers": 1
+  },
+  "docs/planches/src-c4-p3-sorts": {
+   "fers": 1,
+   "vague": 1
+  },
+  "docs/planches/src-c4-refonte": {
+   "givre": 5,
+   "fers": 1,
+   "vague": 2,
+   "feu": 1
+  },
+  "docs/planches/src-c4-sorts": {
+   "givre": 1
+  },
+  "docs/planches/src-c4-spectacle": {
+   "givre": 1
+  },
+  "docs/planches/src-c5-cines": {
+   "fers": 1
+  },
+  "docs/planches/src-c5-decors": {
+   "fers": 1
+  },
+  "docs/planches/src-c5-p1": {
+   "vague": 1,
+   "fers": 2,
+   "feu": 1,
+   "foudre": 1
+  },
+  "docs/planches/src-c5-p3": {
+   "feu": 1
+  },
+  "docs/planches/src-c5-persos": {
+   "fers": 1
+  },
+  "docs/planches/src-c6-persos": {
+   "fers": 2
+  },
+  "docs/planches/src-c6-scenes": {
+   "fers": 4
+  },
+  "docs/planches/src-c6-sorts": {
+   "vague": 1,
+   "fers": 2,
+   "feu": 2,
+   "givre": 1
+  },
+  "docs/planches/src-c7-montee": {
+   "vague": 2,
+   "fers": 5,
+   "feu": 1,
+   "givre": 1
+  },
+  "docs/planches/src-c7-premier": {
+   "feu": 1,
+   "fers": 1
+  },
+  "docs/planches/src-colosse-sorts": {
+   "givre": 1
+  },
+  "docs/planches/src-contres-communs": {
+   "givre": 1
+  },
+  "docs/planches/src-contres-finaux": {
+   "feu": 1
+  },
+  "docs/planches/src-contres-rages": {
+   "fers": 1,
+   "givre": 2,
+   "ronce": 1
+  },
+  "docs/planches/src-hub-elements": {
+   "ronce": 1,
+   "givre": 1
+  },
+  "docs/planches/src-hub-menus": {
+   "feu": 1
+  },
+  "docs/planches/src-hub-septieme": {
+   "fers": 1
+  },
+  "docs/planches/src-menus-c5-c7": {
+   "givre": 1
+  },
+  "docs/planches/src-umbryn": {
+   "feu": 2,
+   "fers": 1
+  }
+ },
+ "feu": {
+  "chapters/ch1-ember-bridge/src/js/10-effects.js": 1,
+  "chapters/ch1-ember-bridge/src/js/21-decor-kit.js": 1,
+  "chapters/ch1-ember-bridge/src/js/27-casse.js": 1,
+  "chapters/ch1-ember-bridge/src/js/27-sorts.js": 2,
+  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js": 5,
+  "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
+  "chapters/ch1-ember-bridge/src/js/39-lave.js": 5,
+  "chapters/ch1-ember-bridge/src/js/39-p2-fin.js": 2,
+  "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": 1,
+  "chapters/ch1-ember-bridge/src/js/47-p3-contres.js": 2,
+  "chapters/ch1-ember-bridge/src/js/48-p3-render.js": 1,
+  "chapters/ch1-ember-bridge/src/js/61-menu-scene.js": 1,
+  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 4,
+  "chapters/ch1-ember-bridge/src/js/86-outro-braises.js": 1,
+  "chapters/ch2-silent-bells/src/js/33-contres-kit.js": 1,
+  "chapters/ch2-silent-bells/src/js/33-contres-phare.js": 1,
+  "chapters/ch2-silent-bells/src/js/39-voix-sorts.js": 1,
+  "chapters/ch2-silent-bells/src/js/51-phare-contres.js": 1,
+  "chapters/ch3-hollow-roots/src/js/29-egares-sorts.js": 2,
+  "chapters/ch4-frostbound/src/js/37-contres-rage.js": 7,
+  "chapters/ch4-frostbound/src/js/46-p3-tours.js": 1,
+  "chapters/ch4-frostbound/src/js/48-p3-encre.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/19-esprit.js": 3,
+  "chapters/ch5-ashen-vigil/src/js/41-p3-lanterne.js": 2,
+  "chapters/ch6-the-breach/src/js/18-encaisse.js": 1,
+  "site/src/js/09-cour-mannequin.js": 1,
+  "site/src/js/09-tuto.js": 2,
+  "docs/planches/src-blessures-2": 5,
+  "docs/planches/src-c1-cines": 3,
+  "docs/planches/src-c1-defauts": 6,
+  "docs/planches/src-c1-p1-da-plus": 4,
+  "docs/planches/src-c1-spectacle": 3,
+  "docs/planches/src-c2-ancien": 1,
+  "docs/planches/src-c2-morts": 3,
+  "docs/planches/src-c2-spectacle": 1,
+  "docs/planches/src-c3-egares": 2,
+  "docs/planches/src-c4-orbites": 3,
+  "docs/planches/src-c4-refonte": 5,
+  "docs/planches/src-c4-sorts": 3,
+  "docs/planches/src-c5-decors": 2,
+  "docs/planches/src-c5-p1": 3,
+  "docs/planches/src-c5-p3": 2,
+  "docs/planches/src-c6-sorts": 4,
+  "docs/planches/src-c7-montee": 1,
+  "docs/planches/src-c7-premier": 2,
+  "docs/planches/src-colosse-defaites": 2,
+  "docs/planches/src-colosse-demi-tour": 1,
+  "docs/planches/src-colosse-gestes": 2,
+  "docs/planches/src-colosse-sorts": 4,
+  "docs/planches/src-contres-finaux": 8,
+  "docs/planches/src-contres-rages": 9,
+  "docs/planches/src-entrainement": 1,
+  "docs/planches/src-hub-menus": 1,
+  "docs/planches/src-tutoriel": 2,
+  "docs/planches/src-umbryn": 1
+ },
+ "cerne": {
+  "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
+  "chapters/ch1-ember-bridge/src/js/49-p3-end.js": 1,
+  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 1,
+  "chapters/ch1-ember-bridge/src/js/88-cine-outro.js": 1,
+  "chapters/ch2-silent-bells/src/js/17-decors.js": 2,
+  "chapters/ch2-silent-bells/src/js/19-decor-recifs.js": 2,
+  "chapters/ch2-silent-bells/src/js/20-decor-cale.js": 7,
+  "chapters/ch2-silent-bells/src/js/25-voix-corps.js": 2,
+  "chapters/ch2-silent-bells/src/js/33-contres-ancien.js": 4,
+  "chapters/ch2-silent-bells/src/js/48-p3-tour-pieces.js": 2,
+  "chapters/ch2-silent-bells/src/js/48-p3-tour.js": 1,
+  "chapters/ch2-silent-bells/src/js/51-phare-contres.js": 1,
+  "chapters/ch2-silent-bells/src/js/82-cine-da.js": 1,
+  "chapters/ch2-silent-bells/src/js/83-cine-plans-intro.js": 2,
+  "chapters/ch2-silent-bells/src/js/83-cine-plans-outro.js": 3,
+  "chapters/ch2-silent-bells/src/js/86-cine-ancien.js": 1,
+  "chapters/ch2-silent-bells/src/js/86-cine-voix-mort.js": 1,
+  "chapters/ch3-hollow-roots/src/js/27-rages.js": 1,
+  "chapters/ch3-hollow-roots/src/js/29-contres-ultimes.js": 1,
+  "chapters/ch4-frostbound/src/js/11-terrasse.js": 1,
+  "chapters/ch4-frostbound/src/js/34-p2-boss.js": 2,
+  "chapters/ch4-frostbound/src/js/39-contres-sentinelle.js": 1,
+  "chapters/ch4-frostbound/src/js/41-p3-archives.js": 2,
+  "chapters/ch4-frostbound/src/js/42-p3-vide.js": 1,
+  "chapters/ch4-frostbound/src/js/49-p3-gueule.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/10-desenchaine.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/11-argente.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/12-cendre-argent.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/21-p1-plans.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/33-p2-contres.js": 1,
+  "chapters/ch5-ashen-vigil/src/js/89-cine-breche.js": 1,
+  "chapters/ch6-the-breach/src/js/13-monstre.js": 1,
+  "chapters/ch6-the-breach/src/js/14-decors.js": 3,
+  "chapters/ch6-the-breach/src/js/16-dragon.js": 1,
+  "chapters/ch6-the-breach/src/js/19-x-films.js": 1,
+  "chapters/ch6-the-breach/src/js/19-y-scenes.js": 1,
+  "shared/js/33-bati.js": 1,
+  "shared/js/33-tour5.js": 1,
+  "docs/planches/src-c2-fonds": 16,
+  "docs/planches/src-c2-morts": 2,
+  "docs/planches/src-c2-phare-sans-fond": 2,
+  "docs/planches/src-c4-refonte": 6,
+  "docs/planches/src-c4-spectacle": 1,
+  "docs/planches/src-c5-cines": 1,
+  "docs/planches/src-c5-decors": 7,
+  "docs/planches/src-c5-p1": 1,
+  "docs/planches/src-c5-p2": 1,
+  "docs/planches/src-c5-persos": 6,
+  "docs/planches/src-c6-persos": 3,
+  "docs/planches/src-c6-scenes": 4,
+  "docs/planches/src-c6-sorts": 2,
+  "docs/planches/src-c7-communs": 4,
+  "docs/planches/src-c7-montee": 19,
+  "docs/planches/src-c7-premier": 15,
+  "docs/planches/src-contres-rages": 6,
+  "docs/planches/src-umbryn": 7
+ }
+}

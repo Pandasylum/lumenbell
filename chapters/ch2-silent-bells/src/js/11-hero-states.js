@@ -106,7 +106,7 @@ function hurt(th){
   {let nx=99;for(const o of S.threats)if(o!==th&&!o.done&&o.real!==false){const at=o.hold?o.ta:o.ti;if(at!=null&&at>gt)nx=Math.min(nx,at-gt)}
    LB.hero.hurt(S.pl,nx,{g:gest(),dur:th&&th.k==='shard'?RAIN.hurt:undefined})}
   burst(HX,GY-70,18,'#ff6a5a',5,.55);play('hurt');MUSIC.fx('chunk');hud();
-  if(S.hp<=0){LB.feats.lost(2,gpOf(S.phase));S.mode='dead';S.deadT=gt;S.holding=false;MUSIC.fin();play('fall');say(_('The Watcher falls. Defeat.','Le Veilleur tombe. Défaite.'))}
+  if(S.hp<=0){LB.feats.lost(2,gpOf(S.phase));S.mode='dead';S.deadT=gt;S.holding=false;MUSIC.fin();say(_('The Watcher falls. Defeat.','Le Veilleur tombe. Défaite.'))}
 }
 /* the riposte's impact, taken from Ember Bridge (30-p2-logic.js qDamage, and qFinalStep for the last blow of a
    phase): screen shake (Ember Bridge amplitude; this chapter shakes ±shake/2, hence x2 when applied), hitstop (game time
@@ -145,6 +145,6 @@ const PF_C={ting:['clochette',1.2],cloche:['cloche',1],shake:16};
 LB.parfait.init({son:(n,v,r)=>{const s=PF_C[n];LB.audio.play(s[0],{vol:v*SFX_MASTER,rate:s[1]*r})},stop:d=>{S.hitstop=Math.max(S.hitstop||0,d)},choc:k=>{S.shake=Math.max(S.shake,PF_C.shake*k)},
   cible:()=>{const c=bossCore();return[c.x,c.y]},fixe:()=>LB.motion.reduced()});
 /* matter that flies off under a counter (LB.impact): rusted iron, mirror, wet shell */
-const MAT2=[null,['#8a5a3c','#4a2c22','#ffb070'],['#cfe6ee','#6f8fa6','#ffffff'],['#3f7d84','#1d3f48','#bff6ff']];LB.impact.T.mat=()=>MAT2[S.phase];
+const MAT2=[null,['#8a5a3c','#4a2c22','#ffb070'],['#cfe6ee','#6f8fa6','#ffffff'],['#3f7d84','#1d3f48','#bff6ff']];LB.impact.T.mat=()=>MAT2[S.phase];LB.matiere.sol.n='rouille';
 function bossCore(){return S.phase===1?{x:700,y:GY-160}:S.phase===2?{x:730,y:150}:S.form===2?{x:LX,y:ECY}:{x:LX,y:LY}}
 
