@@ -68,7 +68,7 @@ cuit('s',sol,2.4);cuit('a',avant,1.5);cuit('b',c=>pres(c,1),2.4);
 const nu=(c,w)=>{if(w<=0)return;c.save();c.beginPath();c.rect(BX.b[0],BX.b[1],BX.b[2]*w,BX.b[3]);c.clip();pose(c,'b');c.restore()};
 /* le lieu entier. o : k chambre, ecl éclat 0 à 1, nuit 0 à 1, d(c) dessine entre le sol et l'avant-plan */
 function lieu(c,t,o){o=o||{};pose(c,'f');loin(c,'n',.6,.5,-3*((t||0)%60)*.4);loin(c,'c',.35,0);LB.da.glow(c,TX,TY-230,300,'214,218,222',.1);dansTour(c,()=>TOUR5.derriere(c,o.k||0,o.ecl||0,t));pose(c,'s');/* de près, la tour a son propre grain ; les toits et la neige du pied restent devant */dansTour(c,()=>TOUR5.pose(c,-20));const n=o.nuit||0;if(n>0){c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(58,64,92,'+n+')';c.fillRect(-190,-20,1340,600);c.restore()}
-  chambre(c,o.k||0,o.ecl||0);soupirail(c,o.sou||0);if(o.d)o.d(c);D5.bancs(c,t,392,.12*(1-.5*n),5,6);pose(c,'a');if(n>0){c.fillStyle='rgba(10,12,24,'+.45*n+')';c.fillRect(-170,500,1300,60)}
+  chambre(c,o.k||0,o.ecl||0);soupirail(c,o.sou||0);if(o.d)o.d(c);D5.bancs(c,t,392,.12*(1-.5*n),5,6);pose(c,'a');if(n>0){c.fillStyle=lg(c,0,440,0,540,[[0,'rgba(10,12,24,0)'],[1,'rgba(10,12,24,'+.5*n+')']]);c.fillRect(-170,440,1300,120)}
   if(o.cendre!==0){const a=o.cendre||1;D5.cendres(c,t,{n:Math.round(150*a),z:1.9,vy:26,vx:16,v:.62,a:.8,seed:5});D5.cendres(c,t,{n:Math.round(60*a),z:2.8,vy:38,vx:24,v:.96,a:.85,seed:9})}
   CINE5.vignette(c)}
 return{lieu,nu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5l','x5r','x5f','x5n','x5c','x5s','x5a','x5b','vig']}})();
