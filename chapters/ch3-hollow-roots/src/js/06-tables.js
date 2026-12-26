@@ -38,7 +38,7 @@ const RGT={feu:{r:.66,fin:.8,ecart:.3,descend:.42},   /* ronces de la phase I : 
    marge : garde prise dès l'appel et tenue jusqu'au bout, il reste au moins marge s avant la fatigue (Kevin, 23 déc. 2026 ; vérifié par tests/ch3-vortex.js) */
 const TENIR={grace:.3,sig:.45,ecart:.45,marge:.3,charge:{easy:.3,normal:0,hard:0},
   /* raté (docs/GRAMMAIRE-SORTS.md) : passe : un souffle qui passe sur lui ne laisse que ce temps ; chute : du dôme brisé au coup ; boule : du vortex qui cède au coup ; tap : un appui à donner dans ce temps prime ; ambre : part de la fatigue où le dôme prévient */
-  passe:.1,chute:.14,boule:.24,tap:.35,ambre:.75};
+  passe:.1,chute:.14,boule:.24,tap:.35,ambre:.75,reste:.36};   /* reste : tenu jusqu'au bout, le dôme s'efface en ce temps sous ce qui passe encore */
 const SP={p1:{
   walk:3.6,                    /* un villageois met 3,6 s du bord au contact (contact toutes les 1,8 s, planche P1) */
   gap:1.8,                     /* écart entre deux contacts d'un cortège, d'une procession, d'un promeneur */

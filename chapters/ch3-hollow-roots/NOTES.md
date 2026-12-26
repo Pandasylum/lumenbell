@@ -110,3 +110,5 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
   - Le Cerf (`45-p3-corps.js`) est aussi assemblé dans le C2 pour son dernier plan : tout nouvel objet qu'il appelle doit y avoir son remplaçant (`81-cerf-ouvre.js` du C2), sinon `tests/cine.js` échoue.
   - `ctx.filter` posé à chaque tracé coûtait 200 ms par image : peindre à part, filtrer d'un coup (`CF3.pend.noir`).
 - 26 déc. 2026, scène de fin, plan 4 : le Sonneur est plus grand (1,26) et la caméra finit plus bas et plus à droite, vers lui (avis de Kevin, `docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md`). Rien d'autre ne change dans la fin.
+- 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : `margeC3(h)` = quand le coup compte sans dôme ; `CER.ferme(st,t)` 0 à 1, ce qui entoure se referme sur lui ; `TENIR.reste` = le dôme s'efface après un tenir réussi.
+- 26 déc. 2026, tenirs, second lot (docs/decisions/2026-12-26-tenirs-14-sorts.md) : `CER.etau` se dessine devant le Veilleur (dernier argument à 1) quand les racines se referment sur lui, derrière sinon.

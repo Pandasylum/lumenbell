@@ -137,7 +137,10 @@ function veilleur(t,p){const v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},B=p.be
    o = { tl le jet part, tc il touche, tf la source est vide, tp boule pleine, v ton de la cendre, w demi-épaisseur du jet } ; at(t) d'où il part */
 /* le vrai dôme du joueur, en combat (20-combat.js) : k levé 0 à 1, tombe la boule qui retombe 0 à 1, perdu la boule n'est plus. Dans une scène, toujours levé */
 /* k le dôme ; tombe 0 à 1 : le dôme vient de céder, ce qu'il retenait tombe sur le Veilleur ; choc : secondes depuis que cela l'a touché */
-const TENU5={k:1,tombe:0,perdu:0,choc:null},CORPS5=[HX+8,HY-66],
+const TENU5={k:1,tombe:0,perdu:0,choc:null,sous:null,voile:.36},CORPS5=[HX+8,HY-66],
+  /* une masse de cendre que le dôme n'arrête pas l'engloutit sans le faire disparaître : elle passe d'abord entière derrière lui (sous5 la garde, 23-image.js la pose juste avant lui),
+     puis devant lui en voile (voile5 : sa force). On le voit dedans, et le dôme qui éclate aussi. Dôme levé, rien ne change */
+  sous5=f=>{if(TENU5.k<1)TENU5.sous=f},voile5=()=>lp(TENU5.voile,1,TENU5.k),
   /* ce qui tenait au dôme se referme sur lui */referme=c=>{const s=1-.72*Math.pow(TENU5.tombe,1.6);c.translate(CORPS5[0],CORPS5[1]);c.scale(s,s);c.translate(-CORPS5[0],-CORPS5[1])},rateB=b=>!!b&&b.res==='rate',
   /* le coup que rien n'a arrêté va jusqu'à lui : k 0 à 1, le temps qu'il passe. passe5 : la chaîne ; fente5 : le corps et son bâton */
   outre=(b,t)=>{const e=rateB(b)?t-b.t:-1;return e<=0||e>.7?0:ez(cl(e/.09))*(1-ez(S01(e,.18,.5)))},
@@ -310,7 +313,7 @@ function debris(c,t,L,q,H,pieds,pt,pt0){for(const e of L){if(t<=e.t||e.q!==q||ra
 /* pris dans le grand éclair : le corps passe devant le voile, éclairé par le point touché ; on le voit se tordre */
 function dansEclair(c,t,o,P,corps){const d=t-o.hit;if(!corps||d<=0||d>=.95)return;const a=.92*cl(d/.05)*(1-ez(cl((d-.55)/.4))),m=MC(c),y=toile5(6,c),k=y.canvas;y.setTransform(m);corps(y);y.globalCompositeOperation='source-atop';const f=1-ez(cl(d/.7)),r=o.ult?250:200,g=y.createRadialGradient(P[0],P[1],0,P[0],P[1],r);g.addColorStop(0,'rgba(255,214,140,'+.8*f+')');g.addColorStop(.35,'rgba(236,160,76,'+.42*f+')');g.addColorStop(1,'rgba(28,20,22,'+.5*f+')');y.fillStyle=g;y.fillRect(-400,-300,1800,1200);c.save();RAW(c);c.globalAlpha*=a;c.drawImage(k,0,0);c.restore()}
 /* l'éclair du coup : bref, pour qu'on voie le corps le prendre */
-const touche5=(c,P,d,k,tons)=>{if(d<0||d>=.2)return;const m=1+(k-1)*.4,f=1-d/.2;LB.fx.lames(c,P[0],P[1],6+30*cl(d/.2),(26+62*ez(cl(d/.08)))*m,12,.5,11*f,tons||OR3);LB.fx.etoile(c,P[0],P[1],26*m*f,6,.4,'#fffaf0',.34)};
+const touche5=(c,P,d,k)=>LB.contre.coup(c,d,P,.54+.24*k,P[0]|0,.12);
 /* la pose d'un plan, fabriquée une fois : la marche, la posture du blessé, les chocs */
 const poseDe=p=>{if(p.f)return;const f=marcheur(piste(p.K,base0()),p.len);const L=chocsDe(p,'v','v');p.f=s=>encaisseV(p.bl?AV.voute(f(s),nBl(p,s)):f(s),s,L);p.pasA=f.pas;p.pousse=f.pousse};
 function rendre(c,p,t,amb){poseDe(p);const P=p.f(t),Pv=p.f(t-.04),v=(P.x-Pv.x)/.04,G=AV.geo(P),Gv=AV.geo(Pv),X={t,P,G,L:[HX+48,HY-142],Gt:s=>AV.geo(p.f(s)),bout:s=>AV.geo(p.f(s)).crosse,p};

@@ -6,10 +6,10 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 |---|---|---|---|
 | Crochet, anneau, platine : vieux fer rouillé | ![](fers.webp) | `shared/js/33-bati.js#crochet6`<br>`shared/js/33-bati.js#anneauMur6`<br>`shared/js/33-bati.js#anneauSol6`<br>`shared/js/33-bati.js#platine6`<br>`shared/js/33-bati.js#tige6` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Chaîne : maillons posés un à un | ![](chaine.webp) | `ch6-the-breach/11-kit6.js#chaine`<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
-| Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
-| Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
+| Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
+| Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
 | Vague : corps et reflets d'origine, écume neuve | ![](vague.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « Oui, bien la », 2026-12-26 |
-| Glace, givre, cristaux | ![](glace.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
+| Glace, givre, cristaux | ![](glace.webp) | `shared/js/29-matiere-glace.js#cristal` | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
 | Ronce, liane, pousse | ![](plante.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
 | Foudre | ![](foudre.webp) | `shared/js/29-matiere.js`<br>(arrive avec : fil « Unifier les effets ») | « glace, plante ect à mettre sur ce modèle », 2026-12-26 |
 | Vortex du Veilleur | ![](vortex.webp) | `shared/js/39-vortex.js#make` | « vorxte inclu », 2026-12-26 |
@@ -22,7 +22,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 
 - **Tenir et relâcher** : la cour d'entraînement (`site/src/js/09-cour-jeu.js`) montre les six cas justes : ![](tenir.webp) En haut, réussi : le sort passe par-dessus (`LB.flot`) ou tourne autour. Au milieu, sans dôme : il traverse et touche ; relâché trop tôt : le dôme se brise, puis le sort touche. En bas, `LB.vortex` : la boule grossit avec ce qu'elle absorbe, jamais pour un saut, et repart dans la tête du boss ; relâchée trop tôt, elle retombe sur lui.
 - **Escalier** : aucun dessin commun validé. Le plus abouti est celui de la salle du C2 (`17-decors.js`) : ![](escalier.webp)
-- **Poussière** : celle des C5 et C6 passe dans les effets communs, chaque chapitre garde sa couleur : ![](poussiere.webp)
+- **Poussière** : `LB.matiere.poussiere` et `bouffee`, une seule du C1 au C6, chaque chapitre garde sa couleur : ![](poussiere.webp)
 - **Porte** : les bustes de l’arc (`shared/js/33-bati.js#cleMuette6`) sont choisis par Kevin, « Mais bien » (`docs/decisions/2026-12-26-raccords-c5-c6-bis.md`).
 - **Mains** : chaque boss a les siennes ; celle-ci est le modèle de prise et d’articulation, pas un dessin à recopier.
 - Même fer, posé au sol : ![](fers-sol.webp)
@@ -35,7 +35,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 ## Pièce commune du moteur ou du Veilleur (`shared/js/`)
 Une fonction `LB.x` neuve s’inscrit dans « commun » avec les chapitres qui ne s’en servent pas. Un chapitre neuf emploie tout ce que la moitié des autres emploient (saut, dôme, lanterne…). Les façons connues de passer à côté sont dans « contourne ». Relevé complet du 26 décembre : quatorze écarts, tolérés jusqu’au lot de correction.
 
-Corrigés le 26 décembre (PR 683) : saut de la cour (`LB.saut`), lanterne d’appui refusé (C5, C6) et teinte de récupération (C5, C6 ; C3 et C4 restent à faire, petite PR à part) (`LB.watcherLanternCol`), sons `bloquer` et `encaisser` aux C4 à C6, saut compté au C6 (`LB.hero.saute`), marteler (`LB.marteler`, cour et C6).
+Corrigés le 26 décembre (PR 683) : saut de la cour (`LB.saut`), lanterne d’appui refusé (C5, C6) et teinte de récupération (C3 à C6) (`LB.watcherLanternCol`), sons `bloquer` et `encaisser` aux C4 à C6, saut compté au C6 (`LB.hero.saute`), marteler (`LB.marteler`, cour et C6).
 
 Exceptions assumées, laissées telles quelles (image validée, on ne la change pas) :
 - esprit de lumière : corps redessiné aux C5 et C6, seuls les appuis viennent de `LB.esprit` ;

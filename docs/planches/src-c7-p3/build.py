@@ -76,8 +76,8 @@ def script(p):
     js=un(js,"cadre1=piste([[0,{z:1,X:480,Y:270}],[1.2,{}]","cadre1=((L,z)=>{let p;return t=>(p=p||piste(L(),z))(t)})(()=>[[0,{z:1,X:480,Y:270}],[1.2,{}]")
     # l'étoffe : la largeur de chaque maille ne change jamais, elle se calcule une fois
     js=un(js,"const larg=(i,j)=>{const a=col(","const LM=[],larg=(i,j)=>LM[i*NN+j]??(LM[i*NN+j]=larg_(i,j)),larg_=(i,j)=>{const a=col(")
-    # la matière : les couleurs des géants s'y ajoutent
-    js=un(js,"return{masse,grains:grainsM","return{GAM,masse,grains:grainsM")
+    # la matière du C6 (matiere6.js), en attendant le passage de tous nos sorts aux effets communs (lot 2) ; les couleurs des géants s'y ajoutent
+    js=un(js,"\nconst EF=(()=>{","\n"+own('matiere6.js')+"\nconst EF=(()=>{")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
     js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S,F);if(hal)")
@@ -90,15 +90,16 @@ def script(p):
     js=un(js,"}else gestes.push([b.t-(b.k==='saut'?.27:.2),b.t+.16,NOMG[b.k],b.rate?'x':'g'])});if(!m.rate){if(o.tp)","}else if(b.k==='mart')gestes.push([b.t-.1,b.t1,NOMG.mart,b.tot?'x':'g']);else gestes.push([b.t-(b.k==='saut'?.27:.2),b.t+.16,NOMG[b.k],b.rate?'x':'g'])});if(!m.rate){if(o.tp)")
     js=un(js,"F={av,ar,beats,chocs,deja:o.deja?1:0,","F={av,ar,beats,chocs,ct:CT,opt:o,suite:S,m,deja:o.deja?1:0,")
     js=un(js,"F.H=[{t:d.tc,d:CT.taps?1.6:CT.dur,","F.H=[{t:d.tc,d:!CT.H?0:CT.taps?1.6:CT.dur,")
-    js=un(js,"if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){","if(b.k==='mart'&&b.duel){if(t>b.t-.3&&t<b.t1+.3){const q={o:{},dx:0};LB.marteler.pose(q,t,b,b.duel(t),w(t,b.t-.3,b.t-.1)*(1-w(t,b.t1,b.t1+.3)));opt('hold',q.o);dx+=q.dx}}else if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){")
-    # au combat, l'étoffe tombe droit derrière lui, puis se couche ; hissé, il emporte sa cape avec son poids (sus) au lieu de glisser d'un bloc
-    js=un(js,"x0=hx[0]+lp(6,36,bas),dx=(X[k]-x0)/lp(21,56,bas),dz=(X[k+2]-hx[2])/lp(17,30,bas)","x0=hx[0]+(F.lourd?lp(6,23,bas):lp(6,36,bas)),dx=(X[k]-x0)/(F.lourd?lp(21,43,bas):lp(21,56,bas)),dz=(X[k+2]-hx[2])/lp(17,30,bas)")
-    # la traîne ne passe jamais sous ses bottes : près du sol, l'étoffe reste derrière le talon le plus reculé ; elle est plus courte, son ourlet d'un seul tenant
-    js=un(js,"const ouvert=fendu(F,Math.max(0,t)),siege=","const TA_=F.lourd?[0,1].map(i=>pied(F.L[i],Math.max(0,t))).sort((a,b)=>b.x-a.x)[0]:null,ouvert=fendu(F,Math.max(0,t)),siege=")
-    js=un(js,"{const q=k/3%NN,g=q>NN*.5?","if(TA_&&k/3%NN>3){const y=X[k+1]-TA_.h,v=(k/3/NN|0)/(NB-1),m=TA_.x+TAL+7+54*Math.sin(Math.PI*Math.min(1,.06+v*.94))-Math.max(0,y-10)*.9,d=m-X[k];if(d>0&&y<78){const f=d*.42;X[k]+=f;P[k]+=f*.96}}\n    {const q=k/3%NN,g=q>NN*.5?")
-    js=un(js,"for(let i=0;i<NB;i++)L.push(longueur(i/(NB-1))/(NN-1));","for(let i=0;i<NB;i++)L.push((F.lourd?lp(180,232,Math.pow(Math.sin(Math.PI*cl(i/(NB-1)*.86+.07)),1.4)):longueur(i/(NB-1)))/(NN-1));")
-    js=un(js,"function pose_(E,M){","function pose_(E,M){for(let n=0;n<5;n++){const R=E.map(p=>p.slice());for(let i=1;i<NB-1;i++)for(let j=NN>>1;j<NN;j++){const k=.62*sm((j-NN/2)/(NN/2-1))*(1-cl((haut(M,i,j)-30)/40));for(let d=0;d<2;d++)E[i*NN+j][d]=lp(R[i*NN+j][d],(R[(i-1)*NN+j][d]+R[(i+1)*NN+j][d])/2,k)}}")
-    js=un(js,"lp(-32,8+40*bas,sm(v/.4))","lp(-32,8+(F.lourd?22:40)*bas,sm(v/.4))")
+    js=un(js,"if(b.k==='mart'&&t>b.t-MA_.AV&&t<b.t1+.4){","if(b.k==='mart'&&b.duel){if(t>b.t-.3&&t<b.t1+.3){const q={o:{},dx:0};LB.marteler.pose(q,t,b,b.duel(t),w(t,b.t-.3,b.t-.1)*(1-w(t,b.t1,b.t1+.3)));opt('hold',q.o);dx+=q.dx}}else if(b.k==='mart'&&t>b.t-MA_.AV&&t<b.t1+.4){")
+    # hissé, ses jambes pendent : ses pieds suivent sus ; son manteau est celui du combat (src-c7-p2/manteau.js), sans retouche
+    # sa main tenue par le fil reste devant lui, entre la poitrine et la ceinture : jamais sur le manteau, jamais sur la lanterne ; épaule, coude, avant-bras et poing se lisent d'un trait. Plus haut que l'épaule, elle va où le fil la tire
+    js=un(js,"function points(G,t){","const mainP=(p,q)=>{const s=p.V(24+(q.tw||0),-56+(q.rl||0)),X=s[0]-p.g.x,Y=-s[1],mou=(v,m)=>v<=m-8?v:v>=m+8?m:m-Math.pow(m+8-v,2)/32,y=mou(q.hy,Y+40),b=sm(w(y,Y-26,Y+2));return[mou(p.bx+q.hx-3,X+lp(12,-27,b)),y]};\nfunction points(G,t){")
+    js=un(js,"h:[p.bx+q.hx-(p.S>.5?0:3),q.hy]","h:p.S>.5?[p.bx+q.hx,q.hy]:mainP(p,q)");js=un(js,"main:L(p.bx+q.hx-3,q.hy)","main:L(...mainP(p,q))")
+    # sa cape est d'un seul tenant, de l'épaule à l'ourlet : le même manteau qu'au combat, avant sa déchirure
+    js=un(js,"fendu=(F,t)=>F.us?F.us(t)>1:false;","fendu=()=>false;")
+    # soulevé, puis pendant qu'il retombe, elle pend : ses lés gardent des plis larges et un ourlet continu, sans marche d'un lé à l'autre
+    js=un(js,"E=pose_(image(F.t,t,0),M),e=(i,j)=>","E=pend_(pose_(image(F.t,t,0),M),F,t),e=(i,j)=>")
+    js=un(js,"function pose_(E,M){","function pend_(E,F,t){const S_=F.L[0].sus;if(!S_)return E;let l=0;for(let d=0;d<=1.2;d+=.1)l=Math.max(l,cl(S_(Math.max(0,t-d))[1]/14)*(1-sm(w(d,.75,1.2))));if(l<=0)return E;for(let n=0;n<2;n++){const R=E.map(p=>p.slice());for(let i=0;i<NB;i++)for(let j=5;j<NN;j++){const k=l*.8*sm((j-4)/9);for(let d=0;d<2;d++){const a=R[Math.max(0,i-1)*NN+j][d],b=R[Math.min(NB-1,i+1)*NN+j][d],o=R[i*NN+j][d];/* les deux bords glissent aussi, sans se replier */E[i*NN+j][d]=lp(o,i&&i<NB-1?(a+b)/2:(o*2+a+b)/4,k)}}}/* le bord de devant tombe aussi bas que le reste : l'ourlet fait une seule courbe */{const H=Math.max(...E.filter((p,k)=>k%NN===NN-1).map(p=>p[1]));for(let i=NB-9;i<NB;i++){const a=E[i*NN+4][1],b=E[i*NN+NN-1][1],f=(H-3-a)/Math.max(30,b-a),q=l*sm((i-NB+10)/4);if(f>1)for(let j=5;j<NN;j++)E[i*NN+j][1]=a+(E[i*NN+j][1]-a)*lp(1,Math.min(1.6,f),q)}}return E}\nfunction pose_(E,M){")
     js=un(js,"function pied(L,t){let","function pied(L,t){const R=pied_(L,t);if(L.sus){const s=L.sus(t);R.x+=s[0];R.h+=s[1];R.th-=.55*cl(s[1]/22)}return R}\nfunction pied_(L,t){let")
     js=un(js," return MA.monter({L:[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])],"," const LL=[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])];if(F.sus)LL.forEach((L,i)=>L.sus=t=>F.sus(t,i));return MA.monter({L:LL,")
     js=un(js,"if(hal){F.hal=1;F.grand=EA.combat(F,fin)","if(hal){F.hal=1;if(o.sus)F.sus=o.sus(F);F.grand=EA.combat(F,fin)")

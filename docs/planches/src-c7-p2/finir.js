@@ -10,7 +10,7 @@ function vortexO(c,t,O,dev){if(t<O.t+.1||t>=Math.max(O.r,O.uB||0))return;const n
 /* relâchée, elle fait un tour au-dessus de nous et file sur lui ; P : où elle le frappe, h : combien de temps après */
 function boulO(c,t,O,P,h){const g=t-O.r;if(g<0||g>=h)return;const k=.56/h,f=v=>{const p=volB(P,Math.max(0,(g-.13*(1-v))*k));return[p[0],p[1]]};if(g*k>.27)bande(c,f,0,1,46,OB.slice(1),.8,14);const p=volB(P,g*k);boule(c,p[0],p[1],CLR*1.12*p[2],t,1,OB)}
 /* elle éclate sur lui */
-const crevO=(c,p,d,k)=>{if(d<0||d>1.2)return;lueur(c,p[0],p[1],(150+230*w(d,0,.12))*k,'146,104,255',.85*Math.exp(-d*5));M6.choc(c,p,d*.72,1.05*k,'encre7',14);traits(c,p,d,12,430*k,613,-.5,2.8,OBC)};
+const crevO=(c,p,d,k)=>{if(d<0||d>1.2)return;lueur(c,p[0],p[1],(150+230*w(d,0,.12))*k,'146,104,255',.85*Math.exp(-d*5));EF.choc(c,p,d,1.35*k,'encre7',14);traits(c,p,d,12,430*k,613,-.5,2.8,OBC)};
 /* ---- sa cape se referme sur nous ---- un seul grand drap d'encre : il part de ses épaules, passe au-dessus du Premier, retombe sur le dôme et l'enveloppe. Le vortex l'avale par le bout, puis tout entier.
    O : {t, r, brise} */
 const CPN=30,CPM=9;
@@ -30,15 +30,21 @@ function capeO(c,G,t,O,dev){/* dev : 0 l'intérieur derrière le dôme, 1 devant
  const V=[.1,.34,.16,.5,.2,.08,.42,.24,.12];for(let m=0;m<CPM;m++){const P=[],Q=[];for(let i=0;i<=n;i++){P.push(haut(i,m));Q.push(haut(i,m+1.06))}poly(c,[...P,...Q.reverse()],D.vif<.3?(m%3?OB[0]:'#110a2c'):V[m]>.4?'#2a1c5a':V[m]>.3?OB[1]:V[m]>.15?'#110a2c':OB[0])}
  /* l'arête accroche la lune, l'ourlet aussi ; les plis filent sur toute sa longueur */const L=m=>R.map((p,i)=>haut(i,m));const li=(m,e,col,a)=>{const P=L(m);bande(c,v=>surP(P,v),0,1,e,[col,col,col],a*(.12+.88*D.vif),34)};li(.3,5,OB[2],.9);li(.2,2.2,OB[3],.9);li(3.4,3.2,OB[2],.75);li(6.3,2.8,OB[2],.7);li(CPM+.1,3,OB[3],.85);
  /* le bord s'effiloche */for(let i=4;i<n;i+=2){const p=haut(i,CPM),q=1-R[i][3];if(q<.2)continue;const l=(12+20*HZ(i,621))*q*D.vif;if(l<2)continue;meche(c,[0,1,2,3,4].map(j=>[p[0]+j*(R[i][2]>.58?-1.5:2.4)+3*Sn(j+i+A*2),p[1]+l*j/4]),8*q,OB[i%4?0:1],.95)}c.restore()}
-/* ---- on martèle ---- il a rattrapé la boule et la repousse ; à chaque coup notre lumière la lui rend. B : {t, t1, tc} ; M ses mains */
-const avance=(B,t)=>{let u=lp(.5,.3,sm(w(t,B.t-.3,B.t+.1)));B.tc.forEach((h,i)=>{u+=.62/B.tc.length*ez(w(t,h+.02,h+.14))-.035*w(t,h+.14,h+.3)*(i<B.tc.length-1?1:0)});/* le dernier coup la lui rend tout entière */return lp(Math.min(.93,u),1,Math.pow(w(t,B.tc[B.tc.length-1]+.06,B.t1),1.6))};
-/* le chemin du duel passe au-dessus du Premier */const duel=(M,v)=>bz([[GARDE[0]+12,GARDE[1]-10],[GARDE[0]+70,GARDE[1]-190],[M[0]-130,GARDE[1]-300],M],v),frontM=(B,t,M)=>duel(M,avance(B,t));
-/* l'encre qui file le long du chemin, de ses mains au front : le flot du C6 (bandeC) */
-function fleuve(c,M,a,b,t,e){const n=20,P=[];if(Math.abs(b-a)<.04)return;for(let i=0;i<=n;i++){const v=i/n,u=lp(a,b,v),p=duel(M,u),q=duel(M,u-.01),h=Math.hypot(q[0]-p[0],q[1]-p[1])||1,l=e*(.5+.6*v);P.push([p[0],p[1],(q[1]-p[1])/h,-(q[0]-p[0])/h,-l,l])}M6.bande(c,P,t,.3,560,8,'encre7');M6.bande(c,P.map(p=>[p[0],p[1],p[2],p[3],p[4]*.45,p[5]*.45]),t,.62,760,6,'encre7')}
-function pousseM(c,t,B,M){if(t<B.t-.35||t>=B.t1)return;const uF=avance(B,t),F=duel(M,uF),k=sm(w(t,B.t-.3,B.t-.05)),q=B.tc.reduce((m,h)=>t>=h?Math.max(m,Math.exp(-(t-h)*9)):m,0),n=B.tc.filter(h=>t>=h).length/B.tc.length;
- fleuve(c,M,1,uF+.02,t,(21-6*n)*k);if(t>B.t-.12)/* notre lumière : le fleuve d'or du C6, il grossit à chaque coup */M6.jet(c,t,[GARDE[0]+8,GARDE[1]-14],F,(15+17*n+8*q)*w(t,B.t-.12,B.t+.04),'or');
- lueur(c,F[0],F[1],120+90*q,'255,206,120',.55+.4*q);boule(c,F[0]+2.4*Sn(t*71),F[1]+2*Cs(t*83),CLR*1.12*(1+.07*q),t,1,OB);
- for(const h of B.tc){const d=t-h;if(d<0||d>.34)continue;const P=duel(M,uF-.06);M6.choc(c,P,d,.42+.3*n,'or',(h*31)|0)}}
+/* ---- on martèle ---- il a rattrapé la boule et la repousse ; à chaque coup notre lumière la lui rend. B : {t, t1, tc} ; M ses mains.
+   Posture, bouclier et bras de fer sont ceux de tout le jeu (LB.marteler) : la boule bute devant le bouclier, un appui la repousse d'un coup, elle revient cran par cran.
+   LB.marteler avance pas à pas ; la planche s'arrête où l'on veut : on refait les mêmes pas, l'image est toujours la même. AV : la garde se lève avant que la boule bute, à B.t - BUTE */
+const BUTE=.33,MA_=(()=>{const M=LB.marteler,PAS=1/60,AV=.6;
+const etat=(B,t)=>{const n=Math.max(0,Math.round((Math.min(t,B.t1+.5)-B.t+AV)/PAS)),d=B.tc[B.tc.length-1];let e=B.mt;if(!e||e.n>n)e=B.mt={n:0,V:M.arme({L:[]}),b:{},v:{o:{}},k:0,rep:0};
+ while(e.n<n){e.n++;const s=B.t-AV+e.n*PAS,V=e.V;V.L=B.tc.filter(q=>q<=s);const L=V.L.length;e.rep=L?s-V.L[L-1]:0;if(s>=B.t-BUTE&&s<B.t1)M.bras(V,L,L/B.tc.length,e.rep);
+  /* le dernier appui la lui rend tout entière */if(s>d+.06){V.sp=null;V.fr=9;V.k=lp(V.k,1,Math.pow(w(s,d+.06,B.t1),1.6))}
+  e.k=w(s,B.t-BUTE-.12,B.t-BUTE+.06)*(1-w(s,B.t1,B.t1+.4));e.v=M.pose({dx:0,o:{}},s,e.b,V,e.k);V.dx=e.v.dx}return e};
+return{AV,etat,bouclier(c,B,t,dx){const u=t-B.t+BUTE+.2,f=sm(w(t,B.t1+.12,B.t1+.36));if(u<0||f>=1)return;c.save();c.globalAlpha*=1-f;M.bouclier(c,HX+dx,GY,t,{u,rep:t<B.t||t>=B.t1?null:etat(B,t).rep});c.restore()}}})();
+/* le chemin du duel : de face contre le bouclier, puis au-dessus du Premier, jusqu'à ses mains */const duel=(M,v)=>bz([[HX+146,GY-94],[HX+186,GY-190],[M[0]-160,GARDE[1]-270],M],v),frontM=(B,t,M)=>duel(M,t<B.t-BUTE?LB.marteler.BRAS.p0:MA_.etat(B,t).V.k);
+function pousseM(c,t,B,M){if(t<B.t-BUTE-.02||t>=B.t1)return;const e=MA_.etat(B,t),V=e.V,uF=V.k,F=duel(M,uF),k=sm(w(t,B.t-BUTE,B.t-BUTE+.2)),q=LB.marteler.bat(B.tc,t),n=V.L.length/B.tc.length,G=[HX+112+V.dx,GY-84];
+ /* l'encre qui file de ses mains à la boule ; l'onde qui y court annonce chaque choc */if(uF<.95)EF.flot(c,v=>duel(M,lp(1,uF,v)),v=>(9+13*v)*k*(1-.35*n)*(1+(V.sp==null?0:.42*Math.exp(-Math.pow((v-V.sp)/.2,2)))),0,1,t,'encre7',{clair:.5,nl:6,nf:10});
+ /* notre lumière : elle grossit à chaque appui, de la vitre à la boule */if(V.L.length)EF.flot(c,v=>{const u=lp(-.02,uF,v),p=duel(M,Math.max(0,u));return[lp(G[0],p[0],w(v,0,.2)),lp(G[1],p[1],w(v,0,.2))]},v=>(9+15*n+8*q)*(.6+.4*v)*(1+.16*Sn(v*17-t*27)),0,w(t,B.t,B.t+.07),t,'or',{nl:14,nf:24,vit:820});
+ lueur(c,F[0],F[1],120+90*q,'255,206,120',V.L.length?.4+.45*q:0);boule(c,F[0]+2.4*Sn(t*71),F[1]+2*Cs(t*83),CLR*1.12*(1+.07*q),t,1,OB);
+ if(V.fr<.3)EF.choc(c,[F[0]-24,F[1]],V.fr,.5,'encre7',3);for(const h of B.tc){const d=t-h-.05;if(d>=0&&d<.4)EF.choc(c,duel(M,Math.max(0,uF-.1)),d,.6+.45*n,'or',(h*31)|0)}}
 /* ---- le point faible ---- l'encre se retire d'un seul endroit, l'étoile d'or du jeu y brille. op : il s'ouvre, tp : on frappe, fe : notre esprit s'en saisit */
 function ouvertO(c,t,p,op,tp,fe){const k=sm(w(t,op,op+.22))*(1-sm(w(t,fe,fe+.14)));if(k<=.01)return;const q=.86+.14*Sn((t-op)*15),h=t>=tp+.07?1.35:1;lueur(c,p[0],p[1],(74+66*k)*h,'255,196,104',.95*k*q);lueur(c,p[0],p[1],36*q*h,'255,240,200',k);
  LB.fx.etoile(c,p[0],p[1],(13+21*k)*q*h,8,t*1.4,'#ffd98c',.42);LB.fx.etoile(c,p[0],p[1],(8+14*k)*q*h,8,t*1.4+.39,'#fffaf0',.5)}

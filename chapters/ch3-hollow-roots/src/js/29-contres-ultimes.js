@@ -1,10 +1,10 @@
 /* ---------- contres finaux : les trois ultimes (planche docs/planches/contres-finaux-suite.html, validée le 25 déc. 2026 ; scènes de src-contres-rages/contres7.js) ----------
    Chef : le marteau de feu l'enfonce dans son trône. Souche : trois coups de hache, elle s'ouvre jusqu'aux racines. Cerf : trois flèches de feu. La scène continue dans la fin de la phase, sur la même horloge.
    Le bois ôté l'est pour de vrai : les pièces cuites du boss sont recopiées, entaillées, et gardées ainsi jusqu'à la fin (sou, tor). ---------- */
-{const EL=CF3.EL,ESP=LB.esprit,Z=LB.grands,{TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,corps,brume,charge}=Z,PI=Math.PI,BO=['#1a130c','#3a2a1a','#6b5233','#b8955c'];
+{const EL=CF3.EL,ESP=LB.esprit,Z=LB.grands,{TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,corps,charge}=Z,PI=Math.PI,BO=['#1a130c','#3a2a1a','#6b5233','#b8955c'];
 const jour=(c,x,y,e,r)=>{if(e<.02)return;const G=c.createRadialGradient(x,y,12,x,y,r||360);G.addColorStop(0,'rgba(255,232,170,'+.8*e+')');G.addColorStop(.35,'rgba(240,160,66,'+.35*e+')');G.addColorStop(1,'rgba(150,70,20,0)');c.fillStyle=G;c.fillRect(-150,-150,1260,860)};
 /* poussière soulevée : claire, ronde, elle naît vite, s'étale et monte */
-const poudre=(c,x,y,u,k,sd)=>{if(u<=0||u>1.4)return;const q=u/1.4,l=300*k,h=200*k;brume(c,[x-l,y-h,x+l,y+70*k],g=>{for(let i=0;i<22;i++){const s=i%2?1:-1,v=HZ(i,sd+1),d=(10+200*v)*k*eo(q*1.6),R=(30+34*HZ(i,sd+2))*k*(.4+.8*eo(q*1.5))*(1.15-.55*v),a=.34*Math.min(1,u*9)*(1-sm(w(q,.12,1)))*(1-.4*v),X=x+s*d,Y=y-(6+(70-40*v)*HZ(i,sd+3))*k*eo(q*1.3),G=g.createRadialGradient(X-R*.2,Y-R*.3,R*.08,X,Y,R);G.addColorStop(0,'rgba(226,196,146,'+a+')');G.addColorStop(.55,'rgba(168,132,88,'+a*.8+')');G.addColorStop(1,'rgba(96,72,48,0)');g.fillStyle=G;g.fillRect(X-R,Y-R,2*R,2*R)}})};
+const poudre=(c,x,y,u,k,sd)=>{if(u<=0||u>1.4)return;LB.matiere.bouffee(c,'brune',x,y+4,u,230*k,95*k,sd,{dur:1.45,v:.56})};
 /* le corps du boss sous les coups : il ploie (P : force par coup), vibre, prend la lumière de l'esprit sur son côté gauche */
 const plie=(E,C,P,o)=>(c,fn,u)=>{const v=ESP.vie(E,u)*(E.bras?.6:1),e=cl(sec(u,C,1));let pl=0,x=0;C.forEach((h,n)=>{const d=u-h;if(d<0)return;pl-=P[n]*Math.min(1,d/.04)*Math.exp(-d*3.6);x+=70*P[n]*Math.exp(-d*7)*Math.sin(d*80)});EL.corps(c,g=>{g.save();g.transform(1,0,pl,1,-pl*(o&&o.sol||480)+x,o&&o.y?o.y(u):0);fn(g);g.restore()},{sombre:.3*v,nuit:'12,8,10',bord:[6,-2,'#ffcf7a',Math.max(.85*v,e)],dedans:o&&o.dedans?g=>o.dedans(g,u):null,z:[230,-200,1100,900]})};
 

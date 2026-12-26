@@ -22,6 +22,10 @@ function cedeC4(G){domeBrise();S.held=false;G.act.forEach(a=>{if(a.rel==null)a.r
 /* l'image : le dôme entier, qui prévient, ou ses éclats, dans sa couleur */
 const eclateC4=()=>{const u=S.brise?gt-S.brise.t:-1;return u>=0&&u<LB.DOME_CRUSH?u:-1};
 function domeC4(c,x,y,a,T){const u=eclateC4();if(u>=0)LB.domeCrush(c,x,y,LB.DOME_FX.r,u/LB.DOME_CRUSH,{ca:CASSE.angle,bleu:S.brise.bleu});else if(a>0)LB.drawDome(c,x,y,{a,t:T,warn:alerteC4()})}
-/* rayon de ce qui tourne autour de lui (1 : sa place) ; rayon du souffle : il s'écarte autour du dôme, il colle à lui quand il n'y en a pas */
+/* rayon de ce qui tourne autour de lui (1 : sa place) ; rayon du souffle : il s'écarte autour du dôme, il colle à lui quand il n'y en a pas ; un dôme levé depuis la dernière casse compte comme neuf */
 const pinceC4=()=>{const u=S.serre!=null?gt-S.serre:-1;return u<0?1:1-CASSE.serre*(u<CASSE.chute?Math.pow(u/CASSE.chute,2):1-es((u-CASSE.chute)/CASSE.rend))};
-const colleC4=(R,T)=>{if(T<R.h1-CASSE.fin||R.kd==null){const u=S.brise?gt-S.brise.t:-1,a=S.held?LB.domeAlpha(gt-S.pressT):0;R.kd=1-CASSE.colle*(u>=0?Math.pow(cl(u/CASSE.chute),2):Math.pow(1-a,3))}return R.kd};
+/* personne sous le dôme : ce qui tourne se referme sur lui, puis touche ; b.pince, une seule fois. Un dôme levé à temps le repousse */
+const serreC4=(b,t,e)=>{if(tenuC4()){if(b.pince)S.serre=null;return}if(!b.pince&&t>=e-CASSE.chute){b.pince=true;S.serre=gt}};
+/* ce que le dôme porte : 1 levé, 0 absent ou brisé ; q garde la dernière valeur, le sort finit sur ce qu'il a trouvé */
+const porteC4=(q,fin)=>{if(!fin||q.kd==null){const u=S.brise&&!(S.held&&S.pressT>S.brise.t)?gt-S.brise.t:-1;q.kd=S.held&&!(u>=0&&u<CASSE.chute)?LB.domeAlpha(gt-S.pressT):u>=0?Math.max(0,1-Math.pow(u/CASSE.chute,2)):0}return q.kd};
+const colleC4=(R,T)=>{if(T<R.h1-CASSE.fin||R.kd==null){const u=S.brise&&!(S.held&&S.pressT>S.brise.t)?gt-S.brise.t:-1,a=S.held?LB.domeAlpha(gt-S.pressT):0;R.kd=1-CASSE.colle*(u>=0?Math.pow(cl(u/CASSE.chute),2):Math.pow(1-a,3))}return R.kd};

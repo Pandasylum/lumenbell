@@ -54,4 +54,4 @@ const jets=(c,p,u,n,v,sd,an,ou,tn)=>{if(u<0||u>.95)return;const G=[],B=[];for(le
 const choc=(c,P,d,k,tn,sd)=>{TN=tn;if(d<.7)choc6(c,P,d*.64,k,tn,sd%50)};
 const explose=(c,P,d,k,tn,sd)=>{const l=.9;if(d<0||d>=l)return;TN=tn;const v=.25+.75*(1-Math.pow(1-cl(d/l*1.5),3)),f=1-d/l;lueur(c,P[0],P[1],(150+150*v)*k,ORL,.7*f);lueur(c,P[0],P[1],110*k*(1+v),'255,244,214',f*f);boule6(c,d*1.4+sd,P,null,v,f,96*k,sd%50);LB.fx.gerbe(c,P[0],P[1],d/l,20,170*k,'#ffd58a',sd%50)};
 const jet=(c,t,A,F,l,tn)=>{TN=tn==='or'?'acier':tn;jetFeu(c,t,A,F,l,{or:tn==='or'})};
-return{masse,grains:grainsM,bande:bandeC,jets,choc,explose,jet,TM}})();
+return{GAM,masse,grains:grainsM,bande:bandeC,jets,choc,explose,jet,TM}})();

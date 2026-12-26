@@ -10,7 +10,7 @@ const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,large:1.5,coupe:.14,pied:46,bo
 /* l'état du dôme, lu une fois par image (au combat, et dans l'entrée de la phase III où le Veilleur montre le geste) : k, dôme levé (0 à 1) ; z, sa hauteur s'il tombe ; r, son rayon ; X, son centre ; pa, le sort qui vient de passer (le dôme reste sous lui, il ne retombe pas) */
 let E={t:null};
 function etat(){if(E.t===gt&&E.s===S&&E.h===S.held)return E;
-  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
+  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&gt<(h.ts!=null?h.ts+h.D:h.k==='giant'?h.tb:-9)+TENIR.apres);
   const k=S.cine&&!en?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
   return E={t:gt,s:S,h:S.held,k,z:u>=1?1:1-u*u,r:R*(1-Math.pow(1-k,3)),X:HX-(LX-NV.TX),pa}}
 const pt=(a,r)=>{const e=etat();return[e.X+Math.cos(a)*r,G-Math.sin(a)*r*e.z]};
@@ -114,4 +114,19 @@ function lameFond(c,L,i,w,h,front,gr){const th=L.th.find(q=>q.vg===i&&q.hold);if
   return th.res==='hit'?2:1}
 /* la planche que porte la grande lame retombe plus tard (vaguesTenues) : u, l'heure de la scène ralentie de l'impact de la lame jusqu'à elle */
 function retard(L,u){const p=L.th.find(q=>q.pousse&&q.k==='lame');return p&&u>6.8?6.8+(u-6.8)/(1+p.pousse/L.f):u}
-return{H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
+/* ce qui reste du dôme sous le sort qui vient de passer, et ce que le dôme porte (0 : rien, le sort va sur le Veilleur) */
+const reste=()=>{const e=etat();return e.pa?1-cl((gt-e.pa.okT)/TENIR.apres):0},porteur=()=>{const e=etat();return e.k*e.z},centre=()=>etat().X;
+const tenuPar=(th,fin)=>{if(gt<fin||th.kd==null)th.kd=porteur();return th.kd};   // ce que le dôme porte est gardé à la fin : le sort finit sur ce qu'il a trouvé
+/* le son des cloches qui l'encerclent : de chaque gueule partent des ondes qui touchent le bord du dôme à l'heure du coup, s'y écrasent et courent dessus ; sans dôme, elles se referment sur lui.
+   L : [{m, h}] gueule et heure du coup */
+const lame=LB.flot(0,0,R,[1,1,1]).lame,CL_T={vol:.34,n:3,pas:.06,ouv:.5,court:.3,ferme:.1};
+function cloches(c,th,L,fin){const k=tenuPar(th,fin)*(gt<fin?1:reste()),X=centre(),Y=G-34;
+  L.forEach((q,n)=>{const u=gt-q.h;if(u<-CL_T.vol||u>CL_T.court+.1||th.res==='hit'&&q.h-CL_T.vol>th.okT)return;const B=th.gueules||(th.gueules=[]);if(u<.04||!B[n])B[n]=[...q.m];const[mx,my]=B[n],   /* l'onde garde son point de départ : la cloche peut repartir */
+    d=Math.hypot(X-mx,Y-my),a=Math.atan2(Y-my,X-mx),A=Math.atan2(G-my,mx-X),r=R+Z.marge,E=pt(cl(A/PI)*PI,r),dE=Math.max(26,Math.hypot(E[0]-mx,E[1]-my));
+    poser(c,()=>{for(let i=0;i<CL_T.n;i++){const w=u-i*CL_T.pas,v=(w+CL_T.vol)/CL_T.vol;if(v<=0)continue;
+        /* l'onde vole : un arc épais au milieu, effilé aux bouts */
+        const trav=th.kd<.5,fr=v<1?lp(10,dE,v):trav?lp(dE,d,Math.min(1,w/CL_T.ferme)):dE,al=v<1?Math.min(1,v*3):trav?1-cl((w-CL_T.ferme*.6)/.12):1-cl(w/.09);if(al>0){const P=[];for(let j=0;j<=16;j++){const b=a+(j/8-1)*CL_T.ouv*(1.15-.35*Math.min(1,v))*(trav?1.3:1),s=Math.sin(PI*j/16);P.push([mx+Math.cos(b)*fr,my+Math.sin(b)*fr,((trav?8.5:6)-i*1.3)*s])}lame(c,P,1.7,`rgba(150,240,255,${.34*al})`);lame(c,P,.8,`rgba(244,255,255,${.9*al})`)}
+        /* puis elle court sur la courbe, des deux côtés du choc */
+        if(k>.05&&w>0&&w<CL_T.court){const f=w/CL_T.court,e=1-Math.pow(1-f,2),h=cl(A/PI)*PI;for(const s of[-1,1]){const P=[];for(let j=0;j<=16;j++){const b=h+s*lp(Math.max(0,e-.45),e,j/16)*1.7;if(b<0||b>PI)continue;const p=pt(b,r+3+i*5);P.push([p[0],p[1],6.4*Math.sin(PI*j/16)*(1-f)])}if(P.length>3){lame(c,P,1.6,`rgba(150,240,255,${.4*k})`);lame(c,P,.8,`rgba(244,255,255,${.95*k})`)}}}}
+      if(u>0&&u<.25){const p=k>.5?E:[X,Y];lueur(c,p[0],p[1],70,'214,250,255',.7*(1-u/.25))}})})}
+return{cloches,reste,porteur,centre,H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();

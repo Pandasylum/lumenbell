@@ -33,6 +33,13 @@ function coupsP2(c,s,t,T,st,nuit,dev){const {S01}=O2,fl=VY+8,part=s.part;
     if(k==='leurre'&&part===2&&b.res!=='renvoye')dev.push(()=>SO4.eclats(c,P2G.lame[0],P2G.lame[1],u,{n:12,v:220,s:7,seed:29,sol:fl}))}}
 /* d'où part un éclat renvoyé : la vitre visée, ou l'éclat de la rosace au sol */
 const sourceP2=b=>b.v!=null?P2D.PANES[b.v].c:[P2D.SOL[P2D.VISE].p.x,P2D.SOL[P2D.VISE].p.y];
+/* tant qu'elle pèse, sa glace râpée passe par-dessus le dôme et retombe derrière lui (LB.flot, comme l'encre et le brame) ; dôme brisé, elle le traverse */
+const hz=FEU4.HZ,TAI={D:[.06,.28,.34],filets:13,puces:46,ep:58},FT=LB.flot(VX,VY,LB.DOME_FX.r,TAI.D);
+function coulee(c,t,b){const t0=b.t-b.long,t1=b.t,kd=porteC4(b,t>=t1),S0=[VX+132,VY-122],T=FT.fin;if(t<t0||t>t1+T)return;const at=(l,a)=>FT.chemin(S0,l,TAI.ep,a,kd);
+  for(let i=0;i<TAI.filets;i++){const pe=.34+.2*hz(i,31),l=hz(i,32);for(let n=0;;n++){const de=t0+pe*(n+hz(i,33))-.1;if(de>t||de>t1-.02)break;const a=t-Math.max(t0,de),P=[];if(a>T+.24)continue;
+      for(let j=0;j<=12;j++){const e=a-.22*(1-j/12);if(e<0||e>T)continue;const p=at(l,e);P.push([p[0],p[1],(1.4+4*hz(i,34))*Math.sin(Math.PI*j/12)*Math.min(1,(T-e)*6)])}
+      if(P.length>3){FT.lame(c,P,1.6,'rgba(120,196,226,.3)');FT.lame(c,P,.8,'rgba(226,246,252,.8)')}}}
+  for(let i=0;i<TAI.puces;i++){const de=t0+(t1-t0)*(i+hz(i,35))/TAI.puces,a=t-de;if(a<0||a>T)continue;const p=at(hz(i,36),a),s=(2.4+4.6*hz(i,37))*Math.min(1,(T-a)*5),r=a*9+i;c.fillStyle=i%3?'#d9f1f8':'#8fcfe4';c.beginPath();c.moveTo(p[0]+Math.cos(r)*s*1.7,p[1]+Math.sin(r)*s*1.7);c.lineTo(p[0]+Math.cos(r+2)*s,p[1]+Math.sin(r+2)*s);c.lineTo(p[0]+Math.cos(r+3.9)*s*.8,p[1]+Math.sin(r+3.9)*s*.8);c.fill()}}
 /* la grande taille pèse sur le dôme : contact, puis de petits éclats jusqu'à ce que sa glace cède */
 function racleP2(c,t,b,sol){const e=t-b.t+b.long,P=[VX+104,VY-90];SO4.choc(c,e,P);SO4.eclats(c,P[0],P[1],e,{n:8,v:220,s:6,seed:51,a0:-2.4,da:2.2,sol,vie:.6});
   for(let i=1;i<6;i++)SO4.eclats(c,P[0]-2*i,P[1]+3*i,e-i*.1,{n:3+(i>3?2:0),v:150+20*i,s:4+i*.5,seed:51+i,a0:-2.2,da:2.4,sol,vie:.5})}
@@ -40,7 +47,8 @@ function racleP2(c,t,b,sol){const e=t-b.t+b.long,P=[VX+104,VY-90];SO4.choc(c,e,P
 function chocsP2(c,s,t){const fl=VY+8,B=P2G.bouclier,X=(u,p,o)=>SO4.eclats(c,p[0],p[1],u,Object.assign({a0:-1.9,da:2.6,sol:fl},o));
   for(const b of s.b){const U=b.t,u=t-U,k=b.k;if(u<-1.6||u>1.2)continue;
     if(k==='estoc'){SO4.choc(c,u,[B[0]+26,B[1]-8]);X(u,[B[0]+30,B[1]-8],{n:12,v:240,s:7,seed:11})}
-    else if(k==='taille'){if(b.long)racleP2(c,t,b,fl);SO4.choc(c,u,[VX+104,VY-88]);X(u,[VX+100,VY-90],{n:b.big?34:22,v:b.big?420:320,s:b.big?14:10,seed:13,a0:-2.7,da:2.9,vie:1})}
+    else if(k==='taille'&&b.perce){const Q=[VX+8,VY-62],Z=[VX-46,fl];SO4.choc(c,u,Q);X(u,Q,{n:16,v:300,s:9,seed:13,a0:Math.PI,da:2.2,vie:1});SO4.choc(c,u-.08,Z);X(u-.08,Z,{n:18,v:300,s:11,seed:57,a0:-2,da:2.4,vie:1})}
+    else if(k==='taille'){if(b.long){coulee(c,t,b);racleP2(c,t,b,fl)}SO4.choc(c,u,[VX+104,VY-88]);X(u,[VX+100,VY-90],{n:b.big?34:22,v:b.big?420:320,s:b.big?14:10,seed:13,a0:-2.7,da:2.9,vie:1})}
     else if(k==='rtap'){SO4.choc(c,u,[B[0]+22,B[1]]);X(u,[B[0]+26,B[1]],{n:9,v:200,s:6,seed:43})}
     else if(k==='leurre'&&b.v!=null&&b.res!=='renvoye')X(u,sourceP2(b),{n:14,v:150,s:6,seed:31,a0:0,da:TAU,sol:VY+4,vie:.9});
     else if(k==='retour'){const A=sourceP2(b.src),d=(t-b.de)/(U-b.de),Z=[VX+70,VY-70];if(d>0&&d<1)NS2.vol(c,q=>[lerp(A[0],Z[0],q),lerp(A[1],Z[1],q)-50*Math.sin(Math.PI*q)],es(d),9,26+18*es(d),t,t*11);SO4.choc(c,u,Z);X(u,Z,{n:12,v:220,s:7,seed:37,a0:0,da:TAU,sol:VY+6})}
@@ -116,7 +124,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1-(b.long||0),.6)),b.big)}}}
   SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);if(CF4.est('forge'))CF4.tole.vole(c,CF4.u);if(CF4.est('sent2'))CF4.sent2.derriere(c,CF4.u);
   /* le Veilleur */
-  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0)o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
+  const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0||S.pl.s==='recover')o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);domeC4(c,VX,VY,v.dome,T);if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
   for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
   for(const q of ronde)if(q.dev)refletP2(c,q);if(vr>0)anneau(60,false);for(const f of dev)f();

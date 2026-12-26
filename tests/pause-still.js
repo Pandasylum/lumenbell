@@ -12,7 +12,8 @@ for(const id of list){
     for(const f of['drawImage','fillRect','stroke','fill']){const o=CanvasRenderingContext2D.prototype[f];CanvasRenderingContext2D.prototype[f]=function(){if(this.canvas&&this.canvas.id==='c')window.__n++;return o.apply(this,arguments)}}});
   await pg.goto('file://'+path.resolve(__dirname,'../site/'+id+'/index.html'));await pg.waitForTimeout(1500);
   await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');if(d){d.click();document.querySelector('#mphP [data-ph="1"]').click()}});await pg.waitForTimeout(300);
-  for(let i=0;i<40;i++){const s=await pg.evaluate(()=>{const g=document.getElementById('go');return g&&g.offsetParent!==null});if(s)break;await pg.keyboard.press('Enter');await pg.evaluate(()=>{const k=document.getElementById('skip');k&&!k.hidden&&k.click()});await pg.waitForTimeout(300)}
+  for(let i=0;i<40;i++){/* d'un seul tenant : une carte apparue entre le contrôle et un vrai Entrée se validait toute seule, le combat courait sans joueur et le Veilleur était déjà tombé au moment de la pause */
+    const s=await pg.evaluate(()=>{const g=document.getElementById('go');if(g&&g.offsetParent!==null)return true;for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{key:'Enter',code:'Enter',bubbles:true,cancelable:true}));const k=document.getElementById('skip');k&&!k.hidden&&k.click();return false});if(s)break;await pg.waitForTimeout(300)}
   await pg.evaluate(()=>{const g=document.getElementById('go');g&&g.click()});await pg.waitForTimeout(1500);
   const pau=()=>pg.evaluate(()=>{const p=document.getElementById('pause');return !!p&&!p.hidden});
   for(let i=0;i<60;i++){await pg.keyboard.press('p');await pg.waitForTimeout(250);if(await pau()){await pg.keyboard.press('p');await pg.waitForTimeout(300);break}   // attend la fin des cinématiques d'entrée

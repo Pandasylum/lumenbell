@@ -9,7 +9,7 @@ const glacon=(c,x,y,a,l)=>G4.dEclat(c,x,y,a,l/23);
 function eclats(c,x,y,u,o){const n=o.n||14,vie=o.vie||.8;if(u<0||u>vie)return;const r=rn(o.seed||3),k=u/vie,g=c.globalAlpha,v0=o.v||260;c.globalAlpha=g*(1-k*k*k);
   for(let i=0;i<n;i++){const a=(o.a0==null?-Math.PI:o.a0)+r()*(o.da==null?Math.PI:o.da),v=v0*(.35+r()),s=(o.s||7)*(.5+r()),w=(r()-.5)*16,ph=r()*TAU,px=x+Math.cos(a)*v*u;let py=y+Math.sin(a)*v*u+450*u*u,ro=ph+w*u;if(o.sol!=null&&py>o.sol){py=o.sol+(i%3)*2;ro=i%2?.1:-.1}glacon(c,px,py,ro,s*1.35)}
   c.globalAlpha=g;FX.gerbe(c,x,y,Math.max(.001,k*.9),Math.round(n*.8),v0*.42,o.feu?'#ffc768':'#f7fffa',o.seed||3)}
-function choc(c,d,p){if(d<0||d>.3)return;const v=d/.3;FX.lames(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),FROID3);FX.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)}
+function choc(c,d,p){if(d<0||d>.3)return;const v=d/.3;LB.matiere.rais(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),FROID3);FX.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)}
 /* ---------- givre sur la lame ---------- */
 const surLame=(c,st,f)=>{c.save();c.beginPath();c.rect(-300,-300,1600,GY+297);c.clip();c.translate(SX+st.H[0],GY+st.H[1]);c.rotate(st.A);f();c.restore()},C_=cristal;
 function pointeLame(c,st,k){if(k<=0)return;const q=Math.PI/2;surLame(c,st,()=>{for(const [x,y,a,l,w,v] of [[168,-3,q-.5,40,6,-.1],[168,3,q+.5,42,6,.02],[186,-3,q-.34,40,6,.02],[150,3,q+.7,28,5,.08],[150,0,q,116,12,.06],[190,4,q+.28,46,6,.1]])C_(c,x,y,a,l*k,w*k,v)});if(k>.9)FX.etoile(c,SX+st.H[0]+Math.cos(st.A)*266,GY+st.H[1]+Math.sin(st.A)*266,12,4,gt*2,'#fbfff6',.3)}
