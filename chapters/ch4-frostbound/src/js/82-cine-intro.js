@@ -211,7 +211,7 @@ const n3=(p,t,lt,st,c)=>{avec(CT4.i3,'cam',C3,()=>avec(VG,'tu',true,()=>i3(p,t,l
   /* la chaleur bat tant qu'elle vit */lueur(c,lx,ly,300+16*Math.sin(t*11),.5*fl,'255,176,92');
   lueur(c,lx,ly,260,.7*bo(lt,2.7,.3,1.2),'190,232,248');
   const pulse=.5+.5*Math.sin(t*1.7);nuit(c,lp(.5,.74,g),[[lx,ly+20,340,.95*fl+.45*g],[430,330,420,lp(.75,.9,g)]],'#020a22',P1D.Q.vig);c.restore();
-  /* le givre gagne l'objectif */{const k=q01(lt,3.2,7.6);if(k>0){c.save();c.globalAlpha=.85;for(let i=0;i<64;i++){const s=i%2?1:-1,v=((i*37)%64)/64,y=-10+v*570,x=s>0?968:-8,l=(24+66*Math.pow(Math.abs(v-.5)*2,1.2)+46*h2(i,45))*k;cristal(c,x,y,-s*(PI/2)+(v-.5)*s*1.1+(h2(i,46)-.5)*.8,l,5+5*h2(i,47),.06)}c.restore()}}};
+  /* le givre gagne l'objectif, depuis les vrais bords de l'image (ailes comprises) */{const k=q01(lt,3.2,7.6),wg=LB.cine.wing();if(k>0){c.save();c.globalAlpha=.85;for(let i=0;i<64;i++){const s=i%2?1:-1,v=((i*37)%64)/64,y=-10+v*570,x=s>0?968+wg:-8-wg,l=(24+66*Math.pow(Math.abs(v-.5)*2,1.2)+46*h2(i,45))*k;cristal(c,x,y,-s*(PI/2)+(v-.5)*s*1.1+(h2(i,46)-.5)*.8,l,5+5*h2(i,47),.06)}c.restore()}}};
 /* ---- 4 : au ras de la glace ; sous ses pas, quelque chose d'énorme passe ; puis l'étendue, et sa lumière ---- */
 const C4=cam4([[0,1.95],[2.0,2.0],[4.6,1.06],[7,1.0]],[[0,246],[2.0,290],[4.6,500]],[[0,64],[2,70],[4.6,176]]);{const A=CT4.i4,pi_=C4.y,z=C4.z;C4.y=t=>A.y-pi_(t)/z(t)}
 /* l'ombre du Grand Blanc, vue à travers la glace : dos, nageoires, queue ; ses yeux s'allument un instant */
