@@ -11,7 +11,7 @@ const CAM={i1:cad([0,1.12,520,268],[6.6,1.5,548,226]),
 /* le Veilleur sur le chemin : place, taille selon la distance */
 const surC=u=>{const p=X5.surCh(u);return[p[0],p[1]+2,.56*(p[1]-380)/92]};
 /* sa silhouette de dos, et son ombre */
-const veil=(c,x,y,s,t,pose,o)=>{c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='rgba(4,5,10,.42)';c.beginPath();c.ellipse(0,1,42,5,0,0,7);c.fill();LB.drawWatcher(c,0,0,pose,t,{id:'c5',lanternCol:LB.BRAND.lantern,...o});c.restore()};
+const veil=(c,x,y,s,t,pose,o)=>{c.save();c.translate(x,y);c.scale(s,s);K5.ombre(c,0,1,(42)*1.25,(5)*1.5,0.59);LB.drawWatcher(c,0,0,pose,t,{id:'c5',lanternCol:LB.BRAND.lantern,...o});c.restore()};
 /* deux taches de brume, cuites : la fine et la rase */
 for(const [n,L] of [['voile5',[[0,'148,144,150,.3'],[.55,'140,136,143,.15'],[1,'140,136,143,0']]],['rase5',[[0,'146,142,148,1'],[.5,'146,142,148,.45'],[1,'146,142,148,0']]]])
   CINE5.piece(n,()=>LB.cacheLayer(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);for(const [u,v] of L)g.addColorStop(u,'rgba('+v+')');c.fillStyle=g;c.fillRect(0,0,128,128)},{k:1}));

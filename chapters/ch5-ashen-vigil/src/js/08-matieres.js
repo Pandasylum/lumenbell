@@ -107,6 +107,7 @@ function tas(c,P,h,seed,o){o=o||{};const r=rn(Math.abs(seed)*13+7),at=courbe(P),
 const depot=(c,x0,x1,y,h,seed,v)=>tas(c,[[x0,y],[lp(x0,x1,.5),y],[x1,y]],h*1.25,seed,{sol:1,v}),nappe=(c,P,h,seed,o)=>tas(c,P,h*.95,seed,o);
 /* ombre au contact : fondue, plus dense au ras de l'objet */
 function ombre(c,x,y,rx,ry,a){c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(4,5,10,'+a+')');g.addColorStop(.45,'rgba(4,5,10,'+a*.72+')');g.addColorStop(.75,'rgba(4,5,10,'+a*.24+')');g.addColorStop(1,'rgba(4,5,10,0)');c.fillStyle=g;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()}
+/* arête usée : le jour y accroche par longueurs inégales, elle a perdu des éclats */const arete=(c,L,m,v,w,seed)=>{const r=rn(Math.abs(seed*53|0)+3),D=[0];for(let i=1;i<L.length;i++)D.push(D[i-1]+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const Z=D[D.length-1],p=d=>{let i=1;while(i<D.length-1&&D[i]<d)i++;const u=(d-D[i-1])/(D[i]-D[i-1]||1);return[lp(L[i-1][0],L[i][0],u),lp(L[i-1][1],L[i][1],u)]};for(let d=0;d<Z;){const e=Math.min(Z,d+14+46*r()),M=[];for(let k=0;k<=5;k++)M.push(p(lp(d,e,k/5)));K5.ligne(c,M,T(m,cl(v-.26*r()),.6+.35*r()),w*(.55+.6*r()));if(r()<.4){const a=p(e),z=1.4+2*r();poly(c,[[a[0]-z*1.6,a[1]-.6],[a[0],a[1]-z],[a[0]+z*1.3,a[1]-.4],[a[0],a[1]+.9]],T(m,cl(v-.5),.8))}d=e+(r()<.4?3+5*r():0)}};
 /* ---- fer forgé ---- un anneau épais : le jour vient d'en haut à gauche, tout le tour ; le dessous tombe dans l'ombre, la rouille mange par plaques. Pas de contour */
 function tore(c,x,y,rx,ry,w,v,o){o=o||{};const a0=o.a0||0,a1=o.a1==null?TAU:o.a1,ro=o.ro||0,S=(l,col,dx,dy,b0,b1)=>{c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.ellipse(x+dx*w,y+dy*w,rx,ry,ro,b0==null?a0:b0,b1==null?a1:b1);c.stroke()};c.lineCap=o.a1==null?'butt':'round';
   S(w,T('fer',v*.28),0,0);S(w*.78,T('fer',v*.62),-.06,-.08);S(w*.5,T('fer',v),-.12,-.15);
@@ -128,4 +129,4 @@ function lanterne(c,x,y,s,k,o){o=o||{};c.save();c.translate(x,y);c.rotate(o.a||0
   if(ch<.05)m('M-14 -8.600Q0 -5.4 14 -8.6',1.2,.8);m('M-10.6 11.400Q0 14.4 10.6 11.4',1,.75);tore(c,.2,-29.600,2.900,3.700,1.900,.5);c.restore()}
 /* maillon et chaîne de fer */
 function chaine(c,L,s,n,v){for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),a=Math.atan2(q[1]-p[1],q[0]-p[0]),f=i%2;tore(c,p[0],p[1],s*1.05,f?s*.2:s*.62,s*.46,v||.4,{ro:a})}}
-return{R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,tas,monceau,onde,courbe,grain,trait,ombre,tore,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
+return{arete,R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,tas,monceau,onde,courbe,grain,trait,ombre,tore,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
