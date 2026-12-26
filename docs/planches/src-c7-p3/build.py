@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planches des sorts de l'Umbryn (C7, phase III). Usage : python3 build.py 1|2|3 [sortie].
+"""Planches des sorts de l'Umbryn (C7, phase III). Usage : python3 build.py 1|2|3 [sortie] [n]. n : une page courte, cette attaque seule (partie 3).
 Tout le combat de la phase II (src-c7-p2) est lu par son propre build.py, sans copie : une retouche faite là-bas arrive ici. S'y ajoutent la forme finale (src-umbryn) et les géants (src-c7-communs)."""
 import sys,pathlib,json,re
 sys.dont_write_bytecode=True
@@ -139,11 +139,13 @@ def script(p):
     return js
 if __name__=='__main__':
     p=int(sys.argv[1]);out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c7-umbryn-partie%d.html'%p)
-    js=script(p);bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('esprit.js')+own('partie%d.js'%p)
+    js=script(p);seule=int(sys.argv[3]) if len(sys.argv)>3 else 0
+    if seule:js=un(js,'return{SONS:IMP_.SONS,plans:PLANS','PLANS.splice(0,PLANS.length,PLANS[%d]);\nreturn{SONS:IMP_.SONS,plans:PLANS'%(seule-1))
+    bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('esprit.js')+own('partie%d.js'%p)
     bruits=json.dumps({n:b64(R/'shared/sounds'/(n+'.mp3')) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)'",bl))) if (R/'shared/sounds'/(n+'.mp3')).exists()})
     mus=H/('musique-%d.mp3'%p)
     page=(P2/'page.html').read_text(encoding='utf-8')
-    page=page.replace('Chapitre VII · Le Premier','Chapitre VII · Phase III, '+NOM[p])
+    page=page.replace('Chapitre VII · Le Premier','Chapitre VII · Phase III, '+NOM[p]+(', attaque %d'%seule if seule else ''))
     page=un(page,"if(r===1)b.textContent=un?'Raté':'Ne fait rien';","b.textContent=(p.noms||{})[r]||['Réussi',un?'Raté':'Ne fait rien','Dôme lâché trop tôt','Dôme trop tard','Jamais relâché'][r];if(p.cas&&r>p.cas)b.disabled=true;")
     page=page.replace('/*BRUITS*/',bruits).replace('/*FONTS*/',rd('build/fonts.css')).replace('/*VOIX*/','').replace('/*MUS*/','data:audio/mpeg;base64,'+b64(mus) if mus.exists() else '').replace('/*JS*/',js,1)
     out.write_text(page,encoding='utf-8');print(out,out.stat().st_size)
