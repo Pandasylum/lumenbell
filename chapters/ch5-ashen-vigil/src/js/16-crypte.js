@@ -62,7 +62,6 @@ function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
     brise(c,J1,T('pierre',.2,.7),1.2);for(let i=2;i<SB.length-1;i++)if(RB()<.5)brise(c,[SB[i-1],SB[i]],T('pierre',.95,.7),1.1)}}
   /* piliers ronds */D.pilier(c,66,400,306,21,{sd:1,k:.34,v:.1});D.pilier(c,-104,406,312,24,{sd:1,k:.16,v:.07});D.pilier(c,1012,402,308,25,{sd:-1,k:.72,v:.1});
   if(PILC)moignons(c);else{fut(c,1);jours(c)}
-  D.banniere(c,-20,112,58,168,.16,7);D.banniere(c,1078,120,54,160,.24,8);
   /* ---- sol : dalles sombres, un pan de jour couché dessus ---- */
   const so=(q,a,b,x)=>D.dalles(x||c,V,394,q,15,a==null?{w:112}:{w:112,x0:a,x1:b});so((x,y)=>.15+.03*Math.sin(x*.01)-.05*((y-394)/150));
   D.penombre(c,[[556,392],[1000,392],[1132,602],[416,602]],16,z=>so(()=>.34,390,1130,z));D.penombre(c,[[600,392],[962,392],[1069,602],[490,602]],16,z=>so((x,y)=>.66-.12*((y-394)/150),460,1100,z));
@@ -71,7 +70,8 @@ function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
   /* là où tombent les filets des chapiteaux */D.tas(c,[[88,409],[106,407],[128,409]],9,41,{sol:1,v:.42});D.tas(c,[[482,414],[498,411],[520,414]],10,42,{sol:1,v:.6});
   D.bloc(c,120,418,34,15,.2,.05);D.bloc(c,398,430,44,20,.3,-.08);D.bloc(c,364,436,20,11,.26,.2);
   /* le sentier des soirs : les dalles nettes, de la nef au tabouret */{c.save();c.globalAlpha=.5;for(let i=0;i<11;i++){const u=i/10,x=lp(300,650,u),y=lp(408,446,Math.sqrt(u))+(i%2?4:-3);K5.ombre(c,x,y,11,3.6,.38);K5.grain(c,9,j=>[x-8+2*j,y+2.6+.8*Math.sin(j*2+i),.7],T('cendre',.7,.5))}c.restore()}
-  c.fillStyle=lg(c,0,470,0,545,[[0,'rgba(6,7,12,0)'],[1,'rgba(6,7,12,.6)']]);c.fillRect(-AI,470,1300,80);c.fillStyle=lg(c,-AI,0,70,0,[[0,'rgba(5,6,11,.7)'],[1,'rgba(5,6,11,0)']]);c.fillRect(-AI,0,260,H)}
+  c.fillStyle=lg(c,0,470,0,545,[[0,'rgba(6,7,12,0)'],[1,'rgba(6,7,12,.6)']]);c.fillRect(-AI,470,1300,80);ombreG(c)}
+const ombreG=c=>{c.fillStyle=lg(c,-AI,0,70,0,[[0,'rgba(5,6,11,.7)'],[1,'rgba(5,6,11,0)']]);c.fillRect(-AI,0,260,H)};
 /* devant le géant : la dune qui l'ensevelit, le tabouret, le bracelet */
 /* vide 1 : sans la grande main ; part 1 : la dune seule, 2 : le reste (la dune s'écroule quand il se lève) */
 function devant(c,vide,part){if(part!==2){D.dune(c,[[556,410],[606,400],[656,380],[708,354],[762,340],[812,336],[866,334],[930,326],[990,332],[1050,358],[1150,386]],430,.58,33);
@@ -133,15 +133,17 @@ const murBrule=(c,nu)=>{for(const [k,a] of [[1.16,.46],[.9,.58],[.6,.58]])FL.for
 /* sous la croûte, un reste de braise respire encore ; un fil de fumée monte du tabouret */
 function tiede(c,t,k){c.save();c.lineCap='round';veines().forEach((L,j)=>{for(let i=0;i<L.length-1;i++){const a=k*(.16+.5*Math.pow(.5+.5*Math.sin(t*(.7+.13*j)+i*1.9+j*2.3),2)),[p,q]=[L[i],L[i+1]],m=[lp(p[0],q[0],.24),lp(p[1],q[1],.24)],e=[lp(p[0],q[0],.74),lp(p[1],q[1],.74)];const dx=e[0]-m[0],dy=e[1]-m[1],l=Math.hypot(dx,dy)||1;/* une fente qui rougeoie : elle suit la cassure, s'effile aux deux bouts */for(const [w,col,z] of [[2.3,'#7c2f12',.8],[1,'#e08a34',1]]){const G=[],Z=[];for(let g=0;g<=7;g++){const u=g/7,o=(H2(g,i*9+j)-.5)*3.4*Math.sin(PI*u),k=w*Math.sin(PI*u)*(.55+.9*H2(g,i*7+j+3)),x=m[0]+dx*u-dy/l*o,y=m[1]+dy*u+dx/l*o;G.push([x-dy/l*k,y+dx/l*k]);Z.unshift([x+dy/l*k,y-dx/l*k])}c.globalAlpha=a*z;poly(c,G.concat(Z),col)}}});c.restore();for(const [x,y,s] of [[690,416,0],[884,470,2.1],[560,470,4]])for(let i=0;i<5;i++){const u=(t*.17+i/5+s)%1;D.brume(c,x+Math.sin(u*5+s+i)*9*u-14*u,y-96*u,5+15*u,8+16*u,.2*k*Math.sin(Math.PI*u),'120,118,124')}}
 /* les calques de la salle. M la dune et ses objets, M2 sans la main, M3a et M3b la dune qui s'affaisse et le reste ; BR* la salle brûlée, BRN le mur dont les peaux sont tombées ; PP le mur sans le pilier */
-let Q5=CRYPTE5.cuve({F:()=>D.cuire(fond),M:()=>D.cuire(devant),M2:()=>D.cuire(c=>devant(c,1)),M3a:()=>D.cuire(c=>devant(c,1,1)),M3b:()=>D.cuire(c=>devant(c,1,2)),A:()=>D.cuire(avant,1),TB:()=>LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),TBF:()=>LB.cacheLayer(100,64,c=>siege(c,1),{jet:true,k:3}),fer:()=>fermoir(),CH:()=>D.chaud([Q5.F],222,392,250,.95),/* la même lueur, le pilier tombé */CHP:()=>D.chaud([Q5.F,pilPatch],222,392,250,.95),
+/* les deux bannières des bords : à part, elles bougent ; celle de gauche garde l'ombre du bord */
+const BAN=()=>D.voile(-20,112,58,168,.16,7,ombreG),BAN2=()=>D.voile(1078,120,54,160,.24,8);
+let Q5=CRYPTE5.cuve({F:()=>D.cuire(fond),V1:BAN,V2:BAN2,M:()=>D.cuire(devant),M2:()=>D.cuire(c=>devant(c,1)),M3a:()=>D.cuire(c=>devant(c,1,1)),M3b:()=>D.cuire(c=>devant(c,1,2)),A:()=>D.cuire(avant,1),TB:()=>LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),TBF:()=>LB.cacheLayer(100,64,c=>siege(c,1),{jet:true,k:3}),fer:()=>fermoir(),CH:()=>D.chaud([Q5.F],222,392,250,.95),/* la même lueur, le pilier tombé */CHP:()=>D.chaud([Q5.F,pilPatch],222,392,250,.95),
   BR1:()=>D.cuire(murBrule),BR2:()=>D.cuire(solBrule),BR3:()=>D.cuire(duneBrulee),BRN:()=>D.cuire(c=>murBrule(c,1)),
   PP:()=>LB.cacheLayer(130,430,x=>{x.translate(-380,0);PILC=1;fond(x);PILC=0},{jet:true,k:LB.finDecor||Math.min(LB.dpr,1.5)})});
 /* la même salle, peinte plus haute (menu) : salle(h) cuit ses calques, dans(q,f) dessine avec eux ; ceux du combat ne bougent pas */
-const salle=h=>D.haut(h,()=>{const f=D.cuire(fond);return{h,F:f,M2:D.cuire(c=>devant(c,1)),A:D.cuire(avant,1),TB:LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),CH:D.chaud([f],222,392,250,.95)}}),dans=(q,f)=>{const v=Q5;Q5=q;try{D.haut(q.h,f)}finally{Q5=v}};
+const salle=h=>D.haut(h,()=>{const f=D.cuire(fond);return{h,F:f,V1:BAN(),V2:BAN2(),M2:D.cuire(c=>devant(c,1)),A:D.cuire(avant,1),TB:LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),CH:D.chaud([f],222,392,250,.95)}}),dans=(q,f)=>{const v=Q5;Q5=q;try{D.haut(q.h,f)}finally{Q5=v}};
 /* le géant dort debout dans la cendre : respire, et parfois entrouvre les yeux */
 function geant(c,t,o){c.save();c.beginPath();c.rect(480,0,660,392);c.clip();DZ.draw(c,GP[0]+18,GP[1]+146,t*.62,{s:.86,dort:1,oeil:o&&o.oeil});c.restore()}
 /* o (phase I en combat) : chaine 0 sans la chaîne du mur, geant (c) à la place du dormeur, oeil 0 à 1, main 0 sans la main qui dépasse */
-function arriere(c,t,perso,o){o=o||{};CAIL5.r='pierre';D.poser(c,Q5.F);if(o.pilier===0)pilPatch(c);/* la brume reste au fond, entre le mur et ce qui est devant */D.bancs(c,t,404,.1,4,5);const fe=o.feu||0,mets=(L)=>{c.save();c.globalAlpha*=Math.min(1,fe);D.poser(c,L);c.restore()};if(fe>0)mets(o.nu?Q5.BRN:Q5.BR1);if(perso)(o.pilier===0?Q5.CHP:Q5.CH)(c,t);if(o.pilier===0)D.coulee(c,449,166,232,t,.7,1.5);
+function arriere(c,t,perso,o){o=o||{};CAIL5.r='pierre';D.poser(c,Q5.F);D.flotte(c,Q5.V1,t);D.flotte(c,Q5.V2,t);if(o.pilier===0)pilPatch(c);/* la brume reste au fond, entre le mur et ce qui est devant */D.bancs(c,t,404,.1,4,5);const fe=o.feu||0,mets=(L)=>{c.save();c.globalAlpha*=Math.min(1,fe);D.poser(c,L);c.restore()};if(fe>0)mets(o.nu?Q5.BRN:Q5.BR1);if(perso)(o.pilier===0?Q5.CHP:Q5.CH)(c,t);if(o.pilier===0)D.coulee(c,449,166,232,t,.7,1.5);
   /* la grande chaîne, ouverte */if(o.chaine!==0){const w=Math.sin(t*.62)*7+(o.bal||0),L=[[603,132],[603+w*.2,150],[602+w*.5,168],[600+w*.7,184]];chaine(c,L,13.5,4,.5);c.save();c.translate(600+w*.7,188);c.rotate(-w*.012);DZ.pose(c,Q5.fer);c.restore()}
   /* la barre arrachée au mur, plantée dans la dune */if(o.barre!==0){c.save();c.translate(972,392);c.rotate(.2);c.scale(.86,.86);DZ.barre(c);c.restore()}
   if(o.geant)o.geant(c);else if(perso)geant(c,t,o);

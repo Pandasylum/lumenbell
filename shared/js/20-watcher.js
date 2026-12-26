@@ -506,6 +506,21 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     else{c.lineWidth=4.6;c.beginPath();c.moveTo(29,0);c.lineTo(35,-96);c.stroke();
       c.translate(38,-146);c.rotate(.06);c.save();c.scale(-1,1);tr(c,'M0 50C0 37 -20 34 -20.6 10C-21 -14 -15 -33 -2.4 -35.4C3 -36 4.4 -32 1.4 -30.6',ink,4);c.restore();LANT(c,0,0,o.glow==null?.7:o.glow,W.lantern.idle,-.06+w*.02,lamp)}
     c.restore();const L=ink?[38,-146]:[44,-139];return{lx:x+L[0]*k,ly:y+L[1]*k,shake:0}}
+  /* ---- le pan du tabard sous la ceinture : ses deux lisières, ses deux plis, et l'emblème tissé dedans ; partagé par la pose et le demi-tour ----
+     u : d'une lisière à l'autre, v : de la ceinture à la pointe ; g sens du dessin, q part de la face */
+  const EMB=(()=>{const an=[];for(let i=0;i<12;i++){const a=i*PI/6;an.push([1.4*Math.cos(a),-7.6+1.4*Math.sin(a)])}const m=(a,b)=>l=>css(mixA(rgbOf(l<0?'#573229':'#a8713f'),rgbOf(b),1-Math.min(1,Math.abs(l)*a)));
+    return{l:[[[[-3.1,-2],[3.1,-2],[4.1,4.8],[-3.9,4.8]],1],[[[-4.7,-1.6],[0,-6.2],[4.7,-1.6]],0],[an,1]],p:[[[0,-1],[.8,.3],[1.05,1.55],[.8,2.75],[0,3.8],[-.8,2.75],[-1.05,1.55],[-.8,.3]]],w:1.4,pas:2.4,cran:.11,ton:m(1.9,KP.encre),aplat:m(.8,'#e0913a')}})();
+  const PLT=[[.33,.1],[.68,.085]];                        /* les plis : place, demi-largeur (part du pan) */
+  function panTab(q0,q1,b0,b1,bm,tb,g,q){const H=bm[1]-(q0[1]+q1[1])/2,dv=Math.max(-.09,Math.min(.09,tb*.012*g)),
+      bord=(a,b,x,v)=>{const h=b[1]-a[1],s=h>1?v*H/h:v,k=Math.min(1,s),r=1-k,cx=a[0]+x,cy=(a[1]+b[1])/2;return[r*r*a[0]+2*r*k*cx+k*k*b[0]+(s-k)*(b[0]-cx)*.6,r*r*a[1]+2*r*k*cy+k*k*b[1]+(s-k)*h]},
+      N=9,K=N/1.08,Z=[];for(let i=0;i<=N+1;i++){const A=bord(q0,b0,tb*.15,i/K),B=bord(q1,b1,tb*.15+g,i/K);Z.push([A[0],A[1],B[0]-A[0],B[1]-A[1]])}
+    /* lisière gauche et travers, à la hauteur v */const li=(v,j)=>{const z=v*K,i=Math.max(0,Math.min(N,z|0)),a=Z[i][j];return a+(Z[i+1][j]-a)*(z-i)},at=(u,v)=>[li(v,0)+li(v,2)*u,li(v,1)+li(v,3)*u],
+      /* axe du pan : sa direction à chaque hauteur, et sa longueur vers le milieu */AX=Z.map((_,i)=>{const a=at(.5,Math.max(0,i-1)/K),b=at(.5,Math.min(N+1,i+1)/K);return[b[0]-a[0],b[1]-a[1]]}),m0=at(.5,.3),m1=at(.5,.7),lg=Math.max(12,Math.hypot(m1[0]-m0[0],m1[1]-m0[1])/.4);
+    return{plis(c){for(const [d0,d1,col] of[[-1,.5,'rgba(112,70,84,.26)'],[.5,1.35,'rgba(255,249,228,.34)']]){c.fillStyle=col;c.beginPath();for(const [x,w] of PLT){const a=at(x+d0*w*.12,.1);c.moveTo(a[0],a[1]);for(const [z,V] of[[d0,[.4,.72,1.06]],[d1,[1.06,.72,.4]]])for(const v of V){const p=at(x+dv*v+z*w*(.25+.75*v),v);c.lineTo(p[0],p[1])}}c.fill()}},
+      /* l'emblème se mesure le long de l'axe du pan et en travers de lui : pan levé par un saut, il tourne avec lui et garde sa largeur */
+      f(x,y){const v=.5+y*.92/lg,p=at(.5,v),z=Math.max(0,Math.min(N,v*K)),i=z|0,k=z-i,ex=AX[i][0]+(AX[i+1][0]-AX[i][0])*k,ey=AX[i][1]+(AX[i+1][1]-AX[i][1])*k,e=Math.sqrt(ex*ex+ey*ey)||1,tx=ex/e,ty=ey/e,
+          W=li(v,2)*ty-li(v,3)*tx,d=x*.92*W/Math.max(10.5,Math.abs(W)),du=W?d/W:0,u=.5+du,h=v-du*(li(v,2)*tx+li(v,3)*ty)/lg;let l=0,r=0;for(const [X,w] of PLT){const d=(u-X-dv*h)/(w*(.25+.75*h));l+=d>-1&&d<.5?-.32:d>=.5&&d<1.35?.24:0;r+=1/(1+d*d*2.2)}
+        if(u<.17+.2*h)l-=.34*(1-.3*q);if(q>0&&u>.83-.2*h)l-=.24*q;const m=(r-.55)*.9*v;return[p[0]+ty*d+tx*m,p[1]-tx*d+ty*m,l]}}}
   /* ---- le Veilleur entier ; G = image de la pose (repère du sol), m = mémoire (cape, ressorts) ; baton(fn) dessine la hampe et la lanterne ---- */
   /* autre tenue, même squelette, mêmes poses, mêmes temps (cour d'entraînement du hub, site/src/js/09-cour-jeune.js) : opt.jeune, et LB.JEUNE(outils) -> les pièces redessinées. Absent d'un chapitre : rien ne change */
   let JN=null,JF=null;const KPA=Object.assign({},KP),CLA=CL.slice();
@@ -546,11 +561,10 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     tab();c.fillStyle=grad(c,'tab3',()=>lin(c,20,-84,4,-14,[[0,KP.cr0],[.5,'#e9d3b2'],[1,KP.cr1]]));c.fill();c.save();c.clip();
     c.fillStyle=KP.crS;c.beginPath();c.moveTo(p0[0]-2,p0[1]);c.lineTo(p0[0]+3.6,p0[1]);c.lineTo(q0[0]+3,q0[1]);c.lineTo(b0[0]+5,b0[1]+3);c.lineTo(b0[0]-3,b0[1]);c.lineTo(q0[0]-2,q0[1]);c.fill();
     c.beginPath();c.moveTo(q0[0]-2,q0[1]);c.lineTo(q1[0]+2,q1[1]);c.lineTo(q1[0]+2,q1[1]+5);c.lineTo(q0[0]-2,q0[1]+8);c.fill();
-    c.strokeStyle='rgba(255,250,226,.75)';c.lineWidth=2.2;c.beginPath();c.moveTo(p1[0]-1.4,p1[1]);c.lineTo(q1[0]-1.4,q1[1]);c.quadraticCurveTo(q1[0]+tb*.15-.4,(q1[1]+b1[1])/2,b1[0]-1.4,b1[1]);c.stroke();c.restore();
+    c.strokeStyle='rgba(255,250,226,.75)';c.lineWidth=2.2;c.beginPath();c.moveTo(p1[0]-1.4,p1[1]);c.lineTo(q1[0]-1.4,q1[1]);c.quadraticCurveTo(q1[0]+tb*.15-.4,(q1[1]+b1[1])/2,b1[0]-1.4,b1[1]);c.stroke();const pt=panTab(q0,q1,b0,b1,bm,tb,1,0);if(!JN)pt.plis(c);c.restore();
     c.strokeStyle='rgba(201,154,82,.95)';c.lineWidth=1.3;c.lineJoin='miter';c.beginPath();c.moveTo(b0[0]+.8,b0[1]-2.4);c.lineTo(bm[0],bm[1]-2.6);c.lineTo(b1[0]-.6,b1[1]-2.4);c.stroke();
-    /* emblème sur le pan, sous la ceinture : il suit le tissu */
-    if(!JN){const m0=[(q0[0]+q1[0])/2,(q0[1]+q1[1])/2],k=.56,ex=m0[0]+(bm[0]-m0[0])*k*.82,ey=m0[1]+(bm[1]-m0[1])*k,h=Math.max(.5,Math.min(1,(bm[1]-m0[1])/33));c.save();c.translate(ex,ey);c.rotate(Math.atan2(-(bm[0]-m0[0])*.8,bm[1]-m0[1]));c.scale(.92*h,.92*h);c.translate(-8.3,18.4);
-      c.lineCap='round';c.lineJoin='round';c.strokeStyle=KP.encre;c.lineWidth=1.4;c.stroke(Pd('M5.2 -20.4H11.4L12.4 -13.6H4.4ZM4 -20.4L8.3 -24.6L12.6 -20.4'));c.beginPath();c.arc(8.3,-26,1.4,0,6.283);c.stroke();c.fillStyle='#e0913a';c.fill(Pd('M8.3 -19.4Q10.4 -16.6 8.3 -14.6Q6.2 -16.6 8.3 -19.4Z'));c.restore()}
+    /* l'emblème, tissé dans le pan */
+    if(!JN)LB.tisse(c,EMB,pt.f,EMB);
     loc(()=>{if(JN)return JN.corde(c);
       /* ceinture et boucle */
       pc(c,'M-13.4 -8Q2 -3.6 16.4 -8L16 -2.4Q2 2.2 -13 -2.4Z',KP.cuir,['M-14 -8Q2 -3.6 17 -8L17 -6.4Q2 -2 -14 -6.4Z','rgba(255,206,150,.45)','M-14 -10H-6L-5 3H-14Z','rgba(14,5,16,.5)']);
@@ -753,10 +767,9 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
       c.fillStyle=lin(c,g*mx(20,0,q),-84,g*mx(4,0,q),-14,[[0,KP.cr0],[.5,'#e9d3b2'],[1,KP.cr1]]);c.fill();c.save();c.clip();
       const omb=(a,b,d,s,al)=>{const x=g*s,ga=c.globalAlpha;c.globalAlpha=ga*al;c.fillStyle=KP.crS;c.beginPath();c.moveTo(a[0]-2*x,a[1]);c.lineTo(a[0]+3.6*x,a[1]);c.lineTo(b[0]+3*x,b[1]);c.lineTo(d[0]+5*x,d[1]+3);c.lineTo(d[0]-3*x,d[1]);c.lineTo(b[0]-2*x,b[1]);c.fill();c.globalAlpha=ga};omb(p0,q0,b0,1,mx(1,.7,q));if(q>.02)omb(p1,q1,b1,-1,.7*q);
       c.fillStyle=KP.crS;c.beginPath();c.moveTo(q0[0]-2*g,q0[1]);c.lineTo(q1[0]+2*g,q1[1]);c.lineTo(q1[0]+2*g,q1[1]+mx(5,6.5,q));c.lineTo(q0[0]-2*g,q0[1]+mx(8,6.5,q));c.fill();
-      c.strokeStyle='rgba(255,250,226,'+.75*k+')';c.lineWidth=2.2;c.beginPath();c.moveTo(p1[0]-1.4*g,p1[1]);c.lineTo(q1[0]-1.4*g,q1[1]);c.quadraticCurveTo(q1[0]+tb*.15-.4*g,(q1[1]+b1[1])/2,b1[0]-1.4*g,b1[1]);c.stroke();c.restore();
+      c.strokeStyle='rgba(255,250,226,'+.75*k+')';c.lineWidth=2.2;c.beginPath();c.moveTo(p1[0]-1.4*g,p1[1]);c.lineTo(q1[0]-1.4*g,q1[1]);c.quadraticCurveTo(q1[0]+tb*.15-.4*g,(q1[1]+b1[1])/2,b1[0]-1.4*g,b1[1]);c.stroke();const pt=panTab(q0,q1,b0,b1,bm,tb,g,q);pt.plis(c);c.restore();
       c.strokeStyle='rgba(201,154,82,.95)';c.lineWidth=1.3;c.lineJoin='miter';c.beginPath();c.moveTo(b0[0]+.8*g,b0[1]-2.4);c.lineTo(bm[0],bm[1]-2.6);c.lineTo(b1[0]-.6*g,b1[1]-2.4);c.stroke();
-      const m0=[(q0[0]+q1[0])/2,(q0[1]+q1[1])/2],kk=.56,ex=m0[0]+(bm[0]-m0[0])*kk*.82,ey=m0[1]+(bm[1]-m0[1])*kk,h=Math.max(.5,Math.min(1,(bm[1]-m0[1])/33));c.save();c.translate(ex,ey);c.rotate(Math.atan2(-(bm[0]-m0[0])*.8,bm[1]-m0[1]));c.scale(mx(.92,1.04,q)*h,mx(.92,1,q)*h);c.translate(-8.4,18.4);
-      c.lineCap='round';c.lineJoin='round';c.strokeStyle=KP.encre;c.lineWidth=1.4;c.stroke(Pd('M5.2 -20.4H11.4L12.4 -13.6H4.4ZM4 -20.4L8.3 -24.6L12.6 -20.4'));c.beginPath();c.arc(8.3,-26,1.4,0,6.283);c.stroke();c.fillStyle='#e0913a';c.fill(Pd('M8.3 -19.4Q10.4 -16.6 8.3 -14.6Q6.2 -16.6 8.3 -19.4Z'));c.restore()}
+      LB.tisse(c,EMB,pt.f,EMB)}
     loc(()=>{const b=mu('cein');c.fillStyle=KP.cuir;c.fill(b);c.save();c.clip(b);fa(c,mu('ceinL'),'rgba(255,206,150,.45)',1);fa(c,Pd('M-14 -10H-6L-5 3H-14Z'),'rgba(14,5,16,.5)',k);fa(c,Pd('M-17 -10H-11L-10 3H-17ZM17 -10H11L10 3H17Z'),'rgba(14,5,16,.4)',q);c.restore();
       c.save();c.translate(mx(8.3,0,q),0);c.fillStyle=KP.laiton;c.fillRect(-3.7,-7.6+q*.8,7.4,8.4);c.fillStyle=KP.laitonL;c.fillRect(-3.7,-7.6+q*.8,7.4,1.6);c.fillStyle=KP.cuirS;c.fillRect(-1.8,-5.2+q*.8,3.6,4);c.restore()});
     /* épaulière du côté lointain, sous le mantelet */
