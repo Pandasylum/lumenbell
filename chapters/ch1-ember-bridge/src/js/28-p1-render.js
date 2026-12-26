@@ -604,7 +604,7 @@ const BREACH=(()=>{
     const cg=es(clamp01(q/.18));ctx.save();ctx.translate(HOLE_X,DECK+3);
     CR.forEach(P=>{LB.fx.brisure(ctx,P,cg,3.4,'#1c1026',1);LB.fx.brisure(ctx,P,cg*.8,1.1,'#ffa85a',1)});ctx.restore();
     /* éclair de braise au point de frappe : onde au ras des dalles, gerbe */
-    if(q<.3){const u=q/.3,rr=60+240*es(u);LB.fx.onde(ctx,HOLE_X,DECK+2,rr,rr*.13,Math.max(.01,u),16,EO);ctx.save();ctx.globalAlpha=1-u;LB.fx.lames(ctx,HOLE_X,DECK-4,6,60+150*es(u),12,.2,13*(1-u),EL);ctx.restore()}
+    if(q<.3){const u=q/.3,rr=60+240*es(u);LB.fx.onde(ctx,HOLE_X,DECK+2,rr,rr*.13,Math.max(.01,u),16,EO);ctx.save();ctx.globalAlpha=1-u;LB.matiere.rais(ctx,HOLE_X,DECK-4,6,60+150*es(u),12,.2,13*(1-u),EL);ctx.restore()}
     if(hw<2)return;
     /* 2. le fond lointain remplace le parapet et le tablier arrachés ; 3. le puits par-dessus */
     const F=pFar(),sk=LB.ailes.k(F),BH=80,pz=cuire();

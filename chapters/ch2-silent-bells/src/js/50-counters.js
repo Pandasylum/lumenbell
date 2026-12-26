@@ -46,7 +46,7 @@ function drawCounter(){
   if(PHC.joue()){PHC.contre(false);return}   // le Phare (51-phare-contres.js) ; la marée passe derrière le Veilleur
   if(FDC.joue()){FDC.contre(false);return}   // la Sans-Fond (51-fond-contres.js)
   if(!S.cnt)return;const k=(gt-S.cnt.t)/S.cnt.dur;ctx.save();ctx.globalCompositeOperation='lighter';
-  {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare){const u=e/Z.flare;ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-u*u;LB.fx.lames(ctx,S.orbX,S.orbY,5,40+70*u,11,.3+u*.5,6.5*(1-u*.7),FLARE_T);LB.fx.foyer(ctx,S.orbX,S.orbY,17*(1-u*.5),e*4,FLARE_T);ctx.restore()}}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
+  {const e=gt-S.cnt.t,Z=RIPOSTE_FX;if(e<Z.flare){const u=e/Z.flare;ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-u*u;LB.matiere.rais(ctx,S.orbX,S.orbY,5,40+70*u,11,.3+u*.5,6.5*(1-u*.7),FLARE_T);LB.fx.foyer(ctx,S.orbX,S.orbY,17*(1-u*.5),e*4,FLARE_T);ctx.restore()}}   // every riposte: the lantern flares at the launch (no common ray: each counter keeps its own drawing)
   if(S.cnt.k===1)ANFX.counter(k);   // one counter per spell of the Elder (36-ancien-sorts.js)
   ctx.restore();
 }

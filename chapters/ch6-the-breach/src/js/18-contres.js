@@ -10,7 +10,7 @@ const charge6=(c,e,run,L)=>{if(e<0||e>run+.5)return;const k=S01(e,0,run*.8),z=1-
 const rai=(c,P,a,l,w0,w1,al,rgb)=>K6.faisceau(c,P[0],P[1],a,l,w0,w1,al,rgb||'255,206,120');
 /* l'éclat d'un choc, sans contour : un cœur qui aveugle et des rais inégaux qui se fondent dans l'air. EL6 : l'élément du contre en cours */
 let EL6=null;const TEINTE6={feu:'255,150,62',foudre:'255,228,160',lum:'255,208,122'},rgb6=()=>TEINTE6[EL6]||TEINTE6.lum;
-const lames6=(c,x,y,r0,r1,n,rot,h)=>{if(r1<=r0||h<=0)return;const v=rgb6(),z=cl(h/9);c.save();c.globalCompositeOperation='screen';lueur(c,x,y,r1*1.15,.8*z,v);lueur(c,x,y,r1*.42,z,'255,250,232');for(let i=0;i<n;i++){const a=rot+(i+.75*(H2(i,1801)-.5))/n*TAU,L=r1*(.55+.95*Math.pow(H2(i,1802),1.6));rai(c,[x,y],a,L,h*(.5+.6*H2(i,1803)),h*.16,.92*z,v);if(i%3===0)rai(c,[x,y],a+.03,L*.6,h*.28,1,z,'255,250,232')}c.restore()};
+const lames6=(c,x,y,r0,r1,n,rot,h,T)=>LB.matiere.rais(c,x,y,r0,r1,n,rot,h,T||OR3);
 const coeur6=(c,x,y,r)=>{if(r<=2)return;c.save();c.globalCompositeOperation='screen';lueur(c,x,y,r*1.5,1,rgb6());lueur(c,x,y,r*.7,1,'255,253,240');c.restore()};
 /* l'éblouissement part du coup et se retire : jamais un voile gris sur toute l'image */
 const eblouit=(c,P,q,k,dur)=>{if(q<0||q>dur)return;const a=k*LB.access.voile()*Math.pow(1-q/dur,2),g=c.createRadialGradient(P[0],P[1],10,P[0],P[1],980);g.addColorStop(0,`rgba(255,252,236,${a})`);g.addColorStop(.16,`rgba(${rgb6()},${.8*a})`);g.addColorStop(.5,`rgba(${rgb6()},${.26*a})`);g.addColorStop(1,`rgba(${rgb6()},${.03*a})`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(-300,-120,1700,820);c.restore()};

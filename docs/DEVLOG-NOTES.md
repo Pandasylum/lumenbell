@@ -606,3 +606,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · La tour de la Brèche a retrouvé le haut de sa chambre : le dessous du toit ne cache plus le mur, et la corniche se voit.
 - 26 déc. 2026 · Chapitres V et VI : la tour de la Brèche, le rempart et deux portes ont repris leur perspective ; plus rien ne flotte ni ne se coupe.
 - 26 déc. 2026 · Chapitres V et VI : trois Veilleurs muets sont sculptés sur l'arc de la grande porte, deux aux départs et leur ancien barbu à la clé ; chaînes, anneaux et crochet sont en vieux fer, et la tour de la Brèche est vraiment posée sur sa terrasse.
+- 26 déc. 2026 · Partout : le feu, les explosions, la fumée et la poussière sont peints de la même main du Chapitre I au Chapitre VI ; chaque chapitre garde ses couleurs.
+- 26 déc. 2026 · Un coup qui porte éclate de la même façon dans tout le jeu.

@@ -339,11 +339,7 @@ const COLOSSE=(()=>{
 
   /* ---- couronne : langues de feu souples, en trois tons, couchées par le mouvement ---- */
   const LAN=[[-68,-258,8,38,-10,1],[-22,-264,11,50,8,5],[-57,-262,12,64,-14,2],[-30,-267,12,72,2,4],[-44,-267,15,88,-8,3],[-52,-262,8,34,-6,7],[-36,-265,8,40,4,6]],TF=[[1,'#a5331a'],[.7,'#ea6a22'],[.4,'#ffc062'],[.17,'#fff0c0']];
-  function langues(c,T,q,vent,L){for(const [x0,y0,w,h,l,k] of L){const e=h*q*(1+.12*Math.sin(T*6.3+k*2.1)+.06*Math.sin(T*11+k));if(e<3)continue;
-      for(let j=0;j<(w>10?4:3);j++){const s=TF[j][0],H=e*(s*.72+.28),W=w*s,n=6,X=u=>x0+(l*.9+vent*(.7+.05*k))*Math.pow(u,1.5)+Math.sin(T*8.5-u*4.6+k*1.9)*w*.62*u,R=u=>W*(1-u)*(.72+1.35*u*(1-u)*2)*(1+.14*Math.sin(T*10-u*7+k*3));
-        c.fillStyle=TF[j][1];c.beginPath();c.moveTo(X(0)-W*.72,y0+2);let px=X(0)-W*.72,py=y0+2;
-        for(let i=1;i<=n;i++){const u=i/n,x=X(u)-R(u),y=y0-H*u;c.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);px=x;py=y}c.lineTo(X(1),y0-H);px=X(1);py=y0-H;
-        for(let i=n-1;i>=0;i--){const u=i/n,x=X(u)+R(u),y=y0-H*u+(i?0:2);c.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);px=x;py=y}c.lineTo(px,py);c.closePath();c.fill()}}}
+  function langues(c,T,q,vent,L){for(const[x,y,w,h,l,k]of L){const e=h*q*(1+.12*Math.sin(T*6.3+k*2.1)+.06*Math.sin(T*11+k));if(e<3)continue;LB.matiere.foyer(c,x,y+7,w*2.2,e*1.5,T*.8,Math.round(k*7)+3,l*.9+(vent||0)*(.7+.05*k))}}
   function couronne(c,T,warm,fz,vent){const q=Math.min(1.6,.78+.26*warm)*fz;langues(c,T,q,vent,LAN);
     for(let i=0;i<6;i++){const v=(T*.72+i/6)%1,x=-42+(i%4-1.5)*13+vent*.8*v+Math.sin(T*3+i*2)*7*v,y=-300-v*66*q,z=(5.6-v*5)*fz;if(z<.7)continue;c.fillStyle=TF[v<.35?2:v<.7?1:0][1];c.beginPath();c.moveTo(x+vent*.05,y-z*2);c.quadraticCurveTo(x+z,y,x,y+z);c.quadraticCurveTo(x-z,y,x+vent*.05,y-z*2);c.fill()}}
 

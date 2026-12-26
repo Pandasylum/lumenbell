@@ -29,8 +29,7 @@ const RONCES=(()=>{const {cl,sm,eo,w:fen,HZ,braises}=LB.grands;let K=null;
       /* le pied : le long de la tige si elle est couchée, en travers et caché derrière le bois si elle est droite ; la langue monte toujours */
       const l=Math.hypot(B[0]-A[0],B[1]-A[1])||1,s=q%2?1:-1,tx=(B[0]-A[0])/l,ty=(B[1]-A[1])/l,nx=-ty*s,ny=tx*s,m=nx*hx+ny*hy,ec=m<-.3?0:.26,v=Math.hypot(hx+nx*ec,hy+ny*ec),vx=(hx+nx*ec)/v,vy=(hy+ny*ec)/v,cr=ty*vx-tx*vy,pr=Math.abs(cr),sg=cr<0?-1:1,D=l*.5*pr*sg,k_=W*.34*(1-pr),ex=tx*D-vy*k_,ey=ty*D+vx*k_,o=dev?0:W*(m<-.3?-.1:.24),M=[P[i][0]+nx*o,P[i][1]+ny*o];
       L.push([M,ex,ey,vx,vy,H+W*.4,(q%2?1:-1)*.13+Math.sin(TN*7+q*1.9)*.13])}
-    for(const [col,la,ha]of[['#c4531a',1,1],['#f0912e',.72,.72],['#ffd987',.4,.42]]){c.fillStyle=col;c.beginPath();for(const [M,ex,ey,vx,vy,H,on]of L){const h=H*ha,g=(e,f,j)=>[M[0]+ex*la*e+vx*h*f-vy*on*h*j,M[1]+ey*la*e+vy*h*f+vx*on*h*j],p=g(-1,0,0),r=g(1,0,0),p1=g(-1.5,.3,-.5),p2=g(-.5,.6,-1.2),T=g(0,1,1),r2=g(.55,.62,-.7),r1=g(1.6,.34,-.4);
-        c.moveTo(p[0],p[1]);c.bezierCurveTo(p1[0],p1[1],p2[0],p2[1],T[0],T[1]);c.bezierCurveTo(r2[0],r2[1],r1[0],r1[1],r[0],r[1]);c.closePath()}c.fill()}}
+    const m=LB.matiere,T=m.now;for(const[M,ex,ey,vx,vy,H,on]of L){c.save();c.translate(M[0],M[1]);c.rotate(Math.atan2(vy,vx)+Math.PI/2);m.foyer(c,0,3,Math.hypot(ex,ey)*1.55,H*1.45,T+on,Math.abs(Math.round(M[0]*.05))%40,on*H);c.restore()}}
   /* g : âge de la pousse ; v : secondes depuis le départ du contre (null : aucun) ; fin : dernier assaut ; fall : secondes depuis le coup */
   function peint(c,TG,nk,g,o){const gros=o.gros,pal=PAL[gros?'f':'d'];
     for(let m=0;m<TG.length;m+=nk+1){const A=TG[m],kids=TG.slice(m+1,m+1+nk);for(const b of[A,...kids])if(b.lg==null){b.lg=0;for(let i=1;i<b.pts.length;i++)b.lg+=Math.hypot(b.pts[i][0]-b.pts[i-1][0],b.pts[i][1]-b.pts[i-1][1])}
