@@ -44,7 +44,7 @@ Cape ouverte : trois lés manquent dans l'étoffe simulée (`DI`, `DJ`, `reste`,
 ## Taille et nouveaux sorts (Kevin, 26 déc. 2026)
 Taille : « entre le haut et le bas qui pivote mal ». Le bassin prend 34 % de l'inclinaison (`taille`, manteau.js), le ventre plie le reste sur une vraie hauteur (`US.VE`, `US.g`, `US.G`), jamais sur la ligne de la ceinture. Le haut du tabard est une étoffe plissée qui passe sur la ceinture (`US.tabard`, kit2.js) ; le pan du bas part du même angle et change de largeur sans saut. `ec` arrondit le dos, négatif vers l'avant.
 
-Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance », « avec 2 actions par sort au moins ». Les quatre sont dessinés, À JUGER. Temps comptés depuis le début du sort (une seconde de plus dans la scène) :
+Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance », « avec 2 actions par sort au moins ». Les quatre sont dessinés, validés le 26 déc. Temps comptés depuis le début du sort (une seconde de plus dans la scène) :
 | Sort | Table | Déroulé et gestes |
 |---|---|---|
 | Cloche de lumière | `CL_` | il plante la hallebarde, les dalles se soulèvent en houle : sauter (1,8). Silence, il frappe la grande cloche (2,8), une cloche de son descend autour du dôme : tenir (3,42), relâcher (5) |
@@ -68,7 +68,7 @@ Coût mesuré sans carte graphique, 1440 x 810 : 50 ms par image avant, 63 aprè
 
 ## La feinte (`rages.js`, plan `fei`)
 
-`image(t,d)` : une image transparente de l'esprit frappe et nous traverse ; lui ne bouge pas. Ni ombre au sol, ni secousse. Vrai coup : l'encre prend toute l'arme (`G.arme`), lueur violette (`feuO`), ombre sur la dalle (`ombreA`). Bloquer l'image coûte 1 PV. Dans une rage : `['feinte', t, d]` dans la liste `L`. La lecture reste à juger par Kevin.
+`image(t,d)` : une image transparente de l'esprit frappe et nous traverse ; lui ne bouge pas. Ni ombre au sol, ni secousse. Vrai coup : l'encre prend toute l'arme (`G.arme`), lueur violette (`feuO`), ombre sur la dalle (`ombreA`). Bloquer l'image coûte 1 PV. Dans une rage : `['feinte', t, d]` dans la liste `L`.
 
 ## Les effets (Kevin, 26 déc., 13 h 45 et 14 h 03 UTC)
 « Onde, fissure, etc. bien intégré dans le décor » : un coup soulève les vraies dalles, découpées dans l'image du sol ; elles se reposent en 5 s. « Tous les effets pareils partout », sur le modèle des nouvelles explosions du C5 et du C6 : `choc` et `traits` (kit2.js) passent par `M6`. Vortex : `LB.vortex` ; étoile du point faible : `LB.fx` ; poussière : `LB.voiles` ; rayon de la lanterne, garde, dôme : `LB.contre`. Propres au Premier : ses cristaux, sa chaîne, sa cape, le rayon et la cloche de lumière.
