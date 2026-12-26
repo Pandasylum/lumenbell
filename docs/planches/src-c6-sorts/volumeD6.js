@@ -144,4 +144,4 @@ const epais=(L,w,h,ox,oy,dx,dy,tr,al)=>solide(w,h,ox,oy,c=>pose(c,L),dx,dy,tr,al
  vide(F.b1,ruinesV);dans(F.b2,c=>{solBrecheV(c);RU6.solRasant(c)});
  const S_='#1c1030';F.fp=epais(F.fp,230,170,120,90,-9,9,S_,.66);F.ft=epais(F.ft,180,300,90,220,9,6,S_,.62);F.fpl=epais(F.fpl,230,170,120,90,7,8,'#2a1650',.6);F.fel=epais(F.fel,160,120,70,70,-6,7,'#2a1650',.6);F.fe=epais(F.fe,160,120,70,70,-6,7,S_,.6)}}
 {const f=D6.rempart;D6.rempart=function(c){f.apply(this,arguments);if(F.rp)D6.met(c,F.rp)}}
-return{dans,portee,solide,ombreSol}})();
+return{dans,portee,solide,ombreSol,solBrecheV}})();

@@ -146,4 +146,4 @@ D6.fondV=fondV;
  F.po=RU6.abri();if(!l||l===3){/* le battant tombé est découpé dans la vraie porte : elle n'est peinte que le temps de le tailler */const seul=l===3&&!F.p1;if(seul){F.p1=D6.plein(D6.porteMur);dans(F.p1,porteV)}vide(F.b1,ruinesV);if(seul)delete F.p1;dans(F.b2,c=>{solBrecheV(c);RU6.solRasant(c)})}
  const S_='#1c1030';F.fp=epais(F.fp,230,170,120,90,-22,15,S_,.66);F.ft=epais(F.ft,180,300,90,220,15,9,S_,.62);F.fpl=epais(F.fpl,230,170,120,90,24,17,'#2a1650',.6);F.fel=epais(F.fel,160,120,70,70,-17,13,'#2a1650',.6);F.fe=epais(F.fe,160,120,70,70,-14,11,S_,.6)}}
 {const f=D6.rempart;D6.rempart=function(c){f.apply(this,arguments);if(F.rp)D6.met(c,F.rp)}}
-return{dans,portee,solide,ombreSol}})();
+return{dans,portee,solide,ombreSol,solBrecheV}})();
