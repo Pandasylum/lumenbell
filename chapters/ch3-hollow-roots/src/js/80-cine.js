@@ -87,7 +87,7 @@ const foulee=(d,s)=>d/(40*s)*TAU;
 /* feuilles poussées par un coup de vent */
 const FE=['#4d6a3a','#7c8a46','#8a6a34','#35502f'];
 function vent(c,u,d,n,sd,y0,y1,v){if(u<0||u>d)return;const r=rn(sd);for(let i=0;i<n;i++){const a=r(),b=r(),e=r(),z=.7+r()*.9,q=u-a*d*.45;if(q<=0)continue;const x=1010-q*(v||520)*(.7+.6*e),y=lerp(y0,y1,b)+Math.sin(q*4+i)*16*z+q*18;if(x<-60)continue;c.save();c.translate(x,y);c.rotate(q*6+i);c.scale(1,Math.cos(q*7+i*2)*.8);c.fillStyle=FE[i%4];c.beginPath();c.moveTo(-5*z,0);c.quadraticCurveTo(0,-3.4*z,5*z,0);c.quadraticCurveTo(0,3.4*z,-5*z,0);c.fill();c.restore()}}
-function poudre(c,x,y,v,s,sd,col){LB.matiere.poussiere(c,x,y+3,v,(s||1)*140,(s||1)*56,(sd|0)%50,{dur:1.5,v:.55,g:14})}
+function poudre(c,x,y,v,s,sd,col){LB.matiere.poussiere(c,x,y+3,v,(s||1)*140,(s||1)*56,(sd|0)%50,{dur:1.5,v:.55,g:14,n:col&&LB.matiere.rampe('rgba('+col+',1)')})}
 const eclat=(c,x,y,v,n,cols,V,sd,gy)=>{if(v<=0||v>1.1)return;const r=rn(sd);for(let i=0;i<n;i++){const a=-Math.PI*(.12+.76*r()),q=V*(.4+.7*r()),z=1+r()*2.2,px=x+Math.cos(a)*q*v,py=Math.min(gy,y+Math.sin(a)*q*v+300*v*v);c.save();c.globalAlpha=1-sm(w(v,.7,1.1));c.translate(px,py);c.rotate(v*9+i);c.fillStyle=cols[i%cols.length];c.fillRect(-z,-z*.5,z*2,z);c.restore()}};
 /* bougie tombée : elle roule et fume */
 const bougieSol=(c,x,y,s,u,t)=>{if(u<0)return;const q=av(u/.6),h=Math.abs(Math.sin(clp(u/.5,0,1)*Math.PI))*7*s;c.save();c.translate(x-14*s*q,y-h);c.rotate(-1.5*q);c.fillStyle='#e9dcb6';c.fillRect(-2.4*s,-12*s,4.8*s,12*s);c.fillStyle='#b9a77f';c.fillRect(.6*s,-12*s,1.8*s,12*s);c.restore();for(let i=0;i<3;i++){const v=(u*.5+i/3)%1;c.globalAlpha=.35*(1-v)*(1-w(u,2,3));el(c,x-22*s+Math.sin(t*1.4+i)*3*v,y-4*s-v*20*s,(1+v*3)*s,(1+v*2)*s,'#c6cdb8')}c.globalAlpha=1};
