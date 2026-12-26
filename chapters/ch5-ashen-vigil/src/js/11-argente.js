@@ -50,12 +50,14 @@ function main(c,x,y,a,v){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=T('pe
 const N=ARGENTE5.cuve({cape,corps:()=>corps(),mant,tete:()=>tete(),baton});let bl=0;
 Object.defineProperties(Q,{tete:{get:()=>N.tete},baton:{get:()=>N.baton},mant:{get:()=>bl?AV.Q['mant'+bl]:N.mant},corps:{get:()=>bl?AV.Q['corps'+bl]:N.corps},cape:{get:()=>bl>1?AV.Q.cape2:N.cape},lin:{get:()=>bl?AV.lin:null},fele:{get:()=>bl>1}});
 /* la cape cuite, recopiée par bandes : chaque bande suit la précédente avec retard */
-function capeVive(c,t){const L=Q.cape,[x,y,w,h]=L._b,n=48,k=L.width/w;for(let i=0;i<n;i++){const u=(i+.5)/n,d=Math.sin(t*1.25-u*2.3)*5*u*u+Math.sin(t*2.1-u*3.4)*1.5*u*u;c.drawImage(L,0,Math.floor(i*L.height/n),L.width,Math.ceil(L.height/n)+1,x+d,y+i*h/n,w*(1+.02*u*Math.sin(t*1.25-1)),h/n+1/k+.35)}}
+function capeVive(c,t,f){f=f||1;const L=Q.cape,[x,y,w,h]=L._b,n=48,k=L.width/w;for(let i=0;i<n;i++){const u=(i+.5)/n,d=(Math.sin(t*1.25-u*2.3)*5*u*u+Math.sin(t*2.1-u*3.4)*1.5*u*u)*f;c.drawImage(L,0,Math.floor(i*L.height/n),L.width,Math.ceil(L.height/n)+1,x+d,y+i*h/n,w*(1+.02*u*Math.sin(t*1.25-1)),h/n+1/k+.35)}}
 function paupiere(c,t){const u=((t+1)%4.7)/.16;if(u<1){c.fillStyle=T('peau',.4);c.beginPath();c.ellipse(-7.5,-23.9,3,2.1*Math.sin(Math.PI*u),-.06,0,TAU);c.fill()}}
-/* o.lv 0 à 1 : il lève sa lanterne ; o.re : il se recule et se tasse ; o.tr : la tête tourne (phase II) */
+/* la tête cuite, recopiée par bandes sous le menton : la barbe suit l'air et le souffle, le crâne ne bouge pas ; f : force */
+function teteVive(c,t,f){const L=Q.tete,[x,y,w,h]=L._b,k=L.width/w,y0=-9,h0=y0-y;/* un peu de recouvrement, sinon une ligne se voit à la jonction */c.drawImage(L,0,0,L.width,h0*k+1.6,x,y,w,h0+1.6/k);const n=Math.ceil((h-h0)*k/2);for(let i=0;i<n;i++){const v=i*2/k,u=Math.min(1,v/27),d=(Math.sin(t*1.3-u*1.7)*2.1+Math.sin(t*2.7-u*2.6)*.7)*f*u*u;c.drawImage(L,0,h0*k+i*2,L.width,2.6,x+d,y0+v,w,2.6/k)}}
+/* o.pr 0 à 1 : il sursaute et lève l'avant-bras devant son visage. o.lv 0 à 1 : il lève sa lanterne ; o.re : il se recule et se tasse ; o.tr : la tête tourne (phase II) */
 /* assis sur une marche, la lanterne posée contre lui ; (x,y) : bord de la marche où il est assis */
-function assis(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.5)*1.1;c.save();c.translate(x,y);c.scale(s,s);
-  c.save();c.translate(10,2);c.scale(.66,.4);capeVive(c,t*.6);c.restore();
+function assis(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.5)*1.5,pr=o.pr||0;c.save();c.translate(x,y);c.scale(s,s);
+  c.save();c.translate(10,2);c.scale(.66,.4);capeVive(c,t*.8+pr*.8,1.8+1.4*pr);c.restore();
   /* une jambe : cuisse de laine posée sur la marche, genou, tibia, botte à revers, pied à plat. k le genou, f la cheville */
   const jb=(k,f,v,o)=>{const M=(p)=>p.map(n=>n.toFixed(1)).join(' '),sx=(f-k)/40;
     piece(c,`M${M([14,-25])}Q${M([k+22,-31,k+2,-27])}Q${M([k-11,-24,k-11,-12])}Q${M([k-9,-1,k+4,-1])}L${M([16,1])}Z`,[k-12,-31,30-k,33],v,{...o,r:'drap',w:2.4});
@@ -67,8 +69,8 @@ function assis(c,x,y,t,o){o=o||{};const s=o.s||1,b=Math.sin(t*1.5)*1.1;c.save();
   K5.ombre(c,-44,43,44,5,.6);jb(-42,-58,.26,{far:1});
   c.save();c.translate(0,86);c.beginPath();c.rect(-60,-190,140,101);c.clip();pose(c,Q.corps);c.restore();jb(-27,-31,.5,{});
   /* pan de tabard sur les genoux */piece(c,'M14 -30Q-2 -36 -17 -30Q-24 -26 -23 -12Q-20 2 -21 14L-15 8L-10 19L-5 9L2 15L6 2Q15 -8 14 -30Z',[-24,-35,40,54],.5,{r:'lin',w:2.6});for(const [a,b] of [[-14,-13],[-5,-7],[3,-1]])ligne(c,[[a+4,-27],[a+1,-12],[b,5]],T('lin',.2,.55),1.2);
-  const lv=o.lv||0,re=o.re||0,mL=[lp(-9,-58,lv),lp(-88,-150,lv)];c.translate(0,86+b);c.translate(3*re,2*re);if(re||lv){c.translate(0,-86);c.rotate(.09*re-.05*lv);c.translate(0,86)}bras(c,[-18,-134],[lp(-31,-44,lv),lp(-108,-122,lv)],mL,.44,DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,mL[0],mL[1]+1,lp(.5,-.3,lv),.6);bras(c,[28,-134],[36,-106],[8,-94],.48,{});main(c,7,-94,.2,.56);pose(c,Q.mant);
-  c.save();c.translate(-4,-141);c.rotate(-.12+.05*Math.sin(t*.6)+(o.tr||0));pose(c,Q.tete);paupiere(c,t);c.restore();c.restore();
+  const lv=o.lv||0,re=Math.max(o.re||0,.8*pr),mL=[lp(-9,-58,lv),lp(-88,-150,lv)];c.translate(0,86+b);c.translate(3*re,2*re);if(re||lv){c.translate(0,-86);c.rotate(.09*re-.05*lv);c.translate(0,86)}bras(c,[-18,-134],[lp(-31,-44,lv),lp(-108,-122,lv)],mL,.44,DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,mL[0],mL[1]+1,lp(.5,-.3,lv),.6);const bd=()=>{const E=[lp(36,6,pr),lp(-106,-118,pr)],M=[lp(8,-27,pr),lp(-94,-152,pr)];bras(c,[28,-134],E,M,.48,{});main(c,M[0]-1,M[1],lp(.2,-.5,pr),.56)};if(pr<.3)bd();pose(c,Q.mant);
+  c.save();c.translate(-4,-141);c.rotate(-.12+.05*Math.sin(t*.6)+(o.tr||0)+.2*pr);teteVive(c,t+pr*.7,1+pr);paupiere(c,t);c.restore();if(pr>=.3)/* le bras passe devant la barbe */bd();c.restore();
   c.save();c.translate(x,y);c.scale(s,s);lanterne(c,lp(-6,-59,o.lv||0),lp(20,-30,o.lv||0),1.0,o.lant==null?1:o.lant,{t,a:0,halo:1,fele:!!(DZ.casse&&Q.fele)});c.restore()}
 /* couché, tête à gauche, bras le long du corps ; (x,y) : pieds */
 function couche(c,x,y,s){c.save();c.translate(x,y);c.rotate(-Math.PI/2);c.scale(-s*.8,s);pose(c,Q.corps);pose(c,Q.mant);c.save();c.translate(-3,-143);c.rotate(.12);pose(c,Q.tete);c.fillStyle=T('peau',.42);c.beginPath();c.ellipse(-7.5,-23.9,3,2,-.06,0,TAU);c.fill();c.restore();bras(c,[14,-134],[18,-104],[4,-78],.5,/* il garde ses blessures : la manche de lin à nu */DZ.casse&&Q.lin?{lin:Q.lin}:{});main(c,3,-77,.4,.6);c.restore()}
