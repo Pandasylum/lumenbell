@@ -32,6 +32,7 @@ js/33-p2-contres.js
 js/34-p2-plans.js
 js/35-p2-sons.js
 js/36-p2-combat.js
+js/40-p3-meubles.js
 js/40-p3-decor.js
 js/41-p3-lanterne.js
 js/42-p3-jeu.js
@@ -48,6 +49,7 @@ js/70-texts.js
 js/74-flow.js
 js/80-cine.js
 js/81-cine-commun.js
+js/81-cine-tour.js
 js/81-cine-dehors.js
 js/81-cine-neige.js
 js/81-cine-intro.js

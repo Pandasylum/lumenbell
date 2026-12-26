@@ -9,16 +9,16 @@ const gpOf=id=>ORDER.indexOf(id)+1;
 const PH=[null,
  {eye:()=>_('Phase II · The Hold','Phase II · La cale'),
   desc:()=>_('Beneath the Lighthouse, the hold of a stranded ship is wedged into the foundations. The iron, eaten away by salt, looks centuries old. A giant anchor lies at the far end.',"Sous le Phare, la cale d'un navire échoué est coincée dans les fondations. Le fer, rongé par le sel, semble là depuis des siècles. Au fond repose une ancre géante."),
-  end:()=>_('After years of waiting, by the light of the moon, only silence answers him.',"Après des années d'attente, à la lueur de la lune, seul le silence lui répond."),
+  end:()=>_('After all these years of waiting, only silence answers him in the moonlight.',"Après des années d'attente, à la lueur de la lune, seul le silence lui répond."),
   head:()=>_('Phase II of III · The Hold','Phase II sur III · La cale'),boss:()=>_('The Rust Elder',"L'Ancien de Rouille"),
   aria:()=>_("The Watcher facing the Rust Elder, a colossus of bells armed with an anchor","Le Veilleur face à l'Ancien de Rouille, un colosse de cloches armé d'une ancre")},
  {eye:()=>_('Phase I · The Mirror Hall','Phase I · La salle des reflets'),
-  desc:()=>_("A strange heaviness settles over the foot of the Lighthouse. Crystalline sounds ring out across the vastness. Among these suspended echoes, a voice drifts through the air, steeped in deep sorrow.","Une étrange pesanteur enveloppe le pied du Phare. Des sonorités cristallines résonnent dans l'immensité. Parmi ces échos suspendus, une voix flotte dans l'air, empreinte d'une profonde tristesse."),
-  end:()=>_("The Voice fades in a last murmur, familiar to the Watcher.","La Voix s'éteint dans un dernier murmure, familier au Veilleur."),
+  desc:()=>_("A strange weight hangs over the foot of the Lighthouse. Notes as clear as glass ring out in the distance. Among the echoes, a voice drifts through the air, full of sorrow.","Une étrange pesanteur enveloppe le pied du Phare. Des sonorités cristallines résonnent dans l'immensité. Parmi ces échos suspendus, une voix flotte dans l'air, empreinte d'une profonde tristesse."),
+  end:()=>_("The Voice fades with one last whisper that sounds familiar to the Watcher.","La Voix s'éteint dans un dernier murmure, familier au Veilleur."),
   head:()=>_('Phase I of III · The Mirror Hall','Phase I sur III · La salle des reflets'),boss:()=>_('The Hollow Voice','La Voix Creuse'),
   aria:()=>_('The Watcher facing the Hollow Voice, a figure with a cracked mirror face','Le Veilleur face à la Voix Creuse, une silhouette au visage de miroir fêlé')},
  {eye:()=>_('Phase III · The Reefs','Phase III · Les récifs'),
-  desc:()=>_('The sea has drawn back. The ships it took sleep on the reef, their wrecks given over to a presence that knows neither rest nor forgetting.',"La mer s'est retirée. Les navires qu'elle a pris dorment sur le récif, leurs carcasses livrées à une présence qui ne connaît ni repos ni oubli."),
+  desc:()=>_('The sea has pulled back. The ships it took sleep on the reef, and their wrecks belong to something that never rests and never forgets.',"La mer s'est retirée. Les navires qu'elle a pris dorment sur le récif, leurs carcasses livrées à une présence qui ne connaît ni repos ni oubli."),
   end:()=>_("In the wreckage lies the Lighthouse's bell, cracked and silent.","Dans les décombres gît la cloche du Phare, fêlée et muette."),
   head:()=>_('Phase III of III · The Reefs','Phase III sur III · Les récifs'),boss:()=>S.form===2?_('The Bottomless','La Sans-Fond'):_('The Drowned Lighthouse','Le Phare Noyé'),
   aria:()=>_("The Watcher on the reefs facing the Drowned Lighthouse, a tower made of the Elder's body, crowned by an electric jellyfish","Le Veilleur sur les récifs face au Phare Noyé, une tour faite du corps de l'Ancien et couronnée d'une méduse électrique")}
@@ -42,9 +42,9 @@ const rageAt=()=>LB.rageHp(S.d.bd,S.phase);   // rage thresholds of the current 
 const rageMarks=()=>LB.hud.marks(rageAt(),LB.BOSS_RULES.finalHp);   // both forms of phase III end on a final assault (form I: Dazzle, form II: Knell)
 function rageBanner(n){
   if(S.phase===2){if(n!==1)banner(_('Echoes','Échos'),_('Three voices, one real. Only real orbs cast a shadow; the reflections shatter one by one.','Trois voix, une seule vraie. Seules les vraies orbes ont une ombre ; les reflets se brisent un à un.'));}   // rage 1 = the Cry: no word on screen
-  else if(S.phase===1){banner(_('Turquoise heart','Cœur turquoise'),_('The Bottomless takes control: every attack calls a toll.','La Sans-Fond prend le contrôle : chaque attaque appelle un glas.'));MUSIC.fx('heart')}
-  else if(S.form===2)banner(_('Bell storm','Tempête de cloches'),_('The side lanterns fire rings in turn, then the trap bell falls.','Les lanternes latérales tirent des anneaux tour à tour, puis la cloche-piège tombe.'));
-  else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes rise as it ebbs.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
+  else if(S.phase===1){banner(_('Turquoise heart','Cœur turquoise'),_('The Bottomless takes control: every attack makes the bell toll.','La Sans-Fond prend le contrôle : chaque attaque appelle un glas.'));MUSIC.fx('heart')}
+  else if(S.form===2)banner(_('Bell storm','Tempête de cloches'),_('The side lanterns take turns firing rings, then the trap bell falls.','Les lanternes latérales tirent des anneaux tour à tour, puis la cloche-piège tombe.'));
+  else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes shoot up as it pulls back.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
 /* shard rain (phase I), aligned on Ember Bridge's stone rain (30-p2-logic.js qRoar / qResolve / qHurt):
    spacing between two shards drawn at random in [lo, hi] s (Normal and Easy .32-.62, Hard .55-.9: the Hard window is

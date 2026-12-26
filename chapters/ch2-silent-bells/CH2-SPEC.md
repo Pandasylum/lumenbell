@@ -58,15 +58,15 @@ Référence lue par tests/texts.js et tests/ch2-lib.js ; titres de section exact
 Référence lue par tests/texts.js et tests/ch2-lib.js ; titres de section exacts. Les nouveaux textes en attente sont dans CHANGEMENTS.md:A.
 Titres et boss : Phase I · The Mirror Hall (The Hollow Voice) ; Phase II · The Hold (The Rust Elder) ; Phase III · The Reefs (The Drowned Lighthouse ; forme II : The Bottomless). « Crown » traduit « Couronne ». Le féminin de la gardienne n'apparaît pas en anglais (« its keeper »), il se voit à l'image.
 
-**Intro** : 1. "On the coast, the mist no longer lifts." 2. "Out at sea, the Drowned Lighthouse stands dark. For centuries, its light guided the ships." 3. "The ships no longer return. The fishermen have dragged their boats onto the sand. They say the sea keeps what it takes." 4. "They say its keeper still watches up there." 5. Title: "Chapter II · Silent Bells".
+**Intro** : 1. "On the coast, the mist no longer lifts." 2. "Out at sea, the Drowned Lighthouse stands dark. For centuries, its light guided the ships." 3. "The ships no longer come back. The fishermen have pulled their boats up onto the sand. They say the sea keeps what it takes." 4. "They say its keeper is still up there, keeping watch." 5. Title: "Chapter II · Silent Bells".
 
-**Phase I** : entrée "A strange heaviness settles over the foot of the Lighthouse. Crystalline sounds ring out across the vastness. Among these suspended echoes, a voice drifts through the air, steeped in deep sorrow." ; fin "The Voice fades in a last murmur, familiar to the Watcher."
+**Phase I** : entrée "A strange weight hangs over the foot of the Lighthouse. Notes as clear as glass ring out in the distance. Among the echoes, a voice drifts through the air, full of sorrow." ; fin "The Voice fades with one last whisper that sounds familiar to the Watcher."
 
-**Phase II** : entrée "Beneath the Lighthouse, the hold of a stranded ship is wedged into the foundations. The iron, eaten away by salt, looks centuries old. A giant anchor lies at the far end." ; fin "After years of waiting, by the light of the moon, only silence answers him."
+**Phase II** : entrée "Beneath the Lighthouse, the hold of a stranded ship is wedged into the foundations. The iron, eaten away by salt, looks centuries old. A giant anchor lies at the far end." ; fin "After all these years of waiting, only silence answers him in the moonlight."
 
-**Phase III** : entrée "The sea has drawn back. The ships it took sleep on the reef, their wrecks given over to a presence that knows neither rest nor forgetting." ; fin "In the wreckage lies the Lighthouse's bell, cracked and silent."
+**Phase III** : entrée "The sea has pulled back. The ships it took sleep on the reef, and their wrecks belong to something that never rests and never forgets." ; fin "In the wreckage lies the Lighthouse's bell, cracked and silent."
 
-**Outro** : 1. "By morning, the Drowned Lighthouse still stands, mute. Its bell will never ring again." 2. "On it, a single word is engraved: Crown." 3. "And this time, the earth has not stopped trembling." 4. "In the heart of the forest, a Spire's light is failing." 5. "Chapter III · Hollow Roots. To be continued."
+**Outro** : 1. "In the morning, the Drowned Lighthouse is still standing, silent. Its bell will never ring again." 2. "A single word is carved on it: Crown." 3. "And this time, the ground has not stopped trembling." 4. "Deep in the forest, the light of a Spire is fading." 5. "Chapter III · Hollow Roots. To be continued."
 
 ## Cartes de défaite (décision de Kevin, 5 novembre 2026)
 Une carte par phase ; surtitre, titre et corps sont affichés (comme au Chapitre I). Le texte « Defeat » seul et « The Watcher is down. » n'existent plus ; la phrase du lecteur d'écran « The Watcher falls. Defeat. » reste.
@@ -74,8 +74,8 @@ Une carte par phase ; surtitre, titre et corps sont affichés (comme au Chapitre
 | Phase | Surtitre EN / FR | Titre EN / FR | Corps EN / FR |
 |---|---|---|---|
 | I | Defeat · Phase I / Défaite · Phase I | Lost in the Mirror Hall. / Perdu dans la salle des reflets. | Troubled by the echoes, he followed a light with no shadow. The water closes over his own. / Troublé par les échos, il a suivi une lueur sans ombre. L'eau se referme sur la sienne. |
-| II | Defeat · Phase II / Défaite · Phase II | Struck down in the Hold. / Terrassé dans la cale. | Swept into the rust, he hears only the Elder's toll. / Emporté dans la rouille, il n'entend plus que le glas de l'Ancien. |
-| III | Defeat · Phase III / Défaite · Phase III | Swept away on the Reefs. / Emporté sur les récifs. | The sea takes the Watcher, then keeps him. / La mer emporte le Veilleur, puis le garde. |
+| II | Defeat · Phase II / Défaite · Phase II | Struck down in the Hold. / Terrassé dans la cale. | Dragged down into the rust, he hears nothing but the Elder's bell. / Emporté dans la rouille, il n'entend plus que le glas de l'Ancien. |
+| III | Defeat · Phase III / Défaite · Phase III | Swept away on the Reefs. / Emporté sur les récifs. | The sea takes the Watcher and keeps him. / La mer emporte le Veilleur, puis le garde. |
 
 ## Code couleur par chapitre
 Chapitre I : braise, orange chaud. Chapitre II : marée, turquoise. Chapitre III : racines, vert mousse tirant sur le jaune (distinct du turquoise). Chapitre IV : givre, bleu-blanc pâle. Chapitre V : gris argenté. Chapitre VI : violet profond. Chapitre VII : blanc. Héros : jaune neutre. Le titre « à suivre » et le point de la Couronne dans le menu suivent ce code.

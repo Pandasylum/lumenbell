@@ -12,7 +12,9 @@ js/14-quality.js
 js/16-hero.js
 js/18-boss-diff.js
 js/19-phases.js
+js/19-tisse.js
 js/20-watcher.js
+js/20-saut.js
 js/22-da-kit.js
 js/23-fx-kit.js
 js/24-cine.js
@@ -30,6 +32,7 @@ js/30-tuto.js
 js/31-feats.js
 js/32-ailes.js
 js/33-volume.js
+js/33-bati.js
 js/34-menu-scene.js
 js/35-charte.js
 js/36-ecran.js

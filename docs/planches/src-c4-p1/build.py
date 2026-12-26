@@ -5,7 +5,7 @@ import sys,pathlib
 R=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell')
 H=pathlib.Path(__file__).parent
 rd=lambda p:(R/p).read_text(encoding='utf-8')
-shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js'])
+shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js'])
 js=f"""(()=>{{'use strict';
 {shared}
 LB.lang.cur='fr';LB.motion={{reduced:()=>false}};

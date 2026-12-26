@@ -2,7 +2,7 @@
 """Planche de poses du C6 (silhouettes). Usage : python3 build.py [sortie]"""
 import sys,pathlib
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];rd=lambda p:(R/p).read_text(encoding='utf-8')
-SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js']
+SH=['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js']
 F=['docs/planches/src-c4-refonte/kit4.js']+['docs/planches/src-c6-persos/'+f for f in ('kit6.js','vharos.js','nocthrys.js','monstre.js')]
 js="const PL=(()=>{'use strict';\n"+''.join(rd('shared/js/'+f)+'\n' for f in SH)+"LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.access=LB.access||{T:{},get:()=>false};\n"+'\n'.join(rd(f) for f in F)+'\n'+(H/'poses.js').read_text(encoding='utf-8')+"\n})();\n"
 out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'c6-poses.html'

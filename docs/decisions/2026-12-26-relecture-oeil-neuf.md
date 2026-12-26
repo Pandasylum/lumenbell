@@ -17,7 +17,7 @@ C1 à C4, commun, Hub, tuto : aucun défaut certain trouvé dans ce qui a été 
 2. C6 III : le nom du boss reste « Nocthrys » pendant les trois parties ; C4 et C5 le changent.
 3. Aide visuelle : le C5 marque l'ouverture dans la frise, les autres non ; au C6, rien ne signale « marteler » ni « ne rien faire ».
 4. Revoir la fin du C6 depuis le menu change le choix gardé pour le C7 (écrit ainsi : « le dernier choix compte »).
-5. Tour VI absente de l'APK d'essai, alors que la V y est : impossible d'essayer le C6 sur le téléphone (`HUB_ESSAI`, `site/src/js/10-hub.js`).
+5. Réglé le 26 déc. : la tour VI s'ouvre dans l'APK d'essai, comme la V (`HUB_ESSAI`, `site/src/js/10-hub.js`) ; fermée dans la version publique. Sa cloche suit la série, plus grave et plus sourde.
 
 ## Pour le nettoyage (rien touché)
 - Code mort, C6 : `30-p2-gris.js`, les branches `else GRIS…` de `74-flow.js` et `96-loop.js`, les champs `serie`, `cri`, `contre`, `coup` ; `VIDE` dans `70-texts.js` ; `vu` dans le déroulé ; suites inatteignables autour de `anneau` et `maillons`.

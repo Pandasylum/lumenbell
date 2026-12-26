@@ -7,15 +7,15 @@ const FILM=(()=>{
   const film=(o,F,L)=>LB.cine.create(Object.assign({scenes:plans(F,L),onStart:polices},o));
   return{
     intro:film({key:'intro'},()=>FI5,[
-      {d:6.6,en:"Up there, the snow falls gray. Night and day, the tower mixes its ash into it.",fr:"Là-haut, la neige tombe grise. Nuit et jour, la tour y mêle sa cendre."},
-      {d:7.7,en:"Families once lived at its foot. They left when the ash had covered the roofs.",fr:"Des familles vivaient à son pied. Elles sont parties quand la cendre a recouvert les toits."},
-      {d:10.2,en:"They told of a man who lived alone in the tower. Each evening he went down beneath the stones, and they could hear him talking. Another voice would answer.",fr:"Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait."},
-      {d:6.6,en:"A silver-gray light still trembles at the top. The Watcher takes the path to the tower.",fr:"Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour."},
+      {d:6.6,en:"Up there, the snow is gray. Night and day, ash from the tower falls with it.",fr:"Là-haut, la neige tombe grise. Nuit et jour, la tour y mêle sa cendre."},
+      {d:7.7,en:"Families used to live at the foot of the tower. They left when the ash covered their roofs.",fr:"Des familles vivaient à son pied. Elles sont parties quand la cendre a recouvert les toits."},
+      {d:10.2,en:"They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him.",fr:"Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait."},
+      {d:6.6,en:"A silver-gray light still flickers at the top. The Watcher takes the path to the tower.",fr:"Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour."},
       {d:7.2,en:"",fr:""}]),
     outro:film({tale:'outro'},()=>FO5,[
-      {d:6.6,en:"The old man's lantern was the first to go out. The Unchained's fades in turn, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle du Désenchaîné faiblit à son tour, et la tour s'éteint avec elle."},
+      {d:6.6,en:"The old man's lantern was the first to go out. Now the Unchained's lantern is fading too, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle du Désenchaîné faiblit à son tour, et la tour s'éteint avec elle."},
       {d:9.2,en:"For years, they watched over each other.",fr:"Pendant des années, ils ont veillé l'un sur l'autre."},
-      {d:12.6,en:"The Watcher leaves the two lanterns side by side. No one else will know what happened here.",fr:"Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici."},
+      {d:12.6,en:"The Watcher leaves the two lanterns side by side. No one else will ever know what happened here.",fr:"Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici."},
       {d:7.6,en:"The ash has stopped falling. Beneath the tower, the chain lies open on the ground.",fr:"La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte."},
-      {d:7.4,en:"Far away, a tower guards the last door. Its violet light is growing darker.",fr:"Loin de là, une tour garde la dernière porte. Sa lumière violette s'assombrit."},
+      {d:7.4,en:"Far away, a tower guards the last door. Its violet light is growing dim.",fr:"Loin de là, une tour garde la dernière porte. Sa lumière violette s'assombrit."},
       {d:7,en:"Chapter VI · The Breach. To be continued.",fr:"Chapitre VI · The Breach. À suivre.",col:LB.CH_COL[6]}])}})();

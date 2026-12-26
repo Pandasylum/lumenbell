@@ -14,9 +14,9 @@ const pPassage=()=>{const N=PS,p=pNais(),B={q:[906,HY-8],a:.09},V0=vit5(),m1=p.m
   return ajoute(p,{len:18.6,K,coude:t=>t>1.24&&t<1.9?1:0,barreFond:t=>t>1.56&&t<N.leve+.75?2:0,/* la barre va de sa main au sol d'un seul geste */plantes:[[1.12,N.leve+.6,t=>{const g=p.appui0||(p.appui0=(()=>{const P=p.f(1.12);return{q:GT.geo(P,0).base,a:P.ba}})()),u=ez(S01(t,1.12,.38));return{q:[lp(g.q[0],B.q[0],u),lp(g.q[1],B.q[1],u)-26*Math.sin(PI*u)],a:lp(g.a,B.a,u)}}]],mode:t=>t>N.plein?1:0,ca:t=>t>N.plein?1:0,lameA:N.lame,lameU:t=>S01(t,N.lame,.95),couche:t=>t>NA.pose+.8,sec:[[1.4,5],[N.plein,4]],nuit:t=>.34*S01(t,N.pose,1)*(1-.35*S01(t,N.plein,1.2))*(1-S01(t,N.lame-.6,1.4)),
    lantG:t=>t<N.verse?0:t<N.plein?.9*Math.pow(S01(t,N.verse,N.plein-N.verse),1.6):1,
    S:[[0,{...SR,a:0}],[N.plein+3.6,{a:0}],[N.leve+.4,{a:.5}],[N.fin-.3,SR]],
-   milieu(c,t,X){/* posé, il reste entre les mains du géant jusqu'à ce qu'elles l'aient quitté : le même plan du début à la fin du geste */const u=S01(t,N.pose-.03,.07);if(u<1)m0.call(p,c,Math.min(t,N.pose+.04),X);if(u>0&&t<=LITD){c.save();c.globalAlpha*=u*(1-S01(t,LITD-.12,.12));c.translate(436,350);AG.couche(c,0,0,.92);c.restore()}},
+   milieu(c,t,X){/* posé, il reste entre les mains du géant jusqu'à ce qu'elles l'aient quitté : le même plan du début à la fin du geste */const u=S01(t,N.pose-.03,.07);if(u<1)m0.call(p,c,Math.min(t,N.pose+.04),X);if(u>0&&t<=LITD){c.save();c.globalAlpha*=u*(1-S01(t,LITD-.12,.12));MEUB5.corps(c);c.restore()}},
    /* il a versé ses plaques sans éclat : elles sont au sol quand le blanc retombe */sol(c,t,X){l0.call(p,c,t,X);if(t>N.plein+.05)eclatsNais(c,99,X.Gt(NA.plein+.05))},
-   dos(c,t,X){/* le lit le garde ; sa lanterne n'est pas encore au pied */if(t>N.pose+.03&&t<=NA.pose+.8){c.save();c.translate(436,350);AG.couche(c,0,0,.92);c.restore()}},
+   dos(c,t,X){/* le lit le garde ; sa lanterne n'est pas encore au pied */if(t>N.pose+.03&&t<=NA.pose+.8){MEUB5.corps(c)}},
    mil(c,t,X){/* sa lanterne tombe avec lui, voyage sur lui, puis le géant la pose au pied du lit, où elle restera */
     if(t<N.verse-.5)m1.call(p,c,t,X);
     const k=S01(t,N.verse,.9)*(1-S01(t,N.plein,.5));if(k>0)versement(c,t,[352,336],X.G.coeur,k,S01(t,N.verse,N.plein-N.verse))},

@@ -277,3 +277,17 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C6 : phase III dans le jeu, trois parties, PV par difficulté (Facile et Difficile à valider) · docs/decisions/2026-12-26-c6-p3-code.md
 - 2026-12-26 · C5 : intro, fin et menu dans le jeu, repris des planches validées ; bouton de l'Épreuve élargi partout · docs/decisions/2026-12-26-c5-intro-fin-menu-code.md
 - 2026-12-26 · Relecture complète du code (C1 à C6, Hub, commun) : réglages d'accessibilité du C5 et du C6 corrigés, listes pour Kevin et pour le nettoyage · docs/decisions/2026-12-26-relecture-oeil-neuf.md
+- 2026-12-26 · C5 : crypte et tour V repeintes en volume, une seule recette de cendre, plus de contour noir (niveau accepté par Kevin, référence du chapitre) · docs/decisions/2026-12-26-c5-tour-volume.md
+- 2026-12-26 · Percer et Marteler : leçon en combat, Tutoriel, « Entraîne-toi » ; C6 : « Vharos, le Dévoré », nom de phase, reprise à la partie, choix gardé ; aide visuelle alignée du C1 au C6 · docs/decisions/2026-12-26-percer-marteler-c6-corrections.md
+- 2026-12-26 · C6 : intro posée au sol, tour violette et rempart en vraie perspective, une seule recette de fenêtre éclairée (`shared/js/33-bati.js`), aussi dans la fin du C5 · docs/decisions/2026-12-26-c6-tour-perspective.md
+- 2026-12-26 · C7 : trois fins remplacées (Porter · trône, Briser · sol, Partager · cloche), phrases du choix, brief de direction du chapitre · docs/decisions/2026-12-26-c7-fins-et-direction.md
+- 2026-12-26 · C5 : chambre, lit, escalier, village et fin repeints au niveau de la crypte (`MEUB5`, `caillou5`, `D5.peau`) · docs/decisions/2026-12-26-c5-chambre-escalier.md
+- 2026-12-26 · C6 : images reprises (téléphone sans coupure, chute, rempart, village), `LB.plein` pour tout effet plein écran · docs/decisions/2026-12-26-c6-images-reprises.md
+- 2026-12-26 · C6 : tous les décors au niveau de la crypte du C5, matières communes, casse en fibres, poussière en voiles · docs/decisions/2026-12-26-c6-niveau-crypte.md
+- 2026-12-26 · C1 : ailes du Colosse posées au sol ; fins du C2 et du C3 inchangées, la composition prime · docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md
+- 2026-12-26 · C7 : plans et textes des trois fins, titre « Le serment », bilan du lore (huitième ligne = Umbryn seule, plus d'issue de référence, un Lié libéré repose en paix) · docs/decisions/2026-12-26-c7-textes-des-fins.md
+- 2026-12-26 · Anglais de tout le jeu réécrit en anglais courant, mots communs fixés · docs/decisions/2026-12-26-anglais-naturel.md
+- 2026-12-26 · Commun : saut du Veilleur animé partout (élan, envol, réception), défaite à la pose commune · docs/decisions/2026-12-26-saut-veilleur.md
+- 2026-12-26 · Cour du tutoriel : petite fille sur le rempart, le chaton près d'elle, teintes et appuis accordés à la lune · docs/decisions/2026-12-26-entrainement-fillette.md
+- 2026-12-26 · Symbole sur un tissu : tissé dans l’étoffe par `LB.tisse`, il suit les plis et la lumière (Veilleur, bannières, étoles) · docs/decisions/2026-12-26-symboles-tisses.md
+- 2026-12-26 · Hauts faits du C5 et du C6 : douze par chapitre, Percer et Marteler dans Compétences, « Je connais le kung-fu » pour les neuf gestes ; « Tournée des bars » en réserve pour le C7 · docs/decisions/2026-12-26-succes-c5-c6.md

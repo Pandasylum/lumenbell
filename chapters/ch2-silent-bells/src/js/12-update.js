@@ -86,7 +86,7 @@ function closePat(){
     if(rg)MUSIC.fx('charge');
    
     S.cnt={t:gt,dmg:LB.hitDmg(1,LB.perfSeries(p.ns,p.perf)),dur:c.dur,hitAt:c.hitAt,k:S.phase,spell:p.spell,side:p.side,ri:p.ri,rage:p.rage||0,big:rg?1:0};if(rg)RIP.lance(p.rage?RIP.rage(S.phase,S.form,p.rage):'phare');LB.feats.unlock('k-riposte');S.nextAt=Math.max(gt+S.cnt.hitAt+LB.recup('ok',poids),rg?gt+RIP_T[S.rip.k].fin:0);play('counter');if(rg)MUSIC.fx('swell');else counterFx();
-    say(S.phase===1?_('Series blocked. The Watcher counters.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks countered. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
+    say(S.phase===1?_('Combo blocked. The Watcher strikes back.','Série bloquée. Le Veilleur riposte.'):S.phase===2?_('Volley dodged. The Watcher sends the light back.','Volée esquivée. Le Veilleur renvoie la lumière.'):_('Attacks stopped. The Watcher sends the lightning back.','Attaques contrées. Le Veilleur renvoie la foudre.'));
   }else{S.nextAt=Math.max(gt,...p.ths.filter(x=>x.hold).map(x=>x.tb))+LB.recup('rate',p.spell==='rust'?null:poids)-R_CNT.ferme;if(S.frz)S.frzOff=gt;LB.parfait.fin()}   // series failed: the golden pieces hanging in the air fade out; a wave or a beam that hits crosses the screen to its end: the pause counts from there, no next sign over it
 }
 

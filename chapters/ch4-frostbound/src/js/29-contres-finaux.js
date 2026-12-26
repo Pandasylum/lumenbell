@@ -8,7 +8,7 @@ const halo=(c,x,y,r,k,a,b)=>{if(k<.01)return;const G=c.createRadialGradient(x,y,
 const gerbes=(c,p,d,n,v,an,ou,larg,sd)=>{for(let g=0;g<4;g++){const q=(g-1.5)/1.5;EL.traits(c,[p[0]-Math.sin(an)*q*larg,p[1]+Math.cos(an)*q*larg],d-HZ(g,sd)*.05,Math.round(n/4),v,sd+g*7,an+q*ou*.5,ou/5,['#ffd27a','#fffdf0'])}};
 const pol=(c,P,col)=>{c.fillStyle=col;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
 const trait=(c,P,col,l)=>{c.strokeStyle=col;c.lineWidth=l;c.lineCap=c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
-const nuit=(c,E,u,k)=>{const v=ESP.vie(E,u);if(v>.01){c.fillStyle='rgba(3,8,22,'+(k||.26)*v+')';c.fillRect(-150,-150,1260,860)}return v};
+const nuit=(c,E,u,k)=>{const v=ESP.vie(E,u);if(v>.01){c.fillStyle='rgba(3,8,22,'+(k||.26)*v+')';c.fillRect(-260,-150,1480,860)}return v};
 /* la scène tremble avec ses coups : [instant, force] ; rien si le joueur a coupé les secousses */
 const bouge=(c,u,C)=>{if(!LB.access.get('shake')||LB.motion.reduced())return;const s=Math.min(30,C.reduce((a,[t,k])=>u>=t?a+k*Math.exp(-(u-t)*6):a,0));if(s>.3)c.translate(Math.sin(u*83)*s*.45,Math.cos(u*71)*s*.45)};
 /* vol balistique : [x, y, au sol depuis] */

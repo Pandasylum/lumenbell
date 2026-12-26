@@ -7,8 +7,8 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
 const ROBOT=async o=>{const Z=window.__lbTest.chap,L=Z.LB,J={coups:0,contres:0,etats:new Set(),saute:0,pv0:Z.S().hp,mini:1e9};let tenu=null,rate=0,n=0,vus=new Set(),pv=Z.S().bossHp,av=null;
   for(let i=0;i<o.max*30;i++){const S=Z.S(),F=S.f,gt=Z.gt();if(!F||S.mode!=='play')break;J.etats.add(F.etat);
     if(o.soigne&&S.hp<S.hpMax)S.hp=S.hpMax;if(S.bossHp<pv){J.contres++;pv=S.bossHp}
-    /* rien ne saute : hors chute, la terrasse n'avance jamais d'un bond d'une image à l'autre */
-    if(av&&!F.chute&&!av.c&&Math.abs(F.cam-av.x)>24)J.bond=(J.bond||0)+1;av={x:F.cam,c:!!F.chute};
+    /* rien ne saute : hors chute, la terrasse n'avance jamais d'un bond d'une image à l'autre (un pas de l'horloge contient parfois deux images : seuil par image) */
+    if(av&&!F.chute&&!av.c&&Math.abs(F.cam-av.x)>24*Math.max(1,Math.round((gt-av.gt)*30)))J.bond=(J.bond||0)+1;av={x:F.cam,gt,c:!!F.chute};
     if(o.joue){if(F.chute)F.gaps.forEach(g=>{g.laisse=false});let c=null;for(const q of F.q)if(!q.res&&(!c||q.th<c.th||q.lecon))c=q;for(const g of F.gaps)if(!g.saute&&g.th-gt<.4&&(!c||g.th<c.th))c=Object.assign(g,{g:'breche'});
       if(tenu){const q=tenu;if(q.lecon?gt-S.pressT>.6:q.g==='lacher'?gt>=q.th-.12:q.g==='tenir'?q.res&&q.res!=='tient':gt-S.pressT>.09){Z.relache();tenu=null}}
       else if(c&&!F.chute&&S.pl.s==='ready'){const d=c.th-gt,av=c.lecon?0:c.g==='lacher'?.75:.12;
