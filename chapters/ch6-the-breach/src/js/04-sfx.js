@@ -16,6 +16,6 @@ const SFX={
   doyen5:['voix-c6-lanterne',1,1],
   roi1:['voix-c6-taistoi',1,1],roi2:['voix-c6-parle',1,1],roi3:['voix-c6-dismoi',1,1],roi4:['voix-c6-levetoi',1,1],roi5:['voix-c6-appelle',1,1],
   prends1:['voix-c6-prends',1,1],prends2:['voix-c6-ouvre',1,1],prends3:['voix-c6-donne',1,1],prends4:['voix-c6-tout',1,1]};
-/* le blocage et le coup reçu sonnent à deux voix, comme aux Chapitres I à III : le son commun du chapitre I (bloquer, encaisser) sous celui du Veilleur */
-const SFX2={arret:['bloquer',.5],touche:['encaisser',.55]};
+/* le blocage et le coup reçu sonnent à deux voix, comme aux Chapitres I à III : le son commun du chapitre I (bloquer, encaisser) sous celui du Veilleur ; volumes réglés pour que le total égale celui des C2 et C3 (blocage .5 + .3 = .8, coup reçu .55 + .4 = .95) */
+const SFX2={arret:['bloquer',0.1],touche:['encaisser',0.15]};
 const son=(k,v,r)=>{const s=SFX[k],d=SFX2[k];if(d)LB.audio.play(d[0],{vol:d[1]*(v==null?1:v),rate:r||1});return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};

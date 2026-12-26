@@ -21,6 +21,6 @@ const SFX={
   sillage:['trainee-eau',.4,.8],gerbe:['eclabousse-c2',.45,.9],surgit:['plongeon',.8,.9],croc:['coup-sourd',.9,1.1],croque:['glace-dresse-c4',1.1,.75],ventre:['masse-dechire',.7,.7],goutte:['lanterne-eau',.7,.85],etoile:['scintille',.6,.8],queue:['souffle-c1',1.6,.85],
   gronde:['creature',.4,.75],hurle:['sansfond-rage',.42,.9],scribe:['voix-inspire',.45,.8],casse:['masse-dechire',.9,1],brisure:['fracas-c1',.9,1.1],vide3:['grondement-c1',.8,.8],
   appel:['murmure',.45,1.15],souvenir:['scintille',.5,1.1],renvoi:['veilleur-blocage',.35,1.3],avale:['coup-sourd',.8,.7],lettres:['cascade-cloches',.5,1.1],ecrit:['etoiles',.5,1]};
-/* le blocage et le coup reçu sonnent à deux voix, comme aux Chapitres I à III : le son commun du chapitre I (bloquer, encaisser) sous celui du Veilleur */
-const SFX2={arret:['bloquer',.5],touche:['encaisser',.55]};
+/* le blocage et le coup reçu sonnent à deux voix, comme aux Chapitres I à III : le son commun du chapitre I (bloquer, encaisser) sous celui du Veilleur ; volumes réglés pour que le total égale celui des C2 et C3 (blocage .5 + .3 = .8, coup reçu .55 + .4 = .95) */
+const SFX2={arret:['bloquer',0.3],touche:['encaisser',0.15]};
 const son=(k,v,r)=>{const s=SFX[k],d=SFX2[k];if(d)LB.audio.play(d[0],{vol:d[1]*(v==null?1:v),rate:r||1});return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};
