@@ -616,5 +616,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitres II, III, IV et VI : rater un sort tenu se voit vraiment. Les racines, les pages, l'étole ou les bras se referment sur le Veilleur ; le Capitaine se fend et sa lame l'atteint.
 - 26 déc. 2026 · Chapitre VI et cour du Hub : quand un sort se martèle, un appui le repousse d'un coup, puis il revient cran par cran cogner contre le bouclier, qui se fend et éclate comme le dôme. La leçon du Doyen explique l'appui unique et le bouton tenu.
 - 26 déc. 2026 · Partout : les consignes de Relâcher et de Percer disent ce qui tremble (la boule) et ce qui s'ouvre (le point faible).
+- 26 déc. 2026 · Partout : vagues, glace, ronces, foudre et vortex sont peints de la même main du Chapitre II au Chapitre VI ; l'écume des vagues se déchire, la boule du vortex tourne avec ce qu'elle avale.
+- 26 déc. 2026 · Partout : plus de gouttes de feu cernées, des flammèches qui filent ; au Chapitre III, le filet de feu reste noué à la bougie.
 - 26 déc. 2026 · Chapitre VII (planche) : dans la première salle de la montée, l'ombre du Colosse enchaîne un vrai combo, chaînes et feu ou marteau de guerre, avec une feinte à lire sur la braise de son marteau.
 - 26 déc. 2026 · Chapitre VII (planches) : dans la montée, l'Ancien, le Cerf, le Scribe et le Désenchaîné ont chacun leurs combos. Le Désenchaîné arrache ses dalles, fait tomber la voûte et crève son mur ; son dos finit par céder. Chaque ombre tombe à sa façon.

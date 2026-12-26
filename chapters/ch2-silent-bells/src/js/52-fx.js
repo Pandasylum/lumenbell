@@ -41,8 +41,8 @@ function wxHalo(x,y,rx,ry,rgb,a){if(a<=0||rx<=0)return;ctx.save();ctx.translate(
 /* ride à plat qui s'élargit (u 0..1, w = demi-largeur finale) */
 function wxRide(x,u,w,a,rgb,y){if(u<=0||u>=1)return;const e=eout(u),Y=y==null?GY+4:y;ctx.strokeStyle=`rgba(${rgb||WX.eau},${.75*a*(1-u)*wxRM()})`;ctx.lineWidth=2.8*(1-u)+.6;ctx.beginPath();ctx.ellipse(x,Y,6+w*e,2+w*.15*e,0,0,Math.PI*2);ctx.stroke()}
 /* gerbe de gouttes (u 0..1) : n gouttes, portée w, hauteur h, elles retombent dans l'eau */
-function wxDrops(x,u,n,w,h,seed,rgb,y){if(u<=0||u>=1)return;n=wxN(n);const Y=y==null?GY+2:y;ctx.fillStyle=`rgba(${rgb||WX.eau},${.9*(1-u*u)*wxRM()})`;
-  for(let i=0;i<n;i++){const r1=(i*.618+seed*.37)%1,r2=(i*.382+seed*.71)%1,d=i%2?1:-1,px=x+d*w*(.2+.8*r1)*u,py=Y-h*(.35+.65*r2)*4*u*(1-u),r=(1.3+2.2*r2)*(1-u*.5);ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill()}}
+function wxDrops(x,u,n,w,h,seed,rgb,y){if(u<=0||u>=1)return;n=wxN(n);const Y=y==null?GY+2:y;ctx.fillStyle=`rgba(${rgb||WX.eau},${.9*(1-u*u)*wxRM()})`;ctx.beginPath();
+  for(let i=0;i<n;i++){const r1=(i*.618+seed*.37)%1,r2=(i*.382+seed*.71)%1,d=i%2?1:-1,px=x+d*w*(.2+.8*r1)*u,py=Y-h*(.35+.65*r2)*4*u*(1-u),r=(1.3+2.2*r2)*(1-u*.5),a=Math.atan2(h*(.35+.65*r2)*4*(2*u-1),d*w*(.2+.8*r1));LB.matiere.petale(ctx,px,py,r*1.7,a,.55)}ctx.fill()}
 /* cratère d'écume (u 0..1 sur 1 s) : creux clair, deux rides, une couronne de gouttes (même dessin que la P3) */
 function wxCrater(x,u,w,seed,rgb){if(u<=0||u>=1)return;rgb=rgb||WX.eau;wxHalo(x,GY+5,w*(.45+.55*eout(u)),w*.16,rgb,.85*(1-u));
   ctx.strokeStyle=`rgba(4,30,36,${.55*(1-u)*wxRM()})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,GY+5,w*.32*(1-u*.4),w*.05,0,0,Math.PI*2);ctx.stroke();

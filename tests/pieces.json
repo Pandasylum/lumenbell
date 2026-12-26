@@ -69,10 +69,9 @@
    "nom": "Vague : corps et reflets d'origine, écume neuve",
    "famille": "vague",
    "dessin": [
-    "shared/js/29-matiere.js"
+    "shared/js/29-matiere-eau.js#vague"
    ],
    "image": "docs/catalogue/vague.webp",
-   "attend": "fil « Unifier les effets »",
    "accord": {
     "date": "2026-12-26",
     "mots": "Oui, bien la",
@@ -96,10 +95,9 @@
    "nom": "Ronce, liane, pousse",
    "famille": "ronce",
    "dessin": [
-    "shared/js/29-matiere.js"
+    "shared/js/29-matiere-plante.js#ronce"
    ],
    "image": "docs/catalogue/plante.webp",
-   "attend": "fil « Unifier les effets »",
    "accord": {
     "date": "2026-12-26",
     "mots": "glace, plante ect à mettre sur ce modèle",
@@ -110,10 +108,9 @@
    "nom": "Foudre",
    "famille": "foudre",
    "dessin": [
-    "shared/js/29-matiere.js"
+    "shared/js/29-matiere-foudre.js#foudre"
    ],
    "image": "docs/catalogue/foudre.webp",
-   "attend": "fil « Unifier les effets »",
    "accord": {
     "date": "2026-12-26",
     "mots": "glace, plante ect à mettre sur ce modèle",
@@ -124,7 +121,8 @@
    "nom": "Vortex du Veilleur",
    "famille": "vortex",
    "dessin": [
-    "shared/js/39-vortex.js#make"
+    "shared/js/39-vortex.js#make",
+    "shared/js/29-matiere-vortex.js#boule"
    ],
    "image": "docs/catalogue/vortex.webp",
    "accord": {
@@ -481,9 +479,6 @@
   "chapters/ch2-silent-bells/src/js/35-ancien-corps.js": {
    "fers": 1
   },
-  "chapters/ch2-silent-bells/src/js/36-ancien-sorts.js": {
-   "vague": 1
-  },
   "chapters/ch2-silent-bells/src/js/37-ancien-gestes.js": {
    "fers": 1,
    "vague": 1
@@ -508,9 +503,6 @@
   },
   "chapters/ch2-silent-bells/src/js/83-cine-outro-gestes.js": {
    "tour": 1
-  },
-  "chapters/ch2-silent-bells/src/js/84-cine-phases.js": {
-   "foudre": 1
   },
   "chapters/ch2-silent-bells/src/js/86-cine-ancien.js": {
    "porte": 1,
@@ -542,8 +534,7 @@
    "ronce": 1
   },
   "chapters/ch3-hollow-roots/src/js/29-egares-sorts.js": {
-   "ronce": 5,
-   "vortex": 1,
+   "ronce": 4,
    "vague": 1
   },
   "chapters/ch3-hollow-roots/src/js/38-p2-render.js": {
@@ -551,9 +542,6 @@
   },
   "chapters/ch3-hollow-roots/src/js/45-p3-corps.js": {
    "plaie": 1
-  },
-  "chapters/ch3-hollow-roots/src/js/47-p3-sorts.js": {
-   "vortex": 1
   },
   "chapters/ch3-hollow-roots/src/js/51-scene-chef.js": {
    "mains": 1
@@ -727,9 +715,6 @@
   },
   "shared/js/20-watcher.js": {
    "mains": 2
-  },
-  "shared/js/23-fx-kit.js": {
-   "foudre": 1
   },
   "shared/js/26-foudre.js": {
    "foudre": 1
@@ -921,7 +906,6 @@
   "chapters/ch1-ember-bridge/src/js/36-p2-decor.js": 5,
   "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
   "chapters/ch1-ember-bridge/src/js/39-lave.js": 5,
-  "chapters/ch1-ember-bridge/src/js/39-p2-fin.js": 2,
   "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": 1,
   "chapters/ch1-ember-bridge/src/js/47-p3-contres.js": 2,
   "chapters/ch1-ember-bridge/src/js/48-p3-render.js": 1,
@@ -932,11 +916,8 @@
   "chapters/ch2-silent-bells/src/js/33-contres-phare.js": 1,
   "chapters/ch2-silent-bells/src/js/39-voix-sorts.js": 1,
   "chapters/ch2-silent-bells/src/js/51-phare-contres.js": 1,
-  "chapters/ch3-hollow-roots/src/js/29-egares-sorts.js": 2,
   "chapters/ch4-frostbound/src/js/37-contres-rage.js": 7,
   "chapters/ch4-frostbound/src/js/46-p3-tours.js": 1,
-  "chapters/ch4-frostbound/src/js/48-p3-encre.js": 1,
-  "chapters/ch5-ashen-vigil/src/js/19-esprit.js": 3,
   "chapters/ch5-ashen-vigil/src/js/41-p3-lanterne.js": 2,
   "chapters/ch6-the-breach/src/js/18-encaisse.js": 1,
   "site/src/js/09-cour-mannequin.js": 1,
