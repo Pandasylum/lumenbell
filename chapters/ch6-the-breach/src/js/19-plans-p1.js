@@ -196,7 +196,7 @@ const explose=(c,d,P,k,ar,seed)=>{if(d<0||d>1.7)return;const [a0,a1]=ar,R=118*k,
 const AVANT=[-1.95,1.75],HAUT=[-PI-.05,.05];
 /* les lumières volées rentrent chez elles */
 const rendL=(c,t,a,A)=>{if(t<a||t>a+2.6)return;LUM.forEach(([x,y,k],i)=>{for(let j=0;j<2;j++){const u=S01(t,a+.5*H2(i,j+31),1.3);if(u<=0||u>=1)continue;const h=90+110*H2(i,j+33),f=v=>{const w=ez(v);return[lp(A[0],x,w)+Math.sin(v*5+i)*16*Math.sin(PI*v),lp(A[1],y,w)-h*Math.sin(PI*w)]};const p0=Math.max(0,u-.3);if(u-p0<.03)continue;if(k==='j')LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],p0,u,.5*S01(u,0,.25)*(1-u*.4),t,RUBO),tete3(c,f(u),f(u-.01),.5*(1-u*.4),RUBO);else lame(c,f,p0,u,11)}})};
-const pUltime=()=>{const SU=LUMIERES_F(),{jetFeu,tient}=POUSSE(null,null),glU=t=>-28*ez(S01(t,J+.2,.12))*(1-Math.pow(u(t),.8)),a=1.3,b=2.7,A1=4.5,s=5.35,A2=6.3,A3=7.7,t0=9.15,J=t0+.16,V=vif(J+.2),L=V.L,z=V.z,m=z+.12,e=z+.62,c0=e+.32,h=e+1.45,x=X1,u=V.u,
+const pUltime=()=>{const SU=LUMIERES_F(),{jetFeu,tient,buteV,largeV,choqueV,batV}=POUSSE(null,null),glU=t=>-28*ez(S01(t,J+.2,.12))*(1-Math.pow(u(t),.8)),a=1.3,b=2.7,A1=4.5,s=5.35,A2=6.3,A3=7.7,t0=9.15,J=t0+.16,V=vif(J+.2),L=V.L,z=V.z,m=z+.12,e=z+.62,c0=e+.32,h=e+1.45,x=X1,u=V.u,
   GU=[GARDE[0]+36,GARDE[1]-8],I1=[GARDE[0]+30,GARDE[1]-6],g=t=>S(t,a,b)*.5+.5*S(t,7.9,8.9),
   /* la lumière bue reste dans la lanterne : elle brûle pendant les coups, gonfle avant la fin, se vide dans le jet */fl=t=>S(t,b-.5,b+.2)*(t<7.95?.62-.12*S01(t,A1,.2)*(1-S01(t,A1+.5,.4)):lp(.62,1.3,S(t,7.95,8.95)))*(1-.62*S01(t,J,.25))*(1-S01(t,m-.1,.12));
  const leve={rot:.1,dy:-3,hx:-26,hy:-170,nx:16,ny:-168,na:-1.7,nf:.3,np:0,tete:.12,lib:0};
@@ -207,12 +207,12 @@ const pUltime=()=>{const SU=LUMIERES_F(),{jetFeu,tient}=POUSSE(null,null),glU=t=
   if(t>J&&t<m){c.save();c.globalCompositeOperation='screen';c.translate(lp(GU[0],x-40,.35+.3*u(t)),HY+12);c.scale(1,.16);lueur(c,0,0,240,.8);c.restore()}},
  geo(t,X){const q=puls(L,t),v=t>m&&t<h?S01(t,m,h-m):0,tr=v*v*3.4;X.P={...X.P,hx:X.P.hx+8*q+Math.sin(t*71)*tr,hy:X.P.hy+Math.sin(t*59+1)*tr,nx:X.P.nx+Math.sin(t*47)*tr*.5,rot:X.P.rot+.05*q+Math.sin(t*37)*.012*v,x:X.P.x+3*q};geoD(t,X);if(t<h)this.L0=null;else if(!this.L0){const Y={P:X.Pt(h-.001),Pt:X.Pt,t:h};this.L0=VD.geo(Y.P).lant.slice()}X.L0=this.L0;this.G=X.G;this.L=X.L},boss(c,t,X){this.G=X.G;VD.draw(c,X.P,X.amb,{v:vit(X,t),bl:this.bl(t),morte:t>h,gonfle:t>m&&t<h?.42*ez(S01(t,m,h-m))+.05*Math.sin(Math.pow(Math.max(0,t-m),1.7)*24)*S01(t,m,.4):0})},
  dos(c,t,X){const A=X.G.lant;if(t>J&&t<z)eclat6(c,X,[lp(GU[0],A[0],.4+.5*u(t)),A[1]],(V.x==null?1:1-S01(t,V.x+.2,.3))*(.56-.2*u(t))*(.85+.15*Math.sin(t*41))*S01(t,J,.08));else if(t>=z&&t<h-.3)eclat6(c,X,A,(.45+.35*S01(t,m,h-m))*(1-S01(t,h-.6,.3)),ORL)},
- mil(c,t,X){if(t>J&&t<z&&V.x==null)debord(c,t,[GU[0]+glU(t),GU[1]],S01(t,J+.2,.1)*Math.pow(1-u(t),1.15),1.6);boit(c,t,a,b,X.G);sillage(c,t,X,A1-.5,A1+.04);sillage(c,t,X,A3-.7,A3+.04);gorgee(c,X.G.lant,fl(t),t);lanterneV(c,t,X);
+ mil(c,t,X){boit(c,t,a,b,X.G);sillage(c,t,X,A1-.5,A1+.04);sillage(c,t,X,A3-.7,A3+.04);gorgee(c,X.G.lant,fl(t)*(t>7.9&&t<J?1+.2*batV(t,J):1),t);lanterneV(c,t,X);
   /* ce qu'il a bu tourne dans la lanterne avant de sortir */const k=S01(t,8,.6)*(1-S01(t,J,.12));if(k>0)for(let i=0;i<14;i++){const v=(t*1.25+i/14)%1,q=i*2.4+t*2.6,R=(150-60*H2(i,44))*(1-v);langue(c,X.G.lant[0]+Math.cos(q)*R,X.G.lant[1]-20+Math.sin(q)*R*.75,15*Math.sin(PI*v)*k,40*Math.sin(PI*v)*k,5,t*10+i,1)}
   houleP(c,t,s+.1,A2,60)},
  dev(c,t,X){CD.bouffee(c,X.P.x-60,GY+6,t-s,90,56,91,{dur:1.1});
   explose(c,t-A1,I1,1,AVANT,301);{const G=VD.geo(X.Pt(s)).lant;explose(c,t-s,[G[0],HY+2],1.25,HAUT,331)}explose(c,t-A3,I1,1.12,AVANT,361);
-  const A=X.G.lant;if(t>J-.02&&t<m){const q=ez(S01(t,J,.22)),v=u(t),F0=[lp(GU[0],A[0]-10,v),lp(GU[1],A[1],v)],F=[lp(A[0],F0[0],q),lp(A[1],F0[1],q)],GG=[GU[0]+glU(t),GU[1]],d=deferle(V,t,F),w=(88+14*puls(L,t)-26*v+24*(1-S01(t,J+.2,.35)))*(1-S01(t,m-.1,.1))*(d?d.k:1);jetFeu(c,t,A,d?d.F:F,w,{libre:q<1||!!d});if(!d)arrache6(c,t,A[0]-20,HX+90,S01(t,J+.1,.15)*(1-.75*v),179);if(t<z+.03&&!d)tient(c,t,GG,F,L,m,1.05);const e=t-J-.2;if(e>0&&e<.4)choc6(c,GG,e,1.15,'lum',2)}
+  const A=X.G.lant;if(t>J-.02&&t<m){const q=ez(S01(t,J,.22)),v=u(t),GG=[GU[0]+glU(t)+(V.dx||0),GU[1]],F0=buteV(V,[GU[0]+glU(t),GU[1]],A,v,84,10),F=[lp(A[0],F0[0],q),lp(A[1],F0[1],q)],d=deferle(V,t,F),lib=q<1||!!d,w=(largeV(V,v,62,24,24)+24*(1-S01(t,J+.2,.35)))*(1-S01(t,m-.1,.1))*(d?d.k:1);jetFeu(c,t,A,d?d.F:F,w,{libre:lib,sp:lib?undefined:V.sp});if(!lib)choqueV(c,V,F,.44);if(!d)arrache6(c,t,A[0]-20,HX+90,S01(t,J+.1,.15)*(1-.75*v),179);if(t<z+.03&&!d)tient(c,t,GG,F,L,m,1.05,.4+.6*Math.min(1,v*1.5));const e=t-J-.2;if(e>0&&e<.4)choc6(c,[F[0]+20,F[1]],e,.7,'lum',2)}
   /* au dernier appui, sa lumière lui rentre tout entière dans la lanterne */entre(c,t,jetFeu,z,z+.44,[GU[0]+glU(t),GU[1]],[A[0]-4,A[1]],46);heurte(c,A,t-z-.05,1.2,9);
   /* tout est rentré : la lanterne déborde. Le violet vire à l'or, le verre se fend, la lumière sort par les fentes ; au contre, elle éclate (LUMIERES) */
   const o=S01(t,m-.04,h-m);if(t>m-.04&&t<h){const q=ez(o),bat=.5+.5*Math.sin(Math.pow(Math.max(0,t-m),1.7)*24),B=[A[0],A[1]+4];
@@ -224,7 +224,7 @@ const pUltime=()=>{const SU=LUMIERES_F(),{jetFeu,tient}=POUSSE(null,null),glU=t=
   }}};
 
 /* ---- la flamme à marteler ---- commune avec la leçon (pousse.js) */
-const pFlamme=()=>POUSSE(null,null).planFlamme({subir,decorP,geoD,bossP})();
+const pFlamme=()=>POUSSE(null,null).planFlamme({subir,decorP,geoD,bossP,gorgee})();
 
 return{init(){VD.init();initPoids()},encensoir:pEnc,cle:pCle,etole:pEtole,flammes:pFlammes,flamme:pFlamme,silence:pSilence,mesure:pMesure,rage1:pRage1,rage2:pRage2,ultime:pUltime,
  repos:()=>({id:'repos',len:1e9,base:R0,beats:[],K:[[0,{}],[1,{}]],decor:decorP(),geo:geoD,boss:bossP(),/* sa lanterne au bout de la chaîne revient jusqu'à sa main */mil(c,t,X){lanterneV(c,t,X)}})};

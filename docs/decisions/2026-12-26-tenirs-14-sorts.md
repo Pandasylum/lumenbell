@@ -13,3 +13,5 @@ Dans le jeu, image pour image comme la planche :
 Reste à coder : Éclatement, Gouffre et Convergence du C2, une nappe d'eau et d'écume, pleine par-dessus le dôme, derrière le Veilleur sans dôme avec l'écume seule devant lui. Elle attend la pièce d'eau commune (`LB.matiere`).
 
 Relecture avant fusion (26 déc. 2026, 18 h 30 UTC) : la Direction, qui n'a pas dessiné, a regardé onze planches d'images fixes prises dans le jeu, une par sort, quatre cas chacune (tenu, sans dôme, lâché trop tôt, trop tard), les cloches du C2 en gros plan. Tenir et relâcher : rien n'entre dans le dôme, les ratés cassent le dôme puis touchent ; aucun défaut vu. Pas regardé : le mouvement en direct.
+
+Image de référence `p2-taille` (C4, 0,5 s) : reprise pour la glace qui passe sur le dôme (planche ci-dessus), puis pour le verre de la lanterne, qui prend la teinte de récupération commune. Cette teinte a son propre accord de Kevin, 26 déc. 2026, 18 h 06 UTC, cité dans `docs/decisions/2026-12-26-commun-ecarts.md` : « ça me va pour uniformiser ça ».

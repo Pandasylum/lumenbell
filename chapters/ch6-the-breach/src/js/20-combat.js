@@ -32,7 +32,7 @@ const hor=()=>gt-S.f.t0;
 const dureeR=p=>p.contre&&p.contre.scene?COMBAT.resteG:COMBAT.reste;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
-  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.x=null}p.chute=p.lache=null;p.serre=0;p.sans=false;
+  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;LB.marteler.arme(p.vif);p.vif.x=null}p.chute=p.lache=null;p.serre=0;p.sans=false;
   p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05&&!(s[4]&&S.dk==='easy')).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
@@ -72,11 +72,13 @@ const immobile=()=>LB.feats.gesture('still');
 const enLecon=()=>S.ph===1&&S.dk!=='hard'&&!S.d.trial&&!LB.lecon.faite();
 /* la phrase et le bouton qui bat ; en Difficile rien n'attend, la phrase précède chaque jet jusqu'au premier repoussé */
 function lecon6(){const F=S.f,g=S.mode==='play'&&F.G&&!F.k?F.G.find(g=>g.k==='mart'&&!g.res):null,d=g?hor()-g.from:0,att=!!g&&enLecon()&&d>-LB.CONSIGNE_T.juste;
-  if(att||g&&S.dk==='hard'&&!S.d.trial&&LB.consigne.neuf('hammer')&&d>-LB.CONSIGNE_T.avant)LB.consigne('hammer');LB.leconBouton(att)}
-/* marteler : chaque appui repousse d'un cran, elle regagne entre deux ; sans appui elle revient, le bouclier se fend puis se brise */
-function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:g.n||M[F.grand?'fin':'base'][S.dk]}),dt=S.dt,rep=gt-m.der;V.L.n=m.n;
-  m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));V.k+=(m.but-V.k)*Math.min(1,dt/M.pas*1.6);V.fend=borne((rep-M.souple)/(M.brise-M.souple));
-  if(enLecon()){V.fend=0;/* le plan ne dure pas sans fin : il attend en revenant sur ses pas */if(rep>M.brise&&!m.but&&t>g.from+M.attend){V.L.length=0;saute(t-M.attend/2,.4)}}else
+  if(att||g&&S.dk==='hard'&&!S.d.trial&&LB.consigne.neuf('hammer')&&d>-LB.CONSIGNE_T.avant)LB.consigne('hammer'+(F.mart&&F.mart.echec||''));LB.leconBouton(att,LB.marteler.BRAS.bat)}
+/* un appui du martèlement */
+function pousse(g,t){const F=S.f,M=COMBAT.mart,m=F.mart;m.but+=(1+M.dr*(m.n-1)/M.cad)/m.n;m.der=gt;F.p.vif.L.push(t);son('pousse',.7+.3*borne(m.but))}
+/* marteler : chaque appui repousse d'un coup, elle regagne entre deux ; sans appui elle revient cran par cran (LB.marteler.bras, l'image seule), le bouclier se fend puis se brise */
+function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but:0,der:gt,n:g.n||M[F.grand?'fin':'base'][S.dk]}),dt=S.dt;V.L.n=m.n;/* appui donné juste avant le contact : le premier (Kevin, 26 déc.) */if(g.tot){g.tot=0;pousse(g,t)}const rep=gt-m.der;
+  m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));if(LB.marteler.bras(V,V.L.length,m.but,rep)&&gt-(m.sec||-9)>.2){m.sec=gt;secoue(CHOC.cran)}
+  if(enLecon()){/* un seul appui, ou un appui maintenu, vient d'échouer sous ses yeux : la phrase le dit */if(V.L.length&&rep>M.dit&&m.vu!==V.L.length){m.vu=V.L.length;m.echec=S.bas?3:2}/* le plan ne dure pas sans fin : il attend en revenant sur ses pas */if(rep>M.brise&&!m.but&&t>g.from+M.attend){V.L.length=0;saute(t-M.attend/2,.4)}}else
   if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');V.x=t;rateC(g);g.fin=t+.2/* le temps qu'il déferle */;return}
   if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl);LB.tuto.note('hammer');LB.feats.unlock('6-marteler');if(enLecon())LB.lecon.reussie()}}
 /* ---------- fin d'un sort, contre ---------- */
@@ -117,11 +119,11 @@ function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
   S.runT+=dt;LB.hero.step(S.pl,dt);if(p.id==='repos'){if(gt>=S.suite)tour();return}
   if(!F.k)juger();if(S.mode==='play')suite()}
 /* ---------- un seul bouton : le prochain geste décide ---------- */
-function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?suivant():null;
+function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?suivant():null;S.bas=1;/* le bouton est tenu ; relache() le lève (74-flow.js) */
   if(F.k)return;
   if(g&&g.k==='rien'&&t>=g.from&&g.tombe==null){g.tombe=t+COMBAT.silence.coup;LB.hero.press(pl,'block',gt);return}
   if(g&&g.k==='ouv'){g.res='ok';LB.tuto.note('pierce');LB.feats.unlock('5-percer');F.p.beats.push(g.b);saute(F.p.K0.t,.1);riposte();return}
-  if(g&&g.k==='mart'&&t>=g.from-.25){if(t<g.from)return;const M=COMBAT.mart,V=F.p.vif,m=F.mart;if(!m)return;m.but+=(1+M.dr*(m.n-1)/M.cad)/m.n;m.der=gt;V.L.push(t);son('pousse',.7+.3*borne(m.but));return}
+  if(g&&g.k==='mart'&&t>=g.from-LB.marteler.BRAS.tot){if(t<g.from||!F.mart)g.tot=1;else pousse(g,t);return}
   if(LB.tenir.tard(S.dome,tenus(),gt))return;
   const s=g&&g.k==='saut'&&g.t-t<COMBAT.vue;if(!LB.hero.press(pl,s?'dodge':'block',gt))return;
   S.pressT=gt;if(s){F.saut=gt;son('elan')}else S.held=true}
@@ -134,12 +136,17 @@ function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g
 function serreDome(){const F=S.f,D=C6.DOM,V=LB.TENIR_T,g=F&&F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,h=g&&g.h;D.serre=0;if(!h||g.res==='ok')return;if(g.res){D.serre=1;return}
   if(h.tombe!=null){D.serre=Math.pow(borne(1-(h.tombe-gt)/V.chute),1.6);return}const m=h.autour?0:.12,d=h.autour?V.grace:V.passe+m;D.serre=Math.pow(borne((hor()-g.a+m)/d),1.6)*D.nu}
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
-const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
+const HEROS={dome(c,x,y){const F=S.f,V=F.p&&F.p.vif,M=V&&F.G?F.G.find(g=>g.k==='mart'):null,B=LB.marteler;if(gt-S.hurtT>.42)F.dxV=0;
+    /* le bouclier du marteler porte le choc, se fend, puis se brise là où le sort l'avait repoussé (bg : [quand, où]) */
+    if(M&&!M.tire&&V.x!=null&&F.bg==null)F.bg=[gt-hor()+V.x,V.dx||0];
+    if(F.bg&&gt-F.bg[0]<LB.DOME_CRUSH){c.save();c.translate(F.bg[1]-(F.dxV||0),0);B.bouclier(c,x,y,hor(),{casse:gt-F.bg[0]});c.restore();return}F.bg=null;
+    if(M&&!M.tire&&(!M.res||M.res==='ok'&&!F.k)&&hor()>M.from-B.BRAS.ouvre&&S.mode==='play'){B.bouclier(c,x,y,hor(),{u:hor()-M.from+B.BRAS.ouvre,rep:enLecon()||M.res?null:V.rep});return}
+    if(!F.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
   pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0||pl.s==='recover')v.o.lanternCol=LB.watcherLanternCol(pl);
     if(S.hp<=0){v.pose='chute';return v}
     const M=F.mart&&!F.k&&S.mode==='play'?F.G.find(g=>g.k==='mart'):null;
-    if(gt-S.hurtT<.42){v.pose='hurt';v.k=1-borne((gt-S.hurtT-.1)/.32);return v}
-    if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=M.tire?-.13-.07*puissance(F.p.vif.L,t):-.035+.075*puissance(F.p.vif.L,t);LB.marteler.pose(v,t,M,F.p.vif,1);return v}
+    if(gt-S.hurtT<.42){v.pose='hurt';v.k=1-borne((gt-S.hurtT-.1)/.32);/* il part de là où le sort l'avait repoussé, puis reprend sa place */if(F.bg)v.dx=F.dxV=F.bg[1]*(1-doux((gt-S.hurtT-.12)/.3));return v}
+    if(M&&(!M.res||M.res==='ok')){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=M.tire?-.13-.07*puissance(F.p.vif.L,t):-.035+.075*puissance(F.p.vif.L,t);LB.marteler.pose(v,t,M,F.p.vif,doux((t-M.from+.02)/.16));F.p.vif.dx=v.dx;return v}
     if(gt-F.cast<.55){v.pose='cast';v.k=1-doux((gt-F.cast-.3)/.25);return v}
     if(S.dome.t0!=null&&gt-S.dome.t0>=.06){v.pose='hold';return v}
     if(pl.s==='act'&&pl.g!=='dodge'){v.pose='block';v.k=Math.min(1,pl.t/LB.WATCHER_T.raise);v.bl=pl.t;v.act=LB.hero.dur('block').act;v.ba=1}
