@@ -16,6 +16,7 @@ function drawHero(){
   if(S.heroVit){pose='walk';o={vit:S.heroVit}}
   if(S.heroW){pose=S.heroW.pose;o=S.heroW.o}   // a pose given by a cinematic (death of the Bottomless)
   if(S.heroPose){pose='raise';o={staffA:S.heroPose.staffA,rot:S.heroPose.lean||0,breath:true}}
+  if(S.mode==='dead'){pose='chute';o={k:1};ox=0}
   const x=HX+ox,y=GY;
   if(S.ghost){for(let i=1;i<4;i++){ctx.globalAlpha=.2/i;heroShape(x-i*34,y,pose,o,0,true)}ctx.globalAlpha=1}
   // afterimages (dodge)

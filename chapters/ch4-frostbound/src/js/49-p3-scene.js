@@ -56,7 +56,7 @@ function sampleS0(keys,t,T){let i=1;while(i<keys.length-1&&keys[i][0]<=t)i++;con
 /* le Veilleur, tel que le joueur le mène (S.g3.act) ; pose, k, options du dessin commun, garde, dôme */
 function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,dome:0,flip:1},d=x=>gt-x;
   if(sg.walk)return ENT3.heros(t,v);
-  if(S.hp<=0){v.pose='down';return v}
+  if(S.hp<=0){v.pose='chute';return v}
   for(const b of sg.beats){if(b.k==='mirB')v.flip=lp(1,-1,ez(S01(t,b.t-.62,.16))*(1-ez(S01(t,b.t+.62,.16))));if(b.k==='souv'||b.k==='arrache')v.opt.glow=Math.max(v.opt.glow||0,lp(.25,1,ez(S01(t,b.t+.1,.5))*(1-ez(S01(t,b.t+.95,.45)))))}
   for(const a of G.act){const e=d(a.t0),r=a.rel==null?-1:d(a.rel);
     if(a.k==='block'){const f=LB.hero.dur('block').act,A=1-ez(S01(e,Math.max(.28,Math.min(f,.4)),.2));if(A>0){v.pose='block';v.k=S01(e,0,.08);v.blockT=e;v.blockA=A;v.opt.glow=lp(.25,1,Math.min(v.k,A))}}

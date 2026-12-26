@@ -607,3 +607,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitres V et VI : la tour de la Brèche, le rempart et deux portes ont repris leur perspective ; plus rien ne flotte ni ne se coupe.
 - 26 déc. 2026 · Chapitres V et VI : trois Veilleurs muets sont sculptés sur l'arc de la grande porte, deux aux départs et leur ancien barbu à la clé ; chaînes, anneaux et crochet sont en vieux fer, et la tour de la Brèche est vraiment posée sur sa terrasse.
 - 26 déc. 2026 · Chapitres II à VI : un sort tenu raté touche le Veilleur à l'instant exact où il perd un cœur ; dans les grandes vagues de cendre du Chapitre V, on le voit toujours, et on voit son dôme éclater.
+- 26 déc. 2026 · Partout : quand tu perds, le Veilleur s'effondre vraiment. Ses genoux lâchent, la lanterne heurte le sol et sa lumière faiblit. Même chute et même son dans tous les chapitres.

@@ -5,7 +5,7 @@ function dessHeros(c,t,p,X){if(TENU5.sous){c.save();TENU5.sous(c);c.restore();TE
   /* il saute : il monte vite, l'appui peut venir tard */
   let sauteJ=null;if(S.saut){const u=(gt-S.saut.t0)/S.saut.d;sauteJ=LB.saut(gt-S.saut.t0,S.saut.d,SAUT[2],{monte:TPS.chute+.2});if(sauteJ)h=sauteJ.y;if(u>=1)CD.bouffee(c,HX+4,HY+4,gt-S.saut.t0-S.saut.d,58,16,(S.saut.t0*13|0)%70,{dur:.75,n:10})}
   const tient=S.dome.t0!=null&&gt-S.dome.t0>=.05;
-  if(S.hp<=0){pose='down';if(S.saut)S.saut=null}
+  if(S.hp<=0){pose='chute';if(S.saut)S.saut=null}
   else if(gt-S.hurtT<TPS.sang)pose='hurt';
   else if(es){ESP.draw(c,es[0],es[1],t,X);const g=ESP.geste(es[0],es[1],X);if(g)op=g}
   else if(T&&T.perce!=null&&!o.gros&&t>o.ts-.06&&t<o.hit+.55){pose='counter';k=ez(S01(t,o.ts-.06,.14))*(1-ez(S01(t,o.hit+.2,.33)))}

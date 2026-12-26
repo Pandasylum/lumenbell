@@ -50,7 +50,7 @@ function ballHit(){
   G.php=Math.max(0,G.php-DMG_GRAB);G.grabs++;LB.feats.hit('ball');G.shake=reduce?0:15;G.hurt=.35;G.hitstop=.1;sHurt();
   dust(PX,DECK);burst(PX+10,DECK-60,24,['#ffc15a','#ff7a2b','#ffffff']);
   p.s='down';p.t=0;p.downT=T.down;b.s='release';b.t=0;
-  if(G.php<=0){G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
+  if(G.php<=0){G.mode='lost';tombe();G.endIn=LB.CHUTE_T.ecran;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
 }
 function startAttack(){
   const b=G.boss,a=G.atk;
@@ -98,7 +98,7 @@ function resolveSword(n){
     burst(PX+10,DECK-70,16,['#ffc15a','#ff7a2b','#ffffff']);dust(PX,DECK);
     LB.hero.hurt(p,99); /* même étourdissement partout (LB.HERO_T.hurt) : il se relève à temps pour le coup suivant */
     say(_(`Struck by the hammer.`,`Frappé par le marteau.`));
-    if(G.php<=0){p.s='down';G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
+    if(G.php<=0){p.s='down';G.mode='lost';tombe();G.endIn=LB.CHUTE_T.ecran;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
   }
   if(n===1){b.s='swgap';b.t=0}
   else if(G.sw.p1&&G.sw.p2)startOrb();
@@ -136,7 +136,7 @@ function resolveFlame(){
     burst(PX+10,DECK-70,24,['#ffc15a','#ff7a2b','#ff4d1a']);
     LB.hero.hurt(p,99);repart(G,'rate',0,'flamme');b.s='fl_rec';b.t=0;
     say(_('Burned by the flame breath.','Brûlé par le souffle de flamme.'));
-    if(G.php<=0){p.s='down';G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
+    if(G.php<=0){p.s='down';G.mode='lost';tombe();G.endIn=LB.CHUTE_T.ecran;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
   }
 }
 /* contre du souffle : les comètes de la lanterne frappent le torse (le Veilleur ne quitte plus sa place ; l'état fl_stab et ses durées sont gardés) */
@@ -167,7 +167,7 @@ function hurtPlayer(){
   burst(PX+10,DECK-70,22,['#ffc15a','#ff7a2b','#ff4d1a']);dust(PX,DECK);
   LB.hero.hurt(p,99);
   say(_('Hit.','Touché.'));
-  if(G.php<=0){p.s='down';G.mode='lost';sFall();G.endIn=1.1;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
+  if(G.php<=0){p.s='down';G.mode='lost';tombe();G.endIn=LB.CHUTE_T.ecran;say(_('You are down. Defeat.','Tu es à terre. Défaite.'))}
 }
 /* Étape suivante de la fureur (ou fin). */
 function fyEnter(c){

@@ -9,7 +9,7 @@ const say=t=>{el.live.textContent=t};
    SFX_T : durées d'écourtage (s). snd() refuse aussi plus de 6 départs en 0,1 s : jamais d'empilement saturé. */
 const SFX={
   'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.4,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
-  'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},'veilleur-chute':{v:.6,g:1},
+  'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},
   'chaine':{v:.45,g:.2},'epee':{v:.68,g:.12},'frappe':{v:.57,g:.12},
   'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:1.5},
   'impact':{v:.63,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas-colosse':{v:.45,g:.15},
@@ -19,7 +19,7 @@ const SFX={
   'feu-preparation':{v:.65,g:.3},'feu-jet':{v:.65,g:.2},'feu-annonce':{v:.65,g:.2},'orbe':{v:.8,g:.3},'riposte':{v:.5,g:.3},
   'bombe':{v:.55,g:.15},'foudre':{v:.8,g:1},'cloche-c1':{v:.9,g:.3},'tintement-c1':{v:.8,g:.08},'corne-c1':{v:.6,g:1},'impact-lourd-c1':{v:.7,g:.15},'fracas-c1':{v:.8,g:.1},'grondement-c1':{v:1.2,g:.3},'souffle-c1':{v:.8,g:.3},'pont-brise':{v:.8,g:1},'plongeon':{v:.7,g:1},'cloche-sourde':{v:.22,g:1},'glas':{v:.8,g:1}
 };
-const SFX_T={bellIntro:2.4,fallDelay:.3,layerDelay:.015};
+const SFX_T={bellIntro:2.4,layerDelay:.015};
 /* rage de la Forge (P1) : le cri et l'embrasement partent quand il se redresse en rugissant et que les flammes montent (COL_R.cri0, 28-p1-render.js), pas au début du roulement */
 const FURY_SND={cri:'cri-rage',feu:'embrasement',feuVol:1,feuRate:.9};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
@@ -88,7 +88,7 @@ function sBlock(){snd('bloquer');snd('veilleur-blocage',.6)}
 function sDodgeUp(){snd('veilleur-esquive')}
 function sDodge(){snd('esquiver');snd('veilleur-esquive',.6)}
 function sHurt(){snd('encaisser');snd('veilleur-touche')}
-function sFall(){LB.feats.lost(1,R?3:Q?2:1);snd('veilleur-chute',1,{when:LB.audio.now()+SFX_T.fallDelay})}
+function tombe(){LB.feats.lost(1,R?3:Q?2:1)}   /* le son de la chute est commun : LB.chute */
 function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}

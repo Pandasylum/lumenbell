@@ -115,7 +115,7 @@
     "tour-lumiere": "commun",
     "trainee-eau": "phase2",
     "veilleur-blocage": "commun",
-    "veilleur-chute": "phase1",
+    "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
     "vent-froid": "phase1",
