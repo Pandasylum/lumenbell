@@ -121,11 +121,11 @@ function combat5(D){
     tenue(){const x=prochain(J().T);return!!x&&x.k==='tenir'},
     sons(){const T=J().T;if(!T)return;const t=temps5(T);for(const [a,n,v,r] of T.p.sons)if(a>T.son&&a<=t)son(n,v,r);T.son=Math.max(T.son,t)},
     /* ce que le dessin doit savoir du vrai dôme et de la vraie boule */
-    etatTenir(T){const q=T&&T.L.find(q=>q.k==='tenir'),f=LB.tenir.force(S.dome,gt);TENU5.k=1;TENU5.tombe=TENU5.perdu=0;if(!q)return;
+    etatTenir(T){const q=T&&T.L.find(q=>q.k==='tenir'),f=LB.tenir.force(S.dome,gt);TENU5.k=1;TENU5.tombe=TENU5.perdu=0;TENU5.choc=null;if(!q)return;
       TENU5.k=q.res==='ok'||q.pris!=null&&q.tombe==null&&!q.res?1:q.res==='rate'?0:f;
-      if(q.vortex){TENU5.tombe=q.tombe!=null&&!q.res?S01(gt,q.tombe-LB.TENIR_T.boule,LB.TENIR_T.boule):0;TENU5.perdu=q.res==='rate'||q.pris==null&&gt>q.a+LB.TENIR_T.grace?1:0}},
+      if(q.vortex){TENU5.tombe=q.tombe!=null&&!q.res?S01(gt,q.tombe-LB.TENIR_T.boule,LB.TENIR_T.boule):0;TENU5.perdu=q.res==='rate'||q.pris==null&&gt>q.a+LB.TENIR_T.grace?1:0;if(q.res==='rate'&&q.tombe!=null)TENU5.choc=gt-q.tombe}},
     dessine(c){const j=J(),T=j.T;this.etatTenir(T);if(S.mode==='play'&&!S.paused)this.sons();
-      const p=T?T.p:j.garde,t=T?temps5(T):gt-S.t0+1;p.prec=j.prec&&gt-j.prec.gt<1?j.prec:null;D.rendre(c,p,t,gt);TENU5.k=1;TENU5.tombe=TENU5.perdu=0},
+      const p=T?T.p:j.garde,t=T?temps5(T):gt-S.t0+1;p.prec=j.prec&&gt-j.prec.gt<1?j.prec:null;D.rendre(c,p,t,gt);TENU5.k=1;TENU5.tombe=TENU5.perdu=0;TENU5.choc=null},
     reperes(){const T=J().T;if(!T||T.arret)return[];if(T.perce!=null){const O=T.C.ouv;if(!O.ts2||T.perce2!=null)return[];const d=O.op2+.12-tg(T);return d>-N().percer?[{a:d,b:d,g:'tap',w:N().percer}]:[]}const g=gt-T.t0,m=T.L.filter(q=>!q.res).map(q=>({a:q.a-gt,b:q.b-gt,g:q.g})),O=T.C.ouv;if(O&&!T.rate&&g<O.op+delai()){const d=Math.max(O.op+.12-g,enLecon()?0:-LOIN);m.push({a:d,b:d,g:'tap',w:N().percer})}return m},
     /* la phrase de la leçon et le bouton qui bat ; en Difficile rien n'attend, la phrase précède chaque ouverture jusqu'à la première réussie */
     lecon(){const T=J().T,O=T&&S.mode==='play'&&T.C.ouv,g=O?gt-T.t0-O.op:0,vient=!!O&&!T.rate&&T.perce==null&&!T.arret,att=vient&&enLecon()&&g>-LB.CONSIGNE_T.juste;
