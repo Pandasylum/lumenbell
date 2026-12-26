@@ -15,7 +15,7 @@ function fil(c,P,s,v,o){o=o||{};v=v||.45;const D=[0];for(let i=1;i<P.length;i++)
   /* o.ancre : point d'où l'on compte, o.ph : ce qui a défilé dans la main ; les maillons glissent, ils ne se resserrent pas */if(o.ph!=null){pas=s*1.56;p0=(D[o.ancre||0]-o.ph)%(2*pas);if(p0<0)p0+=2*pas;p0-=2*pas;n=Math.ceil((tot-p0)/pas)}
   for(let i=0;i<n;i++){const d=p0+i*pas;if(d<0||d>tot){if(d<0)M.saut=i+1;continue}while(j<D.length-2&&D[j+1]<d)j++;const f=(d-D[j])/((D[j+1]-D[j])||1),A=P[j],B=P[j+1];M.push([lp(A[0],B[0],f),lp(A[1],B[1],f),Math.atan2(B[1]-A[1],B[0]-A[0])])}
   if(o.sol!=null){c.fillStyle='rgba(5,4,10,.42)';for(const [x,y] of M){const h=o.sol-y;if(h>120)continue;c.beginPath();c.ellipse(x+3,o.sol+2,s*(1.25-h/260),s*.3,0,0,TAU);c.globalAlpha*=1;c.fill()}}
-  tresse(c,M,s,v);return M}
+  tresse(c,M,s,v);/* rongée : la rouille prend aux angles, jamais pareil */if(o.rouille){const r=rn(41);for(let i=0;i<M.length;i++)for(let k=0;k<4;k++){const [x,y,a]=M[i],de=(i+(M.saut||0))%2,u=(r()-.5)*(de?1.3:.9)*s,d=de?0:(r()<.5?-1:1)*s*.5;c.fillStyle=T('rouille',.3+.4*r(),.6);c.beginPath();c.ellipse(x+Math.cos(a)*u-Math.sin(a)*d,y+Math.sin(a)*u+Math.cos(a)*d,s*(.1+.2*r()),s*(.07+.06*r()),a,0,TAU);c.fill()}}return M}
 const pts=(L,n)=>{const P=[];for(let i=0;i<=n;i++)P.push(bz(L,i/n).slice(0,2));return P};
 function tour(c,L,s,v){const Q=pts(L,24),p=new Path2D();Q.forEach((q,i)=>i?p.lineTo(q[0]+s*.25,q[1]+s*.45):p.moveTo(q[0]+s*.25,q[1]+s*.45));c.lineCap='butt';c.lineJoin='round';R(c,p,s*2,'rgba(5,3,10,.3)');R(c,p,s*1.35,'rgba(5,3,10,.5)');
   let l=0;for(let i=1;i<Q.length;i++)l+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);const n=Math.max(3,Math.round(l*PI/2/(s*1.56)))|1,w=s*.34,M=[];

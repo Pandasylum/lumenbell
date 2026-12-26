@@ -576,7 +576,11 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : la troisième phase se joue. Un dragon d'obsidienne et son cavalier, puis le cavalier à terre, puis ce qu'il devient ; chaque blessure reste jusqu'à la fin.
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : l'intro, la fin et le menu sont dans le jeu, avec leurs musiques. La lumière descend l'escalier de fente en fente, la tour s'éteint, la chaîne reste ouverte.
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : les réglages d'accessibilité y marchent comme ailleurs ; « Tenir en deux appuis » au VI, secousses coupées et flashs réduits dans les deux.
+- 26 déc. 2026 · Tutoriel : Percer et Marteler ont leur leçon en combat, leur page et leur place dans « Entraîne-toi ». Aide visuelle : les feintes du Chapitre IV y paraissent, comme aux chapitres d'avant, et l'image ne se fige plus sur les sorts à tenir de sa troisième phase.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : le nom du boss s'affiche à chaque entrée et change avec lui ; après une défaite, on reprend à la partie atteinte ; revoir la fin ne change plus le choix fait.
 - 26 déc. 2026 · Version d'essai seulement : la tour VI s'ouvre et le Chapitre VI se joue en entier.
 - 26 déc. 2026 · Chapitre VI : la tour violette et son rempart ont un vrai volume, les fenêtres sont creusées, le village et la rue ne glissent plus sur leur sol. À la fin du Chapitre V, on voit enfin Vharos à sa fenêtre.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : sur téléphone, l'image remplit tout l'écran jusque dans les effets ; le rempart casse pierre par pierre, le chemin du village mène vraiment à la porte de la tour.
 - 26 déc. 2026 · Chapitre IV : sur téléphone, l'ombre du grand contre et le givre de l'intro vont jusqu'aux vrais bords de l'écran. L'épée de la Sentinelle tient enfin d'un seul morceau.
 - 26 déc. 2026 · Chapitre I : la scène de fin garde le sommet comme le combat l'a laissé, avec le marteau, les blocs et les dalles brisées. Rien ne se découvre plus au bord de l'écran quand ça tremble.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : la porte, le rempart et la brèche sont repeints ; le bois casse en fibres, la pierre en vraies pierres, la poussière s'étire au lieu de rouler en boules.

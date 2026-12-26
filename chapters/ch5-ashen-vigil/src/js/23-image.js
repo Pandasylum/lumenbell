@@ -30,5 +30,5 @@ function peint(c){const F=PHASES[S.ph],k=c.canvas.width/W,d=gt-S.hurtT,sh=LB.mot
   c.translate(Math.sin(gt*71)*sh*.5,Math.cos(gt*57)*sh*.35);FORTS.cam(c,(HX+GX)/2,HY-90,LB.motion.reduced());
   /* la dernière image de la scène d'entrée est un peu plus serrée : la caméra se pose */
   if(S.cam0){const u=ez(S01(gt,S.cam0[0],.9));if(u<1)recadre(c,[lp(S.cam0[1][0],1,u),S.cam0[1][1],S.cam0[1][2]])}
-  F.dessine(c);FORTS.braises(c);LB.parfait.draw(c);c.restore();
+  if(F.lecon)F.lecon();F.dessine(c);FORTS.braises(c);LB.parfait.draw(c);c.restore();
   if(S.mode==='play'&&LB.help.on()&&F.reperes)LB.cue.track(c,HX,HY-LB.CUE_T.y,F.reperes(),LB.hero.dur('block').act,S.held)}

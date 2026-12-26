@@ -6,8 +6,8 @@
 const COMBO=(()=>{const {TAU,cl,ez,lp}=LB.vol,FX=LB.fx,SOL=436,HX=300,MX=664;
 const TF={monte:.55,forme:1.95,tient:2.45,fond:3.05,part:3.3,touche:4.2,len:6.4};
 /* fin d'un geste, comptée depuis ce qui le termine (réussi ou coup reçu) */
-const APRES={block:1.15,dodge:2,parfait:1.2,feinte:1.15,dessus:1.35,autour:1.3,release:1.75,jump:2.8,rate:1.55};
-const GESTES={block:['block'],dodge:['dodge'],parfait:['parfait'],still:['feinte'],hold:['dessus','autour'],release:['release'],jump:['jump']};
+const APRES={block:1.15,dodge:2,parfait:1.2,feinte:1.15,dessus:1.35,autour:1.3,release:1.75,jump:2.8,pierce:1.75,hammer:2.1,rate:1.55};
+const GESTES={block:['block'],dodge:['dodge'],parfait:['parfait'],still:['feinte'],hold:['dessus','autour'],release:['release'],jump:['jump'],pierce:['pierce'],hammer:['hammer']};
 const TON=['#d99a4a','#ffc861','#ffe8a6','#fffdf0'],eo=v=>1-Math.pow(1-cl(v),3),fen=(u,a,b,c,d)=>ez((u-a)/(b-a))*(1-ez((u-c)/(d-c)));
 let liste=[],n=0,lu=[],avant='';
 function tire(pool){const L=pool.filter(g=>GESTES[g]);let R;for(let k=0;k<9;k++){const P=L.slice();R=[];while(R.length<3&&P.length){const g=P.splice(Math.floor(Math.random()*P.length),1)[0],V=GESTES[g];R.push(V[Math.floor(Math.random()*V.length)])}if(R.join()!==avant)break}avant=R.join();return R}
@@ -18,13 +18,13 @@ function neuf(C,dk,b,pool){liste=tire(pool);n=0;lu=[];pose(C,dk,b)}
 function suite(C,dk,b,pool){const J=C.J;if(n<3&&J.gagne!=null){n++;pose(C,dk,b)}else{liste=tire(pool);n=0;lu=lu.filter(l=>l.m==='chute');pose(C,dk,b)}}
 const place=i=>[HX-62-24*i,SOL-150+[0,-13,2][i]];
 /* où ne_ la lueur : là où le geste a réussi */
-const ne_=J=>J.g==='block'||J.g==='feinte'||J.g==='parfait'?[HX+114,SOL-74]:J.dome||J.g==='dessus'||J.g==='autour'?[HX,SOL-118]:J.g==='release'?[HX+92,SOL-86]:[HX+18,SOL-60];
+const ne_=J=>J.g==='block'||J.g==='feinte'||J.g==='parfait'||J.g==='hammer'?[HX+114,SOL-74]:J.dome||J.g==='dessus'||J.g==='autour'?[HX,SOL-118]:J.g==='release'?[HX+92,SOL-86]:[HX+18,SOL-60];
 function pas(J){if(!J.combo||J.g==='final')return;const u=J.u,t=J.b+u;
   if(J.gagne==null&&J.perd==null){const r=[].concat(J.res),S=J.S;let ok,ko;
     if(S){ko=S.some(s=>s.res==='rate');ok=!ko&&S.every(s=>s.jug)&&S.every(s=>s.res&&(s.res!=='pris'||S.some(q=>q.k==='r'&&q.res==='ok')))}
     else{ko=r.some(x=>x==='rate');ok=!ko&&r.every(x=>x&&x!=='tient');if(J.g==='jump'&&J.res)J.res2=J.res}
     /* série parfaite : on attend le dernier coup avant de conclure */if(J.g==='parfait'&&ko&&r.some(x=>!x))ko=false;
-    if(ko&&(J.touche>0||J.g==='parfait')){J.perd=u;lu.forEach((l,i)=>{if(l.m==='garde'){const p=ou(l,t);l.m='chute';l.p=p;l.t=t+.05*i}});J.fin=u+APRES.rate;if(S)J.S=S.filter(s=>s.h<=u)}
+    /* Percer manqué : aucun coup ne le touche */if(ko&&(J.touche>0||J.g==='parfait'||J.g==='pierce')){J.perd=u;lu.forEach((l,i)=>{if(l.m==='garde'){const p=ou(l,t);l.m='chute';l.p=p;l.t=t+.05*i}});J.fin=u+APRES.rate;if(S)J.S=S.filter(s=>s.h<=u)}
     else if(ok){J.gagne=u;J.fin=u+APRES[J.g];const x3=J.g==='parfait'&&r.every(x=>x==='parfait');lu.push({m:'garde',i:lu.filter(l=>l.m==='garde').length,t:t+(x3?.75:.08),o:ne_(J),x3})}}
   /* série parfaite : ses trois éclats deviennent la lueur */
   if(J.gagne!=null&&J.g==='parfait'&&!J.pris3&&u>=J.gagne+.5){J.pris3=1;LB.parfait.reset()}}

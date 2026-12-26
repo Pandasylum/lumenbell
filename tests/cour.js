@@ -46,8 +46,8 @@ const DOYEN=()=>{const C=window.__COUR,V=window.__VEILLE,c=document.createElemen
  const h=C.TG.block.hit,P=C.TG.parfait.hits;for(const [n,g,ts,k] of [['bien','block',[h-.13],4],['rate','block',[h+.13],4],['rien','block',[],4],['parfait','parfait',P.map(x=>x-.075),1]]){V.libere();R[n]=Array.from({length:k},()=>joue(g,ts)).join(' ')}
  return R};
 /* dans la page : « Entraine-toi ». Rend les suites jouees, et ce qui cloche */
-const ENTRAINE_TOI=()=>{const C=window.__COUR,K=window.__COMBO,c=document.createElement('canvas').getContext('2d'),pb=[],vus=new Set(),pool=['block','dodge','parfait','still','hold','release','jump'];let finals=0,rates=0;c.setTransform(.05,0,0,.05,0,0);
- const plan=J=>{const T=J.T,h=T.hit,d=T.dur&&T.dur[J.dk],tap=t=>[t,t+.09];return J.g==='final'?[]:J.g==='parfait'?T.hits.map(x=>tap(x-.075)):J.g==='feinte'?J.S.filter(s=>s.k==='v').map(s=>tap(s.h-.13)):J.g==='release'?[[h+.08,h+d+.22]]:d?[[h-.16,h+d+.08]]:[tap(h-(J.g==='jump'?.2:.13))]};
+const ENTRAINE_TOI=()=>{const C=window.__COUR,K=window.__COMBO,c=document.createElement('canvas').getContext('2d'),pb=[],vus=new Set(),pool=['block','dodge','parfait','still','hold','release','jump','pierce','hammer'];let finals=0,rates=0;c.setTransform(.05,0,0,.05,0,0);
+ const plan=J=>{const T=J.T,h=T.hit,d=J.g!=='pierce'&&T.dur&&T.dur[J.dk],tap=t=>[t,t+.09];return J.g==='final'?[]:J.g==='parfait'?T.hits.map(x=>tap(x-.075)):J.g==='feinte'?J.S.filter(s=>s.k==='v').map(s=>tap(s.h-.13)):J.g==='release'?[[h+.08,h+d+.22]]:d?[[h-.16,h+d+.08]]:J.g==='hammer'?Array.from({length:T.n[J.dk]},(x,i)=>[h+.22+i*.21,h+.3+i*.21]):J.g==='pierce'?[tap(h+.32)]:[tap(h-(J.g==='jump'?.2:.13))]};
  for(const dk of['easy','normal','hard'])for(const rate of[0,1,2,3])for(let k=0;k<5;k++){K.neuf(C,dk,4,pool);const noms=[];
   for(let i=1;i<=4;i++){const J=C.J,P=i===rate?[]:plan(J);if(J.g!=='final'){noms.push(J.g);vus.add(J.g)}let n=0;while(J.u<J.fin&&n++<2000){const u=J.u;C.pas();K.pas(J);for(const q of P){if(u<q[0]&&J.u>=q[0])C.appui();if(u<q[1]&&J.u>=q[1])C.lache()}if(k<1&&n%20===0){K.dos(c,J);K.face(c,J)}}
    if(J.g==='final'){finals++;if(i!==4)pb.push('final au tour '+i);K.suite(C,dk,J.b+J.u,pool);if(C.J.combo!==1)pb.push('pas de nouveau tirage');break}
@@ -64,7 +64,7 @@ const DIT={bien:'oui oui barbe oui',rate:'non non front non',rien:'rien rien rie
  const R=await (async()=>{const {ctx,pg}=await ouvre('robot',[1280,720],'fr',FINI(4));const r=await pg.evaluate(ROBOT);
   check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');
   const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);
-  const e=await pg.evaluate(ENTRAINE_TOI);check(!e.pb.length&&e.vus===8&&e.finals===15&&e.rates===45,'Entraine-toi : '+JSON.stringify(e));await ctx.close();return r})();
+  const e=await pg.evaluate(ENTRAINE_TOI);check(!e.pb.length&&e.vus===10&&e.finals===15&&e.rates===45,'Entraine-toi : '+JSON.stringify(e));await ctx.close();return r})();
  for(const n in R)check(R[n].every(x=>x===(ATTENDU[n]||'rate touche')),n+' : '+R[n].join(' | '));
  const ecran=pg=>pg.evaluate(()=>({cour:!!document.querySelector('#hcour:not([hidden]) canvas'),tuto:!document.querySelector('#htuto').hidden,geste:(document.querySelector('#hcour [data-g][aria-pressed=true]')||{dataset:{}}).dataset.g,
   off:[...document.querySelectorAll('#hcour .co-g .off')].map(e=>e.textContent),larg:(document.querySelector('#hcour canvas')||{}).width,focus:!!document.activeElement.matches('#hcour canvas'),feats:Object.keys((JSON.parse(localStorage.getItem('lb-feats')||'{}').got)||{}),tu:localStorage.getItem('lb-tuto')}));
