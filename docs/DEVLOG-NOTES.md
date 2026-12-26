@@ -592,3 +592,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre II : plus de bande au bord de l'écran quand ça tremble.
 - 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
 - 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
+- 26 déc. 2026 · Tutoriel : dans la cour d'entraînement, une petite fille assise sur le rempart rit quand tu rates et applaudit quand tu réussis ; le chaton vient la voir. Les couleurs de la cour sont plus douces.

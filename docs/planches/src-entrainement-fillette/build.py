@@ -2,11 +2,12 @@
 """La petite fille sur le rempart de la cour (planche) : le vrai hub (site/index.html) avec elle glissée dans la cour. Rien n'entre dans le jeu avant validation.
 Usage : python3 build.py [sortie.html]   (sans sortie : hub.html seul, pour les vérifications ; « avant » : la cour du jeu telle quelle)
 avant.jpg et apres.jpg : la cour entière au même instant, prises sur ces deux pages"""
-import sys,pathlib,base64,gzip,re
+import sys,pathlib,base64,gzip,re,subprocess
 from couleurs import accorde
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2]
 rd=lambda p:p.read_text(encoding='utf-8');im=lambda n:'data:image/jpeg;base64,'+base64.b64encode((H/(n+'.jpg')).read_bytes()).decode()
-s=rd(R/'site/index.html')
+# le hub d'avant l'intégration : la fille et les teintes sont maintenant dans le jeu (site/src/js/09-cour-fillette.js)
+s=subprocess.run(['git','show','3f816fd:site/index.html'],cwd=R,capture_output=True,text=True,check=True).stdout
 AVANT='avant' in sys.argv   # la cour du jeu telle quelle, pour l'image de comparaison
 if not AVANT:s=accorde(s)
 def rep(a,b):
