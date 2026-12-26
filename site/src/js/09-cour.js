@@ -49,7 +49,7 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 @media (min-width:1500px) and (min-height:800px){.tu-go{min-height:56px;font-size:24px;padding:7px 36px 11px;bottom:14px}}
 @media (max-height:520px){.tu-go{min-height:40px;font-size:16px;padding:4px 20px 7px;bottom:6px}}`;
 let el=null,cv,c,k=0,kf=0,ox=0,oy=0,boucle=0,av=0,reste=0,cur='block',dk='normal',alt=0,dite=true;
-const mot=id=>id==='combo'?[LB._('Practice',"Entraîne-toi"),LB._('Three moves at random, one after another.',"Trois gestes au hasard, l'un après l'autre."),LB._('Watch it closely: it tells you which one is coming.','Regarde-le bien : il te dit lequel arrive.')]:LB.tuto.text(id);const POOL=()=>G.filter(g=>g!=='combo'&&ouverte(g));
+const mot=id=>id==='combo'?[LB._('Practice',"Entraîne-toi"),LB._('Three moves at random, one after another.',"Trois gestes au hasard, l'un après l'autre."),LB._('Watch closely: you can see which one is coming.','Regarde-le bien : il te dit lequel arrive.')]:LB.tuto.text(id);const POOL=()=>G.filter(g=>g!=='combo'&&ouverte(g));
 const ouverte=id=>id==='combo'?['block','dodge','parfait'].every(ouverte):LB.tuto.ouvert(id);
 const ouvert=()=>!!el&&!el.hidden,texte=()=>cur==='jump'?'jump2':cur;
 /* Tenir a deux lectures, l'une après l'autre : le souffle qui passe par-dessus, la corde qui tourne autour */
@@ -111,6 +111,6 @@ addEventListener('keydown',clavier,true);addEventListener('keyup',clavier,true);
 addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache()}});
 /* la musique et le vent du hub se taisent dans la cour, et reviennent à la sortie */
 function ouvre(id){rendu();kf=0;/* le Tutoriel a pu cuire la cour à sa taille */el.hidden=false;amb.stop();COUR_SON.entre();cur=VERS[id]||'block';alt=0;dite=true;menu(false);marque();fenetre();neuf();av=performance.now();if(!boucle)boucle=LB.loop.add(tour);cible()}
-function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();
+function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();RIEUSE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();
   TUTO.pas(0);const b=document.querySelector('.tu-go');if(b&&!b.hidden)try{b.focus({preventScroll:true})}catch(e){}}
 return{IC,ouvre,ferme,ouvert,vers:id=>!!VERS[id]&&ouverte(id)&&ouverte(VERS[id])}})();

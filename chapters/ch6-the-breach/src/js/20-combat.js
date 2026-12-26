@@ -54,7 +54,7 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel)F.p.chute=t;F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel)F.p.chute=t;F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel){F.cast=gt;F.p.lache=t}}else{rateC(g);if(S.mode!=='play')return}}
@@ -76,7 +76,7 @@ function martele(g,t){const F=S.f,V=F.p.vif,M=COMBAT.mart,m=F.mart||(F.mart={but
   m.but=Math.max(0,m.but-dt*(rep>M.souple?M.retour:M.dr));V.k+=(m.but-V.k)*Math.min(1,dt/M.pas*1.6);V.fend=borne((rep-M.souple)/(M.brise-M.souple));
   if(enLecon()){V.fend=0;/* le plan ne dure pas sans fin : il attend en revenant sur ses pas */if(rep>M.brise&&!m.but&&t>g.from+M.attend){V.L.length=0;saute(t-M.attend/2,.4)}}else
   if(rep>=M.brise){S.dome.brise=gt;S.dome.bleu=true;son('casse');V.x=t;rateC(g);g.fin=t+.2/* le temps qu'il déferle */;return}
-  if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl);LB.tuto.note('hammer');if(enLecon())LB.lecon.reussie()}}
+  if(m.but>=1){g.res='ok';F.ok++;V.L.push(V.z);F.p.beats.push(g.b);V.k=1;saute(V.z,.1);LB.hero.stopped(S.pl);LB.tuto.note('hammer');LB.feats.unlock('6-marteler');if(enLecon())LB.lecon.reussie()}}
 /* ---------- fin d'un sort, contre ---------- */
 function suite(){const F=S.f,p=F.p,t=hor();if(F.k)return contre();
   if(F.grand===0&&!F.rate&&dernier()){const o=F.G.find(g=>g.k==='ouv');if(o&&o.res==='rate'){F.p.manque=1;repos(LB.recup('rate',F.T.sorts[F.id].poids),.4);return}}
@@ -96,8 +96,9 @@ function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph
 /* le dernier contre finit de se jouer, puis la scène de fin le reprend sur la même image */
 /* une partie est finie, une autre suit : sa scène, puis partie() ; jauge pleine, sorts et décor de la suivante */
 const passage6=()=>{const P=(TABLES[S.ph]||{}).parties,L=SC[S.ph]&&SC[S.ph].passages;return P&&S.part<P.length-1?L&&L[S.part]||{d:COMBAT.passe,de:COMBAT.passe,dit:[],sons:[]}:null};
-function partie(n){const F=S.f,T=partieT(TABLES[S.ph],n);S.part=n;S.bd=bdDe(S.dk,S.ph,n);S.bossHp=S.bossMax=S.ph===3?S.bd.hp3:S.bd.hp;Object.assign(S,LB.rageState.fresh());Object.assign(F,{T,bl:Math.max(T.bl||0,0),p:null,av:null,k:null,der:null,n:0,grand:0,id:null,file:[],G:null,nu:0});PLANS.vide();LB.parfait.reset()}
-function tombe(){const X=passage6();if(X){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'mid'+(S.part+1),suitePartie,S.d.trial);joueScene(X,'passage'+(S.part+1),suitePartie);return}
+function partie(n){const F=S.f,T=partieT(TABLES[S.ph],n);S.part=n;S.recu=LB.feats.hits();/* coups déjà reçus quand la partie commence */S.bd=bdDe(S.dk,S.ph,n);S.bossHp=S.bossMax=S.ph===3?S.bd.hp3:S.bd.hp;Object.assign(S,LB.rageState.fresh());Object.assign(F,{T,bl:Math.max(T.bl||0,0),p:null,av:null,k:null,der:null,n:0,grand:0,id:null,file:[],G:null,nu:0});PLANS.vide();LB.parfait.reset()}
+/* parties gagnées sans être touché : phase:partie */const PROPRE={'2:0':'6-nu','3:0':'6-dragon','3:2':'6-peur'};
+function tombe(){const X=passage6(),propre=LB.feats.hits()===(S.recu||0);if(propre&&PROPRE[S.ph+':'+(S.part||0)])LB.feats.award(PROPRE[S.ph+':'+(S.part||0)]);if(X){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'mid'+(S.part+1),suitePartie,S.d.trial);joueScene(X,'passage'+(S.part+1),suitePartie);return}
   S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);lanceScene('fin');LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 /* ---------- une image du combat ---------- */
 function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
@@ -117,7 +118,7 @@ function avanceC(dt){const F=S.f;S.dt=dt;const p=F.p;
 function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?suivant():null;
   if(F.k)return;
   if(g&&g.k==='rien'&&t>=g.from&&g.tombe==null){g.tombe=t+COMBAT.silence.coup;LB.hero.press(pl,'block',gt);return}
-  if(g&&g.k==='ouv'){g.res='ok';LB.tuto.note('pierce');F.p.beats.push(g.b);saute(F.p.K0.t,.1);riposte();return}
+  if(g&&g.k==='ouv'){g.res='ok';LB.tuto.note('pierce');LB.feats.unlock('5-percer');F.p.beats.push(g.b);saute(F.p.K0.t,.1);riposte();return}
   if(g&&g.k==='mart'&&t>=g.from-.25){if(t<g.from)return;const M=COMBAT.mart,V=F.p.vif,m=F.mart;if(!m)return;m.but+=(1+M.dr*(m.n-1)/M.cad)/m.n;m.der=gt;V.L.push(t);son('pousse',.7+.3*borne(m.but));return}
   if(LB.tenir.tard(S.dome,tenus(),gt))return;
   const s=g&&g.k==='saut'&&g.t-t<COMBAT.vue;if(!LB.hero.press(pl,s?'dodge':'block',gt))return;

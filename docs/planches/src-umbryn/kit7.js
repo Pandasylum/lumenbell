@@ -20,4 +20,6 @@ const pouls=(t,vif)=>vif===0?.62:.42+.58*Math.pow(.5+.5*Math.sin(t*2.7),1.700);
 const lanterne=(c,x,y,s,k,n,o)=>{o=o||{};if(k>0&&o.halo!==0)LB.da.glow(c,x-Math.sin(o.a||0)*31*s,y+31*s,(o.r||70)*s,HA[n],.6*k);avec(n,()=>K6.lanterne(c,x,y,s,k,{...o,halo:0}))};
 /* emblème de l'ordre */
 const embleme=(c,x,y,s,v,r)=>{c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';for(const [w,q] of [[3.400,.06],[1.800,v||.62]]){c.strokeStyle=T(r||'or7',q);c.lineWidth=w;c.beginPath();c.moveTo(-5,8);c.lineTo(-7,-6);c.lineTo(0,-14);c.lineTo(7,-6);c.lineTo(5,8);c.closePath();c.moveTo(0,-5);c.lineTo(0,3);c.stroke()}c.restore()};
-return{TE,HA,avec,pouls,lanterne,embleme}})();
+/* le même, tissé dans une étoffe (LB.tisse) : tout symbole sur un tissu passe par là ; embleme reste pour le métal et la pierre */
+const TISSU={l:[[[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]],1],[[[0,-5],[0,3]],0]],w:2,pas:1.2,ton:l=>T('or7',cl(.44+l*.8)),creux:'rgba(48,34,34,.7)'};
+return{TE,HA,avec,pouls,lanterne,embleme,TISSU}})();

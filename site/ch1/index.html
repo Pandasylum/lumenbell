@@ -2192,10 +2192,10 @@ EL.planches=(c,L,u,T)=>{if(u<0)return;T=T||['#2a2620','#4d4638','#857a60'];const
 EL.camera=(u,C,fin)=>{const h=C[C.length-1][0];let z=1+.05*sm(w(u,.1,h))*(1-sm(w(u,h+.35,fin||h+1.7)));for(const[t,k]of C)if(u>=t)z+=k*eo((u-t)/.05)*Math.exp(-(u-t)*3.4);return z};
 return EL})();
 LB.VERSION='0.2.0';
-LB.TRIAL_RULES=[()=>LB._('The three phases in a row, with no pause and no visual help.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
- ()=>LB._('You recover all your life between phases.','Tu récupères toute ta vie entre les phases.'),
+LB.TRIAL_RULES=[()=>LB._('All three phases in a row, with no breaks and no visual cues.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
+ ()=>LB._('You get all your health back between phases.','Tu récupères toute ta vie entre les phases.'),
  ()=>LB._('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'),
- ()=>LB._('One stats table at the end of the run.',"Un seul tableau de stats à la fin de la partie.")];
+ ()=>LB._('One stats screen at the end of the run.',"Un seul tableau de stats à la fin de la partie.")];
 LB.ROMAN=['','I','II','III','IV','V','VI','VII'];
 LB.chapterName=(n,title)=>LB._('Chapter '+LB.ROMAN[n]+' · '+title,'Chapitre '+LB.ROMAN[n]+' · '+title);
 LB.HUB={path:'../index.html',from:'hub',back:'back'};
@@ -2530,7 +2530,7 @@ LB.pause=(()=>{
   }
   function lang(){if(!ov)return;
     q('#pTitle').textContent=view==='confirm'?LB._('Leave the fight?','Quitter le combat ?'):LB._('Fight paused','Combat en pause');
-    q('#pBody').textContent=LB._('The current fight will be lost.','Le combat en cours sera perdu.');
+    q('#pBody').textContent=LB._('You will lose your progress in this fight.','Le combat en cours sera perdu.');
     q('#pResume').textContent=LB._('Resume','Reprendre');{const b=document.getElementById('retryBtn');q('#pRetry').textContent=b&&b.textContent.trim()||LB._('Retry','Réessayer')}q('#pOpt').textContent=LB._('Options','Options');q('#pMenu').textContent=LB._('Menu','Menu');
     q('#pLeave').textContent=LB._('Leave','Quitter');q('#pStay').textContent=LB._('Stay','Rester')}
   return{mount,lang,bind(hh){h=hh},show(){const c=document.getElementById('cine');if(c&&!c.hidden||LB.menu.visible())return;setView('main');ov.hidden=false;LB.feats.pause(true);try{q('#pResume').focus({preventScroll:true})}catch(e){}},hide(){if(ov){ov.hidden=true;LB.feats.pause(false);setView('main')}},
@@ -2610,11 +2610,11 @@ LB.menu=(()=>{
     const ok=C.endSeen(),tok=LB.libre()||C.trialOpen(),tb=m.querySelector('#mphM [data-diff=trial]'),nm=LB.tx(C.trial.name);
     $('outroBtn').hidden=!ok;
     tb.setAttribute('aria-disabled',String(!tok));   
-    tb.querySelector('b').innerHTML=(tok?'':LB.CADENAS)+nm;tb.querySelector('span').textContent=tok?TX.sTrial():LB._('To unlock','À débloquer');phases();
+    tb.querySelector('b').innerHTML=(tok?'':LB.CADENAS)+nm;tb.querySelector('span').textContent=tok?TX.sTrial():LB._('Locked','À débloquer');phases();
   }
   function phases(){if(!m)return;const dk=LB.phases.dk;
     m.querySelectorAll('#mphP [data-ph]').forEach(bt=>{const n=+bt.dataset.ph,o=LB.phases.ouverte(dk,n);bt.setAttribute('aria-disabled',String(!o));
-      bt.querySelector('b').innerHTML=(o?'':LB.CADENAS)+'Phase '+LB.ROMAIN[n];bt.querySelector('span').textContent=o?C.lieux(n):LB._('To unlock','À débloquer')});
+      bt.querySelector('b').innerHTML=(o?'':LB.CADENAS)+'Phase '+LB.ROMAIN[n];bt.querySelector('span').textContent=o?C.lieux(n):LB._('Locked','À débloquer')});
     $('mNiv').textContent=TX[dk]()+' · '+TX['s'+dk[0].toUpperCase()+dk.slice(1)]();$('mBackP').querySelector('b').textContent=LB._('‹ Back','‹ Retour')}
   function lang(){if(!m)return;
     document.documentElement.lang=LB.lang.cur;
@@ -2623,7 +2623,7 @@ LB.menu=(()=>{
     $('mResume').textContent=LB._('Resume','Reprendre');$('mRetry').textContent=LB._('Retry','Réessayer');
     for(const dk of DK){const bt=m.querySelector('#mphM [data-diff='+dk+']');bt.querySelector('b').textContent=TX[dk]();bt.querySelector('span').textContent=TX['s'+dk[0].toUpperCase()+dk.slice(1)]()}
     m.querySelector('#mphT [data-diff=tn] b').textContent=TX.normal();m.querySelector('#mphT [data-diff=th] b').textContent=TX.hard();
-    $('mBackT').querySelector('b').textContent=LB._('‹ Back','‹ Retour');$('mBackT').querySelector('span').textContent=LB._('Difficulties','Difficultés');
+    $('mBackT').querySelector('b').textContent=LB._('‹ Back','‹ Retour');$('mBackT').querySelector('span').textContent=LB._('Difficulty','Difficultés');
     $('trialNote').querySelector('b').textContent=LB.tx(C.trial.name);
     $('trialNote').querySelectorAll('li').forEach((li,i)=>li.textContent=LB.TRIAL_RULES[i]());
     $('introBtn').textContent='▶ Intro';$('outroBtn').textContent='▶ Outro';
@@ -2723,7 +2723,7 @@ LB.hud={
   track(n,o){o=o||{};if(LB.wardFx&&LB.hud._ph!=null&&LB.hud._ph!==n)LB.wardFx.tap();LB.hud._ph=n;const ol=document.getElementById('phases');if(!ol)return;ol.style.display=o.trial?'none':'';
     LB.hud._tr=!!o.trial;ol.querySelectorAll('li').forEach((li,i)=>{const on=i===n-1;li.classList.toggle('on',on);if(on)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});LB.hud.verrous()},
   verrous(){document.querySelectorAll('#phases button').forEach(b=>{const n=+b.dataset.ph,tr=!!LB.hud._tr,f=!tr&&!LB.phases.ouverte(LB.phases.dk,n);b.disabled=tr||f;b.parentNode.classList.toggle('ferme',f);
-    if(f&&!b.querySelector('.cad'))b.insertAdjacentHTML('beforeend',LB.CADENAS);b.title=tr?LB._('Not available in the trial',"Indisponible dans l'épreuve"):f?LB._('To unlock','À débloquer'):''})}
+    if(f&&!b.querySelector('.cad'))b.insertAdjacentHTML('beforeend',LB.CADENAS);b.title=tr?LB._('Not available in the Trial',"Indisponible dans l'épreuve"):f?LB._('Locked','À débloquer'):''})}
 };
 
 LB.help=(()=>{
@@ -2741,7 +2741,7 @@ LB.help=(()=>{
   };
 })();
 LB.HELP_AFTER=3;   
-LB.helpOffer=()=>LB._('Enable visual help',"Activer l'aide visuelle");
+LB.helpOffer=()=>LB._('Turn on visual cues',"Activer l'aide visuelle");
 
 LB.CUE_T={lead:1.35,L:190,h:12,pad:36,tail:.22,cap:9,capIn:11,fade:.18,y:208,skew:5,
   lowH:520,z:1.15,zLow:1.45,   
@@ -2801,12 +2801,12 @@ LB.cue=(()=>{
 LB.SETTINGS_T=[
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
-  {id:'bg',type:'toggle',label:['Sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},
+  {id:'bg',type:'toggle',label:['Play sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},
   {id:'ecran',type:'liste',label:['Display','Affichage'],get opts(){return LB.affichage.MODES},get:()=>LB.affichage.get(),set:v=>LB.affichage.set(v),change:f=>LB.affichage.change(f),utile:()=>LB.affichage.utile()},   
   {id:'touches',type:'touches',utile:()=>LB.touches.utile()},   
   {id:'acc',type:'page',label:['Accessibility','Accessibilité']},
-  {id:'help',page:'acc',type:'toggle',label:['Visual help','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
-  ...[['shake','Screen shake',"Secousses de l'écran"],['flash','Reduced flashes','Éclairs réduits'],['deux','Hold with two taps','Tenir en deux appuis'],['dalton','Colour-blind mode','Mode daltonien']]
+  {id:'help',page:'acc',type:'toggle',label:['Visual cues','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
+  ...[['shake','Screen shake',"Secousses de l'écran"],['flash','Reduce flashes','Éclairs réduits'],['deux','Hold with two taps','Tenir en deux appuis'],['dalton','Color-blind mode','Mode daltonien']]
     .map(([k,en,fr])=>({id:k,page:'acc',type:'toggle',label:[en,fr],get:()=>LB.access.get(k),set:v=>LB.access.set(k,v)}))
 ];
 LB.settingsPage={
@@ -2944,32 +2944,32 @@ LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store
 LB.leconBouton=on=>{const w=LB.$('ward');if(w&&w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on)};
 LB.tuto={
   text(id){return{
-    block:[LB._("Block","Bloquer"),LB._("The blow stops dead against your light.","Le coup s'arrête net contre ta lumière.")],
-    dodge:[LB._("Dodge","Esquiver"),LB._("You slip aside, and the blow lands beside you.","Tu fais un pas de côté, et le coup tombe à côté de toi.")],
-    riposte:[LB._("Strike back","Riposter"),LB._("Stop every blow of a series: your lantern answers.","Arrête tous les coups d'une série : ta lanterne répond.")],
-    parfait:[LB._("The perfect block","Le geste parfait"),LB._("If your block is perfectly timed, a shard of light stays in the air. A whole series of them, and you strike twice.","Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
-    tot:[LB._("Too early","Trop tôt"),LB._("Press at nothing and you are left open. If your lantern smokes, wait.","Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends.")],
-    still:[LB._("Feint","Feinte"),LB._("Some blows are feints: they never reach you. Answer one, and you leave yourself open.","Certains coups sont des feintes : ils n'arrivent jamais jusqu'à toi. Si tu réponds, tu te découvres.")],
-    hold:[LB._("Hold","Tenir"),LB._("A dome wraps around you. Held too long, it gives way.","Un dôme t'enveloppe. Tenu trop longtemps, il cède.")],
-    release:[LB._("Release","Relâcher"),LB._("Your light winds the spell into a small ball, ready to be sent back.","Ta lumière enroule le sort en une petite boule, prête à être renvoyée.")],
+    block:[LB._("Block","Bloquer"),LB._("Your light stops the attack cold.","Le coup s'arrête net contre ta lumière.")],
+    dodge:[LB._("Dodge","Esquiver"),LB._("You step aside, and the attack lands next to you.","Tu fais un pas de côté, et le coup tombe à côté de toi.")],
+    riposte:[LB._("Strike back","Riposter"),LB._("Stop every hit in a combo: your lantern strikes back.","Arrête tous les coups d'une série : ta lanterne répond.")],
+    parfait:[LB._("Perfect block","Le geste parfait"),LB._("If you block at the perfect moment, a spark of light stays in the air. Do it for a whole combo, and you strike twice.","Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
+    tot:[LB._("Too early","Trop tôt"),LB._("If you press when nothing is coming, you are left open. If your lantern is smoking, wait.","Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends.")],
+    still:[LB._("Feint","Feinte"),LB._("Some attacks are feints: they never reach you. If you react, you leave yourself open.","Certains coups sont des feintes : ils n'arrivent jamais jusqu'à toi. Si tu réponds, tu te découvres.")],
+    hold:[LB._("Hold","Tenir"),LB._("A dome forms around you. If you hold it too long, it breaks.","Un dôme t'enveloppe. Tenu trop longtemps, il cède.")],
+    release:[LB._("Release","Relâcher"),LB._("Your light rolls the spell into a small ball, ready to be sent back.","Ta lumière enroule le sort en une petite boule, prête à être renvoyée.")],
     pierce:[LB._("Pierce","Percer"),LB._("A weak spot opens for a moment. Strike before it closes.","Un point faible s'ouvre un instant. Frappe avant qu'il ne se referme.")],
-    jump2:[LB._("Jump","Sauter"),LB._("You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")],
-    hammer:[LB._("Hammer","Marteler"),LB._("This blow does not stop, it pushes. Drive it back, step by step.","Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.")],
-    jump:[LB._("Jump","Sauter"),LB._("You leap, and the obstacle passes beneath your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
+    jump2:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")],
+    hammer:[LB._("Mash","Marteler"),LB._("This attack just keeps pushing. Push it back, step by step.","Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.")],
+    jump:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
-  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('To unlock','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
-      parfait:{pc:LB._("*Click* or press *{t}* at the very last instant.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
-        tel:LB._("*Tap* the screen at the very last instant.","*Touche* l'écran au tout dernier instant."),
-        pad:LB._("Press *A* at the very last instant.","Appuie sur *A* au tout dernier instant.")}[m],
-      jump:{pc:LB._("*Click* or press *{t}* at the edge.","*Clique* ou appuie sur *{t}* arrivé au bord."),
-        tel:LB._("*Tap* the screen at the edge.","*Touche* l'écran arrivé au bord."),
-        pad:LB._("Press *A* at the edge.","Appuie sur *A* arrivé au bord.")}[m],
+      parfait:{pc:LB._("*Click* or press *{t}* at the very last moment.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
+        tel:LB._("*Tap* the screen at the very last moment.","*Touche* l'écran au tout dernier instant."),
+        pad:LB._("Press *A* at the very last moment.","Appuie sur *A* au tout dernier instant.")}[m],
+      jump:{pc:LB._("*Click* or press *{t}* when you reach the edge.","*Clique* ou appuie sur *{t}* arrivé au bord."),
+        tel:LB._("*Tap* the screen when you reach the edge.","*Touche* l'écran arrivé au bord."),
+        pad:LB._("Press *A* when you reach the edge.","Appuie sur *A* arrivé au bord.")}[m],
       jump2:{pc:LB._("*Click* or press *{t}* just before it reaches you.","*Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne."),
         tel:LB._("*Tap* the screen just before it reaches you.","*Touche* l'écran juste avant qu'il t'atteigne."),
         pad:LB._("Press *A* just before it reaches you.","Appuie sur *A* juste avant qu'il t'atteigne.")}[m],
-      tot:LB._("One blow, *one press*.","Un coup, *un appui*."),
+      tot:LB._("One hit, *one press*.","Un coup, *un appui*."),
       riposte:LB._("*Nothing to press*: it strikes on its own.","*Aucun appui* : elle part toute seule."),
       still:LB._("*Do not press.*","*N'appuie pas.*")
     }[id]},
@@ -2980,82 +2980,109 @@ LB.tuto={
     try{window.dispatchEvent(new CustomEvent(LB.TUTO_T.ev,{detail:{id}}))}catch(e){}}
 };
 LB.FEATS=[
- {id:"k-guard",grp:"k",g:"guard",t:{en:"En Garde!",fr:"En garde !"},h:{en:"The blow came. The lantern held.",fr:"Le coup est venu. La lanterne a tenu."},c:{en:"Block a blow.",fr:"Bloque un coup."}},
- {id:"k-dodge",grp:"k",g:"dodge",t:{en:"Missed Me!",fr:"Raté !"},h:{en:"The best shield is not being there.",fr:"Le meilleur bouclier, c’est de ne pas être là."},c:{en:"Dodge a blow.",fr:"Esquive un coup."}},
- {id:"k-dome",grp:"k",g:"dome",t:{en:"You Shall Not Pass!",fr:"Ça ne passera pas !"},h:{en:"Raise the light, and keep it raised to the end.",fr:"Lève la lumière, et garde-la levée jusqu’au bout."},c:{en:"Hold your guard through a whole spell.",fr:"Tiens ta garde pendant tout un sort."}},
+ {id:"k-guard",grp:"k",g:"guard",t:{en:"En Garde!",fr:"En garde !"},h:{en:"The attack came. The lantern held.",fr:"Le coup est venu. La lanterne a tenu."},c:{en:"Block an attack.",fr:"Bloque un coup."}},
+ {id:"k-dodge",grp:"k",g:"dodge",t:{en:"Missed Me!",fr:"Raté !"},h:{en:"The best shield is not being there.",fr:"Le meilleur bouclier, c’est de ne pas être là."},c:{en:"Dodge an attack.",fr:"Esquive un coup."}},
+ {id:"k-dome",grp:"k",g:"dome",t:{en:"You Shall Not Pass!",fr:"Ça ne passera pas !"},h:{en:"Raise your light, and keep it up until the end.",fr:"Lève la lumière, et garde-la levée jusqu’au bout."},c:{en:"Hold your guard through a whole spell.",fr:"Tiens ta garde pendant tout un sort."}},
  {id:"k-return",grp:"k",g:"return",t:{en:"Return to Sender",fr:"Retour à l’envoyeur"},h:{en:"That spell was not yours. Give it back.",fr:"Ce sort n’était pas à toi. Rends-le."},c:{en:"Hold a spell, then release it.",fr:"Tiens un sort, puis relâche-le."}},
- {id:"k-riposte",grp:"k",g:"riposte",t:{en:"My Turn",fr:"À mon tour"},h:{en:"One flawless series, and the light answers.",fr:"Une série sans faute, et la lumière répond."},c:{en:"Stop every blow of a series.",fr:"Arrête tous les coups d’une série."}},
- {id:"4-saut",grp:"k",g:"saut",t:{en:"Let’s-a Go!",fr:"Let’s-a go!"},h:{en:"Both boots off the ground, for the very first time.",fr:"Les deux bottes en l’air, pour la toute première fois."},c:{en:"Jump once.",fr:"Fais un saut."}},
- {id:"4-bond",grp:"k",g:"bond",t:{en:"One Giant Leap",fr:"Un bond de géant"},h:{en:"One small hold for the lantern.",fr:"Un petit appui pour la lanterne."},c:{en:"Clear an ice wall with a charged jump.",fr:"Franchis un mur de glace d’un saut chargé."}},
- {id:"k-fall",grp:"k",g:"fall",t:{en:"I’ll Be Back",fr:"Je reviendrai"},h:{en:"A lantern goes out. It lights again.",fr:"Une lanterne s’éteint. Elle se rallume."},c:{en:"Fall in battle.",fr:"Tombe au combat."}},
+ {id:"k-riposte",grp:"k",g:"riposte",t:{en:"My Turn",fr:"À mon tour"},h:{en:"One flawless combo, and the light strikes back.",fr:"Une série sans faute, et la lumière répond."},c:{en:"Stop every hit in a combo.",fr:"Arrête tous les coups d’une série."}},
+ {id:"4-saut",grp:"k",g:"saut",t:{en:"Let’s-a Go!",fr:"Let’s-a go!"},h:{en:"Both boots off the ground for the very first time.",fr:"Les deux bottes en l’air, pour la toute première fois."},c:{en:"Jump once.",fr:"Fais un saut."}},
+ {id:"4-bond",grp:"k",g:"bond",t:{en:"One Giant Leap",fr:"Un bond de géant"},h:{en:"One small press for the lantern.",fr:"Un petit appui pour la lanterne."},c:{en:"Clear an ice wall with a charged jump.",fr:"Franchis un mur de glace d’un saut chargé."}},
+ {id:"5-percer",grp:"k",g:"percer",t:{en:"How the Light Gets In",fr:"Touché, coulé !"},h:{en:"He dropped his guard for a second. That was enough.",fr:"Il a baissé sa garde une seconde. C’était assez."},c:{en:"Strike into an opening.",fr:"Frappe dans une ouverture."}},
+ {id:"6-marteler",grp:"k",g:"marteler",t:{en:"Stop! Hammer Time",fr:"Enfoncer le clou"},h:{en:"The flame pushed. You pushed harder.",fr:"La flamme poussait. Tu as poussé plus fort."},c:{en:"Hammer the button to push back a blast.",fr:"Repousse un jet en martelant."}},
+ {id:"6-kungfu",grp:"k",g:"ceinture",t:{en:"I Know Kung Fu",fr:"Je connais le kung-fu"},h:{en:"Nine moves, one button.",fr:"Neuf gestes, un seul bouton."},c:{en:"Land every move at least once.",fr:"Réussis tous les gestes au moins une fois."}},
+ {id:"k-fall",grp:"k",g:"fall",t:{en:"I’ll Be Back",fr:"Je reviendrai"},h:{en:"A lantern goes out. It lights up again.",fr:"Une lanterne s’éteint. Elle se rallume."},c:{en:"Fall in a fight.",fr:"Tombe au combat."}},
  {id:"1-flame",grp:1,g:"flame",t:{en:"The Beacon Is Lit!",fr:"Le fanal est allumé !"},h:{en:"Up there, a light was waiting for its flame.",fr:"Là-haut, une lumière attendait sa flamme."},c:{en:"Finish Chapter I.",fr:"Termine le Chapitre I."}},
- {id:"1-arch",grp:1,g:"arch",t:{en:"Water Under the Bridge",fr:"Sur le pont, on y danse"},h:{en:"The bridge keeps no trace of your passing.",fr:"Le pont ne garde aucune trace de ton passage."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
- {id:"1-crucible",grp:1,g:"crucible",t:{en:"Cool Under Fire",fr:"Ni chaud ni froid"},h:{en:"The Foundry burns whatever lingers.",fr:"La Fonderie brûle tout ce qui s’attarde."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
- {id:"1-bell",grp:1,g:"bell",t:{en:"For Whom the Bell Tolls",fr:"Pour qui sonne le glas"},h:{en:"At the top of the Bell Tower, your guard never gave way.",fr:"Au sommet du Clocher, ta garde n’a jamais cédé."},c:{en:"Win Phase III without being hit. Normal or higher.",fr:"Gagne la phase III sans être touché. Normal ou plus."}},
- {id:"1-flames",grp:1,g:"flames",t:{en:"Ring of Fire",fr:"Allumez le feu"},h:{en:"When everything catches fire, one path stays free of embers.",fr:"Quand tout s’embrase, un seul chemin reste sans braise."},c:{en:"Get through the Blaze without being hit. Normal or higher.",fr:"Traverse l’Embrasement sans être touché. Normal ou plus."}},
- {id:"1-chain",grp:1,g:"chain",t:{en:"Unchained",fr:"Déchaîné"},h:{en:"The chains lead the dance. Without you.",fr:"Les chaînes mènent la danse. Sans toi."},c:{en:"Get through the Dance of Chains without being hit. Hard.",fr:"Traverse la Danse des chaînes sans être touché. Difficile."}},
+ {id:"1-arch",grp:1,g:"arch",t:{en:"Water Under the Bridge",fr:"Sur le pont, on y danse"},h:{en:"The bridge shows no sign that you were ever there.",fr:"Le pont ne garde aucune trace de ton passage."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
+ {id:"1-crucible",grp:1,g:"crucible",t:{en:"Cool Under Fire",fr:"Ni chaud ni froid"},h:{en:"The Foundry burns anything that stays too long.",fr:"La Fonderie brûle tout ce qui s’attarde."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
+ {id:"1-bell",grp:1,g:"bell",t:{en:"For Whom the Bell Tolls",fr:"Pour qui sonne le glas"},h:{en:"At the top of the Bell Tower, your guard never broke.",fr:"Au sommet du Clocher, ta garde n’a jamais cédé."},c:{en:"Win Phase III without being hit. Normal or higher.",fr:"Gagne la phase III sans être touché. Normal ou plus."}},
+ {id:"1-flames",grp:1,g:"flames",t:{en:"Ring of Fire",fr:"Allumez le feu"},h:{en:"When everything catches fire, only one path stays clear.",fr:"Quand tout s’embrase, un seul chemin reste sans braise."},c:{en:"Get through the Blaze without being hit. Normal or higher.",fr:"Traverse l’Embrasement sans être touché. Normal ou plus."}},
+ {id:"1-chain",grp:1,g:"chain",t:{en:"Unchained",fr:"Déchaîné"},h:{en:"The chains are dancing. Without you.",fr:"Les chaînes mènent la danse. Sans toi."},c:{en:"Get through the Chain Dance without being hit. Hard.",fr:"Traverse la Danse des chaînes sans être touché. Difficile."}},
  {id:"1-spiked",grp:1,g:"spiked",t:{en:"Hands Off the Ball",fr:"Touche pas à ma boule"},h:{en:"It swept the whole bridge and never found you.",fr:"Elle a balayé tout le pont sans te trouver."},c:{en:"Win Phase I without being hit by the ball and chain. Normal or higher.",fr:"Gagne la phase I sans que la boule à chaîne te touche. Normal ou plus."}},
- {id:"1-horns",grp:1,g:"horns",t:{en:"The Harder They Fall",fr:"Plus dure sera la chute"},h:{en:"No mercy, and still he knelt.",fr:"Sans pitié, et pourtant il a plié."},c:{en:"Finish Chapter I on Hard.",fr:"Termine le Chapitre I en Difficile."}},
- {id:"1-trialF",grp:1,g:"trialF",t:{en:"Tried by Fire",fr:"Passé par le feu"},h:{en:"Three fights in one breath. The ember was not enough.",fr:"Trois combats d’un seul souffle. La braise n’a pas suffi."},c:{en:"Complete the Trial by Fire.",fr:"Réussis l’Épreuve du feu."}},
- {id:"1-wave",grp:1,g:"wave",t:{en:"Make No Waves",fr:"Pas de vague"},h:{en:"The Foundry overflows. Not onto you.",fr:"La Fonderie déborde. Pas sur toi."},c:{en:"Win Phase II without being hit by a wave. Normal or higher.",fr:"Gagne la phase II sans recevoir de vague. Normal ou plus."}},
- {id:"1-whip",grp:1,g:"whip",t:{en:"Whip It",fr:"Fouette, cocher !"},h:{en:"It cracked everywhere but where you stood.",fr:"Il a claqué partout, sauf là où tu étais."},c:{en:"Win Phase III without being hit by the whip. Normal or higher.",fr:"Gagne la phase III sans recevoir de coup de fouet. Normal ou plus."}},
- {id:"1-boulet",grp:1,g:"boulet",t:{en:"Wrecking Ball",fr:"Quel boulet !"},h:{en:"You did have time to see it coming.",fr:"Elle arrivait pourtant de loin."},c:{en:"Get hit by the ball and chain.",fr:"Prends la boule à chaîne en pleine cape."}},
- {id:"2-tower",grp:2,g:"tower",t:{en:"Fluctuat Nec Mergitur",fr:"Fluctuat nec mergitur"},h:{en:"Tossed by the waves, never sunk.",fr:"Battu par les flots, jamais englouti."},c:{en:"Finish Chapter II.",fr:"Termine le Chapitre II."}},
+ {id:"1-horns",grp:1,g:"horns",t:{en:"The Harder They Fall",fr:"Plus dure sera la chute"},h:{en:"No mercy, and he still went down.",fr:"Sans pitié, et pourtant il a plié."},c:{en:"Finish Chapter I on Hard.",fr:"Termine le Chapitre I en Difficile."}},
+ {id:"1-trialF",grp:1,g:"trialF",t:{en:"Tried by Fire",fr:"Passé par le feu"},h:{en:"Three fights without a break. The fire was not enough.",fr:"Trois combats d’un seul souffle. La braise n’a pas suffi."},c:{en:"Complete the Trial by Fire.",fr:"Réussis l’Épreuve du feu."}},
+ {id:"1-wave",grp:1,g:"wave",t:{en:"Make No Waves",fr:"Pas de vague"},h:{en:"The Foundry overflows. Just not on you.",fr:"La Fonderie déborde. Pas sur toi."},c:{en:"Win Phase II without being hit by a wave. Normal or higher.",fr:"Gagne la phase II sans recevoir de vague. Normal ou plus."}},
+ {id:"1-whip",grp:1,g:"whip",t:{en:"Whip It",fr:"Fouette, cocher !"},h:{en:"It cracked everywhere except where you were standing.",fr:"Il a claqué partout, sauf là où tu étais."},c:{en:"Win Phase III without being hit by the whip. Normal or higher.",fr:"Gagne la phase III sans recevoir de coup de fouet. Normal ou plus."}},
+ {id:"1-boulet",grp:1,g:"boulet",t:{en:"Wrecking Ball",fr:"Quel boulet !"},h:{en:"You had plenty of time to see it coming.",fr:"Elle arrivait pourtant de loin."},c:{en:"Get hit by the ball and chain.",fr:"Prends la boule à chaîne en pleine cape."}},
+ {id:"2-tower",grp:2,g:"tower",t:{en:"Fluctuat Nec Mergitur",fr:"Fluctuat nec mergitur"},h:{en:"Tossed by the waves, but never sunk.",fr:"Battu par les flots, jamais englouti."},c:{en:"Finish Chapter II.",fr:"Termine le Chapitre II."}},
  {id:"2-eye",grp:2,g:"eye",t:{en:"Fool Me Once",fr:"On ne me la fait pas"},h:{en:"In the Mirror Hall, not one reflection made you move.",fr:"Dans la salle des reflets, aucun ne t’a fait bouger."},c:{en:"Win Phase I without dodging a single reflection. Normal or higher.",fr:"Gagne la phase I sans esquiver un seul reflet. Normal ou plus."}},
  {id:"k-mirror",grp:2,g:"mirror",t:{en:"Not Even Worth Dodging",fr:"Même pas la peine d’esquiver"},h:{en:"A reflection never hurt anyone.",fr:"Un reflet n’a jamais blessé personne."},c:{en:"Let a reflection pass without moving. Chapter II.",fr:"Laisse passer un reflet sans bouger. Chapitre II."}},
  {id:"2-harpoon",grp:2,g:"harpoon",t:{en:"Rust Never Sleeps",fr:"La rouille ne dort jamais"},h:{en:"In the Hold, the Elder left nothing on your cloak.",fr:"Dans la cale, l’Ancien n’a rien laissé sur ta cape."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
- {id:"2-head",grp:2,g:"head",t:{en:"Head Above Water",fr:"La tête hors de l’eau"},h:{en:"The Lighthouse rises. You keep breathing.",fr:"Le Phare se dresse. Toi, tu respires."},c:{en:"Get through the first half of Phase III without being hit. Normal or higher.",fr:"Passe la première moitié de la phase III sans être touché. Normal ou plus."}},
+ {id:"2-head",grp:2,g:"head",t:{en:"Head Above Water",fr:"La tête hors de l’eau"},h:{en:"The Lighthouse rises. You just keep breathing.",fr:"Le Phare se dresse. Toi, tu respires."},c:{en:"Get through the first half of Phase III without being hit. Normal or higher.",fr:"Passe la première moitié de la phase III sans être touché. Normal ou plus."}},
  {id:"2-lowtide",grp:2,g:"lowtide",t:{en:"Parting the Sea",fr:"Et la mer s’ouvrit"},h:{en:"The tide rises. It stops at your boots.",fr:"La marée monte. Elle s’arrête à tes bottes."},c:{en:"Get through the Rising Tide without being hit. Normal or higher.",fr:"Traverse la Marée montante sans être touché. Normal ou plus."}},
- {id:"2-bells3",grp:2,g:"bells3",t:{en:"Calm After the Storm",fr:"Le calme après la tempête"},h:{en:"Every bell rings at once. A single lantern answers.",fr:"Toutes les cloches sonnent à la fois. Une seule lanterne répond."},c:{en:"Get through the Storm of Bells without being hit. Normal or higher.",fr:"Traverse la Tempête de cloches sans être touché. Normal ou plus."}},
+ {id:"2-bells3",grp:2,g:"bells3",t:{en:"Calm After the Storm",fr:"Le calme après la tempête"},h:{en:"Every bell rings at once. A single lantern answers.",fr:"Toutes les cloches sonnent à la fois. Une seule lanterne répond."},c:{en:"Get through the Bell Storm without being hit. Normal or higher.",fr:"Traverse la Tempête de cloches sans être touché. Normal ou plus."}},
  {id:"2-nowet",grp:2,g:"nowet",t:{en:"Not Even Wet",fr:"Même pas mouillé"},h:{en:"In the Hold, the water rises twice. You stay dry.",fr:"Dans la cale, l’eau se lève deux fois. Tu restes au sec."},c:{en:"Win Phase II without being hit by a wave. Normal or higher.",fr:"Gagne la phase II sans recevoir de vague. Normal ou plus."}},
  {id:"2-jelly",grp:2,g:"jelly",t:{en:"Twenty Thousand Leagues",fr:"Vingt mille lieues"},h:{en:"No mercy, all the way down.",fr:"Sans pitié, jusqu’au fond."},c:{en:"Finish Chapter II on Hard.",fr:"Termine le Chapitre II en Difficile."}},
- {id:"2-trialW",grp:2,g:"trialW",t:{en:"Tried by Water",fr:"Passé par l’eau"},h:{en:"Three fights in one breath. The tide was not enough.",fr:"Trois combats d’un seul souffle. La marée n’a pas suffi."},c:{en:"Complete the Trial by Water.",fr:"Réussis l’Épreuve de l’eau."}},
+ {id:"2-trialW",grp:2,g:"trialW",t:{en:"Tried by Water",fr:"Passé par l’eau"},h:{en:"Three fights without a break. The tide was not enough.",fr:"Trois combats d’un seul souffle. La marée n’a pas suffi."},c:{en:"Complete the Trial by Water.",fr:"Réussis l’Épreuve de l’eau."}},
  {id:"2-beam",grp:2,g:"beam",t:{en:"Don’t Go into the Light",fr:"Ne va pas vers la lumière"},h:{en:"The Lighthouse searches. It never finds you.",fr:"Le Phare cherche. Il ne te trouve pas."},c:{en:"Win Phase III without being hit by a beam. Normal or higher.",fr:"Gagne la phase III sans recevoir de faisceau. Normal ou plus."}},
  {id:"2-miroir",grp:2,g:"miroir",t:{en:"Mirror, Mirror",fr:"Miroir, mon beau miroir"},h:{en:"Tell me, who did you just dodge?",fr:"Dis-moi, qui viens-tu d’esquiver ?"},c:{en:"Dodge a reflection by mistake.",fr:"Esquive un reflet par erreur."}},
- {id:"3-antlers",grp:3,g:"antlers",t:{en:"The Silence of the Woods",fr:"Le silence des bois"},h:{en:"At the heart of the wood, something still bore antlers.",fr:"Au cœur du bois, quelque chose portait encore des bois."},c:{en:"Finish Chapter III.",fr:"Termine le Chapitre III."}},
- {id:"3-nine",grp:3,g:"nine",t:{en:"And Then There Were None",fr:"Et il n’en resta aucun"},h:{en:"Three, then six, then nine. And not one shadow on your cloak.",fr:"Trois, puis six, puis neuf. Et pas une ombre sur ta cape."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
- {id:"3-staff",grp:3,g:"staff",t:{en:"Pruned",fr:"Élagué"},h:{en:"The chief raised his staff. It struck only wind.",fr:"Le chef a levé son bâton. Il n’a frappé que du vent."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
- {id:"3-ball",grp:3,g:"ball",t:{en:"No Strike",fr:"Pas de strike"},h:{en:"It rolls, it vanishes, it comes back. Never onto you.",fr:"Elle roule, disparaît, revient. Jamais sur toi."},c:{en:"Win Phase II without being hit by the rolling ball. Normal or higher.",fr:"Gagne la phase II sans que la boule te renverse. Normal ou plus."}},
- {id:"3-spiral",grp:3,g:"spiral",t:{en:"Eye of the Storm",fr:"L’œil du cyclone"},h:{en:"At the centre of what spins, all is still.",fr:"Au centre de ce qui tourne, tout est calme."},c:{en:"Get through a whole vortex series without being hit. Normal or higher.",fr:"Traverse toute une série à vortex sans être touché. Normal ou plus."}},
- {id:"3-stump",grp:3,g:"stump",t:{en:"Knock on Wood",fr:"Touchons du bois"},h:{en:"The wood tried everything. Nothing reached you.",fr:"Le bois a tout essayé. Rien ne t’a atteint."},c:{en:"Win Phase III without being hit. Normal or higher.",fr:"Gagne la phase III sans être touché. Normal ou plus."}},
- {id:"3-nostaff",grp:3,g:"nostaff",t:{en:"No Arms, No Chocolate",fr:"Pas de bras, pas de chocolat"},h:{en:"His whip cracks and cracks. Never on you.",fr:"Son fouet claque sans cesse. Jamais sur toi."},c:{en:"Win Phase II without being hit by the whip. Normal or higher.",fr:"Gagne la phase II sans recevoir de coup de fouet. Normal ou plus."}},
- {id:"3-roots",grp:3,g:"roots",t:{en:"Root of All Evil",fr:"La racine du mal"},h:{en:"No mercy, down to the root.",fr:"Sans pitié, jusqu’à la racine."},c:{en:"Finish Chapter III on Hard.",fr:"Termine le Chapitre III en Difficile."}},
- {id:"3-trialE",grp:3,g:"trialE",t:{en:"Tried by Earth",fr:"Passé par la terre"},h:{en:"Three fights in one breath. The earth was not enough.",fr:"Trois combats d’un seul souffle. La terre n’a pas suffi."},c:{en:"Complete the Trial by Earth.",fr:"Réussis l’Épreuve de la terre."}},
- {id:"3-vine",grp:3,g:"vine",t:{en:"Leaf Me Alone",fr:"Lâche-moi les lianes"},h:{en:"They reach for an ankle. Never yours.",fr:"Elles cherchent une cheville. Pas la tienne."},c:{en:"Win Phase I without being caught by a vine. Normal or higher.",fr:"Gagne la phase I sans te faire prendre par une liane. Normal ou plus."}},
- {id:"3-seed",grp:3,g:"seed",t:{en:"Bad Seed",fr:"Mauvaise graine"},h:{en:"Seeds fall. None take hold of you.",fr:"Les graines tombent. Aucune ne prend sur toi."},c:{en:"Win Phase III without being hit by a seed. Normal or higher.",fr:"Gagne la phase III sans recevoir de graine. Normal ou plus."}},
+ {id:"3-antlers",grp:3,g:"antlers",t:{en:"The Silence of the Woods",fr:"Le silence des bois"},h:{en:"Deep in the woods, something still had antlers.",fr:"Au cœur du bois, quelque chose portait encore des bois."},c:{en:"Finish Chapter III.",fr:"Termine le Chapitre III."}},
+ {id:"3-nine",grp:3,g:"nine",t:{en:"And Then There Were None",fr:"Et il n’en resta aucun"},h:{en:"Three, then six, then nine. And not one mark on your cloak.",fr:"Trois, puis six, puis neuf. Et pas une ombre sur ta cape."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
+ {id:"3-staff",grp:3,g:"staff",t:{en:"Pruned",fr:"Élagué"},h:{en:"The chief raised his staff. He hit nothing but air.",fr:"Le chef a levé son bâton. Il n’a frappé que du vent."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
+ {id:"3-ball",grp:3,g:"ball",t:{en:"No Strike",fr:"Pas de strike"},h:{en:"It rolls, it disappears, it comes back. It never hits you.",fr:"Elle roule, disparaît, revient. Jamais sur toi."},c:{en:"Win Phase II without being hit by the rolling ball. Normal or higher.",fr:"Gagne la phase II sans que la boule te renverse. Normal ou plus."}},
+ {id:"3-spiral",grp:3,g:"spiral",t:{en:"Eye of the Storm",fr:"L’œil du cyclone"},h:{en:"Everything spins, but the center is calm.",fr:"Au centre de ce qui tourne, tout est calme."},c:{en:"Get through a whole vortex combo without being hit. Normal or higher.",fr:"Traverse toute une série à vortex sans être touché. Normal ou plus."}},
+ {id:"3-stump",grp:3,g:"stump",t:{en:"Knock on Wood",fr:"Touchons du bois"},h:{en:"The forest tried everything. Nothing touched you.",fr:"Le bois a tout essayé. Rien ne t’a atteint."},c:{en:"Win Phase III without being hit. Normal or higher.",fr:"Gagne la phase III sans être touché. Normal ou plus."}},
+ {id:"3-nostaff",grp:3,g:"nostaff",t:{en:"Whiplash",fr:"Pas de bras, pas de chocolat"},h:{en:"His whip keeps cracking. It never hits you.",fr:"Son fouet claque sans cesse. Jamais sur toi."},c:{en:"Win Phase II without being hit by the whip. Normal or higher.",fr:"Gagne la phase II sans recevoir de coup de fouet. Normal ou plus."}},
+ {id:"3-roots",grp:3,g:"roots",t:{en:"Root of All Evil",fr:"La racine du mal"},h:{en:"No mercy, right down to the root.",fr:"Sans pitié, jusqu’à la racine."},c:{en:"Finish Chapter III on Hard.",fr:"Termine le Chapitre III en Difficile."}},
+ {id:"3-trialE",grp:3,g:"trialE",t:{en:"Tried by Earth",fr:"Passé par la terre"},h:{en:"Three fights without a break. The earth was not enough.",fr:"Trois combats d’un seul souffle. La terre n’a pas suffi."},c:{en:"Complete the Trial by Earth.",fr:"Réussis l’Épreuve de la terre."}},
+ {id:"3-vine",grp:3,g:"vine",t:{en:"Leaf Me Alone",fr:"Lâche-moi les lianes"},h:{en:"They are looking for an ankle to grab. Not yours.",fr:"Elles cherchent une cheville. Pas la tienne."},c:{en:"Win Phase I without being caught by a vine. Normal or higher.",fr:"Gagne la phase I sans te faire prendre par une liane. Normal ou plus."}},
+ {id:"3-seed",grp:3,g:"seed",t:{en:"Bad Seed",fr:"Mauvaise graine"},h:{en:"The seeds fall. None of them grow on you.",fr:"Les graines tombent. Aucune ne prend sur toi."},c:{en:"Win Phase III without being hit by a seed. Normal or higher.",fr:"Gagne la phase III sans recevoir de graine. Normal ou plus."}},
  {id:"3-strike",grp:3,g:"quille",t:{en:"Strike!",fr:"Strike !"},h:{en:"Only one pin left standing, and it was you.",fr:"Il ne restait qu’une quille debout, et c’était toi."},c:{en:"Get knocked over by the rolling ball.",fr:"Fais-toi renverser par la boule."}},
- {id:"4-hiver",grp:4,g:"flocon",t:{en:"Winter Has Come",fr:"L’hiver est venu"},h:{en:"The snow had covered the road. You left footprints in it.",fr:"La neige avait recouvert la route. Tu y as laissé des pas."},c:{en:"Finish Chapter IV.",fr:"Termine le Chapitre IV."}},
- {id:"4-glisse",grp:4,g:"crevasse",t:{en:"I Slipped, Chief",fr:"J’ai glissé, chef"},h:{en:"The crevasse was right there. So were you.",fr:"La crevasse était juste là. Toi aussi."},c:{en:"Fall into a crevasse.",fr:"Tombe dans une crevasse."}},
+ {id:"4-hiver",grp:4,g:"flocon",t:{en:"Winter Has Come",fr:"L’hiver est venu"},h:{en:"Snow had covered the road. You left footprints in it.",fr:"La neige avait recouvert la route. Tu y as laissé des pas."},c:{en:"Finish Chapter IV.",fr:"Termine le Chapitre IV."}},
+ {id:"4-glisse",grp:4,g:"crevasse",t:{en:"Watch Your Step",fr:"J’ai glissé, chef"},h:{en:"The crevasse was right there. So were you.",fr:"La crevasse était juste là. Toi aussi."},c:{en:"Fall into a crevasse.",fr:"Tombe dans une crevasse."}},
  {id:"4-freres",grp:4,g:"freres",t:{en:"O Brother, Where Art Thou?",fr:"Mes bien chers frères"},h:{en:"They reached out a hand. You kept your distance.",fr:"Ils t’ont tendu la main. Tu as gardé tes distances."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
- {id:"4-repos",grp:4,g:"heaume",t:{en:"At Ease, Soldier",fr:"Repos, soldat"},h:{en:"The watch has never ceased. Neither has yours.",fr:"La garde n’a jamais cessé. La tienne non plus."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
- {id:"4-piege",grp:4,g:"piege",t:{en:"It’s a Trap!",fr:"C’est un piège !"},h:{en:"Some blows only wait for you to believe in them.",fr:"Certains coups attendent seulement que tu y croies."},c:{en:"Win Phase II without answering a single feint. Normal or higher.",fr:"Gagne la phase II sans répondre à une seule feinte. Normal ou plus."}},
+ {id:"4-repos",grp:4,g:"heaume",t:{en:"At Ease, Soldier",fr:"Repos, soldat"},h:{en:"The watch has never stopped. Neither has yours.",fr:"La garde n’a jamais cessé. La tienne non plus."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."}},
+ {id:"4-piege",grp:4,g:"piege",t:{en:"It’s a Trap!",fr:"C’est un piège !"},h:{en:"Some attacks are just waiting for you to fall for them.",fr:"Certains coups attendent seulement que tu y croies."},c:{en:"Win Phase II without reacting to a single feint. Normal or higher.",fr:"Gagne la phase II sans répondre à une seule feinte. Normal ou plus."}},
  {id:"4-douze",grp:4,g:"douze",t:{en:"Twelve Angry Men",fr:"Douze hommes en colère"},h:{en:"Twelve reflections around you. Only one strikes.",fr:"Douze reflets autour de toi. Un seul frappe."},c:{en:"Get through the ring of reflections without being hit. Normal or higher.",fr:"Traverse la ronde des reflets sans être touché. Normal ou plus."}},
- {id:"4-copie",grp:4,g:"plume",t:{en:"Spotless Copy",fr:"Zéro faute"},h:{en:"He has always copied the same page. Not a drop of ink on your cloak.",fr:"Il recopie toujours la même page. Pas une goutte d’encre sur ta cape."},c:{en:"Get through the first part of Phase III without being hit. Normal or higher.",fr:"Passe la première partie de la phase III sans être touché. Normal ou plus."}},
- {id:"4-libere",grp:4,g:"souvenir",t:{en:"Let It Go",fr:"Libérée, délivrée"},h:{en:"A memory asks for nothing. Only to pass.",fr:"Un souvenir ne demande rien. Seulement à passer."},c:{en:"Win Phase III without pushing back a single memory. Normal or higher.",fr:"Gagne la phase III sans repousser un seul souvenir. Normal ou plus."}},
+ {id:"4-copie",grp:4,g:"plume",t:{en:"Spotless Copy",fr:"Zéro faute"},h:{en:"He keeps copying the same page. Not a drop of ink on your cloak.",fr:"Il recopie toujours la même page. Pas une goutte d’encre sur ta cape."},c:{en:"Get through the first part of Phase III without being hit. Normal or higher.",fr:"Passe la première partie de la phase III sans être touché. Normal ou plus."}},
+ {id:"4-libere",grp:4,g:"souvenir",t:{en:"Let It Go",fr:"Libérée, délivrée"},h:{en:"A memory asks for nothing. It just wants to pass.",fr:"Un souvenir ne demande rien. Seulement à passer."},c:{en:"Win Phase III without pushing back a single memory. Normal or higher.",fr:"Gagne la phase III sans repousser un seul souvenir. Normal ou plus."}},
  {id:"4-oups",grp:4,g:"oups",t:{en:"Did I Do That?",fr:"C’est moi qui ai fait ça ?"},h:{en:"You pushed a memory away. Someone caught it.",fr:"Tu as repoussé un souvenir. Quelqu’un l’a rattrapé."},c:{en:"Push back a memory.",fr:"Repousse un souvenir."}},
- {id:"4-mordu",grp:4,g:"dents",t:{en:"You Call Those Jaws?",fr:"C’est ça, les dents de la mer ?"},h:{en:"So many teeth, and not one mark on your cloak.",fr:"Une si grande gueule, et pas une marque sur ta cape."},c:{en:"Beat the Great White without being hit. Normal or higher.",fr:"Bats le Grand Blanc sans être touché. Normal ou plus."},s:1},
- {id:"4-bateau",grp:4,g:"aileron",t:{en:"A Bigger Boat",fr:"Un plus gros bateau"},h:{en:"You had none at all. No mercy, either.",fr:"Tu n’en avais même pas un petit. Et aucune pitié."},c:{en:"Finish Chapter IV on Hard.",fr:"Termine le Chapitre IV en Difficile."},s:1},
- {id:"4-trialG",grp:4,g:"trialG",t:{en:"Tried by Frost",fr:"Passé par le givre"},h:{en:"Three fights in one breath. The cold was not enough.",fr:"Trois combats d’un seul souffle. Le froid n’a pas suffi."},c:{en:"Complete the Trial by Frost.",fr:"Réussis l’Épreuve du givre."}},
- {id:"L-spires",grp:"L",g:"spires",tiers:[{en:"One Spire",fr:"Une flèche"},{en:"Two Spires",fr:"Deux flèches"},{en:"Three Spires",fr:"Trois flèches"},{en:"Four Spires",fr:"Quatre flèches"}],h:{en:"One by one, the spires light again.",fr:"Une à une, les flèches se rallument."},c:{en:"Finish chapters.",fr:"Termine des chapitres."},q:[1,2,3,4],u:"fin"},
- {id:"L-tally",grp:"L",g:"tally",tiers:[{en:"A Hundred Blows",fr:"Cent coups"},{en:"More Than 400 Blows",fr:"Plus de quatre cents coups"},{en:"A Thousand Blows",fr:"Mille coups"},{en:"Who’s Counting?",fr:"On ne compte plus"}],h:{en:"Every blow stopped leaves a mark on the lantern.",fr:"Chaque coup arrêté laisse une trace sur la lanterne."},c:{en:"Stop blows, in total.",fr:"Arrête des coups, au total."},q:[100,500,1000,2500],u:"tally"},
- {id:"L-glass",grp:"L",g:"glass",tiers:[{en:"No Mercy",fr:"Sans pitié"},{en:"Still No Mercy",fr:"Toujours sans pitié"},{en:"Never Any Mercy",fr:"Jamais de pitié"},{en:"Mercy? Never Heard of It",fr:"Pitié ? Connais pas"}],h:{en:"The same fight, and nothing forgiven.",fr:"Le même combat, et plus rien n’est pardonné."},c:{en:"Finish chapters on Hard.",fr:"Termine des chapitres en Difficile."},q:[1,2,3,4],u:"hard"},
- {id:"L-trials",grp:"L",g:"trials",tiers:[{en:"One Trial",fr:"Une épreuve"},{en:"Two Trials",fr:"Deux épreuves"},{en:"Three Trials",fr:"Trois épreuves"},{en:"Four Trials",fr:"Quatre épreuves"}],h:{en:"In one breath, with no going back.",fr:"D’un seul souffle, sans retour en arrière."},c:{en:"Complete Trials.",fr:"Réussis des Épreuves."},q:[1,2,3,4],u:"trial"},
- {id:"L-perfect",grp:"L",g:"perfect",tiers:[{en:"Right on Time",fr:"Pile à l’heure"},{en:"Split Second",fr:"À la seconde près"},{en:"Clockwork",fr:"Comme une horloge"},{en:"Time Stands Still",fr:"Ô temps, suspends ton vol"}],h:{en:"Stop the blow at the last breath.",fr:"Arrête le coup au dernier souffle."},c:{en:"Stop blows at the perfect moment.",fr:"Arrête des coups au moment parfait."},q:[25,100,250,500],u:"perfects"},
- {id:"L-crit",grp:"L",g:"crit",tiers:[{en:"Double Strike",fr:"Coup double"},{en:"Double Helping",fr:"Double ration"},{en:"Double or Nothing",fr:"Quitte ou double"}],h:{en:"A whole series on the beat, and the answer strikes twice.",fr:"Toute une série parfaite, et la réponse frappe deux fois."},c:{en:"Stop every blow of a series at the perfect moment.",fr:"Arrête tous les coups d’une série au moment parfait."},q:[1,10,50],u:"crits"},
- {id:"L-cloak",grp:"L",g:"cloak",t:{en:"Can’t Touch This",fr:"Intouchable"},h:{en:"A whole Trial, and the cloak untouched.",fr:"Toute une Épreuve, et la cape intacte."},c:{en:"Complete a Trial without being hit.",fr:"Réussis une Épreuve sans être touché."}},
- {id:"L-lantern",grp:"L",g:"lantern",t:{en:"Keep Calm and Carry On",fr:"Garder son sang-froid"},h:{en:"A whole Trial, and not once did the lantern turn red.",fr:"Toute une Épreuve, et pas une fois la lanterne n’a rougi."},c:{en:"Complete a Trial without pressing too early even once.",fr:"Réussis une Épreuve sans un seul appui trop tôt."}},
- {id:"L-relit",grp:"L",g:"relit",t:{en:"The Lantern Always Relights",fr:"La lanterne se rallume toujours"},h:{en:"Out twenty times. And the twenty-first…",fr:"Vingt fois éteinte. Et la vingt et unième…"},c:{en:"Beat a boss that has defeated you at least 20 times.",fr:"Bats un boss qui t’a vaincu au moins 20 fois."}},
- {id:"L-allbells",grp:"L",g:"allbells",t:{en:"Every Bell",fr:"Toutes les cloches"},h:{en:"The whole carillon rings.",fr:"Le carillon entier sonne."},c:{en:"Light every other bell.",fr:"Rallume toutes les autres cloches."}},
- {id:"V-thread",grp:"V",g:"thread",t:{en:"Stayin’ Alive",fr:"Toujours vivant"},h:{en:"Only one life was left. It was enough.",fr:"Il ne restait qu’une vie. Elle a suffi."},c:{en:"Win a phase with a single life left.",fr:"Gagne une phase avec une seule vie."}},
- {id:"1-grown",grp:"V",g:"grown",t:{en:"Big Boy Now",fr:"Je suis un grand garçon"},h:{en:"The bridge, the Foundry, the Bell Tower. And no one holding your hand.",fr:"Le pont, la Fonderie, le Clocher. Et personne pour te tenir la main."},c:{en:"Win all three phases of Chapter I without visual help.",fr:"Gagne les trois phases du Chapitre I sans l’aide visuelle."}},
- {id:"V-series",grp:"V",g:"series",t:{en:"Don’t Stop Me Now",fr:"On ne m’arrête plus"},h:{en:"Fifty blows in a row. The lantern never moved.",fr:"Cinquante coups d’affilée. La lanterne n’a pas bougé."},c:{en:"Stop 50 blows in a row without being hit. Normal or higher.",fr:"Arrête 50 coups de suite sans être touché. Normal ou plus."}},
- {id:"V-revenant",grp:"V",g:"revenant",t:{en:"The Revenant",fr:"Le Revenant"},h:{en:"Fallen at the very top. Back on your feet, all the way.",fr:"Tombé tout en haut. Relevé jusqu’au bout."},c:{en:"Fall in Phase III of a Trial, then complete it on the next run.",fr:"Tombe en phase III d’une Épreuve, puis réussis-la à la suite."}},
- {id:"V-vigil",grp:"V",g:"vigil",t:{en:"And Now My Watch Begins",fr:"Et maintenant, ma garde commence"},h:{en:"Sometimes a Watcher simply watches.",fr:"Parfois, un Veilleur se contente de veiller."},c:{en:"Touch nothing for three minutes, facing the towers.",fr:"Ne touche à rien pendant trois minutes, face aux tours."}},
- {id:"V-tale",grp:"V",g:"tale",t:{en:"Once Upon a Time",fr:"Il était une fois"},h:{en:"Some stories are best heard to the end.",fr:"Certaines histoires s’écoutent jusqu’au bout."},c:{en:"Watch every chapter’s intro and outro without skipping.",fr:"Regarde l’intro et l’outro de chaque chapitre sans les passer."}},
+ {id:"4-mordu",grp:4,g:"dents",t:{en:"You Call Those Jaws?",fr:"C’est ça, les dents de la mer ?"},h:{en:"All those teeth, and not one mark on your cloak.",fr:"Une si grande gueule, et pas une marque sur ta cape."},c:{en:"Beat the Great White without being hit. Normal or higher.",fr:"Bats le Grand Blanc sans être touché. Normal ou plus."},s:1},
+ {id:"4-bateau",grp:4,g:"aileron",t:{en:"A Bigger Boat",fr:"Un plus gros bateau"},h:{en:"You did not even have a small one. And no mercy.",fr:"Tu n’en avais même pas un petit. Et aucune pitié."},c:{en:"Finish Chapter IV on Hard.",fr:"Termine le Chapitre IV en Difficile."},s:1},
+ {id:"4-trialG",grp:4,g:"trialG",t:{en:"Tried by Frost",fr:"Passé par le givre"},h:{en:"Three fights without a break. The cold was not enough.",fr:"Trois combats d’un seul souffle. Le froid n’a pas suffi."},c:{en:"Complete the Trial by Frost.",fr:"Réussis l’Épreuve du givre."}},
+ {id:"5-poussiere",grp:5,g:"toit",t:{en:"Ashes to Ashes",fr:"Tu redeviendras poussière"},h:{en:"Up there, the snow fell gray.",fr:"Là-haut, la neige tombait grise."},c:{en:"Finish Chapter V.",fr:"Termine le Chapitre V."}},
+ {id:"5-vieux",grp:5,g:"crosse",t:{en:"No Country for Old Men",fr:"Le vieil homme et la cendre"},h:{en:"He barred the way. He never touched you.",fr:"Il t’a barré la route. Il ne t’a pas touché."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
+ {id:"5-baton",grp:5,g:"carotte",t:{en:"All Stick, No Carrot",fr:"Le bâton, sans la carotte"},h:{en:"One swing out, one swing back, and neither hit you.",fr:"Un coup à l’aller, un coup au retour, et rien pour toi."},c:{en:"Win Phase I without being hit by the staff. Normal or higher.",fr:"Gagne la phase I sans recevoir de coup de bâton. Normal ou plus."}},
+ {id:"5-main",grp:5,g:"main",t:{en:"Need a Hand?",fr:"Un coup de main"},h:{en:"The hand was as big as you. It missed.",fr:"La main était grande comme toi. Elle ne t’a pas eu."},c:{en:"Get through the first rage of Phase I without being hit. Normal or higher.",fr:"Traverse la première rage de la phase I sans être touché. Normal ou plus."},s:1},
+ {id:"5-marche",grp:5,g:"marches",t:{en:"Mind the Gap",fr:"Attention à la marche !"},h:{en:"The stairs fell apart. You landed on your feet.",fr:"L’escalier s’écroule. Toi, tu retombes sur tes pieds."},c:{en:"Win Phase II without missing a jump. Normal or higher.",fr:"Gagne la phase II sans rater un saut. Normal ou plus."}},
+ {id:"5-goliath",grp:5,g:"goliath",t:{en:"Pick on Someone Your Own Size",fr:"David contre Goliath"},h:{en:"He is much bigger than you. He never touched you.",fr:"Il est bien plus grand que toi. Il ne t’a pas touché."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
+ {id:"5-deux",grp:5,g:"croises",t:{en:"Two for the Price of One",fr:"Deux pour le prix d’un"},h:{en:"When one stepped back, the other struck. Neither got you.",fr:"Quand l’un recule, l’autre frappe. Aucun ne t’a eu."},c:{en:"Get through the first part of Phase III without being hit. Normal or higher.",fr:"Passe la première partie de la phase III sans être touché. Normal ou plus."},s:1},
+ {id:"5-vie",grp:5,g:"anneaux",t:{en:"Till Death Do Us Part",fr:"À la vie, à la mort"},h:{en:"Even fallen, the old man still fights at his side.",fr:"Même tombé, le vieil homme se bat encore à ses côtés."},c:{en:"Beat Silvergrave without being hit. Normal or higher.",fr:"Bats Cendre-Argent sans être touché. Normal ou plus."},s:1},
+ {id:"5-cendres",grp:5,g:"phenix",t:{en:"Rise from the Ashes",fr:"Renaître de ses cendres"},h:{en:"No mercy, from the first hit to the last.",fr:"Sans pitié, du premier coup au dernier."},c:{en:"Finish Chapter V on Hard.",fr:"Termine le Chapitre V en Difficile."}},
+ {id:"5-trialC",grp:5,g:"trialC",t:{en:"Tried by Ash",fr:"Passé par la cendre"},h:{en:"Three fights without a break. The ash was not enough.",fr:"Trois combats d’un seul souffle. La cendre n’a pas suffi."},c:{en:"Complete the Trial by Ash.",fr:"Réussis l’Épreuve de la cendre."}},
+ {id:"5-ferme",grp:5,g:"pancarte",t:{en:"Sorry, We’re Closed",fr:"Revenez aux heures d’ouverture"},h:{en:"His guard opened, then closed. You were looking elsewhere.",fr:"Sa garde s’est ouverte, puis refermée. Tu regardais ailleurs."},c:{en:"Let an opening close.",fr:"Laisse une ouverture se refermer."}},
+ {id:"5-cendrillon",grp:5,g:"pantoufle",t:{en:"Cinderella",fr:"Cendrillon"},h:{en:"Ash from head to boots.",fr:"De la cendre de la tête aux bottes."},c:{en:"Let an ash spell cover you.",fr:"Laisse un sort de cendre te recouvrir."}},
+ {id:"6-porte",grp:6,g:"porte",t:{en:"Knock Before Entering",fr:"Frappez avant d’entrer"},h:{en:"The gate had been shut for ages. Someone wanted it open.",fr:"Une porte close depuis des âges. Quelqu’un voulait l’ouvrir."},c:{en:"Finish Chapter VI.",fr:"Termine le Chapitre VI."}},
+ {id:"6-boomer",grp:6,g:"ok",t:{en:"OK Boomer",fr:"OK boomer"},h:{en:"“Go back where you came from, child.” You stayed.",fr:"« Retourne d’où tu viens, petit. » Tu es resté."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
+ {id:"6-nu",grp:6,g:"cintre",t:{en:"The Emperor’s New Clothes",fr:"Le roi est nu"},h:{en:"His armor broke open. Your cloak has not a single tear.",fr:"Son armure s’est ouverte. Ta cape n’a pas un accroc."},c:{en:"Get through the first part of Phase II without being hit. Normal or higher.",fr:"Passe la première partie de la phase II sans être touché. Normal ou plus."},s:1},
+ {id:"6-echec",grp:6,g:"echec",t:{en:"Checkmate",fr:"Échec et mat"},h:{en:"The king fell on his own rampart. You are still standing.",fr:"Le roi est tombé sur son rempart. Toi, tu es debout."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
+ {id:"6-silence",grp:6,g:"chut",t:{en:"The Sound of Silence",fr:"Le roi du silence"},h:{en:"He stares at you. You stay perfectly still.",fr:"Il te fixe. Tu ne bouges pas un cil."},c:{en:"Win Phase II without moving while he looks at you. Normal or higher.",fr:"Gagne la phase II sans bouger quand il te regarde. Normal ou plus."}},
+ {id:"6-dragon",grp:6,g:"dragon",t:{en:"Here Be Dragons",fr:"Donjon et dragon"},h:{en:"A tower, a dragon, and not one burn on your cloak.",fr:"Une tour, un dragon, et pas une brûlure sur ta cape."},c:{en:"Beat Nocthrys without being hit. Normal or higher.",fr:"Bats Nocthrys sans être touché. Normal ou plus."},s:1},
+ {id:"6-peur",grp:6,g:"fantome",t:{en:"I Ain’t Afraid of No Ghost",fr:"Même pas peur !"},h:{en:"Wings, claws, an eye in his chest. So what?",fr:"Des ailes, des griffes, un œil dans la poitrine. Et alors ?"},c:{en:"Beat Vharos, the Devoured, without being hit. Normal or higher.",fr:"Bats Vharos, le Dévoré, sans être touché. Normal ou plus."},s:1},
+ {id:"6-esperance",grp:6,g:"enfer",t:{en:"Abandon All Hope",fr:"Laissez toute espérance"},h:{en:"No mercy, all the way to the gate.",fr:"Sans pitié, jusqu’à la porte."},c:{en:"Finish Chapter VI on Hard.",fr:"Termine le Chapitre VI en Difficile."}},
+ {id:"6-trialO",grp:6,g:"trialO",t:{en:"Tried by Shadow",fr:"Passé par l’ombre"},h:{en:"Three fights without a break. The shadow was not enough.",fr:"Trois combats d’un seul souffle. L’ombre n’a pas suffi."},c:{en:"Complete the Trial by Shadow.",fr:"Réussis l’Épreuve de l’ombre."}},
+ {id:"6-choix",grp:6,g:"choix",t:{en:"The Road Not Taken",fr:"Un choix cornélien"},h:{en:"Strike, or hold back. You have seen both.",fr:"Frapper, ou retenir son bras. Tu as vu les deux."},c:{en:"See both endings of Chapter VI.",fr:"Vois les deux fins du Chapitre VI."},s:1},
+ {id:"6-soleil",grp:6,g:"soleil",t:{en:"Red Light, Green Light",fr:"Un, deux, trois, soleil !"},h:{en:"He was looking at you. You moved.",fr:"Il te regardait. Tu as bougé."},c:{en:"Move while he looks at you.",fr:"Bouge quand il te regarde."}},
+ {id:"6-mou",grp:6,g:"fanee",t:{en:"Out of Steam",fr:"Un petit coup de mou"},h:{en:"You stopped pressing. He did not.",fr:"Tu as arrêté d’appuyer. Pas lui."},c:{en:"Stop hammering and let the blast wash over you.",fr:"Arrête de marteler, et laisse le jet te passer dessus."}},
+ {id:"L-spires",grp:"L",g:"spires",tiers:[{en:"One Spire",fr:"Une flèche"},{en:"Two Spires",fr:"Deux flèches"},{en:"Three Spires",fr:"Trois flèches"},{en:"Four Spires",fr:"Quatre flèches"},{en:"Five Spires",fr:"Cinq flèches"},{en:"Six Spires",fr:"Six flèches"}],h:{en:"One by one, the spires light up again.",fr:"Une à une, les flèches se rallument."},c:{en:"Finish chapters.",fr:"Termine des chapitres."},q:[1,2,3,4,5,6],u:"fin"},
+ {id:"L-tally",grp:"L",g:"tally",tiers:[{en:"A Hundred Blows",fr:"Cent coups"},{en:"More Than 400 Blows",fr:"Plus de quatre cents coups"},{en:"A Thousand Blows",fr:"Mille coups"},{en:"Who’s Counting?",fr:"On ne compte plus"}],h:{en:"Every hit you stop leaves a mark on the lantern.",fr:"Chaque coup arrêté laisse une trace sur la lanterne."},c:{en:"Stop hits in total.",fr:"Arrête des coups, au total."},q:[100,500,1000,2500],u:"tally"},
+ {id:"L-glass",grp:"L",g:"glass",tiers:[{en:"No Mercy",fr:"Sans pitié"},{en:"Still No Mercy",fr:"Toujours sans pitié"},{en:"Never Any Mercy",fr:"Jamais de pitié"},{en:"Mercy? Never Heard of It",fr:"Pitié ? Connais pas"},{en:"Mercy Is Overrated",fr:"La pitié, c’est surfait"},{en:"Take No Prisoners",fr:"Pas de quartier"}],h:{en:"The same fight, but nothing is forgiven.",fr:"Le même combat, et plus rien n’est pardonné."},c:{en:"Finish chapters on Hard.",fr:"Termine des chapitres en Difficile."},q:[1,2,3,4,5,6],u:"hard"},
+ {id:"L-trials",grp:"L",g:"trials",tiers:[{en:"One Trial",fr:"Une épreuve"},{en:"Two Trials",fr:"Deux épreuves"},{en:"Three Trials",fr:"Trois épreuves"},{en:"Four Trials",fr:"Quatre épreuves"},{en:"Five Trials",fr:"Cinq épreuves"},{en:"Six Trials",fr:"Six épreuves"}],h:{en:"Without a break, and with no going back.",fr:"D’un seul souffle, sans retour en arrière."},c:{en:"Complete Trials.",fr:"Réussis des Épreuves."},q:[1,2,3,4,5,6],u:"trial"},
+ {id:"L-perfect",grp:"L",g:"perfect",tiers:[{en:"Right on Time",fr:"Pile à l’heure"},{en:"Split Second",fr:"À la seconde près"},{en:"Clockwork",fr:"Comme une horloge"},{en:"Time Stands Still",fr:"Ô temps, suspends ton vol"}],h:{en:"Stop the hit at the last second.",fr:"Arrête le coup au dernier souffle."},c:{en:"Stop hits at the perfect moment.",fr:"Arrête des coups au moment parfait."},q:[25,100,250,500],u:"perfects"},
+ {id:"L-crit",grp:"L",g:"crit",tiers:[{en:"Double Strike",fr:"Coup double"},{en:"Double Helping",fr:"Double ration"},{en:"Double or Nothing",fr:"Quitte ou double"}],h:{en:"A whole combo with perfect timing, and you strike back twice.",fr:"Toute une série parfaite, et la réponse frappe deux fois."},c:{en:"Stop every hit in a combo at the perfect moment.",fr:"Arrête tous les coups d’une série au moment parfait."},q:[1,10,50],u:"crits"},
+ {id:"L-cloak",grp:"L",g:"cloak",t:{en:"Can’t Touch This",fr:"Intouchable"},h:{en:"A whole Trial, and not a scratch on your cloak.",fr:"Toute une Épreuve, et la cape intacte."},c:{en:"Complete a Trial without being hit.",fr:"Réussis une Épreuve sans être touché."}},
+ {id:"L-lantern",grp:"L",g:"lantern",t:{en:"Keep Calm and Carry On",fr:"Garder son sang-froid"},h:{en:"A whole Trial, and the lantern never turned red.",fr:"Toute une Épreuve, et pas une fois la lanterne n’a rougi."},c:{en:"Complete a Trial without ever pressing too early.",fr:"Réussis une Épreuve sans un seul appui trop tôt."}},
+ {id:"L-relit",grp:"L",g:"relit",t:{en:"The Lantern Always Relights",fr:"La lanterne se rallume toujours"},h:{en:"It went out twenty times. And the twenty-first…",fr:"Vingt fois éteinte. Et la vingt et unième…"},c:{en:"Beat a boss that has defeated you at least 20 times.",fr:"Bats un boss qui t’a vaincu au moins 20 fois."}},
+ {id:"L-allbells",grp:"L",g:"allbells",t:{en:"Every Bell",fr:"Toutes les cloches"},h:{en:"All the bells ring together.",fr:"Le carillon entier sonne."},c:{en:"Light all the other bells.",fr:"Rallume toutes les autres cloches."}},
+ {id:"V-thread",grp:"V",g:"thread",t:{en:"Stayin’ Alive",fr:"Toujours vivant"},h:{en:"You had one hit point left. It was enough.",fr:"Il ne restait qu’une vie. Elle a suffi."},c:{en:"Win a phase with only one hit point left.",fr:"Gagne une phase avec une seule vie."}},
+ {id:"1-grown",grp:"V",g:"grown",t:{en:"Big Boy Now",fr:"Je suis un grand garçon"},h:{en:"The bridge, the Foundry, the Bell Tower. And no one holding your hand.",fr:"Le pont, la Fonderie, le Clocher. Et personne pour te tenir la main."},c:{en:"Win all three phases of Chapter I without visual cues.",fr:"Gagne les trois phases du Chapitre I sans l’aide visuelle."}},
+ {id:"V-series",grp:"V",g:"series",t:{en:"Don’t Stop Me Now",fr:"On ne m’arrête plus"},h:{en:"Fifty hits in a row. The lantern never moved.",fr:"Cinquante coups d’affilée. La lanterne n’a pas bougé."},c:{en:"Stop 50 hits in a row without being hit. Normal or higher.",fr:"Arrête 50 coups de suite sans être touché. Normal ou plus."}},
+ {id:"V-revenant",grp:"V",g:"revenant",t:{en:"The Revenant",fr:"Le Revenant"},h:{en:"You fell at the very top. You got back up and finished it.",fr:"Tombé tout en haut. Relevé jusqu’au bout."},c:{en:"Fall in Phase III of a Trial, then complete it on the next run.",fr:"Tombe en phase III d’une Épreuve, puis réussis-la à la suite."}},
+ {id:"V-vigil",grp:"V",g:"vigil",t:{en:"And Now My Watch Begins",fr:"Et maintenant, ma garde commence"},h:{en:"Sometimes a Watcher just watches.",fr:"Parfois, un Veilleur se contente de veiller."},c:{en:"Do not touch anything for three minutes, in front of the towers.",fr:"Ne touche à rien pendant trois minutes, face aux tours."}},
+ {id:"V-tale",grp:"V",g:"tale",t:{en:"Once Upon a Time",fr:"Il était une fois"},h:{en:"Some stories are worth hearing to the end.",fr:"Certaines histoires s’écoutent jusqu’au bout."},c:{en:"Watch every chapter’s intro and outro without skipping.",fr:"Regarde l’intro et l’outro de chaque chapitre sans les passer."}},
  {id:"V-cafe",grp:"V",g:"tasse",t:{en:"Coffee Break",fr:"Pause café"},h:{en:"The boss can wait.",fr:"Le boss attendra."},c:{en:"Leave a fight paused for one minute.",fr:"Laisse un combat en pause pendant une minute."}},
- {id:"V-tortue",grp:"V",g:"tortue",t:{en:"Slow and Steady",fr:"Rien ne sert de courir"},h:{en:"Rush the lantern, and it turns red.",fr:"La lanterne rougit quand on la presse."},c:{en:"Press too early 5 times in the same phase.",fr:"Appuie trop tôt 5 fois dans la même phase."}},
- {id:"V-cour",grp:"V",g:"cour",t:{en:"The Good Old Days",fr:"Souvenir de jeunesse"},h:{en:"A yard, a branch, one very small flame.",fr:"Une cour, une branche, une toute petite flamme."},c:{en:"Land one move in the training yard.",fr:"Réussis un geste dans la cour d’entraînement."}},
- {id:"V-chimes",grp:"V",g:"chimes",t:{en:"Night Chimes",fr:"Carillon de nuit"},h:{en:"Every spire has a voice. Listen to them all.",fr:"Chaque flèche a sa voix. Écoute-les toutes."},c:{en:"Ring all seven towers in a single visit to the hub.",fr:"Fais sonner les sept tours en une seule visite du hub."},s:1}
+ {id:"V-tortue",grp:"V",g:"tortue",t:{en:"Slow and Steady",fr:"Rien ne sert de courir"},h:{en:"If you rush the lantern, it turns red.",fr:"La lanterne rougit quand on la presse."},c:{en:"Press too early 5 times in the same phase.",fr:"Appuie trop tôt 5 fois dans la même phase."}},
+ {id:"V-cour",grp:"V",g:"cour",t:{en:"The Good Old Days",fr:"Souvenir de jeunesse"},h:{en:"A yard, a branch, and one tiny flame.",fr:"Une cour, une branche, une toute petite flamme."},c:{en:"Land one move in the training yard.",fr:"Réussis un geste dans la cour d’entraînement."}},
+ {id:"V-chimes",grp:"V",g:"chimes",t:{en:"Night Chimes",fr:"Carillon de nuit"},h:{en:"Every spire has a voice. Listen to them all.",fr:"Chaque flèche a sa voix. Écoute-les toutes."},c:{en:"Ring the bells of all seven towers in a single visit to the hub.",fr:"Fais sonner les sept tours en une seule visite du hub."},s:1}
 ];
 {
 const NT={in:.3,hold:3.6,out:.55,rise:10,delay:.4,wait:.5,swing:{dur:1.8,amp:.38,speed:10},snd:{rate:1.15,vol:.8},matter:'#2a3150',   // cloche en combat (s, px) ; wait : nouvel essai pendant une cinématique (s)
@@ -3108,12 +3135,16 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
     tOn=false;tEl.style.opacity=0;tCv.width=tCv.height=1;if(sp)sp.e.width=0;pump()};
   requestAnimationFrame(step)}
 const CHF={1:{end:'1-flame',hard:'1-horns',trial:'1-trialF'},2:{end:'2-tower',hard:'2-jelly',trial:'2-trialW'},3:{end:'3-antlers',hard:'3-roots',trial:'3-trialE'},
-  4:{end:'4-hiver',hard:'4-bateau',trial:'4-trialG'}};   // fin, fin en Difficile, Épreuve
+  4:{end:'4-hiver',hard:'4-bateau',trial:'4-trialG'},5:{end:'5-poussiere',hard:'5-cendres',trial:'5-trialC'},6:{end:'6-porte',hard:'6-esperance',trial:'6-trialO'}};   // fin, fin en Difficile, Épreuve
 const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible'],['1-wave','wave']],'1:3':[['1-bell'],['1-whip','whip']],
   '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[['2-beam','beam','lbeam']],
   '3:1':[['3-nine'],['3-vine','liane']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump'],['3-seed','semis']],
-  '4:1':[['4-freres']],'4:2':[['4-repos'],['4-piege','feinte']],'4:3':[['4-libere','souvenir']]};
-const RIRE={'1:ball':'1-boulet','2:fooled':'2-miroir','3:boule':'3-strike','4:souvenir':'4-oups'};
+  '4:1':[['4-freres']],'4:2':[['4-repos'],['4-piege','feinte']],'4:3':[['4-libere','souvenir']],
+  '5:1':[['5-vieux'],['5-baton','baton']],'5:2':[['5-goliath'],['5-marche','saut']],
+  '6:1':[['6-boomer']],'6:2':[['6-echec'],['6-silence','bouge']]};
+const RIRE={'1:ball':'1-boulet','2:fooled':'2-miroir','3:boule':'3-strike','4:souvenir':'4-oups','5:hold':'5-cendrillon','6:bouge':'6-soleil','6:mou':'6-mou'};
+const GESTES=['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'];
+const gestes=(id,s)=>{if(GESTES.includes(id)&&!s.got['6-kungfu']&&GESTES.every(g=>s.got[g]))LB.feats.unlock('6-kungfu')};
 const CNT={streak:50,relit:20,tot:5,cafe:60};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
 const RUN={help:false,ch:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,tot:0,fell3:false};
 const helpOn=()=>!!(LB.help&&LB.help.on());
@@ -3124,7 +3155,7 @@ function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
   if(RUN.dk==='hard'){F.unlock(C.hard);flag('hard'+c);F.unlock('L-glass',flags('hard'))}
   if(RUN.trial){F.unlock(C.trial);flag('trial'+c);F.unlock('L-trials',flags('trial'));
     if(!RUN.runHits)F.unlock('L-cloak');if(!RUN.denied)F.unlock('L-lantern');if(RUN.fell3)F.unlock('V-revenant');RUN.fell3=false}}
-const palier=(id,t)=>{const i=byId(id).q.indexOf(t);if(i>=0)LB.feats.unlock(id,i+1)};
+const palier=(id,t)=>{const n=byId(id).q.filter(q=>t>=q).length;if(n)LB.feats.unlock(id,n)};
 const rire=k=>{const id=RIRE[RUN.ch+':'+k];if(id)LB.feats.unlock(id)};
 let cafe=0;
 function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
@@ -3132,8 +3163,8 @@ function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 LB.feats={state(){return read()},
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
-    if(now<=was)return false;s.got[id]=now;save(s);
-    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);if(id!=='L-allbells')syncAll(true);return true},
+    if(now<=was){gestes(id,s);return false}s.got[id]=now;save(s);
+    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);gestes(id,s);if(id!=='L-allbells')syncAll(true);return true},
   add(k,n){const s=read();s.n[k]=(+s.n[k]||0)+(n==null?1:n);save(s);return s.n[k]},
   gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id);if(g==='still')return;
     palier('L-tally',LB.feats.add('tally',1));
@@ -3145,6 +3176,7 @@ LB.feats={state(){return read()},
   hit(kind){RUN.hits++;RUN.runHits++;RUN.streak=0;if(kind){RUN.kinds[kind]=(RUN.kinds[kind]||0)+1;rire(kind)}},
   spoil(kind){if(kind){RUN.kinds[kind]=(RUN.kinds[kind]||0)+1;rire(kind)}},
   hits(){return RUN.hits},
+  vu(id,v,fins){flag(id+':'+v);const n=read().n;if(fins.every(x=>n[id+':'+x]===1))LB.feats.unlock(id)},
   denied(){if(!RUN.ph)return;if(RUN.trial)RUN.denied++;if(++RUN.tot===CNT.tot)LB.feats.unlock('V-tortue')},   // appui refusé (lanterne rouge), appelé par LB.hero.press
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
@@ -3161,9 +3193,9 @@ LB.feats={state(){return read()},
   sync(){syncAll(false)},
   toast(id){Q.push(id);pump()},
   busy:null,
-  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(false)}return tours()},
+  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(true)}return tours()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
-  titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('To unlock','À débloquer'):say(titleOf(f,s))},
+  titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},
   compte(){const s=read(),L=LB.FEATS.filter(f=>ouvert(f)&&(f.id!=='V-chimes'||litOf(f,s)));return{got:L.filter(f=>litOf(f,s)).length,all:L.length}},
   sonne(on){sound(on?CLO:{rate:CLO.rate*CLO.off.rate,vol:CLO.vol*CLO.off.vol})}};
@@ -3923,27 +3955,27 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
 `};
 LB.CONSIGNE_T={tient:.25,avant:2.4,juste:.4,entre:.25};   
 LB.CONSIGNE=[
- {id:'block',pc:()=>LB._('*Click* or press *{t}* as the blow lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
-  tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup."),
-  pad:()=>LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup.")},
- {id:'hold',pc:()=>LB._('*Hold* the click or {t} until the blow is over.',"*Maintiens* le clic ou {t} jusqu'à la fin du coup."),
-  tel:()=>LB._('*Hold* your finger on the screen until the blow is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup."),
-  pad:()=>LB._("*Hold* A until the blow is over.","*Maintiens* A jusqu'à la fin du coup."),
-  pc2:()=>LB._('*Click* or press {t} to hold, then *press again* after the blow.','*Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup.'),
-  tel2:()=>LB._('*Tap* the screen to hold, then *tap again* after the blow.',"*Touche* l'écran pour tenir, puis *recommence* après le coup."),
-  pad2:()=>LB._('*Press* A to hold, then *press again* after the blow.','*Appuie* sur A pour tenir, puis *recommence* après le coup.')},
- {id:'release',pc:()=>LB._('*Hold* the click or {t}, then *let go* when it trembles.','*Maintiens* le clic ou {t}, puis *relâche* quand elle tremble.'),
-  tel:()=>LB._('*Hold* your finger on the screen, then *let go* when it trembles.',"*Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble."),
-  pad:()=>LB._("*Hold* A, then *let go* when it trembles.","*Maintiens* A, puis *relâche* quand elle tremble."),
-  pc2:()=>LB._('*Click* or press {t}, then *press again* when it trembles.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
-  tel2:()=>LB._('*Tap* the screen, then *tap again* when it trembles.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
-  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')},
+ {id:'block',pc:()=>LB._('*Click* or press *{t}* just as the hit lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
+  tel:()=>LB._('*Tap* the screen just as the hit lands.',"*Touche* l'écran au moment du coup."),
+  pad:()=>LB._("Press *A* just as the hit lands.","Appuie sur *A* au moment du coup.")},
+ {id:'hold',pc:()=>LB._('*Hold* the mouse button or {t} until the attack is over.',"*Maintiens* le clic ou {t} jusqu'à la fin du coup."),
+  tel:()=>LB._('*Hold* your finger on the screen until the attack is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup."),
+  pad:()=>LB._("*Hold* A until the attack is over.","*Maintiens* A jusqu'à la fin du coup."),
+  pc2:()=>LB._('*Click* or press {t} to hold, then *press again* after the attack.','*Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup.'),
+  tel2:()=>LB._('*Tap* the screen to hold, then *tap again* after the attack.',"*Touche* l'écran pour tenir, puis *recommence* après le coup."),
+  pad2:()=>LB._('*Press* A to hold, then *press again* after the attack.','*Appuie* sur A pour tenir, puis *recommence* après le coup.')},
+ {id:'release',pc:()=>LB._('*Hold* the mouse button or {t}, then *let go* when it shakes.','*Maintiens* le clic ou {t}, puis *relâche* quand elle tremble.'),
+  tel:()=>LB._('*Hold* your finger on the screen, then *let go* when it shakes.',"*Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble."),
+  pad:()=>LB._("*Hold* A, then *let go* when it shakes.","*Maintiens* A, puis *relâche* quand elle tremble."),
+  pc2:()=>LB._('*Click* or press {t}, then *press again* when it shakes.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
+  tel2:()=>LB._('*Tap* the screen, then *tap again* when it shakes.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
+  pad2:()=>LB._('*Press* A, then *press again* when it shakes.','*Appuie* sur A, puis *recommence* quand elle tremble.')},
  {id:'pierce',pc:()=>LB._("*Click* or press *{t}* when it opens.","*Clique* ou appuie sur *{t}* quand il s'ouvre."),
   tel:()=>LB._("*Tap* the screen when it opens.","*Touche* l'écran quand il s'ouvre."),
   pad:()=>LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")},
- {id:'hammer',pc:()=>LB._("*Click* or press *{t}*, fast, again and again.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
-  tel:()=>LB._("*Tap* the screen, fast, again and again.","*Touche* l'écran, vite et plusieurs fois."),
-  pad:()=>LB._("Press *A*, fast, again and again.","Appuie sur *A*, vite et plusieurs fois.")}];
+ {id:'hammer',pc:()=>LB._("*Click* or press *{t}* quickly, over and over.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
+  tel:()=>LB._("*Tap* the screen quickly, over and over.","*Touche* l'écran, vite et plusieurs fois."),
+  pad:()=>LB._("Press *A* quickly, over and over.","Appuie sur *A*, vite et plusieurs fois.")}];
 LB.consigneMot=(C,m)=>(LB.access.get('deux')&&C[m+'2']||C[m])();
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `
 .lbcons{position:absolute;left:50%;top:87%;transform:translateX(-50%);box-sizing:border-box;margin:0;width:max-content;max-width:94%;padding:4px 14px 5px;font:700 15px/1.2 var(--font-display);letter-spacing:.02em;color:var(--fg);pointer-events:none;isolation:isolate;animation:consIn ${LB.CONSIGNE_T.entre}s ease-out}
@@ -4160,6 +4192,8 @@ const PG={
  2:{num:'II',n:{en:'Chapter II · Silent Bells',fr:'Chapitre II · Silent Bells'},lis:'#b5f5dc',C:['#1b2b2f','#2a4442','#3c645a','#56846e','#8aa97f','#c6c78a','#efe8b6','#fffbe8']},
  3:{num:'III',n:{en:'Chapter III · Hollow Roots',fr:'Chapitre III · Hollow Roots'},lis:'#e0f2ae',C:['#26281a','#404327','#5e6133','#827f41','#ab9f55','#d1c373','#f0e6a8','#fffbe2']},
  4:{num:'IV',n:{en:'Chapter IV · Frostbound',fr:'Chapitre IV · Frostbound'},lis:'#e4f6ff',C:['#1f2c49','#34496f','#527099','#7899c0','#a5c5e0','#cfe5f4','#eef8fd','#ffffff']},
+ 5:{num:'V',n:{en:'Chapter V · Ashen Vigil',fr:'Chapitre V · Ashen Vigil'},lis:'#eef1f3',C:['#25262b','#3b3c43','#585960','#7c7d83','#a5a5a8','#cbcac9','#ecebe8','#ffffff']},
+ 6:{num:'VI',n:{en:'Chapter VI · The Breach',fr:'Chapitre VI · The Breach'},lis:'#e2cbff',C:['#1d1430','#33234f','#4e3874','#70549c','#9a7cc4','#c4abe2','#e9dcf8','#ffffff']},
  L:{n:{en:'The long road',fr:'Longue haleine'},lis:'#ffe08a',C:BRZ},
  V:{n:{en:'Vigils',fr:'Veillées'},lis:'#ffe08a',C:BRZ}};
 const flocon=(c,x,y,r)=>{for(let i=0;i<6;i++){const a=i*TAU/6+TAU/12,X=Math.cos(a),Y=Math.sin(a);c.moveTo(x,y);c.lineTo(x+X*r,y+Y*r);const m=.6*r,q=.32*r;for(const s of[-1,1]){const b=a+s*.75;c.moveTo(x+X*m,y+Y*m);c.lineTo(x+X*m+Math.cos(b)*q,y+Y*m+Math.sin(b)*q)}}};
@@ -4246,7 +4280,34 @@ function glyph(c,g){c.beginPath();
    case'dents':c.moveTo(-11,28);c.quadraticCurveTo(0,20,11,28);for(let i=0;i<5;i++){const x=-9+i*4.5;c.moveTo(x-2,27.4-1.6*Math.cos(x*.12)-1);c.lineTo(x,33.6);c.lineTo(x+2,27.4-1.6*Math.cos(x*.12)-1)}c.moveTo(-11,41);c.quadraticCurveTo(0,49,11,41);for(let i=0;i<4;i++){const x=-6.8+i*4.5;c.moveTo(x-2,43.6);c.lineTo(x,37);c.lineTo(x+2,43.6)};break;
    case'aileron':c.moveTo(-6,39);c.quadraticCurveTo(-2,25,8,22);c.quadraticCurveTo(4,31,7,39);for(const y of[40,44.6]){c.moveTo(-11,y);c.quadraticCurveTo(-7.4,y-3,-3.7,y);c.quadraticCurveTo(0,y+3,3.7,y);c.quadraticCurveTo(7.4,y-3,11,y)};break;
    case'tasse':c.moveTo(-8,31);c.lineTo(6,31);c.quadraticCurveTo(6,43,-1,43);c.quadraticCurveTo(-8,43,-8,31);c.moveTo(6,33);c.quadraticCurveTo(11.6,32.6,10.6,36.6);c.quadraticCurveTo(9.4,39.6,4.8,38.8);c.moveTo(-10,46);c.lineTo(8,46);for(const x of[-4,1]){c.moveTo(x,28);c.quadraticCurveTo(x-2.4,25.6,x,23.6);c.quadraticCurveTo(x+2,22,x,20)};break;
-   case'tortue':c.moveTo(-9,40);c.quadraticCurveTo(-8,27,0,27);c.quadraticCurveTo(7,27,7.6,40);c.closePath();c.moveTo(7.4,38);c.quadraticCurveTo(9,31,11.6,33);c.quadraticCurveTo(13,35.6,10,37.6);c.moveTo(-6,40);c.lineTo(-6.6,44);c.moveTo(4,40);c.lineTo(4.6,44);c.moveTo(-3.6,40);c.lineTo(-2,33);c.lineTo(2,33);c.lineTo(3.6,40);c.moveTo(-2,33);c.lineTo(-4.6,29.6);c.moveTo(2,33);c.lineTo(4.4,29.6);break}
+   case'tortue':c.moveTo(-9,40);c.quadraticCurveTo(-8,27,0,27);c.quadraticCurveTo(7,27,7.6,40);c.closePath();c.moveTo(7.4,38);c.quadraticCurveTo(9,31,11.6,33);c.quadraticCurveTo(13,35.6,10,37.6);c.moveTo(-6,40);c.lineTo(-6.6,44);c.moveTo(4,40);c.lineTo(4.6,44);c.moveTo(-3.6,40);c.lineTo(-2,33);c.lineTo(2,33);c.lineTo(3.6,40);c.moveTo(-2,33);c.lineTo(-4.6,29.6);c.moveTo(2,33);c.lineTo(4.4,29.6);break;
+   case'percer':c.arc(1,34,10,-2.55,2.55);c.moveTo(-13,34);c.lineTo(3.4,34);c.moveTo(-.8,29.8);c.lineTo(3.6,34);c.lineTo(-.8,38.2);break;
+   case'marteler':c.save();c.translate(-1,29);c.rotate(-.5);c.rect(-7,-4,12,7.4);c.moveTo(5,-2.6);c.lineTo(8,-1);c.lineTo(8,1);c.lineTo(5,2);c.moveTo(-.6,-4);c.lineTo(-.6,-6);c.moveTo(-.6,3.4);c.lineTo(-.6,17);c.restore();c.moveTo(-10.6,38);c.lineTo(-4.4,38);c.moveTo(-7.5,38);c.lineTo(-7.5,46);break;
+   case'ceinture':c.moveTo(-12,28.6);c.quadraticCurveTo(-6,31,-3,30.6);c.moveTo(-12,34);c.quadraticCurveTo(-6,36,-3,35);c.moveTo(12,28.6);c.quadraticCurveTo(6,31,3,30.6);c.moveTo(12,34);c.quadraticCurveTo(6,36,3,35);c.moveTo(-3,29.4);c.lineTo(3,29.4);c.lineTo(3.4,36);c.lineTo(-3.4,36);c.closePath();c.moveTo(-3,36);c.lineTo(-9,45);c.lineTo(-4.6,47);c.lineTo(0,37.4);c.lineTo(4.6,47);c.lineTo(9,45);c.lineTo(3,36);break;
+   case'toit':c.moveTo(-9,40);c.lineTo(0,29);c.lineTo(9,40);c.moveTo(4.4,34.4);c.lineTo(4.4,29);c.lineTo(7.2,29);c.lineTo(7.2,37.6);c.moveTo(-12,42);c.quadraticCurveTo(-7,38.6,-2,41.6);c.quadraticCurveTo(4,45,12,40.6);c.moveTo(-8,46);c.quadraticCurveTo(0,44,8,46);for(const [x,y] of[[-9,25],[-3,22.4],[2,26],[10,23.6],[-10,32]]){c.moveTo(x+.5,y);c.arc(x,y,.5,0,TAU)}break;
+   case'crosse':c.moveTo(-6,47);c.lineTo(-3.4,29);c.bezierCurveTo(-2.6,20,8,19.6,8,27);c.moveTo(8,27);c.lineTo(8,30);c.moveTo(4.6,30.4);c.lineTo(11.4,30.4);c.lineTo(10.4,39.4);c.lineTo(5.6,39.4);c.closePath();c.moveTo(8,33);c.lineTo(8,36.6);break;
+   case'carotte':c.moveTo(-8.6,45);c.quadraticCurveTo(-5,34,1.4,29.4);c.quadraticCurveTo(7,29.6,6.2,35.4);c.quadraticCurveTo(1,41,-8.6,45);c.moveTo(3.8,31.8);c.quadraticCurveTo(3.6,25,6,22.4);c.moveTo(4.6,31);c.quadraticCurveTo(9,27.6,12,27.8);c.moveTo(-2.4,35.4);c.lineTo(.4,37.4);c.moveTo(-10.6,24);c.lineTo(11,45.6);break;
+   case'main':c.moveTo(-12,45);c.quadraticCurveTo(-8,42,-5.4,42);c.moveTo(12,45);c.quadraticCurveTo(8,42,6,42);c.moveTo(-5.4,43);c.lineTo(-5.8,37.6);c.quadraticCurveTo(-11.6,34,-9.4,31);c.quadraticCurveTo(-7.6,30.4,-5,33.6);c.lineTo(-5.4,25);c.quadraticCurveTo(-3.8,22.6,-2.2,25);c.lineTo(-2,31.6);c.lineTo(-1.6,22.6);c.quadraticCurveTo(0,20.2,1.6,22.6);c.lineTo(1.6,31.6);c.lineTo(2.4,24);c.quadraticCurveTo(4.2,22,5.4,24.4);c.lineTo(5,32.6);c.lineTo(6.4,28);c.quadraticCurveTo(8.2,26.8,9,29);c.quadraticCurveTo(8.4,37,6,43);break;
+   case'marches':c.moveTo(-12,46);c.lineTo(-12,40);c.lineTo(-6,40);c.lineTo(-6,34);c.lineTo(0,34);c.lineTo(0,28);c.lineTo(6,28);c.lineTo(6,22);c.lineTo(12,22);c.lineTo(12,46);c.closePath();c.moveTo(0,34);c.lineTo(3,37.4);c.lineTo(.6,40.6);c.lineTo(3.4,46);c.moveTo(3,37.4);c.lineTo(7,36);break;
+   case'goliath':{const f=(x,b,s)=>{c.moveTo(x+2.6*s,b-18.4*s);c.arc(x,b-18.4*s,2.6*s,0,TAU);c.moveTo(x-4.6*s,b);c.lineTo(x-3.8*s,b-13.6*s);c.lineTo(x+3.8*s,b-13.6*s);c.lineTo(x+4.6*s,b);c.closePath()};f(4,45,1.16);f(-8.4,45,.46);c.moveTo(-12,45);c.lineTo(12,45);break}
+   case'croises':c.moveTo(-9,46);c.lineTo(5,26);c.bezierCurveTo(8,20,13,24,9.6,28.4);c.moveTo(9,46);c.lineTo(-6.4,24);c.moveTo(-10,26.6);c.lineTo(-3,21.4);c.moveTo(-12,24.2);c.lineTo(-5,19.4);c.moveTo(-10,26.6);c.lineTo(-12,24.2);c.moveTo(-3,21.4);c.lineTo(-5,19.4);break;
+   case'anneaux':c.moveTo(3,34);c.arc(-4,34,7,0,TAU);c.moveTo(11,34);c.arc(4,34,7,0,TAU);break;
+   case'phenix':c.moveTo(0,40);c.quadraticCurveTo(-4,34,-1.6,29);c.quadraticCurveTo(-.6,25,2,24.6);c.lineTo(4.4,26.4);c.lineTo(2,27.4);c.quadraticCurveTo(3.6,34,0,40);for(const k of[-1,1]){c.moveTo(k*2,31);c.quadraticCurveTo(k*8,29,k*11.6,21.4);c.quadraticCurveTo(k*12.4,29,k*8.6,32);c.moveTo(k*8.6,32);c.quadraticCurveTo(k*7,36,k*2,37)}c.moveTo(-11,46);c.quadraticCurveTo(-5,41,0,43);c.quadraticCurveTo(5,41,11,46);break;
+   case'trialC':ring(11);c.moveTo(-9.6,39.4);c.lineTo(9.6,39.4);c.moveTo(-6.6,39.4);c.quadraticCurveTo(-2.6,38,0,31.6);c.quadraticCurveTo(2.6,38,6.6,39.4);for(const y of[25.4,28.2]){c.moveTo(.4,y);c.arc(0,y,.4,0,TAU)}break;
+   case'pancarte':c.moveTo(-8,32);c.lineTo(0,23);c.lineTo(8,32);c.moveTo(.9,22.4);c.arc(0,22.4,.9,0,TAU);c.rect(-11,32,22,12);c.moveTo(-3,35);c.lineTo(3,41);c.moveTo(3,35);c.lineTo(-3,41);break;
+   case'pantoufle':c.moveTo(-11,28);c.quadraticCurveTo(-9.4,25,-6.6,26);c.quadraticCurveTo(-2,38,5,37.4);c.quadraticCurveTo(12,38.6,12,42.6);c.lineTo(2,42.6);c.quadraticCurveTo(-4,41,-7.6,35);c.lineTo(-8.4,43);c.lineTo(-10.6,43);c.lineTo(-11,28);c.moveTo(6,29);c.lineTo(6,33);c.moveTo(4,31);c.lineTo(8,31);break;
+   case'porte':c.moveTo(-9.6,45);c.lineTo(-9.6,32);c.quadraticCurveTo(-9.6,23,0,22);c.quadraticCurveTo(9.6,23,9.6,32);c.lineTo(9.6,45);c.moveTo(-12,45);c.lineTo(12,45);c.moveTo(0,22);c.lineTo(0,45);for(const k of[-1,1]){c.moveTo(k*9.6,30);c.lineTo(k*4.6,30);c.moveTo(k*9.6,41);c.lineTo(k*4.6,41);c.moveTo(k*3.4+1.5,36);c.arc(k*3.4,36,1.5,0,TAU)}break;
+   case'ok':c.moveTo(-9,24);c.lineTo(9,24);c.quadraticCurveTo(12,24,12,27);c.lineTo(12,37);c.quadraticCurveTo(12,40,9,40);c.lineTo(-1.6,40);c.lineTo(-6.6,45.4);c.lineTo(-6.4,40);c.lineTo(-9,40);c.quadraticCurveTo(-12,40,-12,37);c.lineTo(-12,27);c.quadraticCurveTo(-12,24,-9,24);c.moveTo(-1.4,32);c.ellipse(-4.6,32,3.2,4,0,0,TAU);c.moveTo(2.4,28);c.lineTo(2.4,36);c.moveTo(7,28);c.lineTo(2.6,32.4);c.lineTo(7.2,36);break;
+   case'cintre':c.moveTo(-2.4,25);c.bezierCurveTo(-2.4,20,4,21,3,25.4);c.quadraticCurveTo(0,27.4,0,31);c.lineTo(-11,39.4);c.quadraticCurveTo(-12.6,42,-9.6,42);c.lineTo(9.6,42);c.quadraticCurveTo(12.6,42,11,39.4);c.lineTo(0,31);break;
+   case'echec':c.save();c.translate(0,36);c.rotate(1.08);c.translate(0,-35);c.moveTo(-5.4,47);c.lineTo(5.4,47);c.lineTo(4.4,43.6);c.lineTo(-4.4,43.6);c.closePath();c.moveTo(-3,43.6);c.quadraticCurveTo(-1.6,38,-2.4,33);c.moveTo(3,43.6);c.quadraticCurveTo(1.6,38,2.4,33);c.moveTo(-3.4,33);c.lineTo(3.4,33);c.moveTo(-2.6,33);c.lineTo(-4.4,27);c.quadraticCurveTo(0,24.4,4.4,27);c.lineTo(2.6,33);c.moveTo(0,25.4);c.lineTo(0,20.4);c.moveTo(-2,22.4);c.lineTo(2,22.4);c.restore();c.moveTo(-12,46);c.lineTo(12,46);break;
+   case'chut':ring(10.6);for(const x of[-3.8,3.8]){c.moveTo(x+.8,31);c.arc(x,31,.8,0,TAU)}c.moveTo(-5.4,38.4);c.lineTo(5.4,38.4);for(const x of[-3.6,0,3.6]){c.moveTo(x,36.4);c.lineTo(x,40.4)}break;
+   case'dragon':c.moveTo(4.4,28);c.quadraticCurveTo(-1,25.4,-4,29);c.lineTo(-9.6,30.4);c.quadraticCurveTo(-12.4,31.6,-11.6,34.6);c.lineTo(-8.4,34.4);c.lineTo(-7.4,36.6);c.lineTo(-5.8,34.4);c.lineTo(-1,35.4);c.lineTo(-8.6,39.4);c.quadraticCurveTo(-4,42.6,1.4,40.4);c.quadraticCurveTo(3.4,43,2.4,46.6);c.moveTo(4.4,28);c.quadraticCurveTo(11.6,33,11.4,46.6);c.moveTo(1.4,26.8);c.quadraticCurveTo(4,22.4,10,21.4);c.quadraticCurveTo(8,24.6,6.4,29.4);c.moveTo(9.2,33.6);c.lineTo(12.8,32.6);c.lineTo(10.8,37.6);c.moveTo(-1.4,30.8);c.lineTo(1,30.4);break;
+   case'fantome':c.moveTo(-8,45);c.lineTo(-8,31);c.quadraticCurveTo(-7.6,22,0,22);c.quadraticCurveTo(7.6,22,8,31);c.lineTo(8,45);c.lineTo(4,41.6);c.lineTo(0,45);c.lineTo(-4,41.6);c.closePath();for(const x of[-3,3]){c.moveTo(x+.9,30);c.ellipse(x,30,.9,1.5,0,0,TAU)}c.moveTo(1.6,36);c.ellipse(0,36,1.6,2,0,0,TAU);break;
+   case'enfer':c.moveTo(-10,45);c.lineTo(-10,31);c.quadraticCurveTo(-9,22,0,21.4);c.quadraticCurveTo(9,22,10,31);c.lineTo(10,45);c.moveTo(-12,45);c.lineTo(12,45);c.moveTo(-6.4,45);c.quadraticCurveTo(-7.4,39,-4.4,34.6);c.quadraticCurveTo(-3.8,37.6,-2.4,38.4);c.quadraticCurveTo(-2.4,32,.6,27.6);c.quadraticCurveTo(1.2,33,2.8,37.6);c.quadraticCurveTo(4.2,36.6,4.4,34);c.quadraticCurveTo(7.6,39,6.4,45);break;
+   case'trialO':ring(11);c.moveTo(2.4,27.4);c.arc(0,34,7,-1.22,1.22,true);c.quadraticCurveTo(-4.6,34,2.4,27.4);break;
+   case'choix':c.moveTo(0,21);c.lineTo(0,47);c.moveTo(-3.6,47);c.lineTo(3.6,47);c.moveTo(-1,23.6);c.lineTo(8,23.6);c.lineTo(11.6,26.8);c.lineTo(8,30);c.lineTo(-1,30);c.closePath();c.moveTo(1,33);c.lineTo(-8,33);c.lineTo(-11.6,36.2);c.lineTo(-8,39.4);c.lineTo(1,39.4);c.closePath();break;
+   case'soleil':c.moveTo(6,34);c.arc(0,34,6,0,TAU);for(let i=0;i<8;i++){const a=i*TAU/8;c.moveTo(Math.cos(a)*8.8,34+Math.sin(a)*8.8);c.lineTo(Math.cos(a)*12,34+Math.sin(a)*12)}c.moveTo(-3.8,34);c.quadraticCurveTo(0,30.4,3.8,34);c.quadraticCurveTo(0,37.6,-3.8,34);c.moveTo(.6,34);c.arc(0,34,.6,0,TAU);break;
+   case'fanee':c.moveTo(-8,38);c.lineTo(3,38);c.lineTo(1.6,46);c.lineTo(-6.6,46);c.closePath();c.moveTo(-2.5,38);c.bezierCurveTo(-3.4,26,0,21.6,4.4,22.6);c.quadraticCurveTo(7.6,23.6,7.8,27.4);c.moveTo(9.6,30);c.arc(7.8,30,1.8,0,TAU);for(const [a,b] of[[-4,31],[-2.4,36],[1.6,37],[4.4,33.6]]){c.moveTo(7.8+a*.42,30+(b-30)*.42);c.lineTo(7.8+a,b)}c.moveTo(-2.9,32);c.quadraticCurveTo(-8,29.6,-9.6,33.6);c.quadraticCurveTo(-6,35,-2.9,32);break;}
 }
 const PR=[[12,15],[15,21.5],[20,26],[30,29.5],[44,32.5],[58,35.5],[70,39],[82,45],[92,53],[99,60],[103,63]],lar=y=>{for(let i=1;i<PR.length;i++)if(y<=PR[i][0]){const a=PR[i-1],b=PR[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return 63};
 const ST=[[-1,-.9,2],[-.9,-.74,1],[-.74,-.5,0],[-.5,-.22,1],[-.22,.06,2],[.06,.3,3],[.3,.5,4],[.5,.62,5],[.62,.74,6],[.74,.86,4],[.86,.95,3],[.95,1,7]];
@@ -4350,7 +4411,7 @@ const CHAPTER={n:1,id:'ch1',
   trial:{name:()=>_('Trial by Fire','Épreuve du feu')},
   lieux:n=>(n===1?CARD1:LORE[n]).eye.split(' · ')[1],   
   player:()=>_('The Watcher','Le Veilleur'),boss:()=>_('Ember Colossus','Colosse de braise'),
-  help:{offer:()=>_(` Visual cues can help you find the right moment to block.`,` Des repères visuels peuvent t'aider à choisir le bon moment pour bloquer.`)},
+  help:{offer:()=>_(` Visual cues can help you time your blocks.`,` Des repères visuels peuvent t'aider à choisir le bon moment pour bloquer.`)},
   trialOpen:()=>trialOpen(),endSeen:()=>endSeen(),best:n=>parseFloat(LB.store.get(LB.key('best-'+n),'0'))||0,fmt:t=>fmtT(t)
 };
 const RUN={on:false,max:4,cur:4,n:1,t:0,pt:[0,0,0],st:{},name:'tn'};
@@ -4393,8 +4454,8 @@ LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));
 const el={hpP:$('hpP'),hpB:$('hpB'),ov:$('ov'),eye:$('ovEye'),title:$('ovTitle'),stats:$('ovStats'),table:$('ovTable'),desc:$('ovDesc'),go:$('go'),go2:$('go2'),ward:$('ward'),live:$('live')};
 let paused=true,pendingLore=false;
 const LORE={
-  2:{get eye(){return _('Phase II · The Foundry','Phase II · La Fonderie')},get title(){return _('Into the Foundry.','Dans la Fonderie.')},get desc(){return _(`The forge shaft plunges endlessly down. Chains too large for a man's hand hang from the walls, rusted by centuries.`,`Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles.`)}},
-  3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _('Atop the Bell Tower, snow falls on the embers. Somewhere, an echo of the past awakens.',"Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille.")}}
+  2:{get eye(){return _('Phase II · The Foundry','Phase II · La Fonderie')},get title(){return _('Into the Foundry.','Dans la Fonderie.')},get desc(){return _(`The forge shaft seems to have no bottom. From its walls hang chains too big for a man's hand, covered in centuries of rust.`,`Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles.`)}},
+  3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _('At the top of the Bell Tower, snow falls on the embers. Somewhere, an echo from the past wakes.',"Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille.")}}
 };
 function showLore(n){
   const L=LORE[n];
@@ -4575,7 +4636,7 @@ function press(){
   if(LB.hero.press(G.pl,'block'))sBlockUp()
 }
 function deathCard(o){
-  if(RUN.on){o.go=_('Start over from Phase I','Reprendre à la phase I');o.desc+=_(' In the trial, one death sends you back to the very beginning, at full health.'," Dans l'épreuve, une mort te renvoie au tout début, en pleine forme.");return o}
+  if(RUN.on){o.go=_('Start over from Phase I','Reprendre à la phase I');o.desc+=_(' In the Trial, one death sends you back to the very start, at full health.'," Dans l'épreuve, une mort te renvoie au tout début, en pleine forme.");return o}
   if(LB.help.defeat()){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
   return o;
 }
@@ -4583,9 +4644,9 @@ function prepare(n,ms){if(n<2)LB.prep.arrete();else LB.prep.lance('p'+n,[()=>COL
 function showEnd(){
   const win=G.mode==='won';
   const o={onGo:start,onMenu:toMenu,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),
-  title:win?_('The Colossus','Le Colosse'):_('Crushed on the stone.','Écrasé sur la pierre.'),
+  title:win?_('The Colossus','Le Colosse'):_('Crushed against the stone.','Écrasé sur la pierre.'),
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
-  desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the breach into the foundry beneath the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will open with its upcoming attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing holds the Colossus back now: the road to the valleys lies open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
+  desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the hole into the foundry hidden under the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will start with his next attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing stands in the Colossus's way now: the road to the valleys is open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
   go:win?(G.p2?_('Continue','Continuer'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
   LB.card.show(win?o:deathCard(o));if(win&&G.p2)prepare(2);   
 }
@@ -4757,7 +4818,7 @@ function startOrb(){
   b.s='orb';b.t=0;p.s='cast';p.t=0;LB.feats.unlock('k-riposte');
   
   snd('orbe');
-  say(_('Combo blocked. The Watcher hurls an orb of light.','Combo bloqué. Le Veilleur lance une orbe de lumière.'));
+  say(_('Combo blocked. The Watcher throws an orb of light.','Combo bloqué. Le Veilleur lance une orbe de lumière.'));
 }
 function orbHit(){
   const b=G.boss;repart(G,'ok',0,'marteau');
@@ -4765,7 +4826,7 @@ function orbHit(){
   burst(ORB_T[0],ORB_T[1],36,['#ffffff','#fff2b8','#fff0b0','#ffc15a']);
   sRock();sOrbHit();cry1(true);
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=T.hOrbe;say(_('Orb of light, dead center.','Orbe de lumière en plein cœur.'))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hOrbe;say(_('The orb of light hits dead center.','Orbe de lumière en plein cœur.'))}
 }
 function dblTell(){snd('chaine-arme',.7,{rate:1.1,layer:true,when:LB.audio.now()+.12})}   
 function resolveFlame(){
@@ -4793,7 +4854,7 @@ function legHit(){
   sRock();cry1(false);
   for(let i=0;i<26;i++){const L=rand(.4,.9);G.sparks.push({x:ORB_T[0]+rand(-14,14),y:ORB_T[1],vx:rand(-120,60),vy:-rand(160,420),g:-40,life:L,max:L,col:['#ffc15a','#ff7a2b','#fff2b8'][i%3],sz:rand(4,9)})}
   if(G.bhp<=0){b.s='dead';b.t=0;G.mode='won';G.endIn=1.4;say(_('Phase I cleared.','Phase I terminée.'))}
-  else{b.s='hurt';b.t=0;b.hurtT=T.hEstoc;say(_(`The lantern rises, three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
+  else{b.s='hurt';b.t=0;b.hurtT=T.hEstoc;say(_(`The lantern rises, and three comets strike the Colossus's chest.`,`La lanterne se lève, trois comètes frappent le torse du Colosse.`))}
 }
 function furySeq(lvl){
   if(lvl===6&&DIFF.fury2)return DIFF.fury2.split('');
@@ -4804,7 +4865,7 @@ function startFury(lvl){
   G.fy={lvl,i:0,miss:0,seq,ok:seq.map(()=>false),rocks:0};
   b.s='fy_roar';b.t=0;b.fury=lvl;
   furyRoar();MARQUES.rage(G,lvl,MARQUES_T.pont);
-  say(_('The Colossus flies into a fury.','Le Colosse entre en fureur.'));
+  say(_('The Colossus flies into a rage.','Le Colosse entre en fureur.'));
 }
 function hurtPlayer(){
   const p=G.pl;
@@ -4876,7 +4937,7 @@ function ripHit(){
   const D=RIP_T[G.rip.k];G.rep=Math.max(G.rep,G.time+D.pose-D.choc);PLAIES.ouvre(G,0);G.pl.s='ready';G.pl.t=0;G.hitstop=.12;
   sOrbHit();cry1(true);
   b.s='hurt';b.t=0;b.hurtT=T.hRage;b.fury=0;
-  say(_('Riposte landed.','Riposte réussie.'));
+  say(_('Counterattack landed.','Riposte réussie.'));
 }
 function bossStep(dt){
   const b=G.boss;b.t+=dt;
@@ -7125,7 +7186,7 @@ const FP_SON=[
   [FP.frappe,()=>snd('pont-brise')],
   [FP.glisse,()=>snd('chute-bloc',1,{rate:.8})],
   [FP.prise,()=>snd('frappe',.9,{rate:.8})],
-  [FP.lache,()=>{snd('chute-bloc',.7);say(_(`The Colossus dives through the breach into the Foundry. The Watcher leaps after him.`,`Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite.`))}],
+  [FP.lache,()=>{snd('chute-bloc',.7);say(_(`The Colossus dives through the hole into the Foundry. The Watcher jumps in after him.`,`Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite.`))}],
   [FP.saut,()=>whoosh(.5,.08,true)],
   [FP.fond,()=>snd('feu-jet',.9,{rate:.75})]];
 const PLONGE=(()=>{const {ez,cl,sin}=DEF,T=FP,D=DECK,V1=312,V2=404,N0=-10,F0=13;   
@@ -7372,7 +7433,7 @@ function setPhaseUI(n){
   LB.hud.track(n,{trial:RUN.on});   
   LB.hud.set({head:n===1?_('Phase I of III · On the bridge','Phase I sur III · Sur le pont'):n===2?_('Phase II of III · The Foundry','Phase II sur III · La Fonderie'):_('Phase III of III · The Bell Tower','Phase III sur III · Le Clocher'),
     player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
-  cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
+  cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus at the top of the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
 function combat2(){Q.mode='play';Q.boss.wait=T.calme;Q.wo=1;Q.speed=320}
 function finEntree2(){LB.scene.fin();combat2();if(!RUN.on)showLore(2)}
@@ -7423,7 +7484,7 @@ function qRage(dur,after){
   b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
-  say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
+  say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will use his three attacks in a row.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus flies into a rage. Each attack will end with a swing of his flaming tail.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
@@ -7436,7 +7497,7 @@ function qLaunch(kind){
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+Q_T.fin,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
+  say(d.name+(nt>1?_(', then a tail sweep.',', balayage de queue à suivre.'):nt?_(', then a tail strike.',', coup de queue à suivre.'):'.'));
 }
 function qRoar(label,n){
   const b=Q.boss;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
@@ -7446,7 +7507,7 @@ function qRoar(label,n){
   for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(Q_T.fall[0],Q_T.fall[1])}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
   b.s='atk';b.t=0;
-  say(n>=2?_('The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down!','Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent !'):_('The Colossus roars: the bridge debris rains down!','Le Colosse rugit : les débris du pont pleuvent d\'en haut !'));
+  say(n>=2?_('The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down!','Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent !'):_('The Colossus roars: pieces of the bridge rain down!','Le Colosse rugit : les débris du pont pleuvent d\'en haut !'));
 }
 function qResolve(h){
   const p=Q.pl,a=Q.atk;
@@ -7497,22 +7558,22 @@ function qCounter(k,sort){
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
   Q.cn={k,t:0,hit:false,rg,sort};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
-  if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   
+  if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Counterattack!','Esquive parfaite. Riposte !'));   
 }
 function qFinal(){
   RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
-  say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
+  say(_('Combo dodged. The Watcher focuses.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
   Q.bhp=Math.max(0,Q.bhp-pfDmg(1,Q.bhp,LB.rageHp(DIFF.bd,2)));Q.recoil=1;sRock();
-  if(Q.cn&&Q.cn.rg){blesse(Q,Q.cn.rg>1?'t':'b');if(k==='beam')sOrbHit();say(_('Riposte landed.','Riposte réussie.'));return}
+  if(Q.cn&&Q.cn.rg){blesse(Q,Q.cn.rg>1?'t':'b');if(k==='beam')sOrbHit();say(_('Counterattack landed.','Riposte réussie.'));return}
   Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;
   const tg=qBeamTarget({k,dmg:true}); 
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
   if(k==='beam')sOrbHit();
   qFlameBurst(tg[0],tg[1],k==='beam'?1.3:1);
   if(k==='beam'){Q.exps.push({x:tg[0],y:tg[1],t:0,s:.8});qRing(tg[0],tg[1]);qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffd966'])}
-  say(_('Riposte landed.','Riposte réussie.'));
+  say(_('Counterattack landed.','Riposte réussie.'));
 }
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
@@ -7551,7 +7612,7 @@ function qEnd(){
   const o={onGo:start,onMenu:toMenu,eye:win?_('Phase II cleared','Phase II terminée'):_('Defeat · Phase II','Défaite · Phase II'),
   title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
-  desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
+  desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher falls at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
   go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));if(win)prepare(3);   
 }
@@ -8419,7 +8480,7 @@ const RATK={
   greatsword:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4},{k:'gs',at:2.05}],cn:'plant',get name(){return _('War hammer','Marteau de guerre')}},
   avalanche:{hits:[{k:'ice',at:.9},{k:'ice',at:1.2},{k:'ice',at:1.5},{k:'ice',at:1.8},{k:'ice',at:2.1}],cn:'bat',get name(){return _('Ember hail','Grêle de braise')}},
   charge:{hits:[{k:'ram',at:1.0},{k:'stomp',at:1.75},{k:'geyser',at:2.5}],cn:'bell',get name(){return _('Charge, stomp and geyser','Charge, piétinement et geyser')}},
-  whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('The Chained Ball','La boule enchaînée')}},
+  whip:{hits:[{k:'whip',at:.75}],cn:'plant',get name(){return _('Ball and Chain','La boule enchaînée')}},
   sword2:{hits:[{k:'gs',at:.75},{k:'gs',at:1.4}],cn:'plant',get name(){return _("Hammer combo","Combo de marteau")}},
   breath:{get hits(){return[{k:'breath',at:DIFF.easy?R_T.breath.easy:DIFF.hard?R_T.breath.hard:R_T.breath.normal}]},hq:true,cn:'bat',get name(){return _('Flame breath','Souffle de flamme')}},
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
@@ -8564,7 +8625,7 @@ function rResolve(h){
     rMelt(px);
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
     LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:undefined});p.lasso=h.k==='whip';
-    if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down atop the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
+    if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down at the top of the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }
 }
@@ -8574,7 +8635,7 @@ function rAtkEnd(){
   if(a.miss===0){
     if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   
     const k=a.ult?contreRage(a.lv):RATK[a.kind].cn;R.cn={sort:a.ult?null:a.kind,k,t:0,hit:false,lv:a.lv||0};if(RIP_T[k])RIP.lance(R,k);b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
-    snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Riposte!','Blocage parfait. Riposte !'));   
+    snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Counterattack!','Blocage parfait. Riposte !'));   
   }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at,a.ult?null:a.kind);b.s='fail';b.t=0}
 }
 function startFinale(){
@@ -8592,7 +8653,7 @@ function rDamage(k,c){
     R.recoil=1;corneCede();
     if(k==='cloche'){R.u1=true;R.bhp=0;R.rip=null;startFinale();return}
     R.hitstop=.12;R.rep=Math.max(R.rep,R.time+RIP_T[k].pose-RIP_T[k].choc);ragePayee(c);
-    say(_('Riposte landed.','Riposte réussie.'));return;
+    say(_('Counterattack landed.','Riposte réussie.'));return;
   }
   if(k==='bolt'){   
     const tg=cn3Point(R.healed&&R.hornAt==null?'corne':'tete',[R.bx-20,DECK-230]);   
@@ -8605,12 +8666,12 @@ function rDamage(k,c){
       if(!R.healed){ 
         R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
         qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
-        R.boss.s='heal';R.boss.t=0;R.atk=null;RACCORD.prend(.12);say(_("Final death cry: the Colossus recovers all his health.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
+        R.boss.s='heal';R.boss.t=0;R.atk=null;RACCORD.prend(.12);say(_("With a dying cry, the Colossus gets all his health back.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
     }
     ragePayee(c);
-    say(_('The bell calls down the lightning on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
+    say(_('The bell calls lightning down on the Colossus.','La cloche appelle la foudre sur le Colosse.'));
     return;
   }
   R.bhp=Math.max(0,R.bhp-pfDmg(1,R.bhp,LB.rageHp(DIFF.bd,3)));R.recoil=1;R.shake=reduce?0:13;R.hitstop=.11;R.flash=.4;sHit();
@@ -8623,7 +8684,7 @@ function rDamage(k,c){
   if(R.bhp<=0){
     R.boss.s='dead';R.boss.t=0;R.mode='won';R.endIn=3.2;R.cn=null;
     say(_('The Colossus collapses. Victory.','Le Colosse s\'effondre. Victoire.'));
-  }else say(_('Riposte landed.','Riposte réussie.'));
+  }else say(_('Counterattack landed.','Riposte réussie.'));
 }
 function cn3Point(n,def){const k=typeof COL3!=='undefined'&&COL3.k;return k&&k[n]?k[n].slice():def}
 function rCnStep(dt){
@@ -8672,9 +8733,9 @@ function rEnd(){
   const sp=R.mode==='space',win=R.mode==='won'||sp;
   if(sp&&!R.apercu){LB.store.set(LB.key('end'),'1');LB.menu.update()}   
   const o={onGo:start,onMenu:sp?null:toMenu,clear:sp,eye:sp?_('End of Chapter I · Next: Silent Bells','Fin du chapitre I · À suivre : Silent Bells'):win?_('Victory · Phase III','Victoire · Phase III'):_('Defeat · Phase III','Défaite · Phase III'),
-  title:sp?_(`The fire has gone out.`,`Le feu s'est éteint.`):win?_(`The Colossus collapses.`,`Le Colosse s'effondre.`):_('Struck down atop the tower.','Terrassé au sommet du Clocher.'),
+  title:sp?_(`The fire has gone out.`,`Le feu s'est éteint.`):win?_(`The Colossus collapses.`,`Le Colosse s'effondre.`):_('Struck down at the top of the tower.','Terrassé au sommet du Clocher.'),
   stats:_('Blocks ','Blocages ')+R.blocks+_(' · Perfects ',' · Parfaits ')+(R.pfs||0)+_(' · Hits taken ',' · Coups subis ')+R.taken+trStr(3),
-  desc:sp?_(`The Colossus is frozen in black stone, facing the bell. In his open hand lies a chain ring engraved with an erased name. In the beacon's light, the Watcher gazes at him for a long while.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. Atop the Bell Tower, the Colossus rules alone, and his fire will never die again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
+  desc:sp?_(`The Colossus has turned to black stone, facing the bell. In his open hand lies a link of chain, carved with a name that has been erased. In the light of the beacon, the Watcher looks at him for a long time.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. At the top of the Bell Tower, the Colossus rules alone, and his fire will never go out again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
   go:sp?_('Back to menu','Retour au menu'):win?_('Replay from Phase I','Rejouer depuis la phase I'):_('Retry Phase III','Réessayer la phase III')};
   if(R.apres!=null){o.desc='';o.bas=true}   
   if(sp&&RUN.on){o.eye=_('Trial by Fire · Complete','Épreuve du feu · Terminée');o.stats='';o.table=runTable()}
@@ -8989,13 +9050,18 @@ const BEL3=(()=>{
       oiseaux(c,K.birds,t,'rgba(28,20,54,.85)')}
     K.clouds.forEach(([y,w,v,a,k],i)=>{const h=w*.32,sp=XW+w*1.3,x=XL+sp-((i*sp*.5+sp*.2+t*v)%sp)-w*1.15;c.globalAlpha=a;c.drawImage(L.nu[k],x,y-h*.6,w,h)});c.globalAlpha=1}
   function mer(c,t){K.mer.forEach(([y,w,v,a],i)=>{const sp=XW+w*2;for(let j=0;j<2;j++){const x=XL+(((i*.31+j*.5)*sp+t*v)%sp+sp)%sp-w;c.globalAlpha=a;c.drawImage(L.mer,x-w/2,y-15,w,30)}});c.globalAlpha=1}
+  const CLO=(()=>{const haut=x=>{const u=Math.min(7,Math.abs(x));let k=0;while(k<1&&10.8*k-3.8*k*k<u)k+=.02;return -8+4*k+13*k*k},X=[-7,-4.7,-2.4,0,2.5,5.1,7],P=[];
+    for(let i=0;i<6;i++){const a=X[i],b=X[i+1]+(i<5?.25:0),Q=[];for(let j=0;j<=4;j++){const x=a+(b-a)*j/4;Q.push([x,haut(x)])}P.push(Q.concat([[b,9],[a,9]]))}
+    for(const s of [-1,1]){const Q=[];for(let i=0;i<=8;i++){const g=s*Math.PI*i/8;Q.push([Math.sin(g)*2.2+(i%8?0:.1),12-Math.cos(g)*2.2])}P.push(Q)}return{p:P}})(),
+    FIL={w:1,pas:3,ton:l=>{const k=Math.max(0,Math.min(1,.56+l));return'rgb('+[[112,232],[86,206],[62,132]].map(([a,b])=>Math.round(a+(b-a)*k))+')'}};
   function vieBeff(c,t){const a=R&&R.bellAt!=null?R.time-R.bellAt:99,amp=R?(R.bellA||.3):0;
     {const Q=K.rope,sw=Math.sin(t*Q.f)*Q.amp+(a<20?28*amp*Math.exp(-a*.9)*Math.sin(a*5.2-.6):0);for(const [d,w,col] of [[0,3,'#1a1224'],[.8,1,'rgba(240,222,240,.5)']]){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(Q.x+d,104);c.quadraticCurveTo(Q.x+d+sw*.3,104+Q.len*.5,Q.x+d+sw,104+Q.len*.95);c.stroke()}}
     [[261,0],[505,1.7]].forEach(([x,ph])=>{const F=K.banner,w=30,y0=146,h=x>500&&DEGATS.vu()>1?62:104,N=4,o=(u,v)=>x+w*u+Math.sin(t*F.f+ph+v*2.2+u*.8)*F.amp*v*1.3;
       for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,l=.5+.5*Math.sin(t*F.f*.8+ph+i*1.9),e=u=>h-26+26*(1-Math.abs(u-.5)*2<0?0:Math.abs(u-.5)*2)+Math.sin(t*F.f*1.4+ph+u*3)*2;
         poly(c,[[o(u0,0),y0],[o(u1,0),y0],[o(u1,.5),y0+h*.5],[o(u1,1),y0+e(u1)],[o(u0,1),y0+e(u0)],[o(u0,.5),y0+h*.5]],i%2?'#35327a':'#282560');if(l>.4)poly(c,[[o(u1,0)-2.4,y0],[o(u1,0),y0],[o(u1,.5),y0+h*.5],[o(u1,1),y0+e(u1)],[o(u1,1)-3,y0+e(u1)-3],[o(u1,.5)-3,y0+h*.5]],'rgba(214,204,250,'+.32*l+')')}
       c.strokeStyle='#b8a06a';c.lineWidth=1.4;for(const u of [.09,.91]){c.beginPath();c.moveTo(o(u,0),y0+2);c.quadraticCurveTo(o(u,.5),y0+h*.5,o(u,.92),y0+h*.86);c.stroke()}
-      const ex=o(.5,.42),ey=y0+44;c.fillStyle='#c4aa70';c.beginPath();c.moveTo(ex-7,ey+9);c.quadraticCurveTo(ex-5.4,ey-6,ex,ey-8);c.quadraticCurveTo(ex+5.4,ey-6,ex+7,ey+9);c.closePath();c.fill();c.beginPath();c.arc(ex,ey+12,2.2,0,TAU);c.fill();rect(c,x-3,y0-3,w+6,4.4,'#1a1224');rect(c,x-3,y0-3,w+6,1.2,'rgba(240,226,250,.6)')});
+      LB.tisse(c,CLO,(a,b)=>{const u=.5+a/w,j=u*N|0,z=u*N-j,B=44+b,v=B/h,e=q=>h-26+26*Math.abs(q-.5)*2+Math.sin(t*F.f*1.4+ph+q*3)*2,k=v<.5?v*2:(B-h*.5)/(e(u)-h*.5),x0=o(u,v<.5?0:.5),x1=o(u,v<.5?.5:1),[d,r]=LB.tisse.pli(z);
+        return[x0+(x1-x0)*k,y0+B+r*.35,(j%2?.1:-.14)+d*.5+(z>.66?.42*(.5+.5*Math.sin(t*F.f*.8+ph+j*1.9)):0)]},FIL);rect(c,x-3,y0-3,w+6,4.4,'#1a1224');rect(c,x-3,y0-3,w+6,1.2,'rgba(240,226,250,.6)')});
     if(!reduce&&a<1.4&&amp>.2&&DEGATS.vu()<2){const r=rnd(7+((R.bellAt*10)|0));c.fillStyle='#e6e8fd';for(let i=0;i<14;i++){const x=286+r()*224,d=r()*.3,k=a-d;if(k<0)continue;const y=110+26*k+330*k*k;if(y>380)continue;c.beginPath();c.ellipse(x-18*k,y,1.4+r()*2.2,1+r()*1.6,k*4,0,TAU);c.fill()}}}
   function corbeau(c,o,t,a,i){const C=K.crow;let x=o.x,y=o.y,fl=0,dir=-1;
     if(!reduce){if(a<C.out){const k=a/C.out,e=k*k;x=o.x-(o.x+60)*e;y=o.y-(150+i*40)*Math.sin(k*1.5)-30*e;fl=1}else if(a<C.away)return;else if(a<C.away+C.back){const k=(a-C.away)/C.back,e=1-(1-k)*(1-k);x=-50+(o.x+50)*e;y=o.y-(120+i*30)*(1-e)-26*Math.sin(k*Math.PI);fl=1;dir=1}}
@@ -10594,7 +10660,7 @@ function resetRetryLabel(){abandonT=0;clearTimeout(abandonTm);try{$('retryBtn').
 function abandonRun(){
   if(abandonT){resetRetryLabel();restartRun();return}
   abandonT=1;$('retryBtn').textContent=_('Give up?','Abandonner ?');
-  say(_('Press Retry again to give up the run and start over from Phase I.','Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I.'));
+  say(_('Press Retry again to give up this run and start over from Phase I.','Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I.'));
   abandonTm=setTimeout(resetRetryLabel,3000);
 }
 function retryPhase(){
@@ -11178,8 +11244,8 @@ const CINE=(()=>{
   LB.cine.mount();
   const SC=[
     {d:6,en:'For a thousand winters, the mountain has burned beneath its stone.',fr:'Depuis mille hivers, la montagne brûle sous sa pierre.'},
-    {d:7,en:'In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry forgotten by all, even by those who keep watch.',fr:"Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent."},
-    {d:7,en:'On the bridge, a lone silhouette: the Watcher, a member of an order sworn to protect the Bound Spires. His lantern lives with him.',fr:"Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui."},
+    {d:7,en:'In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry that everyone has forgotten, even those who keep watch.',fr:"Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent."},
+    {d:7,en:'On the bridge stands a lone figure: the Watcher, from an order that protects the Bound Spires. His lantern lives and dies with him.',fr:"Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui."},
     {d:9.5,en:'Tonight, a chain gives way beneath the mountain. The Ember Colossus climbs toward the light.',fr:"Cette nuit, une chaîne cède sous la montagne. Le Colosse de braise remonte vers la lumière."},
     {d:7.5,en:'If the Watcher falls, the fire will reach the villages.',fr:'Si le Veilleur tombe, le feu atteindra les villages.'}
   ];
@@ -11207,10 +11273,10 @@ return{cam,dessine}})();
 const OUTRO=(()=>{
   const {TAU,rnd,B,lg,rect,poly,oiseaux}=DK,{tr,ligne,mur,pic,coussin,plaque,lune}=KT,{cumulus,banc,vign,fleche}=LB.da,{ez,lp,mk,glow,cam}=LB.da,{XA,XB}=CK,XW=XB-XA,CL=BEL3.pieces;
   const SC=[
-    {d:9.5,en:"The great bell has fallen silent. Atop the Bell Tower, the Ember Colossus is now only a statue of black stone, kneeling before the bell. Lit by the Watcher, the beacon now keeps watch over him.",fr:"La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui."},
-    {d:6.5,en:"In the valleys, the villages are still asleep. They will never know what was at stake that night, above their roofs.",fr:"Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits."},
+    {d:9.5,en:"The great bell has gone silent. At the top of the Bell Tower, the Ember Colossus is now just a statue of black stone, kneeling before the bell. The Watcher has lit the beacon, and it keeps watch over him.",fr:"La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui."},
+    {d:6.5,en:"In the valleys, the villages are still asleep. They will never know what happened above their roofs that night.",fr:"Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits."},
     {d:9.5,en:"One by one, the Bound Spires answered the call. From peak to peak, their bells carried the news across the mountains, and beneath every tower, the stone trembled.",fr:"Une à une, les Flèches liées ont répondu à l'appel. De sommet en sommet, leurs cloches ont porté la nouvelle à travers les montagnes, et sous chaque tour, la pierre a tremblé."},
-    {d:8,en:"Every bell answered. Every one but one. Far out at sea, the Drowned Lighthouse stayed silent, as if the depths had imposed silence on it.",fr:"Toutes les cloches ont répondu. Toutes, sauf une. Au large, le Phare Noyé est resté muet, comme si les profondeurs lui avaient imposé le silence."},
+    {d:8,en:"Every bell answered. All but one. Far out at sea, the Drowned Lighthouse stayed silent, as if the depths had silenced it.",fr:"Toutes les cloches ont répondu. Toutes, sauf une. Au large, le Phare Noyé est resté muet, comme si les profondeurs lui avaient imposé le silence."},
     {d:6,en:"At dawn, lantern in hand, the Watcher set out for the coast.",fr:"À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte."},
     {d:7,col:LB.CH_COL[2],en:"Chapter II · Silent Bells. To be continued.",fr:"Chapitre II · Silent Bells. À suivre."}
   ];

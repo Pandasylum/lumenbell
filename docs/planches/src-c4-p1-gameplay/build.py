@@ -6,7 +6,7 @@ import sys,pathlib
 R=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell')
 H=pathlib.Path(__file__).parent;S=H.parent/'src-c4-p1'
 rd=lambda p:(R/p).read_text(encoding='utf-8')
-shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js'])
+shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js'])
 m=(S/'main.js').read_text(encoding='utf-8')
 a=m.index('/* ---------- scènes ---------- */');b=m.index('/* porte des archives et son mécanisme');c=m.index('/* ---------- lecture ---------- */')
 base=(m[:a]+m[b:c]).replace('const END=','let END=')
