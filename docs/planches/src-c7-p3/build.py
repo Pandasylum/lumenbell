@@ -32,7 +32,20 @@ def fils(s):  # sa main du haut suit le jeu (mx, my), un doigt peut tirer seul (
     s=un(s,"lp(640,128+b*3+10*son,s.corps)]","lp(640,128+b*3+10*son,s.corps)+(s.ny||0)]");s=un(s,"W=[lp(X0+190,968-14*faim+vib,s.corps),","W=[lp(X0+190,968-14*faim+vib,s.corps)+(s.nx||0),")
     s=un(s,"let hx=W[0]+16,hy=W[1]-26;","let hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);") if "let hx=W[0]+16,hy=W[1]-26;" in s else un(s,"hx=W[0]+16,hy=W[1]-26;","hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);")
     s=un(s,"[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,y])","[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,lp(y,-y*.95,s.fl||0)])");s=un(s,"mainU(c,W,[hx,hy],ti,","s._d=ti;mainU(c,W,[hx,hy],ti,")
-    return un(s,"const doigts=(s)=>{","const doigts=s=>doigts_(s).map((d,i)=>[d[0]+(s.mx||0)+(s.ouv||0)*(i-2)*17,d[1]+(s.my||0)-(s.dj?s.dj[i]||0:0)-(s.ouv||0)*(14+7*Math.abs(i-2))]),doigts_=(s)=>{")
+    # sa main qui tient les fils : la grande main (US_.marionnette), vue de côté, chaque doigt courbé jusqu'à son fil
+    s=un(s,"s._m=[W,P];bras2(c,S,W,166,176,1,Q.hautG,Q.avG,150,150);mainU(","s._m=[W,P];if(s.mainM)s.mainM(c,s,S,(W,a,b)=>bras2(c,S,W,a,b,1,Q.hautG,Q.avG,150,150));else{bras2(c,S,W,166,176,1,Q.hautG,Q.avG,150,150);mainU(")
+    s=un(s,"min:1.5*Math.min(1,(1-s.mar)*4),plis:[1,1,1,-1,-1]})}","min:1.5*Math.min(1,(1-s.mar)*4),plis:[1,1,1,-1,-1]})}}")
+    # il vit : son souffle gonfle le torse, tout le buste suit sa main (ox, oy, oa), la tête après (tx, ty, ta), l'œil vise (vx, vy), les tentacules traînent (lag)
+    s=un(s,"dy=(1-corps)*550+b*3+","dy=(1-corps)*550+b*5.5+(s.oy||0)+");s=un(s,"const O=[X0+px*.5+vb-roi*14,","const O=[X0+px*.5+vb-roi*14+(s.ox||0),")
+    s=un(s,"+Math.sin(t*.55)*5,ty=","+Math.sin(t*.55)*9+(s.tx||0),ty=");s=un(s,"+faim*14*(1-2*roi)+b2*4;","+faim*14*(1-2*roi)+b2*7+(s.ty||0);");s=un(s,"ta:.05*Math.sin(t*.55-.5)","ta:(s.ta||0)+.07*Math.sin(t*.55-.5)")
+    s=un(s,"c.rotate(.012*b-.02*faim+.05*son);pose(c,Q.torse,0,0,0,1+.008*b2,1);","c.rotate(.012*b-.02*faim+.05*son+(s.oa||0));c.save();c.scale(1+.028*b2,1+.012*b2);pose(c,Q.torse,0,0,0,1,1);c.restore();")
+    assert s.count("-L.ta*.7,l,")==2;s=s.replace("-L.ta*.7,l,","-L.ta*.7-(s.lag||0)*(.6+.09*i),l,")
+    s=un(s,"eclipse(c,-10,-16,ou,-.7+.5*Math.sin(t*.5),.55+.3*Math.sin(t*.37),","eclipse(c,-10,-16,ou*(s.oeil||1),s.vx==null?-.7+.5*Math.sin(t*.5):s.vx,s.vy==null?.55+.3*Math.sin(t*.37):s.vy,")
+    return un(s,"const doigts=(s)=>{","const doigts=s=>s._tips||doigts_(s).map((d,i)=>[d[0]+(s.mx||0)+(s.ouv||0)*(i-2)*17,d[1]+(s.my||0)-(s.dj?s.dj[i]||0:0)-(s.ouv||0)*(14+7*Math.abs(i-2))]),doigts_=(s)=>{")
+def tir():  # l'arc de lumière des contres du Cerf (C3), repris par appel : l'arc, la corde, la flèche ; ses éclats de bois restent là-bas
+    s=rd(Q+'src-contres-rages/contres7.js');a=s.index("const AR=new Path2D('M0 -4C16");b=s.index('return R_};',a)+len('return R_};');z=s.index('const tir=(x,L0)=>',b);k=s[a:b]
+    k=un(k,"LA.forEach((h,i)=>{const d=u-h,q=d/(TI[i]-h)","if(!E.vol)LA.forEach((h,i)=>{const d=u-h,q=d/(TI[i]-h)");k=un(k,'return R_};','R_.IM=IM;R_.dep=h=>ESP.main(E,h);return R_};')
+    return "\nconst TIR=(()=>{const {TAU,cl,sm,eo,w,lp,HZ,sec,charge}=LB.grands,PI=Math.PI,ESP=LB.esprit,CFK={},plie=()=>null;"+k+s[z:s.index('\n',z)]+"return{arc,tir,fleche}})();\n"
 def script(p):
     js=B['js'];G=B['C']['geants']
     js=un(js,"LB.lang.cur='fr';","LB.lang.cur='fr';",) if 0 else js
@@ -52,7 +65,8 @@ def script(p):
     js=un(js,"return{masse,grains:grainsM","return{GAM,masse,grains:grainsM")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
-    js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S);if(hal)")
+    js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S,F);if(hal)")
+    js=un(js,"F.sec=chocs.map(([h,k])=>[h,4*k])}","F.sec=chocs.map(([h,k])=>[h,4*k])}for(const q of S)if(q.s.H)(F.H=F.H||[]).push({t:q.t0+q.s.H[0],d:q.s.H[1],f:q.s.H[2]});")
     # marteler dans une suite : le duel de LB.marteler, ses appuis selon la difficulté, et le raté « arrêté »
     js=un(js,"for(const b of s.gestes()){const q={...b,t:b.t+t0};","for(const b of s.gestes(m.d)){const q={...b,t:b.t+t0};if(b.k==='mart'){q.tc=b.tc.map(x=>x+t0);q.t1=b.t1+t0;q.duel=t=>US_.duelV(q,t)}")
     js=un(js,"const Q=beats.slice(-s.gestes().length),b=Q.find(q=>q.k==='tenir'),r=s.rate;","const Q=beats.slice(-s.gestes(m.d).length),b=Q.find(q=>q.k==='tenir')||Q.find(q=>q.k==='mart'),r=s.rate;")
@@ -62,16 +76,23 @@ def script(p):
     js=un(js,"F={av,ar,beats,chocs,deja:o.deja?1:0,","F={av,ar,beats,chocs,ct:CT,opt:o,suite:S,m,deja:o.deja?1:0,")
     js=un(js,"F.H=[{t:d.tc,d:CT.taps?1.6:CT.dur,","F.H=[{t:d.tc,d:!CT.H?0:CT.taps?1.6:CT.dur,")
     js=un(js,"if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){","if(b.k==='mart'&&b.duel){if(t>b.t-.3&&t<b.t1+.3){const q={o:{},dx:0};LB.marteler.pose(q,t,b,b.duel(t),w(t,b.t-.3,b.t-.1)*(1-w(t,b.t1,b.t1+.3)));opt('hold',q.o);dx+=q.dx}}else if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){")
+    # au combat, l'étoffe tombe droit derrière lui, puis se couche ; hissé, il emporte sa cape avec son poids (sus) au lieu de glisser d'un bloc
+    js=un(js,"x0=hx[0]+lp(6,36,bas),dx=(X[k]-x0)/lp(21,56,bas),dz=(X[k+2]-hx[2])/lp(17,30,bas)","x0=hx[0]+(F.lourd?lp(6,23,bas):lp(6,36,bas)),dx=(X[k]-x0)/(F.lourd?lp(21,43,bas):lp(21,56,bas)),dz=(X[k+2]-hx[2])/lp(17,30,bas)")
+    js=un(js,"lp(-32,8+40*bas,sm(v/.4))","lp(-32,8+(F.lourd?22:40)*bas,sm(v/.4))")
+    js=un(js,"function pied(L,t){let","function pied(L,t){const R=pied_(L,t);if(L.sus){const s=L.sus(t);R.x+=s[0];R.h+=s[1];R.th-=.55*cl(s[1]/22)}return R}\nfunction pied_(L,t){let")
+    js=un(js," return MA.monter({L:[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])],"," const LL=[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])];if(F.sus)LL.forEach((L,i)=>L.sus=t=>F.sus(t,i));return MA.monter({L:LL,")
+    js=un(js,"if(hal){F.hal=1;F.grand=EA.combat(F,fin)","if(hal){F.hal=1;if(o.sus)F.sus=o.sus(F);F.grand=EA.combat(F,fin)")
+    js=un(js,"fer:L(...e.fer),","poi:L(...e.h),fer:L(...e.fer),epl:V(-22,-70),epp:V(35,-50),")
     js=un(js,"const lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()},mil=","let lueur=(c,x,y,r,rgb,a)=>{if(a<=.01)return;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,r,rgb,a);c.restore()};const mil=")
     # un coup d'ombre éclaire moins : il ne délave pas l'Umbryn
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
     return js
 if __name__=='__main__':
     p=int(sys.argv[1]);out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c7-umbryn-partie%d.html'%p)
-    js=script(p);bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('partie%d.js'%p)
+    js=script(p);bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('esprit.js')+own('partie%d.js'%p)
     bruits=json.dumps({n:b64(R/'shared/sounds'/(n+'.mp3')) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)'",bl))) if (R/'shared/sounds'/(n+'.mp3')).exists()})
     mus=H/('musique-%d.mp3'%p)
     page=(P2/'page.html').read_text(encoding='utf-8')
