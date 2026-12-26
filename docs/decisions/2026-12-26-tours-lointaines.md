@@ -15,5 +15,11 @@ Effets en mouvement, vus par Kevin et la Direction le même jour :
 - cendre et poussière en voiles, `LB.voiles` (`22-da-kit.js`), communes aux C5 et C6 : plus d'écailles à croissants, combats du C5 compris ;
 - neige du toit : la nappe du bord se casse en pans, tombe, se défait en poudre, et le tas grossit (`NAP`, `charge`, `81-cine-intro.js`) ;
 - manteaux de toit sans vagues étagées, puits avec treuil et seau, une grange et une petite maison à la place des deux maisons identiques.
+- relecture en mouvement, onze défauts repris : la vague (`CD.vague`), la coulée sur le dôme (`bandeC`) et la chute de Cendre-Argent (`avalanche`) sont une poudre continue, sans strates ni bord net ; forme et temps des sorts inchangés, et la dernière poussière retombe au lieu de disparaître ;
+- flocons de cendre : `LB.vol.eclat`, quatre formes déchirées et des tailles inégales, partout à la place du losange ;
+- pas dans la neige : creux, ombre et bourrelet, comblés sur leur propre forme (`LB.vol.plaine5`, `combler`) ;
+- coup porté (`shared/js/27-contre.js`, `coup`) : sa poussière est peinte et prend les tons de `LB.impact.T.mat`, plus de ronds violets à plat ; le C5 donne son fer ;
+- sillon dans la dalle (`CD.sillon`) : une fente à deux parois et des éclats inégaux ;
+- fin du C6 : la brume reste derrière le bord du plateau, `D6.bokeh` commun aux films et aux scènes.
 
 Avant / après : `docs/planches/tours-lointaines/avant-apres.jpg`. Neige, cendre, C4 et C6 : `neige-cendre-nuages.jpg`, même dossier.

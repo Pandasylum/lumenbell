@@ -14,3 +14,4 @@
 - 26 déc. 2026, débris : `CAIL5.r` (31) dit la pierre des débris, posé par `arriere()` de chaque décor ; fente dans un mur par `D5.felure(c, points, demi-largeur, graine)`.
 - 26 déc. 2026 : tours lointaines reprises (docs/decisions/2026-12-26-tours-lointaines.md).
 - 26 déc. 2026 : cendre qui vole = `LB.voiles` (commun, `traine:1`) ; `R5`, `tour5`, `cretes`, `nues`, `plaine5` sont dans `LB.vol`. Attention : `K4.R.pierre` (bleu du givre) n'est pas `K5.R.pierre`.
+- 26 déc. 2026 : poudre en mouvement = `bandeC` (18-jeu.js) et `CD.nuage` ; flocon de cendre = `LB.vol.eclat`, jamais un losange ; poussière d'un coup = `LB.impact.T.mat` (tons du chapitre) ; avant-plan au ras du sol = `D5.bande(f, k, y0)`, qui ne cuit que le bas du décor.

@@ -64,7 +64,7 @@ function breche(c,t,o){o=o||{};if(V.M)V.f=[BX,BY];D6.breche(c,t,{...o,/* clos : 
 const flou=(w,h,ox,oy,b,f)=>LB.cacheLayer(w,h,c=>{const k=c.getTransform().a;c.filter='blur('+b*k+'px)';c.translate(ox,oy);f(c)},{jet:true,k:1});
 const devant=(c,D,L,x,y,s,mir,a)=>plan(c,D,c=>{c.translate(x,y);if(a)c.rotate(a);c.scale(mir?-s:s,s);const b=Q[L];c.drawImage(b,-b._o[0],-b._o[1],b._w,b._h)});
 const mk=(n,w,h,ox,oy,b,f)=>{const L=flou(w,h,ox,oy,b,f);L._o=[ox,oy];L._w=w;L._h=h;Q[n]=L};
-const bokeh=(c,t,n,a,rgb,seed)=>ecran(c,c=>{for(let i=0;i<n;i++){const z=H2(i,seed),x=((H2(i,seed+1)*1500+t*(14+40*z))%1500)-270,y=((H2(i,seed+2)*760-t*(10+26*z))%760+760)%760-110,r=5+17*z*z;c.fillStyle='rgba('+rgb+','+a*(.1+.13*H2(i,seed+3))*(.7+.3*Math.sin(t*1.7+i))+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}});
+const bokeh=(c,...a)=>ecran(c,c=>D6.bokeh(c,...a));
 const ombre=(c,om,re,f)=>contreJour(c,om,re==null?om:re,f);
 const recul=(t,L)=>{let x=0;for(const [a,k,d] of L){const u=S01(t,a,d||.45);x-=k*(1-Math.pow(1-u,3))}return x};
 const souffle=(c,x,d,k,seed,dv)=>onde(c,x,GY+5,d,k,seed,dv);

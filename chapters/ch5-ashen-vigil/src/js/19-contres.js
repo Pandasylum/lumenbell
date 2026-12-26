@@ -4,6 +4,7 @@
 /* piste d'un geste de l'esprit (esprit.js, chargé après) */const ESP5=f=>{let g=null;return u=>(g||(g=ESP.piste5(f())))(u)};
 const FT={bras:{monte:[.06,.4],lache:.7},chaine:{sol:[.05,.24],monte:[.2,.56]},cendre:{plonge:[.04,.3],court:[.26,.86],tient:.55,meurt:[.55,1.7]}};
 const AMB5=['#6a2f14','#c0661f','#f3a945','#ffe8b0'],C5F={};
+/* ce qui vole sous un coup porté : son fer, sous la cendre */LB.impact.T.mat=['#85848a','#302f36','#e8973a'];
 const KC5=(()=>{const fx=LB.fx,S=(v,a,b)=>cl((v-a)/(b-a)),so=k=>1-Math.pow(1-cl(k),3);
 /* la pièce s'éteint, derrière les corps seulement */
 const voile=(c,k,col)=>{if(k<=.005)return;c.fillStyle='rgba('+(col||'6,7,14')+','+k+')';c.fillRect(-190,-60,1340,680)};
