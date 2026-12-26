@@ -30,8 +30,11 @@ function dessine(g,P,t){const B=BOSS.ch6,N=B.NR,vi=P.vi*Math.sin(t*92);g.transla
  if(P.ch>.02&&L){const v=P.ch;g.save();g.globalCompositeOperation='screen';for(let i=0;i<8;i++){const s=i/8;if(s>v)break;const q=bz(L,s);J6.lueur(g,q[0],q[1]+8,50-16*s,.75);const z=S(q);det.push([z[0],z[1]+8,34-8*s,rv,.85*Math.min(1,(v-s)*6),.35])}J6.lueur(g,G.gueule[0]+24,G.gueule[1],80*v,.8*v);g.restore();det.push([gu[0]+26,gu[1],44,rv,sm(w(v,.7,1)),.5])}
  if(P.ouv>.02)det.push([fo[0],fo[1],52,rv,Math.min(1,P.ouv*2)*(1-.55*P.ete),.5*(1-P.ete)]);
  /* sa queue seule : la même que sur son dos, plus longue parce qu'on n'en voit que le fouet */
- let bout=null;if(P.qu>.02){const T=[690+P.qx,452+P.qy],R0=[T[0]+250,-330],A=[[R0[0],R0[1]],[R0[0]+60+P.qc*60,R0[1]+230],[T[0]+150+P.qc*90,T[1]-190],T];B.NO.echine(g,A,17,46,5,{v:.3,cr:-1});bout=S(T)}
- return{det,pointe:gu,coeur:[G.oeil[0]-650,G.oeil[1]-440],foyer:fo,tete:oe,gueule:[gu[0]+20,gu[1]],bout,dos:[.1,.25,.4,.55,.7].map(u=>S(L?bz(L,u):G.dos)).concat([[60,-230],[110,-250],[160,-240],[210,-225],[260,-200]].map(q=>S(G.W(...q))))}}
+ let bout=null;if(P.qu>.02){const T=[690+P.qx,452+P.qy],R0=[T[0]+330,-330],A=[R0,[R0[0]+40+P.qc*80,R0[1]+260],[T[0]+190+P.qc*110,T[1]-120],T];B.NO.echine(g,A,17,46,5,{v:.3,cr:-1});bout=S(T)}
+ return{det,pointe:gu,coeur:[G.oeil[0]-650,G.oeil[1]-440],foyer:fo,tete:oe,gueule:[gu[0]+20,gu[1]],bout}}
+/* où est un point du dragon à l'instant t du combo m, sans l'avoir dessiné : ce qui part de lui ou l'atteint se calcule à son heure */
+const a=(m,t,nom)=>{const P=m.kp(t),N=BOSS.ch6.NR,G=N.geo({...N.REP,...P,x:650+P.dx},t),E=p=>[GX[5]+(P.dX+p[0]-690)*EGT,ZG+(p[1]-452)*EGT];return nom==='dos'?DOS6.map(q=>E(G.W(...q))):nom==='gueule'?E([G.gueule[0]+20,G.gueule[1]]):E(G[nom])};
+const DOS6=[[-20,-250],[20,-258],[60,-262],[110,-250],[160,-240],[210,-225],[256,-200],[180,-160],[80,-170],[20,-190]];
 /* hors de l'image, très haut */
 const HAUT={alt:900,vol:1,hx:-150,hy:-1250,ro:.2,a1:-.5,a2:-.44,g:.3,ar:0,ch:0,nx:0,ny:0,fx:0,fy:0,kx:0,ky:0};
 const PO={/* il s'arrache de la dalle, d'un grand coup d'ailes (pEnvol, Chapitre VI) */ramasse:{dx:16,ro:-.06,hx:-146,hy:-186,ha:.12,a1:-.62,a2:-.54,g:.5,q:26},arrache:{dx:22,ro:.3,hx:-112,hy:-392,ha:.46,g:1,a1:.75,a2:.66,q:-46,ny:60,fy:80},
@@ -40,6 +43,6 @@ const envol=(t,dX)=>[[t,{a1:-.75,a2:-.68}],[t+.16,{vol:1,alt:190,a1:.8,a2:.72,hy
 const ouvre=op=>[[op-.42,{...base,ar:.6,ro:.02,hx:-150,hy:-230,vi:.6}],/* il se cabre, la cuirasse du poitrail saute */[op-.12,{dx:30,ro:.2,hx:-104,hy:-352,ha:.44,g:1,a1:-.55,a2:-.5,q:-40,nx:40,ny:66,ouv:.35,vi:1},'vif'],[op,{ro:.23,hx:-96,hy:-362,ha:.5,ouv:1,nx:58,ny:84,vi:.5}],[op+.3,{ro:.22,vi:.12}],[op+2,{ro:.22}]];
 const perce=pt=>[[pt+.06,{...base,dx:30,ro:.22,hx:-96,hy:-362,ha:.5,g:.9,a1:-.55,a2:-.5,q:-40,nx:58,ny:84,ouv:1}],[pt+.17,{dx:62,ro:.3,hx:-66,hy:-372,ha:.72,g:1,a1:-.8,a2:-.7,ete:1,vi:1},'out'],[pt+.6,{dx:40,ro:.02,hx:-150,hy:-190,ha:-.3,g:.5,a1:.3,a2:.24,q:20,nx:20,ny:0,vi:0}],[pt+.95,{ro:-.04,hx:-160,hy:-160,ha:-.34,g:.3,a1:.34,a2:.28}],[pt+4,{hy:-160}]];
 const ferme=t=>[[t,{ouv:0,ete:0}],[t+.6,{...base}]];
-return{dessine,base,PO,HAUT,envol,ouvre,perce,ferme,ton:'vent',encaisse:t=>[[t+.1,{...PO.recule,vi:1},'out'],[t+.5,{dx:14,ro:.02,hx:-150,hy:-230,ha:-.1,g:.4,a1:.1,a2:.06,ny:0,q:10,vi:0}]],point:q=>ecr(q,q.R.I.foyer),
+return{dessine,a,base,PO,HAUT,envol,ouvre,perce,ferme,ton:'vent',encaisse:t=>[[t+.1,{...PO.recule,hx:-124,hy:-318,vi:1},'out'],[t+.5,{dx:14,ro:.02,hx:-150,hy:-230,ha:-.1,g:.4,a1:.1,a2:.06,ny:0,q:10,vi:0}]],point:q=>ecr(q,q.R.I.foyer),
  vit:P=>({...P,omb:1-w(P.alt,20,320),emb:Math.max(P.emb,1.33*w(P.alt,150,420))}),
  ouvert(c,s,q){const P=GS.P,k=sm(w(P.ouv,.3,1))*(1-P.ete);if(k<=.02)return;const p=ecr(q,q.R.I.foyer),b=.5+.5*Math.sin(s*6.5);c.save();c.globalCompositeOperation='screen';LB.da.glow(c,p[0]-14,p[1],120,'150,96,255',(.12+.16*b)*k);LB.da.glow(c,p[0],p[1],30+8*b,'222,200,255',(.18+.25*b)*k);c.restore()}}})();
