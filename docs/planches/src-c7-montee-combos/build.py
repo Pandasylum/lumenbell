@@ -127,36 +127,8 @@ if N==5:
     # ses deux chaînes : relevées à chaque image, et rendues à sa chute au moment du choc (elles cassent à leur attache)
     js=un(js,"const pend=(c,m,l,n,s,v,w,sol,d)=>{","const PEND={on:1,L:[]};const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;")
     js=un(js,"return{agrippe,cubi:","return{PEND,agrippe,cubi:")
-# le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
-def c6(f,neuf):
-    q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
-    if neuf in t:return t
-    import subprocess;return subprocess.run(['git','show','origin/claude/project-thread-vbk8m0:'+q],cwd=RD,capture_output=True,text=True,check=True).stdout  # tant que la PR 678 n'est pas dans main
-ma=c6('17-masse.js','un ton : les gammes');pu=c6('17-pousse.js','const choc6');vi=c6('17-victoire.js','flammeJ(');el=c6('18-elements.js','PAL_F');mo=c6('15-moteur.js','const filet=')
-F6="""const F6=(()=>{const {poly,cale,TAU,cl,ez,lp}=K6,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},S01=(t,a,d)=>cl((t-a)/d);
-/* une seule rampe, de la suie prune au blanc ; 'lum' et 'or', les deux lumières du Chapitre VI, y tombent */const GF=[[0,34,17,42],[.16,92,30,36],[.34,176,58,28],[.52,238,122,42],[.74,255,190,96],[.9,255,232,176],[1,255,250,236]],TO=(v,a)=>{let i=0;while(i<GF.length-2&&v>GF[i+1][0])i++;const A=GF[i],B=GF[i+1],k=cl((v-A[0])/(B[0]-A[0]));return`rgba(${[1,2,3].map(j=>Math.round(lp(A[j],B[j],k))).join()},${a==null?1:a})`},T=(r,v,a)=>r==='feu'||r==='or'||r==='lum'?TO(r==='or'?.3+.7*v:v,a):K6.T(r,v,a);
-"""+'\n'.join([bout(ma,'/* un ton : les gammes','const MASSE='),bout(ma,'const grainsM=','const flocM='),bout(ma,'function bandeC(','const JET='),bout(el,'const PAL_F=','/* la colonne'),bout(pu,'const flammeJ=','/* ce qui rejaillit'),bout(pu,'const choc6=','const POUSSE='),bout(vi,'const boule6=','/* des crocs'),bout(mo,'const filet=','\n')])+"""
-return{T,H2,masse,grainsM,bandeC,flammeJ,foyer6,choc6,boule6,filet}})();
-"""
-# les cinq autres salles : la même matière aux tons de chaque sort, en attendant les pièces communes (effets.js). Sans flamme quand ce n'est pas du feu
-jeu1=own('jeu1.js')
-if N>1:
-    F6=un(F6,"const {poly,cale,TAU,cl,ez,lp}=K6,","let TN='feu';const {poly,cale,TAU,cl,ez,lp}=K6,")
-    F6=un(F6,"TO=(v,a)=>{let i=0;while(i<GF.length-2&&v>GF[i+1][0])i++;const A=GF[i],B=GF[i+1],","GA="+__import__('json').dumps({k:[[v,*c] for v,c in zip((0,.16,.34,.52,.74,.9,1),r)] for k,r in {
-        'eau':((10,40,50),(22,84,98),(47,143,152),(92,184,186),(158,222,216),(228,249,245),(251,255,253)),
-        'rouille':((32,18,14),(66,36,26),(112,66,42),(160,102,66),(206,152,108),(238,206,172),(252,240,222)),
-        'feuilles':((20,30,12),(42,66,26),(84,122,42),(134,164,66),(184,208,106),(232,246,178),(252,255,236)),
-        'fleurs':((48,31,42),(94,60,78),(150,102,118),(196,150,158),(230,198,200),(248,233,230),(255,251,248)),
-        'encre':((6,10,30),(12,24,62),(26,50,110),(52,92,164),(110,160,214),(196,226,246),(248,253,255)),
-        'pages':((44,66,100),(86,122,162),(136,172,206),(180,208,230),(214,232,244),(240,249,253),(255,255,255)),
-        'cendre':((34,30,42),(70,62,78),(112,102,116),(156,146,154),(200,190,192),(236,228,222),(255,252,246)),
-        'gravat':((78,68,86),(112,100,116),(146,134,144),(182,170,174),(214,204,202),(240,232,226),(255,252,246)),
-        'vent':((22,14,42),(53,33,95),(96,66,160),(142,108,204),(188,160,236),(232,220,255),(253,250,255)),
-        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',gravat:'240,230,216',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',gravat:'#fff6e8',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
-    F6=un(F6,"voil6=tn=>VOIL6[tn]||(VOIL6[tn]=LB.voiles((v,a)=>TM(tn,v,a),cale).nuage)","voil6=tn=>{const t=TN,id=tn+t;return VOIL6[id]||(VOIL6[id]=LB.voiles((v,a)=>ton(t,()=>TM(tn,v,a)),cale).nuage)}")
-    F6=un(F6,"if(h<3||w<1)return;","if(h<3||w<1||TN!=='feu')return;");F6=un(F6,"if(l<5)return;","if(l<5||TN!=='feu')return;")
-    F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")
-    jeu1=jeu1.replace('LB.da.glow(','F6.halo(').replace("'#ffd58a'","F6.vif('#ffd58a')").replace("'#ffc27a'","F6.vif('#ffc27a')").replace("'#2c0a18'","F6.sombre('#2c0a18')")
+# le feu, les explosions, la poussière, les coups : la matière commune (LB.matiere), sous les noms des combos
+F6=own('matiere7.js')+'\n';jeu1=own('jeu1.js')
 JEU=F6
 i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
