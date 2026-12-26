@@ -13309,7 +13309,7 @@ const V={P:null,corps,bord,R0,PO7,pose,dessine,boulet};return V})();
 /* ================= Salle I · le Colosse : ses deux combos =================
    Même contrat que SO7 (sorts.js) : mk donne les temps, derr ce qui est derrière le Veilleur, dev ce qui est devant, trac ce qui reste au sol. En plus : corps(s, m) la pose du géant, chocs [t, force], sols [t] les coups de marteau dans la dalle.
    Temps en secondes depuis le début du combo. TEN : durée d'un tenir par difficulté ; REC : du dernier coup au contact du tenir ; PER : du point faible ouvert à l'appui montré ; FEN_ : la fenêtre du percer. */
-const TEN=[.9,1.2,1.2],REC=[1.6,1.5,1.55],PER=.38,FEN_=[1.2,.9,.9],EGT=1.02*TG[0],HEUREB=.62;
+const TEN=[.9,1.2,1.2],REC=[1.6,1.5,1.55],PER=.38,FEN_=[1.2,.9,.9],EGT=GO.L[SALLE].s*TG[SALLE],HEUREB=.62;
 /* du géant à l'écran */const ecr=(q,p)=>[q.gx+p[0]*EGT,q.gy+p[1]*EGT],K1=GS.PO7;
 /* ================= C1 : les pièces du jeu dont les combos sont faits =================
    Kevin, 26 déc. 2026, 14 h 01 : « la chaine pas dans la DA, l'ouverture du torse, pas dans la DA, l'explosion, pas dans la DA » ; 14 h 03 : « comme les nouvelles explosion du C5/C6, mais faut que tout les effets soit pareil partout x) Et que ça reste fluide comme ça mais dans la DA ».
@@ -13474,7 +13474,7 @@ const souffle=(c,s,a,q,o)=>{if(s<a.e[0]||s>a.f1+1)return;const k=MC.kd(a,s),D=o.
 /* ce qui passe derrière la première colonne et ressort devant : la même image, rejouée dans sa découpe */
 const gauche=(c,s,a)=>{if(a.G&&a.G[0]===s)passeG(c,a.G[1])};
 /* ce qui tourne autour de lui, puis entre dans la boule. o : {ton, N, S(i) d'où vient chaque morceau, puce(c, i, x, y, z, s, t), R, H(q) la tête du géant, boule(c, x, y, r, s, vol)} */
-const place=(i,s,a,o)=>{const N=o.N||30,tb=a.nb,h=H2(i,51),th=i/N*TAU*3+H2(i,52)*.7+(s-tb)*4.3,cy=ZV-80+(h-.5)*92+(Math.sin(th)>0?16*Math.sin(th):0),Rx=RD+10+20*H2(i,53)-.1*Math.abs(h-.5)*RD,X=HX+Math.cos(th)*Rx,Y=cy+Math.sin(th)*Rx*.27,em=sm(w(s,tb+.22*H2(i,54),tb+.62+.2*H2(i,54))),P=o.S(i,s);return[lp(P[0],X,em),lp(P[1],Y,em)-70*Math.sin(Math.PI*em)*(o.saute==null?.4:o.saute)*H2(i,59),Math.sin(th),em]};
+const place=(i,s,a,o)=>{const N=o.N||30,tb=a.nb,h=H2(i,51),th=i/N*TAU*3+H2(i,52)*.7+(s-tb)*4.3,cy=ZV-80+(h-.5)*92+(Math.sin(th)>0?16*Math.sin(th):0),Rx=RD+10+20*H2(i,53)-.1*Math.abs(h-.5)*RD,X=HX+Math.cos(th)*Rx,Y=cy+Math.sin(th)*Rx*.27,em=sm(w(s,tb+.22*H2(i,54),tb+.62+.2*H2(i,54))),P=o.S(i,s);return[lp(P[0],X,em),lp(P[1],Math.min(ZV+5,Y),em)-70*Math.sin(Math.PI*em)*(o.saute==null?.4:o.saute)*H2(i,59),Math.sin(th),em]};
 const part=(i,a)=>a.v0+(a.plein-a.v0)*(.02+.62*(i%16)/16),plein=(s,a)=>{let n=0;for(let i=0;i<16;i++){const p=part(i,a)+(a.plein-a.v0)*.36;n+=sm(w(s,p-.1,p))}return n/16};
 const ronde=(c,s,a,o,av)=>{const g=a.g,ca=g.casse;if(s<a.nb||s>(g.rate?g.tt+.16:a.vr+.5))return;const re=g.rate?Math.pow(w(s,g.tt-.24,g.tt),1.6):0,N=o.N||30;c.save();if(!av)c.globalAlpha*=.8;const V=[];
   for(let i=0;i<N;i++){const p0=place(i,s,a,o),reste=g.nu||ca!=null&&part(i,a)+.06>ca,dep=part(i,a);let al=reste&&(g.nu||s>=ca)?1-w(s,g.tt,g.tt+.14):1-w(s,dep,dep+.12);if((p0[2]>0)!==!!av&&p0[3]>.5||p0[3]<=.5&&!av)continue;al*=w(s,a.nb+.02,a.nb+.2);if(al<=.02)continue;const x=re?lp(p0[0],HX+4+26*(p0[0]-HX)/RD,re):p0[0],y=re?lp(p0[1],ZV-66-88*(H2(i,58)-.5),re):p0[1],z=lp(.6,1.22,(p0[2]+1)/2);V.push([i,x,y,z,al])}
@@ -13541,7 +13541,7 @@ const PO={/* l'ancre levée derrière la tête */haut:{X:18,arm:-1.02,clap:-1.02
 const ouvre=op=>[[op-.42,{...base,ar:.6,lean:-.1,bb:10,vi:.6}],/* il bascule en arrière, la coque cède */[op-.12,{clap:-4.42,lean:.2,ps:.16,bb:20,te:.2,ouv:.35,vi:1},'vif'],[op,{lean:.24,ps:.2,bb:24,te:.28,ouv:1,fl:1,vi:.3,Nx:26}],[op+.3,{lean:.2,bb:26,vi:0}],[op+2,{lean:.2,bb:26}]];
 const perce=pt=>[[pt+.06,{...base,clap:-4.42,lean:.2,ps:.2,bb:26,te:.28,ouv:1,fl:1,Nx:26}],[pt+.17,{clap:-4.58,lean:.34,te:.42,ete:1,bb:12,vi:1,fl:0,lit:1},'out'],[pt+.6,{clap:-4.17,lean:-.02,te:-.12,bb:34,vi:0,lit:.2,ps:.06}],[pt+.95,{lean:-.06,bb:38,te:-.2}],[pt+4,{lean:-.06,bb:38,te:-.2}]];
 const ferme=t=>[[t,{ouv:0,ete:0}],[t+.6,{...base}]];
-return{dessine,base,PO,ouvre,perce,ferme,ton:'eau',encaisse:t=>[[t+.09,{lean:.24,te:.5,ps:.14,bb:4,vi:1,dX:16},'out'],[t+.42,{lean:.02,te:-.1,bb:18,vi:0,dX:10}]],point:q=>{const p=ecr(q,q.R.I.foyer);return[p[0]-12,p[1]+44]},
+return{dessine,base,PO,ouvre,perce,ferme,ton:'eau',encaisse:t=>[[t+.09,{lean:.24,te:.5,ps:.14,bb:4,vi:1,dX:20},'out'],[t+.42,{lean:.02,te:-.1,bb:18,vi:0,dX:13}]],point:q=>ecr(q,q.R.I.foyer),
  /* le cœur à nu éclaire l'air devant lui */ouvert(c,s,q){const P=GS.P,k=sm(w(P.ouv,.3,1))*(1-P.ete);if(k<=.02)return;const p=ecr(q,q.R.I.foyer),b=.5+.5*Math.sin(s*6.5);c.save();c.globalCompositeOperation='screen';LB.da.glow(c,p[0],p[1],130,'90,226,240',(.1+.14*b)*k);LB.da.glow(c,p[0],p[1],34+8*b,'214,252,255',(.3+.35*b)*k);c.restore()}}})();
 
 /* ================= Salle II · l'Ancien de Rouille : ses deux combos ================= */
@@ -13557,7 +13557,7 @@ const PL2=118,planche2=(c,s,a,m)=>{const W=m.L[a.i-1],T=a.t,t0=T-.8,P=[PG[0]+14,
  else{/* la garde la casse en deux : chaque moitié tombe et reste un instant */for(const d of [-1,1]){const v=Math.min(u,.62),x=P[0]+d*24+(d>0?210:40)*v,y=Math.min(ZV-5,P[1]-(d>0?190:130)*v+720*v*v);c.save();c.globalAlpha*=1-w(u,1,1.5);B2.planche(c,x,y,-6.2+d*3.2*v+(v>=.62?.1:0),PL2*.5);c.restore()}eclatsP(c,P[0],P[1],u,12,250,-.6,2.4,71,ZV,5,['#514941','#9c8468','#262423']);return}
  c.save();if(s>t0&&u<0)for(let i=0;i<8;i++){const q=po(s-.02*i-.02);goutte(c,i,q[0]+8*Math.sin(i*3),q[1]+10*Math.cos(i*5),2.6)}B2.planche(c,p[0],p[1],r,PL2);c.restore()};
 /* l'eau restée sur les dalles se lève et tourne */
-const RONDE2={...EAU2,N:46,S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.2,R:42,H:q=>ecr(q,q.R.I.bouche),sillage:'rgba(170,236,228,.5)',puce:(c,i,x,y,z,s)=>{c.save();c.translate(x,y);c.scale(3.6*z,3.6*z);goutte(c,i,0,0,(z>.95?Math.PI:0)+.4*Math.sin(s*4+i));c.restore()}};
+const RONDE2={...EAU2,N:46,S:i=>[lp(150,560,HZ(i,31)),ZV+4-10*HZ(i,32)],saute:1.2,R:42,H:q=>ecr(q,q.R.I.tete),sillage:'rgba(170,236,228,.5)',puce:(c,i,x,y,z,s)=>{c.save();c.translate(x,y);c.scale(3.6*z,3.6*z);goutte(c,i,0,0,(z>.95?Math.PI:0)+.4*Math.sin(s*4+i));c.restore()}};
 /* l'anneau du glas : l'onde de la cloche du Chapitre II, droit sur nous. z sa taille */
 const glas2=(c,s,a,q,z)=>{const T0=.85,t0=a.t-T0,u=s-t0;if(u<0||s>a.t+.45)return;const H=ecr(q,q.R.I.bouche),I=[PG[0]+6,PG[1]],an=Math.atan2(I[1]-H[1],I[0]-H[0]),hq=w(u,0,.45);if(hq<1)A2.onde(c,H[0],H[1],(30+90*hq)*z,(26+78*hq)*z,12*(1-hq)*z,A2.GLA,3,5);
  const k=a.g.rate?u/T0:Math.min(1,u/T0),x=lp(H[0],I[0],Math.pow(k,1.3)),y=lp(H[1],I[1],Math.pow(k,1.3)),f=1-w(s,a.t+(a.g.rate?.12:0),a.t+(a.g.rate?.4:.28)),vib=1.8*Math.sin(s*46),rx=(24+30*k)*z,ry=(30+52*k)*z;for(let i=4;i>=0;i--){const b=(19+4*k)*i*z,e=(10+5*k)*(1-i*.17)*f*z;if(k*1.5<i*.16)continue;A2.son(c,x-Math.cos(an)*(b+rx)+(i%2?vib:-vib),y-Math.sin(an)*(b+rx),rx*(1-i*.08),ry*(1-i*.12),1.12,e,A2.GLA,an)}
@@ -13576,7 +13576,7 @@ SO7[1]=[MC.combo({lab:'La lame de fond',geant:G2,actes:[
  {k:'taper',h:84,plus:.1,muet:1,chocs:[[0,.5]],geste:a=>[[a.t-.7,{lean:-.06,ar:.5}],[a.t-.2,{lean:-.12,ps:-.12}],[a.t+.3,{...G2.base}]],dev:(c,s,a,q,m)=>{planche2(c,s,a,m);if(!a.g.rate)EF.coup(c,s,a,{ton:'eau',z:.7})}},
  {k:'relâcher',nait:1.05,geste:(a,m)=>[[a.nb-.5,{ar:.5}],/* il tire l'eau à lui, l'ancre au ras des dalles */[a.nb-.1,{arm:-2.7,clap:-3.9,lean:-.14,bb:20,ps:-.16,ar:.8}],[a.v+.1,{arm:-1.7,clap:-2.6,lean:.1,ps:.16,bb:4,ar:1,fl:.8}],[a.vh-.4,{lean:.04,bb:18}],[a.vh-.1,{te:-.1,ar:.4,bb:26,ps:.05}],...(m.rv&&a.g.rate?[[a.vh+.2,{...G2.base}]]:G2.encaisse(a.vh)),[a.vh+.7,{...G2.base}]],
   derr:(c,s,a,q)=>EF.ronde(c,s,a,RONDE2,0),dev:(c,s,a,q)=>EF.vortex(c,s,a,q,RONDE2)},
- {k:'taper',d0:1,h:92,haut:.45,plus:.3,chocs:[[0,1]],geste:a=>coupAncre(a.t,a.g.rate?-95:-48),dev:(c,s,a)=>EF.coup(c,s,a,{ton:'rouille',z:.9,gerbe:(c,p,u)=>LB.fx.gerbe(c,p[0],p[1],u/.7,16,160,'#f0c8a0',29)})},DIFF2]}),
+ {k:'taper',d0:1,h:92,haut:.45,plus:.3,chocs:[[0,1]],geste:a=>coupAncre(a.t,a.g.rate?-122:-62),dev:(c,s,a)=>EF.coup(c,s,a,{ton:'rouille',z:.9,gerbe:(c,p,u)=>LB.fx.gerbe(c,p[0],p[1],u/.7,16,160,'#f0c8a0',29)})},DIFF2]}),
 MC.combo({lab:'Le glas',geant:G2,actes:[
  {k:'taper',h:86,plus:.35,muet:1,chocs:[[-.85,.6]],geste:a=>sonne2(a.t-.85,1),derr:(c,s,a,q)=>glas2(c,s,a,q,1)},
  {k:'tenir',ca:-.5,geste:a=>[[a.f-1.2,{...G2.base,ar:.5}],/* il se remplit, la tête en arrière, puis crache */[a.f-.62,{lean:.2,te:.42,ps:.12,bb:-4,ro:0,ar:1,fl:.8,vi:.3}],[a.f-.4,{lean:-.2,te:-.12,ps:-.14,bb:14,ro:.7,vi:.7},'vif'],[a.f1-.55,{lean:-.18,vi:.6}],[a.f1-.15,{ro:0,vi:0,lean:-.05,te:-.1}],[a.f1+.3,{...G2.base}]],

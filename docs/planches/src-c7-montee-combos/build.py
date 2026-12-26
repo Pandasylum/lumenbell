@@ -80,6 +80,14 @@ if N==2:
     PIECES="const A2=(()=>{const GY=424,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k;"+a[a.index('const PI='):v]+bout(a,'const GLA=','\nfunction toll')+'\nconst ANCIEN=BOSS.ch2.ANCIEN;'+bout(a,'const NU=','\nconst HUL=')+";return{vague,onde,son,gerbe,ecailles,goutte,croissant,trait,GLA,ROU}})();\n"
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"
     PIECES+="const B2=(()=>{let ctx=null;"+bout(d,'const CALE_FX=','/* clou forg')+";return{planche:(c,x,y,a,L)=>{ctx=c;plancheCale(x,y,a,L)}}})();\n"
+if N==3:
+    # le cerf entier du chapitre : son poitrail s'ouvre (le trou de sa dernière partie), il galope ; les pièces de ses sorts viennent de 47-p3-sorts.js
+    js=un(js,"  if(S.open>0){/* l'écorce du poitrail","  if(S.trou)S.trou(c,tb([-66,-220]));\n  if(S.open>0){/* l'écorce du poitrail")
+    js=un(js,"const cerf=(g,P,t,u)=>{","const cerf=(g,P,t,u)=>{if(P.combo)return G3.dessine(g,P,t);")
+    f=CH('ch3-hollow-roots','48-p3-fx.js')
+    # le premier arbre passe devant les sorts jusqu'à son chapiteau
+    js=un(js,"p.moveTo(x-r*1.02,Y(260));p.lineTo(x+r*1.02,Y(260));","p.moveTo(x-r*1.02,Y(372));p.lineTo(x+r*1.02,Y(372));")
+    PIECES="const A3=(()=>{const {B3,BN}=BOSS.ch3,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,GYW=ZV,VX=HX,DOME=RD,STX=700;"+'const RGT={'+bout(CH('ch3-hollow-roots','06-tables.js'),'grow:',',')+'};\n'+bout(f,'const LEAF=','\n')+'\n'+bout(f,'const LEAFV=','\n')+'\n'+bout(f,'const IVY=','\n')+'\n'+CH('ch3-hollow-roots','47-p3-sorts.js')+"\nreturn{...SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH:[480,260],STX,STY:474,CX:700,CY:498,bzAt:(a,m,b,u)=>[(1-u)*(1-u)*a[0]+2*u*(1-u)*m[0]+u*u*b[0],(1-u)*(1-u)*a[1]+2*u*(1-u)*m[1]+u*u*b[1]]}),LEAF,LEAFV}})();\n"
 # le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
 def c6(f,neuf):
     q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
@@ -110,7 +118,7 @@ if N>1:
     F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")
     jeu1=jeu1.replace('LB.da.glow(','F6.halo(').replace("'#ffd58a'","F6.vif('#ffd58a')").replace("'#ffc27a'","F6.vif('#ffc27a')").replace("'#2c0a18'","F6.sombre('#2c0a18')")
 JEU=F6
-i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js',f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js',f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(...SO7[SALLE].map((_,v)=>planCombo(SALLE,v)))}"+js[j:]
 import base64
