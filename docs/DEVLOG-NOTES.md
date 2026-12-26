@@ -605,4 +605,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Hauts faits : douze cloches pour le Chapitre V et douze pour le Chapitre VI (visibles à l'ouverture de leur tour), et trois de plus dans Compétences, dont une pour qui réussit les neuf gestes.
 - 26 déc. 2026 · La tour de la Brèche a retrouvé le haut de sa chambre : le dessous du toit ne cache plus le mur, et la corniche se voit.
 - 26 déc. 2026 · Chapitres V et VI : la tour de la Brèche, le rempart et deux portes ont repris leur perspective ; plus rien ne flotte ni ne se coupe.
-- 26 déc. 2026 · Chapitres V et VI : les Veilleurs muets sont sculptés dans l'arc de la grande porte, un par pierre, et la tour de la Brèche est vraiment posée sur sa terrasse.
+- 26 déc. 2026 · Chapitres V et VI : un Veilleur muet, les yeux clos sous sa capuche, est sculpté à la clé de la grande porte ; chaînes, anneaux et crochet sont en vieux fer, et la tour de la Brèche est vraiment posée sur sa terrasse.
