@@ -11438,7 +11438,7 @@ return{sansFond,decombres}}
         rect(c,-m,-80,W+2*m,330,lg(c,0,60,0,250,[[0,'rgba(3,6,4,.9)'],[1,'rgba(3,6,4,0)']]))}}}};
   Q.KO={AU_N,BRA,S1,M1,HC,VAL,OR,fleche,socle,baie};   
 })();
-const CERF3=(()=>{const SP={p3a:{naiss:{},cerfSeul:1,ecrans:['outro']},p3b:{ultc:{f:null}}},CTN={},CF3={sou:s=>s,tor:s=>s,nc:()=>0};
+const CERF3=(()=>{const SP={p3a:{naiss:{},cerfSeul:1,ecrans:['outro']},p3b:{ultc:{f:null}}},CTN={},CF3={sou:s=>s,tor:s=>s,nc:()=>0,plaies:()=>{}};
 const B3=(()=>{
 const rnd=s=>{s=Math.abs(s|0)%2147483646+1;return()=>(s=(s*16807)%2147483647)/2147483647};
 const cl=(v,a,b)=>v<a?a:v>b?b:v,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)},ez=u=>1-Math.pow(1-cl(u,0,1),3),ei=u=>{u=cl(u,0,1);return u*u};
@@ -11777,6 +11777,7 @@ function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0()
   tronc2(c,S,t,m,tb,br,fl);
   const QP=[F.hn,F.fn,tb(JB.hn.A),tb(JB.fn.A),tb([84,-226]),tb([172,-262]),tb([122,-306])],kf=tenu(c,vif||S.vein>.04,'pres',QP,boite(QP,44,24,28,16),0,c=>{const kh=jambe(c,JB.hn,tb(JB.hn.A),F.hn,S,t,0).K;cuisse(c,tb,kh);return jambe(c,JB.fn,tb(JB.fn.A),F.fn,S,t,0).K});
   const QE=[tb([-66,-298]),tb([-92,-306]),tb([-120,-232]),kf];encolure(c,S,t,m,tb,pitch+nk,hd,br,()=>tenu(c,vif,'epaule',QE,boite(QE,34,20,34,16),0,c=>epaulePlan(c,tb,kf)),vif);
+  CF3.plaies(c,tb);
   c.restore();
   VITE=false;
   if(S.antN){const a=S.antN,G=S.grow>.5;c.save();c.translate(a.x,a.y);c.fillStyle='rgba(8,24,34,.4)';if(a.y>480){c.beginPath();c.ellipse(-60,14,120,7,0,0,TAU);c.fill()}c.rotate(a.rot);c.scale(S.sc*HSC,S.sc*HSC);c.translate(12,14);put(c,G?SP.rN2:SP.rN);fleurs(c,G?SP.cN2:SP.cN,t,S,0);c.restore()}}
@@ -12049,6 +12050,7 @@ function cerf(c,v,t,o){o=o||{};nd();v=Math.max(.9,v);const P=pose(v,t),r=P.r,ve=
   if(dv){F.h();F.f()}
   const kh=N.h().K,tbK=P.tb;cuisse(c,tbK,kh);const kf=N.f().K;
   cou(c,P,S,()=>epauleC(c,tbK,kf,sm((r-.35)/.5)));
+  CF3.plaies(c,tbK);
   petalesFin(c,v,true);c.restore();return P}
 const MF={t:null,s:{},f:{},neuf:true,dt:0};   
 function lanterneTenue(c,v,t){const a=cl((v-T.l1)/.3,0,1),b=cl((v-T.l2)/.3,0,1);c.save();c.translate(-70+3*a+7*b,-217+5*a+13*b);LB.drawLantern(c,0,0,0,null,.16*a-.42*b+Math.sin((v-T.l2)*13)*.16*b,0);c.restore()}
