@@ -85,6 +85,8 @@ if N>1:
     if N==4:
         cles(3,"[.42,-20,-100,-.42,-.12,.6,1.6,238]","[.42,-18,-124,-1.7,-.14,.6,1.6,238],[.74,-26,-142,-2.1,-.24,1,2.2,226],[.99,34,-140,-1.3,.02,1.9,2,262],[DC,70,-112,-.5,.26,2.4,-6,304,1],[1.36,58,-58,.62,.44,1.4,2,309],[1.62,56,-58,.66,.42,.9,2,309],")
         js=un(js,"if(k)ESP.entaille(c,[[b[0]-70,b[1]-[0,46,-40,-4,40,-30][k]],[b[0],b[1]],[b[0]+80,b[1]+[0,60,-60,-22,56,-62][k]]],cs,13);","if(k)ESP.entaille(c,[[b[0]-46,b[1]-150],[b[0]-66,b[1]],[b[0]-92,b[1]+170]],cs,13);")
+    if N==5:
+        cles(4,"[.42,-30,-92,-2.7,-.16,.7,2,242]","[.36,-20,-110,-1.2,-.12,.7,2,242],[.62,-34,-126,-3.4,-.22,1.2,2.2,250],[.8,-10,-150,-6.2,-.1,1.9,2.4,300],[DC,72,-96,-7.1,.3,2.4,-6,392,1],[1.3,-10,-92,-7.5,-.2,2.2,2,330],[1.6,-22,-88,-7.6,-.24,.9,2,300],")
 def bout(t,a,b):i=t.index(a);return t[i:t.index(b,i)]
 CH=lambda c,f:(RD/'chapters'/c/'src/js'/f).read_text(encoding='utf-8')
 PIECES=''  # les pièces du chapitre de chaque géant, lues dans ses sources, jamais recopiées
@@ -116,6 +118,12 @@ if N==4:
     f=CH('ch4-frostbound','47-p3-sorts.js')
     A4="const A4=(()=>{const FXC=LB.fx,K_=K4.T;"+bout(CH('ch4-frostbound','46-p3-signes.js'),'const GLY=','\n')+'\n'+bout(f,'const S3=','/* ---------- traits')+bout(f,'const glyph=','\n')+'\n'+bout(f,'const morceau=','\n')+'\n'+bout(f,'const pearl=','\n')+'\n'+bout(f,'const gros=','\n')+'\n'+bout(f,'const jawBook=','const skimBook=')+"return{S3,glyph,morceau,pearl,gros,jawBook,quill,K4}})();"
     js=un(js,"return{scribe,GE3,SC4,S5,shark,finCut}})();",A4+"return{scribe,GE3,SC4,S5,shark,finCut,A4}})();")
+if N==5:
+    # le corps entier du chapitre ; son dos s'ouvre seul, le reste de l'armure tient (dosO)
+    js=un(js,"const desench=(g,P,t)=>{","const desench=(g,P,t)=>{if(P.combo)return G5.dessine(g,P,t);")
+    js=un(js,"D(c,bl>1?Q.dos2:Q.dos,0,b);if(bl>1)fond(","D(c,bl>1||o.dosO?Q.dos2:Q.dos,0,b);if(bl>1||o.dosO)fond(")
+    js=un(js,"if(dos&&bl>1)for(","if(dos&&(bl>1||o.dosO))for(");js=un(js,"D(c,bl>1?Q.flanc2:Q.flanc,0,b)","D(c,bl>1||o.dosO?Q.flanc2:Q.flanc,0,b)")
+    js=un(js,"const GT=(()=>{","const CHOCS={on:0},C5F={};const GT=(()=>{")
 # le feu et les explosions : la matière du Chapitre VI, lue dans ses sources, aux tons du feu du Colosse
 def c6(f,neuf):
     q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
@@ -139,8 +147,9 @@ if N>1:
         'encre':((6,10,30),(12,24,62),(26,50,110),(52,92,164),(110,160,214),(196,226,246),(248,253,255)),
         'pages':((44,66,100),(86,122,162),(136,172,206),(180,208,230),(214,232,244),(240,249,253),(255,255,255)),
         'cendre':((34,30,42),(70,62,78),(112,102,116),(156,146,154),(200,190,192),(236,228,222),(255,252,246)),
+        'gravat':((78,68,86),(112,100,116),(146,134,144),(182,170,174),(214,204,202),(240,232,226),(255,252,246)),
         'vent':((22,14,42),(53,33,95),(96,66,160),(142,108,204),(188,160,236),(232,220,255),(253,250,255)),
-        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
+        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',gravat:'240,230,216',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',gravat:'#fff6e8',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
     F6=un(F6,"voil6=tn=>VOIL6[tn]||(VOIL6[tn]=LB.voiles((v,a)=>TM(tn,v,a),cale).nuage)","voil6=tn=>{const t=TN,id=tn+t;return VOIL6[id]||(VOIL6[id]=LB.voiles((v,a)=>ton(t,()=>TM(tn,v,a)),cale).nuage)}")
     F6=un(F6,"if(h<3||w<1)return;","if(h<3||w<1||TN!=='feu')return;");F6=un(F6,"if(l<5)return;","if(l<5||TN!=='feu')return;")
     F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")

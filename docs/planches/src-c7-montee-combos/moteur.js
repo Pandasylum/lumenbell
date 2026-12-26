@@ -19,11 +19,11 @@ function combo(C){return{lab:C.lab,
   m.op=t+(p.k==='relâcher'?.8:.75);const per=percerG(m.op);m.g.push(per);if(C.double&&d===2){m.op2=per.t+1.15;m.g.push({...percerG(m.op2),deux:1})}m.per=m.g.filter(g=>g.k==='percer');m.dur=m.per[m.per.length-1].t+.17;return m},
  /* les clés de toutes les actions, à la suite : quand un geste commence, il prend la place de ce qui restait du précédent */
  corps(s,m){if(!m.kp){const G=C.geant,B=[],mets=L=>{if(!L||!L.length)return;const t0=L[0][0];while(B.length&&B[B.length-1][0]>=t0-.01)B.pop();B.push(...L)};for(const a of m.L)if(a.geste)mets(a.geste(a,m));
-   if(m.rv)mets(G.ferme(m.fin-1));else{const p=m.per[0];mets(G.ouvre(m.op));if(m.rp){mets(G.ferme(p.t1+.1))}else{mets(G.perce(p.t));if(m.op2){mets(G.ouvre2(m.op2,p.t));m.rp2?mets(G.ferme(m.per[1].t1+.1)):mets(G.perce(m.per[1].t))}}}
+   if(m.rv)mets(G.ferme(m.fin-1));else{const p=m.per[0];mets(G.ouvre(m.op));if(m.rp){mets(G.ferme(p.t1+.1))}else{mets(G.perce(p.t));if(m.op2){mets(G.ouvre2(m.op2,p.t));m.rp2?mets((G.ferme2||G.ferme)(m.per[1].t1+.1)):mets((G.perce2||G.perce)(m.per[1].t))}}}
    m.kp=OM.piste([[-2,{}],...B],G.base)}const P=m.kp(s);return C.geant.vit?C.geant.vit(P,s,m):P},
  calque(n,c,s,q){for(const a of q.m.L)if(a[n]&&s>a.t-3.2)a[n](c,s,a,q,q.m)},
  fond(c,s,q){this.calque('fond',c,s,q)},
- derr(c,s,A,q){this.calque('derr',c,s,q);const m=q.m,G=C.geant;if(G.ouvert)G.ouvert(c,s,q,m);m.per.forEach((p,i)=>{if(!m.gv.includes(p))return;p.P=G.point(q,i);perceG(c,p.P,p.rate?-1:s-p.t-.07,G.ton)})},
+ derr(c,s,A,q){this.calque('derr',c,s,q);const m=q.m,G=C.geant;if(!q.R)return;if(G.ouvert)G.ouvert(c,s,q,m);m.per.forEach((p,i)=>{if(!m.gv.includes(p))return;p.P=G.point(q,i);perceG(c,p.P,p.rate?-1:s-p.t-.07,G.ton)})},
  dev(c,s,A,q){this.calque('dev',c,s,q)},gauche(c,s,m,q){if(q)this.calque('gauche',c,s,q)},trac(c,s,q){this.calque('trac',c,s,q)}}}
 /* combien le dôme tient, vu du sort : 1 levé, 0 brisé ou jamais levé */
 const kd=(a,s)=>{const g=a.g;return g.nu?0:g.casse!=null?1-w(s,g.casse,g.casse+.12):1};

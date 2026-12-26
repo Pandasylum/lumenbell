@@ -24,3 +24,16 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 - **Une seule famille d'effets** (Kevin, 26 déc., 14 h 03) : `F6` (build.py) lit `masse`, `bandeC`, `flammeJ`, `foyer6`, `choc6`, `boule6` dans les sources du Chapitre VI, à une seule rampe de feu. Pour une autre salle : changer la rampe (`GF`), jamais la matière. Tant que la PR 678 n'est pas dans `main`, build.py lit sa branche (`git fetch origin claude/project-thread-vbk8m0`).
 - Le trou de la poitrine (`trou`, gestes1.js) est peint DANS le corps, par un crochet de build.py dans `vifCore_` : avant les bras, la bandoulière et la tête, coupé au bord du corps, teinté comme lui. Jamais posé par-dessus le géant fini. Bord `TL`, fissures `FI` dans les joints des plaques ; la bandoulière glisse sur la hanche (`trouK`) ; la braise s'éteint après le percer (`ete`). La traînée de la boule passe derrière le géant (`file`, dans `fond`).
 - Touché : le feu le **traverse** (`surLui`, `corps`, `devant`, jeu1.js). Il reste entier derrière et autour, pâlit sur lui à la forme exacte de son corps, un liseré côté jet et une ombre le gardent lisible, des langues suivent son profil devant lui. Jamais de trou rond dans le feu : on verrait la salle au travers. La silhouette est redessinée dans une toile à part avec les mêmes gestes (`sil`), sinon la pose se dédouble.
+
+## Les autres salles (II à VI), `--salle N`
+| Fichier | Contenu |
+|---|---|
+| `moteur.js` (`MC`) | un combo décrit action par action ; les temps, ouvertures et ratés du Colosse, calculés pour tous. `double:1` : deux percers en Difficile (`ouvre2`, `perce2`, `ferme2`) |
+| `effets.js` (`EF`) | souffle, ronde, vortex, éclat, coup : **emplacement en attendant `LB.matiere`**, le seul fichier à changer quand les effets communs seront là. Tons par salle dans build.py (`GA`) |
+| `chutes.js` (`CHU`) | découper, ronger, fendre le corps figé ; `GS.chute` = la chute du géant de la salle |
+| `geantN.js`, `combosN.js` | le corps du chapitre (`dessine`, `ouvre`, `perce`, `ferme`, `chute`) et ses combos |
+| `vague2.js` | la vraie vague du C2, pour l'Ancien et le Scribe |
+
+- `chute` travaille dans le repère du géant : ses pieds sont à y = 0, pas à `ZV`.
+- L'esprit a un geste par salle (`cles`, build.py) : II il bondit et abat la hache, III la faux monte du sol, IV la lame descend, V l'ancre accroche et arrache. Le choc reste au même instant.
+- V, le Désenchaîné : son dos s'ouvre seul (`dosO`, crochet de build.py sur GT) ; en Difficile l'épaule cède ensuite. Toutes les pierres viennent de `dalleV`, la pierre de sa salle (`pierre5`).
