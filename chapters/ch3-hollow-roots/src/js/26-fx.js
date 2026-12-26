@@ -10,7 +10,7 @@ const HXF=hx,HYF=HY,HS=1,DOMER=LB.DOME_FX.r,PIMP=[HXF+98,HYF-98],KI=SP.p1.ripost
 function P(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 function star(c,x,y,r,n,rot,col,k){if(!(r>0))return;k=k==null?.42:k;const p=[];for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n,d=i%2?r*k:r*(i%4?1:.72);p.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}P(c,p,col)}
 /* noyau du vortex : pièce commune (shared/js/39-vortex.js), au liseré et à la flamme du chapitre */
-const {NOY,noyau,noyauDessus,rndS}=LB.vortex.make({rim:a=>DEC.RIM(a),flamme:(...a)=>flammeA(...a)});
+const {NOY,noyau,noyauDessus,rndS}=LB.vortex.make();
 function eclats(c,x,y,t,n,col,v,seed,sol,g){if(t<0||t>.8)return;LB.matiere.eclats(c,x,y,t,n,v*1.25,seed%90,{n:LB.matiere.rampe(col),sol,g:g==null?1000:g*2,vie:.8,s:.62})}
 function strk(c,pts,L){c.lineCap='round';c.lineJoin='round';for(const [w,col] of L){c.strokeStyle=col;c.lineWidth=w;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}}
 function amberLine(c,pts,w,al){if(al<=0)return;strk(c,pts,[[w*3.2,'rgba(255,190,80,'+.28*al+')'],[w,'rgba(255,214,120,'+.92*al+')'],[w*.38,'rgba(255,251,234,'+al+')']])}

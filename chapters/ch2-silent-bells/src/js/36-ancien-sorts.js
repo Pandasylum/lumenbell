@@ -3,7 +3,6 @@
 const ANFX=(()=>{
 const PI=Math.PI,TAU=PI*2,sin=Math.sin,cos=Math.cos,min=Math.min,max=Math.max,hyp=Math.hypot,at2=Math.atan2;
 const OR=['#a85a1c','#f0a63a','#ffe08a','#fffbe0'],EAU=['#0d3f4c','#2b8f8c','#86d4c2','#e6fdf4'],ROU=['#341521','#703431','#ae5e44','#e8a882'],BRZ=['#57272a','#ae6144','#eeae7c','#ffeccc'];
-const MER={t:['#06232f','#0b3d4b','#14626c','#2f938d','#82cfbb'],e:['#8ccfc0','#e8fdf4'],n:'#04141c'},AMB={t:['#9a4e16','#cf7a24','#f2a63e','#ffcf6a','#fff0b8'],e:['#ffe19a','#fffbe8'],n:'#6e320e'};
 const R=(i,k)=>{const x=sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},c1=v=>v<0?0:v>1?1:v,eo=k=>1-(1-k)*(1-k),eo3=k=>1-Math.pow(1-k,3),sm=k=>{k=c1(k);return k*k*(3-2*k)};
 const plat=(c,f)=>{c.save();c.globalCompositeOperation='source-over';f();c.restore()};
 /* trait plein effilé le long d'une suite de points ; f(u) = part de l'épaisseur */
@@ -29,8 +28,8 @@ function eclat(c,x,y,q,rr,n,T,seed,g){if(q<=0||q>=1)return;const m=LB.matiere,t=
     for(let i=0;i<n*3;i++){const a=i*2.4+seed,z=rr*(.3+.7*m.H(i,seed+1))*(1-(1-q)*(1-q));G.push([x+Math.cos(a)*z,y+Math.sin(a)*z*.86+30*q*q,(1.4+3*m.H(i,seed+2))*(1-q),i+q*8])}m.grains(c,t,G,.86,.95)}
 /* goutte : larme orientée selon sa course */
 function goutte(c,x,y,vx,vy,r,col){if(r<.4)return;const a=at2(vy,vx),l=min(4.2,1.4+hyp(vx,vy)*.008);c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.beginPath();c.moveTo(-r*l,0);c.quadraticCurveTo(-r*.4,-r,r*.3,-r*.9);c.quadraticCurveTo(r*1.25,-r*.4,r*1.25,0);c.quadraticCurveTo(r*1.25,r*.4,r*.3,r*.9);c.quadraticCurveTo(-r*.4,r,-r*l,0);c.fill();c.restore()}
-/* gerbe : gouttes balistiques ; e en secondes, dir = sens dominant */
-function gerbe(c,x,y,e,n,v,dir,T,seed){if(e<=0)return;for(let i=0;i<n;i++){const d=.45+.5*R(i,seed);if(e>d)continue;const vx=(dir+(R(i,seed+1)-.5)*1.6)*v*(.4+.6*R(i,seed+2)),vy=-v*(.5+.9*R(i,seed+3)),g=v*3.4,k=1-e/d,X=x+vx*e,Y=y+vy*e+g*e*e/2,VY=vy+g*e,r=(2+4.4*R(i,seed+4))*(.35+.65*k);if(Y>GY+8)continue;goutte(c,X,Y,vx,VY,r,T[i%3?1:0]);if(i%2)goutte(c,X-r*.1,Y-r*.25,vx,VY,r*.55,T[i%4?2:3])}}
+/* gerbe d'eau : la matière commune ; e en secondes, dir = sens dominant */
+function gerbe(c,x,y,e,n,v,dir,T,seed){if(e>0&&e<.95)LB.matiere.jaillit(c,LB.matiere.rampe(T),x+dir*v*.2*e,y,e,v*.34,v*.2,seed%80,.95,y<395)}
 /* écailles de rouille : plaquettes qui sautent, tournent et retombent */
 function ecailles(c,x,y,e,n,v,seed,sx,sy){for(let i=0;i<n;i++){const d=.6+.6*R(i,seed);if(e<=0||e>d)continue;const a=R(i,seed+1)*TAU,s=v*(.35+.65*R(i,seed+2)),X=x+(R(i,seed+6)-.5)*(sx||0)+cos(a)*s*e,Y=y+(R(i,seed+7)-.5)*(sy||0)+(sin(a)*s*.8-v*.5)*e+v*2.2*e*e,k=1-e/d,l=(3+5*R(i,seed+3))*(.4+.6*k),r=a+e*(R(i,seed+4)-.5)*22,h=l*(.25+.6*Math.abs(sin(e*9+i)));if(Y>GY+6)continue;
     c.save();c.translate(X,Y);c.rotate(r);c.fillStyle=ROU[i%3];c.beginPath();c.moveTo(-l,-h*.4);c.lineTo(-l*.2,-h);c.lineTo(l,-h*.3);c.lineTo(l*.6,h*.8);c.lineTo(-l*.7,h*.6);c.closePath();c.fill();c.fillStyle=ROU[3];c.beginPath();c.moveTo(-l,-h*.4);c.lineTo(-l*.2,-h);c.lineTo(l,-h*.3);c.lineTo(-l*.1,-h*.45);c.closePath();c.fill();c.restore()}}
@@ -40,36 +39,8 @@ const POUS=['#23303a','#3d4c50','#74827c'];
 /* marques de son : croissants qui partent d'une cloche dans une direction */
 const son=(c,x,y,rx,ry,ap,e,T,rot)=>{croissant(c,x,y,rx,ry,-ap,ap,e,T[0],rot);croissant(c,x,y,rx*.985,ry*.985,-ap*.9,ap*.9,e*.62,T[1],rot);croissant(c,x,y,rx*.965,ry*.965,-ap*.7,ap*.7,e*.26,T[3],rot)};
 
-/* ---- la vague : même gabarit et même course que celle du jeu ; corps en plans, filets qui montent, crête en griffes d'écume ---- */
-const LEV=[[.74,-.76],[.6,-.9],[.45,-1.0],[.28,-1.065],[.1,-1.075],[-.08,-1.045],[-.24,-.97],[-.38,-.86],[-.47,-.72],[-.46,-.59],[-.36,-.49]];
-const corps=(c,dx,dy,h,s,t)=>{const G=424+dy,H_=h*s,w=(i,a)=>sin(t*7+i*1.7)*h*a;c.beginPath();c.moveTo(dx+h*2.7,G+10);c.bezierCurveTo(dx+h*1.8,G-H_*.08+w(1,.02),dx+h*1.05,G-H_*.34,dx+h*.7,G-H_*.8+w(2,.025));c.bezierCurveTo(dx+h*.45,G-H_*1.12+w(3,.02),dx+h*.05,G-H_*1.16,dx-h*.3,G-H_*.92+w(4,.02));c.bezierCurveTo(dx-h*.54,G-H_*.74,dx-h*.5,G-H_*.46+w(5,.02),dx-h*.28,G-H_*.48);c.bezierCurveTo(dx-h*.3,G-H_*.66,dx-h*.1,G-H_*.79,dx+h*.09,G-H_*.7);c.bezierCurveTo(dx-h*.12,G-H_*.45,dx-h*.18,G-H_*.14,dx-h*.58,G+10);c.closePath()};
-const creux=(c,h)=>{const G=424;c.beginPath();c.moveTo(-h*.28,G-h*.48);c.bezierCurveTo(-h*.3,G-h*.66,-h*.1,G-h*.79,h*.09,G-h*.7);c.bezierCurveTo(h*.42,G-h*.6,h*.34,G-h*.2,-h*.05,G+4);c.bezierCurveTo(h*.1,G-h*.35,h*.02,G-h*.58,-h*.28,G-h*.48)};
-function vague(c,x,h,al,t,amb){if(al<=0||h<4)return;const M=amb?AMB:MER,T=M.t,G=424,ds=clamp(h/110,.35,1.5);
-  c.save();c.globalCompositeOperation='source-over';c.globalAlpha=c1(al*1.25);c.translate(x,0);c.lineJoin='round';c.lineCap='round';
-  /* houle de fond */
-  corps(c,h*.36,0,h,1.08,t+.4);c.fillStyle=T[0];c.fill();c.save();c.clip();corps(c,h*.45,h*.1,h,1.08,t+.4);c.fillStyle=M.n;c.fill();c.restore();
-  /* corps en plans */
-  corps(c,0,0,h,1,t);c.strokeStyle=M.n;c.lineWidth=2.4*ds;c.stroke();c.fillStyle=T[3];c.fill();c.save();c.clip();
-  for(const[k,i]of[[.075,2],[.2,1],[.44,0]]){corps(c,h*k,h*k*1.05,h,1,t);c.fillStyle=T[i];c.fill()}
-  /* filets : l'eau monte du pont jusqu'à la crête */
-  const fil=(v,u)=>{const a=[h*(2.55-v*1.75),G+2-v*8],b=[h*(1.2-v*.72),G-h*(.05+v*.6)],d=[h*(.62-v*.72),G-h*(.6+v*.47)],w=1-u;return[w*w*a[0]+2*w*u*b[0]+u*u*d[0],w*w*a[1]+2*w*u*b[1]+u*u*d[1]]};
-  for(let i=0;i<9;i++){const v=(i+.5)/9,s=((t*.75+R(i,3))%1)*1.5-.25,a=c1(s-.3),b=c1(s+.2);if(b-a<.06)continue;const P=[];for(let j=0;j<=9;j++)P.push(fil(v,a+(b-a)*j/9));trait(c,P,(i%3?2.3:3.8)*ds*h/150+1,i%3===1?M.n:T[i%2?4:3])}
-  c.restore();
-  /* creux du rouleau */
-  creux(c,h);c.fillStyle=M.n;c.fill();c.save();c.clip();for(let i=0;i<4;i++){const k=.2+i*.2,P=[];for(let j=0;j<=8;j++){const u=j/8;P.push([h*(-.1+k*.42*sin(PI*u*.85)-u*.16),G-h*(.02+u*(.5+k*.24))])}trait(c,P,(3.4-i*.5)*ds*h/120+.8,T[i%2?1:2])}c.restore();
-  /* crête : la bande d'écume naît fine sur le dos, s'épaissit, puis se casse en griffes vers le Veilleur */
-  const lev=[],LN=20;for(let i=0;i<=LN;i++){const f=i/LN*10,j=min(9,f|0),v=f-j,a=LEV[max(0,j-1)],b=LEV[j],d=LEV[j+1],g=LEV[min(10,j+2)],cr=(p,q,r,z)=>.5*(2*q+(r-p)*v+(2*p-5*q+4*r-z)*v*v+(3*q-p-3*r+z)*v*v*v);lev.push([h*cr(a[0],b[0],d[0],g[0]),G+h*cr(a[1],b[1],d[1],g[1])+sin(t*7+f*.9)*h*.012])}
-  const nv=u=>Math.pow(u,.7)*(1-Math.pow(c1((u-.82)/.18),2)*.75)*(.86+.14*sin(u*34+t*5));
-  trait(c,lev,h*.058,M.n,nv);trait(c,lev,h*.047,M.e[0],nv);
-  for(let i=0;i<9;i++){const k=[7,9,11,12.4,13.8,15.2,16.6,18,19.4][i]|0,q=lev[min(LN,k+1)],p=lev[k],z=.35+.65*(i/8),a=at2(q[1]-p[1],q[0]-p[0])-.75+.5*R(i,7),L=h*(.1+.1*z+.05*R(i,2))*(1+.18*sin(t*9+i*2.1)),cb=.7+1.1*R(i,9)+.25*sin(t*6+i),P=[];let X=p[0],Y=p[1],A=a+.3;for(let j=0;j<=7;j++){P.push([X,Y]);X+=cos(A)*L/7;Y+=sin(A)*L/7;A-=cb/7*2}
-    const gf=u=>u<.7?1-u*.55:(1-.7*.55)*Math.sqrt(max(0,1-Math.pow((u-.7)/.3,2)));trait(c,P,h*(.02+.018*z),M.n,gf);trait(c,P,h*(.014+.016*z),M.e[0],gf);trait(c,P,h*(.007+.011*z),M.e[1],gf);const b=P[7];if(i>3)goutte(c,b[0]-h*.02,b[1]+h*(.02+.02*sin(t*8+i)),-30,60,h*(.008+.008*R(i,4)),M.e[1])}
-  trait(c,lev,h*.027,M.e[1],nv);
-  /* embruns arrachés à la crête, en larmes */
-  for(let i=0;i<12;i++){const u=(t*(1+.7*R(i,34))+R(i,31))%1,X=-h*.35+R(i,32)*h*.9+u*h*.6,Y=G-h*(1.04+R(i,33)*.16+.12*u)+u*u*h*.42;goutte(c,X,Y,60,-40+u*200,(1.6+3.2*R(i,35))*(1-u)*ds,M.e[i%3?1:0])}
-  /* bouillon au pied */
-  for(const[k,m,dy]of[[0,1,0],[1,.7,-.03]]){c.fillStyle=M.e[k];c.beginPath();for(let i=0;i<15;i++){const u=i/14,X=-h*.72+u*h*1.05,r=h*(.022+.085*R(i,41)*sin(PI*Math.pow(u,.6)))*(1+.25*sin(t*10+i*1.9))*m;c.moveTo(X+r,G+8);c.ellipse(X,G+8-r*.5+dy*h,r*1.35,r*.85,0,0,TAU)}c.fill()}
-  for(let i=0;i<7;i++){const u=(t*1.7+R(i,45))%1;goutte(c,-h*.6-u*36*ds,G+2-sin(PI*u)*h*.2*(.4+R(i,46)),-70,-120+u*240,(1.8+3*R(i,47))*(1-u*.7)*ds,M.e[1])}
-  c.restore()}
+/* ---- la vague : la matière commune, au ton de la cale, ou de l'or quand le Veilleur la reprend ---- */
+function vague(c,x,h,al,t,amb){LB.matiere.vague(c,x,424,h,al,t,amb?'or':'cale')}
 
 /* ---- le mur de la cale : l'Ancien le frappe du revers du poing. Le mur lui-même (entier, troué, éventré) est dessiné par le décor ; ici : son état, l'éclat, les planches, l'eau ---- */
 const MUR={x:940,y:220,x0:852,l:[52,70,94,118]};

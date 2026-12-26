@@ -100,7 +100,7 @@ function portee(g,z,haut,ep,f){ctx.save();ctx.translate(DX(),DY());const ok=port
 function hors(f){ctx.save();ctx.translate(DX(),DY());if(etat().k>.06)coupe(ctx);ctx.translate(-DX(),-DY());f();ctx.restore()}
 /* l'eau qui claque au bord du dôme quand elle monte dessus */
 function bord(th,t0,s){const u=(gt-t0)/.5;if(u<0||u>1||etat().k<.2)return;const d=th.dir===1?-1:1,x=HX+d*(R+4);ctx.save();ctx.fillStyle=th.k==='wail'?'#e9e1ff':'#dff6ee';ctx.beginPath();
-  for(let i=0;i<16;i++){const a=PI*.5-d*(.1+.9*H1(i,3)),v=(90+150*H1(i,4))*s,X=x+Math.cos(a)*v*u,Y=GY-6-Math.sin(a)*v*u+260*u*u*s,r=(1.2+2.6*H1(i,5))*(1-u)*s;ctx.moveTo(X+r,Y);ctx.arc(X,Y,r,0,TAU)}ctx.fill();ctx.restore()}
+  for(let i=0;i<16;i++){const a=PI*.5-d*(.1+.9*H1(i,3)),v=(90+150*H1(i,4))*s,X=x+Math.cos(a)*v*u,Y=GY-6-Math.sin(a)*v*u+260*u*u*s,r=(1.2+2.6*H1(i,5))*(1-u)*s;LB.matiere.petale(ctx,X,Y,r*1.7,Math.atan2(-Math.sin(a)*v+520*u*s,Math.cos(a)*v),.55)}ctx.fill();ctx.restore()}
 /* la vague de larmes : à la vitesse du sort jusqu'à lui, puis au pas du tenir */
 function larmes(th){const Wl=SP.wail,sc=wailSrc(th),x0=sc.x0,d=-th.dir,m=Wl.reach+Wl.edge,xe=HX+d*m,k=(gt-th.tl)/(th.ti-th.tl),h1=128,v=(m+R+Z.queue*h1)/th.pas,x=k<1?lerp(x0,xe,k):xe-d*v*(gt-th.ti),fin=th.dir===1?1-eio(clamp((x-HX-R-h1)/300,0,1)):1,hw=lerp(36,h1,eout(clamp((gt-th.tl)/.6,0,1)))*fin;if(hw<5||x<-h1*2||x>W+h1*2)return;
   for(let i=0;i<2;i++)wxRide(x0,(gt-th.tl)/.9-i*.16,70,.9,'200,170,255');hors(()=>WX.wail(th,x,hw,fin));
