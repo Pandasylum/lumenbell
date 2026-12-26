@@ -93,4 +93,4 @@ const file=(F,t)=>image(F.t,t,1);
 /* la lanterne : un vrai balancier, poussé par sa main */
 function balance(F){const n=Math.round(F.len*120),A=[];let a=0,v=0,m1=null,m2=null;for(let i=0;i<=n;i++){const p=pose(F,i/120),x=p.g.x+p.q.x;if(m2!=null){const acc=(x-2*m1+m2)*14400;v+=(-26*Math.sin(a)-cl(Math.abs(acc)/500)*Math.sign(acc)*2.9-1.8*v)/120;a+=v/120}m2=m1;m1=x;A.push(a)}return t=>A[Math.max(0,Math.min(n,Math.round(t*120)))]}
 function monter(F){F.b=bake(F);F.t=tisse(F);F.bal=balance(F);return F}
-return{U,ecran,sol,pied,pose,monter,peint,ombre,pan,file,EST,sm,w,courbe}})();
+return{U,ecran,sol,pied,allant:(F,t)=>Math.abs(lire(F.b,t+.06).x-lire(F.b,Math.max(0,t-.06)).x)/.12,pose,monter,peint,ombre,pan,file,EST,sm,w,courbe}})();
