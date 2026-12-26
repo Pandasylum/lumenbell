@@ -23,3 +23,5 @@ PLANS.push({g:'IV. Le Scribe',id:'arr3',lab:'Il arrive et gèle',rate:0,fait:vid
 /* un pan de tour pour rien : ce qu'il arrache dans l'attaque 5 */
 PLANS.push({g:'V. Le Désenchaîné',id:'arr4',lab:'Il arrive et arrache',rate:0,fait:vide(6.6,(c,t,a)=>{E7.desenchaine(c,t-3,a)},()=>[1.06,320,236])},{g:'V. Le Désenchaîné',id:'a5',lab:'Dans l’attaque de la tour',rate:0,dif:'FND',noms:{},fait:AI7(5)},...RESTE('V. Le Désenchaîné',4));
 PLANS.push({g:'VI. Le Dragon',id:'arr5',lab:'Il arrive et souffle',rate:0,fait:vide(6.4,(c,t,a)=>{E7.dragon(c,t-3,a)},()=>[1.06,320,226])},{g:'VI. Le Dragon',id:'a6',lab:'Dans l’attaque du cri',rate:0,dif:'FND',noms:{},fait:AI7(6)},{g:'VI. Le Dragon',id:'a6p',lab:'Dans l’attaque du cri, tour perdue',rate:0,dif:'FND',noms:{},fait:m=>P3.scene(A6(m.d,m.rate,1),m)},...RESTE('VI. Le Dragon',5));
+/* les six ensemble : derrière nous, puis au rayon ultime */
+PLANS.push({g:'Les six',id:'a8',lab:'Au rayon ultime',rate:0,dif:'FND',noms:{},fait:m=>P3.scene(A8(m.d,m.rate),m)});
