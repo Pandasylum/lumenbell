@@ -66,8 +66,8 @@ const FXN=(()=>{
   function braise(c,x,y,R,t){const M=LB.matiere,L=[];for(let i=0;i<9;i++)L.push([x+Math.cos(i*2.4+t*4)*R*.5,y+Math.sin(i*2.4+t*4)*R*.5,R*.62]);M.masse(c,'feu',L,.5);M.nuage(c,'feu',[[x,y,R*.7]],.95,.95);for(let i=0;i<7;i++)M.langue(c,x+Math.cos(i*.9+t)*R*.6,y+Math.sin(i*.9+t)*R*.6,i*.9+t+.4,R*1.3,i,t)}
   /* onde de flammes : une crête qui déferle, penchée vers sa cible, et sa traîne basse */
   function vague(c,x,y,H,sg,t){const M=LB.matiere,h_=M.H,P=[],B=[],haut=v=>H*Math.pow(1-v*.93,1.15);
-    /* derrière, le feu qu'elle laisse dans l'air ; il se défait avant le haut des flammes et ne touche pas le sol */for(let i=0;i<12;i++){const v=(i+.5)/12,h=haut(v)*(.7+.3*h_(i,3));P.push([x-sg*(18+215*v),y-h*.45,h*.24+4])}M.nuage(c,'feu',P,.22,.7);
-    /* les flammes, du fond vers nous : leurs pieds ne s'alignent pas, la plus haute mène */const L=[];for(let i=0;i<22;i++){const v=i/21,p=h_(i,6);L.push([v,p,haut(v)*(.72+.42*h_(i,4)),i])}L.sort((a,b)=>a[1]-b[1]);for(const[v,p,h,i]of L)M.foyer(c,x-sg*(235*v+(h_(i,7)-.5)*16),y-5+13*p,16+h*.17,h*1.1,t,i+3,sg*h*.42);
+    /* derrière, le feu qu'elle laisse dans l'air ; il se défait avant le haut des flammes et ne touche pas le sol */for(let i=0;i<12;i++){const v=(i+.5)/12,h=haut(v)*(.7+.3*h_(i,3));P.push([x-sg*(18+215*v),y-h*.5,h*.33+4])}M.nuage(c,'feu',P,.24,.85);M.nuage(c,'feu',P.map(q=>[q[0],q[1]+q[2]*.5,q[2]*.72]),.42,.7);
+    /* les flammes, du fond vers nous : leurs pieds ne s'alignent pas, la plus haute mène */const L=[];for(let i=0;i<22;i++){const v=i/21,p=h_(i,6);L.push([v,p,haut(v)*(.72+.42*h_(i,4)),i])}L.sort((a,b)=>a[1]-b[1]);for(const[v,p,h,i]of L)M.foyer(c,x-sg*(235*v+(h_(i,7)-.5)*16),y-5+13*p,19+h*.2,h*1.42,t,i+3,sg*h*.42);
     for(let i=0;i<18;i++){const v=h_(i,8);B.push([x-sg*(230*v-6),y+2+9*h_(i,9),(5+9*h_(i,10))*(1-.6*v)])}M.nuage(c,'feu',B,.6,.75)}
   /* gerbe d'explosion : une masse de feu à langues courbes qui s'ouvre, se creuse et se défait en lambeaux */
   function gerbe(c,u,B,t){if(u<1)LB.matiere.boom(c,0,0,u*.9,112*B,{ton:'feu',dur:.9,seed:5})}

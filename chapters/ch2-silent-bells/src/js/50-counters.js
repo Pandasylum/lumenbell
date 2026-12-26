@@ -123,9 +123,9 @@ function draw(){
   const vg=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   if(S.cine)cineOverlay();
   if(S.rings&&!propre()&&!F_)for(const r of S.rings){const u=1-r.life/SHOCK.ringLife;ctx.save();ctx.translate(0,ACT_DY[ph]);RING_T[0]=r.c;LB.fx.onde(ctx,r.x,r.y,18+120*u,18+120*u,Math.max(.01,u),13,RING_T,r.x);ctx.restore()}
-  if(S.flashHit>0&&!propre()&&!F_){ctx.fillStyle=`rgba(255,255,255,${S.flashHit*LB.access.voile()})`;ctx.fillRect(0,0,W,H)}
+  if(S.flashHit>0&&!propre()&&!F_){const h=heartPos();LB.matiere.lueur(ctx,h.x,h.y,560,'255,244,214',S.flashHit*LB.access.voile())}
   if(S.mode==='play'&&S.phase===3&&S.form===2&&gt-S.roarT<.35){   // la Sans-Fond seule : les trois autres ont leur réveil (52-rages.js)
-    ctx.fillStyle=`rgba(230,250,245,${.3*(1-(gt-S.roarT)/.35)})`;ctx.fillRect(0,0,W,H)}
+    const h=heartPos();LB.matiere.lueur(ctx,h.x,h.y-60,620,'214,248,240',.34*(1-(gt-S.roarT)/.35)*LB.access.voile())}
   const hk=gt-S.hurtT;if(hk<.3){ctx.fillStyle=`rgba(255,40,30,${.25*(1-hk/.3)})`;ctx.fillRect(0,0,W,H)}
 }
 

@@ -283,7 +283,7 @@ function drawQueueFx(a,h,d,i){
 }
 /* vague de flammes découpées : de x0 (poings) à x1 (garde) ; u avancée (0 à 1), fin = secondes depuis l'arrivée */
 const k3vague=(c,x0,x1,u,fin,tm)=>{if(u<0)return;const x=k3l(x0,x1,k3cl(u)),sg=x1<x0?-1:1,m=fin<0?.45+.55*k3ez(u*2):1-k3ez(fin/.34);
-    if(m>.02){colGlow(c,x,DECK-50,150,'255,130,50',.22*m);FXN.vague(c,x,DECK+6,196*m,sg,tm)}
+    if(m>.02){colGlow(c,x,DECK-50,160,'255,130,50',.32*m);FXN.vague(c,x,DECK+6,196*m,sg,tm)}
     /* les pavés qu'elle arrache, de toutes tailles, chacun à son passage */const span=Math.max(.2,ONDE.vg-ONDE.imp);if(!reduce)for(let i=0;i<5;i++)LB.matiere.eclats(c,k3l(x0,x1,(i+.6)/5),DECK,(u-(i+.6)/5)*span,5,250,52+i*7,{an:-1.57+.35*(x1<x0?-1:1),ouv:1.5,sol:DECK+5,s:1.15,vie:.9});
     if(fin>0&&fin<.6){const k1=Math.min(1,.35+fin*2.6),k0=k3ez((fin-.18)/.42),z=Math.pow(1-fin/.6,.7),ox=x1-4*sg,oy=DECK-46;[[-10,-70,30,-170,120,-178,20],[10,-44,70,-96,150,-84,15],[8,14,56,40,150,40,13]].forEach((q,i)=>LB.fx.langue(c,[[ox,oy],[ox+q[0]*-sg*-1,oy+q[1]],[ox+q[2]*sg*.6,oy+q[3]],[ox+q[4]*sg*.8,Math.min(DECK,oy+q[5])]],q[6],k0,k1,z,tm+i*3))}};
 /* il aspire le feu : traits de braise qui convergent vers son cœur */

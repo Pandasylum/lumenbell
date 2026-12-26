@@ -11,17 +11,12 @@ NV.gerbe=LB.fx.gerbe;
 /* foudre : la ligne pousse de a vers b (k 0..1), se fend, s'amincit ; seed fixe le tracé, sauts nets */
 const T_OR=['rgba(255,176,60,.34)','#ffd066','#fffbe8'],T_FR=['rgba(70,190,240,.34)','#8fefff','#f6ffff'];
 NV.foudre=(c,a,b,o={})=>{o.T=o.or?T_OR:T_FR;const p=LB.fx.eclair(c,a,b,o),x=p[0],y=p[1];if((o.k==null||o.k>0)&&(o.al==null||o.al>0))lueur(c,x,y,(o.w||4)*7,o.or?OR:FR,.8*(o.al==null?1:o.al));return[x,y]};
-/* faisceau : nappe extérieure, plan franc, cœur blanc, poussières qui dérivent, tache nette au sol. Même emprise que le jeu (w1 de chaque côté) */
-NV.cone=(c,s,tx,w0,w1,al,t,sol=G+4)=>{if(al<=0)return;const[ox,oy]=s,P=(a,b)=>{c.beginPath();c.moveTo(ox,oy-w0*a);c.lineTo(tx-w1*b,sol);c.lineTo(tx+w1*b,sol);c.lineTo(ox,oy+w0*a);c.closePath()},dx=tx-ox,dy=sol-oy;c.save();c.globalAlpha*=al;c.globalCompositeOperation='screen';
-  const f=(a0,a1,rgb)=>{const g=c.createLinearGradient(ox,oy,tx,sol);g.addColorStop(0,`rgba(${rgb},${a0})`);g.addColorStop(1,`rgba(${rgb},${a1})`);return g};
-  P(1.15,1);c.fillStyle=f(.62,.24,'96,214,240');c.fill();P(.8,.68);c.fillStyle='rgba(150,240,255,.36)';c.fill();P(.42,.3);c.globalCompositeOperation='source-over';c.fillStyle='rgba(238,255,255,.82)';c.fill();
-  /* lames de lumière qui glissent dans le cône */
-  c.fillStyle='rgba(220,252,255,.20)';c.beginPath();for(let i=0;i<4;i++){const u=((i*.29+t*.35)%1)*2-1,v=u+.10;c.moveTo(ox,oy);c.lineTo(tx+w1*u*.95,sol);c.lineTo(tx+w1*Math.min(1,v)*.95,sol);c.closePath()}c.fill();
-  c.fillStyle='#f4ffff';c.beginPath();for(let i=0;i<18;i++){const u=(H1(i,1)+t*(.10+.12*H1(i,2)))%1,q=(H1(i,3)*2-1)*.86,x=ox+dx*u+q*lp(w0,w1,u)*.9,y=oy+dy*u+Math.sin(t*2+i)*3,r=(.5+1.2*H1(i,4))*Math.sin(PI*u);c.moveTo(x+r,y);c.arc(x,y,r,0,TAU)}c.fill();
-  /* la tache au sol : ellipse nette, bord brillant, gouttes de lumière */
-  c.fillStyle='rgba(150,240,255,.42)';c.beginPath();c.ellipse(tx,sol,w1,w1*.15+2,0,0,TAU);c.fill();c.fillStyle='rgba(242,255,255,.85)';c.beginPath();c.ellipse(tx,sol,w1*.5,w1*.07+1.4,0,0,TAU);c.fill();c.restore();
+/* faisceau : la lumière commune, de la lampe au sol, et sa tache. Même emprise que le jeu (w1 de chaque côté) */
+NV.cone=(c,s,tx,w0,w1,al,t,sol=G+4)=>{if(al<=0)return;const[ox,oy]=s,M=LB.matiere,dx=tx-ox,dy=sol-oy,l=Math.hypot(dx,dy)||1,ry=w1*.15+2,q=w1*Math.abs(dx)/l;c.save();
+  /* il va un peu plus loin que le sol, et c'est le sol qui l'arrête */c.beginPath();c.rect(-400,-500,2000,500+sol+ry*.6);c.clip();M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al,t,'claire',{nl:7,ng:18});c.restore();
+  M.tache(c,tx,sol,w1*1.15,ry*1.5,al,'claire');
   c.save();c.globalAlpha*=al;c.fillStyle='#eaffff';c.beginPath();for(let i=0;i<9;i++){const u=(t*2.1+i/9)%1,x=tx+((i*.618)%1*2-1)*w1*.95,y=sol-u*(16+w1*.24)*(.5+H1(i,6)),r=(1-u)*2.3;c.moveTo(x+r,y);c.ellipse(x,y,r*.7,r*1.3,0,0,TAU)}c.fill();c.restore();
-  lueur(c,ox,oy,w0*2.1+8,'200,250,255',.85*al)};
+  lueur(c,ox,oy,w0*2.1+8,'200,250,255',.7*al)};
 NV.faisceau=(c,s,tx,full,al)=>{if(al<=0)return;if(full){if(!SUR.rayon(c,s,tx,52,al,rt))NV.cone(c,s,tx,13,52,al,rt);return}
   /* annonce : un fil de lumière, de la lampe au sol, avec une perle qui le parcourt */
   const[ox,oy]=s,t=rt;c.save();c.globalAlpha*=cl(al);c.globalCompositeOperation='screen';c.fillStyle='rgba(120,226,246,.34)';c.beginPath();c.moveTo(ox,oy-2);c.lineTo(tx-7,G+4);c.lineTo(tx+7,G+4);c.lineTo(ox,oy+2);c.fill();c.fillStyle='rgba(236,255,255,.8)';c.beginPath();c.moveTo(ox,oy-.8);c.lineTo(tx-1.8,G+4);c.lineTo(tx+1.8,G+4);c.lineTo(ox,oy+.8);c.fill();c.restore();

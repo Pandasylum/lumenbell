@@ -24,8 +24,8 @@ function eclatNet(x,y,s,ang,b,fil){if(s<=0)return;const f=cos(b||0),k=s/22,q=Mat
   ctx.restore()}
 function lame(x,y,u,a,b,al,im){if(al<=0||u<=0)return;const f=cos(b||0),o=ctx.globalAlpha;ctx.save();ctx.globalAlpha=o*al;ctx.translate(x,y);ctx.rotate(a);const k=u/22;ctx.scale(k*(Math.abs(f)*.78+.22)*(f<0?-1:1),k);ctx.drawImage(im||VO.lame(),-20,-32,44,60);
   if(f>.9){ctx.globalAlpha=o*al*(f-.9)*6;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-2,-23);ctx.lineTo(4,-6);ctx.lineTo(-2,12);ctx.lineTo(-8,-4);ctx.fill()}ctx.restore()}
-/* croissant de son : bande pleine, pointes effilées, le ventre vers l'avant (repère tourné par l'appelant) */
-function croissant(r,e,av,col,fr){const j=fr?sin(gt*44+r)*fr*.012:0,R=r*(1+j),a=Math.max(1,av+e*.5),b=Math.max(.5,av-e*.5);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(-av*.35,0,a,R,0,-Math.PI/2,Math.PI/2);ctx.ellipse(-av*.35-e*.1,0,b,R,0,Math.PI/2,-Math.PI/2,true);ctx.closePath();ctx.fill()}
+/* une onde de son, d'or par défaut : l'onde commune */
+const onde=(r,e,av,n)=>LB.matiere.cri(ctx,0,0,0,r,av,e*1.2,gt,n||'or',1);
 /* ---- d'où sort la voix : la gorge du corps i ---- */
 const gorgeP=i=>{const g=voVu(i,'gor');if(g)return g;const p=voicePos(i),k=(VK[i]||1)*.95;return{x:p.x,y:p.y-14*k}};
 /* filets de voix : de la gorge à l'orbe, en continu, pendant toute la charge */
@@ -61,7 +61,7 @@ function eclatOrbe(x,y,r,u,vx,vy,ty,ill,sd){if(u<=0||u>=1)return;const T=TON[ty|
 /* ---- larmes ---- */
 function larme(x,y,r,vy,al){ctx.save();ctx.globalAlpha*=al;const h=r*(2+vy*2.6);ctx.beginPath();ctx.moveTo(x,y-h);ctx.bezierCurveTo(x+r*.35,y-h*.5,x+r,y-r*.7,x+r,y);ctx.arc(x,y,r,0,Math.PI);ctx.bezierCurveTo(x-r,y-r*.7,x-r*.35,y-h*.5,x,y-h);ctx.fillStyle='#4b3aa6';ctx.fill();
   ctx.beginPath();ctx.moveTo(x-r*.05,y-h*.86);ctx.bezierCurveTo(x-r*.1,y-h*.5,x-r*.82,y-r*.6,x-r*.8,y+r*.05);ctx.quadraticCurveTo(x-r*.3,y+r*.5,x+r*.1,y-r*.1);ctx.quadraticCurveTo(x+r*.2,y-h*.4,x-r*.05,y-h*.86);ctx.fillStyle='#a99cf8';ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(x-r*.36,y-r*.08,r*.2,r*.36,.2,0,TAU);ctx.fill();ctx.restore()}
-return{TON,rub,esquille,eclatNet,lame,lameOr,lameVi,croissant,gorgeP,filets,orbe,eclatOrbe,larme}})();
+return{TON,rub,esquille,eclatNet,lame,lameOr,lameVi,onde,gorgeP,filets,orbe,eclatOrbe,larme}})();
 /* ---- éclats de la pluie et de la danse : même départ, mêmes haltes, même arrivée, mais une courbe continue au lieu de segments ---- */
 function fragPos(th,at){const m=th.fa?faceMirror():shardPos(th.si),k=clamp((at-th.t0)/th.fd,0,1),hx=m.x+(th.fi-(th.fn-1)/2)*46,hy=m.y-34+(th.fi%2)*18,Q=th.way?(th.fa?[m,...th.way]:[m,...th.way,{x:hx,y:hy}]):[m,{x:hx,y:hy}],L=Q.length-1;
   const e=1-Math.pow(1-k,1.55),u=Math.min(e*L,L-1e-6),i=Math.floor(u),f=u-i,p0=Q[Math.max(0,i-1)],p1=Q[i],p2=Q[i+1],p3=Q[Math.min(L,i+2)],cr=(a,b,c,d)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f),r=clamp((k-.85)/.15,0,1);
@@ -85,7 +85,7 @@ function drawTears(th){const c=wailSrc(th),T0=Math.max(th.t0,th.tl-.75),f=clamp(
   for(let i=0;i<6;i++){const u=(gt*1.9+i/6)%1,s=i%2?1:-1;ctx.fillStyle='rgba(222,214,255,.9)';ctx.beginPath();ctx.arc(x0+s*(8+26*VO.H(i,5))*u*1.3,GY+2-60*(.4+.6*VO.H(i,6))*u*(1-u),1.9*(1-u*.5),0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=k0;const b=clamp((gt-th.tl+.3)/.3,0,1);if(b>0&&gt<th.tl)tearWave(x0,36*b*b,th.ill,b,gt);
   ctx.restore()}
-/* ---- le Cri : elle aspire, le verre s'ouvre, le son part en croissants pleins ---- */
+/* ---- le Cri : elle aspire, le verre s'ouvre, le son part en ondes (pièce commune) ---- */
 function criAspire(o,g,s){if(g<=0||g>=.999)return;ctx.save();ctx.globalAlpha*=Math.min(1,g*3);
   for(let i=0;i<26;i++){const u=(gt*1.25+VO.H(i,2))%1,a=VO.H(i,3)*Math.PI*2,R=(90+VO.H(i,4)*150)*s,tw=1.1*(i%2?1:-1),px=v=>o[0]+Math.cos(a+tw*v)*R*(1-v)*(1-v*.25),py=v=>o[1]+Math.sin(a+tw*v)*R*.8*(1-v)*(1-v*.25);ctx.globalAlpha=Math.min(1,g*3)*Math.sin(Math.PI*Math.min(1,u*1.05))*.95;LB.fx.ruban(ctx,px,py,Math.max(0,u*1.15-.4),Math.min(1,u*1.15),.3+.42*u,gt,i%3?VS.TON.souf:VS.TON.vio)}
   for(let i=0;i<8;i++){const u=(gt*.9+VO.H(i,12))%1,a=VO.H(i,13)*Math.PI*2+u*1.4,R=(1-u*u)*(120+VO.H(i,14)*90)*s;VS.lame(o[0]+Math.cos(a)*R,o[1]+Math.sin(a)*R*.8,(5+3*VO.H(i,15))*(1-u*.6),a+u*5,gt*5+i,Math.sin(Math.PI*u))}
@@ -105,10 +105,10 @@ function criDraw(th){if(gt>=th.ti+.4)return;const w=th.w,E=criEtat(w),vp=voicePo
   const e=gt-th.tl,k=e/(th.ti-th.tl),I=criPt(),an=Math.atan2(I.y-o[1],I.x-o[0]),n=th.big?6:5;
   if(k>0&&k<1.28){
     for(let j=n-1;j>=0;j--){const u=k-j*.075;if(u<=0||u>1.22)continue;const f=u>1?1-(u-1)/.22:Math.min(1,u*7),r=(22+u*(th.big?122:68)*(1-j*.06)),ep=(th.big?24:16)*(1-j*.11)*(.55+.45*Math.min(1,u*3));
-      ctx.save();ctx.globalAlpha*=f;ctx.translate(lerp(o[0],I.x,u),lerp(o[1],I.y,u));ctx.rotate(an);VS.croissant(r*1.03,ep*1.9,r*.42,'#1a0838',2);VS.croissant(r,ep*1.3,r*.42,j%2?'#7345cf':'#8d5cf0',2);VS.croissant(r*.9,ep*.42,r*.42+ep*.40,'#f3eaff',2);ctx.restore()}
+      ctx.save();ctx.globalAlpha*=f;LB.matiere.cri(ctx,lerp(o[0],I.x,u),lerp(o[1],I.y,u),an,r,r*.42,ep*1.25,gt,'voix',j);ctx.restore()}
     /* éclats de voix entraînés par la première onde */
     for(let i=0;i<(th.big?12:7);i++){const u=k-.05-VO.H(i,31)*.22;if(u<=0||u>1.1)continue;const s=(VO.H(i,32)-.5)*2*(20+u*(th.big?120:60)),X=lerp(o[0],I.x,u)-Math.sin(an)*s,Y=lerp(o[1],I.y,u)+Math.cos(an)*s;VS.lame(X,Y,6+5*VO.H(i,33),an+Math.PI/2+gt*6*(i%2?1:-1),gt*8+i,Math.min(1,u*6)*(u>1?0:1),i%2?VS.lameVi():null)}}
-  if(th.big){const a=.30-(gt-th.ti)*1.1;if(gt>=th.ti&&a>0){ctx.fillStyle=`rgba(196,164,255,${a})`;ctx.fillRect(-40,-40,W+80,H+80)}}
+  if(th.big){const a=.30-(gt-th.ti)*1.1;if(gt>=th.ti&&a>0){LB.matiere.lueur(ctx,I.x,I.y,620,'196,164,255',a)}}
   if(gt>=th.ti&&gt<th.ti+.4){const u=(gt-th.ti)/.4;for(let i=0;i<9;i++){const a=an+Math.PI+(i-4)*.34,r=14+(th.big?110:64)*(1-(1-u)*(1-u))*(.6+.4*VO.H(i,41));VS.lame(I.x+Math.cos(a)*r,I.y+Math.sin(a)*r+30*u*u,8*(1-u*.5),a+u*6,gt*9+i,1-u,i%2?VS.lameVi():null)}}}
 /* ---- toutes les attaques en vol (même lecture des menaces que le jeu) ---- */
 function drawOrbs(){
