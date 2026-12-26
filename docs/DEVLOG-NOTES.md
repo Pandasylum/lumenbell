@@ -586,3 +586,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre I : la scène de fin garde le sommet comme le combat l'a laissé, avec le marteau, les blocs et les dalles brisées. Rien ne se découvre plus au bord de l'écran quand ça tremble.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : la porte, le rempart et la brèche sont repeints ; le bois casse en fibres, la pierre en vraies pierres, la poussière s'étire au lieu de rouler en boules.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : dans les grands contres, ce sont de vrais morceaux du rempart qui volent ; à la fin, l'anneau de fer est rouillé et sa gravure se lit mieux.
+- 26 déc. 2026 · Chapitre II : plus de bande au bord de l'écran quand ça tremble.
