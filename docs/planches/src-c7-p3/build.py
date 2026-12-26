@@ -103,7 +103,7 @@ def script(p):
     js=un(js,"function points(G,t){","const mainP=(p,q)=>{const s=p.V(24+(q.tw||0),-56+(q.rl||0)),X=s[0]-p.g.x,Y=-s[1],mou=(v,m)=>v<=m-8?v:v>=m+8?m:m-Math.pow(m+8-v,2)/32,y=mou(q.hy,Y+40),b=sm(w(y,Y-26,Y+2));return[mou(p.bx+q.hx-3,X+lp(12,-27,b)),y]};\nfunction points(G,t){")
     js=un(js,"h:[p.bx+q.hx-(p.S>.5?0:3),q.hy]","h:p.S>.5?[p.bx+q.hx,q.hy]:mainP(p,q)");js=un(js,"main:L(p.bx+q.hx-3,q.hy)","main:L(...mainP(p,q))")
     # sa cape : arrachée au-dessus du genou à la fin de la phase II (Kevin, 26 déc. 2026) ; elle ne touche plus ni botte, ni sol (F.court, src-c7-p2/manteau.js)
-    js=un(js,"lourd:1,us:F.us,","lourd:1,court:1,us:F.us,")
+    js=un(js,"lourd:1,us:F.us,cut:F.cut,","lourd:1,court:1,us:F.us,")
     # soulevé, puis relâché, le tissu suit son corps de plus près
     js=un(js,"vm=F.lourd?1.9:4,","vm=F.lourd?1.9+1.9*Math.max(...[0,.15,.3,.45].map(d=>F.L[0].sus?cl(F.L[0].sus(Math.max(0,t-d))[1]/14):0)):4,")
     js=un(js,"function pied(L,t){let","function pied(L,t){const R=pied_(L,t);if(L.sus){const s=L.sus(t);R.x+=s[0];R.h+=s[1];R.th-=.55*cl(s[1]/22)}return R}\nfunction pied_(L,t){let")
