@@ -1,7 +1,7 @@
 /* ---------- les scènes de phase : les plans des cinématiques validées, joués dans le jeu (dessin : 19-y-scenes.js) ----------
    SC[phase] = { entree, fin } ; n : le plan, d : sa durée (s), dit : [début, fin] de chaque phrase du texte (TXT), jamais pendant un coup ; sons : [clé de SFX, instant, volume], en secondes du plan.
    fin : elle prend la suite du dernier contre. tue : seconde du plan où le boss tombe à 0 PV, de : celle où le combat laisse la place à la scène ; entre les deux, l'ultime finit de se jouer.
-   passages[i] : entre la partie i+1 et la suivante (S.sc.q = 'passage1'… est aussi la clé de son texte) ; mêmes champs, tue négatif : secondes laissées au contre avant la première image. fondu : la dernière image du combat s'efface sur la scène.
+   passages[i] : entre la partie i+1 et la suivante (S.sc.q = 'passage1'… est aussi la clé de son texte) ; mêmes champs, tue négatif : secondes laissées au contre avant la première image. fondu : la dernière image du combat s'efface sur la scène ; eclat : ils n'y sont pas à la même place, une lueur couvre le passage au lieu de les montrer en double.
    La musique (musique-s-pNin, musique-s-pNout, musique-s-pNmid1…) part avec la scène et baisse d'elle-même sous les phrases. */
 /* les secondes où il hisse la chaîne, dans le plan 10 (traction6.js) */
 const TRACTION=[5.75,6.95,8.15,9.35,10.5,11.6,13.05].flatMap((h,i)=>[['chaine',h+8.5,i?1:.75],...(i>1?[['porte',h+8.72,.42]]:[])]);
@@ -25,7 +25,7 @@ function avanceS(){const e=gt-S.t0;
   if(S.mode!=='intro'&&S.mode!=='ko')return;
   if(S.d.trial){if(S.mode==='intro')carteEntree();else if(e>=(scene6().de||0)-(scene6().tue||0))S.sc.suite();return}
   const X=scene6(),t=tScene();while(S.sc.sons.length&&t>=S.sc.sons[0][1]){const s=S.sc.sons.shift();son(s[0],s[2])}
-  if(X.fondu&&!S.sc.vu&&enScene()){S.sc.vu=1;photo()}
+  if(X.fondu&&!S.sc.vu&&enScene()){S.sc.vu=1;photo();if(PH)PH.e=X.eclat}
   if(t>=X.d)S.sc.suite()}
 /* vrai quand l'image est celle de la scène ; après elle, sa dernière image reste derrière la carte */
 const enScene=()=>S.sc&&!S.d.trial&&tScene()>=(scene6().de||0);
@@ -33,9 +33,12 @@ function peintScene(c){const X=scene6(),t=tScene();PLANS.scenes(S.ph,X);if(t>=(X
 /* ce qu'il dit, au bas de l'image */
 function legende6(c,X,t){const i=X.dit.findIndex(([a,b])=>t>=a&&t<b);if(i<0)return;const L=TXT[S.ph][S.sc.q]().split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/),[a,b,n]=X.dit[i],k=X.dit.slice(0,i).reduce((s,d)=>s+(d[2]||1),0);phrase6(c,X.dit.length>1?L.slice(k,k+(n||1)).join(' '):L.join(' '),t,a,b)}
 function phrase6(c,txt,t,a,b){const k=Math.min(1,(t-a)/LEG.fondu,(b-t)/LEG.fondu);if(k<=0)return;
-  c.save();c.globalAlpha=k;const g=c.createLinearGradient(0,H-LEG.haut,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+LEG.ombre+')');c.fillStyle=g;c.fillRect(0,H-LEG.haut,W,LEG.haut);
+  c.save();c.globalAlpha=k;const g=c.createLinearGradient(0,H-LEG.haut,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+LEG.ombre+')');c.fillStyle=g;c.fillRect(-300,H-LEG.haut,W+600,LEG.haut);
   c.font='500 '+LEG.corps+'px '+LB.FONT.body;c.textAlign='center';c.fillStyle='#f1e8dc';const M=[''];for(const m of txt.split(' ')){const q=M[M.length-1],n=q?q+' '+m:m;if(q&&c.measureText(n).width>LEG.large)M.push(m);else M[M.length-1]=n}
   M.forEach((m,j)=>c.fillText(m,W/2,LEG.y+(j-(M.length-1)/2)*LEG.ligne+8));c.restore()}
 /* de la scène au combat : la dernière image de la scène s'efface sur la première du combat */
 let PH=null;const photo=()=>{const w=LB.ailes.rw(toile),h=toile.height;if(!w||S.d.trial)return;PH={L:document.createElement('canvas'),t:gt};PH.L.width=w;PH.L.height=h;PH.L.getContext('2d').drawImage(toile,0,0)};
-function fondu6(c){if(!PH)return;const k=1-(gt-PH.t)/TPS.fondu;if(k<=0||S.mode!=='play'&&!(S.sc&&S.sc.vu)){PH.L.width=PH.L.height=0;PH=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=k*k*(3-2*k);c.drawImage(PH.L,0,0);c.restore()}
+/* elle vient du cœur de la brèche, claire au milieu, violette au bord */const ECLAT={monte:.26,tombe:.6,x:610,y:220,r:760,cols:[[0,'238,224,255'],[.28,'186,140,255'],[.62,'98,50,190'],[1,'30,12,72']]};
+function eclat6(c){const d=gt-PH.t,u=d<ECLAT.monte?d/ECLAT.monte:1-(d-ECLAT.monte)/ECLAT.tombe,a=Math.max(0,u*u*(3-2*u));if(u<=0&&d>ECLAT.monte||S.mode!=='play'&&!(S.sc&&S.sc.vu)){PH.L.width=PH.L.height=0;PH=null;return}
+  if(d<ECLAT.monte){c.save();LB.ailes.raw(c);c.drawImage(PH.L,0,0);c.restore()}c.save();const g=c.createRadialGradient(ECLAT.x,ECLAT.y,10,ECLAT.x,ECLAT.y,ECLAT.r);for(const [p,k] of ECLAT.cols)g.addColorStop(p,'rgba('+k+','+a+')');c.fillStyle=g;c.fillRect(-300,-60,W+600,H+120);c.restore()}
+function fondu6(c){if(!PH)return;/* éclairs réduits : le fondu simple */if(PH.e&&LB.access.voile()>=1)return eclat6(c);const k=1-(gt-PH.t)/TPS.fondu;if(k<=0||S.mode!=='play'&&!(S.sc&&S.sc.vu)){PH.L.width=PH.L.height=0;PH=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=k*k*(3-2*k);c.drawImage(PH.L,0,0);c.restore()}
