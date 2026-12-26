@@ -19,19 +19,23 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(3),J={contres:0,vus
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message))errs.push(d+' : '+e.message)});await pg.goto('file://'+path.resolve(__dirname,'../site/ch5/index.html'));await pg.evaluate(()=>window.__avance(500));
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
+    const H=require('./succes')(pg,d,errs);
     const robot=o=>pg.evaluate(async([o,src])=>(0,eval)('('+src+')')(o),[o,ROBOT.toString()]),
       part=(n,o)=>pg.evaluate(n=>{const Z=window.__lbTest.chap;Z.entre(3,null,n);Z.reessaie()},n).then(()=>robot(o)),
       dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)},
       rages=(r,c)=>r.vus.includes('rage1'+c)&&(d!=='hard'||r.vus.includes('rage2'+c));
     await pg.evaluate(d=>window.__lbTest.chap.commence(d,true),d);
-    let r=await part(1,{joue:1,max:260});dit('partie 1 sans faute',r,r.mode==='ko'&&r.perdus===0&&!r.bond&&rages(r,'a')&&/ultime1/.test(r.vus));
+    await H.raz();let r=await part(1,{joue:1,max:260});dit('partie 1 sans faute',r,r.mode==='ko'&&r.perdus===0&&!r.bond&&rages(r,'a')&&/ultime1/.test(r.vus));
+    await H.voir('partie 1 sans faute',['5-percer'],['5-vie'],['5-deux']);
     if(r.mode==='ko'){const s=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;for(let i=0;i<45&&Z.S().mode!=='play';i++)await window.__avance(1000);const S=Z.S();return{mode:S.mode,part:S.part,boss:S.bossHp,max:S.bossMax}});
       dit('passage',s,s.mode==='play'&&s.part===2&&s.boss===s.max);
-      r=await robot({joue:1,max:300});dit('partie 2 sans faute',r,r.mode==='ko'&&r.perdus===0&&!r.bond&&rages(r,'b')&&/ultime2/.test(r.vus));
+      r=await robot({joue:1,max:300});dit('partie 2 sans faute',r,r.mode==='ko'&&r.perdus===0&&!r.bond&&rages(r,'b')&&/ultime2/.test(r.vus));await H.voir('partie 2 sans faute',[],[],['5-vie']);
       await pg.evaluate(()=>window.__avance(36000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     for(const n of [1,2]){
       r=await part(n,{max:120});dit(`partie ${n} sans jouer`,r,r.part===n&&r.mode==='dead'&&r.pv===0);
-      r=await part(n,{joue:1,soigne:1,rate:7,max:420});dit(`partie ${n}, un coup sur sept raté`,r,r.part===n&&r.mode==='ko'&&r.perdus>0&&!r.bond);
+      await H.raz();r=await part(n,{joue:1,soigne:1,rate:7,max:420});dit(`partie ${n}, un coup sur sept raté`,r,r.part===n&&r.mode==='ko'&&r.perdus>0&&!r.bond);await H.voir('un coup sur sept raté',[],['5-deux','5-vie']);
       r=await part(n,{joue:1,passe:1,max:40});dit(`partie ${n}, ne frappe jamais`,r,r.mode==='play'&&r.perdus===0&&r.contres===0&&!r.bond)}
+    /* touché, puis reparti à la partie 2 : Cendre-Argent battu proprement compte quand même */
+    if(d==='normal'){r=await part(2,{joue:1,max:300});dit('partie 2 reprise sans faute',r,r.mode==='ko'&&r.perdus===0);await H.voir('partie 2 reprise',['5-vie'],['5-deux'])}
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();
