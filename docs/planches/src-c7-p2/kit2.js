@@ -17,7 +17,7 @@ function eclat(c,x,y,a,l,al,tw){if(al<=0||l<=1)return;c.save();c.translate(x,y);
 /* une chaîne le long d'un chemin de points : maillons de face et de profil, à pas égal ; so : hauteur du sol, pour son ombre */
 function fil(c,P,s,v,so){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const L=D[D.length-1],n=Math.round(L/(s*1.42)),at=d=>{let i=1;while(i<P.length-1&&D[i]<d)i++;const u=cl((d-D[i-1])/((D[i]-D[i-1])||1));return[lp(P[i-1][0],P[i][0],u),lp(P[i-1][1],P[i][1],u)]};if(n<1)return;
   if(so!=null){c.save();c.strokeStyle='rgba(4,5,18,.5)';c.lineWidth=s*.8;c.lineCap='round';c.beginPath();let on=0;for(const p of P){if(p[1]>so-46){on?c.lineTo(p[0]+2,Math.max(so+3,p[1]+3)):c.moveTo(p[0]+2,Math.max(so+3,p[1]+3));on=1}else on=0}c.stroke();c.restore()}
-  for(let i=0;i<n;i++){const d=L*(i+.5)/n,p=at(d),a_=at(Math.max(0,d-s*.7)),b=at(Math.min(L,d+s*.7)),a=Math.atan2(b[1]-a_[1],b[0]-a_[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);for(const [e,z,dy] of [[s*.62,.03,0],[s*.38,v||.48,0],[s*.12,(v||.48)+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=e;c.beginPath();c.ellipse(0,dy,s*1.05,i%2?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
+  PR.filP(c,P,s,v>.42?.29:.24)}
 /* une lumière qui court le long de points ; u : 0 à 1 */
 const surP=(P,u)=>{const m=cl(u)*(P.length-1),i=Math.min(P.length-2,Math.floor(m));return mil(P[i],P[i+1],m-i)};
 function court(c,P,u,k,col){if(u<=0||u>1.35)return;const f=v=>surP(P,v);bande(c,f,cl(u-.42),cl(u),15*k,col||AM.slice(1),u>1?1-(u-1)/.35:1,20);if(u<1){const p=f(u);lueur(c,p[0],p[1],60*k,col===BL?'226,234,255':'255,206,120',.9)}}

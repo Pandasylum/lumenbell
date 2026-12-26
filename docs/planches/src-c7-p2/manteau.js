@@ -7,7 +7,7 @@ const EST=SL.EC.map(v=>v/U),sol=(x,z)=>{const d=Math.hypot(x-EST[0],z-EST[1])*U;
 /* ---------- ses pas ---------- pl : [t départ, t pose, x, z] pour un pied ; il décolle le talon, passe, pose le talon, déroule */
 const TOE=-28,TAL=12,tour=th=>{const p=th<0?TOE:TAL;return[p-p*Math.cos(th),-p*Math.sin(th)]};
 const courbe=(K,t)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0])return lp(K[i-1][1],K[i][1],sm((t-K[i-1][0])/(K[i][0]-K[i-1][0])));return K[K.length-1][1]};
-function pied(L,t){let q=L[0],th=0,x=q[0],z=q[1],h=sol(x,z);const N=L.length;for(let i=1;i<N;i++){const [a,b,X,Z,lev]=L[i],d=b-a,x0=i>1?L[i-1][2]:L[0][0],z0=i>1?L[i-1][3]:L[0][1],fort=Math.min(1,Math.hypot(X-x0,Z-z0)/45);
+function pied(L,t){let q=L[0],th=0,x=q[0],z=q[1],h=sol(x,z);const N=L.length;for(let i=1;i<N;i++){const [a,b,X,Z,lev]=L[i],d=b-a,x0=i>1?L[i-1][2]:L[0][0],z0=i>1?L[i-1][3]:L[0][1],fort=(L.roule||1)*Math.min(1,Math.hypot(X-x0,Z-z0)/45);
   if(t<a-.36)break;const ha=sol(x0,z0),hb=sol(X,Z);if(t<a){th=-.5*fort*sm(w(t,a-.36,a));x=x0;z=z0;h=ha;break}
   if(t<b){const u=(t-a)/d,e=sm(Math.pow(u,1.05));x=lp(x0,X,e);z=lp(z0,Z,e);h=lp(ha,hb,ha>hb?sm(w(u,.42,1)):sm(w(u,0,.5)))+(lev||6)*Math.sin(Math.PI*u);th=fort*courbe([[0,-.5],[.34,-.3],[.68,.06],[1,.24]],u);break}
   x=X;z=Z;h=hb;if(t<b+.17)th=.24*fort*(1-sm(w(t,b,b+.17)))}
@@ -23,7 +23,7 @@ const lire=(b,t)=>{const f=cl(t*b.HZ/b.n)*b.n,i=Math.min(b.n-1,Math.floor(f)),k=
 /* la pose complète à l'instant t : bassin (monde), buste, pieds dans son repère, mains */
 function pose(F,t){const g=lire(F.b,t),A=pied(F.L[0],t),Z=pied(F.L[1],t),q=F.q(t),k=q.siege,bx=lp(3+q.bx,q.sx,k),by=lp(g.by+q.by,q.sy-sol(F.L[0][0],F.L[0][1]),k),a=lp(-.1,-.03,k)+q.a;
  const O=ecran([g.x,0,g.z]),s=O[2]*U,loc=f=>{const p=ecran([f.x,f.h,f.z]),o=tour(f.th);return[(p[0]-O[0])/s+o[0],(p[1]-O[1])/s+o[1],f.th]};
- return{t,q,g,O,s,bx,by,a,S:k,pl:loc(A),pp:loc(Z),V:(x,y,z)=>[g.x+bx+x*Math.cos(a)-y*Math.sin(a),-(by+x*Math.sin(a)+y*Math.cos(a)),g.z+(z||0)]}}
+ return{t,q,g,O,s,bx,by,a,S:k,pl:loc(A),pp:loc(Z),V:(x,y,z)=>{const e=q.ec||0,h=Math.min(68,Math.max(0,-y)),r=-y-h,m=a+e*h/136,n=a+e*h/68;return[g.x+bx+h*Math.sin(m)+r*Math.sin(n)+x*Math.cos(n),-(by-h*Math.cos(m)-r*Math.cos(n)+x*Math.sin(n)),g.z+(z||0)]}}}
 /* ---------- le manteau ---------- NB brins, NN points par brin, de l'épaule loin, par le dos, à l'épaule près */
 const NB=21,NN=22,DT=1/120;
 const col=v=>{const a=lp(-2.75,1.05,v);/* tour des épaules, vu de dessus */const x=8+24*Math.cos(a*.5-.05)*(1-.55*Math.abs(a/2.75)**3),z=lp(-23,19,Math.pow(v,.9));return[lp(lp(-15,x,sm(v*2.2)),15,sm((v-.72)/.28)),-66-4*Math.sin(Math.PI*v),z+3*v*v]};
@@ -56,8 +56,10 @@ function traine(c,E,M,sc){const P=[];for(let i=0;i<NB;i++)for(let j=NN>>1;j<NN;j
  const haute=bord(P),basse=bord(P.slice().reverse()),y0=Math.min(...haute.map(p=>p[1])),y1=Math.max(...basse.map(p=>p[1])),g=c.createLinearGradient(0,y0,0,y1+.01);g.addColorStop(0,T('ivoire',.74));g.addColorStop(.55,T('ivoire',.56));g.addColorStop(1,T('ivoire',.3));
  c.lineJoin='round';poly(c,haute.concat(basse),g);ligne(c,basse,T('or7',.3),2.8*sc);ligne(c,basse.map(p=>[p[0],p[1]-.6*sc]),T('or7',.76),1.4*sc)}
 /* peindre le manteau : la doublure d'abord (ce qui nous tourne le dos), l'étoffe ensuite ; chaque lé prend la lumière selon son sens */
-function peint(c,F,t){const E=image(F.t,t,0),M=monde(F.t,t),e=(i,j)=>E[i*NN+j],sc=e(8,0)[2],ench=[],envers=[];
- for(let i=0;i<NB-1;i++){/* chaque lé, coupé là où il se retourne : pendu on voit la doublure, couché on voit l'étoffe */const S=[];for(let j=0;j<NN-1;j++){const A=e(i,j),B_=e(i+1,j),C=e(i,j+1),D=e(i+1,j+1);S.push((B_[0]-A[0])*(C[1]-A[1])-(B_[1]-A[1])*(C[0]-A[0])+(B_[0]-D[0])*(D[1]-C[1])-(B_[1]-D[1])*(D[0]-C[0]))}
+/* près du sol l'étoffe est lourde : aucune pointe ne tient debout, chaque point rejoint ses voisins */
+function pose_(E,M){for(let n=0;n<4;n++){const R=E.map(p=>p.slice());for(let i=0;i<NB;i++)for(let j=NN>>1;j<NN;j++){const k=sm(1-(haut(M,i,j)-8)/26);if(k<=0)continue;let y=0,g=0;for(const [a,b] of [[i-1,j],[i+1,j],[i,j-1],[i,j+1],[i-2,j],[i+2,j]])if(a>=0&&a<NB&&b>=0&&b<NN){y+=R[a*NN+b][1];g++}E[i*NN+j][1]=lp(R[i*NN+j][1],Math.max(R[i*NN+j][1],y/g),k*.8)}}return E}
+function peint(c,F,t){const M=monde(F.t,t),E=pose_(image(F.t,t,0),M),e=(i,j)=>E[i*NN+j],sc=e(8,0)[2],ench=[],envers=[];
+ for(let i=0;i<NB-1;i++){/* chaque lé, coupé là où il se retourne : pendu on voit la doublure, couché on voit l'étoffe */const S=[];for(let j=0;j<NN-1;j++){const A=e(i,j),B_=e(i+1,j),C=e(i,j+1),D=e(i+1,j+1);S.push((B_[0]-A[0])*(C[1]-A[1])-(B_[1]-A[1])*(C[0]-A[0])+(B_[0]-D[0])*(D[1]-C[1])-(B_[1]-D[1])*(D[0]-C[0]));/* couché, on n'en voit que le dessus */if(S[j]>0&&Math.max(haut(M,i,j),haut(M,i,j+1),haut(M,i+1,j),haut(M,i+1,j+1))<12)S[j]=-S[j]}
   const run=[];let a=0;for(let j=1;j<=NN-1;j++)if(j===NN-1||(S[j]>0)!==(S[a]>0)){let s=0;for(let k=a;k<j;k++)s+=S[k];if(s>0){/* couché au sol, on n'en voit que le dessus */let H=0;for(let k=a;k<=j;k++){const q=(i*NN+k)*3;H=Math.max(H,M[q+1]-sol(M[q],M[q+2]))}if(H<5)s=-s}run.push([a,j,s]);a=j}/* un repli minuscule suit son voisin */for(let k=run.length-1;k>=0;k--)if(run.length>1&&(run[k][1]-run[k][0]<3||Math.abs(run[k][2])<24*sc)){const v=k?k-1:1,r=run[k],n=run[v];run[v]=[Math.min(r[0],n[0]),Math.max(r[1],n[1]),Math.abs(r[2])>Math.abs(n[2])?r[2]:n[2]];run.splice(k,1)}
   for(const [a,b,s] of run)ench.push({i,a,b,dos:s>0});envers.push(run.length?run[run.length-1][2]>0:false)}
  for(const pass of [1,0]){if(!pass)traine(c,E,M,sc);for(const {i,a,b,dos} of ench){if((dos?1:0)!==pass)continue;const D=[],G=[];for(let j=a;j<=b;j++){D.push(e(i,j));G.push(e(i+1,j))}
@@ -73,6 +75,6 @@ function peint(c,F,t){const E=image(F.t,t,0),M=monde(F.t,t),e=(i,j)=>E[i*NN+j],s
 function ombre(c,F,t){const E=image(F.t,t,0),M=monde(F.t,t),L=[];for(let i=0;i<NB;i++){const k=(i*NN+NN-1)*3;L.push(ecran([M[k]+M[k+1]*.25,sol(M[k],M[k+2]),M[k+2]+M[k+1]*.5]))}const p=pose(F,t);c.fillStyle='rgba(8,9,28,.42)';c.beginPath();c.ellipse(p.O[0]+p.bx*.4*p.s,ecran([p.g.x,sol(p.g.x,p.g.z),p.g.z])[1]+1,58*p.s,6.5*p.s,0,0,TAU);c.fill();for(const f of [pied(F.L[0],t),pied(F.L[1],t)]){/* chaque semelle a son ombre, sur la marche où elle est */const y=sol(f.x,f.z),e=ecran([f.x-7,y,f.z]),k=1-cl((f.h-y)/16)*.6;c.fillStyle=`rgba(14,10,34,${.62*k})`;c.beginPath();c.ellipse(e[0]+2,e[1]+1.5,31*p.s*k,4.6*p.s*k,0,0,TAU);c.fill()}if(t<F.debout+1.9)return;c.fillStyle='rgba(18,12,46,.34)';c.beginPath();L.forEach((q,i)=>i?c.lineTo(q[0],q[1]+2):c.moveTo(q[0],q[1]+2));c.closePath();c.fill()}
 const file=(F,t)=>image(F.t,t,1);
 /* la lanterne : un vrai balancier, poussé par sa main */
-function balance(F){const n=Math.round(F.len*120),A=[];let a=0,v=0,m1=null,m2=null;for(let i=0;i<=n;i++){const p=pose(F,i/120),x=p.g.x+p.q.x;if(m2!=null){const acc=(x-2*m1+m2)*14400;v+=(-26*Math.sin(a)-cl(Math.abs(acc)/500)*Math.sign(acc)*5.4-1.5*v)/120;a+=v/120}m2=m1;m1=x;A.push(a)}return t=>A[Math.max(0,Math.min(n,Math.round(t*120)))]}
+function balance(F){const n=Math.round(F.len*120),A=[];let a=0,v=0,m1=null,m2=null;for(let i=0;i<=n;i++){const p=pose(F,i/120),x=p.g.x+p.q.x;if(m2!=null){const acc=(x-2*m1+m2)*14400;v+=(-26*Math.sin(a)-cl(Math.abs(acc)/500)*Math.sign(acc)*2.9-1.8*v)/120;a+=v/120}m2=m1;m1=x;A.push(a)}return t=>A[Math.max(0,Math.min(n,Math.round(t*120)))]}
 function monter(F){F.b=bake(F);F.t=tisse(F);F.bal=balance(F);return F}
 return{U,ecran,sol,pied,pose,monter,peint,ombre,file,EST,sm,w,courbe}})();

@@ -10,6 +10,29 @@ def premier(s):  # o.us : 1 la manche arrachée, 2 la cape ouverte dans le dos (
     s=un(s,"{v:.68,k:.78,m:'peau7'});canon(c,Ep,m2(Ep,[Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8],.96),.52)}","{v:.68,k:.78,m:'peau7'});const Hc=m2(Ep,[Hp[0]-Math.cos(ap)*8,Hp[1]-Math.sin(ap)*8],.96);if(o.us>0)US.bras(c,Ep,Hc,t);else canon(c,Ep,Hc,.52)}")
     s=un(s,"M([Sp[0]+3,Sp[1]-22]),M(Hp)]","M([Sp[0]+3,Sp[1]-22]),M(Hp),M(Ep),M(El)]")  # att 5 et 6 : ses coudes, pour l'ombre qui prend ses bras
     return un(s,"chaine(c,[[Hp[0],Hp[1]+6]","if(!o.sansQ)chaine(c,[[Hp[0],Hp[1]+6]")
+FIL=r"""/* sa chaîne : fer sombre patiné, bords fondus dans la nuit, un reflet rare ; maillons à pas fixe depuis P[0], pour qu'aucun ne saute. P : points [x,y,échelle], s : taille */
+function filP(c,P,s,v,far){v=v==null?.27:v;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])/(P[i][2]||1));const L=D[D.length-1],pas=s*1.44,at=d=>{let i=1;while(i<P.length-1&&D[i]<d)i++;const a=P[i-1],b=P[i],u=Math.max(0,Math.min(1,(d-D[i-1])/((D[i]-D[i-1])||1)));return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||1)+((b[2]||1)-(a[2]||1))*u]},n=Math.floor(L/pas+.5);
+  for(const f of [1,0])for(let i=0;i<n;i++){if(i%2!==f)continue;/* le maillon de champ d'abord, celui de face passe par-dessus */const d=(i+.5)*pas,p=at(Math.min(L,d)),a=at(Math.max(0,d-pas*.5)),b=at(Math.min(L,d+pas*.5)),an=Math.atan2(b[1]-a[1],b[0]-a[0]),q=s*p[2],h=(Math.sin(i*12.9+4)*43758.5)%1,hz=h-Math.floor(h),w=v+(hz-.5)*.07;c.save();c.translate(p[0],p[1]);c.rotate(an);c.lineCap='round';
+    /* la lumière vient d'en haut : dessous du maillon à l'ombre, dessus éclairé, quel que soit son sens */const ux=Math.sin(an),uy=Math.cos(an);
+    if(f){for(const [e,z,o] of [[.44,w-.13,.05],[.34,w-.03,-.02],[.13,w+.09,-.08]]){c.strokeStyle=K6.T('fer7',z);c.lineWidth=q*e;c.beginPath();c.moveTo(-q*.92+ux*q*o,uy*q*o);c.lineTo(q*.92+ux*q*o,uy*q*o);c.stroke()}}
+    else for(const [e,z,o] of [[.44,w-.13,.05],[.34,w,-.02],[.13,w+.12,-.08]]){c.strokeStyle=K6.T('fer7',z);c.lineWidth=q*e;c.beginPath();c.ellipse(ux*q*o,uy*q*o,q*1.02,q*.55,0,0,Math.PI*2);c.stroke()}
+    if(!f&&hz>.52){c.strokeStyle=K6.T('fer7',w+.42,.8);c.lineWidth=q*.09;const A=-Math.PI/2-an;c.beginPath();c.ellipse(0,0,q*1.06,q*.6,0,A-.45,A+.35);c.stroke()}c.restore()}}
+const filB=(c,L,s,n,v)=>{const P=[];for(let i=0;i<=24;i++)P.push(K6.bz(L,i/24));filP(c,P,s,v>.5?.32:.27)};
+"""
+def chaines(s):  # la même chaîne partout où il est
+    i=s.index('function premier(c,x,y,t,o){');h,b=s[:i],s[i:]
+    for a in ('chaine(c,dos,','chaine(c,dev,','chaine(c,[[Hp[0]'):
+        assert b.count(a)==1,(b.count(a),a);b=b.replace(a,'filB(c,'+a[9:])
+    j=h.rindex('/* ---------- le corps');return h[:j]+"Object.assign(K6.R,{fer7:['#0c0d1f','#1c1f3b','#343956','#565c78','#868ba0','#bfc2cb','#efeee9']});\n"+FIL+h[j:]+b
+def dos(s):  # o.ec : le dos plie, du bassin (0) aux épaules ; la tête, les bras et le manteau suivent
+    s=un(s,"const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};","const ec=o.ec||0,EP=68,V=(X,Y)=>{if(!ec||Y>=0)return[bx+X*ca-Y*sa,by+X*sa+Y*ca];const h=Math.min(EP,-Y),q=A+ec*h/EP/2,z=A+ec*h/EP,r=-Y-h;return[bx+h*Math.sin(q)+r*Math.sin(z)+X*Math.cos(z),by-h*Math.cos(q)-r*Math.cos(z)+X*Math.sin(z)]},repB=(f,Y)=>{const h=Math.min(EP,-(Y||0)),p=V(0,-h);c.save();c.translate(p[0],p[1]);c.rotate(A+ec*h/EP);c.translate(0,h);f();c.restore()};")
+    s=un(s,"pose(c,Q.buste);\n","if(!ec)pose(c,Q.buste);});if(ec)for(let j=0;j<14;j++){const Y=20-7*j;repB(()=>{c.beginPath();c.rect(-60,Y-9,120,j?11:40);c.clip();pose(c,Q.buste)},Math.min(0,Y-3.5))}repB(()=>{\n")
+    s=un(s,"pose(c,Q.cein);\n","pose(c,Q.cein)});repB(()=>{\n")
+    s=un(s,"{r:o.cr||'ivoire',w:2.200})});","{r:o.cr||'ivoire',w:2.200})},-64);")
+    s=un(s,"c.fillRect(X-1.400,Y-1.600,1.100,1.100)}});","c.fillRect(X-1.400,Y-1.600,1.100,1.100)}},-56);")
+    s=un(s,"-A*.75-.06*lv","-(A+ec)*.75-.06*lv")
+    s=un(s,"pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86)","pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A+ec*.8-.22,.86)")
+    return un(s,"pose(c,Q.ep,...V(27,-61+hs),A+.14,1.060)","pose(c,Q.ep,...V(27,-61+hs),A+ec*.9+.14,1.060)")
 def grand(s):  # son entrée : o.B bassin donné, jambes articulées à la cheville et au genou (o.jb), o.cape et o.dos peints par manteau.js
     s=un(s,"const Bs=m2(DB.b,AS.b,S),bx=Bs[0]","const Bs=o.B||m2(DB.b,AS.b,S),bx=Bs[0]")
     s=un(s,"kl=gen(fl,3-2*S,PL_[2]),kp=gen(fp,2-2*S,PP_[2]);","kl=o.jb?genou(hl,chev(PL_)):gen(fl,3-2*S,PL_[2]),kp=o.jb?genou(hp,chev(PP_)):gen(fp,2-2*S,PP_[2]);const jambe=(f,F,K)=>{if(!o.jb)return pose(c,f?Q.bl:Q.bp,F[0],F[1],F[2],1.18);const h=chev(F),a=Math.atan2(K[0]-h[0],h[1]-K[1]);pose(c,f?Q.pdl:Q.pdp,F[0],F[1],F[2],1.18);pose(c,f?Q.tbl:Q.tbp,h[0],h[1],a,1.18)};")
@@ -27,6 +50,7 @@ const genou=(h,a)=>{const x=a[0]-h[0],y=a[1]-h[1],d=Math.min(97.5,Math.hypot(x,y
 const piedB=f=>cale(60,40,34,30,c=>{const v=f?.24:.42;piece(c,'M-9 -17Q0 -21 10 -17L11 0L-24 0Q-26 -7 -14 -11Z',v,{r:'acier7',w:2.8,n:4});poly(c,[[-24,0],[11,0],[11,2],[-24,2]],T('acier7',.02));for(const Y of [-14,-9])ligne(c,[[-13,Y+1],[-3,Y-1],[9,Y]],T('acier7',.06,.8),1.2)},2.8);
 const tibia=f=>cale(50,70,25,54,c=>{const v=f?.24:.42;piece(c,'M-9 -32Q0 -36 10 -32L9 1Q0 7 -9 1Z',v,{r:'acier7',w:2.8,n:5});piece(c,'M-11 -38Q0 -45 12 -38Q12 -28 1 -24Q-10 -28 -11 -38Z',v+.12,{r:'acier7',w:2});galon(c,[[-9,-21],[0,-19],[9.5,-21]],1.5,f?.3:.5,'or7')},2.8);
 function os(c,A,Z,""")
+    s=chaines(dos(s))
     return un(s,"Q.bp=botte(0);Q.bl=botte(1)}","Q.bp=botte(0);Q.bl=botte(1);Q.pdp=piedB(0);Q.pdl=piedB(1);Q.tbp=tibia(0);Q.tbl=tibia(1)}")
 def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 : ses pieds levés ; o.nu : ni épée ni lanterne, le poing
     s=un(s,"const P={...GE(g)},sa=lev_(g),","const P={...GE(g),...(o.P||{})},L1=o.P?P.l1||0:lev_(g),L2=o.P?P.l2||0:lev_(g)*.6,")
@@ -34,11 +58,17 @@ def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 :
     s=un(s,"[[P.pl,lq-lev_(g)],[P.pp,lr-sa*.6]]","[[P.pl,lq-L1],[P.pp,lr-L2]]")
     s=un(s,"sansL:o.vers||lame>0?1:0","sansL:o.vers||o.nu||lame>0?1:0")
     return un(s,"return{esprit,homme,E1,IMP}","return{esprit,homme,E1,IMP,R0,LL}")
+ACC=r'''function accoudoir(c){const q=(a,b,h)=>tp(a,b,h),L=[q(-30,56,28),q(-30,56,126),q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,59,126),q(30,56,126),q(30,44,126),q(30,44,28),q(30,56,28)],b=q(33,50,139);c.save();c.beginPath();/* face, bout avant, tablette */for(const P of [[q(-30,56,28),q(-30,56,126),q(30,56,126),q(30,56,28)],[q(30,56,28),q(30,56,126),q(30,44,126),q(30,44,28)],[q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,41,126),q(36,59,126)]]){let s=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length];s+=p[0]*n[1]-n[0]*p[1]});if(s<0)P.reverse();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()}c.moveTo(b[0]+8.4*b[2],b[1]);c.arc(b[0],b[1],8.4*b[2],0,TAU);c.clip();if(SL.C)c.drawImage(SL.C,-AI,-140,1300,680);else met(c,Q.bati);c.restore()}'''
 def salle(s):  # le décor fixe est peint une fois (SL.cuire) ; ce qui vit reste peint à chaque image. La place du combat est décalée
     s=un(s,"fond(c,t,s,o){","fond(c,t,s,o){if(SL.C&&SL.cuit!==1){c.drawImage(SL.C,-AI,-140,1300,680);c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}")
     s=un(s,"met(c,Q.bati);voiles(c,t);","met(c,Q.bati);if(SL.cuit!==1)voiles(c,t);")
     s=un(s,"if(FERME)filets(c,t,(o.sc","if(SL.cuit===1);else if(FERME)filets(c,t,(o.sc")
     s=un(s,"decor(c,t,o){o=o||{};","cuire(k){const e=document.createElement('canvas');e.width=Math.round(1300*k);e.height=Math.round(680*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,170*k,140*k);SL.cuit=1;SL.C=null;SL.fond(g,3.1,{t:3.1},{sc:.5});SL.cuit=0;SL.C=e},\ndecor(c,t,o){o=o||{};")
-    s=un(s,"return{BC,pj,","return{EC,BC,pj,");return un(s,"W1=[VX-412.300,-90.500]","W1=[VX-412.300+%g,-90.500]"%PLACE)
+    a=s.index("function traine(");b=s.index("for(let i=0;i<n;i++){const a=pt(i/n)",a);e=s.index("/* le blanc y court",b)
+    s=s[:b]+"{const L=[];for(let i=0;i<=48;i++){const p=pt(i/48);L.push([p[0],p[1],Math.min(1.05,p[2]*1.05)])}PR.filP(c,L,8.6)}\n    "+s[e:]
+    # l'accoudoir proche et les pointes du bord lointain repassent devant lui ; la salle elle-même ne change pas
+    s=un(s,"function baie(c,i){",ACC+"\nfunction baie(c,i){")
+    s=un(s,"function filets(c,t,lum,coup){","function filets(c,t,lum,coup,loin){");s=un(s,"for(let i=0;i<13;i++){const a=i*TAU/13+.3,","for(let i=0;i<13;i++){const a=i*TAU/13+.3;if(loin&&Math.sin(a)>-.1)continue;const ")
+    s=un(s,"return{BC,pj,","return{accoudoir,pointes(c,t){if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),0,1)},EC,BC,pj,");return un(s,"W1=[VX-412.300,-90.500]","W1=[VX-412.300+%g,-90.500]"%PLACE)
 def marche(s):  # « il se lève », validé : ses pas du trône à sa place, repris de src-c7-premier/scene-premier.js
     i=s.index("const DEP=5.200");j=s.index("const D_=21;");return "const ez=K6.ez,lp=K6.lp,cl=K6.cl;\n"+s[i:j]
