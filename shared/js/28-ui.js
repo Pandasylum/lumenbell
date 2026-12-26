@@ -208,6 +208,7 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html .controls>.ward::before{clip-path:'+W.cut+';inset:0}\n'+
  'html .controls>.ward::after{clip-path:'+W.cut+';inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}\n'+
  'html .controls>.ward.hint{animation:wardHint .9s steps(1,end) infinite}\n@keyframes wardHint{0%,100%{filter:none}20%{filter:brightness(1.7)}35%{filter:none}55%{filter:brightness(1.45)}70%{filter:none}}   /* scintille : le bouton Bloquer à la leçon du premier bloquer */\n'+
+ 'html .controls>.ward.hint.bat{animation:wardBat var(--bat) cubic-bezier(.3,0,.3,1) infinite}\n@keyframes wardBat{0%,100%{scale:1}45%{scale:.86}}   /* s\'enfonce au rythme du sort : la leçon du marteler */\n'+
  'html .controls>.ward:active,html .controls>.ward.down{transform:scale('+W.down+')}\n'+
  'html .controls>.ward:active::after,html .controls>.ward.down::after{background:color-mix(in srgb,var(--ward) 45%,var(--night))}\n'+
  '}\n'};
