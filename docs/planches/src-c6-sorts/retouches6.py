@@ -14,14 +14,12 @@ def poser(js):
   RU="\n  village(c,arr);";assert js.count(RU)==1;js=js.replace(RU,"\n  T6.rue(c,arr);")
   for A,G in (("B6.rempart(c,[[418,70],","1"),("B6.rempart(c,[[880,70],","-1")):
     i=js.index(A);k=js.index(",{r:10})",i);js=js[:i]+"T6.rempart"+js[i+len("B6.rempart"):k]+","+G+js[k+len(",{r:10}"):]
-  # la pointe de la bannière garde son pan à l'ombre
-  BA="[X(1,.1),Y(1)+3],[X(1,-.4),Y(1)+22]],T('etole',v-.06));";assert js.count(BA)==1;js=js.replace(BA,BA+"poly(c,[[X(1,.35),Y(1)],[X(1,1),Y(1)],[X(1,.6),Y(1)+16],[X(1,.35),Y(1)+9.5]],T('etole',v-.2));")
   # les pierres qui tournent devant la brèche : une seule lumière, la sienne (ruines6.js)
-  i=js.index("c.save();c.translate(BX+Math.cos(a)*R*1.300,");k=js.index("c.restore()}}",i);js=js[:i]+"const X=BX+Math.cos(a)*R*1.3,Y=BY-20+z*R*.32+(r()-.5)*150,w=t*.3*(r()-.5)+i;c.save();c.translate(X,Y);RU6.volante(c,s,w,i,X,Y,av?.42:.58,i%3?'pierre':'obs');"+js[k:]
+  i=js.index("c.save();c.translate(BX+Math.cos(a)*R*1.300,");k=js.index("c.restore()}}",i);js=js[:i]+"const X=BX+Math.cos(a)*R*1.3,Y=BY-20+z*R*.32+(r()-.5)*150,w=t*.3*(r()-.5)+i;c.save();c.translate(X,Y);RU6.volante(c,s,w,i,X,Y,av?.42:.58,i%5?'pierre':'obs');"+js[k:]
   # phase II : le nuage passe derrière la grande tour ; phase I : les oiseaux volent devant la lune, jamais devant la pierre
   RA="met(c,F.rA,Math.sin(t*.05)*34);";assert js.count(";"+RA)==1;js=js.replace(";"+RA,";"+RA+"if(F.rT)met(c,F.rT);")
   # le réverbère est plus près de nous que l'abri de la cloche : sa lanterne reste devant le toit
-  PO="c.arc(-a*46,50,4,0,TAU);c.fill();c.restore()}\n  brume(c,440";assert js.count(PO)==1;js=js.replace(PO,PO.replace("\n","\n  if(F.rv)pose(c,F.rv,150,424);"))
+  PO="battant6(c,-a*46,56);pose(c,F.cl,0,0);c.restore()}\n  brume(c,440";assert js.count(PO)==1;js=js.replace(PO,PO.replace("\n","\n  if(F.rv)pose(c,F.rv,150,424);"))
   OI="vols(c,t,300,150,5,1);";assert js.count(OI)==1;js=js.replace(OI,"vols(c,t,226,84,5,.6);")
   # chaque merlon a sa propre joue, selon sa place (volumeD6.js)
   MER="pose(c,F.cr,x+dx,371+dy,a)";assert MER in js;js=js.replace(MER,"pose(c,F.crV?F.crV[i]:F.cr,x+dx,371+dy,a)")
