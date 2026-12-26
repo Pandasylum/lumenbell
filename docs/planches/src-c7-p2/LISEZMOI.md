@@ -84,3 +84,5 @@ Référence : `docs/GRAMMAIRE-SORTS.md`. Les boutons montrent chaque cas ; `m.ra
 - La boule ne grossit que de ce qui y entre (`bouE`, `bouR`, `rayV`) ; dernier geste d'un sort, elle part dans la tête.
 - Deuxième rage : le raté montré est celui du vortex d'encre ; ailleurs, le dernier tenir.
 - Chaînes : fer validé du C6 (`11-chaine.js`, lu à la construction), pas fixe par `filP`.
+- Le dôme se brise là où le sort pèse : `ca` (angle du contact) et `ca3` (pris trop tard) sur chaque tenir ; une boule, au sommet.
+- Facile : tenirs à raccourcir au codage (docs/decisions/2026-12-25-c7-combats.md).

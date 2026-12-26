@@ -59,7 +59,7 @@ function corps(F,t){if(F.hal)return EA.points(F.grand,t);const p=F.P(t),A=botte(
 function premier(c,F,t,a){if(F.grand)return EA.peint(c,t,a,F.grand);const q=corps(F,t),p=q.p;return PR.premier(c,q.X,GY,a,{s:E1,us:F.us?F.us(t):0,pl:[(q.A[0]-q.X)/E1,q.A[1]+p.yl,q.A[2]+p.rl],pp:[(q.Z[0]-q.X)/E1,q.Z[1]+p.yp,q.Z[2]+p.rp],h2:[p.x+1.2*Sn(a*.8),p.y+1.4*Sn(a*1.25)],h:[p.hx+(p.tr?p.tr*Sn(a*43)*1.5:0),p.hy+.6*Sn(a*1.25)+(p.tr?p.tr*Cs(a*37)*1.2:0)],a:q.a,ra:p.ra-.07*q.vo,bx:q.bx,by:p.by+5*q.vo,vent:p.v,lant:p.lant,bal:p.bal,tr:p.tr,tir:p.tir,clos:p.clos,rx:p.rx,ry:p.ry,flux:p.flux,anneau:SL.traine(c,a,q.X),sansQ:F.sansQ&&F.sansQ(t)})}
 /* un tenir raté. b : le geste ; n : 1 il ne fait rien, 2 il lâche trop tôt, 3 il appuie trop tard ; touche : sans dôme, le sort est sur lui ; tot : le dôme cède, chute : le sort lui retombe dessus. Trop tard, le coup est déjà compté : le dôme se lève et éclate aussitôt */
 const GARDEE=.35;/* la boule pleine qu'on ne relâche pas : ce que le dôme tient encore */
-function rater(F,b,n,touche,tot,chute){if(n===2||n===4){F.brise=b.t=tot;b.tot=1;b.coups=b.coups.filter(h=>h<tot);F.mal=tot+chute}else{b.rate=n;F.mal=touche;if(n===3){F.brise=F.tard=touche+.2;b.de=F.tard-.13;b.t=F.tard}}}
+function rater(F,b,n,touche,tot,chute){if(n===2||n===4){F.brise=b.t=tot;b.tot=1;/* il se brise là où le sort pèse : une boule, au sommet */F.ca=b.rel?-PI/2:b.ca;b.coups=b.coups.filter(h=>h<tot);F.mal=tot+chute}else{b.rate=n;F.mal=touche;b.coups=[];if(n===3){F.brise=F.tard=touche+.2;F.ca=b.ca3||b.ca;b.de=F.tard-.13;b.t=F.tard}}}
 /* ---------- le Veilleur ---------- : sa pose au repos, celle du jeu ; un contre lui donne des clés H */
 const H0={hx:40,hy:-62,sa:-1.394,q:0,iy:1,cape:0,capeUp:0,vent:1,pr:0,pv:0,lr:0,lv:0,tete:0,dx:0,glow:.3},SAUT=[.27,.36,64];
 /* gestes : tap (t le coup), saut (t le passage), tenir (de, t la fin, rel relâché) ; mal : l'instant où il est touché */
@@ -76,7 +76,7 @@ function veilleur(c,F,t,a){let ps='idle',o={},dy=0,dx=0,al=1,dome=null,garde=nul
   c.save();c.translate(dx,0);c.fillStyle=`rgba(5,4,12,${.44+.24*dy/64})`;c.beginPath();c.ellipse(HX,GY+1,42+12*dy/64,5,0,0,TAU);c.fill();c.translate(0,dy);const r=LB.drawWatcher(c,HX,GY,ps,a,{id:'p',lanternCol:'#ffe066',...o});c.restore();if(r&&r.lx!=null)l=[r.lx+dx,r.ly+dy];
   return{l,dome,garde}}
 function defenses(c,F,t,a,v){if(v.garde)K.garde(c,HX,GY,v.garde[0],v.garde[1],{ch:v.garde[2]>=0?v.garde[2]:-1,tm:a,L:v.l});for(const b of F.beats)if(b.k==='tap'&&!b.rate&&!b.vide)K.arret(c,GARDE[0],b.y||GARDE[1],t-b.t,{sol:GY+3,seed:3+Math.round(b.t*10)%7});
-  if(v.dome>0)K.dome(c,HX,GY,{a:v.dome,t:a,ca:-.5,ch:F.beats.reduce((m,b)=>(b.coups||[]).reduce((m,h)=>t>=h&&t-h<.6?t-h:m,m),-1)});if(F.brise!=null)K.brise(c,HX,GY,RD,(t-F.brise)/LB.DOME_CRUSH,{bleu:1})}
+  if(v.dome>0)K.dome(c,HX,GY,{a:v.dome,t:a,ca:(F.beats.find(b=>b.k==='tenir'&&t>b.de&&t<b.t+.3)||{}).ca||-.5,ch:F.beats.reduce((m,b)=>(b.coups||[]).reduce((m,h)=>t>=h&&t-h<.6?t-h:m,m),-1)});if(F.brise!=null)K.brise(c,HX,GY,RD,(t-F.brise)/LB.DOME_CRUSH,{bleu:1,ca:F.ca})}
 let GU=null;ESP.guide(()=>GU);
 /* des morceaux qui s'éteignent sur la dalle */
 const rang=(t,a,b)=>t>=a&&t<b;
