@@ -51,9 +51,9 @@
  "p3-foudre":{"sort":"foudre","t":[-0.05],"sha":{"-0.05":"30624adcef01"},"accord":{"date":"2026-12-22","mots":"valide oui","decision":"docs/decisions/2026-12-22-c2-sorts-lisibles.md"}},
  "p3-pics":{"sort":"pics","t":[-0.05],"sha":{"-0.05":"a430affca9ac"},"accord":{"date":"2026-12-22","mots":"valide oui","decision":"docs/decisions/2026-12-22-c2-sorts-lisibles.md"}},
  "p3-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"f70958fc9125"},"accord":{"date":"2026-12-22","mots":"valide oui","decision":"docs/decisions/2026-12-22-c2-sorts-lisibles.md"}},
- "p3-faisceau":{"sort":"faisceau","t":[-0.1,0.5],"sha":{"-0.1":"70ece0790911","0.5":"09ffb5d28621"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c2-tenirs.md"}},
- "p3-vagueroi":{"sort":"vagueroi","t":[-0.1,0.5],"sha":{"-0.1":"08ea2943a70e","0.5":"3c79df0510a8"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c2-tenirs.md"}},
- "p3-maree":{"sort":"maree","t":[0.5],"sha":{"0.5":"f177e6fc9dd2"},"accord":{"date":"2026-12-23","mots":"on est très bien, je valide","decision":"docs/decisions/2026-12-23-c2-tenirs.md"}},
+ "p3-faisceau":{"sort":"faisceau","t":[-0.1,0.5],"sha":{"-0.1":"70ece0790911","0.5":"5d779db777fe"},"accord":{"date":"2026-12-26","mots":"Oui, le dôme reste visible","decision":"docs/decisions/2026-12-26-tenirs-image-du-coup.md"}},
+ "p3-vagueroi":{"sort":"vagueroi","t":[-0.1,0.5],"sha":{"-0.1":"08ea2943a70e","0.5":"18adc0c1fa06"},"accord":{"date":"2026-12-26","mots":"Oui, le dôme reste visible","decision":"docs/decisions/2026-12-26-tenirs-image-du-coup.md"}},
+ "p3-maree":{"sort":"maree","t":[0.5],"sha":{"0.5":"41c23d2a76f5"},"accord":{"date":"2026-12-26","mots":"Oui, le dôme reste visible","decision":"docs/decisions/2026-12-26-tenirs-image-du-coup.md"}},
  "p3-nuit":{"sort":"nuit","t":[0.1,2],"sha":{"2":"2d67d7430825","0.1":"6d73caef64a8"},"accord":{"date":"2026-12-22","mots":"valide oui","decision":"docs/decisions/2026-12-22-c2-sorts-lisibles.md"}},
  "p3-morse":{"sort":"morse","t":[0.1,2],"sha":{"2":"023e3cfacd5b","0.1":"fe075a15fbea"},"accord":{"date":"2026-12-22","mots":"valide oui","decision":"docs/decisions/2026-12-22-c2-sorts-lisibles.md"}}
 },
