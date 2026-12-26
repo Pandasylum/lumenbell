@@ -86,7 +86,7 @@ def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 :
     s=un(s,"const P={...GE(g)},sa=lev_(g),","const P={...GE(g),...(o.P||{})},L1=o.P?P.l1||0:lev_(g),L2=o.P?P.l2||0:lev_(g)*.6,")
     s=un(s,"pl:[P.pl,lev_(g)-lq,0],pp:[P.pp,sa*.6-lr,0],sansC","pl:[P.pl,L1-lq,P.r1||0],pp:[P.pp,L2-lr,P.r2||0],sansQ:o.sansQ,sansC")
     s=un(s,"[[P.pl,lq-lev_(g)],[P.pp,lr-sa*.6]]","[[P.pl,lq-L1],[P.pp,lr-L2]]")
-    s=un(s,"sansL:o.vers||lame>0?1:0","sansL:o.vers||o.nu||lame>0?1:0")
+    s=un(s,"sansL:o.vers||lame>0?1:0","sansL:o.vers||o.nu||lame>0?1:0,cape:o.sansCape?()=>{}:null")  # o.sansCape : sa cape est partie, la scène la dessine
     # la hallebarde remplace l'épée : la même que la sienne, tenue par les mêmes mains (armes.js)
     i=s.index("/* l'épée du Premier : sa lanterne");s=s[:i]+s[s.index("/* o.al : sa présence",i):]
     s=un(s,"if(lame>0)epee(q,h2,P.la+.02*S(t*.9),lame);A=PR.premier(q,0,0,t,{s:1,h,h2,","if(lame>0){HB=US.ARM.esprit(P,h,h2,t);h=HB.h}A=PR.premier(q,0,0,t,{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,")

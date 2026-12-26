@@ -72,3 +72,6 @@ Coût mesuré sans carte graphique, 1440 x 810 : 50 ms par image avant, 63 aprè
 
 ## Les effets (Kevin, 26 déc., 13 h 45 et 14 h 03 UTC)
 « Onde, fissure, etc. bien intégré dans le décor » : un coup soulève les vraies dalles, découpées dans l'image du sol ; elles se reposent en 5 s. « Tous les effets pareils partout », sur le modèle des nouvelles explosions du C5 et du C6 : `choc` et `traits` (kit2.js) passent par `M6`. Vortex : `LB.vortex` ; étoile du point faible : `LB.fx` ; poussière : `LB.voiles` ; rayon de la lanterne, garde, dôme : `LB.contre`. Propres au Premier : ses cristaux, sa chaîne, sa cape, le rayon et la cloche de lumière.
+
+## Relecture de la Direction (26 déc., 14 h 17 UTC), corrigée
+Sa cape : `drapO` la fait partir de ses épaules, peinte derrière lui ; son corps ne porte plus la sienne pendant ce temps (`sansCape`). Une dalle de devant bascule sur son bord proche, profondeur et coupe propres (`devant`), et reste cassée. L'éclat du contre reste où il a touché. Chaîne sur notre bâton : `PR.filP`. Tenir trop tard : le dôme se lève, se brise, puis le sort touche. Le flot quitte le dôme avant qu'on le lâche.
