@@ -30,6 +30,10 @@ def fils(s):  # sa main du haut suit le jeu (mx, my), un doigt peut tirer seul (
     s=un(s,"P[1]+y+h-6*tic(","P[1]+y+h-((pl>0?s.la:s.lb)?.[i]||0)*(34+5*Math.sin(t*2.3+i))-6*tic(")
     # son autre main du haut descend tenir un deuxième pantin (nx, ny, fl : les doigts se tournent vers le bas)
     s=un(s,"lp(640,128+b*3+10*son,s.corps)]","lp(640,128+b*3+10*son,s.corps)+(s.ny||0)]");s=un(s,"W=[lp(X0+190,968-14*faim+vib,s.corps),","W=[lp(X0+190,968-14*faim+vib,s.corps)+(s.nx||0),")
+    # ce bras-là passe toujours DEVANT son corps et sa tête (s.brasD, appelé par lieu) : jamais de changement de plan ; assez long pour que l'épaule reste à sa place
+    s=un(s,"{const S=[O[0]+112,O[1]-262],W=","s.brasD=()=>{const S=[O[0]+92,O[1]-226],W=")
+    s=un(s,"bras2(c,S,W,120,112,1,Q.hautD,Q.avD,150,150);mainU(c,W,[hx,hy],ti,{v:.24,k:.98,","{const a=s.brasDevant?[150,150]:[120,112];if(s.brasDevant){const Z=portee(S,W,a[0]+a[1]),E=coude(Z,W,a[0],a[1],1);/* son ombre sur le dos et la tête */c.save();c.translate(O[0],O[1]);if(Q.dt)c.clip(Q.dt);c.translate(-O[0],-O[1]);c.lineJoin=c.lineCap='round';for(const [w,al] of [[64,.22],[46,.3],[30,.34]]){c.strokeStyle=`rgba(2,1,8,${al})`;c.lineWidth=w;c.beginPath();c.moveTo(Z[0]+14,Z[1]+26);c.lineTo(E[0]+16,E[1]+30);c.lineTo(W[0]+14,W[1]+34);c.stroke()}c.restore();}const E_=bras2(c,S,W,a[0],a[1],1,s.brasDevant?Q.hautG:Q.hautD,s.brasDevant?Q.avG:Q.avD,150,150);if(s.brasDevant){{const Z=portee(S,W,a[0]+a[1]),an=Math.atan2(E_[1]-Z[1],E_[0]-Z[0]);/* l'épaule : la chair du flanc l'enveloppe, le bras en sort */pose(c,Q.rotG,Z[0],Z[1],an,1.5,1.4);pose(c,Q.epD,Z[0]-6*Math.cos(an),Z[1]-6*Math.sin(an),an,1.05,1.05)}/* la lune accroche la tranche */const L=(A,B,e)=>{const l=Math.hypot(B[0]-A[0],B[1]-A[1])||1;let nx=(B[1]-A[1])/l,ny=-(B[0]-A[0])/l;if(ny>0||(Math.abs(ny)<.2&&nx<0)){nx=-nx;ny=-ny}ligne(c,[.14,.34,.58,.84].map((v,i)=>[lp(A[0],B[0],v)+nx*(e-1.5*i),lp(A[1],B[1],v)+ny*(e-1.5*i)]),T('nuit',.8,.75),2.2)};L(portee(S,W,a[0]+a[1]),E_,19);L(E_,W,16)}}mainU(c,W,[hx,hy],ti,{v:s.brasDevant?.34:.24,k:s.brasDevant?1.15:.98,")
+    s=un(s,"c.restore()}\n  /* bras marionnettiste */","c.restore()};if(!s.brasDevant)s.brasD();\n  /* bras marionnettiste */")
     s=un(s,"let hx=W[0]+16,hy=W[1]-26;","let hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);") if "let hx=W[0]+16,hy=W[1]-26;" in s else un(s,"hx=W[0]+16,hy=W[1]-26;","hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);")
     s=un(s,"[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,y])","[x,lp(y,-y*.95,ez(cl(s.ch*1.4)))]:[x,lp(y,-y*.95,s.fl||0)])");s=un(s,"mainU(c,W,[hx,hy],ti,","s._d=ti;mainU(c,W,[hx,hy],ti,")
     # sa main qui tient les fils : la grande main (US_.marionnette), vue de côté, chaque doigt courbé jusqu'à son fil
@@ -79,6 +83,11 @@ def script(p):
     js=un(js,"if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){","if(b.k==='mart'&&b.duel){if(t>b.t-.3&&t<b.t1+.3){const q={o:{},dx:0};LB.marteler.pose(q,t,b,b.duel(t),w(t,b.t-.3,b.t-.1)*(1-w(t,b.t1,b.t1+.3)));opt('hold',q.o);dx+=q.dx}}else if(b.k==='mart'&&t>b.t-.13&&t<b.t1+.3){")
     # au combat, l'étoffe tombe droit derrière lui, puis se couche ; hissé, il emporte sa cape avec son poids (sus) au lieu de glisser d'un bloc
     js=un(js,"x0=hx[0]+lp(6,36,bas),dx=(X[k]-x0)/lp(21,56,bas),dz=(X[k+2]-hx[2])/lp(17,30,bas)","x0=hx[0]+(F.lourd?lp(6,23,bas):lp(6,36,bas)),dx=(X[k]-x0)/(F.lourd?lp(21,43,bas):lp(21,56,bas)),dz=(X[k+2]-hx[2])/lp(17,30,bas)")
+    # la traîne ne passe jamais sous ses bottes : près du sol, l'étoffe reste derrière le talon le plus reculé ; elle est plus courte, son ourlet d'un seul tenant
+    js=un(js,"const ouvert=fendu(F,Math.max(0,t)),siege=","const TA_=F.lourd?[0,1].map(i=>pied(F.L[i],Math.max(0,t))).sort((a,b)=>b.x-a.x)[0]:null,ouvert=fendu(F,Math.max(0,t)),siege=")
+    js=un(js,"{const q=k/3%NN,g=q>NN*.5?","if(TA_&&k/3%NN>3){const y=X[k+1]-TA_.h,v=(k/3/NN|0)/(NB-1),m=TA_.x+TAL+7+54*Math.sin(Math.PI*Math.min(1,.06+v*.94))-Math.max(0,y-10)*.9,d=m-X[k];if(d>0&&y<78){const f=d*.42;X[k]+=f;P[k]+=f*.96}}\n    {const q=k/3%NN,g=q>NN*.5?")
+    js=un(js,"for(let i=0;i<NB;i++)L.push(longueur(i/(NB-1))/(NN-1));","for(let i=0;i<NB;i++)L.push((F.lourd?lp(180,232,Math.pow(Math.sin(Math.PI*cl(i/(NB-1)*.86+.07)),1.4)):longueur(i/(NB-1)))/(NN-1));")
+    js=un(js,"function pose_(E,M){","function pose_(E,M){for(let n=0;n<5;n++){const R=E.map(p=>p.slice());for(let i=1;i<NB-1;i++)for(let j=NN>>1;j<NN;j++){const k=.62*sm((j-NN/2)/(NN/2-1))*(1-cl((haut(M,i,j)-30)/40));for(let d=0;d<2;d++)E[i*NN+j][d]=lp(R[i*NN+j][d],(R[(i-1)*NN+j][d]+R[(i+1)*NN+j][d])/2,k)}}")
     js=un(js,"lp(-32,8+40*bas,sm(v/.4))","lp(-32,8+(F.lourd?22:40)*bas,sm(v/.4))")
     js=un(js,"function pied(L,t){let","function pied(L,t){const R=pied_(L,t);if(L.sus){const s=L.sus(t);R.x+=s[0];R.h+=s[1];R.th-=.55*cl(s[1]/22)}return R}\nfunction pied_(L,t){let")
     js=un(js," return MA.monter({L:[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])],"," const LL=[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])];if(F.sus)LL.forEach((L,i)=>L.sus=t=>F.sus(t,i));return MA.monter({L:LL,")
@@ -89,7 +98,7 @@ def script(p):
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
     return js
 if __name__=='__main__':
     p=int(sys.argv[1]);out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c7-umbryn-partie%d.html'%p)

@@ -5,7 +5,7 @@ const US_=(()=>{const NU=FIN.NU,umb=f=>{const g=K6.R.nuit;K6.R.nuit=NU;try{retur
 /* o : {mar, fil, mx, my, dj, faim, son, corps, seul} */
 const etat=(t,o)=>({mainM:marionnette,...UM.etat(6.5,'surgit'),t,mar:1,fil:1,vol:1,gen:0,faim:0,cri:0,...o});
 /* ---------- la salle et lui ---------- */
-function lieu(c,F,t,a,s,o){o=o||{};SL.decor(c,a,{sc:0,ba:F.ba?F.ba(t):undefined});if(o.cloche)o.cloche(c);umb(()=>{LI.brume(c,a);LI.souffle(c,a,s);LI.pierres(c,a,s,0);UM.draw(c,s);UM.agrippe(c,s);UM.tetes(c,s);LI.pierres(c,a,s,1)})}
+function lieu(c,F,t,a,s,o){o=o||{};SL.decor(c,a,{sc:0,ba:F.ba?F.ba(t):undefined});if(o.cloche)o.cloche(c);umb(()=>{LI.brume(c,a);LI.souffle(c,a,s);LI.pierres(c,a,s,0);s.brasDevant=1;UM.draw(c,s);UM.agrippe(c,s);UM.tetes(c,s);s.brasD();LI.pierres(c,a,s,1)})}
 /* ---------- les fils ---------- chair étirée ; k : ce qu'il en reste (0 à 5 cassés), tend : tension par doigt. A : ses points d'attache */
 /* cote : 0 les fils qui passent derrière lui (l'épaule loin), 1 ceux de devant. Chacun s'enroule sur ce qu'il tient : la moitié du tour est cachée par le corps. Tour : [demi-largeur, demi-hauteur, angle, nombre de tours, pas] */
 const TOUR=[[7.5,2.6,.35,3,5],[15,6,-.35,2,5],[15,4.5,-.12,2,4.8],[10,3.6,.12,3,5.2],[7.5,2.6,-.4,3,5]];
