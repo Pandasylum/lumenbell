@@ -118,11 +118,11 @@ function porte(c,t,o){o=o||{};const p=o.pu==null?pulse(t):o.pu;const ind=o.ind!=
 
 /* ---------- II · sur le rempart ---------- */
 const LU=[676,206];
+/* la tour vue du rempart : même horizon que la mer de nuages, lune à droite */const TOUR_R={lieu:'rempart',hy:334,a:.5,jour:1,pt:0,k:.9,air:Z=>['#8a5f9e',.55*cl((Z-60)/900)],murs:{g:[[-900,500],[-50,6]],d:[[2300,380],[1700,900],[1180,1050],[640,520],[250,190],[50,22]]}};
 function rempFond(c,pl){const P=k=>pl==null||pl===k;if(P(0))ciel(c,[[0,'#0f0d2e'],[.4,'#322463'],[.75,'#8a559c'],[1,'#eaaab2']],{h:410,et:110,s:9});if(P(3)){LB.vol.lune(c,LU[0],LU[1],158,['#fbeaee','#ead0df','#c8a5cd','#9270ad'],9)}if(P(1)){
   LB.vol.crete(c,-AI,W+AI,330,58,37,['#45326d','#604a88','#8a68a6','#c094be','#f6c4cb'],LU[0],H);c.fillStyle=lg(c,0,270,0,380,[[0,'rgba(232,160,190,0)'],[1,'rgba(232,160,190,.55)']]);c.fillRect(-AI,270,1300,110);
-  /* le rempart court de crête en crête jusqu'au bout des terres */B6.rempart(c,[[1140,214],[1010,262],[900,284],[800,276],[690,296],[590,316],[500,310],[410,322]],[[1140,330],[1010,336],[900,338],[800,322],[690,330],[590,342],[500,332],[410,340]],i=>.44+.03*i,71,{r:8,cr:.14});for(const [x,y,q,h] of [[1010,340,19,98],[800,326,12,66],[590,344,7,40],[410,342,4.500,24]])B6.tourelle(c,x,y,q,h,.26,x,{fen:1});
   LB.vol.crete(c,-AI,W+AI,366,36,41,['#2c2352','#40316b','#5d4a8a','#8b6ba8','#d3a5c4'],LU[0],H)}if(!P(2))return;
-  /* la tour : elle porte le rempart */B6.rempart(c,[[-180,250],[-20,262],[60,268]],[[-180,400],[-20,400],[60,400]],.38,61,{r:9});B6.rempart(c,[[110,270],[230,300],[330,330],[420,352]],[[110,400],[230,400],[330,398],[420,396]],i=>.42+.03*i,65,{r:8});B6.tour(c,70,404,1.060,{pt:0,k:.9,fin:.8});B6.tourelle(c,232,402,15,96,.2,29,{fen:1});
+  /* la tour : elle porte le rempart */B6.tour(c,70,404,1.060,TOUR_R);
   c.fillStyle=lg(c,0,300,0,410,[[0,'rgba(214,150,195,0)'],[1,'rgba(214,150,195,.5)']]);c.fillRect(-AI,300,1300,110);lavis(c,LU[0],300,520,.7,'255,190,205',.35)}
 const nuA=c=>{for(const q of [[-40,120,360,54,11],[430,92,330,46,13],[980,150,360,58,17]])LB.da.banc(c,...q,'#3d2c68','#e2aecb','#2a2050',LU)},nuB=c=>{for(const q of [[130,300,420,54,23],[640,330,380,44,25],[1010,290,320,52,29]])LB.da.banc(c,...q,'#6a4a8a','#f0bccb','#4b3877',LU)};
 /* créneaux : ceux du milieu se soulèvent (en direct) */const CR=[[-150,0],[-58,0],[34,0],[126,0],[392,1],[484,1],[576,1],[760,1],[852,1],[944,0],[1036,0]];
@@ -215,4 +215,4 @@ function init(l,av){const ici=n=>!l||l===n;
  if(ici(3)){F.b0=plein(brFond,1);F.b1=plein(ruines);F.b2=plein(brSol)}
  if(l!==1){F.cr=cale(90,70,45,60,creneau);F.po=cale(120,170,60,164,potence);F.cl=cale(60,60,30,12,clocheA);F.ft=cale(180,300,90,220,teteTour);F.fp=cale(230,170,120,90,panRemp);F.fpl=cale(230,170,120,90,c=>voileL(c,panRemp,.6));F.fel=cale(160,120,70,70,c=>voileL(c,escal,.5));F.fe=cale(160,120,70,70,escal)}}
 const vign=(c,a)=>{c.save();c.translate(480,270);c.scale(1.360,1);c.translate(-480,-270);const g=c.createRadialGradient(480,260,210,480,270,560);g.addColorStop(0,'rgba(4,2,10,0)');g.addColorStop(1,`rgba(4,2,10,${a})`);c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()};
-return{LIEU,haut,finesse,brFond,LP,porteFond,rempFond,nuA,nuB,CR,creneau,vol,RAC,FS,chicot,sceau,bornes,orbite,CH,FE,FA,fenP,LA,HO,EC,vign,lavis,vols,DE,init,porte,rempart,breche,dechirure,nuit,poussiere,brume,ciel,sol,mur,maison,rocher,herbe,banniere,lueur,pulse,plein,met,rogne,chem,porteMur,PX,PW,BX,BY,LU,F,W,H,GY,AI}})();
+return{TOUR_R,LIEU,haut,finesse,brFond,LP,porteFond,rempFond,nuA,nuB,CR,creneau,vol,RAC,FS,chicot,sceau,bornes,orbite,CH,FE,FA,fenP,LA,HO,EC,vign,lavis,vols,DE,init,porte,rempart,breche,dechirure,nuit,poussiere,brume,ciel,sol,mur,maison,rocher,herbe,banniere,lueur,pulse,plein,met,rogne,chem,porteMur,PX,PW,BX,BY,LU,F,W,H,GY,AI}})();

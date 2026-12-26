@@ -8,7 +8,7 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},rendL=(o,...K)=>{for(const k 
  PORTE_=['p0','p1','p2','p2a','pI','pJ','pK'],
  mur_=()=>{if(!D6.F.p1){D6.init(1);rendL(D6.F,...PORTE_.filter(k=>k!=='p1'))}},
  PIECES={
-  base:{faire(){P6.init({base:1})},rend(){rendL(P6.Q,'aV','aR')}},lune:premier('lune'),arc:premier('arc'),toits:premier('toits'),chaine:premier('chaine'),
+  base:{faire(){P6.init({base:1})},rend(){rendL(P6.Q,'aV','aR')}},lune:premier('lune'),chaine:premier('chaine'),
   porte:lieu_(1,[...PORTE_,'q0','qn','q1'],()=>{rendL(D6.F,'p0','p2');serre(D6.F,'p1','qn')}),rempart:lieu_(2,['rI','r0','rA','rB','r2','r3','rp','rT','s0','s1','s2'],()=>{const F=D6.F;rendL(F,'r0','rT','p1');serre(F,'rA','rB','rp','s1');/* le rempart ouvert se taille dans les calques entiers, qui ne servent plus ensuite */PS.rempartOuvert(document.createElement('canvas').getContext('2d'),0,{fond(){}});rendL(F,'r2','r3','rI');serre(PS.Q,'r2','r3','rI')}),breche:lieu_(3,['b0','b1','b2','t1'],()=>{rendL(D6.F,'b0','p1');serre(D6.F,'t1')}),
   /* les pans de mur tombés sont découpés dans le mur de la porte */
   ruine:{faire(){mur_();P6.init({ruine:1})},rend(){rendL(P6.Q,'ruine')}},
@@ -19,8 +19,8 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},rendL=(o,...K)=>{for(const k 
   statue:{faire(){L_.st=statue();CEL.st=cellules(L_.st,[420,240,790,482],20,3,(x,y)=>1-(y-250)/215,[600-180,GY-200])},rend(){rendL(L_,'st');delete CEL.st}},
   cloche:calque('cb',c=>cloche7(c)),nues1:calque('m1',c=>nappe(c,346,16,3,9)),nues2:calque('m2',c=>nappe(c,392,24,5,7)),nues3:calque('m3',c=>nappe(c,434,34,9,5)),
   ...Object.fromEntries([0,1,2,3,4,5,6].map(i=>['centre'+i,calque('c'+i,c=>centre(c,i))]))};
-const LOIN_=['base','lune','toits','loin0','loin2','loin3','loin4'],RUE_=['base','arc','rue0','rue1','rue2','maisons'],CENTRE_=[0,1,2,3,4,5,6].map(i=>'centre'+i).concat('nues1','nues2','nues3'),CHOIX_=['base','breche','doyen'],
- BESOIN={0:[...LOIN_,'village'],1:RUE_,2:RUE_,3:[...RUE_,'doyen'],4:['base','lune','porte','doyen'],5:[...LOIN_.filter(k=>k!=='toits'),'village2'],15:['ruine',...CHOIX_],16:CHOIX_,17:[...LOIN_,'loin4b','village2'],18:[...CHOIX_,'statue'],19:['base','ruine','rempart','chaine'],20:['base','breche','chaine'],21:CENTRE_,22:CENTRE_,23:['cloche']},LA_=new Set();
+const LOIN_=['base','lune','loin0','loin2','loin3','loin4'],RUE_=['base','rue0','rue1','rue2','maisons'],CENTRE_=[0,1,2,3,4,5,6].map(i=>'centre'+i).concat('nues1','nues2','nues3'),CHOIX_=['base','breche','doyen'],
+ BESOIN={0:[...LOIN_,'village'],1:RUE_,2:RUE_,3:[...RUE_,'doyen'],4:['base','lune','porte','doyen'],5:[...LOIN_,'village2'],15:['ruine',...CHOIX_],16:CHOIX_,17:[...LOIN_,'loin4b','village2'],18:[...CHOIX_,'statue'],19:['base','ruine','rempart','chaine'],20:['base','breche','chaine'],21:CENTRE_,22:CENTRE_,23:['cloche']},LA_=new Set();
 /* un fond lent (tunnel de la brèche, ruines) coûte trois fois le reste de l'image : il se peint dans un calque, une bande par image, puis le calque fini remplace le précédent.
    bandes : leurs bords, à coût égal (le sol jonché coûte plus que le ciel). Entre deux, le calque affiché suit la caméra. Caméra trop vite (coup, élan) ou plan neuf : le fond se peint en direct. */
 const FOND_T={bandes:[0,.7,.8,.86,1],marge:14,zoom:.02,glisse:12,vieux:1.2},FD0={a:null,b:null},FM={a:null,b:null},   /* calques du film, calques du menu */
