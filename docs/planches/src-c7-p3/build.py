@@ -81,7 +81,7 @@ def script(p):
     i=js.index("LB.lang.cur='fr';");js=js[:i]+('' if 'LB.CHUTE_T=' in js else rd('shared/js/20-chute.js')+'\n')+('' if 'LB.marteler=' in js else mart+'\n')+js[i:]  # la chute commune du Veilleur, puis le marteler
     # les géants : seulement là où ils servent
     if p>1:js=un(js,"\nconst US={};const C7=","\n"+('' if '33-lointains.js' in G.SHARED else rd('shared/js/33-lointains.js')+'\n')+G.js(rd)+geants()+'\n'+(COM/'fantomes.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
-    if p>1:  # le vortex commun du lot 2 n'a plus de table de formes : les géants du C6 gardent seulement leurs tons
+    if p>1 and "Object.assign(VO.NOY.sh," in js:  # le vortex commun du lot 2 n'a plus de table de formes : les géants du C6 gardent seulement leurs tons
         i=js.index("Object.assign(VO.NOY.sh,");js=js[:i]+js[js.index("});",i)+3:]
     js=un(js,"\nconst US={};const C7=","\n"+finale()+(COM/'notre.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
     # sa levée du trône et sa marche : cuites seulement si on les demande, la page s'ouvre plus vite
