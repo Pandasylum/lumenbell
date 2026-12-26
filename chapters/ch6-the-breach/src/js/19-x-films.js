@@ -2,14 +2,17 @@
    Fabriqué par tools/c6_films.js, ne pas retoucher ici. draw(c, n, t, d) : le plan n à t secondes, comme dans la planche ; prepare(n) : cuit d'avance ce que le plan n demande, une étape par yield ; suivre(c, t) : le fond du carton « à suivre » ; menu : le rempart du menu. */
 const FILMS_F=(()=>{const S6={VI:()=>restes6([[VITRAIL_L(),{xf:760}]])[0],JO:()=>restes6([[JOUR_L(),{xf:650}]])[0],BRECHE_J,decorCasse_,entaille,LUMIERES_F,gerbe3};
 K6.R.poudre=['#0d0916','#241b36','#443859','#6f6085','#a08fb4','#d2c3dd','#f6edf8'];
-const M6=(()=>{const {T,TAU,cl}=K6,
+const M6=(()=>{const {T,TAU,cl,rn}=K6,
  PI=Math.PI,
  H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},
  ez=u=>{u=cl(u);return u*u*(3-2*u)},
  S01=(t,a,d)=>cl((t-a)/d);
 const jour=()=>.52;
-function amas(c,B,dx,dy,k,garde){c.beginPath();B.forEach(([x,y,r],i)=>{if(r<.8||garde&&H2(i,41)<garde)return;const X=x+r*dx,Y=y+r*dy,R=r*k,n=9,w=i*1.7+(x+y)*.012,P=j=>{const e=j%n,z=R*(.74+.52*H2(e,i%29)),b=w+e*TAU/n;return[X+Math.cos(b)*z*1.16,Y+Math.sin(b)*z*.86]};let p=P(0),q=P(1);c.moveTo((p[0]+q[0])/2,(p[1]+q[1])/2);for(let j=1;j<=n;j++){p=P(j);q=P(j+1);c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}});c.fill()}
-function nuage(c,B,v,a){if(!B.length)return;c.save();c.globalAlpha*=a==null?1:a;for(const [dx,dy,k,q,g] of [[.04,.12,1.06,-.2,0],[0,0,1,-.09,0],[-.14,-.22,.66,.0,.35],[-.24,-.4,.34,.08,.72]]){c.fillStyle=T('poudre',cl(v+q));amas(c,B,dx,dy,k,g)}c.restore()}
+const VOILES={},
+ voileP=(v,n)=>{const q=Math.max(0,Math.min(20,Math.round(v*20))),K=q*4+n;return VOILES[K]||(VOILES[K]=K6.cale(120,120,60,60,c=>{const r=rn(n*97+11),V=q/20,tache=(x,y,R,col)=>{const g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,col(1));g.addColorStop(.45,col(.55));g.addColorStop(1,col(0));c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,TAU);c.fill()};
+  for(let i=0;i<34;i++){const a=r()*TAU,d=34*Math.sqrt(r()),y=Math.sin(a)*d*.8;tache(Math.cos(a)*d,y,9+13*r(),k=>T('poudre',cl(V+.05-y*.0042+(r()-.5)*.05),.2*k))}
+  /* déchirures et filets, dans le sens où elle roule */c.globalCompositeOperation='destination-out';for(let i=0;i<11;i++){const a=r()*TAU,d=20+26*r();tache(Math.cos(a)*d,Math.sin(a)*d*.85,5+9*r(),k=>`rgba(0,0,0,${.5*k})`)}c.globalCompositeOperation='source-atop';for(let i=0;i<16;i++){const a=r()*TAU,d=8+26*r(),b=r()*TAU;c.strokeStyle=T('poudre',cl(V+(i%2?.13:-.13)),.16);c.lineWidth=1.5+3*r();c.lineCap='round';c.beginPath();c.arc(Math.cos(a)*10,Math.sin(a)*8,d,b,b+.6+r());c.stroke()}c.globalCompositeOperation='source-over'},1))};
+function nuage(c,B,v,a){if(!B.length)return;c.save();const g0=c.globalAlpha*(a==null?1:a);B.forEach(([x,y,r],i)=>{if(r<.8)return;const h=H2(i,43),L=voileP(v+.12*(H2(i,29)-.5),i%4),k=r/60*(2.5+.9*h),w=(h-.5)*1.4+(x-y)*.004;c.globalAlpha=g0*(.62+.25*H2(i,31));c.save();c.translate(x,y);c.rotate(w*.6);c.scale(k*1.45*(i%2?1:-1),k*.82);c.drawImage(L,...L._b);c.restore()});c.restore()}
 function grains(c,P,v,a){c.fillStyle=T('poudre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
 function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.6),R=l*.24+h*.15,n=Math.round((o.n?o.n+6:22)*Math.max(1,Math.min(2.6,R/17))),B=[],G=[],v=(o.v==null?jour(x):o.v),vx=o.vx||0;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+3),w=H2(i,seed+5),s=(a+w-1),q=cl(u*1.25-b*.16);if(q<=0)continue;const m=1-s*s,r=Math.min(R,15+R*.18)*(.3+.95*b*b)*Math.sin(PI*Math.min(1,.2+q*.8))*(.55+.45*m);if(r<1)continue;
     B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r])}
