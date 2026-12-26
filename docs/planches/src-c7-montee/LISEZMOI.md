@@ -45,3 +45,4 @@ Page : `docs/planches/c7-montee.html`. Construction : `python3 build.py` (`--mue
 - `TP.tas` : pile de blocs dans le bon ordre de peinture. `TP.bloc` : bloc tourné. `TP.fondu` : pièce qui se fond dans la suivante. `TP.met` : pose l'image cuite réduite proprement (sinon lignes en escalier sur téléphone).
 - Mur du fond : il s'arrête à `W*F/(F+ZE)`, même plinthe que les côtés, un pilier dans l'angle.
 - `page.html` refait l'image plus fine quand on agrandit la page avec les doigts.
+- `GB.fut` : `sous` (demi-largeur du fût) peint le dessous d'une bague plus haute que l'œil, sinon elle finit en crochets sur les côtés ; `or` peut rendre une valeur entre 0 et 1 pour un bord doré fondu.
