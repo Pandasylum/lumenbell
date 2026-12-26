@@ -7,8 +7,9 @@ window.__lbTest={};window.APRES=0;window.SANSDESSIN=0;
   window.requestAnimationFrame=f=>{const n=++id;q.set(n,{t:(Math.floor(now/IMG+1e-6)+1)*IMG,fn:f,img:true,o:++ordre});return n};window.cancelAnimationFrame=ote;
   performance.now=()=>now;window.Date=class extends D{constructor(...a){a.length?super(...a):super(now)}static now(){return now}};
   const avance=ms=>{const fin=now+ms;for(;;){let k=0,p=null;for(const [n,e] of q)if(e.t<=fin&&(!p||e.t<p.t||(e.t===p.t&&e.o<p.o))){p=e;k=n}
-    if(!p)break;now=Math.max(now,p.t);if(p.rep){p.t+=p.rep;p.o=++ordre}else q.delete(k);try{typeof p.fn==='function'&&p.fn(...(p.img?[now]:p.a))}catch(e){reportError(e)}}now=fin};
-  window.__avance=async ms=>avance(ms);
+    if(!p)break;now=Math.max(now,p.t);if(p.rep){p.t+=p.rep;p.o=++ordre}else q.delete(k);if(p.img)window.SAUTE=voir!=null&&p.t<voir-1;try{typeof p.fn==='function'&&p.fn(...(p.img?[now]:p.a))}catch(e){reportError(e)}}now=fin};
+  /* en lecture : le jeu calcule chaque pas, mais ne dessine que le dernier (sinon une machine en retard redessine ses retards et s'enfonce) */
+  let voir=null;window.__avance=async ms=>{voir=Math.floor((now+ms)/IMG+1e-6)*IMG;avance(ms);voir=null;window.SAUTE=0};
   /* une graine : le même tirage à chaque fois */let g=7;Math.random=()=>(g=g*16807%2147483647)/2147483647;
   for(const [k,v] of [['lb-lang','fr'],['lb-ch6-intro','1'],['lb-ch6-end','1'],['lb-ch6-unl','3']])try{localStorage.setItem(k,v)}catch(e){}
   const B=window.BANC={faits:[],e:0};let Z,C=null,tenu=false,i=0,faits=[],vu={},main=false;
