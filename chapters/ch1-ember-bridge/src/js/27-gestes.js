@@ -160,12 +160,12 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   const L=a.hits.filter(h=>h.k===k&&h.at>=a.off);if(k==='wave')return[L.length>2?ONDES:ONDES2,a.pt];
   const h=L[0].at-a.off;return[SOUFFLE3,a.pt<h?a.pt*.9/h:.9+a.pt-h]}
  /* ---- l'image en cours ---- */
- const E={S:null,ph:0,g:null,actif:false,neuf:false,dep:-9,off:null,p:null,o:null,M:null};
+ const E={S:null,ph:0,g:null,actif:false,neuf:false,dep:-9,du:FONDU,off:null,p:null,o:null,M:null};
  function suit(S,ph){const t=S.time;if(E.S!==S||t<E.t-.2){Object.assign(E,{S,g:null,actif:false,neuf:false,dep:-9,off:null,p:null,o:null});E.pou=[];ck=null;av='';repose()}
   E.t=t;E.ph=ph;E.M=ctx.getTransform();const r=VIVANT.geste(ph)||(ph===1?pont():ph===2?fonderie():tour()),g=r&&{K:r[0],t:r[1]},p=E.g;
   if(g?!p||p.K!==g.K||g.t<p.t-.002||g.t>p.t+.12:p){E.neuf=!!(E.p||E.o);E.dep=t}
   if(g)(PAS.get(g.K)||[]).forEach(([a,x,k],i)=>{if(p&&p.K===g.K&&p.t<=a&&g.t>a){E.pou.push({t,x,k,i});if(k>=PIED.min[ph])snd('pas-colosse',PIED.v*k,{rate:PIED.r})}});
-  E.g=g;E.actif=!!g||t-E.dep<FONDU&&!!(E.p||E.off);if(!E.actif){E.off=null;repose()}return E.actif}
+  if(E.neuf&&E.dep===t&&!(E.vient&&E.vient===t))E.du=FONDU;E.g=g;E.actif=!!g||t-E.dep<E.du&&!!(E.p||E.off);if(!E.actif){E.off=null;repose()}return E.actif}
  /* pendant un geste, le jeu calcule sa pose de repos ; les flashs, les fissures et la rage restent les siens */
  const calme=(b,f)=>{if(!E.g)return f();const s=b.s;b.s='repos';try{return f()}finally{b.s=s}};
  const neutre=o=>{if(E.g){o.lean=o.tete=o.plie=0;for(const k of ['dx','sx','dF','dN'])if(k in o)o[k]=0;o.ff=[0,0];o.nn=[0,0]}return o};
@@ -185,13 +185,13 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  const garde=(p,X,Y)=>{const r={X,Y};for(const k of CH)r[k]=p[k]||0;for(const k of CL)r[k]=p[k].slice();for(const k of AI)r[k]=p[k]||0;return r};
  function raccorde(p,X,Y,o,s){if(E.neuf){E.neuf=false;let z=E.p;if(!z&&E.o&&!E.o.o.tour)z=garde(base(COLOSSE.voute(E.o.o),E.ph),E.o.X,E.o.Y);
    if(z){const f={X:z.X-X,Y:z.Y-Y};for(const k of CH)f[k]=z[k]-(p[k]||0);for(const k of CL)f[k]=z[k].map((v,i)=>v-p[k][i]);for(const k of AI)f[k]=z[k]-(p[k]||0);E.off=f}else E.off=null}
-  const f=E.off;if(!f)return[X,Y];const k=1-ez((E.t-E.dep)/FONDU);if(k<=0){E.off=null;return[X,Y]}
+  const f=E.off;if(!f)return[X,Y];const k=1-ez((E.t-E.dep)/E.du);if(k<=0){E.off=null;return[X,Y]}
   for(const n of CH)p[n]=(p[n]||0)+f[n]*k;for(const n of CL)for(let i=0;i<p[n].length;i++)p[n][i]+=f[n][i]*k;for(const n of AI)p[n]=(p[n]||0)+f[n]*k;p.ja=Math.max(0,p.ja);return[X+f.X*k,Y+f.Y*k]}
  /* ailes : posées sur la poitrine, elles traînent derrière le geste. Au pont et au Clocher les ailes au repos du jeu, à la Fonderie les grandes ailes de vol */
  let AL={bat:0,env:1},pris=false;
- const ailes=(c,o,w)=>{if(pris)AL={bat:w.bat||0,env:w.env||1,tombe:w.tombe||0,ronge:w.ronge};else COLOSSE.ailes(c,o,w)},aileVol=(c,sd,ang,ech,wo)=>{if(!pris)COLOSSE.aileVol(c,sd,ang,ech,wo);else if(sd>0)AL={bat:ang,env:ech}};
+ const ailes=(c,o,w)=>{if(pris)AL={bat:w.bat||0,env:w.env||1,tombe:w.tombe||0,ronge:w.ronge};else COLOSSE.ailes(c,o,w)},aileVol=(c,sd,ang,ech,wo,pli)=>{if(!pris)COLOSSE.aileVol(c,sd,ang,ech,wo);else if(sd>0)AL={bat:ang,env:ech,pli}};
  function voilure(c,M,p,d,e,tm,ph){const A=M.A,corps=((d.b+d.v+d.a)-(e.b+e.v+e.a))*1.4,bat=AL.bat,env=AL.env,tb=AL.tombe||0;c.save();
-  if(ph===2){c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.scale(.92/FD_S,.92/FD_S);for(const s of [1,-1]){const n=s<0?'L':'R';c.save();c.translate(s*46,-262);COLOSSE.aileVol(c,s,bat+p['w'+n],env,1-cl(p['p'+n]));c.restore()}}
+  if(ph===2){c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.scale(.92/FD_S,.92/FD_S);for(const s of [1,-1]){const n=s<0?'L':'R';c.save();c.translate(s*46,-262);COLOSSE.aileVol(c,s,bat+p['w'+n],env,1-cl(Math.max(p['p'+n],AL.pli||0)));c.restore()}}
   else for(const s of [1,-1]){const n=s<0?'L':'R',w=p['w'+n],pp=cl(p['p'+n]),vt=Math.max(-1.1,Math.min(1.1,(d['w'+n]-e['w'+n])*1.9))-corps*s,k=(s>0?.66:.68)*Math.max(.8,env)*lerp(1,.62,pp)*(1+.22*cl(-w*1.6));
    /* au sol, elle se lève et se pose au lieu de traverser les dalles */const an=.14+bat*.8+w*(1-.6*tb)+tb*(s>0?.5:.62)+.012*sin(tm*1.7+(s>0?0:.5)),ky=k*(1-.1*tb),v={l1:-vt*.42+.02*sin(tm*1.7-.7),l2:-vt*.75+.03*sin(tm*1.7-1.5),pli:Math.max(cl((1-env)*.35)+tb*.42,p['p'+n]),creux:.24+Math.max(-.12,Math.min(.16,vt*.25))-tb*.06,t:tm+s},[lv,vs]=COLOSSE.aileSol(s,s*34,-238,an,k,ky,A,v);
    c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(s*34,-238);c.scale(s,1);c.rotate(an-lv);c.scale(k,ky);COLOSSE.aileV(c,s<0,!!AL.ronge,vs);c.restore()}
@@ -264,5 +264,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  /* une ombre sous chaque pied, là où il est vraiment ; la poussière de ses appuis */
  function ombres(c,o,x0,y0,s,k){if(!E.g)return COLOSSE.ombres(c,o,x0,y0,s,k);const [X0,Y0]=org(),d=E.g.K(E.g.t);COLOSSE.ombres(c,{fx:(o.fx||0)+d.F[0],fl:(o.fl||0)-d.F[1],fa:o.fa,nx:(o.nx||0)+d.P[0],nl:(o.nl||0)-d.P[1],na:o.na},X0+d.hx*.4*s,Y0,s,1)}
  const PAS=new Map([[MARTEAU,[[1.02,-94,.9],[2.17,-108,1]]],[BOULE,[[.9,-98,.8],[1.94,112,.7]]],[SOUFFLE,[[.65,-92,.8],[1.5,112,.7]]],[RAGE,[[RK0+.86,-88,1]]],[SOUFFLE3,[[.55,-92,.8]]],[ONDES,[[.63,-150,.6],[1.13,-150,.6],[1.63,-150,.7]]],[ONDES2,[[.63,-150,.6],[1.13,-150,.6]]]]);
+ /* une scène rend le corps au combat : p, sa dernière pose (corps libre), X, Y à l'écran ; il rejoint sa garde en d s, d'un vrai mouvement, sans fondu d'images */
+ function vient(S,ph,p,X,Y,d){repose();ck=null;av='';Object.assign(E,{S,ph,t:S.time,g:null,neuf:true,dep:S.time,du:d,vient:S.time,off:null,o:null,p:garde(p,X,Y)});E.pou=E.pou||[]}
  function poussiere(){const P=E.pou;if(!P||!P.length)return;const [X0,,s]=org();E.pou=P.filter(q=>E.t-q.t<1.3);for(const q of E.pou)rouleau(ctx,D,X0+q.x*s,E.t-q.t,q.k,500+q.i*7,0,.8,E.ph===3?['#6d74a6','#aab2d8']:null)}
- return{suit,calme,neutre,fond,clocher,dessine,ombres,ailes,aileVol,poussiere,charge,jet:depart,get g(){return E.g},get vue(){return E.vue},get actif(){return E.actif},PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,QUEUE,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
+ return{suit,vient,calme,neutre,fond,clocher,dessine,ombres,ailes,aileVol,poussiere,charge,jet:depart,get g(){return E.g},get vue(){return E.vue},get actif(){return E.actif},PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,QUEUE,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
