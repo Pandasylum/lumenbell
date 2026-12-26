@@ -31,16 +31,16 @@ const combat3=combat5({ph:'p3',get corps(){return deux3()?['f','fs']:['f','fa']}
   pose(p){if(p.K&&p.K.plante&&!p.plante0)p.plante0=p.K.plante;if(p.plantes&&p.sorts)p.plante0=p.plantes[0];pose3(p)},
   revient:retour3,fente:(p,P,t,n)=>fente3(p,P,t,n==='f'?'g':n==='fa'?'v':'s'),
   cible:(p,h)=>{if(p.ouv.par==='vieux')return AV.geo(p.fa(h)).poitrine;const G=GT.geo(p.f(h),0,barreDe(p,h));return p.ca?G.coeur:ouG(G,p.ouv)},
-  note(p){if(p.ouv.gros)S.lot3[p.id]=p},vaincu:()=>deux3()?gagne():passe3(),
+  note(p){if(p.ouv.gros)S.lot3[p.id]=p},vaincu(){if(!deux3())return passe3();if(LB.feats.hits()===S.recu2)LB.feats.award('5-vie');gagne()},
   rendre:(c,p,t,amb)=>rendre3(c,p,t,amb)});
 /* d'une partie à l'autre : le film part du coup qui vient de toucher. En Épreuve, seulement le temps de la chute */
-function passe3(){const T=S.jeu.T;S.mode='ko';S.t0=gt;S.film=S.d.trial?null:S.sortie||film3(T.p);if(S.film)$('live').textContent=TXT[3].union();S.apres=partie2;LB.scene.joue('p3mid',partie2,S.d.trial)}
+function passe3(){const T=S.jeu.T;if(!LB.feats.hits())LB.feats.award('5-deux');S.mode='ko';S.t0=gt;S.film=S.d.trial?null:S.sortie||film3(T.p);if(S.film)$('live').textContent=TXT[3].union();S.apres=partie2;LB.scene.joue('p3mid',partie2,S.d.trial)}
 function partie2(){LB.scene.fin();const f=S.film,q=f&&f.cam(f.len),av=S.jeu;Object.assign(S,{apres:null,film:null,sortie:null,sortieDe:null,part:2,mode:'play',finalDone:false,suite:gt+TPS.debut},LB.rageState.fresh());S.bossMax=S.bossHp=S.d.bd.hp3;S.lot3=Object.assign({naissance:f?f.E.p:pNais()},S.lot3);PHASES[3].debut();/* le géant de fer ne reviendra plus, le mur ouvert est cuit dans le décor */GT.rends(0);S3.Q.jette('FLA');if(q)S.cam0=[gt,q];vies()}
 const film3=U=>{const E=sPassage(U&&U.id==='ultime1'?U:null);return{E,len:E.len,dec:PSC,nom:20.3+PSD,sons:SON_PS,mus:19.3+PSD,cam:t=>cadre(CAM_PS,t),noir:()=>0,bandes:t=>S01(t,PSC,.35)*(1-S01(t,E.len-.4,.35)),dessine(c,t){rendreFilm(c,E,t,gt)}}},
   fin3=U=>{const E=sFin3(U&&U.id==='ultime2'?U:null);return{E,len:E.len,dec:F3C,sons:SON_F3,cam:t=>cadre(CAM_F3,t),noir:t=>ez(S01(t,E.len-1.5,1.4)),bandes:t=>S01(t,F3C,.35),dessine(c,t){rendreFilm(c,E,t,gt)}}};
 const debut3=combat3.debut;
 PHASES[3]=Object.assign(combat3,{uses:['jeu','p3'],
-  debut(){S.part=S.part||1;S.lot3=S.lot3||{};if(deux3())for(const id in PLAN3)if(!S.lot3[id]&&(id!=='rage2a'||S.dk==='hard'))S.lot3[id]=PLAN3[id]();CAG=garde3();debut3.call(this)},
+  debut(){S.part=S.part||1;S.recu2=LB.feats.hits();/* coups déjà reçus quand la partie commence */S.lot3=S.lot3||{};if(deux3())for(const id in PLAN3)if(!S.lot3[id]&&(id!=='rage2a'||S.dk==='hard'))S.lot3[id]=PLAN3[id]();CAG=garde3();debut3.call(this)},
   entree(){const E=sEntree3();return{E,len:E.len,nom:10,sons:SON_E3,cam:t=>cadre(CAM_E3,t),noir:t=>ez(1-S01(t,.1,.8)),bandes:t=>1-S01(t,E.len-.4,.35),dessine(c,t){rendreFilm(c,E,t,t+3)}}},
   /* la salle abîmée et le plein jour servent au dernier contre de Cendre-Argent : cuits pendant l'ultime, une pièce par image */
   devance(){const T=S.jeu&&S.jeu.T;if(S.mode==='play'&&deux3()&&T&&T.g==='ultime')devance5([[S3.Q,'CAS LIV CL']])},

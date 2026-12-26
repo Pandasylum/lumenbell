@@ -20,7 +20,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
     plan(21,10,[[.9,5.7],[6,9.5]],_('Beyond the gate, at the heart of all lands, stands one last tower. The Watcher sets out again.',"Derrière la porte, au centre de toutes les terres, se dresse une dernière tour. Le Veilleur se remet en route."),{suite:22}),
     plan(22,8,[[1.2,6]],_('Out there, a white light beats faintly.',"Là-bas, une lumière blanche bat faiblement."),{suite:23}),
     {d:8,col:LB.CH_COL[7],txt:()=>_('Chapter VII · The First Bell. To be continued.','Chapitre VII · The First Bell. À suivre.'),draw(p,t,lt,st,c){LB.nextCard(c,lt,{n:7,name:'The First Bell',col:LB.CH_COL[7],decor:c=>F.suivre(c,lt)})}}];
-  const choisit=v=>()=>{fin=v;if(!revue||!LB.choixVharos())LB.choixVharos(v)};
+  const choisit=v=>()=>{fin=v;LB.feats.vu('6-choix',v,['sceller','sacrifier']);if(!revue||!LB.choixVharos())LB.choixVharos(v)};
   const sacrifier=()=>[
     plan(16,12,[[4,7.4],[8.4,11.4]],_('The Watcher strikes and takes the lantern. A small violet glow stirs inside.',"Le Veilleur frappe et prend la lanterne. Une petite lueur violette s'y ranime."),{enter:choisit('sacrifier'),sons:[['impact',1.27,.9],['vibre',8]],suite:17}),
     plan(17,8,[[3.8,5.4],[5.5,7.6]],_('The tower goes dark. Those below will not see it again.',"La tour s'éteint. En bas, on ne la reverra plus."),{sons:[['eteint',3.2]],suite:20}),...commun()];

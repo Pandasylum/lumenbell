@@ -94,15 +94,36 @@ const R=await pg.evaluate(()=>{const LB=window.__t.LB,F=LB.feats,out=[],ck=(c,m)
   fresh();F.phase(1,1,{dk:'easy'});for(let i=0;i<4;i++)F.denied();F.phase(1,2,{dk:'easy'});F.denied();ck(!got('V-tortue'),'4 appuis refusés puis une autre phase : non');for(let i=0;i<4;i++)F.denied();ck(got('V-tortue'),'5 dans la même phase : Rien ne sert de courir');
   // Chapitre IV : rien n'en existe tant que sa tour est fermée ; ouverte, ses hauts faits et ses paliers comptent
   fresh();ck(F.tours()===3&&!F.liste().some(f=>/^4-/.test(f.id))&&F.paliers(LB.FEATS.find(f=>f.id==='L-spires'))===3&&F.compte().all===61,'tour IV fermée : 61 cloches, trois paliers de chapitres');
-  {const g={};for(const f of LB.FEATS)g[f.grp]=(g[f.grp]||0)+1;ck([1,2,3,4].every(c=>g[c]===12)&&g.k===8&&g.L===10&&g.V===10,'rangement : 12 par chapitre '+JSON.stringify(g))}
-  {const s={got:{},n:{}};for(const f of LB.FEATS)if(!/^4-|L-allbells|V-chimes|V-vigil/.test(f.id))s.got[f.id]=f.tiers?F.paliers(f):1;localStorage.setItem('lb-feats',JSON.stringify(s));F.unlock('V-vigil');
+  {const g={};for(const f of LB.FEATS)g[f.grp]=(g[f.grp]||0)+1;ck([1,2,3,4,5,6].every(c=>g[c]===12)&&g.k===11&&g.L===10&&g.V===10,'rangement : 12 par chapitre '+JSON.stringify(g))}
+  {const s={got:{},n:{}};for(const f of LB.FEATS)if(!/^[4-9]-|L-allbells|V-chimes|V-vigil/.test(f.id))s.got[f.id]=f.tiers?F.paliers(f):1;localStorage.setItem('lb-feats',JSON.stringify(s));F.unlock('V-vigil');
    ck(got('L-allbells'),'tour IV fermée : Toutes les cloches se gagne sans elle');F.tours(4);ck(!got('L-allbells')&&F.compte().all===75,'la tour IV s\'ouvre : elle se rééteint, 75 cloches')}
   fresh();F.phase(4,2,{dk:'normal'});F.spoil('feinte');F.won(4,2,{hp:4});ck(got('4-repos')&&!got('4-piege'),'C4 P2 : une feinte crue ruine C\'est un piège !');
   fresh();F.phase(4,3,{dk:'normal'});F.spoil('souvenir');F.won(4,3,{hp:4,final:true});ck(got('4-oups')&&!got('4-libere')&&got('4-hiver')&&!got('4-bateau'),'C4 P3 : un souvenir repoussé');
   fresh();F.phase(4,3,{dk:'hard'});F.won(4,3,{hp:4,final:true});ck(got('4-libere')&&got('4-bateau')&&F.titre(LB.FEATS.find(f=>f.id==='4-mordu'))===LB._('To unlock','À débloquer'),'C4 en Difficile ; le Grand Blanc reste caché');
+  // Chapitres V et VI : 12 cloches chacun, Percer, Marteler et « Je connais le kung-fu » dans Compétences
+  F.tours(5);ck(F.compte().all===88&&F.paliers(LB.FEATS.find(f=>f.id==='L-spires'))===5,'tour V ouverte : 88 cloches '+F.compte().all);F.tours(6);ck(F.compte().all===102&&F.paliers(LB.FEATS.find(f=>f.id==='L-trials'))===6,'tour VI ouverte : 102 cloches '+F.compte().all);
+  fresh();F.phase(5,1,{dk:'normal'});F.hit('hold');F.won(5,1,{hp:3});ck(got('5-cendrillon')&&got('5-baton')&&!got('5-vieux'),'C5 P1 : un sort tenu raté laisse le succès du bâton');
+  fresh();F.phase(5,2,{dk:'normal'});F.hit('saut');F.won(5,2,{hp:3});ck(!got('5-marche')&&!got('5-goliath'),'C5 P2 : un saut raté');
+  fresh();F.phase(6,2,{dk:'normal'});F.hit('bouge');F.won(6,2,{hp:3});ck(got('6-soleil')&&!got('6-silence')&&!got('6-echec'),'C6 P2 : bouger sous son regard');
+  fresh();for(const c of[5,6]){F.phase(c,3,{dk:'hard',trial:true});F.won(c,3,{hp:3,final:true})}ck(['5-poussiere','5-cendres','5-trialC','6-porte','6-esperance','6-trialO'].every(got)&&got('L-spires')===2,'fins, Difficile et Épreuves du C5 et du C6');
+  fresh();F.vu('6-choix','sceller',['sceller','sacrifier']);F.vu('6-choix','sceller',['sceller','sacrifier']);ck(!got('6-choix'),'une seule fin vue');F.vu('6-choix','sacrifier',['sceller','sacrifier']);ck(got('6-choix'),'les deux fins vues');
+  fresh();{const G=['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'];G.slice(1).forEach(k=>F.unlock(k));ck(!got('6-kungfu'),'huit gestes sur neuf');F.unlock(G[0]);ck(got('6-kungfu'),'les neuf gestes : Je connais le kung-fu')}
+  localStorage.removeItem('lb-feats-tours');
+  // aucun haut fait ne se bloque : une vieille sauvegarde, un compteur déjà passé, une partie déjà finie laissent tout gagnable
+  fresh();F.add('tally',2600);F.gesture('block');ck(got('L-tally')===4,'compteur déjà au-delà du dernier palier : gagné au coup suivant');F.add('perfects',700);F.perfect();ck(got('L-perfect')===4,'parfaits : pareil');F.add('crits',60);F.crit();ck(got('L-crit')===3,'critiques : pareil');
+  F.tours(6);{const g={};for(const k of['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'])g[k]=1;localStorage.setItem('lb-feats',JSON.stringify({got:g,n:{}}));F.unlock('k-riposte');ck(got('6-kungfu'),'les neuf gestes gagnés avant l\'ajout : la cloche vient au geste suivant')}
+  {const g={};for(const f of LB.FEATS)if(!/L-allbells|V-chimes/.test(f.id))g[f.id]=f.tiers?F.paliers(f):1;localStorage.setItem('lb-feats',JSON.stringify({got:g,n:{}}));F.tours(6);ck(got('L-allbells'),'tout gagné sauf Toutes les cloches : le hub la rallume')}
+  fresh();for(const c of[1,2,3,4,5,6]){F.add('fin'+c,1);F.phase(c,3,{dk:'hard',trial:true});F.won(c,3,{hp:1,final:true})}ck(got('L-spires')===6&&got('L-glass')===6&&got('L-trials')===6,'chapitres déjà finis : les rejouer donne tous les paliers');
+  /* tout ce qui demande de ne pas être touché se refait : un essai raté, puis un essai propre de la même phase */
+  fresh();for(const c of[1,2,3,4,5,6])for(const p of[1,2,3]){for(const k of['ball','wave','whip','lbeam','beam','fooled','lame','liane','boule','fouet','semis','feinte','souvenir','hold','saut','baton','bouge','mou'])F.spoil(k);F.phase(c,p,{dk:'normal'});F.hit('tap');F.lost(c,p);F.phase(c,p,{dk:'normal'});F.won(c,p,{hp:3,final:p===3})}
+  ck(['1-arch','1-crucible','1-bell','1-spiked','1-wave','1-whip','2-eye','2-harpoon','2-nowet','2-beam','3-nine','3-staff','3-stump','3-vine','3-ball','3-nostaff','3-seed','4-freres','4-repos','4-piege','4-libere','5-vieux','5-baton','5-goliath','5-marche','6-boomer','6-echec','6-silence'].every(got),'après une défaite, un essai propre suffit partout');
   localStorage.removeItem('lb-feats-tours');
   // réinitialisation
   fresh();stops(5);F.reset();ck(!Object.keys(F.state().got).length&&!Object.keys(F.state().n).length,'reset : cloches et compteurs effacés');
   return out});
+/* chaque haut fait a une condition quelque part dans le code : dans 31-feats.js hors de la table, ou dans un chapitre, le hub, un module commun */
+{const fs=require('fs'),R0=path.resolve(__dirname,'..'),lit=d=>fs.readdirSync(d).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(d+'/'+f,'utf8')).join('\n'),[tab,code]=fs.readFileSync(R0+'/shared/js/31-feats.js','utf8').split('\n];\n');
+ const src=code+fs.readdirSync(R0+'/chapters').filter(c=>/^ch\d/.test(c)).map(c=>lit(R0+'/chapters/'+c+'/src/js')).join('\n')+lit(R0+'/site/src/js')+fs.readdirSync(R0+'/shared/js').filter(f=>f!=='31-feats.js'&&f.endsWith('.js')).map(f=>fs.readFileSync(R0+'/shared/js/'+f,'utf8')).join('\n');
+ const sans=[...tab.matchAll(/^ *\{id:"([^"]+)"/gm)].map(m=>m[1]).filter(id=>id!=='V-chimes'&&!src.includes("'"+id+"'"));R.push([!sans.length,'chaque haut fait a sa condition dans le code '+sans.join(' ')])}
 let bad=0;for(const [ok,m] of R){if(!ok){bad++;errs.push(m)}console.log(ok?'OK ':'KO ',m)}
 console.log(R.length-bad+' / '+R.length);console.log('errs',JSON.stringify(errs));await b.close();process.exit(errs.length?1:0)})();

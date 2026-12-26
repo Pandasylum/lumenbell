@@ -1,6 +1,6 @@
 /* ---------- Hauts faits (« Achievements ») : commun à la série (décisions docs/decisions/2026-12-14-hauts-faits.md, 2026-12-22-succes.md) ----------
-   Planche validée par Kevin le 22 déc. 2026 (docs/planches/succes.html) : textes FR+EN, conditions, rangement (12 par chapitre).
-   LB.FEATS : un haut fait par entrée (id : ne change jamais, il est dans les sauvegardes ; grp : la page où il est rangé, k compétences, 1 à 4 chapitres,
+   Planches validées par Kevin le 22 déc. (docs/planches/succes.html) et le 26 déc. 2026 (Chapitres V et VI, docs/planches/succes-c5-c6.html) : textes FR+EN, conditions, rangement (12 par chapitre).
+   LB.FEATS : un haut fait par entrée (id : ne change jamais, il est dans les sauvegardes ; grp : la page où il est rangé, k compétences, 1 à 6 chapitres,
    L longue haleine, V veillées ; g : gravure, 40-cloches.js ; t : titre, ou tiers : un titre par palier (un succès Steam par palier) ; h : phrase ; c : comment le gagner ;
    q : seuils des paliers, u : compteur lu dans n ; s : titre caché tant qu'il n'est pas gagné). L'ordre de la table est celui des cloches.
    État (clé commune lb-feats, LB.store) : {got:{id:paliers atteints (1 pour un simple)}, n:{compteur:valeur}}. Jamais effacé par le jeu.
@@ -21,8 +21,8 @@ LB.FEATS=[
  {id:"k-riposte",grp:"k",g:"riposte",t:{en:"My Turn",fr:"À mon tour"},h:{en:"One flawless series, and the light answers.",fr:"Une série sans faute, et la lumière répond."},c:{en:"Stop every blow of a series.",fr:"Arrête tous les coups d’une série."}},
  {id:"4-saut",grp:"k",g:"saut",t:{en:"Let’s-a Go!",fr:"Let’s-a go!"},h:{en:"Both boots off the ground, for the very first time.",fr:"Les deux bottes en l’air, pour la toute première fois."},c:{en:"Jump once.",fr:"Fais un saut."}},
  {id:"4-bond",grp:"k",g:"bond",t:{en:"One Giant Leap",fr:"Un bond de géant"},h:{en:"One small hold for the lantern.",fr:"Un petit appui pour la lanterne."},c:{en:"Clear an ice wall with a charged jump.",fr:"Franchis un mur de glace d’un saut chargé."}},
- {id:"5-percer",grp:"k",g:"percer",t:{en:"How the Light Gets In",fr:"Touché, coulé !"},h:{en:"He dropped his guard for one second. That was enough.",fr:"Il a baissé sa garde une seconde. C’était assez."},c:{en:"Strike into an opening.",fr:"Frappe dans une ouverture."}},
- {id:"6-marteler",grp:"k",g:"marteler",t:{en:"Stop! Hammer Time",fr:"Enfoncer le clou"},h:{en:"The flame pushed. You pushed harder.",fr:"La flamme poussait. Tu as poussé plus fort."},c:{en:"Push back a blast by hammering.",fr:"Repousse un jet en martelant."}},
+ {id:"5-percer",grp:"k",g:"percer",t:{en:"How the Light Gets In",fr:"Touché, coulé !"},h:{en:"He dropped his guard for a second. That was enough.",fr:"Il a baissé sa garde une seconde. C’était assez."},c:{en:"Strike into an opening.",fr:"Frappe dans une ouverture."}},
+ {id:"6-marteler",grp:"k",g:"marteler",t:{en:"Stop! Hammer Time",fr:"Enfoncer le clou"},h:{en:"The flame pushed. You pushed harder.",fr:"La flamme poussait. Tu as poussé plus fort."},c:{en:"Hammer the button to push back a blast.",fr:"Repousse un jet en martelant."}},
  {id:"6-kungfu",grp:"k",g:"ceinture",t:{en:"I Know Kung Fu",fr:"Je connais le kung-fu"},h:{en:"Nine moves, one button.",fr:"Neuf gestes, un seul bouton."},c:{en:"Land every move at least once.",fr:"Réussis tous les gestes au moins une fois."}},
  {id:"k-fall",grp:"k",g:"fall",t:{en:"I’ll Be Back",fr:"Je reviendrai"},h:{en:"A lantern goes out. It lights again.",fr:"Une lanterne s’éteint. Elle se rallume."},c:{en:"Fall in battle.",fr:"Tombe au combat."}},
  {id:"1-flame",grp:1,g:"flame",t:{en:"The Beacon Is Lit!",fr:"Le fanal est allumé !"},h:{en:"Up there, a light was waiting for its flame.",fr:"Là-haut, une lumière attendait sa flamme."},c:{en:"Finish Chapter I.",fr:"Termine le Chapitre I."}},
@@ -73,19 +73,19 @@ LB.FEATS=[
  {id:"4-mordu",grp:4,g:"dents",t:{en:"You Call Those Jaws?",fr:"C’est ça, les dents de la mer ?"},h:{en:"So many teeth, and not one mark on your cloak.",fr:"Une si grande gueule, et pas une marque sur ta cape."},c:{en:"Beat the Great White without being hit. Normal or higher.",fr:"Bats le Grand Blanc sans être touché. Normal ou plus."},s:1},
  {id:"4-bateau",grp:4,g:"aileron",t:{en:"A Bigger Boat",fr:"Un plus gros bateau"},h:{en:"You had none at all. No mercy, either.",fr:"Tu n’en avais même pas un petit. Et aucune pitié."},c:{en:"Finish Chapter IV on Hard.",fr:"Termine le Chapitre IV en Difficile."},s:1},
  {id:"4-trialG",grp:4,g:"trialG",t:{en:"Tried by Frost",fr:"Passé par le givre"},h:{en:"Three fights in one breath. The cold was not enough.",fr:"Trois combats d’un seul souffle. Le froid n’a pas suffi."},c:{en:"Complete the Trial by Frost.",fr:"Réussis l’Épreuve du givre."}},
- {id:"5-poussiere",grp:5,g:"toit",t:{en:"Ashes to Ashes",fr:"Tu redeviendras poussière"},h:{en:"Up there, the snow was falling gray.",fr:"Là-haut, la neige tombait grise."},c:{en:"Finish Chapter V.",fr:"Termine le Chapitre V."}},
+ {id:"5-poussiere",grp:5,g:"toit",t:{en:"Ashes to Ashes",fr:"Tu redeviendras poussière"},h:{en:"Up there, the snow fell gray.",fr:"Là-haut, la neige tombait grise."},c:{en:"Finish Chapter V.",fr:"Termine le Chapitre V."}},
  {id:"5-vieux",grp:5,g:"crosse",t:{en:"No Country for Old Men",fr:"Le vieil homme et la cendre"},h:{en:"He barred the way. He never touched you.",fr:"Il t’a barré la route. Il ne t’a pas touché."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
- {id:"5-baton",grp:5,g:"carotte",t:{en:"All Stick, No Carrot",fr:"Le bâton, sans la carotte"},h:{en:"One swing out, one swing back, and none for you.",fr:"Un coup à l’aller, un coup au retour, et rien pour toi."},c:{en:"Win Phase I without being hit by the staff. Normal or higher.",fr:"Gagne la phase I sans recevoir de coup de bâton. Normal ou plus."}},
+ {id:"5-baton",grp:5,g:"carotte",t:{en:"All Stick, No Carrot",fr:"Le bâton, sans la carotte"},h:{en:"One swing out, one swing back, and neither hit you.",fr:"Un coup à l’aller, un coup au retour, et rien pour toi."},c:{en:"Win Phase I without being hit by the staff. Normal or higher.",fr:"Gagne la phase I sans recevoir de coup de bâton. Normal ou plus."}},
  {id:"5-main",grp:5,g:"main",t:{en:"Need a Hand?",fr:"Un coup de main"},h:{en:"The hand was as big as you. It missed.",fr:"La main était grande comme toi. Elle ne t’a pas eu."},c:{en:"Get through the first rage of Phase I without being hit. Normal or higher.",fr:"Traverse la première rage de la phase I sans être touché. Normal ou plus."},s:1},
- {id:"5-marche",grp:5,g:"marches",t:{en:"Watch Your Step",fr:"Attention à la marche !"},h:{en:"The stairs are falling apart. You land on your feet.",fr:"L’escalier s’écroule. Toi, tu retombes sur tes pieds."},c:{en:"Win Phase II without missing a jump. Normal or higher.",fr:"Gagne la phase II sans rater un saut. Normal ou plus."}},
+ {id:"5-marche",grp:5,g:"marches",t:{en:"Watch Your Step",fr:"Attention à la marche !"},h:{en:"The stairs fell apart. You landed on your feet.",fr:"L’escalier s’écroule. Toi, tu retombes sur tes pieds."},c:{en:"Win Phase II without missing a jump. Normal or higher.",fr:"Gagne la phase II sans rater un saut. Normal ou plus."}},
  {id:"5-goliath",grp:5,g:"goliath",t:{en:"Pick on Someone Your Own Size",fr:"David contre Goliath"},h:{en:"He is much bigger than you. He never touched you.",fr:"Il est bien plus grand que toi. Il ne t’a pas touché."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
- {id:"5-deux",grp:5,g:"croises",t:{en:"Two for the Price of One",fr:"Deux pour le prix d’un"},h:{en:"When one steps back, the other strikes. Neither got you.",fr:"Quand l’un recule, l’autre frappe. Aucun ne t’a eu."},c:{en:"Get through the first part of Phase III without being hit. Normal or higher.",fr:"Passe la première partie de la phase III sans être touché. Normal ou plus."},s:1},
+ {id:"5-deux",grp:5,g:"croises",t:{en:"Two for the Price of One",fr:"Deux pour le prix d’un"},h:{en:"When one stepped back, the other struck. Neither got you.",fr:"Quand l’un recule, l’autre frappe. Aucun ne t’a eu."},c:{en:"Get through the first part of Phase III without being hit. Normal or higher.",fr:"Passe la première partie de la phase III sans être touché. Normal ou plus."},s:1},
  {id:"5-vie",grp:5,g:"anneaux",t:{en:"Till Death Do Us Part",fr:"À la vie, à la mort"},h:{en:"Even fallen, the old man still fights at his side.",fr:"Même tombé, le vieil homme se bat encore à ses côtés."},c:{en:"Beat Silvergrave without being hit. Normal or higher.",fr:"Bats Cendre-Argent sans être touché. Normal ou plus."},s:1},
  {id:"5-cendres",grp:5,g:"phenix",t:{en:"Rise from the Ashes",fr:"Renaître de ses cendres"},h:{en:"No mercy, from the first hit to the last.",fr:"Sans pitié, du premier coup au dernier."},c:{en:"Finish Chapter V on Hard.",fr:"Termine le Chapitre V en Difficile."}},
  {id:"5-trialC",grp:5,g:"trialC",t:{en:"Tried by Ash",fr:"Passé par la cendre"},h:{en:"Three fights in one breath. The ash was not enough.",fr:"Trois combats d’un seul souffle. La cendre n’a pas suffi."},c:{en:"Complete the Trial by Ash.",fr:"Réussis l’Épreuve de la cendre."}},
  {id:"5-ferme",grp:5,g:"pancarte",t:{en:"Sorry, We’re Closed",fr:"Revenez aux heures d’ouverture"},h:{en:"His guard opened, then closed. You were looking elsewhere.",fr:"Sa garde s’est ouverte, puis refermée. Tu regardais ailleurs."},c:{en:"Let an opening close.",fr:"Laisse une ouverture se refermer."}},
  {id:"5-cendrillon",grp:5,g:"pantoufle",t:{en:"Cinderella",fr:"Cendrillon"},h:{en:"Ash from head to boots.",fr:"De la cendre de la tête aux bottes."},c:{en:"Let an ash spell cover you.",fr:"Laisse un sort de cendre te recouvrir."}},
- {id:"6-porte",grp:6,g:"porte",t:{en:"Knock Before Entering",fr:"Frappez avant d’entrer"},h:{en:"A gate shut for ages. Someone wanted it open.",fr:"Une porte close depuis des âges. Quelqu’un voulait l’ouvrir."},c:{en:"Finish Chapter VI.",fr:"Termine le Chapitre VI."}},
+ {id:"6-porte",grp:6,g:"porte",t:{en:"Knock Before Entering",fr:"Frappez avant d’entrer"},h:{en:"The gate had been shut for ages. Someone wanted it open.",fr:"Une porte close depuis des âges. Quelqu’un voulait l’ouvrir."},c:{en:"Finish Chapter VI.",fr:"Termine le Chapitre VI."}},
  {id:"6-boomer",grp:6,g:"ok",t:{en:"OK Boomer",fr:"OK boomer"},h:{en:"“Go back where you came from, child.” You stayed.",fr:"« Retourne d’où tu viens, petit. » Tu es resté."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
  {id:"6-nu",grp:6,g:"cintre",t:{en:"The Emperor’s New Clothes",fr:"Le roi est nu"},h:{en:"His armor broke open. Your cloak has not a single tear.",fr:"Son armure s’est ouverte. Ta cape n’a pas un accroc."},c:{en:"Get through the first part of Phase II without being hit. Normal or higher.",fr:"Passe la première partie de la phase II sans être touché. Normal ou plus."},s:1},
  {id:"6-echec",grp:6,g:"echec",t:{en:"Checkmate",fr:"Échec et mat"},h:{en:"The king fell on his own rampart. You are still standing.",fr:"Le roi est tombé sur son rempart. Toi, tu es debout."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
@@ -176,14 +176,20 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
 /* ---------- conditions : suivi de l'essai en cours (décision docs/decisions/2026-12-14-hauts-faits.md) ----------
    « Sans être touché » ne compte qu'en Normal ou plus (award, won) ; un haut fait se gagne toujours en réessayant : phase() remet les coups à zéro. */
 const CHF={1:{end:'1-flame',hard:'1-horns',trial:'1-trialF'},2:{end:'2-tower',hard:'2-jelly',trial:'2-trialW'},3:{end:'3-antlers',hard:'3-roots',trial:'3-trialE'},
-  4:{end:'4-hiver',hard:'4-bateau',trial:'4-trialG'}};   // fin, fin en Difficile, Épreuve
+  4:{end:'4-hiver',hard:'4-bateau',trial:'4-trialG'},5:{end:'5-poussiere',hard:'5-cendres',trial:'5-trialC'},6:{end:'6-porte',hard:'6-esperance',trial:'6-trialO'}};   // fin, fin en Difficile, Épreuve
 /* victoire de la phase n du chapitre c : [haut fait, genres de coups exclus] ; sans genre : aucun coup reçu de la phase ; avec : aucun de ces genres (coup reçu ou raté déclaré par spoil) */
 const PHF={'1:1':[['1-arch'],['1-spiked','ball']],'1:2':[['1-crucible'],['1-wave','wave']],'1:3':[['1-bell'],['1-whip','whip']],
   '2:1':[['2-eye','fooled']],'2:2':[['2-harpoon'],['2-nowet','wave','lame']],'2:3':[['2-beam','beam','lbeam']],
   '3:1':[['3-nine'],['3-vine','liane']],'3:2':[['3-staff'],['3-ball','boule'],['3-nostaff','fouet']],'3:3':[['3-stump'],['3-seed','semis']],
-  '4:1':[['4-freres']],'4:2':[['4-repos'],['4-piege','feinte']],'4:3':[['4-libere','souvenir']]};
+  '4:1':[['4-freres']],'4:2':[['4-repos'],['4-piege','feinte']],'4:3':[['4-libere','souvenir']],
+  '5:1':[['5-vieux'],['5-baton','baton']],'5:2':[['5-goliath'],['5-marche','saut']],
+  '6:1':[['6-boomer']],'6:2':[['6-echec'],['6-silence','bouge']]};
 /* gagné en se trompant, toute difficulté : chapitre:genre (coup reçu ou raté) */
-const RIRE={'1:ball':'1-boulet','2:fooled':'2-miroir','3:boule':'3-strike','4:souvenir':'4-oups'};
+const RIRE={'1:ball':'1-boulet','2:fooled':'2-miroir','3:boule':'3-strike','4:souvenir':'4-oups','5:hold':'5-cendrillon','6:bouge':'6-soleil','6:mou':'6-mou'};
+/* les neuf gestes, chacun réussi une fois : « Je connais le kung-fu » */
+const GESTES=['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'];
+/* regardé à chaque geste réussi, même déjà gagné : qui les avait tous avant l'ajout de cette cloche la gagne au geste suivant */
+const gestes=(id,s)=>{if(GESTES.includes(id)&&!s.got['6-kungfu']&&GESTES.every(g=>s.got[g]))LB.feats.unlock('6-kungfu')};
 const CNT={streak:50,relit:20,tot:5,cafe:60};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
 const RUN={help:false,ch:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,tot:0,fell3:false};
 const helpOn=()=>!!(LB.help&&LB.help.on());
@@ -194,8 +200,8 @@ function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
   if(RUN.dk==='hard'){F.unlock(C.hard);flag('hard'+c);F.unlock('L-glass',flags('hard'))}
   if(RUN.trial){F.unlock(C.trial);flag('trial'+c);F.unlock('L-trials',flags('trial'));
     if(!RUN.runHits)F.unlock('L-cloak');if(!RUN.denied)F.unlock('L-lantern');if(RUN.fell3)F.unlock('V-revenant');RUN.fell3=false}}
-/* un compteur vient de monter à t : palier atteint ? */
-const palier=(id,t)=>{const i=byId(id).q.indexOf(t);if(i>=0)LB.feats.unlock(id,i+1)};
+/* un compteur vaut t : tous les paliers qu'il a passés sont gagnés, même ceux ajoutés après (une vieille sauvegarde n'en manque aucun) */
+const palier=(id,t)=>{const n=byId(id).q.filter(q=>t>=q).length;if(n)LB.feats.unlock(id,n)};
 const rire=k=>{const id=RIRE[RUN.ch+':'+k];if(id)LB.feats.unlock(id)};
 let cafe=0;
 /* Toutes les cloches : tous les autres hauts faits (sauf Carillon de nuit), tous paliers. Se rééteint quand un chapitre en ajoute (grant faux : sans la rallumer) */
@@ -206,8 +212,8 @@ function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
 LB.feats={state(){return read()},
   /* premier déblocage (ou palier suivant d'un cumulatif, tier = paliers atteints) : mémorise, émet FT.ev, sonne la cloche en combat */
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
-    if(now<=was)return false;s.got[id]=now;save(s);
-    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);if(id!=='L-allbells')syncAll(true);return true},
+    if(now<=was){gestes(id,s);return false}s.got[id]=now;save(s);
+    try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{id}}))}catch(e){}LB.feats.toast(id);gestes(id,s);if(id!=='L-allbells')syncAll(true);return true},
   add(k,n){const s=read();s.n[k]=(+s.n[k]||0)+(n==null?1:n);save(s);return s.n[k]},
   /* geste réussi (LB.hero.stopped) : haut fait de compétence, compteur de coups arrêtés (paliers), série d'affilée (Normal ou plus) ; un reflet laissé passer n'est ni l'un ni l'autre */
   gesture(g){const id=FT.gest[g];if(id)LB.feats.unlock(id);if(g==='still')return;
@@ -221,6 +227,8 @@ LB.feats={state(){return read()},
   hit(kind){RUN.hits++;RUN.runHits++;RUN.streak=0;if(kind){RUN.kinds[kind]=(RUN.kinds[kind]||0)+1;rire(kind)}},
   spoil(kind){if(kind){RUN.kinds[kind]=(RUN.kinds[kind]||0)+1;rire(kind)}},
   hits(){return RUN.hits},
+  /* une fin vue (v), parmi toutes celles du chapitre (fins) : toutes vues, en jouant ou depuis le menu, id se gagne */
+  vu(id,v,fins){flag(id+':'+v);const n=read().n;if(fins.every(x=>n[id+':'+x]===1))LB.feats.unlock(id)},
   denied(){if(!RUN.ph)return;if(RUN.trial)RUN.denied++;if(++RUN.tot===CNT.tot)LB.feats.unlock('V-tortue')},   // appui refusé (lanterne rouge), appelé par LB.hero.press
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
@@ -240,7 +248,8 @@ LB.feats={state(){return read()},
   toast(id){Q.push(id);pump()},
   busy:null,
   /* page des hauts faits (hub) */
-  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(false)}return tours()},
+  /* appelé par le hub : « Toutes les cloches » s'y rallume s'il ne manque plus rien */
+  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(true)}return tours()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('To unlock','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},

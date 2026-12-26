@@ -287,3 +287,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C1 : ailes du Colosse posées au sol ; fins du C2 et du C3 inchangées, la composition prime · docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md
 - 2026-12-26 · C7 : plans et textes des trois fins, titre « Le serment », bilan du lore (huitième ligne = Umbryn seule, plus d'issue de référence, un Lié libéré repose en paix) · docs/decisions/2026-12-26-c7-textes-des-fins.md
 - 2026-12-26 · Symbole sur un tissu : tissé dans l’étoffe par `LB.tisse`, il suit les plis et la lumière (Veilleur, bannières, étoles) · docs/decisions/2026-12-26-symboles-tisses.md
+- 2026-12-26 · Hauts faits du C5 et du C6 : douze par chapitre, Percer et Marteler dans Compétences, « Je connais le kung-fu » pour les neuf gestes ; « Tournée des bars » en réserve pour le C7 · docs/decisions/2026-12-26-succes-c5-c6.md
