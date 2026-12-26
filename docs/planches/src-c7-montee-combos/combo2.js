@@ -8,6 +8,7 @@ SO7[0][1]={lab:'Le marteau de guerre',mk:(D,d)=>{const h=1.55,fe=d?h+.98:0,st=(d
    const coup=t=>[[t-.62,{...A,br:1,foy:.9}],[t-.46,{...A,my:-146,ma:-137}],[t-.27,{...H}],[t-.15,{...Pa},'vif'],[t,{...Fr},'vif'],[t+.2,{hy:29,ja:12}]];K.push(...coup(m.st).slice(m.fe?0:0));if(m.st2)K.push(...coup(m.st2));
    K.push([m.f-1.05,{...K1.libre,hx:4,hy:20,b:-.03,v:-.03,a:-.04,te:-.16,ja:4,F:-60,dF:0,br:0,Hx:-96,Hy:-120,ho:.3,yeux:.8,foy:1}],[m.f-.6,{hx:28,hy:20,b:.06,v:.05,a:.2,te:-.34,ja:6,Hx:-150,Hy:-206,ouv:.3,ca:.6,tr:.8,yeux:1}],[m.f-.42,{hx:14,hy:26,a:.1,te:-.3,ja:22,ouv:1,Hx:-172,Hy:-128,ho:.9,tr:.4}],[m.f1-.6,{hx:18,hy:30,a:.12,ja:20,tr:.4,vide:0}],[m.f1-.3,{vide:.8,tr:0,ja:10,ca:.2}]);
    if(m.rv)K.push(...referme(m.f1+.35));else{K.push(...perceK(m.op,m.g[m.g.length-1].t).map((q,i)=>i?q:[m.op-.3,{...OFFERT,ouv:1}]));if(m.rp){K.length-=6;K.push([m.op+FEN_[EJ.n],{...OFFERT}],...referme(m.op+FEN_[EJ.n]+.28))}}m.kp=GS.pose(K)}return m.kp(s)},
+ gauche(c,s,m,q){if(this.G&&this.G[0]===s)passeGauche(c,()=>FE.peint(c,this.G[1].F,this.G[1].B))},
  fl(s,q){const m=q.m;return{S:ecr(q,q.R.I.foyer),t0:m.e[0],t1:m.e[1],k:q.kd(s)}},
  derr(c,s,a,q){const m=q.m,P=GS.P,fo=ecr(q,q.R.I.foyer),H=q.R.I.ham,h=ecr(q,H),o=this.fl(s,q);
   /* la braise du marteau : le fer rougit, des langues le lèchent */this.braise(c,s,m,h,P.br,H[2]);
@@ -20,5 +21,5 @@ SO7[0][1]={lab:'Le marteau de guerre',mk:(D,d)=>{const h=1.55,fe=d?h+.98:0,st=(d
  vit(s,m,h){const l=this.l;this.l=[s,h[0],h[1]];if(!l||s<=l[0]||s-l[0]>.2)return[0,0];return[(h[0]-l[1])/(s-l[0]),(h[1]-l[2])/(s-l[0])]},
  dev(c,s,a,q){const m=q.m,o=this.fl(s,q),k=o.k;
   /* 1. le marteau s'arrête sur la garde : gerbe du fer rougi */const g0=m.g[0],p=g0.rate?[HX+24,ZV-86]:[PG[0]+10,PG[1]-18];creve(c,p,(s-m.h)*1.9,.62,17,g0.rate?null:-.5);
-  /* 4. le torrent : il sort de la poitrine et nous arrive en pleine face */if(s>m.e[0]&&s<m.f1+1){VI.lueur(c,s,o,1);const S=o.S,G=FE.flot(s,{S:i=>[S[0]-6+18*(HZ(i,91)-.5),S[1]+34*(HZ(i,92)-.5)],t0:m.e[0],t1:m.e[1],k,ep:112,sd:31,D:[.42,.32,.4]});FE.peint(c,G.F,G.B,{vitre:k});contactV(c,s,m.f,m.f1,k)}},
+  /* 4. le torrent : il sort de la poitrine et nous arrive en pleine face */if(s>m.e[0]&&s<m.f1+1){VI.lueur(c,s,o,1);const S=o.S,G=FE.flot(s,{S:i=>[S[0]-6+18*(HZ(i,91)-.5),S[1]+34*(HZ(i,92)-.5)],t0:m.e[0],t1:m.e[1],k,ep:112,sd:31,D:[.42,.32,.4]});this.G=[s,G];FE.peint(c,G.F,G.B,{vitre:k});contactV(c,s,m.f,m.f1,k)}},
  trac(c,s,q){suie(c,s-q.m.f-.3,HX+RD+6)}};
