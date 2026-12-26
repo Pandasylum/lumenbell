@@ -11,9 +11,16 @@ const tailleMur=(c,Z,w,e,ch,sd)=>{if(e<=.01)return;const A=Z[0],B=Z[Z.length-1],
   for(let i=0;i<=N;i++){const u=i/N,x=lp(A[0],B[0],u),f=w*Math.pow(Math.sin(PI*(.04+.92*u)),.55),k=H2(i,sd),m=H2(i,sd+1);Hh.push([x+(k-.5)*5,y(x)-f*(.7+.55*k)]);Bb.push([x+(m-.5)*5,y(x)+f*(.62+.6*m)]);if(m>.72&&i&&i<N)Bb.push([x+4,y(x+4)+f*(1.15+.3*k)],[x+9,y(x+9)+f*(1.1+.3*k)])}
   const nu=(L,M,col)=>{c.fillStyle=col;c.beginPath();L.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));for(let i=M.length;i--;)c.lineTo(...M[i]);c.fill()};
   c.save();c.globalAlpha*=e;{const p=new Path2D();p.rect(-200,-20,1400,560);for(const [x,r0,h,k] of BAIES5)D5.ogive(x,r0*.86,h,338,k*.86).forEach((q,j)=>j?p.lineTo(...q):p.moveTo(...q));c.clip(p,'evenodd');/* le trumeau crevé non plus : on y voit le ciel */if(sd===651){const q=new Path2D();q.rect(-200,-20,1400,560);[[745,216],[757,214],[757,200],[772,200],[772,190],[784,190],[784,206],[803,206],[803,278],[745,270]].forEach((z,j)=>j?q.lineTo(...z):q.moveTo(...z));c.clip(q,'evenodd')}}
-  nu(Hh,Bb,T('pierre',.05));nu(Hh,Hh.map((p,i)=>[p[0]+1,p[1]+w*(.5+.3*H2(i,sd+2))]),T('pierre',.26));for(let i=1;i<N;i+=2){const p=Hh[i];poly(c,[[p[0],p[1]],[p[0]+2,p[1]+w*.8],[p[0]-1.6,p[1]+w*.7]],T('pierre',.1))}
+  /* une pierre après l'autre : chacune a éclaté à sa façon, plus ou moins haut, et entre deux il ne reste qu'une rayure */const L=B[0]-A[0],n=Math.max(4,Math.round(Math.abs(L)/21));let u=.02;
+  for(let i=0;i<n&&u<.97;i++){const l=(.55+.95*H2(i,sd+5))/n,u1=Math.min(.985,u+l),x0=A[0]+L*u,x1=A[0]+L*u1,xg=Math.min(x0,x1),W=Math.abs(x1-x0),h=w*(.75+1.15*H2(i,sd+6))*Math.pow(Math.sin(PI*(.08+.84*(u+u1)/2)),.6),g=[],b=[],m=3+(H2(i,sd+7)*2.6|0);
+    for(let j=0;j<=m;j++){const v=j/m,x=xg+W*v,bo=j&&j<m?1:.12;g.push([x+(H2(i*9+j,sd+8)-.5)*W*.16,y(x)-h*bo*(.55+.75*H2(i*9+j,sd+9))]);b.push([x+(H2(i*9+j,sd+10)-.5)*W*.16,y(x)+h*bo*(.6+.8*H2(i*9+j,sd+11))])}
+    const P=g.concat(b.slice().reverse()),mi=g.map((p,j)=>[lp(p[0],b[j][0],.5),lp(p[1],b[j][1],.42+.24*H2(i*9+j,sd+12))]);
+    poly(c,P,T('pierre',.24));/* la face du haut est à l'ombre, celle du bas regarde le jour, chaque facette a sa part */for(let j=0;j<m;j++){poly(c,[g[j],g[j+1],mi[j+1],mi[j]],T('pierre',.07+.13*H2(i*9+j,sd+13)));poly(c,[mi[j],mi[j+1],b[j+1],b[j]],T('pierre',.36+.3*H2(i*9+j,sd+14)))}
+    for(let j=1;j<m;j++)if(H2(i*9+j,sd+15)>.35)poly(c,[b[j],[b[j][0]+W*.2,b[j][1]-h*.1],[b[j][0]+W*.03,b[j][1]+1.3]],T('pierre',.82));
+    if(H2(i,sd+16)>.5){const q=g[1+(m>3)],z=h*.7;poly(c,[[q[0],q[1]-1],[q[0]+z*.5,q[1]-z*1.6],[q[0]+z*.9,q[1]-z*.2]],T('pierre',.3,.8))}
+    const e=u1+(.1+.5*H2(i,sd+17))/n*.6;if(e<1)K5.ligne(c,[[A[0]+L*u1,y(A[0]+L*u1)],[A[0]+L*e,y(A[0]+L*e)]],T('pierre',.1,.8),1.3);u=e}
   if(ch>.02){c.save();c.globalAlpha*=ch;nu(Hh.map(p=>[p[0],p[1]+w*.45]),Bb,'#b4581c');nu(Hh.map(p=>[p[0],p[1]+w*.9]),Bb,'#ffd58a');c.restore()}
-  nu(Bb,Bb.map((p,i)=>[p[0],p[1]+1.5+1.1*H2(i,sd+3)]),T('pierre',.8));c.restore()};
+  c.restore()};
 /* ce qu'un trait de lumière taille dans la pierre ou le bois : creux noir, lèvre claire dessous ; ch, encore brûlant */
 const entaille=(c,Z,w,e,ch,m)=>{const n=Z.length-1,Lg=(w,col,al,dy)=>{if(al<=.01)return;c.save();c.globalAlpha*=al;c.fillStyle=col;c.beginPath();Z.forEach((p,i)=>{const y=p[1]+dy-w*Math.sin(PI*(i+.35)/(n+.7));i?c.lineTo(p[0],y):c.moveTo(p[0],y)});for(let i=n;i>=0;i--)c.lineTo(Z[i][0],Z[i][1]+dy+w*Math.sin(PI*(i+.35)/(n+.7)));c.fill();c.restore()};Lg(w,T(m||'pierre',.02),e,0);Lg(w*.26,T(m||'pierre',.8),.85*e,w*1.12);Lg(w*1.25,'#c8641f',.8*ch,0);Lg(w*.7,'#ffd58a',ch,0);Lg(w*.3,'#fffdf4',ch,0)};
 

@@ -7,3 +7,4 @@
 - 26 déc. 2026 : intro (81), fin (89) et menu (61) repris des planches validées. `CINE5.garde` rend les pièces d'un plan au suivant ; le menu a sa salle haute (`S1.salle(600)`). `tests/ch5-cines.js` les joue en entier.
 - 26 déc. 2026, relecture : `bouge5()` (18-jeu.js) dit si l'image peut trembler ; tout nouvel éclair plein écran se multiplie par `LB.access.voile()`.
 - 26 déc. 2026, reprise du rendu : cendre par `K5.tas` / `K5.monceau`, fer par `K5.tore`, ombres au sol par `K5.ombre` (fondues, jamais une ellipse nette), jour au bord fondu par `D5.penombre`. La tour vue de près est dans `81-cine-tour.js` (`TOUR5`).
+- 26 déc. 2026, chambre : tout meuble par `MEUB5` (`40-p3-meubles.js`), bois par `veines` et `arete` (`TOIT`), mur taillé par `tailleMur`. Un tas qui monte pendant un sort se cuit une fois (`tasC`).
