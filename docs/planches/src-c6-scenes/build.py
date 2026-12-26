@@ -3,7 +3,7 @@
 import re,sys,pathlib,base64
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];q=sys.argv[1]
 rd=lambda p:(R/p).read_text(encoding='utf-8');own=lambda f:(H/f).read_text(encoding='utf-8')
-SH=['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','26-foudre.js','27-impact.js','27-contre.js','33-volume.js','33-bati.js','35-charte.js']
+SH=['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','24-cine.js','26-foudre.js','27-impact.js','27-contre.js','33-volume.js','33-bati.js','33-lointains.js','35-charte.js']
 so=pathlib.Path(next((a[8:] for a in sys.argv if a.startswith('--sorts=')),H.parent/'src-c6-sorts')).resolve();PE=so.parent/'src-c6-persos'
 F=['docs/planches/src-c4-refonte/kit4.js']+[PE/f for f in ('kit6.js','blessures.js')]+[so/f for f in ('fente6.js','memoire6.js')]+[PE/f for f in ('etoffes.js','vharos.js','nocthrys.js','monstre.js')]
 js="const PL=(()=>{'use strict';\n"+''.join(('LB.mem={onLost(){},set(){},watch(){},keep(){},use(){}};\n' if f.startswith('35') else '')+rd('shared/js/'+f)+'\n' for f in SH)+"LB.prep={actif:()=>false};LB.lang.cur='fr';LB.CH_COL[6]='#bb8bff';LB.CH_COL[7]='#ffffff';LB.motion={reduced:()=>false};LB.DA_T.max=60;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false,voile:()=>1,foudre:()=>1},LB.access||{});\n"+rd(F[0])+'\n'+rd(F[1])+'\n'+own('chaine6.js')+'\n'+'\n'.join(rd(f) for f in F[2:])+'\n'+own('bati6.js')+'\n'+own('decors6.js')+'\n'+own('matiere6.js')+'\n'+own('profondeur6.js')+'\n'+own('doyen6.js')+'\n/*SORTS6*/\n'+''.join(own(f)+'\n' for f in {'decors':['scene.js'],'cines':['films.js','traction6.js','rue6.js','passages6.js','films6.js']}[q])+"\n})();\n"

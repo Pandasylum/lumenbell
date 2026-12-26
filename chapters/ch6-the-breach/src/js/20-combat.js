@@ -6,6 +6,8 @@
      restes(et, id, partie, bl) : le décor et les entailles déjà cassés, sous un plan ; et : les rages gagnées depuis le début de la phase. Chaque casse passe par PLANS.un('nom', fabrique) : faite une fois, son calque est partagé par tous les sorts. facile : les plans qui ont une version courte en Facile.
    Tour du boss : ultime s'il est dû, sinon rage au seuil (LB.rageState), sinon un combo. Tout le combo arrêté : le dernier sort s'ouvre et le contre part ; un raté : il n'y a ni ouverture ni contre. Un contre par combo. */
 const TF=LB.fx.temps([[128,78],[180,140],255]);
+/* la matière qui vole au contre simple : la bure et la pierre du Doyen, le fer du roi, l'obsidienne */
+const MAT6=[null,['#7d6f8e','#2e2440','#ffc98a'],['#7a7590','#262038','#ffc98a'],['#6a5c94','#1d1636','#e8c8ff']];LB.impact.T.mat=()=>MAT6[S.ph]||MAT6[1];
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};

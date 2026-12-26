@@ -28,6 +28,9 @@ function piece(c,d,v,o){o=o||{};const p=P(d),bb=o.bb||boite(d),r=o.r||'acier',n=
   band(sx*e,-e*.65,T(r,v-.34*f,.8));band(-sx*e,e*.65,T(r,Math.min(1,v+.34*f),o.ar==null?.9:o.ar));if(o.sur)o.sur();c.restore();return p}
 /* calque cuit : boîte (w,h), origine (ox,oy) */
 const cale=(w,h,ox,oy,f,k)=>{const L=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);f(c)},{k:kM(k)});L._b=[-ox,-oy,w,h];return L};
+/* un faisceau de lumière sans bord, cuit une fois par teinte et par forme : il s'éteint sur les côtés et vers le bout, jamais un triangle plein. (x, y) source, a angle, l longueur, w0 et w1 demi-largeurs à la source et au bout, al force. À appeler dans un bloc 'screen' */
+const FX={},faisceau=(c,x,y,a,l,w0,w1,al,rgb)=>{if(al<=.01||l<2)return;const W=Math.max(w0,w1,.5),r0=Math.max(1,Math.round(w0/W*6)),r1=Math.max(1,Math.round(w1/W*6)),K=rgb+r0+'/'+r1,L=FX[K]||(FX[K]=cale(128,64,0,32,c=>{for(let i=0;i<64;i++){const u=(i+.5)/64,h=30*lp(r0,r1,u)/6,m=Math.min(1,u*9)*Math.pow(1-u,1.35)*(1-.35*u),g=c.createLinearGradient(0,-h,0,h);for(let k=0;k<=8;k++){const v=k/4-1;g.addColorStop(k/8,`rgba(${rgb},${m*Math.pow(1-v*v,2.2)})`)}c.fillStyle=g;c.fillRect(i*2,-h,2,2*h)}},1));
+  const g0=c.globalAlpha;c.globalAlpha=g0*Math.min(1,al);c.save();c.translate(x,y);c.rotate(a);c.scale(l/128,W*1.35/30);c.drawImage(L,...L._b);c.restore();c.globalAlpha=g0};
 const pose=(c,L,x,y,a,sx,sy)=>{if(x==null){c.drawImage(L,...L._b);return}c.save();c.translate(x,y);if(a)c.rotate(a);if(sx)c.scale(sx,sy||sx);c.drawImage(L,...L._b);c.restore()};
 const bz=(r,k)=>{const q=1-k,a=q*q*q,b=3*q*q*k,d=3*q*k*k,e=k*k*k;return[a*r[0][0]+b*r[1][0]+d*r[2][0]+e*r[3][0],a*r[0][1]+b*r[1][1]+d*r[2][1]+e*r[3][1]]};
 const mel=(a,b,u)=>a.map((p,i)=>[lp(p[0],b[i][0],u),lp(p[1],b[i][1],u)]),rang=(L,u)=>{const n=L.length-1,i=Math.min(n-1,u*n|0);return mel(L[i],L[i+1],u*n-i)};
@@ -99,4 +102,4 @@ function poing(c,x,y,a,s,o){const m=o.m||'peau',v=o.v==null?.6:o.v,k=o.k||1,G=o.
 /* coude d'un bras à deux os : pli +1 ou -1 */
 const coude=(S,H,a,b,pli)=>{const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.max(.01,Math.min(a+b-.5,Math.hypot(dx,dy))),q=Math.acos(cl((a*a+d*d-b*b)/(2*a*d)*.5+.5)*2-1),g=Math.atan2(dy,dx)+pli*q;return[S[0]+Math.cos(g)*a,S[1]+Math.sin(g)*a]};
 const osP=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);return{at,d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`}};
-return{R,T,P,piece,cale,pose,bz,mel,rang,etoffe,galon,fen,lueur,chaineT,ruban,tent,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();
+return{R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,fen,lueur,chaineT,ruban,tent,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();
