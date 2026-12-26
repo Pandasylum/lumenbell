@@ -10,7 +10,7 @@ const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,large:1.5,coupe:.14,pied:46,bo
 /* l'état du dôme, lu une fois par image (au combat, et dans l'entrée de la phase III où le Veilleur montre le geste) : k, dôme levé (0 à 1) ; z, sa hauteur s'il tombe ; r, son rayon ; X, son centre ; pa, le sort qui vient de passer (le dôme reste sous lui, il ne retombe pas) */
 let E={t:null};
 function etat(){if(E.t===gt&&E.s===S&&E.h===S.held)return E;
-  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&h.ts!=null&&gt<h.ts+h.D+TENIR.apres);
+  const tombe=domeTombe(),u=S.brise?(gt-S.brise.t)/TENIR.chute:1,en=DEC.RECIFS.passe(),fin=en?S.cine.t0+CINE_P3.guard.passe:0,pa=en?(gt>=fin&&gt<fin+TENIR.apres?{okT:fin}:null):S.cine?null:S.threats.find(h=>h.hold&&h.res==='ok'&&gt<(h.ts!=null?h.ts+h.D:h.k==='giant'?h.tb:-9)+TENIR.apres);
   const k=S.cine&&!en?0:tombe?S.brise.k:Math.max(domeAlpha(),pa?1-cl((gt-pa.okT)/TENIR.apres):0);
   return E={t:gt,s:S,h:S.held,k,z:u>=1?1:1-u*u,r:R*(1-Math.pow(1-k,3)),X:HX-(LX-NV.TX),pa}}
 const pt=(a,r)=>{const e=etat();return[e.X+Math.cos(a)*r,G-Math.sin(a)*r*e.z]};
@@ -114,4 +114,6 @@ function lameFond(c,L,i,w,h,front,gr){const th=L.th.find(q=>q.vg===i&&q.hold);if
   return th.res==='hit'?2:1}
 /* la planche que porte la grande lame retombe plus tard (vaguesTenues) : u, l'heure de la scène ralentie de l'impact de la lame jusqu'à elle */
 function retard(L,u){const p=L.th.find(q=>q.pousse&&q.k==='lame');return p&&u>6.8?6.8+(u-6.8)/(1+p.pousse/L.f):u}
-return{H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
+/* ce qui reste du dôme sous le sort qui vient de passer, et ce que le dôme porte (0 : rien, le sort va sur le Veilleur) */
+const reste=()=>{const e=etat();return e.pa?1-cl((gt-e.pa.okT)/TENIR.apres):0},porteur=()=>{const e=etat();return e.k*e.z},centre=()=>etat().X;
+return{reste,porteur,centre,H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();

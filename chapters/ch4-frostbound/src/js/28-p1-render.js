@@ -27,7 +27,7 @@ function gestes(T){const F=S.f,h={x:VX,y:VY,air:0,side:0,saut:null,pose:'walk',k
   if(R&&S.mode==='play'&&h.pose!=='hold'){if(F.etat==='rage1'&&p.s==='act'&&T-F.garde<.4){h.pose='block';h.blk=T-F.garde}else if(R.lunge&&T>=R.lunge&&T<R.lunge+2.2){h.pose='lunge';h.k=T-R.lunge}}
   if(T-F.touche<.5)h.pose='hurt';
   if(F.chute&&!F.chute.fait){const d=T-F.chute.t0;h.pose='fall';h.k=d*.55;h.fall=d;h.y=VY+560*d*d;h.air=cl(d*3)}
-  else if(S.hp<=0){h.pose='down';h.saut=null;h.o=null}
+  else if(S.hp<=0){h.pose='chute';h.saut=null;h.o=null}
   for(const b of F.br)if(b.tc!=null&&!b.bar&&!b.suit)h.glow=Math.max(h.glow,bell((T-b.tc+.05)/.3));
   FIN1.gestes(T,h);CF4.p1.gestes(h,T);if(e)ENT1.gestes(T-e.t0,h);
   return h}

@@ -169,7 +169,7 @@ function rResolve(h){
     /* enchaînement : l'étourdissement s'arrête assez tôt pour pouvoir bloquer le coup suivant */
     const nx=a.hits.find(x=>!x.done&&x!==h),gap=nx?nx.at-a.t:99;
     LB.hero.hurt(p,gap,{dur:h.k==='whip'?R_T.lasso:undefined});p.lasso=h.k==='whip';
-    if(R.php<=0){p.s='down';R.mode='lost';sFall();R.endIn=1.3;say(_('Struck down at the top of the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
+    if(R.php<=0){p.s='down';R.mode='lost';tombe();R.endIn=LB.CHUTE_T.ecran;say(_('Struck down at the top of the tower. Defeat.','Terrassé au sommet du Clocher. Défaite.'))}
     else say(_('Hit.','Touché.'));
   }
 }

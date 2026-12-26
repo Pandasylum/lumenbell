@@ -17,7 +17,7 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},rendL=(o,...K)=>{for(const k 
   village:calque('av',c=>loinAv(c,0)),village2:calque('av2',c=>loinAv(c,1)),
   rue0:calque('r0',c=>ruelle(c,0)),rue1:calque('r1',c=>ruelle(c,1)),rue2:calque('r2',c=>ruelle(c,2)),maisons:{*faire(){yield*R6.init()},rend(){R6.rend()}},
   statue:{faire(){L_.st=statue();CEL.st=cellules(L_.st,[420,240,790,482],20,3,(x,y)=>1-(y-250)/215,[600-180,GY-200])},rend(){rendL(L_,'st');delete CEL.st}},
-  cloche:calque('cb',c=>cloche7(c)),nues1:calque('m1',c=>nappe(c,346,16,3,9)),nues2:calque('m2',c=>nappe(c,392,24,5,7)),nues3:calque('m3',c=>nappe(c,434,34,9,5)),
+  cloche:calque('cb',c=>cloche7(c)),nues1:calque('m1',c=>nappe(c,346,16,3,4)),nues2:calque('m2',c=>nappe(c,392,24,5,3)),nues3:calque('m3',c=>nappe(c,434,34,9,3)),
   ...Object.fromEntries([0,1,2,3,4,5,6].map(i=>['centre'+i,calque('c'+i,c=>centre(c,i))]))};
 const LOIN_=['base','lune','loin0','loin2','loin3','loin4'],RUE_=['base','rue0','rue1','rue2','maisons'],CENTRE_=[0,1,2,3,4,5,6].map(i=>'centre'+i).concat('nues1','nues2','nues3'),CHOIX_=['base','breche','doyen'],
  BESOIN={0:[...LOIN_,'village'],1:RUE_,2:RUE_,3:[...RUE_,'doyen'],4:['base','lune','porte','doyen'],5:[...LOIN_,'village2'],15:['ruine',...CHOIX_],16:CHOIX_,17:[...LOIN_,'loin4b','village2'],18:[...CHOIX_,'statue'],19:['base','ruine','rempart','chaine'],20:['base','dalle','chaine'],21:CENTRE_,22:CENTRE_,23:['cloche']},LA_=new Set();

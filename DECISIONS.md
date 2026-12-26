@@ -287,10 +287,17 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C1 : ailes du Colosse posées au sol ; fins du C2 et du C3 inchangées, la composition prime · docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md
 - 2026-12-26 · C4, C5, C6 : tours lointaines, neige, cendre et mer de nuages reprises ; tour V commune · docs/decisions/2026-12-26-tours-lointaines.md
 - 2026-12-26 · C7 : plans et textes des trois fins, titre « Le serment », bilan du lore (huitième ligne = Umbryn seule, plus d'issue de référence, un Lié libéré repose en paix) · docs/decisions/2026-12-26-c7-textes-des-fins.md
+- 2026-12-26 · C6 : effets en mouvement refaits (feu, poussière, rayons, pierres), formes et temps inchangés · docs/decisions/2026-12-26-c6-effets-mouvement.md
 - 2026-12-26 · Anglais de tout le jeu réécrit en anglais courant, mots communs fixés · docs/decisions/2026-12-26-anglais-naturel.md
 - 2026-12-26 · Commun : saut du Veilleur animé partout (élan, envol, réception), défaite à la pose commune · docs/decisions/2026-12-26-saut-veilleur.md
 - 2026-12-26 · Cour du tutoriel : petite fille sur le rempart, le chaton près d'elle, teintes et appuis accordés à la lune · docs/decisions/2026-12-26-entrainement-fillette.md
 - 2026-12-26 · Symbole sur un tissu : tissé dans l’étoffe par `LB.tisse`, il suit les plis et la lumière (Veilleur, bannières, étoles) · docs/decisions/2026-12-26-symboles-tisses.md
 - 2026-12-26 · Hauts faits du C5 et du C6 : douze par chapitre, Percer et Marteler dans Compétences, « Je connais le kung-fu » pour les neuf gestes ; « Tournée des bars » en réserve pour le C7 · docs/decisions/2026-12-26-succes-c5-c6.md
 - 2026-12-26 · C7, montée : les six salles du temple validées ; un pilier a un seul axe, ce qu’il porte file au-dessus du chapiteau, une salle acceptée ne change pas ; sorts de la page remplacés · docs/decisions/2026-12-26-c7-salles-montee.md
+- 2026-12-26 · Verrous visuels : pièces validées à reprendre, images de référence, gros plans et fiche, une seule page de règles ; une image validée ne change plus sans les mots de Kevin · docs/decisions/2026-12-26-verrous-visuels.md
+- 2026-12-26 · Raccords des C5 et C6, œil neuf : tour posée sur sa terrasse, trois Veilleurs muets sculptés sur l'arc (`cleMuette6`), fers forgés sans cerne, arche arrachée entière ; un ornement appartient à une pierre · docs/decisions/2026-12-26-raccords-c5-c6-bis.md
+- 2026-12-26 · Tenirs ratés, C2 à C6 : l'image touche à l'instant où le coup compte ; dans la cendre du C5, le Veilleur et son dôme brisé restent visibles, sans trou · docs/decisions/2026-12-26-tenirs-image-du-coup.md
+- 2026-12-26 · Commun pour de vrai : saut de la cour, lanternes C3 à C6, sons bloquer/encaisser C4 à C6, saut compté et marteler complet au C6 (`LB.marteler`) · docs/decisions/2026-12-26-commun-ecarts.md
+- 2026-12-26 · Défaite du Veilleur : une seule chute pour tout le jeu (`LB.chute`), son commun, écran de défaite à 1,3 s partout ; au C1 phase II il s'écroule sur son bloc · docs/decisions/2026-12-26-defaite-veilleur.md
+- 2026-12-26 · Consignes Relâcher et Percer : « la boule » et « le point faible » au lieu de « elle » et « il » · docs/decisions/2026-12-26-consignes-relacher-percer.md
 - 2026-12-26 · C7, montée : quatorze combos à la place des douze petits sorts, tous finis par percer, feintes admises ; mêmes gestes et mêmes signes que dans le jeu ; dessin du Colosse à juger · docs/decisions/2026-12-26-c7-combos-montee.md

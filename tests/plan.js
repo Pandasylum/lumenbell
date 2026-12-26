@@ -43,13 +43,14 @@ const GROUPES=[
  {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>['calques-oubli.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
  ...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
+ {nom:'Images de référence',t:['ch1','ch2','ch3','ch4'].map(c=>['references.js '+c,c])},   // C5, C6 : une ligne chacun dès que leurs images sont prises
  {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */
 const AIDES=['launch.js','leger.js','horloge.js','ch6-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
-const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','ch1-bot.js':'bot de réglage, long','visual-shots.js':'captures','draw-cost.js':'mesure du dessin','mem-probe.js':'mesure de la mémoire',
+const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','pieces.js':'job « site » et visuel.yml, sans navigateur','ch1-bot.js':'bot de réglage, long','visual-shots.js':'captures','draw-cost.js':'mesure du dessin','mem-probe.js':'mesure de la mémoire',
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 
 const fichierDe=cmd=>cmd.split(' ')[0];
@@ -62,6 +63,8 @@ function cibles(fichiers){const C=new Set();
     else if(/^docs\/textes\//.test(f))C.add('textes');
     else if(/^tools\//.test(f))/^tools\/(modele-chapitre\/|nouveau_chapitre\.py)/.test(f)&&C.add('modele');
     else if(/^tests\/squelette/.test(f))C.add('squelette.js');   // contrôle ou écarts connus modifiés : ses groupes
+    else if(/^tests\/pieces\./.test(f))continue;   // statique, joué par le job « site »
+    else if(/^tests\/references/.test(f))C.add('references.js');   // une image ou une scène : ce contrôle seul
     else if(/^site\//.test(f))C.add('hub');
     else if((m=/^tests\/([\w-]+\.js)$/.exec(f))&&!AIDES.includes(m[1]))C.add(m[1]);   // un test modifié : lui seul
     else if(/^(shared|build|tests|\.github)\//.test(f))C.add('shared')}

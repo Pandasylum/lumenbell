@@ -15,7 +15,8 @@ function update(dt){
       if(th.done)continue;
       if(th.hold){
         const rate=domeRate(th);if(rate===1)continue;   // the dome has just broken: the spell falls, then hits
-        if(gt>=th.ta&&(gt<=th.tb||rate)){if(rate||S.pl.s!=='act'||!S.held){if(!th.safe){th.done=true;th.res='hit';th.okT=gt;th.pat.ok=false;hurt(th);if(S.mode!=='play')break}}else if(!th.held){th.held=true;burst(HX,GY-110,10,'#b8fff4',4,.4)}}
+        if(gt>=th.ta&&(gt<=th.tb||rate||th.sans!=null)){if(rate||th.sans!=null||S.pl.s!=='act'||!S.held){if(!th.safe){if(!rate){if(th.sans==null)th.sans=gt;if(gt<th.sans+TENIR.passe)continue}   // no dome: it is too late to raise one, the blow counts when the spell reaches his body
+          th.done=true;th.res='hit';th.okT=gt;th.pat.ok=false;hurt(th);if(S.mode!=='play')break}}else if(!th.held){th.held=true;burst(HX,GY-110,10,'#b8fff4',4,.4)}}
         else if(gt>th.tb){th.done=true;th.res='ok';th.okT=gt;S.holdEnd=th.tb;if(S.pl.s==='act')LB.hero.stopped(S.pl,true)}
         continue;
       }
@@ -32,7 +33,7 @@ function update(dt){
     if(S.cnt&&gt>=S.cnt.t+S.cnt.dur){S.cnt=null;S.bossHurtT=gt;S.frz=null}
   }
   if(S.mode==='ko'&&gt>S.koT+2.6&&!S.koShown){S.koShown=true;phaseCleared()}
-  if(S.mode==='dead'&&gt>S.deadT+1.1&&!S.deadShown){S.deadShown=true;deathCard()}
+  if(S.mode==='dead'&&gt>S.deadT+LB.CHUTE_T.ecran&&!S.deadShown){S.deadShown=true;deathCard()}
   S.threats=S.threats.filter(t=>gt<(t.tb||t.ti)+1.6);
   {const P=S.parts;let n=0;for(let i=0;i<P.length;i++){const p=P[i];if(gt-p.t0<p.life)P[n++]=p}P.length=n}   // in place: no array per frame
   S.shake*=Math.pow(.02,dt);

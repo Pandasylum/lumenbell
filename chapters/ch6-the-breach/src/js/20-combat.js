@@ -6,6 +6,8 @@
      restes(et, id, partie, bl) : le décor et les entailles déjà cassés, sous un plan ; et : les rages gagnées depuis le début de la phase. Chaque casse passe par PLANS.un('nom', fabrique) : faite une fois, son calque est partagé par tous les sorts. facile : les plans qui ont une version courte en Facile.
    Tour du boss : ultime s'il est dû, sinon rage au seuil (LB.rageState), sinon un combo. Tout le combo arrêté : le dernier sort s'ouvre et le contre part ; un raté : il n'y a ni ouverture ni contre. Un contre par combo. */
 const TF=LB.fx.temps([[128,78],[180,140],255]);
+/* la matière qui vole au contre simple : la bure et la pierre du Doyen, le fer du roi, l'obsidienne */
+const MAT6=[null,['#7d6f8e','#2e2440','#ffc98a'],['#7a7590','#262038','#ffc98a'],['#6a5c94','#1d1636','#e8c8ff']];LB.impact.T.mat=()=>MAT6[S.ph]||MAT6[1];
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
@@ -30,7 +32,7 @@ const hor=()=>gt-S.f.t0;
 const dureeR=p=>p.contre&&p.contre.scene?COMBAT.resteG:COMBAT.reste;
 /* met un plan à l'heure t ; la pose du boss vient de là où elle était */
 function plan(id,t){const F=S.f,o=F.p,P=o&&o.f?copie(o.f(hor())):null;if(o&&o.id!=='repos')F.av={p:o,t0:F.t0,a:gt};
-  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.x=null}p.chute=p.lache=null;
+  const p=PLANS.get(S.ph,id,F);p.contre=null;p.guide=false;p.perdu=false;p.beats=[];if(p.K0)p.K0.im=null;if(p.vif){p.vif.L.length=0;p.vif.k=0;p.vif.x=null}p.chute=p.lache=null;p.serre=0;p.sans=false;
   p.lie=P?{P,t0:t,d:COMBAT.lie}:null;F.p=p;F.t0=gt-t;F.G=p.tous.map(b=>Object.assign({b},b,{res:null}));F.sons=(F.T.sons[id]||[]).filter(s=>s[1]>=t-.05&&!(s[4]&&S.dk==='easy')).sort((a,b)=>a[1]-b[1]);F.mart=null;F.tr=null;return p}
 const copie=P=>{const Q={};for(const n in P)if(typeof P[n]==='number')Q[n]=P[n];return Q};
 /* fait sauter l'horloge du plan à t (un appui ouvre le contre, le dernier coup de marteau repousse le jet) : la pose suit en fondu */
@@ -54,13 +56,13 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel)F.p.chute=t;F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel&&F.p.chute==null){F.p.chute=t-LB.TENIR_T.boule+.03;F.p.sans=true}/* sans dôme : c'est déjà sur lui */F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel){F.cast=gt;F.p.lache=t}}else{rateC(g);if(S.mode!=='play')return}}
   if(S.held&&S.dome.brise===gt)S.held=false;
   for(const g of F.G){if(g.res)continue;
-    if((g.k==='tap'||g.k==='saut')&&t>=g.t){if(LB.hero.stops(pl)&&(pl.g==='dodge')===(g.k==='saut')){const parf=LB.hero.perfect(pl,gt);LB.hero.stopped(pl);if(parf)S.perfects++;reussi(g,parf);if(g.k==='tap')son('arret');LB.parfait.arret(HX+84,HY-76,HY+2,parf,F.parf===F.ok&&!F.rate)}else rateC(g);if(S.mode!=='play')return}
+    if((g.k==='tap'||g.k==='saut')&&t>=g.t){if(LB.hero.stops(pl)&&(pl.g==='dodge')===(g.k==='saut')){const parf=LB.hero.perfect(pl,gt);LB.hero.stopped(pl);if(g.k==='saut')LB.hero.saute();if(parf)S.perfects++;reussi(g,parf);if(g.k==='tap')son('arret');LB.parfait.arret(HX+84,HY-76,HY+2,parf,F.parf===F.ok&&!F.rate)}else rateC(g);if(S.mode!=='play')return}
     else if(g.k==='rien'&&(g.tombe!=null?t>=g.tombe:t>=g.t)){if(g.tombe!=null){rateC(g,1);if(S.mode!=='play')return}else{g.res='ok';immobile()}}
     else if(g.k==='mart'&&t>=g.from){martele(g,t);if(S.mode!=='play')return}
     else if(g.k==='ouv'&&g.ouvert&&t>=g.fin){g.res='rate';F.manque=true}
@@ -125,14 +127,16 @@ function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?sui
   S.pressT=gt;if(s){F.saut=gt;son('elan')}else S.held=true}
 function relacheC(){LB.tenir.relache(S.dome,gt)}
 /* sans dôme (jamais levé, ou brisé), le sort tenu passe à travers lui ; un tenir réussi garde son tour du dôme jusqu'au bout. La bascule prend .12 s : un dôme levé tout juste repousse la masse */
-function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e)}
+/* p.chute : le dôme cède, la boule tombe et le touche à l'instant où le coup compte. p.serre, 0 à 1 : sans dôme, ce qui tourne autour de lui se referme et le touche à la fin de la grâce ; un dôme levé à temps le repousse */
+function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e);
+  const p=F.p,h=g&&g.rel&&g.h;if(!h)return;if(h.tombe!=null&&p.chute==null)p.chute=h.tombe-LB.TENIR_T.boule-F.t0;p.serre=h.tombe==null&&g.res!=='ok'?Math.pow(borne((hor()-g.a)/LB.TENIR_T.grace),1.5)*D.nu:0}
 /* ---------- le Veilleur en direct : sa pose vient de l'état du jeu, jamais du plan (sauf pendant un contre, où il guide) ---------- */
 const HEROS={dome(c,x,y){if(!S.f.k)LB.tenir.dessine(c,x,y,S.dome,gt,-.4)},
-  pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0)v.o.lanternCol=LB.DENY_COL;
-    /* sur la pierre, il s'affaisse, comme au C3 */if(S.hp<=0){v.pose='down';v.k=doux((gt-S.t0)/.5);return v}
+  pose(t,p){const F=S.f,pl=S.pl,v={pose:'idle',k:1,o:{},bl:-1,dome:0,saut:0},T=COMBAT.saut;if(pl.deny>0||pl.s==='recover')v.o.lanternCol=LB.watcherLanternCol(pl);
+    if(S.hp<=0){v.pose='chute';return v}
     const M=F.mart&&!F.k&&S.mode==='play'?F.G.find(g=>g.k==='mart'):null;
     if(gt-S.hurtT<.42){v.pose='hurt';v.k=1-borne((gt-S.hurtT-.1)/.32);return v}
-    if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=M.tire?-.13-.07*puissance(F.p.vif.L,t):-.035+.075*puissance(F.p.vif.L,t);return v}
+    if(M&&!M.res){v.pose='hold';v.dome=.5+.5*puissance(F.p.vif.L,t);v.o.rot=M.tire?-.13-.07*puissance(F.p.vif.L,t):-.035+.075*puissance(F.p.vif.L,t);LB.marteler.pose(v,t,M,F.p.vif,1);return v}
     if(gt-F.cast<.55){v.pose='cast';v.k=1-doux((gt-F.cast-.3)/.25);return v}
     if(S.dome.t0!=null&&gt-S.dome.t0>=.06){v.pose='hold';return v}
     if(pl.s==='act'&&pl.g!=='dodge'){v.pose='block';v.k=Math.min(1,pl.t/LB.WATCHER_T.raise);v.bl=pl.t;v.act=LB.hero.dur('block').act;v.ba=1}
