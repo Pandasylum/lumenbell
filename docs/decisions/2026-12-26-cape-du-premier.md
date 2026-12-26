@@ -7,3 +7,7 @@ Kevin, 26 déc. 2026, 22 h 22 UTC : « si ça fonctionne pas, arrache lui le bas
 - Le talon se lève quand le tibia se couche, les orteils restent à plat ; la genouillère coiffe la cuisse. Même botte en phase II.
 - Les fils se nouent aux poignets, jamais sur la main.
 - Planches seulement, rien dans le jeu.
+
+VALIDÉ par Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le code » (main, pied, cape courte, même botte en phase II).
+
+À corriger au codage : à la fin de la phase II, le tissu arraché (pan au sol et lambeaux qui volent) fait papier découpé ; il doit tomber et se poser comme une étoffe.
