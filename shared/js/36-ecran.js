@@ -129,7 +129,9 @@ LB.CONSIGNE=[
   pad:()=>LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")},
  {id:'hammer',pc:()=>LB._("*Click* or press *{t}* quickly, over and over.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
   tel:()=>LB._("*Tap* the screen quickly, over and over.","*Touche* l'écran, vite et plusieurs fois."),
-  pad:()=>LB._("Press *A* quickly, over and over.","Appuie sur *A*, vite et plusieurs fois.")}];
+  pad:()=>LB._("Press *A* quickly, over and over.","Appuie sur *A*, vite et plusieurs fois.")},
+ /* un seul appui vient d'échouer, puis un appui maintenu (Kevin, 26 déc. 2026) */
+ ...[['hammer2',()=>LB._("*Again!* One press is not enough.","*Encore !* Un seul appui ne suffit pas.")],['hammer3',()=>LB._("*Let go*, then press again and again.","*Relâche*, puis appuie encore et encore.")]].map(([id,f])=>({id,pc:f,tel:f,pad:f}))];
 /* la phrase d'une entrée pour la commande m ('pc', 'tel', 'pad') ; variante « 2 » avec le réglage « Tenir en deux appuis » */
 LB.consigneMot=(C,m)=>(LB.access.get('deux')&&C[m+'2']||C[m])();
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `

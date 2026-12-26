@@ -120,12 +120,14 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 114 | *Click* or press *{t}* quickly, over and over. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
 | 115 | *Tap* the screen quickly, over and over. | *Touche* l'écran, vite et plusieurs fois. |
 | 116 | Press *A* quickly, over and over. | Appuie sur *A*, vite et plusieurs fois. |
-| 117 | Action | Action |
-| 118 | Pause | Pause |
-| 119 | Retry | Réessayer |
-| 120 | Space | Espace |
-| 121 | Shift | Maj |
-| 122 | Keys | Touches |
-| 123 | Default | Par défaut |
-| 124 | `S.label[0]` | `S.label[1]` |
-| 125 | `o[1]` | `o[2]` |
+| 117 | *Again!* One press is not enough. | *Encore !* Un seul appui ne suffit pas. |
+| 118 | *Let go*, then press again and again. | *Relâche*, puis appuie encore et encore. |
+| 119 | Action | Action |
+| 120 | Pause | Pause |
+| 121 | Retry | Réessayer |
+| 122 | Space | Espace |
+| 123 | Shift | Maj |
+| 124 | Keys | Touches |
+| 125 | Default | Par défaut |
+| 126 | `S.label[0]` | `S.label[1]` |
+| 127 | `o[1]` | `o[2]` |
