@@ -8252,7 +8252,7 @@ const MUSIQUE=(()=>{
   setInterval(pas,100);
   return{ sourdine(d){if(!piste)return;const c=LB.audio.ctx,g=piste.g.gain,v=g.value;g.setTargetAtTime(v/2,c.currentTime,.12);g.setTargetAtTime(v,c.currentTime+d,.25)},
     get cur(){return piste?piste.f.n:null}}})();
-const VIDE=()=>_('TO WRITE','À ÉCRIRE'),RIEN=()=>'';
+const RIEN=()=>'';
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Prior','Le Doyen'),
     entree:()=>_('I must open this door. Go back where you came from, child.',"Cette porte, je dois l'ouvrir. Retourne d'où tu viens, petit."),fin:()=>_('Yes… I hear you.',"Oui… je t'entends."),dit:()=>_('Move! Let me open this door!',"Pousse-toi ! Laisse-moi ouvrir cette porte !"),mort:RIEN},

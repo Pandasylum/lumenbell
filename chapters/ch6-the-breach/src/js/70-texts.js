@@ -1,6 +1,6 @@
 /* ---------- textes ----------
    Mots du Chapitre VI validés par Kevin (docs/decisions/2026-12-22-lore-c6.md, § 3), repris tels quels. Aucune phrase de défaite (décision du 23 déc.). */
-const VIDE=()=>_('TO WRITE','À ÉCRIRE'),RIEN=()=>'';
+const RIEN=()=>'';
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Prior','Le Doyen'),
     entree:()=>_('I must open this door. Go back where you came from, child.',"Cette porte, je dois l'ouvrir. Retourne d'où tu viens, petit."),fin:()=>_('Yes… I hear you.',"Oui… je t'entends."),dit:()=>_('Move! Let me open this door!',"Pousse-toi ! Laisse-moi ouvrir cette porte !"),mort:RIEN},

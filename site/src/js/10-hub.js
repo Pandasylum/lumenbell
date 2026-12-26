@@ -240,7 +240,7 @@ function elRonce(c,t,f,B_){const E=EL_T.ronce,C=E.c,{x,y,s,n}=t,p=spire(n),h=(n%
   {const r=rnd(61);for(let i=0;i<E.leaves;i++){const v=((T/4.2+r())%1),xx=(r()-.5)*56+Math.sin(T*1.2+i*2)*5,yy=top+10+v*(-top)*.9,z=2.6/Math.max(.6,s)*.8;c.globalAlpha=Math.sin(v*Math.PI)*k;c.fillStyle=i%2?C[3]:C[2];c.save();c.translate(xx,yy);c.rotate(T*1.5+i);c.beginPath();c.moveTo(-z,0);c.lineTo(0,-z*.5);c.lineTo(z,0);c.lineTo(0,z*.5);c.closePath();c.fill();c.restore()}}
   c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.6)}
 /* vue : avancée vers la tour pendant la seconde d'« Entrer » */
-/* ===== Planche : éléments des tours IV à VII, dans le vrai Hub. Même grammaire que le feu, l'eau et la ronce (site/src/js/09-hub-scene.js, 10-hub.js) :
+/* ===== Éléments des tours IV à VII, dans le Hub (planche validée). Même grammaire que le feu, l'eau et la ronce (site/src/js/09-hub-scene.js, 10-hub.js) :
    un plan derrière la silhouette, un dans la baie, un devant ; il enfle si rien n'est touché, répond au doigt, retombe à la victoire. Repère : pied en 0, galerie vers -90, baie de -122 à -95.
    IV givre : le dessin validé le 18 déc. (docs/planches/src-hub-elements/el.js), posé dans la baie et sur la cloche du Hub d'aujourd'hui (B_). V cendre, VI ombre : éléments choisis par Kevin le 18 déc. La tour VII n'a pas d'élément (révélation à part). ===== */
 VFX_T.el[4]='givre';VFX_T.el[5]='cendre';VFX_T.el[6]='ombre';
