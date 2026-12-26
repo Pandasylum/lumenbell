@@ -19,11 +19,19 @@ function filP(c,P,s,v,far){v=v==null?.27:v;const D=[0];for(let i=1;i<P.length;i+
     if(!f&&hz>.52){c.strokeStyle=K6.T('fer7',w+.42,.8);c.lineWidth=q*.09;const A=-Math.PI/2-an;c.beginPath();c.ellipse(0,0,q*1.06,q*.6,0,A-.45,A+.35);c.stroke()}c.restore()}}
 const filB=(c,L,s,n,v)=>{const P=[];for(let i=0;i<=24;i++)P.push(K6.bz(L,i/24));filP(c,P,s,v>.5?.32:.27)};
 """
+TISSE=r"""/* l'emblème tissé : chaque point est pris dans l'étoffe, il plie, se pince et s'assombrit avec elle. f(x,y) : du dessin à plat vers [x, y, lumière] */
+K6.tisse=(c,f,w)=>{const {T}=K6;for(const [L,z] of [[[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]],1],[[[0,-5],[0,3]],0]]){const P=[],n=L.length;for(let i=0;i<(z?n:n-1);i++){const a=L[i],b=L[(i+1)%n];for(let k=0;k<6;k++)P.push(f(a[0]+(b[0]-a[0])*k/6,a[1]+(b[1]-a[1])*k/6))}P.push(z?P[0]:f(...L[n-1]));
+  c.save();c.lineJoin=c.lineCap='round';const tr=(a,b)=>{c.beginPath();for(let i=a;i<=b;i++)i>a?c.lineTo(P[i][0],P[i][1]):c.moveTo(P[i][0],P[i][1]);c.stroke()};/* le fil creuse un peu l'étoffe */c.strokeStyle='rgba(48,34,34,.36)';c.lineWidth=w*1.42;tr(0,P.length-1);c.lineCap='butt';for(let i=0;i<P.length-1;i++){const v=P[i][2];c.strokeStyle=T('or7',.44+v);c.lineWidth=w*1.12;tr(i,i+1)}
+  /* les points de broderie */c.setLineDash([w*.55,w*.4]);c.lineCap='butt';c.strokeStyle=T('or7',.8,.6);c.lineWidth=w*.4;tr(0,P.length-1);c.restore()}};
+"""
+def sommet(s):  # les drapeaux : l'emblème suit la même ondulation que l'étoffe
+    s=un(s,"const oriflamme=(c,x,y,w,h,t,ph,v)=>{const N=16,","const oriflamme=(c,x,y,w,h,t,ph,v)=>{const N=28,");s=un(s,"poly(c,L,T('ivoire',v-.12));embleme","poly(c,L,T('ivoire',v+Math.cos(t*1.250+ph-3.4)*.16));embleme")  # l'ombre glisse sans marches, jusqu'aux pointes
+    return un(s,"embleme(c,X(.42,0),y+h*.42,w/22,.62);","{const k=w/22;K6.tisse(c,(a,b)=>{const u=.42+b*k/h;return[X(u,a*k*2/w),y+h*u,Math.cos(t*1.25+ph-u*3.4)*.3*u]},1.8*k);/* les plis passent sur l'emblème comme sur l'étoffe */for(const [a,b,o] of [[-.62,-.2,.13],[.2,.52,.1]]){const A=[],Z=[];for(let i=0;i<=14;i++){const u=i/14,d=.12*Math.sin(t*1.25+ph-u*3.4);A.push([X(u,a+d*u),y+h*u]);Z.push([X(u,b+d*u-.1*u),y+h*u])}poly(c,A.concat(Z.reverse()),`rgba(40,40,84,${o})`)}}")
 def chaines(s):  # la même chaîne partout où il est
     i=s.index('function premier(c,x,y,t,o){');h,b=s[:i],s[i:]
     for a in ('chaine(c,dos,','chaine(c,dev,','chaine(c,[[Hp[0]'):
         assert b.count(a)==1,(b.count(a),a);b=b.replace(a,'filB(c,'+a[9:])
-    j=h.rindex('/* ---------- le corps');return h[:j]+"Object.assign(K6.R,{fer7:['#0c0d1f','#1c1f3b','#343956','#565c78','#868ba0','#bfc2cb','#efeee9']});\n"+FIL+h[j:]+b
+    j=h.rindex('/* ---------- le corps');return h[:j]+"Object.assign(K6.R,{fer7:['#0c0d1f','#1c1f3b','#343956','#565c78','#868ba0','#bfc2cb','#efeee9']});\n"+FIL+TISSE+h[j:]+b
 def dos(s):  # o.ec : le dos plie, du bassin (0) aux épaules ; la tête, les bras et le manteau suivent
     s=un(s,"const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};","const ec=o.ec||0,EP=68,V=(X,Y)=>{if(!ec||Y>=0)return[bx+X*ca-Y*sa,by+X*sa+Y*ca];const h=Math.min(EP,-Y),q=A+ec*h/EP/2,z=A+ec*h/EP,r=-Y-h;return[bx+h*Math.sin(q)+r*Math.sin(z)+X*Math.cos(z),by-h*Math.cos(q)-r*Math.cos(z)+X*Math.sin(z)]},repB=(f,Y)=>{const h=Math.min(EP,-(Y||0)),p=V(0,-h);c.save();c.translate(p[0],p[1]);c.rotate(A+ec*h/EP);c.translate(0,h);f();c.restore()};")
     s=un(s,"pose(c,Q.buste);\n","if(!ec)pose(c,Q.buste);});if(ec)for(let j=0;j<14;j++){const Y=20-7*j;repB(()=>{c.beginPath();c.rect(-60,Y-9,120,j?11:40);c.clip();pose(c,Q.buste)},Math.min(0,Y-3.5))}repB(()=>{\n")
@@ -38,7 +46,7 @@ def grand(s):  # son entrée : o.B bassin donné, jambes articulées à la chevi
     s=un(s,"kl=gen(fl,3-2*S,PL_[2]),kp=gen(fp,2-2*S,PP_[2]);","kl=o.jb?genou(hl,chev(PL_)):gen(fl,3-2*S,PL_[2]),kp=o.jb?genou(hp,chev(PP_)):gen(fp,2-2*S,PP_[2]);const jambe=(f,F,K)=>{if(!o.jb)return pose(c,f?Q.bl:Q.bp,F[0],F[1],F[2],1.18);const h=chev(F),a=Math.atan2(K[0]-h[0],h[1]-K[1]);pose(c,f?Q.pdl:Q.pdp,F[0],F[1],F[2],1.18);pose(c,f?Q.tbl:Q.tbp,h[0],h[1],a,1.18)};")
     s=un(s,"  /* l'intérieur, bleu de l'ordre, derrière les jambes */plis(","  if(o.cape){c.save();c.scale(1/E1,1/E1);c.translate(-x,-y);o.cape(c);c.restore()}else{\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */plis(")
     s=un(s,"M-6 -25Q2 -25 4 -18Q0 -12 -6 -12Q-4 -18 -6 -25Z","M-8 -26Q2 -28 8 -20Q7 -13 1 -7Q2 -19 -8 -26Z");s=un(s,"T('peau7',.14,.6)","T('peau7',.3,.5)")  # la joue creuse : une ombre qui suit la pommette, plus une tache
-    s=un(s,"[lp(m+16,kp[0]-2,S)+q(.9,.35),bas+3]]];","[lp(m+16,kp[0]-2,S)+q(.9,.35),bas+3]]];if(o.jb&&S>0){/* assis : le pan passe sur les cuisses, plie aux genoux et pend */const G=[[V(-17,2),[(hl[0]+kl[0])/2,Math.min(hl[1],kl[1])-13],[kl[0]-7,kl[1]-13],[kl[0]-5,kl[1]+30]],[V(12,3),[(hp[0]+kp[0])/2+2,Math.min(hp[1],kp[1])-9],[kp[0]-1,kp[1]-9],[kp[0]+5,kp[1]+33]]];for(const e of [0,1])for(let j=1;j<4;j++)L[e][j]=[lp(L[e][j][0],G[e][j][0],S),lp(L[e][j][1],G[e][j][1],S)]}")
+    s=un(s,"[lp(m+16,kp[0]-2,S)+q(.9,.35),bas+3]]];","[lp(m+16,kp[0]-2,S)+q(.9,.35),bas+3]]];if(o.jb&&S>0){/* assis : le pan passe sur les cuisses, plie aux genoux et pend */const G=[[V(-17,2),[(hl[0]+kl[0])/2,Math.min(hl[1],kl[1])-13],[kl[0]-7,kl[1]-13],[kl[0]-5,kl[1]+30]],[V(12,3),[(hp[0]+kp[0])/2+2,Math.min(hp[1],kp[1])-9],[kp[0]-1,kp[1]-9],[kp[0]+5,kp[1]+33]]];for(const e of [0,1])for(let j=1;j<4;j++)L[e][j]=[lp(L[e][j][0],G[e][j][0],S),lp(L[e][j][1],G[e][j][1],S)]}/* debout, le pan est une vraie étoffe : ses cuisses le poussent, il retombe en retard (manteau.js) */if(o.pan)for(const e of [0,1])for(let j=1;j<4;j++)L[e][j]=[lp(o.pan[e][j][0],L[e][j][0],S),lp(o.pan[e][j][1],L[e][j][1],S)];")
     s=un(s,"  /* bras lointain : derrière le buste */","  }/* bras lointain : derrière le buste */")
     s=un(s,"pose(c,Q.bl,fl[0],fl[1],PL_[2],1.180);","jambe(1,PL_,kl);")
     s=un(s,"pose(c,Q.bp,fp[0],fp[1],PP_[2],1.180);","jambe(0,PP_,kp);")
@@ -58,6 +66,8 @@ function os(c,A,Z,""")
     s=un(s,"pt=V(29,-74+hs)","pt=V(29+tw,-74+hs+rl)")
     a=s.index("if(!o.sansC){filB(c,dev,")
     s=s[:a]+"if(o.fil){/* elle monte de son poing, passe par-dessus l'épaulière et redescend dans son dos */const kf=Math.max(0,Math.min(1,(V(20,-40)[0]-Hp[0])/20)),e1=V(27-7*kf+tw,-82+hs+rl),e2=V(36+tw,-79+hs+rl),e3=V(43+tw,-62+hs+rl),D=[[Hp[0]+1,Hp[1]+4],[Hp[0]+2,Hp[1]-14],[e1[0]-13*kf,e1[1]+13],e1,e2,e3],P=[[Hp[0]+1,Hp[1]+6]];for(let i=0;i<D.length-1;i++){const g=k=>D[Math.max(0,Math.min(D.length-1,k))],a=g(i-1),b=g(i),q=g(i+1),z=g(i+2);for(let j=0;j<4;j++){const u=j/4,f=d=>.5*(2*b[d]+(q[d]-a[d])*u+(2*a[d]-5*b[d]+4*q[d]-z[d])*u*u+(3*b[d]-a[d]-3*q[d]+z[d])*u*u*u);P.push([f(0),f(1)])}}P.push(e3);c.save();c.scale(1/E1,1/E1);c.translate(-x,-y);o.fil(c,P.map(p=>[x+p[0]*E1,y+p[1]*E1]));c.restore()}else "+s[a:]
+    # l'emblème du tabard : pris entre les deux lisières, à sa hauteur dans l'étoffe
+    s=un(s,"const e=m2(bz(L[0],.7),bz(L[1],.7),.5);embleme(c,e[0],e[1],.95,.56)","K6.tisse(c,(a,b)=>{const v=.7+b*.95/74,u=.5+a*.95/31,A=bz(L[0],v),Z=bz(L[1],v);return[lp(A[0],Z[0],u),lp(A[1],Z[1],u),-.13*Math.cos(u*TAU*4)-.1*(1-Math.min(1,(Z[0]-A[0])/28))]},1.8)")
     return un(s,"Q.bp=botte(0);Q.bl=botte(1)}","Q.bp=botte(0);Q.bl=botte(1);Q.pdp=piedB(0);Q.pdl=piedB(1);Q.tbp=tibia(0);Q.tbl=tibia(1)}")
 def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 : ses pieds levés ; o.nu : ni épée ni lanterne, le poing
     s=un(s,"const P={...GE(g)},sa=lev_(g),","const P={...GE(g),...(o.P||{})},L1=o.P?P.l1||0:lev_(g),L2=o.P?P.l2||0:lev_(g)*.6,")
