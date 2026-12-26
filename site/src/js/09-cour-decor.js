@@ -3,7 +3,7 @@
    P(X, Z, h) : du sol de la cour (X en px à la hauteur des personnages, Z profondeur, h hauteur) à l'image.
    Fin du jour : la lune se lève derrière le mannequin, tout ce qui la regarde prend un bord pêche ; le vent va vers la gauche, pour tout le monde (cape, feuilles, fumée, bannière, nuages).
    Calques cuits, du fond vers nous : ciel, citadelle, cour, branche. Entre eux, le vivant : nuages, oiseaux, fumée, fanions, novices, mer de nuages, bannière, cloche, chat, corbeau, brume, feuilles. */
-const COUR_D=(()=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,mx,css,ramp,teinte,crete,lune,nuee,piton,decoupe,pose}=LB.vol;
+const COUR_D=(()=>{const {TAU,cl,ez,lp,rn,mk,lg,poly,B,css,ramp,teinte,crete,lune,nuee,piton,decoupe,pose}=LB.vol;
 const SOL=436,HZ=258,VX=480,D_=900,MG=160,L=[668,150,122],W=960+2*MG;
 const F=Z=>D_/(D_+Z),P=(X,Z,h)=>{const f=F(Z);return[VX+(X-VX)*f,HZ+(SOL-HZ-(h||0))*f]};
 /* tons, de l'ombre à la lumière */

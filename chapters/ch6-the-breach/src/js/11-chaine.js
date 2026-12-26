@@ -4,7 +4,7 @@
    CH6.tour(c,L,s,v)   un tour autour d'un membre ou d'un cou, L : Bézier de bord à bord ; les bouts fuient derrière
    CH6.bras(c,E,H,a)   la chaîne de Vharos : fer scellé au poignet, trois tours serrés, bout pris dans une patte rivée
    CH6.anneau(c,x,y,q,a,o) l'anneau du Lié ; o.k aplatissement, o.part 'ar' ou 'av' : la moitié qui passe derrière ou devant un cou */
-const CH6=(()=>{const {T,TAU,cl,lp,bz,rn}=K6,PI=Math.PI,R=(c,p,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.stroke(p)};
+const CH6=(()=>{const {T,TAU,cl,lp,bz}=K6,PI=Math.PI,R=(c,p,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.stroke(p)};
 /* maillon : p son tracé, s sa taille, a son angle dans le monde (la lumière vient d'en haut) */
 const fer=(c,p,w,v,a,al)=>{const ux=-Math.sin(a),uy=-Math.cos(a);c.lineCap='round';R(c,p,w*1.42,T('fer',.02,.62*al));R(c,p,w,T('fer',v*.74));c.save();c.translate(-ux*w*.24,-uy*w*.24);R(c,p,w*.5,T('fer',v*.24));c.restore();c.save();c.translate(-ux*w*.34,-uy*w*.34);R(c,p,w*.16,'rgba(150,104,214,.34)');c.restore();c.save();c.translate(ux*w*.2,uy*w*.2);R(c,p,w*.3,T('fer',v*1.22,.85));c.restore()};
 const F_={},face=s=>{const k=s.toFixed(1);if(F_[k])return F_[k];const l=s*.95,h=s*.5,p=new Path2D();p.moveTo(-l+h,-h);p.lineTo(l-h,-h);p.arc(l-h,0,h,-PI/2,PI/2);p.lineTo(-l+h,h);p.arc(-l+h,0,h,PI/2,PI*1.5);p.closePath();return F_[k]=p},champ=(s,A,Z)=>{const p=new Path2D();p.moveTo(s*A,0);p.lineTo(s*Z,0);return p};

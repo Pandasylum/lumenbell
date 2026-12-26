@@ -1,5 +1,5 @@
 /* ===== outro, plan des villages (planche docs/planches/c1-spectacle.html, validée le 24 décembre) : les dernières braises du Colosse tombent du Clocher avec la neige et s'éteignent sur les toits. Appelé par 88-cine-outro.js ===== */
-const BRAISES=(()=>{const {ez,cl,lerp,sin,cos,TAU}=DEF,rn=k3rnd,D=6.5;   /* D : durée du plan (s) */
+const BRAISES=(()=>{const {ez,cl,lerp,sin,TAU}=DEF,rn=k3rnd,D=6.5;   /* D : durée du plan (s) */
 /* la caméra part du Clocher et descend avec les braises jusqu'aux toits */
 const cam=p=>{const u=ez(cl((p-.03)/.8));return[lerp(1.2,1.42,u)+.03*p,lerp(560,470,u),lerp(226,346,u)]};
 /* une braise : chaude, puis rouge, puis cendre ; r rayon, k refroidissement 0 à 1, v sens de la chute */

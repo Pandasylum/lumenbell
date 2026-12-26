@@ -1,7 +1,7 @@
 /* Décors du C5 : boîte à outils commune. Une source froide par lieu (jour gris ou lanterne d'argent), une source chaude (la lanterne du Veilleur).
    Un point de fuite par scène ; toute masse a son dessus, sa face et son flanc ; la cendre est mate, seul le Lumen brille.
    Le fixe est cuit une fois ; en direct : lumière, cendre, chaînes, corde, brume. */
-const D5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece}=K5,W=960,GY=452,AI=170;let H=540;K4.R.pc5=K5.R.pierre;
+const D5=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot}=K5,W=960,GY=452,AI=170;let H=540;K4.R.pc5=K5.R.pierre;
 /* haut(h,f) : f peint un décor haut de h (540 en jeu ; 600 au menu, où le décor remonte et montre plus de sol) */const haut=(h,f)=>{const a=H;H=h;try{return f()}finally{H=a}};
 const cuire=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:k||LB.finDecor||Math.min(LB.dpr,1.5)});L._p=1;L._h=H;return L},poser=(c,L)=>c.drawImage(L,-AI,0,W+2*AI,L._h||H);
 /* point p ramené vers le point de fuite V */const rec=(V,p,k)=>[V[0]+(p[0]-V[0])*k,V[1]+(p[1]-V[1])*k];

@@ -153,7 +153,7 @@ const decorG=c=>pose(c,Z.sol);
 const sol=()=>cale(420,130,210,90,c=>{const {rn,eclat}=K6,r=rn(83);c.scale(1.12,1.12);for(let i=0;i<20;i++){const X=(r()-.5)*330,z=4+r()*r()*17,Y=2+r()*22;if(Math.abs(X)<74&&Y<8)continue;eclat(c,[[X-z,Y],[X-z*.5,Y-z*.7],[X+z*.3,Y-z*.9],[X+z,Y-z*.1],[X+z*.2,Y+z*.2]],[X,Y-z*.3],.3,{ar:1.1})}for(const [X,Y,a,l,cu] of [[96,8,-.1,70,.9],[-92,14,3.3,60,-1.1],[60,16,.3,54,-1.4],[-60,20,2.9,44,1.2]])ruban(c,chaineT(X,Y,a,l,{amp:0,curl:cu,n:12}),4.5,{v:.24,mou:0,r:'corne'})},2.4);
 const use=(F,f)=>{const v=TR;TR=F;try{f()}finally{TR=v}};
 return{piste,debout,genoux,use,init(){Z.genou=genouUn();Z.sol=sol()}}})();
-const {T,cl,ez,lp,rn,lg,poly,brise,ligne,lueur,tent,eclat,chaine,lanterne,main}=K6,
+const {T,cl,ez,lp,rn,lg,poly,brise,ligne,lueur,tent,eclat,chaine,lanterne}=K6,
  {GY,AI,met,plein}=D6;
 const S=(p,a,b)=>ez((p-a)/(b-a)),
  cam=(c,z,x,y)=>{c.translate(480,270);c.scale(z,z);c.translate(-x,-y)},

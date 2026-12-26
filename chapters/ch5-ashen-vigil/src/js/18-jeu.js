@@ -1,6 +1,6 @@
 /* ================= Le jeu de la planche : horloge, gestes du Veilleur, pistes de pose, ouvertures =================
    Un plan = { K : clés de pose de L'Argenté, beats : gestes du joueur à leur instant d'impact, ouv : ouverture, sol / dos / mil / dev : dessins de fond en avant }. Tout est fonction du temps. */
-const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne,piece}=K5,{ez,H2,jour}=CD,PI=Math.PI,HX=185,HY=452,GX=505,GA=456,GARDE=[269,376];
+const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne}=K5,{ez,H2,jour}=CD,PI=Math.PI,HX=185,HY=452,GX=505,GA=456,GARDE=[269,376];
 const S01=(t,a,d)=>cl((t-a)/d),cloche=(t,a,m,b)=>t<a||t>b?0:t<m?ez((t-a)/(m-a)):1-ez((t-m)/(b-m));
 /* piste : clés [t, {champs}, allure] ; un champ absent garde sa valeur. allure : 'in' part doucement et frappe, 'out' part vite et se pose */
 function piste(K,base){K=K.filter(k=>present(k[0]));const F=[];let P=Object.assign({},base||{});for(const [t,o,e] of K){const Q=P;P=Object.assign({},P,o);/* un angle prend toujours le chemin le plus court, sauf champ nommé dans brut */for(const n of ['ba','la','st'])if(o&&typeof o[n]==='number'&&typeof Q[n]==='number'&&o.brut!==n)P[n]=Q[n]+Math.atan2(Math.sin(o[n]-Q[n]),Math.cos(o[n]-Q[n]));F.push([t,P,e])}/* sans allure nommée, la pose traverse la clé sans s'arrêter (Hermite monotone) : le geste coule, et ne dépasse jamais une clé */

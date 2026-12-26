@@ -2,7 +2,7 @@
    Un chevalier de l'ordre devenu géant : armure sombre et brûlée, la même que celle du Veilleur (capuche, heaume en T, épaulières, tabard), cendre claire sur les arêtes,
    poitrine éventrée où pend sa lanterne vide, collier de fer, barre sur l'épaule, cape de cendre qui part en lambeaux.
    Repère : origine entre les pieds, il regarde à gauche. k = 0 le Désenchaîné, 1 = Cendre-Argent (même corps, plaques soulevées par le Lumen). */
-const DZ=(()=>{const {T,piece,croute,etoffe,galon,nappe,depot,lanterne,chaine,volume,bz,lp,cl,rn,lg,poly,B,lisse,ligne,brise,TAU}=K5,kM=m=>Math.min(LB.dpr,m||2),P2=d=>new Path2D(d),PI=Math.PI;
+const DZ=(()=>{const {T,piece,etoffe,galon,nappe,depot,lanterne,chaine,volume,bz,lp,cl,rn,lg,poly,B,ligne,brise,TAU}=K5,kM=m=>Math.min(LB.dpr,m||2),P2=d=>new Path2D(d),PI=Math.PI;
 const seg=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1]),u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
   return{d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`,at,bb:[Math.min(A[0],Z[0])-wm,Math.min(A[1],Z[1])-wm,Math.abs(A[0]-Z[0])+2*wm,Math.abs(A[1]-Z[1])+2*wm]}};
 /* DK : acier plus sombre quand le Lumen l'éclaire de l'intérieur ; gardé dans la recette de chaque calque */

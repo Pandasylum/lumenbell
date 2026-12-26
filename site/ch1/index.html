@@ -1977,7 +1977,7 @@ LB.contre=(()=>{
   LB.impact.draw=(c,d,p,k,seed)=>coup(c,d,p,k,seed||0,.12,null,typeof LB.impact.T.mat==='function'?LB.impact.T.mat():LB.impact.T.mat);
   return{novice,garde,arret,cristal,rayon,coup,dome,brise,jet,poudre,corpsGarde,corpsTir,corpsFoudre,corpsDome,note,finit,orage,tient,corps,veilleur,relache(){relache=now()},reset(){BL=D=H=F_=null;AR.length=0}}})();
 LB.esprit=(()=>{const ESP={};
-const {TAU,W,H,cl,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
+const {TAU,W,H,sm,eo,w,lp,HZ}=LB.grands,PI=Math.PI,OR=['#8e4714','#d98a26','#ffc850','#ffe9a8','#fffbe6'];ESP.OR=OR;
 let T1=null,T2=null,TP=null;LB.mem.set('esprit',{uses:[],free(){LB.mem.zero(T1);LB.mem.zero(T2);T1=T2=null}});LB.mem.onLost(()=>{T1=T2=TP=TG=TH=null});let TG=null,TH=null;const D=()=>LB.dpr||4/3;
 const pente=(K,i,k)=>{const n=K.length,s=j=>j<0||j>=n-1?0:(K[j+1][k]-K[j][k])/(K[j+1][0]-K[j][0]),a=s(i-1),b=s(i);if(i<=0||i>=n-1)return[0,0];if(K[i][8])return[2.5*a,.3*a];if(K[i+1]&&K[i+1][8])return[a*b>0?.5*Math.min(Math.abs(a),Math.abs(b))*Math.sign(a):0,0];const m=a*b>0?2*a*b/(a+b):0;return[m,m]};
 ESP.geste=(E,u)=>{if(E.geste)return E.geste(u);const P=E.cles;let i=0;while(i<P.length-2&&u>=P[i+1][0])i++;const A=P[i],B=P[i+1],T=B[0]-A[0],q=w(u,A[0],B[0]),T_=E.tg||(E.tg=P.map((_,n)=>[0,1,2,3,4,5,6,7].map(k=>k?pente(P,n,k):0))),q2=q*q,q3=q2*q,f=k=>(2*q3-3*q2+1)*A[k]+(q3-2*q2+q)*T*T_[i][k][1]+(3*q2-2*q3)*B[k]+(q3-q2)*T*T_[i+1][k][0];return{hx:f(1),hy:f(2),sa:f(3),le:f(4),ca:f(5),ve:f(6),x:f(7)}};
@@ -5700,7 +5700,7 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
  function heurt(c,D,x,u,k,seed,sens){if(u<0||u>2)return;rouleau(c,D,x,u,k,seed,sens);if(k>1.5)rouleau(c,D,x,u-.09,k*1.25,seed+5,sens,1.5);FXN.eclats(c,x,D-3,u,Math.round(9*k),PIER,190+70*k,seed,D+6)}
  const noir=(c,v)=>{if(v>0){c.fillStyle='rgba(4,3,12,'+Math.min(1,v)+')';c.fillRect(-130,0,1220,540)}};
  return{X,ez,cl,lerp,choc,TAU,sin,cos,EB,PIER,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,rouleau,heurt,noir}})();
-const SCN=(()=>{const {choc,sin,cos,lerp}=DEF,CAL={};
+const SCN=(()=>{const {choc,sin,cos}=DEF,CAL={};
  LB.mem.set('c1-scene',{uses:[],free:()=>{for(const n in CAL){LB.mem.zero(CAL[n]);delete CAL[n]}}});
  function calque(n,c,repere=true){LB.mem.use('c1-scene');const o=CAL[n]||(CAL[n]=document.createElement('canvas')),w=LB.ailes.rw(c.canvas),h=c.canvas.height;if(o.width!==w||o.height!==h){o.width=w;o.height=h}
   const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w,h);if(repere)vers(x,c);return x}
@@ -6743,7 +6743,7 @@ const FP_SON=[
   [FP.lache,()=>{snd('chute-bloc',.7);say(_(`The Colossus dives through the breach into the Foundry. The Watcher leaps after him.`,`Le Colosse plonge par la brèche dans la Fonderie. Le Veilleur saute à sa poursuite.`))}],
   [FP.saut,()=>whoosh(.5,.08,true)],
   [FP.fond,()=>snd('feu-jet',.9,{rate:.75})]];
-const PLONGE=(()=>{const {ez,cl,lerp,sin}=DEF,T=FP,D=DECK,V1=312,V2=404,N0=-10,F0=13;   
+const PLONGE=(()=>{const {ez,cl,sin}=DEF,T=FP,D=DECK,V1=312,V2=404,N0=-10,F0=13;   
 const ST=T.saut,CHUTE=.52,VX=236,V0=452,GR=V0/CHUTE;
 const XB=piste([[T.court,{x:V1}],[T.court+.09,{x:V1-7}],[T.court+.2,{x:V1+22}],[ST-.06,{x:V2-19}],[ST,{x:V2}]]);
 const corpsX=t=>t<ST?XB(t).x:V2+VX*(t-ST),corpsY=t=>{const u=Math.max(0,t-ST);return D-V0*u+GR*u*u};
@@ -6768,7 +6768,7 @@ const dessine=(c,t)=>{const x=corpsX(t),y=corpsY(t),o=CO(t),air=t>=ST,p=air?AIR(
  return[r.lx,r.ly]};
 return{V1,dessine,place:t=>[corpsX(t),corpsY(t)]}})();
 const MARQUES_T={pont:.98,fond:.45};   
-const MARQUES=(()=>{const {ez,cl,lerp,sin,cos,TAU,heurt}=DEF,rn=s=>k3rnd(s),HZ=LB.grands.HZ,P=BRD.outils,{poly,FY,NY}=P,CX=BX-24,TC=.62;   
+const MARQUES=(()=>{const {ez,cl,lerp,sin,TAU,heurt}=DEF,rn=s=>k3rnd(s),HZ=LB.grands.HZ,P=BRD.outils,{poly,FY,NY}=P,CX=BX-24,TC=.62;   
 const etat=S=>S&&S.marque?S.marque.n-(S.time<S.marque.t0?1:0):0;
 function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.vus.includes(palier)||m.n>1)return;m.vus.push(palier);m.n++;m.t0=S.time+d;if(S===G){cuit(m.n);braises(m.n)}}
 const CUIT={};let braise=null;const neuf=()=>{for(const n in CUIT){LB.mem.zero(CUIT[n]);delete CUIT[n]}if(braise){LB.mem.zero(braise.o);LB.mem.zero(braise.f);braise=null}};LB.mem.set('c1-marques',{uses:['p1'],free:neuf});
@@ -10798,7 +10798,7 @@ const CINE=(()=>{
   return LB.cine.create({key:'intro',onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
     if(st&&st.lien&&i===SC.length-1&&lt>SUITE_T.lien[2]-SUITE_T.copie)SUITE.prend(x=>DA.plans[i](x,p,t,lt))}},s))});
 })();
-const BRAISES=(()=>{const {ez,cl,lerp,sin,cos,TAU}=DEF,rn=k3rnd,D=6.5;   
+const BRAISES=(()=>{const {ez,cl,lerp,sin,TAU}=DEF,rn=k3rnd,D=6.5;   
 const cam=p=>{const u=ez(cl((p-.03)/.8));return[lerp(1.2,1.42,u)+.03*p,lerp(560,470,u),lerp(226,346,u)]};
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,u)=>{const p=hx(a),q=hx(b);return'rgb('+p.map((v,i)=>Math.round(lerp(v,q[i],u)))+')'};
 const TON=['#fff1c4','#ffc566','#ff8a32','#d4501f','#8a2f2a','#574a68'],ton=k=>{const i=Math.min(4.999,cl(k)*5),j=i|0;return mix(TON[j],TON[j+1],i-j)};

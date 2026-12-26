@@ -1,7 +1,7 @@
 /* ---------- FI5 : les cinq plans de l'intro (planche validée docs/planches/c5-intro-outro.html), repris trait pour trait ----------
    Un plan = f(c, t) : t secondes dans le plan. Textes et durées : FILM (80). Lieu : NEIGE et X5 (81). Fondu au noir et légende : LB.cine.
    pieces : ce que chaque plan garde en mémoire (CINE5.garde). */
-const FI5=(()=>{const {cl,lp,lisse}=K5,D=D5,{cad,cadrer,pas:S,tremble,heurt}=CINE5,poly=K5.poly;
+const FI5=(()=>{const {cl,lp}=K5,D=D5,{cad,cadrer,pas:S,tremble,heurt}=CINE5,poly=K5.poly;
 /* cadrages : [instant, agrandissement, x visé, y visé] ; i4 vise un peu plus bas que la planche, pour que la légende du téléphone ne touche pas les pieds du Veilleur */
 const CAM={i1:cad([0,1.12,520,268],[6.6,1.5,548,226]),
   i2:cad([0,1.42,430,260],[2.9,1.62,240,350],[4.6,1.55,262,356],[7.7,1.2,460,300]),

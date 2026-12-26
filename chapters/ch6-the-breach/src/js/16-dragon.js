@@ -2,7 +2,7 @@
    (Kevin, 25 déc., 11 h 11 : « pareil pour le dragon, une vraie consistance »)
    Même obsidienne, mêmes éclats que src-c6-persos/nocthrys.js. Ce qui change : le poitrail est profond, la taille se creuse, la croupe est haute ; l'omoplate glisse sous la cuirasse ;
    quatre vraies pattes, celles de derrière pliées comme un ressort (cuisse, jambe, canon, pied). Lumière d'en haut à gauche, reflet violet de la brèche sous le ventre. */
-const DN=(()=>{const {cale,poly,eclat,coude,lp,cl,T,rn}=K6,Q={},pose=K6.pose,PI=Math.PI;
+const DN=(()=>{const {cale,poly,eclat,coude,lp,cl,T}=K6,Q={},pose=K6.pose,PI=Math.PI;
 /* clarté d'un volume rond : u de 0 (dos) à 1 (ventre) */
 const rond=u=>.56-.46*Math.pow(cl(u),.8)+.17*Math.pow(cl((u-.74)/.26),1.6);
 const suitL=(L,x)=>{for(let i=1;i<L.length;i++)if(x<=L[i][0])return lp(L[i-1][1],L[i][1],cl((x-L[i-1][0])/(L[i][0]-L[i-1][0])));return L[L.length-1][1]};

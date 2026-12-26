@@ -1,7 +1,7 @@
 /* Vharos, du Doyen au Roi Spectral. Il regarde à gauche, origine au sol entre les pieds. Même visage à tous les stades.
    Règle de Kevin (22 déc.) : rien n'entre en lui. Il cède à l'Umbryn, la transformation est voulue : elle part du cœur et monte, et c'est lui qui ouvre son armure.
    doyen : P1. roi(ouv) : P2, ouv 0 armure close, 1 armure ouverte (tout ce qui est entre les deux se joue aussi, pour la scène). */
-const VH=(()=>{const {fis,T,P,piece,cale,pose,bz,etoffe,galon,fen,lueur,tent,oeil,cligne,tic,chaine,lanterne,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,ruban,chaineT}=K6;
+const VH=(()=>{const {T,P,piece,cale,pose,bz,etoffe,galon,fen,lueur,tent,oeil,cligne,tic,chaine,lanterne,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,ligne,brise,ruban,chaineT}=K6;
 const Q={};
 /* ---------- tête ---------- base du cou à l'origine, haut du crâne à -64 */
 const VIS='M-20 -39Q-22 -52 -11 -60Q4 -68 17 -58Q26 -48 22 -32Q19 -18 9 -8Q-1 -1 -11 -4Q-18 -7 -17.500 -13Q-20 -15.5 -17 -19Q-19 -18.5 -24 -18Q-27.5 -21 -24.5 -28Q-21 -33 -20 -39Z';

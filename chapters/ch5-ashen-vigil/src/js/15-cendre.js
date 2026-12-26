@@ -1,7 +1,7 @@
 /* ================= Matière des sorts de la phase I : la cendre et le fer =================
    La cendre est mate : gris à ombres chaudes, trois tons, volume peint (jour en haut à gauche). Aucune traînée de couleur, aucun contour : un sort se lit à ce qu'il soulève.
    Tout est fonction du temps : on peut s'arrêter et revenir. */
-const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne,chaine}=K5,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
+const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne}=K5,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
 /* ton de la cendre selon l'endroit : plein jour sous la brèche, pénombre ailleurs, un peu de chaud près du Veilleur */
 const jour=x=>.5+.16*ez((x-470)/140)*(1-ez((x-960)/90));
 /* nuage peint : B = amas [x, y, r, n, sens] ; n = numéro stable de la mèche (sa forme en dépend : le donner dès que la liste est triée ou filtrée, sinon elle change de forme en route), sens = -1 ou 1, le côté où elle roule. Chaque amas est une mèche qui roule vers le dehors et traîne vers la source, jamais une boule ;

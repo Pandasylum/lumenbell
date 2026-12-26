@@ -1,5 +1,5 @@
 /* ---------- le ponton garde la marque de ses chutes. NV.pont : 1 = le bout arraché (dernier contre, avant la lune), 2 = brisé en deux (sa mort) ; NV.pe : secondes depuis la cassure ---------- */
-const PONT=(()=>{const {ez,cl,lp,H:h2}=LUX,RI=V4.RI,cote=[358,...RI.slice(1).map(sy)],q01=(t,a,b)=>ez((t-a)/(b-a));
+const PONT=(()=>{const {ez,lp,H:h2}=LUX,RI=V4.RI,cote=[358,...RI.slice(1).map(sy)],q01=(t,a,b)=>ez((t-a)/(b-a));
 /* une cassure suit les joints des dalles : de rang en rang, elle prend le joint décalé d'une demi-dalle, puis les briques du mur jusqu'en bas */
 const joint=(i,x)=>{const ym=(cote[i]+cote[i+1])/2,off=(i%2)*40;let b=0,d=1e9;for(let u=-900+off;u<1500;u+=80){const e=Math.abs(fx(u,ym)-x);if(e<d){d=e;b=u}}return b};
 const casse=(X,mur)=>{const L=[],u0=joint(3,X[0]);[0,1,2,3].forEach(i=>{const u=u0-(i%2?0:X[1]),a=cote[i],b=Math.min(456,cote[i+1]);L.push([fx(u,a),a],[lp(fx(u,a),fx(u,b),.5)+(i%2?3:-3),(a+b)/2],[fx(u,b),b])});const p=L[L.length-1];let y=456;for(const [dx,h] of mur){L.push([p[0]+dx,y]);y+=h;L.push([p[0]+dx,y])}return L};

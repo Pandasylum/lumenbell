@@ -5,7 +5,7 @@
    Une vraie charpente, en perspective : V est le point de fuite de la chambre ; tout point du plafond est (x au mur du fond, hauteur au mur du fond, k son avancée vers nous).
    Planches à 64, dessous des poutres et cercle de fer à 82, verrière au-dessus. La lumière vient de la verrière : les joues tournées vers elle sont claires, les autres sombres. */
 K5.R.char5=['#0f0f14','#25222a','#453f44','#6d6460','#9e9389','#d3cabd'];
-const TOIT=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,brise,piece,depot,nappe}=K5,ez=u=>{u=cl(u);return u*u*(3-2*u)},V=[470,312],H0=64,H1=82,KC=1.226,DK=.183,R0=139,
+const TOIT=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,brise,piece,nappe}=K5,ez=u=>{u=cl(u);return u*u*(3-2*u)},V=[470,312],H0=64,H1=82,KC=1.226,DK=.183,R0=139,
   P=(x,h,k)=>[V[0]+(x-V[0])*k,V[1]+(h-V[1])*k],/* point de la verrière : angle (positif vers nous), rayon, hauteur */Q=(a,r,h)=>P(470+r*Math.cos(a),h,KC+DK*r/R0*Math.sin(a)),
   jour=(x,k)=>Math.exp(-Math.max(0,Math.hypot((x-470)/R0,(k-KC)/DK)-1)*.62),r2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 /* face peinte : dégradé le long de la pièce, touches dans la forme, veines */
@@ -68,7 +68,7 @@ const cuit=n=>CHAMBRE5.use()||CV[n]||(CV[n]=LB.cacheLayer(400,110,x=>{x.translat
 return{n:null,d:-1,sourd,CASSE:.17,PAN:pan,P,Q,R0,H1,fond,cuit,cercle:c=>c.drawImage(CHAMBRE5.use()||CE||(CE=LB.cacheLayer(440,130,x=>{x.translate(-250,30);cercle(x)},{k:2})),250,-30,440,130),roue,
   haut(c,t,k,ab,R){/* sans planche de sort pour dire où elle en est, elle suit la chambre : entière, ou crevée avec elle */const d=this.d,n=this.n==null?ab?3:0:this.n,z=ab&&n>=3;c.drawImage(cuit(n),270,-20,400,110);const e=d>=this.CASSE&&d<this.CASSE+1.2?d-this.CASSE:-1,dy=e<0?0:-7*Math.exp(-e*4)*Math.cos(e*30);roue(c,t,z,R,dy);this.cercle(c);/* le jour passe derrière le fer : la verrière brisée repeint la roue et le cercle par-dessus son faisceau */this.fer=x=>{roue(x,t,z,R,dy);this.cercle(x)}}}})();
 K5.R.bois5=['#100e10','#211d1e','#393233','#574d4b','#7f736e','#b0a49b'];
-const S3=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece,etoffe,nappe,chaine}=K5,D=D5,{W,H,GY,AI}=D,V=[470,312];/* contours des pierres parties du mur : le jour de la verrière n'éclaire pas le fond des trous */const TROUS=[];
+const S3=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,brise,depot,piece,etoffe,nappe,chaine}=K5,D=D5,{W,H,GY,AI}=D,V=[470,312];/* contours des pierres parties du mur : le jour de la verrière n'éclaire pas le fond des trous */const TROUS=[];
 const BX=[[560,54],[700,66],[840,54]],baie=i=>D.ogive(BX[i][0],BX[i][1]-(i===1?4:0),i===1?152:176,338,i===1?62:52);
 function ciel(c){c.fillStyle=lg(c,0,90,0,340,[[0,'#a3acb1'],[.5,'#dcdfdc'],[1,'#fbfbf4']]);c.fillRect(-AI,60,1300,300);B(c,null,[480,90,440,170],60,'rgba(240,242,242,.34)',3,-.08,120,13);B(c,null,[480,90,440,170],40,'rgba(108,114,124,.3)',5,-.08,130,12);
   /* crêtes sous la neige grise */for(const [y,v,s] of [[262,.72,4],[288,.6,9],[312,.46,15]]){const r=rn(s),L=[[470,350]];for(let x=470;x<940;x+=22)L.push([x,y+Math.sin(x*.021+s)*13-r()*15]);L.push([940,350]);poly(c,L,T('pierre',v));brise(c,L.slice(1,-1),T('cendre',1,.85),1.8)}

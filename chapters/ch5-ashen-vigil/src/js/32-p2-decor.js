@@ -1,7 +1,7 @@
 /* Phase II, l'escalier. Le puits de la tour, vu d'un palier au bord du vide : une verrière crevée ouvre sur le jour gris, l'escalier passe devant à contre-jour et s'enroule vers le sommet.
    Le décor s'abîme pour de bon, état { f : 0 intact, 1 trois marches arrachées, 2 la volée écroulée ; p : 0 intact, 1 balustrade arrachée, 2 et une dalle du palier } ; les morceaux que prend le géant sont découpés dans ces mêmes calques (morceau).
    Indices : marches creusées au milieu, mur éraflé très haut, corde de cloche coupée et nouée hors de portée. */
-const SALLE5=ens5('c5-salle',['p2']),S2=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece,nappe}=K5,D=D5,{W,H,GY,AI}=D,V=[470,300];let DQ=null;
+const SALLE5=ens5('c5-salle',['p2']),S2=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,nappe}=K5,D=D5,{W,H,GY,AI}=D,V=[470,300];let DQ=null;
 /* marches encore là, selon l'état du mur */const LA=[()=>1,i=>i<8||i>10,i=>i<3||i>14];
 /* mur rond : th angle (0 au fond), h hauteur (négatif vers le haut), k rayon (1 mur, moins : vers le vide) */
 const pt=(th,h,k)=>{k=k||1;const Z=.92+1.3*Math.cos(th)*k;return[V[0]+980*Math.sin(th)*k/Z,V[1]+h/Z]};

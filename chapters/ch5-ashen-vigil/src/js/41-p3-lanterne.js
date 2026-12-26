@@ -3,7 +3,7 @@
    Même silhouette que la lanterne de l'ordre (K5.lanterne) : six pans, toit évasé, faîte, anneau. Ici en vraie pièce : fer martelé, laiton usé,
    ogives, volutes, verre fendu, cendre sur le toit. Une seule lanterne : argent quand il la porte, or quand elle avale la lumière du Veilleur.
    Repère : centre du verre en 0,0, unités de K5.lanterne. Calques peints une fois, posés tels quels ; seuls la flamme, le verre et la lueur vivent. */
-const LF=(()=>{const {T,cl,ez,lp,TAU}=K5,B=LB.da.brush,P2=d=>new Path2D(d);
+const LF=(()=>{const {T,cl,lp,TAU}=K5,B=LB.da.brush,P2=d=>new Path2D(d);
 const cal=f=>{const L=LB.cacheLayer(48,68,c=>{c.translate(24,38);f(c)},{k:6});return L},pose=(c,L,a)=>{if(a<=.01)return;c.save();c.globalAlpha*=a;c.drawImage(L,-24,-38,48,68);c.restore()};
 const tr=(c,d,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke(typeof d==='string'?P2(d):d)},rem=(c,d,col)=>{c.fillStyle=col;c.fill(P2(d))};
 const VERRE='M-10.6 -9.4Q0 -6.4 10.6 -9.4L8.8 12Q0 14.4 -8.8 12Z',PANS=['M-10.6 -9.4L-4.9 -7.800L-4.2 13.200L-8.8 12Z','M-4.9 -7.8Q0 -7 4.9 -7.8L4.2 13.2Q0 13.8 -4.2 13.200Z','M4.9 -7.800L10.6 -9.4L8.8 12L4.2 13.2Z'],

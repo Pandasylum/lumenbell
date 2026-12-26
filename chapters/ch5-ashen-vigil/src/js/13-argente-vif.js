@@ -3,7 +3,7 @@
    Aucun redessin : mêmes pièces, mêmes tons. Les membres sont cuits sous huit orientations, pour que la lumière vienne toujours d'en haut à gauche.
    Pose P : x, y pieds ; rot buste penché (vers la gauche si positif) ; dy accroupi ; ec écart des pieds ; la, lr bras de la lanterne (angle, allonge) ; ba, br bras du bâton ; st angle du bâton ; g distance du talon à la main ;
    tx tête ; deux 0 à 1 (la main de la lanterne vient sur le bâton) ; kb raccourci du bras du bâton ; vent cape ; lant lumière 0 à 1 ; pose2 lanterne posée [x, y] ; bl blessures 0, 1, 2. */
-const AV=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,piece,etoffe,galon,lanterne}=K5,{cale,pose,seg}=DZ,PI=Math.PI,S1=[-20,-134],S2=[28,-134],HY=-88,K=1.12,L1=[36,48],L2=[34,37],LJ=[34,34.700];
+const AV=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,ligne,brise,piece,etoffe,galon,lanterne}=K5,{cale,pose,seg}=DZ,PI=Math.PI,S1=[-20,-134],S2=[28,-134],HY=-88,K=1.12,L1=[36,48],L2=[34,37],LJ=[34,34.700];
 let ET=null,M={};const Q={};ARGENTE5.oubli(()=>{M={}});
 /* membres cuits : origine à l'articulation, axe x vers le bout */
 const FAB={

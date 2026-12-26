@@ -1,7 +1,7 @@
 /* ================= C6 · décors vivants =================
    Une grande source par lieu, derrière le boss : la lumière sous la porte (I), la lune basse (II), la brèche (III). La lanterne du Veilleur reste la seule lumière chaude.
    Fixe cuit une fois ; en direct : nuages, bannières, pierres, lueurs, poussière. ind : indices de décor, montrés sauf si 0 (docs/decisions/2026-12-22-lore-c6.md § 5) */
-const D6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,tent,eclat,chaine,galon,fen,tic,cale,pose,main}=K6,W=960,GY=452,AI=216,F={};
+const D6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,tent,eclat,chaine,galon,fen,cale,pose,main}=K6,W=960,GY=452,AI=216,F={};
 /* hauteur peinte : 540 ; le menu remonte le décor et demande un sol plus long (haut(600), le temps de cuire ses calques) */
 let H=540,KM=9;const haut=h=>{if(h)H=h;return H},finesse=k=>{KM=k||9};   /* finesse : plafond des calques cuits ensuite (plans larges des films, sur téléphone) */
 const plein=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,KM,k||1.500)});L._h=H;return L},met=(c,L,dx,dy)=>L._r?c.drawImage(L,L._r[0]+(dx||0),L._r[1]+(dy||0),L._r[2],L._r[3]):c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,L._h||H);

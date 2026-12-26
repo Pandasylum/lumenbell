@@ -1,7 +1,7 @@
 /* ================= C6 · bâti =================
    Ce que les trois lieux et les cinématiques partagent : la tour de la porte, le rempart en fuite, statues de l'ordre, réverbères, balustrade, galerie.
    Un seul lieu dans tout le chapitre : la porte est au pied de la tour, le rempart part de ses deux côtés. */
-const B6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,eclat,galon,lanterne}=K6;
+const B6=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,lueur,eclat,lanterne}=K6;
 const chem=L=>{const p=new Path2D();L.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));p.closePath();return p};
 const mur=(c,p,b,hh,sw,vf,s,o)=>{K4.R.pc6=K6.R.pierre;K4.R.tu6=['#130b20','#2b1a45','#4b3170','#7253a0','#9f83c8','#cdbbe6','#f1eafa'];K4.rangs(c,p,b,hh,sw,vf,s,{r:'pc6',j:Math.min(1.400,.35+hh*.075),bruit:.09,touche:.1,joint:.03,...o})};
 const bb=L=>{const x=L.map(q=>q[0]),y=L.map(q=>q[1]),a=Math.min(...x),b=Math.min(...y);return[a,b,Math.max(...x)-a,Math.max(...y)-b]};

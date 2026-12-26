@@ -41,7 +41,7 @@ function sol(c,P,t,o){o=o||{};const z=.85,b=Math.sin(t*1.05)*2.5,bt=Math.sin(t*1
 return{REP,RS:RS_,X0,geo,draw,sol}})();
 /* ---- MR : le Monstre ---- x ; alt ; ro penché du buste ; de : bassin abaissé ; hx, hy main lointaine, nx, ny main proche (par rapport à x et au sol) ; p1, l1, p2, l2 pieds (écart, levée) ;
    w ailes levées ; f repli des ailes devant lui (0 à 1) ; ra tête ; cri ; f1, f2 doigts ; hum œil humain ; oe œil de la poitrine ; ve doigts dressés */
-const MR=(()=>{const {coude,galon}=K6;const X0=640,s=.9,{ouverte,fuit}=BL,REP={x:X0,alt:0,ro:0,de:0,hx:-171,hy:-124,nx:115,ny:-95,p1:0,l1:0,p2:0,l2:0,w:0,f:0,ra:0,cri:0,f1:.45,f2:.5,hum:0,oe:0,a1:0,a2:0,vol:0,td:0};
+const MR=(()=>{const {galon}=K6;const X0=640,s=.9,{ouverte,fuit}=BL,REP={x:X0,alt:0,ro:0,de:0,hx:-171,hy:-124,nx:115,ny:-95,p1:0,l1:0,p2:0,l2:0,w:0,f:0,ra:0,cri:0,f1:.45,f2:.5,hum:0,oe:0,a1:0,a2:0,vol:0,td:0};
 /* un corps qui pèse : membres épais, appuis larges, buste qui tourne avec le coup (tw), tassement à l'arrêt (im) */const os=(c,L,A,Z,l,w)=>pose(c,L,A[0],A[1],Math.atan2(Z[1]-A[1],Z[0]-A[0]),Math.hypot(Z[0]-A[0],Z[1]-A[1])/l,w||1.12);
 const geo=(P,t)=>{const hy=P.de,ca=Math.cos(P.ro),sa=Math.sin(P.ro),Y=GY-P.alt,b=Math.sin(t*1.15)*3.6,B=(x,y)=>[P.x+s*(x*ca-(y+150)*sa),Y+s*(-150+hy+x*sa+(y+150)*ca)],I=(x,y)=>{const a=(x-P.x)/s,d=(y-Y)/s+150-hy;return[a*ca+d*sa,-a*sa+d*ca-150]};return{b,B,I,Y,coeur:B(2,-238+b),tete:B(-20,-330+b),oeilH:B(-33,-336+b)}};
 /* le coude : l'os affleure sous une plaque d'obsidienne, tenue par les deux muscles ; il cache la jonction et dit où le bras plie */

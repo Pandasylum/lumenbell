@@ -3,7 +3,7 @@
    Un geste réussi laisse une lueur derrière le novice. Trois lueurs : elles se rejoignent, montent, prennent presque une forme, puis se défont en une petite boule qui va toucher le mannequin.
    Un raté : les lueurs tombent, trois autres gestes. Ce n'est jamais un esprit : ni visage, ni bras, ni lanterne.
    TF : temps du final (s). */
-const COMBO=(()=>{const {TAU,cl,ez,lp,rn}=LB.vol,FX=LB.fx,SOL=436,HX=300,MX=664;
+const COMBO=(()=>{const {TAU,cl,ez,lp}=LB.vol,FX=LB.fx,SOL=436,HX=300,MX=664;
 const TF={monte:.55,forme:1.95,tient:2.45,fond:3.05,part:3.3,touche:4.2,len:6.4};
 /* fin d'un geste, comptée depuis ce qui le termine (réussi ou coup reçu) */
 const APRES={block:1.15,dodge:2,parfait:1.2,feinte:1.15,dessus:1.35,autour:1.3,release:1.75,jump:2.8,rate:1.55};

@@ -1,7 +1,7 @@
 /* ================= Matière des sorts du C6 : la poussière de pierre, le fer, la flamme violette =================
    Reprise de la matière de la planche C5 (src-c5-p1/cendre.js), à la teinte du chapitre. Mate, trois tons, aucun contour ; seule la lumière violette brille. */
 K6.R.poudre=['#100c1a','#282136','#483e57','#70637e','#9c8da6','#cabdcd','#f0e7ee'];
-const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne,chaine}=K6,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
+const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne}=K6,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
 /* ton de la cendre selon l'endroit : plein jour sous la brèche, pénombre ailleurs, un peu de chaud près du Veilleur */
 const jour=x=>.5+.1*ez((x-420)/160)*(1-ez((x-860)/120));
 /* nuage peint : B = amas [x, y, r] ; une seule masse par ton : dessous sombre, corps, puis quelques dessus éclairés (pas une perle par amas). v ton */

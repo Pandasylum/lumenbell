@@ -3,7 +3,7 @@
    Ce qui ne pousse pas est cuit en deux calques : le fond, derrière la tour (en petit, il est dans la brume), et l'avant. Ce qui pousse est peint en direct, le temps de sa pousse. ---------- */
 const FORET_T={vent:[1.5,2.5,5],fond:.6,penche:.0035};   /* vent : balancement du bout des branches (px) par plan ; fond : finesse du calque du fond ; penche : balancement du calque de l'avant */
 const FORET=(()=>{
-const {HZ:hz,cl:c1,sm,w,lp:mel}=LB.grands,TAU_=Math.PI*2;
+const {HZ:hz,sm,w,lp:mel}=LB.grands,TAU_=Math.PI*2;
 /* une branche qui pousse : le début de sa course, le bout toujours effilé */
 const crois=(K,g)=>{if(g>=1)return K;const n=(K.length-1)*g,i=Math.floor(n),f=n-i,R=K.slice(0,i+1).map(p=>p.slice());if(i<K.length-1){const a=K[i],b=K[i+1];R.push([mel(a[0],b[0],f),mel(a[1],b[1],f),0])}const m=R.length;return m<2?null:R.map((p,j)=>[p[0],p[1],Math.max(.8,p[2]*(.35+.65*g)*(j===m-1?.12:Math.min(1,.35+(m-1-j)*.4)))])};
 /* le vent et le poids : le bout bouge, le pied non */

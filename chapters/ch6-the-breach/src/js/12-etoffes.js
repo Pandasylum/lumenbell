@@ -1,6 +1,6 @@
 /* Vêtements du Doyen : manches en cloche, étoffe qui se déchire pour de vrai.
    Règle : une déchirure part d'un bord et change la silhouette, on voit ce qu'il y a dessous. Jamais une forme fermée posée au milieu d'un pan. */
-const ET=(()=>{const {T,piece,cale,pose,bz,etoffe,galon,osP,cl,lp,rn,lg,poly,ligne,brise}=K6;
+const ET=(()=>{const {T,piece,cale,pose,bz,etoffe,galon,osP,cl,lp,rn,lg,poly,ligne}=K6;
 const un=(A,Z)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1;return[(Z[0]-A[0])/l,(Z[1]-A[1])/l]},ad=(A,n,k,g)=>[A[0]+n[0]*k,A[1]+n[1]*k+(g||0)],trace=(c,P)=>{c.beginPath();P.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q))};
 /* bord arraché : la ligne donnée, reprise en petits pas inégaux */
 const arrache=(P,s,a)=>{const q=rn(s),R=[P[0]];for(let i=1;i<P.length;i++){const A=P[i-1],Z=P[i],l=Math.hypot(Z[0]-A[0],Z[1]-A[1]),n=Math.max(1,Math.round(l/4.500)),d=un(A,Z);for(let j=1;j<=n;j++){const u=j/n,k=j<n?(q()-.5)*(a||2.400):0;R.push([lp(A[0],Z[0],u)-d[1]*k,lp(A[1],Z[1],u)+d[0]*k])}}return R};
