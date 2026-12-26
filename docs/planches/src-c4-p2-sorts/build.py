@@ -5,7 +5,7 @@ Lit le dépôt (shared/js, build/fonts.css) et réutilise sans copie ../src-c4-p
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__))
 REPO=sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell'
-SHARED=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','26-foudre.js','27-impact.js']
+SHARED=['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','26-foudre.js','27-impact.js']
 rd=lambda p:open(p,encoding='utf-8').read()
 P2=os.path.join(HERE,'..','src-c4-p2')
 js='\n'.join(rd(os.path.join(REPO,'shared','js',f)) for f in SHARED)

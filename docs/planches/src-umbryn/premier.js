@@ -1,7 +1,7 @@
 /* Le Premier. Il regarde à gauche, origine au sol entre les pieds. Un seul corps articulé : assis, debout, lanterne levée, main qui tremble.
    Ce qui le distingue de Vharos (voûté, chauve, longue barbe, robe de laine, violet) : droit, cheveux ras rejetés en arrière, barbe courte, armure de Veilleur, cape blanchie doublée du bleu de l'ordre.
    Il tient une chaîne par-dessus l'épaule : depuis le premier jour, ses bras retiennent quelque chose. */
-const PR=(()=>{const {T,P,piece,cale,pose,bz,etoffe,galon,cligne,tic,chaine,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise}=K6,{lanterne,pouls,embleme}=K7;
+const PR=(()=>{const {T,P,piece,cale,pose,bz,etoffe,galon,cligne,tic,chaine,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise}=K6,{lanterne,pouls,embleme,TISSU}=K7;
 const Q={},m2=(a,b,u)=>[lp(a[0],b[0],u),lp(a[1],b[1],u)];
 /* ---------- tête ---------- base du cou à l'origine ; j : version jeune, pour le portrait */
 const VIS='M-19 -41Q-21 -53 -11 -60Q4 -67 17 -58Q25 -48 22 -32Q19 -17 11 -8Q0 0 -12 -3Q-19 -5 -19 -12Q-20.5 -15 -19.500 -18Q-20 -19.5 -23.500 -19.500Q-26 -21.5 -23.800 -27Q-20.5 -34 -19 -41Z';
@@ -31,7 +31,7 @@ function visage(c,t,o){pose(c,o.j?Q.tj:Q.t);const k=(o.clos==null?1:1-o.clos)*cl
 const buste=()=>cale(100,110,50,92,c=>{
   piece(c,'M-23 4Q-27 -24 -28 -44Q-26 -64 -10 -68L18 -70Q31 -62 31 -42Q29 -20 25 4Z',.46,{r:'acier7',w:4,n:6});
   for(const Y of [-14,-24])for(const [w,v,d] of [[2.200,.05,0],[1,.85,1.500]])ligne(c,[[-26,Y-1+d],[0,Y+5+d],[28,Y-3+d]],T('acier7',v,.8),w);
-  /* tabard : le blanc de l'ordre, l'emblème */piece(c,'M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z',.74,{r:'ivoire',w:3.200,n:5});galon(c,[[-19,-57],[-19.500,-28],[-17.500,4]],1.700,.52,'or7');galon(c,[[13,-59],[14,-28],[13,4]],1.700,.42,'or7');for(const L of [[[-9,-22],[-10,-10],[-8,3]],[[5,-20],[6,-9],[4,3]]])ligne(c,L,T('ivoire',.36,.7),1.500);embleme(c,-3,-34,1.050,.62);
+  /* tabard : le blanc de l'ordre, l'emblème */piece(c,'M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z',.74,{r:'ivoire',w:3.200,n:5});galon(c,[[-19,-57],[-19.500,-28],[-17.500,4]],1.700,.52,'or7');galon(c,[[13,-59],[14,-28],[13,4]],1.700,.42,'or7');for(const L of [[[-9,-22],[-10,-10],[-8,3]],[[5,-20],[6,-9],[4,3]]])ligne(c,L,T('ivoire',.36,.7),1.500);/* l'emblème, tissé dans ses plis */c.save();c.clip(P('M-19 -58L-1 -56L13 -60L14 -30L13 4L-17 4L-19 -28Z'));c.globalAlpha=.5;const SB=etoffe(c,[[[-18,-59],[-18.4,-40],[-18,-18],[-16,5]],[[12,-60],[13,-40],[13,-18],[12,5]]],5,{r:'ivoire',seed:23,v:u=>.78-.16*u,f:.5,ar:1});c.globalAlpha=1;LB.tisse.etoffe(c,TISSU,SB,{...TISSU,s:1.05,u:.5,y:-34,relief:.35});c.restore();
   /* gorgerin */piece(c,'M-19 -62Q-4 -53 17 -61L15 -73Q-2 -67 -16 -72Z',.6,{r:'acier7',w:2.200});galon(c,[[-19,-62],[-3,-55.500],[17,-61]],1.700,.5,'or7')},2.800);
 const ceinture=()=>cale(80,34,40,14,c=>{piece(c,'M-24 -5Q0 2 26 -6L26 3Q0 11 -24 4Z',.3,{r:'corne',w:2});piece(c,'M-11 -4L4 -4L4 7L-11 7Z',.56,{r:'or7',w:1.600});c.fillStyle=T('corne',.1);c.fillRect(-7,-.5,7,4);
   /* anneau du serment : encore lisible, lui n'a rien oublié */for(const [w,v] of [[4,.05],[2.200,.6],[.8,.95]]){c.strokeStyle=T('fer',v);c.lineWidth=w;c.beginPath();c.arc(18,8,5.500,0,TAU);c.stroke()}},2.800);
@@ -69,9 +69,9 @@ function premier(c,x,y,t,o){o=o||{};const S=o.assis||0,av=o.av||0,lv=o.lev||0,ti
   os(c,Sl,El,9.500,10,8.500,'nuit',.3,1);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86);
   /* pan arrière du tabard, sous la tassette */plis(c,[[V(4,2),[bx+10,by+20],[lp(hp[0],kp[0],.7)+4,lp(by,kp[1],.6)],[kp[0]+7+q(.5,.3),lp(-44,-30,S)]],[V(27,0),[bx+31,by+18],[kp[0]+20,lp(by,kp[1],.8)],[kp[0]+26+8*w2+q(1,.5),lp(-40,-26,S)]]],4,{r:'nuit',seed:47,v:u=>.44-.12*u,pt:5});
   pose(c,Q.bp,fp[0],fp[1],PP_[2],1.180);cuisse(c,hp,[kp[0],kp[1]-1],.44);
-  /* pan avant : long, brodé, il pend entre les jambes */{const m=(kl[0]+kp[0])/2,bas=lp(-24,-20,S),L=[[V(-17,2),[bx-19-10*S,by+16-6*S],[lp(bx-16,kl[0]+14,.35+.4*S),lp(by,bas,.55)-4*S],[lp(m-14,kl[0]+12,S)+q(.4,.35),bas]],[V(12,3),[bx+13-8*S,by+18-6*S],[lp(bx+12,m+16,.35+.4*S),lp(by,bas,.55)-2*S],[lp(m+16,kp[0]-2,S)+q(.9,.35),bas+3]]];plis(c,L,4,{r:'ivoire',seed:41,v:u=>.8-.18*u,pt:0,f:.6});
+  /* pan avant : long, brodé, il pend entre les jambes */{const m=(kl[0]+kp[0])/2,bas=lp(-24,-20,S),L=[[V(-17,2),[bx-19-10*S,by+16-6*S],[lp(bx-16,kl[0]+14,.35+.4*S),lp(by,bas,.55)-4*S],[lp(m-14,kl[0]+12,S)+q(.4,.35),bas]],[V(12,3),[bx+13-8*S,by+18-6*S],[lp(bx+12,m+16,.35+.4*S),lp(by,bas,.55)-2*S],[lp(m+16,kp[0]-2,S)+q(.9,.35),bas+3]]];const SP=plis(c,L,4,{r:'ivoire',seed:41,v:u=>.8-.18*u,pt:0,f:.6});
     for(const e of L){const N=[];for(let i=0;i<=8;i++)N.push(bz(e,i/8));galon(c,N,1.600,.5,'or7')}const Z=[bz(L[0],.93),bz(L[1],.93)];galon(c,[Z[0],[(Z[0][0]+Z[1][0])/2,(Z[0][1]+Z[1][1])/2+2],Z[1]],2.200,.55,'or7');const z0=bz(L[0],1),z1=bz(L[1],1);for(let i=0;i<=7;i++)ligne(c,[[lp(z0[0],z1[0],i/7),lp(z0[1],z1[1],i/7)-1],[lp(z0[0],z1[0],i/7)+q(1.200,.2),lp(z0[1],z1[1],i/7)+7]],T('or7',.62),1.200);
-    const e=m2(bz(L[0],.7),bz(L[1],.7),.5);embleme(c,e[0],e[1],.95,.56)}
+    /* l'emblème, pris entre les deux lisières, à sa hauteur dans l'étoffe */LB.tisse(c,TISSU,(a,b)=>{const v=.7+b*.95/74,u=cl(.5+a*.95/31),A=bz(L[0],v),Z=bz(L[1],v);let i=0;while(i<SP.V.length-1&&u>SP.U[i+1])i++;const [d,r]=LB.tisse.pli((u-SP.U[i])/(SP.U[i+1]-SP.U[i]));return[lp(A[0],Z[0],u),lp(A[1],Z[1],u)+r*.3,SP.V[i]-.71+d]},TISSU)}
   repB(()=>{c.scale(1+.005*g,1+.008*g);pose(c,Q.buste);
     /* tassettes */piece(c,'M8 0L29 -4Q34 10 31 22L17 25Z',.5,{r:'acier7',w:2.400});galon(c,[[17,25],[24,24],[31,22]],1.500,.5,'or7');piece(c,'M-24 0L-13 2L-15 22L-29 18Z',.56,{r:'acier7',w:2.400});galon(c,[[-29,18],[-22,21],[-15,22]],1.500,.6,'or7');pose(c,Q.cein);
     /* col de la cape, haut derrière la nuque */piece(c,'M10 -66L33 -60Q43 -76 41 -95Q29 -92 17 -86Z',.36,{r:'nuit',w:2.600});piece(c,'M24 -62L37 -57Q46 -76 42 -96Q36 -84 30 -78Z',.62,{r:o.cr||'ivoire',w:2.200})});

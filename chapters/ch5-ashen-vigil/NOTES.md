@@ -12,3 +12,4 @@
 - 26 déc. 2026 : leçon Percer (`enLecon`, `delai`, `lecon()` dans `20-combat.js`) : en phase I, l'ouverture attend l'appui jusqu'à la première réussite.
 - 26 déc. 2026, dehors : nuages `D5.nuee`, crêtes `D5.crete`, cendre qui se détache `D5.lache`, nappe au sol `CINE5.rase` (garder la pièce `rase5`). Dans `X5.lieu`, nuages et crêtes sont deux pièces (`x5n`, `x5c`), le ciel est un simple dégradé.
 - 26 déc. 2026, débris : `CAIL5.r` (31) dit la pierre des débris, posé par `arriere()` de chaque décor ; fente dans un mur par `D5.felure(c, points, demi-largeur, graine)`.
+- 26 déc. 2026, symboles tissés : `10-desenchaine.js` : tabard à plis et emblème tissé (`EMB2`, `LB.tisse.etoffe`).

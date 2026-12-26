@@ -9,7 +9,7 @@ from grade import grade
 R=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell');H=pathlib.Path(__file__).resolve().parent
 rd=lambda p:(R/p).read_text(encoding='utf-8')
 P='docs/planches/'
-shared=''.join(rd('shared/js/'+f)+'\n' for f in ['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','26-foudre.js','27-impact.js'])
+shared=''.join(rd('shared/js/'+f)+'\n' for f in ['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','26-foudre.js','27-impact.js'])
 def sub(s,a,b,n=1):
     assert s.count(a)>=1,('introuvable',a[:80]);return s.replace(a,b) if n==0 else s.replace(a,b,n)
 # Veilleur éclairé par sa lanterne : plans de la planche c1-p1-da-plus, posés dans ses formes

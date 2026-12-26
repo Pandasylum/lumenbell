@@ -1,7 +1,7 @@
 /* ================= C7 · le sommet de la tour, les pièces =================
    Le lointain (lune derrière la grande cloche, mer de nuages nacrée, la Couronne : six tours allumées ou muettes), la cloche et le septième portrait.
    La salle elle-même est dans salle.js : une seule pour tout le chapitre (Kevin, 23 déc. 2026). */
-const S7=(()=>{const {R,T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,bz,galon,chaine}=K6,{embleme}=K7,W=960,H=540,GY=452,AI=170,F={};
+const S7=(()=>{const {R,T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,bz,galon,chaine}=K6,{embleme,TISSU}=K7,W=960,H=540,GY=452,AI=170,F={};
 const plein=(f,k)=>LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,k||1.600)}),met=(c,L,dx,dy)=>c.drawImage(L,-AI+(dx||0),dy||0,W+2*AI,H);
 const enMarbre=f=>{const a=R.pierre;R.pierre=R.marbre;f();R.pierre=a};
 const LU=[785,214],RL=132,CX=785;                             /* lune, cloche */
@@ -63,8 +63,9 @@ function cadre(c,w,h,e,v,om){/* baguette de laiton moulurée, coins à l'emblèm
   const q=e*1.500;piece(c,`M${-q} ${-h-e}Q${-q*.8} ${-h-e-q*1.300} 0 ${-h-e-q*1.700}Q${q*.8} ${-h-e-q*1.300} ${q} ${-h-e}Z`,V+.06,{r:'or7',w:3});embleme(c,0,-h-e-q*.55,e*.062,.95)}
 /* ---------- vivant ---------- */
 /* longue bannière de l'ordre, blanchie */
-const oriflamme=(c,x,y,w,h,t,ph,v)=>{const N=16,X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16,q=[];for(let i=0;i<N;i++){const a=i/N,b=(i+1)/N,d=Math.cos(t*1.250+ph-a*3.400)*.16*a;poly(c,[[X(a,-1),y+h*a],[X(a,1),y+h*a],[X(b,1),y+h*b+.7],[X(b,-1),y+h*b+.7]],T('ivoire',v+d));poly(c,[[X(a,-1),y+h*a],[X(a,-.5),y+h*a],[X(b,-.5),y+h*b+.7],[X(b,-1),y+h*b+.7]],T('ivoire',v-.16+d));poly(c,[[X(a,.86),y+h*a],[X(a,1),y+h*a],[X(b,1),y+h*b+.7],[X(b,.86),y+h*b+.7]],T('nuit',.46+d));poly(c,[[X(a,-1),y+h*a],[X(a,-.86),y+h*a],[X(b,-.86),y+h*b+.7],[X(b,-1),y+h*b+.7]],T('nuit',.34+d))}
-  const L=[[X(1,-1),y+h],[X(1,1),y+h]];for(let i=4;i>=0;i--){L.push([X(1,-1+i*.5)+(i%2?0:2),y+h+(i%2?5:22-i*3)])}poly(c,L,T('ivoire',v-.12));embleme(c,X(.42,0),y+h*.42,w/22,.62);galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
+const oriflamme=(c,x,y,w,h,t,ph,v)=>{const N=28,X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16,q=[];for(let i=0;i<N;i++){const a=i/N,b=(i+1)/N,d=Math.cos(t*1.250+ph-a*3.400)*.16*a;poly(c,[[X(a,-1),y+h*a],[X(a,1),y+h*a],[X(b,1),y+h*b+.7],[X(b,-1),y+h*b+.7]],T('ivoire',v+d));poly(c,[[X(a,-1),y+h*a],[X(a,-.5),y+h*a],[X(b,-.5),y+h*b+.7],[X(b,-1),y+h*b+.7]],T('ivoire',v-.16+d));poly(c,[[X(a,.86),y+h*a],[X(a,1),y+h*a],[X(b,1),y+h*b+.7],[X(b,.86),y+h*b+.7]],T('nuit',.46+d));poly(c,[[X(a,-1),y+h*a],[X(a,-.86),y+h*a],[X(b,-.86),y+h*b+.7],[X(b,-1),y+h*b+.7]],T('nuit',.34+d))}
+  const L=[[X(1,-1),y+h],[X(1,1),y+h]];for(let i=4;i>=0;i--){L.push([X(1,-1+i*.5)+(i%2?0:2),y+h+(i%2?5:22-i*3)])}poly(c,L,T('ivoire',v+Math.cos(t*1.250+ph-3.4)*.16));/* deux plis souples, puis l'emblème tissé dedans : il suit la même onde que l'étoffe */const PL_=[[-.62,-.2,.13],[.2,.52,.1]],pd=u=>.12*Math.sin(t*1.25+ph-u*3.4);for(const [a,b,o] of PL_){const A=[],Z=[];for(let i=0;i<=14;i++){const u=i/14,d=pd(u);A.push([X(u,a+d*u),y+h*u]);Z.push([X(u,b+d*u-.1*u),y+h*u])}poly(c,A.concat(Z.reverse()),`rgba(40,40,84,${o})`)}
+  {const k=w/22;LB.tisse(c,TISSU,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u)*u;let l=Math.cos(t*1.25+ph-u*3.4)*.3*u;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),y+h*u,l]},{...TISSU,w:1.9*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
 /* tout le fond ; o.v : bord du cadre */
 function fond(c,t,o){o=o||{};met(c,F.ciel);const d=Math.sin(t*.05)*40;
   c.drawImage(F.n0,-270-70+d*.4,284-HN,1500,250+HN);met(c,F.tours);

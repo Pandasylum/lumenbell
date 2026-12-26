@@ -26,7 +26,7 @@ def portraits():  # les figures seules, sans leur toile : les mêmes pièces, re
     a="c.save();c.translate(30,60);";i=s.index(a);j=s.index("c.restore();const L=tient(",i);epee=s[i+len(a):j]
     a="c.save();c.translate(-18,ly);";i=s.index(a);j=s.index("c.restore();\n  MN.sous(c,-20,ly+25",i);livre=s[i:j]+"c.restore();"
     return un(s,"return{init,portrait,LI,LW,LH,HA,F}})();","P5.hp=()=>[43,50,.13];P6.hp=()=>[30,60,0];P5.arme=(c,t,e)=>{const [X,Y,a]=P5.hp();c.save();c.translate(X,Y);c.rotate(a);"+barre+"c.restore()};P6.arme=(c,t,e)=>{const [X,Y,a]=P6.hp();c.save();c.translate(X,Y);c.rotate(a);c.translate(0,14);"+epee+"c.restore()};const livre=(c,ly,t)=>{"+livre+"};\nreturn{init,portrait,LI,LW,LH,HA,F,VC,bras,manche,avbras,avant,pat,met,tete_,oeil,plume,livre}})();")
-C6=['src-c4-refonte/kit4.js','src-c6-persos/kit6.js','src-c6-persos/vharos.js','src-c6-scenes/bati6.js','src-c6-scenes/decors6.js']
+C6=['src-c4-refonte/kit4.js','src-c6-persos/kit6.js','src-c6-persos/blessures.js','src-c6-sorts/fente6.js','src-c6-sorts/memoire6.js','src-c6-persos/etoffes.js','src-c6-persos/vharos.js','src-c6-scenes/bati6.js','src-c6-scenes/decors6.js']
 def umb():  # le sommet validé a besoin de l'Umbryn et de son puits (même montage que src-c7-premier/build.py)
     u=rd(Q+'src-umbryn/umbryn.js')
     for x,y in (('140-60*(1-s.mar)','(140+UM_DH)-60*(1-s.mar)'),('lp(132+y-r*.4','lp(132+UM_DH+y-r*.4'),('fils,PUITS,','fils,doigts,paume,PUITS,')):u=un(u,x,y)

@@ -3,8 +3,8 @@
 import sys,pathlib
 H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];q=sys.argv[1]
 rd=lambda p:(R/p).read_text(encoding='utf-8');own=lambda f:(H/f).read_text(encoding='utf-8')
-SH=['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','23-fx-kit.js','26-foudre.js','33-volume.js']
-C6=['src-c6-persos/kit6.js','src-c6-persos/vharos.js','src-c6-scenes/bati6.js','src-c6-scenes/decors6.js']
+sys.path.insert(0,str(H.parent/'src-c7-communs'));sys.dont_write_bytecode=True;from geants import SHARED as SH  # même liste que les dessins communs du C7
+C6=['src-c6-persos/kit6.js','src-c6-persos/blessures.js','src-c6-sorts/fente6.js','src-c6-sorts/memoire6.js','src-c6-persos/etoffes.js','src-c6-persos/vharos.js','src-c6-scenes/bati6.js','src-c6-scenes/decors6.js']
 SU=['src-umbryn/umbryn.js','src-umbryn/lieu.js']
 SRC={'premier':['salle.js','silhouettes.js','scene-premier.js'],'sommet':['salle.js','scene-sommet.js'],'possession':['salle.js','scene-possession.js'],'portraits':['salle.js','portraits.js','escalier.js','scene-portraits.js']}[q]
 def umb():  # l'Umbryn validé, sans y toucher : sa main monte de 48 pour laisser la place au vrai Premier, plus grand
