@@ -61,3 +61,4 @@
 
 - 26 déc. 2026 : la tour V et sa plaine (`o4`, `83-cine-outro`) viennent du commun (`33-tour5.js`, `33-lointains.js`), partagées avec le C5 ; `lisse` et `forme` aussi (`LB.vol.trace`).
 - 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : `colleC4` compte un dôme levé après la dernière casse comme neuf.
+- 26 déc. 2026, tenirs, second lot (docs/decisions/2026-12-26-tenirs-14-sorts.md) : `serreC4` referme sur lui ce qui tourne, `porteC4` dit ce que le dôme porte ; taille ratée = `b.perce` et pose `perce` ; `coulee` et `happeFlanc` passent par `LB.flot`.

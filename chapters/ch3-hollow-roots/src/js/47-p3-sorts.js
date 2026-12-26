@@ -47,7 +47,8 @@ function onde(c,x){const y=GYW+10,ph=x*.045;fil(c,spc([[x-78,y+7],[x-44,y-2],[x-
   for(let i=0;i<4;i++){const u=i/3,X=x+34+u*44,a=.5*(1-u)*(i%2?-1:1),k=1-u;c.save();c.translate(X,y+1-7*k);c.rotate(a);fil(c,[[-12,-2],[11,-3],[13,3],[-11,4]],'#40524e');fil(c,[[-12,-2],[11,-3],[11,-.6],[-10,.4]],'#677c76');c.restore()}
   const r=rnd(Math.floor(x/14));for(let i=0;i<6;i++){c.fillStyle=i%2?'#594b34':'#302c21';const X=x-40+r()*70,Y=y-20-r()*22;c.fillRect(X,Y,2+r()*3,2+r()*2)}}
 /* étau : deux troncs de racines tressées qui sortent de terre, se cambrent et se referment, doigts d'écorce au bout */
-function etau(c,u,sq,T){if(u<=0)return;for(const s of[-1,1]){const b=[VX+s*100,GYW+10],top=[VX+s*(34-3*sq),GYW-150-14*sq],m=[VX+s*(150-10*sq),GYW-120],n=Math.max(3,Math.round(24*u)+1),t=Math.sin(T*40)*2*sq,A=[];for(let i=0;i<n;i++)A.push(bzAt(b,m,top,i/24*Math.min(1,u*24/(n-1))));const g=i=>1-i/26;
+function etau(c,u,sq,T){if(u<=0)return;for(const s of[-1,1]){const f=Math.pow(Math.max(0,Math.min(1,(sq-1)/3)),2),k=Math.min(sq,1),w=(p,q)=>p+(q-p)*f,b=[VX+s*w(100,66),GYW+10],top=[VX+s*w(34-3*k,-22),GYW-w(150+14*k,74)],m=[VX+s*w(150-10*k,34),GYW-w(120,112)],   /* f : personne sous le dôme, elles se croisent sur lui */
+  n=Math.max(3,Math.round(24*u)+1),t=Math.sin(T*40)*2*sq,A=[];for(let i=0;i<n;i++)A.push(bzAt(b,m,top,i/24*Math.min(1,u*24/(n-1))));const g=i=>1-i/26;
   for(const [o,w,p,f] of[[1,9,EO,0],[-1,11,EC,2.1]])rub(c,A.map((q,i)=>[q[0]+t+o*s*7*Math.cos(i*.42+f)*g(i),q[1]+Math.sin(i*.42+f)*3]),[w+5,w+3,w,w*.7,2],p,{n:2,seed:60+o,li:.7,rim:1.1,warm:s>0?.3:0,sec:1});
   for(let i=4;i<n-1;i+=3){const q=A[i],k=Math.min(1,(n-1-i)/4);rub(c,sp([[q[0]+t,q[1]],[q[0]-s*9*k,q[1]+1],[q[0]-s*19*k,q[1]+9]],3),[4.5*k,3*k,.3],EC,{li:.8})}
   const V=A.map((q,i)=>[q[0]+t+Math.sin(i*.9)*4,q[1]]);BN.flux(c,V,.35+.6*sq,T,s>0?.3:0,1.8);motte(c,b[0],b[1]-2,Math.min(1,u*3),80,s+5)}}
