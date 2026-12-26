@@ -2,6 +2,22 @@
 
 Conclusion du jeu, dans l'ordre où le joueur la vit. Écrite le 25 décembre 2026. Texte seulement : rien n'est dessiné ni codé pour les combats.
 
+## 0. Direction du 26 décembre (prime sur le reste de la fiche)
+
+**[DÉCIDÉ]** Mots de Kevin, 26 déc. 2026 :
+- « ressemble à un temple, lieu sacré ». « Tout le chapitre respire la fin, mais aussi le sacré et la lumière. L'opposition total avec L'Umbryn qui est scellé. »
+- La montée : « chaque salle est différente mais resplendissante ». Même niveau de précision, de beauté, de volume, de profondeur, de détail et de texture que le reste du jeu.
+- Le Premier : « La démarche et la lèvé du premier ne font pas solonelle du tout » : à reprendre, solennelles.
+- Attention aux perspectives (du volume, pas de plat), aux blessures (pas l'impression d'être collées), aux animations (fluides, pas tordues).
+- Umbryn : toutes les mécaniques existent (tap, tenir, relâcher, marteler, point faible) et doivent marcher comme sur l'existant.
+- « P1 » : des sorts du Premier revisités, plus 2 à lui, rage 1, rage 2, ultime.
+- « P2 » : un sort par tour perdue revisité, plus ceux de base qu'il avait, rage 1, rage 2, ultime.
+- « P3 » : 8 attaques scriptées, lourdes, impactantes, rythmées, époustouflantes. « Plus du cinéma que de la difficulté : on arrive à la fin, si l'on tient, le choix de fin s'offre à nous. »
+
+**[DÉCIDÉ]** « P1, P2, P3 » sont les trois parties de la phase III : le Premier possédé, les deux ensemble, les huit coups (Kevin, « oui », 6 h 42 UTC).
+
+**[DÉCIDÉ]** Les trois fins du 26 déc. remplacent celles du 25 : voir parties 10 et 11 et `docs/decisions/2026-12-26-c7-fins-et-direction.md`.
+
 **Secret de fin de jeu.** Rien dans la promo, les menus ni les devlogs. Le nom de l'Umbryn n'apparaît jamais à l'écran.
 
 Comment lire :
@@ -437,7 +453,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 ## 10. Le choix
 
 **[DÉCIDÉ]**
-- Trois fins : la cloche (verrouiller), le rayon (briser), les éclats (porter). « Porter » est la fin de référence.
+- Trois fins (26 déc.) : **Porter**, le trône ; **Briser**, le sol ; **Partager**, la cloche. Avant (25 déc., périmé) : verrouiller (cloche), briser (rayon), porter (éclats). La fin de référence « Porter » n'est pas rediscutée.
 - Le texte : « Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir. »
 - Ce que le joueur a fait avant ne ferme jamais une fin.
 - Trois choix qui scintillent. On choisit au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun implique, sans la conclusion.
@@ -445,7 +461,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 **[PROPOSÉ]** Le déroulé :
 1. La lumière tient l'Umbryn. Plus rien ne menace, aucun chrono.
 2. Le texte validé s'affiche en légende sur l'image, sans carte ni bouton « Continuer ».
-3. Trois choses scintillent ensemble : **la grande cloche**, **une fissure** dans notre dalle, ouverte par le septième coup, **la lanterne** ouverte du Veilleur.
+3. Trois choses scintillent ensemble : **la grande cloche** (Partager), **une fissure** dans notre dalle, ouverte par le septième coup (Briser), et **la lanterne** ouverte du Veilleur pour Porter (**[DÉCIDÉ]** « La lanterne du coup », 6 h 42 UTC : le trône est détruit avant les huit coups).
 4. La lumière passe de l'une à l'autre, trois secondes chacune, en boucle. Celle qu'elle touche se réveille et montre sa phrase ; les deux autres baissent. Les images sont plus bas.
 5. Souris et doigt n'attendent pas : ils appellent la lumière où ils veulent.
 6. **Tenir** une seconde et demie confirme : la lumière s'arrête, la chose se remplit de blanc à vue d'œil. Lâcher avant : le blanc s'en va, rien n'est fait, la lumière repart.
@@ -462,7 +478,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 
 ### Ce que chaque choix montre
 
-La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à une seule question : **qui paie ?**
+**Périmé depuis le 26 déc.** (tableau du 25 déc., à reposer sur les trois nouvelles fins). Chaque fin répondait à : **qui paie ?**
 
 | Choix | Qui paie | Ce qu'on voit quand la lumière passe |
 |---|---|---|
@@ -475,7 +491,15 @@ La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à
 - Il n'est surligné que sur la cloche. Sur la lanterne, il bouge, sans contour.
 - Le trône vide ne peut pas s'éclairer : il est détruit avant les huit coups.
 
-**[DÉCIDÉ]** Les phrases, validées le 25 décembre à 21 h 13 (heure de Paris). L'anglais reste **[PROPOSÉ]** :
+**[DÉCIDÉ]** Les phrases du 26 décembre. Kevin a choisi la 3 pour la cloche (6 h 22 UTC) ; il n'a rien dit contre les deux autres. Le sol est inchangé (validé le 25 déc.). L'anglais reste **[PROPOSÉ]** :
+
+| Choix | Français | Anglais |
+|---|---|---|
+| Porter · le trône | « Prendre la place du Premier. Porter l'ombre, et le silence avec elle. » | "Take the First's place. Bear the shadow, and the silence with it." |
+| Briser · le sol | « Rompre le sceau. Que toutes les chaînes tombent. » | "Break the seal. Let every chain fall." |
+| Partager · la cloche | « Réveiller le monde. Que plus personne ne veille seul. » | "Wake the world. Let no one keep watch alone." |
+
+Ancienne version, validée le 25 décembre à 21 h 13 (heure de Paris), **périmée** :
 
 | Choix | Français | Anglais |
 |---|---|---|
@@ -483,53 +507,27 @@ La cloche et la lanterne se ressemblaient trop. Chaque fin répond maintenant à
 | Le sol | « Rompre le sceau. Que toutes les chaînes tombent. » | "Break the seal. Let every chain fall." |
 | La lanterne | « Libérer le Premier. Porter l'ombre à sa place. » | "Free the First. Bear the shadow in his place." |
 
-À la cloche, c'est lui qui reste ; à la lanterne, c'est nous.
 
 ## 11. Les trois fins
 
-**[DÉCIDÉ]** Les cinq textes de chaque fin ont été validés le 22 décembre. Un seul est à réécrire : le dernier de « verrouiller ».
+**[DÉCIDÉ]** Version de Kevin, 26 décembre 2026 (« ui, y a un vrai dilemme »). Elle remplace celle du 25. « Non validées » dans son brief : ce sont ses mots, le détail reste à lui montrer.
 
-| Fin | Le geste | L'image de la fin |
-|---|---|---|
-| **Verrouiller**, la cloche | il fait sonner la grande cloche | le chant descend de tour en tour, le Premier est lié à nouveau, le Veilleur redescend seul |
-| **Briser**, le rayon | la lumière fend la grande cloche | les chaînes tombent, l'ombre recouvre le monde, des lanternes s'allument |
-| **Porter**, les éclats | il ouvre sa lanterne à l'ombre | le Premier redescend en homme, le septième portrait devient celui du Veilleur |
+| Fin | Le geste | Positif | Négatif | Ce que ça implique |
+|---|---|---|---|---|
+| **Porter** · le trône | « Tu prends la place du Premier Lié. » | le monde est en paix, le Premier Lié est libéré | tu es enchaîné, le mensonge continue | le cycle n'est pas fini : un jour, toi aussi tu pourrais céder. **C'est la fin du devoir.** |
+| **Briser** · le sol | « Tu romps la Couronne. » | les Liés sont délivrés, la vérité sort, le monde s'ouvre | les lanternes s'éteignent, l'Umbryn est libre | l'ordre des Veilleurs disparaît, et personne ne pourra refaire le serment. **C'est la fin de la liberté.** |
+| **Partager** · la cloche | « Tu appelles les vivants à veiller. » | la vérité sort, plus personne n'est enchaîné, l'Umbryn reste enfermée | rien n'est garanti | chaque génération devra choisir de veiller. **C'est la fin de la confiance.** |
 
-### La fin « verrouiller », réécrite
+Aucune n'est la bonne : le devoir, la liberté et la confiance. Le texte à l'écran ne dit jamais la conclusion (voir partie 10).
 
-**[DÉCIDÉ]** Le dernier texte est de toi (seule l'orthographe est corrigée). L'anglais est **[PROPOSÉ]**. À l'image, le Veilleur redescend seul pendant qu'il s'affiche.
+### Ce que le 26 décembre remplace
 
-| | Français | Anglais |
-|---|---|---|
-| Avant (validé) | « Le Veilleur s'assoit sous la cloche, sa lanterne près de lui. Il attendra celui qui viendra après. » | "The Watcher sits beneath the bell, his lantern beside him. He will wait for whoever comes next." |
-| Après | « Ne pouvant se défaire de son serment, le vieil homme reprend sa place. Mais pour combien de temps ? » | "Unable to cast off his oath, the old man takes his place again. But for how long?" |
-
-Les textes 1 à 4, relus avec ce changement :
-
-| Texte | Verdict |
-|---|---|
-| 1. La grande cloche sonne | tient |
-| 2. Le fanal brille plus fort, la berceuse au village | tient |
-| 3. « Il faudra veiller pour elles aussi. » | tient, et devient la raison de redescendre |
-| 4. « Nul ne sait quelle porte reste close, ni qui la tient. » | tient, et devient plus dur : nous, nous le savons |
-
-**Ce que cela change dans le lore** :
-- **Le devoir change de camp.** Avant, c'était celui du Veilleur. Maintenant, c'est celui du Premier : nous refermons, et c'est son serment qui le rattache. Le serment des sept est déjà dans le lore, et le ton « Devoir » reste juste.
-- **Personne ne veille plus au sommet.** Le lore dit qu'un Lié ne reste scellé que si un Veilleur veille. Ici, comme en scellant au C6, seul le sceau tient. **[PROPOSÉ]** On garde cette exception : c'est elle qui rend la fin inquiétante, et le mensonge recommence.
-- **Le Premier perdait déjà le contrôle.** Rien ne dit qu'il tiendra cette fois, et le texte pose lui-même la question. On n'y répond nulle part, ni en texte ni en image.
-
-### La fin « briser » : l'ombre sur le monde
-
-**[DÉCIDÉ]** « On doit montrer une ombre qui recouvre le monde sur la cinématique de fin sans en expliquer les conséquences. »
-
-**[PROPOSÉ]** Les cinq textes validés restent, dans leur ordre :
-- Texte 3 : l'ombre passe les montagnes, éteint les étoiles, recouvre les vallées.
-- Texte 4 : des lanternes s'allument une à une, toutes petites. L'ombre ne recule pas.
-- Texte 5 : la lanterne blanche s'éloigne dans le noir. On coupe là. Personne n'est attaqué, rien n'est expliqué.
-
-### La fin « porter »
-
-Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanche bat « sous la grande cloche », là où le Premier est assis dans « verrouiller ». **[PROPOSÉ]** Deux cadrages opposés : le vieil homme enchaîné, de face et de près ; ici, personne en vue, seulement la lumière et le portrait.
+- **« Verrouiller » (la cloche)** disparaît : le Premier n'est plus lié à nouveau. La cloche devient « Partager » et dit l'inverse : on appelle les vivants, plus personne n'est enchaîné.
+- **Le dernier texte de verrouiller** (« Ne pouvant se défaire de son serment, le vieil homme reprend sa place. Mais pour combien de temps ? ») n'a plus sa place : personne n'est enchaîné.
+- **« Porter » n'est plus la lanterne** mais le trône : on prend la place du Premier, qui est libéré.
+- **Les cinq textes de chaque fin** (validés le 22 déc.) décrivaient les anciennes fins. Aucun nouveau texte n'est écrit ici : **[À ÉCRIRE]** : Kevin a dit oui (6 h 42 UTC), à proposer dans un fil Sonnet 5.6, puis validation avant tout code ou dessin.
+- **Les images** de « verrouiller » (chant de tour en tour, fanal, berceuse, Veilleur qui redescend seul) ne sont plus la fin « Partager » telle quelle. À redessiner, sans rien inventer avant validation.
+- **L'exception du principe du Veilleur** (« personne ne veille plus au sommet, seul le sceau tient ») tombe avec « verrouiller ». Pour « Partager », le lore dit qu'un Lié ne reste scellé que si un Veilleur veille : ici, ce sont les vivants qui veillent.
 
 ### Ce que les chapitres précédents changent
 
@@ -544,7 +542,7 @@ Les cinq textes tiennent. Un point à surveiller à l'image : une lumière blanc
 - **Les sept Veilleurs viennent toujours** en partie 3, et chacun nous rend nos PV en arrivant. On les a libérés dans la montée. Ce que l'Umbryn garde, c'est l'ombre du géant, jamais le Veilleur.
 - **Le choix du C6** : sacrifiée, la tour VI donne à l'Umbryn une quatrième attaque. Scellée, non.
 - **Au sixième coup**, si la VI est gardée, la cloche sonne et le violet arrive plein. Si elle est perdue, silence : le violet arrive pâle et tremblant, et le coup nous met presque à genoux.
-- **À la fin « verrouiller »**, trois tours répondent, ou deux.
+- **À la fin « Partager »** (ex-« verrouiller »), les tours gardées répondent à la cloche, trois ou deux. **[À TRANCHER]** Garde-t-on cette image ? Pour la Direction, elle prend plus de sens : ce sont les vivants qui acceptent.
 - Le sort des tours I à V est écrit d'avance : bien ou mal jouer ne le change pas. Seul le choix du C6 est au joueur.
 - Les trois fins restent possibles dans tous les cas. Au septième coup, la lanterne devient blanche même si des couleurs sont arrivées pâles.
 
@@ -566,17 +564,17 @@ Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a �
 
 **[PROPOSÉ]**
 - **Le portrait** (n° 6) : la fin « porter » le montre « Au sommet », il doit donc survivre au combat.
-- **La salle** : elle est détruite, et pourtant le Premier y reprend sa place et on y redescend un escalier. Les plans de fin montrent le sommet en ruine et calmé : la dalle, la cloche reposée, l'escalier ouvert sur le ciel. Rien ne se répare par magie.
-- **La huitième ligne** : un gros plan de la grande cloche dans « verrouiller » et « porter ». Les cinématiques ont le droit de cadrer un indice.
-- **Le Premier** : relevé dans « porter », où il laisse sa lanterne derrière lui, libéré avec les autres dans « briser », lié à nouveau et laissé seul dans « verrouiller ».
+- **La salle** : elle est détruite, et pourtant on y redescend un escalier (le Premier ne reprend plus sa place, depuis le 26 déc.). Les plans de fin montrent le sommet en ruine et calmé : la dalle, la cloche reposée, l'escalier ouvert sur le ciel. Rien ne se répare par magie.
+- **La huitième ligne** : un gros plan de la grande cloche dans « Partager » et « Porter ». Les cinématiques ont le droit de cadrer un indice.
+- **Le Premier** (26 déc.) : libéré dans « Porter » (le Veilleur prend sa place), libéré avec les autres dans « Briser », plus enchaîné dans « Partager ». Dans les trois, il n'est plus lié à nouveau.
 
 ## 12. Retour au Hub
 
-**[À TRANCHER n° 9]** Ma version :
+**[À TRANCHER n° 9]** Ma version, à reposer sur les fins du 26 déc. (la ligne « Partager » reprend l'ancienne « Verrouiller », la fenêtre fixe et le fanal plus fort ne disent plus « lié à nouveau ») :
 
 | Dernière fin choisie | Ce que montre le Hub |
 |---|---|
-| Verrouiller | la septième fenêtre brûle blanc et fixe, le fanal du C1 est plus fort |
+| Partager (ex-verrouiller, **[À TRANCHER]**) | la septième fenêtre brûle blanc et fixe, le fanal du C1 est plus fort |
 | Briser | la cloche du centre est fendue, des lanternes s'allument dans toutes les vallées |
 | Porter | une lumière blanche bat doucement au centre, comme le point du tout début |
 
