@@ -285,3 +285,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C6 : images reprises (téléphone sans coupure, chute, rempart, village), `LB.plein` pour tout effet plein écran · docs/decisions/2026-12-26-c6-images-reprises.md
 - 2026-12-26 · C6 : tous les décors au niveau de la crypte du C5, matières communes, casse en fibres, poussière en voiles · docs/decisions/2026-12-26-c6-niveau-crypte.md
 - 2026-12-26 · C1 : ailes du Colosse posées au sol ; fins du C2 et du C3 inchangées, la composition prime · docs/decisions/2026-12-26-ailes-c1-fins-c2-c3.md
+- 2026-12-26 · C7 : plans et textes des trois fins, titre « Le serment », bilan du lore (huitième ligne = Umbryn seule, plus d'issue de référence, un Lié libéré repose en paix) · docs/decisions/2026-12-26-c7-textes-des-fins.md

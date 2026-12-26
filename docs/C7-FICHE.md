@@ -56,7 +56,7 @@ Plus rien de bloquant. Il reste les petits points ci-dessous, et les sorts, que 
 | 6 | Le septième portrait est détruit au final, mais la fin « porter » le montre avec un nouveau visage. | Il se décroche, tombe sans se déchirer et finit sur notre dalle. |
 | 7 | La salle se détruit d'un coup (planche validée) ou coup par coup (règle des huit coups) ? | Les deux : l'Umbryn arrache murs et toit en sortant, puis chaque coup prend une pièce de ce qui reste. |
 | 9 | Que montre le Hub une fois le jeu fini ? | La dernière fin choisie. On peut rejouer la phase III pour voir les autres. |
-| 10 | Nom de la phase III au menu, et nom sur la jauge ? | « Le Premier » en partie 1, aucun nom ensuite. Le titre de la phase manque : à demander au projet Lore. |
+| 10 | Nom de la phase III au menu, et nom sur la jauge ? | « Le Premier » en partie 1, aucun nom ensuite. Titre de la phase : **[DÉCIDÉ]** « Le serment » / "The Oath" (26 déc.). |
 | 11 | Où va le sort du Difficile, « ses fils nous entourent » ? | En partie 1, après la première rage. |
 | 12 | L'Épreuve se termine-t-elle par le choix ? | Non : après le huitième coup, le tableau de fin. |
 | 13 | Au septième coup, qui pose la main sur notre esprit ? | Le Premier lui-même, tombé près de nous. Pas un fantôme : il est vivant, et la fin « porter » a besoin de lui. |
@@ -421,7 +421,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - **Percer au coup 5** ouvre sa main, il lâche. Il n'est pas blessé. Même chose pour la boule du coup 3 : l'œil se ferme un instant, sans trace.
 - **Le coup 7 est tenir** parce que le Premier est celui qui a dit le premier « je tiendrai » (lore).
 - **Le septième coup** (n° 13) : le Premier est couché sur notre dalle, la seule qui reste, depuis la bascule. Il lève la main et donne sa lumière. Sa lanterne baisse, sans s'éteindre : il reste vivant dans les trois fins.
-- **La huitième ligne [DÉCIDÉ]** : sur la grande cloche sont gravés sept noms et une huitième ligne effacée, celle de l'Umbryn. C'est le grand indice du chapitre, et le huitième coup est le sien. **[PROPOSÉ]** La cloche tourne lentement pendant la partie : à chaque coup, un nom s'éclaire. Au huitième, la lumière passe sur la ligne effacée. Aucun texte ne l'explique, aucun zoom en combat. Les noms restent illisibles, comme l'anneau du Colosse.
+- **La huitième ligne [DÉCIDÉ]** : sur la grande cloche sont gravés sept noms et une huitième ligne effacée, celle de l'Umbryn et de personne d'autre. Les sept noms sont côte à côte, usés par le temps ; le huitième est seul, tout en bas, rayé à coups de lame : l'ordre l'a gratté exprès. C'est le grand indice du chapitre, et le huitième coup est le sien. L'anneau blanc de son œil bat au rythme de la lanterne du Premier. **[PROPOSÉ]** La cloche tourne lentement pendant la partie : à chaque coup, un nom s'éclaire. Au huitième, la lumière passe sur la ligne effacée. Aucun texte ne l'explique, aucun zoom en combat. Les noms restent illisibles, comme l'anneau du Colosse.
 - **Le blanc arrive par étapes.** Chaque couleur éclate, puis reste comme une veine dans l'esprit, qui s'éclaircit. Le dôme garde ses couleurs habituelles, pour que la fatigue reste lisible.
 - **Raté** : 1 PV au Veilleur. Le fantôme attend, la couleur ne vient pas, la même attaque revient. Il faut donc réussir les huit. La pièce du décor casse au premier passage, réussi ou raté ; la reprise n'en casse pas d'autre.
 - **Chaque lumen soigne.** **[DÉCIDÉ]** « On peut aussi recup nos PV par arrivé de lumen », « tout nos PV plutôt? (en facile c'est certain) ». **[PROPOSÉ]** Tous les PV aussi en Normal et en Difficile, à confirmer en jouant. Le soin arrive avec la couleur, après le geste réussi. Le huitième coup n'en donne pas, il ne reste rien à encaisser.
@@ -453,7 +453,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 ## 10. Le choix
 
 **[DÉCIDÉ]**
-- Trois fins (26 déc.) : **Porter**, le trône ; **Briser**, le sol ; **Partager**, la cloche. Avant (25 déc., périmé) : verrouiller (cloche), briser (rayon), porter (éclats). La fin de référence « Porter » n'est pas rediscutée.
+- Trois fins (26 déc.) : **Porter**, le trône ; **Briser**, le sol ; **Partager**, la cloche. Avant (25 déc., périmé) : verrouiller (cloche), briser (rayon), porter (éclats). Les trois se valent, il n'y a plus de fin de référence (26 déc.).
 - Le texte : « Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir. »
 - Ce que le joueur a fait avant ne ferme jamais une fin.
 - Trois choix qui scintillent. On choisit au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun implique, sans la conclusion.
@@ -525,8 +525,8 @@ Aucune n'est la bonne : le devoir, la liberté et la confiance. Le texte à l'é
 - **« Verrouiller » (la cloche)** disparaît : le Premier n'est plus lié à nouveau. La cloche devient « Partager » et dit l'inverse : on appelle les vivants, plus personne n'est enchaîné.
 - **Le dernier texte de verrouiller** (« Ne pouvant se défaire de son serment, le vieil homme reprend sa place. Mais pour combien de temps ? ») n'a plus sa place : personne n'est enchaîné.
 - **« Porter » n'est plus la lanterne** mais le trône : on prend la place du Premier, qui est libéré.
-- **Les cinq textes de chaque fin** (validés le 22 déc.) décrivaient les anciennes fins. Aucun nouveau texte n'est écrit ici : **[À ÉCRIRE]** : Kevin a dit oui (6 h 42 UTC), à proposer dans un fil Sonnet 5.6, puis validation avant tout code ou dessin.
-- **Les images** de « verrouiller » (chant de tour en tour, fanal, berceuse, Veilleur qui redescend seul) ne sont plus la fin « Partager » telle quelle. À redessiner, sans rien inventer avant validation.
+- **Les cinq textes de chaque fin** du 22 déc. sont remplacés. **[DÉCIDÉ]** Nouveaux plans et textes : `docs/decisions/2026-12-26-c7-textes-des-fins.md`.
+- **Les images** de « verrouiller » sont remplacées par les plans de « Partager » (même document). À dessiner.
 - **L'exception du principe du Veilleur** (« personne ne veille plus au sommet, seul le sceau tient ») tombe avec « verrouiller ». Pour « Partager », le lore dit qu'un Lié ne reste scellé que si un Veilleur veille : ici, ce sont les vivants qui veillent.
 
 ### Ce que les chapitres précédents changent
@@ -542,7 +542,7 @@ Aucune n'est la bonne : le devoir, la liberté et la confiance. Le texte à l'é
 - **Les sept Veilleurs viennent toujours** en partie 3, et chacun nous rend nos PV en arrivant. On les a libérés dans la montée. Ce que l'Umbryn garde, c'est l'ombre du géant, jamais le Veilleur.
 - **Le choix du C6** : sacrifiée, la tour VI donne à l'Umbryn une quatrième attaque. Scellée, non.
 - **Au sixième coup**, si la VI est gardée, la cloche sonne et le violet arrive plein. Si elle est perdue, silence : le violet arrive pâle et tremblant, et le coup nous met presque à genoux.
-- **À la fin « Partager »** (ex-« verrouiller »), les tours gardées répondent à la cloche, trois ou deux. **[À TRANCHER]** Garde-t-on cette image ? Pour la Direction, elle prend plus de sens : ce sont les vivants qui acceptent.
+- **À la fin « Partager »** (ex-« verrouiller »), les tours gardées répondent à la cloche, trois ou deux. **[DÉCIDÉ]** Image gardée ; les tours perdues restent muettes, avec un plan sur le Phare Noyé et sa cloche fêlée.
 - Le sort des tours I à V est écrit d'avance : bien ou mal jouer ne le change pas. Seul le choix du C6 est au joueur.
 - Les trois fins restent possibles dans tous les cas. Au septième coup, la lanterne devient blanche même si des couleurs sont arrivées pâles.
 
@@ -570,13 +570,13 @@ Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a �
 
 ## 12. Retour au Hub
 
-**[À TRANCHER n° 9]** Ma version, à reposer sur les fins du 26 déc. (la ligne « Partager » reprend l'ancienne « Verrouiller », la fenêtre fixe et le fanal plus fort ne disent plus « lié à nouveau ») :
+**[DÉCIDÉ]** 26 déc., avec les plans des trois fins :
 
 | Dernière fin choisie | Ce que montre le Hub |
 |---|---|
-| Partager (ex-verrouiller, **[À TRANCHER]**) | la septième fenêtre brûle blanc et fixe, le fanal du C1 est plus fort |
-| Briser | la cloche du centre est fendue, des lanternes s'allument dans toutes les vallées |
-| Porter | une lumière blanche bat doucement au centre, comme le point du tout début |
+| Partager | la cloche du centre est entière, de petites lumières montent les chemins vers les tours, le fanal du C1 est plus fort |
+| Briser | la cloche du centre est fendue, les fenêtres sont éteintes, l'ombre voile le ciel, traversée de perles de lumière ; seule la lanterne blanche du Veilleur brûle |
+| Porter | les fenêtres gardées sont calmes, une lumière blanche bat doucement au centre, comme le point du tout début |
 
 - Les sept tours restent ouvertes. Le Veilleur reste sur le rempart, sinon on ne pourrait plus choisir un chapitre.
 - Rejouer la phase III permet de voir une autre fin.
@@ -639,7 +639,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 
 **[PROPOSÉ]** L'ordre que la Direction t'a proposé (dessins communs, puis les phases en parallèle, puis les cinématiques), avec un changement. Les phases ne peuvent pas toutes se dessiner en parallèle : la partie 1 de la phase III reprend les attaques de la phase II, et la partie 3 reprend les fantômes de la phase I.
 
-1. **Ta liste** de sorts de la montée. Titre de la phase III au projet Lore.
+1. **Ta liste** de sorts de la montée.
 2. **Dessins communs** : fantômes et géants en ombre, pièges de l'escalier, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
 3. **Un essai de fluidité sur le Redmi**, avec la forme finale et l'esprit ensemble. Les dessins du C7 coûtent de 14 à 57 ms par image pour l'Umbryn et jusqu'à 100 ms pour la salle et le Premier (serveur sans carte graphique, notes du projet). Rien n'est mesuré sur téléphone. Mieux vaut le savoir avant de tout dessiner.
 4. **Phase I et phase II**, en parallèle.
