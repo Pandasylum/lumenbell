@@ -4,7 +4,7 @@
 //   node references.js --verif [base]          -> sans navigateur (job « site ») : chaque image a son accord et son empreinte ; par rapport à la base de la PR, une image changée ou retirée sans accord neuf échoue
 // L'accord cite Kevin mot pour mot, ou à défaut la phrase de la décision qui rapporte son accord ; ces mots doivent se lire dans la décision.
 // Une scène = une ligne de tests/references.json : comment y aller, ses instants, la planche ou la décision qui la valide. Seul ce que Kevin a validé y entre.
-// L'image ne dépend ni de l'heure, ni du hasard, ni de la machine : temps simulé (horloge.js), une suite de tirages par fonction (espion de squelette-page.js).
+// L'image ne dépend ni de l'heure, ni du hasard, ni de la machine : temps simulé (horloge.js), une suite de tirages par fonction (espion de squelette-page.js), un seul navigateur (NAVIGATEUR).
 // Vu : ce qui se voit à la taille d'un téléphone posé, au ~quart de la définition. Pas vu : une ligne d'un pixel, un mouvement entre deux instants, ce qui n'a pas d'instant ici, et si une image neuve est belle.
 const fs=require('fs'),path=require('path'),cp=require('child_process'),sha=b=>require('crypto').createHash('sha1').update(b).digest('hex').slice(0,12);
 const {cite}=require('./pieces');
@@ -14,6 +14,17 @@ const L=480,H=216,QUAL=.72,HZ=30,VUE=120;   /* VUE : ms peintes avant chaque pho
    Réglé sur les défauts du 26 décembre : docs/decisions/2026-12-26-verrous-visuels.md */
 const TOL={bloc:6,blocs:3};
 const POLICE='--font-render-hinting=none';   /* sinon chaque machine ajuste les lettres à sa façon : six titres changeaient dans la CI */
+/* Le navigateur qui a pris les images, et le seul qui les juge. D'une version à l'autre, dix pixels bougent de deux tons ; la compression en fait dix blocs, et la CI refusait une image que rien n'avait changée.
+   La machine en a une autre ? Celle-ci est téléchargée une fois, à la source de Google, et contrôlée. En changer, c'est reprendre les images qui bougent : même code du jeu, planche, accord de Kevin. */
+const NAVIGATEUR={version:'159.0.8154.112',sha256:'698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802'};
+async function navigateur(args=[POLICE]){const {version,sha256}=NAVIGATEUR,b=await require('./launch')(args).catch(()=>null);if(b&&b.version()===version)return b;if(b)await b.close();
+  const nom='chrome-headless-shell-linux64',dos=path.join(require('os').homedir(),'.cache/lumenbell-navigateur'),la=path.join(dos,version),exe=path.join(la,nom,'chrome-headless-shell');
+  if(!fs.existsSync(exe)){fs.mkdirSync(dos,{recursive:true});const tmp=fs.mkdtempSync(path.join(dos,'tmp-')),zip=path.join(tmp,'n.zip');   /* rangé d'un coup : deux tests lancés ensemble ne se gênent pas */
+    try{cp.execFileSync('curl',['-sSfL','--retry','3','-m','300','-o',zip,`https://storage.googleapis.com/chrome-for-testing-public/${version}/linux64/${nom}.zip`]);
+      const vu=require('crypto').createHash('sha256').update(fs.readFileSync(zip)).digest('hex');if(vu!==sha256)throw new Error('empreinte '+vu);
+      cp.execFileSync('unzip',['-q',zip,'-d',path.join(tmp,'n')]);if(!fs.existsSync(exe))try{fs.renameSync(path.join(tmp,'n'),la)}catch(e){if(!fs.existsSync(exe))throw e}}
+    catch(e){throw new Error(`images de référence : navigateur ${version} introuvable (${e.message.split('\n')[0]}). Sans lui, aucun verdict.`)}finally{fs.rmSync(tmp,{recursive:true,force:true})}}
+  return require('playwright').chromium.launch({args,executablePath:exe})}
 const lis=()=>JSON.parse(fs.readFileSync(BASE,'utf8')),ecris=J=>fs.writeFileSync(BASE,'{\n'+Object.entries(J).map(([c,C])=>`${JSON.stringify(c)}:{\n`+Object.entries(C).map(([k,d])=>` ${JSON.stringify(k)}:${JSON.stringify(d)}`).join(',\n')+'\n}').join(',\n')+'\n}\n')   /* une scène par ligne */;
 const fichier=(ch,sc,t)=>`${ch}/${sc}-${String(t).replace('.','_')}.webp`;
 
@@ -80,11 +91,11 @@ function verif(base){const J=lis(),errs=[],git=(...a)=>cp.execFileSync('git',a,{
   if(fs.existsSync(DOS))for(const ch of fs.readdirSync(DOS))for(const f of fs.readdirSync(path.join(DOS,ch)))if(!cites.has(ch+'/'+f))errs.push(`${ch}/${f} : citée par aucune scène`);
   return errs}
 
-module.exports={film,sorts,PHOTO,octets,compare,verif,TOL,L,H};
+module.exports={navigateur,film,sorts,PHOTO,octets,compare,verif,TOL,L,H};
 if(require.main===module)(async()=>{const a=process.argv.slice(2);
   if(a[0]==='--verif'){const errs=verif(a[1]);console.log('errs',JSON.stringify(errs,null,1));process.exitCode=errs.length?1:0;return}
   const ch=a.shift(),i=a.indexOf('--accord'),ac=i>=0?accord(a.splice(i,2)[1]):null,J=lis();if(!J[ch]){console.log("voir l'en-tête de tests/references.js");process.exitCode=2;return}
-  const D=Object.entries(J[ch]).filter(([k])=>!a.length||a.includes(k)),errs=[],T0=Date.now(),b=await require('./launch')([POLICE]),pg=await b.newPage();fs.rmSync(path.join(SORTIE,ch),{recursive:true,force:true});fs.mkdirSync(path.join(SORTIE,ch),{recursive:true});
+  const D=Object.entries(J[ch]).filter(([k])=>!a.length||a.includes(k)),errs=[],T0=Date.now(),b=await navigateur(),pg=await b.newPage();fs.rmSync(path.join(SORTIE,ch),{recursive:true,force:true});fs.mkdirSync(path.join(SORTIE,ch),{recursive:true});
   const joue=async D=>{const R={},F=D.filter(([,d])=>!d.sort),S=D.filter(([,d])=>d.sort);
     await Promise.all([...Array.from({length:3},async()=>{for(let x;x=F.shift();)try{R[x[0]]=await film(b,ch,x[0],x[1],errs)}catch(e){errs.push(`${ch} ${x[0]} : ${e.message.split('\n')[0]}`)}}),S.length?sorts(b,ch,S,errs).then(o=>Object.assign(R,o)):0]);return R};
   const ecarts=async(D,R,vieille)=>{const E=[];for(const [sc,d] of D)for(const t of d.t){const n=(R[sc]||{})[t],v=vieille(sc,t);if(!n)continue;const r=v?await compare(pg,v,n):{n:1e9};if(r.n>=TOL.blocs)E.push({sc,d,t,n,r,f:fichier(ch,sc,t)})}return E};

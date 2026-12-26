@@ -110,8 +110,7 @@ function hero(u){const D=2.9,L=280+AV;if(u<D){const q=u/D,f=.45;return{pose:'wal
 const CAM=[[0,1.6,60,400],[2.0,1.45,260,400],[3.7,1.22,565,400],[4.4,1.27,560,400],[5.06,1.42,570,400],[5.2,1.3,560,400],[6.1,1.36,590,400],[6.9,1.3,590,400],[7.2,1.25,570,400],[8.5,1.2,560,400],[8.9,1.24,540,400],[A.step+.16,1.15,510,322],[A.cri[1]-.05,1.17,500,322],[A.cri[1]+.2,1.06,480,286],[11.2,1,480,270]];
 function cam(u){let n=1;while(n<CAM.length-1&&CAM[n][0]<u)n++;const a=CAM[n-1],b=CAM[n],q=sm(w(u,a[0],b[0])),s=secousse(u);return[mix(a[1],b[1],q),mix(a[2],b[2],q)+s[0],mix(a[3],b[3],q)+s[1]]}
 /* poussière douce, dans la lumière de la lune */
-let PSP=null;function poudre(x,y,v,k,seed){if(v<=0||v>=1.5)return;if(!PSP){PSP=document.createElement('canvas');PSP.width=PSP.height=64;const c=PSP.getContext('2d'),g=c.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(140,150,116,.62)');g.addColorStop(.5,'rgba(112,126,98,.34)');g.addColorStop(1,'rgba(90,106,84,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}
-  const q=v/1.5,al=Math.min(1,v/.06)*(1-q)*(1-q);for(let j=0;j<7;j++){const sd=(j-3)/3,r=(12+30*sec(q)*(.7+RN(seed+j)*.5))*k,xx=x+sd*(20+92*sec(q))*k,yy=y-(4+RN(seed+j+9)*20*sec(q))*k;X.save();X.globalAlpha*=al*.85;X.drawImage(PSP,xx-r*1.5,yy-r*.8,r*3,r*1.6);X.restore()}}
+function poudre(x,y,v,k,seed){LB.matiere.poussiere(X,x,y+3,v,(k||1)*140,(k||1)*56,(seed|0)%50,{dur:1.5,v:.55,g:14})}
 /* bandes fines, et l'image qui s'ouvre */
 const bandes=u=>{const k=1-ez(w(u,A.bandes[0],A.bandes[0]+A.bandes[1]));if(k>0){X.fillStyle='#000';X.fillRect(0,0,W,26*k);X.fillRect(0,H-26*k,W,26*k)}if(u<.6){X.fillStyle='rgba(0,0,0,'+(1-u/.6)+')';X.fillRect(0,0,W,H)}};
 const PENTE={3:[.52,.72],4:[.55,.55],5:[-.42,.95]};

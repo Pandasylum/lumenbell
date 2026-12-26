@@ -23,12 +23,10 @@ function croissant(c,x,y,rx,ry,a0,a1,e,col,rot){if(e<.3||rx<=0||ry<=0)return;con
 function onde(c,x,y,rx,ry,e,T,seed,n){if(e<1.1)return;n=n||5;for(let i=0;i<n;i++){const a=(i+R(i,seed)*.5)/n*TAU+seed,l=TAU/n*(.55+.4*R(i,seed+3)),k=.65+.5*R(i,seed+5),s=1-.05*R(i,seed+9);
     croissant(c,x,y,rx*s,ry*s,a,a+l,e*k,T[0]);croissant(c,x,y,rx*s,ry*s,a+l*.06,a+l*.94,e*k*.62,T[1]);croissant(c,x,y,rx*s,ry*s,a+l*.18,a+l*.8,e*k*.28,T[3])}}
 /* étoile de choc irrégulière, trois tons */
-function etoile(c,x,y,r,n,T,seed,rot){if(r<1)return;for(const[m,i]of[[1,0],[.78,1],[.52,2],[.28,3]]){c.fillStyle=T[i];c.beginPath();for(let j=0;j<n*2;j++){const a=(rot||0)+j/(n*2)*TAU,q=j%2?r*.3*m:r*m*(.55+.45*R(j,seed));const X=x+cos(a)*q,Y=y+sin(a)*q;j?c.lineTo(X,Y):c.moveTo(X,Y)}c.closePath();c.fill()}}
+function etoile(c,x,y,r,n,T,seed,rot){if(r<1)return;const a=rot||0;LB.matiere.etoile(c,x,y,r,n,a,T[1]);LB.matiere.etoile(c,x,y,r*.6,n,a+.3,T[3])}
 /* éclat : lames effilées qui fusent du point d'impact ; q de 0 à 1 */
-function eclat(c,x,y,q,rr,n,T,seed,g){if(q<=0||q>=1)return;const a1=eo3(q),a0=eo3(max(0,q-.16-.1*q));
-  for(let i=0;i<n;i++){const a=(i+.7*R(i,seed))/n*TAU+seed,v=.42+.58*R(i,seed+1),w=(3.2+5*R(i,seed+2))*(1-q)*min(1.6,rr/110),r0=rr*v*a0*.96,r1=rr*v*a1+3,co=cos(a),si=sin(a)*.86,f=(g||0)*q*q,A=[[x+co*r0,y+si*r0+f*.7],[x+co*(r0+r1)/2,y+si*(r0+r1)/2+f*.86],[x+co*r1,y+si*r1+f]];
-    trait(c,A,w,T[0],com);trait(c,A,w*.68,T[1],com);if(i%2)trait(c,A,w*.32,T[3],com)}
-  if(q<.4)etoile(c,x,y,rr*.52*(1-q/.4)*min(1,.4+q*8),7,T,seed+2,seed+q)}
+function eclat(c,x,y,q,rr,n,T,seed,g){if(q<=0||q>=1)return;const m=LB.matiere,t=m.rampe(T),G=[];if(q<.6)m.boom(c,x,y,q*.6,rr*.34,{ton:t,nuit:t,dur:.36,seed:seed|0,sansF:1});
+    for(let i=0;i<n*3;i++){const a=i*2.4+seed,z=rr*(.3+.7*m.H(i,seed+1))*(1-(1-q)*(1-q));G.push([x+Math.cos(a)*z,y+Math.sin(a)*z*.86+30*q*q,(1.4+3*m.H(i,seed+2))*(1-q),i+q*8])}m.grains(c,t,G,.86,.95)}
 /* goutte : larme orientée selon sa course */
 function goutte(c,x,y,vx,vy,r,col){if(r<.4)return;const a=at2(vy,vx),l=min(4.2,1.4+hyp(vx,vy)*.008);c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.beginPath();c.moveTo(-r*l,0);c.quadraticCurveTo(-r*.4,-r,r*.3,-r*.9);c.quadraticCurveTo(r*1.25,-r*.4,r*1.25,0);c.quadraticCurveTo(r*1.25,r*.4,r*.3,r*.9);c.quadraticCurveTo(-r*.4,r,-r*l,0);c.fill();c.restore()}
 /* gerbe : gouttes balistiques ; e en secondes, dir = sens dominant */
@@ -37,8 +35,7 @@ function gerbe(c,x,y,e,n,v,dir,T,seed){if(e<=0)return;for(let i=0;i<n;i++){const
 function ecailles(c,x,y,e,n,v,seed,sx,sy){for(let i=0;i<n;i++){const d=.6+.6*R(i,seed);if(e<=0||e>d)continue;const a=R(i,seed+1)*TAU,s=v*(.35+.65*R(i,seed+2)),X=x+(R(i,seed+6)-.5)*(sx||0)+cos(a)*s*e,Y=y+(R(i,seed+7)-.5)*(sy||0)+(sin(a)*s*.8-v*.5)*e+v*2.2*e*e,k=1-e/d,l=(3+5*R(i,seed+3))*(.4+.6*k),r=a+e*(R(i,seed+4)-.5)*22,h=l*(.25+.6*Math.abs(sin(e*9+i)));if(Y>GY+6)continue;
     c.save();c.translate(X,Y);c.rotate(r);c.fillStyle=ROU[i%3];c.beginPath();c.moveTo(-l,-h*.4);c.lineTo(-l*.2,-h);c.lineTo(l,-h*.3);c.lineTo(l*.6,h*.8);c.lineTo(-l*.7,h*.6);c.closePath();c.fill();c.fillStyle=ROU[3];c.beginPath();c.moveTo(-l,-h*.4);c.lineTo(-l*.2,-h);c.lineTo(l,-h*.3);c.lineTo(-l*.1,-h*.45);c.closePath();c.fill();c.restore()}}
 /* poussière au ras du pont : volutes plates poussées par le choc */
-function pous(c,x,y,dir,q,s,T){if(q<=0||q>=1)return;const e=eo3(q);c.save();c.globalAlpha*=.8*min(1,(1-q)*1.7);for(const[k,m,dx,dy]of[[0,1,0,0],[1,.7,-1.5,-2],[2,.34,-2.5,-4]]){c.fillStyle=T[k];c.beginPath();for(let i=0;i<10;i++){const u=i/9,r=s*(.05+.085*R(i,3)+.05*sin(PI*u))*(.45+.75*e)*m*(1-.6*q*(.4+u)),X=x+dir*s*(.05+e*(.25+1.15*u)),Y=y-r*.5-s*(.03+.2*e*R(i,5)*sin(PI*min(1,u+.2)));if(r<.6)continue;c.moveTo(X+dx+r,Y+dy);c.ellipse(X+dx,Y+dy,r*1.25,r*.8,0,0,TAU)}c.fill()}
-  for(let i=0;i<3;i++){const u=.35+i*.28,r=s*(.1+.03*i)*(.5+.6*e)*(1-q*.6);croissant(c,x+dir*s*e*(.3+1.1*u),y-r*.7-s*.09*e,r*1.3,r,dir>0?-1.9:PI-.9,dir>0?.9:PI+1.9,r*.3,T[2],0)}c.restore()}
+function pous(c,x,y,dir,q,s,T){LB.matiere.bouffee(c,LB.matiere.rampe(T),x+dir*s*.5,y,q,s*.62,s*.34,5,{dur:1,vx:dir*s*.45,v:.45,g:14})}
 const POUS=['#23303a','#3d4c50','#74827c'];
 /* marques de son : croissants qui partent d'une cloche dans une direction */
 const son=(c,x,y,rx,ry,ap,e,T,rot)=>{croissant(c,x,y,rx,ry,-ap,ap,e,T[0],rot);croissant(c,x,y,rx*.985,ry*.985,-ap*.9,ap*.9,e*.62,T[1],rot);croissant(c,x,y,rx*.965,ry*.965,-ap*.7,ap*.7,e*.26,T[3],rot)};

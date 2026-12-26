@@ -41,6 +41,7 @@ const P4DA=(()=>{
         const tOut=Math.min(th.tb+.3,th.done?th.okT+.2:1e9);let T=null;
         eds.push(p=>{T=D.piege(gt,p,th.t0,hs,tOut)});
         fxs.push(c=>{if(T)D.piegeFx(c,gt,T,th.t0,tOut);
+          if(T)SUR.cloches(c,th,T,th.tb);
           for(const h of hs){
             const E=DA3();E.ride(c,D.HXM(),(gt-h)/.8,120);E.ride(c,D.HXM(),(gt-h-.12)/.8,80,.8)}});   // planche : l'eau ondule en cercles à chaque coup de la cloche
         if(!th.done&&gt>th.ta)S.shake=Math.max(S.shake,3)}
