@@ -1,7 +1,7 @@
 {
 "ch1":{
  "intro":{"va":"CINE.play(()=>{})","t":[3,9,15,21,27,33],"sha":{"3":"67423eed16ed","9":"e8fcb32d4c5a","15":"f50b7d92cb17","21":"8af44f355b0d","27":"3c06e2a772ee","33":"a2acb310f264"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "outro":{"va":"OUTRO.play(()=>{})","t":[4,12,20,28,36,43],"sha":{"4":"ef2cb5b62238","12":"c8a285b61bc8","20":"7c4f5540a6c8","28":"36a4f94ddb48","36":"a2c2d5ca000d","43":"c6c6fc33745a"},"accord":{"date":"2026-12-24","mots":"c'est mieux et fluide entre les deux","decision":"docs/decisions/2026-12-24-c1-fin-continue.md"}},
+ "outro":{"va":"OUTRO.play(()=>{})","t":[4,12,20,28,36,43],"sha":{"4":"692e492c65f6","12":"c8a285b61bc8","20":"7c4f5540a6c8","28":"36a4f94ddb48","36":"a2c2d5ca000d","43":"c6c6fc33745a"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}},
  "p1-entree":{"phase":1,"t":[1.5,3.5],"sha":{"1.5":"038ec78b27e3","3.5":"b0ce653b7dbd"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p1-repos":{"phase":1,"va":"repos","t":[0.5],"sha":{"0.5":"b4510e747ccb"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p1-fin":{"phase":1,"va":"startFinal()","t":[1,3.2,4.4],"sha":{"1":"2bd811b1a044","3.2":"e47a95b8d181","4.4":"29c85073ff6e"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
@@ -17,20 +17,20 @@
  "p1-fureur":{"sort":"fureur1","t":[-0.1,3.8,4.6],"sha":{"-0.1":"21414f08df93","3.8":"7f2dd3d6f403","4.6":"6bb11aee18cc"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p2-griffes":{"sort":"griffes","t":[-0.1],"sha":{"-0.1":"84f9d1d0518b"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p2-ailes":{"sort":"ailes","t":[-0.1],"sha":{"-0.1":"502a9ef64ea9"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "p2-debris":{"sort":"debris","t":[-0.15,1.6],"sha":{"-0.15":"a2e40c929f53","1.6":"42de5676cabe"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
+ "p2-debris":{"sort":"debris","t":[-0.15,1.6],"sha":{"-0.15":"af0aa04763c2","1.6":"42de5676cabe"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}},
  "p2-rage":{"sort":"griffesqueue","t":[-0.1,1.5,3],"sha":{"3":"ecbc04b36672","-0.1":"c7bd57e2f9c5","1.5":"5ec2803c5879"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-guerre":{"sort":"guerre","t":[-0.1],"sha":{"-0.1":"cf8d5f03e71d"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-grele":{"sort":"grele","t":[0.1],"sha":{"0.1":"719ac8388faf"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-charge":{"sort":"charge","t":[-0.1,0.7,1.4],"sha":{"-0.1":"fbdcfe647d95","0.7":"aecbe77113a0","1.4":"e69a20c2b6f5"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-boule":{"sort":"boule","t":[-0.1,1],"sha":{"1":"1640e4f97941","-0.1":"e85301e0941b"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-ondes":{"sort":"ondes","t":[-0.1],"sha":{"-0.1":"fd6f3815e9f8"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "p3-rale":{"sort":"rale","t":[1,3.4,4.4],"sha":{"1":"ab61898b2f1a","3.4":"58ebc4d7c05f","4.4":"2ee36ea53612"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "p3-dernier":{"sort":"dernier","dk":"hard","t":[1.7,5,8.6],"sha":{"5":"1df053c83795","1.7":"3e608090e2be","8.6":"9b8cb6165672"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}}
+ "p3-rale":{"sort":"rale","t":[1,3.4,4.4],"sha":{"1":"ab61898b2f1a","3.4":"3d3a4ccff199","4.4":"2ee36ea53612"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}},
+ "p3-dernier":{"sort":"dernier","dk":"hard","t":[1.7,5,8.6],"sha":{"5":"1df053c83795","1.7":"67aeab024486","8.6":"9b8cb6165672"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}}
 },
 "ch2":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"83394b92d89a","10":"1f6548a2fc4c","16":"1e18b72ea19b","22":"591530f23ccd","28":"a450416f67ef"},"accord":{"date":"2026-12-23","mots":"je valide tout","decision":"docs/decisions/2026-12-23-c2-intro-outro.md"}},
  "outro":{"va":"document.querySelector('#outroBtn').click()","t":[4,10,16,22,28],"sha":{"4":"4c116b3883a9","10":"5ca4f4bb4633","16":"786dd0902842","22":"e9c4e4da8405","28":"2900d5d85b31"},"accord":{"date":"2026-12-23","mots":"je valide tout","decision":"docs/decisions/2026-12-23-c2-intro-outro.md"}},
- "p1-entree":{"phase":1,"t":[1.5,3.5],"sha":{"1.5":"f4ac681bb682","3.5":"0d8490c240ae"},"accord":{"date":"2026-12-23","mots":"tout me semble bien","decision":"docs/decisions/2026-12-23-voix-animations.md"}},
+ "p1-entree":{"phase":1,"t":[1.5,3.5],"sha":{"1.5":"f4ac681bb682","3.5":"e11eec98ba26"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}},
  "p1-repos":{"phase":1,"va":"repos","t":[0.5],"sha":{"0.5":"b62a365cb305"},"accord":{"date":"2026-12-21","mots":"si parfait, je valide","decision":"docs/decisions/2026-12-21-voix.md"}},
  "p1-fin":{"phase":1,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"32c7bdc146e7","1.5":"ff4c1f01bcb5","3.5":"6e977e1d14bc"},"accord":{"date":"2026-12-25","mots":"Le reste me semble ok","decision":"docs/decisions/2026-12-25-c2-contres-finaux.md"}},
  "p2-entree":{"phase":2,"t":[1.5,3.5],"sha":{"1.5":"c8a12aaad17f","3.5":"303a7903a8e4"},"accord":{"date":"2026-12-23","mots":"ça me semble bien","decision":"docs/decisions/2026-12-23-ancien-animations.md"}},
@@ -46,7 +46,7 @@
  "p1-danse":{"sort":"danse","t":[0.1,3],"sha":{"3":"be12aa5d17bd","0.1":"8a1bf60937b4"},"accord":{"date":"2026-12-26","mots":"Tout les vortex ok, glace, plante, foudre ok","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p2-harpon":{"sort":"harpon","t":[-0.1],"sha":{"-0.1":"320cb6745c4d"},"accord":{"date":"2026-12-22","mots":"valide oui","decision":"docs/decisions/2026-12-22-c2-sorts-lisibles.md"},"dedans":"S.rust=null"},
  "p2-vague":{"sort":"vague","t":[-0.1,0.5],"sha":{"-0.1":"3c0d320fc4de","0.5":"3971ac206a10"},"accord":{"date":"2026-12-26","mots":"Oui, bien la","decision":"docs/decisions/2026-12-26-effets-communs.md"},"dedans":"S.rust=null"},
- "p2-lame":{"sort":"lame","t":[-0.1,1.5],"sha":{"-0.1":"57cc2499d35b","1.5":"9b894c769513"},"accord":{"date":"2026-12-26","mots":"Oui, bien la","decision":"docs/decisions/2026-12-26-effets-communs.md"},"dedans":"S.rust=null"},
+ "p2-lame":{"sort":"lame","t":[-0.1,1.5],"sha":{"-0.1":"57cc2499d35b","1.5":"29963bf13ffc"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"},"dedans":"S.rust=null"},
  "p2-double":{"sort":"double","t":[-0.1,1],"sha":{"1":"d9e630f33a33","-0.1":"f76e124b7ade"},"accord":{"date":"2026-12-26","mots":"Oui, bien la","decision":"docs/decisions/2026-12-26-effets-communs.md"},"dedans":"S.rust=null"},
  "p3-foudre":{"sort":"foudre","t":[-0.05],"sha":{"-0.05":"a3dee89ee1f9"},"accord":{"date":"2026-12-26","mots":"Tout les vortex ok, glace, plante, foudre ok","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-pics":{"sort":"pics","t":[-0.05],"sha":{"-0.05":"dbaa726da38d"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
@@ -69,7 +69,7 @@
  "p3-entree":{"phase":3,"t":[1.5,3.5],"sha":{"1.5":"6624bda0c182","3.5":"a7918f466a27"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"172714500419"},"accord":{"date":"2026-12-21","mots":"valide","decision":"docs/decisions/2026-12-21-c3-souche-cerf.md"}},
  "p3-fin":{"phase":3,"va":"S.cnt={t0:gt};S.bossHp=1;damage(1)","t":[1.5,3.5,6],"sha":{"6":"0103c57e653d","1.5":"0bce19fdd992","3.5":"a934c40846a0"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "p1-ecorce":{"sort":"ecorce","t":[-0.1],"sha":{"-0.1":"1c091f0a0a59"},"accord":{"date":"2026-12-22","mots":"valide","decision":"docs/decisions/2026-12-22-c3-sorts-lisibles.md"}},
+ "p1-ecorce":{"sort":"ecorce","t":[-0.1],"sha":{"-0.1":"b4e65baec491"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}},
  "p1-roses":{"sort":"roses","t":[-0.05],"sha":{"-0.05":"295627e77a1c"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"1080bb0fb37f"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
  "p1-cortege":{"sort":"cortege","t":[-0.1],"sha":{"-0.1":"2843556d92a6"},"accord":{"date":"2026-12-26","mots":"Oui, je valide","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
@@ -82,9 +82,9 @@
  "p2-glands":{"sort":"glands","t":[0,2],"sha":{"0":"50bac0fed280","2":"aaa6563e48f4"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"0c2a8a4da740","0.5":"57981e1b2db3"},"accord":{"date":"2026-12-26","mots":"Tout les vortex ok, glace, plante, foudre ok","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
  "p3-rondef":{"sort":"rondef","t":[-0.1,0.5],"sha":{"-0.1":"ceadb2f35a43","0.5":"e9bd76953537"},"accord":{"date":"2026-12-26","mots":"Tout les vortex ok, glace, plante, foudre ok","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"bb50933d7ad8"},"accord":{"date":"2026-12-26","mots":"oui alors","decision":"docs/decisions/2026-12-26-images-stables.md"}},
+ "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"fc2f2afb619b"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}},
  "p3-reveil":{"sort":"reveil","t":[0,2],"sha":{"0":"c3e55eef30b1","2":"f3e21cebec7a"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}},
- "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"2d0cee71e78d","2":"2f49eafa29dd"},"accord":{"date":"2026-12-26","mots":"effet de feu et d'explosion tres beau, on part sur ce modèle?","decision":"docs/decisions/2026-12-26-effets-communs.md"}}
+ "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"e52e240e0cb4","2":"b1cc54bc407f"},"accord":{"date":"2026-12-27","mots":"cerf, 3 coups plus d'impact, sinon fusionne","decision":"docs/decisions/2026-12-27-relecture-images-c1-c3.md"}}
 },
 "ch4":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"a11cab427f92","10":"84e337123a2f","16":"35ebd57a1b5b","22":"83234a9260a8","28":"0cb6c20507c6"},"accord":{"date":"2026-12-23","mots":"OK","decision":"docs/decisions/2026-12-23-c4-films.md"}},
