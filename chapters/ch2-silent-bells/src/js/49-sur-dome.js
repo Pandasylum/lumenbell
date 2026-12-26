@@ -117,6 +117,36 @@ function retard(L,u){const p=L.th.find(q=>q.pousse&&q.k==='lame');return p&&u>6.
 /* ce qui reste du dôme sous le sort qui vient de passer, et ce que le dôme porte (0 : rien, le sort va sur le Veilleur) */
 const reste=()=>{const e=etat();return e.pa?1-cl((gt-e.pa.okT)/TENIR.apres):0},porteur=()=>{const e=etat();return e.k*e.z},centre=()=>etat().X;
 const tenuPar=(th,fin)=>{if(gt<fin||th.kd==null)th.kd=porteur();return th.kd};   // ce que le dôme porte est gardé à la fin : le sort finit sur ce qu'il a trouvé
+/* un souffle (ou une aspiration : inv) de la Sans-Fond : une nappe d'eau et d'écume (LB.matiere.flot, la coulée commune à tout le jeu) sur le trajet de LB.flot. Dôme levé, elle l'épouse par-dessus ; absent ou brisé, elle traverse le Veilleur.
+   o : source, contact, fin, fronts (heures où une vague touche le bord : la nappe s'y gonfle), coul (planches emportées) ; ce que le dôme porte est gardé à la fin, le sort finit sur ce qu'il a trouvé */
+const SF_T={D:[.3,.28,.3],ep:78,mi:.44,corps:36,bec:.3,v:560,ton:.46,al:.96,embruns:[22,15,.8],ecume:13,gonfle:.5,filets:5,long:.2,gouttes:40};let FL=null;
+function souffle(c,th,o){const D=SF_T.D,X=centre();if(!FL||FL.X!==X)FL=Object.assign(LB.flot(X,G,R,D,TENIR.passe),{X});if(gt<o.contact-D[0]-.05||gt>o.fin+D[1]+D[2])return;
+  const k=tenuPar(th,o.fin),T=FL.fin,S0=o.source,M=LB.matiere,at=(l,a)=>FL.chemin(S0,l,SF_T.ep,cl((o.inv?T-a:a)/T)*T,k),av=o.inv?D[2]+D[1]:D[0]+.05;   // av : de sa sortie au bord du dôme
+  const d0=o.contact-av,d1=o.fin-(o.inv?D[1]+D[2]-.12:D[0]-.14),a1=Math.min(T,gt-d0),a0=Math.max(0,gt-Math.max(d1,d0+.2));if(a1-a0<.05)return;
+  /* épaisseur : fine à la bouche, pleine au dôme ; effilée à la tête et à la queue ; chaque vague la gonfle en passant */
+  const bout=a=>{const h=cl((a1-a)/SF_T.bec),q=cl((a-a0)/.2);return(a1<T?Math.sqrt(h)*(1.18-.18*h):1)*(a0>0?q:1)},bosse=a=>{let g=0;for(const f of o.fronts||[]){const e=(gt-f+av-a)/.07;g=Math.max(g,Math.exp(-e*e))}return 1+SF_T.gonfle*g},
+    pres=a=>{const e=(o.inv?T-a:a)/D[0];return.3+.7*cl(e)},W=a=>SF_T.corps*bout(a)*bosse(a)*pres(a),lig=(l,w)=>M.trajet(u=>at(l,lp(a0,a1,u)),u=>w(lp(a0,a1,u)),0,1,22);
+  /* la nappe, d'un seul dessin : par-dessus le dôme quand il est levé ; sans dôme, derrière le Veilleur, qui garde sa silhouette dans l'eau (il ne passe devant lui que de l'écume) */
+  const nappe=f=>{const g0=c.globalAlpha;c.save();if(k>.06)coupe(c,etat().r+1);c.globalAlpha=g0*SF_T.al*f;
+    M.flot(c,lig(SF_T.mi,W),gt,'mer',SF_T.ton,SF_T.v,5);
+    /* l'écume : sur le dos de la nappe, et une lisière plus fine au ras du dôme */
+    const e=['#9adccb','#d6f4e9','#ffffff'];M.flot(c,lig(.93,a=>SF_T.ecume*bout(a)*bosse(a)*pres(a)*(.8+.3*Math.sin(a*31-gt*13))),gt,e,.7,SF_T.v,0);M.flot(c,lig(.04,a=>SF_T.ecume*.5*bout(a)*pres(a)),gt,e,.6,SF_T.v,0);
+    if(a1<T-.02){/* la tête se déchire en écume */const B=[];for(let i=0;i<14;i++){const l=H1(i,11),p=at(l,Math.max(0,a1-.02-.09*H1(i,12)-.1*Math.pow(Math.abs(l-.5)*2,2)));B.push([p[0],p[1],(8+13*H1(i,13))*(.8+.2*Math.sin(gt*17+i*2))*pres(a1)])}M.nuage(c,e,B,.75,.9)}
+    c.restore()};
+  if(k<.98)nappe(1-k);
+  poser(c,()=>{const g0=c.globalAlpha;if(k>.02)nappe(k);
+    /* sans dôme : l'eau se fend sur lui ; l'écume jaillit de son côté frappé, passe au-dessus de sa tête et à ses pieds, et se referme derrière lui */
+    if(k<.98){const[n,ray,al]=SF_T.embruns,sens=o.inv?1:-1,lieu=D[0]+D[1]/2,f=cl((a1-lieu)/.05)*cl((lieu+.1-a0)/.12);
+      if(f>0){const B=[];for(let i=0;i<n;i++){const b=gt*3.2+H1(i,21),u=b-Math.floor(b),x=-34+150*u*(.7+.5*H1(i,22)),h=i%3?1:-1,o_=Math.exp(-Math.pow((x-6)/52,2)),y=h>0?G-46-(24+34*o_)*(.85+.4*H1(i,23)):G-3-7*H1(i,23);
+          B.push([X+sens*x,y,ray*(.45+.7*H1(i,24))*(h>0?1:.7)*Math.sqrt(Math.sin(PI*Math.min(1,u*.97+.03)))])}
+        c.save();c.globalAlpha=g0*(1-k)*al*f;M.nuage(c,['#9adccb','#d6f4e9','#ffffff'],B,.8,.9);c.restore()}}
+    /* tenu : quelques filets sur le dos de la nappe ; puis des gouttes */
+    if(k>.3)for(let i=0;i<SF_T.filets;i++){const pe=.44+.3*H1(i,1),l=1+.16*H1(i,2),h0=d0+pe*H1(i,3);for(let n=Math.max(0,Math.floor((gt-h0-T-.4)/pe));;n++){const de=h0+n*pe;if(de>gt||de>d1)break;const a=gt-de,q=SF_T.long,P=[];
+        for(let j=0;j<=12;j++){const e=a-q*(1-j/12);if(e<0||e>T)continue;const p=at(l,e);P.push([p[0],p[1],(1+2*H1(i,4))*Math.sin(PI*j/12)*Math.min(1,e*9,(T-e)*7)])}
+        if(P.length>3)FL.lame(c,P,.9*cl((k-.3)/.6),'rgba(232,255,248,.7)')}}
+    c.fillStyle='rgba(236,255,250,.9)';c.beginPath();for(let i=0;i<SF_T.gouttes;i++){const de=d0+(Math.max(.1,d1-d0))*H1(i,5),a=gt-de;if(a<0||a>T)continue;const h=H1(i,6),p=at(h<.75?.9+.5*h:-.03,a),z=(1+2.2*H1(i,7))*Math.min(1,a*8,(T-a)*5);c.moveTo(p[0]+z,p[1]);c.arc(p[0],p[1],z,0,TAU)}c.fill();
+    if(o.coul)for(let i=0;i<o.coul;i++){const a=gt-(d0+Math.max(.1,d1-d0)*(i+.5*H1(i,8))/o.coul);if(a<0||a>T)continue;const p=at(.35+.6*H1(i,9),a);c.save();c.globalAlpha=g0*Math.min(1,a*6,(T-a)*4);NV.planche(c,p[0],p[1],gt*5+i,34+22*H1(i,3));c.restore()}
+  })}
 /* le son des cloches qui l'encerclent : de chaque gueule partent des ondes qui touchent le bord du dôme à l'heure du coup, s'y écrasent et courent dessus ; sans dôme, elles se referment sur lui.
    L : [{m, h}] gueule et heure du coup */
 const lame=LB.flot(0,0,R,[1,1,1]).lame,CL_T={vol:.34,n:3,pas:.06,ouv:.5,court:.3,ferme:.1};
@@ -129,4 +159,4 @@ function cloches(c,th,L,fin){const k=tenuPar(th,fin)*(gt<fin?1:reste()),X=centre
         /* puis elle court sur la courbe, des deux côtés du choc */
         if(k>.05&&w>0&&w<CL_T.court){const f=w/CL_T.court,e=1-Math.pow(1-f,2),h=cl(A/PI)*PI;for(const s of[-1,1]){const P=[];for(let j=0;j<=16;j++){const b=h+s*lp(Math.max(0,e-.45),e,j/16)*1.7;if(b<0||b>PI)continue;const p=pt(b,r+3+i*5);P.push([p[0],p[1],6.4*Math.sin(PI*j/16)*(1-f)])}if(P.length>3){lame(c,P,1.6,`rgba(150,240,255,${.4*k})`);lame(c,P,.8,`rgba(244,255,255,${.95*k})`)}}}}
       if(u>0&&u<.25){const p=k>.5?E:[X,Y];lueur(c,p[0],p[1],70,'214,250,255',.7*(1-u/.25))}})})}
-return{cloches,reste,porteur,centre,H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
+return{souffle,coupe,cloches,reste,porteur,centre,H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
