@@ -62,15 +62,15 @@ function premier(c,F,t,a){if(F.grand)return EA.peint(c,t,a,F.grand);const q=corp
 const H0={hx:40,hy:-62,sa:-1.394,q:0,iy:1,cape:0,capeUp:0,vent:1,pr:0,pv:0,lr:0,lv:0,tete:0,dx:0,glow:.3},SAUT=[.27,.36,64];
 /* gestes : tap (t le coup), saut (t le passage), tenir (de, t la fin, rel relâché) ; mal : l'instant où il est touché */
 function veilleur(c,F,t,a){let ps='idle',o={},dy=0,dx=0,al=1,dome=null,garde=null;const opt=(k,q)=>{ps=k;o=q};const N=K.corpsGarde;
-  for(const b of F.beats){if(b.rate)continue;if(b.k==='tap'&&t>b.t-.13&&t<b.t+.5){const u=t-(b.t-.13);opt('block',{k:1,anim:N(Math.min(u,.2),t-b.t>=0?t-b.t:-1)});if(t<b.t+.42)garde=[u,t<b.t+.2?1e3:(.13+.2),t-b.t]}
+  for(const b of F.beats){if(b.rate)continue;if(b.k==='tap'&&t>b.t-.13&&t<b.t+.5){const u=t-(b.t-.13);opt('block',{k:1,anim:N(Math.min(u,.2),t-b.t>=0&&!b.vide?t-b.t:-1)});if(t<b.t+.42)garde=[u,t<b.t+.2?1e3:(.13+.2),b.vide?-1:t-b.t]}
     if(b.k==='saut'){const u=(t-(b.t-SAUT[0]))/(SAUT[0]+SAUT[1]),v=(t-(b.t-SAUT[0]-.1))/.1;if(u>0&&u<1){dy=-SAUT[2]*Sn(PI*Math.pow(u,.92));const f=Sn(PI*u);opt('idle',{breath:false,anim:{iy:1-.1*f,capeUp:.3*(u<.5?-.3:1)*f+.1,cape:.2*f,vent:2.4,lr:12*f,lv:7*f,pr:5*f,pv:-6*f,q:-.05*Sn(TAU*u)}})}else{const g=v>0&&v<1?Sn(PI*v*.5):t>=b.t+SAUT[1]&&t<b.t+SAUT[1]+.22?1-(t-b.t-SAUT[1])/.22:0;if(g>0)opt('idle',{breath:false,anim:{iy:1-.13*g,capeUp:.1*g}})}}
     if(b.k==='tenir'&&t>b.de&&t<b.t+.22){dome=sm(w(t,b.de,b.de+.16))*(1-sm(w(t,b.t,b.t+.2)));if(t<b.t+.05)opt('hold',{anim:K.corpsDome(t-b.de,b.coups?b.coups.reduce((m,h)=>t>=h?t-h:m,-1):-1,.5*w(t,b.t-.5,b.t))})}}
-  const H=F.H&&F.H.find(h=>t>=h.t&&t<h.t+h.d);let l=null;if(H){const p=H.f(t-H.t);dx=p.dx;opt('idle',{breath:false,hand:[p.hx,p.hy],sa:p.sa,L:79,glow:p.glow,anim:{q:p.q,iy:p.iy,cape:p.cape,capeUp:p.capeUp,vent:p.vent,pr:p.pr,pv:p.pv,lr:p.lr,lv:p.lv,tete:p.tete}})}
+  const H=F.H&&F.H.find(h=>t>=h.t&&t<h.t+h.d);let l=null;/* l'image passe : sa cape et rien d'autre */for(const h of F.passe||[]){const d=t-h;if(ps==='idle'&&d>-.05&&d<.95){const f=Sn(PI*w(d,-.05,.95));opt('idle',{breath:true,anim:{iy:1-.03*f,cape:.35*f,capeUp:.3*f,vent:1+2*f}})}}if(H){const p=H.f(t-H.t);dx=p.dx;opt('idle',{breath:false,hand:[p.hx,p.hy],sa:p.sa,L:79,glow:p.glow,anim:{q:p.q,iy:p.iy,cape:p.cape,capeUp:p.capeUp,vent:p.vent,pr:p.pr,pv:p.pv,lr:p.lr,lv:p.lv,tete:p.tete}})}
   for(const h of F.mals||(F.mal?[F.mal]:[])){const d=t-h;if(d>=0&&d<.95){dome=null;garde=null;const e=Math.exp(-d*3.2);dx=-44*(1-Math.exp(-d*9))*(1-sm(w(d,.5,.95)));ps='hurt';o={k:sm(1-w(d,.1,.95)),rot:-.2*e}}}
   if(F.chute&&t>F.chute){ps='down';o={}}
   c.save();c.translate(dx,0);c.fillStyle=`rgba(5,4,12,${.44+.24*dy/64})`;c.beginPath();c.ellipse(HX,GY+1,42+12*dy/64,5,0,0,TAU);c.fill();c.translate(0,dy);const r=LB.drawWatcher(c,HX,GY,ps,a,{id:'p',lanternCol:'#ffe066',...o});c.restore();if(r&&r.lx!=null)l=[r.lx+dx,r.ly+dy];
   return{l,dome,garde}}
-function defenses(c,F,t,a,v){if(v.garde)K.garde(c,HX,GY,v.garde[0],v.garde[1],{ch:v.garde[2]>=0?v.garde[2]:-1,tm:a,L:v.l});for(const b of F.beats)if(b.k==='tap'&&!b.rate)K.arret(c,GARDE[0],b.y||GARDE[1],t-b.t,{sol:GY+3,seed:3+Math.round(b.t*10)%7});
+function defenses(c,F,t,a,v){if(v.garde)K.garde(c,HX,GY,v.garde[0],v.garde[1],{ch:v.garde[2]>=0?v.garde[2]:-1,tm:a,L:v.l});for(const b of F.beats)if(b.k==='tap'&&!b.rate&&!b.vide)K.arret(c,GARDE[0],b.y||GARDE[1],t-b.t,{sol:GY+3,seed:3+Math.round(b.t*10)%7});
   if(v.dome>0)K.dome(c,HX,GY,{a:v.dome,t:a,ca:-.5,ch:F.beats.reduce((m,b)=>(b.coups||[]).reduce((m,h)=>t>=h&&t-h<.6?t-h:m,m),-1)});if(F.brise!=null)K.brise(c,HX,GY,RD,(t-F.brise)/LB.DOME_CRUSH,{bleu:1})}
 let GU=null;ESP.guide(()=>GU);
 /* des morceaux qui s'éteignent sur la dalle */

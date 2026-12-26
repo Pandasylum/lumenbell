@@ -51,7 +51,7 @@ const PLANS=[{g:'Entrée',id:'ent',lab:'Il se lève',fait:entree},{g:'Entrée',i
  ...S4.map(n=>({g:'Ses sorts',id:n,lab:SORTS[n].nom,rate:1,fait:m=>suite([n],m)})),
  {g:'Ses sorts',id:'cha2',lab:'La chaîne, ensuite',rate:1,fait:m=>suite(['chaine'],m,{deja:1})},
  {g:'Combos',id:'co1',lab:'Éclats, chaîne',rate:1,dif:1,fait:combo(['eclats','chaine'],0)},{g:'Combos',id:'co2',lab:'Chaîne, rayon',rate:1,dif:1,fait:combo(['chaine','rayon'],1)},{g:'Combos',id:'co3',lab:'Éclats, chaîne, cloche',rate:1,dif:1,fait:combo(['eclats','chaine','cloche'],1)},{g:'Combos',id:'par',lab:'Il pare',dif:'D',fait:m=>suite(['chaine','eclats'],{d:'D',rate:0},{us:1,contre:pareC})},
- {g:'Ses rages',id:'r1',lab:'Première rage',rate:1,dif:1,fait:m=>rage('r1',m)},{g:'Ses rages',id:'r2',lab:'Deuxième rage',rate:1,dif:'D',fait:m=>rage('r2',m)},{g:'Ses rages',id:'ult',lab:'L’ultime',rate:1,dif:1,fait:m=>rage('ult',m)},
+ {g:'Ses rages',id:'fei',lab:'La feinte, la première fois',rate:1,dif:'ND',fait:m=>rage('fei',m)},{g:'Ses rages',id:'r1',lab:'Première rage',rate:1,dif:1,fait:m=>rage('r1',m)},{g:'Ses rages',id:'r2',lab:'Deuxième rage',rate:1,dif:'D',fait:m=>rage('r2',m)},{g:'Ses rages',id:'ult',lab:'L’ultime',rate:1,dif:1,fait:m=>rage('ult',m)},
  {g:'La suite',id:'use',lab:'Ses blessures',fait:usure},{g:'La suite',id:'def',lab:'La défaite',fait:defaite},{g:'La suite',id:'tr3',lab:'Vers la phase III',fait:versIII}];
 return{plans:PLANS,init(){PR.init();ARM.init();SL.init({ferme:1})},vue(pc){VUE.pc=pc},cuire(k){SL.cx=480;SL.cuire(Math.min(2.4,k*1.15))},
  scene(i,m){const p=PLANS[i];p.C=p.C||{};const d=p.dif&&(p.dif===1||p.dif.includes(m.d))?m.d:p.dif&&p.dif!==1?p.dif[0]:'N',k=d+(p.rate&&m.rate?1:0);return p.C[k]||(p.C[k]=p.fait({d,rate:p.rate&&m.rate}))},

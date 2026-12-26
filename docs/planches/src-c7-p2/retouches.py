@@ -21,8 +21,11 @@ const filB=(c,L,s,n,v)=>{const P=[];for(let i=0;i<=24;i++)P.push(K6.bz(L,i/24));
 """
 def courbe(s):  # une lisière simulée a plus de quatre points : on la suit telle quelle
     return un(s,"const bz=(r,k)=>{","const bz=(r,k)=>{if(r.length>4){const f=Math.max(0,Math.min(.99999,k))*(r.length-1),i=Math.floor(f),u=f-i;return[r[i][0]+(r[i+1][0]-r[i][0])*u,r[i][1]+(r[i+1][1]-r[i][1])*u]}")
-def sommet(s):  # le souffle d'un coup couche les drapeaux ; l'emblème est tissé dans sommet.js (LB.tisse)
-    return un(s,"const X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16","const vt=SL.vent||[0,0];t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0])*u*u+u*u*(16-62*vt[0])")
+def sommet(s):  # le souffle d'un coup et la brise couchent les drapeaux ; les nuages sortent du ciel cuit (vivant.js)
+    s=un(s,"const X=(u,s)=>x+s*w/2+Math.sin(t*1.250+ph-u*3.400)*12*u*u+u*u*16","const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-ph*.5);t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0]+5*ra)*u*u+u*u*(16-62*vt[0]+20*ra)")
+    s=un(s,"  for(const q of [[-60,150,","  if(!VIF)for(const q of [[-60,150,")
+    s=un(s,"nue=(z,sd,b,h,larg)=>","nue=(z,sd,b,h,larg,lx)=>");s=un(s,"lx:LU[0]+270,","lx:lx||LU[0]+270,");s=un(s,"for(const [x,rgb,a] of [[120,","if(!lx)for(const [x,rgb,a] of [[120,")
+    return un(s,"return{init,fond,avant,sonne,","return{nue,HN,CO,init,fond,avant,sonne,")
 def chaines(s):  # la même chaîne partout où il est
     i=s.index('function premier(c,x,y,t,o){');h,b=s[:i],s[i:]
     for a in ('chaine(c,dos,','chaine(c,dev,','chaine(c,[[Hp[0]'):
@@ -90,6 +93,11 @@ def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 :
     s=un(s,"{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,a,ra,","{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,a:TL[0],ec:TL[1],ra,")
     s=un(s,"const d=fin(c,s,B,8e5);let A;","const d=fin(c,s,B,8e5);const TL=US.taille(a,a+(P.av==null?0:P.av-P.a));let A,HB=null;")
     s=un(s,"[A.att[0][0]+C(P.la)*20,A.att[0][1]+S(P.la)*20]","[A.att[0][0]+C(P.la)*(66+HB.gl),A.att[0][1]+S(P.la)*(66+HB.gl)]")
+    # o.arme 0 à 1 : l'encre prend toute l'arme, fer compris (vrai coup) ; o.image : une image de lui, qui ne pèse pas sur la dalle (feinte)
+    s=un(s,"sm(w(nn,.38,.54)),15,41);","Math.max(sm(w(nn,.38,.54)),cl((o.arme||0)*2)),15,41);")
+    s=un(s,"sm(w(nn,.78,.98)),15,47)","Math.max(sm(w(nn,.78,.98)),sm(cl((o.arme||0)*2-1))),o.arme?34:15,47)")
+    s=un(s,"coule([L_(LL*.5),L_(LL+34)]","coule([L_(LL*.5),L_(LL+(o.arme?74:34))]")
+    s=un(s,"if(vis>.05)for(const [p,l]","if(vis>.05&&!o.image)for(const [p,l]")
     return un(s,"return{esprit,homme,E1,IMP}","return{esprit,homme,E1,IMP,R0,LL}")
 ACC=r'''const EC_=()=>DC/(DC-EC[1]);function accoudoir(c){const q=(a,b,h)=>tp(a,b,h),L=[q(-30,56,28),q(-30,56,126),q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,59,126),q(30,56,126),q(30,44,126),q(30,44,28),q(30,56,28)],b=q(33,50,139);c.save();c.beginPath();/* face, bout avant, tablette */for(const P of [[q(-30,56,28),q(-30,56,126),q(30,56,126),q(30,56,28)],[q(30,56,28),q(30,56,126),q(30,44,126),q(30,44,28)],[q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,41,126),q(36,59,126)]]){let s=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length];s+=p[0]*n[1]-n[0]*p[1]});if(s<0)P.reverse();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()}c.moveTo(b[0]+8.4*b[2],b[1]);c.arc(b[0],b[1],8.4*b[2],0,TAU);c.clip();if(SL.C)c.drawImage(SL.C,-AI+glisse(EC_()),-140,1300,680);else met(c,Q.bati);c.restore()}'''
 PLANS=r"""/* le mur plein entre deux baies : la colonne y est adossée. Sans lui on voyait le ciel entre le poteau et l'arche */
@@ -106,13 +114,14 @@ def salle(s):  # le décor fixe est peint une fois, en deux calques (SL.cuire) :
     # quand la caméra voyage (SL.voyage), chaque point glisse selon sa distance : la lune à peine, les poteaux du fond un peu, le sol rangée par rangée, le sceau reste le repère
     s=un(s,"const pj=(X,h,Z)=>{const s=DC/(DC-Z);return[VX+(X-VX)*s,","let VOY=0;const SCEAU=.932,glisse=s=>VOY*(1-s/SCEAU);\nconst pj=(X,h,Z)=>{const s=DC/(DC-Z);return[VX+(X-VX)*s+glisse(s),")
     s=un(s,"return[px+Math.cos(a)*rx*k,py+Math.sin(a)*ry*k+(d||0)]}","const y=py+Math.sin(a)*ry*k;return[px+Math.cos(a)*rx*k+glisse((y-HY)/132),y+(d||0)]}")
-    s=un(s,"fond(c,t,s,o){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680);c.save();","fond(c,t,s,o){if(SL.C&&!SL.cuit){c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();c.drawImage(SL.C0,-AI+glisse(0),-140,1300,680);{const v=SL.vent?SL.vent[0]:0;/* le souffle chasse les nuages */if(v>.02){const k=SL.C0.width/1300;for(let y=322;y<430;y+=3){const u=cl((y-322)/40),d=-44*v*u*u*(3-2*u);c.drawImage(SL.C0,0,(y+140)*k,SL.C0.width,3*k,-AI+glisse(0)+d,y,1300,3.4)}}}plans(c);voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}if(SL.cuit!==2){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680)}c.save();")
+    s=un(s,"fond(c,t,s,o){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680);c.save();","fond(c,t,s,o){if(SL.C&&!SL.cuit){c.save();c.beginPath();c.rect(-AI,-140,1300,680);c.clip();c.drawImage(SL.C0,-AI+glisse(0),-140,1300,680);c.save();c.translate(glisse(0),0);VIF.ciel(c,t,{v:SL.vent?SL.vent[0]:0,rep:cl((Math.abs(o&&o.ba||0)-.03)/.09)});lune(c,t,s);c.restore();plans(c);VIF.salle(c,t,glisse);voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}if(SL.cuit!==2){c.fillStyle='#0a0e28';c.fillRect(-AI,-140,1300,680)}c.save();")
     s=un(s,"/* parallaxe : le lointain suit un peu la caméra */c.save();","if(SL.cuit!==2){c.save();")
-    s=un(s,"lune(c,t,s);c.restore();met(c,Q.sol);const r0","lune(c,t,s);c.restore()}if(SL.cuit===1){c.restore();return}met(c,Q.sol);const r0")
+    s=un(s,"S7.fond(c,t,o);lune(c,t,s);c.restore();met(c,Q.sol);const r0","S7.met(c,S7.F.ciel);c.restore()}if(SL.cuit===1){c.restore();return}met(c,Q.sol);const r0")
     s=un(s,"met(c,Q.bati);voiles(c,t);","met(c,Q.bati);if(!SL.cuit)voiles(c,t);")
     s=un(s,"if(FERME)filets(c,t,(o.sc","if(SL.cuit);else if(FERME)filets(c,t,(o.sc")
-    s=un(s,"decor(c,t,o){o=o||{};","""voyage(v){VOY=v},glisse,cuire(k){const f=q=>{const e=document.createElement('canvas');e.width=Math.round(1300*k);e.height=Math.round(680*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,170*k,140*k);SL.cuit=q;SL.fond(g,3.1,{t:3.1},{sc:.5});return e};VOY=0;SL.C=null;const a=f(1),b=f(2);SL.cuit=0;SL.C0=a;SL.C=b},
+    s=un(s,"decor(c,t,o){o=o||{};","""voyage(v){VOY=v},glisse,cuire(k){const f=q=>{const e=document.createElement('canvas');e.width=Math.round(1300*k);e.height=Math.round(680*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,170*k,140*k);SL.cuit=q;SL.fond(g,3.1,{t:3.1},{sc:.5});return e};VOY=0;SL.C=null;VIF.init();const a=f(1),b=f(2);SL.cuit=0;SL.C0=a;SL.C=b},
 decor(c,t,o){o=o||{};""")
+    s=un(s,"c.globalAlpha=(.82+.18*Math.sin(t*.45+q[5]))","c.globalAlpha=(.82+.18*Math.sin(t*.45+q[5]))*(1-.4*VIF.voile(t))")
     s=un(s,"breche(c);estrade(c);","breche(c);piles(c);estrade(c);")
     s=un(s,"function baie(c,i){",PLANS+"\nfunction baie(c,i){")
     s=un(s,"c.translate(-(SL.cx-480)*.3,0);met(c,Q.cadre)","const z=SL.zoom||1,q=1+(z-1)*1.7;c.translate(SL.cx,270);c.scale(q,q);c.translate(-SL.cx-(SL.cx-480)*.3,-270);met(c,Q.cadre)")

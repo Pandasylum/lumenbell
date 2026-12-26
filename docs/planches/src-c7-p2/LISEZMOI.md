@@ -57,3 +57,12 @@ Le bloc (`MOR`, `morceau`) a les profils et les tons de `balustre` (salle.js), j
 
 ## Proposé, pas dessiné (réponse à Kevin, 26 déc., 13 h 16 UTC : « rage trop bateau », « un percer pour conclure les rages », « 5/6 mouvement »)
 Chaîne : sauter, puis tenir (le bloc tourne autour de nous). Éclats : deux blocages au lieu de trois. Rage 1 : bloquer, feinte, tenir, sauter, percer le poignet. Rage 2 : sauter, tenir et relâcher, bloquer, feinte, tenir, percer le dos. Ultime : bloquer, tenir, feinte, sauter, tenir et relâcher, percer le cœur ; en Difficile, marteler avant de percer. Feinte : l'arme de l'esprit reste blanche. Aucune en Facile.
+
+## Le fond vivant (`vivant.js`, demande de Kevin du 26 décembre)
+
+La salle et le ciel gardent leur dessin. `SL.C0` ne contient plus que la nuit, les étoiles et la lune ; `VIF` pose par-dessus la mer de nuages (trois rangs qui défilent sans couture, éclairés autour de la lune), les bancs qui passent devant la lune, les fanaux des tours, une étoile filante rare. Dans la salle : ombre des nuages sur les dalles, gravier qui tombe de la voûte ouverte, rafales dans les drapeaux, rayons plus faibles quand un banc couvre la lune. Une seule brise pour tout, réglée dans `RG` et `BA`.
+Coût mesuré sans carte graphique, 1440 x 810 : 50 ms par image avant, 63 après. Le mélange d'un rang n'est refait que tous les deux points de dérive.
+
+## La feinte (`rages.js`, plan `fei`)
+
+`image(t,d)` : une image transparente de l'esprit frappe et nous traverse ; lui ne bouge pas. Ni ombre au sol, ni secousse. Vrai coup : l'encre prend toute l'arme (`G.arme`), lueur violette (`feuO`), ombre sur la dalle (`ombreA`). Bloquer l'image coûte 1 PV. Dans une rage : `['feinte', t, d]` dans la liste `L`. La lecture reste à juger par Kevin.
