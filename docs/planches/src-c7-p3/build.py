@@ -84,7 +84,7 @@ def script(p):
     # l'étoffe : la largeur de chaque maille ne change jamais, elle se calcule une fois
     js=un(js,"const larg=(i,j)=>{const a=col(","const LM=[],larg=(i,j)=>LM[i*NN+j]??(LM[i*NN+j]=larg_(i,j)),larg_=(i,j)=>{const a=col(")
     # la matière de ses sorts : les effets communs (LB.matiere), ce fichier ne choisit que les tons
-    js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
+    js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js','29-matiere-plante.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
     js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S,F);if(hal)")
