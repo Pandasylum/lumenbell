@@ -17,3 +17,10 @@ Suite de `2026-12-26-c5-tour-volume.md` (niveau accepté par Kevin). Son retour 
 - **Le vieil homme assis** : deux jambes, pieds à plat.
 - Fluidité : l'escalier coûte autant par image qu'avant ; la chambre 5 % de plus.
 - Défauts réglés : 3, 7, 11, 13 à 20.
+
+## Village de l'intro et fin
+- **Ciel en trois plans** : nuages (`D5.nuee`, masses pleines, bas défait, sans trait) et crêtes (`D5.crete`) glissent moins que les maisons quand la caméra bouge.
+- **Maisons** : chacune sa fenêtre, sa cheminée, son manteau de cendre ; pignon en planches, volet perdu. Le toit qui se vide laisse son bord nu.
+- **Cendre qui tombe** : `D5.lache`, mottes et poudre, à la place des filets droits ; `CINE5.rase`, nappe basse au sol.
+- **Brèche de la fin** : épaisseur du mur pierre par pierre, plus de moellons posés à cheval sur le bord ; braises effilées, arêtes usées.
+- Défauts réglés : 2, 5, 8, 9, 10, 11, 31. Restent au Chapitre VI : 1 et 32 (dernier plan, sa tour).

@@ -585,3 +585,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : l'escalier de la phase II est repeint. Verrière en fer rouillé, marches usées, vraie balustrade ; les pierres qui tombent ont des facettes et une ombre douce.
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : sur téléphone, l'image remplit tout l'écran jusque dans les effets ; le rempart casse pierre par pierre, le chemin du village mène vraiment à la porte de la tour.
 - 26 déc. 2026 · Chapitre IV : sur téléphone, l'ombre du grand contre et le givre de l'intro vont jusqu'aux vrais bords de l'écran. L'épée de la Sentinelle tient enfin d'un seul morceau.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : le village de l'intro est repeint. Les nuages et les montagnes ont enfin de la distance, chaque maison est différente, et dans la fin le mur s'ouvre pierre par pierre.

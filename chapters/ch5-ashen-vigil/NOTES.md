@@ -10,3 +10,4 @@
 - 26 déc. 2026, chambre : tout meuble par `MEUB5` (`40-p3-meubles.js`), bois par `veines` et `arete` (`TOIT`), mur taillé par `tailleMur`. Un tas qui monte pendant un sort se cuit une fois (`tasC`).
 - 26 déc. 2026, escalier : `D5.peau`, `balafre`, `cavite`, `pas`, `K5.arete` ; tout débris de pierre par `caillou5` (31), ombre au sol par `K5.ombre`.
 - 26 déc. 2026 : leçon Percer (`enLecon`, `delai`, `lecon()` dans `20-combat.js`) : en phase I, l'ouverture attend l'appui jusqu'à la première réussite.
+- 26 déc. 2026, dehors : nuages `D5.nuee`, crêtes `D5.crete`, cendre qui se détache `D5.lache`, nappe au sol `CINE5.rase` (garder la pièce `rase5`). Dans `X5.lieu`, ciel, nuages et crêtes sont trois pièces (`x5f`, `x5n`, `x5c`).
