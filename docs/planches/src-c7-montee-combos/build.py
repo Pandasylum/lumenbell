@@ -67,6 +67,24 @@ if N>1:
     js=un(js,"P=SO!=null?G.sor(SO):G.p(g==null?-9:g)","P=SO!=null?G.sor(SO):GS.P&&k===SALLE&&k?GS.P:G.p(g==null?-9:g)")
     # le détail coloré suit la pose : q[4], s'il est donné, le règle seul
     js=un(js,"const D=I.det.map(q=>[q[0],q[1],q[2],(.34+.66*arme)*","const D=I.det.map(q=>[q[0],q[1],q[2],(q[5]!=null?1:.34+.66*arme)*")
+if N>1:
+    # sa chute à lui après le contre (chutes.js, geantN.js), aux temps de la casse commune
+    js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
+    js=un(js,"casse:cs>=0?cs:null,de:","chute:GS.chute,casse:cs>=0?cs:null,de:")
+if N>1:
+    # notre esprit : un geste par salle, le choc au même instant (DC). Hache : il bondit et l'abat en retombant ; faux : du ras des dalles vers le haut ; lame : de haut en bas, jusqu'au sol
+    def cles(k,debut,neuf):
+        global js
+        i=js.index(debut);j=js.index('...fin_]',i);js=js[:i]+neuf+js[j:]
+    if N==2:
+        cles(1,"[.42,-18,-126,-1.95,-.16,.7,2,242]","[.36,-10,-84,-1.7,-.2,.7,2,240],[.62,-30,-128,-2.5,-.3,1.4,2.4,268],[.96,24,-142,-1.75,-.06,2.2,2,350],[DC,66,-98,-.36,.34,2.3,-6,392,1],[1.36,60,-66,.3,.42,1.2,2,397],[1.6,58,-66,.34,.4,.9,2,397],")
+        js=un(js,"if(k)ESP.arme(c,u,E);ESP.corps(c,u,E);","const bond=128*Math.sin(Math.PI*Math.pow(w(u,.5,DC),.85));c.save();c.translate(0,-bond);if(k)ESP.arme(c,u,E);ESP.corps(c,u,E);c.restore();")
+        js=un(js,"if(k)ESP.entaille(c,[[b[0]-70,b[1]-[0,46,-40,-4,40,-30][k]],[b[0],b[1]],[b[0]+80,b[1]+[0,60,-60,-22,56,-62][k]]],cs,13);","if(k)ESP.entaille(c,[[b[0]-172,b[1]-120],[b[0]-168,b[1]-30],[b[0]-150,b[1]+70]],cs,13);")
+    if N==3:
+        cles(2,"[.42,-34,-84,-3.5,-.12,.7,2,240]","[.4,-6,-86,.7,-.06,.7,2,240],[.72,-46,-74,2.2,-.24,1,2.4,238],[.98,14,-70,1.35,-.02,1.9,3,322],[DC,64,-104,-.5,.28,2.4,-6,392,1],[1.4,34,-146,-1.7,.04,1.6,-2,397],[1.62,30,-146,-1.78,.02,.9,0,397],")
+    if N==4:
+        cles(3,"[.42,-20,-100,-.42,-.12,.6,1.6,238]","[.42,-18,-124,-1.7,-.14,.6,1.6,238],[.74,-26,-142,-2.1,-.24,1,2.2,226],[.99,34,-140,-1.3,.02,1.9,2,262],[DC,70,-112,-.5,.26,2.4,-6,304,1],[1.36,58,-58,.62,.44,1.4,2,309],[1.62,56,-58,.66,.42,.9,2,309],")
+        js=un(js,"if(k)ESP.entaille(c,[[b[0]-70,b[1]-[0,46,-40,-4,40,-30][k]],[b[0],b[1]],[b[0]+80,b[1]+[0,60,-60,-22,56,-62][k]]],cs,13);","if(k)ESP.entaille(c,[[b[0]-46,b[1]-150],[b[0]-66,b[1]],[b[0]-92,b[1]+170]],cs,13);")
 def bout(t,a,b):i=t.index(a);return t[i:t.index(b,i)]
 CH=lambda c,f:(RD/'chapters'/c/'src/js'/f).read_text(encoding='utf-8')
 PIECES=''  # les pièces du chapitre de chaque géant, lues dans ses sources, jamais recopiées
@@ -117,18 +135,18 @@ if N>1:
         'eau':((10,40,50),(22,84,98),(47,143,152),(92,184,186),(158,222,216),(228,249,245),(251,255,253)),
         'rouille':((32,18,14),(66,36,26),(112,66,42),(160,102,66),(206,152,108),(238,206,172),(252,240,222)),
         'feuilles':((20,30,12),(42,66,26),(84,122,42),(134,164,66),(184,208,106),(232,246,178),(252,255,236)),
-        'fleurs':((52,24,40),(110,46,78),(178,84,122),(220,132,160),(242,182,196),(252,226,228),(255,250,248)),
+        'fleurs':((48,31,42),(94,60,78),(150,102,118),(196,150,158),(230,198,200),(248,233,230),(255,251,248)),
         'encre':((6,10,30),(12,24,62),(26,50,110),(52,92,164),(110,160,214),(196,226,246),(248,253,255)),
         'pages':((44,66,100),(86,122,162),(136,172,206),(180,208,230),(214,232,244),(240,249,253),(255,255,255)),
         'cendre':((34,30,42),(70,62,78),(112,102,116),(156,146,154),(200,190,192),(236,228,222),(255,252,246)),
         'vent':((22,14,42),(53,33,95),(96,66,160),(142,108,204),(188,160,236),(232,220,255),(253,250,255)),
-        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'255,190,206',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
+        'obsidienne':((12,7,24),(30,18,58),(62,36,116),(110,70,178),(166,122,234),(222,200,255),(252,246,255))}.items()})+",HA={eau:'150,232,224',rouille:'226,160,110',feuilles:'206,236,130',fleurs:'248,208,212',encre:'110,170,230',pages:'200,226,246',cendre:'240,226,206',vent:'180,140,250',obsidienne:'170,110,255'},VI_={eau:'#e6fff8',rouille:'#f0c8a0',feuilles:'#e8f8b0',fleurs:'#ffe0e8',encre:'#bfe0ff',pages:'#ffffff',cendre:'#fff2dc',vent:'#eadcff',obsidienne:'#d8c2ff'},ton=(n,f)=>{const o=TN;TN=n||'feu';try{return f()}finally{TN=o}},halo=(c,x,y,r,col,a)=>LB.da.glow(c,x,y,r,HA[TN]||col,HA[TN]?a*.55:a),vif=col=>VI_[TN]||col,sombre=col=>HA[TN]?'#101428':col,TO=(v,a)=>{const G=GA[TN]||GF;let i=0;while(i<G.length-2&&v>G[i+1][0])i++;const A=G[i],B=G[i+1],")
     F6=un(F6,"voil6=tn=>VOIL6[tn]||(VOIL6[tn]=LB.voiles((v,a)=>TM(tn,v,a),cale).nuage)","voil6=tn=>{const t=TN,id=tn+t;return VOIL6[id]||(VOIL6[id]=LB.voiles((v,a)=>ton(t,()=>TM(tn,v,a)),cale).nuage)}")
     F6=un(F6,"if(h<3||w<1)return;","if(h<3||w<1||TN!=='feu')return;");F6=un(F6,"if(l<5)return;","if(l<5||TN!=='feu')return;")
     F6=un(F6,"return{T,H2,masse,","return{ton,halo,vif,sombre,T,H2,masse,")
     jeu1=jeu1.replace('LB.da.glow(','F6.halo(').replace("'#ffd58a'","F6.vif('#ffd58a')").replace("'#ffc27a'","F6.vif('#ffc27a')").replace("'#2c0a18'","F6.sombre('#2c0a18')")
 JEU=F6
-i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
+i=js.index(M.own('scenes.js').split('\n',1)[0]);js=js[:i]+JEU+PIECES+'\n'.join(own(f).replace('/*JEU1*/',jeu1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=1.02*TG[0]' if N==1 else 'EGT=GO.L[SALLE].s*TG[SALLE]') for f in ['gestes1.js','combo1.js','combo2.js']+([] if N==1 else ['effets.js','moteur.js','chutes.js']+(['vague2.js'] if N in(2,4) else [])+[f'geant{N}.js',f'combos{N}.js'])+['suite6.js'])+'\n'+js[i:]
 a="{const G=['l0','s0a','s0b','salle']";i=js.index(a);j=js.index("PLANS[0].lab='L’arrêt complet'}",i)+len("PLANS[0].lab='L’arrêt complet'}")
 js=js[:i]+"{const V=PLANS.find(p=>p.id==='salle');PLANS.length=0;PLANS.push(...SO7[SALLE].map((_,v)=>planCombo(SALLE,v)))}"+js[j:]
 import base64
