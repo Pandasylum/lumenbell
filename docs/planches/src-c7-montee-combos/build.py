@@ -81,6 +81,9 @@ if N==2:
     PIECES+="const D2=(()=>{const {cl,lp}=OM,PI=Math.PI,TAU=PI*2,G=424,R=RD,Z={marge:3,sol:11,pied:46,bosse:30,pente:.66,fond:26};let E={k:0,z:1,r:R,X:HX,pa:null};const etat=()=>E,TL=new Map(),NV={reserve:m=>m,toile:(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}};"+bout(b,'function coupe(','\nconst sur=')+'\n'+bout(b,'const PROF=','/* la vague du Phare')+bout(b,'const vague=','\n/* les vagues des phases')+";return{met:e=>E={X:HX,r:R,pa:null,...e},vague,coupe}})();\n"
     PIECES+="const B2=(()=>{let ctx=null;"+bout(d,'const CALE_FX=','/* clou forg')+";return{planche:(c,x,y,a,L)=>{ctx=c;plancheCale(x,y,a,L)}}})();\n"
 if N==6:  # le Dragon
+    # sa chute à lui, en attendant la prise commune (contres2.js)
+    js=un(js,"fini=casse(c,O,mort,","fini=(o.casse!=null&&o.chute||casse)(c,O,mort,")
+    js=un(js,"casse:cs>=0?cs:null,de:","chute:G6.chute,casse:cs>=0?cs:null,de:")
     # la pose vient du combo ; son poitrail s'ouvre dans le corps, avant l'aile, la patte et le cou ; la plaie est celle du Chapitre VI
     js=un(js,"const dragon=(g,P,t)=>{","const dragon=(g,P,t)=>{if(P.combo)return G6.dessine(g,P,t);")
     js=un(js,"...{NR,NO,DN}}","...{NR,NO,DN,BL,K6}}")
