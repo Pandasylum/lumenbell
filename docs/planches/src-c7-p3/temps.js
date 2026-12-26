@@ -1,0 +1,16 @@
+/* ================= Les temps communs : ce que ses rages et ses combos reprennent d'une partie à l'autre ================= */
+const HIT=F=>{const S=F.suite,d=S&&S[S.length-1];return d&&!F.m.rate&&d.tc!=null?d.tc+F.ct.h:1e9};
+const ombre=L=>L.map(q=>({...q,ton:'o',ec:.4}));
+const TETE=[[604,196],[596,206],[612,214]];
+const REPOS=[[0,{}]],tempsR=(o)=>({pause:'lourd',fin:.12,coups:()=>[],clesH:REPOS,av:[],ar:[],gestes:()=>[],...o});
+/* il rugit : la bouche du ventre s'ouvre, la salle se ferme ; le pantin est hissé puis reposé */
+const criS=tempsR({nom:'Il rugit',dur:1.7,bruits:[[.25,'cri',1.1],[.3,'vide',1]],sec:[[.35,9],[.8,6]],vent:u=>.9*sm(w(u,.2,.5))*(1-sm(w(u,1.2,1.9))),susp:u=>{const k=sm(w(u,.2,.6))*(1-sm(w(u,1.2,1.62)));return[6*Sn(u*9)*k,-34*k]},clesH:[[0,{}],[.4,{a:.12,ra:.3,bx:6,by:-3,tr:1}],[1.2,{a:.05}],[1.68,{...B0,by:7}]],um:u=>({cri:sm(w(u,.15,.45))*(1-sm(w(u,1.2,1.7))),faim:sm(w(u,.15,.45))*(1-sm(w(u,1.2,1.7)))}),dev(c,u){for(let i=0;i<4;i++){const d=u-.35-i*.17;if(d<=0||d>.7)continue;for(let j=0;j<11;j++){const a=-PI+(j-5)*.3+.15,r=50+420*d,l=90*(1-d/.7);bande(c,v=>[620+Cs(a+.08*v)*(r+l*v),215+Sn(a+.08*v)*(r+l*v)],0,1,9*(1-d/.7),OB.slice(1),.75*(1-d/.7),8)}}}});
+/* une volée */
+const voleeS=tempsR({nom:'Ses fils partent',dur:1.15,coups:()=>ombre([{t:1.15,sorte:'garde',x:GARDE[0],k:1.1,son:'fouet'}]),bruits:[[.45,'tend',.9]],gestes:()=>[{k:'tap',t:1.15}],um:u=>({mx:26*sm(w(u,.45,.85))-60*sm(w(u,.88,1.05))+34*sm(w(u,1.17,1.5)),my:-20*sm(w(u,.45,.85))+42*sm(w(u,.88,1.05))-22*sm(w(u,1.17,1.5))}),clesH:[[0,{}],[.8,{a:.12,bx:7,by:-2}],[1.05,{a:-.12,bx:-6,by:7}],[1.4,{...B0}]],dev(c,u,X){US_.volee(c,[0,0],[GARDE[0]+6,GARDE[1]],u,1.15,{D:UM.doigts(X.F.s),n:7,d:.24,e:6.5,sol:286,ecart:15,seed:77,fin:1.7})}});
+/* ses fils nous encerclent : tenir, puis relâcher */
+const CE={t:1.3,r:2.95},cerneO=X=>({t:CE.t,r:CE.r,uB:X.uB,nu:!!X.rate&&X.uB==null,uM:X.uM}),cerneS=tempsR({nom:'Ses fils se referment',dur:CE.r,fin:.45,pause:'lourd',bruits:[[.5,'tend',1],[CE.t+.4,'vortex',1]],coups:()=>ombre([{t:CE.t,sorte:'air',x:HX,y:GY-60,k:.5,son:'fouet'}]),gestes:()=>[{k:'tenir',de:CE.t-.24,t:CE.r,rel:1,ca:-PI/2,ca3:-1.5,coups:[CE.t,CE.t+.45,CE.t+.9]}],um:u=>({mx:-46*sm(w(u,.3,.9))*(1-sm(w(u,CE.r,CE.r+.4))),my:18*sm(w(u,.3,.9))*(1-sm(w(u,CE.r,CE.r+.4)))+5*Sn(u*21)*sm(w(u,1.2,1.5))*(1-sm(w(u,2.9,3.1)))}),clesH:[[0,{}],[.8,{a:-.1,by:9,ra:-.3}],[3,{}]],
+ dos(c,u,X){US_.cocon(c,u,cerneO(X),false,UM.doigts(X.F.s))},dev(c,u,X){US_.cocon(c,u,cerneO(X),true,UM.doigts(X.F.s))},
+ rate:{touche:.16,tot:CE.t+1.05,chute:.2,dev(c,g,X){lache(c,g,X,u=>rayV({t:CE.t,r:CE.r},u),OB);choc(c,[HX+2,GY-70],g,1.2,-PI/2,141,OBC)}},
+ contre:{dur:2.4,h:.62,H:eclatsS.contre.H,clesH:[[.5,{}],[.64,{a:.2,bx:11,by:5,ra:.3,v:1.1},'vif'],REV(2.2)],cles:[],av:[],ar:[],chocs:[[.62,1]],um:u=>({son:.6*Math.exp(-Math.max(0,u-.62)*2)*(u>.62?1:0)}),dev(c,g,X){const O={t:0,r:0};boulO(c,g,O,TETE[1],.62);crevO(c,TETE[1],g-.62,1.3)}}});
+Object.assign(SORTS,{criS,voleeS,cerneS});
+Object.assign(IMP_.SONS,{colonne:[['surcharge',.8,.6,-.5],['souffle-c1',1,.6],['sourd-profond',.9,.6]],vide:[['souffle-c1',.7,.8]],fouet:[['garde-claque',.9,.8],['masse-dechire',.7,1.1],['impact',.7,.8]],tend:[['grondement',.35,1.2]]});

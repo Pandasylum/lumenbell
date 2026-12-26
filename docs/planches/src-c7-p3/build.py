@@ -25,6 +25,8 @@ def finale():  # la forme finale validée, enfermée : ses noms (salle, Umbryn s
 def fils(s):  # sa main du haut suit le jeu (mx, my), un doigt peut tirer seul (dj) : même dessin, mêmes doigts
     s=un(s,"W=[lp(R[0],WM[0],s.mar),lp(R[1],WM[1],s.mar)]","W=[lp(R[0],WM[0]+(s.mx||0),s.mar),lp(R[1],WM[1]+(s.my||0),s.mar)]")
     s=un(s,"P=[lp(R[0]-20,PM[0],s.mar),lp(R[1]+30,PM[1],s.mar)]","P=[lp(R[0]-20,PM[0]+(s.mx||0),s.mar),lp(R[1]+30,PM[1]+(s.my||0),s.mar)]")
+    # ses doigts lâchent la margelle, un par un (la : main de gauche, lb : main de droite)
+    s=un(s,"P[1]+y+h-6*tic(","P[1]+y+h-((pl>0?s.la:s.lb)?.[i]||0)*(34+5*Math.sin(t*2.3+i))-6*tic(")
     # son autre main du haut descend tenir un deuxième pantin (nx, ny, fl : les doigts se tournent vers le bas)
     s=un(s,"lp(640,128+b*3+10*son,s.corps)]","lp(640,128+b*3+10*son,s.corps)+(s.ny||0)]");s=un(s,"W=[lp(X0+190,968-14*faim+vib,s.corps),","W=[lp(X0+190,968-14*faim+vib,s.corps)+(s.nx||0),")
     s=un(s,"let hx=W[0]+16,hy=W[1]-26;","let hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);") if "let hx=W[0]+16,hy=W[1]-26;" in s else un(s,"hx=W[0]+16,hy=W[1]-26;","hx=W[0]+16-26*(s.fl||0),hy=W[1]-26+56*(s.fl||0);")
@@ -37,8 +39,16 @@ def script(p):
     mart=rd('shared/js/39-marteler.js')
     i=js.index("LB.lang.cur='fr';");js=js[:i]+('' if 'LB.marteler=' in js else mart+'\n')+js[i:]
     # les géants : seulement là où ils servent
-    if p>1:js=un(js,"\nconst US={};const C7=","\n"+G.js(rd)+(COM/'geants.js').read_text(encoding='utf-8')+'\n'+(COM/'fantomes.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
+    if p>1:js=un(js,"\nconst US={};const C7=","\n"+('' if '33-lointains.js' in G.SHARED else rd('shared/js/33-lointains.js')+'\n')+G.js(rd)+(COM/'geants.js').read_text(encoding='utf-8')+'\n'+(COM/'fantomes.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
     js=un(js,"\nconst US={};const C7=","\n"+finale()+(COM/'notre.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
+    # sa levée du trône et sa marche : cuites seulement si on les demande, la page s'ouvre plus vite
+    js=un(js,"function monter(F){","const paresse=F=>{const N=['b','t','bal'];for(const k of N)Object.defineProperty(F,k,{configurable:true,get(){for(const n of N)delete F[n];monter(F);return F[k]}});return F};\nfunction monter(F){")
+    js=un(js,"const F0=MA.monter({","const F0=MA.paresse({");js=un(js,",pose,monter,peint,",",pose,monter,paresse,peint,")
+    js=un(js,"cadre1=piste([[0,{z:1,X:480,Y:270}],[1.2,{}]","cadre1=((L,z)=>{let p;return t=>(p=p||piste(L(),z))(t)})(()=>[[0,{z:1,X:480,Y:270}],[1.2,{}]")
+    # l'étoffe : la largeur de chaque maille ne change jamais, elle se calcule une fois
+    js=un(js,"const larg=(i,j)=>{const a=col(","const LM=[],larg=(i,j)=>LM[i*NN+j]??(LM[i*NN+j]=larg_(i,j)),larg_=(i,j)=>{const a=col(")
+    # la matière : les couleurs des géants s'y ajoutent
+    js=un(js,"return{masse,grains:grainsM","return{GAM,masse,grains:grainsM")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
     js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S);if(hal)")
@@ -56,11 +66,11 @@ def script(p):
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
     return js
 if __name__=='__main__':
     p=int(sys.argv[1]);out=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent/('c7-umbryn-partie%d.html'%p)
-    js=script(p);bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('partie%d.js'%p)
+    js=script(p);bl=rd(Q+'src-c7-p2/impacts.js');bl=bl[bl.index('const SONS={'):bl.index('const sons=')]+own('corps.js')+own('temps.js')+own('partie%d.js'%p)
     bruits=json.dumps({n:b64(R/'shared/sounds'/(n+'.mp3')) for n in sorted(set(re.findall(r"\['([a-z0-9-]+)'",bl))) if (R/'shared/sounds'/(n+'.mp3')).exists()})
     mus=H/('musique-%d.mp3'%p)
     page=(P2/'page.html').read_text(encoding='utf-8')
