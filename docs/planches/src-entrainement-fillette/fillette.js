@@ -5,7 +5,8 @@ const FI=(()=>{const {TAU,cl,ez,lp,lg,ramp,css}=LB.vol,sin=Math.sin,cos=Math.cos
 const R={vio:['#120a26','#25174a','#432d78','#6446a4','#8f70cb','#c6acf2','#f3eaff'],   /* celui de la Voix */
   lin:['#3a2f45','#6b5b6c','#a1909a','#d0c0c0','#f0e4da','#fff8ee'],peau:['#4a2632','#8a5251','#c98a76','#eab595','#fbd9b8','#fff0da'],
   poil:['#170b10','#2f1719','#532a24','#854a34','#bd7a50','#f0bd86'],cuir:['#1a0f16','#38211f','#61402f','#936646','#c99a6b','#f3d2a0']};
-const T=(r,v,a)=>css(ramp(R[r],cl(v)),a==null?1:a),LUNE=a=>'rgba(255,216,184,'+a+')',P=d=>typeof d==='string'?new Path2D(d):d;
+let AIR=0,CIEL=[74,34,66];   /* 0 à 1 : part de l'ombre du soir dans ses couleurs */
+const T=(r,v,a)=>{const q=ramp(R[r],cl(v)),k=AIR*(r==='peau'?.55:1);return css([lp(q[0],CIEL[0],k),lp(q[1],CIEL[1],k),lp(q[2],CIEL[2],k)],a==null?1:a)},LUNE=a=>'rgba(255,216,184,'+a+')',P=d=>typeof d==='string'?new Path2D(d):d;
 const tr=(c,p,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke(P(p))};
 const f=n=>n.toFixed(2);
 /* pièce peinte : le ton, l'ombre à gauche et dessous, la clarté puis le liseré du côté de la lune (à droite, derrière elle) */
@@ -70,14 +71,13 @@ function tete(c,o){const X=o.tx*2.6,Y=o.ty*1.8,pt=o.pointe;
 /* o : buste (penche, rad), saut, jambes [a,r]x2, main1 main2 [x,y,angle,pli,écart], tête... */
 const DX=7;
 function dessine(c,x,y,s,o){c.save();c.translate(x,y);c.scale(s,s);
-  /* son poids sur la pierre, et l'ombre de ses jambes sur le mur */
-  c.fillStyle='rgba(16,7,28,.5)';c.beginPath();c.ellipse(3,-1,20,2.300,0,0,TAU);c.fill();
-  c.fillStyle='rgba(16,7,28,.42)';c.fill(P('M-28 1H24Q21 9 12 13Q-2 17 -14 14Q-26 12 -28 1Z'));
-  c.fillStyle='rgba(16,7,28,.34)';for(const [K,j] of[[[-19,5],o.j1],[[-6,8],o.j2]])c.fill(P(membre([K[0]-5,K[1]+1],[K[0]-7-sin(j[0])*20*j[1]-4*(1-j[1]),K[1]+5+cos(j[0])*27*j[1]],5,5.500)));
+  /* son poids sur le dessus du mur, puis son ombre sur la face : serrée sous la jupe, perdue vers le bas */
+  c.fillStyle='rgba(16,7,28,.55)';c.fill(P('M-20 -4.500H24Q28 -1 23 .3H-24Z'));
+  c.fillStyle=lg(c,0,0,0,36,[[0,'rgba(16,7,28,.62)'],[.4,'rgba(16,7,28,.34)'],[1,'rgba(16,7,28,0)']]);c.fill(P('M-29 .3H26Q24 9 14 14Q5 19 2 34H-27Q-31 14 -29 .3Z'));
   const co=cos(o.buste),si=sin(o.buste),B=(p,q)=>[DX+3+(p-3)*co-(q+4)*si,-4+(p-3)*si+(q+4)*co+o.saut],corps=()=>{c.translate(DX+3,-4+o.saut);c.rotate(o.buste);c.translate(-3,4)};
-  const S1=B(-8,-31-o.ep),S2=B(10.500,-30.500-o.ep),H1=o.m1,H2=o.m2,E1=coude(S1,H1,...o.l1,1),E2=coude(S2,H2,...o.l2,-1);
+  const S1=B(-8,-31-o.ep),S2=B(10.500,-30.500-o.ep),H1=o.m1,H2=o.m2,E1=coude(S1,H1,...o.l1,1),e2=coude(S2,H2,...o.l2,-1),e3=coude(S2,H2,...o.l2,1),E2=[lp(e2[0],e3[0],o.leve),lp(e2[1],e3[1],o.leve)];
   /* jambes, puis la jupe passe dessus */
-  jambe(c,[-20.500,3+o.g1],o.j1[0],o.j1[1],.5);jambe(c,[-7.500,6+o.g2],o.j2[0],o.j2[1],.62);
+  AIR=.36;CIEL=[46,24,62];jambe(c,[-20.500,3+o.g1],o.j1[0],o.j1[1],.5);jambe(c,[-7.500,6+o.g2],o.j2[0],o.j2[1],.62);AIR=.28;CIEL=[84,38,68];
   /* bras du fond (haut) */bras(c,S1,E1,H1,o.a1,o.s1,o.p1,o.e1,.38);
   /* jupe à plis, comme la robe de la Voix : ils partent de la taille, couvrent les cuisses qui viennent vers nous, tournent sur les genoux et retombent */
   const N=9,t1=B(-8,-12.500),t2=B(12.500,-11.500),HX=[-26.500,-22,-15.500,-9,-3,3.500,10,16,20.500,23.500],HY=[2.500,6.500,6.800,9.500,11.300,10.800,9.300,7,3.500,-.4],Q=i=>{const u=i/N,k=sin(Math.PI*u),g=o.g1*cl(1-u*2.200)+o.g2*Math.exp(-Math.pow((u-.4)/.2,2)),h=cl((u-.1)*2)*cl((1-u)*3);
@@ -88,7 +88,9 @@ function dessine(c,x,y,s,o){c.save();c.translate(x,y);c.scale(s,s);
   for(let i=0;i<N;i++){const p=L[i],q=L[i+1],mi=(k,z)=>[lp(p[z][0],q[z][0],k),lp(p[z][1],q[z][1],k)],lob=(u,w,v)=>{const A={a:mi(u,'a'),m:mi(u,'m'),b:mi(u,'b')},Z={a:mi(w,'a'),m:mi(w,'m'),b:mi(w,'b')};c.fillStyle=T('vio',v);c.fill(P('M'+f(A.a[0])+' '+f(A.a[1])+bord(A)+'L'+f((A.b[0]+Z.b[0])/2)+' '+f((A.b[1]+Z.b[1])/2+2)+'L'+f(Z.b[0])+' '+f(Z.b[1])+ret(Z)+'Z'))},v=.36+.13*i/N;
     lob(.1,1,v);lob(.42,.96,v+.12)}
   /* le dessus des cuisses prend la clarté du ciel, le retombé passe dans l'ombre : on lit qu'elle est assise */
-  c.save();c.clip(P(tout));/* deux cuisses côte à côte, posées à plat : le dessus prend la clarté, le creux entre elles et le retombé restent dans l'ombre */
+  c.save();c.clip(P(tout));/* le tissu casse sur l'arête du mur : à plat dessus, il tombe devant, dans l'ombre */
+  c.fillStyle=lg(c,0,0,0,13,[[0,T('vio',.04,.1)],[.12,T('vio',.04,.42)],[1,T('vio',.02,.7)]]);c.fill(P('M-6 6Q0 1.500 8 .4L30 -.6V20H-6Z'));tr(c,'M7 .5Q15 -.4 23 -.9',T('vio',.8,.5),.9);
+  /* deux cuisses côte à côte, posées à plat : le dessus prend la clarté, le creux entre elles et le retombé restent dans l'ombre */
   c.fillStyle=T('vio',.06,.4);c.fill(P('M-40 '+f(4+o.g1)+'Q-22 '+f(1.500+o.g1)+' -17 '+f(3+o.g1)+'Q-12 '+f(6+o.g2)+' -7 '+f(5+o.g2)+'Q4 5 14 1.500L30 -4V20H-40Z'));
   c.fillStyle=T('vio',.05,.5);c.fill(P('M3 -8.500Q-10 -6 -15.500 '+f(-1+o.g2)+'Q-17.500 2 -17 9L-14.300 9Q-14.500 3 -12.500 '+f(o.g2)+'Q-7 -5.500 5 -6.500Z'));
   c.fillStyle=T('vio',.95,.36);c.fill(P('M1 -9.500Q-12 -10.500 -20.500 '+f(-5.500+o.g1)+'Q-23.500 '+f(-2.500+o.g1)+' -23 '+f(.5+o.g1)+'Q-19 '+f(-3.500+o.g1)+' -13 -5.500Q-6 -8 1 -9.500Z'));
@@ -110,8 +112,8 @@ function dessine(c,x,y,s,o){c.save();c.translate(x,y);c.scale(s,s);
   bras(c,S1,E1,H1,o.a1,o.s1,o.p1,o.e1,.38,lp(14.5,7,o.k1));bras(c,S2,E2,H2,o.a2,o.s2,o.p2,o.e2,.5,lp(14.5,7,o.k2));c.restore()}
 return{dessine,paupiere:t=>{const n=Math.floor(t/3.300),q=LB.vol.rn(n*17+9),d=.3+q()*2.400,u=t-n*3.300-d,b=v=>v>0&&v<.16?sin(Math.PI*v/.16):0;return 1-Math.max(b(u),q()<.3?b(u-.25):0)}}})();
 /* sa place et ses réactions. Un geste sans appui ne la fait pas réagir. FT : secondes */
-const RIEUSE=(()=>{const {cl,ez,lp,rn}=LB.vol,sin=Math.sin,FT={x:492,z:800,h:78,s:.47,px:486.4,apres:.25,rit:3.100,oh:.5,bravo:2.700,serie:3,clap:3.300};
-let vu=null,juge=false,G=null,av=null,ph=0,pv=1.900,suite=0,O=null;const M={oh:0,ri:0,br:0,k0:0,kv:0,ch:0,cx:0};
+const RIEUSE=(()=>{const {cl,ez,lp,rn}=LB.vol,sin=Math.sin,FT={x:492,z:800,h:78,s:.47,px:486.4,apres:.25,rit:3.100,oh:.5,bravo:2.700,serie:3,clap:3.300,front:[1.600,.95],calin:[2.500,3.700]};
+let vu=null,juge=false,G=null,av=null,ph=0,pv=1.900,suite=0,O=null;const M={ca:0,bu:0,oh:0,ri:0,br:0,k0:0,kv:0,ch:0,cx:0,bs:0};
 const w=(u,d,m,n)=>ez(u/m)*(1-ez((u-d+n)/n)),mi=(a,b,k)=>a+(b-a)*k;
 function lit(J){const r=[].concat(J.res),fait=r.every(x=>x);if(J.g==='jump'?J.res2:fait)return r.every(x=>x&&x!=='rate')&&(J.g!=='jump'||J.res2==='ok')?'bravo':'rit';return J.touche>0?'rit':null}
 const coups=J=>J.S?J.S.map(s=>s.h):J.T.hits||[J.T.hit].concat(J.T.gros?[J.T.gros.hit]:[]);
@@ -130,24 +132,25 @@ function suit(J,t,fixe){const u0=J.u;if(fixe){G=null}else{if(vu!==J){vu=J;juge=f
   const V=2.700*(1-.72*at)*(1-.9*oh)+4.600*ri+5.200*br;pv+=(V-pv)*(1-Math.exp(-dt*6));if(!fixe)ph+=dt*pv;
   const E=fixe?null:envie(t),q=(1-at)*(1-cl(oh+ri+br)),en=(k,d)=>E&&E[0]===k&&E[1]>0?w(E[1],d,.5,.6)*q:0,co=en('corbeau',2.800),ci=en('ciel',3),pi=en('pieds',2.600),pe=en('penche',2.800);
   const amp=.27+.16*br+.2*ri-.1*at,s1=sin(ph),s2=sin(ph+2.650),fr=1-Math.exp(-2.200*Math.max(0,rit-FT.oh)),hoq=ri*Math.pow(.5+.5*sin(rit*31),1.500)*(.65+.35*sin(rit*4.200)),cla=br>0?Math.pow(Math.abs(sin(Math.PI*FT.clap*bra)),.75):0,vt=COUR_D.vent(t),sf=sin(t*1.700);
-  const K=CHATON.etat(t),pr=K.y<320?Math.abs(K.x-FT.px)<95:K.x>430&&K.x<560,ch=L('ch',pr&&!fixe?q*.9:0),cx=L('cx',cl((K.x-FT.px)/70+.5)*2-1),bas=K.y>330?1:0;
-  const o={saut:1.500-.5*sf*.8-1.500*hoq-1.300*br*Math.abs(sin(Math.PI*FT.clap*bra)),buste:-.05*at-.1*pe+.12*oh+ri*(.17*Math.exp(-1.700*Math.max(0,rit-FT.oh))-.1*fr)+.02*sin(t*.8)-.05*br+.03*br*sin(ph*.5),ep:.5*sf*.5+1.300*hoq+1.600*oh+.8*br,
+  const K=CHATON.etat(t),pr=K.y<320?Math.abs(K.x-FT.px)<95:K.x>430&&K.x<560,ch=L('ch',pr&&!fixe?Math.max(q,CHATON.cal(t).r>0?.75*(1-cl(oh+ri+br)):0)*.9:0),cx=L('cx',cl((K.x-FT.px)/70+.5)*2-1),bas=L('bs',K.y>330?1:0),r=fixe?-1:CHATON.cal(t).r,li=1-cl(1.500*(oh+ri+br)),bu=L('bu',r>0?w(r-FT.front[0],FT.front[1],.28,.4)*li:0),ca=L('ca',r>0?w(r-FT.calin[0],FT.calin[1],.55,.55)*li:0);
+  const o={saut:1.500-.5*sf*.8-1.500*hoq-1.300*br*Math.abs(sin(Math.PI*FT.clap*bra)),buste:-.05*at-.1*pe+.12*oh+ri*(.17*Math.exp(-1.700*Math.max(0,rit-FT.oh))-.1*fr)+.02*sin(t*.8)+.09*ca-.05*bu-.05*br+.03*br*sin(ph*.5),ep:.5*sf*.5+1.300*hoq+1.600*oh+.8*br,
     /* jambes : le tibia part de côté et vient vers nous (raccourci) en haut du balancement */
     j1:[.2+amp*1.150*s1+.1*ri,1-.2*cl(.5+.5*s1)-.12*ri*cl(s1)],j2:[.14+amp*1.150*s2,1-.2*cl(.5+.5*s2)-.12*ri*cl(s2)],g1:-1.600*(amp/.3)*cl(s1),g2:-1.600*(amp/.3)*cl(s2),ourlet:-.5*vt+.5*sin(t*2.300),vent:.5*vt+.5*sin(t*2.700)*vt,
     tx:.9*ch*(cx+.45)-.45-.25*pe-.5*co+.75*ci-.2*pi,ty:-.1-.9*ci+.8*pi+.2*at+.5*ch*bas,rx:(-.55-.5*co+.9*ci+.1*pi)*(1-ch)+1.100*ch*cx,ry:(.45-1*ci+.5*pi-.5*co)*(1-ch)+ch*(bas?1:.2),
-    tete:-.05-.08*pe+.05*sin(t*.9)-.1*co+.16*ci-.1*pi+.1*oh+ri*(.2*Math.exp(-1.500*Math.max(0,rit-FT.oh))-.12*fr)+.05*hoq+br*.09*sin(ph),
-    oh:Math.max(oh,.35*at*(1-ri)*(1-br)),tendu:at,joie:cl(ri*1.100+.72*br+.12+.1*ch),rire:cl(ri*(.62+.38*hoq)+.55*br),ouvre:fixe?1:FI.paupiere(t),pointe:.12*sin(t*1.300)-.25*vt*.4+.5*hoq*.4+.3*br*sin(ph*2+.6),tr:.1*sin(t*1.900)-.1*vt+.16*ri*sin(rit*15)+.13*br*sin(ph*2),s1:-1,s2:1};
+    tete:-.05-.08*pe+.05*sin(t*.9)-.1*co+.16*ci-.1*pi+.1*oh+ri*(.2*Math.exp(-1.500*Math.max(0,rit-FT.oh))-.12*fr)+.05*hoq+br*.09*sin(ph)+.1*ca-.13*bu,
+    oh:Math.max(oh,.35*at*(1-ri)*(1-br)),tendu:at,joie:cl(ri*1.100+.72*br+.12+.1*ch+.62*bu+.3*ca),rire:cl(ri*(.62+.38*hoq)+.55*br+.4*bu),ouvre:fixe?1:FI.paupiere(t),pointe:.12*sin(t*1.300)-.25*vt*.4+.5*hoq*.4+.3*br*sin(ph*2+.6),tr:.1*sin(t*1.900)-.1*vt+.16*ri*sin(rit*15)+.13*br*sin(ph*2),s1:-1,s2:1};
   /* mains : au mur ; « oh », une main devant la bouche, puis elle se tient le ventre ; ou elles applaudissent devant elle */
   const dx=30*o.buste,VENTRE=[4.500,-17-1*hoq,3.050,.35,.2],BOUCHE=[3.500-dx*-1*.9,-32,-2.350,.2,.1],k0=L('k0',rit>0?ez(rit/.24)*(1-ez((rit-FT.rit+.6)/.55)):0),kv=L('kv',rit>0?ez((rit-FT.oh-.05)/.4):M.k0>.02?M.kv:0);
-  let m2=vers(MUR2,vers(BOUCHE,VENTRE,kv,[5,0]),k0,[7,2]),m1=MUR1.slice();
+  /* sous le menton du chaton, du bout des doigts */const gr=sin(t*11),MENTON=[29+.5*gr,-47.500+.8*gr,-.86+.07*gr,.4+.22*gr,.2];
+  let m2=vers(vers(MUR2,MENTON,ca,[6,0]),vers(BOUCHE,VENTRE,kv,[5,0]),k0,[7,2]),m1=MUR1.slice();
   /* les avant-bras viennent vers nous : vus de face, ils raccourcissent */
   const e=.2+10.500*cla,y=-20-3.500*G_fort()-1*cla,xx=5;if(br>.002){m1=vers(m1,[xx-e-1,y+1,-1.250-.3*cla,.05,.25],br,[-6,2]);m2=vers(m2,[xx+e+1,y+1,-1.890+.3*cla,.05,.25],br,[6,2])}
-  o.k1=br;o.k2=Math.max(br,k0);const la=k=>[mi(16.400,9.500,k),mi(16,9.500,k)];o.l1=[mi(12.500,9.500,br),mi(12,9.500,br)];o.l2=la(Math.max(br,.55*k0*kv));
+  o.k1=br;o.leve=ca;o.k2=Math.max(br,k0,ca);const la=k=>[mi(16.400,9.500,k),mi(16,9.500,k)];o.l1=[mi(12.500,9.500,br),mi(12,9.500,br)];o.l2=la(Math.max(br,.55*k0*kv));
   /* au repos les doigts tapotent la pierre, l'épaule suit */
   o.m1=m1;o.m2=m2;o.a1=m1[2];o.p1=m1[3];o.e1=m1[4];o.a2=m2[2];o.p2=m2[3];o.e2=m2[4];O=o}
 /* la lune est derrière elle : dans la bande de lumière de son créneau, son ombre file vers nous sur les dalles */
 function ombre(c){const x=y=>668+(FT.px-668)*(y-258)/94.200,g=c.createLinearGradient(0,404,0,520),q=(y,w)=>w*(y-258)/94.200;g.addColorStop(0,'rgba(24,10,38,0)');g.addColorStop(.2,'rgba(24,10,38,.3)');g.addColorStop(1,'rgba(24,10,38,0)');c.fillStyle=g;c.beginPath();c.moveTo(x(404)-q(404,9),404);c.lineTo(x(404)+q(404,9),404);c.lineTo(x(470)+q(470,8),470);c.quadraticCurveTo(x(500)+q(500,6),500,x(520)+q(520,1),520);c.quadraticCurveTo(x(500)-q(500,7),500,x(470)-q(470,8),470);c.closePath();c.fill()}
 function peint(c,t){if(!O)return;ombre(c);const p=COUR_D.P(FT.x,FT.z,FT.h);c.save();FI.dessine(c,p[0],p[1]+.4,FT.s,O);c.restore()}
 /* le chaton est sur le mur : il passe derrière elle */
-const devant=t=>{const q=((t%CHATON.TC.tour)+CHATON.TC.tour)%CHATON.TC.tour;return q>7.500&&q<18.450};
-return{suit,peint,devant,FT,centre:[488,306],get etat(){return G&&G.k},get pose(){return O}}})();
+const devant=t=>{const q=CHATON.cal(t).q;return q>7.500&&q<18.100};
+return{suit,peint,devant,FT,centre:[491,300],get calin(){return M.ca},get etat(){return G&&G.k},get pose(){return O}}})();
