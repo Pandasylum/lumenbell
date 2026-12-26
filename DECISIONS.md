@@ -303,3 +303,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Marteler lisible : le sort bute devant le bouclier, un appui le repousse, il revient cran par cran, le bouclier se brise comme le dôme ; une seule pièce (`LB.marteler`), appui en avance compté · docs/decisions/2026-12-26-marteler-lisible.md
 - 2026-12-26 · Images de référence stables : chaque sort est photographié dans une page neuve, même image seul ou en série · docs/decisions/2026-12-26-images-stables.md
 - 2026-12-26 · Consignes Relâcher et Percer : « la boule » et « le point faible » au lieu de « elle » et « il » · docs/decisions/2026-12-26-consignes-relacher-percer.md
+- 2026-12-26 · Images de référence : un seul navigateur les prend et les juge (`NAVIGATEUR`), en ligne comme sur nos machines ; seuils inchangés · docs/decisions/2026-12-26-images-stables.md
