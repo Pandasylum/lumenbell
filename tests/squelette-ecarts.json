@@ -107,5 +107,21 @@
    "vent-froid long": 7,
    "voix-dernier trop fort": 94.9
   }
+ },
+ "ch6": {
+  "jeu": {
+   "phase1 calques": 32,
+   "phase1 mpx": 3.7
+  },
+  "code": {
+   "copie 11-kit6.js = ch5/08-matieres.js": 5,
+   "copie 15-matiere.js = ch5/15-cendre.js": 10,
+   "copie 15-moteur.js = ch5/18-jeu.js": 4,
+   "copie 17-masse.js = ch5/18-jeu.js": 17,
+   "texte à écrire": 4
+  },
+  "avis": {
+   "demi-tour 16-muraille.js": 1
+  }
  }
 }

@@ -12,10 +12,10 @@
 // 5. Chapitre IV, tant que ses phases II, III et ses films ne sont pas codés : docs/textes/ch4.md est la liste validée par Kevin, écrite à la main ; tout texte du jeu doit y être, mot pour mot (jamais de --write).
 const fs=require('fs'),path=require('path');const {ROOT,script,calls,lit,specTexts}=require('./ch2-lib');
 const CH=process.argv[2];
-if(!['ch1','ch2','ch3','ch4','ch5','commun'].includes(CH)){console.log('usage : node tests/texts.js ch1|ch2|ch3|ch4|ch5|commun [--write]');process.exit(2)}
+if(!['ch1','ch2','ch3','ch4','ch5','ch6','commun'].includes(CH)){console.log('usage : node tests/texts.js ch1|ch2|ch3|ch4|ch5|ch6|commun [--write]');process.exit(2)}
 const DIST=process.env.CH2_DIST&&CH==='ch2'?process.env.CH2_DIST:path.join(ROOT,'site',CH==='commun'?'ch1':CH,'index.html');
 const REF=path.join(ROOT,'docs/textes',CH+'.md');
-const TITLE=CH==='commun'?'du code partagé (tous les chapitres)':'du Chapitre '+{ch1:'I',ch2:'II',ch3:'III',ch4:'IV',ch5:'V'}[CH];
+const TITLE=CH==='commun'?'du code partagé (tous les chapitres)':'du Chapitre '+{ch1:'I',ch2:'II',ch3:'III',ch4:'IV',ch5:'V',ch6:'VI'}[CH];
 const errs=[];
 const code=script(fs.readFileSync(DIST,'utf8'));
 // _(en, fr) commune a la serie (shared/js/08-lang.js), reprise par le chapitre
