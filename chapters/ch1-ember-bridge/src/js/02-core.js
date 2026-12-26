@@ -40,7 +40,7 @@ const CHAPTER={n:1,id:'ch1',
   trial:{name:()=>_('Trial by Fire','Épreuve du feu')},
   lieux:n=>(n===1?CARD1:LORE[n]).eye.split(' · ')[1],   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),boss:()=>_('Ember Colossus','Colosse de braise'),
-  help:{offer:()=>_(` Visual cues can help you find the right moment to block.`,` Des repères visuels peuvent t'aider à choisir le bon moment pour bloquer.`)},
+  help:{offer:()=>_(` Visual cues can help you time your blocks.`,` Des repères visuels peuvent t'aider à choisir le bon moment pour bloquer.`)},
   trialOpen:()=>trialOpen(),endSeen:()=>endSeen(),best:n=>parseFloat(LB.store.get(LB.key('best-'+n),'0'))||0,fmt:t=>fmtT(t)
 };
 /* Épreuve du feu : les 3 phases d'affilée, 4 PV au départ, tous les PV rendus entre les phases, une mort = retour à la phase I. */
@@ -95,8 +95,8 @@ const el={hpP:$('hpP'),hpB:$('hpB'),ov:$('ov'),eye:$('ovEye'),title:$('ovTitle')
 /* Aide : LB.help (lb-help, décochée par défaut) ; Son et Musique : LB.audio.sound / LB.audio.music (lb-snd, lb-mus) */
 let paused=true,pendingLore=false;
 const LORE={
-  2:{get eye(){return _('Phase II · The Foundry','Phase II · La Fonderie')},get title(){return _('Into the Foundry.','Dans la Fonderie.')},get desc(){return _(`The forge shaft plunges endlessly down. Chains too large for a man's hand hang from the walls, rusted by centuries.`,`Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles.`)}},
-  3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _('Atop the Bell Tower, snow falls on the embers. Somewhere, an echo of the past awakens.',"Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille.")}}
+  2:{get eye(){return _('Phase II · The Foundry','Phase II · La Fonderie')},get title(){return _('Into the Foundry.','Dans la Fonderie.')},get desc(){return _(`The forge shaft seems to have no bottom. From its walls hang chains too big for a man's hand, covered in centuries of rust.`,`Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles.`)}},
+  3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _('At the top of the Bell Tower, snow falls on the embers. Somewhere, an echo from the past wakes.',"Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille.")}}
 };
 function showLore(n){
   const L=LORE[n];

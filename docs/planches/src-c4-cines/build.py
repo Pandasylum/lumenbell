@@ -8,7 +8,7 @@ R=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/user/lumenbell')
 H=pathlib.Path(__file__).parent
 P=R/'docs/planches'
 rd=lambda p:(R/p).read_text(encoding='utf-8')
-shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','20-watcher.js','22-da-kit.js','24-cine.js'])
+shared=''.join(rd('shared/js/'+f) for f in ['00-lb.js','08-lang.js','16-hero.js','19-tisse.js','20-watcher.js','22-da-kit.js','24-cine.js'])
 # P1 : main.js sans sa lecture (DOM), puis decor-c1.js ; son canvas devient un canvas hors page
 p1=(P/'src-c4-p1/main.js').read_text(encoding='utf-8')
 p1=p1[:p1.index('let cur=0,lt=0')].replace("document.getElementById('cv')","document.createElement('canvas')")

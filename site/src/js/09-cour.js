@@ -5,7 +5,7 @@
    ENTRAINE.ouvre(id) : entrée du tutoriel ; ferme() ; vers(id) : ce geste s'essaie-t-il ici ? ; ouvert() : le hub se tait et ne dessine plus. */
 const ENTRAINE=(()=>{
 const G=['block','dodge','parfait','still','hold','release','jump','pierce','hammer','combo'],DK=['easy','normal','hard'];
-const VERS={block:'block',tot:'block',dodge:'dodge',riposte:'parfait',still:'still',parfait:'parfait',hold:'hold',release:'release',jump:'jump'};   /* entrée du tutoriel -> geste de la cour */
+const VERS={block:'block',tot:'block',dodge:'dodge',riposte:'parfait',still:'still',parfait:'parfait',hold:'hold',release:'release',jump:'jump',pierce:'pierce',hammer:'hammer'};   /* entrée du tutoriel -> geste de la cour */
 /* dpr = finesse au plus ; bas = écran bas (px) ; vue = hauteur du monde montrée ; monte = le monde remonte d'autant au plus sur un écran bas ; pas = images jouées au plus par image ; succes = attente avant le haut fait (s) ; voile = la fenêtre revient avant la fin du bond (s) */
 const T={dpr:2,bas:520,vue:{pc:540,tel:492},monte:40,pas:4,succes:.55,voile:.1};
 const IC={block:'M8 3.5c5 2 5 15 0 17M12.5 6.5c2.6 3 2.6 8 0 11M20 12h-4M19 6.5l-3 2M19 17.5l-3-2',dodge:'M17 3.5v17M12.5 19.5C6 19 4 14 5.5 8.5M2.8 11.2l2.7-3.4 3.4 2.6',parfait:'M12 2.8l2.2 7 7 2.2-7 2.2-2.2 7-2.2-7-7-2.2 7-2.2z',still:'M9 20.5V12c0-5 6-5 6 0v8.5zM10.8 11.5h2.4M4 8.5v2M4 13v2M4 17.5v2M20 8.5v2M20 13v2M20 17.5v2',hold:'M3 19.5c0-19 18-19 18 0zM10 19.5V14c0-3.5 4-3.5 4 0v5.5',release:'M12 12m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M12 5.5V2.5M12 21.5v-3M5.5 12h-3M21.5 12h-3M7.4 7.4L5.3 5.3M18.7 18.7l-2.100-2.100M16.6 7.4l2.100-2.100M5.3 18.7l2.100-2.100',pierce:'M12 4.500a7.500 7.500 0 1 0 7.500 7.500M12 8.500a3.500 3.500 0 1 0 3.500 3.500M12 12l8-8M20 7.500V4h-3.500',hammer:'M4 7l5 5-5 5M10 7l5 5-5 5M19.500 4.500v15',jump:'M2.500 19.500H8v-4M21.500 19.500H16v-4M4.500 12C6.500 3 16 3 18.800 10.500M20.800 7.200l-2 3.600-3.700-1.500',lock:'M6.5 11h11v9h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2'};
@@ -49,9 +49,8 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 @media (min-width:1500px) and (min-height:800px){.tu-go{min-height:56px;font-size:24px;padding:7px 36px 11px;bottom:14px}}
 @media (max-height:520px){.tu-go{min-height:40px;font-size:16px;padding:4px 20px 7px;bottom:6px}}`;
 let el=null,cv,c,k=0,kf=0,ox=0,oy=0,boucle=0,av=0,reste=0,cur='block',dk='normal',alt=0,dite=true;
-/* Percer et Marteler rejoindront le tutoriel avec leurs chapitres : d'ici là, ils s'ouvrent quand le chapitre qui les apprend est fini */
-const mot=id=>id==='combo'?[LB._('Practice',"Entraîne-toi"),LB._('Three moves at random, one after another.',"Trois gestes au hasard, l'un après l'autre."),LB._('Watch it closely: it tells you which one is coming.','Regarde-le bien : il te dit lequel arrive.')]:LB.tuto.text(id);const POOL=()=>G.filter(g=>g!=='combo'&&ouverte(g));
-const ouverte=id=>id==='combo'?['block','dodge','parfait'].every(ouverte):LB.tuto.ouvert(id)||!LB.TUTO_T.ids.includes(id)&&endSeen(LB.TUTO_T.ch[id]);
+const mot=id=>id==='combo'?[LB._('Practice',"Entraîne-toi"),LB._('Three moves at random, one after another.',"Trois gestes au hasard, l'un après l'autre."),LB._('Watch closely: you can see which one is coming.','Regarde-le bien : il te dit lequel arrive.')]:LB.tuto.text(id);const POOL=()=>G.filter(g=>g!=='combo'&&ouverte(g));
+const ouverte=id=>id==='combo'?['block','dodge','parfait'].every(ouverte):LB.tuto.ouvert(id);
 const ouvert=()=>!!el&&!el.hidden,texte=()=>cur==='jump'?'jump2':cur;
 /* Tenir a deux lectures, l'une après l'autre : le souffle qui passe par-dessus, la corde qui tourne autour */
 const geste=()=>cur==='hold'?(alt?'autour':'dessus'):cur==='still'?'feinte':cur;
@@ -111,7 +110,7 @@ function clavier(e){if(!ouvert())return;const bas=e.type==='keydown',a=document.
 addEventListener('keydown',clavier,true);addEventListener('keyup',clavier,true);
 addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache()}});
 /* la musique et le vent du hub se taisent dans la cour, et reviennent à la sortie */
-function ouvre(id){rendu();el.hidden=false;amb.stop();COUR_SON.entre();cur=VERS[id]||'block';alt=0;dite=true;menu(false);marque();fenetre();neuf();av=performance.now();if(!boucle)boucle=LB.loop.add(tour);cible()}
-function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();
+function ouvre(id){rendu();kf=0;/* le Tutoriel a pu cuire la cour à sa taille */el.hidden=false;amb.stop();COUR_SON.entre();cur=VERS[id]||'block';alt=0;dite=true;menu(false);marque();fenetre();neuf();av=performance.now();if(!boucle)boucle=LB.loop.add(tour);cible()}
+function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();RIEUSE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();
   TUTO.pas(0);const b=document.querySelector('.tu-go');if(b&&!b.hidden)try{b.focus({preventScroll:true})}catch(e){}}
-return{ouvre,ferme,ouvert,vers:id=>!!VERS[id]&&ouverte(id)&&ouverte(VERS[id])}})();
+return{IC,ouvre,ferme,ouvert,vers:id=>!!VERS[id]&&ouverte(id)&&ouverte(VERS[id])}})();

@@ -225,7 +225,7 @@ const serre=(c,H,a,v,g)=>{if(Math.abs(g)<.5)return DZ.mainPrise(c,H[0],H[1],a,v)
 const PG=26,poing=(c,G,m,a)=>{const H=m==='P'?G.mainP:G.mainL;c.save();c.translate(...H);c.scale(.9,.9);serre(c,[0,0],a,m==='P'?.56:.48,m==='P'?0:1);c.restore()};
 /* un bout de chaîne qui pend : arrivé à la dalle (sol), il s'y couche et traîne du côté d ; il ne la traverse jamais. l longueur, n maillons, s taille, w balancement */
 const pend=(c,m,l,n,s,v,w,sol,d)=>{const h=sol-m[1];if(h>=l){chaine(c,[m,[m[0]+2,m[1]+l/3],[m[0]+2+w*.5,m[1]+l*2/3],[m[0]+w,m[1]+l]],s,n,v);return}
-  const H=Math.max(0,h),pt=q=>q<=H?[m[0]+2*Math.min(1,q/30),m[1]+q]:[m[0]+2+d*(q-H)*.92,sol+3*Math.sin((q-H)*.09)];if(l-H>6){c.fillStyle='rgba(5,5,9,.45)';c.beginPath();c.ellipse(m[0]+2+d*(l-H)*.46,sol+4,(l-H)*.5+6,4,0,0,TAU);c.fill()}
+  const H=Math.max(0,h),pt=q=>q<=H?[m[0]+2*Math.min(1,q/30),m[1]+q]:[m[0]+2+d*(q-H)*.92,sol+3*Math.sin((q-H)*.09)];if(l-H>6){K5.ombre(c,m[0]+2+d*(l-H)*.46,sol+4,((l-H)*.5+6)*1.25,(4)*1.5,0.63)}
   for(let i=0;i<n;i++){const q=(i+.5)/n*l,a=pt(q-4),b=pt(q+4),p=pt(q),pl=q>H,f=i%2;c.save();c.translate(p[0],p[1]);c.rotate(an(a,b));for(const [z,t,e] of [[s*.62,.04,0],[s*.38,v,0],[s*.12,v+.4,-s*.1]]){c.strokeStyle=T('fer',t);c.lineWidth=z;c.beginPath();c.ellipse(0,e,s*1.05,f?s*.2:s*(pl?.42:.62),0,0,TAU);c.stroke()}c.restore()}};
 /* main proche libre ou fermée sur la barre, avant-bras */
 const brasP=(c,P,t,G,k)=>{const {S1,E1,H1,aP}=G,A=an(E1,H1),v=lp(k?.41:.54,k?.34:.4,G.ev),tient=P.prise>.6,sd=1,am=tient?aP:A+P.na,mo=Math.atan2(Math.sin(A)+Math.sin(am),Math.cos(A)+Math.cos(am));
@@ -246,8 +246,8 @@ const EPG=(c,P,G,q,bl,e,t)=>{const b=G.br,w=G.ev;c.save();pencher(c,P.rot,P.ap);
   if(bl>0){/* l'éclat qui pend balance avec ses gestes */c.save();c.translate(55,14);c.rotate(m*(-P.rot-P.br)+.12*Math.sin(t*2.3)+.05*Math.sin(t*3.7));pose(c,Q.plaque);c.restore()}c.restore()};
 function draw(c,P,t,o){o=o||{};IT=o.it||{};COU=o.cou?1:0;const bl=o.bl||0,k=o.k||0;if(bl)P=Object.assign({},P,{by:P.by+7,br:P.br+.06,ty:P.ty+(bl>1?6:0),tr:P.tr-(bl>1?.05:0),fy:P.fy+(bl>1&&!P.deux?4:0)});DZ.prep(k);const G=geo(P,t,o.barre),q=Object.assign({k},bless(bl,k),o.han?{bas:HAN[k]||(HAN[k]=basHanche(k))}:null),b=G.br,ev=G.ev,dos=ev>.6,avG=ev<AVD,avD=!avG,F=o.pieds||[{x:G.X-72*P.s,h:0},{x:G.X+106*P.s,h:0}],lg7=langues(P,bl,G),e=o.e||0,sol=Y=>G.L(0,P.Y)[1]-Y;
   if(P.eff){G.X+=Math.sin(t*41)*P.eff*1.3;G.Y+=Math.sin(t*53)*P.eff*.9}
-  /* ombre : large, puis franche sous chaque pied */c.fillStyle='rgba(6,5,9,.42)';c.beginPath();c.ellipse((F[0].x+F[1].x)/2+4,P.Y+4-((F[0].g||0)+(F[1].g||0))/2,Math.abs(F[1].x-F[0].x)/2+88*P.s,11,0,0,TAU);c.fill();for(const f of F){const z=cl(1-(f.h-(f.g||0))/50);c.fillStyle='rgba(4,4,7,'+.5*z+')';c.beginPath();c.ellipse(f.x-14*(dos?-1:1),P.Y+3-(f.g||0),(50-12*(1-z))*P.s,6,0,0,TAU);c.fill()}
-  if(P.co>0){c.save();c.globalAlpha*=P.co;c.fillStyle='rgba(5,5,8,.5)';c.beginPath();c.ellipse(P.x-70,P.Y+2,190*P.s,15,0,0,TAU);c.fill();c.restore()}
+  /* ombre : large, puis franche sous chaque pied */K5.ombre(c,(F[0].x+F[1].x)/2+4,P.Y+4-((F[0].g||0)+(F[1].g||0))/2,(Math.abs(F[1].x-F[0].x)/2+88*P.s)*1.25,(11)*1.5,0.59);for(const f of F){const z=cl(1-(f.h-(f.g||0))/50);c.fillStyle='rgba(4,4,7,'+.5*z+')';c.beginPath();c.ellipse(f.x-14*(dos?-1:1),P.Y+3-(f.g||0),(50-12*(1-z))*P.s,6,0,0,TAU);c.fill()}
+  if(P.co>0){c.save();c.globalAlpha*=P.co;K5.ombre(c,P.x-70,P.Y+2,(190*P.s)*1.25,(15)*1.5,0.7);c.restore()}
   if(o.derriere)o.derriere(c,G);entrer(c,P,G);if(o.dos)o.dos(c,G);const capeAv=ev>.34,Cape=()=>DZ.cape(c,t,k,lg7),H=f=>{c.save();pencher(c,P.rot,P.ap);f();c.restore()};
   if(o.barreFond===2&&!o.sansBarre)barre(c,P,t,G,o);if(!capeAv)Cape();
   /* dos ouvert, vu de face : les lames retournées dépassent, la cendre se vide derrière lui */

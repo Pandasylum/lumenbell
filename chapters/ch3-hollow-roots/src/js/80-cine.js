@@ -172,14 +172,14 @@ function montee(lt,t,c){const O=CT.o3,up=Math.pow(sm(w(lt,...O.mont)),.9),N=O.n,
   lanterne(c,1,t);return up}
 
 /* outro 4 · la cloche sonne à toute volée, la poussière tombe, les oiseaux partent ; le Sonneur s'arrête, écoute, et répond */
-outro[3]=(p,t,lt,st,c)=>{const O=CT.o4,bell=[TX,TP(TX,-140)[1]];cam(c,[[0,2.7,TX,140],[.88,2.9,TX,138],[1.02,2.66,TX,141],[2,2.6,TX+6,144],[3.9,1.75,650,320],[4.6,1.9,706,376],[7,2.15,716,396]],lt);
+outro[3]=(p,t,lt,st,c)=>{const O=CT.o4,bell=[TX,TP(TX,-140)[1]];cam(c,[[0,2.7,TX,140],[.88,2.9,TX,138],[1.02,2.66,TX,141],[2,2.6,TX+6,144],[3.9,1.75,650,320],[4.6,1.9,724,386],[7,2.1,732,408]],lt);
   let ec=0;O.glas.forEach(n=>{const d=lt-n;if(d>0&&d<O.duree)ec=Math.max(ec,1-d/O.duree)});
   scene(c,t,{lieu:ABIME,noSonneur:true,nappes:[napL(1)],baie:c=>{monte(c,1,t);baie(c,.8+.2*ec)}});lanterne(c,1,t);DEC.ringBell(O.glas.map(n=>lt-n));
   O.glas.forEach((n,j)=>{const d=lt-n;eclat(c,TX-14,bell[1]+36,d-.03,7,['#7f8c74','#4d6a3a','#c9a869'],70,104+j,bell[1]+230);if(d>0&&d<2.2){const b=d/2.2;for(let i=0;i<3;i++)onde(c,bell[0],bell[1],30+av(b)*(230+i*40)-i*22,'255,230,166',(1-b)*(.7-i*.18),2.8*(1-b)+.5-i*.1,.92)}});
   /* oiseaux surpris par le premier coup */
   {const u=lt-O.oiseaux;if(u>0&&u<2.6){const q=rn(23);for(let i=0;i<7;i++){const a=q(),b=q(),e=q(),v=u-a*.18;if(v<=0)continue;const x=TX+(a-.5)*70+(b-.35)*230*v,y=bell[1]-34-v*(70+50*e)+Math.sin(v*5+i)*5,z=3.6+2.4*e,h=Math.sin(v*19+i*2)*z*.9;c.strokeStyle='#0d1f26';c.lineWidth=1.5;c.lineCap='round';c.beginPath();c.moveTo(x-z*1.5,y-h);c.quadraticCurveTo(x-z*.5,y-h*.5-1,x,y);c.quadraticCurveTo(x+z*.5,y-h*.5-1,x+z*1.5,y-h);c.stroke()}}}
   const ec2=sm(w(lt,3.35,3.75))*(1-sm(w(lt,4.7,5.1))),rep=sm(w(lt,5,5.22));let ch=-1;const d5=lt-O.reponse;if(d5>0&&d5<1.1)ch=d5/1.1;
-  PERSO.sonneur(c,SON.x,SON.y-2,1.05,t,{chime:ch,lean:.07*ec2-.05*rep,tete:.24*ec2+.08*rep,leve:-.25*ec2+rep*(1+.14*Math.sin(Math.max(0,d5)*15)*Math.exp(-Math.max(0,d5)*1.6))});if(lt<3.3||lt>5.1){c.save();c.globalAlpha=lt<3.3?1-sm(w(lt,2.9,3.3)):sm(w(lt,5.1,5.6));PERSO.notes(c,SON.x-26,SON.y-84,t,.9);c.restore()}
+  PERSO.sonneur(c,SON.x+8,SON.y+4,1.26,t,{chime:ch,lean:.07*ec2-.05*rep,tete:.24*ec2+.08*rep,leve:-.25*ec2+rep*(1+.14*Math.sin(Math.max(0,d5)*15)*Math.exp(-Math.max(0,d5)*1.6))});if(lt<3.3||lt>5.1){c.save();c.globalAlpha=lt<3.3?1-sm(w(lt,2.9,3.3)):sm(w(lt,5.1,5.6));PERSO.notes(c,SON.x-28,SON.y-100,t,.9);c.restore()}
   c.restore();nuit(c,.02);DEC.front(c)};
 
 /* outro 5 · le nord : une rafale traverse la plaine, la fenêtre lutte, la neige glisse du rocher, la lumière meurt */
@@ -263,16 +263,16 @@ outro[5]=(p,t,lt,st,c)=>{LB.nextCard(c,lt,{n:4,name:'Frostbound',col:LB.CH_COL[4
     vnord(c)}
   /* légendes : les paroles de la berceuse (song) sont les 1re et 2e parties du chant du village ; formulations proposées, à confirmer par le projet Lore */
   const CAP={
-   intro:[["In the heart of the forest, a village looks after a tower. No one remembers why. They only say it brings good fortune, and that abandoning it would bring bad luck.","Au cœur de la forêt, un village garde une tour. Personne ne sait plus pourquoi. On dit seulement qu'elle porte chance et que l'abandonner porterait malheur."],
+   intro:[["Deep in the forest, a village looks after a tower. No one remembers why. People only say that it brings good luck, and that leaving it would bring bad luck.","Au cœur de la forêt, un village garde une tour. Personne ne sait plus pourquoi. On dit seulement qu'elle porte chance et que l'abandonner porterait malheur."],
      ['Seven brave souls stood united against adversity.',"Sept vaillants s'unirent contre l'adversité.",1],
      ['And the six followed the strongest, forever.','Et les six suivirent le plus fort, à jamais.',1],
-     ["Every evening, the tower bell called the villagers home. But one night, it fell silent. Some were in the forest. They did not find their way back.","Chaque soir, la cloche de la tour appelait les villageois à rentrer. Mais une nuit, elle s'est tue. Certains étaient dans la forêt. Ils n'ont pas retrouvé leur chemin."],
+     ["Every evening, the tower bell called the villagers home. But one night, it went silent. Some of them were in the forest. They never found their way back.","Chaque soir, la cloche de la tour appelait les villageois à rentrer. Mais une nuit, elle s'est tue. Certains étaient dans la forêt. Ils n'ont pas retrouvé leur chemin."],
      ['','']],
-   outro:[["The Watcher relights the tower's dead lantern with the flame from his own. Both burn with the same flame.","Le Veilleur rallume la lanterne éteinte de la tour avec la flamme de sa propre lanterne. Les deux brûlent de la même flamme."],
-     ["By morning, the light has returned to the lost ones. They remember nothing and return to the village. There, people will say the tower brought them good fortune.","Au matin, la lumière est revenue aux égarés. Ils ne se souviennent de rien et rentrent au village. Là-bas, on dira que la tour leur a porté chance."],
+   outro:[["The Watcher relights the tower's lantern with the flame from his own. The same flame now burns in both.","Le Veilleur rallume la lanterne éteinte de la tour avec la flamme de sa propre lanterne. Les deux brûlent de la même flamme."],
+     ["By morning, the lost ones have their light back. They remember nothing and go home to the village. There, people will say the tower brought them good luck.","Au matin, la lumière est revenue aux égarés. Ils ne se souviennent de rien et rentrent au village. Là-bas, on dira que la tour leur a porté chance."],
      ['They closed a ring around the enemy, so that it would never flee.',"Ils firent cercle autour de l'ennemi, pour qu'il ne s'enfuie jamais.",1],
-     ["The one who sang was a Bellringer. He rings the tower bell and sings what the village repeats without understanding. He will never leave it.","Celui qui chantait était un Sonneur. Il fait sonner la cloche de la tour et chante ce que le village répète sans le comprendre. Il ne la quittera plus."],
-     ["Far to the north, in a land the cold has cut off from the world, another tower is failing. No one climbs it to keep watch anymore. People have forgotten why it stands there.","Loin au nord, dans une contrée que le froid a coupée du monde, une autre tour faiblit. Plus personne ne monte la garder. On a oublié pourquoi elle est là."],
+     ["The man who was singing was a Bellringer. He rings the tower bell and sings the words the village repeats without understanding them. He will never leave it again.","Celui qui chantait était un Sonneur. Il fait sonner la cloche de la tour et chante ce que le village répète sans le comprendre. Il ne la quittera plus."],
+     ["Far to the north, in a land cut off from the world by the cold, the light of another tower is fading. No one goes up to keep watch anymore. People have forgotten why it is there.","Loin au nord, dans une contrée que le froid a coupée du monde, une autre tour faiblit. Plus personne ne monte la garder. On a oublié pourquoi elle est là."],
      ['Chapter IV · Frostbound. To be continued.','Chapitre IV · Frostbound. À suivre.']]};
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{plan3:FS.plan,

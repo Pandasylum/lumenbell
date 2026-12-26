@@ -56,20 +56,20 @@ function sampleS0(keys,t,T){let i=1;while(i<keys.length-1&&keys[i][0]<=t)i++;con
 /* le Veilleur, tel que le joueur le mène (S.g3.act) ; pose, k, options du dessin commun, garde, dôme */
 function vState(sg,t){const G=S.g3,v={pose:'idle',k:1,opt:{},blockT:-1,blockA:0,dome:0,flip:1},d=x=>gt-x;
   if(sg.walk)return ENT3.heros(t,v);
-  if(S.hp<=0){v.pose='fall';v.k=gt-S.t0;return v}
+  if(S.hp<=0){v.pose='down';return v}
   for(const b of sg.beats){if(b.k==='mirB')v.flip=lp(1,-1,ez(S01(t,b.t-.62,.16))*(1-ez(S01(t,b.t+.62,.16))));if(b.k==='souv'||b.k==='arrache')v.opt.glow=Math.max(v.opt.glow||0,lp(.25,1,ez(S01(t,b.t+.1,.5))*(1-ez(S01(t,b.t+.95,.45)))))}
   for(const a of G.act){const e=d(a.t0),r=a.rel==null?-1:d(a.rel);
     if(a.k==='block'){const f=LB.hero.dur('block').act,A=1-ez(S01(e,Math.max(.28,Math.min(f,.4)),.2));if(A>0){v.pose='block';v.k=S01(e,0,.08);v.blockT=e;v.blockA=A;v.opt.glow=lp(.25,1,Math.min(v.k,A))}}
     if(a.k==='tenir'){const A=LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22));if(r<.25){v.pose='hold';v.dome=Math.max(v.dome,A)}}
     if(a.k==='charge'){if(r<.1)v.pose='hold';if(r<.22)v.dome=Math.max(v.dome,LB.domeAlpha(e)*(r<0?1:1-S01(r,0,.22)))}
     if(a.k==='cast'&&e<P3T.cast){v.pose='cast';v.k=1}
-    if(a.k==='saut'&&e<P3T.saut){const u=e/P3T.saut;v.pose='idle';v.dome=0;v.opt={dy:-K.jump[2]*Math.sin(Math.PI*u),rot:-.07*Math.sin(TAU*u)}}}
-  if(d(G.touche)<P3T.touche&&!v.opt.dy)v.pose='hurt';
+    if(a.k==='saut'){const s=LB.saut(e,P3T.saut,K.jump[2]);if(s){if(e<P3T.saut){v.pose='idle';v.dome=0;v.opt={}}v.opt.saut=s}}}
+  const enAir=v.opt.saut&&v.opt.saut.y>0;if(d(G.touche)<P3T.touche&&!enAir)v.pose='hurt';
   if(sg.contre){const C=sg.contre,Tc=C.t,Th=sg.th,k=C.k,up=(a,b)=>{if(t>Tc&&t<Th+b+.3){v.pose='raise';v.k=ez(S01(t,Tc,a))*(1-ez(S01(t,Th+b,.3)))}};
     if(k==='rate');else if(k==='meche'||k==='rature'||k==='couture'||k==='hamecon'){if(t>Tc&&t<Th+.5){v.pose='counter';v.k=ez(S01(t,Tc,.14))*(1-ez(S01(t,Th+.2,.3)))}}
     else if(k==='comete'||k==='const'){if(t>Tc&&t<Th+.1){v.pose='cast';v.k=1}}
     else{const g=/foudre|delie|fin|eclat/.test(k);up(g?.4:.2,g?.6:.2)}
-    const q=P3T.tir[k];if(q!=null&&t>Tc-.2&&v.dome<=0&&!v.opt.dy&&!LB.motion.reduced())v.opt.anim=LB.contre.corpsTir(t-Tc+.2,.24+q*(Th-Tc),Th-Tc+.2)}
+    const q=P3T.tir[k];if(q!=null&&t>Tc-.2&&v.dome<=0&&!enAir&&!LB.motion.reduced())v.opt.anim=LB.contre.corpsTir(t-Tc+.2,.24+q*(Th-Tc),Th-Tc+.2)}
   if(S.pl.deny>0)v.opt.lanternCol=LB.watcherLanternCol(S.pl);
   return v}
 const mir=p=>[2*VX-p[0]+6,p[1]];
@@ -177,7 +177,7 @@ function peintTour(c,sg,t,T){TTG=T;BLT=t;
   const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced(),F4=arch?null:CF4[CF4.k],bl4=F4&&CF4.k.startsWith('blanc'),fin4=F4&&CF4.k==='fin';
   let dk=0;if(R&&R.dark){dk=R.dark*ez(S01(t,.3,1.2))*(1-ez(S01(t,Th+.5,1.2)));W_.dark=Math.max(W_.dark,dk)}
   if(sg.script==='ult2'){W_.bites=sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0);W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
-  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=v.opt.dy||0;W_.td=null;if(Rq){NV.vie(Rq,sg,t,T);GC4.requin(Rq,sg,t,()=>NV.encaisse(Rq,sg,t));if(F4&&F4.charge)F4.charge(Rq,CF4.u)}VTX4.secoue(Rq,sg,t);
+  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=(v.opt.dy||0)-(v.opt.saut?v.opt.saut.y:0);W_.td=null;if(Rq){NV.vie(Rq,sg,t,T);GC4.requin(Rq,sg,t,()=>NV.encaisse(Rq,sg,t));if(F4&&F4.charge)F4.charge(Rq,CF4.u)}VTX4.secoue(Rq,sg,t);
   /* caméra et secousses ; le premier plan suit la caméra, plus vite que le décor (LUX.premier) */
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   if(fixe)sh=0;else sh=Math.max(sh,NV.sec(sg,t),GC4.on?GC4.sec(GC4.k,GC4.u):0);

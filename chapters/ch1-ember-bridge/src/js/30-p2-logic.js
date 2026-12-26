@@ -31,7 +31,7 @@ function setPhaseUI(n){
   LB.hud.track(n,{trial:RUN.on});   /* frise : phase en cours ; masquée en Épreuve */
   LB.hud.set({head:n===1?_('Phase I of III · On the bridge','Phase I sur III · Sur le pont'):n===2?_('Phase II of III · The Foundry','Phase II sur III · La Fonderie'):_('Phase III of III · The Bell Tower','Phase III sur III · Le Clocher'),
     player:LB.tx(CHAPTER.player),boss:LB.tx(CHAPTER.boss)});
-  cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus atop the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
+  cv.setAttribute('aria-label',n===1?_('Arena: the Watcher faces the Ember Colossus on a stone bridge','Arène du combat : le Veilleur face au Colosse de braise sur un pont de pierre'):n===2?_('Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry',"Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie"):_('Arena: the Watcher faces the Ember Colossus at the top of the snowy Watchers\' Bell Tower','Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs'));
 }
 function combat2(){Q.mode='play';Q.boss.wait=T.calme;Q.wo=1;Q.speed=320}
 function finEntree2(){LB.scene.fin();combat2();if(!RUN.on)showLore(2)}
@@ -83,7 +83,7 @@ function qRage(dur,after){
   b.s='rage';b.t=0;b.dur=dur;b.after=after;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
-  say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will chain his three attacks.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus enrages. A flaming tail will end each attack.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
+  say(Q.bhp===LB.BOSS_RULES.finalHp?_('Final assault: the Colossus will use his three attacks in a row.','Dernier assaut : le Colosse va enchaîner ses trois attaques.'):_('The Colossus flies into a rage. Each attack will end with a swing of his flaming tail.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
@@ -97,7 +97,7 @@ function qLaunch(kind){
   for(let i=0;i<nt;i++){L+=Q_T.tail;hits.push({k:'tail',at:L,ok:null,done:false})}
   Q.atk={kind,t:0,hits,end:L+Q_T.fin,miss:0,cn:d.cn};
   b.s='atk';b.t=0;
-  say(d.name+(nt>1?_(', tail sweep to follow.',', balayage de queue à suivre.'):nt?_(', tail strike to follow.',', coup de queue à suivre.'):'.'));
+  say(d.name+(nt>1?_(', then a tail sweep.',', balayage de queue à suivre.'):nt?_(', then a tail strike.',', coup de queue à suivre.'):'.'));
 }
 /* Cri du Colosse (Difficile, phase II) : il ouvre chaque rage par un éboulement de 5 rochers à rythme aléatoire. */
 function qRoar(label,n){
@@ -108,7 +108,7 @@ function qRoar(label,n){
   for(let i=0;i<5;i++){hits.push({k:'fall',at:tt,ok:null,done:false});tt+=rand(Q_T.fall[0],Q_T.fall[1])}
   Q.atk={kind:'roar',t:0,hits,end:tt,miss:0,cn:null};
   b.s='atk';b.t=0;
-  say(n>=2?_('The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down!','Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent !'):_('The Colossus roars: the bridge debris rains down!','Le Colosse rugit : les débris du pont pleuvent d\'en haut !'));
+  say(n>=2?_('The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down!','Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent !'):_('The Colossus roars: pieces of the bridge rain down!','Le Colosse rugit : les débris du pont pleuvent d\'en haut !'));
 }
 function qResolve(h){
   const p=Q.pl,a=Q.atk;
@@ -162,24 +162,24 @@ function qCounter(k,sort){
   const nR=DIFF.q2?Q.rn:(Q.enraged?1:0),rg=(Q.bhp>LB.BOSS_RULES.finalHp&&nR>Q.rend)?Q.rend+1:0;
   Q.cn={k,t:0,hit:false,rg,sort};b.s='cn';b.t=0;p.s='counter';p.t=0;LB.feats.unlock('k-riposte');
   snd(k==='beam'?'orbe':'riposte');
-  if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Riposte!','Esquive parfaite. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
+  if(PF.n>0&&PF.p===PF.n)say(_('Perfect dodge. Counterattack!','Esquive parfaite. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
 }
 function qFinal(){
   /* la scène (39-p2-fin.js) part tout de suite : le coup de lanterne et la chute ne font qu'un */
   RACCORD.prend(DEPART.FONDU);Q.cn=null;Q.atk=null;Q.boss.s='idle';Q.pl.s='ready';Q.pl.t=0;Q.hitstop=0;Q.mode='lake';Q.lt=0;LB.scene.joue('p2out',finPlongeon,RUN.on);LB.feats.won(1,2,{hp:Q.php});
-  say(_('Chain dodged. The Watcher gathers himself.','Enchaînement esquivé. Le Veilleur se concentre.'));
+  say(_('Combo dodged. The Watcher focuses.','Enchaînement esquivé. Le Veilleur se concentre.'));
 }
 function qDamage(k){
   Q.bhp=Math.max(0,Q.bhp-pfDmg(1,Q.bhp,LB.rageHp(DIFF.bd,2)));Q.recoil=1;sRock();
   /* fin d'une rage : la cuve tombe, les cuirs brûlent (rage 1), sont arrachés (rage 2) ; la scène a sa secousse et ses éclats (39-contre-fonte.js) */
-  if(Q.cn&&Q.cn.rg){blesse(Q,Q.cn.rg>1?'t':'b');if(k==='beam')sOrbHit();say(_('Riposte landed.','Riposte réussie.'));return}
+  if(Q.cn&&Q.cn.rg){blesse(Q,Q.cn.rg>1?'t':'b');if(k==='beam')sOrbHit();say(_('Counterattack landed.','Riposte réussie.'));return}
   Q.shake=reduce?0:13;Q.hitstop=.11;Q.flash=.4;
   const tg=qBeamTarget({k,dmg:true}); /* l'éclat de dégât s'affiche là où le rayon arrive (dessin seulement : même point qu'avant, sauf l'aile déchirée) */
   qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffc15a']);qRing(tg[0],tg[1]);
   if(k==='beam')sOrbHit();
   qFlameBurst(tg[0],tg[1],k==='beam'?1.3:1);
   if(k==='beam'){Q.exps.push({x:tg[0],y:tg[1],t:0,s:.8});qRing(tg[0],tg[1]);qBurst(tg[0],tg[1],30,['#ffffff','#fff0b0','#ffd966'])}
-  say(_('Riposte landed.','Riposte réussie.'));
+  say(_('Counterattack landed.','Riposte réussie.'));
 }
 function qCnStep(dt){
   const c=Q.cn,b=Q.boss,p=Q.pl;c.t+=dt;
@@ -218,7 +218,7 @@ function qEnd(){
   const o={onGo:start,onMenu:toMenu,eye:win?_('Phase II cleared','Phase II terminée'):_('Defeat · Phase II','Défaite · Phase II'),
   title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
-  desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises from it brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher collapses at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
+  desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher falls at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
   go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
   LB.card.show(win?o:deathCard(o));if(win)prepare(3);   /* le Clocher se cuit sous la carte */
 }

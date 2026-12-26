@@ -103,27 +103,33 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  .lbfeatw #lbFeat{--fx:0;left:auto;right:calc(max(16px,env(safe-area-inset-right,0px)) + ${LB.LAND_T.ward.d-2}px);top:auto;bottom:3%}
 }
 `};
-/* ---------- LB.consigne : la phrase des leçons Bloquer, Tenir, Relâcher (seule exception à « aucun texte d'aide à l'écran », Kevin, 22 déc. 2026) ----------
+/* ---------- LB.consigne : la phrase des leçons Bloquer, Tenir, Relâcher, Percer, Marteler (seule exception à « aucun texte d'aide à l'écran », Kevin, 22 déc. 2026) ----------
    LB.consigne(id) : à appeler à chaque image tant que la leçon attend ; sans appel pendant CONSIGNE_T.tient s, la phrase part d'elle-même.
    LB.consigne.neuf(id) : geste jamais réussi (liste de LB.tuto) ; sert au Difficile, où rien n'attend. Jamais en Épreuve : à la charge du chapitre.
    Mots de la souris et du clavier, du doigt (LB.coarse) ou de la manette (LB.manette.enMain) ; {t} : touche d'action choisie (LB.touches). Posée sous le Veilleur, derrière les cartes. */
-LB.CONSIGNE_T={tient:.25,avant:2.4,entre:.25};   /* s ; avant : en Difficile, avance de la phrase sur le coup à tenir ou à relâcher */
+LB.CONSIGNE_T={tient:.25,avant:2.4,juste:.4,entre:.25};   /* s ; juste : en Facile et Normal, avance de la phrase sur l'ouverture ou le jet qui attend ; avant : en Difficile, avance de la phrase sur le coup à tenir ou à relâcher */
 LB.CONSIGNE=[
- {id:'block',pc:()=>LB._('*Click* or press *{t}* as the blow lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
-  tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup."),
-  pad:()=>LB._("Press *A* as the blow lands.","Appuie sur *A* au moment du coup.")},
- {id:'hold',pc:()=>LB._('*Hold* the click or {t} until the blow is over.',"*Maintiens* le clic ou {t} jusqu'à la fin du coup."),
-  tel:()=>LB._('*Hold* your finger on the screen until the blow is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup."),
-  pad:()=>LB._("*Hold* A until the blow is over.","*Maintiens* A jusqu'à la fin du coup."),
-  pc2:()=>LB._('*Click* or press {t} to hold, then *press again* after the blow.','*Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup.'),
-  tel2:()=>LB._('*Tap* the screen to hold, then *tap again* after the blow.',"*Touche* l'écran pour tenir, puis *recommence* après le coup."),
-  pad2:()=>LB._('*Press* A to hold, then *press again* after the blow.','*Appuie* sur A pour tenir, puis *recommence* après le coup.')},
- {id:'release',pc:()=>LB._('*Hold* the click or {t}, then *let go* when it trembles.','*Maintiens* le clic ou {t}, puis *relâche* quand elle tremble.'),
-  tel:()=>LB._('*Hold* your finger on the screen, then *let go* when it trembles.',"*Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble."),
-  pad:()=>LB._("*Hold* A, then *let go* when it trembles.","*Maintiens* A, puis *relâche* quand elle tremble."),
-  pc2:()=>LB._('*Click* or press {t}, then *press again* when it trembles.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
-  tel2:()=>LB._('*Tap* the screen, then *tap again* when it trembles.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
-  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')}];
+ {id:'block',pc:()=>LB._('*Click* or press *{t}* just as the hit lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
+  tel:()=>LB._('*Tap* the screen just as the hit lands.',"*Touche* l'écran au moment du coup."),
+  pad:()=>LB._("Press *A* just as the hit lands.","Appuie sur *A* au moment du coup.")},
+ {id:'hold',pc:()=>LB._('*Hold* the mouse button or {t} until the attack is over.',"*Maintiens* le clic ou {t} jusqu'à la fin du coup."),
+  tel:()=>LB._('*Hold* your finger on the screen until the attack is over.',"*Maintiens* le doigt sur l'écran jusqu'à la fin du coup."),
+  pad:()=>LB._("*Hold* A until the attack is over.","*Maintiens* A jusqu'à la fin du coup."),
+  pc2:()=>LB._('*Click* or press {t} to hold, then *press again* after the attack.','*Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup.'),
+  tel2:()=>LB._('*Tap* the screen to hold, then *tap again* after the attack.',"*Touche* l'écran pour tenir, puis *recommence* après le coup."),
+  pad2:()=>LB._('*Press* A to hold, then *press again* after the attack.','*Appuie* sur A pour tenir, puis *recommence* après le coup.')},
+ {id:'release',pc:()=>LB._('*Hold* the mouse button or {t}, then *let go* when it shakes.','*Maintiens* le clic ou {t}, puis *relâche* quand elle tremble.'),
+  tel:()=>LB._('*Hold* your finger on the screen, then *let go* when it shakes.',"*Maintiens* le doigt sur l'écran, puis *relâche* quand elle tremble."),
+  pad:()=>LB._("*Hold* A, then *let go* when it shakes.","*Maintiens* A, puis *relâche* quand elle tremble."),
+  pc2:()=>LB._('*Click* or press {t}, then *press again* when it shakes.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
+  tel2:()=>LB._('*Tap* the screen, then *tap again* when it shakes.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
+  pad2:()=>LB._('*Press* A, then *press again* when it shakes.','*Appuie* sur A, puis *recommence* quand elle tremble.')},
+ {id:'pierce',pc:()=>LB._("*Click* or press *{t}* when it opens.","*Clique* ou appuie sur *{t}* quand il s'ouvre."),
+  tel:()=>LB._("*Tap* the screen when it opens.","*Touche* l'écran quand il s'ouvre."),
+  pad:()=>LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")},
+ {id:'hammer',pc:()=>LB._("*Click* or press *{t}* quickly, over and over.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
+  tel:()=>LB._("*Tap* the screen quickly, over and over.","*Touche* l'écran, vite et plusieurs fois."),
+  pad:()=>LB._("Press *A* quickly, over and over.","Appuie sur *A*, vite et plusieurs fois.")}];
 /* la phrase d'une entrée pour la commande m ('pc', 'tel', 'pad') ; variante « 2 » avec le réglage « Tenir en deux appuis » */
 LB.consigneMot=(C,m)=>(LB.access.get('deux')&&C[m+'2']||C[m])();
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `

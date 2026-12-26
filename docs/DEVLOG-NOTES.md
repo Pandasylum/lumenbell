@@ -576,3 +576,25 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VI (tour encore fermée) : la troisième phase se joue. Un dragon d'obsidienne et son cavalier, puis le cavalier à terre, puis ce qu'il devient ; chaque blessure reste jusqu'à la fin.
 - 26 déc. 2026 · Chapitre V (tour encore fermée) : l'intro, la fin et le menu sont dans le jeu, avec leurs musiques. La lumière descend l'escalier de fente en fente, la tour s'éteint, la chaîne reste ouverte.
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : les réglages d'accessibilité y marchent comme ailleurs ; « Tenir en deux appuis » au VI, secousses coupées et flashs réduits dans les deux.
+- 26 déc. 2026 · Tutoriel : Percer et Marteler ont leur leçon en combat, leur page et leur place dans « Entraîne-toi ». Aide visuelle : les feintes du Chapitre IV y paraissent, comme aux chapitres d'avant, et l'image ne se fige plus sur les sorts à tenir de sa troisième phase.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : le nom du boss s'affiche à chaque entrée et change avec lui ; après une défaite, on reprend à la partie atteinte ; revoir la fin ne change plus le choix fait.
+- 26 déc. 2026 · Version d'essai seulement : la tour VI s'ouvre et le Chapitre VI se joue en entier.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : la crypte est repeinte, du menu au combat. Dalles usées, fer rouillé, bois sec, cendre en vrais tas ; la tour a un volume rond et sa lumière se pose sur la pierre.
+- 26 déc. 2026 · Chapitre VI : la tour violette et son rempart ont un vrai volume, les fenêtres sont creusées, le village et la rue ne glissent plus sur leur sol. À la fin du Chapitre V, on voit enfin Vharos à sa fenêtre.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : la chambre est repeinte. Le lit est en vraie perspective et le vieil homme y repose vraiment ; bois à fibres, fer rouillé, pierre et verre qui cassent chacun à leur façon.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : l'escalier de la phase II est repeint. Verrière en fer rouillé, marches usées, vraie balustrade ; les pierres qui tombent ont des facettes et une ombre douce.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : sur téléphone, l'image remplit tout l'écran jusque dans les effets ; le rempart casse pierre par pierre, le chemin du village mène vraiment à la porte de la tour.
+- 26 déc. 2026 · Chapitre IV : sur téléphone, l'ombre du grand contre et le givre de l'intro vont jusqu'aux vrais bords de l'écran. L'épée de la Sentinelle tient enfin d'un seul morceau.
+- 26 déc. 2026 · Chapitre V (tour encore fermée) : le village de l'intro est repeint. Les nuages et les montagnes ont enfin de la distance, chaque maison est différente, et dans la fin le mur s'ouvre pierre par pierre.
+- 26 déc. 2026 · Chapitre I : la scène de fin garde le sommet comme le combat l'a laissé, avec le marteau, les blocs et les dalles brisées. Rien ne se découvre plus au bord de l'écran quand ça tremble.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : la porte, le rempart et la brèche sont repeints ; le bois casse en fibres, la pierre en vraies pierres, la poussière s'étire au lieu de rouler en boules.
+- 26 déc. 2026 · Chapitre VI (tour encore fermée) : dans les grands contres, ce sont de vrais morceaux du rempart qui volent ; à la fin, l'anneau de fer est rouillé et sa gravure se lit mieux.
+- 26 déc. 2026 · Chapitre II : plus de bande au bord de l'écran quand ça tremble.
+- 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
+- 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
+- 26 déc. 2026 · Tout le jeu : l'anglais a été relu et réécrit en mots simples, des cinématiques aux hauts faits.
+- 26 déc. 2026 · Le Veilleur prend son élan, saute genoux ramassés et amortit sa chute, dans tous les chapitres où il saute.
+- 26 déc. 2026 · Tutoriel : dans la cour d'entraînement, une petite fille assise sur le rempart rit quand tu rates et applaudit quand tu réussis ; le chaton vient la voir. Les couleurs de la cour sont plus douces.
+- 26 déc. 2026 · Partout : les symboles des tabards, des bannières et des étoles sont tissés dans l'étoffe, ils plient et s'assombrissent avec elle. Les bannières de la crypte du Chapitre V bougent un peu.
+- 26 déc. 2026 · Partout, suite : la cloche des bannières du beffroi, l'ancre des tentures de la salle des reflets et l'emblème du Désenchaîné sont tissés à leur tour.
+- 26 déc. 2026 · Hauts faits : douze cloches pour le Chapitre V et douze pour le Chapitre VI (visibles à l'ouverture de leur tour), et trois de plus dans Compétences, dont une pour qui réussit les neuf gestes.

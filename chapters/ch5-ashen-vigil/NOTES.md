@@ -6,3 +6,10 @@
 - 26 déc. 2026 · Phase III codée, ses deux parties (`40` à `49`, `87` à `89`). `combat5` accepte plusieurs corps et deux parties (`corps`, `attente`, `revient`, `fente`, `depart`, `note`, `vaincu`). Pas essayé sur le Redmi.
 - 26 déc. 2026 : intro (81), fin (89) et menu (61) repris des planches validées. `CINE5.garde` rend les pièces d'un plan au suivant ; le menu a sa salle haute (`S1.salle(600)`). `tests/ch5-cines.js` les joue en entier.
 - 26 déc. 2026, relecture : `bouge5()` (18-jeu.js) dit si l'image peut trembler ; tout nouvel éclair plein écran se multiplie par `LB.access.voile()`.
+- 26 déc. 2026, reprise du rendu : cendre par `K5.tas` / `K5.monceau`, fer par `K5.tore`, ombres au sol par `K5.ombre` (fondues, jamais une ellipse nette), jour au bord fondu par `D5.penombre`. La tour vue de près est dans `81-cine-tour.js` (`TOUR5`).
+- 26 déc. 2026, chambre : tout meuble par `MEUB5` (`40-p3-meubles.js`), bois par `veines` et `arete` (`TOIT`), mur taillé par `tailleMur`. Un tas qui monte pendant un sort se cuit une fois (`tasC`).
+- 26 déc. 2026, escalier : `D5.peau`, `balafre`, `cavite`, `pas`, `K5.arete` ; tout débris de pierre par `caillou5` (31), ombre au sol par `K5.ombre`.
+- 26 déc. 2026 : leçon Percer (`enLecon`, `delai`, `lecon()` dans `20-combat.js`) : en phase I, l'ouverture attend l'appui jusqu'à la première réussite.
+- 26 déc. 2026, dehors : nuages `D5.nuee`, crêtes `D5.crete`, cendre qui se détache `D5.lache`, nappe au sol `CINE5.rase` (garder la pièce `rase5`). Dans `X5.lieu`, nuages et crêtes sont deux pièces (`x5n`, `x5c`), le ciel est un simple dégradé.
+- 26 déc. 2026, débris : `CAIL5.r` (31) dit la pierre des débris, posé par `arriere()` de chaque décor ; fente dans un mur par `D5.felure(c, points, demi-largeur, graine)`.
+- 26 déc. 2026, symboles tissés : `10-desenchaine.js` : tabard à plis et emblème tissé (`EMB2`, `LB.tisse.etoffe`).
