@@ -141,7 +141,7 @@ Rangs, du plus bas au plus haut : novices, Veilleurs, Doyens. Les Sonneurs sont 
   
 ## 8. La Couronne et les tours
  
-Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière perdue fragilise le sceau. **Un Lié ne reste scellé que si un Veilleur veille** : le principe se montre aux chapitres I, II et III. **Les pertes ne dépendent jamais de la performance** (les chapitres se rejouent à volonté). Deux exceptions, où seul le sceau tient. Au chapitre VI : un sceau de force peut remplacer le Veilleur, au prix d’un Lumen et d’une lanterne. Au chapitre VII, si l'on verrouille : le Premier est lié à nouveau et le Veilleur redescend, d'où « Mais pour combien de temps ? »
+Six tours en cercle, une au centre (la clé, le dénouement). Chaque lumière perdue fragilise le sceau. **Un Lié ne reste scellé que si un Veilleur veille** : le principe se montre aux chapitres I, II et III. **Les pertes ne dépendent jamais de la performance** (les chapitres se rejouent à volonté). Une exception, où seul le sceau tient, au chapitre VI : un sceau de force peut remplacer le Veilleur, au prix d’un Lumen et d’une lanterne. (Depuis le 26 décembre, l'ancienne exception du chapitre VII, « verrouiller », n'existe plus : la fin « Partager » ne lie personne.)
  
 | Ch. | Tour | Sort | Ce que le sort fait comprendre |
 | --- | --- | --- | --- |
@@ -361,25 +361,23 @@ Un petit vocabulaire d'objets que le joueur peut recouper sans explication.
  
 ## 11. La fin : trois issues
  
-Après le huitième coup, trois choses scintillent : la grande cloche, une fissure du sol, la lanterne. Le joueur choisit au clic, au doigt, ou au bouton quand la lumière passe dessus. Chacune montre sa phrase, qui laisse comprendre ce qu'elle implique sans dire la conclusion :
+Après le huitième coup, trois choses scintillent : la grande cloche, une fissure du sol, et une troisième pour Porter (à fixer : la lanterne ou la place du trône). Le joueur choisit au clic, au doigt, ou au bouton quand la lumière passe dessus. Chacune montre sa phrase, qui laisse comprendre ce qu'elle implique sans dire la conclusion :
 
-- La cloche : « Refermer le sceau. Le lier à nouveau, tel est le rôle du Premier ? » Le Premier est surligné avec elle.
-- Le sol : « Rompre le sceau. Que toutes les chaînes tombent. »
-- La lanterne : « Libérer le Premier. Porter l'ombre à sa place. »
+- Le trône (Porter) : « Prendre la place du Premier. Porter l'ombre, et le silence avec elle. »
+- Le sol (Briser) : « Rompre le sceau. Que toutes les chaînes tombent. »
+- La cloche (Partager) : « Réveiller le monde. Que plus personne ne veille seul. »
  
 | Issue | Choix | Ce qui se passe | Ton |
 | --- | --- | --- | --- |
-| Verrouiller | La cloche | Le Veilleur rallume le réseau et le Premier est lié à nouveau : son serment le ramène sous la cloche. Le monde reste fermé, personne ne veille là-haut, et rien ne dit combien de temps le Premier tiendra | Devoir |
-| Briser | La fissure du sol (le rayon) | La Couronne se rompt : l'Umbryn est libérée, et les Liés aussi (ils retrouvent peut-être qui ils étaient) ; le monde change sans retour | Délivrance |
-| Porter | La lanterne (les éclats de lumière) | Le Veilleur prend l’Umbryn et le blanc, et devient le Lié principal, au centre : il prend la place du Premier Lié, qui est relevé. La Couronne garde sept places. La lumière tient l’ombre sans la tuer. | Sacrifice |
+| Porter | Le trône | Le Veilleur prend la place du Premier Lié. Positif : le monde est en paix, le Premier est libéré. Négatif : le Veilleur est enchaîné, le mensonge continue. Le cycle n'est pas fini : un jour, il pourrait céder à son tour | Devoir |
+| Briser | Le sol (la Couronne) | Le Veilleur rompt la Couronne. Positif : les Liés sont délivrés, la vérité sort, le monde s'ouvre. Négatif : les lanternes s'éteignent, l'Umbryn est libre. L'ordre des Veilleurs disparaît et personne ne pourra refaire le serment | Liberté |
+| Partager | La cloche | Le Veilleur appelle les vivants à veiller. Positif : la vérité sort, plus personne n'est enchaîné, l'Umbryn reste enfermée. Négatif : rien n'est garanti. Chaque génération devra choisir de veiller | Confiance |
  
 Images des trois fins (chapitre VII) :
 
-- **Verrouiller** : le chant de la grande cloche descend de tour en tour, le fanal brille plus fort, le village reprend la berceuse ; les tours perdues ne répondent pas ; le vieil homme reprend sa place sous la cloche, le Veilleur redescend seul. Dernier texte : « Ne pouvant se défaire de son serment, le vieil homme reprend sa place. Mais pour combien de temps ? »
-- **Briser** : la lumière blanche fend la grande cloche, les chaînes tombent, ceux qui restaient retrouvent leur nom ; l'ombre recouvre le monde, sans que ses conséquences soient expliquées, et les villages allument des lanternes ; le Veilleur marche vers la nuit, lanterne blanche.
-- **Porter** : le Veilleur ouvre sa lanterne à l'ombre ; le septième portrait, celui du Premier, devient le sien ; le Premier redescend en homme, sans lanterne ; sous la grande cloche, une lumière blanche bat doucement.
+Les images et les textes de fin des trois issues du 26 décembre sont **à écrire** (propositions à valider, rien n'est inventé ici). Les anciennes images (verrouiller : chant de tour en tour, vieil homme sous la cloche ; porter : lanterne ouverte à l'ombre, septième portrait) sont périmées. Le Premier n'est lié à nouveau dans aucune issue.
 
-L'issue de référence est **Porter** : la seule qui s'accorde avec le sceptre-lanterne, qui contient déjà un fragment de la flamme. Elle boucle l'histoire : le héros fait ce que firent les anciens, mais en sachant ce qu'ils sont devenus. Les tours gardées ou perdues changent le dernier combat et le rendu (image, ton), jamais le choix de l'issue.
+L'issue de référence est **Porter** (le trône) : la seule qui s'accorde avec le sceptre-lanterne, qui contient déjà un fragment de la flamme. Elle boucle l'histoire : le héros fait ce que firent les anciens, mais en sachant ce qu'ils sont devenus. Les tours gardées ou perdues changent le dernier combat et le rendu (image, ton), jamais le choix de l'issue.
  
 ## 12. Thèmes
  
@@ -494,6 +492,9 @@ Précision pour le chant du chapitre III : synthétisé, sans mots intelligibles
 - Chapitre VI : titre **The Breach** (EN et FR), confirmé ; « la brèche » ne désigne plus que le lieu.
 - Chapitre VI · The Breach : lore et textes validés. Vœu de silence (distinct du Serment des Sept) ; Sonneurs = corps technique à part, sans vœu ; Vharos veut ouvrir la porte ; paliers P1, P2 (2), P3 (3, au lieu de 2) ; réplique du choix remplacée. Restent proposés : indices de décor, œil blanc de Nocthrys. Voir docs/decisions/2026-12-22-lore-c6.md.
 - Chapitre VII · The First Bell : lore et textes validés (tour aux portraits, le Premier, P3 en trois parties, huitième ligne effacée de l'Umbryn, images des trois fins). « La Couronne garde sept places » remplace « il reste sept Liés ». Restent ouverts : indices de décor ; rage de la phase I, seuils, PV, sorts aléatoires et feintes. Voir docs/decisions/2026-12-22-lore-c7.md.
+
+### 26 décembre 2026
+- Chapitre VII, trois fins de Kevin (docs/decisions/2026-12-26-c7-fins-et-direction.md) : Porter (le trône), Briser (le sol), Partager (la cloche). § 8 et § 11 : « verrouiller » supprimée, avec son exception et son dernier texte ; Partager ne lie personne. Restent à trancher : « Héros : devient le Lié principal » (ne vaut que pour Porter), ce qui scintille pour Porter, textes et images des fins.
 
 ### 25 décembre 2026
 - Chapitre VII, d'accord avec les décisions de Kevin du jour (docs/decisions/2026-12-25-c7-combats.md et 2026-12-25-c7-reponses.md). § 6 : le blanc de la fin est toujours complet (avant : une tour perdue pouvait lui retirer sa teinte ; remplace la ligne « Rendu du blanc selon les tours perdues » des points résolus). § 8 : seconde exception au principe du Veilleur (avant : une seule, au chapitre VI). § 9 : fantômes et géants en ombre, pièges de l'escalier, esprit blanc du Premier, huit coups (avant : sort au hasard, feintes de lanternes, tours perdues muettes). § 11 : trois choix qui scintillent et leurs phrases (avant : le contre du dernier coup) ; verrouiller lie à nouveau le Premier (avant : le Veilleur restait gardien, assis sous la cloche).
