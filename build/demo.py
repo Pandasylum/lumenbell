@@ -121,7 +121,7 @@ def cut(s):
     if not hub:
         return cut_c2(s) if "id:'ch2',old:" in s else s
     # hub : tours, leurs elements, et les scenes du Tutoriel qui montrent un autre chapitre
-    for n_ in (2, 3, 4, 5):
+    for n_ in (2, 3, 4, 5, 6):
         if _out(n_):
             if n_ >= 4:
                 s = _drop(s, r"^if\(HUB_ESSAI\)HUB_CH\.push\(\{n:%d,.*?\n" % n_)
