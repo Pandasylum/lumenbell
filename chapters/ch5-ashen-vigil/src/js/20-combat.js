@@ -24,9 +24,9 @@ const ANGLES5=['ba','la','st'],melePose=(A,B,u)=>{if(u>=1)return B;if(u<=0)u=0;c
   if(A.pieds&&B.pieds)R.pieds=B.pieds.map((q,i)=>{const p=A.pieds[i],d=Math.abs(p.x-q.x);return{x:lp(p.x,q.x,u),h:lp(p.h,q.h,u)+Math.min(9,d*.25)*Math.sin(PI*u),r:lp(p.r,q.r,u)}});return R};
 /* l'inverse de vers() : à quel temps de jeu le dessin est-il en t ? */
 const tempsJeu=(C,t)=>{let a=0,b=C.len;for(let i=0;i<30;i++){const m=(a+b)/2;if(C.vers(m)<t)a=m;else b=m}return a};
-/* ---- les bruits des plans : SONS5[plan](B gestes) et FIN5[contre](départ, choc), remplis par chaque phase (25-p1-sons.js) ; p.bruit remplace SONS5 pour un plan sans nom ---- */
+/* ---- les bruits des plans : SONS5[plan](B gestes) et FIN5[contre](départ, choc), remplis par chaque phase (25-p1-sons.js ; une phase dont les plans portent les mêmes noms range les siens dans SONS5.p2) ; p.bruit remplace SONS5 pour un plan sans nom ---- */
 const SONS5={},FIN5={};
-function sonsDe(p){const L=[],un=(q,d,to)=>{const f=q.bruit||SONS5[q.id];if(f)for(const s of f(q.beats||[]))if(s[1]>=0&&present(s[1])&&s[1]<to)L.push([s[1]+d,s[0],s[2],s[3]])},pose=F=>F.forEach(s=>L.push([s[1],s[0],s[2],s[3]]));
+function sonsDe(p){const L=[],un=(q,d,to)=>{const f=q.bruit||(SONS5['p'+S.ph]||SONS5)[q.id];if(f)for(const s of f(q.beats||[]))if(s[1]>=0&&present(s[1])&&s[1]<to)L.push([s[1]+d,s[0],s[2],s[3]])},pose=F=>F.forEach(s=>L.push([s[1],s[0],s[2],s[3]]));
   if(p.sorts){p.sorts.forEach(({q,D},i)=>un(q,D,i<p.sorts.length-1?q.ouv.to:LOIN));for(const b of p.beats)if(b.prot)pose(BRAS5(b.t))}else un(p,0,LOIN);
   const o=p.ouv;if(o&&FIN5[o.fin])pose(FIN5[o.fin](o.ts,o.hit));return L.sort((a,b)=>a[0]-b[0])}
 function combat5(D){

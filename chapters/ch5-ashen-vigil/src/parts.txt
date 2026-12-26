@@ -30,8 +30,8 @@ js/31-p2-jeu.js
 js/32-p2-decor.js
 js/33-p2-contres.js
 js/34-p2-plans.js
+js/35-p2-sons.js
 js/36-p2-combat.js
-js/37-p2-sons.js
 js/40-p3-decor.js
 js/41-p3-lanterne.js
 js/42-p3-jeu.js

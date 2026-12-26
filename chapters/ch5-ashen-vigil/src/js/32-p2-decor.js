@@ -1,7 +1,7 @@
 /* Phase II, l'escalier. Le puits de la tour, vu d'un palier au bord du vide : une verrière crevée ouvre sur le jour gris, l'escalier passe devant à contre-jour et s'enroule vers le sommet.
    Le décor s'abîme pour de bon, état { f : 0 intact, 1 trois marches arrachées, 2 la volée écroulée ; p : 0 intact, 1 balustrade arrachée, 2 et une dalle du palier } ; les morceaux que prend le géant sont découpés dans ces mêmes calques (morceau).
    Indices : marches creusées au milieu, mur éraflé très haut, corde de cloche coupée et nouée hors de portée. */
-const S2=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece,nappe}=K5,D=D5,{W,H,GY,AI}=D,V=[470,300];let F=[],P=[],A=null,CF=[],CP=[],DQ=null;
+const SALLE5=ens5('c5-salle',['p2']),S2=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,lisse,ligne,brise,depot,piece,nappe}=K5,D=D5,{W,H,GY,AI}=D,V=[470,300];let DQ=null;
 /* marches encore là, selon l'état du mur */const LA=[()=>1,i=>i<8||i>10,i=>i<3||i>14];
 /* mur rond : th angle (0 au fond), h hauteur (négatif vers le haut), k rayon (1 mur, moins : vers le vide) */
 const pt=(th,h,k)=>{k=k||1;const Z=.92+1.3*Math.cos(th)*k;return[V[0]+980*Math.sin(th)*k/Z,V[1]+h/Z]};
@@ -73,13 +73,13 @@ function trou(c){const q=DQ,e=11,b=D.bil;poly(c,q,T('pierre',.0));poly(c,[q[0],q
 /* ---- morceaux : découpés dans les calques cuits, ce sont donc les pierres du décor, au même endroit ---- */
 const KI=.78,quadM=(i,bout)=>{const a=TH(i),b=TH(i+1),h=HM(i),g=(th,y,k)=>pt(th,y,k||KI),L=[[g(a,h-2),g(b,h-2),g(b,h+38),g(a,h+38)],h>0?[g(a,h,1),g(b,h,1),g(b,h),g(a,h)]:[g(a,h+36,1),g(b,h+36,1),g(b,h+36),g(a,h+36)],[g(a,h,1),g(a,h),g(a,h+31),g(a,h+31,1)],[g(a,h+29),g(b,h),bout?g(b-.004,h+40,KI):g(b+.012,h+58,KI+.05),g(a+.012,h+89,KI+.05)]];
   if(i%2===0)L.push([g(a+.015,h+38),g(a+.07,h+38),g(a+.062,h+92,.9),g(a+.022,h+92,.9)]);const rp=i<=4||i>=9&&i<=13;if(rp){const p=pt((a+b)/2,h,.79),q=pt((a+b)/2,h-62,.79),e=pt((a+b)/2+.05,h-77,.79),d=i===0||i===9?q:pt((a+b)/2-.05,h-47,.79);L.push([[q[0]-2.4,q[1]],[q[0]+2.4,q[1]],[p[0]+2.4,p[1]],[p[0]-2.4,p[1]]]);L.push([[d[0],d[1]-3.4],[e[0],e[1]-3.4],[e[0],e[1]+3.4],[d[0],d[1]+3.4]])}return L};
-const MOR={};
+const MOR={};SALLE5.oubli(()=>{for(const k in MOR){for(const m of ['net','nuit','gros'])LB.mem.zero(MOR[k][m]);delete MOR[k]}});
 /* n : 'garde' (bout de balustrade), 'dalle' (dalle du palier) ou 'm8-10' (marches 8 à 10) ; rend {L, x, y, w, h} : calque, centre d'origine, taille */
-/* froid : sans la chaleur de la lanterne, pour un morceau qui s'en éloigne */function morceau(n,froid){const cle=n+(froid?'f':'');if(MOR[cle])return MOR[cle];let Q,src,ch;if(n==='garde'){Q=[[[244,352],[350,352],[350,412],[244,412]]];src=calP(0);ch=chP(0)}else if(n==='dalle'){calP(0);Q=[DQ];src=calP(0)}else{const [a,b]=n.slice(1).split('-').map(Number);Q=[];for(let i=a;i<=b;i++)Q.push(...quadM(i,i===b));src=calF(0);ch=chF(0)}
+/* froid : sans la chaleur de la lanterne, pour un morceau qui s'en éloigne */function morceau(n,froid){const cle=n+(froid?'f':'');SALLE5.use();if(MOR[cle])return MOR[cle];let Q,src,ch;if(n==='garde'){Q=[[[244,352],[350,352],[350,412],[244,412]]];src=calP(0);ch=chP(0)}else if(n==='dalle'){calP(0);Q=[DQ];src=calP(0)}else{const [a,b]=n.slice(1).split('-').map(Number);Q=[];for(let i=a;i<=b;i++)Q.push(...quadM(i,i===b));src=calF(0);ch=chF(0)}
   if(froid)ch=0;const X=Q.flat().map(p=>p[0]),Y=Q.flat().map(p=>p[1]),m=12,x0=Math.min(...X)-m,y0=Math.min(...Y)-m,w=Math.max(...X)+m-x0,h=Math.max(...Y)+m-y0,
    net=LB.cacheLayer(w,h,c=>{c.translate(-x0,-y0);const p=new Path2D();for(const q of Q){let s=0;q.forEach((a,i)=>{const b=q[(i+1)%q.length];s+=a[0]*b[1]-b[0]*a[1]});const Z=s<0?q.slice().reverse():q;Z.forEach((a,i)=>i?p.lineTo(...a):p.moveTo(...a));p.closePath()}c.clip(p);D.poser(c,src);if(ch){c.globalCompositeOperation='source-atop';ch(c,0)}},{jet:true,k:2}),
    nuit=LB.cacheLayer(w,h,c=>{c.drawImage(net,0,0,w,h);c.globalCompositeOperation='source-in';c.fillStyle=T('pierre',.05);c.fillRect(0,0,w,h)},{jet:true,k:1.5}),
-   /* une épaisseur, visible dès qu'il quitte le mur */gros=LB.cacheLayer(w,h,c=>{for(let i=6;i>0;i--)c.drawImage(nuit,i*.9,i*.9,w,h);c.drawImage(net,0,0,w,h)},{jet:true,k:2});return MOR[cle]={net,gros,x:x0+w/2,y:y0+h/2,w,h}}
+   /* une épaisseur, visible dès qu'il quitte le mur */gros=LB.cacheLayer(w,h,c=>{for(let i=6;i>0;i--)c.drawImage(nuit,i*.9,i*.9,w,h);c.drawImage(net,0,0,w,h)},{jet:true,k:2});return MOR[cle]={net,nuit,gros,x:x0+w/2,y:y0+h/2,w,h}}
 /* pose un morceau, son centre en x,y ; sans x : à sa place */
 const poseM=(c,n,x,y,q,s,fr)=>{const m=morceau(n),plat=x==null;c.save();c.translate(x==null?m.x:x,y==null?m.y:y);if(q)c.rotate(q);if(s)c.scale(s,s);const a=c.globalAlpha;if(!(fr>=1))c.drawImage(plat?m.net:m.gros,-m.w/2,-m.h/2,m.w,m.h);if(fr>0){c.globalAlpha=a*Math.min(1,fr);c.drawImage(morceau(n,1).gros,-m.w/2,-m.h/2,m.w,m.h)}c.restore()};
 /* éclats du même décor : 0 balustre, 1 main courante, 2 nez de marche, 3 coin de dalle */
@@ -90,8 +90,9 @@ function avant(c){D.masse(c,[[-AI,210],[-126,196],[-98,240],[-106,350],[-78,430]
 function corde(c,t,b){const w=Math.sin(t*.55)*9+(b||0),L=[];for(let i=0;i<=16;i++){const u=i/16;L.push([392+w*u*u+Math.sin(t*1.1-u*3)*1.6*u,-10+u*128])}ligne(c,L,T('cuir',.0),9);ligne(c,L,T('cuir',.42),6.2);for(let i=1;i<16;i++){const p=L[i];brise(c,[[p[0]-2.8,p[1]+2.6],[p[0]+2.8,p[1]-2.6]],T('cuir',.08),1.7);brise(c,[[p[0]+.4,p[1]+3],[p[0]+2.8,p[1]+.6]],T('lin',.95,.8),1.2)}
   c.save();c.translate(...L[16]);c.rotate(-w*.014);for(const [d,wd,v] of [['M-3 -12C-17 -6 -15 13 0 12C15 12 15 -6 2 -8',9.4,.0],['M-3 -12C-17 -6 -15 13 0 12C15 12 15 -6 2 -8',6.2,.46],['M-13 -2C-4 6 6 6 13 -3',9,.0],['M-13 -2C-4 6 6 6 13 -3',6,.66],['M2 10L4 30',8,.0],['M2 10L4 30',5.4,.42]]){c.strokeStyle=T('cuir',v);c.lineWidth=wd;c.lineCap='butt';c.stroke(new Path2D(d))}
   poly(c,[[.6,29],[7.2,28],[7.4,31.5],[1,32.5]],T('lin',.98));for(let i=0;i<4;i++)brise(c,[[1.8+i*1.5,32],[1+i*2,37+i%2*3]],T('cuir',.3),1);c.restore()}
-const calF=i=>F[i]||(F[i]=D.cuire(c=>fond(c,i%3,i>2))),calP=i=>P[i]||(P[i]=D.cuire(c=>palier(c,i))),chF=i=>CF[i]||(CF[i]=D.chaud([calF(i)],247,400,240,.9)),chP=i=>CP[i]||(CP[i]=D.chaud([calP(i)],247,400,240,.9,1));
-function init(){calF(0);calP(0);A=D.cuire(avant,1);chF(0);chP(0)}
+/* les calques de la salle, cuits au premier usage : F le fond (1 et 2 : ce que les rages ont arraché ; + 3 : la verrière brisée), P le palier, CF et CP leur chaleur, A le premier plan */
+const REC={A:()=>D.cuire(avant,1)};for(let i=0;i<6;i++){REC['F'+i]=()=>D.cuire(c=>fond(c,i%3,i>2));REC['CF'+i]=()=>D.chaud([Q2['F'+i]],247,400,240,.9)}for(let i=0;i<3;i++){REC['P'+i]=()=>D.cuire(c=>palier(c,i));REC['CP'+i]=()=>D.chaud([Q2['P'+i]],247,400,240,.9,1)}
+const Q2=SALLE5.cuve(REC),calF=i=>Q2['F'+i],calP=i=>Q2['P'+i],chF=i=>Q2['CF'+i],chP=i=>Q2['CP'+i];
 /* e : état du décor ; e.vide(c) : ce qui tombe derrière le palier */
 function arriere(c,t,perso,e){e=e||{};const f=(e.f||0)+(e.v?3:0),p=e.p||0;D.poser(c,calF(f));if(perso)chF(f)(c,t);const nu=.76+.24*Math.sin(t*.23);  /* un nuage passe devant la verrière */
   /* cendre dehors */c.save();chem(c,VER(.98));c.clip();D.cendres(c,t,{n:40,z:2,vy:20,vx:-9,v:.42,a:.55,seed:4,b:[330,60,200,280]});c.restore();
@@ -100,5 +101,5 @@ function arriere(c,t,perso,e){e=e||{};const f=(e.f||0)+(e.v?3:0),p=e.p||0;D.pose
   if(e.vide)e.vide(c);D.poser(c,calP(p));if(perso)chP(p)(c,t);
   D.rai(c,[[370,90],[540,90],[770,500],[400,500]],.34*nu,t,6,5);devale(c,t);D.bancs(c,t*.8,470,.05,23,3)}
 function devale(c,t){/* la cendre dévale les marches */for(let i=0;i<5;i++){const u=(t*.2+i*.2)%1,j=Math.floor(u*7),f=u*7-j,x=1100-(j+f)*47,y=476-(8-j)*25+(f>.6?(f-.6)*62:0);c.fillStyle=T('cendre',.95,.75*Math.sin(Math.PI*u));for(let q=0;q<7;q++){const z=2.2*Math.abs(Math.sin(q*2.7+1));c.fillRect(x+Math.sin(q*5.3+i)*17,y-1-Math.pow(Math.abs(Math.sin(q*1.7+t*2.2+i)),2)*8,1+z,.8+z*.6)}}}
-function devant(c,t){D.cendres(c,t,{n:44,z:2.5,vy:20,vx:-7,v:.9,a:.78,seed:18});D.poser(c,A);D.cendres(c,t*1.3,{n:12,z:5,vy:34,vx:-14,v:.5,a:.5,seed:22})}
-return{blocsMur,dalles:()=>D.dallesDe(V,413,25,{w:118}),VR:{pt,GV,GW,G:VER(1)},init,arriere,avant:devant,morceau,poseM,eclatDe,quad:()=>{calP(0);return DQ}}})();
+function devant(c,t){D.cendres(c,t,{n:44,z:2.5,vy:20,vx:-7,v:.9,a:.78,seed:18});D.poser(c,Q2.A);D.cendres(c,t*1.3,{n:12,z:5,vy:34,vx:-14,v:.5,a:.5,seed:22})}
+return{blocsMur,dalles:()=>D.dallesDe(V,413,25,{w:118}),VR:{pt,GV,GW,G:VER(1)},Q:Q2,arriere,avant:devant,morceau,poseM,eclatDe,quad:()=>{calP(0);return DQ}}})();
