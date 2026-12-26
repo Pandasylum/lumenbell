@@ -20,8 +20,10 @@ function bake(F){const HZ_=60,n=Math.ceil((F.len+.1)*HZ_),brut=[];for(let i=0;i<
  for(let i=0;i<=n;i++){let s=0,g=0;for(let j=-7;j<=7;j++){const v=1+Math.cos(Math.PI*j/8);s+=v*R[Math.max(0,Math.min(n,i+j))].hb;g+=v}R[i].by=s/g}
  return{HZ:HZ_,n,R}}
 const lire=(b,t)=>{const f=cl(t*b.HZ/b.n)*b.n,i=Math.min(b.n-1,Math.floor(f)),k=f-i,a=b.R[i],z=b.R[i+1];return{x:lp(a.x,z.x,k),z:lp(a.z,z.z,k),by:lp(a.by,z.by,k)}};
+/* le buste ne pivote pas d'un bloc sur les jambes : le bassin n'en prend qu'une part, un peu en avance (av), et la taille courbe le reste jusqu'aux épaules → [bassin, courbure] */
+const taille=(a,av)=>{const h=.42*av;return[h,1.1*(a-h)]};US.taille=taille;
 /* la pose complète à l'instant t : bassin (monde), buste, pieds dans son repère, mains */
-function pose(F,t){const g=lire(F.b,t),A=pied(F.L[0],t),Z=pied(F.L[1],t),q=F.q(t),k=q.siege,bx=lp(3+q.bx,q.sx,k),by=lp(g.by+q.by,q.sy-sol(F.L[0][0],F.L[0][1]),k),a=lp(-.1,-.03,k)+q.a;
+function pose(F,t){const g=lire(F.b,t),A=pied(F.L[0],t),Z=pied(F.L[1],t),q=F.q(t),k=q.siege,bx=lp(3+q.bx,q.sx,k),by=lp(g.by+q.by,q.sy-sol(F.L[0][0],F.L[0][1]),k),TL=taille(q.a,F.q(Math.min(F.len,t+.07)).a),a=lp(-.1,-.03,k)+TL[0];q.ec=(q.ec||0)+TL[1];
  const O=ecran([g.x,0,g.z]),s=O[2]*U,loc=f=>{const p=ecran([f.x,f.h,f.z]),o=tour(f.th);return[(p[0]-O[0])/s+o[0],(p[1]-O[1])/s+o[1],f.th]};
  return{t,q,g,O,s,bx,by,a,S:k,pl:loc(A),pp:loc(Z),V:(x,y,z)=>{const e=q.ec||0,h=Math.min(68,Math.max(0,-y)),r=-y-h,m=a+e*h/136,n=a+e*h/68;return[g.x+bx+h*Math.sin(m)+r*Math.sin(n)+x*Math.cos(n),-(by-h*Math.cos(m)-r*Math.cos(n)+x*Math.sin(n)),g.z+(z||0)]}}}
 /* ---------- le manteau ---------- NB brins, NN points par brin, de l'épaule loin, par le dos, à l'épaule près */

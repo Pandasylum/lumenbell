@@ -35,8 +35,12 @@ def chaines(s):  # la même chaîne partout où il est
         assert b.count(a)==1,(b.count(a),a);b=b.replace(a,'filB(c,'+a[9:])
     j=h.rindex('/* ---------- le corps');return h[:j]+"Object.assign(K6.R,{fer7:['#0c0d1f','#1c1f3b','#343956','#565c78','#868ba0','#bfc2cb','#efeee9']});\n"+FIL+TISSE+h[j:]+b
 def dos(s):  # o.ec : le dos plie, du bassin (0) aux épaules ; la tête, les bras et le manteau suivent
-    s=un(s,"const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};","const ec=o.ec||0,EP=68,V=(X,Y)=>{if(!ec||Y>=0)return[bx+X*ca-Y*sa,by+X*sa+Y*ca];const h=Math.min(EP,-Y),q=A+ec*h/EP/2,z=A+ec*h/EP,r=-Y-h;return[bx+h*Math.sin(q)+r*Math.sin(z)+X*Math.cos(z),by-h*Math.cos(q)-r*Math.cos(z)+X*Math.sin(z)]},repB=(f,Y)=>{const h=Math.min(EP,-(Y||0)),p=V(0,-h);c.save();c.translate(p[0],p[1]);c.rotate(A+ec*h/EP);c.translate(0,h);f();c.restore()};")
-    s=un(s,"pose(c,Q.buste);\n","if(!ec)pose(c,Q.buste);});if(ec)for(let j=0;j<14;j++){const Y=20-7*j;repB(()=>{c.beginPath();c.rect(-60,Y-9,120,j?11:40);c.clip();pose(c,Q.buste)},Math.min(0,Y-3.5))}repB(()=>{\n")
+    s=un(s,"const V=(X,Y)=>[bx+X*ca-Y*sa,by+X*sa+Y*ca],repB=f=>{c.save();c.translate(bx,by);c.rotate(A);f();c.restore()};","const ec=o.ec||0,EP=68,V=(X,Y)=>{if(!ec||Y>=0)return[bx+X*ca-Y*sa,by+X*sa+Y*ca];const h=Math.min(EP,-Y),q=A+ec*h/EP/2,z=A+ec*h/EP,r=-Y-h;return[bx+h*Math.sin(q)+r*Math.sin(z)+X*Math.cos(z),by-h*Math.cos(q)-r*Math.cos(z)+X*Math.sin(z)]},repB=(f,Y)=>{const h=Math.min(EP,-(Y||0)),p=V(0,-h);c.save();c.translate(p[0],p[1]);c.rotate(A+ec*h/EP);c.translate((o.tw||0)*.28*h/EP,h);f();c.restore()};")
+    # les tassettes pendent à la ceinture : chacune se lève avec sa cuisse
+    s=un(s,"/* tassettes */piece(c,'M8 0","/* tassettes */const TS=(h,k,X,Y,g)=>{const r=Math.max(-.25,Math.min(.95,(Math.atan2(h[0]-k[0],k[1]-h[1])-A)*.55));c.save();c.translate(X,Y);c.rotate(r);c.translate(-X,-Y);g();c.restore()};TS(hp,kp,19,-2,()=>{piece(c,'M8 0")
+    s=un(s,"[31,22]],1.500,.5,'or7');piece(c,'M-24 0","[31,22]],1.500,.5,'or7')});TS(hl,kl,-18,1,()=>{piece(c,'M-24 0")
+    s=un(s,"[-15,22]],1.500,.6,'or7');","[-15,22]],1.500,.6,'or7')});")
+    s=un(s,"pose(c,Q.buste);\n","if(!ec)pose(c,Q.buste);});if(ec)for(let j=0;j<27;j++){const Y=5-3.5*j;repB(()=>{c.beginPath();c.rect(-60,Y-5,120,j?6.5:40);c.clip();pose(c,Q.buste)},Math.min(0,Y-1.75))}repB(()=>{\n")
     s=un(s,"pose(c,Q.cein);\n","pose(c,Q.cein)});repB(()=>{\n")
     s=un(s,"{r:o.cr||'ivoire',w:2.200})});","{r:o.cr||'ivoire',w:2.200})},-64);")
     s=un(s,"c.fillRect(X-1.400,Y-1.600,1.100,1.100)}});","c.fillRect(X-1.400,Y-1.600,1.100,1.100)}},-56);")
@@ -90,7 +94,9 @@ def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 :
     # la hallebarde remplace l'épée : la même que la sienne, tenue par les mêmes mains (armes.js)
     i=s.index("/* l'épée du Premier : sa lanterne");s=s[:i]+s[s.index("/* o.al : sa présence",i):]
     s=un(s,"if(lame>0)epee(q,h2,P.la+.02*S(t*.9),lame);A=PR.premier(q,0,0,t,{s:1,h,h2,","if(lame>0){HB=US.ARM.esprit(P,h,h2,t);h=HB.h}A=PR.premier(q,0,0,t,{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,")
-    s=un(s,"const d=fin(c,s,B,8e5);let A;","const d=fin(c,s,B,8e5);let A,HB=null;")
+    # son bassin mène aussi, le buste suit par la taille (MA.taille)
+    s=un(s,"{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,a,ra,","{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,a:TL[0],ec:TL[1],ra,")
+    s=un(s,"const d=fin(c,s,B,8e5);let A;","const d=fin(c,s,B,8e5);const TL=US.taille(a,a+(P.av==null?0:P.av-P.a));let A,HB=null;")
     s=un(s,"[A.att[0][0]+C(P.la)*20,A.att[0][1]+S(P.la)*20]","[A.att[0][0]+C(P.la)*(66+HB.gl),A.att[0][1]+S(P.la)*(66+HB.gl)]")
     return un(s,"return{esprit,homme,E1,IMP}","return{esprit,homme,E1,IMP,R0,LL}")
 ACC=r'''const EC_=()=>DC/(DC-EC[1]);function accoudoir(c){const q=(a,b,h)=>tp(a,b,h),L=[q(-30,56,28),q(-30,56,126),q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,59,126),q(30,56,126),q(30,44,126),q(30,44,28),q(30,56,28)],b=q(33,50,139);c.save();c.beginPath();/* face, bout avant, tablette */for(const P of [[q(-30,56,28),q(-30,56,126),q(30,56,126),q(30,56,28)],[q(30,56,28),q(30,56,126),q(30,44,126),q(30,44,28)],[q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,41,126),q(36,59,126)]]){let s=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length];s+=p[0]*n[1]-n[0]*p[1]});if(s<0)P.reverse();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()}c.moveTo(b[0]+8.4*b[2],b[1]);c.arc(b[0],b[1],8.4*b[2],0,TAU);c.clip();if(SL.C)c.drawImage(SL.C,-AI+glisse(EC_()),-140,1300,680);else met(c,Q.bati);c.restore()}'''
