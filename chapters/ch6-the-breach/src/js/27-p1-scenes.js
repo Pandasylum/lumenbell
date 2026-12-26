@@ -29,7 +29,9 @@ function avanceS(){const e=gt-S.t0;
   if(t>=X.d)S.sc.suite()}
 /* vrai quand l'image est celle de la scène ; après elle, sa dernière image reste derrière la carte */
 const enScene=()=>S.sc&&!S.d.trial&&tScene()>=(scene6().de||0);
-function peintScene(c){const X=scene6(),t=tScene();PLANS.scenes(S.ph,X);if(t>=(X.de||0))PLANS.allege(X);c.save();c.translate(DEC,0);const A=X.av,a=A?A.d:0;if(A&&t<a)C6.scene.draw(c,A.n,t,a);else C6.scene.draw(c,X.n,t-a,X.d-a);c.restore();if(S.mode!=='card')legende6(c,X,t)}
+function peintScene(c){const X=scene6(),t=tScene();PLANS.scenes(S.ph,X);if(t>=(X.de||0))PLANS.allege(X);c.save();c.translate(DEC,0);const A=X.av,a=A?A.d:0;if(A&&t<a)C6.scene.draw(c,A.n,t,a);else C6.scene.draw(c,X.n,t-a,X.d-a);c.restore();if(S.mode!=='card'){nom6(c,X,t);legende6(c,X,t)}}
+/* le nom, aux dernières secondes d'une entrée et d'un passage qui en change (LB.scene.nom, comme aux autres chapitres) */
+function nom6(c,X,t){const q=S.sc.q,n=q==='entree'?0:q==='fin'?-1:S.part+1;if(n<0||n&&!TXT[S.ph]['boss'+(n+1)])return;LB.scene.nom(c,t-X.d+TPS.nom,TXT[S.ph].eye(),nomBoss(n),CHAPTER.color,X.d-t)}
 /* ce qu'il dit, au bas de l'image */
 function legende6(c,X,t){const i=X.dit.findIndex(([a,b])=>t>=a&&t<b);if(i<0)return;const L=TXT[S.ph][S.sc.q]().split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/),[a,b,n]=X.dit[i],k=X.dit.slice(0,i).reduce((s,d)=>s+(d[2]||1),0);phrase6(c,X.dit.length>1?L.slice(k,k+(n||1)).join(' '):L.join(' '),t,a,b)}
 function phrase6(c,txt,t,a,b){const k=Math.min(1,(t-a)/LEG.fondu,(b-t)/LEG.fondu);if(k<=0)return;

@@ -103,11 +103,11 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  .lbfeatw #lbFeat{--fx:0;left:auto;right:calc(max(16px,env(safe-area-inset-right,0px)) + ${LB.LAND_T.ward.d-2}px);top:auto;bottom:3%}
 }
 `};
-/* ---------- LB.consigne : la phrase des leçons Bloquer, Tenir, Relâcher (seule exception à « aucun texte d'aide à l'écran », Kevin, 22 déc. 2026) ----------
+/* ---------- LB.consigne : la phrase des leçons Bloquer, Tenir, Relâcher, Percer, Marteler (seule exception à « aucun texte d'aide à l'écran », Kevin, 22 déc. 2026) ----------
    LB.consigne(id) : à appeler à chaque image tant que la leçon attend ; sans appel pendant CONSIGNE_T.tient s, la phrase part d'elle-même.
    LB.consigne.neuf(id) : geste jamais réussi (liste de LB.tuto) ; sert au Difficile, où rien n'attend. Jamais en Épreuve : à la charge du chapitre.
    Mots de la souris et du clavier, du doigt (LB.coarse) ou de la manette (LB.manette.enMain) ; {t} : touche d'action choisie (LB.touches). Posée sous le Veilleur, derrière les cartes. */
-LB.CONSIGNE_T={tient:.25,avant:2.4,entre:.25};   /* s ; avant : en Difficile, avance de la phrase sur le coup à tenir ou à relâcher */
+LB.CONSIGNE_T={tient:.25,avant:2.4,juste:.4,entre:.25};   /* s ; juste : en Facile et Normal, avance de la phrase sur l'ouverture ou le jet qui attend ; avant : en Difficile, avance de la phrase sur le coup à tenir ou à relâcher */
 LB.CONSIGNE=[
  {id:'block',pc:()=>LB._('*Click* or press *{t}* as the blow lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
   tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup."),
@@ -123,7 +123,13 @@ LB.CONSIGNE=[
   pad:()=>LB._("*Hold* A, then *let go* when it trembles.","*Maintiens* A, puis *relâche* quand elle tremble."),
   pc2:()=>LB._('*Click* or press {t}, then *press again* when it trembles.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
   tel2:()=>LB._('*Tap* the screen, then *tap again* when it trembles.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
-  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')}];
+  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')},
+ {id:'pierce',pc:()=>LB._("*Click* or press *{t}* when it opens.","*Clique* ou appuie sur *{t}* quand il s'ouvre."),
+  tel:()=>LB._("*Tap* the screen when it opens.","*Touche* l'écran quand il s'ouvre."),
+  pad:()=>LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")},
+ {id:'hammer',pc:()=>LB._("*Click* or press *{t}*, fast, again and again.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
+  tel:()=>LB._("*Tap* the screen, fast, again and again.","*Touche* l'écran, vite et plusieurs fois."),
+  pad:()=>LB._("Press *A*, fast, again and again.","Appuie sur *A*, vite et plusieurs fois.")}];
 /* la phrase d'une entrée pour la commande m ('pc', 'tel', 'pad') ; variante « 2 » avec le réglage « Tenir en deux appuis » */
 LB.consigneMot=(C,m)=>(LB.access.get('deux')&&C[m+'2']||C[m])();
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `

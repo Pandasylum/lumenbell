@@ -2826,7 +2826,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.t0>T.ambre*d.fat
     dessine(c,x,y,d,t,ca){const u=d.brise!=null?t-d.brise:-1;
       if(u>=0&&u<LB.DOME_CRUSH&&d.t0==null)LB.domeCrush(c,x,y,LB.DOME_FX.r,u/LB.DOME_CRUSH,{bleu:d.bleu,ca});
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
-LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump'],ev:'lb-gesture',
+LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
   libre:['block']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
@@ -2855,12 +2855,6 @@ LB.tuto={
       jump:{pc:LB._("*Click* or press *{t}* at the edge.","*Clique* ou appuie sur *{t}* arrivé au bord."),
         tel:LB._("*Tap* the screen at the edge.","*Touche* l'écran arrivé au bord."),
         pad:LB._("Press *A* at the edge.","Appuie sur *A* arrivé au bord.")}[m],
-      pierce:{pc:LB._("*Click* or press *{t}* when it opens.","*Clique* ou appuie sur *{t}* quand il s'ouvre."),
-        tel:LB._("*Tap* the screen when it opens.","*Touche* l'écran quand il s'ouvre."),
-        pad:LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")}[m],
-      hammer:{pc:LB._("*Click* or press *{t}*, fast, again and again.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
-        tel:LB._("*Tap* the screen, fast, again and again.","*Touche* l'écran, vite et plusieurs fois."),
-        pad:LB._("Press *A*, fast, again and again.","Appuie sur *A*, vite et plusieurs fois.")}[m],
       jump2:{pc:LB._("*Click* or press *{t}* just before it reaches you.","*Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne."),
         tel:LB._("*Tap* the screen just before it reaches you.","*Touche* l'écran juste avant qu'il t'atteigne."),
         pad:LB._("Press *A* just before it reaches you.","Appuie sur *A* juste avant qu'il t'atteigne.")}[m],
@@ -3626,7 +3620,7 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  .lbfeatw #lbFeat{--fx:0;left:auto;right:calc(max(16px,env(safe-area-inset-right,0px)) + ${LB.LAND_T.ward.d-2}px);top:auto;bottom:3%}
 }
 `};
-LB.CONSIGNE_T={tient:.25,avant:2.4,entre:.25};   
+LB.CONSIGNE_T={tient:.25,avant:2.4,juste:.4,entre:.25};   
 LB.CONSIGNE=[
  {id:'block',pc:()=>LB._('*Click* or press *{t}* as the blow lands.','*Clique* ou appuie sur *{t}* au moment du coup.'),
   tel:()=>LB._('*Tap* the screen as the blow lands.',"*Touche* l'écran au moment du coup."),
@@ -3642,7 +3636,13 @@ LB.CONSIGNE=[
   pad:()=>LB._("*Hold* A, then *let go* when it trembles.","*Maintiens* A, puis *relâche* quand elle tremble."),
   pc2:()=>LB._('*Click* or press {t}, then *press again* when it trembles.','*Clique* ou appuie sur {t}, puis *recommence* quand elle tremble.'),
   tel2:()=>LB._('*Tap* the screen, then *tap again* when it trembles.',"*Touche* l'écran, puis *recommence* quand elle tremble."),
-  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')}];
+  pad2:()=>LB._('*Press* A, then *press again* when it trembles.','*Appuie* sur A, puis *recommence* quand elle tremble.')},
+ {id:'pierce',pc:()=>LB._("*Click* or press *{t}* when it opens.","*Clique* ou appuie sur *{t}* quand il s'ouvre."),
+  tel:()=>LB._("*Tap* the screen when it opens.","*Touche* l'écran quand il s'ouvre."),
+  pad:()=>LB._("Press *A* when it opens.","Appuie sur *A* quand il s'ouvre.")},
+ {id:'hammer',pc:()=>LB._("*Click* or press *{t}*, fast, again and again.","*Clique* ou appuie sur *{t}*, vite et plusieurs fois."),
+  tel:()=>LB._("*Tap* the screen, fast, again and again.","*Touche* l'écran, vite et plusieurs fois."),
+  pad:()=>LB._("Press *A*, fast, again and again.","Appuie sur *A*, vite et plusieurs fois.")}];
 LB.consigneMot=(C,m)=>(LB.access.get('deux')&&C[m+'2']||C[m])();
 LB.CONSIGNE_CSS=()=>{const L='left:calc(50% - var(--aw,100%)/2 + var(--aw,100%)*.06)';return `
 .lbcons{position:absolute;left:50%;top:87%;transform:translateX(-50%);box-sizing:border-box;margin:0;width:max-content;max-width:94%;padding:4px 14px 5px;font:700 15px/1.2 var(--font-display);letter-spacing:.02em;color:var(--fg);pointer-events:none;isolation:isolate;animation:consIn ${LB.CONSIGNE_T.entre}s ease-out}
@@ -5317,9 +5317,10 @@ function combat5(D){
     if(S.held&&x&&x.k==='tenir'&&gt>=x.a-TPS.leve)LB.tenir.leve(d,gt);
     for(const q of LB.tenir.pas(d,tenus(),gt)){if(q.res==='ok'){LB.hero.stopped(S.pl,q.vortex?'release':true);q.src.res='ok';son('arret');if(q.vortex)S.lance=gt}else{q.res=null;rate(T,q)}if(S.mode!=='play')return}
     if(S.held&&d.brise===gt)S.held=false}
-  const ouverte=T=>{const O=T&&T.C.ouv;if(!O||T.rate||T.perce!=null||T.arret||T.L.some(q=>!q.res&&q.k!=='rien'))return false;const g=gt-T.t0;return g>=O.op-.02&&g<=O.op+N().percer};
+  const enLecon=()=>S.ph===1&&S.dk!=='hard'&&!S.d.trial&&!LB.lecon.faite(),delai=()=>enLecon()?LOIN:N().percer;
+  const ouverte=T=>{const O=T&&T.C.ouv;if(!O||T.rate||T.perce!=null||T.arret||T.L.some(q=>!q.res&&q.k!=='rien'))return false;const g=gt-T.t0;return g>=O.op-.02&&g<=O.op+delai()};
   const ouverte2=T=>{const O=T&&T.C.ouv;if(!O||!O.ts2||T.perce==null||T.perce2!=null||T.arret)return false;const g=tg(T);return g>=O.op2-.02&&g<=O.op2+N().percer};
-  function perce(T){T.tp=temps5(T);if(T.perce!=null)T.perce2=gt;else T.perce=gt;S.lanceT=gt;const o=T.p.ouv;son('riposte',o.gros?.6:1);LB.feats.unlock('k-riposte')}
+  function perce(T){T.tp=temps5(T);if(T.perce!=null)T.perce2=gt;else T.perce=gt;LB.tuto.note('pierce');if(enLecon())LB.lecon.reussie();S.lanceT=gt;const o=T.p.ouv;son('riposte',o.gros?.6:1);LB.feats.unlock('k-riposte')}
   function frappe(T){T.fait=true;const p=T.p,o=p.ouv,taps=T.L.filter(q=>q.k==='tap'||q.k==='saut').length,n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(taps,T.parf)));T.coup=gt;S.cible=D.cible(p,o.hit);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);
     son('impact');LB.impact.stop();tremble(CHOC.contre);
     if(D.note)D.note(p);if(T.g==='rage'){const i=D.noms.indexOf(p.id);S.etat5=Object.assign({},S.etat5,{[p.id]:true});S.blesse=Math.max(S.blesse,i+1)}
@@ -5335,7 +5336,7 @@ function combat5(D){
         for(const q of T.L)if(q.k!=='tenir'&&!q.res&&gt>=q.a){if(q.k==='rien')q.res='rien';else juge(T,q);if(S.mode!=='play')return}
         if(T.L.every(q=>q.res)){const der=T.L[T.L.length-1].b;
           if(T.rate){if(gt>=der+TPS.echec)echec(T,pause(T.p.type,'rate')-(gt-der))}
-          else if(g>O.op+N().percer){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}}
+          else if(g>O.op+delai()){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}}
       else if(T.perce!=null){if(O.ts2&&T.perce2==null){ if(!T.coup1&&g>=O.hit){T.coup1=true;son('impact',.7);tremble(CHOC.contre*.6)}if(!T.arret&&g>O.op2+N().percer){T.ferme=gt;LB.parfait.fin();echec(T,pause(T.p.type,'rate'))}}
         else{if(!T.fait&&g>=(O.hit2||O.hit))frappe(T);if(S.mode==='play'&&T.fait&&T.fin==null)T.fin=T.perce2!=null?T.perce2+(T.C.len-O.ts2):T.perce+(T.C.len-O.ts)}}
       if(T.fin!=null&&!j.suiv){if(gt>(T.fait?T.coup+.9:T.arret.gt+.3))j.suiv=choisit()}
@@ -5352,7 +5353,9 @@ function combat5(D){
       if(q.vortex){TENU5.tombe=q.tombe!=null&&!q.res?S01(gt,q.tombe-LB.TENIR_T.boule,LB.TENIR_T.boule):0;TENU5.perdu=q.res==='rate'||q.pris==null&&gt>q.a+LB.TENIR_T.grace?1:0}},
     dessine(c){const j=J(),T=j.T;this.etatTenir(T);if(S.mode==='play'&&!S.paused)this.sons();
       const p=T?T.p:j.garde,t=T?temps5(T):gt-S.t0+1;p.prec=j.prec&&gt-j.prec.gt<1?j.prec:null;D.rendre(c,p,t,gt);TENU5.k=1;TENU5.tombe=TENU5.perdu=0},
-    reperes(){const T=J().T;if(!T||T.arret)return[];if(T.perce!=null){const O=T.C.ouv;if(!O.ts2||T.perce2!=null)return[];const d=O.op2+.12-tg(T);return d>-N().percer?[{a:d,b:d,g:'tap',w:N().percer}]:[]}const g=gt-T.t0,m=T.L.filter(q=>!q.res).map(q=>({a:q.a-gt,b:q.b-gt,g:q.g})),O=T.C.ouv;if(O&&!T.rate&&g<O.op+N().percer)m.push({a:O.op+.12-g,b:O.op+.12-g,g:'tap',w:N().percer});return m},
+    reperes(){const T=J().T;if(!T||T.arret)return[];if(T.perce!=null){const O=T.C.ouv;if(!O.ts2||T.perce2!=null)return[];const d=O.op2+.12-tg(T);return d>-N().percer?[{a:d,b:d,g:'tap',w:N().percer}]:[]}const g=gt-T.t0,m=T.L.filter(q=>!q.res).map(q=>({a:q.a-gt,b:q.b-gt,g:q.g})),O=T.C.ouv;if(O&&!T.rate&&g<O.op+delai()){const d=Math.max(O.op+.12-g,enLecon()?0:-LOIN);m.push({a:d,b:d,g:'tap',w:N().percer})}return m},
+    lecon(){const T=J().T,O=T&&S.mode==='play'&&T.C.ouv,g=O?gt-T.t0-O.op:0,vient=!!O&&!T.rate&&T.perce==null&&!T.arret,att=vient&&enLecon()&&g>-LB.CONSIGNE_T.juste;
+      if(att||vient&&S.dk==='hard'&&!S.d.trial&&LB.consigne.neuf('pierce')&&g>-LB.CONSIGNE_T.avant&&g<=N().percer)LB.consigne('pierce');LB.leconBouton(att)},
     get T(){return J().T},temps:()=>J().T?temps5(J().T):0,ouverte:()=>ouverte(J().T)||ouverte2(J().T),
     ultime:()=>J().T.p}}
 function efface5(c,p){const q=p.prec;if(!q)return;const u=gt-q.gt,k=1-ez(S01(u,.2,.8)),t=q.t+u,o=q.p;if(k<=0||!o.f)return;const X={t,p:o,L:[HX+48,HY-142],Gt:s=>AV.geo(o.f(s)),bout:s=>AV.geo(o.f(s)).crosse};X.P=o.f(t);X.G=AV.geo(X.P);c.save();c.globalAlpha*=k;if(o.pasA)traces(c,t,o.pasA);if(o.sol)o.sol(c,t,X);c.restore()}
@@ -5540,7 +5543,7 @@ function peint(c){const F=PHASES[S.ph],k=c.canvas.width/W,d=gt-S.hurtT,sh=LB.mot
     LB.scene.plan(c,null,sc.bandes(t));if(sc.nom!=null)LB.scene.nom(c,t-sc.nom,TXT[S.ph].eye(),S.apres?TXT[3].boss2():TXT[S.ph].boss(),CHAPTER.color,sc.len-t);return}
   c.translate(Math.sin(gt*71)*sh*.5,Math.cos(gt*57)*sh*.35);FORTS.cam(c,(HX+GX)/2,HY-90,LB.motion.reduced());
   if(S.cam0){const u=ez(S01(gt,S.cam0[0],.9));if(u<1)recadre(c,[lp(S.cam0[1][0],1,u),S.cam0[1][1],S.cam0[1][2]])}
-  F.dessine(c);FORTS.braises(c);LB.parfait.draw(c);c.restore();
+  if(F.lecon)F.lecon();F.dessine(c);FORTS.braises(c);LB.parfait.draw(c);c.restore();
   if(S.mode==='play'&&LB.help.on()&&F.reperes)LB.cue.track(c,HX,HY-LB.CUE_T.y,F.reperes(),LB.hero.dur('block').act,S.held)}
 const SON_T={elan:.24,fouet:.36,vague:.75};
 Object.assign(SONS5,{
