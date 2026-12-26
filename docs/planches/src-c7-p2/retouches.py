@@ -63,9 +63,11 @@ function os(c,A,Z,""")
     s=chaines(dos(s))
     # o.arme : ce qu'il tient à la place de la lanterne (armes.js) ; peinte derrière lui, la main par-dessus ; la lanterne passe à l'anneau de sa ceinture
     s=un(s,"El=o.mn?[Hl[0]+19,Hl[1]+30]:coude(","AM=o.arme?o.arme.bras([Sl[0],Sl[1]+hs]):null,El=AM?AM.El:o.mn?[Hl[0]+19,Hl[1]+30]:coude(")
-    s=un(s,"  cuisse(c,hl,[kl[0],kl[1]-1],.26,1);","  if(AM)o.arme.peint(c);cuisse(c,hl,[kl[0],kl[1]-1],.26,1);")
+    s=un(s,"  cuisse(c,hl,[kl[0],kl[1]-1],.26,1);","  const DV=AM&&o.arme.dm>.5;/* à deux mains, la hampe passe devant lui */if(AM&&!DV)o.arme.peint(c);cuisse(c,hl,[kl[0],kl[1]-1],.26,1);")
     s=un(s,"if(!o.sansL)lanterne(c,Hl[0]","if(!o.sansL&&!AM)lanterne(c,Hl[0]")
-    s=un(s,"else{poing(c,Hl[0]-Math.cos(al2)*3","else if(AM){canon(c,El,m2(El,AM.W,.97),.36,1);o.arme.main(c,AM)}else{poing(c,Hl[0]-Math.cos(al2)*3")
+    s=un(s,"else{poing(c,Hl[0]-Math.cos(al2)*3","else if(AM){if(DV)o.arme.peint(c);o.arme.main(c,AM)}else{poing(c,Hl[0]-Math.cos(al2)*3")
+    # ce bras est de l'autre côté de lui : le coude et l'avant-bras passent derrière son flanc, seule la main revient devant
+    s=un(s,"pose(c,Q.el,Sl[0]-1,","if(AM)canon(c,El,m2(El,AM.W,.97),.3,1);pose(c,Q.el,Sl[0]-1,")
     s=un(s,"  /* tête */const N=","  if(AM){const z=V(26,13-34*(1-Math.max(0,Math.min(1,(-by-68)/18))));lanterne(c,z[0],z[1],.86,.25+.75*lt,'VII',{t,a:o.arme.bal,r:84})}/* tête */const N=")
     # o.tw : les épaules tournent à contretemps des hanches ; o.rl : elles basculent ; o.fil : une seule chaîne, de sa main au collier, peinte par la scène
     s=un(s,"const Sl=V(-20,-56),","const tw=o.tw||0,rl=o.rl||0,Sl=V(-20-tw,-56-rl),")
@@ -85,6 +87,11 @@ def blanc(s):  # o.P : sa pose, donnée par la scène (champs de GE), l1 et l2 :
     s=un(s,"pl:[P.pl,lev_(g)-lq,0],pp:[P.pp,sa*.6-lr,0],sansC","pl:[P.pl,L1-lq,P.r1||0],pp:[P.pp,L2-lr,P.r2||0],sansQ:o.sansQ,sansC")
     s=un(s,"[[P.pl,lq-lev_(g)],[P.pp,lr-sa*.6]]","[[P.pl,lq-L1],[P.pp,lr-L2]]")
     s=un(s,"sansL:o.vers||lame>0?1:0","sansL:o.vers||o.nu||lame>0?1:0")
+    # la hallebarde remplace l'épée : la même que la sienne, tenue par les mêmes mains (armes.js)
+    i=s.index("/* l'épée du Premier : sa lanterne");s=s[:i]+s[s.index("/* o.al : sa présence",i):]
+    s=un(s,"if(lame>0)epee(q,h2,P.la+.02*S(t*.9),lame);A=PR.premier(q,0,0,t,{s:1,h,h2,","if(lame>0){HB=US.ARM.esprit(P,h,h2,t);h=HB.h}A=PR.premier(q,0,0,t,{s:1,h,h2,arme:HB&&HB.arme,tw:P.tw||0,")
+    s=un(s,"const d=fin(c,s,B,8e5);let A;","const d=fin(c,s,B,8e5);let A,HB=null;")
+    s=un(s,"[A.att[0][0]+C(P.la)*20,A.att[0][1]+S(P.la)*20]","[A.att[0][0]+C(P.la)*(66+HB.gl),A.att[0][1]+S(P.la)*(66+HB.gl)]")
     return un(s,"return{esprit,homme,E1,IMP}","return{esprit,homme,E1,IMP,R0,LL}")
 ACC=r'''const EC_=()=>DC/(DC-EC[1]);function accoudoir(c){const q=(a,b,h)=>tp(a,b,h),L=[q(-30,56,28),q(-30,56,126),q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,59,126),q(30,56,126),q(30,44,126),q(30,44,28),q(30,56,28)],b=q(33,50,139);c.save();c.beginPath();/* face, bout avant, tablette */for(const P of [[q(-30,56,28),q(-30,56,126),q(30,56,126),q(30,56,28)],[q(30,56,28),q(30,56,126),q(30,44,126),q(30,44,28)],[q(-32,59,126),q(-32,59,134),q(-32,41,134),q(36,41,134),q(36,41,126),q(36,59,126)]]){let s=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length];s+=p[0]*n[1]-n[0]*p[1]});if(s<0)P.reverse();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()}c.moveTo(b[0]+8.4*b[2],b[1]);c.arc(b[0],b[1],8.4*b[2],0,TAU);c.clip();if(SL.C)c.drawImage(SL.C,-AI+glisse(EC_()),-140,1300,680);else met(c,Q.bati);c.restore()}'''
 PLANS=r"""/* le mur plein entre deux baies : la colonne y est adossée. Sans lui on voyait le ciel entre le poteau et l'arche */

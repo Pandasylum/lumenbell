@@ -17,7 +17,7 @@ Tout dépend du temps donné, sans mémoire : on peut s'arrêter, revenir, ralen
 
 Noirceur de l'esprit blanc (`noir`) : rage 1 de .12 à .54, rage 2 de .34 à .74, ultime jusqu'à 1 (seul le visage reste blanc). Elle repart de ce que notre contre a laissé (`RE`).
 Blessures (`us`) : 1 la manche, 2 la cape ; `vo` : dos ployé. En Facile et Normal, pas de rage 2 : la cape s'ouvre à l'ultime.
-26 déc. 2026 : le sommet refait en temple est REFUSÉ par Kevin (« ma salle parfait ç changé ») ; la salle est celle de `src-c7-premier/salle.js`, inchangée. Levée, marche et arrivée redessinées : le dos plie (`ec`, `dos()` dans retouches.py), pas de procession. Chaîne repeinte partout (`filP`, fer sombre sans double contour). Les sorts, rages et ultime gardent l'ancien manteau, à reprendre ensuite avec `manteau.js`.
+26 déc. 2026 : le sommet refait en temple est REFUSÉ par Kevin (« ma salle parfait ç changé ») ; la salle est celle de `src-c7-premier/salle.js`, inchangée. Levée, marche et arrivée redessinées : le dos plie (`ec`, `dos()` dans retouches.py), pas de procession. Chaîne repeinte partout (`filP`, fer sombre sans double contour).
 Il longe le sceau par derrière sans y poser le pied (`CH`). `EA.garde(P,pas,len)` : le nouveau corps debout à sa place de combat, déjà employé par « Il nous éprouve », à reprendre pour les sorts.
 26 déc., 2e retour (perspective, effets, chaîne, démarche, poteaux) :
 - Chaîne : une seule, du poing au collier (`o.fil`, `F.mou` : son mou ; tendue après `AC`). Dos peint sous le bras, devant le manteau ; plus de bout libre ni de lueur dans ce corps.
@@ -32,4 +32,8 @@ Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (l
 ## Sa hallebarde (26 déc. 2026, arme choisie par Kevin)
 `armes.js` (`ARM`). Il la prend en se levant, plantée dans la marche ; la fente reste. La lanterne pend à l'anneau de sa ceinture et garde son pouls. Il s'appuie dessus un pas sur deux, le talon posé ne glisse pas. L'épée et la masse, dessinées d'abord, rappelaient trop le Désenchaîné (C5).
 
-Au combat : un sort qui a des `clesH` se joue avec le nouveau corps (`EA.combat`) et la hallebarde ; champs de pose `an`, `ap`, `gl`, `dm`, `p2`, `tw` (B0, dans kit2.js). Les temps, les pas et les gestes du joueur ne changent pas. Fait : la cloche de lumière. Reste : chaîne, éclats, rayon, parade, combos, rages (son esprit blanc la portera aussi), blessures, défaite.
+Au combat : un sort qui a des `clesH` se joue avec le nouveau corps (`EA.combat`) et la hallebarde ; champs de pose `an`, `ap`, `gl`, `dm`, `p2`, `tw` (B0, dans kit2.js). Les temps, les pas et les gestes du joueur ne changent pas. Tout y est passé : sorts, contres, parade, combos, rages, ultime, blessures, défaite, passage à la phase III.
+Usages : talon sur la dalle (cloche), taille (éclats, défaite), pointe tendue (rayon, parade), appui (chaîne, rages, genou à terre).
+Son bras lointain passe derrière son flanc, seule la main revient devant (Kevin, 26 déc. : le coude « lui rentre dans le flan ») ; à deux mains, la hampe passe devant lui (`DV`, retouches.py).
+Esprit blanc : la même hallebarde, première rage (`ARM.esprit` ; `la` : où regarde la pointe) ; il frappe ensuite des poings, comme avant.
+Cape ouverte : trois lés manquent dans l'étoffe simulée (`DI`, `DJ`, `reste`, manteau.js), les deux pans vivent chacun de leur côté.

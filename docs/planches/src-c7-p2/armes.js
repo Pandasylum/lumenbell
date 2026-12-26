@@ -21,7 +21,7 @@ function init(){Q[2]=cale(250,66,118,28,halle,2.8)}
 /* ---------- la prise ---------- L : de la main au sol ; f : ce qui est planté dans la marche, avant qu'il l'en tire ; th : son penchant ; pc +1 : le pouce regarde la pointe */
 const D=[{L:128,f:12,th:.08,pc:1},{L:121,f:0,th:.05,pc:-1},{L:124,f:5,th:.06,pc:-1}],PRISE=[5.35,6.05],TIRE=[10.35,11];
 const F0x=E=>E.x0-63;
-let ici=-1;/* l'arme montrée ; -1 : la lanterne en main, comme dans les sorts */
+let ici=2;
 /* où l'arme touche le sol pendant la marche : elle avance avec le pied proche, une fois sur deux pas, et ne glisse jamais */
 const cannes={};function canne(E,i){const k0=i+'';if(cannes[k0])return cannes[k0];const d=D[i],P0=[F0x(E),EST[1]-30],K=[[0,0,P0[0],P0[1]]],F=E.F;for(let k=2;k<=E.T.n+1;k+=2){const f=k>E.T.n,a=f?E.arrive-.15:E.quand(k)-.06,b=a+.74,p=MA.pose(F,f?E.arrive+2.2:b+.62);K.push([a,b,p.g.x+p.q.x-(i===2?0:5),p.g.z-13])}return cannes[k0]=K}
 function touche(K,t){let x=K[0][2],z=K[0][3],h=sol(x,z),leve=0;for(let i=1;i<K.length;i++){const [a,b,X,Z]=K[i];if(t<=a)break;const x0=K[i-1][2],z0=K[i-1][3];if(t<b){const u=(t-a)/(b-a),e=sm(u);x=lp(x0,X,e);z=lp(z0,Z,e);leve=Sn(PI*u);h=lp(sol(x0,z0),sol(X,Z),sm(w(u,.3,1)))+11*leve;break}x=X;z=Z;h=sol(X,Z)}return{x,z,h,leve}}
@@ -50,4 +50,7 @@ const main=(c,e,b)=>{if(e.bas!=null){/* posée sur le genou, à plat */const a=M
 function balance(F){const n=Math.round(F.len*120),A=[];let a=0,v=0,m1=null,m2=null;for(let i=0;i<=n;i++){const p=MA.pose(F,i/120),x=p.g.x+p.bx;if(m2!=null){const acc=Math.max(-500,Math.min(500,(x-2*m1+m2)*14400));v+=(-34*Sn(a)-acc*.011-2.2*v)/120;a+=v/120}m2=m1;m1=x;A.push(a)}return t=>A[Math.max(0,Math.min(n,Math.round(t*120)))]}
 /* l'autre main : elle lâche la chaîne, s'ouvre, se referme sur la hampe sous la première */
 const bras2=(S,e,H)=>{const m=sm(cl(e.dm)),h=[lp(H[0],e.h2[0],m),lp(H[1],e.h2[1],m)+9*Sn(PI*m)],q={h,an:e.an,pc:-1,ou:Sn(PI*cl(e.dm*1.05))};return{e:q,...bras(S,q,2)}},main2=(c,b)=>{c.save();c.translate(b.e.h[0],b.e.h[1]);c.rotate(b.ax);c.scale(b.xs,1);MN.hampe(c,0,0,0,.78,1,{v:.68,m:'peau7',ou:b.e.ou,hw:4});c.restore()};
-return{init,etat,bras2,main2,bras,fente,peint,main,balance,D,get ici(){return ici},set ici(v){ici=v}}})();
+/* la même, dans les mains de son esprit blanc. P.la : où regarde la pointe ; P.gl, P.ap, P.dm, P.p2 : comme pour lui */
+const esprit=(P,h,h2,t)=>{const an=P.la-PI+.012*Sn(t*.9),u=[Cs(an),Sn(an)],k=(P.ap||0)*sm(w(u[1],.8,.96)),gl=lp(P.gl||0,124+h2[1]/Math.max(.8,u[1]),k),m=sm(cl(P.dm||0)),z=P.p2==null?34:P.p2,g=[h2[0]-gl*u[0],h2[1]-gl*u[1]],H=[lp(h[0],h2[0]+z*u[0],m),lp(h[1],h2[1]+z*u[1],m)],e={h:h2,g,an,ou:0,k:1,pc:-1},q={h:H,an,pc:-1,ou:Sn(PI*cl((P.dm||0)*1.05))};
+ return{h:H,gl,arme:{dm:P.dm||0,bras:S=>bras(S,e,2),bras2:S=>({e:q,...bras(S,q,2)}),main2,main:(c,b)=>main(c,e,b),bal:0,/* plantée par la pointe, elle disparaît dans la dalle */peint:c=>{c.save();c.beginPath();c.rect(-400,-500,800,504);c.clip();pose(c,Q[2],g[0],g[1],an);c.restore()}}}};
+return{init,esprit,etat,bras2,main2,bras,fente,peint,main,balance,D,get ici(){return ici}}})();US.ARM=ARM;
