@@ -49,3 +49,4 @@ Sons décodés dès l’écran de démarrage (`LB.audio.prime`), montée de l’
 Dixième choix : trois gestes au hasard puis un petit final (`09-cour-combo.js`). Sur téléphone, sous 950 px, un geste fermé n'affiche que son chapitre. Décision `docs/decisions/2026-12-25-entraine-toi.md`.
 ## 2026-12-26 · Petite fille du rempart, teintes de la cour
 `09-cour-fillette.js` (`FI`, `RIEUSE`) ; la ronde du chaton passe près d'elle. Décision `docs/decisions/2026-12-26-entrainement-fillette.md`.
+- 26 déc. 2026, marteler lisible (docs/decisions/2026-12-26-marteler-lisible.md) : la cour garde ses temps (`TG.hammer`) ; `brasFer` y accorde les crans de `LB.marteler.bras`, le dernier juste avant la casse.
