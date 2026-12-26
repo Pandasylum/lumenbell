@@ -58,17 +58,17 @@ const pt=(x,y)=>[TX+x*TS,TY+y*TS];
 /* les pièces ne couvrent que ce qu'elles peignent : [x, y, l, h] ; le fût de la tour dépasse seul au-dessus des toits */
 /* la maison du premier plan ; son bord de toit se vide pendant l'intro (81-cine-intro.js) */
 const pres=(c,nu)=>maison(c,26,470,182,136,49,.4,{d:62,p:1,t:.78,nu,st:{ch:.27,c:.62,v:-1,f:[.2,.45]}});
-const BX={f:[-170,0,1300,470],n:[-170,0,1300,400],c:[-170,220,1300,250],s:[-170,150,1300,410],a:[-170,478,1300,82],b:[8,326,206,40]};
+const BX={n:[-170,20,1300,370],c:[-170,220,1300,176],s:[-170,150,1300,410],a:[-170,478,1300,82],b:[8,326,206,40]};
 const cuit=(n,f,k)=>CINE5.piece('x5'+n,()=>{const [x,y,w,h]=BX[n];return LB.cacheLayer(w,h,c=>{c.translate(-x,-y);f(c)},{jet:true,k})}),pose=(c,n)=>c.drawImage(CINE5.Q['x5'+n],...BX[n]);
-cuit('f',ciel,.5);cuit('n',nues,1.2);cuit('c',cretes,1.8);
+cuit('n',nues,1.2);cuit('c',cretes,1.8);
 /* ce qui est loin suit la caméra : crêtes et nuages glissent moins que les maisons ; les nuages dérivent */
 const loin=(c,n,kx,ky,dx)=>{const m=c.getTransform(),X=(c.canvas.width/2-m.e)/m.a-480,Y=(c.canvas.height/2-m.f)/m.d-270,[x,y,w,h]=BX[n];c.drawImage(CINE5.Q['x5'+n],x+X*kx+(dx||0),y+Y*ky,w,h)};
 cuit('s',sol,2.4);cuit('a',avant,1.5);cuit('b',c=>pres(c,1),2.4);
 /* le bord nu, de gauche à droite ; w : 0 à 1 */
 const nu=(c,w)=>{if(w<=0)return;c.save();c.beginPath();c.rect(BX.b[0],BX.b[1],BX.b[2]*w,BX.b[3]);c.clip();pose(c,'b');c.restore()};
 /* le lieu entier. o : k chambre, ecl éclat 0 à 1, nuit 0 à 1, d(c) dessine entre le sol et l'avant-plan */
-function lieu(c,t,o){o=o||{};pose(c,'f');loin(c,'n',.6,.5,-3*((t||0)%60)*.4);loin(c,'c',.35,0);LB.da.glow(c,TX,TY-230,300,'214,218,222',.1);dansTour(c,()=>TOUR5.derriere(c,o.k||0,o.ecl||0,t));pose(c,'s');/* de près, la tour a son propre grain ; les toits et la neige du pied restent devant */dansTour(c,()=>TOUR5.pose(c,-20));const n=o.nuit||0;if(n>0){c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(58,64,92,'+n+')';c.fillRect(-190,-20,1340,600);c.restore()}
+function lieu(c,t,o){o=o||{};ciel(c);loin(c,'n',.6,.5,-3*((t||0)%60)*.4);loin(c,'c',.35,0);LB.da.glow(c,TX,TY-230,300,'214,218,222',.1);dansTour(c,()=>TOUR5.derriere(c,o.k||0,o.ecl||0,t));pose(c,'s');/* de près, la tour a son propre grain ; les toits et la neige du pied restent devant */dansTour(c,()=>TOUR5.pose(c,-20));const n=o.nuit||0;if(n>0){c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgba(58,64,92,'+n+')';c.fillRect(-190,-20,1340,600);c.restore()}
   chambre(c,o.k||0,o.ecl||0);soupirail(c,o.sou||0);if(o.d)o.d(c);D5.bancs(c,t,392,.12*(1-.5*n),5,6);pose(c,'a');if(n>0){c.fillStyle=lg(c,0,440,0,540,[[0,'rgba(10,12,24,0)'],[1,'rgba(10,12,24,'+.5*n+')']]);c.fillRect(-170,440,1300,120)}
   if(o.cendre!==0){const a=o.cendre||1;D5.cendres(c,t,{n:Math.round(150*a),z:1.9,vy:26,vx:16,v:.62,a:.8,seed:5});D5.cendres(c,t,{n:Math.round(60*a),z:2.8,vy:38,vx:24,v:.96,a:.85,seed:9})}
   CINE5.vignette(c)}
-return{lieu,nu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5l','x5r','x5f','x5n','x5c','x5s','x5a','x5b','vig']}})();
+return{lieu,nu,fente,verriere,pt,surCh,FEN,FE2,SOU,pieces:['x5t','x5l','x5r','x5n','x5c','x5s','x5a','x5b','vig']}})();
