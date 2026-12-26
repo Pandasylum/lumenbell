@@ -33,7 +33,7 @@ module.exports=un=>{
  /* ---- le jet ---- une onde le parcourt et pousse le point de choc : sp, où elle en est (0 la source, 1 le choc) */
  un('*(av?1:1-.75*Math.pow(s,7)),ond=k=>s=>w*k*Math.sin(s*d*.028-t*17)*s;','*(av?1:1-.75*Math.pow(s,7))*(o.sp===undefined?1:(1+.35*(1-s))*(1+(o.sp==null?0:.42*Math.exp(-Math.pow((s-o.sp)/.2,2))))),ond=k=>s=>w*k*Math.sin(s*d*.028-t*17)*s;');
  /* son cœur : d'un seul tenant, de ses mains au choc ; l'onde l'élargit sans jamais le couper */
- un("for(let i=0;i<18;i++){const u=(t*(1.7+.6*H2(i,941))","if(o.sp!==undefined&&av){const n=Math.max(10,Math.ceil(d/9)),K=(q,m)=>{const B=[];for(let i=0;i<=n;i++){const s=i/n,p=R.at(s*(d-w*.1),ond(.13)(s));B.push([p[0],p[1],Math.min(m,Math.max(8,W*q*larg(s)))])}return B};masse(c,K(.4,26),tn,.4);masse(c,K(.24,15),tn,.95)}for(let i=0;i<18;i++){const u=(t*(1.7+.6*H2(i,941))");
+ un("for(let i=0;i<18;i++){const u=(t*(1.7+.6*H2(i,941))","if(o.sp!==undefined&&av){const n=Math.max(8,Math.ceil(d/16)),K=(q,m)=>{const B=[];for(let i=0;i<=n;i++){const s=i/n,p=R.at(s*(d-w*.1),ond(.13)(s));B.push([p[0],p[1],Math.min(m,Math.max(8,W*q*larg(s)))])}return B};masse(c,K(.4,26),tn,.4);masse(c,K(.24,15),tn,.95)}for(let i=0;i<18;i++){const u=(t*(1.7+.6*H2(i,941))");
  /* sa lumière faiblit quand le terrain est perdu */
  un('const w=fleuveW(L,t)*k*Math.min(1,R.d/60);','const w=fleuveW(L,t)*k*Math.min(1,R.d/60)*(window.APRES&&L.faible!=null?L.faible:1);');
  /* ---- la flamme du Doyen ---- */

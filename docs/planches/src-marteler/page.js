@@ -9,7 +9,7 @@ const z=Uint8Array.from(atob($('#jeu').textContent.trim()),c=>c.charCodeAt(0)),h
 const ouvre=(d,ap)=>new Promise(ok=>{const f=document.createElement('iframe');f.title=ap?'Proposé':"Aujourd'hui";f.srcdoc=html;f.onload=()=>{const B=f.contentWindow.BANC;f.contentWindow.__avance(500);B.pret();ok({f,B,ap,d,tl:d.querySelector('.tl')})};d.querySelector('.ec').append(f)});
 const taille=()=>$$('.ec').forEach(e=>{const f=e.firstElementChild;if(f&&e.clientWidth)f.style.transform='scale('+e.clientWidth/960+')'});
 V=[await ouvre($('.av'),0),await ouvre($('.ap'),1)];addEventListener('resize',taille);
-const main=()=>/toi$/.test(cas),vues=()=>main()?[V[1]]:V;
+const main=()=>/toi$/.test(cas),solo=()=>seul||main(),vues=()=>solo()?[V[1]]:V;let seul=false;
 const COUL={charge:'#8a78ad',part:'#bb8bff',pousse:'#d9b8ff',gagne:'#ffd58a',contre:'#ffb45e',brise:'#8fd0f0',touche:'#ff8f8f',repos:'#5d5178'};
 /* la barre : les temps mesurés dans le jeu, pas recopiés */
 const barre=v=>{const {B,tl}=v,F=B.passe;tl.innerHTML='';if(!F)return;const D=B.duree,c=B.contact,at=k=>{const f=F.find(x=>x.k===k);return f&&f.t},x=t=>100*t/D,fin=at('gagne')||at('brise'),P=[[Math.max(0,sort==='flamme'?0:0),c-.2,'Charge','charge'],[c-.2,c,'Part','part'],[c,fin,'Pousse','pousse']];
@@ -24,10 +24,10 @@ const direct=v=>{const {B,tl}=v,F=B.faits||[],D=Math.max(B.contact+4.5,B.e+.8),c
  const T=F.filter(q=>q.k==='bas').map(q=>q.t);for(const t of T)h.push(`<s style="left:${x(t)}%"></s>`);[c,...T].forEach((t,i,L)=>{for(const q of [.34,.65,.96])if(t+q<Math.min(L[i+1]||1e9,fin||1e9,B.e))h.push(`<u style="left:${x(t+q)}%"></u>`)});
  tl.innerHTML=h.join('')+`<em>${T.length} appui${T.length>1?'s':''}</em>`;v.cu=null};
 function lance(){pret=false;if(sort==='ultime'&&/lecon/.test(cas))cas='reflexe';$$('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===sort));$$('[data-c]').forEach(b=>{b.classList.toggle('on',b.dataset.c===cas);b.disabled=sort==='ultime'&&/lecon/.test(b.dataset.c)});
- $('#dit').textContent=CAS.find(c=>c[0]===cas)[2];$('#v').classList.toggle('un',main());taille();for(const v of vues()){v.B.charge({sort,cas,apres:v.ap});barre(v)}stop=false;$('#pause').textContent='Pause';attend=0;pret=true;if(main())V[1].f.contentWindow.focus()}
+ $('#dit').textContent=CAS.find(c=>c[0]===cas)[2];$('#v').classList.toggle('un',solo());taille();for(const v of vues()){v.B.charge({sort,cas,apres:v.ap});barre(v)}stop=false;$('#pause').textContent='Pause';attend=0;pret=true;if(main())V[1].f.contentWindow.focus()}
 $$('[data-s]').forEach(b=>b.onclick=()=>{sort=b.dataset.s;lance()});$$('[data-v]').forEach(b=>b.onclick=()=>{vit=+b.dataset.v;$$('[data-v]').forEach(x=>x.classList.toggle('on',x===b))});
-$('#pause').onclick=e=>{stop=!stop;e.target.textContent=stop?'Lecture':'Pause'};$('#son').onclick=e=>{const o=V[1].B.son=!V[1].B.son;e.target.textContent='Son : '+(o?'oui':'non')};
-for(const v of V)v.tl.onclick=e=>{if(!v.B.passe)return;const r=v.tl.getBoundingClientRect(),t=(e.clientX-r.left)/r.width*v.B.duree;for(const w of vues())w.B.va(Math.min(t,w.B.duree-.05));attend=0;stop=true;$('#pause').textContent='Lecture'};
+$('#pause').onclick=e=>{stop=!stop;e.target.textContent=stop?'Lecture':'Pause'};$('#seul').onclick=e=>{seul=!seul;e.target.classList.toggle('on',seul);lance()};$('#son').onclick=e=>{const o=V[1].B.son=!V[1].B.son;e.target.textContent='Son : '+(o?'oui':'non')};
+for(const v of V)v.tl.onclick=e=>{if(!v.B.passe)return;const r=v.tl.getBoundingClientRect(),t=(e.clientX-r.left)/r.width*v.B.duree;for(const w of vues()){w.B.va(Math.min(t,w.B.duree-.05));if(w.cu)w.cu.style.left=100*w.B.e/w.B.duree+'%'}attend=0;stop=true;$('#pause').textContent='Lecture'};
 let av=performance.now();const tic=n=>{requestAnimationFrame(tic);const d=Math.min(50,n-av);av=n;if(!pret||stop)return;
  for(const v of vues()){if(!v.B.fini())v.f.contentWindow.__avance(d*vit);if(main())direct(v);if(v.cu)v.cu.style.left=Math.min(100,100*v.B.e/v.B.duree)+'%'}
  if(vues().every(v=>v.B.fini())){attend+=d;if(attend>500){attend=0;for(const v of vues())v.B.rejoue()}}};

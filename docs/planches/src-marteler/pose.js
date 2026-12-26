@@ -7,7 +7,7 @@ module.exports=()=>{let h=fs.readFileSync(R+'ch6/index.html','utf8');const un=(a
   h=h.replace(/window\.LB_PACKS=\[[^\]]*\]/,'window.LB_PACKS='+JSON.stringify(G));
   un("s.src=PACK_DIR+g+'.js'","s.src=URL.createObjectURL(new Blob([document.getElementById('pk-'+g).textContent],{type:'text/javascript'}))");
   un('function avanceC(dt){const F=S.f;S.dt=dt;','function avanceC(dt){window.__image();const F=S.f;S.dt=dt;');
-  un('function peintC(c,t){','function peintC(c,t){if(window.SANSDESSIN)return;');
+  un('function peintC(c,t){','function peintC(c,t){if(window.SANSDESSIN||window.SAUTE)return;');
   un("addEventListener('blur',()=>pause(true));",'');
   require('./apres.js')(un);
   return h};
