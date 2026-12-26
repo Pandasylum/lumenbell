@@ -190,11 +190,10 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  /* ailes : posées sur la poitrine, elles traînent derrière le geste. Au pont et au Clocher les ailes au repos du jeu, à la Fonderie les grandes ailes de vol */
  let AL={bat:0,env:1},pris=false;
  const ailes=(c,o,w)=>{if(pris)AL={bat:w.bat||0,env:w.env||1,tombe:w.tombe||0,ronge:w.ronge};else COLOSSE.ailes(c,o,w)},aileVol=(c,sd,ang,ech,wo)=>{if(!pris)COLOSSE.aileVol(c,sd,ang,ech,wo);else if(sd>0)AL={bat:ang,env:ech}};
- function voilure(c,M,p,d,e,tm,ph){const A=M.A,corps=((d.b+d.v+d.a)-(e.b+e.v+e.a))*1.4,bat=AL.bat,env=AL.env,tb=AL.tombe||0;c.save();
-  if(ph===2){c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.scale(.92/FD_S,.92/FD_S);for(const s of [1,-1]){const n=s<0?'L':'R';c.save();c.translate(s*46,-262);COLOSSE.aileVol(c,s,bat+p['w'+n],env,1-cl(p['p'+n]));c.restore()}}
+ function voilure(c,M,p,d,e,tm,ph){const A=M.A,corps=((d.b+d.v+d.a)-(e.b+e.v+e.a))*1.4,bat=AL.bat,env=AL.env,tb=AL.tombe||0;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);
+  if(ph===2){c.scale(.92/FD_S,.92/FD_S);for(const s of [1,-1]){const n=s<0?'L':'R';c.save();c.translate(s*46,-262);COLOSSE.aileVol(c,s,bat+p['w'+n],env,1-cl(p['p'+n]));c.restore()}}
   else for(const s of [1,-1]){const n=s<0?'L':'R',w=p['w'+n],pp=cl(p['p'+n]),vt=Math.max(-1.1,Math.min(1.1,(d['w'+n]-e['w'+n])*1.9))-corps*s,k=(s>0?.66:.68)*Math.max(.8,env)*lerp(1,.62,pp)*(1+.22*cl(-w*1.6));
-   /* au sol, elle se lève et se pose au lieu de traverser les dalles */const an=.14+bat*.8+w*(1-.6*tb)+tb*(s>0?.5:.62)+.012*sin(tm*1.7+(s>0?0:.5)),ky=k*(1-.1*tb),v={l1:-vt*.42+.02*sin(tm*1.7-.7),l2:-vt*.75+.03*sin(tm*1.7-1.5),pli:Math.max(cl((1-env)*.35)+tb*.42,p['p'+n]),creux:.24+Math.max(-.12,Math.min(.16,vt*.25))-tb*.06,t:tm+s},[lv,ta]=COLOSSE.aileSol(s,s*34,-238,an,k,ky,A,v);
-   c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(s*34,-238);c.scale(s,1);c.rotate(an-lv);c.scale(k*ta,ky*ta);COLOSSE.aileV(c,s<0,!!AL.ronge,v);c.restore()}
+   c.save();c.translate(s*34,-238);c.scale(s,1);c.rotate(.14+bat*.8+w*(1-.6*tb)+tb*(s>0?.5:.62)+.012*sin(tm*1.7+(s>0?0:.5)));c.scale(k,k*(1-.1*tb));COLOSSE.aileV(c,s<0,!!AL.ronge,{l1:-vt*.42+.02*sin(tm*1.7-.7),l2:-vt*.75+.03*sin(tm*1.7-1.5),pli:Math.max(cl((1-env)*.35)+tb*.42,p['p'+n]),creux:.24+Math.max(-.12,Math.min(.16,vt*.25))-tb*.06,t:tm+s});c.restore()}
   c.restore()}
  /* origine du corps à l'écran, sans le recul d'un bloc de l'ancien dessin : les pieds restent où ils sont posés */
  const org=()=>E.ph===2?[QB[0]+17,Q.by+185*FD_S,FD_S]:E.ph===3?[R.bx+C3X,D,C3]:[BX+COL_V.ox+Math.max(-34,Math.min(34,(CW.fF+CW.fN)/2)),D,COL_S];
