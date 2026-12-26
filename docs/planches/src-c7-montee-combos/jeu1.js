@@ -59,4 +59,4 @@ const happee=(c,x,y,A,r,s,i)=>{flammeJ(c,x,y,A+PI,r*5.2,i,s,1);flammeJ(c,x,y,A+P
 const points=(c,L,s)=>{for(const m of [0,1]){const G=L.filter((q,i)=>i%2===m&&q[3]>.05).map(q=>[q[0],q[1],q[2]*1.25*Math.min(1,q[3]*1.3),q[4]+s*9]);if(G.length)grainsM(c,'feu',G,m?.72:.92)}};
 /* la fumée du fer froid : la même poudre, grise */const fumee=(c,L,a)=>{c.save();c.globalAlpha*=a;nue(c,L,'fer',.5);c.restore()};
 /* sa traînée : elle passe derrière le géant et sa main */const file=(c,s,f,ch)=>{if(ch>.02){c.save();c.globalAlpha*=Math.min(1,ch*1.4);queue(c,s,f,37*.8*EGT*1.05*ch,.12);c.restore()}};
-return{chaine,serree,file,surLui,perce,corps,boule,vortex,explose,poitrine,souffle,langues,queue,tison,happee,points,fumee,nue}})();
+return{lan:()=>LAN,chaine,serree,file,surLui,perce,corps,boule,vortex,explose,poitrine,souffle,langues,queue,tison,happee,points,fumee,nue}})();

@@ -10,7 +10,7 @@ Dans le jeu, image pour image comme la planche :
 - C4 : longues pages, vague de feuillets, copie, tempête ; le flanc avale un courant qui passe sur le dôme ; la grande taille râpe le dôme, ou le Capitaine se fend et la lame l'atteint (pose neuve `perce`).
 - C6 : l'étole, les bras de l'Umbryn (rage 1) et l'étreinte (rage 2, Difficile) se referment sur lui.
 
-Reste à coder : Éclatement, Gouffre et Convergence du C2, une nappe d'eau et d'écume, pleine par-dessus le dôme, derrière le Veilleur sans dôme avec l'écume seule devant lui. Elle attend la pièce d'eau commune (`LB.matiere`).
+Éclatement, Gouffre et Convergence du C2, codés ensuite avec l'eau commune (`LB.matiere.flot`, PR 693) : une nappe d'eau et d'écume, pleine par-dessus le dôme, derrière le Veilleur sans dôme avec l'écume seule devant lui (`SUR.souffle`). Comparés à la planche image par image : au plus 1,3 % de points différents, hors l'explosion commune du contre précédent.
 
 Relecture avant fusion (26 déc. 2026, 18 h 30 UTC) : la Direction, qui n'a pas dessiné, a regardé onze planches d'images fixes prises dans le jeu, une par sort, quatre cas chacune (tenu, sans dôme, lâché trop tôt, trop tard), les cloches du C2 en gros plan. Tenir et relâcher : rien n'entre dans le dôme, les ratés cassent le dôme puis touchent ; aucun défaut vu. Pas regardé : le mouvement en direct.
 
