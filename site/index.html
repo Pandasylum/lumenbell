@@ -211,6 +211,7 @@ LB.oldKeys=k=>{const o=(LB.OLD_KEYS[k]||[]).concat(LB.old[k]||[]);
 LB.store={get(k,d){try{let v=localStorage.getItem(k);
   if(v==null)for(const o of LB.oldKeys(k)){v=localStorage.getItem(o);if(v!=null){try{localStorage.setItem(k,v)}catch(e){}break}}
   return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+LB.choixVharos=v=>{const k='lb-ch6-choix';if(v==='sceller'||v==='sacrifier')LB.store.set(k,v);const r=LB.store.get(k,null);return r==='sceller'||r==='sacrifier'?r:null};
 LB.endSeen=()=>LB.store.get(LB.key('end'),'0')==='1';
 LB.setup=({id,old={},oldPrefix=[],audio})=>{LB.id=id;LB.old=old;LB.oldPrefix=oldPrefix;
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));

@@ -4,7 +4,7 @@
 // - une sauvegarde d'avant le verrou garde ouvert tout ce qui a été atteint ;
 // - la version normale (site/) ne contient rien de la version d'essai ; avec shared/essai/essai.js, tout s'ouvre et « Tout ouvert » sur Non rend les verrous, sans toucher à la progression.
 const fs=require('fs'),path=require('path'),launch=require('./launch');
-const errs=[],R=path.resolve(__dirname,'..'),CHS=process.argv[2]?[process.argv[2]]:['ch1','ch2','ch3','ch4','ch5'];
+const errs=[],R=path.resolve(__dirname,'..'),CHS=process.argv[2]?[process.argv[2]]:['ch1','ch2','ch3','ch4','ch5','ch6'];
 const page=ch=>path.join(R,'site',ch,'index.html'),ESSAI=fs.readFileSync(path.join(R,'shared/essai/essai.js'),'utf8');
 for(const ch of [...CHS,''])if(/LB\.ESSAI|lb-essai|Tout ouvert|Everything open/.test(fs.readFileSync(page(ch),'utf8')))errs.push((ch||'hub')+' : la version normale contient la version d\'essai');
 /* état lu à l'écran : menu (o ouverte, x fermée), combat, et ce que la page montre */

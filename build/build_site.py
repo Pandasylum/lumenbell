@@ -28,7 +28,7 @@ SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-b
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
 CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound"),
-            ("ch5", "ch5-ashen-vigil")]
+            ("ch5", "ch5-ashen-vigil"), ("ch6", "ch6-the-breach")]
 
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)

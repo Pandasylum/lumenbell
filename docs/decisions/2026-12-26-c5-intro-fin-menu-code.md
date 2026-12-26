@@ -12,3 +12,4 @@ Planches validées par Kevin, reprises telles quelles : `docs/planches/c5-intro-
 - `81-cine-neige.js` recopie 29 lignes du Chapitre IV (tour, pics, neige de son dernier plan) : c'est l'image que l'intro reprend, le reste du fichier du IV n'est pas chargé ici.
 - Écarts avec la planche de la fin, plans 2 et 3 (la chambre) : la pièce est celle où la phase III s'arrête, verrière brisée (PR 620), donc des éclats de verre au sol et un jour plus clair, retenu à .42 pour garder le vieil homme lisible.
 - Écart, plan 4 de l'intro : caméra plus basse de 9 à 12 unités, pour que la légende ne touche pas les pieds.
+- `89-cine-breche.js` recopie environ 100 lignes du décor du Chapitre VI (la tour VI et sa porte, derniers plans de la fin) : un chapitre ne charge pas les fichiers d'un autre, et les mettre dans `shared/` alourdirait tous les chapitres pour deux plans.
