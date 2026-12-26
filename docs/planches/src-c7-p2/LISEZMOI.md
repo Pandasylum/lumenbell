@@ -52,7 +52,7 @@ Sorts : « bien plus stylé et adapter au premier », « sentir sa puissance »,
 | Éclats | `EC` | deux tailles, deux éclats portés chacun par un Veilleur d'avant : bloquer (1,2 ; 1,85). Les éclats plantés se rallument, se lèvent (2,37) et tournent autour du dôme : tenir (3,37), relâcher (4,65) |
 | Rayon | `RY` | il ouvre la lanterne de sa ceinture, le sommet s'éteint, la lumière coule sur le dôme : tenir (1,42 à 2,62). Il fend le sol, une faille court dans les vraies dalles, la lumière en jaillit (`faille`) : sauter (3,92) |
 
-Outils d'un sort : `cam(u)` ([zoom, X, Y]), `vent(u)` (drapeaux et nuages), `ba(u)` (grande cloche), `sec` (secousses), `reste(c,u)` (dégât du décor qui ne revient pas), `apres` (attente avant le contre), `rate.avant` (les deux gestes sont ratés), `rate.tombe` (le sort retombe entre le dôme brisé et le choc). `son()` : ruban de lumière qui vibre, commun à la cloche et au rayon. `F.nuC` : son corps seul, pour son ombre au mur. `EA.points().ceint` : la lanterne de sa ceinture.
+Outils d'un sort : `cam(u)` ([zoom, X, Y]), `vent(u)` (drapeaux et nuages), `ba(u)` (grande cloche), `sec` (secousses), `reste(c,u)` (dégât du décor qui ne revient pas), `apres` (attente avant le contre), `rate` : voir « Contrôle des tenirs », `rate.tombe` (le sort retombe entre le dôme brisé et le choc). `son()` : ruban de lumière qui vibre, commun à la cloche et au rayon. `F.nuC` : son corps seul, pour son ombre au mur. `EA.points().ceint` : la lanterne de sa ceinture.
 Dans un combo, la boule relâchée se dissout (`X.court`), seul le dernier sort est renvoyé.
 Le contre d'un sort tenu part de la lanterne levée : première clé de `contre.H`, sinon elle retombe d'un coup.
 Ce qui le frappe se brise sur lui en éclats et rubans clairs (`brisure`), jamais en gerbe dorée. Un ruban `son` prend `fi` pour s'effiler : un courant n'a jamais de bout droit.
@@ -75,3 +75,12 @@ Coût mesuré sans carte graphique, 1440 x 810 : 50 ms par image avant, 63 aprè
 
 ## Relecture de la Direction (26 déc., 14 h 17 UTC), corrigée
 Sa cape : `drapO` la fait partir de ses épaules, peinte derrière lui ; son corps ne porte plus la sienne pendant ce temps (`sansCape`). Une dalle de devant bascule sur son bord proche, profondeur et coupe propres (`devant`), et reste cassée. L'éclat du contre reste où il a touché. Chaîne sur notre bâton : `PR.filP`. Tenir trop tard : le dôme se lève, se brise, puis le sort touche. Le flot quitte le dôme avant qu'on le lâche.
+
+## Contrôle des tenirs (Kevin, 26 déc. 2026, 16 h 22 UTC : « cette fois fait bien gaffe à tout ça sur le C7 »)
+Référence : `docs/GRAMMAIRE-SORTS.md`. Les boutons montrent chaque cas ; `m.rate` : 0 réussi, 1 il ne fait rien, 2 dôme lâché trop tôt, 3 dôme trop tard, 4 boule jamais relâchée. Un seul endroit décide des instants : `rater` (kit2.js).
+- Sans dôme : le sort traverse et touche (`touche` après le contact) ; ce qui tourne se referme sur lui (`ronde`, `serre`), le courant va droit (`courant`), le bloc va sur lui (`chute_`).
+- Trop tôt, jamais relâché : le dôme cède (`tot`), le même sort retombe, touche 0,14 s après, 0,2 s pour une boule (`lache`), à la taille qu'elle avait.
+- Trop tard : le coup compte d'abord ; 0,2 s plus tard le dôme se lève et éclate. Un seul coup.
+- La boule ne grossit que de ce qui y entre (`bouE`, `bouR`, `rayV`) ; dernier geste d'un sort, elle part dans la tête.
+- Deuxième rage : le raté montré est celui du vortex d'encre ; ailleurs, le dernier tenir.
+- Chaînes : fer validé du C6 (`11-chaine.js`, lu à la construction), pas fixe par `filP`.

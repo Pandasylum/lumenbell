@@ -11,12 +11,12 @@ def premier(s):  # o.us : 1 la manche arrachée, 2 la cape ouverte dans le dos (
     s=un(s,"M([Sp[0]+3,Sp[1]-22]),M(Hp)]","M([Sp[0]+3,Sp[1]-22]),M(Hp),M(Ep),M(El)]")  # att 5 et 6 : ses coudes, pour l'ombre qui prend ses bras
     return un(s,"chaine(c,[[Hp[0],Hp[1]+6]","if(!o.sansQ)chaine(c,[[Hp[0],Hp[1]+6]")
 FIL=r"""/* sa chaîne : fer sombre patiné, bords fondus dans la nuit, un reflet rare ; maillons à pas fixe depuis P[0], pour qu'aucun ne saute. P : points [x,y,échelle], s : taille */
-function filP(c,P,s,v,far){v=v==null?.27:v;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])/(P[i][2]||1));const L=D[D.length-1],pas=s*1.44,at=d=>{let i=1;while(i<P.length-1&&D[i]<d)i++;const a=P[i-1],b=P[i],u=Math.max(0,Math.min(1,(d-D[i-1])/((D[i]-D[i-1])||1)));return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||1)+((b[2]||1)-(a[2]||1))*u]},n=Math.floor(L/pas+.5);
-  for(const f of [1,0])for(let i=0;i<n;i++){if(i%2!==f)continue;/* le maillon de champ d'abord, celui de face passe par-dessus */const d=(i+.5)*pas,p=at(Math.min(L,d)),a=at(Math.max(0,d-pas*.5)),b=at(Math.min(L,d+pas*.5)),an=Math.atan2(b[1]-a[1],b[0]-a[0]),q=s*p[2],h=(Math.sin(i*12.9+4)*43758.5)%1,hz=h-Math.floor(h),w=v+(hz-.5)*.07;c.save();c.translate(p[0],p[1]);c.rotate(an);c.lineCap='round';
-    /* la lumière vient d'en haut : dessous du maillon à l'ombre, dessus éclairé, quel que soit son sens */const ux=Math.sin(an),uy=Math.cos(an);
-    if(f){for(const [e,z,o] of [[.44,w-.13,.05],[.34,w-.03,-.02],[.13,w+.09,-.08]]){c.strokeStyle=K6.T('fer7',z);c.lineWidth=q*e;c.beginPath();c.moveTo(-q*.92+ux*q*o,uy*q*o);c.lineTo(q*.92+ux*q*o,uy*q*o);c.stroke()}}
-    else for(const [e,z,o] of [[.44,w-.13,.05],[.34,w,-.02],[.13,w+.12,-.08]]){c.strokeStyle=K6.T('fer7',z);c.lineWidth=q*e;c.beginPath();c.ellipse(ux*q*o,uy*q*o,q*1.02,q*.55,0,0,Math.PI*2);c.stroke()}
-    if(!f&&hz>.52){c.strokeStyle=K6.T('fer7',w+.42,.8);c.lineWidth=q*.09;const A=-Math.PI/2-an;c.beginPath();c.ellipse(0,0,q*1.06,q*.6,0,A-.45,A+.35);c.stroke()}c.restore()}}
+function filP(c,P,s,v,far){v=v==null?.27:v;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])/(P[i][2]||1));const L=D[D.length-1],pas=s*1.5,at=d=>{let i=1;while(i<P.length-1&&D[i]<d)i++;const a=P[i-1],b=P[i],u=Math.max(0,Math.min(1,(d-D[i-1])/((D[i]-D[i-1])||1)));return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||1)+((b[2]||1)-(a[2]||1))*u]},n=Math.floor(L/pas+.5);
+  /* le fer validé le 26 déc. 2026 (CH6, chapters/ch6-the-breach/src/js/11-chaine.js) : vieux fer forgé piqué de rouille, un maillon de face, un de champ, sans cerne */
+  const M=[],V=Math.min(.62,v*1.75),pr=!far&&s>=8;for(let i=0;i<n;i++){const d=(i+.5)*pas,p=at(Math.min(L,d)),a=at(Math.max(0,d-pas*.5)),b=at(Math.min(L,d+pas*.5));M.push([p[0],p[1],Math.atan2(b[1]-a[1],b[0]-a[0]),p[2]])}
+  const un=(m,f)=>{c.save();c.translate(m[0],m[1]);c.rotate(m[2]);c.scale(m[3],m[3]);f(m[2]);c.restore()},fer=pr?CH6.ferP:CH6.ferL,w=s*.34;
+  M.forEach((m,i)=>{if(i%2)un(m,a=>fer(c,CH6.champ(s,-.84,.84),w*1.12,V*.84,a,1))});M.forEach((m,i)=>{if(!(i%2))un(m,a=>fer(c,CH6.face(s),w,V,a,1))});
+  /* il ressort par-dessus son voisin : ils passent l'un dans l'autre */M.forEach((m,i)=>{if(i%2&&i<n-1)un(m,a=>fer(c,CH6.champ(s,.2,.62),w*1.12,V*.84,a,0))})}
 const filB=(c,L,s,n,v)=>{const P=[];for(let i=0;i<=24;i++)P.push(K6.bz(L,i/24));filP(c,P,s,v>.5?.32:.27)};
 """
 def courbe(s):  # une lisière simulée a plus de quatre points : on la suit telle quelle
