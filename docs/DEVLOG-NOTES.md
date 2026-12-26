@@ -623,3 +623,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre II : l'eau de la Sans-Fond passe vraiment par-dessus le dôme quand on tient, et balaie le Veilleur quand on rate (Éclatement, Gouffre, Convergence).
 - 26 déc. 2026 · Chapitre II : le Phare éclate en vrais morceaux de lui-même, et l'esprit se tient debout sur le pont, entier, avant que ses canons ne partent avec le navire.
 - 26 déc. 2026 · Chapitre II : l'ancre de la Sans-Fond racle le dôme et glisse au lieu de le traverser ; le miroir de la Voix épouse enfin son arche.
+- 26 déc. 2026 · Chapitre III : un coup raté touche vraiment le Veilleur (écorce, racine, tige, vesse), et ce qui tombe au sol reste couché.
+- 26 déc. 2026 · Chapitre III : la mort du Cerf ne répète plus la même flèche, on suit son feu qui le brise de l'intérieur.

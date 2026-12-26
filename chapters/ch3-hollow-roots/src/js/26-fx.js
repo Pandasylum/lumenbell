@@ -28,8 +28,10 @@ const chest=i=>{const S=SL[i],s=S.s*SZ[i];return[S.x-30*s,S.y-150*s]};
 /* ondes peintes (LB.fx.onde) : ambre, sève, glas ; lames d'ambre */
 const OND_A=['#eba63e','#fff0b8'],OND_V=['rgba(150,186,84,.7)','rgba(222,240,160,.8)'],OND_G=['rgba(186,176,120,.8)','#efe8b8'],LAM_A=['#e2932f','#ffd67a','#fffbea'];
 function shieldHit(c,d){if(d<0||d>.4)return;const u=d/.4;c.save();c.strokeStyle='rgba(205,238,255,'+(1-u)+')';c.lineWidth=6*(1-u)+1;c.beginPath();c.ellipse(HXF+82*HS,HYF-76*HS,(34+14*u)*HS,(92+10*u)*HS,0,-1.3,1.3);c.stroke();c.restore()}
-/* coup reçu (principe commun, docs/PRINCIPES.md) : il ne surgit pas sur le Veilleur, il part du point de blocage p et glisse jusqu'à lui en HITG s, l'impact le suit */
-const HITG=.14,HITV=[HXF+20,HYF-90],hitGlide=(p,d)=>{const u=clp(d/HITG,0,1),k=u*u*(3-2*u);return[lerp(p[0],HITV[0],k),lerp(p[1],HITV[1],k)]};
+/* coup reçu (principe commun, docs/PRINCIPES.md) : il ne surgit pas sur le Veilleur, il vient du point de blocage p. Sans garde levée, il le passe dans ses RATEG dernières secondes et touche le Veilleur à l'instant où la blessure compte
+   (même règle qu'au Chapitre I). Image seule : la garde levée avant l'arrête toujours en p. rateG(th, t) : ce qu'il a passé, 0 à 1 ; versLui(th, t, q) : le point q de son vol, décalé d'autant ; HITG : ce qu'on le voit encore sur lui */
+const HITG=.05,RATEG=.09,HITV=[HXF+20,HYF-90],hitGlide=(p,d)=>{const u=clp((d+RATEG)/RATEG,0,1),k=u*u*(3-2*u);return[lerp(p[0],HITV[0],k),lerp(p[1],HITV[1],k)]},
+  rateG=(th,t)=>{if(th.res)return th.res==='miss'?1:0;if(S.pl.s==='act')return 0;const u=clp((t-th.ti+RATEG)/RATEG,0,1);return u*u*(3-2*u)},versLui=(th,t,q,p=PIMP)=>{const k=rateG(th,t);return[q[0]+(HITV[0]-p[0])*k,q[1]+(HITV[1]-p[1])*k]};
 function missFx(c,p,d,cols,seed){if(d<0)return;impactV(c,hitGlide(p,d),d,cols,seed)}
 
 function petalsFall(c,x,y,d,seed,cols){if(d<0||d>1.2)return;const r=rndS(seed);for(let i=0;i<7;i++){const vx=(r()-.5)*70,tm=d,px=x+vx*tm+Math.sin(tm*6+i)*8,py=Math.min(HYF+4,y+20*tm+90*tm*tm*r());
