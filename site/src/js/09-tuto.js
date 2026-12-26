@@ -80,9 +80,9 @@ const SC={
      for(let i=0;i<26;i++){const an=-.95+1.5*((i*.618)%1),v=330+360*((i*.377)%1),e=1-Math.exp(-rel*2.4);feuille(c,C[0]+Math.cos(an)*v*e,C[1]+Math.sin(an)*v*e*.7+70*rel*rel,i+rel*11,.5+.4*((i*.51)%1),1-es((rel-.55)/.5),i)}}}},
  /* deux sauts : la crevasse d'un appui, puis le mur de glace, appui tenu et relâché */
  jump:{im:'terrasse',autres:['mur'],sol:410,cx:500,z:1.15,dur:5.2,fixe:1.6,press:[[1.24,1.42],[2.5,3.36]],f(c,u,t){const s=410,X=[[0,262],[1.24,408],[1.94,566],[2.75,618],[3.4,628],[4.12,858],[5.2,925]],i=Math.max(1,X.findIndex(p=>p[0]>u)),x=lerp(X[i-1][1],X[i][1],(u-X[i-1][0])/(X[i][0]-X[i-1][0])),
-     j=cl((u-1.28)/.62),J=cl((u-3.4)/.72),h=72*4*j*(1-j)+104*4*J*(1-J),b=(a,d)=>Math.sin(Math.PI*cl((u-a)/d)),ch=es((u-2.5)/.25)*(1-es((u-3.36)/.07)),sq=1-.1*b(1.2,.1)-.13*b(1.88,.2)-.15*ch-.13*b(4.06,.2),e=Math.sin(Math.PI*j)+Math.sin(Math.PI*J);
+     sa=u<2.4?LB.saut(u-1.24,.66,72,{elan:.14}):u<3.36?LB.saut.ramasse(es((u-2.5)/.25)):LB.saut(u-3.36,.76,104,{elan:.1,plie:1}),h=sa?sa.y:0;
    const M=image('mur'),mur=n=>{const g=es((u-1.7-.1*n)/.8);if(g>0&&M.width)c.drawImage(M,n*M.width/2,0,M.width/2,M.height,MUR.x,s+MUR.b-MUR.h*g,MUR.w,MUR.h*g)};mur(0);
-   if(!(x>424&&x<526))ombre(c,x,s,1-h/130);const saut=d=>LB.fx.neigeSaut(c,u<3.36?x:626,s,u,{t0:2.5,tp:3.05,tr:3.36,seed:3},d);saut(false);V(c,x,s-h,u>2.75&&u<3.4?'idle':'walk',t,{vit:118,anim:{sy:sq,sx:2-sq,capeUp:.5*e,cape:.4*e}});mur(1);
+   if(!(x>424&&x<526))ombre(c,x,s,1-h/130);const saut=d=>LB.fx.neigeSaut(c,u<3.36?x:626,s,u,{t0:2.5,tp:3.05,tr:3.36,seed:3},d);saut(false);V(c,x,s,u>2.75&&u<3.4?'idle':'walk',t,{vit:118,saut:sa||undefined});mur(1);
    saut(true);
    for(const [a,px] of [[1.92,566],[4.12,858]]){const d=u-a;if(d>0&&d<.5){c.fillStyle='rgba(235,248,255,'+.8*(1-d/.5)+')';for(let i=0;i<9;i++){const an=-Math.PI*(i+.5)/9;c.beginPath();c.arc(px+Math.cos(an)*(14+90*d),s+Math.sin(an)*(5+44*d),4.5*(1-d/.5)+.6,0,TAU);c.fill()}}}}},
  /* im : le décor de l'entrée encore fermée */

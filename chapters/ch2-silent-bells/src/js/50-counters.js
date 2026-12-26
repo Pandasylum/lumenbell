@@ -100,7 +100,7 @@ function draw(){
   if(ph===2){RONDE.passe(true);RV.perles(true)}   // ce qui tourne autour du Veilleur passe d'abord derrière lui
   if(F_&&F_.milieu)F_.milieu(ctx,RIP.u);if(F_&&F_.avant)F_.avant(ctx,RIP.u);
   if(S.mode!=='dead'||gt-S.deadT<.6){ctx.save();ctx.translate(S.heroDX||0,S.heroDY||0);RAGE.heros(drawHero);ctx.restore()}
-  else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');ctx.save();ctx.translate(HX,GY);ctx.rotate(-Math.PI/2*.9);ctx.translate(-HX,-GY);heroShape(HX,GY,'down',{},.3);ctx.restore()}
+  else{ell(HX,GY+2,30,6,'rgba(0,0,0,.45)');heroShape(HX,GY,'down',{},.3)}
   if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
   if(ph===1)CA.rim();
   if(S.post){const f=S.post;S.post=null;f()}

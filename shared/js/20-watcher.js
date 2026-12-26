@@ -315,8 +315,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.strokeStyle=lum;c.lineWidth=w[1]*.5;c.beginPath();c.moveTo(L[0],L[1]);c.quadraticCurveTo(kl[0],kl[1],L[4],L[5]);c.stroke();c.restore();
     return b}
   /* jambe : braie, botte haute à revers, pied posé (up = levée, la pointe tombe) */
-  function jambe(c,h,f,up,loin,rim,an){
-    const F=[f[0]+(an>0?Math.sin(an)*4:0),f[1]-7.5-up-(an>0?Math.sin(an)*11:-Math.sin(an)*6)],K=ik(h,F,RG.cu,RG.ti,-1),k=K[0],e=K[1];
+  function jambe(c,h,f,up,loin,rim,an,ras){
+    const F=[f[0]+(an>0?Math.sin(an)*4:0),f[1]-7.5-up-(an>0?Math.sin(an)*11:-Math.sin(an)*6)],K=ik(h,F,RG.cu,RG.ti,-1),k=K[0],e=K[1];if(ras&&k[1]>f[1]-9)k[1]=f[1]-9;   /* ramassé : le genou ne passe pas sous le sol */
     membre(c,h,[(h[0]+k[0])/2,(h[1]+k[1])/2],k,[7,6.4,5.4],loin?'#0f1230':KP.braie,'rgba(3,3,18,.5)','rgba(96,112,190,.25)',-1);
     const u=[(e[0]-k[0])/RG.ti,(e[1]-k[1])/RG.ti],n=[-u[1],u[0]],at=(d,w)=>[k[0]+u[0]*d+n[0]*w,k[1]+u[1]*d+n[1]*w];
     const cu=loin?'#3d2829':KP.cuir,a=at(2,6.2),b=at(2,-6.2),g=at(12,5.4),d=at(12,-4.6);
@@ -334,6 +334,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.fillStyle=loin?'rgba(143,157,219,.22)':'rgba(160,176,240,.5)';c.fill(Pd('M.6 -6Q5 -6 6.8 -4.4Q8 1 4.6 5Q4 0 .6 -6Z'));tr(c,'M-5.4 4.4Q0 7.4 5 4.6',KP.laiton,1);c.restore()}
     return k}
   /* ---- cape : tissu de 3 chaînes de 7 points (verlet), accroché aux épaules, poussé par le vent, posé au sol ---- */
+  let CSOL=-1.5;   /* le sol sous la cape ; plus bas que ses pieds quand il saute */
   const CN=7,CL=[17.5,17,14.5];
   function capeInit(A,sc){const p=[];for(let j=0;j<3;j++)for(let i=0;i<CN;i++){const x=A[j][0]-i*CL[j]*(.86-.2*j),y=A[j][1]+i*CL[j]*(.45+.3*j);p.push([x,Math.min(-1,y),x,Math.min(-1,y)])}return p}
   function capePas(p,A,t,v,fx,up){const h=1/60,h2=h*h;
@@ -346,7 +347,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
           if(i===1){q[0]-=dx*e;q[1]-=dy*e}else{u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}}
       for(let j=0;j<2;j++)for(let i=1;i<CN;i++){const u=p[j*CN+i],q=p[j*CN+CN+i],dx=q[0]-u[0],dy=q[1]-u[1],d=Math.hypot(dx,dy)||1,M=9+i*4.6,m=M*.62,e=d>M?(d-M)/d:d<m?(d-m)/d:0;
         if(e){u[0]+=dx*e*.5;u[1]+=dy*e*.5;q[0]-=dx*e*.5;q[1]-=dy*e*.5}}
-      for(let k=0;k<p.length;k++)if(p[k][1]>-1.5){p[k][1]=-1.5;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.5}}}
+      for(let k=0;k<p.length;k++)if(p[k][1]>CSOL){p[k][1]=CSOL;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.5}}}
   /* courbe lissée par les points (Catmull-Rom) ; f(i) = point */
   const crb=LB.crb=(c,P,first)=>{if(first)c.moveTo(P[0][0],P[0][1]);else c.lineTo(P[0][0],P[0][1]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],d=P[i+1],e=P[i+2]||d;c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}};
   function cape(c,p,rim,dbl){
@@ -516,12 +517,12 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     /* cape */
     const A=[T([-15,-40]),T([-10,-36]),T([-5,-30])];
     if(!m.cp||(dt!==0&&Math.abs(wx-m.wx)>60)||dt<0||dt>.25){m.cp=capeInit(A);for(let i=0;i<150;i++)capePas(m.cp,A,t-2.5+i/60,1,0,0);m.wx=wx;m.ac=0}
-    else if(dt>0){const sh=wx-m.wx;if(sh)for(const p of m.cp){p[0]-=sh*.8;p[2]-=sh*.8}m.wx=wx;m.ac=Math.min(.05,m.ac+dt);while(m.ac>=1/60-1e-6){capePas(m.cp,A,t,Math.min(2,G.vent),-G.cape*900,G.capeUp*1500);m.ac-=1/60}}
-    for(let j=0;j<3;j++){m.cp[j*CN][0]=A[j][0];m.cp[j*CN][1]=A[j][1]}
+    else if(dt>0){const sh=wx-m.wx;if(sh)for(const p of m.cp){p[0]-=sh*.8;p[2]-=sh*.8}const av=(m.saut||0)-(m.sautA||0);if(av)for(const p of m.cp){p[1]+=av*.2;p[3]+=av*.2}CSOL=-1.5+(m.saut||0);m.wx=wx;m.ac=Math.min(.05,m.ac+dt);while(m.ac>=1/60-1e-6){capePas(m.cp,A,t,Math.min(2,G.vent),-G.cape*900,G.capeUp*1500);if(m.sautS)LB.saut.cape(m.cp,A,m.sautS,CN,CL,CSOL);m.ac-=1/60}}
+    CSOL=-1.5;m.sautA=m.saut;for(let j=0;j<3;j++){m.cp[j*CN][0]=A[j][0];m.cp[j*CN][1]=A[j][1]}
     /* ombres de contact */
     for(const [f,u] of[[fF,G.lv],[fN,G.lr]]){c.fillStyle='rgba(0,0,0,'+.5*Math.max(0,1-(u+(m.air||0))/8)+')';c.beginPath();c.ellipse(f[0]+4,f[1]+.6,13,2.3,0,0,6.283);c.fill()}
     cape(c,m.cp,rim);
-    const kF=jambe(c,hF,fF,G.lv,true,rim,G.av),kN=jambe(c,hN,fN,G.lr,false,rim,G.an);
+    const kF=jambe(c,hF,fF,G.lv,true,rim,G.av,m.sautS),kN=jambe(c,hN,fN,G.lr,false,rim,G.an,m.sautS);
     /* prise : la main de devant glisse sur la hampe si le bras est trop court ; en riposte elle recule vers le talon (cnt) */
     const an=Math.atan2(G.st[1]-G.sb[1],G.st[0]-G.sb[0]),ux=Math.cos(an),uy=Math.sin(an),SN=T(RG.sN),SF=T(RG.sF),long=(q,d)=>[q[0]+ux*d,q[1]+uy*d],
       tient=(S,q,R0)=>{const fx=S[0]-q[0],fy=S[1]-q[1];if(Math.hypot(fx,fy)<=R0)return q;const p=fx*ux+fy*uy,d2=fx*fx+fy*fy-p*p,k=d2<R0*R0?p-Math.sign(p)*Math.sqrt(R0*R0-d2):p;return long(q,k)};
@@ -811,6 +812,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const A=curves(pose,k,t,o,s&&AUTO[pose]?s:null,rm,s?t-s.t0:0);
     if(o.anim&&typeof o.anim==='object')Object.assign(A,o.anim);
     LB.contre.corps(c,x,pose,o,A);if(o.apres)o.apres(A);
+    if(o.saut){g.dy=(g.dy||0)-o.saut.y;if(!rm)LB.saut.corps(A,o.saut)}   /* il saute : 20-saut.js */
     /* géométrie finale : le geste (bras, bx, by) tourne la main et le bâton autour du pivot, le souffle lève le haut du corps ;
        l'épaule reste fixe (bord du mantelet), le bras s'y accroche */
     const sc=g.scale||1,bd=g.body,bs=bd?(bd.s||1):1,bdy=bd?(bd.dy||0):0;
@@ -879,7 +881,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const wd=rm?0:Math.sin(t*2.3)*.9+Math.sin(t*3.9)*.4;
     res('tx',-G.q*34-vX*.05+wd*(.6+.5*G.vent)-1,9,.28);res('jx',-G.q*14-(JN?Math.max(-130,Math.min(130,vX)):vX)*.03+wd*.5*G.vent,11,.35);
     const qv=(G.q-(m.pq==null?G.q:m.pq))/(h1||1);m.pq=G.q;res('hd',-Math.max(-.22,Math.min(.22,qv*.09)),13,.4);res('tw',0,10,.5);
-    m.air=Math.max(0,(y-G.Y)/sc);const b=W.bras.main[pose]||W.bras.main.idle,Q=W.bras.ressort,mL=[res('lx',b[0]+A.mx,Q[0],Q[1]),res('ly',b[1]+A.my,Q[0],Q[1])];
+    m.sautS=o.saut;m.saut=o.saut?o.saut.y/sc:0;m.air=Math.max(0,(y-G.Y)/sc);const b=W.bras.main[pose]||W.bras.main.idle,Q=W.bras.ressort,mL=[res('lx',b[0]+A.mx,Q[0],Q[1]),res('ly',b[1]+A.my,Q[0],Q[1])];
     m.mt=t;
     let Gb=G;const sub=G.bdy!==0||G.bs!==1;
     if(sub){const k=1/G.bs,p=q=>[q[0]*k,(q[1]-G.bdy)*k];Gb=Object.assign({},G,{h:p(G.h),sb:p(G.sb),st:p(G.st)});c.translate(0,G.bdy);c.scale(G.bs,G.bs)}
