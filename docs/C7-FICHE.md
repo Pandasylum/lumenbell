@@ -491,13 +491,13 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 - Il n'est surligné que sur la cloche. Sur la lanterne, il bouge, sans contour.
 - Le trône vide ne peut pas s'éclairer : il est détruit avant les huit coups.
 
-**[DÉCIDÉ]** Les phrases du 26 décembre. Kevin a choisi la 3 pour la cloche (6 h 22 UTC) ; il n'a rien dit contre les deux autres. Le sol est inchangé (validé le 25 déc.). L'anglais reste **[PROPOSÉ]** :
+**[DÉCIDÉ]** Les phrases du 26 décembre. Kevin a choisi la 3 pour la cloche (6 h 22 UTC) ; il n'a rien dit contre les deux autres. Le sol est inchangé (validé le 25 déc.). L'anglais a été repris en anglais courant le 26 déc. (Kevin, 10 h 50 UTC) :
 
 | Choix | Français | Anglais |
 |---|---|---|
-| Porter · le trône | « Prendre la place du Premier. Porter l'ombre, et le silence avec elle. » | "Take the First's place. Bear the shadow, and the silence with it." |
+| Porter · le trône | « Prendre la place du Premier. Porter l'ombre, et le silence avec elle. » | "Take the First's place. Carry the shadow, and the silence that comes with it." |
 | Briser · le sol | « Rompre le sceau. Que toutes les chaînes tombent. » | "Break the seal. Let every chain fall." |
-| Partager · la cloche | « Réveiller le monde. Que plus personne ne veille seul. » | "Wake the world. Let no one keep watch alone." |
+| Partager · la cloche | « Réveiller le monde. Que plus personne ne veille seul. » | "Wake the world. No one should have to keep watch alone." |
 
 Ancienne version, validée le 25 décembre à 21 h 13 (heure de Paris), **périmée** :
 
