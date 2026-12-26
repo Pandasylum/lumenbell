@@ -311,3 +311,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · C7, montée, salle du Dragon : les deux combos validés (« dragon ok ») ; la fin refaite, validée avec les cinq autres (« fusionne ») · docs/decisions/2026-12-26-c7-combos-montee.md
 - 2026-12-26 · Relecture en images des Chapitres IV à VI : 14, 3 et 9 défauts d'image corrigés, sans toucher aux gestes, aux temps ni aux textes (à juger par Kevin) · docs/decisions/2026-12-26-relecture-c4-c6.md
 - 2026-12-27 · C1 à C3, défauts vus en relisant le jeu en images (« sinon fusionne », Kevin) : dessin seul, dix images de référence reprises ; la mort du Cerf garde trois coups, à refaire avec plus d'impact · docs/decisions/2026-12-27-relecture-images-c1-c3.md
+- 2026-12-27 · C3, mort du Cerf : trois tirs différents, le Cerf soulevé à chaque coup (« 3 coups plus d'impact », Kevin) ; à juger · docs/decisions/2026-12-27-c3-cerf-trois-coups.md

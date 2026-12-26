@@ -804,7 +804,7 @@ function lanterne(c,v){if(v<T.l3)return;const f=cl((v-T.l3)/(T.lant-T.l3),0,1),b
   /* la flamme du Veilleur se reflète sur le laiton quand il approche */const w=sm(pg(v,9.7,10.9));if(w>0){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.75*w;c.strokeStyle='#ffd58a';c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(-10,-8);c.lineTo(-8.4,10);c.stroke();c.lineWidth=1;c.beginPath();c.moveTo(-11,-10);c.lineTo(-4,-15);c.stroke();c.restore()}}
 /* le bois brisé qui gisait au sol : la tornade du contre l'emporte et le repose plus près de nous */
 const AX=FC.piste([[.9,478],[1.12,520],[1.38,480],[1.95,404],[2.2,394]]),AY=FC.piste([[.9,494],[1.14,350],[1.36,300],[1.95,490,'c'],[2.07,482],[2.2,490,'c']]),AR=FC.piste([[.9,-1.42],[1.95,-1.1-TAU],[2.2,-1.16-TAU]]);
-function boisTombe(v){if(S.cfx&&S.cfx.nrm)return CF3.boisN(v,ANTW,{x:AX(v),y:AY(v),rot:AR(v)});return v<.9?ANT_REST:{x:AX(v),y:AY(v),rot:AR(v)}}
+function boisTombe(v){if(S.cfx&&S.cfx.nrm)return CF3.boisN(v,ANTW,{x:AX(v),y:AY(v),rot:AR(v)});/* en Difficile il est déjà à terre depuis la rage 2 : le dernier coup le fait glisser, il ne se casse ni ne vole une seconde fois */const g=sm(cl((v-1.72)/.55,0,1));return{x:lerp(ANT_REST.x,AX(9),g),y:lerp(ANT_REST.y,AY(9),g),rot:lerp(ANT_REST.rot,AR(9)+TAU,g)}}
 function morceau(c,v){const a=boisTombe(v),S=BN.SP();c.save();if(v>1.8){c.fillStyle='rgba(8,24,34,.4)';c.beginPath();c.ellipse(a.x-60,a.y+13,120,7,0,0,TAU);c.fill()}c.translate(a.x,a.y);c.rotate(a.rot);c.scale(B*1.22,B*1.22);c.translate(12,14);const e=S.rN2;c.drawImage(e.e,e.x0,e.y0,e.w,e.h);c.restore()}
 /* poussière de sous-bois : volutes en trois tons plats, sans halo */
 let BF=null;   /* refait quand la mémoire de la phase a été libérée (toile rendue à 0) */
