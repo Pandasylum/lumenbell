@@ -45,3 +45,6 @@ Rien n'est recopié : `build.py` importe celui de `src-c7-montee` et pose ses cr
 
 ## Le finish (retour de Kevin, 26 déc. : « juste un vrai beau finish, c'est un peu plat »)
 `fin1.js`, celui du Colosse, sert de modèle : après le choc, le géant n'est plus figé, son vrai corps joue encore (`GS.agonie(u, pose du choc)`, instants dans `TF`). `GS.brise` dit quand il se défait, `GS.chute` ce qu'il devient, `GS.apres` et `GS.avant` les effets autour (matière commune), `GS.sec` les secousses. La page va jusqu'à « Il nous valide ».
+
+Salles II à V : même déroulé par `FINS({...})` (`fins.js`), une mort par géant, jamais deux fois la même chute. II `fin2.js` : la hache l'écrase, il se vide de son eau, l'ancre et la cloche se rompent. III `fin3.js` : il se cabre, se couche, part en feuilles, et le sol refleurit là où il était. IV `fin4.js` : il se déchire en pages, son encre retourne sur les lignes du grand livre. V `fin5.js` : ses deux chaînes cassent l'une après l'autre (`G5.chaines`, instants `TR`), il s'effondre et part en cendre.
+Pièces communes (`chutes.js`) : `CHU.epais` (un morceau avec sa tranche), `CHU.vers` (sa matière qui s'en va vers notre lanterne ou un livre). Pour une autre salle : un `finN.js`, rien d'autre.

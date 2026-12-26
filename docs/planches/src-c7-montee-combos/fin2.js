@@ -1,4 +1,7 @@
 /* L'Ancien : la hache l'écrase, l'eau déborde par la cage et par la cloche, il plie, et tout se vide */
-FINS({T:{cede:1.45,fin:4.7,lueur:1.9},teinte:'70,220,210',chocs:[[1,4],[2.07,7]],
+FINS({T:{cede:1.45,fin:3.9,lueur:3.1},teinte:'70,220,210',chocs:[[1,4],[2.3,8]],
 K:[[.08,{lean:-.3,ps:-.16,te:-.4,bb:58,vi:1,ete:0,ouv:1,lit:1},'out'],[.42,{lean:.3,ps:.24,te:.5,bb:-6,arm:-1.2,clap:-4.9,vrai:.9,fl:1,vi:1},'out'],[.72,{lean:.32,te:.56,bb:4}],[1,{lean:-.1,ps:-.06,te:-.1,bb:74,arm:-2,clap:-4.1,vrai:.8,fl:.4,vi:0},'in'],[1.12,{lean:-.18,bb:84,te:-.3},'out'],[1.45,{lean:-.12,bb:78,te:-.22,vrai:.6}],[9,{}]],
-apres(c,u,fo,q,I,a){}});
+vit:.72,vent:FIN.vent(2.3),fond(c,u,q){FIN.plaie(c,q.gx-30,u-2.3,31)},
+apres(c,u,fo,q,I,a){const X=q.gx;FIN.deborde(c,fo,u-.16,'eau',165,61);
+ /* l'eau sort sous pression, en gerbes lourdes qui retombent et s'étalent */const k=sm(w(u,.2,.4))*(1-sm(w(u,1.3,1.75)));if(k>.02)F6.ton('eau',()=>{const J=[[-250,-250],[-330,-40],[-150,-340],[210,-230]];for(let j=0;j<4;j++){const L=[],F_=[];for(let i=0;i<26;i++){const z=(u*1.5+i/26)%1*1.05;if(z>u-.2)continue;const x=fo[0]+J[j][0]*z*(1+.1*Math.sin(i+j)),y=Math.min(ZG+2,fo[1]+J[j][1]*z+620*z*z);L.push([x,y,(9+22*z)*k*(.7+.5*HZ(i,j+80))]);F_.push([x-3,y-5,(4+11*z)*k])}F6.masse(c,L,'feu',.42);F6.masse(c,F_,'feu',.78)}const G=[];for(let i=0;i<70;i++){const z=(u*1.3+HZ(i,84))%1;if(z>u-.2)continue;const an=-1.9+2.4*(HZ(i,85)-.6),s=230+260*HZ(i,86);G.push([fo[0]+Math.cos(an)*s*z,Math.min(ZG+2,fo[1]+Math.sin(an)*s*z+560*z*z),(1.6+3*HZ(i,87))*k,i+u*4])}F6.grainsM(c,'feu',G,.9,.9)});
+ FIN.pas(c,X-20,u-1,1,3);FIN.pas(c,X-10,u-2.3,1.5,7);F6.ton('eau',()=>CHU.vers(c,u,C1.lan(),{t0:3.05,x:X-20,w:190,h:50,n:190}))}});

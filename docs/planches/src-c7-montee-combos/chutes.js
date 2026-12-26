@@ -4,6 +4,9 @@
 const CHU=(()=>{const D=1.75;
 /* un bout du corps, découpé dans P, déplacé de m [dx, dy, angle, pivot x, pivot y, échelle x, échelle y] */
 const bout=(c,O,P,m,al)=>{if(al<=0)return;c.save();c.globalAlpha*=al==null?1:al;c.translate(m[3]+m[0],m[4]+m[1]);c.rotate(m[2]);c.scale(m[5]==null?1:m[5],m[6]==null?1:m[6]);c.translate(-m[3],-m[4]);c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.clip();OM.pose(c,O);c.restore()};
+/* un bout épais : sa tranche derrière lui, de sa matière, la couleur du dedans tout au fond. N1, N2 : le corps en aplat (teint), k : l'épaisseur, de 0 à 1 */
+const teint=(n,O,col)=>OM.calque(n,O.B,O.d*.6,g=>{OM.pose(g,O);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(O.B[0],O.B[1],O.B[2]-O.B[0],O.B[3]-O.B[1])});
+const epais=(c,O,P,m,al,N1,N2,k)=>{if(k>.02)for(let z=9;z>0;z--)bout(c,z>6?N1:N2,P,[m[0]+z*.75*k,m[1]+z*k,...m.slice(2)],al);bout(c,O,P,m,al)};
 /* la lumière du coup dans une fente, qui s'éteint. dans : seulement sur ce qui est déjà peint */
 const fente=(c,L,k,dans)=>{if(k<=0)return;c.save();c.globalCompositeOperation=dans?'source-atop':'screen';c.lineJoin='round';for(const [l,a,q] of [[16,.16,'#ffb84a'],[7,.36,'#ffcf7a'],[2.4,.95,'#fffdf0']]){c.globalAlpha=a*k;c.strokeStyle=q;c.lineWidth=l;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}c.restore()};
 /* des points pris dans sa vraie silhouette, tirés une fois par chute */
@@ -13,4 +16,7 @@ const ronge=(c,O,u,part,col,z)=>{const N=Math.round(26*(z||1)),M=Math.round(22*(
  g.globalCompositeOperation='source-atop';for(const q of F){g.globalAlpha=.85*q[4]*q[4];g.fillStyle=col;g.beginPath();q.slice(0,4).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()}g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.strokeStyle='#000';g.lineWidth=.9;for(const q of P){g.beginPath();q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();g.stroke()}});if(reste)OM.pose(c,R);return!reste};
 /* une ligne brisée de haut en bas, la coupure */
 const coupure=(x0,y0,x1,y1,n,am,sd)=>Array.from({length:n+1},(_,i)=>[lp(x0,x1,i/n)+(i%2?1:-1)*am*(.4+.6*HZ(i,sd)),lp(y0,y1,i/n)]);
-return{D,bout,fente,points,ronge,coupure}})();
+/* ce qui reste de lui s'en va vers un point (notre lanterne, un livre…) : une traînée de sa matière, au ton du moment. o : {t0, n, x, w, h le tas, haut : jusqu'où elle monte, d : durée du départ, ex et ey : elle s'étale en lignes sur une page} */
+const vers=(c,u,L,o)=>{const P=[],V=[],n=o.n||170,d=o.d||1;for(let i=0;i<n;i++){const q=(u-o.t0-d*HZ(i,71))/(1.05+.35*HZ(i,72));if(q<=0||q>=1)continue;const e=sm(q),m=1-e,a=HZ(i,73)*2-1,lx=L[0]+(HZ(i,78)*2-1)*(o.ex||0),ly=L[1]+(o.ey?(Math.floor(HZ(i,79)*8)/3.5-1)*o.ey:0),x0=o.x+a*o.w,y0=ZG-10-o.h*HZ(i,74)*(1-Math.abs(a)),hx=lp(x0,lx,.5),hy=(o.haut||150)+90*HZ(i,75),x=m*m*x0+2*m*e*hx+e*e*lx+9*Math.sin(q*9+i)*m,y=m*m*y0+2*m*e*hy+e*e*ly;P.push([x,y,(3+4.6*HZ(i,76))*(1-.55*e)*Math.min(1,q*8),i+u*5]);if(i%3===0)V.push([x,y,(9+9*HZ(i,77))*(1-.5*e)*Math.min(1,q*6)*Math.min(1,(1-q)*6)])}
+ if(V.length)F6.masse(c,V,'feu',.72,.5);if(P.length)F6.grainsM(c,'feu',P,o.v||.66,.95);const k=sm(w(u,o.t0+.9,o.t0+1.5))*(1-sm(w(u,o.t0+d+1.1,o.t0+d+1.7)));if(k>.02&&!o.ex){c.save();c.globalCompositeOperation='screen';F6.halo(c,L[0],L[1],120,'255,206,120',.55*k);c.restore()}};
+return{D,vers,bout,teint,epais,fente,points,ronge,coupure}})();
