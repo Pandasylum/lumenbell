@@ -2,13 +2,13 @@
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
 const SCENES_F=(()=>{const S6={coudeB,RS,morceau,restes6,PORTE_L,GARDIENS_F,LUMIERES_F,R1:P2.R1,BRAS_F,bloc,CHAINES_F,VI:P3.restes.verre,JO:P3.restes.jour,BRECHE_J,decorCasse_,entaille,LAMPE_B,USURE_ROI,USURE_M,gerbe3,carcasse:VD.carcasse,vieDe,piste,NR,MR,surLuiF,feuSol,FACE6};
 K6.R.poudre=['#0d0916','#241b36','#443859','#6f6085','#a08fb4','#d2c3dd','#f6edf8'];
-const M6=(()=>{const {T,TAU,cl,rn}=K6,
+const M6=(()=>{const {T,cl}=K6,
  PI=Math.PI,
  H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},
  ez=u=>{u=cl(u);return u*u*(3-2*u)},
  S01=(t,a,d)=>cl((t-a)/d);
 const jour=()=>.52;
-const {nuage}=LB.voiles((v,a)=>T('poudre',v,a),K6.cale);
+const nuage=LB.voiles((v,a)=>T('poudre',v,a),K6.cale).nuage;
 function grains(c,P,v,a){c.fillStyle=T('poudre',v,a==null?.9:a);c.beginPath();for(const [x,y,z,q] of P){const s=Math.sin(q)*z,k=Math.cos(q)*z;c.moveTo(x-k,y-s);c.lineTo(x-s*.5,y+k*.5);c.lineTo(x+k*.9,y+s*.9);c.lineTo(x+s*.5,y-k*.5)}c.fill()}
 function bouffee(c,x,y,d,l,h,seed,o){o=o||{};const D=o.dur||1.1,u=d/D;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.6),R=l*.24+h*.15,n=Math.round((o.n?o.n+6:22)*Math.max(1,Math.min(2.6,R/17))),B=[],G=[],v=(o.v==null?jour(x):o.v),vx=o.vx||0;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+3),w=H2(i,seed+5),s=(a+w-1),q=cl(u*1.25-b*.16);if(q<=0)continue;const m=1-s*s,r=Math.min(R,15+R*.18)*(.3+.95*b*b)*Math.sin(PI*Math.min(1,.2+q*.8))*(.55+.45*m);if(r<1)continue;
     B.push([x+s*l*(.3+.7*e)+vx*e*(.4+b*.9),y-h*m*(.1+.95*w*b+.25*b)*Math.sin(PI*Math.min(1,.12+q*.72))*(.4+.6*e)-r*.35,r])}
@@ -24,7 +24,7 @@ const noirceur=(c,n,H,col)=>{if(n<.01)return;const M=LB.plein.m(c),z=Math.hypot(
   c.save();LB.plein.raw(c);c.globalAlpha=n;c.drawImage(A,0,0);c.restore()};
 const ondeCendre=(c,x,y,d,k,seed,dv)=>{if(d<0||d>1.8)return;const bas=[0,7,2,9,4,8];for(let i=0;i<6;i++)for(const s of [-1,1]){const j=(i+(s>0?3:0))%6;if(dv)CD.bouffee(c,x+s*(70+i*104),y+13+bas[j],d-i*.075,86,17*k*(1-i*.09),seed+40+i*2+(s>0?1:0),{dur:.95,n:9,vx:s*120});else CD.bouffee(c,x+s*(46+i*92),y-20+bas[j],d-i*.065,100,64*k*(1-i*.1),seed+i*2+(s>0?1:0),{dur:1.1,n:17,vx:s*110})}
   if(!dv)for(let i=0;i<2;i++)LB.fx.onde(c,x,y,60+760*(1-Math.pow(1-cl((d-i*.09)/.7),2)),10+50*cl((d-i*.09)/.7),cl((d-i*.09)/.7),12-4*i,['#6a4aa0','#eadcff'],i*2)};
-const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{const r=g+.07*Math.sin(t*.7+i*2.1),w=.09+.05*(i%3),L=l*(.72+.28*Math.sin(t*1.3+i*1.7)),g0=c.createRadialGradient(x,y,L*.05,x,y,L);g0.addColorStop(0,'rgba(232,212,255,'+a*.3+')');g0.addColorStop(.3,'rgba(196,158,255,'+a*.15+')');g0.addColorStop(.7,'rgba(166,116,252,'+a*.04+')');g0.addColorStop(1,'rgba(150,96,250,0)');c.fillStyle=g0;for(const k of [1,.78,.57,.37,.18]){c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(r-w*k)*L,y+Math.sin(r-w*k)*L);c.lineTo(x+Math.cos(r+w*k)*L,y+Math.sin(r+w*k)*L);c.fill()}});
+const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{for(let k=0;k<4;k++){const s=H2(i,k+31),r=g+(k?(s-.5)*.62:0)+(.05+.04*s)*Math.sin(t*(.35+.4*s)+i*2.1+k),w=k?.05+.09*H2(i,k+37):.21,L=l*(k?.5+.7*H2(i,k+41):1)*(.82+.18*Math.sin(t*(.8+s)+i*1.7+k*2));K6.faisceau(c,x,y,r,L,L*w*.12,L*w,a*(k?.62*(.5+.5*Math.sin(t*(.9+s)+k*2.4+i))+.14:.5),k%2?'232,212,255':'184,142,255')}});
 return{LC,H2,ez,S01,nuage,grains,bouffee,contreJour,devantObjectif,noirceur,onde:ondeCendre,rayons}})();
 const P6=(()=>{const {T,TAU,cl,lp,rn,poly,ligne,brise,lueur,tent,eclat}=K6,
  {H2,ez,S01,grains,contreJour,onde}=M6,
@@ -64,7 +64,7 @@ function breche(c,t,o){o=o||{};if(V.M)V.f=[BX,BY];D6.breche(c,t,{...o,/* clos : 
 const flou=(w,h,ox,oy,b,f)=>LB.cacheLayer(w,h,c=>{const k=c.getTransform().a;c.filter='blur('+b*k+'px)';c.translate(ox,oy);f(c)},{jet:true,k:1});
 const devant=(c,D,L,x,y,s,mir,a)=>plan(c,D,c=>{c.translate(x,y);if(a)c.rotate(a);c.scale(mir?-s:s,s);const b=Q[L];c.drawImage(b,-b._o[0],-b._o[1],b._w,b._h)});
 const mk=(n,w,h,ox,oy,b,f)=>{const L=flou(w,h,ox,oy,b,f);L._o=[ox,oy];L._w=w;L._h=h;Q[n]=L};
-const bokeh=(c,...a)=>ecran(c,c=>D6.bokeh(c,...a));
+const bokeh=(c,t,n,a,rgb,seed)=>ecran(c,c=>{for(let i=0;i<n;i++){const z=H2(i,seed),x=((H2(i,seed+1)*1500+t*(14+40*z))%1500)-270,y=((H2(i,seed+2)*760-t*(10+26*z))%760+760)%760-110,r=5+17*z*z;c.fillStyle='rgba('+rgb+','+a*(.1+.13*H2(i,seed+3))*(.7+.3*Math.sin(t*1.7+i))+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}});
 const ombre=(c,om,re,f)=>contreJour(c,om,re==null?om:re,f);
 const recul=(t,L)=>{let x=0;for(const [a,k,d] of L){const u=S01(t,a,d||.45);x-=k*(1-Math.pow(1-u,3))}return x};
 const souffle=(c,x,d,k,seed,dv)=>onde(c,x,GY+5,d,k,seed,dv);
