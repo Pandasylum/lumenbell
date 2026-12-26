@@ -8,7 +8,7 @@ Tour fermée au public (ni dans `HUB_CH` ni dans `HUB_ESSAI`) tant que le chapit
 - [x] Phase II (le Roi Spectral), en deux parties, ses trois scènes, voix, musiques
 - [x] Phase III : en selle, à terre, le Monstre (`19-plans-p3`, `41-p3-tables`, test `ch6-p3.js`)
 - [x] Intro, choix, deux fins (`80-cine`), menu (`61-menu-scene`) : docs/decisions/2026-12-25-c6-films-menu-code.md
-- [ ] Textes « À ÉCRIRE » (`70-texts`)
+- [x] Textes (`70-texts`) : plus aucun « À ÉCRIRE »
 
 ## Où est quoi (`src/js/`)
 - `10` à `18` : dessins des planches (boss, lieux, contres, cassures), déjà là pour les trois phases. `19-plans-pN.js` : les sorts d'une phase ; un plan est une image en fonction du temps. `19-z` ferme le bloc (objet `C6`).
