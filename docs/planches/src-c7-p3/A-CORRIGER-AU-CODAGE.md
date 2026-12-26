@@ -12,3 +12,9 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 8. Éclats noirs des impacts jaunes : pièce commune, à revoir pour tous les chapitres, pas ici.
 9. `ctx.filter` assombrit la vague commune dans `corps.js` : trop cher sur téléphone, demander un ton encre à la vague commune.
 10. Encre des géants : contour relu à chaque image (`getImageData`) ; à calculer une fois par pose dans le jeu.
+
+## Les esprits du final (esprits7.js)
+- Désenchaîné : son corps se lit plus comme un tas de pierres que comme de la cendre qui s'effrite. Lames plus petites et plus fines, poudre, braises dans les jours (`plaques`, `CENDRE`).
+- Alléger le dessin : 50 à 150 ms par image sans carte graphique, jamais mesuré sur un vrai PC ni sur le téléphone. `rang` garde déjà une image de chaque esprit au rayon ultime.
+- Accroupi, l'arrière de la cape fait une marche plate.
+- Dragon : sa paume se perd devant son aile quand il pousse.
