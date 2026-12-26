@@ -593,3 +593,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre I : les ailes du Colosse se posent sur le sol au lieu de s'y enfoncer.
 - 26 déc. 2026 · Chapitres V et VI (tours encore fermées) : la tour gelée de la première image a sa vraie pierre et son village ; à la fin du VI, la tour au loin et les cyprès ont du volume.
 - 26 déc. 2026 · Chapitre IV : la tour de la dernière image est la vraie tour du chapitre suivant. Chapitres V et VI (tours encore fermées) : la neige glisse vraiment des toits, la cendre vole en voiles, et la fin du VI s'ouvre sur une vraie mer de nuages.
+- 26 déc. 2026 · Chapitre III : à la fin, on voit de plus près le vieil homme qui chante et répond à la cloche.
