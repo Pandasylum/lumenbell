@@ -10,7 +10,7 @@ const CH={
   ch2:{va:n=>`enterPhase(ORDER[${n}-1],{first:true})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[['Sans-Fond blessée',3,'S.bossHp=1;damageBoss(1)','S.woundTs=[0,0]','S.phase===3&&S.form===2']]},
   ch3:{va:n=>`enterPhase(${n},{first:true})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[]},
   ch4:{va:n=>`entre(${n})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[['Grand Blanc blessé',3,"passage3('naissance')","S.g3.bl=['mus','nag','dos']",'S.g3.part===2'],['Grand Blanc sous la lune',3,"passage3('lune')","S.g3.bl=['mus','nag','dos','fin','queue']",'S.g3.part===3']]},
-  ch5:{va:n=>`entre(${n})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[['salle marquée par les deux rages',1,"S.blesse=2;S.etat5={rage1:true,rage2:true}",'S.rageN=2','S.etat5.rage2']]},
+  ch5:{va:n=>`entre(${n})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[['salle marquée par les deux rages',1,"S.blesse=2;S.etat5={rage1:true,rage2:true}",'S.rageN=2','S.etat5.rage2'],['escalier et verrière cassés',2,"S.blesse=2;S.casse2=2;S.etat5={rage1:true,rage2:true}",'S.rageN=2','S.etat5.rage2']]},
   ch6:{va:n=>`entre(${n})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[]}};
 const espion=()=>{window.__vides={};const P=CanvasRenderingContext2D.prototype,d=P.drawImage;
   P.drawImage=function(i,...a){if(i&&i.getContext&&!(i.width&&i.height)){const k=new Error().stack.split('\n').slice(2,6).map(s=>(s.match(/at (\S+)/)||[])[1]).join(' < ');window.__vides[k]=(window.__vides[k]||0)+1}return d.call(this,i,...a)}};

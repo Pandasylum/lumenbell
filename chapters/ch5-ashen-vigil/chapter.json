@@ -77,17 +77,28 @@
       "fichier": "musique-c5-s-p1out",
       "groupe": "phase1"
     },
+    "musique-s-p2in": {
+      "fichier": "musique-c5-s-p2in",
+      "groupe": "phase2"
+    },
+    "musique-s-p2out": {
+      "fichier": "musique-c5-s-p2out",
+      "groupe": "phase2"
+    },
     "neige-roule-c4": "commun",
     "orbe": "commun",
-    "pas-colosse": "phase1",
+    "pas-colosse": "commun",
     "planches": "phase1",
+    "pluie-verre": "phase2",
     "poing-sol": "commun",
-    "pont-brise": "phase1",
+    "pont-brise": "commun",
     "riposte": "commun",
     "roche-arrache": "commun",
     "sourd-profond": "phase1",
     "surcharge": "commun",
-    "tour-lumiere": "phase1",
+    "tonnerre": "phase2",
+    "tour-lumiere": "commun",
+    "trainee-eau": "phase2",
     "veilleur-blocage": "commun",
     "veilleur-chute": "phase1",
     "veilleur-esquive": "commun",

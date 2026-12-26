@@ -24,11 +24,11 @@ const BASE={tn:'normal',th:'hard'},DIFFS={
 for(const k in DIFFS){DIFFS[k]=LB.diff.apply(BASE[k]||k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(BASE[k]||k,'ch6')}
 let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur image d'un coup */
 /* état d'une partie, remis à neuf à chaque phase */
-function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),pv=ph===3?d.bd.hp3:d.bd.hp;
-  return Object.assign({key,dk,d,ph,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
+function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),bd=TABLES[ph]?bdDe(dk,ph,0):d.bd,pv=ph===3?bd.hp3:bd.hp;
+  return Object.assign({key,dk,d,ph,bd,part:0,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
     pl:LB.hero.create(),held:false,pressT:-9,dome:LB.tenir.neuf({fatigue:()=>LB.HERO_T.release.fatigue[dk],bris:()=>son('casse')}),serie:null,cri:null,contre:null,suite:0,shake:0,hurtT:-9,coup:null,
     dt:0,t0:gt,runT:0,hits:0,perfects:0,f:TABLES[ph]?neufC(TABLES[ph]):null},LB.rageState.fresh())}
-const seuils=()=>LB.rageHp(S.d.bd,S.ph);
+const seuils=()=>LB.rageHp(S.bd,S.ph);
 /* une phase dont la table est ici se joue avec 20-combat.js */
 const TABLES={};
 let S;

@@ -2,7 +2,7 @@
 
 Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Décision : `docs/decisions/2026-12-25-c5-p1-code.md`. Textes validés : `docs/decisions/2026-12-22-lore-c5.md`.
 
-État : base et phase I codées. Menu, intro et fin codés. Phases II et III (`50-gris`) : un lot chacun. Tour fermée au hub (`HUB_ESSAI`).
+État : base, phases I et II codées. Menu, intro et fin codés. Phase III (`50-gris`) : un lot. Tour fermée au hub (`HUB_ESSAI`).
 
 Une seule portée pour tout le chapitre : les noms des planches (`docs/planches/src-c5-*`) sont gardés. Le dessin vient des planches, jamais redessiné.
 
