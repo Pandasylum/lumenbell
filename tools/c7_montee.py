@@ -126,8 +126,8 @@ js=un(js,"chaine,serree,file,","chaine,poing,file,")
 js=un(js,"if(o.pres)for(","if(o.pres&&!o.vole)for(",2)  # une chaîne lancée : pas d'ombre portée en plein air
 js=un(js,"],b],Math.max(4,Math.round(Math.hypot(d,mou*1.3)/(13*k))),k)}","],b],Math.max(12,Math.round(d/9))),8.6*k,.62,{pres:1,vole:1})}",1)
 # les géants gardent leur dessin, pas leur chapitre : ce que la planche n'avait pas (sons, menus, HUD, succès, boucle), ils ne le touchent pas dans le jeu non plus
-js=un(js,"k in LB0?LB0[k]:NUL})};","k in LB0&&!SERVICES.has(k)?LB0[k]:NUL})};")
-js="const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene toHub fromHub hubEnd hubAgain'.split(' '));"+js
+js=un(js,"k in LB0?LB0[k]:NUL})};","k in LB0&&!SERVICES.has(k)&&!/^(to|from)Hub$/.test(k)?LB0[k]:NUL})};")
+js="const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene hubEnd hubAgain'.split(' '));"+js
 # les six lanternes : sous les boutons de phase du jeu, que la planche n'avait pas
 js=un(js,"const x=480+(i-2.5)*31,y=19,","const x=480+(i-2.5)*31,y=72,")
 # les calques des géants : chacun suivait les écrans de son chapitre (p2, p3) et pouvait être rendu en plein combat ; ici, tous servent à la phase I, et changer de salle rend ceux de la précédente
@@ -139,6 +139,8 @@ js=un(js,"LI.forEach((p,i)=>{VC[i]={fond:fnd","const cuit=(p,i)=>({fond:fnd")
 js=un(js,"c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})}})}","c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
 js="const PV7={};"+js
 js=un(js,"for(const n in RENDS)RENDS[n]();","for(const n in RENDS)RENDS[n]();for(const i in PV7){for(const q of Object.values(PV7[i]))LB.mem.zero(q);delete PV7[i]}")
+# le jaune de sa lanterne n'est écrit qu'une fois, dans la table du Veilleur
+js=un(js,"lanternCol:'#ffe066'","lanternCol:LB.WATCHER_T.lantern.idle",6)
 # ---------- 9. BOSS : un objet par chapitre, pour n'en garder que ce qui sert ----------
 i=js.index("const LB0=LB,BOSS={");js=js[:i]+"const LB0=LB;\n"+js[i+len("const LB0=LB,BOSS={"):]
 for n in range(1,7):
