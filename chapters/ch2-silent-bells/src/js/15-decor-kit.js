@@ -88,15 +88,23 @@ DK.rompu=(c,F,E,o)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=DK,{pal,lis,seed}=o,r=
   c.restore();line(c,E,'rgba('+lis+',.7)',1.5)};
 /* cloche pendue de la cale : même rouille que l'Ancien, en pans qui tournent autour de l'axe ; s = côté de la lumière */
 DK.pendue=(c,s,seed)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=DK,r=rn(seed),RO=['#17171a','#5e3c2d','#a57652'],w=y=>y<6?6+y*1.5:15+9*Math.pow((y-6)/38,2.2)+(y-6)*.09,Yh=44,N=9,ed=u=>Yh+Math.sqrt(Math.max(0,1-u*u))*4.5;
+  /* l'anse : une seule barre ronde, fermée ; elle sort d'une platine rivée sur le cerveau de la cloche. dv 0 : le pied du fond et l'arc, derrière la platine ; dv 1 : la platine, puis le pied de devant, soudé */
+  const barre=(pt,w)=>{for(const [g,k,d] of[[1.04,.2,0],[.82,.42,.08],[.52,.66,.17],[.22,1,.29]]){c.strokeStyle=ton(RO,k);c.lineWidth=w*g;c.beginPath();pt.forEach(([x,y],i)=>i?c.lineTo(x+s*w*d*.7,y-w*d):c.moveTo(x+s*w*d*.7,y-w*d));c.stroke()}},
+    anse=dv=>{const X=5.4,L=(x0,y0)=>Array.from({length:19},(_,i)=>{const a=Math.PI*(1+i/18);return[Math.cos(a)*X,-6+Math.sin(a)*6.2]});c.save();c.lineJoin='round';c.lineCap='butt';const arc=L(),fo=-s*X,av=s*X;
+      if(!dv){barre([[fo,1],[fo,-2.5],...(s>0?arc:arc.slice().reverse()),[av,-2.500]],3.3);c.restore();return}
+      const pl=(y,rx,ry,k)=>{c.fillStyle=ton(RO,k);c.beginPath();c.ellipse(0,y,rx,ry,0,0,TAU);c.fill()};pl(2.6,9.8,3.5,.02);pl(1.500,9.4,3.2,.26);pl(.2,9.2,3,.5);pl(-.1,7.8,2.2,.62);
+      /* le pied du fond ressort de la platine, celui de devant s'y pose, chacun dans son cordon de soudure */
+      for(const [x,y] of[[fo,-1.2],[av,.7]]){c.fillStyle=ton(RO,.06);c.beginPath();c.ellipse(x,y+.5,3,1.5,0,0,TAU);c.fill();barre([[x,-6.4],[x,y]],3.3);c.fillStyle=ton(RO,.42);c.beginPath();c.ellipse(x,y+.3,2.6,1.1,0,0,Math.PI);c.fill();c.fillStyle=ton(RO,.85);c.beginPath();c.ellipse(x+s*.8,y+.5,1,.4,0,0,TAU);c.fill()}
+      for(const x of[-1.3,1.7]){c.fillStyle=ton(RO,.05);c.beginPath();c.arc(x,1.1,1.05,0,TAU);c.fill();c.fillStyle=ton(RO,.8);c.beginPath();c.arc(x+s*.2,.8,.7,0,TAU);c.fill()}c.restore()};
+  anse(0);
   const cote=u=>{const L=[];for(let i=0;i<=10;i++){const y=Yh*i/10;L.push([u*w(y),y+Math.sqrt(Math.max(0,1-u*u))*4.5*i/10])}return L};
-  c.strokeStyle='#0d0b0d';c.lineWidth=5.4;c.beginPath();c.arc(0,-3,5.4,Math.PI,0);c.stroke();c.strokeStyle='#7a5844';c.lineWidth=2.6;c.stroke();
   c.fillStyle='#08080a';c.beginPath();c.ellipse(0,Yh,w(Yh),4.8,0,0,TAU);c.fill();c.fillStyle='#120d0d';c.beginPath();c.arc(0,Yh+7,4.6,0,TAU);c.fill();c.fillStyle='#6b4534';c.beginPath();c.arc(s*1.2,Yh+5.8,2.2,0,TAU);c.fill();
   const T=[...cote(-1)];for(let i=1;i<=16;i++){const u=-1+i/8;T.push([u*w(Yh),ed(u)-(i%5===2?3.4:i%4===1?1.6:0)])}T.push(...cote(1).reverse());const p=pp(T);
   c.fillStyle=RO[0];c.fill(p);c.save();c.clip(p);
   for(let i=0;i<N;i++){const u0=-1+2*i/N,u1=u0+2/N+.02,a=(u0+u1)/2*s,k=cl(.4+.5*Math.sin((a+.12)*1.5)-(a>.82?.22:0)+(r()-.5)*.09);poly(c,[...cote(u0),...cote(u1).reverse()],ton(RO,k))}
   B(c,null,[-28,0,56,50],22,'rgba(206,112,58,.24)',seed+1,1.55,13,2.6);B(c,null,[-28,0,56,50],20,'rgba(8,8,12,.3)',seed+2,1.55,15,2.2);B(c,null,[-26,4,52,40],6,'rgba(104,160,142,.5)',seed+3,1.57,12,1.7);
   for(const y of[13,36]){for(const [d,col,l]of[[0,'rgba(6,6,8,.75)',3.4],[-1.2,'rgba(196,142,100,.55)',1.1]]){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.ellipse(0,y+d,w(y),4.5*y/Yh,0,0,Math.PI);c.stroke()}}
-  c.restore();c.strokeStyle='rgba(8,8,10,.85)';c.lineWidth=1.3;c.stroke(p);line(c,cote(s).map(([x,y])=>[x-s*.6,y]),'rgba('+(s>0?'255,206,146':'176,232,214')+',.75)',1.5)};
+  c.restore();c.strokeStyle='rgba(8,8,10,.85)';c.lineWidth=1.3;c.stroke(p);line(c,cote(s).map(([x,y])=>[x-s*.6,y]),'rgba('+(s>0?'255,206,146':'176,232,214')+',.75)',1.5);anse(1)};
 DK.pierre=(c,F,l,h,k,q,g,pal,lis)=>LB.pierre(c,F,l,h,k,q,g,{pal,lis,nuit:'3,10,16'});   /* la pierre commune, dans la nuit du chapitre */
 /* ---------- le Phare de pierre (dessin A17 : même silhouette, sommet vide, joug sans cloche), redessiné en volume ----------
    Repère : pied en (0,0), fût ±70 à ±46, galerie à -250, beffroi, toit, flèche à -412. o = {pal:[ombre, moyen, clair], rim, jo joint, s côté de la lumière (1 droite), toit, bois, brume:[rgb,a bas,a haut], epave} */

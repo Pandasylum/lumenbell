@@ -10,6 +10,25 @@ DK.fut=(K,c,L,w0,w1,v,sd,s,o)=>{const P_=(u,t)=>{const a=L(u),b=L(Math.min(1,u+.
   K.planche(c,P_,l*1.4,Math.max(8,(w0+w1)*2.2),v,sd,Object.assign({net:1,bom:1.5,noeud:0,cl:(u,t)=>.3-.58*t},o))};
 /* le bout rompu d'une pièce de bois : des esquilles de longueurs inégales ; a : angle, 0 vers le haut */
 DK.esquilles=(c,pal,x,y,a,w,sd,s,l)=>{const r=rn(sd*13+7),n=5,h0=l||w*2.4;c.save();c.translate(x,y);c.rotate(a);for(let i=0;i<n;i++){const u=-w+2*w*i/(n-.2),h=h0*(.25+.75*r()*r()),e=w*.52,k=.24+.5*(s>0?i/4:1-i/4);poly(c,[[u,h0*.18],[u+e,h0*.18],[u+e*(.25+.5*r()),-h]],ton(pal,k));line(c,[[u+e*.8,h0*.1],[u+e*.55,-h*.7]],'rgba(3,9,14,.55)',Math.max(.5,w*.07))}c.restore()};
+/* une étoffe tombée : la cape d'un Veilleur, lourde d'eau, en tas sur le sol. (x, y) milieu du pied, L longueur, H hauteur ; pal son bleu, or son galon, sol le sable qui la prend, s côté du jour.
+   Le tas est une surface : deux bosses, des plis qui en tombent et s'écrasent au sol ; chaque facette prend le jour selon sa pente. Se cuit dans un calque. */
+DK.etoffe=(c,x,y,L,H,seed,o)=>{const {pal,or,sol,lis,s}=o,r=rn(seed),NU_=96,NV=30,D=H*.62,g=(u,m,e)=>Math.exp(-Math.pow((u-m)/e,2)),pli=(u,k,f)=>{const a=Math.sin(u*k+f);return 1.12-Math.sqrt(a*a+.05)*1.1},
+  /* hauteur du tissu au point (u le long, v du fond vers nous) */
+  ht=(u,v)=>{const dos=.62*g(u,.36,.17)+.36*g(u,.6,.11)+.2*g(u,.82,.13)+.1*g(u,.12,.1),pr=Math.pow(Math.sin(Math.PI*Math.pow(cl(v),.62)*.97+.03),.8),w=(u-.4)/(.42+.8*v),ev=cl(v*1.7);
+    return H*(dos*pr*1.18+cl(pr*1.6)*(.36*ev*(pli(w,8.5,.9+seed)-.4)*(.4+dos)+.08*(pli(w*1.2+v*.35,17,2.1)-.4)*ev+.12*(pli(v*1.4+u*2.2,5.2,seed*.7)-.4)+.05))},
+  bord=u=>D*(.5+.2*Math.sin(u*9+seed)+.16*Math.sin(u*21+1)+.1*pli(u,26,1))*Math.pow(Math.sin(Math.PI*cl(.04+.92*u)),.34),fond=u=>-D*.34*Math.sin(Math.PI*cl(u)),
+  P_=(u,v)=>[x-L/2+L*u+(v-.5)*3*Math.sin(u*6),y+lp(fond(u),bord(u),v)-Math.max(0,ht(u,v))];
+  /* l'ombre qu'il pose, l'eau qui en sort */c.save();for(const [k,a] of[[1.1,.14],[1,.2],[.93,.26]]){c.fillStyle='rgba(16,10,28,'+a+')';c.beginPath();c.ellipse(x-s*L*.05,y+D*.34,L*.54*k,D*.62*k,0,0,TAU);c.fill()}
+  for(let j=0;j<NV;j++)for(let i=0;i<NU_;i++){const u=i/NU_,v=j/NV,du=1/NU_,dv=1/NV,h=ht(u,v),a=(ht(u+du,v)-h)/(L*du),b=(ht(u,v+dv)-h)/(D*dv),n=1/Math.hypot(a,b*.8,1),k=(-a*s*-.86*-1+.16*b*-1+.46)*n,cr=cl((2*h-ht(u-du*2,v)-ht(u+du*2,v))/(H*.09));
+    let q=cl(.02+.92*cl(k*.95+.02)-.16*cl(v-.7)*2+.2*cr-.22*cl(-cr));const A=P_(u,v),B_=P_(u+du*1.25,v),C=P_(u+du*1.25,v+dv*1.35),E=P_(u,v+dv*1.35);c.fillStyle=ton(pal,q);c.beginPath();c.moveTo(...A);c.lineTo(...B_);c.lineTo(...C);c.lineTo(...E);c.closePath();c.fill()}
+  /* le trempé : des reflets courts sur les crêtes, le tissage par endroits */
+  for(let i=0;i<150;i++){const u=.06+.88*r(),v=.12+.8*r(),e=.006,cr=2*ht(u,v)-ht(u-e*2,v)-ht(u+e*2,v),A=P_(u,v),B_=P_(u,Math.min(1,v+.05+.1*r()));if(cr>H*.02)line(c,[A,B_],'rgba('+lis+','+(.2+.5*r())+')',.4+.5*r());else if(cr<-H*.012)line(c,[A,B_],'rgba(5,6,24,'+(.25+.3*r())+')',.5+.6*r())}
+  /* l'ourlet : galon de laiton, terni, arraché par places, et ses fils */
+  {const G=[];for(let i=0;i<=80;i++)G.push(i/80);const q=u=>Math.sin(u*37+seed)+.6*Math.sin(u*13)>-.72;for(let i=1;i<=80;i++){const u=G[i],w=G[i-1];if(u<.05||u>.95)continue;const A=P_(w,.955),B_=P_(u,.955),k=cl(.5+.5*Math.sin(u*31+seed)+(ht(u,.8)-ht(w,.8))*-s*-.4);if(q(u)){line(c,[[A[0],A[1]+.5],[B_[0],B_[1]+.5]],'rgba(20,12,24,.6)',2.4);line(c,[A,B_],ton(or,.25+.55*k),1.7);if(k>.55)line(c,[[A[0],A[1]-.45],[B_[0],B_[1]-.45]],ton(or,.95),.5)}
+      if(r()<(q(u)?.12:.75)){const l=1.4+2.6*r(),d=(r()-.5)*2.4;line(c,[[B_[0],B_[1]],[B_[0]+d*.4,B_[1]+l*.5],[B_[0]+d,B_[1]+l]],r()<.4?ton(or,.6):ton(pal,.3+.4*r()),.45)}}}
+  /* le sable : il monte sur le bord, se pose dans les creux */
+  for(let i=0;i<26;i++){const u=r()<.6?.7+.28*r():.03+.2*r(),A=P_(u,.9+.1*r()),w=3+6*r();c.fillStyle=ton(sol,.44+.2*r());c.globalAlpha=.55+.4*r();c.beginPath();c.moveTo(A[0]-w,A[1]+2.4);c.quadraticCurveTo(A[0]-w*.2,A[1]-1.6*r(),A[0]+w*.3,A[1]+.2);c.quadraticCurveTo(A[0]+w*.7,A[1]+1,A[0]+w,A[1]+2.6);c.closePath();c.fill()}c.globalAlpha=1;
+  for(let i=0;i<110;i++){const A=P_(r()<.5?.66+.28*r():.06+.3*r(),.74+.26*Math.sqrt(r()));c.fillStyle=ton(sol,.4+.3*r());c.globalAlpha=.3+.4*r();c.fillRect(A[0],A[1],.4+.4*r(),.35+.25*r())}c.restore()};
 /* une voile morte, pendue à sa vergue de A à Z : bas = longueurs des lambeaux, pal ; des plis lourds, le jour qui traverse le bord, une couture, des trous */
 DK.voile=(c,A,Z,bas,pal,lis,s,sd)=>{const r=rn(sd),n=bas.length-1,T=u=>[lp(A[0],Z[0],u),lp(A[1],Z[1],u)+Math.sin(Math.PI*u)*2],l=Math.hypot(Z[0]-A[0],Z[1]-A[1]),hm=Math.max(...bas),pli=u=>Math.sin(u*17+sd)*.6+Math.sin(u*31+sd*2)*.4,V=new Path2D(),f=l/60;
   V.moveTo(...T(0));for(let i=1;i<=n;i++)V.lineTo(...T(i/n));for(let i=n;i>=0;i--){const p=T(i/n);V.lineTo(p[0]+f*(1.4*pli(i/n)+(i%2?1.4:-1.4)),p[1]+bas[i]);if(i){const m=T((i-.5)/n);V.lineTo(m[0]+f*(r()-.5)*2,m[1]+Math.min(bas[i],bas[i-1])*(.5+.38*r()))}}V.closePath();
