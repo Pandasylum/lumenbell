@@ -5,4 +5,4 @@
 - Musiques : menu, six salles de la montée et phase II, les validées. Intro, fin et phase III : encore prêtées par le Chapitre I.
 - Phase I : `P1S` (bruits de chaque combo, calés sur le contact) et `P1V` (voix du géant, chute, choc de l'esprit), `21-p1-tables.js`. Rien que des sons déjà dans `shared/sounds/`.
 - Phase II : les bruits des sorts sont ceux de la planche (`IMP_.SONS`, dans `11-premier.js`), au volume `P2V` (`31-p2-tables.js`). Les sons communs aux phases I et II sont dans le groupe « heurts ».
-- Voix du Premier : `shared/sounds/voix-c7-approche` (prise validée, `docs/planches/src-c7-voix/`), en français dans les deux langues, légende traduite ; à l'entrée de la phase II.
+- Voix du Premier : `shared/sounds/voix-c7-approche` (prise validée, `docs/planches/src-c7-voix/`, sans son silence de départ), en français dans les deux langues, légende traduite ; à l'entrée de la phase II.
