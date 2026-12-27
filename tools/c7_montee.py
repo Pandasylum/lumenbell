@@ -50,6 +50,17 @@ js=un(js,"const bond=128*","const bond=k===1&&128*");js=un(js,"(q[5]!=null?1:.34
 # ---------- 4. les salles sont peintes d'avance : on lit leur image, on ne garde pas leur peintre ----------
 i=js.index("cuit=(f,n)=>{if(window.CUITES");j=js.index("return B};",i)+len("return B};");js=js[:i]+"cuit=n=>CUITES[n];"+js[j:]
 js,n=re.subn(r"let IM=null;const image=\(\)=>IM\|\|\(IM=TP\.cuit\(lieu,(\d)\)\)",r"const image=()=>TP.cuit(\1)",js);assert n==6,n
+# la chaîne au poignet du Désenchaîné part de derrière la menotte, au lieu d'être posée contre le bras
+CHP="const w=Math.sin(t*1.2+1)*5,z=[-Math.sin(A),Math.cos(A)],g=z[1]>0?1:-1,p=[lp(E2[0],H2[0],.74)+z[0]*23*g,lp(E2[1],H2[1],.74)+z[1]*23*g+5];pend(c,p,k?48:68,k?4:6,8,.46,w,Math.max(p[1]+4,G.L(0,P.Y)[1]+4),1)"
+js=un(js,"\n  "+CHP+"}","}");js=un(js,"const brasL=(c,P,t,G,k)=>{const {S2,E2,H2,a2}=G,A=an(E2,H2),v=lp(k?.34:.42,k?.41:.54,G.ev),sd=-1;","const brasL=(c,P,t,G,k)=>{const {S2,E2,H2,a2}=G,A=an(E2,H2),v=lp(k?.34:.42,k?.41:.54,G.ev),sd=-1;{"+CHP.replace("*23*g","*8*g").replace("k?48:68,k?4:6","k?60:80,k?5:7")+"}")
+# le chapiteau de la première colonne passe devant les sorts avec son fût (III à VI) : sa silhouette, h = hauteur, q = largeur en rayons
+def devant(js,ou,zones):
+    t="{const Q=(h0,h1_,f)=>{for(const e of [-1,1])for(let i=0;i<=8;i++){const u=e<0?i/8:1-i/8;p[e<0&&!i?'moveTo':'lineTo'](x+e*r*f(u),Y(lp(h0,h1_,u)))}p.closePath()};"+''.join('Q(%s,%s,u=>%s);'%z for z in zones)+"}"
+    return un(js,ou,ou+t)
+js=devant(js,"p.moveTo(x-r*1.02,Y(372));p.lineTo(x+r*1.02,Y(372));p.lineTo(x+r*1.05,Y(60));p.quadraticCurveTo(x+r*1.1,Y(18),x+r*1.75,Y(0)+2);p.quadraticCurveTo(x,Y(0)+14,x-r*1.75,Y(0)+2);p.quadraticCurveTo(x-r*1.1,Y(18),x-r*1.05,Y(60));p.closePath();",[('370','379','1.04'),('378','403','1.15'),('402','HT+40','1.12+.55*u')])
+js=devant(js,"b(24,HG,.96);b(0,24,1.36);",[('HG-54','HG-42','1.06'),('HG-46','HG-10','.95+.49*Math.pow(u,1.5)'),('HG-11','HG+1','1.5')])
+js=devant(js,"b(46,HS-56,1.08);b(26,46,1.22);b(0,26,1.38);",[('HS-57','HS-47','1.17'),('HS-50','HS-12','1.16+.3*u'),('HS-13','HS+4','1.48')])
+js=devant(js,"b(38,HS-HB-70,1.06);b(26,38,1.24);b(0,26,1.5);",[('HS-HB-73','HS-HB-59','1.12'),('HS-HB-66','HS-HB-10','.98+.4*Math.sin(Math.min(1,u*.9)*1.75)'),('HS-HB-11','HS-HB','1.4')])
 # ---------- 5. les anciens sorts (deux par salle) et l'ancien déroulé ne servent plus ----------
 i=js.index("const SO7=[\n");j=js.index("\nconst VX=LB.vortex",i);js=js[:i]+"const SO7=[[],[],[],[],[],[]];"+js[j:]
 # ---------- 6. le Veilleur en direct : ce que le joueur fait, au lieu de ce que la planche prévoit ----------
@@ -102,9 +113,18 @@ js+="""let pret=0;
 /* ce que le combat appelle (20-combat.js) */const MOT={ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}SL.cx=480;metsSalle(k)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
 """
 js="let SALLE=0,DC=2.02;"+js
-# la chaîne du Colosse : celle du Chapitre VI (CH6), comme toutes les autres de la tour
+# toutes les chaînes de la tour : celles du Chapitre VI (CH6 remplace K6.chaine) ; celle du Colosse y passe aussi
+js=un(js,"const C1=(()=>{const TAU=",(R/'docs/planches/src-c6-scenes/chaine6.js').read_text(encoding='utf-8')+"\nconst C1=(()=>{const TAU=")
 js=un(js,"BOSS.ch1.COLOSSE.outils().chaine(c,[a,","CH6.fil(c,CH6.pts([a,",1)
-js=un(js,"],b],Math.max(4,Math.round(Math.hypot(d,mou*1.3)/(13*k))),k)}","],b],Math.max(12,Math.round(d/9))),8.6*k,.62,{pres:1})}",1)
+# le poing tient la chaîne : elle part du creux de la main (et non du bout de l'avant-bras) et sort de sous les doigts, dans toutes les poses
+js=un(js,"return[W[0]+(W[0]-E[0])/l*13,W[1]+(W[1]-E[1])/l*13]","return[W[0]+(W[0]-E[0])/l*36,W[1]+(W[1]-E[1])/l*36]")
+js=un(js,"k=Math.min(d*.4,13*EGT)","k=0")
+js=un(js,"chaine(c,serree(main,p),p,mou);","c.save();poing(c,main);chaine(c,main,p,mou);c.restore();")
+js=un(js,"const serree=","const poing=(c,m)=>{c.beginPath();c.rect(-300,-300,1700,1200);c.arc(m[0],m[1],19*EGT,0,TAU);c.clip('evenodd')};const serree=")
+js=un(js,"C1.chaine(c,C1.serree(main,[main[0],main[1]+90]),","C1.poing(c,main);C1.chaine(c,main,")
+js=un(js,"chaine,serree,file,","chaine,poing,file,")
+js=un(js,"if(o.pres)for(","if(o.pres&&!o.vole)for(",2)  # une chaîne lancée : pas d'ombre portée en plein air
+js=un(js,"],b],Math.max(4,Math.round(Math.hypot(d,mou*1.3)/(13*k))),k)}","],b],Math.max(12,Math.round(d/9))),8.6*k,.62,{pres:1,vole:1})}",1)
 # les géants gardent leur dessin, pas leur chapitre : ce que la planche n'avait pas (sons, menus, HUD, succès, boucle), ils ne le touchent pas dans le jeu non plus
 js=un(js,"k in LB0?LB0[k]:NUL})};","k in LB0&&!SERVICES.has(k)?LB0[k]:NUL})};")
 js="const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene toHub fromHub hubEnd hubAgain'.split(' '));"+js
