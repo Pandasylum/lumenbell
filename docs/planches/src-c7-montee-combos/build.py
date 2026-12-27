@@ -12,7 +12,6 @@ sp=importlib.util.spec_from_file_location('montee',MO/'build.py');M=importlib.ut
 own=lambda f:(H/f).read_text(encoding='utf-8');un=M.un;js=un(M.js,"const PL=(()=>{'use strict';","const PL=(()=>{'use strict';const SALLE=%d;"%(N-1))
 # le Colosse : un geste par action (gestes1.js), au lieu du seul coup de marteau
 js=un(js,"const colosse=(g,P,t)=>{","const colosse=(g,P,t)=>{if(GS.P&&P.D==null)return GS.dessine(g,t);")
-js=un(js,"return{outils:()=>({ouvreP,","return{outils:()=>({boulet,ouvreP,")
 # la chaîne tenue en main n'est plus fondue dans l'ombre du corps
 js=un(js,"const G=g.createRadialGradient(S[0],S[1],16,S[0],S[1],105);","const G=g.createRadialGradient(S[0],S[1],o.pres?3:16,S[0],S[1],o.pres?16:105);")
 # sa gueule s'éclaire du dedans (gorge, gestes1.js)
@@ -65,7 +64,6 @@ js=un(js,"VI.S.te(()=>{const im=","(VI.S.te||(f=>f()))(()=>{const im=")
 js=un(js,"c.fillStyle=o.lum;c.fillRect(E0[0],y0+3,C0[0]-E0[0]+9,y1-y0);c.restore()}","{const G=c.createLinearGradient(0,y0+1,0,y1+1);G.addColorStop(0,'#1a0c18');G.addColorStop(.45,'#5e2018');G.addColorStop(.85,'#c8561f');G.addColorStop(1,'#7a2c1a');c.fillStyle=G}c.fillRect(Math.min(A0[0],E0[0])-2,y0-1,U+60,y1-y0+3);c.restore()}")
 js=un(js,"K6.ligne(c,[[E[0],E[1]+ep],[C[0],C[1]+ep]],T('temple',.1),1.2);","if(o.lum&&z>3){const Y=Math.max(E[1],C[1])+ep,G=c.createLinearGradient(0,Y-ep,0,Y);G.addColorStop(0,'rgba(255,130,56,0)');G.addColorStop(1,'rgba(255,130,56,.5)');c.save();c.globalAlpha*=Math.min(1,k);K6.poly(c,[E,C,[C[0],C[1]+ep],[E[0],E[1]+ep]],G);c.restore()}K6.ligne(c,[[E[0],E[1]+ep],[C[0],C[1]+ep]],T('temple',.1),1.2);")
 # les pièces du Chapitre I : la chaîne, que son module ne rendait pas encore
-js=un(js,"return{outils:()=>({boulet,ouvreP,","return{outils:()=>({boulet,chaine,ouvreP,")
 # le trou de la poitrine se peint dans le torse, avant les bras, la bandoulière et la tête
 js=un(js,"halo(c,...ap(A,-24,-200),44,.42*pul);","halo(c,...ap(A,-24,-200),44,.42*pul);if(p.trou&&!sil)p.trou(c,(x,y)=>ap(A,x,y));")
 # la bandoulière glisse sur la hanche quand la carapace cède : elle ne barre pas le trou

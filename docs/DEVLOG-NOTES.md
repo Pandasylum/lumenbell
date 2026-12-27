@@ -653,3 +653,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C7 (pas encore ouvert) : le final. L'Umbryn attaque huit fois avec tout ce qu'il a pris au monde, et à chaque contre un ancien gardien revient se tenir à nos côtés. Puis la lumière passe sur trois choses, et c'est au joueur de choisir la fin.
 - 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn entre en rage, puis lance son ultime : une flèche tranche le nœud et tous ses fils claquent. Quand sa main sort du puits, l'esprit du Veilleur la cloue et fauche les fils qui la tiennent.
 - 27 déc. 2026 · C7 (pas encore ouvert) : la phase III s'ouvre sur la possession. L'Umbryn sort du puits, la chaîne du Premier casse, ses fils descendent et le soulèvent. En Difficile, après sa première rage, ils nous entourent aussi.
+- 27 déc. 2026 · C7 (pas encore ouvert) : la Désenchaînée porte un vrai bâton de Veilleuse, dont la boucle s'est rompue quand on lui a arraché sa lanterne.
