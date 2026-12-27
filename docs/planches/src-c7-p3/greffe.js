@@ -51,7 +51,7 @@ const MUE=(()=>{/* où en est un sort dans la suite, et combien son vrai bras es
 const ou=(s,S)=>{const F=s.F7,q=F&&F.suite.find(q=>q.s===S());if(!q)return null;const u=s.t7-q.t0,der=F.suite[F.suite.length-1]===q,rate=F.m.rate;return{u,court:!der,rate:der&&rate,g:der&&!rate&&u>S().dur?u-S().dur:null}},
 /* cache : S le sort, a..b il disparaît, r(g) il revient au contre */
 cache=(S,a,b,r0,r1)=>(c,s,Ep,bras)=>{const o=ou(s,S),k=o?w(o.u,a,b)*(1-(o.g!=null?w(o.g,r0,r1):w(partG(o.u,{g:null,court:o.court,rate:o.rate,S:S()}),.86,1))):0;s._ep=Ep;if(k<1){c.save();c.globalAlpha*=1-k;s._m0(c,s,Ep,bras);c.restore()}},
-epaule=s=>{const O=UM.LIB(s).O;return[O[0]-34,O[1]-236]},poignet=s=>[496+(s.mx||0)+(s.wx||0),40+(s.my||0)+(s.wy||0)],
+epaule=s=>{/* elle suit son buste quand il bascule */const O=UM.LIB(s).O,a=(s.oa||0)*1.25,C=Cs(a),S=Sn(a),x=-26+Math.max(0,s.ox||0)*.12,y=-228;return[O[0]+x*C-y*S,O[1]+x*S+y*C]},poignet=s=>[496+(s.mx||0)+(s.wx||0),40+(s.my||0)+(s.wy||0)],
 /* le bras : de l'épaule S au poignet J, puis dans la bête jusqu'à K. l : ses largeurs au poignet et à la paume */
 bras=(c,o)=>{const {S,J,K}=o,d=Math.hypot(J[0]-S[0],J[1]-S[1]),e=Math.max(1,d/(o.la+o.lb-6)),E=K6.coude(S,J,o.la*e,o.lb*e,1),[wj,wk]=o.l,v=o.v||.33;
  const G=GM.tige([S,E,J,K],[[0,46,42],[.35,38,36],[.8,31,29],[1,37,28],[1.25,33,33],[1.6,lp(27,wj,.45),lp(27,wj,.45)],[2,wj,wj],[2.5,lp(wj,wk,.6),lp(wj,wk,.6)],[3,wk,wk]],64,1,6);
