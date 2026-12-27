@@ -73,7 +73,7 @@ function nervure(c,P,w,k){ligne(c,P,T('pierre',.03,.55),w+3);ligne(c,P,T('pierre
 /* bannière en loques au signe de l'ordre */
 const EMB_B={l:[[[[-10,17],[-11,-6],[0,-17],[11,-6],[10,17]],1],[[[0,-3],[0,9]],0]]};
 function banniere(c,x,y,w,h,v,seed){const r=rn(seed),L=[0,.5,1].map(u=>{const X=x-w/2+u*w;return[[X,y],[X+2,y+h*.35],[X-3+u*4,y+h*.7],[X+(u-.5)*6,y+h*(.94+.06*r())]]});ligne(c,[[x-w*.66,y-3],[x+w*.66,y-3]],T('fer',.05),7);ligne(c,[[x-w*.66,y-3],[x+w*.66,y-3]],T('fer',.42),4);ligne(c,[[x-w*.66,y-4.4],[x+w*.66,y-4.4]],T('fer',.85),1.2);
-  const S=K5.etoffe(c,L,7,{r:'drap',seed,v:u=>v+.1*(1-u),pt:w*.42,f:.6,ar:1.4});LB.tisse.etoffe(c,EMB_B,S,{w:2.7,s:w/50,u:.5,y:y+h*.42,relief:.6,pas:1.2,ton:l=>T('laiton',cl(.46+l*1.2)),creux:'rgba(6,5,10,.4)',points:T('laiton',.8,.14)});tas(c,[[x-w*.62,y-5],[x+w*.62,y-5]],4.5,seed+1,{v:v+.3,deb:1})}
+  const S=K5.etoffe(c,L,7,{r:'drap',seed,v:u=>v+.1*(1-u),pt:w*.42,f:.6,ar:1.4});LB.tisse.etoffe(c,EMB_B,S,{w:3.4,s:w/46,u:.53,y:y+h*.42,relief:1.1,pas:1.2,ton:l=>T('laiton',cl(.46+l*1.2)),creux:'rgba(6,5,10,.4)',points:T('laiton',.8,.14)});tas(c,[[x-w*.62,y-5],[x+w*.62,y-5]],4.5,seed+1,{v:v+.3,deb:1})}
 /* la même, cuite à part, qu'un courant d'air remue : le haut tient à sa tringle, l'onde descend et grandit ; f : ce qui l'assombrit, peint dans le calque */
 const VOILE={n:14,amp:5.5,vit:.85,onde:2.7,marge:16};
 const voile=(x,y,w,h,v,seed,f)=>{const b=[x-w*.5-VOILE.marge,y-16,w+2*VOILE.marge,h+30],L=LB.cacheLayer(b[2],b[3],c=>{c.translate(-b[0],-b[1]);banniere(c,x,y,w,h,v,seed);if(f){c.globalCompositeOperation='source-atop';f(c)}},{jet:true,k:LB.finDecor||Math.min(LB.dpr,1.5)});L._v=[b,y,h,seed];return L},

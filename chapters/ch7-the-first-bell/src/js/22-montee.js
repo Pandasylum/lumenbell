@@ -18,7 +18,7 @@ const heureM=()=>gt-S.m.t0;
 function salle(k){const M=S.m;Object.assign(M,{k,Q:null,p:null,L:[],gagne:false,leurre:null,sons:[],fin:null});S.dome.t0=S.dome.brise=null;S.held=false;M.leve=null;IMAGES.garde([k+1,k+2]);IMAGES.charge(k+1);if(k+2<=M7T.salles)IMAGES.charge(k+2);else SOMMET.charge();batis7(k)}
 function ouvreSalle(){const M=S.m,k=M.k,A=M.arrive?M7T.arrive:null,d=M.prem&&!k?M7T.attend:A?A.d:0,revu=vues('salles')>k&&!(M.prem&&!k),vite=A&&revu,so=vite?A.sort:[.9+d,3.1+d],le=vite?A.leve:[3.1+d,6.5+d];M.arrive=false;
   C7M.ET.n={easy:0,normal:1,hard:2}[S.dk];C7M.ET.rate=0;C7M.ET.six=LB.choixVharos()!=='sacrifier';C7M.entre(k);
-  const L=C7M.SO7[k],v=Math.floor(tirage[k]*L.length);M.v=v;M.t0=gt-(A?A.t:revu?M7T.revu:0);M.court=vues('lanternes')>k;M.fait=false;
+  const L=C7M.SO7[k],v=Math.floor(tirage[k]*L.length);M.v=v;LB.feats.vu('7-musee',k+'.'+v,C7M.SO7.flatMap((l,i)=>l.map((c,j)=>i+'.'+j)));M.t0=gt-(A?A.t:revu?M7T.revu:0);M.court=vues('lanternes')>k;M.fait=false;
   M.Q={k,v,S:L[v],sort:so,leve:le,passes:[],coups:[],pv:[],chocs:[],sols:[]};fins7(LOIN);M.noir=A||M.filme?-9:gt;/* le film l'a mené à sa place : il y est déjà */if(M.filme){M.filme=false;M.t0=gt-M7T.carte}M.der=0;M.parf=M.taps=0;
   note7('salles',k+1);if(!revu||A)sonne7('fantome',so[0]);sonne7(P1V[k][0],le[0]+.2);passe7(le[1]+.05)}
 /* les instants d'après le percer ; T : départ de notre esprit */
@@ -84,7 +84,7 @@ function martele7(g,s){const M=S.m,p=M.p,m=p.m,o=g.a.f;if(s<o)return;const r=M.m
 /* ---------- un seul bouton ---------- */
 function appuieM(){const M=S.m,pl=S.pl;S.bas=1;if(!M.p||M.gagne)return;const s=heureM()-M.p.t,g=suivant7(),geste=()=>LB.hero.press(pl,'block',gt),garde=()=>{M.L=M.L.filter(l=>l.k!=='bloquer');M.L.push({k:'bloquer',vide:1,ap:heureM()})};
   if(M.leurre){geste();if(g===M.leurre&&TENU(g))LB.tenir.tard(S.dome,tenus7(),gt);return}
-  if(g&&g.k==='ne rien faire'&&s>=g.t&&s<g.t1){if(!geste())return;/* il a gardé pour rien : le vrai coup passera */garde();g.res='leurre';g.rate=1;M.leurre=M.p.m.g[M.p.m.g.indexOf(g)+1];LB.parfait.fin();return}
+  if(g&&g.k==='ne rien faire'&&s>=g.t&&s<g.t1){if(!geste())return;/* il a gardé pour rien : le vrai coup passera */garde();g.res='leurre';g.rate=1;LB.feats.spoil('feinte');M.leurre=M.p.m.g[M.p.m.g.indexOf(g)+1];LB.parfait.fin();return}
   if(g&&g.k==='percer'){perce7(g,s);return}
   if(g&&g.k==='marteler'&&s>=g.a.f-LB.marteler.BRAS.tot){if(s<g.a.f||!M.mart)g.tot=1;else pousse7(g,s);return}
   if(LB.tenir.tard(S.dome,tenus7(),gt)){/* trop tard : il est déjà touché, le dôme éclate dès l'appui */M.L.push({k:'tenir',t:heureM(),tp:heureM(),casse:heureM(),amb:0});return}

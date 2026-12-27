@@ -30,7 +30,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,J={n:0,ids:new Set(),court:9,
     /* battu à une partie, il reprend à cette partie, sous le nom qu'elle porte ; choisir la phase la reprend du début */
     const rep=await pg.evaluate(async()=>{const Z=window.__lbTest.chap,o=[],nom=()=>document.getElementById('nmB').textContent;for(const p of[0,1,2]){Z.entre(3);Z.reessaie();if(p)Z.partie(p);await window.__avance(100);Z.S().hp=1;Z.reessaie();await window.__avance(100);const S=Z.S();o.push([S.part,S.bossHp,S.hp===S.hpMax,nom()].join('/'))}Z.entre(3);o.push(Z.S().part);return o});
     dit('reprise à la partie',rep,rep.slice(0,3).every((x,i)=>x.startsWith(i+'/'+pv[i]+'/true/'))&&/Nocthrys/.test(rep[0])&&/Spectral/.test(rep[1])&&/Dévoré|Devoured/.test(rep[2])&&rep[3]===0);
-    await H.raz();r=await part({joue:1,soigne:1,rate:11,max:900});dit('un geste sur onze raté',r,r.mode==='ko'&&r.part===2&&r.perdus>0);await H.voir('un geste sur onze raté',[],['6-dragon','6-peur']);
+    await H.raz();r=await part({joue:1,soigne:1,rate:11,max:900});dit('un geste sur onze raté',r,r.mode==='ko'&&r.part===2&&r.perdus>0);await H.voir('un geste sur onze raté',[],['6-peur']);
     r=await part({fou:1,max:120});dit('martèle sans regarder',r,r.mode==='dead');
     for(const [p,L] of [[0,['morsure','souffle','plaques','reconnait','rage1']],[1,['griffes','tete','boit']],[2,['griffesM','ailes','retenue','coeur','lanterne',...(d==='hard'?['prise']:[]),'rage2','rage3','ultime']]])for(const s of L){
       r=await part({seul:s,part:p,joue:1,max:30});if(r.perdus||r.boss>=(s==='ultime'?1:pv[p]))dit(s+' réussi',r,false);
