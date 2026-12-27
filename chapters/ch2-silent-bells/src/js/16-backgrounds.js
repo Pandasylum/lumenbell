@@ -68,10 +68,8 @@ function hatchLeaf(sd,th){const h=HATCH,T=hatchTop(),B=BOIS_S,hx0=sd<0?T.l0:T.r0
   for(const b of[.16,.66])B.bande(ctx,q(0,b,.82,b+.2),half*.82,5,.46,Math.round(b*10)+sd+211,{pointe:9,ep:[.4,1],clous:[.12,.42,.7],q:1.4,coule:0})}
 /* k = 0 closed ... 1 open (the winch pulls on the two chains, the leaves swing up on their outer hinges) */
 function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
-  // the stone step
-  let g=ctx.createLinearGradient(0,y1,0,GY);g.addColorStop(0,'#1d3236');g.addColorStop(1,'#0c1a1d');ctx.fillStyle=g;ctx.fillRect(h.x-h.w/2-12,y1,h.w+24,h.face);
-  ctx.fillStyle='#16272a';ctx.beginPath();ctx.moveTo(T.l0-12,T.y0);ctx.lineTo(T.r0+12,T.y0);ctx.lineTo(T.r1+12,y1);ctx.lineTo(T.l1-12,y1);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=1;for(const x of[-40,10,55])ctx.strokeRect(h.x+x-30,y1,50,h.face);
+  DEC.SALLE.socle(ctx);   // la marche de pierre, pièce par pièce (17-decors.js)
+  let g;
   // the opening (dark, a faint sea light from the hold below)
   ctx.beginPath();ctx.moveTo(T.l0,T.y0);ctx.lineTo(T.r0,T.y0);ctx.lineTo(T.r1,T.y1);ctx.lineTo(T.l1,T.y1);ctx.closePath();
   g=ctx.createLinearGradient(0,T.y0,0,T.y1);g.addColorStop(0,'#000');g.addColorStop(1,'#0a1414');ctx.fillStyle=g;ctx.fill();
@@ -82,7 +80,7 @@ function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
   else for(const sd of[-1,1])hatchLeaf(sd,th);
   // the chains of the winch: from the drum to each leaf (they never come off: slack at rest, taut while the wheel turns, they pull the leaves up)
   {const Z=WINCH,dy=MIR_DY+TRE.j;for(const sd of[-1,1]){const hx1=sd<0?T.l1:T.r1,f1={x:hx1+(h.x-hx1)*Math.cos(th),y:T.y1-h.w/2*Math.sin(th)*.8},px=lerp(hx1,f1.x,Z.q),py=lerp(T.y1,f1.y,Z.q);
-    winchChain(Z.x+sd*(Z.drum-2),Z.y+dy+Z.drum-3,px,py-2,sd);BOIS_S.tige(ctx,HRING.map(q=>[px+q[0],py-1+q[1]]),1.9,.5)}}}
+    winchChain(Z.x+sd*(Z.r+5),Z.y+dy,px,py-2,sd);BOIS_S.tige(ctx,HRING.map(q=>[px+q[0],py-1+q[1]]),1.9,.5)}}}
 /* the muffled toll under the hatch: a ring on the water at the foot of the step (date in S.hatchRing) */
 function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)return;
   ctx.strokeStyle=`rgba(200,250,240,${.35*(1-q/2)})`;ctx.lineWidth=1.5;for(let i=0;i<2;i++){const r=20+q*70+i*16;ctx.beginPath();ctx.ellipse(HATCH.x,GY+3,r,r*.1,0,0,Math.PI*2);ctx.stroke()}}
@@ -96,7 +94,7 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
    ROPES = [x, length, period s, amplitude px]; HALL_DRIPS = [x, period s]; HALL_DRIP: fall time and ring life (s). PROVISIONAL, to tune by eye. */
 /* le bois de la salle des miroirs : brun éteint, froid du grand miroir ; le même que la poutre du phare */
 const BOIS_S=LB.bois.de({bois:['#0d0b0e','#2b1f1c','#57402f','#87694a','#b39a78','#e6e8cc'],chaud:['#170d0b','#3d2519','#75492a','#b0763f','#e2ab69','#ffe4b0'],fer:['#0a090d','#211b1e','#463834','#785a4b','#b39480','#e6dcc4'],jour:(x,y)=>x>250&&y<300?.55*Math.max(0,1-(x-330)/230):0});
-const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,jolt:3.2,min:5,full:14,decay:.5,vib:4};
+const WINCH={x:470,y:148,r:27,drum:11,sag:9,q:.59,turns:1.4,jolt:3.2,min:5,full:14,decay:.5,vib:4};
 const HALL_DRIPS=[[140,3.1],[330,4.3],[520,5.2],[650,3.7],[810,4.7]],HALL_DRIP={fall:.55,ring:.9};
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
 const MIR_MIST=[[396,44,.24,4],[452,30,.12,9],[516,40,.08,12]].map(([y,h,a,k])=>{const q=mulberry(k);
@@ -128,6 +126,7 @@ function salleVie(){winchState();const Z=WINCH,y=MIR_DY;
     if(f<1)ell(x,50+y+f*f*(GY-y-50),1.3,3,'rgba(170,235,230,.32)');
     else{const q=(u-HALL_DRIP.fall)/HALL_DRIP.ring;if(q<1){ctx.strokeStyle=`rgba(190,240,232,${.3*(1-q)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,GY+4,3+16*q,1+3.5*q,0,0,Math.PI*2);ctx.stroke()}}}
   // the wheel of the winch: turns with the opening, jolts at the big attacks
+  /* la chaîne passe par-dessus, dans la gorge : elle descend de part et d'autre, la jante la cache à moitié */{const P=[],R=Z.r+5;for(let i=0;i<=24;i++){const e=Math.PI+Math.PI*i/24;P.push([Z.x+Math.cos(e)*R,Z.y+y+TRE.j+Math.sin(e)*R])}LB.chaine.de('#5a3822','#e2aa76').fil(ctx,P,5,.5)}
   const c=wheelSprite();ctx.save();ctx.translate(Z.x,Z.y+y+TRE.j);ctx.rotate(TRE.ang+TRE.amp*Math.sin(rt*29)*.03);ctx.drawImage(c,-c.width/SC/2,-c.height/SC/2,c.width/SC,c.height/SC);ctx.restore()}
 /* the mist of the mirror hall: it drifts low on the water */
 function mirMist(b){for(const m of b.b){ctx.save();ctx.translate(m.px+Math.sin(rt*.9+m.ph)*20,b.y+MIR_DY+m.py);ctx.scale(m.w,b.h*.6);
