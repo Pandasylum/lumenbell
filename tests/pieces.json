@@ -313,7 +313,8 @@
    "motif": "\\b(?:bondit|sauteur|bonds?|jump(?!Phase)\\w*)\\s*=\\s*(?:function|\\([^()]*\\)\\s*=>|\\w+\\s*=>)|function\\s+(?:bondit|jump(?!Phase)\\w*)\\s*\\(",
    "dit": "saut refait : LB.saut (shared/js/20-saut.js)",
    "connus": {
-    "hub": 1
+    "hub": 1,
+    "ch7": 1
    }
   }
  ],
@@ -940,6 +941,15 @@
    "fers": 3,
    "givre": 2,
    "mains": 4
+  },
+  "chapters/ch7-the-first-bell/src/js/14-umbryn2.js": {
+   "arc": 1,
+   "tour": 3,
+   "porte": 6,
+   "fers": 4,
+   "givre": 4,
+   "plaie": 1,
+   "mains": 4
   }
  },
  "feu": {
@@ -1049,6 +1059,7 @@
   "docs/planches/src-umbryn": 7,
   "chapters/ch7-the-first-bell/src/js/10-montee.js": 38,
   "chapters/ch7-the-first-bell/src/js/11-premier.js": 8,
-  "chapters/ch7-the-first-bell/src/js/13-umbryn.js": 9
+  "chapters/ch7-the-first-bell/src/js/13-umbryn.js": 9,
+  "chapters/ch7-the-first-bell/src/js/14-umbryn2.js": 9
  }
 }

@@ -12,6 +12,7 @@ js/10-montee.js
 js/11-premier.js
 js/12-decor.js
 js/13-umbryn.js
+js/14-umbryn2.js
 js/21-p1-tables.js
 js/22-montee.js
 js/28-montee-rendu.js
@@ -25,6 +26,9 @@ js/40-parties.js
 js/41-umbryn-tables.js
 js/43-umbryn.js
 js/45-umbryn-rendu.js
+js/46-umbryn2-tables.js
+js/47-umbryn2.js
+js/48-umbryn2-rendu.js
 js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js

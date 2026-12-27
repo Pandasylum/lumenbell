@@ -14,7 +14,7 @@ function veilleurP(c,t,T){const p=S.pl,q=S.p,C=kit(),X=C.HX,Y=C.GY,w=C.w,sm=C.sm
   /* il pare : le Veilleur a rendu ses éclats, il attend le trait ; sa garde est celle du jeu */const attend=k&&k.par&&u>=1.5&&!(k.par.res==='ok'&&u>=k.CT.taps[0]);
   let pose='idle',o={},dx=0;
   /* plus de PV : il tient encore debout, plié, et tombe sous la hache */const M=P2T.mort;
-  if(!vit&&T>=q.mort+M.coup)pose='chute';else if(!vit||h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:Math.max(vit?0:M.plie,sm(1-w(h,.1,P2T.touche))),rot:-.2*Math.exp(-3.2*h)}}
+  if(!vit&&T>=q.mort+(S.ph===3&&jeu3().chute||M.coup))pose='chute';else if(!vit||h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:Math.max(vit?0:M.plie,sm(1-w(h,.1,P2T.touche))),rot:-.2*Math.exp(-3.2*h)}}
   else if(sa&&p.s!=='act'||sa&&p.g==='dodge')o={breath:false,saut:sa};
   else if(tir>=0&&tir<P2R.corps[2]){pose='cast';o={anim:LB.contre.corpsTir(tir,P2R.corps[0],P2R.corps[1])}}
   else if(bat){const e=C.MA_.etat(B,m);pose='hold';o={k:1,...e.v.o,rot:(-.035+.075*LB.marteler.bat(B.tc,m))*e.k};dx=e.v.dx}
@@ -29,7 +29,7 @@ function veilleurP(c,t,T){const p=S.pl,q=S.p,C=kit(),X=C.HX,Y=C.GY,w=C.w,sm=C.sm
   const g=q.G.find(g=>g.k==='tenir'&&(!g.res||gt-(g.mal||g.fini||gt)<.4));LB.tenir.dessine(c,X,Y,d,gt,g&&g.vortex&&g.casse!=null?-Math.PI/2:g&&g.ca!=null?g.ca:-.4);return{l:l&&l.lx!=null?[l.lx+dx,l.ly]:null}}
 /* ce qui est commun aux deux phases : la vue, le souffle, les secousses, les sorts à montrer ; fait : ce qui s'éteint quand nous tombons */
 function cadreP(c,C){const p=S.p,F=p.F,SL=C.SL,I=C.IMP_,T=heureP(),calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake');SL.cx=480;SL.zoom=1;
-  const L=p.L.map((q,i)=>({q,u:T-q.t0,x:sait(q,i,T),s:q.s})).filter(o=>o.u>=0),vus=L.filter(o=>o.q.der||o.u<o.s.dur+(o.s.suit||2.2)),cam=L.reduce((m,o)=>{if(!o.s.cam)return m;const v=o.s.cam(o.u);return v[0]!==1?v:m},[1,480,270]),V=calme?[1,480,270]:I.cam(F,T,F.opt&&F.opt.cam?F.opt.cam(T,F):cam);
+  const L=p.L.map((q,i)=>({q,u:T-q.t0,x:sait(q,i,T),s:q.s})).filter(o=>o.u>=0),vus=L.filter(o=>o.q.der||o.u<o.s.dur+(o.s.suit||2.2)),cam=L.reduce((m,o)=>{if(!o.s.cam)return m;const v=o.s.cam(o.u);return v[0]!==1?v:m},[1,480,270]),V=calme?[1,480,270]:I.cam(F,T,F.vue?F.vue(T,cam):F.opt&&F.opt.cam?F.opt.cam(T,F):cam);
   /* le souffle, et le chemin qu'il fait faire aux plis */const v=Math.max(L.reduce((m,o)=>m+(o.s.vent?o.s.vent(o.u):0),0),I.vent(F,T));p.vent=(p.vent||0)+v*Math.min(.05,Math.max(0,T-(p.vt||T)));p.vt=T;
   SL.zoom=V[0];SL.cam(c,...V);SL.vent=[v,p.vent];
   if(!fixe){const sx=[...F.sec,...I.secousse(F)].reduce((m,[h,k])=>{const d=T-h;return d>0&&d<.5?m+Math.sin(d*70)*k*Math.pow(1-d/.5,2):m},0);c.translate(sx,Math.abs(sx)*.5)}
