@@ -72,7 +72,7 @@ function planches(c,x,y,d,n,seed,k,libre){/* libre : aucune ne part vers la gauc
   /* son épaisseur, puis sa face */tr(e);c.fillStyle=T('corne',.12);c.fill();{const g=e>0?1:-1,w=A.P.reduce((m,p)=>Math.max(m,p[0]),0)*q*g;c.fillStyle=T('corne',.26);c.fillRect(Math.min(w,w+e),-30,Math.abs(e),60)}c.scale(q,1);c.drawImage(A.L,...A.L._b);c.restore()}}
 function init(){Q.aV=bande('150,84,255','232,206,255','96,40,200');Q.aR=bande('206,96,214','255,206,240','120,40,170');Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);
   const lune=(R)=>LB.cacheLayer(400,400,c=>LB.vol.lune(c,200,200,R,['#fff4f4','#f0d6e4','#cba6cf','#8f6cab'],9),{jet:true,k:2});Q.lune=lune(150);Q.luneR=lune(172);
-  F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const q of [[-70,196,320,50,11],[250,120,300,44,13],[960,110,320,48,23]])LB.da.banc(c,...q,'#3d2d68','#f0b8c8','#241a48',LP)},1);F.q1=plein(c=>D6.porteFond(c,1));
+  F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const [x,y,w,h,s,a,b,k] of [[-190,128,430,64,11,'196,146,186','92,70,134',.85],[150,92,360,52,13,'206,154,190','108,80,146',.85],[830,58,430,72,23,'118,92,164','62,48,110',.8]])LB.vol.nues(c,x,y,w,h,s,a,b,k,1)},1);F.q1=plein(c=>D6.porteFond(c,1));
   F.s0=plein(c=>D6.rempFond(c,0),1);F.s1=plein(c=>D6.rempFond(c,1));F.s2=plein(c=>D6.rempFond(c,2));F.t1=plein(c=>D6.brFond(c,1));
   /* premiers plans */
   mk('chaine',120,640,60,20,2.4,c=>{B6.lourde(c,[0,-30],[6,560],0,15,.16)});
