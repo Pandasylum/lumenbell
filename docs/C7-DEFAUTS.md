@@ -26,5 +26,5 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Poids : 14 Mpx, 113 Mo et 7 764 tracés par image, le double du Premier ; le plus lourd est l'Umbryn (7) et le décor (8). L'esprit blanc du sort « pantin » ajoute 14 Mpx pendant son passage. À essayer sur le Redmi avant tout.
 - `13-umbryn.js` recopie le kit de dessin que `11-premier.js` contient déjà : la page a pris 0,5 Mo. À réunir quand la phase III sera entière.
 - Un fil tranché perd les tours restés sur la hampe en une seule image.
-- Facile et Difficile : mêmes sorts qu'en Normal, provisoire.
+- Entrée : le titre « The Oath » tombe sur le Premier et sur l'œil de l'Umbryn (10,2 s). Il est à la place commune (`LB.NOM_T`, même hauteur dans tous les chapitres). Règle de Kevin : dans les scènes de phase, le nom est centré en haut. À trancher au grand contrôle, pour tout le jeu.
 - Combat essayé par robots et en images seulement, jamais sur le Redmi ni à vitesse réelle avec le son.
