@@ -49,4 +49,5 @@ C = {
  # 22 déc. (retours de Kevin), couches (id, début s, durée s, gain dB, retard s) : la foudre = décharge sèche puis tonnerre proche ; le pont = choc de pierre et béton, puis les pierres qui tombent
  'foudre-c1':[(840628,0,3.0,0,.03),(415962,5.75,.4,-2,0)],
  'pont-brise':[(105287,0,1.0,0,0),(522098,0,.8,-2,0),(567249,.1,2.1,-5,.12)],
-}
+ # 27 déc. : le portail du C7, le loquet puis les gonds, le temps qu'il pousse
+ 'portail-c7':(191814,2.1,3.6)}

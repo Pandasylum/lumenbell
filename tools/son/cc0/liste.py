@@ -72,4 +72,7 @@ L.update({'givre-court-c4':('ice cracking|frozen lake crack','one'),'glace-lance
  'ambiance-c4-p1':('winter wind|snow storm wind','loop')})
 # 22 déc. (retours de Kevin) : foudre = claquement puis roulement ; le sol du pont qui casse = pierre, à l'instant du coup
 L.update({'foudre-c1':('thunder strike close|electric discharge','one'),'pont-brise':('stone impact|rocks falling','one')})
+# 27 déc. (Chapitre VII, entrée de la phase I) : le portail de bois qu'il pousse
+L.update({'portail-c7':('heavy wooden door open|castle door open|old church door open','one')})
+REF['portail-c7'] = 'trappe'
 HUB = {'bouton':('wood tap|wood click','one'),'cloche':('church bell','one'),'souffle':('breath whoosh','one'),'vent':('wind','loop')}

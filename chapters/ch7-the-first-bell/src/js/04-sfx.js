@@ -12,7 +12,7 @@ const SFX={
   brame:['cerf-brame',0.7,1],ronces:['racines',0.6,1],feuilles:['pas-feuilles-c3',0.7,1],encre:['masse-molle',0.6,0.8],pages:['pages-c4',0.7,1],glaceD:['glace-dresse-c4',0.7,1],
   glaceL:['glace-lance-c4',0.6,1],serre:['chaine-arme',0.65,1],bloc:['chute-bloc',0.7,1],fer:['garde-claque',0.6,0.8],vent:['vent-froid',0.55,1],gronde:['grondement-c1',0.65,1],
   cassure:['fracas-c1',0.7,1],ailes:['ailes',0.65,1],obsi:['verre-brise-c23',0.5,0.8],souffleD:['feu-jet',0.6,0.85],dragon:['creature',0.6,0.8],fantome:['orbe',0.4,1],
-  lanterne:['allumage',0.6,1],perce:['rayon',0.6,1],coupF:['foudre-c1',0.7,1],coupL:['contre-onde',0.75,1],pousse:['contre-leger',0.5,1],elan:['veilleur-esquive',0.7,1],
+  portail:['portail-c7',.9,1],lanterne:['allumage',0.6,1],perce:['rayon',0.6,1],coupF:['foudre-c1',0.7,1],coupL:['contre-onde',0.75,1],pousse:['contre-leger',0.5,1],elan:['veilleur-esquive',0.7,1],
   /* la voix du Premier, à son entrée */premier1:['voix-c7-approche',1,1],/* et au final, quand il nous a donné sa lumière */premier2:['voix-c7-tenir',1,1]};
 /* le blocage et le coup reçu sonnent à deux voix, comme dans les autres chapitres */
 const SFX2={arret:['bloquer',.1],touche:['encaisser',.15]};

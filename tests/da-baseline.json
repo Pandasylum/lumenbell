@@ -140,6 +140,39 @@
  "ch4-frostbound/48-p3-contres.js": {
   "halo": 1
  },
+ "ch5-ashen-vigil/19-contres.js": {
+  "halo": 2
+ },
+ "ch5-ashen-vigil/33-p2-contres.js": {
+  "halo": 4
+ },
+ "ch5-ashen-vigil/41-p3-lanterne.js": {
+  "halo": 2
+ },
+ "ch5-ashen-vigil/42-p3-jeu.js": {
+  "halo": 1
+ },
+ "ch5-ashen-vigil/43-p3-contres.js": {
+  "halo": 2
+ },
+ "ch5-ashen-vigil/47-p3-verriere.js": {
+  "halo": 1
+ },
+ "ch5-ashen-vigil/61-menu-scene.js": {
+  "halo": 4
+ },
+ "ch5-ashen-vigil/81-cine-dehors.js": {
+  "halo": 1
+ },
+ "ch5-ashen-vigil/81-cine-intro.js": {
+  "halo": 3
+ },
+ "ch5-ashen-vigil/89-cine-breche.js": {
+  "halo": 6
+ },
+ "ch5-ashen-vigil/89-cine-outro.js": {
+  "halo": 1
+ },
  "ch6-the-breach/11-chaine.js": {
   "halo": 1
  },
@@ -182,6 +215,9 @@
  "ch6-the-breach/17-ruines.js": {
   "halo": 1
  },
+ "ch6-the-breach/17-toits.js": {
+  "halo": 2
+ },
  "ch6-the-breach/17-victoire.js": {
   "halo": 3
  },
@@ -212,38 +248,17 @@
  "ch6-the-breach/19-plans-p2.js": {
   "halo": 4
  },
- "ch6-the-breach/19-y-scenes.js": {
-  "halo": 35
- },
- "ch6-the-breach/19-z-dessin-ferme.js": {
-  "halo": 1
- },
- "ch5-ashen-vigil/19-contres.js": {
-  "halo": 2
- },
- "ch5-ashen-vigil/61-menu-scene.js": {
-  "halo": 4
- },
- "ch5-ashen-vigil/81-cine-dehors.js": {
-  "halo": 1
- },
- "ch5-ashen-vigil/81-cine-intro.js": {
-  "halo": 3
- },
- "ch5-ashen-vigil/89-cine-breche.js": {
-  "halo": 6
- },
- "ch5-ashen-vigil/89-cine-outro.js": {
-  "halo": 1
- },
- "ch5-ashen-vigil/33-p2-contres.js": {
-  "halo": 4
- },
  "ch6-the-breach/19-plans-p3.js": {
   "halo": 10
  },
  "ch6-the-breach/19-x-films.js": {
   "halo": 36
+ },
+ "ch6-the-breach/19-y-scenes.js": {
+  "halo": 35
+ },
+ "ch6-the-breach/19-z-dessin-ferme.js": {
+  "halo": 1
  },
  "ch6-the-breach/61-menu-scene.js": {
   "halo": 2
@@ -251,34 +266,25 @@
  "ch6-the-breach/80-cine.js": {
   "halo": 1
  },
- "ch5-ashen-vigil/41-p3-lanterne.js": {
-  "halo": 2
- },
- "ch5-ashen-vigil/42-p3-jeu.js": {
-  "halo": 1
- },
- "ch5-ashen-vigil/43-p3-contres.js": {
-  "halo": 2
- },
- "ch5-ashen-vigil/47-p3-verriere.js": {
-  "halo": 1
- },
  "ch7-the-first-bell/10-montee.js": {
   "halo": 249
  },
- "ch7-the-first-bell/11-premier.js": {
-  "halo": 33
+ "ch7-the-first-bell/10-kit7.js": {
+  "halo": 47
  },
- "ch7-the-first-bell/13-umbryn.js": {
-  "halo": 46
-  },
+ "ch7-the-first-bell/11-premier.js": {
+  "halo": 11
+ },
+ "ch7-the-first-bell/14-umbryn-final.js": {
+  "halo": 51
+ },
+ "ch7-the-first-bell/14-umbryn2.js": {
+  "halo": 14
+ },
  "ch7-the-first-bell/60-menu-dessin.js": {
   "halo": 5
  },
- "ch7-the-first-bell/14-umbryn-final.js": {
-  "halo": 80
- },
- "ch7-the-first-bell/14-umbryn2.js": {
-  "halo": 60
+ "ch7-the-first-bell/62-films-dessin.js": {
+  "halo": 37
  }
 }

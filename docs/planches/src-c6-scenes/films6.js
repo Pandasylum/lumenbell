@@ -19,7 +19,7 @@ const vague=(c,v)=>{const B=[],G=[],D=1.35;for(let i=0;i<120;i++){const u=H2(i,9
 /* ---------- la rue ---------- o.k lumière de la tour, o.f(u) fenêtres, o.noir ce que la nuit reprend (0 à 1), o.va : la vague de noir qui descend la rue */
 const rueP=(c,t,o)=>{const k=o.k,f=o.f,z=o.dz||0;plan(c,12,c=>met(c,L_.r0));plan(c,6,c=>{met(c,L_.r1,Math.sin(t*.06)*50);aurore(c,t,{x0:-190,x1:1150,y:236,h:190,k:.95*k*(o.au==null?1:o.au),trou:o.trou,s:5,dy:38});D6.vols(c,t,300,120,5,1)});
   /* la tour est plantée au bout de cette rue-là : même plan, à sa distance */plan(c,1,c=>{R6.av(c,5200,z);flash(c,RX-6,142,350,.62*k);met(c,L_.r2);phare(c,t,k,{lieu:'rue'});D6.brume(c,384,40,.46*(.4+.6*k),t*10,'170,110,225',7)});
-  /* la rue : un seul lieu, chaque maison à sa distance ; o.dz : de combien nous y avançons */plan(c,1,c=>{R6.sol(c,z,k);R6.maisons(c,z,f);
+  /* la rue : un seul lieu, chaque maison à sa distance ; o.dz : de combien nous y avançons */plan(c,1,c=>{R6.sol(c,z,k);/* le pied de la tour et ses marches se posent sur les dalles */c.save();R6.av(c,5200,z);B6.REP.rue.pied(c,c=>met(c,L_.r2));c.restore();R6.maisons(c,z,f);
     /* la tour couche sa lumière sur les dalles, jusqu'à nous */if(k>.02)rai(c,[[RX-20,400],[RX+20,400],[RX+190,560],[RX-190,560]],.55*k,t,16,21);R6.fumee(c,z,t);if(o.noir){noirceur(c,.62*o.noir,o.trous||[[RX,330,150,.5*k]],'#070418');R6.vitres(c,z,f)}R6.lampes(c,z,o.noir||0)});
   if(o.va>0&&o.va<2.2)vague(c,o.va);
   plan(c,1,c=>R6.puits(c,z,t,o.chat||0));if(o.entre)o.entre(c)};

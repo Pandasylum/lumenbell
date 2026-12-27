@@ -24,10 +24,15 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 
 ## Phase III, l'Umbryn, première partie
 - Poids : 14 Mpx, 113 Mo et 7 764 tracés par image, le double du Premier ; le plus lourd est l'Umbryn (7) et le décor (8). L'esprit blanc du sort « pantin » ajoute 14 Mpx pendant son passage. À essayer sur le Redmi avant tout.
-- `13-umbryn.js` recopie le kit de dessin que `11-premier.js` contient déjà : la page a pris 0,5 Mo. À réunir quand la phase III sera entière.
+- (réglé, 27 déc. 2026) Kit de dessin recopié dans quatre fichiers : une seule copie, `10-kit7.js`.
+- 27 déc. 2026 : les trois parties jouées d'affilée par robot (Facile, Normal, Difficile), un joueur qui réussit tout : aucun blocage, aucune erreur. Vu par robot seulement, jamais sur le Redmi.
 - Un fil tranché perd les tours restés sur la hampe en une seule image.
 - Entrée : le titre « The Oath » tombe sur le Premier et sur l'œil de l'Umbryn (10,2 s). Il est à la place commune (`LB.NOM_T`, même hauteur dans tous les chapitres). Règle de Kevin : dans les scènes de phase, le nom est centré en haut. À trancher au grand contrôle, pour tout le jeu.
 - Combat essayé par robots et en images seulement, jamais sur le Redmi ni à vitesse réelle avec le son.
 
 ## Phase I, salle 1 (à trancher par Kevin au grand contrôle)
 - Emblèmes jugés « collés » par une relecture à l'œil neuf (27 déc. 2026) : le médaillon du fond, les sept niches de l'autel, le fronton du portrait. Ils sont posés à plat sur la pierre au lieu d'y être creusés. La salle est validée et l'entrée animée la reprend telle quelle : rien n'a été changé.
+
+## Intro et entrée de la phase I
+- Vitesse, mesurée sans carte graphique en taille téléphone : 70 à 150 ms par image, 200 dans la traversée de la brèche. À essayer sur le Redmi avant tout allègement.
+- Villages en volume des fins (`docs/planches/src-c7-films`, pas encore dans le jeu) : même essai à faire quand elles seront branchées.

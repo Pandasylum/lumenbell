@@ -19,7 +19,7 @@ const P3F={
   voix:{k:6,t:1.15,d:2.4,a:.3,b:.4},   /* « Tu dois tenir » : à la septième, la nuit rompue et la cloche retombée, sa main encore sur notre bâton. t : après notre contre ; d, a, b : le sous-titre et ses fondus ; creux : la musique baisse à ce niveau, pendant ce temps */
   noirS:.9};                          /* du choix fait à la fin */
 /* le choix : pas un chrono. texte : la légende (s) et ses fondus ; tient : garder pour confirmer ; vide : lâché, la lumière s'en va ; lit : la phrase est lisible ; zones : où toucher (x, y, rayons), loin des bords et des pouces */
-const P3C={texte:[5.4,.6,.5],tient:1.5,vide:.45,lit:1.05,T0:1.3,D:3.9,zones:[[813,88,125,110],[434,452,82,64],[297,346,84,84]],noms:['partager','briser','porter']};
+const P3C={texte:[5.4,.6,.5],tient:1.5,vide:.45,lit:1.05,T0:1.3,D:3.9,zones:[[813,88,125,110],[434,452,82,64],[297,346,84,84]],noms:['partager','briser','porter'],hesite:60/* s devant le choix : « L’embarras du choix » */};
 /* musique (musique-p3-3) : où commence chaque attaque, puis le choix ; note : la note tenue pendant que le Premier pousse */
 const P3M={debuts:[0,11.25,21.6,33.12,47.05,61.53,75.78,89.98],choix:111.91,fin:127.5};
 /* toiles qui ne servent qu'à la cuisson (rang dans TOILES_F : taille à un point par unité, seules les proportions sont vérifiées), un quart du poids : rendues dès qu'elle est finie. tests/ch7-p3-final.js vérifie qu'aucune scène ne les relit ; la planche a changé : il donne la liste neuve. P3V1 : celles des deux premières attaques */
