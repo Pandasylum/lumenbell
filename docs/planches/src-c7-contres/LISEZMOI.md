@@ -15,4 +15,5 @@ Un seul mouvement : coup, décor qui réagit, arrêt, rupture, ce qui reste. L'e
 - Mains et bâton jamais devant la visière : `hy` entre -50 et -92, ou au-dessus de la tête (-140).
 - La cape dépend des images d'avant : filmer en continu, pas des instants isolés.
 - La boîte du calque du Dragon est élargie à gauche (`B` -600), sinon son aile traînée est coupée.
+- Il ne se relève pas après l'écrasement (relecture de la Direction) : seul le cou bouge. Le palier creusé (`cratere`) reste jusqu'à la fin.
 - Le fantôme passe derrière notre esprit avant le lancer (`GS.EC.t0` négatif).
