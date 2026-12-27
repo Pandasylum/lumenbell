@@ -662,3 +662,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C7 (pas encore ouvert) : en Difficile, l'Umbryn enragé enchaîne trois attaques d'affilée, puis nous enferme dans ses fils aux côtés du Premier ; relâchée à temps, la boule d'ombre lui revient en pleine tête.
 - 27 déc. 2026 · Chapitre I : dans la main du Colosse pétrifié, l'anneau est maintenant un vrai anneau de fer, épais et rouillé. On y devine un nom gravé, puis limé.
 - 27 déc. 2026 · C6 (pas encore ouvert) : l'écusson de la porte de la tour est forgé, riveté et ciselé, au lieu d'être posé à plat sur le bois.
+- 27 déc. 2026 · hauts faits : moins de « sans être touché » aux C1, C5 et C6, quelques-uns se gagnent en se faisant avoir ; ceux du septième chapitre sont prêts (tour encore fermée).

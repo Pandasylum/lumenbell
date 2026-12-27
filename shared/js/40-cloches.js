@@ -12,6 +12,7 @@ const PG={
  4:{num:'IV',n:{en:'Chapter IV · Frostbound',fr:'Chapitre IV · Frostbound'},lis:'#e4f6ff',C:['#1f2c49','#34496f','#527099','#7899c0','#a5c5e0','#cfe5f4','#eef8fd','#ffffff']},
  5:{num:'V',n:{en:'Chapter V · Ashen Vigil',fr:'Chapitre V · Ashen Vigil'},lis:'#eef1f3',C:['#25262b','#3b3c43','#585960','#7c7d83','#a5a5a8','#cbcac9','#ecebe8','#ffffff']},
  6:{num:'VI',n:{en:'Chapter VI · The Breach',fr:'Chapitre VI · The Breach'},lis:'#e2cbff',C:['#1d1430','#33234f','#4e3874','#70549c','#9a7cc4','#c4abe2','#e9dcf8','#ffffff']},
+ 7:{num:'VII',n:{en:'Chapter VII · The First Bell',fr:'Chapitre VII · The First Bell'},lis:'#fff0c2',C:['#2b2533','#4a3f48','#6e5f5c','#97856f','#c2ad82','#e6d3a0','#faeec6','#fffdf2']},
  L:{n:{en:'The long road',fr:'Longue haleine'},lis:'#ffe08a',C:BRZ},
  V:{n:{en:'Vigils',fr:'Veillées'},lis:'#ffe08a',C:BRZ}};
 /* ---------- gravures : centrées sur (0, 34), 24 de large ---------- */
@@ -100,6 +101,26 @@ function glyph(c,g){c.beginPath();
    case'aileron':c.moveTo(-6,39);c.quadraticCurveTo(-2,25,8,22);c.quadraticCurveTo(4,31,7,39);for(const y of[40,44.6]){c.moveTo(-11,y);c.quadraticCurveTo(-7.4,y-3,-3.7,y);c.quadraticCurveTo(0,y+3,3.7,y);c.quadraticCurveTo(7.4,y-3,11,y)};break;
    case'tasse':c.moveTo(-8,31);c.lineTo(6,31);c.quadraticCurveTo(6,43,-1,43);c.quadraticCurveTo(-8,43,-8,31);c.moveTo(6,33);c.quadraticCurveTo(11.6,32.6,10.6,36.6);c.quadraticCurveTo(9.4,39.6,4.8,38.8);c.moveTo(-10,46);c.lineTo(8,46);for(const x of[-4,1]){c.moveTo(x,28);c.quadraticCurveTo(x-2.4,25.6,x,23.6);c.quadraticCurveTo(x+2,22,x,20)};break;
    case'tortue':c.moveTo(-9,40);c.quadraticCurveTo(-8,27,0,27);c.quadraticCurveTo(7,27,7.6,40);c.closePath();c.moveTo(7.4,38);c.quadraticCurveTo(9,31,11.6,33);c.quadraticCurveTo(13,35.6,10,37.6);c.moveTo(-6,40);c.lineTo(-6.6,44);c.moveTo(4,40);c.lineTo(4.6,44);c.moveTo(-3.6,40);c.lineTo(-2,33);c.lineTo(2,33);c.lineTo(3.6,40);c.moveTo(-2,33);c.lineTo(-4.6,29.6);c.moveTo(2,33);c.lineTo(4.4,29.6);break;
+   /* Chapitre VII et remplaçants (27 déc.) */
+   case'bain':wv(40,11);wv(45,11);c.moveTo(-3,22);c.lineTo(-3,33);c.quadraticCurveTo(-2,36,2,36);c.lineTo(7,36);c.quadraticCurveTo(7,32,3,31);c.lineTo(3,22);break;
+   case'fesse':c.moveTo(-11,45);c.lineTo(-5,38);c.moveTo(-5,38);c.bezierCurveTo(4,28,-6,20,4,22);c.bezierCurveTo(12,24,4,34,8,40);c.moveTo(5,44);c.lineTo(7,42);c.moveTo(10,45);c.lineTo(10,42);c.moveTo(12,39);c.lineTo(10,40);break;
+   case'cvague':c.moveTo(-11,44);c.quadraticCurveTo(-8,30,2,29);c.quadraticCurveTo(10,29,9,36);c.quadraticCurveTo(5,32,3,37);c.moveTo(-11,44);c.lineTo(11,44);for(const [x,y]of[[-6,24],[4,22],[11,27]]){c.moveTo(x+1,y);c.arc(x,y,1,0,TAU)}break;
+   case'barre':c.moveTo(-12,30);c.lineTo(12,26);c.moveTo(-12,34);c.lineTo(12,30);c.moveTo(-12,30);c.lineTo(-12,34);c.moveTo(12,26);c.lineTo(12,30);c.moveTo(-5,44);c.lineTo(0,38);c.lineTo(5,44);break;
+   case'encensoir':c.moveTo(0,21);c.lineTo(-6,33);c.moveTo(0,21);c.lineTo(6,33);c.moveTo(-7,33);c.lineTo(7,33);c.moveTo(-6,33);c.quadraticCurveTo(-7,43,0,43);c.quadraticCurveTo(7,43,6,33);c.moveTo(-3,46);c.lineTo(3,46);c.moveTo(0,31);c.quadraticCurveTo(-4,28,0,26);break;
+   case'cle':c.moveTo(1,27);c.arc(-5,27,6,0,TAU);c.moveTo(-1,31);c.lineTo(10,43);c.moveTo(6,39);c.lineTo(10,35);c.moveTo(9,42);c.lineTo(12,39);break;
+   case'pierre':c.moveTo(-2,44);c.lineTo(-7,38);c.lineTo(-4,29);c.lineTo(5,27);c.lineTo(9,35);c.lineTo(6,43);c.closePath();c.moveTo(-4,29);c.lineTo(1,35);c.lineTo(9,35);c.moveTo(-12,30);c.lineTo(-8,30);c.moveTo(-12,36);c.lineTo(-10,36);break;
+   case'premiere':bl(0,32,1.5);c.moveTo(1.5,39);c.arc(0,39,1.5,0,TAU);c.moveTo(-8,45);c.lineTo(8,45);c.moveTo(-11,26);c.lineTo(-8,28);c.moveTo(11,26);c.lineTo(8,28);c.moveTo(0,19);c.lineTo(0,21);break;
+   case'tableau':c.rect(-9,23,18,23);c.moveTo(-6,26);c.lineTo(6,26);c.moveTo(3,32);c.arc(0,32,3,0,TAU);c.moveTo(-6,43);c.quadraticCurveTo(-5,36,0,36);c.quadraticCurveTo(5,36,6,43);break;
+   case'poisson':c.moveTo(-10,34);c.quadraticCurveTo(-1,24,7,34);c.quadraticCurveTo(-1,44,-10,34);c.moveTo(7,34);c.lineTo(12,28);c.lineTo(12,40);c.closePath();c.moveTo(-4.4,32);c.arc(-5.4,32,1,0,TAU);break;
+   case'trone':c.moveTo(-7,45);c.lineTo(-7,25);c.quadraticCurveTo(0,19,7,25);c.lineTo(7,45);c.moveTo(-10,37);c.lineTo(10,37);c.moveTo(-10,37);c.lineTo(-10,45);c.moveTo(10,37);c.lineTo(10,45);break;
+   case'chutes':for(const [x,y]of[[-8,26],[0,32],[8,38]]){c.moveTo(x,y);c.lineTo(x,y+8);c.moveTo(x-3,y+5);c.lineTo(x,y+8);c.lineTo(x+3,y+5)}break;
+   case'pantin':c.moveTo(-10,22);c.lineTo(10,22);c.moveTo(-8,22);c.lineTo(-8,34);c.moveTo(8,22);c.lineTo(8,34);c.moveTo(3,28);c.arc(0,28,3,0,TAU);c.moveTo(0,31);c.lineTo(0,39);c.moveTo(-8,34);c.lineTo(0,34);c.lineTo(8,34);c.moveTo(-4,46);c.lineTo(0,39);c.lineTo(4,46);break;
+   case'duo':fl(-5.5,35,.9);fl(5.5,35,.9);c.moveTo(-10,45);c.lineTo(10,45);break;
+   case'indemne':c.moveTo(0,22);c.lineTo(9,26);c.quadraticCurveTo(9,40,0,46);c.quadraticCurveTo(-9,40,-9,26);c.closePath();c.moveTo(-4,33);c.lineTo(-1,37);c.lineTo(5,29);break;
+   case'voies':c.moveTo(0,46);c.lineTo(0,24);c.moveTo(-3,27);c.lineTo(0,23);c.lineTo(3,27);c.moveTo(0,38);c.quadraticCurveTo(-9,36,-9,27);c.moveTo(-12,30);c.lineTo(-9,26);c.lineTo(-6,30);c.moveTo(0,38);c.quadraticCurveTo(9,36,9,27);c.moveTo(6,30);c.lineTo(9,26);c.lineTo(12,30);break;
+   case'balance':c.moveTo(0,23);c.lineTo(0,45);c.moveTo(-5,45);c.lineTo(5,45);c.moveTo(-9,27);c.lineTo(9,27);for(const x of[-9,9]){c.moveTo(x,27);c.lineTo(x-4,36);c.quadraticCurveTo(x,40,x+4,36);c.closePath()}break;
+   case'gateau':c.moveTo(-10,32);c.lineTo(10,28);c.lineTo(10,41);c.lineTo(-10,45);c.closePath();c.moveTo(-10,38);c.lineTo(10,34);c.moveTo(3,29);c.lineTo(3,23);fl(3,20.5,.22);break;
+   case'trialL':ring(11);c.moveTo(3.4,34);c.arc(0,34,3.4,0,TAU);for(let i=0;i<8;i++){const a=i*TAU/8;c.moveTo(Math.cos(a)*5.4,34+Math.sin(a)*5.4);c.lineTo(Math.cos(a)*8.4,34+Math.sin(a)*8.4)}break;
    case'percer':c.arc(1,34,10,-2.55,2.55);c.moveTo(-13,34);c.lineTo(3.4,34);c.moveTo(-.8,29.8);c.lineTo(3.6,34);c.lineTo(-.8,38.2);break;
    case'marteler':c.save();c.translate(-1,29);c.rotate(-.5);c.rect(-7,-4,12,7.4);c.moveTo(5,-2.6);c.lineTo(8,-1);c.lineTo(8,1);c.lineTo(5,2);c.moveTo(-.6,-4);c.lineTo(-.6,-6);c.moveTo(-.6,3.4);c.lineTo(-.6,17);c.restore();c.moveTo(-10.6,38);c.lineTo(-4.4,38);c.moveTo(-7.5,38);c.lineTo(-7.5,46);break;
    case'ceinture':c.moveTo(-12,28.6);c.quadraticCurveTo(-6,31,-3,30.6);c.moveTo(-12,34);c.quadraticCurveTo(-6,36,-3,35);c.moveTo(12,28.6);c.quadraticCurveTo(6,31,3,30.6);c.moveTo(12,34);c.quadraticCurveTo(6,36,3,35);c.moveTo(-3,29.4);c.lineTo(3,29.4);c.lineTo(3.4,36);c.lineTo(-3.4,36);c.closePath();c.moveTo(-3,36);c.lineTo(-9,45);c.lineTo(-4.6,47);c.lineTo(0,37.4);c.lineTo(4.6,47);c.lineTo(9,45);c.lineTo(3,36);break;

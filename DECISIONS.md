@@ -344,3 +344,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C7, phase III, partie 2, lot 3 : Facile et Difficile complets (deux suites dures certaines après la première rage du Difficile) · docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md
 - 2026-12-27 · C1, l'anneau au nom effacé dans la main du Colosse redessiné en volume, une seule pièce commune (`LB.anneauNom`) aux trois endroits où il se voit (« anneau oui », Kevin) · docs/decisions/2026-12-27-anneau-colosse.md
 - 2026-12-27 · C6, l'écusson de la porte devient une plaque de fer forgé rivetée et ciselée (« Symbole mal intégré », Kevin) · docs/decisions/2026-12-27-c6-ecusson-porte.md
+- 2026-12-27 · Hauts faits du C7 (douze), remplaçants aux C1, C5 et C6, 7e paliers, « Une cloche pour les gouverner toutes » ; rien de loupable (Kevin) · docs/decisions/2026-12-27-succes-c7.md
