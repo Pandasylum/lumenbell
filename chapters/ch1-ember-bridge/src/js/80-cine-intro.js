@@ -5,7 +5,7 @@
 const DA=(()=>{
   const {TAU,rnd,B,lg,rect,poly}=DK,{tr,ligne}=KT,{vign}=LB.da,{cl,ez,lp,mk,glow,cam,embers}=LB.da,{XA,XB}=CK;
   /* la lune commune, dans les tons de l'intro ; nuages : BRP.nue ; sapins, pré, falaise, Clocher et congère : VALLEE (80-cine-vallee) */
-  const lune1=(c,L)=>LB.vol.lune(c,L[0],L[1],L[2],['#f8dcc0','#e0b29e','#b98084','#845468'],9),{nue}=BRP,{pins,pre,colonnes,clocher,congere}=VALLEE;
+  const lune1=(c,L)=>LB.vol.lune(c,L[0],L[1],L[2],['#f8dcc0','#e0b29e','#b98084','#845468'],9),{nue}=BRP,{pins,pre,clocher,congere,paroi}=VALLEE;
   /* ------------------------------------------------ 1 : la montagne ------------------------------------------------ */
   const L1=[742,128,92],VEI=[];
   /* flanc : arêtes et ravins en éventail depuis le cratère ; entre deux arêtes, une face vers la lune et une face d'ombre */
@@ -92,22 +92,23 @@ const DA=(()=>{
   /* le village et sa route : maisons, lampadaires et vie dans le kit (CK.logis, CK.fanal, CK.route, CK.vie), partagés avec l'outro */
   /* le village : chaque maison a son terrain (bord gauche, pied, largeur, graine, côté du long mur) ; aucune n'en touche une autre, et plus elle est haute dans l'image, plus elle est petite */
   const VILLAGE=[[138,417,31,3,1],[205,398,28,5,-1],[222,467,44,8,1],[258,381,25,11,1],[301,365,22,14,-1],[-62,484,52,21,1],[20,457,45,23,1],[259,423,32,26,-1],[96,445,40,29,-1],[284,467,43,33,-1],[314,417,31,37,1]];
-  /* la montagne du Clocher : celle de la fin (BRP.sommet), dans la lumière du soir ; à gauche, l'épaulement où le pont vient s'appuyer */
-  const SOIR2={sh:'#46305a',mo:'#735272',lit:'#b98892',ns:'#665084',nm6:'#a78cb0',nl:'#edd2d2',rim:'rgba(255,230,220,.8)'};
-  function montagne(c){const E=new Path2D('M744 346L786 341L812 337L842 322L900 640H676Q690 500 712 452Q738 424 743 380Z');c.save();c.clip(new Path2D('M676 640Q690 500 712 452L743 384V60H1160V640Z'));BRP.mont(c,1052,336,340,320,47,L2,SOIR2,.4);
-    c.save();c.clip(E);c.fillStyle=SOIR2.mo;c.fill(E);BRP.mont(c,816,262,330,400,43,L2,{...SOIR2,ns:SOIR2.sh,nm6:SOIR2.mo,nl:SOIR2.lit},0);c.restore();
-    BRP.sommet(c,932,218,1.32,1,-1,SOIR2);
-    /* au pied : des contreforts plus petits et plus sombres, puis l'ombre de la gorge qui monte */const F=new Path2D(E);F.rect(840,360,330,280);c.save();c.clip(F);
-    [[1010,418,190,5,0],[846,440,330,13,.1],[968,462,280,21,.2],[752,464,230,27,.26],[1070,470,260,37,.3],[884,488,240,41,.36]].forEach(([x,y,w,sd,o])=>{const f=h=>BRP.ton([h,'#2a1838'],o);BRP.mont(c,x,y,w,640-y,sd,L2,{sh:f(SOIR2.sh),mo:f(SOIR2.mo),lit:f(SOIR2.lit),ns:f(SOIR2.ns),nm6:f(SOIR2.nm6),nl:f('#d9b6be'),rim:'rgba(255,230,220,.25)'},.25)});
-    c.fillStyle=lg(c,0,366,0,520,[[0,'rgba(38,20,54,0)'],[.55,'rgba(38,20,54,.42)'],[1,'rgba(30,15,46,.74)']]);c.fillRect(670,360,500,290);c.restore();c.restore()}
+  /* les deux rives de la gorge, même roche vue de près (VALLEE.paroi). À droite, la montagne du Clocher : le contour de celle de la fin (BRP.SOM), dans la lumière du soir, et l'épaulement où le pont s'appuie */
+  const RIVE={ns:'#54406f',nm6:'#9a80a6',nl:'#e2c6ca',roc:['#2b1a3a','#604566','#aa8090']},nuitGorge=(c,x,w,a)=>{c.fillStyle=lg(c,0,380,0,530,[[0,'rgba(38,18,58,0)'],[.5,'rgba(38,18,58,'+a*.5+')'],[1,'rgba(30,13,48,'+a+')']]);c.fillRect(x,360,w,290)};
+  function montagne(c){const S=([u,v])=>[932-u*1.32,218+v*1.32],P=[[676,640],[690,500],[712,452],[743,384],[744,346],[770,342],...BRP.SOM.D.filter(p=>p[1]<91).reverse().map(S),...BRP.SOM.G.filter(p=>p[1]<151).map(S),[1160,640]];
+    BRP.sommet(c,932,218,1.32,1,-1,{sh:RIVE.roc[0],mo:RIVE.roc[1],lit:RIVE.roc[2],ns:RIVE.ns,nm6:RIVE.nm6,nl:RIVE.nl,rim:'rgba(255,230,220,.6)'});const ax=y=>932-6*Math.sin(y/17)-(y-219)*.04,crete=(x,y)=>{const u=(x-ax(y))/(34+(y-215)*.95)*3.4+.35*Math.sin(y/41)+7,f=u-Math.floor(u);return f<.42?f/.42:(1-f)/.58},pile=x=>cl(1-(x-748)/34),bas=y=>cl((y-219)/300);
+    paroi(c,P,(x,y)=>{const l=34+(y-215)*.95,s=(x-ax(y))/l;return lp(.74,.24,cl(.5+s*2.2))+(s<0?.08*Math.sin(s*9):.1*Math.sin(s*8+1))-.3*bas(y)-.3*pile(x)*(y>350?1:0)},(x,y)=>.98-.62*Math.pow(bas(y),1.15)-(y>350?.75*pile(x):0),RIVE,61,{pas:12,ax:932,crete,al:.62,n:[24,20,20]});nuitGorge(c,670,500,.62)}
+  /* à gauche, sous le village : à contre-jour, peu de neige */
+  function rive(c){const P=[[398,349],[388,372],[378,404],[362,434],[343,462],[330,486],[318,512],[312,560],[312,640],[470,640],[462,496],[440,446],[412,372],[408,352]];
+    paroi(c,P,(x,y)=>.52-.24*cl((x-330)/110)-.12*cl((y-360)/170),(x,y)=>.42-.34*cl((x-350)/70),RIVE,29,{pas:9,ax:300,n:[7,8,9]});nuitGorge(c,300,190,.5);
+    /* le bord du pré : la terre, puis l'herbe qui déborde */const r=rnd(8),B=[];for(let i=0;i<7;i++)for(let u=0;u<1;u+=.25)B.push([lp(P[i][0],P[i+1][0],u),lp(P[i][1],P[i+1][1],u)]);const bord=(a,b,col)=>poly(c,[...B.map(([x,y])=>[x-4.5,y-3]),...B.slice().reverse().map(([x,y],i)=>[x+a+b*r(),y+1+3*r()])],col);bord(2.5,4,'#2c1a38');bord(0,4,'#4b3357');bord(-3,2.4,'#5f4363')}
   function vallee2(c){ /* flancs de la gorge, route, villages, Clocher */
     const G=new Path2D('M-190 462L-80 462Q60 448 150 420Q250 382 330 354L398 346L412 372Q404 410 440 446Q462 496 470 640H-190Z');
     const gorge=new Path2D('M380 366Q430 392 456 470L460 640H716L716 470Q716 396 780 366Z');c.save();c.clip(gorge);c.fillStyle=lg(c,0,366,0,560,[[0,'#7a4a68'],[.45,'#3c2048'],[1,'#160b26']]);c.fillRect(370,360,420,290);c.restore();
-    colonnes(c,G,[330,340,150,300],31,-1,['#1d1030','#5a3d62','#b98d9b']);montagne(c);
+    montagne(c);
     /* dessus herbeux : ruban clair qui suit la crête */
     c.save();c.clip(G);c.strokeStyle='#6f4c6c';c.lineWidth=26;c.stroke(G);c.strokeStyle='#a87a86';c.lineWidth=2.4;c.stroke(G);c.restore();
     /* pentes de prairie à gauche, où vivent les villages */
-    const pente=CK.crete(c,[[-190,476],[-60,462],[60,448],[150,432],[240,408],[330,372],[396,356],[404,372],[380,420],[330,470]],['#7a5270','#563a5e','#3f2a50'],91,-1,640,'rgba(255,214,200,.45)');pre(c,G,[-190,350,470,500],150,61,.62);pre(c,pente,[-190,390,440,520],220,62,.8);
+    const pente=CK.crete(c,[[-190,476],[-60,462],[60,448],[150,432],[240,408],[330,372],[396,356],[404,372],[380,420],[330,470]],['#7a5270','#563a5e','#3f2a50'],91,-1,640,'rgba(255,214,200,.45)');pre(c,G,[-190,350,470,500],150,61,.62);pre(c,pente,[-190,390,440,520],220,62,.8);rive(c);
     /* quelques sapins sur la crête, derrière la route du Clocher */
     CK.foret(c,762,800,342,15,13,75,-1,'#2c1b42','rgba(206,152,152,.55)');
     c.lineCap='round';c.lineJoin='round';
@@ -117,6 +118,16 @@ const DA=(()=>{
     /* le Clocher : tour de garde en pierre, la congère à son pied, baie allumée en couleur */
     c.save();c.translate(932,218);congere(c);c.restore();c.save();c.translate(932,219);c.scale(1/3,1/3);clocher(c);c.restore();
     pins(c,-190,60,452,40,16,71,-1);}
+  /* les pieds du pont pris dans la roche : des blocs encastrés devant le bord de chaque pile, leur neige, et l'ombre du pont sur la rive de droite */
+  function culees(c){const r=rnd(77);c.save();c.beginPath();c.rect(752,366,60,140);c.clip();for(let i=0;i<6;i++){c.fillStyle='rgba(20,9,36,.13)';poly(c,[[752,366],[757+i*4,366],[764+i*6,430],[760+i*7,500],[752,500]],'rgba(20,9,36,.13)')}c.restore();
+    /* la roche monte contre la pile et mord sur son bord */
+    for(const [P,sd,k] of [[[[756,364],[753,379],[758,391],[750,402],[753,416],[745,427],[749,441],[739,452],[744,466],[731,475],[734,488],[722,494],[718,506],[722,518],[712,530],[708,548],[812,548],[812,476],[803,452],[806,434],[794,418],[796,402],[784,392],[781,378],[770,371]],71,.3],[[[391,366],[395,380],[390,394],[398,406],[394,420],[403,432],[399,447],[409,457],[405,470],[418,479],[414,490],[426,495],[434,506],[430,518],[442,530],[446,548],[340,548],[340,500],[366,440],[378,410],[384,384]],73,.36]]){
+      const n=12;c.save();c.translate(sd===71?-2.4:2.4,1.6);c.fillStyle='rgba(16,7,30,.34)';c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.fill();c.restore();
+      paroi(c,P,(x,y)=>k+.16*Math.sin(y/9+x/14)-.14*cl((y-380)/120),()=>.14,RIVE,sd,{pas:8,ax:sd===71?0:900,n:[7,3,6]});
+      /* l'arête, et la neige sur chaque redan */for(let i=0;i<n;i++){const a=P[i],b=P[i+1],pl=Math.abs(b[0]-a[0])>5;if((sd===71)===(b[0]<a[0])&&pl){const z=1.6+1.4*r();poly(c,[[a[0],a[1]-.4],[lp(a[0],b[0],.5),lp(a[1],b[1],.5)-z],[b[0],b[1]-z*.7],[b[0]+(sd===71?-1:1),b[1]+.8],[lp(a[0],b[0],.5),lp(a[1],b[1],.5)+1.4]],'#cdb2c0')}else ligne(c,[a,b],'rgba(196,152,164,.45)',.7)}}
+    /* fondue dans la rive : même nuit, bords perdus */c.globalCompositeOperation='source-atop';nuitGorge(c,330,500,.6);c.globalCompositeOperation='destination-out';for(const [a,b,x,y,w,h] of [[774,808,770,340,60,230],[380,352,330,340,52,230]]){c.fillStyle=lg(c,a,0,b,0,[[0,'rgba(0,0,0,0)'],[1,'#000']]);c.fillRect(x,y,w,h)}c.fillStyle=lg(c,0,498,0,536,[[0,'rgba(0,0,0,0)'],[1,'#000']]);c.fillRect(320,498,520,60);c.globalCompositeOperation='source-over';
+    /* quelques pierres du pont, prises dans la roche */const O=BRP.O('#22142e','#573c5e','#a87e8c');for(const [x,y,z,a] of [[741,489,8,.2],[757,482,6,-.3],[751,493,5,.4],[408,490,8,-.2],[394,483,6,.3]]){c.fillStyle='rgba(16,7,30,.42)';c.beginPath();c.ellipse(x+1.5,y+1,z*1.4,z*.4,0,0,TAU);c.fill();BRP.morceau(c,r,x,y,BRP.moellon(r,z,z*.6),z*.9,[a*2,0,a],-1,O,0,0)}
+    for(let i=0;i<22;i++){const s=i%2,x=s?742+34*r():380+34*r(),y=486+8*r(),z=1+2.2*r();poly(c,[[x-z,y],[x-z*.4,y-z],[x+z*.6,y-z*.7],[x+z,y]],['#33203f','#5b4060','#7d5d74'][r()*3|0])}}
   function iVal(c,p,t){CK.scene('i2');const u=ez((p-.46)/.5),z=lp(1,3.1,u),fx=lp(480,566,u),fy=lp(270,376,u);
     CK.plan(c,lp(1,1.5,u),fx,fy,.4,c=>{CK.put(c,'ciel',[XA,-70,XB,440],c=>{c.fillStyle=lg(c,0,-40,0,400,[[0,'#0d1336'],[.36,'#2b2958'],[.64,'#674370'],[.86,'#b06d72'],[1,'#dc9c84']]);c.fillRect(XA,-70,XB-XA,520);CK.brosse(c,-20,400,'rgba(110,120,214,.03)','rgba(255,170,150,.03)');CK.etoiles(c,170,9,260);colGlow(c,L2[0],L2[1],L2[2]*1.9,'224,150,140',.2);lune1(c,L2);nue(c,520,166,340,32,12,'198,142,146','88,58,108');nue(c,30,206,300,32,22,'214,160,154','104,68,112');nue(c,1010,96,240,26,31,'144,102,130','66,48,96')});CK.scint(c,t,22,8,150)});
     CK.plan(c,lp(1,2,u),fx,fy,.8,c=>CK.put(c,'loin',[XA,200,XB,490],c=>{const C={sh:'#745078',mo:'#8e6884',lit:'#c4919a',ns:'#7c6294',nm6:'#ba9eba',nl:'#f3dcda',rim:'rgba(255,232,222,.8)'};[[-120,268,320,3],[70,214,360,7],[10,276,220,9],[190,262,280,11],[330,292,240,13],[470,258,300,17],[560,222,400,27],[660,276,260,19],[790,250,300,5],[900,284,260,15],[1080,236,380,23]].forEach(([x,y,w,s])=>BRP.mont(c,x,y,w,440-y,s,L2,C,.3));CK.voile(c,268,372,'232,160,148',.78);
@@ -124,7 +135,7 @@ const DA=(()=>{
     c.save();cam(c,z,fx,fy);
     CK.put(c,'gorge',[XA,56,XB,640],c=>{vallee2(c);VI=VILLAGE.map(m=>CK.logis(c,...m))});
     if(VI)CK.vie(c,VI,t);
-    CK.put(c,'pont',[384,300,760,496],c=>{fondArche(c);pontV(c)},lp(1,2.4,LB.dpr>1.6?.6:1));
+    CK.put(c,'pont',[384,300,760,496],c=>{fondArche(c);pontV(c)},lp(1,2.4,LB.dpr>1.6?.6:1));CK.put(c,'culees',[336,358,816,550],culees,lp(1,2.4,LB.dpr>1.6?.6:1));
     /* la braise remonte sous l'arche : le lac et le four respirent */
     const f=ez((p-.45)/.4);c.save();c.clip(new Path2D(AR+'Z'));c.fillStyle='rgba(14,5,26,'+.55*(1-f)+')';c.fillRect(440,360,260,140);for(let i=0;i<5;i++){const y=474+i*3,w=18+i*8+6*Math.sin(t*2+i);c.globalAlpha=(.3+.4*f)*(.6+.4*Math.sin(t*1.7+i*2));c.fillStyle='#ffe0a0';c.beginPath();c.ellipse(607+Math.sin(t+i)*3,y,w*.4,.8,0,0,TAU);c.fill()}c.globalAlpha=1;
       if(!reduce)for(let i=0;i<14;i++){const q=(t*(.12+(i%4)*.03)+i*.171)%1,x=490+(i*67)%170+Math.sin(q*9+i)*5,y=484-q*96,r=(1-q)*1.5*f;if(r>.2)poly(c,[[x,y-r*2],[x+r,y],[x,y+r],[x-r,y]],i%3?'#ff9a45':'#ffe8a4')}c.restore();
