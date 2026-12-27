@@ -13,7 +13,7 @@ NOM={1:'première partie',2:'deuxième partie',3:'troisième partie'}
 MUS={1:'c7-p3-1.mp3',2:'c7-p3-2.mp3',3:'c7-p3-3-1.mp3'}
 def finale():  # la forme finale validée, enfermée : ses noms (salle, Umbryn sans décalage) ne touchent pas ceux du combat
     s=''.join(('\n'+rd(Q+'src-umbryn/'+f)) for f in ('sommet7.js','umbryn.js','lieu.js','salle7.js','colosse.js','debris.js'))
-    s=un(s,'return{petit,jour,fus,','return{doigtsU:mainU,petit,jour,fus,') if 0 else s
+    s=un(s,'return{petit,jour,fus,','return{ride,pores,perle,petit,jour,fus,')  # sa peau, reprise par la grande main (main7.js)
     s=un(s,"},main,pouce,barbe,puits,","},main,pouce,doigt,Q,barbe,puits,")
     e=rd(Q+'src-umbryn/scene2.js');e=e.replace('LB.dpr=Math.max(2,LB.dpr||1);','')
     # la lanterne et le Veilleur viennent du combat ; ce qui casse se choisit coup par coup (o.casse)
