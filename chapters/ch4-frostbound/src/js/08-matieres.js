@@ -19,14 +19,36 @@ const {lisse}=LB.vol.trace;
 const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
 const brise=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
 const {forme}=LB.vol.trace;
-/* rangs de pierres dans une forme : ton par bloc (vf(x,y) de 0 à 1), arête claire dessus, joint sombre, éclats, touches */
-function rangs(c,p,b,hh,sw,vf,seed,o){o=o||{};const r=rn(seed),rr=o.r||'pierre',J=o.j||1.4;c.save();if(p)c.clip(p);c.fillStyle=T(rr,o.joint==null?.06:o.joint);c.fillRect(b[0],b[1],b[2],b[3]);
+/* le même ton, en #rrggbb, pour les pièces communes */
+const hexa=(r,v)=>'#'+ramp(R[r],cl(v)).map(n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,'0')).join('');
+/* une pierre du chapitre : LB.pierre dans les tons de la nuit ; F(u, v) sa face, l et h sa taille vraie, v sa clarté, q son tirage, s le côté de la lune */
+const PIR={lis:'226,242,240',nuit:'4,12,34'},bloc=(c,F,l,h,v,q,s)=>LB.pierre(c,F,l,h,.5,q,s||1,{...PIR,pal:[hexa('pierre',v-.24),hexa('pierre',v),hexa('pierre',v+.3)]});
+/* rangs de pierres dans une forme : ton par bloc (vf(x,y) de 0 à 1), joint sombre ; chaque pierre est taillée (LB.pierre). F(x, y) déforme le mur (fuite) ; o.r : une autre matière, posée en aplats */
+function rangs(c,p,b,hh,sw,vf,seed,o){o=o||{};const r=rn(seed),rr=o.r||'pierre',J=o.j||1.4,W=o.F||((x,y)=>[x,y]);c.save();if(p)c.clip(p);else if(!o.F){c.beginPath();c.rect(...b);c.clip()}c.fillStyle=T(rr,o.joint==null?.06:o.joint);if(o.F)poly(c,[W(b[0],b[1]),W(b[0]+b[2],b[1]),W(b[0]+b[2],b[1]+b[3]),W(b[0],b[1]+b[3])],c.fillStyle);else c.fillRect(b[0],b[1],b[2],b[3]);
   for(let y=b[1]-r()*hh*.4;y<b[1]+b[3];){const h=hh*(.84+r()*.32);for(let x=b[0]-r()*sw;x<b[0]+b[2];){const w=sw*(.6+r()*.8),m=x+w/2,v=vf(m,y+h/2)+(r()-.5)*(o.bruit==null?.1:o.bruit),j=J/2;
-      const q=[[x+j,y+j+r()],[x+w-j,y+j+r()],[x+w-j-r(),y+h-j],[x+j+r(),y+h-j]];poly(c,q,T(rr,v));
+      if(rr==='pierre'){const X=x+j,Y=y+h-j,l=w-J,k=h-J;if(y+h>b[1]&&x+w>b[0])bloc(c,(u,z)=>W(X+l*u,Y-k*z),l,k,v,r,o.s)}
+      else{const q=[[x+j,y+j+r()],[x+w-j,y+j+r()],[x+w-j-r(),y+h-j],[x+j+r(),y+h-j]];poly(c,q,T(rr,v));
       c.fillStyle=T(rr,v+.2,.75);c.fillRect(x+j+1,y+j+.3,w-J-2,J*.8);if(r()<.6){c.fillStyle=T(rr,v-.12,.6);c.fillRect(x+j+1,y+h-J*1.6,w-J-2,J)}
-      if(r()<.35){const u=x+w*(.2+r()*.5);c.fillStyle=T(rr,v+(r()<.5?.12:-.12),.6);poly(c,[[u,y+h*.35],[u+w*.24,y+h*.3],[u+w*.18,y+h*.6],[u-2,y+h*.62]],c.fillStyle)}
+      if(r()<.35){const u=x+w*(.2+r()*.5);c.fillStyle=T(rr,v+(r()<.5?.12:-.12),.6);poly(c,[[u,y+h*.35],[u+w*.24,y+h*.3],[u+w*.18,y+h*.6],[u-2,y+h*.62]],c.fillStyle)}}
       x+=w}y+=h}
-  B(c,null,b,Math.round(b[2]*b[3]/900),T(rr,.95,o.touche==null?.13:o.touche),seed*3+1,o.an==null?-.3:o.an,hh*1.6,hh*.16);B(c,null,b,Math.round(b[2]*b[3]/800),T(rr,0,.2),seed*5+1,o.an==null?-.3:o.an,hh*1.8,hh*.22);c.restore()}
+  if(rr!=='pierre'){B(c,null,b,Math.round(b[2]*b[3]/900),T(rr,.95,o.touche==null?.13:o.touche),seed*3+1,o.an==null?-.3:o.an,hh*1.6,hh*.16);B(c,null,b,Math.round(b[2]*b[3]/800),T(rr,0,.2),seed*5+1,o.an==null?-.3:o.an,hh*1.8,hh*.22)}c.restore()}
+/* un fût rond, en assises : c déjà posé au pied, sd le côté du jour, k sa part de lumière, h la hauteur (au-dessus de sa moitié, les lits se voient d'en dessous), lum(a) la clarté à l'angle a */
+const lumR=(sd,k)=>a=>.13+.05*Math.cos(a)+.62*k*Math.pow(Math.max(0,(Math.sin(a)*sd-.05)/.95),1.25);
+function rond(c,sd,k,q,h,lum){lum=lum||lumR(sd,k);
+  /* une assise : de y0 (bas) à y1 (haut), rayons r0 et r1, n pierres sur le tour, cb : la courbure vue d'en bas */
+  const assise=(y0,y1,r0,r1,n,ph,dv)=>{const cb=(y0+y1)/2<-(h*.55)?-.08:.05;c.fillStyle=T('pierre',.03);poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],c.fillStyle);const d=Math.PI/n;for(let i=-1;i<=n;i++){let a=-Math.PI/2+(i+ph)*d,e=a+d;a=Math.max(-Math.PI/2,a+.02);e=Math.min(Math.PI/2,e-.02);if(e-a<.12)continue;const m=(a+e)/2,R0=(r0+r1)/2,l=Math.max(3,(Math.sin(e)-Math.sin(a))*R0);
+      bloc(c,(u,v)=>{const g=a+(e-a)*u,r=lp(r0,r1,v);return[Math.sin(g)*r,lp(y0-.5,y1+.5,v)+Math.cos(g)*r*cb]},l,y0-y1-1,lum(m)+(dv||0)+(q()-.5)*.08,q,sd)}};
+  const ro=(y0,y1,r0,r1)=>{/* le rond : ses bords tournent à l'ombre, un reflet froid court le long du jour */const g=c.createLinearGradient(-r0,0,r0,0),A=sd>0?[[0,.62],[.22,.3],[.6,0],[.9,0],[1,.3]]:[[0,.3],[.1,0],[.4,0],[.78,.3],[1,.62]];for(const [u,a] of A)g.addColorStop(u,'rgba(3,9,28,'+a+')');poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],g);const L=c.createLinearGradient(-sd*r0,0,sd*r0,0);for(const [u,a] of [[0,0],[.5,.02],[.68,.2],[.84,.62],[.93,.5],[1,.12]])L.addColorStop(u,'rgba(150,200,220,'+a*k+')');poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],L)};
+  return{assise,ro}}
+/* le dessus d'une dalle déjà peinte : F(u, v) sa face, z son chanfrein, hy sa hauteur à l'écran, m sa clarté, r son tirage */
+function dalle(c,F,z,hy,m,r){/* l'épaisseur : chanfrein du bas et du côté à l'ombre ; méplats, piqûres, coin écorné */poly(c,[F(0,1),F(1,1),F(1-z/90,1-z/hy),F(z/90,1-z/hy)],'rgba(4,14,40,.3)');poly(c,[F(1,0),F(1,1),F(1-z/70,1-z/hy),F(1-z/70,.06)],'rgba(4,14,40,.2)');
+      for(let j=0;j<3;j++){const u=.06+.6*r(),v=.12+.4*r(),w=.14+.22*r(),t=.24+.26*r();poly(c,[F(u,v),F(u+w,v+t*.16),F(u+w*.86,v+t),F(u+w*.14,v+t*.84)],r()<.5?T('pierre',.4+.45*m,.11):'rgba(4,14,40,.1)')}for(let j=0;j<5;j++){const p=F(.05+.9*r(),.1+.75*r());c.fillStyle=r()<.6?'rgba(4,14,40,.4)':T('neige',.8,.2);c.fillRect(p[0],p[1],1+1.5*r(),.9)}
+      if(r()<.2){const g=r()<.5?0:1,k=g?-1:1,w=.04+.05*r(),t=.25+.25*r();poly(c,[F(g,1),F(g+k*w*1.5,1),F(g+k*w*.8,1-t*.6),F(g,1-t)],'rgba(4,14,40,.55)');brise(c,[F(g+k*w*1.5,1),F(g+k*w*.8,1-t*.6),F(g,1-t)],T('neige',.8,.3),.8)}}
+/* un rang de claveaux le long d'une ligne L : de e0 à e1 au-dehors (la gauche du trait), chaque pierre longue d'environ l */
+function claveaux(c,L,e0,e1,l,vf,r,s){const S=[0];for(let i=1;i<L.length;i++)S.push(S[i-1]+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const t=S[S.length-1],n=Math.max(1,Math.round(t/l)),at=(d,e)=>{let i=1;while(i<L.length-1&&S[i]<d)i++;const a=L[i-1],b=L[i],q=S[i]-S[i-1]||1,u=(d-S[i-1])/q,N=k=>{const p=L[Math.max(0,k-1)],o=L[Math.min(L.length-1,k+1)],z=Math.hypot(o[0]-p[0],o[1]-p[1])||1;return[(o[1]-p[1])/z,-(o[0]-p[0])/z]},m=N(i-1),w=N(i);return[lp(a[0],b[0],u)+lp(m[0],w[0],u)*e,lp(a[1],b[1],u)+lp(m[1],w[1],u)*e]};
+  for(let i=0;i<n;i++){const p=at((i+.5)*t/n,e0);bloc(c,(u,v)=>at((i+.02+.96*u)*t/n,lp(e0,e1,v)),t/n,e1-e0,vf(p[0],p[1])+(r()-.5)*.09,r,s||1)}}
+/* le bois et le fer du chapitre : la trousse commune, dans la nuit */
+const BO={...LB.bois.de({bois:['#0a0d1a','#181c2e','#2b2d40','#46444f','#726a6c','#b0a699'],fer:R.fer}),pose:LB.bois.pose,rectP:LB.bois.rectP};
 /* corniche de neige : bourrelet peint en trois tons, lèvre qui déborde ; le clair est du côté s (1 : droite) */
 function neige(c,x0,x1,y,h,seed,s){const r=rn(seed),w=x1-x0,n=Math.max(3,Math.round(w/16)),H=[],L=[];for(let i=0;i<=n;i++){const u=i/n,e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*.96+.02))),.35);H.push([x0-3+(w+6)*u,y-h*e*(.65+r()*.5)]);L.push([x1+3-(w+6)*u,y+h*(.12+r()*.42)])}
   const P=H.concat(L);lisse(c,P,1);c.fillStyle=T('neige',.42);c.fill();c.save();c.clip();c.translate((s||1)*-1.2,-h*.3);lisse(c,P,1);c.fillStyle=T('neige',.74);c.fill();c.translate((s||1)*2,-h*.26);lisse(c,P,1);c.fillStyle=T('neige',.98);c.fill();c.restore()}
@@ -36,17 +58,8 @@ function glacons(c,x0,x1,y,len,seed,pas){const r=rn(seed);for(let x=x0+r()*6;x<x
 function cristal(c,x,y,a,l,w,v){if(l<1)return;v=v||0;c.save();c.translate(x,y);c.rotate(a);const t=l*.74;
   poly(c,[[-w,0],[-w*.86,-t],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.3+v));poly(c,[[w*.2,0],[w*.3,-t*.94],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.74+v));poly(c,[[-w*.35,0],[-w*.25,-t],[-w*.1,-l],[w*.3,-t*.94],[w*.2,0]],T('glace',.5+v));
   poly(c,[[-w*.86,-t],[-w*.1,-l],[-w*.25,-t]],T('glace',.88+v));c.strokeStyle=T('glace',1,.85);c.lineWidth=Math.max(.7,w*.16);c.beginPath();c.moveTo(w,-1);c.lineTo(w*.9,-t*.9);c.lineTo(-w*.1,-l);c.stroke();c.restore()}
-/* pic : aiguille rocheuse à facettes, versant de lune (s) et versant d'ombre, coulées de neige */
-function pic(c,x,base,w,h,r,o){const s=o.s||1,rr=o.r||'loin',k=o.k,m=o.m,ap=[x,base-h],n=4,Sp=[ap],Cl=[ap],Om=[ap];let a=x,b=x,d=x;
-  for(let i=1;i<=n;i++){const u=i/n,y=base-h*(1-u);a=x+s*w*.12*Math.sin(i*2.4+x)*u+(r()-.5)*w*.08;b=x+s*w*.5*Math.pow(u,1.12)*(1+(r()-.5)*.26);d=x-s*w*.55*Math.pow(u,1.05)*(1+(r()-.5)*.26);Sp.push([a,y+(r()-.5)*h*.04]);Cl.push([b,y+(r()-.5)*h*.09]);Om.push([d,y+(r()-.5)*h*.09])}
-  Sp[n][1]=Cl[n][1]=Om[n][1]=base;
-  poly(c,Cl.concat(Sp.slice(1).reverse()),T(rr,m+k));poly(c,Om.concat(Sp.slice(1).reverse()),T(rr,m-k*.55));
-  for(let i=1;i<n;i++){poly(c,[Sp[i],Cl[i],[lp(Sp[i+1][0],Cl[i+1][0],.45),Sp[i+1][1]]],T(rr,m+k*(1.35+.3*r())));poly(c,[Sp[i-1],Sp[i],[lp(Sp[i][0],Cl[i][0],.6),Cl[i][1]]],T(rr,m+k*(.55+.4*r())));
-    poly(c,[Sp[i],Om[i],[lp(Sp[i+1][0],Om[i+1][0],.4),Sp[i+1][1]]],T(rr,m-k*(.95+.3*r())));poly(c,[Sp[i-1],Sp[i],[lp(Sp[i][0],Om[i][0],.5),Om[i][1]]],T(rr,m-k*(.2+.3*r())))}
-  /* neige accrochée au sommet et dans les couloirs */
-  poly(c,[ap,[lp(Sp[1][0],Cl[1][0],.95),Cl[1][1]-2],[lp(Sp[1][0],Cl[1][0],.6),Cl[1][1]+h*.1],[lp(Sp[1][0],Cl[1][0],.35),Cl[1][1]-h*.02],[Sp[1][0],Sp[1][1]+h*.12]],T('neige',.96,o.a||1));poly(c,[ap,[lp(Sp[1][0],Om[1][0],.9),Om[1][1]-1],[lp(Sp[1][0],Om[1][0],.5),Om[1][1]+h*.05],[Sp[1][0],Sp[1][1]+h*.12]],T('neige',.4,o.a||1));
-  for(let i=0;i<3;i++){const u=.38+i*.17,q=r(),x1=lp(Sp[2][0],Cl[3][0],.2+q*.6),y1=base-h*(1-u);poly(c,[[x1,y1],[x1+s*w*.03,y1+h*.02],[x1+s*w*.07,y1+h*.17],[x1+s*w*.02,y1+h*.14]],T('neige',.9,.8*(o.a||1)))}
-  brise(c,[Cl[2],Cl[1],ap],T(rr,1,.7),1.1)}
+/* pic : un mont à facettes et ravins (LB.vol.mont), la neige tient sur le haut ; o.m sa clarté, o.k son contraste, o.s le côté de la lune */
+function pic(c,x,base,w,h,r,o){const rr=o.r||'loin',m=o.m,k=o.k*1.7;LB.vol.mont(c,x,base-h,w,h+4,1+(r()*900|0),[x+(o.s||1)*900,0],{sh:hexa(rr,m-k),mo:hexa(rr,m),lit:hexa(rr,m+k),ns:hexa(rr,m+k*.35),nm6:hexa('neige',.55+m*.3),nl:hexa('neige',.98),rim:T('neige',1,.6)},o.ne||.5)}
 /* tour de l'ordre, en pierres posées sur l'ellipse que voit un œil à eye (LB.vol.revol) ; (x, by) pied, s échelle, side : côté de la lune. Même silhouette que LB.da.fleche */
 function tour(c,x,by,s,o){o=o||{};const side=o.side||1,Rp=o.R||R.pierre,Rt=o.Rt||R.pierre,base={eye:-60,D:420,side,R:Rp},f=o.fin||1;c.save();c.translate(x,by-8*s);c.scale(s,s);let v;
   const lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(Math.sin(a)*side-.1)/.9),1.3);
@@ -64,4 +77,4 @@ function tour(c,x,by,s,o){o=o||{};const side=o.side||1,Rp=o.R||R.pierre,Rt=o.Rt|
   c.restore()}
 /* nappe de lumière sur un calque : fond en bas d'une forme */
 const voile=(c,y0,y1,col,a0,a1,x0,x1)=>{c.fillStyle=lg(c,0,y0,0,y1,[[0,css(col,a0)],[1,css(col,a1)]]);c.fillRect(x0==null?-E:x0,Math.min(y0,y1),(x1==null?960+2*E:x1-x0),Math.abs(y1-y0))};
-return{E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,neige,glacons,cristal,pic,tour,voile}})();
+return{E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,BO,hexa,neige,glacons,cristal,pic,tour,voile}})();

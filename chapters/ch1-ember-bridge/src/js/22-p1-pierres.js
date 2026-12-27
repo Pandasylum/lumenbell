@@ -133,16 +133,8 @@ const bouffe=(s,T,f)=>LB.cacheLayer(200,176,c=>{const q=rnd(s),N=[];for(let i=0;
   for(const [x,y,r] of N){const w=q()*6,bas=cl((y-46)/90),J=T[0].split(',').map((v,k)=>Math.round(lp(+v,+T[1].split(',')[k],bas*.7))).join(','),g=c.createLinearGradient(x+r*.4,y-r,x-r*.3,y+r*.95);g.addColorStop(0,'rgba('+J+',1)');g.addColorStop(.42,'rgba('+T[1]+',.95)');g.addColorStop(.75,'rgba('+T[2]+',.5)');g.addColorStop(1,'rgba('+T[2]+',0)');
     c.fillStyle=g;c.beginPath();for(let k=0;k<=34;k++){const a=k/34*TAU,R=r*(1+.07*Math.sin(a*3+w)+.045*Math.sin(a*7+w*2)+.02*Math.sin(a*13+w));c.lineTo(x+Math.cos(a)*R*1.08,y+Math.sin(a)*R)}c.fill()}
   if(f){c.globalCompositeOperation='source-atop';const g=c.createRadialGradient(100,176,8,100,150,92);g.addColorStop(0,'rgba('+f+',.85)');g.addColorStop(.5,'rgba('+f+',.4)');g.addColorStop(1,'rgba('+f+',0)');c.fillStyle=g;c.fillRect(0,0,200,176)}},{k:1.5});
-/* un mont isolé : des arêtes et des ravins en éventail depuis la cime, brisés en facettes ; claires quand elles regardent la lune L, la neige tient sur le haut et descend dans les ravins.
-   C : {sh, mo, lit} la roche, {ns, nm6, nl} la neige (ombre, moyen, clair, en #hex), rim le fil de lune ; ne : jusqu'où descend la neige (0 à 1) */
-function mont(c,x,y,w,h,seed,L,C,ne){const q=rnd(seed*31+7),n=w>300?13:11,M=13,d=L[0]>x?1:-1,A=[],pr=[C.sh,C.mo,C.lit],pn=[C.ns,C.nm6,C.nl];
-  const am=[];for(let i=0;i<n;i++){const bord=i===0||i===n-1,u=bord?i/(n-1)*2-1:(i+(q()-.5)*.8)/(n-1)*2-1,S=[],b=q()*1.2-.6;let z=0;am.push(.4+q());for(let j=0;j<=M;j++){const t=j/M;z+=(q()-.5)*(bord?.12:.5)*w/n*(j?1:0);S.push([x+u*w*.5*Math.pow(t,.94)+(bord?z*1.1:z*1.5)+(i%2?0:b*w/n*t),y+h*t+(j?(q()-.5)*h*.035:0)+(i%2?h*.03*Math.min(1,t*4):0)])}A.push(S)}
-  const f=new Path2D();[...A[0],...A[n-1].slice().reverse()].forEach((p,i)=>i?f.lineTo(...p):f.moveTo(...p));f.closePath();c.save();c.fillStyle=C.mo;c.fill(f);c.clip(f);
-  for(let i=0;i<n-1;i++){const P=A[i],D=A[i+1],u=(i+.5)/(n-1)*2-1,s=(i%2?-1:1)*d;   /* le côté du ravin qui regarde la lune */
-    for(let j=0;j<M;j++){const t=(j+.5)/M,a=P[j],b=D[j],g=D[j+1],e=P[j+1],k0=.46+.2*am[i]*s*(1-.45*t)+.3*Math.max(-.8,Math.min(.8,u*d*2.2)),v=(q()-.5)*.26,m=q()<.5,F=(p,k,dt)=>{const nv=t+dt<ne*(.72+.5*am[i])+(q()-.5)*.1+(s<0?.08:-.05),o=ton(nv?pn:pr,cl(nv?k+.14:k));poly(c,p,o);c.strokeStyle=o;c.lineWidth=.6;c.stroke()};
-      if(m){F([a,b,g],k0+v,-.02);F([a,g,e],k0-v*.7,.02)}else{F([a,b,e],k0+v,-.02);F([b,g,e],k0-v*.7,.02)}
-      if(q()<.4){const U=.2+.5*q(),X=lp(a[0],b[0],U),Y=lp(a[1],e[1],q()),l=w*(.012+.02*q());poly(c,[[X,Y],[X+l,Y+l*.5],[X+l*.3,Y+l*1.5]],ton(t<ne-.06&&q()<.6?pn:pr,cl(k0+(q()<.5?.2:-.2))))}}}
-  c.restore();const R=d>0?A[n-1]:A[0];c.lineCap='round';for(let j=0;j<M*.75;j++){c.globalAlpha=(1-j/M)*.8;line(c,[R[j],R[j+1]],C.rim,1.2)}c.globalAlpha=1}
+/* un mont isolé : la pièce commune (shared/js/33-lointains.js) */
+const mont=LB.vol.mont;
 /* une dalle du tablier : joint creusé, arête haute claire, bord bas dans l'ombre, coins éclatés, usure ; discret, pour que les sorts restent lisibles */
 function dalle(c,Q,j,q){const [a,b,d,e]=Q,F=(u,v)=>[lp(lp(a[0],b[0],u),lp(e[0],d[0],u),v),lp(a[1],e[1],v)],h=e[1]-a[1],l=b[0]-a[0],z=.55+j*.12;
   /* méplats usés */for(let i=0;i<3;i++){const u=.06+.66*q(),v=.1+.4*q(),w=.14+.24*q(),t=.25+.3*q();poly(c,[F(u,v),F(u+w,v+t*.15),F(u+w*.86,v+t),F(u+w*.16,v+t*.85)],q()<.5?lit(.045):nuit(.075))}
