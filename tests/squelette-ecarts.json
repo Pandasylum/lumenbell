@@ -159,7 +159,10 @@
    "phase1 calques": 215,
    "phase1 clarte": 43,
    "phase1 criard": 4.9,
-   "phase1 mpx": 17
+   "phase1 mpx": 17,
+   "phase2 calques": 62,
+   "phase2 mpx": 6.7,
+   "phase2 traces": 2222
   },
   "code": {
    "copie 10-montee.js = ch1/02-core.js": 8,
@@ -215,7 +218,20 @@
    "copie 10-montee.js = shared/27-contre.js": 1,
    "copie 10-montee.js = shared/33-lointains.js": 3,
    "texte à écrire": 3,
-   "vortex 10-montee.js": 2
+   "vortex 10-montee.js": 2,
+   "copie 11-premier.js = ch4/08-matieres.js": 26,
+   "copie 11-premier.js = ch5/08-matieres.js": 8,
+   "copie 11-premier.js = ch5/89-cine-breche.js": 67,
+   "copie 11-premier.js = ch6/11-chaine.js": 23,
+   "copie 11-premier.js = ch6/11-kit6.js": 45,
+   "copie 11-premier.js = ch6/12-blessures.js": 10,
+   "copie 11-premier.js = ch6/12-etoffes.js": 34,
+   "copie 11-premier.js = ch6/12-fente.js": 7,
+   "copie 11-premier.js = ch6/12-memoire.js": 10,
+   "copie 11-premier.js = ch6/13-vharos.js": 95,
+   "copie 11-premier.js = ch6/14-bati.js": 36,
+   "copie 11-premier.js = ch6/14-decors.js": 134,
+   "copie 11-premier.js = shared/33-lointains.js": 2
   },
   "avis": {
    "demi-tour 10-montee.js": 2

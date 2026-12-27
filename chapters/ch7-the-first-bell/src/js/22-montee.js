@@ -6,7 +6,7 @@
    Règles : un raté coûte 1 PV, le combo va au bout, le géant ne s'ouvre pas, le même combo repart ; tout arrêté, il s'ouvre, un appui le perce ; percer manqué ne coûte rien. Six contres, une lanterne chacun. Défaite : tout en bas, mêmes combos. */
 const TF=LB.fx.temps([[150,215],[190,225],255]);   /* temps forts : caméra qui se resserre et gerbe d'éclats, teinte du chapitre */
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.ph===1?[650,260]:[BX,HY-120],fixe:()=>LB.motion.reduced()});
+LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.ph===1?[650,260]:S.p&&S.p.F?C7P.corps(S.p.F,heureP()).tete:[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const MO=C7M.MOTEUR,LOIN=1e6,TENU=g=>g.k==='tenir'||g.k==='relâcher';
 /* ---------- la partie ---------- */
 let tirage=null;   /* un combo par salle, tiré au départ (0 à 1), gardé après une défaite */

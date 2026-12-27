@@ -320,3 +320,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-26 · Effets communs au niveau des C5 et C6 : eau en jet, vortex, lumière qui court, impacts (planche validée) ; le vent d'origine du C3 reste · docs/decisions/2026-12-26-effets-niveau-c5-c6.md
 - 2026-12-27 · C7, montée : plus d'escalier jouable ni de pièges, six salles enchaînées par une courte montée animée (« Oui, je pense », Kevin) · docs/decisions/2026-12-27-c7-montee-sans-escalier.md
 - 2026-12-27 · C7, phase I dans le jeu : six salles, quatorze combos ; lanternes plus basses que sur les planches ; dessin fabriqué depuis les planches, poids à essayer sur le Redmi ; tour fermée · docs/decisions/2026-12-27-c7-montee-code.md
+- 2026-12-27 · C7, phase II dans le jeu, lot 1 : les quatre sorts du Premier en Normal, défaite et reprise ; deux sorts au plus, la cloche et le rayon concluent ; tour toujours fermée · docs/decisions/2026-12-27-c7-premier-code.md
