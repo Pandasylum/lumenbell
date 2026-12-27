@@ -341,7 +341,7 @@ const COLOSSE=(()=>{
   const LAN=[[-68,-258,8,38,-10,1],[-22,-264,11,50,8,5],[-57,-262,12,64,-14,2],[-30,-267,12,72,2,4],[-44,-267,15,88,-8,3],[-52,-262,8,34,-6,7],[-36,-265,8,40,4,6]],TF=[[1,'#a5331a'],[.7,'#ea6a22'],[.4,'#ffc062'],[.17,'#fff0c0']];
   function langues(c,T,q,vent,L){LB.matiere.criniere(c,L.map(([x,y,w,h,l,k])=>[x,y+2,w,h*q*(1+.12*Math.sin(T*6.3+k*2.1)+.06*Math.sin(T*11+k)),l*.9+(vent||0)*(.7+.05*k),k]),T)}
   function couronne(c,T,warm,fz,vent){const q=Math.min(1.6,.78+.26*warm)*fz;langues(c,T,q,vent,LAN);
-    for(let i=0;i<6;i++){const v=(T*.72+i/6)%1,x=-42+(i%4-1.5)*13+vent*.8*v+Math.sin(T*3+i*2)*7*v,y=-300-v*66*q,z=(5.6-v*5)*fz;if(z<.7)continue;c.fillStyle=TF[v<.35?2:v<.7?1:0][1];c.beginPath();c.moveTo(x+vent*.05,y-z*2);c.quadraticCurveTo(x+z,y,x,y+z);c.quadraticCurveTo(x-z,y,x+vent*.05,y-z*2);c.fill()}}
+    for(let i=0;i<6;i++){const v=(T*.72+i/6)%1,x=-42+(i%4-1.5)*13+vent*.8*v+Math.sin(T*3+i*2)*7*v,y=-300-v*66*q,z=(5.6-v*5)*fz;if(z<.7)continue;LB.matiere.flammeche(c,x,y,Math.PI/2-vent*.01,z*2.6,i,T)}}
 
   /* ---- ailes : bras, avant-bras, cinq doigts ; la membrane se tend et se gonfle. Même repère et même envergure que les anciennes (racine en 0,0) ---- */
   const AIB=[[0,1,1,0,0],[1,0,1,0,0]];   /* cran 4 : membranes crevées, aile proche puis lointaine */

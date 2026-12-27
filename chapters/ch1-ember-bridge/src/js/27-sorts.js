@@ -40,27 +40,8 @@ const SRT=(()=>{
     for(let i=0;i<12;i++){const v=q-.05-.5*HZ(i,5);if(v<=0)continue;const a=(q-v)*T.orb*1.1,z=4.4*(1-a/.4);if(z<=0)continue;const px=X(v)+(HZ(i,6)-.5)*70*a*3,py=Y(v)+(HZ(i,7)-.5)*26+190*a*a;ctx.fillStyle=i%2?'#ffe9a8':'#ffb23e';ctx.beginPath();ctx.moveTo(px,py-z*2);ctx.lineTo(px+z*.8,py);ctx.lineTo(px,py+z*1.6);ctx.lineTo(px-z*.8,py);ctx.fill()}
     astre(ctx,x,y,24,t*1.6)}
 
-  /* ---- la tornade de feu (II et III) : un entonnoir de langues de feu. Chaque langue est une flamme couchée par la rotation, sombre derrière, claire devant ; le bord se déchire, le pied racle le sol ---- */
-  function tornade(c,x,y,h,w,t,a,fume){if(h<6)return;a=a==null?1:a;if(a<=.01)return;w*=1.5;h*=1.12;const A=c.globalAlpha;c.globalAlpha=A*Math.min(1,a*1.6);w*=.35+.65*Math.min(1,a*1.3);
-    const ax=u=>x+Math.sin(t*5.2-u*3.4)*w*.46*u+w*.12*u,rr=u=>w*(.17+.55*u*u+.42*u)*(1+.1*Math.sin(t*14-u*9)+.06*Math.sin(t*23-u*21));
-    if(fume){for(let i=0;i<14;i++){const v=(t*.85+i/14)%1,u=.12+.86*((i*7)%14)/13;FXN.vol(ax(u)+rr(u)*.45+v*w*(1.5+.7*u),y-u*h*(.98+.1*v)-v*h*.14+Math.sin(t*3+i*2)*4,h*(.085+.075*u)*Math.sin(PI*Math.min(1,.22+v*.78)))}FXN.volutes(c,...FUME,Math.min(1,h/70)*.62)}
-    /* langue : arc d'hélice, épais au milieu, pointu aux bouts, qui grimpe en tournant */
-    const lg=(u,th,L,ep,mont,col)=>{const M=7;for(let q=0;q<2;q++)for(let i=0;i<=M;i++){const e=(q?M-i:i)/M,b=th-L*(1-e),v=cl(u+mont*(e-.5)),r=rr(v)*1.03,s=Math.sin(b),z=ep*Math.pow(Math.sin(PI*Math.pow(e,.62)),.85)*(q?.75:-1)*(.35+.65*Math.abs(s));P(ax(v)+Math.cos(b)*r,y-v*h+s*r*.26+z)}lisse(c,col)};
-    const NL=30,tour=(dv)=>{for(let i=0;i<NL;i++){const cy=t*1.2+HZ(i,2),v=cy%1,k=Math.floor(cy),u=.03+.95*((i+.5)/NL)+.05*(v-.5),th=i*2.4+k*2.4+t*9.5-u*1.5,z=Math.sin(th-.55),en=Math.sin(PI*v);if((z>0)!==dv||en<.1)continue;const L=(1.6+.9*HZ(i,4))*(.6+.4*en),ep=h*(.03+.05*u+.02*HZ(i,5))*en;
-        if(!dv){lg(u,th,L,ep*1.1,.07,'#7a1c18');lg(u,th-.1,L*.6,ep*.5,.04,'#c2431c')}else{lg(u,th,L,ep*1.25,.13,'#ea6a24');lg(u,th-.06,L*.86,ep*.86,.11,'#ffa63e');lg(u,th-.14,L*.62,ep*.46,.08,'#ffeaa6')}}};
-    tour(false);
-    /* corps : trois tons, bords en flammèches qui filent dans le sens de la rotation */
-    for(let j=0;j<3;j++){const s=[1,.74,.42][j],H=[1,.93,.8][j],N=11;for(let i=0;i<=N;i++){const u=i/N*H,d=i%2?rr(u)*.24*(1+.4*Math.sin(t*19+i+j)):0;P(ax(u)-rr(u)*s*.86-d,y-u*h-(i%2?h*.05:0))}
-      for(let i=0;i<4;i++){const e=(i+.5)/4,u=H,X=ax(u)+lp(-1,1,e)*rr(u)*s*.8;P(X-w*.06,y-u*h+h*.02);P(X+w*.12,y-u*h-h*(.13+.1*Math.sin(t*16+i*2.2+j))*s)}
-      for(let i=N;i>=0;i--){const u=i/N*H,d=i%2?rr(u)*.2*(1+.4*Math.sin(t*17+i*1.7+j)):0;P(ax(u)+rr(u)*s*.86+d,y-u*h-(i%2?h*.075:0))}lisse(c,['#8e2418','#b3361a','#cf4a1c'][j])}
-    tour(true);
-    /* sommet : langues arrachées ; pied : feu qui racle et projette */
-    for(let i=0;i<6;i++){const v=(t*1.5+i/6)%1,s=Math.cos(i*2.1+t*3),r=rr(1);FXN.flamme(c,ax(1)+s*r*(.7+.5*v),y-h*(1+.16*v)+6,w*.22*(1-v*.8),h*.32*(1-v),s*w*.9,t*15+i*2)}
-    for(let i=0;i<7;i++){const v=(t*1.1+i/7)%1,u=.15+v*.8,sd=i%2?1:-1,z=Math.sin(PI*Math.min(1,v*1.1));FXN.lambeau(c,ax(u)+sd*rr(u)*(1.05+.25*v),y-u*h+h*.05,w*.12*z,h*(.12+.1*u)*z,sd*w*(.35+.35*u),t*11+i*2)}
-    for(let i=0;i<5;i++)FXN.flamme(c,ax(0)+(i-2)*w*.24,y+2,w*.14,h*.17*(1+.35*Math.sin(t*17+i*2)),(i-2)*w*.3,t*16+i);
-    for(let i=0;i<10;i++){const v=(t*1.6+HZ(i,8))%1,s=HZ(i,9)<.5?-1:1,X=ax(0)+s*w*(.2+1.7*v*(.5+HZ(i,10))),Y=y-h*.34*HZ(i,11)*Math.sin(PI*v)*1.6,z=4*(1-v);c.fillStyle=i%2?'#ffe08a':'#ff9a35';c.beginPath();c.moveTo(X+s*z*2,Y);c.lineTo(X,Y-z*.7);c.lineTo(X-s*z*1.6,Y+z*.3);c.lineTo(X,Y+z*.7);c.fill()}
-    c.globalAlpha=A}
-  const FUME=['#3a1f3c','#5b3350'];
+  /* ---- la tornade de feu (II et III) : la pièce commune, à la carrure du Chapitre I ---- */
+  const tornade=(c,x,y,h,w,t,a)=>{a=a==null?1:a;LB.matiere.tornade(c,x,y,h*1.12,w*1.5*(.35+.65*Math.min(1,a*1.3)),t,a)};
 
   /* ---- la lame de lumière (contre des ailes) : croissant peint en quatre tons, tranchant clair, lambeaux de lumière qui s'en détachent derrière ---- */
   function croissant(c,x,y,a,R){const A=c.globalAlpha, t=hor(),ca=Math.cos(a),sa=Math.sin(a),W=(u,v)=>[x+u*ca-v*sa,y+u*sa+v*ca],b=1.36;R*=1.06;
