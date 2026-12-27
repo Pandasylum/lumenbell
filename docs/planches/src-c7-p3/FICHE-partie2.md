@@ -15,3 +15,7 @@ Bandes regardées : une par sort, combo et rage, dans chaque cas (réussi, sans 
 
 Dessiné par (fil) : Dessiner les sorts de l'Umbryn
 Relu par : un Claude qui n'avait pas dessiné, avant les corrections. Les corrections ont été regardées par celui qui a dessiné, pas encore par le relecteur.
+
+## Version refaite, 27 déc. 2026
+
+La table ci-dessus parle de l'ancienne version. Sept sorts, deux rages, l'ultime et les cinq combos ont été redessinés ; sorts, gestes, temps et sons n'ont pas changé. Regardé en images par celui qui a dessiné : chaque réussite, les ratés « ne fait rien » des sorts tenus et martelés, de la première rage et de l'ultime, l'ultime en Facile, le souffle des têtes et la deuxième rage en Difficile. Corrigé au passage : un trait clair vertical sur son corps quand elle se penchait vers nous. Pas encore relu par un fil qui n'a pas dessiné, pas vu à vitesse réelle.

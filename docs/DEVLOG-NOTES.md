@@ -633,6 +633,9 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C7 (planche) : l'Umbryn abat une vraie main de monstre, qui se referme sur le Veilleur ; chaque appui la fait reculer d'un cran, et le contre lui arrache deux doigts.
 - C7 (planche) : l'Umbryn attaque de sept autres façons, son bras, ses mille fils, son regard, une tour arrachée, son cri, la nuit, puis ses deux mains ; chaque contre lui laisse une blessure qui reste jusqu'à la fin.
 - C7 (planche) : à l'ultime, chaque ancien Veilleur qui arrive fait reculer le rayon ; le Premier vient le dernier et le fait céder.
+- C7 (planche) : dans la deuxième partie du combat, l'Umbryn attaque de tout près avec sa vraie main, ses câbles et les géants des tours perdues ; elle encaisse chaque contre de tout son corps et garde ses plaies.
+- C7 (planche) : la voûte s'ouvre un peu plus à chaque rage ; à l'ultime, le puits explose sous elle et des pans de mur se mettent à flotter.
+- C7 (planche) : pour chaque tour perdue, la main de l'Umbryn se change en une bête que le joueur a déjà croisée, ou presque : elle s'en sert comme d'une ancre, d'une plume, d'un fléau ou d'une gueule de feu.
 - 26 déc. 2026 · Partout : l'eau file en gerbes, la boule du vortex s'éclaire de l'intérieur ; la lumière court dans les branches du Chapitre III et dans les joints du Chapitre IV.
 - 27 déc. 2026 · C7 (pas encore ouvert) : la première phase se joue. On monte six salles du temple ; dans chacune, un ancien Veilleur sort de son tableau et son géant se lève avec un combo tiré au sort. Percer sa garde rallume sa lanterne ; une défaite ramène en bas.
 - 27 déc. 2026 · C7 (pas encore ouvert) : le Premier se bat au sommet. Il fauche avec sa propre chaîne, lance un pan de balustrade, appelle d'anciens Veilleurs, tire la lumière de sa lanterne et fait tomber une cloche de lumière. Après une défaite, on le voit regagner son trône.
