@@ -92,7 +92,7 @@ const soude=(c,P,S,bas,p)=>{if(!P.length)return;p=p||2.5;let x0=1e9,x1=-1e9,y0=1
 /* une gerbe d'eau : lancée du point de choc, haute au milieu, basse et rapide sur les bords ; chaque paquet suit sa chute, l'écume mousse à sa pointe et au pied.
    d âge, l demi-largeur, h hauteur, dur durée ; air : seulement les gouttes ; l'encre reste sombre, sans écume */
 const jaillit=(c,n,x,y,d,l,h,sd,dur,air)=>{const D=dur||1,u=d/D;if(u<=0||u>=1)return;const enc=n==='encre',W=enc?n:ecume(n),blanc=enc?.5:.97,fin=1-S01(u,.78,.22),g0=c.globalAlpha,ds=Math.max(.4,Math.min(1.5,h/90)),e=1-Math.pow(1-u,2),G=8*h/.64,P=[],M=[],G1=[],G2=[],z0=Math.max(.35,Math.min(1.4,.3+l/110)),pt=LB.lowMem?.6:1;
-  const lance=(i,k,hh,v,vx)=>{const V=Math.sqrt(2*G*hh),s=u*.98-.1*H(i,sd+k+4);if(s<=0)return null;const X=x+v*l*.5+vx*s,Y=y+2-V*s+G*s*s/2,vy=-V+G*s;return Y>y+4?null:[X,Y,Math.atan2(vy,vx),Math.min(1,Math.hypot(vx,vy)/(h*4)),s]};
+  const lance=(i,k,hh,v,vx)=>{const V=Math.sqrt(2*G*hh),s=u*.98-.1*H(i,sd+k+4);if(s<=0)return null;const X=x+v*l*.5*Math.min(1,.4+s*7)+vx*s,Y=y+2-V*s+G*s*s/2,vy=-V+G*s;return Y>y+4?null:[X,Y,Math.atan2(vy,vx),Math.min(1,Math.hypot(vx,vy)/(h*4)),s]};
   /* onze jets de force inégale : dans chacun les paquets se suivent du pied à la pointe, de plus en plus minces ; soudés au pied, courbés vers le dehors en haut, ils se rompent en gouttes quand ils s'étirent */
   if(!air){const nj=Math.round(Math.max(7,Math.min(15,7+l/18))*pt),nk=LB.lowMem?9:13;for(let m=0;m<nj;m++){const v=(m+.5+.9*(H(m,sd)-.5))/nj*2-1,f=(.3+.7*H(m,sd+7))*(1-.45*v*v),gros=(.75+.5*H(m,sd+8))*(l+h*.25)*2.9/nj;
       for(let k=0;k<nk;k++){const q=(k+.35*H(m*31+k,sd+2))/nk,i=m*31+k,o=lance(i,0,h*f*(.03+.95*q*q),v,(v*(.3+1.35*q*q)+(H(i,sd+3)-.5)*.08*q)*l*1.15);if(!o)continue;
