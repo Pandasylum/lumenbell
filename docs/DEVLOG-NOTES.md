@@ -631,3 +631,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C7 (planche) : l'Umbryn abat une vraie main de monstre, qui se referme sur le Veilleur ; chaque appui la fait reculer d'un cran, et le contre lui arrache deux doigts.
 - C7 (planche) : l'Umbryn attaque de sept autres façons, son bras, ses mille fils, son regard, une tour arrachée, son cri, la nuit, puis ses deux mains ; chaque contre lui laisse une blessure qui reste jusqu'à la fin.
 - C7 (planche) : à l'ultime, chaque ancien Veilleur qui arrive fait reculer le rayon ; le Premier vient le dernier et le fait céder.
+- C7 (planche) : dans la deuxième partie du combat, l'Umbryn attaque de tout près avec sa vraie main, ses câbles et les géants des tours perdues ; elle encaisse chaque contre de tout son corps et garde ses plaies.
+- C7 (planche) : la voûte s'ouvre un peu plus à chaque rage ; à l'ultime, le puits explose sous elle et des pans de mur se mettent à flotter.
