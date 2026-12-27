@@ -25,7 +25,9 @@ const clesG=(O,x0,fin)=>{const pl=plP(x0),h=O.gros?1.5:1.05,K=[[O.to+.02,{}],[O.
   if(O.manque)K.push(...ret(O.ts+.75));else{if(O.double){K.push([O.hit+.08,E5(COU,{x:750,rot:.24,dy:16,tr:.06,ty:-4}),'out'],[O.hit+.36,E5(COU,{x:750,rot:.46,dy:36,tr:.36,ax:-8,by:-10})],[O.hit2-.02,E5(COU,{x:748,rot:.44,dy:34,tr:.32,by:-14})]);O=Object.assign({},O,{hit:O.hit2})}K.push([O.hit+.09,E5(COU,{x:756,rot:.12,dy:10,tr:-.1,ty:-6,tx:-10,ax:-4,nf:.05,ff:.05}),'out'],[O.hit+.42,E5(COU,{x:764,rot:.56,dy:46,tr:.42,ty:20})],[O.hit+h,E5(COU,{x:760,rot:.5,dy:40,tr:.36,ty:16})],...(fin||ret(O.hit+h)))}
   K.plante=[O.to+.33,O.manque?O.ts+.75+.86:O.hit+h+.86];return K};
 /* le vieil homme assis, vivant : main et lanterne qui se lèvent (o.lv), tête qui se tourne (o.tr), recul (o.re) */
-const vieux=(c,t,o)=>AG.assis(c,...VX0,t,Object.assign({s:1.1},o));
+const vieux=(c,t,o)=>AG.assis(c,...VX0,t,Object.assign({s:1.1,pr:SURS},o));
+/* quand le sol éclate ou que la tour tremble (chocs forts du plan, p.sec), il sursaute et se couvre d'un bras, puis se reprend ; il reste assis */
+let SURS=0;const sursaut=(p,t)=>{let m=0;for(const [a,f] of p.sec||[]){if(f<9)continue;const d=t-a-.06;if(d>0&&d<1.7)m=Math.max(m,Math.min(1,(f-1)/9)*ez(S01(d,0,.16))*(1-ez(S01(d,.65,1))))}return m};
 /* lumière de l'ouverture */
 /* où la riposte tape : le dos, ou l'endroit que ce coup-là va casser (o.ou : 'ep', l'épaulière) */
 const ouG=(G,o)=>o.pt?o.pt(G):o.ou?[G[o.ou][0]-26,G[o.ou][1]-6]:G.dos;
@@ -82,7 +84,7 @@ function plaquesAvant(c,p){if(!vit5()||!DZ.casse)return;const L=['rage1','rage2'
   c.drawImage(SOLP.o,0,400,1000,150)}
 /* la trace du sort d'avant s'efface, elle ne disparaît pas d'un coup */
 function effaceG(c,p){const q=p.prec;if(!q)return;const u=gt-q.gt,k=1-ez(S01(u,.2,.8)),t=q.t+u,o=q.p;if(k<=0||!o.f)return;c.save();c.globalAlpha*=k;traces(c,t,pasG(o));if(o.sol)o.sol(c,t,{t,p:o,P:o.f(t),G:GT.geo(o.f(t),0),L:[HX+48,HY-142],Gt:s=>GT.geo(o.f(s),0,barreDe(o,s)),bout:s=>GT.geo(o.f(s),0,barreDe(o,s)).bout});c.restore()}
-function rendre2(c,p,t,amb){pretG(p);
+function rendre2(c,p,t,amb){pretG(p);SURS=sursaut(p,t);
   const P=p.f(t),bl=p.bl?p.bl(t):0,B=barreDe(p,t);if(p.mains)Object.assign(P,p.mains(t));const X={t,P,p,G:GT.geo(P,amb,B),L:[HX+48,HY-142],Gt:s=>GT.geo(p.f(s),amb,barreDe(p,s)),bout:s=>GT.geo(p.f(s),amb,barreDe(p,s)).bout,base:s=>GT.geo(p.f(s),amb,barreDe(p,s)).base},o=p.ouv,[sx,sy]=secoue(t,(p.sec||[]).concat(secPas(p,t)));
   const Pc=o&&o.gros?ouG(X.Gt(o.hit),o):null;c.save();c.translate(sx,sy);if(Pc)contre5(c,t,o,X,Pc,'cadre');{const B=balance5(p.sec,t,4.6),E=etatDecor(p,t);S2.arriere(c,amb,1,B?Object.assign({},E,{bal:B*2.4}):E)}creux5(c,p,t,S2,2,p.jeu&&!p.etat&&(x=>S2.arriere(x,0,1,Object.assign({},etatDecor(p,t),{v:0,vide:0}))));vie5(c,t,p.sec,CORN2);restes(c,p,t);plaquesAvant(c,p);if(p.nuit){const n=p.nuit(t);if(n>0){c.fillStyle='rgba(6,7,14,'+n+')';c.fillRect(-190,-20,1340,600)}}relief5(c,p,t,o,X,Pc,()=>ouG(X.Gt(o.hit),o));
   /* une nuit complète éteint aussi ce qui est au sol, pas seulement le mur */const jr=p.nuit?1-S01(p.nuit(t),.45,.5):1;c.save();c.globalAlpha*=jr;if(p.prec)effaceG(c,p);if(p.sol)p.sol(c,t,X);/* ses pas : la semelle reste dans la cendre, une vague passe par-dessus */if(!p.sansG)traces(c,t,pasG(p));traces(c,t,pasV(p));c.restore();if(p.dos)p.dos(c,t,X);

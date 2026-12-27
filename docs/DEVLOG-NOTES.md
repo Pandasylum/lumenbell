@@ -623,6 +623,8 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Chapitre VII (planche) : dans la première salle de la montée, l'ombre du Colosse enchaîne un vrai combo, chaînes et feu ou marteau de guerre, avec une feinte à lire sur la braise de son marteau.
 - 26 déc. 2026 · Chapitre VII (planches) : dans la montée, l'Ancien, le Cerf, le Scribe et le Désenchaîné ont chacun leurs combos. Le Désenchaîné arrache ses dalles, fait tomber la voûte et crève son mur ; son dos finit par céder. Chaque ombre tombe à sa façon.
 - 26 déc. 2026 · Chapitre II : l'eau de la Sans-Fond passe vraiment par-dessus le dôme quand on tient, et balaie le Veilleur quand on rate (Éclatement, Gouffre, Convergence).
+- 26 déc. 2026 · Chapitres IV et V : ombres, vagues et esprit passent bien autour du dôme ; le vieil homme assis respire et se protège quand le sol explode.
+- 26 déc. 2026 · Chapitre VI : le dragon sort vraiment du noir du tunnel, la chaîne reste au poing du Roi, et le dôme brisé se voit devant le vent.
 - 26 déc. 2026 · Chapitre II : le Phare éclate en vrais morceaux de lui-même, et l'esprit se tient debout sur le pont, entier, avant que ses canons ne partent avec le navire.
 - 26 déc. 2026 · Chapitre II : l'ancre de la Sans-Fond racle le dôme et glisse au lieu de le traverser ; le miroir de la Voix épouse enfin son arche.
 - 26 déc. 2026 · Chapitre III : un coup raté touche vraiment le Veilleur (écorce, racine, tige, vesse), et ce qui tombe au sol reste couché.

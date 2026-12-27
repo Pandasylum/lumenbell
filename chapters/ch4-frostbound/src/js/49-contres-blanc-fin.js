@@ -87,13 +87,19 @@ CF4.finOr=()=>CF4.k==='fin'?sm(w(CF4.u,2.05,3.2)):0;
 /* la lune dorée du contre, rognée par les nuées comme la blanche */
 let NT=null;LB.mem.set('c4-lune-nuees',{uses:['p3'],free(){LB.mem.zero(NT);NT=null}});
 CF4.sousNuees=(o,x,y,R)=>{if(!o)return o;const V=V4;LB.mem.use('c4-lune-nuees');const k=NT||(NT=document.createElement('canvas')),n=o.width,f=n/(2*R);if(k.width!==n)k.width=k.height=n;const g=k.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,n,n);g.drawImage(o,0,0);g.globalCompositeOperation='destination-out';g.drawImage(V.Q.hor,(V.X0-(x-R))*f,(182-(y-R))*f,V.WW*f,190*f);return k};
-/* dy : de combien la lune a quitté sa place. La déchirure s'ouvre en une fois (dy de 4 à 124) et reste ouverte tant que la lune est en bas */
-CF4.nuees=(c,H1,lm,dy,moon)=>{const u=Math.max(0,Math.min(1,(dy-4)/120)),q=moon>0?u*u*(3-2*u):0;if(q<=0){H1();return}
+/* un paquet de nuées, tourné vers la lune (à droite) : des masses à lobes, de l'arrière vers l'avant, bord clair du côté de la lune, pied fondu dans la brume */
+let PQ=null;LB.mem.set('c4-paquet',{uses:['p3'],free(){LB.mem.zero(PQ);PQ=null}});
+const paquet=()=>{LB.mem.use('c4-paquet');return PQ||(PQ=LB.cacheLayer(220,180,c=>{const M=[[52,40,40,17],[96,48,34,17],[24,66,44,19],[122,74,32,16],[74,80,46,20],[140,102,34,16],[36,104,50,20],[104,112,44,19],[156,130,34,14],[66,136,56,20],[128,144,46,16]];
+ M.forEach(([x,y,rx,ry],m)=>{const S=new Path2D();for(let i=0;i<5;i++){const u=(i+.5)/5*2-1,e=Math.sqrt(1-u*u*.82),q=ry*(.5+.5*e)*(.78+.36*HZ(m*5+i,21));const a=x+u*rx*.82,b=y-ry*.35*e*(.5+.7*HZ(m*5+i,22));S.moveTo(a+q*1.5,b);S.ellipse(a,b,q*1.5,q,0,0,TAU)}S.moveTo(x+rx,y+ry*.45);S.ellipse(x,y+ry*.45,rx,ry*.8,0,0,TAU);
+  c.save();c.clip(S);c.fillStyle='#b9dadf';c.fillRect(0,0,220,180);for(const[d,h,col]of[[.13,.1,'#8fbfd1'],[.3,.24,'#5c98b9'],[.62,.6,'#4684ab']]){c.save();c.translate(-ry*d,ry*h);c.fillStyle=col;c.fill(S);c.restore()}const g=c.createLinearGradient(0,y-ry*.2,0,y+ry*1.2);g.addColorStop(0,'rgba(74,137,174,0)');g.addColorStop(1,'rgba(74,137,174,1)');c.fillStyle=g;c.fillRect(0,y-ry*.2,220,ry*3);c.restore()});
+ c.globalCompositeOperation='source-atop';let g=c.createLinearGradient(0,70,0,165);g.addColorStop(0,'rgba(143,194,210,0)');g.addColorStop(1,'rgba(143,194,210,.85)');c.fillStyle=g;c.fillRect(0,0,220,180);
+ c.globalCompositeOperation='destination-in';g=c.createLinearGradient(0,132,0,168);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,220,180);g=c.createLinearGradient(0,0,46,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,220,180)},{k:1.4}))};
+/* dy : de combien la lune a quitté sa place. Les deux paquets montent d'abord (dy de 0 à 14), puis la déchirure s'ouvre en une fois entre eux (dy de 16 à 124) et reste ouverte tant que la lune est en bas */
+CF4.nuees=(c,H1,lm,dy,moon)=>{if(!(moon>0)||dy<=0){H1();return}const u=Math.max(0,Math.min(1,(dy-16)/108)),q=u*u*(3-2*u),na=Math.min(1,dy/14);
  const X=lm.x-27,N=7,Y=i=>176+i*(214/N),bord=s=>{const P=[];for(let i=0;i<=N;i++){const forme=.72+.28*Math.sin(Math.PI*Math.min(1,i/N*1.25));P.push([X+s*(q*232*forme+(HZ(i,s>0?3:5)-.5)*46*Math.min(1,q*3)),Y(i)])}return P},G=bord(-1),D=bord(1);
- /* les deux lèvres, en festons : la nuée elle-même se découpe en bourrelets, avec un liseré de lune, sans rien coller par-dessus */
- const feston=(P,s)=>{for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],r=(9+7*HZ(i,s>0?7:9))*Math.min(1,q*3);c.bezierCurveTo(a-s*r*1.6,b-4,x-s*r*1.6,y+4,x,y)}};
- c.save();c.beginPath();c.rect(-400,-100,1800,700);c.moveTo(...G[0]);feston(G,-1);const R=D.slice().reverse();c.lineTo(...R[0]);feston(R,1);c.closePath();c.clip('evenodd');H1();c.restore();
- c.save();c.beginPath();c.rect(-400,206,1800,112);c.clip();c.lineCap='round';c.globalAlpha*=Math.min(1,q*3)*.75;c.strokeStyle='#d6ece8';c.lineWidth=2.6;for(const[P,s]of[[G,-1],[D,1]]){c.beginPath();c.moveTo(...P[0]);feston(P,s);c.stroke()}c.restore();
+ /* l'ouverture, puis sur chaque lèvre un paquet de nuées entier, aux mêmes tons que le banc : il cache la coupe et s'écarte avec elle, devant les crêtes */
+ c.save();c.beginPath();c.rect(-400,-100,1800,700);c.moveTo(...G[0]);for(const p of G)c.lineTo(...p);for(const p of D.slice().reverse())c.lineTo(...p);c.closePath();c.clip('evenodd');H1();c.restore();
+ c.save();c.globalAlpha*=na;const z=.8+.2*na;for(const[P,s]of[[G,-1],[D,1]]){c.save();c.translate((P[1][0]+P[4][0])/2,336);c.scale(-s*z,z);c.drawImage(paquet(),-150,-160,220,180);c.restore()}c.restore();
  /* quelques lambeaux s'effilochent pendant l'ouverture, puis s'effacent */
  if(q<1)for(const[P,s]of[[G,-1],[D,1]])for(let i=1;i<5;i++){const[x,y]=P[i],a=Math.sin(Math.PI*q);c.save();c.globalAlpha*=.55*a;c.fillStyle='#c3e2e2';c.beginPath();c.ellipse(x-s*(18+60*HZ(i,11)),y-8+22*HZ(i,13)+26*q,(22+20*HZ(i,15))*(1-q*.4),3.5+3*HZ(i,17),s*.18,0,7);c.fill();c.restore()}};
 /* ce qui manque à la lune, au bord de la morsure : trois éclats partis, avec leur épaisseur. Repère de la lune, rayon 140 */
