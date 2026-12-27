@@ -19,7 +19,7 @@ function finB5(c,t){T3=t;const e=so(w(t,-1,G3B.d+1));cam({x:lp(-60,-8,e),z:lp(-6
  /* la dalle de roche où il se tient : dessus mouillé, tranche, pied dans l'eau */L.push([40,()=>rocB(c,t)]);
  L.push([-40,()=>{const p=t>G3B.part?t-G3B.part:0,X=70+15*es(t,...G3B.rel)+58*p,lu=meurt(t,G3B.et),b=es(t,...G3B.pose)*(1-es(t,...G3B.rel)),po=t>=G3B.pose[1],tr=es(t,G3B.part-.3,G3B.part+.1);
   gensF(c,'gardien',X,SB5(X)-1,-40,1.35,t,{g:tr>.5,ph:p*4.6,marche:p>0?Math.min(1,p*3):0,lum:po?null:lu,main:'devant',mains:po?(b>.05?'devant':'bas'):0,plomb:1,leve:-.3*b,bal:-.27*b+.012*Math.sin(t*.8),tete:-.26*es(t,G3B.et+1.2,G3B.et+2)*(1-es(t,...G3B.rel))+.14*es(t,6.1,6.8)*(1-tr)});
-  if(po){const [x,y,s]=CA.p(70-23,SB5(70-23)+52,-46);c.fillStyle='rgba(2,14,22,.55)';c.beginPath();c.ellipse(x+3*s,y+64*s,12*s,2.6*s,0,0,TAU);c.fill();c.save();c.translate(x,y);c.scale(s*1.35,s*1.35);GENS.lant(c,0,0,null,lu,0,1.15);c.restore()}}]);
+  if(po){/* posée sur son socle, juste sous sa main : la clochette rentre dessous */const [x,y,s]=CA.p(70-28,SB5(70-28)+45,-46);c.fillStyle='rgba(2,14,22,.6)';c.beginPath();c.ellipse(x+4*s,y+42*s,17*s,3.4*s,0,0,TAU);c.fill();c.save();c.beginPath();c.rect(x-60*s,y-60*s,120*s,(60+lp(71,42.5,w(t,G3B.pose[1],G3B.pose[1]+.15)))*s);c.clip();c.translate(x,y);c.scale(s*1.35,s*1.35);GENS.lant(c,0,0,null,lu,0,1.15);c.restore()}}]);
  L.sort((a,b)=>b[0]-a[0]);for(const q of L)q[1]();{const r=rn(31);for(let i=0;i<9;i++){const x=((r()*1500+t*(8+16*r()))%1500)-270,y=CA.vy+r()*70-20;LB.da.glow(c,x,y,120+90*r(),'170,230,214',.1)}}
  c.fillStyle=`rgba(6,10,40,${.3*es(t,1.2,5)})`;c.fillRect(X0,0,LA,540);vign(c,.55)}
 const SB5=X=>50+7*Math.sin(X*.013+.5)+(X>330?-(X-330)*.1:0);
