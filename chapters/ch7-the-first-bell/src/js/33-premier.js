@@ -16,7 +16,7 @@ const sommetDe=(images,C,cuit)=>{let pret=false,P=null,cuits=null;
   function ouvre(){const [a,b,d]=images.map(IMAGES.prends);P={salle:a,ciel:b};for(const k in P2D)P[k]=coupe(d,P2D[k]);cuisine();
     C.SL.init(P);LB.mem.zero(d);pret=true}
   return{ouvert:()=>!!P,charge(){if(!pret)images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!images.every(IMAGES.pret)){this.charge();return false}ouvre();return true},
-    rend(){if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsU||C.rendsP)();for(const q of cuits||[])LB.mem.zero(q[0])}}};
+    rend(){if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsD||C.rendsU||C.rendsP)();for(const q of cuits||[])LB.mem.zero(q[0])}}};
 const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init()});
 LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */
@@ -78,7 +78,7 @@ function cibleP(){if(S.ph===3)return jeu3().cible();const k=S.p.contre,z=k&&k.CT
 function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=S.ph===3?jeu3().cible():C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();if(k.R)S.p.us=k.R.r.u1;TF.coup(P[0],P[1],LB.motion.reduced());vies();
   if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;/* une autre partie suit : pas de victoire encore */const X=suite3();if(X){X.lieu().charge();LB.scene.joue('p3mid'+S.part,passe3,S.d.trial);return}LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}}
 /* ---------- la défaite ---------- son sort s'éteint, il abat sa hache sur nous, puis repose sa hallebarde (planche, « La défaite ») */
-function meurtP(){const p=S.p,F=p.F,C=kit(),T=heureP(),M=P2T.mort,h=T+M.coup,e=h+M.garde;meurt();p.mort=T;if(S.ph===3)jeu3().pose(T);
+function meurtP(){const p=S.p,F=p.F,C=kit(),T=heureP(),M=P2T.mort,h=T+M.coup,e=h+M.garde;meurt();p.mort=T;if(S.ph===3){const X=jeu3();X.pose(T);if(X.tombe)return X.tombe(T)}
   const K=[[T-.01,brut(F,T-.01)],[T,brut(F,T)],...C.HACHE(h,M.elan,{haut:{lant:1.2},coup:{lant:1.7}}),[h+.6,{x:-58,y:-142,an:1,a:-.08,bx:0,by:13,v:.7,lant:1.1}],[h+.95,{x:-54,y:-151,gl:-6,p2:23,an:1.6,by:4,a:0}],[e,{...C.B0,by:11,a:-.08}],[e+1,{gl:-6,lant:.55,ra:-.34,a:-.1,by:7}],[e+2.3,{ra:-.38}]];pose2(F,K,T);
   /* ses pas en cours finissent ; le pied avant entre dans le coup, puis revient */
   const ici=(L,x,a,b,z)=>{const Q=L.filter((q,i)=>!i||q[0]<T),l=Q[Q.length-1],t=Math.max(Q.length>1?l[1]+.02:0,a);if((Q.length>1?l[2]:l)!==x)Q.push([t,Math.max(b,t+.2),x,z]);return Q};

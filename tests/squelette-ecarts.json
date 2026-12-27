@@ -43,6 +43,8 @@
    "phase3 traces": 1462
   },
   "avis": {
+   "contour 33-contres-ancien-rages.js": 2,
+   "contour 33-contres-ancien.js": 7,
    "contour 39-voix-sorts.js": 2,
    "contour 52-fx.js": 2
   }
@@ -68,6 +70,11 @@
    "phase3 calques": 41,
    "phase3 mpx": 6,
    "phase3 traces": 1050
+  },
+  "avis": {
+   "contour 29-contres-muret.js": 1,
+   "contour 29-contres-rages.js": 1,
+   "contour 29-contres-ultimes.js": 1
   }
  },
  "ch4": {
@@ -83,14 +90,14 @@
    "phase1 traces": 1085
   },
   "avis": {
-   "contour 26-p1-sorts.js": 1
+   "contour 26-p1-sorts.js": 1,
+   "contour 37-contres-rage.js": 1,
+   "contour 39-contres-sentinelle.js": 1
   }
  },
  "ch5": {
   "code": {
-   "copie 08-matieres.js = ch4/08-matieres.js": 11,
-   "copie 81-cine-neige.js = ch4/08-matieres.js": 22,
-   "copie 81-cine-neige.js = ch4/83-cine-outro.js": 7,
+   "copie 08-matieres.js = ch4/08-matieres.js": 6,
    "pièce LB.nomPhase": 1
   },
   "jeu": {
@@ -108,17 +115,6 @@
    "intro calques": 27,
    "outro mpx": 3.2,
    "outro calques": 43
-  }
- },
- "sons": {
-  "rangement": {},
-  "fichiers": {
-   "cri-chute queue muette": 0.58,
-   "foret-vent long": 7,
-   "fusion-egares long": 5.39,
-   "matin long": 7,
-   "vent-froid long": 7,
-   "voix-dernier trop fort": 94.9
   }
  },
  "ch6": {
@@ -140,15 +136,13 @@
   },
   "code": {
    "copie 11-kit6.js = ch5/08-matieres.js": 5,
-   "copie 11-kit6.js = ch5/89-cine-breche.js": 24,
-   "copie 14-bati.js = ch5/89-cine-breche.js": 37,
-   "copie 14-decors.js = ch5/89-cine-breche.js": 44,
-   "copie 15-matiere.js = ch5/15-cendre.js": 10,
+   "copie 11-kit6.js = ch5/89-cine-breche.js": 23,
+   "copie 14-bati.js = ch5/89-cine-breche.js": 22,
+   "copie 14-decors.js = ch5/89-cine-breche.js": 24,
+   "copie 15-matiere.js = ch5/15-cendre.js": 9,
    "copie 15-moteur.js = ch5/18-jeu.js": 4,
-   "copie 17-masse.js = ch5/18-jeu.js": 15,
-   "copie 19-x-films.js = ch5/89-cine-breche.js": 7,
-   "pièce LB.nomPhase": 1,
-   "texte à écrire": 1
+   "copie 19-x-films.js = ch5/89-cine-breche.js": 4,
+   "pièce LB.nomPhase": 1
   },
   "avis": {
    "demi-tour 16-muraille.js": 1
@@ -224,7 +218,7 @@
    "copie 11-premier.js = ch5/08-matieres.js": 8,
    "copie 11-premier.js = ch5/89-cine-breche.js": 67,
    "copie 11-premier.js = ch6/11-chaine.js": 23,
-   "copie 11-premier.js = ch6/11-kit6.js": 45,
+   "copie 11-premier.js = ch6/11-kit6.js": 44,
    "copie 11-premier.js = ch6/12-blessures.js": 10,
    "copie 11-premier.js = ch6/12-etoffes.js": 34,
    "copie 11-premier.js = ch6/12-fente.js": 7,
@@ -247,6 +241,25 @@
    "copie 13-umbryn.js = ch6/14-decors.js": 134,
    "copie 13-umbryn.js = ch6/17-pousse.js": 13,
    "copie 13-umbryn.js = shared/33-lointains.js": 2,
+   "copie 14-umbryn2.js = ch2/48-p3-dessin.js": 58,
+   "copie 14-umbryn2.js = ch2/48-p3-meduse.js": 57,
+   "copie 14-umbryn2.js = ch2/48-p3-tentacule.js": 24,
+   "copie 14-umbryn2.js = ch4/08-matieres.js": 27,
+   "copie 14-umbryn2.js = ch4/40-p3-outils.js": 6,
+   "copie 14-umbryn2.js = ch4/44-p3-boss.js": 65,
+   "copie 14-umbryn2.js = ch5/08-matieres.js": 8,
+   "copie 14-umbryn2.js = ch5/89-cine-breche.js": 67,
+   "copie 14-umbryn2.js = ch6/11-chaine.js": 23,
+   "copie 14-umbryn2.js = ch6/11-kit6.js": 44,
+   "copie 14-umbryn2.js = ch6/12-blessures.js": 10,
+   "copie 14-umbryn2.js = ch6/12-etoffes.js": 34,
+   "copie 14-umbryn2.js = ch6/12-fente.js": 7,
+   "copie 14-umbryn2.js = ch6/12-memoire.js": 10,
+   "copie 14-umbryn2.js = ch6/13-vharos.js": 95,
+   "copie 14-umbryn2.js = ch6/14-bati.js": 36,
+   "copie 14-umbryn2.js = ch6/14-decors.js": 134,
+   "copie 14-umbryn2.js = ch6/17-pousse.js": 29,
+   "copie 14-umbryn2.js = shared/33-lointains.js": 3,
    "pièce LB.foudre": 1,
    "texte à écrire": 3,
    "vortex 10-montee.js": 2,
@@ -254,6 +267,17 @@
   },
   "avis": {
    "demi-tour 10-montee.js": 2
+  }
+ },
+ "sons": {
+  "rangement": {},
+  "fichiers": {
+   "cri-chute queue muette": 0.58,
+   "foret-vent long": 7,
+   "fusion-egares long": 5.39,
+   "matin long": 7,
+   "vent-froid long": 7,
+   "voix-dernier trop fort": 94.9
   }
  }
 }

@@ -7,7 +7,7 @@ const ids=(n,o,out)=>{if(!n||typeof n.type!=='string')return;if(n.type==='Identi
   const caches=/Function/.test(n.type)?n.params.flatMap(noms):directs(n),L=caches.length?new Set():out;
   for(const k in n){const v=n[k];if(Array.isArray(v))v.forEach(x=>ids(x,o,L));else if(v&&typeof v==='object')ids(v,o,L)}
   if(L!==out){for(const x of caches)L.delete(x);for(const x of L)out.add(x)}};
-const noms=p=>p.type==='Identifier'?[p.name]:p.type==='ObjectPattern'?p.properties.flatMap(q=>noms(q.value)):p.type==='ArrayPattern'?p.elements.flatMap(q=>q?noms(q):[]):p.type==='AssignmentPattern'?noms(p.left):[];
+const noms=p=>p.type==='Identifier'?[p.name]:p.type==='RestElement'?noms(p.argument):p.type==='ObjectPattern'?p.properties.flatMap(q=>noms(q.value||q)):p.type==='ArrayPattern'?p.elements.flatMap(q=>q?noms(q):[]):p.type==='AssignmentPattern'?noms(p.left):[];
 const N=n=>{const o=new Set();ids(n,0,o);return o};
 function garde(corps,racines,txt,profond){/* corps : instructions d'un bloc ; rend le texte gardé. profond : un module dans un module sait aussi ce que l'extérieur lui demande (c7_arbre.js) */
   const U=[];for(const st of corps){if(st.type==='VariableDeclaration')for(const d of st.declarations){if(d.id.type==='ObjectPattern')for(const q of d.id.properties)U.push({st,d,q,n:noms(q.value),r:N(d.init),txt:null});else U.push({st,d,n:noms(d.id),r:null,node:d.init})}
