@@ -217,6 +217,11 @@
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/11-premier.js#poingO": {
+   "date": "2026-12-26",
+   "mots": "641 fusionne",
+   "decision": "docs/decisions/2026-12-26-c7-combat-premier.md"
   }
  },
  "contourne": [

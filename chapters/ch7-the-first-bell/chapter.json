@@ -44,6 +44,7 @@
     },
     "epee": "phase2",
     "essaim": "phase1",
+    "etincelle": "phase2",
     "explosion": "heurts",
     "feu-jet": "phase1",
     "foudre": {
@@ -57,6 +58,7 @@
     "glace-lance-c4": "phase1",
     "glas-court": "phase1",
     "grand-elan": "phase1",
+    "grondement": "phase2",
     "grondement-c1": "phase1",
     "grosse-cloche": "phase2",
     "impact": "commun",
@@ -64,6 +66,7 @@
     "lampe-eteinte": "phase1",
     "lancer": "commun",
     "maree": "phase1",
+    "masse-dechire": "phase2",
     "masse-molle": "phase1",
     "montee": "phase1",
     "musique-intro": {
@@ -128,7 +131,7 @@
     "riposte": "commun",
     "roche-arrache": "heurts",
     "ronde-tourne": "phase1",
-    "souffle-c1": "phase1",
+    "souffle-c1": "heurts",
     "sourd-profond": "phase2",
     "surcharge": "heurts",
     "tonnerre": "phase2",
@@ -137,7 +140,8 @@
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
     "vent-froid": "phase1",
-    "verre-brise-c23": "heurts"
+    "verre-brise-c23": "heurts",
+    "voix-rage": "phase2"
   },
   "images": "images"
 }

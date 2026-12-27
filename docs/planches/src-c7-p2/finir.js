@@ -3,7 +3,7 @@
 /* un point de son corps, en unités du Premier : (29, -74) l'épaule du dos, (-8, -58) la poitrine */
 const ptE=(G,t,x,y)=>{const q=corpsE(G,t),p=q.p,a=p.a;return[q.X+(p.bx+x*Cs(a)-y*Sn(a))*ES,BY+(-112+p.by+x*Sn(a)+y*Cs(a))*ES]};
 /* ---- le vortex d'encre ---- O : {t : l'ombre touche, r : on relâche}. Il grossit de ce qu'il avale ; plein, il tremble */
-const vPlein=O=>O.r-.3,rayV=(O,t)=>CLR*1.12*Math.pow(w(t,O.t+.55,vPlein(O)),.6);
+const vPlein=O=>(O.pl||O.r)-.3,/* pl : l'instant prévu, quand le joueur décide du vrai (rages.js, m.v) */rayV=(O,t)=>CLR*1.12*Math.pow(w(t,O.t+.55,vPlein(O)),.6);
 /* l'encre monte du dôme en spirale jusqu'à la boule. dev : la moitié qui passe devant */
 function vortexO(c,t,O,dev){if(t<O.t+.1||t>=Math.max(O.r,O.uB||0))return;const n=26,D=vPlein(O)-O.t-.1;for(let i=0;i<n;i++){const t0=O.t+.08+(D-.6)*i/n,d=t-t0;if(d<=0||d>.8)continue;const s=i%2?1:-1,a0=1.2+HZ(i,601)*1.5,f=v=>{const q=cl(d/.62-.34*(1-v)),z=q*q*(3-2*q),an=a0*s+z*(4.6+HZ(i,602)),R=lp(RD*.98,CLR*.7,Math.pow(z,.75));return[lp(HX,CLB[0],z)+Sn(an)*R,lp(GY-RD*.74-16*HZ(i,603),CLB[1],z)-Cs(an)*R*.3,/* vu par la tranche sur les côtés ; l'autre moitié du tour est peinte de l'autre côté */Math.pow(cl((dev?-1:1)*Cs(an)*1.25+.12),.6)]};const v0=cl((d-.62)/.18),B=[];/* un lambeau d'encre, en voiles : sans bord */for(let j=0;j<=6;j++){const u=lp(v0,1,j/6),p=f(u),r=(7+4*HZ(i,604))*p[2]*Sn(PI*(.12+.8*j/6));if(r>.8)B.push([p[0],p[1],r])}if(B.length)EF.nuage(c,'encre7',B,i%4?.3:.55,.9)}
  if(dev){const r=rayV(O,t),p=w(t,vPlein(O),vPlein(O)+.15);nourrit(c,r,t,w(t,O.t+.55,vPlein(O)),OB);boule(c,CLB[0]+p*2.2*Sn(t*70),CLB[1]+p*1.8*Cs(t*83),r,t,p,OB)}}
@@ -15,7 +15,7 @@ const crevO=(c,p,d,k)=>{if(d<0||d>1.2)return;lueur(c,p[0],p[1],(150+230*w(d,0,.1
    O : {t, r, brise} */
 const CPN=30,CPM=9;
 /* elle part de ses épaules et lui est toujours attachée : pendue dans son dos, levée derrière lui, puis abattue par-dessus nous. sansCape : son corps ne porte plus la sienne pendant ce temps */
-const CPD=.95,avalee=O=>O.uB!=null&&O.uB>O.r,capeFin=O=>O.brise!=null&&!avalee(O)?O.brise+1.05:1e9,sansCape=(O,t)=>t>=O.t-CPD&&t<capeFin(O);
+const CPD=.95,avalee=O=>O.uB!=null&&O.uB>(O.pl||O.r),capeFin=O=>O.brise!=null&&!avalee(O)?O.brise+1.05:1e9,sansCape=(O,t)=>t>=O.t-CPD&&t<capeFin(O);
 function drapO(G,t,O){const S=ptE(G,t,17,-68),g=cl((t-O.t+CPD)/(CPD+.03)),re=O.brise!=null?1-sm(w(t,O.brise+.42,O.brise+1.05)):1,v=O.nu?0:sm(w(O.brise!=null?Math.min(t,O.brise):t,O.t+.42,vPlein(O)-.02)),b=O.brise!=null&&t>=O.brise?sm(w(t,O.brise,O.brise+.2)):0,hY=GY-RD-16+b*92,ch=O.uB!=null?w(t,O.uB,O.uB+.2):0,A=t*3,k=Math.pow(g,1.5)*re;
  /* l'arête du drap : l'arche, le sommet du dôme, puis sa chute de l'autre côté */const arche=u=>{if(u<.58)return bz([S,[S[0]-92,S[1]-170],[HX+230,hY-176],[HX+44,hY+5]],u/.58);const a=lp(.33,-1.62,(u-.58)/.42);return[HX+Sn(a)*(RD+17),GY-Cs(a)*(RD+17)*(1-b*.6)+(a<-1.5?4:0)]},
   pend=u=>[S[0]+22*u+78*u*u,lp(S[1],BY-2,u)],leve=u=>[S[0]+500*u,S[1]-220*u-620*u*u];
