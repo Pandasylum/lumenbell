@@ -226,6 +226,11 @@
   }
  },
  "neuves": {
+  "site/src/js/09-hub-septieme.js#tour7": {
+   "date": "2026-12-25",
+   "mots": "début un peu plus rapide je pense, mais !!! parft !!!",
+   "decision": "docs/decisions/2026-12-25-hub-septieme-tour.md"
+  },
   "chapters/ch6-the-breach/src/js/18-elements.js#foyer6": {
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
