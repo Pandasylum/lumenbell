@@ -14721,7 +14721,7 @@ const APPELS=()=>[EA.combat,EA.peint,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,P
 Object.assign(P_,{SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,rendsP,APPELS});}
 return P_})();
 const DECOR=(()=>{const {lg,rect,brush}=LB.da,{crete}=LB.vol,X=LB.ailes.X+20;
-  const TON={1:['#1c2333','#3a4458'],3:['#171c2a','#323a4e']},ROC=['#141926','#1e2534','#2b3446','#3a4559','#57647c','#8b98b0'],LUNE=720;
+  const TON={1:['#1c2333','#3a4458'],2:['#1a2030','#363f54'] ,3:['#171c2a','#323a4e']},ROC=['#141926','#1e2534','#2b3446','#3a4559','#57647c','#8b98b0'],LUNE=720;
   let C={};
   LB.mem.set('decor',{uses:['p1','p3','intro','outro'],free(){for(const k in C)LB.mem.zero(C[k]);C={}}});
   const calque=(k,y1,o,f)=>C[k]||(C[k]=LB.ailes.layer(W,y1,f,Object.assign({jet:true},o)));

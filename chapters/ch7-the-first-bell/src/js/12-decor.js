@@ -2,7 +2,7 @@
    BLOCS GRIS : à remplacer par la planche validée (référence des décors : docs/planches/c1-p1-da-plus.html). Une source froide, une seule lumière chaude (la lanterne).
    LB.ailes.layer : le dessin se prolonge de LB.ailes.X unités de chaque côté (paysage sur téléphone). LB.mem : les calques sont rendus hors de leurs écrans. */
 const DECOR=(()=>{const {lg,rect,brush}=LB.da,{crete}=LB.vol,X=LB.ailes.X+20;
-  const TON={1:['#1c2333','#3a4458'],3:['#171c2a','#323a4e']},ROC=['#141926','#1e2534','#2b3446','#3a4559','#57647c','#8b98b0'],LUNE=720;
+  const TON={1:['#1c2333','#3a4458'],2:['#1a2030','#363f54']/* la fin prêtée s'y joue encore */,3:['#171c2a','#323a4e']},ROC=['#141926','#1e2534','#2b3446','#3a4559','#57647c','#8b98b0'],LUNE=720;
   let C={};
   LB.mem.set('decor',{uses:['p1','p3','intro','outro'],free(){for(const k in C)LB.mem.zero(C[k]);C={}}});
   const calque=(k,y1,o,f)=>C[k]||(C[k]=LB.ailes.layer(W,y1,f,Object.assign({jet:true},o)));
