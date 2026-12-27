@@ -1,6 +1,7 @@
 // Ecran « Tutoriel » du hub (site/src/js/09-tuto.js, LB.tuto) : onze entrees ; fermee = « Accessible dans le Chapitre N », jamais vide ; Bloquer ouvert des le debut ; un chapitre
 // termine ouvre les siennes ; un geste deja note reste ouvert ; clic, fleches et Echap ; une image absente de site/img/ ou une erreur de page echoue ;
 // ferme : canvas libere ; tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
+// Phrase de commande de chaque geste : au clavier, au doigt et a la manette, FR et EN, et avec « Tenir en deux appuis ».
 // Usage : node tutoriel.js (python3 build/build_site.py avant). Sortie attendue : errs []
 const http=require('http'),fs=require('fs'),path=require('path'),launch=require('./launch');
 const SITE=path.resolve(__dirname,'../site'),errs=[],check=(c,m)=>{if(!c)errs.push(m)};
@@ -34,6 +35,21 @@ const OUVERTES=[1,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV',
   for(const id of['pierce','hammer']){await pg.click('.tu-li [data-id='+id+']');await pg.waitForFunction(()=>{const c=document.querySelector('.tu-sc canvas');return c.width>1&&c.getContext('2d').getImageData(c.width>>1,c.height>>1,1,1).data[3]===255},null,{timeout:8000}).catch(()=>errs.push(tag+' : '+id+' non dessinee'));
    await pg.click('.tu-go');check(await pg.evaluate(id=>!!document.querySelector('#hcour:not([hidden]) [data-g='+id+'][aria-pressed=true]'),id),tag+' : '+id+' ne mene pas a la cour');await pg.keyboard.press('Escape');await pg.waitForTimeout(150)}
   check(await pg.evaluate(()=>localStorage.getItem('lb-tuto'))==='["pierce","hammer"]',tag+' : une scene a note un geste');await ctx.close()}
+ // la phrase de commande de chaque geste, selon ce que le joueur a en main : clavier / souris, doigt, manette
+ {const GESTE={block:[/au moment du coup/,/as the hit lands/],dodge:[/au moment du coup/,/as the hit lands/],parfait:[/dernier instant/,/very last moment/],tot:[/un appui/,/one press/],riposte:[/Aucun appui/,/Nothing to press/],still:[/N'appuie pas/,/Do not press/],
+   hold:[/Maintiens.*fin du coup/,/Hold.*until the attack is over/],release:[/relâche quand la boule/,/let go when the ball/],jump:[/au bord/,/reach the edge/],pierce:[/point faible/,/weak spot/],hammer:[/vite et plusieurs fois/,/quickly, over and over/]},
+   SANS=['tot','riposte','still'],MOT={pc:[/^Clique|^Maintiens le clic/,/^Click|^Hold the mouse/],tel:[/l'écran/,/the screen/],pad:[/\bA\b/,/\bA\b/]},
+   DEUX={hold:[/pour tenir, puis recommence après le coup/,/to hold, then (press|tap) again after the attack/],release:[/puis recommence quand la boule/,/then (press|tap) again when the ball/]};
+  for(const main of['pc','tel','pad'])for(const [l,lang] of['fr','en'].entries())for(const deux of[false,true]){const tag='commande '+main+' '+lang+(deux?' deux appuis':''),tel=main==='tel';
+   const ctx=await b.newContext({viewport:tel?{width:915,height:412}:{width:1280,height:720},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+' : '+e.message));
+   await pg.addInitScript(k=>{for(const n in k)localStorage.setItem(n,k[n])},{'lb-lang':lang,...(deux?{'lb-deux':'1'}:{}),...FIN(6)});
+   if(main==='pad')await pg.addInitScript(()=>{const B=Array.from({length:17},()=>({pressed:false}));window.__pad=(i,on)=>{B[i].pressed=on};navigator.getGamepads=()=>[{buttons:B,axes:[0,0]}]});
+   await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');
+   if(main==='pad'){await pg.evaluate(()=>{window.dispatchEvent(new Event('gamepadconnected'));__pad(15,true)});await pg.waitForTimeout(150);await pg.evaluate(()=>__pad(15,false));await pg.waitForTimeout(100)}
+   for(const id in GESTE){const t=await pg.evaluate(id=>{const x=document.querySelector('.tu-li [data-id='+id+']');x.click();return document.querySelector('.tu-cmd').lastElementChild.textContent.trim()},id);
+    const attendu=deux&&DEUX[id]?DEUX[id]:GESTE[id];check(attendu[l].test(t),tag+' : '+id+' « '+t+' »');
+    if(!SANS.includes(id))check(MOT[main][l].test(t),tag+' : '+id+' ne parle pas de la bonne commande « '+t+' »')}
+   await ctx.close()}}
  // chaque scene une fois, dans l'ecran, sans debordement
  for(const [v,lang] of [[[1280,720],'fr'],[[915,412],'en'],[[740,360],'fr'],[[740,360],'en']]){const tag=v.join('x')+' '+lang,{ctx,pg}=await ouvre(tag,v,lang,FIN(v[0]===915?1:6));await pg.waitForTimeout(500);
   for(const id of await pg.evaluate(()=>[...document.querySelectorAll('.tu-li button')].map(x=>x.dataset.id))){await pg.click('.tu-li [data-id='+id+']');await pg.waitForTimeout(120);

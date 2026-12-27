@@ -13,7 +13,7 @@ function entre(ph,garde,reprise,part){const avant=S;S=Object.assign(neuf(avant.k
   if(S.m){if(!tirage)tire7();S.m.prem=!reprise;salle(0);if(reprise)combat()}}
 function carteEntree(){const T=TXT[S.ph];LB.scene.fin();if(S.d.trial||S.part>1){combat();return}montre({eye:T.eye(),title:T.boss(),desc:T.entree(),go:_('Start','Commencer'),onGo:combat})}
 function combat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;vies()}
-function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:T.boss(),desc:(T['mort'+S.part]||T.mort)(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
+function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:T.boss(),desc:T.mort((S.part||1)-1),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
 const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','Phase II terminée'),_('Phase III cleared','Phase III terminée')][n-1];

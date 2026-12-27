@@ -3339,7 +3339,7 @@ LB.tuto={
     block:[LB._("Block","Bloquer"),LB._("Your light stops the attack cold.","Le coup s'arrête net contre ta lumière.")],
     dodge:[LB._("Dodge","Esquiver"),LB._("You step aside, and the attack lands next to you.","Tu fais un pas de côté, et le coup tombe à côté de toi.")],
     riposte:[LB._("Strike back","Riposter"),LB._("Stop every hit in a combo: your lantern strikes back.","Arrête tous les coups d'une série : ta lanterne répond.")],
-    parfait:[LB._("Perfect block","Le geste parfait"),LB._("If you block at the perfect moment, a spark of light stays in the air. Do it for a whole combo, and you strike twice.","Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
+    parfait:[LB._("Perfect timing","Le geste parfait"),LB._("If your timing is perfect, a spark of light stays in the air. Do it for a whole combo, and you strike twice.","Si ton geste tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
     tot:[LB._("Too early","Trop tôt"),LB._("If you press when nothing is coming, you are left open. If your lantern is smoking, wait.","Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends.")],
     still:[LB._("Feint","Feinte"),LB._("Some attacks are feints: they never reach you. If you react, you leave yourself open.","Certains coups sont des feintes : ils n'arrivent jamais jusqu'à toi. Si tu réponds, tu te découvres.")],
     hold:[LB._("Hold","Tenir"),LB._("A dome forms around you. If you hold it too long, it breaks.","Un dôme t'enveloppe. Tenu trop longtemps, il cède.")],
@@ -3379,8 +3379,8 @@ LB.FEATS=[
  {id:"k-riposte",grp:"k",g:"riposte",t:{en:"My Turn",fr:"À mon tour"},h:{en:"One flawless combo, and the light strikes back.",fr:"Une série sans faute, et la lumière répond."},c:{en:"Stop every hit in a combo.",fr:"Arrête tous les coups d’une série."}},
  {id:"4-saut",grp:"k",g:"saut",t:{en:"Let’s-a Go!",fr:"Let’s-a go!"},h:{en:"Both boots off the ground for the very first time.",fr:"Les deux bottes en l’air, pour la toute première fois."},c:{en:"Jump once.",fr:"Fais un saut."}},
  {id:"4-bond",grp:"k",g:"bond",t:{en:"One Giant Leap",fr:"Un bond de géant"},h:{en:"One small press for the lantern.",fr:"Un petit appui pour la lanterne."},c:{en:"Clear an ice wall with a charged jump.",fr:"Franchis un mur de glace d’un saut chargé."}},
- {id:"5-percer",grp:"k",g:"percer",t:{en:"How the Light Gets In",fr:"Touché, coulé !"},h:{en:"He dropped his guard for a second. That was enough.",fr:"Il a baissé sa garde une seconde. C’était assez."},c:{en:"Strike into an opening.",fr:"Frappe dans une ouverture."}},
- {id:"6-marteler",grp:"k",g:"marteler",t:{en:"Stop! Hammer Time",fr:"Enfoncer le clou"},h:{en:"The flame pushed. You pushed harder.",fr:"La flamme poussait. Tu as poussé plus fort."},c:{en:"Hammer the button to push back a blast.",fr:"Repousse un jet en martelant."}},
+ {id:"5-percer",grp:"k",g:"percer",t:{en:"How the Light Gets In",fr:"Touché, coulé !"},h:{en:"He dropped his guard for a second. That was enough.",fr:"Il a baissé sa garde une seconde. C’était assez."},c:{en:"Strike a weak spot.",fr:"Frappe dans une ouverture."}},
+ {id:"6-marteler",grp:"k",g:"marteler",t:{en:"Stop! Hammer Time",fr:"Enfoncer le clou"},h:{en:"The flame pushed. You pushed harder.",fr:"La flamme poussait. Tu as poussé plus fort."},c:{en:"Mash the button to push back a blast.",fr:"Repousse un jet en martelant."}},
  {id:"6-kungfu",grp:"k",g:"ceinture",t:{en:"I Know Kung Fu",fr:"Je connais le kung-fu"},h:{en:"Nine moves, one button.",fr:"Neuf gestes, un seul bouton."},c:{en:"Land every move at least once.",fr:"Réussis tous les gestes au moins une fois."}},
  {id:"k-fall",grp:"k",g:"fall",t:{en:"I’ll Be Back",fr:"Je reviendrai"},h:{en:"A lantern goes out. It lights up again.",fr:"Une lanterne s’éteint. Elle se rallume."},c:{en:"Fall in a fight.",fr:"Tombe au combat."}},
  {id:"1-flame",grp:1,g:"flame",t:{en:"The Beacon Is Lit!",fr:"Le fanal est allumé !"},h:{en:"Up there, a light was waiting for its flame.",fr:"Là-haut, une lumière attendait sa flamme."},c:{en:"Finish Chapter I.",fr:"Termine le Chapitre I."}},
@@ -3441,20 +3441,20 @@ LB.FEATS=[
  {id:"5-vie",grp:5,g:"anneaux",t:{en:"Till Death Do Us Part",fr:"À la vie, à la mort"},h:{en:"Even fallen, the old man still fights at her side.",fr:"Même tombé, le vieil homme se bat encore à ses côtés."},c:{en:"Beat Silvergrave without being hit. Normal or higher.",fr:"Bats Cendre-Argent sans être touché. Normal ou plus."},s:1},
  {id:"5-cendres",grp:5,g:"phenix",t:{en:"Rise from the Ashes",fr:"Renaître de ses cendres"},h:{en:"No mercy, from the first hit to the last.",fr:"Sans pitié, du premier coup au dernier."},c:{en:"Finish Chapter V on Hard.",fr:"Termine le Chapitre V en Difficile."}},
  {id:"5-trialC",grp:5,g:"trialC",t:{en:"Tried by Ash",fr:"Passé par la cendre"},h:{en:"Three fights without a break. The ash was not enough.",fr:"Trois combats d’un seul souffle. La cendre n’a pas suffi."},c:{en:"Complete the Trial by Ash.",fr:"Réussis l’Épreuve de la cendre."}},
- {id:"5-ferme",grp:5,g:"pancarte",t:{en:"Sorry, We’re Closed",fr:"Revenez aux heures d’ouverture"},h:{en:"His guard opened, then closed. You were looking elsewhere.",fr:"Sa garde s’est ouverte, puis refermée. Tu regardais ailleurs."},c:{en:"Let an opening close.",fr:"Laisse une ouverture se refermer."}},
+ {id:"5-ferme",grp:5,g:"pancarte",t:{en:"Sorry, We’re Closed",fr:"Revenez aux heures d’ouverture"},h:{en:"His guard opened, then closed. You were looking elsewhere.",fr:"Sa garde s’est ouverte, puis refermée. Tu regardais ailleurs."},c:{en:"Let a weak spot close.",fr:"Laisse une ouverture se refermer."}},
  {id:"5-cendrillon",grp:5,g:"pantoufle",t:{en:"Cinderella",fr:"Cendrillon"},h:{en:"Ash from head to boots.",fr:"De la cendre de la tête aux bottes."},c:{en:"Let an ash spell cover you.",fr:"Laisse un sort de cendre te recouvrir."}},
- {id:"6-porte",grp:6,g:"porte",t:{en:"Knock Before Entering",fr:"Frappez avant d’entrer"},h:{en:"The gate had been shut for ages. Someone wanted it open.",fr:"Une porte close depuis des âges. Quelqu’un voulait l’ouvrir."},c:{en:"Finish Chapter VI.",fr:"Termine le Chapitre VI."}},
+ {id:"6-porte",grp:6,g:"porte",t:{en:"Knock Before Entering",fr:"Frappez avant d’entrer"},h:{en:"The door had been shut for ages. Someone wanted it open.",fr:"Une porte close depuis des âges. Quelqu’un voulait l’ouvrir."},c:{en:"Finish Chapter VI.",fr:"Termine le Chapitre VI."}},
  {id:"6-boomer",grp:6,g:"ok",t:{en:"OK Boomer",fr:"OK boomer"},h:{en:"“Go back where you came from, child.” You stayed.",fr:"« Retourne d’où tu viens, petit. » Tu es resté."},c:{en:"Win Phase I without being hit. Normal or higher.",fr:"Gagne la phase I sans être touché. Normal ou plus."}},
  {id:"6-nu",grp:6,g:"cintre",t:{en:"The Emperor’s New Clothes",fr:"Le roi est nu"},h:{en:"His armor broke open. Your cloak has not a single tear.",fr:"Son armure s’est ouverte. Ta cape n’a pas un accroc."},c:{en:"Get through the first part of Phase II without being hit. Normal or higher.",fr:"Passe la première partie de la phase II sans être touché. Normal ou plus."},s:1},
  {id:"6-echec",grp:6,g:"echec",t:{en:"Checkmate",fr:"Échec et mat"},h:{en:"The king fell on his own rampart. You are still standing.",fr:"Le roi est tombé sur son rempart. Toi, tu es debout."},c:{en:"Win Phase II without being hit. Normal or higher.",fr:"Gagne la phase II sans être touché. Normal ou plus."},s:1},
  {id:"6-silence",grp:6,g:"chut",t:{en:"The Sound of Silence",fr:"Le roi du silence"},h:{en:"He stares at you. You stay perfectly still.",fr:"Il te fixe. Tu ne bouges pas un cil."},c:{en:"Win Phase II without moving while he looks at you. Normal or higher.",fr:"Gagne la phase II sans bouger quand il te regarde. Normal ou plus."}},
  {id:"6-dragon",grp:6,g:"dragon",t:{en:"Here Be Dragons",fr:"Donjon et dragon"},h:{en:"A tower, a dragon, and not one burn on your cloak.",fr:"Une tour, un dragon, et pas une brûlure sur ta cape."},c:{en:"Beat Nocthrys without being hit. Normal or higher.",fr:"Bats Nocthrys sans être touché. Normal ou plus."},s:1},
  {id:"6-peur",grp:6,g:"fantome",t:{en:"I Ain’t Afraid of No Ghost",fr:"Même pas peur !"},h:{en:"Wings, claws, an eye in his chest. So what?",fr:"Des ailes, des griffes, un œil dans la poitrine. Et alors ?"},c:{en:"Beat Vharos, the Devoured, without being hit. Normal or higher.",fr:"Bats Vharos, le Dévoré, sans être touché. Normal ou plus."},s:1},
- {id:"6-esperance",grp:6,g:"enfer",t:{en:"Abandon All Hope",fr:"Laissez toute espérance"},h:{en:"No mercy, all the way to the gate.",fr:"Sans pitié, jusqu’à la porte."},c:{en:"Finish Chapter VI on Hard.",fr:"Termine le Chapitre VI en Difficile."}},
+ {id:"6-esperance",grp:6,g:"enfer",t:{en:"Abandon All Hope",fr:"Laissez toute espérance"},h:{en:"No mercy, all the way to the door.",fr:"Sans pitié, jusqu’à la porte."},c:{en:"Finish Chapter VI on Hard.",fr:"Termine le Chapitre VI en Difficile."}},
  {id:"6-trialO",grp:6,g:"trialO",t:{en:"Tried by Shadow",fr:"Passé par l’ombre"},h:{en:"Three fights without a break. The shadow was not enough.",fr:"Trois combats d’un seul souffle. L’ombre n’a pas suffi."},c:{en:"Complete the Trial by Shadow.",fr:"Réussis l’Épreuve de l’ombre."}},
  {id:"6-choix",grp:6,g:"choix",t:{en:"The Road Not Taken",fr:"Un choix cornélien"},h:{en:"Strike, or hold back. You have seen both.",fr:"Frapper, ou retenir son bras. Tu as vu les deux."},c:{en:"See both endings of Chapter VI.",fr:"Vois les deux fins du Chapitre VI."},s:1},
  {id:"6-soleil",grp:6,g:"soleil",t:{en:"Red Light, Green Light",fr:"Un, deux, trois, soleil !"},h:{en:"He was looking at you. You moved.",fr:"Il te regardait. Tu as bougé."},c:{en:"Move while he looks at you.",fr:"Bouge quand il te regarde."}},
- {id:"6-mou",grp:6,g:"fanee",t:{en:"Out of Steam",fr:"Un petit coup de mou"},h:{en:"You stopped pressing. He did not.",fr:"Tu as arrêté d’appuyer. Pas lui."},c:{en:"Stop hammering and let the blast wash over you.",fr:"Arrête de marteler, et laisse le jet te passer dessus."}},
+ {id:"6-mou",grp:6,g:"fanee",t:{en:"Out of Steam",fr:"Un petit coup de mou"},h:{en:"You stopped pressing. He did not.",fr:"Tu as arrêté d’appuyer. Pas lui."},c:{en:"Stop mashing and let the blast wash over you.",fr:"Arrête de marteler, et laisse le jet te passer dessus."}},
  {id:"L-spires",grp:"L",g:"spires",tiers:[{en:"One Spire",fr:"Une flèche"},{en:"Two Spires",fr:"Deux flèches"},{en:"Three Spires",fr:"Trois flèches"},{en:"Four Spires",fr:"Quatre flèches"},{en:"Five Spires",fr:"Cinq flèches"},{en:"Six Spires",fr:"Six flèches"}],h:{en:"One by one, the spires light up again.",fr:"Une à une, les flèches se rallument."},c:{en:"Finish chapters.",fr:"Termine des chapitres."},q:[1,2,3,4,5,6],u:"fin"},
  {id:"L-tally",grp:"L",g:"tally",tiers:[{en:"A Hundred Blows",fr:"Cent coups"},{en:"More Than 400 Blows",fr:"Plus de quatre cents coups"},{en:"A Thousand Blows",fr:"Mille coups"},{en:"Who’s Counting?",fr:"On ne compte plus"}],h:{en:"Every hit you stop leaves a mark on the lantern.",fr:"Chaque coup arrêté laisse une trace sur la lanterne."},c:{en:"Stop hits in total.",fr:"Arrête des coups, au total."},q:[100,500,1000,2500],u:"tally"},
  {id:"L-glass",grp:"L",g:"glass",tiers:[{en:"No Mercy",fr:"Sans pitié"},{en:"Still No Mercy",fr:"Toujours sans pitié"},{en:"Never Any Mercy",fr:"Jamais de pitié"},{en:"Mercy? Never Heard of It",fr:"Pitié ? Connais pas"},{en:"Mercy Is Overrated",fr:"La pitié, c’est surfait"},{en:"Take No Prisoners",fr:"Pas de quartier"}],h:{en:"The same fight, but nothing is forgiven.",fr:"Le même combat, et plus rien n’est pardonné."},c:{en:"Finish chapters on Hard.",fr:"Termine des chapitres en Difficile."},q:[1,2,3,4,5,6],u:"hard"},
@@ -3876,7 +3876,14 @@ const vantaux6=(c,G,PX,PW)=>{
   c.save();c.clip(G);c.fillStyle=T('ombre',.02);c.fillRect(480,0,350,410); for(const [s,J] of [[-1,JP[-1]],[1,JP[1]]])for(let i=0;i<6;i++){const a=PX+s*J[i],b=PX+s*J[i+1];planche6(c,Math.min(a,b),Math.max(a,b),(s<0?.36:.27)-.02*i+.05*((i*5+(s>0?2:0))%3-1),i+(s>0?7:1))}
   for(const y of [108,212,330])for(const s of [-1,1]){const a=PX+s*14,b=PX+s*PW;fer6(c,`M${b} ${y-13}L${a+s*24} ${y-9}L${a} ${y-22}L${a+s*10} ${y}L${a} ${y+22}L${a+s*24} ${y+9}L${b} ${y+13}Z`,[Math.min(a,b),y-22,PW-14,44],s<0?.48:.36,y+s);for(let i=0;i<5;i++)clou6(c,lp(a+s*32,b-s*12,i/4)+((i*7+y)%3-1),y+((i*5+y)%3-1)*.8,3.5+((i*3+y)%4)*.3,s<0?.52:.42,y+i*3+s*7,(y===330&&s<0&&i===3)||(y===108&&s>0&&i===2))}
   c.fillStyle=lg(c,0,0,0,200,[[0,'rgba(5,3,14,.75)'],[1,'rgba(5,3,14,0)']]);c.fillRect(480,0,350,200);c.restore();
-  fer6(c,'M516 262L794 258L796 282L515 287Z',[515,258,281,29],.44,3);for(const x of [560,750]){fer6(c,`M${x-13} 250L${x+13} 249L${x+12} 298L${x-12} 299Z`,[x-13,249,26,50],.5,x);for(const y of [256,292])clou6(c,x+(y>270?.6:-.4),y,2.9,.5,x+y)}piece(c,'M634 244L676 243L684 272L655 306L627 273Z',.56,{r:'laiton',w:4});c.lineJoin='round';for(const [z,q] of [[5,.04],[2.500,.95]]){c.strokeStyle=T('laiton',q);c.lineWidth=z;c.beginPath();c.moveTo(647,284);c.lineTo(644,268);c.lineTo(655,254);c.lineTo(666,268);c.lineTo(663,284);c.closePath();c.stroke()}
+  fer6(c,'M516 262L794 258L796 282L515 287Z',[515,258,281,29],.44,3);for(const x of [560,750]){fer6(c,`M${x-13} 250L${x+13} 249L${x+12} 298L${x-12} 299Z`,[x-13,249,26,50],.5,x);for(const y of [256,292])clou6(c,x+(y>270?.6:-.4),y,2.9,.5,x+y)}
+  {const E=[[634,244],[676,243],[684,272],[655,306],[627,273]],tr=(P,k,x,y)=>P.map(q=>[x+(q[0]-x)*k,y+(q[1]-y)*k]),pan=(A,B,f)=>{for(let i=0;i<5;i++){const j=(i+1)%5,n=Math.atan2((A[i][1]+A[j][1])/2-272,(A[i][0]+A[j][0])/2-655);poly(c,[A[i],A[j],B[j],B[i]],f(Math.cos(n+2.3)))}},I=tr(E,.84,655,271),vif=(P,t,w)=>{c.strokeStyle=t;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke()};
+   for(const [d,a] of [[7,.2],[4.6,.3],[2.4,.5]])poly(c,E.map(q=>[q[0]+d*.8,q[1]+d]),T('ombre',.01,a)); poly(c,E.map(q=>[q[0]+.6,q[1]+2.4]),T('fer',.08));
+   fer6(c,'M634 244L676 243L684 272L655 306L627 273Z',[627,243,57,63],.4,29); pan(E,I,q=>q>0?T('fer',.86,.16+.42*q):T('fer',.04,.2-.42*q));vif([E[4],E[0],E[1]],T('fer',.92,.8),1);
+   const G=[[655,252],[669.500,264.500],[664.500,284],[645.500,284],[640.500,264.500]],g=tr(G,.8,655,269.500),m=tr(G,.62,655,269.500);poly(c,tr(G,1.1,655,269.500),T('ombre',.02,.34));pan(G,g,q=>T('fer',cl(.3-.27*q)));pan(g,m,q=>T('fer',cl(.42+.4*q)));
+   vif([G[1],G[2],G[3],G[4]],T('fer',.94,.6),.8);vif([...g,g[0]],T('ombre',.01,.85),1.3);{const r=rn(83);for(let i=0;i<26;i++){const k=i%5,u=r(),a=g[k],b=g[(k+1)%5];c.fillStyle=T('rouille',.28+.4*r(),.6);c.beginPath();c.ellipse(lp(a[0],b[0],u)+r()-.5,lp(a[1],b[1],u)+r()-.5,.6+1.1*r(),.5+.6*r(),r()*3,0,TAU);c.fill()}
+    for(let i=0;i<9;i++){const x=634+42*r(),y=248+36*r(),l=2+5*r();vif([[x,y],[x+l,y+l*(r()-.6)]],T('fer',r()<.6?.8:.1,.4),.7)}}
+   for(const [x,y,k] of [[637.500,249.500,1],[672.500,249,2],[677,271,3],[655,298,4],[633.500,271.500,5]])clou6(c,x,y,2.1,.5,k*9)}
 };
 const rais6=PX=>LB.cacheLayer(600,136,c=>{c.translate(-355,-404);const e=(x,w,a)=>{for(let k=0;k<12;k++){const W=w*(.25+2.1*k/11),g=c.createLinearGradient(0,406,0,540);for(const [u,z] of [[0,0],[.06,1],[.35,.62],[.7,.2],[1,0]])g.addColorStop(u,T('lum',.46,a*z*(1-k/13)));c.fillStyle=g;c.beginPath();c.moveTo(x-W,404);c.lineTo(x+W,404);c.lineTo(PX+(x-PX)*2.1+W*2.4,540);c.lineTo(PX+(x-PX)*2.1-W*2.4,540);c.fill()}};e(PX,70,.05);for(const [x,w,a] of [[PX,15,.1],[PX-52,6,.06],[PX+51,6,.06],[PX-103,5,.045],[PX+108,5,.045]])e(x,w,a)},{jet:true,k:1});
 const poteau6=(c,k,chaud)=>{const r=rn(61),V='corne',q=(P,k,v)=>poly(c,P,T(k,v)),
@@ -3934,6 +3941,37 @@ const cleMuette6=(c,PX)=>{const cle=(h,l)=>{const P=K6.P,f=(d,z)=>{c.fillStyle=T
   const pose=(x,y,k,v,s,o)=>{c.save();c.translate(x,y);c.scale(k,k);if(s)socle6(c,v,s);buste6(c,v,o);c.restore()};for(const g of [-1,1])pose(PX+g*148,176,.44,g<0?.48:.4,48);
   cle(52,31);pose(PX,29.500,.385,.46,0,1)};
 return{face6:face,contrefort6:contrefort,banniere,ombre6,planche6,bois6,fibres6,fer6,clou6,JP6:JP,vantaux6,cleMuette6,crochet6,anneauMur6,anneauSol6,poids6,poteau6,rais6}};
+{const {TAU,cl,lp,rn,poly,css,ramp}=LB.vol;
+const FER=['#0d0a18','#1f1b30','#3a3550','#645d78','#9a92a8','#d8cfd8','#fff3dc'],ROU=['#25100f','#4e2320','#7e3f33','#ae6547','#d99a72','#f6d8b4'];
+const col=(R,v,a)=>css(ramp(R,v),a==null?1:a);
+function peint(c){
+ const R=20.5,E=5.8,H=8.6,k=.56,s3=Math.sqrt(1-k*k),N=96,r=rn(23);
+ const pans=(lo,hi)=>{const q=[];while(q.length<N){const l=lo+Math.floor(r()*(hi-lo+1)),v=r()-.5;for(let i=0;i<l&&q.length<N;i++)q.push(v+(i/l-.5)*.22)}return q};const n=pans(4,9),n2=pans(5,11),n3=pans(3,8);const g_=(q,i)=>q[(i%N+N)%N],m=i=>g_(n,i),bos=i=>{let q=0;for(let j=-3;j<4;j++)q+=m(i+j);return 1+.005*q};
+ const P=(a,q,h,i)=>{const b=bos(i==null?0:i);return[Math.cos(a)*q*b,Math.sin(a)*q*b*k-h*s3]};
+ c.save();c.rotate(-.17);
+ c.save();c.lineCap='round';for(let i=0;i<14;i++){const u=i/13,w=lp(19,6.6,u),a=.03+.1*u*u,dx=lp(4.4,.7,u),dy=lp(5.2,1.1,u);c.strokeStyle='rgba(6,3,16,'+a+')';c.lineWidth=w;c.beginPath();c.ellipse(dx,dy,R-E/2,(R-E/2)*k,0,0,TAU);c.stroke()}c.restore();
+ const A=i=>i/N*TAU;
+ for(let i=N/2;i<N;i++){const a=A(i),b=A(i+1.06),v=.2+.16*Math.max(0,Math.cos(a)*.8)+.08*m(i);const q=[P(a,R-E,0,i),P(b,R-E,0,i+1),P(b,R-E,H,i+1),P(a,R-E,H,i)];poly(c,q,col(FER,v));const g=[P(a,R-E,0,i),P(b,R-E,0,i+1),P(b,R-E,H*.4,i+1),P(a,R-E,H*.4,i)];poly(c,g,col(FER,v-.12))}
+ for(let i=-1;i<N/2+1;i++){const a=A(i),b=A(i+1.06),u=Math.cos((a+b)/2),v=.35-.2*u+.12*g_(n2,i);for(const [h0,h1,d] of [[0,.24,-.17],[.22,.8,0],[.78,1,.14]])poly(c,[P(a,R,H*h0,i),P(b,R,H*h0,i+1),P(b,R,H*h1,i+1),P(a,R,H*h1,i)],col(FER,v+d+(h0===0?.1*g_(n3,i):0)))}
+ for(let i=0;i<N;i++){const a=A(i),b=A(i+1.06),g=(a+b)/2,w=Math.max(0,-(Math.cos(g)*.6+Math.sin(g)*.8)),v=.5+.24*w+.13*m(i);for(const [e0,e1,d] of [[0,.2,.16],[.18,.82,0],[.8,1,-.12+.08*g_(n3,i)]])poly(c,[P(a,R-E*e0,H,i),P(b,R-E*e0,H,i+1),P(b,R-E*e1,H,i+1),P(a,R-E*e1,H,i)],col(FER,v+d))}
+ {const a=-.5;poly(c,[P(a,R+.25,H,2),P(a+.05,R+.2,H,2),P(a+.12,R-E,H,2),P(a+.04,R-E,H,2)],col(FER,.14,.9));poly(c,[P(a+.05,R+.2,H,2),P(a+.075,R+.2,H,2),P(a+.145,R-E,H,2),P(a+.12,R-E,H,2)],col(FER,.86,.7))}
+ for(let i=0;i<58;i++){const a=[.35,1.02,2.75,3.6,5.3][i%5]+(r()-.5)*.55,av=Math.sin(a)>0&&r()<.62,z=.03+.07*r(),h=r()*r()*.55,l=.12+.2*r();if(av)poly(c,[P(a,R,H*h),P(a+z,R,H*h*.7),P(a+z*1.1,R,H*(h+l)),P(a+z*.3,R,H*(h+l*1.2))],col(ROU,.2+.36*r(),.42));else{const e=.35+.5*r();poly(c,[P(a,R-E*e,H),P(a+z,R-E*(e+.1),H),P(a+z*.9,R-E*Math.min(1,e+.32),H),P(a+z*.1,R-E*Math.min(1,e+.26),H)],col(ROU,.24+.36*r(),.36))}}
+ const W=(a,h)=>P(a,R+.02,H*h),taille=(a,h0,h1,w,f)=>{ const q=w*.5,A0=W(a-q,h1),A1=W(a+q,h1),B1=W(a+q*.75,h0),B0=W(a-q*.75,h0);c.globalAlpha=f;poly(c,[A0,A1,B1,B0],col(FER,.03));poly(c,[W(a+q*.45,h1),W(a+q*1.25,h1),W(a+q*1.05,h0-.03),W(a+q*.35,h0)],col(FER,.8,.75));c.globalAlpha=1},
+  trait=(a0,h0,a1,h1,f)=>{c.globalAlpha=f;const w=.075;poly(c,[W(a0,h0),W(a1,h1),W(a1,h1-w*1.3),W(a0,h0-w*1.3)],col(FER,.03));poly(c,[W(a0,h0-w*1.2),W(a1,h1-w*1.2),W(a1,h1-w*2),W(a0,h0-w*2)],col(FER,.8,.6));c.globalAlpha=1};
+ taille(2.14,.2,.82,.05,.95);trait(2.14,.5,2.03,.62,.7);
+ taille(1.9,.36,.82,.05,.85);
+ taille(1.7,.2,.58,.05,.7);trait(1.7,.36,1.58,.34,.6);
+ taille(1.46,.52,.8,.045,.4);taille(1.31,.2,.42,.045,.4);
+ taille(1.12,.2,.7,.045,.6);
+ taille(.93,.2,.82,.042,.85);trait(.93,.52,.84,.4,.7);
+ for(let i=0;i<5;i++){const a=1.72-.14*i,h=.3+.1*(i%3);c.globalAlpha=.34;poly(c,[W(a,h),W(a-.2,h+.12),W(a-.24,h+.42),W(a-.04,h+.32)],col(FER,.5+.05*(i%2)));c.globalAlpha=1}
+ for(let i=0;i<24;i++){const a=1.8-.66*r(),h=.16+.55*r(),l=.09+.13*r();c.strokeStyle=col(FER,i%3?.74:.16,.6);c.lineWidth=.16+.2*r();c.beginPath();c.moveTo(...W(a,h));c.lineTo(...W(a-l,h+.2));c.stroke()}
+ const arc=(a0,a1,q,h,w,C,al)=>{ const A_=[],B_=[];for(let i=0;i<=44;i++){const u=i/44,a=lp(a0,a1,u),f=w*.5*Math.pow(Math.sin(Math.PI*u),.6)*(.62+.38*Math.sin(u*23+a0*5));const e=P(a,q,h),ux=Math.cos(a),uy=Math.sin(a);A_.push([e[0]+ux*f,e[1]+uy*f]);B_.unshift([e[0]-ux*f,e[1]-uy*f])}c.globalAlpha=al;poly(c,A_.concat(B_),C);c.globalAlpha=1};
+ arc(2.2,5.1,R-.25,H,1,'#fff6e4',.95);arc(.1,1.5,R-E+.1,H,.7,'#e9dff0',.75);arc(-.1,1.2,R,H,.7,'#ffc58a',.8);arc(.1,1.1,R,.25,.7,'#d9824a',.5);
+ c.restore()}
+const NET=[8,3],DEMI=[34,28],CV=[];   
+LB.anneauNom=(c,x,y,s)=>{s=s||1;const M=c.getTransform(),k=Math.hypot(M.a,M.b)*s,i=k>NET[1]?0:1,[w,h]=DEMI,e=CV[i]||(CV[i]=LB.cacheLayer(w*2,h*2,q=>{q.translate(w,h);peint(q)},{k:NET[i]}));
+ c.drawImage(e,x+(4-w)*s,y+(-1-h)*s,w*2*s,h*2*s)}}
 {const {TAU,cl,lp,rn,poly}=LB.vol,lg=LB.da.lg,B=LB.da.brush;
 const R5={cendre:['#151217','#29252b','#454147','#6e696c','#9d9896','#cbc7c2','#f3f0ea'],suie:['#0b0a0e','#18161b','#29262c','#413d43','#625d62','#8b8687'],acier:['#0b090b','#1d191c','#363136','#595357','#8b8584','#c4bfba','#f3f0ea'],
   fer:['#0a0a0d','#1a1a1f','#302f36','#525158','#85848a','#c6c5c8'],pierre:['#0e1119','#1e242f','#323b49','#4f5a67','#79858c','#b0b7b6','#f0eee6'],bois5:['#100e10','#211d1e','#393233','#574d4b','#7f736e','#b0a49b']};
@@ -5078,7 +5116,7 @@ function press(){
   if(LB.hero.press(G.pl,'block'))sBlockUp()
 }
 function deathCard(o){
-  if(RUN.on){o.go=_('Start over from Phase I','Reprendre à la phase I');o.desc+=_(' In the Trial, one death sends you back to the very start, at full health.'," Dans l'épreuve, une mort te renvoie au tout début, en pleine forme.");return o}
+  if(RUN.on){o.go=_('Restart','Recommencer');o.desc+=_(' A single death sends you back to Phase I.',' Une seule mort te renvoie à la phase I.');return o}
   if(LB.help.defeat()){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
   return o;
 }
@@ -5089,7 +5127,7 @@ function showEnd(){
   title:win?_('The Colossus','Le Colosse'):_('Crushed against the stone.','Écrasé sur la pierre.'),
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the hole into the foundry hidden under the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will start with his next attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing stands in the Colossus's way now: the road to the valleys is open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
-  go:win?(G.p2?_('Continue','Continuer'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
+  go:win?(G.p2?_('Continue','Continuer'):_('Play again','Rejouer')):_('Retry phase','Réessayer la phase')};
   LB.card.show(win?o:deathCard(o));if(win&&G.p2)prepare(2);   
 }
 
@@ -8102,7 +8140,7 @@ function qEnd(){
   title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher falls at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
-  go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
+  go:win?_('Continue','Continuer'):_('Retry phase','Réessayer la phase')};
   LB.card.show(win?o:deathCard(o));if(win)prepare(3);   
 }
 function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;SCN.libere();qEnd()}}
@@ -9290,7 +9328,7 @@ function rEnd(){
   title:sp?_(`The fire has gone out.`,`Le feu s'est éteint.`):win?_(`The Colossus collapses.`,`Le Colosse s'effondre.`):_('Struck down at the top of the tower.','Terrassé au sommet du Clocher.'),
   stats:_('Blocks ','Blocages ')+R.blocks+_(' · Perfects ',' · Parfaits ')+(R.pfs||0)+_(' · Hits taken ',' · Coups subis ')+R.taken+trStr(3),
   desc:sp?_(`The Colossus has turned to black stone, facing the bell. In his open hand lies a link of chain, carved with a name that has been erased. In the light of the beacon, the Watcher looks at him for a long time.`,`Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps.`):win?_(`The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch.`,`Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore.`):_(`Snow covers the Watcher. At the top of the Bell Tower, the Colossus rules alone, and his fire will never go out again.`,`La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus.`),
-  go:sp?_('Back to menu','Retour au menu'):win?_('Replay from Phase I','Rejouer depuis la phase I'):_('Retry Phase III','Réessayer la phase III')};
+  go:sp?_('Back to menu','Retour au menu'):win?_('Play again','Rejouer'):_('Retry phase','Réessayer la phase')};
   if(R.apres!=null){o.desc='';o.bas=true}   
   if(sp&&RUN.on){o.eye=_('Trial by Fire · Complete','Épreuve du feu · Terminée');o.stats='';o.table=runTable()}
   if(sp)LB.hubEnd(o,1,RUN.on,R.outroAgain,toMenu);   
@@ -10806,9 +10844,7 @@ const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
 
 function dessineCol(c){c.save();c.translate(BX3,DECK3);c.scale(CS,CS);const o=FINV.reste.corps(c);c.restore();return{loin:[BX3+o.loin[0]*CS,DECK3+o.loin[1]*CS]}}
-function anneau(c,p){c.save();c.translate(p[0]-4,p[1]+4);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
- c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}
- glow(c,0,0,46,'255,226,150',.45);c.restore()}
+const anneau=(c,p)=>LB.anneauNom(c,p[0],p[1]);
 const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY+6-110.2*k})),BAIE=new Path2D('M-8.5 12.8V-3.3Q-8.5 -12.8 0 -12.8Q8.5 -12.8 8.5 -3.3V12.8Z');
 function phareNoye(c){path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#5c6074');rect(c,746,318,2,130,'rgba(200,190,240,.35)')}
 
@@ -10845,7 +10881,7 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  NUIT1.main=MAIN;SOMMET.draw(c,tm,z,.05*Math.exp(-u*.35)*Math.sin(u*3),NUIT1);
  c.drawImage(BK.cv,BK.x,BK.y,BK.w,BK.h);SOMMET.devant(c,NUIT1);
  c.save();c.translate(...MAIN);c.scale(SS/CS,SS/CS);anneau(c,[0,0]);c.restore();
- etoile(c,BK.main[0]+8,BK.main[1]-8,11*choc(t,FIN_T+1.2,.9,.4)+7*Math.max(0,Math.sin(u*1.4-5))**12,4,.2,'#fffbea',.18);
+ etoile(c,BK.main[0]-8,BK.main[1]-13,11*choc(t,FIN_T+1.2,.9,.4)+7*Math.max(0,Math.sin(u*1.4-5))**12,4,.2,'#fffbea',.18);
  c.save();c.translate(262,SOLF);c.scale(1.12,1.12);c.translate(-262,-SOLF);ombre_(c,262,SOLF);
  LB.drawWatcher(c,262,SOLF,'idle',t,{hand:[28,-94],sa:-1.5,sy:1,rot:0,glow:.55,L:76,anim:false,id:1,lit:true,breath:true});c.restore();
  const q=rnd(41);for(let i=0;i<26;i++){const k_=(q()+tm*(.03+q()*.04))%1,x=SPX-170+q()*340+Math.sin(tm+i)*14,y=SOLF-k_*300;c.fillStyle='rgba(255,170,90,'+.7*(1-k_)+')';c.fillRect(x,y,2,2)}
@@ -11938,8 +11974,6 @@ function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext
   LB.mem.zero(e);STAT={cv:g,B,rig};return STAT}
 function drawStatue(c,x,y,s){const S=statue();c.save();c.translate(x,y);c.scale(s,s);c.drawImage(S.cv,-420,-440,720,570);c.restore()}
 const OND_F=['#f0c98c','#fff2d0'];
-function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
-  c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}glow(c,0,0,40,'255,226,150',.4);c.restore()}
 
   const FL=(()=>{const r=rnd(77);return[...Array(54)].map((_,i)=>[r()*1320-180,r()*600,i%3?1+r():1.8+r()*1.2,.6+r()*.8,r()*6])})();
   function neige(c,t,a){c.fillStyle='#eef0ff';for(const pr of [0,1]){c.globalAlpha=a*(pr?.75:.5);c.beginPath();FL.forEach((f,i)=>{if((i%3?0:1)!==pr)return;const x=((f[0]-t*(pr?26:12)*f[3]+Math.sin(t*.8+f[4])*7+180)%1320+1320)%1320-180,y=(f[1]+t*(pr?34:18)*f[3])%580-20;c.moveTo(x+f[2],y);c.arc(x,y,f[2],0,TAU)});c.fill()}c.globalAlpha=1}
@@ -12100,9 +12134,9 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
   AUBE1.feu={vent:rf,h:pic_};SOMMET.draw(c,t,z,reduce?0:BEL3.sway(t),AUBE1);
   colGlow(c,FXF+30*rf,FYF-24,150*pic_,'255,170,84',.3);
   drawStatue(c,SX,SY,SS);
-  anneau(c,HX-4*SS/C3,HY+4*SS/C3,SS/C3);
+  LB.anneauNom(c,HX,HY,SS/C3);
   SOMMET.devant(c,AUBE1);
-  {const a=Math.max(0,sin(t*1.3))**4,q=(5+11*a);if(a>.05){c.fillStyle='rgba(255,248,222,'+a+')';c.beginPath();for(let i=0;i<8;i++){const g=i/8*TAU+.2,d=i%2?q*.16:q;c.lineTo(HX+8+cos(g)*d,HY-4+sin(g)*d)}c.fill()}}
+  {const a=Math.max(0,sin(t*1.3))**4,q=(5+11*a);if(a>.05){c.fillStyle='rgba(255,248,222,'+a+')';c.beginPath();for(let i=0;i<8;i++){const g=i/8*TAU+.2,d=i%2?q*.16:q;c.lineTo(HX-8+cos(g)*d,HY-13+sin(g)*d)}c.fill()}}
   colGlow(c,HX-60,HY+16,120,'255,160,80',.13*pic_*(.8+.2*sin(t*7.3)*sin(t*4.1)));
   {const X0=CORNE[0],Y0=CORNE[1];if(lt>M1.corb&&lt<M1.pose){const v=(lt-M1.corb)/(M1.pose-M1.corb),e=1-(1-v)*(1-v);corbeau(c,lp(X0+330,X0,e),lp(Y0-190,Y0,e)-26*sin(v*PI)*(1-v),.95,-1,1,sin(t*(17-5*v)))}
    else if(lt>=M1.pose&&lt<M1.envol)corbeau(c,X0,Y0+2*choc(lt,M1.pose,.25),.95,-1,0,0,lt%1.5>1.1?1:0);

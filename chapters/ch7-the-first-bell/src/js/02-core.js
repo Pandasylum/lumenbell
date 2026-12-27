@@ -4,11 +4,11 @@ const $=LB.$;
 LB.setup({id:'ch7',audio:{master:1,sfx:1.2,mus:1}});
 const _=LB._,W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
-/* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). À fixer par la planche ; color = LB.CH_COL. */
+/* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). Planche docs/planches/menus-c5-c7.html ; color = LB.CH_COL. */
 const CHAPTER={n:7,id:'ch7',
   title:'The First Bell',
-  color:'#ffffff',color2:'#f0f3f8',rgb:'255,255,255',
-  menu:{bg:'#080a10',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5}},
+  color:'#ffffff',color2:'#fff3dc',rgb:'255,255,255',
+  menu:{bg:'#080a18',glowA:.3,titleA:.4,particles:'spray',t:{glowMin:.5,spray:Object.assign({},LB.MENU_T.spray,{col:'#fff6e2',glow:'0 0 6px 1px rgba(255,244,220,.5)'})}},
   trial:{name:()=>_('Trial by Light','Épreuve de la lumière')},
   lieux:n=>TXT[n].boss(),   /* nom de la phase au menu des phases : celui de sa carte */
   player:()=>_('The Watcher','Le Veilleur'),help:{},

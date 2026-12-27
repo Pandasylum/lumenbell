@@ -165,7 +165,12 @@
    "phase2 traces": 2222,
    "phase3 calques": 113,
    "phase3 mpx": 14,
-   "phase3 traces": 7764
+   "phase3 traces": 7764,
+   "menu mpx": 5.5,
+   "menu calques": 33,
+   "intro calques": 37,
+   "outro calques": 37,
+   "outro clarte bas": -13
   },
   "code": {
    "copie 10-montee.js = ch1/02-core.js": 8,
@@ -266,6 +271,9 @@
    "copie 14-umbryn-final.js = ch6/17-pousse.js": 13,
    "copie 14-umbryn-final.js = shared/33-lointains.js": 2,
    "pièce LB.foudre": 1,
+   "copie 60-menu-dessin.js = ch4/08-matieres.js": 3,
+   "copie 60-menu-dessin.js = ch5/61-menu-scene.js": 7,
+   "copie 60-menu-dessin.js = shared/33-lointains.js": 2,
    "texte à écrire": 3,
    "vortex 10-montee.js": 2,
    "vortex 11-premier.js": 1,
@@ -288,7 +296,8 @@
    "copie 14-umbryn2.js = ch6/14-bati.js": 36,
    "copie 14-umbryn2.js = ch6/14-decors.js": 134,
    "copie 14-umbryn2.js = ch6/17-pousse.js": 29,
-   "copie 14-umbryn2.js = shared/33-lointains.js": 3
+   "copie 14-umbryn2.js = shared/33-lointains.js": 3,
+   "pièce LB.nextCard": 1
   },
   "avis": {
    "demi-tour 10-montee.js": 2,
