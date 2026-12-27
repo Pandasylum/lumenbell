@@ -14,7 +14,7 @@ function veilleurP(c,t,T){const p=S.pl,q=S.p,C=kit(),X=C.HX,Y=C.GY,w=C.w,sm=C.sm
   /* il pare : le Veilleur a rendu ses éclats, il attend le trait ; sa garde est celle du jeu */const attend=k&&k.par&&u>=1.5&&!(k.par.res==='ok'&&u>=k.CT.taps[0]);
   let pose='idle',o={},dx=0;
   /* plus de PV : il tient encore debout, plié, et tombe sous la hache */const M=P2T.mort;
-  if(!vit&&T>=q.mort+M.coup)pose='chute';else if(!vit||h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:Math.max(vit?0:M.plie,sm(1-w(h,.1,P2T.touche))),rot:-.2*Math.exp(-3.2*h)}}
+  if(!vit&&T>=q.mort+(S.ph===3&&jeu3().chute||M.coup))pose='chute';else if(!vit||h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:Math.max(vit?0:M.plie,sm(1-w(h,.1,P2T.touche))),rot:-.2*Math.exp(-3.2*h)}}
   else if(sa&&p.s!=='act'||sa&&p.g==='dodge')o={breath:false,saut:sa};
   else if(tir>=0&&tir<P2R.corps[2]){pose='cast';o={anim:LB.contre.corpsTir(tir,P2R.corps[0],P2R.corps[1])}}
   else if(bat){const e=C.MA_.etat(B,m);pose='hold';o={k:1,...e.v.o,rot:(-.035+.075*LB.marteler.bat(B.tc,m))*e.k};dx=e.v.dx}

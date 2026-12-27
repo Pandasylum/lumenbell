@@ -10,8 +10,9 @@ const D3T={
   tard:.1,             /* un arrêt sur image manqué de plus que ça ne se joue plus */
   bond:[.42,46,30],    /* son bond de retour après un raté : durée, hauteur, à partir de quelle distance */
   restes:.6,           /* les dalles d'un enchaînement s'effacent au début du suivant */
-  /* la défaite : le Premier plie en même temps que nous (texte validé : « Ils tombent côte à côte ») */
-  tombe:[.35,.95,1.7],
+  /* la défaite (texte validé : « Ils tombent côte à côte ») : pas de coup de hache à attendre, nous tombons tout de suite (chute) ; puis le Premier se redresse, pose le genou, se fige (tombe) ; carte ensuite */
+  chute:.2,
+  tombe:[.9,1.55,2.3],
   vise:{tete:[-20,-20],flanc:[-70,-170],epaule:[-90,-206],hanche:[30,-90],dos:[40,-190]}};   /* où le coup porte, compté de sa tête ou de son corps */
 /* un seul bras de bête par enchaînement ; le Dragon seulement si sa tour a été sacrifiée (LB.choixVharos). Un seul sort par tour en Facile. Le Difficile joue comme le Normal en attendant son lot */
 const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',suites:[['nuee2','ancreN'],['mainB2','dragonN'],['nuee2','plumeN']],deux:.5};

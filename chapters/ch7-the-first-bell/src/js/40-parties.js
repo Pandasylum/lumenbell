@@ -3,7 +3,7 @@
    Une partie s'inscrit dans son fichier de combat : PARTIES[2]={...PARTIES[1],...ce qui change}. Dès qu'elle est inscrite, celle d'avant y mène sans carte (passe3) ; la dernière inscrite finit la phase. Docs : docs/decisions/2026-12-27-c7-umbryn-parties.md.
    kit() le dessin fabriqué ; lieu() ses images (sommetDe) ; mem son ensemble LB.mem ; scene(c,t) une image ; entre() un pas de son entrée, jusqu'à carteEntree()
    ouvre(F) la suite F s'ouvre ; choisit() le prochain enchaînement ; noue(L) il commence ; geste(q,g,b) un geste de la planche devient direct ; portes() il est prêt ; passe() un pas pendant qu'il court
-   perce(g), manque(g), appuie(g), martele(g) : percer, marteler ; part(q) la fin d'un raté ; repond(F,CT) notre contre part ; cible() où il frappe ; pose(T) nous tombons ; tombe(T), facultatif : ce que fait le Premier à la place de son coup de grâce ; fin() du dernier coup à la suite (s)
+   perce(g), manque(g), appuie(g), martele(g) : percer, marteler ; part(q) la fin d'un raté ; repond(F,CT) notre contre part ; cible() où il frappe ; pose(T) nous tombons ; tombe(T), facultatif : ce que fait le Premier à la place de son coup de grâce ; chute, avec lui : quand nous tombons ; fin() du dernier coup à la suite (s)
    rage(k) 'r1', 'r2' ou 'ult' commence ; calme() retour aux attaques normales ; conclut() tous les gestes sont jugés : vrai si l'enchaînement se prolonge (un percer s'ajoute) ; contre(q) la fiche du contre du dernier sort
    avance(dt), peint(c,t), bouton() : facultatifs, pour une partie qui se joue sans le moteur du Premier (la troisième) ; elle appelle alors elle-même carteEntree(), meurt(), carteDefaite(), passe3() ou cartePhase(), et tient S.p.G pour le clavier (suivantP) */
 const PARTIES=[];

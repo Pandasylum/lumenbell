@@ -54,5 +54,5 @@ function tombeD(T){const p=S.p,F=p.F,[a,b,c]=D3T.tombe;bondD(F,T);F.tombe=1;p.L=
 /* l'entrée : elle crie, blessée, et le combat repart sans carte */
 function entreD(){const p=S.p,C=C7D,s=C.SORTS.cri2,t0=D3T.entree[0];if(!p.F){ouvreP();const F=p.F;F.suite=p.L=[{n:'cri2',s,t0,der:true,x:null,kv:1}];pose2(F,[[0,{...C.B0}],...decale(s.clesH,t0).filter(k=>k[0]>t0)],0);F.sec=s.sec.map(([h,k])=>[h+t0,k]);p.sons=C.IMP_.sons({bruits:s.bruits.map(([t,son,v])=>({t:t+t0,son,v}))})}
   const T=heureP();sonneP(T);if(T>=t0+s.dur+D3T.entree[1])carteEntree()}
-PARTIES[2]={...PARTIES[1],kit:()=>C7D,lieu:()=>SOMMET3D,mem:'umbryn2',scene:(c,t)=>sceneD(c,t),entre:entreD,ouvre:ouvreD,choisit:choisitD,noue:noueD,geste:gesteD,passe:passeD,perce:perceD,martele:marteleD,manque:manqueD,part:partD,repond:repondD,cible:cibleD,pose:poseD,tombe:tombeD,
+PARTIES[2]={...PARTIES[1],kit:()=>C7D,lieu:()=>SOMMET3D,mem:'umbryn2',scene:(c,t)=>sceneD(c,t),entre:entreD,ouvre:ouvreD,choisit:choisitD,noue:noueD,geste:gesteD,passe:passeD,perce:perceD,martele:marteleD,manque:manqueD,part:partD,repond:repondD,cible:cibleD,pose:poseD,tombe:tombeD,chute:D3T.chute,
   /* ses rages et son ultime : lot suivant ; d'ici là, jamais ceux de la première partie */rage:()=>enchaine(choisitD()),calme(){},conclut:()=>false,contre:q=>q.s.contre};

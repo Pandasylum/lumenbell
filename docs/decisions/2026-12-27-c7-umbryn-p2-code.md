@@ -13,10 +13,11 @@ La deuxième partie se joue en Normal d'après la planche validée `docs/planche
 - La vague de l'ancre est la vague commune, teintée par un voile au lieu d'un filtre à chaque image : six fois moins lourde.
 - Les lambeaux arrachés sont en chair sombre, sans bord orange.
 - Ses toiles de travail couvrent tout l'écran d'un téléphone large.
+- Relecture de la Direction : derrière le bras qui se change en bête, son corps reste plein et opaque, seulement un peu moins contrasté ; la queue du Dragon sort de ses reins par des tendons et suit son corps ; la glace de la plume est faite des cristaux communs (`LB.matiere.cristal`).
 - Un sort raté rentre plus vite (sa main est revenue 1,05 s après la fin du sort, 1,9 s sur la planche), pour que le suivant ne la fasse pas sauter.
 
 ## Proposé, à valider en jouant
-- La défaite : le Premier revient d'un bond à côté de nous et met le genou à terre, dans sa pose de vaincu de la phase II. Pas de coup de grâce.
+- La défaite : nous tombons tout de suite (chute commune), puis le Premier, revenu à côté de nous, met le genou à terre dans sa pose de vaincu de la phase II. Pas de coup de grâce. Relue par la Direction.
 - Un point faible reste ouvert 0,9 s, comme en première partie ; manqué, ni PV perdu ni contre.
 - Un souffle repoussé en avance recule plus vite : la suite part sans attendre.
 - L'entrée : du noir, elle crie, et le combat repart.
