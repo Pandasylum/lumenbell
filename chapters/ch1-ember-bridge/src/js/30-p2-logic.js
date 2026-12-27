@@ -224,7 +224,7 @@ function qEnd(){
   title:win?_('The Colossus','Le Colosse'):_('Struck down at the bottom of the Foundry.','Terrassé au fond de la Fonderie.'),
   stats:_('Dodges ','Esquives ')+Q.dodges+_(' · Perfects ',' · Parfaits ')+(Q.pfs||0)+_(' · Hits taken ',' · Coups subis ')+Q.taken+trStr(2),
   desc:win?_('The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky.',"Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel."):_(`The Watcher falls at the bottom of the Foundry, and his light goes out with him.`,`Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.`),
-  go:win?_('Continue','Continuer'):_('Retry Phase II','Réessayer la phase II')};
+  go:win?_('Continue','Continuer'):_('Retry phase','Réessayer la phase')};
   LB.card.show(win?o:deathCard(o));if(win)prepare(3);   /* le Clocher se cuit sous la carte */
 }
 function finPlongeon(){if(Q&&!Q.ended){Q.ended=true;SCN.libere();qEnd()}}

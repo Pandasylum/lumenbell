@@ -79,8 +79,9 @@ function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
   if(!k){const c=vspr('panneau',h.w+20,30,()=>{ctx.translate(10-T.l1,8-T.y0);for(const sd of[-1,1])hatchLeaf(sd,0)});ctx.drawImage(c,T.l1-10,T.y0-8,c.width/SC,c.height/SC)}
   else for(const sd of[-1,1])hatchLeaf(sd,th);
   // the chains of the winch: from the drum to each leaf (they never come off: slack at rest, taut while the wheel turns, they pull the leaves up)
-  {const Z=WINCH,dy=MIR_DY+TRE.j;for(const sd of[-1,1]){const hx1=sd<0?T.l1:T.r1,f1={x:hx1+(h.x-hx1)*Math.cos(th),y:T.y1-h.w/2*Math.sin(th)*.8},px=lerp(hx1,f1.x,Z.q),py=lerp(T.y1,f1.y,Z.q);
-    winchChain(Z.x+sd*(Z.r+5),Z.y+dy,px,py-2,sd);BOIS_S.tige(ctx,HRING.map(q=>[px+q[0],py-1+q[1]]),1.9,.5)}}}
+  {const Z=WINCH,x0=h.x-h.w/2-12,y0=Z.y+MIR_DY-12,tirer=()=>{const dy=MIR_DY+TRE.j;for(const sd of[-1,1]){const hx1=sd<0?T.l1:T.r1,f1={x:hx1+(h.x-hx1)*Math.cos(th),y:T.y1-h.w/2*Math.sin(th)*.8},px=lerp(hx1,f1.x,Z.q),py=lerp(T.y1,f1.y,Z.q);
+    winchChain(Z.x+sd*(Z.r+5),Z.y+dy,px,py-2,sd);BOIS_S.tige(ctx,HRING.map(q=>[px+q[0],py-1+q[1]]),1.9,.5)}};
+    /* au repos elles ne bougent pas : cuites ; en direct quand le treuil tourne ou quand un grand coup les secoue */if(!k&&!S.hatchPre&&TRE.amp<.02){const e=vspr('treuil',h.w+24,T.y1-y0+16,()=>{ctx.translate(-x0,-y0);const a=[TRE.j,TRE.vib];TRE.j=TRE.vib=0;tirer();[TRE.j,TRE.vib]=a});ctx.drawImage(e,x0,y0,e.width/SC,e.height/SC)}else tirer()}}
 /* the muffled toll under the hatch: a ring on the water at the foot of the step (date in S.hatchRing) */
 function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)return;
   ctx.strokeStyle=`rgba(200,250,240,${.35*(1-q/2)})`;ctx.lineWidth=1.5;for(let i=0;i<2;i++){const r=20+q*70+i*16;ctx.beginPath();ctx.ellipse(HATCH.x,GY+3,r,r*.1,0,0,Math.PI*2);ctx.stroke()}}
@@ -126,7 +127,7 @@ function salleVie(){winchState();const Z=WINCH,y=MIR_DY;
     if(f<1)ell(x,50+y+f*f*(GY-y-50),1.3,3,'rgba(170,235,230,.32)');
     else{const q=(u-HALL_DRIP.fall)/HALL_DRIP.ring;if(q<1){ctx.strokeStyle=`rgba(190,240,232,${.3*(1-q)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,GY+4,3+16*q,1+3.5*q,0,0,Math.PI*2);ctx.stroke()}}}
   // the wheel of the winch: turns with the opening, jolts at the big attacks
-  /* la chaîne passe par-dessus, dans la gorge : elle descend de part et d'autre, la jante la cache à moitié */{const P=[],R=Z.r+5;for(let i=0;i<=24;i++){const e=Math.PI+Math.PI*i/24;P.push([Z.x+Math.cos(e)*R,Z.y+y+TRE.j+Math.sin(e)*R])}LB.chaine.de('#5a3822','#e2aa76').fil(ctx,P,5,.5)}
+  /* la chaîne passe par-dessus, dans la gorge : elle descend de part et d'autre, la jante la cache à moitié */{const R=Z.r+5,l=R+9,e=vspr('gorge',2*l,l+9,()=>{const P=[];for(let i=0;i<=24;i++){const e=Math.PI+Math.PI*i/24;P.push([l+Math.cos(e)*R,l+Math.sin(e)*R])}LB.chaine.de('#5a3822','#e2aa76').fil(ctx,P,5,.5)});ctx.drawImage(e,Z.x-l,Z.y+y+TRE.j-l,e.width/SC,e.height/SC)}
   const c=wheelSprite();ctx.save();ctx.translate(Z.x,Z.y+y+TRE.j);ctx.rotate(TRE.ang+TRE.amp*Math.sin(rt*29)*.03);ctx.drawImage(c,-c.width/SC/2,-c.height/SC/2,c.width/SC,c.height/SC);ctx.restore()}
 /* the mist of the mirror hall: it drifts low on the water */
 function mirMist(b){for(const m of b.b){ctx.save();ctx.translate(m.px+Math.sin(rt*.9+m.ph)*20,b.y+MIR_DY+m.py);ctx.scale(m.w,b.h*.6);

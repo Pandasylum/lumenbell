@@ -174,7 +174,7 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   /* l'épaulière coiffe le haut du bras ; la barre s'appuie dessus, par-devant, avec son ombre */D(q.ep,96+e*1.6,-296+b-e,.12);
   if(!o.dort){if(!o.lame){const u=[Math.sin(BA),-Math.cos(BA)],n=[-u[1],u[0]],at=(l,w)=>[h[0]+u[0]*l+n[0]*w,h[1]+u[1]*l+n[1]*w],m=at(232,20),w=Math.sin(t*1.1)*8;
       c.save();c.beginPath();c.ellipse(98,-300+b,66,64,.12,0,TAU);c.clip();poly(c,[at(20,2),at(260,2),at(260,21),at(20,21)],'rgba(8,6,10,.5)');c.restore();
-      arme();chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],12.5,9,.5)}else arme();
+      arme();chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],9,9,.5)}else arme();
     DK=k?.13:.05;mainPrise(c,W[0],W[1],aP,.56);poignet(c,W[0],W[1],mo,.52);avantBras(c,sA,el,bout,.54,k,0,0)}
   /* soupir : la cendre sort du heaume quand la poitrine retombe */
   if(!o.dort){const P=TAU/1.15,u=((t-1.5)%P+P)%P/2.6;if(u<1)for(let i=0;i<7;i++){const w=cl(u*1.35-i*.05);if(w<=0||w>=1)continue;const r=2+w*(9+i*1.3);const X=-104-w*(34+i*7),Y=-298+i*2.4-w*i*2+w*w*10,R=r*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),q=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${q},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${q},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=1;

@@ -121,7 +121,7 @@ DEC.CALE=(()=>{const lp=LB.da.lp,{TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,
     /* la charnière est une droite : tout le mouvement tient dans une seule transformation */{const p=tr(0,0,HT),r=tr(0,1,HT),g=(r[0]-p[0])/(r[1]-p[1]),x0=p[0]-g*p[1],m=-V[1]*Z/(TP[1]-TP[0]);c.save();c.transform(C,m,g*(1-C),1-m*g,x0*(1-C),-m*x0);c.drawImage(e,0,-26,e.width/k,e.height/k);c.restore()}
     /* le chant du battant, face à nous quand il se lève */{const E=(b,d)=>tr(C+d*Math.sin(th),b,HT+Z-d*C);BT.planche(c,LB.bois.pose([E(-.1,0),E(-.1,.03),E(1.03,.03),E(1.03,0)]),260,7,.5,99,{noeud:0})}
     bande(c,'c-parois',parois,0,PLAF+4,0,420);
-    /* le jour coule sur les madriers du puits */c.globalAlpha=.42*o;c.globalCompositeOperation='screen';poly(c,[tr(0,1,HT),tr(1,1,HT),tr(1,1,0),tr(0,1,0)],'#5fb8a8');poly(c,[tr(0,-.1,HT),tr(0,1,HT),tr(0,1,0),tr(0,-.1,0)],'#3f8d86');c.restore()}
+    /* le jour coule sur les madriers du puits */c.globalAlpha=.24*o;poly(c,[tr(0,1,HT),tr(1,1,HT),tr(1,1,0),tr(0,1,0)],'#5fb8a8');poly(c,[tr(0,-.1,HT),tr(0,1,HT),tr(0,1,0),tr(0,-.1,0)],'#3f8d86');c.restore()}
   function haut(c0,t){put(c0,'c-plaf',plafond,0,PLAF+8);if(!(S.p2Open>0))bande(c0,'c-trappe',c=>{c.save();c.clip(pp(QT));trappe(c);c.restore()},0,PLAF+4,0,420);
     put(c0,'c-courbes',courbes,PLAF-6,190)}
   /* bauquière et courbes : l'équerre qui lie chaque membrure au pont */

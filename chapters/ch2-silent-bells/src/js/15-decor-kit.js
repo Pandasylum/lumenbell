@@ -108,7 +108,7 @@ DK.pendue=(c,s,seed)=>{const {B,rn,cl,pp,poly,line,ton,TAU}=DK,r=rn(seed),RO=['#
   c.restore();c.strokeStyle='rgba(8,8,10,.85)';c.lineWidth=1.3;c.stroke(p);line(c,cote(s).map(([x,y])=>[x-s*.6,y]),'rgba('+(s>0?'255,206,146':'176,232,214')+',.75)',1.5)};
 /* ---------- le Phare de pierre (dessin A17 : même silhouette, sommet vide, joug sans cloche), redessiné en volume ----------
    Repère : pied en (0,0), fût ±70 à ±46, galerie à -250, beffroi, toit, flèche à -412. o = {pal:[ombre, moyen, clair], rim, jo joint, s côté de la lumière (1 droite), toit, bois, brume:[rgb,a bas,a haut], epave} */
-DK.phare=(c,o)=>{const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),{TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,pal=o.pal,TL=s*.95,
+DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,pal=o.pal,TL=s*.95,
   w=y=>70+(46-70)*(-y/250),e=y=>10*(-y/250),X=(th,y,k)=>(k||1)*w(y)*Math.sin(th),Y=(th,y)=>y-e(y)*Math.cos(th);
   const lum=th=>cl(.5+.55*Math.cos(th-TL)-.12+(Math.abs(th)>1.25&&th*s<0?.1:0));
   c.save();c.lineCap='round';c.lineJoin='round';
@@ -150,13 +150,11 @@ DK.phare=(c,o)=>{const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),{TAU,cl
   /* piles du fond, joug, puis piles de devant */
   const pile=(x,y,w,h,k)=>{c.fillStyle=ton(pal,k);c.fillRect(x-w/2,y-h,w,h);c.fillStyle=ton(pal,cl(k+.38));c.fillRect(s>0?x+w/2-w*.36:x-w/2,y-h,w*.36,h);c.fillStyle='rgba(3,8,14,.4)';for(let q=9;q<h;q+=11)c.fillRect(x-w/2,y-q,w,1);c.fillStyle=ton(pal,k*.7);c.fillRect(x-w/2-2,y-h,w+4,4);c.fillRect(x-w/2-2,y-4,w+4,5);c.fillStyle='rgba('+o.lis+',.5)';c.fillRect(x-w/2-2,y-4,w+4,1.1)};
   pile(-20,by-3,7,60,.1);pile(20,by-3,7,60,.16);
-  {/* le joug : une poutre équarrie, sa face et son dessous, prise dans les piles ; deux frettes d'où pendent les ferrures */const J=hx(o.boisJ||'#4c3a30'),z=(k,t)=>'#'+J.map((a,i)=>Math.round(cl((a*(k>1?1:k)+(k>1?(t[i]-a)*(k-1):0))/255)*255).toString(16).padStart(2,'0')).join(''),L=o.lis.split(',').map(Number),F=hx(o.fer||'#9a6a4e'),fz=k=>'#'+F.map((a,i)=>Math.round(k>1?a+(L[i]-a)*(k-1):a*k).toString(16).padStart(2,'0')).join(''),
-      K=LB.bois.de({bois:[z(.22),z(.5),z(.82),z(1.12,L),z(1.42,L),z(1.85,L)],fer:[fz(.1),fz(.22),fz(.42),fz(.68),fz(1),fz(1.6)]}),rp=LB.bois.rectP;
-    K.planche(c,rp(-34,-312.5,68,4),90,7,.12,41,{noeud:0,net:1});K.planche(c,rp(-34,-323,68,10.8),90,20,.5,43,{noeud:2,cl:u=>s>0?-.1+.14*u:.04-.14*u});c.fillStyle='rgba(3,6,10,.45)';c.fillRect(-28.5,-323,4,15);c.fillRect(24.5,-323,4,15);
-    for(const x of[-14,14])K.bande(c,LB.bois.pose([[x-3,-323.6],[x+3,-323.6],[x+3,-308],[x-3,-308]]),22,8,.42,x+60,{clous:[.22,.62],q:1,ep:[.5,.6],coule:0})
+  {c.fillStyle='#1b120f';c.fillRect(-34,-322,68,13);c.fillStyle=o.boisJ||'#4c3a30';c.fillRect(-34,-322,68,9);c.fillStyle='rgba('+o.lis+',.45)';c.fillRect(-34,-322,68,1.6);B(c,P('M-34 -322H34V-309H-34Z'),[-34,-322,68,13],14,'rgba(6,4,6,.4)',31,.02,24,1.6);
     /* ferrures vides : une chaîne rompue, un crochet nu */
     c.strokeStyle='#0c0a0c';c.lineWidth=4.4;c.beginPath();c.moveTo(-14,-311);c.lineTo(-14,-303);c.moveTo(14,-311);c.lineTo(14,-304);c.stroke();
-    {const K=LB.chaine.de('#6e4a38',o.fer||'#b88664'),P=[];for(let i=0;i<=12;i++)P.push([-14+Math.sin(i*.3)*.5,-305+i*2.6]);K.fil(c,P,5,.55);c.strokeStyle='#120c0c';c.lineWidth=4;c.beginPath();c.moveTo(14,-304);c.lineTo(14,-297);c.arc(10,-296,4,0,2.5);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.4;c.stroke()}}
+    for(let i=0;i<4;i++){c.strokeStyle='#120c0c';c.lineWidth=3;c.beginPath();c.ellipse(-14+(i%2)*.6,-299+i*7,i%2?1.2:3,4.4,0,0,TAU);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.3;c.stroke()}
+    c.strokeStyle='#120c0c';c.lineWidth=4;c.beginPath();c.moveTo(14,-304);c.lineTo(14,-297);c.arc(10,-296,4,0,2.5);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.4;c.stroke()}
   pile(-33,by+2,11,66,.3);pile(33,by+2,11,66,.46);
   /* garde-corps : montants puis lisse courbe, une travée arrachée */
   for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;c.strokeStyle='#0b151c';c.lineWidth=2.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+(i===6?3:0),y-17);c.stroke();c.strokeStyle='rgba('+o.lis+','+(.12+.5*lum(th))+')';c.lineWidth=.9;c.beginPath();c.moveTo(x+s,y);c.lineTo(x+s+(i===6?3:0),y-17);c.stroke()}

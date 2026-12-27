@@ -9,8 +9,8 @@ const {TAU,B,P,XL,XR,XW,AX,still,lg,rect,pp,poly,line,put,bande,spr,brumes}=DK,r
 const vp=V=>(x,y,k)=>[V[0]+(x-V[0])*k,V[1]+(y-V[1])*k];
 /* chaîne pendue qui balance : maillons alternés, sombre + filet */
 /* une chaîne qui pend : la commune, scellée en haut ; rend son bout */
-function chaineP(c,x,y,len,ang,col,hi,s){const K=LB.chaine.de('#2a222c',hi),r=s*1.45,B=[x-Math.sin(ang)*len,y+Math.cos(ang)*len],P=[];for(let i=0;i<=24;i++)P.push([x+(B[0]-x)*i/24,y+(B[1]-y)*i/24]);
-  K.fil(c,P,r,.5);K.attache(c,x,y,r,.5);return B}
+function chaineP(c,x,y,len,ang,col,hi,s){const K=LB.chaine.de('#2a222c',hi),r=s*1.45,m=r*2+4,e=DK.spr('ch'+[len,hi,s],2*m,len+2*m,q=>{const P=[];for(let i=0;i<=24;i++)P.push([m,m+len*i/24]);K.fil(q,P,r,.5)},SC),a=DK.spr('at'+[hi,s],4*m,4*m,q=>K.attache(q,2*m,2*m,r,.5),SC);   /* cuite une fois : elle ne fait que tourner sur son scellement */
+  c.save();c.translate(x,y);c.rotate(ang);c.drawImage(e,-m,-m,2*m,len+2*m);c.restore();c.drawImage(a,x-2*m,y-2*m,4*m,4*m);return[x-Math.sin(ang)*len,y+Math.cos(ang)*len]}
 /* ===== Salle des miroirs : outils (injectés dans la portée de DEC, 17-decors.js) =====
    Lumière posée surface par surface (pierre, planche, dalle), jamais en halo : chaque pièce prend son ton selon la source froide et la source chaude. Tout est cuit dans les calques. */
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mel=(a,b,k)=>{k=k<0?0:k>1?1:k;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]},

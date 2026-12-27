@@ -31,7 +31,7 @@ function corps(c,P,t,G,pieds){const q=DZ.Q[0],b=G.br;entrer(c,P,G);
 /* bras : avant-bras, mains et barre. lointain, proche : lesquels */
 function bras(c,P,t,G,lointain,proche,dune){entrer(c,P,G);
   if(lointain){const {S2,E2,H2}=G,A=an(E2,H2);DZ.mainLibre(c,H2[0]+Math.cos(A)*8,H2[1]+Math.sin(A)*8,P.fam,-1,.5,{t,f:P.ff,e:P.fe});DZ.poignet(c,...H2,Math.atan2(Math.sin(A)+Math.sin(P.fam),Math.cos(A)+Math.cos(P.fam)),.46);DZ.avantBras(c,S2,E2,H2,.42,0,1,1);
-    const w=Math.sin(t*1.2+1)*5,q=[lp(E2[0],H2[0],.74),lp(E2[1],H2[1],.74)+22];chaine(c,[q,[q[0]+1,q[1]+22],[q[0]+w*.5,q[1]+45],[q[0]-2+w,q[1]+68]],11,6,.46)}
+    const w=Math.sin(t*1.2+1)*5,q=[lp(E2[0],H2[0],.74),lp(E2[1],H2[1],.74)+22];chaine(c,[q,[q[0]+1,q[1]+22],[q[0]+w*.5,q[1]+45],[q[0]-2+w,q[1]+68]],8,6,.46)}
   if(proche){const {S1,E1,H1,aP}=G,A=an(E1,H1);/* tant que la dune cache le corps, le bras entier passe devant elle, depuis l'épaulière */if(dune){DZ.hautBras(c,S1,E1,.52,0);c.save();pencher(c,P.rot);D(c,DZ.Q[0].ep,96+P.bx,-296+G.br+P.by,.12+P.br);c.restore()}
     const k=P.prise>.6,am=k?aP:P.nam,mo=Math.atan2(Math.sin(A)+Math.sin(am),Math.cos(A)+Math.cos(am));if(k)DZ.mainPrise(c,H1[0],H1[1],am,.56);else DZ.mainLibre(c,H1[0]+Math.cos(A)*8,H1[1]+Math.sin(A)*8,am,1,.56,{t,f:P.nf,e:.7});DZ.poignet(c,H1[0],H1[1],mo,.52);DZ.avantBras(c,S1,E1,[H1[0]-Math.cos(mo)*5,H1[1]-Math.sin(mo)*5],.54,0,0,0)}
   c.restore()}
