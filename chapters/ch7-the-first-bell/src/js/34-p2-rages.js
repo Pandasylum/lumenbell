@@ -5,11 +5,11 @@
    La rage 2 ne vient qu'au second seuil du Difficile. Le Facile n'a pas de feinte ; à l'ultime du Difficile, il rattrape la boule et on la martèle avant de percer (d, dans C7P.rage). */
 const heureR=()=>heureP()-S.p.R.t0;
 /* un tour du boss : le dernier assaut s'il est dû, sinon la rage au seuil, sinon un enchaînement */
-function tourP(){const f=S.p.force;if(S.ph===3)return enchaine(choisit());if(typeof f==='string')return rageP(f);const n=LB.rageState.check(S,seuils(),true);
+function tourP(){const f=S.p.force;const rageP=S.ph===3?jeu3().rage:rageR;if(typeof f==='string')return rageP(f);if(f&&S.ph===3){jeu3().calme();return enchaine(f)}const n=LB.rageState.check(S,seuils(),true);
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;return rageP('ult')}
   if(n||S.rageNext){const r=n||S.rageNext;S.rageNext=0;return rageP(r>1?'r2':'r1')}
-  quitteR();enchaine(choisit())}
-function rageP(k){const p=S.p,F=p.F,C=C7P,T=heureP(),suite=p.der===k;if(p.L.some(q=>q.n==='chaine'))F.deja=1;quitteR(suite);
+  if(S.ph===3)jeu3().calme();else quitteR();enchaine(choisit())}
+function rageR(k){const p=S.p,F=p.F,C=C7P,T=heureP(),suite=p.der===k;if(p.L.some(q=>q.n==='chaine'))F.deja=1;quitteR(suite);
   const t0=T-(suite?P2R.reprise:0),v={us:p.us,suite,mals:[],lu:t=>C.corps(F,t+t0)};p.R={k,v,t0,r:null,vieux:F.imp};p.der=k;Object.assign(p,{par:null,L:[],rate:false,taps:0,parf:0,contre:null,perce:null});refaitR();
   const r=p.R.r,o=p.o+t0,N=C7M.NIV[C7M.ET.n];
   p.G=r.L.map(([n,t,q])=>{const g={n,q:t,t:o+t,k:{feinte:'rien',chaine:'saut',ombre:'tenir'}[n]||'tap',res:null};if(n!=='ombre')return g;const O=r.O.find(x=>x.t===t);O.kv=1;
