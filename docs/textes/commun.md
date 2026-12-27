@@ -62,8 +62,8 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 56 | You step aside, and the attack lands next to you. | Tu fais un pas de côté, et le coup tombe à côté de toi. |
 | 57 | Strike back | Riposter |
 | 58 | Stop every hit in a combo: your lantern strikes back. | Arrête tous les coups d'une série : ta lanterne répond. |
-| 59 | Perfect block | Le geste parfait |
-| 60 | If you block at the perfect moment, a spark of light stays in the air. Do it for a whole combo, and you strike twice. | Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois. |
+| 59 | Perfect timing | Le geste parfait |
+| 60 | If your timing is perfect, a spark of light stays in the air. Do it for a whole combo, and you strike twice. | Si ton geste tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois. |
 | 61 | Too early | Trop tôt |
 | 62 | If you press when nothing is coming, you are left open. If your lantern is smoking, wait. | Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends. |
 | 63 | Feint | Feinte |

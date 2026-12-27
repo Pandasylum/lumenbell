@@ -27,7 +27,7 @@ Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous
 | 21 | Defeat · Phase III | Défaite · Phase III |
 | 22 | Defeat · Phase II | Défaite · Phase II |
 | 23 | Defeat · Phase I | Défaite · Phase I |
-| 24 | Trial: one death sends you back to Phase I. | Épreuve : une mort te renvoie à la phase I. |
+| 24 | A single death sends you back to Phase I. | Une seule mort te renvoie à la phase I. |
 | 25 | Restart | Recommencer |
 | 26 | Retry phase | Réessayer la phase |
 | 27 | Phase III cleared | Phase III terminée |
