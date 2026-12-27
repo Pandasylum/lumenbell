@@ -19,7 +19,7 @@ function salle(k){const M=S.m;Object.assign(M,{k,Q:null,p:null,L:[],gagne:false,
 function ouvreSalle(){const M=S.m,k=M.k,A=M.arrive?M7T.arrive:null,d=M.prem&&!k?M7T.attend:A?A.d:0,revu=vues('salles')>k&&!(M.prem&&!k),vite=A&&revu,so=vite?A.sort:[.9+d,3.1+d],le=vite?A.leve:[3.1+d,6.5+d];M.arrive=false;
   C7M.ET.n={easy:0,normal:1,hard:2}[S.dk];C7M.ET.rate=0;C7M.ET.six=LB.choixVharos()!=='sacrifier';C7M.entre(k);
   const L=C7M.SO7[k],v=Math.floor(tirage[k]*L.length);M.v=v;LB.feats.vu('7-musee',k+'.'+v,C7M.SO7.flatMap((l,i)=>l.map((c,j)=>i+'.'+j)));M.t0=gt-(A?A.t:revu?M7T.revu:0);M.court=vues('lanternes')>k;M.fait=false;
-  M.Q={k,v,S:L[v],sort:so,leve:le,passes:[],coups:[],pv:[],chocs:[],sols:[]};fins7(LOIN);M.noir=A?-9:gt;M.der=0;M.parf=M.taps=0;
+  M.Q={k,v,S:L[v],sort:so,leve:le,passes:[],coups:[],pv:[],chocs:[],sols:[]};fins7(LOIN);M.noir=A||M.filme?-9:gt;/* le film l'a mené à sa place : il y est déjà */if(M.filme){M.filme=false;M.t0=gt-M7T.carte}M.der=0;M.parf=M.taps=0;
   note7('salles',k+1);if(!revu||A)sonne7('fantome',so[0]);sonne7(P1V[k][0],le[0]+.2);passe7(le[1]+.05)}
 /* les instants d'après le percer ; T : départ de notre esprit */
 function fins7(T){const Q=S.m.Q,dl=MO.GS.DL!=null?MO.GS.DL:Q.k<5?1.65:2.4,c=T+C7M.DC();Object.assign(Q,{contre:T,choc:c,libre:[c+1.48+dl,c+2.48+dl],valide:[c+2.58+dl,c+4.58+dl],rentre:[c+4.78+dl,c+6.98+dl]});const M=S.m;
@@ -100,8 +100,8 @@ function frappe7(){const M=S.m;M.fait=true;LB.parfait.contre(M.taps>0&&M.parf===
 function quitte(){const M=S.m,k=M.k;if(!LB.motion.reduced()){part7();return}if(k>=M7T.salles-1){cartePhase();return}M.Q=null;M.p=null;salle(k+1)}
 /* ---------- un pas ---------- */
 function avanceM(dt){const M=S.m;S.dt=dt;if(!M)return;const e=gt-S.t0;
-  if(M.k<0)return;if(M.pas){avancePas(dt);return}if(!IMAGES.pret(M.k+1)){IMAGES.charge(M.k+1);gt-=dt;return}if(!M.Q)ouvreSalle();batit7();
-  if(S.mode==='intro'||S.mode==='card'&&!M.p.vu){/* la carte est devant lui : il attend */if(heureM()>M7T.carte)M.t0=gt-M7T.carte;if(S.mode==='intro'&&(S.d.trial||heureM()>=M7T.carte))carteEntree();return}
+  if(M.k<0)return;if(M.film){avanceFilm(dt);return}if(M.pas){avancePas(dt);return}if(!IMAGES.pret(M.k+1)){IMAGES.charge(M.k+1);gt-=dt;return}if(!M.Q)ouvreSalle();batit7();
+  if(S.mode==='intro'||S.mode==='card'&&!M.p.vu){/* la carte est devant lui : il attend */const la=heureM()>=M7T.carte;/* lu avant de retenir l'heure : après, l'arrondi pouvait la laisser juste dessous, et la carte ne venait jamais */if(la)M.t0=gt-M7T.carte;if(S.mode==='intro'&&(S.d.trial||la&&!filmFond()))carteEntree();return}
   M.p.vu=1;while(M.sons.some(s=>heureM()>=s.t)){const i=M.sons.findIndex(s=>heureM()>=s.t),s=M.sons.splice(i,1)[0];if(heureM()-s.t<.3)son(s.n,s.v)}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
   if(M.gagne){if(!M.fait&&heureM()>=M.Q.choc)frappe7();if(heureM()>=M.fin&&(S.mode==='play'||S.mode==='ko'))quitte();if(S.mode==='play')S.runT+=dt;return}

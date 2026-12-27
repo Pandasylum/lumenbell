@@ -11,24 +11,10 @@ const DX=-32;   // the maquette's hall is 32 px to the right of the game's (its 
 function gl(x,y,r,rgb,a){if(a<=0||r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
 const poly=(pts,col)=>{ctx.fillStyle=col;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()};
 /* ---- the ceiling seen from below, vanishing lines towards the middle of the hold ---- */
-const FX=480,FY=250,fuite=(x,y0,y1)=>FX+(x-FX)*(FY-y1)/(FY-y0);
-const T0=84,T1=348,P1=56,Q=[[T0,0],[T1,0],[fuite(T1,0,P1),P1],[fuite(T0,0,P1),P1]];
+const T0=84,T1=348,P1=56,Q=DEC.CALE.QT.map(p=>[p[0]-DX,p[1]]);   /* le trou, celui du plafond de la cale */
 function plafond(){ctx.save();ctx.translate(-DX,0);DEC.CALE.plafond(ctx);ctx.restore()}   /* pont vu de dessous, cuit (20-decor-cale.js), ailes comprises */
-/* the leaf in the hole: hinged on its left edge, it swings up into the hall above (seen from below it folds towards the hinge) */
-function battant(o){const w=1-o*.9,up=o*9,A=Q[0],D=Q[3],B=[A[0]+(Q[1][0]-A[0])*w,Q[1][1]-up],C=[D[0]+(Q[2][0]-D[0])*w,Q[2][1]-up];
-  const g=ctx.createLinearGradient(0,0,0,P1);g.addColorStop(0,'#5a2e16');g.addColorStop(1,'#33190d');
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.lineTo(D[0],D[1]);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(12,6,3,.85)';ctx.lineWidth=2;ctx.stroke();
-  ctx.strokeStyle='rgba(20,10,5,.7)';ctx.lineWidth=2.5;
-  for(const u of[.33,.66]){const x=T0+(T1-T0)*u,top=[A[0]+(x-A[0])*w,0-up*0],bot=[D[0]+(fuite(x,0,P1)-D[0])*w,P1-up];ctx.beginPath();ctx.moveTo(top[0],top[1]);ctx.lineTo(bot[0],bot[1]);ctx.stroke()}
-  if(o<.5){const cx=(B[0]+C[0])/2,cy=(B[1]+C[1])/2-6;ctx.strokeStyle='#2a1408';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx-6*w,cy,6,0,TAU);ctx.stroke();ctx.fillStyle='rgba(79,170,150,.35)';ctx.beginPath();ctx.ellipse(cx-6*w,cy,5,2.4,0,0,TAU);ctx.fill()}}
-function hole(o){
-  poly(Q,'#04090c');
-  if(o>0){ctx.save();ctx.globalAlpha=o;poly(Q,'#9ee9d6');ctx.restore();gl((T0+T1)/2+20,24,150,'166,227,204',.75*o)}
-  poly([Q[3],Q[2],[Q[2][0],P1-9],[Q[3][0],P1-9]],'#2b4a4c');
-  poly([Q[0],Q[3],[Q[3][0]+8,P1-9],[Q[0][0]+11,0]],'#1b3438');poly([Q[1],Q[2],[Q[2][0]-8,P1-9],[Q[1][0]-11,0]],'#142a2e');
-  battant(o);
-  ctx.strokeStyle='#05090d';ctx.lineWidth=4;ctx.beginPath();Q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke()}
+/* the hatch: closed it is laid by DEC.CALE.haut, open it is DEC.CALE.ouvre (20-decor-cale.js), the light of the hall behind it */
+function hole(o){if(o<=0)return;ctx.save();ctx.translate(-DX,0);DEC.CALE.ouvre(ctx,o);ctx.restore();gl((T0+T1)/2+20,24,150,'166,227,204',.5*o)}
 /* the shadow of the Elder on the hull, from which tentacles ripple for a second (maquette `ombre`) */
 function bras(x,p0,p1,p2,w){const f=u=>[0,1].map(k=>(1-u)*(1-u)*p0[k]+2*(1-u)*u*p1[k]+u*u*p2[k]),sp=[];for(let i=0;i<=20;i++)sp.push(f(i/20));
   let[px,py]=sp[20],ang=Math.atan2(py-sp[19][1],px-sp[19][0]);const sens=p2[0]<p0[0]?-1:1;for(let i=1;i<=22;i++){ang+=sens*(.1+i*.008);const d=5.5*(1-i/34);px+=Math.cos(ang)*d;py+=Math.sin(ang)*d;sp.push([px,py])}
@@ -39,12 +25,13 @@ function shadow(t){const A=CINE_A.shadow,v=sm(sg(t,A.t,A.fi))*(1-sm(sg(t,A.t+A.f
 /* called by bg1 (after the hold, before the figures) */
 function ceiling(){const t=S.cine&&S.phase===1&&S.cine.k==='in'?gt-S.cine.t0:null;S.p2Open=t==null?0:leaf(t);
   ctx.save();ctx.translate(DX,0);plafond();hole(S.p2Open);ctx.restore();if(t!=null)shadow(t)}
+/* la cale est encore sombre quand il y tombe : le même voile sur l'image et sur le bord du plafond repeint devant lui */
+const penombre=()=>{const L=LB.ailes.X;ctx.fillStyle=`rgba(12,9,6,${.5*(1-c1((gt-S.cine.t0)/2.6))})`;ctx.fillRect(-L-10,-10,W+2*L+20,H+52)};
 /* called after the figures during the entry: the light of the hatch on the hold, the lip of the hole over what passes through the ceiling */
 function rim(){if(!(S.cine&&S.phase===1&&S.cine.k==='in'))return;const o=S.p2Open;
-  ctx.save();ctx.translate(DX,0);
+  ctx.save();ctx.translate(DX,-32);   // les figures sont posées 32 px plus bas que le décor (ACT_DY)
   if(o>0)faisceau(o);
-  ctx.save();const m=new Path2D();m.rect(-10-DX-LB.ailes.X,-10,W+20+2*LB.ailes.X,66);Q.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();ctx.clip(m,'evenodd');plafond();ctx.restore();
-  poly([[T0-14,0],[T1+14,0],[T1+9,9],[T0-9,9]],'#0e1d22');poly([[T0-9,9],[T1+9,9],[T1+9,11],[T0-9,11]],'rgba(176,244,220,.4)');
+  ctx.save();const m=new Path2D();ctx.beginPath();ctx.rect(-10-DX-LB.ailes.X,-10,W+20+2*LB.ailes.X,34);ctx.clip();m.rect(-10-DX-LB.ailes.X,-10,W+20+2*LB.ailes.X,H);Q.forEach((p,i)=>i?m.lineTo(p[0],p[1]):m.moveTo(p[0],p[1]));m.closePath();ctx.clip(m,'evenodd');plafond();penombre();ctx.restore();   // il passe au milieu du trou : devant le bord du fond, derrière les côtés
   ctx.restore()}
 /* ---- the haul of the anchor: maquette gestures laid on the game's beats (haul -> lift -> slung -> recover) ---- */
 function hm(t){const C=CINE_P2,H=CINE_A.hand,R=CINE_A.rec;   // game time -> maquette time of the haul
@@ -77,7 +64,7 @@ function veilleur(t){const u=t-LAND;S.heroDY=drop(t);
   if(u>1.7){S.heroAnim=null;S.heroPose=null;S.heroDX=0;return}
   if(u<0){const a=sm(sg(t,E.fall.t,.45)),b=sm(sg(u,-.3,.3)),w=sin(t*7);
     S.heroPose=u<-.1?{staffA:mix(-1.78,-1.5,b),lean:0}:null;S.heroDX=-9*sin(PI*sg(t,E.fall.t,E.fall.d))*a;
-    S.heroAnim={q:-.10*a+.12*b,iy:1.03-.05*b,ix:.99,tete:.16*a,souffle:0,cape:.12*a+.16*w*a,capeUp:.36*a+.06*sin(t*9)*a,vent:2.4,lampe:.22*w*a,pr:mix(-3,-7,b),lr:mix(11,3,b),an:mix(.55,.1,b),pv:mix(5,9,b),lv:mix(4,0,b),av:mix(.4,-.12,b),deux:.8,flamme:1.1};return}
+    S.heroAnim={q:-.10*a+.12*b,iy:1.03-.05*b,ix:.99,tete:.16*a,souffle:0,cape:.12*a+.16*w*a,capeUp:.36*a+.06*sin(t*9)*a,vent:2.4,or:9*(1-b),ov:9*(1-b),lampe:.22*w*a,pr:mix(-3,-7,b),lr:mix(11,3,b),an:mix(.55,.1,b),pv:mix(5,9,b),lv:mix(4,0,b),av:mix(.4,-.12,b),deux:.8,flamme:1.1};return}
   const p=cle(u,[[0,0],[.13,1],[.34,.94],[1.05,0]]),r=exp(-3.2*u);
   S.heroPose=null;S.heroDX=0;
   S.heroAnim={iy:1.0-.20*p,ix:1+.05*p,q:.30*p-.03*sin(c1((u-.7)/.7)*PI),tete:.24*p-.10*sm(sg(u,.75,.4))*(1-sm(sg(u,1.35,.35))),by0:0,souffle:0,pr:-8*p,pv:9*p,lr:0,lv:0,an:0,av:0,deux:min(1,p*1.4),til:.05*p,
@@ -115,7 +102,7 @@ function entree(t){const C=CINE_P2;if(ANCIEN.cuire())for(const n of[1,2])if(once
   if(t>=C.slung+C.slam&&once('imp')){const x=636;S.impX=x;S.impT=gt;S.shake=22;poussiere(70,true);burst(x,GY-6,50,'#cfeee6',8,1,.35);burst(x,GY,26,'#8a7a6a',5,1,.3)}
   if(S.impT){const u=gt-S.impT;souffle(S.impX,GY+8,u/1.2,300,1.3);if(u<.9){const e=1-Math.pow(1-u/.9,3);ctx.save();ctx.strokeStyle=`rgba(200,236,220,${.6*(1-u/.9)})`;ctx.lineWidth=1+7*(1-u/.9);ctx.beginPath();ctx.ellipse(S.impX,GY+6,30+430*e,4+34*e,0,PI*.04,PI*.96);ctx.stroke();ctx.restore()}
     if(u<1.6)S.heroAnim={iy:1-.10*exp(-3*u),q:-.10*exp(-4*u)*c1(u*9),deux:1-sm(sg(u,.9,.6)),cape:.55*exp(-2.6*u)*c1(u*8),capeUp:.25*exp(-3*u),vent:1.2+3*exp(-2.4*u),lampe:-.3*cos(u*10)*exp(-2.6*u)*c1(u*8)};else S.heroAnim=null}
-  fadeAll(.5*(1-c1(t/2.6)),'12,9,6')}
+  ctx.save();ctx.translate(0,-32);penombre();ctx.restore()}   // toute l'image, jusqu'au plafond
 function voile(t,k){if(k==='in'){fadeAll(1-sm(t/.45),0);title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}else fadeAll(AM.noir(t))}
 /* ---- la fin ---- */
 const ORD=['armUp','harp','ep0','armLow','ep1'],G=1900;

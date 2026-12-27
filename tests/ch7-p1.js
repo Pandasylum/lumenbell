@@ -9,14 +9,15 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
     pg.on('pageerror',e=>{if(!errs.includes(nom+' : '+e.message))errs.push(nom+' : '+e.message+(process.env.PILE?e.stack:''))});await pg.goto('file://'+path.resolve(__dirname,'../site/ch7/index.html'));await pg.evaluate(()=>window.__avance(300));
     if(!await pg.evaluate(()=>!!window.__lbTest.chap)){errs.push(nom+' : crochet absent');return null}
     /* le dessin coûte presque tout : une image sur trente, assez pour voir une erreur ; pret : l'image d'une salle se lit en temps réel, pas en temps simulé */
-    await pg.evaluate(()=>{const Z=window.__lbTest.chap,C=Z.C7M,f=C.palier;let i=0;C.palier=(...a)=>{if(i++%30===0)f(...a)};
+    await pg.evaluate(()=>{const Z=window.__lbTest.chap,C=Z.C7M,f=C.palier;let i=0;C.palier=(...a)=>{if(i++%30===0)f(...a)};const g=Z.FILMS7.peint;let j=0;Z.FILMS7.peint=(...a)=>{if(j++%30===0)g(...a)};
       window.pret=k=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>Z.IMAGES.pret(k)?r():c.port2.postMessage(0);c.port2.postMessage(0)})});
     return{ctx,pg}};
   const dit=(d,nom,r,ok)=>{console.log(d,nom,typeof r==='string'?r:JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
   for(const d of D){
     await Promise.all([
      (async()=>{const O=await ouvre(d);if(!O)return;const {ctx,pg}=O,H=require('./succes')(pg,d,errs),joue=o=>pg.evaluate(([o,src])=>(0,eval)('('+src+')')(o),[o,ROBOT.toString()]),etat=()=>pg.evaluate(()=>{const S=window.__lbTest.chap.S();return[S.mode,S.m.k+1,S.hp===S.hpMax,S.bossHp,S.m.v].join(' ')});
-      await H.raz();await pg.evaluate(async d=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.entre(1);await window.pret(1);await window.__avance(12000)},d);
+      await H.raz();await pg.evaluate(async d=>{const Z=window.__lbTest.chap;Z.commence(d,true);Z.entre(1);await window.__avance(100);await window.pret(1);while(!Z.FILMS7.pret('entree'))await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)});await window.__avance(8000)},d);
+      /* l'entrée : le film va jusqu'au bout, sa dernière image se fond, puis la carte ; il rend sa mémoire */const f=await pg.evaluate(async()=>{const Z=window.__lbTest.chap,M=()=>Z.S().m,a=!!M().film&&M().air&&Z.S().mode==='intro';await window.__avance(8800);const b=!M().film&&!!M().reste&&Z.S().mode==='intro';await window.__avance(1400);return[a,b,!M().reste&&M().air].join(' ')});dit(d,'film de l\'entrée',f,f==='true true true');
       const e=await etat();dit(d,'entrée',e,e.startsWith('card 1 true 6'));await pg.evaluate(()=>window.__lbTest.chap.combat());
       let r=await joue({joue:1,salles:6,max:400});dit(d,'sans faute',r,r.mode==='card'&&r.perdus===0&&r.boss===0&&r.salle===6&&r.types.includes('marteler')&&r.types.includes('percer')&&r.passages===6);
       /* le dernier passage laisse le Veilleur au sommet : la phase II reprend le même Premier, sans repasser par le noir */{const s=await pg.evaluate(()=>{const Z=window.__lbTest.chap,M=Z.S().m,pr=M.pr,f=M.pas&&M.pas.fini;Z.entre(2,true);const S=Z.S();return[!!f,!!pr&&S.p.vient&&S.p.o===pr.o,Z.gt()-S.p.noir>1].join(' ')});dit(d,'arrivée au sommet',s,s==='true true true')}await H.voir('sans faute',['5-percer','6-marteler','k-riposte']);

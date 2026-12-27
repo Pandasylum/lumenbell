@@ -9426,6 +9426,7 @@ const planCombo=(k,v)=>({g:SO7[k].length>2?'Les trois combos':'Les deux combos',
 Object.assign(MOTEUR,{suite,ratesC,rateTenir,rateMarteler,FEN:FEN_,GS});
 }
 let pret=0;
+const prepare=()=>{if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}};
 const PS=(()=>{const {cl,lp,sm,w}=OM,
  {lg,poly,ligne}=K6,
  {arc}=S7,
@@ -9570,5 +9571,5 @@ function image(c,u,a,I){[CX,CY_]=cam(u);const rc=recul(u),z_=lp(1,1/KV,rc),g=(-E
 function garde(Q,t,a){const e=document.createElement('canvas'),z=Math.min(2,LB.dpr||2);LB.mem.watch&&LB.mem.watch(e);e.b=[-170,-70,1300,680];e.width=1300*z;e.height=680*z;const c=e.getContext('2d');c.setTransform(z,0,0,z,170*z,70*z);palier(c,t,a,Q,{long:1,pas:1});return e}
 const juste=k=>k0===k&&!!FO&&!!CO&&!!MS[1]&&PL.length===2&&!!PL[1].fut&&E===Math.min(170,Math.max(0,LB.ailes?LB.ailes.X:0));
 return{pose,etapes,juste,image,libere,garde,cam,ou,trajet,sommet(o){SOM=o}}})();
-const MOT={PS:{pose:PS.pose,etapes:PS.etapes,juste:PS.juste,image:PS.image,libere:PS.libere,garde:PS.garde,trajet:PS.trajet,cam:PS.cam,ou:PS.ou,sommet:PS.sommet},ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}SL.cx=480;metsSalle(k)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
+const MOT={PS:{pose:PS.pose,etapes:PS.etapes,juste:PS.juste,image:PS.image,libere:PS.libere,garde:PS.garde,trajet:PS.trajet,cam:PS.cam,ou:PS.ou,sommet:PS.sommet},ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){prepare();SL.cx=480;metsSalle(k)},/* le film de l'entrée (62-films-dessin.js) finit dans la première salle : le tableau du Colosse et ce qui passe devant viennent d'ici */HALL:{prepare,toile(c,t,lum){FA.toile(c,0,S1.CA,t,{la:1,lum})},devant:c=>S1.devant(c)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
 return MOT})();

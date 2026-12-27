@@ -52,4 +52,8 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 46 | Perfects | Parfaits |
 | 47 | Best time | Meilleur temps |
 | 48 | The End | Fin |
-| 49 | Chapter  | Chapitre  |
+| 49 (9.4 s) | No map showed this tower, yet all the others stood around it. | Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient. |
+| 50 (8 s) | The order had never sent anyone there. Even the Priors avoided talking about it. | L'ordre n'y avait jamais envoyé personne. Même les Doyens évitaient d'en parler. |
+| 51 (8.6 s) | People said the first bell had rung there, and that all the others had learned from it. | On disait que la première cloche y avait sonné, et que toutes les autres avaient appris d'elle. |
+| 52 (17.8 s) | The door is not locked. Up there, someone has been waiting a long time for it to open. | La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse. |
+| 53 | Chapter  | Chapitre  |

@@ -201,9 +201,11 @@ function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});cons
   dalles(c,cam,lan==null?-9e3:lan);
   if(wx<960+E+60){const p=[[wx+70,YA+2],[wx+246,YA+2],[wx+256,YA+13],[wx+60,YA+13]];poly(c,p,T('pierre',.72));poly(c,[p[3],p[2],[p[2][0],p[2][1]+6],[p[3][0],p[3][1]+6]],T('pierre',.3));brise(c,[p[0],p[1]],T('pierre',1),1.4)}
   bande(c,Q.face,PF,cam*SF-VP[0]*(1-SF),YF-8,84)}
+/* la platine des chaînes du premier plan, la même partout : peinte une fois */
+let AT=null;const attache=(c,x,y)=>{AT=AT||LB.cacheLayer(48,56,g=>fer4().attache(g,24,30,8,.45),{k:Math.min(LB.dpr,1.5)});c.drawImage(AT,x-24,y-30,48,56)};
 /* premier plan, plus rapide que la terrasse */
 function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220)/every);k<=Math.ceil((o+960+E)/every);k++){const x=k*every-o+HS(k,3)*90,i=k&1,y=462+HS(k,5)*14;const x2=(k+1)*every-o+HS(k+1,3)*90,y2=462+HS(k+1,5)*14;
     const q=[];for(let j=0;j<=32;j++){const u=j/32;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}
-    const K=fer4();K.fil(c,q,8,.4,{reflet:T('neige',.62,.7)});K.attache(c,x+100,y+40,8,.45);K.attache(c,x2+14,y2+40,8,.45);
+    fer4().fil(c,q,8,.4,{reflet:T('neige',.62,.7)});attache(c,x+100,y+40);attache(c,x2+14,y2+40);
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
 return{prepare,decor,fond,dalles,avant,garde,chaine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();

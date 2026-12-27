@@ -8,7 +8,10 @@ const IMAGES=(()=>{const L=new Map(),sac=()=>window.LB_IMG=window.LB_IMG||{};
   function charge(n){if(L.has(n))return;const o={pret:false,veut:true};L.set(n,o);const s=document.createElement('script');s.src='images/'+n+'.js';s.onload=()=>{s.remove();pose(n,o)};s.onerror=()=>{s.remove();rate(n,o)};document.head.appendChild(s)}
   function rend(n){const o=L.get(n);if(!o)return;o.veut=false;L.delete(n);const e=C7M.CUITES[n];if(e)for(const q of e.mips||[e])LB.mem.zero(q);delete C7M.CUITES[n]}
   /* une image donnée à qui la gardera et la rendra lui-même */const prends=n=>{const e=C7M.CUITES[n];L.delete(n);delete C7M.CUITES[n];return e};
-  return{charge,prends,pret:n=>!!(L.get(n)&&L.get(n).pret),garde(G){for(const n of [...L.keys()])if(!G.includes(n))rend(n)}}})();
+  /* des images gardées telles quelles, sans copie dans un canvas : le navigateur les décode et les lâche lui-même (les vues du hall, 62-films-dessin.js). Rend { nom : image } */
+  const brute=n=>new Promise(r=>{const va=()=>{const s=document.createElement('script');s.src='images/'+n+'.js';s.onload=()=>{s.remove();const i=new Image();i.onload=()=>r([n,i]);i.onerror=encore;i.src=sac()[n];delete sac()[n]};s.onerror=()=>{s.remove();encore()};document.head.appendChild(s)},encore=()=>setTimeout(va,IMG_T.encore);va()});
+  const brutes=N=>Promise.all(N.map(brute)).then(Object.fromEntries);
+  return{charge,brutes,prends,pret:n=>!!(L.get(n)&&L.get(n).pret),garde(G){for(const n of [...L.keys()])if(!G.includes(n))rend(n)}}})();
 /* ---------- TARD : un calque des planches ne prend sa mémoire qu'au premier dessin ----------
    La montée emporte le dessin de six chapitres et du sommet : leurs modules cuisaient d'avance des calques qu'elle ne montre jamais (cent mégaoctets). Même appel que LB.cacheLayer, même canvas rendu ; tant que personne ne le dessine, ne lit sa taille ou ne peint dessus, il est vide. */
 const TARD=(()=>{const P=CanvasRenderingContext2D.prototype,C=HTMLCanvasElement.prototype;for(const f of ['drawImage','createPattern']){const d=P[f];P[f]=function(i,...a){if(i&&i.cuis)i.cuis();return d.call(this,i,...a)}}
