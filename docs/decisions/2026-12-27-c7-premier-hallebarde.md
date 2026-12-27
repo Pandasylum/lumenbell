@@ -8,7 +8,7 @@ Demande de Kevin : « Ok, qu'il ai une belle animation réaliste avec son arme �
 - Tout ne part plus ensemble (`RET`) : hanches et genoux d'abord, épaules, arme, tête en dernier.
 - Le talon planté ne glisse plus. Quand la distance grandit, la main remonte le long du manche au lieu d'étirer le bras.
 - Chaîne : une main lance, l'autre s'appuie sur l'arme, et le manche penche avec l'effort. Rage et ultime : même coup pour son esprit ; lui se retient à sa hallebarde.
-- La hampe ne croise pas son visage.
+- La hampe ne croise pas son visage, la lame ne touche pas ses cheveux. Penché en avant, il garde la tête droite et regarde le Veilleur : règle posée une fois pour toutes les poses (`combat`, `entree.js`).
 - Défaite : le dernier coup de hache de la planche est dans le jeu, 0,95 s après le dernier PV perdu. Le Veilleur reste plié debout, puis tombe sous le coup, avec la chute commune.
 
 ## Proposé, à valider en jouant
