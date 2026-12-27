@@ -4,6 +4,7 @@
 // 5. les rages, seules : voir plus bas. Les quatre façons de rater un tenir, au dixième de seconde : tests/tenirs.js.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
+const GRAINE=7;
 const SEULS=['chaine','eclats','rayon','cloche'],SUITES=[['chaine','eclats'],['chaine','rayon'],['chaine','cloche'],['eclats','chaine'],['eclats','rayon'],['eclats','cloche']];
 /* dans la page. o : joue (sinon rien), cas (comment il joue les tenirs), tours (arrêt après n enchaînements), max (s) */
 function robot(){window.robot=async(o)=>{const Z=window.__lbTest.chap,S=()=>Z.S(),r={types:[],long:0,tours:0,perdus:0,tenus:0,gestes:0},t0=Z.gt(),hp0=S().hp;let L=null,pris=null,f0=0;
@@ -26,6 +27,8 @@ function robot(){window.robot=async(o)=>{const Z=window.__lbTest.chap,S=()=>Z.S(
     /* les images du sommet se lisent en temps réel ; une image dessinée sur vingt, assez pour voir une erreur */
     await pg.evaluate(()=>{const Z=window.__lbTest.chap,saute=Z.LB.still.skip;let i=0;Z.LB.still.skip=(...a)=>i++%20!==0||saute.apply(Z.LB.still,a);const ici=ok=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>ok()?r():c.port2.postMessage(0);c.port2.postMessage(0)});
       window.va=async(d,force)=>{Z.commence(d,true);Z.entre(2);await window.__avance(100);await ici(()=>Z.SOMMET.pret());await window.__avance(200);Z.combat();Z.S().p.force=force||null};window.ici=ici});
+    /* le tirage des sorts (choisit, 33-premier.js) est toujours le même : au hasard, un combat court peut finir sans avoir montré les quatre. Le reste du jeu tire comme il veut */
+    await pg.evaluate(g=>{const vrai=Math.random;Math.random=()=>/\bchoisit\b/.test(new Error().stack)?(g=g*16807%2147483647)/2147483647:vrai()},GRAINE);
     const joue=async(o,force)=>{await pg.evaluate(([d,f])=>window.va(d,f),[d,force]);return pg.evaluate(o=>window.robot(o),o)};
     let r=await joue({joue:1,max:400});await pg.evaluate(()=>window.__avance(5500));r.apres=await pg.evaluate(()=>window.__lbTest.chap.S().mode);dit('parfaite',r,r.boss===0&&r.perdus===0&&r.types.length===(d==='hard'?7:6)&&['r1','ult'].every(k=>r.types.includes(k))&&r.long===2&&r.us===(d==='hard'?2:2)&&r.apres==='card');
     r=await joue({max:200});await pg.evaluate(()=>window.__avance(6000));r.apres=await pg.evaluate(()=>window.__lbTest.chap.S().mode);r.reprise=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;Z.reessaie();await window.__avance(1000);const s=Z.S();return[s.mode,s.ph,s.hp===s.hpMax,s.bossHp===s.bossMax].join(' ')});
