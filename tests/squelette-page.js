@@ -48,7 +48,7 @@ function espion(){
 function copie(html,id){const d=path.join(ROOT,'build/out/squelette',id),src=path.dirname(html);fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});
   const s=fs.readFileSync(html,'utf8'),n=s.split('const LB={};').length-1;if(n!==1)throw new Error(html+' : « const LB={}; » attendu une fois, vu '+n);
   fs.writeFileSync(path.join(d,'index.html'),require('./ch2-lib').absolu(s).replace('const LB={};','const LB=window.__mkLB();window.__dedans=c=>eval(c);'));
-  if(fs.existsSync(path.join(src,'sounds')))fs.symlinkSync(path.join(src,'sounds'),path.join(d,'sounds'));return path.join(d,'index.html')}
+  if(fs.existsSync(path.join(src,'sounds')))fs.symlinkSync(path.join(src,'sounds'),path.join(d,'sounds'));if(fs.existsSync(path.join(src,'images')))fs.symlinkSync(path.join(src,'images'),path.join(d,'images'));return path.join(d,'index.html')}
 
 /* ---------- fins et changements de phase : comment y mener chaque chapitre ----------
    Une ligne par scène : [drapeau lb-chN-cine-<k>, phase, ce qui abat le boss (ou change de partie), dernière, ms avant que la scène parte]. Le code est lancé dans le chapitre (__dedans : la copie
@@ -60,6 +60,7 @@ const FINS={
   ch4:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3naissance',3,"passage3('naissance')"],['p3lune',0,"passage3('lune')"],['p3out',0,'G3().sg.contre={t:0,th:0};S.bossHp=1;frappe3()'.replace('G3()','S.g3'),true]]},
   ch5:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'S.bossHp=0;gagne()'],['p2out',2,'S.bossHp=0;gagne()'],['p3mid',3,'S.jeu.T=S.jeu.T||{p:pU1()};passe3()'],['p3out',0,'S.bossHp=0;gagne()',true]]},
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
+  ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph!==2||SOMMET.pret()',va:n=>`entre(${n});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3out',3,'tombe()',true]]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
@@ -112,7 +113,7 @@ async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déj
     await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
     const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),dit=(ok,m)=>{if(!ok)errs.push('scènes, '+nom+' : '+m)};
     for(const d of boutons){await pg.evaluate(d=>{document.querySelector('#menu [data-diff='+d+']').click();if(d==='normal')document.querySelector('#mphP [data-ph="1"]').click()},d);await avance(pg,300)}
-    await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
+    if(/ch7.index/.test(page))await pg.waitForTimeout(FINS.ch7.charge);await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
     if(nom==='1re fois'){dit(await masque(),'interface affichée pendant la scène d\'entrée');dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
     else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue');dit(await pg.evaluate(()=>__dedans("(typeof S==='undefined'?R||Q||G:S).mode"))==='play','l\'entrée se joue en Épreuve')}
     else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s);
@@ -131,12 +132,12 @@ async function regles_fin(b,page,id){const F=FINS[id];if(!F)return['scènes : au
   for(const [nom,vue,boutons] of [['1re fois',0,['normal']],['déjà vue',1,['normal']],['Épreuve',1,['trial','tn']]]){const ctx=await b.newContext(TEL);
     await ctx.addInitScript(([id,cles])=>{localStorage.setItem('lb-'+id+'-intro','1');localStorage.setItem('lb-'+id+'-outro','1');localStorage.setItem('lb-'+id+'-unl','3');for(const k of cles)localStorage.setItem('lb-'+id+'-cine-'+k,'1')},
       [id,['p1in','p2in','p3in','1in','2in','3in'].concat(vue?F.fins.map(x=>x[0]):[])]);
-    await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('fins, '+nom+' : '+e.message));
+    await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('fins, '+nom+' : '+(process.env.PILE?e.stack:e.message)));
     await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
     const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
     for(const d of boutons){await clic('#menu [data-diff='+d+']');if(d==='normal')await clic('#mphP [data-ph="1"]');await avance(pg,300)}
     try{for(const [k,ph,abat,derniere,att] of F.fins){const dit=(ok,m)=>{if(!ok)errs.push('scène '+k+', '+nom+' : '+m)};
-      if(ph){await dedans(F.va(ph));await avance(pg,300)}
+      if(ph){await dedans(F.va(ph));if(F.charge)await pg.waitForTimeout(F.charge);/* images d'une salle : temps réel */for(let i=0;F.pret&&i<40&&!await dedans(F.pret);i++)await pg.waitForTimeout(250);await avance(pg,300)}
       /* jusqu'au combat : entrée passée, carte validée */
       for(let i=0;i<80;i++){if(await vu('#skip'))await clic('#skip');else if(await vu('#ov'))await clic('#go');else if(i>2)break;await avance(pg,250)}
       await avance(pg,1500);await dedans(F.vie);await dedans(abat);await avance(pg,att||F.attente||700);
