@@ -1,0 +1,7 @@
+# Chapitre VII · sons
+
+- Liste : `chapter.json`. Bruitages : table `SFX` de `src/js/04-sfx.js`. Musiques : `src/js/64-music.js`.
+- Enregistrements seulement (CC0 ou domaine public), jamais de son fabriqué, aucune réverbération, sous la musique. Un son commence et finit avec son image.
+- Musiques : menu, six salles de la montée et phase II, les validées. Intro, fin et phase III : encore prêtées par le Chapitre I.
+- Phase I : `P1S` (bruits de chaque combo, calés sur le contact) et `P1V` (voix du géant, chute, choc de l'esprit), `21-p1-tables.js`. Rien que des sons déjà dans `shared/sounds/`.
+- Phase II : les bruits des sorts sont ceux de la planche (`IMP_.SONS`, dans `11-premier.js`), au volume `P2V` (`31-p2-tables.js`). Les sons communs aux phases I et II sont dans le groupe « heurts ».

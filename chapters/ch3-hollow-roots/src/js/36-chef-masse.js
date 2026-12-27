@@ -23,7 +23,7 @@
   const pl=(c,Q)=>{c.beginPath();Q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]))};
   const sv=(c,Q,a,w)=>{c.lineCap=c.lineJoin='round';pl(c,Q);c.strokeStyle='rgba(16,30,8,'+Math.min(1,a*1.2)+')';c.lineWidth=w+2.2;c.stroke();c.strokeStyle='rgba(185,207,90,'+Math.min(1,a)+')';c.lineWidth=w;c.stroke();if(a>.4){c.strokeStyle='rgba(243,255,200,'+(a-.4)*1.4+')';c.lineWidth=w*.4;c.stroke()}};
   /* l'ambre qui parcourt une ronce : trait plein, cœur clair, sans halo */
-  const av=(c,Q,a,w)=>{if(a<=.02||Q.length<2)return;c.lineCap=c.lineJoin='round';pl(c,Q);c.strokeStyle='rgba(217,131,31,'+a+')';c.lineWidth=w;c.stroke();c.strokeStyle='rgba(255,196,90,'+a+')';c.lineWidth=w*.62;c.stroke();c.strokeStyle='rgba(255,247,216,'+a+')';c.lineWidth=w*.26;c.stroke()};
+  const av=(c,Q,a,w)=>{if(a<=.02||Q.length<2)return;LB.matiere.coule(c,Q,u=>w*(.95-.45*u),a,gt,'or')};
   const sub=(P,k)=>{if(k>=1)return P;const n=P.length-1,m=Math.max(0,k*n),i=Math.floor(m),r=P.slice(0,i+1);if(i<n)r.push([mx(P[i][0],P[i+1][0],m-i),mx(P[i][1],P[i+1][1],m-i)]);return r};
   RAM.HANDPOS={};   /* la main de chaque égaré qui lance une ronce, relevée au dessin */
   RAM.rz=rz;RAM.k2={rz,sv,av,sub,mx,epi,R,RF,OS};

@@ -9,14 +9,16 @@ const ids=(n,o,out)=>{if(!n||typeof n.type!=='string')return;if(n.type==='Identi
   if(L!==out){for(const x of caches)L.delete(x);for(const x of L)out.add(x)}};
 const noms=p=>p.type==='Identifier'?[p.name]:p.type==='ObjectPattern'?p.properties.flatMap(q=>noms(q.value)):p.type==='ArrayPattern'?p.elements.flatMap(q=>q?noms(q):[]):p.type==='AssignmentPattern'?noms(p.left):[];
 const N=n=>{const o=new Set();ids(n,0,o);return o};
-function garde(corps,racines,txt){/* corps : instructions d'un bloc ; rend le texte gardé */
+function garde(corps,racines,txt,profond){/* corps : instructions d'un bloc ; rend le texte gardé. profond : un module dans un module sait aussi ce que l'extérieur lui demande (c7_arbre.js) */
   const U=[];for(const st of corps){if(st.type==='VariableDeclaration')for(const d of st.declarations){if(d.id.type==='ObjectPattern')for(const q of d.id.properties)U.push({st,d,q,n:noms(q.value),r:N(d.init),txt:null});else U.push({st,d,n:noms(d.id),r:null,node:d.init})}
     else if(st.type==='FunctionDeclaration')U.push({st,n:[st.id.name],r:null,node:st});else U.push({st,n:[],r:null,node:st,libre:1})}
   const veux=new Set(racines),pris=new Set();let bouge=true;
-  const module_=u=>u.node&&u.node.type==='CallExpression'&&u.node.callee.type==='ArrowFunctionExpression'&&u.node.callee.body.type==='BlockStatement'&&u.node.callee.body.body.some(z=>z.type==='ReturnStatement'&&z.argument&&z.argument.type==='ObjectExpression');
+  const module_=u=>u.node&&u.node.type==='CallExpression'&&u.node.callee.type==='ArrowFunctionExpression'&&!u.node.callee.params.length&&u.node.callee.body.type==='BlockStatement'&&u.node.callee.body.body.some(z=>z.type==='ReturnStatement'&&z.argument&&z.argument.type==='ObjectExpression'&&z.argument.properties.every(p=>p.type==='Property'&&p.key.name));
+  /* un module qui change un objet du dehors (K6.chaine=…) compte même si personne ne le nomme */const dehors_=u=>{if(!module_(u))return 0;const B=u.node.callee.body,I=new Set(directs(B));return B.body.some(z=>z.type==='ExpressionStatement'&&z.expression.type==='AssignmentExpression'&&z.expression.left.type==='MemberExpression'&&z.expression.left.object.type==='Identifier'&&!I.has(z.expression.left.object.name))};
+  if(profond)for(const u of U)if(!u.q&&dehors_(u)){u.libre=1;console.log('change le dehors :',u.n.join())}
   while(bouge){bouge=false;for(const u of U){if(pris.has(u)||!(u.libre||u.n.some(x=>veux.has(x))))continue;pris.add(u);bouge=true;u.mod=module_(u);if(u.mod)continue;if(u.q)veux.add('.'+u.q.key.name);for(const x of u.r||N(u.node))veux.add(x)}
-    for(const u of pris)if(u.mod){const b=u.node.callee.body.body,ret=b.find(z=>z.type==='ReturnStatement').argument,P=ret.properties.filter(p=>veux.has('.'+p.key.name)||p.key.name==='init'),k=P.map(p=>p.key.name).join();if(u.k===k)continue;u.k=k;bouge=true;
-      const rac=new Set(P.flatMap(p=>[...N(p.value)])),g=garde(b.filter(z=>z.type!=='ReturnStatement'),rac,txt);u.txt=`(()=>{${g.txt}\nreturn{${P.map(p=>txt.slice(p.start,p.end)).join(',')}}})()`;for(const x of g.veux)veux.add(x)}}
+    for(const u of pris)if(u.mod){const b=u.node.callee.body.body,ret=b.find(z=>z.type==='ReturnStatement').argument,P=ret.properties.filter(p=>veux.has('.'+p.key.name)||p.key.name==='init'),dehors=profond?[...veux].filter(x=>x[0]==='.'):[],k=P.map(p=>p.key.name).join()+dehors.length;if(u.k===k)continue;u.k=k;bouge=true;
+      const rac=new Set([...dehors,...P.flatMap(p=>[...N(p.value)])]),g=garde(b.filter(z=>z.type!=='ReturnStatement'),rac,txt,profond);u.txt=`(()=>{${g.txt}\nreturn{${P.map(p=>txt.slice(p.start,p.end)).join(',')}}})()`;for(const x of g.veux)veux.add(x)}}
   const L=[];let av=null;for(const st of corps){const us=U.filter(u=>u.st===st&&pris.has(u));if(!us.length)continue;
     const c=txt.slice(av==null?st.start:av,st.start);
     if(st.type!=='VariableDeclaration'){L.push(txt.slice(st.start,st.end));continue}

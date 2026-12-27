@@ -37,6 +37,7 @@ Décision validée : `docs/decisions/<date>-<sujet>.md` et une ligne en fin de `
 | C3 | `chapters/ch3-hollow-roots/CLAUDE.md` | `06-tables.js`, `12-da.js`, `13-decor.js` | `ch3-p1/p2/p3.js` |
 | C4 | `chapters/ch4-frostbound/CLAUDE.md` | `08-matieres.js` (`K4`), `09-givre.js` (`G4`) | `ch4-p1/p2/p3.js`, `texts.js ch4` |
 | C6 | `chapters/ch6-the-breach/CLAUDE.md` | `20-combat.js`, `15-moteur.js` | `ch6-p1.js`, `ch6-p2.js`, `ch6-p3.js`, `texts.js ch6` |
+| C7 | `chapters/ch7-the-first-bell/CLAUDE.md` | `22-montee.js`, `74-flow.js` | `ch7-p1.js`, `tenirs.js ch7`, `texts.js ch7` |
 | Nouveau chapitre, ajout | `docs/RECETTES.md`, `docs/PRINCIPES.md` | `tools/nouveau_chapitre.py` (modèle), `shared/` | `squelette.js` + smoke + hub |
 | Rendu, DA | `docs/DA-REGLES.md`, la planche du lot | `docs/catalogue/README.md`, `shared/js/22-da-kit.js`, `23-fx-kit.js` | `da-static.js`, `pieces.js`, `references.js chN` |
 | Sort, geste, temps d'un sort | `docs/GRAMMAIRE-SORTS.md` | `LB.tenir`, `LB.vortex`, `LB.flot`, `LB.hero`, `LB.contre` | `tenirs.js` + la phase |

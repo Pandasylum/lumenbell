@@ -20,10 +20,19 @@ function langue(c,P,wd,k0,k1,z,t){if(k1-k0<.05||z<.05)return;const q=u=>{const v
     LB.matiere.souffle(c,q,u=>wd*z*Math.pow(Math.sin(Math.min(1,.18+(u-k0)/(k1-k0)*.82)*Math.PI),.7)+1,k0,k1,t,'feu',{nl:7,nf:5,fum:0,front:4})}
 /* ruban derrière un projectile : px(v), py(v) trajet (v de 0 à 1), de v0 (queue, fine) à v1 (tête), z épaisseur (0 à 1), tons [[demi-largeur, couleur, part de la longueur]] */
 const RUBAN={or:[[11,'#a83c1c',1],[8,'#f2a43a',.8],[4,'#fff0b8',.55]],feu:[[13,'#8e2418',1],[9,'#d4501f',.82],[5,'#ff9a35',.6],[2.4,'#ffe08a',.4]]};
-function ruban(c,px,py,v0,v1,z,t,tons){if(z<.05)return;const N=9;for(const [w,col,l] of tons||RUBAN.or){const s=v1-(v1-v0)*l;if(v1-s<.02)continue;
-    for(let j=0;j<=N;j++){const v=s+(v1-s)*j/N,a=Math.min(1,v+.01),b=Math.max(0,v-.01),an=Math.atan2(py(a)-py(b),px(a)-px(b)),h=w*z*Math.pow(j/N,1.3)*(1+.2*Math.sin(j*2.3+t*20)),x=px(v),y=py(v),si=Math.sin(an)*h,co=Math.cos(an)*h;
+const FONDU={},fondu=col=>FONDU[col]||(FONDU[col]=col[0]==='#'&&col.length===7?[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)).join():0);
+/* la queue se défait : chaque ton naît transparent et monte vers la tête. Au-delà d'une demi-largeur de 7, ce n'est plus un ruban mais une coulée : la lumière commune (LB.matiere.clarte) dans les tons donnés */
+const RT={},gamme=tons=>{const k=tons.map(q=>q[1]).join();if(!(k in RT)){const C=tons.map(q=>q[1]),n=C.length;RT[k]=C.every(fondu)?['#'+[1,3,5].map(i=>Math.round(parseInt(C[0].slice(i,i+2),16)*.45).toString(16).padStart(2,'0')).join(''),C[0],C[Math.min(1,n-1)],C[n>3?2:Math.min(1,n-1)],C[n-1],C[n-1]]:0}return RT[k]};
+function ruban(c,px,py,v0,v1,z,t,tons){if(z<.05)return;tons=tons||RUBAN.or;const H=[px(v1),py(v1)],gros=tons[0][0]*z,N=gros>4?15:9,part=j=>gros>4&&j>N-4?[1,.98,.93,.86][N-j]:j/N;
+  if(gros>7&&gamme(tons)){const P=[],n=18;for(let j=0;j<=n;j++){const v=v0+(v1-v0)*j/n;P.push([px(v),py(v)])}
+    /* un trajet qui se casse (un rebond, une arme qui repart) s'arrondit : la lumière coule, elle ne se plie pas */for(let k=0;k<2;k++)for(let j=1,a=P[0];j<n;j++){const p=P[j],b=P[j+1],q=[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4];a=p;P[j]=q}
+    for(let j=0;j<=n;j++){const u=j/n,a=P[Math.max(0,j-1)],b=P[Math.min(n,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;P[j].push(-dy/l,dx/l,gros*(.08+.92*Math.pow(u,1.2))*(u>.9?Math.sqrt(1-Math.pow((u-.9)/.105,2)):1))}
+    if(LB.matiere.clarte(c,P,t,gamme(tons),{f:640,libre:1}))return}
+  for(const [w,col,l] of tons){const s=v1-(v1-v0)*l;if(v1-s<.02)continue;
+    for(let j=0;j<=N;j++){const k=part(j),v=s+(v1-s)*k,a=Math.min(1,v+.01),b=Math.max(0,v-.01),an=Math.atan2(py(a)-py(b),px(a)-px(b)),h=w*z*Math.pow(k,1.3)*(1+.14*Math.sin(k*11-t*20))*(gros>4&&j>N-3?[.1,.6,.9][N-j]:1),x=px(v),y=py(v),si=Math.sin(an)*h,co=Math.cos(an)*h;
       EH[j*2]=x-si;EH[j*2+1]=y+co;EB[j*2]=x+si;EB[j*2+1]=y-co}
-    c.fillStyle=col;c.beginPath();c.moveTo(EH[0],EH[1]);for(let j=1;j<=N;j++)c.lineTo(EH[j*2],EH[j*2+1]);for(let j=N;j>=0;j--)c.lineTo(EB[j*2],EB[j*2+1]);c.closePath();c.fill()}}
+    const q=fondu(col);if(q&&w*z>1.2){const x=px(s),y=py(s);if(Math.hypot(H[0]-x,H[1]-y)>6){const g=c.createLinearGradient(x,y,H[0],H[1]);g.addColorStop(0,'rgba('+q+',0)');g.addColorStop(.3,'rgba('+q+',.4)');g.addColorStop(.72,'rgba('+q+',.92)');g.addColorStop(1,'rgba('+q+',.92)');c.fillStyle=g}else c.fillStyle=col}else c.fillStyle=col;
+    c.beginPath();c.moveTo(EH[0],EH[1]);for(let j=1;j<=N;j++)c.lineTo(EH[j*2],EH[j*2+1]);for(let j=N;j>=0;j--)c.lineTo(EB[j*2],EB[j*2+1]);c.closePath();c.fill()}}
 /* traînée d'une arme : S = liste de segments [x1, y1, x2, y2], du plus ancien au plus récent ; trois tons de feu qui s'effilent vers la queue (aplats, pas de voile) */
 function trainee(c,S){const n=S.length;if(n<2)return;for(let j=0;j<3;j++){const k=[1,.62,.3][j],m=(a,i,z)=>a[i+2]+(a[i]-a[i+2])*k*z;c.fillStyle=TONS[j+(j?1:0)];c.globalAlpha=[.55,.6,.7][j];c.beginPath();c.moveTo(S[0][2],S[0][3]);
     for(let i=1;i<n;i++)c.lineTo(S[i][2],S[i][3]);for(let i=n-1;i>=0;i--){const z=i/(n-1);c.lineTo(m(S[i],0,z),m(S[i],1,z))}c.closePath();c.fill()}c.globalAlpha=1}
@@ -172,5 +181,5 @@ function fente(c,P,l,T,sd,e){const n=P.length-1;if(n<1)return;const U=[],B=[],m=
   c.fillStyle=T[2];c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(B[i][0]-.3,B[i][1]+Math.min(1.5,.35+m[i]*.32));c.closePath();c.fill()}
 /* coupe une ligne brisée en pas courts et inégaux : les bords d'une cassure ne sont jamais droits */
 function casse(P,pas,j,sd){const L=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/pas));for(let k=0;k<n;k++){const u=k/n,q=k?(HZ(i*31+k,sd)-.5)*j:0;L.push([lpF(a[0],b[0],u)-(b[1]-a[1])/(d||1)*q,lpF(a[1],b[1],u)+(b[0]-a[0])/(d||1)*q,i*31+k])}}L.push(P[P.length-1].concat(999));return L}
-return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
 })();

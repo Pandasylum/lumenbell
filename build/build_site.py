@@ -10,7 +10,7 @@ LB_DEMO=1 : version demo (voir build/demo.py), dans build/out/demo/.
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
-import hashlib, os, re, sys, zipfile
+import hashlib, os, re, shutil, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,10 +28,12 @@ SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-b
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
 CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound"),
-            ("ch5", "ch5-ashen-vigil"), ("ch6", "ch6-the-breach")]
+            ("ch5", "ch5-ashen-vigil"), ("ch6", "ch6-the-breach"), ("ch7", "ch7-the-first-bell")]
 
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
+
+FERMEES = ("ch7/",)      # tours pas encore ouvertes : dans site/ pour les tests, absentes de l'APK, du .exe et du zip itch.io (vider quand la VII ouvre)
 
 def dedoublonne(files):
     """Site assemble seulement (web, itch.io, APK) : les polices, inlinees dans chaque page, deviennent un fichier commun ; un son present dans
@@ -40,7 +42,8 @@ def dedoublonne(files):
     entry = re.compile(r'"([a-z0-9_-]+)":"([A-Za-z0-9+/=]+)"')
     packs = [r for r in files if "/sounds/" in r]
     count = {}
-    for r in packs:
+    # une tour fermee n'alourdit pas SONS_JS, que toutes les pages chargent : elle s'y sert, elle n'y ajoute rien
+    for r in [r for r in packs if not r.startswith(FERMEES)]:
         for _, b in entry.findall(files[r]):
             count[b] = count.get(b, 0) + 1
     dup = {hashlib.sha256(b.encode()).hexdigest()[:10]: b for b, n in count.items() if n > 1}
@@ -104,9 +107,14 @@ files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: p
 for d, cid in CHAPTERS:
     dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
-    for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
-        files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
+    for nom in ("sounds", "images"):  # sons (groupes) et images peintes du chapitre, hors de la page
+        for f in sorted((dist.parent / nom).glob("*.js")):
+            files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
+if "LB_ESSAI" in os.environ:  # build de l'APK ou du .exe, d'essai ou non (android.yml, windows.yml) : rien d'une tour fermee
+    files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}
+    for d in FERMEES:
+        shutil.rmtree(SITE / d, ignore_errors=True)
 IMGS = [f for f in sorted(IMAGES.glob("*.webp")) if not DEMO or f.stem in demo.images()]
 for f in IMGS:
     files["img/" + f.name] = f.read_bytes()
@@ -121,19 +129,22 @@ for f in (SITE / "img").glob("*"):  # image retiree des sources
     if f"img/{f.name}" not in files:
         f.unlink()
 for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou renomme disparait
-    sd = SITE / d / "sounds"
-    if sd.is_dir():
-        for f in sd.glob("*.js"):
-            if f"{d}/sounds/{f.name}" not in files:
-                f.unlink()
-        if not any(sd.iterdir()):
-            sd.rmdir()
+    for nom in ("sounds", "images"):
+        sd = SITE / d / nom
+        if sd.is_dir():
+            for f in sd.glob("*.js"):
+                if f"{d}/{nom}/{f.name}" not in files:
+                    f.unlink()
+            if not any(sd.iterdir()):
+                sd.rmdir()
 OUT.mkdir(parents=True, exist_ok=True)
 h = hashlib.sha256()
 with zipfile.ZipFile(OUT / ("lumenbell-demo.zip" if DEMO else "lumenbell-site.zip"), "w") as z:
     for rel in sorted(files):
         b = octets(files[rel])
         h.update(rel.encode() + b"\0" + b + b"\0")
+        if rel.startswith(FERMEES):
+            continue
         info = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED
         info.external_attr = 0o644 << 16

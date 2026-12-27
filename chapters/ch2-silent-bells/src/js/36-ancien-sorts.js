@@ -36,8 +36,8 @@ function ecailles(c,x,y,e,n,v,seed,sx,sy){for(let i=0;i<n;i++){const d=.6+.6*R(i
 /* poussière au ras du pont : volutes plates poussées par le choc */
 function pous(c,x,y,dir,q,s,T){LB.matiere.bouffee(c,LB.matiere.rampe(T),x+dir*s*.5,y,q,s*.62,s*.34,5,{dur:1,vx:dir*s*.45,v:.45,g:14})}
 const POUS=['#23303a','#3d4c50','#74827c'];
-/* marques de son : croissants qui partent d'une cloche dans une direction */
-const son=(c,x,y,rx,ry,ap,e,T,rot)=>{croissant(c,x,y,rx,ry,-ap,ap,e,T[0],rot);croissant(c,x,y,rx*.985,ry*.985,-ap*.9,ap*.9,e*.62,T[1],rot);croissant(c,x,y,rx*.965,ry*.965,-ap*.7,ap*.7,e*.26,T[3],rot)};
+/* marques de son : des ondes qui partent d'une cloche dans une direction */
+const son=(c,x,y,rx,ry,ap,e,T,rot)=>{const a=rot||0,v=rx*.6;LB.matiere.cri(c,x+cos(a)*(rx-v),y+sin(a)*(rx-v),a,ry*sin(min(1.5,ap)),v,e*1.2,gt,T.ton||(T.ton=[T[0],T[0],T[1],T[2],T[3],'#ffffff']),1)};
 
 /* ---- la vague : la matière commune, au ton de la cale, ou de l'or quand le Veilleur la reprend ---- */
 function vague(c,x,h,al,t,amb){LB.matiere.vague(c,x,424,h,al,t,amb?'or':'cale')}
@@ -105,8 +105,8 @@ function comboFx(){plat(ctx,()=>{vagueChocs();vent()});
   plat(c,()=>L.forEach((ti,i)=>{
     if(cb.lg[i]){/* le long délai : le fer chauffe au bout de l'ancre, une étoile mate, elle grandit jusqu'à la chute */const T0=i?L[i-1]:cb.t0,sg=ti-T0,a=T0+sg*.18,b=T0+sg*.48;if(gt>a&&gt<b+.06){const k=sm((gt-a)/(b-a))*(1-c1((gt-b)/.06));etoile(c,S.clapTip.x,S.clapTip.y,30*k+4*k*sin(gt*50),4,BRZ,3,PI/4)}}
     const a=ti-.2;
-    if(gt>a&&gt<ti+.16){/* l'air fendu : croissant entre la pointe et la verge, il se vide par la queue */const f=1-c1((gt-ti)/.16),fin=min(gt,ti),deb=max(a,fin-.16*(.2+.8*f)),N=22;if(fin-deb>.012){const pt=(u,z)=>{const s=.018,d=deb+(fin-deb)*u,A=at(max(deb,d-s),z),B=at(d,z),C=at(min(fin,d+s),z);return[(A[0]+2*B[0]+C[0])/4,(A[1]+2*B[1]+C[1])/4]};
-      for(const[z,l,col,al]of[[.3,1,BRZ[0],.26],[.17,.9,BRZ[1],.36],[.075,.78,BRZ[2],.75],[.03,.6,BRZ[3],.95]]){const bas=[],ep=u=>z*Math.pow(sin(PI*Math.pow(u,1.7)),.8)*(.35+.65*f);c.globalAlpha=al*min(1,f*1.6);c.fillStyle=col;c.beginPath();for(let j=0;j<=N;j++){const u=j/N,g=1-l+l*u,p=pt(g,-.015);j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);const b=pt(g,ep(u)-.015);bas.push(b)}for(let j=N;j>=0;j--)c.lineTo(bas[j][0],bas[j][1]);c.closePath();c.fill()}c.globalAlpha=1}}
+    if(gt>a&&gt<ti+.16){/* l'air fendu (pièce commune), de la pointe vers la verge ; il se vide par la queue */const f=1-c1((gt-ti)/.16),fin=min(gt,ti),deb=max(a,fin-.16*(.2+.8*f)),N=22;if(fin-deb>.012){const pt=(u,z)=>{const s=.018,d=deb+(fin-deb)*u,A=at(max(deb,d-s),z),B=at(d,z),C=at(min(fin,d+s),z);return[(A[0]+2*B[0]+C[0])/4,(A[1]+2*B[1]+C[1])/4]};
+      LB.matiere.taille(c,(u,z)=>pt(u,z-.015),gt,min(1,f*1.3)*min(1,(gt-a)/.05),'rouille',{prof:.3});}}
     const e=gt-ti;
     if(e>0&&e<.9){const last=i===n-1,q=e/.36;eclat(c,Ip.x+8,Ip.y,q,last?150:105,last?15:11,BRZ,51+i,14);ecailles(c,Ip.x+10,Ip.y,e,last?14:8,last?300:220,60+i,20,40);
       if(i!==1||n===2)for(const dd of[-1,1])pous(c,mqX(330)+dd*16,GY+2,dd,e/.6,last?150:104,POUS)}}))}
