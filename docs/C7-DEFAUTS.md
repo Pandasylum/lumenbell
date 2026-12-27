@@ -16,3 +16,4 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Entrée du Premier : le Veilleur sort du cadre pendant que la vue va vers le trône, puis revient avec le Premier.
 - Marteler perdu à l'ultime : la rage finit sans autre geste, puis recommence en entier.
 - Combat du Premier essayé par robots et en images seulement, jamais sur le Redmi.
+- Choix du lot 3 acceptés par la Direction, à revoir quand Kevin jouera : trois sorts d'affilée une fois sur quatre (Difficile) ; huit appuis au marteler ; parade manquée = 1 PV et contre perdu ; entrée de 46 s la première fois, elle se passe ensuite.
