@@ -5633,7 +5633,8 @@ const sol=c=>{if(!E.deg)return;const C=A.C(),t=E.deg;c.save();c.beginPath();c.re
   else if(z>.7&&d<.95){const m=.35+z*.3,P=[lpt(q[0],q[1],m),[x+(z-.8)*30,y-(q[2][1]-q[0][1])*.1],lpt(q[3],q[2],m+.08)];line(c,P,mix(C.terre,'#071318',.8),1.6+p*2.2);line(c,P.map(a=>[a[0]+1.4,a[1]+.6]),A.RIM(.3),.8)}
  });c.restore()};
 const lpt=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
-const braise=(c,t)=>{const d=age(2);if(d<0)return;const f=d>90?.3:.5+.5*Math.exp(-d*.3);c.save();c.lineCap='round';c.globalCompositeOperation='lighter';dalles((q,x,y,i,k)=>{const z=(k*57.3)%1,e=pres(x,y);if(z>.34||e>.92)return;const p=pf(y),a=f*(1-e*.8)*(.65+.35*Math.sin(t*2.3+k*40));line(c,[[q[3][0]+4,q[3][1]+2],lpt(q[3],q[2],.35+z)],'rgba(255,112,34,'+Math.min(1,a*1.7)+')',1.6+p*2);if(z<.2)line(c,[lpt(q[1],q[2],.1),q[2]],'rgba(255,132,48,'+Math.min(1,a*1.6)+')',1.4+p*1.4)});c.restore()};
+const fil=(c,a,b,k,w)=>{const m=lpt(a,b,.36),n=lpt(a,b,.7);poly(c,[a,[m[0],m[1]-w*.5],[n[0],n[1]-w*.22],b,[n[0],n[1]+w*.3],[m[0],m[1]+w*.42]],k)};
+const braise=(c,t)=>{const d=age(2);if(d<0)return;const f=d>90?.3:.5+.5*Math.exp(-d*.3);c.save();c.lineCap='round';c.globalCompositeOperation='lighter';dalles((q,x,y,i,k)=>{const z=(k*57.3)%1,e=pres(x,y);if(z>.34||e>.92)return;const p=pf(y),a=f*(1-e*.8)*(.65+.35*Math.sin(t*2.3+k*40));fil(c,[q[3][0]+4,q[3][1]+1.4],lpt(q[3],q[2],.35+z),'rgba(255,112,34,'+Math.min(1,a*1.7)+')',1.6+p*2);if(z<.2)fil(c,lpt(q[1],q[2],.1),q[2],'rgba(255,132,48,'+Math.min(1,a*1.6)+')',1.4+p*1.4)});c.restore()};
 const noir=T=>E.deg<2?T:T.map((v,i)=>mix(v,'#0b0a0c',i===2?.3:.5));
 return{reste,dalles,coupe,cimes,pierres,tour,feuil,murs,sol,braise,noir,brule:x=>x>560&&x<900}}
 const dans=(e,fn)=>{const f=fixe;fixe=e;try{return fn()}finally{fixe=f}};
