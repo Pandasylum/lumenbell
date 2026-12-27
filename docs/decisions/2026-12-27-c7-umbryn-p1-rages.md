@@ -6,13 +6,14 @@ La première partie de la phase III se joue jusqu'au bout, d'après la planche v
 - Rage 1, rage 2 (Difficile seulement) et ultime : gestes, temps et dessin de la planche. Seuils communs (`LB.rageState`), comme pour les autres boss.
 - Nos contres ne cassent que des fils, jamais le Premier. L'esprit garde les pieds au sol.
 - L'ultime finit sur un percer : une flèche tranche le nœud, tous les fils claquent en cascade.
+- Le nœud suit la règle commune du percer (C6, le Premier) : ouvert 1,2 s en Facile, 0,9 s ailleurs ; manqué, ni PV perdu, ni contre, l'ultime repart.
 - Un raté coûte 1 PV. La rage va au bout, sans contre, puis repart sans son cri, comme chez le Premier.
 
 ## Nouveau dessin : le contre de la main du puits
 Il était sans geste de l'esprit. La flèche partie de la lanterne cloue la paume, qui tremble au bout de ses fils ; l'esprit se dresse derrière nous et fauche les fils en deux croissants de lumière ; la main lâche, retombe au puits, le Premier est reposé. Dessiné dans la planche, puis fabriqué dans le jeu.
 
 ## Proposé, à valider en jouant
-- À l'ultime, le nœud reste ouvert 0,9 s. Manqué, il se dénoue : ni PV perdu, ni contre, l'ultime repart. Si un geste a déjà été raté, le nœud ne se forme pas.
+- À l'ultime, si un geste a déjà été raté, le nœud ne se forme pas et l'ultime repart.
 - À l'ultime, il redescend des fils neufs à la place des cassés, sauf deux.
 
 ## Corrigé au passage

@@ -35,7 +35,7 @@ function noeudU(){const p=S.p,F=p.F,C=C7U,q0=p.L[p.L.length-1];if(p.rg!=='ult'||
   for(const b of s.gestes('N')){const g={k:b.k,n:q.n,i:p.L.length-1,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
 /* ce qu'un geste de la planche devient en direct ; cap : l'heure du sort où il attend */
 function gesteU(q,g,b){const o=S.p.o+q.t0;
-  if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+P3T.ouvre;g.cap=b.t-P3T.tient[0];g.tp=b.t}
+  if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+P3T.ouvre[S.dk];g.cap=b.t-P3T.tient[0];g.tp=b.t}
   if(b.k==='tenir'&&b.rel)g.cap=b.t;
   if(b.k==='mart'){g.cap=C7U.RY.fin-P3T.tient[1];const V=LB.marteler.arme({}),m=q.m=g.m={k:'mart',get t(){return q.t0+b.t},tc:[],n:b.but,but:0,der:g.t,t1:LOIN,tot:0,
       /* le bras de fer commun, dont le terrain gagné ne tient que peu à peu (planche, duelV) */duel(t){LB.marteler.bras(V,this.tc.length,this.but,Math.max(0,t-(this.tc.length?this.tc[this.tc.length-1]:this.t)));return Object.assign({},V,{L:this.tc,k:V.k*(.42+.58*Math.pow(borne(this.but),1.3))})}};S.p.F.beats.push(m)}}

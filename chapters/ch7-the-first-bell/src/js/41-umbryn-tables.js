@@ -9,7 +9,7 @@ const P3T={
   colonne:.14,        /* le bouclier brisé, la colonne met ce temps à nous atteindre */
   fin:.16,            /* du dernier appui à la colonne qui recule */
   cede:.42,           /* un fil s'effiloche avant de casser */
-  ouvre:.9,           /* le nœud de la paume reste ouvert */
+  ouvre:P2R.ouvre,    /* le nœud, de la paume ou de l'ultime, reste ouvert (règle des C6 et C7) */
   pose:.5,            /* quand nous tombons, ses fils le reposent */
   ko:.3};             /* de la fin du dernier contre à la carte */
 /* deux sorts au plus en Normal, et seulement les suites de la planche. Facile et Difficile jouent la même chose en attendant leur lot */
