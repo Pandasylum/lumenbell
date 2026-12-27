@@ -77,7 +77,7 @@ function bois(c,K,n,T,o){o=o||{};const P=cour(K,n),r=rn(o.seed||7),N=P.map((p,i)
     c.globalAlpha=v>.3?.5:.55;c.fillStyle=v>.15&&r()<.6?T[2]:T[1];c.fill(bande(i=>f(i)-w(i),i=>f(i)+w(i),0,i0,i1))}
   c.globalAlpha=1;{const wm=P[n>>1][2];if(wm>=8.5&&n>=10&&o.ec!==0)ecorce(c,P,N,n,s,T,o.seed||7,o.ec||.7)}
   c.restore();
-  if(o.rim!==0){const A=[];for(let i=0;i<=n;i++)A.push(at(i,.97));const p=new Path2D();suite(p,A,true);c.strokeStyle=RIM(o.rim||.5);c.lineWidth=o.w||1.4;c.lineCap='round';c.stroke(p)}
+  if(o.rim!==0){const A=[];for(let i=0;i<=n;i++)A.push(at(i,.97));const p=new Path2D();suite(p,A,true);if(o.fon){const e=A[0],f=A[n],g=c.createLinearGradient(...e,...f);g.addColorStop(0,RIM(0));g.addColorStop(o.fon,RIM(0));g.addColorStop(Math.min(.8,o.fon+.4),RIM(o.rim||.5));g.addColorStop(1,RIM((o.rim||.5)*.35));c.strokeStyle=g}else c.strokeStyle=RIM(o.rim||.5);c.lineWidth=o.w||1.4;c.lineCap='round';c.stroke(p)}
   return{P,at,all}}
 /* touffe de feuillage : lobes à bord de feuilles, trois tons décalés vers la lune, quelques feuilles claires. T = [sombre, moyen, clair, accroche] */
 function lobe(p,x,y,R,r,k){const m=Math.max(6,Math.round(R/(k||5))),j=r()*TAU;for(let i=0;i<=m;i++){const a=j+i/m*TAU,d=R*(.84+r()*.06),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;if(!i){p.moveTo(px,py);continue}
@@ -321,13 +321,20 @@ function offrandes(c){const r=rn(19);[[806,452,1.05],[838,447,1.15],[968,470,1.3
 /* ---- phase III : le sol soulevé ---- */
 const HV={c:[700,480],rx:182,ry:30};
 const CRK=(()=>{const r=rn(131),V=[];for(let i=0;i<10;i++){const a=Math.PI*(1.02+i/9*.96)+(i%2)*.08,P=[];let q=.7;for(let k=0;k<6;k++){P.push([HV.c[0]+Math.cos(a+Math.sin(k*1.7+i)*.09)*HV.rx*q,HV.c[1]+Math.sin(a)*HV.ry*q*(1+q*.25)]);q+=.2+r()*.16}V.push(P)}[[.16,1],[.5,1.25],[2.66,1.2],[2.98,1]].forEach(([a,k0])=>{const P=[];let q=.8;for(let k=0;k<5;k++){P.push([HV.c[0]+Math.cos(a)*HV.rx*q,HV.c[1]+Math.sin(a)*HV.ry*q*1.5*k0]);q+=.2+r()*.1}V.push(P)});return V})();
+/* une dalle que la racine a levée, vue de trois quarts : la face, la tranche épaisse, le flanc ; le bas reste pris dans la terre. bx, by son pied ; w, h sa face ; o son penchant (-1 à 1) ; k sa clarté ; sd son tirage */
+function dalleLevee(c,bx,by,w,h,o,s,k,sd){const r=rn(sd),q=rn(sd+1),x0=bx-w/2,x1=bx+w/2,ti=o*h*.55,e=(6+3*r())*s,ex=e*.5*(o>0?1:-1),ey=-e*.62,hg=h*(.8+.2*r()),hd=h*(.8+.2*r()),G=[x0+ti,by-hg],D=[x1+ti,by-hd],cas=r()<.6?(o>0?0:1):-1;
+  /* ombre au sol, dans le sens de la lune, et le trou qu'elle laisse */poly(c,[[x0-3*s,by],[x1+3*s,by],[x1-10*s,by+8*s],[x0-20*s,by+7*s]],C.omb);poly(c,[[x0-5*s,by+1],[x0+w*.3,by-3*s],[x1+5*s,by],[x1-w*.2,by+4*s],[x0+w*.3,by+5*s]],mix(C.terre,'#050d12',.7));
+  /* le flanc, puis le dessus : l'épaisseur */const g=o>0;PI3.taille(c,g?[[x1,by],[x1+ex,by+ey*.4],[D[0]+ex,D[1]+ey],D]:[[x0+ex,by+ey*.4],[x0,by],G,[G[0]+ex,G[1]+ey]],k*(g?.95:.4),q,3);
+  if(cas<0){PI3.taille(c,[[x0,by],[x1,by],D,G],k,q,2.4);PI3.taille(c,[G,D,[D[0]+ex,D[1]+ey],[G[0]+ex,G[1]+ey]],Math.min(1,k+.34),q,3)}
+  else{/* un coin a sauté : la face s'arrête sur une cassure, la tranche suit la cassure */const m=.42+.2*r(),M=[lp(G[0],D[0],m),lp(G[1],D[1],m)],b=cas?[lp(x1,D[0],.55),lp(by,D[1],.55)]:[lp(x0,G[0],.55),lp(by,G[1],.55)],F=lp(x0,x1,m);
+    PI3.taille(c,cas?[[x0,by],[F,by],M,G]:[[F,by],[x1,by],D,M],k,q,2.4);PI3.taille(c,cas?[[F,by],[x1,by],b,M]:[[x0,by],[F,by],M,b],k-.05,q,2.4);
+    const T=(a,z,v)=>PI3.taille(c,[a,z,[z[0]+ex,z[1]+ey],[a[0]+ex,a[1]+ey]],Math.min(1,k+v),q,3);cas?(T(G,M,.34),T(M,b,.2)):(T(M,D,.34),T(b,M,.16));
+    /* l'éclat tombé, à son pied */const z=w*.2,X=cas?x1+z*.7:x0-z*1.1;poly(c,[[X-z*.6,by+5*s],[X+z*.8,by+5*s],[X+z*.3,by+8*s],[X-z*.9,by+8*s]],C.omb);PI3.taille(c,[[X-z*.6,by+5*s],[X+z*.6,by+6*s],[X+z*.4,by-1*s],[X-z*.3,by-2.5*s]],k+.08,q,3)}
+  /* l'arête du haut prend la lune */if(cas<0)line(c,[[G[0]+ex,G[1]+ey],[D[0]+ex,D[1]+ey]],RIM(.5),1);
+  /* la terre qu'elle a soulevée : mottes à facettes, tassées contre le pied */for(let i=0;i<9;i++){const u=(i+.5)/9,X=x0+w*(u*1.16-.08)+(r()-.5)*4*s,z=(2+r()*3.4)*s*(1.2-Math.abs(u-.5)),Y=by+1.5*s+r()*2.5*s,a=mix(C.terre,C.fg[0],.35+.3*r());poly(c,[[X-z*1.3,Y+z*.4],[X-z*.8,Y-z*.6],[X+z*.2,Y-z],[X+z*1.1,Y-z*.3],[X+z*1.3,Y+z*.5]],a);poly(c,[[X-z*.1,Y-z*.5],[X+z*.2,Y-z],[X+z*1.1,Y-z*.3],[X+z*.6,Y]],mix(a,C.sol[1],.22))}}
 function paintHeave(c){const r=rn(133);
-  CRK.forEach(P=>{for(let i=1;i<P.length;i++)line(c,[P[i-1],P[i]],mix(C.fg[1],'#050d12',.4),5*(1-i/P.length)+1);line(c,P.map(p=>[p[0]+.6,p[1]+1.6]),RIM(.4),.9)});
-  for(let i=0;i<12;i++){const a=Math.PI*(1.02+i/11*.96),bx=HV.c[0]+Math.cos(a)*HV.rx*(.94+r()*.14),by=HV.c[1]+Math.sin(a)*HV.ry*(.9+r()*.3),s=.55+pf(by)*1.5,w=(34+r()*26)*s,h=(15+r()*22)*s,o=Math.cos(a),dp=8*s,x0=bx-w/2,x1=bx+w/2,ti=o*h*.6,lit=bx>HV.c[0]-60;
-    poly(c,[[x0-6,by],[x1+4,by],[x1-12,by+7*s],[x0-22,by+7*s]],C.omb);for(let k=0;k<6;k++){c.fillStyle=[C.fg[0],mix(C.terre,C.fg[0],.5),C.terre][k%3];c.beginPath();c.ellipse(bx+(r()-.5)*w*1.4,by+2+r()*3,4*s+r()*5*s,2.4*s+r()*2,0,0,TAU);c.fill()}
-    poly(c,[[x0,by],[x1,by],[x1+ti,by-h],[x0+ti,by-h*.86]],lit?C.sol[3]:C.sol[4]);poly(c,[[x0+ti*.2,by-h*.17],[x0+w*.55+ti*.2,by-h*.2],[x0+w*.4+ti*.8,by-h*.7],[x0+ti*.8,by-h*.66]],mix(lit?C.sol[3]:C.sol[4],C.sol[2],.4));
-    poly(c,[[x0+ti,by-h*.86],[x1+ti,by-h],[x1+ti+dp*o*.4,by-h-dp*.7],[x0+ti+dp*o*.4,by-h*.86-dp*.7]],C.sol[1]);poly(c,o>0?[[x1,by],[x1+ti,by-h],[x1+ti+dp*.5,by-h-dp*.7],[x1+dp*.5,by-dp*.3]]:[[x0,by],[x0+ti,by-h*.86],[x0+ti-dp*.5,by-h*.86-dp*.7],[x0-dp*.5,by-dp*.3]],o>0?C.sol[2]:C.fg[0]);
-    line(c,[[x0+ti+dp*o*.4,by-h*.86-dp*.7],[x1+ti+dp*o*.4,by-h-dp*.7]],RIM(.85),1.3);if(i%3===0)touffeHerbe(c,x0+ti+w*.3,by-h*.9-dp*.6,.5*s,850+i,5)}}
+  /* les fentes : un creux de terre qui s'affine, sa lèvre éclairée du côté de la lune seulement */CRK.forEach((P,i)=>{const n=P.length-1,q=rn(140+i),L=P.map((p,k)=>[p[0],p[1],(4.6*(1-k/n)+.4)*(.7+.6*q())]),A=L.map(p=>[p[0]-p[2]*.7,p[1]-p[2]*.4]),Z=L.map(p=>[p[0]+p[2]*.7,p[1]+p[2]*.5]);poly(c,[...A,...Z.slice().reverse()],mix(C.fg[1],'#050d12',.5));for(let k=1;k<=n;k++)line(c,[Z[k-1],Z[k]],RIM(.3*(1-k/n)+.05),.8)});
+  [...Array(12)].map((_,i)=>{const a=Math.PI*(1.02+i/11*.96),bx=HV.c[0]+Math.cos(a)*HV.rx*(.94+r()*.14),by=HV.c[1]+Math.sin(a)*HV.ry*(.9+r()*.3),s=.55+pf(by)*1.5;return{i,bx,by,s,w:(34+r()*26)*s,h:(15+r()*22)*s,o:Math.cos(a)}}).sort((a,b)=>a.by-b.by).forEach(({i,bx,by,s,w,h,o})=>{dalleLevee(c,bx,by,w,h,o,s,bx>HV.c[0]-60?.74:.58,1500+i*7);if(i%3===0)touffeHerbe(c,bx-w*.45,by+2,.5*s,850+i,5)})}
 /* ---- voûte : deux nappes de feuillage ---- */
 const VOUTE=[wing([[-10,14,96,62],[70,34,84,58],[150,30,80,54],[222,18,70,44],[300,8,70,38],[372,-2,58,28],[446,-8,60,24],[520,-10,54,24],[600,-14,60,24],[840,-10,60,30],[900,14,70,52],[968,26,76,66],[116,74,44,34],[24,84,52,40],[946,86,44,36]],[[-90,24,80,58],[-160,34,80,60],[1040,24,80,58],[1110,36,80,62]]),
   wing([[-14,6,84,58],[58,2,74,44],[132,-6,66,36],[206,-12,60,28],[-6,62,48,36],[930,-8,64,36],[980,14,70,56],[966,70,40,34]],[[-86,8,80,54],[-160,18,80,60],[1050,10,80,56],[1120,22,80,62]])];
@@ -348,7 +355,7 @@ function repere(c,o){const cv=c.canvas,ar=cv===LB.$('c')&&!o.cine,m=c.getTransfo
   else u=Math.min(LB.DPR_MAX||2,(o.K||cv.width/W))*(o.cine?DV_T.kCine:1);
   return{u,off,net,ar}}
 function sprites(ph){if(spr.ph===ph)return;LB.prep.point();spr.ph=ph;
-  const nu=(T,s)=>LB.cacheLayer(340,110,q=>nue(q,170,88,190,46,s,T,1),{k:1.4});
+  const nu=(T,s)=>LB.cacheLayer(340,110,q=>{nue(q,170,88,220,46,s,T,1);/* effilé aux deux bouts : il passe devant la lune */const g=q.createLinearGradient(56,0,284,0);[[0,0],[.34,1],[.66,1],[1,0]].forEach(([u,a])=>g.addColorStop(u,'rgba(0,0,0,'+a+')'));q.globalCompositeOperation='destination-in';q.fillStyle=g;q.fillRect(0,0,340,110)},{k:1.4});
   spr.nu0=nu(C.cl,3);spr.nu1=nu(C.cl2,8);
   spr.br=LB.cacheLayer(256,64,q=>{const r=rn(9);for(let i=0;i<9;i++){const x=50+r()*156,y=36+(r()-.5)*14,w=46+r()*34;q.save();q.translate(x,y);q.scale(1,.24);const g=q.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,BR(.5));g.addColorStop(.5,BR(.26));g.addColorStop(1,BR(0));q.fillStyle=g;q.fillRect(-w,-w,2*w,2*w);q.restore()}},{k:1});
   /* rameau pendu : tige, feuilles en deux tons */
@@ -441,4 +448,4 @@ function sonn(c,t,F){const u=F.u,id=u+'|'+Math.floor(t*20);let q=spr.so;if(!q){q
 function cortege(c,t){const K=DV_T.cort;for(let i=0;i<K.n;i++){const u=((t*K.v+i/K.n)%1),y=K.y0+(GY+2-K.y0)*u,s=K.s0+K.ds*(y-GY),a=gx(300,y),b=gx(600,y),x=a+(b-a)*K.lane[i%4];c.globalAlpha=Math.min(1,u*6,(1-u)*7);PERSO.vill(c,x,y,s,t,{k:i,ph:t*4+i*1.3,gris:.55,dos:1});c.globalAlpha=1}}
 return{outils:OUTILS,draw,front,dalles,reste:c=>LD.reste(c),ring:a=>{if(a&&a.length&&Math.min.apply(null,a.filter(u=>u>=0).concat([9]))<.08&&lastT-ringT>8)ringT=lastT},envol:t=>{ringT=t},pal:()=>C,
   /* pièces du décor pour une autre scène (menu) : fn reçoit la palette de la phase ph et les outils */
-  pieces:(ph,fn)=>{const c0=C;C=PALS[ph];try{return fn(C,{lune,foret,arbre,bois,touffe,maison,noeud,mix,nue,pi:PI3})}finally{C=c0}},bois,gerbe,flamme,suite,mix,baie,murRage:()=>rangsMur(...WALL[2],2)}})();
+  pieces:(ph,fn)=>{const c0=C;C=PALS[ph];try{return fn(C,{lune,foret,arbre,bois,touffe,touffeHerbe,maison,noeud,mix,nue,pi:PI3})}finally{C=c0}},bois,gerbe,flamme,suite,mix,baie,murRage:()=>rangsMur(...WALL[2],2)}})();

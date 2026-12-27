@@ -82,11 +82,12 @@ const feuil=n=>{const t=E.deg;return v=>{const x=v[0];if(!t)return true;if(x>410
 const murs=()=>!E.deg?WALL:[...WALL.slice(0,3),[507,592,33,24,0,1],...WALL.slice(4),[688,730,20,28,1,1]];
 /* sol : dalles enfoncées, relevées ou fendues autour de lui ; après la Souche, brûlées, la braise dans les joints */
 const M=[660,478],pres=(x,y)=>Math.hypot((x-M[0])/250,(y-M[1])/62);
-const sol=c=>{if(!E.deg)return;const C=A.C(),t=E.deg,S=C.sol;c.save();c.beginPath();c.rect(-300,GY+4,W+600,H-GY);c.clip();
+const sol=c=>{if(!E.deg)return;const C=A.C(),t=E.deg;c.save();c.beginPath();c.rect(-300,GY+4,W+600,H-GY);c.clip();
  dalles((q,x,y,i,k)=>{const d=pres(x,y),p=pf(y),z=(k*91.7)%1;if(d>1.25)return;
   if(t>1){const a=cl(1.3-d,0,.8)*(.8+.5*z);if(a>.04){c.globalAlpha=Math.min(.86,a);poly(c,q,'#120d0b');c.globalAlpha=1}}
-  if(z<.42&&d<1){const h=(6+z*20)*(.6+p),g=z<.2?1:-1,D=q.map((a,j)=>[a[0]+(j===1||j===2?-1:1)*(3+p*4),a[1]+(j<2?1:-.6)*(1+p)]),U=D.map((a,j)=>[a[0],a[1]-((g>0)===(j===1||j===2)?h:-1)]),n=t>1?mix(S[3],'#1a1310',.4):mix(S[3],S[2],z),hi=t>1?mix(S[2],'#2a201a',.35):S[1];
-   poly(c,q,mix(C.terre,'#071318',.72));poly(c,g>0?[U[1],U[2],D[2],D[1]]:[U[0],U[3],D[3],D[0]],mix(C.st[0],'#0a171d',.35));poly(c,[U[3],U[2],[D[2][0],D[2][1]+3+p*3],[D[3][0],D[3][1]+3+p*3]],mix(S[4],'#0a171d',.4));poly(c,U,n);poly(c,[U[0],U[1],lpt(U[1],U[2],.4),lpt(U[0],U[3],.24)],mix(n,hi,.5));line(c,[U[0],U[1]],A.RIM(t>1?.16:.6),1+p)}
+  if(z<.42&&d<1){const h=(6+z*20)*(.6+p),g=z<.2?1:-1,D=q.map((a,j)=>[a[0]+(j===1||j===2?-1:1)*(3+p*4),a[1]+(j<2?1:-.6)*(1+p)]),U=D.map((a,j)=>[a[0],a[1]-((g>0)===(j===1||j===2)?h:-1)]);
+   poly(c,q,mix(C.terre,'#071318',.72));const f=w=>cl((t>1?.12:.4)+w,.02,1),tir=rn(Math.round(k*13+i*7)),b=[D[3],D[2]].map(a=>[a[0],a[1]+2+p*2]);/* la tranche, le flanc, le dessus : trois faces taillées */A.pi.taille(c,g>0?[D[1],D[2],U[2],U[1]]:[D[0],D[3],U[3],U[0]],f(-.24),tir,3);A.pi.taille(c,[b[0],b[1],U[2],U[3]],f(-.14),tir,3);A.pi.taille(c,[U[3],U[2],U[1],U[0]],f(.1+.16*z),tir,2.4);
+   /* la terre au pied, tassée ; pas au ras du cadre, où l'on n'en verrait que la tête */if(b[0][1]<H-10)for(let j=0;j<6;j++){const u=(j+tir())/6,X=b[0][0]+(b[1][0]-b[0][0])*u,Y=b[0][1]+(b[1][1]-b[0][1])*u,s=(1.6+2.4*tir())*(.6+p),m=mix(t>1?'#1a1310':C.terre,'#071318',.35+.3*tir());poly(c,[[X-s*1.4,Y+s*.5],[X-s*.7,Y-s*.6],[X+s*.4,Y-s*.8],[X+s*1.4,Y+s*.5]],m)}}
   else if(z>.7&&d<.95){const m=.35+z*.3,P=[lpt(q[0],q[1],m),[x+(z-.8)*30,y-(q[2][1]-q[0][1])*.1],lpt(q[3],q[2],m+.08)];line(c,P,mix(C.terre,'#071318',.8),1.6+p*2.2);line(c,P.map(a=>[a[0]+1.4,a[1]+.6]),A.RIM(.3),.8)}
  });c.restore()};
 const lpt=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
