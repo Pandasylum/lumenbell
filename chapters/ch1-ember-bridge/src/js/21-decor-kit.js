@@ -15,7 +15,7 @@ const T={
     stars:{n:10,f:[.7,1.5]},
     clouds:[[86,300,5,.95,0],[196,360,3.2,1,1]],                             /* y, largeur, vitesse (px/s), opacité, sprite */
     birds:{n:6,every:21,dur:12,size:5,flap:8,y:140},
-    smoke:[{x:196,y:314,f:.36,K:{n:10,life:15,rise:92,drift:-44,r:[4,17]}},{x:222,y:320,f:.28,K:{n:8,life:17,rise:70,drift:-34,r:[3,13]}}],
+    smoke:[{x:196,y:324,f:1,n:22,life:19,rise:128,drift:-60,r:[3.4,19]},{x:222,y:330,f:.9,n:18,life:20,rise:96,drift:-46,r:[2.6,14]}],   /* fumée des cheminées : pied, force, nombre, durée, montée, dérive, rayons */
     flag:{len:18,h:6.5,f:5,amp:2.4},win:{f:2.3,a:.32},
     wisps:[[388,170,20,.16],[419,230,31,.13],[443,190,25,.15]],               /* y, largeur, vitesse, opacité */
     sparks:{n:4,life:3.4,rise:64,spread:110},
