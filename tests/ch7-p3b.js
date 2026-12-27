@@ -24,7 +24,7 @@ function robot(){window.robot=async(o)=>{const Z=window.__lbTest.chap,S=()=>Z.S(
   await Promise.all(D.flatMap(d=>d==='easy'?[[d,'combat']]:[[d,'combat'],[d,'sorts']]).map(async([d,bloc])=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx);await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message))errs.push(d+' : '+e.message+(process.env.PILE?e.stack:''))});await pg.goto('file://'+path.resolve(__dirname,'../site/ch7/index.html'));await pg.evaluate(()=>window.__avance(300));
     const dit=(nom,r,ok)=>{if(!ok||process.env.TOUT)console.log(d,nom,typeof r==='string'?r:JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
-    await pg.evaluate(robot);
+    await pg.evaluate(robot);await pg.evaluate(()=>{/* la deuxième partie seule : la suivante a son test, ch7-p3-final.js, et la suite des trois, ch7-p3-entier.js */window.__lbTest.chap.PARTIES.length=3});
     /* les images du sommet se lisent en temps réel ; une image dessinée sur vingt, assez pour voir une erreur */
     await pg.evaluate(()=>{const Z=window.__lbTest.chap,saute=Z.LB.still.skip;let i=0;Z.LB.still.skip=(...a)=>i++%20!==0||saute.apply(Z.LB.still,a);const ici=ok=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>ok()?r():c.port2.postMessage(0);c.port2.postMessage(0)});
       window.va=async(d,force,choix)=>{Z.LB.choixVharos(choix||'sacrifier');Z.commence(d,true);Z.entre(3,null,false,2);await window.__avance(100);await ici(()=>Z.PARTIES[2].lieu().pret());await window.__avance(200);Z.combat();Z.S().p.force=force||null};window.ici=ici});
