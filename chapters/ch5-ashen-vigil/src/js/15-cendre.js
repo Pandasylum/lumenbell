@@ -52,6 +52,8 @@ const bz=(r,k)=>{const q=1-k,a=q*q*q,b=3*q*q*k,d=3*q*k*k,e=k*k*k;return[a*r[0][0
 function fouet(KY,t,lag,anc,sol){const P=[],N=40;for(let i=0;i<=N;i++){const u=i/N,p=bz(cle(KY,t-lag*u),u);if(sol)p[1]=Math.min(p[1],sol);P.push(p)}if(anc){const dx=anc[0]-P[0][0],dy=anc[1]-P[0][1];P.forEach((p,i)=>{const w=Math.pow(1-i/N,3);p[0]+=dx*w;p[1]+=dy*w})}return P}
 /* maillons le long d'une ligne de points : pas constant, un de face, un de champ ; ombre au sol si sol est donné */
 function maillons(c,P,s,v,o){return LB.chaine(K5.T).fil(c,P,s*1.45,v,o)}
+/* bout enfilé sur le bracelet ouvert : un maillon de face au bout de la ligne ; devant : seul son brin du bas, à repasser après le bracelet */
+function enfile(c,P,s,v,sol,devant){const e=P[P.length-1],q=P[P.length-2],d=Math.hypot(e[0]-q[0],e[1]-q[1])||1,u=[e[0]+(e[0]-q[0])/d*9,e[1]+(e[1]-q[1])/d*9],L=devant?[q,e,u]:P.concat([u]),o={sol,ph:.01,ancre:L.length-1};if(!devant){maillons(c,L,s,v,o);return}c.save();c.beginPath();c.rect(e[0]-22,e[1]+1,44,22);c.clip();maillons(c,L,s,v,o);c.restore()}
 /* choc sur la garde : ce qui frappe repart vers lui ; lumière chaude de la lanterne au contact, cendre renvoyée */
 function choc(c,x,y,d,k,seed){if(d<0||d>.9)return;LB.contre.coup(c,d,[x,y],.55*k,seed*7,.12);LB.fx.gerbe(c,x+6,y,cl(d/.7),14,110*k,'#ffd58a',seed+3)}
-return{tourbillon,nuage,grains,bouffee,emporte,sillon,crete,vague,flocon,VX,fouet,maillons,choc,jour,H2,ez,bz,cle}})();
+return{tourbillon,nuage,grains,bouffee,emporte,sillon,crete,vague,flocon,VX,fouet,maillons,enfile,choc,jour,H2,ez,bz,cle}})();
