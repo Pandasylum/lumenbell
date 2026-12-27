@@ -51,7 +51,7 @@ FINS=('m7.js','gens.js','f0.js','n0.js','f1.js','f2.js','f3.js','f4.js','f5.js',
 FILES=[f for f in ('pierre.js','mat.js','t7.js','p1.js','p2.js','p3.js','beffroi.js','p4.js','p4b.js','p5.js','p6.js','m7.js','gens.js','f0.js','n0.js','f1.js','f2.js','f3.js','f4.js','f5.js','tour.js','f6.js','f7.js','f8.js','films.js') if '--code' not in sys.argv or f not in FINS]
 corps=un(own('intro.js'),'/*PLANS*/',''.join(own(f)+chr(10) for f in FILES))
 dv="window.__d=s=>eval(s);window.__i=s=>I7.loc(s);" if dev else ''
-js=tete+'LB.prep=LB.prep||{actif:()=>false};'+rd('shared/js/35-charte.js')+rd('shared/js/40-cloches.js')+rd('shared/js/33-anneau.js')+cl+hub+corps+dv+('' if dev else own('lecteur.js'))+queue+('window.__pret=1;' if dev else '')
+js=tete+'LB.prep=LB.prep||{actif:()=>false};'+rd('shared/js/35-charte.js')+rd('shared/js/40-cloches.js')+rd('shared/js/33-anneau.js')+(rd('shared/js/33-chaine.js') if (R/'shared/js/33-chaine.js').exists() else '')+cl+hub+corps+dv+('' if dev else own('lecteur.js'))+queue+('window.__pret=1;' if dev else '')
 # --code : le dessin seul, pour le jeu (tools/c7_films.py) : sans le moteur commun, déjà dans la page du jeu
 if '--code' in sys.argv:
     m="LB.dpr=2;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n";assert tete.count(m)==1
