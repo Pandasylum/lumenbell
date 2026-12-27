@@ -44,7 +44,7 @@ def main():
     # soulevé, ses pieds suivent les fils : lu à chaque pas
     bas=un(bas,"const G={L:g(),relit(t){","if(F.sus){const g_=g;g=()=>g_().map((L,i)=>(L.sus=t=>F.sus(t,i),L))}const G={L:g(),relit(t){");bas=un(bas,"const g=()=>[pas(","let g=()=>[pas(")
     # il ne peint que ce que la partie 1 montre ; tout se rend en quittant la phase
-    bas=un(bas,"init(){umb(()=>{UM.init();LI.init()});FIN.plans&&initF();umb(()=>{PA=pauM(.34,1);PD=pauM(.32,0);AV=avb()})}","init(){umb(()=>{UM.init();FIN.init();PA=pauM(.34,1);PD=pauM(.32,0);AV=avb()})}")
+    bas=un(bas,"init(){umb(()=>{UM.init();LI.init()});FIN.plans&&initF();umb(()=>{PA=pauM(.34,1);PD=pauM(.32,0);AV=avb();QS={};for(const n of ['g0','g1','g2','d0','d1','d2','og','od'])QS[n]=sombreV(FIN.CO.Q[n])})}","init(){umb(()=>{UM.init();FIN.init();PA=pauM(.34,1);PD=pauM(.32,0);AV=avb();QS={};for(const n of ['g0','g1','g2','d0','d1','d2','og','od'])QS[n]=sombreV(FIN.CO.Q[n])})}")
     bas+="\nconst rendsU=()=>{rendsP();US_.rendT()};"
     bas+="\nconst APPELS=()=>[EA.combat,MA.monter,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,CL7.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons,US_.init,US_.etat,US_.lieu,US_.fils,US_.mart,US_.rendT,US_.garde,US_.silhouette,US_.BOU,UM.doigts];"
     (T/'b.js').write_text(bas,encoding='utf-8')

@@ -9,12 +9,14 @@ const heureP=()=>gt-S.p.o;
 /* la phase III rejoue le même combat avec la planche de l'Umbryn (13-umbryn.js) : kit() est le dessin de la phase en cours, lieuP() son décor. Ce qui n'est qu'à elle : 43-umbryn.js */
 const kit=()=>S.ph===3?C7U:C7P,lieuP=()=>S.ph===3?SOMMET3:SOMMET;
 /* ---------- le sommet : ses images, prêtées au dessin ; rendues quand on quitte la phase ---------- */
-const sommetDe=(images,C,cuit)=>{let pret=false,P=null,une=0;
+const sommetDe=(images,C,cuit)=>{let pret=false,P=null,cuits=null;
   const coupe=(e,[x,y,w,h,z])=>{const n=document.createElement('canvas');n.width=Math.round(w*z);n.height=Math.round(h*z);n.getContext('2d').drawImage(e,x,y,n.width,n.height,0,0,n.width,n.height);return n};
-  function ouvre(){const [a,b,d]=images.map(IMAGES.prends);P={salle:a,ciel:b};for(const k in P2D)P[k]=coupe(d,P2D[k]);if(!une){une=1;cuit()}
+  /* ses personnages sont peints une fois ; en quittant la phase leurs pixels sont rendus, au retour chacun se repeint sur place par sa recette (LB.mem.keep) */
+  const cuisine=()=>{if(cuits){for(const [e,w,h] of cuits){e.width=w;e.height=h;e.__re(e)}return}cuits=[];const f=LB.cacheLayer;LB.cacheLayer=(...a)=>{const e=f(...a);if(e.__re)cuits.push([e,e.width,e.height]);return e};try{cuit()}finally{LB.cacheLayer=f}};
+  function ouvre(){const [a,b,d]=images.map(IMAGES.prends);P={salle:a,ciel:b};for(const k in P2D)P[k]=coupe(d,P2D[k]);cuisine();
     C.SL.init(P);LB.mem.zero(d);pret=true}
   return{charge(){if(!pret)images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!images.every(IMAGES.pret)){this.charge();return false}ouvre();return true},
-    rend(){if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsU||C.rendsP)()}}};
+    rend(){if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsU||C.rendsP)();for(const q of cuits||[])LB.mem.zero(q[0])}}};
 const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init()});
 LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */

@@ -72,6 +72,8 @@ const lire=(b,t)=>b.lire(t);
     bas=un(bas,"const F0_=()=>MA.monter({","const F0_=()=>MA.monter({pre:1.5,")   # sur son trône : l'étoffe se pose en 1,5 s
     return bas
 def calques(haut,bas):
+    # un calque repeint plus tard (LB.mem, SOMMET) reprend la teinte de nuit qu'il avait
+    haut=un(haut,"const cale=(w,h,ox,oy,f,k)=>{const L=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);f(c)},","const cale=(w,h,ox,oy,f,k)=>{const n=R.nuit,L=LB.cacheLayer(w,h,c=>{const m=R.nuit;R.nuit=n;c.translate(ox,oy);f(c);R.nuit=m},")
     # ---------- 4. les petits calques des sorts (le Veilleur de lumière, la grande ombre) se rendent ----------
     haut=un(haut,"function calque(n,B,d,f){","const rendsC=()=>{for(const n in TO){LB.mem.zero(TO[n].e);delete TO[n]}};function calque(n,B,d,f){");haut=un(haut,"return{cl,sm,lp,w,TAU,HZ,calque,","return{rendsC,cl,sm,lp,w,TAU,HZ,calque,")
     bas+="\nconst rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};"
