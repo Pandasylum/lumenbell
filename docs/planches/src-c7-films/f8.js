@@ -57,7 +57,7 @@ const JV6={lune:-1,ombre:[.9,.2],noir:.6,encre:'#251c5c',sombre:.42,froid:'34,24
 function finB6(c,t){const v=w(t,...G4B.om),vo=sm(v),e=so(w(t,0,6.5)),l=so(w(t,...G4B.leve)),no=es(v,.12,.85);cam({x:lp(120,-6,e)+4*Math.sin(t*.35),z:lp(-330,-470,e),h:lp(150,176,e)-50*l,vx:480,vy:lp(lp(286,300,e),424,l)});aubeF(c,t,{j:.46*(1-no)});const L=[],SX_=-760,TO=[SX_,1880,9000,13];B.budget=2;
  for(const [n,X,h,Z,k,g] of [[0,-7900,-500,15000,19,0],[1,-3200,-700,16500,21,1],[2,2500,-500,15800,20,0],[0,6600,-700,14600,18,1],[1,9800,-600,16000,20,0]])L.push([Z,()=>pieceF(c,'f1pic'+n,X,h,Z,k,{g})]);
  const S=CA.p(TO[0]+60,TO[1]-250,TO[2]);L.push([14000,()=>ombreC(c,t,S[0],S[1],vo)]);
- L.push([TO[2],()=>pieceF(c,'f1montE',...TO)]);for(const [X,h,Z,l_,v_,sd] of [[-2600,240,8300,4600,16,8],[1500,300,8000,5200,-10,12],[-5600,200,7600,4200,12,21],[4700,160,7300,4600,9,17],[-900,-60,6600,4600,-14,27],[2700,-80,6300,4200,11,31],[-3800,-120,6000,4200,10,37]])L.push([Z,()=>bancF(c,t,X,h,Z,l_,v_,sd)]);
+ L.push([TO[2],()=>{const p=pieceF(c,'f1montE',...TO);if(p)dehorsR(c,...p,t)}]);for(const [X,h,Z,l_,v_,sd] of [[-2600,240,8300,4600,16,8],[1500,300,8000,5200,-10,12],[-5600,200,7600,4200,12,21],[4700,160,7300,4600,9,17],[-900,-60,6600,4600,-14,27],[2700,-80,6300,4200,11,31],[-3800,-120,6000,4200,10,37]])L.push([Z,()=>bancF(c,t,X,h,Z,l_,v_,sd)]);
  /* ce que l'ombre fait aux lointains, avant le village */L.push([5300,()=>{c.fillStyle=lg(c,0,CA.vy-460,0,CA.vy-120,[[0,'rgba(14,9,44,0)'],[1,`rgba(14,9,44,${.6*no})`]]);c.fillRect(X0,CA.vy-460,LA,1000)}]);
  L.push([5201,()=>{terrainF(c,T6B,NAB);ridN(c,solB,RID2.filter(q=>Math.abs(q[1]-ruZ(q[0]))>110));ruisB(c,t)}]);
  for(const [n,X,Z,k] of SAP2)L.push([Z,()=>sapF(c,n,X,solB(X,Z)-6,Z,k,Z<1500?{om:solB}:{})]);

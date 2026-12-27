@@ -22,7 +22,7 @@ function fin2(c,t){const e=so(w(t,...F2.desc)),fo=es(t,...F2.fort),pu=1+.04*Math
  aubeF(c,t,{j:lp(.55,.8,w(t,0,F2.d))});const L=[];B.budget=2;
  /* la montagne du fanal, ses voisines, les nuages qui passent entre elles */
  for(const [n,X,h,Z,k,g] of [[0,-7900,-500,15000,19,0],[1,-3200,-700,16500,21,1],[2,2500,-500,15800,20,0],[0,6600,-700,14600,18,1],[1,9800,-600,16000,20,0]])L.push([Z,()=>pieceF(c,'f1pic'+n,X,h,Z,k,{g})]);
- const TO=[-760,2150,9000,13];L.push([TO[2],()=>{const p=pieceF(c,'f1mont',TO[0],TO[1],TO[2],TO[3]);if(!p)return;const [x,y,s]=p,Y=y-52*s;LUF(c,x,Y,lp(40,150,fo)*s*pu,'255,196,110',lp(.35,.8,fo));LUF(c,x,Y,lp(16,40,fo)*s*pu,'255,240,206',lp(.3,.95,fo))}]);
+ const TO=[-760,2150,9000,13];L.push([TO[2],()=>{const p=pieceF(c,'f1mont',TO[0],TO[1],TO[2],TO[3]);if(!p)return;const [x,y,s]=p,Y=y-52*s;dehorsR(c,x,y,s,t);LUF(c,x,Y,lp(40,150,fo)*s*pu,'255,196,110',lp(.35,.8,fo));LUF(c,x,Y,lp(16,40,fo)*s*pu,'255,240,206',lp(.3,.95,fo))}]);
  for(const [X,h,Z,l,v,sd] of [[-5200,1100,13500,4200,14,3],[3800,1500,13000,5200,-12,5],[-2600,240,8300,4600,16,8],[1500,300,8000,5200,-10,12],[-5600,200,7600,4200,12,21],[4700,160,7300,4600,9,17],[-900,-60,6600,4600,-14,27],[2700,-80,6300,4200,11,31],[-3800,-120,6000,4200,10,37]])L.push([Z,()=>bancF(c,t,X,h,Z,l,v,sd)]);
  L.push([5201,()=>{terrainF(c,T2,NA2);ridN(c,sol2,RID2);PAS2.forEach((P,i)=>fileN(c,sol2,P,40+i))}]);
  for(const [n,X,Z,k] of SAP2)L.push([Z,()=>sapF(c,n,X,sol2(X,Z)-6,Z,k,Z<1500?{om:sol2}:{})]);
