@@ -20,21 +20,22 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 14 | Phase III | Phase III |
 | 15 | The Oath | Le serment |
 | 16 | The First cannot stay his own hand. | Le Premier ne peut arrêter sa propre main. |
-| 17 | Retry | Réessayer |
-| 18 | Skip › | Passer › |
-| 19 | Start | Commencer |
-| 20 | Defeat | Défaite |
-| 21 | Restart | Recommencer |
-| 22 | Retry phase | Réessayer la phase |
-| 23 | Phase I cleared | Phase I terminée |
-| 24 | Phase II cleared | Phase II terminée |
-| 25 | Phase III cleared | Phase III terminée |
-| 26 | Continue | Continuer |
-| 27 | Victory | Victoire |
-| 28 | Play again | Rejouer |
-| 29 | Time | Temps |
-| 30 | Hits taken | Coups subis |
-| 31 | Perfects | Parfaits |
-| 32 | Best time | Meilleur temps |
-| 33 | Chapter  | Chapitre  |
-| 34 | TO WRITE | À ÉCRIRE |
+| 17 | They fall side by side, and nothing bars the way. | Ils tombent côte à côte, et plus rien ne barre la route. |
+| 18 | Retry | Réessayer |
+| 19 | Skip › | Passer › |
+| 20 | Start | Commencer |
+| 21 | Defeat | Défaite |
+| 22 | Restart | Recommencer |
+| 23 | Retry phase | Réessayer la phase |
+| 24 | Phase I cleared | Phase I terminée |
+| 25 | Phase II cleared | Phase II terminée |
+| 26 | Phase III cleared | Phase III terminée |
+| 27 | Continue | Continuer |
+| 28 | Victory | Victoire |
+| 29 | Play again | Rejouer |
+| 30 | Time | Temps |
+| 31 | Hits taken | Coups subis |
+| 32 | Perfects | Parfaits |
+| 33 | Best time | Meilleur temps |
+| 34 | Chapter  | Chapitre  |
+| 35 | TO WRITE | À ÉCRIRE |

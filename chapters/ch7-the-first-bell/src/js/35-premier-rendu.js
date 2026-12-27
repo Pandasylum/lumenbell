@@ -53,14 +53,14 @@ function sceneP(c,t){const p=S.p,F=p.F,C=C7P,SL=C.SL,I=C.IMP_,SO=C.SORTS,{L,vus,
   SL.avant(c,a)}
 /* rassis sur son trône, derrière la carte de défaite ; la caméra va le chercher à droite, aussi loin que la largeur de l'écran le permet sans montrer le bord du décor (planche, sur et vise) */
 function troneP(c,t,d){const C=C7P;if(!S.p.assis){S.p.assis=1;C.EA.neuf()}const SL=C.SL,M=P2T.mort.assis,z=M[0]+(M[1]-M[0])*doux(d/M[2]),hw=480+LB.ailes.E,X=(1274-hw/z)/1.3-3,h=270/z;SL.cx=X;SL.zoom=z;SL.vent=[0,0];c.translate(480,270);c.scale(z,z);c.translate(-X,-Math.max(-140+h,Math.min(540-h,262)));SL.decor(c,t,{sc:0});C.EA.peint(c,Math.min(M[4],d*M[3]),t);SL.avant(c,t)}
-function peintP(c,t){const p=S.p,k=c.canvas.width/W,calme=LB.motion.reduced(),sh=calme||!LB.access.get('shake')?0:S.shake;c.setTransform(k,0,0,k,0,0);LB.mem.use(S.ph===3?'umbryn':'premier');
+function peintP(c,t){const X=jeu3();if(X&&X.peint)return X.peint(c,t);const p=S.p,k=c.canvas.width/W,calme=LB.motion.reduced(),sh=calme||!LB.access.get('shake')?0:S.shake;c.setTransform(k,0,0,k,0,0);LB.mem.use(S.ph===3?jeu3().mem:'premier');
   if(!lieuP().pret()||!p.F&&!p.sc){c.fillStyle='#04050f';c.fillRect(0,0,W,H);return}
   if(p.sc&&!p.sc.E&&!p.sc.calme)return peintEntree(c,t);
   const d=p.mort==null?-1:heureP()-p.mort,N=P2T.mort.noir;
   c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);
-  if(d>=N[1]&&S.ph===2)troneP(c,t,d-N[1]);else{TF.cam(c,480,300,calme);(S.ph===3?sceneU:sceneP)(c,t);TF.braises(c);LB.parfait.draw(c)}c.restore();
+  if(d>=N[1]&&S.ph===2)troneP(c,t,d-N[1]);else{TF.cam(c,480,300,calme);(S.ph===3?jeu3().scene:sceneP)(c,t);TF.braises(c);LB.parfait.draw(c)}c.restore();
   C7M.noir(c,Math.max(1-(gt-p.noir)/P2T.fondu,d<0||S.ph===3?0:borne((d-N[0])/(N[1]-N[0]))*(1-borne((d-N[2])/(N[3]-N[2]))),noirSortie()));if(p.sc&&!p.sc.E)ditP(c);
-  if(S.ph===3&&S.mode==='intro'){const X=TXT[3];LB.nomPhase(c,gt-p.o,X.eye(),X.boss(),CHAPTER.color)}
+  if(S.ph===3&&S.part===1&&S.mode==='intro'){const X=TXT[3];LB.nomPhase(c,gt-p.o,X.eye(),X.boss(),CHAPTER.color)}
   if(S.mode==='play'){friseP(c);if(LB.help.on())LB.drawRecoveryBar(c,kit().HX,kit().GY,S.pl)}}
 /* aide visuelle : la frise commune */
 function friseP(c){const p=S.p;if(!LB.help.on()||!p.G.length||p.G[0].vu)return;
