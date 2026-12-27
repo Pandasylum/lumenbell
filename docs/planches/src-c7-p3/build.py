@@ -118,6 +118,7 @@ def script(p):
     js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js','29-matiere-plante.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
+    js=un(js,"if(x.g!=null&&CT.dos)CT.dos(c,x.g,x)},dev:","if(x.g!=null&&CT.dos&&!o.scene)CT.dos(c,x.g,x)},dev:")  # ici l'esprit passe derrière le Premier (scene1) : jamais peint deux fois
     js=un(js,"F.P=piste(cles,B0,RET);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0,RET),S,F);if(hal)")
     js=un(js,"F.sec=chocs.map(([h,k])=>[h,4*k])}","F.sec=chocs.map(([h,k])=>[h,4*k])}for(const q of S)if(q.s.H)(F.H=F.H||[]).push({t:q.t0+q.s.H[0],d:q.s.H[1],f:q.s.H[2]});")
     # marteler dans une suite : le duel de LB.marteler, ses appuis selon la difficulté, et le raté « arrêté »

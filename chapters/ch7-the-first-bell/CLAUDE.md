@@ -7,7 +7,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Base, phase I (la montée, six salles), musiques du menu et de la phase I
 - [x] Passage animé d'une salle à l'autre, puis au sommet (noir gardé en mouvement réduit)
 - [x] Phase II (le Premier), lots 1 à 3 : ses quatre sorts, rage, ultime, percer, défaite, reprise ; lot 3 : Facile sans feinte, Difficile (parade, trois sorts, marteler), entrée et sortie; un contre de l’esprit par sort
-- [ ] Phase III : bloc gris du modèle (`30-chantier`, `32-chantier-rendu`, `44-p3-boss`), à remplacer
+- [x] Phase III (l'Umbryn), partie 1, lot 1 : six sorts en Normal, contres, défaite, reprise, entrée courte (`docs/decisions/2026-12-27-c7-umbryn-p1-code.md`)
+- [ ] Phase III : rages, ultime, Facile, Difficile, scène de possession ; parties 2 et 3
 - [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
 
 ## Où est quoi (`src/js/`)
@@ -15,7 +16,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - `08-images.js` : le décor cuit de chaque salle (`images/N.webp`), chargé une salle d'avance, deux au plus en mémoire.
 - `21-p1-tables.js` : temps, sons, voix (`M7T`, `M7M`, `P1S`, `P1V`). `22-montee.js` : le combat. `28-montee-rendu.js` : l'image, les dômes, l'aide visuelle. `29-passage.js` : d'une salle à l'autre ; son dessin est `C7M.PS` (`docs/planches/src-c7-passage/passage.js`, à refabriquer avec `tools/c7_montee.py`).
 - `11-premier.js` : le Premier et le sommet, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_premier.py` depuis `docs/planches/src-c7-p2` (`--cuire` repeint `images/7` à `9.webp`). Jamais retouché à la main. Objet `C7P`. Une fonction appelée depuis le jeu s'ajoute à `APPELS` dans l'outil, sinon il l'enlève.
-- `31-p2-tables.js` : temps et enchaînements (`P2T`, `P2S`, `P2H`). `33-premier.js` : le combat ; `S.p` n'existe qu'en phase II, `S.p.F` est la suite que lit le dessin, `SOMMET` prête et rend les images. `34-p2-rages.js` : les rages (`S.p.R`, temps dans `P2R`). `35-premier-rendu.js` : l'image, la défaite. `36-premier-scenes.js` : l'entrée et la sortie (temps dans `P2E`).
+- `31-p2-tables.js` : temps et enchaînements (`P2T`, `P2S`, `P2H`). `33-premier.js` : le combat ; `S.p` n'existe pas en phase I, `S.p.F` est la suite que lit le dessin, `SOMMET` prête et rend les images. `34-p2-rages.js` : les rages (`S.p.R`, temps dans `P2R`). `35-premier-rendu.js` : l'image, la défaite. `36-premier-scenes.js` : l'entrée et la sortie (temps dans `P2E`).
+- `13-umbryn.js` : l'Umbryn, les fils, les six sorts, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_umbryn.py` depuis `docs/planches/src-c7-p3` (`--cuire` repeint `images/10.webp`). Jamais retouché à la main. Objet `C7U`. `41-umbryn-tables.js` : temps et enchaînements (`P3T`, `P3S`, `P3H`). `43-umbryn.js` : ce que ce combat a de propre (fils, percer, marteler) ; le reste est le moteur de `33-premier.js`. `45-umbryn-rendu.js` : l'image. `S.p` existe aux phases II et III, `SOMMET3` rend les images.
 - `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
 
 ## Brancher une phase
@@ -25,4 +27,4 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 4. Sa ligne dans `FINS` (`tests/squelette-page.js`), `LIEN` et `CHAPITRES` (`tests/tenirs.js`), `tests/plan.js`.
 
 ## Tests
-`ch7-p1.js easy|normal|hard` (robot : `ch7-robot.js`), `ch7-p2.js easy|normal|hard`, `tenirs.js ch7`, `squelette.js ch7`, `texts.js ch7`, `calques-oubli.js ch7`.
+`ch7-p1.js easy|normal|hard` (robot : `ch7-robot.js`), `ch7-p2.js easy|normal|hard`, `ch7-p3.js easy|normal|hard`, `tenirs.js ch7`, `squelette.js ch7`, `texts.js ch7`, `calques-oubli.js ch7`.
