@@ -238,11 +238,11 @@ const fumee=(c,f)=>{for(const m of[0,1])for(let i=0;i<13;i++){const v=(T/9+i/13)
 /* les grandes flammes coûtent le plus cher du hub : peintes dans un calque à la taille affichée, repeintes une image sur FEU.pas, reposées telles quelles entre-temps.
    Une image = une valeur de T (les zones d'une même image la partagent) ; on compte les images et non le temps : sur un appareil lent, le gain reste le même. x0, y0, w, h : la boîte du feu (unités de la tour). */
 const FEU={pas:3,x0:-66,y0:-212,w:132,h:136};let calqueFeu=null,feuT=-1,feuN=0,feuCle='';
-function flammes(c,f){const m=c.getTransform(),k=Math.hypot(m.a,m.b),w=Math.ceil(FEU.w*k),h=Math.ceil(FEU.h*k),cle=w+'/'+h+'/'+f+'/'+geo.aff;
+function reposeLangues(c,f){const m=c.getTransform(),k=Math.hypot(m.a,m.b),w=Math.ceil(FEU.w*k),h=Math.ceil(FEU.h*k),cle=w+'/'+h+'/'+f+'/'+geo.aff;
   if(!calqueFeu)calqueFeu=veille(mk(1,1));const neuf=calqueFeu.width!==w||calqueFeu.height!==h;if(T!==feuT){feuT=T;feuN++}
   if(neuf||cle!==feuCle||feuN>=FEU.pas){if(neuf){calqueFeu.width=w;calqueFeu.height=h}feuCle=cle;feuN=0;const g=calqueFeu.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.setTransform(k,0,0,k,-FEU.x0*k,-FEU.y0*k);g.globalAlpha=cl(f*2);for(const q of geo.aff?LGA:LG)langue(g,q,f)}
   const a=c.globalAlpha;c.globalAlpha=1;c.drawImage(calqueFeu,FEU.x0,FEU.y0,w/k,h/k);c.globalAlpha=a}
-function feu(c,x,y,s,n,f,img){if(f<=.01)return;c.save();c.translate(x,y);c.scale(s,s);fumee(c,f);flammes(c,f);c.restore();c.drawImage(img.e,x+img.ox,y+img.oy,img.w,img.h);
+function feu(c,x,y,s,n,f,img){if(f<=.01)return;c.save();c.translate(x,y);c.scale(s,s);fumee(c,f);reposeLangues(c,f);c.restore();c.drawImage(img.e,x+img.ox,y+img.oy,img.w,img.h);
   c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=cl(f*2)*(.8+.2*Math.sin(T*8.3)*Math.sin(T*5.1));poly(c,[[-14,-84],[14,-84],[17,-52],[-17,-52]],'rgba(255,132,54,.16)');poly(c,[[-13,-122],[13,-122],[20,-127],[-20,-127]],'rgba(255,170,84,.5)');c.restore()}
 function feuAv(c,x,y,s,n,f){if(f<=.01)return;c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=cl(f*2);c.save();c.clip(new Path2D(PORTE));langue(c,LF[0],f);langue(c,LF[1],f);c.restore();langue(c,LF[2],f);langue(c,LF[3],f);c.globalAlpha=1;LB.fx.braises(c,VFX_T.fire.embers,T,0,-128,f,1.7/Math.max(.6,s),31);c.restore()}
 /* ---- eau de la tour II : elle déborde de la baie, passe la galerie et tombe le long du fût en filets ---- */
