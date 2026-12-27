@@ -348,6 +348,7 @@ Object.assign(SORTS,{vag2,cer2});
 const LA0=[0,0,0,0,0],LA1=[1,0,0,0,1],LA2=[1,1,0,0,1],laD=(A,B)=>(t,F)=>{const k=sm(w(t-HIT(F),0,.35));return A.map((v,i)=>lp(v,B[i],k))},usD=(a,b)=>(t,F)=>lp(a,b,cl((t-HIT(F))/.7));
 /* son port de tête : penché, il garde les yeux sur elle au lieu de les lever au ciel ; ses épaules tournent sans venir sur sa bouche */const droit=p=>t=>{const q={...p(t)};q.ra=.4*(q.ra||0)+1.15*(q.a||0);q.tw=Math.max(-6,Math.min(7,q.tw||0));return q},B2={scene:scene2,us:0,pantin:droit},so2=(L,o)=>m=>suite2(m.d==='F'&&L.length>1?L.slice(-1):L,m,{...B2,...o});
 /* sa boule lui revient en pleine tête : elle l'ouvre et le renverse */const G_CER={...SORTS.cerneS.contre,dur:2.9,plaie:[['tete',.03]],fort:1.1,arret:[[.62,.26]],um:frappee(.62,1.05,[[.3,{ox:-30,oy:10,oeil:1.3,vy:-.6}]]),dev(c,g,X){if(g>.62)GM.lambeaux(c,X.F._pc||[600,200],g-.66,-2.4);SORTS.cerneS.contre.dev(c,g,X);const Q=UM.LIB(X.F.s);if(g<.64||!X.F._pc)X.F._pc=[Q.T[0]-20,Q.T[1]-20];porte(c,X.F._pc,-.4,g-.62,1,1561);pierres(c,X.F._pc[0]-20,GY-4,g-.7,12,1563,.9,-90);platras(c,g-.62,.6,1565)}};
+SORTS.cer2={...cer2,contre:G_CER};
 /* ses rages et l'ultime : la planche et le jeu lisent cette table. L ses sorts, contre le nôtre, o ce qui change dans la salle ; B d'où elle part : ses doigts allumés (la) et la salle abîmée (us) */
 const gU=(t,F)=>t-HIT(F)+UF.fin,RAGES={
  r1:{L:['cri2','volee2','balai2','nuit2S'],contre:LUNE2,o:B=>({la:laD(B.la,LA1),usure:usD(B.us,2),cloche:luneC})},
@@ -356,7 +357,7 @@ const gU=(t,F)=>t-HIT(F)+UF.fin,RAGES={
  rag=(k,B,plaies,x)=>m=>suite2(RAGES[k].L,m,{...B2,...RAGES[k].o(B),contre:RAGES[k].contre,plaies,...x});
 const S2=[['mainB2',0],['nuee2',0],['tetes2',1],['ancreN',3],['plumeN',3],['masseN',0],['dragonN',1]],CB=(n,L,o,x)=>({g:'Combos',id:n,lab:L.map(k=>SORTS[k].nom).join(', '),rate:1,dif:1,fait:so2(L,o),...x}),AR={cas:1,noms:{1:'Arrêté'}},P1_={la:laD(LA1,LA1),usure:()=>2,plaies:['epaule','dos']};
 const PLANS=[...S2.map(([n,r])=>({g:'Ses sorts',id:n,lab:SORTS[n].nom,rate:r?1:0,cas:r===1?1:0,noms:r===1?{1:'Arrêté'}:null,dif:r===1?1:0,fait:so2([n])})),
- CB('c21',['nuee2','ancreN'],{}),CB('c22',['mainB2','dragonN'],P1_,AR),CB('c23',['nuee2','plumeN'],P1_),CB('c24',['masseN','mainB2','tetes2'],P1_,AR),CB('c25',['plumeN','cer2'],{...P1_,contre:G_CER},{dif:'D',rel:1}),
+ CB('c21',['nuee2','ancreN'],{}),CB('c22',['mainB2','dragonN'],P1_,AR),CB('c23',['nuee2','plumeN'],P1_),CB('c24',['masseN','mainB2','tetes2'],P1_,AR),CB('c25',['plumeN','cer2'],P1_,{dif:'D',rel:1}),
  {g:'Ses rages',id:'r21',lab:'Première rage : il referme la lune',rate:1,dif:1,fait:rag('r1',{la:LA0,us:0},['tete'])},
  {g:'Ses rages',id:'r22',lab:'Deuxième rage : ses deux mains',rate:0,dif:'D',fait:rag('r2',{la:LA1,us:2},['tete','epaule','dos'])},
  {g:'Ses rages',id:'u2',lab:'L’ultime : dos à dos',rate:1,rel:1,dif:1,fait:m=>rag('ult',m.d==='D'?{la:LA2,us:3.6}:{la:LA1,us:2},m.d==='D'?['tete','epaule','dos','bras']:['tete','epaule','dos'],{dev:(c,t,F)=>{jauge2(c,gU(t,F),{F:6,N:10,D:12}[m.d]||10)}})(m)},

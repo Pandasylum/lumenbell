@@ -3270,6 +3270,8 @@ const LA1=[1,0,0,0,1],
  laD=(A,B)=>(t,F)=>{const k=sm(w(t-HIT(F),0,.35));return A.map((v,i)=>lp(v,B[i],k))},
  usD=(a,b)=>(t,F)=>lp(a,b,cl((t-HIT(F))/.7));
 const droit=p=>t=>{const q={...p(t)};q.ra=.4*(q.ra||0)+1.15*(q.a||0);q.tw=Math.max(-6,Math.min(7,q.tw||0));return q};
+const G_CER={...SORTS.cerneS.contre,dur:2.9,plaie:[['tete',.03]],fort:1.1,arret:[[.62,.26]],um:frappee(.62,1.05,[[.3,{ox:-30,oy:10,oeil:1.3,vy:-.6}]]),dev(c,g,X){if(g>.62)GM.lambeaux(c,X.F._pc||[600,200],g-.66,-2.4);SORTS.cerneS.contre.dev(c,g,X);const Q=UM.LIB(X.F.s);if(g<.64||!X.F._pc)X.F._pc=[Q.T[0]-20,Q.T[1]-20];porte(c,X.F._pc,-.4,g-.62,1,1561);pierres(c,X.F._pc[0]-20,GY-4,g-.7,12,1563,.9,-90);platras(c,g-.62,.6,1565)}};
+SORTS.cer2={...cer2,contre:G_CER};
 const gU=(t,F)=>t-HIT(F)+UF.fin,
  RAGES={
  r1:{L:['cri2','volee2','balai2','nuit2S'],contre:LUNE2,o:B=>({la:laD(B.la,LA1),usure:usD(B.us,2),cloche:luneC})},

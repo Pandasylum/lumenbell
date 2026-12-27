@@ -20942,6 +20942,8 @@ const LA1=[1,0,0,0,1],
  laD=(A,B)=>(t,F)=>{const k=sm(w(t-HIT(F),0,.35));return A.map((v,i)=>lp(v,B[i],k))},
  usD=(a,b)=>(t,F)=>lp(a,b,cl((t-HIT(F))/.7));
 const droit=p=>t=>{const q={...p(t)};q.ra=.4*(q.ra||0)+1.15*(q.a||0);q.tw=Math.max(-6,Math.min(7,q.tw||0));return q};
+const G_CER={...SORTS.cerneS.contre,dur:2.9,plaie:[['tete',.03]],fort:1.1,arret:[[.62,.26]],um:frappee(.62,1.05,[[.3,{ox:-30,oy:10,oeil:1.3,vy:-.6}]]),dev(c,g,X){if(g>.62)GM.lambeaux(c,X.F._pc||[600,200],g-.66,-2.4);SORTS.cerneS.contre.dev(c,g,X);const Q=UM.LIB(X.F.s);if(g<.64||!X.F._pc)X.F._pc=[Q.T[0]-20,Q.T[1]-20];porte(c,X.F._pc,-.4,g-.62,1,1561);pierres(c,X.F._pc[0]-20,GY-4,g-.7,12,1563,.9,-90);platras(c,g-.62,.6,1565)}};
+SORTS.cer2={...cer2,contre:G_CER};
 const gU=(t,F)=>t-HIT(F)+UF.fin,
  RAGES={
  r1:{L:['cri2','volee2','balai2','nuit2S'],contre:LUNE2,o:B=>({la:laD(B.la,LA1),usure:usD(B.us,2),cloche:luneC})},
@@ -21439,24 +21441,24 @@ const D3T={
   chute:.2,
   tombe:[.9,1.55,2.3],
   vise:{tete:[-20,-20],flanc:[-70,-170],epaule:[-90,-206],hanche:[30,-90],dos:[40,-190]}};   
-const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',suites:[['nuee2','ancreN'],['mainB2','dragonN'],['nuee2','plumeN']],deux:.5};
+const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',suites:[['nuee2','ancreN'],['mainB2','dragonN'],['nuee2','plumeN']],dur:[['masseN','mainB2','tetes2'],['plumeN','cer2']],deux:.5};
 Object.assign(P3H,{ancreN:{},plumeN:{autour:true},nuit2S:{},vag2:{},cer2:{autour:true,plein:()=>C7D.CE.r-.3}});
 LB.mem.set('umbryn2',{uses:['p3'],free:()=>SOMMET3D.rend()});
 const SOMMET3D=sommetDe(P3T.images,C7D,()=>{C7D.PR.init();C7D.ARM.init();C7D.US_.init();C7D.CL7.init()});
-for(const CT of [...[...D3S.tous,D3S.dragon].map(n=>C7D.SORTS[n].contre),...Object.values(C7D.RAGES).map(G=>G.contre)])CT.arrets=CT.arret
+for(const CT of [...[...D3S.tous,D3S.dragon,'cer2'].map(n=>C7D.SORTS[n].contre),...Object.values(C7D.RAGES).map(G=>G.contre)])CT.arrets=CT.arret
 function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base={plaies:[],la:[0,0,0,0,0],us:0};F.opt=resteD(F.base);F.Q=F.P;F.P=C7D.pantin(F.Q);
   F.vue=(T,Z)=>{const k=S.p.contre;return k&&k.CT.cam&&T>k.tc?k.CT.cam(T-k.tc,Z):Z}}
 const resteD=B=>{const{plaies,la,us}=B;return{plaies,la:()=>la,usure:()=>us}};
 function choisitD(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,six=LB.choixVharos()==='sacrifier',tous=six?[...D3S.tous,D3S.dragon]:D3S.tous;if(!p.tas||!p.tas.length)p.tas=tous.slice();
-  const suites=S.dk==='easy'?[]:D3S.suites.filter(L=>L.every(n=>tous.includes(n))&&L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
-  const L=vus.length&&suites.length&&Math.random()<D3S.deux?au(suites):[au(seuls.length?seuls:tous.filter(n=>!vus.includes(n)))];
-  p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
+  const suites=S.dk==='easy'?[]:D3S.suites.filter(L=>(six||!L.includes(D3S.dragon))&&L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),dur=(p.dur||[]).find(L=>!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
+  const L=dur||(vus.length&&suites.length&&Math.random()<D3S.deux?au(suites):[au(seuls.length?seuls:tous.filter(n=>!vus.includes(n)))]);
+  if(dur)p.dur=p.dur.filter(x=>x!==dur);p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
 function bondD(F,T){const [dx,dy]=C7D.px2(F,T),loin=Math.abs(dx)>D3T.bond[2];F.dou=t=>{const u=borne((t-T)/D3T.bond[0]),k=1-doux(u);return[dx*k,dy*k-(loin?D3T.bond[1]*Math.sin(Math.PI*u):0)]}}
 function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();bondD(F,T);B.la=F.opt.la(T,F);B.us=F.opt.usure(T,F);
   if(!F.m.rate)for(const [n] of F.ct.plaie||[])if(!B.plaies.includes(n))B.plaies.push(n);
   p.vieux={L:F.suite.map(q=>({q,x:q.vu})),t:heureP()};F.suite=p.L;F.beats=[];F.ct=G?G.contre:C7D.SORTS[L[L.length-1]].contre;F.m.rate=1;F.opt=Object.assign(resteD(B),G&&G.o({la:B.la,us:B.us}),{repris:p.repris});for(const k in F)if(/^_/.test(k)||['co','gu','fiG'].includes(k))F[k]=null}
 function rageD(k){const p=S.p,L=C7D.RAGES[k].L;p.repris=p.der===k;p.rg=p.der=k;enchaine(p.repris?L.slice(1):L)}
-function calmeD(){const p=S.p;p.rg=p.der=null;p.repris=false}
+function calmeD(){const p=S.p;if(p.rg==='r1'&&S.dk==='hard')p.dur=D3S.dur;p.rg=p.der=null;p.repris=false}
 function koD(T){const p=S.p,k=p.contre;if(p.rideau)return;const t=p.rg==='ult'&&k?k.tc+C7D.UF.plein:T;if(p.rg==='ult'&&!p.pleine&&T>=t){p.pleine=true;S.bossHp=S.bossMax;vies()}if(p.rg!=='ult'||T>=t+D3T.jauge){p.rideau=true;sceneKo()}}
 function gesteD(q,g,b){const o=S.p.o+q.t0;
   if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+D3T.ouvre;g.cap=b.t-D3T.tient[0];g.tp=b.t}

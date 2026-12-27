@@ -12,7 +12,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Phase III, partie 1, lot 3 : possession, Facile, Difficile (`docs/decisions/2026-12-27-c7-umbryn-p1-difficultes.md`)
 - [x] Phase III, partie 2, lot 1 : le Premier à nos côtés, sept sorts (`docs/decisions/2026-12-27-c7-umbryn-p2-code.md`)
 - [x] Phase III, partie 2, lot 2 : rages, ultime, voûte qui s'ouvre (`docs/decisions/2026-12-27-c7-umbryn-p2-rages.md`)
-- [ ] Phase III : suites du Difficile en partie 2 ; partie 3
+- [x] Phase III, partie 2, lot 3 : Facile et Difficile (`docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md`)
+- [ ] Phase III : partie 3
 - [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
 
 ## Où est quoi (`src/js/`)
