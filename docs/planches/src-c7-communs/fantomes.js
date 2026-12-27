@@ -7,9 +7,9 @@
    Rend {lan : sa lanterne à l'écran, main : sa main libre}. */
 const FA=(()=>{const {cl,sm,lp,w,calque,pose,plein,garde,fin,lisere,vrai,fond,brume,meche,piste,TAU}=OM,{bz,etoffe,coude,lg,piece}=K6,S=Math.sin,C=Math.cos;
 const N=['I','II','III','IV','V','VI'],K=.74,SOL=150,B=[-265,-255,330,170];
-/* leur corps (Kevin, 27 déc. 2026 : « Pourquoi on dirait des gnomes ? », « Le colosse il fait nain de fantasy ça va ») : le buste du portrait sur des jambes d'adulte, environ sept têtes de haut. Le Colosse garde sa carrure de nain.
-   SB : où est le sol dans le repère du buste. TB : le corps entier est ramené à la taille d'avant. Dehors rien ne change : le sol est à SOL, et le bassin, les pas, la main (P.dx, dy, fx, fy, gx, gy, o.vL) se donnent dans ce repère-là. HA_ : le talon de l'arme, au sol quand elle est droite */
-const SB=[150,312,308,308,316,312],TB=i=>i?.65:1,HA_=[0,256,252,0,256,0],LJ=[1.2,1.14,.98,.95,1.46,1.08],dehors=(i,x,y)=>[x*TB(i),SOL+(y-SB[i])*TB(i)];
+/* leur corps (Kevin, 27 déc. 2026 : « Pourquoi on dirait des gnomes ? », « Le colosse il fait nain de fantasy ça va ») : le buste du portrait sur des jambes d'adulte, environ six têtes de haut. Le Colosse garde sa carrure de nain.
+   SB : où est le sol dans le repère du buste. TB : le corps entier est réduit, un peu plus grand à l'écran que l'ancien. Dehors rien ne change : le sol est à SOL, et le bassin, les pas, la main (P.dx, dy, fx, fy, gx, gy, o.vL) se donnent dans ce repère-là. HA_ : le talon de l'arme, au sol quand elle est droite */
+const SB=[150,274,270,270,278,274],TB=i=>i?.78:1,HA_=[0,218,214,0,218,0],LJ=[1.2,1.14,.98,.95,1.46,1.08],dehors=(i,x,y)=>[x*TB(i),SOL+(y-SB[i])*TB(i)];
 /* l'arme : [x, y, angle, lean] main et arme dans le repère du portrait. Le geste est celui du géant, à sa taille */
 /* l'arme et son bras : [x, y] la main, a l'arme, l le buste, [ex, ey] le coude, n la tête qui s'incline. Le coude est donné, jamais calculé : il ne se retourne pas en route.
    r au repos ; arm levée, dehors et haut ; mi elle passe devant ; fr le coup ; ok le signe qu'il nous fait une fois libre */
@@ -63,7 +63,7 @@ function corps(c,i,t,P,o,n){const SOL=SB[i],AD=i>0,DX=P.dx||0,DY=P.dy||0,SK=P.sk
   const tomb=(x0,y0,x1,k,bas=SOL-7)=>{const a=M(x0,y0);if(AD)x1*=1.28;const q=x1+(Q_.dx||0)*.8;return[a,[lp(a[0],q,.35),lp(a[1],bas,.33)],[lp(a[0],q,.72)+pl(.7,k)+V*10,lp(a[1],bas,.68)-V*8],[q+pl(1,k)+V*26+((Q_.dx||0)-DX)*1.1,bas-V*20-Math.abs((Q_.dx||0)-DX)*.35]]};
   /* la cape, de l'épaule au sol, derrière lui */etoffe(c,[tomb(-40*L,-6,-52*L,0),tomb(-10*L,-14,-14*L,.6),tomb(18*L,-14,24*L,1.1),tomb(44*L,-6,64*L+10,1.7)],8,{r,seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});
   /* jambes et bottes : chaque botte a sa place au sol, le genou plie quand le bassin descend */const jambe=f=>{const h=M((f?-13:15)*L,82),X=(f?-22:22)*L+(f?P.fx:P.gx),Y=SOL+(f?P.fy:P.gy)-(f?0:5);if(AD)return jambeA(c,h,X,Y,L>1.3?1.2:L,f,f?P.fy:P.gy);const /* la cuisse va de la hanche au genou de la botte, entière : jamais une botte posée seule */kn=[X+(f?-2:3),Y-50];PR.os(c,h,kn,17*L*.85,15*L*.85,12,'acier7',f?.6:.56,0);c.save();c.translate(X,Y);c.rotate((f?P.fy:P.gy)*.012);c.scale(1.12*L*.9,1.05);pose_(c,f?PR.Q.bl:PR.Q.bp);c.restore()};jambe(0);jambe(1);
-  /* le pan du tabard, long, ouvert sur les jambes */etoffe(c,[tomb(-29*L,60,-31*L,.2,SOL-(AD?108:34)),tomb(-3,64,-8,.7,SOL-(AD?98:28)),tomb(26*L,60,27*L,1.2,SOL-(AD?110:35))],6,{r:['ivoire','rouille','brun','page','nuit','obs'][i],seed:41+i,v:u=>.6-.2*u,pt:0,f:.7});
+  /* le pan du tabard, long, ouvert sur les jambes */etoffe(c,[tomb(-29*L,60,-31*L,.2,SOL-(AD?90:34)),tomb(-3,64,-8,.7,SOL-(AD?80:28)),tomb(26*L,60,27*L,1.2,SOL-(AD?92:35))],6,{r:['ivoire','rouille','brun','page','nuit','obs'][i],seed:41+i,v:u=>.6-.2*u,pt:0,f:.7});
   rep(()=>{if(i===3){/* le col de feuillets */for(let j=0;j<8;j++){const u=j/7,a=lp(-2.75,-.35,u)+.02*S(t*1.2+j)+(u-.5)*.3*(P.ar||0),z=52+15*S(u*3.1);PO.plume(c,4,-12,a,z,8,.5+.3*(1-u)+(j%2)*.08)}}
     if(p.dosT){c.save();PO.tete_(c,p,t,0);p.dosT(c,t,.3);c.restore()}});
   const libre=o.tend!=null,bA=brasArme(i,P);let bL,pend,mainL=null,lan=null;const eq=[-56,EL[i][1]+22+g*.8];
