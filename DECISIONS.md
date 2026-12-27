@@ -345,3 +345,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · Textes accordés entre chapitres (fin du C6, tutoriel, Épreuve, boutons du C1, mots anglais) : docs/decisions/2026-12-27-textes-incoherences.md
 - 2026-12-27 · C1, l'anneau au nom effacé dans la main du Colosse redessiné en volume, une seule pièce commune (`LB.anneauNom`) aux trois endroits où il se voit (« anneau oui », Kevin) · docs/decisions/2026-12-27-anneau-colosse.md
 - 2026-12-27 · C6, l'écusson de la porte devient une plaque de fer forgé rivetée et ciselée (« Symbole mal intégré », Kevin) · docs/decisions/2026-12-27-c6-ecusson-porte.md
+- 2026-12-27 : [symboles gravés et roues](docs/decisions/2026-12-27-symboles-graves.md), « Symbole trop beaux ».
