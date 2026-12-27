@@ -239,6 +239,11 @@
   }
  },
  "neuves": {
+  "chapters/ch4-frostbound/src/js/34-p2-boss.js#poing": {
+   "date": "2026-12-27",
+   "mots": "le reste oui",
+   "decision": "docs/decisions/2026-12-27-mains-personnages.md"
+  },
   "chapters/ch6-the-breach/src/js/18-elements.js#foyer6": {
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
@@ -444,7 +449,7 @@
   "loop": "",
   "lowMem": "ch6",
   "manette": "interne",
-  "mains": "ch1 ch2 ch3 ch4 ch5 ch6 ch7",
+  "mains": "ch1 ch2 ch4 ch6 ch7",
   "marteler": "ch1 ch2 ch3 ch4 ch5",
   "matiere": "",
   "mem": "",
