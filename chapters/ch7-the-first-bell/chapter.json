@@ -9,7 +9,7 @@
     "allumage": "phase1",
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
-    "ambiance-p3": "phase3",
+    "ambiance-p3": "sommet",
     "ancre-c2": "phase1",
     "baton-plante": "sommet",
     "bloquer": {
@@ -116,6 +116,18 @@
     "musique-p3-1": {
       "fichier": "musique-c7-p3-1",
       "groupe": "phase3"
+    },
+    "musique-p3-1-rage": {
+      "fichier": "musique-c7-p3-1-rage",
+      "groupe": "p3ar"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c7-p3-2",
+      "groupe": "p3b"
+    },
+    "musique-p3-2-rage": {
+      "fichier": "musique-c7-p3-2-rage",
+      "groupe": "p3br"
     },
     "musique-p3-3": {
       "fichier": "musique-c7-p3-3",
