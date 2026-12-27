@@ -231,3 +231,4 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - Même lot : terrassé pendant un ultime, `ultPerdu` ramène le corps au repos avant le fondu, sinon on voit deux Colosses. Test : `tests/ch1-ultimes.js`.
 - 27 déc. 2026, pont, menu et intro taillés pierre par pierre (`docs/decisions/2026-12-27-c1-pont-menu-intro.md`). Pièces : `BRP` (`22-p1-pierres.js` : murs, arches, piles, tour, gravats, monts, fumée), sur `LB.pierre` (`shared/js/33-pierre.js`). Pour une petite pièce ou un zoom de caméra, dessiner trois fois plus grand puis réduire, sinon les joints bavent.
 - Même lot, village de l'intro : table `VILLAGE` (`80-cine-intro.js`), un terrain par maison, jamais deux qui se touchent. La fin (`88-cine-outro.js`) garde les anciennes maisons de `CK.maison`.
+- 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : beffroi de la phase III en chêne commun (`LB.bois`), dessous du toit, corde vivante dans `vieBeff`.
