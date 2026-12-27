@@ -53,11 +53,11 @@ const VALLEE=(()=>{
     rect(c,-1.4,-486,2.8,26,'#2a1a38');rect(c,-1.4,-486,1,26,'#c9a6b8');c.fillStyle='#4a3458';c.beginPath();c.arc(0,-466,4,0,TAU);c.fill();c.fillStyle='#e6c0c0';c.beginPath();c.arc(-1.4,-467.4,1.4,0,TAU);c.fill()}
   /* la neige accrochée au pied du Clocher : une congère à facettes, creusée contre le mur, qui coule entre les colonnes de la falaise ; (0, 0) pied du mur */
   function congere(c,C){C=C||SOIR;const r=rnd(417),O=BRP.O(...C.cong),T=k=>BRP.ton(O.pal,cl(k)),H=[[-44,3],[-37,-.5],[-29,-3.6],[-20,-5.6],[-11,-4.4],[-3,-2.6],[6,-3.4],[15,-5.8],[24,-4.2],[33,-2.4],[42,1],[50,5]],B=H.map(([x,y],i)=>[x*1.04,6.5+2.6*Math.sin(i*1.9)+(i%3===1?4+3*r():0)]);
-    c.fillStyle='rgba(30,14,46,.4)';poly(c,[...H.map(([x,y])=>[x,y+2]),...B.map(([x,y])=>[x+1,y+2.6]).reverse()],'rgba(30,14,46,.4)');
+    c.fillStyle='rgba(30,14,46,.4)';poly(c,[...H.map(([x,y])=>[x,y+2]),...B.map(([x,y])=>[x+1,y+2.6]).reverse()],C.caillou?'rgba(10,14,48,.4)':'rgba(30,14,46,.4)');
     for(let i=0;i<H.length-1;i++){const a=H[i],b=H[i+1],d=B[i+1],e=B[i],u=.3+.2*r(),g=[lp(a[0],e[0],u)+1,lp(a[1],e[1],u)],h=[lp(b[0],d[0],u)+1,lp(b[1],d[1],u)],j=.98-.032*i,F=(L,k)=>{poly(c,L,T(k));c.strokeStyle=T(k);c.lineWidth=.35;c.stroke()};F([a,b,h,g],j+(r()-.5)*.1);const M=[lp(g[0],d[0],.5),lp(g[1],d[1],.55)];F([g,h,M],j-.2);F([h,d,M],j-.42);F([d,e,M],j-.52);F([e,g,M],j-.3)}
     ligne(c,H.slice(0,8),'rgba(255,248,240,.9)',.6);
-    /* des pierres qui percent, des grains */for(const [x,y,l] of [[-33,3,2.6],[27,2.4,3],[9,4,2]]){poly(c,[[x-l,y+l*.4],[x-l*.6,y-l*.6],[x+l*.3,y-l*.8],[x+l,y+l*.3]],'#3a2850');poly(c,[[x-l*.6,y-l*.6],[x+l*.3,y-l*.8],[x+l*.4,y-l*.3],[x-l*.4,y-l*.1]],'#a98aa4')}
-    /* l'ombre du fût, serrée au contact */for(let i=0;i<4;i++){c.fillStyle='rgba(52,30,74,.14)';c.beginPath();c.ellipse(3+i*1.6,0,19+i*2,2+i*.7,0,0,TAU);c.fill()}}
+    /* des pierres qui percent, des grains */for(const [x,y,l] of [[-33,3,2.6],[27,2.4,3],[9,4,2]]){poly(c,[[x-l,y+l*.4],[x-l*.6,y-l*.6],[x+l*.3,y-l*.8],[x+l,y+l*.3]],C.caillou?C.caillou[0]:'#3a2850');poly(c,[[x-l*.6,y-l*.6],[x+l*.3,y-l*.8],[x+l*.4,y-l*.3],[x-l*.4,y-l*.1]],C.caillou?C.caillou[1]:'#a98aa4')}
+    /* l'ombre du fût, serrée au contact */for(let i=0;i<4;i++){c.fillStyle=C.caillou?'rgba(36,48,98,.14)':'rgba(52,30,74,.14)';c.beginPath();c.ellipse(3+i*1.6,0,19+i*2,2+i*.7,0,0,TAU);c.fill()}}
   /* un piton isolé de la même falaise : ses colonnes montent en gradins jusqu'au replat, la neige tient sur chaque marche. (x, y) milieu du replat, k sa taille, d côté du jour ; C : {roc, neige} trois tons chacun, brume (rvb) l'air où son pied se perd */
   function piton(c,x,y,k,sd,d,C){const r=rnd(sd*13+5),M=[],T=u=>BRP.ton(C.neige,cl(u));
     for(const s of [-1,1]){let X=36,Y=0;const N=[];while(Y<230){const dy=(9+24*r())*(1+Y/170),l=(7+9*r())*(1+Y/260);N.push([s*X,Y,s*(X+l),Y+dy]);X+=l;Y+=dy}M.push(N)}

@@ -10,13 +10,14 @@ const DY3=DECK-452;                 /* maquette du final (49-p3-end.js) -> jeu (
 const BELL=[398+DK.T.p3.recul.dx,DK.T.p3.recul.o[1]+(108-DK.T.p3.recul.o[1])*DK.T.p3.recul.s+18];
 const FANAL3=[68,470+DY3];          /* fanal : socle posé au premier plan, à gauche */
 const BEL3=(()=>{
-  const {TAU,rnd,P,B,lg,rect,poly,puff,fanion,oiseaux}=DK,{nappe,fleche}=LB.da,{tr,ligne,bande,pose,mur,coussin,plaque}=KT,{nue,mont}=BRP,K=DK.T.p3;
+  const {TAU,rnd,P,B,lg,rect,poly,puff,fanion,oiseaux}=DK,{nappe}=LB.da,{tr,ligne,bande,pose,mur,coussin,plaque}=KT,{nue,mont}=BRP,K=DK.T.p3;
   const X=LB.ailes.X+(LB.ailes.X%2),XL=-X,LU=[700,158,150],FY=362,NY=454,VP=[480,236],DY=DECK;let XR=W+X,XW=XR-XL,PLUS=0;   /* PLUS : terrasse prolongée à droite (terrasseLarge) */
   let L=null;
   LB.mem.set('c1-belfry',{uses:['p3','menu'],free:()=>{if(!L)return;for(const k in L){const v=L[k];(Array.isArray(v)?v:[v]).forEach(q=>{if(q&&q.e)LB.mem.zero(q.e);else if(q&&q.getContext)LB.mem.zero(q)})}L=IT=null}});
   const NUIT={ciel:[[0,'#080d29'],[.3,'#182050'],[.56,'#3d3870'],[.78,'#7d5887'],[.93,'#c1839a'],[1,'#dba0a0']],lune:['#f4e6ea','#d2b4ce','#9f80aa','#6c5688'],
     p1:{sh:'#5c4a7c',mo:'#7a6494',lit:'#a785ac',ns:'#7c74aa',nm6:'#b09cc6',nl:'#dcc6e0',rim:'rgba(255,236,246,.75)'},p2:{sh:'#342c5a',mo:'#4e4276',lit:'#75609a',ns:'#56528e',nm6:'#8c80b8',nl:'#cbbfe4',rim:'rgba(246,230,250,.7)'},
-    mer:[['232,198,212','146,114,160'],['206,174,204','108,88,140'],['170,146,190','72,62,108']],brume:'226,170,180'};
+    mer:[['232,198,212','146,114,160'],['206,174,204','108,88,140'],['170,146,190','72,62,108']],brume:'226,170,180',
+    tour:{mur:['#141030','#2c2550','#6f659a'],toit:['#120e2a','#29234a','#655a90'],neige:['#3f3a70','#7d76ac','#d4c8ea'],lis:'236,222,250',fond:'#0b0820'}};
   /* ciel et lune */
   function ciel(c,C=NUIT,l=LU){c.fillStyle=lg(c,0,0,0,345,C.ciel);c.fillRect(XL,0,XW,540);
     B(c,null,[XL-60,10,XW+60,110],30,'rgba(104,120,214,.03)',41,-.06,260,16);B(c,null,[XL-60,110,XW+60,120],34,'rgba(196,130,176,.03)',43,-.05,240,13);B(c,null,[XL-60,215,XW+60,110],30,'rgba(255,206,196,.035)',47,-.03,220,9);
@@ -30,7 +31,7 @@ const BEL3=(()=>{
     const mer=(y,h,sd,q,pas)=>BRP.mer(c,XL,XR,[[y,h,pas,...q]],372,sd);
     mer(286,28,5,C.mer[0],190);
     [[-120,262,130,43],[118,236,240,47],[430,276,150,53],[905,250,220,59],[1090,262,150,61]].forEach(([x,y,w,s])=>mont(c,x,y,w*1.12,360-y,s,LU,C.p2,.4));
-    K.tours.forEach(([x,k])=>{const h=176*k;fleche(c,x,K.toursY+6,K.toursY+6-h,'#1e1638','#77738a');c.fillStyle='rgba(244,226,248,.55)';const s=(x<LU[0]?1:-1),q=h/186;poly(c,[[x+s*1*q,K.toursY-h+8],[x+s*20*q,K.toursY-h*.72+2],[x+s*17.4*q,K.toursY-h*.72+2]],'rgba(244,226,248,.6)');rect(c,x+s*13.4*q-.6,K.toursY-h*.69,1.3,h*.6,'rgba(244,226,248,.5)')});
+    K.tours.forEach(([x,k],i)=>BRP.spire(c,x,K.toursY+6,K.toursY+6-176*k,C.tour,x<LU[0]?1:-1,i+2));
     c.fillStyle=lg(c,0,262,0,330,[[0,'rgba('+C.brume+',0)'],[1,'rgba('+C.brume+',.34)']]);c.fillRect(XL,262,XW,90);
     mer(306,28,17,C.mer[1],200);mer(328,26,29,C.mer[2],210)}
   /* ---- beffroi, grandeur maquette : quatre piliers sur base, arc à claveaux, toit de lauzes sous la neige. La lune vient de la droite ---- */

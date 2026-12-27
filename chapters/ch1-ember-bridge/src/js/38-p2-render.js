@@ -7,10 +7,12 @@ function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lin
 function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function fdRiv(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
 /* chaîne simple : maillons alternés de face et de profil, le long d'une courbe de Bézier */
-function fdChaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);
-  for(let i=1;i<=n;i++){const r=f(i/n),plat=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));
-    c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,plat?s*.66:s*.15,0,0,6.283);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();
-    c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,3.3,5.5);c.stroke();c.restore();q=r}}
+/* un maillon, cuit une fois par taille et par couleur (un peu plus fin que l'écran, pour tourner sans s'user) */
+const FD_ML=new Map();
+function fdMaille(s,col,hi,plat){const id=[LB.dpr,s,col,hi,plat].join();let m=FD_ML.get(id);if(!m){const w=s*1.4+1,h=s*1.05+1.6,b=plat?s*.66:s*.15;
+    m={w,h,e:LB.cacheLayer(w*2,h*2,c=>{c.translate(w,h);c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,b,0,0,6.283);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,b,0,3.3,5.5);c.stroke()},{k:LB.dpr*1.2})};FD_ML.set(id,m)}return m}
+function fdChaine(c,p,n,s,col,hi){const M=[0,1].map(k=>fdMaille(s,col,hi,k)),f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);
+  for(let i=1;i<=n;i++){const r=f(i/n),m=M[i%2];c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));c.drawImage(m.e,-m.w,-m.h,m.w*2,m.h*2);c.restore();q=r}}
 /* une chaîne qui pend : platine en haut, croc forgé en bas, jamais un bout dans le vide */
 function fdPend(c,p,s,col,hi){const K=LB.chaine.de(col,hi),a=K.bz(c,p,s*1.45,{v:.44,ep:.45}),z=a[a.length-1];K.attache(c,p[0][0],p[0][1],s*1.45,.5);K.crochet(c,z[0],z[1],s*1.4,.5)}
 /* chaîne rompue, anneau cédé, carcan ouvert, petite lanterne orange qui pulse : visibles tout le combat (repère monde) */
