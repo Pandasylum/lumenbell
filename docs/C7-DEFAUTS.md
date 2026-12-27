@@ -20,10 +20,11 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Contres de l'esprit (27 déc. 2026) : essayés par robots et en images, jamais sur le Redmi ; l'esprit est maintenant à l'écran après chaque sort et pendant le marteler, poids non mesuré.
 - Contre parfait (critique) : la seconde explosion, commune à tout le jeu, reste là où était sa tête (éclats, cloche, chaîne) ; corrigé pour le rayon (`crit`).
 - Parade manquée : l'esprit finit d'avancer pendant qu'il se défait.
+- Esprits du final (planche) : quand la Désenchaînée lève sa barre, son bras cache un instant son visage.
 
 ## Phase III, l'Umbryn, première partie
 - Poids : 14 Mpx, 113 Mo et 7 764 tracés par image, le double du Premier ; le plus lourd est l'Umbryn (7) et le décor (8). L'esprit blanc du sort « pantin » ajoute 14 Mpx pendant son passage. À essayer sur le Redmi avant tout.
-- `13-umbryn.js` recopie le kit de dessin que `11-premier.js` contient déjà : la page a pris 0,6 Mo. À réunir quand la phase III sera entière.
+- `13-umbryn.js` recopie le kit de dessin que `11-premier.js` contient déjà : la page a pris 0,5 Mo. À réunir quand la phase III sera entière.
 - Un fil tranché perd les tours restés sur la hampe en une seule image.
 - Facile et Difficile : mêmes sorts qu'en Normal, provisoire.
 - Combat essayé par robots et en images seulement, jamais sur le Redmi ni à vitesse réelle avec le son.

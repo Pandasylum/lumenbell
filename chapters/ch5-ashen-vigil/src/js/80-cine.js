@@ -13,7 +13,7 @@ const FILM=(()=>{
       {d:6.6,en:"A silver-gray light still flickers at the top. The Watcher takes the path to the tower.",fr:"Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour."},
       {d:7.2,en:"",fr:""}]),
     outro:film({tale:'outro'},()=>FO5,[
-      {d:6.6,en:"The old man's lantern was the first to go out. Now the Unchained's lantern is fading too, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle du Désenchaîné faiblit à son tour, et la tour s'éteint avec elle."},
+      {d:6.6,en:"The old man's lantern was the first to go out. Now the Unchained's lantern is fading too, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle."},
       {d:9.2,en:"For years, they watched over each other.",fr:"Pendant des années, ils ont veillé l'un sur l'autre."},
       {d:12.6,en:"The Watcher leaves the two lanterns side by side. No one else will ever know what happened here.",fr:"Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici."},
       {d:7.6,en:"The ash has stopped falling. Beneath the tower, the chain lies open on the ground.",fr:"La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte."},
