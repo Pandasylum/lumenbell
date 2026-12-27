@@ -346,3 +346,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C1, l'anneau au nom effacé dans la main du Colosse redessiné en volume, une seule pièce commune (`LB.anneauNom`) aux trois endroits où il se voit (« anneau oui », Kevin) · docs/decisions/2026-12-27-anneau-colosse.md
 - 2026-12-27 · C6, l'écusson de la porte devient une plaque de fer forgé rivetée et ciselée (« Symbole mal intégré », Kevin) · docs/decisions/2026-12-27-c6-ecusson-porte.md
 - 2026-12-27 : [symboles gravés et roues](docs/decisions/2026-12-27-symboles-graves.md), « Symbole trop beaux ».
+- 2026-12-27 · Bruitages, contrôle lot 1 : la musique baisse sous les voix partout, C6 et C7 au volume du C5, cloche claire au critique du C6, deux fins de son adoucies, élan aux poings du C7 II · docs/decisions/2026-12-27-sons-controle-lot1.md

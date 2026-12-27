@@ -325,7 +325,7 @@ LB.audio=(()=>{
   }
   const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
-    const m=A.music?lv.mus*A.musV/100:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
+    const m=A.music?lv.mus*A.musV/100:0;mus.gain.cancelScheduledValues(0);if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
       if(bg&&!document.hidden&&document.hasFocus())bg=false; 
@@ -365,6 +365,8 @@ LB.audio=(()=>{
     for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
     decodeAll();
   }
+  const VOIX={nom:/^voix-c\d/,k:.5,in:.12,out:.25};
+  function sourdine(t,d){const g=mus.gain,v=A.music?lv.mus*A.musV/100:0;g.cancelScheduledValues(t);g.setTargetAtTime(v*VOIX.k,t,VOIX.in);g.setTargetAtTime(v,t+d,VOIX.out)}
   function play(n,o){
     o=o||{};
     if(!ctx||bg)return null;
@@ -377,6 +379,7 @@ LB.audio=(()=>{
       s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t,Math.max(0,o.from||0));A.stat.file++;
+      if(VOIX.nom.test(n))try{sourdine(t,b.duration/(o.rate||1))}catch(e){}
       let end=false;s.onended=()=>{end=true};
       return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
@@ -4826,7 +4829,7 @@ LB.apercu=(()=>{
   return{lie(row,s){if(!SC[s.id])return;prepare();lignes.set(row,s);guet.observe(row);row.addEventListener('click',()=>montre(row,s));
     row.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))montre(row,s)})}}})();
 const $=LB.$;
-LB.setup({id:'ch6',audio:{master:1,sfx:.8,mus:1}});
+LB.setup({id:'ch6',audio:{master:1,sfx:1.2,mus:1}});
 const _=LB._;
 const W=960,H=540;
 const TRIAL_OPEN=true;   
@@ -4860,7 +4863,7 @@ const SFX={
   cle:['porte-pierre-c4',.6,1.1],dalles:['roche-arrache',.6,1],fracas:['fracas-c1',.7,1],etoffe:['liane-fouet-c3',.55,1],claque:['liane-claque-c3',.6,1],murmure:['murmure',.6,1],yeux:['yeux',.55,1],
   porte:['coup-sourd',.95,1],lourd:['impact-lourd-c1',.85,1],explose:['explosion',.6,1],surcharge:['surcharge',.45,1],verre:['verre-brise-c23',.6,1],pluie:['pluie-verre',.5,1],montee:['montee',.5,1],decharge:['decharge',.6,1],elanG:['grand-elan',.7,1],
   bois:['bois-craque-c3',.6,1],planches:['planches',.8,1],braises:['braises',.45,1],boit:['ronde-tourne',.6,.9],tinte:['tintement-c1',.6,1],bloc:['chute-bloc',.7,1],
-  grondement:['grondement-c1',.6,1],siffle:['chute-siffle',.5,1],tonnerre:['tonnerre',.5,1],froid:['vent-froid',.6,1],foudreC:['foudre-c1',.8,1],arme:['chaine-arme',.65,1],garde:['garde-claque',.6,1],cloche:['cloche-felee',.6,1],rayon:['rayon',.6,1],racines:['racines',.6,1],gronde:['grondement-c1',.7,1],ailes:['ailes',.65,1],vent:['vent-froid',.55,1],obsi:['verre-brise-c23',.45,.8],lampe:['lampe-eteinte',.6,1],tour:['tour-lumiere',.65,1],porte2:['porte-pierre-c4',.65,1],onde6:['contre-onde',.75,1],roche:['roche-arrache',.65,.85],mue:['transformation',.6,1],
+  grondement:['grondement-c1',.6,1],siffle:['chute-siffle',.5,1],tonnerre:['tonnerre',.5,1],froid:['vent-froid',.6,1],foudreC:['foudre-c1',.8,1],arme:['chaine-arme',.65,1],garde:['garde-claque',.6,1],cloche:['cloche-felee',.6,1],claire:['cloche',1,1],rayon:['rayon',.6,1],racines:['racines',.6,1],gronde:['grondement-c1',.7,1],ailes:['ailes',.65,1],vent:['vent-froid',.55,1],obsi:['verre-brise-c23',.45,.8],lampe:['lampe-eteinte',.6,1],tour:['tour-lumiere',.65,1],porte2:['porte-pierre-c4',.65,1],onde6:['contre-onde',.75,1],roche:['roche-arrache',.65,.85],mue:['transformation',.6,1],
   tremble:['flamme-baisse',.6,1],grondeI:['grondement',.6,1],poing:['poing-sol',.8,1],oeil:['yeux',.5,1],tourL:['tour-lumiere',.6,1],vibre:['lanterne-vibre',.4,1],eteint:['lampe-eteinte',.7,1],
   doyen1:['voix-c6-porte',1,1],doyen2:['voix-c6-petit',1,1],doyen3:['voix-c6-entends',1,1],doyen4:['voix-c6-pousse',1,1],
   doyen5:['voix-c6-lanterne',1,1],
@@ -8975,7 +8978,7 @@ return{D6,touche,DOM,oublie(){for(const k in PART6)delete PART6[k]},scene:SCENES
 })();
 const TF=LB.fx.temps([[128,78],[180,140],255]);
 const MAT6=[null,['#7d6f8e','#2e2440','#ffc98a'],['#7a7590','#262038','#ffc98a'],['#6a5c94','#1d1636','#e8c8ff']];LB.impact.T.mat=()=>MAT6[S.ph]||MAT6[1];
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
+LB.parfait.init({son:(k,v,r)=>son(k==='cloche'?'claire':k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const partieT=(T,i)=>T.parties?Object.assign({},T,T.parties[i]):T,bdDe=(dk,ph,i)=>{const P=TABLES[ph]&&TABLES[ph].parties;return LB.bossDiff(dk,'ch6',P?P[i].id:undefined)};
@@ -9269,8 +9272,7 @@ const MUSIQUE=(()=>{
     const a=AMB[s]||null;if(amb&&amb.a!==a){try{amb.h.stop()}catch(e){}amb=null}
     if(a&&!amb){const h=LB.audio.play(a,{loop:true,vol:VOL.amb});if(h)amb={a,h}}}
   setInterval(pas,100);
-  return{ sourdine(d){if(!piste)return;const c=LB.audio.ctx,g=piste.g.gain,v=g.value;g.setTargetAtTime(v/2,c.currentTime,.12);g.setTargetAtTime(v,c.currentTime+d,.25)},
-    get cur(){return piste?piste.f.n:null}}})();
+  return{get cur(){return piste?piste.f.n:null}}})();
 const RIEN=()=>'';
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Prior','Le Doyen'),
@@ -9336,7 +9338,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};
   const frappe=st=>{if(st.choix&&st.lt>=CHOIX_T.dit&&!st.pris){st.pris=1;st.suite(sacrifier())}};
   const choix=()=>plan(15,8,[[1,5.6]],_('“Take the lantern, if you can bear what comes with it.”',"« Prends la lanterne, si tu en supportes les conséquences. »"),{voix:1,suite:18,
     enter(st){fin='choix';st.choix=0},appui(st){if(!st.choix&&st.lt>=CHOIX_T.sourd)st.choix=st.lt;frappe(st)},
-    cue:[[1/8,()=>{son('doyen5');MUSIQUE.sourdine(3.7)}]],
+    cue:[[1/8,()=>son('doyen5')]],
     dessus(c,lt,st){if(st.choix)LB.da.glow(c,366,202,80,'255,214,130',CHOIX_T.lueur*Math.min(1,(lt-st.choix)/.25));frappe(st)}});
   const outro=LB.cine.create({tale:'outro',onStart(){fin='choix'},scenes:()=>[choix(),...sceller()]});
   return{fin:()=>fin,
