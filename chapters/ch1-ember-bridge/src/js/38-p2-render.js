@@ -100,14 +100,19 @@ function fdCr1(u,sw){
   return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:w>=0&&u<3.95,filet:0,bec:rot(X-66*S-12,Y-40,tour),cut:[X-50,Y-68]};
 }
 const fdCrGeo=tt=>QR.rg&&Q.cn?FONTE.cr(Q.cn.t):FONTE.repos(QR.cr,tt);
+/* l'axe qui retient un maillon : une barre et ses deux écrous */
+function fdAxe(c,K,x,y,a,l){const p=new Path2D();p.moveTo(-l,0);p.lineTo(l,0);c.save();c.translate(x,y);c.rotate(a);K.ferP(c,p,4.4,.55,0,1);[-l,l].forEach(d=>{fdRiv(c,d,0,4.6,'#2a1230');fdRiv(c,d-.6,-1,3,'#c8786a')});c.restore()}
 function fdCrDraw(c,g){
   const X=g.X;
   /* chariot : à cheval sur le rail (galets sur la semelle haute, deux flasques devant la poutre), caisson sous la poutre où les câbles s'attachent */
   [-40,40].forEach(d=>{fdRiv(c,X+d,92,9,'#2a1230');fdRiv(c,X+d,92,3,'#c8786a')});
   fdR(c,X-56,98,112,6,'#4a2448');[-56,48].forEach(d=>{fdR(c,X+d,98,8,66,'#4a2448');fdR(c,X+d,98,3,66,FD_BORD)});
   fdR(c,X-70,153,140,24,'#4a2448');fdR(c,X-70,153,140,5,FD_BORD);[-48,48].forEach(d=>{fdRiv(c,X+d,172,11,'#2a1230');fdRiv(c,X+d,172,4,'#c8786a')});
-  g.cab.forEach(([a,b,riv])=>{fdLien(c,a,b);if(riv)fdRiv(c,b[0],b[1],8,'#1c0a22')});
+  const K=LB.chaine.de('#5a3250','rgba(255,170,120,.85)'),bout=(a,b)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[(a[0]-b[0])/d,(a[1]-b[1])/d]};
+  g.cab.forEach(([a,b,riv])=>{const n=bout(a,b);fdLien(c,a,riv?[b[0]+n[0]*15,b[1]+n[1]*15]:b);fdAxe(c,K,a[0],a[1]-2,0,9)});
   if(g.cuve){const q=g.cuve;c.save();c.translate(q.C[0],q.C[1]);c.rotate(q.ang);c.scale(q.S,q.S);FDN.cuve(c,q.plein);c.restore()}
+  /* la manille : passée dans l'oreille de la cuve, elle prend le dernier maillon et suit la chaîne */
+  g.cab.forEach(([a,b,riv])=>{if(!riv)return;const n=bout(a,b),p=new Path2D();p.ellipse(9,0,11.5,7.5,0,0,6.283);c.save();c.translate(b[0],b[1]);c.rotate(Math.atan2(n[1],n[0]));K.ferP(c,p,4.6,.5,0,1);c.restore();fdAxe(c,K,b[0],b[1],g.cuve?g.cuve.ang:0,7)});
 }
 /* derrière le Colosse : le chariot (un seul, sur le rail), ses câbles, le creuset s'il y est, sa coulée tant qu'il est plein */
 function fdCrBack(c,t){const g=QR.geo||FONTE.repos(0,0);if(g.filet>0)fdFilet(c,t);if(!g.devant)fdCrDraw(c,g)}
