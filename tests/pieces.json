@@ -227,6 +227,11 @@
    "date": "2026-12-27",
    "mots": "Oui les autres colosse sur ce modèle",
    "decision": "docs/decisions/2026-12-27-c7-passages.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/11-premier.js#poingO": {
+   "date": "2026-12-26",
+   "mots": "641 fusionne",
+   "decision": "docs/decisions/2026-12-26-c7-combat-premier.md"
   }
  },
  "contourne": [

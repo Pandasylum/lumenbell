@@ -7,28 +7,32 @@ function sait(q,i,T){const p=S.p,g=p.G.find(h=>h.i===i&&h.k==='tenir'),d=S.dome,
   return x}
 /* où il est, comme sur la planche ; les gestes sont ceux du jeu */
 function veilleurP(c,t,T){const p=S.pl,q=S.p,C=C7P,X=C.HX,Y=C.GY,w=C.w,sm=C.sm,d=S.dome,k=q.contre,u=k?T-k.tc:-1,h=gt-S.hurtT,vit=S.hp>0,sa=vit&&LB.saut(gt-q.saut,C.SAUT[0]+C.SAUT[1],C.SAUT[2]),tient=d.t0!=null&&gt-d.t0>=LB.HERO_T.release.min;
+  const R=q.R,x=R&&q.G.find(g=>g.k==='percer'),tir=!x||gt<x.o||x.res==='rate'?-1:x.res?gt-q.perce+P2R.tir:Math.min(gt-x.o,P2R.vise),image=R?R.r.F.passe.map(h=>T-R.t0-h).find(v=>v>-.05&&v<.95):null;
   let pose='idle',o={},dx=0;
   if(!vit)pose='chute';else if(h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:sm(1-w(h,.1,P2T.touche)),rot:-.2*Math.exp(-3.2*h)}}
   else if(sa&&p.s!=='act'||sa&&p.g==='dodge')o={breath:false,saut:sa};
-  else if(u>=0&&u<k.CT.dur){const H=k.CT.H(u);dx=H.dx;o={breath:false,hand:[H.hx,H.hy],sa:H.sa,L:79,glow:H.glow,anim:{q:H.q,iy:H.iy,cape:H.cape,capeUp:H.capeUp,vent:H.vent,pr:H.pr,pv:H.pv,lr:H.lr,lv:H.lv,tete:H.tete}}}
+  else if(tir>=0&&tir<P2R.corps[2]){pose='cast';o={anim:LB.contre.corpsTir(tir,P2R.corps[0],P2R.corps[1])}}
+  else if(k&&k.CT&&u>=0&&u<k.CT.dur){const H=k.CT.H(u);dx=H.dx;o={breath:false,hand:[H.hx,H.hy],sa:H.sa,L:79,glow:H.glow,anim:{q:H.q,iy:H.iy,cape:H.cape,capeUp:H.capeUp,vent:H.vent,pr:H.pr,pv:H.pv,lr:H.lr,lv:H.lv,tete:H.tete}}}
   else if(tient){pose='hold';o={k:1}}else if(p.s==='act'){pose='block';o={k:Math.min(1,p.t/LB.WATCHER_T.raise)}}
+  else if(image!=null){/* l'image passe : sa cape et rien d'autre */const f=Math.sin(Math.PI*w(image,-.05,.95));o={breath:true,anim:{iy:1-.03*f,cape:.35*f,capeUp:.3*f,vent:1+2*f}}}
   if(p.deny>0)o.lanternCol=LB.watcherLanternCol(p);
-  c.save();c.translate(dx,0);LB.watcherShadow(c,X,Y,sa?.38-.2*sa.y/C.SAUT[2]:.38);LB.drawWatcher(c,X,Y,pose,t,o);c.restore();
+  c.save();c.translate(dx,0);LB.watcherShadow(c,X,Y,sa?.38-.2*sa.y/C.SAUT[2]:.38);const l=LB.drawWatcher(c,X,Y,pose,t,o);c.restore();
   if(pose==='block')LB.drawBlock(c,X,Y,p.t,LB.hero.dur('block').act);
-  const g=q.G.find(g=>g.k==='tenir'&&(!g.res||gt-(g.mal||g.fini||gt)<.4));LB.tenir.dessine(c,X,Y,d,gt,g&&g.vortex&&g.casse!=null?-Math.PI/2:g&&g.ca!=null?g.ca:-.4)}
+  const g=q.G.find(g=>g.k==='tenir'&&(!g.res||gt-(g.mal||g.fini||gt)<.4));LB.tenir.dessine(c,X,Y,d,gt,g&&g.vortex&&g.casse!=null?-Math.PI/2:g&&g.ca!=null?g.ca:-.4);return{l:l&&l.lx!=null?[l.lx+dx,l.ly]:null}}
 /* une image du combat, dans l'ordre des plans de la planche */
 function sceneP(c,t){const p=S.p,F=p.F,C=C7P,SL=C.SL,I=C.IMP_,T=heureP(),calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake'),SO=C.SORTS;SL.cx=480;SL.zoom=1;
   const L=p.L.map((q,i)=>({q,u:T-q.t0,x:sait(q,i,T),s:q.s})).filter(o=>o.u>=0),vus=L.filter(o=>o.q.der||o.u<o.s.dur+2.2),cam=L.reduce((m,o)=>{if(!o.s.cam)return m;const v=o.s.cam(o.u);return v[0]!==1?v:m},[1,480,270]),V=calme?[1,480,270]:I.cam(F,T,cam);
   /* le souffle, et le chemin qu'il fait faire aux plis */const v=Math.max(L.reduce((m,o)=>m+(o.s.vent?o.s.vent(o.u):0),0),I.vent(F,T));p.vent=(p.vent||0)+v*Math.min(.05,Math.max(0,T-(p.vt||T)));p.vt=T;
   SL.zoom=V[0];SL.cam(c,...V);SL.vent=[v,p.vent];
   if(!fixe){const sx=[...F.sec,...I.secousse(F)].reduce((m,[h,k])=>{const d=T-h;return d>0&&d<.5?m+Math.sin(d*70)*k*Math.pow(1-d/.5,2):m},0);c.translate(sx,Math.abs(sx)*.5)}
-  const a=t,pose=F.P(T),ba=L.reduce((m,o)=>m+(o.s.ba?o.s.ba(o.u):0),.012*Math.sin(T*.7));F.sansQ=()=>L.some(o=>o.s.sansQ&&o.s.sansQ(o.x.g!=null?Math.min(o.u,1.4):o.u)&&(o.x.g==null||o.x.g<1.7));
+  const a=t,pose=F.P(T),ba=L.reduce((m,o)=>m+(o.s.ba?o.s.ba(o.u):0),p.R?p.R.r.F.ba(T-p.R.t0):.012*Math.sin(T*.7));F.sansQ=()=>L.some(o=>o.s.sansQ&&o.s.sansQ(o.x.g!=null?Math.min(o.u,1.4):o.u)&&(o.x.g==null||o.x.g<1.7));
   /* il est battu : le sort en cours s'éteint */const vie=p.mort==null?1:1-borne((T-p.mort-.25)/P2T.mort.eteint),fait=f=>{if(vie<=0)return;c.save();c.globalAlpha=vie;f();c.restore()};
-  SL.decor(c,a,{sc:.5,tir:pose.tir,ba});I.dos(c,F,T);I.dev(c,F,T,1);
+  /* la rage en cours : ses plans (planche, rage) ; quand nous tombons, elle s'éteint avec le reste */let D=null;if(p.R)p.R.r.f(c,T-p.R.t0,a,(c_,F_,t_,a_,d)=>{D=d});
+  SL.decor(c,a,{sc:.5,tir:pose.tir,ba});C.sol(c,D?Math.max(D.n1*(p.us||!p.R.v.nc?1:0),p.us?1:0):p.us?1:0,D?D.n2:0);I.dos(c,F,T);if(D)fait(()=>D.fond(c));I.dev(c,F,T,1);
   const ch=L.find(o=>o.q.n==='chaine');if(ch)ch.s.reste(c,ch.u,F,ch.x);else if(F.deja||p.L.some(q=>q.n==='chaine')&&F.deja)SO.chaine.reste(c,-1,F,null);
   fait(()=>{for(const o of vus)if(o.s.marque)o.s.marque(c,o.u,o.x)});
-  C.premier(c,F,T,a);fait(()=>{for(const o of vus)if(o.s.dos)o.s.dos(c,o.u,o.x)});
-  veilleurP(c,t,T);I.dev(c,F,T);
+  C.premier(c,F,T,a);for(const q of p.R&&!p.R.v.nc?[...p.restes,p.R]:p.restes)q.r.restes(c,T-q.t0);if(D)fait(()=>D.mil(c));fait(()=>{for(const o of vus)if(o.s.dos)o.s.dos(c,o.u,o.x)});
+  const v_=veilleurP(c,t,T);I.dev(c,F,T);if(D)fait(()=>D.dev(c,null,v_));
   fait(()=>{for(const o of vus){const r=p.G.find(g=>g.i===p.L.indexOf(o.q)&&g.k==='tenir'&&g.vortex),x=o.x;
       if(r&&r.res==='ok'&&x.g==null){/* relâchée sans contre, la boule se dénoue et s'envole */const d=gt-r.fini;if(o.q.n!=='eclats')o.s.dev(c,o.u,Object.assign({},x,{tient:false}));if(d<P2T.denoue)SO.eclats.dev(c,C.EC.rel+d,Object.assign({},x,{court:true,tient:true}));continue}
       o.s.dev(c,o.u,x);if(x.g!=null)o.s.contre.dev(c,x.g,x);if(x.uM!=null)o.s.rate.dev(c,o.u-x.uM,x)}
@@ -46,4 +50,4 @@ function peintP(c,t){const p=S.p,k=c.canvas.width/W,calme=LB.motion.reduced(),sh
   if(S.mode==='intro'){const X=TXT[2];LB.nomPhase(c,gt-S.t0,X.eye(),X.boss(),CHAPTER.color)}}
 /* aide visuelle : la frise commune */
 function friseP(c){const p=S.p;if(!LB.help.on()||!p.G.length||p.G[0].vu)return;
-  LB.cue.track(c,C7P.HX,C7P.GY-LB.CUE_T.y,p.G.filter(g=>!g.res).map(g=>g.k==='tenir'?{a:g.a-gt,b:(g.vortex?g.b-C7M.NIV[C7M.ET.n].fen:g.b)-gt,g:g.vortex?'rel':'hold'}:{a:g.t-gt,b:g.t-gt,g:g.k==='saut'?'dodge':'tap'}),LB.hero.dur('block').act,S.held)}
+  LB.cue.track(c,C7P.HX,C7P.GY-LB.CUE_T.y,p.G.filter(g=>!g.res).map(g=>g.k==='tenir'?{a:g.a-gt,b:(g.vortex?g.b-C7M.NIV[C7M.ET.n].fen:g.b)-gt,g:g.vortex?'rel':'hold'}:{a:g.t+(g.k==='percer'?.12:0)-gt,b:g.t+(g.k==='percer'?.12:0)-gt,g:{saut:'dodge',rien:'still'}[g.k]||'tap',w:g.k==='percer'?g.fin-g.o:undefined}),LB.hero.dur('block').act,S.held)}

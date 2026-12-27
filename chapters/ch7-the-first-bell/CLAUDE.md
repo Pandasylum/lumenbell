@@ -6,7 +6,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 ## État
 - [x] Base, phase I (la montée, six salles), musiques du menu et de la phase I
 - [x] Passage animé d'une salle à l'autre, puis au sommet (noir gardé en mouvement réduit)
-- [x] Phase II (le Premier), lot 1 : ses quatre sorts, défaite, reprise
+- [x] Phase II (le Premier), lots 1 et 2 : ses quatre sorts, rage, ultime, percer, défaite, reprise ; lot 3 à faire : Facile, Difficile, entrée et sortie
 - [ ] Phase II, lot 2 : rages, ultime, percer final. Lot 3 : Facile, Difficile, entrée et sortie de phase
 - [ ] Phase III : bloc gris du modèle (`30-chantier`, `32-chantier-rendu`, `44-p3-boss`), à remplacer
 - [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
@@ -16,7 +16,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - `08-images.js` : le décor cuit de chaque salle (`images/N.webp`), chargé une salle d'avance, deux au plus en mémoire.
 - `21-p1-tables.js` : temps, sons, voix (`M7T`, `M7M`, `P1S`, `P1V`). `22-montee.js` : le combat. `28-montee-rendu.js` : l'image, les dômes, l'aide visuelle. `29-passage.js` : d'une salle à l'autre ; son dessin est `C7M.PS` (`docs/planches/src-c7-passage/passage.js`, à refabriquer avec `tools/c7_montee.py`).
 - `11-premier.js` : le Premier et le sommet, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_premier.py` depuis `docs/planches/src-c7-p2` (`--cuire` repeint `images/7` à `9.webp`). Jamais retouché à la main. Objet `C7P`. Une fonction appelée depuis le jeu s'ajoute à `APPELS` dans l'outil, sinon il l'enlève.
-- `31-p2-tables.js` : temps et enchaînements (`P2T`, `P2S`, `P2H`). `33-premier.js` : le combat ; `S.p` n'existe qu'en phase II, `S.p.F` est la suite que lit le dessin, `SOMMET` prête et rend les images. `35-premier-rendu.js` : l'image, la défaite.
+- `31-p2-tables.js` : temps et enchaînements (`P2T`, `P2S`, `P2H`). `33-premier.js` : le combat ; `S.p` n'existe qu'en phase II, `S.p.F` est la suite que lit le dessin, `SOMMET` prête et rend les images. `34-p2-rages.js` : les rages (`S.p.R`, temps dans `P2R`). `35-premier-rendu.js` : l'image, la défaite.
 - `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
 
 ## Brancher une phase

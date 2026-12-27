@@ -217,8 +217,6 @@
    "copie 10-montee.js = ch6/17-pousse.js": 23,
    "copie 10-montee.js = shared/27-contre.js": 1,
    "copie 10-montee.js = shared/33-lointains.js": 3,
-   "texte à écrire": 3,
-   "vortex 10-montee.js": 2,
    "copie 11-premier.js = ch4/08-matieres.js": 26,
    "copie 11-premier.js = ch5/08-matieres.js": 8,
    "copie 11-premier.js = ch5/89-cine-breche.js": 67,
@@ -231,7 +229,10 @@
    "copie 11-premier.js = ch6/13-vharos.js": 95,
    "copie 11-premier.js = ch6/14-bati.js": 36,
    "copie 11-premier.js = ch6/14-decors.js": 134,
-   "copie 11-premier.js = shared/33-lointains.js": 2
+   "copie 11-premier.js = shared/33-lointains.js": 2,
+   "texte à écrire": 3,
+   "vortex 10-montee.js": 2,
+   "vortex 11-premier.js": 1
   },
   "avis": {
    "demi-tour 10-montee.js": 2
