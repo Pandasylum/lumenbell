@@ -28,12 +28,12 @@ const tete6=n=>{const h=(n%3)*5,tip=-178-h,C6_=TOIT[n],Sn=Math.sin,Cs=Math.cos,t
  /* derrière : le mur du fond, la charpente */const ar=toile(BF.l,BF.h,5,c=>{c.translate(BF.l/2,BF.h-BF.y);c.fillStyle='#0b0f26';c.fillRect(-18.4,-131,36.8,45);GB.teinte(MN,()=>{c.save();c.beginPath();c.rect(-18.4,-131,36.8,45);c.clip();pierres(c,[-19,-131,38,45],5,8,(x,y)=>.13-.05*Math.abs(x)/19,n*7+3);const p=arcB(5,-92);c.restore()});const {bois6}=mat6();bois6(c,-18.4,-127.4,36.8,4,.36,n);c.fillStyle='rgba(5,7,26,.5)';c.fillRect(-18.4,-123.6,36.8,1.4)});
  return{av,ar,sp:LB.cloches.sprite({grp:n,g:null},{on:true,nue:true,k:1.6})}};
 /* t : l'heure ; q : le temps depuis que l'onde l'a touchée (négatif : elle attend) ; elle sonne, sa chambre s'éclaire */
-function beffroi(c,n,X,h,Z,t,k,q,et=0){if(Z-CA.z<30)return;const I=(B.tt||(B.tt={}))[n]||(B.tt[n]=tete6(n)),[x,y,s0]=CA.p(X,h,Z),s=s0*k,L=es(q,0,.45)*(1-et),v=Math.exp(-Math.max(0,q-.2)*.42),a=q>0?.34*L*v*Math.sin(q*3.3):.025*Math.sin(t*.9+n),re=q>0?-.5*L*v*Math.sin((q-.24)*3.3):0,co=COL(n);
+function beffroi(c,n,X,h,Z,t,k,q,et=0,qui){if(Z-CA.z<30)return;const I=(B.tt||(B.tt={}))[n]||(B.tt[n]=tete6(n)),[x,y,s0]=CA.p(X,h,Z),s=s0*k,L=es(q,0,.45)*(1-et),v=Math.exp(-Math.max(0,q-.2)*.42),a=q>0?.34*L*v*Math.sin(q*3.3):.025*Math.sin(t*.9+n),re=q>0?-.5*L*v*Math.sin((q-.24)*3.3):0,co=COL(n);
  if(x+60*s<X0||x-60*s>X1)return;const D_=e=>c.drawImage(e,x-BF.l/2*s,y-(BF.h-BF.y)*s,BF.l*s,BF.h*s);D_(I.ar);c.save();c.translate(x,y);c.scale(s,s);
  if(L>0){c.save();c.beginPath();c.rect(-18.2,-131,36.4,44);c.clip();c.globalCompositeOperation='screen';const g=c.createRadialGradient(0,-104,1,0,-104,27);g.addColorStop(0,`rgba(${co},${.95*L})`);g.addColorStop(.45,`rgba(${co},${.6*L})`);g.addColorStop(1,`rgba(${co},${.16*L})`);c.fillStyle=g;c.fillRect(-13.4,-131,26.8,45);c.globalAlpha=.34;c.fillRect(-19,-131,5.6,45);c.fillRect(13.4,-131,5.6,45);c.restore()}
  /* sa poutre, son étrier : elle pend à quelque chose */{const P=B.po6||(B.po6=toile(30,8,9,c=>{const {bois6}=mat6();bois6(c,1,1,28,4.2,.46,5);c.fillStyle='rgba(6,8,30,.55)';c.fillRect(1,4.6,28,1.2)}));c.save();c.beginPath();c.rect(-13.6,-131,27.2,20);c.clip();c.drawImage(P,-15,-125.6,30,8);c.restore()}
  LB.cloches.pose(c,I.sp,0,-120.2,.212,a,re);for(const [x,l,v] of [[-1.5,3,.08],[-1.1,1.1,.3],[0,1.1,.55]]){c.fillStyle=K6.T('fer',v);c.fillRect(x,-125.4,l,6)}if(L<1){c.save();c.beginPath();c.rect(-18.2,-131,36.4,44);c.clip();c.fillStyle=`rgba(10,14,40,${.36*(1-L)})`;c.fillRect(-19,-131,38,45);c.restore()}
- c.restore();D_(I.av);HB.fanion(c,{},x,y,s,n,'done');
+ c.restore();/* qui veille se tient dans la baie, derrière la balustrade */if(qui)qui(x,y,s);D_(I.av);HB.fanion(c,{},x,y,s,n,'done');
  if(L>0){LB.da.glow(c,x,y-104*s,(44+60*v*L)*s,co,(.3+.34*v)*L);}}
 /* dans les autres plans : la même tour, sa cloche au repos, sa lumière déjà là */
 tourN=(c,n,X,h,Z,t,k=1,lum=1)=>beffroi(c,n,X,h,Z,t,k,lum>0?60+t:-1);

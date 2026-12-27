@@ -93,7 +93,7 @@ const GENS=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,cl=v=>v<0?0:v>1?1
   hd();E_();
   /* le bras de devant, ce qu'il tient */const mp=pose[0],a0=[X+(d?9:1)*la,ep+9];const dn=d?[ma==='cote'?15:-mp[0]*.7+4,mp[1]]:mp;
   if(ma==='baton'){const bx=dn[0]-1,by=dn[1],bas_=[bx+(m?f1[0]*.35:0)+2,0],ht=p.houlette?-104:-92;S(c,[[bx-1,ht+(p.houlette?8:0)],[bx+.4,by,bas_[0],bas_[1]]],'#3a261c',4);S(c,[[bx-1.8,ht+(p.houlette?8:0)],[bx-.4,by,bas_[0]-.8,bas_[1]-1]],'#8a6242',1.7);if(p.houlette)for(const [k,w] of [['#3a261c',4],['#8a6242',1.6]])S(c,[[bx-1,ht+9],[bx-1.6,ht-5,bx-8,ht-4],[bx-13,ht-1,bx-10,ht+4]],k,w);if(o.lum!=null)lant(c,bx-(p.houlette?10:2),p.houlette?ht+4:ht+2,G,o.lum,sin(t*1.5+p.g)*.05+(m?sin(ph)*.05:0),p.kl||1)}
-  else if(o.lum!=null&&ma!=='cote'&&!au){lant(c,dn[0]-1.4,dn[1]+1,G,o.lum,sin(t*1.5+p.g)*.05+(m?sin(ph)*.07:0),p.kl||1)}
+  else if(o.lum!=null&&ma!=='cote'&&!au){lant(c,dn[0]-1.4,dn[1]+1,G,o.lum,/* plomb : elle pend droite, même s'il se penche */(o.plomb?.03+vo*.32-(o.bal||0):0)+sin(t*1.5+p.g)*.05+(m?sin(ph)*.07:0),p.kl||1)}
   if(ma==='cote'&&o.lum!=null&&!au)lant(c,dn[0],dn[1]+1,G,o.lum,sin(t*1.5+p.g)*.05+(m?sin(ph)*.1:0),p.kl||1);
   const k=bras(c,a0,dn,M,p.nu?6.4:8,l,ma==='cote'?-1:d?1:-1,gam(p.bord||'#b8a684')[3]);if(p.nu){/* manches retroussées : l'avant-bras est nu */const q=k[0];S(c,[q,dn],PO[1],7);S(c,[[q[0]-.6,q[1]-.6],[dn[0]-.4,dn[1]-.5]],PO[2],5);S(c,[[q[0]-3,q[1]-2],[q[0]+2.6,q[1]+2.4]],M[4],3.4)}main(c,dn[0],dn[1],k[1],p.gants?gam(p.gants).slice(1,5):PO);
   c.restore()}

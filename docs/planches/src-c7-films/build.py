@@ -57,7 +57,7 @@ if '--code' in sys.argv:
     m="LB.dpr=2;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n";assert tete.count(m)==1
     out.write_text(tete[tete.index(m)+len(m):]+cl+hub+corps,encoding='utf-8');sys.exit()
 A={p.stem:p for p in sorted((H/'pieces').glob('*.webp'))} if (H/'pieces').exists() else {}
-im=('window.FILM7="tout";' if dev else '')+'window.PIECES={'+','.join(f'"{k}":"data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()+'"' for k,p in A.items())+'};'
+im=('window.FILM7="tout";' if dev else ''.join(f'window.FILM7="{x[7:]}";' for x in sys.argv if x.startswith('--film=')))+'window.PIECES={'+','.join(f'"{k}":"data:image/webp;base64,'+base64.b64encode(p.read_bytes()).decode()+'"' for k,p in A.items())+'};'
 sn='window.SONS={'+','.join(f'"{p.stem}":"data:audio/mpeg;base64,'+base64.b64encode(p.read_bytes()).decode()+'"' for p in sorted((H/'sons').glob('*.mp3')))+'};' if (H/'sons').exists() else 'window.SONS={};'
-pg=own('page.html');s=pg.replace('/*FONTS*/',rd('build/fonts.css')).replace('/*PIECES*/',lambda m:'' ) if False else pg.replace('/*FONTS*/',rd('build/fonts.css')).replace('/*PIECES*/',im+sn).replace('/*JS*/',js)
+pg=own('page.html');s=pg.replace('/*FONTS*/',rd('build/fonts.css')).replace('/*PIECES*/',lambda m:'' ) if False else pg.replace('/*FONTS*/',rd('build/fonts.css')).replace('C7 : fin Partager','C7 : fin Briser' if '--film=briser' in sys.argv else 'C7 : fin Partager').replace('/*PIECES*/',im+sn).replace('/*JS*/',js)
 out.write_text(s,encoding='utf-8');print(out,out.stat().st_size//1024,'Ko')
