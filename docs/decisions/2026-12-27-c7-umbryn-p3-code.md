@@ -1,6 +1,6 @@
 # C7, phase III, troisième partie : le final de l'Umbryn et le choix, dans le jeu (27 décembre 2026)
 
-Les huit attaques et le choix se jouent d'après la planche validée `docs/planches/c7-umbryn-partie3.html`. La partie est inscrite (`PARTIES[3]`), mais reste hors d'atteinte tant que la deuxième n'est pas dans le jeu. Tour VII toujours fermée, absente de l'APK, de l'exécutable et de l'archive.
+Les huit attaques et le choix se jouent d'après la planche validée `docs/planches/c7-umbryn-partie3.html`. La deuxième partie y mène sans carte ; les trois se jouent d'un trait dans les trois difficultés (`tests/ch7-p3-entier.js`). Tour VII toujours fermée, absente de l'APK, de l'exécutable et de l'archive.
 
 ## Appliqué (déjà décidé)
 - Gestes, temps, contres, blessures gardées et esprits : ceux de la planche, fabriqués par `tools/c7_umbryn3.py`.
