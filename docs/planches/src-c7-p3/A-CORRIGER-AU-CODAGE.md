@@ -34,3 +34,4 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 - Masse : quand le géant tombe, il cache la tête de l'Umbryn qui pique du front.
 - Le passage vers l'œil géant de la partie 3 n'est pas dessiné : la salle est ouverte, mais il reste une coupe.
 - Dessin lourd (150 à 400 ms par image sur la planche) : à alléger, surtout pour le téléphone.
+- Armes des tours perdues : jamais vues à vitesse réelle ni sur téléphone ; à l'ancre, l'attache de l'épaule s'efface quand la vague passe devant le torse.
