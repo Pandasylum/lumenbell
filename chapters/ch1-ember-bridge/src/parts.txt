@@ -23,6 +23,7 @@ js/27-casse.js
 js/27-gestes.js
 js/27-vivant.js
 js/27-sorts.js
+js/27-ultimes-kit.js
 js/28-p1-render.js
 js/29-p1-fin.js
 js/29-p1-saut.js
@@ -34,6 +35,7 @@ js/38-p2-render.js
 js/39-contre-fonte.js
 js/39-lave.js
 js/39-p2-fin.js
+js/39-ultime-lac.js
 js/39-p2-sortie.js
 js/40-p3-logic.js
 js/42-p3-poses.js
@@ -44,6 +46,8 @@ js/47-p3-contres.js
 js/48-p3-render.js
 js/49-neige.js
 js/49-contres-clocher.js
+js/49-ultime-vol.js
+js/49-ultime-tour.js
 js/49-p3-vie.js
 js/49-p3-end.js
 js/49-p3-fin.js

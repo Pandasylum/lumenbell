@@ -24,8 +24,8 @@
  "p3-charge":{"sort":"charge","t":[-0.1,0.7,1.4],"sha":{"-0.1":"2f5d50c2f7f7","0.7":"261f76e10bf0","1.4":"3219f3434ff8"},"accord":{"date":"2026-12-27","mots":"Unifier ok","decision":"docs/decisions/2026-12-27-vague-feu-eau.md"}},
  "p3-boule":{"sort":"boule","t":[-0.1,1],"sha":{"1":"75dabecb64e7","-0.1":"5597c0a8f8f4"},"accord":{"date":"2026-12-27","mots":"Unifier ok","decision":"docs/decisions/2026-12-27-vague-feu-eau.md"}},
  "p3-ondes":{"sort":"ondes","t":[-0.1],"sha":{"-0.1":"dcf551c8cbaf"},"accord":{"date":"2026-12-27","mots":"Unifier ok","decision":"docs/decisions/2026-12-27-vague-feu-eau.md"}},
- "p3-rale":{"sort":"rale","t":[1,3.4,4.4],"sha":{"1":"89aa5285d384","3.4":"4ae934ac8e23","4.4":"801e5b76c4e7"},"accord":{"date":"2026-12-27","mots":"Unifier ok","decision":"docs/decisions/2026-12-27-vague-feu-eau.md"}},
- "p3-dernier":{"sort":"dernier","dk":"hard","t":[1.7,5,8.6],"sha":{"5":"3d3793e258e8","1.7":"02a943056999","8.6":"96d5a00fd4df"},"accord":{"date":"2026-12-27","mots":"Unifier ok","decision":"docs/decisions/2026-12-27-vague-feu-eau.md"}}
+ "p3-rale":{"sort":"rale","t":[1,3.4,4.4],"sha":{"1":"32051dc35f6f","3.4":"7eb2f42ce94e","4.4":"a480accfa31f"},"accord":{"date":"2026-12-27","mots":"Ok, on part sur ça, c'est beau et dynamique","decision":"docs/decisions/2026-12-27-c1-ultimes-rages-fixes.md"}},
+ "p3-dernier":{"sort":"dernier","dk":"hard","t":[1.7,5,8.6],"sha":{"5":"0390e933267f","1.7":"6a628954e413","8.6":"ec5dbf7f69f9"},"accord":{"date":"2026-12-27","mots":"Ok, on part sur ça, c'est beau et dynamique","decision":"docs/decisions/2026-12-27-c1-ultimes-rages-fixes.md"}}
 },
 "ch2":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"83394b92d89a","10":"1f6548a2fc4c","16":"1e18b72ea19b","22":"591530f23ccd","28":"a450416f67ef"},"accord":{"date":"2026-12-23","mots":"je valide tout","decision":"docs/decisions/2026-12-23-c2-intro-outro.md"}},
