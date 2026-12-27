@@ -124,11 +124,13 @@ const CX=BX-26,CS_=1.14;
 const A4={casse:1.5,pont:2.3,g1:3.5,g2:4.15,hisse:4.7,bond:5.9,impact:6.65,cri:7.7};
 const A5={sort:3.4,titre:4.4};
   /* ------------------------------------------------ 4 : la chaîne cède, il monte ------------------------------------------------ */
-  /* maillon de fonte : le maillon de la chaîne commune, vu de près, liseré de braise ; de face ou de chant ; cass : rompu */
-  function maillon(chant,cass){return LB.cacheLayer(200,140,c=>{c.translate(100,70);const K=LB.chaine.de('#4d3458','#c9b6e0');
-      if(!cass){K.maille(c,0,0,0,72,.52,!chant,1,'#c4553f');return}
-      K.ferP(c,new Path2D('M12 -36H-32A36 36 0 0 0 -32 36H10M34 -35A36 36 0 0 1 42 33'),24.5,.52,0,1);
-      [[12,-36,1],[10,36,1],[34,-35,-1],[42,33,-1]].forEach(([x,y,s])=>{poly(c,[[x-3*s,y-13],[x+6*s,y-9],[x+1*s,y-2],[x+8*s,y+4],[x-1*s,y+13]],'#ffd89a');poly(c,[[x-4*s,y-12],[x+2*s,y-8],[x-2*s,y-1],[x+3*s,y+5],[x-4*s,y+12]],'#f0702e')})},{k:LB.dpr*1.05})}
+  /* maillon de fonte : le maillon de la chaîne commune, vu de près ; rouille peinte en taches, liseré de braise ; de face ou de chant ; cass : rompu */
+  function maillon(chant,cass){return LB.cacheLayer(200,140,c=>{c.translate(100,70);const K=LB.chaine.de('#4d3458','#c9b6e0'),w=chant?38:27,p=chant?K.champ(72,-.84,.84):new Path2D(cass?'M12 -36H-32A36 36 0 0 0 -32 36H10M34 -35A36 36 0 0 1 42 33':'M-32 -36H32A36 36 0 0 1 32 36H-32A36 36 0 0 1 -32 -36Z');
+      K.ferP(c,p,w,.44,0,1,1);c.save();c.globalCompositeOperation='source-atop';const r=LB.da.rn(chant?5:cass?9:3);
+      for(let i=0;i<11;i++){const x=-84+r()*168,y=(chant?-20+r()*40:-52+r()*104),R=4+r()*9;for(let k=0;k<3;k++){const X=x+(r()-.5)*R*1.6,Y=y+(r()-.5)*R,q=R*(.35+.5*r());c.fillStyle=['rgba(120,52,38,.42)','rgba(158,84,50,.34)','rgba(52,20,24,.4)'][k];c.beginPath();for(let a=0;a<9;a++){const g=a/9*6.283,m=q*(.55+.8*r());a?c.lineTo(X+Math.cos(g)*m*1.5,Y+Math.sin(g)*m*.8):c.moveTo(X+m*1.5,Y)}c.fill()}}
+      /* la braise d'en bas prend le ventre du fer */const g=c.createLinearGradient(0,-6,0,56);g.addColorStop(0,'rgba(255,110,60,0)');g.addColorStop(1,'rgba(255,128,70,.28)');c.fillStyle=g;c.fillRect(-100,-70,200,140);c.restore();
+      c.save();c.lineCap='round';c.translate(0,w*.34);c.strokeStyle='rgba(240,104,54,.85)';c.lineWidth=w*.2;c.stroke(p);c.translate(0,w*.04);c.strokeStyle='#ffb06c';c.lineWidth=w*.07;c.stroke(p);c.restore();
+      if(cass)[[12,-36,1],[10,36,1],[34,-35,-1],[42,33,-1]].forEach(([x,y,s])=>{poly(c,[[x-3*s,y-13],[x+6*s,y-9],[x+1*s,y-2],[x+8*s,y+4],[x-1*s,y+13]],'#ffd89a');poly(c,[[x-4*s,y-12],[x+2*s,y-8],[x-2*s,y-1],[x+3*s,y+5],[x-4*s,y+12]],'#f0702e')})},{k:LB.dpr*1.05})}
   const K4=()=>{const s=CK.S();if(!s.m0){s.m0=maillon(0,0);s.m1=maillon(1,0);s.m2=maillon(0,1)}return s};
   const tireM=(c,e,x,y,a,k)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);c.drawImage(e,-100,-70,200,140);c.restore()};
   const DUST=()=>{CK.bouffee('d1','#94697c','#cb9c9c','rgba(84,52,80,.5)',0,-1,5);CK.bouffee('d2','#7a5470','#a97c88','rgba(62,38,70,.5)',0,-1,9);CK.bouffee('fu','#6a3448','#96505a','rgba(60,26,50,.6)','rgba(232,104,56,.8)',1,13)};

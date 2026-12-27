@@ -7,9 +7,9 @@ function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lin
 function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function fdRiv(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
 /* la chaîne commune, dans les deux tons de l'endroit ; s : la taille d'un maillon */
-function fdChaine(c,p,n,s,col,hi){return LB.chaine.de(col,hi).bz(c,p,s*1.26,{v:.5})}
+function fdChaine(c,p,n,s,col,hi){return LB.chaine.de(col,hi).bz(c,p,s*1.55,{v:.44,ep:.45})}
 /* une chaîne qui pend : platine en haut, croc forgé en bas, jamais un bout dans le vide */
-function fdPend(c,p,s,col,hi){const K=LB.chaine.de(col,hi),a=K.bz(c,p,s*1.26,{v:.5}),z=a[a.length-1];K.attache(c,p[0][0],p[0][1],s*1.26,.5);K.crochet(c,z[0],z[1],s*1.26,.5)}
+function fdPend(c,p,s,col,hi){const K=LB.chaine.de(col,hi),a=K.bz(c,p,s*1.45,{v:.44,ep:.45}),z=a[a.length-1];K.attache(c,p[0][0],p[0][1],s*1.45,.5);K.crochet(c,z[0],z[1],s*1.4,.5)}
 /* chaîne rompue, anneau cédé, carcan ouvert, petite lanterne orange qui pulse : visibles tout le combat (repère monde) */
 function fdRompu(c,x,y,r,rot,ep){const K=LB.chaine.de('#8a5260','#f0b49a'),p=new Path2D();p.ellipse(0,0,r,r*1.15,0,.62,6.283-.62);c.save();c.translate(x,y);c.rotate(rot);K.fer(c,p,ep,.5,rot,1);
   [.62,-.62].forEach(a=>{const px=Math.cos(a)*r,py=Math.sin(a)*r*1.15;fdP(c,[[px-ep*.5,py-2],[px,py+(a>0?-9:9)],[px+2,py],[px+ep*.55,py+(a>0?-5:5)],[px+ep*.5,py+3]],'#f0b49a')});c.restore()}
