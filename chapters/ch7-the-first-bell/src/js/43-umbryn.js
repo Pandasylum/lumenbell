@@ -11,10 +11,11 @@ function ouvreU(F){const p=S.p,C=C7U,L=p.fil=[0,1,2,3,4].map(()=>({c:null,n:null
   F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;
   F.opt={coupe:t=>L.map(f=>f.c==null?0:t>=f.c?1:t>=f.c-P3T.cede?.5:0),casse:i=>L[i].c==null?9:heureP()-L[i].c,pousse:t=>L.map(f=>f.n==null?1:C.w(t,f.n,f.n+P3T.pousse))};
   F.base=F.opt;F.Q=F.P;F.P=C.pantin(F.Q,F.suite,F);F.sus=C.SUS(F)}
-/* chaque sort une fois avant d'en revoir un ; une suite de deux dès que le premier est passé */
+/* chaque sort une fois avant d'en revoir un ; une suite dès que le premier est passé, sauf en Facile */
 function choisitU(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus;if(!p.tas||!p.tas.length)p.tas=P3S.tous.slice();
-  const suites=P3S.suites.filter(L=>L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
-  const L=vus.length&&suites.length&&Math.random()<P3S.deux?au(suites):[au(seuls.length?seuls:P3S.tous.filter(n=>!vus.includes(n)))];
+  const dur=S.dk==='hard'&&p.us>0;if(dur&&vus.length<3&&Math.random()<P2S.chance3){p.tas=p.tas.filter(n=>!P3S.trois.includes(n));return p.vus=P3S.trois.slice()}
+  const suites=(dur?P3S.suites.concat([P3S.cerne]):P3S.suites).filter(L=>L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
+  const L=S.dk!=='easy'&&vus.length&&suites.length&&Math.random()<P3S.deux?au(suites):[au(seuls.length?seuls:P3S.tous.filter(n=>!vus.includes(n)))];
   p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
 /* un enchaînement commence : le fil que son contre cassera doit être là */
 function noueU(L){const p=S.p,F=p.F,CT=p.rg?C7U.RAGES[p.rg].contre:C7U.SORTS[L[L.length-1]].contre,f=p.fil[CT.fil];F.suite=p.L;F.beats=[];F.ct=CT;F.m.rate=1;for(const k in F)if(/^_/.test(k)||k==='GE')F[k]=null;
@@ -26,13 +27,13 @@ function rageU(k){const p=S.p,F=p.F,C=C7U,G=C.RAGES[k],suite=p.der===k,B=F.base,
     const g=t=>{const q=p.L[p.L.length-1];return F.m.rate||q.tc==null?-1:t-q.tc};F.opt.coupe=t=>L.map((f,i)=>f.c!=null||g(t)>C.CAS(i,5)?1:.5);F.opt.casse=i=>L[i].c!=null?B.casse(i):g(heureP())<0?9:g(heureP())-C.CAS(i,5)}
   enchaine(suite?G.L.slice(1):G.L)}
 /* touché : les attaques normales reprennent */
-function calmeU(){const p=S.p;p.rg=p.der=null;p.F.opt=p.F.base}
+function calmeU(){const p=S.p;if(p.rg)p.us=1;p.rg=p.der=null;p.F.opt=p.F.base}
 /* l'ultime arrêté : le nœud prend la suite */
 function noeudU(){const p=S.p,F=p.F,C=C7U,q0=p.L[p.L.length-1];if(p.rg!=='ult'||p.rate||q0.n==='noeudS')return false;
   const s=C.SORTS.noeudS,T=heureP(),t0=Math.max(T+.05,q0.t0+q0.s.dur+q0.s.fin+P2T.suite),q={n:'noeudS',s,t0,der:true,x:null,kv:1},K=F.keys.filter(k=>k[0]<t0);q0.der=false;p.L.push(q);
   K.push([t0,{...C.B0,hx:4}],...decale(s.clesH,t0).filter(k=>k[0]>t0+.001));pose2(F,K,T);for(const [h,k] of s.sec)F.sec.push([h+t0,k]);
   p.sons=p.sons.concat(C.IMP_.sons({bruits:s.bruits.map(([t,son,v])=>({t:t+t0,son,v}))})).sort((a,b)=>a[0]-b[0]);
-  for(const b of s.gestes('N')){const g={k:b.k,n:q.n,i:p.L.length-1,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
+  for(const b of s.gestes(P3D[S.dk])){const g={k:b.k,n:q.n,i:p.L.length-1,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
 /* ce qu'un geste de la planche devient en direct ; cap : l'heure du sort où il attend */
 function gesteU(q,g,b){const o=S.p.o+q.t0;
   if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+P3T.ouvre[S.dk];g.cap=b.t-P3T.tient[0];g.tp=b.t}
@@ -69,9 +70,11 @@ function filU(){const F=S.p.F,i=F.ct.fil,s=F.s;if(F._bn)return F._bn;if(i==null|
 function poseU(T){for(const q of S.p.L){q.gel=null;if(q.m&&q.m.t1===LOIN)q.m.t1=T;const f=q.s.susp,u0=T-q.t0;if(f)q.s=Object.assign({},q.s,{susp:u=>{const v=f(Math.min(u,u0)),k=1-doux((u-u0)/P3T.pose);return[v[0]*k,v[1]*k]}})}}
 /* le dernier contre va au bout avant la carte */
 const finU=()=>{const k=S.p.contre;return k?Math.max(TPS.ko,k.fin-k.hit+P3T.ko):TPS.ko};
-/* l'entrée : du noir, il rugit et hisse le Premier par ses fils (planche, criS), puis la carte */
-function entreU(){const p=S.p,C=C7U;if(!p.F){ouvreP();const F=p.F,s=C.SORTS.criS,t0=P3T.entree[0];F.suite=p.L=[{n:'criS',s,t0,der:true,x:null,kv:1}];pose2(F,[[0,{...C.B0}],...decale(s.clesH,t0).filter(k=>k[0]>t0)],0);F.sec=s.sec.map(([h,k])=>[h+t0,k]);F.bruits=s.bruits.map(([t,son,v])=>({t:t+t0,son,v}));p.sons=C.IMP_.sons(F)}
-  const T=heureP(),s=p.L[0].s;sonneP(T);if(T>=P3T.entree[0]+s.dur+P3T.entree[1])carteEntree()}
+/* l'entrée : la possession, puis le rugissement (planche, POSS), d'un seul mouvement jusqu'à la carte */
+function entreU(){const p=S.p,C=C7U;if(!p.F){ouvreP();const F=p.F,O=C.POSS.o;let t=0,K=[],av=[],ar=[];p.L=C.POSS.L.map((n,i,L)=>{const s=C.SORTS[n],t0=t;K=K.concat(decale(s.clesH,t0).filter(k=>!K.length||k[0]>K[K.length-1][0]+.001));av=av.concat(decale2(s.av,t0));ar=ar.concat(decale2(s.ar,t0));t+=s.dur+s.fin;return{n,s,t0,der:i===L.length-1,x:null,kv:1}});
+    F.suite=p.L;F.opt=Object.assign({},F.base,O);/* les pieds partent d'où la phase II les a laissés */const pieds=L=>[L[0][2],...L.slice(1)];F.av=pieds(av);F.ar=pieds(ar);F.keys=K;F.Q=C.piste(K,C.B0,C.RET);F.P=C.pantin(F.Q,F.suite,F);F.grand.relit(0);
+    F.sec=p.L.flatMap(q=>decale(q.s.sec,q.t0));F.bruits=p.L.flatMap(q=>q.s.bruits.map(([h,son,v])=>({t:h+q.t0,son,v})));p.sons=C.IMP_.sons(F);p.fin=t;p.nom=p.L[p.L.length-1].t0}
+  const T=heureP();sonneP(T);if(T>=p.fin+P3T.entree)carteEntree()}
 /* la première partie, pour le moteur commun */
 PARTIES[1]={kit:()=>C7U,lieu:()=>SOMMET3,mem:'umbryn',scene:(c,t)=>sceneU(c,t),entre:entreU,ouvre:ouvreU,choisit:choisitU,noue:noueU,geste:gesteU,portes:portesU,passe:passeU,perce:perceU,manque:manqueU,appuie:appuieU,martele:marteleU,part:partU,repond:repondU,cible:filU,pose:poseU,fin:()=>finU(),rage:rageU,calme:calmeU,
   /* un sort retenu reprend son souffle, sinon la suite n'arrive jamais */conclut:()=>{passeU();return noeudU()},contre:q=>S.p.rg?C7U.RAGES[S.p.rg].contre:q.s.contre};

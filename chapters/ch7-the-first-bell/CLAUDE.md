@@ -9,7 +9,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Phase II (le Premier), lots 1 à 3 : ses quatre sorts, rage, ultime, percer, défaite, reprise ; lot 3 : Facile sans feinte, Difficile (parade, trois sorts, marteler), entrée et sortie; un contre de l’esprit par sort
 - [x] Phase III (l'Umbryn), partie 1, lot 1 : six sorts en Normal, contres, défaite, reprise, entrée courte (`docs/decisions/2026-12-27-c7-umbryn-p1-code.md`)
 - [x] Phase III, partie 1, lot 2 : rages, ultime, percer final (`docs/decisions/2026-12-27-c7-umbryn-p1-rages.md`)
-- [ ] Phase III, partie 1 : Facile, Difficile, scène de possession ; parties 2 et 3
+- [x] Phase III, partie 1, lot 3 : possession, Facile, Difficile (`docs/decisions/2026-12-27-c7-umbryn-p1-difficultes.md`)
+- [ ] Phase III : parties 2 et 3
 - [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
 
 ## Où est quoi (`src/js/`)
