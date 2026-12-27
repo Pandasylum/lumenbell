@@ -78,7 +78,7 @@ function porteA(c){const {x0,x1,top}=DOOR,m=(x0+x1)/2,b=WB,Rr=(x1-x0)/2,ar=e=>ne
   for(const y of [top+82,top+112,b-32]){c.fillStyle='rgba(3,6,16,.5)';c.fillRect(x0,y+10,x1-x0,4);for(const [a,e] of [[x0,g-8],[x1,g+8]])BO.bande(c,LB.bois.pose(a<e?[[a,y],[a,y+10],[e,y+10],[e,y]]:[[a,y+10],[a,y],[e,y],[e,y+10]]),Math.abs(e-a),10,.36,y|0,{pointe:16,clous:[.1,.32,.54],q:2.2,coule:0})}}voile(c,top-6,b,'#0b2145',.22,.4,x0,x1);
   poly(c,[[g-6,top],[g+5,top],[g+7,b],[g-7,b]],T('glace',.18));poly(c,[[g-2,top+6],[g+2,top+6],[g+3,b],[g-3,b]],T('glace',.78));
   for(let x=x0+9;x<x1;x+=14){c.fillStyle='rgba(3,6,16,.45)';c.fillRect(x+1.4,top-6,3.4,66);poly(c,[[x-2.8,top-6],[x+2.8,top-6],[x+2.8,top+56],[x+3.6,top+60],[x,top+74],[x-3.6,top+60],[x-2.8,top+56]],T('fer',.2));poly(c,[[x-2.8,top-6],[x-.4,top-6],[x-.4,top+56],[x,top+74],[x-3.6,top+60],[x-2.8,top+56]],T('fer',.44));c.fillStyle=T('fer',.76);c.fillRect(x-2.8,top-6,.9,62)}for(const y of [top+18,top+46]){c.fillStyle=T('fer',.18);c.fillRect(x0,y,x1-x0,5);c.fillStyle=T('fer',.62);c.fillRect(x0,y,x1-x0,1.1)}c.restore();
-  /* la barre : une poutre passée dans deux crampons de fer */{const rp=LB.bois.rectP,y=top+145;c.fillStyle='rgba(3,6,16,.5)';c.fillRect(x0-22,y+13,x1-x0+48,5);BO.planche(c,rp(x0-26,y,x1-x0+52,13.6),x1-x0+52,13.6,.5,411,{j:0});for(const x of [x0-15,x1+15]){BO.bande(c,rp(x-5,y-7,10,28),28,10,.44,421+(x|0),{clous:[.1,.9],q:1.9,coule:0});}}glacons(c,x0-22,x1+22,top+158,17,61,8);
+  /* la barre : une poutre passée dans deux crampons de fer */{const rp=LB.bois.rectP,y=top+145;c.fillStyle='rgba(3,6,16,.5)';c.fillRect(x0-22,y+13,x1-x0+48,5);BO.planche(c,rp(x0-26,y,x1-x0+52,13.6),x1-x0+52,13.6,.5,411,{j:0});for(const x of [x0-5,x1+5]){BO.bande(c,rp(x-5,y-7,10,28),28,10,.44,421+(x|0),{clous:[.1,.9],q:1.9,coule:0});}}glacons(c,x0-22,x1+22,top+158,17,61,8);
   poly(c,[[m-15,top-32],[m+15,top-32],[m+10,top+8],[m-10,top+8]],T('pierre',.4));poly(c,[[m-15,top-32],[m-9,top-32],[m-6,top+8],[m-10,top+8]],T('pierre',.66));sculpte(c,m,top-12);
   neige(c,m-17,m+17,top-32,6,63,-1);neige(c,x0-34,x1+34,b+3,15,65,-1)}
 /* derrière la rosace : la nuit, la lune pleine cadre, les cimes ; vues quand les miroirs tombent */
@@ -105,7 +105,7 @@ const ETAPES=[
   c=>{nuit(c);
   c.save();c.translate(108,WB+2);c.scale(1.34,1.34);c.fillStyle='rgba(3,10,30,.5)';c.beginPath();c.ellipse(-4,2,34,5,0,0,TAU);c.fill();P1D.garde(c,0,2,false,305);c.fillStyle=T('fer',.02);c.restore();},
   c=>{porteA(c);},
-  c=>{for(const [x,s,k] of [[-58,1.06,.4],[211,1,1],[771,1,.62],[1022,1.06,.3]])pilier(c,x,s,k);},
+  c=>{for(const [x,s,k] of [[-58,1.06,.4],[211,1,1],[771,1,.62],[1022,1.06,.3]])pilier(c,x,s,k);/* les tringles des bannières pendent au chapiteau par deux bouts de chaîne */for(const x of [187,219,759,791])K4.CH().fil(c,[[x,80],[x,97]],2.9,.6);},
   c=>{/* plinthe */
   rangs(c,forme([[X0,WB-9],[960+E,WB-9],[960+E,WB+2],[X0,WB+2]]),[X0,WB-9,WW,11],12,70,(x,y)=>vPierre(x,y)+.08,91);c.fillStyle=T('neige',.7,.5);c.fillRect(X0,WB-9,DOOR.x0-34-X0,1.2);
   c.save();sol(c);c.restore();},
@@ -114,7 +114,7 @@ const ETAPES=[
   neige(c,X0,170,WB+6,9,93,1);neige(c,250,548,WB+5,7,95,1);neige(c,612,744,WB+5,6,97,-1);neige(c,962,960+E,WB+6,9,99,-1);
   voile(c,470,545,'#04102c',0,.5)}];
 /* premier plan : l'arc de voûte et la chaîne, puis un cadre de miroir brisé et un socle renversé ; indigo, jamais noirs, immobiles */
-function haut(){return LB.cacheLayer(WW,250,c=>{c.translate(E,0);for(const s of [1,-1]){c.save();if(s<0){c.translate(960,0);c.scale(-1,1)}const A=new Path2D('M-180 -10H262Q-34 34 -92 214L-96 250H-180Z');rangs(c,A,[-180,-10,450,262],26,52,(x,y)=>.07+.03*Math.sin(x*.05),121+s,{bruit:.05,joint:.01,touche:.04});nervure(c,[[-92,216],[-34,34],[262,-8]],17,.42);const r=rn(131+s);for(let i=0;i<13;i++){const u=.04+i*.074,v=1-u,x=v*v*262+2*u*v*-34+u*u*-92,y=v*v*-8+2*u*v*34+u*u*216,l=9+r()*24;poly(c,[[x-3,y+5],[x+3.4,y+4],[x+1.4,y+5+l]],T('glace',.24));poly(c,[[x+.4,y+5],[x+3.4,y+4],[x+1.4,y+5+l]],T('glace',.56))}c.restore()}c.globalCompositeOperation='destination-out';const g=c.createLinearGradient(0,150,0,250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(-E,150,WW,100);c.globalCompositeOperation='source-over'},{k:kM(1.25)})}
+function haut(){return LB.cacheLayer(WW,250,c=>{c.translate(E,0);for(const s of [1,-1]){c.save();if(s<0){c.translate(960,0);c.scale(-1,1)}const A=new Path2D('M-180 -10H262Q-34 34 -92 214L-96 250H-180Z');rangs(c,A,[-180,-10,450,262],26,52,(x,y)=>.07+.03*Math.sin(x*.05),121+s,{bruit:.05,joint:.01,touche:.04});nervure(c,[[-92,216],[-34,34],[262,-8]],17,.42);const r=rn(131+s);for(let i=0;i<13;i++){const u=.04+i*.074,v=1-u,x=v*v*262+2*u*v*-34+u*u*-92,y=v*v*-8+2*u*v*34+u*u*216,l=9+r()*24;poly(c,[[x-3,y+5],[x+3.4,y+4],[x+1.4,y+5+l]],T('glace',.24));poly(c,[[x+.4,y+5],[x+3.4,y+4],[x+1.4,y+5+l]],T('glace',.56))}c.restore()}K4.CH().attache(c,106,36,4.6,.32);c.globalCompositeOperation='destination-out';const g=c.createLinearGradient(0,150,0,250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(-E,150,WW,100);c.globalCompositeOperation='source-over'},{k:kM(1.25)})}
 function bas(){return LB.cacheLayer(WW,130,c=>{c.translate(E,-410);
   c.save();c.translate(-92,548);c.rotate(-.42);const F=v=>T('pierre',v);poly(c,[[-14,0],[-14,-118],[34,-166],[82,-118],[82,0]],F(.09));poly(c,[[82,0],[82,-118],[92,-124],[92,-8]],F(.04));poly(c,[[-14,-118],[34,-166],[82,-118],[76,-113],[34,-155],[-8,-113]],F(.36));poly(c,[[0,0],[0,-108],[34,-142],[68,-108],[68,0]],T('verre',.06));poly(c,[[4,-8],[8,-74],[42,-116],[60,-70],[36,-20]],T('verre',.32));poly(c,[[8,-74],[42,-116],[40,-86],[18,-50]],T('verre',.62));poly(c,[[42,-116],[60,-70],[50,-66]],T('verre',.84));neige(c,8,66,-138,10,141,1);c.restore();
   for(const [x,y,a,s] of [[34,520,.4,1.2],[72,534,-.6,.8],[4,532,1.2,.8],[104,524,.2,.6]]){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);poly(c,[[-15,0],[0,-10],[17,0],[2,8]],T('verre',.28));poly(c,[[-15,0],[0,-10],[5,-3],[-6,3]],T('verre',.74));c.restore()}
@@ -167,7 +167,7 @@ function chaleur(c,x){const S=y=>(y-170)/370;for(let i=0;i<5;i++){const ya=[368,
 /* ---------- les calques, cuits à la demande ---------- */
 const REC={vitres,reflet,trac:remplage,rc:()=>LB.cacheLayer(120,120,()=>{},{k:1,jet:true}),
   image:()=>cadre(RZ.s,RZ.s,x=>{x.drawImage(Q.vitres,RZ.x,RZ.y,RZ.s,RZ.s);miroirs(x,'raise',1,0,0);x.drawImage(Q.reflet,RZ.x,RZ.y,RZ.s,RZ.s);FS4.verre(x,1)}),
-  debris:()=>LB.cacheLayer(WW,90,c=>{c.translate(E,-340);for(const L of SOL)eclat(c,L.f,L.p)},{k:kM()}),clair:clarte,haut,bas,vig:vignette,lus:lustre};
+  debris:()=>LB.cacheLayer(WW,90,c=>{c.translate(E,-340);for(const L of SOL)eclat(c,L.f,L.p)},{k:kM()}),clair:clarte,haut,bas,vig:vignette,lus:lustre,lch:()=>LB.cacheLayer(24,32,c=>{K4.CH().fil(c,[[12,4],[12,27.5]],4.2,.6)},{k:2})};
 let C={},etape=0;LB.mem.set('salle',{uses:['p2'],free(){for(const k in C)LB.mem.zero(C[k]);C={};etape=0}});
 const Q={};for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('salle');return C[k]||(C[k]=REC[k]())}});
 function peinte(tout){LB.mem.use('salle');const e=C.salle||(C.salle=LB.cacheLayer(WW,H,()=>{},{k:kM(),jet:true}));
@@ -176,8 +176,10 @@ function peinte(tout){LB.mem.use('salle');const e=C.salle||(C.salle=LB.cacheLaye
 function prepare(){if(etape<ETAPES.length){peinte();return true}for(const k in REC)if(!C[k]){void Q[k];return true}return false}
 function fond(c){c.drawImage(peinte(true),X0,0,WW,H)}
 function clair(c,a){if(a<=.01)return;const g=c.globalAlpha;c.globalAlpha=g*a;c.drawImage(Q.clair,X0,WB,WW,H-WB);c.globalAlpha=g}
+/* le lustre pend à un anneau scellé sous l'arc de voûte : x, y de l'anneau, puis de l'anneau au haut du calque */
+const LUS4=[106,36,17];
 /* tombe : le lustre a quitté sa chaîne (contre de la rage 1) */
-function vie(c,t,tombe){const a=.045*Math.sin(t*.85)+.015*Math.sin(t*2.1);P1D.banniere(c,184,96,t,1);P1D.banniere(c,756,96,t,4);if(tombe)return;c.save();c.translate(118,-24);c.rotate(a);P1D.chaine(c,[0,0],[0,64],0,.6);c.drawImage(Q.lus,-75,54,150,140);c.restore()}
+function vie(c,t,tombe){const a=.045*Math.sin(t*.85)+.015*Math.sin(t*2.1);P1D.banniere(c,184,96,t,1);P1D.banniere(c,756,96,t,4);if(tombe)return;c.save();c.translate(LUS4[0],LUS4[1]);c.rotate(a);c.drawImage(Q.lch,-12,-4,24,32);c.drawImage(Q.lus,-75,LUS4[2],150,140);c.restore()}
 const pierre=c=>c.drawImage(Q.trac,RZ.x-30,RZ.y-30,RZ.s+60,RZ.s+60);   /* le remplage de la rosace */
 function avant(c,t,n){c.drawImage(Q.haut,X0,0,WW,250);c.drawImage(Q.bas,X0,410,WW,130);const g=(t*.35)%1;if(g<.25)LB.fx.etoile(c,-52+g*60,470-g*50,7*Math.sin(g*4*Math.PI),4,.3,'#fbfff6',.3);
   const a=c.globalAlpha;c.globalAlpha=a*(.8+.2*n);c.drawImage(Q.vig,X0,0,WW,H);c.globalAlpha=a}

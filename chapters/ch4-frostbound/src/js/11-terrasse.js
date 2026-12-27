@@ -89,7 +89,7 @@ function face(){return LB.cacheLayer(PF,84,c=>{c.translate(0,-(YF-8));const y=YF
 /* premier plan : deux blocs du parapet brisé, chaîne gelée ; indigo, jamais noirs */
 function blocs(){return[0,1].map(i=>LB.cacheLayer(150,96,c=>{c.translate(12,20);const w=i?116:96,q=rn(61+i),f=16;c.fillStyle=T('pierre',.03);c.fillRect(0,10,w+7,70);for(let k=0;k<4;k++){const y=14+k*18,o=k%2?.38:.6;let x=0;for(const l of [o,1-o]){const L=(w-9)*l;pr(c,q,x+.6,y,L-1.2,17,.23-.02*k+(q()-.5)*.07);x+=L}
     bloc(c,(u,e)=>[w-9+f*u,y+.4+16.4*(1-e)-2*u],f,17,.5-.03*k+(q()-.5)*.08,q)}
-  c.fillStyle=T('pierre',.03);c.fillRect(-4,12,w+13,3);pr(c,q,-5,6,w-3,7.4,.32);bloc(c,(u,e)=>[w-8+(f+3)*u,6+7.4*(1-e)-2*u],f,8,.62,q);neige(c,-6,w+10,8,12,71+i,1);glacons(c,0,w-12,13,16,81+i,9)},{k:kLoin()}))}
+  c.fillStyle=T('pierre',.03);c.fillRect(-4,12,w+13,3);pr(c,q,-5,6,w-3,7.4,.32);bloc(c,(u,e)=>[w-8+(f+3)*u,6+7.4*(1-e)-2*u],f,8,.62,q);/* l'anneau où la chaîne s'accroche, scellé dans le flanc */K4.CH().attache(c,w-1,22,5.6,.36);K4.CH().maille(c,w+6,23,.05,8,.5,1);neige(c,-6,w+10,8,12,71+i,1);glacons(c,0,w-12,13,16,81+i,9)},{k:kLoin()}))}
 /* la chaîne gelée entre deux blocs (LB.chaine), cuite une fois : 560 de large, flèche 36 ; sa neige sur le dessus */
 function chaineAvant(){return LB.cacheLayer(480,64,c=>{const P=[];for(let j=0;j<=40;j++){const u=j/40;P.push([4+472*u,12+Math.sin(u*Math.PI)*36])}LB.chaine.de('#1d3654','#7fa9c0').fil(c,P,8.4,.5);const r=rn(33);for(let j=1;j<40;j++)if(r()<.62){const [x,y]=P[j],l=3+4*r();neige(c,x-l,x+l,y-3.6,2.2+1.4*r(),j,1)}for(let j=3;j<39;j+=4)if(r()<.6)glacons(c,P[j][0]-3,P[j][0]+4,P[j][1]+4,9,j,4)},{k:kLoin()})}
 /* une congère : dos arrondi par le vent, creux bleu, crête au jour */

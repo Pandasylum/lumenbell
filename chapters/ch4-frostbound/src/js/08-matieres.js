@@ -77,4 +77,6 @@ function tour(c,x,by,s,o){o=o||{};const side=o.side||1,Rp=o.R||R.pierre,Rt=o.Rt|
   c.restore()}
 /* nappe de lumière sur un calque : fond en bas d'une forme */
 const voile=(c,y0,y1,col,a0,a1,x0,x1)=>{c.fillStyle=lg(c,0,y0,0,y1,[[0,css(col,a0)],[1,css(col,a1)]]);c.fillRect(x0==null?-E:x0,Math.min(y0,y1),(x1==null?960+2*E:x1-x0),Math.abs(y1-y0))};
-return{E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,BO,hexa,neige,glacons,cristal,pic,tour,voile}})();
+/* le fer des chaînes du chapitre (LB.chaine) */
+const CH=()=>LB.chaine.de('#2a4c74','#a9cbe0');
+return{CH,E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,BO,hexa,neige,glacons,cristal,pic,tour,voile}})();

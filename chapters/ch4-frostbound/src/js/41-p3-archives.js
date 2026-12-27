@@ -113,7 +113,7 @@ function echelle(c,x,yb,yt){const a=[x,yb],b=[x-10,yt],f=v=>T('bois',v),PL=BO.pl
 function pile4(c){const [px,py]=PILE,r=rn(301);c.fillStyle='rgba(3,10,30,.5)';c.beginPath();c.ellipse(px-4,py+21,80,9,0,0,TAU);c.fill();for(let i=0;i<5;i++)tome(c,px+18+i*1.5,py+8-i*9.4,48-i*3,9,-4,3.4,['cuir3','cuir0','cuir5','cuir2','cuir1'][i],.38,1);
   const P=[[px-76,py+22],[px-60,py+2],[px-30,py-15],[px-6,py-21],[px+18,py-12],[px+32,py+6],[px+46,py+22]];lisse(c,P,1);c.fillStyle=T('papier',.34);c.fill();const F=[];for(let i=0;i<110;i++){const a=r()*Math.PI,q=Math.sqrt(r());F.push([px-12+Math.cos(a)*60*q,py+18-Math.sin(a)*36*q,(r()-.5)*1.5,r()])}F.sort((a,b)=>a[1]-b[1]);for(const [x,y,a,h] of F)feuille(c,x,y,a,.92,.42+.34*h+.16*(py-y)/30,h<.7)}
 /* peinte en dix temps : aucun ne fige l'image pendant le chargement */
-const PX_=[110,262,414,546,698,850],TR=[[0,1,1],[1,2,0],[3,4,0],[4,5,1]],SALLE=[c=>{c.fillStyle=T('pierre',.06);c.fillRect(X0,0,WW,H);charpente(c)},
+const PX_=[110,262,414,546,698,850],TR=[[0,1,1],[1,2,0],[3,4,0],[4,5,1]],SALLE=[c=>{c.fillStyle=T('pierre',.06);c.fillRect(X0,0,WW,H);charpente(c);/* la panne de devant, où pend le lustre */for(let i=0;i<4;i++)BO.planche(c,BO.rectP(X0+WW*i/4,-6,WW/4,13),320,22,.3,i+61,{noeud:1});c.fillStyle=T('bois',.02);c.fillRect(X0,7,WW,4);K4.CH().attache(c,DEC_T.lustre.x-116,10,4.6,.32)},
   c=>{rangs(c,null,[BX0,TY,BX1-BX0,BY-TY],20,40,(x,y)=>.09+.34*cla(x,y),41,{bruit:.06,joint:.02,touche:.05});B(c,null,[330,60,300,300],50,'rgba(150,210,230,.08)',51,-.5,80,12)},
   ...TR.map(([a,b,k])=>c=>{const x0=PX_[a]+13,x1=PX_[b]-13;travee(c,x0,x1,TY+16,146,2,x0|0,.9);if(k)allee(c,x0+16,x1-16,220,BY,x0+9|0);else travee(c,x0,x1,212,BY-3,4,x0*3+1|0,1)}),
   c=>{fenetre(c);coursive4(c,PX_[0]+11,PX_[2]-11,3);coursive4(c,PX_[3]+11,PX_[5]-11,4);},c=>flanc4(c,-1),c=>flanc4(c,1),c=>{for(const [x,k] of [[110,.42],[262,.66],[414,1],[546,1],[698,.66],[850,.42]])colonne(c,x,1,k,TY+10)},
@@ -134,12 +134,12 @@ function bas(){return LB.cacheLayer(WW,130,c=>{c.translate(E,-410);const G=(x,y,
   BO.planche(c,BO.pose([A,[A[0]+2,A[1]+11],[D[0],D[1]+11],D]),330,22,.3,45,{noeud:1,j:0});brise(c,[A,D],T('bois',.86),1.3);for(const u of [.08,.42,.76]){const p=m(A,D,u);BO.clou(c,p[0]+3,p[1]+5.6,1.9,.5,u*50|0,0)}glacons(c,826,960+E,490,20,143,15)}
   /* encrier gelé, plume prise dans la glace */
   c.save();c.translate(1004,456);c.fillStyle='rgba(3,8,22,.5)';c.beginPath();c.ellipse(-3,1,24,4,0,0,TAU);c.fill();poly(c,[[-15,0],[-12,-20],[12,-20],[15,0]],T('verre',.14));poly(c,[[-13,-2],[-10,-18],[-2,-18],[-4,-2]],T('verre',.5));poly(c,[[-8,-20],[8,-20],[7,-27],[-7,-27]],T('fer',.36));neige(c,-11,11,-27,4,145,-1);cristal(c,10,-4,.7,22,4,0);cristal(c,-11,0,-.5,16,3.4,0);c.restore()},{k:kM(1.25)})}
-const Q=cuve('salle',{salle,bas,lus:P2D.lustre},['p3','intro','outro']);
+const Q=cuve('salle',{salle,bas,lus:P2D.lustre,lch:()=>LB.cacheLayer(24,28,c=>{K4.CH().fil(c,[[12,4],[12,25]],4.2,.6)},{k:2})},['p3','intro','outro']);
 return{livres,feuille,cla,travee,colonne,glac:glacons,E,X0,WW,Q,og}})();
 if(!K4.R.verre)Object.assign(K4.R,{verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4']});
 /* ---------- la vie de la salle : lustre, neige par la vitre, givre en suspens, gouttes, rouleau ---------- */
 const roomBack=(c,T)=>{LUX.note(c);const Q=A4.Q;c.drawImage(Q.salle,A4.X0,0,A4.WW,H);
-  {const a=.045*Math.sin(T*.85)+.015*Math.sin(T*2.1);c.save();c.translate(DEC_T.lustre.x-116,-26);c.rotate(a);P1D.chaine(c,[0,0],[0,58],0,.6);c.drawImage(Q.lus,-75,48,150,140);c.restore()}
+  {const a=.045*Math.sin(T*.85)+.015*Math.sin(T*2.1);c.save();c.translate(DEC_T.lustre.x-116,10);c.rotate(a);c.drawImage(Q.lch,-12,-4,24,28);c.drawImage(Q.lus,-75,14,150,140);c.restore()}
   {const r=rn(9);c.fillStyle='#eef8f2';c.beginPath();for(let i=0;i<34;i++){const v=lp(16,30,r()),u=(T*v/150+r())%1,x=440+u*lp(-80,110,r())+Math.sin(T*.8+i)*7,y=266+u*150,s=(.7+r()*1.1)*Math.sin(u*Math.PI);c.moveTo(x+s,y);c.arc(x,y,Math.max(.1,s),0,TAU)}c.fill()}
   for(const [x,y,P,o] of DEC_T.drip){const u=((T+o)%P)/P;if(u<.16){const k=u/.16;c.fillStyle='#d6eef0';c.beginPath();c.ellipse(x,y+k*k*(BY+20-y),1.1,3.4,0,0,TAU);c.fill()}else if(u<.24)LB.fx.gerbe(c,x,BY+22,(u-.16)/.08,6,12,'#d6eef0',x)}
   {const K=DEC_T.scroll,u=T%K.every;if(u<1.6){const k=u<.7?0:u-.7,x=K.x+ez(u/.7)*8,y=K.y+k*k*330;if(y<BY+26){c.save();c.translate(x,y);c.rotate(k*5);c.fillStyle=K4.T('papier',.5);c.fillRect(-8,-2.6,16,5.2);c.fillStyle=K4.T('papier',.86);c.fillRect(-8,-2.6,16,1.6);c.restore()}}}
