@@ -30,17 +30,17 @@ function sceneP(c,t){const p=S.p,F=p.F,C=C7P,SL=C.SL,I=C.IMP_,T=heureP(),calme=L
   /* le souffle, et le chemin qu'il fait faire aux plis */const v=Math.max(L.reduce((m,o)=>m+(o.s.vent?o.s.vent(o.u):0),0),I.vent(F,T));p.vent=(p.vent||0)+v*Math.min(.05,Math.max(0,T-(p.vt||T)));p.vt=T;
   SL.zoom=V[0];SL.cam(c,...V);SL.vent=[v,p.vent];
   if(!fixe){const sx=[...F.sec,...I.secousse(F)].reduce((m,[h,k])=>{const d=T-h;return d>0&&d<.5?m+Math.sin(d*70)*k*Math.pow(1-d/.5,2):m},0);c.translate(sx,Math.abs(sx)*.5)}
-  const a=t,pose=F.P(T),ba=L.reduce((m,o)=>m+(o.s.ba?o.s.ba(o.u):0),p.R?p.R.r.F.ba(T-p.R.t0):.012*Math.sin(T*.7));F.sansQ=()=>L.some(o=>o.s.sansQ&&o.s.sansQ(o.x.g!=null?Math.min(o.u,1.4):o.u)&&(o.x.g==null||o.x.g<1.7));
+  const a=t,pose=F.P(T),ba=L.reduce((m,o)=>m+(o.s.ba?o.s.ba(o.u):0)+(o.x.g!=null&&o.s.contre.ba?o.s.contre.ba(o.x.g):0),p.R?p.R.r.F.ba(T-p.R.t0):.012*Math.sin(T*.7));F.sansQ=()=>L.some(o=>o.s.sansQ&&o.s.sansQ(o.x.g!=null?Math.min(o.u,1.4):o.u)&&(o.x.g==null||o.x.g<1.7));
   /* il est battu : le sort en cours s'éteint */const vie=p.mort==null?1:1-borne((T-p.mort-.25)/P2T.mort.eteint),fait=f=>{if(vie<=0)return;c.save();c.globalAlpha=vie;f();c.restore()};
   /* la rage en cours : ses plans (planche, rage) ; quand nous tombons, elle s'éteint avec le reste */let D=null;if(p.R)p.R.r.f(c,T-p.R.t0,a,(c_,F_,t_,a_,d)=>{D=d});
   SL.decor(c,a,{sc:.5,tir:pose.tir,ba});C.sol(c,D?Math.max(D.n1*(p.us||!p.R.v.nc?1:0),p.us?1:0):p.us?1:0,D?D.n2:0);I.dos(c,F,T);const ombre=p.so?C.versFond(c,T-p.so.o,a,C.w(T-p.so.o,P2E.prise,P2E.prise+1)):null;if(D)fait(()=>D.fond(c));if(ombre)ombre();I.dev(c,F,T,1);
   const ch=L.find(o=>o.q.n==='chaine');if(ch)ch.s.reste(c,ch.u,F,ch.x);else if(F.deja||p.L.some(q=>q.n==='chaine')&&F.deja)SO.chaine.reste(c,-1,F,null);
   fait(()=>{for(const o of vus)if(o.s.marque)o.s.marque(c,o.u,o.x)});
-  const corps=C.premier(c,F,T,a),essai=p.sc&&p.sc.E;for(const q of p.R&&!p.R.v.nc?[...p.restes,p.R]:p.restes)q.r.restes(c,T-q.t0);if(D)fait(()=>D.mil(c));if(p.so)C.versMil(c,F,T,p.so.o,a,corps);if(essai)essai.dos(c,F,T);fait(()=>{for(const o of vus)if(o.s.dos)o.s.dos(c,o.u,o.x)});
+  const corps=C.premier(c,F,T,a),essai=p.sc&&p.sc.E;for(const q of p.R&&!p.R.v.nc?[...p.restes,p.R]:p.restes)q.r.restes(c,T-q.t0);if(D)fait(()=>D.mil(c));if(p.so)C.versMil(c,F,T,p.so.o,a,corps);if(essai)essai.dos(c,F,T);fait(()=>{for(const o of vus){if(o.s.dos)o.s.dos(c,o.u,o.x);/* l'esprit du contre : devant le Premier, derrière le Veilleur */const CT=o.q.CT;if(o.x.g!=null&&CT&&CT.dos)CT.dos(c,o.x.g,o.x)}});
   const v_=veilleurP(c,t,T);I.dev(c,F,T);if(D)fait(()=>D.dev(c,null,v_));if(essai)essai.dev(c,F,T);
   fait(()=>{for(const o of vus){const r=p.G.find(g=>g.i===p.L.indexOf(o.q)&&g.k==='tenir'&&g.vortex),x=o.x;
       if(r&&r.res==='ok'&&x.g==null){/* relâchée sans contre, la boule se dénoue et s'envole */const d=gt-r.fini;if(o.q.n!=='eclats')o.s.dev(c,o.u,Object.assign({},x,{tient:false}));if(d<P2T.denoue)SO.eclats.dev(c,C.EC.rel+d,Object.assign({},x,{court:true,tient:true}));continue}
-      o.s.dev(c,o.u,x);if(x.g!=null)(o.q.CT||o.s.contre).dev(c,x.g,x);if(x.uM!=null)o.s.rate.dev(c,o.u-x.uM,x)}
+      o.s.dev(c,o.u,x);if(x.g!=null){x.l=v_.l;(o.q.CT||o.s.contre).dev(c,x.g,x)};if(x.uM!=null)o.s.rate.dev(c,o.u-x.uM,x)}
     for(const h of p.coups){const d=T-h;if(d<1.5)C.choc(c,[C.HX+8,C.GY-40],d,.8,-2,17,C.BLC)}});p.coups=p.coups.filter(h=>T-h<2);if(p.mort!=null)C.acheve(c,F,T,p.mort+P2T.mort.coup);
   SL.avant(c,a)}
 /* rassis sur son trône, derrière la carte de défaite ; la caméra va le chercher à droite, aussi loin que la largeur de l'écran le permet sans montrer le bord du décor (planche, sur et vise) */

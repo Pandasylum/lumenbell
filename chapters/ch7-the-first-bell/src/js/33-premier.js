@@ -61,11 +61,13 @@ function conclut(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],poids=
   const K=F.keys.filter(k=>k[0]<Math.min(tc+.02,T+.001)||!g.vortex&&k[0]<tc+.02);if(g.vortex)K.push([T+.002,Object.assign({},F.P(T))]);K.push(...decale(CT.clesH,tc).filter(k=>k[0]>K[K.length-1][0]+.001));pose2(F,K,T);
   F.av=F.av.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.av,tc));F.ar=F.ar.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.ar,tc));F.grand.relit(T);
   for(const [h,k] of CT.chocs){F.chocs.push([tc+h,k]);F.sec.push([tc+h,4*k])}q.tc=tc;p.sons=p.sons.filter(s=>s[0]<tc+.3);if(CT.bruits)p.sons=p.sons.concat(C.IMP_.sons({bruits:CT.bruits.map(([t,son,v])=>({t:tc+t,son,v}))})).sort((a,b)=>a[0]-b[0]);
-  p.contre={tc,CT,hit:tc+CT.h,fin:tc+CT.dur,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};p.suite=p.o+Math.max(p.contre.fin,p.contre.hit+LB.recup('ok',poids));LB.feats.unlock('k-riposte');
+  p.contre={tc,CT,hit:tc+CT.h,arrets:CT.arrets?CT.arrets.map(([h,d])=>[tc+h,d]):[],fin:tc+CT.dur,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};/* h0 : la pause se compte de l'ancien instant du coup. L'esprit frappe plus tard, le sort suivant ne bouge pas */p.suite=p.o+Math.max(p.contre.fin,tc+(CT.h0||CT.h)+LB.recup('ok',poids));LB.feats.unlock('k-riposte');
   if(pare){p.par=p.contre.par={k:'tap',n:'pare',t:p.o+tc+CT.taps[0],res:null};p.G=[p.par,...p.G]}}
 /* son trait est arrivé : bloqué, notre contre passe ; raté, il baisse sa garde et rien ne lui revient */
 function conclutPare(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],k=p.contre;p.par.vu=1;p.par=null;if(!p.rate){k.n=LB.hitDmg(1,LB.perfSeries(p.taps,p.parf));return}
   p.contre=null;q.rp=T-q.tc;pose2(F,[[T,Object.assign({},F.P(T))],[T+.75,{...C.B0}]],T);const ici=L=>L.filter((a,i)=>!i||a[0]<T);F.av=ici(F.av);F.ar=ici(F.ar);F.grand.relit(T);F.chocs=ici(F.chocs);F.sec=F.sec.filter(s=>s[0]<T);p.sons=p.sons.filter(s=>s[0]<T);p.suite=gt+LB.recup('rate',q.s.pause)}
+/* où va le second coup d'un contre parfait : sa tête, ou, si le contre le demande (crit : [délai, plus bas]), le buste là où le recul l'aura mis */
+function cibleP(){const k=S.p.contre,z=k&&k.CT&&k.CT.crit,q=C7P.corps(S.p.F,heureP()+(z?z[0]:0));return z?[q.torse[0],q.torse[1]+z[1]]:q.tete}
 function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();if(k.R)S.p.us=k.R.r.u1;TF.coup(P[0],P[1],LB.motion.reduced());vies();
   if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p2out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,2,{hp:S.hp,final:false})}}
 /* ---------- la défaite ---------- son sort s'éteint, il abat sa hache sur nous, puis repose sa hallebarde (planche, « La défaite ») */
@@ -86,5 +88,5 @@ function avanceP(dt){const p=S.p,e=gt-S.t0;S.dt=dt;if(!SOMMET.pret()){gt-=dt;ret
   if(S.mode==='dead'){if(e>=P2T.mort.coup+TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){if(sortP(T))return;const d=p.R?P2R.fin:TPS.ko;if(e>=(S.d.trial?Math.min(LB.scene.chute(),d):d))cartePhase();return}
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);
-  const k=p.contre;if(k){if(!k.parti&&T>=k.tc){k.parti=1;son('riposte')}if(!k.fait&&T>=k.hit){frappeP(k);if(S.mode!=='play')return}}
+  const k=p.contre;if(k){if(!k.parti&&T>=k.tc){k.parti=1;son('riposte')}/* l'image s'arrête un instant quand son bâton touche */while(k.arrets.length&&T>=k.arrets[0][0])LB.impact.stop(k.arrets.shift()[1]);if(!k.fait&&T>=k.hit){frappeP(k);if(S.mode!=='play')return}}
   if(p.G.length&&!p.G[0].vu)jugeP();else if(gt>=Math.max(p.suite,S.suite)&&!(k&&!k.fait))tourP()}

@@ -17,3 +17,7 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Marteler perdu à l'ultime : la rage finit sans autre geste, puis recommence en entier.
 - Combat du Premier essayé par robots et en images seulement, jamais sur le Redmi.
 - Choix du lot 3 acceptés par la Direction, à revoir quand Kevin jouera : trois sorts d'affilée une fois sur quatre (Difficile) ; huit appuis au marteler ; parade manquée = 1 PV et contre perdu ; entrée de 46 s la première fois, elle se passe ensuite.
+- Contres de l'esprit (27 déc. 2026) : essayés par robots et en images, jamais sur le Redmi ; l'esprit est maintenant à l'écran après chaque sort et pendant le marteler, poids non mesuré.
+- Contre parfait (critique) : la seconde explosion, commune à tout le jeu, reste là où était sa tête (éclats, cloche, chaîne) ; corrigé pour le rayon (`crit`).
+- Parade manquée : l'esprit finit d'avancer pendant qu'il se défait.
+- Esprits du final (planche) : quand la Désenchaînée lève sa barre, son bras cache un instant son visage.
