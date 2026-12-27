@@ -78,4 +78,4 @@ const BR7=(()=>{const {T,lp,cl,bz,TAU,poly}=K6;
    /* l'ourlet : un rouleau d'étoffe, clair dessus, sombre dessous */for(const [d,h,v] of [[-1.6,1.8,.86]]){const P=[],Q=[];for(let k=0;k<=8;k++){const s=-1+k/4,p=e(s,1);P.push([p[0],p[1]+d]);Q.push([p[0],p[1]+d+h])}poly(c,P.concat(Q.reverse()),T(r,v+(i>1?.06:-.04)))}}
   /* ce qui dépasse au-dessus du poing : l'étoffe repliée sur elle-même */for(const [x,y,w,h,v] of [[9,-19,6,10,.3],[3,-22,6,12,.6],[6,-19,3.6,10,.8]])poly(c,[[X+x-w,Y+y+h],[X+x-w*.9,Y+y+h*.3],[X+x-w*.2,Y+y-1.4],[X+x+w*.6,Y+y+.2],[X+x+w,Y+y+h*.5],[X+x+w*.8,Y+y+h]],T(r,v))};
  const serre=(L,bx,k)=>L.map((p,j)=>j<2?p:[bx+(p[0]-bx)*lp(1,k,j/3),p[1]]);
- return{nom,vu,der,pan,PR:PR_,LO,tend,coude,haut,bas,suit,cape,serre,main,canon,cubitiere}})();
+ return{os3,tourne,coque,nom,vu,der,pan,PR:PR_,LO,tend,coude,haut,bas,suit,cape,serre,main,canon,cubitiere}})();
