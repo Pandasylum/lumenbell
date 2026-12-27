@@ -21,6 +21,7 @@ js/33-premier.js
 js/34-p2-rages.js
 js/35-premier-rendu.js
 js/36-premier-scenes.js
+js/40-parties.js
 js/41-umbryn-tables.js
 js/43-umbryn.js
 js/45-umbryn-rendu.js

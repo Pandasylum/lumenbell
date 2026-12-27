@@ -8,39 +8,34 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 2 | The Watcher | Le Veilleur |
 | 3 | Trial by Frost | Épreuve du givre |
 | 4 | The Watcher | Le Veilleur |
-| 5 | Phase I | Phase I |
-| 6 | The Tower Remembers | La tour se souvient |
-| 7 | The portraits are well kept, and they bring back old memories. But when the Watcher walks up to the first one, the canvas starts to move. | Les portraits, bien entretenus, rappellent d'anciens souvenirs. Mais quand le Veilleur approche du premier, la toile se met à bouger. |
-| 8 | The portraits go still again. But higher up, a bell starts to ring, as if calling the Watcher to come up. | Les portraits retrouvent leur calme. Mais plus haut, une cloche se met à sonner, comme pour inviter le Veilleur à monter. |
-| 9 | The Watcher falls on the stairs. None of the portraits look away. | Le Veilleur tombe dans l'escalier. Aucun portrait ne détourne les yeux. |
-| 10 | Phase II | Phase II |
-| 11 | The First | Le Premier |
-| 12 | At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for him. | Au sommet, un vieil homme est assis au pied de son propre portrait. Quand il voit la lanterne du Veilleur, il se lève, comme s'il l'attendait. |
-| 13 | The First drops to one knee. He has found the one he was looking for, but his hands no longer obey him. | Le Premier pose un genou à terre. Il a trouvé celui qu'il cherche, mais ses mains ne lui obéissent plus. |
-| 14 | He goes back to his place. He will have to hold on a little longer. | Il regagne sa place. Il lui faudra tenir encore. |
-| 15 | “I can't hold on much longer… Come closer.” | « Je ne tiens plus… Approche. » |
-| 16 | Phase III | Phase III |
-| 17 | The Oath | Le serment |
-| 18 | The great bell rings, though no one has touched it. The First stands up straight, but something else is looking through his eyes. | La grande cloche sonne sans qu'on la touche. Le Premier se redresse, et ce n'est plus lui qui regarde. |
-| 19 | Nothing can destroy the shadow. The white light is holding it back, and it is time to choose. | Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir. |
-| 20 | The First cannot stop his own hand. | Le Premier ne peut arrêter sa propre main. |
-| 21 | They fall side by side, and nothing stands in the way anymore. | Ils tombent côte à côte, et plus rien ne barre la route. |
-| 22 | The last light fades, and the bells go silent. | La dernière lueur disparaît, et les cloches se taisent. |
-| 23 | Retry | Réessayer |
-| 24 | Skip › | Passer › |
-| 25 | Start | Commencer |
-| 26 | Defeat | Défaite |
-| 27 | Restart | Recommencer |
-| 28 | Retry phase | Réessayer la phase |
-| 29 | Phase I cleared | Phase I terminée |
-| 30 | Phase II cleared | Phase II terminée |
-| 31 | Phase III cleared | Phase III terminée |
-| 32 | Continue | Continuer |
-| 33 | Victory | Victoire |
-| 34 | Play again | Rejouer |
-| 35 | Time | Temps |
-| 36 | Hits taken | Coups subis |
-| 37 | Perfects | Parfaits |
-| 38 | Best time | Meilleur temps |
-| 39 | Chapter  | Chapitre  |
-| 40 | TO WRITE | À ÉCRIRE |
+| 5 | TO WRITE | À ÉCRIRE |
+| 6 | Phase I | Phase I |
+| 7 | The Tower Remembers | La tour se souvient |
+| 8 | Phase II | Phase II |
+| 9 | The First | Le Premier |
+| 10 | At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for him. | Au sommet, un vieil homme est assis au pied de son propre portrait. Quand il voit la lanterne du Veilleur, il se lève, comme s'il l'attendait. |
+| 11 | The First drops to one knee. He has found the one he was looking for, but his hands no longer obey him. | Le Premier pose un genou à terre. Il a trouvé celui qu'il cherche, mais ses mains ne lui obéissent plus. |
+| 12 | He goes back to his place. He will have to hold on a little longer. | Il regagne sa place. Il lui faudra tenir encore. |
+| 13 | “I can't hold on much longer… Come closer.” | « Je ne tiens plus… Approche. » |
+| 14 | Phase III | Phase III |
+| 15 | The Oath | Le serment |
+| 16 | The First cannot stay his own hand. | Le Premier ne peut arrêter sa propre main. |
+| 17 | They fall side by side, and nothing bars the way. | Ils tombent côte à côte, et plus rien ne barre la route. |
+| 18 | Retry | Réessayer |
+| 19 | Skip › | Passer › |
+| 20 | Start | Commencer |
+| 21 | Defeat | Défaite |
+| 22 | Restart | Recommencer |
+| 23 | Retry phase | Réessayer la phase |
+| 24 | Phase I cleared | Phase I terminée |
+| 25 | Phase II cleared | Phase II terminée |
+| 26 | Phase III cleared | Phase III terminée |
+| 27 | Continue | Continuer |
+| 28 | Victory | Victoire |
+| 29 | Play again | Rejouer |
+| 30 | Time | Temps |
+| 31 | Hits taken | Coups subis |
+| 32 | Perfects | Parfaits |
+| 33 | Best time | Meilleur temps |
+| 34 | Chapter  | Chapitre  |
+| 35 | TO WRITE | À ÉCRIRE |

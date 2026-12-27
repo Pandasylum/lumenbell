@@ -25,8 +25,8 @@ for(const k in DIFFS){DIFFS[k]=LB.diff.apply(BASE[k]||k,DIFFS[k]);DIFFS[k].bd=LB
 {const G=[],pose=LB.esprit.guide;LB.esprit.guide=f=>{G.push(f);pose(()=>{for(const g of G){const v=g();if(v)return v}return null})}}
 let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur image d'un coup */
 /* état d'une partie, remis à neuf à chaque phase */
-function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),bd=ph===1?d.bd1:d.bd,pv=ph===3?bd.hp3:bd.hp;
-  return Object.assign({key,dk,d,ph,bd,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
+function neuf(key,ph,part){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),bd=ph===1?d.bd1:d.bd,pv=ph===3?bd.hp3:bd.hp;
+  return Object.assign({key,dk,d,ph,part:part||1,bd,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
     pl:LB.hero.create(),held:false,pressT:-9,dome:LB.tenir.neuf({fatigue:()=>LB.HERO_T.release.fatigue[dk],bris:()=>son('casse')}),suite:0,shake:0,hurtT:-9,
     dt:0,m:ph===1?neufM():null,p:ph>1?neufP():null,t0:gt,runT:0,hits:0,perfects:0},LB.rageState.fresh())}
 let S;
