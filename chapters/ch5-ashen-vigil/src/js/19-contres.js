@@ -17,8 +17,8 @@ const charge=(c,L,u,H)=>{if(u<=0||u>=H+.3)return;const k=ez(S(u,0,.22))*(1-S(u,H
 /* trait de lumière qui court le long d'une fonction q(v) */
 const trait=(c,q,a,b,t,z)=>{if(b-a<.02)return;fx.ruban(c,v=>q(v)[0],v=>q(v)[1],a,b,z||1.2,t,RUBO);if(b<1){const p=q(b);fx.etoile(c,p[0],p[1],15*(z||1.2),6,t*8,'#fffaf0',.34)}};
 const courbe=P=>v=>{const n=P.length-1,m=cl(v)*n,i=Math.min(n-1,m|0),f=m-i,a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(n,i+2)],g=j=>.5*(2*b[j]+(d[j]-a[j])*f+(2*a[j]-5*b[j]+4*d[j]-e[j])*f*f+(3*b[j]-a[j]-3*d[j]+e[j])*f*f*f);return[g(0),g(1)]};
-/* braises mates : losanges qui partent, montent et s'éteignent */
-const braises=(c,x,y,d,n,v,seed,dir,ouv,vie,col,g)=>{if(d<0||d>vie*1.25)return;for(let j=0;j<2;j++){c.fillStyle=j?'#ffe8b0':col||'#f0a040';c.beginPath();for(let i=j;i<n;i+=2){const D=vie*(.55+.7*H2(i,seed+4)),k=d/D;if(k>=1)continue;const a=dir+(H2(i,seed)-.5)*ouv,s=v*(.25+.95*H2(i,seed+1)),f=(1-Math.exp(-2.8*d))/2.8,X=x+Math.cos(a)*s*f+Math.sin(d*6+i)*5*k,Y=y+Math.sin(a)*s*f+(g==null?120:g)*d*d*.5,z=(1.5+3.6*H2(i,seed+2))*(1-k*k),q=i+d*5,C=Math.cos(q)*z,Z=Math.sin(q)*z;c.moveTo(X-C*1.8,Y-Z*1.8);c.lineTo(X+Z,Y-C);c.lineTo(X+C*1.8,Y+Z*1.8);c.lineTo(X-Z,Y+C)}c.fill()}};
+/* braises : les flammèches de tout le jeu (LB.matiere), la tête en avant, la queue qui traîne derrière */
+const braises=(c,x,y,d,n,v,seed,dir,ouv,vie,col,g)=>{if(d<0||d>vie*1.25)return;const N=Math.ceil(n*.62);for(let i=0;i<N;i++){const D=vie*(.55+.7*H2(i,seed+4)),k=d/D;if(k>=1)continue;const a=dir+(H2(i,seed)-.5)*ouv,s=v*(.25+.95*H2(i,seed+1)),e=Math.exp(-2.8*d),f=(1-e)/2.8,G=g==null?120:g,X=x+Math.cos(a)*s*f+Math.sin(d*6+i)*5*k,Y=y+Math.sin(a)*s*f+G*d*d*.5,vx=Math.cos(a)*s*e,vy=Math.sin(a)*s*e+G*d;meche5(c,X,Y,Math.atan2(-vy,-vx),(7+13*H2(i,seed+2))*(1-k*k)*(1+Math.min(.7,Math.hypot(vx,vy)/900)),i,d,col==='#ffcf7a'?'or':'feu')}};
 /* nappe de flammes, celles de tout le jeu : F = [x, pied, demi-largeur, hauteur, phase] */
 const feu=(c,F,t,a,tons)=>{const g=c.globalAlpha;c.globalAlpha=g*(a==null?1:a);LB.matiere.flammes(c,F,t,LB.matiere.rampe(tons||AMB5));c.globalAlpha=g};
 /* bloc de pierre taillée, trois tons, comme les pavés de la phase I */

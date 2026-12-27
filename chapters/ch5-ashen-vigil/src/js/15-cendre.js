@@ -1,6 +1,8 @@
 /* ================= Matière des sorts de la phase I : la cendre et le fer =================
    La cendre est mate : gris à ombres chaudes, trois tons, volume peint (jour en haut à gauche). Aucune traînée de couleur, aucun contour : un sort se lit à ce qu'il soulève.
    Tout est fonction du temps : on peut s'arrêter et revenir. */
+/* une flammèche du jeu (LB.matiere.flammeche), cuite dans six de ses battements puis reposée : tête en x, y, queue vers a, longueur l. ton : 'feu', 'or', ou 'lumen' (l'argent de Cendre-Argent) */
+const MECH5={},meche5=(c,x,y,a,l,s,t,ton)=>{if(l<1.5)return;const L=MECH5[ton]||(MECH5[ton]=LB.cacheLayer(192,28,z=>{for(let i=0;i<6;i++){z.save();z.beginPath();z.rect(i*32,0,32,28);z.clip();LB.matiere.flammeche(z,i*32+6,14,0,21,i*1.9,i*.11,ton==='lumen'?K5.R.argent.slice(-5):ton);z.restore()}},{k:2})),i=(Math.floor(t*14)+s*5)%6,e=L.width/192,k=l/21;c.save();c.translate(x,y);c.rotate(a);c.drawImage(L,i*32*e,0,32*e,28*e,-6*k,-14*k,32*k,28*k);c.restore()};
 const CD=(()=>{const {T,TAU,cl,lp,rn,poly,brise,lisse,ligne}=K5,PI=Math.PI,H2=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},ez=u=>{u=cl(u);return u*u*(3-2*u)};
 /* ton de la cendre selon l'endroit : plein jour sous la brèche, pénombre ailleurs, un peu de chaud près du Veilleur */
 const jour=x=>.5+.16*ez((x-470)/140)*(1-ez((x-960)/90));
