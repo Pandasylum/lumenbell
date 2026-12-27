@@ -9,6 +9,7 @@ js/04-sfx.js
 js/06-tables.js
 js/08-images.js
 js/10-montee.js
+js/10-kit7.js
 js/11-premier.js
 js/12-decor.js
 js/13-umbryn.js

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """C7, phase III, troisième partie : porte dans le jeu les huit attaques et le choix (docs/planches/src-c7-p3, partie3.js), sans les recopier à la main.
-Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_umbryn3.py
-La planche est assemblée (build.py), tools/c7_arbre.js n'en garde que ce que le final appelle, et chapters/ch7-the-first-bell/src/js/14-umbryn-final.js est écrit.
+Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_kit.py
+bruts() assemble la planche (build.py) et y pose ses crochets, c7_kit.py écrit chapters/ch7-the-first-bell/src/js/14-umbryn-final.js, puis finit() l'arrange.
 C7F_() fabrique un exemplaire neuf du dessin : tous ses calques sont suivis (toile) et rendus d'un coup en quittant la partie (rendsF), rien ne survit d'une partie à l'autre.
 Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer."""
 import sys,subprocess,importlib.util
 sys.dont_write_bytecode=True
+import c7_premier as P2_
 from c7_premier import R,C7,T,un
 P3=R/'docs/planches/src-c7-p3'
 RACINES='FINAL,initF,GARDE,RD,HX,GY,SAUT,w,sm'.split(',')
-def main():
+def bruts():
     sys.path.insert(0,str(P3));sp=importlib.util.spec_from_file_location('c7p3',P3/'build.py');B=importlib.util.module_from_spec(sp);sp.loader.exec_module(B)
     js=B.script(3)
     a="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"
@@ -29,7 +30,6 @@ def main():
     haut=haut.replace(e_,e_.replace('-170,-140,1300,680','-420,-300,1900,1100'));bas=bas.replace(e_,e_.replace('-170,-140,1300,680','-420,-300,1900,1100'))
     for t_ in ("*Math.sin(t*7))})`;c.fillRect(",):
         haut=haut.replace(t_+'-170,-140,1300,680',t_+'-420,-300,1900,1100');bas=bas.replace(t_+'-170,-140,1300,680',t_+'-420,-300,1900,1100')
-    haut=haut.replace('fillRect(-190,-160,1340,740)','fillRect(-420,-300,1900,1100)');bas=bas.replace('fillRect(-190,-160,1340,740)','fillRect(-420,-300,1900,1100)')
     haut=haut.replace('fillRect(-300,-300,1600,1100)','fillRect(-420,-300,1900,1100)');bas=bas.replace('fillRect(-300,-300,1600,1100)','fillRect(-420,-300,1900,1100)')
     # les cailloux qui dérivent (un quart des traits de l'image) : chacun est gardé en image et ne se repeint que quand il a tourné, une dizaine de fois par seconde ; il se déplace à chaque image
     r='function roc(c,x,y,z,a,i,som){';ou='haut' if r in haut else 'bas';src=un(haut if ou=='haut' else bas,r,'''const ROC={};function roc(c,x,y,z,a,i,som){const m=c.getTransform(),q=Math.min(3,Math.hypot(m.a,m.b)),n=i+(som?'s':'')+(z>6?'g':'p'),R=1.9*z+2,W=Math.ceil(2*R*q),o=ROC[n]||(ROC[n]={e:document.createElement('canvas')});
@@ -38,12 +38,10 @@ def main():
 function roc_(c,x,y,z,a,i,som){''')
     if ou=='haut':haut=src
     else:bas=src
-    (T/'b.js').write_text(bas,encoding='utf-8')
-    subprocess.run(['node',R/'tools/c7_arbre.js','--bloc',T/'b.js',T/'b2.js',','.join(RACINES)],check=True)
-    js="const P_={};\n"+haut+"{\n"+(T/'b2.js').read_text(encoding='utf-8')+"\nObject.assign(P_,{"+','.join(RACINES)+"});}\n"
-    out=T/'brut.js';out.write_text(js,encoding='utf-8');print('réuni :',len(js))
-    S=C7/'src/js/14-umbryn-final.js'
-    subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7F','--titre',"l'Umbryn, troisième partie : les huit attaques, puis le choix",'--source','tools/c7_umbryn3.py','--planche','docs/planches/src-c7-p3',out,S,'P_'],check=True)
+    # les outils communs sont ceux du kit ; les esprits et la forme finale, plus bas, gardent les leurs
+    a="\nconst K6=(()=>{";i=haut.index(a,haut.index(a)+1)
+    return P2_.outils(haut[:i])+haut[i:],bas,RACINES
+def finit(S):
     # un exemplaire par partie jouée : une fabrique, et chaque calque passe par la liste TOILES
     s=S.read_text(encoding='utf-8');s=un(s,"const C7F=(()=>{'use strict';","const C7F_=TOILES=>{'use strict';const toile_=garde=>{const e=document.createElement('canvas');e.width=e.height=1;e.__g=garde;TOILES.push(e);return e},calque_=(w,h,f,o)=>{const e=LB.cacheLayer(w,h,f,Object.assign({},o,{jet:true}));e.__g=o&&o.garde;TOILES.push(e);return e},rogne_=(e,x,y,w,h)=>{/* une grande image posée en x, y, w, h : on n'en garde que la partie peinte */const n=8,a=Math.ceil(e.width/n),b=Math.ceil(e.height/n),q=document.createElement('canvas');q.width=a;q.height=b;const g=q.getContext('2d',{willReadFrequently:true});g.drawImage(e,0,0,a,b);const D=g.getImageData(0,0,a,b).data;let l=a,t=b,r=-1,d=-1;for(let j=0;j<b;j++)for(let i=0;i<a;i++)if(D[(j*a+i)*4+3]){l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);d=Math.max(d,j)}LB.mem.zero(q);l=Math.max(0,l-2)*n;t=Math.max(0,t-2)*n;r=Math.min(e.width,(r+3)*n);d=Math.min(e.height,(d+3)*n);const o=toile_(),k=w/e.width,m=h/e.height;o.width=Math.max(1,r-l);o.height=Math.max(1,d-t);o.getContext('2d').drawImage(e,-l,-t);LB.mem.zero(e);o.__r=[x+l*k,y+t*m,o.width*k,o.height*m];return o},vu_=e=>{if(!e.width){TOILES.perdues=(TOILES.perdues||0)+1;e.width=e.height=1}e.__k=TOILES.k;return e};")
     assert s.endswith("\nreturn P_})();\n"),s[-40:]
@@ -55,8 +53,7 @@ function roc_(c,x,y,z,a,i,som){''')
     s=s.replace('{k:kM(k)});L._b=','{k:kM(k),garde:1});L._b=')
     # les grandes images qu'une attaque garde pour elle se repeignent si une autre les redemande
     for a,b in (("return c=>{L=L||fais();c.drawImage(L,-170,-140,1300,880)}","return c=>{L=L&&L.width?L:rogne_(fais(),-170,-140,1300,880);c.drawImage(L,...L.__r)}"),("return c=>{L=L||FIN.avec(","return c=>{L=L&&L.width?L:rogne_(FIN.avec("),("return e});c.drawImage(L,-370,-140,1700,880)}","return e}),-370,-140,1700,880);c.drawImage(L,...L.__r)}"),("if(L[n])return L[n];const S=n?PANS","if(L[n]&&L[n].width)return L[n];const S=n?PANS"),("if(IM[n])return IM[n];const L={B:","if(IM[n]&&IM[n].e.width)return IM[n];const L={B:"),("return()=>L||(L=FIN.avec(","return()=>L&&L.width?L:(L=FIN.avec("),("return()=>I||(I=FIN.avec(","return()=>I&&I.width?I:(I=FIN.avec(")):s=un(s,a,b)
-    s=un(s,"ESP.guide(","(f=>{P_.guide=f})(");S.write_text(s,encoding='utf-8')
+    S.write_text(s,encoding='utf-8')
     # vu_ note l'attaque où une image a servi : 53-final.js rend celles des attaques passées ; perdues compte celles qu'on redemande à tort (tests/ch7-p3-final.js)
     subprocess.run(['node',R/'tools/c7_vues.js',S],check=True)
-    print(S.stat().st_size)
-if __name__=='__main__':main()
+if __name__=='__main__':import c7_kit;c7_kit.main()
