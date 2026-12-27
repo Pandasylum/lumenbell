@@ -38,11 +38,11 @@ function conclutR(){const p=S.p,R=p.R,o=p.o+R.t0;
   if(p.rate){p.G.forEach(g=>{g.vu=1});p.suite=Math.max(o+R.r.bout+P2R.garde,gt+LB.recup('rate'));return}
   /* il a rattrapé la boule : on la repousse d'abord */if(R.r.mart&&!R.v.m){const t=o+R.r.mart.t;R.v.m={n:P2M.nb,L:[],B:[],but:0,der:t,z:null,perd:null,tot:0};refaitR();p.G.push({k:'mart',n:'mart',t,res:null});return}
   const a=o+R.r.op;p.G.push({k:'percer',n:'percer',o:a,t:a,fin:a+P2R.ouvre[S.dk],res:null})}
-function perceR(g){if(S.ph===3)return perceU(g);const p=S.p,R=p.R;g.res='ok';p.perce=gt;R.v.tp=heureR();refaitR();p.der=null;p.G.forEach(g=>{g.vu=1});const r=R.r,t0=R.t0;LB.tuto.note('pierce');LB.feats.unlock('5-percer');LB.feats.unlock('k-riposte');
+function perceR(g){if(S.ph===3)return jeu3().perce(g);const p=S.p,R=p.R;g.res='ok';p.perce=gt;R.v.tp=heureR();refaitR();p.der=null;p.G.forEach(g=>{g.vu=1});const r=R.r,t0=R.t0;LB.tuto.note('pierce');LB.feats.unlock('5-percer');LB.feats.unlock('k-riposte');
   p.contre={R,arrets:r.choc==null?[]:[[t0+r.choc,P2R.arret]],tc:t0+r.tc,hit:t0+r.zb,fin:t0+r.t2+P2R.retour,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};p.suite=p.o+Math.max(p.contre.fin,p.contre.hit+LB.recup('ok'))}
 function manqueR(g){const p=S.p,R=p.R;g.res='rate';R.v.nc=true;R.v.manque=heureR();LB.parfait.fin();refaitR();p.G.forEach(g=>{g.vu=1});p.suite=gt+Math.max(P2R.garde,LB.recup('rate'))}
 /* marteler : les règles de la montée (M7M) ; chaque appui repousse la boule, il regagne entre deux ; sans appui, le bouclier cède et elle nous traverse */
-function appuieMart(g){if(S.ph===3)return appuieU(g);const m=S.p.R.v.m;S.pressT=gt;if(gt<g.t)m.tot=1;else pousseP(m)}
+function appuieMart(g){if(S.ph===3)return jeu3().appuie(g);const m=S.p.R.v.m;S.pressT=gt;if(gt<g.t)m.tot=1;else pousseP(m)}
 function pousseP(m){m.but+=(1+M7M.dr*(m.n-1)/M7M.cad)/m.n;m.der=gt;m.L.push(heureR());m.B.push(Math.min(1,m.but));son('pousse',.7+.3*borne(m.but));refaitR()}
 function marteleP(g){const m=S.p.R.v.m;if(m.tot){m.tot=0;pousseP(m)}const rep=gt-m.der;m.but=Math.max(0,m.but-S.dt*(rep>M7M.souple?M7M.retour:M7M.dr));
   if(rep>=LB.marteler.BRAS.brise){m.perd=heureR();son('casse');rateP(g);return}
