@@ -12,7 +12,9 @@ Fait, dans la pièce commune (`LB.matiere`) :
 - vague : corps, courants, rouleau, nappe, crête et écume, face creuse continue du pied à la lèvre, avec les filets et les plis du jet ; forme refaite ;
 - `jaillit` et `soude` : une seule façon de lancer un liquide en l'air (eau du C2, encre du C4, lave du C1) ;
 - C2 : l'écume du quai et la mort de la Voix passent à cette gerbe ;
-- C1 : crinière à huit tons, `tornade` commune à trois spires, gerbe de lave à six tons.
+- `jaillit` (eau) : une masse claire qui se soulève, des gerbes minces qui la dépassent, un pied qui se fond dans l'eau, des gouttes ;
+- `creve` : un liquide qui éclate en l'air s'ouvre de tous côtés (encre du C4, phase III ; la gerbe y serait coupée à plat) ;
+- C1 : crinière à huit tons, `tornade` commune de feu plein (rouge au bord, vif au cœur) à spires inégales faites de flammes, gerbe de lave à six tons.
 
 Gestes, temps, contacts, dégâts et sons inchangés.
 
