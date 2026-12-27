@@ -16,8 +16,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Phase III, partie 2, lot 2 : rages, ultime, voûte qui s'ouvre (`docs/decisions/2026-12-27-c7-umbryn-p2-rages.md`)
 - [x] Phase III, partie 2, lot 3 : Facile et Difficile (`docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md`)
 - [x] Intro et entrée de la phase I (`docs/decisions/2026-12-27-c7-intro-code.md`)
-- [x] Trois fins (`docs/decisions/2026-12-27-c7-fins-code.md`)
-- [ ] Musiques des trois fins (places prêtes, `64-music.js`) ; septième palier
+- [x] Trois fins et leurs musiques (`docs/decisions/2026-12-27-c7-fins-code.md`)
+- [ ] Septième palier
 
 ## Où est quoi (`src/js/`)
 - `10-montee.js` : les six salles, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_montee.py` depuis `docs/planches/src-c7-*`. Jamais retouché à la main : changer la planche, ou un crochet de l'outil. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.

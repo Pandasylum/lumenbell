@@ -1,9 +1,9 @@
 /* ---------- intro et outro (LB.cine) ---------- les plans sont dessinés (62-films-dessin.js, joués par 63-films.js), les textes validés (docs/decisions/2026-12-26-c7-textes-des-fins.md).
-   FINS : sept plans par fin, [durée (s), anglais, français, {de, sons, mer, fin}] ; durée : celle du dessin. de : la légende attend cet instant (.5 sinon), pour ne pas couvrir le coup ; sons : [bruit de SFX, instant] ; mer : la mer s'entend tant que le plan dure ; fin : le dernier mot du jeu paraît, le plan dure alors FIN7.reste s de plus. */
-const FIN7={reste:1.5,mer:.35},FINS={
+   FINS : sept plans par fin, [durée (s), anglais, français, {de, sons, mer, fin}] ; durée : celle du dessin. de : la légende attend cet instant (.5 sinon), pour ne pas couvrir le coup ; dit : une phrase à la fois, chacune sa fenêtre : la légende tient sur une ligne, sous les personnages ; sons : [bruit de SFX, instant] ; mer : la mer s'entend tant que le plan dure ; fin : le dernier mot du jeu paraît, le plan dure alors FIN7.reste s de plus. */
+const FIN7={reste:1.5,mer:.35,ecart:.15},FINS={
     partager:[
      [15,'At the top of the last tower, the Watcher has rung the great bell. The well has closed over the shadow, and the First is free of his chains.',
-      "Au sommet de la dernière tour, le Veilleur a sonné la grande cloche. Le puits s'est refermé sur l'ombre, et les chaînes du Premier sont tombées.",{de:5.4,sons:[['grosse',3.55],['chaineF',9.3]]}],
+      "Au sommet de la dernière tour, le Veilleur a sonné la grande cloche. Le puits s'est refermé sur l'ombre, et les chaînes du Premier sont tombées.",{dit:[[5.4,9.9,1],[10,14.5,1]],sons:[['grosse',3.55],['chaineF',9.3]]}],
      [15,'On the mountain, the beacon burns brighter. In the villages, people heard the bell, and they are singing the lullaby again.',
       'Sur la montagne, le fanal brille plus fort. Dans les villages, on a entendu la cloche, et on reprend la berceuse.'],
      [9,'One by one, some of the towers answered the call.',
@@ -13,11 +13,11 @@ const FIN7={reste:1.5,mer:.35},FINS={
      [12.5,'The villagers now know what the towers keep locked away. They set out for the peaks, each carrying a lantern. A few turn back.',
       'Les villageois savent maintenant ce que les tours retiennent. Ils prennent le chemin des sommets, une lanterne à la main. Quelques-uns font demi-tour.'],
      [13,'Beneath the great bell, villagers now keep watch. One day, others will have to climb up and take their place. The Watcher is back on the road.',
-      "Sous la grande cloche, des villageois ont pris la veille. Après eux, d'autres devront monter. Le Veilleur a repris la route."],
+      "Sous la grande cloche, des villageois ont pris la veille. Après eux, d'autres devront monter. Le Veilleur a repris la route.",{dit:[[.5,4.4,1],[4.5,8.4,1],[8.5,12.5,1]]}],
      [15,'','',{fin:12.3}]],
     briser:[
      [15,'At the top of the last tower, the Watcher has broken the seal. The great bell cracked, and every tower heard it.',
-      "Au sommet de la dernière tour, le Veilleur a rompu le sceau. La grande cloche s'est fendue, et toutes les tours l'ont entendue.",{de:6,sons:[['lourdF',3.1],['grondeF',4.3],['fendue',5.3]]}],
+      "Au sommet de la dernière tour, le Veilleur a rompu le sceau. La grande cloche s'est fendue, et toutes les tours l'ont entendue.",{dit:[[6,10.1,1],[10.2,14.5,1]],sons:[['lourdF',3.1],['grondeF',4.3],['fendue',5.3]]}],
      [5.4,'','',{sons:[['chaineF',.5]]}],
      [12.6,'On the mountain, the black stone has crumbled into the snow. In tower after tower, the chains are falling, and the ones they held can finally rest in peace.',
       "Sur la montagne, la pierre noire s'est défaite dans la neige. De tour en tour, les chaînes tombent, et ceux qu'elles retenaient reposent enfin en paix.",{de:1,sons:[['braisesF',2.9]]}],
@@ -31,7 +31,7 @@ const FIN7={reste:1.5,mer:.35},FINS={
      [14,'At the top of the last tower, beneath the great bell, the Watcher has locked the shadow in his lantern.',
       "Au sommet de la dernière tour, sous la grande cloche, le Veilleur a enfermé l'ombre dans sa lanterne.",{de:5,sons:[['ferme',2.4],['grondeF',3.8],['ferme',10.3]]}],
      [11.5,'The First had been chained there for a thousand winters. Now the chains close around the Watcher, who takes his place.',
-      'Depuis mille hivers, le Premier était enchaîné là. Les chaînes se referment sur le Veilleur, qui prend sa place.',{de:1.2,sons:[['chaineF',1.5],['pose',4.75],['chaineF',5.7]]}],
+      'Depuis mille hivers, le Premier était enchaîné là. Les chaînes se referment sur le Veilleur, qui prend sa place.',{dit:[[1.2,4.4,1],[4.5,11,1]],sons:[['chaineF',1.5],['pose',4.75],['chaineF',5.7]]}],
      [11.5,'At dawn, the old man walks down the tower stairs. He has not been outside since the day of the oath.',
       "À l'aube, le vieil homme descend l'escalier de la tour. Il n'en était pas sorti depuis le jour du serment.",{de:.8}],
      [7.4,'From the mountain to the forest, the towers shine brighter. In the villages below, people sleep without fear.',
@@ -45,9 +45,10 @@ const FILM=(()=>{
   /* un plan de l'intro : le dessin validé (docs/planches/src-c7-films) */const film=(i,suite)=>(p,t,lt,st,c)=>{if(i<3||FILMS7.pret('intro'))FILMS7.peint('intro',i,c,lt);else{c.fillStyle=F7_T.nuit;c.fillRect(-200,0,W+400,H)}if(suite)suite(c,lt)};
   /* le dernier mot du jeu */const mot=(c,u)=>{const T=LB.NEXT_T;LB.charte.mots(c,'fin7',[[_('The End','Fin'),LB.BRAND.bell]],T.size2,T.x,T.y2,u,{ls:T.ls2,maxW:T.maxW})};
   /* la fin choisie (finChoisie, 53-final.js) ; rejouée du menu sans choix gardé : la première */const nomFin=()=>FINS[finChoisie()]?finChoisie():'partager';
-  /* la fin attend dans le noir, son heure à zéro : que le combat ait rendu sa mémoire, que ses images soient là, que sa première image soit peinte. heure : celle du film (s), null tant qu'il n'est pas parti ; la musique part dessus (64-music.js) */let heure=null;
+  /* la fin attend dans le noir, son heure à zéro : que le combat ait rendu sa mémoire, que ses images soient là, que sa première image soit peinte. heure : celle du film (s), null tant qu'il n'est pas parti ; la musique part dessus (64-music.js) */let heure=null,cours=null;
+  /* x : l'heure de sa musique ; au-delà de FIN7.ecart s, l'image s'y remet */const cale=x=>{if(cours&&heure!=null&&Math.abs(x-cours.t)>FIN7.ecart)cours.t=heure=x};
   const attend=st=>{if(st.va)return false;st.t=0;st.last=performance.now();if((st.vues=(st.vues||0)+1)<3||!FILMS7.pret('fins'))return true;FILMS7.fin();return false};
-  const fins=()=>{const n=nomFin();return FINS[n].map(([d,en,fr,o={}],i)=>{const D=d+(o.fin?FIN7.reste:0);return{d:D,net:1,en,fr,dit:[[o.de||.5,o.fin||D-.5,3]],sons:o.sons,
+  const fins=()=>{const n=nomFin();return FINS[n].map(([d,en,fr,o={}],i)=>{const D=d+(o.fin?FIN7.reste:0);return{d:D,net:1,en,fr,dit:o.dit||[[o.de||.5,o.fin||D-.5,3]],sons:o.sons,
     enter(st){if(st.mer){st.mer.stop(0,FIN7.mer);st.mer=null}if(o.mer)st.joue.push(st.mer=son('mer'))},
     draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}heure=st.t;if(o.fin)mot(c,lt-o.fin)}}})};
   return{intro:LB.cine.create({key:'intro',onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
@@ -60,4 +61,4 @@ const FILM=(()=>{
     {d:17.8,en:'The door is not locked. Up there, someone has been waiting a long time for it to open.',
      fr:"La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse.",dit:[[5.800,12.200,2]],/* le chemin et la porte en vue ; partie avant qu'il arrive au bas de l'image */draw:film(3)},
     {d:6.500,en:'',fr:'',draw:film(4,(c,lt)=>LB.title(c,lt,.7,{col:CHAPTER.color,sub:_('Chapter ','Chapitre ')+LB.ROMAN[CHAPTER.n]+' · '+CHAPTER.title}))}]}),
-    outro:LB.cine.create({tale:'outro',son,onStart(){FILMS7.charge('fins')},onEnd(){heure=null;FILMS7.rend()},scenes:fins}),nomFin,heure:()=>heure}})();
+    outro:LB.cine.create({tale:'outro',son,onStart(st){cours=st;FILMS7.charge('fins')},onEnd(){heure=cours=null;FILMS7.rend()},scenes:fins}),nomFin,cale,heure:()=>heure}})();

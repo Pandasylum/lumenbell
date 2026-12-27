@@ -125,6 +125,18 @@
       "fichier": "musique-c7-entree",
       "groupe": "entree"
     },
+    "musique-fin-briser": {
+      "fichier": "musique-c7-fin-briser",
+      "groupe": "fin-briser"
+    },
+    "musique-fin-partager": {
+      "fichier": "musique-c7-fin-partager",
+      "groupe": "fin-partager"
+    },
+    "musique-fin-porter": {
+      "fichier": "musique-c7-fin-porter",
+      "groupe": "fin-porter"
+    },
     "musique-intro": {
       "fichier": "musique-c7-intro",
       "groupe": "intro"
@@ -132,10 +144,6 @@
     "musique-menu": {
       "fichier": "musique-c7-menu",
       "groupe": "menu"
-    },
-    "musique-outro": {
-      "fichier": "musique-c1-outro",
-      "groupe": "outro"
     },
     "musique-p1-1": {
       "fichier": "musique-c7-p1-1",

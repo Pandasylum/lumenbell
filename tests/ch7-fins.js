@@ -1,13 +1,13 @@
 // Chapitre VII, les trois fins, en temps simulé : node tests/ch7-fins.js [partager|briser|porter ...]   Sortie attendue : errs []
-// Par fin : 1. du dernier choix du combat jusqu'au menu : la fin gardée est celle qui se joue, elle attend ses images à l'heure zéro, ses sept plans passent dans l'ordre avec leurs textes et leurs bruits, sa durée est celle du dessin et du dernier mot, puis le menu revient et sa mémoire est rendue ; 2. rejouée du menu puis passée : menu, mémoire rendue.
+// Par fin : 1. du dernier choix du combat jusqu'au menu : la fin gardée est celle qui se joue, elle attend ses images à l'heure zéro, ses plans passent dans l'ordre avec leurs textes et leurs bruits, sa durée est celle du dessin et du dernier mot, puis le menu revient et sa mémoire est rendue ; 2. rejouée du menu puis passée : menu, mémoire rendue.
 // TOUT=1 : tout afficher.
 const fs=require('fs'),path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['partager','briser','porter'],errs=[],PAS=.2;
 /* le joueur du final, celui de son test */
 const s=fs.readFileSync(path.join(__dirname,'ch7-p3-final.js'),'utf8'),a=s.indexOf('function robot(){'),z=s.indexOf('(async()=>{const b=await launch()');if(a<0||z<a)throw Error('ch7-p3-final.js : joueur introuvable');
 const JOUEUR='('+s.slice(a,z).trim().replace(/;$/,'')+')()';
-/* textes attendus (français), un par plan ; '' : plan sans texte */
-const DIT={partager:['Au sommet','Sur la montagne','Une à une',"D’autres",'Les villageois','Sous la grande cloche',''],briser:['Au sommet','','Sur la montagne','Une à une','',"L’ombre",''],porter:['Au sommet','Depuis mille','À l’aube','De la montagne','Ils ne savent','','Sous la grande cloche']};
+/* textes attendus (français), phrase par phrase là où la légende les sépare ; '' : plan sans texte */
+const DIT={partager:['Au sommet','Le puits','Sur la montagne','Une à une',"D’autres",'Les villageois','Sous la grande cloche','Après eux','Le Veilleur a repris',''],briser:['Au sommet','La grande cloche','','Sur la montagne','Une à une','',"L’ombre",''],porter:['Au sommet','Depuis mille','Les chaînes','À l’aube','De la montagne','Ils ne savent','','Sous la grande cloche']};
 const BRUITS={partager:7,briser:12,porter:14};
 (async()=>{const b=await launch();
   await Promise.all(D.map(async n=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx);
@@ -22,7 +22,7 @@ const BRUITS={partager:7,briser:12,porter:14};
       Z.commence('normal',true);Z.entre(3,null,true,3);for(let k=0;k<400;k++){const p=Z.S().p;if(p.fx&&p.fx.sc&&Z.S().mode==='play')break;p.depart=7;await window.__avance(33)}
       const c=await window.robot({joue:1,choix:['partager','briser','porter'].indexOf(n),max:90});for(let k=0;k<60&&!F.outro.playing();k++)await window.__avance(33);
       const R={choix:c.choix,joue:F.outro.playing(),garde:L.store.get(L.key('fin'),'')};await window.__avance(66);
-      document.createElement=x=>{const e=neuf(x);if(x==='canvas')creees.add(e);return e};const play=L.audio.play;L.audio.play=(k,o)=>{if(!/^(musique|ambiance|fin-vent)/.test(k))faits.push(k);return play.call(L.audio,k,o)};
+      document.createElement=x=>{const e=neuf(x);/* les images peintes d'une salle ou du menu (08-images.js) arrivent quand elles veulent */if(x==='canvas'&&!/\bdecode\b/.test(Error().stack))creees.add(e);return e};const play=L.audio.play;L.audio.play=(k,o)=>{if(!/^(musique|ambiance|fin-vent)/.test(k))faits.push(k);return play.call(L.audio,k,o)};
       Object.assign(R,await joue());R.bruits=faits.length;L.audio.play=play;R.duree=Math.round(Z.FILMS7.duree(n)*10)/10;Z.FILMS7.rend();
       R.menu=[Z.S().mode,$('menu').hidden,F.heure()].join();R.reste=poids();creees.clear();
       /* rejouée, puis passée */F.outro.replay();for(let k=0;k<4;k++)L.cine.step(PAS);await ici(()=>Z.FILMS7.pret('fins'));for(let k=0;k<100;k++)L.cine.step(PAS);const avant=F.outro.playing();nes=creees.size;L.cine.skip();R.passe=[avant,F.outro.playing(),F.heure(),nes>20&&poids()<2].join();return R},[n,PAS]);

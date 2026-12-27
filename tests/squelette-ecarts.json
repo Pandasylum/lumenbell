@@ -148,7 +148,8 @@
    "copie 17-masse.js = ch5/18-jeu.js": 15,
    "copie 19-x-films.js = ch5/89-cine-breche.js": 7,
    "pièce LB.nomPhase": 1,
-   "texte à écrire": 1
+   "texte à écrire": 1,
+   "copie 11-chaine.js = shared/33-chaine.js": 5
   },
   "avis": {
    "demi-tour 16-muraille.js": 1
@@ -172,7 +173,11 @@
    "outro calques": 37,
    "outro clarte bas": -13,
    "intro mpx": 778,
-   "intro traces": 1263
+   "intro traces": 1548,
+   "outro mpx": 18,
+   "outro traces": 3600,
+   "outro légende 1": 18,
+   "outro légende 2": 18
   },
   "code": {
    "copie 10-montee.js = ch1/02-core.js": 8,
@@ -258,14 +263,16 @@
    "texte à écrire": 3,
    "vortex 10-montee.js": 2,
    "pièce LB.nextCard": 1,
+   "copie 10-kit7.js = shared/33-chaine.js": 5,
+   "copie 10-montee.js = shared/33-chaine.js": 4,
    "copie 62-films-dessin.js = ch4/08-matieres.js": 23,
    "copie 62-films-dessin.js = ch5/08-matieres.js": 7,
-   "copie 62-films-dessin.js = ch5/89-cine-breche.js": 60,
-   "copie 62-films-dessin.js = ch6/11-kit6.js": 31,
-   "copie 62-films-dessin.js = ch6/12-blessures.js": 4,
+   "copie 62-films-dessin.js = ch5/89-cine-breche.js": 92,
+   "copie 62-films-dessin.js = ch6/11-kit6.js": 42,
+   "copie 62-films-dessin.js = ch6/12-blessures.js": 7,
    "copie 62-films-dessin.js = ch6/12-fente.js": 7,
    "copie 62-films-dessin.js = ch6/14-bati.js": 36,
-   "copie 62-films-dessin.js = ch6/14-decors.js": 132,
+   "copie 62-films-dessin.js = ch6/14-decors.js": 157,
    "copie 62-films-dessin.js = shared/33-lointains.js": 2
   },
   "avis": {
