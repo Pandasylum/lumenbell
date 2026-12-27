@@ -45,7 +45,7 @@ function devantM(c,im){const q=im.width/1300,l=IB-IA,y0=ZV-DY-20,X=x=>x-IA,Y=y=>
 const RC=25,HF=520,ZB_=2;
 function colonne(k,sens,ok){const R=FU[k],P0=PANS[k]?{rel:huit,pr:0}:{},vL=[-220,420,-420],p={fut:null,B:[],sens},B=p.B,L=[],F=(c,h0,h1,p)=>GB.fut(c,0,0,RC,h0,h1,{L:vL,marge:1.9,v:.5,...p}),tor=(a,b,q)=>h=>{const u=(h-a)/(b-a)*2-1;return q+.16*Math.sqrt(Math.max(0,1-u*u))};
  const pied=g=>g.translate(60-OX,HF-(OY+TP.OE));/* le pied à h = 0 */
- /* en quatre tronçons ; les écailles sont peintes plus fin, puis réduites */L.push(()=>p.fut=toile(120,HF,ZB_,()=>{}));for(let n=0;n<4;n++)L.push(()=>te(k,()=>{const a=Math.max(0,n*HF/4-1.5),b=(n+1)*HF/4,c=p.fut.getContext('2d');if(R.r){const e=toile(120,HF/4+30,3,g=>{g.translate(0,-(3-n)*HF/4+15);pied(g);F(g,a,b,R)});c.drawImage(e,0,(3-n)*HF/4-15,120,HF/4+30);LB.mem.zero(e)}else{c.save();pied(c);F(c,a,b,R);c.restore()}}));
+ /* en huit tronçons ; les écailles sont peintes plus fin, puis réduites */L.push(()=>p.fut=toile(120,HF,ZB_,()=>{}));for(let n=0;n<8;n++)L.push(()=>te(k,()=>{const a=Math.max(0,n*HF/8-1.5),b=(n+1)*HF/8,c=p.fut.getContext('2d');if(R.r){const e=toile(120,HF/8+30,3,g=>{g.translate(0,-(7-n)*HF/8+15);pied(g);F(g,a,b,R)});c.drawImage(e,0,(7-n)*HF/8-15,120,HF/8+30);LB.mem.zero(e)}else{c.save();pied(c);F(c,a,b,R);c.restore()}}));
  L.push(()=>te(k,()=>{const c=p.fut.getContext('2d');c.save();pied(c);F(c,0,11,{r:R.r?'orV':'orT',q:tor(0,11,1.04)});F(c,HF*.5,HF*.5+9,{r:R.r?'orV':'orT',q:tor(HF*.5,HF*.5+9,1.03)});c.restore()}));
  for(let i=0;i<10;i++){const e=lp(sens?-DY:0,sens?0:DY,(i+.5)/10),d=-e,f=(h0,h1,p)=>{const q=p.q;return[h0+d,h1+d,{...p,...(q?{q:h=>q(h-d)}:{}),...(p.rel?{rel:(b,h)=>p.rel(b,h-d)}:{})}]};/* l'œil est à OE + e au-dessus du pied : on descend le pied d'autant */
   L.push(()=>B[i]=toile(120,90,ZB_,c=>te(k,()=>{c.translate(60-OX,68-(OY+TP.OE+e));for(const q of [[0,9,{q:()=>1.62,...P0,v:.52}],[9,22,{q:tor(9,22,1.4),...P0,v:.55}],[22,26,{q:()=>1.3,...P0,v:.36}],[26,36,{q:tor(26,36,1.16),r:R.r?'orV':'orT',v:.5}]])F(c,...f(...q))})))}
@@ -115,11 +115,11 @@ function image(c,u,a,I){[CX,CY_]=cam(u);const rc=recul(u),z_=lp(1,1/KV,rc),g=(-E
  c.save();if(rc){c.translate(0,lp(ZV,SOM.GY,rc));c.scale(z_,z_);c.translate(0,-ZV)}
  if(vu(-200,XA))dans(-400,XA+1,()=>{c.drawImage(MS[0],XA-1330,-70-MS[0].h,1330,MS[0].h);salle(c,k0,a,I)});
  if(vu(XB,DX+1200))dans(xs-1,DX+1400,()=>{mo(c,()=>k0===5?SOM.fond(c,a):salle(c,k0+1,a));if(!rc)c.drawImage(MS[1],XB,-DY+(k0===5?ZV+(540-SOM.GY)*KV:546),1330,MS[1].h)});
- const ca=!rc&&vu(XA-20,XB+20);if(ca){c.save();c.beginPath();c.rect(XA-CX,-4,XB-XA,548);c.clip();cage(c);c.restore()}
+ const ca=!rc&&vu(XA-20,XB+20);if(ca){/* ses murs de côté vont jusqu'au devant des piliers : ils passent devant les salles */const x0=Math.min(XA-CX,o(IA,0,KP)[0]),x1=Math.max(XB-CX,o(IB,0,KP)[0]);c.save();c.beginPath();c.rect(x0,-4,x1-x0,548);c.clip();cage(c);c.restore()}
  c.save();c.translate(-CX,-CY_);const x=veil(c,u,a);c.restore();
  /* les colonnes de devant de chaque salle, sans déborder dans la cage */if(x<HX+220)dans(-400,XA,()=>SA[k0].devant(c));if(x>DX-320)dans(xs,DX+1400,()=>mo(c,()=>k0===5?SOM.avant(c,a):SA[k0+1].devant(c)));
  if(ca){if((IA+IB)/2-CX>OX){pilier(c,1);pilier(c,0)}else{pilier(c,0);pilier(c,1)}}
- c.restore()}
+ c.restore();/* les lanternes gagnées restent là ; au sommet, elles s'effacent */jauge(c,[0,1,2,3,4,5].map(i=>i<=k0?1:0),0,a,1-rc)}
 /* la salle quittée, une fois pour toutes : ses blessures y restent */
 function garde(Q,t,a){const e=document.createElement('canvas'),z=Math.min(2,LB.dpr||2);LB.mem.watch&&LB.mem.watch(e);e.b=[-170,-70,1300,680];e.width=1300*z;e.height=680*z;const c=e.getContext('2d');c.setTransform(z,0,0,z,170*z,70*z);palier(c,t,a,Q,{long:1,pas:1});return e}
 /* la cage k est-elle bâtie, et pour cette largeur d'écran ? */const juste=k=>k0===k&&!!FO&&!!CO&&!!MS[1]&&PL.length===2&&!!PL[1].fut&&E===Math.min(170,Math.max(0,LB.ailes?LB.ailes.X:0));
