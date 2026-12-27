@@ -8,7 +8,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Passage animé d'une salle à l'autre, puis au sommet (noir gardé en mouvement réduit)
 - [x] Phase II (le Premier), lots 1 à 3 : ses quatre sorts, rage, ultime, percer, défaite, reprise ; lot 3 : Facile sans feinte, Difficile (parade, trois sorts, marteler), entrée et sortie; un contre de l’esprit par sort
 - [x] Phase III (l'Umbryn), partie 1, lot 1 : six sorts en Normal, contres, défaite, reprise, entrée courte (`docs/decisions/2026-12-27-c7-umbryn-p1-code.md`)
-- [ ] Phase III : rages, ultime, Facile, Difficile, scène de possession ; parties 2 et 3
+- [x] Phase III, partie 3 : les huit attaques du final et le choix (`docs/decisions/2026-12-27-c7-umbryn-p3-code.md`), jouée quand la partie 2 sera inscrite
+- [ ] Phase III : rages, ultime, Facile, Difficile, scène de possession ; partie 2
 - [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
 
 ## Où est quoi (`src/js/`)
@@ -19,6 +20,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - `31-p2-tables.js` : temps et enchaînements (`P2T`, `P2S`, `P2H`). `33-premier.js` : le combat ; `S.p` n'existe pas en phase I, `S.p.F` est la suite que lit le dessin, `SOMMET` prête et rend les images. `34-p2-rages.js` : les rages (`S.p.R`, temps dans `P2R`). `35-premier-rendu.js` : l'image, la défaite. `36-premier-scenes.js` : l'entrée et la sortie (temps dans `P2E`).
 - `13-umbryn.js` : l'Umbryn, les fils, les six sorts, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_umbryn.py` depuis `docs/planches/src-c7-p3` (`--cuire` repeint `images/10.webp`). Jamais retouché à la main. Objet `C7U`. `41-umbryn-tables.js` : temps et enchaînements (`P3T`, `P3S`, `P3H`). `43-umbryn.js` : ce que ce combat a de propre (fils, percer, marteler) ; le reste est le moteur de `33-premier.js`. `45-umbryn-rendu.js` : l'image. `S.p` existe aux phases II et III, `SOMMET3` rend les images.
 - `40-parties.js` : les trois parties de la phase III (`S.part`, `PARTIES[n]`) ; enchaînement, PV, reprise. Une partie neuve s'y inscrit depuis son fichier de combat.
+- `14-umbryn-final.js` : le final, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_umbryn3.py` depuis `docs/planches/src-c7-p3/partie3.js`. Jamais retouché à la main. Fabrique `C7F_`, objet `C7F`. `51-final-tables.js` : temps (`P3F`), choix (`P3C`), musique (`P3M`), toiles rendues (`P3V`). `53-final.js` : le combat et le choix. `55-final-rendu.js` : l'image. Test : `tests/ch7-p3-final.js`.
 - `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
 
 ## Brancher une phase
