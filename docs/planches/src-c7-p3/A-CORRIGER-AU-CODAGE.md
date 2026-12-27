@@ -1,4 +1,4 @@
-# Petits défauts à corriger pendant le codage (C7 phase III, parties 1 et 2)
+# Petits défauts à corriger pendant le codage (C7 phase III)
 
 Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le code ».
 
@@ -19,3 +19,13 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 - Accroupi, l'arrière de la cape fait une marche plate.
 - Dragon : sa paume se perd devant son aile quand il pousse.
 - Débris à la DA du jeu, surtout à la fin : morceaux de la jauge et éclats du rayon ultime, attaque 8 (Kevin, 27 déc., « peu adapter à la DA »).
+
+## Les huit attaques (partie 3)
+- Débris de la fin (jauge, éclats du rayon ultime) : voir la ligne « Débris » ci-dessus.
+- Attaque 3, à 1,65 s : image confuse quand la gerbe de fils se retourne pour frapper. La courbe se replie sur elle-même ; la faire tourner au-dessus de l'œil.
+- Dessin à alléger : 60 à 300 ms par image sans carte graphique, jusqu'à 1 s aux explosions. Fluidité à mesurer sur le Redmi.
+- Facile et Difficile : jamais regardés image par image.
+- Musique : la note tenue 2,1 s pendant que le Premier pousse (103,2 s de `musique-3.mp3`) est calée par mesure, à écouter.
+
+## Partie 2
+- À refaire au niveau de la partie 3, dans son propre lot : ne pas coder `c7-umbryn-partie2.html` tel quel.

@@ -13,7 +13,7 @@ const BELL=[451,136];               /* cloche de la tour (glas) */
 const SPLIT_T=3.4;
 const DEBRIS=makeChunks(404,26,STX,330,620,452,SPLIT_T,null);
 const CLODS=makeChunks(505,18,STX,470,520,440,.9,'#141a10');
-const PIECE=[STX-250,STY-14];   /* le côté de ramure arraché au chef (P2.ramure) et la couronne arrachée de la souche restent au sol */
+const PIECE=()=>[STX+BN.PSOL[0],STY+BN.PSOL[1]];   /* le côté de ramure arraché au chef (P2.ramure) et la couronne arrachée de la souche restent au sol */
 const GS=()=>S,T3=Object.assign({},SP.p3a,SP.p3b),VIL={villageois};
 const SC={};let LY=null,CAV=999,CRV=999,RAGESC=false;
 const reg=(nm,d,fn)=>{SC[nm]={d,fn,rage:/^(rage|ult)/.test(nm)}};
@@ -23,9 +23,9 @@ function frame(c,T,F){LY={F}}
 const heroCombo=()=>null;            /* le Veilleur est celui du jeu (28-p1-render.js) */
 /* ---------- effets (aplats du C1, ambre = Veilleur, sève = Bois-Sourd) ---------- */
 /* l'issue réelle d'une menace de la scène (posée par layers) : arrêtée sur le bouclier, ou reçue par le Veilleur (les éclats tombent sur lui, pas sur le bouclier) */
-const HITG=.14;   /* coup reçu : il glisse du bouclier au Veilleur en HITG s (pas d'éclats qui apparaissent sur lui d'un coup) */
-let THS=[];const thAt=(b,g)=>THS.find(h=>Math.abs(h.b-b)<.03&&(!g||h.g===g))||null;const gotHit=b=>{const h=thAt(b,'tap');return!!h&&h.res==='miss'};
-function hitFx(c,lt,hits,seed){hits.forEach((ti,i)=>{const d=lt-ti;if(d>=0&&d<.6&&gotHit(ti)){const k=sm(d/HITG),o=[lerp(SHIELD[0]+14,HB[0],k),lerp(SHIELD[1]+(i%2?-20:16),HB[1],k)];shards(c,o[0],o[1],d,12,['#5a4630','#3a2b19','#2c2c1d'],220,seed+i);return}if(d>=0&&d<.6){shards(c,SHIELD[0]+14,SHIELD[1]+(i%2?-20:16),d,12,[B3.AMB[1],B3.AMB[2],B3.AMB[3],'#5a4630'],260,seed+i);
+const HITG=.09;   /* coup reçu : sans garde levée, il passe le bouclier dans ses HITG dernières secondes et touche le Veilleur à l'instant où la blessure compte (même règle qu'au Chapitre I). Image seule */
+let THS=[];const thAt=(b,g)=>THS.find(h=>Math.abs(h.b-b)<.03&&(!g||h.g===g))||null;const gotHit=b=>{const h=thAt(b,'tap');return!!h&&h.res==='miss'},rateH=(b,lt)=>{const h=thAt(b,'tap');return!h?0:h.res==='miss'?1:h.res||S.pl.s==='act'?0:sm(cl((lt-b+HITG)/HITG,0,1))};
+function hitFx(c,lt,hits,seed){hits.forEach((ti,i)=>{const d=lt-ti;if(d>=0&&d<.6&&gotHit(ti)){const o=[HB[0],HB[1]+(i%2?-10:8)];shards(c,o[0],o[1],d,12,['#5a4630','#3a2b19','#2c2c1d'],220,seed+i);return}if(d>=0&&d<.6){shards(c,SHIELD[0]+14,SHIELD[1]+(i%2?-20:16),d,12,[B3.AMB[1],B3.AMB[2],B3.AMB[3],'#5a4630'],260,seed+i);
   if(d<.12){c.fillStyle='rgba(255,236,170,'+(.5*(1-d/.12))+')';c.beginPath();c.arc(SHIELD[0]+10,SHIELD[1],22,0,TAU);c.fill()}}})}
 function amber(c,pts,w,al){if(al<=0)return;c.lineCap='round';c.lineJoin='round';for(const [k,col] of [[3.2,'rgba(255,190,80,'+.28*al+')'],[1,'rgba(255,214,120,'+.92*al+')'],[.38,'rgba(255,251,234,'+al+')']]){c.strokeStyle=col;c.lineWidth=w*k;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()}}
 /* point continu d'une courbe de Bézier (a, m, b) : un projectile suit sa courbe sans sauts d'un échantillon à l'autre */
@@ -371,7 +371,7 @@ function semisSc(c,lt,T,cerf){
     mid:c=>{Q.h.forEach(([ti,k],i)=>{   /* Semis : la pousse grandit depuis son gland sur 0,55 s, comme avant la PR 332 (retour APK de Kevin : « c'était mieux quand elles grandissaient ») */
       const fall=pg(lt,.4+i*.1,.85+i*.1),g=pg(lt,ti-.7,ti-.15),wh=bump(lt,ti-.12,ti,ti+.25),dry=sm(pg(lt,ti+.4,ti+1.2)),x=X[i];
       if(fall>0&&fall<1)acorn(c,lerp(G0[0]+i*20,x,fall),lerp(G0[1],GYW+4,fall*fall)-Math.sin(fall*Math.PI)*60,7,fall*8);if(fall>=1&&g<=0)acorn(c,x,GYW+2,7,.4);
-      c.save();if(dry>0)c.globalAlpha=1-dry*.8;if(k==='bas')sapling(c,x,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6),T,i+3,120);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
+      c.save();if(dry>0)c.globalAlpha=1-dry*.8;const rk=rateH(ti,lt)*(1-sm(pg(lt,ti+.12,ti+.4)));   /* sans garde, elle s'allonge et cingle jusqu'à lui */if(k==='bas')sapling(c,x-26*rk,GYW+6,g*(1-dry*.4),Math.max(wh*1.1,dry*.6,1.05*rk),T,i+3,120+48*rk);else sapling(c,x,GYW+6,g,Math.max(sm(pg(lt,ti-.25,ti))*1.55,dry*1.5),T,i+7,300);c.restore()});
       /* le gland noir de la ronce */const fr=pg(lt,.9,1.3);if(fr>0&&lt<Q.R[0])acorn(c,lerp(G0[0]+20,VX+40,fr),lerp(G0[1],GYW+4,fr*fr)-Math.sin(fr*Math.PI)*50,8,fr*6);
       const st=vstOf(R1),cv=CRX();   /* tenir raté : la ronce ne se dénoue pas, le dôme casse et elle se referme sur le Veilleur, à l'heure du coup ; sans dôme, de même quand la marge est passée */
       if(cv<99&&!(st&&st.res==='none')){if(lt<cv+.9){c.save();c.globalAlpha=1-pg(lt,cv+.6,cv+.9);bramble(c,lt<cv?rg:1,T,2*sm(pg(lt,cv,cv+TENIR.boule)),1);c.restore()}}else if(rb<(st&&st.res==='none'?.45:0)){c.save();c.globalAlpha*=1-pg(rb,.15,.45);bramble(c,rg,T,2*ferme(st,lt),1);c.restore()}},
@@ -395,19 +395,20 @@ reg('ronde',5.6,(c,lt,T)=>{
     VO(c);
     /* l'essaim serré qui revient de derrière la souche */
     if(Q.sw){const ti=Q.sw,v=pg(lt,ti-1.1,ti),r2=rnd(33);if(v>0&&v<1){const q=bzAt([STX+60,STY-260],[STX-120,-40],[SHIELD[0]+14,SHIELD[1]-6],fly(v));for(let i=0;i<34;i++)leaf(c,q[0]+(r2()-.5)*60*(1-v*.6),q[1]+(r2()-.5)*40*(1-v*.6),8+r2()*5,T*6+i,LEAF[i%4])}
-      if(lt>ti&&lt<ti+.5){if(gotHit(ti)){const d=lt-ti,k=sm(d/HITG),q=[lerp(SHIELD[0]+14,HB[0],k),lerp(SHIELD[1]-6,HB[1],k)],r3=rnd(33);if(d<HITG)for(let i=0;i<34;i++)leaf(c,q[0]+(r3()-.5)*24,q[1]+(r3()-.5)*16,8+r3()*5,T*6+i,LEAF[i%4]);shards(c,q[0],q[1],d,16,LEAF,220,44)}else shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44,-.35,2.6)}}
+      if(lt>ti&&lt<ti+.5){if(gotHit(ti)){const d=lt-ti,q=HB,r3=rnd(33);if(d<HITG)for(let i=0;i<34;i++)leaf(c,q[0]+(r3()-.5)*24,q[1]+(r3()-.5)*16,8+r3()*5,T*6+i,LEAF[i%4]);shards(c,q[0],q[1],d,16,LEAF,220,44)}else shards(c,SHIELD[0]+14,SHIELD[1],lt-ti,16,LEAF,260,44,-.35,2.6)}}
     hitFx(c,lt,Q.sw?[Q.sw]:[],45)}}})});
 
 /* --- forme I · 3 : Vesses-de-loup (ordre à lire : celle qui enfle le plus crève la première ; une en retard ; la géante à tenir en Difficile) --- */
 
+const VES_J=.09;   /* sans garde, la vesse crève VES_J plus tôt à l'image et son nuage est sur lui quand la blessure compte */
 function vesSc(c,lt,T,cerf){
   const Q=DF(T3.ves),taps=Q.o.map(o=>o[1]),H_=Q.G?[[Q.G[1],Q.G[2]]]:[],A=armsRest(T),dig=sm(pg(lt,.2,.7))*(1-sm(pg(lt,3.8,4.6)));for(const k of['L','R']){const a=A[k];a.fi=[a.fi[0]*.9,a.fi[1]+44*dig];a.open=lerp(a.open,.15,dig);a.dig=1}
   const burst=i=>{const o=Q.o.find(o=>o[0]===i);return o?o[1]:Q.G&&Q.G[0]===i?Q.G[1]:99};
   const VO=(c,x,G1,G2)=>{LEC.fumee(c,lt,x,G1,G2,LEC.dos);   /* la géante crève : le nuage de spores roule sur le Veilleur ; tenir : il est aspiré et se tasse en boule (vortex) */
         vortex(c,lt,'ves+',{mat:'spore',N:46,seed:13,a:Q.G[3]||G1,b:G2,birth:()=>G1,nat(k,t,V){return LEC.spore(k,t,V,x,G1,G2);}})};
-  const F={hero:heroCombo(lt,taps,H_),mid:c=>Q.X.forEach((x,i)=>{if(Q.G&&Q.G[0]===i&&lt>=Q.G[1]){LEC.dos=1;VO(c,x,Q.G[1],Q.G[2]);LEC.dos=0}const ti=burst(i),g=pg(lt,.6+i*.08,1.0+i*.08),giant=Q.G&&Q.G[0]===i,sw=pg(lt,ti-(ti>3?.9:.5),ti)*(giant?1.6:1)*(1+.08*Math.sin(lt*30)*(ti-lt<.45?1:0));puffball(c,x,GYW+6,g,sw,lt-ti)}),
+  const F={hero:heroCombo(lt,taps,H_),mid:c=>Q.X.forEach((x,i)=>{if(Q.G&&Q.G[0]===i&&lt>=Q.G[1]){LEC.dos=1;VO(c,x,Q.G[1],Q.G[2]);LEC.dos=0}const ti=burst(i),g=pg(lt,.6+i*.08,1.0+i*.08),giant=Q.G&&Q.G[0]===i,sw=pg(lt,ti-(ti>3?.9:.5),ti)*(giant?1.6:1)*(1+.08*Math.sin(lt*30)*(ti-lt<.45?1:0));puffball(c,x,GYW+6,g,sw,lt-ti+VES_J*(rateH(ti,lt)>0))}),
     over:c=>{Q.X.forEach((x,i)=>{const ti=burst(i),giant=Q.G&&Q.G[0]===i;if(giant){const G1=Q.G[1],G2=Q.G[2];VO(c,x,G1,G2)}
-      else spores(c,x,GYW-14,lt-ti,SHIELD[0]+10);});if(cerf)GES.solC(c,lt,[[.44,CX-122*B3.SC,1.3],[.46,CX-80*B3.SC,1.1]].concat(GES.sabots(taps.concat(H_.map(h=>h[0])))));hitFx(c,lt,taps,57)}};
+      else{const rk=rateH(ti,lt)>0;spores(c,x,GYW-14,lt-ti+VES_J*rk,rk?HB[0]-6:SHIELD[0]+10,rk?VES_J:0)}});if(cerf)GES.solC(c,lt,[[.44,CX-122*B3.SC,1.3],[.46,CX-80*B3.SC,1.1]].concat(GES.sabots(taps.concat(H_.map(h=>h[0])))));hitFx(c,lt,taps,57)}};
   if(cerf)sceneCerf(c,lt,T,'vesC',F);else sceneStump(c,lt,T,{nm:'ves',S:{vein:dig*.4},A,vein:dig*.5,hits:taps.concat(H_.map(h=>h[1])),F})}
 reg('ves',6.35,(c,lt,T)=>vesSc(c,lt,T,0));
 reg('vesC',6.35,(c,lt,T)=>vesSc(c,lt,T,1));
@@ -803,7 +804,7 @@ function lanterne(c,v){if(v<T.l3)return;const f=cl((v-T.l3)/(T.lant-T.l3),0,1),b
   /* la flamme du Veilleur se reflète sur le laiton quand il approche */const w=sm(pg(v,9.7,10.9));if(w>0){c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.75*w;c.strokeStyle='#ffd58a';c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(-10,-8);c.lineTo(-8.4,10);c.stroke();c.lineWidth=1;c.beginPath();c.moveTo(-11,-10);c.lineTo(-4,-15);c.stroke();c.restore()}}
 /* le bois brisé qui gisait au sol : la tornade du contre l'emporte et le repose plus près de nous */
 const AX=FC.piste([[.9,478],[1.12,520],[1.38,480],[1.95,404],[2.2,394]]),AY=FC.piste([[.9,494],[1.14,350],[1.36,300],[1.95,490,'c'],[2.07,482],[2.2,490,'c']]),AR=FC.piste([[.9,-1.42],[1.95,-1.1-TAU],[2.2,-1.16-TAU]]);
-function boisTombe(v){if(S.cfx&&S.cfx.nrm)return CF3.boisN(v,ANTW,{x:AX(v),y:AY(v),rot:AR(v)});return v<.9?ANT_REST:{x:AX(v),y:AY(v),rot:AR(v)}}
+function boisTombe(v){if(S.cfx&&S.cfx.nrm)return CF3.boisN(v,ANTW,{x:AX(v),y:AY(v),rot:AR(v)});/* en Difficile il est déjà à terre depuis la rage 2 : le dernier coup le fait glisser, il ne se casse ni ne vole une seconde fois */const g=sm(cl((v-1.72)/.55,0,1));return{x:lerp(ANT_REST.x,AX(9),g),y:lerp(ANT_REST.y,AY(9),g),rot:lerp(ANT_REST.rot,AR(9)+TAU,g)}}
 function morceau(c,v){const a=boisTombe(v),S=BN.SP();c.save();if(v>1.8){c.fillStyle='rgba(8,24,34,.4)';c.beginPath();c.ellipse(a.x-60,a.y+13,120,7,0,0,TAU);c.fill()}c.translate(a.x,a.y);c.rotate(a.rot);c.scale(B*1.22,B*1.22);c.translate(12,14);const e=S.rN2;c.drawImage(e.e,e.x0,e.y0,e.w,e.h);c.restore()}
 /* poussière de sous-bois : volutes en trois tons plats, sans halo */
 let BF=null;   /* refait quand la mémoire de la phase a été libérée (toile rendue à 0) */
@@ -1175,7 +1176,7 @@ function draw(c,t){BN.FC.choc.v=0;const g=GS(),F=Fs(t);
   /* la souche a éclaté à la naissance (53-scene-naissance.js) ; en Épreuve, où cette scène est coupée court, elle s'enfonce dans la brume au début de la partie 2 (SP.p3b.sink) */
   const sk=(g.part||1)===2?(g.p2T==null||!g.d.trial?1:sm(pg(t-g.p2T,SP.p3b.sink[0],SP.p3b.sink[1]))):0;
   if(sk<1){const pc=F.some(f=>f.piece||f.shell),sh_=F.find(f=>f.shell),db=F.find(f=>f.debris);if(pc||db){c.save();if(sk>0){c.beginPath();c.rect(-60,-60,W+120,STY+66);c.clip();c.globalAlpha=1-sk;c.translate(0,160*sk)}
-    if(pc)BN.stumpPiece(c,PIECE[0],PIECE[1]);if(sh_)drawStump(c,stumpPose({t,split:1,noAnt:true,fog:1}));if(db)chunks(c,DEBRIS,db.debris);c.restore();if(sh_&&sk>0)SN.enfouir(c,sk,1-sm(pg(sk,.75,1)))}}
+    if(pc)BN.stumpPiece(c,...PIECE());if(sh_)drawStump(c,stumpPose({t,split:1,noAnt:true,fog:1}));if(db)chunks(c,DEBRIS,db.debris);c.restore();if(sh_&&sk>0)SN.enfouir(c,sk,1-sm(pg(sk,.75,1)))}}
   for(const f of F)if(f.under){VXS=f.vxs||[];f.under(c)}
   /* perspective : tout ce qui est au niveau du Veilleur (y 432) est derrière les bras de la souche, posés au sol à y 474 : en forme I, Porteurs, racines et champignons passent derrière le bras (retour de Kevin, 8 déc.) */
   /* contre d'une rage ou d'un ultime : l'esprit derrière le boss, le boss sous le coup, puis ce qui vole devant ; après CF3_T.ult, la fin de phase reprend le boss */

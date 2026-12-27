@@ -207,7 +207,7 @@ function* cuisson(){LB.mem.use('c3-boss');const s={},vie=VIE;
   /* les moitiés passées au loin : la même souche, dans la brume du sous-bois */
   const br=x=>spr(-310,-292,320,44,c=>{put(c,x?s.dosX:s.dos);put(c,x?s.levX:s.lev);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(62,100,108,.72)';c.fillRect(-310,-292,630,336)},1.1);yield;s.br=br(0);yield;s.brX=br(1);
   /* son bois s'est rompu dans la chute : il n'en reste que le départ */
-  yield;s.bout=spr(-240,-452,20,-100,c=>{c.save();c.translate(CR[0],CR[1]);const q=new Path2D();pl(q,[[-200,40],[60,40],[60,-60],[-20,-34],[-30,-58],[-37,-42],[-47,-66],[-55,-40],[-200,-46]]);c.clip(q);put(c,s.aL);c.restore();c.save();c.clip(WEDGE);put(c,s.dos);put(c,s.lev);c.restore();c.save();c.translate(7,10);tr(c,EDGE,CO.s,6);tr(c,EDGE,CO.b,3.4);c.restore();tr(c,EDGE,CO.h,1.2)},1.9);
+  yield;s.bout=spr(-240,-452,20,-100,c=>{c.save();c.translate(CR[0],CR[1]);const q=new Path2D();pl(q,[[-200,40],[60,40],[60,-60],[-20,-34],[-30,-58],[-37,-42],[-47,-66],[-55,-40],[-200,-46]]);c.clip(q);put(c,s.aL);c.restore();c.save();c.clip(WEDGE);put(c,s.dos);put(c,s.lev);c.restore();c.save();c.translate(2,3);tr(c,EDGE,CO.s,6);tr(c,EDGE,CO.b,3.4);c.restore();tr(c,EDGE,CO.h,1.2)},1.9);
   }
   yield* bakeCerf(s);if(vie===VIE){SP=s;IT=null}}
 /* pose du crâne dans la fente : il pend, se tourne, se redresse quand il crie ; il suit le corps avec un temps de retard */
@@ -225,7 +225,7 @@ function drawStump(c,S){nd();const t=S.t,m=MS;hor(m,t);const sx=Math.sin(t*61)*S
   const tetes=(ea)=>{c.save();c.translate(CR[0]+H.x,CR[1]+H.y);c.rotate(H.a);c.save();c.translate(0,H.j*13);c.rotate(H.j*.06);put(c,SP.mach);c.restore();put(c,SP.crane);oeil(c,ORB[0][0],ORB[0][1],.92,ea,false,S.trail);oeil(c,ORB[1][0],ORB[1][1],.92,ea,true,S.trail);c.restore()};
   const ea=S.eyes*B3.blink(t);
   if(S.split<=0){if(S.antRise>40)ramure();put(c,X?SP.dosX:SP.dos);creux(c,S,t);if(S.antRise<=40)ramure();tetes(ea);put(c,X?SP.levX:SP.lev);seve(c,S,t);
-    if(X&&S.crownFall<1){const k=S.crownFall||0;c.save();c.translate(mix(WP[0],-250,ez(k)),mix(WP[1],-14,ei(k)));c.rotate(mix(0,PROT,ez(k)));c.translate(-WP[0],-WP[1]);put(c,SP.bout);c.restore()}}
+    if(X&&S.crownFall<1){const k=S.crownFall||0;c.save();c.translate(mix(WP[0],PSOL[0],ez(k)),mix(WP[1],PSOL[1],ei(k)));c.rotate(mix(0,PROT,ez(k)));c.translate(-WP[0],-WP[1]);put(c,SP.bout);c.restore()}}
   else{const k=S.split;if(!S.noAnt)ramure();
     for(const sd of[-1,1]){c.save();c.translate(sd*190,0);c.rotate(sd*k*.5);c.translate(-sd*190,0);const Z=[[-6,-500],[10,-214],[-10,-168],[14,-122],[-6,-82],[12,-40],[-4,60]];
       /* la tranche : le cœur du bois, clair, dans l'épaisseur de la fente */
@@ -247,8 +247,9 @@ function flux(c,P,a,t,ph,w){if(a<.03)return;const n=P.length;c.lineCap='round';t
 function seve(c,S,t){const v=Math.max(S.crack||0,S.vein||0);VS.forEach((P,i)=>{const a=Math.max(v*.95,i<2?.16:0);if(a<.03)return;const n=Math.max(3,Math.round(P.length*Math.min(1,.35+v)));flux(c,P.slice(-n),a,t,i*.21,1.5+v)})}
 
 /* ---- le morceau de couronne au sol ---- */
-const PROT=-1.5,WP=[-124,-128];
-function stumpPiece(c,x,y){nd();c.save();c.translate(x,y);c.fillStyle='rgba(8,24,34,.45)';c.beginPath();c.ellipse(-60,16,130,9,0,0,TAU);c.fill();c.rotate(PROT);c.translate(-WP[0],-WP[1]);put(c,SP.bout);c.restore()}
+/* il est couché sur sa cassure, au bord du chemin, derrière les villageois qui passent : bas, avec son ombre. PSOL : où il se pose (repère de la souche) */
+const PROT=.7,WP=[-124,-128],PSOL=[-392,-18];
+function stumpPiece(c,x,y){nd();c.save();c.translate(x,y);c.fillStyle='rgba(8,24,34,.45)';c.beginPath();c.ellipse(84,9,104,8,0,0,TAU);c.fill();c.fillStyle='rgba(8,24,34,.5)';c.beginPath();c.ellipse(80,6,82,5,0,0,TAU);c.fill();c.rotate(PROT);c.translate(-WP[0],-WP[1]);put(c,SP.bout);c.restore()}
 
 /* ---- les bras : un tronc de racines tressées, d'une seule venue de l'épaule aux doigts ---- */
 const L1=108,Lb=132;
@@ -396,6 +397,7 @@ function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0()
   tronc2(c,S,t,m,tb,br,fl);
   const QP=[F.hn,F.fn,tb(JB.hn.A),tb(JB.fn.A),tb([84,-226]),tb([172,-262]),tb([122,-306])],kf=tenu(c,vif||S.vein>.04,'pres',QP,boite(QP,44,24,28,16),0,c=>{const kh=jambe(c,JB.hn,tb(JB.hn.A),F.hn,S,t,0).K;cuisse(c,tb,kh);return jambe(c,JB.fn,tb(JB.fn.A),F.fn,S,t,0).K});
   const QE=[tb([-66,-298]),tb([-92,-306]),tb([-120,-232]),kf];encolure(c,S,t,m,tb,pitch+nk,hd,br,()=>tenu(c,vif,'epaule',QE,boite(QE,34,20,34,16),0,c=>epaulePlan(c,tb,kf)),vif);
+  CF3.plaies(c,tb);
   c.restore();
   VITE=false;
   if(S.antN){const a=S.antN,G=S.grow>.5;c.save();c.translate(a.x,a.y);c.fillStyle='rgba(8,24,34,.4)';if(a.y>480){c.beginPath();c.ellipse(-60,14,120,7,0,0,TAU);c.fill()}c.rotate(a.rot);c.scale(S.sc*HSC,S.sc*HSC);c.translate(12,14);put(c,G?SP.rN2:SP.rN);fleurs(c,G?SP.cN2:SP.cN,t,S,0);c.restore()}}
@@ -729,10 +731,11 @@ function cerf(c,v,t,o){o=o||{};nd();v=Math.max(.9,v);const P=pose(v,t),r=P.r,ve=
   if(dv){F.h();F.f()}
   const kh=N.h().K,tbK=P.tb;cuisse(c,tbK,kh);const kf=N.f().K;
   cou(c,P,S,()=>epauleC(c,tbK,kf,sm((r-.35)/.5)));
+  CF3.plaies(c,tbK);
   petalesFin(c,v,true);c.restore();return P}
 const MF={t:null,s:{},f:{},neuf:true,dt:0};   /* tissus sans mémoire : tronc2 les remet à la pose à chaque image */
 /* la lanterne dans la poitrine : elle ne tient plus que par les racines qui restent, elle balance */
 function lanterneTenue(c,v,t){const a=cl((v-T.l1)/.3,0,1),b=cl((v-T.l2)/.3,0,1);c.save();c.translate(-70+3*a+7*b,-217+5*a+13*b);LB.drawLantern(c,0,0,0,null,.16*a-.42*b+Math.sin((v-T.l2)*13)*.16*b,0);c.restore()}
 function lanterneTient(v){const P=pose(v,0),q=P.tb([-60,-199]);return[700+q[0]*.84,498+q[1]*.84]}
 return{T,piste,osc,pose,cerf,liens,choc:{v:0},lanterneTient,feuille,Z}})();
-return{FC,oeil,NB,naitre,masque,ORB,drawStump,drawStag,bras2,armDown,stumpPiece,chunks,foulee,rub,sp,spc,forme,fil,tr,mousse,poser,doigt,flux,mix,m2,EC,EO,OS,CO,SEV,SEH,PETC,WILC,BM,build:()=>nd(),prepare,SP:()=>(nd(),SP),spr,reset(){MS=M0();MC=M0()}}})(SP.p3a,SP.p3b.ultc.f);
+return{FC,oeil,NB,naitre,masque,ORB,drawStump,drawStag,bras2,armDown,stumpPiece,PSOL,chunks,foulee,rub,sp,spc,forme,fil,tr,mousse,poser,doigt,flux,mix,m2,EC,EO,OS,CO,SEV,SEH,PETC,WILC,BM,build:()=>nd(),prepare,SP:()=>(nd(),SP),spr,reset(){MS=M0();MC=M0()}}})(SP.p3a,SP.p3b.ultc.f);

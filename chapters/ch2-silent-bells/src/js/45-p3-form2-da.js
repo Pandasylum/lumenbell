@@ -74,22 +74,24 @@ function anneau(c,t,o){const I=[IMP.x,IMP.y],B=[MED.x-10,MED.y+14],vol=(a,b,k,h)
 /* ---------- Ancre de lune : balancier tenu par une tentacule (retouche du 28/11) ---------- */
 const LUNE=133,orbiteL=[[TX+200,300-LUNE],1.89];
 const arcL=(a,m,b,sa,sb,k)=>[bez(a,m,b,k),lp(sa,sb,k)];
-function etatLune(t){const T1=[IMP.x+6,IMP.y],P1=[T1[0]-Math.cos(2.95)*LUNE,T1[1]-Math.sin(2.95)*LUNE],P2=[T1[0]-Math.cos(2.2)*LUNE,T1[1]-Math.sin(2.2)*LUNE],ARM=[800,150],HAUT=[505,165],PASSE=[IMP.x-215,250];
+const luneTh=()=>S.threats&&S.threats.find(h=>h.k==='moon'&&gt<=h.tb+.8);
+function etatLune(t){const T1=[IMP.x+6,IMP.y],P1=[T1[0]-Math.cos(2.95)*LUNE,T1[1]-Math.sin(2.95)*LUNE],P2=[T1[0]-Math.cos(2.2)*LUNE,T1[1]-Math.sin(2.2)*LUNE],ARM=[800,150],HAUT=[505,165],PASSE=[IMP.x-215,250],retour=t=>arcL(PASSE,[330,-10],HAUT,3.7+TAU,4.2,eio(S01(t,2.35,.65)));
   if(t<.8){const k=eio(S01(t,.3,.5));return arcL(orbiteL[0],[860,170],ARM,orbiteL[1],-.6,k)}
   if(t<1.5)return[[ARM[0]+Math.sin(t*50)*(t>1.2?3:0),ARM[1]],-.6-.12*S01(t,.8,.7)];
   /* premier coup (refonte du 1er décembre 2026) : l'ancre tournoie, rase le Veilleur et le dépasse (balayage à tenir), puis remonte par l'arrière */
   if(t<1.95){const k=ei(S01(t,1.5,.45));return arcL(ARM,[690,345],P1,-.72,2.95+TAU,k)}
-  if(t<2.35){const k=eo(S01(t,1.95,.4));return arcL(P1,[IMP.x-40,IMP.y+40],PASSE,2.95+TAU,3.7+TAU,k)}
-  if(t<3){const k=eio(S01(t,2.35,.65));return arcL(PASSE,[330,40],HAUT,3.7+TAU,4.2,k)}
+  const th=luneTh(),passe=u=>arcL(P1,[IMP.x-40,IMP.y+40],PASSE,2.95+TAU,3.7+TAU,SUR.racle(u,eo,th));if(t<2.35)return passe(S01(t,1.95,.4));
+  /* relâché tard : elle finit de tomber, puis rejoint sa remontée */const fin=th&&th.br!=null?cl((gt-th.br-TENIR.chute)/.24):1;if(fin<1&&t<3){const a=passe(1),b=retour(t);return[[lp(a[0][0],b[0][0],fin),lp(a[0][1],b[0][1],fin)],lp(a[1],b[1],fin)]}
+  if(t<3)return retour(t);
   if(t<3.25)return[[HAUT[0]+Math.sin(t*55)*3,HAUT[1]],4.2];
   if(t<3.55){const k=ei(S01(t,3.25,.3));return arcL(HAUT,[470,90],P2,4.2,2.2,k)}
   if(t<4.65)return[[P2[0]+(t>4.1?Math.sin(t*70)*2:0),P2[1]],2.2];
   const k=eio(S01(t,4.65,.8));return arcL(P2,[520,130],orbiteL[0],2.2,orbiteL[1],k)}
 const dessinLune=t=>{const[g0,sh]=etatLune(t),g=[g0[0],g0[1]-(t>1.5&&t<3?SUR.leve(g0,sh,LUNE):0)],tete=[g[0]+Math.cos(sh)*LUNE,g[1]+Math.sin(sh)*LUNE];return{g,sh,q:frappe(tete[0],tete[1],sh-1.89,.52),tete}};
 function luneFx(c,t){if(t<.3||t>5.45)return;const D=dessinLune(t),g=gripPt(D.q),u=[Math.cos(D.sh),Math.sin(D.sh)],B=[MED.x-14,MED.y+22],P=[B,[B[0]-50,B[1]+70],[g[0]-u[0]*120,g[1]-u[1]*120],g];{const k=FDG.cote(g[0]);if(k!=null){P[1]=[B[0]+50*k,B[1]+70+40*(1+k)];if(k>-.8)P[2][1]+=60*(k+.8);P.cote=k}}ST.lunePts=P;
-   for(const h of[1.95,3.55])if(t>h-.2&&t<h+.02)for(const[r,al]of[[.07,.14],[.035,.28]]){c.save();c.globalAlpha=al;ancreDos(c,dessinLune(t-r).q);c.restore()}
+   for(const h of[1.95,3.55])if(t>h-.2&&t<h+.02)for(const[r,al]of[[.07,.14],[.035,.28]]){c.save();c.globalAlpha=al*(SUR.sur(IMP.x)&&h<2?0:1);ancreDos(c,dessinLune(t-r).q);c.restore()}
    chair(c,P,34,.55);gl(c,...D.tete,60,'170,245,255',.4);ancreDos(c,D.q);chair(c,[[g[0]+4,g[1]-4],[g[0]-24,g[1]-18],[g[0]-18,g[1]+28],[g[0]+16,g[1]+8]],16,.35);
-   sparks(c,IMP.x+8,IMP.y,(t-1.95)/.4,18,80,'#bff6ff',61);sparks(c,IMP.x+8,IMP.y,(t-3.55)/.4,26,110,'#bff6ff',62)}
+   /* le fer racle le dôme : étincelles au point qui frotte */{dessinLune(t);const p=t>1.5&&t<3?SUR.leve.p:null;if(p){gl(c,p[0],p[1],34,'214,250,255',.8);for(let i=0;i<4;i++)sparks(c,p[0],p[1],((t*5+i*.25)%1),6,54,i%2?'#ffd9a0':'#bff6ff',70+i)}else if(!SUR.sur(IMP.x))sparks(c,IMP.x+8,IMP.y,(t-1.95)/.4,18,80,'#bff6ff',61)}sparks(c,IMP.x+8,IMP.y,(t-3.55)/.4,26,110,'#bff6ff',62)}
 
 /* ---------- Cloche piège et Tempête de cloches : ses pièces l'encerclent ---------- */
 const PIEGE=()=>[['epL',HXM()-124,298,.9],['tete',HXM()-8,172,.82],['epR',HXM()+132,298,.9]];   // la maquette les place autour du Veilleur (272) : ici autour du sien

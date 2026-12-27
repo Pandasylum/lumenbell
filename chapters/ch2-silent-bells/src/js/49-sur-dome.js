@@ -3,9 +3,9 @@
    Le dôme se forme en 0,27 s : la courbe à franchir monte avec lui, donc rien ne saute.
    Repère des maquettes (sol G = 424, tour TX = 686) ; X = le centre du dôme dans ce repère. H(x) : hauteur à franchir en x ; coupe(c) : interdit l'intérieur du dôme au dessin.
    Réglages (px, s, rad) : mord, la nappe mord sur le bord ; monte, elan, large, coupe : le rayon qui grimpe ; pied, bosse : la pente d'approche ; pente, fond : l'eau quitte le dôme en douceur ;
-   patte : l'ancre ; roue : son rayon ; leve, coule, coupeG, pont : le faisceau géant ; queue, queueF : part de la vague sortie du dôme à la fin du tenir (en hauteurs) ; tasse : ce que la lame de fond perd en passant. */
+   ancre : son contour, passe : le temps qu'elle met à passer, corps : où elle en est quand elle touche le Veilleur, reprend : pour finir sa course ; roue : son rayon ; leve, coule, coupeG, pont : le faisceau géant ; queue, queueF : part de la vague sortie du dôme à la fin du tenir (en hauteurs) ; tasse : ce que la lame de fond perd en passant. */
 const SUR=(()=>{const{TAU,PI,cl,lp,G,H1,lueur}=NV,R=DOME_R;
-const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,large:1.5,coupe:.14,pied:46,bosse:30,pente:.66,fond:26,patte:[185,.9],roue:116,leve:.2,coule:.24,coupeG:.2,pont:32,queue:.9,queueF:1.5,tasse:[.25,.5],
+const Z={marge:3,sol:11,mord:9,monte:.5,elan:1.45,large:1.5,coupe:.14,pied:46,bosse:30,pente:.66,fond:26,ancre:[[28,18],[8,56],[-20,98],[-42,124],[-86,124],[-66,-104],[-24,-96],[14,-22],[-132,34],[-132,-34],[-202,8]],passe:.4,corps:.56,reprend:.24,roue:116,leve:.2,coule:.24,coupeG:.2,pont:32,queue:.9,queueF:1.5,tasse:[.25,.5],
   nappe:[[34,'rgba(96,214,240,.42)'],[21,'rgba(150,240,255,.62)'],[10,'rgba(240,255,255,.92)']]};
 /* l'état du dôme, lu une fois par image (au combat, et dans l'entrée de la phase III où le Veilleur montre le geste) : k, dôme levé (0 à 1) ; z, sa hauteur s'il tombe ; r, son rayon ; X, son centre ; pa, le sort qui vient de passer (le dôme reste sous lui, il ne retombe pas) */
 let E={t:null};
@@ -68,9 +68,13 @@ function geant(c,s,tx,w1,t,th){const e=etat(),fini=th.res==='ok'&&gt>=th.tb;if(e
   /* gouttes de lumière arrachées au choc et le long de la courbe */
   c.fillStyle='#eaffff';c.beginPath();for(let i=0;i<30;i++){const f=(t*(1.5+H1(i,2))+i*.618)%1,a=lp(h+(H1(i,7)-.5)*.5,H1(i,9)<.68?PI:0,f*.8*k),p=pt(a,r+8+Math.sin(PI*f)*(18+44*H1(i,8))),y=(1-f)*2.8;c.moveTo(p[0]+y,p[1]);c.arc(p[0],p[1],y,0,TAU)}c.fill();c.restore();
   const p=pt(h,r+4);lueur(c,p[0],p[1],120,'214,250,255',.75*al);return true}
-/* ancre : elle se soulève tout entière. Croisée, deux pattes, organeau : aucun de ces points ne descend sous la courbe. g : la prise ; sh : son angle ; l : de la prise à la croisée */
-function leve(g,sh,l){if(etat().r<8)return 0;const K=[g[0]+Math.cos(sh)*l,g[1]+Math.sin(sh)*l],P=[[...K,34],[...g,30]];for(const a of[-1,1]){const b=sh+PI+a*Z.patte[1];P.push([K[0]+Math.cos(b)*Z.patte[0],K[1]+Math.sin(b)*Z.patte[0],8])}
-  let h=0;for(const[x,y,m]of P){const v=H(x,m);if(v>0)h=Math.max(h,v-(G-y))}return h}
+/* ancre : elle s'appuie sur le dôme et glisse dessus. Son vrai contour (Z.ancre, repère de la croisée, verge vers -x) : le point le plus enfoncé touche la courbe, rien ne descend dessous.
+   g : la prise ; sh : son angle ; l : de la prise à la croisée. Rend de combien la soulever ; leve.p : le point qui frotte */
+function leve(g,sh,l){leve.p=null;const e=etat();if(e.r<8)return 0;const a=Math.cos(sh),b=Math.sin(sh),x0=g[0]+a*l,y0=g[1]+b*l;let h=0;
+  for(const[u,v]of Z.ancre){const x=x0+u*a-v*b,y=y0+u*b+v*a,d=x-e.X,k=(e.r+Z.marge)**2-d*d;if(k<=0)continue;const m=Math.sqrt(k)*e.z-(G-y);if(m>h){h=m;leve.p=[x,G-Math.sqrt(k)*e.z]}}return h}
+/* l'avance de l'ancre sur le dôme (u : 0 au bord, 1 passée ; libre(u) : sa course sans dôme). Tenue, elle racle à vitesse égale. Dôme brisé, elle retombe et arrive sur lui quand le coup compte, puis reprend sa course */
+function racle(u,libre,th){const e=etat(),q=libre(u);if(!th||e.k<.02&&th.br==null)return q;const tenu=v=>lp(libre(v),v,cl(e.k*1.3));if(th.br==null)return tenu(u);
+  const ub=cl((th.br-th.ta)/Z.passe),de=ub,vers=Math.max(Z.corps,Math.min(ub,Z.corps+.12)),v=(gt-th.br)/TENIR.chute;return v<1?lp(de,vers,v*v):lp(vers,1,cl((v-1)*TENIR.chute/Z.reprend)**.7)}
 /* roue : son moyeu reste à un rayon de la courbe, cloches comprises ; ce qu'il faut lui ajouter en hauteur */
 function roue(x,h){const e=etat();if(e.r<8)return 0;const q=e.r+Z.roue,d=x-e.X;return Math.max(0,Math.sqrt(Math.max(0,q*q-d*d))-h)*e.z}
 /* vague : la même vague, portée par la courbe du dôme ; elle s'amincit au sommet et se referme derrière lui. L'eau quitte le dôme en pente douce, jamais à pic ; ce qui est sous elle se remplit de sa propre masse.
@@ -159,4 +163,4 @@ function cloches(c,th,L,fin){const k=tenuPar(th,fin)*(gt<fin?1:reste()),X=centre
         /* puis elle court sur la courbe, des deux côtés du choc */
         if(k>.05&&w>0&&w<CL_T.court){const f=w/CL_T.court,e=1-Math.pow(1-f,2),h=cl(A/PI)*PI;for(const s of[-1,1]){const P=[];for(let j=0;j<=16;j++){const b=h+s*lp(Math.max(0,e-.45),e,j/16)*1.7;if(b<0||b>PI)continue;const p=pt(b,r+3+i*5);P.push([p[0],p[1],6.4*Math.sin(PI*j/16)*(1-f)])}if(P.length>3){lame(c,P,1.6,`rgba(150,240,255,${.4*k})`);lame(c,P,.8,`rgba(244,255,255,${.95*k})`)}}}}
       if(u>0&&u<.25){const p=k>.5?E:[X,Y];lueur(c,p[0],p[1],70,'214,250,255',.7*(1-u/.25))}})})}
-return{souffle,coupe,cloches,reste,porteur,centre,H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}})();
+return{souffle,coupe,cloches,reste,porteur,centre,H,sur,rayon,geant,leve,racle,roue,vague,larmes,rouille,lameFond,retard,avant}})();

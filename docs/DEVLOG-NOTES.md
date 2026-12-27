@@ -618,9 +618,15 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 26 déc. 2026 · Partout : les consignes de Relâcher et de Percer disent ce qui tremble (la boule) et ce qui s'ouvre (le point faible).
 - 26 déc. 2026 · Partout : vagues, glace, ronces, foudre et vortex sont peints de la même main du Chapitre II au Chapitre VI ; l'écume des vagues se déchire, la boule du vortex tourne avec ce qu'elle avale.
 - 26 déc. 2026 · Partout : plus de gouttes de feu cernées, des flammèches qui filent ; au Chapitre III, le filet de feu reste noué à la bougie.
+- 26 déc. 2026 · Chapitre I : un coup raté touche vraiment le Veilleur, au Clocher comme à la Fonderie ; le Colosse se relève pour sa seconde vie d'un seul mouvement.
+- 26 déc. 2026 · Chapitre I : la voûte de la Fonderie s'effondre en briques sous la lune ; à l'intro, les mains du Colosse ont enfin leurs bras.
 - 26 déc. 2026 · Chapitre VII (planche) : dans la première salle de la montée, l'ombre du Colosse enchaîne un vrai combo, chaînes et feu ou marteau de guerre, avec une feinte à lire sur la braise de son marteau.
 - 26 déc. 2026 · Chapitre VII (planches) : dans la montée, l'Ancien, le Cerf, le Scribe et le Désenchaîné ont chacun leurs combos. Le Désenchaîné arrache ses dalles, fait tomber la voûte et crève son mur ; son dos finit par céder. Chaque ombre tombe à sa façon.
 - 26 déc. 2026 · Chapitre II : l'eau de la Sans-Fond passe vraiment par-dessus le dôme quand on tient, et balaie le Veilleur quand on rate (Éclatement, Gouffre, Convergence).
+- 26 déc. 2026 · Chapitre II : le Phare éclate en vrais morceaux de lui-même, et l'esprit se tient debout sur le pont, entier, avant que ses canons ne partent avec le navire.
+- 26 déc. 2026 · Chapitre II : l'ancre de la Sans-Fond racle le dôme et glisse au lieu de le traverser ; le miroir de la Voix épouse enfin son arche.
+- 26 déc. 2026 · Chapitre III : un coup raté touche vraiment le Veilleur (écorce, racine, tige, vesse), et ce qui tombe au sol reste couché.
+- 27 déc. 2026 · Chapitre III : à la mort du Cerf, l'esprit tire trois fois, debout, un genou bas, puis de toute sa hauteur ; chaque flèche soulève le Cerf et le repousse plus loin.
 - C7 (planche) : à la fin de son combat, le Premier perd le bas de sa cape ; on le retrouve en phase III la cape en lambeaux, les fils de l'Umbryn noués aux poignets.
 - C7 (planche) : l'Umbryn abat une vraie main de monstre, qui se referme sur le Veilleur ; chaque appui la fait reculer d'un cran, et le contre lui arrache deux doigts.
 - C7 (planche) : l'Umbryn attaque de sept autres façons, son bras, ses mille fils, son regard, une tour arrachée, son cri, la nuit, puis ses deux mains ; chaque contre lui laisse une blessure qui reste jusqu'à la fin.

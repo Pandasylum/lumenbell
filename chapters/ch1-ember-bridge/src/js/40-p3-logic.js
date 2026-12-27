@@ -263,7 +263,7 @@ function rBoss(dt){
     case 'heal':{
       const t=VT.hit+b.t;finPas(VIE_SON,t-dt,t);   /* la scène : 49-p3-vie.js */
       R.bhp=Math.max(R.bhp,1+Math.round((DIFF.bd.hp3-1)*clamp01((t-VT.barre[0])/(VT.barre[1]-VT.barre[0]))));   /* la barre se remplit avec le feu qui remonte */
-      if(t>=VT.fin){RACCORD.prend(.2);R.repris=R.time;SCN.libere();b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
+      if(t>=VT.fin){VIE3.rend();SCN.libere();b.s='idle';b.t=0;b.wait=R_T.vie2;say(_('The Colossus is back, fiercer than ever.','Le Colosse est de retour, plus féroce encore.'))}
       break;}
     case 'fail':if(b.t>=R_T.fail){b.s='idle';b.t=0;b.wait=reprise(R)}break;
     case 'hurt':if(b.t>=R_T.stun){b.s='idle';b.t=0;b.wait=reprise(R)}break;
