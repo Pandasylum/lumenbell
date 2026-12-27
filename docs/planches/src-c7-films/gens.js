@@ -72,7 +72,7 @@ const GENS=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,cl=v=>v<0?0:v>1?1
  /* ---- le corps ---- */
  function peint(c,p,t,o={}){const G=gam(p.robe),M=gam(p.manches||p.robe),C=gam(p.chausses||'#4a4054'),B=gam(p.bottes||'#5e4030'),PO=PEAUX[p.peau||'clair'],H=gam(p.cheveux||'#4a3024'),la=p.la||1,m=o.marche||0,ph=o.ph||0,br=sin(t*1.7+p.g*2),vo=p.voute||0,d=!!o.dos;
   c.save();c.scale(p.h||1,p.h||1);if(!o.sol){c.fillStyle='rgba(10,10,40,.34)';c.beginPath();c.ellipse(3,1,24*la,4.4,0,0,TAU);c.fill()}
-  const f1=pas(ph,9.5,m),f2=pas(ph+Math.PI,9.5,m),rb=m?Math.abs(cos(ph))*1.7:br*.3,sw=m?sin(ph)*2.6:br*.8+(o.bal||0)*30,court=p.tenue==='court',hem=court?-30:p.tenue==='mi'?-17:-7;
+  const f1=pas(ph,9.5,m),f2=pas(ph+Math.PI,9.5,m),/* du repos à la marche en fondu : sans saut au premier pas */rb=Math.abs(cos(ph))*1.7*m+br*.3*(1-m),sw=sin(ph)*2.6*m+(br*.8+(o.bal||0)*30)*(1-m),court=p.tenue==='court',hem=court?-30:p.tenue==='mi'?-17:-7;
   jambe(c,3.4,[f2[0]+(1-m)*7.6,f2[1],f2[2]],C,B,court?8:7,0);jambe(c,-2.6,[f1[0]-(1-m)*3.6,f1[1],f1[2]],C,B,court?8.4:7,1);
   c.translate(0,rb);c.translate(0,-42);c.rotate((d?0:-.03)-vo*.32+(o.bal||0));c.translate(0,42);
   const ep=-72,X=-1-vo*2,sL=[X-9*la,ep+5],sR=[X+9.6*la,ep+5],ma=o.main||p.main||'devant',au=o.autre?1:0,lv=o.leve||0,ba=Math.sin(ph)*m;
