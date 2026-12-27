@@ -16,7 +16,7 @@ const P3F={
   fini:.02,
   jauge:{t:.55,ec:.09,g:640,vie:1.3}, /* la jauge se fend au centre, puis ses morceaux tombent */
   bande:1.94,                         /* une mesure : ce que la musique répète quand le joueur prend son temps */
-  voix:{k:6,t:1.15,d:2.4,a:.3,b:.4,creux:[.3,1.5]},   /* « Tu dois tenir » : à la septième, la nuit rompue et la cloche retombée, sa main encore sur notre bâton. t : après notre contre ; d, a, b : le sous-titre et ses fondus ; creux : la musique baisse à ce niveau, pendant ce temps */
+  voix:{k:6,t:1.15,d:2.4,a:.3,b:.4},   /* « Tu dois tenir » : à la septième, la nuit rompue et la cloche retombée, sa main encore sur notre bâton. t : après notre contre ; d, a, b : le sous-titre et ses fondus ; creux : la musique baisse à ce niveau, pendant ce temps */
   noirS:.9};                          /* du choix fait à la fin */
 /* le choix : pas un chrono. texte : la légende (s) et ses fondus ; tient : garder pour confirmer ; vide : lâché, la lumière s'en va ; lit : la phrase est lisible ; zones : où toucher (x, y, rayons), loin des bords et des pouces */
 const P3C={texte:[5.4,.6,.5],tient:1.5,vide:.45,lit:1.05,T0:1.3,D:3.9,zones:[[813,88,125,110],[434,452,82,64],[297,346,84,84]],noms:['partager','briser','porter']};
