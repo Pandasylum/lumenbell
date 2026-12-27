@@ -15,8 +15,8 @@ function bgCache(w,h,fn,o){return LB.cacheLayer(w,h,x=>{const keep=ctx;ctx=x;try
 const CALE=(()=>{
 const MG=424,TAU=Math.PI*2;
 const gl=(c,x,y,r,rgb,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()};
-/* la chaîne commune, dans les deux tons de l'endroit (n ne sert plus : le pas vient de la taille) */
-function chaine(c,p,n,s,col,hi){return LB.chaine.de(col,hi).bz(c,p,s*1.26,{v:.5})}
+function chaine(c,p,n,s,col,hi){const f=u=>{const v=1-u;return [0,1].map(k=>v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k])};let q=f(0);for(let i=1;i<=n;i++){const r=f(i/n),plat=i%2;c.save();c.translate((q[0]+r[0])/2,(q[1]+r[1])/2);c.rotate(Math.atan2(r[1]-q[1],r[0]-q[0]));
+ c.strokeStyle='#14091a';c.lineWidth=s*.72;c.beginPath();c.ellipse(0,0,s,plat?s*.66:s*.15,0,0,TAU);c.stroke();c.strokeStyle=col;c.lineWidth=s*.4;c.stroke();c.strokeStyle=hi;c.lineWidth=s*.13;c.beginPath();c.ellipse(0,-.6,s,plat?s*.66:s*.15,0,Math.PI*1.05,Math.PI*1.75);c.stroke();c.restore();q=r}}
 const dy=()=>GY-MG;
 /* live: the pool of lantern light that repaints the stone, and the red of the Elder on the floor (maquette draw(): overlay + screen on the ground row) */
 const LANT={x:327,y:MG-166};
@@ -112,9 +112,10 @@ function winchState(){const Z=WINCH,dt=TRE.t==null?0:clamp(rt-TRE.t,0,.1);TRE.t=
   const sh=S.shake||0,d=sh-TRE.sh;TRE.sh=sh;if(d>Z.min)TRE.amp=Math.min(1,TRE.amp+d/Z.full);TRE.amp*=Math.pow(.02,dt/Z.decay);
   const pre=S.hatchPre||0,k=S.hatchK||0;TRE.j=Math.sin(rt*38)*TRE.amp*Z.jolt;TRE.vib=TRE.amp*Z.vib;
   TRE.taut=Math.min(1,.3+.7*pre);TRE.ang=2*Math.PI*Z.turns*(.35*pre+.65*k)}
-/* a chain from the drum (a) to a point of a leaf (b): slack at rest, taut when the winch turns, it vibrates after a big attack; the common links */
-function winchChain(ax,ay,bx,by,side){const Z=WINCH,sag=Z.sag*(1-TRE.taut),mx=(ax+bx)/2+Math.sin(rt*31+side*2)*TRE.vib,my=(ay+by)/2+sag,P=[];
-  for(let i=0;i<=30;i++){const u=i/30,v=1-u;P.push([v*v*ax+2*v*u*mx+u*u*bx,v*v*ay+2*v*u*my+u*u*by])}LB.chaine.de('#5a3822','#e2aa76').fil(ctx,P,5,.55)}
+/* a chain from the drum (a) to a point of a leaf (b): slack at rest, taut when the winch turns, it vibrates after a big attack; links = a dashed stroke */
+function winchChain(ax,ay,bx,by,side){const Z=WINCH,sag=Z.sag*(1-TRE.taut),mx=(ax+bx)/2+Math.sin(rt*31+side*2)*TRE.vib,my=(ay+by)/2+sag;
+  ctx.save();ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(mx,my,bx,by);ctx.strokeStyle='#0a0605';ctx.lineWidth=5.2;ctx.setLineDash([]);ctx.stroke();
+  ctx.setLineDash([5,3.5]);ctx.strokeStyle='#4a2e1c';ctx.lineWidth=3.2;ctx.stroke();ctx.strokeStyle='rgba(220,160,110,.28)';ctx.lineWidth=1;ctx.stroke();ctx.restore()}
 function salleVie(){winchState();const Z=WINCH,y=MIR_DY;
   // drips: a drop falls, a ring opens on the water
   for(const[x,per]of HALL_DRIPS){const u=(rt+x*.013)%per,f=u/HALL_DRIP.fall;

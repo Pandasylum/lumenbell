@@ -487,7 +487,11 @@
   "chapters/ch1-ember-bridge/src/js/80-cine-mains.js": {
    "mains": 3
   },
+  "chapters/ch2-silent-bells/src/js/16-backgrounds.js": {
+   "fers": 2
+  },
   "chapters/ch2-silent-bells/src/js/17-decors.js": {
+   "fers": 1,
    "pilier": 1,
    "arc": 1
   },

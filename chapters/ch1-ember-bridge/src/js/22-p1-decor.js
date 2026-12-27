@@ -100,8 +100,11 @@ function cretes(c,base,amp,seed,cols,k){const [lit,mid,sh]=cols,p=ridge(c,base,a
       poly(c,[[x-9,top-8],[x-6,top-24],[x+6,top-24],[x+9,top-8]],'#2c1d38');poly(c,[[x-11,top-24],[x,top-38],[x+11,top-24]],'#231630');rect(c,x-11,top-25,22,2,'rgba(255,206,176,.4)');
       /* potence de fer vers le milieu du pont, cage de lanterne éteinte au bout de sa chaîne */
       const bx=x+s*30,G=LB.chaine.de('#2c1c32','#a4727a'),fer=(d,w,a)=>G.ferP(c,new Path2D(d),w,.6,a,1);/* la potence, du fer des chaînes */fer(`M${x+s*w} ${top+26}L${bx+s*2} ${top+20}`,4,0);fer(`M${x+s*w} ${top+44}L${x+s*24} ${top+22}`,3.2,s*.7);fer(`M${x+s*(w+1)} ${top+22}L${x+s*(w+1)} ${top+49}`,4.6,-s*Math.PI/2);G.fil(c,[[bx,top+21],[bx,top+25],[bx,top+28],[bx,top+31]],2.6,.6);
-      poly(c,[[bx-6,top+34],[bx,top+29],[bx+6,top+34]],'#150c1e');rect(c,bx-5,top+34,10,13,'rgba(21,12,30,.55)');c.strokeStyle='#150c1e';c.lineWidth=1.3;c.strokeRect(bx-5,top+34,10,13);c.beginPath();c.moveTo(bx,top+34);c.lineTo(bx,top+47);c.stroke();rect(c,bx-6,top+47,12,2.5,'#150c1e');
-      rect(c,bx-5,top+34,10,1,'rgba(255,206,176,.4)')});
+      /* la cage, éteinte : toit à deux pans, fond, verre sombre et son reflet, quatre montants de fer, socle */{const y=top+30;
+        poly(c,[[bx-3.5,y+5],[bx+3.5,y+5],[bx+3.5,y+17],[bx-3.5,y+17]],'#1a1022');poly(c,[[bx-6,y+5],[bx+6,y+5],[bx+5,y+17],[bx-5,y+17]],'rgba(92,70,112,.5)');poly(c,[[bx-4.5,y+6],[bx-2,y+6],[bx-4,y+15]],'rgba(230,200,220,.35)');
+        fer(`M${bx-2.5} ${y+5}L${bx-2.5} ${y+16}`,.8,-Math.PI/2);for(const d of[-5.6,0,5.6])fer(`M${bx+d} ${y+5}L${bx+d*.86} ${y+17}`,d?1.8:1.2,-Math.PI/2);
+        poly(c,[[bx-8,y+5.500],[bx-2,y],[bx,y],[bx,y+5.500]],'#7a526c');poly(c,[[bx,y],[bx+2,y],[bx+8,y+5.500],[bx,y+5.500]],'#3a2442');rect(c,bx-8,y+5,16,1.6,'#24152c');rect(c,bx-8,y+5,8,.7,'rgba(255,206,176,.6)');rect(c,bx-1.500,y-1.500,3,2,'#5c3c58');
+        poly(c,[[bx-6.500,y+16.500],[bx+6.500,y+16.500],[bx+5,y+19.500],[bx-5,y+19.500]],'#3a2442');rect(c,bx-6.500,y+16.500,13,.8,'rgba(255,206,176,.55)');rect(c,bx-1.200,y+19.500,2.400,2.500,'#24152c')}});
     /* tablier : dalles en fuite vers le point de fuite, plus claires au loin (lune rasante), joints sombres à arête claire */
     c.fillStyle=lg(c,0,FY,0,NY,[[0,'#7c566c'],[.22,'#5f4058'],[1,'#3e2a46']]);c.fillRect(XL,FY,XW,NY-FY);
     const rangs=[FY,383,392,403,417,433,NY];
@@ -173,7 +176,7 @@ function cretes(c,base,amp,seed,cols,k){const [lit,mid,sh]=cols,p=ridge(c,base,a
   function arches(c,h){ARCH.forEach((p,i)=>{c.save();c.clip(ARCH_P[i]);c.globalCompositeOperation='screen';c.globalAlpha=.55*h;const cx=(p[0][0]+p[3][0])/2;c.drawImage(spr.glow,cx-150,H-96,300,190);c.restore()})}
   function front(t,c,menu){c=c||ctx;if(!menu)arches(c,reduce?.9:.9+.1*Math.sin(t*4.2));
     PYL.forEach(([x],i)=>{const s=x<VP[0]?1:-1,top=258;c.strokeStyle='#1c1226';c.lineWidth=1.3;c.beginPath();c.moveTo(x,top-38);c.lineTo(x,top-56);c.stroke();fanion(c,x,top-56,K.flag,t,2+i*1.7,'#7d5068');
-      const sw=Math.sin(t*K.chain.f+i*2)*K.chain.amp,x0=x-s*15;fdPend(c,[[x0,top+60],[x0,top+78],[x0+sw*.5,top+96],[x0+sw,top+106]],4.2,'#3a2540','rgba(255,216,186,.6)')});
+      const sw=Math.sin(t*K.chain.f+i*2)*K.chain.amp,x0=x-s*3;fdPend(c,[[x0,top+60],[x0,top+78],[x0+sw*.5,top+96],[x0+sw,top+106]],4.2,'#3a2540','rgba(255,216,186,.6)')});
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,a]=K.wisps[i],span=XW+w*2,x=XL+span-((i*span*.41+t*sp)%span)-w;c.globalAlpha=a;c.drawImage(spr.wisp,x-w/2,y-9,w,18)}c.globalAlpha=1;
     if(!reduce)ARCH.forEach((p,i)=>LB.fx.braises(c,K.sparks,t+i*1.3,(p[0][0]+p[3][0])/2,H-6,.9,2.5,31+i));c.globalAlpha=1}
   /* lumières au sol et ombres portées par la lune : c cible, ix décalage du Colosse (null : absent), feu souffle (0 à 1), lan lanterne (0 à 1), x place du Veilleur. Bande du tablier seulement */

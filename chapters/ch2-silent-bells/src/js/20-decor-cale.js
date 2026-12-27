@@ -69,8 +69,7 @@ DEC.CALE=(()=>{const {TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,line,mix,ton
       for(let i=0;i<11;i++){if(i===3||i===4||i===8)continue;const y=PLAF+30+i*31,k=(y-PLAF)/(G0-PLAF)*5,h=chaud(336,y);rect(c,xa+k+3,y+4,xb-xa-6,3,'rgba(2,8,12,.6)');rect(c,xa+k-3,y,xb-xa+6,5,mix(ton(BOIS,.4),ton(BOISC,cl(h*1.1)),cl(h*1.4)));rect(c,xa+k-3,y,xb-xa+6,1.3,h>.15?'rgba(255,224,170,.7)':'rgba('+LIS+',.4)')}
       poly(c,[[xa+2,PLAF+30+93],[xa+18,PLAF+30+97],[xa+6,PLAF+30+99]],ton(BOISC,.5))}
     /* anneaux et bouts de chaîne, cordage au taquet */
-    {const G=LB.chaine.de('#4a2c22','#d09a6e'),rond=(x,y,rx,ry,w)=>{const P=new Path2D();P.ellipse(x,y,rx,ry,0,0,TAU);G.ferP(c,P,w,.6,0,1)};
-    for(const[x,y,l]of[[196,152,46],[62,152,34]]){const P=[];for(let i=0;i<=6;i++)P.push([x,y+6+l*i/6]);rond(x,y,6.5,6.5,3.6);G.fil(c,P,4.2,.6)}}
+    for(const[x,y,l]of[[196,152,46],[62,152,34]]){c.strokeStyle='#080d10';c.lineWidth=4;c.beginPath();c.arc(x,y,6,0,TAU);c.stroke();c.strokeStyle='#8a5a40';c.lineWidth=1.8;c.stroke();for(let i=0;i<l/6;i++){c.strokeStyle='#080d10';c.lineWidth=3.4;c.beginPath();c.ellipse(x,y+9+i*6,i%2?1:2.8,4.2,0,0,TAU);c.stroke();c.strokeStyle='#9a6a4c';c.lineWidth=1.4;c.stroke()}}
     {const x=226,y=342;rect(c,x-3,y-9,7,14,'#0a1418');for(let i=0;i<4;i++){c.strokeStyle='#0a1114';c.lineWidth=6;c.beginPath();c.ellipse(x,y+15+i*2.4,10-i*1.4,18,0,0,TAU);c.stroke();c.strokeStyle='#a98550';c.lineWidth=3.4;c.stroke();c.strokeStyle='rgba(255,232,180,.6)';c.lineWidth=1;c.setLineDash([3,4]);c.stroke();c.setLineDash([])}}
     /* membrures rompues dans la brèche */
     moignon(c,544,PLAF,50,18,1,5);moignon(c,536,G0,34,18,-1,8);
@@ -97,7 +96,7 @@ DEC.CALE=(()=>{const {TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,line,mix,ton
     c.lineJoin='round';c.strokeStyle='#070e12';c.lineWidth=9;c.stroke(pp(QT));c.strokeStyle=ton(BOISC,.34);c.lineWidth=5.6;c.stroke(pp(QT));c.strokeStyle='rgba(255,214,150,.5)';c.lineWidth=1.2;line(c,[QT[3],QT[2]],'rgba(255,214,150,.75)',1.6)}
   function haut(c0,t){put(c0,'c-plaf',plafond,0,PLAF+8);if(!(S.p2Open>0))bande(c0,'c-trappe',c=>{const F=pp(QT);c.save();c.clip(F);rect(c,0,-5,480,70,'#0a0f12');const n=7;for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,L=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],a=L(QT[0],QT[1],u),b=L(QT[0],QT[1],v),d=L(QT[3],QT[2],v),e=L(QT[3],QT[2],u);poly(c,[[a[0]+1.2,a[1]],[b[0]-1.2,b[1]],[d[0]-1,d[1]],[e[0]+1,e[1]]],ton(BOISC,.2+.05*i+((i*7)%3)*.03))}
       B(c,F,[40,0,320,60],40,'rgba(20,8,4,.35)',3,.4,40,2.4);for(const y of[16,40]){poly(c,[[40,y],[360,y],[360,y+7],[40,y+7]],'#241712');rect(c,40,y+5.6,320,1.4,'rgba(255,206,146,.6)');for(let x=76;x<330;x+=34){c.fillStyle='#0c0706';c.beginPath();c.arc(x,y+3.4,2,0,TAU);c.fill();c.fillStyle='#c98a5a';c.beginPath();c.arc(x-.5,y+2.8,.9,0,TAU);c.fill()}}
-      c.restore();/* l'anneau de la trappe, du fer des chaînes */{const P=new Path2D();P.ellipse(232,33,9,6,0,0,TAU);LB.chaine.de('#4a2c22','#d09a6e').ferP(c,P,3.8,.62,0,1)}},0,PLAF+4,0,420);
+      c.restore();c.strokeStyle='#0c0706';c.lineWidth=4.4;c.beginPath();c.ellipse(232,33,9,6,0,0,TAU);c.stroke();c.strokeStyle='#b07a50';c.lineWidth=1.8;c.stroke()},0,PLAF+4,0,420);
     put(c0,'c-courbes',courbes,PLAF-6,190)}
   /* bauquière et courbes : l'équerre qui lie chaque membrure au pont */
   function courbes(c){rect(c,XL-10,PLAF+10,XW+20,8,'rgba(2,8,12,.45)');for(let x=XL-10;x<XR+10;x+=40){const h=chaud(x+20,110),l=cl(1-Math.abs(x+20-690)/320);rect(c,x,PLAF-3,40.5,14,mix(ton(BOIS,.26+.2*l),ton(BOISC,cl(h*1.1)),cl(h*1.5)));rect(c,x,PLAF-3,40.5,1.5,'rgba('+LIS+','+(.3+.3*l)+')');rect(c,x,PLAF+9,40.5,2,'rgba(2,8,12,.6)')}

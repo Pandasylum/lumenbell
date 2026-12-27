@@ -33,7 +33,8 @@ let MUR=null;function attache(c,x,y,s,v){MUR=MUR||LB.vol.matieres6({T,TAU,cl,lp,
   const k=s/5.5;c.save();c.translate(x,y-6.2*k);c.scale(k,k);MUR(c,0,0,v||.45);c.restore()}
 function couche(c,x,y,s,v){v=v||.45;c.save();c.translate(x,y);c.scale(1,.42);const d=new Path2D();d.arc(0,s*.3,s*1.5,0,TAU);c.fillStyle='rgba(5,3,10,.4)';c.fill(d);const p=new Path2D();p.arc(0,0,s*1.25,0,TAU);c.fillStyle=T('fer',v*.55);c.fill(p);const a=new Path2D();a.arc(0,-s*.2,s*.78,0,TAU);fer(c,a,s*.42,v,0,1);c.restore()}
 const courbe=(c,L,s,o)=>fil(c,pts(L,40),s,o&&o.v,o);
-return{maille,fil,tour,pts,fer,ferP,pose,champ,face,tresse,attache,crochet,couche,bz:courbe}};
+/* rouille de près, en taches irrégulières le long d'une barre : P ses points, w son épaisseur ; rien ne se répète */const rouiller=(c,P,w,seed,dose)=>{const r=rn(seed);for(let n=0;n<P.length;n++){const [x,y]=P[n];if(r()>(dose||.5))continue;const A0=P[Math.max(0,n-1)],A1=P[Math.min(P.length-1,n+1)],t=Math.atan2(A1[1]-A0[1],A1[0]-A0[0]),ct=Math.cos(t),st=Math.sin(t),X=x-st*(r()-.5)*w*.3,Y=y+ct*(r()-.5)*w*.3,q=w*(.1+.14*r()),m=q*(1.1+r()*.8);for(let k=0;k<5;k++){const z=k?.25+.4*r():1,du=k?(r()-.5)*m*2.4:0,dv=k?(r()-.5)*q*1.6:0,u=X+du*ct-dv*st,v=Y+du*st+dv*ct,L=[];for(let a=0;a<9;a++){const g=a/9*TAU,h=(.55+.7*r())*z;const gx=Math.cos(g)*m*h,gy=Math.sin(g)*q*h*.8;L.push([u+gx*ct-gy*st,v+gx*st+gy*ct])}c.fillStyle=T('rouille',.28+.28*r(),k?.55:.38);c.beginPath();for(let a=0;a<9;a++){const A=L[a],B=L[(a+1)%9],M=[(A[0]+B[0])/2,(A[1]+B[1])/2];a||c.moveTo((L[8][0]+A[0])/2,(L[8][1]+A[1])/2);c.quadraticCurveTo(A[0],A[1],M[0],M[1])}c.fill()}}};
+return{maille,fil,tour,pts,fer,ferP,rouiller,pose,champ,face,tresse,attache,crochet,couche,bz:courbe}};
 /* une instance par palette, gardée : LB.chaine(T) peut s'appeler à chaque image */
 const DE=new WeakMap(),make=T=>{let m=DE.get(T);if(!m)DE.set(T,m=forge(T));return m};
 /* les tons d'un endroit : de la nuit au reflet, en passant par son fer et sa lumière */

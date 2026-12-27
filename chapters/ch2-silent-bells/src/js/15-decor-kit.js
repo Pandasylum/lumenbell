@@ -156,12 +156,12 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,
       /* le crochet nu : même platine, même fer que la chaîne */const t=new Path2D('M14 -303L14 -297');K.attache(c,14,-303,4.6,.55);K.ferP(c,t,3.2,.55,-s*Math.PI/2,1);K.crochet(c,14,-298,4.6,.55)}}
   pile(-33,by+2,11,66,.3);pile(33,by+2,11,66,.46);
   /* garde-corps : montants puis lisse courbe, une travée arrachée */
-  /* fer forgé, celui des chaînes : montants et lisse en volume, collets aux joints */
-  const G=LB.chaine.de('#2b4750',o.fer||'#9cc4b8'),barre=(d,w,a)=>G.ferP(c,new Path2D(d),w,.6,a,1),pt=th=>[61*Math.sin(th),gy-29-9*Math.cos(th)];
-  for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;barre(`M${x} ${y}L${x+(i===6?3:0)} ${y-17}`,2.8,-s*Math.PI/2)}
-  const lisse=(a,b)=>{let d='';for(let i=0;i<=10;i++){const q=pt(a+(b-a)*i/10);d+=(i?'L':'M')+q[0]+' '+q[1]}barre(d,3.8,0)};
-  lisse(-1.45,.02);lisse(.5,1.45);
-  for(let i=0;i<13;i++){if(i===6||i===7)continue;const q=pt(-1.45+i*2.9/12);barre(`M${q[0]-.5} ${q[1]}L${q[0]+.5} ${q[1]}`,4.6,0)}
+  /* fer forgé, celui des chaînes : barres minces, main courante d'une pièce, arrachée à la brèche ; la rouille part des joints et coule */
+  const G=LB.chaine.de('#20343a',o.fer||'#86aca0'),barre=(d,w,a)=>G.ferP(c,new Path2D(d),w,.6,a,1,1),pt=th=>[61*Math.sin(th),gy-29-9*Math.cos(th)];
+  for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;const tx=x+(i===6?3:0);barre(i===6?`M${x} ${y}Q${x-1} ${y-10} ${tx+2} ${y-14}`:`M${x} ${y}L${x} ${y-17}`,1.9,-s*Math.PI/2);if(i!==6){G.rouiller(c,[[x,y-16],[x,y-1],[x,y-8]],3.4,23+i,.7);c.fillStyle='rgba(122,62,36,.55)';c.beginPath();c.moveTo(x-.8,y-15.5);c.lineTo(x+.8,y-15.5);c.lineTo(x+.15,y-15.500+4+(i*7%5));c.fill()}}
+  const lisse=(a,b,bout)=>{let d='';const Q=[];for(let i=0;i<=16;i++){const q=pt(a+(b-a)*i/16);Q.push(q);d+=(i?'L':'M')+q[0]+' '+q[1]}barre(d,2.9,0);G.rouiller(c,Q,3.2,51+Q.length*bout,.4);
+    /* le bout arraché : tordu, aminci, déchiré */const [x,y]=pt(bout>0?b:a),t=bout>0?`M${x} ${y}q4 0 5 3.500`:`M${x} ${y}q-4 -.5 -4.500 -4`;barre(t,2,0);G.rouiller(c,[[x,y],[x+bout*2,y+bout]],4,7,1)};
+  lisse(-1.45,.02,1);lisse(.5,1.45,-1);
   /* ---- toit : cloche d'ardoises, rangs courbes ---- */
   const T=new Path2D('M-52 -330Q-26 -340 -9 -382L0 -398L9 -382Q26 -340 52 -330Q0 -318 -52 -330Z');c.fillStyle='rgba(3,8,14,.8)';c.beginPath();c.ellipse(0,-330,46,6,0,0,TAU);c.fill();
   c.fillStyle=o.toit[0];c.fill(T);c.save();c.clip(T);const tw=y=>{const u=cl((-330-y)/66);return 52*Math.pow(1-u,1.9)+7*(1-u)*u*2+1};

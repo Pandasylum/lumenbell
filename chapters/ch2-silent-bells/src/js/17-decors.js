@@ -8,9 +8,10 @@ const {TAU,B,P,XL,XR,XW,AX,still,lg,rect,pp,poly,line,put,spr,brumes}=DK,rnd=LB.
 /* point de fuite : met un point du plan de référence (k = 1) à la profondeur k (k > 1 : plus près de nous) */
 const vp=V=>(x,y,k)=>[V[0]+(x-V[0])*k,V[1]+(y-V[1])*k];
 /* chaîne pendue qui balance : maillons alternés, sombre + filet */
-/* une chaîne qui pend : la commune, scellée en haut ; rend son bout */
-function chaineP(c,x,y,len,ang,col,hi,s){const K=LB.chaine.de('#2a222c',hi),r=s*1.45,B=[x-Math.sin(ang)*len,y+Math.cos(ang)*len],P=[];for(let i=0;i<=24;i++)P.push([x+(B[0]-x)*i/24,y+(B[1]-y)*i/24]);
-  K.fil(c,P,r,.5);K.attache(c,x,y,r,.5);return B}
+function chaineP(c,x,y,len,ang,col,hi,s){c.save();c.translate(x,y);c.rotate(ang);c.lineCap='round';const n=Math.round(len/(s*2.2));
+  for(let i=0;i<n;i++){const yy=i*s*2.2+s;c.strokeStyle=col;c.lineWidth=s*.55;c.beginPath();if(i%2)c.ellipse(0,yy,s*.28,s*1.25,0,0,TAU);else c.ellipse(0,yy,s*.8,s*1.25,0,0,TAU);c.stroke();
+    if(!(i%2)){c.strokeStyle=hi;c.lineWidth=s*.22;c.beginPath();c.ellipse(.4,yy,s*.8,s*1.25,0,-1.2,.3);c.stroke()}}
+  c.restore();return[x-Math.sin(ang)*len,y+Math.cos(ang)*len]}
 /* ===== Salle des miroirs : outils (injectés dans la portée de DEC, 17-decors.js) =====
    Lumière posée surface par surface (pierre, planche, dalle), jamais en halo : chaque pièce prend son ton selon la source froide et la source chaude. Tout est cuit dans les calques. */
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mel=(a,b,k)=>{k=k<0?0:k>1?1:k;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]},
