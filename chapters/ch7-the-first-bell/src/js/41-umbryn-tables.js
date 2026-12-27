@@ -14,4 +14,6 @@ const P3T={
   ko:.3};             /* de la fin du dernier contre à la carte */
 /* deux sorts au plus en Normal, et seulement les suites de la planche. Facile et Difficile jouent la même chose en attendant leur lot */
 const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],suites:[['nueeS','chaineU'],['espritU','lanterneU'],['pendusU','mainS']],deux:.5};
-const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine}};
+/* à l'ultime, seuls ces fils-là restent cassés : pour les autres, il en redescend un neuf */
+const P3U=[1,3];
+const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};
