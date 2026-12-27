@@ -200,11 +200,13 @@ const SALLE=(()=>{const K=T.salle,V=K.V,Q0=K.Q0,Q1=K.Q1,f=vp(V),KS=1.12,KP=1.07,
     /* arête du pilier de droite, frappée par le miroir */
     {const b=f(600,96,KP),e=f(600,386,KP);rect(c,b[0]-5,b[1],5,e[1]-b[1],'rgba(178,232,214,.6)');rect(c,b[0]-1.4,b[1],1.6,e[1]-b[1],'rgba(236,255,246,.85)')}
     /* ---- poutre et montants du treuil (la roue vit en direct) ---- */
-    {const x0=348,x1=590,y0=104,y1=119,Z=WINCH,a=f(x0,y0,KP),b=f(x1,y0,KP),d=f(x0,y1,KP),BO={o:hx('#170f12'),f:hx('#5a7470'),c:hx('#c98a50')};
-      poly(c,[d,[b[0],d[1]],[x1,y1+2],[x0,y1+2]],'#0b080c');bordes(c,pp([a,b,[b[0],d[1]],d]),[a[0],a[1],b[0]-a[0],d[1]-a[1]],8,{h:(d[1]-a[1])/2.01,w:[90,150],M:BO,lum:x=>[.16+.3*borne((x-430)/190),.5*borne(1-(x-330)/230)]});line(c,[a,b],LIS+'.5)',1.5);
-      for(const sx of[x0+22,Z.x-52,Z.x+52,x1-22]){const p=f(sx,y0,KP);rect(c,p[0]-5,p[1]-2,10,d[1]-a[1]+4,'#0c0b10');rect(c,p[0]-5,p[1]-2,10,1.4,'#b98452');for(const y of[4,12]){c.fillStyle='#8a6040';c.beginPath();c.arc(p[0],p[1]+y,1.5,0,TAU);c.fill()}}
-      for(const sx of[Z.x-42,Z.x+42]){const h=Z.y+MIR_DY-d[1]+8;rect(c,sx-6,d[1],12,h,'#2c1d19');rect(c,sx+(sx<V[0]?6:-10),d[1],4,h,'#0c090d');rect(c,sx-6,d[1],3,h,sx<V[0]?'#6d4a30':'#3d2c26');rect(c,sx+4,d[1],1.6,h,'rgba(176,230,212,.35)')}
-      rect(c,Z.x-48,Z.y+MIR_DY-4,96,8,'#1a1114');rect(c,Z.x-48,Z.y+MIR_DY-4,96,1.6,'rgba(214,160,110,.5)')}
+    {const x0=348,x1=590,y0=104,y1=119,Z=WINCH,a=f(x0,y0,KP),b=f(x1,y0,KP),d=f(x0,y1,KP),h=d[1]-a[1],po=LB.bois.pose,rp=LB.bois.rectP,X=b[0]-a[0],BB=BOIS_S;
+      /* les jambes de force, prises dans la poutre ; l'axe de fer les traverse */for(const g of[-1,1]){const sx=Z.x+g*42,yb=Z.y+MIR_DY+13,q=sx<V[0]?1:-1;BB.planche(c,po([[sx+q*6,d[1]],[sx+q*11,d[1]],[sx+q*11,yb-3],[sx+q*6,yb]].slice(0)),yb-d[1],9,.12,g+31,{noeud:0,j:0});BB.planche(c,rp(sx-6,d[1]-1,12.5,yb-d[1]+1),yb-d[1],15,.46,g+41,{noeud:g>0?1:0,j:sx<V[0]?0:1});poly(c,[[sx-6,yb],[sx+6.5,yb],[sx+6.5+q*4,yb-3],[sx-6+q*4,yb-3]],'rgba(4,4,8,.6)')}
+      BB.tige(c,[[Z.x-44,Z.y+MIR_DY],[Z.x+44,Z.y+MIR_DY]],6,.4);for(const g of[-1,1])BB.bande(c,rp(Z.x+g*42-8,Z.y+MIR_DY-6,16.5,12),16,12,.42,g+51,{clous:[.16,.84],q:1.5,ep:[.8,1.4]});
+      /* la poutre : un seul tronc équarri, son dessous à l'ombre, son ombre sur le berceau */
+      poly(c,[[a[0],d[1]+7],[b[0],d[1]+7],[x1,y1+9],[x0,y1+9]],'rgba(3,6,10,.45)');BB.planche(c,po([d,[x0,y1+2],[x1,y1+2],[b[0],d[1]]]),X,14,.1,17,{net:1,noeud:0});
+      BB.planche(c,po([a,d,[b[0],d[1]],b]),X,24,.5,23,{noeud:3,cl:u=>-.1+.22*borne((u*X+a[0]-430)/190)});
+      /* quatre frettes de fer qui l'enserrent, face et dessous */for(const sx of[x0+20,Z.x-52,Z.x+52,x1-20]){const p=f(sx,y0,KP);BB.planche(c,rp(p[0]-7,d[1]-.5,14,4),14,4,.02,5,{net:1,noeud:0});BB.bande(c,po([[p[0]-5.5,p[1]-1.5],[p[0]+5.5,p[1]-1.5],[p[0]+5.5,d[1]+2.4],[p[0]-5.5,d[1]+2.4]]),h+4,11,.4,Math.round(sx),{clous:[.24,.74],q:2,ep:[1.1,1.1]})}}
     /* ---- le quai : dessus dallé, la lumière du miroir s'y pose dalle par dalle ; sa face ---- */
     {const Lq=(x)=>[.16+.84*Math.exp(-Math.pow((x-735)/150,2)),.85*Math.exp(-Math.pow((x-275)/120,2))];
       solFuite(V,[Q0,Q0+4.6,Q1],54,14,(q,x,y,j,rr)=>{if(x>XL-60&&x<XR+60)dallePeinte(c,q,M,Lq(x),rr,.02)},1);

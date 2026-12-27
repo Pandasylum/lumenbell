@@ -60,6 +60,12 @@ function bg1(fin){
    (so the water reflects it), the hatch down to the hold of the wreck: rusted, chained, a muffled bell tolling beneath */
 const HATCH={x:470,w:150,face:16,top:12,toll:7.5,pre:1.2};   // toll: seconds between two muffled tolls under the hatch (phase I); pre: s before the leaves lift when the winch starts to turn (cinematic phase I -> II)
 function hatchTop(){const h=HATCH,y1=GY-h.face,y0=y1-h.top;return{y0,y1,l0:h.x-h.w/2+10,r0:h.x+h.w/2-10,l1:h.x-h.w/2,r1:h.x+h.w/2}}
+const HRING=[...Array(15)].map((_,i)=>[4.2*Math.sin(i/14*Math.PI*2),-3*Math.cos(i/14*Math.PI*2)]);
+/* one leaf: four oak planks, two straps hinged on the outer edge, its thickness at the front; th = angle from flat */
+function hatchLeaf(sd,th){const h=HATCH,T=hatchTop(),B=BOIS_S,hx0=sd<0?T.l0:T.r0,hx1=sd<0?T.l1:T.r1,c=Math.cos(th),s=Math.sin(th),half=h.w/2,at=(u,b)=>{const hx=hx1+(hx0-hx1)*b,y=T.y1+(T.y0-T.y1)*b;return[hx+(h.x-sd*-.6-hx)*c*u,y-half*s*.8*u]},po=LB.bois.pose,q=(u0,b0,u1,b1)=>po([at(u0,b0),at(u0,b1),at(u1,b1),at(u1,b0)]);
+  {const a=at(0,0),b=at(1,0);ctx.fillStyle='#07080c';ctx.beginPath();[at(0,1),at(1,1),b,[b[0],b[1]+4],[a[0],a[1]+4],a].forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.fill();B.planche(ctx,po([a,[a[0],a[1]+3.6],[b[0],b[1]+3.6],b]),half,5,.2,sd+191,{noeud:0})}
+  const n=4,J=[0,.23,.5,.74,1];for(let i=n-1;i>=0;i--)B.planche(ctx,q(0,J[i]+.012,1,J[i+1]-.012),half,13,.54+.06*(i%2)-.03*i,sd*5+i+201,{noeud:(i+(sd>0?1:0))%2,j:1});
+  for(const b of[.16,.66])B.bande(ctx,q(0,b,.82,b+.2),half*.82,5,.46,Math.round(b*10)+sd+211,{pointe:9,ep:[.4,1],clous:[.12,.42,.7],q:1.4,coule:0})}
 /* k = 0 closed ... 1 open (the winch pulls on the two chains, the leaves swing up on their outer hinges) */
 function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
   // the stone step
@@ -72,16 +78,11 @@ function drawHatch(k){const h=HATCH,T=hatchTop(),y1=GY-h.face;
   if(k>0){ctx.save();ctx.clip();glow(h.x,T.y1,70,'rgba(79,224,204,.8)',.35*k);ctx.restore()}
   // the two leaves (rusted iron plates), swinging up from flat (0) to nearly upright
   const th=k*Math.PI/2*.92;
-  for(const sd of[-1,1]){const hx0=sd<0?T.l0:T.r0,hx1=sd<0?T.l1:T.r1,cx0=h.x,cx1=h.x,c=Math.cos(th),s=Math.sin(th),half=h.w/2;
-    const f0={x:hx0+(cx0-hx0)*c,y:T.y0-half*s*.8},f1={x:hx1+(cx1-hx1)*c,y:T.y1-half*s*.8};
-    ctx.beginPath();ctx.moveTo(hx0,T.y0);ctx.lineTo(f0.x,f0.y);ctx.lineTo(f1.x,f1.y);ctx.lineTo(hx1,T.y1);ctx.closePath();
-    g=ctx.createLinearGradient(hx1,0,f1.x,0);g.addColorStop(0,'#3a1e10');g.addColorStop(.6,'#5a2e16');g.addColorStop(1,'#2a160c');ctx.fillStyle=g;ctx.fill();
-    ctx.strokeStyle='rgba(12,6,3,.85)';ctx.lineWidth=1.5;ctx.stroke();
-    for(const q of[.35,.7]){ctx.beginPath();ctx.moveTo(lerp(hx0,f0.x,q),lerp(T.y0,f0.y,q));ctx.lineTo(lerp(hx1,f1.x,q),lerp(T.y1,f1.y,q));ctx.strokeStyle='rgba(20,10,5,.7)';ctx.lineWidth=2.5;ctx.stroke()}
-    ell(lerp(hx1,f1.x,.5),lerp(T.y1,f1.y,.5)-2,4,2,'rgba(79,170,150,.35)')}
+  if(!k){const c=vspr('panneau',h.w+20,30,()=>{ctx.translate(10-T.l1,8-T.y0);for(const sd of[-1,1])hatchLeaf(sd,0)});ctx.drawImage(c,T.l1-10,T.y0-8,c.width/SC,c.height/SC)}
+  else for(const sd of[-1,1])hatchLeaf(sd,th);
   // the chains of the winch: from the drum to each leaf (they never come off: slack at rest, taut while the wheel turns, they pull the leaves up)
   {const Z=WINCH,dy=MIR_DY+TRE.j;for(const sd of[-1,1]){const hx1=sd<0?T.l1:T.r1,f1={x:hx1+(h.x-hx1)*Math.cos(th),y:T.y1-h.w/2*Math.sin(th)*.8},px=lerp(hx1,f1.x,Z.q),py=lerp(T.y1,f1.y,Z.q);
-    winchChain(Z.x+sd*(Z.drum-2),Z.y+dy+Z.drum-3,px,py-2,sd);ctx.strokeStyle='#0a0605';ctx.lineWidth=2.4;ctx.beginPath();ctx.ellipse(px,py-1,4,3,0,0,Math.PI*2);ctx.stroke()}}}
+    winchChain(Z.x+sd*(Z.drum-2),Z.y+dy+Z.drum-3,px,py-2,sd);BOIS_S.tige(ctx,HRING.map(q=>[px+q[0],py-1+q[1]]),1.9,.5)}}}
 /* the muffled toll under the hatch: a ring on the water at the foot of the step (date in S.hatchRing) */
 function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)return;
   ctx.strokeStyle=`rgba(200,250,240,${.35*(1-q/2)})`;ctx.lineWidth=1.5;for(let i=0;i<2;i++){const r=20+q*70+i*16;ctx.beginPath();ctx.ellipse(HATCH.x,GY+3,r,r*.1,0,0,Math.PI*2);ctx.stroke()}}
@@ -93,6 +94,8 @@ function hatchRing(){if(!S.hatchRing)return;const q=gt-S.hatchRing;if(q<0||q>2)r
    WINCH: x / y of the axle, r of the wheel, drum = radius of the drum the chains leave, sag = slack of the chains at rest (px), q = where on each leaf they hold (0 hinge .. 1 free edge),
    turns = turns of the wheel over the whole opening, jolt = jolt of a big attack (px, shake rise needed `min`, `full` = rise for the full jolt, decay s), vib = vibration of the chains (px).
    ROPES = [x, length, period s, amplitude px]; HALL_DRIPS = [x, period s]; HALL_DRIP: fall time and ring life (s). PROVISIONAL, to tune by eye. */
+/* le bois de la salle des miroirs : brun éteint, froid du grand miroir ; le même que la poutre du phare */
+const BOIS_S=LB.bois.de({bois:['#0d0b0e','#2b1f1c','#57402f','#87694a','#b39a78','#e6e8cc'],chaud:['#170d0b','#3d2519','#75492a','#b0763f','#e2ab69','#ffe4b0'],fer:['#0a090d','#211b1e','#463834','#785a4b','#b39480','#e6dcc4'],jour:(x,y)=>x>250&&y<300?.55*Math.max(0,1-(x-330)/230):0});
 const WINCH={x:470,y:148,r:30,drum:11,sag:20,q:.8,turns:1.4,jolt:3.2,min:5,full:14,decay:.5,vib:4};
 const HALL_DRIPS=[[140,3.1],[330,4.3],[520,5.2],[650,3.7],[810,4.7]],HALL_DRIP={fall:.55,ring:.9};
 const MIR_MX=676,MIR_CX=735,MIR_DX=MIR_CX-MIR_MX,MIR_DY=GY-424;
@@ -101,11 +104,15 @@ const MIR_MIST=[[396,44,.24,4],[452,30,.12,9],[516,40,.08,12]].map(([y,h,a,k])=>
 const MIR_G=424,OUV_P=new Path2D(`M548 ${MIR_G-22}L548 218C550 134 604 70 ${MIR_MX} 38C748 70 802 134 804 218L804 ${MIR_G-22}Z`);
 /* ---- live: the winch, the ropes, the drips (sprites made once, moved each frame) ---- */
 const vspr=(id,w,h,fn)=>DA2.plane('p2','vue'+id,SC,()=>bgCache(w,h,fn,{k:SC}));
-function wheelSprite(){const R=WINCH.r,w=2*R+14;return vspr('wheel',w,w,()=>{ctx.translate(w/2,w/2);
-  ctx.strokeStyle='#0a0605';ctx.lineWidth=9;ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#2a1a12';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='rgba(220,160,110,.22)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,R-1.5,Math.PI*1.1,Math.PI*1.7);ctx.stroke();
-  ctx.lineCap='round';for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.strokeStyle='#0a0605';ctx.lineWidth=6.5;ctx.beginPath();ctx.moveTo(Math.cos(a)*8,Math.sin(a)*8);ctx.lineTo(Math.cos(a)*R,Math.sin(a)*R);ctx.stroke();ctx.strokeStyle='#2a1a12';ctx.lineWidth=3.6;ctx.stroke()}
-  ctx.fillStyle='#0a0605';ctx.beginPath();ctx.arc(0,0,WINCH.drum+2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3a2416';ctx.beginPath();ctx.arc(0,0,WINCH.drum-1,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.4;for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(0,0,WINCH.drum-3-i*3,0,Math.PI*2);ctx.stroke()}ctx.fillStyle='#120a07';ctx.beginPath();ctx.arc(0,0,3,0,Math.PI*2);ctx.fill()})}
+/* la grande roue du treuil : six jantes chevillées l'une à l'autre, huit rais, un cercle de fer, un moyeu en bout de bois fretté. Même bois que la poutre */
+function wheelSprite(){const R=WINCH.r,w=2*R+18,T=Math.PI*2,B=BOIS_S;return vspr('wheel',w,w,()=>{const c=ctx,ar=(r0,r1,a0,a1,dx,dy)=>(u,v)=>{const a=a0+(a1-a0)*u,r=r1+(r0-r1)*v;return[(dx||0)+Math.cos(a)*r,(dy||0)+Math.sin(a)*r]},an=(r,l,col,dx,dy)=>{c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.arc(dx||0,dy||0,r,0,T);c.stroke()};c.translate(w/2,w/2);
+  /* l'épaisseur, en retrait vers le point de fuite */an(R+.5,8.5,'rgba(3,3,8,.5)',2.6,3.4);an(R,8,'#0d0a0c',1.8,2.2);
+  for(let i=0;i<8;i++){const a=i*T/8+.2,C=Math.cos(a),S_=Math.sin(a),q=(r,k,o)=>[C*r-S_*k+(o||0),S_*r+C*k+(o||0)*1.2];ctx.fillStyle='#0d0a0c';ctx.beginPath();[q(8,-2.6,1.6),q(R,-2,1.6),q(R,2,1.6),q(8,2.6,1.6)].forEach((p,k)=>k?c.lineTo(...p):c.moveTo(...p));c.fill();const g=S_*.4-C*.9<0?1:0;B.planche(c,LB.bois.pose([q(7,-2.7),q(7,2.7),q(R-2.5,2),q(R-2.5,-2)]),R,8,.46+.06*(i%3-1),i+131,{noeud:0,j:C>.1||(Math.abs(C)<=.1&&S_<0)?0:1})}
+  for(let i=0;i<6;i++){const a=i*T/6-.35,m=a+T/12,k=-Math.sin(m)*.75-Math.cos(m)*.3;B.planche(c,ar(R-4.6,R+3,a+.012,a+T/6-.012),R*T/6,11,.44+.12*k,i+151,{noeud:i%3===1?1:0,j:k>0?0:1})}
+  /* le cercle de fer, battu, et ses clous */an(R+3.2,2.6,B.M(.2,1,[0,0]));for(let i=0;i<40;i++){const a=i*T/40,k=-Math.sin(a+.08)*.8-Math.cos(a+.08)*.35;c.strokeStyle=B.M(.4+.3*k+.05*((i*7)%3-1),1,[0,0]);c.lineWidth=1.7;c.beginPath();c.arc(0,0,R+3.1,a,a+T/40+.01);c.stroke()}
+  for(let i=0;i<12;i++){const a=i*T/12-.18;B.clou(c,Math.cos(a)*(R-.8),Math.sin(a)*(R-.8),1.25,.5,i+3,0)}
+  /* le tambour et le moyeu */an(WINCH.drum/2,WINCH.drum+2,'rgba(3,3,8,.5)',1.8,2.4);B.planche(c,ar(6,WINCH.drum+.5,0,T),50,8,.36,171,{noeud:0,net:1});for(let i=0;i<24;i++){const a=i*T/24,k=-Math.sin(a+.1)*.8-Math.cos(a+.1)*.35;c.strokeStyle=B.M(.42+.32*k,1,[0,0]);c.lineWidth=2.2;c.beginPath();c.arc(0,0,WINCH.drum-.4,a,a+T/24+.02);c.stroke()}
+  for(let k=5;k>0;k--){c.fillStyle=B.W(k%2?.5:.32,1,[0,0]);c.beginPath();c.arc(-.2*k,.1*k,k*1.35,0,T);c.fill()}an(7,1,B.W(.05,.9,[0,0]));B.clou(c,0,0,2.6,.46,9,0)})}
 /* state of the winch: the jolt of the big attacks (rise of S.shake, like the bells), progress of the opening (S.hatchPre: the wheel turns and the chains tauten; S.hatchK: the leaves lift) */
 const TRE={sh:0,amp:0,t:null,j:0,vib:0,taut:0,ang:0};
 function winchState(){const Z=WINCH,dt=TRE.t==null?0:clamp(rt-TRE.t,0,.1);TRE.t=rt;
