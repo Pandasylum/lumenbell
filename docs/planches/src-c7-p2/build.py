@@ -20,6 +20,7 @@ js+="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.c
 js+='\n'.join(PATCH['courbe'](rd(Q+f)) if f.endswith('kit6.js') else rd(Q+f) for f in C['C6'])+'\n'+un(rd('chapters/ch6-the-breach/src/js/11-chaine.js'),'return{maille,','return{ferL,ferP,face,champ,maille,')+'\n'+'\n'.join(un(PATCH['grand'](PATCH['premier'](C['premier']())),'return{Q,init,premier','return{filP,chev,genou,Q,init,premier') if f=='premier.js' else PATCH['sommet'](rd(Q+'src-c7-premier/'+f)) if f=='sommet.js' else rd(Q+'src-c7-premier/'+f) for f in ['kit7.js','mains.js','premier.js','sommet.js'])
 js+='\n'+C['umb']()+PATCH['salle'](rd(Q+'src-c7-premier/salle.js'))+'\n'+C['portraits']()+'\n'+(COM/'ombre.js').read_text(encoding='utf-8')+'\n'+PATCH['blanc']((COM/'blanc.js').read_text(encoding='utf-8'))+'\n'
 js+=own('vivant.js')+"\nconst US={};const C7=(()=>{\n"+'\n'.join(own(f).replace('/*BANDE6*/',BANDE) for f in ['kit2.js','effets.js','manteau.js','armes.js','impacts.js','contres.js','sorts.js','finir.js','rages.js','entree.js','scenes.js'])+"\n})();return C7})();\n"
+import importlib.util as _u;_m=_u.spec_from_file_location('bras_c7',H/'bras.py');_b=_u.module_from_spec(_m);_m.loader.exec_module(_b);js=_b.bras(js)
 b64=lambda p:base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 if __name__=='__main__':
     out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else H.parent/'c7-p2-premier.html'
