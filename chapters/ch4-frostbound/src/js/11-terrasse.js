@@ -184,10 +184,10 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
   poly(c,[[WH[0]-32,WH[1]-7],[WH[0]+32,WH[1]-7],[WH[0]+27,WH[1]+7],[WH[0]-27,WH[1]+7]],T('fer',.16));c.save();c.translate(WH[0],WH[1]);c.rotate(pull*.8+op*5.5);c.drawImage(Q.roue,-32,-32,64,64);c.restore();
   neige(c,WH[0]-13,WH[0]+13,WH[1]-28,5,5,-1);
   const d=ds.lt-2.8;if(d>.2)LB.fx.gerbe(c,WH[0],WH[1],(d-.2)/.9,20,90,T('glace',.95),5);PL.forEach((q,i)=>{if(d>.05)LB.fx.gerbe(c,(q[0]+ring[i][0])/2,(q[1]+ring[i][1])/2,(d-i*.05)/.7,12,60,T('glace',.9),i*3+7)})}
-/* chaîne forgée : maillons de face et de champ, le givre s'en va quand elle se tend */
-function chaine(c,a,b,sag,giv){const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/7));const f=new Path2D(),g=new Path2D(),l=new Path2D();let q=a;for(let i=1;i<=n;i++){const u=i/n,p=[lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag],mx_=(p[0]+q[0])/2,my=(p[1]+q[1])/2,an=Math.atan2(p[1]-q[1],p[0]-q[0]);
-    if(i%2){f.moveTo(q[0]-Math.cos(an)*1.2,q[1]-Math.sin(an)*1.2);f.lineTo(p[0]+Math.cos(an)*1.2,p[1]+Math.sin(an)*1.2)}else{g.moveTo(mx_+Math.cos(an)*5,my+Math.sin(an)*5);g.ellipse(mx_,my,5,3.2,an,0,TAU)}l.moveTo(q[0]+Math.sin(an)*1.4,q[1]-Math.cos(an)*1.4);l.lineTo(mx_+Math.sin(an)*1.6,my-Math.cos(an)*1.6);q=p}
-  c.lineCap='round';c.strokeStyle=T('fer',.2);c.lineWidth=3.6;c.stroke(f);c.lineWidth=2.4;c.stroke(g);c.strokeStyle=giv>.05?T('neige',.9,.3+.6*giv):T('fer',.8);c.lineWidth=1.1;c.stroke(l)}
+/* la chaîne commune, dans le fer du C4 ; le givre s'en va quand elle se tend */
+const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
+function chaine(c,a,b,sag,giv){const P=[];for(let i=0;i<=32;i++){const u=i/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
+  fer4().fil(c,P,4.6,.55,{reflet:giv>.05?T('neige',.9,.3+.6*giv):null})}
 /* ds : porte (pull, open, lt) ; au besoin mats : places des réverbères, voute : autre calque de ciel (intro) ; lan : x de la lanterne à l'écran ; END : place de la porte ; ciel() : dessiné entre le ciel et les cimes */
 function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});const oB=cam*SA-VP[0]*(1-SA);
   const wx=PX(END-cam,YA);
@@ -203,10 +203,7 @@ function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});cons
   bande(c,Q.face,PF,cam*SF-VP[0]*(1-SF),YF-8,84)}
 /* premier plan, plus rapide que la terrasse */
 function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220)/every);k<=Math.ceil((o+960+E)/every);k++){const x=k*every-o+HS(k,3)*90,i=k&1,y=462+HS(k,5)*14;const x2=(k+1)*every-o+HS(k+1,3)*90,y2=462+HS(k+1,5)*14;
-    const n=18,q=[];for(let j=0;j<=n;j++){const u=j/n;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}const pl=new Path2D(),an=new Path2D(),ng=new Path2D();   /* maillons de champ, de face, et leur neige : trois tracés pour toute la chaîne */
-    for(let j=0;j<n;j++){const a=q[j],b=q[j+1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.hypot(b[0]-a[0],b[1]-a[1]),X=(b[0]-a[0])/d,Y=(b[1]-a[1])/d,l=d/2+2.4,v=j%2?-3:-6.6;if(mx<-E-l||mx>960+E+l)continue;
-      if(j%2){pl.moveTo(mx-X*l,my-Y*l);pl.lineTo(mx+X*l,my+Y*l)}else{an.moveTo(mx+X*l,my+Y*l);an.ellipse(mx,my,l,5.4,Math.atan2(Y,X),0,TAU)}
-      ng.moveTo(mx-X*l*.7-Y*v,my-Y*l*.7+X*v);ng.lineTo(mx+X*l*.7-Y*v,my+Y*l*.7+X*v)}
-    c.lineCap='butt';c.strokeStyle=T('fer',.12);c.lineWidth=4;c.stroke(an);c.lineWidth=5;c.stroke(pl);c.strokeStyle=T('neige',.62,.7);c.lineWidth=1.3;c.stroke(ng);
+    const q=[];for(let j=0;j<=32;j++){const u=j/32;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}
+    const K=fer4();K.fil(c,q,8,.4,{reflet:T('neige',.62,.7)});K.attache(c,x+100,y+40,8,.45);K.attache(c,x2+14,y2+40,8,.45);
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
 return{prepare,decor,fond,dalles,avant,garde,chaine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
