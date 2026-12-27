@@ -89,7 +89,10 @@ def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme 
     # le Scribe peut lever son livre (P.lb)
     js=un(js,"[-48,62],'sous',{x:-26,y:78+g*.6","[-48,62-(P.lb||0)*.5],'sous',{x:-26,y:78-(P.lb||0)+g*.6");js=un(js,"const ly=54+g*.6;MN","const ly=54-(P.lb||0)+g*.6;MN")
     # la Désenchaînée (desenchainee.js) : son visage, et la carrure du dessin qui va avec ; ses poses se calculent sur ses épaules à elle
-    js=un(js,"return{init,portrait,LI,LW,LH,HA,F,VC,",own('desenchainee.js')+"return{ELLE,crinF,creteF,epauleF,init,portrait,LI,LW,LH,HA,F,VC,")
+    js=un(js,"return{D3,D5,D6,gardienne}})();","return{D3,D5,D6,gardienne,visage,oreille,cou,nappe,natte,fil,peau(p){SK=PX[p];teinte()}}})();")
+    # ses cheveux tirés en arrière : les lignes de son portrait, lues là où elles sont
+    nap=re.search(r"nappe\(c,(\[\[\[-29,-42\].*?\]\]\]),(\{v:\.24.*?\})\);",js).groups()
+    js=un(js,"return{init,portrait,LI,LW,LH,HA,F,VC,",un(un(own('desenchainee.js'),'GA.D5.nappe',nap[0]),'GA.D5.reglage',nap[1])+"return{ELLE,crinF,creteF,epauleF,init,portrait,LI,LW,LH,HA,F,VC,")
     js=un(js,"const p=PO.LI[i],q=PO.VC[i],g=S(t*1.25+i)","const p=i===4?PO.ELLE:PO.LI[i],q=i===4?PO.ELLE.vc():PO.VC[i],g=S(t*1.25+i)")
     for x,y in (("EP=[[50,8],[47,8],[40,8],[38,8],[56,14],","EP=[[50,8],[47,8],[40,8],[38,8],[46,11],"),("EL=[[-48,8],[-45,8],[-36,8],[-34,8],[-52,16],","EL=[[-48,8],[-45,8],[-36,8],[-34,8],[-42,12],"),("{k:1.14,v:.36,hw:6.8,p:'acier7',pv:.5},{k:1.02","{k:.94,v:.4,hw:5,p:'acier7',pv:.5},{k:1.02"),("MK=[1.14,1.08,1,1,1.2,","MK=[1.14,1.08,1,1,1.02,"),("{k:1.1,v:.4,p:'acier7',pv:.5}","{k:.9,v:.42,p:'acier7',pv:.5}"),("['nuit','nuit','vert','nuit','nuit','ombre'][i],L=[1.2,1.14,.98,.95,1.46,","['nuit','nuit','vert','nuit','nuit','ombre'][i],L=[1.2,1.14,.98,.95,1.14,")):js=un(js,x,y)
     return un(js,"return{fantome,sort,toile,K,SOL,N,init(){}}})();","return{fantome,sort,toile,dessin,G,Gk,K,SOL,N,init(){}}})();\nconst FA7=FA;")

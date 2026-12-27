@@ -20,3 +20,4 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Contres de l'esprit (27 déc. 2026) : essayés par robots et en images, jamais sur le Redmi ; l'esprit est maintenant à l'écran après chaque sort et pendant le marteler, poids non mesuré.
 - Contre parfait (critique) : la seconde explosion, commune à tout le jeu, reste là où était sa tête (éclats, cloche, chaîne) ; corrigé pour le rayon (`crit`).
 - Parade manquée : l'esprit finit d'avancer pendant qu'il se défait.
+- Esprits du final (planche) : quand la Désenchaînée lève sa barre, son bras cache un instant son visage.
