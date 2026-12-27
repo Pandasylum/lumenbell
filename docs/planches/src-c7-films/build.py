@@ -27,10 +27,25 @@ i0=tete.index('const NCH=(()=>');i1=tete.index('return{creuse}',i0);nc=tete[i0:i
 tete=tete[:i0]+nc+tete[i1:];tete=tete.replace('return{image,margelle','return{loc,image,margelle',1)
 # la colonne du sommet sert aussi hors de sa salle (mat.js)
 tete=un(tete,'BC,pj,AC,TROU','colonne,BC,pj,AC,TROU')
-# le Premier : ses deux mains de la même taille (Kevin, 27 déc.) ; ouverte:2, la main proche s'ouvre aussi
-tete=un(tete,"al2,-1,{v:.64,k:.68,m:'peau7'}","al2,-1,{v:.64,k:.78,m:'peau7'}")
-tete=un(tete,"else{poing(c,Hp[0]-Math.cos(ap)*8,","else if(o.ouverte===2){MN.repos(c,Hp[0]-Math.cos(ap)*9,Hp[1]-Math.sin(ap)*9,ap,.78,1,{v:.68});canon(c,Ep,m2(Ep,Hp,.93),.52)}else{poing(c,Hp[0]-Math.cos(ap)*8,")
-tete=un(tete,'al2,.86,-1,{v:.64}','al2,.78,-1,{v:.64}')
+# le Premier : ses bras et sa cape en volume (src-c7-premier/bras7.js) ; seulement ici, le combat garde les siens tant que Kevin n'a pas tranché
+i0=tete.index("const PR=(()=>");tete=tete[:i0]+rd('docs/planches/src-c7-premier/bras7.js')+tete[i0:]
+i0=tete.index("const Sl=V(-20,-56),Hl=");i1=tete.index("al2=Math.atan2(",i0);b=tete[i0:i1]
+b=un(b,"Hl=o.h2||","Hl0=o.h2||");k=b.index(",El=o.mn?");b=b[:k]+",Sq=[Sl[0]+1,Sl[1]+hs+1],Hl=o.mn?Hl0:BR7.tend(Sq,Hl0,BR7.LO),El=o.mn?[Hl[0]+19,Hl[1]+30]:BR7.coude(Sq,Hl,BR7.LO,o.pli2),";tete=tete[:i0]+b+tete[i1:]
+tete=un(tete,"os(c,Sl,El,9.500,10,9.500,'acier7',.26);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86);","BR7.haut(c,Sq,El,BR7.LO,.3);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22+BR7.suit(Sq,El,1.9),.9);")
+i0=tete.index("else if(o.ouverte){MN.repos(c,Hl[0]") if "else if(o.ouverte){MN.repos(c,Hl[0]" in tete else tete.index("else{poing(c,Hl[0]-Math.cos(al2)*3,");i1=tete.index("canon(c,El,m2(El,Hl,.93),.36,1)}\n",i0)+len("canon(c,El,m2(El,Hl,.93),.36,1)}")
+tete=tete[:i0]+"else BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{ouverte:o.ouverte||o.ouv2,g:o.g2,pl:o.pl2})"+tete[i1:]
+i0=tete.index("const Sp=V(24,-56+hs),ch=V(3,-34),Hp=");i1=tete.index("pt=V(29,-74+hs)",i0)
+tete=tete[:i0]+"const Sp=V(25,-55+hs),ch=V(3,-34),Hp0=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],Hp=o.mn?Hp0:BR7.tend(Sp,Hp0,BR7.PR),Ep=o.mn?[Sp[0]+9,Sp[1]+31]:BR7.coude(Sp,Hp,BR7.PR,o.pli),"+tete[i1:]
+tete=un(tete,"os(c,Sp,Ep,10.500,11,9,'nuit',.46);pose(c,Q.ep,...V(27,-61+hs),A+.14,1.060);","BR7.haut(c,Sp,Ep,BR7.PR,.46);pose(c,Q.ep,...V(27,-61+hs),A+.14+BR7.suit(Sp,Ep,1.75),1.100);")
+i0=tete.index("else{poing(c,Hp[0]-Math.cos(ap)*8,");i1=tete.index("\n",i0)
+tete=tete[:i0]+"else BR7.bas(c,Sp,Ep,Hp,BR7.PR,.5,1,{ouverte:o.ouverte,g:o.g,pl:o.pl1})"+tete[i1:]
+tete=un(tete,"];\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */","];\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */") if 0 else tete
+a="q(.5,.6),so]],3,8,14,2),";assert tete.count(a)==1
+i0=tete.rindex("plis(c,[tb([V(8,-68)",0,tete.index(a));i1=tete.index(",{r:o.cr||'ivoire',seed:o.cr?31:23",i0);i2=tete.index(");",i1)+2
+c_=tete[i0:i1];L_=c_[len("plis(c,"):c_.rindex(",6")]
+tete=tete[:i0]+"BR7.cape(c,"+L_+".map(l=>l===bord?l:BR7.serre(l,bx,o.serre||.8)),t,o.cr||'ivoire',W,o.sol7);"+tete[i2:]
+i0=tete.rindex("const bord=tb(",0,i0);i1=tete.index(",5,60,82,3);",i0)
+tete=tete[:i0]+"const bord=BR7.serre(tb("+tete[i0+len("const bord=tb("):i1]+",5,60,82,3)  ,bx,o.serre||.8);if(o.sol7)for(const p of bord)p[1]=Math.min(p[1],-o.sol7(p[0]));"+tete[i1+len(",5,60,82,3);"):]
 # la grande cloche
 S=rd('docs/planches/src-umbryn/sommet7.js').split('\n');sg='\n'.join(next(l for l in S if l.startswith(k)) for k in ('const PROF=','const GLY=','const RU='))
 cl=un(rd('docs/planches/src-c7-p3/cloche7.js'),'/*SIGNES*/',sg)
