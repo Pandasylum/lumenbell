@@ -64,9 +64,9 @@ function appuieF(){const p=S.p,x=p.fx;if(!x||!C7F)return;if(x.choix)return appui
 /* ---------- notre contre : la couleur arrive, tous les PV reviennent ; la huitième achève ---------- */
 function contreF(){const p=S.p,x=p.fx;x.rend=true;LB.parfait.contre(false);LB.feats.unlock('k-riposte');if(!LB.motion.reduced()&&!x.A.fige)LB.impact.stop();
   if(x.k<7){if(S.hp<S.hpMax){S.hp=S.hpMax;vies()}syncF();return}
-  x.jauge=gt;S.gagne=true;LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:true});syncF()}
+  x.jauge=gt;S.gagne=true;if(LB.feats.hits()===x.recu)LB.feats.award('7-mal');LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:true});syncF()}
 /* ---------- la partie ---------- */
-function ouvreF(){S.p=neufP();S.p.fx={k:-1,sc:null,u:0,jauge:null,choix:null};S.p.noir=gt;S.bossHp=S.bossMax;S.gagne=false;S.bd=Object.assign({},S.bd,{rages3:[]});S.dome=LB.tenir.neuf({fatigue:()=>LOIN,bris:()=>son('casse')});vies()}
+function ouvreF(){S.p=neufP();S.p.fx={k:-1,sc:null,u:0,jauge:null,choix:null,recu:LB.feats.hits()};S.p.noir=gt;S.bossHp=S.bossMax;S.gagne=false;S.bd=Object.assign({},S.bd,{rages3:[]});S.dome=LB.tenir.neuf({fatigue:()=>LOIN,bris:()=>son('casse')});vies()}
 /* revenu du menu : le dessin a été rendu puis refait ; l'attaque en cours recommence, le choix se retrouve où il était */
 function reprendF(){const p=S.p,x=p.fx,C=x.choix,k=x.k;x.sc=x.im=x.toile=x.large=null;p.noir=gt;attaqueF(k);if(C){x.u=x.sc.len-P3F.fini;p.G=[];p.sons=[]}else x.jauge=null}
 function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF();/* on recommence plus tôt : ce qui a été rendu en route se recuit */if(!S.p.fx.sc&&TOILES_F.k>(S.p.depart||0))SOMMETF.rend();if(!SOMMETF.pret()){gt-=dt;return}const p=S.p,x=p.fx,e=gt-S.t0;
@@ -77,7 +77,7 @@ function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF();/* on recommence plus tôt : ce
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);if(x.choix)return avanceC(dt);
   pasF(dt);sonneP(x.u);if(x.blesse&&gt>=x.blesse.t)blesseF(x.blesse.g);if(S.mode!=='play')return;
   if(!x.rate){jugeF();if(S.mode!=='play')return;if(!x.rend&&!x.rate&&!suivantP()&&x.u>=x.h)contreF()}
-  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2');MUSIQUE.creux(...P3F.voix.creux)}
+  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2')}
   if(x.u>=(x.fin!=null?x.fin:x.sc.len-P3F.fini)-1e-6)x.rate?attaqueF(x.k):x.k<7?attaqueF(x.k+1):S.d.trial?bilan():ouvreC()}
 /* ---------- le choix ---------- la lumière passe d'une chose à l'autre ; la souris et le doigt l'appellent ; garder confirme. Rien ne répond avant que le bouton soit relâché depuis le dernier coup */
 let visee=null;
@@ -91,13 +91,14 @@ function appuieC(){const C=S.p.fx.choix,v=visee&&performance.now()-visee.t<50?vi
 function avanceC(dt){const C=S.p.fx.choix;if(!S.held)C.libre=true;
   if(C.fait!=null){if(gt-C.fait>=P3F.noirS&&!C.parti){C.parti=true;finitC(P3C.noms[C.i])}return}
   if(C.garde&&!S.held)C.garde=false;
+  if(gt-C.o>=P3C.hesite&&!C.hesite){C.hesite=true;LB.feats.unlock('7-hesite')}
   if(C.garde){C.k=Math.min(1,C.k+dt/P3C.tient);if(C.k>=1){C.fait=gt;C.garde=false;son('riposte')}}else C.k=Math.max(0,C.k-dt/P3C.vide);
   /* la phrase reste lisible tant qu'on garde, ou que la souris est dessus */const r=resteC(C),tient=C.garde||C.k>0||C.sur>=0&&C.sur===lumC(C);
   const T=P3C.texte[0]-P3C.T0;if(!C.vu&&gt-C.o<T){C.t=Math.min(P3C.T0-.01,C.t+dt);return}C.vu=true;
   if(tient&&C.t>=P3C.T0){if(r<P3C.lit)C.t+=dt;else if(r>P3C.D-.8)C.t+=P3C.lit-r}else{C.t+=dt;if(C.t>=P3C.T0+3*P3C.D)C.t-=3*P3C.D}}
 /* le choix est fait : la fin choisie est gardée (finChoisie, lue par la fin ; clé « fin » du chapitre), puis l'outro */
 const finChoisie=v=>{const k=LB.key('fin');if(v)LB.store.set(k,v);return LB.store.get(k,'')};
-function finitC(v){finChoisie(v);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
+function finitC(v){finChoisie(v);LB.feats.vu('7-fins',v,P3C.noms);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
 /* la musique suit l'image (64-music.js) */
 const syncF=o=>MUSIQUE.final(o);
 /* la partie s'inscrit (40-parties.js) : elle se joue sans le moteur du Premier */

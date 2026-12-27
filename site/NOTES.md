@@ -50,3 +50,5 @@ Dixième choix : trois gestes au hasard puis un petit final (`09-cour-combo.js`)
 ## 2026-12-26 · Petite fille du rempart, teintes de la cour
 `09-cour-fillette.js` (`FI`, `RIEUSE`) ; la ronde du chaton passe près d'elle. Décision `docs/decisions/2026-12-26-entrainement-fillette.md`.
 - 26 déc. 2026, marteler lisible (docs/decisions/2026-12-26-marteler-lisible.md) : la cour garde ses temps (`TG.hammer`) ; `brasFer` y accorde les crans de `LB.marteler.bras`, le dernier juste avant la casse.
+
+- 27 déc. 2026 · Hub : les grandes flammes de la tour I sont peintes dans un calque (FEU, 09-hub-scene.js) et repeintes une image sur trois, même dessin. Depuis la PR 699 elles pesaient 20 points de charge et le hub s’ouvrait quatre fois plus lentement sur appareil lent.

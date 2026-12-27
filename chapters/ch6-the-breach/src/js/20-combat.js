@@ -8,7 +8,7 @@
 const TF=LB.fx.temps([[128,78],[180,140],255]);
 /* la matière qui vole au contre simple : la bure et la pierre du Doyen, le fer du roi, l'obsidienne */
 const MAT6=[null,['#7d6f8e','#2e2440','#ffc98a'],['#7a7590','#262038','#ffc98a'],['#6a5c94','#1d1636','#e8c8ff']];LB.impact.T.mat=()=>MAT6[S.ph]||MAT6[1];
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
+LB.parfait.init({son:(k,v,r)=>son(k==='cloche'?'claire':k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const partieT=(T,i)=>T.parties?Object.assign({},T,T.parties[i]):T,bdDe=(dk,ph,i)=>{const P=TABLES[ph]&&TABLES[ph].parties;return LB.bossDiff(dk,'ch6',P?P[i].id:undefined)};
@@ -56,7 +56,7 @@ const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
 const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g.h||(g.h={a:F.t0+g.a,b:F.t0+g.t,autour:!!g.autour,vortex:!!g.rel,res:null,g})):[]};
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
-function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel&&F.p.chute==null){F.p.chute=t-LB.TENIR_T.boule+.03;F.p.sans=true}/* sans dôme : c'est déjà sur lui */F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
+function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel&&F.p.chute==null){F.p.chute=t-LB.TENIR_T.boule+.03;F.p.sans=true}/* sans dôme : c'est déjà sur lui */F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');LB.feats.spoil('s-'+F.id);vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
   const x=suivant();if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel){F.cast=gt;F.p.lache=t}}else{rateC(g);if(S.mode!=='play')return}}
@@ -101,7 +101,7 @@ function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph
 /* une partie est finie, une autre suit : sa scène, puis partie() ; jauge pleine, sorts et décor de la suivante */
 const passage6=()=>{const P=(TABLES[S.ph]||{}).parties,L=SC[S.ph]&&SC[S.ph].passages;return P&&S.part<P.length-1?L&&L[S.part]||{d:COMBAT.passe,de:COMBAT.passe,dit:[],sons:[]}:null};
 function partie(n){const F=S.f,T=partieT(TABLES[S.ph],n);S.part=n;S.recu=LB.feats.hits();/* coups déjà reçus quand la partie commence */S.bd=bdDe(S.dk,S.ph,n);S.bossHp=S.bossMax=S.ph===3?S.bd.hp3:S.bd.hp;Object.assign(S,LB.rageState.fresh());Object.assign(F,{T,bl:Math.max(T.bl||0,0),p:null,av:null,k:null,der:null,n:0,grand:0,id:null,file:[],G:null,nu:0});PLANS.vide();LB.parfait.reset()}
-/* parties gagnées sans être touché : phase:partie */const PROPRE={'2:0':'6-nu','3:0':'6-dragon','3:2':'6-peur'};
+/* parties gagnées sans être touché : phase:partie */const PROPRE={'3:2':'6-peur'};
 function tombe(){const X=passage6(),propre=LB.feats.hits()===(S.recu||0);if(propre&&PROPRE[S.ph+':'+(S.part||0)])LB.feats.award(PROPRE[S.ph+':'+(S.part||0)]);if(X){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'mid'+(S.part+1),suitePartie,S.d.trial);joueScene(X,'passage'+(S.part+1),suitePartie);return}
   S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);lanceScene('fin');LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 /* ---------- une image du combat ---------- */

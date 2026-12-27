@@ -1,6 +1,6 @@
 # Textes du Chapitre IV (EN / FR)
 
-Textes C4 validés par Kevin (21 déc. 2026), repris mot pour mot. Pas encore générés depuis `site/ch4/` : le C4 n'est pas codé. Quand il le sera, ce fichier devient la référence de `node tests/texts.js ch4`. Les lignes en *italique* sont des notes de mise en scène, pas des textes à l'écran.
+Textes C4 validés par Kevin (21 déc. 2026), repris mot pour mot. Liste écrite à la main : tout texte du jeu doit y être, mot pour mot (`node tests/texts.js ch4`, jamais de `--write`). Les lignes en *italique* sont des notes de mise en scène, pas des textes à l'écran.
 
 ## Intro
 

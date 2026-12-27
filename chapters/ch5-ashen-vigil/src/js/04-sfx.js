@@ -3,6 +3,7 @@
 const SFX={
   arret:['veilleur-blocage',.7,1],touche:['veilleur-touche',.8,1],riposte:['riposte',.7,1],impact:['impact',.8,1],
   casse:['bouclier-brise',.8,1],ting:['clochette',1,1.2],cloche:['cloche',1,1],saut:['veilleur-esquive',.6,1],fend:['lancer',.55,.86],
+  /* les films */vent:['vent-froid',.5,1],lampe:['lampe-eteinte',.6,1],tourL:['tour-lumiere',.6,1],pas:['pas-neige-c4',.5,1],
   /* bois et fer : le bâton, la chaîne */
   elan:['grand-elan',.55,1],plante:['baton-plante',.9,1],pose:['coup-sourd',.5,1.2],tend:['chaine-arme',.6,1],fouet:['chaine-lance',.7,1],chaine:['chaine-c1',.6,1],lourd:['impact-lourd-c1',.6,1],
   /* cendre et dalle */
