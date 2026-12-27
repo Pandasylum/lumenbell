@@ -1,5 +1,5 @@
-/* ---------- le combat des phases II et III, LE TEMPS DU CHANTIER : une série de coups, puis le contre ----------
-   Vient du modèle de chapitre ; chaque phase le quitte quand elle est codée (la phase I se joue dans 22-montee.js). Réglé par la table COUPS (06-tables.js) : un boss qui a sa propre mécanique la met dans 30-p2-logic.js ou 40-p3-logic.js.
+/* ---------- le combat de la phase III, LE TEMPS DU CHANTIER : une série de coups, puis le contre ----------
+   Vient du modèle de chapitre ; chaque phase le quitte quand elle est codée (la phase I se joue dans 22-montee.js, la II dans 33-premier.js). Réglé par la table COUPS (06-tables.js) : un boss qui a sa propre mécanique la met dans 30-p2-logic.js ou 40-p3-logic.js.
    Tour du boss : dernier assaut s'il est dû, sinon rage au seuil (LB.rageState), sinon une série. Toute la série arrêtée = un contre ; tous les appuis parfaits = 2 PV.
    Sorts tenus : LB.tenir (shared/js/29-tenir.js) dit quand le dôme se brise et quand le coup compte ; rien à recoder. tests/tenirs.js les joue tous. */
 function tour(){const n=LB.rageState.check(S,seuils(),true),C=COUPS[S.ph];

@@ -60,7 +60,7 @@ const FINS={
   ch4:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3naissance',3,"passage3('naissance')"],['p3lune',0,"passage3('lune')"],['p3out',0,'G3().sg.contre={t:0,th:0};S.bossHp=1;frappe3()'.replace('G3()','S.g3'),true]]},
   ch5:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'S.bossHp=0;gagne()'],['p2out',2,'S.bossHp=0;gagne()'],['p3mid',3,'S.jeu.T=S.jeu.T||{p:pU1()};passe3()'],['p3out',0,'S.bossHp=0;gagne()',true]]},
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
-  ch7:{vie:'S.hp=99',charge:1200,va:n=>`entre(${n});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]},
+  ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph!==2||SOMMET.pret()',va:n=>`entre(${n});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3out',3,'tombe()',true]]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
@@ -137,7 +137,7 @@ async function regles_fin(b,page,id){const F=FINS[id];if(!F)return['scènes : au
     const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
     for(const d of boutons){await clic('#menu [data-diff='+d+']');if(d==='normal')await clic('#mphP [data-ph="1"]');await avance(pg,300)}
     try{for(const [k,ph,abat,derniere,att] of F.fins){const dit=(ok,m)=>{if(!ok)errs.push('scène '+k+', '+nom+' : '+m)};
-      if(ph){await dedans(F.va(ph));if(F.charge)await pg.waitForTimeout(F.charge);/* images d'une salle : temps réel */await avance(pg,300)}
+      if(ph){await dedans(F.va(ph));if(F.charge)await pg.waitForTimeout(F.charge);/* images d'une salle : temps réel */for(let i=0;F.pret&&i<40&&!await dedans(F.pret);i++)await pg.waitForTimeout(250);await avance(pg,300)}
       /* jusqu'au combat : entrée passée, carte validée */
       for(let i=0;i<80;i++){if(await vu('#skip'))await clic('#skip');else if(await vu('#ov'))await clic('#go');else if(i>2)break;await avance(pg,250)}
       await avance(pg,1500);await dedans(F.vie);await dedans(abat);await avance(pg,att||F.attente||700);

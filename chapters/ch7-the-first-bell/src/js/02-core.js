@@ -26,7 +26,7 @@ let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur i
 function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),bd=ph===1?d.bd1:d.bd,pv=ph===3?bd.hp3:bd.hp;
   return Object.assign({key,dk,d,ph,bd,mode:'card',paused:false,hp:d.hp,hpMax:d.hp,bossHp:pv,bossMax:pv,
     pl:LB.hero.create(),held:false,pressT:-9,dome:LB.tenir.neuf({fatigue:()=>LB.HERO_T.release.fatigue[dk],bris:()=>son('casse')}),serie:null,cri:null,contre:null,suite:0,shake:0,hurtT:-9,coup:null,
-    dt:0,m:ph===1?neufM():null,t0:gt,runT:0,hits:0,perfects:0},LB.rageState.fresh())}
+    dt:0,m:ph===1?neufM():null,p:ph===2?neufP():null,t0:gt,runT:0,hits:0,perfects:0},LB.rageState.fresh())}
 let S;
 const seuils=()=>LB.rageHp(S.bd,S.ph);
 LB.feats.busy=()=>['intro','ko'].includes(S.mode);   /* la cloche d'un haut fait attend la fin d'une scène */

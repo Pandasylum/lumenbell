@@ -10,8 +10,8 @@ def un(s,x,y):
 # les retouches communes (esprit, Premier, Umbryn, portraits) viennent de src-c7-communs/build.py
 C={'__file__':str(COM/'build.py'),'__name__':'communs'}
 src=(COM/'build.py').read_text(encoding='utf-8');exec(compile(src[:src.index('js="const PL=')],'communs','exec'),C)
-# la coulée du C6, prise dans son source
-m6=rd('chapters/ch6-the-breach/src/js/17-masse.js');BANDE=m6[m6.index('function bandeC('):m6.index('const JET=')]
+# la coulée du C6 : la pièce commune (LB.passe.voiles), comme dans son source
+BANDE="const bandeC=(c,P,t,v,f,nf,tn,large)=>LB.passe.voiles(c,P,t,GAMME6(tn),v,f,nf,large);"
 PATCH={};exec(own('retouches.py'),PATCH)
 # les effets et le marteler communs, que les géants n'utilisent pas encore
 SH=list(C['geants'].SHARED);SH[SH.index('29-parfait.js'):SH.index('29-parfait.js')]=[f for f in ['29-matiere.js','29-matiere-foudre.js','29-matiere-vortex.js'] if f not in SH];SH+=[f for f in ['39-marteler.js'] if f not in SH]

@@ -7,4 +7,5 @@ const IMAGES=(()=>{const L=new Map(),sac=()=>window.LB_IMG=window.LB_IMG||{};
   /* un fichier qui n'arrive pas : on le redemande, la salle attend dans le noir */const rate=(n,o)=>{if(L.get(n)===o){L.delete(n);setTimeout(()=>{if(o.veut&&!L.has(n))charge(n)},IMG_T.encore)}};
   function charge(n){if(L.has(n))return;const o={pret:false,veut:true};L.set(n,o);const s=document.createElement('script');s.src='images/'+n+'.js';s.onload=()=>{s.remove();pose(n,o)};s.onerror=()=>{s.remove();rate(n,o)};document.head.appendChild(s)}
   function rend(n){const o=L.get(n);if(!o)return;o.veut=false;L.delete(n);if(C7M.CUITES[n])LB.mem.zero(C7M.CUITES[n]);delete C7M.CUITES[n]}
-  return{charge,pret:n=>!!(L.get(n)&&L.get(n).pret),garde(G){for(const n of [...L.keys()])if(!G.includes(n))rend(n)}}})();
+  /* une image donnée à qui la gardera et la rendra lui-même */const prends=n=>{const e=C7M.CUITES[n];L.delete(n);delete C7M.CUITES[n];return e};
+  return{charge,prends,pret:n=>!!(L.get(n)&&L.get(n).pret),garde(G){for(const n of [...L.keys()])if(!G.includes(n))rend(n)}}})();

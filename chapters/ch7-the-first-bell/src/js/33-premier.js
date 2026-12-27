@@ -1,0 +1,80 @@
+/* ---------- le Premier (phase II) : le combat en direct, au sommet ----------
+   Le dessin (11-premier.js) lit une suite F : ses poses F.P(t), ses pas F.av et F.ar, ce que ses coups laissent F.imp. Sur la planche elle est connue d'avance ; ici elle s'écrit au fil du combat.
+   Un enchaînement est planifié en entier à son début (enchaine) ; ce que fait le joueur ne change que la fin : tout arrêté, notre contre prend la suite ; un raté, il va au bout.
+   S.p = { F, o (heure où F commence : son temps T = gt - o), L sorts en cours {n, s, t0, der, x ce que le dessin en sait}, G gestes à juger, suite (heure du prochain), rate, taps, parf, contre, sons à venir, sauts, coups reçus }
+   Règles : un raté coûte 1 PV ; tout arrêté, contre à 1 PV, 2 si tous les appuis sont parfaits. Rages, ultime, percer : lot 2. */
+const neufP=()=>({F:null,o:gt,L:[],G:[],suite:0,rate:false,taps:0,parf:0,contre:null,sons:[],saut:-99,coups:[],noir:gt,vus:[],mort:null});
+const heureP=()=>gt-S.p.o;
+/* ---------- le sommet : ses images, prêtées au dessin ; rendues quand on quitte la phase ---------- */
+const SOMMET=(()=>{let pret=false,P=null;
+  const coupe=(e,[x,y,w,h,z])=>{const n=document.createElement('canvas');n.width=Math.round(w*z);n.height=Math.round(h*z);n.getContext('2d').drawImage(e,x,y,n.width,n.height,0,0,n.width,n.height);return n};
+  function ouvre(){const [a,b,d]=P2T.images.map(IMAGES.prends);P={salle:a,ciel:b};for(const k in P2D)P[k]=coupe(d,P2D[k]);if(!ouvre.une){ouvre.une=1;C7P.PR.init();C7P.ARM.init()}
+    C7P.SL.init(P);LB.mem.zero(d);pret=true}
+  return{charge(){if(!pret)P2T.images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!P2T.images.every(IMAGES.pret)){this.charge();return false}ouvre();return true},
+    rend(){if(P){C7P.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;C7P.rendsP()}}})();
+LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
+/* ---------- la suite F ---------- */
+const POSE_=()=>[[0,{}]];
+function ouvreP(){const p=S.p,C=C7P,F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,keys:POSE_()};
+  F.P=C.piste(F.keys,C.B0);F.grand=C.EA.combat(F);F.grand.F=F;C7M.ET.n={easy:0,normal:1,hard:2}[S.dk];p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
+const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
+/* ses poses changent à l'instant T : la nouvelle suite prend le relais en P2T.lie */
+function pose2(F,K,T){const avant=F.P,n=C7P.piste(K,C7P.B0);F.keys=K;F.P=t=>{const u=(t-T)/P2T.lie;if(u>=1)return n(t);const A=avant(t);if(u<=0)return A;const q=doux(u),R=Object.assign({},n(t));for(const i in R)if(typeof R[i]==='number'&&typeof A[i]==='number')R[i]=A[i]+(R[i]-A[i])*q;return R}}
+/* ---------- un enchaînement ---------- */
+function choisit(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,reste=(L,n)=>L.filter(x=>x!==n);
+  if(p.force)return p.force;
+  let L;if(vus.length&&Math.random()<P2S.deux){const a=au(P2S.debut);L=[a,au(reste(P2S.tous,a))]}else L=[au(reste(P2S.tous,vus.length?vus[vus.length-1]:null))];
+  if(L.join()===vus.join())return choisit();return p.vus=L}
+function enchaine(L){const p=S.p,F=p.F,C=C7P,T=heureP(),SO=C.SORTS;if(p.L.some(q=>q.n==='chaine'))F.deja=1;   /* le bloc de balustrade est au sol, il ne revient pas */
+  let t=T+.02,K=[[T,Object.assign({},F.P(T))],[t,{...C.B0}]];const av=[C.AV0],ar=[C.AR0];p.L=[];p.G=[];
+  L.forEach((n,i)=>{const s=SO[n],der=i===L.length-1,t0=t,h=P2H[n],f=t0+s.dur+s.fin;p.L.push({n,s,t0,der,x:null,kv:1});
+    let k=decale(s.clesH,t0),A=decale2(s.av,t0),Z=decale2(s.ar,t0);
+    if(!der){const e=f+P2T.suite,ra=(Q,x0)=>{const l=Q[Q.length-1];if(l&&l[2]!==x0)Q.push([Math.max(l[1]+.02,e-.26),e,x0,7])};k=k.filter(q=>q[0]<e);A=A.filter(q=>q[0]<e-.25);Z=Z.filter(q=>q[0]<e-.25);k.push([e,{...C.B0,hx:4}]);ra(A,C.AV0);ra(Z,C.AR0)}
+    K.push(...k.filter(q=>q[0]>K[K.length-1][0]+.001));av.push(...A);ar.push(...Z);
+    for(const b of s.gestes()){const g={k:b.k,n,i,t:p.o+t0+b.t,ca:b.ca,res:null};if(b.k==='tenir'){g.a=p.o+t0+b.coups[0];g.autour=!!h.autour;g.vortex=!!b.rel;g.b=h.plein?p.o+t0+h.plein()+C7M.NIV[C7M.ET.n].fen:g.t}p.G.push(g)}
+    t=f+P2T.suite});
+  pose2(F,K,T);F.av=av;F.ar=ar;F.grand.relit(T);
+  Object.assign(F,{chocs:[],sec:[],bruits:[]});F.imp=p.L.flatMap(({s,t0})=>s.coups(X0=>C.corps(F,t0+X0)).map(b=>({k:1,ton:'b',...b,t:b.t+t0}))).sort((a,b)=>a.t-b.t);
+  for(const {s,t0} of p.L){for(const [n,son,v] of s.bruits||[])F.bruits.push({t:n+t0,son,v:v||.9});for(const [h,k] of s.sec||[])F.sec.push([h+t0,k])}
+  p.sons=C.IMP_.sons(F);p.t0=T;p.fin=t;p.rate=false;p.taps=p.parf=0;p.contre=null}
+/* ---------- juger ---------- */
+const suivantP=()=>S.p.G.find(g=>!g.res)||null,tenusP=()=>S.p.G.filter(g=>g.k==='tenir');
+function rateP(g){const p=S.p,y=p.G.find(q=>!q.res&&q!==g);g.res='rate';g.mal=gt;p.rate=true;LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(y.a||y.t)-gt:99);S.held=false;
+  if(g.k!=='tenir')p.coups.push(heureP());S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit(g.k==='tenir'?'hold':'tap');vies();if(S.hp<=0)meurtP()}
+function jugeP(){const p=S.p,pl=S.pl,x=suivantP();
+  if(S.held&&x&&x.k==='tenir'&&gt>=x.a-P2T.vue)LB.tenir.leve(S.dome,gt);
+  for(const g of LB.tenir.pas(S.dome,tenusP(),gt)){if(g.res==='ok'){g.fini=gt;LB.hero.stopped(pl,g.vortex?'release':true);LB.contre.reset();son('arret')}else{rateP(g);if(S.mode!=='play')return}}
+  for(const g of tenusP())if(g.tombe!=null&&g.casse==null){g.casse=gt;p.rate=true}
+  if(S.held&&S.dome.brise===gt)S.held=false;
+  for(const g of p.G){if(g.res||g.k==='tenir'||gt<g.t)continue;p.taps++;
+    if(LB.hero.stops(pl)&&(pl.g==='dodge')===(g.k==='saut')){const parf=LB.hero.perfect(pl,gt);LB.hero.stopped(pl);g.res='ok';if(g.k==='saut')LB.hero.saute();else son('arret');if(parf){S.perfects++;p.parf++}
+      LB.parfait.arret(C7P.GARDE[0],C7P.GARDE[1],C7P.GY+3,parf,p.parf===p.taps&&!p.rate);LB.contre.reset()}
+    else rateP(g);if(S.mode!=='play')return}
+  if(p.G.every(g=>g.res))conclut()}
+/* tout est joué : notre contre, ou la pause d'un raté */
+function conclut(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],poids=q.s.pause;p.G=p.G.map(g=>Object.assign(g,{vu:1}));p.joue=false;
+  if(p.rate){p.suite=Math.max(p.o+p.fin,gt+LB.recup('rate',poids));return}
+  const CT=q.s.contre,g=p.G[p.G.length-1],tc=g.vortex?T:q.t0+q.s.dur+(q.s.apres||0);
+  /* sa pose quitte le sort pour la suite du contre ; ses pas de même */
+  const K=F.keys.filter(k=>k[0]<Math.min(tc+.02,T+.001)||!g.vortex&&k[0]<tc+.02);if(g.vortex)K.push([T+.002,Object.assign({},F.P(T))]);K.push(...decale(CT.clesH,tc).filter(k=>k[0]>K[K.length-1][0]+.001));pose2(F,K,T);
+  F.av=F.av.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.av,tc));F.ar=F.ar.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.ar,tc));F.grand.relit(T);
+  for(const [h,k] of CT.chocs){F.chocs.push([tc+h,k]);F.sec.push([tc+h,4*k])}q.tc=tc;p.sons=p.sons.filter(s=>s[0]<tc+.3);
+  p.contre={tc,CT,hit:tc+CT.h,fin:tc+CT.dur,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};p.suite=p.o+Math.max(p.contre.fin,p.contre.hit+LB.recup('ok',poids));LB.feats.unlock('k-riposte')}
+function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();TF.coup(P[0],P[1],LB.motion.reduced());vies();
+  if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p2out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,2,{hp:S.hp,final:false})}}
+/* ---------- la défaite ---------- il laisse son geste s'éteindre, revient en garde et repose sa hallebarde (planche, « La défaite ») */
+function meurtP(){const p=S.p,F=p.F,C=C7P,T=heureP(),M=P2T.mort,e=T+M.garde;meurt();p.mort=T;p.sons=p.sons.filter(s=>s[0]<T+.1);
+  const K=[[T-.01,Object.assign({},F.P(T-.01))],[T,Object.assign({},F.P(T))],[e,{...C.B0,dm:1,p2:30,tw:-6}],[e+1,{gl:10,lant:.55,ra:-.34,a:-.1,by:7}],[e+2.3,{ra:-.38}]];pose2(F,K,T);
+  const ici=(L,x0)=>{const Q=L.filter((a,i)=>!i||a[0]<T),l=Q[Q.length-1];if(Q.length>1&&l[2]!==x0){const t=Math.max(l[1]+.02,T+.1);Q.push([t,t+.3,x0,7])}return Q};F.av=ici(F.av,C.AV0);F.ar=ici(F.ar,C.AR0);F.grand.relit(T);F.sec=F.sec.filter(q=>q[0]<T)}
+/* ---------- un seul bouton ---------- */
+function appuieP(){const p=S.p;if(!p.F)return;const g=suivantP();if(LB.tenir.tard(S.dome,tenusP(),gt))return;
+  const saut=g&&g.k==='saut'&&g.t-gt<P2T.vue;if(!LB.hero.press(S.pl,saut?'dodge':'block',gt))return;S.pressT=gt;if(saut){p.saut=gt;son('elan')}else S.held=true}
+/* ---------- un pas ---------- */
+function avanceP(dt){const p=S.p,e=gt-S.t0;S.dt=dt;if(!SOMMET.pret()){gt-=dt;return}if(!p.F)ouvreP();
+  if(S.mode==='intro'){if(S.d.trial||e>=TPS.entree)carteEntree();return}
+  const T=heureP();while(p.sons.length&&p.sons[0][0]<=T){const [t,n,v,r]=p.sons.shift();if(T-t<.2&&S.mode!=='card')LB.audio.play(n,{vol:v*P2V,rate:r})}
+  if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
+  if(S.mode==='ko'){if(e>=(S.d.trial?Math.min(LB.scene.chute(),TPS.ko):TPS.ko))cartePhase();return}
+  if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);
+  const k=p.contre;if(k){if(!k.parti&&T>=k.tc){k.parti=1;son('riposte')}if(!k.fait&&T>=k.hit){frappeP(k);if(S.mode!=='play')return}}
+  if(p.G.length&&!p.G[0].vu)jugeP();else if(gt>=Math.max(p.suite,S.suite)&&!(k&&!k.fait))enchaine(choisit())}

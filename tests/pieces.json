@@ -911,6 +911,13 @@
    "pilier": 5,
    "arc": 3,
    "escalier": 1
+  },
+  "chapters/ch7-the-first-bell/src/js/11-premier.js": {
+   "tour": 3,
+   "fers": 3,
+   "givre": 2,
+   "mains": 2,
+   "porte": 5
   }
  },
  "feu": {
@@ -1018,6 +1025,7 @@
   "docs/planches/src-c7-premier": 15,
   "docs/planches/src-contres-rages": 6,
   "docs/planches/src-umbryn": 7,
-  "chapters/ch7-the-first-bell/src/js/10-montee.js": 38
+  "chapters/ch7-the-first-bell/src/js/10-montee.js": 38,
+  "chapters/ch7-the-first-bell/src/js/11-premier.js": 8
  }
 }
