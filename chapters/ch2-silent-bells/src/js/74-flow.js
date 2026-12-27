@@ -85,7 +85,7 @@ const DEFEAT=[null,
   body:()=>_('The sea takes the Watcher and keeps him.','La mer emporte le Veilleur, puis le garde.')}];
 function deathCard(){MUSIC.stop();const tr=S.d.trial,DF=DEFEAT[gpOf(S.phase)];
   const o={eye:DF.eye(),title:DF.title(),
-    desc:DF.body()+(tr?' '+_('Trial: one death sends you back to Phase I.','Épreuve : une mort te renvoie à la phase I.'):''),
+    desc:DF.body()+(tr?' '+_('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'):''),
     go:tr?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:()=>tr?startRun(S.dk,true):retryPhase(),onMenu:showMenu};
   // Easy: on the 3rd defeat without help, the card offers to enable it (LB.help, decision 3 of 28 October), on a line under the buttons
   if(!tr&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();retryPhase()}}

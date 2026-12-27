@@ -343,5 +343,7 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C7, phase III, partie 2, lot 1 : le Premier se bat à nos côtés (sept sorts, bras de bête des tours perdues, plaies qui restent, défaite côte à côte), fabriqué depuis la planche validée ; rages, ultime et Difficile à venir · docs/decisions/2026-12-27-c7-umbryn-p2-code.md
 - 2026-12-27 · C7, phase III, partie 2, lot 2 : rages 1 et 2, ultime (jauge vidée puis remplie d'un coup, le Premier prend le coup), voûte qui s'ouvre, notre esprit dans les trois contres ; Facile et Difficile à venir · docs/decisions/2026-12-27-c7-umbryn-p2-rages.md
 - 2026-12-27 · C7, phase III, partie 2, lot 3 : Facile et Difficile complets (deux suites dures certaines après la première rage du Difficile) · docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md
+- 2026-12-27 · Textes accordés entre chapitres (fin du C6, tutoriel, Épreuve, boutons du C1, mots anglais) : docs/decisions/2026-12-27-textes-incoherences.md
+- 2026-12-27 · C1, l'anneau au nom effacé dans la main du Colosse redessiné en volume, une seule pièce commune (`LB.anneauNom`) aux trois endroits où il se voit (« anneau oui », Kevin) · docs/decisions/2026-12-27-anneau-colosse.md
 - 2026-12-27 · C6, l'écusson de la porte devient une plaque de fer forgé rivetée et ciselée (« Symbole mal intégré », Kevin) · docs/decisions/2026-12-27-c6-ecusson-porte.md
 - 2026-12-27 · C7, l'intro et l'entrée de la phase I animées et dans le jeu, avec leurs musiques ; demi-tour du Veilleur commun · docs/decisions/2026-12-27-c7-intro-code.md

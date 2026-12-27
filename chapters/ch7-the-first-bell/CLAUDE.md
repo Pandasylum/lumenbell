@@ -29,6 +29,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - `40-parties.js` : les trois parties de la phase III (`S.part`, `PARTIES[n]`) ; enchaînement, PV, reprise. Une partie neuve s'y inscrit depuis son fichier de combat.
 - `14-umbryn-final.js` : le final, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_umbryn3.py` depuis `docs/planches/src-c7-p3/partie3.js`. Jamais retouché à la main. Fabrique `C7F_`, objet `C7F`. `51-final-tables.js` : temps (`P3F`), choix (`P3C`), musique (`P3M`), toiles rendues (`P3V`). `53-final.js` : le combat et le choix. `55-final-rendu.js` : l'image. Test : `tests/ch7-p3-final.js`.
 - `60-menu-dessin.js` : le sommet du menu, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_menu.py` (`--cuire` repeint `images/menu.webp` et `menu-loin.webp`), jamais retouché à la main. Objet `C7N`. `61-menu-scene.js` : la scène, la fumée.
+- `62-films-dessin.js` : l'intro et l'entrée de la phase I, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_films.py` depuis `docs/planches/src-c7-films`. Jamais retouché à la main. `C7F` est une fonction : `80-cine.js` la construit quand un film commence et la lâche, avec ses calques, quand il finit. `63-films.js` : chargement, entrée (`S.m.film`, `S.m.air`), raccord avec la première salle.
 - `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
 
 ## Brancher une phase

@@ -31,3 +31,7 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 
 ## Phase I, salle 1 (à trancher par Kevin au grand contrôle)
 - Emblèmes jugés « collés » par une relecture à l'œil neuf (27 déc. 2026) : le médaillon du fond, les sept niches de l'autel, le fronton du portrait. Ils sont posés à plat sur la pierre au lieu d'y être creusés. La salle est validée et l'entrée animée la reprend telle quelle : rien n'a été changé.
+
+## Intro et entrée de la phase I
+- Vitesse, mesurée sans carte graphique en taille téléphone : 70 à 150 ms par image, 200 dans la traversée de la brèche. À essayer sur le Redmi avant tout allègement.
+- Villages en volume des fins (`docs/planches/src-c7-films`, pas encore dans le jeu) : même essai à faire quand elles seront branchées.
