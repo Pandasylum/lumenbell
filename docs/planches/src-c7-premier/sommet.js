@@ -6,9 +6,10 @@ const plein=(f,k)=>LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,
 const enMarbre=f=>{const a=R.pierre;R.pierre=R.marbre;f();R.pierre=a};
 const LU=[785,214],RL=132,CX=785;                             /* lune, cloche */
 /* ---------- lointain ---------- */
-function ciel(c){D6.ciel(c,[[0,'#070a22'],[.3,'#141c48'],[.58,'#3a4a82'],[.8,'#8d9cc4'],[1,'#f0e2d2']],{h:400,et:190,s:21});
+function ciel(c){c.fillStyle=lg(c,0,0,0,400,[[0,'#070a22'],[.3,'#141c48'],[.58,'#3a4a82'],[.8,'#8d9cc4'],[1,'#f0e2d2']]);c.fillRect(-AI,0,1300,H);LB.da.stars(c,0,190,280,21,.8);
+  /* des voiles de nuages très hauts, sans bord : le ciel n'est jamais un lavis nu */for(const [x,y,w,h,s,a,b,al] of [[-150,40,520,34,71,'64,78,140','30,40,92',.4],[330,86,460,30,72,'92,104,160','44,56,108',.38],[-90,232,560,34,73,'120,136,188','70,84,140',.42],[420,268,420,26,74,'186,190,218','116,128,176',.42],[860,60,360,34,75,'104,112,164','52,62,114',.4],[900,262,330,30,76,'196,196,218','126,136,182',.42],[-160,318,640,30,77,'214,206,214','160,168,200',.45],[380,338,780,28,78,'240,226,216','186,184,206',.45]])LB.vol.nues(c,x,y,w,h,s,a,b,al,1);
   /* la lune éclaire l'air autour d'elle : trois lavis, pas un halo */for(const [q,a] of [[430,.2],[300,.22],[205,.26]]){const g=c.createRadialGradient(LU[0],LU[1],RL*.8,LU[0],LU[1],q);g.addColorStop(0,`rgba(226,226,240,${a})`);g.addColorStop(1,'rgba(226,226,240,0)');c.fillStyle=g;c.fillRect(-AI,0,1300,480)}
-  for(const q of [[-60,150,330,40,11],[150,84,260,30,13],[720,120,330,42,17],[640,226,260,30,19],[230,250,300,30,23]])LB.da.banc(c,...q,'#4a5a92','#fbe9d6','#2c3970',LU);
+  for(const q of [[-60,150,330,40,11],[150,84,260,30,13],[720,120,330,42,17],[640,226,260,30,19],[230,250,300,30,23]])LB.vol.nues(c,q[0]-q[2]*.5,q[1]-q[3],q[2],q[3]*1.3,q[4],'150,160,204','44,57,112',.9,1);
   LB.vol.lune(c,LU[0],LU[1],RL,['#fffaf0','#efe6e0','#c9c6da','#7f86b4'],9)}
 /* mer de nuages : rampe nacrée, une nuance sous chaque tour */
 const NAC=['#26305f','#4c5890','#8791bd','#c0c1d6','#e9e0de','#fff8ec'];
@@ -87,7 +88,7 @@ function fond(c,t,o){o=o||{};met(c,F.ciel);const d=Math.sin(t*.05)*40;
 /* premier plan et air */
 function avant(c,t){const r=rn(51);for(let i=0;i<44;i++){const x=-AI+((r()*1300+t*(5+r()*9))%1300),y=((r()*H-t*(2+r()*5))%H+H)%H,z=.7+r()*1.700,s=.5+.5*Math.sin(t*(1+r())+i),q=Math.max(0,1-Math.abs(x-CX)/520);c.fillStyle=`rgba(255,248,232,${(.12+.6*q)*s})`;c.fillRect(x+Math.sin(t*.6+i)*9,y,z,z)}
   D6.brume(c,500,34,.1,t*9,'210,215,240',5)}
-function init(){F.ciel=plein(ciel);F.haut=LB.cacheLayer(1300,142,c=>{c.fillStyle=lg(c,0,0,0,142,[[0,'#04061a'],[1,'#070a22']]);c.fillRect(0,0,1300,142);const r=rn(6);for(let i=0;i<60;i++){c.fillStyle=`rgba(255,250,236,${.2+.5*r()})`;c.fillRect(r()*1300,r()*142,1.3,1.3)}});
+function init(){F.ciel=plein(ciel);F.haut=LB.cacheLayer(1300,142,c=>{c.fillStyle=lg(c,0,0,0,142,[[0,'#04061a'],[1,'#070a22']]);c.fillRect(0,0,1300,142);const r=rn(6);for(let i=0;i<60;i++){c.fillStyle=`rgba(255,250,236,${.2+.5*r()})`;c.fillRect(r()*1300,r()*142,1.3,1.3)}/* le halo de la lune continue ici */for(const [q,a] of [[430,.2],[300,.22],[205,.26]]){const g=c.createRadialGradient(LU[0]+AI,LU[1]+140,RL*.8,LU[0]+AI,LU[1]+140,q);g.addColorStop(0,`rgba(226,226,240,${a})`);g.addColorStop(1,'rgba(226,226,240,0)');c.fillStyle=g;c.fillRect(0,0,1300,142)}});
   F.n0=nue(26,5,.34,250);F.n1=nue(38,8,.28,220);F.n2=nue(54,13,.2,190,560);F.tours=plein(tours);F.cloche=cloche();F.toile=fondToile();F.vernis=vernis();
   F.cadre=LB.cacheLayer(200,300,c=>{c.translate(100,160);const p=new Path2D();p.rect(-100,-160,200,300);p.rect(-66,-107,132,214);c.clip(p,'evenodd');cadre(c,66,107,15,null,0)/* son ombre est peinte sur le mur, dans salle.js */},{k:2});}
 return{init,fond,avant,sonne,cadre,toile,enMarbre,plein,met,oriflamme,F,CX,LU,arc,CO}})();

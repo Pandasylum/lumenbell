@@ -15,7 +15,7 @@ function travees(c,pres){const C=TP.CAM,z=c.getTransform().a,vd=(u,Z)=>.4+.22*cl
  if(bout){TP.voute(c,pf,ZC[5],ZF_-60,1,18,vd,86)}TP.doubleau(c,pf,ZC[5],34,34,vd);
  for(let i=4;i>=0;i--){if(pr(ZC[i])<90)break;TP.voute(c,pf,ZC[i],ZC[i+1],3,18,vd,80+i);if(i&&pr(ZC[i])>150)TP.doubleau(c,pf,ZC[i],34,34,vd)}
  for(const d of [-1,1])poutre(c,d,z)}
-function hall(c){const C=TP.CAM,z=c.getTransform().a;if(!HT.fond){SOLE=SOLE||dallage();HT.bg=basGauche();HT.eg=eleve(true);HT.ed=eleve(false);HT.tr=[0,1,2,3,4,5,6,7,8,9,10].map(k=>tranche(HT.eg,.64-.036*k,.72-.036*k,.5-.036*k));
+function hall(c){const C=TP.CAM,z=c.getTransform().a;if(!HT.fond){SOLE=SOLE||dallage();HT.bg=basGauche();HT.eg=eleve(true);HT.ed=eleve(false);HT.tr=[0,1,2,3,4,5,6,7,8,9,10].map(k=>tranche(HT.eg,.64-.036*k,.72-.036*k,.5-.036*k,k<5?1:k===5?2:3));
   HT.fond=calque(c=>{pose(c,absideMur(),430,770,rond,0,HA,2);coupole(c);triomphe(c)});HT.autel=calque(c=>{autel(c);cierges(c)});HT.marg=calque(c=>margelle(c,{libre:1}));
   HT.pl=plat(2000,-SB,2,c=>{TP.marbre(c,null,[0,0,2000,-SB],50,110,(x,y)=>.36-.12*y/-SB,91);TP.moulure(c,0,2000,0,9,.66);TP.moulure(c,0,2000,9,5,.62,{r:'orT'});TP.moulure(c,0,2000,-SB-26,26,.3)});
   HT.lo=plat(1500,800,1.3,c=>{c.drawImage(SOLE,150*1.15,(FL-1580)*1.15,1500*1.15,800*1.15,0,0,1500,800);

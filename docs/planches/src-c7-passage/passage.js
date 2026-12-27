@@ -20,7 +20,7 @@ const huit=b=>{const k=Math.PI/4,d=((b+k/2)%k+k)%k-k/2;return .924/Math.cos(d)-1
 /* le fût de chaque salle : cannelé, torse, écorce, cristal à huit pans, faisceau, écailles ; au sommet, cannelé */
 const FU=[cann,{rel:(b,h)=>{const q=cour(b,h);return .13*Math.sqrt(.5+.5*q)-.075+(q<-.9?.055*Math.sqrt((-.9-q)*10):0)},pr:2.6,or:(b,h)=>cl((-.9-cour(b,h))/.013+.5),rO:'orV'},
  {rel:(b,h)=>.05*Math.sin(b*9+1.3*Math.sin(h*.021+b*2))+.03*Math.sin(b*17+h*.03+1.7*Math.sin(h*.013)),pr:2.6},{rel:huit,pr:0},{rel:b=>.17*Math.pow(Math.abs(Math.cos(b*4)),.7)-.1,pr:2.2},{rel:ecai,pr:.7,r:'obs',v:.34},cann],PANS=[0,0,0,1,1,0,0];
-let k0=-1,E=0,XA,XB,IA,IB,X0,DX,FO=null,CO=null,MU=[],PL=[],MS=[],LUT=null,CX=0,CY_=0;
+let k0=-1,E=0,XA,XB,IA,IB,X0,DX,FO=null,CO=null,MU=[],PL=[],MS=[],PF=[],LUT=null,CX=0,CY_=0;
 const V0=335,LENT=V_*.7;
 function mesures(){E=Math.min(170,Math.max(0,LB.ailes?LB.ailes.X:0));XA=960+E;IA=XA+PI_;X0=IA+22;IB=X0+N*L+34;XB=IB+PI_;DX=XB+E}
 const haut=x=>-DY*cl((x-X0)/((N-1)*L)),o=(x,y,k)=>[OX+(x-CX-OX)*k,OY+(y-CY_-OY)*k];
@@ -31,7 +31,7 @@ const fond2=(A,B)=>{const g=B.getContext('2d');g.setTransform(1,0,0,1,0,0);g.glo
 /* le mur du fond : l'assise, la fenêtre dans l'axe de la volée, la main courante et la plinthe qui montent avec elle */
 function fond(c,k){const N_=K7.TE[VE[k0+1]],l=IB-IA,m=X0+(N-1)*L*.5-IA+10,yb=ZV-DY*.5-172-HAUT,Y=(x,d)=>ZV+haut(x+IA)+d-HAUT;
  TP.marbre(c,null,[0,0,l,ZV-HAUT+20],40,86,(x,y)=>.3+.24*Math.exp(-Math.pow((x-m-(y-yb)*.12)/170,2))*Math.exp(-Math.pow((y-yb+40)/300,2)),41,{va:.3});
- const g=(q,v,r)=>{c.fillStyle=T(r||'temple',v);c.fill(arc(m,q,yb+12+(q-80)*.4,yb-170,yb-300-(q-80)*1.15))};g(110,.1);g(105,.62);g(92,.2);g(88,.6,'orT');g(84,.08);TP.vitrail(c,m,75,yb,yb-170,yb-288,VE[k0],75,{med:2,cl:.4,froid:N_[1],froid2:N_[2]})/* les verres des deux tours : en bas celle qu'on quitte, en haut celle qui vient */;TP.moulure(c,m-116,m+116,yb+12,12,.66);TP.moulure(c,m-100,m+100,yb+26,7,.5,{r:'orT'});
+ const g=(q,v,r)=>{c.fillStyle=T(r||'temple',v);c.fill(arc(m,q,yb+12+(q-80)*.4,yb-170,yb-300-(q-80)*1.15))};g(110,.1);g(105,.16);{const b=q=>[q,yb+12+(q-80)*.4,yb-170,yb-300-(q-80)*1.15];TP.cadre(c,m,b(92),b(109),34,.6,k*9+5)}g(92,.2);g(88,.6,'orT');g(84,.08);TP.vitrail(c,m,75,yb,yb-170,yb-288,VE[k0],75,{med:2,cl:.4,froid:N_[1],froid2:N_[2]})/* les verres des deux tours : en bas celle qu'on quitte, en haut celle qui vient */;TP.moulure(c,m-116,m+116,yb+12,12,.66);TP.moulure(c,m-100,m+100,yb+26,7,.5,{r:'orT'});
  const trait=(d,h,v,r)=>{const P=[0,X0-IA,X0-IA+(N-1)*L,l].map(x=>[x,Y(x,d)]);poly(c,[...P,...P.slice().reverse().map(([x,y])=>[x,y+h])],T(r||'temple',v))};
  /* l'ombre de la main courante sur le mur, puis elle : dessus clair, ventre, dessous sombre */trait(-70,14,.06);for(const [d,h,v,r] of [[-86,3,.08],[-83,5,.88],[-78,8,.62],[-70,4,.3],[-66,4,.6,'orT'],[-62,2,.18,'orT']])trait(d,h,v,r);
  for(const [d,h,v,r] of [[-30,2,.1],[-28,4,.8],[-24,30,.46],[-6,3,.6,'orT']])trait(d,h,v,r);
@@ -54,12 +54,13 @@ function colonnePassage(k,sens,ok){const R=FU[k],P0=PANS[k]?{rel:huit,pr:0}:{},v
 function etapes(k){libere();k0=k;mesures();const q=Math.min(2,LB.dpr||2),L=[],l=IB-IA,T2={};/* deux teintes, puis l'une fondue dans l'autre */const deux=(n,h,z,f,ok)=>{L.push(()=>T2[n+0]=toile(l,h,z,c=>te(k,()=>f(c,0))),()=>T2[n+1]=toile(l,h,z,c=>te(k+1,()=>f(c,1))),()=>ok(fond2(T2[n+0],T2[n+1])))};
  deux('f',ZV-HAUT+20,q*.9,c=>fond(c,k),e=>FO=e);deux('d',DY+190,q*1.1,(c,j)=>devantM(c,CUITES[k+1+(k<5?j:0)]),e=>CO=e);
  for(const j of [0,1]){L.push(()=>MU[j]=toile(320,ZV-HAUT+170,q*.7,c=>te(k+j,()=>TP.marbre(c,null,[0,0,320,ZV-HAUT+170],40,86,()=>j?.36:.27,57+j,{va:.25}))));
+  /* la face du pilier et celle du socle, pierre par pierre : [pilier, socle] de chaque côté */for(const [n,l,h,v] of [[0,PI_,820-HAUT,.44],[1,68,700,.42]])L.push(()=>PF[j*2+n]=toile(l,h,q,c=>te(k+j,()=>TP.marbre(c,null,[0,0,l,h],44,62,()=>v,91+j*7+n,{va:.2}))));
   L.push(...colonnePassage(k+j,j,p=>PL[j]=p));
   /* les deux massifs : au-dessus de la salle quittée, sous celle qui vient */
   L.push(()=>MS[j]=toile(1330,DY+120,1,c=>te(k+j,()=>{const h=DY+120;TP.marbre(c,null,[0,0,1330,h],40,96,()=>j?.12:.2,17,{va:.2});TP.moulure(c,0,1330,j?0:h-16,14,j?.3:.5);TP.moulure(c,0,1330,j?16:h-24,6,.5,{r:'orT'})})))}
  return L}
 function pose(k){if(juste(k))return;for(const f of etapes(k))f()}
-function libere(){for(const e of [FO,CO,...MU,...MS,...PL.flatMap(p=>[p.fut,...p.B])])if(e)LB.mem.zero(e);FO=CO=null;MU=[];MS=[];PL=[];k0=-1;LUT=null}
+function libere(){for(const e of [FO,CO,...MU,...MS,...PF,...PL.flatMap(p=>[p.fut,...p.B])])if(e)LB.mem.zero(e);FO=CO=null;MU=[];MS=[];PL=[];PF=[];k0=-1;LUT=null}
 /* ---- sa marche : le même pas de la salle aux marches ---- */
 /* le sommet n'est pas une salle de la montée : le jeu prête son dessin, SOM = {fond, avant, HX, GY} ; on y est plus loin. Il paraît donc à l'échelle des salles, puis la caméra recule : le Veilleur garde sa taille à côté de tout le reste */
 let SOM=null;const arrivee=()=>DX+(k0===5?KV*SOM.HX:HX),recul=u=>k0===5?sm(w(u,trajet().c1,trajet().T)):0;
@@ -100,9 +101,11 @@ function marche(c,x0,x1,y,yb,suit){const q=(x,y_,k)=>o(x,y_,k),K1=1.04;if(yb!=nu
 function pilierPassage(c,j){const x0=j?IB:XA,x1=j?XB:IA,pied=ZV-(j?DY:0),x=j?IB:IA,m=(x0+x1)/2,g=x0-CX-OX>0,d=x1-CX-OX<0,H0=HAUT-60,bas=760,face=(xa,xb,ya,yb,k,v,r)=>{const A=o(xa,ya,k),B=o(xb,yb,k);c.fillStyle=lg(c,A[0],0,B[0],0,[[0,ton(r||'temple',v+.1,x)],[1,ton(r||'temple',v-.1,x)]]);c.fillRect(A[0],A[1],B[0]-A[0],B[1]-A[1])},
   flanc=(X,ya,yb,ka,kb,v,r)=>poly(c,[o(X,ya,ka),o(X,ya,kb),o(X,yb,kb),o(X,yb,ka)],ton(r||'temple',v,x));
  /* côté cage, le mur de profil est déjà là ; côté salle, on voit l'épaisseur du pilier */if(!j&&g||j&&d){const X=j?x1:x0,[a,b]=profil(c,MU[j],X,KP,1);poly(c,[o(X,H0,KP),o(X,H0,1),o(X,bas,1),o(X,bas,KP)],lg(c,a,0,b,0,j?[[0,'rgba(12,10,40,.2)'],[1,'rgba(12,10,40,.4)']]:[[0,'rgba(255,244,220,.2)'],[1,'rgba(255,244,220,.02)']]))}
- /* la face : ses assises */face(x0,x1,H0,bas,KP,.44);for(let y=Math.ceil((CY_-60)/58)*58;y<CY_+640;y+=58){const A=o(x0,y,KP),B=o(x1,y,KP);ligne(c,[A,B],ton('temple',.2,x),1.2);ligne(c,[[A[0],A[1]+1.2],[B[0],B[1]+1.2]],ton('temple',.66,x),.7)}
+ const pan=(e,xa,xb,ya,k)=>{const A=o(xa,ya,k),B=o(xb,ya+e.h,k);c.drawImage(e,A[0],A[1],B[0]-A[0],B[1]-A[1]);c.fillStyle=lg(c,A[0],0,B[0],0,[[0,'rgba(255,248,230,.12)'],[.3,'rgba(255,248,230,0)'],[.6,'rgba(12,10,40,0)'],[1,'rgba(12,10,40,.2)']]);c.fillRect(A[0],A[1],B[0]-A[0],B[1]-A[1])};
+ /* la face : ses assises */face(x0,x1,H0,bas,KP,.44);pan(PF[j*2],x0,x1,H0,KP);
  {const A=o(x0,H0,KP),B=o(x0,bas,KP);ligne(c,[A,B],ton('temple',.82,x),1.3)}
- /* la colonne, puis le socle où elle pose : dessus vu d'en haut ou dessous, selon l'œil */const e=PL[j],kc=1.2,ke=1.265,s=(a,b,ya,yb,v,r)=>{const u=m-a,w_=m+a;if(u-CX-OX>0)flanc(u,ya,yb,ke+b,1.05,v+.16,r);if(w_-CX-OX<0)flanc(w_,ya,yb,ke+b,1.05,v-.2,r);if(ya-CY_>OY)poly(c,[o(u,ya,ke+b),o(w_,ya,ke+b),o(w_,ya,1.1),o(u,ya,1.1)],ton(r||'temple',v+.3,x));if(yb-CY_<OY)poly(c,[o(u,yb,ke+b),o(w_,yb,ke+b),o(w_,yb,1.1),o(u,yb,1.1)],ton(r||'temple',v-.3,x));face(u,w_,ya,yb,ke+b,v,r);if(yb-ya>60)for(let y=ya+44;y<Math.min(yb,CY_+640);y+=44){const A=o(u,y,ke+b),B=o(w_,y,ke+b);if(A[1]>545)break;ligne(c,[A,B],ton('temple',v-.24,x),1.2);ligne(c,[[A[0],A[1]+1.2],[B[0],B[1]+1.2]],ton('temple',v+.2,x),.7)}const A=o(u,ya,ke+b),B=o(w_,ya,ke+b);ligne(c,[A,B],ton(r||'temple',v+.36,x),1.2)};
+ /* la colonne, puis le socle où elle pose : dessus vu d'en haut ou dessous, selon l'œil */const e=PL[j],kc=1.2,ke=1.265,s=(a,b,ya,yb,v,r)=>{const u=m-a,w_=m+a;if(u-CX-OX>0)flanc(u,ya,yb,ke+b,1.05,v+.16,r);if(w_-CX-OX<0)flanc(w_,ya,yb,ke+b,1.05,v-.2,r);if(ya-CY_>OY)poly(c,[o(u,ya,ke+b),o(w_,ya,ke+b),o(w_,ya,1.1),o(u,ya,1.1)],ton(r||'temple',v+.3,x));if(yb-CY_<OY)poly(c,[o(u,yb,ke+b),o(w_,yb,ke+b),o(w_,yb,1.1),o(u,yb,1.1)],ton(r||'temple',v-.3,x));face(u,w_,ya,yb,ke+b,v,r);if(yb-ya>60)pan(PF[j*2+1],u,w_,ya,ke+b);
+  /* son flanc : les mêmes assises, qui filent vers le fond */if(yb-ya>60)for(const [X,d] of [[u,1],[w_,-1]])if((X-CX-OX)*d>0)for(let i=0,y=ya;y<Math.min(yb,CY_+640);y+=44,i++){const A=o(X,y,ke+b),B=o(X,y,1.05),C=o(X,y+44,ke+b),D=o(X,y+44,1.05),t=v+(d>0?.16:-.2),f=i%2?.36:.62,q=(P,Q,k)=>[lp(P[0],Q[0],k),lp(P[1],Q[1],k)];if(Math.min(A[1],B[1])>545)break;poly(c,i%2?[A,q(A,B,f),q(C,D,f),C]:[q(A,B,f),B,D,q(C,D,f)],ton('temple',t-.06+.03*(i%3),x));if(i){ligne(c,[A,B],ton('temple',t-.26,x),1.3);ligne(c,[[A[0],A[1]+1.3],[B[0],B[1]+1.3]],ton('temple',t+.16,x),.8)}ligne(c,[q(A,B,f),q(C,D,f)],ton('temple',t-.24,x),1.1)}const A=o(u,ya,ke+b),B=o(w_,ya,ke+b);ligne(c,[A,B],ton(r||'temple',v+.36,x),1.2)};
  const S=(L_=>pied-CY_>OY?L_:L_.reverse())([[34,.0,pied+34,bas,.42],[38,.012,pied+26,pied+34,.5,'orT'],[42,.02,pied,pied+26,.6]]);for(const q of S)s(...q);
  const eil=j?-DY-CY_:-CY_,i=Math.max(0,Math.min(9,Math.floor((j?(eil+DY):eil)/DY*10)));for(let n=0;n<3;n++){const p=o(m-60,pied-24-HF*(n+1),kc);if(p[1]+HF*kc>-5&&p[1]<560)c.drawImage(e.fut,p[0],p[1],120*kc,HF*kc+.5)}{const p=o(m-60,pied-68,kc),yf=OY+(pied-CY_-OY)*1.235-OY-(pied-CY_-OY)*kc;c.drawImage(e.B[i],p[0],p[1]+yf,120*kc,90*kc)}}
 function cage(c){const a=o(IA,0,KB);plan(c,FO,IA,HAUT,KB);cote(c,0);cote(c,1);
