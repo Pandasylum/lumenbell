@@ -55,3 +55,5 @@ const finU=()=>{const k=S.p.contre;return k?Math.max(TPS.ko,k.fin-k.hit+P3T.ko):
 /* l'entrée : du noir, il rugit et hisse le Premier par ses fils (planche, criS), puis la carte */
 function entreU(){const p=S.p,C=C7U;if(!p.F){ouvreP();const F=p.F,s=C.SORTS.criS,t0=P3T.entree[0];F.suite=p.L=[{n:'criS',s,t0,der:true,x:null,kv:1}];pose2(F,[[0,{...C.B0}],...decale(s.clesH,t0).filter(k=>k[0]>t0)],0);F.sec=s.sec.map(([h,k])=>[h+t0,k]);F.bruits=s.bruits.map(([t,son,v])=>({t:t+t0,son,v}));p.sons=C.IMP_.sons(F)}
   const T=heureP(),s=p.L[0].s;sonneP(T);if(T>=P3T.entree[0]+s.dur+P3T.entree[1])carteEntree()}
+/* la première partie, pour le moteur commun */
+PARTIES[1]={kit:()=>C7U,lieu:()=>SOMMET3,mem:'umbryn',scene:(c,t)=>sceneU(c,t),entre:entreU,ouvre:ouvreU,choisit:choisitU,noue:noueU,geste:gesteU,portes:portesU,passe:passeU,perce:perceU,manque:manqueU,appuie:appuieU,martele:marteleU,part:partU,repond:repondU,cible:filU,pose:poseU,fin:()=>finU()};
