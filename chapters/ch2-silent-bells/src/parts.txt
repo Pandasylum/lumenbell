@@ -12,6 +12,7 @@ js/12-update.js
 js/14-draw-helpers.js
 js/15-da.js
 js/15-decor-kit.js
+js/15-decor-pieces.js
 js/15-eau.js
 js/16-backgrounds.js
 js/17-decors.js

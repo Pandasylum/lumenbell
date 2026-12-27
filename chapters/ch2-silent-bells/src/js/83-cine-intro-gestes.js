@@ -35,7 +35,7 @@
   /* la nappe de brume : elle vient du large, avale le Phare, puis la grève */
   const nappe=(c,t,x0,y,n,w,h,a,seed,rgb)=>{const s=puff(rgb||'186,230,216');for(let z=0;z<3;z++)for(let i=0;i<n;i++){const X=x0+i*w*.42+z*37+12*Math.sin(t*.5+i*1.7),k=ez(i/1.6+.12);c.globalAlpha=a*k*(.8+.2*Math.sin(t*.7+i*2+seed));c.drawImage(s,X,y-h*(.5+.14*alea(i,seed))+5*Math.sin(t*.6+i*1.3),w,h*(.85+.4*alea(i,seed+1)))}c.globalAlpha=1};
   /* le banc a un front dessiné, comme les nuages du jeu : on le voit arriver */
-  for(const[id,y,w,h,g,a]of[['banc1',338,900,120,101,['#4f9d97','#bfeadb','rgba(44,116,122,.9)']],['banc2',300,760,150,107,['#5daaa1','#cdf2e4','rgba(52,126,130,.85)']]])I[0].L[id]={dep:.62,k:.8,b:[420,170,1500,420],f:c=>{DK.DA.banc(c,960,y,w,h,g,...a,[300,0]);DK.DA.banc(c,1240,y-10,w*.7,h*1.1,g+4,...a,[300,0])}};
+  for(const[id,y,w,h,g,a]of[['banc1',338,900,120,101,['#4f9d97','#bfeadb']],['banc2',300,760,150,107,['#5daaa1','#cdf2e4']]])I[0].L[id]={dep:.62,k:.8,b:[380,40,1540,440],f:c=>{DK.banc(c,960,y,w,h,g,...a);DK.banc(c,1240,y-10,w*.7,h*1.1,g+4,...a)}};
   V(0,{avant:(c,t,G)=>G.dep(1,()=>nappe(c,t,lp(1080,470,ez((t-1.6)/4.6)),478,9,300,120,.72,3))},{phare:(c,t,G)=>{const a=ez((t-.5)/1.2);G.L('banc2',.80*a,lp(330,-30,ez((t-.3)/4.9)));G.dep(.62,()=>nappe(c,t,lp(1000,560,ez((t-.6)/4.2)),318,8,270,150,.5,1,'186,230,216'));G.L('banc1',.92*a,lp(420,-10,ez((t-.6)/5)))},cote:(c,t,G)=>G.dep(1,()=>pecheur(c,t))});
   /* ---------- 2 : la lune se voile, le Phare devient noir ; la cloche fêlée au loin, les oiseaux fuient ---------- */
   const NU=t=>ez((t-2.3)/1.7);
