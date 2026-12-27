@@ -18,7 +18,7 @@ const NA4=(()=>{const L=[],r=rn(733),bo=(Z,k)=>4.5*Math.sin(Z*.021+k)+3*Math.sin
   /* sa lèvre : la neige déborde, ronde */{c:u=>hexm('#f6eef6','#ffe9de',u),f:Z=>{const m=che4(Z)+bo(Z,1)*.5;return[m-122-9*Math.abs(Math.sin(Z*.017)),m-103+2.6*Math.sin(Z*.05)]}},
   /* le talus de droite est à l'ombre */{c:u=>hexm('#5f5a9e','#8579b0',u),f:on(84,106,3,.5)},{c:u=>hexm('#ece2f2','#fbe2da',u),f:Z=>{const m=che4(Z)+bo(Z,3)*.5;return[m+102+2.4*Math.sin(Z*.043),m+113+7*Math.abs(Math.sin(Z*.019+1))]}});return L})();
 NA4.g=sol4;
-const T4=terreF({Z0:-560,Z1:3400,pas:5,r:1.018,n:16,bords:Z=>BO4.map(d=>che4(Z)+d),g:sol4,gl:(X,Z)=>7*Math.sin(X*.006+Z*.0035)+8*Math.sin(X*.0035-Z*.003),o:u=>hexm('#5a55a0','#8f86ba',u),m:u=>hexm('#9791ca','#bfaed0',u),c:u=>hexm('#ddd3ec','#f4d8d2',u),tache:(X,Z)=>X<che4(Z)?.3:.06});
+const T4=terreF({Z0:-560,Z1:3400,pas:5,r:1.018,n:16,bords:Z=>BO4.map(d=>che4(Z)+d),g:sol4,gl:(X,Z)=>7*Math.sin(X*.006+Z*.0035)+8*Math.sin(X*.0035-Z*.003),o:u=>hexm('#5a55a0','#8f86ba',u),m:u=>hexm('#9791ca','#bfaed0',u),c:u=>hexm('#ddd3ec','#f4d8d2',u),tache:(X,Z)=>X<che4(Z)?.3:.06,det:(...a)=>ridF(.34,undefined,80,.5)(...a)});
 /* [robe, avance au départ, écart au milieu du chemin, pas, demi-tour ?] */
 const G4F=[['marcheur',-250,-40,1,1],['forgeron',-110,34,1.04,0],['ancien',30,-30,.9,0],['fille',70,16,.96,0],['berger',215,34,1,0],['tresse',330,-26,1,2],['aieule',470,22,.9,0],['jeune',640,-22,1.04,0],['rousse',800,22,.97,0],['petit',960,-14,.98,0],['dame',1010,14,1,0],['capuche',1250,-16,1,0],['bucheron',1470,14,1,0],['voisine',1720,-12,1,0],['grand',1990,10,1,0]];
 const SAP4=(()=>{const r=rn(417),L=[];for(let i=0;i<70;i++){const Z=90+r()*3100,s=r()<.6?-1:1,X=che4(Z)+s*(270+r()*760);L.push([i%4,X,Z,2.5+2*r(),r()<.5])}return L})();

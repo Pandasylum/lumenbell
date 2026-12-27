@@ -2,7 +2,7 @@
 /* ---------- Partager, plan 2 : le fanal de la montagne brille plus fort ; la caméra descend au village, une femme s'arrête, lève la tête et chante, d'autres reprennent ---------- */
 const F2={d:15,fort:[.9,2.6],desc:[2.8,8.6],arret:8.3,leve:[8.6,9.7],chant:9.9};
 const sol2=(X,Z)=>{const v=Math.max(0,Math.abs(X+40)-330);return 26*Math.sin(X*.0042+Z*.0023)+18*Math.sin(X*.009-Z*.0041)+Math.min(520,v*v*.00016+v*.12)*cl((Z-200)/900)+Math.max(0,Z-900)*.05-14*Math.exp(-Math.pow((X+40)/210,2))};
-const T2=terreF({Z0:-420,Z1:5200,pas:64,r:1.075,g:sol2,o:u=>['#5b5690','#8a80b4'][u>.5?1:0]&&hexm('#544e88','#8d84b8',u),m:u=>hexm('#a29cca','#c4acc8',u),c:u=>hexm('#efe0e8','#f8d8cc',u),arete:'rgba(255,240,232,.35)',un:2});
+const T2=terreF({Z0:-420,Z1:5200,pas:64,r:1.075,g:sol2,o:u=>['#5b5690','#8a80b4'][u>.5?1:0]&&hexm('#544e88','#8d84b8',u),m:u=>hexm('#a29cca','#c4acc8',u),c:u=>hexm('#efe0e8','#f8d8cc',u),arete:'rgba(255,240,232,.22)',un:2,det:(...a)=>ridF(.3)(...a)});
 function hexm(a,b,k){const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),p=h(a),q=h(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*k).toString(16).padStart(2,'0')).join('')}
 /* [sorte, X, Z, grandeur] : une rue, des maisons de part et d'autre, d'autres plus haut dans la pente */
 const MAI2=[[0,-545,440,1.35,0,.34],[1,545,500,1.35,1,-.36],[2,-650,960,1.35,0,.24],[3,640,980,1.35,1,-.28],[0,620,1440,1.35,1,-.4],[1,-610,1500,1.35,0,.36],[2,770,1900,1.4,1,-.22],[3,-710,1950,1.4,0,.3],[0,-560,2450,1.4,0,.2],[1,560,2600,1.4,1,-.34],[2,-1000,2850,1.45,0,.3],[3,960,3000,1.45,1,-.26]];

@@ -1,10 +1,10 @@
 /* ---------- Partager, plan 6 : sans texte. Le Veilleur approche d'une tour muette ; l'ombre en sort, l'entoure ; sa lanterne tient, puis le noir ---------- */
 const F6={d:15,arret:6.2,ombre:[4.2,9.6],noir:[8.8,11.9]};
 const sol6=(X,Z)=>16*Math.sin(X*.006+Z*.004)+7*Math.sin(X*.015-Z*.011)+Math.pow(Math.max(0,Math.abs(X-10)-240),1.25)*.12-6*Math.exp(-Math.pow((X-10)/80,2));
-const NA6=(()=>{const L=[],r=rn(377);for(let i=0;i<34;i++){const Z=-540+Math.pow(r(),1.5)*2200,s=r()<.5?-1:1;L.push(conF(10+s*(120+r()*560),Z,50+140*r(),60+130*r()+Z*.05,s*.4*r(),i%3?(X=>u=>hexm(X>0?'#26316a':'#7485b4',X>0?'#465790':'#8596c0',u))(s):(X=>u=>hexm(X>0?'#4e60a0':'#b4c3e4',X>0?'#6a7cb0':'#acbcdc',u))(s)))}
+const NA6=(()=>{const L=[],r=rn(377);/* les rides du vent : ridF, dans T6 */
  const on=(a,b,k)=>Z=>Z>400?null:[10+a+5*Math.sin(Z*.018+k)+2*Math.sin(Z*.037),10+b+5*Math.sin(Z*.016+k*2)+2*Math.sin(Z*.034)];L.push({c:u=>hexm('#8a9ac6','#97a7ce',u),f:on(-84,-58,1)},{c:u=>hexm('#3a4884','#56689e',u),f:on(-60,60,3)},{c:u=>hexm('#2a356e','#495a92',u),f:on(-60,-40,2)});return L})();
 NA6.g=sol6;
-const T6=terreF({Z0:-560,Z1:4200,pas:7,r:1.025,n:26,bords:Z=>[-120,-80,-50,-20,10,40,70,100,140].map(d=>10+d),g:sol6,gl:(X,Z)=>5*Math.sin(X*.006+Z*.004)+3*Math.sin(X*.003-Z*.003),tache:(X,Z)=>-.34*Math.tanh((X-10)/260),o:u=>hexm('#1b2450','#3a4a80',u),m:u=>hexm('#46588f','#6a80b0',u),c:u=>hexm('#a9b9dc','#a4b6d6',u),arete:'rgba(214,228,255,.08)',un:11});
+const T6=terreF({Z0:-560,Z1:4200,pas:7,r:1.025,n:26,bords:Z=>[-120,-80,-50,-20,10,40,70,100,140].map(d=>10+d),g:sol6,gl:(X,Z)=>5*Math.sin(X*.006+Z*.004)+3*Math.sin(X*.003-Z*.003),tache:(X,Z)=>-.34*Math.tanh((X-10)/260),o:u=>hexm('#1b2450','#3a4a80',u),m:u=>hexm('#46588f','#6a80b0',u),c:u=>hexm('#a9b9dc','#a4b6d6',u),arete:'rgba(214,228,255,.05)',un:11,det:(...a)=>ridF(.36,['34,46,110','196,212,246'],86,.5)(...a)});
 /* [côté et écart, profondeur, hauteur, départ sur le sol, épaisseur, retard, vrille] : aucun bras n'est le jumeau d'un autre */
 const OMB6=[[-210,170,250,-74,17,0,1.2],[120,210,190,52,13,.05,-1.6],[-120,90,300,-40,11,.12,2.1],[250,60,270,88,20,.08,-1],[-320,-20,210,-96,23,.16,.8],[170,-40,320,66,12,.2,-2.2],[-175,-130,280,-60,19,.22,1.5],[330,-90,230,104,25,.26,-.7],[-60,240,260,-14,10,.3,2.6],[230,-190,300,80,17,.32,-1.4]];
 function fin6(c,t){const e=so(w(t,-1,F6.d)),v=w(t,...F6.ombre),nr=es(t,...F6.noir);cam({x:lp(70,14,e),z:lp(-900,-640,e),h:lp(118,96,e),vx:480,vy:lp(352,372,e)});
