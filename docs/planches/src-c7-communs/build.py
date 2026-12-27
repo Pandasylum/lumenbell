@@ -21,10 +21,10 @@ def premier():  # l'esprit n'a pas d'ombre au sol ; le haut du bras à la lanter
 def portraits():  # les figures seules, sans leur toile : les mêmes pièces, rendues au-dehors
     s=rd(Q+'src-c7-premier/portraits.js')
     s='const PO_L={v:null};\n'+un(s,"const L=vif===0?.6:","const L=PO_L.v!=null?PO_L.v:vif===0?.6:")
-    a="c.save();c.translate(43,50);c.rotate(.13);";i=s.index(a);j=s.index("c.restore();avant(c,b[0]);",i);barre=s[i+len(a):j]
+    a="c.save();c.translate(43,50);c.rotate(.03);";i=s.index(a);j=s.index("c.restore();avant(c,b[0]);",i);barre=s[i+len(a):j]
     a="c.save();c.translate(30,60);";i=s.index(a);j=s.index("c.restore();const L=tient(",i);epee=s[i+len(a):j]
     a="c.save();c.translate(-18,ly);";i=s.index(a);j=s.index("c.restore();\n  MN.sous(c,-20,ly+25",i);livre=s[i:j]+"c.restore();"
-    return un(s,"return{init,portrait,LI,LW,LH,HA,F}})();","P5.hp=()=>[43,50,.13];P6.hp=()=>[30,60,0];P5.arme=(c,t,e)=>{const [X,Y,a]=P5.hp();c.save();c.translate(X,Y);c.rotate(a);"+barre+"c.restore()};P6.arme=(c,t,e)=>{const [X,Y,a]=P6.hp();c.save();c.translate(X,Y);c.rotate(a);c.translate(0,14);"+epee+"c.restore()};const livre=(c,ly,t)=>{"+livre+"};\nreturn{init,portrait,LI,LW,LH,HA,F,VC,bras,manche,avbras,avant,pat,met,tete_,oeil,plume,livre}})();")
+    return un(s,"return{init,portrait,LI,LW,LH,HA,F}})();","P5.hp=()=>[43,50,.13];P6.hp=()=>[30,60,0];P5.arme=(c,t,e)=>{const [X,Y,a]=P5.hp();c.save();c.translate(X,Y);c.rotate(a);"+barre+"c.restore()};P6.arme=(c,t,e)=>{const [X,Y,a]=P6.hp();c.save();c.translate(X,Y);c.rotate(a);c.translate(0,14);"+epee+"c.restore()};const livre=(c,ly,t)=>{"+livre+"};\nreturn{init,portrait,LI,LW,LH,HA,F,VC,bras,manche,avbras,avant,pat,met,tete_,oeil,plume,livre,baton5}})();")
 C6=['src-c4-refonte/kit4.js','src-c6-persos/kit6.js','src-c6-persos/blessures.js','src-c6-sorts/fente6.js','src-c6-sorts/memoire6.js','src-c6-persos/etoffes.js','src-c6-persos/vharos.js','src-c6-scenes/bati6.js','src-c6-scenes/decors6.js']
 def umb():  # le sommet validé a besoin de l'Umbryn et de son puits (même montage que src-c7-premier/build.py)
     u=rd(Q+'src-umbryn/umbryn.js')

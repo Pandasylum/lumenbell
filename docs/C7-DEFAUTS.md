@@ -28,3 +28,6 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Un fil tranché perd les tours restés sur la hampe en une seule image.
 - Entrée : le titre « The Oath » tombe sur le Premier et sur l'œil de l'Umbryn (10,2 s). Il est à la place commune (`LB.NOM_T`, même hauteur dans tous les chapitres). Règle de Kevin : dans les scènes de phase, le nom est centré en haut. À trancher au grand contrôle, pour tout le jeu.
 - Combat essayé par robots et en images seulement, jamais sur le Redmi ni à vitesse réelle avec le son.
+
+## Phase I, salle 1 (à trancher par Kevin au grand contrôle)
+- Emblèmes jugés « collés » par une relecture à l'œil neuf (27 déc. 2026) : le médaillon du fond, les sept niches de l'autel, le fronton du portrait. Ils sont posés à plat sur la pierre au lieu d'y être creusés. La salle est validée et l'entrée animée la reprend telle quelle : rien n'a été changé.

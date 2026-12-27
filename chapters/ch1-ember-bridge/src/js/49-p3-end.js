@@ -12,10 +12,8 @@ const path=(c,d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))};
 
 /* la statue : la dernière image de la mort, telle quelle (FINV.reste, 49-p3-fin.js) ; renvoie la main (monde) */
 function dessineCol(c){c.save();c.translate(BX3,DECK3);c.scale(CS,CS);const o=FINV.reste.corps(c);c.restore();return{loin:[BX3+o.loin[0]*CS,DECK3+o.loin[1]*CS]}}
-/* l'anneau du Veilleur à la main de pierre : le nom effacé n'est plus que quelques entailles */
-function anneau(c,p){c.save();c.translate(p[0]-4,p[1]+4);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
- c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}
- glow(c,0,0,46,'255,226,150',.45);c.restore()}
+/* l'anneau au nom effacé, dans la main de pierre : la pièce commune (LB.anneauNom, shared/js/33-anneau.js) */
+const anneau=(c,p)=>LB.anneauNom(c,p[0],p[1]);
 /* fenêtres des tours du décor (DK.T.p3.tours) ; x, y du milieu de la baie, échelle. La lueur s'y pose, jamais à la pointe */
 const FENETRES=DK.T.p3.tours.map(([x,k])=>({x,k,y:DK.T.p3.toursY+6-110.2*k})),BAIE=new Path2D('M-8.5 12.8V-3.3Q-8.5 -12.8 0 -12.8Q8.5 -12.8 8.5 -3.3V12.8Z');
 function phareNoye(c){path(c,'M716 452L727 316H749L760 452Z','#141026');path(c,'M723 316h30v-7h-30Z','#141026');path(c,'M728 309v-20h20v20Z','#141026');path(c,'M724 289L738 270L752 289Z','#141026');rect(c,733,294,10,11,'#5c6074');rect(c,746,318,2,130,'rgba(200,190,240,.35)')}
@@ -58,7 +56,7 @@ function tableau(c,t){bake();const u=t-FIN_T,v=ez((u-.7)/4.8),z=lerp(3.6,1,v),tm
  /* la statue (un seul calque, calculé une fois), les dalles dressées, l'anneau, le Veilleur */
  c.drawImage(BK.cv,BK.x,BK.y,BK.w,BK.h);SOMMET.devant(c,NUIT1);
  c.save();c.translate(...MAIN);c.scale(SS/CS,SS/CS);anneau(c,[0,0]);c.restore();
- etoile(c,BK.main[0]+8,BK.main[1]-8,11*choc(t,FIN_T+1.2,.9,.4)+7*Math.max(0,Math.sin(u*1.4-5))**12,4,.2,'#fffbea',.18);
+ etoile(c,BK.main[0]-8,BK.main[1]-13,11*choc(t,FIN_T+1.2,.9,.4)+7*Math.max(0,Math.sin(u*1.4-5))**12,4,.2,'#fffbea',.18);
  c.save();c.translate(262,SOLF);c.scale(1.12,1.12);c.translate(-262,-SOLF);ombre_(c,262,SOLF);
  LB.drawWatcher(c,262,SOLF,'idle',t,{hand:[28,-94],sa:-1.5,sy:1,rot:0,glow:.55,L:76,anim:false,id:1,lit:true,breath:true});c.restore();
  /* braises */

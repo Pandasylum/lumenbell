@@ -21,7 +21,7 @@ LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playi
   LB.mem.enter('p'+S.ph);
   if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);S.m?avanceM(dt):avanceP(dt)}
   if(!LB.still.skip(S.paused&&S.mode==='play',now))(S.m?peintM:peintP)(cx,gt)});
-if(window.__lbTest)window.__lbTest.chap={S:()=>S,PARTIES,gt:()=>gt,appuie,relache,entre,commence,combat,reessaie,menu,salle,suivant7,suivantP,enchaine,peintP,sceneP,C7P,C7U,SOMMET,SOMMET3,tirage:v=>{tirage=v},peintM,C7M,IMAGES,FILM,LB};   /* crochet des tests, posé par la page de test */
+if(window.__lbTest)window.__lbTest.chap={S:()=>S,PARTIES,P3C,P3V,TOILES_F,SOMMETF,passe3,get C7F(){return C7F},gt:()=>gt,appuie,relache,entre,commence,combat,reessaie,menu,salle,suivant7,suivantP,enchaine,peintP,sceneP,C7P,C7U,SOMMET,SOMMET3,tirage:v=>{tirage=v},peintM,C7M,IMAGES,FILM,LB};   /* crochet des tests, posé par la page de test */
 LB.menu.show(false);applyLang();
 
 })();
