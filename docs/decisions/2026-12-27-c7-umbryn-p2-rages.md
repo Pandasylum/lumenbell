@@ -13,6 +13,7 @@ Suite de `2026-12-27-c7-umbryn-p2-code.md`, d'après la planche validée `docs/p
 ## Écarts avec la planche, relus par la Direction
 - Deuxième rage : notre esprit tire avec le Premier, une corde de lumière nouée au même bras (demande de Kevin, 27 décembre : « de beau contre animé avec l'esprit, c'est le pivot de la puissance »). La planche est refaite avec lui.
 - La plume : le museau reste noir et plein, la glace le couvre de bas en haut.
+- Pas de rayons en éventail (règle de Kevin dans la montée) : à la première rage, la lune se rallume et sa clarté gagne les pierres derrière l'Umbryn ; à l'ultime, la lumière du puits fait de même, avec l'onde du choc.
 - Les trois contres ont leurs bruits, pris dans les sons du sommet.
 
 ## Contrôles
