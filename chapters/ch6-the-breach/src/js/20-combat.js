@@ -8,7 +8,7 @@
 const TF=LB.fx.temps([[128,78],[180,140],255]);
 /* la matière qui vole au contre simple : la bure et la pierre du Doyen, le fer du roi, l'obsidienne */
 const MAT6=[null,['#7d6f8e','#2e2440','#ffc98a'],['#7a7590','#262038','#ffc98a'],['#6a5c94','#1d1636','#e8c8ff']];LB.impact.T.mat=()=>MAT6[S.ph]||MAT6[1];
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
+LB.parfait.init({son:(k,v,r)=>son(k==='cloche'?'claire':k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const partieT=(T,i)=>T.parties?Object.assign({},T,T.parties[i]):T,bdDe=(dk,ph,i)=>{const P=TABLES[ph]&&TABLES[ph].parties;return LB.bossDiff(dk,'ch6',P?P[i].id:undefined)};

@@ -77,7 +77,7 @@ function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF();/* on recommence plus tôt : ce
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);if(x.choix)return avanceC(dt);
   pasF(dt);sonneP(x.u);if(x.blesse&&gt>=x.blesse.t)blesseF(x.blesse.g);if(S.mode!=='play')return;
   if(!x.rate){jugeF();if(S.mode!=='play')return;if(!x.rend&&!x.rate&&!suivantP()&&x.u>=x.h)contreF()}
-  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2');MUSIQUE.creux(...P3F.voix.creux)}
+  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2')}
   if(x.u>=(x.fin!=null?x.fin:x.sc.len-P3F.fini)-1e-6)x.rate?attaqueF(x.k):x.k<7?attaqueF(x.k+1):S.d.trial?bilan():ouvreC()}
 /* ---------- le choix ---------- la lumière passe d'une chose à l'autre ; la souris et le doigt l'appellent ; garder confirme. Rien ne répond avant que le bouton soit relâché depuis le dernier coup */
 let visee=null;

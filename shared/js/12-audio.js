@@ -61,7 +61,7 @@ LB.audio=(()=>{
   const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
-    const m=A.music?lv.mus*A.musV/100:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
+    const m=A.music?lv.mus*A.musV/100:0;mus.gain.cancelScheduledValues(0);if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
       if(bg&&!document.hidden&&document.hasFocus())bg=false; /* garde-fou : l'arrière-plan ne peut pas durer quand la page est visible et active (un événement de retour perdu bloquerait le son) */
@@ -109,6 +109,9 @@ LB.audio=(()=>{
     for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
     decodeAll();
   }
+  /* une voix de récit parle (voix-c<n>-*, pas les cris des boss) : la musique baisse le temps de la phrase, dans tous les chapitres. k : niveau pendant la voix ; in, out : constantes de temps de la baisse et de la remontée (s) */
+  const VOIX={nom:/^voix-c\d/,k:.5,in:.12,out:.25};
+  function sourdine(t,d){const g=mus.gain,v=A.music?lv.mus*A.musV/100:0;g.cancelScheduledValues(t);g.setTargetAtTime(v*VOIX.k,t,VOIX.in);g.setTargetAtTime(v,t+d,VOIX.out)}
   /* joue le fichier n ; o={vol (1), bus ('sfx' par défaut, 'mus', ou un nœud audio), when (instant du contexte), rate (vitesse : 2 = une octave plus haut), loop,
      loopStart, loopEnd (bornes de la boucle, s ; loopEnd négatif = compté depuis la fin du fichier ; absentes : le fichier entier)}
      renvoie {stop(when, fondu)} (fondu : constante de temps de l'extinction, s ; 0,015 par défaut) ou null (fichier absent, pas encore décodé ou illisible, réglage coupé, arrière-plan) */
@@ -124,6 +127,7 @@ LB.audio=(()=>{
       s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t,Math.max(0,o.from||0));A.stat.file++;
+      if(VOIX.nom.test(n))try{sourdine(t,b.duration/(o.rate||1))}catch(e){}
       let end=false;s.onended=()=>{end=true};
       return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
