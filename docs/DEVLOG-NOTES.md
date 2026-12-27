@@ -664,3 +664,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · Chapitre I : dans la main du Colosse pétrifié, l'anneau est maintenant un vrai anneau de fer, épais et rouillé. On y devine un nom gravé, puis limé.
 - 27 déc. 2026 · C6 (pas encore ouvert) : l'écusson de la porte de la tour est forgé, riveté et ciselé, au lieu d'être posé à plat sur le bois.
 - 27 déc. 2026 · C7 (pas encore ouvert) : la page du chapitre pèse un cinquième de moins, elle se charge plus vite ; rien ne change à l'écran.
+
+- Tests plus rapides (CI) : rien ne change pour le joueur.

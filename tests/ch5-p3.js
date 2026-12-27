@@ -19,6 +19,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(3),J={contres:0,vus
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message))errs.push(d+' : '+e.message)});await pg.goto('file://'+path.resolve(__dirname,'../site/ch5/index.html'));await pg.evaluate(()=>window.__avance(500));
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
+    await leger.rare(pg);
     const H=require('./succes')(pg,d,errs);
     const robot=o=>pg.evaluate(async([o,src])=>(0,eval)('('+src+')')(o),[o,ROBOT.toString()]),
       part=(n,o)=>pg.evaluate(n=>{const Z=window.__lbTest.chap;Z.entre(3,null,n);Z.reessaie()},n).then(()=>robot(o)),
