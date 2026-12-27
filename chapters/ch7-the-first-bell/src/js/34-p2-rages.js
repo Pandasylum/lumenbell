@@ -32,7 +32,7 @@ function casseR(g){const O=g.O,v=S.p.R.v;O.nu=false;O.brise=O.uB=heureR();O.mal=
 function rateR(g){const v=S.p.R.v,u=heureR(),O=g.O;v.mals.push(g.k==='tap'?g.q:u);if(O&&g.pris==null){O.nu=true;if(O.brise==null)O.brise=u}v.nc=true;refaitR()}
 /* la feinte : une garde levée quand l'image nous atteint, et elle la traverse */
 function feinteR(g){if(gt<g.t)return;if(g.tombe==null){const pl=S.pl;if(S.dome.t0!=null||LB.hero.stops(pl)&&pl.g!=='dodge')g.tombe=gt+P2R.leurre;else if(gt>=g.t+P2R.passe){g.res='ok';LB.feats.gesture('still')}}
-  else if(gt>=g.tombe)rateP(g)}
+  else if(gt>=g.tombe){LB.feats.spoil('feinte');rateP(g)}}
 /* tous ses gestes sont joués : le point faible s'ouvre, ou la rage repart */
 function conclutR(){const p=S.p,R=p.R,o=p.o+R.t0;
   if(p.rate){p.G.forEach(g=>{g.vu=1});p.suite=Math.max(o+R.r.bout+P2R.garde,gt+LB.recup('rate'));return}

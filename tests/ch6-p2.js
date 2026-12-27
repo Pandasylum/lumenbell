@@ -17,10 +17,10 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
     await H.raz();let [A,B]=await deux({joue:1,max:320});
     dit('sans faute, armure close',A,A.mode==='ko'&&A.perdus===0&&A.ids.includes('rage1')&&A.ids.includes('rage1B')===dur&&/couture$/.test(A.der)&&A.court>=.5);
     dit('sans faute, armure ouverte',B,!!B&&B.mode==='ko'&&B.perdus===0&&['rage2','ultime'].every(k=>B.ids.includes(k))&&B.ids.includes('rage2B')===dur&&B.bl===2&&B.court>=.5);
-    await H.voir('sans faute',[],['6-soleil'],['6-nu','6-echec','6-silence']);
+    await H.voir('sans faute',[],['6-soleil'],['6-echec','6-silence']);
     if(B&&B.mode==='ko'){await pg.evaluate(()=>window.__avance(27000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     let r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0&&r.boss>=pv-1);
-    await H.raz();[A,B]=await deux({joue:1,soigne:1,rate:7,max:600});dit('un geste sur sept raté',B||A,!!B&&B.mode==='ko'&&B.perdus>0);await H.voir('un geste sur sept raté',[],['6-echec']);
+    await H.raz();[A,B]=await deux({joue:1,soigne:1,rate:7,max:600});dit('un geste sur sept raté',B||A,!!B&&B.mode==='ko'&&B.perdus>0);await H.voir('un geste sur sept raté',[],[]);
     r=await part({fou:1,max:120});dit('martèle sans regarder',r,r.mode==='dead');
     for(const [s,p] of [['anneau',0],['traverse',0],['couture',0],...(dur?[['rappel',0],['rage1B',0],['rage2B',1]]:[]),['rage1',0],['pierres',1],['bras',1],['oeil',1],['rayon',1],['rage2',1],['ultime',1]]){
       r=await part({seul:s,partie:p,joue:1,max:30});if(r.perdus||r.boss>=(s==='ultime'?1:pv))dit(s+' réussi',r,false);

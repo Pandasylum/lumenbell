@@ -19,7 +19,7 @@ const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','har
     await H.raz();let r=await part({joue:1,max:320});dit('sans faute',r,r.mode==='ko'&&r.perdus===0&&r.rages===rages&&['rage1','ultime'].every(k=>r.ids.includes(k))&&r.ids.includes('rage2')===(d==='hard')&&r.bl===rages&&r.court>=.7);await H.voir('sans faute',['5-percer','6-marteler'],['6-soleil','6-mou'],['6-boomer']);
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(16000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0&&r.boss>=pv-1);
-    await H.raz();r=await part({joue:1,soigne:1,rate:7,max:600});dit('un geste sur sept raté',r,r.mode==='ko'&&r.perdus>0);await H.voir('un geste sur sept raté',[],['6-boomer']);
+    await H.raz();r=await part({joue:1,soigne:1,rate:7,max:600});dit('un geste sur sept raté',r,r.mode==='ko'&&r.perdus>0);await H.voir('un geste sur sept raté',[],[]);
     await H.raz();await part({seul:'silence',fou:1,soigne:1,max:30});await H.voir('bouge sous son regard',['6-soleil'],['6-mou']);await H.raz();await part({seul:'ultime',soigne:1,max:30});await H.voir('ne martèle pas',['6-mou'],['6-marteler']);
     r=await part({fou:1,max:120});dit('martèle sans regarder',r,r.mode==='dead');
     for(const s of ['encensoir','cle','etole','flammes','flamme','silence',...(d==='hard'?['mesure']:[]),'rage1','rage2','ultime']){

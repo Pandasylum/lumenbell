@@ -65,7 +65,7 @@ const TXT=()=>{const out=[],seen=new Set();
    const d=await pg.evaluate(()=>{const d=window.__drawn;window.__drawn={};return d});
    for(const k in d)seen[k]=(seen[k]||0)+d[k]}
   for(const k in seen){const b2=banned(k);if(b2)errs.push('ch2 affiche : '+JSON.stringify(k)+' ('+seen[k]+' images) : '+b2)}
-  {const sp=specTexts(),ok=[...sp.pairs,...sp.titles,...sp.bosses,sp.engraving].flat().concat('LumenBell','Lumen','Bell','LUMENBELL · CHAPITRE III','LUMENBELL · CHAPTER III','BELL · CHAPITRE III','BELL · CHAPTER III','HOLLOW ROOTS').map(x=>x.toUpperCase());
+  {const sp=specTexts(),grave=[sp.engraving].flat(),/* le mot de la cloche est gravé lettre à lettre sur la courbe */ok=[...sp.pairs,...sp.titles,...sp.bosses,...grave,...grave.flatMap(w=>[...w])].flat().concat('LumenBell','Lumen','Bell','LUMENBELL · CHAPITRE III','LUMENBELL · CHAPTER III','BELL · CHAPITRE III','BELL · CHAPTER III','HOLLOW ROOTS').map(x=>x.toUpperCase());
    for(const k in seen){const t=k.replace(/\u200a/g,'').toUpperCase().trim();if(!t)continue;
     if(!ok.some(x=>x===t||(t.length>12&&(x.startsWith(t+' ')||x.endsWith(' '+t)))))errs.push('ch2 texte hors cahier des charges : '+JSON.stringify(k))}}
   console.log('ch2 textes dessines :',Object.keys(seen).sort().map(k=>JSON.stringify(k.replace(/ /g,''))).join(', '));
