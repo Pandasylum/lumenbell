@@ -54,12 +54,8 @@ const vpos=()=>({x:VPOS[0].x,y:VPOS[0].y});
 function face(t){const P=pose(t),A=VOICE_ART.s,vp=vpos(),a=P.buste,y0=-92,x0=-3,ca=Math.cos(P.tete),sa=Math.sin(P.tete),hx=x0*ca-(y0+52)*sa,hy=-52+x0*sa+(y0+52)*ca,X=hx*Math.cos(a)-(hy-40)*Math.sin(a),Y=40+hx*Math.sin(a)+(hy-40)*Math.cos(a);return{x:vp.x+P.x+X*A,y:vp.y+P.y-6+Y*A,r:P.buste+P.tete}}
 /* ---- ride et goutte dans l'eau ---- */
 function ride(x,u,r,a,y=GY+5){if(u<=0||u>=1)return;const e=1-(1-u)**2;ctx.save();for(let i=0;i<2;i++){const R=r*(e-i*.28);if(R<2)continue;ctx.globalAlpha=a*(1-u)*(i?.55:1);ctx.strokeStyle=i?'#8fd8d0':'#dffcf4';ctx.lineWidth=1.8*(1-u*.6);ctx.beginPath();ctx.ellipse(x,y,R,R*.15,0,0,TAU);ctx.stroke()}ctx.restore()}
-/* gerbe d'eau : une lèvre ronde et basse qui s'ouvre, des doigts d'eau arrondis de hauteurs inégales, des gouttes en cloche */
-function gerbe(x,y,u,w,h,sd,petit){if(u<=0||u>=1)return;const m=Math.sin(Math.PI*Math.pow(u,.62)),o=w*(.4+.75*u);ctx.save();ctx.lineCap='round';
-  if(!petit){for(let j=0;j<2;j++){ctx.globalAlpha=(1-u)*(j?.95:.8);ctx.strokeStyle=j?'#dcfdf4':'#58bdb2';
-      for(let i=0;i<8;i++){const v=(i+.5)/4-1+.12*(hz(i,sd+9)-.5),hh=h*m*(.35+.75*hz(i,sd))*(1-.3*v*v),bx=x+v*o*.86;ctx.lineWidth=(j?1.5:4.6)*(1-.55*u);ctx.beginPath();ctx.moveTo(bx,y);ctx.quadraticCurveTo(bx+v*w*.10,y-hh*.7,bx+v*w*(.22+.5*u),y-hh);ctx.stroke()}}
-    ctx.globalAlpha=.7*(1-u);ctx.strokeStyle='#bdf3e8';ctx.lineWidth=3*(1-u)+.5;ctx.beginPath();ctx.ellipse(x,y,o,o*.15,0,0,TAU);ctx.stroke()}
-  ctx.fillStyle='#dffcf4';const N=petit?4:9;for(let i=0;i<N;i++){const v=(i+.5)/N*2-1+.3*(hz(i,sd+3)-.5),q=u*(1.05+.3*hz(i,sd+6));if(q>=1)continue;const py=y-h*(.8+1.1*hz(i,sd+5))*3.4*q*(1-q);ctx.globalAlpha=.85*(1-u*.5);ctx.beginPath();ctx.ellipse(x+v*w*(.3+1.2*q),py,.7+.9*hz(i,sd),1+1.1*hz(i,sd),0,0,TAU);ctx.fill()}ctx.restore()}
+/* gerbe d'eau : celle du jeu entier ; une larme ne lance que des gouttes */
+function gerbe(x,y,u,w,h,sd,petit){LB.matiere.jaillit(ctx,'mer',x,y,u,w,h*(petit?2.2:1.5),sd,1,petit)}
 const LARM=[];{let t=VZ.larmes[0],i=0;while(t<VZ.larmes[1]){LARM.push([t,i]);t+=.17+.2*hz(i,31);i++}}
 /* larmes : la lumière de la lanterne qui passe par les fêlures ; elles perlent, s'étirent, tombent, et l'eau les compte */
 function larmes(t){for(const[t0,i]of LARM){const u=t-t0;if(u<0||u>2)continue;const f=face(t0+.18),s=i%2?1:-1,x=f.x+s*(5+7*hz(i,2)),y0=f.y+20+8*hz(i,5),g=760,yf=GY+4+10*hz(i,7),T=.18+Math.sqrt(2*(yf-y0)/g);

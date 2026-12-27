@@ -111,4 +111,4 @@ const chips=(c,x,y,u,o)=>{o=o||{};const n=o.n||14,life=o.life||.8;if(u<0||u>life
 let RATE=false;   /* coup manqué : pas de choc sur la garde */
 const clash=(c,d,p)=>{if(RATE||d<0||d>.3)return;const v=d/.3;LB.matiere.rais(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),['#3f96bf',GF,'#fbfff6']);FX2.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)};
 /* le Veilleur est touché : éclats de givre, comme aux autres phases du chapitre */
-const blesse=(c,d)=>{G4.bris(c,VX+22,HY-70,d,16,150,410,.7);if(d<.25)LB.matiere.rais(c,VX+22,HY-70,4,16+44*ez(d/.1),10,.5,7*(1-d/.25),['#3f96bf','#c9f0f2','#fbfff6'])};
+const blesse=(c,d,dos)=>{if(dos)G4.bris(c,VX+22,HY-70,d,16,150,410,.7);else if(d<.25)LB.matiere.rais(c,VX+22,HY-70,4,16+44*ez(d/.1),10,.5,7*(1-d/.25),['#3f96bf','#c9f0f2','#fbfff6'])};
