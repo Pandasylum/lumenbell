@@ -10,3 +10,5 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Battu au milieu d'un sort : le sort s'efface en 0,5 s au lieu de finir.
 - Trône derrière la carte de défaite : le décor est une seule image, les poteaux ne glissent plus les uns devant les autres quand la caméra se déplace (planche : léger décalage).
 - `docs/planches/c7-p2-premier.html` n'a pas été reconstruite après la correction de `src-c7-p2/build.py` (une fonction déplacée par les effets communs l'empêchait de se construire).
+- La première feinte devait aller plus lentement que les suivantes (planche, « la feinte, la première fois ») : non repris.
+- Poids pendant une rage : à l'ultime, environ 4 Mpx et 15 Mo de plus que pendant un sort, l'esprit blanc surtout.

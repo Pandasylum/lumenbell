@@ -95,3 +95,5 @@ Référence : `docs/GRAMMAIRE-SORTS.md`. Les boutons montrent chaque cas ; `m.ra
 - `src-c7-communs/geants.py` : liste commune complétée comme dans la PR 679, même ligne.
 - L'ombre qui déferle (`nappeM`) : une coulée d'encre en voiles, une moitié devant le dôme, l'autre derrière, son ombre au sol ; jamais dans le dôme.
 - La cloche de lumière (`lumiereCloche`) : un corps moulé sur le galbe (`S(z, a)`), l'intérieur dans l'ombre, des voiles qui coulent dedans, l'épaule et la lèvre pleines. Aucun cercle tracé.
+
+27 déc. 2026, codage : `rages.js` se joue aussi en direct. `rage(k,{d,v})` lit dans `v` ce que fait le joueur (voir l'en-tête de `rage`) ; sans `v`, la page est inchangée. `lambeaux` est refait en étoffe (`K6.etoffe`, `K6.galon`) et ne passe jamais devant son visage. La page n'a pas été reconstruite. Le jeu prend ces fichiers par `tools/c7_premier.py`.
