@@ -6,7 +6,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 ## État
 - [x] Base, phase I (la montée, six salles), musiques du menu et de la phase I
 - [x] Passage animé d'une salle à l'autre, puis au sommet (noir gardé en mouvement réduit)
-- [x] Phase II (le Premier), lots 1 à 3 : ses quatre sorts, rage, ultime, percer, défaite, reprise ; lot 3 : Facile sans feinte, Difficile (parade, trois sorts, marteler), entrée et sortie
+- [x] Phase II (le Premier), lots 1 à 3 : ses quatre sorts, rage, ultime, percer, défaite, reprise ; lot 3 : Facile sans feinte, Difficile (parade, trois sorts, marteler), entrée et sortie; un contre de l’esprit par sort
 - [ ] Phase III : bloc gris du modèle (`30-chantier`, `32-chantier-rendu`, `44-p3-boss`), à remplacer
 - [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
 
