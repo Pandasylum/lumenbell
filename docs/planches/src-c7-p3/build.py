@@ -144,7 +144,7 @@ def script(p):
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n'+own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n' if p==3 else '')+(own('main7.js')+'\n'+own('gestes7.js')+'\n' if p>1 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
     if p<3:js=un(js,'\nconst US={};const C7=',cloche()+'\nconst US={};const C7=')  # parties 1 et 2 : la même, pendue sous le dôme, à sa place
     if p==3:  # la grande cloche suit l'œil et sent les chocs de l'attaque
         js=un(js,'blanc:0,gx:5*Sn(a*.5)','blanc:0,sec:F.sec,gx:5*Sn(a*.5)');js=un(js,'\nconst AIDE=','\nFIN.CL7.oeil=()=>[...P3.oeilA(),(P3.etat().face||[1])[0]];\nconst AIDE=')

@@ -41,7 +41,7 @@ const BA=[[140,-50,-2,.8,.84],[162,-19,5,.95,.95],[173,14,8,1.04,1],[165,47,4,.9
 const CR=[[-6,-24,0,37],[-6,24,0,37],[78,-50,-6,36],[143,-50,-2,28],[164,-19,4,31],[174,14,7,32],[166,47,3,31],[48,40,-16,42],[104,48,-8,33]];
 /* le squelette mis en place : tout ce que le dessin demande */
 const os3=o=>{const z=o.z||1,X=repere(o.a,o.de||0,o.ro||0),{F,D,R}=o.autre?Object.assign(X,{R:X.R.map(v=>-v)}):X,pt=(x,r,d)=>add(o.W,F,x*z,R,r*z,D,d*z),K={X,pt,z,dg:[]};
- for(let i=0;i<4;i++){const [x,r,d,l,w]=BA[i],q=o.B[i],e=q[0],Fi=add([0,0,0],F,Cs(e),R,Sn(e)),P=[pt(x,r,d)],DD=[];let k=0;for(let j=0;j<3;j++){k+=q[j+1];const u=add([0,0,0],Fi,Cs(k),D,-Sn(k));DD.push(add([0,0,0],D,Cs(k),Fi,Sn(k)));P.push(add(P[j],u,LO[j]*l*z));if(j===2)P.u=u}K.dg.push({P,DD,w,l,g:62*l,i,coupe:o.coupe&&o.coupe[i]||0})}
+ for(let i=0;i<4;i++){const [x,r,d,l,w]=BA[i],q=o.B[i],e=q[0],Fi=add([0,0,0],F,Cs(e),R,Sn(e)),P=[pt(x,r,d)],DD=[];let k=0;for(let j=0;j<3;j++){k+=q[j+1];const u=add([0,0,0],Fi,Cs(k),D,-Sn(k));DD.push(add([0,0,0],D,Cs(k),Fi,Sn(k)));P.push(add(P[j],u,LO[j]*l*z));if(j===2)P.u=u}K.dg.push({P,DD,w,l,g:62*l*(o.gr?o.gr[i]:1),i,coupe:o.coupe&&o.coupe[i]||0})}
  {const [ab,op,c1,c2]=o.B[4],u0=add([0,0,0],F,Cs(ab),add([0,0,0],R,Cs(op),D,-Sn(op)),Sn(ab)),cible=add([0,0,0],F,.8,R,-.5,D,-.25),Nt=nor(add(cible,u0,-dot(cible,u0))),P=[pt(34,34,-14)],DD=[];let k=0;const l=[74,72,56];for(let j=0;j<3;j++){if(j)k+=j===1?c1:c2;const u=add([0,0,0],u0,Cs(k),Nt,Sn(k));DD.push(add([0,0,0],Nt,-Cs(k),u0,Sn(k)));P.push(add(P[j],u,l[j]*z));if(j===2)P.u=u}K.dg.push({P,DD,w:1.06,l:1,g:56,i:4,pouce:1})}
  return K};
 /* arraché : chair déchirée, os brisé qui dépasse, et la braise qui couve ; k : 1 au coup, puis elle s'éteint sans disparaître */
@@ -113,4 +113,4 @@ const dessin=(c0,o,quoi)=>US_.umb(()=>{const K=o.K||(o.K=os3(o)),v=o.v||.25,L=o.
  const loin=o.derriere||[];if(quoi!=='pres'){for(const i of ordre)if(av[i]&&(!quoi||loin.includes(i)))un(i)}
  if(quoi!=='loin'){if(quoi)for(const i of ordre)if(av[i]&&!loin.includes(i))un(i);const br=()=>bras(c,o,K,v,null,op(1,0));br();paume(c,o,K,v,L,op(1));/* la racine des doigts du fond passe dans la paume : une seule peau */for(const i of ordre)if(av[i]&&i!==4)un(i,1);for(const i of ordre)if(!av[i])un(i)}
  rend(c0,c)});
-return{dessin,tige,chair,os3,pr,bout,lambeaux}})();
+return{dessin,tige,chair,griffe,os3,pr,bout,lambeaux}})();
