@@ -939,14 +939,7 @@
    "arc": 3,
    "escalier": 1
   },
-  "chapters/ch7-the-first-bell/src/js/11-premier.js": {
-   "tour": 3,
-   "fers": 3,
-   "givre": 2,
-   "mains": 2,
-   "porte": 5
-  },
-  "chapters/ch7-the-first-bell/src/js/13-umbryn.js": {
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js": {
    "tour": 3,
    "porte": 6,
    "fers": 3,
@@ -954,23 +947,18 @@
    "mains": 4
   },
   "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": {
-   "givre": 2,
-   "tour": 4,
-   "fers": 5,
-   "mains": 6,
-   "porte": 6,
+   "tour": 1,
+   "fers": 2,
+   "mains": 3,
+   "porte": 1,
    "pilier": 3,
    "feu": 2,
    "plaie": 5
   },
   "chapters/ch7-the-first-bell/src/js/14-umbryn2.js": {
-   "arc": 1,
-   "tour": 3,
-   "porte": 6,
-   "fers": 4,
-   "givre": 4,
-   "plaie": 1,
-   "mains": 4
+   "fers": 1,
+   "givre": 2,
+   "plaie": 1
   }
  },
  "feu": {
@@ -1077,9 +1065,8 @@
   "docs/planches/src-contres-rages": 6,
   "docs/planches/src-umbryn": 7,
   "chapters/ch7-the-first-bell/src/js/10-montee.js": 38,
-  "chapters/ch7-the-first-bell/src/js/11-premier.js": 8,
-  "chapters/ch7-the-first-bell/src/js/13-umbryn.js": 9,
-  "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": 21,
-  "chapters/ch7-the-first-bell/src/js/14-umbryn2.js": 9
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js": 9,
+  "chapters/ch7-the-first-bell/src/js/11-premier.js": 2,
+  "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": 13
  }
 }
