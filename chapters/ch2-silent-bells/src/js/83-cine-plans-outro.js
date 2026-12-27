@@ -44,7 +44,7 @@
     const F=P(HC);c.save();c.clip(F);
     /* le bronze : le galbe en pans fins, sa lueur rasante à gauche, un reflet froid à droite */
     const n=54;for(let i=0;i<n;i++){const a=-1.6+3.2*i/n,b=-1.6+3.2*(i+1.25)/n,p=[];for(let y=-88;y<=28;y+=5)p.push(A(a,y,1));for(let y=28;y>=-88;y-=5)p.push(A(b,y,1));poly(c,p,ton(R,jour((a+b)/2)))}
-    for(let y=-84;y<26;y+=2){const k=y>-16?.2*cl((y+16)/26):y<-66?-.2*cl((-66-y)/14):0;if(k)line(c,Array.from({length:13},(_,i)=>A(-1.5+i*.25,y)),k>0?nu(k):lit(-k),2.3)}
+    rect(c,-64,-90,128,120,lg(c,0,-86,0,26,[[0,lit(.2)],[.16,lit(0)],[.62,nu(0)],[1,nu(.24)]]));
     /* martelé, piqué, poli par le vent */
     for(let i=0;i<420;i++){const a=-1.45+2.9*r(),y=-80+98*r(),p=A(a,y),k=jour(a),q=.7+1.9*r();c.save();c.translate(...p);c.scale(Math.max(.25,Math.cos(a)),1);c.fillStyle=r()<.5?ton(R,cl(k+.1+.08*r())):ton(R,cl(k-.13));c.globalAlpha=.42;c.beginPath();c.ellipse(0,0,q*1.3,q,r()*3,0,TAU);c.fill();c.restore()}
     for(let i=0;i<260;i++){const p=A(-1.5+3*r(),-80+100*r());c.fillStyle=nu(.2+.4*r());c.fillRect(p[0],p[1],.4+.5*r(),.35+.4*r())}
@@ -52,7 +52,7 @@
     const cou=(a,y,l,col,m)=>{for(let i=0;i<m;i++){const b=a+(r()-.5)*.34,L=l*(.3+.8*r()),w=.5+1.5*r(),g=[],d=[];for(let j=0;j<=6;j++){const u=j/6,p=A(b+.02*Math.sin(u*5+i),y+L*u),z=w*(1-u*.8)*(1+.3*Math.sin(j*2+i))*Math.max(.3,Math.cos(b));g.push([p[0]-z,p[1]]);d.push([p[0]+z,p[1]])}poly(c,[...g,...d.reverse()],'rgba('+col+','+(.1+.18*r())+')')}};
     for(const [a,y,l,m] of[[-.72,-50,26,8],[.05,-50,34,10],[.7,-50,24,7],[-.9,-12,16,8],[-.2,-12,14,6],[.4,-12,18,9],[-.4,-76,20,5]])cou(a,y,l,'106,190,166',m);for(const [a,y,l,m] of[[-.35,-50,30,8],[.42,-50,28,8],[-.6,-12,18,8],[.85,-12,16,6]])cou(a,y,l,'150,58,34',m);
     /* moulures : un boudin rond entre deux gorges, son ombre portée dessous */
-    for(const [y,g] of[[-51,1.5],[-47.4,.7],[-12,1.7],[-7.600,.7],[2,1.3]]){const q=(d,w,f)=>{for(let i=0;i<30;i++){const a=-1.56+3.12*i/30,b=a+.13;line(c,[A(a,y+d,.6),A(b,y+d,.6)],f((a+b)/2),w)}};q(g*1.5,g*2,a=>nu(.5));q(0,g*2.1,a=>ton(R,cl(jour(a)*.62)));q(-g*.3,g*1.3,a=>ton(R,cl(jour(a)*.95+.06)));q(-g*.62,g*.5,a=>ton(R,cl(jour(a)*1.25+.12)));q(-g*1.3,.5,a=>nu(.5))}
+    for(const [y,g] of[[-51,1.5],[-47.4,.7],[-12,1.7],[-7.6,.7],[2,1.3]]){const rg=d=>Array.from({length:33},(_,i)=>A(-1.56+3.12*i/32,y+d,.6)),q=(d,w,f)=>{const L=rg(d),g_=lg(c,-W_(y),0,W_(y),0,Array.from({length:15},(_,i)=>[i/14,f(Math.asin(Math.max(-1,Math.min(1,-1+i/7))))]));line(c,L,g_,w)};c.lineCap='butt';c.lineJoin='round';line(c,rg(g*1.5),nu(.42),g*2);q(0,g*2.1,a=>ton(R,cl(jour(a)*.62)));q(-g*.3,g*1.3,a=>ton(R,cl(jour(a)*.95+.06)));q(-g*.62,g*.5,a=>ton(R,cl(jour(a)*1.25+.12)));line(c,rg(-g*1.3),nu(.4),.5)}
     /* berniques, chacune un cône côtelé avec son ombre */
     const b=rn(23);for(let i=0;i<11;i++){const x=29+b()*20,y=-14+b()*17,q=1.3+b()*1.900;c.fillStyle=nu(.55);c.beginPath();c.ellipse(x+q*.4,y+q*.5,q*1.25,q*.95,0,0,TAU);c.fill();for(let j=0;j<8;j++){const a=j/8*TAU,z=a+TAU/8,m=(a+z)/2;poly(c,[[x+Math.cos(a)*q,y+Math.sin(a)*q*.8],[x+Math.cos(z)*q,y+Math.sin(z)*q*.8],[x+Math.cos(z)*q*.36,y-q*.4+Math.sin(z)*q*.28],[x+Math.cos(a)*q*.36,y-q*.4+Math.sin(a)*q*.28]],mix('#4c4248','#e8d8bc',cl(.42-.38*Math.cos(m)-.2*Math.sin(m)+.1*(j%2))))}c.fillStyle='#1c1016';c.beginPath();c.ellipse(x,y-q*.4,q*.3,q*.22,0,0,TAU);c.fill()}
     /* la fêlure : le métal s'est ouvert, large en bas, un cheveu en haut ; sa tranche gauche est à l'ombre, la droite prend le jour */

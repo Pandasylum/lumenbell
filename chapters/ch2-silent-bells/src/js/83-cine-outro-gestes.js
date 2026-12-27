@@ -72,10 +72,10 @@ function couronne(mot,nuit){const id=mot+nuit;let g=GRAVE.get(id);if(g)return g;
     /* le jour rasant accroche le bord que l'ombre vient de quitter */
     if(t>1.3&&t<4.4){c.save();c.rotate(-.13);c.clip(P(HC));c.rotate(.13);c.globalAlpha=.5*Math.sin(Math.PI*cl((t-1.3)/3.1));const g=c.createLinearGradient(x-84,0,x-34,0);g.addColorStop(0,'rgba(255,220,150,0)');g.addColorStop(1,'rgba(255,220,150,1)');c.fillStyle=g;c.globalCompositeOperation='soft-light';c.fillRect(x-84,-110,70,150);c.restore()}
     c.restore();
-    /* l'ombre du Veilleur : trois passes décalées, le bord reste doux */
-    if(x<165)for(let i=0;i<3;i++){c.save();c.clip(ombre(x,(i-1)*2.6));c.globalAlpha=[1/3,1/2,1][2-i];cloche2('clocheN','','rgba(255,196,140,.16)');c.restore()}c.globalAlpha=1;
+    /* l'ombre du Veilleur : sept passes, de la plus large et légère à la plus étroite : le bord se fond sur l'arrondi */
+    if(x<165)for(let i=0;i<7;i++){c.save();c.clip(ombre(x,(i-3)*3.6));c.globalAlpha=1/(7-i);cloche2('clocheN','','rgba(255,196,140,.16)');c.restore()}c.globalAlpha=1;
     pose(c,1,'butte');
-    if(x<165){c.save();const o=Q.cuit('outro',1,'butte');c.beginPath();c.rect(-200,2,500,32);c.clip();const gs=lg(c,0,2,0,33,[[0,'rgba(22,10,34,0)'],[.4,'rgba(22,10,34,.2)'],[.6,'rgba(22,10,34,.14)'],[1,'rgba(22,10,34,0)']]);for(let i=0;i<3;i++){c.fillStyle=gs;const X=x+(i-1)*5;c.beginPath();c.moveTo(X-72,2);c.lineTo(X+240,2);c.lineTo(X+220,34);c.lineTo(X-96,34);c.closePath();c.fill()}c.restore()}
+    if(x<165){c.save();const o=Q.cuit('outro',1,'butte');c.beginPath();c.rect(-200,2,500,32);c.clip();const gs=lg(c,0,2,0,33,[[0,'rgba(22,10,34,0)'],[.4,'rgba(22,10,34,.2)'],[.6,'rgba(22,10,34,.14)'],[1,'rgba(22,10,34,0)']]);c.globalAlpha=.4;for(let i=0;i<8;i++){c.fillStyle=gs;const X=x+(i-3.5)*4.4;c.beginPath();c.moveTo(X-72,2);c.lineTo(X+240,2);c.lineTo(X+220,34);c.lineTo(X-96,34);c.closePath();c.fill()}c.restore()}
     /* le sable qui bouchait les lettres coule quand le jour arrive */
     c.save();c.rotate(-.13);for(let i=0;i<54;i++){const lx=-36+72*alea(i,1),t0=1.5+((lx+74+30)/170)*2.4+.5*alea(i,2),v=t-t0;if(v<0||v>1.5)continue;const s=.5+.5*alea(i,3),y=-31+5*alea(i,4)+Math.min(36*v*v*s+3*v,44);c.globalAlpha=.9*(1-v/1.5);c.fillStyle=i%3?'#ffdba6':'#c98f6c';c.beginPath();c.ellipse(lx+2*v*(alea(i,5)-.3),y,.22+.16*s,.32+.22*s,0,0,7);c.fill()}c.restore();c.globalAlpha=1;
     c.restore()});
