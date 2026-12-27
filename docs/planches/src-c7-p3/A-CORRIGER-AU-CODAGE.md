@@ -28,4 +28,6 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 - Musique : la note tenue 2,1 s pendant que le Premier pousse (103,2 s de `musique-3.mp3`) est calée par mesure, à écouter.
 
 ## Partie 2
-- À refaire au niveau de la partie 3, dans son propre lot : ne pas coder `c7-umbryn-partie2.html` tel quel.
+- Refaite le 27 déc. 2026, à valider par Kevin avant tout code.
+- Dessin à alléger pour le téléphone (150 à 400 ms par image sur la planche).
+- Masse : quand le géant tombe, il cache la tête de l'Umbryn qui pique du front.
