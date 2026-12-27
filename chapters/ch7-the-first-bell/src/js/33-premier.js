@@ -16,11 +16,11 @@ LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */
 const POSE_=()=>[[0,{}]];
 function ouvreP(){const p=S.p,C=C7P,F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_()};
-  F.P=C.piste(F.keys,C.B0);F.grand=C.EA.combat(F);F.grand.F=F;C7M.ET.n={easy:0,normal:1,hard:2}[S.dk];p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
+  F.P=C.piste(F.keys,C.B0,C.RET);F.grand=C.EA.combat(F);F.grand.F=F;C7M.ET.n={easy:0,normal:1,hard:2}[S.dk];p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
 const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
 /* ses poses changent à l'instant T : la nouvelle suite prend le relais en P2T.lie */
 const lieP=(avant,n,T)=>t=>{const u=(t-T)/P2T.lie;if(u>=1)return n(t);const A=avant(t);if(u<=0)return A;const q=doux(u),R=Object.assign({},n(t));for(const i in R)if(typeof R[i]==='number'&&typeof A[i]==='number')R[i]=A[i]+(R[i]-A[i])*q;return R};
-function pose2(F,K,T){F.keys=K;F.P=lieP(F.P,C7P.piste(K,C7P.B0),T)}
+function pose2(F,K,T){F.keys=K;F.P=lieP(F.P,C7P.piste(K,C7P.B0,C7P.RET),T)}
 /* ---------- un enchaînement ---------- */
 function choisit(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,reste=(L,n)=>L.filter(x=>x!==n);
   if(p.force)return p.force;
@@ -64,10 +64,13 @@ function conclut(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],poids=
   p.contre={tc,CT,hit:tc+CT.h,fin:tc+CT.dur,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};p.suite=p.o+Math.max(p.contre.fin,p.contre.hit+LB.recup('ok',poids));LB.feats.unlock('k-riposte')}
 function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();if(k.R)S.p.us=k.R.r.u1;TF.coup(P[0],P[1],LB.motion.reduced());vies();
   if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p2out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,2,{hp:S.hp,final:false})}}
-/* ---------- la défaite ---------- il laisse son geste s'éteindre, revient en garde et repose sa hallebarde (planche, « La défaite ») */
-function meurtP(){const p=S.p,F=p.F,C=C7P,T=heureP(),M=P2T.mort,e=T+M.garde;meurt();p.mort=T;p.sons=p.sons.filter(s=>s[0]<T+.1);
-  const K=[[T-.01,Object.assign({},F.P(T-.01))],[T,Object.assign({},F.P(T))],[e,{...C.B0,dm:1,p2:30,tw:-6}],[e+1,{gl:10,lant:.55,ra:-.34,a:-.1,by:7}],[e+2.3,{ra:-.38}]];pose2(F,K,T);
-  const ici=(L,x0)=>{const Q=L.filter((a,i)=>!i||a[0]<T),l=Q[Q.length-1];if(Q.length>1&&l[2]!==x0){const t=Math.max(l[1]+.02,T+.1);Q.push([t,t+.3,x0,7])}return Q};F.av=ici(F.av,C.AV0);F.ar=ici(F.ar,C.AR0);F.grand.relit(T);F.sec=F.sec.filter(q=>q[0]<T)}
+/* ---------- la défaite ---------- son sort s'éteint, il abat sa hache sur nous, puis repose sa hallebarde (planche, « La défaite ») */
+function meurtP(){const p=S.p,F=p.F,C=C7P,T=heureP(),M=P2T.mort,h=T+M.coup,e=h+M.garde;meurt();p.mort=T;
+  const K=[[T-.01,Object.assign({},F.P(T-.01))],[T,Object.assign({},F.P(T))],...C.HACHE(h,M.elan,{haut:{lant:1.2},coup:{lant:1.7}}),[h+.6,{x:-58,y:-142,an:1,a:-.08,bx:0,by:13,v:.7,lant:1.1}],[h+.95,{x:-54,y:-151,gl:-6,p2:23,an:1.6,by:4,a:0}],[e,{...C.B0,by:11,a:-.08}],[e+1,{gl:-6,lant:.55,ra:-.34,a:-.1,by:7}],[e+2.3,{ra:-.38}]];pose2(F,K,T);
+  /* ses pas en cours finissent ; le pied avant entre dans le coup, puis revient */
+  const ici=(L,x,a,b,z)=>{const Q=L.filter((q,i)=>!i||q[0]<T),l=Q[Q.length-1],t=Math.max(Q.length>1?l[1]+.02:0,a);if((Q.length>1?l[2]:l)!==x)Q.push([t,Math.max(b,t+.2),x,z]);return Q};
+  F.av=ici(F.av,C.AV0-M.pas[2],h+M.pas[0],h+M.pas[1],9);F.av.push([h+M.retour[0],h+M.retour[1],C.AV0,6]);F.ar=ici(F.ar,C.AR0,T+.1,T+.4,7);F.grand.relit(T);
+  F.sec=F.sec.filter(q=>q[0]<T).concat([[h,M.sec]]);F.imp=F.imp.filter(q=>q.t<T+.05);p.sons=p.sons.filter(s=>s[0]<T+.1).concat(C.IMP_.sons({bruits:[{t:h,son:'hallebarde',v:1}]}))}
 /* ---------- un seul bouton ---------- */
 function appuieP(){const p=S.p;if(!p.F)return;const g=suivantP();if(g&&g.k==='percer'&&gt>=g.o)return perceR(g);if(LB.tenir.tard(S.dome,tenusP(),gt))return;
   const saut=g&&g.k==='saut'&&g.t-gt<P2T.vue;if(!LB.hero.press(S.pl,saut?'dodge':'block',gt))return;S.pressT=gt;if(saut){p.saut=gt;son('elan')}else S.held=true}
@@ -75,7 +78,7 @@ function appuieP(){const p=S.p;if(!p.F)return;const g=suivantP();if(g&&g.k==='pe
 function avanceP(dt){const p=S.p,e=gt-S.t0;S.dt=dt;if(!SOMMET.pret()){gt-=dt;return}if(!p.F)ouvreP();
   if(S.mode==='intro'){if(S.d.trial||e>=TPS.entree)carteEntree();return}
   const T=heureP();while(p.sons.length&&p.sons[0][0]<=T){const [t,n,v,r]=p.sons.shift();if(T-t<.2&&S.mode!=='card')LB.audio.play(n,{vol:v*P2V,rate:r})}
-  if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
+  if(S.mode==='dead'){if(e>=P2T.mort.coup+TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){const d=p.R?P2R.fin:TPS.ko;if(e>=(S.d.trial?Math.min(LB.scene.chute(),d):d))cartePhase();return}
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);
   const k=p.contre;if(k){if(!k.parti&&T>=k.tc){k.parti=1;son('riposte')}if(!k.fait&&T>=k.hit){frappeP(k);if(S.mode!=='play')return}}

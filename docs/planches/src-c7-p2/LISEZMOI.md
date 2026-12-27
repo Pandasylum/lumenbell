@@ -36,6 +36,8 @@ Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (l
 `armes.js` (`ARM`). Il la prend en se levant, plantée dans la marche ; la fente reste. La lanterne pend à l'anneau de sa ceinture et garde son pouls. Il s'appuie dessus un pas sur deux, le talon posé ne glisse pas. L'épée et la masse, dessinées d'abord, rappelaient trop le Désenchaîné (C5).
 
 Au combat : un sort qui a des `clesH` se joue avec le nouveau corps (`EA.combat`) et la hallebarde ; champs de pose `an`, `ap`, `gl`, `dm`, `p2`, `tw` (B0, dans kit2.js). Les temps, les pas et les gestes du joueur ne changent pas. Tout y est passé : sorts, contres, parade, combos, rages, ultime, blessures, défaite, passage à la phase III.
+
+Poids de l'arme (27 déc. 2026, kit2.js) : `HACHE(h,d,o)` est le seul coup de hache (h le coup, d l'élan, o les écarts) ; `RET` décale les champs d'une pose, hanches d'abord, tête en dernier ; `pl` dit de combien le talon est planté à droite de sa place en garde ; la garde est à deux mains, `dm:0` pour en libérer une. `acheve` dessine le dernier coup, planche et jeu.
 Usages : talon sur la dalle (cloche), taille (éclats, défaite), pointe tendue (rayon, parade), appui (chaîne, rages, genou à terre).
 Son bras lointain passe derrière son flanc, seule la main revient devant (Kevin, 26 déc. : le coude « lui rentre dans le flan ») ; à deux mains, la hampe passe devant lui (`DV`, retouches.py).
 Esprit blanc : la même hallebarde, première rage (`ARM.esprit` ; `la` : où regarde la pointe) ; il frappe ensuite des poings, comme avant.

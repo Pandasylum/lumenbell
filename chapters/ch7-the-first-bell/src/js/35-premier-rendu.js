@@ -9,7 +9,8 @@ function sait(q,i,T){const p=S.p,g=p.G.find(h=>h.i===i&&h.k==='tenir'),d=S.dome,
 function veilleurP(c,t,T){const p=S.pl,q=S.p,C=C7P,X=C.HX,Y=C.GY,w=C.w,sm=C.sm,d=S.dome,k=q.contre,u=k?T-k.tc:-1,h=gt-S.hurtT,vit=S.hp>0,sa=vit&&LB.saut(gt-q.saut,C.SAUT[0]+C.SAUT[1],C.SAUT[2]),tient=d.t0!=null&&gt-d.t0>=LB.HERO_T.release.min;
   const R=q.R,x=R&&q.G.find(g=>g.k==='percer'),tir=!x||gt<x.o||x.res==='rate'?-1:x.res?gt-q.perce+P2R.tir:Math.min(gt-x.o,P2R.vise),image=R?R.r.F.passe.map(h=>T-R.t0-h).find(v=>v>-.05&&v<.95):null;
   let pose='idle',o={},dx=0;
-  if(!vit)pose='chute';else if(h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:sm(1-w(h,.1,P2T.touche)),rot:-.2*Math.exp(-3.2*h)}}
+  /* plus de PV : il tient encore debout, plié, et tombe sous la hache */const M=P2T.mort;
+  if(!vit&&T>=q.mort+M.coup)pose='chute';else if(!vit||h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:Math.max(vit?0:M.plie,sm(1-w(h,.1,P2T.touche))),rot:-.2*Math.exp(-3.2*h)}}
   else if(sa&&p.s!=='act'||sa&&p.g==='dodge')o={breath:false,saut:sa};
   else if(tir>=0&&tir<P2R.corps[2]){pose='cast';o={anim:LB.contre.corpsTir(tir,P2R.corps[0],P2R.corps[1])}}
   else if(k&&k.CT&&u>=0&&u<k.CT.dur){const H=k.CT.H(u);dx=H.dx;o={breath:false,hand:[H.hx,H.hy],sa:H.sa,L:79,glow:H.glow,anim:{q:H.q,iy:H.iy,cape:H.cape,capeUp:H.capeUp,vent:H.vent,pr:H.pr,pv:H.pv,lr:H.lr,lv:H.lv,tete:H.tete}}}
@@ -36,7 +37,7 @@ function sceneP(c,t){const p=S.p,F=p.F,C=C7P,SL=C.SL,I=C.IMP_,T=heureP(),calme=L
   fait(()=>{for(const o of vus){const r=p.G.find(g=>g.i===p.L.indexOf(o.q)&&g.k==='tenir'&&g.vortex),x=o.x;
       if(r&&r.res==='ok'&&x.g==null){/* relâchée sans contre, la boule se dénoue et s'envole */const d=gt-r.fini;if(o.q.n!=='eclats')o.s.dev(c,o.u,Object.assign({},x,{tient:false}));if(d<P2T.denoue)SO.eclats.dev(c,C.EC.rel+d,Object.assign({},x,{court:true,tient:true}));continue}
       o.s.dev(c,o.u,x);if(x.g!=null)o.s.contre.dev(c,x.g,x);if(x.uM!=null)o.s.rate.dev(c,o.u-x.uM,x)}
-    for(const h of p.coups){const d=T-h;if(d<1.5)C.choc(c,[C.HX+8,C.GY-40],d,.8,-2,17,C.BLC)}});p.coups=p.coups.filter(h=>T-h<2);
+    for(const h of p.coups){const d=T-h;if(d<1.5)C.choc(c,[C.HX+8,C.GY-40],d,.8,-2,17,C.BLC)}});p.coups=p.coups.filter(h=>T-h<2);if(p.mort!=null)C.acheve(c,F,T,p.mort+P2T.mort.coup);
   SL.avant(c,a)}
 /* rassis sur son trône, derrière la carte de défaite ; la caméra va le chercher à droite, aussi loin que la largeur de l'écran le permet sans montrer le bord du décor (planche, sur et vise) */
 function troneP(c,t,d){const C=C7P,SL=C.SL,M=P2T.mort.assis,z=M[0]+(M[1]-M[0])*doux(d/M[2]),hw=480+LB.ailes.E,X=(1274-hw/z)/1.3-3,h=270/z;SL.cx=X;SL.zoom=z;SL.vent=[0,0];c.translate(480,270);c.scale(z,z);c.translate(-X,-Math.max(-140+h,Math.min(540-h,262)));SL.decor(c,t,{sc:0});C.EA.peint(c,Math.min(M[4],d*M[3]),t);SL.avant(c,t)}
