@@ -99,8 +99,7 @@ function cretes(c,base,amp,seed,cols,k){const [lit,mid,sh]=cols,p=ridge(c,base,a
       poly(c,[[x-w-5,top],[x-w-3,top-8],[x+w+3,top-8],[x+w+5,top]],'#3e2a48');rect(c,x-w-3,top-8,w*2+6,2,'rgba(255,206,176,.5)');
       poly(c,[[x-9,top-8],[x-6,top-24],[x+6,top-24],[x+9,top-8]],'#2c1d38');poly(c,[[x-11,top-24],[x,top-38],[x+11,top-24]],'#231630');rect(c,x-11,top-25,22,2,'rgba(255,206,176,.4)');
       /* potence de fer vers le milieu du pont, cage de lanterne éteinte au bout de sa chaîne */
-      const bx=x+s*30;c.strokeStyle='#150c1e';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x+s*w,top+26);c.lineTo(bx,top+20);c.moveTo(x+s*w,top+44);c.lineTo(x+s*24,top+22);c.stroke();
-      c.lineWidth=1.2;c.beginPath();c.moveTo(bx,top+20);c.lineTo(bx,top+34);c.stroke();
+      const bx=x+s*30,G=LB.chaine.de('#2c1c32','#a4727a'),fer=(d,w,a)=>G.ferP(c,new Path2D(d),w,.6,a,1);/* la potence, du fer des chaînes */fer(`M${x+s*w} ${top+26}L${bx+s*2} ${top+20}`,4,0);fer(`M${x+s*w} ${top+44}L${x+s*24} ${top+22}`,3.2,s*.7);fer(`M${x+s*(w+1)} ${top+22}L${x+s*(w+1)} ${top+49}`,4.6,-s*Math.PI/2);G.fil(c,[[bx,top+21],[bx,top+25],[bx,top+28],[bx,top+31]],2.6,.6);
       poly(c,[[bx-6,top+34],[bx,top+29],[bx+6,top+34]],'#150c1e');rect(c,bx-5,top+34,10,13,'rgba(21,12,30,.55)');c.strokeStyle='#150c1e';c.lineWidth=1.3;c.strokeRect(bx-5,top+34,10,13);c.beginPath();c.moveTo(bx,top+34);c.lineTo(bx,top+47);c.stroke();rect(c,bx-6,top+47,12,2.5,'#150c1e');
       rect(c,bx-5,top+34,10,1,'rgba(255,206,176,.4)')});
     /* tablier : dalles en fuite vers le point de fuite, plus claires au loin (lune rasante), joints sombres à arête claire */
