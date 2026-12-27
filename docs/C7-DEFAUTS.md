@@ -13,3 +13,6 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - La première feinte devait aller plus lentement que les suivantes (planche, « la feinte, la première fois ») : non repris.
 - Poids pendant une rage : à l'ultime, environ 4 Mpx et 15 Mo de plus que pendant un sort, l'esprit blanc surtout.
 - Passage du Dragon au sommet : juste avant le départ, l'image reste fixe environ une seconde (calcul des calques du Premier, mesuré sans carte graphique). À revoir au grand contrôle et à essayer sur le Redmi.
+- Entrée du Premier : le Veilleur sort du cadre pendant que la vue va vers le trône, puis revient avec le Premier.
+- Marteler perdu à l'ultime : la rage finit sans autre geste, puis recommence en entier.
+- Combat du Premier essayé par robots et en images seulement, jamais sur le Redmi.

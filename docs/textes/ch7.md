@@ -13,26 +13,27 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 7 | The Tower Remembers | La tour se souvient |
 | 8 | Phase II | Phase II |
 | 9 | The First | Le Premier |
-| 10 | At the top, an old man sits at the foot of his own portrait. When he sees the Watcher's lantern, he rises, as if he had been waiting for it. | Au sommet, un vieil homme est assis au pied de son propre portrait. Quand il voit la lanterne du Veilleur, il se lève, comme s'il l'attendait. |
-| 11 | The First goes down on one knee. He has found the one he sought, but his hands no longer obey him. | Le Premier pose un genou à terre. Il a trouvé celui qu'il cherche, mais ses mains ne lui obéissent plus. |
-| 12 | He returns to his place. He will have to hold a while longer. | Il regagne sa place. Il lui faudra tenir encore. |
-| 13 | Phase III | Phase III |
-| 14 | The Oath | Le serment |
-| 15 | Retry | Réessayer |
-| 16 | Skip › | Passer › |
-| 17 | Start | Commencer |
-| 18 | Defeat | Défaite |
-| 19 | Restart | Recommencer |
-| 20 | Retry phase | Réessayer la phase |
-| 21 | Phase I cleared | Phase I terminée |
-| 22 | Phase II cleared | Phase II terminée |
-| 23 | Phase III cleared | Phase III terminée |
-| 24 | Continue | Continuer |
-| 25 | Victory | Victoire |
-| 26 | Play again | Rejouer |
-| 27 | Time | Temps |
-| 28 | Hits taken | Coups subis |
-| 29 | Perfects | Parfaits |
-| 30 | Best time | Meilleur temps |
-| 31 | Chapter  | Chapitre  |
-| 32 | TO WRITE | À ÉCRIRE |
+| 10 | At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for him. | Au sommet, un vieil homme est assis au pied de son propre portrait. Quand il voit la lanterne du Veilleur, il se lève, comme s'il l'attendait. |
+| 11 | The First drops to one knee. He has found the one he was looking for, but his hands no longer obey him. | Le Premier pose un genou à terre. Il a trouvé celui qu'il cherche, mais ses mains ne lui obéissent plus. |
+| 12 | He goes back to his place. He will have to hold on a little longer. | Il regagne sa place. Il lui faudra tenir encore. |
+| 13 | “I can't hold on much longer… Come closer.” | « Je ne tiens plus… Approche. » |
+| 14 | Phase III | Phase III |
+| 15 | The Oath | Le serment |
+| 16 | Retry | Réessayer |
+| 17 | Skip › | Passer › |
+| 18 | Start | Commencer |
+| 19 | Defeat | Défaite |
+| 20 | Restart | Recommencer |
+| 21 | Retry phase | Réessayer la phase |
+| 22 | Phase I cleared | Phase I terminée |
+| 23 | Phase II cleared | Phase II terminée |
+| 24 | Phase III cleared | Phase III terminée |
+| 25 | Continue | Continuer |
+| 26 | Victory | Victoire |
+| 27 | Play again | Rejouer |
+| 28 | Time | Temps |
+| 29 | Hits taken | Coups subis |
+| 30 | Perfects | Parfaits |
+| 31 | Best time | Meilleur temps |
+| 32 | Chapter  | Chapitre  |
+| 33 | TO WRITE | À ÉCRIRE |
