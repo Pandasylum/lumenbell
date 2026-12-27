@@ -22,7 +22,7 @@ Le coup de queue ne vient qu'à la fin. La rage du pont, déjà fixe, ne change 
 - Contres, scènes de fin, PV et seuils inchangés.
 
 ## Règles
-- Un raté coûte 1 PV. La suite va au bout, le contre ne part pas, et la même suite recommence. Vaut aussi pour les rochers du cri, qui ne comptaient pas avant.
+- Un raté coûte 1 PV. La suite va au bout, le contre ne part pas, et la même suite recommence. Vaut aussi pour les rochers du cri, qui ne comptaient pas avant : à juger par Kevin en jouant.
 - Après une rage, chaque sort ordinaire garde un coup de queue à la fin ; deux après la rage 2 du Difficile. En Facile, jamais deux. Au Clocher, le nombre ne redescend pas à la seconde partie. En Difficile, seconde partie, il monte à deux au lieu de trois après la rage 2.
 - Le Facile a moins de coups et plus de temps entre les coups des ultimes ; jamais d'accélération avec la difficulté.
 - Terrassé pendant un ultime : aucun autre coup ne part, il revient à sa pose et le combat au repos reprend l'image.
