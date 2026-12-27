@@ -31,3 +31,4 @@ Le coup de queue ne vient qu'à la fin. La rage du pont, déjà fixe, ne change 
 ## Dessin
 - Gestes et feu fabriqués depuis les planches par `tools/c1_ultimes.py` (`27-ultimes-kit.js`), jamais retouchés à la main. Même source que `10-montee.js` du C7 : 27 lignes semblables, notées dans `tests/squelette-ecarts.json`. Ses quatre halos sont ceux de la planche validée : plafond de `tests/da-baseline.json` relevé pour ce fichier seul.
 - Mouvement réduit et réglage des secousses respectés.
+- Relu en images par un œil neuf. Deux reprises sur la planche : ses ailes ne sont plus coupées au bord du calque quand il passe devant la lune, et sa main serre le manche du marteau posé au sol (elle s'arrêtait juste au-dessus).
