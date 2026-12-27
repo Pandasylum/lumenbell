@@ -83,7 +83,7 @@ const A1=(d,rate)=>{const T0=1.6,SA=2.3,M0=4.25,n={F:4,N:6,D:7}[d],b=US_.mart(M0
   /* gagnés un par un : du petit doigt à l'index, puis le pouce */const li=i=>{const L=b.tc.length,x=b.tc[Math.min(L-1,Math.floor((i+1)*L/5.01))];return du?s01(t,x,x+.12):t>=b.t1?1-s01(t,b.t1,b.t1+.28):0};
   const B=[0,1,2,3].map(i=>{const D=.02*(3-i),C=[0,1,2].map(j=>BR(t-(D+.035*j)*net).c),l=li(i)*(.62+.12*Sn(a*6+i*2)),vi=.06*Sn(a*1.7+i*1.3)+.04*ef*Sn(a*31+i*2.1),w_=C.map((c,j)=>{const k=c-l+el*(j+1)*.6;return Math.max(-.55,lp(OUV[i][j+1],FER[i][j+1],Math.max(-1.6,k))+vi*(j?1:.5)+(k>1?0:0))});return[lp(OUV[i][0],FER[i][0],cl(P.c))*P.f+.03*Sn(a*1.1+i)+li(i)*.06*(i-1.5),...w_]}),lt=li(4)*.6;
   B.push([P.po+.1*lt+.02*Sn(a*1.4),P.pp-.45*lt,P.pc-.2*lt+.03*Sn(a*2),.4+.35*Math.max(0,P.c)*.5+.03*ef*Sn(a*27)]);
-  const g=BR(t-.05*net),W=[P.x+tr*Sn(a*61)-7*ch,P.y+tr*.7*Cs(a*53)+4*ch,P.w],E=[g.x+g.ex,g.y+g.ey+4*Sn(a*1.3),g.w+g.ew],lu=.55+.45*s01(t,M0-.5,M0+.1)*(1-s01(t,b.t1+.6,b.t1+1.2))+.3*ap;
+  const g=BR(t-.05*net),W=[P.x+tr*Sn(a*61)-7*ch,P.y+tr*.7*Cs(a*53)+4*ch,P.w],E=[g.x+g.ex+DIRECT.ailes*1.6,g.y+g.ey+4*Sn(a*1.3),g.w+g.ew],lu=.55+.45*s01(t,M0-.5,M0+.1)*(1-s01(t,b.t1+.6,b.t1+1.2))+.3*ap;
   return{W,E,S:[1560,E[1]*.8+70,820],a:P.a+.02*ef*Sn(a*23),de:P.d,ro:P.r,z:P.z,B,L:[HX+58,GY-112,lu],t:a,derriere:t>M0-.02?[0,1]:[],v:.25,/* brisée : la paume se fend, l'index et le majeur sont arrachés */...(!rate&&t>=h?{mort:s01(t,h,h+.14),braise:.35+.65*Math.exp(-(t-h)*1.1),coupe:[0,0,.25+.75*Math.exp(-(t-h)*1.3),.25+.75*Math.exp(-(t-h)*1.3)]}:{})}};
  let G=null,TI=null,MO=null;const tips=o=>GM.os3(o).dg.map(f=>{const n=f.P[3],u=f.P.u;return GM.pr([n[0]+u[0]*f.g,n[1]+u[1]*f.g,n[2]+u[2]*f.g])});
  const visible=t=>t>.42&&(t<b.t1+(rate?1.9:h-b.t1+2.1));
@@ -309,6 +309,7 @@ const A3=(d,rate)=>{const V=[1.7,2.85],T0=4.35,R=7.5,h=R+.62,rt=rate>0,tn={k:'te
  /* ---- les deux harpons ---- */const VO=[{t:V[0],e:34,re:[430,96],c1:[-70,-250],ba:[540,60],s:2501},{t:V[1],e:50,re:[395,GY-74],c1:[-130,90],ba:[500,GY-92],s:2511}],
  harpon=(c,t)=>{for(const o of VO){const u=t-o.t;if(u<-1.02||u>.82)continue;const L=D(t),E=E3(),B=[GARDE[0]+10,GARDE[1]-6],so=s3(u,-1.02,-.46),ar=s3(u,-.5,-.18),fr=Math.pow(w(u,-.17,0),1.8),mo=s3(u,.16,.42),re=s3(u,.38,.82),base=[E[0]-330,E[1]+10],
    r=[o.re[0]+13*Sn(t*7),o.re[1]+11*Cs(t*5.3)],a1=[lp(r[0],o.ba[0],ar),lp(r[1],o.ba[1],ar)],tip=u<0?[lp(a1[0],B[0],fr),lp(a1[1],B[1],fr)]:[lp(B[0],330,mo),lp(B[1],GY+4,mo)],/* la tête nous vise toujours, le corps s'arrondit derrière elle */A_=Math.atan2(tip[1]-B[1]-.01,tip[0]-B[0]+(u>-.03?60:0)),ta_=[Cs(A_),Sn(A_)],c2=[tip[0]+ta_[0]*lp(170,120,fr),tip[1]+ta_[1]*lp(170,120,fr)+(mo?90*mo:0)-60*(1-fr)*(o===VO[0]?1:-.2)],c1=[base[0]+o.c1[0]*(1-.75*fr),base[1]+o.c1[1]*(1-.8*fr)],
+   /* en partant, il ne se replie pas sur lui-même : la courbe reste entre l'œil et sa tête */_=(c2[0]=lp(c2[0],Math.min(c2[0],lp(base[0],tip[0],.42)),s3(fr,0,.3))),
    ax=z=>{z=Math.max(0,z);const m=1-z,q=u<0?0:Math.exp(-u*7)*13*Sn(z*22-u*60),f=i=>m*m*m*base[i]+3*m*m*z*c1[i]+3*m*z*z*c2[i]+z*z*z*tip[i];return[f(0),f(1)+q*Sn(PI*z)+(1-fr)*9*Sn(z*8-t*6)*z*m*2]};
    US_.umb(()=>corde7(c,L,ax,Math.min(so,1-re),u<0?.12*(1-fr):s3(u,0,.05)*(1-.4*mo),o.e*(1-.5*re),t,o.s))}};
  /* ---- la cage, puis la boule ---- */

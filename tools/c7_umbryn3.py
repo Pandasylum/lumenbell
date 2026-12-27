@@ -24,6 +24,16 @@ def main():
     # cuit pièce par pièce, une par image, dans le noir
     bas+="\nconst initF_=[()=>PO.init(),()=>PR.init(),()=>{ARM.init();K6.R.nuit=NB},()=>US_.init()];"
     bas+="\nconst FINAL={A:[A1,A2,A3,A4,A5,A6,A7,A8],A9,DIRECT,CHOIX,choc,scene:(A,m)=>P3.scene(A,m),sons:F=>IMP_.sons(F)},initF=initF_;"
+    # l'éclat de la cloche couvre aussi les bords d'un écran large, quand la vue recule
+    e_="g.addColorStop(1,'rgba(226,232,255,0)');c.fillStyle=g;c.fillRect(-170,-140,1300,680)"
+    haut=haut.replace(e_,e_.replace('-170,-140,1300,680','-420,-300,1900,1100'));bas=bas.replace(e_,e_.replace('-170,-140,1300,680','-420,-300,1900,1100'))
+    # les cailloux qui dérivent (un quart des traits de l'image) : chacun est gardé en image et ne se repeint que quand il a tourné, une dizaine de fois par seconde ; il se déplace à chaque image
+    r='function roc(c,x,y,z,a,i,som){';ou='haut' if r in haut else 'bas';src=un(haut if ou=='haut' else bas,r,'''const ROC={};function roc(c,x,y,z,a,i,som){const m=c.getTransform(),q=Math.min(3,Math.hypot(m.a,m.b)),n=i+(som?'s':'')+(z>6?'g':'p'),R=1.9*z+2,W=Math.ceil(2*R*q),o=ROC[n]||(ROC[n]={e:document.createElement('canvas')});
+  if(o.a==null||Math.abs(a-o.a)>(z>9?.1:.2)||Math.abs(z-o.z)>.05*z||o.q!==q||Math.abs(x-o.x)>40){if(o.e.width<W)o.e.width=o.e.height=W;const g=o.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.e.width,o.e.width);g.setTransform(q,0,0,q,R*q-x*q,R*q-y*q);roc_(g,x,y,z,a,i,som);Object.assign(o,{a,z,q,x,R,W})}
+  const k=z/o.z,r=o.R*k;c.drawImage(o.e,0,0,o.W,o.W,x-r,y-r,2*r*o.W/(2*o.R*q),2*r*o.W/(2*o.R*q))}
+function roc_(c,x,y,z,a,i,som){''')
+    if ou=='haut':haut=src
+    else:bas=src
     (T/'b.js').write_text(bas,encoding='utf-8')
     subprocess.run(['node',R/'tools/c7_arbre.js','--bloc',T/'b.js',T/'b2.js',','.join(RACINES)],check=True)
     js="const P_={};\n"+haut+"{\n"+(T/'b2.js').read_text(encoding='utf-8')+"\nObject.assign(P_,{"+','.join(RACINES)+"});}\n"
