@@ -12,3 +12,4 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Trône derrière la carte de défaite : le décor est une seule image, les poteaux ne glissent plus les uns devant les autres quand la caméra se déplace (planche : léger décalage).
 - La première feinte devait aller plus lentement que les suivantes (planche, « la feinte, la première fois ») : non repris.
 - Poids pendant une rage : à l'ultime, environ 4 Mpx et 15 Mo de plus que pendant un sort, l'esprit blanc surtout.
+- Passage du Dragon au sommet : juste avant le départ, l'image reste fixe environ une seconde (calcul des calques du Premier, mesuré sans carte graphique). À revoir au grand contrôle et à essayer sur le Redmi.

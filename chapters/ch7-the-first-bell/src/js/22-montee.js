@@ -15,14 +15,16 @@ const vues=k=>+LB.store.get(LB.key(k),0)||0,note7=(k,n)=>LB.store.set(LB.key(k),
 const neufM=()=>({k:-1,Q:null,p:null,t0:0,L:[],sons:[],noir:gt,gagne:false,prem:false});
 const heureM=()=>gt-S.m.t0;
 /* une salle neuve ; elle commence quand son image est là */
-function salle(k){const M=S.m;Object.assign(M,{k,Q:null,p:null,L:[],gagne:false,leurre:null,sons:[],fin:null});S.dome.t0=S.dome.brise=null;S.held=false;M.leve=null;IMAGES.garde([k+1,k+2]);IMAGES.charge(k+1);if(k+2<=M7T.salles)IMAGES.charge(k+2)}
-function ouvreSalle(){const M=S.m,k=M.k,d=M.prem&&!k?M7T.attend:0,revu=vues('salles')>k&&!(M.prem&&!k);
+function salle(k){const M=S.m;Object.assign(M,{k,Q:null,p:null,L:[],gagne:false,leurre:null,sons:[],fin:null});S.dome.t0=S.dome.brise=null;S.held=false;M.leve=null;IMAGES.garde([k+1,k+2]);IMAGES.charge(k+1);if(k+2<=M7T.salles)IMAGES.charge(k+2);else SOMMET.charge();batis7(k)}
+function ouvreSalle(){const M=S.m,k=M.k,A=M.arrive?M7T.arrive:null,d=M.prem&&!k?M7T.attend:A?A.d:0,revu=vues('salles')>k&&!(M.prem&&!k),vite=A&&revu,so=vite?A.sort:[.9+d,3.1+d],le=vite?A.leve:[3.1+d,6.5+d];M.arrive=false;
   C7M.ET.n={easy:0,normal:1,hard:2}[S.dk];C7M.ET.rate=0;C7M.ET.six=LB.choixVharos()!=='sacrifier';C7M.entre(k);
-  const L=C7M.SO7[k],v=Math.floor(tirage[k]*L.length);M.v=v;M.t0=gt-(revu?M7T.revu:0);M.court=vues('lanternes')>k;M.fait=false;
-  M.Q={k,v,S:L[v],sort:[.9+d,3.1+d],leve:[3.1+d,6.5+d],passes:[],coups:[],pv:[],chocs:[],sols:[]};fins7(LOIN);M.noir=gt;M.der=0;M.parf=M.taps=0;
-  note7('salles',k+1);if(!revu)sonne7('fantome',.9+d);sonne7(P1V[k][0],3.3+d);passe7(6.55+d)}
+  const L=C7M.SO7[k],v=Math.floor(tirage[k]*L.length);M.v=v;M.t0=gt-(A?A.t:revu?M7T.revu:0);M.court=vues('lanternes')>k;M.fait=false;
+  M.Q={k,v,S:L[v],sort:so,leve:le,passes:[],coups:[],pv:[],chocs:[],sols:[]};fins7(LOIN);M.noir=A?-9:gt;M.der=0;M.parf=M.taps=0;
+  note7('salles',k+1);if(!revu||A)sonne7('fantome',so[0]);sonne7(P1V[k][0],le[0]+.2);passe7(le[1]+.05)}
 /* les instants d'après le percer ; T : départ de notre esprit */
-function fins7(T){const Q=S.m.Q,dl=MO.GS.DL!=null?MO.GS.DL:Q.k<5?1.65:2.4,c=T+C7M.DC();Object.assign(Q,{contre:T,choc:c,libre:[c+1.48+dl,c+2.48+dl],valide:[c+2.58+dl,c+4.58+dl],rentre:[c+4.78+dl,c+6.98+dl]});Q.pars=S.m.court?LOIN:Q.rentre[1]+.5;S.m.fin=S.m.court?Q.valide[1]+M7T.revuFin:Q.pars+M7T.sort}
+function fins7(T){const Q=S.m.Q,dl=MO.GS.DL!=null?MO.GS.DL:Q.k<5?1.65:2.4,c=T+C7M.DC();Object.assign(Q,{contre:T,choc:c,libre:[c+1.48+dl,c+2.48+dl],valide:[c+2.58+dl,c+4.58+dl],rentre:[c+4.78+dl,c+6.98+dl]});const M=S.m;
+  if(LB.motion.reduced()){Q.pars=M.court?LOIN:Q.rentre[1]+.5;M.fin=M.court?Q.valide[1]+M7T.revuFin:Q.pars+M7T.sort;return}
+  /* le passage (29-passage.js) l'emmène ; déjà vue, le fantôme rentre plus vite */if(M.court)Q.rentre=[Q.valide[1]+.1,Q.valide[1]+1.3];Q.pars=LOIN;M.fin=Q.rentre[1]+M7T.pose}
 /* ---------- une passe : le combo du début ---------- */
 function passe7(t){const M=S.m,Q=M.Q,N=C7M.NIV[C7M.ET.n],m=Q.S.mk(N.pas,C7M.ET.n);
   m.per=m.g.filter(g=>g.k==='percer');m.op=m.per[0].op;if(m.op2)m.op2=LOIN+3;m.dur=LOIN;
@@ -95,10 +97,10 @@ function perce7(g,s){const M=S.m,p=M.p,m=p.m;g.res='ok';g.t=s;LB.tuto.note('pier
 /* ---------- le choc de notre esprit, la salle suivante, la défaite ---------- */
 function frappe7(){const M=S.m;M.fait=true;LB.parfait.contre(M.taps>0&&M.parf===M.taps);S.bossHp=Math.max(0,S.bossHp-1);son(P1V[M.k][2]);LB.impact.stop();vies();
   note7('lanternes',M.k+1);if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p1out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,1,{hp:S.hp,final:false})}}
-function quitte(){const M=S.m,k=M.k;if(k>=M7T.salles-1){cartePhase();return}M.Q=null;M.p=null;salle(k+1)}
+function quitte(){const M=S.m,k=M.k;if(!LB.motion.reduced()){part7();return}if(k>=M7T.salles-1){cartePhase();return}M.Q=null;M.p=null;salle(k+1)}
 /* ---------- un pas ---------- */
 function avanceM(dt){const M=S.m;S.dt=dt;if(!M)return;const e=gt-S.t0;
-  if(M.k<0)return;if(!IMAGES.pret(M.k+1)){IMAGES.charge(M.k+1);gt-=dt;return}if(!M.Q)ouvreSalle();
+  if(M.k<0)return;if(M.pas){avancePas(dt);return}if(!IMAGES.pret(M.k+1)){IMAGES.charge(M.k+1);gt-=dt;return}if(!M.Q)ouvreSalle();batit7();
   if(S.mode==='intro'||S.mode==='card'&&!M.p.vu){/* la carte est devant lui : il attend */if(heureM()>M7T.carte)M.t0=gt-M7T.carte;if(S.mode==='intro'&&(S.d.trial||heureM()>=M7T.carte))carteEntree();return}
   M.p.vu=1;while(M.sons.some(s=>heureM()>=s.t)){const i=M.sons.findIndex(s=>heureM()>=s.t),s=M.sons.splice(i,1)[0];if(heureM()-s.t<.3)son(s.n,s.v)}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
