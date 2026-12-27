@@ -34,11 +34,11 @@ const G=Gk.map((g,i)=>{if(!i)return piste(COL,g.r);const q=(LO[i]+LA[i])/94,A=EP
 const OKK=Gk.map((g,i)=>piste([[0,{}],[.2,{l:.03,n:-.05}],[i===4?.62:.5,g.ok],[i===2?.76:.68,{}],[1,g.r]],g.r));
 /* il plante le talon de son arme : c'est de là que part l'ombre de son géant */const PLA=piste([[0,{}],[.22,{y:-24,l:.05,n:-.06}],[.34,{y:16,dy:9,l:-.05,n:.12},'in'],[.9,{y:14,dy:6,n:.1}],[1.6,{y:0,dy:0,l:0,n:0}]],{y:0,dy:0,l:0,n:0});
 /* le bras de l'arme : épaule, coude plié, poignet dans l'axe de l'avant-bras */
-const OP=[{k:1.1,v:.42,hw:4},{k:1.02,v:.46,hw:3.4},{k:.9,v:.42,r:'vert',hw:3.8},{k:.86,v:.44},{k:1.14,v:.36,hw:6.8,p:'acier7',pv:.5},{k:1.02,v:.34,cv:.4,r:'obs',p:'obs',pv:.5,hw:3.6}],MK=[1.14,1.08,1,1,1.2,1.06];
+const OP=[{k:1.1,v:.42,hw:4},{k:1.02,v:.46,hw:3.4},{k:.9,v:.42,r:'vert',p:'peauM',hw:3.8},{k:.86,v:.44},{k:1.14,v:.36,hw:6.8,p:'acier7',pv:.5},{k:1.02,v:.34,cv:.4,r:'obs',p:'obs',pv:.5,hw:3.6}],MK=[1.14,1.08,1,1,1.2,1.06];
 function brasArme(i,P){const A=[EP[i][0]+(P.sx||0),EP[i][1]+(P.sy||0)],E=[P.ex,P.ey],f=Math.atan2(E[1]-P.y,E[0]-P.x);
   /* la main : entre la hampe et l'avant-bras */return PO.bras(A,E,i===3?'ecrit':'hampe',{x:P.x,y:P.y,k:MK[i],a:i===3?f*.85:lp(P.a,f,.5)},OP[i])}
 /* le bras de la lanterne, ou la main libre qui se tend vers M */
-const EL=[[-48,8],[-45,8],[-36,8],[-34,8],[-52,16],[-42,10]],OL=[{k:1.06,v:.42},{k:1,v:.44},{k:.92,v:.44,r:'vert'},{k:.84,v:.42},{k:1.1,v:.4,p:'acier7',pv:.5},{k:1,v:.36,cv:.4,r:'obs',p:'obs',pv:.54}];
+const EL=[[-48,8],[-45,8],[-36,8],[-34,8],[-52,16],[-42,10]],OL=[{k:1.06,v:.42},{k:1,v:.44},{k:.92,v:.44,r:'vert',p:'peauM'},{k:.84,v:.42},{k:1.1,v:.4,p:'acier7',pv:.5},{k:1,v:.36,cv:.4,r:'obs',p:'obs',pv:.54}];
 const LAN=[1.05,1.05,.98,.82,1.12,1.05];
 function dessin(c,i,t,P,o,n){const DX=P.dx||0,DY=P.dy||0,SK=P.sk||0,TW=P.tw||1,Q_=P.der||P;const p=PO.LI[i],q=PO.VC[i],g=S(t*1.25+i),l=P.l,M=(x,y)=>{x=x*TW+(70-y)*SK;const a=l,X=x*C(a)-(y-70)*S(a),Y=70+x*S(a)+(y-70)*C(a);return[X+l*52+DX,Y+DY]};
   const rep=f=>{c.save();c.translate(l*52+DX,70+DY);c.rotate(l);c.transform(TW,0,-SK,1,0,0);c.translate(0,-70);c.scale(1,1+.004*g);f();c.restore()},pl=(u,k)=>S(t*1.15-u*2.4+k)*(3+3*n)*u,r=['nuit','nuit','vert','nuit','nuit','ombre'][i],L=[1.2,1.14,.98,.95,1.46,1.08][i],V=P.v||0;

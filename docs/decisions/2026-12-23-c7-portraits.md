@@ -6,6 +6,7 @@ Validés par Kevin le 23 déc. 2026 sur planches. Rien n'est codé dans le jeu. 
 - Six portraits dans l'escalier, une fenêtre à la place du septième. Le septième, le Premier jeune, est au sommet seulement.
 - Même éveil partout : un cercle de lumière part de la lanterne, l'ombre se lève, un élément sort du cadre, puis tout revient à l'envers.
 - Le Désenchaîné : bras caché sous la cape au repos ; la main sort dans l'axe du bras, saisit le cadre doigt après doigt, puis il tire.
+- Depuis le 27 déc. 2026, le Cerf, la Désenchaînée et le Dragon sont trois femmes, visages neufs : `2026-12-27-c7-gardiennes.md`.
 - Secret : L'Argenté jeune, en silhouette à la fenêtre derrière lui (idée de Kevin, 2 h 24). Cheveux courts, sans barbe ni bâton, petite lanterne.
 
 ## Possession (1 h 38, « c'est trop trop fort ») : `docs/planches/c7-possession.html`

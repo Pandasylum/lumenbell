@@ -130,7 +130,7 @@ Règles à tenir :
 - Les fantômes sont pâles et bleutés, jamais blancs. Le blanc appartient au Premier : si on le montre ici, la phase II perd sa force.
 - Les six lanternes rallumées restent allumées derrière nous. C'est la marque de la phase, et on les retrouvera au final : les couleurs qui viendront nous aider sont celles qu'on a rallumées ici.
 - Au septième palier, pas de tableau : une fenêtre sur le ciel, comme sur la planche validée. Un moment de calme avant le sommet.
-- La sixième toile montre un Veilleur que le joueur n'a jamais vu. C'est l'image qui dit que le dragon en était un. Aucun texte ne l'explique.
+- La sixième toile montre une gardienne que le joueur n'a jamais vue. C'est l'image qui dit que le dragon était l'une des nôtres. Aucun texte ne l'explique.
 
 ### Les sorts des tableaux
 
@@ -138,6 +138,7 @@ Règles à tenir :
 - Deux sorts emblématiques par ancien Veilleur, tirés de ses rages ou ultimes. À chaque palier, le jeu en tire un. Sorts courts, un geste reconnaissable.
 - Aucune rage de phase et aucun ultime : « suffisamment long ».
 - Aucune feinte, ni en Normal ni en Difficile.
+- Trois femmes, trois hommes (27 déc. 2026) : le Cerf, la Désenchaînée et le Dragon étaient des gardiennes. Leurs portraits et leurs fantômes montrent leur visage ; les géants ne changent pas.
 - Secret gardé des portraits validés : L'Argenté jeune, en silhouette à la fenêtre derrière la Désenchaînée.
 
 **[PLUS TARD]** La liste. Voici la base, à reprendre le jour où tu choisis :
