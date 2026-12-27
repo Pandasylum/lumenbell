@@ -54,7 +54,7 @@ const pont6=(c,av)=>{const l=84,b=pB,n=17;if(!av){for(const s of [-1,1]){const A
 /* [qui, maison d'où il sort (ou -1), arrivée X, Z, départ, pas] */
 const GSB=[['tresse',0,-262,486,.8,1],['petit',0,-196,560,1.5,1.05],['forgeron',1,214,520,1.4,1],['aieule',1,286,590,2.6,.85],['ancien',2,-300,800,1.2,.9],['jeune',3,146,1060,2,1.1],['rousse',4,210,960,2.4,1],['dame',5,-180,1010,1.8,1],['fille',-1,112,350,0,1],['berger',-1,-34,452,0,1],['voisine',-1,58,900,0,1],['bucheron',-1,226,150,0,1]];
 const JV6={lune:-1,ombre:[.9,.2],noir:.6,encre:'#251c5c',sombre:.42,froid:'34,24,96',teinte:'#ffe6e0',bord:.5};
-function finB6(c,t){const v=w(t,...G4B.om),vo=sm(v),e=so(w(t,0,6.5)),l=so(w(t,...G4B.leve)),no=es(v,.12,.85);cam({x:lp(120,-6,e)+4*Math.sin(t*.35),z:lp(-330,-470,e),h:lp(150,176,e)-50*l,vx:480,vy:lp(lp(286,300,e),424,l)});aubeF(c,t,{j:.46*(1-no)});const L=[],SX_=-760,TO=[SX_,1880,9000,13];B.budget=2;
+function finB6(c,t){const v=w(t,...G4B.om),vo=sm(v),e=so(w(t,0,6.5)),l=so(w(t,...G4B.leve)),no=es(v,.12,.85);cam({x:lp(120,-6,e)+4*Math.sin(t*.35),z:lp(-330,-470,e),h:lp(150,176,e)-50*l,vx:480,vy:lp(lp(286,300,e),424,l)});aubeF(c,t,{j:.46*(1-no)});const L=[],SX_=-760,TO=[SX_,1880,9000,13];
  for(const [n,X,h,Z,k,g] of [[0,-7900,-500,15000,19,0],[1,-3200,-700,16500,21,1],[2,2500,-500,15800,20,0],[0,6600,-700,14600,18,1],[1,9800,-600,16000,20,0]])L.push([Z,()=>pieceF(c,'f1pic'+n,X,h,Z,k,{g})]);
  const S=CA.p(TO[0]+60,TO[1]-250,TO[2]);L.push([14000,()=>ombreC(c,t,S[0],S[1],vo)]);
  L.push([TO[2],()=>{const p=pieceF(c,'f1montE',...TO);if(p)dehorsR(c,...p,t)}]);for(const [X,h,Z,l_,v_,sd] of [[-2600,240,8300,4600,16,8],[1500,300,8000,5200,-10,12],[-5600,200,7600,4200,12,21],[4700,160,7300,4600,9,17],[-900,-60,6600,4600,-14,27],[2700,-80,6300,4200,11,31],[-3800,-120,6000,4200,10,37]])L.push([Z,()=>bancF(c,t,X,h,Z,l_,v_,sd)]);
@@ -62,7 +62,7 @@ function finB6(c,t){const v=w(t,...G4B.om),vo=sm(v),e=so(w(t,0,6.5)),l=so(w(t,..
  L.push([5201,()=>{terrainF(c,T6B,NAB);ridN(c,solB,RID2.filter(q=>Math.abs(q[1]-ruZ(q[0]))>110));ruisB(c,t)}]);
  for(const [n,X,Z,k] of SAP2)L.push([Z,()=>sapF(c,n,X,solB(X,Z)-6,Z,k,Z<1500?{om:solB}:{})]);
  L.push([5200,()=>{for(const [i,[n,X,Z,k,g,ya]] of [...MAI2.entries()].reverse())if(Z<2100)solM(c,n,X,Z,k,{g,ya,ouv:Z<2000,lu:.8+.08*Math.sin(t*2.1+i)},solB)}]);
- for(const [i,[n,X,Z,k,g,ya]] of MAI2.entries())L.push([Z,()=>{const p=maiC(c,n,X,Z,k,{g,ya,ouv:Z<2000?1:0,t:t+i,tol:2.5},solB);if(p&&i%3!==2)fumF(c,p[0],p[1],p[2]*7,t,i)}]);
+ for(const [i,[n,X,Z,k,g,ya]] of MAI2.entries())L.push([Z,()=>{const p=maiC(c,n,X,Z,k,{g,ya,ouv:Z<2000?1:0},solB);if(p&&i%3!==2)fumF(c,p[0],p[1],p[2]*7,t,i)}]);
  /* la nuit prend le village, sauf ce que les maisons éclairent */
  L.push([PZB[1]+1,()=>pont6(c,0)],[PZB[0]-1,()=>pont6(c,1)]);L.push([70,()=>bois2(c,300,70)],[-60,()=>herN(c,250,solB(250,-60),-60,1.2,t,4)],[-20,()=>herN(c,-300,solB(-300,-20),-20,1.2,t,8)],[-150,()=>souN(c,215,solB(215,-150),-150,.85)]);
  for(const [i,[k,m,X1_,Z1_,d,v_]] of GSB.entries()){let X=X1_,Z=Z1_,ph=0,ma=0,g=X1_<0?1:0,ar=0;if(m>=0){const [n,x,z,K,gg,ya]=MAI2[m],[ax,az]=posM(n,x,z,K,{g:gg,ya},solB).mo_(faces(n,gg).a*(faces(n,gg).o.p||.7),-34),D=Math.hypot(X1_-ax,Z1_-az),T=D/(78*v_),u=cl((t-d)/T);ar=d+T;const q=u<1?u:1;if(t<d-.4)continue;X=lp(ax,X1_,q);Z=lp(az,Z1_,q);ph=D*q*.105;ma=t>d&&u<1?1-w(u,.93,1):0;g=X1_>ax?1:0}else ar=2.4+i*.17;

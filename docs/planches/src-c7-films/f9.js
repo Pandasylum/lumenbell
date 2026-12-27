@@ -88,14 +88,14 @@ function finP3(c,t){const j=.35+.65*es(t,0,P3.d),e=t/P3.d,u=(t+.35)/P3.pas,i0=7,
 
 /* ---------- plan 4 : la montagne ; les maisons dorment, le fanal monte d'un cran ---------- */
 const P4={d:7.4,cran:[2.6,4.2]};
-function finP4(c,t){const e=so(w(t,-.5,P4.d+1)),k=es(t,...P4.cran),pu=1+.04*Math.sin(t*3.1);cam({x:lp(70,-40,e),z:lp(-420,-500,e),h:lp(168,214,e),vx:480,vy:lp(306,340,e)});aubeF(c,t,{j:.16+.06*e});const L=[],TO=[-760,2150,9000,13];B.budget=2;
+function finP4(c,t){const e=so(w(t,-.5,P4.d+1)),k=es(t,...P4.cran),pu=1+.04*Math.sin(t*3.1);cam({x:lp(70,-40,e),z:lp(-420,-500,e),h:lp(168,214,e),vx:480,vy:lp(306,340,e)});aubeF(c,t,{j:.16+.06*e});const L=[],TO=[-760,2150,9000,13];
  for(const [n,X,h,Z,q,g] of [[0,-7900,-500,15000,19,0],[1,-3200,-700,16500,21,1],[2,2500,-500,15800,20,0],[0,6600,-700,14600,18,1],[1,9800,-600,16000,20,0]])L.push([Z,()=>pieceF(c,'f1pic'+n,X,h,Z,q,{g})]);
  L.push([TO[2],()=>{const p=pieceF(c,'f1mont',...TO);if(!p)return;const [x,y,s]=p,Y=y-52*s;dehorsR(c,x,y,s,t);LUF(c,x,Y,lp(44,150,k)*s*pu,'255,196,110',lp(.4,.85,k));LUF(c,x,Y,lp(13,36,k)*s*pu,'255,244,214',lp(.5,1,k));/* elle descend sur la roche */c.save();c.globalCompositeOperation='screen';const g=c.createRadialGradient(x,Y,4*s,x,Y+40*s,120*s);g.addColorStop(0,`rgba(255,196,120,${.42*k})`);g.addColorStop(1,'rgba(255,170,100,0)');c.fillStyle=g;c.fillRect(x-130*s,Y-90*s,260*s,260*s);c.restore()}]);
  for(const [X,h,Z,l_,v_,sd] of [[-2600,240,8300,4600,16,8],[1500,300,8000,5200,-10,12],[-5600,200,7600,4200,12,21],[4700,160,7300,4600,9,17],[-900,-60,6600,4600,-14,27],[2700,-80,6300,4200,11,31],[-3800,-120,6000,4200,10,37]])L.push([Z,()=>bancF(c,t,X,h,Z,l_,v_,sd)]);
  L.push([5300,()=>{c.fillStyle=lg(c,0,CA.vy-330,0,CA.vy-40,[[0,'rgba(18,16,62,0)'],[1,'rgba(18,16,62,.36)']]);c.fillRect(X0,CA.vy-330,LA,900)}]);L.push([5201,()=>{terrainF(c,T6B,NAB);ridN(c,solB,RID2.filter(q=>Math.abs(q[1]-ruZ(q[0]))>110));ruisB(c,t)}]);
  for(const [n,X,Z,q] of SAP2)L.push([Z,()=>sapF(c,n,X,solB(X,Z)-6,Z,q,Z<1500?{om:solB}:{})]);
  L.push([5200,()=>{for(const [i,[n,X,Z,q,g,ya]] of [...MAI2.entries()].reverse())if(Z<2100)solM(c,n,X,Z,q,{g,ya,lu:.62+.06*Math.sin(t*1.7+i)},solB)}]);
- for(const [i,[n,X,Z,q,g,ya]] of MAI2.entries())L.push([Z,()=>{const p=maiC(c,n,X,Z,q,{g,ya,t:t+i,tol:2.5},solB);if(p&&i%3!==2)fumF(c,p[0],p[1],p[2]*7,t*.8,i)}]);
+ for(const [i,[n,X,Z,q,g,ya]] of MAI2.entries())L.push([Z,()=>{const p=maiC(c,n,X,Z,q,{g,ya},solB);if(p&&i%3!==2)fumF(c,p[0],p[1],p[2]*7,t*.8,i)}]);
  L.push([PZB[1]+1,()=>pont6(c,0)],[PZB[0]-1,()=>pont6(c,1)],[70,()=>bois2(c,300,70)],[-60,()=>herN(c,250,solB(250,-60),-60,1.2,t,4)],[-20,()=>herN(c,-300,solB(-300,-20),-20,1.2,t,8)],[-150,()=>souN(c,215,solB(215,-150),-150,.85)]);
  L.sort((a,b)=>b[0]-a[0]);for(const q of L)q[1]();
  /* la nuit est encore là ; la clarté du fanal gagne les toits */c.save();c.globalCompositeOperation='multiply';c.fillStyle=lg(c,0,CA.vy-180,0,540,[[0,'rgba(255,255,255,0)'],[.4,`rgba(112,108,190,${.62-.14*k})`],[1,`rgba(132,122,204,${.62-.1*k})`]]);c.fillRect(X0,CA.vy-180,LA,900);c.restore();
