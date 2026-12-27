@@ -22,3 +22,4 @@
 
 - 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
 - 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : villages rangés par `LB.vol.ranger6` ; tour lointaine sans fenêtre, elle est secrète.
+- 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : index du Doyen : `chutH` le pose sur les lèvres, il suit la tête.
