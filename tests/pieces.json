@@ -26,6 +26,19 @@
     "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
    }
   },
+  "anneau-nom": {
+   "nom": "Anneau au nom effacé, main du Colosse",
+   "famille": "fers",
+   "dessin": [
+    "shared/js/33-anneau.js"
+   ],
+   "image": "docs/catalogue/anneau-nom.webp",
+   "accord": {
+    "date": "2026-12-27",
+    "mots": "anneau oui",
+    "decision": "docs/decisions/2026-12-27-anneau-colosse.md"
+   }
+  },
   "chaine": {
    "nom": "Chaîne : maillons posés un à un",
    "famille": "fers",
@@ -322,6 +335,7 @@
   "access": "",
   "affichage": "interne",
   "ailes": "",
+  "anneauNom": "ch2 ch3 ch4 ch5 ch6 ch7",
   "apercu": "interne",
   "audio": "",
   "bossDiff": "",
@@ -402,7 +416,7 @@
   "menu": "",
   "menuScene": "",
   "motion": "",
-  "nextCard": "",
+  "nextCard": "ch7",
   "nomPhase": "ch1 ch3 ch5 ch6",
   "old": "interne",
   "oldKeys": "interne",
@@ -468,18 +482,12 @@
   "chapters/ch1-ember-bridge/src/js/48-p3-render.js": {
    "feu": 1
   },
-  "chapters/ch1-ember-bridge/src/js/49-p3-end.js": {
-   "fers": 1
-  },
   "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": {
    "arc": 1,
    "fers": 2
   },
   "chapters/ch1-ember-bridge/src/js/80-cine-mains.js": {
    "mains": 3
-  },
-  "chapters/ch1-ember-bridge/src/js/88-cine-outro.js": {
-   "fers": 1
   },
   "chapters/ch2-silent-bells/src/js/16-backgrounds.js": {
    "fers": 2
@@ -1012,9 +1020,7 @@
  },
  "cerne": {
   "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
-  "chapters/ch1-ember-bridge/src/js/49-p3-end.js": 1,
   "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 1,
-  "chapters/ch1-ember-bridge/src/js/88-cine-outro.js": 1,
   "chapters/ch2-silent-bells/src/js/17-decors.js": 2,
   "chapters/ch2-silent-bells/src/js/19-decor-recifs.js": 2,
   "chapters/ch2-silent-bells/src/js/20-decor-cale.js": 7,

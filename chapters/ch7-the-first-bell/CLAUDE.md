@@ -14,7 +14,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Phase III, partie 2, lot 1 : le Premier à nos côtés, sept sorts (`docs/decisions/2026-12-27-c7-umbryn-p2-code.md`)
 - [x] Phase III, partie 2, lot 2 : rages, ultime, voûte qui s'ouvre (`docs/decisions/2026-12-27-c7-umbryn-p2-rages.md`)
 - [x] Phase III, partie 2, lot 3 : Facile et Difficile (`docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md`)
-- [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
+- [x] Menu (le sommet vide sous la lune) et textes des trois phases
+- [ ] Intro et trois fins : images à valider (`80-cine`, blocs gris) ; septième palier
 
 ## Où est quoi (`src/js/`)
 - `10-montee.js` : les six salles, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_montee.py` depuis `docs/planches/src-c7-*`. Jamais retouché à la main : changer la planche, ou un crochet de l'outil. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.
@@ -26,6 +27,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - `14-umbryn2.js` : la deuxième partie (sept sorts, bras de bête, plaies, rages, ultime), fabriqué de même par `tools/c7_umbryn2.py`. Objet `C7D`. `46-umbryn2-tables.js` (`D3T`, `D3S`), `47-umbryn2.js`, `48-umbryn2-rendu.js` : ses temps, son combat, son image
 - `40-parties.js` : les trois parties de la phase III (`S.part`, `PARTIES[n]`) ; enchaînement, PV, reprise. Une partie neuve s'y inscrit depuis son fichier de combat.
 - `14-umbryn-final.js` : le final, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_umbryn3.py` depuis `docs/planches/src-c7-p3/partie3.js`. Jamais retouché à la main. Fabrique `C7F_`, objet `C7F`. `51-final-tables.js` : temps (`P3F`), choix (`P3C`), musique (`P3M`), toiles rendues (`P3V`). `53-final.js` : le combat et le choix. `55-final-rendu.js` : l'image. Test : `tests/ch7-p3-final.js`.
+- `60-menu-dessin.js` : le sommet du menu, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_menu.py` (`--cuire` repeint `images/menu.webp` et `menu-loin.webp`), jamais retouché à la main. Objet `C7N`. `61-menu-scene.js` : la scène, la fumée.
 - `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
 
 ## Brancher une phase
