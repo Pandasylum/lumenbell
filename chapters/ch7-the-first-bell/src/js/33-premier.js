@@ -66,6 +66,8 @@ function conclut(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],poids=
 /* son trait est arrivé : bloqué, notre contre passe ; raté, il baisse sa garde et rien ne lui revient */
 function conclutPare(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],k=p.contre;p.par.vu=1;p.par=null;if(!p.rate){k.n=LB.hitDmg(1,LB.perfSeries(p.taps,p.parf));return}
   p.contre=null;q.rp=T-q.tc;pose2(F,[[T,Object.assign({},F.P(T))],[T+.75,{...C.B0}]],T);const ici=L=>L.filter((a,i)=>!i||a[0]<T);F.av=ici(F.av);F.ar=ici(F.ar);F.grand.relit(T);F.chocs=ici(F.chocs);F.sec=F.sec.filter(s=>s[0]<T);p.sons=p.sons.filter(s=>s[0]<T);p.suite=gt+LB.recup('rate',q.s.pause)}
+/* où va le second coup d'un contre parfait : sa tête, ou, si le contre le demande (crit : [délai, plus bas]), le buste là où le recul l'aura mis */
+function cibleP(){const k=S.p.contre,z=k&&k.CT&&k.CT.crit,q=C7P.corps(S.p.F,heureP()+(z?z[0]:0));return z?[q.torse[0],q.torse[1]+z[1]]:q.tete}
 function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();if(k.R)S.p.us=k.R.r.u1;TF.coup(P[0],P[1],LB.motion.reduced());vies();
   if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p2out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,2,{hp:S.hp,final:false})}}
 /* ---------- la défaite ---------- son sort s'éteint, il abat sa hache sur nous, puis repose sa hallebarde (planche, « La défaite ») */
