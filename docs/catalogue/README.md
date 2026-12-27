@@ -19,6 +19,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 | Porte, vantaux, ferrures | ![](porte.webp) | `ch6-the-breach/14-decors.js#porteMur` | « Ok », 2026-12-25 |
 | Tour et rempart | ![](tour.webp) | `ch1-ember-bridge/22-p1-decor.js#tour` | « nickel », 2026-12-21 |
 | Plaie, cassure du corps | ![](plaie.webp) | `ch6-the-breach/18-elements.js#plaie`<br>`ch1-ember-bridge/27-plaies.js#PLAIES` | « c'est ça que je veux », 2026-12-26 |
+| Mains du Veilleur | ![](mains-veilleur.webp) | `shared/js/19-mains.js` | « main nickel », 2026-12-27 |
 | Mains et prise | ![](mains.webp) | `ch6-the-breach/11-kit6.js#main` | « exactement ce que je veux », 2026-12-26 |
 
 - **Tenir et relâcher** : la cour d'entraînement (`site/src/js/09-cour-jeu.js`) montre les six cas justes : ![](tenir.webp) En haut, réussi : le sort passe par-dessus (`LB.flot`) ou tourne autour. Au milieu, sans dôme : il traverse et touche ; relâché trop tôt : le dôme se brise, puis le sort touche. En bas, `LB.vortex` : la boule grossit avec ce qu'elle absorbe, jamais pour un saut, et repart dans la tête du boss ; relâchée trop tôt, elle retombe sur lui.

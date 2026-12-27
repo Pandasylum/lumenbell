@@ -39,6 +39,19 @@
     "decision": "docs/decisions/2026-12-27-anneau-colosse.md"
    }
   },
+  "mains-veilleur": {
+   "nom": "Mains du Veilleur",
+   "famille": "mains",
+   "dessin": [
+    "shared/js/19-mains.js"
+   ],
+   "image": "docs/catalogue/mains-veilleur.webp",
+   "accord": {
+    "date": "2026-12-27",
+    "mots": "main nickel",
+    "decision": "docs/decisions/2026-12-27-mains-veilleur.md"
+   }
+  },
   "chaine": {
    "nom": "Chaîne : maillons posés un à un",
    "famille": "fers",
@@ -431,6 +444,7 @@
   "loop": "",
   "lowMem": "ch6",
   "manette": "interne",
+  "mains": "ch1 ch2 ch3 ch4 ch5 ch6 ch7",
   "marteler": "ch1 ch2 ch3 ch4 ch5",
   "matiere": "",
   "mem": "",
