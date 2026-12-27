@@ -650,3 +650,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C7 (pas encore ouvert) : le menu a son décor, le sommet vide sous la pleine lune, une fumée légère qui sort du sol et un trône où personne n'est assis. Les textes de l'intro et des phases sont en place.
 - 27 déc. 2026 · C7 (pas encore ouvert) : les fantômes des anciens Veilleurs ont un vrai corps d'adulte, de longues jambes, une grande cape, leur arme plantée au sol. Le Colosse reste un nain trapu.
 - 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn sort du puits et tient le Premier au bout de ses fils. Six sorts lancés à travers lui ; on ne le blesse jamais, l'esprit du Veilleur tranche les fils qui le retiennent.
+- 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn entre en rage, puis lance son ultime : une flèche tranche le nœud et tous ses fils claquent. Quand sa main sort du puits, l'esprit du Veilleur la cloue et fauche les fils qui la tiennent.

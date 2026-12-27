@@ -2,14 +2,13 @@
 """C7, phase III : porte dans le jeu l'Umbryn et le Premier pris dans ses fils (docs/planches/src-c7-p3, partie 1), sans les recopier à la main.
 Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_umbryn.py [--cuire]
 Même recette que tools/c7_premier.py, dont il reprend les étapes : la planche est assemblée (build.py), tools/c7_arbre.js n'en garde que ce que le combat appelle, et chapters/ch7-the-first-bell/src/js/13-umbryn.js est écrit. --cuire peint aussi la salle au puits ouvert (images/10.webp) ; le ciel et les pièces qui bougent sont ceux de la phase II.
-Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer. Les rages et l'ultime de la partie 1 sont dans la planche, pas encore ici (HORS)."""
+Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer."""
 import sys,json,subprocess,importlib.util,re
 sys.dont_write_bytecode=True
 import c7_premier as P2_
 from c7_premier import R,C7,T,un
 P3=R/'docs/planches/src-c7-p3'
-RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,SAUT,EC,CL_,sol,RET,HACHE,acheve,regle,US_,UM,CL7,SUS,suspS,pantin,marion,etatF,depuis,HIT,OM,RY,MU,tireU,rendsU,APPELS'.split(',')
-SORTS=['chaineU','pendusU','lanterneU','espritU','mainS','nueeS','criS']
+RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,SAUT,EC,CL_,sol,RET,HACHE,acheve,regle,US_,UM,CL7,SUS,suspS,pantin,marion,etatF,depuis,HIT,OM,RY,MU,tireU,rendsU,RAGES,CAS,ND_,CE,neufs,APPELS'.split(',')
 def finale(js):
     """De la forme finale (parties 2 et 3), la partie 1 ne prend que les phalanges de la grande main et les nuits de l'Umbryn."""
     co=(R/'docs/planches/src-umbryn/colosse.js').read_text(encoding='utf-8');um=(R/'docs/planches/src-umbryn/umbryn.js').read_text(encoding='utf-8')
@@ -34,11 +33,6 @@ def main():
         (C7/'images/10.webp').write_bytes((T/'7.webp').read_bytes());print('images/10.webp',(T/'7.webp').stat().st_size)
     js=js[i+len(a):];m="\nconst US={};const C7=(()=>{\n";j=js.index(m)
     haut=finale(js[:j])+'\nconst US={};\n';bas=js[j+len(m):];bas=bas[:bas.index("const PLANS=[...S1.map(")]
-    # ---------- ce qui attend le lot des rages ----------
-    bas=un(bas,"Object.assign(SORTS,{criS,voleeS,cerneS});","Object.assign(SORTS,{criS});")
-    bas=un(bas,"Object.assign(SORTS,{chaineU,pendusU,lanterneU,espritU,mainS,nueeS,defS,abatS,cracheS,croixS,noeudS,cerneS});","Object.assign(SORTS,{chaineU,pendusU,lanterneU,espritU,mainS,nueeS});")
-    k=bas.index("Object.assign(cerneS,{contre:");bas=bas[:k]+bas[bas.index("\n",k)+1:]
-    bas=un(bas,"ARC.P=[416,100];","")
     # ---------- les trois étapes de la phase II ----------
     haut=P2_.sommet(haut,0);bas=P2_.direct(adapte(bas));haut,bas=P2_.calques(haut,bas)
     # soulevé, ses pieds suivent les fils : lu à chaque pas
