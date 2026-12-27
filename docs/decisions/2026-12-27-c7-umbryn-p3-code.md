@@ -23,8 +23,8 @@ Les huit attaques et le choix se jouent d'après la planche validée `docs/planc
 - Sur écran large, le bras, la nuit, les éclairs et les ailes du Dragon vont jusqu'au bord ; la planche s'arrêtait à 960.
 - La page de la planche n'est pas refabriquée : `partie3.js` a reçu les prises du jeu (`DIRECT`), sans effet sur elle.
 
-## Retouches après relecture (seconde PR, planche `docs/planches/c7-final-retouches.jpg`)
-- Bâton de la Désenchaînée (Kevin, 27 déc. : « le baton de l'esprit de la désenchainée à reprendre d'ailleurs, pas très beau en C7 ») : fût de fer rond et martelé, prise de cuir, boucle de lanterne rompue, chaîne arrachée. Une seule pièce, `baton5` (`src-c7-premier/portraits.js`), pour le portrait, le fantôme et l'esprit. Le portrait validé change donc aussi, de ce seul objet.
+## Retouches après relecture (planche `docs/planches/c7-final-retouches.jpg`)
+- Bâton de la Désenchaînée (Kevin, 27 déc. : « le baton de l'esprit de la désenchainée à reprendre d'ailleurs, pas très beau en C7 ») : fût de fer rond et martelé, prise de cuir, boucle de lanterne rompue, chaîne arrachée. Une seule pièce, `baton5` (`src-c7-premier/portraits.js`), pour le portrait, le fantôme et l'esprit. Le portrait validé change donc aussi, de ce seul objet. Validé par Kevin le 27 déc., 16 h 04 UTC, portrait compris : « oui bien mieux :D ».
 - Esprits : la cape retombe sur la jambe repliée ; la main tendue tient en entier dans son calque (elle était coupée chez presque tous) et la lumière part de la paume ; l'aile du Dragon monte pour la dégager.
 - Attaque 3 : les deux gerbes de fils se dressent, visent, puis se déplient, sans boucle. Temps inchangés.
 - Le choix est essayé à la souris, au doigt et à la manette ; l'Épreuve se joue jusqu'au bilan, sans choix.
