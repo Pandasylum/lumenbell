@@ -34,6 +34,7 @@ js/55-final-rendu.js
 js/46-umbryn2-tables.js
 js/47-umbryn2.js
 js/48-umbryn2-rendu.js
+js/60-menu-dessin.js
 js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js
