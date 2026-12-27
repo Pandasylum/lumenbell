@@ -9,9 +9,11 @@ const P3T={
   colonne:.14,        /* le bouclier brisé, la colonne met ce temps à nous atteindre */
   fin:.16,            /* du dernier appui à la colonne qui recule */
   cede:.42,           /* un fil s'effiloche avant de casser */
-  ouvre:.9,           /* le nœud de la paume reste ouvert */
+  ouvre:P2R.ouvre,    /* le nœud, de la paume ou de l'ultime, reste ouvert (règle des C6 et C7) */
   pose:.5,            /* quand nous tombons, ses fils le reposent */
   ko:.3};             /* de la fin du dernier contre à la carte */
 /* deux sorts au plus en Normal, et seulement les suites de la planche. Facile et Difficile jouent la même chose en attendant leur lot */
 const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],suites:[['nueeS','chaineU'],['espritU','lanterneU'],['pendusU','mainS']],deux:.5};
-const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine}};
+/* à l'ultime, seuls ces fils-là restent cassés : pour les autres, il en redescend un neuf */
+const P3U=[1,3];
+const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};

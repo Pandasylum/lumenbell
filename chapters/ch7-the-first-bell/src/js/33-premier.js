@@ -61,9 +61,9 @@ function jugeP(){const p=S.p,pl=S.pl,x=suivantP();
     else rateP(g);if(S.mode!=='play')return}
   if(p.G.every(g=>g.res))p.R?conclutR():p.par?conclutPare():conclut()}
 /* tout est joué : notre contre, ou la pause d'un raté */
-function conclut(){const p=S.p,F=p.F,C=kit(),T=heureP(),q=p.L[p.L.length-1],poids=q.s.pause;p.G=p.G.map(g=>Object.assign(g,{vu:1}));p.joue=false;
+function conclut(){if(S.ph===3&&jeu3().conclut())return;const p=S.p,F=p.F,C=kit(),T=heureP(),q=p.L[p.L.length-1],poids=q.s.pause;p.G=p.G.map(g=>Object.assign(g,{vu:1}));p.joue=false;
   if(p.rate){if(S.ph===3)jeu3().part(q);p.suite=Math.max(p.o+p.fin,gt+LB.recup('rate',poids));return}
-  /* en Difficile, après sa première rage, il pare nos éclats : le même dôme que le nôtre, puis un trait à bloquer, et le contre passe (planche, « Il pare ») */const pare=S.dk==='hard'&&p.us>0&&q.n==='eclats',CT=q.CT=pare?C.pareC:q.s.contre,g=p.G[p.G.length-1],vor=g.vortex&&S.ph===2,tc=vor?T:q.t0+q.s.dur+(q.s.apres||0);
+  /* en Difficile, après sa première rage, il pare nos éclats : le même dôme que le nôtre, puis un trait à bloquer, et le contre passe (planche, « Il pare ») */const pare=S.dk==='hard'&&p.us>0&&q.n==='eclats',CT=q.CT=pare?C.pareC:S.ph===3?jeu3().contre(q):q.s.contre,g=p.G[p.G.length-1],vor=g.vortex&&S.ph===2,tc=vor?T:q.t0+q.s.dur+(q.s.apres||0);
   /* sa pose quitte le sort pour la suite du contre ; ses pas de même */
   const K=F.keys.filter(k=>k[0]<Math.min(tc+.02,T+.001)||!vor&&k[0]<tc+.02);if(vor)K.push([T+.002,Object.assign({},F.P(T))]);K.push(...decale(CT.clesH,tc).filter(k=>k[0]>K[K.length-1][0]+.001));pose2(F,K,T);
   F.av=F.av.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.av,tc));F.ar=F.ar.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.ar,tc));F.grand.relit(T);
