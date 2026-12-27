@@ -18,5 +18,6 @@ Planche `docs/planches/c7-umbryn-partie2.html`, rien dans le jeu.
 ## Inchangé
 Gestes, temps et contacts des quatre sorts. Aucun nom de bête à l'écran.
 
-## À juger
-L'ancre rattachée à la main, le souffle, la masse, et l'épaule des quatre. L'ancienne version reste dans la page, groupe « Avant ».
+## Validé
+Les quatre armes et leur épaule, le 27 déc. 2026 à 8 h 45 UTC : « Ok, tu gères bien l'animation fluide, beau raccord mais ça semble bien ».
+Le passage de la main à la bête n'est jamais un fondu : sa main s'élance hors du cadre par le haut, le bras de la bête replonge du même endroit, et l'inverse au contre. Temps des sorts inchangés. L'ancienne version reste dans la page, groupe « Avant ».

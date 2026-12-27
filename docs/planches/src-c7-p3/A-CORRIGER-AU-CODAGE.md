@@ -35,3 +35,4 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 - Le passage vers l'œil géant de la partie 3 n'est pas dessiné : la salle est ouverte, mais il reste une coupe.
 - Dessin lourd (150 à 400 ms par image sur la planche) : à alléger, surtout pour le téléphone.
 - Armes des tours perdues : jamais vues à vitesse réelle ni sur téléphone ; à l'ancre, l'attache de l'épaule s'efface quand la vague passe devant le torse.
+- Contre de l'ancre : sa vague passe à la vague commune (`LB.matiere.vague`, PR 702).
