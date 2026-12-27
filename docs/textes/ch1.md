@@ -71,113 +71,107 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 65 | Arena: the Watcher and the winged Ember Colossus face each other at the bottom of the Foundry | Arène du combat : le Veilleur et le Colosse de braise ailé s'affrontent au fond de la Fonderie |
 | 66 | Arena: the Watcher faces the Ember Colossus at the top of the snowy Watchers' Bell Tower | Arène du combat : le Veilleur face au Colosse de braise au sommet enneigé du Clocher des Veilleurs |
 | 67 | Phase II. The Foundry. The button now dodges. | Phase II. La Fonderie. Le bouton sert maintenant à esquiver. |
-| 68 | RAGE! | RAGE ! |
-| 69 | ENRAGED | ENRAGEMENT |
-| 70 | Final assault: the Colossus will use his three attacks in a row. | Dernier assaut : le Colosse va enchaîner ses trois attaques. |
-| 71 | The Colossus flies into a rage. Each attack will end with a swing of his flaming tail. | Le Colosse s'enrage. Une queue enflammée terminera chaque attaque. |
-| 72 | , then a tail sweep. | , balayage de queue à suivre. |
-| 73 | , then a tail strike. | , coup de queue à suivre. |
-| 74 | The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down! | Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent ! |
-| 75 | The Colossus roars: pieces of the bridge rain down! | Le Colosse rugit : les débris du pont pleuvent d'en haut ! |
-| 76 | Struck down at the bottom of the Foundry. Defeat. | Terrassé au fond de la Fonderie. Défaite. |
-| 77 | Hit. | Touché. |
-| 78 | Perfect dodge. Counterattack! | Esquive parfaite. Riposte ! |
-| 79 | Combo dodged. The Watcher focuses. | Enchaînement esquivé. Le Veilleur se concentre. |
-| 80 | Counterattack landed. | Riposte réussie. |
-| 81 | Counterattack landed. | Riposte réussie. |
-| 82 | Phase II cleared | Phase II terminée |
-| 83 | Defeat · Phase II | Défaite · Phase II |
-| 84 | The Colossus | Le Colosse |
-| 85 | Struck down at the bottom of the Foundry. | Terrassé au fond de la Fonderie. |
-| 86 | Dodges  | Esquives  |
-| 87 |  · Perfects  |  · Parfaits  |
-| 88 |  · Hits taken  |  · Coups subis  |
-| 89 | The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky. | Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel. |
-| 90 | The Watcher falls at the bottom of the Foundry, and his light goes out with him. | Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui. |
-| 91 | Continue | Continuer |
-| 92 | Retry Phase II | Réessayer la phase II |
-| 93 | The lantern's beam pierces the Colossus's chest. | Le rayon de la lanterne transperce le torse du Colosse. |
-| 94 | The Colossus plunges toward the great furnace. | Le Colosse plonge vers le grand four. |
-| 95 | The Colossus bursts from the furnace, wings spread! | Le Colosse jaillit du four, ailes déployées ! |
-| 96 | War hammer | Marteau de guerre |
-| 97 | Ember hail | Grêle de braise |
-| 98 | Charge, stomp and geyser | Charge, piétinement et geyser |
-| 99 | Ball and Chain | La boule enchaînée |
-| 100 | Hammer combo | Combo de marteau |
-| 101 | Flame breath | Souffle de flamme |
-| 102 | Claws | Griffes |
-| 103 | Falling stones | Chute de pierres |
-| 104 | Wing waves | Ondes d'ailes |
-| 105 | Roar: the tower shakes | Cri : le Clocher tremble |
-| 106 | Death rattle | Râle d'agonie |
-| 107 | Fury | Fureur |
-| 108 | Blaze | Embrasement |
-| 109 | Ember fury | Fureur de braise |
-| 110 | Chain dance | Danse des chaînes |
-| 111 | Final blaze | Embrasement final |
-| 112 | Phase III. The Bell Tower. The button raises your guard to block. | Phase III. Le Clocher. Le bouton lève ta garde pour bloquer. |
-| 113 | Four Throws | Quatre lancers |
-| 114 | Double Throw | Double lancer |
-| 115 | Roar: the tower shakes | Cri : le Clocher tremble |
-| 116 | Struck down at the top of the tower. Defeat. | Terrassé au sommet du Clocher. Défaite. |
-| 117 | Hit. | Touché. |
-| 118 | Combo blocked. The Watcher rings the great bell! | Combo bloqué. Le Veilleur fait sonner la grande cloche ! |
-| 119 | Perfect block. Counterattack! | Blocage parfait. Riposte ! |
-| 120 | Counterattack landed. | Riposte réussie. |
-| 121 | With a dying cry, the Colossus gets all his health back. | Ultime cri d'agonie : le Colosse récupère toute sa vie. |
-| 122 | The bell calls lightning down on the Colossus. | La cloche appelle la foudre sur le Colosse. |
-| 123 | The Colossus collapses. Victory. | Le Colosse s'effondre. Victoire. |
-| 124 | Counterattack landed. | Riposte réussie. |
-| 125 | The Colossus is back, fiercer than ever. | Le Colosse est de retour, plus féroce encore. |
-| 126 | Total time | Temps total |
-| 127 | Hits taken | Coups subis |
-| 128 | Attempts | Essais |
-| 129 | Phase I | Phase I |
-| 130 | Phase II | Phase II |
-| 131 | Phase III | Phase III |
-| 132 | Blocks | Blocages |
-| 133 | Dodges | Esquives |
-| 134 | Perfects | Parfaits |
-| 135 | New record! | Nouveau record ! |
-| 136 | Best time | Meilleur temps |
-| 137 | End of Chapter I · Next: Silent Bells | Fin du chapitre I · À suivre : Silent Bells |
-| 138 | Victory · Phase III | Victoire · Phase III |
-| 139 | Defeat · Phase III | Défaite · Phase III |
-| 140 | The fire has gone out. | Le feu s'est éteint. |
-| 141 | The Colossus collapses. | Le Colosse s'effondre. |
-| 142 | Struck down at the top of the tower. | Terrassé au sommet du Clocher. |
-| 143 | Blocks  | Blocages  |
-| 144 |  · Perfects  |  · Parfaits  |
-| 145 |  · Hits taken  |  · Coups subis  |
-| 146 | The Colossus has turned to black stone, facing the bell. In his open hand lies a link of chain, carved with a name that has been erased. In the light of the beacon, the Watcher looks at him for a long time. | Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps. |
-| 147 | The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch. | Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore. |
-| 148 | Snow covers the Watcher. At the top of the Bell Tower, the Colossus rules alone, and his fire will never go out again. | La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus. |
-| 149 | Back to menu | Retour au menu |
-| 150 | Replay from Phase I | Rejouer depuis la phase I |
-| 151 | Retry Phase III | Réessayer la phase III |
-| 152 | Trial by Fire · Complete | Épreuve du feu · Terminée |
-| 153 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
-| 154 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
-| 155 | Phase I · The Bridge | Phase I · Le pont |
-| 156 | The last watch. | La dernière veille. |
-| 157 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |
-| 158 | Start | Commencer |
-| 159 | Phase I. | Phase I. |
-| 160 | Retry | Réessayer |
-| 161 | Give up? | Abandonner ? |
-| 162 | Press Retry again to give up this run and start over from Phase I. | Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I. |
-| 163 | Phase I. New attempt. | Phase I. Nouvel essai. |
-| 164 | `en` | `fr` |
-| 165 | `en` | `fr` |
-| 166 | CHAPTER I · EMBER BRIDGE | CHAPITRE I · EMBER BRIDGE |
-| 167 (6 s) | For a thousand winters, the mountain has burned beneath its stone. | Depuis mille hivers, la montagne brûle sous sa pierre. |
-| 168 (7 s) | In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry that everyone has forgotten, even those who keep watch. | Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent. |
-| 169 (7 s) | On the bridge stands a lone figure: the Watcher, from an order that protects the Bound Spires. His lantern lives and dies with him. | Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui. |
-| 170 (9.5 s) | Tonight, a chain gives way beneath the mountain. The Ember Colossus climbs toward the light. | Cette nuit, une chaîne cède sous la montagne. Le Colosse de braise remonte vers la lumière. |
-| 171 (7.5 s) | If the Watcher falls, the fire will reach the villages. | Si le Veilleur tombe, le feu atteindra les villages. |
-| 172 (9.5 s) | The great bell has gone silent. At the top of the Bell Tower, the Ember Colossus is now just a statue of black stone, kneeling before the bell. The Watcher has lit the beacon, and it keeps watch over him. | La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui. |
-| 173 (6.5 s) | In the valleys, the villages are still asleep. They will never know what happened above their roofs that night. | Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits. |
-| 174 (9.5 s) | One by one, the Bound Spires answered the call. From peak to peak, their bells carried the news across the mountains, and beneath every tower, the stone trembled. | Une à une, les Flèches liées ont répondu à l'appel. De sommet en sommet, leurs cloches ont porté la nouvelle à travers les montagnes, et sous chaque tour, la pierre a tremblé. |
-| 175 (8 s) | Every bell answered. All but one. Far out at sea, the Drowned Lighthouse stayed silent, as if the depths had silenced it. | Toutes les cloches ont répondu. Toutes, sauf une. Au large, le Phare Noyé est resté muet, comme si les profondeurs lui avaient imposé le silence. |
-| 176 (6 s) | At dawn, lantern in hand, the Watcher set out for the coast. | À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte. |
-| 177 (7 s) | Chapter II · Silent Bells. To be continued. | Chapitre II · Silent Bells. À suivre. |
+| 68 | Final assault. | Dernier assaut. |
+| 69 | The Colossus flies into a rage. Each attack will end with a swing of his flaming tail. | Le Colosse s'enrage. Une queue enflammée terminera chaque attaque. |
+| 70 | , then a tail sweep. | , balayage de queue à suivre. |
+| 71 | , then a tail strike. | , coup de queue à suivre. |
+| 72 | The Colossus roars again. His tail will now sweep twice after each attack. Debris rains down! | Le Colosse rugit à nouveau. Sa queue balaiera deux fois après chaque attaque. Des débris pleuvent ! |
+| 73 | The Colossus roars: pieces of the bridge rain down! | Le Colosse rugit : les débris du pont pleuvent d'en haut ! |
+| 74 | Struck down at the bottom of the Foundry. Defeat. | Terrassé au fond de la Fonderie. Défaite. |
+| 75 | Hit. | Touché. |
+| 76 | Perfect dodge. Counterattack! | Esquive parfaite. Riposte ! |
+| 77 | Combo dodged. The Watcher focuses. | Enchaînement esquivé. Le Veilleur se concentre. |
+| 78 | Counterattack landed. | Riposte réussie. |
+| 79 | Counterattack landed. | Riposte réussie. |
+| 80 | Phase II cleared | Phase II terminée |
+| 81 | Defeat · Phase II | Défaite · Phase II |
+| 82 | The Colossus | Le Colosse |
+| 83 | Struck down at the bottom of the Foundry. | Terrassé au fond de la Fonderie. |
+| 84 | Dodges  | Esquives  |
+| 85 |  · Perfects  |  · Parfaits  |
+| 86 |  · Hits taken  |  · Coups subis  |
+| 87 | The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky. | Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel. |
+| 88 | The Watcher falls at the bottom of the Foundry, and his light goes out with him. | Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui. |
+| 89 | Continue | Continuer |
+| 90 | Retry Phase II | Réessayer la phase II |
+| 91 | The lantern's beam pierces the Colossus's chest. | Le rayon de la lanterne transperce le torse du Colosse. |
+| 92 | The Colossus plunges toward the great furnace. | Le Colosse plonge vers le grand four. |
+| 93 | The Colossus bursts from the furnace, wings spread! | Le Colosse jaillit du four, ailes déployées ! |
+| 94 | War hammer | Marteau de guerre |
+| 95 | Ember hail | Grêle de braise |
+| 96 | Charge, stomp and geyser | Charge, piétinement et geyser |
+| 97 | Ball and Chain | La boule enchaînée |
+| 98 | Hammer combo | Combo de marteau |
+| 99 | Flame breath | Souffle de flamme |
+| 100 | Claws | Griffes |
+| 101 | Falling stones | Chute de pierres |
+| 102 | Wing waves | Ondes d'ailes |
+| 103 | Death rattle | Râle d'agonie |
+| 104 | Chain dance | Danse des chaînes |
+| 105 | Phase III. The Bell Tower. The button raises your guard to block. | Phase III. Le Clocher. Le bouton lève ta garde pour bloquer. |
+| 106 | Four Throws | Quatre lancers |
+| 107 | Double Throw | Double lancer |
+| 108 | Final assault. | Dernier assaut. |
+| 109 | Final blaze | Embrasement final |
+| 110 | Struck down at the top of the tower. Defeat. | Terrassé au sommet du Clocher. Défaite. |
+| 111 | Hit. | Touché. |
+| 112 | Combo blocked. The Watcher rings the great bell! | Combo bloqué. Le Veilleur fait sonner la grande cloche ! |
+| 113 | Perfect block. Counterattack! | Blocage parfait. Riposte ! |
+| 114 | Counterattack landed. | Riposte réussie. |
+| 115 | With a dying cry, the Colossus gets all his health back. | Ultime cri d'agonie : le Colosse récupère toute sa vie. |
+| 116 | The bell calls lightning down on the Colossus. | La cloche appelle la foudre sur le Colosse. |
+| 117 | The Colossus collapses. Victory. | Le Colosse s'effondre. Victoire. |
+| 118 | Counterattack landed. | Riposte réussie. |
+| 119 | The Colossus is back, fiercer than ever. | Le Colosse est de retour, plus féroce encore. |
+| 120 | Total time | Temps total |
+| 121 | Hits taken | Coups subis |
+| 122 | Attempts | Essais |
+| 123 | Phase I | Phase I |
+| 124 | Phase II | Phase II |
+| 125 | Phase III | Phase III |
+| 126 | Blocks | Blocages |
+| 127 | Dodges | Esquives |
+| 128 | Perfects | Parfaits |
+| 129 | New record! | Nouveau record ! |
+| 130 | Best time | Meilleur temps |
+| 131 | End of Chapter I · Next: Silent Bells | Fin du chapitre I · À suivre : Silent Bells |
+| 132 | Victory · Phase III | Victoire · Phase III |
+| 133 | Defeat · Phase III | Défaite · Phase III |
+| 134 | The fire has gone out. | Le feu s'est éteint. |
+| 135 | The Colossus collapses. | Le Colosse s'effondre. |
+| 136 | Struck down at the top of the tower. | Terrassé au sommet du Clocher. |
+| 137 | Blocks  | Blocages  |
+| 138 |  · Perfects  |  · Parfaits  |
+| 139 |  · Hits taken  |  · Coups subis  |
+| 140 | The Colossus has turned to black stone, facing the bell. In his open hand lies a link of chain, carved with a name that has been erased. In the light of the beacon, the Watcher looks at him for a long time. | Le Colosse est figé dans la pierre noire, face à la cloche. Dans sa main ouverte, un anneau de chaîne gravé d'un nom effacé. Sous la lumière du fanal, le Veilleur le contemple longtemps. |
+| 141 | The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch. | Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore. |
+| 142 | Snow covers the Watcher. At the top of the Bell Tower, the Colossus rules alone, and his fire will never go out again. | La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus. |
+| 143 | Back to menu | Retour au menu |
+| 144 | Replay from Phase I | Rejouer depuis la phase I |
+| 145 | Retry Phase III | Réessayer la phase III |
+| 146 | Trial by Fire · Complete | Épreuve du feu · Terminée |
+| 147 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
+| 148 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |
+| 149 | Phase I · The Bridge | Phase I · Le pont |
+| 150 | The last watch. | La dernière veille. |
+| 151 | The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back. | Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas. |
+| 152 | Start | Commencer |
+| 153 | Phase I. | Phase I. |
+| 154 | Retry | Réessayer |
+| 155 | Give up? | Abandonner ? |
+| 156 | Press Retry again to give up this run and start over from Phase I. | Rappuie sur Réessayer pour abandonner la partie et repartir de la phase I. |
+| 157 | Phase I. New attempt. | Phase I. Nouvel essai. |
+| 158 | `en` | `fr` |
+| 159 | `en` | `fr` |
+| 160 | CHAPTER I · EMBER BRIDGE | CHAPITRE I · EMBER BRIDGE |
+| 161 (6 s) | For a thousand winters, the mountain has burned beneath its stone. | Depuis mille hivers, la montagne brûle sous sa pierre. |
+| 162 (7 s) | In the valleys below, the villages sleep, kept safe by a single stone bridge. Beneath its arch lies a foundry that everyone has forgotten, even those who keep watch. | Dans les vallées, les villages dorment, à l'abri d'un unique pont de pierre. Sous son arche dort une fonderie oubliée de tous, même de ceux qui veillent. |
+| 163 (7 s) | On the bridge stands a lone figure: the Watcher, from an order that protects the Bound Spires. His lantern lives and dies with him. | Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui. |
+| 164 (9.5 s) | Tonight, a chain gives way beneath the mountain. The Ember Colossus climbs toward the light. | Cette nuit, une chaîne cède sous la montagne. Le Colosse de braise remonte vers la lumière. |
+| 165 (7.5 s) | If the Watcher falls, the fire will reach the villages. | Si le Veilleur tombe, le feu atteindra les villages. |
+| 166 (9.5 s) | The great bell has gone silent. At the top of the Bell Tower, the Ember Colossus is now just a statue of black stone, kneeling before the bell. The Watcher has lit the beacon, and it keeps watch over him. | La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui. |
+| 167 (6.5 s) | In the valleys, the villages are still asleep. They will never know what happened above their roofs that night. | Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits. |
+| 168 (9.5 s) | One by one, the Bound Spires answered the call. From peak to peak, their bells carried the news across the mountains, and beneath every tower, the stone trembled. | Une à une, les Flèches liées ont répondu à l'appel. De sommet en sommet, leurs cloches ont porté la nouvelle à travers les montagnes, et sous chaque tour, la pierre a tremblé. |
+| 169 (8 s) | Every bell answered. All but one. Far out at sea, the Drowned Lighthouse stayed silent, as if the depths had silenced it. | Toutes les cloches ont répondu. Toutes, sauf une. Au large, le Phare Noyé est resté muet, comme si les profondeurs lui avaient imposé le silence. |
+| 170 (6 s) | At dawn, lantern in hand, the Watcher set out for the coast. | À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte. |
+| 171 (7 s) | Chapter II · Silent Bells. To be continued. | Chapitre II · Silent Bells. À suivre. |

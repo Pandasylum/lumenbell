@@ -4,7 +4,7 @@ function duelF(b){const B=LB.marteler;b.vif=t=>{const V=B.arme({}),M=S.p.fx.mar,
     B.bras(V,n,n/b.but,M?Math.max(0,gt-(n?L[n-1]:M.t0)):0);V.L=b.tc.slice(0,n);V.k*=.42+.58*Math.pow(C7F.w(t,b.t,b.t1),1.3);return V}}
 /* notre Veilleur : les poses communes, à l'heure de nos gestes ; pendant le contre, celles de la planche (F.H) */
 function vivF(c,t,a,F){const p=S.p,x=p.fx,C=C7F,X=C.HX,Y=C.GY,w=C.w,pl=S.pl,d=S.dome,G=p.G,B=LB.marteler;let pose='idle',o={},dx=0,sh=.38,mart=null;
-  if(p.mort!=null){LB.watcherShadow(c,X,Y,.38);const l=LB.drawWatcher(c,X,Y,'chute',a,{id:'p',lanternCol:'#ffe066'});return{l:l&&l.lx!=null?[l.lx,l.ly]:null}}
+  if(p.mort!=null){LB.watcherShadow(c,X,Y,.38);const l=LB.drawWatcher(c,X,Y,'chute',a,{id:'p',lanternCol:LB.WATCHER_T.lantern.idle});return{l:l&&l.lx!=null?[l.lx,l.ly]:null}}
   const H=F.H&&F.H.find(h=>t>=h.t&&t<h.t+h.d),sg=G.find(g=>g.k==='saut'&&g.app!=null&&gt-g.app<P3F.fen[S.dk]+1),R=C.SAUT;
   /* sauté tôt, il reste en l'air jusqu'à ce que le coup soit passé */const ds=sg?Math.max(R[0]+R[1],sg.b.t-(t-(gt-sg.app))+R[1]):0,sa=sg&&LB.saut(gt-sg.app,ds,R[2]);
   const pc=G.find(g=>g.k==='percer'),m=G.find(g=>g.k==='mart');
@@ -15,7 +15,7 @@ function vivF(c,t,a,F){const p=S.p,x=p.fx,C=C7F,X=C.HX,Y=C.GY,w=C.w,pl=S.pl,d=S.
   else if(d.t0!=null&&gt-d.t0>=LB.HERO_T.release.min){pose='hold';o={k:1}}
   else if(pl.s==='act'&&pl.g==='block'||d.t0!=null){pose='block';o={k:Math.min(1,pl.t/LB.WATCHER_T.raise)}}
   if(pl.deny>0)o.lanternCol=LB.watcherLanternCol(pl);
-  c.save();c.translate(dx,0);LB.watcherShadow(c,X,Y,sh);const l=LB.drawWatcher(c,X,Y,pose,a,{id:'p',lanternCol:'#ffe066',...o});c.restore();
+  c.save();c.translate(dx,0);LB.watcherShadow(c,X,Y,sh);const l=LB.drawWatcher(c,X,Y,pose,a,{id:'p',lanternCol:LB.WATCHER_T.lantern.idle,...o});c.restore();
   if(pose==='block'&&d.t0==null)LB.drawBlock(c,X,Y,pl.t,LB.hero.dur('block').act);
   if(mart){const z=t-mart.t1,rep=x.mar?(gt-x.mar.vu)*B.BRAS.brise/P3F.brise[S.dk]:0;c.save();c.globalAlpha*=1-w(z,.05,.25);B.bouclier(c,X,Y,gt,{u:t-mart.t+.2,rep:z<0?rep:null});c.restore()}
   const g=G.find(g=>g.k==='tenir'&&(!g.res||gt-(g.fini||g.mal||gt)<.4));LB.tenir.dessine(c,X,Y,d,gt,g&&g.b.ca!=null?g.b.ca:-.4);

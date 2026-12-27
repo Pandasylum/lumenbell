@@ -2452,7 +2452,7 @@ const {ez,cl,lp,T,TAU,lueur,rn}=K6,
  umb=f=>{K6.R.nuit=NB;f();K6.R.nuit=NU},
  VX=208;
 const mixte=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(lp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),k)).toString(16).padStart(2,'0')).join('');
-const veil=(c,x,t,k)=>{c.fillStyle='rgba(3,2,8,.45)';c.beginPath();c.ellipse(x,GY+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,GY,'idle',t,{id:'p',lanternCol:mixte('#ffe066','#ffffff',k==null?1:k)})};
+const veil=(c,x,t,k)=>{c.fillStyle='rgba(3,2,8,.45)';c.beginPath();c.ellipse(x,GY+1,42,5,0,0,7);c.fill();LB.drawWatcher(c,x,GY,'idle',t,{id:'p',lanternCol:mixte(LB.WATCHER_T.lantern.idle,'#ffffff',k==null?1:k)})};
 const bosse=(t,a,b,c,d)=>ez(cl((t-a)/(b-a)))*(1-ez(cl((t-c)/(d-c))));
 const R_T=[
  {lab:'La dernière chaîne',d:24,ev:[[.5,'La chaîne tire'],[2.4,'Elle cède'],[3,'Il s’arrache au puits'],[4.7,'Le noir recouvre tout'],[7.4,'L’œil s’ouvre'],[11,'Les mains se referment'],[13.2,'Tous les yeux']]},
@@ -2572,7 +2572,7 @@ function veilleur(c,F,t,a){let ps='idle',o={},dx=0,dome=null,garde=null,haut=0,m
   for(const h of F.mals||(F.mal?[F.mal]:[])){const d=t-h;if(d>=0&&d<.95){dome=null;garde=null;const e=Math.exp(-d*3.2);dx=-44*(1-Math.exp(-d*9))*(1-sm(w(d,.5,.95)));ps='hurt';o={k:sm(1-w(d,.1,.95)),rot:-.2*e}}}
   if(F.tard&&t>F.tard-.13&&t<F.tard)dome=sm(w(t,F.tard-.13,F.tard-.02));else if(F.brise!=null&&t>=F.brise&&t<F.brise+.3)dome=null;
   if(F.chute&&t>F.chute){ps='down';o={}}
-  c.save();c.translate(dx,0);c.fillStyle=`rgba(5,4,12,${.44-.24*haut/SAUT[2]})`;c.beginPath();c.ellipse(HX,GY+1,42-12*haut/SAUT[2],5,0,0,TAU);c.fill();const r=LB.drawWatcher(c,HX,GY,ps,a,{id:'p',lanternCol:'#ffe066',...o});c.restore();if(r&&r.lx!=null)l=[r.lx+dx,r.ly];
+  c.save();c.translate(dx,0);c.fillStyle=`rgba(5,4,12,${.44-.24*haut/SAUT[2]})`;c.beginPath();c.ellipse(HX,GY+1,42-12*haut/SAUT[2],5,0,0,TAU);c.fill();const r=LB.drawWatcher(c,HX,GY,ps,a,{id:'p',lanternCol:LB.WATCHER_T.lantern.idle,...o});c.restore();if(r&&r.lx!=null)l=[r.lx+dx,r.ly];
   return{l,dome,garde,mart,dx}}
 function defenses(c,F,t,a,v){if(v.mart)MA_.bouclier(c,v.mart,t,v.dx);if(v.garde)K.garde(c,HX,GY,v.garde[0],v.garde[1],{ch:v.garde[2]>=0?v.garde[2]:-1,tm:a,L:v.l});for(const b of F.beats)if(b.k==='tap'&&!b.rate&&!b.vide)K.arret(c,GARDE[0],b.y||GARDE[1],t-b.t,{sol:GY+3,seed:3+Math.round(b.t*10)%7});
   if(v.dome>0)K.dome(c,HX,GY,{a:v.dome,t:a,ca:(F.beats.find(b=>b.k==='tenir'&&t>b.de&&t<b.t+.3)||{}).ca||-.5,ch:F.beats.reduce((m,b)=>(b.coups||[]).reduce((m,h)=>t>=h&&t-h<.6?t-h:m,m),-1)});if(F.brise!=null)K.brise(c,HX,GY,RD,(t-F.brise)/LB.DOME_CRUSH,{bleu:1,ca:F.ca})}

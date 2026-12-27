@@ -52,7 +52,7 @@ const jambeA=(c,h,X,Y,L,f,leve)=>{const l=(SB[1]-94)/2,F=[X,Y-10],d=Math.hypot(F
 /* P.gl : la hampe file dans la main, vers sa pointe */const glisse=(P,h)=>[P.x+S(P.a)*(h||0)+S(P.a)*(P.gl||0),P.y-C(P.a)*(h||0)-C(P.a)*(P.gl||0)];
 /* la hampe se prolonge jusqu'au sol, sous ce que montre le portrait */
 const talon=(c,i,P)=>{if(!HA_[i])return;/* accroupi, il glisse dans la main : jamais sous le sol */const l=P.l||0,q=C(l+P.a),y=70+(P.dy||0)+P.x*S(l)+(P.y-70)*C(l),H=q>.2?Math.min(HA_[i],Math.max(100,(SB[i]+9-y)/q)):HA_[i];c.save();c.translate(P.x,P.y);c.rotate(P.a);const T=K6.T,b=i===1?86:76;
-  if(i===4){for(const [x0,x1,r,v] of [[-9,9,'fer',.05],[-7,7,'argent',.34],[-7,-3,'argent',.86]]){c.fillStyle=T(r,v);c.fillRect(x0,b,x1-x0,H-b)}c.fillStyle=T('fer',.3);c.fillRect(-11,H-9,22,9)}
+  if(i===4)PO.baton5(c,b,H,{talon:1});
   else{const x=i===2?2:0;for(const [w_,v,d] of i===2?[[8,.06,0],[6,.46,0],[1.6,.86,-2]]:[[7,.08,0],[5,.42,0],[1.4,.8,-1.4]])K6.ligne(c,[[x+d,b],[x*.4+d,H]],T('bois',v),w_);c.fillStyle=T('fer',.4);c.fillRect(x*.4-4.5,H-8,9,8)}c.restore()};
 /* il pose le corps dans le repère du dehors, puis rend ce qu'il a trouvé dans ce même repère */
 const mesure=(i,P)=>{const e=1/TB(i),Q={...P};if(e===1)return Q;for(const q of ['dx','dy','fx','fy','gx','gy'])Q[q]=(P[q]||0)*e;if(P.der)Q.der={...P.der,dx:(P.der.dx||0)*e};return Q};
@@ -60,14 +60,14 @@ function dessin(c,i,t,P,o,n){const z=TB(i);if(z===1)return corps(c,i,t,P,o,n);co
   c.save();c.translate(0,SOL);c.scale(z,z);c.translate(0,-SB[i]);const r=corps(c,i,t,Q,o,n);c.restore();for(const q in r)if(r[q])r[q]=dehors(i,...r[q]);return r}
 function corps(c,i,t,P,o,n){const SOL=SB[i],AD=i>0,DX=P.dx||0,DY=P.dy||0,SK=P.sk||0,TW=P.tw||1,Q_=P.der||P;const p=PO.LI[i],q=PO.VC[i],g=S(t*1.25+i),l=P.l,M=(x,y)=>{x=x*TW+(70-y)*SK;const a=l,X=x*C(a)-(y-70)*S(a),Y=70+x*S(a)+(y-70)*C(a);return[X+l*52+DX,Y+DY]};
   const rep=f=>{c.save();c.translate(l*52+DX,70+DY);c.rotate(l);c.transform(TW,0,-SK,1,0,0);c.translate(0,-70);c.scale(1,1+.004*g);f();c.restore()},pl=(u,k)=>S(t*1.15-u*2.4+k)*(3+3*n)*u,r=['nuit','nuit','vert','nuit','nuit','ombre'][i],L=[1.2,1.14,.98,.95,1.46,1.08][i],V=P.v||0;
-  const tomb=(x0,y0,x1,k,bas=SOL-7)=>{const a=M(x0,y0);if(AD)x1*=1.28;const q=x1+(Q_.dx||0)*.8;return[a,[lp(a[0],q,.35),lp(a[1],bas,.33)],[lp(a[0],q,.72)+pl(.7,k)+V*10,lp(a[1],bas,.68)-V*8],[q+pl(1,k)+V*26+((Q_.dx||0)-DX)*1.1,bas-V*20-Math.abs((Q_.dx||0)-DX)*.35]]};
+  const tomb=(x0,y0,x1,k,bas=SOL-7)=>{const a=M(x0,y0);if(AD)x1*=1.28;/* un genou à terre : la cape retombe sur la jambe repliée et couvre sa botte */const ge=AD&&x0>0?sm(w(DY,45,95)):0,q0=x1+(Q_.dx||0)*.8,q=lp(q0,Math.max(q0,22*L+P.gx+(x0>30?44:6)),ge);return[a,[lp(a[0],q,.35),lp(a[1],bas,.33)],[lp(a[0],q,.72)+pl(.7,k)+V*10,lp(a[1],bas,.68)-V*8],[q+pl(1,k)+V*26+((Q_.dx||0)-DX)*1.1,bas-V*20-Math.abs((Q_.dx||0)-DX)*.35]]};
   /* la cape, de l'épaule au sol, derrière lui */etoffe(c,[tomb(-40*L,-6,-52*L,0),tomb(-10*L,-14,-14*L,.6),tomb(18*L,-14,24*L,1.1),tomb(44*L,-6,64*L+10,1.7)],8,{r,seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});
   /* jambes et bottes : chaque botte a sa place au sol, le genou plie quand le bassin descend */const jambe=f=>{const h=M((f?-13:15)*L,82),X=(f?-22:22)*L+(f?P.fx:P.gx),Y=SOL+(f?P.fy:P.gy)-(f?0:5);if(AD)return jambeA(c,h,X,Y,L>1.3?1.2:L,f,f?P.fy:P.gy);const /* la cuisse va de la hanche au genou de la botte, entière : jamais une botte posée seule */kn=[X+(f?-2:3),Y-50];PR.os(c,h,kn,17*L*.85,15*L*.85,12,'acier7',f?.6:.56,0);c.save();c.translate(X,Y);c.rotate((f?P.fy:P.gy)*.012);c.scale(1.12*L*.9,1.05);pose_(c,f?PR.Q.bl:PR.Q.bp);c.restore()};jambe(0);jambe(1);
   /* le pan du tabard, long, ouvert sur les jambes */etoffe(c,[tomb(-29*L,60,-31*L,.2,SOL-(AD?90:34)),tomb(-3,64,-8,.7,SOL-(AD?80:28)),tomb(26*L,60,27*L,1.2,SOL-(AD?92:35))],6,{r:['ivoire','rouille','brun','page','nuit','obs'][i],seed:41+i,v:u=>.6-.2*u,pt:0,f:.7});
   rep(()=>{if(i===3){/* le col de feuillets */for(let j=0;j<8;j++){const u=j/7,a=lp(-2.75,-.35,u)+.02*S(t*1.2+j)+(u-.5)*.3*(P.ar||0),z=52+15*S(u*3.1);PO.plume(c,4,-12,a,z,8,.5+.3*(1-u)+(j%2)*.08)}}
     if(p.dosT){c.save();PO.tete_(c,p,t,0);p.dosT(c,t,.3);c.restore()}});
-  const libre=o.tend!=null,bA=brasArme(i,P);let bL,pend,mainL=null,lan=null;const eq=[-56,EL[i][1]+22+g*.8];
-  if(libre){const v=o.vL,f=sm(o.tend),A=EL[i],R0=i===3||i===4?null:p.br(t,.0)[1].q,q0=R0?[R0.x,R0.y]:[-46,66],h=[lp(q0[0],v[0],f),lp(q0[1],v[1],f)-10*S(Math.PI*f)],l1=LO[i]*.98,l2=LA[i]*1.1,d=Math.hypot(h[0]-A[0],h[1]-A[1]),z=Math.max(1,d/(l1+l2-1)),E=coude(A,h,l1*z,l2*z,-1),a=Math.atan2(h[1]-E[1],h[0]-E[0]);bL={A,E,q:{n:'repos',x:h[0],y:h[1],a:a*1+0,k:1.08,s:-1},o:OL[i],W:h};mainL=h;/* la lanterne passe de la main à la ceinture */if(R0)pend=[lp(R0.x,-30,f),lp(R0.y+3,62-.6*Math.max(0,DY),f),lp(LAN[i],.86,f)]}
+  const libre=o.tend!=null,bA=brasArme(i,P);let bL,pend,paume=null,mainL=null,lan=null;const eq=[-56,EL[i][1]+22+g*.8];
+  if(libre){const v=o.vL,f=sm(o.tend),A=EL[i],R0=i===3||i===4?null:p.br(t,.0)[1].q,q0=R0?[R0.x,R0.y]:[-46,66],h=[lp(q0[0],v[0],f),lp(q0[1],v[1],f)-10*S(Math.PI*f)],l1=LO[i]*.98,l2=LA[i]*1.1,d=Math.hypot(h[0]-A[0],h[1]-A[1]),z=Math.max(1,d/(l1+l2-1)),E=coude(A,h,l1*z,l2*z,-1),a=Math.atan2(h[1]-E[1],h[0]-E[0]);bL={A,E,q:{n:'repos',x:h[0],y:h[1],a:a*1+0,k:1.08,s:-1},o:OL[i],W:h};mainL=h;paume=[h[0]+C(a)*21,h[1]+S(a)*21];/* la lanterne passe de la main à la ceinture */if(R0)pend=[lp(R0.x,-30,f),lp(R0.y+3,62-.6*Math.max(0,DY),f),lp(LAN[i],.86,f)]}
   else if(i===4){const A=EL[4],h=[-60,104+g*.8],E=[-68,68];bL=PO.bras(A,E,'leve',{x:h[0],y:h[1],k:1.1,a:Math.PI-.2},OL[4])}
   else if(i!==3)bL=p.br(t,.0)[1];
   else bL=PO.bras(EL[3],[-48,62],'sous',{x:-26,y:78+g*.6,k:1.04,a:.95},OL[3]);
@@ -82,7 +82,7 @@ function corps(c,i,t,P,o,n){const SOL=SB[i],AD=i>0,DX=P.dx||0,DY=P.dy||0,SK=P.sk
     else if(i===4){MN.leve(c,bL.q.x,bL.q.y,bL.q.a,bL.q.k,bL.q.s,PO.pat(bL));PO.avbras(c,bL)}
     else{const q=bL.q,z=PO.pat(bL);MN.leve(c,q.x,q.y,q.a,q.k,q.s,{...z,part:1});PO.avbras(c,bL);lant(q.x,q.y+3,LAN[i]);MN.leve(c,q.x,q.y,q.a,q.k,q.s,{...z,part:2})}
     arme();PO.avant(c,bA)});
-  return{lan,main:mainL?M(...mainL):null,arme:M(P.x-S(-P.a)*-100,P.y)}}
+  return{lan,main:mainL?M(...mainL):null,paume:paume?M(...paume):null,arme:M(P.x-S(-P.a)*-100,P.y)}}
 /* un point du dehors, dans le repère du buste penché ; et l'inverse */const buste=(i,P,v)=>{const z=TB(i),a=-P.l,X=(v[0]-(P.dx||0))/z-P.l*52,Y=(v[1]-(P.dy||0)-SOL)/z+SB[i]-70;return[X*C(a)-Y*S(a),70+X*S(a)+Y*C(a)]},
  penche=(i,P,x,y)=>{const a=P.l,p=dehors(i,x*C(a)-(y-70)*S(a)+a*52,70+x*S(a)+(y-70)*C(a));return[p[0]+(P.dx||0),p[1]+(P.dy||0)]};
 const pose_=(c,L)=>K6.pose(c,L);let VU=null;
