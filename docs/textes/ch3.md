@@ -1,6 +1,6 @@
 # Textes du Chapitre III (EN / FR)
 
-Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous les appels `_(en, fr)`, dans l'ordre du script. `node tests/texts.js ch3` echoue si le jeu ne redonne pas exactement ce fichier. Texte en `code` : argument calcule (pas une chaine simple). Les onomatopees (identiques dans les deux langues) ne passent pas par `_()`.
+Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous les appels `_(en, fr)` et les légendes des films (table `CAP`), dans l'ordre du script. `node tests/texts.js ch3` echoue si le jeu ne redonne pas exactement ce fichier. Texte en `code` : argument calcule (pas une chaine simple). Les onomatopees (identiques dans les deux langues) ne passent pas par `_()`.
 
 | # | Anglais | Français |
 |---|---|---|
@@ -27,7 +27,7 @@ Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous
 | 21 | Defeat · Phase III | Défaite · Phase III |
 | 22 | Defeat · Phase II | Défaite · Phase II |
 | 23 | Defeat · Phase I | Défaite · Phase I |
-| 24 | Trial: one death sends you back to Phase I. | Épreuve : une mort te renvoie à la phase I. |
+| 24 | A single death sends you back to Phase I. | Une seule mort te renvoie à la phase I. |
 | 25 | Restart | Recommencer |
 | 26 | Retry phase | Réessayer la phase |
 | 27 | Phase III cleared | Phase III terminée |
@@ -45,3 +45,13 @@ Genere par `node tests/texts.js ch3 --write` depuis `site/ch3/index.html` : tous
 | 39 | New record.  | Nouveau record.  |
 | 40 | Play again | Rejouer |
 | 41 | Chapter III · Hollow Roots | Chapitre III · Hollow Roots |
+| 42 | Deep in the forest, a village looks after a tower. No one remembers why. People only say that it brings good luck, and that leaving it would bring bad luck. | Au cœur de la forêt, un village garde une tour. Personne ne sait plus pourquoi. On dit seulement qu'elle porte chance et que l'abandonner porterait malheur. |
+| 43 | Seven brave souls stood united against adversity. | Sept vaillants s'unirent contre l'adversité. |
+| 44 | And the six followed the strongest, forever. | Et les six suivirent le plus fort, à jamais. |
+| 45 | Every evening, the tower bell called the villagers home. But one night, it went silent. Some of them were in the forest. They never found their way back. | Chaque soir, la cloche de la tour appelait les villageois à rentrer. Mais une nuit, elle s'est tue. Certains étaient dans la forêt. Ils n'ont pas retrouvé leur chemin. |
+| 46 | The Watcher relights the tower's lantern with the flame from his own. The same flame now burns in both. | Le Veilleur rallume la lanterne éteinte de la tour avec la flamme de sa propre lanterne. Les deux brûlent de la même flamme. |
+| 47 | By morning, the lost ones have their light back. They remember nothing and go home to the village. There, people will say the tower brought them good luck. | Au matin, la lumière est revenue aux égarés. Ils ne se souviennent de rien et rentrent au village. Là-bas, on dira que la tour leur a porté chance. |
+| 48 | They closed a ring around the enemy, so that it would never flee. | Ils firent cercle autour de l'ennemi, pour qu'il ne s'enfuie jamais. |
+| 49 | The man who was singing was a Bellringer. He rings the tower bell and sings the words the village repeats without understanding them. He will never leave it again. | Celui qui chantait était un Sonneur. Il fait sonner la cloche de la tour et chante ce que le village répète sans le comprendre. Il ne la quittera plus. |
+| 50 | Far to the north, in a land cut off from the world by the cold, the light of another tower is fading. No one goes up to keep watch anymore. People have forgotten why it is there. | Loin au nord, dans une contrée que le froid a coupée du monde, une autre tour faiblit. Plus personne ne monte la garder. On a oublié pourquoi elle est là. |
+| 51 | Chapter IV · Frostbound. To be continued. | Chapitre IV · Frostbound. À suivre. |

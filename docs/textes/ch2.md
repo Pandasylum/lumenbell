@@ -78,7 +78,7 @@ Genere par `node tests/texts.js ch2 --write` depuis `site/ch2/index.html` : tous
 | 72 | Defeat · Phase III | Défaite · Phase III |
 | 73 | Swept away on the Reefs. | Emporté sur les récifs. |
 | 74 | The sea takes the Watcher and keeps him. | La mer emporte le Veilleur, puis le garde. |
-| 75 | Trial: one death sends you back to Phase I. | Épreuve : une mort te renvoie à la phase I. |
+| 75 | A single death sends you back to Phase I. | Une seule mort te renvoie à la phase I. |
 | 76 | Restart | Recommencer |
 | 77 | Retry phase | Réessayer la phase |
 | 78 | On the coast, the mist no longer lifts. | Sur la côte, la brume ne se lève plus. |

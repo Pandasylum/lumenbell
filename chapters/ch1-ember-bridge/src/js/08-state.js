@@ -68,7 +68,7 @@ function press(){
 /* Carte de défaite (o : carte à montrer). Épreuve : tout reprendre. Facile : à la 3e défaite sans aide, la carte propose
    d'activer l'aide visuelle (LB.help, décision n° 3 du 28 octobre). */
 function deathCard(o){
-  if(RUN.on){o.go=_('Start over from Phase I','Reprendre à la phase I');o.desc+=_(' In the Trial, one death sends you back to the very start, at full health.'," Dans l'épreuve, une mort te renvoie au tout début, en pleine forme.");return o}
+  if(RUN.on){o.go=_('Restart','Recommencer');o.desc+=_(' A single death sends you back to Phase I.',' Une seule mort te renvoie à la phase I.');return o}
   if(LB.help.defeat()){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
   return o;
 }
@@ -80,7 +80,7 @@ function showEnd(){
   title:win?_('The Colossus','Le Colosse'):_('Crushed against the stone.','Écrasé sur la pierre.'),
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the hole into the foundry hidden under the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will start with his next attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing stands in the Colossus's way now: the road to the valleys is open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),
-  go:win?(G.p2?_('Continue','Continuer'):_('Replay Phase I','Rejouer la phase I')):_('Retry','Réessayer')};
+  go:win?(G.p2?_('Continue','Continuer'):_('Play again','Rejouer')):_('Retry phase','Réessayer la phase')};
   LB.card.show(win?o:deathCard(o));if(win&&G.p2)prepare(2);   /* la Fonderie se cuit sous la carte */
 }
 
