@@ -1,4 +1,5 @@
 /* les salles du temple déjà refaites ; les autres gardent l'ancien palier en attendant */
+/* où se tient chaque fantôme : les cinq au corps d'adulte sont un peu à gauche, leur toile reste aussi visible qu'avant */const FXk=k=>FX_-[0,30,34,34,46,36][k];
 const SA=[S1,...(typeof S2==='object'?[S2]:[]),...(typeof S3==='object'?[S3]:[]),...(typeof S4==='object'?[S4]:[]),...(typeof S5==='object'?[S5]:[]),...(typeof S6==='object'?[S6]:[])],CAD=k=>SA[k]?SA[k].CA:PA.CA;
 /* ================= Un palier, du premier pas à la porte =================
    suite(k, v, o) : tous les instants, d'après la difficulté et le geste raté. o.long : il entre à pied et repart ; sinon on arrive quand le géant est debout. */
@@ -19,15 +20,15 @@ function palier(c,t,a,Q,o){o=o||{};VI.on=SA[Q.k]?1:0;VI.S=SA[Q.k];VI.L=null;cons
  /* les marques d'abord : elles restent jusqu'à la fin */const pi=i=>[Math.max(HX+150,FX_-210+18*i),ZF-6];if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)(SA[k]?SA[k].blessure:cassure)(c,pi(i)[0],pi(i)[1]-4,t-C,SA[k]?96:62+8*(k===4?1:0),11+k*3+i,IMPACT[k].G)});c.save();if(SA[k]){/* rien ne déborde sur la bordure de marbre */c.beginPath();c.rect(-200,-100,1500,582.5);c.clip()}Q.passes.forEach(q=>{if(t>=q.t)S.trac(c,t-q.t,{m:q.m})});c.restore();
  if(!gar&&cs>0)(SA[k]?VI.encre:encre)(c,k,cs,a);
  if(SA[k]&&cs>=0)VI.choc(c,frappe(k),cs,1);
- let R=null;if(t>Q.leve[0]&&cs<2.9)R=(SA[k]&&t<Q.leve[1]?(c,k,x,y,a,o)=>VI.leve(c,k,x,y,a,o.lev,o):GO.geant)(c,k,gx,gy,a,{s:TG[k],jour:1,lev:w(t,...Q.leve),g,casse:cs>=0?cs:null,de:cs<0?FX_:null,dey:ZF,hit:cs>=0?PTk(k,gx):null,fin:gar?'lum':'encre',teinte:K7.HA[COL[k]]});
+ let R=null;if(t>Q.leve[0]&&cs<2.9)R=(SA[k]&&t<Q.leve[1]?(c,k,x,y,a,o)=>VI.leve(c,k,x,y,a,o.lev,o):GO.geant)(c,k,gx,gy,a,{s:TG[k],jour:1,lev:w(t,...Q.leve),g,casse:cs>=0?cs:null,de:cs<0?FXk(k):null,dey:ZF,hit:cs>=0?PTk(k,gx):null,fin:gar?'lum':'encre',teinte:K7.HA[COL[k]]});
  if(vol>.02){c.fillStyle=`rgba(5,7,24,${.5*Math.min(1,vol)})`;c.beginPath();c.ellipse(gx,ZG+2,230*(1-.3*vol),14,0,0,7);c.fill()}
  const q=m?{m,R,D:NI().pas,kd:s=>{const G=m.gv.find(g=>g.k==='tenir'&&g.casse!=null);return G?1-w(s,G.casse,G.casse+.12):1}}:null;
  if(gar&&cs>0)monteeL(c,k,cs,a);
  if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)(SA[k]?SA[k].frappe:CH[k])(c,pi(i),e,1)});
  if(q&&actif)S.derr(c,s,a,q);
  if(u>=0)contre(c,k,u,a);
- const val=Q.valide?w(t,...Q.valide):0;if(so>0)FA.sort(c,k,CAD(k),a,so,{a:{x:FX_,y:ZF},s:KF,g:so>=1?g:null,plante:t-Q.leve[0]+.3,libre:li,ok:val,plie:!SA[k]&&cs>=0?sm(w(cs,0,.16))*(1-sm(w(cs,1,1.7))):0,...(SA[k]&&so>=1?VI.reagit(u):{})});
- if(SA[k]&&so>=1)VI.fils(c,FX_,ZF,a,u>=0?1.6*Math.exp(-Math.pow((cs-.25)*2.2,2)):0);/* le Veilleur */const E=EK[k];GU=u>=0&&u<=E.part[1]+.12?{E,C:[DC],u}:null;let vx=HX,mar=0;if(o.long){const x0=k===0&&o.porte!=null?PA.PB.x:-190;if(t<1.6){vx=Math.min(HX,HX-V_*.7*(1.6-t));mar=vx<HX}if(Q.pars&&t>Q.pars){vx=HX+V_*(t-Q.pars)*Math.min(1,.4+(t-Q.pars));mar=1}}
+ const val=Q.valide?w(t,...Q.valide):0;if(so>0)FA.sort(c,k,CAD(k),a,so,{a:{x:FXk(k),y:ZF},s:KF,g:so>=1?g:null,plante:t-Q.leve[0]+.3,libre:li,ok:val,plie:!SA[k]&&cs>=0?sm(w(cs,0,.16))*(1-sm(w(cs,1,1.7))):0,...(SA[k]&&so>=1?VI.reagit(u):{})});
+ if(SA[k]&&so>=1)VI.fils(c,FXk(k),ZF,a,u>=0?1.6*Math.exp(-Math.pow((cs-.25)*2.2,2)):0);/* le Veilleur */const E=EK[k];GU=u>=0&&u<=E.part[1]+.12?{E,C:[DC],u}:null;let vx=HX,mar=0;if(o.long){const x0=k===0&&o.porte!=null?PA.PB.x:-190;if(t<1.6){vx=Math.min(HX,HX-V_*.7*(1.6-t));mar=vx<HX}if(Q.pars&&t>Q.pars){vx=HX+V_*(t-Q.pars)*Math.min(1,.4+(t-Q.pars));mar=1}}
  const zz=!SA[k]&&mar&&vx>HX?1-.16*w(vx,300,1000):1,vy=SA[k]?ZV:lp(ZV,432,mar&&vx>HX?w(vx,420,1000):0);if(o.mort)mourir(c,a,t-Q.mort,Q,s,m);else if(mar){c.save();c.globalAlpha*=SA[k]?1:1-w(vx,960,1030);marcheV(c,vx,a,{y:vy,k:KV*zz});c.restore()}else{const A=q&&actif?m.gv:[];const hoche=val>0?sm(w(val,.55,.72))*(1-sm(w(val,.85,1))):0;const sf=Q.coups.reduce((n,C)=>{const e=t-C;return e>=0&&e<1.2?Math.max(n,Math.exp(-e*3)):n},0),occ=A.some(g=>s>g.t-.45&&s<(g.t1||g.t)+1)||(m&&m.mt!=null&&s>m.mt&&s<m.mt+1.3);veilleur(c,a,s,A,occ||GU?{}:{opt:{anim:{q:-.07*sf+.13*hoche,iy:1-.05*sf-.06*hoche,tete:.22*hoche,cape:.5*sf,vent:.6+2.2*sf}}})}if(GU)ESP.lien(c,[HX+36,ZV-150],u,E);GU=null;
  if(q&&actif)S.dev(c,s,a,q);
  if(SA[k])SA[k].devant(c,()=>{/* elle reçoit la même lumière que le reste */if(u>=0&&u<=E.part[1]+.1)nuit(c,u,E,.42*(1-.92*sm(w(cs,0,.22))));if(VI.L)VI.lueur(c,...VI.L,0);if(cs>=0)VI.choc(c,frappe(k),cs,1)});/* pas de chaîne dans les salles du temple */if(!SA[k])PA.puits(c,a,k,{tir:(!gar&&cs>2?Math.sin(Math.PI*w(cs,2.2,5.2))*.8:0)+.25*Math.max(0,Math.abs(sec)/5),sombre:!gar&&cs>2.3?w(cs,2.3,3.6)*(1-w(cs,5,6.4)):0});c.restore();
