@@ -40,7 +40,7 @@ function combat5(D){
     const libres=ids.filter(id=>!D.SORTS[id].tenir).length,max=Math.min(n,libres+(libres<ids.length?1:0));
     while(L.length<max){const id=ids[Math.random()*ids.length|0];if(L.includes(id)||!L.length&&id===J().dernier||D.SORTS[id].tenir&&L.some(q=>D.SORTS[q].tenir))continue;L.push(id)}return L}
   function combo(L){if(L[0]==='relais')return habille(seul(D.relais),1);
-    BRAS=S.etat5[D.noms[0]]&&NIV==='difficile'&&D.protege?1:0;const p=enchaine(L.map(id=>seul(D.SORTS[id].f)),D.ph,{id:'combo'},D.protege);BRAS=0;return habille(p,1)}
+    BRAS=S.etat5[D.noms[0]]&&NIV==='difficile'&&D.protege?1:0;const p=enchaine(L.map(id=>{const x=seul(D.SORTS[id].f);for(const b of x.beats||[])b.sort=id;return x}),D.ph,{id:'combo'},D.protege);BRAS=0;return habille(p,1)}
   function choisit(){const R=LB.rageState,n=R.check(S,seuils(),true);let p,g='sort',L=null;
     if(R.isFinal(S,true)){S.finalDone=true;S.rageNext=0;p=habille(seul(D.ultime));g='ultime'}
     else if(n||S.rageNext){const r=n||S.rageNext;S.rageNext=0;p=habille(seul(D.rages[r-1]));g='rage'}
@@ -76,7 +76,7 @@ function combat5(D){
   /* ---- jugement ---- */
   const tenus=()=>J().T?J().T.L.filter(q=>q.k==='tenir'):[],prochain=T=>T&&!T.arret&&T.L.find(q=>!q.res&&q.k!=='rien');
   function reussi(T,q,parf){q.res=q.src.res='ok';T.ok++;if(parf){T.parf++;S.perfects++}}
-  function rate(T,q){const y=T.L[T.L.indexOf(q)+1];q.res=q.src.res='rate';T.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.a-gt:99);S.hp--;S.hits++;S.hurtT=gt;son('touche');tremble(CHOC.touche);LB.feats.hit(q.k==='tenir'?'hold':q.k==='saut'?'saut':q.src.baton?'baton':'tap');vies();
+  function rate(T,q){const y=T.L[T.L.indexOf(q)+1];q.res=q.src.res='rate';T.rate=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?y.a-gt:99);S.hp--;S.hits++;S.hurtT=gt;son('touche');tremble(CHOC.touche);LB.feats.hit(q.k==='tenir'?'hold':q.k==='saut'?'saut':q.src.baton?'baton':'tap');if(q.src.sort)LB.feats.spoil('s-'+q.src.sort);vies();
     if(S.hp<=0){echec(T,9);perd()}}
   function juge(T,q){const p=S.pl;if(!LB.hero.stops(p))return rate(T,q);
     const parf=LB.hero.perfect(p,gt),saut=q.k==='saut';LB.hero.stopped(p);if(saut)LB.hero.saute();reussi(T,q,parf);

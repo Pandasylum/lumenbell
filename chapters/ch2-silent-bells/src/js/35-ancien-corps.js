@@ -246,7 +246,7 @@ const PIECES={
   fuite:[[-22,-8,44,60],c=>{const d='M1 -2L-3 5L0 11L-5 19L-1 27L-3 38M0 11L6 16L5 23';tr(c,d,ENCRE,4.6);tr(c,d,'#1fa6c6',2.6);tr(c,'M-3 5L0 11L-5 19L-1 27','#d6fcff',1.3)}],
 };
 const GLY=['M-4 8L0 -8L4 8M-3 3H3','M-3 8V-8L4 -2L-2 1','M-4 -7L4 7M4 -7L-1 1','M-3 8V-7H3L0 -1','M0 -8L5 0L0 8L-5 0Z','M-4 7L-1 -8L2 2L5 -7','M-4 -6H4M0 -6V8M-4 3L4 1'];
-GLY.forEach((d,i)=>PIECES['g'+i]=[[-10,-14,20,28],c=>{tr(c,d,'rgba(12,4,7,.92)',3);c.save();c.translate(.7,1.1);tr(c,d,'rgba(255,207,151,.55)',1);c.restore()}]);
+GLY.forEach((d,i)=>PIECES['g'+i]=[[-10,-14,20,28],c=>{/* taillé au burin : lèvre claire en bas à droite, creux à fond de bronze sombre */c.save();c.translate(1,1.2);tr(c,d,'rgba(255,214,160,.8)',3.2);c.restore();tr(c,d,'rgba(10,3,5,.96)',3.2);c.save();c.translate(.35,.45);tr(c,d,'#4a2014',1.3);c.restore()}]);
 /* ---- mémoire : ressorts, pendules, pieds, étoffe ---- */
 const Z={};let last=null,DT=0;
 /* ressort : pulsation w, amortissement z ; rend la valeur, garde la vitesse */

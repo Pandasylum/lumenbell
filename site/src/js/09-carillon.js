@@ -15,6 +15,8 @@ const LIEU={
  4:{num:1,ciel:[[0,'#071634'],[.5,'#15376b'],[.85,'#4a82bb'],[1,'#a9d0ea']],R:['#0a1a3a','#173463','#33619a','#6b9dcb','#b3d7ef','#ffffff'],lu:['#ffffff','#e6eff8','#b1c9e2','#6f93bd'],P:['#0b1730','#172a50','#2c4677','#4d6da3','#8db0d8','#eaf6ff'],sol:'glace',neige:1},
  5:{num:1,ciel:[[0,'#14161c'],[.45,'#353941'],[.8,'#7b7f86'],[1,'#b5b6b7']],R:['#15171c','#2a2d34','#4b4f57','#7d8188','#b4b6b8','#f0efec'],lu:['#fbfaf6','#dfdfdd','#b3b5b8','#7c8087'],P:['#101217','#1f2127','#373a42','#5b5f68','#92959c','#e2e2e0'],sol:'cendre'},
  6:{num:1,ciel:[[0,'#0d0820'],[.45,'#2b1c50'],[.8,'#6a4c9a'],[1,'#b08ed0']],R:['#0e0922','#20163f','#40306c','#6e559f','#ab91d0','#eee2fb'],lu:['#f8f1fd','#dccdee','#a98fd0','#6b529b'],P:['#0f0a1e','#1d1534','#352957','#594782','#8d78b8','#dfd0f4'],sol:'rempart'}};
+/* VII : l'aube blanche au-dessus des tours */
+LIEU[7]={num:1,ciel:[[0,'#1a1830'],[.45,'#4d4568'],[.8,'#b7a08c'],[1,'#f3e2bb']],R:['#1b1729','#2f2a40','#544a5e','#8c7a78','#c9b58f','#fff3d3'],lu:['#ffffff','#fff5da','#e8d3a0','#b39a70'],P:['#15121f','#231e30','#383042','#564a58','#8c7b78','#f1e2c0'],sol:'tours'};
 LIEU.L=LIEU.V=LIEU.k;
 /* ---------- le lieu : une baie de clocher ouverte sur le pays du chapitre ---------- */
 function pierres(c,x,y,w,h,R,o){const r=rn(o.seed);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=css(R[0]);c.fillRect(x,y,w,h);
