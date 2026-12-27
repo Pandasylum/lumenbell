@@ -95,11 +95,6 @@ function bossPose3(){
           else if(d>=-.3&&d<.25)tg=lerp2(THR,rest[idx],es((d+.3)/.55));
           if(tg)o.hands[idx]=tg;
         });
-      }else if(a.roar){
-        const last=a.hits[a.hits.length-1].at-(a.off||0),k=es(clamp01(q/.5))*(1-es(clamp01((q-(last+.1))/.4)));
-        o.jaw=Math.max(o.jaw,14*k);o.warm=Math.max(o.warm,1.4+.4*k);o.wa+=.6*k;o.ws+=.9*k;
-        o.hands=[lerp2(o.hands[0],[x-120,DECK-330],k),lerp2(o.hands[1],[x+120,DECK-330],k)];
-        if(q>=.3&&!a.roared){a.roared=true;roar(true);R.shake=reduce?0:8;R.flash=Math.max(R.flash,.2)}
       }
     }
   }

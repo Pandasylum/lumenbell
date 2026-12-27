@@ -31,13 +31,15 @@ const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}
 const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:null,fire:['feu-preparation'],bomb:['feu-preparation'],
   claws:['masse-leve'],wings:null,rocks:['roche-arrache'],greatsword:['masse-leve'],sword2:['masse-leve'],charge:['pas-colosse',1.2,.8],whip:['chaine-arme',1,.85],roar:null};
 const SPELL_I={fire:['feu-jet'],bomb:['feu-jet'],breath:['feu-jet'],geyser:['feu-jet'],blast:['feu-jet'],wave:['grand-elan',.8],ice:['bombe',.75,1.15],
-  rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce']};
+  rock:['chute-bloc'],fall:['chute-bloc'],ram:['impact-lourd-c1',.8,.9],stomp:['impact-lourd-c1',.9,.8],tail:['feu-annonce'],
+  /* coups des ultimes : masse de lave, plongeon du lac, masse de feu, boule, chute depuis la lune */
+  lave:['bombe',1,.85],pique:['impact-lourd-c1',1,.75],feu:['feu-jet',.8,1.1],boule:['impact',1,.9],vol:['impact-lourd-c1',1,.7]};
 /* Sons du geste, calés sur les gestes refaits (23 déc.). SPELL_G : [instant du geste (s), fichier, volume, vitesse], un par battement, lancer ou foulée ; clé suivie de 3 = version du Clocher.
    SPELL_A : l'élan du coup, [avance sur le coup (s), fichier, volume, vitesse] ; il part avec le mouvement, jamais sur le choc. */
 const SPELL_G={wings:[[.45,'ailes',1,.75],[1.15,'ailes',1,.75],[1.85,'ailes',1,.75]],waves3:[[.45,'ailes',1,.8],[.95,'ailes',1,.8],[1.45,'ailes',1,.8]],
   rocks:[[.55,'grand-elan',1.1,.85],[.8,'roche-arrache',.9,1.1],[1.15,'grand-elan',1.1,.85]],avalanche3:[[.25,'feu-jet',1,.9]],
   charge3:[[.4,'pas-colosse',.9,1],[.58,'pas-colosse',1,1.05],[.74,'pas-colosse',1.1,1.1],[.88,'pas-colosse',1.2,1.1]]};
-const SPELL_A={clawA:[.12,'grand-elan',1,.85],clawB:[.12,'grand-elan',1,.85],claw:[.12,'grand-elan',1,.85],gs:[.24,'grand-elan',1.2,.8],stab:[.2,'grand-elan',1.1,1],whip:[.45,'chaine-lance'],tail2:[.24,'souffle-c1',.8,1.3]};
+const SPELL_A={clawA:[.12,'grand-elan',1,.85],clawB:[.12,'grand-elan',1,.85],claw:[.12,'grand-elan',1,.85],gs:[.24,'grand-elan',1.2,.8],stab:[.2,'grand-elan',1.1,1],whip:[.45,'chaine-lance'],boule:[.3,'chaine-lance'],feu:[.34,'grand-elan',1,1],tail2:[.24,'souffle-c1',.8,1.3]};
 /* l'appui d'un pied du Colosse (27-gestes.js, table PAS) : volume, vitesse, poids minimal par phase */
 const PIED={v:.7,r:1.05,min:[0,.7,.7,.8]};
 /* Phase II, fins de rage (riposte du creuset ; c.t en s depuis le début de la riposte = temps de la maquette − 1,05 s) : un son à chaque temps fort ; [fichier, volume, vitesse]. Aucun saut dans ces séquences. */

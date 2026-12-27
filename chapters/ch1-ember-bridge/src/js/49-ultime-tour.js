@@ -1,0 +1,54 @@
+/* ================= l'ultime du Clocher, seconde partie : toute la tour prend feu (planche docs/planches/c1-ultimes.html, validée le 27 décembre 2026) =================
+   Le bouton bloque. Le Colosse est à terre, marteau en main ; le feu gagne le sommet à chaque groupe, puis tout ce feu rentre dans son marteau.
+   Marteau · silence · brasier, des masses de feu · silence · boule enchaînée · long silence, le marteau boit le feu de la tour · il bondit et l'abat. Tout bloqué, la cloche de lumière tombe (contreRage, 49-contres-clocher.js).
+   TOUR.coups() : la suite pour la difficulté en cours, lue par rUlt (40-p3-logic.js) ; dessine(c, s, m, H) : l'image à s secondes du départ, H les coups du combat (ok : false = touché). Gestes et feu : ULK (27-ultimes-kit.js).
+   TOUR_T, par difficulté [Facile, Normal, Difficile] ou commun, en s : pas = écart multiplié (le Facile laisse plus de temps) ; n = nombre de coups ; t = premier coup ; d = d'un coup au suivant ; apres = depuis le dernier coup d'avant ; fin = du dernier coup au contre ; rate = du dernier coup à la reprise quand il a été touché ; relais = l'instant du contre où le combat reprend le dessin, la caméra sur la cloche. */
+const TOUR_T={pas:[1.28,1,1],cri:.46,marteau:{n:[1,2,3],t:[2.8,2.5,2.5],d:.8},brasier:{n:[2,3,4],apres:2.2,d:[.484,.45,.45]},boule:{n:[1,2,2],apres:2,d:1.05},abat:{apres:3.3},fin:.7,rate:1.3,relais:.36};
+const TOUR=(()=>{const {OM,GS,F6}=ULK,{sm,lp,w}=OM,GY3=DECK,U=U3,{HX,ZV,PG,C1,W:OU}=U,K1=GS.PO7,ou=P=>({gx:BX+C3X+P.X*C3,gy:GY3+P.Y*C3});
+const MEM={};
+function coups(){const n=ULTN();if(MEM[n])return MEM[n];const T=TOUR_T,e=T.pas[n],suite=(a,k,d)=>Array.from({length:k},(_,i)=>a+i*d*e),fin=L=>L[L.length-1],A=suite(T.marteau.t[n],T.marteau.n[n],T.marteau.d),F=suite(fin(A)+T.brasier.apres*e,T.brasier.n[n],T.brasier.d[n]),b=fin(F)+T.boule.apres,b2=T.boule.n[n]>1?b+T.boule.d:0,bl=b2||b,z=bl+T.abat.apres;
+ const m={A,F,b,b2,bl,z,pt:z+T.fin,fin:z+T.fin,rate:z+T.rate,dessine,hits:[...A.map(t=>['gs',t]),...F.map(t=>['feu',t]),['boule',b],...(b2?[['boule',b2]]:[]),['gs',z]],
+  chocs:[[.35,.7],...A.map(t=>[t-.03,1.1]),[F[0]-1,.5],...F.map(t=>[t,.45]),[b,.8],...(b2?[[b2,.9]]:[]),[z-.03,2],[z+.6,.6]]};
+ /* ce qu'on entend : le cri, son corps qui s'embrase, la chaîne, le feu de la tour qui rentre dans le marteau, son bond, le dernier coup ; l'élan et le choc de chaque coup : SPELL_A, SPELL_I */
+ m.sons=[[T.cri,()=>{roar(true);snd('embrasement',.6)}],[A[0]-.9,()=>snd('masse-leve',1)],[F[0]-.92,()=>{snd('embrasement',.9);snd('feu-preparation',.8,{layer:true})}],[b-.9,()=>snd('chaine-arme',1,{rate:.85})],
+  [z-2.2,()=>snd('masse-leve',1,{rate:.85})],[z-2,()=>snd('feu-preparation',1,{rate:.7})],[z-1.05,()=>{snd('embrasement',.9,{rate:.8});cry('cri-rage',.6)}],[z,()=>{thud(2);boom(1.6,.28);snd('feu-jet',1,{rate:.8,layer:true})}]];
+ m.pose=poseU(m,poses(m));return MEM[n]=m}
+function poses(m){const A=K1.arme,Pa=K1.passe,Fr=K1.frappe,/* plus bas que sur la planche : le poing serre le manche, qui dépasse */L={...K1.libre,my:-98},h=m.A[0],h9=m.A[m.A.length-1],z=m.z,K=[[0,{}],/* il se ramasse sur son feu, et hurle */[.28,{hx:4,hy:30,b:-.1,v:-.06,a:-.16,te:-.24,ja:3,emb:0}],[.46,{...L,lh:1,hx:24,hy:8,b:.06,v:.06,a:.2,te:.34,ja:24,Hx:-196,Hy:-214,ho:1,yeux:1,foy:1,ca:.9,emb:.9},'out'],[1.05,{te:.3,ja:20,emb:.8}],
+  /* 1. le marteau, à deux mains, d'en haut */[h-.95,{...A,lh:0,br:1,emb:0,ca:.6}],[h-.62,{...A,my:-146,ma:-137}],[h-.4,{...A,hy:26,a:.16,my:-176,ma:-116,X:8}],[h-.3,{hy:36,X:2}],[h-.15,{...Pa,ma:-104,hy:4,X:-66,Y:54,Fh:16,Ph:26},'vif'],[h,{...Fr,mx:-80,my:-116,ma:-198,X:-84,Y:0,Fh:0,Ph:0},'vif'],[h+.06,{hy:29,ja:20}],[h+.2,{mx:-52,my:-168,ma:-150,a:-.02,hy:22},'out']];
+ m.A.slice(1).forEach(t=>K.push([t-.34,{...A,hy:24,a:.16,my:-180,ma:-114,X:-62,br:1}],[t-.24,{hy:32}],[t-.12,{...Pa,ma:-106,X:-76}],[t,{...Fr,mx:-80,my:-116,ma:-198,X:-84},'vif'],[t+.06,{hy:29,ja:20}],[t+.2,{mx:-52,my:-168,ma:-150,a:-.02,hy:22},'out']));
+ K.push([h9+.36,{mx:-6,my:-168,ma:-122,a:.06,hy:26,b:.02,v:.02}],[h9+.48,{X:-46,Y:34,Fh:14,Ph:10}],[h9+.62,{X:0,Y:0,Fh:0,Ph:0,hy:30,F:-56,dF:10,dN:0,br:.4}]);
+ /* 2. le brasier : tout son corps s'embrase, il jette son feu à pleine main */{const f=m.F[0];K.push([f-1.2,{...L,hx:10,hy:40,b:-.06,v:-.06,a:-.12,te:-.08,ja:4,dF:0,Hx:-128,Hy:-96,ho:.2,foy:1,feu:1,ca:.7,emb:.45,tr:.6,yeux:1,br:0}],[f-.86,{hx:14,hy:12,b:.05,v:.05,a:.12,te:.2,ja:22,Hx:-150,Hy:-236,ho:1,ca:1,emb:1,tr:.8}]);
+  m.F.forEach((t,i)=>K.push([t-.52,{hx:22,hy:18,b:.06,v:.05,a:.18,te:-.24,ja:8,Hx:-34,Hy:-306,ho:.3,tr:.2,emb:1}],[t-.34,{hx:-20,hy:24,b:-.09,v:-.06,a:-.14,te:-.2,ja:20,Hx:-204,Hy:-176+(i%2?-22:0),ho:.9},'vif']));K.push([m.F[m.F.length-1]+.3,{hx:-4,hy:20,a:-.05,ja:8,emb:.4,ca:.4}])}
+ /* 3. sa boule, au bout de sa chaîne */K.push([m.b-.98,{...L,hx:-2,hy:26,b:-.05,v:-.04,a:-.1,te:-.14,ja:4,Hx:-66,Hy:-70,ho:0,emb:0,ca:.2,foy:.8,bo:0,yeux:.8,br:0,dF:0}],[m.b-.9,{Hx:-62,Hy:-68}],[m.b-.84,{bo:1,bk:.01}],[m.b-.56,{hx:16,hy:12,a:.12,te:-.3,Hx:-96,Hy:-330}],[m.b-.3,{hx:26,hy:16,a:.18,Hx:-30,Hy:-350,ja:8}],[m.b-.03,{hx:-24,hy:22,b:-.09,v:-.06,a:-.14,te:-.2,ja:16,Hx:-208,Hy:-180},'vif']);
+ if(m.b2)K.push([m.b+.4,{hx:14,hy:14,b:.02,v:.03,a:.1,te:-.26,ja:8,Hx:-110,Hy:-320}],[m.b2-.3,{hx:28,hy:16,a:.2,Hx:-26,Hy:-352}],[m.b2-.03,{hx:-26,hy:24,b:-.1,v:-.07,a:-.16,te:-.2,ja:20,Hx:-210,Hy:-172},'vif']);
+ /* 4. il reprend son marteau et le dresse ; tout le feu de la tour y rentre ; il s'accroupit, bondit, l'abat */
+ K.push([z-2.6,{hx:4,hy:22,b:-.02,a:-.04,te:-.12,ja:4,Hx:-120,Hy:-110,ho:.4,ca:.3}],[z-2.2,{...A,lh:0,br:.1,ca:.4,foy:1,yeux:1}],[z-1.75,{...A,hy:14,a:.1,te:.1,ja:14,my:-146,ma:-143,br:.3,tr:.3}],[z-1.05,{hy:16,br:1,tr:.8,ja:20,ca:1}],[z-.8,{...A,hy:46,b:-.02,a:.12,my:-124,ma:-146,X:18,br:1,tr:.3,ca:1}],[z-.66,{hy:52}],[z-.34,{...A,hy:2,a:.16,my:-130,ma:-146,mx:-24,X:-26,Y:44,Fh:44,Ph:58,te:-.2,ja:20},'out'],[z-.2,{X:-40,Y:48}],[z-.09,{...Pa,ma:-112,X:-64,Y:30,Fh:20,Ph:30},'vif'],[z,{...Fr,mx:-80,my:-116,ma:-198,X:-88,Y:0,Fh:0,Ph:0,hy:38},'vif'],[z+.1,{hy:42,ja:24}],
+  [z+.26,{mx:-52,my:-168,ma:-150,a:.02,hy:24,br:.5,ja:18},'out'],[z+.38,{mx:-6,my:-168,ma:-122,a:.12,te:.1,hy:26,b:.04,v:.03}],[z+.5,{X:-46,Y:34,Fh:14,Ph:10,br:.2}],[z+.66,{X:0,Y:0,Fh:0,Ph:0,hy:34,F:-56,dF:10,dN:0,br:0}],[z+1.2,{...K1.repos}],[z+1.3,{bo:0}],[z+9,{...K1.repos}]);
+ const f=GS.pose(K);/* marteau posé : sa main glisse sur le manche, la tête reste sur les dalles */return t=>{const P=f(t),S=Math.sin(P.ma*Math.PI/180);if(P.lh>0&&S>.5)P.mg=lp(P.mg,Math.min(P.mg,(-26-P.my)/S),sm(P.lh));return P}}
+const FOY=[[392,.62],[548,.95],[470,.5],[842,1.05],[898,.6],[330,.42],[610,.7],[788,.5],[946,.9],[122,.6],[60,.85],[176,.4]];
+const tour=(c,s,k,al)=>{if(k<=.02||al<=.02)return;c.save();c.globalAlpha*=al;F6.halo(c,560,DECK-10,560,'255,110,40',.42*k);FOY.forEach(([x,z],i)=>{const q=sm(w(k,i/FOY.length*.8,i/FOY.length*.8+.2));if(q>.02){const y=i%3===2?DECK+4:DECK-42;F6.foyer6(c,x,y,46*z*q,(168+30*Math.sin(s*2+i))*z*q,s,i+5,6);F6.foyer6(c,x+27*z,y+1,27*z*q,88*z*q,s+.4,i+31,-4);F6.foyer6(c,x-24*z,y+1,20*z*q,58*z*q,s+.7,i+47,3)}});c.restore()};
+/* ses ailes rongées par la foudre pendent dans son dos, comme dans le jeu à sa seconde vie */const ailP=m=>t=>{const a=m.pose(t);return{b:a.b,v:a.v,a:a.a,wL:.95+.12*Math.sin(t*1.9)-.5*a.emb,wR:.85+.12*Math.sin(t*1.9+.7)-.5*a.emb,pL:.55,pR:.55}};
+const aspire=(c,s,m,m0)=>FOY.forEach(([x,z],i)=>{const t0=m.z-2.05+.07*i,t1=t0+.62;if(s<t0||s>=t1+.1)return;const y=DECK-60-60*z,f=t=>{const u=w(t,t0,t1),v=u*u*(3-2*u);return[lp(x,m0[0],v),lp(y,m0[1],v)-90*Math.sin(Math.PI*v)*(i%2?1:.5)]},k=sm(w(s,t0,t0+.12))*(1-w(s,t1-.04,t1+.1));c.save();c.globalAlpha*=k;C1.queue(c,s,f,20+14*z,.12);const p=f(s);F6.masse(c,[[p[0],p[1],10+7*z],[p[0]-6,p[1]+4,8*z+3],[p[0]+6,p[1]-4,8*z+3]],'feu',.8);c.restore()});
+function dessine(c,s,m,H){const uc=s-m.pt,rate=t=>{const h=H.find(h=>h.at===t);return!!h&&h.ok===false};
+ const P=m.pose(s);P.tc=s>m.b-.88&&s<m.bl+.45?1:0;GS.P=P;const q=ou(P),zf=m.z;
+ c.save();const z=secU(s,m.chocs);c.translate(z*.7,z);if(uc>0)RIP.scenes.cloche.cam(c,uc);const bords=LB.ailes.bords(c);
+ r3Background();r3Ground();
+ /* la nuit rougit, la tour prend feu groupe après groupe, puis tout ce feu part dans le marteau */const F9=m.F[m.F.length-1],kt=.3*sm(w(s,m.A[0],m.A[0]+.9))+.4*sm(w(s,m.F[0]-.9,F9+.3))+.3*sm(w(s,m.b,m.b+.9)),al=1-sm(w(s,zf-2.05,zf-.9));
+ {const k=kt*al;if(k>.02){c.fillStyle='rgba(60,8,16,'+.34*k+')';c.fillRect(-60,-60,W+120,H+120)}const o=sm(w(s,zf-1.8,zf-1))*(1-sm(w(s,zf-.05,zf+.5)));if(o>.01){c.fillStyle='rgba(8,4,22,'+.36*o+')';c.fillRect(-60,-60,W+120,H+120)}}tour(c,s,kt,al);
+ c.save();c.fillStyle='rgba(8,4,22,.42)';c.beginPath();c.ellipse(q.gx+6,DECK+6,150*(1-.4*Math.min(1,P.Y/120)),11,0,0,7);c.fill();c.restore();
+ if(s>m.b-.86&&s<m.bl)C1.file(c,s,U.boulePath(m),sm(w(s,m.b-.8,m.b-.45)));
+ if(P.emb>.02)C1.langues(c,s,{pts:GS.corps(P,s).map(p=>[...OU(q,p),1.4*p[2]]),k:P.emb,dx:12});
+ c.save();c.translate(q.gx,GY3-P.Y*C3);c.scale(C3,C3);const I=GS.dessine(c,s,p=>{p.bl=R.bl;p.sol=0;p.brise=0;p.dos=DEF.ailes(ailP(m),s,{x:46,y:-262,k:1.05,ronge:1})});c.restore();q.gy=GY3-P.Y*C3;
+ const main=OU(q,I.loin),ham=OU(q,I.ham);
+ if(P.emb>.02)C1.langues(c,s,{pts:GS.bord(P).map(p=>[...OU(q,p),p[2]]),k:P.emb,dx:10,sd:3},.85);
+ {const k=sm(w(s,zf-1.7,zf-1))*(1-sm(w(s,zf,zf+.3)));if(k>.02){F6.halo(c,ham[0],ham[1],210,'255,150,60',.7*k);F6.halo(c,ham[0],ham[1],96,'255,226,150',.75*k)}if(P.lh<.5||P.br>.02)U.MA.braise(c,s,m,ham,P.br*(1-.5*k),I.ham[2]);if(k>.02){const D=[Math.cos(I.ham[2]),Math.sin(I.ham[2])];C1.langues(c,s,{pts:[-1.1,-.6,-.1,.4,.9].map(v=>[ham[0]-D[1]*46*v,ham[1]+D[0]*46*v+6,1.5]),k:.7*k,dx:s>zf-.17?90:8,sd:12},.6)}}
+ aspire(c,s,m,ham);
+ {const u=s-.46;if(u>0&&u<1.3){c.save();c.translate(q.gx,GY3);c.scale(C3,C3);COLFX.ondes(c,u);c.restore()}}
+ if(s>m.b-.86&&s<m.bl)U.CH.boule(c,s,m,main);if(s>=m.bl)U.CH.reste(c,s-m.bl,main);
+ /* les masses de feu qu'il jette, de sa main à la garde */m.F.forEach((t,i)=>{if(s<t-.52||s>=t)return;const S=v=>{const p=m.pose(v);return OU(ou(p),[p.Hx,p.Hy])},T=[PG[0]+16,PG[1]-6],L=S(t-.34),f=v=>{if(v<t-.34)return S(v);const u=w(v,t-.34,t);return[lp(L[0],T[0],u),lp(L[1],T[1],u)-(i%2?56:30)*Math.sin(Math.PI*u)]},k=sm(w(s,t-.52,t-.36))*resteU(m,t);if(k>.02)masseU(U,c,s,f,22*k+4,k)});
+ drawHero3();BEL3.fanal(c);
+ /* les coups : les éclats naissent sous l'éclair, qui cache leur départ */const coup=(t,f,sd,n,dy=-6)=>{if(t>m.mort||s<t||s>t+2.6)return;const p=rate(t)?[HX+20,ZV-74]:[PG[0]+14,PG[1]+dy];LB.matiere.eclats(c,p[0],p[1],s-t,n,380,sd,{an:-.5,ouv:2.6,sol:DECK+5});U.creve(c,p,(s-t)*1.25,f,sd)};
+ m.A.forEach((t,i)=>coup(t,.8,17+i,13,-18));m.F.forEach((t,i)=>coup(t,.55,61+i,5));if(m.b2)coup(m.b,.5,71,6);coup(m.bl,.78,23,6);coup(m.z,1.35,29,24,-14);if(s>=m.bl)U.morceauxB(c,PG,s-m.bl,DECK+3);
+ if(uc>0)RIP.scenes.cloche.devant(c,uc);
+ drawHints3();drawFx2();drawPfx();BEL3.neige(c,reduce?0:s);DYN.braises();c.restore();bords();BEL3.vig(c)}
+return{coups}})();

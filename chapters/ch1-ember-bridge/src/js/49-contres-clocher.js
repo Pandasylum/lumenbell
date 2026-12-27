@@ -156,7 +156,7 @@ function part(i,p,v,tour,S,s){if(R.bl.neuf===i){R.bl.neuf=null;(R.bl.vol||(R.bl.
 const POSE_AU_SOL=3,morceau=(c,o)=>PLAIES.vole(c,PLAIES.morceau(o.m),o.p,o.v,o.tour,o.S,R.time-o.t,o.s);
 Object.assign(RIP,{
  /* le contre en cours au Clocher, en combat : {k, u, s} ou null */
- p3(){const r=R&&R.mode==='play'&&R.rip;return r?{k:r.k,u:r.u,s:RIP.scenes[r.k]}:null},
+ p3(){const r=R&&(R.mode==='play'||R.mode==='lost')&&R.rip;return r?{k:r.k,u:r.u,s:RIP.scenes[r.k]}:null},
  /* au sol, sous lui, une fois retombés ; en l'air, devant lui */
  auSol(c){if(R&&R.bl&&R.bl.vol)for(const o of R.bl.vol)if(R.time-o.t>=POSE_AU_SOL)morceau(c,o)},
  /* tous posés, comme à la fin du combat (statue, outro) ; sans combat avant (outro depuis le menu) : la joue et l'épaule */
