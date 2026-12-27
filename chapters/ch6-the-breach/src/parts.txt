@@ -14,6 +14,7 @@ js/11-kit6.js
 js/11-chaine.js
 js/12-blessures.js
 js/12-fente.js
+js/12-oeil.js
 js/12-memoire.js
 js/12-etoffes.js
 js/13-vharos.js
