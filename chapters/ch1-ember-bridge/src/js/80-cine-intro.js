@@ -92,23 +92,31 @@ const DA=(()=>{
   /* le village et sa route : maisons, lampadaires et vie dans le kit (CK.logis, CK.fanal, CK.route, CK.vie), partagés avec l'outro */
   /* le village : chaque maison a son terrain (bord gauche, pied, largeur, graine, côté du long mur) ; aucune n'en touche une autre, et plus elle est haute dans l'image, plus elle est petite */
   const VILLAGE=[[138,417,31,3,1],[205,398,28,5,-1],[222,467,44,8,1],[258,381,25,11,1],[301,365,22,14,-1],[-62,484,52,21,1],[20,457,45,23,1],[259,423,32,26,-1],[96,445,40,29,-1],[284,467,43,33,-1],[314,417,31,37,1]];
+  /* la montagne du Clocher : celle de la fin (BRP.sommet), dans la lumière du soir ; à gauche, l'épaulement où le pont vient s'appuyer */
+  const SOIR2={sh:'#46305a',mo:'#735272',lit:'#b98892',ns:'#665084',nm6:'#a78cb0',nl:'#edd2d2',rim:'rgba(255,230,220,.8)'};
+  function montagne(c){const E=new Path2D('M744 346L786 341L812 337L842 322L900 640H676Q690 500 712 452Q738 424 743 380Z');c.save();c.clip(new Path2D('M676 640Q690 500 712 452L743 384V60H1160V640Z'));BRP.mont(c,1052,336,340,320,47,L2,SOIR2,.4);
+    c.save();c.clip(E);c.fillStyle=SOIR2.mo;c.fill(E);BRP.mont(c,816,262,330,400,43,L2,{...SOIR2,ns:SOIR2.sh,nm6:SOIR2.mo,nl:SOIR2.lit},0);c.restore();
+    BRP.sommet(c,932,218,1.32,1,-1,SOIR2);
+    /* au pied : des contreforts plus petits et plus sombres, puis l'ombre de la gorge qui monte */const F=new Path2D(E);F.rect(840,360,330,280);c.save();c.clip(F);
+    [[1010,418,190,5,0],[846,440,330,13,.1],[968,462,280,21,.2],[752,464,230,27,.26],[1070,470,260,37,.3],[884,488,240,41,.36]].forEach(([x,y,w,sd,o])=>{const f=h=>BRP.ton([h,'#2a1838'],o);BRP.mont(c,x,y,w,640-y,sd,L2,{sh:f(SOIR2.sh),mo:f(SOIR2.mo),lit:f(SOIR2.lit),ns:f(SOIR2.ns),nm6:f(SOIR2.nm6),nl:f('#d9b6be'),rim:'rgba(255,230,220,.25)'},.25)});
+    c.fillStyle=lg(c,0,366,0,520,[[0,'rgba(38,20,54,0)'],[.55,'rgba(38,20,54,.42)'],[1,'rgba(30,15,46,.74)']]);c.fillRect(670,360,500,290);c.restore();c.restore()}
   function vallee2(c){ /* flancs de la gorge, route, villages, Clocher */
-    const G=new Path2D('M-190 462L-80 462Q60 448 150 420Q250 382 330 354L398 346L412 372Q404 410 440 446Q462 496 470 640H-190Z'),D=new Path2D('M746 345L784 341Q802 332 811 319Q818 306 811 298Q793 281 812 270Q830 258 850 251Q872 241 873 231Q875 214 906 209L966 208Q1010 214 1060 236L1150 250V640H676Q690 500 712 452Q754 412 740 374Z');
+    const G=new Path2D('M-190 462L-80 462Q60 448 150 420Q250 382 330 354L398 346L412 372Q404 410 440 446Q462 496 470 640H-190Z');
     const gorge=new Path2D('M380 366Q430 392 456 470L460 640H716L716 470Q716 396 780 366Z');c.save();c.clip(gorge);c.fillStyle=lg(c,0,366,0,560,[[0,'#7a4a68'],[.45,'#3c2048'],[1,'#160b26']]);c.fillRect(370,360,420,290);c.restore();
-    colonnes(c,G,[330,340,150,300],31,-1,['#1d1030','#5a3d62','#b98d9b']);colonnes(c,D,[670,204,480,440],57,-1,['#1f1233','#65466b','#cda0a6']);
+    colonnes(c,G,[330,340,150,300],31,-1,['#1d1030','#5a3d62','#b98d9b']);montagne(c);
     /* dessus herbeux : ruban clair qui suit la crête */
-    c.save();c.clip(G);c.strokeStyle='#6f4c6c';c.lineWidth=26;c.stroke(G);c.strokeStyle='#a87a86';c.lineWidth=2.4;c.stroke(G);c.restore();c.save();c.clip(D);c.strokeStyle='#79536f';c.lineWidth=22;c.stroke(D);c.strokeStyle='#b98a90';c.lineWidth=2.4;c.stroke(D);c.restore();
+    c.save();c.clip(G);c.strokeStyle='#6f4c6c';c.lineWidth=26;c.stroke(G);c.strokeStyle='#a87a86';c.lineWidth=2.4;c.stroke(G);c.restore();
     /* pentes de prairie à gauche, où vivent les villages */
     const pente=CK.crete(c,[[-190,476],[-60,462],[60,448],[150,432],[240,408],[330,372],[396,356],[404,372],[380,420],[330,470]],['#7a5270','#563a5e','#3f2a50'],91,-1,640,'rgba(255,214,200,.45)');pre(c,G,[-190,350,470,500],150,61,.62);pre(c,pente,[-190,390,440,520],220,62,.8);
     /* quelques sapins sur la crête, derrière la route du Clocher */
     CK.foret(c,762,800,342,15,13,75,-1,'#2c1b42','rgba(206,152,152,.55)');
     c.lineCap='round';c.lineJoin='round';
-    CK.route(c,[[-190,500],[-60,508],[30,482],[86,460],[150,450],[214,442],[196,428],[180,412],[232,400],[262,392],[318,368],[352,352],[400,351]],15,5.6,41);CK.route(c,[[750,351],[790,346],[812,332],[844,308],[824,294],[808,282],[846,264],[890,246],[884,234],[886,222],[920,214]],5.6,4,43);
+    CK.route(c,[[-190,500],[-60,508],[30,482],[86,460],[150,450],[214,442],[196,428],[180,412],[232,400],[262,392],[318,368],[352,352],[400,351]],15,5.6,41);CK.route(c,[[750,351],[794,348],[822,331],[850,315],[842,304],[832,291],[858,279],[886,266],[880,254],[876,243],[898,232],[912,225],[922,217]],5.6,3.4,43);
     /* les lampadaires au bord de la route : flaque chaude au sol, plus petits en s'éloignant */
-    [[340,357,.105,-1],[243,391,.115,1],[180,428,.13,1],[82,455,.145,1],[803,333,.105,1],[840,262,.095,1]].forEach(([x,y,k,g])=>CK.fanal(c,x,y,k,g));
+    [[340,357,.105,-1],[243,391,.115,1],[180,428,.13,1],[82,455,.145,1],[806,335,.105,1],[862,272,.095,1]].forEach(([x,y,k,g])=>CK.fanal(c,x,y,k,g));
     /* le Clocher : tour de garde en pierre, la congère à son pied, baie allumée en couleur */
     c.save();c.translate(932,218);congere(c);c.restore();c.save();c.translate(932,219);c.scale(1/3,1/3);clocher(c);c.restore();
-    pins(c,-190,60,452,40,16,71,-1);pins(c,960,1150,236,36,15,73,-1)}
+    pins(c,-190,60,452,40,16,71,-1);}
   function iVal(c,p,t){CK.scene('i2');const u=ez((p-.46)/.5),z=lp(1,3.1,u),fx=lp(480,566,u),fy=lp(270,376,u);
     CK.plan(c,lp(1,1.5,u),fx,fy,.4,c=>{CK.put(c,'ciel',[XA,-70,XB,440],c=>{c.fillStyle=lg(c,0,-40,0,400,[[0,'#0d1336'],[.36,'#2b2958'],[.64,'#674370'],[.86,'#b06d72'],[1,'#dc9c84']]);c.fillRect(XA,-70,XB-XA,520);CK.brosse(c,-20,400,'rgba(110,120,214,.03)','rgba(255,170,150,.03)');CK.etoiles(c,170,9,260);colGlow(c,L2[0],L2[1],L2[2]*1.9,'224,150,140',.2);lune1(c,L2);nue(c,520,166,340,32,12,'198,142,146','88,58,108');nue(c,30,206,300,32,22,'214,160,154','104,68,112');nue(c,1010,96,240,26,31,'144,102,130','66,48,96')});CK.scint(c,t,22,8,150)});
     CK.plan(c,lp(1,2,u),fx,fy,.8,c=>CK.put(c,'loin',[XA,200,XB,490],c=>{const C={sh:'#745078',mo:'#8e6884',lit:'#c4919a',ns:'#7c6294',nm6:'#ba9eba',nl:'#f3dcda',rim:'rgba(255,232,222,.8)'};[[-120,268,320,3],[70,214,360,7],[10,276,220,9],[190,262,280,11],[330,292,240,13],[470,258,300,17],[560,222,400,27],[660,276,260,19],[790,250,300,5],[900,284,260,15],[1080,236,380,23]].forEach(([x,y,w,s])=>BRP.mont(c,x,y,w,440-y,s,L2,C,.3));CK.voile(c,268,372,'232,160,148',.78);
