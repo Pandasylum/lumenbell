@@ -72,14 +72,14 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | L'Umbryn | The Umbryn | — | Présence ancienne endormie au centre. Secret | `docs/LORE.md:53` |
 | Ashen Vigil | Ashen Vigil | — | Titre du Chapitre V (remplace « La tour vide »), en anglais y compris en français ; tour V, gris argenté, cendre sur la neige | `docs/LORE.md` (§ 9) |
 | The Breach | The Breach | — | Titre du Chapitre VI, en anglais y compris en français ; « la brèche » désigne le lieu | `docs/LORE.md` (§ 9) |
-| Les Doyens | The Priors | — | Plus anciens de l’ordre, vivants. Chapitre VI, pas dans le jeu | lore (docs/LORE.md) |
+| Les Doyens | The Priors | — | Plus anciens de l’ordre, vivants. Chapitre VI, dans le jeu (tour fermée au public) | lore (docs/LORE.md) |
 | Les Sonneurs | The Bellringers | — | Corps technique à part (ni rang entre novices et Veilleurs, ni vœu), jamais un titre de boss | lore (`docs/LORE.md:59,326`) ; `CHANGEMENTS.md:54,147` |
-| Le Roi Spectral | The Spectral King | — | Vharos, principal des Doyens ; « le Doyen » en phase I du chapitre VI, avant sa transformation. Chapitre VI, pas dans le jeu. Ne pas toucher | lore (docs/LORE.md) ; CHANGEMENTS.md |
+| Le Roi Spectral | The Spectral King | — | Vharos, principal des Doyens ; « le Doyen » en phase I du chapitre VI, avant sa transformation. Chapitre VI, dans le jeu (tour fermée au public). Ne pas toucher | lore (docs/LORE.md) ; CHANGEMENTS.md |
 | Le vœu de silence | The vow of silence | — | Lore seulement : les Veilleurs ignorent la vérité mais ont juré de ne pas parler. Distinct du Serment des Sept | `docs/LORE.md` § 7 ; `docs/decisions/2026-12-22-lore-c6.md` |
 | Le Lié principal | — | — | Le héros à la fin (chapitre VII) : il succède au Premier Lié au centre. La Couronne garde sept places. Secret, jamais dit à l’écran | lore (docs/LORE.md) |
-| Le Premier | The First | — | Le Premier Lié tel qu’on le nomme au Chapitre VII ; titre de sa phase II. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
-| La tour se souvient | The Tower Remembers | — | Titre de la phase I du Chapitre VII. Pas encore dans le jeu | `docs/LORE.md` (§ 9) |
-| Le serment | The Oath | — | Titre de la phase III du Chapitre VII. Pas encore dans le jeu | `docs/decisions/2026-12-26-c7-textes-des-fins.md` |
+| Le Premier | The First | — | Le Premier Lié tel qu’on le nomme au Chapitre VII ; titre de sa phase II. Dans le jeu (tour fermée au public) | `docs/LORE.md` (§ 9) |
+| La tour se souvient | The Tower Remembers | — | Titre de la phase I du Chapitre VII. Dans le jeu (tour fermée au public) | `docs/LORE.md` (§ 9) |
+| Le serment | The Oath | — | Titre de la phase III du Chapitre VII. Dans le jeu (tour fermée au public) | `docs/decisions/2026-12-26-c7-textes-des-fins.md` |
 | The First Bell | The First Bell | — | Titre du Chapitre VII, en anglais y compris en français | `docs/LORE.md` (§ 9) |
 
 ## Éléments de jeu
@@ -111,7 +111,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Rages du Chapitre II | — (noms EN non définis dans les sources lues) | `storm()` (Tempête de cloches) | Échos (phase I), Nuage de rouille et Double vague (phase II), Marée montante (forme I), Tempête de cloches (forme II) | `chapters/ch2-silent-bells/CH2-SPEC.md:104-118` ; `chapters/ch2-silent-bells/NOTES.md:129` |
 | Harpon | harpoon | `harp` | Main gauche du boss de la phase II ; le crochet à chaîne n'existe qu'au Colosse | `chapters/ch2-silent-bells/CH2-SPEC.md:108` ; `chapters/ch2-silent-bells/NOTES.md:112` |
 | Code couleur par chapitre | — | `CH_COL` | I braise (orange chaud) ; II marée (turquoise `#4fe0cc`) ; III racine (vert mousse tirant sur le jaune) ; IV givre (bleu-blanc pâle) ; V cendre (gris argenté) ; VI ombre (violet) ; VII vide (blanc) ; héros jaune neutre | `chapters/ch2-silent-bells/CH2-SPEC.md:72` ; `docs/LORE.md:107-117` ; `chapters/ch2-silent-bells/NOTES.md:109` |
-| Clochette | handbell | — | Catalyseur de la lumière, même modèle que celle des sceptres : elle fait résonner le Lumen, elle n’en fournit pas. Chapitre III, pas dans le jeu | lore (docs/LORE.md) |
+| Clochette | handbell | — | Catalyseur de la lumière, même modèle que celle des sceptres : elle fait résonner le Lumen, elle n’en fournit pas. Chapitre III | lore (docs/LORE.md) |
 | Les Égarés | The Lost | `PH1.boss` (`74-flow.js`) | Villageois sans leur lumière, boss de la phase I du Chapitre III ; jamais expliqués à l'écran | lore (docs/LORE.md § 3) |
 | La Ramure | The Boughs | `PH2.boss` (`74-flow.js`) | Titre de la phase II du Chapitre III : le chef du village et la masse d'égarés | lore (docs/LORE.md § 3) |
 | Le Bois-Sourd | The Deafwood | `PH3.boss` (`74-flow.js`) | Titre de la phase III du Chapitre III : la souche puis le cerf de bois | lore (docs/LORE.md § 3) |

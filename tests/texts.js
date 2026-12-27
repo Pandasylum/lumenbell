@@ -29,10 +29,14 @@ const C=calls(code.replace(/LB\._\(/g,'   _(')).filter(c=>(CH==='commun')===SHAR
 for(const c of C)if(c.args.length!==2)errs.push('appel a '+c.args.length+' arguments: '+code.slice(c.at,c.at+60));
 const rows=C.map(c=>({at:c.at,args:c.args,d:''}));
 if(CH!=='commun')for(const m of code.matchAll(SC))rows.push({at:m.index,args:[m[2],m[3]],d:m[1]});
+// Chapitre III : les legendes d'intro et d'outro (berceuse comprise) sont des couples [anglais, francais] de la table CAP (80-cine.js), pas des appels _()
+if(CH==='ch3'){const m=code.match(/const CAP=(\{[\s\S]*?\]\]\});/);
+ if(!m)errs.push('table CAP (legendes des films) introuvable');
+ else Object.values(Function('return '+m[1])()).flat().forEach((c,i)=>{if(c[0]||c[1])rows.push({at:m.index+i/1000,args:[JSON.stringify(c[0]),JSON.stringify(c[1])],d:''})})}
 rows.sort((a,b)=>a.at-b.at);
 const cell=a=>{const v=lit(a);return v===null?'`'+a.replace(/`/g,"'")+'`':v===''?'*(vide)*':v.replace(/\|/g,'\\|').replace(/\n/g,' ')};
 const md='# Textes '+TITLE+' (EN / FR)\n\n'+
- 'Genere par `node tests/texts.js '+CH+' --write` depuis `site/'+(CH==='commun'?'ch1':CH)+'/index.html` : tous les appels `_(en, fr)`'+(CH==='ch1'?' et les cartons `{d, en, fr}` (durée en secondes, après le numéro)':'')+', dans l\'ordre du script. '+
+ 'Genere par `node tests/texts.js '+CH+' --write` depuis `site/'+(CH==='commun'?'ch1':CH)+'/index.html` : tous les appels `_(en, fr)`'+(CH==='ch1'?' et les cartons `{d, en, fr}` (durée en secondes, après le numéro)':'')+(CH==='ch3'?' et les légendes des films (table `CAP`)':'')+', dans l\'ordre du script. '+
  '`node tests/texts.js '+CH+'` echoue si le jeu ne redonne pas exactement ce fichier. Texte en `code` : argument calcule (pas une chaine simple). '+
  'Les onomatopees (identiques dans les deux langues) ne passent pas par `_()`.\n\n'+
  '| # | Anglais | Français |\n|---|---|---|\n'+rows.map((c,i)=>'| '+(i+1)+(c.d?' ('+c.d+' s)':'')+' | '+cell(c.args[0])+' | '+cell(c.args[1])+' |').join('\n')+'\n';
