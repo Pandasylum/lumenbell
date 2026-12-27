@@ -31,14 +31,14 @@ tete=un(tete,'BC,pj,AC,TROU','colonne,BC,pj,AC,TROU')
 i0=tete.index("const PR=(()=>");tete=tete[:i0]+rd('docs/planches/src-c7-premier/bras7.js')+tete[i0:]
 i0=tete.index("const Sl=V(-20,-56),Hl=");i1=tete.index("al2=Math.atan2(",i0);b=tete[i0:i1]
 b=un(b,"Hl=o.h2||","Hl0=o.h2||");k=b.index(",El=o.mn?");b=b[:k]+",eL=o.ep?o.ep[1]:0,eP=o.ep?o.ep[0]:0,Sq=[Sl[0]+1,Sl[1]+hs+1+eL],Hl=o.mn?Hl0:BR7.tend(Sq,Hl0,BR7.LO),El=o.mn?[Hl[0]+19,Hl[1]+30]:BR7.coude(Sq,Hl,BR7.LO,o.pli2),";tete=tete[:i0]+b+tete[i1:]
-tete=un(tete,"os(c,Sl,El,9.500,10,9.500,'acier7',.26);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86);","BR7.haut(c,Sq,El,BR7.LO,.3);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs+eL,A-.22+BR7.suit(Sq,El,1.9),.9);")
+tete=un(tete,"os(c,Sl,El,9.500,10,9.500,'acier7',.26);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86);","BR7.haut(c,Sq,El,BR7.LO,.3);/* derrière le buste et le tabard */if(o.sansL&&!o.mn)BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{g:o.g2,d:o.d2,ec:o.ec2,r:o.r2});pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs+eL,A-.22+BR7.suit(Sq,El,1.9),.9);")
 i0=tete.index("else if(o.ouverte){MN.repos(c,Hl[0]") if "else if(o.ouverte){MN.repos(c,Hl[0]" in tete else tete.index("else{poing(c,Hl[0]-Math.cos(al2)*3,");i1=tete.index("canon(c,El,m2(El,Hl,.93),.36,1)}\n",i0)+len("canon(c,El,m2(El,Hl,.93),.36,1)}")
-tete=tete[:i0]+"else BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{g:o.g2,d:o.d2})"+tete[i1:]
+tete=tete[:i0]+"else if(!o.sansL)BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{g:o.g2,d:o.d2,ec:o.ec2,r:o.r2})"+tete[i1:]
 i0=tete.index("const Sp=V(24,-56+hs),ch=V(3,-34),Hp=");i1=tete.index("pt=V(29,-74+hs)",i0)
 tete=tete[:i0]+"const Sp=V(25,-55+hs+eP),ch=V(3,-34),Hp0=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],Hp=o.mn?Hp0:BR7.tend(Sp,Hp0,BR7.PR),Ep=o.mn?[Sp[0]+9,Sp[1]+31]:BR7.coude(Sp,Hp,BR7.PR,o.pli),"+tete[i1:]
 tete=un(tete,"os(c,Sp,Ep,10.500,11,9,'nuit',.46);pose(c,Q.ep,...V(27,-61+hs),A+.14,1.060);","BR7.haut(c,Sp,Ep,BR7.PR,.46);pose(c,Q.ep,...V(27,-61+hs+eP),A+.14+BR7.suit(Sp,Ep,1.75),1.100);")
 i0=tete.index("else{poing(c,Hp[0]-Math.cos(ap)*8,");i1=tete.index("\n",i0)
-tete=tete[:i0]+"else{if(o.pan)BR7.pan(c,Hp,t,o.cr||'ivoire',o.sol7);BR7.bas(c,Sp,Ep,Hp,BR7.PR,.5,1,{g:o.g,d:o.d1})}"+tete[i1:]
+tete=tete[:i0]+"else{if(o.pan)BR7.pan(c,Hp,t,o.cr||'ivoire',o.sol7);BR7.bas(c,Sp,Ep,Hp,BR7.PR,.5,1,{g:o.g,d:o.d1,r:o.r1})}"+tete[i1:]
 tete=un(tete,"];\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */","];\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */") if 0 else tete
 a="q(.5,.6),so]],3,8,14,2),";assert tete.count(a)==1
 i0=tete.rindex("plis(c,[tb([V(8,-68)",0,tete.index(a));i1=tete.index(",{r:o.cr||'ivoire',seed:o.cr?31:23",i0);i2=tete.index(");",i1)+2

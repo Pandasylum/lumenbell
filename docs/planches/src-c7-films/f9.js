@@ -73,7 +73,7 @@ function finP3(c,t){const j=.35+.65*es(t,0,P3.d),e=t/P3.d,u=(t+.35)/P3.pas,i0=7,
  const F=pasP(PO,u,40,1.02,20),[X,h,Z]=F.bo,g=Math.sin(t*Math.PI/P3.pas),[x,y,s]=CA.p(X,h,Z);
 
  /* une main au mur, qui glisse et se repose à chaque marche ; l'autre bras plié contre lui ; le buste penché sur la marche d'après */
- {const gl=u-Math.floor(u),po=lp(9,-9,so(gl)),lv=Math.sin(Math.PI*gl);figL(c,X,Z,1.02,c=>{c.scale(-1,1);return PR.premier(c,0,0,t,{...JEU.descend(t,gl,g,sm(w(t,6,8))),vent:.12+.1*lv,pl:F.pl,pp:F.pp,by:F.by+6,sol7:x=>Math.max(0,(x-16)/44)*17-F.by*.3})},h,{teinte:'#ffd9ac',ombre:[-.5,-.14],noir:.5,sombre:.5,bord:.45+.4*j,pieds:[[-20,1]]})}
+ {const gl=u-Math.floor(u),lv=Math.sin(Math.PI*gl),J_=JEU.descend(t,gl,g,sm(w(t,6,8)));figL(c,X,Z,1.02,c=>{c.scale(-1,1);return PR.premier(c,0,0,t,{...J_,vent:.12+.1*lv,pl:F.pl,pp:F.pp,by:F.by+6,sol7:x=>Math.max(0,(x-16)/44)*17-F.by*.3})},h,{mur:J_.mur,teinte:'#ffd9ac',ombre:[-.5,-.14],noir:.5,sombre:.34,bord:.45+.4*j,pieds:[[-20,1]]})}
  /* la lumière prend son bord droit */LUF(c,x+40*s,y-120*s,120*s,'255,196,132',.2*j);
  c.save();c.globalCompositeOperation='soft-light';c.fillStyle=lg(c,X0,0,X1,0,[[0,'rgba(40,30,110,.35)'],[.55,'rgba(255,190,140,.12)'],[1,`rgba(255,196,130,${.6*j})`]]);c.fillRect(X0,0,LA,540);c.restore();neigeF(c,t,.35,34);vign(c,.4)}
 
