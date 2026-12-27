@@ -21,5 +21,5 @@ function avanceFilm(dt){const M=S.m,f=M.film;FILMS7.charge('entree');IMAGES.char
 /* tant qu'elle se fond, la carte attend */const filmFond=()=>S.m.reste&&gt-S.m.reste.t0<F7_T.fond;
 function resteFilm(c){const M=S.m,r=M.reste;if(!r)return;const a=1-(gt-r.t0)/F7_T.fond;if(a<=0||S.mode!=='intro'){LB.mem.zero(r.e);M.reste=null;return}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=doux(a);c.drawImage(r.e,0,0,c.canvas.width,c.canvas.height);c.restore()}
 function finFilm(){const M=S.m;if(M.film.d==null||M.film.t<M.film.d)M.air=false;/* passé : sa musique s'arrête avec lui */M.film=null;M.filme=M.nomme=true;FILMS7.rend()}
-function peintFilm(c){const f=S.m.film;if(f.d==null){c.fillStyle=F7_T.nuit;c.fillRect(-200,0,W+400,H);return}
+function peintFilm(c){const f=S.m.film;/* ses images ont pu être rendues entre-temps : la nuit, le temps qu'elles reviennent */if(f.d==null||!FILMS7.pret('entree')){c.fillStyle=F7_T.nuit;c.fillRect(-200,0,W+400,H);return}
   FILMS7.peint('entree',0,c,f.t);if(f.t<.6){c.fillStyle=`rgba(0,0,0,${1-f.t/.6})`;c.fillRect(-200,0,W+400,H)}const X=TXT[1];LB.scene.nom(c,f.t-F7_T.nom,X.eye(),X.boss(),CHAPTER.color,null,[0,-92])}
