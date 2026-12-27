@@ -30,7 +30,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
   const frappe=st=>{if(st.choix&&st.lt>=CHOIX_T.dit&&!st.pris){st.pris=1;st.suite(sacrifier())}};
   const choix=()=>plan(15,8,[[1,5.6]],_('“Take the lantern, if you can bear what comes with it.”',"« Prends la lanterne, si tu en supportes les conséquences. »"),{voix:1,suite:18,
     enter(st){fin='choix';st.choix=0},appui(st){if(!st.choix&&st.lt>=CHOIX_T.sourd)st.choix=st.lt;frappe(st)},
-    cue:[[1/8,()=>{son('doyen5');MUSIQUE.sourdine(3.7)}]],
+    cue:[[1/8,()=>son('doyen5')]],
     dessus(c,lt,st){if(st.choix)LB.da.glow(c,366,202,80,'255,214,130',CHOIX_T.lueur*Math.min(1,(lt-st.choix)/.25));frappe(st)}});
   const outro=LB.cine.create({tale:'outro',onStart(){fin='choix'},scenes:()=>[choix(),...sceller()]});
   return{fin:()=>fin,

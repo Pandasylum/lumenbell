@@ -325,7 +325,7 @@ LB.audio=(()=>{
   }
   const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
   const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
-    const m=A.music?lv.mus*A.musV/100:0;if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
+    const m=A.music?lv.mus*A.musV/100:0;mus.gain.cancelScheduledValues(0);if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
       if(bg&&!document.hidden&&document.hasFocus())bg=false; 
@@ -365,6 +365,8 @@ LB.audio=(()=>{
     for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
     decodeAll();
   }
+  const VOIX={nom:/^voix-c\d/,k:.5,in:.12,out:.25};
+  function sourdine(t,d){const g=mus.gain,v=A.music?lv.mus*A.musV/100:0;g.cancelScheduledValues(t);g.setTargetAtTime(v*VOIX.k,t,VOIX.in);g.setTargetAtTime(v,t+d,VOIX.out)}
   function play(n,o){
     o=o||{};
     if(!ctx||bg)return null;
@@ -377,6 +379,7 @@ LB.audio=(()=>{
       s.buffer=b;s.loop=!!o.loop;if(o.loop){if(o.loopStart!=null)s.loopStart=o.loopStart;if(o.loopEnd!=null)s.loopEnd=o.loopEnd<0?Math.max(0,b.duration+o.loopEnd):o.loopEnd}if(o.rate)s.playbackRate.setValueAtTime(o.rate,t);
       g.gain.value=o.vol!=null?o.vol:1;
       s.connect(g);g.connect(bus==='sfx'?sfx:bus==='mus'?mus:bus);s.start(t,Math.max(0,o.from||0));A.stat.file++;
+      if(VOIX.nom.test(n))try{sourdine(t,b.duration/(o.rate||1))}catch(e){}
       let end=false;s.onended=()=>{end=true};
       return {get ended(){return end},stop(w,f){if(end||!ctx)return;end=true;try{const u=Math.max(w||0,ctx.currentTime),k=f||.015;g.gain.setTargetAtTime(0,u,k);s.stop(u+Math.max(.1,k*7))}catch(e){}}};
     }catch(e){return null}
@@ -4788,7 +4791,7 @@ LB.apercu=(()=>{
   return{lie(row,s){if(!SC[s.id])return;prepare();lignes.set(row,s);guet.observe(row);row.addEventListener('click',()=>montre(row,s));
     row.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))montre(row,s)})}}})();
 const $=LB.$;
-LB.setup({id:'ch7',audio:{master:1,sfx:.8,mus:1}});
+LB.setup({id:'ch7',audio:{master:1,sfx:1.2,mus:1}});
 const _=LB._,W=960,H=540;
 const TRIAL_OPEN=true;   
 const CHAPTER={n:7,id:'ch7',
@@ -15304,7 +15307,7 @@ function rage(k,m){const V=m.v,F_=m.d==='F',D=m.d==='D',seul=k==='fei',nc=m.rate
   const F={P:piste(KP2,B0,RET),av:pav,ar:par,beats,chocs,us:t=>!nc&&t>=zb?u1:u0,vo:t=>u0>1?1:u1>1&&!nc?sm(w(t,zb,zb+.8)):0,sec:[...VR.filter(q=>q[0]!=='ombre').map(q=>[q[1],4]),...OM_.map(O=>[O.cape?O.t:O.t-.44,8]),...(mart?mart.tc.map(h_=>[h_,3]):[]),...(!nc||!0?OM_.filter(O=>O.rel&&O!==OX&&!(nc&&O===OM_[OM_.length-1])).map((O,i,A)=>[mart&&O.cape?creve:O.r+VOL,11]):[]),...(nc?[]:[[tp+.07,7],[c0,k==='ult'?12:6],[t2,7]])].sort((a,b)=>a[0]-b[0]),ba:t=>.012*Sn(t*.7+2)+.03*Math.exp(-Math.max(0,t-TR.cri)*.6)*(t>TR.cri?Sn((t-TR.cri)*3.3):0)};
   let len=nc?bout+2.6:k==='ult'?t2+4.6:t2+3.2;F.passe=FE.map(q=>q.t);if(V)F.mals=V.mals;else if(seul){if(m.rate){ const q=FE[0].t;beats.unshift({k:'tap',t:q,vide:1});F.mal=q+.16}}else if(m.rate){ const O=OX,b=beats.find(q=>q.k==='tenir'&&Math.abs(q.de+.24-O.t)<.01),cede=m.rate===2||m.rate===4,tot=m.rate===4?O.r+GARDEE:O.t+(O.cape?.98:O.rel?.9:.6),ch=O.rel?.2:.14;rater(F,b,m.rate,O.t+(O.cape?.24:.14),tot,ch);F.mals=[F.mal];O.nu=!cede;O.uB=O.nu?null:tot;O.brise=O.nu?O.t+.02:tot;if(m.rate===1&&k!=='r2')for(const q of beats)if(q.t>b.t){q.rate=1;F.mals.push(q.t)}len=Math.max(len,F.mal+3)}
   const xP=O=>corpsE(G,O.t-.44).X-(sword?117:110),PF=k==='r1'?t=>corpsE(G,t).main:k==='r2'?t=>ptE(G,t,30,-33):t=>ptE(G,t,-10,-38),oB=O=>mart&&O.cape?mart.t-.33-O.r:VOL,but=O=>ptE(G,O.r+VOL,-6,-88),brisO=O=>O.brise!=null,restes=(c,t)=>{ if(nc||t<zb)return;const p=PZ||(PZ=k==='r1'?corps(F,zb).main:corps(F,zb).dos);if(k!=='ult'||!D)lambeaux(c,p,t-zb,k==='r1'?11:13,271,k==='r1'?'nuit':'ivoire');pierres(c,SL.TROU[0],SL.TROU[1]-8,t-t2+.1,k==='ult'?18:12,k==='ult'?283:281,k==='ult'?1.5:1.1)};let PZ=null,ME;
-  F.imp=[];F.bruits=[{t:TR.cri,son:'cri',v:1}];for(const [n,t,o] of L){if(n==='feinte')F.bruits.push({t:t-.05,son:'feinte',v:1});else if(n==='ombre'){if(o.cape)F.bruits.push({t:t-.3,son:'feinte',v:1.3},{t,son:'ombre',v:.9});else F.imp.push({t:t-.44,sorte:'dalle',x:xP({t}),y:GY-8,loin:1,k:1.5,ton:'o',son:'ombre'});if(o.rel&&!(OX&&OX.t===t&&OX.nu)&&!(V&&de_(t).nu))F.bruits.push({t:t+.4,son:'vortex',v:1})}else if(n==='chaine')F.bruits.push({t:t-.2,son:'chaine',v:1.1});else F.imp.push({t,sorte:'garde',x:GARDE[0],k:n==='estoc'?.9:1.2,ton:'o',son:n==='poing'?'garde':'hallebarde'})}
+  F.imp=[];F.bruits=[{t:TR.cri,son:'cri',v:1}];for(const [n,t,o] of L){if(n==='feinte')F.bruits.push({t:t-.05,son:'feinte',v:1});else if(n==='ombre'){if(o.cape)F.bruits.push({t:t-.3,son:'feinte',v:1.3},{t,son:'ombre',v:.9});else F.imp.push({t:t-.44,sorte:'dalle',x:xP({t}),y:GY-8,loin:1,k:1.5,ton:'o',son:'ombre'});if(o.rel&&!(OX&&OX.t===t&&OX.nu)&&!(V&&de_(t).nu))F.bruits.push({t:t+.4,son:'vortex',v:1})}else if(n==='chaine')F.bruits.push({t:t-.2,son:'chaine',v:1.1});else{if(n==='poing')F.bruits.push({t:t-.3,son:'elan',v:1});F.imp.push({t,sorte:'garde',x:GARDE[0],k:n==='estoc'?.9:1.2,ton:'o',son:n==='poing'?'garde':'hallebarde'})}}
   const VO_=OM_.filter(O=>O.rel&&!brisO(O)).map(O=>({O,c:mart&&O.cape?creve:O.r+VOL}));for(const v of VO_)F.bruits.push({t:v.c,son:'creve',v:1});if(mart&&!V)for(const h_ of mart.tc)F.bruits.push({t:h_,son:'martele',v:.8});if(!nc)F.bruits.push({t:op,son:'etoile',v:.8},{t:tp+.02,son:'perce',v:1});
   F.hal=1;if(V)F.lu=V.lu;else F.grand=EA.combat(F,len);const vagues=(c,t,dev)=>{for(const O of OM_){if(t<O.t-.6||t>O.r+2)continue;const kd=O.kv!=null?O.kv:O.brise==null?1:O.nu?0:1-sm(w(t,O.brise,O.brise+.14));if(O.cape)capeO(c,G,t,O,dev?1:0);else nappeO(c,t,O.t,O.rel?prevu(O)-.75: O.r-.5,kd,dev);if(O.rel&&!O.nu&&(O.brise==null||t<O.brise))vortexO(c,t,O,dev);if(dev&&O.rel&&O.uB!=null)lache(c,t-(O.mal||F.mal),{uB:O.uB},t_=>rayV(O,t_),OB)}};
   return{len,F,G,L,choc:nc?null:c0,O:OM_,mart,restes,op,bout:bt,tc,c0,t2,zb,u1,vif:t=>!nc&&t>=tc&&t<tc+E.part[1],f(c,t,a,pose_){const u=t-tc,vif=!nc&&u>=0&&u<E.part[1],X={};if(vif&&u>=E.choc)X.prise=k==='ult'?[770,425]:prise(E,u);const nz=!nc?w(t,t2-.1,t2+.2):0;
@@ -25580,7 +25583,7 @@ const P3F={
   fini:.02,
   jauge:{t:.55,ec:.09,g:640,vie:1.3}, 
   bande:1.94,                         
-  voix:{k:6,t:1.15,d:2.4,a:.3,b:.4,creux:[.3,1.5]},   
+  voix:{k:6,t:1.15,d:2.4,a:.3,b:.4},   
   noirS:.9};                          
 const P3C={texte:[5.4,.6,.5],tient:1.5,vide:.45,lit:1.05,T0:1.3,D:3.9,zones:[[813,88,125,110],[434,452,82,64],[297,346,84,84]],noms:['partager','briser','porter']};
 const P3M={debuts:[0,11.25,21.6,33.12,47.05,61.53,75.78,89.98],choix:111.91,fin:127.5};
@@ -25647,7 +25650,7 @@ function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF(); if(!S.p.fx.sc&&TOILES_F.k>(S.p
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);if(x.choix)return avanceC(dt);
   pasF(dt);sonneP(x.u);if(x.blesse&&gt>=x.blesse.t)blesseF(x.blesse.g);if(S.mode!=='play')return;
   if(!x.rate){jugeF();if(S.mode!=='play')return;if(!x.rend&&!x.rate&&!suivantP()&&x.u>=x.h)contreF()}
-  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2');MUSIQUE.creux(...P3F.voix.creux)}
+  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2')}
   if(x.u>=(x.fin!=null?x.fin:x.sc.len-P3F.fini)-1e-6)x.rate?attaqueF(x.k):x.k<7?attaqueF(x.k+1):S.d.trial?bilan():ouvreC()}
 let visee=null;
 {const ec=$('c'),ou=e=>{const r=ec.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*W,Y=(e.clientY-r.top)/r.height*H;return P3C.zones.findIndex(([x,y,a,b])=>Math.hypot((X-x)/a,(Y-y)/b)<=1)};
@@ -25788,7 +25791,7 @@ LB.menuScene('mScene',A=>{const {lg,css,crete,lune}=LB.vol,L=[742,170,90],SOL=43
     draw(c,t,R){A.pose(fond);LB.watcherShadow(c,x,SOL+20);LB.drawWatcher(c,x,SOL+20,'idle',t,{glow:.45,breath:!R})}}});
 const MUSIQUE=(()=>{
   const F={menu:{n:'musique-menu',P:66.2069},phase1:[1,2,3,4,5,6].map(n=>({n:'musique-p1-'+n,P:20.8696})),phase2:{n:'musique-p2',P:73.8462},phase3:{n:'musique-p3-1',P:42.1053},intro:{n:'musique-intro',une:1},outro:{n:'musique-outro',une:1}};
-  const AMB={phase1:'ambiance-p1',phase2:'ambiance-p2',phase3:'ambiance-p3'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08,creux:.09};
+  const AMB={phase1:'ambiance-p1',phase2:'ambiance-p2',phase3:'ambiance-p3'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08};
   const SUITE={menu:['intro','phase1','heurts'],intro:['phase1','heurts'],phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   let piste=null,amb=null;
   const scene=()=>FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':!$('menu').hidden||S.mode==='menu'?'menu':'phase'+S.ph;
@@ -25797,14 +25800,12 @@ const MUSIQUE=(()=>{
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   let M=null;const ouF=()=>{if(!M)return-9;const t=M.de+LB.audio.ctx.currentTime-M.t0;return t<M.a?t:M.a-(M.a-M.b)+(t-M.a)%(M.a-M.b)};
   const reperes=k=>{const f=C7F.FINAL,A=f.A[k]('N',0,0),R=[0];for(const b of A.beats)if(b.k==='mart')R.push(b.t1);else if(b.k==='tenir'||b.k==='percer')R.push(b.t);R.push(A.h);return R.sort((a,b)=>a-b)};
-  let busF=null;const sortieF=()=>{if(!busF){busF=LB.audio.ctx.createGain();busF.connect(LB.audio.mus)}return busF};
-  const creux=(n,d)=>{const c=LB.audio.ctx;if(!c)return;const g=sortieF().gain,t=c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(n,t,T.creux);g.setTargetAtTime(1,t+d,T.creux*3)};
   function coupeF(f){if(M){if(M.h)M.h.stop(LB.audio.ctx.currentTime,f||.12);M=null}}
   function final(o){const c=LB.audio.ctx,p=S.p,x=p&&p.fx;if(!c||!C7F||!x)return;let de,a;
     if(o==='choix'){de=P3M.choix;a=P3M.fin}
     else{const R=x.rep&&x.rep.k===x.k?x.rep.R:(x.rep={k:x.k,R:reperes(x.k)}).R,n=x.rend?R.length-1:p.G.filter(g=>g.res==='ok'&&g.k!=='tap'&&g.k!=='saut').length,z=P3M.debuts[x.k];de=z+R[n];a=n<R.length-1?z+R[n+1]:x.k<7?P3M.debuts[x.k+1]:P3M.choix}
     if(M&&Math.abs(ouF()-de)<.3&&M.h){ if(M.a>=a-.01)return;de=ouF()}
-    const b=o==='choix'?de:Math.max(de,a-2*P3F.bande);coupeF();const h=LB.audio.play('musique-p3-3',{bus:sortieF(),vol:VOL.theme,loop:true,loopStart:b,loopEnd:a,from:de});M={h,de,a,b,t0:c.currentTime,o}}
+    const b=o==='choix'?de:Math.max(de,a-2*P3F.bande);coupeF();const h=LB.audio.play('musique-p3-3',{bus:'mus',vol:VOL.theme,loop:true,loopStart:b,loopEnd:a,from:de});M={h,de,a,b,t0:c.currentTime,o}}
   function pas(){const c=LB.audio.ctx;if(!c)return;const s=scene(),fx=s==='phase3'&&S.p&&S.p.fx,f=fx?null:voulue(s);if(fx){LB.audio.sceneIf(['final','sommet','heurts'],'outro');if(S.mode!=='play'||!fx.sc)coupeF(.3);else if(!M||!M.h){M=null;final(fx.choix?'choix':null)}}else coupeF(.2);fx?0:s==='phase1'?LB.audio.sceneIf(...salle7()):s==='phase2'?LB.audio.sceneIf(['phase2','sommet','heurts'],'phase3'):s==='phase3'?LB.audio.sceneIf(['phase3','sommet','heurts'],'outro'):LB.audio.sceneIf(s,SUITE[s]);
     if(!f||(piste&&piste.f!==f))arrete();
     if(f&&!piste){const g=c.createGain();g.gain.value=f.une?VOL.film:s==='menu'?VOL.menu:VOL.theme;g.connect(LB.audio.mus);piste={f,g,hs:[],n:0,t:c.currentTime+T.delai}}
@@ -25813,7 +25814,7 @@ const MUSIQUE=(()=>{
     const a=AMB[s]||null;if(amb&&amb.a!==a){try{amb.h.stop()}catch(e){}amb=null}
     if(a&&!amb){const h=LB.audio.play(a,{loop:true,vol:VOL.amb});if(h)amb={a,h}}}
   setInterval(pas,100);
-  return{final,creux,get cur(){return M?'musique-p3-3':piste?piste.f.n:null}}})();
+  return{final,get cur(){return M?'musique-p3-3':piste?piste.f.n:null}}})();
 const VIDE=()=>_('TO WRITE','À ÉCRIRE');
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Tower Remembers','La tour se souvient'),entree:VIDE,fin:VIDE,mort:VIDE},

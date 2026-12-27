@@ -24,3 +24,6 @@ Règles : `AGENTS.md`. Principes : `docs/PRINCIPES.md`. Journaux archivés : `do
 
 ## 22 déc. · Son des transitions
 Même recette aux quatre chapitres, réglée dans chaque `64-music.js` : docs/decisions/2026-12-22-transitions-son.md.
+
+## 27 déc. 2026 · bruitages, contrôle lot 1
+Baisse de la musique sous les voix : commune (`shared/js/12-audio.js`). Détail : docs/decisions/2026-12-27-sons-controle-lot1.md.
