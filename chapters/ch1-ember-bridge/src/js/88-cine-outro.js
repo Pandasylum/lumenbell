@@ -21,8 +21,6 @@ function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext
   LB.mem.zero(e);STAT={cv:g,B,rig};return STAT}
 function drawStatue(c,x,y,s){const S=statue();c.save();c.translate(x,y);c.scale(s,s);c.drawImage(S.cv,-420,-440,720,570);c.restore()}
 const OND_F=['#f0c98c','#fff2d0'];
-function anneau(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=9;c.strokeStyle='#0d0718';c.beginPath();c.ellipse(0,0,19,12,-.2,0,TAU);c.stroke();c.lineWidth=5;c.strokeStyle='#b7a6bc';c.stroke();c.lineWidth=1.6;c.strokeStyle='#fff0c8';c.beginPath();c.ellipse(0,0,19,12,-.2,3.4,5.6);c.stroke();
-  c.strokeStyle='#3a2a44';c.lineWidth=1.2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(i*4,9);c.lineTo(i*4+2,13);c.stroke()}glow(c,0,0,40,'255,226,150',.4);c.restore()}
 
   /* neige légère, deux profondeurs */
   const FL=(()=>{const r=rnd(77);return[...Array(54)].map((_,i)=>[r()*1320-180,r()*600,i%3?1+r():1.8+r()*1.2,.6+r()*.8,r()*6])})();
@@ -219,9 +217,9 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
   colGlow(c,FXF+30*rf,FYF-24,150*pic_,'255,170,84',.3);
   drawStatue(c,SX,SY,SS);
   /* la chaleur du feu vient border la pierre */
-  anneau(c,HX-4*SS/C3,HY+4*SS/C3,SS/C3);
+  LB.anneauNom(c,HX,HY,SS/C3);
   SOMMET.devant(c,AUBE1);
-  {const a=Math.max(0,sin(t*1.3))**4,q=(5+11*a);if(a>.05){c.fillStyle='rgba(255,248,222,'+a+')';c.beginPath();for(let i=0;i<8;i++){const g=i/8*TAU+.2,d=i%2?q*.16:q;c.lineTo(HX+8+cos(g)*d,HY-4+sin(g)*d)}c.fill()}}
+  {const a=Math.max(0,sin(t*1.3))**4,q=(5+11*a);if(a>.05){c.fillStyle='rgba(255,248,222,'+a+')';c.beginPath();for(let i=0;i<8;i++){const g=i/8*TAU+.2,d=i%2?q*.16:q;c.lineTo(HX-8+cos(g)*d,HY-13+sin(g)*d)}c.fill()}}
   /* la lueur du fanal danse sur la main de pierre */
   colGlow(c,HX-60,HY+16,120,'255,160,80',.13*pic_*(.8+.2*sin(t*7.3)*sin(t*4.1)));
   /* le corbeau arrive, se pose sur la corne, regarde, puis s'envole avec la bourrasque */
