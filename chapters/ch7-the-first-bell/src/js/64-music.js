@@ -6,6 +6,8 @@ const MUSIQUE=(()=>{
   const AMB={phase1:'ambiance-p1',phase2:'ambiance-p2',phase3:'ambiance-p3'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08};
   const SUITE={menu:['intro','phase1','heurts'],intro:['entree','phase1','heurts'],phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   let piste=null,amb=null;
+  /* aux entrées II et III, l'image reste noire tant que le décor n'est pas rendu : la musique de la scène attend avec elle */
+  LB.scene.attend=k=>/^p[23]in/.test(k)&&!lieuP().pret();
   const scene=()=>FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':!$('menu').hidden||S.mode==='menu'?'menu':'phase'+S.ph;
   /* silence pendant l'entrée, la défaite et la chute : il ne reste que l'ambiance ; l'entrée dessinée de la phase I a la sienne (S.m.air, 63-films.js), jusqu'à la carte */
   const voulue=s=>s==='phase1'&&S.m.air?F.entree:s.startsWith('phase')&&S.mode!=='play'?null:s==='phase1'?F.phase1[Math.max(0,S.m.k)]:s==='phase3'?S.part<3?F.phase3[S.part-1][S.rageN?1:0]:null:F[s];
