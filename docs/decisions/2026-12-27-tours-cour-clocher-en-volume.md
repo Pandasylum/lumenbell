@@ -10,4 +10,4 @@ Kevin, 19 h 40 : « En haut de la tour par contre, ça fait autocollants ». 20 
 - Cour du tutoriel : bois, cloche, maison et tours communs ; poulie à gorge, socles, râtelier, lanternes et ballots repris.
 - Tour gelée du C4 (intro et fin) : ouvertures creusées, contreforts, neige en plaques.
 - Réverbères du C4 : fût, bagues, crosse et lanterne en volume. Tour du C3 : baie, meurtrière et porte murée creusées dans le mur (`ouvre3`).
-- Un village reste dense : Kevin, 21 h 44, sur une version éclaircie, « non, je préfèr eavant avec plus de main » (lu : plus de maisons). Une maison peut en cacher une autre, aucune n'entre dans sa voisine : `LB.vol.ranger6` écarte celles qui se croisent sans en retirer, `ecart6` assombrit ce qui est derrière. À employer pour tout village.
+- Un village reste dense : Kevin, 21 h 44, sur une version éclaircie, « non, je préfèr eavant avec plus de main » (lu : plus de maisons). 21 h 57, sur la version dense : « nickel ». Une maison peut en cacher une autre, aucune n'entre dans sa voisine : `LB.vol.ranger6` écarte celles qui se croisent sans en retirer, `ecart6` assombrit ce qui est derrière. À employer pour tout village.
