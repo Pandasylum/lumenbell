@@ -13,5 +13,5 @@ function paire(c,t,o){const n=Math.floor(t/DU),k=[2,0,1,3,5,4][((n%6)+6)%6],e=o.
 /* la fin « porter » : la lumière descend sur la septième toile, et c'est le Veilleur qui la porte */
 const lui=(c,t)=>{c.drawImage(S7.F.toile,-66,-107,132,214);c.save();c.translate(17,98);c.scale(-1,1);LB.da.glow(c,58,-110,80,'232,240,255',.5);LB.drawWatcher(c,0,0,'idle',t,{id:'toile',lanternCol:'#f4f7ff',scale:1.2});c.restore();c.drawImage(S7.F.vernis,-66,-107,132,214)};
 function visage(c,t){const u=t%12,e=sou((u-2.5)/4)*(1-sou((u-10.6)/1.2));sept(c,t,e,lui)}
-const NOM=['I · Le Colosse','II · L’Ancien de Rouille','III · Le Cerf','IV · Le Scribe de givre','V · Le Désenchaîné','VI · Le Dragon','VII · Le Premier'];
+const NOM=['I · Le Colosse','II · L’Ancien de Rouille','III · Le Cerf','IV · Le Scribe de givre','V · La Désenchaînée','VI · Le Dragon','VII · Le Premier'];
 return{plans:[{lab:'L’escalier',f:montee},...NOM.map((lab,k)=>({lab,f:k<6?gros(k):(c,t,o)=>sept(c,t,o.ev?eveil(t):0)})),{lab:'La vraie et la copie',f:paire},{lab:'Le septième change de visage',f:visage}],init(){PR.init();SL.init({ferme:1});PO.init();ES.init()},draw(c,i,t,o){o={ev:1,p:1,...o};if(o.k!=null){c.fillStyle='#3a4060';c.fillRect(-200,0,1400,540);c.translate(480,280);PO.portrait(c,o.k,t,{e:o.e,vif:o.vif});return}c.save();this.plans[i].f(c,t,o);c.restore()}};

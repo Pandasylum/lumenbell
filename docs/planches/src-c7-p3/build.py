@@ -107,7 +107,7 @@ def script(p):
     js=un(js,"\nconst US={};const C7=","\n"+finale()+(COM/'notre.js').read_text(encoding='utf-8')+"\nconst US={};const C7=")
     # sa levée du trône et sa marche : cuites seulement si on les demande, la page s'ouvre plus vite
     js=un(js,"function monter(F){","const paresse=F=>{const N=['b','t','bal'];for(const k of N)Object.defineProperty(F,k,{configurable:true,get(){for(const n of N)delete F[n];monter(F);return F[k]}});return F};\nfunction monter(F){")
-    js=un(js,"const F0=MA.monter({","const F0=MA.paresse({");js=un(js,",pose,monter,peint,",",pose,monter,paresse,peint,")
+    js=un(js,"const F0_=()=>MA.monter({","const F0_=()=>MA.paresse({");js=un(js,",pose,monter,peint,",",pose,monter,paresse,peint,")
     js=un(js,"cadre1=piste([[0,{z:1,X:480,Y:270}],[1.2,{}]","cadre1=((L,z)=>{let p;return t=>(p=p||piste(L(),z))(t)})(()=>[[0,{z:1,X:480,Y:270}],[1.2,{}]")
     # l'étoffe : la largeur de chaque maille ne change jamais, elle se calcule une fois
     js=un(js,"const larg=(i,j)=>{const a=col(","const LM=[],larg=(i,j)=>LM[i*NN+j]??(LM[i*NN+j]=larg_(i,j)),larg_=(i,j)=>{const a=col(")
