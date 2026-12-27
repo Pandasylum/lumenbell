@@ -1,14 +1,18 @@
 /* ---------- phase III, deuxième partie : le Premier est libre, il se bat à nos côtés ----------
    Même moteur (33-premier.js), dessin de 14-umbryn2.js. Il prend le premier choc, nous finissons le geste ; aucun contre ne le touche, chacun ouvre une plaie sur l'Umbryn, qui reste ouverte.
    La suite F porte en plus : Q la pose demandée, F.P la pose droite (C7D.pantin) ; suite les sorts en cours ; ct le contre du dernier ; m.rate vrai tant qu'il n'est pas gagné ; opt.plaies ses plaies ; vue la caméra du contre.
+   F.base : ce qui reste d'un enchaînement à l'autre, { plaies, la ses doigts allumés, us la salle abîmée (sa voûte s'ouvre, ses dalles se lèvent) }.
    S.p.vieux : l'enchaînement d'avant, dont les traces au sol s'effacent. Un sort qui attend un geste (percer, marteler) retient son souffle (q.gel) : tout ce qui le suit attend avec lui.
-   Rages, ultime et passage vers la troisième partie : pas encore. */
+   Ses rages (C7D.RAGES, la table de la planche) sont des enchaînements, comme en première partie : S.p.rg celle qui court, S.p.der la dernière jouée, pour qu'elle reparte sans le cri. Un raté coûte 1 PV, elle va au bout, puis repart tant qu'elle n'est pas touchée.
+   L'ultime : sa jauge tombe à zéro, un silence, elle se remplit d'un coup (koD) ; le Premier prend le coup pour nous, et la troisième partie suit. */
 LB.mem.set('umbryn2',{uses:['p3'],free:()=>SOMMET3D.rend()});
 const SOMMET3D=sommetDe(P3T.images,C7D,()=>{C7D.PR.init();C7D.ARM.init();C7D.US_.init();C7D.CL7.init()});
 /* le moteur lit les arrêts d'un contre sous « arrets » */
-for(const n of [...D3S.tous,D3S.dragon]){const CT=C7D.SORTS[n].contre;CT.arrets=CT.arret}
-function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.opt={plaies:[]};F.Q=F.P;F.P=C7D.pantin(F.Q);
+for(const CT of [...[...D3S.tous,D3S.dragon].map(n=>C7D.SORTS[n].contre),...Object.values(C7D.RAGES).map(G=>G.contre)])CT.arrets=CT.arret
+function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base={plaies:[],la:[0,0,0,0,0],us:0};F.opt=resteD(F.base);F.Q=F.P;F.P=C7D.pantin(F.Q);
   F.vue=(T,Z)=>{const k=S.p.contre;return k&&k.CT.cam&&T>k.tc?k.CT.cam(T-k.tc,Z):Z}}
+/* la salle et elle, telles que le dernier enchaînement les a laissées */
+const resteD=B=>{const{plaies,la,us}=B;return{plaies,la:()=>la,usure:()=>us}};
 /* chaque sort une fois avant d'en revoir un ; une suite de deux dès que le premier est passé */
 function choisitD(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,six=LB.choixVharos()==='sacrifier',tous=six?[...D3S.tous,D3S.dragon]:D3S.tous;if(!p.tas||!p.tas.length)p.tas=tous.slice();
   const suites=S.dk==='easy'?[]:D3S.suites.filter(L=>L.every(n=>tous.includes(n))&&L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
@@ -16,11 +20,18 @@ function choisitD(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=
   p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
 /* un raté, ou notre chute, l'a laissé devant : il revient d'un bond derrière nous */
 function bondD(F,T){const [dx,dy]=C7D.px2(F,T),loin=Math.abs(dx)>D3T.bond[2];F.dou=t=>{const u=borne((t-T)/D3T.bond[0]),k=1-doux(u);return[dx*k,dy*k-(loin?D3T.bond[1]*Math.sin(Math.PI*u):0)]}}
-function noueD(L){const p=S.p,F=p.F;bondD(F,heureP());
-  /* la plaie du dernier contre reste ouverte */if(!F.m.rate)for(const [n] of F.ct.plaie||[])if(!F.opt.plaies.includes(n))F.opt.plaies.push(n);
-  p.vieux={L:F.suite.map(q=>({q,x:q.vu})),t:heureP()};F.suite=p.L;F.beats=[];F.ct=C7D.SORTS[L[L.length-1]].contre;F.m.rate=1;for(const k in F)if(/^_/.test(k)||['co','gu','fiG'].includes(k))F[k]=null}
+function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();bondD(F,T);B.la=F.opt.la(T,F);B.us=F.opt.usure(T,F);
+  /* la plaie du dernier contre reste ouverte */if(!F.m.rate)for(const [n] of F.ct.plaie||[])if(!B.plaies.includes(n))B.plaies.push(n);
+  p.vieux={L:F.suite.map(q=>({q,x:q.vu})),t:heureP()};F.suite=p.L;F.beats=[];F.ct=G?G.contre:C7D.SORTS[L[L.length-1]].contre;F.m.rate=1;F.opt=Object.assign(resteD(B),G&&G.o({la:B.la,us:B.us}),{repris:p.repris});for(const k in F)if(/^_/.test(k)||['co','gu','fiG'].includes(k))F[k]=null}
+/* ---------- ses rages ---------- */
+function rageD(k){const p=S.p,L=C7D.RAGES[k].L;p.repris=p.der===k;p.rg=p.der=k;enchaine(p.repris?L.slice(1):L)}
+/* touchée : les attaques normales reprennent */
+function calmeD(){const p=S.p;p.rg=p.der=null;p.repris=false}
+/* le dernier coup porté : la barre reste à l'écran le temps qu'elle se remplisse, puis le rideau de la scène */
+function koD(T){const p=S.p,k=p.contre;if(p.rideau)return;const t=p.rg==='ult'&&k?k.tc+C7D.UF.plein:T;if(p.rg==='ult'&&!p.pleine&&T>=t){p.pleine=true;S.bossHp=S.bossMax;vies()}if(p.rg!=='ult'||T>=t+D3T.jauge){p.rideau=true;sceneKo()}}
 function gesteD(q,g,b){const o=S.p.o+q.t0;
   if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+D3T.ouvre;g.cap=b.t-D3T.tient[0];g.tp=b.t}
+  if(b.k==='tenir'&&b.rel)g.cap=b.t;
   if(b.k==='mart'){g.cap=b.t1-D3T.tient[1];const V=LB.marteler.arme({}),m=g.m={k:'mart',get t(){return q.t0+b.t},tc:[],n:b.but,but:0,der:g.t,t1:LOIN,tot:0,
       duel(t){LB.marteler.bras(V,this.tc.length,this.but,Math.max(0,t-(this.tc.length?this.tc[this.tc.length-1]:this.t)));return Object.assign({},V,{L:this.tc})}};q.m=m;S.p.F.beats.push(m)}}
 /* tout ce qui vient après T attend d ; d négatif : on saute à l'instant du geste, ce qui restait avant lui ne se joue pas */
@@ -29,7 +40,7 @@ function glisseD(g,T,d){const p=S.p,F=p.F,k0=d<0?T-d:T,h=L=>L.filter(([t])=>t<=T
   p.L.forEach((q,i)=>{if(i>g.i)q.t0+=d});
   for(const x of p.G.slice(p.G.indexOf(g)+1)){for(const n of ['t','a','b','o','fin'])if(x[n]!=null)x[n]+=d;if(x.m)x.m.der+=d}}
 function lacheD(q,T){const{t0,g}=q.gel;q.gel=null;glisseD(g,T,q.t0-t0-LOIN)}
-function passeD(){const p=S.p,T=heureP(),g=p.G.find(g=>!g.res&&g.cap!=null),q=g&&p.L[g.i];
+function passeD(){const p=S.p,T=heureP();for(const q of p.L)if(q.gel&&q.gel.g.res)lacheD(q,T);const g=p.G.find(g=>!g.res&&g.cap!=null),q=g&&p.L[g.i];
   /* l'image s'arrête un instant sur chacun de ses vrais chocs */
   for(const o of p.L){const u=T-o.t0,A=o.s.arret||[];o.ar=o.ar||0;while(o.ar<A.length&&u>=A[o.ar][0]){if(u<A[o.ar][0]+D3T.tard)LB.impact.stop(A[o.ar][1]);o.ar++}}
   if(g&&g.k==='percer'&&p.rate&&gt>=g.o&&!q.gel){/* déjà touché : l'ouverture se referme sans nous attendre */g.res='passe';q.manque=true;return}
@@ -54,5 +65,5 @@ function tombeD(T){const p=S.p,F=p.F,[a,b,c]=D3T.tombe;bondD(F,T);F.tombe=1;p.L=
 /* l'entrée : elle crie, blessée, et le combat repart sans carte */
 function entreD(){const p=S.p,C=C7D,s=C.SORTS.cri2,t0=D3T.entree[0];if(!p.F){ouvreP();const F=p.F;F.suite=p.L=[{n:'cri2',s,t0,der:true,x:null,kv:1}];pose2(F,[[0,{...C.B0}],...decale(s.clesH,t0).filter(k=>k[0]>t0)],0);F.sec=s.sec.map(([h,k])=>[h+t0,k]);p.sons=C.IMP_.sons({bruits:s.bruits.map(([t,son,v])=>({t:t+t0,son,v}))})}
   const T=heureP();sonneP(T);if(T>=t0+s.dur+D3T.entree[1])carteEntree()}
-PARTIES[2]={...PARTIES[1],kit:()=>C7D,lieu:()=>SOMMET3D,mem:'umbryn2',scene:(c,t)=>sceneD(c,t),entre:entreD,ouvre:ouvreD,choisit:choisitD,noue:noueD,geste:gesteD,passe:passeD,perce:perceD,martele:marteleD,manque:manqueD,part:partD,repond:repondD,cible:cibleD,pose:poseD,tombe:tombeD,chute:D3T.chute,
-  /* ses rages et son ultime : lot suivant ; d'ici là, jamais ceux de la première partie */rage:()=>enchaine(choisitD()),calme(){},conclut:()=>false,contre:q=>q.s.contre};
+PARTIES[2]={...PARTIES[1],kit:()=>C7D,lieu:()=>SOMMET3D,mem:'umbryn2',scene:(c,t)=>sceneD(c,t),entre:entreD,ouvre:ouvreD,choisit:choisitD,noue:noueD,geste:gesteD,passe:passeD,perce:perceD,martele:marteleD,manque:manqueD,part:partD,repond:repondD,cible:cibleD,pose:poseD,tombe:tombeD,chute:D3T.chute,rage:rageD,calme:calmeD,ko:koD,
+  /* un sort retenu reprend son souffle, sinon la suite n'arrive jamais */conclut(){passeD();return false},contre:q=>S.p.rg?C7D.RAGES[S.p.rg].contre:q.s.contre};

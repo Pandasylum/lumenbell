@@ -9,6 +9,7 @@ const D3T={
   rentre:1.1,          /* un sort raté : de sa fin au retour de sa main (planche, partG) */
   tard:.1,             /* un arrêt sur image manqué de plus que ça ne se joue plus */
   bond:[.42,46,30],    /* son bond de retour après un raté : durée, hauteur, à partir de quelle distance */
+  jauge:.9,            /* ultime : de sa jauge qui se remplit d'un coup au rideau de la scène, qui la cache */
   restes:.6,           /* les dalles d'un enchaînement s'effacent au début du suivant */
   /* la défaite (texte validé : « Ils tombent côte à côte ») : pas de coup de hache à attendre, nous tombons tout de suite (chute) ; puis le Premier se redresse, pose le genou, se fige (tombe) ; carte ensuite */
   chute:.2,
@@ -16,5 +17,5 @@ const D3T={
   vise:{tete:[-20,-20],flanc:[-70,-170],epaule:[-90,-206],hanche:[30,-90],dos:[40,-190]}};   /* où le coup porte, compté de sa tête ou de son corps */
 /* un seul bras de bête par enchaînement ; le Dragon seulement si sa tour a été sacrifiée (LB.choixVharos). Un seul sort par tour en Facile. Le Difficile joue comme le Normal en attendant son lot */
 const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',suites:[['nuee2','ancreN'],['mainB2','dragonN'],['nuee2','plumeN']],deux:.5};
-/* les tenirs de la partie : l'eau passe par-dessus le dôme, le givre monte tout autour */
-Object.assign(P3H,{ancreN:{},plumeN:{autour:true}});
+/* les tenirs de la partie : l'eau, la nuit et la vague passent par-dessus le dôme, le givre monte tout autour ; ses fils tournent autour, et on les relâche pleins */
+Object.assign(P3H,{ancreN:{},plumeN:{autour:true},nuit2S:{},vag2:{},cer2:{autour:true,plein:()=>C7D.CE.r-.3}});
