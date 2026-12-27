@@ -1,0 +1,17 @@
+/* ---------- phase III, première partie, l'Umbryn : ses temps et ses enchaînements ----------
+   Les temps, les gestes et les contres de ses sorts viennent de la planche validée (13-umbryn.js, SORTS) ; ici, seulement ce qui les relie en direct. Le reste est celui du Premier (31-p2-tables.js). Règles : docs/decisions/2026-12-27-c7-umbryn-p1-code.md. */
+const P3T={
+  images:[10,8,9],    /* le sommet au puits ouvert ; le ciel et les pièces qui bougent sont ceux de la phase II */
+  entree:[.5,.5],     /* du noir au rugissement ; du rugissement à la carte */
+  pousse:.5,          /* un fil neuf descend à la place du cassé */
+  part:.3,            /* l'esprit pantin s'en va après un raté */
+  tient:[.02,.1],     /* le sort retient son souffle tant que le nœud, puis la colonne, attendent notre geste : avance sur le temps de la planche */
+  colonne:.14,        /* le bouclier brisé, la colonne met ce temps à nous atteindre */
+  fin:.16,            /* du dernier appui à la colonne qui recule */
+  cede:.42,           /* un fil s'effiloche avant de casser */
+  ouvre:.9,           /* le nœud de la paume reste ouvert */
+  pose:.5,            /* quand nous tombons, ses fils le reposent */
+  ko:.3};             /* de la fin du dernier contre à la carte */
+/* deux sorts au plus en Normal, et seulement les suites de la planche. Facile et Difficile jouent la même chose en attendant leur lot */
+const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],suites:[['nueeS','chaineU'],['espritU','lanterneU'],['pendusU','mainS']],deux:.5};
+const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine}};

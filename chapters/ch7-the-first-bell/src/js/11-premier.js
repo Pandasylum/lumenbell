@@ -79,7 +79,7 @@ function piece(c,d,v,o){o=o||{};const p=P(d),bb=o.bb||boite(d),r=o.r||'acier',n=
   const q=o.t==null?1:o.t;if(q){B(c,null,bb,Math.round(q*bb[2]*bb[3]/190)+3,T(r,1,.09),sd,o.an==null?-1.2:o.an,15,2.2);B(c,null,bb,Math.round(q*bb[2]*bb[3]/220)+3,T(r,0,.2),sd+9,o.an==null?-1.05:o.an,13,2.6)}
   const g=[bb[0]-60,bb[1]-60,bb[2]+120,bb[3]+120],band=(dx,dy,col)=>{const z=new Path2D();z.rect(...g);z.addPath(p,new DOMMatrix().translate(dx,dy));c.fillStyle=col;c.fill(z,'evenodd')},e=o.e||1.6;
   band(sx*e,-e*.65,T(r,v-.34*f,.8));band(-sx*e,e*.65,T(r,Math.min(1,v+.34*f),o.ar==null?.9:o.ar));if(o.sur)o.sur();c.restore();return p}
-const cale=(w,h,ox,oy,f,k)=>{const L=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);f(c)},{k:kM(k)});L._b=[-ox,-oy,w,h];return L};
+const cale=(w,h,ox,oy,f,k)=>{const n=R.nuit,L=LB.cacheLayer(w,h,c=>{const m=R.nuit;R.nuit=n;c.translate(ox,oy);f(c);R.nuit=m},{k:kM(k)});L._b=[-ox,-oy,w,h];return L};
 const pose=(c,L,x,y,a,sx,sy)=>{if(x==null){c.drawImage(L,...L._b);return}c.save();c.translate(x,y);if(a)c.rotate(a);if(sx)c.scale(sx,sy||sx);c.drawImage(L,...L._b);c.restore()};
 const bz=(r,k)=>{if(r.length>4){const f=Math.max(0,Math.min(.99999,k))*(r.length-1),i=Math.floor(f),u=f-i;return[r[i][0]+(r[i+1][0]-r[i][0])*u,r[i][1]+(r[i+1][1]-r[i][1])*u]}const q=1-k,a=q*q*q,b=3*q*q*k,d=3*q*k*k,e=k*k*k;return[a*r[0][0]+b*r[1][0]+d*r[2][0]+e*r[3][0],a*r[0][1]+b*r[1][1]+d*r[2][1]+e*r[3][1]]};
 const mel=(a,b,u)=>a.map((p,i)=>[lp(p[0],b[i][0],u),lp(p[1],b[i][1],u)]),

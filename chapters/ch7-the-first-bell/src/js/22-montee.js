@@ -6,7 +6,7 @@
    Règles : un raté coûte 1 PV, le combo va au bout, le géant ne s'ouvre pas, le même combo repart ; tout arrêté, il s'ouvre, un appui le perce ; percer manqué ne coûte rien. Six contres, une lanterne chacun. Défaite : tout en bas, mêmes combos. */
 const TF=LB.fx.temps([[150,215],[190,225],255]);   /* temps forts : caméra qui se resserre et gerbe d'éclats, teinte du chapitre */
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.ph===1?[650,260]:S.p&&S.p.F?cibleP():[BX,HY-120],fixe:()=>LB.motion.reduced()});
+LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>S.ph===1?[650,260]:S.p&&S.p.F?cibleP():C7P.GARDE,fixe:()=>LB.motion.reduced()});
 const MO=C7M.MOTEUR,LOIN=1e6,TENU=g=>g.k==='tenir'||g.k==='relâcher';
 /* ---------- la partie ---------- */
 let tirage=null;   /* un combo par salle, tiré au départ (0 à 1), gardé après une défaite */
@@ -109,3 +109,4 @@ function avanceM(dt){const M=S.m;S.dt=dt;if(!M)return;const e=gt-S.t0;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   if(M.leurre){/* il ne se remet pas avant le vrai coup */const q=M.leurre,r=(TENU(q)?q.a0:q.imp||q.pl)-(heureM()-M.p.t);if(S.pl.s==='ready'||S.pl.s==='recover'&&S.pl.rk==='act'){S.pl.s='recover';S.pl.t=0;S.pl.rk='leurre';S.pl.rd=Math.max(.1,r*M7T.mord)}}
   juger7();if(S.mode==='play'&&heureM()>=M.p.fin)passe7(M.p.fin)}
+function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
