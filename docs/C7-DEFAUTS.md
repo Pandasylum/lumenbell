@@ -12,7 +12,7 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - Trône derrière la carte de défaite : le décor est une seule image, les poteaux ne glissent plus les uns devant les autres quand la caméra se déplace (planche : léger décalage).
 - La première feinte devait aller plus lentement que les suivantes (planche, « la feinte, la première fois ») : non repris.
 - Poids pendant une rage : à l'ultime, environ 4 Mpx et 15 Mo de plus que pendant un sort, l'esprit blanc surtout.
-- Passage du Dragon au sommet : juste avant le départ, l'image reste fixe environ une seconde (calcul des calques du Premier, mesuré sans carte graphique). À revoir au grand contrôle et à essayer sur le Redmi.
+- Passage du Dragon au sommet : juste avant le départ, l'image reste fixe environ une seconde (calcul des calques du Premier, mesuré sans carte graphique). À revoir au grand contrôle et à essayer sur le Redmi. Cause : `monte7` (29-passage.js) cuit d'un bloc le décor du sommet, le Premier et les premiers plans ; les calques sont aussi peints pour de bon à ce moment-là. Piste : une étape par image (comme `batit7` pour la cage), pendant le combat du Dragon une fois percé.
 - Entrée du Premier : le Veilleur sort du cadre pendant que la vue va vers le trône, puis revient avec le Premier.
 - Marteler perdu à l'ultime : la rage finit sans autre geste, puis recommence en entier.
 - Combat du Premier essayé par robots et en images seulement, jamais sur le Redmi.
