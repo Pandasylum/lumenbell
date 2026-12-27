@@ -246,7 +246,7 @@ function col3Life(o,t){
    Poses calées sur les coups du jeu en temps de pose (a.pt, h.at - a.off ; ). Seuls les coups ice, rock et fall comptent :
    le cri et les coups de queue d'une rage gardent leur propre pose, et la fin de l'attaque ne les compte pas. */
 const K3_PLUIE=['ice','rock','fall'];
-const col3PluieA=a=>!!a&&(a.kind==='avalanche'||a.kind==='rocks'||a.kind==='roar');
+const col3PluieA=a=>!!a&&(a.kind==='avalanche'||a.kind==='rocks');
 const col3PluieH=a=>a.hits.filter(h=>K3_PLUIE.includes(h.k));
 const k3keysL=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<=K[i][0])return k3mix(K[i-1][1],K[i][1],k3ez((t-K[i-1][0])/(K[i][0]-K[i-1][0])));return K[K.length-1][1]};
 const K3_APPEL={...K3_DOS,lean:.24,tete:.46,jaw:16,off:[-96,34],nn:[52,-70],sx:1.07,yeux:1,ws:1.34,wa:-.35},   /* il appelle le feu au ciel */

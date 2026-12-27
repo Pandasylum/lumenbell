@@ -428,6 +428,9 @@ function renderQ(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.save();
+  if(Q.atk&&Q.atk.m){   /* l'ultime : la scène dessine tout, le Veilleur compris (39-ultime-lac.js) */
+    const a=Q.atk,bords=LB.ailes.bords(ctx);fdRec();a.m.dessine(ctx,a.t,a.m,a.hits);
+    drawHints2();drawFx2();drawPfx();DYN.braises();ctx.restore();bords();ctx.drawImage(pVig(),0,0,W,H);fxBlesse(Q.hurt);RACCORD.pose(ctx,Q.time-Q.rac);return}
   if(Q.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*Q.shake,rand(-1,1)*Q.shake);
   DYN.cam(Q,2);
   fdRec();if(QR.rg&&Q.cn)FONTE.cam(ctx,Q.cn.t);const bords=LB.ailes.bords(ctx);
@@ -447,5 +450,5 @@ function renderQ(){
   DYN.braises();
   ctx.restore();bords();
   ctx.drawImage(pVig(),0,0,W,H);
-  fxBlesse(Q.hurt);
+  fxBlesse(Q.hurt);if(Q.rac!=null)RACCORD.pose(ctx,Q.time-Q.rac);
 }

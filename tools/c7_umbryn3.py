@@ -48,6 +48,6 @@ function roc_(c,x,y,z,a,i,som){''')
     s=S.read_text(encoding='utf-8');s=un(s,"const C7F=(()=>{'use strict';","const C7F_=TOILES=>{'use strict';const toile_=()=>{const e=document.createElement('canvas');TOILES.push(e);return e},calque_=(w,h,f,o)=>{const e=LB.cacheLayer(w,h,f,Object.assign({},o,{jet:true}));TOILES.push(e);return e};")
     assert s.endswith("\nreturn P_})();\n"),s[-40:]
     s=s[:-len("})();\n")]+"};\n";i=s.index("calque_=(w,h,f,o)");i=s.index("return e};",i)+10
-    s=s[:i]+s[i:].replace("document.createElement('canvas')","toile_()").replace("LB.cacheLayer(","calque_(");s=un(s,"ESP.guide(","(f=>{P_.guide=f})(");S.write_text(s,encoding='utf-8')
+    s=s[:i]+s[i:].replace("document.createElement('canvas')","toile_()").replace("LB.cacheLayer(","calque_(").replace("'#ffe066'","LB.WATCHER_T.lantern.idle");s=un(s,"ESP.guide(","(f=>{P_.guide=f})(");S.write_text(s,encoding='utf-8')
     print(S.stat().st_size)
 if __name__=='__main__':main()
