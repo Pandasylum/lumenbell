@@ -17,7 +17,13 @@ const P2R={reprise:2.95,ouvre:{easy:1.2,normal:.9,hard:.9},pleine:.3,leurre:.16,
 /* où viser les pièces de l'image 9 (tools/c7_premier.py) : x, y, largeur, hauteur, échelle */
 const P2D={g:[0,0,145,645,1.4],d:[210,0,40,670,1.4],t:[0,945,1300,160,1.6],b:[280,0,270,280,2.2]};
 /* ses enchaînements (Kevin, 26 déc. 2026 : deux sorts au plus en Normal). Un sort seul, ou l'un de ceux de debut puis un autre : la cloche et le rayon ne font que conclure, comme sur la planche */
-const P2S={tous:['chaine','eclats','rayon','cloche'],debut:['chaine','eclats'],deux:.6};
+/* en Facile, un seul sort par tour ; trois : en Difficile, après sa première rage, la suite de trois sorts et sa chance */
+const P2S={tous:['chaine','eclats','rayon','cloche'],debut:['chaine','eclats'],deux:.6,trois:['eclats','chaine','cloche'],chance3:.25};
+/* l'ultime du Difficile : ce qu'il faut d'appuis pour repousser sa boule ; le reste vient de M7M (la montée) */
+const P2M={nb:8};
+/* ses scènes (36-premier-scenes.js), dans le temps de la planche. vu : le passage du Dragon l'a déjà montré assis, l'entrée reprend là ; recul : la vue s'approche moins sur un écran large ; noir : la fin de la marche ; marche : le Veilleur entre à pied ;
+   appui : sa garde se lève avant l'éclat ; salut : de l'éclat à la carte ; nom : son nom à l'écran ; voix : sa phrase, et ses fondus ; sortie : de l'ombre arrachée à la scène de fin, prise : quand elle le prend, noirS : le noir de la fin */
+const P2E={vu:1.2,recul:.2,noir:.5,marche:3.6,appui:.12,salut:3.6,nom:3.4,voix:[4.3,.3,.4],sortie:.2,prise:1.1,noirS:.6};
 /* les tenirs : contact et instant où la boule est pleine viennent des sorts ; ici leur lecture (docs/GRAMMAIRE-SORTS.md) */
 const P2H={chaine:{autour:true},eclats:{autour:true,plein:()=>C7P.EC.pleine},rayon:{},cloche:{autour:true,plein:()=>C7P.CL_.pleine}};
 /* le bruit de ses coups : la table de la planche (IMP_.SONS), à ce volume */

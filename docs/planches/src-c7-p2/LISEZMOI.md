@@ -99,3 +99,4 @@ Référence : `docs/GRAMMAIRE-SORTS.md`. Les boutons montrent chaque cas ; `m.ra
 - La cloche de lumière (`lumiereCloche`) : un corps moulé sur le galbe (`S(z, a)`), l'intérieur dans l'ombre, des voiles qui coulent dedans, l'épaule et la lèvre pleines. Aucun cercle tracé.
 
 27 déc. 2026, codage : `rages.js` se joue aussi en direct. `rage(k,{d,v})` lit dans `v` ce que fait le joueur (voir l'en-tête de `rage`) ; sans `v`, la page est inchangée. `lambeaux` est refait en étoffe (`K6.etoffe`, `K6.galon`) et ne passe jamais devant son visage. La page n'a pas été reconstruite. Le jeu prend ces fichiers par `tools/c7_premier.py`.
+27 déc. 2026, lot 3 : `regle('F'|'N'|'D')` (sorts.js) donne aux sorts leur durée par difficulté ; sans appel, la page est inchangée. `mart` et la parade se jouent aussi en direct (`v.m`, `X.rp`). `scenes.js` partage avec le jeu l'éclat de l'entrée (`EPR`) et la fin (`VT`, `VP`, `versFond`, `versMil`). La page n'a pas été reconstruite.

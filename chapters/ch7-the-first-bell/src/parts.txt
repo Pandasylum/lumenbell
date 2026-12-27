@@ -22,6 +22,7 @@ js/32-chantier-rendu.js
 js/33-premier.js
 js/34-p2-rages.js
 js/35-premier-rendu.js
+js/36-premier-scenes.js
 js/44-p3-boss.js
 js/61-menu-scene.js
 js/64-music.js

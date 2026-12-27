@@ -7,7 +7,7 @@ import sys,re,json,subprocess,pathlib,importlib.util,tempfile
 sys.dont_write_bytecode=True
 R=pathlib.Path(__file__).resolve().parents[1];P2=R/'docs/planches/src-c7-p2';C7=R/'chapters/ch7-the-first-bell';T=pathlib.Path(tempfile.mkdtemp())
 PIECES=['kit2.js','effets.js','manteau.js','armes.js','impacts.js','sorts.js','finir.js','rages.js','entree.js']
-RACINES='SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve'.split(',')
+RACINES='SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve,regle,pareC,MA_,frontM,BUTE,cadre1,VO,NO,dire,EPR,VT,VP,versFond,versMil'.split(',')
 # les pièces du décor qui bougent à part, dans l'image 9 : nom -> [calque, x, y, largeur, hauteur, échelle, place x, place y]
 DECOUPE={'g':['cadre',0,0,145,645,1.4,0,0],'d':['cadre',1260,0,40,670,1.4,210,0],'t':['tours',0,236,1300,160,1.6,0,945],'b':['cloche',0,0,270,280,2.2,280,0]}
 def un(s,x,y,n=1):
@@ -22,6 +22,8 @@ a="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.con
 i=js.index(a);js=js[i+len(a):]
 j=js.index("\nconst US={};const C7=(()=>{\n");haut=js[:j]+'\nconst US={};\n'
 bas='\n'.join(own(f).replace('/*BANDE6*/',B.BANDE) for f in PIECES)
+# des scènes, seulement ce que le jeu rejoue : l'entrée, l'éclat qui nous éprouve, l'ombre qui revient ; il en peint lui-même le décor et le Veilleur (36-premier-scenes.js)
+sc=own('scenes.js');bas+='\n'+sc[sc.index("/* le texte d'une scène"):sc.index("/* ---------- ce qu'il perd")]+sc[sc.index("/* ---------- l'ombre revient"):sc.index("const combo=")]
 # ---------- 2. le sommet est peint d'avance : on lit ses images, on ne garde pas son peintre ----------
 haut=un(haut,"function init(){F.ciel=plein(ciel);","function init(){return;F.ciel=plein(ciel);")
 i=haut.index("function init(){return;F.ciel=");k=haut.index("return{nue,HN,CO,init,",i);haut=haut[:i]+"function init(){}\n"+haut[k:]
@@ -75,7 +77,7 @@ i=bas.index("const pas=(L,X,z,x0)=>[[X,z],...L.slice(1).map(");k=bas.index(",K_E
 bas=bas[:i]+"const pas=(L,X,z,x0)=>{const D=()=>[[X+(L[0]-x0)/K_E,z+(L[0]-x0>0?2:0)],...L.slice(1).map(([a,b,p,h])=>[a,b,X+(p-x0)/K_E,z+(p-x0>0?2:0),(h||9)/K_E])];return D}"+bas[k:]
 bas=un(bas,"return MA.monter({L:[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])],len,","const g=()=>[pas(F.av,but[0]-34,but[1]-6,AV0)(),pas(F.ar,but[0]+27,but[1]+4,AR0)()];const G={L:g(),relit(t){G.b.refait(t,()=>{G.L=g()})},len:1e9,")
 bas=un(bas,"p.a+=Sn(d*31)*.035*e}}return p}})}","p.a+=Sn(d*31)*.035*e}}return p}};return MA.monter(G)}")
-bas=un(bas,"const F0=MA.monter({","const F0=MA.monter({pre:1.5,")   # sur son trône, vu seulement à la défaite : l'étoffe se pose en 1,5 s
+bas=un(bas,"const F0_=()=>MA.monter({","const F0_=()=>MA.monter({pre:1.5,")   # sur son trône : l'étoffe se pose en 1,5 s
 # ---------- 4. les petits calques des sorts (le Veilleur de lumière, la grande ombre) se rendent ----------
 haut=un(haut,"function calque(n,B,d,f){","const rendsC=()=>{for(const n in TO){LB.mem.zero(TO[n].e);delete TO[n]}};function calque(n,B,d,f){");haut=un(haut,"return{cl,sm,lp,w,TAU,HZ,calque,","return{rendsC,cl,sm,lp,w,TAU,HZ,calque,")
 bas+="\nconst rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};"
@@ -86,7 +88,7 @@ for n in ["'b-bor2'","'b-bn'"]:haut=un(haut,"lisere("+n,"lisere('b-bord'")
 # les rages : la barre des gestes n'est que pour la page
 i=bas.index("const nom={feinte:'La feinte'");k=bas.index("\n  const vagues=",i);bas=bas[:i]+bas[k+3:];bas=un(bas,"return{len,gestes,F,G,L,","return{len,F,G,L,")
 # ce que le jeu appelle sur ces objets (33-premier.js, 35-premier-rendu.js) : sans ce mot, l'arbre le croirait inutile
-bas+="\nconst APPELS=()=>[EA.combat,EA.peint,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];"
+bas+="\nconst APPELS=()=>[EA.combat,EA.peint,EA.neuf,EA.arrive,EA.len,EA.AC,EA.TI,EA.T,MA_.etat,MA_.bouclier,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];"
 RACINES+=['rendsP','APPELS']
 (T/'b.js').write_text(bas,encoding='utf-8')
 subprocess.run(['node',R/'tools/c7_arbre.js','--bloc',T/'b.js',T/'b2.js',','.join(RACINES)],check=True)
