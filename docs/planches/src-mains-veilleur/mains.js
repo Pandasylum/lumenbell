@@ -9,12 +9,12 @@ const MV7=(()=>{const TON={bord:'#6f4438',ombre:'#a87a5c',peau:'#d9b08a',jour:'#
    c.lineJoin='round';c.strokeStyle=TON.bord;c.lineWidth=1.5;c.stroke(p);c.fillStyle=TON.peau;c.fill(p);c.save();c.clip(p);
    /* deux aplats : le dessous à l'ombre, le dessus à la lanterne */c.fillStyle=TON.ombre;c.beginPath();c.moveTo(-6,13);c.lineTo(22,13);c.lineTo(20,4.6);c.quadraticCurveTo(9,7.4,-6,2.6);c.fill();c.fillStyle=TON.jour;c.beginPath();c.moveTo(-4,-13);c.lineTo(21,-13);c.lineTo(17.5,-5.6);c.quadraticCurveTo(8,-7.4,-4,-3.4);c.fill();
    if(D<-.3){c.strokeStyle=TON.ombre;c.lineWidth=1.2;c.lineCap='round';c.beginPath();c.moveTo(2,1);c.quadraticCurveTo(9,1.4,12,-6);c.stroke()}c.restore();
-   if(D>.3)for(const P of L){const q=R([P[0][0]-.2,P[0][1],3]);c.fillStyle='#ffe2bd';c.beginPath();c.ellipse(q[0],q[1]*s-.4,1.7,1.4,0,0,7);c.fill();c.fillStyle=TON.ombre;c.beginPath();c.ellipse(q[0]+1.5,q[1]*s+1.2,1.1,.8,.6,0,7);c.fill()}}});
+   if(D>.3)for(const P of L){const q=R([P[0][0]-1,P[0][1],3]);/* un léger relief : l'ombre sous la jointure, rien de clair */c.strokeStyle=TON.ombre;c.globalAlpha=.55;c.lineWidth=.9;c.beginPath();c.arc(q[0]-1,q[1]*s,2.1,-.7,.9);c.stroke();c.globalAlpha=1}}});
   I.sort((a,b)=>a.z-b.z).forEach(x=>{if(!o.part||(o.part===2)===(x.d===1&&x.z>.9))x.f()});c.restore()}
  const PRISE=[.6,1.42,1.5,1.56,1.62];
  /* la prise : h le point de la hampe, a son angle (du talon à la lanterne), u la direction de l'avant-bras ; loin : la main gauche */
  function prise(c,h,a,u,loin,part){const p=a+Math.PI/2,f=u?Math.atan2(u[1],u[0]):p;let d=Math.atan2(Math.sin(f-p),Math.cos(f-p));/* si l'avant-bras vient de l'autre côté, la main se pose de l'autre côté */d=Math.max(-.6,Math.min(.6,d*.6));c.save();c.translate(h[0],h[1]);c.rotate(p+d);c.translate(-16.5*K*.86,0);
-  /* le pouce se couche sur la hampe, vers la lanterne */main(c,loin?{s:1,r:Math.PI-.2,d:PRISE,ec:.05,kx:.86,part,pouce:[[4,6,-2],[11,9.6,-7],[16.6,11.2,-9]]}:{s:-1,r:.18,d:PRISE,ec:.05,kx:.86,pz:-1,pouce:[[7,5,-1],[13,10.5,.4],[17.4,15.6,.6]]});c.restore()}
+  /* le pouce se referme autour de la hampe : la base se voit, le bout se pose sur l'index */main(c,loin?{s:1,r:Math.PI-.2,d:PRISE,ec:.05,kx:.86,part,pouce:[[4,6,-2],[11,9.6,-7],[16.6,11.2,-9]]}:{s:-1,r:.18,d:PRISE,ec:.05,kx:.86,pz:-1,pouce:[[5,5,-1],[11.6,9.6,-1],[17.6,9.4,-3],[21,6,-6]]});c.restore()}
  /* la main libre au bout de l'avant-bras ; f : 0 ouverte, 1 fermée */
- function libre(c,H,u,f,loin){c.save();c.translate(H[0]-u[0]*5,H[1]-u[1]*5);c.rotate(Math.atan2(u[1],u[0]));const q=i=>.12+.09*i+f*(1.5+.08*i);main(c,{s:loin?1:-1,r:loin?-2.8:.3,d:[.05+1.1*f,q(0),q(1),q(2),q(3)],ec:.12});c.restore()}
+ function libre(c,H,u,f,loin){c.save();c.translate(H[0]-u[0]*5,H[1]-u[1]*5);/* avant-bras vers le bas : la main détendue pend de son poids */const g=Math.atan2(u[1],u[0]),pe=cl((u[1]-.2)/.5);c.rotate(g+(Math.PI/2-g)*.7*pe*cl(1.6-f));/* bras ballant : poing souple */if(loin)f=Math.max(f,.85*pe);const q=i=>.12+.09*i+f*(1.5+.08*i);main(c,{s:loin?1:-1,r:loin?-2.8:.3,d:[loin?.55+.6*f:.05+1.1*f,q(0),q(1),q(2),q(3)],ec:.12});c.restore()}
  return{main,prise,libre,K}})();
