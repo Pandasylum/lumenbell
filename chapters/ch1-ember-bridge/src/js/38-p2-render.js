@@ -13,9 +13,7 @@ function fdPend(c,p,s,col,hi){const K=LB.chaine.de(col,hi),a=K.bz(c,p,s*1.45,{v:
 /* chaîne rompue, anneau cédé, carcan ouvert, petite lanterne orange qui pulse : visibles tout le combat (repère monde) */
 function fdRompu(c,x,y,r,rot,ep){const K=LB.chaine.de('#8a5260','#f0b49a'),p=new Path2D();p.ellipse(0,0,r,r*1.15,0,.62,6.283-.62);c.save();c.translate(x,y);c.rotate(rot);K.fer(c,p,ep,.5,rot,1);
   [.62,-.62].forEach(a=>{const px=Math.cos(a)*r,py=Math.sin(a)*r*1.15;fdP(c,[[px-ep*.5,py-2],[px,py+(a>0?-9:9)],[px+2,py],[px+ep*.55,py+(a>0?-5:5)],[px+ep*.5,py+3]],'#f0b49a')});c.restore()}
-/* les chaînes qui ne font que se balancer sont cuites une fois, puis tournées autour de leur attache : les redessiner à chaque image coûtait trop. (x,y) l'attache, a l'angle ; boîte [gauche,haut,large,haut] autour d'elle */
 const FDC={};
-function fdCuite(c,cle,x,y,a,[x0,y0,w,h],draw){const L=FDC[cle]||(FDC[cle]=LB.cacheLayer(w,h,g=>{g.translate(-x0,-y0);draw(g)},{k:Math.min(LB.dpr,1.25)}));c.save();c.translate(x,y);if(a)c.rotate(a);c.drawImage(L,x0,y0,w,h);c.restore()}
 /* chaînes pendantes d'une même grosseur : un seul brin cuit, coupé à la longueur voulue, et un seul crochet */
 function fdBrin(c,x,y,a,l){const col='#4c2c50',hi='rgba(255,170,124,.75)',pas=230/12,h=Math.round(l/pas)*pas,bas=h-pas/2;c.save();c.translate(x,y);c.rotate(a);
   const L=FDC.brin||(FDC.brin=LB.cacheLayer(36,256,g=>{g.translate(18,24);const K=LB.chaine.de(col,hi);K.bz(g,[[0,0],[0,77],[0,153],[0,230]],14.5,{v:.44,ep:.45});K.attache(g,0,0,14.5,.5)},{k:Math.min(LB.dpr,1.25)}));
