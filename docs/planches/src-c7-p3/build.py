@@ -84,10 +84,14 @@ def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme 
     js=un(js,"etoffe(c,[tomb(-40*L,-6,-52*L,0)","if(o.que!=='nu')etoffe(c,[tomb(-40*L,-6,-52*L,0)")
     js=un(js,"seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});","seed:31+i,v:u=>.36-.1*u,pt:0,f:.9});if(o.que==='cape')return{};")
     js=un(js,"if(p.vifT)p.vifT(c,t,0);c.restore();","if(p.vifT&&(!o.surT||i))p.vifT(c,t,0);if(o.surT)o.surT(c);c.restore();")
-    js=un(js,"  /* la cape, de l'épaule au sol, derrière lui */","  if(o.que==='bras'){const h=p.hp,bA=brasArme(i,P);rep(()=>{PO.manche(c,bA);p.hp=()=>[P.x,P.y,P.a];if(i===3)PO.plume(c,P.x-3*C(P.a),P.y+5,-1.12+P.a,66,7.5,.86);else p.arme(c,t,0);p.hp=h;if(o.plusA)o.plusA(c);PO.avant(c,bA)});return{}}\n  /* la cape, de l'épaule au sol, derrière lui */")
+    js=un(js,"  /* la cape, de l'épaule au sol, derrière lui */","  if(o.que==='bras'){const h=p.hp,bA=brasArme(i,P);rep(()=>{PO.manche(c,bA);if(i===4)PO.epauleF(c,bA.A,bA.E);p.hp=()=>[P.x,P.y,P.a];if(i===3)PO.plume(c,P.x-3*C(P.a),P.y+5,-1.12+P.a,66,7.5,.86);else p.arme(c,t,0);p.hp=h;if(o.plusA)o.plusA(c);PO.avant(c,bA)});return{}}\n  /* la cape, de l'épaule au sol, derrière lui */")
     js=un(js,"const arme=()=>{const h=p.hp,","const arme=()=>{if(o.surA)o.surA(c);const h=p.hp,")
     # le Scribe peut lever son livre (P.lb)
     js=un(js,"[-48,62],'sous',{x:-26,y:78+g*.6","[-48,62-(P.lb||0)*.5],'sous',{x:-26,y:78-(P.lb||0)+g*.6");js=un(js,"const ly=54+g*.6;MN","const ly=54-(P.lb||0)+g*.6;MN")
+    # la Désenchaînée (desenchainee.js) : son visage, et la carrure du dessin qui va avec ; ses poses se calculent sur ses épaules à elle
+    js=un(js,"return{init,portrait,LI,LW,LH,HA,F,VC,",own('desenchainee.js')+"return{ELLE,crinF,creteF,epauleF,init,portrait,LI,LW,LH,HA,F,VC,")
+    js=un(js,"const p=PO.LI[i],q=PO.VC[i],g=S(t*1.25+i)","const p=i===4?PO.ELLE:PO.LI[i],q=i===4?PO.ELLE.vc():PO.VC[i],g=S(t*1.25+i)")
+    for x,y in (("EP=[[50,8],[47,8],[40,8],[38,8],[56,14],","EP=[[50,8],[47,8],[40,8],[38,8],[46,11],"),("EL=[[-48,8],[-45,8],[-36,8],[-34,8],[-52,16],","EL=[[-48,8],[-45,8],[-36,8],[-34,8],[-42,12],"),("{k:1.14,v:.36,hw:6.8,p:'acier7',pv:.5},{k:1.02","{k:.94,v:.4,hw:5,p:'acier7',pv:.5},{k:1.02"),("MK=[1.14,1.08,1,1,1.2,","MK=[1.14,1.08,1,1,1.02,"),("{k:1.1,v:.4,p:'acier7',pv:.5}","{k:.9,v:.42,p:'acier7',pv:.5}"),("['nuit','nuit','vert','nuit','nuit','ombre'][i],L=[1.2,1.14,.98,.95,1.46,","['nuit','nuit','vert','nuit','nuit','ombre'][i],L=[1.2,1.14,.98,.95,1.14,")):js=un(js,x,y)
     return un(js,"return{fantome,sort,toile,K,SOL,N,init(){}}})();","return{fantome,sort,toile,dessin,G,Gk,K,SOL,N,init(){}}})();\nconst FA7=FA;")
 def script(p):
     js=B['js'];G=B['C']['geants']
@@ -111,7 +115,7 @@ def script(p):
     js=un(js,"\nconst EF=(()=>{","\n"+''.join(rd('shared/js/'+f)+'\n' for f in ['29-matiere-eau.js','29-matiere-glace.js','29-matiere-plante.js'] if f not in B['SH'])+own('matiere6.js').replace('/*JETFEU*/',jetfeu())+"\nconst EF=(()=>{")
     # une suite de sorts dans une autre salle, avec un corps tenu par des fils
     js=un(js,"scene(c,F,t,a,{n1:o.us>0?1:0","(o.scene||scene)(c,F,t,a,{suite:S,n1:o.us>0?1:0")
-    js=un(js,"F.P=piste(cles,B0);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0),S,F);if(hal)")
+    js=un(js,"F.P=piste(cles,B0,RET);if(hal)","F.P=(o.pantin||(p=>p))(piste(cles,B0,RET),S,F);if(hal)")
     js=un(js,"F.sec=chocs.map(([h,k])=>[h,4*k])}","F.sec=chocs.map(([h,k])=>[h,4*k])}for(const q of S)if(q.s.H)(F.H=F.H||[]).push({t:q.t0+q.s.H[0],d:q.s.H[1],f:q.s.H[2]});")
     # marteler dans une suite : le duel de LB.marteler, ses appuis selon la difficulté, et le raté « arrêté »
     js=un(js,"for(const b of s.gestes()){const q={...b,t:b.t+t0};","for(const b of s.gestes(m.d)){const q={...b,t:b.t+t0};if(b.k==='mart'){q.tc=b.tc.map(x=>x+t0);q.t1=b.t1+t0;q.duel=t=>US_.duelV(q,t)}")

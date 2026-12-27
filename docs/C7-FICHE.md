@@ -118,7 +118,7 @@ Règles à tenir :
 
 ### Ce que le joueur voit
 
-**[DÉCIDÉ]** « On avance vers le sommet au 7eme étage », avec un arrêt à chaque palier devant le tableau d'un ancien Veilleur. Ordre fixe : Colosse, Ancien de Rouille, Cerf, Scribe de givre, Désenchaîné, Dragon.
+**[DÉCIDÉ]** « On avance vers le sommet au 7eme étage », avec un arrêt à chaque palier devant le tableau d'un ancien Veilleur. Ordre fixe : Colosse, Ancien de Rouille, Cerf, Scribe de givre, Désenchaînée, Dragon.
 - Le fantôme du Veilleur sort du tableau, pâle, lanterne éteinte. Il nous regarde.
 - Son géant se lève derrière lui, en ombre froide : la silhouette du boss, un seul détail coloré. Notre esprit reste en lumière chaude. « le fantôme de l'ancien veilleur avec l'ombre de son géant derrière ? Telle notre esprit ? »
 - Le fantôme fait le geste, le géant frappe.
@@ -138,7 +138,7 @@ Règles à tenir :
 - Deux sorts emblématiques par ancien Veilleur, tirés de ses rages ou ultimes. À chaque palier, le jeu en tire un. Sorts courts, un geste reconnaissable.
 - Aucune rage de phase et aucun ultime : « suffisamment long ».
 - Aucune feinte, ni en Normal ni en Difficile.
-- Secret gardé des portraits validés : L'Argenté jeune, en silhouette à la fenêtre derrière le Désenchaîné.
+- Secret gardé des portraits validés : L'Argenté jeune, en silhouette à la fenêtre derrière la Désenchaînée.
 
 **[PLUS TARD]** La liste. Voici la base, à reprendre le jour où tu choisis :
 
@@ -148,7 +148,7 @@ Règles à tenir :
 | Ancien de Rouille | La lame de fond | Le nuage de rouille, puis l'ancre |
 | Cerf | La harde | Le chant s'arrête |
 | Scribe de givre | La page recopiée | Le Grand Blanc jaillit des feuillets |
-| Désenchaîné | Il arrache les marches | Il se dresse, à deux mains |
+| Désenchaînée | Elle arrache les marches | Elle se dresse, à deux mains |
 | Dragon | Il quitte le sol | Le souffle d'obsidienne |
 
 Quatre points à garder pour ce jour-là :
@@ -167,7 +167,7 @@ Quatre points à garder pour ce jour-là :
 | Ancien de Rouille | la chaîne qui suit la vague (C2, Lame de fond) | un geste de plus après la vague |
 | Cerf | l'essaim de lucioles à la fin du sort (C3) | tient |
 | Scribe de givre | le souvenir arraché après le dernier coup (C4) | ne fait rien, il l'absorbe |
-| Désenchaîné | l'armure cède au dos, puis à l'épaule (C5) | perce deux fois |
+| Désenchaînée | l'armure cède au dos, puis à l'épaule (C5) | perce deux fois |
 | Dragon | l'anneau du Lié se referme sur nous (C6) | tient |
 
 - Ta règle du 24 décembre dit qu'un geste du Difficile ne s'ajoute jamais à une rage. La montée devient la seule exception, parce que les rages y sont courtes.
@@ -347,7 +347,7 @@ Les chaînes, une fois pour toutes :
 |---|---|---|
 | La main d'ombre | elle s'abat, il la bloque de son dôme blanc, la paume reste ouverte | un appui pour frapper |
 | La nuée de fils | elle fond sur nous, il la retient, des fils passent | bloquer, un par un |
-| Les ombres des géants perdus | l'Umbryn lève celle du Désenchaîné, et celle du Dragon si la VI est perdue | celui de leur chapitre |
+| Les ombres des géants perdus | l'Umbryn lève celle de la Désenchaînée, et celle du Dragon si la VI est perdue | celui de leur chapitre |
 | Rage | il arrache l'arche et la lune se ferme ; il ne reste que nos deux lanternes | à dessiner |
 | Ultime | il nous vise tous les deux, dos à dos sous les deux dômes | tenir ; contre : les deux esprits ensemble, la jauge tombe à zéro |
 
@@ -395,7 +395,7 @@ En Difficile, chaque partie a donc une seconde rage. Tu as dit « une rage et un
 | 2 | l'Ancien de Rouille | turquoise | une vague noire balaie la salle | tenir, elle passe sur le dôme | la colonne | muette |
 | 3 | le Cerf | vert mousse | l'ombre et les débris tournent autour de nous | tenir, puis relâcher | les restes des murs | répond |
 | 4 | le Scribe de givre | bleu-blanc pâle | une griffe racle les dalles | sauter | le bord du sol | muette |
-| 5 | le Désenchaîné | gris argenté | la main frappe tout droit, puis la paume s'ouvre | bloquer, puis percer | les dalles du fond | muette |
+| 5 | la Désenchaînée | gris argenté | la main frappe tout droit, puis la paume s'ouvre | bloquer, puis percer | les dalles du fond | muette |
 | 6 | le Dragon | violet | un souffle nous pousse vers le vide | marteler | la margelle du puits | répond si la tour VI a été scellée |
 | 7 | le Premier | blanc | ses bras tournent autour de nous | tenir jusqu'au bout | tout, sauf notre dalle | silence |
 | 8 | personne | blanc | il frappe de toutes ses forces | un appui | rien | la grande cloche |
@@ -533,7 +533,7 @@ Aucune n'est la bonne : le devoir, la liberté et la confiance. Le texte à l'é
 | Partie | Attaques des tours perdues |
 |---|---|
 | 1, le Premier possédé | l'Ancien de Rouille, le Scribe de givre |
-| 2, ensemble | le Désenchaîné, et le souffle du Dragon si la VI est perdue |
+| 2, ensemble | la Désenchaînée, et le souffle du Dragon si la VI est perdue |
 
 - **Quelle attaque** : une seule par géant, la plus reconnaissable, avec le geste de son chapitre.
 - Si on a sacrifié, le sceau du centre paraît plus fragile sur les plans de la fin, comme le demande le lore.
