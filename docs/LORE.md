@@ -88,7 +88,7 @@ Sept Veilleurs se sont enchaînés : six sous les tours du cercle, un au centre.
 | 2 · Le Phare Noyé | L'Ancien de Rouille (II) | Les navires et la veille de nuit | Marée, silence. Habité par la Sans-Fond, qui a mangé son Lumen | Lambeau de cape bleue, cage de lanterne éteinte, anneau de chaîne ; la cloche du Phare sur la tête |
 | 3 · Hollow Roots | Le Lié du Bois-Sourd (III) : la souche, puis le cerf de bois | Les villages d'alentour | Racines, végétation | La berceuse du village |
 | 4 · Perdue (le givre) | Le Scribe de givre (IV) | La mémoire de l'ordre | Gel, oubli | Les carnets de la Forge |
-| 5 · Ashen Vigil | Le Désenchaîné (V) | Une amitié | Cendre | Il a été libéré par un camarade vivant |
+| 5 · Ashen Vigil | La Désenchaînée (V) | Une amitié | Cendre | Elle a été libérée par un camarade vivant |
 | 6 · The Breach | Le Lié de la brèche (nom à définir) | Le rempart : la dernière porte. Sa perte ouvre une brèche, l’arrivée de l’Umbryn et la fin du dernier rempart que forment les tours liées et les Liés | Tué par le Roi Spectral ; sa dépouille est relevée par le Roi lui-même en Nocthrys, dragon d’obsidienne | Sa lanterne éteinte à la ceinture du Roi |
 | 7 · The First Bell | Le Premier Lié (VII) | L'Umbryn elle-même | Il lui parle depuis si longtemps qu'il parle comme elle | Il a été le premier à dire « je tiendrai » ; il garde le blanc d'origine ; Un point de lumière blanc qui pulse sur sa lanterne : la lumière d’origine, celle qui scelle la Couronne à l’Umbryn. Il résiste encore. |
  
@@ -165,7 +165,7 @@ Sept chapitres, une tour et un Lié par chapitre. Les chapitres I, II et III exi
 | II | Silent Bells (existe) | Le Phare Noyé, récifs | La Voix Creuse, l’Ancien de Rouille, le Phare Noyé (la Sans-Fond, EN The Bottomless) | Turquoise |
 | III | Hollow Roots | La forêt et son village | Les Égarés (phase I), le chef du village et la Ramure (phase II), le Bois-Sourd : la souche puis le cerf de bois, avec le Lié en son cœur (phase III) | Vert mousse tirant sur le jaune |
 | IV | Frostbound (anciennement Givre) | La tour du nord, « Perdue » | Les Frères de givre (phase I), la Sentinelle (phase II), le Scribe de givre puis le Grand Blanc (phase III) | Bleu-blanc pâle mat, jamais de blanc pur |
-| V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | L’Argenté (phase I), le Désenchaîné (phase II), les deux puis Cendre-Argent (phase III) | Gris argenté |
+| V | Ashen Vigil (anciennement La tour vide) | Tour désertée, cendre sur la neige | L’Argenté (phase I), la Désenchaînée (phase II), les deux puis Cendre-Argent (phase III) | Gris argenté |
 | VI | The Breach (anciennement La brèche) | La brèche | Le Doyen, chef de l’ordre (phase I) ; Vharos : le Doyen, chef de l’ordre (phase I), avant sa transformation ; le Roi Spectral (phase II) (EN : The Spectral King) ; le Roi sur Nocthrys, puis les deux au sol, Nocthrys blessé (phase III) | Violet profond |
 | VII | The First Bell | Au centre du cercle | La tour et ses portraits (phase I), le Premier (phase II), puis le Premier et l'Umbryn (phase III) | Blanc |
  
@@ -252,20 +252,20 @@ Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
 **La tour V, désertée, « Perdue »**, cendre sur la neige. Gris argenté. Thème : un serment rompu par amitié, et premier signe qu'il peut l'être. Cendre froide partout : ni feu, ni flamme, ni braise (réservés au Colosse, I). Aucun parasite au V.
 
 - **L'Argenté** (EN The Silvered) : dernier gardien de la tour V, vieux et vivant, nommé d'après la couleur de sa lanterne. Jamais appelé « Veilleur » à l'écran, pour ne pas le confondre avec le héros : les cartes disent « le vieil homme ».
-- **Le Lié : le Désenchaîné** (EN The Unchained). Géant déjà transformé, armure fondue dans la cendre durcie, de la même forme que la tenue du héros en plus grand. Yeux gris pâle, traîne de cendre. Arme : la barre de fer arrachée au mur de sa chaîne. Lanterne vide.
-- **Cendre-Argent** (EN Silvergrave) : forme II de la phase III, l'union des deux. La silhouette de L'Argenté apparaît en lumière dans la cendre du Désenchaîné et frappe avec lui. Sa lueur pulse : c'est un Lumen vivant.
+- **La Liée : la Désenchaînée** (EN The Unchained, « she »). Une femme (Kevin, 27 déc. 2026). Géante déjà transformée, armure fondue dans la cendre durcie, de la même forme que la tenue du héros en plus grand. Yeux gris pâle, traîne de cendre. Arme : la barre de fer arrachée au mur de sa chaîne. Lanterne vide.
+- **Cendre-Argent** (EN Silvergrave) : forme II de la phase III, l'union des deux. La silhouette de L'Argenté apparaît en lumière dans la cendre de la Désenchaînée et frappe avec elle. Sa lueur pulse : c'est un Lumen vivant.
 
-**Fragment principal.** Deux lanternes, un seul lit, au gros plan de l'outro. Un Veilleur vivant a volontairement libéré un ancien camarade ; ce qui reste tu : qui a libéré qui.
+**Fragment principal.** Deux lanternes, un seul lit, au gros plan de l'outro. Un Veilleur vivant a volontairement libéré une ancienne camarade ; ce qui reste tu : qui a libéré qui.
 
 **La cloche** de la tour V a été réduite au silence volontairement (corde coupée et nouée). Montré, jamais dit.
 
 **Phases.** Le principe de combat est le sacrifice : chacun protège l'autre, et chaque protection ouvre un point faible, dans lequel on frappe.
-- **Phase I**, sous la tour : L'Argenté protège le Désenchaîné.
-- **Phase II**, l'escalier : le Désenchaîné protège L'Argenté.
+- **Phase I**, sous la tour : L'Argenté protège la Désenchaînée.
+- **Phase II**, l'escalier : la Désenchaînée protège L'Argenté.
 - **Phase III, partie 1**, la chambre : les deux côte à côte, chacun couvre l'autre à son tour.
 - **Phase III, partie 2** : Cendre-Argent. Aucun carton au changement de forme.
 
-**Fin.** L'Argenté verse son Lumen dans la lanterne vide du Désenchaîné et meurt. Les deux lanternes finissent éteintes, la tour aussi.
+**Fin.** L'Argenté verse son Lumen dans la lanterne vide de la Désenchaînée et meurt. Les deux lanternes finissent éteintes, la tour aussi.
 
 **Outro.** Plan 5 : la tour VI, silhouette d'un Doyen au sommet, violet clair qui fonce. Plan 6 : « Chapitre VI · The Breach. À suivre. » en violet.
 
@@ -299,7 +299,7 @@ Textes FR/EN : `docs/decisions/2026-12-22-lore-c7.md`.
 
 Au centre de la Couronne. Le Premier Lié (à l'écran : le Premier / The First) garde le blanc d'origine, l'Umbryn le dévore. Il sait qu'il perd le contrôle : il a besoin d'un remplaçant et le voit dans le héros.
 
-Phase I, La tour se souvient / The Tower Remembers : on monte la tour, elle se défend. Les anciens Liés y sont en portraits, peints en Veilleurs ; du tableau sort le fantôme pâle du Veilleur, lanterne éteinte, et son géant se lève derrière lui en ombre froide. Notre esprit brise l'ombre, jamais le fantôme. Libéré, lanterne rallumée, celui-ci acquiesce, comme pour valider le héros, et reprend sa place dans le tableau. Ordre : Colosse, Ancien de Rouille, Cerf, Scribe de givre, Désenchaîné, Dragon (surprise). Entre les tableaux, l'escalier piège le héros : la tour vérifie qu'il est prêt. Aucune feinte. Septième portrait : le Premier.
+Phase I, La tour se souvient / The Tower Remembers : on monte la tour, elle se défend. Les anciens Liés y sont en portraits, peints en Veilleurs ; du tableau sort le fantôme pâle du Veilleur, lanterne éteinte, et son géant se lève derrière lui en ombre froide. Notre esprit brise l'ombre, jamais le fantôme. Libéré, lanterne rallumée, celui-ci acquiesce, comme pour valider le héros, et reprend sa place dans le tableau. Ordre : Colosse, Ancien de Rouille, Cerf, Scribe de givre, Désenchaînée, Dragon (surprise). Entre les tableaux, l'escalier piège le héros : la tour vérifie qu'il est prêt. Aucune feinte. Septième portrait : le Premier.
 
 Phase II, Le Premier / The First : il a un vrai esprit, vivant et blanc, le seul qui n'a pas cédé. En rage, l'Umbryn remonte la chaîne et le noircit ; le héros le libère, il ne le détruit pas.
 
