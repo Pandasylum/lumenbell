@@ -80,11 +80,11 @@ DEC.CALE=(()=>{const lp=LB.da.lp,{TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,
   /* plancher : la lune par la brèche, planche par planche ; ombres de ce qui se tient dans la brèche */
   const lumS=(x,y,X=690)=>{const u=(y-G0)/110,xc=X+(X-V[0])*u*.42,w=170+u*150,d=Math.abs(x-xc)/w;return cl(.1+.84*Math.pow(cl(1.12-d),1.3)*(1-.32*u))},chaudS=(x,y)=>{const L=K.lan,d=Math.hypot((x-L.x)/L.sx,(y-L.sol)/L.sy);return d<1?.96*Math.pow(1-d,1.2):0};
   /* le pont : des bordages en fuite, chacun d'une seule pièce, clous aux bouts */
-  const BF=LB.bois.de(PALC),BS=LB.bois.de({...PALC,jour:(x,y)=>1.15*chaudS(x,y)});
+  const BF=LB.bois.de(PALC),BS=LB.bois.de({...PALC,jour:(x,y)=>1.5*chaudS(x,y)});
   function pont(c,K_,lu){const r=rn(23),pas=70,ya=G0,yb=H+12,fx=(x,y)=>V[0]+(x-V[0])*(y-V[1])/(H-V[1]),n=Math.ceil((XW/2+60)*((H-V[1])/(ya-V[1]))/pas)+1;rect(c,XL-10,ya,XW+20,yb-ya,'#04090d');
     for(let i=-n;i<=n;i++){const xb=V[0]+i*pas,L=[ya];let y=ya+10+r()*52;while(y<yb-10){L.push(y);y+=(y-V[1])*(.42+r()*.4)}L.push(yb);
       for(let q=0;q<L.length-1;q++){const y0=L[q],y1=L[q+1],g=(r()-.5)*.09,S=r()*900|0,a=fx(xb+.9,y0),b=fx(xb+pas-.9,y0),d=fx(xb+pas-.9,y1),e=fx(xb+.9,y1);if(Math.max(b,d)<XL-10||Math.min(a,e)>XR+10)continue;
-        const P=LB.bois.pose([[a,y0+.6],[b,y0+.6],[d,y1-.6],[e,y1-.6]]),o=P(.5,.5),m=lu(o[0],o[1]),v=.12+.56*m+g;K_.planche(c,P,Math.max(70,(y1-y0)*4.2),58,v,S+i*7+400,{j:o[0]<690?1:0,bom:.6,cl:(u,z)=>{const p=P(u,z);return .56*(lu(p[0],p[1])-m)}});
+        const P=LB.bois.pose([[a,y0+.6],[b,y0+.6],[d,y1-.6],[e,y1-.6]]),o=P(.5,.5),m=lu(o[0],o[1]),v=.12+.56*m+g;K_.planche(c,P,Math.max(70,(y1-y0)*4.2),58,v,S+i*7+400,{j:o[0]<690?1:0,bom:.6,cl:(u,z)=>{const p=P(u,z);return .56*(lu(p[0],p[1])-m)+(K_===BS?.34*chaudS(p[0],p[1]):0)}});
         for(const u of[.03,.97])for(const z of[.24,.74]){const p=P(u,z);if((u<.5?q>0:q<L.length-2)&&y1-y0>14)K_.clou(c,p[0],p[1],1.1+(p[1]-G0)*.007,v+.02,S+z*10|0,0)}}}}
   const YS=[G0,H+12],solD=(ch,ouv)=>c=>{pont(c,ch?BS:BF,ouv?(x,y)=>Math.max(lumS(x,y),lumS(x,y,900)*.92):(x,y)=>lumS(x,y));
     const pj=(x,y)=>x+(x-690)*(y-G0)/170;c.save();for(const[x,w]of[[544,18]])poly(c,[[x-w/2,G0],[x+w/2,G0],[pj(x+w/2,H+12),H+12],[pj(x-w/2,H+12),H+12]],'rgba(2,9,13,.36)');poly(c,[[408,G0],[446,G0],[pj(440,H+12),H+12],[pj(392,H+12),H+12]],'rgba(2,9,13,.4)');c.restore();
@@ -103,15 +103,25 @@ DEC.CALE=(()=>{const lp=LB.da.lp,{TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,
     {const w=.05,F=(a0,b0,a1,b1,e)=>[tr(a0,b0,e),tr(a1,b0,e),tr(a1,b1,e),tr(a0,b1,e)],o=-.012;for(const [Q,g,sd] of [[F(-w,-.1,0,1.06,o),1,3],[F(1,-.1,1+w,1.06,o),0,4]]){poly(c,Q.map(q=>[q[0]+(g?-3:4),q[1]+3]),'rgba(2,8,12,.5)');BT.planche(c,LB.bois.pose(Q),230,13,.44,sd,{j:g,noeud:0});
       for(const b of[.12,.5,.86]){const q=tr(g?-w/2:1+w/2,b,o);BT.clou(c,q[0],q[1],1.9,.42,sd*9+Math.round(b*10),0)}}}}
   /* la trappe fermée, vue d'en dessous : un puits dans l'épaisseur du pont, le panneau posé en haut. Six planches, deux traverses, deux pentures qui viennent de la gauche (elle s'ouvre de ce côté), un anneau qui pend */
-  function trappe(c){const po=LB.bois.pose,h=.085,q=(a0,b0,a1,b1,e)=>[tr(a0,b0,e),tr(a1,b0,e),tr(a1,b1,e),tr(a0,b1,e)];rect(c,0,-5,480,70,'#05090c');
+  const HT=.085;function trappe(c){rect(c,0,-5,480,70,'#05090c');panneau(c);parois(c)}
+  function panneau(c){const po=LB.bois.pose,h=HT,q=(a0,b0,a1,b1,e)=>[tr(a0,b0,e),tr(a1,b0,e),tr(a1,b1,e),tr(a0,b1,e)];
     const n=6,J=[0,.15,.335,.49,.66,.845,1];for(let i=0;i<n;i++){const a=J[i]+.004,b=J[i+1]-.004;BT.planche(c,po([tr(a,-.12,h),tr(b,-.12,h),tr(b,1.04,h),tr(a,1.04,h)]),300,264*(b-a),.42+[.03,-.03,.05,-.01,-.05,.02][i],61+i,{j:1,noeud:[1,0,1,2,0,1][i],cl:(u,v)=>-.2*Math.pow(cl((u-.72)/.28),1.4)-(i===0?.16*(1-v):0)})}
     /* le jour de la salle d'en haut passe par deux joints */for(const [a,b0,b1,k] of[[J[2],.3,.62,.7],[J[4],.02,.27,.5]]){const p=tr(a,b0,h),e=tr(a,b1,h),g=c.createLinearGradient(p[0],p[1],e[0],e[1]);for(const[u,z]of[[0,0],[.3,k],[.7,k*.8],[1,0]])g.addColorStop(u,'rgba(176,240,220,'+z+')');line(c,[p,e],g,1.1)}
     for(const [b0,sd] of[[.27,71],[.72,72]]){const b1=b0+.13,e=h-.028;/* l'ombre, la face vers nous, le dessous */poly(c,q(.02,b1,.985,b1+.09,h),'rgba(2,6,9,.5)');BT.planche(c,po([tr(.02,b0,h),tr(.02,b0,e),tr(.985,b0,e),tr(.985,b0,h)]),258,7,.24,sd,{noeud:0,j:1});BT.planche(c,po([tr(.02,b0,e),tr(.02,b1,e),tr(.985,b1,e),tr(.985,b0,e)]),258,28,.5,sd+4,{noeud:1});
       BT.bande(c,po([tr(.0,b0+.035,e),tr(.0,b1-.03,e),tr(.7,b1-.03,e),tr(.7,b0+.035,e)]),180,12,.46,sd,{pointe:17,ep:[.5,1.3],clous:[.1,.32,.55,.78],q:1.9,coule:0});for(const a of[.79,.93]){const p=tr(a,b0+.065,e);BT.clou(c,p[0],p[1],1.8,.42,sd+Math.round(a*30),0)}}
-    /* platine, oeil, anneau : il pend, donc droit vers le bas */{const a=.8,b=.53,e=h-.004;BT.bande(c,po([tr(a-.055,b-.045,e),tr(a-.055,b+.05,e),tr(a+.055,b+.05,e),tr(a+.055,b-.045,e)]),29,20,.38,81,{ep:[.6,1.2],clous:[.14,.86],q:1.6,coule:0});const p=tr(a,b,e),R=[];for(let i=0;i<=26;i++){const g=-Math.PI/2+TAU*i/26;R.push([p[0]+Math.cos(g)*6.4,p[1]+9.6+Math.sin(g)*7.4])}BT.tige(c,R,2.7,.44);BT.tige(c,[[p[0]-2.6,p[1]-.5],[p[0]-2.2,p[1]+3],[p[0],p[1]+4.2],[p[0]+2.2,p[1]+3],[p[0]+2.6,p[1]-.5]],2.1,.5)}
+    /* platine, oeil, anneau : il pend, donc droit vers le bas */{const a=.8,b=.53,e=h-.004;BT.bande(c,po([tr(a-.055,b-.045,e),tr(a-.055,b+.05,e),tr(a+.055,b+.05,e),tr(a+.055,b-.045,e)]),29,20,.38,81,{ep:[.6,1.2],clous:[.14,.86],q:1.6,coule:0});const p=tr(a,b,e),R=[];for(let i=0;i<=26;i++){const g=-Math.PI/2+TAU*i/26;R.push([p[0]+Math.cos(g)*6.4,p[1]+9.6+Math.sin(g)*7.4])}BT.tige(c,R,2.7,.44);BT.tige(c,[[p[0]-2.6,p[1]-.5],[p[0]-2.2,p[1]+3],[p[0],p[1]+4.2],[p[0]+2.2,p[1]+3],[p[0]+2.6,p[1]-.5]],2.1,.5)}}
+  function parois(c){const po=LB.bois.pose,h=HT;
     /* les parois du puits : au fond et à gauche, deux madriers l'un sur l'autre */for(const [e0,e1,k] of[[h,h*.5,.2],[h*.5,0,.33]]){BT.planche(c,po([tr(-.01,1,e0),tr(-.01,1,e1),tr(1.01,1,e1),tr(1.01,1,e0)]),264,11,k,91+Math.round(k*10),{j:1,bom:.7,noeud:1});BT.planche(c,po([tr(0,-.1,e0),tr(0,-.1,e1),tr(0,1,e1),tr(0,1,e0)]),270,11,k+.1,95+Math.round(k*10),{j:1,bom:.7,noeud:0})}
     line(c,[tr(0,1,0),tr(0,1,h)],'rgba(2,6,9,.85)',1.6);
   }
+  /* elle s'ouvre (entrée de la phase II) : o de 0 à 1, elle tourne vers le haut sur ses pentures de gauche. Le panneau cuit est posé dans sa vraie perspective ; derrière, le jour de la salle des miroirs */
+  function ouvre(c,o){const th=o*1.25,C=Math.cos(th),Z=Math.sin(th)*1.05,k=SC,e=DA2.plane('p1','n-c-battant',k,()=>LB.cacheLayer(420,PLAF+30,q=>{q.translate(0,26);panneau(q)},{k,y0:0}));c.save();c.clip(pp(QT));
+    c.fillStyle=lg(c,0,0,0,PLAF,[[0,'#cdf6e6'],[.6,'#7ccabb'],[1,'#3c8483']]);c.fillRect(0,-5,480,70);
+    /* le plafond de la salle, très haut, deux nervures */for(const x of[150,262])line(c,[[x-46,-6],[x+22,64]],'rgba(34,96,100,.34)',7);
+    /* la charnière est une droite : tout le mouvement tient dans une seule transformation */{const p=tr(0,0,HT),r=tr(0,1,HT),g=(r[0]-p[0])/(r[1]-p[1]),x0=p[0]-g*p[1],m=-V[1]*Z/(TP[1]-TP[0]);c.save();c.transform(C,m,g*(1-C),1-m*g,x0*(1-C),-m*x0);c.drawImage(e,0,-26,e.width/k,e.height/k);c.restore()}
+    /* le chant du battant, face à nous quand il se lève */{const E=(b,d)=>tr(C+d*Math.sin(th),b,HT+Z-d*C);BT.planche(c,LB.bois.pose([E(-.1,0),E(-.1,.03),E(1.03,.03),E(1.03,0)]),260,7,.5,99,{noeud:0})}
+    bande(c,'c-parois',parois,0,PLAF+4,0,420);
+    /* le jour coule sur les madriers du puits */c.globalAlpha=.42*o;c.globalCompositeOperation='screen';poly(c,[tr(0,1,HT),tr(1,1,HT),tr(1,1,0),tr(0,1,0)],'#5fb8a8');poly(c,[tr(0,-.1,HT),tr(0,1,HT),tr(0,1,0),tr(0,-.1,0)],'#3f8d86');c.restore()}
   function haut(c0,t){put(c0,'c-plaf',plafond,0,PLAF+8);if(!(S.p2Open>0))bande(c0,'c-trappe',c=>{c.save();c.clip(pp(QT));trappe(c);c.restore()},0,PLAF+4,0,420);
     put(c0,'c-courbes',courbes,PLAF-6,190)}
   /* bauquière et courbes : l'équerre qui lie chaque membrure au pont */
@@ -167,4 +177,4 @@ DEC.CALE=(()=>{const lp=LB.da.lp,{TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,
   function vieAvant(c,t){const tm=still()?0:t,Cr=K.crochet,a=Math.sin(tm*TAU/Cr.per)*Cr.amp;c.save();c.translate(Cr.x,Cr.y);c.rotate(a);const e=DK.spr('c2-croc',60,Cr.len+50,q=>{const K_=LB.chaine.de('#3c2c2a','#b0826a');q.translate(30,2);const P=[];for(let i=0;i<=30;i++)P.push([0,i*Cr.len/30]);K_.fil(q,P,6.4,.5);K_.crochet(q,0,Cr.len+2,8.2,.55)},SC);c.drawImage(e,-30,-2,60,Cr.len+50);c.restore()}
   /* cuit d'avance le calque d'un état du mur, sans rien montrer (à appeler pendant l'élan, jamais au moment du coup) */
   const cuireMur=(c,n)=>{c.save();c.beginPath();c.rect(0,0,0,0);c.clip();pan(c,n);c.restore()};
-  return{cuireMur,plafond:c=>put(c,"c-plaf",plafond,0,PLAF+8),fond:c=>fond(c),vie,haut,sol,avant:c=>{put(c,'c-avG',avant,0,H+12,0,140);put(c,'c-avD',avant,430,H+12,760,W)},vieAvant}})();
+  return{QT,ouvre,cuireMur,plafond:c=>put(c,"c-plaf",plafond,0,PLAF+8),fond:c=>fond(c),vie,haut,sol,avant:c=>{put(c,'c-avG',avant,0,H+12,0,140);put(c,'c-avD',avant,430,H+12,760,W)},vieAvant}})();
