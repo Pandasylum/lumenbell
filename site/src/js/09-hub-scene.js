@@ -110,8 +110,10 @@ function tour(t){const {n,s,depth}=t,st=shown[n],side=t.x<M().x?1:-1,eye=(geo.hz
     /* le jour de la lune sur les profils qui la regardent, par morceaux */
     const J=mx('#eef3ff','#7e8cb4',brume),V=.5+.3*depth,L=(g,y0,y1,k)=>Array.from({length:k+1},(_,i)=>{const y=lp(y0,y1,i/k);return[side*g(y),y]});
     fil(c,L(P.roof,P.tip+1,-127,14),J,V,.8,n);fil(c,L(()=>14.8,-121,-95,6),J,V*.8,.7,n+2);fil(c,L(()=>23.2,-91,-86.4,2),J,V,.7,n+3);fil(c,L(y=>20.9+(y+7)/73*6,-76,-7,13),J,V*.9,.8,n+4);fil(c,L(()=>27.2,-3,7,3),J,V*.8,.8,n+5);
-    /* l'épi : une bague de plomb, sa tige, sa pomme */
-    poly(c,[[-1.5,P.tip+3.4],[-.8,P.tip-1.4],[.8,P.tip-1.4],[1.5,P.tip+3.4]],css(ramp(RT,.3)));poly(c,[[side*.3,P.tip+3.2],[side*.2,P.tip-1.4],[side*.8,P.tip-1.4],[side*1.4,P.tip+3.2]],css(ramp(RT,.8)));trait(c,[[0,P.tip+1],[0,P.tip-15]],'#141a2e',1.1);trait(c,[[side*.3,P.tip-1.6],[side*.3,P.tip-14]],css(J,.5),.3);
+    /* l'épi : la hampe, l'embout de métal où elle entre, sa bague ; il coiffe la pointe du toit */
+    {const M=t=>css(ramp(['#0e1222','#262d42','#4a546c','#7d889e','#b9c2d2','#f2f5fb'],cl(t*(.72+.28*depth)))),y=P.tip,bande=(y0,y1,a,b,v)=>{const X=[-1,-.45,.1,.55,1];X.slice(0,-1).forEach((u,i)=>poly(c,[[side*u*a,y0],[side*X[i+1]*a,y0],[side*X[i+1]*b,y1],[side*u*b,y1]],M(v+[-.12,0,.16,.42][i])))};
+      bande(y-3,y-15,.62,.5,.3);bande(y+7,y+.6,2.5,1.45,.3);bande(y+.6,y-4.6,1.45,1.05,.34);bande(y+7.8,y+6.6,2.95,2.85,.4);bande(y+1.2,y-.2,1.95,1.95,.42);bande(y-4.2,y-5.1,1.3,1.25,.44);
+      for(const [q,w] of[[y+7.9,2.9],[y+1.35,1.9],[y-4.05,1.25]])trait(c,[[-w,q],[w,q]],'rgba(6,8,20,.6)',.4)}
     {const g=c.createRadialGradient(side*.5,P.tip-16,.1,0,P.tip-15.5,1.5);g.addColorStop(0,'#ffe9b4');g.addColorStop(.5,'#c9a45e');g.addColorStop(1,'#6a4c2a');c.fillStyle=g;c.beginPath();c.arc(0,P.tip-15.5,1.4,0,TAU);c.fill()}
     if(st==='soon'){c.strokeStyle=LB.CH_COL[n];c.lineWidth=1.2;c.stroke(new Path2D(PORTE))}
   });return{e,ox:-w/2*s,oy:-205*s,w:w*s,h:h*s,n,side}}
@@ -225,10 +227,16 @@ function lueur(P,dalles,hm){const vp=geo.vp,S=vp.s,x=vp.x+58*S,R=205*S,y0=RP.y0;
 function sprites(){const R=['#141c3a','#28345c','#46557f','#7c8ab4','#bcc8e8','#f1f5ff'];nu=[5,14].map(s=>can(420,150,c=>bancN(c,210,100,300,46,s,R,.36,.42,[400,-200]),1.6));
   vo=can(256,64,c=>{const r=rn(3);for(let i=0;i<16;i++){const x=40+r()*176,w=30+r()*50,y=32+(r()-.5)*16,g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(206,217,246,.34)');g.addColorStop(1,'rgba(206,217,246,0)');c.save();c.translate(x,y);c.scale(w,w*.24);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}},1)}
 function voile(c,m,seed,t){const r=rn(seed),y=geo.hz+(H-geo.hz)*m[0],w=W*m[1],span=W+w*2;for(let i=0;i<3;i++){const x=((r()*span+i*span/3+t*m[2])%span)-w*1.5;c.globalAlpha=m[3]*(.7+.3*Math.sin(t*.2+i*2));const yy=y+(r()-.5)*H*.05;if(vu(x,yy,x+w,yy+w*.16))c.drawImage(vo,x,yy,w,w*.16)}c.globalAlpha=1}
-function fanion(c,t,x,y,s,n,st){const h=prof(n).h,on=st!=='closed'&&LB.CH_COL[n],col=on?mx(LB.CH_COL[n],'#1c2240',.28):mx('#566287','#1c2240',.2),N=6,L=21;c.save();c.translate(x,y);c.scale(s,s);c.translate(0,-192-h);
-  const w=i=>Math.sin(T*3.4+n*1.9-i*.95)*(.35+i*.42),pt=[];for(let i=0;i<=N;i++)pt.push([i/N*L,w(i)+i*.35]);
-  c.beginPath();c.moveTo(0,0);for(let i=1;i<=N;i++)c.lineTo(pt[i][0],pt[i][1]+i*.12);c.lineTo(L*.82,pt[N][1]+4.2);for(let i=N;i>=0;i--)c.lineTo(pt[i][0]*(i===N?.98:1),pt[i][1]+8-i*.32);c.closePath();c.fillStyle=css(col);c.fill();
-  c.save();c.clip();for(let i=0;i<N;i++){const d=w(i+1)-w(i);c.fillStyle=d>0?'rgba(6,8,22,'+Math.min(.42,d*.32)+')':'rgba(236,240,255,'+Math.min(.34,-d*.3)+')';c.fillRect(i/N*L,-8,L/N+.3,24)}c.restore();c.restore()}
+/* le fanion : une étoffe d'un seul tenant, tenue par deux anneaux ; les plis courent en biais, chacun son creux et sa crête, la queue fendue ondule */
+function fanion(c,t,x,y,s,n,st){const h=prof(n).h,on=st!=='closed'&&LB.CH_COL[n],col=on?mx(LB.CH_COL[n],'#1c2240',.22):mx('#566287','#1c2240',.2),N=12,L=21;c.save();c.translate(x,y);c.scale(s,s);c.translate(0,-192-h);
+  const f=u=>T*3.4+n*1.9-u*6.4,w=u=>Math.sin(f(u))*(.25+2.1*u)*Math.min(1,u*4)+u*2.1,X=u=>u*L*(1-.035*Math.cos(f(u)*2)),H_=[],B_=[];for(let i=0;i<=N;i++){const u=i/N;H_.push([.5+X(u),w(u)]);B_.push([.5+X(u)*.985,w(Math.max(0,u-.05))+8-2.1*u])}
+  const m=[X(.8)+.5,(w(.8)*2+6.4)/2],suit=P=>{for(let i=1;i<P.length-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(...P[P.length-1])};
+  c.beginPath();c.moveTo(...H_[0]);suit(H_);c.lineTo(...m);c.lineTo(...B_[N]);suit(B_.slice().reverse());c.closePath();
+  const g=c.createLinearGradient(.5,0,.5+L*.96,5.6);for(let i=0;i<=N;i++){const u=i/N,k=Math.cos(f(u)),a=.3+.7*Math.min(1,u*2.2);g.addColorStop(u,css(k>0?mx(col,'#fff0dc',.34*k*a):mx(col,'#0b0f26',-.58*k*a)))}
+  c.fillStyle=g;c.fill();
+  /* l'ourlet, à l'ombre ; la lisière du haut prend le jour */
+  c.lineCap='round';c.strokeStyle='rgba(8,10,28,.4)';c.lineWidth=.55;c.beginPath();c.moveTo(B_[0][0],B_[0][1]-.4);suit(B_.map(q=>[q[0],q[1]-.4]));c.stroke();c.strokeStyle='rgba(255,240,222,.34)';c.lineWidth=.4;c.beginPath();c.moveTo(H_[0][0],H_[0][1]+.25);suit(H_.map(q=>[q[0],q[1]+.25]));c.stroke();
+  c.fillStyle='#c9a45e';for(const q of[.7,7])c.fillRect(-.8,q-.35,1.7,.8);c.restore()}
 /* cloche dans la baie, en volume */
 function clocheD(c,x,y,s,n,on){const SW=HUB_T.swing,b=ringAt[n],sonne=!rm()&&b!=null&&T>=b&&T<b+SW.dur,a=rm()?0:Math.sin(T*.9+n)*.025+(sonne?Math.sin((T-b)*SW.speed)*SW.amp*Math.max(0,1-(T-b)/SW.dur):0);c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.rect(-7.4,-120.5,14.8,25.5);c.clip();HUB_P.cloche(c,on,a,-a*.7,sonne);c.restore()}
 /* ---- feu de la tour I : langues qui sortent de la baie, longent le toit et se détachent (LB.fx.langue) ---- */

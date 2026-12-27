@@ -5,9 +5,9 @@ const HUB_P=(()=>{const {TAU,cl,lp,rn,lg,poly,mx,css,ramp,nappe}=LB.vol,Q2=Math.
 const hx=a=>'#'+a.map(v=>v.toString(16).padStart(2,'0')).join(''),pals=new Map();
 /* les trois tons de LB.pierre, tirés d'une rampe */
 const pal=(R,lis,nuit,grain)=>{let p=pals.get(R);if(!p){p={pal:[hx(ramp(R,.06)),hx(ramp(R,.5)),hx(ramp(R,.96))],lis:lis||'226,234,255',nuit:nuit||'6,9,24',grain:grain==null?.6:grain,libre:1};pals.set(R,p)}return p};
-/* un bloc sur le quadrilatère [haut gauche, haut droit, bas droit, bas gauche] ; z : taille du grain (px), g : côté du jour */
-function bloc(c,p,k,q,g,R,z){z=z||1;const l=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),h=(Math.abs(p[3][1]-p[0][1])+Math.abs(p[2][1]-p[1][1]))/2;if(l<1.2||h<1.2)return;c.save();c.scale(z,z);
-  LB.pierre(c,(u,v)=>[lp(lp(p[3][0],p[2][0],u),lp(p[0][0],p[1][0],u),v)/z,lp(lp(p[3][1],p[2][1],u),lp(p[0][1],p[1][1],u),v)/z],l/z,h/z,cl(k),q,p[1][0]<p[0][0]?-g:g,pal(R));c.restore()}
+/* un bloc sur le quadrilatère [haut gauche, haut droit, bas droit, bas gauche] ; z : taille du grain (px), g : côté du jour, vif : arêtes de 0 (usées) à 1 */
+function bloc(c,p,k,q,g,R,z,vif){z=z||1;const l=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),h=(Math.abs(p[3][1]-p[0][1])+Math.abs(p[2][1]-p[1][1]))/2;if(l<1.2||h<1.2)return;c.save();c.scale(z,z);
+  LB.pierre(c,(u,v)=>[lp(lp(p[3][0],p[2][0],u),lp(p[0][0],p[1][0],u),v)/z,lp(lp(p[3][1],p[2][1],u),lp(p[0][1],p[1][1],u),v)/z],l/z,h/z,cl(k),q,p[1][0]<p[0][0]?-g:g,vif==null?pal(R):{...pal(R),vif});c.restore()}
 /* un pavé courbe : F(u, v) sa face, v vers le haut de l'image ; l, h sa taille */
 const pave=(c,F,l,h,k,q,g,R,z)=>{c.save();c.scale(z,z);LB.pierre(c,(u,v)=>{const a=F(u,v);return[a[0]/z,a[1]/z]},l/z,h/z,cl(k),q,g,pal(R));c.restore()};
 const trait=(c,L,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();L.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()};
