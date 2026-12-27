@@ -665,4 +665,3 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C6 (pas encore ouvert) : l'écusson de la porte de la tour est forgé, riveté et ciselé, au lieu d'être posé à plat sur le bois.
 
 - Tests plus rapides (CI) : rien ne change pour le joueur.
-- 27 déc. 2026 · La musique baisse quand une voix parle ; les tours VI et VII (pas encore ouvertes) ont des bruitages plus présents.
