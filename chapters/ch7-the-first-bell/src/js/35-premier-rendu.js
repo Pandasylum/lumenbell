@@ -60,7 +60,7 @@ function peintP(c,t){const X=jeu3();if(X&&X.peint)return X.peint(c,t);const p=S.
   c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);
   if(d>=N[1]&&S.ph===2)troneP(c,t,d-N[1]);else{TF.cam(c,480,300,calme);(S.ph===3?jeu3().scene:sceneP)(c,t);TF.braises(c);LB.parfait.draw(c)}c.restore();
   C7M.noir(c,Math.max(1-(gt-p.noir)/P2T.fondu,d<0||S.ph===3?0:borne((d-N[0])/(N[1]-N[0]))*(1-borne((d-N[2])/(N[3]-N[2]))),noirSortie()));if(p.sc&&!p.sc.E)ditP(c);
-  if(S.ph===3&&S.part===1&&S.mode==='intro'){const X=TXT[3];LB.nomPhase(c,gt-p.o,X.eye(),X.boss(),CHAPTER.color)}
+  if(S.ph===3&&S.part===1&&S.mode==='intro'){const X=TXT[3];if(p.nom!=null)LB.scene.nom(c,gt-p.o-p.nom,X.eye(),X.boss(),CHAPTER.color,p.fin+P3T.entree-(gt-p.o))}
   if(S.mode==='play'){friseP(c);if(LB.help.on())LB.drawRecoveryBar(c,kit().HX,kit().GY,S.pl)}}
 /* aide visuelle : la frise commune */
 function friseP(c){const p=S.p;if(!LB.help.on()||!p.G.length||p.G[0].vu)return;

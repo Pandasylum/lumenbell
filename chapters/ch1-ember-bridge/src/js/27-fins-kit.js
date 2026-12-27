@@ -11,7 +11,7 @@ const finPas=(L,a,b)=>L.forEach(([t,f])=>{if(t>a&&t<=b)f()});
 const RACCORD=(()=>{const T=.2;let L=null,D=T;return{prend(d){D=d||T;L=document.createElement('canvas');L.width=LB.ailes.rw(cv);L.height=cv.height;L.getContext('2d').drawImage(cv,0,0)},
   pose(c,t){if(!L)return;if(t>=D||L.width!==LB.ailes.rw(cv)||L.height!==cv.height){L.width=L.height=0;L=null;return}c.save();LB.ailes.raw(c);c.globalAlpha=1-es(t/D);c.drawImage(L,0,0);c.restore()}}})();
 /* départ des fins I et II : juste avant la scène, le Colosse et le Veilleur du combat vont, d'un vrai mouvement, jusqu'à la première image de la scène ; RACCORD n'a plus qu'à fondre deux images semblables.
-   k(ph) : avancement, de 0 à 1. Phase I : l'état fy_sol, après le dernier rocher paré ; phase II : la fin du dernier sort, une fois son dernier coup esquivé.
+   k(ph) : avancement, de 0 à 1. Phase I : l'état fy_sol, après le dernier rocher paré ; phase II : la fin de l'ultime (39-ultime-lac.js), une fois tout esquivé.
    corps, main : les clés à l'instant 0 de la scène (29-p1-fin.js, 39-p2-fin.js), à changer avec elles ; au : le Colosse à l'écran ; ailes : le battement qui donne les mêmes ailes. */
 const DEPART=(()=>{const V={
   1:{au:()=>[BX+COL_V.ox,DECK],ailes:0,main:{hand:[28,-94],sa:-1.5,L:76,glow:.6},
@@ -21,7 +21,7 @@ const DEPART=(()=>{const V={
   const FONDU=.14,mix=(a,b,u)=>a+((b||0)-a)*u;   /* FONDU : durée du fondu vers la scène (s) */
   function k(ph){
     if(ph===1)return G.mode==='play'&&G.boss.s==='fy_sol'?es(clamp01(G.boss.t/T.fysol)):0;
-    const a=Q&&Q.atk;return ph===2&&a&&Q.mode==='play'&&Q.chain&&!Q.chain.length&&!Q.chainMiss&&!a.miss&&a.hits.every(h=>h.done)?es(clamp01(1-(a.end-a.t)/Q_T.sol)):0}
+    const a=Q&&Q.atk;return ph===2&&a&&Q.mode==='play'&&a.m&&!a.miss&&a.hits.every(h=>h.done)?es(clamp01(1-(a.end-a.t)/Q_T.sol)):0}
   /* p : la pose du corps libre (27-gestes.js), changée sur place */
   function corps(p,ph,u){const C=V[ph].corps;for(const n in C){const v=C[n];if(Array.isArray(v)){if(p[n])for(let i=0;i<v.length;i++)p[n][i]=mix(p[n][i],v[i],u)}else p[n]=mix(p[n]||0,v,u)}}
   /* o : les options de LB.drawWatcher, bâton planté */

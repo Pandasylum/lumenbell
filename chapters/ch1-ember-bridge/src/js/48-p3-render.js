@@ -334,6 +334,8 @@ function renderR(){
   if(R.boss.s==='heal'){VIE3.render(ctx,VT.hit+R.boss.t);return}   /* sa seconde vie : 49-p3-vie.js */
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
+  {const c=RIP.p3(),a=R.atk&&R.atk.m?R.atk:null,m=a?a.m:R.tour&&c&&c.k==='cloche'&&c.u<TOUR_T.relais?R.tour:null;   /* l'ultime : la scène dessine tout, le Veilleur compris, jusqu'à ce que la caméra monte à la cloche (49-ultime-tour.js) */
+   if(m){m.dessine(ctx,a?a.t:m.pt+c.u,m,a?a.hits:[]);fxBlesse(R.hurt);RACCORD.pose(ctx,R.time-R.rac);return}}
   ctx.save();
   if(R.shake>0&&!reduce&&LB.access.get('shake'))ctx.translate(rand(-1,1)*R.shake,rand(-1,1)*R.shake);
   const rip=RIP.p3();
@@ -355,7 +357,7 @@ function renderR(){
   DYN.braises();
   ctx.restore();bords();
   BEL3.vig(ctx);
-  fxBlesse(R.hurt);
+  fxBlesse(R.hurt);if(R.rac!=null)RACCORD.pose(ctx,R.time-R.rac);
   let fade=0;
   if(R.mode==='won'&&R.boss.t>1.6)fade=clamp01((R.boss.t-1.6)/1.2)*.6;
   if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H)}
