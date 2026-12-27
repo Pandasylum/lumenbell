@@ -128,6 +128,10 @@ js=un(js,"],b],Math.max(4,Math.round(Math.hypot(d,mou*1.3)/(13*k))),k)}","],b],M
 # les géants gardent leur dessin, pas leur chapitre : ce que la planche n'avait pas (sons, menus, HUD, succès, boucle), ils ne le touchent pas dans le jeu non plus
 js=un(js,"k in LB0?LB0[k]:NUL})};","k in LB0&&!SERVICES.has(k)?LB0[k]:NUL})};")
 js="const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene toHub fromHub hubEnd hubAgain'.split(' '));"+js
+# les calques des géants : chacun suivait les écrans de son chapitre (p2, p3) et pouvait être rendu en plein combat ; ici, tous servent à la phase I, et changer de salle rend ceux de la précédente
+js,n=re.subn(r"LB\.mem\.set\(([^,]+),\{uses:.*?,free",r"SETM(\1,{uses:['p1'],free",js);assert n==5,n
+js="const RENDS={},SETM=(n,o)=>{RENDS[n]=o.free;return LB.mem.set(n,o)};"+js
+js=un(js,"for(const q in MEM)delete MEM[q];\n","for(const q in MEM)delete MEM[q];for(const n in RENDS)RENDS[n]();\n")
 # ---------- 9. BOSS : un objet par chapitre, pour n'en garder que ce qui sert ----------
 i=js.index("const LB0=LB,BOSS={");js=js[:i]+"const LB0=LB;\n"+js[i+len("const LB0=LB,BOSS={"):]
 for n in range(1,7):

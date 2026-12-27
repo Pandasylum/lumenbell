@@ -1,6 +1,8 @@
 /* ---------- la montée : les six salles, leurs géants, leurs combos et leurs fins ----------
    Fabriqué par tools/c7_montee.py d'après les planches validées (docs/planches/src-c7-montee-combos), ne pas retoucher ici. */
 const C7M=(()=>{'use strict';
+const RENDS={},
+ SETM=(n,o)=>{RENDS[n]=o.free;return LB.mem.set(n,o)};
 const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene toHub fromHub hubEnd hubAgain'.split(' '));
 let SALLE=0,
  DC=2.02;
@@ -289,7 +291,7 @@ function ecaille(c){const T=TP.n;pc(c,'M-22 -15C-10 -25 12 -24 24 -13C30 -4 30 6
     st(c,'M23 -13C29 -4 29 6 23 15','rgba(8,0,18,.65)',2.4);st(c,'M-8 14C-7 18 -7 20 -8 23M4 14C5 18 5 20 4 23M15 12C16 15 16 18 15 21','rgba(8,0,18,.4)',1.4)}
 function epine(c){pc(c,'M-12 3C-4 -6 6 -18 17 -27C16 -14 14 -4 12 5C4 8 -6 8 -12 3Z',CO[1],[['M-12 3C-4 -6 6 -18 17 -27C10 -15 4 -5 0 5Z',CO[2]]],{ao:0,mat:0,e:1.2,ar:'rgba(255,230,206,.6)'})}
 function lame(c){fer(c,'M-10 -7C2 -12 6 -22 12 -34C24 -26 44 -14 66 0C44 14 26 24 14 32C10 20 2 11 -10 7Z',FE.n,[['M12 -34C24 -26 44 -14 66 0L4 0C10 -10 12 -20 12 -34Z',FE.n[2]],['M12 -34C24 -26 44 -14 66 0L52 -2C38 -12 24 -20 13 -24Z',FE.n[3]]],{ao:4,e:1.8});feu(c,'M2 0L42 0M20 -12L28 0M18 11L25 0',1.8,1)}
-LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu'],free:()=>{SP=AV=null;for(const k in AIL)delete AIL[k]}});
+SETM('c1-colosse',{uses:['p1'],free:()=>{SP=AV=null;for(const k in AIL)delete AIL[k]}});
 const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
 function bake(box,fn,k){const R=SP.R*(k||1),e=mk(box[2]*R,box[3]*R),x=teinte(e.getContext('2d')),K0=K;K=R;x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);K=K0;return{e,box}}
 function liser(b,col,d){const y=mk(b.e.width,b.e.height),x=y.getContext('2d'),R=SP.R;x.drawImage(b.e,0,0);x.globalCompositeOperation='destination-out';x.drawImage(b.e,d[0]*R,d[1]*R);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,y.width,y.height);const c=b.e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(y,0,0);y.width=y.height=0;return b}
@@ -1600,7 +1602,7 @@ function brasN(c,st,q){const {ps,B}=q,cp=cos(ps),mN=suit('mN',st.om.ep1?0:1,7),A
   /* l'anneau de chaîne au poignet (le nom effacé) */
   {const s=q.pend;chaine(c,u=>{const x=w[0]+(u-.5)*2*34*cos(r2),y=w[1]+(u-.5)*2*34*sin(r2)+sin(PI*u)*9;return[x,y]},8,.86);const e=[w[0]+34*cos(r2),w[1]+34*sin(r2)];chaine(c,u=>[e[0]+sin(s*1.4)*u*34,e[1]+u*34*cos(s)],5,.7)}}
 function mem0(){LB.mem.use('ancien');if(!SPR.m.size)SPR.k=clamp(SC,1.25,2)}
-LB.mem.set('ancien',{uses:['p1','menu'],legue:['p3'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
+SETM('ancien',{uses:['p1'],free:()=>{for(const s of SPR.m.values())if(s.e)LB.mem.zero(s.e);SPR.m.clear()}});
 function draw(st){mem0();const c=ctx,ga=c.globalAlpha;T_=st.rt;
   if(last==null||st.rt<last||st.rt-last>.4){if(last!=null)oubli();DT=0;last=st.rt}DT=clamp(st.rt-last,0,.1);last=st.rt;
   const cine=!!S.cine,om=st.omit||{},rt=st.rt;st.om=om;AB.pre(st);HOT=0;
@@ -2081,7 +2083,7 @@ function fleurSpr(v,w){return spr(-12,-12,12,12,c=>{const C=(w?WILC:PETC)[v],r=r
   c.fillStyle=w?'#1f1b18':'#a36f2b';c.beginPath();c.arc(0,0,2.5,0,7);c.fill();c.fillStyle=w?'#433525':'#f0c04c';for(let i=0;i<5;i++){c.beginPath();c.arc(Math.cos(i*1.26)*1.5,Math.sin(i*1.26)*1.5,.85,0,7);c.fill()}},2.6)}
 let SP=null;
 const nd=()=>{LB.mem.use('c3-boss');if(!SP)bake()};
-LB.mem.set('c3-boss',{uses:SP3.ecrans||['p3'],free:()=>{SP=IT=null;VIE++;LY={};TR.free()}});
+SETM('c3-boss',{uses:['p1'],free:()=>{SP=IT=null;VIE++;LY={};TR.free()}});
 
 /* ================= FORME I : la souche ================= */
 const BX=8,ORB=[[-17,27],[17,27]],CR=[BX,-224];   /* crâne : repère posé entre les deux meules */
@@ -2964,7 +2966,7 @@ const W=960;
 const H=540;
 /* calques de la phase : cuve(nom, recettes) en cuit un à son premier usage ; prepare() en cuit un par appel, d'avance ; vide() rend le tout. Une recette = une fonction, ou une liste de fonctions. */
 function cuve(nom,REC,uses){let C={};const Q={},un=(k,i)=>{const l=C[k]||(C[k]=[]);return l[i]||(l[i]=[].concat(REC[k])[i]())};
-  LB.mem.set('p3-'+nom,{uses:uses||['p3'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
+  SETM('p3-'+nom,{uses:['p1'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
   for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('p3-'+nom);return Array.isArray(REC[k])?REC[k].map((_,i)=>un(k,i)):un(k,0)}});
   Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++)if(!C[k]||!C[k][i]){LB.mem.use('p3-'+nom);un(k,i);return true}return false};
   Q.vide=()=>{for(const k in C)C[k].forEach(LB.mem.zero);C={}};return Q}
@@ -7812,7 +7814,7 @@ let GS,
 const CUITES={},
  MOTEUR={},
  MET={GS:v=>{GS=v},EGT:v=>{EGT=v},encaisse:v=>{encaisse=v},C1:v=>{C1=v},SOLX:v=>{SOLX=v},G2:v=>{G2=v},G3:v=>{G3=v},G4:v=>{G4=v},G5:v=>{G5=v},G6:v=>{G6=v},MT:v=>{MT=v}};
-function metsSalle(k){SALLE=k;DC=k?1.17:2.02;for(const q in MEM)delete MEM[q];
+function metsSalle(k){SALLE=k;DC=k?1.17:2.02;for(const q in MEM)delete MEM[q];for(const n in RENDS)RENDS[n]();
 /* ================= F6 : la matière commune (LB.matiere, shared/js/29-matiere.js) sous les noms des combos =================
    Rien n'est dessiné ici : chaque pièce appelle celle du jeu. Un sort choisit son ton (F6.ton), jamais sa façon de dessiner.
    TONS : six couleurs, du sombre au clair ; 'feu', 'rouille', 'pierre' et 'suie' sont déjà dans la matière commune. */
@@ -8614,7 +8616,7 @@ const TIGE={s:'#1c2518',b:'#425331',l:'#748a4c',h:'#abbe89',k:'#0e150f'},RON={s:
 const LC=[['#7f5323','#b7833d','#cba166'],['#966628','#ba8945','#ecc070'],['#ad7e3a','#c7a264','#f6d592'],['#5c3f1c','#916832','#b3874a'],['#345a2c','#5c9445','#83ae65'],['#477736','#7ab05b','#9bc875'],['#5e8e47','#83ae65','#b5dd97'],['#c67c28','#ffb84a','#fff0b8']];
 const LI={};LEAF.forEach((k,i)=>LI[k]=i);LEAFV.forEach((k,i)=>LI[k]=4+i);
 /* sprites : feuilles (à plat, de trois quarts), glands, épine, luciole, fond du vortex ; gardés à part du boss : la boule du chef s'en sert dès la phase II, sans faire cuire la souche ni le cerf */
-let BR=null;LB.mem.set('c3-brins',{uses:['p2','p3'],free:()=>{BR=null}});
+let BR=null;SETM('c3-brins',{uses:['p1'],free:()=>{BR=null}});
 function K(){LB.mem.use('c3-brins');if(BR)return BR;const spr=BN.spr,s={};
   /* fond du vortex : une nappe d'ombre froide, mate, qui détache la boule de ce qui passe derrière (le poitrail, un tronc) */
   s.nuit=spr(-100,-100,100,100,c=>{const g=c.createRadialGradient(0,0,24,0,0,98);g.addColorStop(0,'rgba(12,34,44,.7)');g.addColorStop(.5,'rgba(12,34,44,.4)');g.addColorStop(1,'rgba(12,34,44,0)');c.fillStyle=g;c.fillRect(-100,-100,200,200)},1);
