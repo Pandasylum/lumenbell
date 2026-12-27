@@ -9,6 +9,7 @@ const D3T={
   rentre:1.1,          /* un sort raté : de sa fin au retour de sa main (planche, partG) */
   tard:.1,             /* un arrêt sur image manqué de plus que ça ne se joue plus */
   bond:[.42,46,30],    /* son bond de retour après un raté : durée, hauteur, à partir de quelle distance */
+  genou:2.2,           /* ultime : du coup que le Premier prend pour nous à la partie suivante */
   jauge:.9,            /* ultime : de sa jauge qui se remplit d'un coup au rideau de la scène, qui la cache */
   restes:.6,           /* les dalles d'un enchaînement s'effacent au début du suivant */
   /* la défaite (texte validé : « Ils tombent côte à côte ») : pas de coup de hache à attendre, nous tombons tout de suite (chute) ; puis le Premier se redresse, pose le genou, se fige (tombe) ; carte ensuite */

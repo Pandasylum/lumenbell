@@ -21436,6 +21436,7 @@ const D3T={
   rentre:1.1,          
   tard:.1,             
   bond:[.42,46,30],    
+  genou:2.2,           
   jauge:.9,            
   restes:.6,           
   chute:.2,
@@ -21489,7 +21490,7 @@ function tombeD(T){const p=S.p,F=p.F,[a,b,c]=D3T.tombe;bondD(F,T);F.tombe=1;p.L=
   F.sec=F.sec.filter(q=>q[0]<T).concat([[T+b,P2T.mort.sec*.6]]);F.imp=F.imp.filter(q=>q.t<T+.05);p.sons=p.sons.filter(s=>s[0]<T+.1).concat(C7D.IMP_.sons({bruits:[{t:T+b,son:'hallebarde',v:.8}]}))}
 function entreD(){const p=S.p,C=C7D,s=C.SORTS.cri2,t0=D3T.entree[0];if(!p.F){ouvreP();const F=p.F;F.suite=p.L=[{n:'cri2',s,t0,der:true,x:null,kv:1}];pose2(F,[[0,{...C.B0}],...decale(s.clesH,t0).filter(k=>k[0]>t0)],0);F.sec=s.sec.map(([h,k])=>[h+t0,k]);p.sons=C.IMP_.sons({bruits:s.bruits.map(([t,son,v])=>({t:t+t0,son,v}))})}
   const T=heureP();sonneP(T);if(T>=t0+s.dur+D3T.entree[1])carteEntree()}
-PARTIES[2]={...PARTIES[1],kit:()=>C7D,lieu:()=>SOMMET3D,mem:'umbryn2',scene:(c,t)=>sceneD(c,t),entre:entreD,ouvre:ouvreD,choisit:choisitD,noue:noueD,geste:gesteD,passe:passeD,perce:perceD,martele:marteleD,manque:manqueD,part:partD,repond:repondD,cible:cibleD,pose:poseD,tombe:tombeD,chute:D3T.chute,rage:rageD,calme:calmeD,ko:koD,
+PARTIES[2]={...PARTIES[1],kit:()=>C7D,lieu:()=>SOMMET3D,mem:'umbryn2',scene:(c,t)=>sceneD(c,t),entre:entreD,ouvre:ouvreD,choisit:choisitD,noue:noueD,geste:gesteD,passe:passeD,perce:perceD,martele:marteleD,manque:manqueD,part:partD,repond:repondD,cible:cibleD,pose:poseD,tombe:tombeD,chute:D3T.chute,rage:rageD,calme:calmeD,ko:koD,fin:()=>suite3()&&S.p.rg==='ult'?C7D.UF.lance-C7D.UF.fin+D3T.genou:finU(),
   conclut(){passeD();return false},contre:q=>S.p.rg?C7D.RAGES[S.p.rg].contre:q.s.contre};
 function sceneD(c,t){const p=S.p,F=p.F,C=C7D,I=C.IMP_,U=C.US_,{L,vus,T,fait}=cadreP(c,C);
   for(const o of L){if(p.rate&&o.q.der&&!o.x.rate)o.x.rate=1;o.q.vu=o.x}
