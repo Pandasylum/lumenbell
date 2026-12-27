@@ -16,7 +16,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
     plan(5,7,null,'',{sons:[['tourL',4.25]]})];
   /* la fin commune, après l'une ou l'autre */
   const commun=()=>[
-    plan(20,8,[[1,6]],_('He trusted the one who came up to see him.',"Il avait confiance en celui qui montait le voir."),{suite:21}),
+    plan(20,8,[[1,6]],_('She trusted the one who came up to see her.',"Elle avait confiance en celui qui montait la voir."),{suite:21}),
     plan(21,10,[[.9,5.7],[6,9.5]],_('Beyond the door, at the center of all the lands, stands one last tower. The Watcher sets out again.',"Derrière la porte, au centre de toutes les terres, se dresse une dernière tour. Le Veilleur se remet en route."),{suite:22}),
     plan(22,8,[[1.2,6]],_('Out there, a white light pulses faintly.',"Là-bas, une lumière blanche bat faiblement."),{suite:23}),
     {d:8,col:LB.CH_COL[7],txt:()=>_('Chapter VII · The First Bell. To be continued.','Chapitre VII · The First Bell. À suivre.'),draw(p,t,lt,st,c){LB.nextCard(c,lt,{n:7,name:'The First Bell',col:LB.CH_COL[7],decor:c=>F.suivre(c,lt)})}}];
