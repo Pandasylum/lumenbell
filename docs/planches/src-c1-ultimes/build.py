@@ -35,7 +35,7 @@ co=c7(m+'combo1.js');co=un(co,"EGT=1.02*TG[0],",'');co=un(co,"const CB=[HX+132,3
 co=un(co,"const HAUTB=[700,-24],BEL=[712,352];","const HAUTB=A.haut,BEL=A.bel;");co=un(co,"{x:610,y:190}","{x:BEL[0]-90,y:BEL[1]-150}");co=un(co,"{x:742,y:26}","{x:HAUTB[0]+44,y:HAUTB[1]+46}");jeu=un(jeu,"P.push([p[0],Math.min(p[1],ZV+4),","P.push([p[0],Math.min(p[1],A.bas||ZV+4),");co=un(co,'/*JEU1*/',jeu)
 gs=un(c7(m+'gestes1.js'),'const V={P:null,','const V={P:null,trouF:trou,');co+='\n'+c7(m+'combo2.js');kit=rd('kit.js')
 for k,v in {'/*@OM*/':c7('src-c7-communs/ombre.js'),'/*@F6*/':c7(m+'matiere7.js'),'/*@GS*/':gs,'/*@JEU*/':j,'/*@COMBO*/':co}.items():kit=un(kit,k,v)
-s=un(s,F,'\n{'+'\n'.join([rd('outils.js'),kit,rd('p2.js'),rd('p3.js'),rd('page1.js')])+'\n}\n'+F)
+s=un(s,F,'\n{'+'\n'.join([rd('outils.js'),kit,rd('p2.js'),rd('p3.js'),rd('rages.js'),rd('p3a.js'),rd('page1.js')])+'\n}\n'+F)
 A=[a for a in sys.argv[1:] if a[0]!='-']
 if '--nu' in sys.argv:Path(A[-1]).write_text(s.replace("/*@essai*/","window.__ev=x=>eval(x);"),encoding='utf-8');sys.exit()
 o=un(rd('planche.html'),'@@1@@',base64.b64encode(gzip.compress(s.encode(),9,mtime=0)).decode());out=Path(A[0]) if A else PL/'c1-ultimes.html';out.write_text(o,encoding='utf-8');print(out,len(o))
