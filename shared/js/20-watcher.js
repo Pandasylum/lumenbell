@@ -148,7 +148,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   function walkA(t,v,s){const o=A0(),M=W.walk,D=.6,V=v||M.vit,T=Math.max(M.tmin,Math.min(6.2832/M.f,2*M.pas/(V*D)));
     /* cadence : elle suit la vitesse au sol au-delà du pas le plus long ; la phase s'accumule, sans saut */
     if(s){const d=s.wt==null||t<s.wt||t-s.wt>.25?0:t-s.wt;s.wp=(s.wp==null||!d&&s.wt!==t?0:s.wp)+d/T;s.wt=t}
-    const ph=s?s.wp:t/T,pas=Math.max(6,Math.min(M.pas,V*D*T/2)),fr=x=>x-Math.floor(x),
+    /* LB._mo : un escalier sous ses pieds (Chapitre VII) : la phase et l'ampleur de ses pas, la hauteur de chaque botte */const MO=LB._mo,ph=MO?MO.ph:s?s.wp:t/T,pas=MO?MO.pas:Math.max(6,Math.min(M.pas,V*D*T/2)),fr=x=>x-Math.floor(x),
       her=(u,p0,m0,p1,m1)=>{const a=u*u,b=a*u;return(2*b-3*a+1)*p0+(b-2*a+u)*m0+(-2*b+3*a)*p1+(b-a)*m1},pte=2*pas/D,
       pied=u=>{if(u<D)return[pas-pte*u,0,-.24*(1-ez(u/.12))+.5*ez((u-.4)/.2)];const w=(u-D)/(1-D),m=-pte*(1-D);return[her(w,-pas,m,pas,m),4.5*Math.pow(Math.sin(PI*w),2),mx(.5,-.24,ez(w/.85))]},
       un=fr(ph),a=pied(un),f=pied(fr(ph+.5)),C=k=>Math.cos(6.2832*(k*(un-D/2)));
@@ -157,7 +157,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const cu=fr(ph+.5),cs=cu<D?pas-pte*cu:her((cu-D)/(1-D),-pas,-pte*(1-D),pas,-pte*(1-D));o.talon=[cs*.8,cu<D?0:-5*Math.pow(Math.sin(PI*(cu-D)/(1-D)),2)];
     o.by0=-.4+1.5*C(2)*-1;o.q=M.lean+.012*C(2);o.tete=-.012*C(2);o.souffle=0;
     o.mx=-f[0]*.6;o.my=-Math.abs(f[0])*.18;o.mf=.45;
-    o.lampe=.10*Math.sin(6.2832*un+.7);o.cape=.03;o.capeUp=.03;o.vent=M.vent*.75;o.flamme=1.08;return o}
+    o.lampe=.10*Math.sin(6.2832*un+.7);o.cape=.03;o.capeUp=.03;o.vent=M.vent*.75;o.flamme=1.08;if(MO){o.yr=MO.yr;o.yv=MO.yv;o.talon=[cs,o.talon[1]+MO.yv-MO.h];if(MO.h)o.q+=.035}return o}
   /* garde : genoux qui plient, appui élargi, deux mains sur le bâton ; tenue vivante (respiration courte) */
   function guardA(a,h,t){const o=A0(),r=Math.sin(t*4.2);
     o.mx=1.4*r-6*h;o.my=1.2*r;o.mf=.85;o.iy=1-.075*a+.008*r-.05*h;o.ix=1+.02*a;o.q=.10*a+.006*r-.2*h;o.bx=4*a-7*h;o.by=1.5*a+.9*r+3*h;o.bras=.05*a+.012*r-.1*h;o.tete=.09*a-.14*h;o.deux=a;
@@ -534,7 +534,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   function veilleur(c,G,m,t,dt,wx,rim,mL,far,baton){
     const HP=[2+G.q*26+G.hx,RG.hip+(1-G.iy)*105+G.by0+G.souffle*-.25],ta=G.q*.95+G.bu+m.tw,ca=Math.cos(ta),sa=Math.sin(ta),br=1+G.souffle*.006,
       T=p=>[HP[0]+p[0]*ca-p[1]*br*sa,HP[1]+p[0]*sa+p[1]*br*ca],loc=(f)=>{c.save();c.translate(HP[0],HP[1]);c.rotate(ta);c.scale(1,br);f();c.restore()};
-    const fN=[RG.pied[0]+G.pr,1.6],fF=[RG.pied[1]+G.pv,0],hN=[HP[0]-5,HP[1]+3],hF=[HP[0]+7,HP[1]+2];
+    const fN=[RG.pied[0]+G.pr,1.6+(G.yr||0)],fF=[RG.pied[1]+G.pv,G.yv||0],hN=[HP[0]-5,HP[1]+3],hF=[HP[0]+7,HP[1]+2];
     /* cape */
     const A=[T([-15,-40]),T([-10,-36]),T([-5,-30])];
     if(!m.cp||(dt!==0&&Math.abs(wx-m.wx)>60)||dt<0||dt>.25){m.cp=capeInit(A);for(let i=0;i<150;i++)capePas(m.cp,A,t-2.5+i/60,1,0,0);m.wx=wx;m.ac=0}

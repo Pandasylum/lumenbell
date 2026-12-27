@@ -232,7 +232,7 @@
  },
  "ch5-ashen-vigil/89-cine-outro.js": {
   "halo": 1
-  },
+ },
  "ch5-ashen-vigil/33-p2-contres.js": {
   "halo": 4
  },
@@ -259,5 +259,8 @@
  },
  "ch5-ashen-vigil/47-p3-verriere.js": {
   "halo": 1
+ },
+ "ch7-the-first-bell/10-montee.js": {
+  "halo": 248
  }
 }

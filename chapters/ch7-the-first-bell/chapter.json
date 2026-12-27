@@ -1,0 +1,135 @@
+{
+  "id": "ch7-the-first-bell",
+  "title": "LumenBell · The First Bell",
+  "dist": "build/out/chapters/ch7-the-first-bell/index.html",
+  "zip": "build/out/the-first-bell-itch.zip",
+  "sounds": {
+    "ailes": "phase1",
+    "allumage": "phase1",
+    "ambiance-p1": "phase1",
+    "ambiance-p2": "phase2",
+    "ambiance-p3": "phase3",
+    "ancre-c2": "phase1",
+    "bloquer": {
+      "fichier": "bloquer-c1",
+      "groupe": "commun"
+    },
+    "bois-craque-c3": "phase1",
+    "bouclier-brise": "commun",
+    "braises": "phase1",
+    "cerf-brame": "phase1",
+    "cerf-pietine": "phase1",
+    "cerf-souffle": "phase1",
+    "chaine-arme": "phase1",
+    "chaine-c1": "phase1",
+    "chaine-lance": "phase1",
+    "chute-bloc": "phase1",
+    "cloche": "commun",
+    "cloche-sourde-c2": "phase1",
+    "clochette": "commun",
+    "contre-leger": "commun",
+    "contre-onde": "phase1",
+    "contre-petales": "phase1",
+    "corne-brume": "phase1",
+    "creature": "phase1",
+    "cri": "commun",
+    "cri-rage": "commun",
+    "encaisser": {
+      "fichier": "encaisser-c1",
+      "groupe": "commun"
+    },
+    "essaim": "phase1",
+    "explosion": "phase1",
+    "feu-jet": "phase1",
+    "foudre": {
+      "fichier": "foudre-c1",
+      "groupe": "commun"
+    },
+    "foudre-c1": "phase1",
+    "fracas-c1": "phase1",
+    "garde-claque": "phase1",
+    "glace-dresse-c4": "phase1",
+    "glace-lance-c4": "phase1",
+    "glas-court": "phase1",
+    "grand-elan": "phase1",
+    "grondement-c1": "phase1",
+    "impact": "commun",
+    "impact-lourd-c1": "phase1",
+    "lampe-eteinte": "phase1",
+    "lancer": "commun",
+    "maree": "phase1",
+    "masse-molle": "phase1",
+    "montee": "phase1",
+    "musique-intro": {
+      "fichier": "musique-c1-intro",
+      "groupe": "intro"
+    },
+    "musique-menu": {
+      "fichier": "musique-c7-menu",
+      "groupe": "menu"
+    },
+    "musique-outro": {
+      "fichier": "musique-c1-outro",
+      "groupe": "outro"
+    },
+    "musique-p1-1": {
+      "fichier": "musique-c7-p1-1",
+      "groupe": "phase1"
+    },
+    "musique-p1-2": {
+      "fichier": "musique-c7-p1-2",
+      "groupe": "salle2"
+    },
+    "musique-p1-3": {
+      "fichier": "musique-c7-p1-3",
+      "groupe": "salle3"
+    },
+    "musique-p1-4": {
+      "fichier": "musique-c7-p1-4",
+      "groupe": "salle4"
+    },
+    "musique-p1-5": {
+      "fichier": "musique-c7-p1-5",
+      "groupe": "salle5"
+    },
+    "musique-p1-6": {
+      "fichier": "musique-c7-p1-6",
+      "groupe": "salle6"
+    },
+    "musique-p2": {
+      "fichier": "musique-c1-p2",
+      "groupe": "phase2"
+    },
+    "musique-p3-1": {
+      "fichier": "musique-c1-p3-1",
+      "groupe": "phase3"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c1-p3-2",
+      "groupe": "phase3"
+    },
+    "musique-p3-3": {
+      "fichier": "musique-c1-p3-3",
+      "groupe": "phase3"
+    },
+    "orbe": "phase1",
+    "pages-c4": "phase1",
+    "pas-feuilles-c3": "phase1",
+    "planches": "phase1",
+    "poing-sol": "phase1",
+    "racines": "phase1",
+    "rayon": "commun",
+    "riposte": "commun",
+    "roche-arrache": "phase1",
+    "ronde-tourne": "phase1",
+    "souffle-c1": "phase1",
+    "surcharge": "phase1",
+    "veilleur-blocage": "commun",
+    "veilleur-chute": "commun",
+    "veilleur-esquive": "commun",
+    "veilleur-touche": "commun",
+    "vent-froid": "phase1",
+    "verre-brise-c23": "phase1"
+  },
+  "images": "images"
+}

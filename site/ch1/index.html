@@ -597,7 +597,7 @@ LB.BOSS_DIFF={
   normal:{hp:10,rages:[5],rages3:[5]},
   hard:{hp:14,hp3:12,rages:[10,5],rages3:[8,5]}
 };
-LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:4,rages3:[]}},requin:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}},lune:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,2]}}},ch6:{clos:{easy:{hp:6,rages:[3]},hard:{hp:12,rages:[8,5]}},ouvert:{easy:{hp:6,rages:[3]},hard:{hp:12,rages:[8,5]}},selle:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6]}},terre:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:5,rages3:[]}},monstre:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}}}};   
+LB.BOSS_OVERRIDE={ch4:{sentinelle:{hard:{rages:[8,5]}},scribe:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:4,rages3:[]}},requin:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}},lune:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,2]}}},ch6:{clos:{easy:{hp:6,rages:[3]},hard:{hp:12,rages:[8,5]}},ouvert:{easy:{hp:6,rages:[3]},hard:{hp:12,rages:[8,5]}},selle:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6]}},terre:{easy:{hp3:3,rages3:[]},normal:{hp3:4,rages3:[]},hard:{hp3:5,rages3:[]}},monstre:{easy:{hp3:5,rages3:[3]},normal:{hp3:8,rages3:[4]},hard:{hp3:10,rages3:[6,3]}}},ch7:{montee:{easy:{hp:6,rages:[]},normal:{hp:6,rages:[]},hard:{hp:6,rages:[]}}}};   
 LB.bossDiff=(name,chap,boss)=>{
   const O=LB.BOSS_OVERRIDE[chap]||{},o=Object.assign({},LB.BOSS_DIFF[name],(O['*']||{})[name],boss?(O[boss]||{})[name]:null);
   return{hp:o.hp,hp3:o.hp3!=null?o.hp3:o.hp,rages:o.rages.slice(),rages3:(o.rages3||o.rages).slice()}};
@@ -729,7 +729,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     o.vent=1.5+.8*Math.sin(t*1.1);o.cape=.04*Math.sin(t*2.2);o.lampe=.09*Math.sin(t*2.9-1.2);o.flamme=1+.07*Math.sin(t*11)+.05*Math.sin(t*23);o.clin=arc((tt-3.1)/.35);return o}
   function walkA(t,v,s){const o=A0(),M=W.walk,D=.6,V=v||M.vit,T=Math.max(M.tmin,Math.min(6.2832/M.f,2*M.pas/(V*D)));
     if(s){const d=s.wt==null||t<s.wt||t-s.wt>.25?0:t-s.wt;s.wp=(s.wp==null||!d&&s.wt!==t?0:s.wp)+d/T;s.wt=t}
-    const ph=s?s.wp:t/T,pas=Math.max(6,Math.min(M.pas,V*D*T/2)),fr=x=>x-Math.floor(x),
+    const MO=LB._mo,ph=MO?MO.ph:s?s.wp:t/T,pas=MO?MO.pas:Math.max(6,Math.min(M.pas,V*D*T/2)),fr=x=>x-Math.floor(x),
       her=(u,p0,m0,p1,m1)=>{const a=u*u,b=a*u;return(2*b-3*a+1)*p0+(b-2*a+u)*m0+(-2*b+3*a)*p1+(b-a)*m1},pte=2*pas/D,
       pied=u=>{if(u<D)return[pas-pte*u,0,-.24*(1-ez(u/.12))+.5*ez((u-.4)/.2)];const w=(u-D)/(1-D),m=-pte*(1-D);return[her(w,-pas,m,pas,m),4.5*Math.pow(Math.sin(PI*w),2),mx(.5,-.24,ez(w/.85))]},
       un=fr(ph),a=pied(un),f=pied(fr(ph+.5)),C=k=>Math.cos(6.2832*(k*(un-D/2)));
@@ -737,7 +737,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const cu=fr(ph+.5),cs=cu<D?pas-pte*cu:her((cu-D)/(1-D),-pas,-pte*(1-D),pas,-pte*(1-D));o.talon=[cs*.8,cu<D?0:-5*Math.pow(Math.sin(PI*(cu-D)/(1-D)),2)];
     o.by0=-.4+1.5*C(2)*-1;o.q=M.lean+.012*C(2);o.tete=-.012*C(2);o.souffle=0;
     o.mx=-f[0]*.6;o.my=-Math.abs(f[0])*.18;o.mf=.45;
-    o.lampe=.10*Math.sin(6.2832*un+.7);o.cape=.03;o.capeUp=.03;o.vent=M.vent*.75;o.flamme=1.08;return o}
+    o.lampe=.10*Math.sin(6.2832*un+.7);o.cape=.03;o.capeUp=.03;o.vent=M.vent*.75;o.flamme=1.08;if(MO){o.yr=MO.yr;o.yv=MO.yv;o.talon=[cs,o.talon[1]+MO.yv-MO.h];if(MO.h)o.q+=.035}return o}
   function guardA(a,h,t){const o=A0(),r=Math.sin(t*4.2);
     o.mx=1.4*r-6*h;o.my=1.2*r;o.mf=.85;o.iy=1-.075*a+.008*r-.05*h;o.ix=1+.02*a;o.q=.10*a+.006*r-.2*h;o.bx=4*a-7*h;o.by=1.5*a+.9*r+3*h;o.bras=.05*a+.012*r-.1*h;o.tete=.09*a-.14*h;o.deux=a;
     o.capeUp=.1*h;o.cape=.06*a+.12*h;o.vent=1.4+2.5*h;o.flamme=1+.5*a+.8*h+.06*Math.sin(t*13);o.lampe=.05*Math.sin(t*4.2-1)-.2*h;return o}
@@ -1037,7 +1037,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   function veilleur(c,G,m,t,dt,wx,rim,mL,far,baton){
     const HP=[2+G.q*26+G.hx,RG.hip+(1-G.iy)*105+G.by0+G.souffle*-.25],ta=G.q*.95+G.bu+m.tw,ca=Math.cos(ta),sa=Math.sin(ta),br=1+G.souffle*.006,
       T=p=>[HP[0]+p[0]*ca-p[1]*br*sa,HP[1]+p[0]*sa+p[1]*br*ca],loc=(f)=>{c.save();c.translate(HP[0],HP[1]);c.rotate(ta);c.scale(1,br);f();c.restore()};
-    const fN=[RG.pied[0]+G.pr,1.6],fF=[RG.pied[1]+G.pv,0],hN=[HP[0]-5,HP[1]+3],hF=[HP[0]+7,HP[1]+2];
+    const fN=[RG.pied[0]+G.pr,1.6+(G.yr||0)],fF=[RG.pied[1]+G.pv,G.yv||0],hN=[HP[0]-5,HP[1]+3],hF=[HP[0]+7,HP[1]+2];
     const A=[T([-15,-40]),T([-10,-36]),T([-5,-30])];
     if(!m.cp||(dt!==0&&Math.abs(wx-m.wx)>60)||dt<0||dt>.25){m.cp=capeInit(A);for(let i=0;i<150;i++)capePas(m.cp,A,t-2.5+i/60,1,0,0);m.wx=wx;m.ac=0}
     else if(dt>0){const sh=wx-m.wx;if(sh)for(const p of m.cp){p[0]-=sh*.8;p[2]-=sh*.8}const av=(m.saut||0)-(m.sautA||0);if(av)for(const p of m.cp){p[1]+=av*.2;p[3]+=av*.2}CSOL=-1.5+(m.saut||0);CBORD=m.bord;m.wx=wx;m.ac=Math.min(.05,m.ac+dt);while(m.ac>=1/60-1e-6){capePas(m.cp,A,t,Math.min(2,G.vent),-G.cape*900,G.capeUp*1500);if(m.sautS)LB.saut.cape(m.cp,A,m.sautS,CN,CL,CSOL);m.ac-=1/60}}
@@ -2061,7 +2061,7 @@ appuis=ESP.appuis=(E,u,g,X,iy,M)=>{const P=E.pas,k=E.K*(E.mir||1),av=t=>Math.min
 dess=(q,u,E,g,M,A,X)=>{const an=Object.assign({lean:g.le,cape:g.ca,capeUp:E.capeUp||0,vent:g.ve},E.corps?E.corps(u):null);if(!E.pas||X==null)return homme(q,u,E,M,A,an);
  const l=E.arme?0:g.le, C=Math.cos(l),S=Math.sin(l),m=[M[0]*C-M[1]*S,M[0]*S+M[1]*C],j=appuis(E,u,g,X,an.iy,m),ox=j.ox;q.translate(ox,0);const r=homme(q,u,E,[m[0]-ox,m[1]],A+l,Object.assign(an,j.an));if(r&&r.lx!=null){r.lx+=ox;r.prise[0]+=ox;if(r.mains)for(const p of r.mains)p[0]+=ox}return r},
 cale=(E,u,g)=>{let M=[g.hx,g.hy],a=g.sa,dx=0;if(E.pas){const r=suit(E.pas.recul,u);M[0]-=r;dx=r*E.K*(E.mir||1)}else if(E.arme){TP=petit(TP);const r=dess(TP.getContext('2d'),u,E,g,M,a);if(r&&r.prise){const[,,cr,sr,X,Y,gx,gy,R]=r.prise,k=sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))),y=(g.hy-gy-sr*X*g.hx)/(cr*Y);M=[g.hx,lp(g.hy,y,k)];a-=R*k;dx=k*E.K*(E.mir||1)*(g.hx-(gx+g.hx*X*cr-y*Y*sr))}}return{M,a,dx}};
-const boite=(E,u,g,x)=>{const K=E.K,m=E.mir||1,h=[x+K*m*g.hx,E.sol+K*g.hy],b=ESP.bout(E,u,22),bx=x+m*(b[0]-g.x),hx=2*h[0]-bx,hy=2*h[1]-b[1],av=K*96,ar=K*(132+16*Math.abs(g.ca)+5*Math.abs(g.ve)),x0=Math.min(m>0?x-ar:x-av,h[0]-K*22,bx-K*66,lp(h[0],hx,1.25)),x1=Math.max(m>0?x+av:x+ar,h[0]+K*22,bx+K*66,lp(h[0],hx,1.25)),y0=Math.min(E.sol-K*(176+40*(E.capeUp||0)),h[1]-K*22,b[1]-K*46,lp(h[1],hy,1.25)),y1=Math.max(E.sol+K*36,h[1]+K*20,b[1]+K*64,lp(h[1],hy,1.25));return[Math.floor(x0),Math.floor(y0),Math.ceil(x1),Math.ceil(y1)]};
+const boite=(E,u,g,x)=>{const K=E.K,m=E.mir||1,h=[x+K*m*g.hx,E.sol+K*g.hy],b=ESP.bout(E,u,22),bx=x+m*(b[0]-g.x),hx=2*h[0]-bx,hy=2*h[1]-b[1],av=K*96,ar=K*(132+16*Math.abs(g.ca)+5*Math.abs(g.ve)),x0=Math.min(m>0?x-ar:x-av,h[0]-K*22,bx-K*66,lp(h[0],hx,1.25)),x1=Math.max(m>0?x+av:x+ar,h[0]+K*22,bx+K*66,lp(h[0],hx,1.25)),y0=Math.min(E.sol-K*(176+40*(E.capeUp||0)),h[1]-K*22,b[1]-K*46,lp(h[1],hy,1.25)),y1=Math.max(E.sol+K*36,h[1]+K*20,b[1]+K*64,lp(h[1],hy,1.25)); const ma=K*(E.marge||0);return[Math.floor(x0-ma),Math.floor(y0-ma),Math.ceil(x1+ma),Math.ceil(y1+ma)]};
 const toiles=(l,h)=>{LB.mem.use('esprit');if(!T1){T1=LB.mem.watch(document.createElement('canvas'));T2=LB.mem.watch(document.createElement('canvas'))}const q=v=>Math.ceil(v/64)*64;if(T1.width<l||T1.height<h){const L=Math.max(T1.width<l?q(l):0,T1.width||0),Z=Math.max(T1.height<h?q(h):0,T1.height||0);for(const o of[T1,T2]){o.width=L;o.height=Z}}};
 const PIXELS=4.2e5;
 let DER=null;ESP.encore=(c,u,E)=>DER&&DER.u===u&&DER.E===E&&T1&&T1.width?DER.fn(c):ESP.corps(c,u,E);
@@ -2079,7 +2079,7 @@ ESP.corps=(c,u,E)=>{const f=monte(E,u),z=w(u,...E.part);if(f<=0||z>=1)return;con
   if(E.bras){const h=[x+E.K*g.hx,E.sol+E.K*g.hy],b=ESP.bout(E,u),ta=[2*h[0]-b[0],2*h[1]-b[1]];mat(m);m.clearRect(XX,YY,LW,HB);
     {const e=[x+E.K*(4+g.le*60),E.sol-E.K*92],q=[lp(h[0],e[0],1.05),lp(h[1],e[1],1.05)];G=m.createLinearGradient(h[0],h[1],q[0],q[1]);G.addColorStop(0,'rgba(0,0,0,.42)');G.addColorStop(.5,'rgba(0,0,0,.36)');G.addColorStop(1,'rgba(0,0,0,0)');m.lineCap='round';m.strokeStyle=G;for(const l of[34,30,26,22,18,14]){m.lineWidth=l*E.K*(E.br||1);m.beginPath();m.moveTo(h[0]+(h[0]-q[0])*.12,h[1]+(h[1]-q[1])*.12);m.lineTo(q[0],q[1]);m.stroke()}}
     m.lineCap='round';m.strokeStyle='rgba(0,0,0,.3)';for(const l of[34,27,21,15,10]){m.lineWidth=l*E.K*.9;m.beginPath();m.moveTo(lp(h[0],ta[0],.7),lp(h[1],ta[1],.7));m.lineTo(b[0],b[1]);m.stroke()}garde()}
-  if(f*2.2<1){const top=lp(E.sol+130,-300,f*2.2);G=t.createLinearGradient(0,top-520,0,top+50);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G)}if(!E.bras){G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,'+lp(E.pas?.85:.25,1,Math.min(1,-ay/24))+')');pl('destination-in',G)}
+  if(f*2.2<1){const top=lp(E.sol+130,-300,f*2.2);G=t.createLinearGradient(0,top-520,0,top+50);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');pl('destination-in',G)}if(!E.bras){G=t.createLinearGradient(0,E.sol-70,0,E.sol+6);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,'+lp(E.pied||(E.pas?.85:.25),1,Math.min(1,-ay/24))+')');pl('destination-in',G)}
   if(E.lache!=null&&u>=E.lache&&ESP.lan){t.globalCompositeOperation='destination-out';const l=ESP.lan;t.fillStyle='#000';t.beginPath();t.ellipse(l[0],l[1]+5*E.K,10.5*E.K,15*E.K,0,0,TAU);t.fill()}
   {const q=2,M=8,hw=Math.min(T2.width,Math.ceil((pw+2*M*d)/q)),hh=Math.min(T2.height,Math.ceil((ph+2*M*d)/q)),o=5*d/q,s=M*d/q;m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.clearRect(0,0,hw+3,hh+3);m.globalCompositeOperation='lighter';m.globalAlpha=.25;for(const[a,b]of[[-o,0],[o,0],[0,-o],[0,o]])m.drawImage(T1,0,0,pw,ph,s+a,s+b,pw/q,ph/q);m.globalAlpha=1;
     DER={u,E,fn:c=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=.64*(1-z);c.drawImage(T2,0,0,hw,hh,XX-M,YY-M,hw*q/d,hh*q/d);c.restore();c.save();c.globalAlpha*=.94*(1-sm(z))*sm(Math.min(1,f*1.15));pose(c,T1);c.restore()}}}

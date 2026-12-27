@@ -8,6 +8,8 @@ chapters/<id>/chapter.json ("sounds": {nom joue: groupe} ou {nom joue: {"fichier
 un petit .js par groupe, a cote de index.html (<sortie>/sounds/<groupe>.js, base64 dedans), charge a la demande par LB.audio (balise script
 ajoutee par shared/js/12-audio.js). Groupe "commun" = toujours charge ; sinon un groupe par scene (menu, intro, phase1...).
 La page ne porte que la liste des groupes (window.LB_PACKS). Aucun dossier ou aucun .mp3 : sortie identique, aucun fichier ajoute.
+Images peintes trop lourdes pour la page ("images": dossier du chapitre, dans chapter.json) : meme principe, <sortie>/images/<nom>.js par .webp
+(window.LB_IMG[nom] = adresse data:), charge a la demande par le chapitre (C7 : src/js/08-images.js) ; jamais redessinees dans la page.
 Le zip itch.io du chapitre embarque index.html et ces fichiers. Voir docs/decisions/2026-11-28-charger-par-scene.md.
 """
 import base64, json, re, sys, zipfile
@@ -99,16 +101,27 @@ def pack_js(g, snd):
     return f'(window.LB_SNDG=window.LB_SNDG||{{}})["{g}"]={{' + ",".join(f'"{n}":"{b}"' for n, b in snd.items()) + "};\n"
 
 
-def write_packs(out_dir, groups):
-    """Ecrit <out_dir>/sounds/<groupe>.js et supprime les .js perimes de ce dossier ; renvoie {chemin relatif a out_dir: texte}."""
-    d = Path(out_dir) / "sounds"
-    files = {f"sounds/{g}.js": pack_js(g, groups[g]) for g in groups}
-    if d.is_dir():
-        for f in d.glob("*.js"):
-            if f"sounds/{f.name}" not in files:
-                f.unlink()
-        if not any(d.iterdir()):
-            d.rmdir()
+def images(cid, cfg):
+    """{chemin relatif a la sortie: texte} des images du chapitre (cle "images" de chapter.json = dossier de .webp) ; vide sans cette cle."""
+    out = {}
+    for f in sorted((assemble.CH_DIR / cid / cfg["images"]).glob("*.webp")) if "images" in cfg else []:
+        if not re.fullmatch(r"[a-z0-9_-]+", f.stem):
+            sys.exit(f"nom d'image invalide (a-z 0-9 _ -) : {f}")
+        out[f"images/{f.stem}.js"] = f'(window.LB_IMG=window.LB_IMG||{{}})["{f.stem}"]="data:image/webp;base64,{base64.b64encode(f.read_bytes()).decode("ascii")}";\n'
+    return out
+
+
+def write_packs(out_dir, groups, imgs=None):
+    """Ecrit <out_dir>/sounds/<groupe>.js (et les images, deja en {chemin: texte}) et supprime les .js perimes de ces dossiers ; renvoie {chemin relatif a out_dir: texte}."""
+    files = {**{f"sounds/{g}.js": pack_js(g, groups[g]) for g in groups}, **(imgs or {})}
+    for nom in ("sounds", "images"):
+        d = Path(out_dir) / nom
+        if d.is_dir():
+            for f in d.glob("*.js"):
+                if f"{nom}/{f.name}" not in files:
+                    f.unlink()
+            if not any(d.iterdir()):
+                d.rmdir()
     for rel, text in files.items():
         f = Path(out_dir) / rel
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -170,7 +183,7 @@ def build(cid, patch=None, out=None):
     doc = with_packs(doc, groups)
     dist.parent.mkdir(parents=True, exist_ok=True)
     dist.write_text(doc, encoding="utf-8")
-    packs = write_packs(dist.parent, groups)  # sons : hors de la page, un .js par groupe a cote de index.html
+    packs = write_packs(dist.parent, groups, images(cid, cfg))  # sons : hors de la page, un .js par groupe a cote de index.html
     zpath.parent.mkdir(parents=True, exist_ok=True)
     # date fixe : le zip est identique d'un build a l'autre
     with zipfile.ZipFile(zpath, "w") as z:
@@ -180,7 +193,7 @@ def build(cid, patch=None, out=None):
             info.external_attr = 0o644 << 16
             z.writestr(info, text)
     if packs:
-        print("sons :", len(packs), "groupes hors de la page,", sum(len(t) for t in packs.values()), "octets (", ", ".join(f"{g} {len(groups[g])}" for g in groups), ")")
+        print("sons :", len(groups), "groupes hors de la page,", sum(len(t) for r, t in packs.items() if r.startswith("sounds/")), "octets (", ", ".join(f"{g} {len(groups[g])}" for g in groups), ")")
     print("OK", len(doc.encode("utf-8")), "octets (", full, "avant retrait des commentaires ) ->", dist)
     return dist
 
