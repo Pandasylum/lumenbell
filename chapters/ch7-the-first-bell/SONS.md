@@ -2,7 +2,8 @@
 
 - Liste : `chapter.json`. Bruitages : table `SFX` de `src/js/04-sfx.js`. Musiques : `src/js/64-music.js`.
 - Enregistrements seulement (CC0 ou domaine public), jamais de son fabriqué, aucune réverbération, sous la musique. Un son commence et finit avec son image.
-- Musiques : menu, six salles de la montée et phase II, les validées. Intro (50 s) et entrée de la phase I (18 s) : les leurs, calées sur les plans. Fin : encore prêtée par le Chapitre I.
+- Musiques : menu, six salles de la montée et phase II, les validées. Intro (50 s) et entrée de la phase I (18 s) : les leurs, calées sur les plans. Les trois fins : une place pour chacune (`F.partager`, `F.briser`, `F.porter`, `64-music.js`), 90, 80 et 72 s ; celle du Chapitre I y est prêtée.
+- Bruits des fins : `sons` de chaque plan (`FINS`, `80-cine.js`), groupe « outro » ; le vent dure tout le film, la mer le temps de son plan.
 - Phase I : `P1S` (bruits de chaque combo, calés sur le contact) et `P1V` (voix du géant, chute, choc de l'esprit), `21-p1-tables.js`. Rien que des sons déjà dans `shared/sounds/`.
 - Phase II : les bruits des sorts sont ceux de la planche (`IMP_.SONS`, dans `11-premier.js`), au volume `P2V` (`31-p2-tables.js`). Les sons communs aux phases I et II sont dans le groupe « heurts ».
 - Voix du Premier : `shared/sounds/voix-c7-approche` (prise validée, `docs/planches/src-c7-voix/`, sans son silence de départ), en français dans les deux langues, légende traduite ; à l'entrée de la phase II. `voix-c7-tenir`, même recette : au final, septième attaque, une fois la nuit rompue (`P3F.voix`) ; la musique baisse pendant la phrase (commun : `shared/js/12-audio.js`, `VOIX`).

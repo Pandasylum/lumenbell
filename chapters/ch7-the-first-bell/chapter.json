@@ -47,6 +47,58 @@
     "etincelle": "sommet",
     "explosion": "heurts",
     "feu-jet": "phase1",
+    "fin-allume": {
+      "fichier": "allumage",
+      "groupe": "outro"
+    },
+    "fin-braises": {
+      "fichier": "braises",
+      "groupe": "outro"
+    },
+    "fin-coeur": {
+      "fichier": "coeur",
+      "groupe": "outro"
+    },
+    "fin-eteint": {
+      "fichier": "bougie-eteinte",
+      "groupe": "outro"
+    },
+    "fin-felee": {
+      "fichier": "cloche-felee",
+      "groupe": "outro"
+    },
+    "fin-fendue": {
+      "fichier": "cloche-fendue",
+      "groupe": "outro"
+    },
+    "fin-ferme": {
+      "fichier": "porte-pierre-c4",
+      "groupe": "outro"
+    },
+    "fin-gronde": {
+      "fichier": "grondement-c1",
+      "groupe": "outro"
+    },
+    "fin-lourd": {
+      "fichier": "impact-lourd-c1",
+      "groupe": "outro"
+    },
+    "fin-mer": {
+      "fichier": "ambiance-c2-ancien",
+      "groupe": "outro"
+    },
+    "fin-reponse": {
+      "fichier": "carillon",
+      "groupe": "outro"
+    },
+    "fin-tombe": {
+      "fichier": "dalle-c4",
+      "groupe": "outro"
+    },
+    "fin-vent": {
+      "fichier": "vent-froid",
+      "groupe": "outro"
+    },
     "foudre": {
       "fichier": "foudre-c1",
       "groupe": "commun"

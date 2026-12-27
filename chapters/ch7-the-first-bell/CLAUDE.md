@@ -16,7 +16,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Phase III, partie 2, lot 2 : rages, ultime, voûte qui s'ouvre (`docs/decisions/2026-12-27-c7-umbryn-p2-rages.md`)
 - [x] Phase III, partie 2, lot 3 : Facile et Difficile (`docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md`)
 - [x] Intro et entrée de la phase I (`docs/decisions/2026-12-27-c7-intro-code.md`)
-- [ ] Trois fins : textes en place sur des blocs gris (`80-cine`), images à venir ; septième palier
+- [x] Trois fins (`docs/decisions/2026-12-27-c7-fins-code.md`)
+- [ ] Musiques des trois fins (places prêtes, `64-music.js`) ; septième palier
 
 ## Où est quoi (`src/js/`)
 - `10-montee.js` : les six salles, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_montee.py` depuis `docs/planches/src-c7-*`. Jamais retouché à la main : changer la planche, ou un crochet de l'outil. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.
@@ -30,7 +31,7 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - `40-parties.js` : les trois parties de la phase III (`S.part`, `PARTIES[n]`) ; enchaînement, PV, reprise. Une partie neuve s'y inscrit depuis son fichier de combat.
 - `14-umbryn-final.js` : le final, fabriqué par `tools/c7_kit.py` (crochets dans `tools/c7_umbryn3.py`) depuis `docs/planches/src-c7-p3/partie3.js`. Jamais retouché à la main. Fabrique `C7F_`, objet `C7F`. `51-final-tables.js` : temps (`P3F`), choix (`P3C`), musique (`P3M`), toiles rendues (`P3V`). `53-final.js` : le combat et le choix. `55-final-rendu.js` : l'image. Test : `tests/ch7-p3-final.js`.
 - `60-menu-dessin.js` : le sommet du menu, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_menu.py` (`--cuire` repeint `images/menu.webp` et `menu-loin.webp`), jamais retouché à la main. Objet `C7N`. `61-menu-scene.js` : la scène, la fumée.
-- `62-films-dessin.js` : l'intro et l'entrée de la phase I, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_films.py` depuis `docs/planches/src-c7-films`. Jamais retouché à la main. `C7F` est une fonction : `80-cine.js` la construit quand un film commence et la lâche, avec ses calques, quand il finit. `63-films.js` : chargement, entrée (`S.m.film`, `S.m.air`), raccord avec la première salle.
+- `62-films-dessin.js` : l'intro, l'entrée de la phase I et les trois fins, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_films.py` depuis `docs/planches/src-c7-films`. Jamais retouché à la main. `C7FI` est une fonction : `80-cine.js` la construit quand un film commence et la lâche, avec ses calques, quand il finit. `63-films.js` : chargement, entrée (`S.m.film`, `S.m.air`), raccord avec la première salle, ce qu'il faut pour une fin (`fin`). Plans, textes et bruits des fins : `FINS` (`80-cine.js`) ; une fin attend ses images à l'heure zéro, `FILM.heure()`.
 - `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
 
 ## Brancher une phase
@@ -40,4 +41,4 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 4. Sa ligne dans `FINS` (`tests/squelette-page.js`), `LIEN` et `CHAPITRES` (`tests/tenirs.js`), `tests/plan.js`.
 
 ## Tests
-`ch7-p1.js easy|normal|hard` (robot : `ch7-robot.js`), `ch7-p2.js easy|normal|hard`, `ch7-p3.js easy|normal|hard`, `ch7-p3b.js easy|normal|hard` (deuxième partie), `tenirs.js ch7`, `squelette.js ch7`, `texts.js ch7`, `calques-oubli.js ch7`.
+`ch7-p1.js easy|normal|hard` (robot : `ch7-robot.js`), `ch7-p2.js easy|normal|hard`, `ch7-p3.js easy|normal|hard`, `ch7-p3b.js easy|normal|hard` (deuxième partie), `ch7-fins.js` (du dernier choix au menu), `tenirs.js ch7`, `squelette.js ch7`, `texts.js ch7`, `calques-oubli.js ch7`.
