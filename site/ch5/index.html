@@ -1664,6 +1664,7 @@ LB.cine=(()=>{
       const neuf=st.i!==i;
       if(neuf){st.i=i;if(!s.dit)ecrit(texte(s));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);cap.classList.toggle('voix',!!s.voix);sk.hidden=!!s.appui;if(s.enter)s.enter(st)}
       if(s.cue)s.cue.forEach(([at,fn],k)=>{const n='cue'+i+'-'+k;if(!st[n]&&st.p>at){st[n]=1;fn(st)}});
+      if(o.son&&s.sons)s.sons.forEach(([k,t,v],j)=>{const n='son'+i+'-'+j;if(!st[n]&&lt>=t){st[n]=1;st.joue.push(o.son(k,v))}});
       cap.style.opacity=String(s.dit?phrase(s,lt,neuf):c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
       return true;
     }
@@ -1686,7 +1687,7 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped;if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   
       try{o.onEnd&&o.onEnd()}catch(e){}
@@ -1696,7 +1697,7 @@ LB.cine=(()=>{
     function play(done,lien){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';sk.hidden=false;
-      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      box.hidden=false;st={joue:[],t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
       st.suite=sc=>{const s=st.sc[st.i];st.sc=[...st.sc.slice(0,st.i),{...s,d:st.lt,net:1},...sc.map((x,k)=>k?x:{...x,franc:1})]};
       if(st.lien&&st.lien.entre)raccord(st,1,0);
       if(o.onStart)o.onStart(st);
@@ -4860,6 +4861,7 @@ LB.feats.busy=()=>['intro','ko'].includes(S.mode);
 const SFX={
   arret:['veilleur-blocage',.7,1],touche:['veilleur-touche',.8,1],riposte:['riposte',.7,1],impact:['impact',.8,1],
   casse:['bouclier-brise',.8,1],ting:['clochette',1,1.2],cloche:['cloche',1,1],saut:['veilleur-esquive',.6,1],fend:['lancer',.55,.86],
+  vent:['vent-froid',.5,1],lampe:['lampe-eteinte',.6,1],tourL:['tour-lumiere',.6,1],pas:['pas-neige-c4',.5,1],
   elan:['grand-elan',.55,1],plante:['baton-plante',.9,1],pose:['coup-sourd',.5,1.2],tend:['chaine-arme',.6,1],fouet:['chaine-lance',.7,1],chaine:['chaine-c1',.6,1],lourd:['impact-lourd-c1',.6,1],
   cendre:['neige-roule-c4',.7,.82],appel:['descente',.6,.8],lache:['orbe',.6,1],choc:['coup-sourd',.8,1],sillon:['roche-arrache',.55,1.1],
   gronde:['grondement-c1',.8,1],poing:['poing-sol',.9,1],brise:['fracas-c1',.8,1],arrache:['roche-arrache',.8,.9],pave:['chute-bloc',.8,1],
@@ -8164,19 +8166,19 @@ function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0,f
 const FILM=(()=>{
   const plans=(F,L)=>()=>L.map((q,i)=>Object.assign(q,{draw:(p,t,lt,st,c)=>F().plans[i](c,lt),enter:()=>CINE5.garde(F().pieces[i])}));
   const polices=()=>{for(const f of ['800 96px "Alegreya SC"','700 26px "Alegreya SC"'])document.fonts.load(f)};   
-  const film=(o,F,L)=>LB.cine.create(Object.assign({scenes:plans(F,L),onStart:polices},o));
+  const film=(o,F,L)=>LB.cine.create(Object.assign({scenes:plans(F,L),onStart:polices,son},o));
   return{
     intro:film({key:'intro'},()=>FI5,[
-      {d:6.6,en:"Up there, the snow is gray. Night and day, ash from the tower falls with it.",fr:"Là-haut, la neige tombe grise. Nuit et jour, la tour y mêle sa cendre."},
-      {d:7.7,en:"Families used to live at the foot of the tower. They left when the ash covered their roofs.",fr:"Des familles vivaient à son pied. Elles sont parties quand la cendre a recouvert les toits."},
-      {d:10.2,en:"They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him.",fr:"Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait."},
-      {d:6.6,en:"A silver-gray light still flickers at the top. The Watcher takes the path to the tower.",fr:"Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour."},
-      {d:7.2,en:"",fr:""}]),
+      {sons:[['vent',.3,.45]],d:6.6,en:"Up there, the snow is gray. Night and day, ash from the tower falls with it.",fr:"Là-haut, la neige tombe grise. Nuit et jour, la tour y mêle sa cendre."},
+      {sons:[['cendre',3.4,.55],['choc',3.85,.45]],d:7.7,en:"Families used to live at the foot of the tower. They left when the ash covered their roofs.",fr:"Des familles vivaient à son pied. Elles sont parties quand la cendre a recouvert les toits."},
+      {sons:[['gronde',8.5,.45]],d:10.2,en:"They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him.",fr:"Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait."},
+      {sons:[['pas',.5,.45],['pas',1.2,.45],['pas',1.9,.45],['pas',2.6,.45],['vent',3.4,.55],['pas',5,.4],['pas',5.7,.4]],d:6.6,en:"A silver-gray light still flickers at the top. The Watcher takes the path to the tower.",fr:"Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour."},
+      {sons:[['tourL',2.3,.6]],d:7.2,en:"",fr:""}]),
     outro:film({tale:'outro'},()=>FO5,[
-      {d:6.6,en:"The old man's lantern was the first to go out. Now the Unchained's lantern is fading too, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle."},
+      {sons:[['lampe',5,.7]],d:6.6,en:"The old man's lantern was the first to go out. Now the Unchained's lantern is fading too, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle."},
       {d:9.2,en:"For years, they watched over each other.",fr:"Pendant des années, ils ont veillé l'un sur l'autre."},
-      {d:12.6,en:"The Watcher leaves the two lanterns side by side. No one else will ever know what happened here.",fr:"Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici."},
-      {d:7.6,en:"The ash has stopped falling. Beneath the tower, the chain lies open on the ground.",fr:"La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte."},
+      {sons:[['pose',6.2,.6],['pose',8.4,.5]],d:12.6,en:"The Watcher leaves the two lanterns side by side. No one else will ever know what happened here.",fr:"Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici."},
+      {sons:[['cendre',2.6,.45],['chaine',4.2,.35]],d:7.6,en:"The ash has stopped falling. Beneath the tower, the chain lies open on the ground.",fr:"La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte."},
       {d:7.4,en:"Far away, a tower guards the last door. Its violet light is growing dim.",fr:"Loin de là, une tour garde la dernière porte. Sa lumière violette s'assombrit."},
       {d:7,en:"Chapter VI · The Breach. To be continued.",fr:"Chapitre VI · The Breach. À suivre.",col:LB.CH_COL[6]}])}})();
 const CINE5=(()=>{const REC={},Q={};let C={};

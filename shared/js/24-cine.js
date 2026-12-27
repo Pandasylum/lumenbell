@@ -6,7 +6,7 @@
    - scenes : tableau (ou fonction qui le rend au moment de jouer) de cartons {d, en, fr, draw} ; à la place de en/fr, txt()
      peut rendre le texte déjà traduit (le Chapitre II garde ainsi sa fonction de texte, relue par tests/texts.js) ; song = true : paroles chantées, légende en graphie de chanson (italique, ♪ ; Chapitre III) ; col = couleur de la
      légende (annonce du chapitre suivant) ; enter(st) au début du carton ; cue = [[p, fn], …] : fn une seule fois quand
-     l'avancement p du carton dépasse le seuil. draw(p, t, lt, st, cx) : p avancement du carton (0 à 1), t temps depuis le
+     l'avancement p du carton dépasse le seuil ; sons = [[clé, t, vol], …] avec son(clé, vol) donné à create : bruitages du carton à t s, coupés si on passe le film. draw(p, t, lt, st, cx) : p avancement du carton (0 à 1), t temps depuis le
      début, lt temps dans le carton, st état de la lecture (drapeaux libres), cx contexte du canvas (repère 960 x 540).
    - dit = [[a, b, n], …] : les phrases du carton une à une, chacune dans sa fenêtre (s dans le carton), jamais pendant un coup ; n : phrases dites ensemble (1). Sans dit, tout le texte d'un coup. voix = true : phrase d'un personnage, en italique.
    - appui(st) : le carton attend un geste (choix de la fin du Chapitre VI) : touche, doigt ou manette l'appellent, « Passer » se cache et ne passe plus. st.suite(cartons) : le carton en cours s'arrête là et ces cartons remplacent les suivants, sans noir (net).
@@ -103,6 +103,7 @@ LB.cine=(()=>{
       const neuf=st.i!==i;
       if(neuf){st.i=i;if(!s.dit)ecrit(texte(s));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);cap.classList.toggle('voix',!!s.voix);sk.hidden=!!s.appui;if(s.enter)s.enter(st)}
       if(s.cue)s.cue.forEach(([at,fn],k)=>{const n='cue'+i+'-'+k;if(!st[n]&&st.p>at){st[n]=1;fn(st)}});
+      if(o.son&&s.sons)s.sons.forEach(([k,t,v],j)=>{const n='son'+i+'-'+j;if(!st[n]&&lt>=t){st[n]=1;st.joue.push(o.son(k,v))}});
       cap.style.opacity=String(s.dit?phrase(s,lt,neuf):c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
       return true;
     }
@@ -125,7 +126,7 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped;if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
       try{o.onEnd&&o.onEnd()}catch(e){}
@@ -135,7 +136,7 @@ LB.cine=(()=>{
     function play(done,lien){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';sk.hidden=false;
-      box.hidden=false;st={t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      box.hidden=false;st={joue:[],t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
       st.suite=sc=>{const s=st.sc[st.i];st.sc=[...st.sc.slice(0,st.i),{...s,d:st.lt,net:1},...sc.map((x,k)=>k?x:{...x,franc:1})]};
       if(st.lien&&st.lien.entre)raccord(st,1,0);
       if(o.onStart)o.onStart(st);
