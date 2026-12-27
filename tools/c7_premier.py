@@ -18,9 +18,9 @@ def sommet(haut,ferme=1):
     haut=un(haut,"function init(){F.ciel=plein(ciel);","function init(){return;F.ciel=plein(ciel);")
     i=haut.index("function init(){return;F.ciel=");k=haut.index("return{nue,HN,CO,init,",i);haut=haut[:i]+"function init(){}\n"+haut[k:]
     haut=un(haut,"init(o){FERME=o&&o.ferme?1:0;S7.init();K6.R.nuit=NB;Q.sol=plein(solo);Q.bati=plein(bati);Q.cadre=plein(cadre,1.4);Q.r=RAIS.map(lame)}",
-      "init(I){FERME=1;K6.R.nuit=NB;SL.C=I.salle;SL.C0=I.ciel;Object.assign(S7.F,{cloche:I.b,tours:I.t});Q.g=I.g;Q.d=I.d;Q.r=Q.r||RAIS.map(lame);VIF.init()},rends(){for(const n of ['C','C0'])SL[n]=null;for(const n of ['cloche','tours'])S7.F[n]=null;Q.g=Q.d=null;for(const e of Q.r||[])LB.mem.zero(e);Q.r=null;VIF.rends()}")
+      "init(I){FERME=%d;K6.R.nuit=NB;SL.C=I.salle;SL.C0=I.ciel;Object.assign(S7.F,{cloche:I.b,tours:I.t});Q.g=I.g;Q.d=I.d;Q.r=Q.r||RAIS.map(lame);VIF.init()},rends(){for(const n of ['C','C0'])SL[n]=null;for(const n of ['cloche','tours'])S7.F[n]=null;Q.g=Q.d=null;for(const e of Q.r||[])LB.mem.zero(e);Q.r=null;VIF.rends()}"%ferme)
     i=haut.index("if(SL.cuit!==2){c.fillStyle='#0a0e28'");k=haut.index("/* le sommet avant l'Umbryn, prêt",i);haut=haut[:i]+"},\n"+haut[k:]
-    haut=un(haut,"if(SL.C&&!SL.cuit){c.save();","c.save();");haut=un(haut,"voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}","voiles(c,t);filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore()")
+    haut=un(haut,"if(SL.C&&!SL.cuit){c.save();","c.save();");haut=un(haut,"voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}","voiles(c,t);"+("filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);" if ferme else "")+"c.restore()")
     i=haut.index("function plans(c){if(!VOY){");k=haut.index("\nconst EC_=()",i);haut=haut[:i]+"function plans(c){c.drawImage(SL.C,-AI,-140,1300,680)}"+haut[k:]
     i=haut.index("voyage(v){VOY=v},glisse,cuire(k){");k=haut.index("\n",i);haut=haut[:i]+haut[k:]
     haut=un(haut,"met(c,Q.cadre);","c.drawImage(Q.g,-AI,-140,145,645);c.drawImage(Q.d,-AI+1260,-140,40,670);")

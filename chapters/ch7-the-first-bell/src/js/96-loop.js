@@ -19,9 +19,9 @@ let avantT=performance.now();
 LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
   if(film||!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}   /* l'arène est cachée : rien à calculer ni à dessiner */
   LB.mem.enter('p'+S.ph);
-  if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);S.m?avanceM(dt):S.p?avanceP(dt):avance(dt)}
-  if(!LB.still.skip(S.paused&&S.mode==='play',now))(S.m?peintM:S.p?peintP:peint)(cx,gt)});
-if(window.__lbTest)window.__lbTest.chap={S:()=>S,gt:()=>gt,appuie,relache,entre,commence,combat,reessaie,menu,salle,suivant7,suivantP,enchaine,peintP,sceneP,C7P,SOMMET,tirage:v=>{tirage=v},peintM,C7M,IMAGES,FILM,LB};   /* crochet des tests, posé par la page de test */
+  if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);S.m?avanceM(dt):avanceP(dt)}
+  if(!LB.still.skip(S.paused&&S.mode==='play',now))(S.m?peintM:peintP)(cx,gt)});
+if(window.__lbTest)window.__lbTest.chap={S:()=>S,gt:()=>gt,appuie,relache,entre,commence,combat,reessaie,menu,salle,suivant7,suivantP,enchaine,peintP,sceneP,C7P,C7U,SOMMET,SOMMET3,tirage:v=>{tirage=v},peintM,C7M,IMAGES,FILM,LB};   /* crochet des tests, posé par la page de test */
 LB.menu.show(false);applyLang();
 
 })();
