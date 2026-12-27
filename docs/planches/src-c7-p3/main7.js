@@ -120,4 +120,4 @@ const dessin=(c0,o,quoi)=>US_.umb(()=>{const K=o.K||(o.K=os3(o)),v=o.v||.28,L=o.
  const loin=o.derriere||[];if(quoi!=='pres'){for(const i of ordre)if(av[i]&&(!quoi||loin.includes(i)))un(i)}
  if(quoi!=='loin'){if(quoi)for(const i of ordre)if(av[i]&&!loin.includes(i))un(i);const br=()=>bras(c,o,K,v,null,op(1,0));br();paume(c,o,K,v,L,op(1));/* la racine des doigts du fond passe dans la paume : une seule peau */for(const i of ordre)if(av[i]&&i!==4)un(i,1);for(const i of ordre)if(!av[i])un(i)}
  rend(c0,c)});
-return{dessin,tige,chair,griffe,os3,pr,bout,lambeaux}})();
+return{dessin,tige,chair,peau,rides,griffe,os3,pr,bout,moignon,lambeaux}})();
