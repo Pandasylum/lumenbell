@@ -6,8 +6,8 @@ const cl=v=>v<0?0:v>1?1:v,TAU=Math.PI*2;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 /* flamme découpée, trois tons et un cœur clair : (x, y) pied, w largeur, h hauteur, l inclinaison, ph phase du vacillement, a opacité (1 par défaut) */
 function flamme(c,x,y,w,h,l,ph,a){const g=c.globalAlpha;c.globalAlpha=a==null?1:a;LB.matiere.foyer(c,x,y,w*1.2,h*1.1,ph/7,3,l);c.globalAlpha=g}
-/* fumée mate : K = {n, life, rise, drift, r:[min,max]}, (x0, y0) pied de la colonne, f intensité (0 à 1), t horloge, s0 décalage horizontal de départ */
-function fumee(c,K,t,x0,y0,f){for(let i=0;i<K.n;i++){const v=(t/K.life+i/K.n)%1,r=K.r[0]+v*(K.r[1]-K.r[0]);LB.matiere.nuage(c,'suie',[[x0+Math.pow(v,1.4)*K.drift+Math.sin(t*.7+i*2)*3*v,y0-v*K.rise,r*1.35]],.34,.8*Math.min(1,v*6)*(1-v)*f)}}
+/* fumée mate : K = {n, life, rise, drift, r:[min,max], ton (matière de LB.matiere, la suie d'ordinaire)}, (x0, y0) pied de la colonne, f intensité (0 à 1), t horloge, s0 décalage horizontal de départ */
+function fumee(c,K,t,x0,y0,f){for(let i=0;i<K.n;i++){const v=(t/K.life+i/K.n)%1,r=K.r[0]+v*(K.r[1]-K.r[0]);LB.matiere.nuage(c,K.ton||'suie',[[x0+Math.pow(v,1.4)*K.drift+Math.sin(t*.7+i*2)*3*v,y0-v*K.rise,r*1.35]],.34,.8*Math.min(1,v*6)*(1-v)*f)}}
 /* braises : carrés qui montent et s'éteignent. K = {n, life, rise, spread}, y0 : hauteur de départ, px : côté d'un carré (en pixels de l'écran / échelle), seed fixe */
 function braises(c,K,t,x0,y0,f,px,seed){const r=rnd(seed||31);for(let i=0;i<K.n;i++){const v=((t/K.life+r())%1),ex=x0+(r()-.5)*K.spread+Math.sin(t*1.3+i)*4*v+v*10,ey=y0-v*K.rise-r()*24;
   c.globalAlpha=(1-v)*f;c.fillStyle=i%2?'#ffe08a':'#ff9a35';c.fillRect(ex,ey,px,px)}}
