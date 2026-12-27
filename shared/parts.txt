@@ -43,6 +43,7 @@ js/31-feats.js
 js/32-ailes.js
 js/33-volume.js
 js/33-bois.js
+js/33-pierre.js
 js/33-objets.js
 js/33-bati.js
 js/33-oeil.js
