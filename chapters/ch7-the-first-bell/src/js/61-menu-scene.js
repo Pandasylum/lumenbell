@@ -3,6 +3,7 @@
    La salle (images/menu) et ce qui est derrière (images/menu-loin, rangé en bandes) sont peintes d'avance par tools/c7_menu.py ; le reste est dessiné par C7N (60-menu-dessin.js). Tant qu'elles n'arrivent pas : la nuit seule.
    Le décor est remonté (vue.y) : la rencontre du mur et du sol passe derrière le Veilleur, il pose les pieds sur la dalle comme en jeu. */
 const M7N={y:412,vue:{x:470,y:318},lent:.13,images:['menu','menu-loin'],nuit:'#0a0e28',encore:120,
+  titre:[120,-62,720,389],   /* la même nuit, resserrée derrière le titre : bannières et médaillons clairs y passent */
   salle:.75,   /* sur téléphone, la salle est gardée à cette part de sa définition : celle de la scène (LB.MENU_SCENE_T.S) */
   /* bande de images/menu-loin -> [x, y, largeur, hauteur], donnés par tools/c7_menu_cuire.js */
   bandes:{ciel:[0,0,1690,481],tours:[0,483,1950,255],n0:[0,740,1500,164],n1:[0,906,1500,126],n2:[0,1034,1500,86]},
@@ -29,5 +30,5 @@ LB.menuScene('mScene',A=>{const {SL,MENU7}=C7N,V=M7N.vue;let x=168,br=null,nuit=
     libere(){veut=false;clearTimeout(att);br=null;LB.mem.zero(nuit);nuit=null;if(pret)SL.rends();pret=false},
     lent(c,t,R){if(!pret){c.fillStyle=M7N.nuit;c.fillRect(-A.E,0,W+2*A.E,H);return}
       c.save();SL.cx=V.x;c.translate(480-V.x,270-V.y);SL.fond(c,t*.6);SL.rais(c,t,{t});nappe(c,t);for(const f of M7N.f)fumerolle(c,t,f);SL.avant(c,t);c.restore();
-      A.file(br,R?0:t,404,3,2,.7,9);c.drawImage(nuit,0,0,W,H)},
+      A.file(br,R?0:t,404,3,2,.7,9);c.drawImage(nuit,0,0,W,H);c.drawImage(nuit,...M7N.titre)},
     vif(c,t,R){MENU7.veilleur(c,x,M7N.y,t,R,'10,12,36')}}});
