@@ -1,0 +1,41 @@
+/* ---------- l'entrée de la phase I : la porte s'ouvre, la caméra passe le seuil et avance dans la nef jusqu'au cadre du combat ----------
+   Le hall est peint une fois par recul (CLE), avec les pièces de la salle 1 ; entre deux vues, chaque tranche de profondeur grandit à sa vraie vitesse. La porte est au Z PZ du hall. */
+const PZ=-1960,HDEC=-228,hoeil=d=>-150*Math.pow(sm(cl(d/1750)),.8)+8*Math.sin(Math.min(1,d/600)*Math.PI);
+const CLE=[2560,2080,1760,1550,1380,1261,1184,1110,1039,970,904,839,778,718,660,605,551,499,449,401,355,288,204,126,53,0].map(z=>[z,hoeil(z)]);
+let VUES=null,FV=null;async function pret(){if(VUES||!window.PIECES||!PIECES.c00)return;PR.init();SL.init({ferme:1});PO.init();FA.init();await charge4();await chargeF();VUES=await Promise.all(CLE.map((_,i)=>new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=j;m.src=PIECES['c'+String(i).padStart(2,'0')]})));window.CUITES={...(window.CUITES||{}),1:VUES[VUES.length-1]}}
+/* contour de la nef à la profondeur Z, pour l'œil (d, h) : sol, murs des bas-côtés, voûte */
+const PFO=TP.profil(620,560,440,260);
+const HP=(X,h,Z,d,H)=>{const s=900/Math.max(4,900+Z+d);return[600+X*s,345+(164.4+H-h)*s,s]};
+const coupe=(Z,d,H)=>{const L=[],so_=Z<-75?-150:Z<61?lp(-150,0,cl((Z+75)/136)):0;L.push(HP(-604,so_,Z,d,H),HP(-604,300,Z,d,H));for(let i=0;i<=16;i++){const q=PFO(-1+i/8,-20);L.push(HP(q[0],q[1],Z,d,H))}L.push(HP(604,300,Z,d,H),HP(604,so_,Z,d,H));return L};
+/* tranches de profondeur, du fond vers nous */
+const TRAN=d=>{const L=[1590];let q=900+1500+d;while(q>420){L.push(q-900-d);q/=1.055}return L};
+function vue(c,i,d,H,al){const im=VUES[i],[d0,h0]=CLE[i];c.globalAlpha=al;if(Math.abs(d-d0)<.5){c.drawImage(im,-170,-70,1300,680);c.globalAlpha=1;return}
+ const TN=TRAN(d);for(let k=0;k<TN.length;k++){const Z=TN[k],Zn=TN[k+1],zm=k?(Z+(Zn==null?Z:Zn))/2:1590;if(900+Z+d<60)break;const s0=900/(900+zm+d0),s1=900/(900+zm+d),q=s1/s0,y=345+(345-0)*0+(164.4+H)*s1-(164.4+h0)*s0*q;/* point (600,345) de l'ancienne vue -> 600, 345 + décalage */
+  c.save();if(k){const p=new Path2D();p.rect(-400,-300,2000,1300);const L=coupe(Z,d,H);L.forEach((a,j)=>j?p.lineTo(a[0],a[1]):p.moveTo(a[0],a[1]));p.closePath();c.clip(p,'evenodd')}
+  c.translate(600,345+(164.4+H)*s1-(164.4+h0)*s0*q);c.scale(q,q);c.drawImage(im,-770,-415,1300,680);c.restore()}c.globalAlpha=1}
+function hallA(c,d){const H=hoeil(d);if(!VUES){c.fillStyle='#a78f86';c.fillRect(X0,0,LA,540);return H}let i=0;while(i<CLE.length-2&&CLE[i+1][0]>=d)i++;{const n=VUES[i+3];if(n&&n.decode&&!n.vu7){n.vu7=1;n.decode().catch(()=>0)}}/* la vue d'où l'on vient, puis celle où l'on va, qui prend la place en douceur */const a=CLE[i][0],b=CLE[i+1][0],u=cl((a-d)/(a-b));if(d>=a){vue(c,i,d,H,1);return H}vue(c,i,d,H,1);/* l'autre vue est peinte à part, pleine, puis posée d'un coup : ses tranches se recouvrent, les fondre une par une salissait les couleurs et la netteté du bord */const al=sm(u);if(al>.004){const m=LB.plein.m(c),lv=LB.plein.w(c),hv=c.canvas.height;if(!FV||FV.width!==lv||FV.height!==hv){FV=document.createElement('canvas');FV.width=lv;FV.height=hv}const x=FV.getContext('2d');x.imageSmoothingQuality='high';x.setTransform(m);vue(x,i+1,d,H,1);c.save();LB.plein.raw(c);c.globalAlpha=al;c.drawImage(FV,0,0);c.restore()}return H}
+/* le tableau du Colosse, à sa place au-dessus de l'autel ; ev : sa toile bouge */
+function tableau(c,t,D,H,ev){const k=2045/(2045+D),dy=(H)*900/(2045+D);c.save();c.translate(600,345+dy);c.scale(k,k);c.translate(-600,-345);FA.toile(c,0,S1.CA,t,{la:1,lum:ev});c.restore()}
+/* ce qui vit dans le hall : flammes, poussière, rais ; à leur place, vues de l'œil courant */
+function hallVie(c,t,d,H,a=1){const C=TP.CAM;Object.assign(C,{h:H,z:d});try{const r=rn(77);c.save();c.globalCompositeOperation='screen';for(const [X,Z,h] of [[-400,955,150],[-440,975,120],[400,955,150],[440,975,120],[-300,935,110],[300,935,110],[-250,1230,470],[250,1230,470],[-330,640,470],[330,640,470]]){const [x,y,s]=TP.P(X,h+8,Z),f=1+.12*Math.sin(t*9+X);LB.da.glow(c,x,y,60*s*f,'255,190,100',.55*a)}c.restore();
+  for(let i=0;i<120;i++){const X=(r()-.5)*1100,Z=-1500+r()*2700,h=-120+(r()*520+t*(5+r()*9))%520,u=r();if(900+Z+d<150)continue;const [x,y,s]=TP.P(X+22*Math.sin(t*.3+i),h,Z);c.fillStyle=`rgba(255,234,186,${a*(.2+.6*Math.pow(.5+.5*Math.sin(t*(.5+u)+i),2))})`;c.beginPath();c.arc(x,y,Math.min(3.2,(.8+1.5*u)*s),0,7);c.fill()}}finally{Object.assign(C,{h:0,z:0})}}
+/* le Veilleur dans le hall : il mène, l'œil le suit à distance constante. TZ : instants et profondeurs de sa marche (seuil, nef, pied des marches, haut des marches, sa place) */
+const solH=Z=>lp(-150,0,cl((Z+78)/139));
+const E_T={d:16.4,pousse:[.7,3],retard:[1.3,3],tour:[11.8,14.1],toile:14.2},TZ=[[1.9,-2170],[2.7,-2050],[9.4,-150],[10,-62],[11.2,72],[11.8,150],[12.4,212]];
+/* courbe douce qui passe par chaque point sans jamais reculer */
+const suit=t=>{const L=TZ,n=L.length-1;if(t<=L[0][0])return L[0][1];if(t>=L[n][0])return L[n][1];let i=0;while(L[i+1][0]<t)i++;const pe=k=>k<=0||k>=n?0:(()=>{const a=(L[k][1]-L[k-1][1])/(L[k][0]-L[k-1][0]),b=(L[k+1][1]-L[k][1])/(L[k+1][0]-L[k][0]);return 2*a*b/(a+b)})(),[a,p]=L[i],[b,q]=L[i+1],h=b-a,u=(t-a)/h,m=pe(i)*h,z=pe(i+1)*h;return(2*u**3-3*u*u+1)*p+(u**3-2*u*u+u)*m+(3*u*u-2*u**3)*q+(u**3-u*u)*z};
+const cote_=Z=>-499*sm(w(Z,-1500,212)),phase=Z=>Z<-78?(Z+2170)/240:Z<61?2092/240+(Z+78)/70:2092/240+139/70+(Z-61)/150;
+function plan6(c,t){const E=E_T;let zc=0;/* devant les marches, l'œil attend un peu plus loin : le Veilleur reste entier dans le cadre */const re_=lp(...E.retard,sm(w(t,6.4,9.6)));for(let i=0;i<10;i++)zc+=suit(t-re_*(i+.5)/10)/10;const Zv=suit(t),Xv=cote_(Zv),D=Math.max(0,lp(2560,0,cl((zc+2170)/2382))),H=D>1750?hoeil(1750):hoeil(D),ou=.05+1.28*so(w(t,...E.pousse)),lum=sm(w(t,.7,2.4));
+ /* œil du hall : Z = -900 - D ; la porte (face) est en PZ-124 */const zp=-900-D-(PZ-124);
+ const vz=(suit(t+.05)-suit(t-.05))/.1,am=sm(cl(vz/110)),ph=phase(Zv)*TAU,tr=w(t,...E.tour);
+ const qui=()=>{const [x,y,s]=HP(Xv,solH(Zv),Zv,D,H);const k=s*lp(1,1.16*1112/900,sm(w(Zv,-2100,-700)));c.save();c.translate(x,y);if(Zv<=PZ)LB.da.glow(c,30*s,-52*s,150*s,'255,208,130',.35*(1-lum));c.scale(k,k);
+  c.fillStyle='rgba(20,14,50,.42)';c.beginPath();c.ellipse(lp(0,2.6,tr),1,lp(42,39.600,tr),lp(6,4.3,tr),0,0,TAU);c.fill();const T=tr>0&&tr<1?Math.sin(tr*TAU*1.5)*Math.sin(Math.PI*tr):0,p=am*Math.sin(ph)+T*.8,mont=Zv>-90&&Zv<70?1.5:1;
+  const mv={pas:[p*mont,-p*mont],houle:am*Math.abs(Math.cos(ph))*2.4+Math.abs(T)*1.2,vent:.35*am+.15*Math.sin(Math.PI*tr)};LB.drawWatcher(c,0,tr<=0?-mv.houle:0,'idle',t,Object.assign({id:'v7',lanternCol:LB.WATCHER_T.lantern.idle},tr<=0?{dos:1,pas:mv.pas,vent:mv.vent}:tr<1?{volte:LB.watcherVolte(tr,mv)}:{}));c.restore();if(D<2)S1.devant(c)};
+ if(zp<100){/* dehors : la nuit, la porte */const h=H-HDEC+164.4;cam({x:0,z:zp/UT,h:h/UT,vx:600,vy:345});ciel(c,{lx:640,z:1.5});if(zp<-250)scene(c,t,zp<-330?[[0,()=>{tour7(c,0,-12,0,t)}]]:[],{h:-66,lx:640,pres:60});cam({x:0,z:zp,h,vx:600,vy:345});
+  parvis(c,t,{ou,lum:.7+.3*lum,Zt:PT.ep,dans(){const a=CA.p(-150,PT.se,PT.ep+8),b=CA.p(150,PT.se+PT.H,PT.ep+8);c.save();const p=new Path2D();OG4(0,0,0,0).forEach((v,i)=>{const s=a[2];const X=600+v[0]*s,Y=a[1]+v[1]*s;i?p.lineTo(X,Y):p.moveTo(X,Y)});c.clip(p);hallA(c,D);tableau(c,t,D,H,0);hallVie(c,t,D,H,.6);/* la clarté du hall, trop vive au premier regard */c.fillStyle=`rgba(255,240,206,${1-.96*sm(w(t,1.3,4))})`;c.fillRect(a[0],b[1],b[0]-a[0],a[1]-b[1]);if(Zv>PZ)qui();c.restore()},
+   fente(Z){const [x,y,s]=CA.p(0,PT.se,Z);LB.da.glow(c,x,y-170*s,(200+260*lum)*s,'255,232,190',(.35+.3*lum)*(1-.85*sm(w(ou,.2,1.1))))},
+   rai(){const o_=Math.sin(ou);rai4(c,lp(9,150,o_),lp(.12,.34,o_),(.95-.35*o_)*(.7+.3*lum))},
+   qui:Zv<=PZ?[Zv-PZ+PT.ep,()=>qui()]:null})}
+ else{hallA(c,D);tableau(c,t,D,H,t>E_T.toile?Math.max(0,Math.sin((t-E_T.toile)*2.6))*.75:0);hallVie(c,t,D,H,1);qui()}
+ /* l'éblouissement du seuil */{const b=sm(w(zp,-520,40))*(1-sm(w(zp,40,560)));if(b>0){c.save();c.globalCompositeOperation='screen';const g=c.createRadialGradient(600,250,20,600,290,760);g.addColorStop(0,`rgba(255,226,170,${.4*b})`);g.addColorStop(.5,`rgba(255,206,150,${.22*b})`);g.addColorStop(1,`rgba(255,190,140,${.06*b})`);c.fillStyle=g;c.fillRect(X0,0,LA,540);c.restore()}}
+ vign(c,.5*(1-sm(w(zp,-600,60))))}
