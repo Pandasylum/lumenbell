@@ -1,7 +1,7 @@
 /* ---------- phase III, première partie : l'image, dans l'ordre des plans de la planche (partie1.js, scene1) ---------- */
 function sceneU(c,t){const p=S.p,F=p.F,C=C7U,I=C.IMP_,U=C.US_,SO=C.SORTS,{L,vus,T,fait}=cadreP(c,C),{s,M,XC,gc,fo}=C.tireU(F,T,t);
   U.lieu(c,F,T,t,s,{});I.dos(c,F,T);I.dev(c,F,T,1);
-  /* le claveau arraché et la brèche restent d'un sort à l'autre */const ch=L.find(o=>o.q.n==='chaineU');if(ch)ch.s.reste(c,ch.u,F,ch.x);else if(F.deja)SO.chaineU.reste(c,-1,F,{});
+  /* le claveau arraché et la brèche restent d'un sort à l'autre ; battus avant qu'il tombe, il ne tombe pas */const ch=L.find(o=>o.q.n==='chaineU');if(ch)ch.s.reste(c,p.mort==null?ch.u:ch.u-Math.max(0,T-p.mort),F,ch.x);else if(F.deja)SO.chaineU.reste(c,-1,F,{});
   fait(()=>{for(const o of vus)if(o.s.marque)o.s.marque(c,o.u,o.x);if(gc>=0&&F.ct.dos)F.ct.dos(c,gc,XC)});
   U.fils(c,s,M.A,{...fo,cote:0});C.premier(c,F,T,t);U.fils(c,s,M.A,{...fo,cote:1});
   fait(()=>{for(const o of vus)if(o.s.dos)o.s.dos(c,o.u,o.x)});
