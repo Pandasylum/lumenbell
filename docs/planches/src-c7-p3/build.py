@@ -3,7 +3,7 @@
 Tout le combat de la phase II (src-c7-p2) est lu par son propre build.py, sans copie : une retouche faite là-bas arrive ici. S'y ajoutent la forme finale (src-umbryn) et les géants (src-c7-communs)."""
 import sys,pathlib,json,re
 sys.dont_write_bytecode=True
-H=pathlib.Path(__file__).resolve().parent;R=H.parents[2];Q='docs/planches/';P2=H.parent/'src-c7-p2'
+H=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(H));import betes;R=H.parents[2];Q='docs/planches/';P2=H.parent/'src-c7-p2'
 rd=lambda p:(R/p).read_text(encoding='utf-8');own=lambda f:(H/f).read_text(encoding='utf-8')
 def un(s,x,y):
     assert s.count(x)==1,(s.count(x),x[:90]);return s.replace(x,y)
@@ -13,7 +13,7 @@ NOM={1:'première partie',2:'deuxième partie',3:'troisième partie'}
 MUS={1:'c7-p3-1.mp3',2:'c7-p3-2.mp3',3:'c7-p3-3-1.mp3'}
 def finale():  # la forme finale validée, enfermée : ses noms (salle, Umbryn sans décalage) ne touchent pas ceux du combat
     s=''.join(('\n'+rd(Q+'src-umbryn/'+f)) for f in ('sommet7.js','umbryn.js','lieu.js','salle7.js','colosse.js','debris.js'))
-    s=un(s,'return{petit,jour,fus,','return{doigtsU:mainU,petit,jour,fus,') if 0 else s
+    s=un(s,'return{petit,jour,fus,','return{ride,pores,perle,petit,jour,fus,')  # sa peau, reprise par la grande main (main7.js)
     s=un(s,"},main,pouce,barbe,puits,","},main,pouce,doigt,Q,barbe,puits,")
     e=rd(Q+'src-umbryn/scene2.js');e=e.replace('LB.dpr=Math.max(2,LB.dpr||1);','')
     # la lanterne et le Veilleur viennent du combat ; ce qui casse se choisit coup par coup (o.casse)
@@ -144,7 +144,8 @@ def script(p):
     js=un(js,"c.fillStyle=`rgba(${RG_[q.ton]},${.2*q.k*Math.exp(-d*13)})`","c.fillStyle=`rgba(${RG_[q.ton]},${.2*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`")
     js=un(js,"(q.der||u<q.s.dur+2.2)","(q.der||u<q.s.dur+(q.s.suit||2.2))")
     k=js.index("const PLANS=[{g:'Entrée'")
-    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n'+own('main7.js')+'\n' if p==3 else '')+own('partie%d.js'%p)+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    js=js[:k]+own('corps.js')+'\n'+own('temps.js')+'\n'+tir()+own('esprit.js')+'\n'+(own('loyal.js')+'\n' if p==1 else '')+(own('esprits7.js')+'\n' if p==3 else '')+(own('main7.js')+'\n'+own('gestes7.js')+'\n' if p>1 else '')+own('partie%d.js'%p).replace('/*GREFFE*/',betes.betes(rd)+own('greffe.js') if p==2 else '')+'\n'+own('sortie.js')+"\n})();return C7})();\n"
+    if p==2:js=un(js,'.2*(q.ec==null?1:q.ec)*q.k','.05*(q.ec==null?1:q.ec)*q.k')  # l'éclair du choc reste autour du choc, pas de voile sur la salle
     if p<3:js=un(js,'\nconst US={};const C7=',cloche()+'\nconst US={};const C7=')  # parties 1 et 2 : la même, pendue sous le dôme, à sa place
     if p==3:  # la grande cloche suit l'œil et sent les chocs de l'attaque
         js=un(js,'blanc:0,gx:5*Sn(a*.5)','blanc:0,sec:F.sec,gx:5*Sn(a*.5)');js=un(js,'\nconst AIDE=','\nFIN.CL7.oeil=()=>[...P3.oeilA(),(P3.etat().face||[1])[0]];\nconst AIDE=')
