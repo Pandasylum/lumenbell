@@ -96,7 +96,7 @@ const P3DA=(()=>{
   const GEANT_X=80;
   function geant(D,th){if(gt>th.tb+.6)return;const top=[D.TX,MG-280*(1+.24*giantK())],k=clamp((gt-th.t0)/(th.ta-th.t0),0,1),/* sans dôme, il traverse le Veilleur et finit derrière lui ; le dôme levé l'arrête */kd=th.res==='ok'?1:SUR.porteur(),tx=lerp(SUR.centre()-GEANT_X,D.IMP.x+10,kd*kd*(3-2*kd));
     {const ab=S.holding?D.S01(gt,th.ta,.25)*(1-D.S01(gt,th.tb,.3)):0;if(ab>0)D.pleinCadre(ctx,`rgba(0,3,10,${.5*ab})`)}   // planche : le ciel s'assombrit pendant l'absorption, la lumière bue ressort
-    D.gl(ctx,top[0],top[1],60+120*k,'220,252,255',.5+.5*k);
+    D.gl(ctx,top[0],top[1],44+44*k,'220,252,255',.5+.35*k);
     if(gt<th.ta){D.faisceau(ctx,top,tx,false,k);return}
     const a=1-clamp((gt-th.tb)/.6,0,1),w=120*(1+.03*Math.sin(gt*38));if(!SUR.geant(ctx,top,tx,w,rt,th))NV.cone(ctx,top,tx,24,w,a,rt,MG+6);
     D.gl(ctx,tx,MG-40,170,'230,252,255',.8*a);if(gt<th.tb)S.shake=Math.max(S.shake,5);
