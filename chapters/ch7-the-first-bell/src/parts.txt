@@ -1,0 +1,23 @@
+# Ordre d'assemblage du chapitre (= ordre d'execution, une seule IIFE). Voir build/assemble.py.
+page/head.html
+page/style.css
+page/body.html
+js/00-open.js
+@shared
+js/02-core.js
+js/04-sfx.js
+js/06-tables.js
+js/10-decor.js
+js/14-hero-draw.js
+js/20-p1-logic.js
+js/24-p1-boss.js
+js/28-p1-render.js
+js/34-p2-boss.js
+js/44-p3-boss.js
+js/61-menu-scene.js
+js/64-music.js
+js/70-texts.js
+js/74-flow.js
+js/80-cine.js
+js/96-loop.js
+page/end.html

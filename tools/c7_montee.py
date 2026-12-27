@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""C7, phase I : porte dans le jeu les combos validés de la montée (docs/planches/src-c7-montee-combos), sans les recopier à la main.
+Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_montee.py
+Assemble les six planches (build.py --salle N), les réunit en un seul moteur, n'en garde que ce que le combat appelle (tools/c7_arbre.js) et écrit chapters/ch7-the-first-bell/src/js/10-montee.js.
+Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer. Les six salles peintes (cuites/N.webp) partent dans chapters/ch7-the-first-bell/images/.
+Les phases II et III demanderont d'autres dessins (le Premier, le sommet, l'Umbryn) : ajouter leurs noms à RACINES."""
+import sys,re,subprocess,pathlib,importlib.util,tempfile,shutil
+sys.dont_write_bytecode=True
+R=pathlib.Path(__file__).resolve().parents[1];P=R/'docs/planches';CB=P/'src-c7-montee-combos';MT=P/'src-c7-montee';C7=R/'chapters/ch7-the-first-bell'
+RACINES='MOT'
+def un(s,x,y,n=1):
+    assert s.count(x)==n,(s.count(x),x[:90]);return s.replace(x,y)
+def planche(n):  # le texte de la page de la salle n, comme build.py le fabrique
+    av=sys.argv;sys.argv=['x','--salle',str(n),'--muet']
+    try:sp=importlib.util.spec_from_file_location('c7salle%d'%n,CB/'build.py');B=importlib.util.module_from_spec(sp);sp.loader.exec_module(B)
+    finally:sys.argv=av
+    return B
+B={n:planche(n) for n in range(1,7)};base=B[1].M.js
+own=lambda f:(CB/f).read_text(encoding='utf-8')
+# ---------- 1. la partie commune : chaque salle y pose ses crochets, on les réunit (fusion à trois voies, par petits jetons) ----------
+F6=own('matiere7.js');scenes=(MT/'scenes.js').read_text(encoding='utf-8').split('\n',1)[0]
+tok=lambda s:re.sub(r'([;{},()])',lambda m:m[1]+'\n\x01',s)
+com={n:re.sub(r'const SALLE=\d;','',B[n].js[:B[n].js.index(F6[:200])],count=1) for n in B}
+T=pathlib.Path(tempfile.mkdtemp());(T/'b').write_text(tok(base[:base.index(scenes)]),encoding='utf-8');cur=tok(com[1])
+CONF=re.compile(r'<<<<<<< ours\n(.*?)\|\|\|\|\|\|\| base\n(.*?)=======\n(.*?)>>>>>>> autre\n',re.S)
+for n in range(2,7):
+    (T/'o').write_text(cur,encoding='utf-8');(T/'n').write_text(tok(com[n]),encoding='utf-8')
+    r=subprocess.run(['git','merge-file','-p','--diff3','-L','ours','-L','base','-L','autre',T/'o',T/'b',T/'n'],capture_output=True,text=True);cur=r.stdout
+    attendu={4:1,6:3}.get(n,0);assert r.returncode==attendu,f'salle {n} : {r.returncode} conflits, {attendu} attendus'
+    net=lambda x:x.rstrip().rstrip(',\x01').rstrip(',')
+    if n==4:  # la fente du coup : une par salle (II et IV), les autres gardent celle de la montée
+        cur=CONF.sub(lambda m:'([0,'+net(m[1])+',0,'+net(m[3])+'][k]||'+net(m[2])+'),\n\x01',cur)
+    if n==6:  # sous les dalles levées : la lumière de la salle du Dragon ; et son ombre qui s'en va en vol
+        i=[0]
+        def f(m):i[0]+=1;return 'if(SALLE===5){\n\x01'+m[3]+'}else{\n\x01'+m[1]+'}\n\x01' if i[0]<3 else m[3]
+        cur=CONF.sub(f,cur)
+    assert '<<<<<<<' not in cur
+shutil.rmtree(T);js=cur.replace('\n\x01','').replace('\x01','')
+# ---------- 2. ce que le jeu a déjà : shared/ et ses réglages ----------
+a="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"
+i=js.index(a);assert js.startswith("const PL=(()=>{'use strict';");js=js[i+len(a):]
+# ---------- 3. une salle à la fois : SALLE et DC (du départ de l'esprit à son choc) changent d'une salle à l'autre ----------
+i=js.index('const DC=2.02,DM=.98,PAS_=');j=js.index('\n',i);pas1=js[i+len('const DC=2.02,DM=.98,PAS_='):j].rstrip(';');b=base.index('const DC=1.17,PAS_=');pas=base[b+len('const DC=1.17,PAS_='):base.index('\n',b)].rstrip(';')
+lit=lambda t,dc:re.sub(r'\bDC\b',dc,t)
+js=js[:i]+"const DM=.98,PAS1="+lit(pas1,'2.02')+",PAS_="+lit(pas,'1.17')+";"+js[j:]
+js=un(js,"E.corps=MA(E,PAS_)","E.corps=MA(E,P||PAS_)");js=un(js,"const fE=(K,o)=>{const E={K:2.3,","const fE=(K,o,P)=>{const E={K:2.3,marge:34,")
+i=js.index('const EK=[\n');j=js.index('];\n',i);ek=js[i:j].split('\n');ek[1]=un(lit(ek[1],'2.02'),"part:[2.9,3.45]})","part:[2.9,3.45]},PAS1)");js=js[:i]+'\n'.join([ek[0],ek[1]]+[lit(l,'1.17') for l in ek[2:]])+js[j:]
+js=un(js,"T_CH={contre:0,choc:DC}","T_CH={contre:0,choc:2.02}")
+js=un(js,"const bond=128*","const bond=k===1&&128*");js=un(js,"(q[5]!=null?1:.34+.66*arme)","(SALLE&&q[5]!=null?1:.34+.66*arme)")
+# ---------- 4. les salles sont peintes d'avance : on lit leur image, on ne garde pas leur peintre ----------
+i=js.index("cuit=(f,n)=>{if(window.CUITES");j=js.index("return B};",i)+len("return B};");js=js[:i]+"cuit=n=>CUITES[n];"+js[j:]
+js,n=re.subn(r"let IM=null;const image=\(\)=>IM\|\|\(IM=TP\.cuit\(lieu,(\d)\)\)",r"const image=()=>TP.cuit(\1)",js);assert n==6,n
+# ---------- 5. les anciens sorts (deux par salle) et l'ancien déroulé ne servent plus ----------
+i=js.index("const SO7=[\n");j=js.index("\nconst VX=LB.vortex",i);js=js[:i]+"const SO7=[[],[],[],[],[],[]];"+js[j:]
+# ---------- 6. le Veilleur en direct : ce que le joueur fait, au lieu de ce que la planche prévoit ----------
+CROCHETS=[
+ # la garde commence à l'appui (g.ap), pas à l'instant du coup
+ ("const t0=d+.11;if(t0>=0&&t0<1){pose=t0<.62","const t0=g.ap!=null?s-g.ap:d+.11;if(t0>=0&&t0<1){pose=t0<.62"),
+ # LV : l'état du jeu, nul sur la planche
+ ("lanternCol:recupL(s,A)","lanternCol:LV&&LV.lampe||recupL(s,A)"),
+ ("return G?G.nu?0:1-w(s,G.casse,G.casse+.12):1}","if(LV&&LV.kd!=null)return LV.kd;return G?G.nu?0:1-w(s,G.casse,G.casse+.12):1}"),
+]
+for x,y in CROCHETS:js=un(js,x,y)
+js=un(js,"let GU=null;ESP.guide(()=>GU);","let GU=null,LV=null;ESP.guide(()=>GU);")
+# les PV du Veilleur sont dans la barre du jeu : ici, les six lanternes seules
+js=un(js," for(let i=0;i<(pmax||NI().pv);i++){"," if(!LV)for(let i=0;i<(pmax||NI().pv);i++){")
+# ---------- 7. la fin de scenes.js : rien d'autre que le fondu ----------
+sc=(MT/'scenes.js').read_text(encoding='utf-8').split('\n');js+=sc[1]+'\n'
+# ---------- 8. les pièces d'une salle, refaites quand on y entre ----------
+JEU1=own('jeu1.js')
+g=lambda f:own(f).replace('/*JEU1*/',JEU1 if f=='combo1.js' else '').replace('EGT=1.02*TG[0]','EGT=k?GO.L[k].s*TG[k]:1.02*TG[0]')
+pieces={n:un(B[n].PIECES,B[n].M.rd('shared/js/39-marteler.js'),'') if n==6 else B[n].PIECES for n in B}
+# la vague du Chapitre II : la même pour l'Ancien et le Scribe
+i=pieces[2].index('const B2=(()=>{');vague=pieces[2][:i];assert pieces[4]==vague;pieces[2]=pieces[2][i:];pieces[4]=''
+def bloc(n):return 'if(k===%d){\n'%(n-1)+pieces[n]+'\n'.join(g(f) for f in [f'geant{n}.js',f'combos{n}.js']+(['fin6.js'] if n==6 else ['fins.js',f'fin{n}.js']))+'\n'
+VUS=['GS','EGT','encaisse','C1','SOLX']
+def sortie(nom):return 'MET.%s(%s);'%(nom,nom)
+corps=F6+'\n'+'\n'.join(g(f) for f in ['gestes1.js','combo1.js','combo2.js'])+'\n'+''.join(map(sortie,VUS))
+corps+="\nif(!k){"+'\n'.join(g(f) for f in ['chutes.js','fin1.js'])+"\n}else{"+'\n'.join(g(f) for f in ['effets.js','moteur.js','chutes.js'])+'\n'
+corps+="if(k===1||k===3){"+vague+own('vague2.js')+'\n'
+for n in (2,4):corps+=bloc(n)+sortie('G%d'%n)+'}\n'
+corps+='}\n'
+for n in (3,5,6):corps+=bloc(n)+sortie('G%d'%n)+(sortie('MT') if n==6 else '')+'}\n'
+corps+='}\n'
+s6=own('suite6.js');s6=un(s6,"if(!SO7[k][v].corps)return suite_(k,v,o);","")
+corps+=s6+"\nObject.assign(MOTEUR,{suite,ratesC,rateTenir,rateMarteler,FEN:FEN_,GS});"
+NOMS=VUS+['G2','G3','G4','G5','G6','MT']
+js+="let "+','.join(x for x in NOMS)+";const CUITES={},MOTEUR={},MET={"+','.join('%s:v=>{%s=v}'%(x,x) for x in NOMS)+"};\n"
+js+="function metsSalle(k){SALLE=k;DC=k?1.17:2.02;for(const q in MEM)delete MEM[q];\n"+corps+"\n}\n"
+js+="""let pret=0;
+/* ce que le combat appelle (20-combat.js) */const MOT={ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}SL.cx=480;metsSalle(k)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
+"""
+js="let SALLE=0,DC=2.02;"+js
+# ---------- 9. BOSS : un objet par chapitre, pour n'en garder que ce qui sert ----------
+i=js.index("const LB0=LB,BOSS={");js=js[:i]+"const LB0=LB;\n"+js[i+len("const LB0=LB,BOSS={"):]
+for n in range(1,7):
+    x=('ch%d:(()=>{const LB=boite()'%n);k=js.index(x,i);js=js[:k]+('const BOSS_ch%d=(()=>{const LB=boite()'%n)+js[k+len(x):]
+    if n>1:  # la virgule qui le séparait du précédent
+        q=js.rindex(',',0,k);assert js[q:k].strip()==',',js[q:k];js=js[:q]+';'+js[q+1:]
+k=js.index("...{NR,NO,DN,BL,K6}}})()};");js=js[:k]+"NR,NO,DN,BL,K6}})();"+js[k+len("...{NR,NO,DN,BL,K6}}})()};"):]
+js=un(js,"...{GT}}})()","GT}})()")
+js=re.sub(r'\bBOSS\.ch(\d)\b',r'BOSS_ch\1',js)
+out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path(tempfile.gettempdir())/'c7-montee-brut.js'
+out.parent.mkdir(parents=True,exist_ok=True);out.write_text(js,encoding='utf-8');print('réuni :',len(js))
+subprocess.run(['node',R/'tools/c7_arbre.js',out,C7/'src/js/10-montee.js',RACINES],check=True)
+(C7/'images').mkdir(exist_ok=True)
+for n in B:shutil.copyfile(MT/'cuites'/f'{n}.webp',C7/'images'/f'{n}.webp')

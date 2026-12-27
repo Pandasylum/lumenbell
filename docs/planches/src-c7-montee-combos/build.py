@@ -165,7 +165,7 @@ if N==6:
     def c6(f,neuf):
         q='chapters/ch6-the-breach/src/js/'+f;t=(RD/q).read_text(encoding='utf-8')
         if neuf in t:return t
-        import subprocess;return subprocess.run(['git','show','origin/claude/project-thread-vbk8m0:'+q],cwd=RD,capture_output=True,text=True,check=True).stdout  # tant que la PR 678 n'est pas dans main
+        import subprocess;return subprocess.run(['git','show','f1adb6c^:'+q],cwd=RD,capture_output=True,text=True,check=True).stdout  # le Chapitre VI d'avant les effets communs (PR 688)
     ma=c6('17-masse.js','un ton : les gammes');pu=c6('17-pousse.js','const choc6');vi=c6('17-victoire.js','flammeJ(');el=c6('18-elements.js','PAL_F');mo=c6('15-moteur.js','const filet=')
     # le souffle du dragon garde la lumière du Chapitre VI : les mêmes pièces que F6, dans leur propre rampe, plus son jet et ses éclats, sans l'étoile du front
     p3=c6('19-plans-p3.js','const PUCE_O=')
