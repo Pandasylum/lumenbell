@@ -1,4 +1,4 @@
-/* ---------- intro et outro (LB.cine) : BLOCS GRIS, à remplacer par la planche validée, plan par plan. Les textes de l'intro sont validés ; ceux des trois fins aussi (docs/decisions/2026-12-26-c7-textes-des-fins.md), lus dans FINS ; null : le plan se passe de texte ----------
+/* ---------- intro et outro (LB.cine) ---------- l'intro : cinq plans dessinés (62-films-dessin.js, joués par 63-films.js), textes validés. Outro : BLOCS GRIS, à remplacer plan par plan ; les textes des trois fins sont validés (docs/decisions/2026-12-26-c7-textes-des-fins.md), lus dans FINS ; null : le plan se passe de texte.
    SOL_F : le sol est plus haut qu'en combat, pour que la légende ne couvre jamais les pieds en téléphone paysage. d : durée du plan (s), calée sur la musique. */
 const FINS={
     partager:[
@@ -37,13 +37,18 @@ const FINS={
       "Sous la grande cloche, une lumière blanche bat faiblement, et certaines nuits elle s'assombrit."]]};
 const FILM=(()=>{const SOL_F=372;
   const plan=(ph,x,suite)=>(p,t,lt,st,c)=>{c.save();c.translate(0,SOL_F-HY);DECOR.fond(c,ph);LB.da.rect(c,-200,H,W+400,HY,'#232a38');const u=LB.da.ez(lt/3);LB.watcherShadow(c,x*u,HY);LB.drawWatcher(c,x*u,HY,u<1?'walk':'idle',lt);c.restore();LB.da.vign(c,.25);if(suite)suite(c,lt)};
+  /* un plan de l'intro : le dessin validé (docs/planches/src-c7-films) */const film=(i,suite)=>(p,t,lt,st,c)=>{if(i<3||FILMS7.pret('intro'))FILMS7.peint('intro',i,c,lt);else{c.fillStyle=F7_T.nuit;c.fillRect(-200,0,W+400,H)}if(suite)suite(c,lt)};
   const plans=L=>()=>L.map(([d,draw,en,fr])=>({d,en,fr,draw}));
   /* le dernier carton : le jeu se ferme sur un seul mot */const carton=(c,lt)=>{const T=LB.NEXT_T;LB.charte.mots(c,'fin7',[[_('The End','Fin'),LB.BRAND.bell]],T.size2,T.x,T.y2,lt-T.delay,{ls:T.ls2,maxW:T.maxW})};
   /* la fin choisie (finChoisie, 53-final.js) ; rejouée du menu sans choix gardé : la première */const fins=()=>{const L=FINS[finChoisie()]||FINS.partager;return plans([...L.map((x,i)=>[x?8:5,plan(1+i%3,180+30*i),...(x||['',''])]),[6,plan(3,300,carton),'','']])()};
-  return{intro:LB.cine.create({key:'intro',scenes:plans([
-    [7,plan(1,200),'No map showed this tower, yet all the others stood around it.',"Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient."],
-    [7,plan(2,260),'The order had never sent anyone there. Even the Priors avoided talking about it.',"L'ordre n'y avait jamais envoyé personne. Même les Doyens évitaient d'en parler."],
-    [7,plan(3,300),'People said the first bell had rung there, and that all the others had learned from it.',"On disait que la première cloche y avait sonné, et que toutes les autres avaient appris d'elle."],
-    [7,plan(1,300),'The door is not locked. Up there, someone has been waiting a long time for it to open.',"La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse."],
-    [7,plan(3,300,(c,lt)=>LB.title(c,lt,1,{col:CHAPTER.color,sub:_('Chapter ','Chapitre ')+LB.ROMAN[CHAPTER.n]+' · '+CHAPTER.title})),'','']])}),
+  return{intro:LB.cine.create({key:'intro',onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
+    {d:9.4,en:'No map showed this tower, yet all the others stood around it.',
+     fr:"Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient.",draw:film(0)},
+    {d:8,en:'The order had never sent anyone there. Even the Priors avoided talking about it.',
+     fr:"L'ordre n'y avait jamais envoyé personne. Même les Doyens évitaient d'en parler.",draw:film(1)},
+    {d:8.6,en:'People said the first bell had rung there, and that all the others had learned from it.',
+     fr:"On disait que la première cloche y avait sonné, et que toutes les autres avaient appris d'elle.",draw:film(2)},
+    {d:17.8,en:'The door is not locked. Up there, someone has been waiting a long time for it to open.',
+     fr:"La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse.",dit:[[5.800,12.200,2]],/* le chemin et la porte en vue ; partie avant qu'il arrive au bas de l'image */draw:film(3)},
+    {d:6.500,en:'',fr:'',draw:film(4,(c,lt)=>LB.title(c,lt,.7,{col:CHAPTER.color,sub:_('Chapter ','Chapitre ')+LB.ROMAN[CHAPTER.n]+' · '+CHAPTER.title}))}]}),
     outro:LB.cine.create({tale:'outro',scenes:fins})}})();

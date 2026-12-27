@@ -110,7 +110,8 @@ NOMS=VUS+['G2','G3','G4','G5','G6','MT']
 js+="let "+','.join(x for x in NOMS)+";const CUITES={},MOTEUR={},MET={"+','.join('%s:v=>{%s=v}'%(x,x) for x in NOMS)+"};\n"
 js+="function metsSalle(k){SALLE=k;DC=k?1.17:2.02;for(const q in MEM)delete MEM[q];\n"+corps+"\n}\n"
 js+="""let pret=0;
-/* ce que le combat appelle (20-combat.js) */const MOT={ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}SL.cx=480;metsSalle(k)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
+const prepare=()=>{if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}};
+/* ce que le combat appelle (20-combat.js) */const MOT={ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){prepare();SL.cx=480;metsSalle(k)},/* le film de l'entrée (62-films-dessin.js) finit dans la première salle : le tableau du Colosse et ce qui passe devant viennent d'ici */HALL:{prepare,toile(c,t,lum){FA.toile(c,0,S1.CA,t,{la:1,lum})},devant:c=>S1.devant(c)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
 """
 js="let SALLE=0,DC=2.02;"+js
 # toutes les chaînes de la tour : celles du Chapitre VI (CH6 remplace K6.chaine) ; celle du Colosse y passe aussi
