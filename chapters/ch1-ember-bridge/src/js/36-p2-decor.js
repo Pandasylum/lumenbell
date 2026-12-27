@@ -93,8 +93,9 @@ const FDN=(()=>{
     for(let i=0;i<14;i++){const y=562+i*3.2,w=26+r()*44,x=946+r()*30-15,h=.6+i*.08;c.fillStyle='rgba(255,240,192,'+(.35+.35*r())+')';c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x-w*.2,y-h*1.6,x+w,y+h*.4);c.quadraticCurveTo(x,y+h*1.6,x-w,y);c.fill()}}
   /* ---- 4. le haut fourneau : tour ronde d'assises courbes, chaque pierre prend sa part de feu ; cercles de fer ; gueule ---- */
   /* le brasier au fond du four : sa voûte de brique, la lumière qui monte, les flammes communes, le lit de charbons */
+const FEUX=[[880,24,72,5],[906,26,100,5],[937,30,122,0],[968,26,104,-5],[994,24,70,-5]],CHAR=[[874,8,0],[890,7,1],[984,7,1],[1000,8,0]];
   function brasier(c,x,w,y,fl,yb,mx_){const q=rnd(77);for(let j=0;j<5;j++){const z=j*7,n=13-j;for(let i=0;i<n;i++){const a=Math.PI*(1-i/n),b=Math.PI*(1-(i+.94)/n),R0=w/2-z,R1=R0-6.4,H0=fl-z*.9,H1=H0-6,P=(t,r_,h)=>[mx_+Math.cos(t)*r_,y-6-Math.sin(t)*h];poly(c,[P(a,R0,H0),P(b,R0,H0),P(b,R1,H1),P(a,R1,H1)],mh('#7a2626','#f07a38',.12+j*.16+q()*.16))}for(let yy=y-6-j*4;yy<yb;yy+=9)for(const s of [-1,1])rect(c,s<0?mx_-w/2+z:mx_+w/2-z-6.4,Math.max(y-6,yy),6.4,8.2,mh('#8a2c26','#ff9a48',.12+j*.16+q()*.16+(yy-y)/400))}
-    const g=c.createRadialGradient(mx_,yb-14,6,mx_,yb-14,150);for(const [u,k] of [[0,'255,214,128,1'],[.26,'255,172,80,.95'],[.56,'236,108,48,.8'],[.82,'184,58,40,.45'],[1,'120,30,34,.1']])g.addColorStop(u,'rgba('+k+')');c.fillStyle=g;c.fillRect(x-30,y-fl,w+60,yb-y+fl+10);
+    const g=c.createRadialGradient(mx_,yb-14,6,mx_,yb-14,150);for(const [u,k] of [[0,'255,196,104,1'],[.16,'240,128,54,.95'],[.36,'176,60,38,.85'],[.62,'104,28,34,.72'],[1,'62,16,30,.5']])g.addColorStop(u,'rgba('+k+')');c.fillStyle=g;c.fillRect(x-30,y-fl,w+60,yb-y+fl+10);
     
     for(let i=0;i<34;i++){const X=mx_-w/2+8+q()*(w-10),Y=yb-3-q()*12*(1-Math.abs(X-mx_)/w*1.4),r_=4+5*q();poly(c,[[X-r_,Y+3],[X-r_*.6,Y-r_*.5],[X+r_*.2,Y-r_*.8],[X+r_,Y-r_*.1],[X+r_*.8,Y+3]],['#5a1c22','#8c2e24','#c8502a'][i%3]);poly(c,[[X-r_*.6,Y-r_*.5],[X+r_*.2,Y-r_*.8],[X+r_*.3,Y-r_*.3],[X-r_*.3,Y-r_*.1]],['#e8743a','#ffb45a','#ffd98a'][i%3])}}
   const CUVE={pal:['#1b0e2a','#74394c','#ec9468'],lis:'255,184,132',nuit:'10,3,20'},lp2=(a,b,u)=>a+(b-a)*u;
@@ -273,7 +274,9 @@ const FDN=(()=>{
     if(!reduce){const tt=t%K.cart.every;if(tt<K.cart.dur){const x=190+(tt/K.cart.dur)*610,y=356,j=Math.sin(t*22)*.5;c.save();c.beginPath();c.rect(200,300,576,58);c.clip();c.drawImage(L.wa,x-24,y-30+j,48,34);c.restore()}}
     brume(c,t);
     /* le feu commun, vivant, derrière le muret de la gueule */
-    {c.save();c.beginPath();c.rect(861,470,151,107);c.clip();[[884,34,72],[958,38,84],[916,42,100]].forEach(([x,w,h],i)=>LB.matiere.foyer(c,x,580,w*1.5,h*(.92+.08*Math.sin(t*3+i*2)),t*.9,3+i,(i-1)*5));c.restore()}
+    {/* le feu du four : la chevelure de feu commune, celle du Colosse, cinq langues fondues en une masse au cœur clair ; devant elle, le lit de braises */c.save();c.beginPath();c.rect(861,466,151,112);c.clip();
+    LB.matiere.criniere(c,FEUX.map(([x,w,h,l],i)=>[x,580,w,h*(.92+.08*Math.sin(t*3.1+i*2.3)),l,i]),t);
+    CHAR.forEach(([x,z,k],i)=>{const v=.5+.5*Math.sin(t*2.1+i*1.7);poly(c,[[x-z,579],[x-z*.7,576-z*.6],[x+z*.1,575-z*.8],[x+z*.8,576-z*.4],[x+z,579]],k?'#6a2224':'#4e181f');poly(c,[[x-z*.7,576-z*.6],[x+z*.1,575-z*.8],[x+z*.8,576-z*.4],[x+z*.1,577-z*.2]],v>.5?'#ff9c46':'#e8702e')});c.restore()}
     /* roue du pilier */
     {const x=250,y=262;poly(c,[[198,y-12],[x,y-9],[x,y+9],[198,y+12]],'#2c1640');poly(c,[[198,y+4],[x,y+3],[x,y+9],[198,y+12]],'#7a4050');poly(c,[[198,y+88],[198,y+70],[x-6,y+4],[x+6,y+12]],'#2c1640');poly(c,[[198,y+88],[198,y+82],[x+2,y+9],[x+6,y+12]],'#8a4850');rect(c,198,y-12,x-198,1.4,'rgba(200,188,236,.45)');roueVol(c,L.rou,x,y,156,t*.35);lueur(c,x,y,60,.5,1.7,'rgba(255,166,116,.5)',1.6);}
     [[420,154,92,0],[716,154,130,1.7],[1186,60,230,4.4]].forEach(([x,y,l,p])=>{const s=Math.sin(t*1.3+p)*9;fdChaine(c,[[x,y],[x,y+l*.35],[x+s*.5,y+l*.7],[x+s,y+l]],Math.round(l/17),10,'#4c2c50','rgba(255,170,124,.75)')});

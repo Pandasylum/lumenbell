@@ -61,6 +61,7 @@ js/64-music.js
 js/70-texts.js
 js/72-boot.js
 js/78-cine-kit.js
+js/80-cine-vallee.js
 js/80-cine-mains.js
 js/80-cine-intro.js
 js/86-outro-braises.js

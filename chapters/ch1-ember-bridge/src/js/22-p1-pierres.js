@@ -160,4 +160,8 @@ function versants(c,P,amp,seed,pal){const q=rnd(seed*17+3),N=7,L=[];
       if(j<4&&q()<.6)line(c,[a,h],pe*g>0?'rgba(255,222,196,'+.22*f+')':'rgba(24,12,40,'+.26*f+')',.8);
       /* éboulis et strates */if(q()<.55){const u=q()*.7+.1,v=q(),x=lp(lp(a[0],b[0],u),lp(h[0],d[0],u),v),y=lp(lp(a[1],b[1],u),lp(h[1],d[1],u),v),l=amp*(.08+.16*q());poly(c,[[x,y],[x+l,y+l*.3],[x+l*.4,y+l*.75]],ton(pal,cl(k0+(q()<.5?.14:-.14))))}}}
   /* le pied, dans l'air du soir */const x0=P[0][0]-60,x1=P[P.length-1][0]+60,by=P.reduce((a,p)=>a+p[1],0)/P.length;const n=ton(pal,.5).slice(1).match(/../g).map(h=>parseInt(h,16)).join(',');c.fillStyle=lg(c,0,by+amp*.5,0,by+amp*2.4,[[0,'rgba('+n+',0)'],[1,'rgba('+n+',.8)']]);c.fillRect(x0,by+amp*.5,x1-x0,amp*6)}
-return{rang,dessus,O,FEU,ton,lit,nuit,volute,bouffe,dalle,parapet,breche,BRE,pile,mur,blocs,HORS,gravat,tour,FEN,viaduc,cheminee,versants,mont}})();
+/* un nuage commun, posé par son milieu : a ton du jour, b ton de l'ombre (rvb) */
+const nue=(c,x,y,w,h,s,a,b,al)=>LB.vol.nues(c,x-w/2,y,w,h,s,a,b,al||1,1);
+/* une mer de nuages de x0 à x1 : R ses rangs, du plus loin au plus près, [y, hauteur, pas, ton du jour, ton de l'ombre] ; yb : jusqu'où descend la nappe pleine */
+function mer(c,x0,x1,R,yb,sd){R.forEach(([y,h,pas,a,b],j)=>{const r=rnd(sd+j*7);c.fillStyle=lg(c,0,y+h*.2,0,y+h*1.1,[[0,'rgba('+b+',0)'],[1,'rgb('+b+')']]);c.fillRect(x0,y+h*.2,x1-x0,yb-y);for(const d of [0,.45])for(let x=x0-pas*.5*(1-d);x<x1+pas*.6;x+=pas*(.55+.4*r()))nue(c,x+r()*30,y+h*(d-.35*r()),pas*(1.25+.5*r()),h*(.85+.4*r()),sd+j*31+(x-x0|0)%97+d*20|0,a,b)})}
+return{nue,mer,rang,dessus,O,FEU,ton,lit,nuit,volute,bouffe,dalle,parapet,breche,BRE,pile,mur,blocs,HORS,gravat,tour,FEN,viaduc,cheminee,versants,mont}})();
