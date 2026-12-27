@@ -10,3 +10,6 @@ module.exports=(ctx,o={})=>ctx.addInitScript(calques=>{
   for(const f of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage']){const o=P[f];
     P[f]=function(...a){const i=a[0];
       if(!saute||(!this.canvas.isConnected&&(calques||lu(this)))||(f==='drawImage'&&i.tagName==='CANVAS'&&!(i.width&&i.height)))return o.apply(this,a)}}},o.calques!==false);
+// Et quand le test ne lit que la partie : await leger.rare(pg), page chargée. La scène du combat n'est peinte qu'une image sur vingt (assez pour voir une erreur de dessin),
+// par le même crochet que la pause (LB.still.skip, lu par la boucle des Chapitres II à VII ; il faut window.__lbTest.chap.LB). Déjà fait ainsi au Chapitre VII.
+module.exports.rare=(pg,n=20)=>pg.evaluate(n=>{const S=window.__lbTest.chap.LB.still,saute=S.skip;let i=0;S.skip=(...a)=>i++%n!==0||saute.apply(S,a)},n);
