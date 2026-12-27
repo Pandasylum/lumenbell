@@ -8,4 +8,4 @@ Kevin, 27 décembre 2026, 11 h 12 (Paris) : « Je me dis que le désenchaine, c'
 - **Textes FR** : « La Désenchaînée » et les accords ; « compagnon » devient « amie », « le géant » de la fin de phase I devient « la géante ». **EN** : « The Unchained » reste, « he » devient « she ».
 - Les noms du code et des fichiers (`10-desenchaine.js`…) ne changent pas, ni les décisions plus anciennes. Celle-ci prime.
 
-Image : `docs/planches/c7-desenchainee.jpg`. Page animée : `docs/planches/c7-esprits-final.html`. Source : `docs/planches/src-c7-p3/desenchainee.js`.
+Le visage et les cheveux de cet esprit ont été refaits le même jour (tresse, visage du portrait) : `2026-12-27-c7-gardiennes.md`. Image d'avant : `docs/planches/c7-desenchainee.jpg`. Page animée : `docs/planches/c7-esprits-final.html`. Source : `docs/planches/src-c7-p3/desenchainee.js`.
