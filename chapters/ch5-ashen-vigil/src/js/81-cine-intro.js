@@ -49,7 +49,7 @@ return{pieces:[[...NEIGE.pieces,'voile5','rase5'],X5.pieces,[...X5.pieces,'rase5
 /* la neige grise : un front de cendre passe devant elle */
 (c,t)=>{const K=CAM.i1;NEIGE.dessine(c,t+20,t+7,q=>K(q-7),tremble(t,.62));c.save();cadrer(c,K,t);D.cendres(c,t,{n:90,z:1.7,vy:24,vx:16,v:.5,a:.7*S(t,.2,3),seed:21});c.restore();/* la cendre arrive : un front qui passe devant la neige, et ne laisse que du gris */const a=S(t,1.6,2.8);D.cendres(c,t,{n:Math.round(110*a),z:3.2,vy:70,vx:190,v:.75,a:.85*a*(1-.5*S(t,4.4,6)),seed:23});front(c,t,1.2,470,210,520,1.2,401);front(c,t,1.75,540,170,430,1.5,441)},
 /* les maisons vides : un toit cède sous sa charge */
-(c,t)=>{c.save();heurt(c,t,[[3.85,5]]);cadrer(c,CAM.i2,t);X5.lieu(c,t,{k:tremble(t,.55)});charge(c,t,3.4,28,212,343,456);c.restore();D.cendres(c,t*1.2,{n:16,z:5.5,vy:46,vx:22,v:.6,a:.6,seed:25})},
+(c,t)=>{c.save();heurt(c,t,[[3.85,5]]);cadrer(c,CAM.i2,t);X5.lieu(c,t,{k:tremble(t,.55)});charge(c,t,3.4,16,208,345,456);c.restore();D.cendres(c,t*1.2,{n:16,z:5.5,vy:46,vx:22,v:.6,a:.6,seed:25})},
 /* une autre voix : la lumière descend l'escalier, de fente en fente, jusqu'au soupirail */
 (c,t)=>{c.save();heurt(c,t,[[DE.rep,7],[DE.rep+.66,9]]);cadrer(c,CAM.i3,t);const n=.66,q=DE,m=lp(1,.3,S(t,q.ch-.5,q.ch+.6)),dit=t>q.voix&&t<q.rep-.15?.5+.5*Math.abs(Math.sin((t-q.voix)*9)*Math.sin((t-q.voix)*3.7+1)):0,re=t>q.rep?Math.max(0,Math.sin(Math.PI*cl((t-q.rep)/.62)),.9*Math.sin(Math.PI*cl((t-q.rep-.66)/.75))):0;
   X5.lieu(c,t,{nuit:n,k:tremble(t,m),sou:S(t,q.bas,q.bas+.5)*(.62+.25*dit+.38*re),d(c){q.f.forEach((a,i)=>X5.fente(c,...X5.FEN[i],passe(t,a,.34)));q.g.forEach((a,i)=>X5.fente(c,...X5.FE2[i],passe(t,a,.34)));X5.verriere(c,S(t,q.v[0]-.2,q.v[0]+.2)*(1-S(t,q.v[1]-.15,q.v[1]+.25)),1-cl((t-q.v[0])/(q.v[1]-q.v[0])));
