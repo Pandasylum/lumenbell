@@ -27,6 +27,10 @@ def main():
     # l'éclat de la cloche couvre aussi les bords d'un écran large, quand la vue recule
     e_="g.addColorStop(1,'rgba(226,232,255,0)');c.fillStyle=g;c.fillRect(-170,-140,1300,680)"
     haut=haut.replace(e_,e_.replace('-170,-140,1300,680','-420,-300,1900,1100'));bas=bas.replace(e_,e_.replace('-170,-140,1300,680','-420,-300,1900,1100'))
+    for t_ in ("*Math.sin(t*7))})`;c.fillRect(",):
+        haut=haut.replace(t_+'-170,-140,1300,680',t_+'-420,-300,1900,1100');bas=bas.replace(t_+'-170,-140,1300,680',t_+'-420,-300,1900,1100')
+    haut=haut.replace('fillRect(-190,-160,1340,740)','fillRect(-420,-300,1900,1100)');bas=bas.replace('fillRect(-190,-160,1340,740)','fillRect(-420,-300,1900,1100)')
+    haut=haut.replace('fillRect(-300,-300,1600,1100)','fillRect(-420,-300,1900,1100)');bas=bas.replace('fillRect(-300,-300,1600,1100)','fillRect(-420,-300,1900,1100)')
     # les cailloux qui dérivent (un quart des traits de l'image) : chacun est gardé en image et ne se repeint que quand il a tourné, une dizaine de fois par seconde ; il se déplace à chaque image
     r='function roc(c,x,y,z,a,i,som){';ou='haut' if r in haut else 'bas';src=un(haut if ou=='haut' else bas,r,'''const ROC={};function roc(c,x,y,z,a,i,som){const m=c.getTransform(),q=Math.min(3,Math.hypot(m.a,m.b)),n=i+(som?'s':'')+(z>6?'g':'p'),R=1.9*z+2,W=Math.ceil(2*R*q),o=ROC[n]||(ROC[n]={e:document.createElement('canvas')});
   if(o.a==null||Math.abs(a-o.a)>(z>9?.1:.2)||Math.abs(z-o.z)>.05*z||o.q!==q||Math.abs(x-o.x)>40){if(o.e.width<W)o.e.width=o.e.height=W;const g=o.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.e.width,o.e.width);g.setTransform(q,0,0,q,R*q-x*q,R*q-y*q);roc_(g,x,y,z,a,i,som);Object.assign(o,{a,z,q,x,R,W})}

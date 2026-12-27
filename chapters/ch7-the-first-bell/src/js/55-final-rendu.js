@@ -28,11 +28,11 @@ function jaugeF(neuve){const B=$('hpB'),b=B.parentNode,L=B.children,x=S.p&&S.p.f
   b.style.opacity=1-doux((d-T.t-T.vie)/.6)}
 /* ---------- le choix ---------- la dernière image de la huitième attaque reste vivante, la lumière passe (planche, A9) */
 function choixF(c,t){const x=S.p.fx,C=x.choix,F=C7F.FINAL,X=TXT[3];X.choix().forEach(([a,b],i)=>{F.CHOIX[i][0]=a;F.CHOIX[i][1]=b});F.DIRECT.tient=C.k>0?[C.i,doux(C.k)]:null;F.A9.f(c,C.t);
-  const [d,a,b]=P3C.texte,u=gt-C.o,al=doux((u-.3)/a)*doux((d-u)/b)*(C.vu?0:1);if(al>0)X.avant().forEach((l,i)=>C7P.dire(c,l,al,470+34*i,23))}
+  const [d,a,b]=P3C.texte,u=gt-C.o,al=doux((u-.3)/a)*doux((d-P3C.T0-u)/b)*(C.vu?0:1);if(al>0)X.avant().forEach((l,i)=>C7P.dire(c,l,al,470+34*i,23))}
 /* ---------- une image ---------- */
 const poseF=(c,e)=>{const E=LB.ailes.E||0;c.drawImage(e,-E,0,W+2*E,H)};
 function peintF(c,t){const p=S.p,x=p.fx,k=c.canvas.width/W,sh=LB.motion.reduced()||!LB.access.get('shake')?0:S.shake;c.setTransform(k,0,0,k,0,0);LB.mem.use('final');
-  if(!x||!x.sc){c.fillStyle='#04050f';c.fillRect(0,0,W,H);return}
+  if(!x||!x.sc||x.n!==SOMMETF.n()){c.fillStyle='#04050f';c.fillRect(0,0,W,H);return}
   c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);if(LB.ailes.E){const e=x.large||(x.large=document.createElement('canvas'));if(!TOILES_F.includes(e))TOILES_F.push(e);largeF(e).f(g=>{x.sc.f(g,x.u,t);if(x.choix)choixF(g,t)});poseF(c,e)}else{x.sc.f(c,x.u,t);if(x.choix)choixF(c,t)}LB.parfait.draw(c);c.restore();
   if(x.im){const q=(gt-x.im.t)/P3F.fondu;if(q>=1){LB.mem.zero(x.im.e);x.im=null}else{c.save();c.globalAlpha=1-q;poseF(c,x.im.e);c.restore()}}
   jaugeF();const C=x.choix;C7M.noir(c,Math.max(1-(gt-p.noir)/P2T.fondu,C&&C.fait!=null?borne((gt-C.fait-.25)/(P3F.noirS-.3)):0));

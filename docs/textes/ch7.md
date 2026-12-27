@@ -20,21 +20,31 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 14 | Phase III | Phase III |
 | 15 | The Oath | Le serment |
 | 16 | The First cannot stay his own hand. | Le Premier ne peut arrêter sa propre main. |
-| 17 | Retry | Réessayer |
-| 18 | Skip › | Passer › |
-| 19 | Start | Commencer |
-| 20 | Defeat | Défaite |
-| 21 | Restart | Recommencer |
-| 22 | Retry phase | Réessayer la phase |
-| 23 | Phase I cleared | Phase I terminée |
-| 24 | Phase II cleared | Phase II terminée |
-| 25 | Phase III cleared | Phase III terminée |
-| 26 | Continue | Continuer |
-| 27 | Victory | Victoire |
-| 28 | Play again | Rejouer |
-| 29 | Time | Temps |
-| 30 | Hits taken | Coups subis |
-| 31 | Perfects | Parfaits |
-| 32 | Best time | Meilleur temps |
-| 33 | Chapter  | Chapitre  |
-| 34 | TO WRITE | À ÉCRIRE |
+| 17 | They fall side by side, and nothing bars the way. | Ils tombent côte à côte, et plus rien ne barre la route. |
+| 18 | The last light fades, and the bells go silent. | La dernière lueur disparaît, et les cloches se taisent. |
+| 19 | Nothing can destroy the shadow. | Rien ne peut détruire l'ombre. |
+| 20 | The white light is holding it back, and it is time to choose. | La lumière blanche la tient, et il faut choisir. |
+| 21 | Wake the world. | Réveiller le monde. |
+| 22 | No one should have to keep watch alone. | Que plus personne ne veille seul. |
+| 23 | Break the seal. | Rompre le sceau. |
+| 24 | Let every chain fall. | Que toutes les chaînes tombent. |
+| 25 | Take the First's place. | Prendre la place du Premier. |
+| 26 | Carry the shadow, and the silence that comes with it. | Porter l'ombre, et le silence avec elle. |
+| 27 | Retry | Réessayer |
+| 28 | Skip › | Passer › |
+| 29 | Start | Commencer |
+| 30 | Defeat | Défaite |
+| 31 | Restart | Recommencer |
+| 32 | Retry phase | Réessayer la phase |
+| 33 | Phase I cleared | Phase I terminée |
+| 34 | Phase II cleared | Phase II terminée |
+| 35 | Phase III cleared | Phase III terminée |
+| 36 | Continue | Continuer |
+| 37 | Victory | Victoire |
+| 38 | Play again | Rejouer |
+| 39 | Time | Temps |
+| 40 | Hits taken | Coups subis |
+| 41 | Perfects | Parfaits |
+| 42 | Best time | Meilleur temps |
+| 43 | Chapter  | Chapitre  |
+| 44 | TO WRITE | À ÉCRIRE |

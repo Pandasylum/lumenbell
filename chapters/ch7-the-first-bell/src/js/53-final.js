@@ -4,9 +4,10 @@
    S.p.fx = { k l'attaque (0 à 7), A sa table, sc sa scène, u, h l'instant de notre contre, mar le marteler en cours, rate vrai pendant la suite d'un raté, fin où elle s'arrête, im la dernière image de l'attaque d'avant, choix } ; S.p.G : les gestes à venir, à l'heure du jeu. */
 let C7F=null;const TOILES_F=[];
 /* le dessin de la partie : fabriqué et cuit pièce par pièce, une par image, dans le noir ; tout est rendu en quittant la phase */
-const SOMMETF=(()=>{let L=null,i=0;
-  const ouvre=()=>{SOMMET3.rend();C7F=C7F_(TOILES_F);L=[...C7F.initF,()=>{const e=C7F.FINAL,c=document.createElement('canvas');c.width=96;c.height=54;const g=c.getContext('2d'),s=e.scene(e.A[0]('N',0,0),{d:'N',rate:0});g.setTransform(.1,0,0,.1,0,0);for(const t of [.05,4.4,9])s.f(g,t,t);LB.mem.zero(c)}];i=0};
-  return{pret(){if(!C7F){ouvre();return false}if(i<L.length){L[i++]();return i>=L.length}return true},
+const SOMMETF=(()=>{let L=null,i=0,n0=0,n=0;
+  const vide=()=>{const V=Object.entries(P3V).map(([j,z])=>[TOILES_F[n0+ +j],z]);if(V.every(([e,z])=>e&&e.width+'x'+e.height===z))for(const [e] of V)LB.mem.zero(e)};
+  const ouvre=()=>{SOMMET3.rend();n++;n0=TOILES_F.length;C7F=C7F_(TOILES_F);L=[...C7F.initF,()=>{const e=C7F.FINAL,c=document.createElement('canvas');c.width=96;c.height=54;const g=c.getContext('2d'),s=e.scene(e.A[0]('N',0,0),{d:'N',rate:0});g.setTransform(.1,0,0,.1,0,0);for(const t of [.05,4.4,9])s.f(g,t,t);LB.mem.zero(c)},vide];i=0};
+  return{n:()=>C7F?n:-1,ouvert:()=>!!C7F,charge(){},pret(){if(!C7F){ouvre();return false}if(i<L.length){L[i++]();return i>=L.length}return true},
     rend(){for(const e of TOILES_F)LB.mem.zero(e);TOILES_F.length=0;C7F=null;L=null}}})();
 LB.mem.set('final',{uses:['p3'],free:()=>SOMMETF.rend()});
 LB.esprit.guide(()=>C7F&&C7F.guide?C7F.guide():null);
@@ -15,7 +16,7 @@ const niveauF=()=>({easy:'F',normal:'N',hard:'D'})[S.dk],DIRECT0={tot:null,mal:n
 function sceneF(k,rate,o){const f=C7F.FINAL,d=niveauF(),D=f.DIRECT;Object.assign(D,DIRECT0,o||{},{perdu:LB.choixVharos()==='sacrifier'?1:0,jauge:0,calme:LB.motion.reduced()||!LB.access.get('shake')?1:0,tient:null,ailes:LB.ailes.E||0});
   const A=f.A[k](d,rate,D.perdu);if(!rate){A.viv=vivF;for(const b of A.beats)if(b.k==='mart')duelF(b)}return{A,sc:f.scene(A,{d,rate})}}
 function attaqueF(k){const p=S.p,x=p.fx,avant=x.sc?x:null;if(avant)x.im=imageF();
-  Object.assign(x,sceneF(k,0),{k,u:0,mar:null,rate:false,rend:false,t0:gt,remis:null,fin:null});x.h=x.A.h;p.F=x.sc.F;p.sons=C7F.FINAL.sons(p.F);p.coups=[];S.dome.t0=null;S.dome.brise=null;S.pl=LB.hero.create();LB.parfait.fin();LB.contre.reset();
+  Object.assign(x,sceneF(k,0),{k,n:SOMMETF.n(),u:0,mar:null,rate:false,rend:false,t0:gt,remis:null,fin:null});x.h=x.A.h;p.F=x.sc.F;p.sons=C7F.FINAL.sons(p.F);p.coups=[];S.dome.t0=null;S.dome.brise=null;S.pl=LB.hero.create();LB.parfait.fin();LB.contre.reset();
   p.G=x.A.beats.map((b,i)=>{const g={k:b.k,b,i,res:null,t:0};if(b.k==='tenir')Object.assign(g,{ta:b.coups[0],tb:b.t,vortex:!!b.rel,autour:k!==3});if(b.k==='mart')g.m={n:b.tc.length,but:0};return g});heuresF();syncF()}
 /* les gestes à l'heure du jeu : la scène peut s'être arrêtée ou avoir couru */
 function heuresF(){const p=S.p,u=p.fx.u;for(const g of p.G){if(g.res)continue;g.t=gt+g.b.t-u;if(g.k==='tenir'){g.a=gt+g.ta-u;g.b1=gt+g.tb-u}if(g.k==='percer'){g.o=g.t-P3F.percer[0];g.fin=LOIN}}}
@@ -64,8 +65,11 @@ function contreF(){const p=S.p,x=p.fx;x.rend=true;LB.parfait.contre(false);LB.fe
   x.jauge=gt;S.gagne=true;LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:true});syncF()}
 /* ---------- la partie ---------- */
 function ouvreF(){S.p=neufP();S.p.fx={k:-1,sc:null,u:0,jauge:null,choix:null};S.p.noir=gt;S.bossHp=S.bossMax;S.gagne=false;S.bd=Object.assign({},S.bd,{rages3:[]});S.dome=LB.tenir.neuf({fatigue:()=>LOIN,bris:()=>son('casse')});vies()}
+/* revenu du menu : le dessin a été rendu puis refait ; l'attaque en cours recommence, le choix se retrouve où il était */
+function reprendF(){const p=S.p,x=p.fx,C=x.choix,k=x.k;x.sc=x.im=x.toile=x.large=null;p.noir=gt;attaqueF(k);if(C){x.u=x.sc.len-P3F.fini;p.G=[];p.sons=[]}else x.jauge=null}
 function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF();if(!SOMMETF.pret()){gt-=dt;return}const p=S.p,x=p.fx,e=gt-S.t0;
-  if(S.mode==='intro'||S.mode==='card'&&!x.sc)return;
+  if(S.mode==='intro')return carteEntree();if(S.mode==='card'&&!x.sc)return;
+  if(x.sc&&x.n!==SOMMETF.n())reprendF();
   if(!x.sc){p.noir=gt;attaqueF(p.depart||0)}
   if(S.mode==='dead'){x.u=Math.min(x.fin,x.u+dt);sonneP(x.u);if(e>=TPS.mort)carteDefaite();return}
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);if(x.choix)return avanceC(dt);
@@ -93,3 +97,5 @@ const finChoisie=v=>{const k=LB.key('fin');if(v)LB.store.set(k,v);return LB.stor
 function finitC(v){finChoisie(v);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
 /* la musique suit l'image (64-music.js) */
 const syncF=o=>MUSIQUE.final(o);
+/* la partie s'inscrit (40-parties.js) : elle se joue sans le moteur du Premier */
+PARTIES[3]={...PARTIES[1],kit:()=>C7F,lieu:()=>SOMMETF,mem:'final',avance:avanceF,peint:(c,t)=>peintF(c,t),bouton:appuieF};

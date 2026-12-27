@@ -1,6 +1,6 @@
 // Chapitre VII, phase III, première partie (l'Umbryn), en temps simulé : node tests/ch7-p3.js [easy|normal|hard ...]   Sortie attendue : errs []
 // Les rages, l'ultime, le Facile et le Difficile attendent leur lot : les trois difficultés jouent les mêmes sorts. Par difficulté : 1. un joueur qui réussit tout vide sa jauge sans perdre un PV, en voyant les six sorts, deux par enchaînement au plus ; 2. un joueur qui ne touche à rien perd un PV par geste jusqu'à la défaite, puis reprend la phase, PV rendus.
-// En Normal : 3. chaque suite et chaque sort seul, réussi, puis dans tous ses ratés (sans dôme, trop tôt, trop tard, nœud manqué, colonne pas martelée) : 1 PV par geste raté, aucun contre, aucun fil cassé ; 4. chaque contre casse son fil et lui seul ; 5. l'entrée va jusqu'à sa carte ; 6. menu puis retour. Les façons de rater un tenir, au dixième de seconde : tests/tenirs.js.
+// En Normal : 3. chaque suite et chaque sort seul, réussi, puis dans tous ses ratés (sans dôme, trop tôt, trop tard, nœud manqué, colonne pas martelée) : 1 PV par geste raté, aucun contre, aucun fil cassé ; 4. chaque contre casse son fil et lui seul ; 5. l'entrée va jusqu'à sa carte ; 6. menu puis retour ; 7. l'enchaînement des trois parties (40-parties.js), avec la première jouée trois fois tant que les autres ne sont pas inscrites : pas de carte entre elles, PV gardés en 2, rendus en 3, reprise en 1 (en 3 en Facile), la phase n'est gagnée qu'à la dernière. Les façons de rater un tenir, au dixième de seconde : tests/tenirs.js.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
 const GRAINE=7;
@@ -39,5 +39,14 @@ function robot(){window.robot=async(o)=>{const Z=window.__lbTest.chap,S=()=>Z.S(
       /* le fil cassé pend, puis un neuf descend quand le même sort revient */r=await joue({joue:1,cas:'tient',tours:2},['nueeS']);dit('nueeS deux fois',r,r.perdus===0&&r.perte>1&&r.fils==='1');
       r=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;Z.commence('normal',true);Z.entre(3);await window.ici(()=>Z.SOMMET3.pret());await window.__avance(1500);const a=Z.S().mode;await window.__avance(2500);return[a,Z.S().mode].join(' ')});dit("l'entrée",r,r==='intro card')}
     r=await pg.evaluate(async d=>{const Z=window.__lbTest.chap;await window.va(d,['nueeS']);await window.__avance(1500);/* personne ne joue : en Difficile, la nuée entière nous abat */const avant=Z.S().mode+Z.S().hp;Z.menu();await window.__avance(300);const rendu=!Z.C7U.SL.C;document.getElementById('resume')?.click();Z.LB.menu.hide();Z.S().paused=false;await window.__avance(50);await window.ici(()=>Z.SOMMET3.pret());await window.__avance(500);return[Z.S().mode,rendu,!!Z.C7U.SL.C,avant].join(' ')},d);dit('menu',r,/^play true true play[1-9]/.test(r));
+    r=await pg.evaluate(async d=>{const Z=window.__lbTest.chap,P=Z.PARTIES,vraies=P.slice(),S=()=>Z.S(),l=[];P.length=2;P[2]={...P[1]};P[3]={...P[1]};let cartes=0;const montre=Z.LB.card.show;Z.LB.card.show=o=>{cartes++;return montre.call(Z.LB.card,o)};
+      const gagne=async()=>{const s=S();s.p.force=['nueeS'];s.bossHp=1;await window.robot({joue:1,tours:9,max:40});const v=S();for(let i=0;i<60&&S()===v&&v.mode==='ko';i++)await window.__avance(100)},
+        /* l'entrée de la partie, puis le combat */pret=async()=>{await window.ici(()=>Z.SOMMET3.pret());for(let i=0;i<60&&S().mode==='intro';i++)await window.__avance(100)};
+      await window.va(d);S().hp=2;S().hits=4;cartes=0;await gagne();await pret();l.push([S().mode,S().part,S().hp,S().hits,S().bossHp===S().bossMax,cartes].join());
+      S().hp=1;await window.robot({max:60});await window.__avance(6000);l.push(S().mode);Z.reessaie();await window.__avance(200);l.push([S().mode,S().part,S().hp===S().hpMax].join());
+      await gagne();await pret();S().hp=1;await gagne();await pret();l.push([S().mode,S().part,S().hp===S().hpMax].join());
+      S().hp=1;await window.robot({max:60});await window.__avance(6000);Z.reessaie();await window.__avance(200);l.push(S().mode+S().part);
+      for(let i=0;i<3&&S().mode==='play';i++){await gagne();await pret()}l.push([S().mode,S().part].join());Z.LB.card.show=montre;P.length=0;P.push(...vraies);return l.join(' ')},d);
+    dit('les trois parties',r,r==='play,2,2,4,true,0 card play,1,true play,3,true play'+(d==='easy'?3:1)+' card,3');
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();
