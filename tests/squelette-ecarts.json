@@ -156,7 +156,7 @@
  },
  "ch7": {
   "jeu": {
-   "phase1 calques": 215,
+   "phase1 calques": 118,
    "phase1 clarte": 43,
    "phase1 criard": 4.9,
    "phase1 mpx": 17,
@@ -255,16 +255,52 @@
    "copie 13-umbryn.js = ch6/14-decors.js": 134,
    "copie 13-umbryn.js = ch6/17-pousse.js": 13,
    "copie 13-umbryn.js = shared/33-lointains.js": 2,
+   "copie 14-umbryn-final.js = ch1/27-ultimes-kit.js": 7,
+   "copie 14-umbryn-final.js = ch4/08-matieres.js": 26,
+   "copie 14-umbryn-final.js = ch5/08-matieres.js": 8,
+   "copie 14-umbryn-final.js = ch5/89-cine-breche.js": 67,
+   "copie 14-umbryn-final.js = ch6/11-chaine.js": 23,
+   "copie 14-umbryn-final.js = ch6/11-kit6.js": 44,
+   "copie 14-umbryn-final.js = ch6/12-blessures.js": 10,
+   "copie 14-umbryn-final.js = ch6/12-etoffes.js": 46,
+   "copie 14-umbryn-final.js = ch6/12-fente.js": 7,
+   "copie 14-umbryn-final.js = ch6/12-memoire.js": 10,
+   "copie 14-umbryn-final.js = ch6/13-vharos.js": 96,
+   "copie 14-umbryn-final.js = ch6/14-bati.js": 36,
+   "copie 14-umbryn-final.js = ch6/14-decors.js": 134,
+   "copie 14-umbryn-final.js = ch6/17-pousse.js": 13,
+   "copie 14-umbryn-final.js = shared/33-lointains.js": 2,
    "pièce LB.foudre": 1,
    "copie 60-menu-dessin.js = ch4/08-matieres.js": 3,
    "copie 60-menu-dessin.js = ch5/61-menu-scene.js": 7,
    "copie 60-menu-dessin.js = shared/33-lointains.js": 2,
    "texte à écrire": 3,
    "vortex 10-montee.js": 2,
-   "vortex 11-premier.js": 1
+   "vortex 11-premier.js": 1,
+   "copie 14-umbryn2.js = ch1/27-ultimes-kit.js": 7,
+   "copie 14-umbryn2.js = ch2/48-p3-dessin.js": 58,
+   "copie 14-umbryn2.js = ch2/48-p3-meduse.js": 57,
+   "copie 14-umbryn2.js = ch2/48-p3-tentacule.js": 24,
+   "copie 14-umbryn2.js = ch4/08-matieres.js": 27,
+   "copie 14-umbryn2.js = ch4/40-p3-outils.js": 6,
+   "copie 14-umbryn2.js = ch4/44-p3-boss.js": 65,
+   "copie 14-umbryn2.js = ch5/08-matieres.js": 8,
+   "copie 14-umbryn2.js = ch5/89-cine-breche.js": 67,
+   "copie 14-umbryn2.js = ch6/11-chaine.js": 23,
+   "copie 14-umbryn2.js = ch6/11-kit6.js": 44,
+   "copie 14-umbryn2.js = ch6/12-blessures.js": 10,
+   "copie 14-umbryn2.js = ch6/12-etoffes.js": 34,
+   "copie 14-umbryn2.js = ch6/12-fente.js": 7,
+   "copie 14-umbryn2.js = ch6/12-memoire.js": 10,
+   "copie 14-umbryn2.js = ch6/13-vharos.js": 95,
+   "copie 14-umbryn2.js = ch6/14-bati.js": 36,
+   "copie 14-umbryn2.js = ch6/14-decors.js": 134,
+   "copie 14-umbryn2.js = ch6/17-pousse.js": 29,
+   "copie 14-umbryn2.js = shared/33-lointains.js": 3
   },
   "avis": {
-   "demi-tour 10-montee.js": 2
+   "demi-tour 10-montee.js": 2,
+   "demi-tour 14-umbryn-final.js": 4
   }
  }
 }

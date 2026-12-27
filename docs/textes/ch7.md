@@ -12,7 +12,7 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 6 | The Tower Remembers | La tour se souvient |
 | 7 | The portraits are well kept, and they bring back old memories. But when the Watcher walks up to the first one, the canvas starts to move. | Les portraits, bien entretenus, rappellent d'anciens souvenirs. Mais quand le Veilleur approche du premier, la toile se met à bouger. |
 | 8 | The portraits go still again. But higher up, a bell starts to ring, as if calling the Watcher to come up. | Les portraits retrouvent leur calme. Mais plus haut, une cloche se met à sonner, comme pour inviter le Veilleur à monter. |
-| 9 | The Watcher falls on the stairs. None of the portraits look away. | Le Veilleur tombe dans l'escalier. Aucun portrait ne détourne les yeux. |
+| 9 | The Watcher falls beneath the portraits. Not one of them looks away. | Le Veilleur tombe au pied des portraits. Aucun ne détourne les yeux. |
 | 10 | Phase II | Phase II |
 | 11 | The First | Le Premier |
 | 12 | At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for him. | Au sommet, un vieil homme est assis au pied de son propre portrait. Quand il voit la lanterne du Veilleur, il se lève, comme s'il l'attendait. |
@@ -26,21 +26,30 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 20 | The First cannot stop his own hand. | Le Premier ne peut arrêter sa propre main. |
 | 21 | They fall side by side, and nothing stands in the way anymore. | Ils tombent côte à côte, et plus rien ne barre la route. |
 | 22 | The last light fades, and the bells go silent. | La dernière lueur disparaît, et les cloches se taisent. |
-| 23 | Retry | Réessayer |
-| 24 | Skip › | Passer › |
-| 25 | Start | Commencer |
-| 26 | Defeat | Défaite |
-| 27 | Restart | Recommencer |
-| 28 | Retry phase | Réessayer la phase |
-| 29 | Phase I cleared | Phase I terminée |
-| 30 | Phase II cleared | Phase II terminée |
-| 31 | Phase III cleared | Phase III terminée |
-| 32 | Continue | Continuer |
-| 33 | Victory | Victoire |
-| 34 | Play again | Rejouer |
-| 35 | Time | Temps |
-| 36 | Hits taken | Coups subis |
-| 37 | Perfects | Parfaits |
-| 38 | Best time | Meilleur temps |
-| 39 | Chapter  | Chapitre  |
-| 40 | TO WRITE | À ÉCRIRE |
+| 23 | “You must hold on.” | « Tu dois tenir. » |
+| 24 | Nothing can destroy the shadow. | Rien ne peut détruire l'ombre. |
+| 25 | The white light is holding it back, and it is time to choose. | La lumière blanche la tient, et il faut choisir. |
+| 26 | Wake the world. | Réveiller le monde. |
+| 27 | No one should have to keep watch alone. | Que plus personne ne veille seul. |
+| 28 | Break the seal. | Rompre le sceau. |
+| 29 | Let every chain fall. | Que toutes les chaînes tombent. |
+| 30 | Take the First's place. | Prendre la place du Premier. |
+| 31 | Carry the shadow, and the silence that comes with it. | Porter l'ombre, et le silence avec elle. |
+| 32 | Retry | Réessayer |
+| 33 | Skip › | Passer › |
+| 34 | Start | Commencer |
+| 35 | Defeat | Défaite |
+| 36 | Restart | Recommencer |
+| 37 | Retry phase | Réessayer la phase |
+| 38 | Phase I cleared | Phase I terminée |
+| 39 | Phase II cleared | Phase II terminée |
+| 40 | Phase III cleared | Phase III terminée |
+| 41 | Continue | Continuer |
+| 42 | Victory | Victoire |
+| 43 | Play again | Rejouer |
+| 44 | Time | Temps |
+| 45 | Hits taken | Coups subis |
+| 46 | Perfects | Parfaits |
+| 47 | Best time | Meilleur temps |
+| 48 | The End | Fin |
+| 49 | Chapter  | Chapitre  |

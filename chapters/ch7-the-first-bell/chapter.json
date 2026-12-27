@@ -113,6 +113,10 @@
       "fichier": "musique-c7-p3-1",
       "groupe": "phase3"
     },
+    "musique-p3-3": {
+      "fichier": "musique-c7-p3-3",
+      "groupe": "final"
+    },
     "orbe": "phase1",
     "pages-c4": "phase1",
     "pas-feuilles-c3": "phase1",
@@ -134,6 +138,7 @@
     "vent-froid": "phase1",
     "verre-brise-c23": "heurts",
     "voix-c7-approche": "phase2",
+    "voix-c7-tenir": "final",
     "voix-rage": "sommet"
   },
   "images": "images"

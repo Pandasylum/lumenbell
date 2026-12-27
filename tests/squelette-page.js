@@ -21,7 +21,7 @@ function espion(){
   /* calques vivants */
   const vus=new Set(),ce=document.createElement.bind(document);
   document.createElement=(t,...a)=>{const e=ce(t,...a);if(String(t).toLowerCase()==='canvas')vus.add(new WeakRef(e));return e};
-  M.calques=()=>{let mo=0;for(const r of vus){const c=r.deref();if(!c)vus.delete(r);else if(!c.isConnected)mo+=c.width*c.height*4/1048576}return mo};
+  M.calques=()=>{let mo=0;for(const r of vus){const c=r.deref();if(!c)vus.delete(r);else if(!c.isConnected&&!c.cuis)mo+=c.width*c.height*4/1048576}return mo};   /* cuis : calque pas encore cuit, sans pixels ; le lire le cuirait */
   /* sons fabriqués : oscillateur, ou bruit (tampon rempli par le code et non décodé d'un fichier) */
   const deco=new WeakSet(),B=BaseAudioContext.prototype,d=B.decodeAudioData;
   B.decodeAudioData=function(buf,ok,ko){return d.call(this,buf,b=>{deco.add(b);ok&&ok(b)},ko)};
@@ -60,7 +60,7 @@ const FINS={
   ch4:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3naissance',3,"passage3('naissance')"],['p3lune',0,"passage3('lune')"],['p3out',0,'G3().sg.contre={t:0,th:0};S.bossHp=1;frappe3()'.replace('G3()','S.g3'),true]]},
   ch5:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'S.bossHp=0;gagne()'],['p2out',2,'S.bossHp=0;gagne()'],['p3mid',3,'S.jeu.T=S.jeu.T||{p:pU1()};passe3()'],['p3out',0,'S.bossHp=0;gagne()',true]]},
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
-  ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph<2||lieuP().pret()',va:n=>`entre(${n});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3out',3,'S.bossHp=1;frappeP({n:1})',true]]},
+  ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph<2||lieuP().pret()',va:n=>`entre(${Math.floor(n)},null,false,${n%1?2:1});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier ; 3.5 : la deuxième partie de la phase III ; la troisième finit sur le choix, sans scène (tests/ch7-p3-final.js) */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3mid1',3,'S.bossHp=1;frappeP({n:1})'],['p3mid2',3.5,'S.bossHp=1;frappeP({n:1})']]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
