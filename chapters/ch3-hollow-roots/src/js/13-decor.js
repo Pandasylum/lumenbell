@@ -149,7 +149,7 @@ function* paintWood(c){
 /* ---- la tour des Racines : même silhouette, trois pans, pierres par paquets, lierre, racines qui la tiennent ---- */
 const HB=84,HT=57,YT=TB-315,YC=TB-338,HC=66,hw=y=>HT+(HB-HT)*(y-YT)/(TB-YT),fx=(f,y)=>TX+f*hw(y);
 const nichePath=()=>{const p=new Path2D(),TK=2.1;p.moveTo(TX-9*TK,TB+4);p.lineTo(TX-9*TK,TB-58*TK);p.quadraticCurveTo(TX,TB-74*TK,TX+9*TK,TB-58*TK);p.lineTo(TX+9*TK,TB+4);p.closePath();return p};
-const baie=()=>{const a0=TP(TX-11,-128),a1=TP(TX-11,-150),a2=TP(TX,-166),a3=TP(TX+11,-150),a4=TP(TX+11,-128),p=new Path2D();p.moveTo(...a0);p.lineTo(...a1);p.quadraticCurveTo(...a2,...a3);p.lineTo(...a4);p.closePath();return p};
+const baie=()=>{/* droite, comme l'ouverture bâtie (ouvre3) */const [x0,y0]=TP(TX-11,-128),w=TX-x0,y1=TP(TX,-150)[1],y2=TP(TX,-166)[1],p=new Path2D();p.moveTo(TX-w,y0);p.lineTo(TX-w,y1);p.quadraticCurveTo(TX,y2,TX+w,y1);p.lineTo(TX+w,y0);p.closePath();return p};
 function lierre(c,pts,seed,k){const r=rn(seed),P=cour(pts.map(p=>[p[0],p[1],0]),Math.round(pts.length*7));c.strokeStyle=mix(C.mousse[0],C.fg[0],.5);c.lineWidth=1.8;const s=new Path2D();suite(s,P,true);c.stroke(s);
   P.forEach((q,i)=>{for(let j=0;j<2;j++){const a=r()*TAU,z=(3.2+r()*3.4)*(k||1)*(1-.35*i/P.length),x=q[0]+(r()-.5)*9*(k||1),y=q[1]+(r()-.5)*5;c.fillStyle=C.mousse[r()<.45?0:r()<.8?1:2];c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a-.8)*z,y+Math.sin(a-.8)*z,x+Math.cos(a)*z*1.5,y+Math.sin(a)*z*1.5);c.quadraticCurveTo(x+Math.cos(a+.8)*z,y+Math.sin(a+.8)*z,x,y);c.fill()}})}
 /* une ouverture bâtie dans la face de la tour : claveaux en relief et leur ombre, épaisseur du mur vue du côté gauche, qui prend la lune, assises du tableau, appui qui déborde.

@@ -43,7 +43,7 @@ const CINE3=(()=>{
   /* ---- lanterne du pied de la tour : potence de fer forgé, laiton, verre à quatre pans ---- */
   const LP=SC3.LP,FL=[LP.x,LP.y+18*LP.s];
   function lanterne(c,lit,t){const s=LP.s,q=Math.sin(t*1.1)*.03;c.save();c.translate(LP.x,LP.y);c.scale(s,s);
-    el(c,-6,72,20,4,'rgba(8,26,34,.42)');const Fe=['#24363c','#142329','#5f7f7a'],La=['#a87c3a','#6a4a22','#f0cf85'];
+    el(c,-6,72,20,4,'rgba(8,26,34,.42)');const Fe=['#31474c','#22343a','#58756f'],La=['#a87c3a','#6a4a22','#f0cf85'];
     f(c,[[-12,72],[-9,66],[9,66],[12,72]],Fe[0]);f(c,[[2,66],[9,66],[12,72],[2,72]],Fe[2]);f(c,[[-7,66],[-4,60],[4,60],[7,66]],Fe[1]);
     f(c,[[-3,62],[-2.2,40],[2.2,40],[3,62]],Fe[0]);f(c,[[.8,62],[.8,40],[2.2,40],[3,62]],Fe[2]);f(c,[[-4.4,52],[4.4,52],[4.4,55.4],[-4.4,55.4]],La[0]);f(c,[[-4.4,52],[4.4,52],[4.4,53],[-4.4,53]],La[2]);
     /* volutes */
@@ -60,8 +60,10 @@ const CINE3=(()=>{
   const napL=a=>['nL2',LP.x,466,190,46,['rgba(255,206,122,.5)','rgba(248,184,108,.32)','rgba(226,156,96,.17)'],a];
   /* ---- racines qui bâillonnent la cloche (planche validée c3-visibles) ---- */
   /* bride : les racines qui étranglent la cloche ont un avant et un après. g : 0 absentes, 1 serrées ; elles descendent de la voûte, puis s'y retirent */
-  const bride=(c,t,g,peur)=>{if(g<=0)return;c.save();{const q=DV.baie(),a=TP(TX,-128)[1];q.rect(TX-46,a-14,92,110);c.clip(q)}const C=DV.pal(),T=[C.mid[0],C.fg[1],C.mid[2]],p=TP(TX,-150),y0=p[1]-22,s=Math.sin(t*.7)*1.2;
-    const L=[[[-30,-8,7],[-24,14,8],[-12,34,7],[6,44,6],[22,58,4],[27,76,1]],[[26,-12,8],[24,10,8],[16,28,7],[-2,40,6],[-20,54,4.4],[-28,74,2.6],[-26,92,1]],[[-10,-14,6],[-8,8,6],[-3,26,5],[-8,48,4],[2,68,3],[-3,92,1]],[[12,-14,5],[10,6,5],[14,26,4.4],[9,50,3.4],[15,70,2.4],[11,86,1]]],av=i=>sm(clp(g*1.45-[0,.12,.3,.42][i],0,1));
+  /* la voûte ne bouge pas quand la cloche tire : on découpe avant de tirer (nu : déjà découpé) */
+  const voute=c=>{const q=DV.baie(),a=TP(TX,-128)[1];q.rect(TX-46,a-30,92,126);c.clip(q)};
+  const bride=(c,t,g,peur,nu)=>{if(g<=0)return;c.save();if(!nu)voute(c);const C=DV.pal(),T=[C.mid[0],C.fg[1],C.mid[2]],p=TP(TX,-150),y0=p[1]-22,s=Math.sin(t*.7)*1.2;
+    const L=[[[-48,-20,8],[-24,14,8],[-12,34,7],[6,44,6],[22,58,4],[27,76,1]],[[46,-24,9],[25,10,8],[16,28,7],[-2,40,6],[-20,54,4.4],[-28,74,2.6],[-26,92,1]],[[-10,-14,6],[-8,8,6],[-3,26,5],[-8,48,4],[2,68,3],[-3,92,1]],[[12,-14,5],[10,6,5],[14,26,4.4],[9,50,3.4],[15,70,2.4],[11,86,1]]],av=i=>sm(clp(g*1.45-[0,.12,.3,.42][i],0,1));
     L.forEach((K,i)=>{const e=av(i);if(e<=.03)return;const n=K.length-1,m=e*n,k=Math.min(n-1,Math.floor(m)),f=m-k,Q=K.slice(0,k+1);if(e<1)Q.push([lerp(K[k][0],K[k+1][0],f),lerp(K[k][1],K[k+1][1],f),1]);else Q.push(K[n]);const z=1-e,
         W=Q.map((q,j)=>{const d=e<1?(Q.length-1-j):9;return[TX+q[0]+s*j*.18*(i%2?1:-1)+z*7*Math.sin(t*9+j*1.3+i)*(j/n)+(peur||0)*Math.sin(t*38+i)*.9,y0+q[1],q[2]*Math.min(1,d?.55+.45*Math.min(1,d/1.5):1)]});if(W.length<2)return;if(W.length===2)W.splice(1,0,[(W[0][0]+W[1][0])/2+1,(W[0][1]+W[1][1])/2,(W[0][2]+W[1][2])/2]);DV.bois(c,W,18,T,{seed:300+i,rim:.75,vei:3,w:1.1,s:1})});
     const r=rn(44);for(let i=0;i<9;i++){const x=TX-26+r()*52,y=y0+4+r()*66,a=r()*TAU,z=(4+r()*3)*sm(clp((g*1.45-.45-(y-y0)/160)*4,0,1));if(z<.4)continue;c.fillStyle=C.mousse[i%3];c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a-.8)*z,y+Math.sin(a-.8)*z,x+Math.cos(a)*z*1.5,y+Math.sin(a)*z*1.5);c.quadraticCurveTo(x+Math.cos(a+.8)*z,y+Math.sin(a+.8)*z,x,y);c.fill()}c.restore()};
@@ -116,7 +118,7 @@ intro[2]=(p,t,lt,st,c)=>{cam(c,[[0,2.75,TX+4,136],[.8,2.95,TX,132],[2.6,3.1,TX,1
   const ti=CT.c.tir.reduce((z,a,i)=>z+bmp(lt-a,.09,.5)*[1,.8,.45][i],0),vb=CT.c.tir.reduce((z,a)=>z+(lt>a&&lt<a+.45?Math.sin((lt-a)*70)*(1-(lt-a)/.45):0),0),cy=TP(TX,-150)[1];
   scene(c,t,{noSonneur:true});
   /* la cloche tire d'un côté, puis de l'autre ; les racines se tendent */
-  c.save();c.translate(TX+(vb*1.4+ti*3)*(lt>1.7&&lt<2.25?-1:1),cy);c.scale(1-.05*ti,1+.035*ti);c.rotate(ti*.05*(lt>1.7&&lt<2.25?-1:1));c.translate(-TX,-cy);bride(c,t,clp((lt+.06)/CT.c.prend,0,1),ti*.8);c.restore();
+  c.save();voute(c);c.translate(TX+(vb*1.4+ti*3)*(lt>1.7&&lt<2.25?-1:1),cy);c.scale(1-.05*ti,1+.035*ti);c.rotate(ti*.05*(lt>1.7&&lt<2.25?-1:1));c.translate(-TX,-cy);bride(c,t,clp((lt+.06)/CT.c.prend,0,1),ti*.8,1);c.restore();
   CT.c.tir.forEach((a,i)=>{const k=[1,.8,.4][i];poudre(c,TX,cy+44,(lt-a-.05)*1.1,.36*k,61+i,'120,130,120');eclat(c,TX+(i%2?-22:22),cy+38,lt-a-.04,6*k|0,['#3a2f22','#6d5236','#4d6a3a'],60*k,71+i,cy+190)});
   /* une feuille arrachée tombe de la baie jusqu'au Sonneur : la caméra la suit */
   {const u=w(lt,...CT.c.feuille);if(u>0&&u<1){const x=lerp(TX+14,SON.x-120,sm(u))+Math.sin(u*13)*16,y=lerp(cy+34,SON.y-6,Math.pow(u,1.25));c.save();c.translate(x,y);c.rotate(Math.sin(u*13)*.9);c.scale(1,.5+.5*Math.abs(Math.cos(u*10)));f(c,[[-6,0],[0,-4.4,6,0],[0,4.4,-6,0]],'#7c8a46');tr(c,[[-6,0],[5,0]],'#4d6a3a',.9);c.restore()}}
