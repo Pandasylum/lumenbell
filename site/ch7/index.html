@@ -4826,7 +4826,7 @@ const SFX={
   glaceL:['glace-lance-c4',0.6,1],serre:['chaine-arme',0.65,1],bloc:['chute-bloc',0.7,1],fer:['garde-claque',0.6,0.8],vent:['vent-froid',0.55,1],gronde:['grondement-c1',0.65,1],
   cassure:['fracas-c1',0.7,1],ailes:['ailes',0.65,1],obsi:['verre-brise-c23',0.5,0.8],souffleD:['feu-jet',0.6,0.85],dragon:['creature',0.6,0.8],fantome:['orbe',0.4,1],
   lanterne:['allumage',0.6,1],perce:['rayon',0.6,1],coupF:['foudre-c1',0.7,1],coupL:['contre-onde',0.75,1],pousse:['contre-leger',0.5,1],elan:['veilleur-esquive',0.7,1],
-  premier1:['voix-c7-approche',1,1]};
+  premier1:['voix-c7-approche',1,1], premier2:['voix-c7-tenir',1,1]};
 const SFX2={arret:['bloquer',.1],touche:['encaisser',.15]};
 const son=(k,v,r)=>{const s=SFX[k],d=SFX2[k];if(d)LB.audio.play(d[0],{vol:d[1]*(v==null?1:v),rate:r||1});return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};
 const HY=432;   
@@ -22432,6 +22432,7 @@ const P3F={
   fini:.02,
   jauge:{t:.55,ec:.09,g:640,vie:1.3}, 
   bande:1.94,                         
+  voix:{k:6,t:1.15,d:2.4,a:.3,b:.4,creux:[.3,1.5]},   
   noirS:.9};                          
 const P3C={texte:[5.4,.6,.5],tient:1.5,vide:.45,lit:1.05,T0:1.3,D:3.9,zones:[[813,88,125,110],[434,452,82,64],[297,346,84,84]],noms:['partager','briser','porter']};
 const P3M={debuts:[0,11.25,21.6,33.12,47.05,61.53,75.78,89.98],choix:111.91,fin:127.5};
@@ -22449,7 +22450,7 @@ const niveauF=()=>({easy:'F',normal:'N',hard:'D'})[S.dk],DIRECT0={tot:null,mal:n
 function sceneF(k,rate,o){const f=C7F.FINAL,d=niveauF(),D=f.DIRECT;Object.assign(D,DIRECT0,o||{},{perdu:LB.choixVharos()==='sacrifier'?1:0,jauge:0,calme:LB.motion.reduced()||!LB.access.get('shake')?1:0,tient:null,ailes:LB.ailes.E||0});
   const A=f.A[k](d,rate,D.perdu);if(!rate){A.viv=vivF;for(const b of A.beats)if(b.k==='mart')duelF(b)}return{A,sc:f.scene(A,{d,rate})}}
 function attaqueF(k){const p=S.p,x=p.fx,avant=x.sc?x:null;if(avant)x.im=imageF();SOMMETF.passe(k);
-  Object.assign(x,sceneF(k,0),{k,n:SOMMETF.n(),u:0,mar:null,rate:false,rend:false,t0:gt,remis:null,fin:null});x.h=x.A.h;p.F=x.sc.F;p.sons=C7F.FINAL.sons(p.F);p.coups=[];S.dome.t0=null;S.dome.brise=null;S.pl=LB.hero.create();LB.parfait.fin();LB.contre.reset();
+  Object.assign(x,sceneF(k,0),{k,n:SOMMETF.n(),u:0,mar:null,rate:false,rend:false,dit:false,t0:gt,remis:null,fin:null});x.h=x.A.h;p.F=x.sc.F;p.sons=C7F.FINAL.sons(p.F);p.coups=[];S.dome.t0=null;S.dome.brise=null;S.pl=LB.hero.create();LB.parfait.fin();LB.contre.reset();
   p.G=x.A.beats.map((b,i)=>{const g={k:b.k,b,i,res:null,t:0};if(b.k==='tenir')Object.assign(g,{ta:b.coups[0],tb:b.t,vortex:!!b.rel,autour:k!==3});if(b.k==='mart')g.m={n:b.tc.length,but:0};return g});heuresF();syncF()}
 function heuresF(){const p=S.p,u=p.fx.u;for(const g of p.G){if(g.res)continue;g.t=gt+g.b.t-u;if(g.k==='tenir'){g.a=gt+g.ta-u;g.b1=gt+g.tb-u}if(g.k==='percer'){g.o=g.t-P3F.percer[0];g.fin=LOIN}}}
 function largeF(e){const w=LB.ailes.rw(toile),h=toile.height,k=toile.width/W,E=LB.ailes.E||0;if(e.width!==w||e.height!==h){e.width=w;e.height=h}const g=e.getContext('2d');return{g,f(d){g.setTransform(k,0,0,k,E*k,0);g.globalAlpha=1;d(g)}}}
@@ -22498,6 +22499,7 @@ function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF(); if(!S.p.fx.sc&&TOILES_F.k>(S.p
   if(S.mode!=='play')return;S.runT+=dt;LB.hero.step(S.pl,dt);if(x.choix)return avanceC(dt);
   pasF(dt);sonneP(x.u);if(x.blesse&&gt>=x.blesse.t)blesseF(x.blesse.g);if(S.mode!=='play')return;
   if(!x.rate){jugeF();if(S.mode!=='play')return;if(!x.rend&&!x.rate&&!suivantP()&&x.u>=x.h)contreF()}
+  if(x.rend&&!x.dit&&x.k===P3F.voix.k&&x.u>=x.h+P3F.voix.t){x.dit=true;son('premier2');MUSIQUE.creux(...P3F.voix.creux)}
   if(x.u>=(x.fin!=null?x.fin:x.sc.len-P3F.fini)-1e-6)x.rate?attaqueF(x.k):x.k<7?attaqueF(x.k+1):S.d.trial?bilan():ouvreC()}
 let visee=null;
 {const ec=$('c'),ou=e=>{const r=ec.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*W,Y=(e.clientY-r.top)/r.height*H;return P3C.zones.findIndex(([x,y,a,b])=>Math.hypot((X-x)/a,(Y-y)/b)<=1)};
@@ -22550,6 +22552,7 @@ function peintF(c,t){const p=S.p,x=p.fx,k=c.canvas.width/W,sh=LB.motion.reduced(
   c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);if(LB.ailes.E){const e=x.large||(x.large=document.createElement('canvas'));if(!TOILES_F.includes(e)){e.__g=1;TOILES_F.push(e)}largeF(e).f(g=>{x.sc.f(g,x.u,t);if(x.choix)choixF(g,t)});poseF(c,e)}else{x.sc.f(c,x.u,t);if(x.choix)choixF(c,t)}LB.parfait.draw(c);c.restore();
   if(x.im){const q=(gt-x.im.t)/P3F.fondu;if(q>=1){LB.mem.zero(x.im.e);x.im=null}else{c.save();c.globalAlpha=1-q;poseF(c,x.im.e);c.restore()}}
   jaugeF();const C=x.choix;C7M.noir(c,Math.max(1-(gt-p.noir)/P2T.fondu,C&&C.fait!=null?borne((gt-C.fait-.25)/(P3F.noirS-.3)):0));
+  if(x.dit){const [d,a,b]=[P3F.voix.d,P3F.voix.a,P3F.voix.b],v=x.u-x.h-P3F.voix.t;if(v<d)C7P.dire(c,TXT[3].tenir(),doux(v/a)*doux((d-v)/b),508)}
   if(S.mode==='play'&&!x.rate)friseF(c)}
 function friseF(c){const p=S.p;if(!LB.help.on())return;const G=p.G.filter(g=>!g.res);if(!G.length)return;
   LB.cue.track(c,C7F.HX,C7F.GY-LB.CUE_T.y,G.flatMap(g=>g.k==='mart'?g.b.tc.slice(p.fx.mar?p.fx.mar.L.length:0).map(h=>{const a=Math.max(0,h-p.fx.u);return{a,b:a,g:'tap'}}):g.k==='tenir'?{a:g.a-gt,b:g.b1-gt,g:g.vortex?'rel':'hold'}:{a:g.t-gt,b:g.t-gt,g:g.k==='saut'?'dodge':'tap',w:g.k==='percer'?9:undefined}),LB.hero.dur('block').act,S.held)}
@@ -22561,7 +22564,7 @@ LB.menuScene('mScene',A=>{const {lg,css,crete,lune}=LB.vol,L=[742,170,90],SOL=43
     draw(c,t,R){A.pose(fond);LB.watcherShadow(c,x,SOL+20);LB.drawWatcher(c,x,SOL+20,'idle',t,{glow:.45,breath:!R})}}});
 const MUSIQUE=(()=>{
   const F={menu:{n:'musique-menu',P:66.2069},phase1:[1,2,3,4,5,6].map(n=>({n:'musique-p1-'+n,P:20.8696})),phase2:{n:'musique-p2',P:73.8462},phase3:{n:'musique-p3-1',P:42.1053},intro:{n:'musique-intro',une:1},outro:{n:'musique-outro',une:1}};
-  const AMB={phase1:'ambiance-p1',phase2:'ambiance-p2',phase3:'ambiance-p3'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08};
+  const AMB={phase1:'ambiance-p1',phase2:'ambiance-p2',phase3:'ambiance-p3'},VOL={theme:.6,menu:.45,film:.7,amb:.3},T={fondu:.4,avance:.6,delai:.08,creux:.09};
   const SUITE={menu:['intro','phase1','heurts'],intro:['phase1','heurts'],phase1:'phase2',phase2:'phase3',phase3:'outro',outro:'menu'};
   let piste=null,amb=null;
   const scene=()=>FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':!$('menu').hidden||S.mode==='menu'?'menu':'phase'+S.ph;
@@ -22570,12 +22573,14 @@ const MUSIQUE=(()=>{
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   let M=null;const ouF=()=>{if(!M)return-9;const t=M.de+LB.audio.ctx.currentTime-M.t0;return t<M.a?t:M.a-(M.a-M.b)+(t-M.a)%(M.a-M.b)};
   const reperes=k=>{const f=C7F.FINAL,A=f.A[k]('N',0,0),R=[0];for(const b of A.beats)if(b.k==='mart')R.push(b.t1);else if(b.k==='tenir'||b.k==='percer')R.push(b.t);R.push(A.h);return R.sort((a,b)=>a-b)};
+  let busF=null;const sortieF=()=>{if(!busF){busF=LB.audio.ctx.createGain();busF.connect(LB.audio.mus)}return busF};
+  const creux=(n,d)=>{const c=LB.audio.ctx;if(!c)return;const g=sortieF().gain,t=c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(n,t,T.creux);g.setTargetAtTime(1,t+d,T.creux*3)};
   function coupeF(f){if(M){if(M.h)M.h.stop(LB.audio.ctx.currentTime,f||.12);M=null}}
   function final(o){const c=LB.audio.ctx,p=S.p,x=p&&p.fx;if(!c||!C7F||!x)return;let de,a;
     if(o==='choix'){de=P3M.choix;a=P3M.fin}
     else{const R=x.rep&&x.rep.k===x.k?x.rep.R:(x.rep={k:x.k,R:reperes(x.k)}).R,n=x.rend?R.length-1:p.G.filter(g=>g.res==='ok'&&g.k!=='tap'&&g.k!=='saut').length,z=P3M.debuts[x.k];de=z+R[n];a=n<R.length-1?z+R[n+1]:x.k<7?P3M.debuts[x.k+1]:P3M.choix}
     if(M&&Math.abs(ouF()-de)<.3&&M.h){ if(M.a>=a-.01)return;de=ouF()}
-    const b=o==='choix'?de:Math.max(de,a-2*P3F.bande);coupeF();const h=LB.audio.play('musique-p3-3',{bus:'mus',vol:VOL.theme,loop:true,loopStart:b,loopEnd:a,from:de});M={h,de,a,b,t0:c.currentTime,o}}
+    const b=o==='choix'?de:Math.max(de,a-2*P3F.bande);coupeF();const h=LB.audio.play('musique-p3-3',{bus:sortieF(),vol:VOL.theme,loop:true,loopStart:b,loopEnd:a,from:de});M={h,de,a,b,t0:c.currentTime,o}}
   function pas(){const c=LB.audio.ctx;if(!c)return;const s=scene(),fx=s==='phase3'&&S.p&&S.p.fx,f=fx?null:voulue(s);if(fx){LB.audio.sceneIf(['final','sommet','heurts'],'outro');if(S.mode!=='play'||!fx.sc)coupeF(.3);else if(!M||!M.h){M=null;final(fx.choix?'choix':null)}}else coupeF(.2);fx?0:s==='phase1'?LB.audio.sceneIf(...salle7()):s==='phase2'?LB.audio.sceneIf(['phase2','sommet','heurts'],'phase3'):s==='phase3'?LB.audio.sceneIf(['phase3','sommet','heurts'],'outro'):LB.audio.sceneIf(s,SUITE[s]);
     if(!f||(piste&&piste.f!==f))arrete();
     if(f&&!piste){const g=c.createGain();g.gain.value=f.une?VOL.film:s==='menu'?VOL.menu:VOL.theme;g.connect(LB.audio.mus);piste={f,g,hs:[],n:0,t:c.currentTime+T.delai}}
@@ -22584,7 +22589,7 @@ const MUSIQUE=(()=>{
     const a=AMB[s]||null;if(amb&&amb.a!==a){try{amb.h.stop()}catch(e){}amb=null}
     if(a&&!amb){const h=LB.audio.play(a,{loop:true,vol:VOL.amb});if(h)amb={a,h}}}
   setInterval(pas,100);
-  return{final,get cur(){return M?'musique-p3-3':piste?piste.f.n:null}}})();
+  return{final,creux,get cur(){return M?'musique-p3-3':piste?piste.f.n:null}}})();
 const VIDE=()=>_('TO WRITE','À ÉCRIRE');
 const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Tower Remembers','La tour se souvient'),entree:VIDE,fin:VIDE,mort:VIDE},
@@ -22594,6 +22599,7 @@ const TXT={
     mort:()=>_('He goes back to his place. He will have to hold on a little longer.','Il regagne sa place. Il lui faudra tenir encore.'),
     dit:()=>_("“I can't hold on much longer… Come closer.”",'« Je ne tiens plus… Approche. »')},
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Oath','Le serment'),entree:VIDE,fin:VIDE,mort:()=>_('The First cannot stay his own hand.','Le Premier ne peut arrêter sa propre main.'),mort2:()=>_('They fall side by side, and nothing bars the way.','Ils tombent côte à côte, et plus rien ne barre la route.'),mort3:()=>_('The last light fades, and the bells go silent.','La dernière lueur disparaît, et les cloches se taisent.'),
+    tenir:()=>_('“You must hold on.”','« Tu dois tenir. »'),
     avant:()=>[_('Nothing can destroy the shadow.',"Rien ne peut détruire l'ombre."),_('The white light is holding it back, and it is time to choose.','La lumière blanche la tient, et il faut choisir.')],
     choix:()=>[[_('Wake the world.','Réveiller le monde.'),_('No one should have to keep watch alone.','Que plus personne ne veille seul.')],[_('Break the seal.','Rompre le sceau.'),_('Let every chain fall.','Que toutes les chaînes tombent.')],[_("Take the First's place.",'Prendre la place du Premier.'),_('Carry the shadow, and the silence that comes with it.',"Porter l'ombre, et le silence avec elle.")]]}};
 function applyLang(){document.documentElement.lang=LB.lang.cur;$('retryBtn').textContent=_('Retry','Réessayer');$('skip').textContent=_('Skip ›','Passer ›');LB.wardSym();if(S.mode!=='menu')vies()}

@@ -9,6 +9,7 @@ const TXT={
     mort:()=>_('He goes back to his place. He will have to hold on a little longer.','Il regagne sa place. Il lui faudra tenir encore.'),
     dit:()=>_("“I can't hold on much longer… Come closer.”",'« Je ne tiens plus… Approche. »')},
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Oath','Le serment'),entree:VIDE,fin:VIDE,mort:()=>_('The First cannot stay his own hand.','Le Premier ne peut arrêter sa propre main.'),mort2:()=>_('They fall side by side, and nothing bars the way.','Ils tombent côte à côte, et plus rien ne barre la route.'),mort3:()=>_('The last light fades, and the bells go silent.','La dernière lueur disparaît, et les cloches se taisent.'),
+    tenir:()=>_('“You must hold on.”','« Tu dois tenir. »'),
     /* le final : la légende avant le choix, puis ce que dit chaque chose que la lumière touche (cloche, fissure, lanterne) */
     avant:()=>[_('Nothing can destroy the shadow.',"Rien ne peut détruire l'ombre."),_('The white light is holding it back, and it is time to choose.','La lumière blanche la tient, et il faut choisir.')],
     choix:()=>[[_('Wake the world.','Réveiller le monde.'),_('No one should have to keep watch alone.','Que plus personne ne veille seul.')],[_('Break the seal.','Rompre le sceau.'),_('Let every chain fall.','Que toutes les chaînes tombent.')],[_("Take the First's place.",'Prendre la place du Premier.'),_('Carry the shadow, and the silence that comes with it.',"Porter l'ombre, et le silence avec elle.")]]}};

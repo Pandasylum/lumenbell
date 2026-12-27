@@ -1,12 +1,12 @@
 // Chapitre VII, phase III, troisième partie (le final de l'Umbryn, puis le choix), en temps simulé : node tests/ch7-p3-final.js [easy|normal|hard ...]   Sortie attendue : errs []
-// Par difficulté : 1. un joueur qui réussit tout passe les huit attaques sans perdre un PV, la jauge ne bouge pas, et la fin qu'il garde est retenue (les trois fins, une par difficulté) ; 2. un joueur qui ne touche à rien perd un PV par essai jusqu'à la défaite, puis reprend en partie 3 en Facile, en partie 1 sinon.
+// Par difficulté : 1. un joueur qui réussit tout passe les huit attaques sans perdre un PV, la jauge ne bouge pas, le Premier parle une fois, à la septième, après notre contre, et la fin qu'il garde est retenue (les trois fins, une par difficulté) ; 2. un joueur qui ne touche à rien perd un PV par essai jusqu'à la défaite, puis reprend en partie 3 en Facile, en partie 1 sinon.
 // En Normal : 3. chaque geste raté, dans chaque attaque (un tenir de trois façons) : 1 PV, la même attaque revient, puis la réussir rend tous les PV ; le percer, lui, attend et ne se rate pas ; 4. l'arrivée depuis la partie 2 : pas de carte, PV rendus ; 5. menu puis retour ; 6. au format téléphone, aucune scène, ratés compris, ne redemande une toile déjà rendue (P3V, SOMMETF.passe), et leur poids reste sous MPX millions de pixels ; 7. le choix par de vrais gestes : à la souris (survoler, garder), au doigt (toucher une fin, puis garder), à la manette (garder A quand la fin s'allume), un appui trop court ne choisit rien ; 8. en Épreuve, le final se joue et mène au bilan, sans choix.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
 const MPX=40;
 const FIN={easy:'partager',normal:'briser',hard:'porter'};
 /* dans la page. o : joue (sinon rien), rate [attaque, geste] raté une fois, choix (rang de la fin gardée), max (s), stop(x) vu à chaque pas */
-function robot(){window.robot=async o=>{const Z=window.__lbTest.chap,S=()=>Z.S(),r={vues:[],rates:0,bas:9,perdus:0},t0=Z.gt();let sc=null,deja=0,ra=false;
+function robot(){window.robot=async o=>{const Z=window.__lbTest.chap,S=()=>Z.S(),r={vues:[],rates:0,bas:9,perdus:0},t0=Z.gt(),A=Z.LB.audio,joueSon=A.play;r.voix=[];A.play=(n,q)=>{const x=S().p&&S().p.fx;if(n==='voix-c7-tenir')r.voix.push([x.k+1,x.rend,x.u>x.h+1].join());return joueSon.call(A,n,q)};let sc=null,deja=0,ra=false;
   while(Z.gt()-t0<(o.max||150)){await window.__avance(33);const s=S(),x=s.p&&s.p.fx;if(s.mode!=='play')break;if(!x||!x.sc)continue;r.bas=Math.min(r.bas,s.hp);
     if(x.rate&&!ra){r.rates++;deja=1}ra=!!x.rate;if(x.sc!==sc){sc=x.sc;if(!ra)r.vues.push(x.k+1)}
     if(x.choix){r.choix=1;const C=x.choix;if(o.choix==null)break;if(C.parti)break;const u=C.t-Z.P3C.T0,i=u<0?-1:Math.floor(u/Z.P3C.D)%3;if(C.fait==null&&i===o.choix&&!s.held&&u%Z.P3C.D>.5&&u%Z.P3C.D<2)Z.appuie();continue}
@@ -17,7 +17,7 @@ function robot(){window.robot=async o=>{const Z=window.__lbTest.chap,S=()=>Z.S()
     else if(g.k==='percer'){if(u>=b.t-.06){r.attend=(r.attend||0)+33;if(r.attend>(o.attend||300)){Z.appuie();Z.relache()}}}
     else if(g.k==='tenir'){const fin=g.vortex?b.t-.05:99;if(!s.held&&u>g.ta-.25&&u<fin)Z.appuie();else if(s.held&&u>=fin)Z.relache()}
     else if(g.app==null&&b.t-u<.1){Z.appuie();Z.relache()}}
-  const s=S();return Object.assign(r,{hp:s.hp,plein:s.hp===s.hpMax,mode:s.mode,hits:s.hits,jauge:s.bossHp===s.bossMax,part:s.part})}}
+  A.play=joueSon;const s=S();return Object.assign(r,{hp:s.hp,plein:s.hp===s.hpMax,mode:s.mode,hits:s.hits,jauge:s.bossHp===s.bossMax,part:s.part})}}
 (async()=>{const b=await launch();
   const dit=(d,nom,r,ok)=>{if(!ok||process.env.TOUT)console.log(d,nom,typeof r==='string'?r:JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
   /* une page neuve : joue(o,k) reprend à l'attaque k, le robot suit o */
@@ -29,7 +29,7 @@ function robot(){window.robot=async o=>{const Z=window.__lbTest.chap,S=()=>Z.S()
       window.va=async(d,k)=>{Z.commence(d,true);Z.entre(3,null,true,3);for(let i=0;i<400;i++){const p=Z.S().p;if(p.fx&&p.fx.sc&&Z.S().mode==='play')break;p.depart=k||0;await window.__avance(33)}}});
     const joue=async(o,k)=>{await pg.evaluate(([d,k])=>window.va(d,k),[d,k||0]);return pg.evaluate(o=>window.robot(o),o)};return{pg,joue,ferme:()=>ctx.close()}};
   const parfaite=async d=>{const {pg,joue,ferme}=await ouvre(d),r=await joue({joue:1,choix:['partager','briser','porter'].indexOf(FIN[d])});await pg.evaluate(()=>window.__avance(300));r.fin=await pg.evaluate(()=>{const L=window.__lbTest.chap.LB;return[L.store.get(L.key('fin'),''),L.store.get(L.key('end'),'')].join()});
-    dit(d,'parfaite',r,r.vues.join('')==='12345678'&&r.bas===r.hp&&r.plein&&r.hits===0&&r.jauge&&r.choix===1&&r.fin===FIN[d]+',1');await ferme()};
+    dit(d,'parfaite',r,r.vues.join('')==='12345678'&&r.bas===r.hp&&r.plein&&r.hits===0&&r.jauge&&r.choix===1&&r.voix.join(' ')==='7,true,true'&&r.fin===FIN[d]+',1');await ferme()};
   const defaite=async d=>{const {pg,joue,ferme}=await ouvre(d),r=await joue({max:200});await pg.evaluate(()=>window.__avance(8000));Object.assign(r,await pg.evaluate(async()=>{const Z=window.__lbTest.chap,apres=Z.S().mode;Z.reessaie();const s=Z.S();return{apres,reprise:[s.mode,s.ph,s.part,s.hp===s.hpMax].join(' ')}}));
     dit(d,'défaite',r,r.mode==='dead'&&r.vues.every(k=>k===1)&&r.apres==='card'&&r.reprise==='play 3 '+(d==='easy'?3:1)+' true');await ferme()};
   /* les ratés, une attaque sur deux par page */

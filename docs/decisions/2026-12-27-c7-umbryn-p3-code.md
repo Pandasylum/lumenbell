@@ -28,6 +28,7 @@ Les huit attaques et le choix se jouent d'après la planche validée `docs/planc
 - Esprits : la cape retombe sur la jambe repliée ; la main tendue tient en entier dans son calque (elle était coupée chez presque tous) et la lumière part de la paume ; l'aile du Dragon monte pour la dégager.
 - Attaque 3 : les deux gerbes de fils se dressent, visent, puis se déplient, sans boucle. Temps inchangés.
 - Le choix est essayé à la souris, au doigt et à la manette ; l'Épreuve se joue jusqu'au bilan, sans choix.
+- « Tu dois tenir. » : la prise choisie par Kevin (`2026-12-25-c7-voix-premier.md`), à la septième attaque. Il a posé sa main et donné sa lumière, la nuit s'est rompue : il parle juste après, dans le calme, sa main encore sur notre bâton. Musique baissée, sous-titre comme pour « Approche ». Jamais pendant le tenir : un lâcher trop tôt lui couperait la parole.
 - La jauge reste pleine jusqu'au huitième coup : c'est voulu (`docs/C7-FICHE.md`).
 
 ## Pas fait
