@@ -9,11 +9,12 @@ const batis7=k=>{BATI=null;if(!LB.motion.reduced())BATI={k,L:null,t:0}};
 const suitPret=k=>k<M7T.salles-1?IMAGES.pret(k+2):SOMMET.pret();
 /* une pièce à la fois, jamais pendant qu'il se bat : le temps que le géant se lève, puis une fois qu'il est percé */
 function batit7(){const M=S.m,b=BATI;if(!b||b.k!==M.k||gt<b.t||!M.p||!(M.gagne||heureM()<M.p.t-.2))return;
-  if(!b.L){/* la fin de la cage reprend la bordure de la salle qui vient */if(b.k<M7T.salles-1?!IMAGES.pret(b.k+2):!M.gagne&&!P2T.images.every(IMAGES.pret))return;LB.mem.use('passage');b.L=PS.etapes(b.k);if(b.k===M7T.salles-1)b.L.push(monte7)}
+  if(!b.L){/* la fin de la cage reprend la bordure de la salle qui vient */if(b.k<M7T.salles-1&&!IMAGES.pret(b.k+2))return;LB.mem.use('passage');b.L=PS.etapes(b.k)}
   if(b.L.length){b.L.shift()();b.t=gt+M7T.bati}else BATI=null}
 /* le sommet, prêté au passage : son décor, le Premier qui attend, ses premiers plans */
 function monte7(){const M=S.m,C=C7P,avant=S.p;if(!SOMMET.pret())return false;LB.mem.use('premier');if(M.pr)return true;S.p=neufP();ouvreP();M.pr=S.p;S.p=avant;
-  PS.sommet({HX:C.HX,GY:C.GY,fond(c,a){const SL=C.SL,T=gt-M.pr.o;SL.cx=480;SL.zoom=1;SL.vent=[0,0];SL.decor(c,a,{sc:.5,ba:.012*Math.sin(T*.7)});C.premier(c,M.pr.F,T,a)},avant(c,a){C.SL.avant(c,a)}});return true}
+  M.pr.vu=1;M.pr.o=gt;PS.sommet({HX:C.HX,GY:C.GY,fond(c,a){const SL=C.SL;/* son heure commence quand on le voit : son manteau se calcule pas à pas depuis zéro */if(!M.pr.vu){M.pr.vu=1;M.pr.o=gt}const T=gt-M.pr.o;SL.cx=480;SL.zoom=1;SL.vent=[0,0];SL.decor(c,a,{sc:.5,ba:.012*Math.sin(T*.7)});C.premier(c,M.pr.F,T,a)},avant(c,a){C.SL.avant(c,a)}});
+  /* ses calques se cuisent ici, près d'une seconde : le fantôme est rentré, le Veilleur est debout, rien ne bouge */{const e=document.createElement('canvas');e.width=960;e.height=540;const c=e.getContext('2d');C.SL.cx=480;C.SL.zoom=1;C.SL.vent=[0,0];C.SL.decor(c,gt,{sc:.5});C.premier(c,M.pr.F,0,gt);C.SL.avant(c,gt);LB.mem.zero(e)}M.pr.vu=0;return true}
 /* il part : dès que ce qui vient est là */
 function part7(){const M=S.m,k=M.k;if(!suitPret(k)){if(k<M7T.salles-1)IMAGES.charge(k+2);return}if(k===M7T.salles-1&&!monte7())return;
   if(BATI&&BATI.L)while(BATI.L.length)BATI.L.shift()();BATI=null;PS.pose(k);LB.mem.use('passage');
