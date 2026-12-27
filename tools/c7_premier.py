@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """C7, phase II : porte dans le jeu le Premier et le sommet validés (docs/planches/src-c7-p2), sans les recopier à la main.
-Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_premier.py [--cuire]
-Assemble la planche (build.py), n'en garde que ce que le combat appelle (tools/c7_arbre.js) et écrit chapters/ch7-the-first-bell/src/js/11-premier.js. --cuire repeint aussi le sommet (images/7 à 9.webp).
+Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_kit.py [--cuire] (l'Umbryn et le kit commun se refont avec lui)
+bruts() assemble la planche (build.py) et y pose ses crochets ; c7_kit.py écrit chapters/ch7-the-first-bell/src/js/11-premier.js. --cuire repeint aussi le sommet (images/7 à 9.webp).
 Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer."""
 import sys,re,json,subprocess,pathlib,importlib.util,tempfile
 sys.dont_write_bytecode=True
@@ -12,15 +12,15 @@ RACINES='SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,pi
 DECOUPE={'g':['cadre',0,0,145,645,1.4,0,0],'d':['cadre',1260,0,40,670,1.4,210,0],'t':['tours',0,236,1300,160,1.6,0,945],'b':['cloche',0,0,270,280,2.2,280,0]}
 def un(s,x,y,n=1):
     assert s.count(x)==n,(s.count(x),x[:90]);return s.replace(x,y)
-# Les trois étapes qui suivent servent aussi à la phase III (tools/c7_umbryn.py), dont la planche reprend tout ce combat. ferme : le puits est scellé
-def sommet(haut,ferme=1):
+# Les étapes qui suivent servent aussi à la phase III (tools/c7_umbryn.py), dont la planche reprend tout ce combat. FERME_, donné par c7_kit.py : le puits est scellé
+def sommet(haut):
     # ---------- 2. le sommet est peint d'avance : on lit ses images, on ne garde pas son peintre ----------
     haut=un(haut,"function init(){F.ciel=plein(ciel);","function init(){return;F.ciel=plein(ciel);")
     i=haut.index("function init(){return;F.ciel=");k=haut.index("return{nue,HN,CO,init,",i);haut=haut[:i]+"function init(){}\n"+haut[k:]
     haut=un(haut,"init(o){FERME=o&&o.ferme?1:0;S7.init();K6.R.nuit=NB;Q.sol=plein(solo);Q.bati=plein(bati);Q.cadre=plein(cadre,1.4);Q.r=RAIS.map(lame)}",
-      "init(I){FERME=%d;K6.R.nuit=NB;SL.C=I.salle;SL.C0=I.ciel;Object.assign(S7.F,{cloche:I.b,tours:I.t});Q.g=I.g;Q.d=I.d;Q.r=Q.r||RAIS.map(lame);VIF.init()},rends(){for(const n of ['C','C0'])SL[n]=null;for(const n of ['cloche','tours'])S7.F[n]=null;Q.g=Q.d=null;for(const e of Q.r||[])LB.mem.zero(e);Q.r=null;VIF.rends()}"%ferme)
+      "init(I){FERME=FERME_;K6.R.nuit=NB;SL.C=I.salle;SL.C0=I.ciel;Object.assign(S7.F,{cloche:I.b,tours:I.t});Q.g=I.g;Q.d=I.d;Q.r=Q.r||RAIS.map(lame);VIF.init()},rends(){for(const n of ['C','C0'])SL[n]=null;for(const n of ['cloche','tours'])S7.F[n]=null;Q.g=Q.d=null;for(const e of Q.r||[])LB.mem.zero(e);Q.r=null;VIF.rends()}")
     i=haut.index("if(SL.cuit!==2){c.fillStyle='#0a0e28'");k=haut.index("/* le sommet avant l'Umbryn, prêt",i);haut=haut[:i]+"},\n"+haut[k:]
-    haut=un(haut,"if(SL.C&&!SL.cuit){c.save();","c.save();");haut=un(haut,"voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}","voiles(c,t);"+("filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);" if ferme else "")+"c.restore()")
+    haut=un(haut,"if(SL.C&&!SL.cuit){c.save();","c.save();");haut=un(haut,"voiles(c,t);if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);c.restore();return}","voiles(c,t);"+"if(FERME)filets(c,t,.4*Math.sin(Math.PI*cl((tour(t)-.2)/.8)),o&&o.coup);"+"c.restore()")
     i=haut.index("function plans(c){if(!VOY){");k=haut.index("\nconst EC_=()",i);haut=haut[:i]+"function plans(c){c.drawImage(SL.C,-AI,-140,1300,680)}"+haut[k:]
     i=haut.index("voyage(v){VOY=v},glisse,cuire(k){");k=haut.index("\n",i);haut=haut[:i]+haut[k:]
     haut=un(haut,"met(c,Q.cadre);","c.drawImage(Q.g,-AI,-140,145,645);c.drawImage(Q.d,-AI+1260,-140,40,670);")
@@ -71,20 +71,24 @@ const lire=(b,t)=>b.lire(t);
     bas=un(bas,"p.a+=Sn(d*31)*.035*e}}return p}})}","p.a+=Sn(d*31)*.035*e}}return p}};return MA.monter(G)}")
     bas=un(bas,"const F0_=()=>MA.monter({","const F0_=()=>MA.monter({pre:1.5,")   # sur son trône : l'étoffe se pose en 1,5 s
     return bas
-def calques(haut,bas):
+def outils(haut):
     # un calque repeint plus tard (LB.mem, SOMMET) reprend la teinte de nuit qu'il avait
     haut=un(haut,"const cale=(w,h,ox,oy,f,k)=>{const L=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);f(c)},","const cale=(w,h,ox,oy,f,k)=>{const n=R.nuit,L=LB.cacheLayer(w,h,c=>{const m=R.nuit;R.nuit=n;c.translate(ox,oy);f(c);R.nuit=m},")
     # ---------- 4. les petits calques des sorts (le Veilleur de lumière, la grande ombre) se rendent ----------
-    haut=un(haut,"function calque(n,B,d,f){","const rendsC=()=>{for(const n in TO){LB.mem.zero(TO[n].e);delete TO[n]}};function calque(n,B,d,f){");haut=un(haut,"return{cl,sm,lp,w,TAU,HZ,calque,","return{rendsC,cl,sm,lp,w,TAU,HZ,calque,")
-    bas+="\nconst rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};"
+    haut=haut.replace("q.g=q.e.getContext('2d')}if(q.e.width<W","q.g=q.e.getContext('2d',n.startsWith('e7-')?{willReadFrequently:true}:undefined)}if(q.e.width<W");haut=un(haut,"function calque(n,B,d,f){","const rendsC=()=>{for(const n in TO){LB.mem.zero(TO[n].e);delete TO[n]}};function calque(n,B,d,f){");haut=un(haut,"return{cl,sm,lp,w,TAU,HZ,calque,","return{rendsC,cl,sm,lp,w,TAU,HZ,calque,")
     # l'esprit, présent tout au long d'une rage : sa toile s'arrête où il s'arrête (hallebarde comprise, au pas de 20, même finesse), et ses trois liserés, posés aussitôt faits, partagent un calque. L'image est la même
     haut=un(haut,"const d=fin(c,s,B,8e5);","const d=fin(c,s,EB0,8e5),B=boite(P,h,h2,lame>0);")
     haut=un(haut,",LL=122,IMP=261;",",LL=122,IMP=261,EB0=B,boite=(P,h,h2,arme)=>{const X=[h[0],h2[0],P.pl-40],Y=[h[1],h2[1],-190+P.by];if(arme){const g=P.gl||0;for(const k of [170+Math.max(0,g),-150-Math.max(0,-g)]){X.push(h2[0]+C(P.la)*k);Y.push(h2[1]+S(P.la)*k)}}const q=v=>Math.floor(v/20)*20;return[Math.max(EB0[0],q(Math.min(...X)-50)),Math.max(EB0[1],q(Math.min(...Y)-50)),EB0[2],EB0[3]]};")
     for n in ["'b-bor2'","'b-bn'"]:haut=un(haut,"lisere("+n,"lisere('b-bord'")
+    return haut
+def calques(haut,bas):
+    haut=outils(haut)
+    bas+="\nconst rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};"
     # les rages : la barre des gestes n'est que pour la page
     i=bas.index("const nom={feinte:'La feinte'");k=bas.index("\n  const vagues=",i);bas=bas[:i]+bas[k+3:];bas=un(bas,"return{len,gestes,F,G,L,","return{len,F,G,L,")
     return haut,bas
-if __name__=='__main__':
+def bruts():
+    rac=RACINES+['rendsP','APPELS']
     sp=importlib.util.spec_from_file_location('c7p2',P2/'build.py');B=importlib.util.module_from_spec(sp);sp.loader.exec_module(B)
     js=B.js;own=B.own
     if '--cuire' in sys.argv:
@@ -100,11 +104,6 @@ if __name__=='__main__':
     haut=sommet(haut);bas=direct(bas);haut,bas=calques(haut,bas)
     # ce que le jeu appelle sur ces objets (33-premier.js, 35-premier-rendu.js) : sans ce mot, l'arbre le croirait inutile
     bas+="\nconst APPELS=()=>[EA.combat,EA.peint,EA.neuf,EA.arrive,EA.len,EA.AC,EA.TI,EA.T,MA_.etat,MA_.bouclier,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];"
-    RACINES+=['rendsP','APPELS']
-    (T/'b.js').write_text(bas,encoding='utf-8')
-    subprocess.run(['node',R/'tools/c7_arbre.js','--bloc',T/'b.js',T/'b2.js',','.join(RACINES)],check=True)
-    js="const P_={};\n"+haut+"{\n"+(T/'b2.js').read_text(encoding='utf-8')+"\nObject.assign(P_,{"+','.join(RACINES)+"});}\n"
-    out=T/'brut.js';out.write_text(js,encoding='utf-8');print('réuni :',len(js))
-    if '--brut' in sys.argv:pathlib.Path('/tmp/w/brut.js').write_text(js,encoding='utf-8')
-    subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7P','--titre','le Premier et le sommet : ses gestes, son manteau, ses quatre sorts, ses rages','--source','tools/c7_premier.py','--planche','docs/planches/src-c7-p2',out,C7/'src/js/11-premier.js','P_'],check=True)
     print('DECOUPE',json.dumps({k:v[3:] for k,v in DECOUPE.items()}))
+    return haut,bas,rac
+if __name__=='__main__':import c7_kit;c7_kit.main()

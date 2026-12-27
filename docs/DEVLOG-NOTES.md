@@ -659,3 +659,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C7 (pas encore ouvert) : libéré de ses fils, le Premier se bat à nos côtés. Il cloue la main de l'Umbryn, on la perce ; sa main se change en bête, une par tour que l'on a perdue ; chaque coup ouvre une plaie qui ne se referme plus.
 - 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn éteint la lune, abat ses deux mains, renverse son puits. Notre esprit et celui du Premier répondent ensemble ; la voûte s'ouvre. Sa jauge se vide… puis se remplit d'un coup, et le Premier prend le coup pour nous.
 - 27 déc. 2026 · C7 (pas encore ouvert) : en Difficile, l'Umbryn enragé enchaîne trois attaques d'affilée, puis nous enferme dans ses fils aux côtés du Premier ; relâchée à temps, la boule d'ombre lui revient en pleine tête.
+- 27 déc. 2026 · C7 (pas encore ouvert) : la page du chapitre pèse un cinquième de moins, elle se charge plus vite ; rien ne change à l'écran.
