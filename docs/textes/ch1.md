@@ -18,8 +18,8 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 12 | The Watcher takes his post on the bridge. The Colossus arrives. | Le Veilleur prend position sur le pont. Le Colosse arrive. |
 | 13 | Fight started. | Combat lancé. |
 | 14 | Fight started. | Combat lancé. |
-| 15 | Start over from Phase I | Reprendre à la phase I |
-| 16 |  In the Trial, one death sends you back to the very start, at full health. |  Dans l'épreuve, une mort te renvoie au tout début, en pleine forme. |
+| 15 | Restart | Recommencer |
+| 16 |  A single death sends you back to Phase I. |  Une seule mort te renvoie à la phase I. |
 | 17 | Phase I cleared | Phase I terminée |
 | 18 | Defeat | Défaite |
 | 19 | The Colossus | Le Colosse |
@@ -31,8 +31,8 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 25 | Phase II will start with his next attacks. | La phase II s'ouvrira avec ses prochaines attaques. |
 | 26 | The lantern rolls across the stones of the bridge and goes out. Nothing stands in the Colossus's way now: the road to the valleys is open. | La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte. |
 | 27 | Continue | Continuer |
-| 28 | Replay Phase I | Rejouer la phase I |
-| 29 | Retry | Réessayer |
+| 28 | Play again | Rejouer |
+| 29 | Retry phase | Réessayer la phase |
 | 30 | First hit blocked. | Premier coup bloqué. |
 | 31 | Block successful. | Blocage réussi. |
 | 32 | Phase I cleared. | Phase I terminée. |
@@ -93,7 +93,7 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 87 | The great furnace closes over the Colossus. But fire feeds fire: he rises again, burning brighter, and climbs toward the sky. | Le grand four se referme sur le Colosse. Mais le feu nourrit le feu : il en renaît plus vif, et s'élève vers le ciel. |
 | 88 | The Watcher falls at the bottom of the Foundry, and his light goes out with him. | Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui. |
 | 89 | Continue | Continuer |
-| 90 | Retry Phase II | Réessayer la phase II |
+| 90 | Retry phase | Réessayer la phase |
 | 91 | The lantern's beam pierces the Colossus's chest. | Le rayon de la lanterne transperce le torse du Colosse. |
 | 92 | The Colossus plunges toward the great furnace. | Le Colosse plonge vers le grand four. |
 | 93 | The Colossus bursts from the furnace, wings spread! | Le Colosse jaillit du four, ailes déployées ! |
@@ -147,8 +147,8 @@ Genere par `node tests/texts.js ch1 --write` depuis `site/ch1/index.html` : tous
 | 141 | The Colossus collapses in the snow. On the Bell Tower, the Watcher's lantern still keeps watch. | Le Colosse s'effondre dans la neige. Sur le Clocher, la lanterne du Veilleur veille encore. |
 | 142 | Snow covers the Watcher. At the top of the Bell Tower, the Colossus rules alone, and his fire will never go out again. | La neige recouvre le Veilleur. Sur le Clocher, le Colosse règne seul, et son feu ne s'éteindra plus. |
 | 143 | Back to menu | Retour au menu |
-| 144 | Replay from Phase I | Rejouer depuis la phase I |
-| 145 | Retry Phase III | Réessayer la phase III |
+| 144 | Play again | Rejouer |
+| 145 | Retry phase | Réessayer la phase |
 | 146 | Trial by Fire · Complete | Épreuve du feu · Terminée |
 | 147 | Far out at sea, the Drowned Lighthouse stays silent. End of Chapter I. | Au large, le Phare Noyé reste muet. Fin du chapitre I. |
 | 148 | The Watcher lights the Bell Tower's beacon. | Le Veilleur allume le fanal du Clocher. |

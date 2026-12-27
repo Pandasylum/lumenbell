@@ -17,7 +17,7 @@ LB.tuto={
     block:[LB._("Block","Bloquer"),LB._("Your light stops the attack cold.","Le coup s'arrête net contre ta lumière.")],
     dodge:[LB._("Dodge","Esquiver"),LB._("You step aside, and the attack lands next to you.","Tu fais un pas de côté, et le coup tombe à côté de toi.")],
     riposte:[LB._("Strike back","Riposter"),LB._("Stop every hit in a combo: your lantern strikes back.","Arrête tous les coups d'une série : ta lanterne répond.")],
-    parfait:[LB._("Perfect block","Le geste parfait"),LB._("If you block at the perfect moment, a spark of light stays in the air. Do it for a whole combo, and you strike twice.","Si ton blocage tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
+    parfait:[LB._("Perfect timing","Le geste parfait"),LB._("If your timing is perfect, a spark of light stays in the air. Do it for a whole combo, and you strike twice.","Si ton geste tombe au moment parfait, un éclat de lumière reste en l'air. Une série entière, et tu frappes deux fois.")],
     tot:[LB._("Too early","Trop tôt"),LB._("If you press when nothing is coming, you are left open. If your lantern is smoking, wait.","Un appui dans le vide te laisse à découvert. Si ta lanterne fume, attends.")],
     still:[LB._("Feint","Feinte"),LB._("Some attacks are feints: they never reach you. If you react, you leave yourself open.","Certains coups sont des feintes : ils n'arrivent jamais jusqu'à toi. Si tu réponds, tu te découvres.")],
     hold:[LB._("Hold","Tenir"),LB._("A dome forms around you. If you hold it too long, it breaks.","Un dôme t'enveloppe. Tenu trop longtemps, il cède.")],

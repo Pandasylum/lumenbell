@@ -12,8 +12,8 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 | Un ennemi marche sur lui, une petite boule se forme (C3) | **Tenir, puis relâcher** au contact | il est repoussé |
 | Ça arrive au ras du sol | **Sauter** : un appui ; mur ou grosse boule (C4 phase I), tenir puis relâcher, sans vortex | il passe par-dessus |
 | Un reflet, un leurre, un souvenir | **Ne rien faire** | il s'efface |
-| Ça pousse longtemps vers lui, rayon ou souffle (C6 seulement) | **Marteler**, jamais pour ce qui entoure | il bute devant le bouclier ; un appui le repousse d'un coup, il revient cran par cran (`LB.marteler`) ; raté : le bouclier se fend, puis se brise comme le dôme |
-| Un point faible s'ouvre (C5, C6) | **Un appui** frappe | le boss est touché |
+| Ça pousse longtemps vers lui, rayon ou souffle (C6 et C7) | **Marteler**, jamais pour ce qui entoure | il bute devant le bouclier ; un appui le repousse d'un coup, il revient cran par cran (`LB.marteler`) ; raté : le bouclier se fend, puis se brise comme le dôme |
+| Un point faible s'ouvre (C5 à C7) | **Un appui** frappe | le boss est touché |
 
 - Le geste se devine à l'image avant de se faire, même quand il change à l'intérieur d'un sort. Un même signe ne demande jamais deux gestes.
 - Le visuel dure autant que le geste : ni appui sans image, ni image sans appui.
@@ -41,7 +41,7 @@ Les mêmes suites partout (Kevin, 23 déc. 2026, 20 h 03 à 21 h 37).
 - Un tenir réussi est un arrêt simple : ni parfait, ni série rompue.
 
 ## Vortex, toujours la même suite
-1. Le sort l'entoure ou passe sur le dôme. 2. Je tiens. 3. Le sort est absorbé, morceau par morceau : la boule grossit avec ce qu'elle prend, jamais d'un coup. 4. Pleine, elle tremble : elle dit « relâche ». 5. Je relâche : renvoyée ou non. Relâchée avant d'être pleine : le dôme se brise. Renvoyée comme dernier geste d'un sort, elle part dans la **tête** du boss ; les rages et les ultimes gardent leur foudre.
+1. Le sort l'entoure ou passe sur le dôme. 2. Je tiens. 3. Le sort est absorbé, morceau par morceau : la boule grossit avec ce qu'elle prend, jamais d'un coup. 4. Pleine, elle tremble : elle dit « relâche ». 5. Je relâche : renvoyée ou non. Relâchée avant d'être pleine : le dôme se brise. Renvoyée comme dernier geste d'un sort, elle part dans la **tête** du boss ; les contres de rage et d'ultime ont chacun leur image, la foudre seulement là où elle va avec le combat (Kevin, 24 déc. 2026).
 
 Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), seule la matière change : celle du sort, telle qu'elle est dessinée en jeu.
 

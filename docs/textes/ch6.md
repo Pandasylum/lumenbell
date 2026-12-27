@@ -42,7 +42,7 @@ Genere par `node tests/texts.js ch6 --write` depuis `site/ch6/index.html` : tous
 | 36 | But one evening, the light flickered. | Un soir, pourtant, la lumière a tremblé. |
 | 37 | The order sent its oldest Prior there. | L'ordre a envoyé là-bas le plus ancien de ses Doyens. |
 | 38 | He never came back down. That night, something behind the door answered. | Il n'est jamais redescendu. Cette nuit-là, derrière la porte, quelque chose a répondu. |
-| 39 | He trusted the one who came up to see him. | Il avait confiance en celui qui montait le voir. |
+| 39 | She trusted the one who came up to see her. | Elle avait confiance en celui qui montait la voir. |
 | 40 | Beyond the door, at the center of all the lands, stands one last tower. The Watcher sets out again. | Derrière la porte, au centre de toutes les terres, se dresse une dernière tour. Le Veilleur se remet en route. |
 | 41 | Out there, a white light pulses faintly. | Là-bas, une lumière blanche bat faiblement. |
 | 42 | Chapter VII · The First Bell. To be continued. | Chapitre VII · The First Bell. À suivre. |
