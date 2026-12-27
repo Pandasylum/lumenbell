@@ -635,3 +635,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - C7 (planche) : à l'ultime, chaque ancien Veilleur qui arrive fait reculer le rayon ; le Premier vient le dernier et le fait céder.
 - C7 (planche) : dans la deuxième partie du combat, l'Umbryn attaque de tout près avec sa vraie main, ses câbles et les géants des tours perdues ; elle encaisse chaque contre de tout son corps et garde ses plaies.
 - C7 (planche) : la voûte s'ouvre un peu plus à chaque rage ; à l'ultime, le puits explose sous elle et des pans de mur se mettent à flotter.
+- C7 (planche) : pour chaque tour perdue, l'Umbryn sort une bête que le joueur a déjà croisée, ou presque : elle s'en sert comme d'une ancre, d'une plume, d'un fléau ou d'une gueule de feu.

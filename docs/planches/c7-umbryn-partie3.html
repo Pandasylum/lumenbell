@@ -13785,7 +13785,7 @@ const etat=(t,o)=>({mainM:marionnette,...UM.etat(6.5,'surgit'),t,mar:1,fil:1,vol
 /* il se détache du décor : une brume claire derrière lui, un fil de froid sur le bord que la fenêtre touche. Son dessin ne change pas */
 const halo=(c,s)=>{const O=UM.LIB(s).O;c.save();c.globalCompositeOperation='screen';for(const [x,y,r,a] of [[-10,-190,250,.34],[-60,-300,170,.26],[70,-110,190,.24]])LB.da.glow(c,O[0]+x,O[1]+y,r*(1+.03*Sn(s.t*.8+x)),'122,142,214',a);c.restore()},
  cerne=(c,s)=>{const B=[190,-60,1130,500],q=OM.calque('u-corps',B,1,g=>{const s2={...s};UM.draw(g,s2);UM.tetes(g,s2)});c.save();c.globalCompositeOperation='screen';c.globalAlpha*=.34;OM.pose(c,OM.lisere('u-bord2',q,6,4,'#5f78c8'));c.globalAlpha*=2.1;OM.pose(c,OM.lisere('u-bord',q,1.8,1.3,'#a9c0f4'));c.restore()};
-function lieu(c,F,t,a,s,o){o=o||{};T7=t;SL.decor(c,a,{sc:0,ba:F.ba?F.ba(t):undefined});if(o.cloche)o.cloche(c);umb(()=>{LI.brume(c,a);LI.souffle(c,a,s);LI.pierres(c,a,s,0);halo(c,s);s.brasDevant=1;UM.draw(c,s);UM.agrippe(c,s);UM.tetes(c,s);cerne(c,s);s.brasD();LI.pierres(c,a,s,1)})}
+function lieu(c,F,t,a,s,o){o=o||{};T7=t;SL.decor(c,a,{sc:0,ba:F.ba?F.ba(t):undefined});if(o.cloche)o.cloche(c);umb(()=>{LI.brume(c,a);LI.souffle(c,a,s);LI.pierres(c,a,s,0);halo(c,s);s.brasDevant=1;const elle=c=>{UM.draw(c,s);UM.agrippe(c,s);UM.tetes(c,s);cerne(c,s);s.brasD(c)};/* s.voile : elle recule dans la brume derrière ce qu'elle tient (partie 2) */if(s.voile>.01&&US_.voile)US_.voile(c,s.voile,elle);else elle(c);LI.pierres(c,a,s,1)})}
 /* ---------- les fils ---------- chair étirée ; k : ce qu'il en reste (0 à 5 cassés), tend : tension par doigt. A : ses points d'attache */
 /* cote : 0 les fils qui passent derrière lui (l'épaule loin), 1 ceux de devant. Chacun s'enroule sur ce qu'il tient : la moitié du tour est cachée par le corps. Tour : [demi-largeur, demi-hauteur, angle, nombre de tours, pas] */
 const TOUR=[[7.5,2.6,.35,3,5],[15,6,-.35,2,5],[15,4.5,-.12,2,4.8],[10,3.6,.12,3,5.2],[7.5,2.6,-.4,3,5]];
@@ -14390,7 +14390,7 @@ const dessin=(c0,o,quoi)=>US_.umb(()=>{const K=o.K||(o.K=os3(o)),v=o.v||.28,L=o.
  const loin=o.derriere||[];if(quoi!=='pres'){for(const i of ordre)if(av[i]&&(!quoi||loin.includes(i)))un(i)}
  if(quoi!=='loin'){if(quoi)for(const i of ordre)if(av[i]&&!loin.includes(i))un(i);const br=()=>bras(c,o,K,v,null,op(1,0));br();paume(c,o,K,v,L,op(1));/* la racine des doigts du fond passe dans la paume : une seule peau */for(const i of ordre)if(av[i]&&i!==4)un(i,1);for(const i of ordre)if(!av[i])un(i)}
  rend(c0,c)});
-return{dessin,tige,chair,griffe,os3,pr,bout,lambeaux}})();
+return{dessin,tige,chair,peau,rides,griffe,os3,pr,bout,moignon,lambeaux}})();
 
 /* ================= Les gestes communs aux parties 2 et 3 =================
    Sa main neuve (main7), les dalles et les blocs qu'elle arrache, ses traces, le recul par appui. Chargé avant partie2.js et partie3.js. */
