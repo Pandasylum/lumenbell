@@ -4,7 +4,7 @@ const TXT={
   1:{eye:()=>_('Phase I','Phase I'),boss:()=>_('The Tower Remembers','La tour se souvient'),
     entree:()=>_('The portraits are well kept, and they bring back old memories. But when the Watcher walks up to the first one, the canvas starts to move.',"Les portraits, bien entretenus, rappellent d'anciens souvenirs. Mais quand le Veilleur approche du premier, la toile se met à bouger."),
     fin:()=>_('The portraits go still again. But higher up, a bell starts to ring, as if calling the Watcher to come up.','Les portraits retrouvent leur calme. Mais plus haut, une cloche se met à sonner, comme pour inviter le Veilleur à monter.'),
-    mort:()=>_('The Watcher falls on the stairs. None of the portraits look away.',"Le Veilleur tombe dans l'escalier. Aucun portrait ne détourne les yeux.")},
+    mort:()=>_('The Watcher falls beneath the portraits. Not one of them looks away.','Le Veilleur tombe au pied des portraits. Aucun ne détourne les yeux.')},
   2:{eye:()=>_('Phase II','Phase II'),boss:()=>_('The First','Le Premier'),
     entree:()=>_("At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for him.","Au sommet, un vieil homme est assis au pied de son propre portrait. Quand il voit la lanterne du Veilleur, il se lève, comme s'il l'attendait."),
     fin:()=>_('The First drops to one knee. He has found the one he was looking for, but his hands no longer obey him.',"Le Premier pose un genou à terre. Il a trouvé celui qu'il cherche, mais ses mains ne lui obéissent plus."),
