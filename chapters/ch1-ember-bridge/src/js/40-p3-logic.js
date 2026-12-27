@@ -17,21 +17,20 @@ const RATK={
   claws:{hits:[{k:'claw',at:.8},{k:'claw',at:1.3}],cn:'bell',get name(){return _('Claws','Griffes')}},
   rocks:{hits:[{k:'rock',at:1.0},{k:'rock',at:1.7}],cn:'bat',get name(){return _('Falling stones','Chute de pierres')}},
   waves:{hits:[{k:'wave',at:1.0},{k:'wave',at:1.5},{k:'wave',at:2.0}],cn:'bat',get name(){return _("Wing waves","Ondes d'ailes")}},
-  roar:{hits:[{k:'fall',at:1.0}],cn:'bell',get name(){return _('Roar: the tower shakes','Cri : le Clocher tremble')}}
+  /* le dernier coup de l'ultime de la première partie : il tombe de la lune (49-ultime-vol.js) */
+  vol:{get hits(){return[{k:'vol',at:VOL_T.choc}]},cn:'bolt',name:''}
 };
 const BASE=['greatsword','avalanche','charge'],ALLK=BASE.concat(['whip','sword2','breath','claws','rocks','waves']);
 function allPool(){return ALLK}
+/* les rages s'ouvrent par une vague de feu (pre) ; off : le départ du premier sort */
 const ULT={
   rale:{get name(){return _("Death rattle","Râle d'agonie")},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
-  fureur:{get name(){return _('Fury','Fureur')},off:4.6,pre:[{k:'blast',at:1.1,pre:true},{k:'blast',at:2.0},{k:'blast',at:2.9},{k:'blast',at:3.8}]},
-  embrasement:{get name(){return _('Blaze','Embrasement')},off:3.2,pre:[{k:'blast',at:1.1,pre:true},{k:'wave',at:1.9},{k:'wave',at:2.5}]}
+  danse:{get name(){return _('Chain dance','Danse des chaînes')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]}
 };
-/* Difficile, seconde vie : une rage unique par palier (10, 5 et 1 PV) */
-Object.assign(ULT,{
-  brasier:{get name(){return _('Ember fury','Fureur de braise')},off:4.4,pre:[{k:'blast',at:1.1,pre:true},{k:'blast',at:2.2},{k:'blast',at:2.9},{k:'blast',at:3.4}]},
-  danse:{get name(){return _('Chain dance','Danse des chaînes')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]},
-  dernier:{get name(){return _('Final blaze','Embrasement final')},off:1.9,pre:[{k:'blast',at:1.1,pre:true}]}
-});
+/* rages fixes (docs/decisions/2026-12-27-c1-ultimes-rages-fixes.md) : RAGE3[partie][palier 1 ou 2][Facile, Normal, Difficile] ; L : les sorts, n = coups du sort ; q = coups de queue, après le dernier sort seulement */
+const RAGE3=[
+ [[{L:[{k:'sword2'}],q:1},{L:[{k:'greatsword'}],q:1},{L:[{k:'greatsword'}],q:2}],[null,null,{L:[{k:'avalanche'}],q:1}]],
+ [[{L:[{k:'waves'}],q:1},{L:[{k:'waves'},{k:'claws'}],q:1},{L:[{k:'waves'},{k:'claws'}],q:2}],[null,null,{ult:'danse',L:[{k:'whip',n:4}],q:3}]]];
 /* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plan de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (statue).
    debut : le final démarre à la foudre du contre ultime (la cloche et le Colosse sonné sont ceux du contre) · foudre · pas : il recule · lache, masse : la masse se décroche de son dos, touche les dalles · genou · saut : le Veilleur saute sur lui · coupe : la lame à chaque aile · epaule, elan, coup : le bond, le coup au cœur
    sursaut : cinq fissures cèdent · vide : le feu rentre et s'éteint · plie, main, cede, choc, claque, tete, queue : la chute · chute : la musique de la chute · pousse, prend, ouvre : il serre sa masse puis la laisse · pied, dresse, salut, regard : il se redresse à genoux, baisse la tête, lève les yeux
@@ -47,7 +46,7 @@ function rNew(){LB.feats.phase(1,3,featRun());
     pl:LB.hero.create(),boss:{s:'idle',t:0,wait:.9},atk:null,cn:null,last:'',n:0,
     sparks:[],floats:[],rings:[],exps:[],fbs:[],melts:[],steam:[],
     shake:0,flash:0,hurt:0,hitstop:0,recoil:0,endIn:0,bx:BX,
-    rage:0,u5:false,u55:false,u1:false,healed:false,cycle:1,stacked:0,fin:null,st:0,ibn:-1,
+    rage:0,u5:false,u55:false,u1:false,healed:false,fin:null,st:0,ibn:-1,
     rip:null,bl:{},deg:0};   /* contre de rage en cours (RIP, 49-contres-clocher.js), ses plaies (27-plaies.js), l'état du sommet (43-p3-degats.js) */
 }
 /* le Clocher abîmé qui vient se cuit pendant le combat, jamais à l'instant du choc */
@@ -72,9 +71,9 @@ function rPickFrom(pool){
   R.n=(k===R.last)?R.n+1:1;R.last=k;
   return k;
 }
-/* Difficile, seconde vie : mêmes séries que le Normal. Seuls ajouts : le double lancer du pont (une fois sur deux ; quatre lancers pour la rage « danse »),
-   le cri de la rage « dernier », et la bombe de braise qui conclut un sort à distance (BOMBE, rLaunch). */
-const RATKH_T={whip:[.92,1.52],whip4:[.92,1.52,2.32,2.92],roar:[1.0,1.7,2.4]};   /* instants des coups de la seconde vie en Difficile */
+/* Difficile, seconde vie : mêmes séries que le Normal. Seuls ajouts : le double lancer du pont (une fois sur deux ; quatre lancers pour la rage « danse »)
+   et la bombe de braise qui conclut un sort à distance (BOMBE, rLaunch). */
+const RATKH_T={whip:[.92,1.52],whip4:[.92,1.52,2.32,2.92]};   /* instants des coups de la seconde vie en Difficile */
 const RATKH={
   whip:{cn:'plant',gen(opts){
     const four=opts&&opts.n===4;
@@ -82,8 +81,7 @@ const RATKH={
     const hits=(four?RATKH_T.whip4:RATKH_T.whip).map(t=>({k:'whip',at:t}));
     dblTell(); /* alerte sonore comme en P1 (+ « !! » à l'écran) */
     return{hits,dbl:true,tn:hits.length,name:four?_('Four Throws','Quatre lancers'):_('Double Throw','Double lancer')};
-  }},
-  roar:{cn:'bell',gen(){return{hits:RATKH_T.roar.map(t=>({k:'fall',at:t})),roar:true,name:_('Roar: the tower shakes','Cri : le Clocher tremble')}}}
+  }}
 };
 /* temps de pose recalé : le coup actif tombe à « canon », la préparation est comprimée si le coup arrive plus tôt */
 function aq(a,kind,canon){
@@ -102,21 +100,23 @@ function rPick(){
   if(R.last===''){R.last='greatsword';R.n=1;return 'greatsword'}
   return rPickFrom(R.healed?allPool():BASE);
 }
+/* rage du palier lv (5, puis 55 en Difficile) ou ultime (1) : toujours la même suite ; ratée, elle recommence à l'identique */
 function rUlt(lv){
-  if(DIFF.hard&&R.healed){ /* rages uniques de la seconde vie */
-    R.rage=lv===5?2:3;
-    if(lv===5){ /* rage ratée : on refait exactement la même (même attaque) */
-      if(!R.rk5)R.rk5=rPickFrom(allPool());
-      return rLaunch(R.rk5,{ult:'brasier',lv:5});
-    }
-    if(lv===55)return rLaunch('whip',{ult:'danse',lv:55,n:4});
-    return rLaunch('waves',{ult:'dernier',lv:1,chain:['roar','charge'],fixed:true});
+  if(lv===1){
+    if(R.healed)return rTour();
+    R.boss.s='cri';R.boss.t=0;RIP.lance(R,'cri3a');say(_('Final assault.','Dernier assaut.'));return;
   }
-  const u=(R.healed&&!DIFF.easy?['rale','fureur','embrasement']:['rale'])[R.healed&&!DIFF.easy?Math.floor(Math.random()*3):0];   /* Facile : le râle seul, un sort par série */
-  if(lv===55)R.rage=Math.min(R.healed?3:2,Math.max(1,R.rage)+1); /* rage à 5 PV (Difficile) : un coup de queue de plus */
-  else if(lv===5&&u==='rale'&&R.stacked!==R.cycle&&!(DIFF.easy&&R.rage)){   /* Facile : jamais de second coup de queue */R.stacked=R.cycle;R.rage=Math.min(2,R.rage+1)}
-  else if(!R.rage)R.rage=1;
-  rLaunch(rPickFrom(R.healed?allPool():BASE),{ult:u,lv});
+  const o=RAGE3[R.healed?1:0][lv===55?1:0][ULTN()];
+  R.rage=Math.max(R.rage,lv===55?2:1);   /* ensuite, chaque sort garde son coup de queue ; deux après la rage 2 du Difficile */
+  rSuite(o.L,{ult:o.ult||'rale',lv,q:o.q});
+}
+/* une suite fixe : ses sorts l'un après l'autre ; q : les coups de queue du dernier */
+const rSuite=(L,o)=>rLaunch(L[0].k,{...o,fixe:true,n:L[0].n,qs:L[0].q||0,chain:L.slice(1)});
+/* l'ultime de la seconde partie : 49-ultime-tour.js. La scène porte le cri, les coups et leur image */
+function rTour(){
+  const m=departU(TOUR.coups());RACCORD.prend();R.rac=R.time;R.tour=m;
+  R.atk={kind:'tour',t:0,pt:0,off:0,hits:m.hits.map(([k,at])=>({k,at,ok:null,done:false})),end:m.fin,miss:0,chain:null,ult:'dernier',lv:1,tn:0,cf:null,m};
+  R.boss.s='atk';R.boss.t=0;say(_('Final blaze','Embrasement final')+'.');
 }
 function rNext(){
   PF.n=PF.p=0;LB.parfait.fin();
@@ -130,16 +130,19 @@ function rLaunch(kind,opts){
   const b=R.boss,u=opts&&opts.ult?ULT[opts.ult]:null,off=u?u.off:0,hits=[];
   if(u)u.pre.forEach(h=>hits.push({k:h.k,at:h.at,pre:!!h.pre,ok:null,done:false}));
   /* Facile : séries raccourcies (DIFFS.easy.cut3 : grêle à 3 blocs, charge sans geyser, 2 ondes) */
-  const court=!(opts&&(opts.ult||opts.chain||opts.carry))&&DIFF.court&&DIFF.court[kind],cut=court||DIFF.cut3&&DIFF.cut3[kind];
-  const src=cut?d.hits.slice(0,cut):d.hits;
+  const fixe=!!(opts&&opts.fixe),court=!fixe&&DIFF.court&&DIFF.court[kind],cut=court||DIFF.cut3&&DIFF.cut3[kind];
+  const nb=opts&&!d.gen&&opts.n||cut,src=nb?d.hits.slice(0,nb):d.hits;
   src.forEach(h=>hits.push({k:h.k,at:h.at+off,ok:null,done:false}));
   /* Difficile, seconde vie : une bombe de braise peut conclure un sort à distance (BOMBE), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
-  const bo=DIFF.hard&&R.healed&&!(opts&&(opts.ult||opts.carry))&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!(opts&&(opts.ult||opts.carry)))R.bombe=bo;
+  const bo=DIFF.hard&&R.healed&&!fixe&&BOMBE.apres[kind]!=null&&!R.bombe&&Math.random()<BOMBE.p;if(!fixe)R.bombe=bo;
   if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
-  if(R.rage>0&&!more){let t=hits[hits.length-1].at;for(let i=0;i<R.rage;i++){t+=R_T.queue;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
-  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+R_T.fin,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,fixed:!!(opts&&opts.fixed),ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3,roar:!!d.roar};
+  /* coups de queue : un sort ordinaire garde ceux de ses rages ; une suite fixe dit les siens */
+  const nq=fixe?(more?0:opts.q||0)+(opts.qs||0):R.rage;
+  if(nq>0){let t=hits[hits.length-1].at;for(let i=0;i<nq;i++){t+=R_T.queue;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
+  R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+R_T.fin,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,q:fixe?opts.q||0:0,ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3};
   b.s='atk';b.t=0;
+  if(kind==='vol'){RIP.lance(R,'vol');R.atk.end=VOL_T.fin;return}
   say((u?u.name+'. ':'')+d.name+'.');
 }
 function rMelt(x){
@@ -175,12 +178,13 @@ function rResolve(h){
 }
 function rAtkEnd(){
   const a=R.atk,b=R.boss;R.atk=null;
-  if(a.chain&&a.chain.length&&R.mode==='play'){rLaunch(a.chain[0],{chain:a.chain.slice(1),fixed:a.fixed,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
+  if(a.m&&a.miss){RACCORD.prend();R.rac=R.time;R.tour=null}
+  if(a.chain&&a.chain.length&&R.mode==='play'){rSuite(a.chain,{q:a.q,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
   if(a.miss===0){
-    if(a.ult)LB.feats.award({embrasement:'1-flames',dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
-    const k=a.ult?contreRage(a.lv):RATK[a.kind].cn;R.cn={sort:a.ult?null:a.kind,k,t:0,hit:false,lv:a.lv||0};if(RIP_T[k])RIP.lance(R,k);b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
-    snd('riposte');if(a.ult)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Counterattack!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
-  }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at,a.ult?null:a.kind);b.s='fail';b.t=0}
+    if(a.ult)LB.feats.award({dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */
+    const k=a.lv?contreRage(a.lv):RATK[a.kind].cn;R.cn={sort:a.lv?null:a.kind,k,t:0,hit:false,lv:a.lv||0};if(RIP_T[k])RIP.lance(R,k);b.s='cn';b.t=0;R.pl.s='counter';R.pl.t=0;LB.feats.unlock('k-riposte');
+    snd('riposte');if(a.lv)say(_('Combo blocked. The Watcher rings the great bell!','Combo bloqué. Le Veilleur fait sonner la grande cloche !'));else if(PF.n>0&&PF.p===PF.n)say(_('Perfect block. Counterattack!','Blocage parfait. Riposte !'));   /* annoncé seulement si la série est vraiment parfaite */
+  }else{repart(R,'rate',a.t-a.hits[a.hits.length-1].at,a.lv?null:a.kind);b.s='fail';b.t=0}
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
@@ -211,8 +215,8 @@ function rDamage(k,c){
     corneCede();
     if(R.bhp<=LB.BOSS_RULES.finalHp){
       if(!R.healed){ /* seconde vie dans tous les modes (Facile : raccourcie, DIFFS.easy.cut3) */
-        R.healed=true;R.wdAt=R.time;R.cycle=2;R.u5=false;
-        qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.rk5=null;R.cn=null;R.pl.s='ready';R.pl.t=0;
+        R.healed=true;R.wdAt=R.time;R.u5=false;
+        qBurst(R.bx-110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);qBurst(R.bx+110,DECK-300,24,['#ffc15a','#ff7a2b','#ffffff']);snd('souffle-c1',.9);R.u55=false;R.u1=false;R.cn=null;R.pl.s='ready';R.pl.t=0;
         R.boss.s='heal';R.boss.t=0;R.atk=null;RACCORD.prend(.12);say(_("With a dying cry, the Colossus gets all his health back.","Ultime cri d'agonie : le Colosse récupère toute sa vie."));
       }else{R.u1=true;R.bhp=0;startFinale()}
       return;
@@ -255,10 +259,11 @@ function rBoss(dt){
   switch(b.s){
     case 'idle':if(b.t>=b.wait)rNext();break;
     case 'atk':{
-      const a=R.atk;a.t+=dt;a.pt=a.t-a.off;sortSon(a);
+      const a=R.atk,t0=a.t;a.t=a.kind==='vol'&&R.rip?R.rip.u:a.t+dt;a.pt=a.t-a.off;if(a.m)finPas(a.m.sons,t0,a.t);else sortSon(a);
       for(const h of a.hits){feuTell(a,h);elanSon(a,h);if(!h.done&&a.t>=h.at){h.done=true;rResolve(h);if(R.mode!=='play')return}}
-      if(a.t>=a.end)rAtkEnd();
+      if(a.t>=(a.m&&a.miss?a.m.rate:a.end))rAtkEnd();
       break;}
+    case 'cri':if(!R.rip)rSuite(ULT3A[ULTN()],{carry:{miss:0,ult:null,lv:1}});break;   /* le cri de l'ultime, puis ses sorts (49-ultime-vol.js) */
     case 'cn':rCnStep(dt);break;
     case 'heal':{
       const t=VT.hit+b.t;finPas(VIE_SON,t-dt,t);   /* la scène : 49-p3-vie.js */
@@ -319,7 +324,7 @@ function rStep(dt){
     if(!R.cardShown&&!R.outro&&R.st>=(R.cardAt||0)){R.cardShown=true;rEnd()}hud();return}
   const p=R.pl;LB.hero.part=R.atk&&R.atk.kind==='breath'?T.flpart:1;LB.hero.step(p,dt,{gesture:'block'});
   if(R.mode==='intro'){finPas(E3_SON,R.t-dt,R.t);if(R.t>=E3.fin)finEntree3();hud();return}   /* 49-entrees.js */
-  if(R.mode==='play'||R.mode==='won')rBoss(dt);
+  if(R.mode==='play'||R.mode==='won')rBoss(dt);else ultPerdu(R,dt);
   hud();
 }
 
