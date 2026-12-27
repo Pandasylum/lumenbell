@@ -1,0 +1,49 @@
+/* ---------- le Premier : l'image. Tout vient de la planche (11-premier.js) et des pièces communes ; ici, l'ordre des plans et le Veilleur ---------- */
+/* ce que le dessin d'un sort sait du joueur (planche, suite) : rate 0, 1 à 4 ; uB le dôme cède, uM le sort le touche ; tient : le dôme est là ; k : 1 il repousse, 0 rien ne l'arrête ; g : temps de notre contre */
+function sait(q,i,T){const p=S.p,g=p.G.find(h=>h.i===i&&h.k==='tenir'),d=S.dome,x={F:p.F,t:T,t0:q.t0,tc:q.tc,g:q.tc!=null&&T>=q.tc?T-q.tc:null,rate:0,uB:null,uM:null,tient:true,k:1,court:!q.der};
+  if(!g)return x;const la=d.t0!=null||g.res==='ok'||gt<g.a,o=p.o+q.t0;q.kv=gt<g.a?1:Math.max(0,Math.min(1,q.kv+(la&&g.casse==null?1:-1)*S.dt/P2T.kv));x.k=q.kv;
+  if(g.casse!=null){x.rate=2;x.uB=g.casse-o;x.uM=g.tombe-o;x.tient=false}
+  else if(g.res==='rate'||!g.res&&gt>=g.a&&g.pris==null){/* rien ne l'arrête : il se referme sur lui */x.rate=3;x.uM=(g.res?Math.min(g.mal,g.a+LB.TENIR_T.grace):g.a+(g.autour?LB.TENIR_T.grace:LB.TENIR_T.passe))-o;x.tient=false}
+  return x}
+/* où il est, comme sur la planche ; les gestes sont ceux du jeu */
+function veilleurP(c,t,T){const p=S.pl,q=S.p,C=C7P,X=C.HX,Y=C.GY,w=C.w,sm=C.sm,d=S.dome,k=q.contre,u=k?T-k.tc:-1,h=gt-S.hurtT,vit=S.hp>0,sa=vit&&LB.saut(gt-q.saut,C.SAUT[0]+C.SAUT[1],C.SAUT[2]),tient=d.t0!=null&&gt-d.t0>=LB.HERO_T.release.min;
+  let pose='idle',o={},dx=0;
+  if(!vit)pose='chute';else if(h<P2T.touche&&p.s!=='act'&&d.t0==null){pose='hurt';dx=-44*(1-Math.exp(-9*h))*(1-sm(w(h,.5,P2T.touche)));o={k:sm(1-w(h,.1,P2T.touche)),rot:-.2*Math.exp(-3.2*h)}}
+  else if(sa&&p.s!=='act'||sa&&p.g==='dodge')o={breath:false,saut:sa};
+  else if(u>=0&&u<k.CT.dur){const H=k.CT.H(u);dx=H.dx;o={breath:false,hand:[H.hx,H.hy],sa:H.sa,L:79,glow:H.glow,anim:{q:H.q,iy:H.iy,cape:H.cape,capeUp:H.capeUp,vent:H.vent,pr:H.pr,pv:H.pv,lr:H.lr,lv:H.lv,tete:H.tete}}}
+  else if(tient){pose='hold';o={k:1}}else if(p.s==='act'){pose='block';o={k:Math.min(1,p.t/LB.WATCHER_T.raise)}}
+  if(p.deny>0)o.lanternCol=LB.watcherLanternCol(p);
+  c.save();c.translate(dx,0);LB.watcherShadow(c,X,Y,sa?.38-.2*sa.y/C.SAUT[2]:.38);LB.drawWatcher(c,X,Y,pose,t,o);c.restore();
+  if(pose==='block')LB.drawBlock(c,X,Y,p.t,LB.hero.dur('block').act);
+  const g=q.G.find(g=>g.k==='tenir'&&(!g.res||gt-(g.mal||g.fini||gt)<.4));LB.tenir.dessine(c,X,Y,d,gt,g&&g.vortex&&g.casse!=null?-Math.PI/2:g&&g.ca!=null?g.ca:-.4)}
+/* une image du combat, dans l'ordre des plans de la planche */
+function sceneP(c,t){const p=S.p,F=p.F,C=C7P,SL=C.SL,I=C.IMP_,T=heureP(),calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake'),SO=C.SORTS;SL.cx=480;SL.zoom=1;
+  const L=p.L.map((q,i)=>({q,u:T-q.t0,x:sait(q,i,T),s:q.s})).filter(o=>o.u>=0),vus=L.filter(o=>o.q.der||o.u<o.s.dur+2.2),cam=L.reduce((m,o)=>{if(!o.s.cam)return m;const v=o.s.cam(o.u);return v[0]!==1?v:m},[1,480,270]),V=calme?[1,480,270]:I.cam(F,T,cam);
+  /* le souffle, et le chemin qu'il fait faire aux plis */const v=Math.max(L.reduce((m,o)=>m+(o.s.vent?o.s.vent(o.u):0),0),I.vent(F,T));p.vent=(p.vent||0)+v*Math.min(.05,Math.max(0,T-(p.vt||T)));p.vt=T;
+  SL.zoom=V[0];SL.cam(c,...V);SL.vent=[v,p.vent];
+  if(!fixe){const sx=[...F.sec,...I.secousse(F)].reduce((m,[h,k])=>{const d=T-h;return d>0&&d<.5?m+Math.sin(d*70)*k*Math.pow(1-d/.5,2):m},0);c.translate(sx,Math.abs(sx)*.5)}
+  const a=t,pose=F.P(T),ba=L.reduce((m,o)=>m+(o.s.ba?o.s.ba(o.u):0),.012*Math.sin(T*.7));F.sansQ=()=>L.some(o=>o.s.sansQ&&o.s.sansQ(o.x.g!=null?Math.min(o.u,1.4):o.u)&&(o.x.g==null||o.x.g<1.7));
+  /* il est battu : le sort en cours s'éteint */const vie=p.mort==null?1:1-borne((T-p.mort-.25)/P2T.mort.eteint),fait=f=>{if(vie<=0)return;c.save();c.globalAlpha=vie;f();c.restore()};
+  SL.decor(c,a,{sc:.5,tir:pose.tir,ba});I.dos(c,F,T);I.dev(c,F,T,1);
+  const ch=L.find(o=>o.q.n==='chaine');if(ch)ch.s.reste(c,ch.u,F,ch.x);else if(F.deja||p.L.some(q=>q.n==='chaine')&&F.deja)SO.chaine.reste(c,-1,F,null);
+  fait(()=>{for(const o of vus)if(o.s.marque)o.s.marque(c,o.u,o.x)});
+  C.premier(c,F,T,a);fait(()=>{for(const o of vus)if(o.s.dos)o.s.dos(c,o.u,o.x)});
+  veilleurP(c,t,T);I.dev(c,F,T);
+  fait(()=>{for(const o of vus){const r=p.G.find(g=>g.i===p.L.indexOf(o.q)&&g.k==='tenir'&&g.vortex),x=o.x;
+      if(r&&r.res==='ok'&&x.g==null){/* relâchée sans contre, la boule se dénoue et s'envole */const d=gt-r.fini;if(o.q.n!=='eclats')o.s.dev(c,o.u,Object.assign({},x,{tient:false}));if(d<P2T.denoue)SO.eclats.dev(c,C.EC.rel+d,Object.assign({},x,{court:true,tient:true}));continue}
+      o.s.dev(c,o.u,x);if(x.g!=null)o.s.contre.dev(c,x.g,x);if(x.uM!=null)o.s.rate.dev(c,o.u-x.uM,x)}
+    for(const h of p.coups){const d=T-h;if(d<1.5)C.choc(c,[C.HX+8,C.GY-40],d,.8,-2,17,C.BLC)}});p.coups=p.coups.filter(h=>T-h<2);
+  SL.avant(c,a)}
+/* rassis sur son trône, derrière la carte de défaite ; la caméra va le chercher à droite, aussi loin que la largeur de l'écran le permet sans montrer le bord du décor (planche, sur et vise) */
+function troneP(c,t,d){const C=C7P,SL=C.SL,M=P2T.mort.assis,z=M[0]+(M[1]-M[0])*doux(d/M[2]),hw=480+LB.ailes.E,X=(1274-hw/z)/1.3-3,h=270/z;SL.cx=X;SL.zoom=z;SL.vent=[0,0];c.translate(480,270);c.scale(z,z);c.translate(-X,-Math.max(-140+h,Math.min(540-h,262)));SL.decor(c,t,{sc:0});C.EA.peint(c,Math.min(M[4],d*M[3]),t);SL.avant(c,t)}
+function peintP(c,t){const p=S.p,k=c.canvas.width/W,calme=LB.motion.reduced(),sh=calme||!LB.access.get('shake')?0:S.shake;c.setTransform(k,0,0,k,0,0);LB.mem.use('premier');
+  if(!p.F||!SOMMET.pret()){c.fillStyle='#04050f';c.fillRect(0,0,W,H);return}
+  const d=p.mort==null?-1:heureP()-p.mort,N=P2T.mort.noir;
+  c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);
+  if(d>=N[1])troneP(c,t,d-N[1]);else{TF.cam(c,480,300,calme);sceneP(c,t);TF.braises(c);LB.parfait.draw(c)}c.restore();
+  C7M.noir(c,Math.max(1-(gt-p.noir)/P2T.fondu,d<0?0:borne((d-N[0])/(N[1]-N[0]))*(1-borne((d-N[2])/(N[3]-N[2])))));
+  if(S.mode==='play'){friseP(c);if(LB.help.on())LB.drawRecoveryBar(c,C7P.HX,C7P.GY,S.pl)}
+  if(S.mode==='intro'){const X=TXT[2];LB.nomPhase(c,gt-S.t0,X.eye(),X.boss(),CHAPTER.color)}}
+/* aide visuelle : la frise commune */
+function friseP(c){const p=S.p;if(!LB.help.on()||!p.G.length||p.G[0].vu)return;
+  LB.cue.track(c,C7P.HX,C7P.GY-LB.CUE_T.y,p.G.filter(g=>!g.res).map(g=>g.k==='tenir'?{a:g.a-gt,b:(g.vortex?g.b-C7M.NIV[C7M.ET.n].fen:g.b)-gt,g:g.vortex?'rel':'hold'}:{a:g.t-gt,b:g.t-gt,g:g.k==='saut'?'dodge':'tap'}),LB.hero.dur('block').act,S.held)}
