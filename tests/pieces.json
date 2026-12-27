@@ -226,6 +226,16 @@
   }
  },
  "neuves": {
+  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js#colonne": {
+   "date": "2026-12-27",
+   "mots": "tout ce qui est proposé est parfait",
+   "decision": "docs/decisions/2026-12-27-c1-fonderie.md"
+  },
+  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js#brasier": {
+   "date": "2026-12-27",
+   "mots": "tout ce qui est proposé est parfait",
+   "decision": "docs/decisions/2026-12-27-c1-fonderie.md"
+  },
   "chapters/ch6-the-breach/src/js/18-elements.js#foyer6": {
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
@@ -276,7 +286,7 @@
    "mots": "très bien",
    "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
   },
-  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js#colonnes": {
+  "chapters/ch1-ember-bridge/src/js/80-cine-vallee.js#colonnes": {
    "date": "2026-12-27",
    "mots": "très bien",
    "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
@@ -378,14 +388,14 @@
   "bossDmg": "",
   "cacheLayer": "",
   "card": "",
-  "chaine": "ch1 ch3 ch4 ch5 ch6 ch7",
+  "chaine": "ch3 ch4 ch5 ch6 ch7",
   "chapterName": "ch1 ch2 ch3 ch5 ch6 ch7",
   "charte": "interne",
   "choixVharos": "ch1 ch2 ch3 ch4 ch5",
   "chute": "interne",
   "cine": "",
   "cloches": "interne",
-  "coarse": "ch1 ch2 ch5 ch7",
+  "coarse": "ch1 ch2 ch5",
   "consigne": "ch7",
   "consigneMot": "interne",
   "contre": "",
@@ -532,9 +542,6 @@
   "chapters/ch1-ember-bridge/src/js/80-cine-mains.js": {
    "mains": 3
   },
-  "chapters/ch2-silent-bells/src/js/16-backgrounds.js": {
-   "fers": 2
-  },
   "chapters/ch2-silent-bells/src/js/17-decors.js": {
    "fers": 1,
    "pilier": 1,
@@ -574,7 +581,6 @@
    "tour": 1
   },
   "chapters/ch2-silent-bells/src/js/86-cine-ancien.js": {
-   "porte": 1,
    "fers": 1
   },
   "chapters/ch2-silent-bells/src/js/86-cine-voix-entree.js": {
@@ -1013,7 +1019,6 @@
   "chapters/ch1-ember-bridge/src/js/10-effects.js": 1,
   "chapters/ch1-ember-bridge/src/js/21-decor-kit.js": 1,
   "chapters/ch1-ember-bridge/src/js/27-casse.js": 1,
-  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js": 5,
   "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
   "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": 1,
   "chapters/ch1-ember-bridge/src/js/47-p3-contres.js": 2,
@@ -1058,11 +1063,7 @@
   "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 1
  },
  "cerne": {
-  "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
-  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 1,
-  "chapters/ch2-silent-bells/src/js/17-decors.js": 2,
   "chapters/ch2-silent-bells/src/js/19-decor-recifs.js": 2,
-  "chapters/ch2-silent-bells/src/js/20-decor-cale.js": 7,
   "chapters/ch2-silent-bells/src/js/25-voix-corps.js": 2,
   "chapters/ch2-silent-bells/src/js/33-contres-ancien.js": 4,
   "chapters/ch2-silent-bells/src/js/48-p3-tour-pieces.js": 2,
