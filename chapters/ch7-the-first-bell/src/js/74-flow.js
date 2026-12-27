@@ -7,6 +7,7 @@ function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.boss
 /* sansIntro : on recommence, avec les mêmes combos dans la montée */function commence(key,sansIntro){if(!sansIntro||!tirage)tire7();S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial||FILM.intro.seen())entre(1,null,sansIntro);else FILM.intro.play(()=>entre(1))}
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre ; reprise : on recommence, sans carte ni entrée */
 function entre(ph,garde,reprise){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro'});
+  if(garde&&ph===2)reste7(avant);
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
   LB.parfait.reset();TF.reset();LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial);
   if(S.m){if(!tirage)tire7();S.m.prem=!reprise;salle(0);if(reprise)combat()}}

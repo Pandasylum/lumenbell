@@ -8,7 +8,11 @@ const M7T={salles:6,
   revu:2.9,         /* une apparition déjà vue commence ici : le fantôme est dehors, son géant se lève */
   revuFin:.35,      /* une salle déjà vue se quitte ce temps après son salut */
   fondu:.5,         /* du noir à la salle, et de la salle au noir */
-  sort:4.3,         /* du départ à la porte */
+  sort:4.3,         /* du départ à la porte (mouvement réduit : du noir au lieu du passage) */
+  passe:{neuf:1,vu:1.35},   /* le passage d'une salle à l'autre : son allure, la première fois puis les suivantes */
+  bati:.11,         /* une cage se bâtit pendant les moments calmes, une pièce tous les tant de secondes */
+  pose:.2,          /* rentré dans son tableau, le fantôme nous laisse partir ce temps après */
+  arrive:{t:1.6,d:.8,sort:[1.7,2.9],leve:[2.9,5.4]},   /* il arrive par le passage : la salle commence là, le fantôme sort ce temps plus tard ; déjà vue, il se presse */
   percer:.42,       /* du trait dans l'ouverture au départ de notre esprit */
   vue:1.4,          /* au-delà, un appui est une garde ordinaire */
   lie:.2,kv:.12,    /* fondu d'une pose à l'autre quand le joueur change la suite ; un dôme levé repousse ce qui était déjà là */
