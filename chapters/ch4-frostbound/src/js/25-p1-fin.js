@@ -15,9 +15,9 @@ const cam=(M,e)=>{const d=.5,a=e<d?M.v0*(e-e*e/2/d):M.v0*d/2,m=Math.max(0,e-TF1.
 const vit=e=>e<.5?1-e/.5:e<TF1.marche?0:Math.min(1,(e-TF1.marche)/.7);
 const F1={
  /* celui qui attendait son tour, hors de l'image, s'en va : personne devant la porte */
- commence(b,v){const F=S.f;F.mort={b,t0:gt,c0:F.cam,v0:v,r0:F.r.slice(),y0:b.y};b.yT=null;F.file=[];F.br=F.br.filter(q=>q===b||q.tc!=null||q.u-F.cam<W+P1D.E+40)},
+ commence(b,v){const F=S.f;F.mort={b,t0:gt,c0:F.cam,v0:v,r0:F.r.slice(),y0:b.y,u0:b.u};b.yT=null;F.file=[];F.br=F.br.filter(q=>q===b||q.tc!=null||q.u-F.cam<W+P1D.E+40)},
  /* la terrasse et le Frère, à chaque pas de jeu ; en chancelant il recule vers la rambarde : le Veilleur pourra passer devant lui */
- avance(){const F=S.f,M=F.mort,e=gt-M.t0;M.b.y=M.y0-14*e3(S1(e,.2,.62));F.cam=cam(M,e);F.r=M.r0.map(v=>v*(1-e3(S1(e,.2,1.8))))},
+ avance(){const F=S.f,M=F.mort,e=gt-M.t0;M.b.y=M.y0-14*e3(S1(e,.2,.62));M.b.u=M.b.uT=M.u0-P1T.ult.ecart*e3(S1(e,.3,1.3));   /* il titube vers la lumière en tombant à genoux */F.cam=cam(M,e);F.r=M.r0.map(v=>v*(1-e3(S1(e,.2,1.8))))},
  frere(b,T,o){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0||b!==M.b)return;const trem=e>2.4&&e<3.6?1.1*Math.sin(T*19):0;o.br=0;o.w=0;o.marche=.8*Math.sin(Math.PI*S1(e,.2,.8));o.dx=P.dx(e);o.yaw=0;o.genou=P.g(e);o.pen=P.pen(e)+am(e,1.62,-.03,14,6);o.pose={hn:[P.nx(e),P.ny(e)+trem],hf:[P.fx(e),P.fy(e)],palm:e<.8?'up':e<1.75?'down':e<3.8?'up':'down'};
   o.tl=S1(e,...TF1.lanterne);o.fonte=e3(S1(e,...TF1.fonte))*.96;o.chaud=e3(S1(e,2.5,3.2));o.vie=(1-.35*e3(S1(e,.1,1.5))+.3*e3(S1(e,2.4,3)))*(1-e3(S1(e,...TF1.eteint)));o.bob=0;o.penche=.12*e3(S1(e,3.6,4))},
  gestes(T,h){const M=S.f.mort,e=M?T-M.t0:-1;if(e<0)return;h.k=1;h.saut=null;h.air=0;h.side=0;h.y=h.gy=VY;h.pose=vit(e)>.12?'walk':'idle';

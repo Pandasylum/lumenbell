@@ -397,6 +397,7 @@ function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0()
   tronc2(c,S,t,m,tb,br,fl);
   const QP=[F.hn,F.fn,tb(JB.hn.A),tb(JB.fn.A),tb([84,-226]),tb([172,-262]),tb([122,-306])],kf=tenu(c,vif||S.vein>.04,'pres',QP,boite(QP,44,24,28,16),0,c=>{const kh=jambe(c,JB.hn,tb(JB.hn.A),F.hn,S,t,0).K;cuisse(c,tb,kh);return jambe(c,JB.fn,tb(JB.fn.A),F.fn,S,t,0).K});
   const QE=[tb([-66,-298]),tb([-92,-306]),tb([-120,-232]),kf];encolure(c,S,t,m,tb,pitch+nk,hd,br,()=>tenu(c,vif,'epaule',QE,boite(QE,34,20,34,16),0,c=>epaulePlan(c,tb,kf)),vif);
+  CF3.plaies(c,tb);
   c.restore();
   VITE=false;
   if(S.antN){const a=S.antN,G=S.grow>.5;c.save();c.translate(a.x,a.y);c.fillStyle='rgba(8,24,34,.4)';if(a.y>480){c.beginPath();c.ellipse(-60,14,120,7,0,0,TAU);c.fill()}c.rotate(a.rot);c.scale(S.sc*HSC,S.sc*HSC);c.translate(12,14);put(c,G?SP.rN2:SP.rN);fleurs(c,G?SP.cN2:SP.cN,t,S,0);c.restore()}}
@@ -730,6 +731,7 @@ function cerf(c,v,t,o){o=o||{};nd();v=Math.max(.9,v);const P=pose(v,t),r=P.r,ve=
   if(dv){F.h();F.f()}
   const kh=N.h().K,tbK=P.tb;cuisse(c,tbK,kh);const kf=N.f().K;
   cou(c,P,S,()=>epauleC(c,tbK,kf,sm((r-.35)/.5)));
+  CF3.plaies(c,tbK);
   petalesFin(c,v,true);c.restore();return P}
 const MF={t:null,s:{},f:{},neuf:true,dt:0};   /* tissus sans mémoire : tronc2 les remet à la pose à chaque image */
 /* la lanterne dans la poitrine : elle ne tient plus que par les racines qui restent, elle balance */

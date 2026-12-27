@@ -1,0 +1,31 @@
+# Petits défauts à corriger pendant le codage (C7 phase III)
+
+Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le code ».
+
+1. Fin de la phase II : le tissu arraché de la cape fait papier découpé ; il doit tomber et se poser comme une étoffe.
+2. Vague de l'Ancien et puits qui se renverse : la crête s'efface en touchant le dôme, une nappe prend le relais dessus. Elle devrait passer tout entière. Sur ces deux sorts, l'éclat du choc reste au même endroit, au pied du dôme.
+3. Souffle du Dragon sans marteler : la source s'éteint avant la queue du rayon, à lisser.
+4. Dragon qui redevient encre : sa croupe est coupée droit à droite pendant une demi-seconde (la queue du balayage est un dessin à part, à souder au corps).
+5. Dragon et main d'ombre enchaînés : la main rentre au puits pendant que le Dragon en sort, les deux se croisent.
+6. Plume du Scribe : au moment où il arme, la manche levée passe devant son visage.
+7. Fil tranché : les tours restés sur la hampe du Premier partent en une image (nuée de fils, seule ou en combo).
+8. Éclats noirs des impacts jaunes : pièce commune, à revoir pour tous les chapitres, pas ici.
+9. `ctx.filter` assombrit la vague commune dans `corps.js` : trop cher sur téléphone, demander un ton encre à la vague commune.
+10. Encre des géants : contour relu à chaque image (`getImageData`) ; à calculer une fois par pose dans le jeu.
+
+## Les esprits du final (esprits7.js)
+- Désenchaîné : son corps se lit plus comme un tas de pierres que comme de la cendre qui s'effrite. Lames plus petites et plus fines, poudre, braises dans les jours (`plaques`, `CENDRE`).
+- Alléger le dessin : 50 à 150 ms par image sans carte graphique, jamais mesuré sur un vrai PC ni sur le téléphone. `rang` garde déjà une image de chaque esprit au rayon ultime.
+- Accroupi, l'arrière de la cape fait une marche plate.
+- Dragon : sa paume se perd devant son aile quand il pousse.
+- Débris à la DA du jeu, surtout à la fin : morceaux de la jauge et éclats du rayon ultime, attaque 8 (Kevin, 27 déc., « peu adapter à la DA »).
+
+## Les huit attaques (partie 3)
+- Débris de la fin (jauge, éclats du rayon ultime) : voir la ligne « Débris » ci-dessus.
+- Attaque 3, à 1,65 s : image confuse quand la gerbe de fils se retourne pour frapper. La courbe se replie sur elle-même ; la faire tourner au-dessus de l'œil.
+- Dessin à alléger : 60 à 300 ms par image sans carte graphique, jusqu'à 1 s aux explosions. Fluidité à mesurer sur le Redmi.
+- Facile et Difficile : jamais regardés image par image.
+- Musique : la note tenue 2,1 s pendant que le Premier pousse (103,2 s de `musique-3.mp3`) est calée par mesure, à écouter.
+
+## Partie 2
+- À refaire au niveau de la partie 3, dans son propre lot : ne pas coder `c7-umbryn-partie2.html` tel quel.

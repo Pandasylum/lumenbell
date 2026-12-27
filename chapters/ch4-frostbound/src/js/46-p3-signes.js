@@ -11,7 +11,11 @@ const EYES3=[[.075,-39,4.6],[.105,-47,4],[.2,-40,5],[.225,-24,4.2],[.205,-10,3.4
 /* pose du requin : S={X,Y,a,jaw,bite,gash,tear,sc,fl (1 vers la gauche, -1 vers la droite),clipY,clipL,clipR} ; point du corps (u le long, v : -1 dos, 1 ventre) dans le monde */
 const SC=()=>NV.sc();
 function sPt(S,T,u,v){const s=S.sc||SC(),x=(u-.45)*SL*s,y=(spine(u,T)+hw(u)*v)*s,ca=Math.cos(S.a),sa=Math.sin(S.a);return[S.X+(x*ca-y*sa)*S.fl,S.Y+x*sa+y*ca]}
-function clipS(c,S){if(S.clipY!=null){const p=new Path2D();p.rect(-300,-500,W+600,S.clipY+500);if(S.clipX!=null)p.ellipse(S.clipX,S.clipY-1,S.clipW||92,13,0,0,TAU);c.clip(p)}
+/* la ligne où la mer de feuillets le prend : elle houle ; et les pages qu'il soulève tout le long de son corps quand il la perce */
+const RAS=(x,y)=>y+5*Math.sin(x*.045+gt*2.1)+3*Math.sin(x*.117-gt*3.4);
+function remous(c,S,T){if(!S||S.hide||!S.beh||S.clipY==null||S.clipX!=null)return;let a=1e9,b=-1e9;for(let u=0;u<=1;u+=.03){const h=sPt(S,T,u,u>.3&&u<.62?-2.4:-1),d=sPt(S,T,u,1.1);if(Math.min(h[1],d[1])<S.clipY+10&&Math.max(h[1],d[1])>S.clipY-10){a=Math.min(a,h[0],d[0]);b=Math.max(b,h[0],d[0])}}if(b<a)return;a-=34;b+=34;const r=rn(131),n=Math.round((b-a)/6);
+  for(let i=0;i<n;i++){const p=r(),q=r(),z=r(),e=(T*(1.1+.7*q)+z)%1,m=Math.sin(Math.PI*(i+.5)/n),x=a+(b-a)*(i+p)/n,y=RAS(x,S.clipY)+7-14*q*m,saute=z<.35?Math.sin(Math.PI*e)*(26+44*q)*m:4*Math.sin(T*5+i);leaf(c,x+(z<.35?(q-.5)*40*e:0),y-saute,(q-.5)*1.6+(z<.35?e*5:.3*Math.sin(T*4+i)),(.95+.8*p)*(z<.35?1-.35*e:1),z<.6?PAPER[i%4]:DPAPER[i%4],i%2)}}
+function clipS(c,S){if(S.clipY!=null){const p=new Path2D(),v=S.beh&&S.clipX==null;if(v){p.moveTo(-300,-500);for(let x=-300;x<=W+300;x+=12)p.lineTo(x,RAS(x,S.clipY));p.lineTo(W+300,-500);p.closePath()}else p.rect(-300,-500,W+600,S.clipY+500);if(S.clipX!=null)p.ellipse(S.clipX,S.clipY-1,S.clipW||92,13,0,0,TAU);c.clip(p)}
   if(S.clipL!=null){c.beginPath();c.rect(S.clipL,-300,2000,1200);c.clip()}if(S.clipR!=null){c.beginPath();c.rect(S.clipR-2000,-300,2000,1200);c.clip()}}
 function drawShark0(c,S,T,al){if(!S||S.hide)return;W_.S=S;const s=S.sc||SC();c.save();if(al!=null)c.globalAlpha=al;clipS(c,S);c.translate(S.X,S.Y);c.scale(s*S.fl,s);c.translate(-S.X,-S.Y);
   shark(c,S.X,S.Y,{t:T,a:S.a,jaw:S.jaw,bite:S.bite,biteL:S.biteL,gash:S.gash,tear:S.tear,adv:W_.adv,eyesK:S.eyesK,lan:(1-cl((S.X-SL*.45*s*S.fl-330)/250))*(S.fl>0?1:0),ml:W_.moon*(1-cl(W_.dark*1.1)),fin:S.fin,finEye:S.finEye,finFx:S.finFx,warm:.8});c.restore()}

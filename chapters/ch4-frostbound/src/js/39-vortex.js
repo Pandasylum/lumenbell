@@ -3,7 +3,7 @@
    L'étoile du Grand Blanc (phase III) et l'ombre de la Sentinelle (phase II) tournent autour de lui ; l'encre du requin passe par-dessus (voir encre).
    Temps en secondes avant le coup : le sort part (vole), touche le sol et jaillit (jaillit), l'anneau est fermé, on tient (ferme). */
 const VTX4=(()=>{const TAU=Math.PI*2,PI=Math.PI,sin=Math.sin,cos=Math.cos,{w,sm,lp,HZ,pt,prof,ombre,vents}=ORB,VX4=G4.VX4,cl=ORB.cl;
-const TV={encre:{vole:2.36,jaillit:1.9,ferme:1.1},etoile:{vole:2.3,jaillit:1.85,ferme:1.1},ombre:{vole:1.9,jaillit:1.5,ferme:.95,sens:-1,de:-.62},
+const TV={encre:{vole:2.36,jaillit:1.9,ferme:1.1},etoile:{vole:2.3,jaillit:1.85,ferme:1.1},ombre:{vole:1.9,jaillit:1.5,ferme:.95,sens:-1,de:-.62,R:198},
   vol:.36,serre:.24,mini:.3};
 const NP=40,NE=26,L=1.86,AS=.3,AB=.02,R0=154,V1=4.4,RB=30,CX=VX+4,SY=VY+2,AP=ORB.pt(0,0,PI/2,1,0)[1],C=[VX+LB.DOME_FX.r+16,VY-82],BR=[[0,16,1],[1,62,.94],[2,106,.86],[.5,38,.36],[1.5,86,.32],[1.95,128,.26]];   /* les brins : rang sur l'anneau (en tiers de tour), hauteur, épaisseur ; trois gros, trois filets */
 /* av : devant lui ; ar : au fond de l'orbite, plus clair et plus froid, pris dans l'air ; e : demi-largeur ; ecl : gouttes du choc */
@@ -16,7 +16,7 @@ const tour=(u,Z)=>{const F=Z.jaillit-Z.ferme,A=2*TAU/3+L+.7,v0=2*A/F-V1;return u
 const point=(o,i,u,dr,dh)=>{const B=BR[i];return place(o,B[0]*TAU/3+L*(1-u),B[1],(u-.5)*24+4*sin(o.t*5+i*2+u*5)+(dh||0),dr)};
 const place=(o,lag,hb,dh,dr)=>{const {t,T,Z,q,src}=o,t0=T-Z.jaillit,bu=q&&t>q.a;let A,k=0,ef=1;const th=tour((bu?q.a:t)-t0,Z),e=cl((th-lag)/.8);if(e<=0)return null;
   const D=Z.sens||1;A=(Z.de==null?AS:Z.de)+D*(th-lag);if(bu){const x=w(o.tb,q.a,q.f-.05),ph=(TAU+1.15)*(.42*x+.58*x*x),d=(((D*(AB-A))%TAU)+TAU)%TAU;ef=1-(1-w(Math.min(d,TAU-d),0,.5))*w(o.tb,q.a-.02,q.a+.1);if(ph>=d){k=cl((ph-d)/1.15);A=AB}else A+=D*ph}
-  const s=sm(e),h=hb+dh,r=(R0-hb*hb*.0014+(dr||0))*(1-.035*w(t,T-Z.ferme,T-.2));let [x,y,z]=pt(CX,SY,A,r,h),a=Math.atan2(D*cos(A)*AP,-D*sin(A));
+  const s=sm(e),h=hb+dh,r=((Z.R||R0)-hb*hb*.0014+(dr||0))*(1-.035*w(t,T-Z.ferme,T-.2));let [x,y,z]=pt(CX,SY,A,r,h),a=Math.atan2(D*cos(A)*AP,-D*sin(A));
   if(s<1){x=lp(src[0],x,.25+.75*s);y=lp(src[1],y,s)}
   if(k>0){const dx=x-C[0],dy=y-C[1],D=Math.hypot(dx,dy),g=Math.pow(k,.75),R=lp(D,RB*.45,g),b=Math.atan2(dy,dx)+1.15*TAU*Math.pow(k,1.35);x=C[0]+cos(b)*R;y=C[1]+sin(b)*R*.92;a=b+PI/2;z=1}
   if(o.p>0){const m=o.p*o.p;x=lp(x,VX+8,.76*m);y=lp(y,VY-60,.62*m);z=lp(z,z<0?-.2:.2,m)}
@@ -39,11 +39,12 @@ const figure=()=>FC.f||(FC.f=LB.cacheLayer(FIG.w,FIG.h,x=>{x.translate(FIG.ox,FI
   x.fillStyle='#000';x.fill(new Path2D('M-25 -272L4 -270L4 -265L-24 -266Z'));x.globalCompositeOperation='source-over'},{k:FIG.k}));   /* la fente du heaume : le jour passe au travers */
 /* debout : la tête en avant, les pieds qui traînent ; sx : de profil sur les côtés de l'orbite */
 const debout=(c,x,y,s,sx,sy,al,t,rot)=>{if(al<=.01||s<=.01||sy<=.01)return;const g=c.globalAlpha;c.globalAlpha=g*al;c.save();c.translate(x,y);if(rot)c.rotate(rot);c.transform(s*sx,0,s*(.09+.05*sin(t*6))*Math.sign(sx),s*sy*(1+.025*sin(t*9)),0,0);c.drawImage(figure(),-FIG.ox,-FIG.oy,FIG.w,FIG.h);c.restore();c.globalAlpha=g};
+/* la ronde (Z.R, plus large que le dôme) : elles le contournent, pieds devant son bord quand elles passent devant, jamais dedans */
 /* la buée froide qu'elle traîne : c'est sur elle que l'ombre se détache */
 const buee=(c,x,y,r,i,al)=>FEU4.volute(c,x,y,r,i,al,BUEE);
 const ombres=(c,o,dos)=>{const al=o.al*(1-.5*(o.p||0));for(let i=0;i<30;i++){const h=HZ(i,31),p=place(o,.1+i*.2,8+86*h*h,0,(HZ(i,33)-.5)*20);if(!p||p[4]>.8||(p[2]<0&&p[4]<=0)!==dos)continue;const z=p[2];buee(c,p[0],z>0?lp(p[1],SY+z*R0*AP,.8*z):p[1],(20+16*HZ(i,35))*(1-.3*z)*(1-p[4]),i+o.t*.4,al*(dos?.62:.34)*p[3])}
-  for(let i=FIG.n-1;i>=0;i--)for(let e=1;e>=0;e--){const p=place(o,i*TAU/3+e*.2,2,0,0);if(!p||p[4]>=.97)continue;const z=p[2],k=p[4];if((z<0&&k<=0)!==dos)continue;const m=(1+.16*z)*(1-.88*Math.pow(k,.8))*(1-.4*(o.p||0)),sx=Math.max(.4,Math.pow(Math.abs(z),.6));
-    debout(c,p[0],p[1]+(k>0?40*(1-k):0)*Math.min(1,k*3),FIG.s*m,(z<0?1:-1)*sx,i?sm(p[3]):1,al*[1,.22][e]*(z>0?.68:.9),o.t+i*.4,k>0?-k*4:0)}};
+  for(let i=FIG.n-1;i>=0;i--)for(let e=1;e>=0;e--){const p=place(o,i*TAU/3+e*.2,2,0,0);if(!p||p[4]>=.97)continue;const z=p[2],k=p[4];if((z<0&&k<=0)!==dos)continue;const m=(1+(z>0?.3:.16)*z)*(1-.88*Math.pow(k,.8))*(1-.4*(o.p||0)),sx=Math.max(.4,Math.pow(Math.abs(z),.6));
+    debout(c,p[0],p[1]+(k>0?40*(1-k):0)*Math.min(1,k*3),FIG.s*m,(z<0?1:-1)*sx,i?sm(p[3]):1,al*[1,.22][e]*(z>0?.88:.9),o.t+i*.4,k>0?-k*4:0)}};
 /* elle quitte la Sentinelle, glisse sur le mur et la rosace, et arrive derrière lui */
 const glisse=(c,t,U,Z,src)=>{const k=w(t,U-Z.vole,U-Z.jaillit+.02);if(k<=0||t>=U-Z.jaillit+.02)return;const e=k*k*(1.5-.5*k),x=lp(640,src[0],e),y=lp(VY+4,src[1],e),s=lp(FIG.mur,FIG.s*.92,e);for(let i=0;i<4;i++)buee(c,x+40+i*34*(1-.4*k),y-30-22*HZ(i,41),(30-4*i)*Math.min(1,k*4),i+t,.5);for(let q=1;q>=0;q--)debout(c,x+q*30,y,s,1,1,[.78,.22][q]*Math.min(1,k*6),t,0)};
 /* un brin, coupé là où il passe derrière lui */
@@ -72,9 +73,9 @@ const vortex=(o,puce)=>{const Z=o.Z=TV[o.m],M=MAT[o.m],{t,T}=o,F=T-Z.ferme;o.al=
   if(o.rel!=null&&t>=o.rel)return[()=>{},c=>renvoi(c,o,t-o.rel,o.H,puce)];
   const ch=o.tot!=null?[o.tot,CASSE.boule]:o.rate!=null&&o.tenu?[o.rate-.02,.08]:!o.tenu?[T-TV.serre,TV.serre]:null;if(ch){o.p=w(t,ch[0],ch[0]+ch[1]);o.al=1-w(t,ch[0]+ch[1],ch[0]+ch[1]+.2)}
   o.tb=o.tot!=null?Math.min(t,o.tot):t;if(t<T-Z.jaillit||o.al<=0)return[()=>{},()=>{}];
-  const ferme=w(t,T-Z.jaillit+.15,F),n=o.q&&t>o.q.a?compte(o):0,reste=(1-n)*(1-o.p)*o.al,R=R0+8,a=AS+tour(Math.min(t,o.q?o.q.a:t)-T+Z.jaillit,Z)+(o.q&&t>o.q.a?8.5*(o.tb-o.q.a):0);
+  const ferme=w(t,T-Z.jaillit+.15,F),n=o.q&&t>o.q.a?compte(o):0,reste=(1-n)*(1-o.p)*o.al,Rz=Z.R||R0,R=Rz+8,a=AS+tour(Math.min(t,o.q?o.q.a:t)-T+Z.jaillit,Z)+(o.q&&t>o.q.a?8.5*(o.tb-o.q.a):0);
   const plein=o.plein=o.q&&t>=o.q.f&&o.tot==null,r=RB*Math.pow(n,.5)*(1-o.p)*(plein?1-.12*sm(w(t,o.q.f,o.q.f+.08)):1);o.C=plein?[C[0]+sin(t*70)*1.8,C[1]+cos(t*83)*1.3]:C;
-  return[c=>{ombre(c,CX,SY,R0,.34*ferme*reste);vents(c,CX,SY,t,{n:9,R,H:128,a,al:M.vent*ferme*reste},true);brins(c,o,true);elements(c,o,true,puce)},
+  return[c=>{ombre(c,CX,SY,Rz,.34*ferme*reste);vents(c,CX,SY,t,{n:9,R,H:128,a,al:M.vent*ferme*reste},true);brins(c,o,true);elements(c,o,true,puce)},
     c=>{vents(c,CX,SY,t,{n:9,R,H:112,a,al:M.vent*ferme*reste},false);if(r>1)VX4.noyau(c,o.m,o.C[0],o.C[1],r,{seed:7,time:t,gy:SY+6});brins(c,o,false);elements(c,o,false,puce);if(r>1)VX4.noyauDessus(c,o.m,o.C[0],o.C[1],r,plein?.5+.5*w(t,o.q.f,o.q.f+.3):0,7)}]};
 /* le début de la charge ne compte qu'une fois l'anneau fermé ; la boule est pleine à l'instant où l'on peut relâcher */
 const charge=(h,T,m)=>{if(h==null)return null;const a=Math.max(h,T-TV[m].ferme);return{a,f:Math.max(a+TV.mini,T-LB.hero.dur('dodge').act)}};
@@ -120,7 +121,7 @@ const p3=(c,b,t,X,U)=>{if(U.m==='encre')return encre(c,b,t,X,U);const m=U.m,T=b.
 const secoue=(R,sg,t)=>{if(!R)return;for(const b of sg.beats)if((b.k==='larme'||b.k==='etoile')&&b.res==='ok'){const e=t-b.tr-TV.vol;if(e>0&&e<.8){const k=Math.exp(-e*5.5)*Math.min(1,e/.05);R.X+=26*k;R.Y-=7*k;R.a+=.1*k;R.jaw+=.35*k}}};
 /* phase II : l'ombre quitte la Sentinelle, passe sur la rosace, arrive derrière lui et tourne. DOS : à peindre après la rosace, avant la Sentinelle */
 const DOS=[];
-const p2=(c,b,s,t,dev)=>{const G=S.g,U=b.t,Z=TV.ombre,B=G.act.find(a=>a.k==='boule'&&a.n===b.n);if(B)b.B=B;const g=b.B,h=g?g.t0-s.t0:null,rel=g&&g.rel!=null&&!b.tot&&b.res!=='rate'?g.rel-s.t0:null,de=pt(CX,SY,Z.de,R0,2);
+const p2=(c,b,s,t,dev)=>{const G=S.g,U=b.t,Z=TV.ombre,B=G.act.find(a=>a.k==='boule'&&a.n===b.n);if(B)b.B=B;const g=b.B,h=g?g.t0-s.t0:null,rel=g&&g.rel!=null&&!b.tot&&b.res!=='rate'?g.rel-s.t0:null,de=pt(CX,SY,Z.de,Z.R,2);
   const o={m:'ombre',t,T:U,q:charge(h,U,'ombre'),rel,tot:b.tot?b.tot-s.t0-CASSE.boule:null,rate:b.res==='rate'?(b.tr2==null?b.tr2=t:b.tr2):null,tenu:g!=null,src:de,H:[P2G.heaume[0]-8,P2G.heaume[1]+20]};
   const puce=(c,x,y,r,k,al,j,z)=>{const g=c.globalAlpha;c.globalAlpha=g*al;if(z>.02)SO4.lambeau(c,x,y,r,.3*k*Math.min(1,z*2));c.globalAlpha=g},[ar,av]=vortex(o,puce);DOS.push(()=>{glisse(c,t,U,Z,de);ar(c)});dev.push(()=>{av(c);const q=o.rate;if(q!=null)MAT.ombre.ecl.forEach((m,i)=>LB.fx.gerbe(c,VX+12,VY-66,Math.max(.001,(t-q)/.8),22,[150,120,80][i],m,9+i))})};
 return{p3,p2,secoue,TV,DOS,EN}})();

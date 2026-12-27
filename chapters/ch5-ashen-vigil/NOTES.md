@@ -19,3 +19,4 @@
 - 26 déc. 2026, symboles tissés : `10-desenchaine.js` : tabard à plis et emblème tissé (`EMB2`, `LB.tisse.etoffe`).
 - 26 déc. 2026, raccords (docs/decisions/2026-12-26-raccords-c5-c6-bis.md) : clé de l'arc = `cleMuette6`, fers = `crochet6`, `anneauMur6` (communs), `muet` retiré d'ici.
 - 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : cendre qui l'engloutit = `sous5` (entière, juste derrière lui) puis `fondu(c,voile5(),…)` devant ; jamais `globalAlpha` seul, les couches de `CD.vague` s'additionnent et le cachent.
+- 26 déc. 2026, relecture en images (docs/decisions/2026-12-26-relecture-c4-c6.md) : `capeVive` et `teteVive` font respirer le vieil homme ; `sursaut` lit les chocs de `p.sec` (force 9 et plus), `o.pr` = bras devant le visage.

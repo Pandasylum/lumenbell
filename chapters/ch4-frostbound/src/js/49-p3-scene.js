@@ -192,7 +192,7 @@ function peintTour(c,sg,t,T){TTG=T;BLT=t;
   if(bl4||fin4)F4.derriere(c,CF4.u);
   const X={T,S:Rq,R:H,wo:{lx:VX+60,ly:HY-140},back:[],front:[],books:[],mir:0},wo=X.wo;if(v.flip===1&&!v.opt.dx){const up=v.pose==='idle'?0:v.pose==='raise'?v.k*26:26;wo.ly-=up}
   const wave=R&&R.wave;
-  if(Rq&&(Rq.beh||wave)&&!wave)drawShark(c,Rq,T);
+  if(Rq&&(Rq.beh||wave)&&!wave){drawShark(c,Rq,T);remous(c,Rq,T)}
   if(wave)vagueLame(c,t,T,sg);if(Rq&&Rq.beh&&wave)drawShark(c,Rq,T);
   if(fin4)F4.mer(c);
   if(!arch){isle4(c,T);snow(c,T,.35)}
