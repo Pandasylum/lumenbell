@@ -2,7 +2,7 @@
    Décors redessinés le 21 décembre (planche docs/planches/c1-fonds.html, décision docs/decisions/2026-12-21-c1-fonds.md) ; mêmes six plans, mêmes durées, mêmes places : la nuit s'éteint, l'aube gagne.
    Matières : KT (23), calques et villages : CK (78), Clocher : BEL3.pieces (44). La statue est calculée une seule fois, au lancement. Cadre commun LB.cine ; pas de drapeau : rejouée depuis le menu. */
 const OUTRO=(()=>{
-  const {TAU,rnd,B,lg,rect,poly,oiseaux}=DK,{ligne,mur,coussin}=KT,{vign}=LB.da,{cl,ez,lp,mk,glow,cam}=LB.da,{XA,XB}=CK,XW=XB-XA,CL=BEL3.pieces,{nue,mont,mer}=BRP,{pins,pre,piton,clocher,congere}=VALLEE,lune=(c,L,T)=>LB.vol.lune(c,L[0],L[1],L[2],T,9);
+  const {TAU,rnd,B,lg,rect,poly,oiseaux}=DK,{ligne,mur,coussin}=KT,{vign}=LB.da,{cl,ez,lp,mk,glow,cam}=LB.da,{XA,XB}=CK,XW=XB-XA,CL=BEL3.pieces,{nue,mont,mer,sommet:sommet_}=BRP,{pins,pre,clocher,congere}=VALLEE,lune=(c,L,T)=>LB.vol.lune(c,L[0],L[1],L[2],T,9);
   const SC=[
     {d:9.5,en:"The great bell has gone silent. At the top of the Bell Tower, the Ember Colossus is now just a statue of black stone, kneeling before the bell. The Watcher has lit the beacon, and it keeps watch over him.",fr:"La grande cloche s'est tue. Au sommet du Clocher, le Colosse de braise n'est plus qu'une statue de pierre noire, à genoux face à la cloche. Allumé par le Veilleur, le fanal veille désormais sur lui."},
     {d:6.5,en:"In the valleys, the villages are still asleep. They will never know what happened above their roofs that night.",fr:"Dans les vallées, les villages dorment encore. Ils ne sauront jamais ce qui s'est joué cette nuit au-dessus de leurs toits."},
@@ -44,13 +44,13 @@ const OND_F=['#f0c98c','#fff2d0'];
   /* ------------------------------------------------ 2 : les vallées dorment ------------------------------------------------ */
   let V2=null;
   /* les tons de l'aube sur les pièces de l'intro (VALLEE) : pierre, ardoise et neige violettes, le jour rose */
-  const JOUR={mur:['#27224a','#6a6092','#e4bcb8'],toit:['#1e1a40','#5a5284','#d2aebc'],neige:['#8d86b8','#d6c6de','#fff4ee'],cong:['#8d86b8','#d0c0dc','#fff2ec'],roc:['#2d2852','#6d6292','#dcb0b2'],brume:'206,166,182'},
-    ROCN={roc:['#17122f','#3d3466','#8d7eb0'],neige:['#474384','#8a80ba','#dcd4f6'],brume:'78,66,120'},
+  const JOUR={mur:['#27224a','#6a6092','#e4bcb8'],toit:['#1e1a40','#5a5284','#d2aebc'],neige:['#8d86b8','#d6c6de','#fff4ee'],cong:['#8d86b8','#d0c0dc','#fff2ec']},
+    CONG3={cong:['#474384','#8a80ba','#dcd4f6'],caillou:['#17122f','#6d6296']},
     SAP={pre:['#120e2a','#2c2650','#a992b8'],mi:['#1f1a42','#3f3868','#c4a6be']},
     HN=['rgba(60,50,110,.1)','#4b4478','#e0c6d2','rgba(96,84,140,.5)','rgba(66,56,110,.5)'],HP=['rgba(20,12,48,.14)','#352c5a','#e2a89c','rgba(240,184,160,.42)','rgba(26,18,58,.45)'];
-  /* la montagne du Clocher : son piton de colonnes, la congère à son pied, deux monts devant */
-  function mont2(c,L){const x=667,y=170;piton(c,x,y,.8,43,1,JOUR);c.save();c.translate(x,y-2);c.scale(-.7,.7);congere(c,JOUR);c.restore();c.save();c.translate(x,y-1);c.scale(-.225,.225);clocher(c,JOUR);c.restore();
-    mont(c,x-112,y+62,190,190,43,L,AUBE.p2,.5);mont(c,x+124,y+50,210,200,47,L,AUBE.p2,.5)}
+  /* la montagne du Clocher (BRP.sommet, forme choisie par Kevin), la congère au pied de la tour, ses deux épaules devant */
+  function mont2(c,L){const x=667,y=168;sommet_(c,x,y-1,1,42,1,AUBE.p2);c.save();c.translate(x,y);c.scale(-.76,.76);congere(c,JOUR);c.restore();c.save();c.translate(x,y+1);c.scale(-.225,.225);clocher(c,JOUR);c.restore();
+    mont(c,x-88,y+42,165,190,43,L,AUBE.p2,.5);mont(c,x+100,y+34,185,200,47,L,AUBE.p2,.5)}
   function oVal(c,p,t){CK.scene('o2');const [z,x,y]=reduce?[1.1,480,308]:BRAISES.cam(p),Lo=[1100,250];
     CK.plan(c,z,x,y,.3,c=>{CK.put(c,'ciel',[XA,-70,XB,420],c=>{cielAube(c,330,null,90);lune(c,[170,96,34],['#f8ece8','#dccad6','#b0a0c8','#8078a8']);nue(c,360,128,380,32,12,'206,160,172','98,90,140');nue(c,980,98,340,32,22,'246,194,176','126,112,158');nue(c,60,214,300,30,31,'255,210,186','156,128,164')});CK.scint(c,t,12,8,120)});
     CK.plan(c,z,x,y,.8,c=>CK.put(c,'loin',[XA,60,XB,470],c=>{[[-120,222,300,3],[40,190,300,7],[190,236,240,11],[330,206,300,13],[860,204,320,5],[980,238,240,15],[1100,188,320,23]].forEach(([a,b,w,s])=>mont(c,a+w*.0,b,w*1.15,420-b,s,Lo,AUBE.p1,.34));CK.voile(c,240,340,'255,206,178',.5);
@@ -72,8 +72,8 @@ const OND_F=['#f0c98c','#fff2d0'];
   /* un sommet et sa tour, cuits ensemble : la Flèche commune (BRP.spire), sombre tant qu'elle n'a pas répondu */
   const pied=(top,w)=>top+w*11,sc3=(top,w)=>(w*12.4)/186;
   const TOUR3={mur:['#110d2a','#29224c','#70669c'],toit:['#0f0b26','#262046','#665c92'],neige:['#3b366c','#7a73aa','#d2c8ea'],lis:'232,222,255',fond:'#090619'};
-  function sommet(i){const [x,top,w]=SP[i],Y=pied(top,w),q=w*24;return CK.cal('s'+i,[x-q*.62,top-w*2,x+q*.62,620],c=>{const k=w/12.5,Lu=[x+400,top-60];piton(c,x,Y,k*.92,61+i*4,1,ROCN);[[-94,40,140,180],[98,52,150,190]].forEach(([u,v,l,h],j)=>{if(i%3!==(j?1:2))mont(c,x+u*k*1.2,Y+(v+22)*k,l*k*1.2,h*k,60+i*2+j,Lu,NU3.p3,.5)});
-      BRP.spire(c,x,Y+w*.12,top-w*1.4,TOUR3,1,i+7)})}
+  function sommet(i){const [x,top,w]=SP[i],Y=pied(top,w),q=w*24;return CK.cal('s'+i,[x-q*.62,top-w*2,x+q*.62,620],c=>{const k=w/12.5,Lu=[x+400,top-60];sommet_(c,x,Y,k,i+1,1,NU3.p3);[[-94,40,140,180],[98,52,150,190]].forEach(([u,v,l,h],j)=>{if(i%3!==(j?1:2))mont(c,x+u*k,Y+v*k,l*k*1.1,h*k,60+i*2+j,Lu,NU3.p3,.5)});
+      c.save();c.translate(x,Y+k);c.scale(-.78*k,.78*k);congere(c,CONG3);c.restore();BRP.spire(c,x,Y+w*.12,top-w*1.4,TOUR3,1,i+7)})}
   /* un rang de nuages qui défile : la mer commune (BRP.nue) dans une image qui se raccorde à elle-même */
   const nuee=(n,q,sd)=>CK.spr(n,520,150,c=>{for(const [x,y,w,h,d] of [[170,46,200,38,0],[350,50,200,36,5],[260,64,340,42,9],[130,74,170,32,13],[400,76,170,32,17]])nue(c,x,y,w,h,sd+d,q[0],q[1]);c.globalCompositeOperation='destination-out';c.fillStyle=lg(c,0,92,0,126,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);c.fillRect(0,92,520,58)},LB.dpr*.8);
   function rang(c,e,y,pas,off,s,a){c.globalAlpha=a||1;const o=((off%pas)+pas)%pas;for(let x=XA-520*s+o-pas;x<XB+pas;x+=pas)c.drawImage(e.e||e,x,y,520*s,150*s);c.globalAlpha=1}

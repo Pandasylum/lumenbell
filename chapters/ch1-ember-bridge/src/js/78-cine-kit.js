@@ -106,7 +106,9 @@ const SOMMET=(()=>{
   const trou=c=>{const M=c.getTransform().inverse(),e=LB.da.mk(c.canvas.width,c.canvas.height);e.getContext('2d').drawImage(c.canvas,0,0);CASSE.sol(c,{...TRACES.m('e3'),src:x=>{x.save();x.transform(M.a,M.b,M.c,M.d,M.e,M.f);x.drawImage(e,0,0);x.restore()}});LB.mem.zero(e)};
   const teinte=(c,o)=>{if(o.voileSol){c.save();c.globalCompositeOperation='source-atop';o.voileSol(c);c.restore()}};
   /* la terrasse au cadrage du combat, prolongée à droite, où la statue l'a décalée */
-  const sol=(c,o)=>{combat(c,o,c=>{DEGATS.avec(2,()=>CL.terrasseLarge(c,150));trou(c);FINV.reste.derriere(c)});teinte(c,o)};
+  const sol=(c,o)=>{combat(c,o,c=>{DEGATS.avec(2,()=>CL.terrasseLarge(c,150));trou(c)});teinte(c,o)};
+  /* la masse et les morceaux de son corps : à part, la lumière du fanal est posée sur le sol, dessous */
+  const chute=(c,o)=>{combat(c,o,FINV.reste.derriere);teinte(c,o)};
   /* le beffroi : de près (z0, début du plan), à sa place du combat, pour que le fondu ne montre rien en double ; la caméra recule, il gagne sa place du tableau */
   const vers=(o,z)=>{const k=o.stat[1]/C3,q=LB.da.ez((z-1.04)/(o.z0-1.04)),l=LB.da.lp,B=[o.stat[0]+(BELL[0]-BX-C3X)*k,SOL+(BELL[1]-18-DECK)*k,DK.T.p3.recul.s*k];return o.beff.map((v,i)=>l(v,B[i],q))};
   /* z : zoom de la caméra (déjà posée) ; ang : angle de la cloche */
@@ -119,6 +121,7 @@ const SOMMET=(()=>{
     /* le fanal du Clocher, allumé : feu mat, lumière posée sur les dalles */
     const N=S.nap||(S.nap=LB.da.nappe(CL.dalles,FX+20,428,250,52,['rgba(255,176,96,.42)','rgba(246,140,88,.27)','rgba(224,112,104,.15)'],{y0:362,y1:454}));
     c.globalAlpha=reduce?.9:.86+.1*Math.sin(t*7)*Math.sin(t*4.3);c.drawImage(N.e,N.x,N.y+DT,N.w,N.h);c.globalAlpha=1;
+    CK.put(c,'chute',[o.stat[0]-470,SOL-150,o.stat[0]+330,SOL+60],c=>chute(c,o),1.5);
     c.save();c.translate(FX-FANAL3[0],SOL-FANAL3[1]-6);KT.pose(c,CK.cal('fanal',[24,326,112,448],CL.fanal));c.restore();
     const y=SOL-90,{vent:V,h:FH}=o.feu||{vent:0,h:1};c.save();c.translate(FX,y);c.transform(1,0,-1.5*V-.12*V*Math.sin(t*31),1,0,0);c.translate(-FX,-y);[[0,20,58,2,0],[-11,11,34,-4,1.7],[12,11,38,5,3.1]].forEach(([dx,w,hh,l,ph])=>LB.fx.flamme(c,FX+dx,y+2,w*(1+.15*V),hh*FH*(1+(reduce?0:.08*Math.sin(t*9+ph))),l+(reduce?0:4*Math.sin(t*2.3+ph)),reduce?ph:t*9+ph));c.restore();if(!reduce)LB.fx.braises(c,{n:9,life:2.2,rise:120,spread:26},t,FX+46*V,y-30+12*V,.9,3,31);c.globalAlpha=1;
     rect(c,FX-28,y-1,56,5,'#4a3244');rect(c,FX-28,y-1,56,1.6,'#ffc48a')}

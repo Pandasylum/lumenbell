@@ -1,4 +1,4 @@
-/* ---------- la vallée du Clocher, pièces de l'intro (80) reprises par la fin (88) : sapins de près, pré, falaise de colonnes, piton, Clocher, congère ----------
+/* ---------- la vallée du Clocher, pièces de l'intro (80) reprises par la fin (88) : sapins de près, pré, falaise de colonnes, Clocher, congère ----------
    Chaque pièce a les tons du soir (intro) par défaut ; la fin lui donne les siens. Tout est cuit dans les calques de CK. */
 const VALLEE=(()=>{
   const {TAU,rnd,lg,rect,poly}=DK,{ligne}=KT,{cl,lp}=LB.da;
@@ -58,15 +58,4 @@ const VALLEE=(()=>{
     ligne(c,H.slice(0,8),'rgba(255,248,240,.9)',.6);
     /* des pierres qui percent, des grains */for(const [x,y,l] of [[-33,3,2.6],[27,2.4,3],[9,4,2]]){poly(c,[[x-l,y+l*.4],[x-l*.6,y-l*.6],[x+l*.3,y-l*.8],[x+l,y+l*.3]],C.caillou?C.caillou[0]:'#3a2850');poly(c,[[x-l*.6,y-l*.6],[x+l*.3,y-l*.8],[x+l*.4,y-l*.3],[x-l*.4,y-l*.1]],C.caillou?C.caillou[1]:'#a98aa4')}
     /* l'ombre du fût, serrée au contact */for(let i=0;i<4;i++){c.fillStyle=C.caillou?'rgba(36,48,98,.14)':'rgba(52,30,74,.14)';c.beginPath();c.ellipse(3+i*1.6,0,19+i*2,2+i*.7,0,0,TAU);c.fill()}}
-  /* un piton isolé de la même falaise : ses colonnes montent en gradins jusqu'au replat, la neige tient sur chaque marche. (x, y) milieu du replat, k sa taille, d côté du jour ; C : {roc, neige} trois tons chacun, brume (rvb) l'air où son pied se perd */
-  function piton(c,x,y,k,sd,d,C){const r=rnd(sd*13+5),M=[],T=u=>BRP.ton(C.neige,cl(u));
-    for(const s of [-1,1]){let X=36,Y=0;const N=[];while(Y<230){const dy=(9+24*r())*(1+Y/170),l=(7+9*r())*(1+Y/260);N.push([s*X,Y,s*(X+l),Y+dy]);X+=l;Y+=dy}M.push(N)}
-    const P=new Path2D(),bord=N=>N.flatMap(([a,b,e,f])=>[[a,f+2],[e,f-1]]);const G=bord(M[0]),D=bord(M[1]);[[-36,0],...G,[G[G.length-1][0],420],[D[D.length-1][0],420],...D.slice().reverse(),[36,0]].forEach((q,i)=>i?P.lineTo(...q):P.moveTo(...q));P.closePath();
-    c.save();c.translate(x,y);c.scale(k,k);colonnes(c,P,[-210,-14,420,330],sd,d,C.roc);
-    c.fillStyle=lg(c,0,70,0,230,[[0,'rgba('+C.brume+',0)'],[1,'rgba('+C.brume+',.8)']]);c.fill(P);
-    /* la neige des marches : un coussin à facettes, sa coulée entre deux colonnes */
-    const neige=(a,b,yy,e)=>{const n=Math.max(3,Math.round((b-a)/7)),H=[],B=[];for(let i=0;i<=n;i++){const u=i/n;H.push([lp(a,b,u),yy-e*(.35+.9*Math.sin(Math.PI*(.1+.8*u)))-r()*e*.35]);B.push([lp(a,b,u),yy+e*(.35+.5*r())+(r()<.3?e*(1+1.6*r()):0)])}
-      for(let i=0;i<n;i++){const u=d>0?(i+.5)/n:1-(i+.5)/n,m=[lp(H[i][0],H[i+1][0],.5),lp(H[i][1],B[i][1],.5)];poly(c,[H[i],H[i+1],B[i+1],B[i]],T(.3+.2*u));poly(c,[H[i],H[i+1],m],T(.74+.24*u));poly(c,[H[i+1],B[i+1],m],T((d>0?.5:.3)+.2*u))}};
-    for(const N of M)for(const [a,,e,f] of N)if(f<240)neige(Math.min(a,e)-1.5,Math.max(a,e)+1.5,f,2.6+f*.012);
-    neige(-39,39,0,4.4);c.restore()}
-  return{pin,pins,pre,colonnes,clocher,congere,piton}})();
+  return{pin,pins,pre,colonnes,clocher,congere}})();
