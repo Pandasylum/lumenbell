@@ -663,3 +663,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 2026-12-27 · À la fin du Chapitre VI, la phrase parle de l'ancienne au féminin ; les boutons et la note de l'Épreuve disent la même chose dans tous les chapitres.
 - 27 déc. 2026 · Chapitre I : dans la main du Colosse pétrifié, l'anneau est maintenant un vrai anneau de fer, épais et rouillé. On y devine un nom gravé, puis limé.
 - 27 déc. 2026 · C6 (pas encore ouvert) : l'écusson de la porte de la tour est forgé, riveté et ciselé, au lieu d'être posé à plat sur le bois.
+
+- Tests plus rapides (CI) : rien ne change pour le joueur.
