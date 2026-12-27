@@ -321,3 +321,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C7, montée : plus d'escalier jouable ni de pièges, six salles enchaînées par une courte montée animée (« Oui, je pense », Kevin) · docs/decisions/2026-12-27-c7-montee-sans-escalier.md
 - 2026-12-27 · C7, phase I dans le jeu : six salles, quatorze combos ; lanternes plus basses que sur les planches ; dessin fabriqué depuis les planches, poids à essayer sur le Redmi ; tour fermée · docs/decisions/2026-12-27-c7-montee-code.md
 - 2026-12-27 · C7, phase II dans le jeu, lot 1 : les quatre sorts du Premier en Normal, défaite et reprise ; deux sorts au plus, la cloche et le rayon concluent ; tour toujours fermée · docs/decisions/2026-12-27-c7-premier-code.md
+- 2026-12-27 · Effets communs, suite : vague, tornades et crinière du C1, gerbe d'eau, encre et glace du C4 redessinées (« Unifier ok », Kevin) · docs/decisions/2026-12-27-vague-feu-eau.md

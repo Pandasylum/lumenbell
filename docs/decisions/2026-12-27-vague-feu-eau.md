@@ -1,6 +1,6 @@
 # Vague, feu du Colosse et eau du C2 redessinés
 
-État : À JUGER par Kevin, planche `docs/planches/vague-refaite.html`. Suite de `2026-12-26-effets-niveau-c5-c6.md`.
+État : VALIDÉ par Kevin le 27 déc. 2026 (« Unifier ok »), images avant et après de la vague, des tornades, de la gerbe d'eau, de l'encre et de la glace ; planche `docs/planches/vague-refaite.html`. Suite de `2026-12-26-effets-niveau-c5-c6.md`.
 
 Demandes de Kevin, 26 et 27 déc. 2026 :
 - « vague on pouvait revoir avec la nouvelle refonte », puis « forme peut évolué si besoin » ;
@@ -18,4 +18,4 @@ Fait, dans la pièce commune (`LB.matiere`) :
 
 Gestes, temps, contacts, dégâts et sons inchangés.
 
-Proposé, pas dans le jeu : le bris de glace du C4 (sur la planche) ; la glace qui éclate sur le bouclier passe derrière le Veilleur, sa lanterne reste nette.
+Glace du C4, proposée puis validée avec le reste : le bris garde ses éclats et gagne un corps de givre en volume et des cristaux qui percent en bouquets. La glace qui éclate sur le bouclier passe derrière le Veilleur, sa lanterne reste nette.
