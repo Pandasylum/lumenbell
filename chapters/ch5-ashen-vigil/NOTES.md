@@ -22,3 +22,4 @@
 - 26 déc. 2026, relecture en images (docs/decisions/2026-12-26-relecture-c4-c6.md) : `capeVive` et `teteVive` font respirer le vieil homme ; `sursaut` lit les chocs de `p.sec` (force 9 et plus), `o.pr` = bras devant le visage.
 
 - 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
+- 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : le village du dernier plan se range par `LB.vol.ranger6` ; mêmes lignes dans src-c6-scenes/films.js, à changer ensemble.
