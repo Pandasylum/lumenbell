@@ -5,7 +5,7 @@
   "zip": "build/out/the-first-bell-itch.zip",
   "sounds": {
     "accroche": "sommet",
-    "ailes": "phase1",
+    "ailes": "commun",
     "allumage": "phase1",
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
@@ -140,7 +140,8 @@
     "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
-    "vent-froid": "phase1",
+    "pas": "commun",
+    "vent-froid": "commun",
     "verre-brise-c23": "heurts",
     "voix-c7-approche": "phase2",
     "voix-c7-tenir": "final",
