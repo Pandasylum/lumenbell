@@ -38,7 +38,7 @@ TABLES[3]={sons:P3S,restes:restesP3,parties:[
 /* ---------- ses scènes (27-p1-scenes.js) : l'arrivée de Nocthrys, le dragon qui s'écrase, il lui prend tout, tout tombe ----------
    Les musiques des passages et de la fin portent en tête le silence du contre qui se termine (tue). */
 SC[3]={
-  entree:{n:11,d:10,dit:[[5.8,9.4]],sons:[['ailes',1.2,.9],['gronde',4.4,1.15]]},
+  entree:{n:11,d:10,nomD:[-312,-34],dit:[[5.8,9.4]],sons:[['ailes',1.2,.9],['gronde',4.4,1.15]]},
   passages:[
     {n:12,d:10,tue:-1.2,fondu:1,dit:[],sons:[['roche',1,.9],['lourd',3.52,1.2],['fracas',3.57,1.3],['bloc',4.05,1.15]]},
     {n:13,d:18,tue:-1.2,fondu:1,eclat:1,dit:[[1.2,3.6],[3.8,5.3],[8.6,9.7],[9.9,11.8]],sons:[['prends1',1.19],['prends2',3.81],['mue',7.6,.7],['prends3',8.59],['prends4',9.83],['lourd',12.17,1.2],['fracas',12.22,1],['ailes',13.7,1.1]]}],

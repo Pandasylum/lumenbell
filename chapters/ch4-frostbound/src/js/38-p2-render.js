@@ -110,7 +110,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   const dev=[];for(const s of G.sc)coupsP2(c,s,heureP2(s),T,st,nuit,dev);
   for(const s of G.sc)if(s.c&&s.c.k==='talon'){const t=heureP2(s),a=s.c.t+.3;if(t>a)NS2.talonSol(c,[VX+38,VY+4],S01(t,a,s.th-a),1-S01(t,s.th,.25))}
   /* la rosace : entière, puis en éclats au sol */
-  let vole=[];if(U<0)rosaceP2(c,v,T,vu);else vole=P2D.chute(c,U);GC4.brise()?FS4.rosace(c):P2D.pierre(c);SCN4.dos(c);
+  let vole=[];if(U<0)rosaceP2(c,v,T,vu);else vole=P2D.chute(c,U);if(U>P2T.casse.pose)lueursP2(c);/* au sol, donc derrière les jambes */GC4.brise()?FS4.rosace(c):P2D.pierre(c);SCN4.dos(c);
   /* l'anneau : son ombre, et le vent qu'il lève quand il accélère, moitié derrière, moitié devant */
   const vr=s1&&s1.k==='rage1'&&s1.th==null?RON.vit(t1):0,anneau=(H,dos)=>{const R=rondeR(s1,t1)+14;if(dos)ORB.ombre(c,VX,VY,R,.3*vr);ORB.vents(c,VX,VY+4,t1,{n:7,R,H,a:RON.rot(s1,t1),al:vr*.8},dos)};
   for(const f of VTX4.DOS.splice(0))f();if(vr>0)anneau(70,true);for(const q of ronde)if(!q.dev)refletP2(c,q);
@@ -126,7 +126,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   /* le Veilleur */
   const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0||S.pl.s==='recover')o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];
   if(v.bloc>=0)LB.drawBlock(c,VX,VY,v.bloc,.9);domeC4(c,VX,VY,v.dome,T);if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(c,VX,VY,S.pl);
-  for(const [f,p] of vole)P2D.eclat(c,f,p);if(U>P2T.casse.pose)lueursP2(c);
+  for(const [f,p] of vole)P2D.eclat(c,f,p);
   for(const q of ronde)if(q.dev)refletP2(c,q);if(vr>0)anneau(60,false);for(const f of dev)f();
   for(const s of G.sc)chocsP2(c,s,heureP2(s));for(const s of G.sc)contreP2(c,s,heureP2(s),L,hw);if(GC4.on&&GC4.u<GC4_T.trace)GC4.P2.devant(c,GC4.u,T,L);if(CF4.est('forge'))CF4.forge.devant(c,CF4.u,T,L);if(CF4.est('sent2'))CF4.sent2.devant(c,CF4.u,L);
   if(T-G.touche<.3)SO4.choc(c,T-G.touche,[VX+22,VY-70]);
