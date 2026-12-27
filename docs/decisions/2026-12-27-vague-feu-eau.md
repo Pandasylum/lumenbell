@@ -9,11 +9,11 @@ Demandes de Kevin, 26 et 27 déc. 2026 :
 - « Pareil si glace trop fade : propose ».
 
 Fait, dans la pièce commune (`LB.matiere`) :
-- vague : corps, courants, rouleau, nappe, crête et écume, avec les filets et les plis du jet ; forme refaite ;
+- vague : corps, courants, rouleau, nappe, crête et écume, face creuse continue du pied à la lèvre, avec les filets et les plis du jet ; forme refaite ;
 - `jaillit` et `soude` : une seule façon de lancer un liquide en l'air (eau du C2, encre du C4, lave du C1) ;
 - C2 : l'écume du quai et la mort de la Voix passent à cette gerbe ;
-- C1 : crinière à huit tons, `tornade` commune, gerbe de lave à six tons.
+- C1 : crinière à huit tons, `tornade` commune à trois spires, gerbe de lave à six tons.
 
 Gestes, temps, contacts, dégâts et sons inchangés.
 
-Proposé, pas dans le jeu : le bris de glace du C4 (sur la planche).
+Proposé, pas dans le jeu : le bris de glace du C4 (sur la planche) ; la glace qui éclate sur le bouclier passe derrière le Veilleur, sa lanterne reste nette.
