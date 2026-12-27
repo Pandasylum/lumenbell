@@ -63,3 +63,4 @@
 - 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : `colleC4` compte un dôme levé après la dernière casse comme neuf.
 - 26 déc. 2026, tenirs, second lot (docs/decisions/2026-12-26-tenirs-14-sorts.md) : `serreC4` referme sur lui ce qui tourne, `porteC4` dit ce que le dôme porte ; taille ratée = `b.perce` et pose `perce` ; `coulee` et `happeFlanc` passent par `LB.flot`.
 - 26 déc. 2026, relecture en images (docs/decisions/2026-12-26-relecture-c4-c6.md) : 14 défauts de rendu corrigés, gestes et temps inchangés.
+- 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : `gantelet` (`34-p2-boss.js`) ; `poing` reçoit le coude `E` pour tourner le poignet du bon côté : le passer dans tout geste neuf.
