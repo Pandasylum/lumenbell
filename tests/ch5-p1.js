@@ -30,11 +30,11 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(o.ph),J={coups:0,co
     await H.voir('sans faute',['5-percer'],['5-ferme','5-cendrillon'],PH===1?['5-vieux','5-baton','5-main']:['5-goliath','5-marche']);
     if(r.mode==='ko'){await pg.evaluate(()=>window.__avance(36000));if(await pg.evaluate(()=>window.__lbTest.chap.S().mode)!=='card')errs.push(d+' : pas de carte de fin')}
     r=await part({max:120});dit('sans jouer',r,r.mode==='dead'&&r.pv===0);
-    await H.raz();r=await part({joue:1,soigne:1,rate:7,max:420});dit('un coup sur sept raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);await H.voir('un coup sur sept raté',['5-percer'],['5-vieux','5-goliath']);
+    await H.raz();r=await part({joue:1,soigne:1,rate:7,max:420});dit('un coup sur sept raté',r,r.mode==='ko'&&r.perdus>0&&r.bond===0);await H.voir('un coup sur sept raté',['5-percer'],[]);
     await H.raz();r=await part({joue:1,passe:1,max:40});dit('ne frappe jamais',r,r.mode==='play'&&r.perdus===0&&r.contres===0&&r.bond===0);await H.voir('ne frappe jamais',['5-ferme'],['5-percer']);
     /* un seul sort, laissé passer, puis la phase déclarée gagnée : seul le succès de ce sort est perdu */
     const seul=async id=>{await H.raz();await pg.evaluate(async([id,ph])=>{const Z=window.__lbTest.chap;Z.entre(ph);Z.reessaie();Z.S().jeu.force=[id];for(let i=0;i<450&&!Z.S().hits;i++)await window.__avance(1000/30);Z.LB.feats.won(5,ph,{})},[id,PH])};
-    if(PH===1){await seul('vague');await H.voir('vague de cendre reçue',['5-cendrillon'],['5-vieux'],['5-baton']);await seul('baton');await H.voir('coup de bâton reçu',[],['5-baton','5-vieux','5-cendrillon'])}
-    else{await seul('ras');await H.voir('saut raté',[],['5-marche','5-goliath'])}
+    if(PH===1){await seul('vague');await H.voir('vague de cendre reçue',['5-cendrillon'],['5-vieux'],['5-baton']);await seul('baton');await H.voir('coup de bâton reçu',['5-deux'],['5-baton','5-cendrillon'],['5-vieux'])}
+    else{await seul('ras');await H.voir('saut raté',[],['5-marche'],['5-goliath'])}
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

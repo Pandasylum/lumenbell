@@ -372,8 +372,9 @@ function celebrate(){const now=states(),before=feastStates(),fresh=doneOf(now).f
   /* le délai part après la première image : préparer les calques peut prendre plus longtemps que lui sur un petit appareil */
   apply(before);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{if(id!==feast||leaving)return;fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)},HUB_T.light.delay*1000)))}
 /* ---------- carte ---------- */
+const sonnees=new Set();   // tours que le joueur a fait sonner pendant cette visite du hub : les sept, « Carillon de nuit »
 function open(n,quiet){const s=shown[n],c=CH(n);if(!c||s==='closed'||leaving)return;
-  const hc=$('hcard'),col=LB.CH_COL[n]||'#8a8a9a';if(card&&tw[card])tw[card].classList.remove('sel');card=n;tw[n].classList.add('sel');if(!quiet)chime(n,0);
+  const hc=$('hcard'),col=LB.CH_COL[n]||'#8a8a9a';if(card&&tw[card])tw[card].classList.remove('sel');card=n;tw[n].classList.add('sel');if(!quiet){chime(n,0);sonnees.add(n);if(sonnees.size>=7)LB.feats.unlock('V-chimes')}
   if(geo){const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   hc.style.setProperty('--c',col);hc.style.setProperty('--cr',rgbOf(col));hc.style.setProperty('--lis',LB.CH_LIS[n]||col);   // carte : --lis du chapitre, nom à sa couleur
   $('hcName').textContent=c.title;

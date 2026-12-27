@@ -47,7 +47,7 @@ function enchaine(L){const p=S.p,F=p.F,C=kit(),T=heureP(),SO=C.SORTS;if(p.L.some
   p.sons=C.IMP_.sons(F);p.par=null;p.t0=T;p.fin=t;p.rate=false;p.taps=p.parf=0;p.contre=null;if(S.ph===3)jeu3().portes()}
 /* ---------- juger ---------- */
 const suivantP=()=>S.p.G.find(g=>!g.res)||null,tenusP=()=>S.p.G.filter(g=>g.k==='tenir');
-function rateP(g){const p=S.p,y=p.G.find(q=>!q.res&&q!==g);g.res='rate';g.mal=gt;p.rate=true;if(p.R)rateR(g);LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(y.a||y.t)-gt:99);S.held=false;
+function rateP(g){const p=S.p,y=p.G.find(q=>!q.res&&q!==g);if(S.ph===3&&p.L&&p.L[g.i]&&p.L[g.i].n==='cerneS')LB.feats.spoil('fils');g.res='rate';g.mal=gt;p.rate=true;if(p.R)rateR(g);LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(y.a||y.t)-gt:99);S.held=false;
   if(g.k!=='tenir'&&!p.R)p.coups.push(heureP());S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurtP()}
 function jugeP(){const p=S.p,pl=S.pl,x=suivantP();
   if(S.held&&x&&x.k==='tenir'&&(p.R||gt>=x.a-P2T.vue))LB.tenir.leve(S.dome,gt);
@@ -68,7 +68,7 @@ function conclut(){if(S.ph===3&&jeu3().conclut())return;const p=S.p,F=p.F,C=kit(
   const K=F.keys.filter(k=>k[0]<Math.min(tc+.02,T+.001)||!vor&&k[0]<tc+.02);if(vor)K.push([T+.002,Object.assign({},F.P(T))]);K.push(...decale(CT.clesH,tc).filter(k=>k[0]>K[K.length-1][0]+.001));pose2(F,K,T);
   F.av=F.av.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.av,tc));F.ar=F.ar.filter((a,i)=>!i||a[0]<tc).concat(decale2(CT.ar,tc));F.grand.relit(T);
   for(const [h,k] of CT.chocs){F.chocs.push([tc+h,k]);F.sec.push([tc+h,4*k])}q.tc=tc;if(S.ph===3)jeu3().repond(F,CT);p.sons=p.sons.filter(s=>s[0]<tc+.3);if(CT.bruits)p.sons=p.sons.concat(C.IMP_.sons({bruits:CT.bruits.map(([t,son,v])=>({t:tc+t,son,v}))})).sort((a,b)=>a[0]-b[0]);
-  p.contre={tc,CT,hit:tc+CT.h,arrets:CT.arrets?CT.arrets.map(([h,d])=>[tc+h,d]):[],fin:tc+CT.dur,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};/* h0 : la pause se compte de l'ancien instant du coup. L'esprit frappe plus tard, le sort suivant ne bouge pas */p.suite=p.o+Math.max(p.contre.fin,tc+(CT.h0||CT.h)+LB.recup('ok',poids));LB.feats.unlock('k-riposte');
+  p.contre={tc,CT,hit:tc+CT.h,arrets:CT.arrets?CT.arrets.map(([h,d])=>[tc+h,d]):[],fin:tc+CT.dur,n:LB.hitDmg(1,LB.perfSeries(p.taps,p.parf)),fait:false};if(S.ph===3&&S.part===2&&p.taps>1&&LB.perfSeries(p.taps,p.parf))LB.feats.unlock('7-duo');/* h0 : la pause se compte de l'ancien instant du coup. L'esprit frappe plus tard, le sort suivant ne bouge pas */p.suite=p.o+Math.max(p.contre.fin,tc+(CT.h0||CT.h)+LB.recup('ok',poids));LB.feats.unlock('k-riposte');
   if(pare){p.par=p.contre.par={k:'tap',n:'pare',t:p.o+tc+CT.taps[0],res:null};p.G=[p.par,...p.G]}}
 /* son trait est arrivé : bloqué, notre contre passe ; raté, il baisse sa garde et rien ne lui revient */
 function conclutPare(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],k=p.contre;p.par.vu=1;p.par=null;if(!p.rate){k.n=LB.hitDmg(1,LB.perfSeries(p.taps,p.parf));return}
