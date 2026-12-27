@@ -24,6 +24,7 @@ js/34-p2-rages.js
 js/35-premier-rendu.js
 js/36-premier-scenes.js
 js/44-p3-boss.js
+js/60-menu-dessin.js
 js/61-menu-scene.js
 js/64-music.js
 js/70-texts.js

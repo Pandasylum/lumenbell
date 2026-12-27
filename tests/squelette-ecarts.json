@@ -162,7 +162,12 @@
    "phase1 mpx": 17,
    "phase2 calques": 62,
    "phase2 mpx": 6.7,
-   "phase2 traces": 2222
+   "phase2 traces": 2222,
+   "menu mpx": 5.5,
+   "menu calques": 33,
+   "intro calques": 37,
+   "outro calques": 28,
+   "outro clarte bas": -13
   },
   "code": {
    "copie 10-montee.js = ch1/02-core.js": 8,
@@ -230,6 +235,9 @@
    "copie 11-premier.js = ch6/14-bati.js": 36,
    "copie 11-premier.js = ch6/14-decors.js": 134,
    "copie 11-premier.js = shared/33-lointains.js": 2,
+   "copie 60-menu-dessin.js = ch4/08-matieres.js": 3,
+   "copie 60-menu-dessin.js = ch5/61-menu-scene.js": 7,
+   "copie 60-menu-dessin.js = shared/33-lointains.js": 2,
    "texte à écrire": 3,
    "vortex 10-montee.js": 2,
    "vortex 11-premier.js": 1
