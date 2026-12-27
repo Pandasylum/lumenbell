@@ -297,11 +297,21 @@
    "copie 14-umbryn2.js = ch6/14-decors.js": 134,
    "copie 14-umbryn2.js = ch6/17-pousse.js": 29,
    "copie 14-umbryn2.js = shared/33-lointains.js": 3,
-   "pièce LB.nextCard": 1
+   "pièce LB.nextCard": 1,
+   "copie 62-films-dessin.js = ch4/08-matieres.js": 23,
+   "copie 62-films-dessin.js = ch5/08-matieres.js": 7,
+   "copie 62-films-dessin.js = ch5/89-cine-breche.js": 60,
+   "copie 62-films-dessin.js = ch6/11-kit6.js": 31,
+   "copie 62-films-dessin.js = ch6/12-blessures.js": 4,
+   "copie 62-films-dessin.js = ch6/12-fente.js": 7,
+   "copie 62-films-dessin.js = ch6/14-bati.js": 36,
+   "copie 62-films-dessin.js = ch6/14-decors.js": 132,
+   "copie 62-films-dessin.js = shared/33-lointains.js": 2
   },
   "avis": {
    "demi-tour 10-montee.js": 2,
-   "demi-tour 14-umbryn-final.js": 4
+   "demi-tour 14-umbryn-final.js": 4,
+   "demi-tour 62-films-dessin.js": 2
   }
  }
 }

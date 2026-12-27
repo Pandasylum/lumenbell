@@ -653,6 +653,7 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn sort du puits et tient le Premier au bout de ses fils. Six sorts lancés à travers lui ; on ne le blesse jamais, l'esprit du Veilleur tranche les fils qui le retiennent.
 - 27 déc. 2026 · C7 (pas encore ouvert) : le final. L'Umbryn attaque huit fois avec tout ce qu'il a pris au monde, et à chaque contre un ancien gardien revient se tenir à nos côtés. Puis la lumière passe sur trois choses, et c'est au joueur de choisir la fin. Et le Premier, la main sur notre bâton, ne dit que trois mots.
 - 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn entre en rage, puis lance son ultime : une flèche tranche le nœud et tous ses fils claquent. Quand sa main sort du puits, l'esprit du Veilleur la cloue et fauche les fils qui la tiennent.
+- 27 déc. 2026 · Chapitre I : dans la main du Colosse pétrifié, l'anneau est maintenant un vrai anneau de fer, épais et rouillé. On y devine un nom gravé, puis limé.
 - 27 déc. 2026 · C7 (pas encore ouvert) : la phase III s'ouvre sur la possession. L'Umbryn sort du puits, la chaîne du Premier casse, ses fils descendent et le soulèvent. En Difficile, après sa première rage, ils nous entourent aussi.
 - 27 déc. 2026 · C7 (pas encore ouvert) : la Désenchaînée porte un vrai bâton de Veilleuse, dont la boucle s'est rompue quand on lui a arraché sa lanterne.
 
@@ -660,5 +661,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · C7 (pas encore ouvert) : libéré de ses fils, le Premier se bat à nos côtés. Il cloue la main de l'Umbryn, on la perce ; sa main se change en bête, une par tour que l'on a perdue ; chaque coup ouvre une plaie qui ne se referme plus.
 - 27 déc. 2026 · C7 (pas encore ouvert) : l'Umbryn éteint la lune, abat ses deux mains, renverse son puits. Notre esprit et celui du Premier répondent ensemble ; la voûte s'ouvre. Sa jauge se vide… puis se remplit d'un coup, et le Premier prend le coup pour nous.
 - 27 déc. 2026 · C7 (pas encore ouvert) : en Difficile, l'Umbryn enragé enchaîne trois attaques d'affilée, puis nous enferme dans ses fils aux côtés du Premier ; relâchée à temps, la boule d'ombre lui revient en pleine tête.
-- 27 déc. 2026 · Chapitre I : dans la main du Colosse pétrifié, l'anneau est maintenant un vrai anneau de fer, épais et rouillé. On y devine un nom gravé, puis limé.
 - 27 déc. 2026 · C6 (pas encore ouvert) : l'écusson de la porte de la tour est forgé, riveté et ciselé, au lieu d'être posé à plat sur le bois.
+- 27 déc. 2026 · C7 (pas encore ouvert) : l'intro est animée. Les nuages tombent, la tour apparaît, sa cloche sonne et les six autres répondent. Puis on traverse la brèche jusqu'à la porte, le Veilleur la pousse et entre dans la grande salle, jusqu'au combat, sans coupure.

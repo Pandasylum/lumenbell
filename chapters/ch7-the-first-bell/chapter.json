@@ -69,8 +69,12 @@
     "masse-dechire": "sommet",
     "masse-molle": "phase1",
     "montee": "phase1",
+    "musique-entree": {
+      "fichier": "musique-c7-entree",
+      "groupe": "entree"
+    },
     "musique-intro": {
-      "fichier": "musique-c1-intro",
+      "fichier": "musique-c7-intro",
       "groupe": "intro"
     },
     "musique-menu": {
@@ -122,6 +126,7 @@
     "pas-feuilles-c3": "phase1",
     "planches": "phase1",
     "poing-sol": "heurts",
+    "portail-c7": "entree",
     "racines": "phase1",
     "rayon": "commun",
     "riposte": "commun",

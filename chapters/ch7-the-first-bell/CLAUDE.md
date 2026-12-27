@@ -10,12 +10,13 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [x] Phase III (l'Umbryn), partie 1, lot 1 : six sorts en Normal, contres, défaite, reprise, entrée courte (`docs/decisions/2026-12-27-c7-umbryn-p1-code.md`)
 - [x] Phase III, partie 3 : les huit attaques du final et le choix (`docs/decisions/2026-12-27-c7-umbryn-p3-code.md`)
 - [x] Phase III, partie 1, lot 2 : rages, ultime, percer final (`docs/decisions/2026-12-27-c7-umbryn-p1-rages.md`)
+- [x] Menu (le sommet vide sous la lune) et textes des trois phases
 - [x] Phase III, partie 1, lot 3 : possession, Facile, Difficile (`docs/decisions/2026-12-27-c7-umbryn-p1-difficultes.md`)
 - [x] Phase III, partie 2, lot 1 : le Premier à nos côtés, sept sorts (`docs/decisions/2026-12-27-c7-umbryn-p2-code.md`)
 - [x] Phase III, partie 2, lot 2 : rages, ultime, voûte qui s'ouvre (`docs/decisions/2026-12-27-c7-umbryn-p2-rages.md`)
 - [x] Phase III, partie 2, lot 3 : Facile et Difficile (`docs/decisions/2026-12-27-c7-umbryn-p2-difficultes.md`)
-- [x] Menu (le sommet vide sous la lune) et textes des trois phases
-- [ ] Intro et trois fins : images à valider (`80-cine`, blocs gris) ; septième palier
+- [x] Intro et entrée de la phase I (`docs/decisions/2026-12-27-c7-intro-code.md`)
+- [ ] Trois fins : textes en place sur des blocs gris (`80-cine`), images à venir ; septième palier
 
 ## Où est quoi (`src/js/`)
 - `10-montee.js` : les six salles, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_montee.py` depuis `docs/planches/src-c7-*`. Jamais retouché à la main : changer la planche, ou un crochet de l'outil. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.
