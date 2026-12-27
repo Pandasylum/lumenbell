@@ -1,3 +1,14 @@
+/* le mot est gravé dans le bronze : creux sombre, lèvre éclairée en bas à droite, lettres posées sur la courbe des cercles, usées et rayées */
+const GRAVE=new Map();
+function couronne(mot,nuit){const id=mot+nuit;let g=GRAVE.get(id);if(g)return g;g=document.createElement('canvas');g.width=960;g.height=288;const c=g.getContext('2d');c.scale(8,8);c.translate(60,48);c.font='800 13px '+LB.FONT.display;c.textAlign='center';
+  const L=[...mot],W=L.map(l=>c.measureText(l).width+.7),tot=W.reduce((a,b)=>a+b,0),arc=x=>-27+.0026*x*x;
+  const passe=(dx,dy,col)=>{c.fillStyle=col;let x=-tot/2;L.forEach((l,i)=>{const m=x+W[i]/2;x+=W[i];c.save();c.translate(m+dx,arc(m)+dy);c.rotate(Math.atan(.0052*m));c.scale(1-.00006*m*m,1);c.fillText(l,0,0);c.restore()})};
+  /* un seul bord éclairé, en bas à droite ; le creux est net */
+  passe(.55,.6,nuit?'rgba(190,120,96,.45)':'#e9a873');passe(0,0,nuit?'#24100f':'#3c140c');
+  /* usure : quelques éclats francs, puis la cassure de la cloche à travers le dernier mot */
+  c.globalCompositeOperation='destination-out';for(const [x,y,rx,ry] of [[-27,-25.5,1.5,.9],[-9,-35,1.1,.8],[13,-27,1.3,.7]]){c.beginPath();c.ellipse(x,y,rx,ry,.5,0,7);c.fill()}
+  c.lineWidth=1.3;c.strokeStyle='#000';c.beginPath();[[27,-40],[30.5,-31],[27.5,-26],[31,-19],[29,-13]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
+  GRAVE.set(id,g);return g}
 /* ================= Outro : ce qui arrive dans chaque plan =================
    Planche validée par Kevin (docs/planches/c2-outro.html ; décision docs/decisions/2026-12-23-c2-intro-outro.md). Les décors sont dans 83-cine-plans-outro.js ; ici, le jeu de chaque plan.
    1 : le Veilleur arrive, le jour descend le Phare, une mouette se pose sur l'épave, la clochette balance sans son. 2 : son ombre glisse de la cloche, le jour découvre le mot.
@@ -56,7 +67,7 @@
     G.dep(1,()=>{c.save();c.translate(cx,cy+trem*.6);c.scale(z,z);
     /* ombre de la cloche vers la droite */
     c.fillStyle='rgba(18,10,28,.5)';c.beginPath();c.moveTo(-20,26);c.quadraticCurveTo(20,18,74,20);c.quadraticCurveTo(150,26,134,35);c.quadraticCurveTo(60,42,-20,26);c.fill();
-    c.save();const cloche2=(id,cou,ha)=>{const o=Q.cuit('outro',1,id);c.drawImage(o.e,o.x,o.y,o.w,o.h);c.save();c.rotate(-.13);const mot=_('CROWN','COURONNE');c.font='800 13px '+LB.FONT.display;c.textAlign='center';c.fillStyle='rgba(26,8,12,.95)';c.fillText(mot,0,-27);c.fillStyle=ha;c.fillText(mot,.5,-26.2);c.fillStyle='#22090e';c.fillText(mot,0,-27);if(cou){c.fillStyle=cou;c.fillText(mot,-.4,-27.5)}c.restore()};
+    c.save();const cloche2=(id,cou,ha)=>{const o=Q.cuit('outro',1,id);c.drawImage(o.e,o.x,o.y,o.w,o.h);c.save();c.rotate(-.13);const g=couronne(_('CROWN','COURONNE'),!cou);c.drawImage(g,-60,-48,120,36);c.restore()};
     cloche2('cloche','#fff3d6','rgba(255,196,140,.5)');
     /* le jour rasant accroche le bord que l'ombre vient de quitter */
     if(t>1.3&&t<4.4){c.save();c.rotate(-.13);c.clip(P(HC));c.rotate(.13);c.globalAlpha=.5*Math.sin(Math.PI*cl((t-1.3)/3.1));const g=c.createLinearGradient(x-84,0,x-34,0);g.addColorStop(0,'rgba(255,220,150,0)');g.addColorStop(1,'rgba(255,220,150,1)');c.fillStyle=g;c.globalCompositeOperation='soft-light';c.fillRect(x-84,-110,70,150);c.restore()}
@@ -66,7 +77,7 @@
     pose(c,1,'butte');
     if(x<165){c.save();const o=Q.cuit('outro',1,'butte');c.beginPath();c.rect(-200,2,500,32);c.clip();const gs=lg(c,0,2,0,33,[[0,'rgba(22,10,34,0)'],[.4,'rgba(22,10,34,.2)'],[.6,'rgba(22,10,34,.14)'],[1,'rgba(22,10,34,0)']]);for(let i=0;i<3;i++){c.fillStyle=gs;const X=x+(i-1)*5;c.beginPath();c.moveTo(X-72,2);c.lineTo(X+240,2);c.lineTo(X+220,34);c.lineTo(X-96,34);c.closePath();c.fill()}c.restore()}
     /* le sable qui bouchait les lettres coule quand le jour arrive */
-    c.save();c.rotate(-.13);for(let i=0;i<54;i++){const lx=-36+72*alea(i,1),t0=1.5+((lx+74+30)/170)*2.4+.5*alea(i,2),v=t-t0;if(v<0||v>1.5)continue;const s=.5+.5*alea(i,3),y=-31+5*alea(i,4)+Math.min(36*v*v*s+3*v,44);c.globalAlpha=.9*(1-v/1.5);c.fillStyle=i%3?'#ffdba6':'#c98f6c';c.fillRect(lx+2*v*(alea(i,5)-.3),y,.55+.4*s,.7+.5*s)}c.restore();c.globalAlpha=1;
+    c.save();c.rotate(-.13);for(let i=0;i<54;i++){const lx=-36+72*alea(i,1),t0=1.5+((lx+74+30)/170)*2.4+.5*alea(i,2),v=t-t0;if(v<0||v>1.5)continue;const s=.5+.5*alea(i,3),y=-31+5*alea(i,4)+Math.min(36*v*v*s+3*v,44);c.globalAlpha=.9*(1-v/1.5);c.fillStyle=i%3?'#ffdba6':'#c98f6c';c.beginPath();c.ellipse(lx+2*v*(alea(i,5)-.3),y,.22+.16*s,.32+.22*s,0,0,7);c.fill()}c.restore();c.globalAlpha=1;
     c.restore()});
     /* vent bas, poussière d'or, puis le sol se remet à trembler : les débris sautent */
     G.dep(1,()=>{c.lineCap='round';for(let i=0;i<18;i++){const v=(tm*(.28+.25*alea(i,1))+alea(i,2))%1,X=lp(-120,1080,v),Y=400+120*alea(i,3)+3*Math.sin(v*9+i);c.strokeStyle='rgba(255,226,190,'+.26*Math.sin(Math.PI*v)+')';c.lineWidth=1+alea(i,4);c.beginPath();c.moveTo(X,Y);c.quadraticCurveTo(X-16,Y-2,X-34-20*alea(i,5),Y);c.stroke()}

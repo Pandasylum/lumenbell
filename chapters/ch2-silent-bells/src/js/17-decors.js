@@ -239,7 +239,7 @@ const SALLE=(()=>{const K=T.salle,V=K.V,Q0=K.Q0,Q1=K.Q1,f=vp(V),KS=1.12,KP=1.07,
   }
   /* ---- vie ---- */
   /* l'ancre des tentures, tissée : elle se brise un peu à chaque pli et prend son ton (LB.tisse) ; LES, les bords des trois lés qu'elle traverse */
-  const LES=[8,14,20,28],ANCRE={l:[[[[15,14],[15,36]],0],[Array.from({length:9},(_,i)=>{const u=i/8,v=1-u;return[9*v*v+30*u*v+21*u*u,22*v*v+24*u*v+22*u*u]}),0]]},
+  const LES=[8,14,20,28],ANCRE={l:[[Array.from({length:13},(_,i)=>[15+2.8*Math.cos(i*Math.PI/6),15+2.8*Math.sin(i*Math.PI/6)]),1],[[[15,18],[15,41]],0],[[[10,22],[20,22]],0],[Array.from({length:13},(_,i)=>{const a=Math.PI*(.04+.92*i/12);return[15+8.5*Math.cos(a),31+10.5*Math.sin(a)]}),0],[[[21,35],[23.5,31.5],[24,36.5]],0],[[[9,35],[6.5,31.5],[6,36.5]],0]]},
     FIL={w:1.7,pas:1,creux:'rgba(8,34,44,.5)',ton:l=>{const k=Math.max(0,Math.min(1,.62+l));return'rgb('+[[112,244],[92,206],[66,146]].map(([a,b])=>Math.round(a+(b-a)*k))+')'}};
   const tent=()=>spr('tenture',30,76,c=>{const F=P('M2 0H28V56L22 70L17 54L12 74L7 58L2 67Z');c.fillStyle='#235a66';c.fill(F);c.save();c.clip(F);rect(c,2,0,7,76,'#17424f');rect(c,9,0,5,76,'#2f6f78');rect(c,20,0,8,76,'#143a48');B(c,null,[0,0,30,76],12,'rgba(220,250,230,.16)',4,1.5,24,2.4);LB.tisse(c,ANCRE,(x,y)=>{let i=0;while(i<2&&x>LES[i+1])i++;const [d,r]=LB.tisse.pli((x-LES[i])/(LES[i+1]-LES[i]));return[x,y-r*.45,[.2,-.04,-.42][i]+d]},FIL);c.restore();rect(c,0,0,30,3,'#5a3c26')});
   function vie(c,t){const R=still(),tm=R?0:t;

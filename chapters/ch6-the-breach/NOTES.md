@@ -19,3 +19,5 @@
 - 26 déc. 2026, tenirs (docs/decisions/2026-12-26-tenirs-image-du-coup.md) : `p.chute` = heure où le dôme cède, la boule touche `LB.TENIR_T.boule` après ; `p.serre` 0 à 1, la ronde se referme sans dôme ; `p.sans` = touché sans dôme, pas de boule.
 - 26 déc. 2026, tenirs, second lot (docs/decisions/2026-12-26-tenirs-14-sorts.md) : `C6.DOM.serre` (0 à 1, `serreDome` dans 20-combat.js, lu par `serreD`) referme sur lui l'étole, les bras et l'anneau.
 - 26 déc. 2026, relecture en images (docs/decisions/2026-12-26-relecture-c4-c6.md) : `nomD` d'une scène décale son titre ; `casse6` donne cinq formes d'éclats ; `VUS6` empêche de repeindre une dalle déjà cassée. `19-y-scenes.js` se régénère, sa source est `docs/planches/src-c6-scenes`.
+
+- 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
