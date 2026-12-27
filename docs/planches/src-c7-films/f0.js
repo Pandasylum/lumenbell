@@ -1,6 +1,6 @@
 /* ================= Les fins : ce que les plans partagent =================
    Le sommet après la bataille : la salle est ouverte au ciel, il reste son sol, ses colonnes brisées et la tour dessous. Mêmes unités que la salle de la cloche (p3.js) : sol à h 0, le puits au milieu. */
-const IMF={},chargeF=()=>Promise.all(Object.keys(PIECES).filter(k=>k[0]==='f').map(k=>new Promise((r,j)=>{const m=new Image();m.onload=()=>{IMF[k]=m;r()};m.onerror=j;m.src=PIECES[k]})));
+const IMF={},chargeF=()=>Promise.all(Object.keys(PIECES).filter(k=>k[0]==='f'||k[0]==='b').map(k=>new Promise((r,j)=>{const m=new Image();m.onload=()=>{IMF[k]=m;r()};m.onerror=j;m.src=PIECES[k]})));
 const HZ7=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
 const LUF=(c,x,y,r,col,a)=>{if(a>.003)LB.da.glow(c,x,y,r,col,a)};
 const SO={r:118,R:600,l:1360,ht:760,rf:548};/* le puits, le bord, le dessin du sol, la hauteur de tour qu'on voit, son rayon */
@@ -71,7 +71,7 @@ const terrainF=(c,T,o)=>{for(const q of T.slice().sort((a,b)=>b[0]-a[0]))q[1](c)
 /* une congère : une lame couchée au sol, de Z0 à Z1, autour de X, large de l */
 const conF=(X,Z0,l,L,pe,c)=>({c,con:1,f:Z=>{const u=(Z-Z0)/L;if(u<=0||u>=1)return null;const w_=l*Math.pow(Math.sin(Math.PI*Math.pow(u,.7)),.8),m=X+pe*(Z-Z0)+l*.3*Math.sin(u*5+X);return[m-w_*.5,m+w_*.5]}});
 /* une pièce peinte d'avance, debout en (X, h, Z) : k unités du lieu par unité de la pièce ; [ox, oy] son pied dans la pièce, q sa finesse */
-const PCF={f1mont:[197,118,3.4],f1pic0:[170,215,2.2],f1pic1:[170,215,2.2],f1pic2:[170,215,2.2],f1mai0:[52,48,7],f1mai1:[52,48,7],f1mai2:[52,48,7],f1mai3:[52,48,7],f1mai4:[52,48,7],f1sap0:[34,122,4.6],f1sap1:[34,122,4.6],f1sap2:[34,122,4.6],f2ra:[132,104,3],f2rb:[112,88,3],f2rc:[120,104,3],f2ph:[260,440,2.6],f2ep:[69,190,2.4],f2cl:[90,136,5.4],f4t4:[100,392,4.4],f4pit:[150,8,2.6]};
+const PCF={b2fond:[0,0,1],f1mont:[197,118,3.4],f1pic0:[170,215,2.2],f1pic1:[170,215,2.2],f1pic2:[170,215,2.2],f1mai0:[52,48,7],f1mai1:[52,48,7],f1mai2:[52,48,7],f1mai3:[52,48,7],f1mai4:[52,48,7],f1sap0:[34,122,4.6],f1sap1:[34,122,4.6],f1sap2:[34,122,4.6],f2ra:[132,104,3],f2rb:[112,88,3],f2rc:[120,104,3],f2ph:[260,440,2.6],f2ep:[69,190,2.4],f2cl:[90,136,5.4],f4t4:[100,392,4.4],f4pit:[150,8,2.6]};
 const pieceF=(c,n,X,h,Z,k,o={})=>{const e=IMF[n],[ox,oy,q]=PCF[n];if(!e||Z-CA.z<20)return null;const [x,y,s]=CA.p(X,h,Z),S=s*k,w_=e.width/q*S;if(x+w_<X0||x-w_>X1)return[x,y,S];c.save();c.translate(x,y);c.scale((o.g?-1:1)*S,S);if(o.a!=null)c.globalAlpha*=o.a;c.drawImage(e,-ox,-oy,e.width/q,e.height/q);c.restore();return[x,y,S]};
 /* le ciel du matin : le bleu tient encore en haut, l'or au ras de l'horizon */
 const aubeF=(c,t,o)=>{const y=CA.vy,j=o.j==null?1:o.j,k=(a,b)=>melF(a,b,j);c.fillStyle=lg(c,0,y-620,0,y+4,[[0,k('#121a44','#24336a')],[.36,k('#262c62','#535a94')],[.62,k('#4a4480','#9c80a6')],[.82,k('#7a5e8c','#e2a59e')],[.94,k('#9a7690','#ffcfa0')],[1,k('#a98094','#ffe3b6')]]);c.fillRect(X0,0,LA,560);const r=rn(5);for(let i=0;i<70;i++){const x=X0+r()*LA,Y=r()*300,a=(.2+.6*r())*(1-.75*j)*(.6+.4*Math.sin(t*(1+r())+i));c.fillStyle=`rgba(240,240,255,${a})`;c.fillRect(x,Y,r()<.9?1.2:2,1.2)}};

@@ -58,7 +58,7 @@ const GENS=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,cl=v=>v<0?0:v>1?1
   if(k==='chapeau'){F(c,[[-8,-7],[-8.6,-17,-3,-18.6],[1,-16,5,-18.4],[10,-17,9.6,-5.6],[0,-9.6,-8,-7]],G[2]);F(c,[[3,-17.4],[9.6,-18,9.6,-5.6],[6.4,-7,5,-7.4],[6,-12,3,-17.4]],G[1]);F(c,[[-8.4,-8.8],[0,-12.4,9.8,-7.6],[9.8,-5],[0,-9.4,-8.2,-6]],p.ruban||'#8a3b34');F(c,[[-19,-2.6],[-13,-9.4,0,-9.2],[14,-9.4,19,-1.4],[10,-4,2,-5],[-10,-6,-19,-2.6]],G[3]);S(c,[[-18.4,-3],[-12,-8.4,0,-8.4],[13,-8.4,18.4,-2]],G[5],1)}
   if(k==='capuche'){if(!d){F(c,[[-9.4,-8],[-9,-17,3,-17.4],[13,-16,13.6,-2],[14,8,9,14],[-1,16,-5,12.6],[-1.4,7,-1,1],[-1,-7,-9.4,-8]],G[3]);F(c,[[4,-17.2],[13,-16,13.6,-2],[14,8,9,14],[9,0,4,-17.2]],G[1]);S(c,[[-9.2,-8.6],[-1.4,-8,-1,1],[-1.6,7,-5,12.4]],G[5],1.8)}else{F(c,[[-11,8],[-14,-15,0,-17.6],[14,-15,11,8],[0,15,-11,8]],G[3]);F(c,[[2,-17.4],[14,-15,11,8],[6,11,4,11],[8,-4,2,-17.4]],G[1]);S(c,[[0,-17],[-1.6,-4,0,11]],G[1],1.2)}}};
  /* ---- la lanterne, tenue par son anneau : il est dans la main ---- */
- const lant=(c,x,y,g,lum,a,k)=>{c.save();c.translate(x,y);c.scale(.6*k,.6*k);LB.drawLantern(c,0,30.6,0,'#ffd682',a||0,.4+.6*lum);c.restore()};
+ const lant=(c,x,y,g,lum,a,k)=>{c.save();c.translate(x,y);c.scale(.6*k,.6*k);/* sous zéro, elle s'éteint : à -1, le verre est noir */LB.drawLantern(c,0,30.6,0,'#ffd682',a||0,lum<0?.4*(1+Math.max(-1,lum)):.4+.6*lum);c.restore()};
  /* ---- le corps ---- */
  function peint(c,p,t,o={}){const G=gam(p.robe),M=gam(p.manches||p.robe),C=gam(p.chausses||'#4a4054'),B=gam(p.bottes||'#5e4030'),PO=PEAUX[p.peau||'clair'],H=gam(p.cheveux||'#4a3024'),la=p.la||1,m=o.marche||0,ph=o.ph||0,br=sin(t*1.7+p.g*2),vo=p.voute||0,d=!!o.dos;
   c.save();c.scale(p.h||1,p.h||1);c.fillStyle='rgba(10,10,40,.34)';c.beginPath();c.ellipse(3,1,24*la,4.4,0,0,TAU);c.fill();
@@ -115,5 +115,6 @@ const GENS=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,cl=v=>v<0?0:v>1?1
   bucheron:{g:13,h:1.04,la:1.18,tenue:'court',robe:'#8e3f3a',laine:'#a58a6c',chausses:'#4a4a3e',bottes:'#54382a',bord:'#d0b088',coiffe:'bonnet',coiffeCol:'#5a5f78',chev:'court',cheveux:'#8a4524',barbe:'courte',barbeCol:'#a4552c',peau:'rose',nez:1.3,main:'cote'},
   voisine:{g:14,h:.96,la:1.12,ventre:1,robe:'#3f6b52',tablier:'#d8c8b0',bord:'#c8b470',coiffe:'fichu',coiffeCol:'#d8a040',chev:'chignon',cheveux:'#2a2024',peau:'brun',nez:.9,main:'devant'},
   grand:{g:15,h:1.12,la:.88,robe:'#4a5570',cape:'#39415c',col:'#c8bcae',bord:'#9aa8c4',chev:'long',cheveux:'#b0a8ac',barbe:'moustache',barbeCol:'#c8c0c2',peau:'clair',nez:1.6,age:.7,main:'bas'}});
+ /* le vieux gardien du Phare Noyé : un ciré de mer, la barbe pleine d'embruns */P.gardien={g:16,h:1.02,la:1.16,voute:.3,robe:'#2b5f66',cape:'#1f4650',capuchon:'#2b5f66',bord:'#c2a35a',chev:'long',cheveux:'#cfd6d6',barbe:'longue',barbeCol:'#dfe4e2',peau:'hale',nez:1.5,age:1,main:'devant',kl:1.15};
  for(const k in P)P[k].nom=k;
- return{peint,P,gam}})();
+ return{peint,P,gam,lant}})();
