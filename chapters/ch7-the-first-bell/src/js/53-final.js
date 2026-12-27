@@ -4,18 +4,20 @@
    S.p.fx = { k l'attaque (0 à 7), A sa table, sc sa scène, u, h l'instant de notre contre, mar le marteler en cours, rate vrai pendant la suite d'un raté, fin où elle s'arrête, im la dernière image de l'attaque d'avant, choix } ; S.p.G : les gestes à venir, à l'heure du jeu. */
 let C7F=null;const TOILES_F=[];
 /* le dessin de la partie : fabriqué et cuit pièce par pièce, une par image, dans le noir ; tout est rendu en quittant la phase */
-const SOMMETF=(()=>{let L=null,i=0,n0=0,n=0;
-  const vide=()=>{const V=Object.entries(P3V).map(([j,z])=>[TOILES_F[n0+ +j],z]);if(V.every(([e,z])=>e&&e.width+'x'+e.height===z))for(const [e] of V)LB.mem.zero(e)};
-  const ouvre=()=>{SOMMET3.rend();n++;n0=TOILES_F.length;C7F=C7F_(TOILES_F);L=[...C7F.initF,()=>{const e=C7F.FINAL,c=document.createElement('canvas');c.width=96;c.height=54;const g=c.getContext('2d'),s=e.scene(e.A[0]('N',0,0),{d:'N',rate:0});g.setTransform(.1,0,0,.1,0,0);for(const t of [.05,4.4,9])s.f(g,t,t);LB.mem.zero(c)},vide];i=0};
+const SOMMETF=(()=>{let L=null,i=0,n0=0,n=0,fin=0;
+  const vide=X=>{const V=Object.entries(X).map(([j,z])=>[TOILES_F[n0+ +j],z]);if(V.every(([e,z])=>{const [a,b]=z.split('x');return e&&e.width&&Math.abs(e.width/e.height*b/a-1)<.02}))for(const [e] of V)LB.mem.zero(e)};
+  const ouvre=()=>{SOMMET3.rend();n++;n0=TOILES_F.length;C7F=C7F_(TOILES_F);L=[...C7F.initF,()=>{const e=C7F.FINAL,c=document.createElement('canvas');c.width=96;c.height=54;const g=c.getContext('2d'),s=e.scene(e.A[0]('N',0,0),{d:'N',rate:0});g.setTransform(.1,0,0,.1,0,0);for(const t of [.05,4.4,9])s.f(g,t,t);LB.mem.zero(c)},()=>{fin=TOILES_F.length-n0;vide(P3V)}];i=0};
   return{n:()=>C7F?n:-1,ouvert:()=>!!C7F,charge(){},pret(){if(!C7F){ouvre();return false}if(i<L.length){L[i++]();return i>=L.length}return true},
-    rend(){for(const e of TOILES_F)LB.mem.zero(e);TOILES_F.length=0;C7F=null;L=null}}})();
+    /* une attaque commence : ce que les précédentes ont peint pour elles seules est rendu */
+    passe(k){if(k>1)vide(P3V1);for(let j=TOILES_F.length;j-->n0+fin;){const e=TOILES_F[j];if(e.__k<k&&!e.__g)LB.mem.zero(e)}TOILES_F.k=k},
+    rend(){for(const e of TOILES_F)LB.mem.zero(e);TOILES_F.length=TOILES_F.k=0;C7F=null;L=null}}})();
 LB.mem.set('final',{uses:['p3'],free:()=>SOMMETF.rend()});
 LB.esprit.guide(()=>C7F&&C7F.guide?C7F.guide():null);
 const niveauF=()=>({easy:'F',normal:'N',hard:'D'})[S.dk],DIRECT0={tot:null,mal:null,n:null};
 /* ---------- une attaque ---------- */
 function sceneF(k,rate,o){const f=C7F.FINAL,d=niveauF(),D=f.DIRECT;Object.assign(D,DIRECT0,o||{},{perdu:LB.choixVharos()==='sacrifier'?1:0,jauge:0,calme:LB.motion.reduced()||!LB.access.get('shake')?1:0,tient:null,ailes:LB.ailes.E||0});
   const A=f.A[k](d,rate,D.perdu);if(!rate){A.viv=vivF;for(const b of A.beats)if(b.k==='mart')duelF(b)}return{A,sc:f.scene(A,{d,rate})}}
-function attaqueF(k){const p=S.p,x=p.fx,avant=x.sc?x:null;if(avant)x.im=imageF();
+function attaqueF(k){const p=S.p,x=p.fx,avant=x.sc?x:null;if(avant)x.im=imageF();SOMMETF.passe(k);
   Object.assign(x,sceneF(k,0),{k,n:SOMMETF.n(),u:0,mar:null,rate:false,rend:false,t0:gt,remis:null,fin:null});x.h=x.A.h;p.F=x.sc.F;p.sons=C7F.FINAL.sons(p.F);p.coups=[];S.dome.t0=null;S.dome.brise=null;S.pl=LB.hero.create();LB.parfait.fin();LB.contre.reset();
   p.G=x.A.beats.map((b,i)=>{const g={k:b.k,b,i,res:null,t:0};if(b.k==='tenir')Object.assign(g,{ta:b.coups[0],tb:b.t,vortex:!!b.rel,autour:k!==3});if(b.k==='mart')g.m={n:b.tc.length,but:0};return g});heuresF();syncF()}
 /* les gestes à l'heure du jeu : la scène peut s'être arrêtée ou avoir couru */
@@ -23,7 +25,7 @@ function heuresF(){const p=S.p,u=p.fx.u;for(const g of p.G){if(g.res)continue;g.
 /* une toile à la taille vraie de l'écran, ailes comprises : la planche y pose ses calques pleine image, qui sinon s'arrêteraient au bord de l'arène */
 function largeF(e){const w=LB.ailes.rw(toile),h=toile.height,k=toile.width/W,E=LB.ailes.E||0;if(e.width!==w||e.height!==h){e.width=w;e.height=h}const g=e.getContext('2d');return{g,f(d){g.setTransform(k,0,0,k,E*k,0);g.globalAlpha=1;d(g)}}}
 /* la dernière image, qui se fond dans l'attaque suivante */
-function imageF(){const p=S.p,x=p.fx,e=x.toile||(x.toile=document.createElement('canvas'));if(!TOILES_F.includes(e))TOILES_F.push(e);largeF(e).f(g=>x.sc.f(g,x.u,gt));return{e,t:gt}}
+function imageF(){const p=S.p,x=p.fx,e=x.toile||(x.toile=document.createElement('canvas'));if(!TOILES_F.includes(e)){e.__g=1;TOILES_F.push(e)}largeF(e).f(g=>x.sc.f(g,x.u,gt));return{e,t:gt}}
 /* ---------- raté ---------- la planche a un raté par geste, sauf pour quelques-uns : ceux-là plient et recommencent */
 const RATES=[{mart:[1]},{tap:[1],saut:[2,3]},{tenir:[1,2]},{tenir:[1,2],mart:[3]},{tap:[1],saut:[2],mart:[3]},{saut:[1],tap:[2],mart:[3]},{tenir:[1,2]},{tenir:[1,2],mart:[4]}];
 function rateF(g,cas){const p=S.p,x=p.fx,R=(RATES[x.k][g.k]||[])[g.k==='tenir'?(cas==='tot'?1:0):p.G.filter(q=>q.k===g.k).indexOf(g)];g.res='rate';g.mal=gt;S.held=false;
@@ -67,7 +69,7 @@ function contreF(){const p=S.p,x=p.fx;x.rend=true;LB.parfait.contre(false);LB.fe
 function ouvreF(){S.p=neufP();S.p.fx={k:-1,sc:null,u:0,jauge:null,choix:null};S.p.noir=gt;S.bossHp=S.bossMax;S.gagne=false;S.bd=Object.assign({},S.bd,{rages3:[]});S.dome=LB.tenir.neuf({fatigue:()=>LOIN,bris:()=>son('casse')});vies()}
 /* revenu du menu : le dessin a été rendu puis refait ; l'attaque en cours recommence, le choix se retrouve où il était */
 function reprendF(){const p=S.p,x=p.fx,C=x.choix,k=x.k;x.sc=x.im=x.toile=x.large=null;p.noir=gt;attaqueF(k);if(C){x.u=x.sc.len-P3F.fini;p.G=[];p.sons=[]}else x.jauge=null}
-function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF();if(!SOMMETF.pret()){gt-=dt;return}const p=S.p,x=p.fx,e=gt-S.t0;
+function avanceF(dt){S.dt=dt;if(!S.p.fx)ouvreF();/* on recommence plus tôt : ce qui a été rendu en route se recuit */if(!S.p.fx.sc&&TOILES_F.k>(S.p.depart||0))SOMMETF.rend();if(!SOMMETF.pret()){gt-=dt;return}const p=S.p,x=p.fx,e=gt-S.t0;
   if(S.mode==='intro')return carteEntree();if(S.mode==='card'&&!x.sc)return;
   if(x.sc&&x.n!==SOMMETF.n())reprendF();
   if(!x.sc){p.noir=gt;attaqueF(p.depart||0)}

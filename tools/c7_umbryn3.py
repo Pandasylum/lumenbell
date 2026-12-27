@@ -33,7 +33,7 @@ def main():
     haut=haut.replace('fillRect(-300,-300,1600,1100)','fillRect(-420,-300,1900,1100)');bas=bas.replace('fillRect(-300,-300,1600,1100)','fillRect(-420,-300,1900,1100)')
     # les cailloux qui dérivent (un quart des traits de l'image) : chacun est gardé en image et ne se repeint que quand il a tourné, une dizaine de fois par seconde ; il se déplace à chaque image
     r='function roc(c,x,y,z,a,i,som){';ou='haut' if r in haut else 'bas';src=un(haut if ou=='haut' else bas,r,'''const ROC={};function roc(c,x,y,z,a,i,som){const m=c.getTransform(),q=Math.min(3,Math.hypot(m.a,m.b)),n=i+(som?'s':'')+(z>6?'g':'p'),R=1.9*z+2,W=Math.ceil(2*R*q),o=ROC[n]||(ROC[n]={e:document.createElement('canvas')});
-  if(o.a==null||Math.abs(a-o.a)>(z>9?.1:.2)||Math.abs(z-o.z)>.05*z||o.q!==q||Math.abs(x-o.x)>40){if(o.e.width<W)o.e.width=o.e.height=W;const g=o.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.e.width,o.e.width);g.setTransform(q,0,0,q,R*q-x*q,R*q-y*q);roc_(g,x,y,z,a,i,som);Object.assign(o,{a,z,q,x,R,W})}
+  if(o.a==null||o.e.width<o.W||Math.abs(a-o.a)>(z>9?.1:.2)||Math.abs(z-o.z)>.05*z||o.q!==q||Math.abs(x-o.x)>40){if(o.e.width<W)o.e.width=o.e.height=W;const g=o.e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.e.width,o.e.width);g.setTransform(q,0,0,q,R*q-x*q,R*q-y*q);roc_(g,x,y,z,a,i,som);Object.assign(o,{a,z,q,x,R,W})}
   const k=z/o.z,r=o.R*k;c.drawImage(o.e,0,0,o.W,o.W,x-r,y-r,2*r*o.W/(2*o.R*q),2*r*o.W/(2*o.R*q))}
 function roc_(c,x,y,z,a,i,som){''')
     if ou=='haut':haut=src
@@ -45,9 +45,18 @@ function roc_(c,x,y,z,a,i,som){''')
     S=C7/'src/js/14-umbryn-final.js'
     subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7F','--titre',"l'Umbryn, troisième partie : les huit attaques, puis le choix",'--source','tools/c7_umbryn3.py','--planche','docs/planches/src-c7-p3',out,S,'P_'],check=True)
     # un exemplaire par partie jouée : une fabrique, et chaque calque passe par la liste TOILES
-    s=S.read_text(encoding='utf-8');s=un(s,"const C7F=(()=>{'use strict';","const C7F_=TOILES=>{'use strict';const toile_=()=>{const e=document.createElement('canvas');TOILES.push(e);return e},calque_=(w,h,f,o)=>{const e=LB.cacheLayer(w,h,f,Object.assign({},o,{jet:true}));TOILES.push(e);return e};")
+    s=S.read_text(encoding='utf-8');s=un(s,"const C7F=(()=>{'use strict';","const C7F_=TOILES=>{'use strict';const toile_=garde=>{const e=document.createElement('canvas');e.width=e.height=1;e.__g=garde;TOILES.push(e);return e},calque_=(w,h,f,o)=>{const e=LB.cacheLayer(w,h,f,Object.assign({},o,{jet:true}));e.__g=o&&o.garde;TOILES.push(e);return e},rogne_=(e,x,y,w,h)=>{/* une grande image posée en x, y, w, h : on n'en garde que la partie peinte */const n=8,a=Math.ceil(e.width/n),b=Math.ceil(e.height/n),q=document.createElement('canvas');q.width=a;q.height=b;const g=q.getContext('2d',{willReadFrequently:true});g.drawImage(e,0,0,a,b);const D=g.getImageData(0,0,a,b).data;let l=a,t=b,r=-1,d=-1;for(let j=0;j<b;j++)for(let i=0;i<a;i++)if(D[(j*a+i)*4+3]){l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);d=Math.max(d,j)}LB.mem.zero(q);l=Math.max(0,l-2)*n;t=Math.max(0,t-2)*n;r=Math.min(e.width,(r+3)*n);d=Math.min(e.height,(d+3)*n);const o=toile_(),k=w/e.width,m=h/e.height;o.width=Math.max(1,r-l);o.height=Math.max(1,d-t);o.getContext('2d').drawImage(e,-l,-t);LB.mem.zero(e);o.__r=[x+l*k,y+t*m,o.width*k,o.height*m];return o},vu_=e=>{if(!e.width){TOILES.perdues=(TOILES.perdues||0)+1;e.width=e.height=1}e.__k=TOILES.k;return e};")
     assert s.endswith("\nreturn P_})();\n"),s[-40:]
-    s=s[:-len("})();\n")]+"};\n";i=s.index("calque_=(w,h,f,o)");i=s.index("return e};",i)+10
-    s=s[:i]+s[i:].replace("document.createElement('canvas')","toile_()").replace("LB.cacheLayer(","calque_(");s=un(s,"ESP.guide(","(f=>{P_.guide=f})(");S.write_text(s,encoding='utf-8')
+    s=s[:-len("})();\n")]+"};\n";i=s.index("calque_=(w,h,f,o)");i=s.index("e.__k=TOILES.k;return e};",i)+25
+    s=s[:i]+s[i:].replace("document.createElement('canvas')","toile_()").replace("LB.cacheLayer(","calque_(");# les gardiens au fond (FOND7) et leurs corps gardés en image (GA7) reviennent plus tard : jamais rendus en route
+    s=un(s,"GA7[k]={e:toile_()}","GA7[k]={e:toile_(1)}");a='if(L[i])return L[i];const e=toile_()';s=un(s,a,a[:-1]+'1)')
+    # leurs corps nus, cuits à deux points par unité au lieu de trois : la matière les recouvre
+    s=un(s,"c.translate(115,145);f(c)},{k:3})","c.translate(115,145);f(c)},{k:2,garde:1})")
+    s=s.replace('{k:kM(k)});L._b=','{k:kM(k),garde:1});L._b=')
+    # les grandes images qu'une attaque garde pour elle se repeignent si une autre les redemande
+    for a,b in (("return c=>{L=L||fais();c.drawImage(L,-170,-140,1300,880)}","return c=>{L=L&&L.width?L:rogne_(fais(),-170,-140,1300,880);c.drawImage(L,...L.__r)}"),("return c=>{L=L||FIN.avec(","return c=>{L=L&&L.width?L:rogne_(FIN.avec("),("return e});c.drawImage(L,-370,-140,1700,880)}","return e}),-370,-140,1700,880);c.drawImage(L,...L.__r)}"),("if(L[n])return L[n];const S=n?PANS","if(L[n]&&L[n].width)return L[n];const S=n?PANS"),("if(IM[n])return IM[n];const L={B:","if(IM[n]&&IM[n].e.width)return IM[n];const L={B:"),("return()=>L||(L=FIN.avec(","return()=>L&&L.width?L:(L=FIN.avec("),("return()=>I||(I=FIN.avec(","return()=>I&&I.width?I:(I=FIN.avec(")):s=un(s,a,b)
+    s=un(s,"ESP.guide(","(f=>{P_.guide=f})(");S.write_text(s,encoding='utf-8')
+    # vu_ note l'attaque où une image a servi : 53-final.js rend celles des attaques passées ; perdues compte celles qu'on redemande à tort (tests/ch7-p3-final.js)
+    subprocess.run(['node',R/'tools/c7_vues.js',S],check=True)
     print(S.stat().st_size)
 if __name__=='__main__':main()
