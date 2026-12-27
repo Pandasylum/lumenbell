@@ -21,7 +21,7 @@ function espion(){
   /* calques vivants */
   const vus=new Set(),ce=document.createElement.bind(document);
   document.createElement=(t,...a)=>{const e=ce(t,...a);if(String(t).toLowerCase()==='canvas')vus.add(new WeakRef(e));return e};
-  M.calques=()=>{let mo=0;for(const r of vus){const c=r.deref();if(!c)vus.delete(r);else if(!c.isConnected)mo+=c.width*c.height*4/1048576}return mo};
+  M.calques=()=>{let mo=0;for(const r of vus){const c=r.deref();if(!c)vus.delete(r);else if(!c.isConnected&&!c.cuis)mo+=c.width*c.height*4/1048576}return mo};   /* cuis : calque pas encore cuit, sans pixels ; le lire le cuirait */
   /* sons fabriqués : oscillateur, ou bruit (tampon rempli par le code et non décodé d'un fichier) */
   const deco=new WeakSet(),B=BaseAudioContext.prototype,d=B.decodeAudioData;
   B.decodeAudioData=function(buf,ok,ko){return d.call(this,buf,b=>{deco.add(b);ok&&ok(b)},ko)};
