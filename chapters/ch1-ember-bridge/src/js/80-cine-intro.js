@@ -136,36 +136,9 @@ const DA=(()=>{
         const co=BRP.ton(nv?NE:TO,k);poly(c,[a,mi,b,d,e],co);if(nv){c.strokeStyle=co;c.lineWidth=.9;c.stroke()}else{ligne(c,[a,mi,b],'rgba(12,5,24,.45)',1);if(M<0)ligne(c,[[a[0],a[1]-1.4],[mi[0],mi[1]-1.4]],'rgba(255,220,196,'+.4*k+')',.8)}}}
     {const L=[];for(let i=0;i<=8;i++){const t=-P2+1.9*i/8;L.push([74*Math.sin(t),YB+7.4*Math.cos(t)])}ligne(c,L,'rgba(255,226,206,.75)',1.6)}
     rect(c,-1.4,-486,2.8,26,'#2a1a38');rect(c,-1.4,-486,1,26,'#c9a6b8');c.fillStyle='#4a3458';c.beginPath();c.arc(0,-466,4,0,TAU);c.fill();c.fillStyle='#e6c0c0';c.beginPath();c.arc(-1.4,-467.4,1.4,0,TAU);c.fill()}
-  /* ---- le village et sa route : maisons et lampadaire communs (LB.vol), dans les tons de la vallée ---- */
-  const RV={pierre:['#160c24','#2f2042','#4c3558','#755470','#a47c8a','#d6aca4','#f6dcc8'],corne:['#1a0d1e','#38202e','#5c3a40','#8a5c54','#b98672','#e6bc9a'],etole:['#1a1030','#35244e','#5a4066','#866078','#bb8c94','#f0cab8'],ombre:['#0c0618','#1a0f28'],fer:['#120b1c','#2c2236','#544660','#8d7c92','#d8c8d0'],laiton:['#24140e','#5e3a1e','#9c6a2e','#d8a552','#ffe7ae'],lum:['#7a3416','#c8652a','#f5a848','#ffd98e','#fff4d2'],rouille:['#2a1210','#5a2a1c','#94502c','#c88450']},
-    TV=(r,v,a)=>LB.vol.css(LB.vol.ramp(RV[r],v),a==null?1:a);
-  /* une maison : x son bord gauche, y son pied, l sa largeur, g côté du long mur ; dessinée trois fois plus grand puis réduite. Rend ses fenêtres et sa cheminée pour la vie du village */
-  function logis(c,x,y,l,sd,g){const r=rnd(sd),k=1/3,s=l/49,w=l/k/1.06,x0=x/k,F=[];c.save();c.scale(k,k);const f=LB.vol.maison6(c,x0,y/k,w,w*(.43+.06*r()),sd,.5,{d:g,R:RV}),e=w/60;
-    for(let i=0;i<2;i++){const a=(i?3.6:4.6)*e,h=(i?6:7)*e,[X,Y]=f[i],bi=i?-g*.2:0,q=(m,n)=>[X+m*a,Y+n*h+m*a*bi];/* encadrement de bois, tableau, carreaux, croisée, appui */
-      poly(c,[q(-.72,-.66),q(.72,-.66),q(.72,.62),q(-.72,.62)],TV('corne',.12));poly(c,[q(-.5,-.5),q(.5,-.5),q(.5,.5),q(-.5,.5)],TV('lum',.45));poly(c,[q(-.5,-.1),q(.5,-.1),q(.5,.5),q(-.5,.5)],TV('lum',.72));ligne(c,[q(0,-.5),q(0,.5)],TV('corne',.16),1);ligne(c,[q(-.5,0),q(.5,0)],TV('corne',.16),1);poly(c,[q(-.86,.6),q(.86,.6),q(.86,.8),q(-.86,.8)],TV('pierre',.78));ligne(c,[q(-.7,-.68),q(.7,-.68)],TV('corne',.7),.9);
-      F.push([(X-a/2)*k,(Y-h/2)*k,a*k,h*k])}
-    c.restore();return{w:F,ch:[f.ch[0]*k,f.ch[1]*k],s,sol:[f[0][0]*k,y+4*e*k,17*e*k,5*e*k]}}
-  /* la vie du village : les fenêtres vacillent ; une cheminée sur deux fume, un filet continu qui s'élargit, penche et se défait */
-  function vie(c,V,t){V.forEach((m,i)=>{const f=.5+.5*Math.sin(t*2.3+i*2.1)*Math.sin(t*1.1+i);c.globalAlpha=.4*f;for(const q of m.w)rect(c,...q,'#fff0c0');const a=m.nuit||0;if(a>0)for(const q of m.w){c.globalAlpha=a*.9;rect(c,...q,'#2b1a3a')}
-      if(a<1){/* sa lueur au sol s'éteint avec elle */const [X,Y,U,V_]=m.sol,g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(255,190,110,.4)');g.addColorStop(1,'rgba(255,180,100,0)');c.save();c.globalAlpha=1-a;c.translate(X,Y);c.scale(U,V_);c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}c.globalAlpha=1;if(i%2)return;
-      const n=9,P=u=>[m.ch[0]+(u*u*19+Math.sin(t*.9+i-u*5)*2.6*u)*m.s,m.ch[1]-u*27*m.s,(1+5*Math.pow(u,.8))*m.s*(.86+.14*Math.sin(u*17-t*2+i))];
-      for(const [col,d,q,al] of [['#5d3f62',0,1,.5],['#9a7288',-.32,.6,.42]])for(let j=0;j<n;j++){const a=P(j/n),b=P((j+1)/n);c.fillStyle=col;c.globalAlpha=al*Math.pow(1-j/n,1.2);poly(c,[[a[0]+(d-q)*a[2],a[1]],[b[0]+(d-q)*b[2],b[1]],[b[0]+(d+q)*b[2],b[1]],[a[0]+(d+q)*a[2],a[1]]],col)}c.globalAlpha=1})}
+  /* le village et sa route : maisons, lampadaires et vie dans le kit (CK.logis, CK.fanal, CK.route, CK.vie), partagés avec l'outro */
   /* le village : chaque maison a son terrain (bord gauche, pied, largeur, graine, côté du long mur) ; aucune n'en touche une autre, et plus elle est haute dans l'image, plus elle est petite */
   const VILLAGE=[[138,417,31,3,1],[205,398,28,5,-1],[222,467,44,8,1],[258,381,25,11,1],[301,365,22,14,-1],[-62,484,52,21,1],[20,457,45,23,1],[259,423,32,26,-1],[96,445,40,29,-1],[284,467,43,33,-1],[314,417,31,37,1]];
-  const fanal=(()=>{let P=null;return(c,x,y,s,g)=>{if(!P)P=LB.vol.matieres6({T:TV,TAU,cl,lp,rn:LB.vol.rn,lg,poly,ligne,brise:ligne,piece:null,
-      /* la cage de laiton, ses vitres et sa flamme */lanterne:(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);c.translate(0,31);poly(c,[[-14,-6],[-7,-17],[7,-17],[14,-6]],TV('laiton',.42));poly(c,[[-14,-6],[-7,-17],[-2,-17],[-5,-6]],TV('laiton',.7));poly(c,[[-10,-6],[10,-6],[8.6,12],[-8.6,12]],TV('lum',.62));poly(c,[[-5,-4],[5,-4],[4,11],[-4,11]],TV('lum',.95));for(const m of [-9.4,0,9.4])ligne(c,[[m,-6],[m*.9,12]],TV('laiton',.14),1.7);poly(c,[[-11,11],[11,11],[7,17],[-7,17]],TV('laiton',.34));c.restore()}}).poteau6;
-    c.save();c.translate(x,y);c.scale(s*g,s);P(c,.8);c.restore();
-    const X=x+40*s*g,Y=y-134*s;for(const [R,a] of [[34*s*3,.2],[34*s*1.3,.34]]){const q=c.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,'rgba(255,200,120,'+a+')');q.addColorStop(1,'rgba(255,180,100,0)');c.fillStyle=q;c.fillRect(X-R,Y-R,2*R,2*R)}
-    c.save();c.translate(X,y+2);c.scale(150*s,34*s);const q=c.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'rgba(255,196,116,.5)');q.addColorStop(1,'rgba(255,184,104,0)');c.fillStyle=q;c.fillRect(-1,-1,2,2);c.restore()}})();
-  /* la route de terre : N ses points (départ, puis paires contrôle et arrivée), l0 et l1 sa largeur au départ et à l'arrivée ; deux ornières, une bosse d'herbe au milieu, des pierres et des touffes qui mordent les bords */
-  function route(c,N,l0,l1,sd){const r=rnd(sd),P=[],n=(N.length-1)/2;for(let i=0;i<n;i++){const a=N[i*2],b=N[i*2+1],d=N[i*2+2];for(let j=i?1:0;j<=10;j++){const u=j/10,v=1-u;P.push([v*v*a[0]+2*u*v*b[0]+u*u*d[0],v*v*a[1]+2*u*v*b[1]+u*u*d[1]])}}
-    const m=P.length-1,G=P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(m,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,w=lp(l0,l1,i/m);return[-(b[1]-a[1])/l*w*.75,(b[0]-a[0])/l*w*.5+Math.abs(b[1]-a[1])/l*w*.1,w]}),q=(i,k)=>[P[i][0]+G[i][0]*k,P[i][1]+G[i][1]*k],at=(u,k)=>{const i=Math.min(m-1,u*m|0),f=u*m-i,a=q(i,k),b=q(i+1,k);return[lp(a[0],b[0],f),lp(a[1],b[1],f),lp(G[i][2],G[i+1][2],f)]},
-      bande=(a,b,col,j,u0,u1)=>{const L=[],M=[];for(let i=Math.round((u0||0)*m);i<=Math.round((u1==null?1:u1)*m);i++){L.push(q(i,a+(r()-.5)*j));M.unshift(q(i,b+(r()-.5)*j))}poly(c,L.concat(M),col)};
-    bande(-1.2,1.4,'rgba(38,20,48,.3)',.12);bande(-1,1,'#7d5668',.16);bande(-.9,.66,'#906677',.12);bande(-.8,-.2,'#a27682',.1);bande(.1,.6,'#9c717f',.1);
-    /* les ornières, creusées : un bord d'ombre, un bord clair */for(const k of [-.56,.42]){bande(k-.12,k+.08,'rgba(74,42,66,.42)',.05);bande(k+.08,k+.16,'rgba(232,186,168,.3)',.05)}
-    for(let i=0;i<m*2;i++){const [x,y,w]=at(r(),-.9+1.8*r()),l=w*(.1+.22*r());poly(c,[[x-l,y],[x-l*.2,y-l*.35],[x+l,y-l*.1],[x+l*.3,y+l*.3]],r()<.5?'rgba(84,50,72,.34)':'rgba(214,166,156,.34)')}
-    for(let i=0;i<m*3;i++){const g=r()<.5?1:-1,[x,y,w]=at(r(),g*(.95+.4*r())),l=w*(.09+.13*r());if(i%5<2){poly(c,[[x-l,y+l*.3],[x-l*.7,y-l*.6],[x+l*.2,y-l],[x+l,y-l*.1],[x+l*.8,y+l*.4]],'#3c274c');poly(c,[[x-l*.7,y-l*.6],[x+l*.2,y-l],[x+l*.5,y-l*.4],[x-l*.4,y-l*.15]],'#cfa49c')}
-      else for(let j=0;j<4;j++){const a=(j-1.5)*.34+(r()-.5)*.2,h=w*(.16+.2*r());ligne(c,[[x+(j-1.5)*.5,y],[x+(j-1.5)*.5+Math.sin(a)*h,y-Math.cos(a)*h]],j%2?'rgba(190,136,142,.5)':'rgba(44,24,56,.6)',.45)}}}
   /* la neige accrochée au pied du Clocher : une congère à facettes, creusée contre le mur, qui coule entre les colonnes de la falaise ; (0, 0) pied du mur */
   function congere(c){const r=rnd(417),O=BRP.O('#8a76a4','#c8b0ca','#fbeef0'),T=k=>BRP.ton(O.pal,cl(k)),H=[[-44,3],[-37,-.5],[-29,-3.6],[-20,-5.6],[-11,-4.4],[-3,-2.6],[6,-3.4],[15,-5.8],[24,-4.2],[33,-2.4],[42,1],[50,5]],B=H.map(([x,y],i)=>[x*1.04,6.5+2.6*Math.sin(i*1.9)+(i%3===1?4+3*r():0)]);
     c.fillStyle='rgba(30,14,46,.4)';poly(c,[...H.map(([x,y])=>[x,y+2]),...B.map(([x,y])=>[x+1,y+2.6]).reverse()],'rgba(30,14,46,.4)');
@@ -184,9 +157,9 @@ const DA=(()=>{
     /* quelques sapins sur la crête, derrière la route du Clocher */
     CK.foret(c,762,800,342,15,13,75,-1,'#2c1b42','rgba(206,152,152,.55)');
     c.lineCap='round';c.lineJoin='round';
-    route(c,[[-190,500],[-60,508],[30,482],[86,460],[150,450],[214,442],[196,428],[180,412],[232,400],[262,392],[318,368],[352,352],[400,351]],15,5.6,41);route(c,[[750,351],[790,346],[812,332],[844,308],[824,294],[808,282],[846,264],[890,246],[884,234],[886,222],[920,214]],5.6,4,43);
+    CK.route(c,[[-190,500],[-60,508],[30,482],[86,460],[150,450],[214,442],[196,428],[180,412],[232,400],[262,392],[318,368],[352,352],[400,351]],15,5.6,41);CK.route(c,[[750,351],[790,346],[812,332],[844,308],[824,294],[808,282],[846,264],[890,246],[884,234],[886,222],[920,214]],5.6,4,43);
     /* les lampadaires au bord de la route : flaque chaude au sol, plus petits en s'éloignant */
-    [[340,357,.105,-1],[243,391,.115,1],[180,428,.13,1],[82,455,.145,1],[803,333,.105,1],[840,262,.095,1]].forEach(([x,y,k,g])=>fanal(c,x,y,k,g));
+    [[340,357,.105,-1],[243,391,.115,1],[180,428,.13,1],[82,455,.145,1],[803,333,.105,1],[840,262,.095,1]].forEach(([x,y,k,g])=>CK.fanal(c,x,y,k,g));
     /* le Clocher : tour de garde en pierre, la congère à son pied, baie allumée en couleur */
     c.save();c.translate(932,218);congere(c);c.restore();c.save();c.translate(932,219);c.scale(1/3,1/3);clocher(c);c.restore();
     pins(c,-190,60,452,40,16,71,-1);pins(c,960,1150,236,36,15,73,-1)}
@@ -195,8 +168,8 @@ const DA=(()=>{
     CK.plan(c,lp(1,2,u),fx,fy,.8,c=>CK.put(c,'loin',[XA,200,XB,490],c=>{const C={sh:'#745078',mo:'#8e6884',lit:'#c4919a',ns:'#7c6294',nm6:'#ba9eba',nl:'#f3dcda',rim:'rgba(255,232,222,.8)'};[[-120,268,320,3],[70,214,360,7],[10,276,220,9],[190,262,280,11],[330,292,240,13],[470,258,300,17],[560,222,400,27],[660,276,260,19],[790,250,300,5],[900,284,260,15],[1080,236,380,23]].forEach(([x,y,w,s])=>BRP.mont(c,x,y,w,440-y,s,L2,C,.3));CK.voile(c,268,372,'232,160,148',.78);
         CK.crete(c,CK.onde(67,XA,XB,336,15,80),['#a5748a','#6f4b72','#543860'],67,-1,492);CK.foret(c,XA,XB,x=>346+6*Math.sin(x*.03),17,10,81,-1,'#523660','rgba(220,166,162,.5)');CK.voile(c,340,470,'190,126,140',.7)}));
     c.save();cam(c,z,fx,fy);
-    CK.put(c,'gorge',[XA,56,XB,640],c=>{vallee2(c);VI=VILLAGE.map(m=>logis(c,...m))});
-    if(VI)vie(c,VI,t);
+    CK.put(c,'gorge',[XA,56,XB,640],c=>{vallee2(c);VI=VILLAGE.map(m=>CK.logis(c,...m))});
+    if(VI)CK.vie(c,VI,t);
     CK.put(c,'pont',[384,300,760,496],c=>{fondArche(c);pontV(c)},lp(1,2.4,LB.dpr>1.6?.6:1));
     /* la braise remonte sous l'arche : le lac et le four respirent */
     const f=ez((p-.45)/.4);c.save();c.clip(new Path2D(AR+'Z'));c.fillStyle='rgba(14,5,26,'+.55*(1-f)+')';c.fillRect(440,360,260,140);for(let i=0;i<5;i++){const y=474+i*3,w=18+i*8+6*Math.sin(t*2+i);c.globalAlpha=(.3+.4*f)*(.6+.4*Math.sin(t*1.7+i*2));c.fillStyle='#ffe0a0';c.beginPath();c.ellipse(607+Math.sin(t+i)*3,y,w*.4,.8,0,0,TAU);c.fill()}c.globalAlpha=1;
