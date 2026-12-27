@@ -20,5 +20,4 @@ const MUSIQUE=(()=>{
     const a=AMB[s]||null;if(amb&&amb.a!==a){try{amb.h.stop()}catch(e){}amb=null}
     if(a&&!amb){const h=LB.audio.play(a,{loop:true,vol:VOL.amb});if(h)amb={a,h}}}
   setInterval(pas,100);
-  return{/* une voix parle : la musique baisse de moitié pendant d secondes */sourdine(d){if(!piste)return;const c=LB.audio.ctx,g=piste.g.gain,v=g.value;g.setTargetAtTime(v/2,c.currentTime,.12);g.setTargetAtTime(v,c.currentTime+d,.25)},
-    get cur(){return piste?piste.f.n:null}}})();
+  return{get cur(){return piste?piste.f.n:null}}})();

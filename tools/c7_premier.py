@@ -105,5 +105,7 @@ def bruts():
     # ce que le jeu appelle sur ces objets (33-premier.js, 35-premier-rendu.js) : sans ce mot, l'arbre le croirait inutile
     bas+="\nconst APPELS=()=>[EA.combat,EA.peint,EA.neuf,EA.arrive,EA.len,EA.AC,EA.TI,EA.T,MA_.etat,MA_.bouclier,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];"
     print('DECOUPE',json.dumps({k:v[3:] for k,v in DECOUPE.items()}))
+    # son : l'élan avant le poing de la rage (docs/decisions/2026-12-27-sons-controle-lot1.md)
+    x="else F.imp.push({t,sorte:'garde',x:GARDE[0],k:n==='estoc'?.9:1.2,ton:'o',son:n==='poing'?'garde':'hallebarde'})}";bas=un(bas,x,"else{if(n==='poing')F.bruits.push({t:t-.3,son:'elan',v:1});"+x[5:-1]+"}}")
     return haut,bas,rac
 if __name__=='__main__':import c7_kit;c7_kit.main()
