@@ -116,7 +116,7 @@ function glyph(c,g){c.beginPath();
    case'chutes':for(const [x,y]of[[-8,26],[0,32],[8,38]]){c.moveTo(x,y);c.lineTo(x,y+8);c.moveTo(x-3,y+5);c.lineTo(x,y+8);c.lineTo(x+3,y+5)}break;
    case'pantin':c.moveTo(-10,22);c.lineTo(10,22);c.moveTo(-8,22);c.lineTo(-8,34);c.moveTo(8,22);c.lineTo(8,34);c.moveTo(3,28);c.arc(0,28,3,0,TAU);c.moveTo(0,31);c.lineTo(0,39);c.moveTo(-8,34);c.lineTo(0,34);c.lineTo(8,34);c.moveTo(-4,46);c.lineTo(0,39);c.lineTo(4,46);break;
    case'duo':fl(-5.5,35,.9);fl(5.5,35,.9);c.moveTo(-10,45);c.lineTo(10,45);break;
-   case'indemne':c.moveTo(0,22);c.lineTo(9,26);c.quadraticCurveTo(9,40,0,46);c.quadraticCurveTo(-9,40,-9,26);c.closePath();c.moveTo(-4,33);c.lineTo(-1,37);c.lineTo(5,29);break;
+  case'indemne':c.moveTo(0,22);c.lineTo(5,24);c.quadraticCurveTo(1,30,9,30);c.quadraticCurveTo(9,40,0,46);c.quadraticCurveTo(-9,40,-9,26);c.closePath();c.moveTo(2,34);c.arc(-1,34,3,0,TAU);c.moveTo(10,24);c.lineTo(13,21);c.moveTo(11,28);c.lineTo(14,27);break;   // bouclier cabossé : le coup n'a pas passé
    case'voies':c.moveTo(0,46);c.lineTo(0,24);c.moveTo(-3,27);c.lineTo(0,23);c.lineTo(3,27);c.moveTo(0,38);c.quadraticCurveTo(-9,36,-9,27);c.moveTo(-12,30);c.lineTo(-9,26);c.lineTo(-6,30);c.moveTo(0,38);c.quadraticCurveTo(9,36,9,27);c.moveTo(6,30);c.lineTo(9,26);c.lineTo(12,30);break;
    case'balance':c.moveTo(0,23);c.lineTo(0,45);c.moveTo(-5,45);c.lineTo(5,45);c.moveTo(-9,27);c.lineTo(9,27);for(const x of[-9,9]){c.moveTo(x,27);c.lineTo(x-4,36);c.quadraticCurveTo(x,40,x+4,36);c.closePath()}break;
    case'gateau':c.moveTo(-10,32);c.lineTo(10,28);c.lineTo(10,41);c.lineTo(-10,45);c.closePath();c.moveTo(-10,38);c.lineTo(10,34);c.moveTo(3,29);c.lineTo(3,23);fl(3,20.5,.22);break;
