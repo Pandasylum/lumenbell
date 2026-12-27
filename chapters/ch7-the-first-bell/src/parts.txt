@@ -15,6 +15,7 @@ js/14-hero-draw.js
 js/21-p1-tables.js
 js/22-montee.js
 js/28-montee-rendu.js
+js/29-passage.js
 js/30-chantier.js
 js/31-p2-tables.js
 js/32-chantier-rendu.js

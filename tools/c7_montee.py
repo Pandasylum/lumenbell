@@ -141,6 +141,12 @@ js="const PV7={};"+js
 js=un(js,"for(const n in RENDS)RENDS[n]();","for(const n in RENDS)RENDS[n]();for(const i in PV7){for(const q of Object.values(PV7[i]))LB.mem.zero(q);delete PV7[i]}")
 # le jaune de sa lanterne n'est écrit qu'une fois, dans la table du Veilleur
 js=un(js,"lanternCol:'#ffe066'","lanternCol:LB.WATCHER_T.lantern.idle",6)
+# ---------- 8 bis. d'une salle à l'autre : la courte montée (docs/planches/src-c7-passage) ----------
+js=un(js,"SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);","if(!o.pas)SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);")
+js=un(js,"if(LV&&LV.chute)veilleur(c,a,-9,[],{pose:'chute'});else if(mar)","if(o.pas);else if(LV&&LV.chute)veilleur(c,a,-9,[],{pose:'chute'});else if(mar)")
+js=un(js,"if(SA[k])SA[k].devant(c,()=>","if(SA[k]&&!o.pas)SA[k].devant(c,()=>")
+js=un(js,"jauge(c,L,pv0-Q.pv","if(!o.pas)jauge(c,L,pv0-Q.pv")
+js=un(js,"const MOT={ET:EJ,",(R/'docs/planches/src-c7-passage/passage.js').read_text(encoding='utf-8')+"const MOT={PS:{pose:PS.pose,etapes:PS.etapes,juste:PS.juste,image:PS.image,libere:PS.libere,garde:PS.garde,trajet:PS.trajet,cam:PS.cam,ou:PS.ou,sommet:PS.sommet},ET:EJ,")
 # ---------- 9. BOSS : un objet par chapitre, pour n'en garder que ce qui sert ----------
 i=js.index("const LB0=LB,BOSS={");js=js[:i]+"const LB0=LB;\n"+js[i+len("const LB0=LB,BOSS={"):]
 for n in range(1,7):

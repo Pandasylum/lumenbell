@@ -12,3 +12,4 @@ Liste ouverte, une ligne par défaut, pour le grand contrôle après tout le cha
 - `docs/planches/c7-p2-premier.html` n'a pas été reconstruite après la correction de `src-c7-p2/build.py` (une fonction déplacée par les effets communs l'empêchait de se construire).
 - La première feinte devait aller plus lentement que les suivantes (planche, « la feinte, la première fois ») : non repris.
 - Poids pendant une rage : à l'ultime, environ 4 Mpx et 15 Mo de plus que pendant un sort, l'esprit blanc surtout.
+- Passage du Dragon au sommet : juste avant le départ, l'image reste fixe environ une seconde (calcul des calques du Premier, mesuré sans carte graphique). À revoir au grand contrôle et à essayer sur le Redmi.
