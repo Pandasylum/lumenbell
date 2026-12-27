@@ -6,7 +6,7 @@ Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici,
 import sys,re,json,subprocess,pathlib,importlib.util,tempfile
 sys.dont_write_bytecode=True
 R=pathlib.Path(__file__).resolve().parents[1];P2=R/'docs/planches/src-c7-p2';C7=R/'chapters/ch7-the-first-bell';T=pathlib.Path(tempfile.mkdtemp())
-PIECES=['kit2.js','effets.js','manteau.js','armes.js','impacts.js','sorts.js','finir.js','rages.js','entree.js']
+PIECES=['kit2.js','effets.js','manteau.js','armes.js','impacts.js','contres.js','sorts.js','finir.js','rages.js','entree.js']
 RACINES='SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve,regle,pareC,MA_,frontM,BUTE,cadre1,VO,NO,dire,EPR,VT,VP,versFond,versMil'.split(',')
 # les pièces du décor qui bougent à part, dans l'image 9 : nom -> [calque, x, y, largeur, hauteur, échelle, place x, place y]
 DECOUPE={'g':['cadre',0,0,145,645,1.4,0,0],'d':['cadre',1260,0,40,670,1.4,210,0],'t':['tours',0,236,1300,160,1.6,0,945],'b':['cloche',0,0,270,280,2.2,280,0]}
