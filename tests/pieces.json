@@ -217,6 +217,16 @@
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
    "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/10-montee.js#pilierPassage": {
+   "date": "2026-12-27",
+   "mots": "Oui les autres colosse sur ce modèle",
+   "decision": "docs/decisions/2026-12-27-c7-passages.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/10-montee.js#colonnePassage": {
+   "date": "2026-12-27",
+   "mots": "Oui les autres colosse sur ce modèle",
+   "decision": "docs/decisions/2026-12-27-c7-passages.md"
   }
  },
  "contourne": [

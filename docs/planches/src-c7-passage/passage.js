@@ -43,7 +43,7 @@ function devantM(c,im){const q=im.width/1300,l=IB-IA,y0=ZV-DY-20,X=x=>x-IA,Y=y=>
  bande(388,IA,ZV,X0-IA);for(let i=1;i<=N;i++){const x=X0+(i-1)*L,y=ZV-i*H,n=i<N?L:IB-x;bande(i<N?486:388,x,y,n);c.fillStyle=lg(c,0,Y(y+h),0,Y(y+h+16),[[0,'rgba(14,12,44,.5)'],[1,'rgba(14,12,44,0)']]);c.fillRect(X(x),Y(y+h),n,16);if(i>1||1){c.fillStyle=T('temple',.9,.7);c.fillRect(X(x),Y(y),1.2,H)}}}
 /* une colonne adossée : son fût (il se répète tous les 520, une bague d'or à chaque reprise) et sa base, celle-ci peinte pour dix hauteurs de l'œil */
 const RC=25,HF=520,ZB_=2;
-function colonne(k,sens,ok){const R=FU[k],P0=PANS[k]?{rel:huit,pr:0}:{},vL=[-220,420,-420],p={fut:null,B:[],sens},B=p.B,L=[],F=(c,h0,h1,p)=>GB.fut(c,0,0,RC,h0,h1,{L:vL,marge:1.9,v:.5,...p}),tor=(a,b,q)=>h=>{const u=(h-a)/(b-a)*2-1;return q+.16*Math.sqrt(Math.max(0,1-u*u))};
+function colonnePassage(k,sens,ok){const R=FU[k],P0=PANS[k]?{rel:huit,pr:0}:{},vL=[-220,420,-420],p={fut:null,B:[],sens},B=p.B,L=[],F=(c,h0,h1,p)=>GB.fut(c,0,0,RC,h0,h1,{L:vL,marge:1.9,v:.5,...p}),tor=(a,b,q)=>h=>{const u=(h-a)/(b-a)*2-1;return q+.16*Math.sqrt(Math.max(0,1-u*u))};
  const pied=g=>g.translate(60-OX,HF-(OY+TP.OE));/* le pied à h = 0 */
  /* en huit tronçons ; les écailles sont peintes plus fin, puis réduites */L.push(()=>p.fut=toile(120,HF,ZB_,()=>{}));for(let n=0;n<8;n++)L.push(()=>te(k,()=>{const a=Math.max(0,n*HF/8-1.5),b=(n+1)*HF/8,c=p.fut.getContext('2d');if(R.r){const e=toile(120,HF/8+30,3,g=>{g.translate(0,-(7-n)*HF/8+15);pied(g);F(g,a,b,R)});c.drawImage(e,0,(7-n)*HF/8-15,120,HF/8+30);LB.mem.zero(e)}else{c.save();pied(c);F(c,a,b,R);c.restore()}}));
  L.push(()=>te(k,()=>{const c=p.fut.getContext('2d');c.save();pied(c);F(c,0,11,{r:R.r?'orV':'orT',q:tor(0,11,1.04)});F(c,HF*.5,HF*.5+9,{r:R.r?'orV':'orT',q:tor(HF*.5,HF*.5+9,1.03)});c.restore()}));
@@ -54,7 +54,7 @@ function colonne(k,sens,ok){const R=FU[k],P0=PANS[k]?{rel:huit,pr:0}:{},vL=[-220
 function etapes(k){libere();k0=k;mesures();const q=Math.min(2,LB.dpr||2),L=[],l=IB-IA,T2={};/* deux teintes, puis l'une fondue dans l'autre */const deux=(n,h,z,f,ok)=>{L.push(()=>T2[n+0]=toile(l,h,z,c=>te(k,()=>f(c,0))),()=>T2[n+1]=toile(l,h,z,c=>te(k+1,()=>f(c,1))),()=>ok(fond2(T2[n+0],T2[n+1])))};
  deux('f',ZV-HAUT+20,q*.9,c=>fond(c,k),e=>FO=e);deux('d',DY+190,q*1.1,(c,j)=>devantM(c,CUITES[k+1+(k<5?j:0)]),e=>CO=e);
  for(const j of [0,1]){L.push(()=>MU[j]=toile(320,ZV-HAUT+170,q*.7,c=>te(k+j,()=>TP.marbre(c,null,[0,0,320,ZV-HAUT+170],40,86,()=>j?.36:.27,57+j,{va:.25}))));
-  L.push(...colonne(k+j,j,p=>PL[j]=p));
+  L.push(...colonnePassage(k+j,j,p=>PL[j]=p));
   /* les deux massifs : au-dessus de la salle quittée, sous celle qui vient */
   L.push(()=>MS[j]=toile(1330,DY+120,1,c=>te(k+j,()=>{const h=DY+120;TP.marbre(c,null,[0,0,1330,h],40,96,()=>j?.12:.2,17,{va:.2});TP.moulure(c,0,1330,j?0:h-16,14,j?.3:.5);TP.moulure(c,0,1330,j?16:h-24,6,.5,{r:'orT'})})))}
  return L}
@@ -97,7 +97,7 @@ function marche(c,x0,x1,y,yb,suit){const q=(x,y_,k)=>o(x,y_,k),K1=1.04;if(yb!=nu
  ligne(c,[m,n],ton('orT',.62,X),1.8);ligne(c,[f,e],ton('temple',.98,X),1.5);
  /* l'ombre de la marche suivante */if(suit){const g=q(x1-15,y,KB),h=q(x1-15,y,KF);poly(c,[g,b,e,h],lg(c,h[0],0,e[0],0,[[0,'rgba(20,16,56,0)'],[1,'rgba(20,16,56,.42)']]))}}
 /* le pilier : l'épaisseur du mur entre deux salles, son socle, et une colonne de la salle adossée devant */
-function pilier(c,j){const x0=j?IB:XA,x1=j?XB:IA,pied=ZV-(j?DY:0),x=j?IB:IA,m=(x0+x1)/2,g=x0-CX-OX>0,d=x1-CX-OX<0,H0=HAUT-60,bas=760,face=(xa,xb,ya,yb,k,v,r)=>{const A=o(xa,ya,k),B=o(xb,yb,k);c.fillStyle=lg(c,A[0],0,B[0],0,[[0,ton(r||'temple',v+.1,x)],[1,ton(r||'temple',v-.1,x)]]);c.fillRect(A[0],A[1],B[0]-A[0],B[1]-A[1])},
+function pilierPassage(c,j){const x0=j?IB:XA,x1=j?XB:IA,pied=ZV-(j?DY:0),x=j?IB:IA,m=(x0+x1)/2,g=x0-CX-OX>0,d=x1-CX-OX<0,H0=HAUT-60,bas=760,face=(xa,xb,ya,yb,k,v,r)=>{const A=o(xa,ya,k),B=o(xb,yb,k);c.fillStyle=lg(c,A[0],0,B[0],0,[[0,ton(r||'temple',v+.1,x)],[1,ton(r||'temple',v-.1,x)]]);c.fillRect(A[0],A[1],B[0]-A[0],B[1]-A[1])},
   flanc=(X,ya,yb,ka,kb,v,r)=>poly(c,[o(X,ya,ka),o(X,ya,kb),o(X,yb,kb),o(X,yb,ka)],ton(r||'temple',v,x));
  /* côté cage, le mur de profil est déjà là ; côté salle, on voit l'épaisseur du pilier */if(!j&&g||j&&d){const X=j?x1:x0,[a,b]=profil(c,MU[j],X,KP,1);poly(c,[o(X,H0,KP),o(X,H0,1),o(X,bas,1),o(X,bas,KP)],lg(c,a,0,b,0,j?[[0,'rgba(12,10,40,.2)'],[1,'rgba(12,10,40,.4)']]:[[0,'rgba(255,244,220,.2)'],[1,'rgba(255,244,220,.02)']]))}
  /* la face : ses assises */face(x0,x1,H0,bas,KP,.44);for(let y=Math.ceil((CY_-60)/58)*58;y<CY_+640;y+=58){const A=o(x0,y,KP),B=o(x1,y,KP);ligne(c,[A,B],ton('temple',.2,x),1.2);ligne(c,[[A[0],A[1]+1.2],[B[0],B[1]+1.2]],ton('temple',.66,x),.7)}
@@ -118,7 +118,7 @@ function image(c,u,a,I){[CX,CY_]=cam(u);const rc=recul(u),z_=lp(1,1/KV,rc),g=(-E
  const ca=!rc&&vu(XA-20,XB+20);if(ca){/* ses murs de côté vont jusqu'au devant des piliers : ils passent devant les salles */const x0=Math.min(XA-CX,o(IA,0,KP)[0]),x1=Math.max(XB-CX,o(IB,0,KP)[0]);c.save();c.beginPath();c.rect(x0,-4,x1-x0,548);c.clip();cage(c);c.restore()}
  c.save();c.translate(-CX,-CY_);const x=veil(c,u,a);c.restore();
  /* les colonnes de devant de chaque salle, sans déborder dans la cage */if(x<HX+220)dans(-400,XA,()=>SA[k0].devant(c));if(x>DX-320)dans(xs,DX+1400,()=>mo(c,()=>k0===5?SOM.avant(c,a):SA[k0+1].devant(c)));
- if(ca){if((IA+IB)/2-CX>OX){pilier(c,1);pilier(c,0)}else{pilier(c,0);pilier(c,1)}}
+ if(ca){if((IA+IB)/2-CX>OX){pilierPassage(c,1);pilierPassage(c,0)}else{pilierPassage(c,0);pilierPassage(c,1)}}
  c.restore();/* les lanternes gagnées restent là ; au sommet, elles s'effacent */jauge(c,[0,1,2,3,4,5].map(i=>i<=k0?1:0),0,a,1-rc)}
 /* la salle quittée, une fois pour toutes : ses blessures y restent */
 function garde(Q,t,a){const e=document.createElement('canvas'),z=Math.min(2,LB.dpr||2);LB.mem.watch&&LB.mem.watch(e);e.b=[-170,-70,1300,680];e.width=1300*z;e.height=680*z;const c=e.getContext('2d');c.setTransform(z,0,0,z,170*z,70*z);palier(c,t,a,Q,{long:1,pas:1});return e}
