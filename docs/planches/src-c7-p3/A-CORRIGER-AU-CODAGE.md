@@ -28,6 +28,9 @@ Kevin, 26 déc. 2026, 22 h 40 UTC : « oui, on corrigera les défauts durant le 
 - Musique : la note tenue 2,1 s pendant que le Premier pousse (103,2 s de `musique-3.mp3`) est calée par mesure, à écouter.
 
 ## Partie 2
-- Refaite le 27 déc. 2026, à valider par Kevin avant tout code.
-- Dessin à alléger pour le téléphone (150 à 400 ms par image sur la planche).
+- Refaite le 27 déc. 2026, à valider par Kevin avant tout code. Jugée sur images fixes : la regarder à vitesse réelle, avec le son.
+- Vagues (ancre à 4,6 et 7,4 s, ultime à 4,4 et 5,1 s) : grands aplats lisses. Elles prendront la nouvelle vague commune ; ne pas les redessiner ici.
+- Lambeaux de chair (`GM.lambeaux`) : ils ressemblent à des coques à bord orange, à refaire en chair.
 - Masse : quand le géant tombe, il cache la tête de l'Umbryn qui pique du front.
+- Le passage vers l'œil géant de la partie 3 n'est pas dessiné : la salle est ouverte, mais il reste une coupe.
+- Dessin lourd (150 à 400 ms par image sur la planche) : à alléger, surtout pour le téléphone.
