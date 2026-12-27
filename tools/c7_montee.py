@@ -156,6 +156,21 @@ for n in range(1,7):
 k=js.index("...{NR,NO,DN,BL,K6}}})()};");js=js[:k]+"NR,NO,DN,BL,K6}})();"+js[k+len("...{NR,NO,DN,BL,K6}}})()};"):]
 js=un(js,"...{GT}}})()","GT}})()")
 js=re.sub(r'\bBOSS\.ch(\d)\b',r'BOSS_ch\1',js)
+# ---------- 10. le poids : rien qui ne serve à la montée (sans rien changer à l'image) ----------
+# les calques des planches ne se cuisent qu'au premier dessin (TARD, 08-images.js)
+assert js.count('LB.cacheLayer(')>20;js=js.replace('LB.cacheLayer(','TARD(')
+# les deux cuissons qui ne peuvent pas attendre : l'une lit un calque vidé juste après, l'autre (la barre du Désenchaîné) se dessine sous une autre matière que celle de sa création
+js=un(js,"so=souv(A,C),","so=souv(A,C),_=so.width,")
+js=un(js,"Q.barre=barre();","Q.barre=barre();Q.barre.width;")
+# le faux canvas que chaque module croit être le sien : une taille et un contexte d'un pixel, pas 960 × 540
+js=un(js,"const cv=document.createElement('canvas');cv.width=960;cv.height=540;return","const cv=document.createElement('div'),pt=document.createElement('canvas');pt.width=pt.height=1;cv.width=960;cv.height=540;cv.getContext=(...a)=>pt.getContext(...a);return")
+# les réductions d'une salle peinte se rendent avec elle (IMAGES, 08-images.js) : elles restaient toutes les six en mémoire
+js=un(js,"const MIP=new Map(),","const MIP=new WeakMap(),");js=un(js,"MIP.set(im,L=[im])","MIP.set(im,L=im.mips=[im])")
+# un calque cuit au premier dessin garde les teintes de sa création, pas celles du moment où on le dessine : les deux changements de palette se déclarent à TARD
+for v,x in (('o','p'),('S','TEINTE')):js=un(js,"R[k]=%s[k]}try{return f()}finally{for(const [R,k,v] of %s)R[k]=v}"%(x,v),"R[k]=%s[k]}TARD.pile.push(%s);try{return f()}finally{TARD.pile.pop();for(const [R,k,v] of %s)R[k]=v}"%(x,v,v))
+for k in ('glace','arg'):  # les salles III et IV retentent encore une matière à l'intérieur
+    js=un(js,"K6.R.%s=K4.R.%s=TEINTE.%s;try{return f()}finally{K6.R.%s=o;K4.R.%s=p}"%((k,)*5),"K6.R.%s=K4.R.%s=TEINTE.%s;TARD.pile.push([[K6.R,'%s',o],[K4.R,'%s',p]]);try{return f()}finally{TARD.pile.pop();K6.R.%s=o;K4.R.%s=p}"%((k,)*7))
+js=un(js,"const m=K6.R.fer;K6.R.fer=r;f();K6.R.fer=m","const m=K6.R.fer;K6.R.fer=r;TARD.pile.push([[K6.R,'fer',m]]);f();TARD.pile.pop();K6.R.fer=m")   # la rouille du Désenchaîné
 out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path(tempfile.gettempdir())/'c7-montee-brut.js'
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(js,encoding='utf-8');print('réuni :',len(js))
 subprocess.run(['node',R/'tools/c7_arbre.js',out,C7/'src/js/10-montee.js',RACINES],check=True)
