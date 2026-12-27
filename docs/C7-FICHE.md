@@ -33,13 +33,13 @@ Comment lire :
 | | Sujet | **[DÉCIDÉ]** |
 |---|---|---|
 | A | Le choix de la fin | Trois choix qui scintillent. Au clic, au doigt, « et au bouton quand la lumière passe dessus ». On comprend ce que chacun « implique », sans dire la conclusion. Les trois phrases sont validées (partie 10). |
-| B | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». |
+| B | La montée | Un seul contre par tableau, plus des pièges dans l'escalier (« marche qui tombe à esquiver »). C'est « un test de la tour », une montée en puissance. Remplace « un seul piège ». **Pièges retirés le 27 déc.** |
 | C | La jauge de l'Umbryn | À deux, elle descend normalement : on croit gagner. À zéro, elle se remplit d'un coup et le Premier tombe pour nous. Au final, elle reste pleine : « On tape, rien ne se passe, mais les cinématiques montre qu'on avance. » Au huitième coup, elle se fissure et disparaît. |
 | D | Défaite en phase III | Parties 1 et 2 : on reprend à la partie 1. Partie 3 : « Si très lisible et facile, on reprend depuis la P1 (comme black mythe wukong), si dur, on reprend partie 3. » |
 | E | La partie 3 | « pas trop dur », « absolute cinéma » : tout s'enchaîne jusqu'à un combat de géant très cinéma. « On peut aussi recup nos PV par arrivé de lumen », et même tous, « en facile c'est certain ». |
 | F | Les PV du Veilleur | Rien entre les parties 1 et 2. Ils remontent au début de la partie 3 : « C'est le dernier combat, on va pas l'offrire non plus ». |
 | G | Le final selon la difficulté | Mêmes huit coups partout ; fenêtres et PV propres à chaque difficulté. |
-| H | Les pièges | Un entre chaque tableau, donc cinq. |
+| H | Les pièges | **Retirés le 27 déc.** : plus d'escalier jouable, les salles s'enchaînent. |
 | I | La montée en Difficile | Les rages du Difficile de chaque boss, avec sa mécanique propre quand elle existe. |
 | J | Le final : facile ou dur ? | « Très cinématique plus que dur ». D'après ta règle, on reprend donc à la partie 1. |
 | K | Le fantôme vaincu | Il nous « valide » : il acquiesce et reprend sa place dans le tableau. |
@@ -69,7 +69,7 @@ Plus rien de bloquant. Il reste les petits points ci-dessous, et les sorts, que 
 | Moment | Où | Contre qui | On gagne quand |
 |---|---|---|---|
 | Révélation | Hub | personne | la septième tour s'ouvre |
-| I · La tour se souvient | l'escalier, six paliers | la tour : ses pièges, six fantômes et leur géant en ombre | les six lanternes peintes sont rallumées |
+| I · La tour se souvient | le temple, six salles | la tour : six fantômes et leur géant en ombre | les six lanternes peintes sont rallumées |
 | II · Le Premier | le sommet, puits fermé | le Premier et son esprit blanc | son esprit est délivré de l'ombre |
 | III, partie 1 | le sommet, puits ouvert | le Premier possédé | les fils sont coupés |
 | III, partie 2 | le même | l'Umbryn, avec le Premier à nos côtés | il ne tient plus la salle ; il sort alors tout entier |
@@ -181,26 +181,9 @@ Quatre points à garder pour ce jour-là :
 - **Contre** : six coups d'esprit différents, un par géant. Jamais deux fois la même arme, et jamais une simple grosse foudre. Le Veilleur fait le même geste que son esprit.
 - **PV du Veilleur** : ils ne remontent pas entre les paliers. C'est ce qui donne du poids au « on reprend tout ».
 
-### Les pièges de l'escalier
+### D'une salle à l'autre
 
-**[DÉCIDÉ]** Plusieurs pièges entre les tableaux, dont une marche qui tombe, à esquiver. La tour teste si on a « les prérequis », et la montée monte en puissance.
-
-**[DÉCIDÉ]** Un entre chaque tableau, donc cinq. **[PROPOSÉ]** Toujours les mêmes et dans le même ordre. Un geste appris chacun, de plus en plus serrés :
-
-| Entre | Le piège | Annonce | Geste |
-|---|---|---|---|
-| I et II | la marche sous nos pieds se dérobe | elle s'affaisse, de la poussière tombe dans le vide | sauter |
-| II et III | un bloc se détache du plafond | il grince, son ombre grandit sur nous | bloquer |
-| III et IV | une bourrasque descend l'escalier, chargée d'éclats de vitrail | les flammes se couchent, elle rugit plus haut | tenir, elle passe par-dessus le dôme |
-| IV et V | la chaîne du puits file au ras des marches, puis un maillon arraché vole droit | elle racle plus haut | sauter, bloquer |
-| V et VI | deux marches se dérobent, puis la bourrasque revient | les mêmes signes, plus proches | sauter, sauter, tenir |
-
-- Raté : 1 PV, et on continue. Un piège ne se rejoue pas. Pas de contre, ce n'est pas un ennemi.
-- Facile : les cinq aussi, avec les fenêtres du Facile. Les deux derniers n'y gardent que leur premier geste.
-- « Feintes de l'escalier » est lu comme « pièges ». Aucun faux signe : un piège tient toujours ce qu'il annonce.
-- Une marche tombée le reste. Après une défaite, tout revient, puisqu'on repart du bas.
-- La chaîne est celle du Premier, que l'Umbryn tire : on la reconnaît dans ses mains à la phase suivante. Il faut pour cela que l'escalier tourne autour du puits ; la planche ne le montre pas encore.
-- La marche qui se dérobe est un signe neuf : à ajouter à la grammaire des sorts, côté « sauter ».
+**[DÉCIDÉ, 27 déc.]** Plus d'escalier jouable ni de pièges (« Oui, je pense ») : les six salles s'enchaînent, « juste avec une petite animation ou l'on monte ». `docs/decisions/2026-12-27-c7-montee-sans-escalier.md`.
 
 ### Jauge et difficulté
 
@@ -211,14 +194,13 @@ Quatre points à garder pour ce jour-là :
 | PV du Veilleur | 6 | 4 | 3 |
 | Contres pour finir | 6 | 6 | 6 |
 | Sorts | allégés, moins d'éléments | normaux | **[DÉCIDÉ]** leurs rages du Difficile, avec la mécanique du boss |
-| Pièges | 5, simplifiés | 5 | 5 |
 | Rage, ultime | aucun | aucun | aucun |
 
 - C'est un écart à la règle commune des PV (8 / 10 / 14). Il devra être écrit dans la décision et dans la table des boss.
 - Pour le code : 6 PV, aucun seuil, pas de dernier assaut. Un sans-faute se voit, s'entend et compte pour les succès, mais ne rallume qu'une lanterne.
-- Durée estimée en Normal, sans faute : autour de trois minutes. C'est un calcul (une vingtaine de secondes par palier, cinq à dix par piège), pas une mesure.
+- Durée estimée en Normal, sans faute : autour de trois minutes. C'est un calcul (une vingtaine de secondes par palier), pas une mesure.
 
-**Défaite [DÉCIDÉ]** « on reprend tout wala, on est pas des nul mouhaha. » On repart du bas de l'escalier, lanternes éteintes, avec un nouveau tirage. **[PROPOSÉ]** Sans l'intro ni l'entrée, et les apparitions déjà vues sont plus courtes.
+**Défaite [DÉCIDÉ]** « on reprend tout wala, on est pas des nul mouhaha. » On repart de la première salle, lanternes éteintes, avec les mêmes combos. **[PROPOSÉ]** Sans l'intro ni l'entrée, et les apparitions déjà vues sont plus courtes.
 
 **Épreuve [PROPOSÉ]** : la marche reste, avec les apparitions courtes. Une chute ramène au bas de l'escalier, comme partout en Épreuve.
 
@@ -640,7 +622,7 @@ La forme finale garde la règle validée : tout est détruit autour, ses deux ma
 **[PROPOSÉ]** L'ordre que la Direction t'a proposé (dessins communs, puis les phases en parallèle, puis les cinématiques), avec un changement. Les phases ne peuvent pas toutes se dessiner en parallèle : la partie 1 de la phase III reprend les attaques de la phase II, et la partie 3 reprend les fantômes de la phase I.
 
 1. **Ta liste** de sorts de la montée.
-2. **Dessins communs** : fantômes et géants en ombre, pièges de l'escalier, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
+2. **Dessins communs** : fantômes et géants en ombre, esprit blanc, sept couleurs sur notre esprit. En même temps : thème musical et révélation du Hub.
 3. **Un essai de fluidité sur le Redmi**, avec la forme finale et l'esprit ensemble. Les dessins du C7 coûtent de 14 à 57 ms par image pour l'Umbryn et jusqu'à 100 ms pour la salle et le Premier (serveur sans carte graphique, notes du projet). Rien n'est mesuré sur téléphone. Mieux vaut le savoir avant de tout dessiner.
 4. **Phase I et phase II**, en parallèle.
 5. **Phase III, parties 1 et 2**, puis **partie 3 et le choix**.
@@ -660,7 +642,7 @@ Tu as dit « Avant C7 - nettoyage projets, code, optimisation et fluidité ». J
 | `GRAMMAIRE-SORTS.md` | marteler : « C6 seulement » ; point faible : « C5, C6 » | deux exceptions à écrire pour le C7 : coups 5 et 6, la main d'ombre si elle est gardée, la montée si le souffle du dragon est gardé, et la phase III si la tour VI est perdue |
 | `GRAMMAIRE-SORTS.md` | « ça pèse sur lui » : tenir | depuis le C5, un poids sur le dôme se lit « bloquer » ; pour faire tenir, la matière passe par-dessus ou tourne autour |
 | `2026-12-24-c5-c7-difficile.md` | un geste de Difficile jamais en rage ni en ultime | une exception pour la montée : le fantôme finit son sort par la mécanique du Difficile de son boss |
-| `2026-12-25-c7-combats.md` | un seul piège dans la montée | plusieurs, voir `2026-12-25-c7-reponses.md` |
+| `2026-12-25-c7-combats.md` | un seul piège dans la montée | aucun, voir `2026-12-27-c7-montee-sans-escalier.md` |
 | Planche des portraits | un élément sort du cadre, et une toile « copie » pour les feintes | c'est le fantôme qui sort ; plus de copie |
 
 ## 18. Sources

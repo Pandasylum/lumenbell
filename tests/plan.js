@@ -32,24 +32,25 @@ const GROUPES=[
  {nom:'Chapitre VI · d’une traite',t:DIF.map(d=>['ch6-parcours.js '+d,'ch6'])},
  {nom:'Chapitre VI · phase II',t:DIF.map(d=>['ch6-p2.js '+d,'ch6'])},
  {nom:'Chapitre VI · phase III',t:DIF.map(d=>['ch6-p3.js '+d,'ch6'])},
- {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>['phases.js '+c,c])]},
+ {nom:'Chapitre VII · la montée',t:[...DIF.map(d=>['ch7-p1.js '+d,'ch7']),['texts.js ch7','ch7 textes']]},
+ {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['phases.js '+c,c])]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
- {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
+ {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
  {nom:'Hub',t:[['hub.js','hub']]},
  {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub']]},
- {nom:'Calques',t:['ch1','ch2','ch3','ch4','ch5','ch6','hub'].map(c=>['calques.js '+c,c])},
- {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>['calques-oubli.js '+c,c])},
- {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
- ...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
+ {nom:'Calques',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7','hub'].map(c=>['calques.js '+c,c])},
+ {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['calques-oubli.js '+c,c])},
+ {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
+ ...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
  {nom:'Images de référence',t:['ch1','ch2','ch3','ch4'].map(c=>['references.js '+c,c])},   // C5, C6 : une ligne chacun dès que leurs images sont prises
- {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
+ {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */
-const AIDES=['launch.js','leger.js','horloge.js','ch6-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
+const AIDES=['launch.js','leger.js','horloge.js','ch6-robot.js','ch7-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
 const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','pieces.js':'job « site » et visuel.yml, sans navigateur','ch1-bot.js':'bot de réglage, long','visual-shots.js':'captures','draw-cost.js':'mesure du dessin','mem-probe.js':'mesure de la mémoire',
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 

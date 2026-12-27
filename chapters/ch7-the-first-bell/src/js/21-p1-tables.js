@@ -35,6 +35,3 @@ const P1S=[
   [['etoffe','0',-.3,.8],['obsi','0',0,.8],['obsi','1n',0,.9],['etoffe','2',-.35,.8],['obsi','2',0,.8],['ailes','3',-.4,.45],['souffleD','4',-.3,1],['chaine','5',-.8,.9]]]];
 /* par salle : la voix du géant qui se lève, celle de sa chute, et le choc de notre esprit (sa forme d'arme change d'une salle à l'autre) */
 const P1V=[['gronde','cassure','coupF'],['corne','cassure','coupF'],['brame','feuilles','coupL'],['encre','pages','coupL'],['serre','fer','coupF'],['dragon','obsi','coupF']];
-/* L'escalier entre deux salles. PLACE DES CINQ PIÈGES (docs/C7-FICHE.md, « Les pièges de l'escalier ») : leur planche passe d'abord devant Kevin.
-   PIEGES[k] se joue entre la salle k + 1 et la suivante : {joue(fini) : prend l'écran, appelle fini() quand il est en haut}. Vide : on passe d'une salle à l'autre par le noir. */
-const PIEGES=[null,null,null,null,null];

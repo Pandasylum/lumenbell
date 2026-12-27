@@ -1,17 +1,25 @@
 # Chapitre VII · The First Bell (fiche)
 
-Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Recette de chapitre : `docs/RECETTES.md`.
+Règles : `AGENTS.md`. Journal : `NOTES.md`. Sons : `SONS.md`. Tout le chapitre : `docs/C7-FICHE.md`. Décision : `docs/decisions/2026-12-27-c7-montee-code.md`.
+Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et `FERMEES` (`build/build_site.py`) la retire de l'APK, de l'exécutable et de l'archive.
 
-Né du modèle (`tools/modele-chapitre/`) : il se joue déjà, en blocs gris. Le commun est branché, il reste à remplir, chaque planche ou texte validé d'abord :
+## État
+- [x] Base, phase I (la montée, six salles), musiques du menu et de la phase I
+- [ ] Passage animé d'une salle à l'autre (fondu pour l'instant)
+- [ ] Phase II (le Premier), phase III (l'Umbryn) : blocs gris du modèle (`30-chantier`, `32-chantier-rendu`, `34-p2-boss`, `44-p3-boss`), à remplacer
+- [ ] Menu, intro, fins, septième palier ; textes « À ÉCRIRE » (`70-texts`, `80-cine`)
 
-- [ ] Palette : `src/page/style.css` (`:root`), `CHAPTER` (`02-core`), `LB.CH_COL` et `LB.CH_LIS` (`shared/js/24-cine.js`)
-- [ ] Textes : `70-texts` (« À ÉCRIRE »), nom de l'Épreuve (`02-core`), légendes (`80-cine`)
-- [ ] Décor : `10-decor`, un paysage par phase
-- [ ] Boss : `24-p1-boss`, `34-p2-boss`, `44-p3-boss` ; sorts et coups : `28-p1-render`, puis `38-p2-render`, `48-p3-render`
-- [ ] Sorts : un geste = une lecture à l'image (`docs/GRAMMAIRE-SORTS.md`). Tenirs et vortex : table `COUPS.tenus` (`06-tables`), règle commune `LB.tenir`, jamais recodée ; planches déjà faites à relire face à cette page avant de coder ; ligne du chapitre dans `CHAPITRES` (`tests/tenirs.js`) et dans `tests/plan.js`
-- [ ] Mécaniques propres : `06-tables`, puis `30-p2-logic`, `40-p3-logic` si `20-p1-logic` ne suffit pas
-- [ ] Menu : `61-menu-scene` ; intro et outro : `80-cine`
-- [ ] Musiques (prêtées par le Chapitre I) : `chapter.json`, `64-music` ; bruitages : `04-sfx`
+## Où est quoi (`src/js/`)
+- `10-montee.js` : les six salles, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_montee.py` depuis `docs/planches/src-c7-*`. Jamais retouché à la main : changer la planche, ou un crochet de l'outil. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.
+- `08-images.js` : le décor cuit de chaque salle (`images/N.webp`), chargé une salle d'avance, deux au plus en mémoire.
+- `21-p1-tables.js` : temps, sons, voix (`M7T`, `M7M`, `P1S`, `P1V`). `22-montee.js` : le combat. `28-montee-rendu.js` : l'image, les dômes, l'aide visuelle.
+- `74-flow.js` : menu, entrée, cartes, défaite, Épreuve ; commun aux trois phases. `S.m` n'existe qu'en phase I.
+
+## Brancher une phase
+1. Le dessin sort de la planche par un outil, comme `tools/c7_montee.py`.
+2. Un fichier de tables et un de combat par phase ; `neuf(key, ph)` crée son état ; PV dans `LB.BOSS_OVERRIDE.ch7`.
+3. Calques propres à la phase : `LB.mem.set(nom, {uses:['pN'], free})`. La montée rend les siens à chaque salle.
+4. Sa ligne dans `FINS` (`tests/squelette-page.js`), `LIEN` et `CHAPITRES` (`tests/tenirs.js`), `tests/plan.js`.
 
 ## Tests
-`node tests/tenirs.js ch7` (chaque tenir, joué de six façons), `node tests/squelette.js ch7` (image, son, poids, téléphone) et `node tests/squelette.js statique` (code).
+`ch7-p1.js easy|normal|hard` (robot : `ch7-robot.js`), `tenirs.js ch7`, `squelette.js ch7`, `texts.js ch7`, `calques-oubli.js ch7`.
