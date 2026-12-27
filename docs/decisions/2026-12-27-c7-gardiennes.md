@@ -12,6 +12,6 @@ Kevin, 27 décembre 2026 (heure de Paris) :
 - **Fantômes** : même dessin que les portraits, donc mêmes visages. Les mains de la gardienne du Cerf prennent sa peau.
 - **Yeux** : elles clignent des yeux ; à l'éveil de la toile, leurs yeux s'allument à la couleur de la tour. Le vernis craquelé s'efface devant les visages.
 - **Inchangé** : les géants, les combats, les sons, les textes du jeu (« Le Bois-Sourd garde le dernier son du Veilleur » compris), les trois autres portraits. Nom de la Liée VI toujours à trouver.
-- **À suivre** : leurs esprits du final, en planche, avec le même visage.
+- **Esprits du final (planche)** : le visage de chaque portrait, lu dans le même dessin. La Désenchaînée porte sa longue tresse, en cendre, qui suit ses coups en retard et s'effrite en braises au bout, sous le heaume rompu. Matières, tailles, gestes et temps validés inchangés. La lumière des yeux remplit l'amande de l'œil. Le Colosse, l'Ancien et le Scribe ne changent pas.
 
-Source : `docs/planches/src-c7-premier/portraits.js` (`GA`). Pages : `docs/planches/c7-portraits.html`, `docs/planches/c7-fantomes-esprits.html`. Image : `docs/planches/c7-gardiennes.jpg`. Le jeu est fabriqué par `tools/c7_montee.py`.
+Source : `docs/planches/src-c7-premier/portraits.js` (`GA`). Pages : `docs/planches/c7-portraits.html`, `docs/planches/c7-fantomes-esprits.html`, `docs/planches/c7-esprits-final.html`. Images : `docs/planches/c7-gardiennes.jpg`, `docs/planches/c7-gardiennes-esprits.jpg`. Le jeu est fabriqué par `tools/c7_montee.py`.
