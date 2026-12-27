@@ -83,7 +83,7 @@ js=un(js,"cs<2.9)R=","cs<GS.TF.fin)R=");js=un(js,"casse:cs>=0?cs:null,de:","chut
 js=un(js,"fini=casse(c,O,mort,o.hit||I.coeur,{cle,","fini=(o.chute||casse)(c,O,mort,o.hit||I.coeur,{cle,I,")
 js=un(js,"VI.reagit(u):{})","{...VI.reagit(u),...(cs>0&&Q.valide?GS.pas(cs,Q.valide[0]-Q.choc):{})}:{})")
 # il s'écarte vers nous pendant la mort, puis revient à sa place (GS.ecart, chutes.js)
-js=un(js,"a:{x:FX_,y:ZF}","a:{x:FX_+(cs>0&&Q.valide?GS.ecart(cs,Q.valide[0]-Q.choc).x:0),y:ZF}")
+js=un(js,"a:{x:FXk(k),y:ZF}","a:{x:FXk(k)+(cs>0&&Q.valide?GS.ecart(cs,Q.valide[0]-Q.choc).x:0),y:ZF}")
 # au bout, ses vraies couleurs reviennent (P.vrai, de 0 à 1)
 js=un(js,"q.g.globalAlpha=.75;plein(q,'source-atop'","q.g.globalAlpha=.75*(1-.85*VR);plein(q,'source-atop'")
 js=un(js,"O.g.globalCompositeOperation='color';O.g.globalAlpha=.8;","O.g.globalCompositeOperation='color';O.g.globalAlpha=.8*(1-.9*VR);")
