@@ -21,6 +21,8 @@ const BASE={tn:'normal',th:'hard'},DIFFS={
   easy:{heal:true,fr:'Facile',en:'Easy'},normal:{heal:true,fr:'Normal',en:'Normal'},hard:{heal:true,hard:true,fr:'Difficile',en:'Hard'},
   tn:{trial:true,fr:'Épreuve · Normal',en:'Trial · Normal'},th:{trial:true,hard:true,fr:'Épreuve · Difficile',en:'Trial · Hard'}};
 for(const k in DIFFS){DIFFS[k]=LB.diff.apply(BASE[k]||k,DIFFS[k]);DIFFS[k].bd=LB.bossDiff(BASE[k]||k,'ch7');DIFFS[k].bd1=LB.bossDiff(BASE[k]||k,'ch7','montee')}
+/* la montée et le Premier guident chacun leur esprit (11-premier.js est chargé après 10-montee.js) : celui qui a un contre en cours répond */
+{const G=[],pose=LB.esprit.guide;LB.esprit.guide=f=>{G.push(f);pose(()=>{for(const g of G){const v=g();if(v)return v}return null})}}
 let gt=0;   /* horloge du jeu (s) : arrêtée par la pause et par l'arrêt sur image d'un coup */
 /* état d'une partie, remis à neuf à chaque phase */
 function neuf(key,ph){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),bd=ph===1?d.bd1:d.bd,pv=ph===3?bd.hp3:bd.hp;

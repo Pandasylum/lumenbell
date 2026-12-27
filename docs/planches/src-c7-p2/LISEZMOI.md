@@ -36,6 +36,8 @@ Ultime : la lanterne de notre esprit frappe l'esprit blanc en pleine poitrine (l
 `armes.js` (`ARM`). Il la prend en se levant, plantée dans la marche ; la fente reste. La lanterne pend à l'anneau de sa ceinture et garde son pouls. Il s'appuie dessus un pas sur deux, le talon posé ne glisse pas. L'épée et la masse, dessinées d'abord, rappelaient trop le Désenchaîné (C5).
 
 Au combat : un sort qui a des `clesH` se joue avec le nouveau corps (`EA.combat`) et la hallebarde ; champs de pose `an`, `ap`, `gl`, `dm`, `p2`, `tw` (B0, dans kit2.js). Les temps, les pas et les gestes du joueur ne changent pas. Tout y est passé : sorts, contres, parade, combos, rages, ultime, blessures, défaite, passage à la phase III.
+
+Poids de l'arme (27 déc. 2026, kit2.js) : `HACHE(h,d,o)` est le seul coup de hache (h le coup, d l'élan, o les écarts) ; `RET` décale les champs d'une pose, hanches d'abord, tête en dernier ; `pl` dit de combien le talon est planté à droite de sa place en garde ; la garde est à deux mains, `dm:0` pour en libérer une. `acheve` dessine le dernier coup, planche et jeu.
 Usages : talon sur la dalle (cloche), taille (éclats, défaite), pointe tendue (rayon, parade), appui (chaîne, rages, genou à terre).
 Son bras lointain passe derrière son flanc, seule la main revient devant (Kevin, 26 déc. : le coude « lui rentre dans le flan ») ; à deux mains, la hampe passe devant lui (`DV`, retouches.py).
 Esprit blanc : la même hallebarde, première rage (`ARM.esprit` ; `la` : où regarde la pointe) ; il frappe ensuite des poings, comme avant.
@@ -95,3 +97,5 @@ Référence : `docs/GRAMMAIRE-SORTS.md`. Les boutons montrent chaque cas ; `m.ra
 - `src-c7-communs/geants.py` : liste commune complétée comme dans la PR 679, même ligne.
 - L'ombre qui déferle (`nappeM`) : une coulée d'encre en voiles, une moitié devant le dôme, l'autre derrière, son ombre au sol ; jamais dans le dôme.
 - La cloche de lumière (`lumiereCloche`) : un corps moulé sur le galbe (`S(z, a)`), l'intérieur dans l'ombre, des voiles qui coulent dedans, l'épaule et la lèvre pleines. Aucun cercle tracé.
+
+27 déc. 2026, codage : `rages.js` se joue aussi en direct. `rage(k,{d,v})` lit dans `v` ce que fait le joueur (voir l'en-tête de `rage`) ; sans `v`, la page est inchangée. `lambeaux` est refait en étoffe (`K6.etoffe`, `K6.galon`) et ne passe jamais devant son visage. La page n'a pas été reconstruite. Le jeu prend ces fichiers par `tools/c7_premier.py`.

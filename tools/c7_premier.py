@@ -2,12 +2,12 @@
 """C7, phase II : porte dans le jeu le Premier et le sommet validés (docs/planches/src-c7-p2), sans les recopier à la main.
 Usage : ACORN=<dossier de node_modules/acorn> python3 tools/c7_premier.py [--cuire]
 Assemble la planche (build.py), n'en garde que ce que le combat appelle (tools/c7_arbre.js) et écrit chapters/ch7-the-first-bell/src/js/11-premier.js. --cuire repeint aussi le sommet (images/7 à 9.webp).
-Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer. Lot suivant (rages, ultime) : ajouter finir.js et rages.js à PIECES, et leurs noms à RACINES."""
+Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer."""
 import sys,re,json,subprocess,pathlib,importlib.util,tempfile
 sys.dont_write_bytecode=True
 R=pathlib.Path(__file__).resolve().parents[1];P2=R/'docs/planches/src-c7-p2';C7=R/'chapters/ch7-the-first-bell';T=pathlib.Path(tempfile.mkdtemp())
-PIECES=['kit2.js','effets.js','manteau.js','armes.js','impacts.js','sorts.js','entree.js']
-RACINES='SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_'.split(',')
+PIECES=['kit2.js','effets.js','manteau.js','armes.js','impacts.js','sorts.js','finir.js','rages.js','entree.js']
+RACINES='SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve'.split(',')
 # les pièces du décor qui bougent à part, dans l'image 9 : nom -> [calque, x, y, largeur, hauteur, échelle, place x, place y]
 DECOUPE={'g':['cadre',0,0,145,645,1.4,0,0],'d':['cadre',1260,0,40,670,1.4,210,0],'t':['tours',0,236,1300,160,1.6,0,945],'b':['cloche',0,0,270,280,2.2,280,0]}
 def un(s,x,y,n=1):
@@ -77,7 +77,14 @@ bas=un(bas,"return MA.monter({L:[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,b
 bas=un(bas,"p.a+=Sn(d*31)*.035*e}}return p}})}","p.a+=Sn(d*31)*.035*e}}return p}};return MA.monter(G)}")
 bas=un(bas,"const F0=MA.monter({","const F0=MA.monter({pre:1.5,")   # sur son trône, vu seulement à la défaite : l'étoffe se pose en 1,5 s
 # ---------- 4. les petits calques des sorts (le Veilleur de lumière, la grande ombre) se rendent ----------
-bas+="\nconst rendsP=()=>{for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};"
+haut=un(haut,"function calque(n,B,d,f){","const rendsC=()=>{for(const n in TO){LB.mem.zero(TO[n].e);delete TO[n]}};function calque(n,B,d,f){");haut=un(haut,"return{cl,sm,lp,w,TAU,HZ,calque,","return{rendsC,cl,sm,lp,w,TAU,HZ,calque,")
+bas+="\nconst rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};"
+# l'esprit, présent tout au long d'une rage : sa toile s'arrête où il s'arrête (hallebarde comprise, au pas de 20, même finesse), et ses trois liserés, posés aussitôt faits, partagent un calque. L'image est la même
+haut=un(haut,"const d=fin(c,s,B,8e5);","const d=fin(c,s,EB0,8e5),B=boite(P,h,h2,lame>0);")
+haut=un(haut,",LL=122,IMP=261;",",LL=122,IMP=261,EB0=B,boite=(P,h,h2,arme)=>{const X=[h[0],h2[0],P.pl-40],Y=[h[1],h2[1],-190+P.by];if(arme){const g=P.gl||0;for(const k of [170+Math.max(0,g),-150-Math.max(0,-g)]){X.push(h2[0]+C(P.la)*k);Y.push(h2[1]+S(P.la)*k)}}const q=v=>Math.floor(v/20)*20;return[Math.max(EB0[0],q(Math.min(...X)-50)),Math.max(EB0[1],q(Math.min(...Y)-50)),EB0[2],EB0[3]]};")
+for n in ["'b-bor2'","'b-bn'"]:haut=un(haut,"lisere("+n,"lisere('b-bord'")
+# les rages : la barre des gestes n'est que pour la page
+i=bas.index("const nom={feinte:'La feinte'");k=bas.index("\n  const vagues=",i);bas=bas[:i]+bas[k+3:];bas=un(bas,"return{len,gestes,F,G,L,","return{len,F,G,L,")
 # ce que le jeu appelle sur ces objets (33-premier.js, 35-premier-rendu.js) : sans ce mot, l'arbre le croirait inutile
 bas+="\nconst APPELS=()=>[EA.combat,EA.peint,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];"
 RACINES+=['rendsP','APPELS']
@@ -86,5 +93,5 @@ subprocess.run(['node',R/'tools/c7_arbre.js','--bloc',T/'b.js',T/'b2.js',','.joi
 js="const P_={};\n"+haut+"{\n"+(T/'b2.js').read_text(encoding='utf-8')+"\nObject.assign(P_,{"+','.join(RACINES)+"});}\n"
 out=T/'brut.js';out.write_text(js,encoding='utf-8');print('réuni :',len(js))
 if '--brut' in sys.argv:pathlib.Path('/tmp/w/brut.js').write_text(js,encoding='utf-8')
-subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7P','--titre','le Premier et le sommet : ses gestes, son manteau, ses quatre sorts','--source','tools/c7_premier.py','--planche','docs/planches/src-c7-p2',out,C7/'src/js/11-premier.js','P_'],check=True)
+subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7P','--titre','le Premier et le sommet : ses gestes, son manteau, ses quatre sorts, ses rages','--source','tools/c7_premier.py','--planche','docs/planches/src-c7-p2',out,C7/'src/js/11-premier.js','P_'],check=True)
 print('DECOUPE',json.dumps({k:v[3:] for k,v in DECOUPE.items()}))
