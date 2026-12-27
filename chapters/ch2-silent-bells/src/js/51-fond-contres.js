@@ -9,7 +9,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone
   const bz=(a,m,b,k)=>[(1-k)*(1-k)*a[0]+2*(1-k)*k*m[0]+k*k*b[0],(1-k)*(1-k)*a[1]+2*(1-k)*k*m[1]+k*k*b[1]];
   const osc=(u,w,q)=>u<=0?0:Math.exp(-u*q)*sin(u*w);
   let ME={x:686,y:154,r:80};const C=()=>j([ME.x,ME.y]),GU=()=>{return[ME.x+DX()+(NV.G2?NV.G2.pen*.3*ME.r:0),ME.y+DY()-.34*ME.r]};
-  const son=(x,y,v,f,d)=>{for(let i=0;i<2;i++){const u=c1(v,.02+i*.09,.34+i*.09);if(u>0&&u<1)for(const s of d?[d]:[-1,1]){ctx.save();ctx.globalAlpha*=1-u;ctx.translate(x+s*(40+40*u)*f,y);ctx.scale(s,1);VS.croissant((26+20*u)*f,8*(1-u)+1,14,'#c8691c');VS.croissant((25+19.5*u)*f,4.4*(1-u)+.6,15,'#ffdf92');ctx.restore()}}};
+  const son=(x,y,v,f,d)=>{for(let i=0;i<2;i++){const u=c1(v,.02+i*.09,.34+i*.09);if(u>0&&u<1)for(const s of d?[d]:[-1,1]){ctx.save();ctx.globalAlpha*=1-u;ctx.translate(x+s*(40+40*u)*f,y);ctx.scale(s,1);VS.onde((26+20*u)*f,8*(1-u)+1,14);ctx.restore()}}};
   /* le métal contre la chair : fer et or giclent, l'eau de son corps aussi ; ni étoile ni anneau */
   /* le verre d'une lampe éclate, vers le Veilleur */
   const verre=(p,v,sd,dir)=>{if(v<0)return;glowC(p[0],p[1],78,'255,200,104',.9*(1-c1(v,.05,.4)));CK.chasse(p[0],p[1],v,{dir,ev:.9,R:120,n:6,e:11,sd});CK.bris(p[0],p[1],v,{n:22,dir:dir-.3,ev:2,v:360,r:7,pal:'verre',pal2:'or',sd,lx:30,ly:36,sol:GY+6});CK.bris(p[0],p[1],v,{n:8,dir,ev:1.4,v:460,r:3.6,long:1,pal:'or',sd:sd+5,trait:1,sol:GY+6})};
@@ -97,7 +97,8 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone
   function shard(M,e,v){const L=lampe(),h=M.h,c=C();
     if(e<h*.62){const g=c1(e,0,h*.55);for(let i=0;i<12;i++){const t0=H(i,1)*.30,u=c1(e,t0*h,h*(t0+.32));if(u<=0||u>=1)continue;const a=H(i,2)*TAU,R=150+90*H(i,3),f=z=>{const r=R*(1-z),b=a+z*2.6;return[L.x+cos(b)*r,L.y+sin(b)*r*.72]},q=sm(u);fil(f,Math.max(0,q-.34),q,8,1,i%2?MER3:OR3)}glowC(L.x,L.y,30+60*g,'255,196,96',.9*g)}
     /* le souffle : des lames d'air et d'eau en travers de l'écran, de plus en plus ouvertes */
-    for(let i=0;i<34;i++){const t0=h*.60+i*.023,T=.26+.12*H(i,4),u=(e-t0)/T;if(u<=0||u>=1.35)continue;const s=(H(i,5)*2-1),y0=L.y+s*20,y1=c[1]+20+s*150,X=LX+330,f=z=>[lp(L.x+10,X,z),lp(y0,y1,z*(1.32-.32*z))+sin(z*5+i*1.7)*9*z],b=Math.min(1,u),a=Math.max(0,u-.55);if(b>a)fil(f,a,b,4+9*H(i,6)*H(i,8),.92*(1-c1(v,.40,.60)),i%3?OR3:MER3)}
+    /* il rend tout d'un seul souffle : la lumière en langues, l'eau en filets dedans */{const k1=c1(e,h*.60,h*.60+.26),k0=.98*c1(v,.34,.60),X=LX+330,f=(z,s)=>[lp(L.x+10,X,z),lp(L.y+s*16,c[1]+20+s*120,z*(1.32-.32*z))+sin(z*5+s*5-gt*6)*7*z];if(k1>k0+.02){ctx.save();ctx.globalAlpha*=1-c1(v,.40,.60);LB.matiere.souffle(ctx,z=>f(z,0),z=>7+66*Math.pow(z,.8),k0,k1,gt,'or',{fum:0,nl:9,nf:8,front:6});
+      for(let i=0;i<14;i++){const T=.26+.12*H(i,4),u=(e-h*.60-i*.05)/T;if(u<=0||u>=1.35)continue;const b=Math.min(1,u),a=Math.max(0,u-.5);if(b>a)fil(z=>f(z,H(i,5)*2-1),a,b,3+4*H(i,6),.9,MER3)}ctx.restore()}}
     CK.chasse(L.x+14,L.y,e-h*.60,{dir:-.15,ev:.8,R:120,n:7,e:12,sd:5});
     if(v>=0){choc(c[0]-62,c[1]-6,v,{dir:0,f:1,sd:91,pal:'verre',sec:1});for(let i=0;i<3;i++)goutte(c[0]+20,c[1]+30,v-i*.12,20,520,-.1,.9,67+i);CK.bris(c[0]-30,c[1],v,{n:14,dir:-.25,ev:.7,v:620,r:6,pal:'verre',pal2:'or',sd:95,lx:60,ly:100,sol:GY+6});goutte(c[0]-20,c[1]+10,v-.60,16,220,-PI/2,2,73)}}
 

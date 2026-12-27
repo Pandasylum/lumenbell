@@ -448,8 +448,8 @@ function k3foudre(c,u,p){if(u<0||u>.75)return;const s=reduce?61:61+((u*22)|0),a=
   const r=k3rnd(s+3);for(let i=0;i<5;i++){const x=p[0]+(r()-.5)*260;k3eclair(c,p,[x,DECK+4],s+50+i,6,52,3)}
   k3star(c,p[0],p[1],115*(1-k3cl(u/.45)),12,u*3,'#e8eeff',.3);k3star(c,p[0],p[1],60*(1-k3cl(u/.4)),10,-u*4,'#ffffff',.4);c.restore()}
 /* le sol se fend en étoile sous lui ; u = secondes depuis l'éclair, al = opacité */
-function k3solFendu(c,x,u,al){if(u<0||al<=0)return;const k=k3ez(u/.14);c.save();c.globalAlpha=al;c.translate(x,DECK+8);c.scale(1,.2);const r=k3rnd(9);
-  for(let i=0;i<11;i++){let an=i*K3TAU/11+r()*.3,d=0;const p=[[0,0]];for(let j=0;j<4;j++){d+=(34+r()*30)*k;an+=(r()-.5)*.6;p.push([Math.cos(an)*d,Math.sin(an)*d])}LB.fx.brisure(c,p,1,12,'#0c0820',1);LB.fx.brisure(c,p,1,4.6,'#7f93f0',1);LB.fx.brisure(c,p,.8,2,'#eef2ff',1)}c.restore();
+function k3solFendu(c,x,u,al){if(u<0)return;if(R&&R.fendu==null)R.fendu=R.time-u;   /* la fente reste au sol : TRACES (27-casse.js), posée par le décor */
+  if(al>0){const q=TRACES.ouvre(u);TRACES.pose(c,'f3',q);TRACES.brule(c,'f3',q,al*(reduce?.8:.8+.2*Math.sin(u*47)));colGlow(c,x,DECK+8,150,'130,160,255',.32*al)}
   if(u<.6){const v=u/.6;c.save();if(v>0)LB.fx.onde(c,x,DECK+6,40+v*430,(40+v*430)*.11,v,22,K3FR,.6);
     if(!reduce)for(let i=0;i<9;i++){const s=i-4,px=x+s*(20+v*60),py=DECK-Math.sin(v*Math.PI)*(60+(i*37)%70),R_=9+(i%3)*4,q=v*7+i;k3poly(c,[[px+Math.cos(q)*R_,py+Math.sin(q)*R_],[px+Math.cos(q+1.6)*R_,py+Math.sin(q+1.6)*R_],[px+Math.cos(q+3.2)*R_,py+Math.sin(q+3.2)*R_*.6],[px+Math.cos(q+4.7)*R_,py+Math.sin(q+4.7)*R_]],i%2?'#5d6092':'#8d90bc')}
     c.restore()}}

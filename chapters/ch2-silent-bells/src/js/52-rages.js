@@ -55,7 +55,7 @@ const RAGE=(()=>{const{TAU,c1,vif,lp,H}=CK,cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);re
       /* la rouille saute de tout le corps, le son sort par les côtés */
       for(let i=0;i<16;i++){const r_=v/(.6+.5*H(i,51+n));if(r_>=1)continue;const a=i/16*TAU,d=40+130*H(i,52+n)*vif(r_),r=(20+22*H(i,53))*(.5+r_);c.globalAlpha=.5*(1-r_)*Math.min(1,r_*7);c.drawImage(LB.grands.bouffee(ROU,i%4),p[0]+Math.cos(a)*d*1.2-r,p[1]+20+Math.sin(a)*d*.9-r,2*r,2*r)}c.globalAlpha=1;
       CK.bris(p[0],p[1],v,{n:16,dir:-1.9,ev:2.6,v:330*g,r:4.6,pal:'rouille',pal2:'or',sd:61+n*9,lx:70,ly:40,sol:GY+8});
-      for(let j=0;j<3;j++){const z=c1(v,.02+j*.09,.42+j*.09);if(z>0&&z<1)for(const s of[-1,1]){c.save();c.globalAlpha=(1-z)*.85;c.translate(p[0]+s*(120+190*vif(z)),p[1]);c.scale(s,1);VS.croissant(70+70*z,(13*(1-z)+1),22,'#7a4a2a');VS.croissant(68+69*z,(7*(1-z)+.6),24,'#e8b06a');c.restore()}}});
+      for(let j=0;j<3;j++){const z=c1(v,.02+j*.09,.42+j*.09);if(z>0&&z<1)for(const s of[-1,1]){c.save();c.globalAlpha=(1-z)*.85;c.translate(p[0]+s*(120+190*vif(z)),p[1]);c.scale(s,1);VS.onde(70+70*z,(13*(1-z)+1),22,'rouille');c.restore()}}});
     /* la cale répond : poussière et échardes tombent des joints du pont */
     for(const[q,g]of[[G1[0],.6],[G1[1],.8],[E1,1]]){const v=u-q;if(v<0||v>1.5)continue;for(let i=0;i<Math.round(34*g);i++){const x=40+880*H(i,31+q*10),d=.25*H(i,32),z=v-d;if(z<0)continue;const y=58+300*z*z+40*z;if(y>GY+6)continue;c.globalAlpha=.75*(1-v/1.5);c.fillStyle=i%3?'#8c7a5c':'#3a2c20';c.save();c.translate(x+Math.sin(z*6+i)*4,y);c.rotate(z*7+i);c.fillRect(-1.4,-3,2.8,i%5?3:9);c.restore()}}});
     if(u>E1&&u<1.5){const v=u-E1;plie(p[0]-90-820*v,70,10*(1-v/.5))}}
