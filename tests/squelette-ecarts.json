@@ -159,7 +159,7 @@
    "phase1 calques": 118,
    "phase1 clarte": 43,
    "phase1 criard": 4.9,
-   "phase1 mpx": 17,
+   "phase1 mpx": 23.4,
    "phase2 calques": 62,
    "phase2 mpx": 6.7,
    "phase2 traces": 2222,
@@ -168,9 +168,11 @@
    "phase3 traces": 7764,
    "menu mpx": 5.5,
    "menu calques": 33,
-   "intro calques": 37,
+   "intro calques": 47,
    "outro calques": 37,
-   "outro clarte bas": -13
+   "outro clarte bas": -13,
+   "intro mpx": 778,
+   "intro traces": 1263
   },
   "code": {
    "copie 10-montee.js = ch1/02-core.js": 8,
@@ -255,11 +257,21 @@
    "copie 60-menu-dessin.js = shared/33-lointains.js": 2,
    "texte à écrire": 3,
    "vortex 10-montee.js": 2,
-   "pièce LB.nextCard": 1
+   "pièce LB.nextCard": 1,
+   "copie 62-films-dessin.js = ch4/08-matieres.js": 23,
+   "copie 62-films-dessin.js = ch5/08-matieres.js": 7,
+   "copie 62-films-dessin.js = ch5/89-cine-breche.js": 60,
+   "copie 62-films-dessin.js = ch6/11-kit6.js": 31,
+   "copie 62-films-dessin.js = ch6/12-blessures.js": 4,
+   "copie 62-films-dessin.js = ch6/12-fente.js": 7,
+   "copie 62-films-dessin.js = ch6/14-bati.js": 36,
+   "copie 62-films-dessin.js = ch6/14-decors.js": 132,
+   "copie 62-films-dessin.js = shared/33-lointains.js": 2
   },
   "avis": {
    "demi-tour 10-montee.js": 2,
-   "demi-tour 14-umbryn-final.js": 4
+   "demi-tour 14-umbryn-final.js": 4,
+   "demi-tour 62-films-dessin.js": 2
   }
  }
 }
