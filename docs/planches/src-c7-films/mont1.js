@@ -1,7 +1,7 @@
 /* ---------- la tour de la montagne, vue d'en bas ---------- même place et même silhouette que l'image du Chapitre I (f1mont), en volume : un petit modèle à trois dimensions, peint une fois.
    Repère : le sommet du rocher en (0, 0, 0), x à droite, h vers le haut, z au loin ; on la regarde du village, l'œil plus bas qu'elle : on voit le dessous de tout ce qui dépasse. La lumière vient de la droite.
    lu : la lanterne de sa chambre, 1 allumée, 0 éteinte */
-const M1={E:.15,phi:.52,L:390,H:280,ox:197,oy:118};
+const M1={E:.15,phi:.3,L:390,H:280,ox:197,oy:118};
 /* lu null : une montagne nue, sd sa graine */
 const mont1=(lu,sd_)=>toile(lu==null?340:M1.L,lu==null?225:M1.H,lu==null?2.2:3.4,c=>{if(lu==null)c.translate(170,215);else c.translate(M1.ox,M1.oy);const Sn=Math.sin,Cs=Math.cos,ce=Cs(M1.E),se=Sn(M1.E),P=(x,h,z)=>[x,-h*ce+z*se],LX=[.74,.38,-.55],
  ram=(A,v)=>{v=cl(v)*(A.length-1);const i=Math.min(A.length-2,v|0);return hexm(A[i],A[i+1],v-i)},

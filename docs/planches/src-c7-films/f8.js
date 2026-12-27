@@ -5,7 +5,7 @@ const meurt=(t,q)=>{const u=t-q;if(u<0)return .95+.05*Math.sin(t*7);if(u>1.5)ret
 /* [tour, X, Z, grandeur, qui y veille, tourné vers la droite, quand elle s'éteint] */
 const V3=[[1,-196,120,2.1,'forgeron',1,1.3],[3,44,220,2.25,'berger',0,3],[6,250,90,2,'rousse',1,4.7],[2,-470,560,2.4,null,0,.6],[4,420,640,2.4,null,0,5.8],[5,-60,900,2.6,null,0,6.6]];
 function finB4(c,t){const e=so(w(t,-1.4,G3A.d+1.2)),no=es(t,1,7.5);cam({x:lp(-170,196,e),z:lp(-250,-225,e),h:lp(206,214,e),vx:480,vy:lp(300,290,e)});ciel(c,{lx:640,z:1.16});const L=[];
- for(const [n,x,z,k,q,g,te] of V3){const h=214-104*k,lu=meurt(t,te),et=cl((1-lu)/2);L.push([z,()=>{beffroi(c,n,x,h,z,t,k,60+t,et,q&&(()=>{const X=x+(g?-7.6:7.6)*k,Y=h+87.4*k,Z=z;const lm=t-te;gensF(c,q,X,Y,Z,.215*k,t,{g,main:'devant',lum:lu,tete:lm>1.2?-.3*es(lm,1.2,2.2):.12,leve:.5*es(lm,.2,.9)*(1-es(lm,2,3)),bal:.014*Math.sin(t*.8+x)})}))}])}
+ for(const [n,x,z,k,q,g,te] of V3){const h=214-104*k,lu=meurt(t,te),et=cl((1-lu)/2);L.push([z,()=>{beffroi(c,n,x,h,z,t,k,60+t,et,q&&(()=>{const X=x+(g?-8.6:8.6)*k,Y=h+87.4*k,Z=z;const lm=t-te;gensF(c,q,X,Y,Z,.215*k,t,{g,main:'devant',lum:lu,tete:lm>1.2?-.3*es(lm,1.2,2.2):.12,leve:.5*es(lm,.2,.9)*(1-es(lm,2,3)),bal:.014*Math.sin(t*.8+x)})}))}])}
  oiseaux(c,t,-90,210,300,50,9,L);scene(c,t,L,{h:-14,lx:640,Zm:-60,ref:{x:0,z:-260}});c.fillStyle=`rgba(12,10,44,${.34*no})`;c.fillRect(X0,0,LA,540);neigeF(c,t,.45,40);vign(c,.5)}
 /* ---------- plan 5 : au Phare Noyé, le vieux gardien pose la sienne à terre et s'en va ---------- */
 const G3B={d:10,et:1.1,pose:[3.4,4.9],rel:[5.2,6.4],part:7};
