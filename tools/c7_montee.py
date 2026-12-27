@@ -58,9 +58,15 @@ CROCHETS=[
  ("const t0=d+.11;if(t0>=0&&t0<1){pose=t0<.62","const t0=g.ap!=null?s-g.ap:d+.11;if(t0>=0&&t0<1){pose=t0<.62"),
  # LV : l'état du jeu, nul sur la planche
  ("lanternCol:recupL(s,A)","lanternCol:LV&&LV.lampe||recupL(s,A)"),
+ # le dôme levé sans que la planche sache d'avance quand il cédera : il prévient à la fatigue
+ ("warn:fat>.02&&g.casse!=null,fend:w(s,f-.6,f)","warn:fat>.02&&(g.casse!=null||!!g.vif),fend:g.vif?w(s,g.t+NI().tient-.6,g.t+NI().tient):w(s,f-.6,f)"),
+ # la défaite commune à la place de celle de l'ancien escalier
+ ("if(o.mort)mourir(c,a,t-Q.mort,Q,s,m);","if(LV&&LV.chute)veilleur(c,a,-9,[],{pose:'chute'});"),
+ ("if(vol>.02){c.fillStyle=`rgba(5,7,24","if(LV&&LV.secoue===0)c.translate(0,-sec);if(vol>.02){c.fillStyle=`rgba(5,7,24"),
  ("return G?G.nu?0:1-w(s,G.casse,G.casse+.12):1}","if(LV&&LV.kd!=null)return LV.kd;return G?G.nu?0:1-w(s,G.casse,G.casse+.12):1}"),
 ]
 for x,y in CROCHETS:js=un(js,x,y)
+for x in ['function mourir(c,a,u,Q,s,m)']:assert js.count(x)==1
 js=un(js,"let GU=null;ESP.guide(()=>GU);","let GU=null,LV=null;ESP.guide(()=>GU);")
 # les PV du Veilleur sont dans la barre du jeu : ici, les six lanternes seules
 js=un(js," for(let i=0;i<(pmax||NI().pv);i++){"," if(!LV)for(let i=0;i<(pmax||NI().pv);i++){")
@@ -83,6 +89,11 @@ corps+='}\n'
 for n in (3,5,6):corps+=bloc(n)+sortie('G%d'%n)+(sortie('MT') if n==6 else '')+'}\n'
 corps+='}\n'
 s6=own('suite6.js');s6=un(s6,"if(!SO7[k][v].corps)return suite_(k,v,o);","")
+# en direct : un sort qui entoure le Veilleur sans dôme se referme sur lui (g.re), un dôme levé à temps le repousse (g.kv) ; chaque action garde son rang dans le combo (a.no : les bruits) ; marteler : le terrain gagné vient du combat (g.but)
+for x,y,n in [("re=g.rate?Math.pow(","re=!g.rate&&g.re!=null?g.re:g.rate?Math.pow(",2),
+  ("L:C.actes.filter(","L:C.actes.map((a,no)=>({...a,no})).filter(",1),
+  ("kd=(a,s)=>{const g=a.g;return ","kd=(a,s)=>{const g=a.g;return g.kv!=null?g.kv:",1),
+  ("M.bras(V,L,L/(g.nb||g.tc.length),e.r)","M.bras(V,L,g.but!=null?g.but:L/(g.nb||g.tc.length),e.r)",1)]:corps=un(corps,x,y,n)
 corps+=s6+"\nObject.assign(MOTEUR,{suite,ratesC,rateTenir,rateMarteler,FEN:FEN_,GS});"
 NOMS=VUS+['G2','G3','G4','G5','G6','MT']
 js+="let "+','.join(x for x in NOMS)+";const CUITES={},MOTEUR={},MET={"+','.join('%s:v=>{%s=v}'%(x,x) for x in NOMS)+"};\n"
@@ -91,6 +102,12 @@ js+="""let pret=0;
 /* ce que le combat appelle (20-combat.js) */const MOT={ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}SL.cx=480;metsSalle(k)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
 """
 js="let SALLE=0,DC=2.02;"+js
+# la chaîne du Colosse : celle du Chapitre VI (CH6), comme toutes les autres de la tour
+js=un(js,"BOSS.ch1.COLOSSE.outils().chaine(c,[a,","CH6.fil(c,CH6.pts([a,",1)
+js=un(js,"],b],Math.max(4,Math.round(Math.hypot(d,mou*1.3)/(13*k))),k)}","],b],Math.max(12,Math.round(d/9))),8.6*k,.62,{pres:1})}",1)
+# les géants gardent leur dessin, pas leur chapitre : ce que la planche n'avait pas (sons, menus, HUD, succès, boucle), ils ne le touchent pas dans le jeu non plus
+js=un(js,"k in LB0?LB0[k]:NUL})};","k in LB0&&!SERVICES.has(k)?LB0[k]:NUL})};")
+js="const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene toHub fromHub hubEnd hubAgain'.split(' '));"+js
 # ---------- 9. BOSS : un objet par chapitre, pour n'en garder que ce qui sert ----------
 i=js.index("const LB0=LB,BOSS={");js=js[:i]+"const LB0=LB;\n"+js[i+len("const LB0=LB,BOSS={"):]
 for n in range(1,7):

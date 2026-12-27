@@ -1,7 +1,7 @@
-/* ---------- l'image du combat, les trois phases : décor, boss, coups, Veilleur, contre, puis les repères ----------
+/* ---------- l'image des phases II et III, le temps du chantier : décor, boss, coups, Veilleur, contre, puis les repères ----------
    Un coup du boss, un contre ou une rage propres au chapitre se dessinent dans 38-p2-render.js, 48-p3-render.js, selon la planche ; la foudre des rages et le coup porté sont communs. */
 const FD=LB.foudre.make('214,230,255');   /* grande foudre des contres de rage, teinte du chapitre */
-const borne=v=>v<0?0:v>1?1:v;
+
 const eclat=(c,x,y,r,a,loin)=>{c.save();c.translate(x,y);c.rotate(a);LB.da.poly(c,[[-r,0],[0,-r*.7],[r,0],[0,r*.7]],loin?'#55607a':'#8f9cb4');LB.da.poly(c,[[-r,0],[0,-r*.7],[r*.2,0]],loin?'#8f9cb4':'#dfe6f2');c.restore()};
 /* coup du boss : un éclat qui vole vers le Veilleur */
 function coups(c){if(!S.serie)return;for(const x of S.serie.coups){const u=1-(x.ti-gt)/TPS.vol;if(x.res||u<0||x.g!=='tap')continue;eclat(c,BX-60+(HX+80-BX+60)*u,HY-150+70*u-60*Math.sin(u*Math.PI),15,-u*7)}}

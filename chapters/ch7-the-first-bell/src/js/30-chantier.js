@@ -1,10 +1,7 @@
-/* ---------- le combat : une série de coups, puis le contre ----------
-   Commun aux trois phases, réglé par la table COUPS (06-tables.js) : un boss qui a sa propre mécanique la met dans 30-p2-logic.js ou 40-p3-logic.js.
+/* ---------- le combat des phases II et III, LE TEMPS DU CHANTIER : une série de coups, puis le contre ----------
+   Vient du modèle de chapitre ; chaque phase le quitte quand elle est codée (la phase I se joue dans 22-montee.js). Réglé par la table COUPS (06-tables.js) : un boss qui a sa propre mécanique la met dans 30-p2-logic.js ou 40-p3-logic.js.
    Tour du boss : dernier assaut s'il est dû, sinon rage au seuil (LB.rageState), sinon une série. Toute la série arrêtée = un contre ; tous les appuis parfaits = 2 PV.
    Sorts tenus : LB.tenir (shared/js/29-tenir.js) dit quand le dôme se brise et quand le coup compte ; rien à recoder. tests/tenirs.js les joue tous. */
-const TF=LB.fx.temps([[150,215],[190,225],255]);   /* temps forts : caméra qui se resserre et gerbe d'éclats, teinte du chapitre */
-LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>secoue(CHOC.parfait*k),cible:()=>[BX,HY-120],fixe:()=>LB.motion.reduced()});
-const secoue=n=>{S.shake=Math.max(S.shake,n)};
 function tour(){const n=LB.rageState.check(S,seuils(),true),C=COUPS[S.ph];
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;crie(C.fin,LB.rageState.dur(2));return}
   if(n||S.rageNext){const r=n||S.rageNext;S.rageNext=0;crie(C.rages[r-1],LB.rageState.dur(r));return}
@@ -25,9 +22,9 @@ function rate(x){const s=S.serie,p=S.pl,y=s.coups[s.coups.indexOf(x)+1];x.res='r
 function riposte(s){const [hit,fin]=TPS.contre[s.rage?'rage':'simple'];S.contre={t0:gt,hit,fin,rage:s.rage,n:LB.hitDmg(1,LB.perfSeries(s.coups.filter(x=>x.g==='tap').length,s.parf)),fait:false};son('riposte');LB.feats.unlock('k-riposte')}
 function frappe(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);S.coup={t:gt,rage:k.rage};
   son(k.rage?'foudre':'impact');LB.impact.stop();secoue(CHOC.contre);TF.coup(BX,HY-120,LB.motion.reduced());vies();if(S.bossHp<=0)tombe()}
-function meurt(){S.mode='dead';S.t0=gt;S.serie=null;LB.feats.lost(CHAPTER.n,S.ph)}
+function meurt(){S.mode='dead';S.t0=gt;S.serie=null;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
 function tombe(){S.mode='ko';S.t0=gt;S.serie=null;son('chute');secoue(CHOC.fin);LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
-function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);const e=gt-S.t0;
+function avance(dt){const e=gt-S.t0;
   if(S.mode==='intro'){if(S.d.trial||e>=TPS.entree)carteEntree();return}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
   if(S.mode==='ko'){if(e>=(S.d.trial?Math.min(LB.scene.chute(),TPS.ko):TPS.ko))cartePhase();return}

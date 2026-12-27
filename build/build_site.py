@@ -28,7 +28,7 @@ SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-b
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
 CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "ch3-hollow-roots"), ("ch4", "ch4-frostbound"),
-            ("ch5", "ch5-ashen-vigil"), ("ch6", "ch6-the-breach")]
+            ("ch5", "ch5-ashen-vigil"), ("ch6", "ch6-the-breach"), ("ch7", "ch7-the-first-bell")]
 
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
@@ -104,8 +104,9 @@ files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: p
 for d, cid in CHAPTERS:
     dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
-    for f in sorted((dist.parent / "sounds").glob("*.js")):  # sons du chapitre (groupes), hors de la page
-        files[d + "/sounds/" + f.name] = f.read_text(encoding="utf-8")
+    for nom in ("sounds", "images"):  # sons (groupes) et images peintes du chapitre, hors de la page
+        for f in sorted((dist.parent / nom).glob("*.js")):
+            files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
 IMGS = [f for f in sorted(IMAGES.glob("*.webp")) if not DEMO or f.stem in demo.images()]
 for f in IMGS:
@@ -121,13 +122,14 @@ for f in (SITE / "img").glob("*"):  # image retiree des sources
     if f"img/{f.name}" not in files:
         f.unlink()
 for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou renomme disparait
-    sd = SITE / d / "sounds"
-    if sd.is_dir():
-        for f in sd.glob("*.js"):
-            if f"{d}/sounds/{f.name}" not in files:
-                f.unlink()
-        if not any(sd.iterdir()):
-            sd.rmdir()
+    for nom in ("sounds", "images"):
+        sd = SITE / d / nom
+        if sd.is_dir():
+            for f in sd.glob("*.js"):
+                if f"{d}/{nom}/{f.name}" not in files:
+                    f.unlink()
+            if not any(sd.iterdir()):
+                sd.rmdir()
 OUT.mkdir(parents=True, exist_ok=True)
 h = hashlib.sha256()
 with zipfile.ZipFile(OUT / ("lumenbell-demo.zip" if DEMO else "lumenbell-site.zip"), "w") as z:
