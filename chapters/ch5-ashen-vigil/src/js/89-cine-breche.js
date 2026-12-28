@@ -229,7 +229,7 @@ const {T,cl,lp,rn,lg,poly,brise,lueur,B}=K6,{AI,plein}=D6;
 /* au bout des terres : le rempart court d'un bord du monde à l'autre, la tour est plantée dedans, le village à son pied */
 const TX=640,TY=372,ML=[236,128],MA=[],CHM=[];
 function loin(c){D6.ciel(c,[[0,'#0f0f31'],[.4,'#322866'],[.75,'#8a5a9c'],[1,'#ecb0b4']],{h:420,et:140,s:7});LB.vol.lune(c,ML[0],ML[1],86,['#fbeaee','#e8cbdc','#b998c9','#73599c'],9);
-  for(const q of [[60,206,380,52,11],[400,110,300,40,13],[900,170,360,54,17],[330,258,460,44,19],[1040,250,300,40,29]])LB.da.banc(c,...q,'#4f3d7c','#f2bcc8','#372c62',ML);
+  /* nuées pleines, sans trait : celles qui passent près de la lune prennent son rose */for(const [x,y,w,h,s,a,b,k] of [[420,30,420,70,13,'116,92,164','64,50,114',.75],[790,84,400,84,17,'132,100,170','70,54,118',.8],[-190,150,430,70,11,'214,160,190','104,78,142',.8],[250,196,470,64,19,'186,132,180','104,76,144',.8],[800,206,400,56,29,'176,124,176','106,78,146',.8]])LB.vol.nues(c,x,y,w,h,s,a,b,k,1);
   /* l'inconnu, derrière : une lueur violette monte */{const g=c.createRadialGradient(TX+20,290,20,TX+20,290,430);g.addColorStop(0,'rgba(160,100,250,.42)');g.addColorStop(1,'rgba(160,100,250,0)');c.fillStyle=g;c.fillRect(-AI,0,1300,440)}
   c.fillStyle=lg(c,0,250,0,390,[[0,'rgba(234,168,192,0)'],[1,'rgba(234,168,192,.55)']]);c.fillRect(-AI,250,1300,140);
   /* la pente, le rempart, la tour : un seul lieu, un seul horizon (shared/js/33-bati.js) */B6.REP.loin=LB.vol.terres6(c,TX,TY+4,.98,{grand:LB.vol.matieres6(K6),k:.35,R:{...K6.R,toit:B6.TOIT}})}

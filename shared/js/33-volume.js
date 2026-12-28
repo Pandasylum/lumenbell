@@ -16,6 +16,7 @@ function revol(c,o){const r=rn(o.seed||7),{prof,y0,y1,eye,D,R}=o,s=o.side||1,sag
   for(let y=y0;y>y1+.4;){const h=Math.min(o.hh*(.86+r()*.28),y-y1),ya=y-J*.5,yb=y-h+J*.5,ra=Math.max(1.5,prof(ya));let a=-H2-r()*o.sw/ra;
     while(a<H2){const w=o.sw*(.65+r()*.7)/ra,g=J*.5/ra,A=Math.max(-H2,a+g),Z=Math.min(H2,a+w-g);a+=w;if(Z-A<.03)continue;const m=(A+Z)/2,v=lum(m,y)+(r()-.5)*no;
       const p=[pt(A,ya),pt(A,yb),pt(m,yb),pt(Z,yb),pt(Z,ya),pt(m,ya)];if(o.ecaille){const q=pt(m,ya);p[5]=[q[0],q[1]+o.hh*.22]}
+      /* taille : chaque pierre dessinée par le chapitre, sur la courbe */if(o.taille){o.taille(c,(u,k)=>pt(lp(A,Z,u),lp(ya,yb,k)),Math.max(3,(Z-A)*ra*Math.cos(m)),ya-yb,v,s,(m*50|0)+y*7);continue}
       poly(c,p,css(ramp(R,v)));
       if(v>.34||r()<.25){c.strokeStyle=css(ramp(R,v+.24),.75);c.lineWidth=J*1.1;c.beginPath();c.moveTo(...p[1]);c.lineTo(...p[2]);c.lineTo(...p[3]);c.stroke()}
       if(r()<.3){const u=.25+r()*.5,q=pt(lp(A,Z,u),lp(ya,yb,.3+r()*.4));c.strokeStyle=css(ramp(R,v+(r()<.5?.12:-.12)),.7);c.lineWidth=J*1.5;c.beginPath();c.moveTo(q[0]-1.5,q[1]);c.lineTo(q[0]+1.5,q[1]-.4);c.stroke()}}
