@@ -4,7 +4,7 @@ const C7P=(()=>{'use strict';
 const P_={};
 const O_={toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:1,LARGE_:[-190,-160,1340,740],VOILE_:.2},{FERME_,LARGE_}=O_,K_=C7K_(O_,['S7','UM','LI','SL','VIF','FIN','CL7','M6','EF','MA','ARM','IMP_','MA_','EA','US_']);
 const {K6,D6,K7,MN,PR,UM_DH,NB,OM,EB,US}=K_;
-const S7=(()=>{const {T,TAU,lp,rn,lg,poly,brise,piece,galon}=K6,
+const S7=(()=>{const {T,TAU,lp,rn,lg,poly,ligne,piece,galon}=K6,
  {embleme,TISSU}=K7,
  W=960,
  H=540,
@@ -28,8 +28,10 @@ function sonne(c,b,son){b=Math.max(-1,Math.min(1,b));c.drawImage(F.cloche,-135,-
   /* la lèvre avant repasse sur la tige */c.lineCap='butt';for(const [d,v,w] of [[-1.4,.08,6],[-1.6,.56,4],[-3,.96,1.3]]){c.strokeStyle=T('or7',v);c.lineWidth=w;E(d,Math.PI+.03,TAU-.03);c.stroke()}}
 function toile(c,t,o){const w=66,h=107;c.save();c.beginPath();c.rect(-w,-h,2*w,2*h);c.clip();c.drawImage(F.toile,-w,-h,2*w,2*h);c.translate(17,146);PR.premier(c,0,0,t,{s:.94,cr:'nuit',j:1,sansC:1,vent:.15,h:[-14,-108],lev:.35,a:.06,mn:1,...o});c.restore();c.save();c.beginPath();c.rect(-w,-h,2*w,2*h);c.clip();c.drawImage(F.vernis,-w,-h,2*w,2*h);c.restore()}
 function cadre(c,w,h,e,v,om){/* baguette de laiton moulurée, coins à l'emblème */const V=v||.5;if(om!==0){c.fillStyle='rgba(6,8,24,.5)';c.fillRect(-w-e+7,-h-e+9,2*(w+e),2*(h+e))}
-  for(const [d,k,dv] of [[e,e*.4,0],[e*.6,e*.35,-.2],[e*.25,e*.25,.18]]){const a=w+d,b=h+d,i=w+d-k,j=h+d-k;poly(c,[[-a,-b],[a,-b],[i,-j],[-i,-j]],T('or7',V+dv+.28));poly(c,[[-a,-b],[-i,-j],[-i,j],[-a,b]],T('or7',V+dv+.2));poly(c,[[a,-b],[a,b],[i,j],[i,-j]],T('or7',V+dv-.22));poly(c,[[-a,b],[a,b],[i,j],[-i,j]],T('or7',V+dv-.12))}
-  brise(c,[[-w-e,h+e],[-w-e,-h-e],[w+e,-h-e]],T('or7',1,.8),1.200);for(const [X,Y] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const x=X*(w+e*.5),y=Y*(h+e*.5),q=e*.95;piece(c,`M${x-q} ${y}L${x} ${y-q}L${x+q} ${y}L${x} ${y+q}Z`,V+.1,{r:'or7',w:2,t:0});c.fillStyle=T('nuit',.3);c.beginPath();c.arc(x,y,q*.34,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x-q*.2,y-q*.2,q*.14,q*.14)}
+  /* la moulure : cinq pentes taillées, coins assemblés en onglet, un ton par bout de laiton, le jour cassé. Aucun reflet qui court d'un bout à l'autre */const q0=rn(w*3+h|0),C=k=>{const a=w+e*k,b=h+e*k;return[[-a,-b],[a,-b],[a,b],[-a,b]]},J=[.15,-.12,-.19,.11],f=(P,j,t)=>{const i=(j+1)%4;return[lp(P[j][0],P[i][0],t),lp(P[j][1],P[i][1],t)]};
+  for(let j=0;j<4;j++)poly(c,[f(C(1.05),j,0),f(C(1.05),j,1),f(C(-.03),j,1),f(C(-.03),j,0)],T('or7',.07));
+  for(const [k0,k1,p] of [[1,.74,1],[.7,.6,-1],[.57,.33,0],[.3,.22,1],[.2,0,-1]]){const A=C(k0),B=C(k1),D=C(k0-.05);for(let j=0;j<4;j++){const n=j%2?8:5;let u=0;while(u<1){let z=Math.min(1,u+(.5+q0())/n);if(z>.94)z=1;poly(c,[f(A,j,u),f(A,j,z),f(B,j,z),f(B,j,u)],T('or7',V+(p?p*J[j]*1.25:.05)+(q0()-.5)*.09));if(p===1&&k0===1&&J[j]>0&&q0()<.5)ligne(c,[f(D,j,u+.008),f(D,j,lp(u,z,.35+.5*q0()))],T('or7',V+.4),e*.06);if(!p&&q0()<.4){const m=f(C(lp(k0,k1,.2+.6*q0())),j,lp(u,z,q0())),g=e*(.02+.03*q0());c.fillStyle=T('or7',V-.28);c.fillRect(m[0],m[1],g,g)}u=z}}}
+  for(const [X,Y] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const x=X*(w+e*.5),y=Y*(h+e*.5),q=e*.95;/* un chaton de laiton à quatre pans, une pierre taillée dedans */const D=k=>[[x,y-q*k],[x+q*k,y],[x,y+q*k],[x-q*k,y]],E=D(1.08),F_=D(1),G=D(.56),K=D(.46),M=D(.2);poly(c,E,T('or7',.07));for(let i=0;i<4;i++){const j=(i+1)%4,l=[-.02,-.26,-.08,.2][i];poly(c,[F_[i],F_[j],G[j],G[i]],T('or7',V+.08+l));poly(c,[K[i],K[j],M[j],M[i]],T('nuit',[.42,.2,.3,.62][i]))}poly(c,M,T('nuit',.5));ligne(c,[[lp(F_[3][0],F_[0][0],.2),lp(F_[3][1],F_[0][1],.2)],[lp(F_[3][0],F_[0][0],.6),lp(F_[3][1],F_[0][1],.6)]].map(p=>[p[0]+q*.05,p[1]+q*.05]),T('or7',V+.42),e*.05)}
   const q=e*1.500;piece(c,`M${-q} ${-h-e}Q${-q*.8} ${-h-e-q*1.300} 0 ${-h-e-q*1.700}Q${q*.8} ${-h-e-q*1.300} ${q} ${-h-e}Z`,V+.06,{r:'or7',w:3});embleme(c,0,-h-e-q*.55,e*.062,.95)}
 const FANAL={l:[TISSU.l[0],[[[0,-7],[0,4.5]],0]]};
 const oriflamme=(c,x,y,w,h,t,ph,v)=>{const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-ph*.5);t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0]+5*ra)*u*u+u*u*(16-62*vt[0]+20*ra),Y=u=>y+h*u,BAS=1+24/h,N=26,

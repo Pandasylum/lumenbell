@@ -55,7 +55,7 @@ function lentille(c){const {x,y,s}=LEN,R=u=>u*s,anneau=(r0,r1,f)=>{const n=90;fo
  /* prismes : chaque anneau de verre est clair d'un côté, profond de l'autre */const PR=[[196,215],[176,195],[157,175],[139,156],[122,138],[106,121],[60,105]];PR.forEach(([a0,a1],i)=>{const m=(a0+a1)/2,V=['#0f6e7c','#2ba6a8','#7fe3d4','#d8fff2','#ffffff'],ton=k=>{k=cl(k)*3.999;const i=k|0;return K6.R&&mix(V[i],V[i+1],k-i)};anneau(a0,m,a=>ton(.26+.2*lum(a)-.05*(i&1)+.12*Math.cos(a*3+i)));anneau(m,a1,a=>ton(.52-.26*lum(a)+.05*(i&1)+.1*Math.cos(a*3+i*2)));anneau(a1-1.6,a1,a=>ton(.95));anneau(a0,a0+1.4,a=>ton(.1))});
  for(let i=0;i<12;i++){const a=(i+.5)/12*TAU,k=(r,w)=>[x+Math.cos(a)*R(r)-Math.sin(a)*w,y+Math.sin(a)*R(r)+Math.cos(a)*w];poly(c,[k(100,-1.7),k(219,-1.9),k(219,1.9),k(100,1.7)],T('orT',.14));poly(c,[k(100,-1.2),k(219,-1.3),k(219,.4),k(100,.3)],T('orV',.72))}
  c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,R(330),'190,255,238',.26);c.restore();
- /* cadre serré */const {s:cs,y:cy}=CA;for(const [w,v] of [[11,.06],[9,.42],[5,.86],[1.4,.2]]){c.strokeStyle=T('orV',v);c.lineWidth=w;c.strokeRect(x-77*cs-1,cy-107*cs-1,154*cs+2,214*cs+2)}}
+ /* cadre serré */TP.logis(c,CA)}
 const mix=(a,b,k)=>{const f=q=>[1,3,5].map(i=>parseInt(q.slice(i,i+2),16)),A=f(a),B=f(b);return`rgb(${A.map((v,i)=>v+(B[i]-v)*k|0).join()})`};
 function estrade(c){const Z=930;for(const [R,h] of [[372,18],[322,36],[272,54]])GB.disque(c,0,Z,R,h-18,h,.56,{filet:3.4,joint:5});GB.disque(c,0,Z,176,54,64,.62);GB.disque(c,0,Z,160,64,132,.5);GB.disque(c,0,Z,178,132,142,.7,{filet:3})}
 /* ---- lanternes de phare sur pied de cuivre : la note chaude ---- */
