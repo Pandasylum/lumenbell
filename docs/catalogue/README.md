@@ -24,12 +24,15 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 | Plaie, cassure du corps | ![](plaie.webp) | `ch6-the-breach/18-elements.js#plaie`<br>`ch1-ember-bridge/27-plaies.js#PLAIES` | « c'est ça que je veux », 2026-12-26 |
 | Mains du Veilleur | ![](mains-veilleur.webp) | `shared/js/19-mains.js` | « main nickel », 2026-12-27 |
 | Mains et prise | ![](mains.webp) | `ch6-the-breach/11-kit6.js#main` | « exactement ce que je veux », 2026-12-26 |
+| Poudre en paquets (neige, spores), mur de poussière qui roule | ![](poussiere-debris.webp) | `shared/js/29-matiere-poussiere.js` (`LB.matiere.paquets`, `deferle`) | « Tout ok », 2026-12-28 |
+| Débris de pierre : tas au sol, éclats qui volent | ![](poussiere-debris.webp) | `shared/js/33-debris.js` (`LB.pierre.tas`, `vole`, `volee`, `gravat`, `moellon`, `plaque`) | « Tout ok », 2026-12-28 |
 
 - **Tenir et relâcher** : la cour d'entraînement (`site/src/js/09-cour-jeu.js`) montre les six cas justes : ![](tenir.webp) En haut, réussi : le sort passe par-dessus (`LB.flot`) ou tourne autour. Au milieu, sans dôme : il traverse et touche ; relâché trop tôt : le dôme se brise, puis le sort touche. En bas, `LB.vortex` : la boule grossit avec ce qu'elle absorbe, jamais pour un saut, et repart dans la tête du boss ; relâchée trop tôt, elle retombe sur lui.
 - **Escalier** : aucun dessin commun validé. Le plus abouti est celui de la salle du C2 (`17-decors.js`) : ![](escalier.webp)
 - **Poussière** : `LB.matiere.poussiere` et `bouffee`, une seule du C1 au C6, chaque chapitre garde sa couleur : ![](poussiere.webp)
 - **Flammèche, goutte en feu** : `LB.matiere.flammeche` (`shared/js/29-matiere.js`), tête claire, queue qui traîne, bord fondu ; jamais une goutte cernée.
 - **Souffle sur le dôme** (C5 et C6 ; le vent du C3 garde le sien) : `LB.passe` (`shared/js/29-passe.js`). **Lumière qui court, choc, cri, aspiration** : `LB.matiere.coule`, `lueur`, `file` (`shared/js/29-matiere-lumiere.js`) ; jamais un trait ni un anneau.
+- **Vraie lumière** (choc, son, rayon, lame, riposte) : `LB.matiere.eclaire`, `choc`, `cercle`, `gerbes`, `tenu`, `darde`, `lame` (`shared/js/29-matiere-vraie-lumiere.js`), planche `docs/planches/lumiere-commune.html` ; elle éclaire ce qu'elle touche, jamais une aiguille, un arc ni un éventail au trait.
 - **Nappe à bords nets** : `LB.matiere.nappe` (`shared/js/29-matiere-nappe.js`), poussière, rouille ou pétales qui filent le long d'un trajet ; la rampe donne la teinte.
 - **Porte** : les bustes de l’arc (`shared/js/33-bati.js#cleMuette6`) sont choisis par Kevin, « Mais bien » (`docs/decisions/2026-12-26-raccords-c5-c6-bis.md`).
 - **Mains** : chaque boss a les siennes ; celle-ci est le modèle de prise et d’articulation, pas un dessin à recopier.

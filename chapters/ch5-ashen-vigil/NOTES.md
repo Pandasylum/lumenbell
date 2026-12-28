@@ -24,4 +24,5 @@
 - 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
 - 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : le village du dernier plan se range par `LB.vol.ranger6` ; mêmes lignes dans src-c6-scenes/films.js, à changer ensemble.
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : mains du vieil homme = `LB.mains`, ton `argente`. Lanterne : `tient` partie 1, la lanterne, `tient` partie 2. Assis, la main se calcule depuis la lanterne.
+- 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : `KC5.clarte`, rayons, trait du toit, `CA.lueur`.
 - 28 déc. 2026, chambre dans le bois commun et barre du géant en volume (`docs/decisions/2026-12-28-c5-chambre-masse-c6-oeil.md`) : meubles dans `40-p3-meubles.js`, barre dans `10-desenchaine.js`.
