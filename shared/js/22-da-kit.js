@@ -76,3 +76,11 @@ LB.voiles=(T,cale)=>{const {cl,rn,TAU}=LB.da,H=(i,k)=>{const x=Math.sin(i*127.1+
   /* chaque amas penche un peu, selon son numéro et l'endroit où il roule ; jamais dressé, même au bord de l'écran */
   const nuage=(c,B,v,a)=>{if(!B.length)return;c.save();const g0=c.globalAlpha*(a==null?1:a);B.forEach(([x,y,r,m],j)=>{if(r<.8)return;const i=m==null?j:Math.abs(m|0),h=H(i,43),L=voile(v+.12*(H(i,29)-.5),i%4),z=L._b,k=r/60*(2.5+.9*h),kx=k*1.45,ky=k*.82;c.globalAlpha=g0*(.62+.25*H(i,31));c.save();c.translate(x,y);c.rotate((h-.5)*.84+.3*Math.sin((x-y)*.004));c.scale(i%2?1:-1,1);c.drawImage(L,z[0]*kx,z[1]*ky,z[2]*kx,z[3]*ky);c.restore()});c.restore()};
   return{nuage,voile}};
+/* racine d'un tentacule, la même pour tout le jeu : la peau d'où il sort se soulève, monte sur le bras et vire à sa couleur jusqu'à s'y perdre. Rien ne montre où il commence. À poser après le bras, dont la base s'évase d'un tiers.
+   x,y base ; a direction du bras ; w demi-largeur à la base ; peau(d,al) et bras(d,al) : couleur de la peau autour et du bras, d écart de clarté, al opacité ; meme : le bras sort de sa propre chair, le passage est plus court */
+LB.racine=(()=>{const B=[[-.3,-1.24],[.35,-1.36,.75,-1.06],[1.3,-.86,2.4,-.5],[2.6,.1,2.3,.5],[1.3,.9,.75,1.06],[.35,1.36,-.3,1.24],[-1.3,0,-.3,-1.24]],PLI=[[-.8,-.25,1.3],[-.28,.1,.95],[.3,-.1,1.5],[.82,.05,1]];
+  return(c,x,y,a,w,peau,bras,meme)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(w,w);const g=c.createLinearGradient(-.8,0,2.3,0);
+    g.addColorStop(0,peau(0,0));g.addColorStop(.22,peau(0,.96));g.addColorStop(meme?.3:.34,peau(.03,.96));g.addColorStop(meme?.5:.6,bras(-.02,.8));g.addColorStop(1,bras(0,0));
+    c.fillStyle=g;c.beginPath();B.forEach((q,i)=>i?c.quadraticCurveTo(...q):c.moveTo(...q));c.fill();
+    /* plis : la peau tire vers le bras, creux d'un côté, arête de l'autre */const e=-.12*Math.sign(Math.cos(a)||1);for(const [q,b,h] of PLI)for(const [d,col] of [[0,bras(-.34,.5)],[e,bras(.32,.4)]]){c.fillStyle=col;c.beginPath();c.moveTo(b,q*1.12+d);c.quadraticCurveTo((b+h)/2,q+d-.07,h,q*.8+d*.6);c.quadraticCurveTo((b+h)/2,q+d+.07,b,q*1.12+d);c.fill()}
+    c.restore()}})();
