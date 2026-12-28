@@ -89,7 +89,7 @@ def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme 
     # le Scribe peut lever son livre (P.lb)
     js=un(js,"[-48,62],'sous',{x:-26,y:78+g*.6","[-48,62-(P.lb||0)*.5],'sous',{x:-26,y:78-(P.lb||0)+g*.6");js=un(js,"const ly=54+g*.6;MN","const ly=54-(P.lb||0)+g*.6;MN")
     # la Désenchaînée (desenchainee.js) : son visage, et la carrure du dessin qui va avec ; ses poses se calculent sur ses épaules à elle
-    js=un(js,"return{D3,D5,D6,gardienne}})();","return{D3,D5,D6,gardienne,visage,oreille,cou,nappe,natte,fil,peau(p){SK=PX[p];teinte()}}})();")
+    js=un(js,"return{D3,D5,D6,gardienne}})();","return{D3,D5,D6,gardienne,visage,oreille,cou,nappe,natte,fil,peau(p){VI.peau(PX[p]);teinte()}}})();")
     # ses cheveux tirés en arrière : les lignes de son portrait, lues là où elles sont
     nap=re.search(r"nappe\(c,(\[\[\[-29,-42\].*?\]\]\]),(\{v:\.24.*?\})\);",js).groups()
     js=un(js,"return{init,portrait,LI,LW,LH,HA,F,VC,",un(un(own('desenchainee.js'),'GA.D5.nappe',nap[0]),'GA.D5.reglage',nap[1])+"return{ELLE,crinF,creteF,epauleF,init,portrait,LI,LW,LH,HA,F,VC,")
