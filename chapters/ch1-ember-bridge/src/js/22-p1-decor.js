@@ -125,7 +125,7 @@ function cretes(c,base,amp,seed,cols,k){const p=ridge(c,base,amp,seed,cols[1],0)
   function arches(c,h){ARCH.forEach((p,i)=>{c.save();c.clip(ARCH_P[i]);c.clip(BRP.HORS,'evenodd');c.globalCompositeOperation='screen';c.globalAlpha=.55*h;const cx=(p[0][0]+p[3][0])/2;c.drawImage(spr.glow,cx-150,H-96,300,190);c.restore()})}
   function front(t,c,menu){c=c||ctx;if(!menu)arches(c,reduce?.9:.9+.1*Math.sin(t*4.2));
     PYL.forEach(([x],i)=>{const s=x<VP[0]?1:-1,top=258;c.strokeStyle='#1c1226';c.lineWidth=1.3;c.beginPath();c.moveTo(x,top-38);c.lineTo(x,top-56);c.stroke();fanion(c,x,top-56,K.flag,t,2+i*1.7,'#7d5068');
-      const sw=Math.sin(t*K.chain.f+i*2)*K.chain.amp,x0=x-s*3;fdCuite(c,'pylone',x0,top+60,-Math.atan(sw/46),[-18,-14,36,80],g=>fdPend(g,[[0,0],[0,18],[0,36],[0,46]],4.2,'#3a2540','rgba(255,216,186,.6)'))});
+      const sw=Math.sin(t*K.chain.f+i*2)*K.chain.amp,x0=x-s*3;fdPend(c,[[x0,top+60],[x0,top+78],[x0+sw*.5,top+96],[x0+sw,top+106]],4.2,'#3a2540','rgba(255,216,186,.6)')});
     for(let i=0;i<K.wisps.length;i++){const [y,w,sp,a]=K.wisps[i],span=XW+w*2,x=XL+span-((i*span*.41+t*sp)%span)-w;c.globalAlpha=a;c.drawImage(spr.wisp,x-w/2,y-9,w,18)}c.globalAlpha=1;
     if(!reduce)ARCH.forEach((p,i)=>LB.fx.braises(c,K.sparks,t+i*1.3,(p[0][0]+p[3][0])/2,H-6,.9,2.5,31+i));c.globalAlpha=1}
   /* lumières au sol et ombres portées par la lune : c cible, ix décalage du Colosse (null : absent), feu souffle (0 à 1), lan lanterne (0 à 1), x place du Veilleur. Bande du tablier seulement */

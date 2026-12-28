@@ -2,7 +2,7 @@
    Le hall est peint une fois par recul (CLE), avec les pièces de la salle 1 ; entre deux vues, chaque tranche de profondeur grandit à sa vraie vitesse. La porte est au Z PZ du hall. */
 const PZ=-1960,HDEC=-228,hoeil=d=>-150*Math.pow(sm(cl(d/1750)),.8)+8*Math.sin(Math.min(1,d/600)*Math.PI);
 const CLE=[2560,2080,1760,1550,1380,1261,1184,1110,1039,970,904,839,778,718,660,605,551,499,449,401,355,288,204,126,53,0].map(z=>[z,hoeil(z)]);
-let VUES=null,FV=null;async function pret(){if(VUES||!window.PIECES||!PIECES.c00)return;PR.init();SL.init({ferme:1});PO.init();FA.init();await charge4();await chargeF();VUES=await Promise.all(CLE.map((_,i)=>new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=j;m.src=PIECES['c'+String(i).padStart(2,'0')]})));window.CUITES={...(window.CUITES||{}),1:VUES[VUES.length-1]}}
+let VUES=null,FV=null;async function pret(){if(VUES||!window.PIECES||!PIECES.c00)return;PR.init();SL.init({ferme:1});PO.init();FA.init();await charge4();await chargeF();if(typeof mont1==='function'&&IMF.f1mont){IMF.f1montE=mont1(0);IMF.f1mont=mont1(1);[71,29,53].forEach((q,i)=>IMF['f1pic'+i]=mont1(null,q))}VUES=await Promise.all(CLE.map((_,i)=>new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=j;m.src=PIECES['c'+String(i).padStart(2,'0')]})));window.CUITES={...(window.CUITES||{}),1:VUES[VUES.length-1]}}
 /* contour de la nef à la profondeur Z, pour l'œil (d, h) : sol, murs des bas-côtés, voûte */
 const PFO=TP.profil(620,560,440,260);
 const HP=(X,h,Z,d,H)=>{const s=900/Math.max(4,900+Z+d);return[600+X*s,345+(164.4+H-h)*s,s]};
