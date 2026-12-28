@@ -8,9 +8,12 @@ function chapitre(ch,suite){let s=fs.readFileSync(path.join(R,'site',ch,'index.h
   const F=(h,v)=>`(window.__F!=null?${h}:${v})`;
   if(ch==='ch1'){sub('LB.loop.add(frame);\n})();\n</script>',J+'\n})();\n</script>');sub('const f=PONT_[b.s];return f?f(b):null}','const f=PONT_[b.s];return f?window.__PONT(f,b):null}')}
   if(ch==='ch2'){sub('S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);\n\n})();','S.d=DIFFS.normal;S.phase=2;applyLang();'+J+'\n})();');
-    sub('pick(stage?p1:p0)();return fin();',F('[harpoon,sweep,surge,duo[0]][window.__F]','pick(stage?p1:p0)')+'();return fin();');sub("pick(K==='easy'?[volley,wail,rain]:stage?p1:p0)()",F('[volley,wail,rain][window.__F]',"pick(K==='easy'?[volley,wail,rain]:stage?p1:p0)")+'()');
-    sub('comboOf(stage?p1:p0,comboSize(1,stage)).forEach',F('[[()=>bolt(),()=>sweep(-1),spike,whip,chunk,tide,()=>kwave()][window.__F]]','comboOf(stage?p1:p0,comboSize(1,stage))')+'.forEach');
-    sub('comboOf(stage?p1:p0,comboSize(2,stage)).forEach',F('[[()=>ring(Q.ring[stage]),moon,trap,()=>cross(),burstOut,reform,storm,p1[7]][window.__F]]','comboOf(stage?p1:p0,comboSize(2,stage))')+'.forEach')}
+    /* le sort imposé : à la place du tirage commun (LB.combo.suite), dans chacune des quatre phases */
+    const tirage=(boss,phase2,av,liste,fin)=>sub(av+'LB.combo.suite(S.tir,Object.keys(M),'+boss+',S.rageN,'+phase2+(fin||'')+'.forEach(',av+F('['+liste+'].slice(window.__F,window.__F+1).map(fn=>(fn(),null)).filter(Boolean)','LB.combo.suite(S.tir,Object.keys(M),'+boss+',S.rageN,'+phase2+(fin||''))+'.forEach(');
+    tirage('K','false','const M={volley,wail,rain};','volley,wail,rain',')');
+    tirage('K','false','const M={harpoon,sweep,surge};','harpoon,sweep,surge,()=>{harpoon();sweep()}',')');
+    tirage('vdk()','false','else ','()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>tide(),()=>kwave()',')');
+    tirage('vdk()','true','','()=>ring(Q.ring[stage]),moon,trap,()=>cross(),burstOut,reform,storm,()=>cross(true)',',{va:(L,x)=>!(deux(x)&&L.some(deux))})')}
   if(ch==='ch3'){sub('LB.menu.show(false);\napplyLang();LB.loop.add(loop);\n\n})();','LB.menu.show(false);applyLang();LB.menu.hide();'+J+'\n})();');sub('function comboSeries(){','function comboSeries(){if(window.__F)return plan(window.__F,gt);')}
   if(ch==='ch4'){sub('LB.menu.show(false);applyLang();\n\n})();','LB.menu.show(false);applyLang();'+J+'\n})();');sub('return{NV,SALLE,render,seg,','window.__P3={LEAD,TAIL,K,GEST};return{NV,SALLE,render,seg,')}
   sub('A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}','A.X=120}');sub('ar=on?new DOMRect(s.left+(s.width-aw)/2,s.top,aw,s.height):null;E=A.E=on?Math.min(X,(s.width-aw)/2*W/aw):0}','ar=null;E=A.E=120}');
