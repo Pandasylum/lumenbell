@@ -61,12 +61,12 @@ const MOV=['#0d150f','#1c2b1a','#33482a','#566f38','#86994f','#bcc684'],TOUF=new
 const cuitTouffe=(w,seed,p)=>{const W=Math.max(8,Math.ceil(w/6)*6),k=p&&p!==MO?p.b:'',id=W+'/'+seed+k;let e=TOUF.get(id);if(!e){TOUF.set(id,e=touffe(W,seed,k?[p.k,p.s,p.b,p.l,p.h,p.h]:MOV));e.W=W}return e};
 function mousse(c,x,y,w,h,seed,p){const e=cuitTouffe(w,seed,p),u=w/e.W;c.save();c.translate(x,y);c.scale(u,h/e.H);put_(c,e);c.restore()}
 function touffe(W,seed,n){const H=10,r=rnd(seed*53+5),z=LB.matiere,dos=u=>-H*(.95-.95*u*u)*(.75+.25*Math.sin(u*5+seed)),L=[];
-  const e=spr(-W*.6,-H*2,W*.6,H*3,c=>{const lit=(m,v,a,d,q)=>{const B=[];for(let i=0;i<m;i++){const u=-1+2*(i+.2+.6*r())/m,t=r();B.push([u*W*.5,dos(u)*(1-t*(q||.9))+2.5+d,(1.5+1.7*r())*(1-.45*u*u)])}z.nuage(c,n,B,v,a);return B};
+  const e=spr(-W*.54,-H*1.5,W*.54,H*1.8,c=>{const lit=(m,v,a,d,q)=>{const B=[];for(let i=0;i<m;i++){const u=-1+2*(i+.2+.6*r())/m,t=r();B.push([u*W*.5,dos(u)*(1-t*(q||.9))+2.5+d,(1.5+1.7*r())*(1-.45*u*u)])}z.nuage(c,n,B,v,a);return B};
     const m=Math.round(W*.95),n0=Math.round(W*.55),A=[],Z=[];
     /* le corps : un bord net fait de brins, jamais un nuage */for(let i=0;i<=n0;i++){const u=-1+2*i/n0,X=u*W*.5;A.push([X-.9,dos(u)+1.6],[X+(r()-.3)*1.6,dos(u)-.4-1.9*r()*(1-u*u)]);Z.push([X+.9,2.2],[X+(r()-.5)*1.5,2.6+3.4*r()*(1-u*u)])}
     fil(c,A.concat(Z.reverse()),z.T(n,.14));c.globalCompositeOperation='source-atop';lit(m,.24,1,.3);lit(m,.36,.9,-.5,.75);lit(Math.round(m*.7),.52,.8,-1.6,.5);c.globalCompositeOperation='source-over';
     /* les brins pendent, chacun à sa longueur, du bas de la touffe */c.lineCap='round';for(let i=0,q=Math.round(W*.34);i<q;i++){const u=-.86+1.72*(i+r())/q,X=u*W*.5,l=(3+9*r()*r())*(1-.5*u*u),b=(r()-.5)*2.4;c.strokeStyle=z.T(n,.24+.3*r());c.lineWidth=.8+.7*r();c.beginPath();c.moveTo(X,1.4);c.quadraticCurveTo(X+b,1.4+l*.6,X+b*.4,2+l);c.stroke()}
-    /* la lune sur le dessus : pointes courtes, pas un trait */for(let i=0,q=Math.round(W*.7);i<q;i++){const u=-.9+1.8*r(),X=u*W*.5+1.4,Y=dos(u)+1.2+3.4*r()*r();c.strokeStyle=z.T(n,.62+.3*r(),.85);c.lineWidth=.7+.4*r();c.beginPath();c.moveTo(X,Y+1.2);c.lineTo(X+.5+(r()-.5)*1.6,Y-1-1.6*r());c.stroke()}},3);e.H=H;return e}
+    /* la lune sur le dessus : pointes courtes, pas un trait */for(let i=0,q=Math.round(W*.7);i<q;i++){const u=-.9+1.8*r(),X=u*W*.5+1.4,Y=dos(u)+1.2+3.4*r()*r();c.strokeStyle=z.T(n,.62+.3*r(),.85);c.lineWidth=.7+.4*r();c.beginPath();c.moveTo(X,Y+1.2);c.lineTo(X+.5+(r()-.5)*1.6,Y-1-1.6*r());c.stroke()}},2.6);e.H=H;return e}
 /* éclat de bois dressé (couronne brisée) : face d'écorce, face de cœur du bois */
 function eclat(c,x,y,w,h,ln,k){const t=[x+ln,y-h];fil(c,[[x-w/2,y+4],[t[0]-w*.12,t[1]+h*.18],t,[x+w*.1,y+4]],k?EC.b:EO.b);fil(c,[[x+w*.02,y+4],[t[0]-w*.02,t[1]+h*.1],t,[t[0]+w*.16,t[1]+h*.3],[x+w/2,y+4]],k?CO.b:'#805e38');
   if(k){fil(c,[[x+w*.2,y+4],t,[t[0]+w*.16,t[1]+h*.3],[x+w/2,y+4]],CO.l);tr(c,[[t[0],t[1]],[t[0]+w*.16,t[1]+h*.3],[x+w/2,y+2]],CO.h,1.2)}}
