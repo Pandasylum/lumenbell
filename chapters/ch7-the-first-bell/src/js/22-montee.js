@@ -60,7 +60,7 @@ function rate7(g,dt){const M=S.m,p=M.p,m=p.m,s=heureM()-p.t;g.res='rate';g.rate=
   const y=m.g.find(q=>!q.res&&q!==g&&q.k!=='ne rien faire');LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(TENU(y)?y.a0:y.imp||y.pl)-s:99);S.held=false;M.L=M.L.filter(l=>TENU(l));
   S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold','relâcher':'hold','ne rien faire':'bouge',marteler:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurt()}
 /* un combo raté finit de se jouer ; la même pause que sur la planche, puis il recommence */
-function finRate(){const {m,t}=S.m.p,N=C7M.NIV[C7M.ET.n],der=m.g[m.g.length-1],L=m.g.reduce((n,q)=>Math.max(n,q.casse||0,q.t1<LOIN?q.t1:q.pl,q.k==='sauter'?q.imp:q.t<LOIN?q.t:0),0);m.fin=der.k==='relâcher'&&der.rate&&der.tt!=null?der.tt+N.repris[1]:L+N.repris[1]+.1;S.m.p.fin=t+m.fin}
+function finRate(){const {m,t}=S.m.p,N=C7M.NIV[C7M.ET.n],der=m.g[m.g.length-1],L=m.g.reduce((n,q)=>Math.max(n,q.casse||0,q.t1<LOIN?q.t1:q.pl,q.k==='sauter'?q.imp:q.t<LOIN?q.t:0),0);m.fin=der.k==='relâcher'&&der.rate&&der.tt!=null?der.tt+LB.recup('rate'):L+LB.recup('rate');S.m.p.fin=t+m.fin}
 function juger7(){const M=S.m,p=M.p,m=p.m,pl=S.pl,s=heureM()-p.t,x=suivant7();
   if(S.held&&x&&TENU(x)&&x!==M.leurre)LB.tenir.leve(S.dome,gt);
   for(const h of LB.tenir.pas(S.dome,tenus7(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.k==='relâcher'?'release':true);LB.contre.reset();son('arret');reussi7(g)}else{if(h.pris==null)g.nu=1;rate7(g);if(S.mode!=='play')return}}
@@ -73,7 +73,7 @@ function juger7(){const M=S.m,p=M.p,m=p.m,pl=S.pl,s=heureM()-p.t,x=suivant7();
       else rate7(g,g.k==='sauter'?0:.03);if(S.mode!=='play')return}
     else if(g.k==='ne rien faire'){if(s>=g.t1){g.res='ok';LB.feats.gesture('still')}}
     else if(g.k==='marteler'){if(s>=g.a.f-LB.marteler.BRAS.tot)martele7(g,s);if(S.mode!=='play')return}
-    else if(g.k==='percer'&&s>=g.op+MO.FEN[C7M.ET.n]){/* manqué : il se referme, rien d'autre */g.res='rate';g.rate=1;g.t1=g.op+MO.FEN[C7M.ET.n];if(g.deux)m.rp2=1;else m.rp=1;m.fin=g.t1+.9;p.fin=p.t+m.fin;LB.parfait.fin();refait()}}}
+    else if(g.k==='percer'&&s>=g.op+MO.FEN[C7M.ET.n]){/* manqué : il se referme, rien d'autre */g.res='rate';g.rate=1;g.t1=g.op+MO.FEN[C7M.ET.n];if(g.deux)m.rp2=1;else m.rp=1;m.fin=g.t1+LB.recup('rate');p.fin=p.t+m.fin;LB.parfait.fin();refait()}}}
 /* marteler : les règles du Chapitre VI ; chaque appui le repousse, il regagne entre deux, sans appui le bouclier cède */
 function pousse7(g,s){const m=S.m.mart,M=M7M;m.but+=(1+M.dr*(g.nb-1)/M.cad)/g.nb;m.der=gt;g.tc=g.tc.concat(s);g.but=Math.min(1,m.but);son('pousse',.7+.3*borne(m.but));refait()}
 function martele7(g,s){const M=S.m,p=M.p,m=p.m,o=g.a.f;if(s<o)return;const r=M.mart||(M.mart={but:0,der:gt});if(g.tot&&M.leurre!==g){g.tot=0;pousse7(g,s)}

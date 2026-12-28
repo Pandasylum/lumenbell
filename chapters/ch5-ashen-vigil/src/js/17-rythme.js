@@ -4,7 +4,7 @@
 let NIV='normal';const LOIN=1e6,present=t=>t<1e5,facile=()=>NIV==='facile',enFacile=(a,b)=>facile()?a:b,sansFacile=t=>facile()?LOIN:t;
 const NORMES={
   /* tenir, rel : du contact à la fin d'un sort tenu, d'un vortex ; percer : le point faible reste ouvert. Les pauses du boss sont celles de tous les chapitres (LB.recup), la garde et la fatigue celles du Veilleur (LB.HERO_T) */
-  facile:{tenir:.9,rel:1.3,percer:1.3},normal:{tenir:1.2,rel:1.6,percer:1},difficile:{tenir:1.2,rel:1.6,percer:1}};
+  facile:{tenir:.9,rel:1.3,percer:LB.PERCER.easy},normal:{tenir:1.2,rel:1.6,percer:LB.PERCER.normal},difficile:{tenir:1.2,rel:1.6,percer:LB.PERCER.hard}};
 const CAD={ecart:.9,avantTenir:1.5,apresTenir:1.1,apresRel:1.9,rien:1.2,riposte:.45,ouvre:1.25,appui:.3,debut:.35,vite:1.95,/* annonce du premier geste : part du temps de dessin, et plafond */appel:{sort:[.74,1.6],rel:[.9,1.9],rage:[.85,2.6]}};
 /* ---- le rythme propre à chaque sort ---- (Kevin, 24 déc. 2026 : ne plus parer toujours au même temps)
    Une valeur par geste, dans l'ordre des gestes du plan : le temps depuis le coup d'avant. Rien écrit : la valeur commune de CAD.

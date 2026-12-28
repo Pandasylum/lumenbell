@@ -150,6 +150,6 @@ const HEROS={dome(c,x,y){const F=S.f,V=F.p&&F.p.vif,M=V&&F.G?F.G.find(g=>g.k==='
     if(gt-F.cast<.55){v.pose='cast';v.k=1-doux((gt-F.cast-.3)/.25);return v}
     if(S.dome.t0!=null&&gt-S.dome.t0>=.06){v.pose='hold';return v}
     if(pl.s==='act'&&pl.g!=='dodge'){v.pose='block';v.k=Math.min(1,pl.t/LB.WATCHER_T.raise);v.bl=pl.t;v.act=LB.hero.dur('block').act;v.ba=1}
-    const s=LB.saut(gt-F.saut,T[1],T[2]);if(s){v.o.saut=s;v.saut=s.y}
+    const s=LB.saut(gt-F.saut,LB.saut.duree(),T[2]);if(s){v.o.saut=s;v.saut=s.y}
     return v}};
 const puissance=(L,t)=>{let q=0;for(const a of L)if(t>=a&&t<a+.24)q=Math.max(q,1-doux((t-a)/.24));return q};

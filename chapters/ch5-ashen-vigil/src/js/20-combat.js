@@ -116,7 +116,7 @@ function combat5(D){
       else if(T.g==='ultime'&&!S.d.trial&&S.sortieDe!==T.p&&gt>T.t0+.5){S.sortieDe=T.p;S.sortie=PHASES[S.ph].sortie(T.p)}},
     appuie(){const T=J().T;if(ouverte(T)||ouverte2(T)){perce(T);S.held=true;return}
       if(LB.tenir.tard(S.dome,tenus(),gt))return;const x=prochain(T),g=x&&x.k==='saut'?'dodge':'block';
-      if(LB.hero.press(S.pl,g,gt)){S.held=true;if(x&&x.k==='tenir')LB.tenir.leve(S.dome,gt);S.pressT=gt;if(g==='dodge'){S.saut={t0:gt,d:(SAUT[0]+SAUT[1])*Math.sqrt(LB.hero.dur('dodge').act/LB.HERO_T.dodge.act)};son('saut')}}},
+      if(LB.hero.press(S.pl,g,gt)){S.held=true;if(x&&x.k==='tenir')LB.tenir.leve(S.dome,gt);S.pressT=gt;if(g==='dodge'){S.saut={t0:gt,d:LB.saut.duree()};son('saut')}}},
     relache(){LB.tenir.relache(S.dome,gt)},
     tenue(){const x=prochain(J().T);return!!x&&x.k==='tenir'},
     sons(){const T=J().T;if(!T)return;const t=temps5(T);for(const [a,n,v,r] of T.p.sons)if(a>T.son&&a<=t)son(n,v,r);T.son=Math.max(T.son,t)},

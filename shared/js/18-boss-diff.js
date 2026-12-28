@@ -30,6 +30,8 @@ LB.repit=()=>LB.diff.cur.repit||0;
 LB.repitLourd=()=>LB.RECUP.lourd.ok-LB.RECUP.moyen.ok;
 /* LB.ECART : temps entre deux coups d'un même sort à arrêter ou à esquiver (tap, saut), le même partout (Kevin, 24 déc. 2026) ; les sorts gardent leurs syncopes plus courtes. Avant ou après un geste tenu, il faut lever ou poser le dôme : plus long. */
 LB.ECART=.9;
+/* LB.PERCER : temps pendant lequel un point faible reste ouvert (s), le même aux Chapitres V à VII (niveau du C5) */
+LB.PERCER={easy:1.3,normal:1,hard:1};
 /* Dégâts d'un contre : perfectDmg (2) si un arrêt de la série était parfait (fenêtre perf du geste), sinon base (1). Décision Kevin du 14 déc. 2026 (docs/decisions/2026-12-14-parfait-2-degats.md). */
 /* Un « critique » = toute la série arrêtée en parfait : n arrêts, p parfaits. LB.perfSeries(n,p) dit si le contre fait 2 (Kevin, 14 déc. : le critique, pas chaque parfait). */
 LB.perfSeries=(n,p)=>n>0&&p===n;

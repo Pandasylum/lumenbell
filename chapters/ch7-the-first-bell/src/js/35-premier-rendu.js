@@ -7,7 +7,7 @@ function sait(q,i,T){const p=S.p,g=p.G.find(h=>h.i===i&&h.k==='tenir'),d=S.dome,
   else if(g.res==='rate'||!g.res&&gt>=g.a&&g.pris==null){/* rien ne l'arrête : il se referme sur lui */x.rate=3;x.uM=(g.res?Math.min(g.mal,g.a+LB.TENIR_T.grace):g.a+(g.autour?LB.TENIR_T.grace:LB.TENIR_T.passe))-o;x.tient=false}
   return x}
 /* où il est, comme sur la planche ; les gestes sont ceux du jeu */
-function veilleurP(c,t,T){const p=S.pl,q=S.p,C=kit(),X=C.HX,Y=C.GY,w=C.w,sm=C.sm,d=S.dome,k=q.contre,u=k?T-k.tc:-1,h=gt-S.hurtT,vit=S.hp>0,sa=vit&&LB.saut(gt-q.saut,C.SAUT[0]+C.SAUT[1],C.SAUT[2]),tient=d.t0!=null&&gt-d.t0>=LB.HERO_T.release.min;
+function veilleurP(c,t,T){const p=S.pl,q=S.p,C=kit(),X=C.HX,Y=C.GY,w=C.w,sm=C.sm,d=S.dome,k=q.contre,u=k?T-k.tc:-1,h=gt-S.hurtT,vit=S.hp>0,sa=vit&&LB.saut(gt-q.saut,LB.saut.duree(),C.SAUT[2]),tient=d.t0!=null&&gt-d.t0>=LB.HERO_T.release.min;
   const R=q.R,x=q.G.find(g=>g.k==='percer'),tir=!x||gt<x.o||x.res==='rate'?-1:x.res?gt-q.perce+P2R.tir:Math.min(gt-x.o,P2R.vise),image=R?R.r.F.passe.map(h=>T-R.t0-h).find(v=>v>-.05&&v<.95):null;
   /* on martèle : le geste commun, pas à pas */const B=R&&R.r.mart,m=B?T-R.t0:0,bat=B&&vit&&m>=B.t-C.BUTE-.12&&m<(B.perd!=null?B.perd:B.t1+.4);
   /* phase III : la colonne d'ombre bute contre le bouclier */const D=S.ph===3&&vit&&q.F.beats.find(b=>b.k==='mart'&&T>b.t-.3&&T<b.t1+.3);

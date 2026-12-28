@@ -6,7 +6,7 @@ function duelF(b){const B=LB.marteler;b.vif=t=>{const V=B.arme({}),M=S.p.fx.mar,
 function vivF(c,t,a,F){const p=S.p,x=p.fx,C=C7F,X=C.HX,Y=C.GY,w=C.w,pl=S.pl,d=S.dome,G=p.G,B=LB.marteler;let pose='idle',o={},dx=0,sh=.38,mart=null;
   if(p.mort!=null){LB.watcherShadow(c,X,Y,.38);const l=LB.drawWatcher(c,X,Y,'chute',a,{id:'p',lanternCol:LB.WATCHER_T.lantern.idle});return{l:l&&l.lx!=null?[l.lx,l.ly]:null}}
   const H=F.H&&F.H.find(h=>t>=h.t&&t<h.t+h.d),sg=G.find(g=>g.k==='saut'&&g.app!=null&&gt-g.app<P3F.fen[S.dk]+1),R=C.SAUT;
-  /* sauté tôt, il reste en l'air jusqu'à ce que le coup soit passé */const ds=sg?Math.max(R[0]+R[1],sg.b.t-(t-(gt-sg.app))+R[1]):0,sa=sg&&LB.saut(gt-sg.app,ds,R[2]);
+  /* sauté tôt, il reste en l'air jusqu'à ce que le coup soit passé */const ds=sg?Math.max(LB.saut.duree(),sg.b.t-(t-(gt-sg.app))+R[1]):0,sa=sg&&LB.saut(gt-sg.app,ds,R[2]);
   const pc=G.find(g=>g.k==='percer'),m=G.find(g=>g.k==='mart');
   if(H){const q=H.f(t-H.t);dx=q.dx;o={breath:false,hand:[q.hx,q.hy],sa:q.sa,L:79,glow:q.glow,anim:{q:q.q,iy:q.iy,cape:q.cape,capeUp:q.capeUp,vent:q.vent,pr:q.pr,pv:q.pv,lr:q.lr,lv:q.lv,tete:q.tete}}}
   else if(sa){o={breath:false,saut:sa};sh=.38-.2*sa.y/R[2]}

@@ -8349,7 +8349,7 @@ const V={P:null,piste:(K,B)=>OM.piste([[-2,{}],...K],B),corps,bord,R0,PO7,gorge,
 /* ================= Salle I · le Colosse : ses deux combos =================
    Même contrat que SO7 (sorts.js) : mk donne les temps, derr ce qui est derrière le Veilleur, dev ce qui est devant, trac ce qui reste au sol. En plus : corps(s, m) la pose du géant, chocs [t, force], sols [t] les coups de marteau dans la dalle.
    Temps en secondes depuis le début du combo. TEN : durée d'un tenir par difficulté ; REC : du dernier coup au contact du tenir ; PER : du point faible ouvert à l'appui montré ; FEN_ : la fenêtre du percer. */
-const TEN=[.9,1.2,1.2],REC=[1.6,1.5,1.55],PER=.38,FEN_=[1.2,.9,.9],EGT=k?GO.L[k].s*TG[k]:1.02*TG[0],HEUREB=.62;
+const TEN=[.9,1.2,1.2],REC=[1.6,1.5,1.55],PER=.38,FEN_=typeof LB!=='undefined'&&LB.PERCER?[LB.PERCER.easy,LB.PERCER.normal,LB.PERCER.hard]:[1.3,1,1],EGT=k?GO.L[k].s*TG[k]:1.02*TG[0],HEUREB=.62;
 /* du géant à l'écran */const ecr=(q,p)=>[q.gx+p[0]*EGT,q.gy+p[1]*EGT],K1=GS.PO7;
 /* ================= C1 : les pièces du jeu dont les combos sont faits =================
    Rien n'est redessiné ici. Chaîne, boulet : le Colosse du Chapitre I (26-boss-body.js). Feu, souffle, explosions, coups : la matière commune du jeu (LB.matiere, par F6, matiere7.js). */
