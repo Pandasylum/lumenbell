@@ -3,7 +3,7 @@
 // et reprend chez le Scribe ; tombé contre le Grand Blanc, avant ou après la lune, il reprend au Grand Blanc 1, sans blessure ; 3. un joueur qui rate un coup sur onze finit aussi (rages et ultimes relancés) ; 4. un joueur qui renvoie chaque souvenir : le boss reprend des PV, jamais plus que sa barre, le contre de l'ultime l'achève même s'il vient d'en reprendre un, et le Veilleur ne perd rien.
 // L'image n'est dessinée que dans la première partie : c'est elle qui coûte.
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
-const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
+const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[],GRAINE=7;
 const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tours:[],soins:0,trop:0,barres:[],bl:'',serre:9,souv:0,duree:[0,0,0],perte:0};let tenu=null,n=0,pv=Z.S().bossHp,part=0;const vus=new Set();
   for(let i=0;i<o.max*30;i++){const S=Z.S(),G=S.g3,gt=Z.gt();if(!G||S.mode!=='play')break;if(o.arret&&G.part>=o.arret&&!G.passage)break;
     if(o.soigne&&S.hp<S.hpMax)S.hp=S.hpMax;
@@ -20,7 +20,9 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,G3=Z.gestes,J={contres:0,tour
   await Promise.all(D.map(async d=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,{calques:false});await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();
     pg.on('pageerror',e=>{if(!errs.includes(d+' : '+e.message)){errs.push(d+' : '+e.message);if(process.env.PILE)console.log(e.stack)}});await pg.goto('file://'+path.resolve(__dirname,'../site/ch4/index.html'));await pg.evaluate(()=>window.__avance(500));
     if(!await pg.evaluate(()=>!!window.__lbTest.chap))return errs.push(d+' : crochet absent');
-    const part=o=>pg.evaluate(async([d,o,src])=>{const Z=window.__lbTest.chap;if(!Z.dessine)Z.dessine=Z.LB.still.skip;Z.LB.still.skip=o.image?Z.dessine:()=>true;Z.commence(d,true);Z.entre(3);Z.reessaie();if(o.image)Z.LB.help.enable();/* la frise se dessine aussi */return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString()]);
+    /* l'ordre des sorts (tirage et melange, 20-p1-logic.js) est le même à chaque lancement, repris au début de chaque partie : au hasard, un combat raté un coup sur onze dépassait parfois les 700 s. Le reste tire comme il veut */
+    await pg.evaluate(()=>{const vrai=Math.random;Math.random=()=>/\b(tirage|melange)\b/.test(new Error().stack)?(window.__graine=window.__graine*16807%2147483647)/2147483647:vrai()});
+    const part=o=>pg.evaluate(async([d,o,src,g])=>{const Z=window.__lbTest.chap;window.__graine=g;if(!Z.dessine)Z.dessine=Z.LB.still.skip;Z.LB.still.skip=o.image?Z.dessine:()=>true;Z.commence(d,true);Z.entre(3);Z.reessaie();if(o.image)Z.LB.help.enable();/* la frise se dessine aussi */return (0,eval)('('+src+')')(o)},[d,o,ROBOT.toString(),GRAINE]);
     const dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)};
     const barres={easy:'3+5+5',normal:'4+8+8',hard:'4+10+10'}[d],bl=d==='hard'?'mus,nag,dos,fin,queue':'mus,dos,nag,fin'/* le harpon de lumière emporte aussi la nageoire */,seul=process.env.SEUL;
     let r;

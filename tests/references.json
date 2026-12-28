@@ -74,7 +74,7 @@
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"f3e6487dd140"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p1-cortege":{"sort":"cortege","t":[-0.1],"sha":{"-0.1":"19376c58be40"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p1-sentier":{"sort":"sentier","t":[0,2],"sha":{"0":"61380264851c","2":"f759e61aece0"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
- "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"830a04b14542","3":"34b6b0870b7f"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
+ "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"830a04b14542","3":"1717d75a96e8"},"accord":{"date":"2026-12-28","mots":"très beau oui","decision":"docs/decisions/2026-12-28-corps-couches.md"}},
  "p2-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"08519c0e279c"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p2-racine":{"sort":"racine","t":[-0.05],"sha":{"-0.05":"c4f2e6f4c9ec"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"42274e598c0a","0.6":"9c58ea0b6846"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},

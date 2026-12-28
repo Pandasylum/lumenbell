@@ -13,7 +13,7 @@ let CJ=null,DANS=0,DERG=null,DERA=null,FILM5=0;
 /* le géant passe par ici dès qu'une scène le met à contre-jour */
 {const d0=GT.draw;GT.draw=(c,P,t,o)=>{if(FILM5)DERG=[P,t,o];if(!(CJ&&CJ[0]+CJ[1]>.01))return d0(c,P,t,o);DANS=1;const R=contreJour(c,CJ[0],CJ[1],z=>d0(z,P,t,o));DANS=0;return R};GT.nu=d0;
 /* où est la lanterne du vieil homme, d'où qu'il soit dessiné */const a0=AV.draw;AV.draw=(c,P,...r)=>{if(FILM5)DERA=[MC(c),AV.geo(P).lant];return ARGCJ?contreJour(c,ARGCJ[0],ARGCJ[1],z=>a0(z,P,...r)):a0(c,P,...r)}}
-/* posé sur le lit, il sort de l'ombre du géant peu à peu, sans saut de lumière */let LITCJ=0;{const a0=AG.couche;AG.couche=(c,...r)=>LITCJ>.01&&CJ&&!DANS?contreJour(c,CJ[0]*LITCJ,CJ[1]*LITCJ,z=>a0(z,...r)):a0(c,...r)}
+/* posé sur le lit, il sort de l'ombre du géant peu à peu, sans saut de lumière */let LITCJ=0;{const a0=COUCHE5.pose;COUCHE5.pose=(c,...r)=>LITCJ>.01&&CJ&&!DANS?contreJour(c,CJ[0]*LITCJ,CJ[1]*LITCJ,z=>a0(z,...r)):a0(c,...r)}
 const lantA=c=>{if(!DERA)return[-999,-999];const q=new DOMPoint(...DERA[1]).matrixTransform(DERA[0]).matrixTransform(MC(c).inverse());return[q.x,q.y]};
 
 /* la nuit, percée de lumières */
