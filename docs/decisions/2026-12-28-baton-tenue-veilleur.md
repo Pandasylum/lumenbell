@@ -10,4 +10,5 @@ Planche : `docs/planches/veilleur-tenue-or-peint.jpg`.
 - **Boucle, agrafe, épaulières, canons** : formes simples, sans cerne.
 - La règle vaut pour tout or posé sur du tissu dans le jeu ; `LB.laiton` reste pour le métal et `LB.joyau` pour les pierres.
 - Même dessin pour toutes les poses (demi-tour, dos, volte, saut, chute), et la même manière pour le lin de Vharos jeune.
+- **Bâton de Vharos jeune** (« juste le baton enfant, y a un soucis », « et l'attache de la lanter », puis « nickel ») : un seul bois du pied au bout, qui se courbe et s'amincit, sans cerne ; une boucle de lin fait le tour de la branche et tient l'anse commune (`LB.anse`), la lanterne pend d'aplomb. Planche : `docs/planches/vharos-jeune-baton.jpg`.
 - Le symbole de la tunique n'a pas changé. Aucun temps, aucune portée, aucun PV changé.
