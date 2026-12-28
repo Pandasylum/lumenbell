@@ -27,13 +27,10 @@ const secs=(C,f)=>u=>Math.min(34,C.reduce((a,h,i)=>a+(u>=h?f[i]*Math.exp(-(u-h)*
 const cle=(t,l)=>{if(t<=l[0][0])return l[0][1];for(let i=1;i<l.length;i++)if(t<=l[i][0]){const k=cl((t-l[i-1][0])/(l[i][0]-l[i-1][0])),a=l[i][2];return lp(l[i-1][1],l[i][1],a===1?1-(1-k)**3:a===2?k*k:sm(k))}return l[l.length-1][1]};
 RIP.sfa=()=>{const F=RIP.f();return F&&F.geste?F:null};
 const geste=T=>function(P,u){for(const n in T)P[n]=(P[n]||0)+cle(u,T[n]);if(this.tremble)this.tremble(P,u)};
-/* une gerbe qui sort de la tour : elle part droit, s'ouvre, retombe ; bord vivant, filets clairs, gouttes qui s'en détachent */
-const jet=(c,p,a,l,L,u,ph)=>{if(L<6)return;const A=c.globalAlpha,N=8,TO=['31,102,114','79,163,169','181,228,218','232,250,243'],at=(b,v)=>[p[0]+Math.cos(b)*L*1.15*v,p[1]+Math.sin(b)*L*1.15*v+L*.66*v*v];c.save();
- /* la bruine, derrière les filets */for(let i=0;i<5;i++){const v=.3+.17*i,q=at(a+(HZ(i,ph+31)-.5)*.35,v),r=l*(.9+1.5*v)*(.9+.2*Math.sin(u*9+i));c.globalAlpha=A*.3*Math.min(1,L/60)*(1.15-v);c.drawImage(LB.grands.bouffee(['#3f8f98','#8ec9c8','#d6efe6'],i%4),q[0]-r,q[1]-r,2*r,2*r)}
- /* une vingtaine de filets de longueurs inégales, chacun avec sa chute ; ils s'effilochent, aucun bord commun */
- for(let i=0;i<20;i++){const z=i%4,b=a+(HZ(i,ph+3)-.5)*(.62-.1*z),e=(.55+.6*HZ(i,ph+4))*(.92+.12*Math.sin(u*(17+i%5)+i*2)),la=l*(z<1?.42:z<2?.28:.13)*(.7+.6*HZ(i,ph+5)),T=[],B=[];for(let j=0;j<=N;j++){const v=e*j/N,q=at(b,v),r=at(b,v+.02),dx=r[0]-q[0],dy=r[1]-q[1],m=Math.hypot(dx,dy)||1,h=la*(.55+1.1*j/N)*(1-Math.pow(j/N,3))*(1+.22*Math.sin(j*2.3-u*24+i));T.push([q[0]-dy/m*h,q[1]+dx/m*h]);B.unshift([q[0]+dy/m*h,q[1]-dx/m*h])}
-  const o=at(b,0),f=at(b,e),G=c.createLinearGradient(o[0],o[1],f[0],f[1]);G.addColorStop(0,'rgba('+TO[z]+',.75)');G.addColorStop(.55,'rgba('+TO[z]+',.6)');G.addColorStop(1,'rgba('+TO[z]+',0)');c.globalAlpha=A;c.fillStyle=G;c.beginPath();[...T,...B].forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()}
- c.fillStyle='#d5f1e8';for(let i=0;i<22;i++){const v=.4+((u*1.9+HZ(i,ph+7))%1)*.8,q=at(a+(HZ(i,ph+8)-.5)*.8,v);c.globalAlpha=A*.85*(1.25-v);c.beginPath();c.arc(q[0],q[1],(1+1.9*HZ(i,ph+9))*(1.35-v),0,TAU);c.fill()}c.restore()};
+/* une gerbe qui sort de la tour : le jet d'eau commun (LB.matiere.jet), il part droit, s'ouvre et retombe ; a son sens, l sa demi-largeur, L sa portée, u le temps, ph sa graine */
+const jet=(c,p,a,l,L,u,ph)=>{if(L<6)return;const A=c.globalAlpha,at=v=>[p[0]+Math.cos(a)*L*1.15*v,p[1]+Math.sin(a)*L*1.15*v+L*.66*v*v];c.save();c.globalAlpha=A*Math.min(1,L/46);
+ for(let i=0;i<4;i++){const v=.34+.2*i,q=at(v),r=l*(.9+1.3*v);c.save();c.globalAlpha*=.3*(1.15-v);c.drawImage(LB.grands.bouffee(['#3f8f98','#8ec9c8','#d6efe6'],i%4),q[0]-r,q[1]-r,2*r,2*r);c.restore()}
+ LB.matiere.jet(c,LB.matiere.trajet(at,v=>l*(.3+.34*Math.sin(Math.PI*Math.min(1,.15+v)))*Math.max(.05,1-.82*v*v),0,1.12,16),u+ph*.37,'mer',420,{tete:1,gros:.6,fils:.55});c.restore()};
 /* ce qu'elle encaisse se voit sur elle : la pénombre de la nuit, l'éclat au choc */
 const corps=(E,C)=>(c,fn,u)=>EL.corps(c,fn,{sombre:.22*ESP.vie(E,u),nuit:'8,14,20',bord:[6,-3,'#ffe0a0',Math.max(.6*ESP.vie(E,u),cl(sec(u,C,1)))],z:ZB});
 
@@ -43,8 +40,8 @@ RIP.gerbe=(c,d,o)=>{if(d<=0||d>1.1)return;const z=o.z,q=sm(w(d,.14,.26)),X=lp(o.
  /* l'embrun roule au pied, large et bas ; les jets en sortent */
  const embrun=(i0,i1,al)=>{for(let i=i0;i<i1;i++){const t=d-.06*HZ(i,1);if(t<=0)continue;const f=(1-sm(w(t,.1+.16*HZ(i,4),.45+.4*HZ(i,5))))*Math.min(1,t*14);if(f<.01)continue;const g=(HZ(i,2)-.5)*2,e=eo(t/.35),r=(26+40*HZ(i,3))*z*(.35+.95*e);c.save();c.globalAlpha=A*al*f;c.translate(X+g*(60+120*e)*z,Y+(64-(18+88*HZ(i,6)*(1-.7*g*g))*e)*z+120*t*t);c.scale(1.35,.8);c.rotate(i);c.drawImage(LB.grands.bouffee(EMB,i%4),-r,-r,2*r,2*r);c.restore()}};
  embrun(0,16,.5);
- /* un rideau crevé, large comme la brèche : chaque jet sort à son moment, à sa hauteur */
- for(let i=0;i<11;i++){const t=d-.012*((i*5)%11),b=(i-5)/5,f=eo(cl(t/.13))*(1-sm(w(t,.16+.05*HZ(i,7),.6+.2*HZ(i,8))));if(t<=0||f<.03)continue;jet(c,[X+(b*98+14*(HZ(i,9)-.5))*z,Y+(52+26*Math.abs(b)*HZ(i,11)-22*b*b)*z],-1.57+b*.62+(HZ(i,10)-.5)*.42,(17+9*HZ(i,12))*z,(330-150*b*b)*(.62+.5*HZ(i,13))*z*f,d+o.t,i*3+20)}
+ /* l'eau crève, large comme la brèche : trois gerbes communes soudées au pied, celle du milieu la plus haute */
+ for(const[x,y,l,h,r,D]of[[-74,66,62,190,.05,.84],[70,68,58,170,.075,.8],[0,72,122,262,0,1.02]])LB.matiere.jaillit(c,'mer',X+x*z,Y+y*z,d-r,l*z,h*z,Math.round(o.t*3+x)&63,D);
  embrun(16,28,.42);for(const b of[-1,-.4,.3,.9])O.gouttes(c,[X+b*80*z,Y+30*z],d-.03-.02*Math.abs(b),34,o.v,25+Math.round(b*10),-1.57+b*.5,1.1,Y+170*z);c.restore()};
 
 /* ======== rage 1 : la mer crève la tour sous elle ======== */

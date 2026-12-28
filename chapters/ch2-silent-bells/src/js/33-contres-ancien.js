@@ -102,7 +102,7 @@ const liens=(c,z,T)=>{c.lineCap=c.lineJoin='round';(z.corde||[]).forEach(([a,b0]
 RIP.lache=(c,p,q,NV)=>{RIP.remue(p,q,NV);const L=p==='t'?RT:RB,P=partis(p);LA_[p].forEach((z,i)=>{if(P.includes(i)||RIP.k==='naiss'&&RIP.u<ARR[p+i])return;RIP.seul=i;const S=NV.piece(p==='t'?'tete':'t2f');RIP.seul=null;c.save();if(p==='t')c.translate(0,26);else{c.scale(118/101,96/154);c.translate(0,134)}const M=c.getTransform(),R=new DOMMatrix().translate(...z.h).rotate(z.a*z.g*57.3).translate(-z.h[0],-z.h[1]),T=([x,y])=>{const o=R.transformPoint(new DOMPoint(x,y));return[o.x,o.y]};
   /* l'image est cuite dans le repère de la pièce : on revient à lui avant de la poser */c.transform(R.a,R.b,R.c,R.d,R.e,R.f);if(p==='t')c.translate(0,-26);else{c.translate(0,-134);c.scale(101/118,154/96)}c.drawImage(S.img,S.ox,S.oy,S.w,S.h);c.setTransform(M);liens(c,L[i],T);c.restore()});if(p==='t')recale(c,NV)};
 /* au repos, le morceau de tête glisse peu à peu de ses brides ; un bras sort de sous la cloche, le rattrape et le remet d'un coup sec */
-const RC_=new Float32Array(44),recale=(c,NV)=>{const P=RIP.pousse_={},S=RIP.etat();if(RIP.k==='naiss'||RIP.k==='phare'||S.cu<2.2||S.occupe)return;const u=(gt)%6.4;if(u<0||u>4.1)return;
+const RC_=new Float32Array(44),recale=(c,NV)=>{const P=RIP.pousse_={},S=RIP.etat();if(RIP.repos/* elle est morte : plus aucun bras ne revient */||RIP.k==='naiss'||RIP.k==='phare'||S.cu<2.2||S.occupe)return;const u=(gt)%6.4;if(u<0||u>4.1)return;
  const g=sm(w(u,.3,1.9)),lache=u<2.32;P.t0=lache?44*g*(.8+.2*Math.floor(u*4)/7):u<2.42?-150:u>2.8&&u<2.88?-70:0;
  const a=eo(w(u,1.55,2.15))*(1-sm(w(u,3.2,3.95)));if(a<=.03)return;const z=LA_.t[0].a,tap=u>2.3&&u<2.45?-7*Math.sin(PI*w(u,2.3,2.45)):u>2.78&&u<2.92?-5*Math.sin(PI*w(u,2.78,2.92)):0,B=[47+30*z+tap,-52+18*z],Q=[[46,26],[lp(60,112,a),14],[lp(66,116,a),lp(10,-58,a)],[lp(62,B[0],a),lp(20,B[1],a)]],n=22;
  for(let i=0;i<n;i++){const v=i/(n-1),f=1-v,k=2.5*Math.sin(u*7-v*6)*Math.sin(PI*v);RC_[i*2]=f*f*f*Q[0][0]+3*f*f*v*Q[1][0]+3*f*v*v*Q[2][0]+v*v*v*Q[3][0]+k;RC_[i*2+1]=f*f*f*Q[0][1]+3*f*f*v*Q[1][1]+3*f*v*v*Q[2][1]+v*v*v*Q[3][1]+k*.5}
@@ -182,6 +182,6 @@ RIP.anc={E,C:[RIP_T.anc.H],zoom:[[.95,.02],[1.695,.02],[TF,.05],[RIP_T.anc.H,.1]
   const D=u-3.65;
   /* la chaîne, puis l'ancre devant tout */ESP.lien(c,LG(),u,E);if(D>=0)arme_(c,u);
   if(D>=.34&&D<.75){/* la chaîne se décroche et retombe en maillons */const L=ESP.lan||LE(u),p=tombe(D),B=pt_(p,-83,12),q=w(D,.34,.75);c.save();c.globalAlpha*=1-sm(w(q,.5,1));chaine(c,L,[lp(B[0],560,q),lp(B[1],450,q*q)],60+260*q*q);c.restore()}
-  /* le quai plie : deux vagues partent de lui, de chaque côté */if(D>0&&D<1.15){const q=eo(D/1.15),h=125*Math.min(1,D*9)*(1-sm(w(D,.35,1.1)));for(const g of[1,-1]){c.save();c.translate(690,28);c.scale(g,1);ANFX.vague(c,-70-330*q,h,1-sm(w(D,.7,1.1)),u);c.restore()}}
+  /* le quai plie : deux vagues partent de lui, de chaque côté */if(D>0&&D<1.15){const q=eo(D/1.15),h=125*Math.min(1,D*9)*(1-sm(w(D,.35,1.1)));for(const g of[-1,1]){const r=g>0?1:.5,z=g>0?q:eo(Math.max(0,D-.12)/1.15);c.save();c.translate(g>0?690:712,28);c.scale(g*(g>0?1:1.35),1);ANFX.vague(c,-70-(g>0?330:210)*z,h*r,1-sm(w(D,.7,1.1)),u+(g>0?0:1.7));c.restore()}LB.matiere.jaillit(c,'mer',690,462,D,150,96,37,1)}
   EL.eau.ruisselle(c,DOS,D,sm(w(D,.25,.6))*(1-sm(w(D,1.2,1.7))))}}}
 }

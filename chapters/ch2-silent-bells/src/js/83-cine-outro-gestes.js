@@ -102,7 +102,13 @@ function couronne(mot,nuit){const id=mot+nuit;let g=GRAVE.get(id);if(g)return g;
   neuf(2,(c,t,G)=>{const J=['#ffd27a','#fff3c8'],HJ='255,206,124',ch=1.1*ez(t/.8)+9*pic(t,T1,.04,.24)+11*pic(t,T2,.04,.3),dy=ch*.6*Math.sin(t*57),dx=ch*.22*Math.sin(t*43+1);
     const tour=i=>{const [x,b,ty]=VAL[i],by=b-cou3[i][3],h=by-ty,co=x<800?1:-1;c.save();c.translate(x,by);c.rotate(osc(t,i));c.translate(-x,-by);
       if(i===2&&t>T2){/* la pointe casse net, glisse du toit et tombe derrière le roc */const o=Q.cuit('outro',2,'fl2'),yc=ty+h*.25,f=(yc-o.y)/o.h,u=t-T2-.12;c.drawImage(o.e,0,o.e.height*f,o.e.width,o.e.height*(1-f),o.x,yc,o.w,o.h*(1-f));c.fillStyle='#3a2848';c.beginPath();c.moveTo(x-h*.07,yc+1);c.lineTo(x-h*.045,yc-4);c.lineTo(x-h*.02,yc-1);c.lineTo(x+h*.012,yc-5.5);c.lineTo(x+h*.035,yc-1.5);c.lineTo(x+h*.055,yc-3.6);c.lineTo(x+h*.075,yc+1);c.fill();
-        if(u<1.35){const v=Math.max(0,u),px=x+20*ez(v/.45)+14*v*v,py=yc+6*v+330*Math.max(0,v-.2)**2;c.save();c.translate(px,py);c.rotate(.35*ez(v/.4)+2.4*Math.max(0,v-.2));c.translate(-x,-yc);c.drawImage(o.e,0,0,o.e.width,o.e.height*f,o.x,o.y,o.w,o.h*f);c.restore()}}
+        /* le toit bascule en deux morceaux, on voit dessous sa charpente ; il perd ses tuiles et sa poussière */
+        if(u<1.35){const v=Math.max(0,u),J=[[-.012,0],[.016,.2],[-.01,.42],[.02,.62],[.002,.8],[.026,1.02]].map(([a,b])=>[x+a*h,lp(o.y,yc,b)]);
+          LB.matiere.bouffee(c,'c2terre',x+4,yc+2,v,h*.12,h*.10,7,{dur:1,v:.74,a:.7,g:9});
+          for(const s of[-1,1]){const px=x+(s>0?20*ez(v/.45)+16*v*v:9*ez(v/.5)+5*v*v),py=yc+6*v+330*Math.max(0,v-(s>0?.2:.27))**2,an=(s>0?.35*ez(v/.4)+2.2*Math.max(0,v-.2):.2*ez(v/.5)+1.25*Math.max(0,v-.27));c.save();c.translate(px,py);c.rotate(an);c.translate(-x,-yc);
+            /* le dessous : la gorge du toit, ses chevrons */c.save();c.beginPath();s>0?c.rect(x,yc-9,h*.12,20):c.rect(x-h*.12,yc-9,h*.12,20);c.clip();const ou=h*.026*Math.min(1,an*1.2);c.fillStyle='#1c1228';c.beginPath();c.ellipse(x,yc-.4,h*.088,ou+.3,0,0,TAU);c.fill();c.strokeStyle='#5a3f58';c.lineWidth=.8;for(let k=0;k<5;k++){const b=.3+k*.65;c.beginPath();c.moveTo(x,yc-1);c.lineTo(x+Math.cos(b)*h*.08,yc+Math.sin(b)*ou*.9);c.stroke()}c.restore();
+            c.beginPath();J.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.lineTo(x+s*h*.4,yc);c.lineTo(x+s*h*.4,o.y);c.closePath();c.clip();c.drawImage(o.e,0,0,o.e.width,o.e.height*f,o.x,o.y,o.w,o.h*f);c.restore()}
+          LB.matiere.eclats(c,x+6,yc,v,14,70,33,{n:'c2terre',an:-.6,ouv:2.6,s:.22,g:330,vie:1.3})}}
       else pose(c,2,'fl'+i);
       baie(c,x,by,ty,AL[i](t),J,HJ,co);c.restore()};
     /* pierres qui roulent d'un socle : elles rebondissent sur la pente */
@@ -122,9 +128,10 @@ function couronne(mot,nuit){const id=mot+nuit;let g=GRAVE.get(id);if(g)return g;
   for(const[a,al]of[['r1',.62],['r2',.68],['r3',.74]])O[3].L[a+'N']=Object.assign({},O[3].L[a],{f:teinte(3,a,'rgba(2,13,13,'+al+')')});
   const LU4=piste([[0,.92],[2.15,.92],[2.42,1.25],[3.0,.72],[3.9,.62],[4.4,.42],[5.3,.36],[5.9,.22],[7,.17]]);
   /* une racine rampe : elle pousse par la pointe, se soulève, se recolle */
-  const racine=(c,p,k,w,t,i)=>{if(k<=0)return;const N=34,A=[],D=[],M=[];for(let j=0;j<=N;j++){const s=j/N*k,u=1-s,x=u*u*u*p[0]+3*u*u*s*p[2]+3*u*s*s*p[4]+s*s*s*p[6]+8*Math.sin(s*10+i*2.1)*Math.sin(Math.PI*Math.min(1,s*1.2)),b=u*u*u*p[1]+3*u*u*s*p[3]+3*u*s*s*p[5]+s*s*s*p[7],dx=u*u*(p[2]-p[0])+2*u*s*(p[4]-p[2])+s*s*(p[6]-p[4]),dy=u*u*(p[3]-p[1])+2*u*s*(p[5]-p[3])+s*s*(p[7]-p[5]),n=Math.hypot(dx,dy)||1,e=w*(1-.72*s)*Math.pow(1-j/N,.45)*(k<1?1:1),y=b-(j>N-9?5.5*Math.abs(Math.sin(t*2.6+i))*Math.sin(Math.PI*(j-N+9)/9)*(1-s*.5):0)-e*.5;A.push([x-dy/n*e*.5,y+dx/n*e*.5]);D.push([x+dy/n*e*.5,y-dx/n*e*.5]);M.push([x,b,e])}
-    c.fillStyle='rgba(1,7,6,.5)';for(const[x,b,e]of M){c.beginPath();c.ellipse(x+1,b+1.5,e*.9+1,e*.34+.6,0,0,TAU);c.fill()}poly(c,[...A,...D.slice().reverse()],'#13271a');poly(c,[...M.map(q=>[q[0],q[1]-q[2]*.5]),...D.slice().reverse()],'#27452a');c.lineCap='round';line(c,(p[6]>p[0]?D:D).slice(0,-2),'rgba(172,198,96,'+(.5*(LU4(t)*.6+.7))+')',1.5);
-    /* radicelles */for(let j=6;j<N-4;j+=6){const[x,b,e]=M[j],d=(j/6|0)%2?1:-1,l=(9+6*alea(j,i))*cl((k-j/N*k)*5);c.strokeStyle='#0b1a12';c.lineWidth=1.8;c.beginPath();c.moveTo(x,b-e*.4);c.quadraticCurveTo(x+d*l*.6,b-e*.5-2,x+d*l,b+1);c.stroke()}};
+  const BOIS_N=['#050d0a','#0f2016','#1d3822','#35582f','#5e8142','#a3bd62'];
+  const racine=(c,p,k,w,t,i)=>{if(k<=0)return;const N=22,P=[],M=[];for(let j=0;j<=N;j++){const s=j/N*k,u=1-s,x=u*u*u*p[0]+3*u*u*s*p[2]+3*u*s*s*p[4]+s*s*s*p[6]+8*Math.sin(s*10+i*2.1)*Math.sin(Math.PI*Math.min(1,s*1.2)),b=u*u*u*p[1]+3*u*u*s*p[3]+3*u*s*s*p[5]+s*s*s*p[7],e=w*(1-.72*s)*Math.pow(1-j/N,.45),y=b-(j>N-6?5.5*Math.abs(Math.sin(t*2.6+i))*Math.sin(Math.PI*(j-N+6)/6)*(1-s*.5):0)-e*.5;P.push([x,y]);M.push([x,b,e])}
+    c.fillStyle='rgba(1,7,6,.42)';c.beginPath();M.forEach(([x,b,e],j)=>j?c.lineTo(x,b-e*.1):c.moveTo(x,b));for(let j=N;j>=0;j--){const[x,b,e]=M[j];c.lineTo(x+e*.35,b+e*.5+1)}c.fill();
+    /* la ronce commune, sans épines, dans le vert de la nuit */LB.matiere.ronce(c,P,w*.5*Math.min(1,.45+k),{seed:21+i*7,nu:1,w1:.7,ton:BOIS_N,t:t*.6})};
   const RAC=[[250,560,330,520,400,520,446,452,18,1.9],[720,566,640,530,566,528,512,456,19,2.3],[120,548,240,500,330,498,404,444,15,2.8],[860,552,760,508,650,496,560,446,15,3.1],[470,570,452,530,498,500,476,440,16,2.6]];
   let IT3=null;
   neuf(3,(c,t,G)=>{/* le cerf du plan suivant se prépare, une pièce toutes les six images */if(t<.5)IT3=null;else{IT3=IT3||{i:CERF3.prepare(),n:0};if(!IT3.fini&&++IT3.n%6===0)IT3.fini=IT3.i.next().done}
@@ -167,7 +174,7 @@ function couronne(mot,nuit){const id=mot+nuit;let g=GRAVE.get(id);if(g)return g;
       c.save();c.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const a=.050*jr*(.65+.35*Math.sin(tm*.5+i*1.9)),X=[610,520,440,380][i],w=[36,54,30,44][i];const g=lg(c,0,120,0,470,[[0,'rgba(190,220,120,0)'],[.35,'rgba(190,220,120,'+a+')'],[1,'rgba(190,220,120,0)']]);poly(c,[[X,120],[X+w*.6,120],[X-96+w*1.4,470],[X-96,470]],g)}c.restore();
       G.dep(.8,()=>Q.brume(G,[[430,560,80,5,.42],[470,640,70,-4,.4]],'128,164,76'));
       /* ombre au sol, puis lui */
-      c.fillStyle='rgba(3,10,5,.55)';c.beginPath();c.ellipse(x+6,497,104,8,0,0,TAU);c.fill();
+      c.globalAlpha=.75;c.drawImage(puff('3,10,5'),x-120,484,250,26);c.globalAlpha=.8;for(const[d,l]of[[-38,30],[-24,34],[34,32],[50,30]])c.drawImage(puff('2,7,4'),x+d-l/2,492,l,9);c.globalAlpha=1;
       const Y=CONTRE(c,t,{x,y:496,s:ECH,jour:jr,p:{feet:mar?CERF3.foulee(ph,AMP,1,1):{},neck:NK(t)+(mar?.022*Math.sin(ph*4*Math.PI):0),head:HD(t),drop:mar?3.4*Math.abs(Math.sin(ph*2*Math.PI)):0,pitch:mar?.010*Math.sin(ph*2*Math.PI):0,ear:EAR(t),eyes:oe,jaw:.28*pic(t,T5.ecoute-.1,.25,.5)+.2*pic(t,T5.baisse+.7,.3,.6)}});
       /* la brume lui passe devant les jambes, s'ouvre sous ses pas */
       G.dep(1,()=>Q.brume(G,[[500,640,58,-5,.62],[522,520,60,7,.5]],'84,116,54'));
