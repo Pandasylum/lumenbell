@@ -2,7 +2,10 @@
 
 28 décembre 2026. Dessin seul : aucun temps, sort, PV ni texte changé.
 
-Kevin, devant les images avant/après : « Sentinelle pareil : mais si ça arrive dans le lot commun on attend juste ». Sa réserve porte sur les bords dorés : ils changent dans le lot commun (`LB.laiton`), pas ici.
+Validé par Kevin le 28 décembre 2026 (heures UTC) :
+- 9 h 21, sur les images avant/après : « Sentinelle pareil : mais si ça arrive dans le lot commun on attend juste ». Sa réserve porte sur les bords dorés : ils changent dans le lot commun (`LB.laiton`), pas ici.
+- 9 h 26, sur la même liste : « Tout le reste non cite ok ».
+- 9 h 31, sur l'image du mouvement (le coude ne saute plus) : « Tout ok et avec ».
 
 - Sentinelle, bras : haut du bras visible, cubitière forgée à la place du disque, épaulière qui suit le bras. Le coude passe d'un côté à l'autre en continu (`plie`, 34-p2-boss.js).
 - Sentinelle, col : un col de mailles sous le casque, visible après les rages et à la mort.
