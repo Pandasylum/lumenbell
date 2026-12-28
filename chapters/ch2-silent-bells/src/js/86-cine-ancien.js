@@ -99,7 +99,7 @@ function entree(t){const C=CINE_P2;if(ANCIEN.cuire())for(const n of[1,2])if(once
   if(t>=C.slung&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
   ctx.save();ctx.translate(m.dx,0);drawBoss1();ctx.restore();
   if(t<C.slung)anchor(t,main,true);
-  if(t>=C.slung+C.slam&&once('imp')){const x=636;S.impX=x;S.impT=gt;S.shake=22;poussiere(70,true);burst(x,GY-6,50,'#cfeee6',8,1,.35);burst(x,GY,26,'#8a7a6a',5,1,.3)}
+  if(t>=C.slung+C.slam&&once('imp')){const x=636;S.impX=x;S.impT=gt;S.shake=22;poussiere(70,true);for(let i=0;i<50;i++)burst(x+(i*.618%1+i*.324%1-1)*105,GY-3,1,'#cfeee6',8,1,.35);burst(x,GY,26,'#8a7a6a',5,1,.3)}
   if(S.impT){const u=gt-S.impT;souffle(S.impX,GY+8,u/1.2,300,1.3);if(u<.9){const e=1-Math.pow(1-u/.9,3);ctx.save();ctx.strokeStyle=`rgba(200,236,220,${.6*(1-u/.9)})`;ctx.lineWidth=1+7*(1-u/.9);ctx.beginPath();ctx.ellipse(S.impX,GY+6,30+430*e,4+34*e,0,PI*.04,PI*.96);ctx.stroke();ctx.restore()}
     if(u<1.6)S.heroAnim={iy:1-.10*exp(-3*u),q:-.10*exp(-4*u)*c1(u*9),deux:1-sm(sg(u,.9,.6)),cape:.55*exp(-2.6*u)*c1(u*8),capeUp:.25*exp(-3*u),vent:1.2+3*exp(-2.4*u),lampe:-.3*cos(u*10)*exp(-2.6*u)*c1(u*8)};else S.heroAnim=null}
   ctx.save();ctx.translate(0,-32);penombre();ctx.restore()}   // toute l'image, jusqu'au plafond

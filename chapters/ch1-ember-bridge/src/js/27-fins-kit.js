@@ -39,12 +39,10 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
    COLOSSE.aileV(c,sd<0,!!o.ronge,{l1:-e*.45+.02*sin(t*1.7-.7),l2:-e*.8+.03*sin(t*1.7-1.5),pli:p,creux:.24+Math.max(-.12,Math.min(.16,e*.25)),t:t+sd});c.restore()})}}
  /* la lanterne prend la lumière : filets courbes, un foyer qui gonfle, aucune étoile */
  function charge(c,L,k,t){if(k<=0)return;X.foyer(c,L[0],L[1],5+13*k,t*3,['#ffb84a','#ffe58a','#fffbea']);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*1.9+i/7)%1;X.ruban(c,q=>L[0]+cos(a+q*1.3)*(1-q)*74,q=>L[1]+sin(a+q*1.3)*(1-q)*74,Math.max(0,v-.3),v,.5*k*sin(Math.PI*v),t*6)}}
- /* rayon tenu : quatre tons, bords qui ondulent, il s'épanouit sur la cible ; a de 0 à 1 longueur, f force */
- function rayon(c,A,B,a,f,w,t){if(a<=0||f<=0)return;const dx=(B[0]-A[0])*a,dy=(B[1]-A[1])*a,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,N=14;colGlow(c,A[0]+dx,A[1]+dy,w*4.4*f,'255,196,100',.4*f);
-  [[1,'#d9973a'],[.76,'#ffcf62'],[.5,'#ffeaa6'],[.24,'#fffbea']].forEach(([k,col],j)=>{const h=v=>w*k*f*(.2+.8*Math.pow(v,.7))*(1+.1*sin(v*13-t*46+j)+.05*sin(v*29-t*61)),P=[];for(let i=0;i<=N;i++){const v=i/N;P.push([A[0]+dx*v+nx*h(v),A[1]+dy*v+ny*h(v)])}P.push([A[0]+dx+dx/l*w*k*f*.9,A[1]+dy+dy/l*w*k*f*.9]);for(let i=N;i>=0;i--){const v=i/N;P.push([A[0]+dx*v-nx*h(v),A[1]+dy*v-ny*h(v)])}
-   c.fillStyle=col;c.beginPath();P.forEach((q,i)=>{const n=P[(i+1)%P.length],m=[(q[0]+n[0])/2,(q[1]+n[1])/2];i?c.quadraticCurveTo(q[0],q[1],m[0],m[1]):c.moveTo(m[0],m[1])});c.closePath();c.fill()})}
- /* là où le rayon frappe : la lumière s'écrase et repart en langues courbes, vers la lanterne et tout autour */
- function gicle(c,p,f,t,r,sens){if(f<=0)return;const A=sens==null?PI_:sens;for(let i=0;i<18;i++){const v=(t*(3.2+(i*7%5)*.35)+i*.377)%1,a=A+((i*11%18)/17-.5)*3.5+v*.25*(i%2?1:-1),R=r*(.55+.65*((i*7)%5)/4),d0=R*v*.92,d1=R*Math.min(1,v+.34*(1-v)+.06),z=v*v*16;FXN.fuseau(c,p[0]+cos(a)*d0,p[1]+sin(a)*d0*1.1+z,p[0]+cos(a)*d1,p[1]+sin(a)*d1*1.1+z*1.4,(3.4-2.6*v)*f,i%3?'#ffd66a':'#fff0b8')}X.foyer(c,p[0],p[1],10+4*sin(t*40),t*4,['#ffb84a','#ffe58a','#fffbea'])}
+ /* rayon tenu : celui de tout le jeu (LB.contre.rayon) ; a de 0 à 1 longueur, f force */
+ function rayon(c,A,B,a,f,w,t){if(a<=0||f<=0)return;LB.contre.rayon(c,A,[A[0]+(B[0]-A[0])*a,A[1]+(B[1]-A[1])*a],w*.42,f,t)}
+ /* là où le rayon frappe : la lumière s'écrase et repart, en braises, vers la lanterne et tout autour */
+ function gicle(c,p,f,t,r,sens){if(f<=0)return;const A=sens==null?PI_:sens;for(let i=0;i<14;i++){const v=(t*(3.2+(i*7%5)*.35)+i*.377)%1,a=A+((i*11%18)/17-.5)*3.5+v*.25*(i%2?1:-1),R=r*(.55+.65*((i*7)%5)/4),z=v*v*16,q=u=>[p[0]+cos(a)*R*u,p[1]+sin(a)*R*u*1.1+z*u];LB.matiere.file(c,q,v*.7,Math.min(1,v+.34*(1-v)+.06),t+i,'or',(5-3.6*v)*f)}}
  const fumee=(c,x,y,u,n,seed)=>FXN.fumee(c,x,y,u,n,seed,{l:28,vent:16,h:92,r0:4,r1:14,c:'#4a2f4c',k:'#77506a',pas:.1});
  /* une gerbe de feu qui crève une fissure, dans l'axe de la plaie, puis se couche vers le haut et se détache */
  function jaillit(c,p,a,u,h,w,seed,t,sol,fu){if(u<0||u>.8)return;const m=1-Math.pow(1-cl(u/.08),3),f=1-ez((u-.16)/.4),q=k3rnd(seed+3);if(f>.02){colGlow(c,p[0],p[1],h*.75,'255,140,50',.45*m*f);c.save();c.translate(p[0],p[1]);
