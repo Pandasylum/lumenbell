@@ -1,5 +1,6 @@
 name: Tests
 # PR prête : le site est vérifié, puis seuls les tests touchés tournent, répartis en lots de même durée. Brouillon, documentation seule, push sur main : rien.
+# Après une première CI, un push ne rejoue que les tests rouges et ceux que les fichiers changés touchent ; jeu ou outil changé : tout (plan.js --herite).
 # Qui se lance quand, et avec quoi : tests/plan.js, la seule liste. Aucun nom de test ici.
 on:
   pull_request:
@@ -38,6 +39,10 @@ jobs:
     outputs:
       cibles: ${{ steps.plan.outputs.cibles }}
       lots: ${{ steps.plan.outputs.lots }}
+      sauf: ${{ steps.plan.outputs.sauf }}
+    permissions:
+      contents: read
+      actions: read   # lire les journaux de la CI d'avant
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +57,8 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           SCOPES: ${{ inputs.scopes }}
           BOT: ${{ inputs.bot && 'bot' || '' }}
+          BRANCHE: ${{ github.head_ref }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$EVENT" = pull_request ]; then
             # en cas de doute (diff impossible), tout se lance
@@ -60,6 +67,15 @@ jobs:
             C="$SCOPES $BOT"
           fi
           echo "cibles=$C" | tee -a "$GITHUB_OUTPUT"
+          SAUF='[]'
+          if [ "$EVENT" = pull_request ]; then
+            SAUF=$(node tests/plan.js --herite)
+            # relus par la CI suivante : ce qui a été testé, et ce qui a été repris
+            echo "TESTE $(git rev-parse HEAD^1 HEAD^2 | tr '\n' ' ')"
+            echo "HERITE $SAUF"
+          fi
+          export SAUF
+          echo "sauf=$SAUF" >> "$GITHUB_OUTPUT"
           echo "lots=$(node tests/plan.js --lots "$C")" | tee -a "$GITHUB_OUTPUT"
 
   # Sans navigateur : site/ est bien le résultat du build, DA, plan des tests à jour.
@@ -127,6 +143,7 @@ jobs:
         env:
           LOT: ${{ matrix.lot }}
           CIBLES: ${{ needs.plan.outputs.cibles }}
+          SAUF: ${{ needs.plan.outputs.sauf }}
         run: node tests/plan.js --lot "$LOT" "$CIBLES"
 
   # Le résultat unique à regarder : échoue si un lot échoue ou est annulé ; aucun lot à lancer n'est pas un échec.
