@@ -12,3 +12,11 @@ Règles :
 - `LB.heroine()` lit le choix ; `opt.femme` 0 ou 1 l'impose pour un autre personnage (les anciens restent ce qu'ils sont) ;
 - une seule tresse, `LB.natte` ;
 - un texte ne change que s'il parle du joueur : `LB.elle`, table `LB.elle.mots` de chaque chapitre (`03-veilleuse.js`).
+
+## La cape et la tresse
+
+Kevin : « la couette devrait bouger avec la cape non ? », « surtout la cape qui fait raide ». Modèle montré en film avant/après, réponse : « ok ».
+
+- même cape pour les deux : tissu lourd, l'air ne pousse que ce qui lui fait face (`TISSU`, `air`, `capePas`), elle se creuse sous l'épaule et une vague la descend (`pan3`) ;
+- la tresse prend le même air, un temps après ;
+- aucun tracé ajouté, aucun temps de jeu changé.
