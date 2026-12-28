@@ -350,3 +350,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C7 : un seul kit de dessin pour le Premier et l'Umbryn (`10-kit7.js`, `tools/c7_kit.py`), images identiques, page de 4,92 à 4,04 Mo · docs/decisions/2026-12-27-c7-kit-commun.md
 - 2026-12-28 · Nombre de coups : Facile sort 2, rage 3, dernier assaut 4 ; rage et dernier assaut 8 au plus en Normal, 10 en Difficile ; percer hors compte (Kevin) · docs/decisions/2026-12-28-nombre-de-coups.md
 - [2026-12-28 · combos communs, deux sorts au plus](docs/decisions/2026-12-28-combos-communs.md)
+- 28 décembre : images de référence jugées sur une empreinte sans compression, fin des échecs selon la machine : [docs/decisions/2026-12-28-empreintes.md](docs/decisions/2026-12-28-empreintes.md)
