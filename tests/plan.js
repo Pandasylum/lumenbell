@@ -4,6 +4,7 @@
 //   node plan.js --cibles < liste de fichiers modifiés   -> cibles touchées (shared ch1 ch2 ch3 hub textes, ou nom d'un test)
 //   node plan.js --lots "<cibles>"                       -> numéros des lots à lancer, en JSON (matrice de tests.yml) : les tests sont répartis sur les machines d'après durees.json
 //   node plan.js --lot <n> "<cibles>"                    -> lance le lot n
+//   node plan.js --herite                                -> sur la CI d'une PR : les tests déjà verts à la CI d'avant, qu'aucun fichier changé ne touche (JSON ; vide au moindre doute)
 //   node plan.js --durees < journaux de la CI            -> met durees.json à jour (test neuf ou durée qui a changé ; sans cela il compte 90 s)
 //   node plan.js --lance "<groupe>" "<cibles>"           -> lance le groupe : durée de chaque test, sortie complète en cas d'échec, tous les échecs d'un coup
 //   node plan.js --verif                                 -> échoue si un fichier de tests/ n'est ni dans le plan ni dans OUTILS, ou si le plan cite un fichier absent
@@ -85,11 +86,46 @@ const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):C.has('share
 const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js'];
 const durees=()=>{try{return require('./durees.json')}catch(e){return{}}};
 const seul=c=>SEUL.includes(fichierDe(c));
-function lots(C){const D=durees(),T=GROUPES.flatMap(g=>choisis(g,C)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+/* SAUF : les tests repris verts de la CI d'avant (--herite) */
+const repris=()=>{try{return new Set(JSON.parse(process.env.SAUF||'[]'))}catch(e){return new Set()}};
+function lots(C){const D=durees(),sauf=repris(),T=GROUPES.flatMap(g=>choisis(g,C)).filter(c=>!sauf.has(c)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
   if(!T.length)return[];
   const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60))),L=Array.from({length:n},()=>({s:0,t:[]}));
   for(const [c,p] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=p;l.t.push(c)}
   return L.map(l=>l.t)}
+/* ---------- relance partielle ----------
+   Une CI de PR déjà passée vaut encore pour un test si, depuis, ni le jeu ni ce qui le joue n'a bougé : on compare l'arbre qu'elle a testé (sa base et sa tête fusionnées) à celui d'aujourd'hui.
+   Au moindre doute, série complète. docs/decisions/2026-12-28-relance-partielle.md */
+/* les tests qu'un fichier changé oblige à rejouer ; null : tous (jeu, outil des tests, CI, ou fichier que rien ne range) */
+function rejouer(fichiers){const C=new Set(),plan=new Set(GROUPES.flatMap(g=>g.t.map(([c])=>fichierDe(c)))),
+    requis=new Set(fs.readdirSync(__dirname).filter(f=>f.endsWith('.js')).flatMap(f=>[...fs.readFileSync(path.join(__dirname,f),'utf8').matchAll(/require\('\.\/([\w-]+?)(?:\.js)?'\)/g)].map(m=>m[1]+'.js')));
+  for(const f of fichiers){let m;
+    if(/^tools\/(modele-chapitre\/|nouveau_chapitre\.py)/.test(f))C.add('modele');
+    else if(/^docs\/textes\//.test(f))C.add('textes');
+    else if(f==='chapters/ch2-silent-bells/CH2-SPEC.md')C.add('ch2');
+    else if(/\.md$/.test(f)||/^docs\//.test(f)||/^tools\//.test(f)&&!/^tools\/timings\//.test(f))continue;   // aucun test d'un lot ne les lit
+    else if(/^tests\/references(\.json$|\/)/.test(f))C.add('references.js');
+    else if(f==='tests/squelette-ecarts.json')C.add('squelette.js');
+    else if((m=/^tests\/([\w-]+\.js)$/.exec(f))&&plan.has(m[1])&&!AIDES.includes(m[1])&&!requis.has(m[1]))C.add(m[1]);
+    else return null}
+  return C}
+/* verts : ce que la CI d'avant a réussi (ou repris) ; on garde ceux que les fichiers changés ne touchent pas */
+function garde(verts,fichiers){const C=rejouer(fichiers);if(!C)return[];const touche=new Set(GROUPES.flatMap(g=>choisis(g,C)));return verts.filter(c=>!touche.has(c))}
+function herite(){const cp=require('child_process'),dit=t=>console.error('relance : '+t),{GITHUB_REPOSITORY:depot,BRANCHE:branche,GITHUB_RUN_ID:ici}=process.env,
+    gh=u=>cp.execFileSync('gh',['api',`repos/${depot}/actions/${u}`],{maxBuffer:1<<28}).toString(),git=(...a)=>cp.execFileSync('git',a,{cwd:path.join(__dirname,'..'),maxBuffer:1<<28}).toString().trim();
+  const avant=JSON.parse(gh(`workflows/tests.yml/runs?branch=${encodeURIComponent(branche)}&event=pull_request&per_page=30`)).workflow_runs
+    .filter(r=>r.id<+ici&&r.head_repository&&r.head_repository.full_name===depot&&r.conclusion!=='skipped').sort((a,b)=>b.id-a.id)[0];
+  if(!avant){dit('aucune CI avant celle-ci : série complète');return[]}
+  if(!['success','failure'].includes(avant.conclusion)){dit(`CI ${avant.id} ${avant.conclusion||'pas finie'} : série complète`);return[]}
+  const J=JSON.parse(gh(`runs/${avant.id}/jobs?per_page=100`)),plan=J.jobs.find(j=>j.name==='Lots à lancer');
+  if(!plan||plan.conclusion!=='success'||J.jobs.length!==J.total_count||J.jobs.some(j=>!['success','failure','skipped'].includes(j.conclusion))){dit(`CI ${avant.id} incomplète : série complète`);return[]}
+  const journal=j=>gh(`jobs/${j.id}/logs`),P=journal(plan),arbre=/^\S+Z TESTE ([0-9a-f]{40}) ([0-9a-f]{40})\s*$/m.exec(P),deja=/^\S+Z HERITE (\[.*\])\s*$/m.exec(P);
+  if(!arbre||!deja){dit(`CI ${avant.id} sans trace de ce qu'elle a testé : série complète`);return[]}
+  const verts=new Set(JSON.parse(deja[1]));for(const j of J.jobs)if(/^Lot \d+$/.test(j.name)&&j.conclusion!=='skipped')for(const m of journal(j).matchAll(/^\S+Z (?:##\[group\]|::group::)ok · (.+?) · \d+ s\s*$/gm))verts.add(m[1]);
+  const fichiers=git('-c','core.quotepath=off','diff','--no-renames','--name-only',git('merge-tree','--write-tree',arbre[1],arbre[2]),'HEAD').split('\n').filter(Boolean);
+  const sauf=garde([...verts],fichiers);
+  dit(`depuis la CI ${avant.id}, ${fichiers.length} fichier(s) changé(s) : ${sauf.length?sauf.length+' test(s) verts repris':'série complète'} (${fichiers.slice(0,8).join(' ')}${fichiers.length>8?' …':''})`);return sauf}
+
 function lance(cmd){return new Promise(ok=>{const t0=Date.now(),sortie=[];const p=spawn(process.execPath,cmd.split(' '),{cwd:__dirname});
   p.stdout.on('data',d=>sortie.push(d));p.stderr.on('data',d=>sortie.push(d));
   p.on('close',code=>ok({cmd,code,s:Math.round((Date.now()-t0)/1000),txt:Buffer.concat(sortie).toString()}))})}
@@ -110,10 +146,12 @@ function verif(){const errs=[],plan=new Set(GROUPES.flatMap(g=>g.t.map(([c])=>fi
     if(/^ch\d$/.test(id)&&!GROUPES.some(g=>g.t.some(([t])=>t==='tenirs.js '+id)))errs.push(c+' : « tenirs.js '+id+' » absent du plan (docs/GRAMMAIRE-SORTS.md, contrôle automatique)')}
   console.log('errs',errs);return errs.length?1:0}
 
+module.exports={rejouer,garde,cibles};
 if(require.main===module)(async()=>{const [quoi,a,b]=process.argv.slice(2);
   if(quoi==='--cibles')console.log(cibles(fs.readFileSync(0,'utf8').split('\n').filter(Boolean)).join(' '));
   else if(quoi==='--lots')console.log(JSON.stringify(lots(lus(a||'')).map((_,i)=>i+1)));
   else if(quoi==='--lot'){const l=lots(lus(b||'shared'))[a-1];if(!l)throw new Error('lot inconnu : '+a);process.exitCode=await passe(l,FRONT)}
+  else if(quoi==='--herite'){let s=[];try{s=herite()}catch(e){console.error('relance : impossible ('+e.message.split('\n')[0]+') : série complète')}console.log(JSON.stringify(s))}
   else if(quoi==='--durees')process.exitCode=note(fs.readFileSync(0,'utf8'));
   else if(quoi==='--lance')process.exitCode=await groupe(a,lus(b||'shared'));
   else if(quoi==='--verif')process.exitCode=verif();
