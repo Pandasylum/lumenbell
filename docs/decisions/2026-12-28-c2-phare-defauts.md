@@ -11,3 +11,5 @@ Validé par Kevin le 28 déc. 2026 (« Tout ok »), sur l'avant/après. Dessin s
 Écart assumé : `LB.racine` n'est pas employée ici. Les racines sont cachées ou sortent d'une tôle déchirée, pas d'une peau.
 
 Fichiers : NOTES.md du chapitre, 28 déc. 2026.
+
+Les filaments sont une pièce commune : l'ombre de la Sans-Fond dans l'intro du chapitre les reprend, à peine plus épais.

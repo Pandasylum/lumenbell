@@ -28,7 +28,7 @@
  "p3-dernier":{"sort":"dernier","dk":"hard","t":[1.7,5,8.6],"sha":{"5":"e4e9001df25c","1.7":"d1b77f0aceca","8.6":"58680a319336"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}}
 },
 "ch2":{
- "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"5d82fe1ad845","10":"8f9c05064919","16":"71cbf0f58cc4","22":"5eea080d4be6","28":"a1553abbbc34"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
+ "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"5d82fe1ad845","10":"8f9c05064919","16":"71cbf0f58cc4","22":"5eea080d4be6","28":"6fcddd9c8177"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
  "outro":{"va":"document.querySelector('#outroBtn').click()","t":[4,10,16,22,28],"sha":{"4":"513f2d31938f","10":"b2f6af83b449","16":"d48442749edf","22":"875d527f109c","28":"104cb396bd25"},"accord":{"date":"2026-12-28","mots":"ok pour moi","decision":"docs/decisions/2026-12-27-c2-salles.md"}},
  "p1-entree":{"phase":1,"t":[1.5,3.5],"sha":{"1.5":"e8400023d452","3.5":"1a9a3cf94bb3"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c2-voix-robe.md"}},
  "p1-repos":{"phase":1,"va":"repos","t":[0.5],"sha":{"0.5":"1dbd21d99786"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c2-voix-robe.md"}},
@@ -37,8 +37,8 @@
  "p2-repos":{"phase":2,"va":"repos","t":[0.5],"sha":{"0.5":"a8b2eba57442"},"accord":{"date":"2026-12-28","mots":"Ancien ok","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
  "p2-fin":{"phase":2,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"3e86880e853d","1.5":"0b3015aef1b7","3.5":"fe586373169f"},"accord":{"date":"2026-12-28","mots":"Ancien ok","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
  "p3-entree":{"phase":3,"t":[1.5,3.5],"sha":{"1.5":"4ae96ecca264","3.5":"78d28fadb397"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"6edf2ad9a0ad"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-fin":{"phase":3,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"a5e756720bc6","1.5":"1be61ec61737","3.5":"d3ebbfe7fc57"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
+ "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"e32d1f6c0a2e"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
+ "p3-fin":{"phase":3,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"8bea47ad62fa","1.5":"4e118cf9c741","3.5":"5a9388810206"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
  "p1-volee":{"sort":"volee","t":[-0.1],"sha":{"-0.1":"3cdefe5cf8ad"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c2-voix-robe.md"}},
  "p1-plainte":{"sort":"plainte","t":[-0.1,0.5],"sha":{"-0.1":"a8e1c7e397a9","0.5":"f2701733268c"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c2-voix-robe.md"}},
  "p1-eclats":{"sort":"eclats","t":[-0.1],"sha":{"-0.1":"b4fcfb665148"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c2-voix-robe.md"}},
@@ -48,14 +48,14 @@
  "p2-vague":{"sort":"vague","t":[-0.1,0.5],"sha":{"-0.1":"2157766b6e1c","0.5":"f878a362b0f6"},"accord":{"date":"2026-12-28","mots":"Ancien ok","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"},"dedans":"S.rust=null"},
  "p2-lame":{"sort":"lame","t":[-0.1,1.5],"sha":{"-0.1":"7ae3da00f5bf","1.5":"a4a1a2521e77"},"accord":{"date":"2026-12-28","mots":"Ancien ok","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"},"dedans":"S.rust=null"},
  "p2-double":{"sort":"double","t":[-0.1,1],"sha":{"1":"9c93621672f4","-0.1":"ec2c143f4662"},"accord":{"date":"2026-12-28","mots":"Ancien ok","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"},"dedans":"S.rust=null"},
- "p3-foudre":{"sort":"foudre","t":[-0.05],"sha":{"-0.05":"1783b2366b5f"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-pics":{"sort":"pics","t":[-0.05],"sha":{"-0.05":"fa1e19a467f9"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"b1dcd9558a20"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-faisceau":{"sort":"faisceau","t":[-0.1,0.5],"sha":{"-0.1":"c5e34d4ffb43","0.5":"381ef274c9a2"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-vagueroi":{"sort":"vagueroi","t":[-0.1,0.5],"sha":{"-0.1":"fe3d9f5f9d44","0.5":"199832ba8b30"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
- "p3-maree":{"sort":"maree","t":[0.5],"sha":{"0.5":"d58ee036add6"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}},
+ "p3-foudre":{"sort":"foudre","t":[-0.05],"sha":{"-0.05":"7abe9404ca29"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
+ "p3-pics":{"sort":"pics","t":[-0.05],"sha":{"-0.05":"ba818e90c814"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
+ "p3-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"05db4a8393fc"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
+ "p3-faisceau":{"sort":"faisceau","t":[-0.1,0.5],"sha":{"-0.1":"b981f2d43193","0.5":"08f3ed82ca8c"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
+ "p3-vagueroi":{"sort":"vagueroi","t":[-0.1,0.5],"sha":{"-0.1":"4f4c9f516d20","0.5":"a691fef66b59"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
+ "p3-maree":{"sort":"maree","t":[0.5],"sha":{"0.5":"6ee6e66f1e68"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}},
  "p3-nuit":{"sort":"nuit","t":[0.1,2],"sha":{"2":"5832b0c1ac0c","0.1":"996fde9b657d"},"accord":{"date":"2026-12-28","mots":"ok pour moi","decision":"docs/decisions/2026-12-27-c2-salles.md"}},
- "p3-morse":{"sort":"morse","t":[0.1,2],"sha":{"2":"bb7bbad74fc3","0.1":"e39a7596abf5"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-ancien-attache-poings.md"}}
+ "p3-morse":{"sort":"morse","t":[0.1,2],"sha":{"2":"34a21366fa80","0.1":"8065de1fb0a3"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-c2-phare-defauts.md"}}
 },
 "ch3":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"140f30bdacaa","10":"b3d58e3a2939","16":"1889f8844ab4","22":"7a7d8865be53","28":"b57ecd5234c1"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
