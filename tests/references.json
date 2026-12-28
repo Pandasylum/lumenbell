@@ -74,17 +74,17 @@
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"a235502bd14a"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p1-cortege":{"sort":"cortege","t":[-0.1],"sha":{"-0.1":"89f1f2069b31"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
  "p1-sentier":{"sort":"sentier","t":[0,2],"sha":{"0":"defbc45d85cc","2":"f889f8a00789"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}},
- "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"09cbed6d240b","3":"7113c2ecf78d"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}},
+ "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"f62f603231b0","3":"7113c2ecf78d"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"},"brut":{"0":"6d9be0a5f8d2"}},
  "p2-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"ed542bf06160"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
  "p2-racine":{"sort":"racine","t":[-0.05],"sha":{"-0.05":"94d72a8773ea"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"8087ed6d3a9d","0.6":"83b8185f6aa0"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
- "p2-etreinte":{"sort":"etreinte","t":[0,2],"sha":{"0":"5676747ace02","2":"5ebde1e48ae2"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}},
+ "p2-etreinte":{"sort":"etreinte","t":[0,2],"sha":{"0":"6ee842c3b0c6","2":"5ebde1e48ae2"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"},"brut":{"0":"dd1c7a7f30a0"}},
  "p2-glands":{"sort":"glands","t":[0,2],"sha":{"0":"8c69d10cbda2","2":"0edec65b7576"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}},
  "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"99771c445a1c","0.5":"a71b4139dda6"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}},
  "p3-rondef":{"sort":"rondef","t":[-0.1,0.5],"sha":{"-0.1":"6a086a6949fe","0.5":"ef6fc43a4ced"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"32bd87e5ee45"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p3-reveil":{"sort":"reveil","t":[0,2],"sha":{"0":"83d1462d2a49","2":"f99390abb7d5"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}},
- "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"c0359a33a473","2":"1b78d3f90163"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"}}
+ "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"3c4cef53242d","2":"1b78d3f90163"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-lueurs-parfait.md"},"brut":{"0":"9382bed81500"}}
 },
 "ch4":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"f056e0826ce7","10":"155cc61869e5","16":"456254210ad1","22":"6a7fcd8e30be","28":"92eced441ed9"},"accord":{"date":"2026-12-28","mots":"ok","decision":"docs/decisions/2026-12-28-c4-neige.md"}},
