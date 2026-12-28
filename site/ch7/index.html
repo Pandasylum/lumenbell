@@ -21577,7 +21577,7 @@ const P_={};
 const K_=C7K_({toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:0,LARGE_:[-190,-160,1340,740],VOILE_:.05},['MA_']);
 const {K4,K6,K7,PR,UM,SL,EB,FIN,CL7,US}=K_;
 SL.cloche=CL7.cloche;
-{const {T,ez,bz,poly,ligne,cl,sm,lp,w,HZ,piste,TAU,ESP,K,PI,Sn,Cs,GY,HX,PX,BX,BY,RD,GARDE,BL,OB,AM,mil,surP,court,choc,BLC,OBC,poudre,pierres,sol,B0,AV0,AR0,RET,HACHE,corps,premier,H0,SAUT,GU_,acheve,M6,EF,MA,ARM,IMP_,CH,TB,EC,eclatsS,lache,CL_,CLB,mx,onde,SORTS,regle,ouvertO,LANT,PUITS,FO,lambeaux,EA,US_,HIT,ombre,tempsR,criS,voleeS,CE,cerneS,reac,claque,encaisse,bez,sonneur,corde,faucheur,pilonneur,sillon,croissant,platras,FEU7,fuse,s3,s01_,main7,fil7,cran7,rendsP,MET_}=K_.B_;let {lueur,meche,bande,fil}=K_.B_;
+{const {T,ez,bz,poly,ligne,cl,sm,lp,w,HZ,piste,TAU,ESP,K,PI,Sn,Cs,GY,HX,PX,BX,BY,RD,GARDE,OB,AM,mil,surP,court,choc,BLC,OBC,poudre,pierres,sol,B0,AV0,AR0,RET,HACHE,corps,premier,H0,SAUT,GU_,acheve,M6,EF,MA,ARM,IMP_,CH,TB,EC,eclatsS,lache,CL_,CLB,mx,onde,SORTS,regle,ouvertO,LANT,PUITS,FO,lambeaux,EA,US_,HIT,ombre,tempsR,criS,voleeS,CE,cerneS,reac,claque,encaisse,bez,sonneur,corde,faucheur,pilonneur,sillon,croissant,platras,FEU7,fuse,s3,s01_,main7,fil7,cran7,rendsP,MET_}=K_.B_;let {lueur,meche,bande,fil}=K_.B_;
 Object.assign(US,{
  tabard(c,V,ec,tw,plis,galon){const k=cl(-ec*3),s=cl(ec*3),N=12,yb=-3.6+(1+2.4*k)*(1-s),P=(u,y,g)=>{const v=cl((y+57)/53),X=lp(lp(-19,-18.2,v),lp(13.2,13.6,v),u)+tw*.28*US.g(-y)+(u-.5)*(g||0);return V(X,y)},gon=y=>(1.2+3.6*k)*(1-s)*Math.exp(-Math.pow((y+9)/8,2)),L=[0,1].map(e=>{const R=[];for(let i=0;i<=N;i++){const y=lp(-55,yb+(e?-1.2:.6*k),i/N);R.push(P(e,y,2*gon(y)))}return R}),m=(u,v)=>mil(surP(L[0],v),surP(L[1],v),u);
   const O=[],O2=[];for(let i=0;i<=10;i++){const p=m(i/10,1),q=m(i/10,.93);O.push([p[0]+.5,p[1]+2.8]);O2.push(q)}poly(c,[...O2,...O.reverse()],'rgba(22,16,34,.45)');
@@ -22290,7 +22290,7 @@ const initTB=()=>{const mk=(n,w,h,ox,oy,f)=>TB[n]=cale(w,h,ox,oy,f,2);
  mk('haut',260,150,190,105,c=>{crocs(c,[[-132,-16,20,5,-3],[-112,-12,36,7,-6],[-90,-9,27,6,-2],[-70,-7,31,6,1],[-50,-5,22,5,2],[-32,-3,16,4,3]],1,.8);
   piece(c,'M40 6Q52 -30 30 -58Q-6 -82 -44 -66Q-62 -56 -84 -58Q-128 -56 -154 -34Q-168 -18 -160 4Q-150 -14 -128 -14Q-84 -4 -44 -3Q-10 2 8 14Z',.3,{r:'ombre',w:4});
   piece(c,'M34 -50Q0 -76 -42 -62L-60 -50L-40 -44Q-8 -54 22 -30Z',.4,{r:'obs',w:3});piece(c,'M-66 -54Q-122 -56 -150 -32L-132 -28Q-104 -40 -72 -38Z',.36,{r:'obs',w:3});
-  BL.fente(c,[[-20,-67],[-14,-58],[-24,-51],[-15,-44]],5);BL.fente(c,[[-103,-51],[-98,-42],[-109,-34]],4);
+  K6.fis(c,[[-20,-67],[-14,-58],[-24,-51],[-15,-44]],5.26);K6.fis(c,[[-103,-51],[-98,-42],[-109,-34]],4.21);
   ligne(c,[[-150,-9],[-124,-13],[-84,-3],[-44,-1],[-6,6]],T('lum',.3),3.2);ligne(c,[[-148,-11],[-124,-15],[-84,-5],[-44,-3]],T('lum',.62,.8),1.2);poly(c,[[-143,-27],[-134,-31],[-131,-25],[-139,-21]],T('ombre',.02));for(const [a,b] of [[-60,-24],[-46,-20],[-30,-16]])ligne(c,[[a,b],[a+9,b+7],[a+12,b+15]],T('ombre',.08),2.4)});
  mk('bas',240,110,170,40,c=>{crocs(c,[[-118,8,24,5,-4],[-98,11,33,6,-5],[-76,13,24,5,-1],[-56,13,27,5,1],[-36,12,17,4,2]],-1,.76);
   piece(c,'M34 -10Q46 26 14 44Q-30 58 -84 44Q-126 34 -140 0Q-126 12 -98 14Q-50 18 -14 8Z',.24,{r:'ombre',w:4});ligne(c,[[-132,8],[-98,15],[-50,17],[-12,9]],T('lum',.28),3);piece(c,'M8 38Q-34 52 -84 40L-104 30Q-50 38 2 26Z',.32,{r:'obs',w:2.6});for(const [a,b] of [[-20,22],[-40,25],[-62,25]])ligne(c,[[a,b],[a+6,b+6],[a+4,b+13]],T('ombre',.06),2.2)});
