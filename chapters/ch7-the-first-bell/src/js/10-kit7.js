@@ -115,7 +115,7 @@ function eclat(c,L,m,v,o){o=o||{};const n=L.length,lx=-.62,ly=-.78,r=o.r||'obs';
     if(d>.25){c.strokeStyle=T(r,Math.min(1,v+.5*(o.ct||1)),.55+.45*d);c.lineWidth=o.ar||1.2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}
   /* reflet de verre */if(o.ref!==0){const a=L[0],b=L[1];c.fillStyle=T(r,.9,.32);c.beginPath();c.moveTo(lp(a[0],m[0],.25),lp(a[1],m[1],.25));c.lineTo(lp(b[0],m[0],.35),lp(b[1],m[1],.35));c.lineTo(lp(b[0],m[0],.6),lp(b[1],m[1],.6));c.closePath();c.fill()}}
 const fis=(c,L,w,k)=>k===0?brise(c,L,T('ombre',0),w||2.4):BL.fente(c,L,(w||2.4)*.95);
-function chaine(c,L,s,n,v){v=v||.45;for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),b=bz(L,Math.max(0,u-.02)),a=Math.atan2(q[1]-b[1],q[0]-b[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.03,0],[s*.38,v,0],[s*.12,v+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
+function chaine(c,L,s,n,v){const K=LB.chaine(T);return K.fil(c,K.pts(L,40),s*1.15,v||.45)}
 function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);c.rotate(o.a||0);c.scale(s,s);c.translate(0,31);
   if(k>0&&o.halo!==0){lueur(c,0,1,62,.62*k)}
   const v=P('M-10.6 -9L10.6 -9L8.8 12L-8.8 12Z');if(k>0){const g=c.createRadialGradient(0,2,1,0,1,15);g.addColorStop(0,T('lum',.35+.6*k));g.addColorStop(.5,T('lum',.2+.42*k));g.addColorStop(1,T('lum',.05+.3*k));c.fillStyle=g}else c.fillStyle=T('ombre',.04);c.fill(v);
@@ -432,7 +432,7 @@ function maison(c,x,y,w,h,s,v,o){o=o||{};const m=h*.66,e=w/130,F=[];mur(c,chem([
   /* cheminée, lucarne */mur(c,chem([[x+w*.62,y-h-m-20*e],[x+w*.62+15*e,y-h-m-20*e],[x+w*.62+15*e,y-h-m+14*e],[x+w*.62,y-h-m+14*e]]),[x+w*.62,y-h-m-20*e,15*e,34*e],7*e,9*e,()=>v+.1,s+5);poly(c,[[x+w*.62-2*e,y-h-m-20*e],[x+w*.62+17*e,y-h-m-20*e],[x+w*.62+17*e,y-h-m-24*e],[x+w*.62-2*e,y-h-m-24*e]],T('pierre',.8));
   for(const [a,b] of o.f||[[.2,.24],[.66,.24],[.2,.78]])F.push([x+w*a,y-h*b,e*1.150]);if(o.p!=null){const X=x+w*o.p;c.fillStyle=T('corne',.08);c.fill(ogive(X,y,17*e,62*e));c.fillStyle=T('corne',.26);c.fill(ogive(X,y,14*e,57*e))}F.ch=[x+w*.62+7*e,y-h-m-24*e];return F}
 const lourde=(c,A,Z,f,l,v)=>{const n=Math.max(3,Math.round((Math.hypot(Z[0]-A[0],Z[1]-A[1])+f*.6)/(l*1.500)));K6.chaine(c,[A,[lp(A[0],Z[0],.3),lp(A[1],Z[1],.3)+f],[lp(A[0],Z[0],.7),lp(A[1],Z[1],.7)+f],Z],l,n,v)};
-return{chem,mur,pan,bloc,corniche,ogive,tourelle,tour,rempart,statue,reverbere,pilier,maison,lourde,bb}})();
+return{REP,chem,mur,pan,bloc,corniche,ogive,tourelle,tour,rempart,statue,reverbere,pilier,maison,lourde,bb}})();
 const D6=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,ligne,brise,piece,lueur,eclat,chaine,cale,pose,main}=K6,
  W=960,
  H=540,
@@ -625,7 +625,7 @@ const friseR=c=>{poly(c,[[384,378],[532,378],[532,406],[384,406]],T('pierre',.23
 const loin6=(c,g)=>c.loin6?c.loin6(g):g();
 const battant6=(c,x,y)=>{ligne(c,[[x*.6,y-14],[x,y]],T('fer',.12),3.4);c.fillStyle=T('fer',.12);c.beginPath();c.ellipse(x,y,4.4,5,0,0,TAU);c.fill();c.fillStyle=T('fer',.4);c.beginPath();c.ellipse(x-1,y-.6,2.7,3.3,.2,0,TAU);c.fill();c.fillStyle=T('fer',.75,.8);c.beginPath();c.ellipse(x-1.8,y-1.6,1,1.2,0,0,TAU);c.fill()};
 function rempart(c,t,o){o=o||{};const m=o.lev==null?0:o.lev;if(o.fond)o.fond(c);else{met(c,F.r0);loin6(c,()=>lueur(c,LU[0],LU[1],260,.16));met(c,F.rA,Math.sin(t*.05)*34);
-  vols(c,t,430,130,6,1.100);/* la chambre de la tour bat */loin6(c,()=>{const p=pulse(t);lueur(c,64,158,96,.7*p);lueur(c,64,160,34,.7*p)});met(c,F.rB,Math.sin(t*.07+1)*44)}
+  vols(c,t,430,130,6,1.100);/* la chambre de la tour bat */loin6(c,()=>{const p=pulse(t),T_=B6.REP.rempart;if(T_)LB.vol.phare6(c,T_,.6*p,K6.R.lum,lueur);else lueur(c,64,158,96,.7*p)});met(c,F.rB,Math.sin(t*.07+1)*44)}
   /* ce qui bat derrière le rempart */if(m>0){c.save();c.globalCompositeOperation='screen';const g=c.createLinearGradient(0,372,0,180);g.addColorStop(0,T('lum',.4,.55*m*(.7+.3*pulse(t))));g.addColorStop(1,T('lum',.2,0));c.fillStyle=g;c.fillRect(360,170,560,204);c.restore()}
   met(c,F.r2);if(o.ind!==0)met(c,F.rI);CR.forEach(([x,k],i)=>{const [dx,dy,a]=k?vol(t,i,m):[0,0,0];if(k&&m>.02){c.fillStyle=T('lum',.5,.8*m);c.fillRect(x-31,369,62,3);}pose(c,F.cr,x+dx,371+dy,a)});met(c,F.r3);
   if(m>0){const r=rn(43);for(let i=0;i<26;i++){const x=330+r()*620,h=20+r()*230,z=3+r()*r()*13,Y=lp(408,400-h+Math.sin(t*.8+i)*8,m);c.save();c.translate(x+Math.sin(t*.5+i)*6,Y);c.rotate(t*.2*(r()-.5)+i);eclat(c,[[-z,z*.3],[-z*.5,-z*.8],[z*.4,-z*.8],[z,0],[z*.4,z*.8]],[0,0],.42,{r:'pierre',ref:0,ar:1});c.restore()}}
@@ -670,27 +670,7 @@ return{vol,ombre6,bois6,fer6,clou6,anneauSol6,CH,LA,EC,vign,vols,init,porte,remp
 const CH6=(()=>{const {T,TAU,cl,lp,bz}=K6,
  PI=Math.PI,
  R=(c,p,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.stroke(p)};
-const ferL=(c,p,w,v,a,al)=>{const ux=-Math.sin(a),uy=-Math.cos(a),t=(k,e,col)=>{c.save();c.translate(ux*w*e,uy*w*e);R(c,p,w*k,col);c.restore()};c.lineCap='round';t(1.08,-.24,'rgba(7,4,16,'+.4*al+')');t(1,0,T('fer',v*.5));t(.74,.1,T('fer',v*.86));c.setLineDash([w*1.3,w*2.1,w*.6,w*2.9]);t(.4,-.14,T('rouille',.36,.62));c.setLineDash([]);t(.26,.24,T('fer',Math.min(1,v*1.4),.85))};
-const ferP=(c,p,w,v,a,al)=>{const ux=-Math.sin(a),uy=-Math.cos(a),t=(k,e,col,D,o)=>{c.save();c.translate(ux*w*e,uy*w*e);if(D){c.lineCap='butt';c.setLineDash(D.map(d=>d*w));c.lineDashOffset=(o+a*9)*w}R(c,p,w*k,col);c.restore()};c.lineCap='round';t(1.1,-.1,T('ombre',.02,.55*al));t(1,0,T('fer',v*.42));t(.8,.08,T('fer',v*.72));t(.5,.16,T('fer',v*1.02));
-  t(.46,-.2,T('rouille',.34,.75),[1.3,.7,.5,1.9,.9,1.1],0);t(.3,.02,T('rouille',.5,.6),[.5,1.4,.9,.6,.3,2.1],3);t(.16,-.3,T('rouille',.62,.6),[.3,.8,.6,1.7],1);t(.12,.12,T('ombre',.05,.6),[.14,.9,.1,1.6,.2,.5],2);t(.13,.3,T('fer',Math.min(1,v*1.75),.8),[1.1,.35,.6,1.5,.2,.7],4)};
-const fer=ferL,
- F_={},
- face=s=>{const k=s.toFixed(1);if(F_[k])return F_[k];const l=s*.95,h=s*.5,p=new Path2D();p.moveTo(-l+h,-h);p.lineTo(l-h,-h);p.arc(l-h,0,h,-PI/2,PI/2);p.lineTo(-l+h,h);p.arc(-l+h,0,h,PI/2,PI*1.5);p.closePath();return F_[k]=p},
- champ=(s,A,Z)=>{const p=new Path2D();p.moveTo(s*A,0);p.lineTo(s*Z,0);return p};
-const pose=(c,m,f)=>{c.save();c.translate(m[0],m[1]);c.rotate(m[2]);f();c.restore()};
-const tresse=(c,M,s,v,fer_)=>{const fer=fer_||ferL;const w=s*.34,al=c.globalAlpha;const z=M.saut||0;M.forEach((m,i)=>{if((i+z)%2)pose(c,m,()=>fer(c,champ(s,-.84,.84),w*1.12,v*.84,m[2],1))});M.forEach((m,i)=>{if(!((i+z)%2))pose(c,m,()=>fer(c,face(s),w,v,m[2],1))});
-  /* chaque maillon de champ ressort par-dessus son voisin de droite */M.forEach((m,i)=>{if((i+z)%2&&i<M.length-1)pose(c,m,()=>fer(c,champ(s,.2,.62),w*1.12,v*.84,m[2],0))})};
-function fil(c,P,s,v,o){o=o||{};v=v||.45;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=D[D.length-1],M=[];let n=Math.max(1,Math.round(tot/(s*1.56))),j=0,p0=tot/n/2,pas=tot/n;
-  /* o.ancre : point d'où l'on compte, o.ph : ce qui a défilé dans la main ; les maillons glissent, ils ne se resserrent pas */if(o.ph!=null){pas=s*1.56;p0=(D[o.ancre||0]-o.ph)%(2*pas);if(p0<0)p0+=2*pas;p0-=2*pas;n=Math.ceil((tot-p0)/pas)}
-  for(let i=0;i<n;i++){const d=p0+i*pas;if(d<0||d>tot){if(d<0)M.saut=i+1;continue}while(j<D.length-2&&D[j+1]<d)j++;const f=(d-D[j])/((D[j+1]-D[j])||1),A=P[j],B=P[j+1];M.push([lp(A[0],B[0],f),lp(A[1],B[1],f),Math.atan2(B[1]-A[1],B[0]-A[0])])}
-  if(o.pres)for(const [dx,dy,e,al] of [[7,13,.62,.16],[5,10,.5,.2],[3,7,.36,.26]]){c.strokeStyle='rgba(5,3,12,'+al+')';c.lineWidth=s*e*1.5;c.lineCap='round';c.lineJoin='round';c.beginPath();M.forEach((m,i)=>i?c.lineTo(m[0]+dx,m[1]+dy):c.moveTo(m[0]+dx,m[1]+dy));c.stroke()}if(o.sol!=null){c.fillStyle='rgba(5,4,10,.42)';for(const [x,y] of M){const h=o.sol-y;if(h>120)continue;c.beginPath();c.ellipse(x+3,o.sol+2,s*(1.25-h/260),s*.3,0,0,TAU);c.globalAlpha*=1;c.fill()}}
-  tresse(c,M,s,v,o.pres&&ferP);/* rongée : la rouille prend aux angles, jamais pareil */if(o.rouille){const r=rn(41);for(let i=0;i<M.length;i++)for(let k=0;k<4;k++){const [x,y,a]=M[i],de=(i+(M.saut||0))%2,u=(r()-.5)*(de?1.3:.9)*s,d=de?0:(r()<.5?-1:1)*s*.5;c.fillStyle=T('rouille',.3+.4*r(),.6);c.beginPath();c.ellipse(x+Math.cos(a)*u-Math.sin(a)*d,y+Math.sin(a)*u+Math.cos(a)*d,s*(.1+.2*r()),s*(.07+.06*r()),a,0,TAU);c.fill()}}return M}
-const pts=(L,n)=>{const P=[];for(let i=0;i<=n;i++)P.push(bz(L,i/n).slice(0,2));return P};
-function tour(c,L,s,v){const Q=pts(L,24),p=new Path2D();Q.forEach((q,i)=>i?p.lineTo(q[0]+s*.25,q[1]+s*.45):p.moveTo(q[0]+s*.25,q[1]+s*.45));c.lineCap='butt';c.lineJoin='round';R(c,p,s*2,'rgba(5,3,10,.3)');R(c,p,s*1.35,'rgba(5,3,10,.5)');
-  let l=0;for(let i=1;i<Q.length;i++)l+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);const n=Math.max(3,Math.round(l*PI/2/(s*1.56)))|1,w=s*.34,M=[];
-  for(let i=0;i<n;i++){const th=((i+.5)/n-.5)*PI,u=(Math.sin(th)+1)/2,q=bz(L,u),a=bz(L,Math.max(0,u-.03)),b=bz(L,Math.min(1,u+.03));M.push([q[0],q[1],Math.atan2(b[1]-a[1],b[0]-a[0]),Math.cos(th)])}
-  for(const f of [1,0])M.forEach((m,i)=>{if(i%2!==f)return;pose(c,m,()=>{c.scale(Math.max(.3,m[3]),1);const V=v*lp(.5,1,m[3]);f?fer(c,champ(s,-.84,.84),w*1.12,V*.84,m[2],1):fer(c,face(s),w,V,m[2],1)})})}
-const maille=(c,x,y,a,s,v,f,p)=>pose(c,[x,y,a],()=>(p?ferP:fer)(c,f?face(s):champ(s,-.84,.84),s*.34*(f?1:1.12),v,a,1));
+const {maille,fil,tour,pts,fer,champ,tresse}=LB.chaine(T);
 function bras(c,E,H,a){const l=Math.hypot(H[0]-E[0],H[1]-E[1]);c.save();c.translate(E[0],E[1]);c.rotate(a);const X=u=>u*l,W=u=>lp(15.5,10,cl((u-.4)/.55));
   /* patte rivée dans la plaque, où le bout de la chaîne est pris */const pl=(x,y,w,h)=>{c.fillStyle='rgba(5,3,10,.55)';c.fillRect(x-w-1,y-h,w*2+3.4,h*2+2.6);c.fillStyle=T('fer',.2);c.fillRect(x-w,y-h,w*2,h*2);c.fillStyle=T('fer',.42,.8);c.fillRect(x-w,y-h,w*2,.9);for(const d of [-1,1]){c.fillStyle=T('fer',.05);c.beginPath();c.arc(x,y+d*(h-2),1.5,0,TAU);c.fill();c.fillStyle=T('fer',.55);c.beginPath();c.arc(x-.3,y+d*(h-2)-.4,.8,0,TAU);c.fill()}};
   pl(X(.36),0,3.4,6);tresse(c,[[X(.36)+4.5,1,.35],[X(.36)+10,3.4,.45]],3.6,.5);
@@ -700,7 +680,8 @@ const poignet=(G,n,coudeB)=>{const l=n==='loin',S=l?G.S2:G.S1,H=l?G.H2:G.H1,E=co
 function anneau(c,x,y,q,a,o){o=o||{};const A=o.part==='ar'?[PI,TAU]:o.part==='av'?[0,PI]:[0,TAU],w=q*.36;c.save();c.translate(x,y);c.rotate(a||0);c.scale(1,o.k||.62);const p=new Path2D();p.arc(0,0,q,...A);const sh=new Path2D();sh.arc(q*.06,q*.16,q,...A);c.lineCap=o.part?'butt':'round';R(c,sh,w*1.2,'rgba(5,3,10,.5)');fer(c,p,w,o.part==='ar'?.26:.46,a||0,1);
   /* le nom effacé */for(let i=0;i<5;i++){const z=.5+i*.36;if(o.part==='ar')break;c.strokeStyle=T('fer',i===2||i===3?.24:.12);c.lineWidth=1.2;c.beginPath();c.moveTo(Math.cos(z)*q*.88,Math.sin(z)*q*.88);c.lineTo(Math.cos(z+.06)*q*1.1,Math.sin(z+.06)*q*1.1);c.stroke()}c.restore()}
 K6.chaine=(c,L,s,n,v)=>{const d=Math.hypot(L[3][0]-L[0][0],L[3][1]-L[0][1]);if(s===8&&d<100&&(n===8||n===9)){tour(c,L,7,v*.95);/* le maillon qui porte l'anneau ; couché, l'anneau tient au dernier maillon */if(L[2][0]>L[0][0]+35){const b=bz(L,.4);maille(c,b[0]-1,b[1]+7,1.57,6.5,.46,1)}return}fil(c,pts(L,40),s*.92,v,s===7.4&&Math.abs(L[3][1]-L[2][1])<8?{sol:L[3][1]+3}:{})};
-return{ferL,ferP,face,champ,fil,tour,bras,anneau,poignet,pts}})();
+const {fer:ferL,ferP,face}=LB.chaine(T);
+return{ferL,ferP,face,champ,maille,fil,tour,bras,anneau,poignet,pts}})();
 const K7=(()=>{const {R,T,cl}=K6;
 Object.assign(R,{
   ivoire:['#15172b','#343852','#666980','#9f9ca2','#d2c8b8','#f1e8d5','#fffdf5'],
@@ -2197,7 +2178,7 @@ const EP={/* la hache tombe d'en haut, revient d'estoc, puis la pointe se plante
 const PG=h=>[[h-.5,{x:-22,y:-150,hx:-14,hy:-150,a:.14,ra:.02,bx:10,by:8,v:.6}],[h-.26,{x:-14,y:-152,a:.18,bx:13}],[h,{x:-104,y:-146,hx:6,hy:-140,a:-.3,ra:.1,bx:-24,by:15,v:1.1},'vif'],[h+.14,{x:-98,y:-144}]];
 const FO=h=>[[h-.62,{hx:38,hy:-128,a:.13,bx:10,by:8,x:-54,y:-140,ra:-.05,v:.7}],[h-.36,{hx:54,hy:-92,a:.1,by:18}],[h-.17,{hx:-52,hy:-86,a:-.32,bx:-18,by:24,x:-60,y:-126,ra:.14,v:1.1},'vif'],[h+.14,{hx:-60,hy:-76,a:-.34,by:27}],[h+.42,{hx:-30,hy:-112,a:-.08,by:12,x:-62,y:-132}]];
 function chaineE(c,G,t,h){const u=t-h,b=u<-.2?0:u<.3?Math.pow(w(u,-.2,.13),.85):1-sm(w(u,.3,.8));if(b<=.02)return;const q=corpsE(G,t),M=q.main2,x0=M[0]-60,X=lp(x0,-160,b),P=[],n=44,sy=GY+1;for(let i=0;i<=n;i++){const v=i/n;if(v<.2){const p=bz([M,[M[0]-16,M[1]+(sy-M[1])*.6],[x0+6,sy-8],[lp(x0,X,.14)-8,sy]],v/.2);P.push([p[0],p[1]])}else{const k=(v-.2)/.8,x=lp(lp(x0,X,.14)-8,X,k);P.push([x,sy-Math.max(0,Sn(k*15-u*24))*13*(.35+.65*k)*(1-sm(w(u,.3,.7)))])}}
- fil(c,P,13,.4,GY);/* l'ombre court sur les maillons */bande(c,v=>{const p=surP(P,v);return[p[0],p[1]-5+4*Sn(v*30-t*20)]},0,1,9,OB.slice(1),.75,40);const x=P[n][0];if(u<.2)for(let i=0;i<5;i++){const d=u+.15-i*.055;if(d>0&&d<.3)traits(c,[lp(PX-60,-160,cl(w(-.15+i*.055,-.2,.13))),GY+2],d*1.4,8,250,241+i,-.6,1.5,[OB[3],OB[4]],700)}}
+ fil(c,P,13,.52,{pres:1,sol:GY+9});/* l'ombre court sur les maillons */bande(c,v=>{const p=surP(P,v);return[p[0],p[1]-5+4*Sn(v*30-t*20)]},0,1,9,OB.slice(1),.75,40);const x=P[n][0];if(u<.2)for(let i=0;i<5;i++){const d=u+.15-i*.055;if(d>0&&d<.3)traits(c,[lp(PX-60,-160,cl(w(-.15+i*.055,-.2,.13))),GY+2],d*1.4,8,250,241+i,-.6,1.5,[OB[3],OB[4]],700)}}
 const nappeO=(c,t,t0,t1,k,dev)=>{const S=[PX-74,GY-8,1.2,20,1.8],u=t-t0+RY.part+FL.D[0];if(u>RY.part&&t<t1+1.2){nappeM(c,S,u,t1-t0+RY.part+FL.D[0]-.18,k,dev)}};
 function lambeaux(c,p,d,n,sd,r){if(d<0)return;const cape=r==='ivoire',m=cape?6:4;
  if(!cape)for(let i=0;i<3;i++){const v=[(HZ(i,sd)-.3)*260,-(150+160*HZ(i,sd+1))],T1=.62+.2*HZ(i,sd+2),e=Math.min(d,T1),so=GY+5+10*HZ(i,sd+3),k=e/T1,x=p[0]+v[0]*e,y=p[1]+v[1]*e+(so-p[1]-v[1]*T1)*k*k;EF.caillou(c,i,x,y,d<T1?d*9+i:.2*i,.42,d<T1?0:1)}
