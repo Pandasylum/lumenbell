@@ -6,6 +6,7 @@ Validé le 28 décembre 2026, 9 h 26 UTC, sur l'image avant/après : « Tout le 
 
 - Rien ne pend plus sous sa main pendant le lancer : c'est la même chaîne, du poing à l'anneau de l'épaule.
 - La chaîne est prise dans une platine et un anneau (`LB.chaine.de`), au ton de l'épaulière. Les maillons du dos et ceux de la main passent tous dans l'anneau. Même attache dans les trois parties de la phase III.
+- Quand ses deux mains tiennent la hallebarde, le bout de devant passe sous sa cubitière et suit son bras, même quand il saute (trouvé au contrôle, ajouté après l'accord).
 - Rages et ultime : à la place du tube violet, deux bras de l'Umbryn (`K6.ruban`, la pièce commune du C6) s'enroulent autour de la vraie chaîne, devant et derrière elle.
 - L'esprit noirci garde ses plis, son armure et un bord de lune ; sa tête se fond dans l'ombre du col.
 
