@@ -2,7 +2,7 @@
    Ses habits sont ceux de la fin de la phase I (AV.porte 2) : chemise à nu, tunique déchirée, tabard fendu, reste de capuche, cape sans traîne.
    Repère : X du crâne (0) aux semelles (190), Y 0 au milieu du matelas, vers le haut négatif ; le bord proche du lit est à 8. Trois pièces cuites : dessous (cape, jambes, jupe), buste (chemise, bras, mains), tete.
    COUCHE5.pose(c, x, y, s, k, t) : k son souffle, 1 vivant, 0 il ne respire plus. */
-const COUCHE5=(()=>{const {T,TAU,piece,etoffe,galon,volume,ombre,ligne,brise,lisse,poly,bz,lp,cl,rn,lg}=K5,{cale}=DZ;
+const COUCHE5=(()=>{const {T,TAU,piece,etoffe,volume,ombre,ligne,brise,lisse,poly,bz,lp,cl,rn,lg}=K5,{cale}=DZ,galon=LB.laiton(T).filet;
 /* une mèche : pleine à la racine, effilée au bout, son fil de lumière du côté du jour */
 const meche=(c,P,w,v)=>{const N=12,A=[],Z=[],G=[];for(let i=0;i<=N;i++){const k=i/N,q=bz(P,k),e=bz(P,Math.min(1,k+.03)),b=bz(P,Math.max(0,k-.03)),l=Math.hypot(e[0]-b[0],e[1]-b[1])||1,W=w*Math.pow(Math.sin(Math.PI*(.18+.82*k)),.8),n=[(e[1]-b[1])/l,-(e[0]-b[0])/l];A.push([q[0]+n[0]*W,q[1]+n[1]*W]);Z.push([q[0]-n[0]*W,q[1]-n[1]*W]);if(i&&i<N)G.push([q[0]+n[0]*W*.35,q[1]+n[1]*W*.35])}poly(c,[...A,...Z.reverse()],T('poil',v));ligne(c,G,T('poil',Math.min(1,v+.28)),.8)};
 /* une nappe de mèches : la famille L les conduit, du jour (haut) à l'ombre (bas) ; longueurs et bouts inégaux, les plus hautes par-dessus */
