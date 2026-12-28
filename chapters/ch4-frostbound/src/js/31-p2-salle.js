@@ -36,7 +36,7 @@ const remplage=()=>LB.cacheLayer(RZ.s+60,RZ.s+60,x=>{x.translate(-RZ.x+30,-RZ.y+
     /* deux ordres : les claveaux du dehors, puis un tore plus clair au bord des vitres */an(26,RO.R+6,RO.R+23.4,.17,.22);x.strokeStyle=T('pierre',0,.6);x.lineWidth=3;x.beginPath();x.arc(RO.x,RO.y,RO.R+7.4,0,TAU);x.stroke();an(36,RO.R-.4,RO.R+6.4,.36,.24);
     
     /* neige prise sur l'arc, glaçons dessous */
-    const nv=(e,v,w)=>{x.fillStyle=T('neige',v);x.beginPath();for(let q=0;q<2;q++)for(let i=0;i<=18;i++){const k=q?18-i:i,a=Math.PI*(1.2+.6*k/18),h=q?RO.R+20-e:RO.R+20+w*Math.sin(Math.PI*k/18)*(.75+.25*Math.sin(k*2.3));x[q||i?'lineTo':'moveTo'](RO.x+Math.cos(a)*h,RO.y+Math.sin(a)*h)}x.fill()};nv(5,.45,11);nv(1,.96,10);
+    LB.matiere.enneige(x,Array.from({length:19},(_,k)=>{const a=Math.PI*(1.18+.64*k/18);return[RO.x+Math.cos(a)*(RO.R+21),RO.y+Math.sin(a)*(RO.R+21)]}),{h:11,lap:8,fin:40,pente:[.5,.95],coule:5,cote:-1,sd:27});
     for(let i=0;i<20;i++){const a=Math.PI*(1.2+.6*i/19),X=RO.x+Math.cos(a)*(RO.R-1),Y=RO.y+Math.sin(a)*(RO.R-1),l=7+((i*7)%9)*2.4;poly(x,[[X-2.8,Y-2],[X+2.8,Y-2],[X,Y+l]],T('glace',.44));poly(x,[[X,Y-2],[X+2.8,Y-2],[X,Y+l]],T('glace',.9))}},{k:Math.min(LB.dpr,1.6)});
 /* ---------- la salle ---------- */
 const cla=(x,y)=>Math.max(0,1-Math.hypot((x-RO.x)/1.2,(y-RO.y-20))/430);                     /* clarté tombée de la rosace */
@@ -61,7 +61,7 @@ function claveaux(c,q,pt,n,e0,e1,v,dv,l){for(let i=0;i<n;i++)bloc(c,(u,z)=>pt(le
 const droit=(c,q,x,y,w,h,v,s)=>bloc(c,(u,z)=>[x+w*u,y+h*(1-z)],w,h,v,q,s);
 const ogive=(x0,x1,top,b)=>{const m=(x0+x1)/2,h=(x1-x0)*.62;return new Path2D(`M${x0} ${b}V${top+h}Q${x0+(m-x0)*.08} ${top+h*.34} ${m} ${top}Q${x1-(x1-m)*.08} ${top+h*.34} ${x1} ${top+h}V${b}Z`)};
 /* l'emblème taillé en creux dans la clé de voûte, même pierre : bord bas droit éclairé, haut gauche dans l'ombre, un peu de givre dans les arêtes */
-/* le signe des Frères, creusé au ciseau : le fond, l'ombre que jette la lèvre du haut, le jour pris par celle du bas ; aucun filet régulier */
+/* le signe des Frères, creusé au ciseau : le fond, l'ombre que jette la lèvre du haut, le jour pris par celle du bas ; aucun filet régulier ; dessin à part de LB.signe, gardé par Kevin le 28 déc. 2026 */
 function sculpte(c,x,y){const M=[[-5.4,7.4],[-6.2,-3.8],[.2,-11.2],[6.3,-4.1],[5.2,7.1]].map(([a,b])=>[x+a,y+b]),I=[[-3,4.9],[-3.7,-2.7],[.1,-7.3],[3.9,-2.9],[3,4.8]].map(([a,b])=>[x+a,y+b]),f=(i,v)=>{const j=(i+1)%5;poly(c,[M[i],M[j],I[j],I[i]],T('pierre',v))};
   /* une rigole en V : ses pans, chacun à son ton */f(0,.08);f(1,.05);f(2,.13);f(3,.24);f(4,.5);poly(c,I,T('pierre',.3));poly(c,[I[1],I[2],[x+.4,y-4.6],[x-2.6,y-1.6]],T('pierre',.24));
   poly(c,[[x-1.3,y-3.6],[x+1.1,y-4],[x+1.3,y+2.9],[x-1.1,y+3.2]],T('pierre',.07));poly(c,[[x+.3,y-3.8],[x+1.1,y-4],[x+1.3,y+2.9],[x+.5,y+3]],T('pierre',.4));

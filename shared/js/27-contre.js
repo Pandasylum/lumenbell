@@ -1,5 +1,5 @@
 /* ---------- LB.contre : les contres communs (planche docs/planches/contres-communs.html, validée le 23 décembre 2026) ----------
-   Garde, arrêt simple, arrêt parfait, éclats gardés, rayon de la lanterne, coup porté, dôme, dôme brisé, et le corps du Veilleur pendant la garde, le dôme et la grande foudre.
+   Garde, arrêt simple, arrêt parfait, rayon de la lanterne, coup porté, dôme, dôme brisé, et le corps du Veilleur pendant la garde, le dôme et la grande foudre.
    Aplats peints de LB.fx : ni dégradé, ni contour au trait, ni halo. Bleu = garde ; or = lumière rendue ; ambre = fatigue (violet avec l'option daltonien).
    Les chapitres gardent leurs appels : LB.drawBlock, LB.drawDome, LB.domeCrush, LB.lanternBeam, LB.impact.draw, LB.parfait. Aucun état ni durée du jeu n'est touché.
    Suivi : LB.parfait.arret (tout arrêt réussi) appelle note() ; la garde ou le dôme en cours reçoit le coup, le corps suit (20-watcher.js), et LB.parfait.draw appelle finit(),
@@ -50,12 +50,6 @@ LB.contre=(()=>{
 
   /* ---- 2. l'arrêt : simple, il encaisse (le coup s'écrase et ricoche) ; parfait, il renvoie (la lumière claque vers l'avant). (x, y) point du coup ; u secondes ; sol y du sol */
   const arret=(c,x,y,u,o)=>LB.matiere.choc(c,x,y,u,Object.assign({ec:LB.matiere.rampe(MATC())},o));
-
-  /* ---- 3. l'éclat gardé : un cristal de lumière à facettes, qui tourne vraiment sur lui-même. terne : la série est rompue */
-  const CR=['#ffffff','#fff3c8','#ffdd8c','#f0a63e'],CT=['#b9ad93','#8d8068','#6b604f','#4a4336'];
-  function cristal(c,x,y,r,rot,te,inc){if(NO)r*=.7;const T=te?CT:CR,C=Math.cos(inc||0),S=Math.sin(inc||0),p=(a,b)=>[x+a*C-b*S,y+a*S+b*C],N=5,H=1.5*r,q=.72*r,hb=p(0,-H),bb=p(0,H*.92);
-    for(let f=0;f<2;f++)for(let j=0;j<N;j++){const a=rot+j*TAU/N,b=a+TAU/N,m=(a+b)/2,z=Math.sin(m);if((z>0)!==!!f)continue;const A=p(Math.cos(a)*q,Math.sin(a)*q*.24-r*.12),D=p(Math.cos(b)*q,Math.sin(b)*q*.24-r*.12),l=.5+.5*Math.cos(m+2.2),k=f?(l>.8?0:l>.5?1:l>.2?2:3):3;poly(c,[hb[0],hb[1],A[0],A[1],D[0],D[1]],T[k]);poly(c,[bb[0],bb[1],A[0],A[1],D[0],D[1]],T[Math.min(3,k+1)])}
-    if(!te){const g=Math.pow(Math.max(0,Math.sin(rot*1.3)),14);if(g>.05)FX.etoile(c,hb[0]+r*.3,hb[1]+r*.7,r*1.5*g,4,.4,'#ffffff',.3)}}
 
   /* ---- 4. le rayon de la lanterne (LB.matiere.jet) : A, B points, w épaisseur du jeu, al 0 à 1, t horloge */
   const rayon=(c,A,B,w,al,t)=>LB.matiere.tenu(c,A,B,w,al,t);
@@ -170,4 +164,4 @@ LB.contre=(()=>{
   LB.DOME_CRUSH=.8;   /* durée du dôme brisé (s) */
   LB.domeCrush=(c,x,y,r,u,o)=>brise(c,x,y,r,u,{bleu:o&&o.bleu,profil:o&&o.profil,ca:o&&o.ca!=null?o.ca:D?D.ca:-.5,dal:LB.access.get('dalton')});
   LB.impact.draw=(c,d,p,k,seed)=>coup(c,d,p,k,seed||0,.12);
-  return{novice,garde,arret,cristal,rayon,coup,dome,brise,jet,poudre,corpsGarde,corpsTir,corpsFoudre,corpsDome,note,finit,orage,tient,corps,veilleur,relache(){relache=now()},reset(){BL=D=H=F_=null;AR.length=0}}})();
+  return{novice,garde,arret,rayon,coup,dome,brise,jet,poudre,corpsGarde,corpsTir,corpsFoudre,corpsDome,note,finit,orage,tient,corps,veilleur,relache(){relache=now()},reset(){BL=D=H=F_=null;AR.length=0}}})();

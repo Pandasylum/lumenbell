@@ -33,6 +33,7 @@ js/29-matiere-eau.js
 js/29-matiere-plante.js
 js/29-matiere-foudre.js
 js/29-matiere-glace.js
+js/29-matiere-neige.js
 js/29-matiere-vortex.js
 js/29-matiere-poussiere.js
 js/29-matiere-nappe.js

@@ -111,7 +111,7 @@ const tete=()=>LB.cacheLayer(TX[2],TX[3],c=>{c.translate(-TX[0],-TX[1]);
   /* bord du capuchon : un galon de laiton terni */
   {const G=[[652,192],[678,192],[694,212],[696,236],[686,258],[658,268]];ligne(c,G,T('gel',.05),5.8);K4.OR.filet(c,G,4.4,.5,null,{sd:5})}
   /* neige sur le capuchon */
-  c.fillStyle=T('neige',.48);lisse(c,[[656,190],[672,175],[698,169],[730,166],[752,158],[748,168],[724,176],[700,180],[678,186]],1);c.fill();c.fillStyle=T('neige',.98);lisse(c,[[660,185],[676,173],[700,166],[730,163],[748,157],[728,170],[700,174],[680,179]],1);c.fill();
+  LB.matiere.enneige(c,[[656,186],[668,176],[680,171],[694,168],[728.5,163],[746,157.5],[760,152],[774,150]],{h:4.6,lap:7,fin:14,sd:51});
   glacons(c,774,794,160,16,8,6)},{k:kM(1.8)});
 /* le visage revenu : les mêmes traits, au jour, yeux clos */
 const visage=()=>LB.cacheLayer(80,90,c=>{c.translate(-630,-190);traits(c,1)},{k:kM(1.8)});
@@ -128,7 +128,7 @@ function barbe(c,t,sl){BARBE.forEach((q,i)=>{const s=Math.sin(t*.8+i*.7)*2.4-sl*
 const PX=[664,226,150,130];
 const pele=()=>LB.cacheLayer(PX[2],PX[3],c=>{c.translate(-PX[0],-PX[1]);const L=[[[684,250],[680,272],[676,292],[676,306]],[[704,246],[708,276],[704,300],[706,326]],[[724,238],[746,268],[742,300],[748,336]],[[744,232],[782,254],[784,288],[794,320]]];
   c.save();c.translate(2,3);c.globalAlpha=.32;c.fillStyle='#040a22';c.beginPath();c.moveTo(684,250);c.quadraticCurveTo(676,280,676,306);c.quadraticCurveTo(712,338,748,336);c.quadraticCurveTo(774,332,794,320);c.quadraticCurveTo(784,262,744,232);c.fill();c.restore();
-  etoffe(c,L,5,{seed:52,v:u=>.56-.24*u,pt:15,gel:.3,ar:2.2,f:1});c.fillStyle=T('neige',.5);lisse(c,[[738,232],[760,238],[782,258],[790,284],[778,268],[762,252],[744,244]],1);c.fill();c.fillStyle=T('neige',.98);lisse(c,[[738,230],[762,236],[782,255],[789,276],[774,260],[758,246],[744,239]],1);c.fill()},{k:kM(1.8)});
+  etoffe(c,L,5,{seed:52,v:u=>.56-.24*u,pt:15,gel:.3,ar:2.2,f:1});LB.matiere.enneige(c,[[737,232],[751,233],[765,239],[778,250],[787,266]],{h:3.6,lap:7,fin:9,pente:[.25,.85],sd:53})},{k:kM(1.8)});
 /* la main qui écrit : longue, osseuse ; pouce et index pincent la hampe, les autres doigts se replient. Repère : poignet à droite, plume en (-7,4) */
 const doigt=(c,P,w,v)=>{for(let i=0;i<P.length-1;i++){c.strokeStyle='#050b22';c.lineWidth=w*2+1.1;c.lineCap='round';c.beginPath();c.moveTo(P[i][0],P[i][1]);c.lineTo(P[i+1][0],P[i+1][1]);c.stroke()}
   for(let i=0;i<P.length-1;i++)SC4.os4(c,P[i],P[i+1],w*(1-.16*i),w*(.86-.22*i),v);const a=P[P.length-2],b=P[P.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=(b[0]-a[0])/l,y=(b[1]-a[1])/l;poly(c,[[b[0]-x*4-y*w*.7,b[1]-y*4+x*w*.7],[b[0]-x*4+y*w*.7,b[1]-y*4-x*w*.7],[b[0]+x*5,b[1]+y*5]],T('encre',.04))};
