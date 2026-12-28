@@ -141,7 +141,7 @@ LB.cacheLayer=(w,h,draw,o)=>{
   const paint=e=>{const x=e.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x)};paint(c);
   if(LB.mem){LB.mem.watch(c);if(!o.jet)LB.mem.keep(c,paint)}return c;   
 };
-LB.COMMON=['lang','snd','mus','help','tuto','feats','feats-tours','touches','ecran','bg','shake','flash','deux','dalton'];
+LB.COMMON=['lang','snd','mus','help','tuto','feats','feats-tours','feats-suite','touches','ecran','bg','shake','flash','deux','dalton'];
 LB.OLD_KEYS={'lb-lang':['pn-lang','eb-lang'],'lb-snd':['db-optSnd'],'lb-mus':['db-optMus'],'lb-help':['db-optHelp']};
 LB.id='';LB.old={};LB.oldPrefix=[];
 LB.key=name=>LB.COMMON.includes(name)?'lb-'+name:'lb-'+LB.id+'-'+name;
@@ -3596,6 +3596,7 @@ function read(){try{const o=JSON.parse(LB.store.get(LB.key('feats'),'{}'));retur
 const save=s=>LB.store.set(LB.key('feats'),JSON.stringify(s));
 const DEF_TOURS=3,chapIci=()=>+(/^ch(\d)/.exec(LB.id||'')||[0,0])[1];
 const tours=()=>Math.max(DEF_TOURS,chapIci(),+LB.store.get(LB.key('feats-tours'),DEF_TOURS)||0);
+const suite=()=>tours()<7&&LB.store.get(LB.key('feats-suite'),'0')==='1';
 const CHAPS=()=>Array.from({length:tours()},(_,i)=>i+1);   // chapitres sortis
 const ouvert=f=>!(parseInt(f.id,10)>tours());
 const PAR_CHAP=['fin','hard','trial'];   // compteurs « un palier par chapitre »
@@ -3665,7 +3666,7 @@ const rire=k=>{const id=RIRE[RUN.ch+':'+k];if(id)LB.feats.unlock(id)};
 let cafe=0;
 const carillonDu=()=>tours()>=7;
 function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
-  const full=LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
+  const full=!suite()&&LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 LB.feats={state(){return read()},
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
@@ -3700,7 +3701,7 @@ LB.feats={state(){return read()},
   sync(){syncAll(false)},
   toast(id){Q.push(id);pump()},
   busy:null,
-  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(true)}return tours()},
+  tours(n,reste){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));LB.store.set(LB.key('feats-suite'),reste?'1':'0');syncAll(true)}return tours()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},

@@ -239,6 +239,11 @@
   }
  },
  "neuves": {
+  "site/src/js/09-hub-septieme.js#tour7": {
+   "date": "2026-12-25",
+   "mots": "début un peu plus rapide je pense, mais !!! parft !!!",
+   "decision": "docs/decisions/2026-12-25-hub-septieme-tour.md"
+  },
   "chapters/ch4-frostbound/src/js/34-p2-boss.js#poing": {
    "date": "2026-12-27",
    "mots": "le reste oui",
