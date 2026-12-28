@@ -1,7 +1,7 @@
 const veil=(c,x,t,col)=>LB.drawWatcher(c,x,452,'idle',t,{id:'p',lanternCol:col||'#ffe066'});
 const {ez,cl,lp}=K6;
 const VUES=[['Il le tient',''],['Il sort du puits','surgit'],['La cloche sonne','cloche'],['Seul face à lui','seul']];
-const corps=(c,s,o)=>{UM.draw(c,s);const p=UM.premier(c,s);UM.fils(c,s,p.att);UM.agrippe(c,s);UM.tetes(c,s)};
+const corps=(c,s,o)=>{UM.contact(c,s);UM.draw(c,s);const p=UM.premier(c,s);UM.fils(c,s,p.att);UM.agrippe(c,s);UM.tetes(c,s)};
 /* caméra : centre et zoom ; ne sort jamais du décor peint */
 const cam=(i,s)=>{const c=s.cy,t=s.t;let q=[480,270,1];if(i===1){const a=ez(cl((c-1.9)/4))*(1-ez(cl((c-11.8)/1.2))),b=ez(cl((c-6.4)/1)),d=ez(cl((c-9.3)/1.6)),z=lp(lp(1.75,1,a),1.2,b*(1-d));q=[lp(lp(620,480,a),530,b*(1-d)),lp(lp(400,270,a),215,b*(1-d)),z]}
   if(i===3){const a=ez(cl((c-1.2)/.7))*(1-ez(cl((c-2.9)/.9))),b=s.roi;q=[lp(480,410,a),lp(lp(270,330,a),248,b),lp(lp(1,1.5,a),.925,b)]}

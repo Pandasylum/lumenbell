@@ -5,11 +5,11 @@
   "zip": "build/out/the-first-bell-itch.zip",
   "sounds": {
     "accroche": "sommet",
-    "ailes": "phase1",
+    "ailes": "commun",
     "allumage": "phase1",
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
-    "ambiance-p3": "phase3",
+    "ambiance-p3": "sommet",
     "ancre-c2": "phase1",
     "baton-plante": "sommet",
     "bloquer": {
@@ -173,9 +173,28 @@
       "fichier": "musique-c7-p2",
       "groupe": "phase2"
     },
+    "musique-s-p1out": {"fichier": "musique-c7-s-p1out", "groupe": "phase2"},
+    "musique-s-p2in": {"fichier": "musique-c7-s-p2in", "groupe": "phase2"},
+    "musique-s-p2out": {"fichier": "musique-c7-s-p2out", "groupe": "phase2"},
+    "musique-s-p3in": {"fichier": "musique-c7-s-p3in", "groupe": "phase3"},
+    "musique-s-p3mid1": {"fichier": "musique-c7-s-p3mid1", "groupe": "sommet"},
+    "musique-s-p3in2": {"fichier": "musique-c7-s-p3in2", "groupe": "sommet"},
+    "musique-s-p3mid2": {"fichier": "musique-c7-s-p3mid2", "groupe": "sommet"},
     "musique-p3-1": {
       "fichier": "musique-c7-p3-1",
       "groupe": "phase3"
+    },
+    "musique-p3-1-rage": {
+      "fichier": "musique-c7-p3-1-rage",
+      "groupe": "p3ar"
+    },
+    "musique-p3-2": {
+      "fichier": "musique-c7-p3-2",
+      "groupe": "p3b"
+    },
+    "musique-p3-2-rage": {
+      "fichier": "musique-c7-p3-2-rage",
+      "groupe": "p3br"
     },
     "musique-p3-3": {
       "fichier": "musique-c7-p3-3",
@@ -200,7 +219,8 @@
     "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
-    "vent-froid": "phase1",
+    "pas": "commun",
+    "vent-froid": "commun",
     "verre-brise-c23": "heurts",
     "voix-c7-approche": "phase2",
     "voix-c7-tenir": "final",

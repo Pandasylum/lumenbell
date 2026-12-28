@@ -65,8 +65,8 @@ const TETE=(A,B,k)=>{const m=[lp(A[0],B[0],.45),Math.min(A[1],B[1])-46],v=1-k;re
 const renvoi=(c,o,d,H,puce)=>{const M=MAT[o.m],k=w(d,0,TV.vol),q=Math.pow(k,1.5),P=TETE(C,H,q),e=d-TV.vol;
   if(e<0){if(q>.02)for(let j=0;j<3;j++){const T=[];for(let i=0;i<=16;i++){const v=lp(Math.max(0,q-.42),q,i/16),p=TETE(C,H,v);T.push([p[0],p[1]+3*sin(v*22-d*40),RB*.8*Math.pow(i/16,1.3),i/16])}bande(c,T,M.av[j],[1,.7,.4][j],0,o.t)}
     VX4.noyau(c,o.m,P[0],P[1],RB,{seed:7,time:o.t*3});for(let j=0;j<NE;j++){const rr=RB*.86*Math.sqrt((j+.5)/NE),a=j*2.39996+d*16;puce(c,P[0]+cos(a)*rr,P[1]+sin(a)*rr*.86,a+1.6,.75+.5*HZ(j,9),1,j,1)}VX4.noyauDessus(c,o.m,P[0],P[1],RB,1,7);return}
-  if(e>.95)return;const u=e/.95,f=LB.fx;for(let j=0;j<3;j++)f.gerbe(c,H[0],H[1],Math.max(.001,u),[20,26,12][j],[150,120,90][j],M.ecl[j],5+j*4);
-  const z=(1-w(e,.1,.34))*Math.pow(w(e,-.02,.08),.6);if(z>0)FEU4.masse(c,H[0],H[1],46*z,o.t*2,{tons:[M.av[0],M.av[1],M.av[2],M.av[1]],n:12,fx:-.5,fy:-.5});
+  if(e>.95)return;const u=e/.95,f=LB.fx;for(let j=0;j<3;j++)f.gerbe(c,H[0],H[1],Math.max(.001,u),[20,26,12][j]*(o.m==='encre'?.35:1),[150,120,90][j],M.ecl[j],5+j*4);
+  const z=(1-w(e,.1,.34))*Math.pow(w(e,-.02,.08),.6);if(o.m==='encre')LB.matiere.creve(c,'encre',H[0],H[1],e,50,7,.6);else if(z>0)FEU4.masse(c,H[0],H[1],46*z,o.t*2,{tons:[M.av[0],M.av[1],M.av[2],M.av[1]],n:12,fx:-.5,fy:-.5});
   for(let j=0;j<NE;j++){const a=PI+(HZ(j,21)-.5)*3.6,v=150+230*HZ(j,22),x=H[0]+cos(a)*v*e,y=H[1]+sin(a)*v*e*.8+420*e*e-40*e;puce(c,x,y,a+e*8*(HZ(j,23)-.5),.7+.5*HZ(j,9),1-w(e,.45,.9),j,0)}};
 /* tout : o = {m matière, t, T coup, q {a, f} la charge, rel instant du relâcher réussi, tot instant du relâcher trop tôt, rate instant où il est touché, tenu, src point de chute, H tête du boss}. Rend [derrière, devant] */
 const vortex=(o,puce)=>{const Z=o.Z=TV[o.m],M=MAT[o.m],{t,T}=o,F=T-Z.ferme;o.al=1;o.p=0;

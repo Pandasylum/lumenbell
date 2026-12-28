@@ -5,6 +5,7 @@ Assemble le dessin (build.py --code), n'en garde que ce que les plans appellent 
 C7FI est une fonction : 80-cine.js la construit quand un film commence et la lâche quand il finit, avec tous ses calques.
 Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer."""
 import sys,subprocess,pathlib,tempfile,re,shutil
+from c7_attaches import attaches
 R=pathlib.Path(__file__).resolve().parents[1];C7=R/'chapters/ch7-the-first-bell';S=R/'docs/planches/src-c7-films';T=pathlib.Path(tempfile.mkdtemp())
 def un(s,x,y,n=1):
     assert s.count(x)==n,(s.count(x),x[:90]);return s.replace(x,y)
@@ -42,6 +43,6 @@ const g=new Set(),v=["I7","rends","APPELS"];while(v.length){const x=v.pop();if(X
 fs.writeFileSync(O,U.filter(u=>g.has(u)).map(u=>u.t).join('\\n'))''',T/'tout.js',T/'brut.js',R/'tools/c6_arbre.js','VH,ET,UM,VI,SA,PO,FA'],check=True)
 out=C7/'src/js/62-films-dessin.js'
 subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7FI','--titre',"les films : l'intro, l'entrée de la phase I, les trois fins",'--source','tools/c7_films.py','--planche','docs/planches/src-c7-films',T/'brut.js',out,'I7,rends,APPELS'],check=True)
-s=out.read_text(encoding='utf-8');s=un(s,"const C7FI=(()=>{'use strict';","const C7FI=IM=>{'use strict';");assert s.rstrip().endswith('})();');s=s.rstrip()[:-5]+'};\n';out.write_text(s,encoding='utf-8')
+s=out.read_text(encoding='utf-8');s=un(s,"const C7FI=(()=>{'use strict';","const C7FI=IM=>{'use strict';");assert s.rstrip().endswith('})();');s=s.rstrip()[:-5]+'};\n';out.write_text(attaches(s),encoding='utf-8')
 for p in sorted((S/'pieces').glob('*.webp')):
     if re.fullmatch(r'c(?!25)\d\d|m6\w+|f2\w+|f4t4|b2\w+',p.stem):shutil.copyfile(p,C7/'images'/('film-'+p.name))

@@ -16,6 +16,8 @@ function drawAura3(o,t){
 }
 /* Le Colosse du Clocher : le COLOSSE de la phase I (poses et effets de la maquette, voir 46-p3-boss.js) ; bossPose3 reste appelée à chaque image
    (cris, secousses, vapeur) et donne les mains des attaques absentes de la maquette. Les blessures de la seconde vie sont les fissures peintes du COLOSSE. */
+/* ce qui est cassé sur lui à cet instant : le combat et ses deux ultimes lisent le même état */
+const casse3=()=>({brise:R.hornAt!=null&&R.time>=R.hornAt+CN3.brise?1:0,enclume:COL3.foudre1!=null&&R.time>=COL3.foudre1+CN3.enclume});
 function drawBoss3(){
   const rip=RIP.p3();
   GST.suit(R,3);
@@ -26,7 +28,7 @@ function drawBoss3(){
   const wd=R.healed?(R.wdAt==null?1:clamp01((R.time-R.wdAt)/.8)):0;
   /* première foudre : la grande enclume de l'épaule cède ; regain de vie : les ailes sont rongées puis retombent ; première foudre de la seconde vie : la grande corne se brise */
   const rT=R.healed?(R.wdAt!=null?R.wdAt:-99):null,ronge=rT!=null&&t>=rT+CN3.ronge,tombe=ronge?k3ez((t-rT-CN3.tombe[0])/CN3.tombe[1]):0;
-  const brise=R.hornAt!=null&&t>=R.hornAt+CN3.brise,enclume=COL3.foudre1!=null&&t>=COL3.foudre1+CN3.enclume;
+  const {brise,enclume}=casse3();
   if(ob.flip){ctx.save();ctx.translate(bx,0);ctx.scale(-1,1);ctx.translate(-bx,0)}
   /* ombres de contact : une sous chaque pied (le pied arrière, dessiné plus haut pour la perspective, a la sienne) et une ombre douce entre les deux */
   if(dy>-60)GST.ombres(ctx,{fx:o.fx,fl:o.fl,fa:o.fa,nx:o.nx,nl:o.nl,na:o.na,plie:o.plie},bx+C3X+o.dx,DECK,C3,1-k3cl(-dy/60));

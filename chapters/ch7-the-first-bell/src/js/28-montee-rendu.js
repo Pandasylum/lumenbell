@@ -12,7 +12,7 @@ function tenusM(){const M=S.m,p=M.p,m=p.m,s=heureM()-p.t,e=borne((gt-(M.kt||0))/
     if(g.k==='relâcher'){const T=g.a0+LB.TENIR_T.grace;g.re=g.res||h&&h.pris!=null?0:Math.pow(borne((s-T+.24)/.24),1.6)*(1-g.kv)}
     if(g.k==='tenir'&&(kd==null||s>g.a0-1))kd=g.kv}
   return kd}
-function peintM(c,t){const M=S.m,k=c.canvas.width/W,calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake'),sh=fixe?0:S.shake,Q=M.Q;c.setTransform(k,0,0,k,0,0);
+function peintM(c,t){lanternes7();const M=S.m,k=c.canvas.width/W,calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake'),sh=fixe?0:S.shake,Q=M.Q;c.setTransform(k,0,0,k,0,0);
   LB.mem.use('montee');if(M.film){peintFilm(c);return}if(M.pas){peintPas(c,t+3);return}if(!Q||!IMAGES.pret(M.k+1)){c.fillStyle='#04050f';c.fillRect(0,0,W,H);return}
   const T=heureM();let kd=null;
   if(M.p){domes7();kd=tenusM();const p=M.p,g=M.leve&&M.leve.g,L=M.L.map(l=>{const o=Object.assign({},l);for(const n of ['t','t1','ap','casse','tp'])if(o[n]!=null&&o[n]<LOIN)o[n]-=p.t;if(o.k==='bloquer')o.t=o.ap+.11;if(l.g)o.tc=l.g.tc;return o});p.m.gv=p.m.g.concat(L)}

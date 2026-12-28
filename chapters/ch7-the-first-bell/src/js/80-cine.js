@@ -51,14 +51,15 @@ const FILM=(()=>{
   const fins=()=>{const n=nomFin();return FINS[n].map(([d,en,fr,o={}],i)=>{const D=d+(o.fin?FIN7.reste:0);return{d:D,net:1,en,fr,dit:o.dit||[[o.de||.5,o.fin||D-.5,3]],sons:o.sons,
     enter(st){if(st.mer){st.mer.stop(0,FIN7.mer);st.mer=null}if(o.mer)st.joue.push(st.mer=son('mer'))},
     draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}heure=st.t;if(o.fin)mot(c,lt-o.fin)}}})};
-  return{intro:LB.cine.create({key:'intro',onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
-    {d:9.4,en:'No map showed this tower, yet all the others stood around it.',
+  return{/* bruitages : discrets sous la musique, qui porte déjà les cloches et le grondement de la brèche */
+  intro:LB.cine.create({key:'intro',son,onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
+    {sons:[['vent',.4,.45]],d:9.4,en:'No map showed this tower, yet all the others stood around it.',
      fr:"Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient.",draw:film(0)},
-    {d:8,en:'The order had never sent anyone there. Even the Priors avoided talking about it.',
+    {sons:[['ailes',5.6,.35]],d:8,en:'The order had never sent anyone there. Even the Priors avoided talking about it.',
      fr:"L'ordre n'y avait jamais envoyé personne. Même les Doyens évitaient d'en parler.",draw:film(1)},
     {d:8.6,en:'People said the first bell had rung there, and that all the others had learned from it.',
      fr:"On disait que la première cloche y avait sonné, et que toutes les autres avaient appris d'elle.",draw:film(2)},
-    {d:17.8,en:'The door is not locked. Up there, someone has been waiting a long time for it to open.',
+    {sons:[['vent',.2,.5],['pas',3.8,0.25],['pas',4.6,0.27],['pas',5.4,0.29],['pas',6.2,0.31],['pas',7.0,0.33],['pas',7.8,0.35],['pas',8.6,0.37],['pas',9.4,0.39],['pas',10.2,0.41],['pas',11.0,0.43],['pas',11.8,0.45],['pas',12.6,0.47],['pas',13.4,0.49],['pas',14.2,0.51],['pas',15.0,0.53],['pas',15.8,0.55]],d:17.8,en:'The door is not locked. Up there, someone has been waiting a long time for it to open.',
      fr:"La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse.",dit:[[5.800,12.200,2]],/* le chemin et la porte en vue ; partie avant qu'il arrive au bas de l'image */draw:film(3)},
     {d:6.500,en:'',fr:'',draw:film(4,(c,lt)=>LB.title(c,lt,.7,{col:CHAPTER.color,sub:_('Chapter ','Chapitre ')+LB.ROMAN[CHAPTER.n]+' · '+CHAPTER.title}))}]}),
     outro:LB.cine.create({tale:'outro',son,onStart(st){cours=st;FILMS7.charge('fins')},onEnd(){heure=cours=null;FILMS7.rend()},scenes:fins}),nomFin,cale,heure:()=>heure}})();

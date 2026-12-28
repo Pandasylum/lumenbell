@@ -17,6 +17,7 @@ js/14-umbryn-final.js
 js/14-umbryn2.js
 js/21-p1-tables.js
 js/22-montee.js
+js/27-lanternes.js
 js/28-montee-rendu.js
 js/29-passage.js
 js/31-p2-tables.js

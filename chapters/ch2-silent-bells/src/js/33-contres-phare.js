@@ -64,7 +64,7 @@ RIP.phare={E,C,GU:{E,C,part:[1.4,1.78]},voile:u=>sm(w(u,1.7,2.5)),zoom:[[.5,.015
  const brule=(i,j)=>FN+.42*(1-j/(NY-1))+.12*HZ(i*7+j,3);/* il brûle par le bas : ce qui reste pend toujours à la couronne */
  RIP.haub=()=>!!S.haub;
  /* ce qu'il en reste en haut du mât : des bouts rompus */
- RIP.haubR=(c,col)=>{for(let i=0;i<=6;i++){const x=40+196*i/6,l=16+44*HZ(i,91),dx=(98-x)*l/232+6*(HZ(i,92)-.5);c.lineCap='round';for(const[o,s,w_]of[[0,'#07131b',2.6],[1.1,'rgba('+col+',.34)',.9]]){c.strokeStyle=s;c.lineWidth=w_;c.beginPath();c.moveTo(x+o,-6);c.quadraticCurveTo(x+dx*.4+o+3,l*.5,x+dx+o,l);c.stroke()}}};
+ RIP.haubR=(c,col)=>{for(let i=0;i<=6;i++){const x=40+196*i/6,l=16+44*HZ(i,91),dx=(98-x)*l/232+6*(HZ(i,92)-.5);c.lineCap='round';DK.objets().corde(c,[[x,-8],[x+dx*.45+1.5,l*.5],[x+dx,l]],2.6,.32,i+3)}};
  RIP.pr2={H,E,C:[H],zoom:[[TL,.03],[TF,.03],[H,.09]],fin:RIP_T.pr2.fin,sec:u=>secs([TL,TF,H],[12,14,30])(u)+(u>TF&&u<FN?4:0),
   bras(u){if(u>3.2)return null;const a=sm(w(u,.05,.4)),b=eo(w(u,.56,.72)),d=sm(w(u,1,1.22)),z=eo(w(u,1.26,TF)),f=sm(w(u,2.3,3));return{staffA:lp(-1.42-.7*a+1.5*b-1*d+1.05*z,-1.42,f),lean:lp(-.2*a+.4*b-.36*d+.36*z,0,f)}},
   sol(c,u){EL.marque(c,[[640,454,70,7,9],[820,456,70,7,4]],u-H,1)},

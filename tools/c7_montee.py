@@ -145,15 +145,13 @@ js=un(js,"],b],Math.max(4,Math.round(Math.hypot(d,mou*1.3)/(13*k))),k)}","],b],M
 # les géants gardent leur dessin, pas leur chapitre : ce que la planche n'avait pas (sons, menus, HUD, succès, boucle), ils ne le touchent pas dans le jeu non plus
 js=un(js,"k in LB0?LB0[k]:NUL})};","k in LB0&&!SERVICES.has(k)&&!/^(to|from)Hub$/.test(k)?LB0[k]:NUL})};")
 js="const SERVICES=new Set('audio loop still prep PREP_T LOOP_T VERSION ui card hdr pause menu MENU_T input hud help helpOffer cue settings settingsPage tuto lecon leconBouton feats FEATS menuScene charte consigne touches affichage liste manette cloches apercu wardSym wardFx parfait scene hubEnd hubAgain'.split(' '));"+js
-# les six lanternes : sous les boutons de phase du jeu, que la planche n'avait pas
-js=un(js,"const x=480+(i-2.5)*31,y=19,","const x=480+(i-2.5)*31,y=72,")
 # les calques des géants : chacun suivait les écrans de son chapitre (p2, p3) et pouvait être rendu en plein combat ; ici, tous servent à la phase I, et changer de salle rend ceux de la précédente
 js,n=re.subn(r"LB\.mem\.set\(([^,]+),\{uses:.*?,free",r"SETM(\1,{uses:['p1'],free",js);assert n==5,n
 js="const RENDS={},SETM=(n,o)=>{RENDS[n]=o.free;return LB.mem.set(n,o)};"+js
 js=un(js,"for(const q in MEM)delete MEM[q];\n","for(const q in MEM)delete MEM[q];for(const n in RENDS)RENDS[n]();\n")
 # les six portraits : chacun se cuit quand sa salle s'ouvre (la planche les cuisait tous, 55 Mo), et rend ses calques avec elle
 js=un(js,"LI.forEach((p,i)=>{VC[i]={fond:fnd","const cuit=(p,i)=>({fond:fnd")
-js=un(js,"c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})}})}","c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
+js=un(js,"[p.n])},{k:3})}})}","[p.n])},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
 js="const PV7={};"+js
 js=un(js,"for(const n in RENDS)RENDS[n]();","for(const n in RENDS)RENDS[n]();for(const i in PV7){for(const q of Object.values(PV7[i]))LB.mem.zero(q);delete PV7[i]}")
 # le jaune de sa lanterne n'est écrit qu'une fois, dans la table du Veilleur
@@ -162,8 +160,9 @@ js=un(js,"lanternCol:'#ffe066'","lanternCol:LB.WATCHER_T.lantern.idle",6)
 js=un(js,"SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);","if(!o.pas)SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);")
 js=un(js,"if(LV&&LV.chute)veilleur(c,a,-9,[],{pose:'chute'});else if(mar)","if(o.pas);else if(LV&&LV.chute)veilleur(c,a,-9,[],{pose:'chute'});else if(mar)")
 js=un(js,"if(SA[k])SA[k].devant(c,()=>","if(SA[k]&&!o.pas)SA[k].devant(c,()=>")
-js=un(js,"jauge(c,L,pv0-Q.pv","if(!o.pas)jauge(c,L,pv0-Q.pv")
-js=un(js,"const MOT={ET:EJ,",(R/'docs/planches/src-c7-passage/passage.js').read_text(encoding='utf-8')+"const MOT={PS:{pose:PS.pose,etapes:PS.etapes,juste:PS.juste,image:PS.image,libere:PS.libere,garde:PS.garde,trajet:PS.trajet,cam:PS.cam,ou:PS.ou,sommet:PS.sommet},ET:EJ,")
+# les six lanternes et les PV de la planche : dans le jeu, c'est la barre du boss qui les porte (27-lanternes.js)
+js=un(js," const nl=o.nl==null?k:o.nl,L=[0,1,2,3,4,5].map(i=>i<nl?1:i===k?rl:0),pv0=o.pv==null?NI().pv:o.pv;jauge(c,L,pv0-Q.pv.reduce((n,h)=>n+w(t,h,h+.25),0),a,1)}","}")
+js=un(js,"const MOT={ET:EJ,",un((R/'docs/planches/src-c7-passage/passage.js').read_text(encoding='utf-8'),"/* les lanternes gagnées restent là ; au sommet, elles s'effacent */jauge(c,[0,1,2,3,4,5].map(i=>i<=k0?1:0),0,a,1-rc)","")+"const MOT={TE:COL.map(n=>K7.TE[n]),PS:{pose:PS.pose,etapes:PS.etapes,juste:PS.juste,image:PS.image,libere:PS.libere,garde:PS.garde,trajet:PS.trajet,cam:PS.cam,ou:PS.ou,sommet:PS.sommet},ET:EJ,")
 # ---------- 9. BOSS : un objet par chapitre, pour n'en garder que ce qui sert ----------
 i=js.index("const LB0=LB,BOSS={");js=js[:i]+"const LB0=LB;\n"+js[i+len("const LB0=LB,BOSS={"):]
 for n in range(1,7):
@@ -191,5 +190,7 @@ js=un(js,"const m=K6.R.fer;K6.R.fer=r;f();K6.R.fer=m","const m=K6.R.fer;K6.R.fer
 out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path(tempfile.gettempdir())/'c7-montee-brut.js'
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(js,encoding='utf-8');print('réuni :',len(js))
 subprocess.run(['node',R/'tools/c7_arbre.js',out,C7/'src/js/10-montee.js',RACINES],check=True)
+from c7_attaches import attaches  # anse, battant et crochet communs
+q=C7/'src/js/10-montee.js';q.write_text(attaches(q.read_text(encoding='utf-8')),encoding='utf-8')
 (C7/'images').mkdir(exist_ok=True)
 for n in B:shutil.copyfile(MT/'cuites'/f'{n}.webp',C7/'images'/f'{n}.webp')
