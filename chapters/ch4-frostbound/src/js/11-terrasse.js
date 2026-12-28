@@ -215,7 +215,7 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
   PL.forEach((q,i)=>{const s=i?1:-1;poly(c,[[q[0]-6,q[1]-18],[q[0]+6,q[1]-18],[q[0]+4,q[1]],[q[0]-4,q[1]]],T('fer',.24));chaine(c,[WH[0]+s*18,WH[1]+11],[q[0],q[1]-8],sag*.5+jolt,1-pull);chaine(c,[q[0]-s*7,q[1]+2],ring[i],sag*.7+jolt,1-pull);
     c.fillStyle=T('fer',.2);c.beginPath();c.arc(q[0],q[1],8.6,0,TAU);c.fill();c.strokeStyle=T('fer',.8);c.lineWidth=1.3;c.beginPath();c.arc(q[0],q[1],7.6,-2.2,.4);c.stroke();c.fillStyle=T('fer',.6);c.beginPath();c.arc(q[0],q[1],2.6,0,TAU);c.fill();c.strokeStyle=T('fer',.5);c.lineWidth=2.8;c.beginPath();c.arc(ring[i][0],ring[i][1],5.4,0,TAU);c.stroke();c.strokeStyle=T('fer',.95);c.lineWidth=1;c.beginPath();c.arc(ring[i][0],ring[i][1],6.2,-2,.3);c.stroke()});
   poly(c,[[WH[0]-32,WH[1]-7],[WH[0]+32,WH[1]-7],[WH[0]+27,WH[1]+7],[WH[0]-27,WH[1]+7]],T('fer',.16));c.save();c.translate(WH[0],WH[1]);c.rotate(pull*.8+op*5.5);c.drawImage(Q.roue,-32,-32,64,64);c.restore();
-  neige(c,WH[0]-13,WH[0]+13,WH[1]-28,5,5,-1);
+  c.drawImage(Q.neiR||(Q.neiR=LB.cacheLayer(40,20,g=>neige(g,7,33,11,5,5,-1),{k:kMax()})),WH[0]-20,WH[1]-39,40,20);
   const d=ds.lt-2.8;if(d>.2)LB.fx.gerbe(c,WH[0],WH[1],(d-.2)/.9,20,90,T('glace',.95),5);PL.forEach((q,i)=>{if(d>.05)LB.fx.gerbe(c,(q[0]+ring[i][0])/2,(q[1]+ring[i][1])/2,(d-i*.05)/.7,12,60,T('glace',.9),i*3+7)})}
 /* la chaîne commune, dans le fer du C4 ; le givre s'en va quand elle se tend */
 const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
