@@ -11,10 +11,20 @@ const lum=(a,lu)=>{const x=-Math.cos(a),z=Math.sin(a);return .3+.12*z+.3*Math.po
 const chaud=(c,k)=>css(mx(c,'#ffb060',k));
 function corde(c,p,w){w=w||2.6;trait(c,p,CO[0],w+1);trait(c,p,CO[1],w);c.save();c.setLineDash([2.4,3.4]);trait(c,p,CO[2],w*.5);c.restore()}
 /* la meule et le treuil, qui ne tournent pas ; tr = angle du treuil */
+let SOC=null;const K_=()=>Math.max(1,Math.min(4,LB.dpr*1.6));
+function meule(c){const r=rn(5),{pave}=HUB_P,N=9,bord=[];c.fillStyle=css(ramp(PI_,.08));c.beginPath();c.ellipse(0,0,52,12,0,0,TAU);c.fill();c.fillRect(-52,-15,104,15);
+  for(let i=0;i<N;i++){const a=Math.PI*(i+.03)/N,b=Math.PI*(i+.97)/N,m=(a+b)/2;pave(c,(u,v)=>{const t=lp(a,b,u);return[-Math.cos(t)*52,Math.sin(t)*12-15*v]},Math.max(4,104*Math.abs(Math.cos(a)-Math.cos(b))/2),15,.24+.3*cl(-Math.cos(m)*.6)+.26*cl(-Math.cos(m)+.35)+(r()-.5)*.08,r,1,PI_,.62)}
+  const el=(rx,ry,y,v,dx)=>{c.fillStyle=css(ramp(PI_,v));c.beginPath();c.ellipse(dx||0,y,rx,ry,0,0,TAU);c.fill()};el(52,12,-15,.62);el(50.4,11.4,-14.7,.46);
+  {const g=c.createLinearGradient(-50,0,50,0);g.addColorStop(0,css(ramp(PI_,.4)));g.addColorStop(1,css(ramp(PI_,.66)));c.fillStyle=g;c.beginPath();c.ellipse(0,-14.9,49,10.8,0,0,TAU);c.fill()}
+  c.save();c.beginPath();c.ellipse(0,-14.9,49,10.8,0,0,TAU);c.clip();/* méplats, grain, rayons */for(let i=0;i<46;i++){const a=r()*TAU,d=Math.sqrt(r())*46,x=Math.cos(a)*d,y=-15+Math.sin(a)*d*.22,l=2+6*r();c.fillStyle=css(ramp(PI_,.5+.12*x/50+(r()<.5?-.09:.09)),.55);c.beginPath();c.ellipse(x,y,l,l*.24,0,0,TAU);c.fill()}
+  for(let i=0;i<18;i++){const a=i/18*TAU+.1+(r()-.5)*.04,p=(d,e)=>[Math.cos(a+e)*d,-15+Math.sin(a+e)*d*.222],d1=45+3*r();poly(c,[p(16,0),p(d1,.1),p(d1,.155),p(16,.05)],css(ramp(PI_,.2),.8));poly(c,[p(16,.05),p(d1,.155),p(d1,.185),p(16,.07)],css(ramp(PI_,.8),.4))}
+  for(let i=0;i<70;i++){const a=r()*TAU,d=Math.sqrt(r())*48;c.fillStyle=r()<.6?'rgba(18,8,30,.4)':'rgba(255,222,196,.35)';c.fillRect(Math.cos(a)*d,-15+Math.sin(a)*d*.22,.9,.6)}c.restore();
+  /* l'œillard */el(15,3.6,-15,.7,.5);el(13.6,3.1,-14.8,.1);
+  /* un éclat parti sur l'arête, une fêlure qui descend */poly(c,[[17,-4.6],[25,-5.6],[23,-2.6],[19,-1.6]],css(ramp(PI_,.3)));poly(c,[[17,-4.6],[25,-5.6],[24,-6.6],[18,-6]],css(ramp(PI_,.72)));
+  for(let i=0;i<=22;i++){const a=-2.5+i*.125;bord.push([Math.cos(a)*51.6,-15+Math.sin(a)*11.8])}HUB_P.fil(c,bord,[255,214,182],.85,1.1,9);const dev=[];for(let i=0;i<=14;i++){const a=.15+i*.17;dev.push([Math.cos(a)*51.6,-15+Math.sin(a)*11.9])}HUB_P.fil(c,dev,[255,206,160],.6,.8,13)}
 function socle(c,x,y,tr){c.save();c.translate(x,y);c.fillStyle='rgba(16,7,28,.55)';c.beginPath();c.ellipse(0,6,62,14,0,0,TAU);c.fill();
-  const E=(ry,rx,y0)=>{c.beginPath();c.ellipse(0,y0,rx,ry,0,0,TAU)};c.fillStyle=css(ramp(PI_,.2));E(12,52,0);c.fill();c.fillRect(-52,-15,104,15);const r=rn(5);for(let i=0;i<13;i++){const a=Math.PI*(i+.5)/13,b=Math.PI/26*.92,p=[[-Math.cos(a-b)*52,-15+Math.sin(a-b)*12],[-Math.cos(a+b)*52,-15+Math.sin(a+b)*12],[-Math.cos(a+b)*52,Math.sin(a+b)*12],[-Math.cos(a-b)*52,Math.sin(a-b)*12]];poly(c,p,css(ramp(PI_,.2+.2*cl(Math.cos(a))+.22*cl(-Math.cos(a-.5))+(r()-.5)*.09)))}
-  c.fillStyle=css(ramp(PI_,.5));E(12,52,-15);c.fill();c.fillStyle=css(ramp(PI_,.6));c.beginPath();c.ellipse(4,-15.6,44,9.4,0,0,TAU);c.fill();for(let i=0;i<14;i++){const a=i/14*TAU+.1;trait(c,[[Math.cos(a)*18,-15.5+Math.sin(a)*4],[Math.cos(a+.16)*46,-15.5+Math.sin(a+.16)*10.4]],css(ramp(PI_,.32)),1.3)}
-  c.strokeStyle='rgba(255,214,182,.7)';c.lineWidth=1.3;c.beginPath();c.ellipse(0,-15,52,12,0,-2.2,-.1);c.stroke();c.strokeStyle='rgba(255,196,130,.4)';c.beginPath();c.ellipse(0,-15,52,12,0,2,3.3);c.stroke();
+  /* une vieille meule : son chant en pierres cintrées, son dessus usé en rond, ses rayons creusés au ciseau, l'œillard d'où sort le poteau */
+  if(!SOC||SOC.k!==K_())SOC={k:K_(),e:LB.cacheLayer(116,46,q=>{q.translate(58,29);meule(q)},{k:K_(),jet:true})};c.drawImage(SOC.e,-58,-29,116,46);
   /* treuil : deux joues, un tambour où la corde s'enroule, une manivelle */
   const tx=32,ty=-29;bois(c,[[tx+10,ty-10],[tx+15,ty-10],[tx+17,-14],[tx+9,-14]],.24,7,3);c.fillStyle=CO[0];c.fillRect(tx-11,ty-8,22,16);for(let i=0;i<7;i++){c.strokeStyle=i%2?CO[1]:'#8f6955';c.lineWidth=2.6;c.beginPath();c.moveTo(tx-9+i*3,ty-7.4);c.quadraticCurveTo(tx-7.4+i*3,ty,tx-9+i*3,ty+7.4);c.stroke()}
   bois(c,[[tx-16,ty-11],[tx-10,ty-11],[tx-9,-12],[tx-18,-12]],.4,8,3);trait(c,[[tx-16,ty-11],[tx-18,-12]],css(ramp(BO,.66)),1);c.fillStyle='#1c1320';c.beginPath();c.arc(tx-13,ty,3.6,0,TAU);c.fill();const m=[tx-13+Math.cos(tr)*9,ty+Math.sin(tr)*9];trait(c,[[tx-13,ty],m],'#33232f',3.4);trait(c,[m,[m[0]-7,m[1]+1]],css(ramp(BO,.55)),3.6);
@@ -50,7 +60,7 @@ function cape(c,M,av,t){const sp=Math.abs(M.sp||0),op=cl(sp/11),r=rn(29),bas=[],
 /* un bras de la traverse, et ce qu'il porte ; rend le bout */
 const bout=(M,s)=>{const a=M.y+(s?Math.PI:0),R=BR[s],z=Math.sin(a);return[-Math.cos(a)*R,HE+z*12,z,a]};
 function bras(c,M,s,t){const b=bout(M,s),a=b[3],e=4.600,z=1+.14*b[2],n=Math.abs(Math.cos(a)),k=.3+.2*lum(a+(s?0:0),M.lu)+(s?0:.1);const x0=-Math.cos(a)*14,y0=HE+b[2]*2;
-  if(n>.12){const p=[[x0,y0-e],[b[0],b[1]-e*z],[b[0],b[1]+e*z],[x0,y0+e]];bois(c,p,k,s?3:4,4);trait(c,[p[0],p[1]],b[0]>0?'rgba(255,214,182,.75)':css(mx(ramp(BO,.8),'#ffc070',.4*M.lu)),1.100)}
+  if(n>.12){const p=[[x0,y0-e],[b[0],b[1]-e*z],[b[0],b[1]+e*z],[x0,y0+e]];bois(c,p,k,s?3:4,4,BR[s]-14);trait(c,[p[0],p[1]],b[0]>0?'rgba(255,214,182,.75)':css(mx(ramp(BO,.8),'#ffc070',.4*M.lu)),1.100)}
   /* bout scié : on voit ses cernes quand il vient vers nous */
   const w=e*z*(.35+.75*Math.abs(b[2]));c.fillStyle=css(ramp(BO,.62));c.beginPath();c.ellipse(b[0],b[1],b[2]>0?w:w*.5,e*z,0,0,TAU);c.fill();if(b[2]>.25){c.strokeStyle=css(ramp(BO,.36));c.lineWidth=1;c.beginPath();c.ellipse(b[0],b[1],w*.55,e*z*.55,0,0,TAU);c.stroke()}
   const lx=lp(x0,b[0],.86),ly=lp(y0,b[1],.86);trait(c,[[lx,ly-e*z-.8],[lx,ly+e*z+.8]],'#1c1320',3.200);

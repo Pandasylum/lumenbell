@@ -59,15 +59,32 @@ function colonne(c,u,e,T,bx,by,P){const k=e<0?ez(S01(u,.15,.85)):1,k0=S01(e,.08,
       N.fondu(c,L,T,{v:4.2,n:13,dents:1.3});for(let i=0;i<14;i++){const q=(i/14+T*1.5)%1;if(q>k||q<k0)continue;glyph(c,lp(bx,P[0],q)+cos(q*14+i*2.4-T*3)*(66-16*q),lp(by,P[1],q),8.5,sin(i+T*3)*.5,i%2?'#fffbea':AMB.l,i)}
       const F=[];for(let i=0;i<9;i++)F.push([bx-66+i*16.5,by+5+((i*5)%3)*3,(30+((i*7)%4)*13)*(1-k0)]);N.accroche(c,F,T,g,4);N.braises(c,bx,by-20,(T*1.4)%.7,{n:12,R:150,dir:-PI/2,ouv:1.4,seed:5+((T*1.4/.7)|0)%9,vie:.7})}
   choc(c,e,P,1,4)}
-/* 5 · la couture : un fil de métal fondu recoud le flanc ouvert ; les points refroidissent derrière l'aiguille, puis tirent */
-function couture(c,u,e,T,S,wo){const n=13,ser=e<0?1-.35*ez(S01(u,.86,.14)):.65,L=[];for(let i=0;i<=n;i++)L.push(sPt(S,T,lp(.36,.74,i/n),(i%2?-.34:.42)*ser));const k=e<0?S01(u,.22,.72):1,al=1-S01(e,.55,.5);
-  if(e<0&&u<.24){const q=ez(u/.22),X=v=>[lp(wo.lx,L[0][0],v),lp(wo.ly,L[0][1],v)-sin(v*PI)*50];N.flux(c,X,v=>1.5+7*v,Math.max(0,q-.45),q,T,{v:4,n:9,vol:5})}
-  if(k>0&&al>0){const B=part(L,0,k),h=B[B.length-1];c.save();c.globalAlpha*=al;rim(c,B.map(p=>[p[0]+2,p[1]+4]),'#071126',8);
-    /* du blanc près de l'aiguille au rouge sombre des premiers points */
-    B.forEach((p,i)=>{if(!i)return;const a=e<0?cl((B.length-1-i)/6):Math.max(0,.5-e),q=B[i-1],C=a<.18?['#d4501f','#ffe08a','#fffbea']:a<.5?['#b53a18','#ff9a35','#ffe08a']:['#7a1f16','#d4501f','#ff9a35'];C.forEach((col,j)=>rim(c,[q,p],col,[7.5,4.4,1.8][j]))});
-    for(let i=0;i<=n*k;i++){const a=e<0?cl(k*n-i):1;N.accroche(c,[[L[i][0],L[i][1]+4,(26-13*a)*(.7+.5*HZ(i,3))]],T,1,i)}
-    if(k<1){const g=B[B.length-2]||h,an=Math.atan2(h[1]-g[1],h[0]-g[0]);gold(c,[[wo.lx,wo.ly],[lp(wo.lx,h[0],.5),lp(wo.ly,h[1],.5)+26],h],1.5,.7);c.save();c.translate(h[0],h[1]);c.rotate(an);quad(c,[[-34,-4],[18,0],[-34,4]],AMB.b);quad(c,[[-34,-1],[18,0],[-34,3]],'#fffbea');c.restore();N.masse(c,h[0]-cos(an)*20,h[1]-sin(an)*20,10,T*3,{fx:-cos(an),fy:-sin(an)});N.braises(c,h[0],h[1],(T*3)%.35,{n:7,R:60,seed:2+((T*3/.35)|0)%7,vie:.35,g:200})}
-    c.restore()}
+/* 5 · la couture : un fil de métal fondu recoud le flanc ouvert. Le flanc se referme derrière l'aiguille (serre), les points sont pris dans la peau (points, dessinés avec le corps, 44-p3-boss.js) : le fil entre par un trou, passe sur la fente, ressort de l'autre côté ;
+   entre deux points il court sous la peau. La fente refermée est celle de tout le jeu (LB.fx.fente). q : {k part cousue, e depuis le choc, al} */
+const COU={n:9,sous:.38,ov:7};   /* points ; part de chaque point passée sous la peau ; du bord de la fente au trou */
+const cousu=(u,e)=>u<=.22||e>1.05?null:{k:e<0?S01(u,.22,.72):1,e,al:1-S01(e,.55,.5)};
+const serre=(q,v)=>1-.94*S01(q.k*1.12-v,0,.14);
+const pique=i=>(i+.7)/(COU.n+.6);
+function points(c,up,dn,q){const m=up.length-1,at=(L,v)=>{const x=cl(v)*m,i=Math.min(m-1,x|0);return[lp(L[i][0],L[i+1][0],x-i),lp(L[i][1],L[i+1][1],x-i)]},K=K4.T,g0=c.globalAlpha,fr=q.e<0?0:S01(q.e,.15,.75),bout=(i,h)=>{const v=pique(i),p=at(h?up:dn,v+(h?.016:-.016)),o=COU.ov+3*HZ(i,h?5:6);return[p[0],p[1]+(h?-o:o)]};c.save();c.globalAlpha=g0*q.al;
+  /* la fente refermée, encore chaude au fond */
+  {const P=[],N_=36;for(let j=1;j<N_;j++){const v=j/N_;if(v>q.k*1.12-.1)break;const a=at(up,v),b=at(dn,v);P.push([a[0]+3*(HZ(j,62)-.5),(a[1]+b[1])/2+5.5*(HZ(j,61)-.5),j])}if(P.length>1)LB.fx.fente(c,P,(i,w)=>1.9*Math.min(1,w*7+.15,(1-w)*6+.12),[K('encre',.02),mixC('#b5441a','#2a1a24',fr),mixC('#ffb45a','#8fb4c4',fr)],7,1)}
+  const x=q.k*COU.n,h0=c.globalAlpha;
+  for(let i=0;i<COU.n;i++){const f=cl((x-i)/(1-COU.sous));if(f<=0)break;const B=bout(i,0),A=bout(i,1),M=[(A[0]+B[0])/2+4+3*HZ(i,8),(A[1]+B[1])/2],X=v=>{const w=1-v;return[w*w*B[0]+2*w*v*M[0]+v*v*A[0],w*w*B[1]+2*w*v*M[1]+v*v*A[1]]},L=[];for(let j=0;j<=8;j++)L.push(X(f*j/8));
+    /* blanc près de l'aiguille, puis orange sombre ; froid, il ne reste que du fer */
+    const a=q.e<0?cl(1-(x-i-1)/3.2):0,C=(h,t,r)=>fr>0?mixC(t,r,fr):mixC(t,h,a);
+    const tr=(col,l,dx,dy)=>{c.strokeStyle=col;c.lineWidth=l;c.lineCap='butt';c.lineJoin='round';c.beginPath();L.forEach((p,j)=>j?c.lineTo(p[0]+dx,p[1]+dy):c.moveTo(p[0]+dx,p[1]+dy));c.stroke()};
+    /* la peau se creuse autour des trous */for(const p of f>=1?[B,A]:[B]){c.fillStyle=K('encre',.02);c.beginPath();c.ellipse(p[0],p[1],3.2,2.5,0,0,TAU);c.fill()}
+    c.globalAlpha=h0*.5;tr(K('encre',.02),4.4,1.8,1.4);c.globalAlpha=h0;tr(C('#d4581c','#8f2f14','#1a2a44'),4.8,0,0);tr(C('#ffc25a','#e8752a','#5c748a'),3.3,-.3,0);tr(C('#fff8dc','#ffc27a','#b9d0d8'),1.3,-.9,0);
+    /* le fil est tors */for(let j=1;j<8*f;j+=1.6){const p=X(j/8);c.strokeStyle=C('#e07a24','#9c3a16','#24364e');c.lineWidth=.9;c.beginPath();c.moveTo(p[0]-1.8,p[1]+1.2);c.lineTo(p[0]+1.8,p[1]-1.2);c.stroke()}
+    /* le bord du trou repasse sur le fil : il entre dessous */for(const [p,s] of f>=1?[[B,1],[A,-1]]:[[B,1]]){c.fillStyle=K('encre',.02);c.beginPath();c.ellipse(p[0],p[1]+s*1.3,2.8,1.4,0,0,TAU);c.fill();c.strokeStyle=K('os',.86,.9);c.lineWidth=1;c.beginPath();c.ellipse(p[0],p[1]+s*.8,3.8,2.7,0,s>0?.35:PI+.35,s>0?PI-.35:TAU-.35);c.stroke()}}
+  /* où en est l'aiguille, pour la main qui tire le fil */
+  if(q.k<1){const i=Math.min(COU.n-1,x|0),f=(x-i)/(1-COU.sous),B=bout(i,0),A=bout(i,1);if(f<1)q.tip=[lp(B[0],A[0],f),lp(B[1],A[1],f),Math.atan2(A[1]-B[1],A[0]-B[0]),1];else{const N1=i<COU.n-1?bout(i+1,0):A,z=(f-1)*(1-COU.sous)/COU.sous;q.tip=[lp(A[0],N1[0],z),lp(A[1],N1[1],z),0,0,A]}}
+  c.restore()}
+function couture(c,u,e,T,S,wo){const q=S.cou,W=(x,y)=>sPt(S,T,x/SL,(y-spine(x/SL,T))/hw(x/SL));
+  if(e<0&&u<.24){const p0=sPt(S,T,.4,.42),z=ez(u/.22),X=v=>[lp(wo.lx,p0[0],v),lp(wo.ly,p0[1],v)-sin(v*PI)*50];N.flux(c,X,v=>1.2+4*v,Math.max(0,z-.45),z,T,{v:4,n:9,vol:5})}
+  if(q&&q.tip&&e<0){const [x,y,a,vu,sort]=q.tip,h=W(x,y),b=vu?h:W(sort[0],sort[1]);gold(c,[[wo.lx,wo.ly],[lp(wo.lx,b[0],.5),lp(wo.ly,b[1],.5)+26],b],1.5,.7);
+    if(vu){const an=a+S.a;c.save();c.translate(h[0],h[1]);c.rotate(an);quad(c,[[-14,-2.6],[17,0],[-14,2.6]],AMB.b);quad(c,[[-14,-.6],[17,0],[-14,2]],'#fffbea');c.restore();N.masse(c,h[0]-cos(an)*9,h[1]-sin(an)*9,5,T*3,{fx:-cos(an),fy:-sin(an)});N.braises(c,h[0],h[1],(T*3)%.35,{n:7,R:50,seed:2+((T*3/.35)|0)%7,vie:.35,g:200})}
+    else/* sous la peau, on ne voit que sa lueur qui avance */LUX.lueur(c,h[0],h[1],20,.6,'255,168,82')}
   choc(c,e,sPt(S,T,.55,0),1,5)}
 /* 6 · la comète : la larme rendue, une boule de feu qui tombe sur son œil avec toute sa traîne */
 function comete(c,u,e,T,wo,P){if(e<0){const A=[wo.lx,wo.ly-24],g=S01(u,0,.3),k=ez(S01(u,.32,.68)),X=bez(A,[(A[0]+P[0])/2-60,Math.min(A[1],P[1])-120],P);
@@ -98,4 +115,4 @@ function constell(c,u,e,T,P,wo){const al=1-S01(e,.16,.2),A=[wo.lx,wo.ly-20];if(a
     if(v>0)N.masse(c,P[0],P[1]+14,62*v*sh,T*1.6,{fy:-1.3,al:.9});
     CST.forEach((_,i)=>{if(i>=12)return;const s=q(i),k=ez(S01(f,i*.03,.7)),x=lp(A[0],s[0],k),y=lp(A[1],s[1],k)-sin(k*PI)*60;if(k>.02&&k<1)N.flux(c,w=>[lp(A[0],s[0],w),lp(A[1],s[1],w)-sin(w*PI)*60],w=>5*cl((w-k+.25)/.25)+.5,Math.max(0,k-.25),k,T+i,{tons:N.OR,n:6,vol:0,dents:0,couches:3});star8g(c,x,y,13+3*sin(T*5+i),i+T,k>0?1:0)});c.restore()}
   choc(c,e,P,1.1,11)}
-return{bande,nappe,plume,eclabousse,choc,meche,oiseau,rature,delie,colonne,couture,comete,jet,pages,hamecon,constell}})();
+return{bande,nappe,plume,eclabousse,choc,meche,oiseau,rature,delie,colonne,couture,cousu,serre,points,comete,jet,pages,hamecon,constell}})();
