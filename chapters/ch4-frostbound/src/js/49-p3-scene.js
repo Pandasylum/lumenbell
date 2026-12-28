@@ -202,7 +202,7 @@ function peintTour(c,sg,t,T){TTG=T;BLT=t;
   for(const b of sg.beats)if(ARMS[b.k]){const F=X.front;X.front=[];RATE=b.res==='rate';ARMS[b.k](c,b,t,X,sg);RATE=false;const N=X.front,r=b.res==='rate';X.front=F;if(N.length)F.push(()=>{RATE=r;for(const f of N)f();RATE=false})}
   if(Rq){for(const q of X.books){flatBook(c,q[0],q[1],q[2],q[3],T,false)}
     if(X.mir>0&&!(Rq.clipL===MF))standPage(c,MF,X.mir,T);if(X.mir>0&&Rq.clipL===MF)standPage(c,MF,X.mir,T);
-    if(!Rq.beh){if(sg.script==='ventre')rayons(c,Rq,T,ez(S01(t,.6,1))*(1-S01(t,Th,.3)));if(C&&C.k==='fin'){Rq.fin=0;Rq.finFx=finBreak(t-Th,ez(S01(t,C.t+.7,Th-C.t-.75)))}NV.derriere(c,sg,t);const nu=g=>NV.dessine(g,Rq,T);if(fin4&&GC4.on)F4.eau(c,CF4.u,()=>GC4.fin.corps(c,nu,GC4.u,Rq,T));else if(GC4.on)GC4[GC4.k].corps(c,nu,GC4.u,Rq,T);else if(bl4&&F4.corps_)F4.corps_(c,nu,CF4.u);else nu(c)}
+    if(!Rq.beh){if(sg.script==='ventre')rayons(c,Rq,T,ez(S01(t,.6,1))*(1-S01(t,Th,.3)));if(C&&C.k==='fin'){Rq.fin=0;Rq.finFx=finBreak(t-Th,ez(S01(t,C.t+.7,Th-C.t-.75)))}if(touche&&C.k==='couture'&&t>C.t)Rq.cou=NS3.cousu(S01(t,C.t,Th-C.t),t-Th);NV.derriere(c,sg,t);const nu=g=>NV.dessine(g,Rq,T);if(fin4&&GC4.on)F4.eau(c,CF4.u,()=>GC4.fin.corps(c,nu,GC4.u,Rq,T));else if(GC4.on)GC4[GC4.k].corps(c,nu,GC4.u,Rq,T);else if(bl4&&F4.corps_)F4.corps_(c,nu,CF4.u);else nu(c)}
     BLW.scene(c,sg,t,T);
     for(const q of X.books)flatBook(c,q[0],q[1],q[2],q[3],T,true)}
   for(const f of X.back)f();const feu=touche&&C.k==='brasier'&&t>C.t;if(feu)TOUR3.brasier(c,S01(t,C.t,Th-C.t),t-Th,T,sPt(Rq,T,.45,0),true);
