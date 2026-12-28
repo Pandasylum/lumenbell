@@ -263,6 +263,19 @@
     "decision": "docs/decisions/2026-12-28-c7-cadre-joyaux.md"
    }
   },
+  "bronze": {
+   "nom": "Bronze des cloches",
+   "famille": "dorure",
+   "dessin": [
+    "shared/js/33-bronze.js"
+   ],
+   "image": "docs/catalogue/bronze.webp",
+   "accord": {
+    "date": "2026-12-28",
+    "mots": "le reste ok",
+    "decision": "docs/decisions/2026-12-28-bronze-commun.md"
+   }
+  },
   "poussiere-paquets": {
    "nom": "Poudre en paquets, mur de poussière",
    "famille": "poussiere",

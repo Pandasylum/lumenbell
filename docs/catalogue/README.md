@@ -9,6 +9,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 | Chaîne : maillons posés un à un | ![](chaine.webp) | `shared/js/33-chaine.js#fil` (`LB.chaine`)<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Dorure : filet, rivet, bague, bord de médaillon | ![](dorure.webp) | `shared/js/33-laiton.js` (`LB.laiton`) | « C7 ok », 2026-12-28 |
 | Pierre sertie et relief ciselé | ![](joyau.webp) | `shared/js/33-joyau.js` (`LB.joyau`) | « Parfait », 2026-12-28 |
+| Bronze des cloches | ![](bronze.webp) | `shared/js/33-bronze.js` (`LB.bronze`) | « le reste ok », 2026-12-28 |
 | Bois, hublot, échelle, caisse, tonneau, corde, organeau | ![](bois.webp) | `shared/js/33-bois.js` (`LB.bois`)<br>`shared/js/33-objets.js` (`LB.objets`) | « Aaaah, voilà, la ça commence a être top », 2026-12-27 |
 | Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
 | Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |

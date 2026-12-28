@@ -125,17 +125,22 @@ const BEL3=(()=>{
   function levreC(c,C){const ton=tonC(C||ORC),r=rnd(9),n=64,al=(q,m)=>{let v=0;return Array.from({length:n+1},()=>v+=(r()-.5)*q-v*m)},v=al(.07,.2),us=al(.5,.3);for(let i=0;i<n;i++){const a=Math.PI*i/n,b=Math.PI*(i+1.3)/n,m=Math.cos((a+b)/2),k=.12+.62*Math.pow(Math.max(0,1-Math.abs(m-.5)/.86),1.5)+v[i],q=(t,e,d)=>[Math.cos(t)*(60.6+e),7.4*Math.sin(t)+d],h=1.1*Math.max(0,Math.min(1,us[i]+.75)),h1=1.1*Math.max(0,Math.min(1,us[i+1]+.75));
       poly(c,[q(a,1.6,-2.4),q(b,1.6,-2.4),q(b,1.2,.6),q(a,1.2,.6)],ton(k));poly(c,[q(a,1.2,.4),q(b,1.2,.4),q(b,-1.4,2.8),q(a,-1.4,2.8)],ton(k*.42));/* le fil au jour, plus ou moins usé */poly(c,[q(a,1.7,-2.6),q(b,1.7,-2.6),q(b,1.6,-2.6+h1),q(a,1.6,-2.6+h)],ton(k+.26))}
     for(let i=0;i<9;i++){const a=.2+2.7*r();c.fillStyle='rgba(16,6,14,.4)';c.beginPath();c.ellipse(Math.cos(a)*61.6,7.4*Math.sin(a)-1+r(),1+r(),.5,0,0,TAU);c.fill()}}
+  const FERC=LB.laiton.de(['#0c0605','#2e1b12','#6a4a2e','#a87d4c','#d8b070','#f0dcae']).T;
   const sway=t=>K.sway.a*Math.sin(t*K.sway.f)+K.sway.a2*Math.sin(t*K.sway.f2+1);
-  const angAt=t=>{const f=RIP.cloche();if(f!=null)return f;let v=reduce?0:sway(t);if(R&&R.bellAt!=null){const a=t-R.bellAt;if(a>0)v+=(R.bellA||.3)*Math.exp(-a*.9)*Math.sin(a*5.2)}return v};
+  /* le battant : il a son poids. La cloche part, il reste en arrière et la paroi vient le chercher ; elle ralentit, il continue et frappe l'autre bord en bout de volée ; il repart, frappe moins fort, puis pend.
+     Rend b (LB.battant) : -1 et 1 les deux bords, 0 le milieu, dans le repère de la cloche. K.clap : pre, le premier coup après le lancer (s) ; vol, la volée où il touche encore (rad) ; f, la cadence de la cloche (rad/s) */
+  function battantAt(t){if(reduce)return 0;const Z=K.clap,PI=Math.PI,cl=v=>Math.max(0,Math.min(1,v)),repos=Z.idle*Math.sin(t*1.3+2),
+      /* d'un coup au suivant : il quitte vite le bord, traverse, arrive lancé */va=(s,z,p)=>s*p*(1-2*(z+.06*Math.sin(2*PI*z))),force=e=>Math.pow(cl(e/Z.vol),.7),r=R&&RIP.cours();
+    if(r&&r.k==='cloche'&&RIP.cloche()!=null){const T=RIP_T.cloche,a=T.sonne[0],p=T.sonne[1]-a,d=(r.u-a)/p;if(d<0){const g=cl((r.u-T.recule[0])/(T.recule[1]-T.recule[0])),h=cl((r.u-T.recule[1])/(a-T.recule[1]));return h>0?-.45+1.45*h*h:-.45*g*g*(3-2*g)+repos*(1-g)}
+      const n=Math.floor(d),e=.98*Math.exp(-Math.max(0,d-1)*.2)*(1-cl((r.u-6.5)/2.5));return va(n%2?-1:1,d-n,force(e))+repos*(1-force(e))}
+    const a=R&&R.bellAt!=null?t-R.bellAt:-1,A=R&&R.bellA||.3;if(a<0)return repos;const q=PI/Z.f,t1=q/2+.05,e=force(A*Math.exp(-a*.9));
+    if(a<Z.pre)return e*Math.pow(a/Z.pre,1.6);if(a<t1)return va(1,(a-Z.pre)/(t1-Z.pre),e);const d=(a-t1)/q,n=Math.floor(d);return va(n%2?1:-1,d-n,e)+repos*(1-e)}
   /* pivot : l'axe du mouton, sous la poutre du milieu (K.pend) ; seule : hors du beffroi, à son pivot d'origine et en vraie grandeur */
-  function cloche(c,ang,s,sp,seule){const Z=K.clap,t=R?R.time:0;s=s||1;let rel=reduce?0:Z.gain*angAt(t-Z.lag)-ang+Z.idle*Math.sin(t*1.3+2);rel=Math.max(-Z.max,Math.min(Z.max,rel));
+  function cloche(c,ang,s,sp,seule){s=s||1;
     const pd=seule?{y:0,k:1}:K.pend;c.save();c.translate(BELL[0],BELL[1]-18+pd.y*s);c.scale(s*pd.k,s*pd.k);c.rotate(ang);
-    /* dedans : bouche vue par-dessous, battant */
     {const k=sp.height/168;c.drawImage(sp,6*k,6*k,132*k,126*k,-66,-14,132,126)}
-    c.fillStyle='#1c0f1c';c.beginPath();c.ellipse(0,103.5,58,5.6,0,0,TAU);c.fill();c.fillStyle='#54322c';c.beginPath();c.ellipse(-6,102,46,3.2,0,Math.PI,TAU);c.fill();
-    /* le battant reste dans la bouche : découpé à l'ouverture, la lèvre avant passe devant */
-    c.save();c.beginPath();c.ellipse(0,103.5,60.6,7.4,0,0,TAU);c.clip();c.translate(0,103-Z.len);c.rotate(rel);c.save();c.beginPath();c.rect(-70,Z.len-4,140,40);c.clip();rect(c,-2.6,0,5.2,Z.len+3,'#1c1220');rect(c,.8,0,1.2,Z.len+3,'#8a7a8c');c.restore();
-    c.fillStyle='#1c1220';c.beginPath();c.arc(0,Z.len+2.4,8.2,0,TAU);c.fill();c.fillStyle='#4e3a44';c.beginPath();c.arc(1.6,Z.len+1.4,6,0,TAU);c.fill();c.fillStyle='#a08898';c.beginPath();c.arc(3.4,Z.len-.2,2.8,0,TAU);c.fill();c.fillStyle='#fff2f4';c.beginPath();c.arc(4.4,Z.len-1.2,1.1,0,TAU);c.fill();c.restore();
+    /* le battant commun, dans l'ombre de la bouche : jamais dehors, le bord avant passe devant lui */
+    LB.battant(c,FERC,seule?0:battantAt(R?R.time:0),103.5,59,7.2,.58,.8);
     /* lèvre avant : cuite sous la robe, dans le même calque */
     {const k=sp.height/168;c.drawImage(sp,6*k,145*k,132*k,18*k,-66,97,132,18)}
     c.restore()}
@@ -145,7 +150,7 @@ const BEL3=(()=>{
     [-23,17].forEach(x=>{rect(c,x,-14,7,24,'#17121f');rect(c,x+5,-14,1.6,24,'rgba(236,222,250,.6)')});if(seule)coussin(c,-37,37,-12.5,5,4);
     for(const [x0,x1,h,w,k] of[[-9,9,8,2.6,.3],[-6,7,7,2.4,.5]])LB.bronze.anse(c,tonC(C||ORC),x0,x1,14,h,w,k);robe(c,C);
     /* sous le toit : l'ombre de la charpente sur son épaule, un peu de nuit sur toute la robe */if(!seule){c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-14,0,74,[[0,'rgba(12,8,30,.34)'],[.25,'rgba(12,8,30,.32)'],[.36,'rgba(12,8,30,.36)'],[.8,'rgba(12,8,30,0)']]);c.fillRect(-72,-20,144,140);c.globalCompositeOperation='source-over'}
-    c.restore();c.save();c.beginPath();c.rect(0,140,144,28);c.clip();c.translate(72,151.5);levreC(c,C);c.restore()},{k:LB.dpr*(q||.86)});
+    c.restore();c.save();c.beginPath();c.rect(0,140,144,28);c.clip();c.translate(72,151.5);levreC(c,C);c.restore();c.save();c.translate(72,20);{const ton=tonC(C||ORC),q=lg(c,-58,0,58,0,[[0,'#0f0710'],[.45,ton(.1)],[.78,ton(.3)],[1,'#170b14']]);/* la bouche : la paroi du fond, plus noire vers le haut */c.fillStyle=q;c.beginPath();c.ellipse(0,103.5,59,7,0,0,TAU);c.fill();c.fillStyle=lg(c,0,96,0,110,[[0,'rgba(8,3,12,.85)'],[.55,'rgba(8,3,12,.35)'],[1,'rgba(8,3,12,0)']]);c.beginPath();c.ellipse(0,103.5,59,7,0,0,TAU);c.fill()}c.restore()},{k:LB.dpr*(q||.86)});
   /* ---- terrasse ---- */
   const fx=(x,y)=>VP[0]+(x-VP[0])*(y-VP[1])/(NY-VP[1]),RG=[FY,369,378,389,403,421,438,NY];
   function dalles(cb){for(let j=0;j<RG.length-1;j++){const y0=RG[j],y1=RG[j+1],pas=60+j*9,n=Math.ceil(3+X*2.8/pas);for(let x=-((j*37)%pas)-pas*n;x<W+pas*n+PLUS*1.8;x+=pas){const a=fx(x,y0),b=fx(x+pas,y0),d=fx(x+pas,y1),e=fx(x,y1),m=(a+b+d+e)/4;if(m<XL-60||m>XR+60)continue;cb([[a+1,y0+1],[b-1,y0+1],[d-1.4,y1-1],[e+1.4,y1-1]],m,(y0+y1)/2,j)}}}
