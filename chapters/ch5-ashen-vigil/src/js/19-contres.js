@@ -9,7 +9,7 @@ const KC5=(()=>{const fx=LB.fx,S=(v,a,b)=>cl((v-a)/(b-a)),so=k=>1-Math.pow(1-cl(
 /* la pièce s'éteint, derrière les corps seulement */
 const voile=(c,k,col)=>{if(k<=.005)return;c.fillStyle='rgba('+(col||'6,7,14')+','+k+')';c.fillRect(-190,-60,1340,680)};
 /* grande lueur mate posée sur le décor */
-const clarte=(c,x,y,r,k,rgb,e)=>{if(k<=.01||r<2)return;/* le décor s'éclaire dans ses couleurs ; un voile léger reste dans l'air */LB.matiere.eclaire(c,x,y,r*.8,.6*k,e&&e<1?e:0);c.save();c.globalCompositeOperation='screen';c.translate(x,y);c.scale(1,e||1);const g=c.createRadialGradient(0,0,r*.04,0,0,r);rgb=rgb||'244,160,72';k*=.6;g.addColorStop(0,'rgba('+rgb+','+k+')');g.addColorStop(.4,'rgba('+rgb+','+k*.42+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()};
+const clarte=(c,x,y,r,k,rgb,e)=>{if(k<=.01||r<2)return;/* le décor s'éclaire dans ses couleurs ; un voile léger reste dans l'air */LB.matiere.eclaire(c,x,y,r*.8,.32*k,e&&e<1?e:0,[.96,.88,.78]);c.save();c.globalCompositeOperation='screen';c.translate(x,y);c.scale(1,e||1);const g=c.createRadialGradient(0,0,r*.04,0,0,r);rgb=rgb||'244,160,72';k*=.6;g.addColorStop(0,'rgba('+rgb+','+k+')');g.addColorStop(.4,'rgba('+rgb+','+k*.42+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()};
 /* rais : L = [angle, demi-largeur, force], r longueur */
 const rais=(c,x,y,L,k,r,rgb)=>{if(k<=.01)return;const w=L.reduce((s,l)=>s+l[1],0)/L.length;LB.matiere.gerbes(c,x,y,L.map(l=>l[0]),0,r,Math.min(1,k*1.2),'or',w);if(L.length>7)LB.matiere.rais(c,x,y,0,r*.36,9,L[0][0],9*k,OR3)};
 /* la lanterne se charge : des grains de lumière y rentrent, une étoile y bat */

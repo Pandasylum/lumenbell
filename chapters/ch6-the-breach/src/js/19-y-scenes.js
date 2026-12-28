@@ -21,7 +21,7 @@ const noirceur=(c,n,H,col)=>{if(n<.01)return;const M=LB.plein.m(c),z=Math.hypot(
   c.save();LB.plein.raw(c);c.globalAlpha=n;c.drawImage(A,0,0);c.restore()};
 const ondeCendre=(c,x,y,d,k,seed,dv)=>{if(d<0||d>1.8)return;const bas=[0,7,2,9,4,8];for(let i=0;i<6;i++)for(const s of [-1,1]){const j=(i+(s>0?3:0))%6;if(dv)CD.bouffee(c,x+s*(70+i*104),y+13+bas[j],d-i*.075,86,17*k*(1-i*.09),seed+40+i*2+(s>0?1:0),{dur:.95,n:9,vx:s*120});else CD.bouffee(c,x+s*(46+i*92),y-20+bas[j],d-i*.065,100,64*k*(1-i*.1),seed+i*2+(s>0?1:0),{dur:1.1,n:17,vx:s*110})}
   if(!dv)for(let i=0;i<2;i++)LB.fx.onde(c,x,y,60+760*(1-Math.pow(1-cl((d-i*.09)/.7),2)),10+50*cl((d-i*.09)/.7),cl((d-i*.09)/.7),12-4*i,['#6a4aa0','#eadcff'],i*2)};
-const rayons=(c,x,y,A,t,l,a)=>LB.matiere.gerbes(c,x,y,A,t,l*1.3,Math.min(1,a*1.3),LB.matiere.rampe(['#7d4fd0','#d9c2ff']),.11);
+const rayons=(c,x,y,A,t,l,a)=>LB.matiere.gerbes(c,x,y,A,t,l*1.3,Math.min(1,a*.8),LB.matiere.rampe(['#7d4fd0','#c6a4ff']),.13);
 return{LC,H2,ez,S01,nuage,grains,bouffee,contreJour,devantObjectif,noirceur,onde:ondeCendre,rayons}})();
 const P6=(()=>{const {T,TAU,cl,lp,rn,poly,ligne,brise,lueur,tent,eclat}=K6,
  {H2,ez,S01,grains,contreJour,onde}=M6,

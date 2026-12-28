@@ -13,6 +13,8 @@ Fait, dans la pièce commune (`LB.matiere`, `shared/js/29-matiere-vraie-lumiere.
 
 Dessins validés plus tôt et touchés : contres communs, ondes communes, contre de la cloche et découverte du Colosse (C1), porte et fin de la phase I (C4), mort du Grand Blanc (C4), spectacle de la fin du C5, fins et films du C6, onde de la grande cloche (C7).
 
+Complété à la relecture : C2, anneaux et glas de l'Ancien, ondes et phares de la Sans-Fond ; C6, auréole du géant doré, anneaux autour du Veilleur et onde au sol. Un grand éclat (plus de 200 px) pâlit au lieu de colorer, sauf la parade parfaite, qui garde l'image validée.
+
 Laissé exprès : la rature du Scribe (C4) reste un trait de feu, elle éclaire seulement la glace dessous.
 
 Temps, zones, contacts, dégâts, sons et textes inchangés.
