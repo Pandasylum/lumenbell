@@ -353,3 +353,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 28 décembre : images de référence jugées sur une empreinte sans compression, fin des échecs selon la machine : [docs/decisions/2026-12-28-empreintes.md](docs/decisions/2026-12-28-empreintes.md)
 - 28 décembre : après une première CI, un push ne rejoue que les tests rouges ou touchés ; jeu ou outil changé : tout : [docs/decisions/2026-12-28-relance-partielle.md](docs/decisions/2026-12-28-relance-partielle.md)
 - [2026-12-28 · règles communes aux sept chapitres : dôme, marge d'un tenir, sons, percer, saut, touche R](docs/decisions/2026-12-28-regles-communes.md)
+- 2026-12-28 : C5, la main sur la poignée de Cendre-Argent, bagues de fer forgé → docs/decisions/2026-12-28-c5-prise-cendre-argent.md
+- 2026-12-28 : nom anglais « The Unbound » (C5) → docs/decisions/2026-12-28-textes.md

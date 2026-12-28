@@ -17,7 +17,7 @@ function tombent(c,t0,d,M,k,sol){for(let i=0;i<18;i++){const e=d-.035*((i*7)%18)
    Repère de la barre : la main est en y -62, la pointe vers le haut */
 const CO={g:[[-8,-88],[-21,-104],[-24,-176],[-17,-183],[-25,-197],[-27,-292],[-19,-300],[-24,-314],[-16,-384],[2,-446]],d:[[2,-446],[13,-380],[20,-338],[13,-329],[22,-318],[25,-222],[17,-213],[23,-201],[21,-104],[8,-88]]},AME=[[-6.5,-90],[-7,-240],[-4.5,-366],[1,-404],[5,-364],[7,-240],[6.5,-90]];
 const TR=[[-94,-128],[-137,-166],[-181,-228],[-238,-262],[-275,-316],[-328,-352]];
-function forge(){return DZ.cale(110,500,55,470,c=>{const {ligne,piece,P,B}=K5,A=(v,a)=>T('argent',v,a),tout=[...CO.g,...CO.d.slice(1)],corps=()=>poly(c,tout,A(.3));corps();
+function forge(){return DZ.cale(110,520,55,470,c=>{const {ligne,piece,P,B}=K5,A=(v,a)=>T('argent',v,a),tout=[...CO.g,...CO.d.slice(1)],corps=()=>poly(c,tout,A(.3));corps();
   const S=new Path2D();tout.forEach((q,i)=>i?S.lineTo(...q):S.moveTo(...q));S.closePath();c.save();c.clip(S);
   /* deux biseaux, chacun taillé en facettes franches */
   poly(c,[...CO.g,[0,-404],[-6,-240],[-6,-88]],A(.62));poly(c,[[0,-404],...CO.d,[6,-88],[6,-240]],A(.4));
@@ -32,7 +32,9 @@ function forge(){return DZ.cale(110,500,55,470,c=>{const {ligne,piece,P,B}=K5,A=
   /* garde : la platine du mur, tordue en deux ailes, une pierre encore prise dedans */
   for(const s of [-1,1]){const g=s<0?[[-5,-84],[-22,-94],[-40,-116],[-37,-92],[-24,-76],[-5,-72]]:[[5,-84],[20,-92],[34,-108],[36,-88],[22,-74],[5,-72]];poly(c,g,T('fer',.16));poly(c,[g[0],g[1],g[2],[s*30,-96],[s*18,-84],[s*5,-79]],T('fer',s<0?.84:.55));brise(c,[g[0],g[1],g[2]],T('fer',1),1.2);c.fillStyle=T('fer',.02);c.beginPath();c.arc(s*19,-82,2.6,0,TAU);c.fill()}
   piece(c,P('M-11 -92L-4 -101L8 -97L13 -84L6 -72L-9 -73Z'),[-11,-101,24,29],.62,{r:'pierre',w:3});brise(c,[[-3,-99],[1,-88],[-4,-80],[2,-73]],A(1),1.6);
-  /* poignée : la barre nue ; pommeau : son bout arraché */poly(c,[[-7.5,-74],[7.5,-74],[8.5,4],[-8.5,4]],T('fer',.2));poly(c,[[-7.5,-74],[-2,-74],[-2,4],[-8.5,4]],T('fer',.74));poly(c,[[4,-74],[7.5,-74],[8.5,4],[5,4]],T('fer',.03));for(const y of [-38,-28,-18]){ligne(c,[[-9,y+3],[0,y],[9,y-3]],T('fer',.04),5.4);ligne(c,[[-9,y+2.4],[0,y-.6],[9,y-3.6]],T('fer',.66),2.6)}poly(c,[[-10,0],[9,-2],[12,12],[2,24],[-3,14],[-9,17]],T('fer',.22));poly(c,[[-10,0],[0,-1],[-2,13],[-9,17]],T('fer',.8))},3)}
+  /* poignée : la barre nue ; pommeau : son bout arraché */DZ.hampe(c,-74,24,5);/* trois viroles de fer forgé, plates, chacune sa hauteur : les trois pans du manche, la tranche dessous, des coups ; jamais un tube */for(const [y,h,a] of [[-4,5,.5],[5,3.6,-.4],[13,5.6,.3]]){const X=[-9.7,-1.7,6.4,9.5],Y=[y-.4-a,y+1+a*.2,y+.3+a*.6,y-.7+a],face=(i,v,d0,d1)=>poly(c,[[X[i],Y[i]+d0],[X[i+1],Y[i+1]+d0],[X[i+1],Y[i+1]+d1],[X[i],Y[i]+d1]],T('fer',v));
+    poly(c,[[-9,Y[0]+h],[-1.7,Y[1]+h],[8.6,Y[3]+h],[8.6,Y[3]+h+2.4],[-1.7,Y[1]+h+2.6],[-9,Y[0]+h+2]],T('fer',.02,.45));[.66,.4,.18].forEach((v,i)=>{face(i,v,0,h);face(i,v*.45,h-1.3,h)});
+    brise(c,[[X[0]+.5,Y[0]+.4],[-5.2,(Y[0]+Y[1])/2+.3]],T('fer',.97,.85),.9);brise(c,[[-3.6,Y[1]+.2],[X[1],Y[1]+.4],[1.2,Y[1]+.2]],T('fer',.86,.7),.8);brise(c,[[2.6,Y[2]+h*.3],[4,Y[2]+h*.75]],T('fer',.03,.8),.9);poly(c,[[-7,Y[0]+h*.45],[-5.6,Y[0]+h*.3],[-5.2,Y[0]+h*.7]],T('fer',.2,.8))}c.save();c.translate(0,16);DZ.cassure(c);c.restore()},3)}
 function lame(c,t,p){const A=(v,a)=>T('argent',v,a);
   /* halo serré, dans la forme de la lame */c.save();c.lineCap='round';c.lineJoin='round';for(const [w,a] of [[74,.05],[54,.07],[36,.1]]){c.strokeStyle=A(.8,a*(.8+.5*p));c.lineWidth=w;c.beginPath();c.moveTo(0,-110);c.lineTo(0,-380);c.stroke()}c.restore();
   DZ.pose(c,Q.fer);

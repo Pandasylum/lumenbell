@@ -9,7 +9,7 @@ function pisteG(K,base){K=K.filter(k=>present(k[0]));const F=[];let P=Object.ass
 function prises(F){let a=0,b=0;const co=(g,d)=>Math.abs(d)>1.7?(g||Math.sign(d)):0;for(const f of F){const P=f[1];if(P.gc!==undefined&&P.fixe)continue;const G=GT.geo(Object.assign({},P,{gc:0,gl:0}),0);a=P.prise>.5?co(a,G.d1):a;b=P.deux>.5?co(b,G.d2):b;f[1]=Object.assign({},P,{gc:a,gl:b})}}
 const RG=o=>Object.assign({},GT.REPOS,o);
 /* visée : la pose est décalée pour que le bout (ou la base) de la barre touche un point du monde ; x bouge le corps, y la main */
-const vise=(o,q,z,n,y,h)=>{const P=Object.assign({},o);y=y||'gy';for(let i=0;i<20;i++){const G=GT.geo(RG(P),0),b=G[n||'bout'],s=RG(P).s;if(z!=null)P[y]=RG(P)[y]+(z-b[1])/s;if(q!=null){if(h)P[h]=RG(P)[h]+(q-b[0])/s;else P.x=RG(P).x+q-b[0]}}return P};
+const vise=(o,q,z,n,y,h)=>{const P=Object.assign({},o);y=y||'gy';for(let i=0;i<20;i++){const G=GT.geo(Object.assign(RG(P),{brut:1}),0),b=G[n||'bout'],s=RG(P).s;if(z!=null)P[y]=RG(P)[y]+(z-b[1])/s;if(q!=null){if(h)P[h]=RG(P)[h]+(q-b[0])/s;else P.x=RG(P).x+q-b[0]}}return P};
 /* mains posées à un endroit du monde : p la proche, l la lointaine */
 const tient=(o,m)=>{const P=RG(o),s=P.s,co=Math.cos(P.rot),si=Math.sin(P.rot),f=([X,Y])=>{const x=(X-P.x)/s-6,y=(Y-P.Y)/s-P.dy+186;return[6+x*co+y*si,-186-x*si+y*co]},R=Object.assign({},o);if(m.p){[R.nx,R.ny]=f(m.p);R.fp=1}if(m.l){[R.fx,R.fy]=f(m.l);R.fl=1}return R};
 /* la barre plantée dans la dalle, à portée de main */

@@ -12,14 +12,14 @@ Genere par `node tests/texts.js ch5 --write` depuis `site/ch5/index.html` : tous
 | 6 | The old man falls. Then the ash rises, and the giant he was protecting steps forward. | Le vieil homme tombe. Alors la cendre se lève, et la géante qu'il protégeait s'avance. |
 | 7 | The Watcher falls at the foot of the chain. The old man lowers his lantern and goes back to his companion. | Le Veilleur tombe au pied de la chaîne. Le vieil homme baisse sa lanterne et retourne auprès de son amie. |
 | 8 | Phase II | Phase II |
-| 9 | The Unchained | La Désenchaînée |
-| 10 | The Unchained grew in the dark until she stood taller than the wall that held her. She lays the old man on the steps and faces the Watcher. | La Désenchaînée a grandi dans l'ombre, jusqu'à dépasser le mur qui la retenait. Elle dépose le vieil homme sur les marches et fait face au Veilleur. |
-| 11 | The Unchained staggers. The old man gets up and takes her arm, and together they climb toward the top. | La Désenchaînée chancelle. Le vieil homme se relève, lui prend le bras, et tous deux montent vers le sommet. |
-| 12 | The Unchained strikes the Watcher down on the steps. The ash soon covers him. | La Désenchaînée abat le Veilleur sur les marches. La cendre a tôt fait de le recouvrir. |
+| 9 | The Unbound | La Désenchaînée |
+| 10 | The Unbound grew in the dark until she stood taller than the wall that held her. She lays the old man on the steps and faces the Watcher. | La Désenchaînée a grandi dans l'ombre, jusqu'à dépasser le mur qui la retenait. Elle dépose le vieil homme sur les marches et fait face au Veilleur. |
+| 11 | The Unbound staggers. The old man gets up and takes her arm, and together they climb toward the top. | La Désenchaînée chancelle. Le vieil homme se relève, lui prend le bras, et tous deux montent vers le sommet. |
+| 12 | The Unbound strikes the Watcher down on the steps. The ash soon covers him. | La Désenchaînée abat le Veilleur sur les marches. La cendre a tôt fait de le recouvrir. |
 | 13 | Phase III | Phase III |
-| 14 | The Silvered and the Unchained | L'Argenté et la Désenchaînée |
-| 15 | The stairs lead to a bedroom beneath the great lantern. Ash covers everything, even the sheets. The old man and the Unchained stand side by side in front of the bed. | L'escalier mène à une chambre, sous la grande lanterne. La cendre y couvre tout, jusqu'aux draps. Le vieil homme et la Désenchaînée se tiennent devant le lit, côte à côte. |
-| 16 | The ash settles in the room. The Unchained lies down at the foot of the bed where the old man rests. | La cendre retombe dans la chambre. La Désenchaînée se couche au pied du lit où repose le vieil homme. |
+| 14 | The Silvered and the Unbound | L'Argenté et la Désenchaînée |
+| 15 | The stairs lead to a bedroom beneath the great lantern. Ash covers everything, even the sheets. The old man and the Unbound stand side by side in front of the bed. | L'escalier mène à une chambre, sous la grande lanterne. La cendre y couvre tout, jusqu'aux draps. Le vieil homme et la Désenchaînée se tiennent devant le lit, côte à côte. |
+| 16 | The ash settles in the room. The Unbound lies down at the foot of the bed where the old man rests. | La cendre retombe dans la chambre. La Désenchaînée se couche au pied du lit où repose le vieil homme. |
 | 17 | Together, they have beaten the Watcher. The room is quiet again. | À deux, ils ont eu raison du Veilleur. La chambre retrouve son silence. |
 | 18 | Silvergrave | Cendre-Argent |
 | 19 | Silvergrave closes over the Watcher. In the morning, the wind carries away what is left of him. | Cendre-Argent se referme sur le Veilleur. Au matin, le vent emporte ce qu'il en reste. |
@@ -45,7 +45,7 @@ Genere par `node tests/texts.js ch5 --write` depuis `site/ch5/index.html` : tous
 | 39 (10.2 s) | They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him. | Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait. |
 | 40 (6.6 s) | A silver-gray light still flickers at the top. The Watcher takes the path to the tower. | Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour. |
 | 41 (7.2 s) | *(vide)* | *(vide)* |
-| 42 (6.6 s) | The old man's lantern was the first to go out. Now the Unchained's lantern is fading too, and the tower goes dark with it. | La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle. |
+| 42 (6.6 s) | The old man's lantern was the first to go out. Now the Unbound's lantern is fading too, and the tower goes dark with it. | La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle. |
 | 43 (9.2 s) | For years, they watched over each other. | Pendant des années, ils ont veillé l'un sur l'autre. |
 | 44 (12.6 s) | The Watcher leaves the two lanterns side by side. No one else will ever know what happened here. | Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici. |
 | 45 (7.6 s) | The ash has stopped falling. Beneath the tower, the chain lies open on the ground. | La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte. |
