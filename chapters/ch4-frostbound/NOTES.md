@@ -66,3 +66,4 @@
 - 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : `ouvre4` et `contref4` (81-cine-tour) creusent la tour ; `t4c` et `pontC` sont les mêmes pièces à contre-jour, l'intro ne copie que ce qui se voit.
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : `gantelet` (`34-p2-boss.js`) ; `poing` reçoit le coude `E` pour tourner le poignet du bon côté : le passer dans tout geste neuf.
 - 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : `rayons` = `LB.matiere.gerbes` ; lumière de la porte posée depuis `P1D.SEUIL` ; `darde` des ripostes ; la rature éclaire la glace.
+- 28 déc. 2026, salles (docs/decisions/2026-12-28-c4-salles.md) : pierre, bois, arcs et chaînes viennent de `K4` et des pièces communes ; pour un meneau ou une nervure, `K4.membre`, jamais un trait arrondi à filet clair.

@@ -37,5 +37,13 @@ const P1S=[
   [['gronde','0',-.8,1],['bloc','0',-.2,.9],['poing','1',-.72,.7],['fer','1',-.3,.8],['vent','2n',0,.9],['serre','3',-.5,.8],['poing','4',0,1]]],
  [[['ailes','0',-.8,1],['vent','0',-.1,.8],['etoffe','1',-.3,.8],['obsi','1',0,.8],['ailes','2',-.4,.45],['lourd','3',-.62,1],['dalles','3',-.3,.8],['souffleD','4',-.3,1],['chaine','5',-.8,.9]],
   [['etoffe','0',-.3,.8],['obsi','0',0,.8],['obsi','1n',0,.9],['etoffe','2',-.35,.8],['obsi','2',0,.8],['ailes','3',-.4,.45],['souffleD','4',-.3,1],['chaine','5',-.8,.9]]]];
-/* par salle : la voix du géant qui se lève, celle de sa chute, et le choc de notre esprit (sa forme d'arme change d'une salle à l'autre) */
-const P1V=[['gronde','cassure','coupF'],['corne','cassure','coupF'],['brame','feuilles','coupL'],['encre','pages','coupL'],['serre','fer','coupF'],['dragon','obsi','coupF']];
+/* par salle : la voix du géant qui se lève, et le choc de notre esprit */
+const P1V=[['gronde','coupF'],['corne','coupF'],['brame','coupL'],['encre','coupL'],['serre','coupF'],['dragon','coupF']];
+/* la suite du contre, par salle : [clé de SFX, secondes après ce choc, volume], sur les instants de la planche (I, docs/planches/src-c7-contres/contreN.js) */
+const P1C=[
+ /* la pile cède */[['cassure',2.1,.9]],
+ /* sa vague monte, puis le recouvre */[['maree',.85,.8],['lourd',1.75,.8]],
+ /* la terre se gonfle, l'arbre jaillit, tout fleurit */[['ronces',1.02,.8],['bois',1.71,.9],['feuilles',2.05,.8]],
+ /* ses pages s'envolent, la glace le prend, elle éclate */[['pages',0,.7],['glaceD',.4,.6],['obsi',1.97,1]],
+ /* sa masse arrachée, puis abattue : ses chaînes cassent */[['fer',.55,.8],['poing',1.97,.9],['fer',2.02,.9]],
+ /* il est abattu, puis éclate */[['lourd',1.45,.8],['obsi',2.69,.9]]];

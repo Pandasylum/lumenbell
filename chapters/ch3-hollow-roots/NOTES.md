@@ -117,3 +117,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : `ouvre3` (13-decor) creuse la baie, la meurtrière et la porte murée de la tour.
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : mains des villageois et du sonneur = `LB.mains`. Bougeoir : `porte` partie 1 avant la coupelle, partie 2 (le pouce) après ; l'autre main reste derrière le manteau et ne sort que pour saisir.
 - 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : onde sur le dôme (`rideD`), taille dorée du relâcher (`relFx`).
+- 28 déc. 2026, salles refaites (docs/decisions/2026-12-28-c3-salles.md), image seule : `12-pieces.js` (`PIECES3`, `OUTILS.pi`, `DV.pieces(…).pi`) ; `rangsMur` = les pierres du muret, partagées avec la rage 2 du Cerf ; `paintPieds` redessine le pied des trois troncs proches devant le parvis (mêmes graines que `tronc`).

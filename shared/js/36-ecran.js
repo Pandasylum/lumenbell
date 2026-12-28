@@ -43,7 +43,6 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${M}#introBtn,${M}#outroBtn{min-height:calc(52px*var(--u));font-size:calc(19px*var(--u));padding:0 0 2px}
  ${M}.ver{right:calc(18px*var(--u));bottom:calc(12px*var(--u));font-size:calc(13px*var(--u))}
  ${M}.langs{top:calc(18px*var(--u));right:calc(16px*var(--u));gap:calc(8px*var(--u))}
- ${M}.langs button:not(.gear){min-width:calc(52px*var(--u));min-height:calc(46px*var(--u));font-size:calc(17px*var(--u));padding:0 calc(12px*var(--u)) 1px}
  ${M}.langs button.gear{width:calc(46px*var(--u));height:calc(46px*var(--u))}${M}.langs button.gear svg{width:calc(26px*var(--u))!important;height:calc(26px*var(--u))!important}
  ${M}#mResume,${M}#mRetry{bottom:calc(var(--mb) + 164px*var(--u));min-height:calc(58px*var(--u));font-size:calc(22px*var(--u));padding:0 calc(28px*var(--u)) 3px}
  ${M}#mResume{right:calc(50% + 6px*var(--u))}${M}#mRetry{left:calc(50% + 6px*var(--u))}
@@ -62,7 +61,7 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
  ${U}.bars .pips span{height:calc(14px*var(--u))}
  ${U}.bars .pips span>i{width:calc(11px*var(--u));height:calc(8px*var(--u));margin-left:calc(-5.5px*var(--u));top:calc(-10px*var(--u))}
  html .wrap>.top{position:fixed;inset:0 0 auto 0;z-index:2;width:auto;margin:0;padding:0;display:block;pointer-events:none}
- html .top>div:first-child{display:none}html .top .hright{display:block}html .top .hright>:is(#menuBtn,#gearMenu){display:none}html .top .hright>*{pointer-events:auto}
+ html .top>div:first-child{display:none}html .top .hright{display:block}html .top .hright>#menuBtn{display:none}html .top .hright>*{pointer-events:auto}
  html .top #phases{position:fixed;left:50%;top:calc(var(--ay) + 13px*var(--u));transform:translateX(-50%);gap:calc(5px*var(--u));font-size:calc(19px*var(--u))}
  ${U}.phases button{min-width:calc(44px*var(--u))!important;min-height:calc(44px*var(--u));padding:0}
  html .controls{display:block}html .controls>:is(.hint,.mrow){display:none}
@@ -72,9 +71,7 @@ ${M}#mResume,${M}#mRetry{width:auto}`;
 }
 @media ${PC} and (max-aspect-ratio:17/10){${M}canvas.mscene{object-position:25% 45%}}
 @media ${PC} and (pointer:coarse){
- html .top .hright>#menuBtn{display:block;position:fixed;top:calc(var(--ay) + 13px*var(--u));right:calc(${A.side}px + 56px*var(--u));min-height:calc(44px*var(--u));font-size:calc(17px*var(--u));padding:0 calc(16px*var(--u)) 2px}
- html .top .hright>#gearMenu{display:grid;position:fixed;top:calc(var(--ay) + 13px*var(--u));right:calc(${A.side}px + 8px*var(--u));width:calc(44px*var(--u));height:calc(44px*var(--u))}
- ${U}#gearMenu svg{width:calc(26px*var(--u))!important;height:calc(26px*var(--u))!important}
+ html .top .hright>#menuBtn{display:block;position:fixed;top:calc(var(--ay) + 13px*var(--u));right:calc(${A.side}px + 8px*var(--u));min-height:calc(44px*var(--u));font-size:calc(17px*var(--u));padding:0 calc(16px*var(--u)) 2px}
  html .controls>.ward{position:fixed;z-index:2;display:grid;place-items:center;right:calc(${A.side}px + 18px*var(--u));bottom:calc(var(--ay) + 18px*var(--u));width:calc(136px*var(--u));height:calc(136px*var(--u));min-width:0;min-height:0;margin:0;padding:0;transition:transform .08s,--wc var(--offT,.3s) ease-out}
  html .controls>.ward::before{clip-path:${cut};inset:0}
  html .controls>.ward::after{clip-path:${cut};inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}

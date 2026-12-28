@@ -13,7 +13,7 @@ const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(_
 const TOL=1,errs=[];
 // bureau (souris), telephones en portrait (tactile), paysage bas (tactile)
 const SIZES=[['desk',1100,760,false],['p320',320,568,true],['p360',360,640,true],['p375',375,667,true],['phone',390,844,true],['l568',568,320,true],['l640',640,360,true],['land',860,400,true]];
-const SEL={intro:'#introBtn',outro:'#outroBtn',langEn:'#langs [data-lang=en]',langFr:'#langs [data-lang=fr]',easy:'#mphM [data-diff=easy]',normal:'#mphM [data-diff=normal]',hard:'#mphM [data-diff=hard]',
+const SEL={intro:'#introBtn',outro:'#outroBtn',roue:'#mGear',easy:'#mphM [data-diff=easy]',normal:'#mphM [data-diff=normal]',hard:'#mphM [data-diff=hard]',
  trial:'#mphM [data-diff=trial]',resume:'#mResume',hub:'#mHub',ver:'.mcard .ver',h2:'.mcard h2',chap:'#mEye',tn:'#mphT [data-diff=tn]',th:'#mphT [data-diff=th]',back:'#mBackT',note:'#trialNote'};
 async function grab(pg,names){return pg.evaluate(([S,names])=>{const o={};for(const n of names){const e=document.querySelector(S[n]);if(!e||e.hidden||getComputedStyle(e).display==='none'){o[n]=null;continue}
   const r=e.getBoundingClientRect();o[n]=[r.left,r.top,r.width,r.height].map(v=>Math.round(v*10)/10)}return o},[SEL,names])}
@@ -28,7 +28,7 @@ for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of 
  if(await pg.evaluate(()=>!!document.getElementById('mHub')))errs.push(ch+' '+tag+' : lien Chapitres present, chapitre ouvert seul');
  await pg.goto('file://'+F[ch]+'?from=hub');await pg.waitForTimeout(400);
  if(await pg.evaluate(()=>!!document.getElementById('gate')))errs.push(ch+' '+tag+' : ecran de demarrage present');
- R.menu=await grab(pg,['intro','outro','langEn','langFr','easy','normal','hard','trial','hub','ver','h2','chap']);
+ R.menu=await grab(pg,['intro','outro','roue','easy','normal','hard','trial','hub','ver','h2','chap']);
  if(!R.menu.hub)errs.push(ch+' '+tag+' : lien Chapitres absent depuis le hub');
  if(await pg.evaluate(()=>!!document.querySelector('.fsb,.fsm')))errs.push(ch+' '+tag+' : bouton plein ecran encore present');
  if(ch==='ch2')await pg.evaluate(()=>localStorage.setItem('lb-ch2-cine-2in','1'));   // cinematique d'entree de la phase I deja vue (sinon obligatoire, sans Passer, et sa duree depend de la machine)
@@ -36,20 +36,19 @@ for(const [nm,w,h,touch] of SIZES)for(const lang of ['fr','en'])for(const ch of 
  if(ch==='ch2'&&await pg.evaluate(()=>!document.getElementById('skip').hidden)){await pg.keyboard.press('Enter');await pg.waitForTimeout(400)}   // cinematique d'entree de phase : passee, la carte s'affiche
  if(touch&&(nm==='phone'||nm==='l640')&&lang==='fr')await require('./lockscroll')(ctx,pg,ch+' '+tag+' (scene de jeu)',errs);
  await pg.evaluate(()=>document.getElementById('menuBtn').click());await settle(pg,300);
- R.resume=await grab(pg,['intro','outro','langEn','langFr','easy','normal','hard','trial','resume','hub','ver','h2','chap']);
+ R.resume=await grab(pg,['intro','outro','roue','easy','normal','hard','trial','resume','hub','ver','h2','chap']);
  await pg.evaluate(()=>document.querySelector('#mphM [data-diff=trial]').click());await settle(pg,200);
- R.trial=await grab(pg,['intro','outro','langEn','langFr','tn','th','back','note','hub','ver','h2','chap']);
+ R.trial=await grab(pg,['intro','outro','roue','tn','th','back','note','hub','ver','h2','chap']);
  if(touch&&(nm==='phone'||nm==='l640')&&lang==='fr')await require('./lockscroll')(ctx,pg,ch+' '+tag+' (menu)',errs);
  (all[tag]=all[tag]||{})[ch]=R;all[tag].size=[w,h];await ctx.close()}
-// En jeu : I, II, III et MENU ont la meme hauteur (portrait et paysage bas, avec ou sans roue), dans les deux chapitres.
+// En jeu : I, II, III et MENU ont la meme hauteur (portrait et paysage bas), dans les deux chapitres.
 for(const [nm,w,h] of [['p320',320,568],['phone',390,844],['l568',568,320],['land',860,400]])for(const ch of ['ch1','ch2']){
  const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true});
  await ctx.addInitScript(k=>{localStorage.setItem(k[0],'1');localStorage.setItem(k[1],'1')},['lb-'+ch+'-end','lb-'+ch+'-intro']);
  const pg=await ctx.newPage();await pg.goto('file://'+F[ch]+'?from=hub');await pg.waitForTimeout(400);await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(400);
  const m=()=>pg.evaluate(()=>[...document.querySelectorAll('#phases li'),document.getElementById('menuBtn')].map(e=>Math.round(e.getBoundingClientRect().height*10)/10));
- const a=await m();await pg.addStyleTag({content:'.gear{display:none!important}'});const c=await m();
+ const a=await m();
  if(Math.max(...a)-Math.min(...a)>TOL)errs.push('frise '+ch+' '+nm+' : hauteurs I/II/III/MENU differentes '+JSON.stringify(a));
- if(JSON.stringify(a)!==JSON.stringify(c))errs.push('frise '+ch+' '+nm+' : la roue change les hauteurs '+JSON.stringify([a,c]));
  await ctx.close()}
 const OUT={};
 for(const tag in all)for(const ch of ['ch1','ch2'])for(const st of ['menu','resume','trial']){const [w,h]=all[tag].size;for(const n in all[tag][ch][st]){const r=all[tag][ch][st][n];if(!r)continue;

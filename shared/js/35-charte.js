@@ -11,9 +11,9 @@ LB.CHARTE_T={appui:.07,roue:.35,titre:9,mot:.5,motPas:.07,   /* secondes : enfon
   lettre:{pas:.06,monte:.45,eclat:[.2,.3,1.1],nuit:'#090a12',ombre:.045,halo:.16},   /* titres dessinés : écart entre deux lettres, arrivée, éclat (montée, début et durée du retrait) en s ; ombre et halo en fraction du corps */
   filet:{ouvre:.8,balance:3.2,vit:7,amp:.26}};                  /* filet qui s'ouvre depuis la cloche, cloche qui balance puis se pose */
 LB.CHARTE_CSS=()=>{const T=LB.CHARTE_T,U=':root ',W=LB.LAND_T.ward,
- B=['.mbtn:not(.gear)','.btn','.mlink','.mph button','.hsopts button','.skip','.langs button:not(.gear)'],          /* plaques à toucher */
+ B=['.mbtn:not(.gear)','.btn','.mlink','.mph button','.hsopts button','.skip'],          /* plaques à toucher */
  PH=['.phases li'],PAN=['.card','.mcard .tnote','.hsbox'],
- CL=['.btn:not(.ghost)','.mph button[aria-pressed=true]','.hsopts button[aria-pressed=true]','.langs button[aria-pressed=true]','.phases li.on'],   /* allumées */
+ CL=['.btn:not(.ghost)','.mph button[aria-pressed=true]','.hsopts button[aria-pressed=true]','.phases li.on'],   /* allumées */
  on=(l,s)=>l.map(x=>U+x+(s||'')).join(','),OK=':active:not(:disabled):not([aria-disabled=true])',EP=U+'.ov.menu .mcard:has(:is(#mphT,#mphP):not([hidden]))',
  bas='linear-gradient(180deg,rgba(255,255,255,.07),transparent 45%,rgba(0,0,0,.2))',lum='0 1px 0 var(--night),0 0 5px var(--night),0 0 10px var(--night)';
  return `
@@ -33,7 +33,7 @@ ${on(PAN,'::after')}{background-image:var(--ch-tp),linear-gradient(var(--matter)
 /* mesures : 48 px à toucher, et de l'air autour des mots (la découpe ne mord plus le texte) */
 ${U}.btn{min-height:50px;padding:4px 26px 5px;font-size:19px;line-height:1}
 ${U}.mbtn:not(.gear),${U}.tpill{min-height:48px;padding:2px 19px 3px;font-size:17px}
-${U}.langs{gap:8px}${U}.langs button:not(.gear){min-width:52px;min-height:48px;padding:0 12px 1px;font-size:17px}
+${U}.langs{gap:8px}
 ${U}.mlink{min-height:50px;font-size:18px}
 ${U}.mph{gap:10px}${U}.mph button{min-height:62px;align-content:center;gap:2px;padding:3px 9px 5px}
 ${U}.mph button b{font-size:19px;line-height:1.08}
@@ -59,7 +59,8 @@ ${U}.wrap:has(.ov:not(.menu):not([hidden])) .ward{opacity:0;pointer-events:none}
 /* réglages */
 ${U}.hsbox{padding:20px 28px 24px}${U}.hsrow>span{font-size:17px}${U}.hsval{font-size:17px;min-width:4.6ch;line-height:1}${U}.hsslide{flex-wrap:nowrap;align-items:center}${U}.hsrow:has(.hsslide){flex-wrap:nowrap}
 ${U}.hsx{color:var(--fg);font-size:28px;top:8px;right:8px}
-${U}.hsrange{-webkit-appearance:none;appearance:none;background:transparent;border:0;outline:0;width:180px;height:48px}
+${U}.hsrange{-webkit-appearance:none;appearance:none;background:transparent;border:0;outline:0;width:152px;height:48px}
+${U}.hsrow>span:has(+.hsslide){white-space:nowrap}
 ${U}.hsrange::-webkit-slider-runnable-track{height:12px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(255,255,255,.3) 0 2px,transparent 2px 9px,rgba(0,0,0,.2) 9px),linear-gradient(90deg,var(--lis) var(--p),color-mix(in srgb,var(--lis) 20%,var(--night)) var(--p));clip-path:polygon(0 12%,3% 0,40% 9%,70% 0,97% 10%,100% 0,100% 88%,97% 100%,55% 90%,24% 100%,3% 92%,0 100%)}
 ${U}.hsrange::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:36px;margin-top:-12px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(90deg,transparent 50%,rgba(0,0,0,.13) 50%) 4px 6px/18px 27px no-repeat,linear-gradient(color-mix(in srgb,var(--lis) 72%,#fff) 0 0) 4px 6px/18px 27px no-repeat,var(--night);clip-path:polygon(50% 0,100% 28%,90% 100%,10% 100%,0 28%)}
 ${U}.hsrange{clip-path:none}
@@ -110,7 +111,7 @@ ${U}.hfoot{gap:10px}${U}.hfoot .ver{margin-left:2px}
  :root .bars .bar.boss{width:min(232px,calc(50vw - 216px));left:max(calc(50vw - var(--aw)/2 + var(--aw)*.785 - 115px),calc(50vw + 84px))}
  :root .bars .pips span{height:11px}:root .bars .bar{gap:8px}:root .bars .bar>span{font-size:16px;line-height:1}
  :root .top #menuBtn{min-height:44px;height:44px;padding:0 16px 2px;font-size:16px;top:5px}
- :root .top #phases{top:5px}:root .phases{gap:4px}:root .top #gearMenu{top:5px}
+ :root .top #phases{top:5px}:root .phases{gap:4px}
 }
 /* menus sur écran bas : tout tient sans défiler, l'Épreuve (la plus haute, avec ses règles) se resserre la première */
 @media (max-height:800px) and (min-height:521px) and (min-width:561px){${U}.ov.menu .mcard{gap:9px}}

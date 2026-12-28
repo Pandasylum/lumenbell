@@ -57,9 +57,8 @@ LB.MENU_T={
   cardW:'min(94vw,580px)',btnFs:'min(18px,2.8vw)',   // police du nom d'une difficulté : ne passe jamais à la ligne (4 colonnes jusqu'à 480 px)
   nextW:'min(100%,240px)',nextFs:'clamp(12px,3.7vw,15px)',nextH:44,
   back:{fg:'#f0e8df',line:'#2d2438',bg:'rgba(10,7,16,.6)',hover:'rgba(255,255,255,.08)'},   // couleurs du lien « Chapitres » vers le hub : les mêmes dans tous les chapitres (celles du Chapitre I)
-  /* roue de réglages en jeu (même rendu que le bouton MENU / Pause) : hauteur, hauteur tactile, hauteur paysage bas, icône ; seuils des deux placements
-     (portrait : en-tête, à droite de MENU ; paysage bas : ligne Pause / Réessayer) */
-  gameGear:{touch:44,rowH:44,padMenu:8,icon:20,lowH:520,eyeFs:12,eyeLh:1.5,lowPadPh:3,lowMinPh:28,lowPadMenu:5,compactW:820},   /* roue seule, sans carré : zone de toucher invisible (touch) centrée sur l'icône (icon), icône collée au bord droit ; portrait : ligne du sourcil (corps et interligne du sourcil) ; paysage bas : ligne de la frise, frise resserrée seulement si la colonne est étroite (compactW) */   /* roue : sur la ligne du titre (bord droit des barres) ; paysage bas : à droite de MENU (frise resserrée pour tenir dans la colonne) */
+  /* ligne de la frise et de Menu en combat : hauteur et marge de Menu en paysage bas, seuil ; frise resserrée si la colonne est étroite (compactW) */
+  tete:{rowH:44,padMenu:8,lowH:520,lowPadPh:3,lowMinPh:28,lowPadMenu:5,compactW:820},
   btnH:44,btnHLow:44,     // hauteur mini des boutons du haut du menu (Intro, Outro) : écran tactile, puis paysage bas
   top:{intro:12,outro:56},   // haut des boutons « ▶ Intro » et « ▶ Outro » (px, sous la zone sûre)
   raise:'-6vh',raiseLow:'-4vh',raiseMinH:700,tinyH:340,          // remontée du titre (paysage bas : raiseLow)
@@ -121,7 +120,7 @@ LB.HUD_CSS=()=>{const T=LB.HUD_T,s='.bars .pips span',sock='color-mix(in srgb,va
  '@keyframes hudM{0%{transform:skewX('+(-T.skew)+'deg) translateY(-5px) scale(1.9)}100%{transform:skewX('+(-T.skew)+'deg)}}\n'+
  '.lb-rm .bars .pips span::before,.lb-rm .bars .pips span::after,.lb-rm .bars .bar .pips,.lb-rm .bars .bar span b,.lb-rm .bars .pips span>i{animation:none!important}\n'};
 LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
-  OUT='.mbtn:not(.gear),.phases li,.langs button:not(.gear),.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
+  OUT='.mbtn:not(.gear),.phases li,.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
   CARD='.card,.mcard .tnote,.hsbox',   /* contour --lis, fond dégradé */
   SOLID='.btn:not(.ghost)',   /* plein --lis */
   ALL=OUT+','+CARD+','+SOLID+',.ward',
@@ -141,7 +140,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  '.ward::before{background:var(--ward)}\n'+
  '.ward::after{top:'+T.wardTop+'px;right:'+T.right+'px;background:linear-gradient(color-mix(in srgb,var(--ward) 20%,transparent),color-mix(in srgb,var(--ward) 5%,transparent)),var(--night)}\n'+
  /* survol et état actif */
- '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
+ '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
  /* bouton d'action : bleu au repos (aux trois chapitres), doré à l'appui ; le doré monte du centre (LB.wardFx, LB.WARD_FX) ; clic sec au changement de phase */
@@ -158,7 +157,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
- '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
+ '.phases li.on::after,.mph button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  '.ov.bas{place-items:end center!important;padding-bottom:14px!important;background:none!important}\n'+   /* carte posée au bas de la dernière image d'un film (LB.card.show({bas:true})) */
  /* panneau des réglages (hub, menu, pause) : c'est le voile qui défile, pas le panneau, pour que le fond et le cadre couvrent tout ; sans barre */
@@ -166,7 +165,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  '#lbSet::-webkit-scrollbar,#hset::-webkit-scrollbar{display:none}\n'+
  '#lbSet .hsbox,#hset .hsbox{flex:none;margin:auto;max-height:none;overflow:visible}\n'+
  /* couleurs du texte */
- '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
+ '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
  '.btn.ghost,.mlink,.mph button b{color:var(--lis)}\n'+
  /* polices : libellés en petites capitales (Alegreya SC), texte en Alegreya Sans ; aucune capitale forcée */
  '.eyebrow,.bar span,.rtab small{font-family:var(--font-display);font-weight:700;text-transform:none;letter-spacing:.04em;font-size:15px}\n'+
@@ -182,9 +181,9 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
 /* ---------- paysage sur téléphone (planche docs/planches/mobile-paysage-v4.html, validée par Kevin le 20 déc.) ----------
    Même seuil que le reste du paysage bas (max-height:520px, paysage). Le décor reste entier dans son cadre taillé : l'arène 16:9 prend toute
    la hauteur, centrée (aw = sa largeur). Posés sur le haut de l'arène : vie du Veilleur et vie du boss, chacune au-dessus de son personnage
-   (centres à fx de la largeur de l'arène), frise des phases au centre ; Menu et réglages en haut à droite de l'écran. Menu met en pause
+   (centres à fx de la largeur de l'arène), frise des phases au centre ; Menu dans le coin haut droit de l'écran. Menu met en pause
    (LB.menu : Reprendre, puis Réessayer) : plus de ligne Pause / Réessayer. Bouton d'action rond, plein, taillé (ward), en bas à droite. */
-LB.LAND_T={lowH:520,padV:7,side:12,top:4,phTop:8,barP:{w:170,fx:.175},barB:{w:210,fx:.785},menuR:10,gearW:46,pip:9,
+LB.LAND_T={lowH:520,padV:7,side:12,top:4,phTop:8,barP:{w:170,fx:.175},barB:{w:210,fx:.785},menuR:10,pip:9,
   ward:{d:112,m:16,fs:15,ls:.06,down:.93,cut:'polygon(50.0% 1.5%,64.1% 2.0%,75.7% 10.0%,87.8% 17.3%,95.5% 29.2%,96.0% 43.4%,99.5% 57.1%,94.1% 70.1%,85.1% 80.5%,77.0% 92.1%,63.1% 94.6%,50.0% 100.0%,35.9% 98.0%,23.0% 92.1%,14.1% 81.1%,6.8% 69.7%,0.5% 57.1%,0.5% 42.9%,4.5% 29.2%,14.9% 19.5%,24.3% 10.0%,35.9% 2.0%)'}};
 LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',sb='env(safe-area-inset-bottom,0px)',
   bar=(b,sel)=>'html '+sel+'{position:absolute;top:0;margin:0;width:'+b.w+'px;left:calc(50vw - var(--aw) / 2 + var(--aw) * '+b.fx+' - '+(b.w/2)+'px)}\n';
@@ -202,8 +201,7 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html .wrap>.top{position:fixed;inset:0 0 auto 0;z-index:2;width:auto;margin:0;padding:0;pointer-events:none}\n'+
  'html .top .hright{display:block}html .top .hright>*{pointer-events:auto}\n'+
  'html .top #phases{position:fixed;left:50%;top:'+T.phTop+'px;transform:translateX(-50%)}\n'+
- 'html .top #menuBtn{position:fixed;top:'+T.phTop+'px;right:calc(max('+T.menuR+'px,'+sr+') + '+T.gearW+'px)}\n'+
- 'html .top #gearMenu{position:fixed;top:'+T.phTop+'px;right:max(6px,'+sr+')}\n'+
+ 'html .top #menuBtn{position:fixed;top:'+T.phTop+'px;right:max('+T.menuR+'px,'+sr+')}\n'+
  'html .controls>.ward{position:fixed;z-index:2;right:max('+W.m+'px,'+sr+');bottom:max('+W.m+'px,'+sb+');width:'+W.d+'px;height:'+W.d+'px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;font-size:'+W.fs+'px;letter-spacing:'+W.ls+'em;transition:transform .08s,--wc var(--offT,.3s) ease-out}\n'+
  'html .controls>.ward::before{clip-path:'+W.cut+';inset:0}\n'+
  'html .controls>.ward::after{clip-path:'+W.cut+';inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}\n'+
@@ -212,7 +210,7 @@ LB.LAND_CSS=()=>{const T=LB.LAND_T,W=T.ward,sr='env(safe-area-inset-right,0px)',
  'html .controls>.ward:active,html .controls>.ward.down{transform:scale('+W.down+')}\n'+
  'html .controls>.ward:active::after,html .controls>.ward.down::after{background:color-mix(in srgb,var(--ward) 45%,var(--night))}\n'+
  '}\n'};
-LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.gameGear,c=C.color,c2=C.color2,rgb=C.rgb;
+LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.menu.particles],S=LB.SET_T,G=M.tete,c=C.color,c2=C.color2,rgb=C.rgb;
  return LB.FRAME_CSS()+'.bar span i{font-style:normal}\n'+
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
@@ -295,18 +293,11 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  '#outroBtn{position:absolute;top:calc('+M.top.outro+'px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:3}\n'+
  '.langs{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;z-index:3}\n'+
  '.langs button{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1;letter-spacing:.06em;padding:7px 11px;min-width:'+S.touch+'px;min-height:'+S.touch+'px;color:var(--fg);cursor:pointer}\n'+
- /* roue de réglages en jeu (LB.settings.attach) : carré comme MENU, mêmes bords haut et bas ; sur la ligne du titre par défaut ; en paysage bas, à droite de MENU (même hauteur) */
+ /* en-tête du combat : I, II, III et MENU (la roue des réglages n'est qu'au menu, que « Menu » ouvre) */
  '.top{position:relative}\n'+
- '.hright{align-items:stretch}   /* I, II, III et MENU : même hauteur (la roue est hors du flux) */\n'+
- 'button.mbtn.gear{display:grid;place-items:center;flex:none;width:'+G.touch+'px;height:'+G.touch+'px;min-height:0;padding:0;border:0;background:none;color:var(--muted);box-sizing:border-box}\n'+
- 'button.mbtn.gear svg{width:'+G.icon+'px;height:'+G.icon+'px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}\n'+
- 'button.mbtn.gear:hover,button.mbtn.gear:focus-visible,button.mbtn.gear[aria-expanded="true"]{color:var(--fg);background:none}\n'+
- '#gearHead,#gearMenu{position:absolute;right:calc(('+G.icon+'px - '+G.touch+'px) / 2)}\n'+
- '#gearHead{margin-top:calc(('+G.eyeFs+'px * '+G.eyeLh+' - '+G.touch+'px) / 2)}\n'+
- '.top>div:first-child{max-width:calc(100% - '+G.touch+'px)}\n'+
- '#gearMenu{display:none}\n'+
- '@media (max-height:'+G.lowH+'px) and (orientation:landscape){#gearHead{display:none}.hright>#gearMenu{display:grid}.top>div:first-child{max-width:none}.hright{align-items:center}.phases li{height:'+G.rowH+'px;box-sizing:border-box}.phases button{height:100%;min-height:0}.hright>#menuBtn{height:'+G.rowH+'px;min-height:0;padding-inline:'+G.padMenu+'px}}\n'+
- '@media (max-height:'+G.lowH+'px) and (orientation:landscape) and (max-width:'+G.compactW+'px){.phases button{min-width:'+G.lowMinPh+'px;padding-inline:'+G.lowPadPh+'px}.hright .mbtn:not(.gear){padding-inline:'+G.lowPadMenu+'px}}   /* colonne étroite : la frise se resserre pour ne pas toucher la zone de la roue */\n'+
+ '.hright{align-items:stretch}   /* I, II, III et MENU : même hauteur */\n'+
+ '@media (max-height:'+G.lowH+'px) and (orientation:landscape){.hright{align-items:center}.phases li{height:'+G.rowH+'px;box-sizing:border-box}.phases button{height:100%;min-height:0}.hright>#menuBtn{height:'+G.rowH+'px;min-height:0;padding-inline:'+G.padMenu+'px}}\n'+
+ '@media (max-height:'+G.lowH+'px) and (orientation:landscape) and (max-width:'+G.compactW+'px){.phases button{min-width:'+G.lowMinPh+'px;padding-inline:'+G.lowPadPh+'px}.hright .mbtn{padding-inline:'+G.lowPadMenu+'px}}   /* colonne étroite : la frise se resserre */\n'+
  '@media (pointer:coarse){.ov.menu .mbtn{min-height:'+M.btnH+'px}}\n'+
  '@media (max-height:520px) and (orientation:landscape){.ov.menu .mbtn{min-height:'+M.btnHLow+'px;padding-block:2px}.mlink{min-height:'+M.btnHLow+'px;padding-block:2px}}\n'+LB.ECRAN_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS()};
 LB.ui=(()=>{
@@ -385,7 +376,7 @@ LB.card=(()=>{
   return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)onGo()},setGo(f){onGo=f}};
 })();
 
-/* ---------- LB.hdr : en-tête (frise, « Menu », roue) inerte derrière une carte, l'outro ou la pause ----------
+/* ---------- LB.hdr : en-tête (frise, « Menu ») inerte derrière une carte, l'outro ou la pause ----------
    L'en-tête (.top) prend l'attribut inert (ni clic, ni focus) tant que #ov, #pause ou #cine est ouvert, et le perd à la fermeture.
    watch(n) observe l'attribut hidden de n (les chapitres le basculent aussi à la main) ; sync() recalcule. Menu ouvert : l'en-tête est déjà couvert. */
 LB.hdr=(()=>{const ws=[];
@@ -470,9 +461,8 @@ LB.menu=(()=>{
     m.appendChild(particles());
     m.appendChild(LB.ui.mk('button',{type:'button',class:'mbtn',id:'introBtn'},'▶ Intro'));
     m.appendChild(LB.ui.mk('button',{type:'button',class:'mbtn',id:'outroBtn',hidden:''},'▶ Outro'));
-    m.appendChild(LB.ui.mk('div',{class:'langs',id:'langs',role:'group','aria-label':'Language'},LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('')+LB.gearBtn()));
+    m.appendChild(LB.ui.mk('div',{class:'langs',id:'langs'},LB.gearBtn()));
     LB.settings.mount(stage,$('mGear'),h.onSet);
-    LB.gameGear();
     nb=document.querySelectorAll('#phases button').length;LB.phases.lit();LB.phases.change.push(()=>{phases();LB.hud.verrous()});
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
     card=LB.ui.mk('div',{class:'mcard'},'<h2 class="tt"><span>Lumen</span>Bell<i class="orn">'+LB.TITLE_SVG+LB.CLOCHE.svg+'</i></h2><p class="eyebrow chap" id="mEye"></p>'+
@@ -510,7 +500,7 @@ LB.menu=(()=>{
     $('introBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onIntro)h.onIntro()});
     $('outroBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onOutro)h.onOutro()});
     if(LB.fromHub)$('mHub').addEventListener('click',e=>{e.currentTarget.blur();LB.toHub(C.n)});   /* une seule navigation, même au double appui */
-    document.querySelectorAll('#langs button[data-lang]').forEach(bt=>bt.addEventListener('click',()=>{LB.lang.set(bt.dataset.lang);lang();if(h.onLang)h.onLang();bt.blur()}));
+    LB.lang.change.push(()=>{lang();if(h.onLang)h.onLang()});
     lang();
     return m;
   }
@@ -540,8 +530,6 @@ LB.menu=(()=>{
     $('introBtn').textContent='▶ Intro';$('outroBtn').textContent='▶ Outro';
     if(LB.fromHub){$('mHub').querySelector('.nm').textContent=LB._('Chapters','Chapitres');$('mHub').setAttribute('aria-label',LB._('Back to the chapters','Retour aux chapitres'))}
     $('mphM').setAttribute('aria-label',LB._('Choose difficulty','Choisir la difficulté'));$('mphT').setAttribute('aria-label',LB.tx(C.trial.name));
-    document.querySelectorAll('#langs').forEach(e=>e.setAttribute('aria-label',LB._('Language','Langue')));
-    document.querySelectorAll('#langs button[data-lang]').forEach(bt=>bt.setAttribute('aria-pressed',String(bt.dataset.lang===LB.lang.cur)));
     LB.pause.lang();LB.settings.lang();fitLabels();
   }
   /* titres des boutons : une seule ligne, police réduite seulement si le titre dépasse (ex. « Épreuve de la terre ») */
@@ -619,9 +607,7 @@ LB.input=(()=>{
       if(act(e)){e.preventDefault();appui()}
     });
   }
-  /* pause demandée hors clavier (roue de réglages en jeu) : comme P, sans rien faire déjà en pause, au menu ou sur l'écran de démarrage */
-  function pause(){if(LB.menu.visible()||LB.pause.visible()||!h.pause)return false;h.pause();return true}
-  return{bind,act,pause,bound:()=>bound};
+  return{bind,act,bound:()=>bound};
 })();
 
 /* ---------- LB.hud : barres de vie, nom du boss, sourcil de phase, bouton d'action, frise ----------
@@ -751,11 +737,13 @@ LB.cue=(()=>{
   return{track}})();
 
 /* ---------- LB.settings : roue de réglages du menu des chapitres (décision docs/decisions/2026-11-02-chapter-settings.md) ----------
-   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd, (type slider : curseur 0-100 %, lb-musv / lb-sndv),
+   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Langue lb-lang, Volume général lb-genv, Musique lb-mus, Bruitages lb-snd, (type slider : curseur 0-100 %, lb-musv / lb-sndv),
    Aide visuelle lb-help), au même format que SETTINGS_T du hub (type toggle : get, set) ; off() : ligne verrouillée (aide en Difficile et en Épreuve,
    affichée Off sans toucher à lb-help). La roue est dans #langs du menu (LB.gearBtn). mount(stage, bouton, onSet) ; onSet(id) après
    un changement. Échap ferme, Tab reste dans le panneau, le focus revient à la roue. */
 LB.SETTINGS_T=[
+  {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>LB.lang.set(l)},
+  {id:'gen',type:'slider',label:['Master volume','Volume général'],get:()=>LB.audio.genV,set:v=>LB.audio.setMasterLevel(v)},
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'bg',type:'toggle',label:['Play sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},
@@ -776,11 +764,6 @@ LB.settingsPage={
 };
 LB.GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4z"/><circle cx="12" cy="12" r="3"/></svg>';
 LB.gearBtn=()=>'<button class="gear" id="mGear" type="button" aria-haspopup="dialog" aria-expanded="false">'+LB.GEAR_SVG+'</button>';
-/* roues de l'en-tête (après MENU) et de la ligne Pause / Réessayer : mêmes réglages que le menu, une seule implémentation (LB.settings.attach) */
-LB.gameGear=()=>{const mk=id=>{const b=LB.ui.mk('button',{type:'button',class:'mbtn gear','aria-haspopup':'dialog','aria-expanded':'false'},LB.GEAR_SVG);b.id=id;return b},
-    H=document.querySelector('.top h1').parentNode.firstElementChild,A=document.getElementById('menuBtn');
-  if(H&&!document.getElementById('gearHead'))LB.settings.attach(mk('gearHead'),b=>H.parentNode.insertBefore(b,H));
-  if(A&&!document.getElementById('gearMenu'))LB.settings.attach(mk('gearMenu'),b=>A.after(b))};
 /* curseur de réglage 0-100 % au pour cent près (une seule pièce, panneaux du hub et des chapitres) : row = ligne .hsrow, S = {get, set} ; la valeur s'affiche à droite */
 LB.slider={
   mount(row,S,after){const g=row.lastChild;g.className='hsopts hsslide';
@@ -790,7 +773,7 @@ LB.slider={
   sync(row,v){const i=row.querySelector('.hsrange');if(!i)return;v=Math.round(+v);i.value=v;i.style.setProperty('--p',v+'%');i.setAttribute('aria-valuetext',v+' %');row.querySelector('.hsval').textContent=v+' %'}
 };
 LB.settings=(()=>{
-  let box=null,gear=null,hook=null,open=false,from=null,last=null;const extra=[];   /* extra : roues de l'en-tête et de la ligne Pause (attach) */
+  let box=null,gear=null,hook=null,open=false,from=null,last=null;
   const OPTS=[[true,'On','Oui'],[false,'Off','Non']];
   function sync(){if(!box)return;
     for(const S of LB.SETTINGS_T){const row=box.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
@@ -800,8 +783,8 @@ LB.settings=(()=>{
       row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(op[i][1],op[i][2]);b.disabled=off;b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
   function lang(){if(!box)return;const st=LB._('Settings','Réglages');
     box.querySelector('#lbSetT').textContent=LB.settingsPage.titre(box.querySelector('.hsbox'),st);box.querySelector('#lbSetX').setAttribute('aria-label',LB._('Close','Fermer'));
-    for(const g of [gear].concat(extra))if(g){g.setAttribute('aria-label',st);g.title=st}sync()}
-  function toggle(on){if(!box||on===open)return;open=on;box.hidden=!on;for(const g of [gear].concat(extra))g.setAttribute('aria-expanded',String(on));
+    if(gear){gear.setAttribute('aria-label',st);gear.title=st}sync()}
+  function toggle(on){if(!box||on===open)return;open=on;box.hidden=!on;gear.setAttribute('aria-expanded',String(on));
     if(!on)box.querySelector('.hsbox').classList.remove('acc');
     if(on){lang();try{box.querySelector('#lbSetX').focus({preventScroll:true})}catch(e){}}else try{(from&&from.offsetParent?from:gear).focus({preventScroll:true})}catch(e){}}
   function mount(stage,btn,onSet){
@@ -828,9 +811,5 @@ LB.settings=(()=>{
     lang();
     return box;
   }
-  /* roue en jeu : ouvre le panneau et met la partie en pause (LB.input.pause : même mécanisme que la touche P) ; fermer ne reprend pas */
-  function attach(btn,where){if(!btn||extra.includes(btn))return btn;extra.push(btn);
-    btn.addEventListener('click',e=>{e.stopPropagation();from=btn;if(!open)LB.input.pause();toggle(!open)});
-    if(where)where(btn);lang();return btn}
-  return{mount,attach,ouvre(b){from=b;toggle(true)},lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
+  return{mount,ouvre(b){from=b;toggle(true)},lang,sync,toggle,visible(){return open},handled(e){return e===last},get el(){return box}};
 })();

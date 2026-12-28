@@ -44,20 +44,22 @@ function cernes(b){let n=0,sty=null,w=1,avant=null;
     else if(m[3]==='stroke'){if(avant&&sty!=null&&avant.c<=.14&&sty-avant.c>=.18&&w<avant.w)n++;avant=sty==null?null:{c:sty,w}}}
   for(const m of b.matchAll(/of\s*\[\[\s*([\d.]+)\s*,\s*([\d.]+)[^\]]*\]\s*,\s*\[\s*([\d.]+)\s*,\s*([\d.]+)/g))if(+m[2]<=.14&&+m[4]-m[2]>=.18&&+m[3]<+m[1]&&+m[1]>1&&/strokeStyle/.test(b.slice(m.index,m.index+400)))n++;
   return n}
+/* tube doré : une bande repassée d'un reflet clair continu, plus mince, décalé vers le haut ; boule : un rond, puis un point tout clair dessus */
+const TUBE=/\.map\([^;]{0,60}-\s*w\s*\*\s*\.\d+\]\)\s*,[^;]{0,60}\+\s*\.\d+\)\s*,\s*w\s*\*\s*\.\d+|\.arc\([^)]*\);\s*\w+\.fill\(\);\s*\w+\.fillStyle\s*=\s*\w+\([^;)]*,\s*1\);\s*\w+\.fillRect\(/g,tubes=s=>(s.match(TUBE)||[]).length;
 const lit=f=>nu(fs.readFileSync(path.join(ROOT,f),'utf8'));
 const jsDe=d=>{const D=path.join(ROOT,d);return fs.existsSync(D)?fs.readdirSync(D).filter(f=>f.endsWith('.js')).sort().map(f=>d+'/'+f):[]};
 const chapitres=()=>fs.readdirSync(path.join(ROOT,'chapters')).filter(c=>/^ch\d-/.test(c)).map(c=>[c.slice(0,3),`chapters/${c}/src/js`]);
 /* un accord : {date, mots, decision}, et les mots se lisent bien dans la décision */
 const cite=a=>!!(a&&a.mots&&a.decision&&fs.existsSync(path.join(ROOT,a.decision))&&fs.readFileSync(path.join(ROOT,a.decision),'utf8').replace(/\s+/g,' ').toLowerCase().includes(a.mots.toLowerCase()));
 /* ce que le code contient aujourd'hui : dessins {fichier ou dossier de planche:{famille:n}}, feu, cerne ; les pièces du catalogue ne comptent pas */
-function releve(J){const D={},feu={},cerne={},ou={},cat=new Set([...Object.values(J.catalogue).flatMap(p=>p.dessin),...Object.keys(J.neuves||{})]),source=new Set([...cat].map(x=>x.split('#')[0]));
+function releve(J){const D={},feu={},cerne={},tube={},ou={},cat=new Set([...Object.values(J.catalogue).flatMap(p=>p.dessin),...Object.keys(J.neuves||{})]),source=new Set([...cat].map(x=>x.split('#')[0]));
   const jeu=[...chapitres().flatMap(([,d])=>jsDe(d)),...jsDe('shared/js'),...jsDe('site/src/js')],pl=fs.readdirSync(path.join(ROOT,'docs/planches')).filter(d=>/^src-/.test(d)).flatMap(d=>jsDe('docs/planches/'+d).map(f=>[f,'docs/planches/'+d]));
-  for(const [f,k] of [...jeu.map(f=>[f,f]),...pl]){const s=lit(f),planche=k!==f;
+  for(const [f,k] of [...jeu.map(f=>[f,f]),...pl]){const s=lit(f),planche=k!==f,tb=tubes(s);if(tb)tube[k]=(tube[k]||0)+tb;
     if(cat.has(f))continue;for(const x of fonctions(s)){const fam=famille(x.n),id=f+'#'+x.n;const c=cernes(x.b);if(c){const ici=fonctions(x.b).reduce((a,y)=>a+cernes(y.b),0),n=Math.max(0,c-ici);if(n&&!cat.has(id)){cerne[k]=(cerne[k]||0)+n;(ou['cerne '+k]=ou['cerne '+k]||[]).push(`${x.n}:${x.l}`)}}
       if(!fam||cat.has(id)||planche&&!MATIERES.includes(fam)||x.b.length<=120||!DESSINE.test(x.b))continue;(D[k]=D[k]||{})[fam]=(D[k][fam]||0)+1;(ou[fam+' '+k]=ou[fam+' '+k]||[]).push(`${x.n} (${f.split('/').pop()}:${x.l})`)}
     const r=source.has(f)||/\bLB\.matiere\b/.test(s)?0:rampes(s);   /* qui emploie la matière commune lui donne ses couleurs */
     if(r)feu[k]=(feu[k]||0)+r}
-  return{dessins:D,feu,cerne,ou}}
+  return{dessins:D,feu,cerne,tube,ou}}
 /* pièces communes : LB.nom défini dans shared/, employé par LB.nom ou const {nom}=LB */
 function commun(){const S=jsDe('shared/js').map(lit).join('\n'),API=[...new Set([...S.matchAll(/\bLB\.([a-z]\w*)\s*=(?!=)/g)].map(m=>m[1]))].sort(),C=Object.fromEntries(chapitres().map(([id,d])=>[id,jsDe(d).map(lit).join('\n')])),sans={};
   for(const a of API){const r=new RegExp(`\\bLB\\.${a}\\b|\\{[^{}]*\\b${a}\\b[^{}]*\\}\\s*=\\s*LB\\b`);sans[a]=Object.keys(C).filter(c=>!r.test(C[c]))}
@@ -71,6 +73,7 @@ function controle(J){const errs=[],bas=[],note=[],R=releve(J);
     plafond(fam,de(R.dessins),de(J.dessins),(k,n,m)=>`${k} : ${n} dessin(s) « ${fam} » (connus : ${m}) : ${R.ou[fam+' '+k].join(', ')}. ${piece.length?'Reprendre '+piece.map(([,p])=>p.dessin.join(', ')).join(' ou '):'Reprendre le dessin du chapitre voisin'} (docs/catalogue/README.md), ou inscrire le dessin neuf dans « neuves » avec les mots de Kevin`)}
   plafond('feu',R.feu,J.feu,(k,n,m)=>`${k} : ${n} rampe(s) de feu écrite(s) sur place (connues : ${m}). Tout le feu du jeu a un seul dessin : docs/catalogue/README.md`);
   plafond('cerne',R.cerne,J.cerne,(k,n,m)=>`${k} : ${n} tracé(s) cerné(s) de noir (connus : ${m}) : ${R.ou['cerne '+k].join(', ')}. Pas de contour noir : la matière fait le bord (docs/DA-REGLES.md)`);
+  plafond('tube',R.tube,J.tube,(k,n,m)=>`${k} : ${n} tube(s) ou boule(s) dorés (connus : ${m}). La dorure a un seul dessin : LB.laiton (shared/js/33-laiton.js), filet et clous prennent les mêmes arguments (docs/DA-REGLES.md)`);
   const {sans,C}=commun();
   for(const [a,L] of Object.entries(sans)){const c=J.commun[a];if(c==null){errs.push(`LB.${a} : pièce commune neuve, à inscrire dans « commun » (tests/pieces.json) avec les chapitres qui ne s'en servent pas${L.length?' (aujourd\'hui : '+L.join(' ')+')':''}`);continue}
     const eux=c.split(' ').filter(Boolean);for(const x of L)if(c!=='interne'&&!eux.includes(x)&&(J.chapitres.includes(x)||eux.length<=J.chapitres.length/2))errs.push(`${x} : n'emploie pas LB.${a}, que les autres emploient. La brancher, ou écrire pourquoi dans tests/pieces.json`);
@@ -80,10 +83,10 @@ function controle(J){const errs=[],bas=[],note=[],R=releve(J);
   for(const r of J.contourne){const re=new RegExp(r.motif,'g');for(const c of Object.keys(C)){if(r.pas&&r.pas.includes(c))continue;const n=(C[c].match(re)||[]).length,m=(r.connus||{})[c];
       if(r.doit){if(!n&&m==null)errs.push(`${c} : ${r.dit}`);else if(n&&m!=null)bas.push('contourne '+c)}else if(n>(m??r.max??0))errs.push(`${c} : ${r.dit} (${n}, connus : ${m??r.max??0})`);else if(m!=null&&n<m)bas.push('contourne '+c)}}
   return{errs,bas,note,R,sans}}
-module.exports={cite,nu,fonctions,famille,rampes,cernes,releve,commun,controle,FAM,MATIERES};
+module.exports={cite,nu,fonctions,famille,rampes,cernes,tubes,releve,commun,controle,FAM,MATIERES};
 if(require.main===module){const a=process.argv[2],J=JSON.parse(fs.readFileSync(BASE,'utf8')),t=Date.now(),{errs,bas,note,R,sans}=controle(J);
   if(a==='--liste'){for(const [k,p] of Object.entries(J.catalogue))console.log(`${k} (${p.famille}) : ${p.dessin.join(', ')}`);for(const [k,l] of Object.entries(R.ou).sort())console.log('  '+k+' : '+l.join(', '))}
-  else if(a==='--init'&&!J.dessins){Object.assign(J,{dessins:R.dessins,feu:R.feu,cerne:R.cerne});for(const [k,L] of Object.entries(sans))if(J.commun[k]==null)J.commun[k]=L.length===chapitres().length?'interne':L.join(' ');fs.writeFileSync(BASE,JSON.stringify(J,null,1)+'\n')}
+  else if(a==='--init'&&!J.dessins){Object.assign(J,{dessins:R.dessins,feu:R.feu,cerne:R.cerne,tube:R.tube});for(const [k,L] of Object.entries(sans))if(J.commun[k]==null)J.commun[k]=L.length===chapitres().length?'interne':L.join(' ');fs.writeFileSync(BASE,JSON.stringify(J,null,1)+'\n')}
   else if(a==='--update'&&!errs.length){const bas2=(eux,nous)=>{for(const k of Object.keys(eux))if(typeof eux[k]==='object'){bas2(eux[k],nous[k]||{});if(!Object.keys(eux[k]).length)delete eux[k]}else if(!nous[k])delete eux[k];else eux[k]=Math.min(eux[k],nous[k])};
-    bas2(J.dessins,R.dessins);bas2(J.feu,R.feu);bas2(J.cerne,R.cerne);for(const k of Object.keys(J.commun))if(!(k in sans))delete J.commun[k];else if(J.commun[k]!=='interne')J.commun[k]=sans[k].join(' ');fs.writeFileSync(BASE,JSON.stringify(J,null,1)+'\n');console.log('plafonds baissés ; « contourne » se corrige à la main')}
+    bas2(J.dessins,R.dessins);bas2(J.feu,R.feu);bas2(J.cerne,R.cerne);bas2(J.tube||={},R.tube);for(const k of Object.keys(J.commun))if(!(k in sans))delete J.commun[k];else if(J.commun[k]!=='interne')J.commun[k]=sans[k].join(' ');fs.writeFileSync(BASE,JSON.stringify(J,null,1)+'\n');console.log('plafonds baissés ; « contourne » se corrige à la main')}
   else{if(note.length)console.log(note.length+' dessin(s) du catalogue attendu(s) : '+[...new Set(note.map(x=>x.replace(/^catalogue, (\S+) .*\((.*)\)$/,'$1 ($2)')))].join(', '));console.log('errs',JSON.stringify(errs,null,1));if(bas.length)console.log(`${bas.length} plafond(s) à baisser : node pieces.js --update`);console.log((Date.now()-t)+' ms');process.exitCode=errs.length?1:0}}

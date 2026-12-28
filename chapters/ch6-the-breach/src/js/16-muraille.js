@@ -5,9 +5,8 @@ const MU={rang:15,bloc:28,ep:[9,10],lavis:'rgba(74,34,104,.09)',nuit:0/* la nuit
 const trace6b=(c,P)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()};
 /* les éclats du mur : sa rampe, voilée comme lui par l'air du soir ; ce sont des moellons cassés, pas des gemmes */
 K6.R.muret=K6.R.pierre.map((h,i)=>{const p=n=>[1,3,5].map(k=>parseInt(n.slice(k,k+2),16)),a=p(h),b=[74,34,104],k=.14;return'#'+a.map((v,j)=>Math.round(lp(v,b[j],k)*.88).toString(16).padStart(2,'0')).join('')});
-/* une pierre du mur : même recette que les rangs du décor */
-const pierreM=(c,P,v,r)=>{const [A,B_,C,D]=P,h=C[1]-B_[1],w=B_[0]-A[0];poly(c,P,T('pierre',v));poly(c,[A,B_,[B_[0]-1,B_[1]+1.5],[A[0]+1,A[1]+1.5]],T('pierre',v+.22,.85));poly(c,[A,[A[0]+1.4,A[1]+1],[D[0]+1.4,D[1]-1],D],T('pierre',v+.14,.6));if(r()<.7)poly(c,[[D[0]+1,D[1]-1.5],[C[0]-1,C[1]-1.5],C,D],T('pierre',v-.13,.7));
- if(r()<.5){const u=A[0]+w*(.15+r()*.45),k=v+(r()<.5?.11:-.11);poly(c,[[u,A[1]+h*.3],[u+w*.26,A[1]+h*.26],[u+w*.2,A[1]+h*.62],[u-2,A[1]+h*.64]],T('pierre',k,.65))}if(r()<.3){const u=A[0]+w*(.3+r()*.4);brise(c,[[u,A[1]+1],[u-2+4*r(),A[1]+h*.5],[u+3-5*r(),D[1]-2]],T('pierre',.05),1)}};
+/* une pierre du mur : taillée comme lui (K6.taille), pour que ce qu'on arrache soit bien ce mur-là */
+const pierreM=(c,P,v,r)=>K6.taille(c,P,0,0,v,-1,(r()*1e4|0)+1);
 /* rangs d'un morceau : [[x0, x1], …] de haut en bas ; les bouts sont des pierres entières ou cassées en biais */
 const rangsM=(L,y0,seed,o)=>{o=o||{};const r=rn(seed),R=[],hh=o.h||MU.rang,sw=o.w||MU.bloc;let y=y0;L.forEach(([a,b])=>{const h=hh*(.9+r()*.2);let x=a;while(x<b-5){let w=sw*(.65+r()*.75);if(b-x-w<sw*.45)w=b-x;const j=.7,q=[[x+j,y+j],[x+w-j,y+j],[x+w-j,y+h-j],[x+j,y+h-j]];if(x===a&&r()<.65){q[r()<.5?0:3][0]+=w*(.2+.25*r())}if(x+w>=b-1&&r()<.65){q[r()<.5?1:2][0]-=w*(.2+.25*r())}R.push(q);x+=w}y+=h});return R};
 /* le morceau : mortier, tranche dans l'ombre, puis ses pierres. o.cap : il garde le couronnement clair du créneau ; o.v ton ; o.lum(x, y) */

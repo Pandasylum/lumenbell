@@ -44,7 +44,7 @@ const TXT=()=>{const out=[],seen=new Set();
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch1 canvas: pageerror: '+e.message));
   await pg.goto('file://'+path.join(ROOT,'build/out/test.html'));await pg.waitForTimeout(300);
   for(const lang of LANGS)for(const dk of DIFFS)for(const ph of [1,2,3]){
-   await pg.evaluate(([l,dk,ph])=>{document.querySelector('#langs button[data-lang='+l+']').click();const T=window.__t;T.applyDiff(dk);T.goPhase(ph);T.start()},[lang,dk,ph]);
+   await pg.evaluate(([l,dk,ph])=>{document.querySelector('#lbSet [data-id=langue] [data-v='+l+']').click();const T=window.__t;T.applyDiff(dk);T.goPhase(ph);T.start()},[lang,dk,ph]);
    for(let i=0;i<14;i++){await pg.waitForTimeout(450);await pg.evaluate(()=>{const T=window.__t,S=T.getR()||T.getQ()||T.getG();if(S&&S.php<2)S.php=3;T.press()})}}
   const d=await pg.evaluate(()=>window.__drawn);
   for(const k in d){const x=banned(k);if(x)errs.push('ch1 canvas : '+JSON.stringify(k)+' ('+d[k]+' fois) : '+x)}
@@ -56,7 +56,7 @@ const TXT=()=>{const out=[],seen=new Set();
  // 4. canvas du Chapitre II
  if(C2){const {pg,errs:perr}=await open(b,{leger:{calques:false}}),seen={};
   for(const lang of LANGS)for(const dk of DIFFS){
-   await pg.evaluate(l=>{document.querySelector('#langs button[data-lang='+l+']').click()},lang);
+   await pg.evaluate(l=>{document.querySelector('#lbSet [data-id=langue] [data-v='+l+']').click()},lang);
    const R=[];
    R.push(['parcours',await run(pg,{dk,sigma:0,aim:.06,seed:7,prologue:true,drawEvery:6})]);
    for(const ph of [1,2,3])R.push(['maladroit phase '+['','I','II','III'][ph],await run(pg,{dk,phase:ph,sigma:.12,sloppy:true,seed:11+ph,drawEvery:4})]);
