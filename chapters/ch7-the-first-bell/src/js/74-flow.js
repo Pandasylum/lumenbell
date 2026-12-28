@@ -2,7 +2,7 @@
 let carte=null;   /* carte en cours, reprise au retour du menu */
 const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB.card.hide()},vu=k=>LB.store.get(LB.key(k),'0')==='1';
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),S.m?null:LB.BOSS_RULES.finalHp));
-  LB.hud.set({boss:T.boss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
+  LB.hud.set({boss:T.boss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial});lanternes7()}
 /* nouvelle partie : l'intro une fois, puis la phase I */
 /* sansIntro : on recommence, avec les mêmes combos dans la montée */function commence(key,sansIntro){if(!sansIntro||!tirage)tire7();S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial||FILM.intro.seen())entre(1,null,sansIntro);else FILM.intro.play(()=>entre(1))}
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre ; reprise : on recommence, sans carte ni entrée ; part : la partie de la phase III où l'on recommence */

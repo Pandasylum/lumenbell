@@ -19,3 +19,5 @@ keystore*.txt
 chapters/*/dist/
 pc/www/
 pc/dist/
+
+__pycache__/
