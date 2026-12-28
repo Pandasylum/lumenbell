@@ -376,7 +376,7 @@ LB.prep=(()=>{
     toile(){if(!cx){const c=document.createElement('canvas');c.width=c.height=1;cx=c.getContext('2d')}cx.setTransform(1,0,0,1,0,0);return cx}};
 })();
 LB.audio=(()=>{
-  let ctx=null,master=null,sfx=null,mus=null,bg=false;
+  let ctx=null,master=null,sfx=null,mus=null,bg=false,held=false;
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
   const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
@@ -427,11 +427,12 @@ LB.audio=(()=>{
         try{master=ctx.createGain();sortie();sfx=ctx.createGain();mus=ctx.createGain();mus.connect(master);wire();apply();A.stat.made++}
         catch(e){ctx=null;return null}
       }
-      if(!bg&&ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{}); 
+      if(!bg&&!held&&ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{}); 
     }catch(e){}
     return ctx;
   }
   function background(off){bg=off;try{if(ctx){if(off){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
+  function hold(on){held=on;try{if(ctx){if(on){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
     if(Uint8Array.fromBase64)return Uint8Array.fromBase64(d).buffer;   
@@ -460,7 +461,7 @@ LB.audio=(()=>{
   function sourdine(t,d){const g=mus.gain,v=A.music?lv.mus*A.musV/100:0;g.cancelScheduledValues(t);g.setTargetAtTime(v*VOIX.k,t,VOIX.in);g.setTargetAtTime(v,t+d,VOIX.out)}
   function play(n,o){
     o=o||{};
-    if(!ctx||bg)return null;
+    if(!ctx||bg||held)return null;
     const bus=o.bus||'sfx';
     if(bus==='sfx'&&!A.sound||bus==='mus'&&!A.music)return null;
     const b=bufs.get(n);if(!b)return null;
@@ -509,7 +510,7 @@ LB.audio=(()=>{
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
   window.addEventListener('blur',()=>{if(document.hidden||!LB.access.get('bg'))background(true)});window.addEventListener('focus',()=>background(document.hidden)); 
   Object.assign(A,{
-    ensure,background,play,add,prime,
+    ensure,background,hold,play,add,prime,
     has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},
     group(g,pats){grp.set(g,arr(pats).map(String));sync()},
     common(pats){com=arr(pats).map(String);sync()},
@@ -538,7 +539,7 @@ LB.audio=(()=>{
   });
   loadPack(COMMON); 
   Object.defineProperties(A,{ctx:{get:()=>ctx},teinte:{get:()=>tei},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
-    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg}});
+    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg},held:{get:()=>held}});
   return A;
 })();
 LB.FPS_T={
@@ -3362,6 +3363,7 @@ LB.pause=(()=>{
     h=hh||{};if(ov)return ov;
     ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pRetry" type="button">Retry</button><button class="btn ghost" id="pOpt" type="button" aria-haspopup="dialog">Options</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
     LB.fx.glide(ov);stage.insertBefore(ov,after?after.nextSibling:null);
+    new MutationObserver(()=>LB.audio.hold(!ov.hidden)).observe(ov,{attributes:true,attributeFilter:['hidden']});
     q('#pResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
     const rb=document.getElementById('retryBtn');q('#pRetry').addEventListener('click',()=>{if(rb)rb.click()});if(rb)new MutationObserver(lang).observe(rb,{childList:true,characterData:true,subtree:true});
     q('#pOpt').addEventListener('click',e=>{e.stopPropagation();LB.settings.ouvre(e.currentTarget)});

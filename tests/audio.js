@@ -220,7 +220,8 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const gv=()=>ev(()=>{const A=__t.LB.audio,i=document.querySelector('#lbSet .hsrow[data-id="gen"] input');return[A.genV,+A.master.gain.value.toFixed(3),+i.value,localStorage.getItem('lb-genv')].join()});
   const v0=await gv();await ev(()=>{__t.LB.audio.ensure();const i=document.querySelector('#lbSet .hsrow[data-id="gen"] input');i.value=40;i.dispatchEvent(new Event('input',{bubbles:true}))});await sleep(100);const v1=await gv();
   await p.reload();await sleep(500);await ev(()=>{__t.LB.audio.ensure();__t.LB.settings.toggle(true)});await sleep(100);const v2=await gv();
-  ok(/^100,.*,100,$/.test(v0)&&v1==='40,0.4,40,40'&&v2===v1&&await ev(()=>[...document.querySelectorAll('#lbSet .hsrow')].map(r=>r.dataset.id).join().includes('gen,mus,snd')),ch+' test : volume general '+[v0,v1,v2].join(' | '));
+  const gen={ch1:1,ch2:.75}[ch];   // niveau du chapitre (LB.setup audio.master), que le volume general multiplie
+  ok(v0==='100,'+gen+',100,'&&v1==='40,'+(.4*gen).toFixed(3)*1+',40,40'&&v2===v1&&await ev(()=>[...document.querySelectorAll('#lbSet .hsrow')].map(r=>r.dataset.id).join().includes('gen,mus,snd')),ch+' test : volume general '+[v0,v1,v2].join(' | '));
   await ev(()=>{__t.LB.audio.setMasterLevel(100);__t.LB.settings.toggle(false)});
   // fichiers son, en fin de boucle (en tete, leur delai decalait le test du fondu musique du ch2) : son de test ajoute a la page (jamais integre au jeu), apres un geste
   await p.mouse.click(5,5);await sleep(300);

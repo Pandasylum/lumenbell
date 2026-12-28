@@ -13,7 +13,7 @@
    ajouté par une balise script quand une scène le demande (scene / preload) ; « commun » (racine de sounds/) se charge au départ. Le fichier compressé (base64) reste en mémoire, seul le
    tampon décodé est libéré. Fichier absent ou illisible : le groupe reste muet, rien ne casse. */
 LB.audio=(()=>{
-  let ctx=null,master=null,sfx=null,mus=null,bg=false;
+  let ctx=null,master=null,sfx=null,mus=null,bg=false,held=false;
   const raw=new Map(),bufs=new Map(); /* fichiers son : nom -> données brutes ; nom -> AudioBuffer, false (illisible) ou null (décodage en cours), pour le contexte actuel */
   let gest=false; /* un vrai geste a eu lieu : le décodage peut commencer */
   /* groupes : nom -> liste de motifs (« nom » exact ou « préfixe* ») ; commun = motifs toujours gardés ; scène courante et scènes en avance = noms de groupes */
@@ -72,12 +72,15 @@ LB.audio=(()=>{
         try{master=ctx.createGain();sortie();sfx=ctx.createGain();mus=ctx.createGain();mus.connect(master);wire();apply();A.stat.made++}
         catch(e){ctx=null;return null}
       }
-      if(!bg&&ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{}); /* suspended, ou « interrupted » sur Safari */
+      if(!bg&&!held&&ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{}); /* suspended, ou « interrupted » sur Safari */
     }catch(e){}
     return ctx;
   }
   /* off=true : le contexte est suspendu et reste coupé tant qu'on n'est pas revenu */
   function background(off){bg=off;try{if(ctx){if(off){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
+  /* on=true : la carte de pause est à l'écran (LB.pause, 28-ui.js). Règle commune à tous les chapitres : le contexte est suspendu, musique, ambiance et bruitages
+     reprennent à l'endroit exact où ils se sont arrêtés ; rien de neuf ne part tant qu'elle est là (docs/decisions/2026-12-28-sons-controle.md) */
+  function hold(on){held=on;try{if(ctx){if(on){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
   /* fichiers son : base64 -> ArrayBuffer (une copie neuve à chaque décodage : decodeAudioData consomme son tampon) */
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
@@ -117,7 +120,7 @@ LB.audio=(()=>{
      renvoie {stop(when, fondu)} (fondu : constante de temps de l'extinction, s ; 0,015 par défaut) ou null (fichier absent, pas encore décodé ou illisible, réglage coupé, arrière-plan) */
   function play(n,o){
     o=o||{};
-    if(!ctx||bg)return null;
+    if(!ctx||bg||held)return null;
     const bus=o.bus||'sfx';
     if(bus==='sfx'&&!A.sound||bus==='mus'&&!A.music)return null;
     const b=bufs.get(n);if(!b)return null;
@@ -172,7 +175,7 @@ LB.audio=(()=>{
   window.addEventListener('pagehide',()=>background(true));window.addEventListener('pageshow',()=>background(document.hidden));
   window.addEventListener('blur',()=>{if(document.hidden||!LB.access.get('bg'))background(true)});window.addEventListener('focus',()=>background(document.hidden)); /* fenêtre plus active : son coupé (Kevin, 22 déc. 2026) */
   Object.assign(A,{
-    ensure,background,play,add,prime,
+    ensure,background,hold,play,add,prime,
     has(n){return !!bufs.get(n)},names(){return [...raw.keys()]},loaded(){return [...bufs.keys()].filter(n=>bufs.get(n))},
     /* groupes : group(nom, motifs) déclare ; common(motifs) garde ; scene(courante, enAvance) charge ces groupes et libère les autres ; preload(groupes) charge en avance sans libérer ;
        groups() liste les groupes ; ungroup() revient au comportement d'avant (tout décodé) */
@@ -212,6 +215,6 @@ LB.audio=(()=>{
   /* défini à part : Object.assign recopierait la valeur des accesseurs au lieu de les garder */
   loadPack(COMMON); /* sons communs du chapitre (s'il en a) : dès le départ */
   Object.defineProperties(A,{ctx:{get:()=>ctx},teinte:{get:()=>tei},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
-    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg}});
+    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg},held:{get:()=>held}});
   return A;
 })();
