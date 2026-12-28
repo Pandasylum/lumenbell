@@ -89,8 +89,6 @@ const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flas
 const SETTINGS_T=[
   {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>{LB.lang.set(l);lang()}},
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
-  /* dès deux fins du Chapitre VII vues : le hub de l'une ou de l'autre. Leurs noms : ceux du choix, dans le chapitre (70-texts.js) */
-  ...HUB_CH.some(c=>c.n===7)?[{id:'fin7',type:'liste',label:['Ending','Fin'],opts:[['partager','Wake the world','Réveiller le monde'],['briser','Break the seal','Rompre le sceau'],['porter',"Take the First's place",'Prendre la place du Premier']],cache:()=>!FIN7.v||FIN7.vues().length<2,montre:n=>FIN7.vues().includes(n),get:()=>FIN7.v,set:n=>FIN7.prend(n)}]:[],
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
   /* pour les tests : efface les hauts faits seuls (cloches et compteurs de lb-feats) ; la progression, la langue et les réglages restent */
   {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
@@ -342,7 +340,7 @@ const EL_FN={givre:elGivre,cendre:elCendre,ombre:elOmbre};
 function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
   const t=geo.towers[E.n-1],z=1+VFX_T.enter.zoom*vsm((T-E.at)/S.leave),bx=t.x*D,by=(t.y-BAIE(E.n)*t.s)*D;cx.setTransform(z,0,0,z,bx-bx*z,by-by*z)}
 /* sans geste : l'étincelle part de la lanterne vers la tour qui souffre */
-function vfxIdle(){if(RV.on||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||!$('gate').hidden)return;
+function vfxIdle(){if(RV.on||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||finOpen||!$('gate').hidden)return;
   const n=Object.keys(VFX_T.el).map(Number).find(n=>shown[n]==='play');if(!n)return;const K=VFX_T.spark;if(!vfx.idle)vfx.idle=T;{const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   if(vfx.next>=K.count)return;const due=vfx.idle+K.first+vfx.next*K.every;if(T>=due){vfx.next++;vfx.spark={n,at:T,dur:K.dur,quiet:false}}}
 function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
@@ -367,7 +365,7 @@ function build(){const fig=$('fig'),core=$('core');
     const col=LB.CH_COL[n];if(col){b.style.setProperty('--c',col);b.style.setProperty('--cr',rgbOf(col))}
     b.addEventListener('click',e=>{e.stopPropagation();open(n)});fig.insertBefore(b,core);tw[n]=b}}
 /* applique un état aux tours (st : n -> état) ; le plan des tours est redessiné s'il a changé */
-function apply(st){shown=st;FIN7.lit();
+function apply(st){shown=st;FIN7.lit();finTextes();
   for(let n=1;n<=TOURS;n++){const b=tw[n],s=st[n],on=s!=='closed',c=CH(n);
     for(const k of ['closed','play','done','soon'])b.classList.toggle(k,k===s);
     if(n===7)b.hidden=!on;b.disabled=!on;b.tabIndex=on?0:-1;
@@ -409,7 +407,7 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
   let zones=[...document.querySelectorAll(RV.out?'.tw':'.tw:not([hidden]),#core')].map(box);
-  const boxes=[...document.querySelectorAll('#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+  const boxes=[...document.querySelectorAll('#ver,#setBtn,#tutoBtn,#fins:not([hidden]) #finBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -448,8 +446,7 @@ function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
   if(S.type==='touches'){LB.touches.sync(row);continue}
-  if(S.cache)row.hidden=S.cache();   /* ligne qui n'a pas encore lieu d'être ; montre : de même pour une valeur */
-  if(S.type==='liste'){LB.liste.sync(row,S);if(S.montre)row.querySelectorAll('.hsmenu button').forEach(b=>{b.hidden=!S.montre(b.dataset.v)});continue}
+  if(S.type==='liste'){LB.liste.sync(row,S);continue}
   row.firstChild.textContent=tx(S.label);if(S.type==='slider'){LB.slider.sync(row,S.get());continue}const v=String(S.get()),opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
   row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(opts[i][1],opts[i][2]);b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
 /* appui maintenu : la jauge se remplit en S.hold s ; relâcher (ou perdre le doigt, le focus) avant la fin annule ; un clic ne fait rien */
@@ -517,13 +514,27 @@ function quitTexts(){if(!window.LB_PC)return;const t=LB._('Quit game','Quitter l
 /* « Non » a le focus à l'ouverture : Entrée ne ferme pas le jeu par erreur */
 function quit(on){if(!window.LB_PC||on===quitOpen)return;quitOpen=on;$('hquit').hidden=!on;$('quitBtn').setAttribute('aria-expanded',String(on));
   if(on){close(false);settings(false);tuto(false);feats(false)}try{$(on?'hqNo':'quitBtn').focus({preventScroll:true})}catch(e){}}
+/* ---------- fins du Chapitre VII : dès deux fins vues, un bouton à côté du Tutoriel ouvre celles-là seulement ; le hub change aussitôt (FIN7, 09-hub-fins.js).
+   Leurs noms : ceux du choix, dans le chapitre (70-texts.js). Rien dans la page tant que la VII est fermée. .hsmenu : la manette y reste (LB.manette). ---------- */
+const FIN_N={partager:['Wake the world','Réveiller le monde'],briser:['Break the seal','Rompre le sceau'],porter:["Take the First's place",'Prendre la place du Premier']};
+let finOpen=false;
+function finMount(){if(TOURS<7)return;const d=document.createElement('div');d.id='fins';d.hidden=true;
+  d.innerHTML='<button class="tpill mbtn" id="finBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/></svg><span></span></button><div class="hsopts"><div class="hsmenu" id="finMenu" role="listbox" hidden></div></div>';
+  $('ver').before(d);
+  for(const n of FIN7.noms){const b=document.createElement('button');b.type='button';b.dataset.v=n;b.setAttribute('role','option');b.addEventListener('click',()=>{FIN7.prend(n);finTextes();fins(false)});$('finMenu').append(b)}
+  $('finBtn').addEventListener('click',e=>{e.stopPropagation();tick();fins(!finOpen)});
+  document.addEventListener('pointerdown',e=>{if(finOpen&&!d.contains(e.target))fins(false,true)},true)}
+function finTextes(){if(TOURS<7||!$('fins'))return;const V=FIN7.v?FIN7.vues():[],t=LB._('Ending','Fin');$('fins').hidden=V.length<2;$('finBtn').lastChild.textContent=t;$('finBtn').title=t;$('finBtn').setAttribute('aria-label',t);$('finMenu').setAttribute('aria-label',t);
+  for(const b of $('finMenu').children){const on=b.dataset.v===FIN7.v;b.textContent=tx(FIN_N[b.dataset.v]);b.hidden=!V.includes(b.dataset.v);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-selected',String(on))}}
+function fins(on,dehors){if(on===finOpen)return;finOpen=on;if(on)close(false);$('finMenu').hidden=!on;$('finBtn').setAttribute('aria-expanded',String(on));
+  if(!dehors)try{(on?$('finMenu').querySelector('[aria-pressed=true]'):$('finBtn')).focus({preventScroll:true})}catch(e){}}
 /* ---------- textes ---------- */
 function lang(){document.documentElement.lang=LB.lang.cur;
   $('gateBtn').textContent=LB._('Start','Commencer');$('hcGo').textContent=LB._('Enter','Entrer');
   $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
-  if(tutoRender)tutoRender();featTexts();quitTexts();
+  if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();
   setSync();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
@@ -559,6 +570,9 @@ function keys(e){const k=e.key,gl=$('gateLang');if(!$('gate').hidden&&!gl.hidden
   if(setOpen){if(k==='Escape'){e.preventDefault();if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)}
     else if(k==='Tab'){const f=[...$('hset').querySelectorAll('button,input')].filter(e=>e.getClientRects().length),i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
+  if(finOpen){const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1,Tab:e.shiftKey?-1:1}[k];if(k==='Escape'){e.preventDefault();fins(false)}
+    else if(d){e.preventDefault();const f=[...$('finMenu').children].filter(b=>!b.hidden),i=f.indexOf(document.activeElement);f[(i+d+f.length)%f.length].focus()}
+    return}
   if(k==='Escape'){if(card){e.preventDefault();close(true)}else if(window.LB_PC&&!e.repeat){e.preventDefault();quit(true)}return}
   const f={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[k];if(!f)return;e.preventDefault();
   const o=focusables();if(!o.length)return;const a=document.activeElement,cur=a&&a.classList&&a.classList.contains('tw')?+a.dataset.n:card||0;
@@ -580,12 +594,12 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());toursFeats();setRows();quitMount();
+vars();build();apply(feastStates());toursFeats();setRows();quitMount();finMount();finTextes();
 LB.charte.titre($('brand'),['Lumen','Bell']);
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(e.target.closest('#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('hub').addEventListener('click',e=>{if(e.target.closest('#finMenu button,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>{if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)});
 $('hset').querySelector('.hsbox').addEventListener('lbpage',()=>{const b=$('hset').querySelector('.hsbox');$('hsTitle').textContent=LB.settingsPage.titre(b,LB._('Settings','Réglages'));setSync();

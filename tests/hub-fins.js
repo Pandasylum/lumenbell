@@ -1,7 +1,7 @@
 // Le hub après la fin du Chapitre VII (site/src/js/09-hub-fins.js ; décision docs/decisions/2026-12-28-hub-apres-la-fin.md). Usage : node hub-fins.js (python3 build/build_site.py avant). Sortie attendue : errs []
 // La VII est fermée dans site/ : le test sert le hub du site, puis une copie où HUB_ESSAI vaut true, avec un crochet (window.__h). La boucle est figée, T est donné.
-// 1. jeu public : rien de tout cela, ni dessin, ni réglage, ni image demandée.   2. chaque fin, trois tailles et mouvement réduit : l'image se peint sans erreur, et une image peinte par zones est la même que l'image entière (pas de couture).
-// 3. une fin vue : son hub, pas de réglage ; deux : le réglage, ces deux-là seulement, il change le hub et se garde ; ancienne sauvegarde ; clé abîmée ; Chapitre VI sacrifié ; réinitialiser.
+// 1. jeu public : rien de tout cela, ni dessin, ni bouton, ni image demandée.   2. chaque fin, trois tailles et mouvement réduit : l'image se peint sans erreur, et une image peinte par zones est la même que l'image entière (pas de couture).
+// 3. une fin vue : son hub, pas de bouton ; deux : le bouton, ces deux-là seulement, il change le hub et se garde ; ancienne sauvegarde ; clé abîmée ; Chapitre VI sacrifié ; réinitialiser.
 const path=require('path'),fs=require('fs'),launch=require('./launch');
 const ROOT=path.resolve(__dirname,'..'),errs=[],ok=(c,m)=>{if(!c)errs.push(m)};
 const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error('repère du hub introuvable : '+a);return s.replace(a,()=>b)};
@@ -20,11 +20,11 @@ const vues=(...L)=>({'lb-ch7-fins':JSON.stringify(L),'lb-ch7-fin':L[L.length-1],
     await ctx.addInitScript(k=>{for(const a in k)localStorage.setItem(a,k[a])},{...FINI,...keys});const pg=await ctx.newPage();
     pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+' : '+m.text())});pg.on('request',r=>vu.push(r.url()));
     await pg.goto(B+(o.page||'essai.html'));await pg.click('#gateBtn');await pg.waitForTimeout(500);return{pg,ctx,vu}};
-  const etat=pg=>pg.evaluate(()=>{const r=document.querySelector('.hsrow[data-id="fin7"]');__h.settings(true);const o={v:__h.FIN7.v,hub:localStorage.getItem('lb-ch7-hub'),ligne:!!r&&!r.hidden,choix:r?[...r.querySelectorAll('.hsmenu button')].filter(x=>!x.hidden).map(x=>x.dataset.v).join():''};__h.settings(false);return o});
+  const etat=pg=>pg.evaluate(()=>{const r=document.getElementById('fins'),o={v:__h.FIN7.v,hub:localStorage.getItem('lb-ch7-hub'),ligne:!!r&&r.getClientRects().length>0,choix:r?[...r.querySelectorAll('.hsmenu button')].filter(x=>!x.hidden).map(x=>x.dataset.v).join():''};return o});
 
   // 1. jeu public
   {const {pg,ctx,vu}=await ouvre('public',vues('partager','briser'),{page:'index.html'});await pg.click('#setBtn');
-    ok(await pg.evaluate(()=>!document.querySelector('[data-id="fin7"]')&&!/Premier|Réveiller/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,''))),'public : le réglage se voit');ok(!vu.some(u=>/habitants/.test(u)),'public : image des habitants demandée');await ctx.close()}
+    ok(await pg.evaluate(()=>!document.getElementById('fins')&&!/Premier|Réveiller/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,''))),'public : le bouton se voit');ok(!vu.some(u=>/habitants/.test(u)),'public : image des habitants demandée');await ctx.close()}
 
   // 2. dessin
   for(const [nom,o] of [['téléphone',{}],['affiche',{vp:{width:1000,height:563}}],['debout',{vp:{width:412,height:800}}],['réduit',{doux:1}]]){const {pg,ctx,vu}=await ouvre(nom,vues('partager','briser','porter'),o);
@@ -38,7 +38,16 @@ const vues=(...L)=>({'lb-ch7-fins':JSON.stringify(L),'lb-ch7-fin':L[L.length-1],
   const cas=async(tag,keys,att)=>{const {pg,ctx}=await ouvre(tag,keys),e=await etat(pg);for(const k in att)ok(e[k]===att[k],tag+' : '+k+' = '+e[k]+', attendu '+att[k]);return{pg,ctx}};
   for(const [t,k,a] of [['rien de vu',{'lb-ch7-end':'0'},{v:'',ligne:false}],['une fin',vues('porter'),{v:'porter',ligne:false}],['ancienne sauvegarde',{'lb-ch7-fin':'briser'},{v:'briser',ligne:false}],['clé abîmée',{'lb-ch7-fins':'{oups','lb-ch7-hub':'autre','lb-ch7-fin':'partager'},{v:'partager',ligne:false}],['fin pas vue',{...vues('briser'),'lb-ch7-hub':'porter'},{v:'briser'}]])await(await cas(t,k,a)).ctx.close();
   {const tag='deux fins',{pg,ctx}=await cas(tag,vues('porter','partager'),{v:'partager',ligne:true,choix:'partager,porter'});
-    await pg.click('#setBtn');await pg.click('.hsrow[data-id="fin7"] .hschoix');await pg.click('.hsrow[data-id="fin7"] [data-v="porter"]');const e=await etat(pg);ok(e.v==='porter'&&e.hub==='porter',tag+' : le choix '+JSON.stringify(e));
+    await pg.click('#finBtn');await pg.click('#finMenu [data-v="porter"]');const e=await etat(pg);ok(e.v==='porter'&&e.hub==='porter',tag+' : le choix '+JSON.stringify(e));
+    /* clavier : ouvre sur le hub montré, flèches entre les fins vues, Entrée choisit, Échap referme ; un appui ailleurs aussi ; manette : reste dans le choix */
+    const ou=()=>pg.evaluate(()=>[document.getElementById('finMenu').hidden,document.activeElement.dataset.v||document.activeElement.id,__h.FIN7.v].join());
+    await pg.focus('#finBtn');await pg.keyboard.press('Enter');const k1=await ou();await pg.keyboard.press('ArrowDown');const k2=await ou();await pg.keyboard.press('Escape');const k3=await ou();
+    ok([k1,k2,k3].join(' ')==='false,porter,porter false,partager,porter true,finBtn,porter',tag+' : clavier '+[k1,k2,k3]);
+    await pg.keyboard.press('Enter');await pg.keyboard.press('ArrowUp');await pg.keyboard.press('Enter');const k4=await ou();ok(k4==='true,finBtn,partager',tag+' : Entrée '+k4);
+    await pg.click('#finBtn');await pg.mouse.click(300,20);const k5=await ou();ok(/^true/.test(k5),tag+' : appui ailleurs '+k5);
+    await pg.evaluate(()=>{window.__pad={buttons:Array.from({length:17},()=>({pressed:false})),axes:[0,0]};navigator.getGamepads=()=>[window.__pad];window.dispatchEvent(new Event('gamepadconnected'));document.getElementById('finBtn').focus()});
+    const pad=async i=>{for(const v of [true,false]){await pg.evaluate(([i,v])=>{window.__pad.buttons[i].pressed=v},[i,v]);await pg.waitForTimeout(90)}};
+    await pad(0);await pad(13);const m1=await ou();await pad(1);const m2=await ou();await pad(0);await pad(13);await pad(0);const m3=await ou();ok([m1,m2,m3].join(' ')==='false,porter,partager true,finBtn,partager true,finBtn,porter',tag+' : manette '+[m1,m2,m3]);
     ok(await pg.evaluate(()=>[1,2,3,4,5,6].map(n=>__h.RV.L(n)).join())==='1,0.16,1,0.16,0.16,1',tag+' : tours gardées');
     const z=await pg.evaluate(()=>{__h.reset();return[__h.FIN7.v,localStorage.getItem('lb-ch7-fins'),localStorage.getItem('lb-ch7-hub')]});ok(z.join()===',,',tag+' : réinitialisation '+z);await ctx.close()}
   {const tag='VI sacrifié',{pg,ctx}=await cas(tag,{...vues('porter'),'lb-ch6-choix':'sacrifier'},{v:'porter'});ok(await pg.evaluate(()=>__h.RV.L(6))===.16,tag+' : la VI reste allumée');await ctx.close()}

@@ -9,12 +9,13 @@ Images de référence : `docs/planches/hub-apres-fin/`.
 
 ## Règles
 - Chaque fin vue débloque son Hub ; la dernière vue s'affiche au retour. Pas de scène de plus.
-- Le réglage n'apparaît qu'à partir de deux fins vues et ne montre que celles-là. « Réinitialiser la progression » referme tout.
+- Le choix est un bouton du Hub, à côté du Tutoriel (Kevin, 28 déc., « Plutôt un bouton sur le hub ? »). Il n'apparaît qu'à partir de deux fins vues et ne montre que celles-là ; le Hub change aussitôt. « Réinitialiser la progression » referme tout.
 - Les tours restent ouvertes et se touchent dans les trois états.
+- Plus de fils ni de points lumineux entre les tours dans les trois états (Kevin, 28 déc. : « on devrait simplement les enlèver »). Le Hub d'avant la fin les garde ; le film n'en a pas.
 - Tour VII fermée au public : rien de tout cela n'y est visible, et l'image des habitants n'est ni dans l'APK publié ni dans le zip itch.io.
 
 ## Écart avec la planche
 - Téléphone : les nouveaux nuages du Hub couvrent le haut du rocher des tours I et VI. Le tour du bas du sentier y semblait flotter, il est retiré sur ces deux tours.
 
 ## À valider
-- Le nom du réglage, « Fin » / « Ending ». Les valeurs reprennent les titres du choix dans le chapitre : « Réveiller le monde », « Rompre le sceau », « Prendre la place du Premier ».
+- Le nom du bouton, « Fin » / « Ending », et son croissant de lune. Les valeurs reprennent les titres du choix dans le chapitre : « Réveiller le monde », « Rompre le sceau », « Prendre la place du Premier ».
