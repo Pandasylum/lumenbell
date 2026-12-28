@@ -5,6 +5,7 @@ page/body.html
 js/00-open.js
 @shared
 js/02-core.js
+js/03-veilleuse.js
 js/04-sfx.js
 js/10-effects.js
 js/11-hero-states.js

@@ -89,7 +89,7 @@ const CARD={};
   const btn=()=>pg.evaluate(()=>{const e=document.getElementById('introBtn');if(!e)return'absent';const r=e.getBoundingClientRect(),c=getComputedStyle(e),x=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
    return{vis:!e.hidden&&c.display!=='none'&&c.visibility!=='hidden'&&r.width>0&&r.right<=innerWidth&&r.bottom<=innerHeight&&r.top>=0,top:x===e||e.contains(x),txt:e.textContent}});
   let B=await btn();check(B!=='absent'&&B.vis&&B.top&&B.txt==='▶ Intro',tag+': bouton de rejeu '+JSON.stringify(B));
-  await pg.click('#introBtn');await pg.waitForTimeout(500);let s=await state(pg,ch);check(s.cine,tag+': le bouton ne rejoue pas l\'intro');
+  await pg.click('#introBtn');let s;for(let i=0;i<20;i++){/* une machine lente met plus d'une demi-seconde à l'ouvrir */await pg.waitForTimeout(500);s=await state(pg,ch);if(s.cine)break}check(s.cine,tag+': le bouton ne rejoue pas l\'intro');
   await pg.keyboard.press('Escape');await pg.waitForTimeout(300);s=await state(pg,ch);check(!s.cine&&s.menu&&s.flag==='1',tag+': retour au menu apres le rejeu '+JSON.stringify(s));
   await startNormal(pg,ch);s=await state(pg,ch);check(!s.cine&&s.card,tag+': Normal rejoue l\'intro alors qu\'elle est vue');
   if(ch==='ch2'){   // partie en cours : Menu, rejeu, Reprendre -> la partie reprend telle quelle

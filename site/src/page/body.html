@@ -19,6 +19,7 @@
       <button class="btn" id="hcGo" type="button">Enter</button>
     </div>
   </div>
+  <button class="tpill mbtn" id="veilBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.4 18.6C4.4 12 6 4 13 3.2c4.8-.4 7.2 3.400 6.800 7.800-.3 3.400-1.800 6.300-4.200 8.300z"/><path d="M11.200 8.900c2.300-1.700 6.100-1.700 7.700-.6.3 4.200-1 7.100-3.500 8.600-3.300-.6-5.200-4.400-4.200-8z"/><path d="M12.200 11h5.900M15.500 11v3.700"/><path class="natte" d="M7 11.500C3.800 12.200 3 14 4.600 15.300 2.400 16 2.400 18 4.200 18.700 2.800 19.500 3 21.300 4.400 22.300M7.200 14.500 4.600 15.300M6.600 17.800 4.200 18.700"/></svg><svg class="tour" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></button>
   <footer class="hfoot">
     <button class="tpill mbtn" id="tutoBtn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10.4 5.3 8 4.8 4.5 5v12.5c3.5-.2 5.9.3 7.5 1.5 1.6-1.2 4-1.7 7.5-1.5V5C16 4.8 13.6 5.3 12 6.5zM12 6.5V19"/></svg><span id="tutoLbl">Tutorial</span></button>
     <p class="ver" id="ver"></p>
@@ -47,7 +48,7 @@
     <button class="hsx" id="hfClose" type="button" aria-label="Close">×</button>
   </div>
 </main>
-<div class="gate" id="gate"><button class="btn big" id="gateBtn" type="button">Start</button><div class="glang" id="gateLang" role="group" aria-label="Language / Langue" hidden><p class="brand" id="gateBrand"><span>Lumen</span><i>Bell</i></p><button class="btn big" type="button" data-l="en" lang="en">English</button><button class="btn big" type="button" data-l="fr" lang="fr">Français</button></div></div>
+<div class="gate" id="gate"><button class="btn big" id="gateBtn" type="button">Start</button><div class="glang" id="gateLang" role="group" aria-label="Language / Langue" hidden><p class="brand" id="gateBrand"><span>Lumen</span><i>Bell</i></p><button class="btn big" type="button" data-l="en" lang="en">English</button><button class="btn big" type="button" data-l="fr" lang="fr">Français</button></div><div class="glang gveil" id="gateVeil" role="group" hidden><button type="button"><canvas aria-hidden="true"></canvas></button><button class="ghost" type="button"><canvas aria-hidden="true"></canvas></button></div></div>
 <script id="fpLang">(function(){try{var l=localStorage.getItem('lb-lang'),f=l?l==='fr':/^fr/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'');if(f){document.getElementById('gateBtn').textContent='Commencer';}var n=!l;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(lb|eb|db)-/.test(k)&&!/^lb-feats-(tours|suite)$/.test(k))n=false}if(n&&!/[?&]back=/.test(location.search)){var g=document.getElementById('gateLang');document.getElementById('gateBtn').hidden=true;g.hidden=false;g.querySelectorAll('button')[f?0:1].classList.add('ghost')}}catch(e){}})()</script>
 
 <script>

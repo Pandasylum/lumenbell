@@ -12,7 +12,7 @@ const PAD=()=>{const p={axes:[0,0],buttons:Array.from({length:17},()=>({pressed:
     const appuie=async(i,ms=80)=>{await pg.evaluate(i=>__pad.buttons[i].pressed=true,i);await pg.waitForTimeout(ms);await pg.evaluate(i=>__pad.buttons[i].pressed=false,i);await pg.waitForTimeout(200)};
     const choisi=()=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.classList.contains('lb-pad')?a.id||a.dataset.diff||a.dataset.ph||a.dataset.n||a.textContent:null});
     const vis=s=>pg.evaluate(s=>{const e=document.querySelector(s);return !!e&&e.getClientRects().length>0},s);
-    if(await vis('#gate')){await appuie(0);await appuie(0);await pg.waitForTimeout(800);if(await vis('#gate'))errs.push(nom+': A ne passe pas l’écran de démarrage')}
+    if(await vis('#gate')){/* langue, puis Veilleur ou Veilleuse, qui ignore un instant l'appui de la langue */await appuie(0);await pg.waitForTimeout(600);await appuie(0);await pg.waitForTimeout(800);if(await vis('#gate'))errs.push(nom+': A ne passe pas l’écran de démarrage')}
     await appuie(13);const c1=await choisi();await appuie(13);const c2=await choisi();
     if(!c1||c1===c2)errs.push(nom+': la croix ne choisit pas ('+c1+' puis '+c2+')');
     if(!ch){await pg.close();continue}

@@ -354,11 +354,12 @@ function peint(){
   if(FIN7.nuit)S7.penombre(c,par);if(FIN7.v==='briser')F7.perles(c,par);if(RV.on){if(!RV.doux)S7.penombre(c,par);S7.point7(c,o)}
   if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);if(RV.on||FIN7.nuit)S7.rempartN(c,-fg.mg+of,RP.y0,fg.bx);const al=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);
   if(FIN7.v!=='porter')for(const z of[1,-1]){const w=(1+fl*z)/2;if(w<.01)continue;const l=geo.aff?lan2:chaude(z);c.globalAlpha=al*w;c.drawImage(FIN7.v?F7.lanterne(l):l,l.x+of,l.y,l.w,l.h)}c.globalAlpha=1}   /* pendant un demi-tour, la lumière passe d'un côté à l'autre */
-  if(passe===1)return;
+  if(passe===1)return;VEIL.avant();
   if(FIN7.v==='porter'){c.save();c.translate(of,0);F7.baton(c,AP);c.restore();vfxTop();return}
   glow(c,vp.x+of+fl*60*S2,vp.y-140*S2,66*S2,FIN7.v?'226,236,255':rgbOf(LB.BRAND.lantern),.3);
   if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H))LB.drawWatcherTour(c,vp.x+of,vp.y,S2,VT,'idle',T,FIN7.v?{lanternCol:'#f4f8ff',glow:.3,breath:!R}:{glow:.55,breath:!R});
   if(FIN7.v)F7.blanche(c,vp.x+of+fl*60*S2,vp.y-140*S2,S2);
+  VEIL.eclat(c,vp.x+of,vp.y,S2);
   vfxTop()}
 /* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
 function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
