@@ -1694,6 +1694,12 @@ function glide(el,o){if(!el||!el.animate||el.__glide)return el;el.__glide=1;o=o|
 let vl=null;const veil=()=>{if(!vl){vl=document.createElement('div');vl.style.cssText='position:fixed;inset:0;background:#05060b;opacity:0;pointer-events:none;z-index:9999';document.body.appendChild(vl)}return vl};
 function arrive(){if(still()||!document.body||!document.body.animate)return;const v=veil();v.style.opacity=1;const a=v.animate([{opacity:1},{opacity:0}],{duration:SCR.black.out*1000,easing:SCR.ease.out,fill:'forwards'});a.onfinish=()=>{v.style.opacity=0;a.cancel()}}
 function leave(fn){if(still()||!document.body||!document.body.animate){fn();return}const v=veil(),a=v.animate([{opacity:0},{opacity:1}],{duration:SCR.black.in*1000,easing:SCR.ease.in,fill:'forwards'});a.onfinish=()=>{v.style.opacity=1;fn()}}
+const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLost(()=>{bordB=null});   // pré-rendu une fois, petit calque étiré
+function blesse(c,h){if(!(h>0))return;
+  if(!bordB){bordB=document.createElement('canvas');bordB.width=240;bordB.height=135;const x=bordB.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),n=BLESSE.rgb;
+    g.addColorStop(0,'rgba('+n+',0)');g.addColorStop(.55,'rgba('+n+',.35)');g.addColorStop(1,'rgba('+n+',.95)');x.fillStyle=g;x.fillRect(0,0,240,135)}
+  c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,0,0,960,540);c.restore()}
+const touche=(c,d)=>{if(d>=0)blesse(c,BLESSE.h-BLESSE.baisse*d)};
 function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)*LB.access.voile()+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90,teinte:[255,[140,212],60]}};   
 function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v==='number'?v:Math.round(v[0]+(v[1]-v[0])*u);const P=[],now=()=>performance.now()/1000,sm=x=>{x=cl(x);return x*x*(3-2*x)};let tc=-9,tr=-9,kz=1;
@@ -1728,7 +1734,7 @@ function fente(c,P,l,T,sd,e){const n=P.length-1;if(n<1)return;const U=[],B=[],m=
   f(U.concat(B.slice().reverse()),T[0]);f(U.concat(U.map((p,i)=>[lpF(p[0],B[i][0],.42),lpF(p[1],B[i][1],.42)]).reverse()),T[1]);
   c.fillStyle=T[2];c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(B[i][0]-.3,B[i][1]+Math.min(1.5,.35+m[i]*.32));c.closePath();c.fill()}
 function casse(P,pas,j,sd){const L=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/pas));for(let k=0;k<n;k++){const u=k/n,q=k?(HZ(i*31+k,sd)-.5)*j:0;L.push([lpF(a[0],b[0],u)-(b[1]-a[1])/(d||1)*q,lpF(a[1],b[1],u)+(b[0]-a[0])/(d||1)*q,i*31+k])}}L.push(P[P.length-1].concat(999));return L}
-return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,temps,TEMPS};
 })();
 LB.CINE_T={raccord:1.5,   
   fade:.8,dit:.3,phrases:/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
@@ -10145,7 +10151,7 @@ function peintC(c,t){const F=S.f,k=c.canvas.width/W,calme=LB.motion.reduced(),sh
   if(!F.p&&!enScene())plan('repos',0);
   if(enScene())peintScene(c);
   else{PLANS.base(S.ph);TF.cam(c,(HX+BX)/2,HY-110,calme);c.save();c.translate(DEC,0);sansDome();serreDome();C6.rendre(c,F.p,hor(),gt+3,F.av&&{p:F.av.p,t:gt-F.av.t0,al:1-borne((gt-F.av.a)/dureeR(F.av.p))});C6.touche(c,F,gt-S.hurtT);c.restore();if(S.mode==='ko'&&S.sc&&S.sc.X.noir){const X=S.sc.X,k=doux((tScene()-X.de+X.noir)/X.noir);if(k>0){c.fillStyle='rgba(5,3,11,'+k+')';c.fillRect(-300,-80,W+600,H+160)}}}
-  fondu6(c);TF.braises(c);LB.parfait.draw(c);c.restore();if(S.mode==='play'){if(F.dit)phrase6(c,TXT[S.ph].dit(),gt,F.dit.a,F.dit.b);frise(c);if(LB.help.on()&&!F.k)LB.drawRecoveryBar(c,HX,HY,S.pl)}lecon6()}
+  fondu6(c);TF.braises(c);LB.parfait.draw(c);c.restore();LB.fx.touche(c,gt-S.hurtT);if(S.mode==='play'){if(F.dit)phrase6(c,TXT[S.ph].dit(),gt,F.dit.a,F.dit.b);frise(c);if(LB.help.on()&&!F.k)LB.drawRecoveryBar(c,HX,HY,S.pl)}lecon6()}
 function frise(c){const F=S.f;if(!LB.help.on()||F.k||!F.G)return;const t=hor(),m=[],un=(a,g,w)=>m.push({a,b:a,g,w});
   for(const g of F.G){if(g.res)continue;
     if(g.k==='tenir')m.push({a:g.a-t,b:g.t-t,g:g.rel?'rel':'hold'});
