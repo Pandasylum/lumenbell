@@ -15,7 +15,8 @@ const BR7=(()=>{const {T,lp,cl,bz,TAU,poly}=K6;
   for(let i=0;i<N;i++){const s0=-1+2*i/N-.02,s1=-1+2*(i+1)/N+.02,j=jour(X.n,(s0+s1)/2),A=[],Z=[];for(let k=0;k<=M;k++){const u=lp(u0,u1,k/M);A.push(pt(u,s0*1.04));Z.push(pt(u,s1*1.04))}poly(c,A.concat(Z.reverse()),T(r,v-.13+.4*j))}
   c.restore()}
  /* ce qui fait le tour : une bague en arc */
- function bague(c,X,u,w,h,r,v,b){const N=8;for(let i=0;i<N;i++){const s0=-1+2*i/N,s1=-1+2*(i+1)/N+.03,q=(s,d)=>{const p=X.p(u,s*w),e=b*(1-s*s)+d;return[p[0]+X.u[0]*e,p[1]+X.u[1]*e]};poly(c,[q(s0,0),q(s1,0),q(s1,h),q(s0,h)],T(r,v-.24+.7*jour(X.n,(s0+s1)/2)))}}
+ function bague(c,X,u,w,h,r,v,b){const N=8,A=[],Z=[],g=c.createLinearGradient(...X.p(u,-w),...X.p(u,w)),q=(s,d)=>{const p=X.p(u,s*w),e=b*(1-s*s)+d;return[p[0]+X.u[0]*e,p[1]+X.u[1]*e]};
+  /* ses huit pans d'un seul tracé : des paliers francs, pas un dégradé */for(let i=0;i<=N;i++){const s=-1+2*i/N;A.push(q(s,0));Z.push(q(s,h));if(i<N){const t=T(r,v-.24+.7*jour(X.n,s+1/N+.015));g.addColorStop(i/N,t);g.addColorStop((i+1)/N,t)}}poly(c,A.concat(Z.reverse()),g)}
  const lame=(c,X,u,w,b)=>{bague(c,X,u,w,1.5,'acier7',.02,b);const X2={...X,p:(k,s)=>{const p=X.p(k,s);return[p[0]+X.u[0]*1.5,p[1]+X.u[1]*1.5]}};bague(c,X2,u,w,1.1,'acier7',.62,b)};
  /* le haut : la manche, puis la plate du bras, deux lames */
  function haut(c,S,E,k,v){const X=axe(S,E);fuseau(c,X,0,1.04,u=>k*(10.8-1.6*u+.9*Math.sin(u*Math.PI)),'nuit',v-.1,{b:2});
@@ -29,7 +30,7 @@ const BR7=(()=>{const {T,lp,cl,bz,TAU,poly}=K6;
   /* le dôme au centre, fondu dans la plaque */const K=C.map(p=>[O[0]+(p[0]-O[0])*.52,O[1]+(p[1]-O[1])*.52]);K.forEach((a,i)=>{const b=K[(i+1)%K.length];poly(c,[O,a,b],T('acier7',v+.12+.2*lum((a[0]+b[0])/2,(a[1]+b[1])/2)))});
   /* l'arête prise par la lune */c.lineCap='round';c.strokeStyle=T('acier7',v+.34,.8);c.lineWidth=1.1;c.beginPath();c.moveTo(-R*.6,O[1]*.6);c.quadraticCurveTo(0,O[1]*2.2,R*.6,O[1]*.6);c.stroke();c.strokeStyle=T('or7',v+.04);c.lineWidth=1.3;c.beginPath();C.slice(4).concat([C[0]]).forEach((p,i)=>i?c.lineTo(p[0]*.96,p[1]*.96):c.moveTo(p[0]*.96,p[1]*.96));c.stroke();c.restore()}
  /* l'avant-bras : plus fort près du coude, le galon au poignet */
- function canon(c,E,H,k,v){const X=axe(E,H),w=u=>k*(9.7-2.9*u+.9*Math.sin(Math.min(1,u*1.5)*Math.PI));fuseau(c,X,.06,.94,w,'acier7',v,{b:2.2*k});lame(c,X,.34,w(.34),2.2*k);lame(c,X,.58,w(.58),2.2*k);bague(c,X,.86,w(.86)*1.09,1,'acier7',.02,2.2*k);bague(c,X,.88,w(.88)*1.1,3.4*k,'or7',v-.02,2.2*k)}
+ function canon(c,E,H,k,v,bout){const X=axe(E,H),w=u=>k*(9.7-2.9*u+.9*Math.sin(Math.min(1,u*1.5)*Math.PI));fuseau(c,X,.06,.94,w,'acier7',v,{b:2.2*k});if(!bout)lame(c,X,.34,w(.34),2.2*k);lame(c,X,.58,w(.58),2.2*k);bague(c,X,.86,w(.86)*1.09,1,'acier7',.02,2.2*k);bague(c,X,.88,w(.88)*1.1,3.4*k,'or7',v-.02,2.2*k)}
  /* la manche arrachée : l'avant-bras nu, la marque des maillons dans la peau, un reste de tôle au coude et sa doublure qui pend */
  function nu(c,S,E,H,k,v,t){const X=axe(E,H),w=u=>k*(7.4+2.2*Math.sin(Math.min(1,u*1.25+.12)*Math.PI)-2.6*u);fuseau(c,X,.02,1.06,w,'peau7',v+.06,{});
   /* le muscle long, et l'ombre sous l'os */const F=(a,b,s0,s1,g,al)=>{const P=[],Q=[];for(let i=0;i<=8;i++){const u=a+(b-a)*i/8,m=Math.sin(Math.PI*i/8);P.push(X.p(u,w(u)*(s0+(s1-s0)*.5*(1-m))));Q.push(X.p(u,w(u)*(s1-(s1-s0)*.5*(1-m))))}poly(c,[...P,...Q.reverse()],T('peau7',g,al))},j=X.n[1]>0?1:-1;F(.2,.86,j*.02,j*.42,v-.12,.7);F(.24,.8,-j*.62,-j*.2,v+.12,.8);
@@ -101,7 +102,7 @@ const BR7=(()=>{const {T,lp,cl,bz,TAU,poly}=K6;
     /* le pouce se referme par-dessus l'index */const p=pouce.map(R);phal(p[0],p[1],2.9,2.6,v+.02);phal(p[1],p[2],2.6,2.05,v+.08);{const u=Math.atan2(p[2][1]-p[1][1],p[2][0]-p[1][0]);c.save();c.translate(p[2][0],p[2][1]);c.rotate(u);poly(c,[[-1.6,-1],[.5,-1.1],[1.5,0],[.5,1.1],[-1.6,1]],V(v+.29));c.restore()}})}
  }
  /* la manchette, reposée par-dessus le poignet : la main y entre */
- const manchette=(c,E,W,k,v)=>{const X=axe(E,W);c.save();c.beginPath();[X.p(.8,-20),X.p(1.5,-20),X.p(1.5,20),X.p(.8,20)].forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.clip();canon(c,E,W,k,v);c.restore()};
+ const manchette=(c,E,W,k,v)=>{const X=axe(E,W);c.save();c.beginPath();[X.p(.8,-20),X.p(1.5,-20),X.p(1.5,20),X.p(.8,20)].forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.clip();canon(c,E,W,k,v,1);c.restore()};
  /* ce que l'on voit, dit en mots : pour la planche de contrôle. miroir : la figure est retournée (elle regarde à droite) */
  const nom=(E,H,s,o,miroir)=>{const r=o.r==null?defR(s):o.r,C=Math.cos(r),S=Math.sin(r),R=tourne(r),a=Math.atan2(H[1]-E[1],H[0]-E[0])+(o.g||0)*s,P=os3(o.d||[.4,.5,.62,.74,.9],.09).pouce[2],q=R([0,P[1],P[2]]),y=q[1]*s,x_=-Math.sin(a)*y*(miroir?-1:1),y_=Math.cos(a)*y,dr=(s>0)===!!miroir;
   return(dr?'droite':'gauche')+', '+(C>.6?'dos':C<-.6?'paume':S>0?'tranche côté pouce':'tranche côté petit doigt')+', pouce '+(q[2]>5.5?'vers nous':q[2]<-5.5&&Math.abs(y)<4.5?'derrière':Math.abs(y_)>Math.abs(x_)?(y_<0?'en haut':'en bas'):(x_>0)===!!miroir?"vers l'avant":"vers l'arrière")};
