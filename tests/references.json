@@ -74,17 +74,17 @@
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"a235502bd14a"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p1-cortege":{"sort":"cortege","t":[-0.1],"sha":{"-0.1":"251d4fce4fcb"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p1-sentier":{"sort":"sentier","t":[0,2],"sha":{"0":"713607066ef7","2":"30a6dadc9b47"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
- "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"a522454a1360","3":"c9a0ee112f9e"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
+ "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"a522454a1360","3":"c9a0ee112f9e"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"},"brut":{"0":"4e8e0f98f404"}},
  "p2-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"6b7918ae275b"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p2-racine":{"sort":"racine","t":[-0.05],"sha":{"-0.05":"94d72a8773ea"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"8087ed6d3a9d","0.6":"83b8185f6aa0"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
- "p2-etreinte":{"sort":"etreinte","t":[0,2],"sha":{"0":"51b83ae4d695","2":"6a66fbea10d8"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
+ "p2-etreinte":{"sort":"etreinte","t":[0,2],"sha":{"0":"51b83ae4d695","2":"6a66fbea10d8"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"},"brut":{"0":"602a744d24eb"}},
  "p2-glands":{"sort":"glands","t":[0,2],"sha":{"0":"043d82317260","2":"b553e06b86df"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"99771c445a1c","0.5":"99090399e5ba"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p3-rondef":{"sort":"rondef","t":[-0.1,0.5],"sha":{"-0.1":"6a086a6949fe","0.5":"ef6fc43a4ced"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"32bd87e5ee45"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
  "p3-reveil":{"sort":"reveil","t":[0,2],"sha":{"0":"e9007259f026","2":"068eaa004eff"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
- "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"ab9b20cd454f","2":"d1e9755236f7"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}}
+ "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"ab9b20cd454f","2":"d1e9755236f7"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"},"brut":{"0":"8f0b2d7e37e7"}}
 },
 "ch4":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"baeae814fdbb","10":"25b7b372957e","16":"a79da2d8592a","22":"968de12649fe","28":"a3c2825d6ccc"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-baton-tenue-veilleur.md"}},
