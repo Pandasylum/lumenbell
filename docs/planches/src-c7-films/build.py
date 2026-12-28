@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Planche animée : l'intro du C7 et l'entrée de la phase I. Usage : python3 build.py <dépôt> <sortie.html> [--dev]
-Reprend sans les recopier : la montée (src-c7-montee : temple, salle 1, matières), la septième tour et les nuages du Hub (src-hub-septieme, site/src/js/09-hub-scene.js), la grande cloche (src-c7-p3/cloche7.js). Neuf : intro.js."""
+Reprend sans les recopier : la montée (src-c7-montee : temple, salle 1, matières), la septième tour (src-hub-septieme), le ciel et les nuages du Hub (hub-scene.js, figés à la validation des films), la grande cloche (src-c7-p3/cloche7.js). Neuf : intro.js."""
 import sys,pathlib,re,base64,runpy
 sys.dont_write_bytecode=True
 H=pathlib.Path(__file__).resolve().parent;R=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve();dev='--dev' in sys.argv
@@ -54,7 +54,7 @@ cl=un(cl,"for(let i=0;i<8;i++)rang(c,42+i*13.2,8,i+3,i===7);","noms7(c);")
 i0=cl.index("for(let i=0;i<15;i++){const a=-1.12+i*.16,p=P(a,193)");i1=cl.index("c.restore()}",i0)+len("c.restore()}");cl=cl[:i0]+"frise7(c);"+cl[i1:]
 cl=un(cl,"const cadre=f=>",own('gravures.js')+"const cadre=f=>")
 # le Hub
-hs=rd('site/src/js/09-hub-scene.js');h7=rd('docs/planches/src-hub-septieme/septieme.js')
+hs=own('hub-scene.js');h7=rd('docs/planches/src-hub-septieme/septieme.js')
 hs=un(hs,"c.lineCap='round';for(let i=0;i<110;i++)","c.lineCap='round';for(let i=0;i<0;i++)")# plein cadre, ces traits du ciel ressemblaient à des traces de doigt
 h7=un(h7,"c.drawImage(I.e,x+I.ox,y+I.oy,I.w,I.h);c.save();c.translate(x,y);c.scale(s,s);\n","c.drawImage(I.e,x+I.ox,y+I.oy,I.w,I.h);HUB7.pierre(c,x,y,s);c.save();c.translate(x,y);c.scale(s,s);\n")
 h7=un(h7,"q.fillStyle=css(OR[3],.9);q.beginPath();q.arc(z[0],z[1],.75,0,TAU);q.fill()}","HUB7.clou(q,z[0],z[1],.85)}")

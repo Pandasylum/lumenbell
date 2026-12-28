@@ -5,7 +5,7 @@ const P_={};
 const K_=C7K_({toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:0,LARGE_:[-190,-160,1340,740],VOILE_:.05},['MA_']);
 const {K4,K6,K7,PR,UM,SL,EB,FIN,CL7,US}=K_;
 SL.cloche=CL7.cloche;
-{const {T,ez,bz,poly,ligne,cl,sm,lp,w,HZ,piste,TAU,ESP,K,PI,Sn,Cs,GY,HX,PX,BX,BY,RD,GARDE,OB,AM,mil,surP,court,choc,BLC,OBC,poudre,pierres,sol,B0,AV0,AR0,RET,HACHE,corps,premier,H0,SAUT,GU_,acheve,M6,EF,MA,ARM,IMP_,TB,EC,eclatsS,lache,CL_,CLB,mx,onde,SORTS,regle,ouvertO,LANT,PUITS,FO,lambeaux,EA,US_,HIT,ombre,tempsR,criS,voleeS,CE,cerneS,reac,claque,encaisse,bez,sonneur,corde,faucheur,pilonneur,sillon,croissant,platras,FEU7,fuse,s3,s01_,main7,fil7,cran7,rendsP,MET_}=K_.B_;let {lueur,meche,bande,fil}=K_.B_;
+{const {T,ez,bz,poly,ligne,cl,sm,lp,w,HZ,piste,TAU,ESP,K,PI,Sn,Cs,GY,HX,PX,BX,BY,RD,GARDE,OB,AM,mil,surP,court,choc,BLC,OBC,poudre,pierres,sol,B0,AV0,AR0,RET,HACHE,corps,premier,H0,SAUT,GU_,acheve,M6,EF,MA,ARM,IMP_,CH,TB,EC,eclatsS,lache,CL_,CLB,mx,onde,SORTS,regle,ouvertO,LANT,PUITS,FO,lambeaux,EA,US_,HIT,ombre,tempsR,criS,voleeS,CE,cerneS,reac,claque,encaisse,bez,sonneur,corde,faucheur,pilonneur,sillon,croissant,platras,FEU7,fuse,s3,s01_,main7,fil7,cran7,rendsP,MET_}=K_.B_;let {lueur,meche,bande,fil}=K_.B_;
 Object.assign(US,{/* le tabard sur le buste, la même étoffe et les mêmes plis que le pan du bas. Il est un peu long : penché, il se tasse et blouse sur la ceinture ; redressé, il se tend. V : du buste vers l'image */
  tabard(c,V,ec,tw,plis,galon){const k=cl(-ec*3),s=cl(ec*3),N=12,yb=-3.6+(1+2.4*k)*(1-s),P=(u,y,g)=>{const v=cl((y+57)/53),X=lp(lp(-19,-18.2,v),lp(13.2,13.6,v),u)+tw*.28*US.g(-y)+(u-.5)*(g||0);return V(X,y)},gon=y=>(1.2+3.6*k)*(1-s)*Math.exp(-Math.pow((y+9)/8,2)),L=[0,1].map(e=>{const R=[];for(let i=0;i<=N;i++){const y=lp(-55,yb+(e?-1.2:.6*k),i/N);R.push(P(e,y,2*gon(y)))}return R}),m=(u,v)=>mil(surP(L[0],v),surP(L[1],v),u);
   /* son ombre sur le cuir */const O=[],O2=[];for(let i=0;i<=10;i++){const p=m(i/10,1),q=m(i/10,.93);O.push([p[0]+.5,p[1]+2.8]);O2.push(q)}poly(c,[...O2,...O.reverse()],'rgba(22,16,34,.45)');
@@ -625,13 +625,30 @@ const {lisse}=LB.vol.trace;
 const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
 const brise=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
 const {forme}=LB.vol.trace;
+const hexa=(r,v)=>'#'+ramp(R[r],cl(v)).map(n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,'0')).join('');
+const PIR={lis:'226,242,240',nuit:'4,12,34'},
+ bloc=(c,F,l,h,v,q,s)=>LB.pierre(c,F,l,h,.5,q,s||1,{...PIR,pal:[hexa('pierre',v-.24),hexa('pierre',v),hexa('pierre',v+.3)]});
+const lumR=(sd,k)=>a=>.13+.05*Math.cos(a)+.62*k*Math.pow(Math.max(0,(Math.sin(a)*sd-.05)/.95),1.25);
+function rond(c,sd,k,q,h,lum){lum=lum||lumR(sd,k);
+  /* une assise : de y0 (bas) à y1 (haut), rayons r0 et r1, n pierres sur le tour, cb : la courbure vue d'en bas */
+  const assise=(y0,y1,r0,r1,n,ph,dv)=>{const cb=(y0+y1)/2<-(h*.55)?-.08:.05;c.fillStyle=T('pierre',.03);poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],c.fillStyle);const d=Math.PI/n;for(let i=-1;i<=n;i++){let a=-Math.PI/2+(i+ph)*d,e=a+d;a=Math.max(-Math.PI/2,a+.02);e=Math.min(Math.PI/2,e-.02);if(e-a<.12)continue;const m=(a+e)/2,R0=(r0+r1)/2,l=Math.max(3,(Math.sin(e)-Math.sin(a))*R0);
+      bloc(c,(u,v)=>{const g=a+(e-a)*u,r=lp(r0,r1,v);return[Math.sin(g)*r,lp(y0-.5,y1+.5,v)+Math.cos(g)*r*cb]},l,y0-y1-1,lum(m)+(dv||0)+(q()-.5)*.08,q,sd)}};
+  const ro=(y0,y1,r0,r1)=>{/* le rond : ses bords tournent à l'ombre, un jour froid, à peine, sur le flanc : la pierre ne luit pas */const g=c.createLinearGradient(-r0,0,r0,0),A=sd>0?[[0,.62],[.22,.3],[.6,0],[.9,0],[1,.3]]:[[0,.3],[.1,0],[.4,0],[.78,.3],[1,.62]];for(const [u,a] of A)g.addColorStop(u,'rgba(3,9,28,'+a+')');poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],g);const L=c.createLinearGradient(-sd*r0,0,sd*r0,0);for(const [u,a] of [[0,0],[.5,.02],[.68,.2],[.84,.62],[.93,.5],[1,.12]])L.addColorStop(u,'rgba(150,200,220,'+a*k*.38+')');poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],L)};
+  return{assise,ro}}
+function dalle(c,F,z,hy,m,r){/* l'épaisseur : chanfrein du bas et du côté à l'ombre ; méplats, piqûres, coin écorné */poly(c,[F(0,1),F(1,1),F(1-z/90,1-z/hy),F(z/90,1-z/hy)],'rgba(4,14,40,.3)');poly(c,[F(1,0),F(1,1),F(1-z/70,1-z/hy),F(1-z/70,.06)],'rgba(4,14,40,.2)');
+      for(let j=0;j<3;j++){const u=.06+.6*r(),v=.12+.4*r(),w=.14+.22*r(),t=.24+.26*r();poly(c,[F(u,v),F(u+w,v+t*.16),F(u+w*.86,v+t),F(u+w*.14,v+t*.84)],r()<.5?T('pierre',.4+.45*m,.11):'rgba(4,14,40,.1)')}for(let j=0;j<5;j++){const p=F(.05+.9*r(),.1+.75*r());c.fillStyle=r()<.6?'rgba(4,14,40,.4)':T('neige',.8,.2);c.fillRect(p[0],p[1],1+1.5*r(),.9)}
+      if(r()<.2){const g=r()<.5?0:1,k=g?-1:1,w=.04+.05*r(),t=.25+.25*r();poly(c,[F(g,1),F(g+k*w*1.5,1),F(g+k*w*.8,1-t*.6),F(g,1-t)],'rgba(4,14,40,.55)');brise(c,[F(g+k*w*1.5,1),F(g+k*w*.8,1-t*.6),F(g,1-t)],T('neige',.8,.3),.8)}}
+function claveaux(c,L,e0,e1,l,vf,r,s,mince){const S=[0];for(let i=1;i<L.length;i++)S.push(S[i-1]+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const t=S[S.length-1],n=Math.max(1,Math.round(t/l)),at=(d,e)=>{let i=1;while(i<L.length-1&&S[i]<d)i++;const a=L[i-1],b=L[i],q=S[i]-S[i-1]||1,u=(d-S[i-1])/q,N=k=>{const p=L[Math.max(0,k-1)],o=L[Math.min(L.length-1,k+1)],z=Math.hypot(o[0]-p[0],o[1]-p[1])||1;return[(o[1]-p[1])/z,-(o[0]-p[0])/z]},m=N(i-1),w=N(i);return[lp(a[0],b[0],u)+lp(m[0],w[0],u)*e,lp(a[1],b[1],u)+lp(m[1],w[1],u)*e]};
+  for(let i=0;i<n;i++){const p=at((i+.5)*t/n,e0);if(mince){/* un chanfrein : une facette par pierre, ébréchée, jamais un filet continu */const g=(u,e)=>at((i+u)*t/n,e),a=.03+.06*r(),b=.93+.05*r(),v=vf(p[0],p[1])+(r()-.5)*.2,w=.25+.5*r(),k=lp(e0,e1,.25+.4*r());poly(c,[g(a,e0),g(.5,e0),g(b,e0),g(b-.03,e1),g(w+.08,e1),g(w,k),g(w-.09,e1),g(a+.02,e1)],T('pierre',v));continue}bloc(c,(u,v)=>at((i+.02+.96*u)*t/n,lp(e0,e1,v)),t/n,e1-e0,vf(p[0],p[1])+(r()-.5)*.09,r,s||1)}}
+function membre(c,P,wd,l,v,s,q,dv){c.save();c.lineCap='butt';c.lineJoin='miter';c.strokeStyle=T('pierre',.02);c.lineWidth=wd+2;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore();const h=wd/2,z=wd*.28;claveaux(c,P,s>0?-h:-h+z,s>0?h-z:h,l,()=>v,q,s,wd<5);claveaux(c,P,s>0?h-z:-h+z,s>0?h:-h,l,()=>v+(dv==null?.24:dv),q,s,1)}
 function neige(c,x0,x1,y,h,seed,s){const r=rn(seed),w=x1-x0,n=Math.max(3,Math.round(w/16)),H=[],L=[];for(let i=0;i<=n;i++){const u=i/n,e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*.96+.02))),.35);H.push([x0-3+(w+6)*u,y-h*e*(.65+r()*.5)]);L.push([x1+3-(w+6)*u,y+h*(.12+r()*.42)])}
   const P=H.concat(L);lisse(c,P,1);c.fillStyle=T('neige',.42);c.fill();c.save();c.clip();c.translate((s||1)*-1.2,-h*.3);lisse(c,P,1);c.fillStyle=T('neige',.74);c.fill();c.translate((s||1)*2,-h*.26);lisse(c,P,1);c.fillStyle=T('neige',.98);c.fill();c.restore()}
 function cristal(c,x,y,a,l,w,v){if(l<1)return;v=v||0;c.save();c.translate(x,y);c.rotate(a);const t=l*.74;
   poly(c,[[-w,0],[-w*.86,-t],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.3+v));poly(c,[[w*.2,0],[w*.3,-t*.94],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.74+v));poly(c,[[-w*.35,0],[-w*.25,-t],[-w*.1,-l],[w*.3,-t*.94],[w*.2,0]],T('glace',.5+v));
   poly(c,[[-w*.86,-t],[-w*.1,-l],[-w*.25,-t]],T('glace',.88+v));c.strokeStyle=T('glace',1,.85);c.lineWidth=Math.max(.7,w*.16);c.beginPath();c.moveTo(w,-1);c.lineTo(w*.9,-t*.9);c.lineTo(-w*.1,-l);c.stroke();c.restore()}
 const voile=(c,y0,y1,col,a0,a1,x0,x1)=>{c.fillStyle=lg(c,0,y0,0,y1,[[0,css(col,a0)],[1,css(col,a1)]]);c.fillRect(x0==null?-E:x0,Math.min(y0,y1),(x1==null?960+2*E:x1-x0),Math.abs(y1-y0))};
-return{E,R,T,D,V,TAU,cl,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,neige,cristal,voile}})();
+const CH=()=>LB.chaine.de('#2a4c74','#a9cbe0');
+return{CH,E,R,T,D,V,TAU,cl,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rond,dalle,membre,neige,cristal,voile}})();
 const D=LB.da,
  TAU=Math.PI*2,
  W=960,
@@ -644,10 +661,11 @@ const D=LB.da,
  BLW={},
  V4={},
  W_={adv:0,oeil:null,sansNag:0};
-function cuve(nom,REC,uses){let C={};const Q={},un=(k,i)=>{const l=C[k]||(C[k]=[]);return l[i]||(l[i]=[].concat(REC[k])[i]())};
+function cuve(nom,REC,uses){let C={};const Q={},un=(k,i,pas)=>{const l=C[k]||(C[k]=[]),r=[].concat(REC[k])[i];if(!r.temps)return l[i]||(l[i]=r());
+  /* une grande pièce {w, h, k, temps} se peint en plusieurs fois : prepare() en fait un temps par appel, l'image les finit tous */const e=l[i]||(l[i]=LB.cacheLayer(r.w,r.h,()=>{},{k:r.k}));e.n=e.n||0;while(e.n<r.temps.length){const x=e.getContext('2d'),s=e.width/r.w;x.save();x.setTransform(s,0,0,s,0,0);r.temps[e.n++](x);x.restore();if(pas)break}return e};
   LB.mem.set('p3-'+nom,{uses:uses||['p3'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
   for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('p3-'+nom);return Array.isArray(REC[k])?REC[k].map((_,i)=>un(k,i)):un(k,0)}});
-  Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++)if(!C[k]||!C[k][i]){LB.mem.use('p3-'+nom);un(k,i);return true}return false};
+  Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++){const f=C[k]&&C[k][i],t=[].concat(REC[k])[i].temps;if(!f||t&&f.n<t.length){LB.mem.use('p3-'+nom);un(k,i,1);return true}}return false};
   Q.vide=()=>{for(const k in C)C[k].forEach(LB.mem.zero);C={}};return Q}
 const BOSS_T={
   quill:{len:104,vane:[20,78,34],eye:[.22,-.24]},       /* longueur ; barbes : départ, longueur, hauteur ; œil (part de la longueur, de la hauteur) */
@@ -682,7 +700,10 @@ const TOP=[[-12,-1],[4,-14],[24,-28],[52,-42],[90,-55],[132,-65.5]],
  LIP=[[-8,4],[13,7],[30,14],[52,19],[72,23],[88,28]];
 const contour=()=>{const t=TOP.slice(),b=[];for(let i=15;i<=48;i++){const u=i/50;t.push([u*SL,-hw(u)])}for(let i=48;i>=12;i--){const u=i/50;b.push([u*SL,hw(u)*.82])}b.push([98,45],[91,34]);return[t,[...t,...b,...LIP.slice().reverse()]]};
 const lipAt=u=>{const x=lp(-4,86,u);let i=1;while(i<LIP.length-1&&LIP[i][0]<x)i++;const a=LIP[i-1],b=LIP[i];return[x,lp(a[1],b[1],(x-a[0])/(b[0]-a[0]))]};
-const dent=(c,x,y,dx,dy,w,v)=>{const l=Math.hypot(dx,dy),nx=-dy/l*w,ny=dx/l*w,bx=x+dx*.55+nx*.25,by=y+dy*.55+ny*.25;poly(c,[[x-nx,y-ny],[x+nx,y+ny],[bx+nx*.5,by+ny*.5],[x+dx,y+dy],[x+dx*.5-nx*.72,y+dy*.5-ny*.72]],T('os',.34+v));poly(c,[[x-nx*.1,y-ny*.1],[x+nx,y+ny],[bx+nx*.5,by+ny*.5],[x+dx,y+dy]],T('os',.8+v))};
+const dent=(c,x,y,dx,dy,w,v,cb)=>{if(cb!=null)return croc(c,x,y,dx,dy,w,v,cb);const l=Math.hypot(dx,dy),nx=-dy/l*w,ny=dx/l*w,bx=x+dx*.55+nx*.25,by=y+dy*.55+ny*.25;poly(c,[[x-nx,y-ny],[x+nx,y+ny],[bx+nx*.5,by+ny*.5],[x+dx,y+dy],[x+dx*.5-nx*.72,y+dy*.5-ny*.72]],T('os',.34+v));poly(c,[[x-nx*.1,y-ny*.1],[x+nx,y+ny],[bx+nx*.5,by+ny*.5],[x+dx,y+dy]],T('os',.8+v))};
+const croc=(c,x,y,dx,dy,w,v,cb)=>{const l=Math.hypot(dx,dy);if(l<2)return;c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));/* a le long de la dent, b en travers : le bord s'arrondit au pied et file en pointe, tout l'axe se courbe */const P=(a,b)=>[l*a,cb*l*a*a+b*w*Math.pow(1-a,.72)*(1+.35*a)],Z=[0,.12,.25,.38,.5,.62,.74,.84,.93,1],F=(b0,b1,a0,col)=>{const V=Z.filter(a=>a>=a0);poly(c,[...V.map(a=>P(a,b0)),...V.slice().reverse().map(a=>P(a,b1))],col)};
+  F(-1,1,0,T('os',.3+v));F(-.98,-.42,.12,T('os',.14+v));F(-.12,1,0,T('os',.72+v));F(.42,.98,.12,T('os',.93+v));
+  /* stries de l'ivoire, l'arête qui accroche la lune */brise(c,[P(.16,-.6),P(.34,-.5),P(.5,-.55)],T('os',0,.5),w*.07);brise(c,[P(.14,.2),P(.3,.27),P(.44,.2)],T('os',.42+v,.75),w*.07);brise(c,[.2,.45,.7,1].map(a=>P(a,-.1)),T('os',1,.8),w*.1);c.restore()};
 function corps(A,bl){bl=bl||{};return LB.cacheLayer(SL+44,250,c=>{c.translate(24,140);const [top,all]=contour(),p=forme(all),r=rn(507+A),dk=A?-.13:0,tv=(x,y)=>{const u=Math.max(.02,x/SL),n=y/hw(u),s=ez(cl((n+.62)/1.25));return lp(.2,.74,s)+dk+.05*Math.sin(x*.05)};
   /* échine : registres plantés dans le dos, crête de glace de la lune avalée */
   for(let u=.5;u<.9;u+=.04){if(bl.dos&&u<.7){r();continue}const x=u*SL,y=-hw(u),h=12*(1.16-u),q=['cuir0','cuir1','cuir2','cuir3'][(u*100|0)%4];c.save();c.translate(x,y+3);c.rotate(.18+(r()-.5)*.24);poly(c,[[-6,2],[-5,-h],[6,-h+2],[8,2]],T(q,.4+dk));poly(c,[[-5,-h],[6,-h+2],[6.4,-h+5],[-5,-h+3]],T('papier',.72));poly(c,[[3,2],[2,-h+1],[6,-h+2],[8,2]],T(q,.66+dk));c.restore()}
@@ -749,12 +770,12 @@ const shark=function(c,X,Y,o){const bl=W_.bl||{},nb=(bl.mus|0)+(bl.nag|0)+(bl.do
   /* encre qui coule des ouïes */
   NV.ouies(c,t);c.lineCap='round';for(let i=0;i<5;i+=2){const u=.262+i*.026,x=u*SL,y=yAt(u),h=hw(u);c.strokeStyle=T('encre',.06);c.lineWidth=2.2;c.beginPath();c.moveTo(x+1,y+h*.36);c.bezierCurveTo(x+10,y+h*.56,x+26+Math.sin(t*2+i)*5,y+h*.52,x+40+i*5,y+h*.76+Math.sin(t*1.7+i)*4);c.stroke()}
   /* le flanc fendu : ses côtes ferment une cage ; au fond, la lueur volée, puis la lune */
-  {const op=o.gash!=null?o.gash:A>0?lp(.4,.86+.08*Math.sin(t*.9),A):.22+.78*ez(Math.sin(t*.55)*.5+.5),U0=lp(K.gash[0]+.02,.36,A),U1=lp(K.gash[1],.79,A),M=16,up=[],dn=[];for(let i=0;i<=M;i++){const u=lp(U0,U1,i/M),q=Math.pow(Math.sin(Math.PI*i/M),.8),y=yAt(u)+hw(u)*.1;up.push([u*SL,y-q*hw(u)*(.5+.34*A)*op]);dn.push([u*SL,y+q*hw(u)*(.46+.3*A)*op])}
+  {const cou=tout&&W_.S&&W_.S.cou,op=o.gash!=null?o.gash:A>0?lp(.4,.86+.08*Math.sin(t*.9),A):.22+.78*ez(Math.sin(t*.55)*.5+.5),U0=lp(K.gash[0]+.02,.36,A),U1=lp(K.gash[1],.79,A),M=16,up=[],dn=[];for(let i=0;i<=M;i++){const u=lp(U0,U1,i/M),q=Math.pow(Math.sin(Math.PI*i/M),.8),y=yAt(u)+hw(u)*.1,o1=op*(cou?NS3.serre(cou,i/M):1);up.push([u*SL,y-q*hw(u)*(.5+.34*A)*o1]);dn.push([u*SL,y+q*hw(u)*(.46+.3*A)*o1])}
     const P=[...up,...dn.slice().reverse()];c.save();c.beginPath();P.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.strokeStyle=T('encre',.02);c.lineWidth=5;c.lineJoin='round';c.stroke();c.fillStyle='#040d28';c.fill();c.clip();
     if(A>0)bellyMoon(c,.5*SL,yAt(.5)+2+(W_.belY||0),A,t);if(A<.5){const lx=.55*SL,ly=yAt(.55)+4,q=1-A*2;c.globalAlpha=g0*op*q;for(let i=0;i<7;i++){const a=i/7*TAU+t*.2;c.fillStyle='rgba(80,146,190,.35)';c.beginPath();c.moveTo(lx,ly);c.lineTo(lx+Math.cos(a-.12)*70,ly+Math.sin(a-.12)*34);c.lineTo(lx+Math.cos(a+.12)*70,ly+Math.sin(a+.12)*34);c.fill()}c.fillStyle='#8cc6da';c.beginPath();c.ellipse(lx,ly,8,5.6,0,0,TAU);c.fill();c.fillStyle='#f4fcf2';c.beginPath();c.ellipse(lx,ly,4.6,3.2,0,0,TAU);c.fill();c.globalAlpha=g0}
     /* côtes : os courbes, une de haut, une de bas */
     for(let i=1;i<M;i++){const a=up[i],b=dn[i],gap=b[1]-a[1];if(gap<3)continue;const f=i%2,l=gap*(.84-.42*A),x=a[0],y=f?a[1]-2:b[1]+2,d=f?1:-1,w=3.6;for(const [k,v] of [[1,.36],[.45,.86]]){c.fillStyle=T('os',v-(f?0:.14));c.beginPath();c.moveTo(x-w*k,y);c.quadraticCurveTo(x-6-w*k,y+d*l*.5,x+4,y+d*l);c.quadraticCurveTo(x-1.6+w*k*.4,y+d*l*.5,x+w*k,y);c.fill()}}
-    c.restore();K4.ligne(c,up.map(q=>[q[0],q[1]-2.6]),T('os',.95,.8),1.5);K4.ligne(c,dn.map(q=>[q[0],q[1]+2.4]),T('peau',.9,.55),1.1)}
+    c.restore();K4.ligne(c,up.map(q=>[q[0],q[1]-2.6]),T('os',.95,.8),1.5);K4.ligne(c,dn.map(q=>[q[0],q[1]+2.4]),T('peau',.9,.55),1.1);if(cou)NS3.points(c,up,dn,cou)}
   /* yeux à l'encre sur les feuillets : ils s'ouvrent l'un après l'autre */
   [[.34,-.55],[.5,.6],[.63,-.55],[.8,-.1]].forEach(([u,v],i)=>{if(A>.5&&i&&i<3)return;const x=u*SL,y=yAt(u)+hw(u)*v,op=cl(Math.sin(t*.7+i*1.9)*1.4+.5)*(W_.oeil?W_.oeil(12+i):1),s=6.6-i*.6;c.save();c.translate(x,y);c.rotate(.1);c.fillStyle='#030817';c.beginPath();c.moveTo(-s*2,0);c.quadraticCurveTo(0,-s*1.5*op-1.4,s*2,0);c.quadraticCurveTo(0,s*1.5*op+1.4,-s*2,0);c.fill();if(op>.08){c.fillStyle='#d8eeec';c.beginPath();c.ellipse(-s*.2,0,s*.86,s*.62*op,0,0,TAU);c.fill();c.fillStyle='#030817';c.beginPath();c.ellipse(-s*.35,0,s*.17,s*.56*op,0,0,TAU);c.fill()}c.restore()});
   /* orbite qui pleure l'encre, grappe d'yeux */
