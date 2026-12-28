@@ -1,7 +1,7 @@
 // C6 : porte dans le jeu les plans de films6.js (cinématiques validées, docs/planches/src-c6-scenes), sans les recopier à la main.
 // Usage : ACORN=<dossier de node_modules/acorn> node tools/c6_scenes.js 6,7        (numéros des plans ; 6 et 7 = entrée et fin de la phase I, 8 à 10 = phase II, 11 à 14 = phase III)
 // Fabrique la planche (build.py cines), en garde seulement ce que ces plans appellent, et écrit chapters/ch6-the-breach/src/js/19-y-scenes.js. Ne pas retoucher ce fichier à la main : ajouter un numéro ici et relancer.
-const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),acorn=require(process.env.ACORN||'acorn'),{garde}=require('./c6_arbre.js');
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),acorn=require(process.env.ACORN||'acorn'),{garde,matiere}=require('./c6_arbre.js');
 const R=path.resolve(__dirname,'..'),PL=(process.argv[2]||'6,7').split(',').map(Number),T=path.join(require('os').tmpdir(),'c6-cines.html');
 execFileSync('python3',[R+'/docs/planches/src-c6-scenes/build.py','cines',T,'--sans-son']);
 const s=fs.readFileSync(T,'utf8'),i=s.lastIndexOf('/*',s.lastIndexOf('la matière du spectacle')),a=s.indexOf('/* ---------- LB.vortex',i),j=s.indexOf('{fenteCiel,creuxCiel,coudeB,T6,RU6,DN}=S6;',a),e=s.indexOf('\n})();',s.indexOf('return{D6,TI,S6,sons',j));
@@ -25,6 +25,7 @@ if(PL.includes(14)){const k=src.indexOf('if(t1<COUPE[14]){'),z=src.indexOf('retu
 // la lumière qui avale l'image en ouvrant puis en quittant le tunnel (plan 10) : réglage « éclairs réduits »
 src=src.replace("voile(c,'#efe0ff',.97*Math.pow(","voile(c,'#efe0ff',LB.access.voile()*.97*Math.pow(").replace("voile(c,'#efe0ff',Math.max(.97*","voile(c,'#efe0ff',LB.access.voile()*Math.max(.97*");
 src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
+src=matiere(src);
 // le village de l'intro : son « loin » porte le même nom que celui des plans de combat, et ferait garder toute la rue
 if(Math.min(...PL)>5)une('function loin(c,pl){const P=n=>','function loinVillage(c,pl){const P=n=>');
 // comme au combat : les vrais contreforts du rempart
