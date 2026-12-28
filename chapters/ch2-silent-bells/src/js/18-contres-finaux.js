@@ -63,7 +63,7 @@ const plie=(E,C,P,o)=>(c,fn,u)=>{const v=ESP.vie(E,u),e=cl(sec(u,C,1));let pl=0,
 /* ---- l'éclair : une ligne brisée qui s'affine, cœur blanc, bord d'or, branches qui meurent en pointe ---- */
 const brise=(A,B,am,sd,n)=>{let P=[A,B];for(let k=0;k<(n||6);k++){const Q=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,o=(HZ(i*7+k*31,sd)-.5)*am*l;Q.push([(a[0]+b[0])/2-dy/l*o,(a[1]+b[1])/2+dx/l*o],b)}P=Q}return P};
 const ruban=(c,P,l0,l1,col)=>{const n=P.length-1,A=[],B=[];for(let i=0;i<=n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,l=lp(l0,l1,i/n)*(.8+.4*HZ(i,3));A.push([P[i][0]-dy/d*l,P[i][1]+dx/d*l]);B.unshift([P[i][0]+dy/d*l,P[i][1]-dx/d*l])}c.fillStyle=col;c.beginPath();A.concat(B).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.fill()};
-const eclair=(c,A,B,l,sd,al,br)=>{if(al>.01)LB.matiere.arc(c,A,B,l,sd,al,br)};
+const eclair=(c,A,B,l,sd,al,br)=>{if(al>.01)LB.matiere.arc(c,A,B,l,sd,al,br,null,al<.9/* elle s'éteint : chaque morceau finit en pointe */)};
 /* le boss tient dans cette zone : seule repeinte à chaque image */
 const ZB=[280,-160,980,720];
 Object.assign(RIP.K,{Z,ESP,EL,TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,corps,brume,charge,PI,ROU,VER,poudre,plie,brise,ruban,eclair,ZB});}
