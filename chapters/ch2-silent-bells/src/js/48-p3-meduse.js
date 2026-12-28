@@ -69,7 +69,7 @@ const regard=(t,i)=>{const u=(t+i*.07)%4.4;let o=.86;if(u<.2)o*=Math.abs(u/.1-1)
 function bras(c,q,u,L,w,ph,o,crocs,rec=1){const zc=q.r>=44&&FB.coupe(u);if(zc)return FB.moignon(c,q,u,L,w,ph,zc);const sg=Math.sign(u)||1,p0=D(q,u,.2),n=26,a=PI/2-sg*(.15+.75*Math.abs(u)+(NV.G2&&q.r>=44?NV.G2.ou*.9:0))+(NV.G2&&q.r>=44?NV.G2.tr:0),en=nage(q.t-.35)*.35;
   const p=pousse(p0[0],p0[1],a,L*q.r,n,x=>sg*(1.1*Math.sin(x*2.6)+en)*rec-(x>.5?sg*(x-.5)*(33+5*Math.sin(q.t*.8+ph)):0)+(.35+1.5*x)*Math.sin(q.t*1.45-x*4.4+ph));
   tentacule(c,p,n,w*q.r,Math.max(.8,w*q.r*.035),{v:sg>0?1:-1,crocs,pw:.9,racine:.25})}
-function filament(c,q,u,L,ph){const p0=D(q,u,.18),n=20,p=pousse(p0[0],p0[1],PI/2-u*.4,L*q.r,n,x=>1.6*Math.sin(q.t*1.2-x*5+ph)*(.3+x));tentacule(c,p,n,q.r*.055,.4,{sansVent:1,enc:.7})}
+function filament(c,q,u,L,ph){const p0=D(q,u,.18),n=20,p=pousse(p0[0],p0[1],PI/2-u*.4,L*q.r,n,x=>1.6*Math.sin(q.t*1.2-x*5+ph)*(.3+x));tentacule(c,p,n,q.r*.1,.5,{sansVent:1,enc:.8,pw:.8,racine:.4})}
 /* ================= blessures de la Sans-Fond, v2 (dans NV) =================
    Niveau n = 0, 1, 2. 1 : le manteau est arraché depuis l'ourlet, on voit la doublure et l'abysse ; deux bras tranchés, des crocs cassés, un œil gonflé.
    2 : le dôme a cédé, tout un quart manque ; quatre bras tranchés, un œil fermé, l'ourlet en lanières. Rien de sanglant : chair d'eau, lumière volée qui s'échappe. */
