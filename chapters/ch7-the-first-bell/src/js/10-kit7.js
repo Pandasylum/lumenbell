@@ -528,14 +528,14 @@ function porteSol(c,arr){sol(c,404,(x,y)=>.27+.36*Math.pow(Math.max(0,1-Math.abs
   herbe(c,398,420,9,3);herbe(c,880,432,9,5);const r=rn(6);for(let i=0;i<16;i++){const x=-150+r()*1260,y=432+r()*70,z=2+r()*5;if(x>420&&x<880&&y<450)continue;eclat(c,[[x-z,y],[x-z*.4,y-z],[x+z*.6,y-z*.8],[x+z,y]],[x,y-z*.5],.34,{r:'pierre',ref:0,ar:.8})}
   lavis(c,PX,430,330,.34,'190,130,255',.75);lavis(c,150,450,360,.3,'255,190,205',.4);
   /* premier plan */c.fillStyle=lg(c,0,470,0,540,[[0,'rgba(6,4,18,0)'],[1,'rgba(6,4,18,.6)']]);c.fillRect(-AI,470,1300,70);for(const [L,v] of [[[[-190,534],[-40,529],[120,535]],.24],[[[930,535],[1080,529],[1200,534]],.22]]){/* entières, posées sur les dalles, avec leur ombre */for(const [x,y] of L)ombre6(c,x+3,y+1,34,8,.8);bornes(c,L,v)}}
-const PEN=(x,y,s)=>[[-5,10],[-7,-3],[0,-12],[7,-3],[5,10]].map(([a,b])=>[x+a*s,y+b*s]);
+const PEN=(x,y,s)=>LB.signe.P.map(([a,b])=>[x+a*1.16*s,y+(b*1.16+1.6)*s]);
 const stalle=(c,x,v)=>{const r=rn(x),O=(u)=>B6.ogive(x-9*u,384-5*u,20-3*u,98-9*u);
  piece(c,`M${x-29} 412L${x-29} 300L${x} 262L${x+29} 300L${x+29} 412Z`,v,{r:'pierre',w:4});
  /* le gâble : sa corniche a une épaisseur, un dessous, un fleuron */poly(c,[[x-30,304],[x,268],[x+30,304],[x+25,304],[x,275],[x-25,304]],'rgba(5,3,14,.55)');piece(c,`M${x-34} 302L${x} 252L${x+34} 302L${x+27} 302L${x} 266L${x-27} 302Z`,v+.16,{r:'pierre',w:2});ligne(c,[[x-32,301.5],[x-.5,254.5]],T('etole',.92,.6),.9);ligne(c,[[x+.5,254.5],[x+31,300]],T('etole',.7,.4),.8);poly(c,[[x-2.6,257],[x-4.4,250],[x,241],[x+4.4,250],[x+2.6,257]],T('pierre',v));poly(c,[[x-2.6,257],[x-4.4,250],[x,241],[x-.4,257]],T('pierre',v+.34));
  /* la niche : le fond, puis la joue et l'intrados, du plus loin au plus près */c.save();c.clip(O(0));c.fillStyle=T('pierre',.13);c.fill(O(0));
  for(let i=0;i<=10;i++){c.fillStyle=T('pierre',cl(v+.12-.03*i));c.fill(O(i/10))}/* ses pierres, une à une */for(let y=376;y>318;y-=13){ligne(c,[[x+20,y],[x+8,y-4.5]],T('pierre',.05,.8),1);ligne(c,[[x+20,y+1.1],[x+8,y-3.6]],T('pierre',v+.3,.5),.6)}for(const [a,b] of [[15,-52],[9,-73],[2,-88]])ligne(c,[[x+a+3,384+b-6],[x+a-7,384+b-3]],T('pierre',.05,.7),1);
  c.clip(O(1));c.fillStyle=T('pierre',.12);c.fill(O(1));for(let j=0;j<6;j++)for(let i=-1;i<3;i++){const X=x-28+i*15+(j%2)*7,Y=289+j*13;poly(c,[[X,Y],[X+14,Y],[X+14,Y+12],[X,Y+12]],T('pierre',.1+.05*r()+.012*j))}
- {/* le pentagone, taillé en creux dans le fond : ses parois, la lumière sur celle du bas */const X=x-7,Y=319,A=PEN(X,Y,1),I=PEN(X+.4,Y+.8,.62);{const O=PEN(X,Y,1.24);poly(c,O,T('pierre',.3));for(const k of [0,1])ligne(c,[O[k],O[k+1]],T('pierre',.62,.85),1)}poly(c,A,T('pierre',.05));A.forEach((a,k)=>{const b=A[(k+1)%5];poly(c,[a,b,I[(k+1)%5],I[k]],T('pierre',[.1,.04,.2,.38,.5][k]))});poly(c,I,T('laiton',.24));poly(c,[I[0],I[1],I[2],[X,Y+4]],T('laiton',.36));for(const k of [2,3,4])ligne(c,[I[k],I[(k+1)%5]],T('laiton',.8,.8),.8)}
+ {/* le pentagone, taillé en creux dans le fond : ses parois, la lumière sur celle du bas */const X=x-7,Y=319,A=PEN(X,Y,1),I=PEN(X+.4,Y+.8,.62);{const O=PEN(X,Y,1.24);poly(c,O,T('pierre',.3));for(const k of [0,1])ligne(c,[O[k],O[k+1]],T('pierre',.62,.85),1)}poly(c,A,T('pierre',.05));A.forEach((a,k)=>{const b=A[(k+1)%5];poly(c,[a,b,I[(k+1)%5],I[k]],T('pierre',[.1,.04,.2,.38,.5][k]))});poly(c,I,T('laiton',.24));poly(c,[I[0],I[1],I[2],[X,Y+4]],T('laiton',.36));for(const k of [2,3,4])ligne(c,[I[k],I[(k+1)%5]],T('laiton',.8,.8),.8);LB.signe.grave(c,X+.4,Y+1.7,.72,(v,a)=>T('laiton',v,a),{v:.36,flamme:1})}
  {/* le dossier de chêne, dressé contre le fond : montants, traverse, trois planches */const B=BO6(),q=(a,b,d,e,L,l,w,s)=>B.planche(c,LB.bois.pose([[x+a,b],[x+d,b],[x+d,e],[x+a,e]]),L,l,w,s,{j:0,noeud:0});poly(c,[[x-22,337],[x+9,337],[x+11,386],[x-22,386]],'rgba(5,3,14,.5)');for(let i=0;i<3;i++)q(-19.5+i*7.6,341,-12.2+i*7.6,384,60,10,v-.12+.05*(i%2),x+i);for(const [a,b] of [[-23,-18.6],[3.4,7.6]])q(a,335,b,384,70,8,v+.04,x+a+40);B.planche(c,LB.bois.pose([[x-24,335],[x-24,342],[x+9,342],[x+9,335]]),46,9,v+.1,x+60,{j:0,noeud:0});poly(c,[[x+7.6,340],[x+10,338],[x+10,384],[x+7.6,384]],T('corne',.08));for(const a of [-20.8,5.4])BO6().clou(c,x+a,338.6,1.1,.44,Math.round(x+a)+30,0)}
  /* l'ombre de la voûte descend sur le fond */c.fillStyle=lg(c,0,286,0,372,[[0,'rgba(5,3,14,.5)'],[.5,'rgba(5,3,14,.22)'],[1,'rgba(5,3,14,.06)']]);c.fillRect(x-30,280,60,110);c.restore();
  c.strokeStyle=T('pierre',.04,.7);c.lineWidth=2.6;c.stroke(O(0));c.strokeStyle=T('pierre',v+.36);c.lineWidth=1.3;c.stroke(B6.ogive(x-.6,384,20.8,99));
@@ -705,19 +705,15 @@ const HA={I:'255,150,70',II:'70,220,210',III:'180,220,90',IV:'150,210,245',V:'20
 const avec=(n,f)=>{const a=R.lum;R.lum=TE[n];f();R.lum=a};
 const pouls=(t,vif)=>vif===0?.62:.42+.58*Math.pow(.5+.5*Math.sin(t*2.7),1.700);
 const lanterne=(c,x,y,s,k,n,o)=>{o=o||{};if(k>0&&o.halo!==0)LB.da.glow(c,x-Math.sin(o.a||0)*31*s,y+31*s,(o.r||70)*s,HA[n],.6*k);avec(n,()=>K6.lanterne(c,x,y,s,k,{...o,halo:0}))};
-const embleme=(c,x,y,s,v,r)=>{c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';for(const [w,q] of [[3.400,.06],[1.800,v||.62]]){c.strokeStyle=T(r||'or7',q);c.lineWidth=w;c.beginPath();c.moveTo(-5,8);c.lineTo(-7,-6);c.lineTo(0,-14);c.lineTo(7,-6);c.lineTo(5,8);c.closePath();c.moveTo(0,-5);c.lineTo(0,3);c.stroke()}c.restore()};
-const TISSU={l:[[[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]],1],[[[0,-5],[0,3]],0]],w:2,pas:1.2,ton:l=>T('or7',cl(.44+l*.8)),creux:'rgba(48,34,34,.7)'};
+const embleme=(c,x,y,s,v,r)=>LB.signe.forge(c,x,y,1.16*s,(k,a)=>T(r||'or7',k,a),{v:v||.62});
+const TISSU={l:LB.signe.de(1.16).l,w:2,pas:1.2,ton:l=>T('or7',cl(.44+l*.8)),creux:'rgba(48,34,34,.7)'};
 const hexa=(r,v)=>{const R=K6.R[r],k=cl(v)*(R.length-1),i=Math.min(R.length-2,k|0),a=R[i],b=R[i+1];return'#'+[1,3,5].map(n=>Math.round(lp(parseInt(a.slice(n,n+2),16),parseInt(b.slice(n,n+2),16),k-i)).toString(16).padStart(2,'0')).join('')},
  trois=h=>[1,3,5].map(n=>parseInt(h.slice(n,n+2),16)).join();
 function taille(c,f,l,h,v,q,g,o){o=o||{};const m=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])*1.1;l=Math.min(l,Math.max(5,m(f(0,.5),f(1,.5))));h=Math.min(h,Math.max(4,m(f(.5,0),f(.5,1))));const r=o.r||'temple',e=o.e||.26;LB.pierre(c,f,l,h,.5,q,g||1,{pal:[hexa(r,v-e),hexa(r,v),hexa(r,v+e*.85)],lis:trois(hexa(r,Math.min(1,v+.34))),nuit:trois(hexa(r,Math.max(.04,(v-.3)*.75))),fele:o.fele==null?.1:o.fele,trous:taille.trous})}
-const JO=[-.55,-.83],
- bruit=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},
+const bruit=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},
  LA=LB.laiton(T,'or7'),
  rivet=(c,x,y,q,R,v)=>LA.rivet(c,x,y,q*1.1,v,R);
-const relief=(c,x,y,s,o)=>{o=o||{};const R=o.r||'or7',v=o.v==null?.56:o.v,e=o.e||1.7,S=[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]],ce=[0,-2.4],of=(p,d)=>{const k=1+d/Math.hypot(p[0]-ce[0],p[1]-ce[1]);return[ce[0]+(p[0]-ce[0])*k,ce[1]+(p[1]-ce[1])*k]},pl=(L,col)=>{c.fillStyle=col;c.beginPath();L.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.fill()};c.save();c.translate(x,y);c.scale(s,s);
-  const br=(dx,dy,f)=>{c.save();c.translate(dx,dy);for(let i=0;i<5;i++){const a=S[i],b=S[(i+1)%5],nx=b[1]-a[1],ny=a[0]-b[0],l=Math.hypot(nx,ny),d=(nx*JO[0]+ny*JO[1])/l;f(a,b,d)}c.restore()};
-  br(1.1,1.8,(a,b)=>pl([of(a,e),of(b,e),of(b,-e),of(a,-e)],T(R,.03,.75)));br(0,0,(a,b,d)=>{pl([of(a,e),of(b,e),b,a],T(R,cl(v+d*.36)));pl([a,b,of(b,-e),of(a,-e)],T(R,cl(v-d*.3)))});
-  for(const [dx,dy,L,V] of [[1,1.5,[[-1.2,-5.4],[0,-6.8],[1.2,-5.4],[1.2,3.2],[0,4.4],[-1.2,3.2]],null],[0,0,[[-1.2,-5.4],[0,-6.8],[0,4.4],[-1.2,3.2]],v+.26],[0,0,[[1.2,-5.4],[0,-6.8],[0,4.4],[1.2,3.2]],v-.2]])pl(L.map(p=>[p[0]+dx,p[1]+dy]),V==null?T(R,.03,.7):T(R,cl(V)));c.restore()};
+const relief=(c,x,y,s,o)=>LB.signe.forge(c,x,y,1.16*s,(k,a)=>T(o&&o.r||'or7',k,a),{v:o&&o.v});
 const medaille=(c,x,y,R,o)=>{o=o||{};const r=o.r||'or7',v=o.v==null?.5:o.v,sd=o.sd||(x*3+y|0),n=o.n||56;c.save();c.translate(x,y);c.scale(1,o.ky||1);const g=c.createRadialGradient(R*.08,R*.14,R*.8,R*.08,R*.14,R*1.24);g.addColorStop(0,'rgba(6,6,22,.7)');g.addColorStop(1,'rgba(6,6,22,0)');c.fillStyle=g;c.beginPath();c.arc(R*.08,R*.14,R*1.24,0,TAU);c.fill();
   c.fillStyle=T('nuit',.16);c.beginPath();c.arc(0,0,R*.8,0,TAU);c.fill();c.save();c.beginPath();c.arc(0,0,R*.78,0,TAU);c.clip();if(o.fond)o.fond(c,R);else{const G=c.createLinearGradient(-R*.5,-R*.7,R*.4,R*.7);G.addColorStop(0,T('nuit',.2));G.addColorStop(1,T('nuit',.46));c.fillStyle=G;c.fillRect(-R,-R,2*R,2*R);for(let i=0;i<16;i++){const a=bruit(i,sd)*TAU,q=Math.sqrt(bruit(i,sd+1))*R*.7,l=R*(.05+.16*bruit(i,sd+2));c.fillStyle=T('nuit',i%3?.52:.14,.4);c.beginPath();c.ellipse(Math.cos(a)*q,Math.sin(a)*q,l,l*.3,-.5+.5*bruit(i,sd+3),0,TAU);c.fill()}}
   /* l'ombre de la jante dans le creux */const h=c.createRadialGradient(R*.1,R*.16,R*.5,R*.1,R*.16,R*.95);h.addColorStop(0,'rgba(4,4,18,0)');h.addColorStop(1,'rgba(4,4,18,.85)');c.fillStyle=h;c.fillRect(-R,-R,2*R,2*R);c.restore();if(o.motif!==0)(o.motif||(c=>relief(c,0,R*.1,R/25,{r,v:v+.06})))(c,R);
@@ -998,7 +994,7 @@ function cadre(c,w,h,e,v,om,tons){if(om!==0){/* son ombre sur le mur, jamais sur
    boss=(x,y)=>Math.max(RC-Math.hypot(Math.abs(x)-W,Math.abs(y)-H),RB-Math.hypot(x,y-H)),
    ogive=(x,y)=>y>y0?(y<-h?q-Math.abs(x):-99):R-Math.hypot(Math.abs(x)+R-q,y-y0),
    ext=(x,y)=>{const k=e-Math.max(Math.abs(x)-w,Math.abs(y)-h);return max(max(k,boss(x,y),2.6),y<-h?ogive(x,y):-99,2.6)},int=(x,y)=>max(Math.max(Math.abs(x)-w,Math.abs(y)-h),boss(x,y),2.2),
-   /* le signe de l'ordre, en relief au fond de l'écusson */SG=[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]].map(p=>[p[0]*.94,p[1]*.94+y0-e*.2]),seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)},
+   /* le signe de l'ordre, en relief au fond de l'écusson */SG=LB.signe.P.map(p=>[p[0]*1.09,p[1]*1.09+y0-e*.2]),seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)},
    signe=(x,y)=>{let d=99;for(let i=0;i<5;i++)d=Math.min(d,seg(x,y,SG[i],SG[(i+1)%5]));return Math.min(d,seg(x,y,[0,y0-e*.2-5],[0,y0-e*.2+2.6])+.35)},
    haut=(x,y)=>{const o=ext(x,y),i=int(x,y);let z=o<2.6?o*.8:o<3.7?2.1:o<4.4?.9:1.5;if(i<3.4)z=Math.min(z,i<2.2?i*.62:i<2.8?1.36:.85);if(o>4.4&&y<-h-e*.3){const g=ogive(x,y);if(g>4.6){z-=1.5*cl((g-4.6)/.9);const s=signe(x,y);if(s<1.9)z+=Math.min(2.2,.5+(1.9-s)*1.25)*cl((1.9-s)*3)}}return z},
    o={T:V=>T('or7',V),v:v||.55,k:2,sd:5,bord:(x,y)=>Math.min(ext(x,y),int(x,y)),haut,/* le fond de l'écusson, patiné */fonce:(x,y)=>y<-h-e*.3&&ogive(x,y)>5.2&&signe(x,y)>1.9?.17:0,bout:(x,y)=>Math.abs(x)/w>Math.abs(y)/h?Math.floor(y/23+40.3)+(x>0?60:0):Math.floor(x/21+30.4)+(y>0?90:120)},
@@ -1006,7 +1002,6 @@ function cadre(c,w,h,e,v,om,tons){if(om!==0){/* son ombre sur le mur, jamais sur
   let L=CADRES[cle];if(!L){const lx=2*(w+e+8),ly=2*(h+e)+40;L=CADRES[cle]=toile_();L.width=lx*3;L.height=ly*3;const g=L.getContext('2d');g.scale(3,3);g.translate(lx/2,h+e+34);LB.joyau.cisele(g,Object.assign({x:-lx/2,y:-h-e-34,l:lx,h:ly,pierres:P},o));L.lx=lx;L.ly=ly}
   c.drawImage(vu_(L),-L.lx/2,-h-e-34,L.lx,L.ly);
   LB.joyau.cisele(c,Object.assign({x:-20,y:H-16,l:40,h:32,pierres:[{x:0,y:H,r:e*.44,tons:tons||'quartz',sd:5,n:7}]},o))}
-const FANAL={l:[TISSU.l[0],[[[0,-7],[0,4.5]],0]]};
 const oriflamme=(c,x,y,w,h,t,ph,v)=>{const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-ph*.5);t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0]+5*ra)*u*u+u*u*(16-62*vt[0]+20*ra),Y=u=>y+h*u,BAS=1+24/h,N=26,
     onde=u=>Math.cos(t*1.250+ph-u*3.400)*Math.min(1,u),pd=u=>.12*Math.sin(t*1.250+ph-u*3.400)*Math.min(1,u),
     bord=(f,a,b)=>{const P=[];for(let i=0;i<=N;i++){const u=a+(b-a)*i/N;P.push([X(u,f(u)),Y(u)])}return P},
@@ -1018,7 +1013,7 @@ const oriflamme=(c,x,y,w,h,t,ph,v)=>{const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-
   /* deux plis souples, qui vont jusqu'aux pointes */for(const [a,b,o] of PL_)pan(u=>a+pd(u),u=>b+pd(u)-.1*u,`rgba(40,40,84,${o})`);
   pan(()=>.86,()=>1.1,ton('nuit',.46));pan(()=>-1.1,()=>-.86,ton('nuit',.34));c.restore();
   /* l'emblème tissé dedans : il suit la même onde que l'étoffe */
-  {const k=w/22;LB.tisse(c,FANAL,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.3*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
+  {const k=w/22;LB.tisse(c,TISSU,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.3*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
 function fond(c,t,o){o=o||{};met(c,F.ciel);const d=Math.sin(t*.05)*40;
   c.drawImage(vu_(F.n0),-270-70+d*.4,284-HN,1500,250+HN);met(c,F.tours);
   /* fanaux de la Couronne */for(const [x,y,s,n,k] of CO)if(k){const Y=y+12*s-109*s,rp=o.rep?o.rep(x):0,p=Math.min(1,.6+.4*Math.sin(t*1.300+x)*(1-rp)+.4*rp);LB.da.glow(c,x,Y,(40*s+14)*(1+1.600*rp),K7.HA[n],Math.min(1,.85*p+.15*rp));if(rp>.02){for(let i=0;i<2;i++){const q=(1-rp)*46*s*2+i*9;c.strokeStyle=`rgba(${K7.HA[n]},${rp*(.8-.35*i)})`;c.lineWidth=2.200-i;c.beginPath();c.ellipse(x,Y,12+q*1.250,6+q*.6,0,0,TAU);c.stroke()}}c.fillStyle='#fff';c.globalAlpha=.8*p;c.fillRect(x-1.200,Y-3*s,2.400,7*s);c.globalAlpha=1}

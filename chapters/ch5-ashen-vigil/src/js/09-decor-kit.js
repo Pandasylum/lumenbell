@@ -76,7 +76,7 @@ function pilier(c,x,b,h,q,o){const V=LB.vol,R=K5.R.pierre,s=Math.abs(x*7+b)|0,sd
 function nervure(c,P,w,k){const N=30,at=u=>{const v=1-u;return[v*v*P[0][0]+2*u*v*P[1][0]+u*u*P[2][0],v*v*P[0][1]+2*u*v*P[1][1]+u*u*P[2][1]]},M=[];for(let i=0;i<=N;i++)M.push(at(i/N));const bord=d=>M.map((p,i)=>{const a=M[Math.max(0,i-1)],b=M[Math.min(N,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,s=b[0]>a[0]?1:-1;return[p[0]-s*(b[1]-a[1])/l*d,p[1]+s*(b[0]-a[0])/l*d]});
   ligne(c,M,T('pierre',.02,.6),w+3);/* le corps de la nervure, puis son dessous en retrait, claveau par claveau */rangClaveaux(c,bord(-w*.5),bord(w*.2),()=>.09+.26*k,(P[0][0]*3+P[2][0]*7+k*50)|0,21);rangClaveaux(c,bord(w*.2),bord(w*.5),()=>.14+.42*k,(P[0][0]*5+P[2][0]+k*50)|0,21)}
 /* bannière en loques au signe de l'ordre */
-const EMB_B={l:[[[[-10,17],[-11,-6],[0,-17],[11,-6],[10,17]],1],[[[0,-3],[0,9]],0]]};
+const EMB_B=LB.signe.de(1.8,4.5);
 function banniere(c,x,y,w,h,v,seed){const r=rn(seed),L=[0,.5,1].map(u=>{const X=x-w/2+u*w;return[[X,y],[X+2,y+h*.35],[X-3+u*4,y+h*.7],[X+(u-.5)*6,y+h*(.94+.06*r())]]});ligne(c,[[x-w*.66,y-3],[x+w*.66,y-3]],T('fer',.05),7);ligne(c,[[x-w*.66,y-3],[x+w*.66,y-3]],T('fer',.42),4);ligne(c,[[x-w*.66,y-4.4],[x+w*.66,y-4.4]],T('fer',.85),1.2);
   const S=K5.etoffe(c,L,7,{r:'drap',seed,v:u=>v+.1*(1-u),pt:w*.42,f:.6,ar:1.4});LB.tisse.etoffe(c,EMB_B,S,{w:3.4,s:w/46,u:.53,y:y+h*.42,relief:1.1,pas:1.2,ton:l=>T('laiton',cl(.46+l*1.2)),creux:'rgba(6,5,10,.4)',points:T('laiton',.8,.14)});tas(c,[[x-w*.62,y-5],[x+w*.62,y-5]],4.5,seed+1,{v:v+.3,deb:1})}
 /* la même, cuite à part, qu'un courant d'air remue : le haut tient à sa tringle, l'onde descend et grandit ; f : ce qui l'assombrit, peint dans le calque */

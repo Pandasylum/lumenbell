@@ -60,11 +60,8 @@ function nervure(c,P,w,k){const q=rn(Math.abs(P[0][0]*3+P[2][0]|0)+7),at=u=>{con
 function claveaux(c,q,pt,n,e0,e1,v,dv,l){for(let i=0;i<n;i++)bloc(c,(u,z)=>pt(lerp(e0,e1,z),(i+.03+.94*u)/n),l,e1-e0,v-dv*(i+.5)/n+(q()-.5)*.09,q,-1)}
 const droit=(c,q,x,y,w,h,v,s)=>bloc(c,(u,z)=>[x+w*u,y+h*(1-z)],w,h,v,q,s);
 const ogive=(x0,x1,top,b)=>{const m=(x0+x1)/2,h=(x1-x0)*.62;return new Path2D(`M${x0} ${b}V${top+h}Q${x0+(m-x0)*.08} ${top+h*.34} ${m} ${top}Q${x1-(x1-m)*.08} ${top+h*.34} ${x1} ${top+h}V${b}Z`)};
-/* l'emblème taillé en creux dans la clé de voûte, même pierre : bord bas droit éclairé, haut gauche dans l'ombre, un peu de givre dans les arêtes */
-/* le signe des Frères, creusé au ciseau : le fond, l'ombre que jette la lèvre du haut, le jour pris par celle du bas ; aucun filet régulier */
-function sculpte(c,x,y){const M=[[-5.4,7.4],[-6.2,-3.8],[.2,-11.2],[6.3,-4.1],[5.2,7.1]].map(([a,b])=>[x+a,y+b]),I=[[-3,4.9],[-3.7,-2.7],[.1,-7.3],[3.9,-2.9],[3,4.8]].map(([a,b])=>[x+a,y+b]),f=(i,v)=>{const j=(i+1)%5;poly(c,[M[i],M[j],I[j],I[i]],T('pierre',v))};
-  /* une rigole en V : ses pans, chacun à son ton */f(0,.08);f(1,.05);f(2,.13);f(3,.24);f(4,.5);poly(c,I,T('pierre',.3));poly(c,[I[1],I[2],[x+.4,y-4.6],[x-2.6,y-1.6]],T('pierre',.24));
-  poly(c,[[x-1.3,y-3.6],[x+1.1,y-4],[x+1.3,y+2.9],[x-1.1,y+3.2]],T('pierre',.07));poly(c,[[x+.3,y-3.8],[x+1.1,y-4],[x+1.3,y+2.9],[x+.5,y+3]],T('pierre',.4));
+/* le signe des Veilleurs, taillé en creux dans la clé de voûte, même pierre (LB.signe) ; un peu ébréché */
+function sculpte(c,x,y){LB.signe.grave(c,x,y,.92,(v,a)=>T('pierre',v,a),{v:.32,e:1.35});
   /* arêtes ébréchées */for(const [a,b,w,v] of [[-6.4,-1,1.5,.42],[5.2,2,1.6,.46],[-2.6,7,2,.52],[2.8,-8,1.5,.3]])poly(c,[[x+a,y+b],[x+a+w,y+b-.6],[x+a+w*.8,y+b+.9],[x+a-.2,y+b+.8]],T('pierre',v))}
 /* miroir de glace dans sa niche : aussi haut que la salle, il ne garde qu'une lueur */
 function miroir(c,x,w,top,b,k,sd){const m=x+w/2;const q=rn(sd*7),h=w*.62,ox=e=>x-e,pt=(e,u)=>{const g=u<.5,k=g?u*2:2-u*2,a=1-k,X=a*a*-e+2*a*k*(w*.04-e*.9)+k*k*w/2,yy=a*a*(top+h)+2*a*k*(top+h*.34-e*.5)+k*k*(top-e*1.12);return[g?x+X:x+w-X,yy]},base=.07+.3*k;
