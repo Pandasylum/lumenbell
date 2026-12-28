@@ -13,7 +13,7 @@ const fondu=(c,x,y,s,a)=>{if(a<=0)return;c.fillStyle='rgba(86,72,124,'+.75*a+')'
 /* trajet : part du Clocher, glisse sous le vent, se pose en (X,Y) */
 const vole=(q,u)=>{const e=Math.pow(u,1.25);return[lerp(q.x0,q.x1,ez(u)*.6+u*.4)+sin(u*q.f+q.p)*q.a*(1-u*u),lerp(q.y0,q.y1,e)]};
 const TOWER=[667,96];let POSE=null,VU=null;
-function pose(V){const q=rn(17),L=[];/* celles qui touchent un toit : maison, instant du départ, durée */[[9,.25,3.55,1.5],[7,.9,3.9,1],[11,.05,4.3,.95],[12,1.3,3.7,1],[4,.4,2.9,.7],[1,.8,2.9,.65],[8,1.9,3.6,.95]].forEach(([i,t0,d,r],j)=>{const m=V[i];if(!m)return;const x1=m.ch[0]-(10+4*(j%2))*m.s*(j%3?1:-.9),y1=m.ch[1]+(8.1)*m.s;L.push({x0:640+q()*60,y0:70+q()*70,x1,y1,t0,d,r:r*2.1,f:7+q()*4,p:q()*6,a:26+q()*20,s:m.s})});return L}
+function pose(V){const q=rn(17),L=[];/* celles qui touchent un toit : maison, instant du départ, durée */[[9,.25,3.55,1.5],[7,.9,3.9,1],[11,.05,4.3,.95],[12,1.3,3.7,1],[4,.4,2.9,.7],[1,.8,2.9,.65],[8,1.9,3.6,.95]].forEach(([i,t0,d,r],j)=>{const m=V[i];if(!m)return;const [x1,y1]=m.toit[j%3?0:1];L.push({x0:640+q()*60,y0:70+q()*70,x1,y1,t0,d,r:r*2.1,f:7+q()*4,p:q()*6,a:26+q()*20,s:m.s})});return L}
 const dessine=(c,p,t,z,x,y,V)=>{const s=p*D,pl=(d,f)=>CK.plan(c,z,x,y,d,f);if(VU!==V){VU=V;POSE=V&&V.length?pose(V):null}
  /* loin : le sommet perd encore quelques braises, elles descendent le long de la montagne */
  pl(.8,c=>{const g=.5+.12*sin(t*3.1);colGlow(c,TOWER[0],TOWER[1],60,'255,160,80',.32*g*(1-ez((p-.5)/.4)));const q=rn(31);for(let i=0;i<40;i++){const w=2.6+q()*2.4,u=((s+q()*6)%w)/w,x0=652+q()*32,dx=-40-q()*170+(q()<.25?190:0),y0=86+q()*20,sp=130+q()*120,r=.8+q()*1.1;braise(c,x0+dx*Math.pow(u,1.2)+sin(u*8+i)*8,y0+sp*Math.pow(u,1.5),r*(1-.3*u),u*.95,Math.min(1,u*8)*(1-ez((u-.8)/.2)),t+i)}});

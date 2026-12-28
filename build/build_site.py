@@ -24,6 +24,7 @@ SRC = SITE / "src"
 IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
 COUR = SOUNDS / "cour"   # cour d'entrainement : ses sons et sa musique, hors de la page (site/sounds/cour.js), charges a son ouverture
+SONS_NUIT = ("grondement", "grosse-cloche", "lampe-eteinte", "sourd-profond")  # revelation de la septieme tour (09-hub-septieme.js) : sons du jeu, charges avec la scene (site/sounds/nuit.js)
 SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-blocage", "veilleur-esquive", "veilleur-touche")  # sons du jeu qu'elle reprend (shared/sounds/)
 OUT = ROOT / "build/out"
 # dossier du site -> id du chapitre (build_chapter.build le construit en intermediaire)
@@ -33,7 +34,7 @@ CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "c
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
 
-FERMEES = ("ch7/",)      # tours pas encore ouvertes : dans site/ pour les tests, absentes de l'APK, du .exe et du zip itch.io (vider quand la VII ouvre)
+FERMEES = ("ch7/", "sounds/nuit.js")  # tours pas encore ouvertes : dans site/ pour les tests, absentes du zip itch.io, de l'APK et du .exe publies ; la version d'essai les garde (vider quand la VII ouvre)
 
 def dedoublonne(files):
     """Site assemble seulement (web, itch.io, APK) : les polices, inlinees dans chaque page, deviennent un fichier commun ; un son present dans
@@ -101,9 +102,10 @@ assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)
 s = with_sounds(s, sounds(dirs=[SOUNDS]))  # dans le script du jeu (le seul <script> nu), apres strip_page
 assert s.count("<script>window.LB_SND=") == 1
-s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=["cour"];\nwindow.LB_SND=', 1)
+s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=["cour","nuit"];\nwindow.LB_SND=', 1)
 partages = sounds(dirs=[ROOT / "shared/sounds"])
-files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: partages[n] for n in SONS_COUR}, **sounds(dirs=[COUR])}.items())))}
+files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: partages[n] for n in SONS_COUR}, **sounds(dirs=[COUR])}.items()))),
+         "sounds/nuit.js": pack_js("nuit", {n: partages[n] for n in SONS_NUIT})}
 for d, cid in CHAPTERS:
     dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
@@ -111,10 +113,10 @@ for d, cid in CHAPTERS:
         for f in sorted((dist.parent / nom).glob("*.js")):
             files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
-if "LB_ESSAI" in os.environ:  # build de l'APK ou du .exe, d'essai ou non (android.yml, windows.yml) : rien d'une tour fermee
+if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}
     for d in FERMEES:
-        shutil.rmtree(SITE / d, ignore_errors=True)
+        shutil.rmtree(SITE / d, ignore_errors=True) if d.endswith("/") else (SITE / d).unlink(missing_ok=True)
 IMGS = [f for f in sorted(IMAGES.glob("*.webp")) if not DEMO or f.stem in demo.images()]
 for f in IMGS:
     files["img/" + f.name] = f.read_bytes()
