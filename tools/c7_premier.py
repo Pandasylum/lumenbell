@@ -98,7 +98,7 @@ def bruts():
     a="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"
     i=js.index(a);js=js[i+len(a):]
     j=js.index("\nconst US={};const C7=(()=>{\n");haut=js[:j]+'\nconst US={};\n'
-    bas='\n'.join(own(f).replace('/*BANDE6*/',B.BANDE) for f in PIECES)
+    bas=B._b.gestes('\n'.join(own(f).replace('/*BANDE6*/',B.BANDE) for f in PIECES))# avec ses vrais bras (bras.py)
     # des scènes, seulement ce que le jeu rejoue : l'entrée, l'éclat qui nous éprouve, l'ombre qui revient ; il en peint lui-même le décor et le Veilleur (36-premier-scenes.js)
     sc=own('scenes.js');bas+='\n'+sc[sc.index("/* le texte d'une scène"):sc.index("/* ---------- ce qu'il perd")]+sc[sc.index("/* ---------- l'ombre revient"):sc.index("const combo=")]
     haut=sommet(haut);bas=direct(bas);haut,bas=calques(haut,bas)

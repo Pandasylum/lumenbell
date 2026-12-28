@@ -2,6 +2,7 @@
 const qflame=(x,y,w,h,ph)=>{const t=R?R.time:Q?Q.time:G.time;FXN.flamme(ctx,x,y,w*.8,h,Math.sin(t*3+ph)*4,t*11+ph)};
 /* ===== Phase II : la Fonderie. Le décor (calques, lave, vie) est dans 36-p2-decor.js (FDN) ; ici, les pièces dessinées à la main par-dessus : chaînes, creuset, ailes, Colosse ===== */
 const FD={ZW:DK.T.p2.zw};
+/* chaînes, axes et manilles du creuset : la fonte de sa cuve et la lueur de son bain */const FD_FONTE=['#542a4e','#e08672'];
 const FD_BORD='rgba(255,160,110,.55)';
 function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
@@ -76,7 +77,7 @@ const fdFY=()=>QFLOOR-592*FD.ZW;
 const fdW=p=>[p[0]/FD.ZW,(p[1]-fdFY())/FD.ZW];
 const fdG=p=>[p[0]*FD.ZW,fdFY()+p[1]*FD.ZW];
 const fdLV=()=>(QLAKE-fdFY())/FD.ZW;
-function fdLien(c,a,b){fdChaine(c,[a,[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3],[a[0]+(b[0]-a[0])*2/3,a[1]+(b[1]-a[1])*2/3],b],Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/13)),9,'#5a3250','rgba(255,170,120,.85)')}
+function fdLien(c,a,b){fdChaine(c,[a,[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3],[a[0]+(b[0]-a[0])*2/3,a[1]+(b[1]-a[1])*2/3],b],Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/13)),9,...FD_FONTE)}
 /* coulée du creuset plein dans la lave (repos seulement) */
 function fdFilet(c,t){
   colGlow(c,514,300,90,'255,160,80',.55);
@@ -94,18 +95,24 @@ function fdCr1(u,sw){
   const rot=(x,y,a)=>[P[0]+(x-P[0])*Math.cos(a)-(y-P[1])*Math.sin(a),P[1]+(x-P[0])*Math.sin(a)+(y-P[1])*Math.cos(a)];
   const G_=rot(X-52,Y-46,tour),C=rot(X,Y,tour),bord=(dx,dy)=>[X+dx*Math.cos(bal)-dy*Math.sin(bal),Y+dx*Math.sin(bal)+dy*Math.cos(bal)];
   const A=[X-48,175],Bp=[X+48,175],cab=[[Bp,w<0?bord(52,-46):P,1]];
-  if(w<0)cab.push([A,bord(-52,-46),1]);else{const s_=Math.sin(w*9)*.5*Math.exp(-w*1.5);cab.push([A,[X-48+Math.sin(s_)*34,175+Math.cos(s_)*34],0]);cab.push([G_,[G_[0],G_[1]+34],0])}
+  if(w<0)cab.push([A,bord(-52,-46),1]);else{const s_=Math.sin(w*9)*.5*Math.exp(-w*1.5);cab.push([A,[X-48+Math.sin(s_)*34,175+Math.cos(s_)*34],0]);cab.push([G_,[G_[0],G_[1]+34],0,1])}
   return {X,Y,cab,cuve:{C,ang:w<0?bal:tour,S,plein:w<.4},devant:w>=0&&u<3.95,filet:0,bec:rot(X-66*S-12,Y-40,tour),cut:[X-50,Y-68]};
 }
 const fdCrGeo=tt=>QR.rg&&Q.cn?FONTE.cr(Q.cn.t):FONTE.repos(QR.cr,tt);
+/* l'axe qui retient un maillon : une barre et ses deux écrous */
+function fdAxe(c,K,x,y,a,l){const p=new Path2D();p.moveTo(-l,0);p.lineTo(l,0);c.save();c.translate(x,y);c.rotate(a);K.ferP(c,p,4.4,.55,0,1);[-l,l].forEach(d=>{fdRiv(c,d,0,4.6,'#2a1230');fdRiv(c,d-.6,-1,3,'#c8786a')});c.restore()}
 function fdCrDraw(c,g){
   const X=g.X;
   /* chariot : à cheval sur le rail (galets sur la semelle haute, deux flasques devant la poutre), caisson sous la poutre où les câbles s'attachent */
   [-40,40].forEach(d=>{fdRiv(c,X+d,92,9,'#2a1230');fdRiv(c,X+d,92,3,'#c8786a')});
   fdR(c,X-56,98,112,6,'#4a2448');[-56,48].forEach(d=>{fdR(c,X+d,98,8,66,'#4a2448');fdR(c,X+d,98,3,66,FD_BORD)});
   fdR(c,X-70,153,140,24,'#4a2448');fdR(c,X-70,153,140,5,FD_BORD);[-48,48].forEach(d=>{fdRiv(c,X+d,172,11,'#2a1230');fdRiv(c,X+d,172,4,'#c8786a')});
-  g.cab.forEach(([a,b,riv])=>{fdLien(c,a,b);if(riv)fdRiv(c,b[0],b[1],8,'#1c0a22')});
+  const K=LB.chaine.de(...FD_FONTE),bout=(a,b)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[(a[0]-b[0])/d,(a[1]-b[1])/d]};
+  g.cab.forEach(([a,b,riv,patte])=>{const n=bout(a,b);fdLien(c,a,riv?[b[0]+n[0]*15,b[1]+n[1]*15]:b);if(!patte)fdAxe(c,K,a[0],a[1]-2,0,9)});
   if(g.cuve){const q=g.cuve;c.save();c.translate(q.C[0],q.C[1]);c.rotate(q.ang);c.scale(q.S,q.S);FDN.cuve(c,q.plein);c.restore()}
+  /* la manille : elle passe dans l'œil de la patte (le haut de l'œil la recouvre), prend le dernier maillon et suit la chaîne */
+  g.cab.forEach(([a,b,riv])=>{if(!riv)return;const n=bout(a,b),p=new Path2D();p.ellipse(8.4,0,10.4,6.6,0,0,6.283);c.save();c.translate(b[0],b[1]);c.rotate(Math.atan2(n[1],n[0]));K.ferP(c,p,4.4,.5,0,1,1);c.restore();
+    c.save();c.translate(b[0],b[1]);c.rotate(g.cuve?g.cuve.ang:0);c.lineWidth=4.2;c.strokeStyle='#24132e';c.beginPath();c.arc(0,0,6.4,-2.5,-.64);c.stroke();c.restore()});
 }
 /* derrière le Colosse : le chariot (un seul, sur le rail), ses câbles, le creuset s'il y est, sa coulée tant qu'il est plein */
 function fdCrBack(c,t){const g=QR.geo||FONTE.repos(0,0);if(g.filet>0)fdFilet(c,t);if(!g.devant)fdCrDraw(c,g)}

@@ -5,7 +5,7 @@
   "zip": "build/out/the-first-bell-itch.zip",
   "sounds": {
     "accroche": "sommet",
-    "ailes": "phase1",
+    "ailes": "commun",
     "allumage": "phase1",
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
@@ -47,6 +47,58 @@
     "etincelle": "sommet",
     "explosion": "heurts",
     "feu-jet": "phase1",
+    "fin-allume": {
+      "fichier": "allumage",
+      "groupe": "outro"
+    },
+    "fin-braises": {
+      "fichier": "braises",
+      "groupe": "outro"
+    },
+    "fin-coeur": {
+      "fichier": "coeur",
+      "groupe": "outro"
+    },
+    "fin-eteint": {
+      "fichier": "bougie-eteinte",
+      "groupe": "outro"
+    },
+    "fin-felee": {
+      "fichier": "cloche-felee",
+      "groupe": "outro"
+    },
+    "fin-fendue": {
+      "fichier": "cloche-fendue",
+      "groupe": "outro"
+    },
+    "fin-ferme": {
+      "fichier": "porte-pierre-c4",
+      "groupe": "outro"
+    },
+    "fin-gronde": {
+      "fichier": "grondement-c1",
+      "groupe": "outro"
+    },
+    "fin-lourd": {
+      "fichier": "impact-lourd-c1",
+      "groupe": "outro"
+    },
+    "fin-mer": {
+      "fichier": "ambiance-c2-ancien",
+      "groupe": "outro"
+    },
+    "fin-reponse": {
+      "fichier": "carillon",
+      "groupe": "outro"
+    },
+    "fin-tombe": {
+      "fichier": "dalle-c4",
+      "groupe": "outro"
+    },
+    "fin-vent": {
+      "fichier": "vent-froid",
+      "groupe": "outro"
+    },
     "foudre": {
       "fichier": "foudre-c1",
       "groupe": "commun"
@@ -73,6 +125,18 @@
       "fichier": "musique-c7-entree",
       "groupe": "entree"
     },
+    "musique-fin-briser": {
+      "fichier": "musique-c7-fin-briser",
+      "groupe": "fin-briser"
+    },
+    "musique-fin-partager": {
+      "fichier": "musique-c7-fin-partager",
+      "groupe": "fin-partager"
+    },
+    "musique-fin-porter": {
+      "fichier": "musique-c7-fin-porter",
+      "groupe": "fin-porter"
+    },
     "musique-intro": {
       "fichier": "musique-c7-intro",
       "groupe": "intro"
@@ -80,10 +144,6 @@
     "musique-menu": {
       "fichier": "musique-c7-menu",
       "groupe": "menu"
-    },
-    "musique-outro": {
-      "fichier": "musique-c1-outro",
-      "groupe": "outro"
     },
     "musique-p1-1": {
       "fichier": "musique-c7-p1-1",
@@ -140,7 +200,8 @@
     "veilleur-chute": "commun",
     "veilleur-esquive": "commun",
     "veilleur-touche": "commun",
-    "vent-froid": "phase1",
+    "pas": "commun",
+    "vent-froid": "commun",
     "verre-brise-c23": "heurts",
     "voix-c7-approche": "phase2",
     "voix-c7-tenir": "final",
