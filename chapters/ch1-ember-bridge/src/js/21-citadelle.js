@@ -83,8 +83,10 @@ function citadelle(c,o){o=o||{};AE.J=o.jour||1;AE.n=o.seule?1:0;AE.hy=o.hy==null
    La montagne est au décor appelant (celle de ses voisines, sommet en plateau). Peinte sur une feuille à part, rendue aussitôt : rien ne reste en mémoire, rien par image */
 function loin(c,{x,y,s,jour,neige:C,air,a}){const k=Math.abs(c.getTransform().a)*s,X0=230,Y0=70,w=210,h=280,e=mk(Math.ceil(w*k),Math.ceil(h*k)),g=e.getContext('2d');g.setTransform(k,0,0,k,-X0*k,-Y0*k);
   citadelle(g,{jour,hy:330,seule:1});
-  /* le pied : la neige contre les murs, quelques blocs et la trace du chemin, très discrets */
-  for(const [X,Y,r] of [[252,301,9],[272,300,6],[290,301,5],[318,301,3],[386,300,6],[404,301,10],[424,300,7]]){poly(g,[[X-r,Y+1.5],[X-r*.6,Y-r*.35],[X,Y-r*.6],[X+r*.7,Y-r*.3],[X+r,Y+1.5]],C.ns);poly(g,[[X-r*.9,Y],[X-r*.6,Y-r*.35],[X,Y-r*.6],[X+r*.7,Y-r*.3],[X+r*.2,Y-r*.05]],C.nm6);poly(g,[[X-r*.6,Y-r*.35],[X,Y-r*.6],[X+r*.4,Y-r*.42],[X-r*.1,Y-r*.25]],C.nl)}
+  /* le pied : la neige amassée contre les murs en un talus souple, plus haut dans les angles, bas devant la porte */
+  {const haut=()=>{g.beginPath();g.moveTo(262,305);g.bezierCurveTo(268,297,278,294,288,296.5);g.bezierCurveTo(298,299,304,297,312,298);g.bezierCurveTo(320,299,328,302.5,340,302.5);g.bezierCurveTo(352,302.5,358,299,370,297);g.bezierCurveTo(380,295.5,386,297,394,295);g.bezierCurveTo(404,292.5,414,295,420,297.5);g.bezierCurveTo(426,300,432,301,436,305)};
+   haut();g.bezierCurveTo(410,311,380,306,345,305.5);g.bezierCurveTo(315,305,285,311,262,305);g.closePath();g.fillStyle=C.nm6;g.fill();g.save();g.clip();
+   for(const [X,Y,w] of [[300,305,16],[384,305,14],[428,304,12]]){g.fillStyle=C.ns;g.globalAlpha=.4;g.beginPath();g.ellipse(X,Y,w,3.4,0,0,TAU);g.fill()}g.restore();g.globalAlpha=1;haut();g.strokeStyle=C.nl;g.lineWidth=1.4;g.stroke()}
   trait(g,[[340,301],[345,305],[356,309],[352,314],[336,318],[330,325],[342,331]],'rgba(84,58,104,.45)',2.6);
   {const p=LB.cloches.sprite({grp:'k'},{on:true,nue:1,k:Math.max(.2,k*.3),jet:true});LB.cloches.pose(g,p,BEF[0],BEF[1]+8,.15,0,0)}
   /* la neige fine sur ce qui regarde le ciel (logis, chaperons, rebords) : le bord haut de la silhouette, en paquets inégaux ; rien sous le toit du beffroi, la cloche est à l'abri */
