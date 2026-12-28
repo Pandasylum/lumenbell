@@ -212,9 +212,9 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
    /* la gerbe : la lave part du cratère en arcs, retombe sur les flancs et y coule encore */
    const g=lt-M1.gerbe;if(g>0&&!reduce){const f=ez(g/.35)*(1-.45*ez((g-1.6)/1.5));colGlow(c,446,150,150*f,'255,132,60',.34*f);
     /* la fontaine : des gerbes de lave vraie qui se relaient sur le feu du cratère ; elles sortent de derrière la lèvre du volcan */
-    c.save();const LV=[];GV.A.forEach((a,i)=>{LV.push([a[0][0],a[0][1]+1]);if(GV.V[i])LV.push([GV.V[i][0][0],GV.V[i][0][1]+1])});c.beginPath();c.moveTo(XA,-400);c.lineTo(XA,LV[0][1]+40);LV.forEach(q=>c.lineTo(...q));c.lineTo(XB,LV[LV.length-1][1]+40);c.lineTo(XB,-400);c.closePath();c.clip();
+    c.save();const LV=[];GV.A.forEach((a,i)=>{LV.push([a[0][0],a[0][1]+1]);if(GV.V[i])LV.push([GV.V[i][0][0],GV.V[i][0][1]+1])});c.beginPath();/* ce qui retombe dehors passe derrière l'arête du flanc */c.moveTo(XA,-400);[...GV.A[0]].reverse().forEach(q=>c.lineTo(...q));LV.forEach(q=>c.lineTo(...q));GV.A[GV.A.length-1].forEach(q=>c.lineTo(...q));c.lineTo(XB,-400);c.closePath();c.clip();
     LB.matiere.criniere(c,[[418,180,15,58*f,-5,1],[446,182,20,96*f,2,2],[476,180,15,66*f,6,3]],t);
-    for(let j=0;j<16;j++){const u=(g-j*.24)/1.15;if(u>0&&u<1)LAVES.gerbe(c,446+12*sin(j*2.3),182,u,34+12*sin(j*1.7),(j?96:140)*(.8+.3*sin(j*4.1))*(.6+.4*f),140+j,t)}
+    LAVES.fontaine(c,446,184,g,152,84,f*(1-ez((g-3.2)/1.2)));
     c.restore();LB.matiere.lueur(c,446,176,62,'255,150,70',.34*f);
     const q=rnd(41);for(let i=0;i<64;i++){const t0=q()*3.1,a=-PI/2+(q()-.5)*1.15,v=(150+150*q())*(t0<.5?1.12:.9),e=q(),u=g-t0;if(u<=0||u>1.9)continue;const x=446+(q()-.5)*30+cos(a)*v*u,y=160+sin(a)*v*u+120*u*u,vx=cos(a)*v,vy=sin(a)*v+240*u;if(y>170+Math.abs(x-446)*1.05&&u>.5)continue;
      LB.matiere.flammeche(c,x,y,Math.atan2(vy,vx),(6+9*e)*(1-u*.42),i,t)}}});
