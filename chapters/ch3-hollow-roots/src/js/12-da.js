@@ -20,6 +20,7 @@ const DEC=(()=>{
   const CL_P=new Path2D('M-24 14Q-34 40 -40 72Q-46 90 -62 102H62Q46 90 40 72Q34 40 24 14Q0 4 -24 14Z'),CL_O=new Path2D('M-62 14H-18Q-30 60 -34 104H-62Z');
   const BL=DEC_T.vie.cloche,BS={th:0,w:0,t:null,hit:-9},BRG={ages:null,ts:0};
   const ringAng=a=>{let s=0;for(const u of a)if(u>0)s+=BL.amp*Math.exp(-u*BL.decay)*Math.sin(u*BL.om);return s};
+  let JOUG=null;   /* la poutre et ses colliers : cuits une fois, ils ne bougent pas */
   function bell2(c,t){if(LB.prep.actif())return;   /* préparation : son battant garde son élan */
     const V=DEC_T.vie.bell,live=BRG.ages&&performance.now()-BRG.ts<120,ag=live?BRG.ages:[],p=TP(TX,-152),
       ang=tt=>Math.sin(tt*V[0])*V[1]+Math.sin(tt*V[2]+1)*V[3]+(live?ringAng(ag.map(u=>u+tt-t)):0),a=ang(t);
@@ -29,11 +30,13 @@ const DEC=(()=>{
     const rel=Math.max(-BL.rmax,Math.min(BL.rmax,BS.th-a));
     c.save();c.translate(p[0],p[1]+BL.dy);c.scale(.36,.36);
     /* le joug : une poutre scellée d'un piédroit à l'autre, vue d'un peu dessous ; deux colliers de fer la prennent */
+    JOUG=JOUG||LB.cacheLayer(128,26,c=>{c.translate(64,22);
     c.fillStyle='#1a1610';c.fillRect(-64,-19,128,18);c.fillStyle='#4d3d26';c.fillRect(-64,-19,128,12);c.fillStyle='#6b5836';c.fillRect(-64,-19,128,3.4);c.fillStyle='rgba(20,16,10,.5)';c.fillRect(-44,-12,26,1.4);c.fillRect(16,-14,34,1.3);
     for(const x of[-13,13]){c.fillStyle='#1c282b';c.fillRect(x-4,-21,8,23);c.fillStyle='#6f8a84';c.fillRect(x+1.2,-21,1.8,20)}
+    },{k:3});c.drawImage(JOUG,-64,-22,128,26);
     c.rotate(a);/* les brides et les trois anses : la cloche tient à son joug, elle se balance autour de lui */
-    for(const x of[-13,13]){c.strokeStyle='#1c282b';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(x,-3);c.lineTo(x*.72,9);c.stroke()}
-    for(const x of[-9,9,0]){c.lineWidth=5.6;c.strokeStyle='#2a2512';c.beginPath();c.arc(x,15,7,Math.PI,6.2832);c.stroke();c.lineWidth=2.6;c.strokeStyle=x>0?'#b0a052':'#7d6f36';c.stroke()}c.lineCap='butt';
+    c.lineCap='round';c.strokeStyle='#1c282b';c.lineWidth=4;c.beginPath();for(const x of[-13,13]){c.moveTo(x,-3);c.lineTo(x*.72,9)}c.stroke();
+    const an=L=>{c.beginPath();for(const x of L){c.moveTo(x-7,15);c.arc(x,15,7,Math.PI,6.2832)}c.stroke()};c.lineWidth=5.6;c.strokeStyle='#2a2512';an([-9,0,9]);c.lineWidth=2.6;c.strokeStyle='#7d6f36';an([-9,0]);c.strokeStyle='#b0a052';an([9]);c.lineCap='butt';
     const g=c.createLinearGradient(-60,0,60,0);g.addColorStop(0,'#2e2a16');g.addColorStop(.5,'#6a5e2e');g.addColorStop(.8,'#a39348');g.addColorStop(1,'#c9bd78');c.fillStyle=g;c.fill(CL_P);
     c.save();c.clip(CL_P);c.fillStyle='rgba(6,10,6,.5)';c.fill(CL_O);c.fillStyle='rgba(36,30,12,.6)';c.fillRect(-62,66,124,5);c.fillStyle='rgba(232,226,170,.4)';c.fillRect(-62,86,124,3);
     c.strokeStyle='rgba(232,226,170,.6)';c.lineWidth=2.2;c.stroke(new Path2D('M40 20Q44 60 56 98'));c.restore();

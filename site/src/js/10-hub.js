@@ -38,7 +38,7 @@ const HUB_CH=[
 if(HUB_ESSAI)HUB_CH.push({n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}});   /* chapitre en chantier : à passer dans la liste à sa sortie */
 if(HUB_ESSAI)HUB_CH.push({n:5,title:'Ashen Vigil',path:'ch5/index.html',bell:{rate:.595,vol:.52,lp:800}});
 if(HUB_ESSAI)HUB_CH.push({n:6,title:'The Breach',path:'ch6/index.html',bell:{rate:.53,vol:.46,lp:560}});
-LB.feats.tours(Math.max(...HUB_CH.filter(c=>!c.soon).map(c=>c.n)));   /* les hauts faits d'un chapitre n'existent qu'une fois sa tour ouverte */
+if(HUB_ESSAI)HUB_CH.push({n:7,title:'The First Bell',path:'ch7/index.html',bell:{rate:.42,vol:1.1,lp:9000}});   /* au centre, après sa révélation (09-hub-septieme.js) */
 const HUB_T={
   voile:3,                                   // Tutoriel ouvert : le hub, derrière le voile, n'est redessiné qu'une image sur 3
   towers:6,                                  // tours de l'ellipse (chapitres I à VI)
@@ -55,7 +55,8 @@ const HUB_T={
      tour ; taille d'une tour : u·(lo + k·profondeur^p) ; ord : ordre de dessin, du fond vers l'avant ([étape des fils et de la brume, ou -1, indice de la tour]) ; nue : hauteur de la
      nappe de nuages sous un pied (× taille) ; titre : place (x part de L, y part de la hauteur) et taille (part de la hauteur, part de L au plus) ; pan : largeur du panneau des hauts faits, écart (px) */
   affiche:{minR:1.3,L:2.12,lune:{x:.655,y:.325,r:.315,max:.19},hz:.405,cen:{x:.655,y:.6},rx:.275,ry:.195,ang:[106,164,226,286,350,53],s:{lo:.42,k:1.3,p:1.6},
-    ord:[[0,3],[0,2],[1,4],[-1,1],[2,5],[-1,0]],hero:{x:.2,y:.872,s:1.32},nue:40,titre:{x:.045,y:.032,h:.112,w:.066},pan:{w:820,gap:48,top:72}},
+    ord:[[0,3],[0,2],[1,4],[-1,6],[-1,1],[2,5],[-1,0]],hero:{x:.2,y:.872,s:1.32},nue:40,titre:{x:.045,y:.032,h:.112,w:.066},pan:{w:820,gap:48,top:72}},
+  sept:{aff:.555,tel:.42,droit:.5,h:372,w:86,baie:268},   // VII, au centre : hauteur (part de la hauteur de l'écran, affiche ou non ; droit : part de la largeur, au plus), dessin de h × w unités, hauteur de sa cloche
   pulse:3.4,                                 // « à jouer » : période de la pulsation de la baie (s)
   beat:1.6,coreZ:26,                         // VII : période du battement (s) ; côté de sa zone (× u, px ; 12 px au moins), que la carte évite
   light:{dur:1.6,delay:.7,gap:.6},           // tour fêtée à l'arrivée : durée du fondu, délai après l'arrivée, écart entre deux tours (s)
@@ -96,16 +97,20 @@ const SETTINGS_T=[
    lb-mus, lb-help, lb-touches, lb-ecran) et leurs anciennes clés. keys : clés exactes ; prefix : début de clé. */
 const RESET_T={
   keys:['lb-hub-lit',     // tours fêtées du hub
+    'lb-hub-sept',        // révélation de la septième tour déjà vue
     'lb-tuto',            // entrées de l'onglet Tuto (gestes réussis)
     'eb-end','eb-intro',  // anciennes clés du Chapitre I (lb-ch1-end, lb-ch1-intro), sinon recopiées à la lecture
     'db-unl'],            // ancienne clé du Chapitre II (lb-ch2-unl)
   prefix:['lb-ch',        // tout ce qui est propre à un chapitre : lb-chN-end, lb-chN-intro, lb-chN-unl, lb-chN-best-…
     'eb-best-','db-best-']   // anciens records des Chapitres I et II
 };
+const TOURS=HUB_CH.some(c=>c.n===7)?7:HUB_T.towers;   // la VII n'existe que si son chapitre est dans HUB_CH
+const BAIE=n=>n===7?HUB_T.sept.baie:108;                // hauteur de la cloche d'une tour (unités du dessin)
 const $=id=>document.getElementById(id);
 const CH=n=>HUB_CH.find(c=>c.n===n)||null;
 const tx=a=>LB._(a[0],a[1]);
 const rgbOf=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',');
+const SEPT_VU='lb-hub-sept';   // révélation de la septième tour vue ou passée ('1')
 const LIT='lb-hub-lit';   // tours déjà fêtées (localStorage, liste des numéros de chapitre)
 const params=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new Map()}})();
 const backN=+params.get(LB.HUB.back)||0;
@@ -114,9 +119,11 @@ function endSeen(n){return LB.store.get('lb-ch'+n+'-end','0')==='1'}
 /* rattrapage de l'onglet Tuto (décision du 9 novembre 2026, docs/decisions/2026-11-09-tuto-rattrapage.md) : un chapitre terminé a forcément
    réussi ces gestes ; ceux qui manquent sont notés (LB.tuto.note, jamais d'entrée retirée). Chapitre N terminé : ses entrées et celles d'avant (LB.TUTO_T.ch). Avant tout rendu de l'onglet. */
 function tutoCatchUp(){const fin=Math.max(0,...Object.values(LB.TUTO_T.ch).filter(endSeen));for(const id of LB.TUTO_T.ids)if(LB.TUTO_T.ch[id]<=fin)LB.tuto.note(id)}
+/* révélation à jouer : le Chapitre VI est fini et elle n'a jamais été vue (sauvegarde neuve ou ancienne) ; jusque-là, la septième tour reste fermée et invisible */
+const septDue=()=>TOURS>6&&endSeen(6)&&LB.store.get(SEPT_VU,'0')!=='1';
 /* ok(n) : la fin du chapitre n compte (sans : toutes les fins mémorisées) */
 function states(ok){const st={};let prev=true;   // prev : la tour précédente est ouverte et terminée
-  for(let n=1;n<=HUB_T.towers;n++){const c=CH(n),open=!!c&&(prev||LB.libre());
+  for(let n=1;n<=TOURS;n++){const c=CH(n),open=!!c&&(prev||LB.libre())&&!(n===7&&septDue());
     st[n]=!open?'closed':c.soon?'soon':endSeen(n)&&(!ok||ok(n))?'done':'play';prev=st[n]==='done'}
   return st}
 const doneOf=st=>Object.keys(st).map(Number).filter(n=>st[n]==='done');
@@ -134,7 +141,7 @@ const amb={on:false,src:[],
   start(){this.on=true;LB.audio.ensure();soon(()=>this.play())},
   play(){if(!this.on)return true;if(this.src.length)return true;const g=graph();if(!g||!LB.audio.has('musique')||!LB.audio.has('vent'))return false;
     const t=g.ctx.currentTime;g.amb.gain.cancelScheduledValues(t);g.amb.gain.setValueAtTime(0,t);g.amb.gain.linearRampToValueAtTime(1,t+S.fade);
-    for(const [k,o] of [['musique',S.mus],['vent',S.wind]]){const s=LB.audio.play(k,{bus:g.amb,vol:o.vol,loop:true,loopStart:o.loopStart,loopEnd:o.loopEnd});if(s)this.src.push(s)}
+    for(const [k,o] of [['musique',S.mus],['vent',S.wind]]){const s=LB.audio.play(k,{bus:RV.bus(k,g),vol:o.vol,loop:true,loopStart:o.loopStart,loopEnd:o.loopEnd});if(s)this.src.push(s)}
     return true},
   stop(){this.on=false;const g=nodes,src=this.src;this.src=[];if(!g||g.ctx!==LB.audio.ctx)return;
     try{const t=g.ctx.currentTime;g.amb.gain.cancelScheduledValues(t);g.amb.gain.setTargetAtTime(0,t,S.out);src.forEach(s=>s.stop(t+S.out*5))}catch(e){}}
@@ -158,6 +165,7 @@ function glow(c,x,y,r,rgb,a){if(a<=0)return;c.save();c.globalCompositeOperation=
 /* géométrie de la figure (HUB_T.fig) : tours {n, x, y (pied), s, depth, h, w}, centre, Veilleur */
 function affiche(){const A=HUB_T.affiche,F=HUB_T.fig,u=Math.min(W/F.ref.l[0],H/F.ref.l[1]),L=Math.min(W,A.L*H),ox=(W-L)/2,cen={x:ox+L*A.cen.x,y:H*A.cen.y,u};
   const towers=A.ang.slice(0,HUB_T.towers).map((a,i)=>{const r=a*Math.PI/180,depth=(Math.sin(r)+1)/2,s=u*(A.s.lo+A.s.k*Math.pow(depth,A.s.p));return{n:i+1,x:cen.x+Math.cos(r)*L*A.rx,y:cen.y+Math.sin(r)*H*A.ry,s,depth,h:F.h*s,w:F.w*s}});
+  const Z=HUB_T.sept,s7=H*Z.aff/Z.h;if(TOURS>6)towers.push({n:7,x:cen.x,y:cen.y,s:s7,depth:.5,h:H*Z.aff,w:Z.w*s7});
   return{aff:true,L,ox,towers,cen,ord:A.ord,hz:H*A.hz,mx:ox+L*A.lune.x,my:H*A.lune.y,mr:Math.min(H*A.lune.r,L*A.lune.max),vp:{x:ox+L*A.hero.x,y:H*A.hero.y,s:A.hero.s*u}}}
 const estAffiche=()=>W/H>=HUB_T.affiche.minR&&H>HUB_T.lowH;
 /* titre et bouton des hauts faits selon la composition : en affiche, le titre est seul en haut à gauche et le bouton rejoint la rangée du bas */
@@ -170,7 +178,8 @@ function measure(){if(estAffiche())return affiche();const F=HUB_T.fig,tall=H>W,o
   const rx=Math.min(W*F.rx[o],F.rx.max*u)*(tall?F.rx.rxP:1),ry=H*F.ry,cen={x:W/2,y:H*F.cy[o],u};
   const towers=F.ang.slice(0,HUB_T.towers).map((a,i)=>{const r=a*Math.PI/180,depth=(Math.sin(r)+1)/2,s=F.sk[o]*u*(F.sk.lo+F.sk.k*depth)*(tall?F.sk.sP:1);
     return{n:i+1,x:cen.x+Math.cos(r)*rx,y:cen.y+Math.sin(r)*ry*F.ryK,s,depth,h:F.h*s,w:F.w*s}});
-  return{ord:[[0,2,3],[1,1,4],[2,0,5]],towers,cen,hz:H*F.hz[o],vp:{x:W/2,y:H*F.vy[o],s:F.vs[o]*u}}}
+  const Z=HUB_T.sept,s7=Math.min(H*Z.tel,W*Z.droit)/Z.h;if(TOURS>6)towers.push({n:7,x:cen.x,y:cen.y,s:s7,depth:.5,h:Z.h*s7,w:Z.w*s7});
+  return{ord:[[0,2,3],[1,1,4],[-1,6],[2,0,5]],towers,cen,hz:H*F.hz[o],vp:{x:W/2,y:H*F.vy[o],s:F.vs[o]*u}}}
 /* lumière d'une tour (0 à 1) : terminée = allumée (fondu si elle vient d'être fêtée), à jouer = pulsation (fixe en mouvement réduit) */
 function lightOf(n,st){const R=rm();if(st==='done')return R||lightAt[n]==null?1:Math.min(1,Math.max(0,(T-lightAt[n])/HUB_T.light.dur));
   if(st==='play')return R?.75:.55+.4*Math.sin(T*TAU/HUB_T.pulse);return 0}
@@ -198,11 +207,11 @@ function vfxLantern(){const vp=geo.vp;return{x:vp.x+HB.cote()*60*vp.s,y:vp.y-140
 const vfxDot=(c,x,y,r,halo,rgb,a)=>LB.fx.point(c,glow,x,y,r,halo,rgb,a);
 function vfxSpark(c){const sp=vfx.spark;if(!sp)return;const K=VFX_T.spark,u=(T-sp.at)/sp.dur,t=geo.towers[sp.n-1];
   if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet)bell(sp.n,0,K.bell);return}
-  const A=vfxLantern(),B={x:t.x,y:t.y-108*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
+  const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
   LB.fx.etincelle(cx,glow,A,B,Cx,Cy,e,K,U,rgb,fade)}
 function vfxWire(c){for(const k0 in vfx.wire){const n=+k0,k=vfxWireK(n);if(k==null||k<=0)continue;
     if(k>=1){if(!vfx.wireDone[n]){vfx.wireDone[n]=1;if(shown[n+1]==='play')chime(n+1,0)}continue}
-    const pied=t=>({x:t.x,y:t.y-6*t.s}),a=pied(geo.towers[n-1]),b=pied(geo.towers[n%geo.towers.length]),u=geo.cen.u,mx=(a.x+b.x)/2,my=(a.y+b.y)/2+16*u,col=LB.CH_COL[n],e=vsm(k);
+    const pied=t=>({x:t.x,y:t.y-6*t.s}),a=pied(geo.towers[n-1]),b=pied(geo.towers[n%HUB_T.towers]),u=geo.cen.u,mx=(a.x+b.x)/2,my=(a.y+b.y)/2+16*u,col=LB.CH_COL[n],e=vsm(k);
     c.strokeStyle='rgba('+rgbOf(col)+',.55)';c.lineWidth=1.8;c.beginPath();let px=a.x,py=a.y;
     for(let i=0;i<=24;i++){const v=i/24*e,q=1-v;px=q*q*a.x+2*q*v*mx+v*v*b.x;py=q*q*a.y+2*q*v*my+v*v*b.y;i?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();
     vfxDot(c,px,py,VFX_T.wire.r*u,VFX_T.wire.halo*u,rgbOf(col),1)}}
@@ -328,37 +337,37 @@ function elOmbre(c,t,f,B_){const E=EL_T.ombre,C=E.c,{x,y,s,n}=t,p=spire(n),b=elB
   c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.8)}
 const EL_FN={givre:elGivre,cendre:elCendre,ombre:elOmbre};
 function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
-  const t=geo.towers[E.n-1],z=1+VFX_T.enter.zoom*vsm((T-E.at)/S.leave),bx=t.x*D,by=(t.y-108*t.s)*D;cx.setTransform(z,0,0,z,bx-bx*z,by-by*z)}
+  const t=geo.towers[E.n-1],z=1+VFX_T.enter.zoom*vsm((T-E.at)/S.leave),bx=t.x*D,by=(t.y-BAIE(E.n)*t.s)*D;cx.setTransform(z,0,0,z,bx-bx*z,by-by*z)}
 /* sans geste : l'étincelle part de la lanterne vers la tour qui souffre */
-function vfxIdle(){if(rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||!$('gate').hidden)return;
+function vfxIdle(){if(RV.on||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||!$('gate').hidden)return;
   const n=Object.keys(VFX_T.el).map(Number).find(n=>shown[n]==='play');if(!n)return;const K=VFX_T.spark;if(!vfx.idle)vfx.idle=T;{const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   if(vfx.next>=K.count)return;const due=vfx.idle+K.first+vfx.next*K.every;if(T>=due){vfx.next++;vfx.spark={n,at:T,dur:K.dur,quiet:false}}}
 function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
-  const E=vfx.enter;let a=0;if(E)a=Math.max(a,vcl(((T-E.at)/S.leave-(1-VFX_T.enter.fade))/VFX_T.enter.fade));
+  const E=vfx.enter;let a=RV.ombre();if(E)a=Math.max(a,vcl(((T-E.at)/S.leave-(1-VFX_T.enter.fade))/VFX_T.enter.fade));
   if(a>0){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=a;cx.fillStyle='#05060b';cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}}
 /* panneaux et carte qui glissent (LB.fx.glide, lot 3 VFX) : l'entrée de la carte reste celle du lot 1 */
 ['hset','htuto','hfeat'].forEach(id=>LB.fx.glide($(id)));LB.fx.glide($('hcard'),{noIn:true});
 const vfxPoke=()=>{vfx.idle=performance.now()/1000;vfx.next=0};
 addEventListener('pointerdown',vfxPoke,true);addEventListener('keydown',vfxPoke,true);
 function vfxCardIn(hc,n){hc.classList.remove('vfx-in','vfx-out');if(rm())return;vfx.react[n]=performance.now()/1000;void hc.offsetWidth;hc.classList.add('vfx-in')}
-function vfxFresh(n,at){if(rm())return;vfx.wire[n]=at+VFX_T.wire.delay;delete vfx.wireDone[n]}
+function vfxFresh(n,at){if(rm()||n>HUB_T.towers)return;vfx.wire[n]=at+VFX_T.wire.delay;delete vfx.wireDone[n]}
 function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={n,at:now};vfx.spark={n,at:now,dur:S.leave*VFX_T.enter.spark,quiet:true};
   $('hcard').classList.remove('vfx-in');$('hcard').classList.add('vfx-out');$('hub').classList.add('vfx-leave')}
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){T=now/1000;if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
-  for(let n=1;n<=HUB_T.towers;n++){const b=document.createElement('button');b.type='button';b.className='tw';b.dataset.n=n;
+  for(let n=1;n<=TOURS;n++){const b=document.createElement('button');b.type='button';b.className='tw';b.dataset.n=n;
     const col=LB.CH_COL[n];if(col){b.style.setProperty('--c',col);b.style.setProperty('--cr',rgbOf(col))}
     b.addEventListener('click',e=>{e.stopPropagation();open(n)});fig.insertBefore(b,core);tw[n]=b}}
 /* applique un état aux tours (st : n -> état) ; le plan des tours est redessiné s'il a changé */
 function apply(st){shown=st;
-  for(let n=1;n<=HUB_T.towers;n++){const b=tw[n],s=st[n],on=s!=='closed',c=CH(n);
+  for(let n=1;n<=TOURS;n++){const b=tw[n],s=st[n],on=s!=='closed',c=CH(n);
     for(const k of ['closed','play','done','soon'])b.classList.toggle(k,k===s);
-    b.disabled=!on;b.tabIndex=on?0:-1;
+    if(n===7)b.hidden=!on;b.disabled=!on;b.tabIndex=on?0:-1;
     if(on){b.removeAttribute('aria-hidden');b.setAttribute('aria-label',LB.chapterName(n,c.title))}else{b.setAttribute('aria-hidden','true');b.removeAttribute('aria-label')}}}
 /* une tour sonne : sa cloche, son balancement, son éclat (.ring) ; fresh : elle vient d'être fêtée (fondu de sa lumière) */
 function chime(n,delay,fresh){bell(n,delay);const b=tw[n],at=performance.now()/1000+(delay||0);if(fresh){lightAt[n]=at;vfxFresh(n,at)}if(!b||LB.motion.reduced())return;ringAt[n]=at;
@@ -368,12 +377,15 @@ function chime(n,delay,fresh){bell(n,delay);const b=tw[n],at=performance.now()/1
 function feastStates(){const lit=readLit();return states(n=>lit.includes(n))}
 function celebrate(){const now=states(),before=feastStates(),fresh=doneOf(now).filter(n=>before[n]!=='done'),id=++feast;
   LB.store.set(LIT,JSON.stringify(doneOf(now)));
+  if(now[6]==='done'&&septDue()){apply(now);RV.jouer(fresh.includes(6));return}
   if(!fresh.length){apply(now);return}
   /* le délai part après la première image : préparer les calques peut prendre plus longtemps que lui sur un petit appareil */
   apply(before);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{if(id!==feast||leaving)return;fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)},HUB_T.light.delay*1000)))}
 /* ---------- carte ---------- */
 const sonnees=new Set();   // tours que le joueur a fait sonner pendant cette visite du hub : les sept, « Carillon de nuit »
-function open(n,quiet){const s=shown[n],c=CH(n);if(!c||s==='closed'||leaving)return;
+/* hauts faits d'un chapitre : seulement sa tour ouverte. Ceux de la VII attendent la révélation (rien ne la trahit avant) ; une fois montrés, ils restent, même la progression effacée. 2e argument : une tour reste à venir, la dernière cloche attend */
+function toursFeats(){const n=Math.max(...HUB_CH.filter(c=>!c.soon&&c.n<7).map(c=>c.n)),vue=TOURS>6&&(RV.out||LB.feats.tours()>6);LB.feats.tours(vue?7:n,TOURS>6&&!vue)}
+function open(n,quiet){if(RV.on)return;const s=shown[n],c=CH(n);if(!c||s==='closed'||leaving)return;
   const hc=$('hcard'),col=LB.CH_COL[n]||'#8a8a9a';if(card&&tw[card])tw[card].classList.remove('sel');card=n;tw[n].classList.add('sel');if(!quiet){chime(n,0);sonnees.add(n);if(sonnees.size>=7)LB.feats.unlock('V-chimes')}
   if(geo){const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   hc.style.setProperty('--c',col);hc.style.setProperty('--cr',rgbOf(col));hc.style.setProperty('--lis',LB.CH_LIS[n]||col);   // carte : --lis du chapitre, nom à sa couleur
@@ -393,8 +405,8 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
   const box=e=>{const q=e.getBoundingClientRect();return{l:q.left,t:q.top,r:q.right,b:q.bottom}},wr=$('figwrap').getBoundingClientRect(),W=innerWidth,H=innerHeight,m=T.edge,
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
-  const zones=[...document.querySelectorAll('.tw,#core')].map(box),
-    boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+  let zones=[...document.querySelectorAll(RV.out?'.tw':'.tw:not([hidden]),#core')].map(box);
+  const boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -407,7 +419,9 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
   /* carte en colonne, sinon en ligne (compacte : nom et bouton côte à côte, petits écrans) */
   const order=['below','above',inner,outer],form=row=>{hc.classList.toggle('row',row);cw=hc.offsetWidth;ch=hc.offsetHeight},
     try_=(row,avoid)=>{form(row);return order.reduce((a,s)=>a||find(s,avoid),null)};
-  const at=try_(false,true)||try_(true,true)||try_(false,false)||try_(true,false)||(form(false),{l:Math.min(W-m-cw,Math.max(m,tx-cw/2)),t:me.b+T.gap+tip,side:'below'});
+  const place=()=>try_(false,true)||try_(true,true)||try_(false,false)||try_(true,false);
+  let at=place();if(!at&&RV.out&&card!==7){zones=zones.slice(0,6);at=place()}   /* écran étroit : plutôt sur le pied de la VII que sur une voisine */
+  at=at||(form(false),{l:Math.min(W-m-cw,Math.max(m,tx-cw/2)),t:me.b+T.gap+tip,side:'below'});
   hc.style.left=Math.round(at.l-wr.left)+'px';hc.style.top=Math.round(at.t-wr.top)+'px';
   for(const s of ['up','left','right'])hc.classList.toggle(s,(s==='up'?'above':s==='left'?'right':'left')===at.side);   // .left : pointe à gauche (carte à droite de la tour)
   hc.style.setProperty('--tipX',Math.round(Math.min(cw-T.tipMin,Math.max(T.tipMin,tx-at.l)))+'px');
@@ -426,7 +440,7 @@ function setRows(){const box=$('hsRows');box.innerHTML='';
       for(const o of opts){const b=document.createElement('button');b.type='button';b.dataset.v=String(o[0]);b.addEventListener('click',()=>{S.set(o[0]);setSync()});g.appendChild(b)}
       LB.apercu.lie(row,S)}
     box.appendChild(row)}}
-LB.phases.change.push(()=>{close(false);apply(states())});   // version d'essai : son réglage ouvre ou referme les tours
+LB.phases.change.push(()=>{close(false);apply(states());toursFeats()});   // version d'essai : son réglage ouvre ou referme les tours
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
@@ -524,9 +538,10 @@ function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setP
   set('nameFs',T.card.fs);set('tipS',T.card.tip+'px');set('cardEdge',T.card.edge+'px');set('verR',T.ver.right+'px');
   set('setW',T.set.w);set('gearS',T.set.gear+'px');set('warn',T.set.warn);set('warnRgb',rgbOf(T.set.warn))}
 /* ---------- clavier : flèches (tour suivante / précédente, sens horaire), Entrée (native), Échap (ferme la carte, les réglages) ---------- */
-function focusables(){const o=[];for(let n=1;n<=HUB_T.towers;n++)if(shown[n]!=='closed')o.push(n);return o}
+function focusables(){const o=[];for(let n=1;n<=TOURS;n++)if(shown[n]!=='closed')o.push(n);return o}
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
 function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
+  if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
     return}
@@ -562,7 +577,7 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());setRows();quitMount();
+vars();build();apply(feastStates());toursFeats();setRows();quitMount();
 LB.charte.titre($('brand'),['Lumen','Bell']);
 $('langs').innerHTML=LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('');
 document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{LB.lang.set(b.dataset.lang);lang();b.blur()}));

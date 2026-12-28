@@ -11,3 +11,4 @@ Kevin, 19 h 40 : « En haut de la tour par contre, ça fait autocollants ». 20 
 - Tour gelée du C4 (intro et fin) : ouvertures creusées, contreforts, neige en plaques.
 - Réverbères du C4 : fût, bagues, crosse et lanterne en volume. Tour du C3 : baie, meurtrière et porte murée creusées dans le mur (`ouvre3`).
 - Un village reste dense : Kevin, 21 h 44, sur une version éclaircie, « non, je préfèr eavant avec plus de main » (lu : plus de maisons). 21 h 57, sur la version dense : « nickel ». Une maison peut en cacher une autre, aucune n'entre dans sa voisine : `LB.vol.ranger6` écarte celles qui se croisent sans en retirer, `ecart6` assombrit ce qui est derrière. À employer pour tout village.
+- Village de l'intro du C1 : il garde l'ancienne maison (`maison6`, option `avant`) tant que Kevin n'a pas vu la neuve à cet endroit. Son oui : retirer l'option et `maisonAv6`.

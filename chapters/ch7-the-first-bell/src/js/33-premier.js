@@ -17,7 +17,7 @@ const sommetDe=(images,C,cuit)=>{let pret=false,P=null,cuits=null;
     C.SL.init(P);LB.mem.zero(d);pret=true}
   return{ouvert:()=>!!P,charge(){if(!pret)images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!images.every(IMAGES.pret)){this.charge();return false}ouvre();return true},
     rend(){if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsD||C.rendsU||C.rendsP)();for(const q of cuits||[])LB.mem.zero(q[0])}}};
-const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init()});
+const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init();C7P.CL7.init()});
 LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */
 const POSE_=()=>[[0,{}]];
