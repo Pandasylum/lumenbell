@@ -14,6 +14,8 @@ js/18-boss-diff.js
 js/19-phases.js
 js/19-tisse.js
 js/19-mains.js
+js/19-natte.js
+js/20-baton.js
 js/20-watcher.js
 js/20-saut.js
 js/20-chute.js
@@ -32,6 +34,7 @@ js/29-matiere-eau.js
 js/29-matiere-plante.js
 js/29-matiere-foudre.js
 js/29-matiere-glace.js
+js/29-matiere-neige.js
 js/29-matiere-vortex.js
 js/29-matiere-poussiere.js
 js/29-matiere-nappe.js

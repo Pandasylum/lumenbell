@@ -1,11 +1,17 @@
 /* ---------- P3 : l'île de plancher sur la mer de feuillets, la lune ---------- */
 const FEU={};
 const tonF=col=>{let v=FEU['v'+col];if(v!=null)return v;const m=/^#(..)(..)(..)/.exec(col);let l=.5,ch=0;if(m){const a=[1,2,3].map(i=>parseInt(m[i],16));l=(a[0]*.3+a[1]*.59+a[2]*.11)/255;ch=a[0]>a[2]+30?1:0}else ch=/rgb/.test(col)?0:0;return FEU['v'+col]=ch?'c'+Math.round(l*6):Math.max(1,Math.min(8,Math.round(l*10.5)))};
-const feuS=(q,ink,j)=>{const id=q+'|'+(ink?1:0)+'|'+j;return FEU[id]||(FEU[id]=LB.cacheLayer(24,20,c=>{c.translate(12,10);const T=(v)=>typeof q==='string'?K4.T('chaud',(+q[1])/6*.8+.1+v*.6):K4.T('papier',q/9+v),p=K4.poly;
-  if(j===0){p(c,[[-8,-4.4],[0,-6],[8,-4.6],[7.6,4.6],[0,3.4],[-7.6,5]],T(0));p(c,[[-8,-4.4],[0,-6],[0,3.4],[-7.6,5]],T(.2));p(c,[[-8,-4.4],[0,-6],[8,-4.6],[7.9,-3.4],[0,-4.7],[-8,-3.2]],T(.42))}
-  else{p(c,[[-8,-5],[7,-5.4],[8.4,3],[3,5.6],[-8,4.8]],T(.04));p(c,[[3,5.6],[2.4,2.4],[8.4,3]],T(.44));p(c,[[-8,-5],[-2,-5.2],[-4,4.9],[-8,4.8]],T(-.14));p(c,[[-8,-5],[7,-5.4],[7.1,-4.2],[-8,-3.8]],T(.36))}
-  if(ink){c.fillStyle=typeof q==='string'?'rgba(120,60,20,.6)':'rgba(14,32,66,.6)';for(let i=0;i<3;i++)c.fillRect(-5.4,-2.6+i*2.3,7+((i*5)%4),.9)}},{k:Math.min(LB.dpr*1.4,2.6)}))};
-const leaf=(c,x,y,a,s,col,ink)=>{if(s<=0)return;const q=tonF(col);c.save();c.translate(x,y);c.rotate(a);c.drawImage(feuS(q,ink,(x*7+y|0)&1&&s<1.3?1:0),-12*s,-10*s,24*s,20*s);c.restore()};
+/* un feuillet : une vraie page qui culbute. Sept poses du même tour, cuites : elle se creuse, se présente par la tranche, montre son dos ; chaque bande prend le jour selon sa pente, un pli d'ombre dessous */
+const POSF=[[.2,.5,.1],[.6,-.7,.3],[.95,-.75,-.2],[1.27,.5,.4],[1.98,.6,-.35],[2.35,.75,.2],[2.78,-.7,-.15]];   /* bascule, courbure, biais */
+const feuS=(q,ink,j)=>{const id=q+'|'+(ink?1:0)+'|'+j;return FEU[id]||(FEU[id]=LB.cacheLayer(24,20,c=>{c.translate(12,9.6);const T=v=>typeof q==='string'?K4.T('chaud',(+q[1])/6*.8+.1+v*.6):K4.T('papier',q/9+v),[f,b,g]=POSF[j],CF=Math.cos(f),SF=Math.sin(f),CG=Math.cos(g),SG=Math.sin(g),cd=1-Math.cos(b*.9),
+    P=(u,v)=>{const w=u*b,x=8.6*Math.sin(w)/b,z=8.6*((1-Math.cos(w))/b-cd/b*.45),y=v*5.6+.5*Math.sin(u*3+j)*v,Y=y*CF-z*SF,Z=y*SF+z*CF;return[x*CG+Z*SG*.5,Y+x*.12*SG,Z]},N=9,S=[],dos=CF<0,uv=(u,v)=>P(u,v);
+    const bord=[];for(let i=0;i<=N;i++)bord.push(P(i/N*2-1,-1));for(let i=N;i>=0;i--)bord.push(P(i/N*2-1,1));c.save();c.translate(.7,1.5);K4.poly(c,bord,typeof q==='string'?'rgba(60,22,8,.34)':'rgba(8,24,56,.34)');c.restore();
+    for(let i=0;i<N;i++){const u0=i/N*2-1,u1=(i+1)/N*2-1,A=P(u0,-1),B=P(u1,-1),C=P(u1,1),D=P(u0,1),X=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],V=[D[0]-A[0],D[1]-A[1],D[2]-A[2]];let n=[X[1]*V[2]-X[2]*V[1],X[2]*V[0]-X[0]*V[2],X[0]*V[1]-X[1]*V[0]];const l=Math.hypot(...n)||1,h=(n[0]*-.45+n[1]*-.62+n[2]*.64)/l;S.push([(A[2]+C[2])/2,[A,B,C,D],Math.abs(h)*.52-.3+(h>0?.04:-.06),u0,u1])}
+    S.sort((a,b)=>a[0]-b[0]);for(const[,Q,v,u0,u1]of S){c.lineWidth=.35;c.strokeStyle=T(v);K4.poly(c,Q,T(v));c.stroke();if(ink&&!dos&&u0>-.75&&u1<.62){c.strokeStyle=typeof q==='string'?'rgba(120,60,20,.55)':'rgba(14,32,66,.55)';c.lineWidth=.8*Math.max(.35,Math.abs(CF));c.beginPath();for(let r=0;r<3;r++){if(r===1&&u1>.3)continue;const a=uv(u0,-.5+r*.45),z=uv(u1,-.5+r*.45);c.moveTo(a[0],a[1]);c.lineTo(z[0],z[1])}c.stroke()}}
+    /* la tranche accroche la lumière sur un côté */c.strokeStyle=T(.46);c.lineWidth=.7;c.lineCap='round';c.beginPath();for(let i=0;i<=N-1;i++){const a=P(i/N*1.9-1,dos?1:-1);i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1])}c.stroke()},{k:Math.min(LB.dpr*1.4,2.2)}))};
+/* la pose suit l'angle : la page tourne sur elle-même en même temps qu'elle vole, et reste immobile une fois posée */
+const leaf=(c,x,y,a,s,col,ink)=>{if(s<=0)return;c.save();c.translate(x,y);c.rotate(a);c.drawImage(feuS(tonF(col),ink,((Math.floor(a*2.2)%7)+7)%7),-12*s,-9.6*s,24*s,20*s);c.restore()};
+CF4.feuille=leaf;   /* les contres du Scribe et du Grand Blanc font voler les mêmes pages */
 const V4=(()=>{const {E,R,T,neige,glacons,rangs,ligne,brise,poly,B,css,ramp,voile,forme,lg,bloc,rond,dalle,claveaux,BO}=K4,V=LB.vol,X0=-E,WW=960+2*E,kM=m=>Math.min(LB.dpr,m||1.5);const L=[LM.x,LM.y];
 /* vague de pages : un dos de feuillets couchés, serrés comme des écailles, crête accrochée par la lune ; l, m, s : tons */
 const MER=[[.62,.3,1.0],[.44,.34,.95],[.24,.36,.86],[.09,.34,.8]];

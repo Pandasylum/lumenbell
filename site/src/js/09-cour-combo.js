@@ -27,7 +27,7 @@ function pas(J){if(!J.combo||J.g==='final')return;const u=J.u,t=J.b+u;
     /* Percer manqué : aucun coup ne le touche */if(ko&&(J.touche>0||J.g==='parfait'||J.g==='pierce')){J.perd=u;lu.forEach((l,i)=>{if(l.m==='garde'){const p=ou(l,t);l.m='chute';l.p=p;l.t=t+.05*i}});J.fin=u+APRES.rate;if(S)J.S=S.filter(s=>s.h<=u)}
     else if(ok){J.gagne=u;J.fin=u+APRES[J.g];const x3=J.g==='parfait'&&r.every(x=>x==='parfait');lu.push({m:'garde',i:lu.filter(l=>l.m==='garde').length,t:t+(x3?.75:.08),o:ne_(J),x3})}}
   /* série parfaite : ses trois éclats deviennent la lueur */
-  if(J.gagne!=null&&J.g==='parfait'&&!J.pris3&&u>=J.gagne+.5){J.pris3=1;LB.parfait.reset()}}
+  if(J.gagne!=null&&J.g==='parfait'&&!J.pris3&&u>=J.gagne+.5){J.pris3=LB.parfait.ronde();LB.parfait.reset()}}
 /* place d'une lueur : elle part du coup, passe par-dessus lui, puis flotte ; jamais au même rythme que sa voisine */
 function ou(l,t){const q=place(l.i),v=ez((t-l.t)/.55),o=l.x3?[HX+140,SOL-158]:l.o;return[lp(o[0],q[0],v)+3*Math.sin(t*1.3+l.i*2)*v,lp(o[1],q[1],v)-46*Math.sin(Math.PI*v)+4*Math.sin(t*2.1+l.i*1.7)*v]}
 /* halo cuit une fois, posé agrandi : la lumière sur l'air et la pierre */
@@ -80,8 +80,8 @@ function dos(c,J){if(!J.combo)return;const u=J.u,t=J.b+u;
     else{const d=t-l.t;if(d<0){lueur(c,l.p[0],l.p[1],7,t);continue}if(d>1.1)continue;const y=Math.min(SOL-3,l.p[1]+330*d*d),r=6*(1-ez((d-.5)/.6));c.save();c.globalAlpha*=.9;c.fillStyle='#a5643c';c.beginPath();c.arc(l.p[0]-6*d,y,r,0,TAU);c.fill();c.fillStyle='#e0a860';c.beginPath();c.arc(l.p[0]-6*d-r*.2,y-r*.25,r*.55*(1-d*.7),0,TAU);c.fill();c.restore()}}}
 /* devant tout le monde */
 function face(c,J){if(!J.combo)return;const u=J.u;if(J.g==='final'){chute(c,u);petite(c,u);eclat(c,u);return}
-  /* série parfaite : les trois éclats se rejoignent, une lueur en sort */
-  const d=J.pris3?u-J.gagne-.5:-1;if(d>=0&&d<.27)for(let i=0;i<3;i++){const v=d/.27;LB.contre.cristal(c,lp(HX+140+(i-1)*28,HX+140,v*v),SOL-158,13*(1-.55*v),d*9+i*1.7,false,0)}}
+  /* série parfaite : les trois lueurs quittent la lanterne et se rejoignent, une plus grande en sort */
+  const d=J.pris3?u-J.gagne-.5:-1;if(d>=0&&d<.27)for(const p of J.pris3){const v=ez(d/.27);LB.parfait.lueur(c,lp(p[0],HX+140,v),lp(p[1],SOL-158,v),LB.parfait.T.lueur.r*(1+.5*v),false,1)}}
 /* ---------- le mannequin, le novice, Vharos ---------- */
 const clair=J=>{if(J.g!=='final')return 0;const E=etat(J.u);return .34*E.k*(1-ez((J.u-TF.fond)/.4))};
 /* il recule d'un quart de tour quand la chose grandit, puis tourne sur lui-même, poussé par la bulle */

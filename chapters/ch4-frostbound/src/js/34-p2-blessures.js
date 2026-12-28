@@ -31,7 +31,7 @@ const ouvreBas=c=>mord(c,BOX,[[-90,-152],[-76,-147],[-68,-136],[-56,-140],[-49,-
 /* la jambe : vide et gel sous la grève ; vu : dessiner ce qu'il y a dedans */
 const ouvreJambe=(c,vu)=>mord(c,BOX,[[-96,-104],[-70,-112],[-60,-99],[-48,-101],[-52,-86],[-42,-74],[-51,-62],[-43,-49],[-52,-37],[-47,-24],[-62,-20]],[[-96,-20]],vu&&(c=>{pol(c,[[-62,-108],[-24,-108],[-24,-14],[-56,-14],[-64,-48]],T('acier',.12));pol(c,[[-56,-104],[-24,-104],[-24,-16],[-50,-16],[-57,-48]],NOIR);froid(c,-48,-34,30,.6);cristal(c,-46,-18,-.16,44,7,-.04);cristal(c,-38,-18,.2,30,6,.06);brise(c,[[-62,-106],[-64,-48],[-56,-16]],T('acier',.6),1.8)}),2.8);
 /* le gel a gagné au pied de la jambe ouverte */
-const gelDePlus=c=>{for(const [x,a,l,w,v] of [[-112,-.6,34,8,-.1],[-92,-.35,40,9,-.04],[-72,-.12,30,8,.02]])cristal(c,x,2,a,l,w,v);neige(c,-150,-30,5,14,81,-1)};
+const gelDePlus=c=>{for(const [x,a,l,w,v] of [[-112,-.6,34,8,-.1],[-92,-.35,40,9,-.04],[-72,-.12,30,8,.02]])cristal(c,x,2,a,l,w,v);LB.matiere.enneige(c,[[-152,8],[-122,2],[-90,-7],[-62,-8],[-30,5]],{h:8,lap:8,fin:16,sd:47,givre:.4,coule:0})};
 const busteN=n=>cadree(BU,c=>{dosP2(c);torse(c);ouvreHaut(c,n);ouvreBas(c)});
 /* ---- heaume ---- */
 const BRK1=[[-48,-30],[-35,-33],[-29,-42],[-20,-36],[-12,-46],[-3,-40],[6,-52],[14,-48],[23,-62],[36,-62]],BRK2=[[-14,18],[-9,4],[-17,-7],[-6,-15],[-13,-27],[-1,-34],[2,-47],[13,-46],[21,-60],[36,-62]];
@@ -48,7 +48,7 @@ const L1={buste1:()=>busteN(1),
   p3:()=>bitN(76,60,-54,-132,[[-86,-150],[-60,-146],[-22,-150],[-20,-128],[-32,-119],[-44,-126],[-54,-112],[-72,-118],[-82,-132]],torse,4),
   p6:()=>LB.cacheLayer(40,60,c=>{c.translate(18,52);cristal(c,0,0,.08,46,9,.02)},{k:kB()})},
  L2={buste2:()=>busteN(2),
-  gel2:()=>cadree(BG,c=>{gelP2(c);gelDePlus(c);neige(c,-166,-134,5,10,87,-1);neige(c,146,182,5,10,89,-1)}),
+  gel2:()=>cadree(BG,c=>{gelP2(c);gelDePlus(c);bouts(c)}),
   jambes2:()=>{const J={};for(const k of ['gn','kn']){const [f,w,h,ox,oy,x,y]=JAMBES[k],i=LB.cacheLayer(w,h,c=>{c.translate(ox+x,oy+y);f(c);ouvreJambe(c,k==='gn')},{k:kB()});i.o=[ox,oy,w,h];J[k]=i}return J},
   u2:()=>LB.cacheLayer(UA+28,40,c=>{c.translate(14,20);c.drawImage(Q.pres.upper,-14,-20,UA+28,40);mord(c,[-14,-20,UA+28,40],[[-14,-15],[-3,-7],[5,-12],[11,0],[21,-5],[26,7],[36,3],[43,19]],[[43,30],[-24,30],[-24,-15]],c=>{pol(c,[[0,-14],[44,-14],[44,13],[4,12]],T('acier',.14));pol(c,[[4,-12],[44,-12],[44,8],[7,8]],NOIR);cristal(c,42,2,-1.5,26,6,.02);cristal(c,42,-4,-1.8,18,5,.1);brise(c,[[4,12],[44,13]],T('acier',.62),1.8)},2.4)},{k:kB()}),
   c2:()=>casqueN(2),

@@ -67,6 +67,18 @@ body{color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.4
 .glang .brand{flex:0 0 100%;font-size:max(var(--titleFs),52px);margin-bottom:14px;text-align:center}
 .glang .btn{min-width:210px}
 .gate .glang .btn.ghost{color:var(--fg);box-shadow:none}
+/* puis le Veilleur ou la Veilleuse : deux silhouettes ; celle qui est visée est éclairée */
+.gveil{display:grid;grid-template-columns:auto auto;gap:max(8px,3vw)}
+.gveil .brand{grid-column:1/-1;margin-bottom:0}
+.gveil button{padding:0;border:0;background:none;cursor:pointer;outline:none}
+.gveil canvas{display:block;width:min(46vw,68vh,500px);aspect-ratio:250/260;transition:filter .2s}
+.gveil .ghost canvas{filter:brightness(.6) saturate(.7)}
+/* le même choix, au Hub : bas gauche */
+#veilBtn{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));padding:0 12px;gap:6px}
+#veilBtn svg{width:25px;height:25px}
+#veilBtn .tour{width:16px;height:16px}
+#veilBtn .natte{stroke-width:1.9;stroke-linecap:round;opacity:0}
+#veilBtn.elle .natte{opacity:1}
 .hcard .btn{padding:0 20px}
 /* bas droite : Tutoriel, version */
 .hfoot{position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap}

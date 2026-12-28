@@ -91,16 +91,17 @@ function entree(t){const C=CINE_P2;if(ANCIEN.cuire())for(const n of[1,2])if(once
   const k1=t-C.slung,pi=k1<C.slam?cle(k1,[[.3,0],[.78,1],[.88,1]])*(1-Math.pow(sg(k1,.88,C.slam-.88),2)):0,ap=k1>=C.slam?exp(-5*(k1-C.slam)):0;
   if(k1>.3&&k1<C.slam+.5)S.walkLegs=[{dx:-14*sm(sg(k1,.3,.5)),dy:48*pi,r:.22*pi},{dx:0,dy:0}];S.bodyBob+=-5*pi+15*ap*Math.abs(cos((k1-C.slam)*9));
   S.cp={N:{},sp:m.sp+hk.lean*1.7+.10*pi-.09*ap,ps:m.ps+.16*pi+(t>C.haul-.3&&t<C.slung?-.34*cle(t,[[C.haul-.3,0],[C.lift,1],[C.lift+.7,-.5],[C.slung,0]]):0),vx:m.vx,tete:-.05*sm(sg(t,C.slung+1.05,.3))};
-  if(m.n&&once('pas'+m.n)){S.shake=max(S.shake,m.n<=3?9+m.n*2.5:17);poussiere(22,true);const j=(m.n-1)%2,x=700+(j?52:-50)+330*(1-m.n/E.pas.n)-E.pas.av;S.cinePas={x,t:gt};burst(x,GY,14,'#8a7a6a',3,.6,.25)}
+  if(m.n&&once('pas'+m.n)){S.shake=max(S.shake,m.n<=3?9+m.n*2.5:17);poussiere(22,true);const j=(m.n-1)%2,x=700+(j?52:-50)+330*(1-m.n/E.pas.n)-E.pas.av;S.cinePas={x,t:gt};}
   if(S.cinePas)souffle(S.cinePas.x,GY+6,(gt-S.cinePas.t)/.8,110,.9);
   const q=ANCIEN.q,main=q&&q.hF&&S.cineVu?{x:700+S.cineVu+q.hF[0],y:GY+q.hF[1]}:farHand(m.dx,S.bodyBob,hk.bras);S.cineVu=m.dx||1e-6;
   if(t<C.slung)anchor(t,main,false);
-  if(t>=C.lift&&once('haul')){S.shake=8;poussiere(20,false);burst(ANCHOR_FLOOR.x-120,GY,20,'#8a7a6a',4,.8,.3);MUSIC.fx('chainSlip')}
+  if(t>=C.lift)LB.matiere.bouffee(ctx,'c2bois',ANCHOR_FLOOR.x-120,GY+6,t-C.lift,150,30,83,{dur:1.1,v:.72,a:.5,g:9});
+  if(t>=C.lift&&once('haul')){S.shake=8;poussiere(20,false);MUSIC.fx('chainSlip')}
   if(t>=C.slung&&once('slam'))S.threats.push({k:'slam',t0:gt,ti:gt+1,real:true,done:true,ls:.25});
   ctx.save();ctx.translate(m.dx,0);drawBoss1();ctx.restore();
   if(t<C.slung)anchor(t,main,true);
-  if(t>=C.slung+C.slam&&once('imp')){const x=636;S.impX=x;S.impT=gt;S.shake=22;poussiere(70,true);for(let i=0;i<50;i++)burst(x+(i*.618%1+i*.324%1-1)*105,GY-3,1,'#cfeee6',8,1,.35);burst(x,GY,26,'#8a7a6a',5,1,.3)}
-  if(S.impT){const u=gt-S.impT;souffle(S.impX,GY+8,u/1.2,300,1.3);if(u<.9){const e=1-Math.pow(1-u/.9,3);ctx.save();ctx.strokeStyle=`rgba(200,236,220,${.6*(1-u/.9)})`;ctx.lineWidth=1+7*(1-u/.9);ctx.beginPath();ctx.ellipse(S.impX,GY+6,30+430*e,4+34*e,0,PI*.04,PI*.96);ctx.stroke();ctx.restore()}
+  if(t>=C.slung+C.slam&&once('imp')){const x=636;S.impX=x;S.impT=gt;S.shake=22;poussiere(70,true);}
+  if(S.impT){const u=gt-S.impT;souffle(S.impX,GY+8,u/1.2,300,1.3);/* l'eau de la cale, chassée par le pied : elle jaillit des deux côtés, puis s'étale */RPR.remous(ctx,S.impX,GY+8,150,u,.9,71,.16);for(const[d,l,h,r,k]of[[-62,58,54,0,72],[58,70,40,.03,75],[4,46,24,.05,78]])LB.matiere.jaillit(ctx,'mer',S.impX+d,GY+8,u-r,l,h,k,.72);LB.matiere.bouffee(ctx,'c2bois',S.impX,GY+10,u,330,34,79,{dur:1.3,v:.7,a:.45,g:10});
     if(u<1.6)S.heroAnim={iy:1-.10*exp(-3*u),q:-.10*exp(-4*u)*c1(u*9),deux:1-sm(sg(u,.9,.6)),cape:.55*exp(-2.6*u)*c1(u*8),capeUp:.25*exp(-3*u),vent:1.2+3*exp(-2.4*u),lampe:-.3*cos(u*10)*exp(-2.6*u)*c1(u*8)};else S.heroAnim=null}
   ctx.save();ctx.translate(0,-32);penombre();ctx.restore()}   // toute l'image, jusqu'au plafond
 function voile(t,k){if(k==='in'){fadeAll(1-sm(t/.45),0);title(t,CINE_P2.title,PH[1].eye(),PH[1].boss(),CH_COL[2])}else fadeAll(AM.noir(t))}

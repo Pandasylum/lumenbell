@@ -56,10 +56,10 @@ function orage(c,a,b,seed,n,amp,w){LB.matiere.arc(c,a,b,w,seed,1,2,'orage');cons
 /* éclair : la foudre commune pousse de a vers b (o.k 0 à 1), fourche (o.br), s'amincit ; o.seed fixe le tracé, o.T ses trois tons, o.al opacité ; rend la pointe */
 const HZ=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 function eclair(c,a,b,o){const k=o.k==null?1:cl(o.k),al=(o.al==null?1:cl(o.al))*LB.access.foudre();if(k<=0||al<=0)return b;const M=LB.matiere;return M.foudre(c,a,b,{w:(o.w||4)*.92,k,al,br:o.br==null?3:o.br,sd:(o.seed||1)%97,n:o.T?M.rampe(o.T):'or',am:Math.min(30,Math.hypot(b[0]-a[0],b[1]-a[1])*.1)*(o.amp||1)})}
-/* gerbe : aiguilles effilées et petits losanges qui s'écartent et retombent (un seul remplissage) ; k 0 à 1, d portée */
-function gerbe(c,x,y,k,n,d,col,seed){if(k<=0||k>=1)return;seed=seed==null?1:seed;const e=1-(1-k)*(1-k),f=1-k;c.fillStyle=col;c.beginPath();for(let i=0;i<n;i++){const a=(i*2.399+seed)%TAU,r=d*e*(.4+.6*HZ(i,seed)),ca=Math.cos(a),sa=Math.sin(a)*.8,px=x+ca*r,py=y+sa*r+k*k*30*(.6+HZ(i,3));
-    if(i%4===3){const s=(1.6+2.6*HZ(i,5))*f+.3,q=a+k*9,u=Math.cos(q)*s,v=Math.sin(q)*s;c.moveTo(px+u,py+v);c.lineTo(px-v*.6,py+u*.6);c.lineTo(px-u,py-v);c.lineTo(px+v*.6,py-u*.6);c.closePath()}
-    else{const l=(7+d*.13*(1+HZ(i,7)))*f+1,w=(1.1+1.2*HZ(i,9))*f+.25;c.moveTo(px+ca*l,py+sa*l);c.lineTo(px-sa*w,py+ca*w);c.lineTo(px-ca*l*.55,py-sa*l*.55);c.lineTo(px+sa*w,py-ca*w);c.closePath()}}c.fill()}
+/* gerbe : étincelles qui jaillissent chacune à son heure et à sa vitesse, une tête ronde et une queue qui suit leur chute, puis retombent en s'éteignant ; jamais des aiguilles en soleil. k 0 à 1, d portée */
+function gerbe(c,x,y,k,n,d,col,seed){if(k<=0||k>=1)return;seed=seed==null?1:seed;const A=c.globalAlpha,B=[];for(let i=0;i<n;i++){const v=k/(.5+.5*HZ(i,seed));if(v>=1)continue;const a=(i+.8*HZ(i,seed+1))*2.399+seed,ca=Math.cos(a),sa=Math.sin(a)*.85,R=d*(.2+.95*HZ(i,seed+2)*HZ(i,seed+5)+.25*HZ(i,seed+3)),G=d*(.3+.4*HZ(i,seed+3)),e=1-(1-v)*(1-v),o=5+d*.05*HZ(i,seed+6),vx=ca*R*2*(1-v),vy=sa*R*2*(1-v)+2*G*v-d*.2*(1-2*v),l=Math.hypot(vx,vy)||1;
+    B.push([x+ca*(o+R*e),y+sa*(o+R*e)+G*v*v-d*.2*v*(1-v),(.8+1.7*HZ(i,seed+4)*HZ(i,seed+4))*(1-v*v)*Math.min(1,.35+v*6),vx/l,vy/l,Math.min(.075*l,.17*d)*Math.min(1,v*7)*(.25+.9*HZ(i,seed+7))])}
+  /* deux passes : la lueur, puis le cœur */c.fillStyle=col;for(const[z,q,al]of[[2,1,.34],[1,.62,1]]){c.globalAlpha=A*al;c.beginPath();for(const[X,Y,r,C,S,t]of B){const w=r*z,b=t*q+w*1.2;c.moveTo(X+C*w,Y+S*w);c.quadraticCurveTo(X+C*w*.6-S*w*1.3,Y+S*w*.6+C*w*1.3,X-C*b,Y-S*b);c.quadraticCurveTo(X+C*w*.6+S*w*1.3,Y+S*w*.6-C*w*1.3,X+C*w,Y+S*w)}c.fill()}c.globalAlpha=A}
 /* éclat d'impact : un seul dans tout le jeu, à toutes les tailles (29-matiere.js) */
 function etoile(c,x,y,r,nb,rot,col){LB.matiere.etoile(c,x,y,r,nb,rot,col)}
 /* virgule : arc de pinceau effilé aux deux bouts, de a0 à a1 sur l'ellipse (rx, ry), ep épaisseur au plus fort ; z rayon d'arrivée (part du départ : une spirale si z n'est pas 1) */
@@ -67,12 +67,9 @@ function virgule(c,x,y,rx,ry,a0,a1,ep,col,z){if(ep<.3||rx<1)return;const N=Math.
 /* onde : un cercle de son ou d'air (LB.matiere.cercle). e avancement (0 à 1) : il se déchire en s'ouvrant ; T = [ton, clair] ; ep force */
 const CHAUD={},orDe=T=>{const k=String(T);if(CHAUD[k]==null){const m=/#(..)..(..)/.exec([].concat(T).find(v=>v[0]==='#')||'#000000');CHAUD[k]=parseInt(m[1],16)-parseInt(m[2],16)>50?1:0}return CHAUD[k]?'or':LB.matiere.rampe(T)};/* un son doré est toujours du même or */
 const onde=(c,x,y,rx,ry,e,ep,T,ph)=>LB.matiere.cercle(c,x,y,rx,ry,e,ep,orDe(T),ph);
-/* lames : gerbe de lumière, pétales effilés et courbes, longs et courts ; r0 pied, r1 pointe, h largeur, T tons du dehors au cœur */
-function lames(c,x,y,r0,r1,n,rot,h,T){if(r1-r0<2||h<.3)return;const J=T.length;for(let j=0;j<J;j++){const k=1-j/J*.62;c.fillStyle=T[j];c.beginPath();
-    for(let i=0;i<n;i++){const a=rot+i*TAU/n+.22*Math.sin(i*4.1),q=[1,.52,.78,.42,.9,.6][i%6],l=r0+(r1-r0)*q*(1-j*.1),w=h*k*(.55+.45*q),C=Math.cos(a),S=Math.sin(a),m=r0+(l-r0)*.3,v=(i%2?1:-1)*(l-r0)*.05,ex=x+C*l-S*v,ey=y+S*l+C*v;
-      c.moveTo(x+C*r0,y+S*r0);c.quadraticCurveTo(x+C*m-S*w*1.5,y+S*m+C*w*1.5,ex,ey);c.quadraticCurveTo(x+C*m+S*w*1.5,y+S*m-C*w*1.5,x+C*r0,y+S*r0)}c.fill()}}
-/* foyer : cœur de lumière peint, bord en pétales courts qui respirent (à la place d'un disque ou d'un halo) */
-function foyer(c,x,y,r,t,T){if(r<1)return;for(let j=0;j<T.length;j++){const R=r*(1-j*.27);for(let i=0;i<14;i++){const a=i*TAU/14+t*(j%2?-.6:.5),k=i%2?1.1+.09*Math.sin(t*9+i*2.3):.93;pt(x+Math.cos(a)*R*k,y+Math.sin(a)*R*k)}lisse(c,T[j])}}
+/* lames : gerbe de lumière ; r0 pied, r1 pointe, h largeur, T tons du dehors au cœur. foyer : cœur de lumière. Une seule vraie lumière pour les deux (LB.matiere, 29-matiere-vraie-lumiere.js) */
+function lames(c,x,y,r0,r1,n,rot,h,T){LB.matiere.lames(c,x,y,r0,r1,n,rot,h,T)}
+function foyer(c,x,y,r,t,T){LB.matiere.coeur(c,x,y,r,t,T)}
 /* coulée de lave : du bec a au point b. k0, k1 part visible (la tête tombe, puis la queue se tarit), w demi-largeur au bec. Corde de métal épais : flanc d'ombre, trois tons, veine claire, renflements qui descendent */
 const LAVE=['#6e1a16','#b8371b','#ee6e24','#ffa844','#ffe39a'],LL=[1,.86,.66,.42,.17],LD=[.12,0,-.08,-.16,-.24];
 function coulee(c,a,b,k0,k1,w,t){if(k1-k0<.03||w<.5)return;const N=13,dx=b[0]-a[0],dy=b[1]-a[1],sec=k0>0?1-k0*.55:1,tete=k1<1;
@@ -131,6 +128,14 @@ function glide(el,o){if(!el||!el.animate||el.__glide)return el;el.__glide=1;o=o|
 let vl=null;const veil=()=>{if(!vl){vl=document.createElement('div');vl.style.cssText='position:fixed;inset:0;background:#05060b;opacity:0;pointer-events:none;z-index:9999';document.body.appendChild(vl)}return vl};
 function arrive(){if(still()||!document.body||!document.body.animate)return;const v=veil();v.style.opacity=1;const a=v.animate([{opacity:1},{opacity:0}],{duration:SCR.black.out*1000,easing:SCR.ease.out,fill:'forwards'});a.onfinish=()=>{v.style.opacity=0;a.cancel()}}
 function leave(fn){if(still()||!document.body||!document.body.animate){fn();return}const v=veil(),a=v.animate([{opacity:0},{opacity:1}],{duration:SCR.black.in*1000,easing:SCR.ease.in,fill:'forwards'});a.onfinish=()=>{v.style.opacity=1;fn()}}
+/* coup reçu : la braise mord les bords de l'image, le centre reste clair ; une seule force dans tout le jeu, celle du C1 (jamais un voile rouge sur tout l'écran).
+   blesse(c, h) : h ce qu'il en reste (le C1 tient son propre compte) ; touche(c, d) : d secondes depuis le coup. À appeler dans le repère de l'écran, après la vignette. */
+const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLost(()=>{bordB=null});   // pré-rendu une fois, petit calque étiré
+function blesse(c,h){if(!(h>0))return;
+  if(!bordB){bordB=document.createElement('canvas');bordB.width=120;bordB.height=68;const x=bordB.getContext('2d'),g=x.createRadialGradient(60,33.75,20,60,33.75,75),n=BLESSE.rgb;
+    g.addColorStop(0,'rgba('+n+',0)');g.addColorStop(.55,'rgba('+n+',.35)');g.addColorStop(1,'rgba('+n+',.95)');x.fillStyle=g;x.fillRect(0,0,120,68)}
+  c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,0,0,960,540);c.restore()}
+const touche=(c,d)=>{if(d>=0)blesse(c,BLESSE.h-BLESSE.baisse*d)};
 /* voile de nuit : à l'impact la nuit se referme derrière les personnages, à la place d'un éclair blanc plein écran (C1, lot 5 ; C2, lot 8). À appeler après le décor, avant les personnages.
    a force de l'éclair (0 à 1), N = {k, max, rgb} dans la table de l'appelant. En repère écran : couvre le cadre quels que soient la caméra et le tremblement. */
 function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)*LB.access.voile()+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
@@ -140,6 +145,8 @@ function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fil
    Un chapitre crée son objet une fois (LB.fx.temps()), appelle cam(c, fx, fy, fixe) après la secousse de son rendu (fx, fy : point visé, entre les deux combattants)
    et braises(c) avant de refermer la scène ; fixe = mouvement réduit (ni caméra ni gerbe). */
 const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90,teinte:[255,[140,212],60]}};   /* teinte [R,V,B] : un nombre, ou [min,max] qui varie d'une braise à l'autre ; défaut C1 (braise), C2 et C3 passent la leur à temps(teinte) */
+/* une goutte lancée, braise ou sève : ronde devant, étirée derrière elle selon sa vitesse, un reflet sur la tête. Sa couleur : fillStyle */
+function perle(c,x,y,vx,vy,r){if(r<.3)return;const l=Math.hypot(vx,vy)||1,C=vx/l,S=vy/l,L=r*(1.6+Math.min(3.6,l*.013)),k=r*.86,A=c.globalAlpha;c.beginPath();c.moveTo(x+C*r,y+S*r);c.quadraticCurveTo(x+C*r-S*k,y+S*r+C*k,x-S*k,y+C*k);c.quadraticCurveTo(x-C*L*.45-S*k*.7,y-S*L*.45+C*k*.7,x-C*L,y-S*L);c.quadraticCurveTo(x-C*L*.45+S*k*.7,y-S*L*.45-C*k*.7,x+S*k,y-C*k);c.quadraticCurveTo(x+C*r+S*k,y+S*r-C*k,x+C*r,y+S*r);c.fill();if(r>1.1){const f=c.fillStyle;c.globalAlpha=A*.6;c.fillStyle='#fffbe0';c.beginPath();c.ellipse(x+C*r*.2-r*.2,y+S*r*.2-r*.26,r*.36,r*.24,Math.atan2(S,C),0,TAU);c.fill();c.fillStyle=f;c.globalAlpha=A}}
 function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v==='number'?v:Math.round(v[0]+(v[1]-v[0])*u);const P=[],now=()=>performance.now()/1000,sm=x=>{x=cl(x);return x*x*(3-2*x)};let tc=-9,tr=-9,kz=1;
   return LB.fx_tf={   /* LB.fx_tf : les temps forts du chapitre ouvert (un seul par page), pour LB.parfait */
     reset(){tc=tr=-9;kz=1;P.length=0},
@@ -153,7 +160,7 @@ function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v===
       if(z<1.0005)return;c.translate(fx,fy);c.scale(z,z);c.translate(-fx,-fy)},
     braises(c){if(!P.length)return;const n=now(),g=TEMPS.gerbe;
       for(let i=P.length-1;i>=0;i--){const p=P[i],e=n-p.t0;if(e>p.vie){P.splice(i,1);continue}
-        const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
+        const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';perle(c,p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.vx*(1-.7*u),p.vy+g.g*e,p.s*(1-.5*u))}}}}
 /* poudre de neige soulevée : une vague lobée, pleine, deux tons, qui s'ouvre puis se couche (d secondes depuis le départ, l demi-largeur, h hauteur) */
 function poudre(c,x,y,d,l,h,seed,dur){const s=LB.matiere.sol;LB.matiere.poussiere(c,x,y,d,l*1.05,h*1.15,seed||1,{dur:(dur||.9)*1.1,v:s.v,a:s.a})}
 /* élan d'un saut chargé dans la neige (Kevin, 22 déc. 2026 : pas de vortex pour un saut, rien n'est renvoyé). Autour des pieds (x, y) : la neige se soulève en tournant pendant la charge
@@ -180,5 +187,5 @@ function fente(c,P,l,T,sd,e){const n=P.length-1;if(n<1)return;const U=[],B=[],m=
   c.fillStyle=T[2];c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(B[i][0]-.3,B[i][1]+Math.min(1.5,.35+m[i]*.32));c.closePath();c.fill()}
 /* coupe une ligne brisée en pas courts et inégaux : les bords d'une cassure ne sont jamais droits */
 function casse(P,pas,j,sd){const L=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/pas));for(let k=0;k<n;k++){const u=k/n,q=k?(HZ(i*31+k,sd)-.5)*j:0;L.push([lpF(a[0],b[0],u)-(b[1]-a[1])/(d||1)*q,lpF(a[1],b[1],u)+(b[0]-a[0])/(d||1)*q,i*31+k])}}L.push(P[P.length-1].concat(999));return L}
-return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,perle,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,temps,TEMPS};
 })();

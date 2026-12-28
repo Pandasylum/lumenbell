@@ -148,7 +148,8 @@ function bannieres(c,eye){for(const [a,k] of[[-.66,0],[.66,1]]){const q=pt7(eye,
     col(-1,0,'#8d8a92');col(0,1,'#8d8a92');const d=.12*Math.sin(T*1.35+k);[[-1,-.78,'#c9c3b8'],[-.78,-.3+d,'#a39f9f'],[-.3+d,.05+d,'#77778a'],[.05+d,.62,'#aaa5a2'],[.62,1,k?'#e9e3d3':'#8b8995']].forEach(z=>col(...z));
     /* ombre de la galerie en haut, liseré d'or */
     c.fillStyle='rgba(12,16,40,.5)';c.fillRect(q[0]-l,q[1]-.5,l*2,7);c.fillStyle='rgba(12,16,40,.25)';c.fillRect(q[0]-l-.2,q[1]+6.5,l*2+.4,6);
-    const y=q[1]+34,x=q[0]+v(4.6);c.strokeStyle='#7d5a26';c.lineWidth=1.2;c.lineJoin='round';c.beginPath();c.moveTo(x-2.6,y+6);c.lineTo(x-3,y-2);c.lineTo(x,y-7);c.lineTo(x+3,y-2);c.lineTo(x+2.6,y+6);c.closePath();c.stroke()}}
+    /* le signe des Veilleurs (LB.signe) : chaque point suit le tissu à sa hauteur */
+    c.strokeStyle='#7d5a26';c.lineWidth=1.1;c.lineJoin='round';c.lineCap='butt';c.beginPath();for(const [P,clos] of LB.signe.de(.6,35).l){P.forEach(([x,y],i)=>{const X=q[0]+v(y/L*N)+x,Y=q[1]+y;i?c.lineTo(X,Y):c.moveTo(X,Y)});if(clos)c.closePath()}c.stroke()}}
 /* la tour, une image : fond, lumière blanche sous la cloche, cloche, devant */
 function dessine7(c,x,y,s,w){const I=K.twr(6),eye=I.eye;c.drawImage(I.e,x+I.ox,y+I.oy,I.w,I.h);c.save();c.translate(x,y);c.scale(s,s);
   {c.save();const u=new Path2D();for(let i=-2;i<=2;i++)u.addPath(arche7(eye,i*A7.pas,1));c.clip(u);c.fillStyle='rgba(19,27,62,.62)';c.fillRect(-44,-340,88,100);const k=cl(w);c.fillStyle=lg(c,0,A7.sol-3,0,A7.cle,[[0,css('#ffffff',k)],[.3,css('#f4f7ff',k)],[.62,css('#b9c8f2',k*.8)],[1,css('#5a70b8',k*.55)]]);c.fillRect(-44,-340,88,100);c.restore()}

@@ -16,11 +16,12 @@ for(const id of list){
     const s=await pg.evaluate(()=>{const g=document.getElementById('go');if(g&&g.offsetParent!==null)return true;for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{key:'Enter',code:'Enter',bubbles:true,cancelable:true}));const k=document.getElementById('skip');k&&!k.hidden&&k.click();return false});if(s)break;await pg.waitForTimeout(300)}
   await pg.evaluate(()=>{const g=document.getElementById('go');g&&g.click()});await pg.waitForTimeout(1500);
   const pau=()=>pg.evaluate(()=>{const p=document.getElementById('pause');return !!p&&!p.hidden});
-  for(let i=0;i<60;i++){await pg.keyboard.press('p');await pg.waitForTimeout(250);if(await pau()){await pg.keyboard.press('p');await pg.waitForTimeout(300);break}   // attend la fin des cinématiques d'entrée
+  const dans=async v=>{for(let i=0;i<8;i++){await pg.waitForTimeout(250);if(await pau()===!!v)return true}return false};   // le voile suit l'appui, plus tard sur une machine lente : on l'attend avant la touche suivante
+  for(let i=0;i<60;i++){await pg.keyboard.press('p');if(await dans(1)){await pg.keyboard.press('p');await dans(0);break}   // attend la fin des cinématiques d'entrée
     await pg.keyboard.press('Enter');await pg.evaluate(()=>{const k=document.getElementById('skip');k&&!k.hidden&&k.click()});await pg.waitForTimeout(250)}
   const cnt=async ms=>{const a=await pg.evaluate(()=>window.__n);await pg.waitForTimeout(ms);return (await pg.evaluate(()=>window.__n))-a};
   const run=await cnt(1000);
-  await pg.keyboard.press('p');await pg.waitForTimeout(1000);
+  await pg.keyboard.press('p');await dans(1);await pg.waitForTimeout(1000);
   const frozen=await cnt(2000);
   const pv=await pg.evaluate(()=>{const p=document.getElementById('pause');return !!p&&!p.hidden});
   await pg.setViewportSize({width:900,height:640});await pg.waitForTimeout(600);

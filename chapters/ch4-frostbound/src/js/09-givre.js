@@ -4,12 +4,11 @@ const G4=(()=>{const {E,T,TAU,cl,rn,poly,lisse,ligne,neige}=K4,{cristal}=LB.mati
 const VX4=LB.vortex.make(),NOY=VX4.NOY;NOY.t.givre=['#0f3a68','#2b77a8','#7fc8dc','#f4fff8'];NOY.t.ombre=['#030a1e','#0c1f42','#1f4a78','#bfe8ea'];   /* givre : phases I à III ; ombre : la lame de la Sentinelle */
 const TG=['#1c5f94','#86cfe0','#f7fffa'],RUB=[[11,'rgba(28,95,148,.75)',1],[7,'#86cfe0',.78],[3,'#f7fffa',.5]];
 let P=null;LB.mem.onLost(()=>{P=null});const k=()=>Math.min(LB.dpr,2);
-/* amas : cristaux en éventail qui percent la dalle, couche du fond sombre, couche de devant claire, neige soulevée au pied */
-const amas=(s,h)=>LB.cacheLayer(200,218,c=>{c.translate(100,200);const r=rn(s);for(let i=0;i<5;i++){const u=i/4*2-1;cristal(c,u*38+r()*6,-2,u*.5+(r()-.5)*.16,h*(.86-.34*Math.abs(u))*(.8+.2*r()),9+r()*4,-.17)}
-  for(let i=0;i<5;i++){const u=i/4*2-1;cristal(c,u*33+(r()-.5)*8,0,u*.36+(r()-.5)*.14,h*(1-.5*Math.abs(u))*(.82+.18*r()),10+r()*5,.0)}
-  for(let i=0;i<4;i++){const u=i/3*2-1;cristal(c,u*42+(r()-.5)*8,2,u*.62+(r()-.5)*.2,h*(.36+.14*r()),6+r()*3,.08)}
-  neige(c,-52,52,5,13,s+3,1)},{k:k()});
-const pointe=(s,h)=>LB.cacheLayer(60,80,c=>{c.translate(30,74);const r=rn(s);cristal(c,-7,0,-.34,h*.62,5,-.12);cristal(c,8,0,.3,h*.7,5.4,-.06);cristal(c,0,1,(r()-.5)*.2,h,6.4,.04);cristal(c,-12,2,-.7,h*.34,3.4,.1);cristal(c,13,2,.62,h*.38,3.6,.1);neige(c,-17,17,4,5,s+5,1)},{k:k()});
+/* amas : un ou deux grands cristaux déportés, leurs rejets inégaux, des éclats couchés au pied ; couche du fond sombre, couche de devant claire, neige soulevée. Trois amas, trois silhouettes */
+const amas=(s,h)=>LB.cacheLayer(200,218,c=>{c.translate(100,200);const r=rn(s),C=LB.matiere.cristal,m=(r()-.5)*34,pic=x=>Math.pow(Math.max(.12,1-Math.abs(x-m)/70),1.15);
+  for(const[n,e,k,v]of[[6,46,.86,-.12],[5,38,1,.02],[7,50,.42,.1]])for(let i=0;i<n;i++){const x=((i*.618+r()*.3+s*.13)%1*2-1)*e,l=h*k*pic(x)*(.55+.45*r());C(c,x,k<.5?3:0,(x-m)*.0125+(r()-.5)*.3,Math.max(12,l),4+l*.075+r()*3,v+.06*(r()-.5))}
+  C(c,m,1,(r()-.5)*.24,h*.97,13+r()*3,.04);neige(c,-52,52,5,13,s+3,1)},{k:k()});
+const pointe=(s,h)=>LB.cacheLayer(60,80,c=>{c.translate(30,74);const r=rn(s),C=LB.matiere.cristal,d=r()<.5?-1:1;C(c,-9*d,0,-.42*d,h*(.36+.2*r()),4.6,-.06);C(c,8*d,0,.26*d,h*(.6+.16*r()),5.6,-.02);C(c,-1*d,1,(r()-.5)*.24,h,7,.04);C(c,-13*d,2,-.85*d,h*.26,3.2,.12);C(c,14*d,2,.7*d,h*(.24+.14*r()),3.8,.12);neige(c,-17,17,4,5,s+5,1)},{k:k()});
 /* lance : fût de glace torsadé, tête en feuille, garde de cristaux ; pointe à droite (x = 0), 150 de long */
 const lance=()=>LB.cacheLayer(170,50,c=>{c.translate(162,25);poly(c,[[-150,-1],[-46,-4.4],[-46,4.4],[-150,1]],T('glace',.24));poly(c,[[-150,-1],[-46,-4.4],[-46,-.6],[-150,0]],T('glace',.82));for(let i=0;i<8;i++){const x=-142+i*12;ligne(c,[[x,1.6],[x+7,-2.6-i*.2]],T('glace',.96,.8),1.1)}
   cristal(c,-40,-2,-2.2,19,4,.1);cristal(c,-40,2,-.94,19,4,-.1);cristal(c,-52,-2,-2.4,13,3,.1);cristal(c,-52,2,-.74,13,3,-.1);
@@ -38,5 +37,5 @@ function fleur(c,x,y,u,t){if(u<=0)return;const r=8+26*u;c.save();c.translate(x,y
 /* buée : deux coups de pinceau qui montent et s'effilent */
 function buee(c,m,d,dir){if(!m||d<0||d>1.3)return;for(let j=0;j<2;j++){const u=cl((d-j*.16)/1.1);if(u<=0||u>=1)continue;const g=c.globalAlpha;c.globalAlpha=g*.6*Math.sin(Math.PI*u);FX.virgule(c,m[0]-dir*(10+u*20+j*5),m[1]-u*15-j*3,8+u*10,4+u*5,dir>0?.4:-.2,dir>0?3.6:3.4,3.6*(1-u*.4),j?'#e9f7f2':'#9fcadb');c.globalAlpha=g}}
 /* la neige d'une épaule ou d'un capuchon : des paquets qui glissent et tombent, sans éclat */
-function paquets(c,x,y,d,w,g,sol){if(d<0||d>1.1)return;const q=rn(g);for(let i=0;i<9;i++){const x0=(q()-.5)*w,v=(q()-.5)*46,t=d-q()*.22,r=1.6+q()*3.4;if(t<0)continue;const Y=y-10*t+330*t*t+q()*10;if(Y>y+(sol||170))continue;c.fillStyle=i%3?'rgba(246,252,250,.95)':'rgba(176,212,228,.95)';c.beginPath();c.ellipse(x+x0+v*t,Y,r*1.2,r,x0,0,TAU);c.fill()}}
+const paquets=LB.matiere.neigeTombe;
 return{paquets,VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,neigeAir,tempete,fleur,buee,RUB,TG,bz}})();

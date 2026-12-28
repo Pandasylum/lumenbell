@@ -406,7 +406,7 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
   let zones=[...document.querySelectorAll(RV.out?'.tw':'.tw:not([hidden]),#core')].map(box);
-  const boxes=[...document.querySelectorAll('#ver,#setBtn,#tutoBtn,#fins:not([hidden]) #finBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+  const boxes=[...document.querySelectorAll('#ver,#setBtn,#veilBtn,#tutoBtn,#fins:not([hidden]) #finBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -534,7 +534,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
-  if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();
+  if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();VEIL.textes();
   setSync();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
@@ -554,7 +554,7 @@ function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setP
 /* ---------- clavier : flèches (tour suivante / précédente, sens horaire), Entrée (native), Échap (ferme la carte, les réglages) ---------- */
 function focusables(){const o=[];for(let n=1;n<=TOURS;n++)if(shown[n]!=='closed')o.push(n);return o}
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
-function keys(e){const k=e.key,gl=$('gateLang');if(!$('gate').hidden&&!gl.hidden&&k.startsWith('Arrow')){e.preventDefault();gl.querySelector('.ghost').focus()}if(!$('gate').hidden||leaving)return;
+function keys(e){const k=e.key,gl=$($('gateLang').hidden?'gateVeil':'gateLang');if(!$('gate').hidden&&!gl.hidden&&k.startsWith('Arrow')){e.preventDefault();gl.querySelector('.ghost').focus()}if(!$('gate').hidden||leaving)return;
   if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
@@ -584,7 +584,7 @@ const safely=f=>{try{f()}catch(e){}};
 function arrive(){safely(featFit);safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
 function back(){safely(featFit);safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
 /* « Commencer » : l'affichage d'abord (écran de démarrage masqué, voile levé), le son ensuite, sans que l'un dépende de l'autre */
-function start(){$('gate').hidden=true;if(!$('gateLang').hidden)safely(lang);LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
+function start(){$('gate').hidden=true;if(!$('gateLang').hidden||!$('gateVeil').hidden)safely(lang);LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
 /* Filet : HUB_T.safe s après « Commencer » (ou après un retour de chapitre), si aucune image n'a été dessinée depuis, le hub est mis en place de
    force (mise en page, dessin direct, voile levé, tours à jour) ; même si la boucle ou la mise en page ont échoué, il n'y a pas d'écran noir */
 function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
@@ -594,7 +594,7 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());toursFeats();setRows();quitMount();finMount();finTextes();
+vars();build();apply(feastStates());toursFeats();setRows();quitMount();finMount();finTextes();VEIL.monte();
 LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.titre($('gateBrand'),['Lumen','Bell']);
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});

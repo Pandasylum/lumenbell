@@ -46,15 +46,10 @@ const FXN=(()=>{
   function fumee(c,x,y,u,nb,seed,o){if(u<0)return;const r=rnd(seed);for(let i=0;i<nb;i++){const v=(u-i*(o.pas||.07))/(o.dur||.95),q=r();if(v<=0||v>=1)continue;vol(x+(q-.5)*o.l+v*o.vent+Math.sin(v*5+i*2)*7,y-(1-Math.pow(1-v,1.6))*o.h,(o.r0+(o.r1-o.r0)*Math.sqrt(v))*vie(v)*(.75+q*.4))}volutes(c,o.c,o.k)}
   /* poussière qui roule au sol de part et d'autre */
   function poussiere(c,x,y,u,seed,nb,f,o){if(u<0||u>.95)return;const r=rnd(seed),v=u/.95,e=1-Math.pow(1-v,2.2);for(let i=0;i<nb;i++){const k=(i/(nb-1)-.5)*2,q=r(),d=Math.abs(k);vol(x+k*(24+e*150*f)+(q-.5)*34,y-q*9-(1-d*.6)*30*e*f*(.5+q)-3,(5+q*q*21)*f*(1+e*.8)*vie(v)*(1.1-d*.5))}volutes(c,o?o.c:'#5a5680',o?o.k:'#78749e',.8)}
-  /* pierre à facettes : la lumière reste en place quand elle tourne */
-  const PR=[[-1,-.3],[-.62,-.95],[.22,-1.06],[.95,-.5],[.92,.42],[.32,1],[-.62,.84],[-1.06,.22]];
-  const PT={feu:['#6e4048','#4c2744','#331a3a','#1f0e2a'],nuit:['#a3a7cf','#6d6fa0','#454570','#29284a']};
-  function pierre(c,x,y,r,rot,ton,braise,seed){const C=Math.cos(rot),S=Math.sin(rot),T=PT[ton],q=(a,b)=>[x+(a*C-b*S)*r,y+(a*S+b*C)*r],j=seed||0,P=PR.map((v,i)=>{const k=1+(((i*5+j*3)%7)/7-.5)*.22;return q(v[0]*k,v[1]*k)}),I=PR.map((v,i)=>{const k=.52+(((i*3+j)%5)/5)*.16;return q(v[0]*k+.05,v[1]*k-.04)});
-    c.fillStyle='#120616';c.beginPath();P.forEach((v,i)=>{const X_=x+(v[0]-x)*1.09,Y_=y+(v[1]-y)*1.09;i?c.lineTo(X_,Y_):c.moveTo(X_,Y_)});c.closePath();c.fill();
-    for(let i=0;i<8;i++){const a=P[i],b=P[(i+1)%8],d=I[(i+1)%8],e=I[i],mx=(a[0]+b[0])/2-x,my=(a[1]+b[1])/2-y,m=Math.hypot(mx,my)||1,l=(-mx*.62-my*.78)/m;c.fillStyle=T[l>.55?0:l>0?1:l>-.6?2:3];c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath();c.fill();
-      if(l>.5){c.strokeStyle=ton==='feu'?'rgba(255,190,150,.8)':'rgba(222,230,255,.85)';c.lineWidth=Math.max(1,r*.05);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}
-    c.fillStyle=T[1];c.beginPath();I.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fill();
-    if(braise){const V=[[-.95,-.1],[-.4,-.12],[-.12,.2],[.34,.05],[.86,-.34]],W=[[-.12,.2],[-.2,.62],[.02,.95]],U=[[-.4,-.12],[-.3,-.62]];c.lineCap='round';c.lineJoin='round';for(const [w,col] of [[.24,'#5a1414'],[.15,'#e9561b'],[.06,'#ffd28a']]){c.strokeStyle=col;c.lineWidth=w*r*braise;c.beginPath();for(const L of [V,W,U])L.forEach((v,i)=>{const z=q(v[0],v[1]);i?c.lineTo(z[0],z[1]):c.moveTo(z[0],z[1])});c.stroke()}}}
+  /* les pierres du chapitre : le débris commun (LB.pierre), dans les tons du pont, de la croûte du Colosse, de la nuit du Clocher ; braise : le feu se voit au fond des cassures */
+  const FEU_=['#ffc562','#cf4c18','rgba(255,222,160,.95)'],PT={pont:{pal:['#2a1a38','#6d4a62','#b98c88'],lis:'255,214,186',nuit:'10,4,20'},feu:{pal:['#1f0e2a','#5a324a','#a9697a'],lis:'255,196,160',nuit:'10,4,20'},nuit:LB.pierre.TOUR},PB={};for(const k of['feu','nuit'])PB[k]={...PT[k],brut:1,feu:FEU_};
+  PT.poudre=['#4b3450','#87667f','#c9a6a8'];   /* la poussière du pont */
+  const pierre=(c,x,y,r,rot,ton,braise,seed)=>LB.pierre.vole(c,seed||0,x,y,rot,r*1.1,(braise?PB:PT)[ton]);
   /* sillage de feu derrière un projectile : D = points du plus récent au plus ancien */
   const FIL=[];function sillage(c,D,r,fume){FIL.length=0;for(let i=D.length-1;i>=0;i--)FIL.push(D[i]);const nb=FIL.length;if(nb<3)return;
     /* fumée : elle sort du feu, monte et s'attarde derrière la traînée (point de départ A, sens de fuite dx, dy) */
@@ -71,7 +66,7 @@ const FXN=(()=>{
     for(let i=0;i<18;i++){const v=h_(i,8);B.push([x-sg*(230*v-6),y+2+9*h_(i,9),(5+9*h_(i,10))*(1-.6*v)])}M.nuage(c,'feu',B,.6,.75)}
   /* gerbe d'explosion : une masse de feu à langues courbes qui s'ouvre, se creuse et se défait en lambeaux */
   function gerbe(c,u,B,t){if(u<1)LB.matiere.boom(c,0,0,u*.9,112*B,{ton:'feu',dur:.9,seed:5})}
-  return{lame,braise,lambeau,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,geyser,trois,fuseau,fumee,poussiere,pierre,sillage,boule,vague,volutes,vol};
+  return{lame,braise,lambeau,gerbe,flamme,etoile,eclats,rageDerriere,rageSol,geyser,trois,fuseau,fumee,poussiere,pierre,PT,sillage,boule,vague,volutes,vol};
 })();
 
 /* ===== COLFX : les aides de dessin que se partagent les trois phases (réaction, aplat, éclat d'impact, éclats, flammes, jet) =====

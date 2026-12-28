@@ -95,7 +95,7 @@ const ARMS={
   copie(c,b,t,X,sg){const fin=S01(t,sg.th+.15,.9),Q=TOUR3.copies(t,b).sort((p,q)=>p.z-q.z),bu=p=>sg.contre.k==='rate'?0:ez(S01(t,sg.contre.t+.25+p.j*.07,.35)),peint=dos=>{for(const p of Q)if(p.z<0===dos)TOUR3.copie(c,p,X,fin,bu(p))};
     X.back.push(()=>{ORB.ombre(c,VX+10,HY,150,.34*S01(t,b.from-.6,.6)*(1-S01(t,b.t,.3)));peint(true)});X.front.push(()=>peint(false))},
   /* il croque la lune lui-même : la bouchée se détache sous ses dents, les éclats tombent */
-  lune(c,b,t,X){const e=t-b.t;if(e<0||e>1.5)return;const q=BITES[b.i],x=LM.x+LM.s*q[0],y=LM.y+LM.s*q[1];chips(c,x,y,e,{n:20,v:230,s:13,seed:91+b.i,a0:-2.6,da:3.6,life:1.4,g:520});X.front.push(()=>{chips(c,x+10,y+10,e,{n:9,v:120,s:20,seed:17+b.i,a0:-2.2,da:2.4,life:1.4,g:480});if(e<.3)hitRing(c,[x,y],e/.3,90,'236,246,252')})},
+  lune(c,b,t,X){const e=t-b.t;if(e<0||e>1.5)return;const q=BITES[b.i],x=LM.x+LM.s*q[0],y=LM.y+LM.s*q[1];const M=LB.matiere,N=[];/* des morceaux de lune, de la même roche qu'elle, et la poudre claire qu'ils laissent */for(let i=0;i<12;i++){const a=M.H(i,b.i+31)*TAU,k=1-Math.exp(-e*3.2),z=M.H(i,b.i+32);N.push([x+Math.cos(a)*(20+70*z)*k,y+Math.sin(a)*(16+46*z)*k+60*e*e,(10+15*z)*(.4+.9*k)*Math.sin(Math.PI*Math.min(1,.2+e/1.5*.8)),i])}M.paquets(c,ROCLUNE.poudre,N,.78,.75*Math.min(1,(1.5-e)*2),2);LB.pierre.volee(c,x,y,e,{n:22,v:250,s:9,g:520,an:-.8,ouv:3.6,vie:1.4,seed:91+b.i},ROCLUNE);X.front.push(()=>{LB.pierre.volee(c,x+10,y+10,e,{n:7,v:150,s:19,g:480,an:-1,ouv:2.4,vie:1.4,seed:17+b.i},ROCLUNE);if(e<.3)hitRing(c,[x,y],e/.3,90,'236,246,252')})},
   aileron(c,b,t,X){const T=b.t,P0=ARC(0),s=S01(t,T-.25,.5),al=1-S01(t,T+.3,.35);X.books.push([B1[0],B1[1],104,ez(S01(t,T-2.1,.45))*(1-ez(S01(t,T+.1,.5)))]);X.front.push(()=>NS3.eclabousse(c,B1[0],B1[1]-4,t-(T-1.3),26,330,47));if(t<T-1.0||al<=0)return;
     const u=S01(t,T-1.0,.75),e=u*u*(1.6-.6*u);let x=lp(B1[0]-70,P0[0],e),y=lp(B1[1]-2,P0[1],e);if(t>T-.25){const E=ARC(s);x=E[0];y=E[1]}const sc=(.5+.42*ez(u*2))*(W_.adv?1.12:1)*al,fn=()=>{c.save();finCut(c,x+22,y-4,X.T,sc);c.restore()};
     crete(c,s,al,false,{h:16,ice:1});if(s<.5)fn();X.front.push(()=>{crete(c,s,al,true,{h:18,ice:1});if(s>=.5)fn();if(t>T-.25)spray(c,x,y,(t*3)%.5,7,(t*6|0)+3,120,HY+14)})},
@@ -226,7 +226,7 @@ function peintTour(c,sg,t,T){TTG=T;BLT=t;
   LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);const vol=arch?0:NV.devant(c,sg,t,T,Rq);
   c.restore();
   if(arch)roomFront(c,T);else{voidFront(c,T);NV.bas(c,sg);if(vol>0)NV.vol(c,T,Math.min(1,vol),-560,90,16,3)}
-  vign4(c,.5+.12*(dk>0?1:0));
+  vign4(c,.5+.12*(dk>0?1:0));LB.fx.touche(c,gt-S.g3.touche);
 }
 /* bout de la mâchoire du bas, où l'hameçon se plante */
 function gueule2(S,T){const H=sPt(S,T,.2,0),s=SC(),j=S.jaw*.62,ca=Math.cos(S.a),sa=Math.sin(S.a),x=(-70*Math.cos(j)-5*Math.sin(j))*s,y=(28+70*Math.sin(j)-5*Math.cos(j))*s;return[H[0]+(x*ca-y*sa)*S.fl,H[1]+x*sa+y*ca]}

@@ -43,7 +43,10 @@ function vill(c,x,y,s,t,o){o=o||{};const k=(o.k||0)%3,R=o.gris?gris(k,o.gris):V[
     DV.bois(c,[[...at(0,0),7.6*e+1],[...at(.3,6*e),6.4*e+.6],[...at(.62,-4*e),4.4*e+.4],[...at(.86,5*e),2.6*e],[...at(1,11*e),.8]],11,T,{seed:20+i,rim:.8,vei:2,w:1,s:1});
     if(e>.55){const z=(e-.55)/.45;DV.bois(c,[[...at(.58,-3*e),3.4],[...at(.58+.14*z,-9*z),2.4],[...at(.58+.26*z,-19*z),.7]],7,T,{seed:40+i,rim:.7,vei:0,w:.9,s:1})}})}
   /* pan arrière du manteau, en retard sur le pas */
-  if(Z_){c.save();c.beginPath();c.rect(-90,-170,180,136);c.clip();bas();c.restore()}else bas();
+  if(Z_){c.save();c.beginPath();c.rect(-90,-170,180,136);c.clip();bas();c.restore();
+    /* à genoux et penché : la robe suit le dos, s'arrondit aux reins et retombe sur les talons (le buste ne pivote plus d'une pièce sur la jupe) */
+    const q=clp(ZK*1.4,0,1)*clp(ZL/.55,0,1);if(q>.04){const m=(a,b)=>Zi([lerp(a[0],b[0],q),lerp(a[1],b[1],q)]),H=[14,-28],A=[17,-59],B1=[21.5,-38],C1=m(H,[32,-20]),D=m(H,[37,-12]),E1=m(H,[35.6,-5.4]),Z=gam(R);f(c,[A,[...B1,...C1],[...D,...E1],m(H,[24,-4.6]),[...m(H,[16,-14]),...m(H,[2,-26])]],R[1]);
+      f(c,[A,[...B1,...C1],[...D,...E1],m(H,[31,-5]),[...m(H,[30,-16]),...m(H,[22,-28])],[...m(H,[14,-36]),...A]],Z[3]);for(const[a,b,d]of[[[8,-37],[20,-27],[23,-5.4]],[[13,-37],[26,-26],[28,-5.4]]])tr(c,[m(H,a),[...m(H,b),...m(H,d)]],Z[0],1.1*q);tr(c,[A,[...B1,...C1],[...D,...E1]],RIM(.7),1.3)}}else bas();
   /* bras du fond */
   tr(c,[[-3,-66],[-14,-55],[G[0]+7,G[1]+4]],R[1],8);
   /* bougie dans sa coupelle */
@@ -112,5 +115,7 @@ function sonneur(c,x,y,s,t,o){o=o||{};const ph=t*3.49,ch=.5+.5*Math.sin(ph),ba=M
   c.restore();
   if(o.chime>0)for(let k=0;k<2;k++){c.strokeStyle='rgba(246,232,180,'+(1-o.chime)*.6+')';c.lineWidth=1.2;c.beginPath();c.arc(H[0],H[1]+14,9+o.chime*22+k*8,0,TAU);c.stroke()}
   c.restore()}
-function notes(c,x,y,t,k){for(let n=0;n<5;n++){const u=((t/1.8)+n*.2)%1,nx=x+Math.sin(u*6+n)*19*k-u*16*k,ny=y-u*95*k,q=n%2;c.save();c.translate(nx,ny);c.scale(k,k);c.rotate(Math.sin(u*5+n)*.22);c.globalAlpha*=Math.min(1,u*6)*(1-u)*.9;c.fillStyle='#f2f3c4';c.beginPath();c.ellipse(0,0,4.6,3.2,-.4,0,TAU);c.fill();c.fillRect(3,-15,1.7,15);if(q){c.beginPath();c.ellipse(10,-1.6,4.6,3.2,-.4,0,TAU);c.fill();c.fillRect(13,-17,1.7,15.6);c.beginPath();c.moveTo(3,-15);c.lineTo(14.7,-17);c.lineTo(14.7,-13);c.lineTo(3,-11);c.fill()}else{c.beginPath();c.moveTo(4.6,-15);c.quadraticCurveTo(11,-11,8,-4.4);c.quadraticCurveTo(9,-9,4.6,-10);c.fill()}c.restore()}}
+function notes(c,x,y,t,k){for(let n=0;n<5;n++){const u=((t/1.8)+n*.2)%1,nx=x+Math.sin(u*6+n)*19*k-u*16*k,ny=y-u*95*k,q=n%2;c.save();c.translate(nx,ny);c.scale(k,k);c.rotate(Math.sin(u*5+n)*.22);c.globalAlpha*=Math.min(1,u*6)*(1-u)*.9;/* une note : tête ronde, hampe qui s'affine, crochet ou barre à la plume ; le dessous à l'ombre, un éclat de lune dessus */
+  const corps=()=>{c.beginPath();for(const X of q?[0,10]:[0]){const Y=X?-1.6:0;c.moveTo(X+4.4,Y-1.2);c.bezierCurveTo(X+4.9,Y+1.8,X+.6,Y+4,X-2.4,Y+3);c.bezierCurveTo(X-6,Y+1.8,X-4.6,Y-2,X-1,Y-3);c.bezierCurveTo(X+1,Y-3.5,X+2.4,Y-3.2,X+3.2,Y-2.4);c.lineTo(X+3.5,Y-15);c.lineTo(X+4.7,Y-15.2);c.closePath()}if(q){c.moveTo(3.3,-15.6);c.quadraticCurveTo(9,-15.4,14.9,-17.4);c.lineTo(14.6,-13.6);c.quadraticCurveTo(9,-12,3.4,-12.2);c.closePath()}else{c.moveTo(3.5,-15.6);c.bezierCurveTo(5,-11.4,11.4,-10.4,8.6,-3.6);c.bezierCurveTo(9.4,-7.8,6.4,-8.8,4.4,-9.6);c.closePath()}c.fill()};
+  c.fillStyle='rgba(58,72,44,.5)';c.save();c.translate(.7,.9);corps();c.restore();c.fillStyle='#d9d49a';corps();c.fillStyle='#fffbe2';for(const X of q?[0,10]:[0]){c.beginPath();c.ellipse(X-.9,(X?-1.6:0)-1,2.4,1.05,-.45,0,TAU);c.fill()}c.restore()}}
 return{vill,sonneur,notes,RIM,f,tr,el}})();

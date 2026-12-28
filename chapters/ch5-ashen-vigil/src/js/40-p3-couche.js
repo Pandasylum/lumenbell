@@ -26,7 +26,7 @@ function dessous(c){const r=rn(71);
   /* le creux entre les deux cuisses */c.save();c.beginPath();c.rect(98,-30,52,40);c.clip();for(const [y,h,a] of [[-12,5,.34],[-13,2.400,.3]])ombre(c,132,y,32,h,a);c.restore();
   /* le tabard de lin, couché sur lui, l'emblème tissé dans ses plis ; X = y + 185 */
   c.save();c.transform(0,.6,1,0,185,-14.500);{const L=[[[-24,-92],[-26,-76],[-23,-58],[-18,-38]],[[-9,-92],[-9,-76],[-7,-58],[-4,-35]],[[8,-92],[10,-76],[12,-58],[14,-39]]],S=etoffe(c,L,7,{r:'lin',seed:15,v:u=>.74-.3*u,pt:5,f:.4,ar:1});
-    LB.tisse.etoffe(c,{l:[[[[-4.5,9.5],[-6,-2.5],[0,-9.5],[6,-2.5],[4.5,9.5]],1],[[[0,-1.5],[0,5.5]],0]]},S,{w:1.9,u:.52,y:-60,relief:.4,pas:.9,ton:l=>T('laiton',cl(.3+l*.2)),creux:'rgba(44,34,18,.5)'});
+    LB.tisse.etoffe(c,LB.signe.de(1,2.5),S,{w:1.9,u:.52,y:-60,relief:.4,pas:.9,ton:l=>T('laiton',cl(.3+l*.2)),creux:'rgba(44,34,18,.5)'});
     /* fendu, on voit la tunique */poly(c,[[-6,-30],[-9,-44],[-5,-54],[-3.500,-45],[1,-32]],T('drap',.14));brise(c,[[-9,-44],[-5,-54],[-3.500,-45]],T('lin',1,.8),.9);for(const [a,b] of [[-12,-34],[-2,-33],[9,-36],[12,-37]])brise(c,[[a,b],[a+1,b+4],[a-.5,b+7]],T('lin',.8,.8),.7);}c.restore();
   volume(c,0,-34,0,14,.6)}
 /* ---- buste ---- */

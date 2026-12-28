@@ -33,7 +33,7 @@ function cadre(c,w,h,e,v,om,tons){if(om!==0){/* son ombre sur le mur, jamais sur
    boss=(x,y)=>Math.max(RC-Math.hypot(Math.abs(x)-W,Math.abs(y)-H),RB-Math.hypot(x,y-H)),
    ogive=(x,y)=>y>y0?(y<-h?q-Math.abs(x):-99):R-Math.hypot(Math.abs(x)+R-q,y-y0),
    ext=(x,y)=>{const k=e-Math.max(Math.abs(x)-w,Math.abs(y)-h);return max(max(k,boss(x,y),2.6),y<-h?ogive(x,y):-99,2.6)},int=(x,y)=>max(Math.max(Math.abs(x)-w,Math.abs(y)-h),boss(x,y),2.2),
-   /* le signe de l'ordre, en relief au fond de l'écusson */SG=[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]].map(p=>[p[0]*.94,p[1]*.94+y0-e*.2]),seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)},
+   /* le signe de l'ordre, en relief au fond de l'écusson */SG=LB.signe.P.map(p=>[p[0]*1.09,p[1]*1.09+y0-e*.2]),seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)},
    signe=(x,y)=>{let d=99;for(let i=0;i<5;i++)d=Math.min(d,seg(x,y,SG[i],SG[(i+1)%5]));return Math.min(d,seg(x,y,[0,y0-e*.2-5],[0,y0-e*.2+2.6])+.35)},
    haut=(x,y)=>{const o=ext(x,y),i=int(x,y);let z=o<2.6?o*.8:o<3.7?2.1:o<4.4?.9:1.5;if(i<3.4)z=Math.min(z,i<2.2?i*.62:i<2.8?1.36:.85);if(o>4.4&&y<-h-e*.3){const g=ogive(x,y);if(g>4.6){z-=1.5*cl((g-4.6)/.9);const s=signe(x,y);if(s<1.9)z+=Math.min(2.2,.5+(1.9-s)*1.25)*cl((1.9-s)*3)}}return z},
    o={T:V=>T('or7',V),v:v||.55,k:2,sd:5,bord:(x,y)=>Math.min(ext(x,y),int(x,y)),haut,/* le fond de l'écusson, patiné */fonce:(x,y)=>y<-h-e*.3&&ogive(x,y)>5.2&&signe(x,y)>1.9?.17:0,bout:(x,y)=>Math.abs(x)/w>Math.abs(y)/h?Math.floor(y/23+40.3)+(x>0?60:0):Math.floor(x/21+30.4)+(y>0?90:120)},
@@ -41,7 +41,6 @@ function cadre(c,w,h,e,v,om,tons){if(om!==0){/* son ombre sur le mur, jamais sur
   let L=CADRES[cle];if(!L){const lx=2*(w+e+8),ly=2*(h+e)+40;L=CADRES[cle]=document.createElement('canvas');L.width=lx*3;L.height=ly*3;const g=L.getContext('2d');g.scale(3,3);g.translate(lx/2,h+e+34);LB.joyau.cisele(g,Object.assign({x:-lx/2,y:-h-e-34,l:lx,h:ly,pierres:P},o));L.lx=lx;L.ly=ly}
   c.drawImage(L,-L.lx/2,-h-e-34,L.lx,L.ly);
   LB.joyau.cisele(c,Object.assign({x:-20,y:H-16,l:40,h:32,pierres:[{x:0,y:H,r:e*.44,tons:tons||'quartz',sd:5,n:7}]},o))}
-const FANAL={l:[TISSU.l[0],[[[0,-7],[0,4.5]],0]]};
 const oriflamme=(c,x,y,w,h,t,ph,v)=>{const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-ph*.5);t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0]+5*ra)*u*u+u*u*(16-62*vt[0]+20*ra),Y=u=>y+h*u,BAS=1+24/h,N=26,
     onde=u=>Math.cos(t*1.250+ph-u*3.400)*Math.min(1,u),pd=u=>.12*Math.sin(t*1.250+ph-u*3.400)*Math.min(1,u),
     bord=(f,a,b)=>{const P=[];for(let i=0;i<=N;i++){const u=a+(b-a)*i/N;P.push([X(u,f(u)),Y(u)])}return P},
@@ -53,7 +52,7 @@ const oriflamme=(c,x,y,w,h,t,ph,v)=>{const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-
   /* deux plis souples, qui vont jusqu'aux pointes */for(const [a,b,o] of PL_)pan(u=>a+pd(u),u=>b+pd(u)-.1*u,`rgba(40,40,84,${o})`);
   pan(()=>.86,()=>1.1,ton('nuit',.46));pan(()=>-1.1,()=>-.86,ton('nuit',.34));c.restore();
   /* l'emblème tissé dedans : il suit la même onde que l'étoffe */
-  {const k=w/22;LB.tisse(c,FANAL,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.3*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
+  {const k=w/22;LB.tisse(c,TISSU,(a,b)=>{const u=.42+b*k/h,s=a*k*2/w,d=pd(u);let l=onde(u)*.3;for(const [p,q,o] of PL_)if(s>p+d&&s<q+d-.1*u)l-=o*1.3;return[X(u,s),Y(u),l]},{...TISSU,w:1.3*k})}galon(c,[[x-w*.66,y],[x+w*.66,y]],4,.5,'fer')};
 function fond(c,t,o){o=o||{};met(c,F.ciel);const d=Math.sin(t*.05)*40;
   c.drawImage(F.n0,-270-70+d*.4,284-HN,1500,250+HN);met(c,F.tours);
   /* fanaux de la Couronne */for(const [x,y,s,n,k] of CO)if(k){const Y=y+12*s-109*s,rp=o.rep?o.rep(x):0,p=Math.min(1,.6+.4*Math.sin(t*1.300+x)*(1-rp)+.4*rp);LB.da.glow(c,x,Y,(40*s+14)*(1+1.600*rp),K7.HA[n],Math.min(1,.85*p+.15*rp));if(rp>.02){for(let i=0;i<2;i++){const q=(1-rp)*46*s*2+i*9;c.strokeStyle=`rgba(${K7.HA[n]},${rp*(.8-.35*i)})`;c.lineWidth=2.200-i;c.beginPath();c.ellipse(x,Y,12+q*1.250,6+q*.6,0,0,TAU);c.stroke()}}c.fillStyle='#fff';c.globalAlpha=.8*p;c.fillRect(x-1.200,Y-3*s,2.400,7*s);c.globalAlpha=1}
@@ -556,7 +555,7 @@ const chaineS={nom:'La chaîne',coups:P=>[{t:CH.tap,sorte:'garde',x:HX+RD,k:1.15
  rate:{touche:.14,tot:3.46,chute:.14,dev(c,g){choc(c,[HX+10,GY-80],g,1,-2.2,13,BLC)}}};
 let FA=null;
 let FB=null;
-function ancien(c,x,y,s,sens,o,a,al){if(al<=.02||s<=.05)return;if(!FA)[FA,FB]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=520;e.height=440;return e});const g=FA.getContext('2d'),b=FB.getContext('2d');for(const q of [g,b]){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,520,440)}b.setTransform(2,0,0,2,260-2*HX,400-2*GY);LB.drawWatcher(b,HX,GY,'idle',a,{id:'a',lanternCol:'#e8f0ff',breath:false,...o});b.setTransform(1,0,0,1,0,0);
+function ancien(c,x,y,s,sens,o,a,al){if(al<=.02||s<=.05)return;if(!FA)[FA,FB]=[0,1].map(()=>{const e=document.createElement('canvas');e.width=520;e.height=440;return e});const g=FA.getContext('2d'),b=FB.getContext('2d');for(const q of [g,b]){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,520,440)}b.setTransform(2,0,0,2,260-2*HX,400-2*GY);LB.drawWatcher(b,HX,GY,'idle',a,{id:'a',femme:0,lanternCol:'#e8f0ff',breath:false,...o});b.setTransform(1,0,0,1,0,0);
  /* ses creux deviennent bleus, ses clairs restent blancs : on lit encore le manteau, le capuchon, le bâton */g.drawImage(FB,0,0);g.globalCompositeOperation='screen';const l=g.createLinearGradient(0,40,0,410);l.addColorStop(0,'rgb(132,158,236)');l.addColorStop(.55,'rgb(84,108,200)');l.addColorStop(1,'rgb(52,70,158)');g.fillStyle=l;g.fillRect(0,0,520,440);g.globalCompositeOperation='source-over';g.fillStyle='rgba(188,206,255,.34)';g.fillRect(0,0,520,440);/* il se défait vers le bas */const f=b.createLinearGradient(0,330,0,408);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'rgba(0,0,0,.85)');b.globalCompositeOperation='destination-out';b.fillStyle=f;b.fillRect(0,320,520,120);g.globalCompositeOperation='destination-in';g.drawImage(FB,0,0);
  c.save();c.translate(x,y);c.scale(sens*s,s);c.globalAlpha*=al;c.drawImage(FA,-130,-200,260,220);c.restore()}
 function ecPos(F,t0,i,u){const h=EC.T[i],n=h-EC.vol-.12;if(u<n)return null;const q=corps(F,t0+Math.min(u,h-.02)),L=corps(F,t0+h-EC.vol+.1).fer,B=[GARDE[0]+20,GARDE[1]+[0,-14,12][i]];if(u<h-EC.vol){const f=q.fer;return{x:f[0]-10,y:f[1],a:-PI+.5,l:70*sm(w(u,n,h-EC.vol)),ne:u-n}}

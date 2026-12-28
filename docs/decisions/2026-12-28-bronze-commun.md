@@ -1,7 +1,7 @@
 # Un seul bronze pour les cloches, et la cloche du Clocher (28 décembre 2026)
 
 Accord de Kevin : « parfait » (place de la cloche, cloche fêlée du Phare), puis « le reste ok » (bronze et place, cloche derrière les piliers).
-Son défaut, repris : « le battant mal gérer », puis, au film, « cloche, parfait ».
+Son défaut, repris ici : « le battant mal gérer ». Mouvement du battant, en film : « cloche, parfait » (18 h 15 UTC).
 
 - `LB.bronze` (`shared/js/33-bronze.js`) : vieux bronze martelé, coulures, moulures et anse. Clocher du Chapitre I et cloche du Chapitre II.
 - La cloche du Clocher pend au centre de sa charpente ; les piliers et la poutre passent devant elle quand elle se balance.

@@ -8,7 +8,8 @@ const PD0=[[0,{lean:.06,k:0,g:[-28,-58],r:0}],[1.1,{lean:-.04,k:0,g:[-26,-64],r:
 const PD5=PD0.concat([[T5.perce+.12,{lean:-.5,k:.8,g:[-34,-62],r:-1},2],[3.3,{lean:-.36,k:.9,g:[-36,-54],r:-1}],[3.5,{lean:.92,k:1,g:[-46,-10],r:-1},1],[99,{lean:.98,k:1,g:[-48,-7],r:-1}]]);
 const CAM5a=camera([[0,1.85,500,392],[1.3,2.1,512,400],[2.2,2.25,520,408],[2.9,2.4,526,410],[3.1,2.2,530,398],[3.4,2.1,540,402],[4.35,1.75,700,392],[5.0,1.42,640,372],[7,1.6,650,362]]);
 /* une racine qui sort de terre, passe derrière lui, s'enroule et tire : de la base (dans le bois) à la prise */
-const bras5=(c,A,B,h,w_,q,sd,t)=>{if(q<=.02)return;const P=[],n=34;for(let i=0;i<=n;i++){const u=i/n*q,x=mel(A[0],B[0],u),y=mel(A[1],B[1],u)-h*Math.sin(Math.PI*Math.min(1,u*1.02))+5*Math.sin(u*9+t*5+sd)*Math.sin(Math.PI*u);P.push([x,y])}RAM.rz(c,P,0,0,{w:u=>w_*(1.15-.85*u),epi:1,pas:5,le:w_*.7,sd})};
+const RACP=['#0d0a07','#271c12','#4a3521','#765a38','#a98a5a','#dcc794'];
+const bras5=(c,A,B,h,w_,q,sd,t)=>{if(q<=.02)return;const P=[],n=34;for(let i=0;i<=n;i++){const u=i/n*q,x=mel(A[0],B[0],u),y=mel(A[1],B[1],u)-h*Math.sin(Math.PI*Math.min(1,u*1.02))+5*Math.sin(u*9+t*5+sd)*Math.sin(Math.PI*u);P.push([x,y])}LB.matiere.ronce(c,P,w_*.62,{w1:w_*.2,ton:RACP,seed:sd,pas:5,nu2:1,t})};
 const perdu=(c,v,t)=>{const D=T5,b=K5.bmp;c.save();
   const q=Math.pow(fen(v,...D.tire),1.7),pr=vif(fen(v,D.perce,D.perce+.22)),fond=lis(fen(v,3.7,4.6)),x0=528,x=mel(x0,900,q),y=mel(468,448,fond),s=K5.pv(468)*1.18*mel(1,.72,fond),se=chocs(v,[[D.tombe,4],[D.perce,9],[D.tire[0],6]])+(v>2.45&&v<D.perce?1.6*fen(v,2.45,2.9):0);
   vise(c,CAM5a(v),v,se);
@@ -20,10 +21,10 @@ const perdu=(c,v,t)=>{const D=T5,b=K5.bmp;c.save();
   /* sillons de ses doigts sur les dalles, le long du chemin */
   if(q>0){for(let i=0;i<4;i++){const y1=472+i*2.6,xa=x0-38+i*3,xb=x-52*s+i*2;if(xb>xa){c.strokeStyle='rgba(22,17,10,.75)';c.lineWidth=1.5;c.beginPath();c.moveTo(xa,y1);for(let j=1;j<=8;j++)c.lineTo(mel(xa,xb,j/8),mel(y1,y+4+i*2,j/8)+Math.sin(j*2+i)*.8);c.stroke()}}}
   const P=K5.suite(PD5,v),tb=v>2.5&&v<2.95?Math.sin(v*70)*1.2:q>0&&q<1?Math.sin(v*60)*1.3:0,out=v>D.souffle+.05,vide=v>D.tombe-.02;P.lean+=.02*Math.sin(t*2.1);
-  const bois=[880,440],ta=[x+4,y-34*s],pi=[x+30*s,y-6];
-  if(v<4.75){bras5(c,[bois[0]+20,452],[ta[0]+16*s,ta[1]-4],78*(1-.75*fen(v,3.3,3.5)),12,pr,3,t);bras5(c,[bois[0]-10,470],pi,42*(1-.7*fen(v,3.3,3.5)),9,pr,8,t);
+  const bois=[880,440],ta=[x+4,y-34*s],pi=[x+12*s,y-7];
+  if(v<4.75){bras5(c,[bois[0]+20,452],[ta[0]-8*s,ta[1]-6],78*(1-.75*fen(v,3.3,3.5)),12,pr,3,t);bras5(c,[bois[0]-10,470],pi,42*(1-.7*fen(v,3.3,3.5)),9,pr,8,t);
     PERSO.vill(c,x+tb,y,s,t,{k:0,still:true,out,vide,fume:v>D.souffle+.1&&!vide?1:0,roots:0,tete:.25*b(v-1.45,.2,.5)-.35*lis(fen(v,3.35,3.6)),peur:pr,P});
-    /* devant lui : la ceinture, l'épaule, le poignet */if(pr>.4){const g=fen(v,D.perce+.05,D.perce+.4);for(const [yy,r_,sd]of[[-36,15,11],[-52,13,14]]){const Q=[];for(let i=0;i<=10;i++){const a=-.35+(Math.PI+.7)*i/10*g;Q.push([x+tb+3*s+Math.cos(a)*r_*s*1.15-(P.lean)*(-yy)*.55*s,y+yy*s*(1-.35*Math.max(0,P.lean))+Math.sin(a)*6*s])}RAM.rz(c,Q,0,0,{w:u=>4.2*s*(1.1-.5*u),epi:1,pas:3,le:3.5*s,sd})}
+    /* devant lui : la ceinture, l'épaule, le poignet */if(pr>.4){const g=fen(v,D.perce+.05,D.perce+.4);for(const [yy,r_,sd]of[[-36,15,11],[-52,13,14]]){const Q=[];for(let i=0;i<=10;i++){const a=-.35+(Math.PI+.7)*i/10*g;Q.push([x+tb+3*s+Math.cos(a)*r_*s*1.15-(P.lean)*(-yy)*.55*s,y+yy*s*(1-.35*Math.max(0,P.lean))+Math.sin(a)*6*s])}LB.matiere.ronce(c,Q,2.5*s,{w1:1.3*s,ton:RACP,seed:sd,nu:1,nu2:1,t})}
       bras5(c,[x0+30+(x-x0),476],[x+P.g[0]*s*.7,y+P.g[1]*s+9],9*s,5.5,pr*(1-.0*q),17,t)}}
   K5.bougieSol(c,x0-24,471,K5.pv(468)*1.18,v-D.tombe,t);
   K5.eclat(c,x0+10,464,v-D.perce,18,['#7a3f31','#5a4128','#a08455','#3a2c1a'],190,83,474);poud5(c,x0+20,470,v-D.perce,.7,84);K5.poudre(c,x0,470,(v-D.tombe)*1.2,.5,81);
