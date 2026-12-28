@@ -603,8 +603,8 @@ A.coup=(lt,Q,o)=>{const b=Q.C[0][1],f=Q.f[0];if(f==null||lt<b+.28)return o;const
 /* ---- ce qui nous entoure tourne vraiment (Kevin, 23 déc., 15 h 55) : une orbite vue un peu d'en haut. z = -1 au plus loin (plus petit, plus sombre, peint AVANT le Veilleur), 1 au plus près (plus grand, peint APRÈS) ---- */
 const AP=.3,orb=(a,R,h)=>{const z=Math.sin(a);return[VX+6+Math.cos(a)*R*(1+.07*z),GYW-h+z*R*AP,z]},prof=z=>1+.42*z;A.dos=0;
 /* la fumée de la vesse géante : crachée d'un jet, elle fait le tour du Veilleur et roule en anneau, haute derrière lui, basse devant. Tenue : la boule avale ce qui passe à sa portée */
-const TON=[[[0,'#5f5a47'],[.2,'#7d785c'],[.46,'#969175']],[[0,'#756e55'],[.18,'#a09a7d'],[.43,'#bcb797']],[[0,'#877f63'],[.16,'#b4ae90'],[.4,'#d6d1b0']]];
-const banc=(c,L,ton)=>{if(!L.length)return;for(const [o,col]of ton){c.fillStyle=col;c.beginPath();for(const b of L){const q=b[2]*(1-o),X=b[0]+b[2]*o*.45,Y=b[1]-b[2]*o*.95;c.moveTo(X+q,Y);c.arc(X,Y,q,0,TAU)}c.fill()}};
+const TON=[.36,.48,.58];   /* loin derrière, sur les côtés, devant */
+const banc=(c,L,v)=>LB.matiere.masse(c,'spore',L.map(b=>[b[0],b[1],b[2]*.56,b[3]]),v,.95);
 const tour=u=>4.4*u+3.6*(1-Math.exp(-4.2*u));
 /* manquée (f = s depuis la faute) : l'anneau se referme sur lui et le roule, puis la fumée s'effiloche */
 A.fumee=(c,t0_,x0,G1,ti,dos)=>{const st=vstOf(ti),ch=st&&st.ch!=null?st.ch:99,ko=st&&st.res&&st.res!=='ok'?st.rt:null,f=ko!=null?t0_-ko:-1,lt=ko!=null?Math.min(t0_,ko):t0_,se=Math.max(ferme(st,t0_),f>0?ez(w(f,0,.2)):0),fin=f>0?sm(w(f,.3,1)):0;if(t0_<G1||fin>=1||(ko==null&&(st&&st.res||t0_>=ti+.2)))return;const N_=132,G=[[],[],[]],sr=ch<99?0:sm(w(lt,G1+.85,ti));
@@ -614,7 +614,7 @@ A.fumee=(c,t0_,x0,G1,ti,dos)=>{const st=vstOf(ti),ch=st&&st.ch!=null?st.ch:99,ko
   for(let i=0;i<N_;i++){const r=rnd(820+i*3),e=r(),q=r(),y=r(),m=i%6===5,g=i%3===0;let a=tete-TAU*i/N_,av=0;if(ch<99){const a0=tour(ch-G1)-TAU*i/N_;if(a0<=0)continue;const d=((TAU*8-a0)%TAU)/TAU,D=.1+.46*d,v=(lt-ch)/D;a=a0+d*TAU*Math.min(1,v);av=w(lt,ch+D-.03,ch+D+.13)}if(a<=0||av>=1)continue;const u=a/7;a+=(q-.5)*.16+Math.max(0,f)*5+(e-.5)*5*se;const paq=.5+.5*Math.sin(TAU*i/N_*5+1.3),R=(m?DOME+46+e*34:DOME+22+e*32)*(1-.3*sr)*(1-.72*se),z0=Math.sin(a),hh=((m?46+y*90:g?y*26:14+y*(44+62*paq))*lerp(.42,1.25,Math.pow((1-z0)/2,.8))+5*Math.sin(lt*2.6+i))*sm(w(u,0,.35)),O=orb(a,R,hh),s=sm(w(u,0,.2));
     let p=[lerp(x0,O[0],s),lerp(GYW-38,O[1],s)],rr=(m?3+q*6:g?15+q*7+7*paq:9+q*9+7*paq)*(1+.26*O[2])*(m||O[2]>0?1:1+.55*-O[2])*Math.min(1,u*7)*(1+.07*Math.sin(lt*3+i*1.7)),z=O[2];
     if(av>0){const k=ez(av);p=[lerp(p[0],BALL[0],k),lerp(p[1],BALL[1],k)];rr*=(1-.8*k)*(1-w(f,0,.22));z=1}
-    if(se>0){p[1]=lerp(p[1],Math.min(p[1],GYW-20-e*80),se)-46*fin*q;rr*=1-fin}if((z<0)!==!!dos||rr<1)continue;G[z<-.3?0:z<.3?1:2].push([p[0],p[1],rr])}
+    if(se>0){p[1]=lerp(p[1],Math.min(p[1],GYW-20-e*80),se)-46*fin*q;rr*=1-fin}if((z<0)!==!!dos||rr<1)continue;G[z<-.3?0:z<.3?1:2].push([p[0],p[1],rr,i])}
   if(dos){banc(c,G[0],TON[0]);banc(c,G[1],TON[1])}else{banc(c,G[1],TON[1]);banc(c,G[2],TON[2])}};
 A.spore=(i,t,V,x0,G1,ti)=>{const R=V.rr[i],u=t-G1-.5*R[0];if(u<=0)return[x0,GYW-38,0,V.sz[i],0,1];const a=tour(u)*1.12+R[1],z0=Math.sin(a),O=orb(a,(DOME+34+R[2]*46)*(1-.3*sm(w(t,G1+.9,ti)))*(1-.62*ferme(vstOf(ti),t)),(12+R[3]*165)*sm(w(u,0,.4))*lerp(.3,1,(1-z0)/2)),s=sm(w(u,0,.2));return[lerp(x0,O[0],s),lerp(GYW-38,O[1],s),0,V.sz[i]*prof(O[2])*.9,.95*Math.min(1,u*6),O[2]]};
 /* l'essaim : il quitte la ramure en ruban, passe devant le Veilleur, file derrière lui, et tourne sur trois étages ; il se resserre en accélérant */
