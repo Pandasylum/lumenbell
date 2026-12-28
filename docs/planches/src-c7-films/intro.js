@@ -31,12 +31,12 @@ const gros=(e,ton,jour,f,fin)=>toile(NL*1.36,NH*1.62,2.2,c=>{c.imageSmoothingQua
  for(const [u,q,l] of Q){const top=ht*Math.pow(Math.max(0,1-u*u),.62),X=NL*.68+u*NL*.5,Y=pied-top*q,w=NL*l,h=ht*(.26+.45*l)*(.75+.25*(1-Math.abs(u)));
   /* sur les flancs ils dépassent et cassent le contour ; dessus, le grand bord de lune reste entier */c.globalCompositeOperation=q>.15&&Math.abs(u)>.4?'source-over':'source-atop';HB.amas(c,X,Y,w,h,(r()*9e4)|0,R,v+.02*q,k*(.8+.3*q),L,fin?undefined:vh)}
  c.globalCompositeOperation='source-over'});
-function bati(){if(B)return;B={N:[],P:[],T:{}};
+/* sans : la septième tour n'est dans aucune fin, elle ne se bâtit pas pour elles */function bati(sans){if(B)return;B={N:[],P:[],T:{}};
  HUB7.regle({W:LA,H:731,D:LB.coarse?1:1.5,geo:{aff:true,hz:560,cen:{u:1,x:650,y:600},vp:{},towers:[],mx:650,my:392,mr:182}});HB.ciel();B.ciel=HB.sky();
  for(let t=0;t<3;t++){B.N[t]=[];for(let j=0;j<3;j++){B.N[t][j]=[];for(let f=0;f<NF;f++)B.N[t][j][f]=nuage(t,j,f)}
   B.P[t]=[0,1,2].map(j=>B.N[t][j].map((_,f)=>plein(t,j,f)))}
  /* ceux que l'on frôle */for(const [K,t,J,fin] of [[B.P,1,[1,2]],[B.P,2,[1,2]],...[0,1,2].map(t=>[B.N,t,[0,1,2],1])])for(const j of J)for(let f=0;f<NF;f++)K[t][j][f].gros=gros(K[t][j][f],t,j,f,fin);
- HUB7.regle({D:LB.coarse?.7:1,geo:{aff:true,hz:-150*7,cen:{u:1,x:0,y:0},vp:{},towers:[],mx:0,my:0,mr:1}});B.t7=HB.tour7({x:0,y:0,s:7,n:7});}
+ HUB7.regle({D:LB.coarse?.7:1,geo:{aff:true,hz:-150*7,cen:{u:1,x:0,y:0},vp:{},towers:[],mx:0,my:0,mr:1}});if(!sans)B.t7=HB.tour7({x:0,y:0,s:7,n:7});}
 /* la septième tour, à sa place : l'image du Hub, sa cloche, ses bannières vivantes */
 function tour7(c,X,h,Z,t,blanc=0){const [x,y,s]=CA.p(X,h,Z);HUB7.regle({T:t});HB.setT7(B.t7);c.save();c.translate(x,y);c.scale(s/7,s/7);HB.dessine7(c,0,0,7,blanc);c.restore()}
 const COL=n=>LB.vol.rgb(LB.CH_COL[n]).join();
@@ -54,7 +54,7 @@ function rang(c,R,t,o){const d=R.Z-CA.z,D0=o.pres||26;if(d<D0||R.Z<(o.Zm||-1e9))
  /* la brume dort dans les creux, un rang sur sept : c'est elle qui sépare les plans */if(flux&&d>160){const g=lg(c,0,y-ht*s*.9,0,y+ht*s*.9,[[0,'rgba(150,166,214,0)'],[.6,`rgba(150,166,214,${.26*(1-.4*loin)})`],[1,'rgba(150,166,214,0)']]);c.fillStyle=g;c.fillRect(X0,y-ht*s*.9,LA,ht*s*1.8)}}
 const onde=(x,z,r)=>{const d=Math.hypot(x,z)-r;return d>90||d<-260?0:(d>0?1-d/90:Math.exp(d/90))*30*Math.min(1,200/Math.max(60,r)+.5)};
 /* ciel : à l'infini, il ne bouge qu'avec le regard */
-function ciel(c,o={}){const e=B.ciel,z=o.z||1,hy=CA.vy;c.save();c.translate(o.lx==null?480:o.lx,hy);c.scale(z,z);c.drawImage(e,-e.w/2,-560,e.w,e.h);c.restore();c.fillStyle='#6a7bab';c.fillRect(X0,hy+(e.h-560)*z-1,LA,600)}
+function ciel(c,o={}){const e=B.ciel,z=o.z||1,hy=CA.vy;c.save();c.translate(o.lx==null?480:o.lx,hy);c.scale(z,z);c.drawImage(e,-e.w/2,-560,e.w,e.h);c.restore();/* là où l'image du ciel s'arrête, son bord se prolonge */{const x0=(o.lx==null?480:o.lx)-e.w/2*z,x1=x0+e.w*z,k=e.width/e.w;if(x0>X0)c.drawImage(e,2,0,2*k,e.height,X0-1,hy-560*z,x0-X0+3,e.h*z);if(x1<X1)c.drawImage(e,e.width-4*k,0,2*k,e.height,x1-2,hy-560*z,X1-x1+3,e.h*z)}c.fillStyle='#6a7bab';c.fillRect(X0,hy+(e.h-560)*z-1,LA,600)}
 /* peindre dans l'ordre de la profondeur : L = [[Z, f], …] et les rangs de la mer */
 function scene(c,t,L,o){const A=RANGS.map(R=>[R.Z,()=>rang(c,R,t,o)]).concat(L);A.sort((a,b)=>b[0]-a[0]);for(const q of A)if(q[0]>CA.z+8&&(o.max==null||q[0]<o.max))q[1]()}
 /* les pièces d'un plan, cuites une par une : RECETTES[nom] = { pièce : fonction, ou liste de fonctions }. cuit(nom) finit et rend tout ; prepare(nom) en cuit une seule et rend vrai tant qu'il en reste ; oublie(nom) les rend */

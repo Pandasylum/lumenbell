@@ -21,7 +21,7 @@ return{
  ombre(c,t){SO4.ombreLame(c,S1(t,8.55,.22),1-S1(t,10,.35))},
  dessine(c,t,T){const S=etat(t),hn=S.R([-44,-158]),hl=S.R([22,-158]),dans=f=>{c.save();c.translate(PEL[0]+S.X,PEL[1]+S.Y);c.rotate(S.r);c.translate(-PEL[0],-PEL[1]);f();c.restore()};
   c.save();c.translate(SX+S.X*.8,GY);c.transform(1,0,-S.r*.9,1,0,0);c.translate(-SX,-GY);cape(c,T+S.r*14);c.restore();
-  c.save();c.translate(SX,GY);const dj=(a,co,n)=>{const d=t-5.6,v=d>0&&d<1.6?5*Math.sin(d*34)*Math.exp(-d*3.4):0;P1D.chaine(c,a,[co[0],co[1]+v],n-(t>5.4&&t<8.2?4*S1(t,5.4,.2):0),1)};dj([160,2],S.R([42,-156]),10);
+  c.save();c.translate(SX,GY);const dj=(a,co,n)=>{const d=t-5.6,v=d>0&&d<1.6?5*Math.sin(d*34)*Math.exp(-d*3.4):0;P1D.scelle(c,a);if(a[0]<0)P1D.platine(c,[co[0],co[1]+v]);P1D.chaine(c,[a[0],a[1]-11],[co[0],co[1]+v],n-(t>5.4&&t<8.2?4*S1(t,5.4,.2):0),1)};dj([160,2],S.R([42,-156]),10);
   FIN2.cuisse(c,hl,[25,-14],'l');FIN2.cuisse(c,hn,[-42,-14],'n');
   dans(()=>calque(c,'buste'));
   const ca=Math.cos(S.A),sa=Math.sin(S.A),Hl=[S.H[0]-ca*PRISE,S.H[1]-sa*PRISE],sF=S.R(SHF),sN=S.R(SHN),el=brasA(c,Q.loin,sF,Hl);

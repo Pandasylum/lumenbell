@@ -86,7 +86,7 @@ let visee=null;
   ec.addEventListener('pointermove',e=>{const C=S&&S.p&&S.p.fx&&S.p.fx.choix;if(!C||C.fait!=null||C.garde||e.pointerType!=='mouse')return;const j=ou(e);C.sur=j;if(j>=0&&j!==lumC(C))vaC(C,j)})}
 const lumC=C=>C.t<P3C.T0?-1:Math.floor((C.t-P3C.T0)/P3C.D)%3,resteC=C=>(C.t-P3C.T0)%P3C.D;
 const vaC=(C,j)=>{C.t=P3C.T0+j*P3C.D;C.vu=true};
-function ouvreC(){const p=S.p;p.fx.choix={o:gt,t:0,k:0,garde:false,libre:!S.held,i:-1,sur:-1,vu:false,fait:null};p.G=[];LB.parfait.fin();syncF('choix')}
+function ouvreC(){const p=S.p;p.fx.choix={o:gt,t:0,k:0,garde:false,libre:!S.held,i:-1,sur:-1,vu:false,fait:null};p.G=[];LB.parfait.fin();syncF('choix');/* les images des fins viennent pendant qu'il choisit */FILMS7.charge('fins')}
 function appuieC(){const C=S.p.fx.choix,v=visee&&performance.now()-visee.t<50?visee:null;visee=null;S.held=true;if(!C.libre||C.fait!=null)return;let i=lumC(C);if(v&&v.j>=0&&v.j!==i){vaC(C,v.j);return}if(i<0||resteC(C)<P3C.lit*.4&&!C.vu)return;C.garde=true;C.i=i}
 function avanceC(dt){const C=S.p.fx.choix;if(!S.held)C.libre=true;
   if(C.fait!=null){if(gt-C.fait>=P3F.noirS&&!C.parti){C.parti=true;finitC(P3C.noms[C.i])}return}

@@ -135,3 +135,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 html.affiche .hhead{left:var(--affX);right:auto;top:var(--affY);padding-top:0;text-align:left}
 html.affiche .brand{letter-spacing:.035em;padding-left:0}
 html.affiche #featBtn{position:relative;top:auto;left:auto}
+/* révélation de la septième tour (09-hub-septieme.js) : titre et boutons s'effacent, « Passer » à la place des cinématiques */
+html.r7 .hhead,html.r7 .gear,html.r7 .tpill,html.r7 .hfoot{opacity:var(--ui7,1);transition:none;pointer-events:none}
+#r7pass{position:absolute;z-index:6;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));padding:8px 18px;font-size:15px;min-height:var(--touch);min-width:var(--touch);cursor:pointer}
+#r7pass[hidden]{display:none}

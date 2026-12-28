@@ -174,5 +174,7 @@ js=un(js,"const m=K6.R.fer;K6.R.fer=r;f();K6.R.fer=m","const m=K6.R.fer;K6.R.fer
 out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path(tempfile.gettempdir())/'c7-montee-brut.js'
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(js,encoding='utf-8');print('réuni :',len(js))
 subprocess.run(['node',R/'tools/c7_arbre.js',out,C7/'src/js/10-montee.js',RACINES],check=True)
+from c7_attaches import attaches  # anse, battant et crochet communs
+q=C7/'src/js/10-montee.js';q.write_text(attaches(q.read_text(encoding='utf-8')),encoding='utf-8')
 (C7/'images').mkdir(exist_ok=True)
 for n in B:shutil.copyfile(MT/'cuites'/f'{n}.webp',C7/'images'/f'{n}.webp')
