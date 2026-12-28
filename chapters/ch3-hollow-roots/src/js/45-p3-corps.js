@@ -7,9 +7,10 @@ const {rnd,cl,sm,ez,ei,beat}=B3,PI=Math.PI,mix=(a,b,u)=>a+(b-a)*u,m2=(a,b,u)=>[a
 /* ---- matières : ombre, aplat, plan clair, arête de lune ; sillon ---- */
 const EC={s:'#141412',b:'#42372b',l:'#826f50',h:'#ccc6a0',k:'#0c0e0e',g:'#917d59'},      /* écorce proche */
       EO={s:'#101010',b:'#2c2621',l:'#5a4d38',h:'#9b9777',k:'#0a0c0d',g:'#716046'},      /* écorce dans l'ombre du corps */
-      EF={s:'#182b31',b:'#283f43',l:'#40595a',h:'#8baaab',k:'#132429'},      /* écorce du côté lointain, dans la brume */
+      EF={s:'#141615',b:'#29241f',l:'#4b4133',h:'#7f7a63',k:'#0b0e0e',g:'#584d3a'},      /* la même écorce du côté lointain, assombrie : jamais bleue, on la croyait en verre */
       OS={s:'#685a41',b:'#9f9272',l:'#cbc39b',h:'#f6efca',k:'#443928'},      /* os et bois de ramure */
-      OF={s:'#587171',b:'#7b938f',l:'#9db3a5',h:'#c5d8c8',k:'#3c5552'},
+      OF={s:'#40382a',b:'#686049',l:'#8b8468',h:'#aea88a',k:'#2a2419'},      /* le même os, du côté lointain */
+     
       CO={s:'#5e432b',b:'#a77f50',l:'#bb9f77',h:'#dccba4',k:'#392917'},      /* cœur du bois, mis à nu */
       MO={s:'#203923',b:'#3f6d35',l:'#71a749',h:'#a2c66e',k:'#142619'};      /* mousse */
 const SEV=a=>'rgba(172,208,72,'+a+')',SEH=a=>'rgba(240,255,184,'+a+')',CHA=a=>'rgba(255,178,92,'+a+')';
@@ -240,7 +241,12 @@ function creux(c,S,t){fil(c,CREUX,'#07090b');const b=.10+.10*beat(t)+.5*(S.vein|
 const CREUX=spc([[8,-226],[-34,-206],[-44,-150],[-30,-100],[8,-74],[44,-100],[60,-150],[52,-206]],5);
 function moignon(c,x,y){c.save();c.translate(x,y);fil(c,[[-9,4],[-12,-10],[-6,-6],[-3,-17],[2,-7],[7,-12],[9,4]],OS.b);fil(c,[[0,4],[2,-7],[7,-12],[9,4]],OS.s);tr(c,[[-12,-10],[-6,-6],[-3,-17],[2,-7],[7,-12]],CO.h,1.2);c.restore()}
 /* mousses pendantes d'une ramure : fils à trois points, balancés avec retard */
-function pendants(c,G,t,m,k,w,far){const p=w?{b:'#594834',l:'#806a4c'}:far?{b:'#375a46',l:'#507961'}:{b:'#477638',l:'#7ca650'};c.lineCap='round';G.mo.forEach((q,i)=>{const L=q.L,d=pend(m,k+i,(m.hx||0),t,q.ph,L),a=q.p;for(let j=0;j<2;j++){const o=j*4-1,l=L*(1-j*.35);tr(c,sp([[a[0]+o,a[1]],[a[0]+o+d[0],a[1]+l*.55],[a[0]+o+d[1],a[1]+l]],4),j?p.l:p.b,j?1.5:2.4)}})}
+/* lianes : la ronce commune (LB.matiere.ronce), cuite en trois brins, verte ou sèche, proche ou lointaine. Posée en tranches qui se courbent : elle pend toujours vers le sol, rot = de combien son support a tourné */
+const LIA=[['#1c2a14','#36501f','#5f8232','#8fb04a','#c2d67c'],['#221b12','#44372a','#6f5b41','#998160','#c0ab86']],LH=56,LN=5;
+const pendSpr=(i,w,far)=>spr(-16,-10,16,LH+4,c=>{/* elle passe par-dessus le bois avant de retomber : jamais un bout scié */const P=sp([[-11,9],[-12,-3],[-6,-11],[2,-9]],3).slice(0,-1);for(let k=1;k<=18;k++){const u=k/18;P.push([Math.sin(u*(5+i)+i*2)*9*u*(1.3-u),u*LH*2])}c.scale(.5,.5);LB.matiere.ronce(c,P,4.4,{w1:1.2,ton:LIA[w],seed:7+i*5,t:i*1.7});if(far){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(12,16,14,.42)';c.fillRect(-60,-20,120,200)}},3);
+function pendre(c,a,L,d,i,w,far,rot){const k=(w?2:0)+(far?1:0),A=SP.lia[k]||(SP.lia[k]=[]),s=A[i%3]||(A[i%3]=pendSpr(i%3,w?1:0,far)),q=L/LH,g=q<.7?.7:q,n=LN,H=s.e.height/n,h=s.h/n,X=u=>u*(3.31*d[0]-.82*d[1])+u*u*(1.82*d[1]-3.31*d[0]);
+  c.save();c.translate(a[0],a[1]);if(rot)c.rotate(-rot);for(let j=0;j<n;j++){const y=(s.y0+h*j)*q,e=h*q,x0=X(j/n),x1=X((j+1)/n);c.save();c.transform(g,0,(x1-x0)/e,1,x0-(x1-x0)/e*y,0);c.drawImage(s.e,0,H*j,s.e.width,H,s.x0,y,s.w,e+.4);c.restore()}c.restore()}
+function pendants(c,G,t,m,k,w,far,rot){G.mo.forEach((q,i)=>pendre(c,q.p,q.L*1.45,pend(m,k+i,(m.hx||0),t,q.ph,q.L),i,w,far,rot))}
 /* sève : fissures nettes qui suivent les racines ; le flux court dedans au pas de la berceuse */
 const VS=RAC.slice(2,6).concat(LEV).map(([Q],i)=>sp(Q.map(q=>[q[0]+(i%2?3:-3),q[1]]),8));
 function flux(c,P,a,t,ph,w){if(a<.03)return;const n=P.length;c.lineCap='round';tr(c,P,SEV(a*.55),w);const u=((t/.9+ph)%1.3),i0=Math.max(0,Math.floor((u-.22)*n)),i1=Math.min(n-1,Math.floor(u*n));if(i1-i0>1){const Q=P.slice(i0,i1+1);tr(c,Q,SEV(a),w*1.9);tr(c,Q,SEH(a),w*.8)}}
@@ -327,9 +333,29 @@ function* bakeCerf(s){
   yield;s.mach=spr(-100,30,10,84,c=>{const Q=spc([[-91,58],[-88,67],[-74,70],[-52,63],[-28,58],[-8,46],[-10,38],[-30,46],[-56,54],[-76,60]],5);forme(c,Q,EC.b,[[Q.map(q=>[q[0]+3,q[1]+6]),EC.s]],null);tr(c,[[-89,59],[-76,61],[-56,55],[-30,47]],OS.b,2);for(let i=0;i<4;i++)fil(c,[[-85+i*6,60],[-83+i*6,55.5],[-81+i*6,60.5]],OS.l)},1.9);
   const or_=(p,pi)=>spr(-10,-34,58,22,c=>{const Q=spc([[-4,4],[4,-10],[22,-20],[42,-22],[54,-20],[44,-8],[28,4],[8,10]],5);forme(c,Q,p.b,[[spc([[2,2],[12,-7],[28,-14],[46,-18],[34,-6],[18,3]],4),pi],[[[-4,4],[4,-10],[22,-20],[54,-20],[30,-17],[10,-6]],p.l]],p.h,1.3)},1.9);
   yield;s.or=or_(EC,'#0b0d0d');s.orF=or_(EF,'#0b1313');
+  yield;s.lia=[];s.gen=[noeud(1,0),noeud(0,0),noeud(1,1),noeud(0,1)];s.sab=[sabot(0),sabot(1)];
   yield;s.cN=ram([-12,-14],-1,1.05,26,.88,1.12);s.cF=ram([8,-18],1,.72,34,.84,1.0);s.cN2=ram([-12,-14],-1,1.05,26,.88,1.12,1);s.cF2=ram([8,-18],1,.72,34,.84,1.0,1);
   yield;s.rN=ramSpr(s.cN,OS);s.rF=ramSpr(s.cF,OF);s.rN2=ramSpr(s.cN2,OS);s.rF2=ramSpr(s.cF2,OF)}
 
+/* AJOUT À CHOISIR par Kevin (28 déc. 2026) : la queue, courte, en racines, qui dépasse de la croupe. false = comme avant, cachée derrière la cuisse */
+const QUEUE=false;
+const queueSpr=()=>spr(-10,-12,40,62,c=>{const B=(Q,W,p,s)=>rub(c,sp(Q,6),W,p,{n:1,seed:s,li:.75,sec:1});B([[-2,0],[12,2],[22,18],[21,46]],[8,8,6,.5],EO,5);B([[-2,-4],[14,-4],[27,12],[30,40]],[7,8,6.5,.5],EC,6);B([[0,-2],[10,3],[17,18],[14,38]],[5,5.5,4.5,.4],EC,7);
+  for(const [x,y,l,a]of[[21,24,26,.18],[27,26,28,-.05],[16,24,20,.3],[24,30,28,.05]])fus(c,sp([[x,y],[x-Math.sin(a)*l*.4,y+l*.5],[x-Math.sin(a)*l,y+l]],5),4,x>22?EC.l:EO.b);mousse(c,13,-3,22,7,58)},2.4);
+function queue(c,q,a){const s=SP.que||(SP.que=queueSpr());c.save();c.translate(q[0]+3,q[1]-4);c.rotate(a-.22);c.scale(1.15,1.15);put_(c,s);c.restore()}
+/* le noeud d'une articulation : une loupe du bois, plus large que la patte, dont les deux bouts s'effilochent dans l'écorce ; av : genou (il bombe devant), sinon jarret (il pointe derrière) */
+const GAM=[['#0c0e0e','#1a1713','#42372b','#826f50','#a8956d','#ccc6a0'],['#0a0c0c','#141311','#29241f','#4b4133','#665b46','#7f7a63']];
+const noeud=(av,far)=>spr(-24,-32,26,32,c=>{const D=av?[[-9.5,9.5],[-13,11],[-15.5,11.5],[-13.5,11],[-9,9]]:[[-9,9.5],[-11,14],[-11,17.5],[-10.5,13],[-8.5,8.5]],e=(u,i)=>wat(D.map(q=>q[i]),u),P=(u,v)=>[mix(e(u,0),e(u,1),v),-27+54*u];
+  LB.bois.de({bois:GAM[far?1:0],fer:GAM[0]}).planche(c,P,64,30,.46,av?3:8,{j:1,noeud:0,bom:1.3});
+  /* le coeur du noeud : l'aubier qui bombe, couché dans le fil, fendu en long ; pas de cerne fermé, il ferait un oeil */const x=av?-3:4,b=far?EF:EC,L=(q,w,f)=>fus(c,sp(q.map(z=>[x+z[0],z[1]]),5),w,f);
+  L([[1,-17],[-1.5,-8],[-1,2],[2,15]],13,b.b);L([[-1.5,-15],[-4,-7],[-3.4,2],[-.5,11]],6.5,b.l);L([[-3.5,-12],[-5.8,-5],[-5,3]],2.4,b.h);L([[3.4,-15],[6,-6],[5,4],[3,13]],3.4,b.s);L([[1.5,-10],[-.4,-4],[.8,2],[2.4,8]],1.9,b.k);L([[2.6,-7],[1.6,-3],[2.4,2]],1.2,b.g);
+  c.globalCompositeOperation='destination-out';for(const s of[-1,1])for(let i=0;i<8;i++){const x=-20+i*5.4,h=6+9*(((i*37+(s>0?11:0))%7)/7);fil(c,[[x-.6,s*33],[x+2.6,s*(27-h)],[x+6,s*33]],'#000')}},3);
+/* le sabot : deux onglons séparés par une fente, la couronne d'écorce au-dessus, les deux ergots derrière ; mêmes tons que la patte */
+const sabot=far=>spr(-26,-26,22,4,c=>{const p=far?EF:EC,u=far?['#0c0e0e','#1d1a16','#40372b','#6d634b']:['#0a0b0b','#26211a','#5b4e3a','#a2946f'];
+  for(const [x,y,z]of[[11,-15,1],[14.5,-12.5,.8]])forme(c,spc([[x-3*z,y-3*z],[x+2*z,y-2*z],[x+4*z,y+5*z],[x,y+4*z]],4),u[1],[[[[x-3*z,y-3*z],[x+1*z,y-3*z],[x+1*z,y+3*z],[x-2*z,y+2*z]],u[2]]],u[3],.7);
+  const o=(d,f,l)=>{const F=sp([[d-9,-13.5],[d-13,-8],[d-19,-1.8],[d-19.4,0]],4).concat([[d+2,0]],sp([[d+7,-1],[d+7.5,-7],[d+6,-13]],4));forme(c,F,f,[[[[d-1,-15],[d+9,-15],[d+9,1],[d+2,1]],u[0]],[sp([[d-9,-14],[d-12.4,-8],[d-18,-1],[d-13,-1.4],[d-8,-7],[d-5,-14]],3),l]],u[3],1);
+    /* stries de la corne */for(let i=0;i<3;i++)fus(c,sp([[d-6+i*3.4,-11],[d-8.5+i*3.2,-6],[d-11+i*3,-1.5]],4),1,u[0])};
+  o(-3.5,u[1],u[2]);/* la fente */fil(c,[[-9,-13],[-5,-13],[-9.5,-4],[-13.4,.3],[-18.5,.3],[-12.6,-6]],'#060808');o(4,u[1],u[2]);
+  /* couronne : l'écorce déborde en franges sur la corne */const T=[[-13.5,-13],[-10,-19],[-1,-21],[9,-19],[12.5,-13]],B=[[10,-10.5],[7.5,-13],[4,-9],[1,-12.4],[-3,-8.6],[-6,-12.2],[-10,-9.4]];forme(c,sp(T,4).concat(B),p.b,[[sp(T,4).concat([[4,-14],[-4,-13],[-9,-11.5]]),p.l],[[[3,-22],[14,-20],[13,-8],[6,-12]],p.s]],p.h,1)},3);
 const ik2=(A,B,l1,l2,bd)=>{let dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)||1;const dd=Math.max(Math.abs(l1-l2)+2,Math.min(d,l1+l2-.6)),a=(l1*l1-l2*l2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,l1*l1-a*a)),ux=dx/d,uy=dy/d;return{K:[A[0]+ux*a-uy*h*bd,A[1]+uy*a+ux*h*bd],F:[A[0]+ux*dd,A[1]+uy*dd]}};
 /* une jambe : du haut du membre au sabot, d'un seul tenant ; le sabot fendu mord le sol, son ombre reste dessous quand il se lève */
 function jambe(c,D,A,F,S,t,sol,pli){const pp=D.pp||(D.far?EF:EC),lv=cl(-(F[1]-sol)/40,0,1),pa=mix(.34,-1.0,Math.min(1,lv*1.5+(pli||0))),q=23,f=[F[0]+Math.sin(pa)*q,F[1]-Math.cos(pa)*q-3],R=ik2(A,f,D.L[0],D.L[1],D.av?1:-1),K=R.K;f[0]=R.F[0];f[1]=R.F[1];
@@ -339,13 +365,11 @@ function jambe(c,D,A,F,S,t,sol,pli){const pp=D.pp||(D.far?EF:EC),lv=cl(-(F[1]-so
   rub(c,sp([[f[0]+3,f[1]-3],[f[0]+10,f[1]+5],[f[0]+13,f[1]+15]],4),[4*k,3*k,.4],D.far?EF:EO,{li:.7});
   const P=sp([A,a1,K,a2,f,[(f[0]+H[0])/2,(f[1]+H[1])/2]],7),W=(D.av?[25,19,12.5,11.4,8.2,7,8.8,7.2]:[27,20,13,12.2,8.4,7.6,9,7.4]).map(x=>x*k);
   const G=rub(c,P,W,pp,{n:D.far?1:2,seed:D.av?71:72,nl:D.far?0:1,li:.66,sh:.85,rim:D.far?.8:1.15,warm:!D.far&&D.av?.26:0,sec:1});
-  /* genou et jarret : une plaque d'écorce posée sur l'articulation */
-  {const an=Math.atan2(f[1]-A[1],f[0]-A[0])-PI/2;c.save();c.translate(K[0],K[1]);c.rotate(an);c.scale(k,k);if(D.av){fil(c,spc([[-11,-13],[0,-17],[9,-11],[8,9],[-2,15],[-12,8]],3),pp.b);fil(c,spc([[-10,-12],[0,-16],[8,-10],[4,-2],[-6,0],[-11,-4]],3),pp.l);if(!D.far)tr(c,[[-10,-12],[0,-16.5],[8.5,-10]],pp.h,1.2)}
-    else{fil(c,spc([[4,-15],[15,-10],[16,0],[7,12],[-4,8],[-3,-8]],3),pp.b);fil(c,spc([[4,-14],[14,-10],[15,-2],[7,1],[1,-4]],3),pp.l);if(!D.far)tr(c,[[4,-14.6],[14,-10],[15.6,-1]],pp.h,1.2)}c.restore()}
+  /* genou et jarret : un noeud du bois (LB.bois), ses fibres se perdent dans celles de la patte */
+  {const an=Math.atan2(f[1]-A[1],f[0]-A[0])-PI/2;c.save();c.translate(K[0],K[1]);c.rotate(an);c.scale(k,k);put_(c,SP.gen[(D.av?0:1)+(D.far?2:0)]);c.restore()}
   if(!D.far&&S.vein>.04&&G){const Q=[];for(let i=2;i<G.n-2;i++)Q.push(G.at(i,.1+Math.sin(i*.6)*.3));flux(c,Q,S.vein*.8,t,D.av?.2:.6,1.4)}
   /* sabot fendu */
-  c.save();c.translate(H[0],H[1]);c.rotate((pa-.34)*.75);c.scale(k,k);const co=D.far?['#0c1616','#1a2a28','#3d574e']:['#0b0c0d','#221f1a','#706549'];
-  fil(c,[[-1,-11],[9,-11],[10,0],[-2,0]],co[0]);fil(c,[[-9,-10],[1,-11],[0,0],[-15,0],[-14,-3]],co[1]);fil(c,[[-9,-10],[-4,-10.6],[-9,-3],[-14,-3]],co[2]);fil(c,spc([[-10,-9],[-7,-14],[2,-15],[10,-13],[10,-8],[0,-7]],3),pp.b);tr(c,[[-9,-11],[-5,-14.4],[3,-15]],D.far?pp.l:pp.h,1.1);c.restore();
+  c.save();c.translate(H[0],H[1]);c.rotate((pa-.34)*.75);c.scale(k,k);put_(c,SP.sab[D.far?1:0]);c.restore();
   return R}
 
 /* appuis : un sabot posé ne glisse pas. Quand la pose le veut ailleurs, il fait un pas (il se lève, passe, se pose), un à la fois par paire. m.f en coordonnées du monde. */
@@ -385,7 +409,7 @@ function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0()
   m.hx=S.x+bx*S.sc;
   const vif=S.sec===0||S.ghost||fig||S.gal>0||S.run||S.lie||c.globalAlpha<1||m.dt>.05,pf=[F.hf,F.ff,F.hn,F.fn],mwz=S.pal>=4;
   /* queue */
-  {const q=tb([166,-264]),d=pend(m,'q',q[0],t,2,30),w=Math.max(0,Math.sin(t*.9))**8*Math.sin(t*22)*7;rub(c,sp([q,[q[0]+13+d[0]*.3+w*.4,q[1]+8],[q[0]+15+d[1]*.4+w,q[1]+34]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
+  {const q=tb([166,-264]),d=pend(m,'q',q[0],t,2,30),w=Math.max(0,Math.sin(t*.9))**8*Math.sin(t*22)*7;if(QUEUE)queue(c,q,-(d[1]*.4+w)/42);else rub(c,sp([q,[q[0]+13+d[0]*.3+w*.4,q[1]+8],[q[0]+15+d[1]*.4+w,q[1]+34]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
   /* le fond du cerf : ombres, jambes lointaines, torse */
   VITE=S.gal>0;const oT=tb([0,-300]),xT=tb([100,-300]),yT=[0,br*2.2*1.2];
   const fond=c=>{
@@ -436,7 +460,7 @@ function tronc2(c,S,t,m,tb,br,fl){const T=Q=>Q.map(tb),b=br*2.2,mw=S.pal>=4;
     for(const [x,y,a] of[[-40,-22,3.5],[-12,-46,4.5],[32,-42,5.3],[42,28,.5],[-30,38,2.3]]){c.save();c.translate(x,y);c.rotate(a);fil(c,[[-2,-6],[15,0],[-2,6]],CO.b);fil(c,[[-2,-6],[15,0],[0,-1]],CO.l);c.restore()}
     c.restore()}
   if(S.bloom>0){const r=rnd(909);for(let i=0;i<7;i++){const x=-92+i*30+r()*12,q=tb([x,-315+(x>-40?14:4)]);poser(c,q[0],q[1],.62*cl(S.bloom*1.6-r()*.5,0,1),r()*6+Math.sin(t+i)*.06,i%3,S.pal>=4)}}
-  for(let i=0;i<7;i++){const x=-96+i*27,a=tb([x,x<-30?-164+b:mix(-176,-204,(x+30)/110)]),L=18+((i*37)%19),d=pend(m,'v'+i,m.hx,t,i*1.7,L);rub(c,sp([[a[0],a[1]-4],[a[0]+d[0],a[1]+L*.5],[a[0]+d[1],a[1]+L]],3),[3,2.2,.3],i%3?EO:(S.pal>=4?WMO:MO),{li:.7})}
+  for(let i=0;i<7;i++){const x=-96+i*27,a=tb([x,x<-30?-164+b:mix(-176,-204,(x+30)/110)]),L=18+((i*37)%19),d=pend(m,'v'+i,m.hx,t,i*1.7,L);if(i%3===0){pendre(c,[a[0],a[1]-5],L*1.5,d,i,S.pal>=4,0,0);continue}rub(c,sp([[a[0],a[1]-4],[a[0]+d[0],a[1]+L*.5],[a[0]+d[1],a[1]+L]],3),[3,2.2,.3],EO,{li:.7})}
   /* sève le long des racines maîtresses */
   const v=Math.max(S.vein,S.pal>=4?.34:S.pal>=3?.24:.08);if(CF3.nc()<3)flux(c,T(sp([[-120,-296],[-50,-300],[10,-290],[60,-288],[120,-292],[160,-262]],7)),v,t,0,1.5);flux(c,T(sp([[-150,-240],[-140,-200],[-90,-178],[-10,-186],[70,-206]],7)),v,t,.45,1.5)}
 const WMO={s:'#28231b',b:'#594834',l:'#856f4e',h:'#9f9070',k:'#191713'};
@@ -467,7 +491,7 @@ function encolure(c,S,t,m,tb,an,hd,br,ep,vif){const n0=tb(N0),ca=Math.cos(an),sa
   const gr=S.grow>.5,rN=gr?SP.rN2:SP.rN,rF=gr?SP.rF2:SP.rF,cN=gr?SP.cN2:SP.cN,cF=gr?SP.cF2:SP.cF,w=S.pal>=4;
   c.save();c.translate(J[0],J[1]);c.rotate(ha);c.scale(HSC,HSC);
   if(S.tour!=null&&(S.tour<1||S.pousse<1)){enTour(c,S,t);c.restore();return}
-  m.hx=mx;put(c,rF);if(S.moss)pendants(c,cF,t,m,'f',w,1);fleurs(c,cF,t,S,1);
+  m.hx=mx;put(c,rF);if(S.moss)pendants(c,cF,t,m,'f',w,1,ha);fleurs(c,cF,t,S,1);
   /* oreilles : elles battent, se couchent quand il charge ou souffre */
   const fk=Math.max(0,Math.sin(t*.83+1))**14*Math.sin(t*30)*.3,ear=res(m,'e',S.ear||(S.neck<-.5?.8:0),12,.5);
   c.save();c.translate(10,-14);c.rotate(-.42+ear*.75);c.scale(.8,.8);put(c,SP.orF);c.restore();
@@ -477,7 +501,7 @@ function encolure(c,S,t,m,tb,an,hd,br,ep,vif){const n0=tb(N0),ca=Math.cos(an),sa
   const ea=S.eyes*B3.blink(t+.7);if(S.regard)S.regard(c.getTransform(),ea);   /* dessiné à contre-jour (outro du Chapitre II) : l'appelant pose les yeux lui-même */
   else{oeil(c,-37,15,1,ea,false,S.trail);c.globalAlpha=1;oeil(c,-50,-1,.55,ea*.85,false,S.trail*.6)}
   c.save();c.translate(12,-6);c.rotate(-.08+ear*.7+fk);c.scale(.95,.95);put(c,SP.or);c.restore();
-  if(!S.antN){put(c,rN);if(S.moss)pendants(c,cN,t,m,'n',w,0);fleurs(c,cN,t,S,0)}else moignon(c,-12,-14);
+  if(!S.antN){put(c,rN);if(S.moss)pendants(c,cN,t,m,'n',w,0,ha);fleurs(c,cN,t,S,0)}else moignon(c,-12,-14);
   /* repère du monde des fleurs : le vortex les prend là où elles sont */
   if(!S.ghost&&t!==0){const M=[S.sc*ch,S.sc*sh,S.x+J[0]*S.sc,S.y+J[1]*S.sc];BM.on=t;BM.list=cN.fl.concat(cF.fl).map(f=>({k:f.k,x:M[2]+f.p[0]*M[0]-f.p[1]*M[1],y:M[3]+f.p[0]*M[1]+f.p[1]*M[0],s:f.s}))}
   c.restore()}
@@ -718,7 +742,7 @@ function epauleC(c,tb,K0,k){const q=(x,y)=>tb([x,y]),K=[K0[0]+34*k,K0[1]+16*k],z
 function cerf(c,v,t,o){o=o||{};nd();v=Math.max(.9,v);const P=pose(v,t),r=P.r,ve=P.seve,L=[T.l1,T.l2,T.l3].map(a=>cl((v-a)/.22,0,1));
   const S={t,sec:0,pal:4,vein:ve,eyes:P.yeux,open:1,bloom:0,grow:1,trail:0,lanternGone:v>=T.l1,liens:v>=T.l1?L:null,gal:0,sc:.84,x:700,lie:0,moss:0};
   c.save();c.translate(700,498);c.scale(.84,.84);ombre(c,P);petalesFin(c,v,false);
-  {const q=P.tb([166,-264]),w=P.queue+Math.sin(t*1.1)*3*(1-r);rub(c,sp([q,[q[0]+13+w*.4,q[1]+8+r*6],[q[0]+15+w+r*22,Math.min(6,q[1]+34+Math.abs(w)*-.4)]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
+  {const q=P.tb([166,-264]),w=P.queue+Math.sin(t*1.1)*3*(1-r);if(QUEUE)queue(c,q,-w/42-.35*r);else rub(c,sp([q,[q[0]+13+w*.4,q[1]+8+r*6],[q[0]+15+w+r*22,Math.min(6,q[1]+34+Math.abs(w)*-.4)]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
   const N=pattes(c,P,S,0),F=pattes(c,P,S,1),dv=r>.4;
   if(!dv){F.h();F.f()}
   racines(c,P);ventre(c,P);
