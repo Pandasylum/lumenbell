@@ -252,7 +252,7 @@ Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
 **La tour V, désertée, « Perdue »**, cendre sur la neige. Gris argenté. Thème : un serment rompu par amitié, et premier signe qu'il peut l'être. Cendre froide partout : ni feu, ni flamme, ni braise (réservés au Colosse, I). Aucun parasite au V.
 
 - **L'Argenté** (EN The Silvered) : dernier gardien de la tour V, vieux et vivant, nommé d'après la couleur de sa lanterne. Jamais appelé « Veilleur » à l'écran, pour ne pas le confondre avec le héros : les cartes disent « le vieil homme ».
-- **La Liée : la Désenchaînée** (EN The Unchained, « she »). Une femme (Kevin, 27 déc. 2026). Géante déjà transformée, armure fondue dans la cendre durcie, de la même forme que la tenue du héros en plus grand. Yeux gris pâle, traîne de cendre. Arme : la barre de fer arrachée au mur de sa chaîne. Lanterne vide.
+- **La Liée : la Désenchaînée** (EN The Unbound, « she »). Une femme (Kevin, 27 déc. 2026). Géante déjà transformée, armure fondue dans la cendre durcie, de la même forme que la tenue du héros en plus grand. Yeux gris pâle, traîne de cendre. Arme : la barre de fer arrachée au mur de sa chaîne. Lanterne vide.
 - **Cendre-Argent** (EN Silvergrave) : forme II de la phase III, l'union des deux. La silhouette de L'Argenté apparaît en lumière dans la cendre de la Désenchaînée et frappe avec elle. Sa lueur pulse : c'est un Lumen vivant.
 
 **Fragment principal.** Deux lanternes, un seul lit, au gros plan de l'outro. Un Veilleur vivant a volontairement libéré une ancienne camarade ; ce qui reste tu : qui a libéré qui.
