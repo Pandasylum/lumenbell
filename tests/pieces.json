@@ -249,6 +249,11 @@
    "mots": "le reste oui",
    "decision": "docs/decisions/2026-12-27-mains-personnages.md"
   },
+  "chapters/ch3-hollow-roots/src/js/80-cine.js#tourN": {
+   "date": "2026-12-27",
+   "mots": "tout ce qui est proposé est parfait",
+   "decision": "docs/decisions/2026-12-28-c3-salles.md"
+  },
   "chapters/ch6-the-breach/src/js/18-elements.js#foyer6": {
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
