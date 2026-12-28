@@ -259,7 +259,10 @@ LB.lang={cur:'en',change:[],
   init(){let l='en';try{const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^fr/i.test(nl))l='fr'}catch(e){}
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l);LB.lang.change.forEach(f=>f())}};
-LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB._=(en,fr)=>LB.elle(LB.lang.cur==='fr'?fr:en);
+LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de la Veilleuse',Du:'De la Veilleuse',au:'à la Veilleuse',Au:'À la Veilleuse'};
+  const f=s=>typeof s!=='string'||!LB.heroine()?s:M.get(s)||(s.includes('Veilleur')?s.replace(/(^|[^A-Za-zÀ-ÿ])([LldDaA][eu]) Veilleur(?![A-Za-zÀ-ÿ])/g,(t,a,b)=>a+(NOM[b]?NOM[b]:b+' Veilleur')):s);
+  f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
   const sets=new Map();let scr=null,suit=null;
@@ -7907,7 +7910,7 @@ return{
 const VEIL=(()=>{
 const T_={vue:[250,260],pied:[122,246],eclat:.5,garde:.35,dpr:2};   
 let fin=null,des=0,boucle=0,B=[],bascule=-9,vise=null;
-const noms=()=>[LB._('The Watcher, a man','Le Veilleur'),LB._('The Watcher, a woman','La Veilleuse')];
+const noms=()=>LB.lang.cur==='fr'?['Le Veilleur','La Veilleuse']:['The Watcher, a man','The Watcher, a woman'];   
 function peins(){const g=$('gateVeil');if($('gate').hidden||g.hidden)return;const t=LB.motion.reduced()?0:performance.now()/1000;
   B.forEach((b,i)=>{const cv=b.firstChild,on=!b.classList.contains('ghost'),r=cv.getBoundingClientRect(),d=Math.min(T_.dpr,LB.dpr),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w)return;
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext('2d'),k=w/T_.vue[0];c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,...T_.vue);

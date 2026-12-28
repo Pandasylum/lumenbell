@@ -172,7 +172,10 @@ LB.lang={cur:'en',change:[],
   init(){let l='en';try{const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^fr/i.test(nl))l='fr'}catch(e){}
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l);LB.lang.change.forEach(f=>f())}};
-LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB._=(en,fr)=>LB.elle(LB.lang.cur==='fr'?fr:en);
+LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de la Veilleuse',Du:'De la Veilleuse',au:'à la Veilleuse',Au:'À la Veilleuse'};
+  const f=s=>typeof s!=='string'||!LB.heroine()?s:M.get(s)||(s.includes('Veilleur')?s.replace(/(^|[^A-Za-zÀ-ÿ])([LldDaA][eu]) Veilleur(?![A-Za-zÀ-ÿ])/g,(t,a,b)=>a+(NOM[b]?NOM[b]:b+' Veilleur')):s);
+  f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
   const sets=new Map();let scr=null,suit=null;
@@ -5696,6 +5699,12 @@ function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(
 let S={dk:'normal',key:'normal',d:DIFFS.normal,mode:'menu',paused:false,fall:[],th:[],part:1,wd:{},sps:[],arr:[-99,-99,-99,1e9,1e9,1e9,1e9,1e9,1e9],ga:1};
 LB.feats.busy=()=>['intro','trans','ko'].includes(S.mode);   // cloche de haut fait (31-feats.js) : attend la fin des cinématiques du chapitre
 let gt=0;
+LB.elle.mots([["Dans cette forêt, aucun son ne porte bien loin. Les derniers sons du Veilleur se perdent parmi les arbres, comme ceux des égarés avant lui.",
+   "Dans cette forêt, aucun son ne porte bien loin. Les derniers sons de la Veilleuse se perdent parmi les arbres, comme ceux des égarés avant elle."],
+  ["In this forest, no sound carries far. The Watcher's last sounds fade among the trees, as the sounds of the lost ones did before him.",
+   "In this forest, no sound carries far. The Watcher's last sounds fade among the trees, as the sounds of the lost ones did before her."],
+  ["The Watcher relights the tower's lantern with the flame from his own. The same flame now burns in both.",
+   "The Watcher relights the tower's lantern with the flame from her own. The same flame now burns in both."]]);
 const PULSE=.45;
 const REL=LB.HERO_T.release;
 const FAT=()=>REL.fatigue[S.dk];      

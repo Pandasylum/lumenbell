@@ -210,7 +210,10 @@ LB.lang={cur:'en',change:[],
   init(){let l='en';try{const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^fr/i.test(nl))l='fr'}catch(e){}
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l);LB.lang.change.forEach(f=>f())}};
-LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB._=(en,fr)=>LB.elle(LB.lang.cur==='fr'?fr:en);
+LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de la Veilleuse',Du:'De la Veilleuse',au:'à la Veilleuse',Au:'À la Veilleuse'};
+  const f=s=>typeof s!=='string'||!LB.heroine()?s:M.get(s)||(s.includes('Veilleur')?s.replace(/(^|[^A-Za-zÀ-ÿ])([LldDaA][eu]) Veilleur(?![A-Za-zÀ-ÿ])/g,(t,a,b)=>a+(NOM[b]?NOM[b]:b+' Veilleur')):s);
+  f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
   const sets=new Map();let scr=null,suit=null;
@@ -5800,6 +5803,42 @@ const RK=[PX+70,DECK-165],RK_S=[PX+330,-70];
 
 let G=null;
 
+LB.elle.mots([["The Watcher takes his post on the bridge. The Colossus arrives.",
+   "The Watcher takes her post on the bridge. The Colossus arrives."],
+  ["Écrasé sur la pierre.",
+   "Écrasée sur la pierre."],
+  ["Frappé par le marteau.",
+   "Frappée par le marteau."],
+  ["Brûlé par le souffle de flamme.",
+   "Brûlée par le souffle de flamme."],
+  ["Touché.",
+   "Touchée."],
+  ["Fury blocked. The Watcher raises his lantern.",
+   "Fury blocked. The Watcher raises her lantern."],
+  ["The Watcher raises his lantern.",
+   "The Watcher raises her lantern."],
+  ["Terrassé au fond de la Fonderie. Défaite.",
+   "Terrassée au fond de la Fonderie. Défaite."],
+  ["Terrassé au fond de la Fonderie.",
+   "Terrassée au fond de la Fonderie."],
+  ["Le Veilleur s'effondre au fond de la Fonderie, et sa lumière s'éteint avec lui.",
+   "La Veilleuse s'effondre au fond de la Fonderie, et sa lumière s'éteint avec elle."],
+  ["The Watcher falls at the bottom of the Foundry, and his light goes out with him.",
+   "The Watcher falls at the bottom of the Foundry, and her light goes out with her."],
+  ["Terrassé au sommet du Clocher. Défaite.",
+   "Terrassée au sommet du Clocher. Défaite."],
+  ["Terrassé au sommet du Clocher.",
+   "Terrassée au sommet du Clocher."],
+  ["Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas.",
+   "Le Colosse a atteint le pont. Derrière la Veilleuse, la route des vallées s'enfonce dans la nuit. Elle ne reculera pas."],
+  ["The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back.",
+   "The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. She will not step back."],
+  ["Sur le pont, une seule silhouette : le Veilleur, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec lui.",
+   "Sur le pont, une seule silhouette : la Veilleuse, membre d'un ordre qui protège les Flèches liées. Sa lanterne vit avec elle."],
+  ["On the bridge stands a lone figure: the Watcher, from an order that protects the Bound Spires. His lantern lives and dies with him.",
+   "On the bridge stands a lone figure: the Watcher, from an order that protects the Bound Spires. Her lantern lives and dies with her."],
+  ["À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte.",
+   "À l'aube, lanterne à la main, la Veilleuse s'est mise en route vers la côte."]]);
 const ensureAudio=LB.audio.ensure;
 const SFX_MASTER=.7;
 const say=t=>{el.live.textContent=t};

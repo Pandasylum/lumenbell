@@ -3,7 +3,7 @@
 const VEIL=(()=>{
 const T_={vue:[250,260],pied:[122,246],eclat:.5,garde:.35,dpr:2};   /* vue : largeur et hauteur montrées ; pied : où il se tient ; eclat : durée de la lumière qui couvre l'échange au Hub (s) ; garde : le même appui que la langue ne choisit pas (s) */
 let fin=null,des=0,boucle=0,B=[],bascule=-9,vise=null;
-const noms=()=>[LB._('The Watcher, a man','Le Veilleur'),LB._('The Watcher, a woman','La Veilleuse')];
+const noms=()=>LB.lang.cur==='fr'?['Le Veilleur','La Veilleuse']:['The Watcher, a man','The Watcher, a woman'];   /* pas par LB._ : ici, les deux noms à la fois */
 /* ---- premier lancement ---- */
 function peins(){const g=$('gateVeil');if($('gate').hidden||g.hidden)return;const t=LB.motion.reduced()?0:performance.now()/1000;
   B.forEach((b,i)=>{const cv=b.firstChild,on=!b.classList.contains('ghost'),r=cv.getBoundingClientRect(),d=Math.min(T_.dpr,LB.dpr),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w)return;

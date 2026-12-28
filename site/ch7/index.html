@@ -200,7 +200,10 @@ LB.lang={cur:'en',change:[],
   init(){let l='en';try{const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^fr/i.test(nl))l='fr'}catch(e){}
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l);LB.lang.change.forEach(f=>f())}};
-LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB._=(en,fr)=>LB.elle(LB.lang.cur==='fr'?fr:en);
+LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de la Veilleuse',Du:'De la Veilleuse',au:'à la Veilleuse',Au:'À la Veilleuse'};
+  const f=s=>typeof s!=='string'||!LB.heroine()?s:M.get(s)||(s.includes('Veilleur')?s.replace(/(^|[^A-Za-zÀ-ÿ])([LldDaA][eu]) Veilleur(?![A-Za-zÀ-ÿ])/g,(t,a,b)=>a+(NOM[b]?NOM[b]:b+' Veilleur')):s);
+  f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
   const sets=new Map();let scr=null,suit=null;
@@ -5726,6 +5729,16 @@ function neuf(key,ph,part){const dk=BASE[key]||key,d=LB.diff.use(DIFFS[key]),bd=
 let S;
 const seuils=()=>LB.rageHp(S.bd,S.ph);
 LB.feats.busy=()=>['intro','ko'].includes(S.mode);   
+LB.elle.mots([["At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for him.",
+   "At the top, an old man sits beneath his own portrait. When he sees the Watcher's lantern, he stands up, as if he had been waiting for her."],
+  ["Le Premier pose un genou à terre. Il a trouvé celui qu'il cherche, mais ses mains ne lui obéissent plus.",
+   "Le Premier pose un genou à terre. Il a trouvé celle qu'il cherche, mais ses mains ne lui obéissent plus."],
+  ["At the top of the last tower, beneath the great bell, the Watcher has locked the shadow in his lantern.",
+   "At the top of the last tower, beneath the great bell, the Watcher has locked the shadow in her lantern."],
+  ["Ils ne savent pas qu'un homme est enchaîné là-haut.",
+   "Ils ne savent pas qu'une femme est enchaînée là-haut."],
+  ["They do not know that a man is in chains up there.",
+   "They do not know that a woman is in chains up there."]]);
 const SFX={
   arret:['veilleur-blocage',.7,1],touche:['veilleur-touche',.8,1],casse:['bouclier-brise',.8,1],riposte:['riposte',.6,1],impact:['impact',.8,1],
   foudre:['foudre',.9,1],annonce:['lancer',.5,1],rage:['cri-rage',.8,1],chute:['cri',.8,1],

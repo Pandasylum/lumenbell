@@ -172,7 +172,10 @@ LB.lang={cur:'en',change:[],
   init(){let l='en';try{const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^fr/i.test(nl))l='fr'}catch(e){}
     const v=LB.store.get(LB.key('lang'),null);if(LB.LANGS.includes(v))l=v;return LB.lang.cur=l},
   set(l){if(!LB.LANGS.includes(l))return;LB.lang.cur=l;LB.store.set(LB.key('lang'),l);LB.lang.change.forEach(f=>f())}};
-LB._=(en,fr)=>LB.lang.cur==='fr'?fr:en;
+LB._=(en,fr)=>LB.elle(LB.lang.cur==='fr'?fr:en);
+LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de la Veilleuse',Du:'De la Veilleuse',au:'à la Veilleuse',Au:'À la Veilleuse'};
+  const f=s=>typeof s!=='string'||!LB.heroine()?s:M.get(s)||(s.includes('Veilleur')?s.replace(/(^|[^A-Za-zÀ-ÿ])([LldDaA][eu]) Veilleur(?![A-Za-zÀ-ÿ])/g,(t,a,b)=>a+(NOM[b]?NOM[b]:b+' Veilleur')):s);
+  f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
   const sets=new Map();let scr=null,suit=null;
@@ -5713,6 +5716,24 @@ function fresh(dk){const d=LB.diff.use(DIFFS[dk]);return{dk,d,phase:1,mode:'card
 
 function say(t){$('live').textContent=t}
 
+LB.elle.mots([["Perdu dans la salle des reflets.",
+   "Perdue dans la salle des reflets."],
+  ["Les échos l'ont troublé. Il a suivi une lueur sans ombre, un reflet, et l'eau s'est refermée sur lui.",
+   "Les échos l'ont troublée. Elle a suivi une lueur sans ombre, un reflet, et l'eau s'est refermée sur elle."],
+  ["The echoes confused him. He followed a light with no shadow, a reflection, and the water closed over him.",
+   "The echoes confused her. She followed a light with no shadow, a reflection, and the water closed over her."],
+  ["Terrassé dans la cale.",
+   "Terrassée dans la cale."],
+  ["Emporté dans la rouille, il n'entend plus que le glas de l'Ancien.",
+   "Emportée dans la rouille, elle n'entend plus que le glas de l'Ancien."],
+  ["Dragged down into the rust, he hears nothing but the Elder's bell.",
+   "Dragged down into the rust, she hears nothing but the Elder's bell."],
+  ["Emporté sur les récifs.",
+   "Emportée sur les récifs."],
+  ["La mer emporte le Veilleur, puis le garde.",
+   "La mer emporte la Veilleuse, puis la garde."],
+  ["The sea takes the Watcher and keeps him.",
+   "The sea takes the Watcher and keeps her."]]);
 const ensureAudio=LB.audio.ensure;
 const GUARD_SND={hum:{vol:.3,rate:.4918,in:.15,out:.1}};
 const SND_MAX={'voix-rage':1.6,'ancien-rage':1.6,'phare-rage':1.6,'sansfond-rage':1.8,'voix-cri':.9,fade:.12};
