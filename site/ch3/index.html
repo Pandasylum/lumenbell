@@ -9822,7 +9822,6 @@ function* bakeCerf(s){
   yield;s.cN=ram([-12,-14],-1,1.05,26,.88,1.12);s.cF=ram([8,-18],1,.72,34,.84,1.0);s.cN2=ram([-12,-14],-1,1.05,26,.88,1.12,1);s.cF2=ram([8,-18],1,.72,34,.84,1.0,1);
   yield;s.rN=ramSpr(s.cN,OS);s.rF=ramSpr(s.cF,OF);s.rN2=ramSpr(s.cN2,OS);s.rF2=ramSpr(s.cF2,OF)}
 
-const QUEUE=false;
 const queueSpr=()=>spr(-10,-12,40,62,c=>{const B=(Q,W,p,s)=>rub(c,sp(Q,6),W,p,{n:1,seed:s,li:.75,sec:1});B([[-2,0],[12,2],[22,18],[21,46]],[8,8,6,.5],EO,5);B([[-2,-4],[14,-4],[27,12],[30,40]],[7,8,6.5,.5],EC,6);B([[0,-2],[10,3],[17,18],[14,38]],[5,5.5,4.5,.4],EC,7);
   for(const [x,y,l,a]of[[21,24,26,.18],[27,26,28,-.05],[16,24,20,.3],[24,30,28,.05]])fus(c,sp([[x,y],[x-Math.sin(a)*l*.4,y+l*.5],[x-Math.sin(a)*l,y+l]],5),4,x>22?EC.l:EO.b);mousse(c,13,-3,22,7,58)},2.4);
 function queue(c,q,a){const s=SP.que||(SP.que=queueSpr());c.save();c.translate(q[0]+3,q[1]-4);c.rotate(a-.22);c.scale(1.15,1.15);put_(c,s);c.restore()}
@@ -9881,7 +9880,7 @@ function drawStag(c,S){nd();CTN.b0=c.getTransform();const fig=S.t===0,m=fig?M0()
   const F=appuis(S,m,want);
   m.hx=S.x+bx*S.sc;
   const vif=S.sec===0||S.ghost||fig||S.gal>0||S.run||S.lie||c.globalAlpha<1||m.dt>.05,pf=[F.hf,F.ff,F.hn,F.fn],mwz=S.pal>=4;
-  {const q=tb([166,-264]),d=pend(m,'q',q[0],t,2,30),w=Math.max(0,Math.sin(t*.9))**8*Math.sin(t*22)*7;if(QUEUE)queue(c,q,-(d[1]*.4+w)/42);else rub(c,sp([q,[q[0]+13+d[0]*.3+w*.4,q[1]+8],[q[0]+15+d[1]*.4+w,q[1]+34]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
+  {const q=tb([166,-264]),d=pend(m,'q',q[0],t,2,30),w=Math.max(0,Math.sin(t*.9))**8*Math.sin(t*22)*7;queue(c,q,-(d[1]*.4+w)/42)}
   VITE=S.gal>0;const oT=tb([0,-300]),xT=tb([100,-300]),yT=[0,br*2.2*1.2];
   const fond=c=>{
   if(S.drop<200&&!S.vole){c.fillStyle='rgba(10,28,38,'+.3*(S.ob==null?1:S.ob)+')';c.beginPath();c.ellipse(16+bx,3,186,15,0,0,TAU);c.fill();for(const k in F){const h=cl(-(F[k][1]-JB[k].foot[1])/70,0,1);c.fillStyle='rgba(8,24,34,'+(.55*(1-h))+')';c.beginPath();c.ellipse(F[k][0]-2,JB[k].foot[1]+1.5,(17+10*h)*(JB[k].far?.85:1),4*(1-.4*h),0,0,TAU);c.fill()}}
@@ -10151,7 +10150,7 @@ function epauleC(c,tb,K0,k){const q=(x,y)=>tb([x,y]),K=[K0[0]+34*k,K0[1]+16*k],z
 function cerf(c,v,t,o){o=o||{};nd();v=Math.max(.9,v);const P=pose(v,t),r=P.r,ve=P.seve,L=[T.l1,T.l2,T.l3].map(a=>cl((v-a)/.22,0,1));
   const S={t,sec:0,pal:4,vein:ve,eyes:P.yeux,open:1,bloom:0,grow:1,trail:0,lanternGone:v>=T.l1,liens:v>=T.l1?L:null,gal:0,sc:.84,x:700,lie:0,moss:0};
   c.save();c.translate(700,498);c.scale(.84,.84);ombre(c,P);petalesFin(c,v,false);
-  {const q=P.tb([166,-264]),w=P.queue+Math.sin(t*1.1)*3*(1-r);if(QUEUE)queue(c,q,-w/42-.35*r);else rub(c,sp([q,[q[0]+13+w*.4,q[1]+8+r*6],[q[0]+15+w+r*22,Math.min(6,q[1]+34+Math.abs(w)*-.4)]],5),[8,9,1.4],EC,{n:1,seed:5,li:.8})}
+  {const q=P.tb([166,-264]),w=P.queue+Math.sin(t*1.1)*3*(1-r);queue(c,q,-w/42-.35*r)}
   const N=pattes(c,P,S,0),F=pattes(c,P,S,1),dv=r>.4;
   if(!dv){F.h();F.f()}
   racines(c,P);ventre(c,P);
