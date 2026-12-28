@@ -1916,7 +1916,8 @@ const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLo
 function blesse(c,h){if(!(h>0))return;
   if(!bordB){bordB=document.createElement('canvas');bordB.width=120;bordB.height=68;const x=bordB.getContext('2d'),g=x.createRadialGradient(60,33.75,20,60,33.75,75),n=BLESSE.rgb;
     g.addColorStop(0,'rgba('+n+',0)');g.addColorStop(.55,'rgba('+n+',.35)');g.addColorStop(1,'rgba('+n+',.95)');x.fillStyle=g;x.fillRect(0,0,120,68)}
-  c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,0,0,960,540);c.restore()}
+  const E=c.canvas.id==='c'&&LB.ailes&&LB.ailes.E||0;
+  c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,-E,0,960+2*E,540);c.restore()}
 const touche=(c,d)=>{if(d>=0)blesse(c,BLESSE.h-BLESSE.baisse*d)};
 function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)*LB.access.voile()+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90,teinte:[255,[140,212],60]}};   

@@ -1829,7 +1829,8 @@ const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLo
 function blesse(c,h){if(!(h>0))return;
   if(!bordB){bordB=document.createElement('canvas');bordB.width=120;bordB.height=68;const x=bordB.getContext('2d'),g=x.createRadialGradient(60,33.75,20,60,33.75,75),n=BLESSE.rgb;
     g.addColorStop(0,'rgba('+n+',0)');g.addColorStop(.55,'rgba('+n+',.35)');g.addColorStop(1,'rgba('+n+',.95)');x.fillStyle=g;x.fillRect(0,0,120,68)}
-  c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,0,0,960,540);c.restore()}
+  const E=c.canvas.id==='c'&&LB.ailes&&LB.ailes.E||0;
+  c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,-E,0,960+2*E,540);c.restore()}
 const touche=(c,d)=>{if(d>=0)blesse(c,BLESSE.h-BLESSE.baisse*d)};
 function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba('+N.rgb+','+Math.min(N.max,a*N.k)*LB.access.voile()+')';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}
 const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90,teinte:[255,[140,212],60]}};   
@@ -6800,8 +6801,8 @@ const {banniere,ombre6,planche6,bois6,fibres6,fer6,clou6,JP6:JP,vantaux6,cleMuet
 let H=540,KM=9;const haut=h=>{if(h)H=h;return H},finesse=k=>{KM=k||9};   
 const plein=(f,k)=>{const L=LB.cacheLayer(W+2*AI,H,c=>{c.translate(AI,0);f(c)},{jet:true,k:Math.min(LB.dpr,KM,k||1.500)});L._h=H;return L},
  BANDE=new WeakMap(),bande=L=>{let b=BANDE.get(L);if(b)return b;const q=8,w=Math.ceil(L.width/q),h=Math.ceil(L.height/q),m=document.createElement('canvas');m.width=w;m.height=h;const x=m.getContext('2d',{willReadFrequently:true});x.drawImage(L,0,0,w,h);const D=x.getImageData(0,0,w,h).data,vide=j=>{for(let i=0;i<w;i++)if(D[(j*w+i)*4+3])return false;return true};let u=0,v=h-1;while(u<v&&vide(u))u++;while(v>u&&vide(v))v--;b=[Math.max(0,u-1)*q,Math.min(L.height,(v+2)*q)];BANDE.set(L,b);return b},
- recopie=(c,L,x,y,w,h)=>{if(!c.canvas.isConnected||c.entier6 )return c.drawImage(L,x,y,w,h);const [u,v]=bande(L),k=h/L.height,q=w/L.width,m=c.getTransform();
-  let i=0,j=L.width;if(!m.b&&!m.c&&m.a>0){i=Math.max(0,Math.floor((-m.e/m.a-x)/q/8)*8-8);j=Math.min(L.width,Math.ceil(((c.canvas.width-m.e)/m.a-x)/q/8)*8+8);if(j<=i)return}
+ recopie=(c,L,x,y,w,h)=>{if(!c.canvas.isConnected||c.entier6 )return c.drawImage(L,x,y,w,h);const [u,v]=bande(L),k=h/L.height,q=w/L.width,m=LB.plein.m(c) ;
+  let i=0,j=L.width;if(!m.b&&!m.c&&m.a>0){i=Math.max(0,Math.floor((-m.e/m.a-x)/q/8)*8-8);j=Math.min(L.width,Math.ceil(((LB.plein.w(c)-m.e)/m.a-x)/q/8)*8+8);if(j<=i)return}
   c.drawImage(L,i,u,j-i,v-u,x+i*q,y+u*k,(j-i)*q,(v-u)*k)},
  met=(c,L,dx,dy)=>L._r?c.drawImage(L,L._r[0]+(dx||0),L._r[1]+(dy||0),L._r[2],L._r[3]):recopie(c,L,-AI+(dx||0),dy||0,W+2*AI,L._h||H);
 const rogne=L=>{const q=8,w=Math.ceil(L.width/q),h=Math.ceil(L.height/q),m=document.createElement('canvas');m.width=w;m.height=h;const x=m.getContext('2d',{willReadFrequently:true});x.drawImage(L,0,0,w,h);const D=x.getImageData(0,0,w,h).data;let a=w,b=h,e=-1,f=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(D[(j*w+i)*4+3]>0){if(i<a)a=i;if(i>e)e=i;if(j<b)b=j;if(j>f)f=j}if(e<0)return L;a=Math.max(0,a-1)*q;b=Math.max(0,b-1)*q;const l=Math.min(L.width,(e+2)*q)-a,z=Math.min(L.height,(f+2)*q)-b,s=L.width/(W+2*AI),R=LB.cacheLayer(l,z,c=>c.drawImage(L,-a,-b),{k:1});R._r=[a/s-AI,b/s,l/s,z/s];LB.mem.zero(L);return R};
@@ -10495,7 +10496,7 @@ function fondu6(c){if(!PH)return; if(PH.e&&LB.access.voile()>=1)return eclat6(c)
 function peintC(c,t){const F=S.f,k=c.canvas.width/W,calme=LB.motion.reduced(),sh=calme||!LB.access.get('shake')?0:S.shake;c.setTransform(k,0,0,k,0,0);c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);
   if(!F.p&&!enScene())plan('repos',0);
   if(enScene())peintScene(c);
-  else{PLANS.base(S.ph);TF.cam(c,(HX+BX)/2,HY-110,calme);c.save();c.translate(DEC,0);sansDome();serreDome();C6.rendre(c,F.p,hor(),gt+3,F.av&&{p:F.av.p,t:gt-F.av.t0,al:1-borne((gt-F.av.a)/dureeR(F.av.p))});C6.touche(c,F,gt-S.hurtT);c.restore();if(S.mode==='ko'&&S.sc&&S.sc.X.noir){const X=S.sc.X,k=doux((tScene()-X.de+X.noir)/X.noir);if(k>0){c.fillStyle='rgba(5,3,11,'+k+')';c.fillRect(-300,-80,W+600,H+160)}}}
+  else{PLANS.base(S.ph);TF.cam(c,(HX+BX)/2,HY-110,calme);const bords=LB.ailes.bords(c);c.save();c.translate(DEC,0);sansDome();serreDome();C6.rendre(c,F.p,hor(),gt+3,F.av&&{p:F.av.p,t:gt-F.av.t0,al:1-borne((gt-F.av.a)/dureeR(F.av.p))});C6.touche(c,F,gt-S.hurtT);c.restore();bords(); if(S.mode==='ko'&&S.sc&&S.sc.X.noir){const X=S.sc.X,k=doux((tScene()-X.de+X.noir)/X.noir);if(k>0){c.fillStyle='rgba(5,3,11,'+k+')';c.fillRect(-300,-80,W+600,H+160)}}}
   fondu6(c);TF.braises(c);LB.parfait.draw(c);c.restore();LB.fx.touche(c,gt-S.hurtT);if(S.mode==='play'){if(F.dit)phrase6(c,TXT[S.ph].dit(),gt,F.dit.a,F.dit.b);frise(c);if(LB.help.on()&&!F.k)LB.drawRecoveryBar(c,HX,HY,S.pl)}lecon6()}
 function frise(c){const F=S.f;if(!LB.help.on()||F.k||!F.G)return;const t=hor(),m=[],un=(a,g,w)=>m.push({a,b:a,g,w});
   for(const g of F.G){if(g.res)continue;
