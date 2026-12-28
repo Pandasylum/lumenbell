@@ -1,0 +1,13 @@
+# Le bâton et la tenue du Veilleur : l'or fait partie de l'objet
+
+Kevin, 28 décembre 2026, devant le nouveau bâton : « ça me plait ». Devant les premiers galons cousus de la tenue : « ça fait poser mainteant, pas intégrer ». Devant l'or peint dans le drap : « nickel ».
+
+Planche : `docs/planches/veilleur-tenue-or-peint.jpg`.
+
+- **Bâton** (`shared/js/20-baton.js`) : crosse, bagues, feuilles, douille et talon en vieux laiton forgé, d'une seule pièce avec le bois.
+- **Or sur du tissu** : il est peint dans le drap, avant les ombres et les plis, qui passent dessus. Un croissant ou une bande qui s'amincit, du clair au brun, dont les bouts meurent en pointe ou derrière un bord. Ni cerne, ni reflet, ni couture. Jamais un trait posé à la fin.
+- **Lisières de lumière** (capuche, mantelet, jupe) : des croissants, elles naissent et meurent en pointe.
+- **Boucle, agrafe, épaulières, canons** : formes simples, sans cerne.
+- La règle vaut pour tout or posé sur du tissu dans le jeu ; `LB.laiton` reste pour le métal et `LB.joyau` pour les pierres.
+- Même dessin pour toutes les poses (demi-tour, dos, volte, saut, chute), et la même manière pour le lin de Vharos jeune.
+- Le symbole de la tunique n'a pas changé. Aucun temps, aucune portée, aucun PV changé.
