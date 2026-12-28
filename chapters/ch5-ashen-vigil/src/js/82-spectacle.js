@@ -43,7 +43,7 @@ const FONDU=.26,fonduAv=(c,d,f)=>{if(d>=FONDU)return;const o=toile5(9,c);o.setTr
 function rendreFilm(c,E,T,amb){const A=E.av;if(!A)return suiteFilm(c,E,T,amb);if(T<A.fin)return A.joue(c,T,amb);suiteFilm(c,E,T-A.dec,amb);fonduAv(c,T-A.fin,o=>A.joue(o,T,amb))}
 function suiteFilm(c,E,T,amb){FILM5=1;plans(E);const vo=E.voute!=null?E.voute:-34;/* d'où tombe la cendre de la voûte ; phase III : 58 */POUS.y=vo;POUS.l=408-vo;POUS.ici=0;E.T=T;const t=E.tf(T),p=E.p,gr=E.gr?E.gr(T):0,[sx,sy]=secoue(T,E.SEC||[]);c.save();const gv=bouge5()?gr:0;c.translate(sx+Math.sin(T*61)*gv,sy+Math.cos(T*73)*gv*.7);if(E.cj){const q=E.cj(T);CJ=q}
   E.r(c,p,t,amb);CJ=null;LITCJ=0;
-  if(gr>.1)for(let i=0;i<30;i++){const x=60+i*33+9*H2(i,5),y=HY-14+50*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));c.fillStyle='rgba(5,6,11,.5)';c.fillRect(x-2,y+1,5,1.6);poly(c,[[x-2.6,y-h],[x,y-h-3],[x+2.8,y-h-.6],[x+.6,y-h+1.4]],T5('pierre',.8))}
+  if(gr>.1)for(let i=0;i<30;i++){const x=60+i*33+9*H2(i,5),y=HY-14+50*H2(i,6),h=Math.abs(Math.sin(T*(17+6*H2(i,7))+i))*gr*(3+4*H2(i,8));K5.ombre(c,x+1,y+1.4,4.6,1.5,.5*(1-Math.min(.8,h/9)));c.save();c.translate(x,y-h);c.rotate(i+h*.12);caillou5(c,1.7+1.5*H2(i,9),i*3+1,.75,.62);c.restore()}
   if(E.nuit)noirceur(c,E.nuit(T),E.trous(T,t,c));if(E.apres)E.apres(c,T,t,amb);c.restore();
   if(E.pres){const q=E.cam(T+(E.av?E.av.dec:0));c.save();c.translate(q[1],q[2]);const k=Math.pow(q[0],.35)/q[0];c.scale(k,k);c.translate(-480,-270);E.pres(c,T);c.restore()}FILM5=0;POUS.y=70;POUS.l=310;POUS.ici=1}
 const T5=T;

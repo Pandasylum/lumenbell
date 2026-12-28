@@ -79,11 +79,11 @@ C5F.bras={dur:2.6,colonne:1,
     if(e>=0&&d<.14)COL5.draw(c,u,d);
     ESP.sillage(c,this.esprit,u,X);
     if(e>=0&&e<1.1){/* la pierre casse là où elle est touchée : au pied et sous la corbeille, puis elle pleut */
-      if(e<.5){LB.fx.gerbe(c,420,196,e/.5,18,130,'#ffd58a',3);LB.fx.etoile(c,418,196,44*(1-cl(e/.16)),8,.4,'#fffaf0',.34)}
+      if(e<.5){gerbe5(c,420,196,e/.5,18,130,'#ffd58a',3);LB.fx.etoile(c,418,196,44*(1-cl(e/.16)),8,.4,'#fffaf0',.34)}
       KC5.braises(c,424,196,e,36,460,71,-.1,2.2,.8);CD.bouffee(c,452,336,e-.01,74,46,72,{vx:80,dur:1,n:16});CD.bouffee(c,446,152,e-.02,64,40,73,{vx:50,dur:1.1,n:14});
       for(let i=0;i<20;i++){const b=i%2,z=H2(i,81),vx=(b?60:110)+260*H2(i,82),vy=(b?-40:-190)-150*z,x0=436+22*H2(i,84),y0=b?152:334,x=x0+vx*Math.min(e,.9),y=y0+vy*e+980*e*e/2,sol=HY-24+22*H2(i,83);KC5.pierre(c,x,Math.min(y,sol),(.2+.5*z)*(1-KC5.S(e,.8,1.1)),i+(y<sol?e*8:3),i)}
       /* le feu du bâton reste accroché à la colonne et tombe avec elle */const k=KC5.S(e,0,.05)*(1-ez(KC5.S(d,.02,.4)));if(k>.02){const f=d<0?COL5.fut(u):COL5.fut(.95),F=[];for(let i=0;i<3;i++){const q=f.p(408+13*i,246-5*i);F.push([q[0],q[1]+7,(20+6*H2(i,331))*(.5+.5*k),(118-26*i)*k,i*1.9])}KC5.feu(c,F,t*1.2,.95,ESP.FEU5);const q=f.p(443,230);KC5.clarte(c,q[0],q[1],190,.5*k,'255,150,60')}}
-    /* la colonne prend le bras de fer au passage */const g=u-.84;if(M&&g>0&&g<.5){LB.fx.gerbe(c,M[0],M[1]-6,g/.5,16,110,'#ffd58a',3);LB.fx.etoile(c,M[0],M[1]-6,34*(1-cl(g/.14)),8,.4,'#fffaf0',.34)}
+    /* la colonne prend le bras de fer au passage */const g=u-.84;if(M&&g>0&&g<.5){gerbe5(c,M[0],M[1]-6,g/.5,16,110,'#ffd58a',3);LB.fx.etoile(c,M[0],M[1]-6,34*(1-cl(g/.14)),8,.4,'#fffaf0',.34)}
     if(d>=0&&d<1.5){/* le feu court au ras du sol, des deux côtés, et s'éteint en route */const F=[];for(const s of [-1,1])for(let i=0;i<9;i++){const v=d-.022*i;if(v<=0)continue;const h=Math.sin(PI*Math.pow(cl(v/(.95-.03*i)),.55));F.push([P[0]+s*(26+30*i),HY+6+9*H2(i,313+s),19+6*H2(i,315),(104-8*i)*h*(.8+.35*H2(i,316+s)),i*1.7+s])}KC5.feu(c,F,t*1.15,1,ESP.FEU5)}
     if(d>=0){/* la salle prend le poids : la cendre part en deux nappes, les pavés sautent */KC5.ras(c,P[0],HY+8,14,(90+190*so5(d/.12)),15,.1,17*(1-KC5.S(d,0,.24)),OR3);for(const s of [-1,1]){CD.bouffee(c,P[0]+s*46,HY+8,d-.01,s<0?130:210,s<0?84:150,31+s,{vx:s*(s<0?120:260),dur:s<0?1.2:1.6,n:s<0?22:34});CD.bouffee(c,P[0]+s*130,HY+12,d-.09,160,70,35+s,{vx:s*230,dur:1.4,n:22})}
       CD.bouffee(c,508,HY-4,d-.38,90,40,74,{vx:-70,dur:1,n:16});CD.bouffee(c,748,HY-2,d-.45,110,46,75,{vx:90,dur:1.1,n:18});
