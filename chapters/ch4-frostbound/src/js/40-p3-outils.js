@@ -8,10 +8,11 @@ const TAU=Math.PI*2;
 const W=960;
 const H=540;
 /* calques de la phase : cuve(nom, recettes) en cuit un à son premier usage ; prepare() en cuit un par appel, d'avance ; vide() rend le tout. Une recette = une fonction, ou une liste de fonctions. */
-function cuve(nom,REC,uses){let C={};const Q={},un=(k,i)=>{const l=C[k]||(C[k]=[]);return l[i]||(l[i]=[].concat(REC[k])[i]())};
+function cuve(nom,REC,uses){let C={};const Q={},un=(k,i,pas)=>{const l=C[k]||(C[k]=[]),r=[].concat(REC[k])[i];if(!r.temps)return l[i]||(l[i]=r());
+  /* une grande pièce {w, h, k, temps} se peint en plusieurs fois : prepare() en fait un temps par appel, l'image les finit tous */const e=l[i]||(l[i]=LB.cacheLayer(r.w,r.h,()=>{},{k:r.k}));e.n=e.n||0;while(e.n<r.temps.length){const x=e.getContext('2d'),s=e.width/r.w;x.save();x.setTransform(s,0,0,s,0,0);r.temps[e.n++](x);x.restore();if(pas)break}return e};
   LB.mem.set('p3-'+nom,{uses:uses||['p3'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
   for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('p3-'+nom);return Array.isArray(REC[k])?REC[k].map((_,i)=>un(k,i)):un(k,0)}});
-  Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++)if(!C[k]||!C[k][i]){LB.mem.use('p3-'+nom);un(k,i);return true}return false};
+  Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++){const f=C[k]&&C[k][i],t=[].concat(REC[k])[i].temps;if(!f||t&&f.n<t.length){LB.mem.use('p3-'+nom);un(k,i,1);return true}}return false};
   Q.vide=()=>{for(const k in C)C[k].forEach(LB.mem.zero);C={}};return Q}
 const cl=v=>v<0?0:v>1?1:v;
 const ez=v=>{v=cl(v);return v*v*(3-2*v)};

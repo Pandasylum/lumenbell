@@ -15,7 +15,7 @@ const MEURT=piste([[0,{k:.6}],[1.3,{k:.58}],[1.6,{k:.2}],[1.95,{k:.5}],[3,{k:.44
 /* la couronne de la tour lâche sa cendre */
 const couronne=(c,t,t0,k)=>{const [x,y]=X5.pt(0,-243);D.lache(c,x,y,38,t-t0,31,.62*k)};
 /* ---- la crypte, après : ce que l'éveil du géant a laissé. Le mur ouvert, les pierres, la chaîne où elle est tombée ---- */
-const apresChute=(c,t)=>{fissures(c,1);D.poser(c,C5||Q.ciel5);nappeJour(c,1,.7);D.rai(c,[[585,10],[935,10],[1110,470],[552,470]],.4,t,9,11);/* rien dans l'ouverture du bracelet : elle doit se lire */const loin=L=>L.filter(p=>p[1]<470||p[1]>590);tombe(c,99,loin(PL1),0,0);tombe(c,99,loin(PL2),0,0)};
+const apresChute=(c,t)=>{fissures(c,1);D.poser(c,C5||Q.ciel5);nappeJour(c,1,.36);D.rai(c,[[585,10],[935,10],[1110,470],[552,470]],.3,t,9,11);/* rien dans l'ouverture du bracelet : elle doit se lire */const loin=L=>L.filter(p=>p[1]<470||p[1]>590);tombe(c,99,loin(PL1),0,0);tombe(c,99,loin(PL2),0,0)};
 const crypte5=(c,t)=>{const a=D.cendres,b=D.coulee;D.cendres=D.coulee=()=>{};S1.arriere(c,t,1,{geant:c=>apresChute(c,t),chaine:0,tab:99,barre:0,dune:.34,pilier:0,feu:1,nu:1,froid:1});/* le pilier abattu et les dalles brûlées pendant le combat sont restés là */creux5(c,{id:'fin'},t,S1,1);D.cendres=a;D.coulee=b};
 /* le ciel dans la brèche ; en le cuisant, on peint une fois la crypte hors de l'écran : ses marques sont prêtes quand elle paraît */
 let C5=null;piece('ciel5',()=>{const o=ciel(VOU2),k=document.createElement('canvas');k.width=1300;k.height=H;const c=k.getContext('2d');c.translate(170,0);C5=o;crypte5(c,3.1);C5=null;LB.mem.zero(k);return o});
@@ -31,12 +31,12 @@ function adieu(c,t){const A=AD,x=A.x,g1=S(t,A.pose1-1.3,A.pose1),g2=S(t,A.pose2-
   const bas=.42*Math.max(g1*(1-S(t,A.pose1+.1,A.pose1+.8)),g2*(1-fin)),av=1-S(t,A.pose2+.4,A.tour-.1),lamp=1-.72*S(t,A.pale,A.pale+.5)*(1-S(t,A.pale+.8,A.pale+1.9)),bal=(a,q)=>a*Math.sin(t*1.7+q)*(1-g1*.7),hx=x+M[0],hy=HY+M[1];
   const pend=(X,Y,s,a,f)=>K5.lanterne(c,X+Math.sin(-a)*33*s*-1,Y+Math.cos(a)*33*s,s,0,{a:-a,fele:f});
   LB.da.glow(c,x-30,HY-120,170,'255,205,120',.2*lamp);
-  if(t>=A.pose1){ombreL(c,LX1,445,20);K5.lanterne(c,LX1,LY[0],GL,0,{a:0})}else pend(hx+3,hy,GL,bal(.04,0));
-  if(t>=A.pose2){ombreL(c,LX2,445,16);K5.lanterne(c,LX2,LY[1],PL_,0,{a:0,fele:1})}else pend(hx-4,hy,PL_,bal(.06,1),1);
+  if(t>=A.pose1){ombreL(c,LX1,445,20);K5.lanterne(c,LX1,LY[0],GL,0,{a:0})}else pend(hx+3-5.5*(1-g1),hy-5*(1-g1),GL,bal(.04,0));/* les anneaux pendent dans le creux du poing */
+  if(t>=A.pose2){ombreL(c,LX2,445,16);K5.lanterne(c,LX2,LY[1],PL_,0,{a:0,fele:1})}else pend(hx-4-2*(1-g2),hy-5*(1-g2),PL_,bal(.06,1),1);
   const pas=t>A.part?(t-A.part)*74:0,o={id:'c5o',lanternCol:LB.BRAND.lantern,lamp};
   K5.ombre(c,x-pas,HY+1,(42)*1.25,(5)*1.5,0.59);
   if(t<A.tour){const q=.05+.3*bas,iy=1-.13*bas,hX=2+q*26,hY=-45.5+(1-iy)*105,ta=q*.95,dx=M[0]-hX,dy=M[1]-hY,X=dx*Math.cos(ta)+dy*Math.sin(ta),Y=-dx*Math.sin(ta)+dy*Math.cos(ta);
-    LB.drawWatcher(c,x,HY,'idle',t,{...o,hand:[lp(-40,-62,av),lp(-58,-62,av)],staff:[[lp(-29,-31,av),0],[lp(-54,-26,av),-140]],anim:{q,iy,deux:0,mx:X-25,my:Y-2,mf:.5,til:0,gl:0,by0:0,tete:.12*S(t,1.2,2.4)*(1-fin)+.16*bas}})}
+    LB.drawWatcher(c,x,HY,'idle',t,{...o,hand:[lp(-40,-62,av),lp(-58,-62,av)],staff:[[lp(-29,-31,av),0],[lp(-54,-26,av),-140]],anim:{q,iy,deux:0,mx:X-25,my:Y-2,/* fermée sur l'anneau tant qu'une lanterne y pend */mf:lp(1,.5,S(t,A.pose2,A.pose2+.4)),til:0,gl:0,by0:0,tete:.12*S(t,1.2,2.4)*(1-fin)+.16*bas}})}
   else{const N=LB.watcherTour(1),at=N.at;N.va(-1,A.tour);/* le bâton est déjà de ce côté : lui seul ne tourne pas */N.at=t=>{const r=at(t);if(r){N.v.baton=1;N.p=-1;N.lS=0}return r};LB.drawWatcherTour(c,x-pas,HY,1,N,t>A.part+.1?'walk':'idle',t,{...o,vit:74})}}
 /* la chambre, longue à cuire, l'est avant le premier plan : pendant la carte de fin (74-flow.js) si l'on vient du combat */return{pieces:[[...X5.pieces,'chambre5'],['chambre5'],['chambre5'],[...X5.pieces,'ciel5','rase5'],BR6.pieces.tour,BR6.pieces.porte],plans:[
 /* la tour s'éteint : un dernier éclat, puis la nuit tombe sur le village */

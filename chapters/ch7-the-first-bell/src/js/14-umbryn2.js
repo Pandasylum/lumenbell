@@ -5,7 +5,7 @@ const P_={};
 const K_=C7K_({toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:0,LARGE_:[-190,-160,1340,740],VOILE_:.05},['MA_']);
 const {K4,K6,K7,PR,UM,SL,EB,FIN,CL7,US}=K_;
 SL.cloche=CL7.cloche;
-{const {T,ez,bz,poly,ligne,cl,sm,lp,w,HZ,piste,TAU,ESP,K,PI,Sn,Cs,GY,HX,PX,BX,BY,RD,GARDE,OB,AM,mil,surP,court,choc,BLC,OBC,poudre,pierres,sol,B0,AV0,AR0,RET,HACHE,corps,premier,H0,SAUT,GU_,acheve,M6,EF,MA,ARM,IMP_,TB,EC,eclatsS,lache,CL_,CLB,mx,onde,SORTS,regle,ouvertO,LANT,PUITS,FO,lambeaux,EA,US_,HIT,ombre,tempsR,criS,voleeS,CE,cerneS,reac,claque,encaisse,bez,sonneur,corde,faucheur,pilonneur,sillon,croissant,platras,FEU7,fuse,s3,s01_,main7,fil7,cran7,rendsP,MET_}=K_.B_;let {lueur,meche,bande,fil}=K_.B_;
+{const {T,ez,bz,poly,ligne,cl,sm,lp,w,HZ,piste,TAU,ESP,K,PI,Sn,Cs,GY,HX,PX,BX,BY,RD,GARDE,OB,AM,mil,surP,court,choc,BLC,OBC,poudre,pierres,sol,B0,AV0,AR0,RET,HACHE,corps,premier,H0,SAUT,GU_,acheve,M6,EF,MA,ARM,IMP_,CH,TB,EC,eclatsS,lache,CL_,CLB,mx,onde,SORTS,regle,ouvertO,LANT,PUITS,FO,lambeaux,EA,US_,HIT,ombre,tempsR,criS,voleeS,CE,cerneS,reac,claque,encaisse,bez,sonneur,corde,faucheur,pilonneur,sillon,croissant,platras,FEU7,fuse,s3,s01_,main7,fil7,cran7,rendsP,MET_}=K_.B_;let {lueur,meche,bande,fil}=K_.B_;
 Object.assign(US,{/* le tabard sur le buste, la même étoffe et les mêmes plis que le pan du bas. Il est un peu long : penché, il se tasse et blouse sur la ceinture ; redressé, il se tend. V : du buste vers l'image */
  tabard(c,V,ec,tw,plis,galon){const k=cl(-ec*3),s=cl(ec*3),N=12,yb=-3.6+(1+2.4*k)*(1-s),P=(u,y,g)=>{const v=cl((y+57)/53),X=lp(lp(-19,-18.2,v),lp(13.2,13.6,v),u)+tw*.28*US.g(-y)+(u-.5)*(g||0);return V(X,y)},gon=y=>(1.2+3.6*k)*(1-s)*Math.exp(-Math.pow((y+9)/8,2)),L=[0,1].map(e=>{const R=[];for(let i=0;i<=N;i++){const y=lp(-55,yb+(e?-1.2:.6*k),i/N);R.push(P(e,y,2*gon(y)))}return R}),m=(u,v)=>mil(surP(L[0],v),surP(L[1],v),u);
   /* son ombre sur le cuir */const O=[],O2=[];for(let i=0;i<=10;i++){const p=m(i/10,1),q=m(i/10,.93);O.push([p[0]+.5,p[1]+2.8]);O2.push(q)}poly(c,[...O2,...O.reverse()],'rgba(22,16,34,.45)');
@@ -625,13 +625,30 @@ const {lisse}=LB.vol.trace;
 const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
 const brise=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
 const {forme}=LB.vol.trace;
+const hexa=(r,v)=>'#'+ramp(R[r],cl(v)).map(n=>Math.max(0,Math.min(255,Math.round(n))).toString(16).padStart(2,'0')).join('');
+const PIR={lis:'226,242,240',nuit:'4,12,34'},
+ bloc=(c,F,l,h,v,q,s)=>LB.pierre(c,F,l,h,.5,q,s||1,{...PIR,pal:[hexa('pierre',v-.24),hexa('pierre',v),hexa('pierre',v+.3)]});
+const lumR=(sd,k)=>a=>.13+.05*Math.cos(a)+.62*k*Math.pow(Math.max(0,(Math.sin(a)*sd-.05)/.95),1.25);
+function rond(c,sd,k,q,h,lum){lum=lum||lumR(sd,k);
+  /* une assise : de y0 (bas) à y1 (haut), rayons r0 et r1, n pierres sur le tour, cb : la courbure vue d'en bas */
+  const assise=(y0,y1,r0,r1,n,ph,dv)=>{const cb=(y0+y1)/2<-(h*.55)?-.08:.05;c.fillStyle=T('pierre',.03);poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],c.fillStyle);const d=Math.PI/n;for(let i=-1;i<=n;i++){let a=-Math.PI/2+(i+ph)*d,e=a+d;a=Math.max(-Math.PI/2,a+.02);e=Math.min(Math.PI/2,e-.02);if(e-a<.12)continue;const m=(a+e)/2,R0=(r0+r1)/2,l=Math.max(3,(Math.sin(e)-Math.sin(a))*R0);
+      bloc(c,(u,v)=>{const g=a+(e-a)*u,r=lp(r0,r1,v);return[Math.sin(g)*r,lp(y0-.5,y1+.5,v)+Math.cos(g)*r*cb]},l,y0-y1-1,lum(m)+(dv||0)+(q()-.5)*.08,q,sd)}};
+  const ro=(y0,y1,r0,r1)=>{/* le rond : ses bords tournent à l'ombre, un jour froid, à peine, sur le flanc : la pierre ne luit pas */const g=c.createLinearGradient(-r0,0,r0,0),A=sd>0?[[0,.62],[.22,.3],[.6,0],[.9,0],[1,.3]]:[[0,.3],[.1,0],[.4,0],[.78,.3],[1,.62]];for(const [u,a] of A)g.addColorStop(u,'rgba(3,9,28,'+a+')');poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],g);const L=c.createLinearGradient(-sd*r0,0,sd*r0,0);for(const [u,a] of [[0,0],[.5,.02],[.68,.2],[.84,.62],[.93,.5],[1,.12]])L.addColorStop(u,'rgba(150,200,220,'+a*k*.38+')');poly(c,[[-r0,y0],[r0,y0],[r1,y1],[-r1,y1]],L)};
+  return{assise,ro}}
+function dalle(c,F,z,hy,m,r){/* l'épaisseur : chanfrein du bas et du côté à l'ombre ; méplats, piqûres, coin écorné */poly(c,[F(0,1),F(1,1),F(1-z/90,1-z/hy),F(z/90,1-z/hy)],'rgba(4,14,40,.3)');poly(c,[F(1,0),F(1,1),F(1-z/70,1-z/hy),F(1-z/70,.06)],'rgba(4,14,40,.2)');
+      for(let j=0;j<3;j++){const u=.06+.6*r(),v=.12+.4*r(),w=.14+.22*r(),t=.24+.26*r();poly(c,[F(u,v),F(u+w,v+t*.16),F(u+w*.86,v+t),F(u+w*.14,v+t*.84)],r()<.5?T('pierre',.4+.45*m,.11):'rgba(4,14,40,.1)')}for(let j=0;j<5;j++){const p=F(.05+.9*r(),.1+.75*r());c.fillStyle=r()<.6?'rgba(4,14,40,.4)':T('neige',.8,.2);c.fillRect(p[0],p[1],1+1.5*r(),.9)}
+      if(r()<.2){const g=r()<.5?0:1,k=g?-1:1,w=.04+.05*r(),t=.25+.25*r();poly(c,[F(g,1),F(g+k*w*1.5,1),F(g+k*w*.8,1-t*.6),F(g,1-t)],'rgba(4,14,40,.55)');brise(c,[F(g+k*w*1.5,1),F(g+k*w*.8,1-t*.6),F(g,1-t)],T('neige',.8,.3),.8)}}
+function claveaux(c,L,e0,e1,l,vf,r,s,mince){const S=[0];for(let i=1;i<L.length;i++)S.push(S[i-1]+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const t=S[S.length-1],n=Math.max(1,Math.round(t/l)),at=(d,e)=>{let i=1;while(i<L.length-1&&S[i]<d)i++;const a=L[i-1],b=L[i],q=S[i]-S[i-1]||1,u=(d-S[i-1])/q,N=k=>{const p=L[Math.max(0,k-1)],o=L[Math.min(L.length-1,k+1)],z=Math.hypot(o[0]-p[0],o[1]-p[1])||1;return[(o[1]-p[1])/z,-(o[0]-p[0])/z]},m=N(i-1),w=N(i);return[lp(a[0],b[0],u)+lp(m[0],w[0],u)*e,lp(a[1],b[1],u)+lp(m[1],w[1],u)*e]};
+  for(let i=0;i<n;i++){const p=at((i+.5)*t/n,e0);if(mince){/* un chanfrein : une facette par pierre, ébréchée, jamais un filet continu */const g=(u,e)=>at((i+u)*t/n,e),a=.03+.06*r(),b=.93+.05*r(),v=vf(p[0],p[1])+(r()-.5)*.2,w=.25+.5*r(),k=lp(e0,e1,.25+.4*r());poly(c,[g(a,e0),g(.5,e0),g(b,e0),g(b-.03,e1),g(w+.08,e1),g(w,k),g(w-.09,e1),g(a+.02,e1)],T('pierre',v));continue}bloc(c,(u,v)=>at((i+.02+.96*u)*t/n,lp(e0,e1,v)),t/n,e1-e0,vf(p[0],p[1])+(r()-.5)*.09,r,s||1)}}
+function membre(c,P,wd,l,v,s,q,dv){c.save();c.lineCap='butt';c.lineJoin='miter';c.strokeStyle=T('pierre',.02);c.lineWidth=wd+2;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore();const h=wd/2,z=wd*.28;claveaux(c,P,s>0?-h:-h+z,s>0?h-z:h,l,()=>v,q,s,wd<5);claveaux(c,P,s>0?h-z:-h+z,s>0?h:-h,l,()=>v+(dv==null?.24:dv),q,s,1)}
 function neige(c,x0,x1,y,h,seed,s){const r=rn(seed),w=x1-x0,n=Math.max(3,Math.round(w/16)),H=[],L=[];for(let i=0;i<=n;i++){const u=i/n,e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*.96+.02))),.35);H.push([x0-3+(w+6)*u,y-h*e*(.65+r()*.5)]);L.push([x1+3-(w+6)*u,y+h*(.12+r()*.42)])}
   const P=H.concat(L);lisse(c,P,1);c.fillStyle=T('neige',.42);c.fill();c.save();c.clip();c.translate((s||1)*-1.2,-h*.3);lisse(c,P,1);c.fillStyle=T('neige',.74);c.fill();c.translate((s||1)*2,-h*.26);lisse(c,P,1);c.fillStyle=T('neige',.98);c.fill();c.restore()}
 function cristal(c,x,y,a,l,w,v){if(l<1)return;v=v||0;c.save();c.translate(x,y);c.rotate(a);const t=l*.74;
   poly(c,[[-w,0],[-w*.86,-t],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.3+v));poly(c,[[w*.2,0],[w*.3,-t*.94],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.74+v));poly(c,[[-w*.35,0],[-w*.25,-t],[-w*.1,-l],[w*.3,-t*.94],[w*.2,0]],T('glace',.5+v));
   poly(c,[[-w*.86,-t],[-w*.1,-l],[-w*.25,-t]],T('glace',.88+v));c.strokeStyle=T('glace',1,.85);c.lineWidth=Math.max(.7,w*.16);c.beginPath();c.moveTo(w,-1);c.lineTo(w*.9,-t*.9);c.lineTo(-w*.1,-l);c.stroke();c.restore()}
 const voile=(c,y0,y1,col,a0,a1,x0,x1)=>{c.fillStyle=lg(c,0,y0,0,y1,[[0,css(col,a0)],[1,css(col,a1)]]);c.fillRect(x0==null?-E:x0,Math.min(y0,y1),(x1==null?960+2*E:x1-x0),Math.abs(y1-y0))};
-return{E,R,T,D,V,TAU,cl,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,neige,cristal,voile}})();
+const CH=()=>LB.chaine.de('#2a4c74','#a9cbe0');
+return{CH,E,R,T,D,V,TAU,cl,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rond,dalle,membre,neige,cristal,voile}})();
 const D=LB.da,
  TAU=Math.PI*2,
  W=960,
@@ -644,10 +661,11 @@ const D=LB.da,
  BLW={},
  V4={},
  W_={adv:0,oeil:null,sansNag:0};
-function cuve(nom,REC,uses){let C={};const Q={},un=(k,i)=>{const l=C[k]||(C[k]=[]);return l[i]||(l[i]=[].concat(REC[k])[i]())};
+function cuve(nom,REC,uses){let C={};const Q={},un=(k,i,pas)=>{const l=C[k]||(C[k]=[]),r=[].concat(REC[k])[i];if(!r.temps)return l[i]||(l[i]=r());
+  /* une grande pièce {w, h, k, temps} se peint en plusieurs fois : prepare() en fait un temps par appel, l'image les finit tous */const e=l[i]||(l[i]=LB.cacheLayer(r.w,r.h,()=>{},{k:r.k}));e.n=e.n||0;while(e.n<r.temps.length){const x=e.getContext('2d'),s=e.width/r.w;x.save();x.setTransform(s,0,0,s,0,0);r.temps[e.n++](x);x.restore();if(pas)break}return e};
   LB.mem.set('p3-'+nom,{uses:uses||['p3'],free(){for(const k in C)C[k].forEach(LB.mem.zero);C={}}});
   for(const k in REC)Object.defineProperty(Q,k,{get(){LB.mem.use('p3-'+nom);return Array.isArray(REC[k])?REC[k].map((_,i)=>un(k,i)):un(k,0)}});
-  Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++)if(!C[k]||!C[k][i]){LB.mem.use('p3-'+nom);un(k,i);return true}return false};
+  Q.prepare=sauf=>{for(const k in REC)if(!sauf||!sauf.includes(k))for(let i=0;i<[].concat(REC[k]).length;i++){const f=C[k]&&C[k][i],t=[].concat(REC[k])[i].temps;if(!f||t&&f.n<t.length){LB.mem.use('p3-'+nom);un(k,i,1);return true}}return false};
   Q.vide=()=>{for(const k in C)C[k].forEach(LB.mem.zero);C={}};return Q}
 const BOSS_T={
   quill:{len:104,vane:[20,78,34],eye:[.22,-.24]},       /* longueur ; barbes : départ, longueur, hauteur ; œil (part de la longueur, de la hauteur) */
@@ -811,7 +829,7 @@ const GF=(()=>{const V=.3,
  tronc=(c,o,R)=>{const q=o.q==null?1:o.q;if(q<=.03)return;const [bx,by]=o.B,d=Math.hypot(R[0]-bx,R[1]-by),k=o.k||Math.min(240,.55*d+40),so=o.so||0,P1=o.P1||[bx-k*.75,by-k*.35+so],P2=[R[0]-Cs(o.a)*k,R[1]-Sn(o.a)*k],bz=u=>{const v=1-u;return[v*v*v*bx+3*v*v*u*P1[0]+3*v*u*u*P2[0]+u*u*u*R[0],v*v*v*by+3*v*v*u*P1[1]+3*v*u*u*P2[1]+u*u*u*R[1]]},n=34,L=[];
  for(let i=0;i<=n;i++){const u=i/n*q,p=bz(u),h=bz(Math.min(1,u+.02)),g=bz(Math.max(0,u-.02)),m=Math.hypot(h[0]-g[0],h[1]-g[1])||1,/* tranché, il fouette */f=q<1?(1-q)*34*Sn(u*9-o.t*26)*u/q:0;L.push([p[0]-(h[1]-g[1])/m*f,p[1]+(h[0]-g[0])/m*f,(h[0]-g[0])/m,(h[1]-g[1])/m])}
  const gr=o.gr*lp(1,.86,sm(cl(d/500))),br=[0,1,2,3].map(j=>{const P=L.map((p,i)=>{const u=i/n,s=11*gr*(1-.35*u)*Sn(u*7.5+j*PI/2-o.t*.9)*Math.min(1,u*5+.3);return[p[0]-p[3]*s,p[1]+p[2]*s]});return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(n,i+1)];return[p[0],p[1],Math.atan2(b[1]-a[1],b[0]-a[0])]})});
- /* l'ordre change le long du tronc : chacun passe devant à son tour */const S=7,m=n/S;for(let s=0;s<S;s++){const i0=Math.max(0,Math.floor(s*m)),i1=Math.min(n,Math.ceil((s+1)*m)+1),u=(s+.5)/S;[0,1,2,3].sort((a,b)=>Cs(u*7.5+a*PI/2-o.t*.9)-Cs(u*7.5+b*PI/2-o.t*.9)).forEach(j=>K6.ruban(c,br[j].slice(i0,i1+1),(17-5*u)*gr,{t:o.t,r:'nuit',v:.24+.05*(j%2),suc:j%2?1:-1,eff:q<1&&s===S-1?.7:.04,mou:0}))}
+ /* l'ordre change le long du tronc : chacun passe devant à son tour */const S=7,m=n/S;for(let s=0;s<S;s++){const i0=Math.max(0,Math.floor(s*m)),i1=Math.min(n,Math.ceil((s+1)*m)+1),u=(s+.5)/S;[0,1,2,3].sort((a,b)=>Cs(u*7.5+a*PI/2-o.t*.9)-Cs(u*7.5+b*PI/2-o.t*.9)).forEach(j=>K6.ruban(c,br[j].slice(i0,i1+1),(17-5*u)*gr,{t:o.t,r:'nuit',v:.24+.05*(j%2),suc:j%2?1:-1,coussins:1,eff:q<1&&s===S-1?.7:.04,mou:0}))}
  /* la racine se fond dans sa chair : jamais un bord net (toujours dessiné sur sa propre toile) */if(!o.sans){const g=c.createRadialGradient(bx,by,10,bx,by,54);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.35,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.globalCompositeOperation='destination-out';c.fillStyle=g;c.fillRect(bx-60,by-60,120,120);c.globalCompositeOperation='destination-over';const h=c.createRadialGradient(bx,by,4,bx,by,40);h.addColorStop(0,'rgba(3,2,8,.55)');h.addColorStop(1,'rgba(3,2,8,0)');c.fillStyle=h;c.fillRect(bx-60,by-60,120,120);c.restore()}return L},
  habit=(c,al,xf,f,Z,ap)=>calq(c,al,g=>{g.save();f(g);g.restore();g.save();g.globalCompositeOperation='source-atop';/* un voile de sa chair : le même fond de ton partout */g.fillStyle=T('nuit',.46,.09);g.fillRect(-400,-400,2000,1600);xf(g);const r=K6.rn(2401);for(const [x,y,a,l,w] of Z){const C=Cs(a)*l/2,S=Sn(a)*l/2;g.globalAlpha=.8*al1(g);FIN.UM.fus(g,[x-C,y-S],[x+C,y+S],w,.27);for(let i=0;i<2;i++)FIN.UM.ride(g,x+(r()-.5)*l,y+(r()-.5)*l*.5,a+(r()-.5),4+5*r(),(r()-.5)*4,.27);FIN.UM.pores(g,r,2,x-l*.4,y-w,l*.8,w*2)}if(ap)ap(g);g.restore()}),
  al1=()=>1,
