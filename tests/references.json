@@ -10,7 +10,7 @@
  "p2-fin":{"phase":2,"va":"qFinal()","t":[1.5,3.5,6],"sha":{"6":"e6ef613dda82","1.5":"03b1be3ba77f","3.5":"a53ba53a5c41"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p3-entree":{"phase":3,"t":[1.5,3.5],"sha":{"1.5":"7e5379bd86ff","3.5":"705b7a32f8b1"},"accord":{"date":"2026-12-28","mots":"Tout le reste non cite ok","decision":"docs/decisions/2026-12-28-colosse-defauts.md"}},
  "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"cdcd1ea104e8"},"accord":{"date":"2026-12-28","mots":"Tout le reste non cite ok","decision":"docs/decisions/2026-12-28-colosse-defauts.md"}},
- "p3-fin":{"phase":3,"va":"startFinale()","t":[1.5,4,7],"sha":{"4":"6f8a531b59a1","7":"2d68e8774a74","1.5":"171053560b3d"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
+ "p3-fin":{"phase":3,"va":"startFinale()","t":[1.5,4,7],"sha":{"4":"6f8a531b59a1","7":"d271361e6914","1.5":"dc03ae78949b"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-poussiere-debris.md"}},
  "p1-chaine":{"sort":"chaine","t":[-0.15,0.9],"sha":{"-0.15":"d7d4406ae9a9","0.9":"3e9473d299ec"},"accord":{"date":"2026-12-28","mots":"Tout le reste non cite ok","decision":"docs/decisions/2026-12-28-colosse-defauts.md"}},
  "p1-marteau":{"sort":"marteau","t":[-0.1],"sha":{"-0.1":"a368cb613b10"},"accord":{"date":"2026-12-28","mots":"Tout le reste non cite ok","decision":"docs/decisions/2026-12-28-colosse-defauts.md"}},
  "p1-souffle":{"sort":"souffle","t":[-0.1,0.1],"sha":{"-0.1":"ae00966b43b2","0.1":"6774a5a22382"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
@@ -82,7 +82,7 @@
  "p2-glands":{"sort":"glands","t":[0,2],"sha":{"0":"7f8b949c81a4","2":"5ba1ddca541c"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"1a50c3ed274c","0.5":"9123020c7280"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p3-rondef":{"sort":"rondef","t":[-0.1,0.5],"sha":{"-0.1":"77b85d08234a","0.5":"af9d018cd4ff"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-souche.md"}},
- "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"c58aaf7d6271"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-souche.md"}},
+ "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"077f0c1124a6"},"accord":{"date":"2026-12-28","mots":"Tout ok","decision":"docs/decisions/2026-12-28-poussiere-debris.md"}},
  "p3-reveil":{"sort":"reveil","t":[0,2],"sha":{"0":"24edab511d36","2":"f6803942dae1"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"42457ca383be","2":"f303be5378a9"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}}
 },
