@@ -3,7 +3,8 @@ const ajoute=(p,o)=>Object.assign(p,o);
 /* cadre, dans les limites du décor */
 const cadre=(T,t)=>{let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}const u=a===b?0:ez(S01(t,a[0],b[0]-a[0])),k=lp(a[1],b[1],u),m=599.5*(1-1/k);return[k,Math.max(480-m,Math.min(480+m,lp(a[2],b[2],u))),Math.max(270/k,Math.min(540-270/k,lp(a[3],b[3],u)))]};
 
-const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{const r=g+.07*Math.sin(t*.7+i*2.1),w=.05+.035*(i%3),L=l*(.72+.28*Math.sin(t*1.3+i*1.7)),g0=c.createRadialGradient(x,y,6,x,y,L);g0.addColorStop(0,'rgba(248,250,252,'+a+')');g0.addColorStop(.4,'rgba(226,232,238,'+a*.42+')');g0.addColorStop(1,'rgba(214,221,228,0)');c.fillStyle=g0;c.beginPath();c.moveTo(x+Math.cos(r+1.57)*5,y+Math.sin(r+1.57)*5);c.lineTo(x+Math.cos(r-w)*L,y+Math.sin(r-w)*L);c.lineTo(x+Math.cos(r+w)*L,y+Math.sin(r+w)*L);c.lineTo(x-Math.cos(r+1.57)*5,y-Math.sin(r+1.57)*5);c.fill()});
+/* des rayons d'argent : ceux de tout le jeu */
+const rayons=(c,x,y,A,t,l,a)=>LB.matiere.gerbes(c,x,y,A,t,l*1.25,Math.min(1,a*1.3),'claire',.09);
 /* ================= Le spectacle, commun à toutes les scènes =================
    Un temps de film (tf) étire, retient ou presse le plan ; la nuit se perce autour des lanternes ; le géant se découpe sur le jour ; le dernier contre fait mal avant chaque fin.
    Une scène de film = { p plan, r son rendu, len, tf, SEC secousses, gr(T) tremblement, cj(T) contre-jour [ombre, liseré], nuit(T), trous(T,t) lumières [x, y, rayon, force], apres(c,T,t), pres(c,T) tout près de l'objectif, cam }. */

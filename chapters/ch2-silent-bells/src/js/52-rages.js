@@ -74,7 +74,7 @@ const RAGE=(()=>{const{TAU,c1,vif,lp,H}=CK,cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);re
   const t3=P3DA.tour;P3DA.tour=function(){t3.apply(this,arguments);const u=u_();if(u==null||S.phase!==3||S.form!==1)return;src(c=>{const k=noir(u);if(k>0){c.fillStyle=`rgba(2,6,16,${.74*k})`;c.fillRect(-60,-160,W+120,H_+260);/* les filaments rougeoient avant de prendre */const q=c1(u,.5,E3);if(q>0)for(const p of bouches())NV.lueur(c,p[0],p[1],14+20*q,'170,248,255',q*(.55+.35*Math.sin(u*57)))}
       const v=u-E3;if(v>=0&&v<1.2){const f=1-ez(v/1.1),B=bouches();
         /* deux vrais faisceaux, sortis des lampes, qui balaient le ciel et l'épave */
-        B.forEach((p,i)=>{NV.lueur(c,p[0],p[1],80,'190,250,255',.8*f);const a=(i?-.10:Math.PI+.10)+(i?-1:1)*(.62*vif(cl(v/.95))),L=900;c.save();c.translate(p[0],p[1]);c.rotate(a);for(const[o,al]of[[.15,.26],[.10,.24],[.05,.30]]){const g=c.createLinearGradient(0,0,L,0);g.addColorStop(0,`rgba(214,254,255,${al*f*1.5})`);g.addColorStop(.35,`rgba(170,240,250,${al*f*.8})`);g.addColorStop(1,'rgba(150,230,250,0)');c.fillStyle=g;c.beginPath();c.moveTo(0,-9);c.lineTo(L,-9-L*o);c.lineTo(L,9+L*o);c.lineTo(0,9);c.fill()}c.restore()});
+        B.forEach((p,i)=>{NV.lueur(c,p[0],p[1],80,'190,250,255',.8*f);const a=(i?-.10:Math.PI+.10)+(i?-1:1)*(.62*vif(cl(v/.95))),L=900,M=LB.matiere,q=[p[0]+Math.cos(a)*L,p[1]+Math.sin(a)*L];c.save();c.globalCompositeOperation='color-dodge';M.rayon(c,p,q,9,L*.13,.7*f,v,'claire',{nl:0,ng:0});c.restore();M.rayon(c,p,q,9,L*.13,.6*f,v,'claire',{nl:7,ng:18})});
         /* écailles de rouille et embruns chassés par la détente */CK.bris(NV.TX,NV.G-190,v,{n:22,dir:-1.57,ev:5.2,v:360,r:4.4,pal:'rouille',pal2:'verre',sd:88,lx:110,ly:210,sol:NV.G+6})}})};
 
   /* devant tout : l'eau, le gong, l'air qui plie */

@@ -7,6 +7,8 @@ const nuit=(c,n,...a)=>LUX.nuit(c,n*p,...a),objectif=(c,t,a,...q)=>LUX.objectif(
 const bo=(t,a,m,d)=>ez(S01(t,a,m-a))*(1-ez(S01(t,m,d)));
 const ec=(e,t)=>e<t?0:Math.exp(-(e-t)*13);
 /* Z X Y R : caméra ; sec : chocs ; dos : derrière le corps ; lum : son éclairage ; dev : par-dessus tout, avant le titre */
+/* où est la porte à l'image : son vrai centre (P1D.SEUIL), ramené dans le repère de la scène ; sans pinceau, le dernier connu */
+let xPorte=0;const ouvre=(c,x)=>{if(c&&P1D.SEUIL[0]){const i=c.getTransform().inverse();xPorte=i.a*P1D.SEUIL[0]+i.c*P1D.SEUIL[1]+i.e}return xPorte||x};
 const LU={};
 /* ---- I, entrée : cinq ombres contre la lune ; la lumière les découvre une à une ; toutes s'éteignent, puis se rallument, froides ---- */
 {const E=P1T.entree,G=[[7.3,7.7],[7.75,8.1]],LUNE=[750,130];let lant=[];
@@ -48,11 +50,12 @@ LU.e3={Z:pis([[0,3.1],[2.8,2.7],[3.35,3.4],[4.4,4.0],[4.65,3.6],[5.35,1.25],[5.9
 LU.f1={Z:pis([[0,1.5],[.35,2.0],[.58,2.5,'a'],[1.0,2.2],[1.62,2.3],[2.4,3.1],[3.5,3.45],[4.2,3.0],[5.1,1.25],[7.8,1.42]]),X:pis([[0,340],[1,362],[2.4,356],[3.5,362],[4.2,372],[5.1,480],[7.8,540]]),Y:pis([[0,300],[.58,372],[1.0,350],[2.4,318],[3.5,312],[4.2,322],[5.1,262],[7.8,270]]),R:pis([[0,0],[.58,.03],[1.7,0]]),
  sec:[[.02,9,.4],[.56,6,.35],[1.02,6,.4],[1.62,9,.5],[4.9,4,.8]],
  dos(c,e){const f=.5*(1-.6*S01(e,1.5,1));lueur(c,...LUNE,380,.6*f,'206,232,244');rayons(c,...LUNE,[1.2,1.6,2,2.4,2.8],e,800,.3*f,'210,236,246',.06)},
- lum(e,x,y){const p=S01(e,2.1,.7)*(1-S01(e,3.7,.5));return{om:lp(.4,.72,S01(e,.3,1.4)),col:'#050f2c',re:.8,w:2,src:LUNE,au:[x,y-90],rc:'#e6f6f8',ch:[330,300,lp(150,230,p),.25+.75*p]}},
- dev(c,e){const p=bo(e,1.9,2.7,1.4),bat=.93+.07*Math.sin(e*13),x=PO(e),o=ez(S01(e,4.75,2));nuit(c,N(e),[[334,292,lp(210,150,p)*bat*(1-.45*bo(e,3.8,4.2,.8)),.98],[300,330,170,.6],[x,300,480*o,.98*o]],'#02071a');
+ lum(e,x,y){const p=S01(e,2.1,.7)*(1-S01(e,3.7,.5));/* la porte s'ouvre : c'est elle qui l'éclaire */if(e>4.75){const q=S01(e,4.95,1.3),L=e>4.95;return{om:lp(.72,.5,q),col:'#050f2c',re:L?1.2*q:.8*(1-S01(e,4.75,.2)),w:L?3.4:2,src:L?[ouvre(null,PO(e)),300]:LUNE,au:[x,y-90],rc:L?'#f1fdff':'#e6f6f8',ch:[330,300,150,.25]}}return{om:lp(.4,.72,S01(e,.3,1.4)),col:'#050f2c',re:.8,w:2,src:LUNE,au:[x,y-90],rc:'#e6f6f8',ch:[330,300,lp(150,230,p),.25+.75*p]}},
+ dev(c,e){const p=bo(e,1.9,2.7,1.4),bat=.93+.07*Math.sin(e*13),o=ez(S01(e,4.75,2)),x=ouvre(c,PO(e));nuit(c,N(e),[[334,292,lp(210,150,p)*bat*(1-.45*bo(e,3.8,4.2,.8)),.98],[300,330,170,.6],[x,300,480*o,.98*o]],'#02071a');
   lueur(c,334,290,150,.5*p*bat,'255,186,98');
   /* la porte : une fente, puis un flot de lumière et de neige qui court vers nous */
-  if(o>0){lueur(c,x,320,420*o+40,.95*o,'214,242,250');rayons(c,x,310,[2.75,2.95,3.12,3.3,3.5,.35,.12,-.15,1.1,1.9],e,820,.75*o,'222,246,252',.055);c.save();const g=c.createLinearGradient(x,0,x-520,0);g.addColorStop(0,'rgba(222,246,252,'+.7*o+')');g.addColorStop(1,'rgba(222,246,252,0)');c.fillStyle=g;c.beginPath();c.moveTo(x-50,VY-28);c.lineTo(x+50,VY-28);c.lineTo(x-160,VY+90);c.lineTo(x-640,VY+90);c.fill();c.restore()}
+  /* la lumière sort de l'ouverture : elle éclaire la façade, file dans l'air et se couche sur les dalles */
+  if(o>0){const M=LB.matiere,w=5+44*o;M.eclaire(c,x,300,140+360*o,.62*o,0,[.86,.92,.94]);M.gerbes(c,x,316,[2.72,2.98,3.3],e,620,.32*o*o,'claire',.1);M.couchee(c,x-2*o,VY-44,w,164,-200*o,.68*o,'claire');M.tache(c,x,258,w*.85,96,.85*Math.min(1,o*3),'claire');lueur(c,x,318,60+150*o,.75*o,'226,247,252')}
   SO4.eclats(c,322,VY,e-.56,{n:26,v:420,s:9,seed:981,sol:GY,vie:1.1});
   objectif(c,e,.12+.75*ez(S01(e,4.9,1.4)),-460,40,30)}}}
 /* ---- II, fin : une géante à genoux contre la lune, puis une armure vide ---- */

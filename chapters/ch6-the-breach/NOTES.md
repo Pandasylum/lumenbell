@@ -22,3 +22,4 @@
 
 - 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : index du Doyen : `chutH` le pose sur les lèvres, il suit la tête.
+- 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : rayons des films : mêmes changements dans docs/planches/src-c6-scenes et les fichiers fabriqués.

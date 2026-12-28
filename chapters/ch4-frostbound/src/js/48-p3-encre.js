@@ -41,7 +41,7 @@ function oiseau(c,u,e,T){const A=[VX+70,HY-150],B=[672,268],at=q=>[lp(A[0],B[0],
   choc(c,e,B,1,2)}
 /* 3 · la rature : deux coups de pinceau de feu biffent le Scribe, le second croise le premier */
 const PIN=[[[556,160],[740,190],[872,404]],[[866,150],[700,240],[570,396]]].map(a=>bez(...a));
-function coup(c,X,k,e,T,s){if(k<=0)return;const f=S01(e,.12,.42),w=v=>25*Math.pow(sin(PI*(.07+.86*v)),.55)*(1+.16*sin(v*17+s))*(1-.6*f);if(f<1){N.flux(c,X,w,f*.9,k,T+s,{v:3.2,n:17,dents:1.1,vol:9,monte:26,roule:.24});for(let i=0;i<3;i++){const o=(i-1)*13;N.flux(c,v=>{const p=X(v);return[p[0]+o,p[1]-o*.8+3*sin(v*14+i)]},v=>2.2+1.4*sin(v*8+i),Math.max(f,k*.3*i*.4),k*(1-.05*i),T+i,{v:3,n:8,vol:0,dents:.6,couches:3})}}
+function coup(c,X,k,e,T,s){if(k<=0)return;const f=S01(e,.12,.42),w=v=>25*Math.pow(sin(PI*(.07+.86*v)),.55)*(1+.16*sin(v*17+s))*(1-.6*f);if(f<1){/* le trait de feu éclaire la glace dessous */for(const v of [.22,.52,.82])if(v<k&&v>f*.9){const p=X(v);LB.matiere.eclaire(c,p[0],p[1],105,.42*(1-f)*Math.min(1,(k-v)*6))}N.flux(c,X,w,f*.9,k,T+s,{v:3.2,n:17,dents:1.1,vol:9,monte:26,roule:.24});for(let i=0;i<3;i++){const o=(i-1)*13;N.flux(c,v=>{const p=X(v);return[p[0]+o,p[1]-o*.8+3*sin(v*14+i)]},v=>2.2+1.4*sin(v*8+i),Math.max(f,k*.3*i*.4),k*(1-.05*i),T+i,{v:3,n:8,vol:0,dents:.6,couches:3})}}
   if(k<1){const p=X(k),q=X(Math.max(0,k-.04)),l=Math.hypot(p[0]-q[0],p[1]-q[1])||1;N.masse(c,p[0],p[1],25,T*2.6,{fx:-(p[0]-q[0])/l,fy:-(p[1]-q[1])/l,n:15})}}
 function rature(c,u,e,T,wo){if(e<0&&u<.3){const k=ez(u/.3),X=v=>[lp(wo.lx,556,v),lp(wo.ly,160,v)-46*sin(PI*v)];N.flux(c,X,v=>1.5+8*v,Math.max(0,k-.5),k,T,{v:4,n:9,vol:4})}
   coup(c,PIN[0],ez(S01(u,.26,.34)),e,T,0);coup(c,PIN[1],ez(S01(u,.64,.36)),e,T,3);choc(c,e,[716,276],1.1,3)}

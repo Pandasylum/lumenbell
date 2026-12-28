@@ -170,7 +170,9 @@ function banniere(c,x,y,t,i){const g=.5+.5*Math.sin(t*.37+i*1.7),n=5,w=38,h=92,X
   /* l'emblème, tissé dans les cinq plis : même courbe que leurs bords */const q=(k,u)=>(1-u)*(1-u)*X(k,0)+2*u*(1-u)*(X(k,.5)+1)+u*u*X(k,1);LB.tisse(c,EMB4,(a,b)=>{const k=2.5+a/w*n,u=.4+b/h,i=k|0,r=k-i;return[q(k,u),y+h*u-.4*Math.cos(r*TAU),PLI4[i]-.41+.05*Math.sin(t*1.7+i)+(r<.14?.1:r>.84?-.1:0)]},EMB4);
   brise(c,[[x-3,y],[x+w+3,y]],T('fer',.3),3.4);c.fillStyle=T('neige',.95);c.fillRect(x-2,y-3.4,w+4,2.6)}
 /* mécanisme de la porte : mêmes places et mêmes temps que la planche validée */
-function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp-22,op=ds.open,pull=ds.pull;
+/* où la porte vient d'être dessinée, en pixels de l'image : la lumière part de là */
+const SEUIL=[0,0];
+function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp-22,op=ds.open,pull=ds.pull;{const m=c.getTransform(),X=dx+dw/2;SEUIL[0]=m.a*X+m.c*Y+m.e;SEUIL[1]=m.b*X+m.d*Y+m.f}
   c.save();const p=new Path2D();p.moveTo(dx,Y+1);p.lineTo(dx,sp);p.quadraticCurveTo(dx+2,top+6,dx+dw/2,top);p.quadraticCurveTo(dx+dw-2,top+6,dx+dw,sp);p.lineTo(dx+dw,Y+1);p.closePath();c.clip(p);c.drawImage(Q.int,dx-13,top-2,150,Y-top+4);
   if(op>.02){c.globalAlpha=.5*op;poly(c,[[dx+40,Y-50],[dx+84,Y-50],[dx+120,Y+2],[dx+6,Y+2]],T('glace',.6));c.globalAlpha=1}
   /* tympan de bois ferré */
@@ -208,4 +210,4 @@ function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220
     const q=[];for(let j=0;j<=32;j++){const u=j/32;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}
     fer4().fil(c,q,8,.4,{reflet:T('neige',.62,.7)});attache(c,x+100,y+40);attache(c,x2+14,y2+40);
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
-return{prepare,decor,fond,dalles,avant,garde,chaine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
+return{SEUIL,prepare,decor,fond,dalles,avant,garde,chaine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();

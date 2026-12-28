@@ -13,7 +13,7 @@ const T_OR=['rgba(255,176,60,.34)','#ffd066','#fffbe8'],T_FR=['rgba(70,190,240,.
 NV.foudre=(c,a,b,o={})=>{o.T=o.or?T_OR:T_FR;const p=LB.fx.eclair(c,a,b,o),x=p[0],y=p[1];if((o.k==null||o.k>0)&&(o.al==null||o.al>0))lueur(c,x,y,(o.w||4)*7,o.or?OR:FR,.8*(o.al==null?1:o.al));return[x,y]};
 /* faisceau : la lumière commune, de la lampe au sol, et sa tache. Même emprise que le jeu (w1 de chaque côté) */
 NV.cone=(c,s,tx,w0,w1,al,t,sol=G+4)=>{if(al<=0)return;const[ox,oy]=s,M=LB.matiere,dx=tx-ox,dy=sol-oy,l=Math.hypot(dx,dy)||1,ry=w1*.15+2,q=w1*Math.abs(dx)/l;c.save();
-  /* il va un peu plus loin que le sol, et c'est le sol qui l'arrête */c.beginPath();c.rect(-400,-500,2000,500+sol+ry*.6);c.clip();M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al,t,'claire',{nl:7,ng:18});c.restore();
+  /* il va un peu plus loin que le sol, et c'est le sol qui l'arrête */c.beginPath();c.rect(-400,-500,2000,500+sol+ry*.6);c.clip();/* il éclaire le brouillard et l'eau qu'il traverse */c.save();c.globalCompositeOperation='color-dodge';M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al*.6,t,'claire',{nl:0,ng:0});c.restore();M.eclaire(c,tx,sol,w1*3.2,.55*al,.3,[.8,.95,.95]);M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al,t,'claire',{nl:7,ng:18});c.restore();
   M.tache(c,tx,sol,w1*1.15,ry*1.5,al,'claire');
   c.save();c.globalAlpha*=al;c.fillStyle='#eaffff';c.beginPath();for(let i=0;i<9;i++){const u=(t*2.1+i/9)%1,x=tx+((i*.618)%1*2-1)*w1*.95,y=sol-u*(16+w1*.24)*(.5+H1(i,6)),r=(1-u)*2.3;c.moveTo(x+r,y);c.ellipse(x,y,r*.7,r*1.3,0,0,TAU)}c.fill();c.restore();
   lueur(c,ox,oy,w0*2.1+8,'200,250,255',.7*al)};
