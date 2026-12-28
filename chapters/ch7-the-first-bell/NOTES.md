@@ -28,3 +28,6 @@
 - 27 déc. 2026, œil de l'Umbryn. `eclipse` (src-umbryn/umbryn.js) pose le globe et l'iris cuits, puis `posePaup` : la chair, repeinte seulement quand l'ouverture change de 0,02. Sa toile peut être rendue (largeur 0) : elle se repeint seule.
 - 27 déc. 2026, corps de l'Umbryn. Les ombres au sol vont dans `UM.contact`, jamais dans `draw` : `cerne` (corps.js) se sert de `draw` comme masque. Ses ventouses : `coussins:1` dans `K6.ruban`, posé une fois dans umbryn.js ; le C6 garde les siennes. Toute toile cuite en plus dans la planche décale les rangs de `P3V`.
 - 27 déc. : bras et mains du Premier refaits (phases II et III). Un seul squelette, `docs/planches/src-c7-premier/bras7.js` ; `src-c7-p2/bras.py` le pose sur ses gestes, lu par la planche et par `tools/c7_premier.py`. Ne pas retoucher les fichiers fabriqués : `tools/c7_kit.py`. Temps et portées inchangés.
+
+## 27 déc. 2026 — musiques des scènes de passage
+Sept pièces branchées (source : dossier partagé son/theme-c7/src/scenes_c7.py). Leurs temps sont ceux de la scène : changer la durée d’une scène = recaler la pièce.
