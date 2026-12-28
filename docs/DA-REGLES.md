@@ -16,11 +16,13 @@ Pièces déjà validées, avec leur image et leur fonction : `docs/catalogue/REA
 ## 2. DA (5 fois)
 « Coucher et anneau pas dans la DA... » · « ça se détache trop » · « hors DA »
 - **Aucun contour noir**, blanc ou épais : la matière fait le bord. Métal = vieux fer rouillé (« effet chaîne, crochet 100% mieux »).
+- **Dorure** : `LB.laiton` (`shared/js/33-laiton.js`), une seule pour tout le jeu : filet, rivet, bague, bord de médaillon. Laiton terni et plat, tranche, ombre, usure, reflet court et cassé. Jamais un tube jaune (trait à bouts ronds, reflet clair d'un bout à l'autre), ni une boule à point blanc, ni un filet doré autour d'un arc ou d'une fenêtre : là, c'est la pierre qui fait le bord (Kevin, 28 décembre : « contours qui font autocolant ou l'effet dorée qui fait bizarre », « beaucoup de boss ont ce soucis de tubes jaunes »).
+- **Pierre, bille, écusson** : `LB.joyau` (`shared/js/33-joyau.js`). Une pierre ou un symbole naît de la pièce qui le porte : les moulures font le tour du chaton, la pierre taillée est enfoncée et tenue par des griffes, le signe est en relief au fond d'un creux. Jamais une boule à point blanc, ni un losange ou un médaillon posé par-dessus, ni une teinte plus vive que la salle (Kevin, « On dirait que c st simplement posé hors da », puis « Parfait », 28 déc. 2026).
 - **Matière peinte** : grandes formes en tons posés, touches de pinceau coupées dans leur forme, arête claire du côté de la lumière. Jamais de masse brillante, d'aplat vide ni de texture à plat sur tout l'écran.
 - **Une lumière chaude**, celle du Veilleur (et la braise au C1) ; les autres sont froides ou éteintes. Pas de grand halo qui noie le plan.
 - **Palette** du chapitre en peu de tons désaturés ; le saturé est réservé à ce qui doit être lu. Un boss s'accorde à son fond sans s'y fondre.
 - Validé : ![](catalogue/fers.webp) Refusé : ![](catalogue/refuse-fers.webp)
-- Vérifié : cerne noir écrit dans le code (`tests/pieces.js`, bloque), halos (`tests/da-static.js`, bloque), clarté et couleurs criardes (`tests/squelette.js`, bloque) ; le reste à l'œil.
+- Vérifié : cerne noir, tube ou boule dorés écrits dans le code (`tests/pieces.js`, bloque), halos (`tests/da-static.js`, bloque), clarté et couleurs criardes (`tests/squelette.js`, bloque) ; le reste à l'œil.
 
 ## 3. Effets des sorts (5 fois)
 « je peux pas avoir des effets differents par chapitre » · « les branches se découpent trop d'un coup » · « faut que tout les effets soit pareil partout x) Et que ça reste fluide comme ça mais dans la DA »

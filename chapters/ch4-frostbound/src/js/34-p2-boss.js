@@ -6,7 +6,7 @@ const SB={w:375,h:390,ox:180,oy:372};
 const HM={w:150,h:120,ox:70,oy:96};
 const HELM=P2('M30 6Q24 -6 29 -24Q32 -54 6 -68Q-18 -76 -30 -60Q-34 -54 -37 -47L-31 -42Q-38 -32 -40 -22Q-38 -6 -30 5Q-20 -1 -10 -2Q8 -4 30 6Z');
 const TOP=P2('M-36 -47L-12 -46L-12 -41L-31 -40Q-34 -26 -28 4L-32 5Q-38 -10 -37 -26Q-36 -36 -33 -42Z');
-const SW={w:360,h:80,ox:76,oy:40},SW_L=240,PRISE=26,UA=66,FA=60,SHN=[-70,-252],SHF=[44,-252],COU=[-8,-280];
+const SW={w:360,h:80,ox:76,oy:40},SW_L=240,PRISE=26,UA=78,FA=68,SHN=[-70,-252],SHF=[44,-252],COU=[-8,-280];
 /* plaque d'acier : ton d'ombre, couches de plus en plus claires qui glissent vers la rosace (en haut à gauche), arête vive, touches */
 function plaque(c,d,bb,v,o){o=o||{};const p=typeof d==='string'?P2(d):d,r=o.r||'acier',s=o.w||Math.min(bb[2],bb[3])*.085,n=o.n||4,sd=(bb[0]*7+bb[1]*3+301)|0,far=o.far?.6:1;v=v==null?.5:v;
   c.fillStyle=T(r,v-.36*far);c.fill(p);c.save();c.clip(p);for(let k=1;k<=n;k++){c.save();c.translate(-k*s,-k*s*.55);c.fillStyle=T(r,v-.36*far+k/n*.5*far);c.fill(p);c.restore()}
@@ -67,7 +67,10 @@ const epauliere=mir=>LB.cacheLayer(PB.w,PB.h,c=>{c.translate(mir?-PB.xl:-PB.x,-P
   plaque(c,'M-88 -234Q-96 -272 -60 -288Q-26 -296 -12 -268Q-8 -246 -17 -224Q-54 -214 -88 -234Z',[-96,-296,88,82],v,{...o,w:7,n:5});for(const P of [[[-84,-246],[-72,-268],[-50,-280]],[[-70,-236],[-60,-262],[-42,-280]],[[-48,-230],[-42,-256],[-30,-278]]])fente(c,P,1.8);
   plaque(c,'M-34 -282Q-24 -310 -8 -302Q-4 -282 -16 -264Z',[-34,-310,30,46],v+.04,o);galon(c,[[-33,-282],[-23,-303],[-8,-302]],2,mir?.36:.56);galon(c,[[-88,-235],[-54,-220],[-17,-227]],3,mir?.38:.54);clous(c,[[-76,-233],[-54,-224],[-32,-226]],mir?.4:.62);
   cristal(c,-74,-276,-.7,40,7,-.06);cristal(c,-60,-284,-.34,52,8,.02);cristal(c,-46,-287,.02,34,6,.08);cristal(c,-84,-262,-1.1,26,6,.06);neige(c,-90,-26,-274,12,mir?91:93,-1);glacons(c,-84,-24,-198,20,mir?95:97,6)},{k:kB()});
-function coude(o,v){return LB.cacheLayer(60,60,c=>{c.translate(30,30);plaque(c,'M-10 -13Q8 -24 27 -6Q30 0 27 6Q8 24 -10 13Z',[-10,-24,40,48],v-.04,o);const p=new Path2D();p.ellipse(0,0,14,13,0,0,TAU);plaque(c,p,[-14,-13,28,26],v+.06,o);galon(c,[[22,-9],[28,0],[22,9]],1.8,o.far?.38:.54);clous(c,[[0,0]],o.far?.4:.66)},{k:kB()})}
+/* cubitière : une coque à arête qui coiffe la pointe du coude (x vers le dehors), creusée du côté du pli pour laisser voir les deux moitiés du bras */
+function coude(o,v){return LB.cacheLayer(60,60,c=>{c.translate(30,30);const p=P2('M-11 -17Q4 -21.500 15 -13Q22.500 -6 22.500 0Q22.500 6 15 13Q4 21.500 -11 17Q-5 9 -6 0Q-5 -9 -11 -17Z');plaque(c,p,[-12,-23,38,46],v+.02,{...o,w:2.6,n:3});c.save();c.clip(p);
+  poly(c,[[-7,0],[24,0],[17,14],[2,22],[-12,18]],T('acier',Math.max(0,v-.3),.42));poly(c,[[-6,-1],[22,-1],[12,-6],[-5,-7]],T('acier',Math.min(1,v+.3),o.far?.35:.6));c.restore();ligne(c,[[-5,0],[9,-.6],[21.500,0]],T('acier',o.far?.66:.98,.9),1.3);
+  /* son bord roulé, en acier */ligne(c,[[-10.500,-16.500],[-5,-8.500],[-5.500,0],[-5,8.500],[-10.500,16.500]],T('acier',Math.max(0,v-.34)),3.4);ligne(c,[[-10.500,-16.500],[-5.600,-8.500],[-6.200,0],[-5.600,8.500],[-10.500,16.500]],T('acier',Math.min(1,v+.22)),1.5);clous(c,[[3,-12.500],[3,12.500]],o.far?.4:.62)},{k:kB()})}
 /* gantelet fermé sur la poignée : x suit la lame, l'index et le pouce du côté de la garde ; le poignet arrive par y négatif (poing() le tourne du côté du coude).
    Le dos d'une plaque, quatre doigts à deux lames qui passent par-dessus la poignée, le pouce couché contre l'index */
 const gantelet=(o,v,far)=>LB.cacheLayer(48,48,c=>{c.translate(24,24);c.scale(1.2,1.2);const A=(w,a)=>T('acier',Math.max(0,Math.min(1,v+w*(far?.7:1))),a),forme=(d,w,cl_)=>{const p=P2(d);c.fillStyle=A(w);c.fill(p);if(cl_){c.save();c.clip(p);c.fillStyle=A(w+.2);c.fill(P2(cl_));c.restore()}c.strokeStyle=T('acier',.12);c.lineWidth=.8;c.lineJoin='round';c.stroke(p)};
@@ -79,7 +82,7 @@ const gantelet=(o,v,far)=>LB.cacheLayer(48,48,c=>{c.translate(24,24);c.scale(1.2
   forme('M-11.500 -13L9.500 -14.500L12.600 -7Q12.400 -3.600 9.600 -2.400Q8 -4.600 5.700 -2.200Q3 -4.600 0 -2Q-3 -4.400 -5.500 -1.900Q-8.500 -4 -11.400 -2.200L-13 -7Z',.08,'M-13 -15L10 -15L4 -7.500L-13 -5.500Z');
   for(const [x,y] of [[8.2,-4.6],[2.8,-4.2],[-2.8,-4],[-8.4,-4.2]]){c.fillStyle=A(.44);c.beginPath();c.ellipse(x-.4,y,1.7,1.2,0,0,TAU);c.fill()}},{k:kB()});
 const bras=far=>{const o=far?{far:1}:{},v=far?.36:.56,mk=(w,h,f)=>LB.cacheLayer(w,h,c=>{c.translate(14,h/2);f(c)},{k:kB()});return{
-  upper:mk(UA+28,40,c=>{plaque(c,`M-8 -15Q${UA/2} -18 ${UA+4} -13V13Q${UA/2} 18 -8 15Z`,[-8,-18,UA+12,36],v,{...o,an:0});for(const x of [.28,.52,.76])fente(c,[[UA*x,-16],[UA*x+3,0],[UA*x,16]],1.8)}),
+  upper:mk(UA+28,40,c=>{plaque(c,`M-8 -15Q${UA/2} -18 ${UA+4} -13V13Q${UA/2} 18 -8 15Z`,[-8,-18,UA+12,36],v,{...o,an:0});fente(c,[[UA*.3,-16],[UA*.3+3,0],[UA*.3,16]],1.8);/* deux lames glissent l'une sous l'autre avant le coude */plaque(c,`M${UA*.5} -17.500Q${UA*.66} -19 ${UA*.8} -16.500Q${UA*.8+4} 0 ${UA*.8} 16.500Q${UA*.66} 19 ${UA*.5} 17.500Q${UA*.5+4} 0 ${UA*.5} -17.500Z`,[UA*.5,-19,UA*.35,38],v+.05,{...o,an:0,w:2.4});ligne(c,[[UA*.12,-6],[UA*.42,-7]],T('acier',far?.6:.95,.8),1.5)}),
   fore:mk(FA+30,40,c=>{plaque(c,`M-6 -13Q${FA/2} -15 ${FA-6} -11L${FA+8} -17V17L${FA-6} 11Q${FA/2} 15 -6 13Z`,[-6,-17,FA+14,34],v+.02,{...o,an:0});ligne(c,[[2,-5],[FA-8,-4]],T('acier',far?.6:.95,.8),1.5);galon(c,[[FA+6,-15.5],[FA+8,0],[FA+6,15.5]],2.4,far?.38:.56);fente(c,[[FA-6,-11],[FA-6,11]],1.6)}),
   fist:gantelet(o,v,far),
   cou:coude(o,v)}};
@@ -103,8 +106,17 @@ const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T
   plaque(c,'M-70 0L-60 -11L-48 -5V5L-60 11Z',[-70,-11,22,22],.6,{w:2.4,r:'or'});poly(c,[[-63,-4],[-55,-4],[-55,4],[-63,4]],T('glace',.7))},{k:kB()});
 /* lambeau de cape bleue : plis lourds, ourlet déchiré, pris par le givre ; LES : les lés de gauche partis avec l'épaule */
 const LES=5;
-const cape=(c,TT,bl)=>{const s=k=>Math.sin(TT*.8+k)*3,n=11,X0_=-92,X1=88,L=[-150,-176,-158,-122,-108,-128,-98,-118,-94,-126,-142,-186];c.save();c.translate(SX,GY);for(let i=bl>1?LES:0;i<n;i++){const u=i/n,v=(i+1)/n,a=lp(-64,50,u),b=lp(-64,50,v),A=lp(X0_,X1,u)+s(i*.5),Bq=lp(X0_,X1,v)+s(i*.5+.5),ya=L[i],yb=L[i+1],lum=[.62,.34,.5,.2,.32,.14,.26,.4,.2,.5,.3][i];c.fillStyle=T('cape',lum);c.beginPath();c.moveTo(a,-268);c.lineTo(b,-268);c.quadraticCurveTo(lp(b,Bq,.85),-222,Bq,yb);c.lineTo((A+Bq)/2,Math.max(ya,yb)+9);c.lineTo(A,ya);c.quadraticCurveTo(lp(a,A,.85),-222,a,-268);c.fill();c.strokeStyle=T('cape',lum+.3,.8);c.lineWidth=1.3;c.beginPath();c.moveTo(lp(a,A,.4),-250);c.quadraticCurveTo(lp(a,A,.9),-218,A,ya);c.stroke();
-    poly(c,[[A-2.4,ya-2],[A+2.6,ya-1],[A+.4,ya+8+(i%3)*4]],T('glace',.8))}c.restore()};
+/* un lé : quatre tons posés d'un creux à l'autre, l'arête au jour, l'ourlet mangé et givré. haut, coude de la courbe et bas de ses deux bords ; i le tirage */
+const LE_=[[0,.24,-.09],[.24,.56,.02],[.56,.8,.07],[.8,1,-.03]];
+function le(c,a,ma,A,b,mb,Z,lum,i){const m=Math.max(A[1],Z[1])+9,P=(p,q,w)=>[lp(p[0],q[0],w),lp(p[1],q[1],w)],bas=w=>{const p=P(A,Z,w);p[1]=lp(p[1],m,1-Math.abs(2*w-1))-(w>0&&w<1?5*Math.abs(Math.sin(i*5.3+w*11)):0);return p};
+  for(const [u,v,d] of LE_){const h=P(a,b,u),k=P(ma,mb,u),q=bas(u),H=P(a,b,v),K=P(ma,mb,v),W=bas(v),e=v<1?.5:.4;c.fillStyle=T('cape',lum+d);c.beginPath();c.moveTo(...h);c.lineTo(H[0]+e,H[1]);c.quadraticCurveTo(K[0]+e,K[1],W[0]+e,W[1]);c.lineTo(...q);c.quadraticCurveTo(k[0],k[1],h[0],h[1]);c.fill()}
+  /* le givre a pris l'ourlet, plus haut sur l'arête que dans le creux */{const N=6,g=w=>{const q=bas(w),k=P(ma,mb,w),l=.1+.13*Math.abs(Math.sin(i*2.7+w*9));return[lp(q[0],k[0],l),lp(q[1],k[1],l)]};c.fillStyle=T('glace',.62,.42);c.beginPath();for(let j=0;j<=N;j++){const q=bas(j/N);j?c.lineTo(...q):c.moveTo(...q)}for(let j=N;j>=0;j--)c.lineTo(...g(j/N));c.fill()}
+  const p=(w,t)=>{const h=P(a,b,w),k=P(ma,mb,w),q=bas(w),r=1-t;return[r*r*h[0]+2*r*t*k[0]+t*t*q[0],r*r*h[1]+2*r*t*k[1]+t*t*q[1]]};
+  /* l'arête : une touche qui s'effile, puis un pli mort dans l'ombre */c.fillStyle=T('cape',lum+.2,.7);c.beginPath();c.moveTo(...p(.6,.3));c.quadraticCurveTo(...p(.54,.62),...p(.6,.93));c.quadraticCurveTo(...p(.72,.62),...p(.6,.3));c.fill();c.fillStyle=T('cape',lum-.2,.6);c.beginPath();c.moveTo(...p(.2,.42));c.quadraticCurveTo(...p(.12,.7),...p(.2,.98));c.quadraticCurveTo(...p(.34,.7),...p(.2,.42));c.fill();
+  poly(c,[[A[0]-2.4,A[1]-2],[A[0]+2.6,A[1]-1],[A[0]+.4,A[1]+8+(i%3)*4]],T('glace',.8))}
+const TONS_LE=[.52,.36,.44,.24,.3,.18,.26,.34,.22,.4,.3];
+const cape=(c,TT,bl)=>{const s=k=>Math.sin(TT*.8+k)*3,n=11,X0_=-92,X1=88,L=[-150,-176,-158,-122,-108,-128,-98,-118,-94,-126,-142,-186];c.save();c.translate(SX,GY);for(let i=bl>1?LES:0;i<n;i++){const u=i/n,v=(i+1)/n,a=lp(-64,50,u),b=lp(-64,50,v),A=lp(X0_,X1,u)+s(i*.5),Bq=lp(X0_,X1,v)+s(i*.5+.5);
+    le(c,[a,-268],[lp(a,A,.85),-222],[A,L[i]],[b,-268],[lp(b,Bq,.85),-222],[Bq,L[i+1]],TONS_LE[i],i)}c.restore()};
 const casque=()=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c)},{k:kB()});
 /* ---------- poses : H main sur la fusée, A angle de la lame, c penché du heaume ---------- */
 const PO={rest:{H:[-20,-190],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:[-96,-222],A:2.57,c:-.08},lowB:{H:[-78,-142],A:2.72,c:-.1},low:{H:[-92,-130],A:2.6,c:-.12},
@@ -126,9 +138,14 @@ const jette=k=>{if(C[k]){cuits(C[k]).forEach(LB.mem.zero);delete C[k]}};   /* re
 function prepare(L){for(const k in L||REC)if(!C[k]){void Q[k];return true}return false}
 /* ---------- la dresser ---------- */
 const membre=(c,im,w,P,a)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.drawImage(im,-14,-20,w,40);c.restore()},poing=(c,L,H,A,E)=>{c.save();c.translate(H[0],H[1]);c.rotate(A);if(E&&(H[0]-E[0])*Math.sin(A)-(H[1]-E[1])*Math.cos(A)>0)c.scale(1,-1);c.drawImage(L.fist,-24,-24,48,48);c.restore()};
-/* coude qui plie vers le bas, main ramenée à portée */
-function plie(S,H,a,b){const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy)||1,dd=Math.max(Math.abs(a-b)+4,Math.min(a+b-1,d)),M=[S[0]+dx/d*dd,S[1]+dy/d*dd],an=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(a*a+dd*dd-b*b)/(2*a*dd)))),e=s=>[S[0]+Math.cos(an+s*q)*a,S[1]+Math.sin(an+s*q)*a],p=e(1),r=e(-1);return{E:p[1]>r[1]?p:r,M}}
-function brasA(c,L,S,H){const {E,M}=plie(S,H,UA,FA),a1=Math.atan2(S[1]-E[1],S[0]-E[0]),a2=Math.atan2(M[1]-E[1],M[0]-E[0]);membre(c,L.upper,UA+28,S,Math.atan2(E[1]-S[1],E[0]-S[0]));membre(c,L.fore,FA+30,E,a2);let b=(a1+a2)/2;if(Math.abs(a1-a2)>Math.PI)b+=Math.PI;c.save();c.translate(E[0],E[1]);c.rotate(b+Math.PI);c.drawImage(L.cou,-30,-30,60,60);c.restore();return E}
+/* coude qui plie vers le bas, main ramenée à portée. Quand le bas change de côté, il passe devant l'épaule au lieu de sauter : le bras se raccourcit vers nous ; k : de 0 (de face) à 1 (de profil) */
+function plie(S,H,a,b){const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy)||1,dd=Math.max(Math.abs(a-b)+4,Math.min(a+b-1,d)),M=[S[0]+dx/d*dd,S[1]+dy/d*dd],an=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(a*a+dd*dd-b*b)/(2*a*dd)))),e=s=>[S[0]+Math.cos(an+s*q)*a,S[1]+Math.sin(an+s*q)*a],p=e(1),r=e(-1),w=ez(cl((p[1]-r[1])/90+.5));return{E:[lp(r[0],p[0],w),lp(r[1],p[1],w)],M,k:Math.abs(2*w-1)}}
+/* un os de a à b, raccourci s'il vient vers nous ; puis la cubitière en E, tournée vers le dehors du pli */
+function os(c,i,l,L,a,b){c.save();c.translate(a[0],a[1]);c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));c.scale(Math.max(.35,Math.hypot(b[0]-a[0],b[1]-a[1])/l),1);membre(c,i,L,[0,0],0);c.restore()}
+function cubitiere(c,i,S,E,M,k){const a1=Math.atan2(S[1]-E[1],S[0]-E[0]),a2=Math.atan2(M[1]-E[1],M[0]-E[0]);let b=(a1+a2)/2;if(Math.abs(a1-a2)>Math.PI)b+=Math.PI;c.save();c.translate(E[0],E[1]);c.rotate(b+Math.PI);c.scale(Math.max(.4,k),1);c.drawImage(i,-30,-30,60,60);c.restore()}
+function brasA(c,L,S,H){const {E,M,k}=plie(S,H,UA,FA);os(c,L.upper,UA,UA+28,S,E);os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,k);return E}
+/* l'épaulière suit le bras : de combien elle tourne sur l'épaule S pour que son bord regarde le coude E ; r : la bascule du buste */
+const suitBras=(E,S,r,far)=>{let a=Math.atan2(E[1]-S[1],E[0]-S[0]);if(a<-1.57)a+=TAU;return far?Math.max(-.35,Math.min(.5,(a-r-1.57)*.5)):Math.max(-.5,Math.min(.45,(a-r-1.75)*(a-r>1.75?.35:.5)))};
 const autour=(c,P,a,f)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.translate(-P[0],-P[1]);f();c.restore()};
 /* ---------- une pièce du harnois qui part et retombe
    [dessin (pivot en 0, 0), départ x, y, vitesse x, y, sol, angle de départ, angle posé, retard] ---------- */

@@ -207,7 +207,7 @@ function drawBoss2(){
       ctx.restore()},
     front:rig=>{
       const W=f=>(x,y)=>{const p=f(x,y);return fdW([X0+p[0]*s,Y0+p[1]*s])};QR.tete=W((x,y)=>rig.hpt(-46+(x+46)*1.08,-230+(y+230)*1.08));QR.buste=W(rig.pt);   /* repères de la tête et du buste, pour la lave qui les épouse */
-      if(P.held){const h=P.held==='A'?rig.fa.W:rig.na.W,k=.35+.65*P.heldK;QR.rel[P.held]=[X0+h[0]*s-8,Y0+h[1]*s-26];qrock(h[0]-8,h[1]-26,30*k,tt*3,true)}
+      if(P.held){const k=.35+.65*P.heldK,m=COLOSSE.tientBloc(ctx,P.held==='A'?rig.fa:rig.na,P.held==='A'?1:0,30*k,(x,y)=>qrock(x,y,30*k,0,true));QR.rel[P.held]=[X0+m[0]*s,Y0+m[1]*s]}
     }});
   ctx.restore();
   BLES.chute(ctx,Q,rig,q=>[X0+q[0]*s,Y0+q[1]*s],s,QLAKE+4,true);

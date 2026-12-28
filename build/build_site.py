@@ -34,7 +34,7 @@ CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "c
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
 
-FERMEES = ("ch7/", "sounds/nuit.js")  # tours pas encore ouvertes : dans site/ pour les tests, absentes du zip itch.io, de l'APK et du .exe publies ; la version d'essai les garde (vider quand la VII ouvre)
+FERMEES = ("ch7/", "sounds/nuit.js", "img/habitants.webp")  # tours pas encore ouvertes : dans site/ pour les tests, absentes du zip itch.io, de l'APK et du .exe publies ; la version d'essai les garde (vider quand la VII ouvre)
 
 def dedoublonne(files):
     """Site assemble seulement (web, itch.io, APK) : les polices, inlinees dans chaque page, deviennent un fichier commun ; un son present dans
@@ -118,6 +118,8 @@ if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml
     for d in FERMEES:
         shutil.rmtree(SITE / d, ignore_errors=True) if d.endswith("/") else (SITE / d).unlink(missing_ok=True)
 IMGS = [f for f in sorted(IMAGES.glob("*.webp")) if not DEMO or f.stem in demo.images()]
+if os.environ.get("LB_ESSAI", "1") != "1":
+    IMGS = [f for f in IMGS if not f"img/{f.name}".startswith(FERMEES)]
 for f in IMGS:
     files["img/" + f.name] = f.read_bytes()
 if DEMO:

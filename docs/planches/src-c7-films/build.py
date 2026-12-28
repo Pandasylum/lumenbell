@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Planche animée : l'intro du C7 et l'entrée de la phase I. Usage : python3 build.py <dépôt> <sortie.html> [--dev]
-Reprend sans les recopier : la montée (src-c7-montee : temple, salle 1, matières), la septième tour et les nuages du Hub (src-hub-septieme, site/src/js/09-hub-scene.js), la grande cloche (src-c7-p3/cloche7.js). Neuf : intro.js."""
+Reprend sans les recopier : la montée (src-c7-montee : temple, salle 1, matières), la septième tour (src-hub-septieme), le ciel et les nuages du Hub (hub-scene.js, figés à la validation des films), la grande cloche (src-c7-p3/cloche7.js). Neuf : intro.js."""
 import sys,pathlib,re,base64,runpy
 sys.dont_write_bytecode=True
 H=pathlib.Path(__file__).resolve().parent;R=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve();dev='--dev' in sys.argv
@@ -30,15 +30,15 @@ tete=un(tete,'BC,pj,AC,TROU','colonne,BC,pj,AC,TROU')
 # le Premier : ses bras et sa cape en volume (src-c7-premier/bras7.js) ; seulement ici, le combat garde les siens tant que Kevin n'a pas tranché
 i0=tete.index("const PR=(()=>");tete=tete[:i0]+rd('docs/planches/src-c7-premier/bras7.js')+tete[i0:]
 i0=tete.index("const Sl=V(-20,-56),Hl=");i1=tete.index("al2=Math.atan2(",i0);b=tete[i0:i1]
-b=un(b,"Hl=o.h2||","Hl0=o.h2||");k=b.index(",El=o.mn?");b=b[:k]+",eL=o.ep?o.ep[1]:0,eP=o.ep?o.ep[0]:0,Sq=[Sl[0]+1,Sl[1]+hs+1+eL],Hl=o.mn?Hl0:BR7.tend(Sq,Hl0,BR7.LO),El=o.mn?[Hl[0]+19,Hl[1]+30]:BR7.coude(Sq,Hl,BR7.LO,o.pli2),";tete=tete[:i0]+b+tete[i1:]
-tete=un(tete,"os(c,Sl,El,9.500,10,9.500,'acier7',.26);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86);","BR7.haut(c,Sq,El,BR7.LO,.3);/* derrière le buste et le tabard */if(o.sansL&&!o.mn)BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{g:o.g2,d:o.d2,ec:o.ec2,r:o.r2});pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs+eL,A-.22+BR7.suit(Sq,El,1.9),.9);")
+b=un(b,"Hl=o.h2||","Hl0=o.h2||");k=b.index(",El=o.mn?");b=b[:k]+",eL=o.ep?o.ep[1]:0,eP=o.ep?o.ep[0]:0,Sq=[Sl[0]+1,Sl[1]+hs+1+eL],PF=o.pri2,GF=PF?BR7.tenue(Sq,PF.h,PF.ax,BR7.LO):null,mF=PF?PF.m:0,mz=(p,q)=>mF>=1?q:mF>0?[lp(p[0],q[0],mF),lp(p[1],q[1],mF)]:p,Hl=o.mn?Hl0:mz(BR7.tend(Sq,Hl0,BR7.LO),GF&&GF.W),El=o.mn?[Hl[0]+19,Hl[1]+30]:mz(BR7.coude(Sq,Hl,BR7.LO,o.pli2),GF&&GF.El),";tete=tete[:i0]+b+tete[i1:]
+tete=un(tete,"os(c,Sl,El,9.500,10,9.500,'acier7',.26);pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs,A-.22,.86);","BR7.haut(c,Sq,El,BR7.LO,.3);/* derrière le buste et le tabard */if(o.sansL&&!o.mn){if(mF>=1){/* o.pri2 : la même prise, de la main du fond : la paume vers nous, les doigts et le pouce refermés par-dessus la hampe */const a7=PF.ax+GF.inc;BR7.canon(c,El,Hl,BR7.LO,.36);BR7.cubitiere(c,Sq,El,Hl,BR7.LO,.36);PF.baton(c);c.save();c.translate(PF.h[0],PF.h[1]);c.rotate(a7);BR7.poing(c,BR7.LO*.92,false,.6,PF.ou,c=>{c.save();c.rotate(-GF.inc);c.beginPath();c.rect(-9,-13,18,26);c.clip();c.rotate(-PF.ax);c.translate(-PF.h[0],-PF.h[1]);PF.baton(c);c.restore()},a7);c.restore();BR7.manchette(c,El,Hl,BR7.LO,.36)}else{if(PF)PF.baton(c);const a=Math.atan2(Hl[1]-El[1],Hl[0]-El[0]);BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{g:mF>0?lp(o.g2||0,-Math.atan2(Math.sin(PF.ax+GF.inc+Math.PI-a),Math.cos(PF.ax+GF.inc+Math.PI-a)),mF):o.g2,d:o.d2,ec:o.ec2,r:o.r2})}}pose(c,Q.el,Sl[0]-1,Sl[1]-2+hs+eL,A-.22+BR7.suit(Sq,El,1.9),.9);")
 i0=tete.index("else if(o.ouverte){MN.repos(c,Hl[0]") if "else if(o.ouverte){MN.repos(c,Hl[0]" in tete else tete.index("else{poing(c,Hl[0]-Math.cos(al2)*3,");i1=tete.index("canon(c,El,m2(El,Hl,.93),.36,1)}\n",i0)+len("canon(c,El,m2(El,Hl,.93),.36,1)}")
 tete=tete[:i0]+"else if(!o.sansL)BR7.bas(c,Sq,El,Hl,BR7.LO,.36,-1,{g:o.g2,d:o.d2,ec:o.ec2,r:o.r2})"+tete[i1:]
 i0=tete.index("const Sp=V(24,-56+hs),ch=V(3,-34),Hp=");i1=tete.index("pt=V(29,-74+hs)",i0)
-tete=tete[:i0]+"const Sp=V(25,-55+hs+eP),ch=V(3,-34),Hp0=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],Hp=o.mn?Hp0:BR7.tend(Sp,Hp0,BR7.PR),Ep=o.mn?[Sp[0]+9,Sp[1]+31]:BR7.coude(Sp,Hp,BR7.PR,o.pli),"+tete[i1:]
+tete=tete[:i0]+"const Sp=V(25,-55+hs+eP),ch=V(3,-34),Hp0=o.h||[lp(ch[0],2,S)+jx,lp(ch[1],-74+b*.4,S)+jy],PZ=o.pri,G7=PZ?BR7.tenue(Sp,PZ.h,PZ.ax,BR7.PR):null,m7=PZ?PZ.m:0,Hp=o.mn?Hp0:m7>=1?G7.W:(h=>m7>0?[lp(h[0],G7.W[0],m7),lp(h[1],G7.W[1],m7)]:h)(BR7.tend(Sp,Hp0,BR7.PR)),Ep=o.mn?[Sp[0]+9,Sp[1]+31]:m7>=1?G7.El:(e=>m7>0?[lp(e[0],G7.El[0],m7),lp(e[1],G7.El[1],m7)]:e)(BR7.coude(Sp,Hp,BR7.PR,o.pli)),"+tete[i1:]
 tete=un(tete,"os(c,Sp,Ep,10.500,11,9,'nuit',.46);pose(c,Q.ep,...V(27,-61+hs),A+.14,1.060);","BR7.haut(c,Sp,Ep,BR7.PR,.46);pose(c,Q.ep,...V(27,-61+hs+eP),A+.14+BR7.suit(Sp,Ep,1.75),1.100);")
 i0=tete.index("else{poing(c,Hp[0]-Math.cos(ap)*8,");i1=tete.index("\n",i0)
-tete=tete[:i0]+"else{if(o.pan)BR7.pan(c,Hp,t,o.cr||'ivoire',o.sol7);BR7.bas(c,Sp,Ep,Hp,BR7.PR,.5,1,{g:o.g,d:o.d1,r:o.r1})}"+tete[i1:]
+tete=tete[:i0]+"else if(m7>=1){/* o.pri, il prend une hampe : h le point tenu, ax d'équerre vers le poignet, m le chemin de la main (1 : elle y est), ou ses doigts (1 ouverts, 0 fermés), baton(c) le dessin entier, peint derrière lui puis entre sa paume et ses doigts ; avant : la main pas encore fermée passe déjà devant lui */const a7=PZ.ax+G7.inc;PZ.baton(c);/* le bâton passe derrière l'avant-bras ; repeint seulement là où les doigts l'entourent */BR7.canon(c,Ep,Hp,BR7.PR,.5);BR7.cubitiere(c,Sp,Ep,Hp,BR7.PR,.5);c.save();c.translate(PZ.h[0],PZ.h[1]);c.rotate(a7);BR7.poing(c,BR7.PR*.86,true,.68,PZ.ou,c=>{c.save();c.rotate(-G7.inc);c.beginPath();c.rect(-9,-13,18,26);c.clip();c.rotate(-PZ.ax);c.translate(-PZ.h[0],-PZ.h[1]);PZ.baton(c);c.restore()},a7);c.restore();BR7.manchette(c,Ep,Hp,BR7.PR,.5)}else{if(PZ&&PZ.avant)PZ.baton(c);if(o.pan)BR7.pan(c,Hp,t,o.cr||'ivoire',o.sol7);BR7.bas(c,Sp,Ep,Hp,BR7.PR,.5,1,{g:m7>0?lp(o.g||0,Math.atan2(Math.sin(PZ.ax+G7.inc+Math.PI-ap),Math.cos(PZ.ax+G7.inc+Math.PI-ap)),m7):o.g,d:o.d1,r:o.r1})}"+tete[i1:]
 tete=un(tete,"];\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */","];\n  /* l'intérieur, bleu de l'ordre, derrière les jambes */") if 0 else tete
 a="q(.5,.6),so]],3,8,14,2),";assert tete.count(a)==1
 i0=tete.rindex("plis(c,[tb([V(8,-68)",0,tete.index(a));i1=tete.index(",{r:o.cr||'ivoire',seed:o.cr?31:23",i0);i2=tete.index(");",i1)+2
@@ -54,7 +54,7 @@ cl=un(cl,"for(let i=0;i<8;i++)rang(c,42+i*13.2,8,i+3,i===7);","noms7(c);")
 i0=cl.index("for(let i=0;i<15;i++){const a=-1.12+i*.16,p=P(a,193)");i1=cl.index("c.restore()}",i0)+len("c.restore()}");cl=cl[:i0]+"frise7(c);"+cl[i1:]
 cl=un(cl,"const cadre=f=>",own('gravures.js')+"const cadre=f=>")
 # le Hub
-hs=rd('site/src/js/09-hub-scene.js');h7=rd('docs/planches/src-hub-septieme/septieme.js')
+hs=own('hub-scene.js');h7=rd('docs/planches/src-hub-septieme/septieme.js')
 hs=un(hs,"c.lineCap='round';for(let i=0;i<110;i++)","c.lineCap='round';for(let i=0;i<0;i++)")# plein cadre, ces traits du ciel ressemblaient à des traces de doigt
 h7=un(h7,"c.drawImage(I.e,x+I.ox,y+I.oy,I.w,I.h);c.save();c.translate(x,y);c.scale(s,s);\n","c.drawImage(I.e,x+I.ox,y+I.oy,I.w,I.h);HUB7.pierre(c,x,y,s);c.save();c.translate(x,y);c.scale(s,s);\n")
 h7=un(h7,"q.fillStyle=css(OR[3],.9);q.beginPath();q.arc(z[0],z[1],.75,0,TAU);q.fill()}","HUB7.clou(q,z[0],z[1],.85)}")
