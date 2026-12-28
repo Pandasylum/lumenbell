@@ -6,8 +6,8 @@ const MS_T={
   matiere:.05,   /* part de la peinture du jeu qui se devine dans l'ombre */
   nuit:{x:480,y:225,rx:330,ry:200}   /* ombre du ciel derrière les textes du menu : centre, rayons */
 };
-LB.menuScene('mscene',A=>{const {TAU,cl,lp,mk,lg,B,nuee}=LB.vol,L=[618,176,158];
-const NU=['#2a1a3a','#452c50','#6b4663','#9b6a76','#cf9c8a','#f6d6b6'];let loin,pont,ombre,banc,banc2,br,vx=124;
+LB.menuScene('mscene',A=>{const {TAU,cl,lp,mk,lg,B}=LB.vol,L=[618,176,158];
+const rgb=h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)).join(','),NU=['#2a1a3a','#452c50','#6b4663','#9b6a76','#cf9c8a','#f6d6b6'];let loin,pont,ombre,banc,banc2,br,vx=124;
 function build(){const E=A.E,S=A.S;vx=lp(124,24,cl(E/120));pEns();
   /* l'ombre : la silhouette du Colosse du jeu, liseré de lune à gauche, corps mangé par la brume */
   const w=Math.round(960*S),h=Math.round(540*S),e=mk(w,h),x=e.getContext('2d'),C=MS_T.colosse,p=C.pose;x.setTransform(S,0,0,S,0,0);x.translate(C.ox,C.oy);x.scale(C.k,C.k);x.translate(-C.ox,-C.oy);x.translate(C.x,C.y);x.scale(C.s,C.s);
@@ -18,8 +18,8 @@ function build(){const E=A.E,S=A.S;vx=lp(124,24,cl(E/120));pEns();
   B(q,null,[540,40,420,260],70,'rgba(120,70,98,.2)',5,-.5,46,9);B(q,null,[620,60,340,260],60,'rgba(12,5,20,.4)',7,-.4,50,11);q.fillStyle=lg(q,0,140,0,240,[[0,'rgba(108,66,92,0)'],[1,'rgba(108,66,92,.95)']]);q.fillRect(0,100,960,300);q.fillStyle=lg(q,770,0,850,0,[[0,'rgba(52,34,76,0)'],[1,'rgba(52,34,76,.9)']]);q.fillRect(760,0,200,540);
   q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,176,0,250,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);q.fillStyle=lg(q,776,0,838,0,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,960,540);ombre=LB.vol.serre({e:o,x:0,y:0,w:960,h:540,bx:LB.vol.decoupe(o)});LB.mem.zero(e);LB.mem.zero(peint);
   const fin=(q,x0,x1,m)=>{q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,x0,0,x1,0,[[0,'rgba(0,0,0,0)'],[m,'#000'],[1-m,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(x0,0,x1-x0,600)};
-  banc=A.calque(q=>{q.save();q.translate(470,146);nuee(q,{w:700,h:220,z:34,seed:21,R:NU,lx:150,larg:430,b:.34,dos:2});q.restore();q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,262,0,345,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,1300,540);fin(q,470,1170,.2)},{x0:470,x1:1170,y0:142,y1:356});
-  banc2=A.calque(q=>{q.save();q.translate(-E-40,246);nuee(q,{w:1040+2*E,h:110,z:22,seed:35,R:NU,lx:L[0]+E+40,larg:560,b:.24,dos:1});q.restore();q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,318,0,362,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(-E-40,0,1400,540)},{m:40,y0:240,y1:366});
+  banc=A.calque(q=>{for(const [x,y,w,h,s,a,b] of [[500,196,430,72,21,NU[4],NU[2]],[720,200,440,84,22,NU[3],NU[2]],[460,238,400,66,23,NU[3],NU[1]],[660,246,500,76,24,NU[3],NU[1]]])LB.vol.nues(q,x,y,w,h,s,rgb(a),rgb(b),1,1);q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,262,0,345,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(0,0,1300,540);fin(q,470,1170,.2)},{x0:470,x1:1170,y0:130,y1:356});
+  banc2=A.calque(q=>{for(let x=-E-60,i=0;x<1000+E;x+=210,i++){const k=Math.abs(x+190-L[0])<330;LB.vol.nues(q,x,282+i%2*8,380,50,35+i,rgb(NU[k?4:3]),rgb(NU[1]),1,1);LB.vol.nues(q,x+90,312+i%3*5,380,52,55+i,rgb(NU[3]),rgb(NU[1]),1,1)}q.globalCompositeOperation='destination-in';q.fillStyle=lg(q,0,318,0,362,[[0,'#000'],[1,'rgba(0,0,0,0)']]);q.fillRect(-E-40,0,1400,540)},{m:40,y0:240,y1:366});
   /* le lointain et la nuit derrière le titre : un seul calque, un peu plus large que l'écran */
   loin=A.calque(c=>{c.save();c.translate(480,0);c.scale(1.01,1);c.translate(-480,0);c.drawImage(pFar(),0,0,W,H);c.restore();const N=MS_T.nuit;c.save();c.scale(1,N.ry/N.rx);const y=N.y*N.rx/N.ry,g=c.createRadialGradient(N.x,y,N.rx*.3,N.x,y,N.rx);g.addColorStop(0,'rgba(30,16,52,.5)');g.addColorStop(1,'rgba(30,16,52,0)');c.fillStyle=g;c.fillRect(N.x-N.rx,y-N.rx,N.rx*2,N.rx*2);c.restore()},{m:4});pont=LB.vol.decoupe(pBridge());{loin.m=1;banc2.m=20;const F=[{e:pBridge(),x:0,y:0,w:W,h:H,m:5,n:.5}],Z=[-E,960+E];loin.bx=LB.vol.visible(loin,F,Z);banc2.bx=LB.vol.visible(banc2,[{...F[0],n:2}],Z)};
   br=A.brume('226,164,150',3,420,70,14,.3)}
