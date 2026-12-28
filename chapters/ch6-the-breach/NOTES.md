@@ -23,5 +23,4 @@
 - 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
 - 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : villages rangés par `LB.vol.ranger6` ; tour lointaine sans fenêtre, elle est secrète.
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : index du Doyen : `chutH` le pose sur les lèvres, il suit la tête.
-- 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : rayons des films : mêmes changements dans docs/planches/src-c6-scenes et les fichiers fabriqués. `onde6`, `ondeSol` (18-contres.js) et la gloire du géant (18-elements.js) : pièce commune, mêmes changements dans docs/planches/src-c6-sorts.
 - 28 déc. 2026, œil de la porte (`docs/decisions/2026-12-28-c5-chambre-masse-c6-oeil.md`) : `K6.oeilPorte` (`12-oeil.js`) sert à l'intro et au combat ; il reprend la porte déjà peinte pour la plier, donc l'appeler après elle.

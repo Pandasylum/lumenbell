@@ -32,7 +32,6 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 - **Poussière** : `LB.matiere.poussiere` et `bouffee`, une seule du C1 au C6, chaque chapitre garde sa couleur : ![](poussiere.webp)
 - **Flammèche, goutte en feu** : `LB.matiere.flammeche` (`shared/js/29-matiere.js`), tête claire, queue qui traîne, bord fondu ; jamais une goutte cernée.
 - **Souffle sur le dôme** (C5 et C6 ; le vent du C3 garde le sien) : `LB.passe` (`shared/js/29-passe.js`). **Lumière qui court, choc, cri, aspiration** : `LB.matiere.coule`, `lueur`, `file` (`shared/js/29-matiere-lumiere.js`) ; jamais un trait ni un anneau.
-- **Vraie lumière** (choc, son, rayon, lame, riposte) : `LB.matiere.eclaire`, `choc`, `cercle`, `gerbes`, `tenu`, `darde`, `lame` (`shared/js/29-matiere-vraie-lumiere.js`), planche `docs/planches/lumiere-commune.html` ; elle éclaire ce qu'elle touche, jamais une aiguille, un arc ni un éventail au trait.
 - **Nappe à bords nets** : `LB.matiere.nappe` (`shared/js/29-matiere-nappe.js`), poussière, rouille ou pétales qui filent le long d'un trajet ; la rampe donne la teinte.
 - **Porte** : les bustes de l’arc (`shared/js/33-bati.js#cleMuette6`) sont choisis par Kevin, « Mais bien » (`docs/decisions/2026-12-26-raccords-c5-c6-bis.md`).
 - **Mains** : chaque boss a les siennes ; celle-ci est le modèle de prise et d’articulation, pas un dessin à recopier.
