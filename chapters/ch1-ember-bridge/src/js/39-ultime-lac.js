@@ -3,7 +3,7 @@
    Il crie · griffes · silence · tornades levées à coups d'ailes · silence · masse de lave (Normal, Difficile) · il plonge, long silence · il jaillit du lac et s'abat. Esquivé jusqu'au bout, il finit sur la première image de la fin de phase (FONDE).
    LAC.coups() : la suite pour la difficulté en cours, lue par qUlt (30-p2-logic.js) ; dessine(c, s, m, H) : l'image à s secondes du départ, H les coups du combat (ok : false = touché). Gestes et feu : ULK (27-ultimes-kit.js).
    LAC_T, par difficulté [Facile, Normal, Difficile] ou commun, en s : pas = écart multiplié (le Facile laisse plus de temps) ; n = nombre de coups ; t = premier coup ; d = d'un coup au suivant ; apres = depuis le dernier coup d'avant ; fin = du dernier coup à la fin de phase ; rate = du dernier coup à la reprise quand il a été touché. */
-const LAC_T={pas:[1.28,1,1],cri:.42,griffes:{n:[1,2,3],t:[2.9,2.6,2.6],d:.75},ailes:{n:[2,2,3],apres:2.05,d:.8},masse:{n:[0,1,1],apres:2},pique:{apres:3},fin:1.05,rate:1.3};
+const LAC_T={pas:[1.28,1,1],cri:.42,griffes:{n:[1,2,3],t:[2.9,2.6,2.6],d:.75},ailes:{n:[1,2,3],apres:2.05,d:.8},masse:{n:[0,1,1],apres:2},pique:{apres:3},fin:1.05,rate:1.3};
 const ULTN=()=>DIFF.easy?0:DIFF.hard?2:1;   /* rang de la difficulté dans les tables des ultimes et des rages */
 /* terrassé pendant un ultime : le coup finit d'éclater, le Colosse revient de lui-même à sa pose de départ (ULT_PERDU, en s), puis le combat au repos reprend le dessin ; aucun autre coup ne part.
    poseU : la pose d'une scène, ramenée vers celle du départ de m.perdu (0 à 1) */

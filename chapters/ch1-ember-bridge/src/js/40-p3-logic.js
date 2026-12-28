@@ -29,8 +29,8 @@ const ULT={
 };
 /* rages fixes (docs/decisions/2026-12-27-c1-ultimes-rages-fixes.md) : RAGE3[partie][palier 1 ou 2][Facile, Normal, Difficile] ; L : les sorts, n = coups du sort ; q = coups de queue, après le dernier sort seulement */
 const RAGE3=[
- [[{L:[{k:'sword2'}],q:1},{L:[{k:'greatsword'}],q:1},{L:[{k:'greatsword'}],q:2}],[null,null,{L:[{k:'avalanche'}],q:1}]],
- [[{L:[{k:'waves'}],q:1},{L:[{k:'waves'},{k:'claws'}],q:1},{L:[{k:'waves'},{k:'claws'}],q:2}],[null,null,{ult:'danse',L:[{k:'whip',n:4}],q:3}]]];
+ [[{L:[{k:'sword2'}],q:0},{L:[{k:'greatsword'}],q:1},{L:[{k:'greatsword'}],q:2}],[null,null,{L:[{k:'avalanche'}],q:1}]],
+ [[{L:[{k:'waves'}],q:0},{L:[{k:'waves'},{k:'claws'}],q:1},{L:[{k:'waves'},{k:'claws'}],q:2}],[null,null,{ult:'danse',L:[{k:'whip',n:4}],q:3}]]];
 /* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plan de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (statue).
    debut : le final démarre à la foudre du contre ultime (la cloche et le Colosse sonné sont ceux du contre) · foudre · pas : il recule · lache, masse : la masse se décroche de son dos, touche les dalles · genou · saut : le Veilleur saute sur lui · coupe : la lame à chaque aile · epaule, elan, coup : le bond, le coup au cœur
    sursaut : cinq fissures cèdent · vide : le feu rentre et s'éteint · plie, main, cede, choc, claque, tete, queue : la chute · chute : la musique de la chute · pousse, prend, ouvre : il serre sa masse puis la laisse · pied, dresse, salut, regard : il se redresse à genoux, baisse la tête, lève les yeux
@@ -138,7 +138,7 @@ function rLaunch(kind,opts){
   if(bo)hits.push({k:'bomb',at:hits[hits.length-1].at+BOMBE.apres[kind]-bombeT().t0,ok:null,done:false});
   const more=!!(opts&&opts.chain&&opts.chain.length);
   /* coups de queue : un sort ordinaire garde ceux de ses rages ; une suite fixe dit les siens */
-  const nq=fixe?(more?0:opts.q||0)+(opts.qs||0):R.rage;
+  const nq=fixe?(more?0:opts.q||0)+(opts.qs||0):DIFF.easy?0:R.rage;   /* Facile : 2 coups au plus par sort */
   if(nq>0){let t=hits[hits.length-1].at;for(let i=0;i<nq;i++){t+=R_T.queue;hits.push({k:'blast',at:t,flap:true,ok:null,done:false})}}
   R.atk={kind,t:0,pt:-off,off,hits,end:hits[hits.length-1].at+R_T.fin,miss:(opts&&opts.carry?opts.carry.miss:0),chain:more?opts.chain:null,q:fixe?opts.q||0:0,ult:u?opts.ult:(opts&&opts.carry?opts.carry.ult:null),lv:u?opts.lv:(opts&&opts.carry?opts.carry.lv:0),tn:d.tn||0,cf:d.cf!=null?d.cf:null,hq:!!d.hq,dbl:!!d.dbl,hard3:!!d.hard3};
   b.s='atk';b.t=0;
