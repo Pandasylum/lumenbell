@@ -3,3 +3,5 @@ LB.elle.mots([["The Watcher followed the last light of the tower to the far end 
    "The Watcher followed the last light of the tower to the far end of the ice. Her footprints are the first in the snow."],
   ["The Great White swallows the Watcher without a sound. His lantern glows a moment longer in its jaws, then freezes.",
    "The Great White swallows the Watcher without a sound. Her lantern glows a moment longer in its jaws, then freezes."]]);
+/* « Elle » pourrait désigner la Veilleuse : une seule phrase. Ligne à retirer si Kevin préfère l'autre */
+LB.elle.mots([["La page se referme sur le Veilleur. Elle reste blanche, comme si personne n'était venu.","La page se referme sur la Veilleuse et reste blanche, comme si personne n'était venu."]]);

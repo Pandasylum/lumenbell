@@ -5,3 +5,6 @@ LB.elle.mots([["Dans cette forêt, aucun son ne porte bien loin. Les derniers so
    "In this forest, no sound carries far. The Watcher's last sounds fade among the trees, as the sounds of the lost ones did before her."],
   ["The Watcher relights the tower's lantern with the flame from his own. The same flame now burns in both.",
    "The Watcher relights the tower's lantern with the flame from her own. The same flame now burns in both."]]);
+/* « Elle » pourrait désigner la Veilleuse : une seule phrase. Ligne à retirer si Kevin préfère l'autre */
+LB.elle.mots([["La Ramure se referme sur le Veilleur. Elle garde son dernier son, comme elle garde celui de chaque égaré.","La Ramure se referme sur la Veilleuse, et garde son dernier son, comme elle garde celui de chaque égaré."]]);
+LB.elle.mots([["The Boughs close around the Watcher. They keep his last sound, as they keep the last sound of all the lost ones.","The Boughs close around the Watcher. They keep her last sound, as they keep the last sound of all the lost ones."]]);
