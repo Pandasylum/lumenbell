@@ -23,7 +23,7 @@ LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playi
   LB.mem.enter('p'+S.ph);
   if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;avance(dt)}
   if(!LB.still.skip(S.paused&&S.mode==='play',now))peint(cx)});
-if(window.__lbTest)window.__lbTest.chap={S:()=>S,gt:()=>gt,appuie,relache,entre,commence,reessaie,menu,commenceCombat,avance,peint,phase:()=>PHASES[S.ph],LB,NIV:()=>NIV};   /* crochet des tests, posé par la page de test */
+if(window.__lbTest)window.__lbTest.chap={S:()=>S,gt:()=>gt,appuie,relache,entre,commence,reessaie,relance,menu,commenceCombat,avance,peint,phase:()=>PHASES[S.ph],LB,NIV:()=>NIV};   /* crochet des tests, posé par la page de test */
 LB.menu.show(false);applyLang();
 
 })();

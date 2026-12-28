@@ -22,7 +22,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(3),J={contres:0,vus
     await leger.rare(pg);
     const H=require('./succes')(pg,d,errs);
     const robot=o=>pg.evaluate(async([o,src])=>(0,eval)('('+src+')')(o),[o,ROBOT.toString()]),
-      part=(n,o)=>pg.evaluate(n=>{const Z=window.__lbTest.chap;Z.entre(3,null,n);Z.reessaie()},n).then(()=>robot(o)),
+      part=(n,o)=>pg.evaluate(n=>{const Z=window.__lbTest.chap;Z.entre(3);Z.relance(n)},n).then(()=>robot(o)),
       dit=(nom,r,ok)=>{console.log(d,nom,JSON.stringify(r));if(!ok)errs.push(d+' '+nom)},
       rages=(r,c)=>r.vus.includes('rage1'+c)&&(d!=='hard'||r.vus.includes('rage2'+c));
     await pg.evaluate(d=>window.__lbTest.chap.commence(d,true),d);
@@ -36,7 +36,9 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,P=Z.phase(3),J={contres:0,vus
       r=await part(n,{max:120});dit(`partie ${n} sans jouer`,r,r.part===n&&r.mode==='dead'&&r.pv===0);
       await H.raz();r=await part(n,{joue:1,soigne:1,rate:7,max:420});dit(`partie ${n}, un coup sur sept raté`,r,r.part===n&&r.mode==='ko'&&r.perdus>0&&!r.bond);await H.voir('un coup sur sept raté',[],['5-vie']);
       r=await part(n,{joue:1,passe:1,max:40});dit(`partie ${n}, ne frappe jamais`,r,r.mode==='play'&&r.perdus===0&&r.contres===0&&!r.bond)}
-    /* touché, puis reparti à la partie 2 : Cendre-Argent battu proprement compte quand même */
+    /* partie 2 jouée seule, sans coup reçu : Cendre-Argent battu proprement compte */
+    const rep=await pg.evaluate(async()=>{const Z=window.__lbTest.chap;Z.entre(3);Z.relance(2);await window.__avance(100);Z.S().hp=1;Z.reessaie();await window.__avance(100);const S=Z.S();return[S.part||1,S.bossHp===S.bossMax,S.hp===S.hpMax].join()});
+    dit('après une défaite en partie 2, reprise en partie 1',rep,rep==='1,true,true');
     if(d==='normal'){r=await part(2,{joue:1,max:300});dit('partie 2 reprise sans faute',r,r.mode==='ko'&&r.perdus===0);await H.voir('partie 2 reprise',['5-vie'],['5-deux'])}
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

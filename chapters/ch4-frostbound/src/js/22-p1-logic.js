@@ -4,6 +4,7 @@
 const HU=P1D.VP[0]+(VX-P1D.VP[0])/P1D.S(VY);                                                   /* le Veilleur, ramené au rang de référence des places u */
 const Uh=(cam,y,dx)=>cam+P1D.VP[0]+(VX+(dx||0)-P1D.VP[0])/P1D.S(y);                           /* point du monde sous lui, à dx près, au rang y */
 const fat=()=>LB.HERO_T.release.fatigue[S.dk];
+const brechesP1=()=>S.dk==='easy'?P1T.ult.brechesFacile:P1T.ult.breches;
 function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,lourd:0,tire:neufTir(),n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
 /* ---------- la marche ---------- */
 const mAt=(m,t)=>{let v=0;for(const s of m)v+=(s.b-v)*es((t-s.t0)/s.d);return v};             /* m : suite de changements d'allure {t0, d, b}, chacun fondu sur le précédent */
@@ -24,7 +25,7 @@ function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
     q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
 const lourdP1=o=>o.r==='seul'&&LOURD1.test(rangDe(o.n))?LB.repitLourd():0;
-const rangDe=r=>tirage(S.f.tire,RANGS[S.dk],[1],r)[0];
+const rangDe=r=>{const m=tirage(S.f.tire,RANGS[S.dk],r,COMBO1).join('');return S.dk!=='easy'&&r%2?'|'+m:m};
 /* la suite prévue, si tout réussit : un rôle par Frère */
 function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}
@@ -39,7 +40,7 @@ function range(vide){const F=S.f,R=roles(9),B=P1T.breche,V=P1T.v,bord=vide?-1e9:
     let u;if(o.r==='seul'){const C=combo(rangDe(o.n),true);u=Math.max(i||F.dernier!=null?pu+P1T.frere.pas:0,st+V*(C.fin+P1T.vide+1.5)+C.murs*P1T.mur.bond[0]+VX+P1T.passe)}
     else if(o.r==='barre')u=st+V*(P1T.r1.form+.5-P1T.r1.frein/2)+VX+P1T.r1.x0[o.i];
     else if(o.r==='devant')u=st+V*P1T.r2.devant[o.i][2]+VX+P1T.passe;
-    else u=st+V*(P1T.ult.leve+P1T.ult.vagues[2]+P1T.ult.tc+1.5)+2*B.w+VX+P1T.passe+P1T.ult.ecart;
+    else u=st+V*(P1T.ult.leve+P1T.ult.vagues[2]+P1T.ult.tc+1.5)+brechesP1().length*B.w+VX+P1T.passe+P1T.ult.ecart;
     if(!b){b=frere(vide?u:Math.max(u,bord));F.file.push(b);F.br.push(b)}else if(b.u>bord&&!vide)b.u=Math.max(u,bord);
     b.role=o.r;b.uT=u;b.yT=o.r==='ult'?VY+4:null;pu=u}
   while(F.file.length>R.length&&F.file[F.file.length-1].u>bord-5)F.br.splice(F.br.indexOf(F.file.pop()),1)}   /* après le dernier : personne, tant qu'on ne l'a pas vu */
@@ -61,9 +62,9 @@ function rage1(){const F=S.f,T=P1T.r1,neuve=!F.r1,B=neuve?F.file.splice(0,3):F.r
   if(neuve){let d=T.form;for(let i=0;i<2;i++){R.form1=gt+d+.5;R.tS=R.form1-T.frein;R.camS=F.cam+P1T.v*(R.tS-gt+T.frein/2);d=Math.max(d,...B.map((b,k)=>Math.abs(b.u-(R.camS+VX+T.x1[k]))/T.court))}
     R.form0=gt;B.forEach((b,k)=>{b.bar={k,u0:b.u,u1:R.camS+VX+T.x1[k],a:gt+k*.25,b:R.form1-.5+k*.25};b.role='barre'});allure(0,T.frein,R.tS);R.lift=R.form1-T.leve;R.cond=R.form1-.1;R.h0=R.form1+T.souffle}
   else{R.form0=F.r1.form0;R.form1=F.r1.form1;R.camS=F.r1.camS;R.lift=gt+.2;R.cond=gt+.5;R.h0=gt+T.relance;glisse(T.pousse,1.1)}
-  R.h1=R.h0+T.tenue[S.dk];R.blocs=T.blocs.map(x=>R.h1+x);R.tc=R.part0=1e9;F.r1=R;
+  R.h1=R.h0+T.tenue[S.dk];R.blocs=T.blocs.slice(0,T.nBlocs[S.dk]).map(x=>R.h1+x);R.tc=R.part0=1e9;F.r1=R;
   const L=[{k:'souffle',g:'tenir',th:R.h0,long:R.h1-R.h0},...R.blocs.map((th,i)=>({k:'bloc',g:'bloc',th,i}))];L.forEach((q,i)=>{q.b=B[Math.max(0,i-1)];q.res=null;q.t0=q.th-1;F.q.push(q)});
-  F.cur={L,ok:0,parf:0,rate:false,rage:1,fin:R.blocs[2]};F.etat='rage1'}
+  F.cur={L,ok:0,parf:0,rate:false,rage:1,fin:R.blocs[R.blocs.length-1]};F.etat='rage1'}
 /* ---------- rage 2 (Difficile) : le chœur, dans son dos ---------- */
 function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
   const D=F.br.filter(b=>b.passe).sort((a,b)=>b.u-a.u).slice(0,3),A=F.file.splice(0,3),L=[];
@@ -74,7 +75,7 @@ function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
   F.r2={t0:t,D,A,t1:t+T.devant[2][2]-.5,joints:L.filter(q=>q.dir<0).map(q=>q.th)};F.cur={b:A[2],L,ok:0,parf:0,rate:false,rage:2,fin:t+T.devant[2][1][1]};F.etat='rage2';range()}
 /* ---------- ultime : trois déferlantes, la dalle qui s'ouvre, la dernière lanterne ---------- */
 function ultime(){const F=S.f,T=P1T.ult,B=P1T.breche,b=F.file.shift(),t=gt+T.leve;crie(2);S.finalDone=true;S.rageNext=0;
-  b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+2*B.w+VX+P1T.passe+T.ecart;b.yT=VY+4;b.role='ult';
+  b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+brechesP1().length*B.w+VX+P1T.passe+T.ecart;b.yT=VY+4;b.role='ult';
   const camF=b.uT-T.ecart-VX-P1T.contre.avant+P1T.v*(P1T.contre.vol+P1T.fin.seuil);F.END=camF+480+80/P1D.SA;
   F.ult={b,t0:gt,tA:gt,cam:b.uT-camA(t)};vagues(t);F.etat='ultime'}
 function vagues(t){const F=S.f,U=F.ult;U.th=P1T.ult.vagues.map(x=>t+x);U.gaps=false;U.tc=null;
@@ -84,7 +85,7 @@ function emporte(){const F=S.f,U=F.ult,t=gt+P1T.ult.relance;F.q=F.q.filter(q=>q.
   glisse(-(camA(t)-(U.b.uT-U.cam)),1.15);vagues(t)}
 /* ---------- tour de jeu ---------- */
 function crie(n){son('colere');TF.rage();secoue(CHOC.rage);S.rageNext=0}
-function tourP1(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultime();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1();else if(r)rage2();else solo()}
+function tourP1(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultime();const r=n||S.rageNext;S.rageNext=0;if(n)S.f.tire.L.length=Math.min(S.f.tire.L.length,S.f.rang);   /* les combos pas encore armés se retirent à la taille d'après la rage */if(r===1)rage1();else if(r)rage2();else solo()}
 const libre=()=>!S.f.chute&&!S.f.off.length&&!S.f.gaps.some(g=>!g.saute);   /* aucune brèche à franchir avant le prochain sort */
 /* après un sort raté il presse le pas : le signe suivant vient LB.RECUP.rate après le dernier coup, comme partout ; sa marche ordinaire le ferait attendre deux fois plus que s'il avait réussi */
 const avantP1=b=>P1T.contre.avant+(b.role==='ult'?P1T.ult.ecart:0);   /* la distance où part le contre */
@@ -100,7 +101,7 @@ function frappeP1(){const F=S.f,k=F.frappe;F.frappe=null;LB.parfait.contre(k.n>=
   if(k.rage){if(S.bossHp)son('impact');son('flamme');LB.impact.stop();TF.coup(VX+230,VY-60,LB.motion.reduced())}
   LB.feats.unlock('k-riposte');vies();if(S.bossHp<=0){const D=P1T.fin;tombe();FIN1.commence(F.ult.b,P1T.v*mAt(F.m,gt));F.fin=gt+D.porte-D.tire;allure(0,.5);allure(1,.7,gt+D.marche);F.etat='fin'}else range()}
 /* ---------- un coup est jugé à son impact ---------- */
-function reussi(q,parf,tenu){const F=S.f,c=F.cur,p=S.pl;q.res='ok';LB.hero.stopped(p,tenu);if(tenu===true){F.act.forEach(a=>{if(a.rel==null)a.rel=gt});return arretC4(VX+70,VY-90)}if(q.g==='saut'||q.g==='lacher')LB.hero.saute();if(parf)S.perfects++;if(q.g==='bloc')son('arret');
+function reussi(q,parf,tenu){const F=S.f,c=F.cur,p=S.pl;q.res='ok';LB.hero.stopped(p,tenu);if(tenu===true){S.fat0=gt;F.act.forEach(a=>{if(a.rel==null)a.rel=gt});return arretC4(VX+70,VY-90)}if(q.g==='saut'||q.g==='lacher')LB.hero.saute();if(parf)S.perfects++;if(q.g==='bloc')son('arret');
   if(!c||!c.L.includes(q))return;c.ok++;if(parf)c.parf++;LB.parfait.arret(VX+70,VY-90,VY+4,parf,c.parf===c.ok&&!c.rate)}
 function rate(q){if(q.long)passeC4(q.th+q.long);const F=S.f,c=F.cur,suiv=F.q.filter(x=>!x.res&&x!==q&&x.th>gt).sort((a,b)=>a.th-b.th)[0];q.res='rate';q.hit=1;q.tr=gt;if(c)c.rate=true;LB.parfait.fin();
   LB.hero.hurt(S.pl,suiv?suiv.th-gt:99);S.hp--;S.hits++;F.touche=gt;F.charge=null;F.act.forEach(a=>{if(a.rel==null)a.rel=gt});son('touche');if(q.k==='lance')son('eclat');F.sec.push([gt,5]);secoue(CHOC.touche);LB.feats.hit(q.g==='tenir'?'hold':'tap');vies();
@@ -173,7 +174,7 @@ function entreeP1(){const F=S.f;F.ent={t0:gt};P1T.entree.x.forEach((x,i)=>{const
 function departP1(){const F=S.f,L=P1T.lecon,le=!S.d.trial&&!LB.lecon.faite()&&L.on[S.dk],neuve=!F.file.length;F.ent=null;F.dernier=null;
   F.base=F.cam+(le?P1T.v*(L.arret+L.frein/2+.8)+P1T.mur.bond[0]+20:0);RET.depart(le,neuve);range(neuve);if(F.file[0].pose)F.file[0].uT=F.file[0].u;if(le)lecon();else{F.etat='pause';S.suite=gt+P1T.marche.calme}}
 function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
-  if(S.held&&(F.charge&&!F.charge.q.lecon||F.act.some(a=>a.k==='tenir'&&a.rel==null))&&gt-S.pressT>fat()){cedeC4(F);F.charge=null}   /* fatigue commune : la tenue cède */
+  if(S.held&&(F.charge&&!F.charge.q.lecon||F.act.some(a=>a.k==='tenir'&&a.rel==null))&&gt-ft0()>fat()){cedeC4(F);F.charge=null}   /* fatigue commune : la tenue cède */
   if(F.r1&&F.r1.h0<=gt&&!F.r1.pousse){F.r1.pousse=1;glisse(-P1T.r1.pousse,F.r1.h1-F.r1.h0,F.r1.h0)}
   juger();if(S.mode!=='play')return;
   if(!F.chute)for(const g of F.gaps)if(!g.saute&&F.cam+HU>=g.u+3){g.saute=true;if(LB.hero.stops(p)){LB.hero.saute();const B=P1T.breche;glisse(g.u+g.w+B.rive-F.cam-HU,B.bond)}else{g.saute=false;tombeDans(g)}break}
@@ -190,5 +191,5 @@ function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   else if(F.etat==='rage2'){const R=F.r2;for(const b of R.A)if(!b.passe&&b!==R.A[2]&&pres(b)&&b.serie.every(q=>q.res)){b.passe=true;if(b.serie.every(q=>q.res==='ok')){b.tc=gt+P1T.contre.vol;son('riposte')}}
     if(fini)presse(c.b);if(fini&&pres(c.b)&&gt>c.fin+.3){R.t1=gt+.4;R.D.forEach(b=>{b.uT=b.u;b.suit=null});R.fini=gt;passe(c.b,!c.rate,1)}}
   else if(F.etat==='ultime'){const U=F.ult,B=P1T.breche;
-    if(!U.gaps&&U.q.some(q=>q.i===1&&q.res==='ok'&&q.th===U.th[1])&&gt>U.th[2]-.95){U.gaps=true;let u=camA(U.th[2])+HU;for(const [i,x] of P1T.ult.breches.entries()){u+=i?B.w+B.rive+P1T.v*(x-P1T.ult.breches[0]-B.bond):P1T.v*x;F.gaps.push({u,w:B.w,th:1e9,ult:1,t:U.th[2]+x,n:90+i})}}
+    if(!U.gaps&&U.q.some(q=>q.i===1&&q.res==='ok'&&q.th===U.th[1])&&gt>U.th[2]-.95){U.gaps=true;let u=camA(U.th[2])+HU;for(const [i,x] of brechesP1().entries()){u+=i?B.w+B.rive+P1T.v*(x-brechesP1()[0]-B.bond):P1T.v*x;F.gaps.push({u,w:B.w,th:1e9,ult:1,t:U.th[2]+x,n:90+i})}}
     if(fini&&!c.rate&&libre()&&pres(c.b)&&gt>c.fin+.3)passe(c.b,true,3)}}

@@ -18,9 +18,9 @@ const P1T={
      boule : front, contact devant le Veilleur ; passe, sa vitesse à cet instant [petite, grosse] ; forme, le temps passé à la tasser ; gros et grosse, ses rayons ; saut et grand : fin du bond après l'impact ; tard : le choc du mur sur celui qui n'a pas sauté */
   marche:{calme:1,demi:.42,vite:150,court:14,marge:270,avance:1,front:34,passe:[235,300],forme:2.6,gros:[5,22,29],grosse:[8,34,46],saut:.52,grand:.68,tard:.4},
   genou:{apres:.12,duree:.75,leve:.8},                     /* un Frère battu : il tombe à genoux après le contre ; il se relève pour un rappel ou le chœur */
-  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:.9,normal:1.1,hard:1.1},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:1.5,ouvre:.5,repart:1.5},
+  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:.9,normal:1.1,hard:1.1},pousse:30,blocs:[1.1,2,2.9],nBlocs:{easy:2,normal:3,hard:3},   /* Facile : 3 coups au plus en rage */ fin:.5,elan:1.5,ouvre:.5,repart:1.5},
   r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.8],['lance',6.7],9.6],[['lance',11.3],['gel',12.2],15.1],[['gel',17.9],['lance',18.8],21.7]]},
-  ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6,ecart:40},   /* ecart : le dernier Frère s'arrête à une longueur du Veilleur, sans lui cacher le visage ni la main ; premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
+  ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],brechesFacile:[1.3],   /* Facile : 4 coups au plus au dernier assaut */ relance:3.6,tc:3.6,ecart:40},   /* ecart : le dernier Frère s'arrête à une longueur du Veilleur, sans lui cacher le visage ni la main ; premières vagues, écarts, traversée ; la dalle s'ouvre sur la troisième ; reprise après un échec */
   /* la fin, depuis le dernier contre : la lanterne tombe, un genou puis l'autre, la main tendue, le gel fond, la main retombe, le regard s'éteint ; la chaîne tire (porte), le Veilleur repart (marche, à la vitesse pas).
      seuil : durée de marche entre le contre et la porte ; tire, ouvre : la chaîne et la porte, comptées depuis F.fin */
   fin:{lanterne:[.16,.56],genou1:1.02,genou2:1.62,main:[1.85,2.5],fonte:[2.35,3.5],chute:3.62,eteint:[3.75,4.15],porte:3.95,marche:4.2,pas:78,seuil:3.1,tire:-.2,ouvre:[.7,2.8],carte:7.8},
@@ -32,11 +32,14 @@ const BRUIT={gel:[['gel','th',-1.2]],lance:[['lance','th',-.5]],pages:[['pages',
   dalle:[['gel','t',-2.2],['dalle','t',-1.3]],entree:[['murmure','t0',.2],['murmure','t0',1.9],['gel','t0',3.6],['gel','t0',4.65],['gel','t0',5.55],['ting','t0',7.7],['ting','t0',8],['eclat','t0',10.46],['pasNeige','t0',10.86],['pasNeige','t0',11.26],['pasNeige','t0',11.62],['murmure','t0',12.3],['gel','t0',14.45],['pasNeige','t0',15.17],['pasNeige','t0',15.62],['pasNeige','t0',16.06],['pasNeige','t0',16.48],['gel','t0',16.6]],fin:[['lanterne','t0',.56],['pasNeige','t0',1.02],['pasNeige','t0',1.62],['murmure','t0',2],['chaine','t0',3.95]],pas:TAU/7.6/2};   /* pas : demi-cycle de la marche commune (20-watcher.js, W.walk) */
 const MOTS={g:{k:'gel',g:'saut'},e:{k:'gel',g:'saut',echo:1},l:{k:'lance',g:'cote'},L:{k:'lance',g:'cote',hold:P1T.garde},b:{k:'boule',g:'saut'},B:{k:'boule',g:'lacher',big:1},p:{k:'pages',g:'cote'},P:{k:'pages',g:'tenir',long:P1T.flot},m:{k:'mur',g:'lacher'},
   G:{k:'gel',g:'saut',dir:-1},D:{k:'lance',g:'cote',dir:-1}};
-/* Un Frère, un combo ; « | » : la dalle cède avant lui. Même rythme dans les trois difficultés : le Difficile ajoute des coups et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant.
-   Un crochet = un palier : l'ordre est tiré dedans à chaque combat (tirage, 20-p1-logic.js) ; en Facile, l'ordre écrit. */
+/* Un Frère, un combo. Même rythme dans les trois difficultés : le Difficile ajoute des sorts et le rappel, il n'accélère jamais. Un combo manqué est rejoué par le Frère suivant.
+   RANGS : les sorts, par paliers (tirage, 20-p1-logic.js) ; en Facile un sort, dans l'ordre écrit, où « | » dit que la dalle cède avant le Frère (les autres difficultés : un Frère sur deux, rangDe) */
 /* un combo est lourd (LB.repitLourd de plus avant le suivant) s'il porte une grosse boule, un mur ou un long flot */
 const LOURD1=/[BmP]/;
 const RANGS={
-  easy:[['g','|l','b','|p','|lg','mp','bl']],
-  normal:[['g'],['|lg','bl','|pg'],['Lge','|Blg','mPl','|bpg','Lge']],
-  hard:[['gl'],['|lg','bGl','Lge','|pGl'],['Blg','mPDl','lGp','|bDg','mPl','LgeD','BlG']]};
+  easy:[['g','|l','b','|p','|l','m','b']],
+  normal:[['g'],['g','ge','l','L','b','B','p','P','m']],
+  hard:[['g'],['g','ge','l','L','b','B','p','P','m','G','D']]};
+/* exclusions : jamais deux formes du même sort à la suite ; le mur ouvre le combo ou n'y est pas (il se dresse 2,2 s à l'avance) ; un coup dans le dos (G, D) ne l'ouvre pas */
+const FAMILLE=m=>({g:'g',ge:'g',G:'g',l:'l',L:'l',D:'l',b:'b',B:'b',p:'p',P:'p',m:'m'})[m];
+const COMBO1={suit:m=>m==='G'||m==='D',va:(L,m)=>m!=='m'&&!L.some(x=>FAMILLE(x)===FAMILLE(m))};

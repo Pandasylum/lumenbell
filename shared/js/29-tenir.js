@@ -4,19 +4,20 @@
    Un tenir h = {a : le sort est sur lui, b : fin du tenir, ou instant où la boule repart, autour : il tourne autour de lui, sinon il passe par-dessus le dôme, vortex : tenir puis relâcher}. Le module y ajoute pris (heure où le dôme l'a pris), tombe (heure du coup après la casse), tard et res ('ok' ou 'rate').
    Le dôme d = LB.tenir.neuf({fatigue:()=>s, bris:()=>son}), un par phase ; L : les tenirs de la série ; t : horloge du jeu.
    - tard(d,L,t) : à l'appui, avant tout. Vrai si le sort l'a déjà touché : le dôme éclate, rien ne se tient, le chapitre ne lève pas la garde.
-   - leve(d,t) : le bouton est enfoncé et le prochain coup est un tenir ; aussi quand il était gardé en avance. relache(d,t) : bouton lâché.
+   - leve(d,t,debut) : jamais avant debut, le début visible du sort à tenir. Sinon, le bouton est enfoncé et le prochain coup est un tenir : le dôme se lève aussitôt, sans délai, aussi quand il était gardé en avance. La fatigue (d.f0) repart de zéro à chaque tenir réussi.
+     relache(d,t) : bouton lâché.
    - pas(d,L,t) : à chaque pas de jeu ; rend les tenirs qui viennent de finir. Réussi, le chapitre compte un arrêt simple (ni parfait, ni série rompue) ; raté, un coup.
    - dessine(c,x,y,d,t,ca) : le dôme, son alerte de fatigue, ou ses éclats dans sa couleur ; ca : d'où le sort pesait. force(d,t) : 0 sans dôme, 1 levé (LB.flot, ce qui se resserre). */
 LB.TENIR_T={passe:.1,grace:.3,chute:.14,boule:.2,fin:.12,ambre:.75};   /* passe : sans dôme, un sort qui passe dessus touche ce temps après le contact ; grace : pour lever le dôme sous ce qui l'entoure sans le toucher encore ;
    chute, boule : du dôme brisé au coup, un sort ou une boule qui retombe ; fin : relâché dans ce dernier instant, c'est tenu ; ambre : part de la fatigue où le dôme prévient */
-LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.t0>T.ambre*d.fatigue(),
+LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fatigue(),
   brise=(d,t,bleu)=>{d.bleu=bleu||!(d.amb||alerte(d,t));d.brise=t;d.t0=null;if(d.bris)d.bris()};
   return{alerte,
     neuf:o=>Object.assign({t0:null,brise:null,bleu:true,amb:false},o),
-    leve(d,t){if(d.t0==null){d.t0=t;d.amb=false}},
+    leve(d,t,debut){if(d.t0==null&&!(t<debut)){d.t0=d.f0=t;d.amb=false}},
     relache(d,t){d.amb=alerte(d,t);d.t0=null},
     tard(d,L,t){const h=L.find(h=>t<h.b&&(h.tombe!=null||h.res==='rate'));if(!h)return false;if(h.res&&!h.tard){h.tard=true;brise(d,t,true)}return true},
-    pas(d,L,t){const F=[],finit=(h,r)=>{h.res=r;F.push(h)};let casse=d.t0!=null&&t-d.t0>d.fatigue();
+    pas(d,L,t){const F=[],finit=(h,r)=>{h.res=r;F.push(h);if(r==='ok')d.f0=t};let casse=d.t0!=null&&t-d.f0>d.fatigue();
       const leve=d.t0!=null&&!casse;
       for(const h of L){if(h.res||t<h.a)continue;
         if(h.tombe!=null){if(t>=h.tombe)finit(h,'rate');continue}

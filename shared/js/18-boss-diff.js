@@ -30,6 +30,8 @@ LB.repit=()=>LB.diff.cur.repit||0;
 LB.repitLourd=()=>LB.RECUP.lourd.ok-LB.RECUP.moyen.ok;
 /* LB.ECART : temps entre deux coups d'un même sort à arrêter ou à esquiver (tap, saut), le même partout (Kevin, 24 déc. 2026) ; les sorts gardent leurs syncopes plus courtes. Avant ou après un geste tenu, il faut lever ou poser le dôme : plus long. */
 LB.ECART=.9;
+/* LB.PERCER : temps pendant lequel un point faible reste ouvert (s), le même aux Chapitres V à VII (niveau du C5) */
+LB.PERCER={easy:1.3,normal:1,hard:1};
 /* Dégâts d'un contre : perfectDmg (2) si un arrêt de la série était parfait (fenêtre perf du geste), sinon base (1). Décision Kevin du 14 déc. 2026 (docs/decisions/2026-12-14-parfait-2-degats.md). */
 /* Un « critique » = toute la série arrêtée en parfait : n arrêts, p parfaits. LB.perfSeries(n,p) dit si le contre fait 2 (Kevin, 14 déc. : le critique, pas chaque parfait). */
 LB.perfSeries=(n,p)=>n>0&&p===n;
@@ -42,7 +44,7 @@ LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.fin
    fresh() : champs à remettre à zéro ; check(S, seuils, avecFinal) : renvoie le n° de la rage qui part maintenant (0 sinon), appel à chaque tour du boss ;
    isFinal(S, avecFinal) : le dernier assaut est dû ; dur(n) : durée du rugissement de la rage n. */
 LB.rageState={
-  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false}),
+  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false,tir:{}}),
   isFinal:(S,withFinal)=>withFinal&&S.bossHp<=LB.BOSS_RULES.finalHp,
   dur:n=>n>1?LB.BOSS_RULES.rageDur2:LB.BOSS_RULES.rageDur,
   check:(S,thr,withFinal)=>{

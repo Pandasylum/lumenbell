@@ -62,6 +62,9 @@ const FINS={
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
   ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph<2||lieuP().pret()',va:n=>`entre(${Math.floor(n)},null,false,${n%1?2:1});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier ; 3.5 : la deuxième partie de la phase III ; la troisième finit sur le choix, sans scène (tests/ch7-p3-final.js) */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3mid1',3,'S.bossHp=1;frappeP({n:1})'],['p3mid2',3.5,'S.bossHp=1;frappeP({n:1})']]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
+/* le tirage des combos imposé à une scène de mesure : les sorts que jouait cette fenêtre avant le tirage commun (docs/decisions/2026-12-28-regles-communes.md). On compare ainsi les mêmes sorts,
+   limites et marges inchangées ; un combo plus lourd tiré en jeu n'est mesuré par aucun test. */
+const TIRAGE={ch4:{phase2:[['e'],['t'],['v']]},ch5:{phase1:[['chaine'],['baton'],['rassemblee','baton']]}};
 const moy=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* mesure un chapitre : {menu,phase1,phase2,phase3,intro,outro} -> {mpx,copies,traces,calques,ms,clarte,criard,chaud,synth,legendes} ; errs = erreurs de script */
 async function mesure(b,html,id,seules){
@@ -80,6 +83,8 @@ async function mesure(b,html,id,seules){
     ...Object.fromEntries([1,2,3].map(ph=>['phase'+ph,async o=>{const {pg}=o;
       await clic(pg,'#menu [data-diff=normal]');await clic(pg,'#mphP [data-ph="1"]');await avance(pg,300);
       if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await avance(pg,200)}
+      const tirage=(TIRAGE[id]||{})['phase'+ph];
+      if(tirage)await pg.evaluate(T=>{const C=__sq.LB.combo,v=C.suite;C.suite=(...a)=>T.length?T.shift():v.apply(C,a)},tirage);
       let go=false;for(let i=0;i<400&&!go;i++){go=await clic(pg,'#go');if(!go){await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250)}}
       if(!go)throw new Error('le combat ne démarre pas');
       /* l'image du combat a les proportions de l'arène dès l'ouverture, sans attendre un resize (vraie largeur du canvas, celle que LB.ailes cache au chapitre) */

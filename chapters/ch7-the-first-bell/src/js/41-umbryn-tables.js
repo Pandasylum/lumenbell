@@ -12,10 +12,10 @@ const P3T={
   ouvre:P2R.ouvre,    /* le nœud, de la paume ou de l'ultime, reste ouvert (règle des C6 et C7) */
   pose:.5,            /* quand nous tombons, ses fils le reposent */
   ko:.3};             /* de la fin du dernier contre à la carte */
-/* un seul sort à la fois en Facile, deux au plus en Normal, et seulement les suites de la planche. En Difficile, après sa première rage : ses fils nous entourent en fin de suite (cerne), et parfois trois sorts, à la même chance que le Premier (P2S.chance3) */
-const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],suites:[['nueeS','chaineU'],['espritU','lanterneU'],['pendusU','mainS']],deux:.5,cerne:['nueeS','cerneS'],trois:['pendusU','mainS','chaineU']};
+/* ses enchaînements : le tirage commun (LB.combo). cerne : en Difficile, après sa première rage, ses fils nous entourent ; toujours en fin de suite */
+const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],cerne:'cerneS'};
 /* la lettre des difficultés sur la planche : elle donne le nombre d'appuis des martelers */
 const P3D={easy:'F',normal:'N',hard:'D'};
 /* à l'ultime, seuls ces fils-là restent cassés : pour les autres, il en redescend un neuf */
 const P3U=[1,3];
-const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};
+const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine-(C7U.SORTS.pendusU.coupe||0)},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};

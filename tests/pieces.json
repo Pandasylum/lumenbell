@@ -451,7 +451,7 @@
    "connus": {}
   },
   {
-   "motif": "['\"]bloquer['\"]",
+   "motif": "['\"]bloquer['\"]|LB\\.(sonHero|SON_HERO)\\b",
    "doit": true,
    "pas": [
     "hub"
@@ -464,7 +464,7 @@
    }
   },
   {
-   "motif": "['\"]encaisser['\"]",
+   "motif": "['\"]encaisser['\"]|LB\\.(sonHero|SON_HERO)\\b",
    "doit": true,
    "pas": [
     "hub"
@@ -541,6 +541,7 @@
   "cine": "",
   "cloches": "interne",
   "coarse": "ch1 ch2 ch5",
+  "combo": "ch1",
   "consigne": "ch7",
   "consigneMot": "interne",
   "contre": "",
@@ -645,6 +646,7 @@
   "setup": "",
   "slider": "interne",
   "signe": "ch1 ch2 ch3",
+  "sonHero": "ch1 ch2 ch3",
   "still": "",
   "store": "",
   "tenir": "ch1 ch2 ch3 ch4",

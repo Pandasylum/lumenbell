@@ -176,7 +176,7 @@ const COUP=(lt,Q)=>{let p=0,t=0,z=0;for(const [h,s,f]of Q){const a=bmp(lt-h+.5,.
 const FD=(u,s,one)=>{const h=CT.hit,H2=h+CT.b2,M=q=>Zr([[0,0,0],[h-.62,0,0],[h-.24,(q>0?92:-92),-196,2,.9],[h-.02,(q>0?104:-104),-214,0,1],[h+.08,-q*36,-236,2,1],[H2-.02,-q*26,-214,0,1],[H2+.08,-q*64,-250,2,1],[H2+.36,-q*56,-214,0,.7],[H2+.62+(q<0?.12:0),0,2,1,.1],[H2+.9,0,0]]);
   const e=env(u-h,.05,.26,.36),f=env(u-H2,.05,.24,.7),r=bmp(u-H2-.6,.16,.6);
   return{L:su(M(1),u),R:su(M(-1),u),penche:.05*sm(w(u,h-.6,h-.1))*(1-w(u,h-.02,h+.03))+s*(.12*e+.15*f)+.07*r,tasse:-.03*bmp(u-h+.5,.4,.12)+.06*e+.07*f-.075*bmp(u-H2-.6,.07,.4),choc:[[H2+.62,-264,1.5]].concat(one?[]:[[H2+.74,268,1.5]]),tremble:4.5*e+5*f,seve:0,jaw:.7*Math.max(e,f)+.2*r}};
-const EV={rage1s:R=>[[R.fists[0],1,1.1],[R.fists[1],-1,1],[R.port[0]-.6,1,.5],[R.roots[0],-1,1],[R.roots[1],1,1]],
+const EV={rage1s:R=>[[R.fists[0],1,1.1],[R.fists[1],-1,1],[R.port[0]-.6,1,.5],[R.roots[0],-1,1],[R.roots[1],1,1]].filter(e=>!Number.isNaN(+e[0])),
  rage2s:R=>R.slamL.map(t=>[t,1,1.1]).concat(R.slamR.map(t=>[t,-1,1.1]),[[R.port-.6,1,.5],[R.trap,-1,1.2]]),
  ults:R=>[[R.hold[0][1]-.25,1,1.5],[R.port-.75,1,1.4]].concat(R.roots.map((t,i)=>[t-.1,i%2?-1:1,.95]),[[R.hold[1][1],1,1.25]])};
 /* dernier assaut : il ne lui reste qu'un bras, il s'en sert pour tout : il l'enfonce pour les racines, pousse le porteur, martèle le sol, puis balaie */
@@ -457,22 +457,22 @@ function slamGL(a,lt,ti){const t0=ti-.45;if(lt<t0-.65||lt>t0+.9)return 0;const u
   a.el=el;a.fi=fi;a.dir=dn>0&&bk<1?[0,1]:[-.3,1];a.open=dn>0&&bk<1?1:a.open;return 1}
 /* la sève court sous terre du poing planté jusqu'au Veilleur */
 reg('rage1s',9.7,(c,lt,T)=>{
-  const R=T3.rage1s,[sh,gr]=R.fists,RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(portHold),ca=CA(),hit=ca+CT.hit,roar=bump(lt,0,.35,.8),V=RGT.v3.r1;
+  const R=dk3(T3.rage1s),[sh,gr]=R.fists,RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(portHold),ca=CA(),hit=ca+CT.hit,roar=bump(lt,0,.35,.8),V=RGT.v3.r1;
   const A=armsRest(T);if(roar>0)for(const k of['L','R']){const a=A[k];a.el=L2(a.el,[a.el[0]*1.05,-210],roar*.8);a.fi=L2(a.fi,[a.fi[0]*1.2,-310],roar*.9);a.dir=[a.dir[0]*3,-1];a.open=1}
   slamL(A.L,lt,sh);slamR(A.R,lt,gr);
   const dig=sm(pg(lt,PT[0]-1.45,PT[0]-1.05))*(1-sm(pg(lt,PT[0],PT[0]+.25)));A.L.fi=[A.L.fi[0]*.92,A.L.fi[1]+40*dig];A.L.dig=dig>0?1:0;
-  slamR(A.R,lt,RT[0]);slamGL(A.L,lt,RT[1]);
+  if(RT.length){slamR(A.R,lt,RT[0]);slamGL(A.L,lt,RT[1])}
   const vk=RG.k(lt,V[0],V[1],hit,V[2])*RG.fade('rage1s',T),sap=Math.max(...taps.map(ti=>bump(lt,ti-.75,ti-.2,ti+.1)));   /* la sève descend le bras avant le coup, puis court sous terre (seveSol) */
   const w=wound(lt,ca),rg=lt<hit?Math.max(roar,.55,vk*(.6+.4*sap)):.55*(1-pg(lt,hit,ca+2.2));
   const cu=lt-ca,stn=cStun(cu);
   /* vie : respiration, il se penche dans chaque coup, craque à chaque poing planté */
-  const gp=[gr-.45,RT[0]-.45,RT[1]-.45],breath=lt<hit?Math.sin(lt*2.4)*3:0,
+  const gp=[gr-.45].concat(RT.map(t=>t-.45)),breath=lt<hit?Math.sin(lt*2.4)*3:0,
     lean=-.06*bump(lt,sh-.25,sh,sh+.5)-.05*Math.max(...gp.map(t=>bump(lt,t-.2,t,t+.45)))-.07*stn+.03*roar,
     jolt=Math.max(...gp.map(t=>bump(lt,t-.02,t,t+.3)))*4+bump(lt,sh-.02,sh,sh+.3)*4;
   sceneStump(c,lt,T,{S:{vein:rg,trail:rg,crown:w>0?1:0,crownFall:pg(lt,hit,hit+.9),lean,lift:breath+10*roar,eyes:1-.8*stn,shake:roar*3+stn*2+jolt*.5},A,vein:rg,
    F:{cu,piece:lt>hit+.9,rage:rg*.6,shake:roar*3+contreShake(lt,ca)+jolt,flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk)},
-    mid:c=>{seveSol(c,STX+110,SHIELD[0]-6,lt,gp[0],gr);seveSol(c,STX+110,SHIELD[0]-6,lt,gp[1],RT[0]);seveSol(c,STX-110,SHIELD[0]-6,lt,gp[2],RT[1]);   /* le sillon de sève court du poing planté jusqu'au Veilleur (remis le 14 déc. 2026) */
+    mid:c=>{seveSol(c,STX+110,SHIELD[0]-6,lt,gp[0],gr);if(RT.length){seveSol(c,STX+110,SHIELD[0]-6,lt,gp[1],RT[0]);seveSol(c,STX-110,SHIELD[0]-6,lt,gp[2],RT[1])}   /* le sillon de sève court du poing planté jusqu'au Veilleur (remis le 14 déc. 2026) */
       const G=[gr].concat(RT);G.forEach(ti=>groundTell(c,SHIELD[0]-6,GYW+8,lt,ti,34,RG.lead(ti,G)));
       PT.forEach((ti,i)=>porteur(c,lt,T,ti,{root:1,k:i}))},
     over:(c,L)=>{spike(c,SHIELD[0]+14,lt-gr,130);RT.forEach((ti,i)=>spike(c,SHIELD[0]+14,lt-ti,120+i*10));hitFx(c,lt,taps,71);releaseFx(c,lt,H_,1);
@@ -763,7 +763,7 @@ function hardeLeaves(c,d,seed,far){HARDE.forEach((g,i)=>{leafBurst(c,g.x1,g.y-60
 /* 12 · Rage 1 du cerf « La harde » (temps inchangés) : il se cabre et brame, la harde sort du fond ; l'onde (tenir) ; à chaque coup de sabot un cerf de la harde bondit et se brise
    en feuilles sur le bouclier ; le villageois couronné ; il charge, la harde entière avec lui. Contre (tornade) : le poitrail s'ouvre, la harde se défait en feuilles ; la ramure fleurit → palier 3 */
 reg('rage1c',11,(c,lt,T)=>{
-  const R=T3.rage1c,H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
+  const R=dk3(T3.rage1c),H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
   const ch=R.hold[1],P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.05,1.8],stomps:taps,charge:ch});
   GES.cerR('rage1c',P,lt,ca);
   const V=RGT.vc,vk=RG.k(lt,V.r1[0],V.r1[1],hit,V.r1[2])*RG.fade('rage1c',T),gone=lt>hit?lt-hit:-1,e1=R.hold[0][1];

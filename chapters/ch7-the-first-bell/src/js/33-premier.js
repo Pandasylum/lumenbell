@@ -21,7 +21,7 @@ const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init();C7P.CL7.i
 LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */
 const POSE_=()=>[[0,{}]];
-function ouvreP(){const p=S.p,C=kit();C.regle(C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_(),coupe:null,cut:t=>F.coupe!=null&&t>=F.coupe};
+function ouvreP(){const p=S.p,C=kit();regle7(C,C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_(),coupe:null,cut:t=>F.coupe!=null&&t>=F.coupe};
   F.P=C.piste(F.keys,C.B0,C.RET);if(S.ph===3)jeu3().ouvre(F);F.grand=C.EA.combat(F);F.grand.F=F;p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
 const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
 /* ses poses changent à l'instant T : la nouvelle suite prend le relais en P2T.lie */
@@ -29,17 +29,17 @@ const lieP=(avant,n,T)=>t=>{const u=(t-T)/P2T.lie;if(u>=1)return n(t);const A=av
 /* brut : la pose que ses clés demandent, avant que les fils ne le tirent (phase III) */const brut=(F,T)=>Object.assign({},(F.Q||F.P)(T));
 function pose2(F,K,T){const C=kit();F.keys=K;const n=C.piste(K,C.B0,C.RET);if(F.Q){F.Q=lieP(F.Q,n,T);F.P=lieP(F.P,C.pantin(F.Q,F.suite,F),T)}else F.P=lieP(F.P,n,T)}
 /* ---------- un enchaînement ---------- */
-function choisit(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,reste=(L,n)=>L.filter(x=>x!==n);
+/* le premier tour : un sort seul. Ensuite la taille et les sorts du tirage commun */
+function choisit(){const p=S.p,vus=p.vus;
   if(p.force)return p.force;if(S.ph===3)return jeu3().choisit();
-  let L;if(S.dk==='easy'){/* un seul sort à la fois : on les voit tous les quatre avant d'en revoir un */if(!p.tas||!p.tas.length)p.tas=P2S.tous.slice();const n=au(reste(p.tas,vus[0]));p.tas=reste(p.tas,n);L=[n]}else if(S.dk==='hard'&&p.us&&vus.length<3&&Math.random()<P2S.chance3)L=P2S.trois.slice();else if(vus.length&&Math.random()<P2S.deux){const a=au(P2S.debut);L=[a,au(reste(P2S.tous,a))]}else L=[au(reste(P2S.tous,vus.length?vus[vus.length-1]:null))];
-  if(L.join()===vus.join())return choisit();return p.vus=L}
+  return p.vus=LB.combo.tire(P2S.tous,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[])})}
 function enchaine(L){const p=S.p,F=p.F,C=kit(),T=heureP(),SO=C.SORTS;if(p.L.some(CHAINE))F.deja=1;   /* le bloc de balustrade est au sol, il ne revient pas */
   let t=T+.02,K=[[T,brut(F,T)],[t,{...C.B0}]];const av=[C.AV0],ar=[C.AR0];p.L=[];p.G=[];if(S.ph===3)jeu3().noue(L);
   L.forEach((n,i)=>{const s=SO[n],der=i===L.length-1,t0=t,h=P2H[n]||P3H[n]||{},f=t0+s.dur+s.fin;p.L.push({n,s,t0,der,x:null,kv:1});
     let k=decale(s.clesH,t0),A=decale2(s.av,t0),Z=decale2(s.ar,t0);
     if(!der){const e=f+P2T.suite,ra=(Q,x0)=>{const l=Q[Q.length-1];if(l&&l[2]!==x0)Q.push([Math.max(l[1]+.02,e-.26),e,x0,7])};k=k.filter(q=>q[0]<e);A=A.filter(q=>q[0]<e-.25);Z=Z.filter(q=>q[0]<e-.25);k.push([e,{...C.B0,hx:4}]);ra(A,C.AV0);ra(Z,C.AR0)}
     K.push(...k.filter(q=>q[0]>K[K.length-1][0]+.001));av.push(...A);ar.push(...Z);
-    for(const b of s.gestes(S.ph===3?P3D[S.dk]:'N')){const g={k:b.k,n,i,t:p.o+t0+b.t,ca:b.ca,res:null};if(b.k==='tenir'){g.a=p.o+t0+b.coups[0];g.autour=!!h.autour;g.vortex=!!b.rel;g.b=h.plein?p.o+t0+h.plein()+C7M.NIV[C7M.ET.n].fen:g.t}if(S.ph===3)jeu3().geste(p.L[i],g,b);p.G.push(g)}
+    for(const b of s.gestes(S.ph===3?P3D[S.dk]:'N')){const g={k:b.k,n,i,t:p.o+t0+b.t,ca:b.ca,res:null};if(b.k==='tenir'){g.deb=p.o+t0;g.a=p.o+t0+b.coups[0];g.autour=!!h.autour;g.vortex=!!b.rel;g.b=h.plein?p.o+t0+h.plein()+C7M.NIV[C7M.ET.n].fen:g.t}if(S.ph===3)jeu3().geste(p.L[i],g,b);p.G.push(g)}
     t=f+P2T.suite});
   pose2(F,K,T);F.av=av;F.ar=ar;F.grand.relit(T);
   Object.assign(F,{chocs:[],sec:[],bruits:[]});F.imp=p.L.flatMap(({s,t0})=>s.coups(X0=>C.corps(F,t0+X0)).map(b=>({k:1,ton:'b',...b,t:b.t+t0}))).sort((a,b)=>a.t-b.t);
@@ -50,7 +50,7 @@ const suivantP=()=>S.p.G.find(g=>!g.res)||null,tenusP=()=>S.p.G.filter(g=>g.k===
 function rateP(g){const p=S.p,y=p.G.find(q=>!q.res&&q!==g);if(S.ph===3&&p.L&&p.L[g.i]&&p.L[g.i].n==='cerneS')LB.feats.spoil('fils');g.res='rate';g.mal=gt;p.rate=true;if(p.R)rateR(g);LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(y.a||y.t)-gt:99);S.held=false;
   if(g.k!=='tenir'&&!p.R)p.coups.push(heureP());S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurtP()}
 function jugeP(){const p=S.p,pl=S.pl,x=suivantP();
-  if(S.held&&x&&x.k==='tenir'&&(p.R||gt>=x.a-P2T.vue))LB.tenir.leve(S.dome,gt);
+  if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt,x.deb);
   for(const g of LB.tenir.pas(S.dome,tenusP(),gt)){if(g.res==='ok'){g.fini=gt;LB.hero.stopped(pl,g.vortex?'release':true);LB.contre.reset();son('arret');if(p.R)tenuR(g)}else{rateP(g);if(S.mode!=='play')return}}
   for(const g of tenusP())if(g.tombe!=null&&g.casse==null){g.casse=gt;p.rate=true;if(p.R)casseR(g)}
   if(S.held&&S.dome.brise===gt)S.held=false;

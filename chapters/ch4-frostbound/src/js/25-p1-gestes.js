@@ -32,7 +32,7 @@ function coup(b,q,T){const a=q.t0,h=q.th,n=q.ne==null?-9:q.ne;   /* ne : l'insta
 /* rage 1 : les trois lanternes se lèvent ensemble ; ils inspirent, soufflent de tout le corps, puis chacun lance son éclat d'un coup de lanterne */
 function barre(b,T,p){const F=S.f,X=F.r1,k=b.bar.k,l=X.lift+k*.12;let w=e3(S1(T,l-.3,.25))*(1-e3(S1(T,X.tc+k*.12,.12)));if(w<=0)return[p,0];
   const g=suite([[l-.3,'repos'],[l-.02,{hx:-25,hy:-52,fx:-17,fy:-55,pen:-.1,nod:-.1,acc:10},'d'],[l+.32,{hx:-50,hy:-104,fx:-43,fy:-106,pen:.07,nod:.09,acc:-3},'d'],[l+.6,{hy:-93,fy:-96,pen:.02,nod:.02,acc:0}],[X.h0-1.0,{}],[X.h0-.56,{hx:-40,hy:-100,fx:-34,fy:-103,pen:.17,nod:.19,av:8,acc:-3},'d'],[X.h0-.36,{hx:-54,hy:-86,fx:-45,fy:-90,pen:-.2,nod:-.05,av:-13,acc:8},'a'],[X.h1,{pen:-.16,av:-10}],[X.h1+.35,{hx:-46,hy:-88,fx:-38,fy:-91,pen:-.02,nod:0,av:0,acc:0}]])(T);
-  const o=mele(p,g,w),tb=X.blocs[k],e=T-tb+.4;   /* l'éclat part de sa lanterne .4 s avant le choc */
+  const o=mele(p,g,w),tb=X.blocs[k],e=tb==null?-9:T-tb+.4;   /* l'éclat part de sa lanterne .4 s avant le choc */
   const j=pis([[-.42,0],[-.1,1,'d'],[0,1],[.09,-1.25,'a'],[.3,-.8],[.75,0]])(e);if(w>.5){o[4]+=.15*j;o[5]+=.1*j;o[6]+=9*j;o[2]+=17*j;o[3]-=Math.abs(j)*5;o[7]+=6*Math.max(0,-j)}
   return[o,w*S1(T,X.h0-.4,.1)*(1-S1(T,X.h1,.2))*1.4]}
 /* l'ultime : il amène chaque vague d'en haut, bras au ciel, puis l'abat */

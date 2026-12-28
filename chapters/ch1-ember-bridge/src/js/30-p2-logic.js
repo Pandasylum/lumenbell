@@ -88,13 +88,14 @@ function qRage(dur){
   b.s='rage';b.t=0;b.dur=dur;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
-  say(_('The Colossus flies into a rage. Each attack will end with a swing of his flaming tail.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
+  /* Facile : la queue ne suit plus chaque attaque, la phrase ne l'annonce pas */
+  say(DIFF.easy?_('The Colossus flies into a rage.','Le Colosse s\'enrage.'):_('The Colossus flies into a rage. Each attack will end with a swing of his flaming tail.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
   const court=!Q.chain&&DIFF.court&&DIFF.court[kind];
   const hits=d.hits.slice(0,court||d.hits.length).map(h=>({k:h.k,at:h.at,ok:null,done:false}));
-  const nt=Q.enraged&&!(Q.chain&&Q.chain.length)?(DIFF.q2&&Q.rage2?2:1):0;   /* dans une rage, la queue ne frappe qu'après le dernier sort */
+  const nt=Q.enraged&&!(Q.chain&&Q.chain.length)&&(Q.chain||!DIFF.easy)?(DIFF.q2&&Q.rage2?2:1):0;   /* dans une rage, la queue ne frappe qu'après le dernier sort ; Facile : jamais après un sort ordinaire (2 coups au plus) */
   let L=hits[hits.length-1].at;
   /* Difficile : une boule de feu peut conclure un sort à distance (FEU), elle compte dans la série ; jamais dans une rage, jamais deux sorts de suite */
   const feu=DIFF.q2&&!Q.chain&&FEU.p2.includes(kind)&&!Q.feu&&Math.random()<FEU.p;Q.feu=feu;

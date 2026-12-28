@@ -8,7 +8,7 @@ sys.dont_write_bytecode=True
 import c7_premier as P2_,c7_umbryn as P1_
 from c7_premier import R,C7,T,un
 P3=R/'docs/planches/src-c7-p3'
-RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,SAUT,EC,CL_,sol,RET,HACHE,acheve,regle,US_,UM,CL7,HIT,droit,lieu2,corps2,A2,X2,px2,rendsD,pantin,RAGES,UF,CE,APPELS'.split(',')
+RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,SAUT,EC,CL_,sol,RET,HACHE,acheve,regle,US_,UM,CL7,HIT,droit,lieu2,corps2,A2,X2,px2,rendsD,pantin,RAGES,UF,CE,APPELS,N2'.split(',')
 def bruts():
     sys.path.insert(0,str(P3));sp=importlib.util.spec_from_file_location('c7p3',P3/'build.py');B=importlib.util.module_from_spec(sp);sp.loader.exec_module(B);B.G2=B.B['C']['geants'].js
     js=B.script(2)
@@ -19,6 +19,9 @@ def bruts():
     i=bas.index("const PLANS=[...S2.map(");i=bas.rindex("\nconst S2=[",0,i);bas=bas[:i]+"\n"
     bas=un(bas,"Object.assign(SORTS,{mainB2,nuee2,tetes2,ancre2,plume2,masse2,dragon2});","Object.assign(SORTS,{mainB2,nuee2,tetes2});")
     bas=un(bas,"Object.assign(SORTS,{nuitS,vagS});","");bas=un(bas,"Object.assign(SORTS,{criS,voleeS,cerneS});","Object.assign(SORTS,{cerneS});")
+    # en Facile la nuée ne garde que deux câbles (42-facile.js) : rien ne doit en supposer trois
+    bas=un(bas,"N2.h[2]+.5,N2.h[2]+.95","N2.h[N2.h.length-1]+.5,N2.h[N2.h.length-1]+.95")
+    bas=un(bas,"X.F._fn=[0,1,2].map(i=>{const K=cab2({...X,g:Math.min(g,h)},N2.h[2]+","X.F._fn=N2.h.map((_,i)=>{const K=cab2({...X,g:Math.min(g,h)},N2.h[N2.h.length-1]+")
     # ---------- les étapes des phases II et III, partie 1 ----------
     # les ombres de géants ne servent qu'à l'ancienne version des quatre armes, gardée dans la planche
     i=haut.index(B.G2(B.rd)[:400]);k=haut.index("const FIN=(()=>{",i);haut=haut[:i]+haut[k:]

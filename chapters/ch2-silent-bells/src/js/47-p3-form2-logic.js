@@ -25,7 +25,7 @@ function P3b(stage,f,b,final,rage){
   /* rage 1, the Gulf (refonte 1 Dec 2026, maquette SC.p4; BEACON_FX.gulf): her mouth opens and pulls (hold from ta to tb: three bells swallowed), it snaps shut at tb,
      then the three bells are spat back one by one (taps): each climbs in her body for `climb` s, flies `fly` s; the last one is the biggest */
   const gulf=()=>{const Z=BF.gulf,ta=t+Z.open*TL*f,tb=ta+Z.hold[vdk()];T.push({k:'gulf',t0:t,ta,tb,hold:true});let s=tb;
-    Z.spit.forEach((g,i)=>{s+=g*f;const ti=s,tl=ti-Z.fly*f;T.push({k:'spit',t0:tl-Z.climb*f,tl,ti,i,big:i===Z.spit.length-1?1:0})});t=s+Z.after*f;sp='rain'};
+    const R=vdk()==='easy'?Z.spit.slice(1):Z.spit;R.forEach((g,i)=>{s+=g*f;const ti=s,tl=ti-Z.fly*f;T.push({k:'spit',t0:tl-Z.climb*f,tl,ti,i,big:i===R.length-1?1:0})});t=s+Z.after*f;sp='rain'};
   /* rage 2 (Hard), Bell rain: a round of bells turns about her, thrown one by one at the rhythm of the old rain (BF.rain.pattern, Q.rain of them, each comes back to the round),
      then the round closes into a wheel of light that rolls onto the Watcher (hold from ta to tb). The big bell of the old rage 2 is gone from the rage (it stays in the rotation) */
   const bellRain=()=>{const Z=BF.rain,W_=BF.wheel;let s=t+Z.pre*f+Z.fall*TL*f;for(let i=0;i<Q.rain;i++){T.push({k:'sbl',thr:1,ronde:1,ri:i,rn:Q.rain,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+Z.leave*f,ti:s,x:HX+20});s+=Z.pattern[i%Z.pattern.length]*f}
@@ -37,11 +37,11 @@ function P3b(stage,f,b,final,rage){
     T.push({k:'implode',t0:s-d/Z.k*f+Z.last.t0*f,ta:s-d/Z.k*f+Z.last.ta*f,tb:s-d/Z.k*f+Z.last.tb*f,hold:true});t=s-d/Z.k*f+Z.last.after*f;sp='glas'};
   if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}   // T.rage : donnée seulement, pour que le contre de la Sans-Fond distingue la rage 2 (46-p3-form2-da-game.js)
   if(final){glas();T.spell=sp;return T}
-  // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
-  const p0=[()=>ring(Q.ring[0]),moon,trap,()=>cross(),burstOut,reform];
-  const p1=[()=>ring(Q.ring[1]),moon,trap,()=>cross(),burstOut,reform,storm];
-  if(Q.sig)p1.push(()=>cross(true));   // Hard signature, in the normal rotation (not in the rages)
-  comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>{T.der=null;fn()});
+  // single spells; a combo (LB.combo) chains n different ones, one counter for the whole series
+  const M={ring:()=>ring(Q.ring[stage]),moon,trap,cross:()=>cross(),burstOut,reform};if(stage)M.storm=storm;
+  if(stage&&Q.sig)M.crossSig=()=>cross(true);   // Hard signature, in the normal rotation (not in the rages)
+  const deux=x=>x==='cross'||x==='crossSig';   // le même sort sous deux formes : jamais les deux à la suite
+  LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,true,{va:(L,x)=>!(deux(x)&&L.some(deux))}).forEach(id=>{T.der=null;M[id]()});
   T.spell=sp;return T;
 }
 

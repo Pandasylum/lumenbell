@@ -76,7 +76,8 @@ const RAIN={normal:[.32,.62],hard:[.32,.62],grace:.13,hurt:.14};   // Hard = Nor
    are the game's (spaceImpacts). cris = [who (0 the Voice, 1-2 reflections), start of the breath in, shout] from the start of the spell; the blow lands `fly` s after the shout;
    hush = silence before the shout (the body is full, nothing moves); end = pause after the last blow.
    After the 4th blow the echoes take place in a circle round the Watcher and converge in one wave, as at the end of the Echoes rage (VOICE_FX.finish): a 5th dodge. */
-const CRI={cris:[[0,0,.95],[1,1.25,2.2],[2,2.35,3.3],[0,3.5,4.7]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
+const CRI={cris:[[0,0,.95],[1,1.25,2.2],[2,2.35,3.3],[0,3.5,4.7]],easy:[[1,0,.95],[0,1.25,2.2]],   /* easy : deux cris puis l'onde (3 coups au plus en rage) */
+ fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
 /* grand spell « Lame de fond » (1st rage of the Elder, every difficulty; maquette c2-grands-sorts-fx SC.p2): three blocks, no anchor. He brings the fist back, strikes the hull behind him, the hull cracks, a wave
    leaves the crack (block 1); second blow, bigger: a great blade of water carrying a plank (block 2), the plank is thrown at the Watcher (block 3). Seconds from the start of the spell, x f like the other spells
    (the Normal's rhythm, the same in every difficulty); the maquette's durations are indicative, the blocking windows, the recovery and the floor between spells are the game's.
@@ -124,7 +125,7 @@ const SP={
   sweep:{d:{easy:[.85],normal:[.6,.95],hard:[.6,.95,.85]},long:.7,ts:.72,after:.5},
   floor:{easy:.75,normal:.75,hard:.75},   // minimum between two real impacts of different spells (s, NOT x f), like VX.gap of the Voice
   rust:{strike:.7,grow:1.4,pause:.4},
-  glas:{n:2,bell:.55,gap:.5,hit:1,after:.8,chain:1.1,need:{easy:3,normal:4,hard:5}},
+  glas:{n:2,bell:.55,gap:.5,hit:1,after:.8,chain:1.1,need:{easy:3,normal:3,hard:4}},
   finish:{strikes:4,first:.6,step:.8,hold:.35,hit:.3,tail:.4},   // hold: extra breath before the last resonance (visual: it and the fall come 0.35 s later)
   kwave:{ts:.95,D:1.6,after:.35},
   tide:{spike1:.8,spike2:1.15,gap:.35,after:1.15},
@@ -234,8 +235,8 @@ function P2(stage,f,b,final,rage){
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   // rage 1: the Cry. Four real shouts, one dodge each, then the echoes' circle (one more dodge; Hard: the permanent echo answers after it, as after every spell)
-  const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
-    const end=t+(C.cris[C.cris.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
+  const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish,L=K==='easy'?C.easy:C.cris;L.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===L.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
+    const end=t+(L[L.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   // wail: a wave crosses the Watcher, then an Illusion on the left throws a second one the other way (two real impacts)
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl2+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
@@ -264,9 +265,7 @@ function P2(stage,f,b,final,rage){
   else if(final){dance();rageEcho()}
   else if(LEARN_FIRST()){S.learn.first=true;wail()}   // learning the hold (TENIR.lecon): the first spell of the chapter is the wave of tears, no draw
   else{
-    const p0=[volley,volley,wail,volley,()=>{wail();volley()},rain];
-    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()}];
-    pick(K==='easy'?[volley,wail,rain]:stage?p1:p0)();   // Easy: one spell per series (decision of 19 Dec 2026)
+    const M={volley,wail,rain};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());
     // the echo only comes during the rages, never in this rotation
   }
   // Hard: the permanent echo fires one orb after each spell, rages and final assault included
@@ -407,13 +406,13 @@ function P1(stage,f,b,final,rage){
   // every spell is a group (g): its inside rhythm is kept, the floor applies between groups (see `space` below)
   const G=fn=>(...a)=>{const n=T.length,g=gi++;fn(...a);for(let i=n;i<T.length;i++)T[i].g=T[i].g==null?g:T[i].g};
   // harpoon: pierces the Watcher (block), sticks in the wood behind him, then is recalled tearing out a plank: two blocks, upper then lower
-  const harpoon=G(()=>{const H=SP.harpoon,ti=t+H.fly*f,rc=ti+H.stick*f,p1=rc+H.pl1*f,p2=p1+H.gap*f,ret=p2+H.back*f,hp={k:'hpOut',t0:t,ti,rc,p1,p2,tb:ret,ret};
-    T.push(hp);T.push({k:'plank',n:1,t0:rc,ti:p1,hp});T.push({k:'plank',n:2,t0:rc,ti:p2,hp});t=ret+H.after*f;sp='harpoon'});
+  const harpoon=G(()=>{const H=SP.harpoon,ti=t+H.fly*f,rc=ti+H.stick*f,p1=rc+H.pl1*f,un=K==='easy',p2=un?p1:p1+H.gap*f,ret=p2+H.back*f,hp={k:'hpOut',t0:t,ti,rc,p1,p2,tb:ret,ret};
+    T.push(hp);T.push({k:'plank',n:1,t0:rc,ti:p1,hp});if(!un)T.push({k:'plank',n:2,t0:rc,ti:p2,hp});t=ret+H.after*f;sp='harpoon'});
   // the water wave: he lifts his foot, the shock wave grows towards the Watcher (block); `anchor` = struck by the anchor (Hard sweep): no beam
   const wave=(big,anchor)=>{const ti=t+SP.wave.hit*f;T.push({k:'wave',t0:t,tl:t+SP.wave.land*f,ti,big:!!big,anchor:anchor?1:0});
     if(anchor)T.push({k:'slam',t0:t,ti:t+SP.wave.land*f,real:false,done:true});return ti};   // (the slam is only the anchor's picture)
   // the vibrations drop a plank on the Watcher: two blocks
-  const rafter=ti=>{T.push({k:'rafter',n:1,t0:ti,ti:ti+SP.wave.fall1*f});T.push({k:'rafter',n:2,t0:ti+.2*f,ti:ti+SP.wave.fall2*f});t=ti+SP.wave.after*f};
+  const rafter=(ti,seule)=>{const un=seule||K==='easy';T.push({k:'rafter',n:1,t0:ti,ti:ti+SP.wave.fall1*f,seul:un});if(!un)T.push({k:'rafter',n:2,t0:ti+.2*f,ti:ti+SP.wave.fall2*f});t=ti+SP.wave.after*f};
   const surge=G(()=>{rafter(wave());sp='wave'});
   // the anchor combo: 2 / 3 / 4 linked strikes (impacts every SP.sweep.d[..]); in Hard the 4th smashes the ground: a water wave, part of the series
   const sweep=G(()=>{const Z=SP.sweep,D=Z.d[K],n=D.length+1,hw=K==='hard',m=f,tis=[t+Z.ts*f];D.forEach(d=>tis.push(tis[tis.length-1]+d*m));
@@ -435,9 +434,9 @@ function P1(stage,f,b,final,rage){
     (S.lames||(S.lames=[])).push({th,o:th[0],f,dt:o,p1:!!P1});t=last.ti+Z.after*f;sp='lame'});
   // final assault, glas: the head bell rings, echoes cross the ship towards the Watcher (each one blocked is sent back at the Elder)
   const glas=G(()=>{const Q=SP.glas,id=S.glasId=(S.glasId||0)+1,tw0=t+Q.bell*f;let e=t;
-    for(let i=0;i<Q.n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
+    for(let i=0,n=K==='easy'?1:Q.n;i<n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
   // between two glas, a piece of the scenery falls: a plank (2 blocks) or a chain (1 block); a block, no counter
-  const decor=G(()=>{if(Math.random()<.5)rafter(t);else{T.push({k:'dchain',t0:t,ti:t+SP.glas.chain*f});t+=(SP.glas.chain+SP.glas.after)*f}});
+  const decor=G(()=>{if(Math.random()<.5)rafter(t,true);else{T.push({k:'dchain',t0:t,ti:t+SP.glas.chain*f});t+=(SP.glas.chain+SP.glas.after)*f}});
   // the floor: the first real impact of each group is at least SP.floor after the last one of the previous groups (whole group pushed back)
   const fin=()=>{const fl=SP.floor[K],real=x=>x.real!==false&&x.ti!=null,seen=new Set();let prev=-99;
     for(const x of S.threats)if(real(x)&&!x.done)prev=Math.max(prev,x.ti);
@@ -449,11 +448,9 @@ function P1(stage,f,b,final,rage){
     S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return vaguesTenues(T,K)};
   if(rage){(rage>1?dwave:lame)();return fin()}
   if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
-  if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
-  // one counter per series: Easy = one spell per series; Normal = 3 single spells and 3 combos, then only combos after the rage; Hard = combos of 2 spells, of 3 after the second rage
-  const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
-  const p0=K==='easy'?one:[...one,...duo],p1=K==='easy'?one:[...duo,trio[0]];   // Hard = Normal's combos (decision of 19 Dec 2026)
-  pick(stage?p1:p0)();return fin();
+  if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0&&(K==='easy'?i===1:i===1||i===2))decor();   /* un coup par décor tombé ; 4 / 8 / 10 coups au plus (Kevin, 28 déc. 2026) */glas()}sp='glas';return fin()}
+  // one counter per series, sizes and order drawn by LB.combo
+  const M={harpoon,sweep,surge};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());return fin();
 }
 /* the plank torn out by the harpoon (phase II): stuck in the wood behind the Watcher (q), then flown to his head (a: first block) and
    down his body (b: second block), tilted by `ang`; the harpoon is planted in it */
@@ -467,7 +464,7 @@ function plankAng(hp,at){const P=PLANK;
 function plankPos(hp,at){const P=PLANK;
   if(at<=hp.rc)return{x:P.q.x,y:P.q.y};
   if(at<=hp.p1){const k=ein(clamp((at-hp.rc)/(hp.p1-hp.rc),0,1));return{x:lerp(P.q.x,P.a.x,k),y:lerp(P.q.y,P.a.y,k)}}
-  const k=clamp((at-hp.p1)/(hp.p2-hp.p1),0,1);return{x:lerp(P.a.x,P.b.x,k),y:lerp(P.a.y,P.b.y,k)}}
+  const k=hp.p2>hp.p1?clamp((at-hp.p1)/(hp.p2-hp.p1),0,1):0;return{x:lerp(P.a.x,P.b.x,k),y:lerp(P.a.y,P.b.y,k)}}
 /* the anchor combo (sweep): a single linked movement, impact poses by strike type (slam = from above, sweep = from the side), no return to rest
    between two strikes: after each impact the anchor is raised, held (trembling) if the gap is a delay, then falls. cb = {t0, tis, types, lg, end} */
 const SWP={slam:{mid:{a:-1.3,c:-1.3,l:-30},hit:{a:-3.5,c:-3.5,l:-175}},
@@ -588,7 +585,7 @@ function manilleCale(x,y,hot){const T=CALE_FX,F=T.fer,C=T.chaud;ctx.save();ctx.t
   if(hot>0){const o=ctx.globalAlpha;ctx.globalAlpha=o*hot;ring(C[0],3.6,0,0);ctx.strokeStyle=C[1];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,5,6.2,8.6,0,.3,2.9);ctx.stroke();
     const e=T.clou.eclat*hot,q=e*.24,cy=13.6;cfPoly([0,cy-e,q,cy-q,e,cy,q,cy+q,0,cy+e,-q,cy+q,-e,cy,-q,cy-q],C[2]);ctx.globalAlpha=o}
   ctx.restore()}
-function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2);if(!r1||!r2)return;
+function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2)||(r1&&r1.seul?{faux:1,ti:r1.ti+.45,t0:r1.t0}:null);if(!r1||!r2)return;
   if(S.threats.some(t=>t.k==='dchain'&&!t.done&&t.t0<r1.t0))return;   // a chain falls first: the plank scheduled after it is not shown yet
   if(gt<r1.t0||gt>r2.ti+.4)return;
   let x,y,a=-.15,al=1;
@@ -597,10 +594,10 @@ function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.t
   else{const k=clamp((gt-r2.ti)/.35,0,1);x=mqX(338+20*k);y=mqY(lerp(279,394,ein(k)));al=1-clamp((gt-r2.ti-.2)/.15,0,1)}
   if(!r1.cr){r1.cr=1;MUSIC.fx('crackRun')}
   [x,y,a,al]=ANFX.rafter(r1,r2);
-  for(const r of[r1,r2])if(gt>=r.ti&&!r.bf){r.bf=1;MUSIC.fx('chunk');burst(HX+30,r.n===1?HY-60:HY-30,r.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
-  const sh=gt<r1.ti?r1:gt<r2.ti?r2:null,lit=sh?lueurM(sh.ti):0;
+  for(const r of r2.faux?[r1]:[r1,r2])if(gt>=r.ti&&!r.bf){r.bf=1;MUSIC.fx('chunk');burst(HX+30,r.n===1?HY-60:HY-30,r.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
+  const sh=gt<r1.ti?r1:gt<r2.ti&&!r2.faux?r2:null,lit=sh?lueurM(sh.ti):0;
   ctx.save();ctx.globalAlpha*=al;plancheCale(x,y,a,190);ctx.save();ctx.translate(x,y);ctx.rotate(a);for(const u of[-.34,.02])clouCale(u*190,10,Math.PI/2+.38,lit);ctx.restore();ctx.restore();
-  sparkM(mqX(284),mqY(308),(gt-r1.ti)/.3,14,52,'#ffd6a0',41);sparkM(mqX(274),mqY(330),(gt-r2.ti)/.3,16,58,'#ffd6a0',43)}
+  sparkM(mqX(284),mqY(308),(gt-r1.ti)/.3,14,52,'#ffd6a0',41);if(!r2.faux)sparkM(mqX(274),mqY(330),(gt-r2.ti)/.3,16,58,'#ffd6a0',43)}
 /* a nail lights up .35 s before its shock (maquette `lueur`) */
 const lueurM=ti=>gt>=ti-N_LEAD&&gt<ti+.06?clamp(.4+.6*(gt-ti+N_LEAD)/N_LEAD,0,1):0;
 const N_LEAD=HARPOON_FX.nail.lead;
@@ -702,15 +699,14 @@ function P3(stage,f,b,final,rage){
   // the columns stay up and all fall at the end of the rage (drawing only: same threats and timings as before)
   const morse=()=>{const M=BF.morse,t00=t,mk={morse:t00};for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long,mk);else{bolt(null,false,mk);t-=(BF.bolt.gap-M.gap)*f}}
     for(const th of T)th.mEnd=t+M.fall*f};
-  // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
-  const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
-  const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
+  // single spells; a combo (LB.combo) chains n different ones, one counter for the whole series
+  const M={bolt:()=>bolt(),sweep:()=>sweep(stage&&Math.random()<.5?1:-1),spike,whip,chunk,kwave:()=>kwave()};if(stage)M.tide=tide;
   // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse
   // refonte 1 Dec 2026: after the sweeps he rises to his full height and pours a giant beam on the Watcher (hold `hold` s after `rise` s of rising)
   const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
-  else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
+  else LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,false).forEach(id=>M[id]());
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 
