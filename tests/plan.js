@@ -9,8 +9,7 @@
 //   node plan.js --verif                                 -> échoue si un fichier de tests/ n'est ni dans le plan ni dans OUTILS, ou si le plan cite un fichier absent
 const fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 
-/* [commande, cibles]. Cible « shared » : tout se lance. Sur une machine, les tests passent l'un après l'autre
-   (à plusieurs de front, même en temps simulé, aucun gain mesuré : Chromium occupe déjà tous les cœurs). */
+/* [commande, cibles]. Cible « shared » : tout se lance. En local, les tests passent l'un après l'autre ; sur la CI, deux de front (voir FRONT plus bas). */
 const DIF=['easy','normal','hard'];
 const GROUPES=[
  {nom:'Chapitre I',t:[['smoke.js ch1','ch1'],['texts.js ch1','ch1 textes'],['fonts-offline.js','ch1 hub'],['input.js ch1','ch1'],['feats.js','ch1'],['title.js ch1','ch1'],['ch1-musique.js','ch1'],['ch1-ultimes.js','ch1']]},
@@ -47,7 +46,8 @@ const GROUPES=[
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7','hub'].map(c=>['calques.js '+c,c])},
  {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['calques-oubli.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},
- ...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>({nom:'Squelette · '+c,t:[['squelette.js '+c,c]]})),
+ /* un chapitre en deux morceaux, pour qu'aucun test ne tienne une machine à lui seul : les règles des scènes, puis les mesures de toutes les scènes (les deux font le « squelette.js chN » complet) */
+ ...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>({nom:'Squelette · '+c,t:['scenes','menu phase1 phase2 phase3 intro outro'].map(s=>[`squelette.js ${c} ${s}`,c])})),
  {nom:'Images de référence',t:['ch1','ch2','ch3','ch4'].map(c=>['references.js '+c,c])},   // C5, C6 : une ligne chacun dès que leurs images sont prises
  {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
@@ -79,21 +79,24 @@ const lus=s=>{const L=s.split(/\s+/).filter(Boolean),connus=new Set(GROUPES.flat
   return new Set(L.some(c=>c!=='shared'&&!connus.has(c)&&!OUTILS[c])?[...L,'shared']:L)};
 const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):C.has('shared')||C.has(fichierDe(cmd))||q.split(' ').some(c=>c&&C.has(c))).map(x=>x[0]);
 
-/* Lots de la CI : autant de machines que le test le plus long le permet (jamais plus de 20, la limite de GitHub au-delà de laquelle elles font la queue) ;
-   chaque test, du plus long au plus court, va à la machine la moins chargée. */
-const MACHINES=20,INCONNU=90;
+/* Lots de la CI : un test seul n'occupe que la moitié des cœurs d'une machine (il attend surtout des minuteries), il en passe donc FRONT à la fois ; ceux qui mesurent le temps
+   ou qui sont capricieux (SEUL) passent d'abord, un par un. 18 machines : GitHub en donne 20 à la fois, les deux restantes pour les autres travaux (planches, résultat).
+   Chaque test, du plus long au plus court, va à la machine la moins chargée ; durees.json vient de la CI, donc avec deux tests de front. */
+const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js'];
 const durees=()=>{try{return require('./durees.json')}catch(e){return{}}};
-function lots(C){const D=durees(),T=GROUPES.flatMap(g=>choisis(g,C)).map(c=>[c,D[c]??INCONNU]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+const seul=c=>SEUL.includes(fichierDe(c));
+function lots(C){const D=durees(),T=GROUPES.flatMap(g=>choisis(g,C)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
   if(!T.length)return[];
-  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,d])=>s+d,0)/Math.max(T[0][1],60))),L=Array.from({length:n},()=>({s:0,t:[]}));
-  for(const [c,d] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=d;l.t.push(c)}
+  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60))),L=Array.from({length:n},()=>({s:0,t:[]}));
+  for(const [c,p] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=p;l.t.push(c)}
   return L.map(l=>l.t)}
 function lance(cmd){return new Promise(ok=>{const t0=Date.now(),sortie=[];const p=spawn(process.execPath,cmd.split(' '),{cwd:__dirname});
   p.stdout.on('data',d=>sortie.push(d));p.stderr.on('data',d=>sortie.push(d));
   p.on('close',code=>ok({cmd,code,s:Math.round((Date.now()-t0)/1000),txt:Buffer.concat(sortie).toString()}))})}
-async function passe(cmds){const ko=[];
-  for(const cmd of cmds){const r=await lance(cmd);
-    console.log(`::group::${r.code?'ÉCHEC':'ok'} · ${r.cmd} · ${r.s} s\n${r.txt}\n::endgroup::`);if(r.code)ko.push(r)}
+async function passe(cmds,front=1){const ko=[];
+  const file=async(L,n)=>{const reste=[...L];await Promise.all(Array.from({length:n},async()=>{for(let cmd;cmd=reste.shift();){const r=await lance(cmd);
+    console.log(`::group::${r.code?'ÉCHEC':'ok'} · ${r.cmd} · ${r.s} s\n${r.txt}\n::endgroup::`);if(r.code)ko.push(r)}}))};
+  if(front>1){await file(cmds.filter(seul),1);await file(cmds.filter(c=>!seul(c)),front)}else await file(cmds,1);
   for(const r of ko)console.log(`\n::error::${r.cmd} (code ${r.code})\n${r.txt.split('\n').slice(-40).join('\n')}`);
   return ko.length?1:0}
 function groupe(nom,C){const g=GROUPES.find(g=>g.nom===nom);if(!g)throw new Error('groupe inconnu : '+nom);return passe(choisis(g,C))}
@@ -110,7 +113,7 @@ function verif(){const errs=[],plan=new Set(GROUPES.flatMap(g=>g.t.map(([c])=>fi
 if(require.main===module)(async()=>{const [quoi,a,b]=process.argv.slice(2);
   if(quoi==='--cibles')console.log(cibles(fs.readFileSync(0,'utf8').split('\n').filter(Boolean)).join(' '));
   else if(quoi==='--lots')console.log(JSON.stringify(lots(lus(a||'')).map((_,i)=>i+1)));
-  else if(quoi==='--lot'){const l=lots(lus(b||'shared'))[a-1];if(!l)throw new Error('lot inconnu : '+a);process.exitCode=await passe(l)}
+  else if(quoi==='--lot'){const l=lots(lus(b||'shared'))[a-1];if(!l)throw new Error('lot inconnu : '+a);process.exitCode=await passe(l,FRONT)}
   else if(quoi==='--durees')process.exitCode=note(fs.readFileSync(0,'utf8'));
   else if(quoi==='--lance')process.exitCode=await groupe(a,lus(b||'shared'));
   else if(quoi==='--verif')process.exitCode=verif();
