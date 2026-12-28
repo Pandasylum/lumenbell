@@ -117,8 +117,8 @@ const SOMMET=(()=>{
   function draw(c,t,z,ang,o){const S=CK.S();
     CK.put(c,'fond',[XA,-60,XB,430],o.fond);if(!reduce)oiseaux(c,DK.T.p3.birds,t,'rgba(50,40,86,.8)');
     const b=vers(o,z),B=o.beff,la=f=>{c.save();c.translate(b[0],b[1]);c.scale(b[2]/B[2],b[2]/B[2]);c.translate(-B[0],-B[1]);f();c.restore()},[u0,v0,u1,v1]=CL.DEVB;la(()=>CK.put(c,'beff',[XA,-60,B[0]+224*B[2],B[1]+322*B[2]],c=>beffroi(c,o)));
-    {const r=R;R={time:t};au(c,{beff:b},c=>CL.vieBeff(c,t));c.save();c.translate(b[0],b[1]);c.scale(b[2],b[2]);c.translate(-BELL[0],-BELL[1]+18);CL.cloche(c,ang,1,S.clo||(S.clo=CL.spCloche(o.robe)));c.restore();R=r}
-    la(()=>CK.put(c,'poutre',[B[0]+(u0-398)*B[2],B[1]+(v0-108)*B[2],B[0]+(u1-398)*B[2],B[1]+(v1-108)*B[2]],c=>poutre(c,o)));
+    {const r=R;R={time:t};au(c,{beff:b},c=>CL.vieBeff(c,t));c.save();c.translate(b[0],b[1]);c.scale(b[2],b[2]);c.translate(-BELL[0],-BELL[1]+18);CL.cloche(c,ang,1,S.clo||(S.clo=CL.spCloche(o.robe,0,1.5)));c.restore();R=r}
+    la(()=>CK.put(c,'poutre',[B[0]+(u0-398)*B[2],B[1]+(v0-108)*B[2],B[0]+(u1-398)*B[2],B[1]+(v1-108)*B[2]],c=>poutre(c,o)));{const r=R;R={time:t};au(c,{beff:b},c=>CL.vieDevant(c,t));R=r}
     CK.put(c,'sol',[XA,300,XB,600],c=>sol(c,o));
     if(z>1.3){const [x,y]=o.main;c.save();c.globalAlpha=Math.min(1,(z-1.3)/.4);CK.put(c,'pres',[x-140,y-96,x+176,y+88],c=>sol(c,o),2.3);c.restore()}
     /* le fanal du Clocher, allumé : feu mat, lumière posée sur les dalles */

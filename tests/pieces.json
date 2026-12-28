@@ -646,7 +646,8 @@
   "watcherTour": "ch2 ch3 ch6 ch7",
   "watcherVolte": "ch1 ch2 ch3 ch4 ch5 ch6",
   "laiton": "ch1 ch2 ch3 ch4",
-  "joyau": "ch1 ch2 ch3 ch4 ch5 ch6"
+  "joyau": "ch1 ch2 ch3 ch4 ch5 ch6",
+  "bronze": "ch3 ch4 ch5 ch6 ch7"
  },
  "dessins": {
   "chapters/ch1-ember-bridge/src/js/22-p1-decor.js": {
