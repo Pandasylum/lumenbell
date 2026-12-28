@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C7 : les attaches communes à la place de celles des planches : l'anse des lanternes (LB.anse), le battant centré sous la cloche, la lanterne du Premier prise dans un passant de sa ceinture.
+"""C7 : les attaches communes à la place de celles des planches : l'anse des lanternes (LB.anse), le battant centré sous la cloche, la lanterne du Premier prise dans un passant de sa ceinture, la même grande cloche dans les deux phases.
 Appelé par c7_kit.py et c7_films.py. Seul : python3 tools/c7_attaches.py les pose dans tous les fichiers fabriqués du chapitre ; relancé, il ne change plus rien."""
 import re,pathlib
 J=pathlib.Path(__file__).resolve().parents[1]/'chapters/ch7-the-first-bell/src/js'
@@ -22,6 +22,11 @@ R=[
  # la lanterne à la ceinture : un passant de cuir cousu sur la ceinture, bouclé de laiton ; l'anse est prise dans son pli
  (r"(const z=V\(26,13-34\*[^;]*\);)lanterne\(c,z\[0\],z\[1\],\.86,(\.25\+\.75\*lt,'VII',\{[^}]*\})\)(?!;\{c\.save)",
   r"\1lanterne(c,z[0]-5,z[1],.86,\2);{c.save();c.translate(z[0]-5,z[1]-2);piece(c,'M-3.4 -15L3.6 -15.4L3.8 .6Q0 3.2 -3.6 .6Z',.42,{r:'corne',w:1.6});piece(c,'M-4.8 -10L4.8 -10L4.8 -4.4L-4.8 -4.4Z',.56,{r:'or7',w:1.2});c.fillStyle=T('corne',.12);c.fillRect(-2.4,-8.4,4.8,2.4);c.restore()}"),
+ # une seule grande cloche partout (Kevin, 28 déc. 2026 : « c'est pas la même cloche en combat ? ») : la phase II prend celle de la phase III (CL7), pendue à la même place, même branle, mêmes frappes
+ (r"(C7K_\(O_,\['S7','UM','LI','SL','VIF','FIN',)'CL7',",r"\1"),
+ (r"const \{(K6,D6,K7,(?:(?!CL7)[^}])*)\}=K_;",r"const {\1,CL7}=K_;"),
+ (r"(?<!CL7\.cloche;\n)(const APPELS=\(\)=>\[EA\.combat,EA\.peint,)",r"SL.cloche=CL7.cloche;\n\1"),
+ (r"(versFond,versMil),rendsP,",r"\1,CL7,rendsP,"),
 ]
 def attaches(js):
     n=[]

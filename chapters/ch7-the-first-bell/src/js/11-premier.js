@@ -2,8 +2,8 @@
    Fabriqué par tools/c7_premier.py d'après les planches validées (docs/planches/src-c7-p2), ne pas retoucher ici. */
 const C7P=(()=>{'use strict';
 const P_={};
-const O_={toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:1,LARGE_:[-190,-160,1340,740],VOILE_:.2},{FERME_,LARGE_}=O_,K_=C7K_(O_,['S7','UM','LI','SL','VIF','FIN','CL7','M6','EF','MA','ARM','IMP_','MA_','EA','US_']);
-const {K6,D6,K7,MN,PR,UM_DH,NB,OM,EB,US}=K_;
+const O_={toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:1,LARGE_:[-190,-160,1340,740],VOILE_:.2},{FERME_,LARGE_}=O_,K_=C7K_(O_,['S7','UM','LI','SL','VIF','FIN','M6','EF','MA','ARM','IMP_','MA_','EA','US_']);
+const {K6,D6,K7,MN,PR,UM_DH,NB,OM,EB,US,CL7}=K_;
 const S7=(()=>{const {T,TAU,lp,rn,lg,poly,brise,piece,galon}=K6,
  {embleme,TISSU}=K7,
  W=960,
@@ -893,6 +893,7 @@ const versFond=(c,t,a,al)=>{const {T0,T1}=VT;c.fillStyle=`rgba(5,5,20,${.34*sm(w
 const versMil=(c,F,t,o,a,r)=>{const u=t-o,{T0,T1}=VT;monte_(c,F,t,o+T0+.3,1e9);const q=r.att;brasO(c,q[3],q[5],q[4],sm(w(u,T1-.15,T1+.9)),a);brasO(c,q[1],q[6],q[0],sm(w(u,5.9,6.7)),a);if(u>TD_)lambeaux(c,[PX+62,BY-52],u-TD_,9,277,'ivoire')};
 function brasO(c,A,E,B,k,a){if(k<=0)return;const f=v=>{const g=v*2,m=(p,q,u)=>mil(p,q,u);return v<.36?m(A,E,g):v>.64?m(E,B,g-1):bz([m(A,E,.72),E,E,m(E,B,.28)],(v-.36)/.28)};bande(c,f,0,k,23,[OB[0],OB[0],OB[1]],.95,22);for(let j=0;j<3;j++)bande(c,v=>{const p=f(v);return[p[0]+5*Sn(v*11+j*2+a*2),p[1]+5*Cs(v*9+j*2)]},.05,k*(.95-.1*j),3,OB.slice(2),.8,14);for(let i=0;i<5;i++){const u=(a*.6+HZ(i,341))%1,p=f(k*HZ(i,342));meche(c,[0,1,2,3,4].map(j=>[p[0]+6*Sn(j+i+a*3),p[1]-j*7-20*u]),6*(1-u),OB[0],k*Sn(PI*u))}}
 const rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};
+SL.cloche=CL7.cloche;
 const APPELS=()=>[EA.combat,EA.peint,EA.neuf,EA.arrive,EA.len,EA.AC,EA.TI,EA.T,MA_.etat,MA_.bouclier,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];
-Object.assign(P_,{SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve,regle,pareC,MA_,frontM,BUTE,cadre1,VO,NO,dire,EPR,VT,VP,versFond,versMil,rendsP,APPELS});}
+Object.assign(P_,{SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve,regle,pareC,MA_,frontM,BUTE,cadre1,VO,NO,dire,EPR,VT,VP,versFond,versMil,CL7,rendsP,APPELS});}
 return P_})();
