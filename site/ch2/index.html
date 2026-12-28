@@ -8062,8 +8062,10 @@ const PIECES={
   ph1:[[-20,-20,40,60],(c,L)=>phal(c,L,BR,16,17)],ph2:[[-20,-20,40,60],(c,L)=>{vol(c,'M-7 0Q-8 -8 0 -8Q8 -8 7 0L4.6 14L0 23L-4.6 14Z',BR,L,{ct:2.6});c.fillStyle='rgba(20,8,20,.7)';c.beginPath();c.arc(0,0,3,0,TAU);c.fill()}],
   ancre:[[-110,-240,470,480],ancreP],
   attache:[[-90,-60,150,150],c=>{const K=LB.chaine.de(BR[2],BR[4]),ux=cos(PHI),uy=sin(PHI),P=(d,e)=>[ux*d-uy*e,uy*d+ux*e],v=.62;
-    for(const[a,b]of[[[-19,0],[-70,44]],[[-7,0],[-20,66]]]){const A=P(a[0],9),B=b;K.fil(c,[A,[(A[0]+B[0])/2-3,(A[1]+B[1])/2+5],B],6,v)}
-    for(const d of[-18,-7])K.tour(c,[P(d-3,13),P(d+3,7),P(d+5,-7),P(d+1,-13)],5.4,v)}],
+    for(const d of[-19,-6]){const A=P(d+2,8),B=[A[0]-50,A[1]+43];K.fil(c,[A,B],5,v)}
+    const h=8.6,T=d=>{const L=[];for(let i=0;i<7;i++){const th=(i/6-.5)*2.7,o=h*sin(th);L.push([d+o*.3,o,max(.26,cos(th))])}return L};
+    for(const d of[-19,-6]){c.save();c.beginPath();for(const q of[P(-32,-h),P(20,-h),P(20,h),P(-32,h)])c.lineTo(q[0],q[1]);c.closePath();c.clip();c.strokeStyle='rgba(10,3,10,.5)';c.lineWidth=7;c.beginPath();for(const[dd,o]of T(d)){const q=P(dd+4,o);c.lineTo(q[0],q[1])}c.stroke();c.restore();
+      T(d).forEach(([dd,o,k],i)=>{const q=P(dd,o);c.save();c.translate(q[0],q[1]);c.rotate(PHI-PI/2);c.scale(k,1);K.maille(c,0,0,.3,4.6,v*(.45+.55*k),i%2);c.restore()})}}],
   ancreF0:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF0')],ancreF1:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF1')],ancreF2:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF2')],
   harpon:[[-130,-40,300,80],harponP],
   cuisseN:[[-40,-20,80,100],(c,L)=>{piston(c,-8,-4,56,14,L);piston(c,9,-4,56,14,L);vol(c,'M-24 -8Q0 -16 24 -8L20 22Q0 32 -20 22Z',BR,L,{ct:3.2});joint(c,'M-21 12Q0 22 21 12')}],

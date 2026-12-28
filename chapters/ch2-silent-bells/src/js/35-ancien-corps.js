@@ -224,8 +224,12 @@ const PIECES={
   ancre:[[-110,-240,470,480],ancreP],
   /* l'ancre tient au dos : la chaîne commune (LB.chaine) fait deux tours sur la verge, sous le jas, et ses brins descendent derrière les épaules ; origine à la prise (G0), repère du buste */
   attache:[[-90,-60,150,150],c=>{const K=LB.chaine.de(BR[2],BR[4]),ux=cos(PHI),uy=sin(PHI),P=(d,e)=>[ux*d-uy*e,uy*d+ux*e],v=.62;
-    for(const[a,b]of[[[-19,0],[-70,44]],[[-7,0],[-20,66]]]){const A=P(a[0],9),B=b;K.fil(c,[A,[(A[0]+B[0])/2-3,(A[1]+B[1])/2+5],B],6,v)}
-    for(const d of[-18,-7])K.tour(c,[P(d-3,13),P(d+3,7),P(d+5,-7),P(d+1,-13)],5.4,v)}],
+    /* les deux brins, tendus et parallèles, filent derrière l'épaule */
+    for(const d of[-19,-6]){const A=P(d+2,8),B=[A[0]-50,A[1]+43];K.fil(c,[A,B],5,v)}
+    /* les tours : maillons serrés contre la verge (demi-largeur h), de plus en plus de profil vers les bords, qui passent derrière ; l'ombre ne sort pas de la verge */
+    const h=8.6,T=d=>{const L=[];for(let i=0;i<7;i++){const th=(i/6-.5)*2.7,o=h*sin(th);L.push([d+o*.3,o,max(.26,cos(th))])}return L};
+    for(const d of[-19,-6]){c.save();c.beginPath();for(const q of[P(-32,-h),P(20,-h),P(20,h),P(-32,h)])c.lineTo(q[0],q[1]);c.closePath();c.clip();c.strokeStyle='rgba(10,3,10,.5)';c.lineWidth=7;c.beginPath();for(const[dd,o]of T(d)){const q=P(dd+4,o);c.lineTo(q[0],q[1])}c.stroke();c.restore();
+      T(d).forEach(([dd,o,k],i)=>{const q=P(dd,o);c.save();c.translate(q[0],q[1]);c.rotate(PHI-PI/2);c.scale(k,1);K.maille(c,0,0,.3,4.6,v*(.45+.55*k),i%2);c.restore()})}}],
   /* la même en aplat : son flanc (bas, haut, arête) et son ombre, pour l'ancre couchée sur le pont */
   ancreF0:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF0')],ancreF1:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF1')],ancreF2:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF2')],
   harpon:[[-130,-40,300,80],harponP],
