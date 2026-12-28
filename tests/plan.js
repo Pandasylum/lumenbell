@@ -81,13 +81,13 @@ const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):C.has('share
 
 /* Lots de la CI : un test seul n'occupe que la moitié des cœurs d'une machine (il attend surtout des minuteries), il en passe donc FRONT à la fois ; ceux qui mesurent le temps
    ou qui sont capricieux (SEUL) passent d'abord, un par un. 18 machines : GitHub en donne 20 à la fois, les deux restantes pour les autres travaux (planches, résultat).
-   Chaque test, du plus long au plus court, va à la machine la moins chargée ; GENE = ralentissement supposé d'un test qui partage sa machine. */
-const MACHINES=18,FRONT=2,GENE=1.3,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js'];
+   Chaque test, du plus long au plus court, va à la machine la moins chargée ; durees.json vient de la CI, donc avec deux tests de front. */
+const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js'];
 const durees=()=>{try{return require('./durees.json')}catch(e){return{}}};
 const seul=c=>SEUL.includes(fichierDe(c));
-function lots(C){const D=durees(),T=GROUPES.flatMap(g=>choisis(g,C)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d*GENE/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+function lots(C){const D=durees(),T=GROUPES.flatMap(g=>choisis(g,C)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
   if(!T.length)return[];
-  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(([c,,d])=>seul(c)?d:d*GENE),60))),L=Array.from({length:n},()=>({s:0,t:[]}));
+  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60))),L=Array.from({length:n},()=>({s:0,t:[]}));
   for(const [c,p] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=p;l.t.push(c)}
   return L.map(l=>l.t)}
 function lance(cmd){return new Promise(ok=>{const t0=Date.now(),sortie=[];const p=spawn(process.execPath,cmd.split(' '),{cwd:__dirname});
