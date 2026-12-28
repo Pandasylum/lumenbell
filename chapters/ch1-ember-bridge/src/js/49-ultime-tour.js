@@ -38,7 +38,7 @@ function dessine(c,s,m,H){const uc=s-m.pt,rate=t=>{const h=H.find(h=>h.at===t);r
  c.save();c.fillStyle='rgba(8,4,22,.42)';c.beginPath();c.ellipse(q.gx+6,DECK+6,150*(1-.4*Math.min(1,P.Y/120)),11,0,0,7);c.fill();c.restore();
  if(s>m.b-.86&&s<m.bl)C1.file(c,s,U.boulePath(m),sm(w(s,m.b-.8,m.b-.45)));
  if(P.emb>.02)C1.langues(c,s,{pts:GS.corps(P,s).map(p=>[...OU(q,p),1.4*p[2]]),k:P.emb,dx:12});
- c.save();c.translate(q.gx,GY3-P.Y*C3);c.scale(C3,C3);const I=GS.dessine(c,s,p=>{p.bl=R.bl;p.sol=0;p.brise=0;p.dos=DEF.ailes(ailP(m),s,{x:46,y:-262,k:1.05,ronge:1})});c.restore();q.gy=GY3-P.Y*C3;
+ c.save();c.translate(q.gx,GY3-P.Y*C3);c.scale(C3,C3);const I=GS.dessine(c,s,p=>{p.bl=R.bl;p.sol=0;Object.assign(p,casse3());p.dos=DEF.ailes(ailP(m),s,{x:46,y:-262,k:1.05,ronge:1})});c.restore();q.gy=GY3-P.Y*C3;
  const main=OU(q,I.loin),ham=OU(q,I.ham);
  if(P.emb>.02)C1.langues(c,s,{pts:GS.bord(P).map(p=>[...OU(q,p),p[2]]),k:P.emb,dx:10,sd:3},.85);
  {const k=sm(w(s,zf-1.7,zf-1))*(1-sm(w(s,zf,zf+.3)));if(k>.02){F6.halo(c,ham[0],ham[1],210,'255,150,60',.7*k);F6.halo(c,ham[0],ham[1],96,'255,226,150',.75*k)}if(P.lh<.5||P.br>.02)U.MA.braise(c,s,m,ham,P.br*(1-.5*k),I.ham[2]);if(k>.02){const D=[Math.cos(I.ham[2]),Math.sin(I.ham[2])];C1.langues(c,s,{pts:[-1.1,-.6,-.1,.4,.9].map(v=>[ham[0]-D[1]*46*v,ham[1]+D[0]*46*v+6,1.5]),k:.7*k,dx:s>zf-.17?90:8,sd:12},.6)}}
