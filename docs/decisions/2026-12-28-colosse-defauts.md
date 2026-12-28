@@ -4,7 +4,7 @@ Demande de Kevin, 28 décembre 2026, 9 h UTC : « Bah tout, un fil par boss ? »
 
 Validé le 28 décembre 2026, 9 h 26 UTC, sur l'image avant/après montrée avec celles des autres boss : « Tout le reste non cite ok ». Les entrées et les fins lui ont été montrées ensuite : il n'y a refusé que le nouveau bras lointain (« Je le trouve moins bien, on reste sur l'ancien », 9 h 37 UTC), remis comme avant.
 
-Pas encore montrées : la statue de la fin du chapitre et la fin de la phase II.
+La statue de la fin du chapitre et la fin de la phase II, montrées à part avec l'ancien bras : « Ok » (9 h 45 UTC).
 
 Dessin seul : aucun temps, aucune portée, aucun texte changé.
 
