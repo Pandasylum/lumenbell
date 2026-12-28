@@ -112,8 +112,9 @@ for x,y,n in [("re=g.rate?Math.pow(","re=!g.rate&&g.re!=null?g.re:g.rate?Math.po
 corps+=s6+"\nObject.assign(MOTEUR,{suite,ratesC,rateTenir,rateMarteler,FEN:FEN_,GS});GS.version(1);"
 NOMS=VUS+['G2','G3','G4','G5','G6','MT']
 js+="let C6B,"+','.join(x for x in NOMS)+";const CUITES={},MOTEUR={},MET={"+','.join('%s:v=>{%s=v}'%(x,x) for x in NOMS)+"};\n"
-js+="function metsSalle(k){SALLE=k;DC=k?1.17:2.02;for(const q in MEM)delete MEM[q];\n"+corps+"\n}\n"
+js+="function metsSalle(k){SALLE=k;DC=k?1.17:2.02;S1.vide();for(const q in MEM)delete MEM[q];\n"+corps+"\n}\n"
 js=CROC.tot(CROC.pose(js,un),un)
+js=un(js,"return{image,margelle,outils,","return{/* une salle quittée rend ses dalles cassées */vide:()=>BL.clear(),image,margelle,outils,")
 for n in (1,5,6):js=MORTS.MORT[n](js,un)
 # les anciens contres et leurs armes de lumière ne servent plus : le contre de la salle est toujours le neuf (GS.B)
 js=un(js,"if(u>=0&&!GS.B)contre(c,k,u,a);","")

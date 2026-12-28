@@ -11,7 +11,7 @@ un=C.un;js=C.js
 import salle as SAL
 js=SAL.mort6(js,un)
 js=crochets.pose(js,un)
-i=js.index((CB/'suite6.js').read_text(encoding='utf-8').split('\n',1)[0]);js=js[:i]+(RD/'shared/js/33-chaine.js').read_text(encoding='utf-8')+'\n'+(H/'contre6.js').read_text(encoding='utf-8')+js[i:]
+i=js.index((CB/'suite6.js').read_text(encoding='utf-8').split('\n',1)[0]);js=js[:i]+(RD/'shared/js/33-chaine.js').read_text(encoding='utf-8')+'\n'+(H/'moule.js').read_text(encoding='utf-8')+(H/'contre6.js').read_text(encoding='utf-8')+js[i:]
 js=un(js,"return{plans:PLANS,","return{version:n=>GS.version(n),noms:(I=>[[0,I.touche,'Il lance'],[I.touche,I.arme,'La chaîne le retient'],[I.arme,I.verre,'Il l’abat'],[I.verre,I.gel,'L’or le fend'],[I.gel,I.arrache,'Il se fige'],[I.arrache,I.part,'Il éclate'],[I.part,I.fin,'Ses lueurs viennent à nous']])(C6B.I),plans:PLANS,")
 C.js=js
 if __name__=='__main__':

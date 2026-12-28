@@ -93,9 +93,9 @@ function appuieM(){const M=S.m,pl=S.pl;S.bas=1;if(!M.p||M.gagne)return;const s=h
 /* il est ouvert : le trait entre ; au dernier point faible, notre esprit part */
 function perce7(g,s){const M=S.m,p=M.p,m=p.m;g.res='ok';g.t=s;LB.tuto.note('pierce');LB.feats.unlock('5-percer');son('perce');const y=m.per[m.per.indexOf(g)+1];
   if(y){m.op2=y.op=s+1.15;refait();return}
-  m.dur=s+.17;M.gagne=true;M.L=M.L.filter(TENU);fins7(p.t+s+.17+M7T.percer);refait();sonne7('riposte',M.Q.contre);sonne7(P1V[M.k][1],M.Q.choc+.7,.9);sonne7('fantome',M.Q.libre[0],.7);sonne7('lanterne',M.Q.valide[0]);LB.feats.unlock('k-riposte')}
+  m.dur=s+.17;M.gagne=true;M.L=M.L.filter(TENU);fins7(p.t+s+.17+M7T.percer);refait();sonne7('riposte',M.Q.contre);for(const [n,d,v] of P1C[M.k])sonne7(n,M.Q.choc+d,v);sonne7('fantome',M.Q.libre[0],.7);sonne7('lanterne',M.Q.valide[0]);LB.feats.unlock('k-riposte')}
 /* ---------- le choc de notre esprit, la salle suivante, la défaite ---------- */
-function frappe7(){const M=S.m;M.fait=true;LB.parfait.contre(M.taps>0&&M.parf===M.taps);S.bossHp=Math.max(0,S.bossHp-1);son(P1V[M.k][2]);LB.impact.stop();vies();
+function frappe7(){const M=S.m;M.fait=true;LB.parfait.contre(M.taps>0&&M.parf===M.taps);S.bossHp=Math.max(0,S.bossHp-1);son(P1V[M.k][1]);LB.impact.stop();vies();
   note7('lanternes',M.k+1);if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;LB.scene.joue('p1out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,1,{hp:S.hp,final:false})}}
 function quitte(){const M=S.m,k=M.k;if(!LB.motion.reduced()){part7();return}if(k>=M7T.salles-1){cartePhase();return}M.Q=null;M.p=null;salle(k+1)}
 /* ---------- un pas ---------- */

@@ -11,3 +11,7 @@
 - L'instant du choc ne change pas : rien ne bouge pour le joueur. La suite après le choc dure un peu plus longtemps.
 - **Dans le jeu** : `tools/c7_montee.py` pose les six contres de la planche dans `10-montee.js` ; les anciens contres et leurs armes de lumière en sortent. « Animations réduites » : ni secousse ni caméra.
 - Remplace les cinq fins validées le 26 décembre (PR 679).
+- **Halos** : plafond de `10-montee.js` porté de 249 à 259 (accord de la Direction). Toutes les lueurs des contres passent par la petite lueur cuite commune (`MOULE.lueurs`). Restent dix traits et rayons de lumière (onde de cloche, bulle, racines, soleil d'épées, chaîne d'or) : les retirer changerait l'image validée.
+- **Mémoire** : rien de cuit ne dépend plus de la caméra du contre. Ajout pendant le contre, avant puis après : Colosse 76 puis 48 Mo, Ancien 39 et 39, Cerf 39 et 38, Scribe 83 puis 40, Désenchaînée 92 puis 30, Dragon 383 puis 45 (mesuré à 960 × 432).
+- **Marques au sol** : sous le Colosse et la Désenchaînée, les dalles cassées ne glissent plus avec le géant qui recule.
+- **Sons** : le second grand choc et la chute ont le leur, à l'instant de l'image (`P1C`), pris parmi ceux déjà dans le jeu.

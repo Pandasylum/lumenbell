@@ -37,9 +37,9 @@ const bulle=(c,u)=>{const k=ouvre(u);if(k<=.02)return;const[x,y,R]=[BU[0],BU[1],
 const niveau=u=>lp(-90,ZG+20,Math.pow(w(u,I.retire,I.vide),1.7));
 /* lui, dans l'eau : sa silhouette reste franche, à contre-jour d'une clarté de fond ; son cœur est la dernière lumière. AU : ce que la chute vient de dessiner */
 let AU=null;const vie=u=>{const v=u-I.ferme,f=1-sm(w(u,3.7,4.45));return cl(f*(.86+.14*Math.sin(u*9))+(u>3.9&&u<I.coeur?.22*Math.max(0,Math.sin((u-3.9)*11))*f:0))*sm(w(v,-.06,.02))},dedans=(c,u,X,P)=>{if(!AU||u>I.glas)return;const al=1-sm(w(u,I.retire,I.glas)),h=vie(u),e=EGT;c.save();c.beginPath();c.rect(-300,-300,1700,1200);if(ouvre(u)>.05){P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()}c.clip('evenodd');
- const q=AU.f,x=X+q[0]*e,y=ZG+q[1]*e;c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x+20,y-20,430,'120,226,214',(.34+.3*h)*al);c.restore();
+ const q=AU.f,x=X+q[0]*e,y=ZG+q[1]*e;MOULE.lueurs(c,[x+20,y-20,430,'120,226,214',(.34+.3*h)*al]);
  c.save();c.translate(X,ZG);c.scale(e,e);AU.place(c);c.save();c.globalAlpha*=.8*al;OM.pose(c,AU.O);c.restore();c.restore();
- if(h>.01){c.save();c.globalCompositeOperation='screen';LB.da.glow(c,x,y,230,'70,230,214',.75*h);LB.da.glow(c,x,y,92,'170,255,240',h);LB.da.glow(c,x,y,34,'255,255,250',h);c.restore()}c.restore()};
+ if(h>.01){MOULE.lueurs(c,[x,y,230,'70,230,214',.75*h],[x,y,92,'170,255,240',h],[x,y,34,'255,255,250',h])}c.restore()};
 const mer=(c,u,X)=>{const v=u-I.ferme;if(v<-.06||u>I.vide+.2)return;const k=w(v,-.02,.1),L=niveau(u),t=u,houl=x=>L+9*Math.sin(x/70+t*7)+5*Math.sin(x/31-t*9)+ (L>-60?46*Math.pow(Math.abs(x-X)/600,1.4):0);
  c.save();c.beginPath();c.moveTo(-300,700);for(let x=-300;x<=1300;x+=20)c.lineTo(x,houl(x));c.lineTo(1300,700);c.closePath();const P=bord(u,56,1);if(ouvre(u)>.05){P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()}c.clip('evenodd');
  c.globalAlpha=k;c.globalCompositeOperation='multiply';let g=c.createLinearGradient(0,-40,0,ZF+40);g.addColorStop(0,'#8fdcd0');g.addColorStop(.35,'#4fa8ac');g.addColorStop(.75,'#2a6d80');g.addColorStop(1,'#1c4a60');c.fillStyle=g;c.fillRect(-300,-200,1700,900);
@@ -67,7 +67,7 @@ const apres=(c,cs,R,q,a)=>{const u=T0=cs+DC,X=q.gx,G=ZG,b=u-I.ferme;if(u<I.cede)
  mer(c,u,X);ruisselle(c,u);
  /* l'eau bouillonne à sa ceinture tant qu'il descend */const h=sm(w(u,I.retire+.2,I.vide))*(1-sm(w(u,I.vide+.1,I.vide+.6)));if(h>.02){const L=[],K=[],e=lp(170,60,w(u,I.cede,I.glas));for(let i=0;i<30;i++){const z=(i+.5)/30*2-1,x=X+CX+16+z*e+6*Math.sin(u*5+i),y=G+15+4*Math.sin(u*6+i*1.7)-4*z*z,s=(8+10*HZ(i,461))*h;L.push([x,y,s]);if(i%2)K.push([x-2,y-s*.55,s*.5])}F6.ton('eau',()=>{F6.masse(c,L,'feu',.5,.9);F6.masse(c,K,'feu',.92,.95)})}
  /* une dernière gerbe quand la cloche passe */gerbe(c,X+8,G+10,u-I.vide+.06,170,120,71);
- {const g=u-I.glas,k=g>0?Math.exp(-g*1.5)*sm(w(g,0,.08)):0;if(k>.01){c.save();c.globalCompositeOperation='screen';c.translate(X+4,G+12);c.scale(1,.3);LB.da.glow(c,0,0,250,'130,236,226',.75*k);LB.da.glow(c,0,0,90,'255,240,190',.8*k);c.restore()}}
+ {const g=u-I.glas,k=g>0?Math.exp(-g*1.5)*sm(w(g,0,.08)):0;if(k>.01){c.save();c.translate(X+4,G+12);c.scale(1,.3);MOULE.lueurs(c,[0,0,250,'130,236,226',.75*k],[0,0,90,'255,240,190',.8*k]);c.restore()}}
  F6.ton('eau',()=>CHU.vers(c,cs,C1.lan(),{t0:TF.part-.1,x:X-10,w:150,h:20,n:200,v:.8}))};
 const contre=(c,u,q)=>{if(u<DC)voir(q);if(u<0||u>E.part[1]+.1)return;bulle(c,u);ESP.corps(c,u,E);for(const [x,t,l,s] of [[340,DC-.03,210,51],[168,1.7,130,52],[280,2.88,120,53]])MOULE.botte(c,x,u-t,l,s)};
 /* sa fin : il coule debout, par paliers, comme une coque qui se remplit ; sa cloche passe la dernière */

@@ -14,6 +14,10 @@ def pose(js,un):
     js=un(js,"VI.fils(c,FXk(k),ZF","VI.fils(c,FXk(k)+(GS.B&&u>0&&Q.valide?GS.ecart(cs,Q.valide[0]-Q.choc).x:0),ZF")
     # il encaisse le souffle du coup sans se pencher : notre esprit est devant lui
     js=un(js,"...VI.reagit(u),...((cs>0||","...(GS.B?GS.sobre(VI.reagit(u)):VI.reagit(u)),...((cs>0||")
+    # la caméra bouge à chaque image : ni les dalles cassées ni le géant figé ne se recuisent pour un zoom qui change à peine
+    js=un(js,"z=Math.max(1,Math.min(2.5,m.a));let i=0;while(i<3&&u>=ETA","z=Math.max(1,Math.min(2.5,Math.ceil(m.a*4-.01)/4));let i=0;while(i<3&&u>=ETA")
+    js=un(js,"function geant(c,k,x,y,t,o){","let FIGE=null;const fige=(k,m,f)=>{if(m==null)return f();if(!FIGE||FIGE.k!==k||m<FIGE.m)FIGE={k,d:f()};FIGE.m=m;return FIGE.d};\nfunction geant(c,k,x,y,t,o){")
+    js=un(js,"d=fin(c,s,G.B,o.px||5.4e5);","d=fige(k,mort,()=>fin(c,s,G.B,o.px||5.4e5));")
     return js
 def tot(js,un):
     # le corps du géant peut jouer avant le dernier coup (GS.T0, négatif) : il se fige à la pose où le premier l'a pris

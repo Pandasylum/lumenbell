@@ -10,6 +10,10 @@ return{I,TB:F.TF,E,noms:F.noms,contre:F.contre,cam:OM.piste(F.cam,{z:1,x:560,y:3
  /* devant tout : le coup seulement, jamais un voile */eclair:(c,u)=>{for(const [t,p,k,an,tr] of F.eclats()){const v=u-t;if(v<0||v>1||!p)continue;ESP.eclat(c,p,v,k,an,5+Math.round(t*3));if(tr)ESP.traits(c,p,v,tr,760,23+Math.round(t*7),an,2.4,['#ffd27a','#fffdf0'])}}}};
 /* des clés lisibles : piste(P0) mise en mémoire tant que la pose de départ ne change pas */
 MOULE.piste=K=>{let m={cle:null};return(u,P0)=>{const cle=Object.values(P0).filter(v=>typeof v==='number').map(v=>v.toFixed(2)).join();if(m.cle!==cle)m={cle,p:OM.piste([[-9,{}],...K],P0)};return m.p(u)}};
+/* des halos qui s'ajoutent à l'image, tous de la petite lueur cuite commune (LB.da.glow) : L = [x, y, rayon, 'r,g,b', force] */
+MOULE.lueurs=(c,...L)=>{c.save();c.globalCompositeOperation='screen';for(const l of L)LB.da.glow(c,...l);c.restore()};
+/* une marque au sol ne suit pas le géant qui recule : elle reste où il était à l'instant t */
+MOULE.la=(()=>{const L={};return(n,u,t,X)=>{if(u<t){delete L[n];return X}return L[n]==null?L[n]=X:L[n]}})();
 /* la botte qui se pose lourd : poussière d'or au ras des dalles */
 MOULE.botte=(c,x,v,l,s)=>{if(v>0&&v<1)LB.matiere.poussiere(c,x,ZE+8,v,l,l*.26,s,{n:'or',dur:1,vx:-40})};
 /* là où il est tombé, le palier s'est creusé : le fond, sombre, puis les vraies dalles arrachées qui le bordent. dev : celles de devant, par-dessus lui. Rien ne se referme.
