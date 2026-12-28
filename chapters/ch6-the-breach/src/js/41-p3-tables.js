@@ -4,7 +4,7 @@
 const P3M={souffle:63.05,lanterne:62.75,prise:66.3,rage1:72.75,rage2:70.95,rage3:70.95,ultime:72.45},
   apresM=(k,L)=>L.map(([n,t,v])=>[n,+(P3M[k]+t).toFixed(2),v,1]);
 const P3S={
-  morsure:[['gronde',1.5,.7],['elanG',1.85,.6],['elanG',2.8,.6],['gronde',3.8,.8],['lourd',4.6,1],['obsi',4.66,.8],['montee',6.05,.6,1],['obsi',6.56,.8,1]],
+  morsure:[['gronde',1.5,.7],['elanG',1.85,.6,0,1],['elanG',2.8,.6],['gronde',3.8,.8],['lourd',4.6,1],['obsi',4.66,.8],['montee',6.05,.6,1],['obsi',6.56,.8,1]],
   souffle:[['dalles',.8,.5],['dalles',1.04,.5],['gronde',1.0,.8],['boit',1.3,1],['souffle',2.4,.8],['brulot',2.85,1.2],['feu',3.0,.8],...apresM('souffle',[['feu',0,1.2],['surcharge',.36,.9],['explose',.56,1.1],['obsi',.6,1]])],
   plaques:[['gronde',.8,.9],['obsi',1.35,.6],['pluie',1.6,.7],['boit',1.9,.8],['elanG',3.7,.8,1],['obsi',4.1,1.1,1],['explose',4.12,.7,1]],
   reconnait:[['gronde',1.4,.7],['elanG',1.65,.6],['murmure',2.95,.6],['chaine',3.9,.8],['chaine',4.8,.8],['chaine',5.6,1],['montee',6.5,.8,1],['decharge',7.25,1,1]],
@@ -13,7 +13,7 @@ const P3S={
   griffes:[['chaine',1.4,.5],['elanG',1.55,.6],['elanG',2.5,.6],['montee',3.45,.6,1],['decharge',3.95,.7,1]],
   tete:[['chaine',1.4,.5],['elanG',1.55,.6],['chaine',2.8,1],['gronde',3.2,.9],['lourd',4.05,1.1],['obsi',4.1,.8],['bloc',4.12,.7],['montee',5.4,.7,1],['chaine',5.95,1,1],['decharge',6.05,1,1]],
   boit:[['chaine',1.0,.6],['boit',1.15,1],['murmure',1.4,.7],['brulot',3.0,1],['souffle',3.1,.9],['elanG',5.3,.8,1],['feu',5.7,1,1],['explose',5.72,.7,1]],
-  griffesM:[['elanG',1.55,.7],['elanG',2.45,.7],['gronde',3.4,.8],['lourd',4.15,1.1],['obsi',4.2,.9],['montee',5.55,.6,1],['decharge',6.05,.8,1]],
+  griffesM:[['elanG',1.55,.7,0,1],['elanG',2.45,.7],['gronde',3.4,.8],['lourd',4.15,1.1],['obsi',4.2,.9],['montee',5.55,.6,1],['decharge',6.05,.8,1]],
   ailes:[['ailes',1.2,.9],['ailes',2.12,1.2],['vent',2.2,1],['obsi',2.3,.6],['pluie',2.7,.7],['elanG',4.3,.7],['montee',5.3,.6,1],['decharge',5.8,.8,1]],
   retenue:[['elanG',1.55,.7],['gronde',2.8,.7],['murmure',3.7,1],['yeux',3.9,.8],['montee',6.6,.7,1],['decharge',7.15,.9,1]],
   coeur:[['yeux',1.05,1],['boit',1.2,1],['vent',1.4,.6],['brulot',3.0,1.1],['souffle',3.05,1],['elanG',5.3,.9,1],['feu',5.7,1.1,1],['explose',5.72,.9,1]],
@@ -29,11 +29,11 @@ const P3S={
 const restesP3=(et,id,i,bl)=>{const R=C6.PLANS[3].restes,L=[PLANS.un('roi',R.roi)];if(i===2)L.push(PLANS.un('armure',R.armure));if(i>0||bl>0)L.push(PLANS.un('verre',R.verre));if(i===2&&bl>0)L.push(PLANS.un('jour',R.jour));return L};
 const TAILLES3={easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]};
 TABLES[3]={sons:P3S,restes:restesP3,parties:[
-  {id:'selle',premier:'morsure',combo:TAILLES3,rages:['rage1'],facile:['rage1'],
+  {id:'selle',premier:'morsure',combo:TAILLES3,rages:['rage1'],facile:['rage1','morsure'],
     sorts:{morsure:{poids:'moyen'},souffle:{poids:'lourd',seul:1},plaques:{poids:'lourd',tient:1,seul:1},reconnait:{poids:'moyen'}}},
   {id:'terre',bl:1,repos:'reposT',premier:'griffes',combo:{easy:[[1],[1]],normal:[[1,2],[1,2]],hard:[[1,2],[1,2]]},rages:[],
     sorts:{griffes:{poids:'vif'},tete:{poids:'moyen'},boit:{poids:'lourd',tient:1,seul:1}}},
-  {id:'monstre',repos:'reposM',premier:'griffesM',combo:TAILLES3,rages:['rage2','rage3'],facile:['rage2'],fin:'ultime',
+  {id:'monstre',repos:'reposM',premier:'griffesM',combo:TAILLES3,rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
     sorts:{griffesM:{poids:'moyen'},ailes:{poids:'moyen',tient:1},retenue:{poids:'moyen'},coeur:{poids:'lourd',tient:1,seul:1},lanterne:{poids:'lourd',seul:1},prise:{poids:'lourd',seul:1,dur:1,apres:1}}}]};
 /* ---------- ses scènes (27-p1-scenes.js) : l'arrivée de Nocthrys, le dragon qui s'écrase, il lui prend tout, tout tombe ----------
    Les musiques des passages et de la fin portent en tête le silence du contre qui se termine (tue). */

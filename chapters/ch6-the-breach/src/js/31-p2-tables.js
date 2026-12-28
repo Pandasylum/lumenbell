@@ -5,7 +5,7 @@ const P2S={   /* [clé de SFX, seconde du plan, volume, 1 si seulement quand le 
   rappel:[['boit',.95,.9],['lanceC',2.02,1],['dalles',2.82,.6],['lanceC',2.9,1],['chaine',3.9,.8],['boit',4.5,1],['chaine',5.0,.7],['feu',6.4,.7,1],['elanG',6.7,.5,1]],
   traverse:[['etoffe',1.3,1],['froid',1.4,.7],['claque',2.12,.9],['etoffe',2.7,.8],['etoffe',3.45,.7],['claque',4.36,1],['elanG',5.12,.5,1]],
   couture:[['chaine',1.2,.5],['etoffe',1.9,.9],['souffle',2.05,.8],['surcharge',3.0,.8],['montee',4.0,.7,1]],
-  pierres:[['dalles',.9,1],['dalles',1.2,.8],['siffle',2.2,.6],['bloc',2.48,.8],['siffle',3.05,.6],['bloc',3.33,.8],['siffle',3.95,.7],['bloc',4.23,1.1],['fracas',5.03,.7,1]],
+  pierres:[['dalles',.9,1],['dalles',1.2,.8],['siffle',2.2,.6,0,1],['bloc',2.48,.8,0,1],['siffle',3.05,.6],['bloc',3.33,.8],['siffle',3.95,.7],['bloc',4.23,1.1],['fracas',5.03,.7,1]],
   bras:[['dalles',1.73,1],['racines',1.9,1],['dalles',2.72,.8],['etoffe',3.5,1.1],['elanG',4.6,.5,1]],
   oeil:[['claque',1.86,1],['murmure',2.6,1],['yeux',2.8,1],['elanG',6.25,.5,1]],
   rayon:[['dalles',1.3,.8],['montee',1.9,.9],['rayon',3.2,1],['decharge',3.34,.8],['feu',63.36,1,1],['explose',64.1,.9,1],['fracas',64.14,.6,1]],
@@ -19,7 +19,7 @@ const P2S={   /* [clé de SFX, seconde du plan, volume, 1 si seulement quand le 
     ['feu',10.3,.9,1],['claque',10.95,1.2,1],['lourd',10.97,1,1],['lourd',11.67,1,1],['fracas',11.81,1,1],['bloc',12.0,1,1]],
   ultime:[['grondement',1.0,1],['boit',1.3,1],['montee',1.8,.9],['rayon',4.12,1],['decharge',4.3,.9],['dalles',5.28,1],['racines',5.45,.9],['dalles',6.07,.8],['murmure',6.9,.9],['yeux',7.1,.9],['claque',9.56,1.1],['dalles',10.6,.8],['montee',11.2,1],['rayon',12.5,1.1],['decharge',12.64,.9],
     ['feu',72.66,1.1,1],['explose',73.4,.9,1],['montee',73.34,1,1],['lanceC',74.14,1.3,1],['lourd',74.62,.95,1],['tonnerre',74.64,1,1],['decharge',75.12,1.2,1],['arme',75.14,1,1],['decharge',75.46,1.2,1],['foudreC',75.74,1.1,1],['fracas',75.78,1.2,1],['dalles',75.86,1,1],['bloc',76.09,1,1],['chaine',76.94,1.1,1]]};
-const P2T={sons:P2S,facile:['rage1','rage2'],
+const P2T={sons:P2S,facile:['rage1','rage2','pierres'],
   restes:(et,id,i)=>C6.restes.roi(et,i>0,id,PLANS.un),
   parties:[
     {id:'clos',sorts:{anneau:{poids:'vif'},traverse:{poids:'moyen',tient:1},couture:{poids:'lourd',tient:1,seul:1},rappel:{poids:'lourd',tient:1,dur:1,apres:1}},
