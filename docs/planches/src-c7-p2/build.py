@@ -14,7 +14,7 @@ src=(COM/'build.py').read_text(encoding='utf-8');exec(compile(src[:src.index('js
 BANDE="const bandeC=(c,P,t,v,f,nf,tn,large)=>LB.passe.voiles(c,P,t,GAMME6(tn),v,f,nf,large);"
 PATCH={};exec(own('retouches.py'),PATCH)
 # les effets et le marteler communs, que les géants n'utilisent pas encore
-SH=list(C['geants'].SHARED);SH[SH.index('29-parfait.js'):SH.index('29-parfait.js')]=[f for f in ['29-matiere.js','29-matiere-foudre.js','29-matiere-vortex.js'] if f not in SH];SH+=[f for f in ['33-oeil.js','39-marteler.js'] if f not in SH]
+SH=list(C['geants'].SHARED);SH[SH.index('29-parfait.js'):SH.index('29-parfait.js')]=[f for f in ['29-matiere.js','29-matiere-foudre.js','29-matiere-vortex.js'] if f not in SH];SH+=[f for f in ['33-oeil.js','33-laiton.js','39-marteler.js'] if f not in SH]
 js="const PL=(()=>{'use strict';\n"+''.join((C['esprit']() if f=='28-esprit.js' else rd('shared/js/'+f))+'\n' for f in SH)
 js+="LB.lang.cur='fr';LB.motion={reduced:()=>false};LB.DA_T.max=80;LB.dpr=2;LB.contre.tient=()=>null;LB.access=Object.assign({T:{},get:()=>false},LB.access||{});\n"
 js+='\n'.join(PATCH['courbe'](rd(Q+f)) if f.endswith('kit6.js') else rd(Q+f) for f in C['C6'])+'\n'+un(rd('chapters/ch6-the-breach/src/js/11-chaine.js'),'return{maille,','return{ferL,ferP,face,champ,maille,')+'\n'+'\n'.join(un(PATCH['grand'](PATCH['premier'](C['premier']())),'return{Q,init,premier','return{filP,chev,genou,Q,init,premier') if f=='premier.js' else PATCH['sommet'](rd(Q+'src-c7-premier/'+f)) if f=='sommet.js' else rd(Q+'src-c7-premier/'+f) for f in ['kit7.js','mains.js','premier.js','sommet.js'])

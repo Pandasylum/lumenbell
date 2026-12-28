@@ -40,7 +40,12 @@ function etoffe(c,L,n,o){const r=rn(o.seed),W=o.r||'bure',U=[0];for(let i=0;i<n;
   for(let i=0;i<n;i++){const a=rang(L,U[i]),b=rang(L,U[i+1]),m=(U[i]+U[i+1])/2,v=V[i]=o.v(m)+(r()-.5)*.07,A=bz(a,0),Z=bz(a,1),F=o.f==null?.7:o.f,bas=o.bas||0,g=(d0,d1)=>lg(c,A[0],A[1],Z[0],Z[1],[[0,T(W,v+d0)],[.6,T(W,v+d1)],[1,T(W,v+d1+bas)]]),pt=o.pt?[(r()-.5)*5+(o.px||0),o.pt*(.4+r()*.9)]:null;
     bd(a,b,pt,g(-.16,-.2));bd(mel(a,b,.02),mel(a,b,.7),pt&&[pt[0]*.6,pt[1]*.6],g(-.03,-.03));bd(mel(a,b,.04),mel(a,b,.3),pt&&[pt[0]*.4,pt[1]*.3],g(.06+.08*F,.05+.1*F));
     if(F>.2){const e=mel(a,b,.04),k0=.03+r()*.2,k1=.5+r()*.45,w=o.ar||1.5;c.beginPath();for(let j=0;j<=N;j++){const q=bz(e,lp(k0,k1,j/N));j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}for(let j=N;j>=0;j--){const q=bz(e,lp(k0,k1,j/N));c.lineTo(q[0]+w*Math.sin(Math.PI*j/N),q[1])}c.fillStyle=T(W,Math.min(1,v+.22+.2*F),.9);c.fill()}}return{L,U,V}}
-const galon=(c,L,w,v,r)=>{r=r||'laiton';v=v||.5;ligne(c,L,T(r,.05),w+1.6);ligne(c,L,T(r,v),w);ligne(c,L.map(q=>[q[0]-.4,q[1]-w*.26]),T(r,v+.34),w*.34)};
+/* la dorure et les rivets sont ceux de shared (LB.laiton) : une bande de laiton usé, jamais un tube */
+let LA_;const laiton=()=>LA_||(LA_=LB.laiton(T)),galon=(c,L,w,v,r)=>laiton().filet(c,L,w,v,r),rivet=(c,x,y,r,v,m)=>laiton().rivet(c,x,y,r,v,m||'acier'),clous=(c,L,r,v)=>laiton().clous(c,L,v,r);
+/* sangle de cuir qui fait le tour d'un membre : x place, y0 à y1 d'un bord à l'autre, l largeur, k bombé */
+const sangle=(c,x,y0,y1,l,k,v,far)=>{const m=(y0+y1)/2,d=(a,b)=>`M${x+a} ${y0}Q${x+a+k} ${m} ${x+a} ${y1}L${x+b} ${y1}Q${x+b+k} ${m} ${x+b} ${y0}Z`;c.fillStyle=T('ombre',0,.7);c.fill(new Path2D(d(-1.2,l+2.4)));piece(c,d(0,l),v,{r:'corne',w:1.4,n:3,t:.5,far,ar:.45});for(const z of [1.4,l-1.4])for(let i=0;i<6;i++){const u=(i+.3)/6,a=y=>[x+z+k*2*y*(1-y),lp(y0,y1,y)];ligne(c,[a(u),a(u+.08)],T('corne',v+.3,.5),.7)}};
+/* une plaque : son ombre portée, son épaisseur, puis son dessus ; pan : le côté qui tourne le dos au jour */
+const plaq=(c,D,v,far,pan,o)=>{const p=new Path2D(D);c.save();c.translate(1.2,2.4);c.fillStyle=T('ombre',0,.6);c.fill(p);c.restore();c.save();c.translate(.4,1.1);c.fillStyle=T('acier',v+.18);c.fill(p);c.restore();piece(c,D,v,{w:2.6,n:6,t:.7,an:.15,far,ar:.7,...o,sur(){if(pan)poly(c,pan,T('acier',v-.22,.42));if(o&&o.sur)o.sur()}})};
 const fen=(c,L,w,r)=>{r=r||'acier';ligne(c,L,T(r,.01),w||2.2);ligne(c,L.map(q=>[q[0]-.5,q[1]+(w||2.2)*.8]),T(r,.86,.7),1)};
 const lueur=(c,x,y,r,a,rgb)=>{rgb=rgb||'154,92,255';LB.da.glow(c,x,y,r,rgb,a)};
 
@@ -112,4 +117,4 @@ function poing(c,x,y,a,s,o){const m=o.m||'peau',v=o.v==null?.6:o.v,k=o.k||1,G=o.
 /* coude d'un bras à deux os : pli +1 ou -1 */
 const coude=(S,H,a,b,pli)=>{const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.max(.01,Math.min(a+b-.5,Math.hypot(dx,dy))),q=Math.acos(cl((a*a+d*d-b*b)/(2*a*d)*.5+.5)*2-1),g=Math.atan2(dy,dx)+pli*q;return[S[0]+Math.cos(g)*a,S[1]+Math.sin(g)*a]};
 const osP=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);return{at,d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`}};
-return{R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,fen,lueur,chaineT,ruban,tent,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();
+return{R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,rivet,clous,sangle,plaq,fen,lueur,chaineT,ruban,tent,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();

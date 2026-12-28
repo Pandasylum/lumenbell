@@ -44,6 +44,7 @@ js/32-ailes.js
 js/33-volume.js
 js/33-bois.js
 js/33-objets.js
+js/33-laiton.js
 js/33-bati.js
 js/33-oeil.js
 js/33-facade.js

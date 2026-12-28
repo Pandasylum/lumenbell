@@ -1,7 +1,7 @@
 /* Vharos, du Doyen au Roi Spectral. Il regarde à gauche, origine au sol entre les pieds. Même visage à tous les stades.
    Règle de Kevin (22 déc.) : rien n'entre en lui. Il cède à l'Umbryn, la transformation est voulue : elle part du cœur et monte, et c'est lui qui ouvre son armure.
    doyen : P1. roi(ouv) : P2, ouv 0 armure close, 1 armure ouverte (tout ce qui est entre les deux se joue aussi, pour la scène). */
-const VH=(()=>{const {T,P,piece,cale,pose,bz,etoffe,galon,fen,lueur,tent,oeil,cligne,tic,chaine,lanterne,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,ligne,brise,ruban,chaineT}=K6;
+const VH=(()=>{const {T,P,piece,cale,pose,bz,etoffe,galon,rivet,clous,sangle,plaq,fen,lueur,tent,oeil,cligne,tic,chaine,lanterne,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,ligne,brise,ruban,chaineT}=K6;
 const Q={};
 /* ---------- tête ---------- base du cou à l'origine, haut du crâne à -64 */
 const VIS='M-20 -39Q-22 -52 -11 -60Q4 -68 17 -58Q26 -48 22 -32Q19 -18 9 -8Q-1 -1 -11 -4Q-18 -7 -17.500 -13Q-20 -15.5 -17 -19Q-19 -18.5 -24 -18Q-27.5 -21 -24.5 -28Q-21 -33 -20 -39Z';
@@ -96,7 +96,7 @@ const moitie=g=>cale(150,140,75,265,c=>{const z=DENTS.map(q=>q.slice()),K=new Pa
   /* corps élargi jusqu'à la tranche */piece(c,g<0?CG.replace('M0 -246L','M9 -246L').replace('0 -146Z','9 -146Z'):CD.replace('M0 -246L','M-9 -246L').replace('0 -146Z','-9 -146Z'),g<0?.52:.36,{w:7,n:6});
   /* côtes de fer martelées */for(let i=0;i<5;i++){const y=-232+i*16,w=(g<0?-1:1)*(54-i*5);fen(c,[[w,y-3],[w*.55,y+6],[w*.12,y+3]],2.6);ligne(c,[[w*.94,y+2.500],[w*.55,y+10.500],[w*.16,y+7.500]],T('acier',g<0?.92:.6,.6),1.300)}
   c.restore();for(let i=0;i<z.length-1;i++)brise(c,[z[i],z[i+1]].map(q=>[q[0]+(g<0?-1:1)*.9,q[1]]),T('acier',g<0?.3:.94,.95),1.5);
-  /* rivets d'étole */for(let i=0;i<4;i++){const x=(g<0?-1:1)*(16+i%2*3),y=-226+i*18;c.fillStyle=T('laiton',.05);c.beginPath();c.arc(x+.6,y+.8,2.9,0,TAU);c.fill();c.fillStyle=T('laiton',.62);c.beginPath();c.arc(x,y,2.100,0,TAU);c.fill()}},2.2);
+  /* rivets d'étole */clous(c,[0,1,2,3].map(i=>[(g<0?-1:1)*(16+i%2*3),-226+i*18]),2.300,.58)},2.2);
 const bassin=bl=>cale(150,200,70,170,c=>{
   /* robe du Doyen en lambeaux, le bas se dissout */
   etoffe(c,[[[-34,-156],[-40,-118],[-34,-80],[-44,-30]],[[-10,-154],[-14,-110],[-6,-70],[-12,-14]],[[14,-154],[18,-110],[10,-70],[16,-6]],[[36,-156],[46,-118],[42,-80],[58,-38]]],10,{seed:19,v:u=>.5-.24*u,pt:26,f:.8,ar:1.7});
@@ -109,7 +109,7 @@ const bassin=bl=>cale(150,200,70,170,c=>{
   piece(c,'M-14 4Q-2 -2 10 4L9 40Q-2 48 -14 40Z',v+.02,{...o,w:2.600});fen(c,[[-13,28],[-2,34],[9,28]],1.500);
   piece(c,'M-13 62Q-4 56 9 62Q12 88 5 118L-5 120Q-14 92 -13 62Z',v+.02,{...o,w:2.600,n:5});ligne(c,[[-6,72],[-6,94],[-2,114]],T('acier',Math.min(1,v+.42),.7),1.200);
   piece(c,'M-6 114L6 114Q9 124 4 142Q1 152 -3 146Q-9 128 -6 114Z',v+.04,{...o,w:2});fen(c,[[-7,124],[0,128],[6,124]],1.300);fen(c,[[-6,132],[0,136],[5,132]],1.300);galon(c,[[-6,115],[0,118],[6,115]],1.500,far?.3:.46);
-  piece(c,'M-18 58Q-17 46 -4 45Q10 47 12 58Q9 71 -4 72Q-17 70 -18 58Z',v+.1,{...o,w:3});if(!far)piece(c,'M-16 57L-29 51L-15 64Z',v+.12,{...o,w:1.400,n:2});c.fillStyle=T('laiton',far?.36:.55);c.beginPath();c.arc(-4,58,2.500,0,TAU);c.fill()},2.2);
+  piece(c,'M-18 58Q-17 46 -4 45Q10 47 12 58Q9 71 -4 72Q-17 70 -18 58Z',v+.1,{...o,w:3});if(!far)piece(c,'M-16 57L-29 51L-15 64Z',v+.12,{...o,w:1.400,n:2});rivet(c,-4,58,2.500,far?.36:.55)},2.2);
 /* l'autre pan de la robe, vu de l'intérieur : derrière les jambes, dans l'ombre */const dosR=()=>cale(130,150,60,162,c=>etoffe(c,[[[-32,-152],[-36,-118],[-32,-86],[-38,-52]],[[-8,-152],[-10,-114],[-4,-80],[-6,-40]],[[14,-152],[17,-114],[14,-80],[20,-46]],[[34,-152],[42,-118],[40,-86],[50,-58]]],8,{seed:23,v:u=>.14-.05*u,pt:16,f:.25,ar:.8}),2.2);
 /* épaulière : trois lames relevées en griffes */
 /* l'épaulière éclatée : tout le coin a sauté avec la grande pointe. On voit l'épaisseur du fer, puis l'épaule, chair et braise */
@@ -125,9 +125,15 @@ const epaule=(far,bl)=>cale(120,170,60,90,c=>{const v=far?.36:.54,o={far,t:.6};f
 /* haut col de fer, derrière la tête */const colH=()=>cale(140,120,70,335,c=>{for(const [d,v] of [['M20 -240Q56 -254 62 -312Q40 -290 22 -286Z',.26],['M-26 -240Q-52 -252 -56 -288Q-38 -276 -24 -272Z',.34],['M-26 -242Q-30 -280 -14 -300Q0 -290 6 -296Q26 -300 40 -326Q42 -270 34 -240Z',.3]])piece(c,d,v,{w:4});for(const L of [[[24,-246],[36,-280],[39,-318]],[[4,-250],[8,-276],[8,-294]],[[-16,-250],[-18,-276],[-14,-296]]])fen(c,L,2);galon(c,[[40,-324],[26,-300],[6,-295]],1.600,.4)},2.2);
 const gorg=()=>cale(110,50,55,270,c=>{piece(c,'M-42 -250Q-10 -240 40 -254L34 -238Q0 -222 -36 -236Z',.46,{w:2.4});galon(c,[[-37,-237],[0,-225],[34,-239]],1.800,.5)},2.2);
 /* bras d'armure : cuit une fois à longueur 60, étiré à la pose */
-const osA=far=>cale(110,50,20,25,c=>{const v=far?.38:.52;piece(c,'M-8 -13Q24 -19 62 -11L62 11Q24 18 -8 13Z',v,{w:3,n:5,far,t:.6});for(const x of [18,34,50])fen(c,[[x,-12],[x+4,0],[x,12]],1.700);ligne(c,[[2,-7],[30,-9],[58,-6]],T('acier',.95,.7),1.300)},2.2);
-const osB=far=>cale(120,60,24,30,c=>{const v=far?.4:.55;piece(c,'M-8 -14Q26 -21 64 -9L64 9Q26 19 -8 14Z',v,{w:3,n:5,far,t:.6});galon(c,[[60,-9.500],[63,0],[60,9.500]],1.900,.46);piece(c,'M10 -14Q22 -30 46 -40Q38 -22 40 -12Z',v+.06,{w:2,far});
-  piece(c,'M-15 0Q-14 -17 2 -17Q17 -15 17 0Q15 16 1 17Q-14 15 -15 0Z',v+.08,{w:3,far});c.fillStyle=T('laiton',.55);c.beginPath();c.arc(0,0,2.800,0,TAU);c.fill()},2.2);
+/* le bras d'armure du Roi, x le long du membre, -y dehors : une plaque à arête sur du cuir, une lame qui glisse vers le coude */
+const osA=far=>cale(110,56,20,28,c=>{const v=far?.36:.5;piece(c,'M-8 -12Q24 -15 64 -10L64 10Q24 15 -8 12Z',v-.18,{r:'corne',w:3,n:4,far,t:.5});plaq(c,'M46 -11.500Q56 -13 63 -11Q67 0 63 11Q56 13.500 46 12Z',v-.04,far,[[42,2],[70,1],[70,16],[42,16]],{w:1.800});
+  plaq(c,'M-7 -13.500Q22 -19 50 -13Q55 0 50 13Q22 18.500 -7 13Q-3 0 -7 -13.500Z',v,far,[[-10,3],[24,4],[56,2],[56,20],[-10,20]],{sur(){ligne(c,[[-4,-2],[24,-4],[51,-2]],T('acier',v+.32,.65),1);ligne(c,[[46.500,-13],[51,0],[46.500,13]],T('acier',v-.3,.8),1.200);for(const [a,b] of [[[14,5],[20,9]],[[31,-10],[35,-6]]])ligne(c,[a,b],T('acier',.04,.8),1.200)}});for(const y of [-9,9])rivet(c,40,y,1.500,v+.1)},2.4);
+/* le canon d'avant-bras, sa lame dehors, et la cubitière : deux lames, l'aile du pli, la coque à arête */
+const osB=far=>cale(120,64,26,42,c=>{const v=far?.38:.52;piece(c,'M-8 -11Q26 -14 64 -7.500L64 7.500Q26 14 -8 11Z',v-.18,{r:'corne',w:3,n:4,far,t:.5});plaq(c,'M12 -12Q23 -28 47 -39Q39 -22 41 -10Z',v+.04,far,[[24,-12],[47,-39],[41,-10]],{w:1.800});
+  plaq(c,'M8 -14Q24 -18.500 40 -13.500Q52 -10 63 -10.500Q66.500 0 63 10.500Q52 9.500 40 12.500Q24 17 8 13.500Q4 0 8 -14Z',v,far,[[4,3],[30,4],[68,2],[68,18],[4,18]],{sur(){ligne(c,[[8,-2],[30,-3.500],[62,-1.500]],T('acier',v+.32,.65),1);ligne(c,[[57,-10],[60,0],[57,10]],T('acier',.05,.8),1.200);ligne(c,[[30,8],[37,5]],T('acier',.04,.8),1.200)}});sangle(c,44,1,12.500,4.500,1,far?.26:.4,far);rivet(c,46.500,.5,1.500,v+.1);
+  for(const x of [9,-9]){const s=Math.sign(x);plaq(c,`M${x-s*8} -13L${x+s*2} -12.500Q${x+s*7} 0 ${x+s*2} 12L${x-s*8} 12.500Z`,v-.05,far,[[x-10,2],[x+10,2],[x+10,16],[x-10,16]],{w:1.800})}
+  plaq(c,'M-7 4Q-13 13 -7 18.500Q0 21.500 7 18.500Q13 13 7 4Z',v-.04,far,[[0,4],[14,4],[14,22],[0,22]],{w:1.800,sur(){for(const x of [-7,0,7])ligne(c,[[x*.45,8],[x,18]],T('acier',v-.3,.85),1.100)}});
+  plaq(c,'M-12.500 8Q0 12.500 12.500 8Q15 -2 10.500 -11Q5 -18.500 0 -20.500Q-6 -18 -11 -11Q-15 -2 -12.500 8Z',v+.06,far,[[0,10],[16,9],[15,-12],[0,-21],[3,-5]],{w:2.200,sur(){ligne(c,[[0,10],[2,-5],[0,-20]],T('acier',v+.4,.8),1.100);for(const s of [-1,1])ligne(c,[[s*10.500,7],[s*11,-2],[s*6.500,-11]],T('acier',.05,.75),1.100)}});rivet(c,0,6,2.200,v+.12)},2.4);
 const os=(c,L,A,Z,w)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1]);pose(c,L,A[0],A[1],Math.atan2(Z[1]-A[1],Z[0]-A[0]),l/62,w||1)};
 /* l'épaulière suit le bras : ses lames restent dans l'axe, le bras en sort toujours. r : angle du bras au repos */const suit=(S,E,r)=>{const a=Math.atan2(E[1]-S[1],E[0]-S[0])-r,d=Math.atan2(Math.sin(a),Math.cos(a));return Math.max(-.85,Math.min(.85,d*.62))};
 /* cape : longues langues d'étoffe noires, bord violet */
