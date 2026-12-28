@@ -29,7 +29,7 @@ const SPELLS={
 };
 /* ---------- planification d'une série : sorts mis bout à bout sur la grille, plancher et garde-fou respectés (jamais d'impact supprimé) ---------- */
 function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P1.guard.hard:P1.guard.normal,items=[];let prev=null,minSp=1e9;
-  for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&nm==='roses');sp.nm=nm;
+  for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'));sp.nm=nm;
     const first=Math.min(...sp.th.map(x=>x.dt-(S.ph===3&&x.g==='pass'?x.w:0))),last=Math.max(...sp.th.map(x=>x.dt));let start=0;
     if(prev){const vv=prev.kind==='vill'&&sp.kind==='vill',mixed=(prev.kind==='vill')!==(sp.kind==='vill');
       start=Math.max(prev.start,ceilG(prev.last+(vv?P1.gap:Math.max(fl,mixed?gd:0))-first))}

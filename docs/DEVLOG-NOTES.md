@@ -666,3 +666,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · Les chaînes : la même dans les sept chapitres, maillons en volume enfilés les uns dans les autres, scellées ou munies d'un croc.
 
 - Tests plus rapides (CI) : rien ne change pour le joueur.
+- 28 déc. 2026 · Facile : les attaques sont plus courtes, deux gestes au plus, trois en fureur, quatre au dernier assaut. En Normal et Difficile, deux derniers assauts interminables sont raccourcis.

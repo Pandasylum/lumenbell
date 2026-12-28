@@ -4,7 +4,8 @@
 Object.assign(SPELLS,{
   marcheur(dk){const c=P2.marcheur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P2.gap*(i+1),lead:P2.walk,i})}return{th:o,kind:'vill',cn:'liens'}},
   vfinal(dk){return{th:[{k:'vill',g:'rel',dt:P2.gap,lead:P2.walk,i:0}],kind:'vill',cn:'onde'}},
-  fouet(dk){const c=P2.fouet;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
+  fouet(dk,fin){   /* fin : au dernier assaut en Normal, ses deux fouets perdent un coup (8 coups au plus) */
+    const c=P2.fouet;return{th:c.hit.slice(0,fin&&dk==='normal'?2:c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
   racine(dk){const c=P2.racine;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'racine',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'pluie'}},
   /* Boule : la chaîne traverse (tenir jusqu'à la fin du passage), rappelée vers le haut, relancée au ras du sol : on relâche à l'impact comme pour un villageois. Difficile : Relâche piégée, un tap à trap entre les deux */
   boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));c.contact.forEach((t,j)=>o.push({k:'ball',g:'rel',dt:t,lead:t,j,vtx:1,from:t-c.tenue[dk],sig:TENIR.sig}));
