@@ -139,7 +139,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   const choc=(t,t0,d,hold)=>{const u=t-t0,h=hold==null?.2:hold;if(u<0)return 0;if(u<.08)return u/.08;if(u<.08+h)return 1;return Math.pow(1-cl((u-.08-h)/d),2)};
   LB.watcherChoc=choc;
   /* son bâton seul, sans lui (Hub, fin « Porter ») : sb le talon, st le haut du fût ; o.lamp 0 = éteinte, false = décrochée, o.sw balancement. Rend le centre de la lanterne */
-  LB.watcherBaton=(c,sb,st,t,o)=>{clk=t;return hampe(c,sb,st,o.glow||0,o.lanternCol||W.lantern.idle,o.sw||0,o.lamp==null?1:o.lamp)};
+  LB.watcherBaton=(c,sb,st,t,o)=>{clk=t;return hampe(c,sb,st,o.glow||0,o.lanternCol||W.lantern.idle,o.sw||0,o.lamp==null?1:o.lamp,/* de 1 à -1 : la crosse tourne sur elle-même */o.vir)};
   const A0=()=>Object.assign({},Z0);
   /* repos vivant : respiration, regard, cape, hampe, lanterne, flamme, éclat de visière */
   function idleA(t){const o=A0(),r=Math.sin(t*2.9),L=W.idle.loop,tt=((t%L)+L)%L;
@@ -414,7 +414,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.fillStyle=grad(c,'cloche3',()=>lin(c,-6,0,6,0,[[0,'#8a5a2c'],[.4,'#e2b05c'],[.65,'#ffe7a8'],[1,'#b07c3e']]));c.fill(Pd('M-3.8 10C-3.6 1.6 3.6 1.6 3.8 10L6 12.8H-6Z'));tr(c,'M-6 12.8H6','#5c381f',1);tr(c,'M-3.9 9.2H3.9','rgba(92,56,31,.7)',.7);
     c.fillStyle='#4a2f22';c.beginPath();c.arc(Math.sin(clk*W.bell.f*.62-.9)*(rm?0:1.6),14,1.5,0,6.283);c.fill();c.restore()};
   /* bâton : bois torsadé, talon ferré, prise de cuir croisé, crosse de laiton qui porte la lanterne ; sb = talon, st = centre de la lumière */
-  function hampe(c,sb,st,gl,col,sw,lamp){
+  function hampe(c,sb,st,gl,col,sw,lamp,vir){
     const a=Math.atan2(st[1]-sb[1],st[0]-sb[0]),L=Math.hypot(st[0]-sb[0],st[1]-sb[1]),lp=lamp==null?1:Math.min(1,lamp);
     c.save();c.translate(st[0],st[1]);c.rotate(a+PI/2);c.lineCap='round';c.lineJoin='round';
     const cr='M0 50C0 37 -20 34 -20.6 10C-21 -14 -15 -33 -2.4 -35.4C3 -36 4.4 -32 1.4 -30.6';
@@ -428,7 +428,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     const bg=(y,h,w)=>{c.fillStyle='#7a4d2a';c.fillRect(-w,y,2*w,h);c.fillStyle='#d9a656';c.fillRect(-w*.2,y,w*1.1,h);c.fillStyle='#ffe7a8';c.fillRect(w*.3,y,w*.35,h)};bg(g0-1,3,4);bg(g1-2,3,4);bg(48,5,3.6);bg(L-12,3,3.8);
     c.fillStyle='#b98542';c.fill(new Path2D('M-3.4 '+(L-9)+'H3.4L2.4 '+(L-3)+'L0 '+(L+1.6)+'L-2.4 '+(L-3)+'Z'));c.fillStyle='rgba(255,231,168,.8)';c.fillRect(.6,L-9,1.2,6.4);
     /* crosse : son dos est du côté de l'adversaire, le visage reste dégagé ; bâton couché, elle tourne et passe au-dessus de la lanterne */
-    c.save();c.scale(-1+2*ez((Math.abs(nr(a+PI/2))-.55)/.6),1);
+    c.save();c.scale((-1+2*ez((Math.abs(nr(a+PI/2))-.55)/.6))*(vir==null?1:vir),1);
     tr(c,cr,'#4b2c1b',5);tr(c,cr,'#b98542',3.4);c.save();c.translate(.8,.5);tr(c,cr,'rgba(255,231,168,'+(.45+.45*lp)+')',1.1);c.restore();
     /* feuilles de laiton sur la crosse */
     for(const [d,f] of[['M-19.6 22Q-28 18 -27.4 7Q-21.6 11 -20.6 18Z','#a06c34'],['M-20.8 -4Q-29 -10 -26 -20Q-20.4 -15 -20 -8Z','#c79350'],['M-9 38Q-20 41 -25 33Q-17 29.6 -11.6 34Z','#c79350'],['M-13.6 -28.6Q-17 -37.4 -9 -42.6Q-7 -36.4 -9.6 -31.6Z','#d9a656']]){c.fillStyle=f;c.fill(Pd(d));tr(c,d,'rgba(75,44,27,.7)',.7)}
