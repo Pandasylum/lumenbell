@@ -71,8 +71,6 @@ function eclat(c,L,m,v,o){o=o||{};const n=L.length,lx=-.62,ly=-.78,r=o.r||'obs';
   /* reflet de verre */if(o.ref!==0){const a=L[0],b=L[1];c.fillStyle=T(r,.9,.32);c.beginPath();c.moveTo(lp(a[0],m[0],.25),lp(a[1],m[1],.25));c.lineTo(lp(b[0],m[0],.35),lp(b[1],m[1],.35));c.lineTo(lp(b[0],m[0],.6),lp(b[1],m[1],.6));c.closePath();c.fill()}}
 /* blessure : fêlure sombre où luit l'Umbryn */
 const fis=(c,L,w,k)=>k===0?brise(c,L,T('ombre',0),w||2.4):BL.fente(c,L,(w||2.4)*.95);
-/* chaîne le long d'une courbe de Bézier, s taille d'un maillon */
-function chaine(c,L,s,n,v){v=v||.45;for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),b=bz(L,Math.max(0,u-.02)),a=Math.atan2(q[1]-b[1],q[0]-b[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.03,0],[s*.38,v,0],[s*.12,v+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
 /* lanterne de l'ordre, lumière violette qui bat ; k 0 (vide) à 1. (x,y) : anneau, elle pend dessous */
 function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);c.rotate(o.a||0);c.scale(s,s);c.translate(0,31);
   if(k>0&&o.halo!==0){lueur(c,0,1,62,.62*k)}
@@ -81,7 +79,7 @@ function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);
   /* cas 1 : le verre étoilé ; 2 : une vitre manque */if(o.cas){c.save();c.clip(v);if(o.cas>1){poly(c,[[-10,-9],[-3.500,-9],[-5.200,-2],[-3.600,2],[-6.500,6],[-9.500,1]],T('ombre',.03));ligne(c,[[-3.500,-9],[-5.200,-2],[-3.600,2],[-6.500,6],[-9.500,1]],'#fff',.9)}const I=[3,-1];for(const L of [[[9,-8]],[[1,-9]],[[9,3]],[[5,6],[4,12]],[[-3,3],[-5,11]],[[-3,-4]]])ligne(c,[I,...L],T('lum',.95,.8),.6);ligne(c,[[6.500,-5],[2,-6],[-.5,-2],[.5,2],[4,3],[6.700,.8]],T('lum',.95,.45),.5);c.restore()}
   const m=(d,w,z)=>{c.strokeStyle=T('fer',z);c.lineWidth=w;c.lineCap='round';c.stroke(P(d))};m('M-10.6 -9L-8.8 12M10.6 -9L8.8 12',1.9,.2);m('M-4.9 -9L-4.2 12.4M4.9 -9L4.2 12.4',1.2,.3);m('M-10.9 -8L-9 11.6',.8,.85);
   for(const d of ['M-14 -8.6Q-8.6 -11.6 -6.2 -17.4L6.2 -17.4Q8.6 -11.6 14 -8.6Q0 -5.6 -14 -8.6Z','M-6.8 -17Q-3 -20.6 -1.6 -26L1.6 -26Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.4Q0 14.4 10.6 11.4L8 16.4Q0 18.8 -8 16.4Z']){const p=P(d);c.fillStyle=T('laiton',.42);c.fill(p);c.save();c.clip(p);c.fillStyle=T('laiton',.76);c.fillRect(-14,-27,11,46);c.fillStyle=T('laiton',.16);c.fillRect(5,-27,12,46);c.restore()}
-  m('M-14 -8.6Q0 -5.4 14 -8.6',1.2,.8);c.strokeStyle=T('laiton',.6);c.lineWidth=1.9;c.beginPath();c.arc(0,-30,3.6,0,TAU);c.stroke();c.restore()}
+  m('M-14 -8.6Q0 -5.4 14 -8.6',1.2,.8);LB.anse(c,LB.chaine.de(T("laiton",.42),T("laiton",.92)),8.6,-11.6,-33.4,2,.55);c.restore()}
 
 /* ---------- mains ---------- poignet à l'origine, x vers les doigts ; on voit le dos. s=1 : pouce côté +y, s=-1 : côté -y.
    Doigts en trois phalanges, dessinés de la griffe vers la jointure ; m : matière, g : matière des griffes, L : longueur des doigts, G : griffes, ep : épaisseur */
@@ -102,4 +100,4 @@ function poing(c,x,y,a,s,o){const m=o.m||'peau',v=o.v==null?.6:o.v,k=o.k||1,G=o.
 /* coude d'un bras à deux os : pli +1 ou -1 */
 const coude=(S,H,a,b,pli)=>{const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.max(.01,Math.min(a+b-.5,Math.hypot(dx,dy))),q=Math.acos(cl((a*a+d*d-b*b)/(2*a*d)*.5+.5)*2-1),g=Math.atan2(dy,dx)+pli*q;return[S[0]+Math.cos(g)*a,S[1]+Math.sin(g)*a]};
 const osP=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);return{at,d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`}};
-return{R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,fen,lueur,chaineT,ruban,tent,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();
+return{R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,fen,lueur,chaineT,ruban,tent,oeil,cligne,tic,fis,eclat,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();

@@ -1,6 +1,6 @@
 /* ---------- les lointains peints, communs : crêtes de montagne sous la neige, nuées sans trait, mer de nuages, et la plaine de neige grise de la tour V
    (dernier plan du Chapitre IV, premier plan du Chapitre V : un seul dessin) ---------- */
-{const {TAU,lp,rn,poly,css,ramp}=LB.vol,lg=LB.da.lg,B=LB.da.brush;
+{const {TAU,cl,lp,rn,poly,css,ramp}=LB.vol,ton=LB.pierre.ton,line=LB.pierre.line,lg=LB.da.lg,B=LB.da.brush;
 const T=(r,v,a)=>css(ramp(LB.vol.R5[r],v),a==null?1:a);
 const lisse=(c,P,ferme)=>{const n=P.length;c.beginPath();if(ferme){c.moveTo((P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2);for(let i=0;i<n;i++){const q=P[(i+1)%n];c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+q[0])/2,(P[i][1]+q[1])/2)}c.closePath()}
   else{c.moveTo(P[0][0],P[0][1]);for(let i=1;i<n-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[n-1][0],P[n-1][1])}};
@@ -11,6 +11,16 @@ const grain=(c,n,f,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<n;i++){con
 const ombre=LB.vol.ombre5;
 /* une ligne de crête enneigée de x0 à x1, à la hauteur y ; v ton, h relief, yb bas ; R : d'autres tons que la pierre du Chapitre V */
 function crete(c,x0,x1,y,v,s,yb,h,R){const K=(r,v,a)=>R?css(ramp(R,v),a==null?1:a):T(r,v,a);const r=rn(s),q=onde(r),L=[];for(let x=x0;x<=x1;x+=9)L.push([x,y+(Math.sin(x*.021+s)*13-9*Math.abs(q(x*.02))-3*q(x*.09))*(h||1)]);const S=[[x0,yb],...L,[x1,yb]];poly(c,S,lg(c,0,y-22,0,y+44,[[0,K('pierre',v)],[.5,K('pierre',v+.08)],[1,K('pierre',v+.24)]]));c.save();c.clip(forme(S));for(let i=1;i<L.length-1;i++){const [a,b]=[L[i],L[i+1]];if(b[1]<a[1]-.3||r()<.25)poly(c,[a,b,[b[0]-2-5*r(),b[1]+6+9*r()],[a[0]-4*r(),a[1]+4+6*r()]],K('cendre',.96,.16+.24*r()))}for(let i=0;i<(x1-x0)/14.2;i++){const x=x0+(x1-x0-2)*r(),Y=y+4+34*r(),l=6+16*r();poly(c,[[x-l,Y+3],[x,Y-1.5],[x+l*.7,Y+2.5],[x,Y+4]],K(r()<.5?'cendre':'pierre',r()<.5?.92:v-.08,.3))}c.restore();}
+/* un mont isolé (pont et village du Chapitre I, cimes du Chapitre IV) : des arêtes et des ravins en éventail depuis la cime, brisés en facettes ; claires quand elles regardent la lune L, la neige tient sur le haut et descend dans les ravins.
+   C : {sh, mo, lit} la roche, {ns, nm6, nl} la neige (ombre, moyen, clair, en #hex), rim le fil de lune ; ne : jusqu'où descend la neige (0 à 1) ; loin : 1 = un petit mont peint en plus gros pans */
+function mont(c,x,y,w,h,seed,L,C,ne,loin){const P_=loin&&w<=130,q=rn(seed*31+7),n=w>300?13:P_?9:11,M=P_?8:13,ton=LB.pierre.ton,line=LB.pierre.line,cl=v=>v<0?0:v>1?1:v,d=L[0]>x?1:-1,A=[],pr=[C.sh,C.mo,C.lit],pn=[C.ns,C.nm6,C.nl];
+  const am=[];for(let i=0;i<n;i++){const bord=i===0||i===n-1,u=bord?i/(n-1)*2-1:(i+(q()-.5)*.8)/(n-1)*2-1,S=[],b=q()*1.2-.6;let z=0;am.push(.4+q());for(let j=0;j<=M;j++){const t=j/M;z+=(q()-.5)*(bord?.12:.5)*w/n*(j?1:0);S.push([x+u*w*.5*Math.pow(t,.94)+(bord?z*1.1:z*1.5)+(i%2?0:b*w/n*t),y+h*t+(j?(q()-.5)*h*.035:0)+(i%2?h*.03*Math.min(1,t*4):0)])}A.push(S)}
+  const f=new Path2D();[...A[0],...A[n-1].slice().reverse()].forEach((p,i)=>i?f.lineTo(...p):f.moveTo(...p));f.closePath();c.save();c.fillStyle=C.mo;c.fill(f);c.clip(f);
+  for(let i=0;i<n-1;i++){const P=A[i],D=A[i+1],u=(i+.5)/(n-1)*2-1,s=(i%2?-1:1)*d;   /* le côté du ravin qui regarde la lune */
+    for(let j=0;j<M;j++){const t=(j+.5)/M,a=P[j],b=D[j],g=D[j+1],e=P[j+1],k0=.46+.2*am[i]*s*(1-.45*t)+.3*Math.max(-.8,Math.min(.8,u*d*2.2)),v=(q()-.5)*.26,m=q()<.5,F=(p,k,dt)=>{const nv=t+dt<ne*(.72+.5*am[i])+(q()-.5)*.1+(s<0?.08:-.05),o=ton(nv?pn:pr,cl(nv?k+.14:k));poly(c,p,o);c.strokeStyle=o;c.lineWidth=.6;c.stroke()};
+      if(m){F([a,b,g],k0+v,-.02);F([a,g,e],k0-v*.7,.02)}else{F([a,b,e],k0+v,-.02);F([b,g,e],k0-v*.7,.02)}
+      if(q()<.4){const U=.2+.5*q(),X=lp(a[0],b[0],U),Y=lp(a[1],e[1],q()),l=w*(.012+.02*q());poly(c,[[X,Y],[X+l,Y+l*.5],[X+l*.3,Y+l*1.5]],ton(t<ne-.06&&q()<.6?pn:pr,cl(k0+(q()<.5?.2:-.2))))}}}
+  c.restore();const R=d>0?A[n-1]:A[0];c.lineCap='round';for(let j=0;j<M*.75;j++){c.globalAlpha=(1-j/M)*.8;line(c,[R[j],R[j+1]],C.rim,1.2)}c.globalAlpha=1}
 /* une chaîne de montagnes de x0 à x1, pied à la hauteur y : chaque mont a son arête, un versant au jour (côté g : 1 à droite), un versant à l'ombre, sa neige dans les couloirs ; le pied se perd dans l'air. h hauteur des plus hauts, R tons (du sombre au clair), n combien, a force du modelé */
 function monts(c,x0,x1,y,h,seed,R,o){o=o||{};const r=rn(seed),W=x1-x0,n=o.n||Math.max(4,Math.round(W/(h*1.5))),a=o.a==null?1:o.a,K=(v,al)=>css(ramp(R,Math.max(0,Math.min(1,v))),al==null?1:al),M=[],g0=o.g||1;for(let i=0;i<n;i++)M.push([x0+W*(i+.2+.6*r())/n,h*(.42+.58*Math.pow(r(),.8)),0]);M.sort((p,q)=>q[1]-p[1]);
   /* bord cassé d'un point à l'autre, de moins en moins fort */const bord=(A,Z,e,m)=>{let L=[A,Z];for(let k=0;k<m;k++){const N=[];for(let i=0;i<L.length-1;i++){const p=L[i],q=L[i+1],l=Math.hypot(q[0]-p[0],q[1]-p[1]),d=(r()-.5)*e*l;N.push(p,[(p[0]+q[0])/2+d*.5,(p[1]+q[1])/2+d])}N.push(L[L.length-1]);L=N;e*=.86}return L};
@@ -26,6 +36,15 @@ function nues(c,x,y,w,h,seed,t0,t1,al,fd){const r=rn(seed),N=[],mx=w*.16,my=h*.9
     g.globalCompositeOperation='source-atop';B(g,null,[x-mx,y-h*.3,w+2*mx,h*.8],26,'rgba('+t0+',.14)',seed+3,-.05,w*.16,h*.07);B(g,null,[x-mx,y+h*.2,w+2*mx,h*.6],22,'rgba('+t1+',.2)',seed+5,-.04,w*.2,h*.08);
     g.globalCompositeOperation='destination-out';g.fillStyle=lg(g,0,y+h*.22,0,y+h*.82,[[0,'rgba(0,0,0,0)'],[1,'#000']]);g.fillRect(x-mx,y+h*.2,w+2*mx,h*2);for(let i=0;i<16;i++){const X=x+w*r(),Y=y+h*(.5+.34*r()),l=w*(.05+.12*r()),e=h*(.03+.05*r());lisse(g,[[X-l,Y],[X,Y-e],[X+l,Y-e*.3],[X+l*.3,Y+e]],1);g.fillStyle='rgba(0,0,0,.35)';g.fill()}},{jet:true,k:1.5});
   c.save();c.globalAlpha=al;c.drawImage(L0,x-mx,y-my,w+2*mx,h+2*my);c.restore()}
+/* un rocher qui sort de la brume, sous une tour : un cône bosselé, taillé en facettes que la lune éclaire selon leur pente ; des ravins, des gradins, le pied perdu dans fond.
+   o : {seed, w, h, y, side, R, fond, n} ; même place et même carrure que LB.vol.piton */
+function rocher(c,o){const q=LB.fx.rnd(o.seed*37+11),{w,h,y,R}=o,s=o.side,N=(o.n||9)*2+4,M=9,P=[],pli=[];for(let i=0;i<=N;i++)pli.push((i%3===0?-.13:i%3===1?.12:.02)+(q()-.5)*.13);
+  for(let j=0;j<=M;j++){const t=j/M,L=[],g=.05*((j*5%3)-1);for(let i=0;i<=N;i++){const a=(i/N-.5)*Math.PI*1.04,r=w*(.97+.8*Math.pow(t,1.15)+pli[i]*(.35+t)+(j?g+(q()-.5)*.11:0)),z=Math.cos(a)*r;L.push([Math.sin(a)*r+(q()-.5)*w*.05,y+t*h+z*.13+(j&&j<M?(q()-.5)*h*.06:0),z])}P.push(L)}
+  poly(c,[...P.map(l=>l[0]),...P[M],...P.map(l=>l[N]).reverse()],css(ramp(R,.16)));poly(c,[...P[0],[w*.9,y-2],[0,y-w*.12],[-w*.9,y-2]],css(ramp(R,.5)));
+  const l=[s*.86,-.42,.28],F=(a,b,d,t)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const m=Math.hypot(...n)||1,k=n[2]<0?-1/m:1/m,e=Math.max(0,(n[0]*l[0]+n[1]*l[1]+n[2]*l[2])*k),o2=css(ramp(R,.13+.56*Math.pow(e,1.15)+(q()-.5)*.06-.08*t));poly(c,[a,b,d],o2);c.strokeStyle=o2;c.lineWidth=.35;c.stroke()};
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=P[j][i],b=P[j][i+1],d=P[j+1][i+1],e=P[j+1][i];if((i+j)%2){F(a,b,d,j/M);F(a,d,e,j/M)}else{F(a,b,e,j/M);F(b,d,e,j/M)}
+    /* éclats posés sur les gradins */if(q()<.12&&j>1&&i>1&&i<N-2){const X=lp(a[0],b[0],q()),Y=lp(a[1],e[1],q()),z=w*(.025+.03*q());poly(c,[[X-z,Y+z*.5],[X-z*.3,Y-z*.5],[X+z,Y-z*.1],[X+z*.7,Y+z*.6]],css(ramp(R,X*s>0?.7:.26)))}}
+  c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,y+h*.3,0,y+h,[[0,css(o.fond,0)],[1,css(o.fond,.96)]]);c.fillRect(-w*4,y,w*8,h+w);c.globalCompositeOperation='destination-out';c.fillStyle=lg(c,0,y+h*.66,0,y+h,[[0,'rgba(0,0,0,0)'],[1,'#000']]);c.fillRect(-w*4,y+h*.66,w*8,h+w);c.restore()}
 /* un éclat de cendre, ajouté au tracé en cours : quatre formes déchirées, jamais deux fois la même taille. z demi-longueur, a angle, f ce qu'on en voit de face (1) à la tranche (.3), i son numéro */
 const ECL=[[-.8,-.2,-.3,-.6,.3,-.42,.85,-.3,.6,.35,.05,.46,-.5,.4],[-.9,.1,-.35,-.42,.4,-.5,.9,.05,.45,.4,-.3,.5],[-.6,-.5,.1,-.7,.7,-.35,.6,.45,0,.36,-.35,.66,-.8,.15],[-.8,.3,-.6,-.35,0,-.3,.5,-.55,.85,.05,.4,.5,-.2,.3]];
 const eclat=(c,x,y,z,a,f,i)=>{const L=ECL[((i|0)*7+(i>>2))&3],n=L.length/2,k=.45+.7*((((i|0)*37)%11)/10),C=Math.cos(a)*z*k,S=Math.sin(a)*z*k,P=[];f=f==null?1:f;for(let j=0;j<n;j++){const u=L[j*2],v=L[j*2+1]*f;P.push(x+u*C-v*S,y+u*S+v*C)}
@@ -64,4 +83,4 @@ const sol5=(k0,village)=>LB.cacheLayer(1300,270,c=>{c.translate(E,-290);const [t
   champ([[-170,404],[140,390],[340,406],[600,388],[760,402],[960,388],[1130,400]],.66,.44,53);champ([[-170,452],[120,436],[380,456],[640,434],[880,450],[1130,440]],.86,.5,57);champ([[-170,510],[200,496],[460,514],[760,494],[1130,506]],.98,.66,59);
   /* des pas qui s'éloignent de la tour */for(const p of PAS)empreinte(c,p)},{jet:true,k:k0});
 return{neige5,ciel5,sol5,combler}};
-/* trace : les gestes de base, repris par les chapitres */Object.assign(LB.vol,{trace:{lisse,forme,onde,grain},cretes:crete,monts,nues,houle,plaine5,eclat})}
+/* trace : les gestes de base, repris par les chapitres */Object.assign(LB.vol,{trace:{lisse,forme,onde,grain},cretes:crete,nues,houle,mont,monts,rocher,plaine5,eclat})}

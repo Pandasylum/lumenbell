@@ -62,7 +62,7 @@ function cretes(c,base,amp,seed,cols,k){const p=ridge(c,base,amp,seed,cols[1],0)
     },LAYER);
     /* les brèches découpent vraiment le parapet : on les vide (le lointain et la brume passent au travers) */
     {const q=bgBridge.getContext('2d'),k=LB.ailes.k(bgBridge);q.setTransform(k,0,0,k,-XL*k,0);BRP.BRE.forEach((b,i)=>BRP.breche(q,b,i));bridge2(q);lune(q)}
-    const nu=(a,b,s)=>LB.cacheLayer(340,110,q=>LB.vol.nues(q,45,56,250,34,s,a,b,1,1),{k:1.5});
+    /* le calque ne garde que la bande peinte : de 42 à 86 sur une hauteur de 110 */const nu=(a,b,s)=>LB.cacheLayer(340,44,q=>{q.translate(0,-42);LB.vol.nues(q,45,56,250,34,s,a,b,1,1)},{k:1.5});
     spr={vol:[3,8,14].map(BRP.volute),cl:[nu('176,122,134','66,46,98',3),nu('214,150,138','78,52,104',8)],wisp:puff('214,170,176'),mist:puff('238,168,146'),
       glow:LB.cacheLayer(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,150,60,1)');g.addColorStop(.4,'rgba(255,110,40,.4)');g.addColorStop(1,'rgba(255,90,30,0)');c.fillStyle=g;c.fillRect(0,0,128,128)},{k:1})};
     /* lumières posées au sol, dalle par dalle (aplats, trois tons) : cuites une fois, recopiées avec une opacité par lum() */
@@ -116,7 +116,7 @@ function cretes(c,base,amp,seed,cols,k){const p=ridge(c,base,amp,seed,cols[1],0)
   function sky(t,c){c=c||ctx;
     {const r=rnd(77);c.fillStyle='#fff0dc';for(let i=0;i<K.stars.n;i++){const x=r()*W,y=r()*r()*150,f=K.stars.f[0]+r()*K.stars.f[1];c.globalAlpha=.2+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
     c.save();c.clip(CIEL,'evenodd');   /* les nuages passent derrière la tour */
-    K.clouds.forEach(([y,w,v,a,k],i)=>{const h=w*.32,span=XW+w*1.3,x=XL+span-((i*span*.52+span*.12+t*v)%span)-w*1.15;c.globalAlpha=a;c.drawImage(spr.cl[k],x,y-h*.6,w,h)});c.restore();c.globalAlpha=1;
+    K.clouds.forEach(([y,w,v,a,k],i)=>{const h=w*.32,span=XW+w*1.3,x=XL+span-((i*span*.52+span*.12+t*v)%span)-w*1.15;c.globalAlpha=a;c.drawImage(spr.cl[k],x,y-h*.6+h*42/110,w,h*44/110)});c.restore();c.globalAlpha=1;
     if(!reduce)oiseaux(c,K.birds,t,'rgba(28,16,44,.9)');
     c.save();c.beginPath();c.rect(XL,0,XW,350);c.clip();K.smoke.forEach((s,j)=>volutes(c,s,t+j*5));c.restore();
     const w=.5+.5*Math.sin(t*K.win.f)*Math.sin(t*K.win.f*2.7+1);c.fillStyle='rgba(255,236,190,'+(K.win.a*w)+')';c.fill(FEN);

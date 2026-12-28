@@ -88,7 +88,7 @@ const regard=(c,G,P,t,k,h)=>{if(k<.05)return;const q=G.M(G.R([-56+Math.sin(t*.47
 const FISL=CRYPTE5.cuve({mur:()=>S1.cuit(c=>{const M=D5.briquesDe([430,20,420,380],31,66,31);FIS.forEach((L,i)=>D5.fendre(c,D5.fente(M,L,(x,y)=>x>470&&x<846&&y>14),[5,4.2,4.6,3.6][i],'pierre',.55))})});
 const fissures=(c,u)=>{if(u<=0)return;c.save();c.beginPath();c.moveTo(430,-20);/* chacune descend à son pas */for(let x=430;x<=870;x+=20)c.lineTo(x,-20+300*u*(.75+.35*Math.sin(x*.045)*(1-u)+.25*u));c.lineTo(870,-20);c.clip();D5.poser(c,FISL.mur);c.restore()};
 /* la cendre qui passe devant l'objectif : grosse, floue de vitesse, plus rapide que le décor */
-const devantObjectif=(c,T,a,vx,vy,n,v)=>{if(a<=0)return;const G=[];for(let i=0;i<n;i++){const z=7+13*H2(i,71),k=.6+z*.05,x=((H2(i,72)*1400+vx*k*T)%1400+1400)%1400-220,y=((H2(i,73)*700+vy*k*T)%700+700)%700-80;G.push([x,y,z*.8,i,-1])}/* trop près pour être nets : des flocons fondus, sans bord */c.save();c.globalAlpha*=a;CD.nuage(c,G,v,.6);c.restore()};
+const devantObjectif=(c,T,a,vx,vy,n,v)=>{if(a<=0)return;const G=[];for(let i=0;i<n;i++){const z=7+13*H2(i,71),k=.6+z*.05,x=((H2(i,72)*1400+vx*k*T)%1400+1400)%1400-220,y=((H2(i,73)*700+vy*k*T)%700+700)%700-80;G.push([x,y,z*.55,i+T*2.2*k])}c.save();c.globalAlpha*=a;CD.grains(c,G,v,.55);c.restore()};
 
 /* le dernier contre est celui de la planche des sorts, joué tel quel : l'ultime (pUltime), depuis son point faible jusqu'à la pose où la fin commence. DU : ce qui en est montré après le coup */
 /* la grande chaîne du Difficile est au mur et tombe avec lui : ici, c'est la scène qui la dessine */let SANSCH=0;{const m=C5F.chaine.marque,f=m.trace;m.trace=(c,e,ch,t,d,p)=>f(c,e,ch,t,SANSCH?Math.min(d,50):d,p)}

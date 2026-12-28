@@ -26,7 +26,7 @@ const cerf1=(c,v)=>{const h=haut1(v),a=lis(fen(v,5.6,6.2)),pa=Math.sin((v-6.8)*7
   c.save();BN.drawStag(c,B3.stagPose({t:v+20,x:PI1.x(v),y:PI1.y(v),pal:2,bx:PI1.bx(v),drop:PI1.dr(v)+2*Math.sin(v*2.4)*fen(v,9.4,10),pitch:PI1.pit(v),neck:PI1.nk(v)+.012*Math.sin(v*33)*bmp_(v-7,.2,1),head:PI1.hd(v)+.02*Math.sin(v*37)*bmp_(v-7,.2,1),jaw:PI1.jaw(v),vein:.9*h+.5*bmp_(v-5.6,.1,.8),eyes:1,ear:Math.max(.9*bmp_(v-7,.2,1.1),.6*bmp_(v-8.6,.05,.6)),feet:f,sec:0,lie:1,ob:lis(fen(v,N1.choc,N1.choc+.8))}));c.restore()};
 /* la souche qui éclate : ses vrais morceaux */
 const E1={B:[430,150,925,492],n:30};
-const image1=c=>{LB.mem.use('c3-naiss');const k=geo(c).k*1.5;if(E1.im&&E1.k===k)return E1.im;RS1=null;const e=E1.im=document.createElement('canvas');E1.k=k;e.width=Math.ceil((E1.B[2]-E1.B[0])*k);e.height=Math.ceil((E1.B[3]-E1.B[1])*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,-E1.B[0]*k,-E1.B[1]*k);const St=B3.stumpPose({t:9,crown:1,sh:{R:'torn'},noTete:1,noAnt:true,split:.12,vein:0,trail:0});BN.drawStump(g,St);const A=D3.armsRest(9);delete A.R;BN.bras2(g,St,A,0);
+const image1=(c,z)=>{LB.mem.use('c3-naiss');const k=(z||geo(c).k)*1.5;if(E1.im&&E1.k===k)return E1.im;RS1=null;const e=E1.im=document.createElement('canvas');E1.k=k;e.width=Math.ceil((E1.B[2]-E1.B[0])*k);e.height=Math.ceil((E1.B[3]-E1.B[1])*k);const g=e.getContext('2d');g.setTransform(k,0,0,k,-E1.B[0]*k,-E1.B[1]*k);const St=B3.stumpPose({t:9,crown:1,sh:{R:'torn'},noTete:1,noAnt:true,split:.12,vein:0,trail:0});BN.drawStump(g,St);const A=D3.armsRest(9);delete A.R;BN.bras2(g,St,A,0);
   E1.P=cuireMorceaux(couper(E1.B,E1.n,41),e,k,E1.B).map((z,i)=>{const base=z.g[1]>418,dx=z.g[0]-706,dy=z.g[1]-330,s=Math.sign(dx)||1,pres=!base&&(i%6===2);
     return Object.assign(z,{base,pres,vx:s*(70+230*hz(i,51))+dx*1.2,vy:-(230+330*hz(i,52))+dy*.6,w:(hz(i,53)-.5)*7,sol:base?0:474+42*hz(i,54),a1:(hz(i,55)-.5)*2.6})});
   return e};
@@ -46,7 +46,7 @@ const restes1=(c,v)=>{const L=E1.P.map((z,i)=>[z,rep1(i),i]).filter(e=>!e[0].pre
     if(q>=1||!z.base){c.fillStyle='rgba(4,12,18,.5)';c.beginPath();c.ellipse(x+4,Math.max(y,R.y)+4,z.r*s,3+z.r*.1*s,0,0,TAU_);c.fill()}
     c.save();c.translate(x,y);c.scale(s,s*k);poserMorceau(c,z,mel(p.a,R.a+(z.P.length%2?1.2:-1.2),e),mel(z.base?0:7,9,q),.25);c.restore()}};
 /* les mêmes, cuits, pour les scènes d'après */
-let RS1=null;const restesPoses=c=>{image1(c);if(!RS1){const k=Math.min(2.25,geo(c).k)*1.3,e=document.createElement('canvas');e.width=620*k;e.height=130*k;const g=e.getContext('2d');g.setTransform(k,0,0,k,-430*k,-390*k);restes1(g,99);RS1=e}c.drawImage(RS1,430,390,620,130)};
+let RS1=null;const restesPoses=c=>{const d=c.getTransform().d;/* cuit dans un calque : sa hauteur n'est pas celle de l'écran, l'échelle vient du repère */if(!E1.im||E1.k<d*1.45)image1(c,d);if(!RS1){const k=Math.min(2.25,d)*1.3,e=document.createElement('canvas');e.width=620*k;e.height=130*k;const g=e.getContext('2d');g.setTransform(k,0,0,k,-430*k,-390*k);restes1(g,99);RS1=e}c.drawImage(RS1,430,390,620,130)};
 const sol1=()=>[[N1.eclat,14],[N1.eclat+.12,9],[N1.choc,16],[N1.choc+.12,8]];
 function peint(c,t){const T=t;image1(c);c.save();
   const ap=v>=N1.eclat,d=v-N1.eclat,lum=lis(fen(v,N1.choc,N1.choc+1.1)),gr=ap?lis(fen(v,5.9,7.1))*(1-lis(fen(v,N1.choc-.25,N1.choc+.16))):0;
