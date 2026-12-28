@@ -1,0 +1,257 @@
+/* ---------- LB.carte : la carte des Flèches, brodée (planche validée : docs/planches/carte-monde.html) ----------
+   Au Hub seulement (10-hub.js) : le bouton « Carte », et l'ouverture à l'arrivée quand une tour vient de s'ouvrir : le paquet de soie se dénoue, la brume s'ouvre sur la zone, le chemin se coud et le petit Veilleur le suit, la carte reste un instant puis se fond sur le Hub.
+   Rien n'est chargé avec la page : l'image, la brume, les noms et les trajets sont dans carte.js (racine du site, build/build_site.py), pris à l'ouverture et rendus à la fermeture. La tour du centre n'y est pas : le Hub la prête (o.sept), seulement quand elle s'est montrée.
+   Temps : la table T de la scène. Pièces reprises : LB.laiton et LB.signe (le sceau), LB.drawWatcher (le Veilleur brodé). Aucun Math.random. */
+LB.carte=(()=>{
+const MAX=7;   /* six tours dans l'image ; la septième, au centre, prêtée par le Hub */
+const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+const FONDU=500;   /* ms : au Hub, la carte se referme en douceur */
+let cur=null,CSS=null;
+/* le sceau de laiton : disque, jante et signe des Veilleurs, pièces communes */
+const sceau=()=>{const e=toileDe(192,192),c=e.getContext('2d'),L=LB.laiton.de(['#160f08','#3d2d14','#70582b','#9c7f45','#c8ac70']),R=90,TAU=Math.PI*2;c.translate(96,96);
+ L.jante(c,(t,k)=>{const a=t*TAU,q=R*.9*(1-k);return[Math.cos(a)*q,Math.sin(a)*q]},56,[[0,1,0]],{v:.44,sd:3,taches:7});L.bord(c,R,{v:.5,sd:5,n:56});LB.signe.forge(c,0,4,5.4,(v,a)=>L.T('laiton',v,a),{v:.7,e:1.6});return e};
+/* le Veilleur du joueur (lui ou elle), tourné à droite et à gauche comme au jeu, recadré : 220 px de haut ; ax, ay ses pieds, lx, ly sa lanterne */
+const veilleurs=femme=>{const out={};for(const [q,dir] of [['d',1],['g',-1]]){const W=900,e=toileDe(W,W),c=e.getContext('2d',{willReadFrequently:true});c.translate(450,700);c.scale(dir*3,3);const R=LB.drawWatcher(c,0,0,'idle',.4,{femme:femme?1:0,far:dir<0,id:'carte-'+q});
+ const d=c.getImageData(0,0,W,W).data;let x0=W,y0=W,x1=0,y1=0;for(let y=0;y<W;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>200){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ const s=220/(y1-y0||1),m=16,w=Math.ceil((x1-x0)*s)+2*m,h=220+2*m,img=toileDe(w,h);img.getContext('2d').drawImage(e,x0,y0,x1-x0,y1-y0,m,m,(x1-x0)*s,220);const px=v=>(v-x0)*s+m,py=v=>(v-y0)*s+m;
+ out[(femme?'f':'h')+q]={img,w,h,ax:px(450),ay:py(700),lx:px(450+R.lx*dir*3),ly:py(700+R.ly*3)}}return out};
+/* carte.js, puis ses images ; rien n'est gardé après la fermeture */
+const charge=(racine,fait,rate)=>{const s=document.createElement('script');s.src=racine+'carte.js';s.onerror=()=>{s.remove();rate()};
+ s.onload=()=>{const A=window.LB_CARTE;delete window.LB_CARTE;s.remove();if(!A)return rate();const img=u=>new Promise((ok,non)=>{const e=new Image();e.onload=()=>ok(e);e.onerror=non;e.src=u});
+  Promise.all([img(A.fond),Promise.all(Object.keys(A.brume).map(z=>Promise.all(A.brume[z].map(img)).then(l=>[z,l]))),document.fonts&&document.fonts.load?document.fonts.load('800 20px "Alegreya SC"').catch(()=>{}):0])
+   .then(([fond,brume])=>fait(fond,Object.fromEntries(brume),A.data),rate)};document.head.appendChild(s)};
+const style=()=>{if(CSS)return;CSS=document.createElement('style');CSS.textContent='#lbCarte{position:fixed;inset:0;z-index:130;touch-action:none;animation:lbcarte .3s ease}#lbCarte.part{opacity:0;transition:opacity '+FONDU+'ms ease;pointer-events:none}#lbCarte canvas{position:absolute;inset:0;width:100%;height:100%}'+
+ '#lbCarte .mbtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:56px;height:48px;padding:0;cursor:pointer}#lbCarte .mbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}@keyframes lbcarte{from{opacity:0}}';document.head.appendChild(CSS)};
+/* o = {n : la zone atteinte, arrivee : à l'arrivée au Hub (sans bouton, un appui passe), sept : la tour du centre {img, ax, ay, k : échelle, pts, centre, debout}, onPart : dès que la carte commence à se retirer, racine : '' au Hub, '../' dans un chapitre, onFin : à la fin de l'ouverture ou d'un appui, onFerme} ; rend {ferme, passe} */
+function ouvre(o){
+ if(cur)return cur;style();const n=Math.max(1,Math.min(o.sept?MAX:MAX-1,o.n||1)),box=document.createElement('div');box.id='lbCarte';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+ const cv=document.createElement('canvas');box.appendChild(cv);let btn=null,sc=null,mort=false;const lang=()=>{const t=LB._('Map','Carte');box.setAttribute('aria-label',t);if(btn){btn.setAttribute('aria-label',LB._('Back','Retour'))}if(sc)sc.langue(LB.lang.cur)};
+ const joue=!!o.arrivee;
+ if(!joue){btn=document.createElement('button');btn.type='button';btn.className='tpill mbtn';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';btn.addEventListener('click',()=>self.ferme());box.appendChild(btn)}
+ if(joue)box.className='arrivee';document.body.appendChild(box);lang();
+ const taille=()=>{if(sc)sc.retaille()};addEventListener('resize',taille);
+ let part=false;const fin=vu=>{if(mort||part)return;const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   /* vu : false seulement si carte.js manque */
+  if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   /* vu : false seulement si carte.js manque */
+ const self=cur={ferme(){if(mort)return;mort=true;cur=null;if(sc)sc.ferme();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
+ if(joue)box.addEventListener('pointerdown',fin);
+ if(btn)try{btn.focus({preventScroll:true})}catch(e){}
+ charge(o.racine||'',(fond,brume,data)=>{if(mort)return;const femme=LB.heroine();sc=scene(cv,fond,brume,data,{sceau:joue?sceau():null,veil:veilleurs(femme),sept:o.sept||null});sc.S.femme=femme;sc.onFin=()=>fin();
+  if(joue)sc.ouvre(n,LB.lang.cur);else sc.montre(n,LB.lang.cur)},joue?()=>fin(false):()=>self.ferme());
+ return self}
+/* la scène : une toile cv, l'image de la carte IMG, la brume FOG[zone] (deux moitiés), D les noms et trajets (carte.js), BTN le sceau et le Veilleur. Coordonnées 2400 x 1500. */
+function scene(cv,IMG,FOG,D,BTN){const W=2400,H=1500,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ease=u=>u*u*(3-2*u),lp=(a,b,u)=>a+(b-a)*u,
+T={mer:[1268,712,560,230],pied:34,noeud:.62,roule:1.45,br0:1.4,brume:1.3,fil0:2.45,titre:112,filMin:1.7,vit:290,bout:.1,cam0:1.4,cam:1.6,tient:1.5,dpr:1.5,zoom:2.6},doux=u=>{u=cl(u);return u*u*u*(u*(6*u-15)+10)};
+const P7=BTN.sept,LEGS={...D.legs},CENTRE={...D.centre},NOMS=D.noms,DEBOUT={...D.debout};if(P7){LEGS[7]=P7.pts;CENTRE[7]=P7.centre;DEBOUT[7]=P7.debout}
+const courbe=P=>{const L=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)];for(let k=0;k<24;k++){const t=k/24,f=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t*t*t);L.push([f(0),f(1)])}}L.push(P[P.length-1]);return L};
+/* ---------- UNE SEULE RECETTE DE BRODERIE : titre, bordure, chemin, Veilleur ----------
+   Brins de même taille (u = px de la toile par px d'écran à plat), même or terni, même lumière (en haut à gauche), même ombre courte.
+   m : toile dont l'alpha est la forme ; couleurs : true garde les teintes de m (le Veilleur), sinon l'or. La direction des brins suit la forme (en travers de chaque trait). */
+const OR=[163,128,61],hasard=(x,y)=>((x*7+y*13)%9)/9;
+const broder=(m,u,couleurs,sansOmbre)=>{const w=m.width,h=m.height,S=m.getContext('2d').getImageData(0,0,w,h).data,D=new Float32Array(w*h);for(let i=0;i<w*h;i++)D[i]=S[i*4+3]>110?1e4:0;
+ for(let y=1;y<h;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(D[i])D[i]=Math.min(D[i],D[i-1]+1,D[i-w]+1,D[i-w-1]+1.41,D[i-w+1]+1.41)}
+ for(let y=h-2;y>=0;y--)for(let x=w-2;x>0;x--){const i=y*w+x;if(D[i])D[i]=Math.min(D[i],D[i+1]+1,D[i+w]+1,D[i+w+1]+1.41,D[i+w-1]+1.41)}
+ const at=(x,y)=>D[Math.max(0,Math.min(h-1,y))*w+Math.max(0,Math.min(w-1,x))],b=toileDe(w,h),q=b.getContext('2d');q.drawImage(m,0,0);q.globalCompositeOperation='source-in';
+ if(couleurs){q.globalCompositeOperation='source-over';q.clearRect(0,0,w,h);q.drawImage(m,0,0)}else{q.fillStyle='rgb('+OR+')';q.fillRect(0,0,w,h)}
+ q.globalCompositeOperation='source-atop';q.lineCap='round';const pas=Math.max(1.3,.5*u),L=.95*u,R=Math.max(3,Math.round(1.4*u)),J=Math.max(2,Math.round(R/3)),d1=Math.max(1,Math.round(.4*u));
+ for(let y=pas/2;y<h;y+=pas)for(let x=pas/2;x<w;x+=pas){const X=Math.round(x),Y=Math.round(y);if(!at(X,Y))continue;let sx=0,sy=0;for(let v=-R;v<=R;v+=J)for(let z=-R;z<=R;z+=J){const gx=at(X+z+d1,Y+v)-at(X+z-d1,Y+v),gy=at(X+z,Y+v+d1)-at(X+z,Y+v-d1),a=2*Math.atan2(gy,gx),n=Math.hypot(gx,gy);sx+=Math.cos(a)*n;sy+=Math.sin(a)*n}
+  const a=Math.atan2(sy,sx)/2,ex=Math.cos(a)*L,ey=Math.sin(a)*L,soie=Math.pow(Math.abs(Math.sin(a-.75)),2),g=hasard(X,Y),k=.8+.5*soie+.3*g,i=(Y*w+X)*4,C=couleurs?[S[i]*1.12+8,S[i+1]*1.12+8,S[i+2]*1.12+14]:OR;
+  /* chaque brin : son sillon sombre, puis son dos au jour */for(const [f,l] of [[.55,.44],[1.14,.24]]){q.lineWidth=Math.max(.7,l*u);q.strokeStyle='rgb('+[C[0]*k*f,C[1]*k*f,C[2]*k*f].map(v=>Math.min(255,Math.round(v)))+')';q.beginPath();q.moveTo(X-ex,Y-ey);q.lineTo(X+ex,Y+ey);q.stroke()}}
+ /* le relief : le haut au jour, le bas dans l'ombre, un bord sombre d'un brin */const bord=toileDe(w,h),o=bord.getContext('2d');o.drawImage(b,0,0);o.globalCompositeOperation='source-atop';o.fillStyle='rgba(255,236,180,.3)';o.fillRect(0,0,w,h);o.globalCompositeOperation='destination-out';o.drawImage(m,.28*u,.45*u);q.drawImage(bord,0,0);
+ if(sansOmbre)return b;const e=toileDe(w,h),p=e.getContext('2d');p.shadowColor='rgba(2,3,14,.85)';p.shadowBlur=.7*u;p.shadowOffsetX=.45*u;p.shadowOffsetY=.85*u;p.drawImage(b,0,0);return e};
+
+/* un trajet : des points de fil d'or, posés un à un jusqu'à la part u */
+const POINTS={};for(const k in LEGS){const S=[];for(const P of LEGS[k]){const L=courbe(P);let d=0,a=L[0];for(let i=1;i<L.length;i++){d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);if(a&&d>=15){S.push([a,L[i]]);a=null;d=0}else if(!a&&d>=4.5){a=L[i];d=0}}}POINTS[k]=S}
+/* le chemin est cousu : chaque point sort d'un petit trou, bombe et brille au milieu, replonge ; l'étoffe se fronce à peine */
+const poly=(g,P,t)=>{g.fillStyle=t;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()};
+const point=(g,a,b,G)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,P=(u,v)=>[a[0]+dx*u+nx*v,a[1]+dy*u+ny*v],
+ F=(k,ox,oy)=>{const A=[],D=[];for(let i=0;i<=8;i++){const u=i/8,e=k*G*Math.pow(Math.sin(Math.PI*(.03+.94*u)),.35);A.push(P(u,e));D.unshift(P(u,-e))}return[...A,...D].map(([x,y])=>[x+ox*G,y+oy*G])};
+ /* les deux bouts plongent */for(const q of [a,b]){g.fillStyle='rgba(3,4,16,.45)';g.beginPath();g.arc(q[0],q[1],1.9*G,0,TAU);g.fill()}
+ poly(g,F(2,.5,1.5),'rgba(5,6,20,.5)');poly(g,F(1.8,0,0),'#a8853f');poly(g,[P(.18,0),P(.5,-1.2*G),P(.82,0),P(.5,-.1*G)],'rgba(236,212,146,.75)')};
+const fil=(g,k,u,G,cuit)=>{const S=POINTS[k],n=Math.floor(S.length*u),B=trajet(k);if(n<=(cuit||0))return;g.save();g.beginPath();for(let i=cuit||0;i<n;i++){const [a,b]=S[i],x=Math.min(a[0],b[0])-6,y=Math.min(a[1],b[1])-6;g.rect(x,y,Math.abs(a[0]-b[0])+14,Math.abs(a[1]-b[1])+16)}g.clip();g.drawImage(B,0,0,W,H);g.restore()};
+const aiguille=(g,k,u,G0)=>{const S=POINTS[k],N=S.length*u,n=Math.floor(N),G=G0*1.6;
+ if(u>0&&u<1){/* l'aiguille d'or : elle pique dessus dessous et tire le fil */const f=N-n,[a,b]=S[Math.min(n,S.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,tx=dx/l,ty=dy/l,h=Math.sin(Math.PI*f)*22*G,x=a[0]+dx*f,y=a[1]+dy*f,an=Math.atan2(dy,dx)+(f-.5)*1.3,ca=Math.cos(an),sa=Math.sin(an),E=[x,y-h],T=[x+ca*34*G,y-h+sa*34*G],Q=[E[0]-ca*4*G,E[1]-sa*4*G];
+  g.lineCap='round';for(const [col,w] of [['rgba(5,6,20,.6)',4],['#b38a45',2.4],['#f2dca0',.8]]){g.strokeStyle=col;g.lineWidth=w*G;g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo((a[0]+Q[0])/2-ty*7*G,(a[1]+Q[1])/2+tx*7*G,Q[0],Q[1]);g.stroke()}
+  g.fillStyle='rgba(3,4,16,.35)';g.beginPath();g.ellipse(x+ca*14*G,y+5*G,20*G,2.5*G,an,0,TAU);g.fill();
+  poly(g,[[E[0]-ca*9*G+sa*2.6*G,E[1]-sa*9*G-ca*2.6*G],T,[E[0]-ca*9*G-sa*2.6*G,E[1]-sa*9*G+ca*2.6*G]],'#c9a45c');poly(g,[[E[0]-ca*9*G+sa*2.6*G,E[1]-sa*9*G-ca*2.6*G],T,[E[0]-ca*9*G,E[1]-sa*9*G]],'#fbeab8');g.fillStyle='#2a1c10';g.beginPath();g.ellipse(E[0]-ca*4*G,E[1]-sa*4*G,3.2*G,1.1*G,an,0,TAU);g.fill()}};
+/* les points finis sont cuits dans un calque, un par un ; seul le point en cours vit */
+/* chaque trajet, brodé une fois avec la même recette, puis découvert point après point */
+const LEGB={},trajet=k=>LEGB[k]||(LEGB[k]=(()=>{const m=toileDe(1600,1000),q=m.getContext('2d');q.scale(2/3,2/3);q.lineCap='butt';q.strokeStyle='#000';q.lineWidth=5.6;for(const [a,b] of POINTS[k]){q.beginPath();q.moveTo(a[0],a[1]);q.lineTo(b[0],b[1]);q.stroke()}return broder(m,4.44*2/3)})());
+let COUT=null;const coutures=(g,n,uf,G)=>{const fin=Math.floor((POINTS[n]||[]).length*uf),cle=n+'|'+G.toFixed(3);if(!COUT||COUT.cle!==cle||COUT.fin>fin){COUT={cle,fin:0,cv:toileDe(1600,1000)};const q=COUT.cv.getContext('2d');q.scale(2/3,2/3);for(let z=1;z<n;z++)fil(q,z,1,G)}
+ if(fin>COUT.fin){const q=COUT.cv.getContext('2d');fil(q,n,uf,G,COUT.fin);COUT.fin=fin}g.drawImage(COUT.cv,0,0,W,H);aiguille(g,n,uf,G)};
+/* le titre, brodé au point de satin : des brins serrés en travers de chaque trait */
+const TIT={};const titre=l=>TIT[l]||(TIT[l]=(()=>{const t=l==='en'?'The Bound Spires':'Les Flèches liées',w=1240,h=260,m=toileDe(w,h),q=m.getContext('2d');q.font='800 136px "Alegreya SC",serif';const fs=Math.min(136,136*1180/q.measureText(t).width);q.font='800 '+fs+'px "Alegreya SC",serif';q.fillStyle=q.strokeStyle='#000';q.lineWidth=3;q.lineJoin='round';q.fillText(t,24,176);q.strokeText(t,24,176);return broder(m,w/(620*1.12)*4.44)})());
+const FONDS={},NEUF={};
+/* la brume s'effiloche avant la bordure : un masque au bord déchiqueté, en mèches molles, mer visible tout autour (600 x 375 = un quart de la carte) */
+let MQ=null;const masque=()=>MQ||(MQ=(()=>{const e=toileDe(600,375),q=e.getContext('2d');let g=31;const rnd=()=>(g=(g*16807)%2147483647)/2147483647;q.scale(.25,.25);
+ q.filter='blur(9px)';q.fillStyle='#000';q.beginPath();q.ellipse(W/2,H/2,900,520,0,0,TAU);q.fill();q.fillRect(330,330,W-660,H-660);q.filter='none';
+ const meche=(x,y,rx,ry)=>{q.save();q.translate(x,y);q.scale(rx,ry);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'rgba(0,0,0,1)');d.addColorStop(.5,'rgba(0,0,0,.85)');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);q.restore()},
+ /* des langues de brume, chacune à sa distance du bord : jamais un bord droit */creux=(t,p)=>34*Math.sin(t*.011+p)+22*Math.sin(t*.027+p*2.3);
+ for(let x=330;x<W-300;x+=46){for(const [y,sg,p] of [[268,1,1],[H-268,-1,4]])meche(x+rnd()*30,y+sg*(creux(x,p)+rnd()*40),70+rnd()*90,50+rnd()*60)}
+ for(let y=320;y<H-300;y+=44){for(const [x,sg,p] of [[268,1,2],[W-268,-1,5]])meche(x+sg*(creux(y,p)+rnd()*40),y+rnd()*30,65+rnd()*85,42+rnd()*52)}
+ /* le Phare est au ras de la mer : une langue va le couvrir */meche(285,975,215,235);meche(270,985,190,200);
+ /* de même au nord : ni la Flèche Hrim ni Naust ne pointent au-dessus */meche(1165,245,200,175);meche(1165,250,170,150);meche(1800,245,200,175);meche(1795,250,170,150);
+ return e})());
+const borner=e=>{const q=e.getContext('2d');q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(masque(),0,0,e.width,e.height);q.restore();return e};
+const fond=n=>FONDS[n]||(FONDS[n]=(()=>{const e=toileDe(1600,1000),q=e.getContext('2d');q.scale(2/3,2/3);q.drawImage(IMG,0,0,W,H);const m=toileDe(1600,1000),k=m.getContext('2d');k.scale(2/3,2/3);for(let z=n+1;z<=6;z++)for(const f of FOG[z])k.drawImage(f,0,0,W,H);q.drawImage(borner(m),0,0,W,H);return e})());
+let VOL=null;
+/* les deux moitiés de la brume qui s'ouvre, à petite taille : elle est floue */
+const neuf=n=>NEUF[n]||(NEUF[n]=(FOG[n]||[]).map(f=>{const e=toileDe(600,375);e.getContext('2d').drawImage(f,0,0,600,375);return e}));
+const c=cv.getContext('2d'),S={mode:'carte',n:1,t:0,lang:'fr',cam:null,large:true};let raf=0,last=0,vw=1,vh=1,dpr=1;
+/* la soie : la carte garde son échelle ; devant l'onde, l'étoffe est rassemblée en cinq plis obliques qui s'ouvrent l'un après l'autre */
+let toile=null;
+const PLIS=[[0,.17],[.17,.40],[.40,.53],[.53,.80],[.80,1]],NC=56;let NL=4;
+/* l'état de l'étoffe au point s (0 à 1 en largeur) : q ouverture de son pli, v pente (- creux, + crête) */
+const etat=(s,u)=>{let k=0;while(k<4&&s>PLIS[k][1])k++;const [a,b]=PLIS[k],l=(s-a)/(b-a),q=doux((u-.04-k*.135)/.42),f=u>.04+k*.135+.3?.05*Math.sin((u-k*.135)*26)*Math.max(0,1-u)*2.4:0;return{q,v:Math.sin(l*TAU)*(1-q+f),h:(.5-.5*Math.cos(l*TAU))*(1-q)}};
+/* les nœuds de l'étoffe, rang par rang : le bas suit le haut avec un léger retard, les plis penchent */
+function mailles(u,m){const x0=cv.width/2-W*m.k*dpr/2+(W/2-m.x)*m.k*dpr,y0=cv.height/2-H*m.k*dpr/2+(H/2-m.y)*m.k*dpr,Mw=W*m.k*dpr,Mh=H*m.k*dpr,R=[];
+ for(let j=0;j<=NL;j++){const v=j/NL,uj=u>=1?1:cl(u-.07*v*(1-u)),pente=.15*(v-.5)*(1-doux(u)),P=[];let x=x0;
+  for(let i=0;i<=NC;i++){const s=i/NC,e=etat(cl(s+pente*(i&&i<NC?1:0)),uj);if(i){const a=etat(cl((i-.5)/NC+pente),uj);x+=Mw/NC*Math.max(i===1||i===NC?.92:0,1-(1-a.q)*(.62+.33*Math.pow(Math.min(1,Math.abs(a.v)),2.2)))}P.push([Math.round(x),Math.round(y0+Mh*v-Mh*.035*e.h*(.6+.4*Math.sin(v*3+s*9))),e.v,e.q])}R.push(P)}
+ if(serre>0){const g=v=>Math.exp(-v*v),cx=(R[0][0][0]+R[0][NC][0]+R[NL][0][0]+R[NL][NC][0])/4,cy=y0+Mh/2,ox=(cv.width/2-cx)*serre;
+  R.forEach((L,j)=>{const v=j/NL,k=lp(1,.6,serre)*(1-.64*serre*g((v-.5)/.13)+.17*serre*(g((v-.33)/.09)+g((v-.67)/.09)));for(const p of L){p[0]=Math.round(cx+(p[0]-cx)*k+ox);p[1]=Math.round(cy+(p[1]-cy)*(1-.1*serre))}})}
+ for(let q=0;q<6;q++)for(const L of R){let av=L[0][1];for(let i=1;i<NC;i++){const y=L[i][1];L[i][1]=(av+2*y+L[i+1][1])/4;av=y}}
+ return{R,x0,y0,Mw,Mh}}
+let serre=0;
+const galon=(P,a)=>{c.save();c.globalAlpha=a;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.strokeStyle='rgba(8,9,24,.75)';c.lineWidth=4*dpr;c.stroke();c.strokeStyle='#8a7042';c.lineWidth=1.8*dpr;c.stroke();c.setLineDash([1.6*dpr,3*dpr]);c.strokeStyle='#cdb071';c.lineWidth=1*dpr;c.stroke();c.restore()};
+const contour=(R,d)=>{const P=[],x=(j,i)=>R[j][i][0]+(i===0?d:i===NC?-d:0);
+ for(let i=0;i<=NC;i++)P.push([x(0,i),R[0][i][1]+d]);for(let j=1;j<NL;j++)P.push([x(j,NC),R[j][NC][1]]);for(let i=NC;i>=0;i--)P.push([x(NL,i),R[NL][i][1]-d]);for(let j=NL-1;j>0;j--)P.push([x(j,0),R[j][0][1]]);return P};
+/* le cordon d'or, le fil du chemin : deux tours à la taille et une boucle ; s (secondes) : un brin est tiré, la boucle glisse, le nœud cède, le cordon tombe */
+const bez=P=>{const L=[P[0]];for(let i=1;i+2<P.length;i+=3){const a=L[L.length-1];for(let k=1;k<=14;k++){const t=k/14,m=1-t,f=j=>m*m*m*a[j]+3*m*m*t*P[i][j]+3*m*t*t*P[i+1][j]+t*t*t*P[i+2][j];L.push([f(0),f(1)])}}return L};
+/* un cordon torsadé, or terni : deux brins qui tournent en biais, aucun reflet continu */
+const torsade=(L,w)=>{w*=dpr;c.lineCap='round';c.lineJoin='round';const tr=(col,l,dy)=>{c.strokeStyle=col;c.lineWidth=l;c.beginPath();L.forEach((p,i)=>i?c.lineTo(p[0],p[1]+dy):c.moveTo(p[0],p[1]+dy));c.stroke()};tr('rgba(6,7,20,.6)',w+1.2*dpr,1.2*dpr);tr('#86672f',w,0);
+ let d=0,n=0;for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,tx=(b[0]-a[0])/l,ty=(b[1]-a[1])/l;d+=l;while(d>=2.3*dpr){d-=2.3*dpr;const q=1-d/l,x=a[0]+(b[0]-a[0])*q,y=a[1]+(b[1]-a[1])*q,h=w*.42,ex=(tx-ty)*h,ey=(ty+tx)*h;c.strokeStyle=n++%2?'#bc9a57':'#5a421c';c.lineWidth=1.1*dpr;c.beginPath();c.moveTo(x-ex,y-ey);c.lineTo(x+ex,y+ey);c.stroke()}}};
+const gland=(p,an)=>{const d=dpr;c.save();c.translate(p[0],p[1]);c.rotate(an);c.lineCap='round';for(let i=-3;i<=3;i++){c.strokeStyle=i%2?'#a8873f':'#7a5c28';c.lineWidth=1*d;c.beginPath();c.moveTo(i*.5*d,3*d);c.quadraticCurveTo(i*1.3*d,8*d,i*1.9*d+(i%3)*d,(13+(i*i)%4)*d);c.stroke()}c.fillStyle='#86672f';c.beginPath();c.ellipse(0,2.5*d,3*d,3.6*d,0,0,TAU);c.fill();c.fillStyle='#5a421c';c.fillRect(-3*d,3.4*d,6*d,1.2*d);c.restore()};
+/* le sceau de laiton, pendu au nœud (ou au brin qui glisse) par un court cordon : une image rigide qui tourne et tombe, jamais déformée */
+const sceau=(p,s)=>{const d=dpr,im=BTN&&BTN.sceau;if(!im)return;const w=30*d,an=.1*Math.sin(s*9)*doux((s-.14)/.2)+.24*Math.sin((s-.37)*16)*cl((s-.37)/.12),x=p[0]+Math.sin(-an)*9*d,y=p[1]+Math.cos(an)*9*d;
+ torsade([p,[x,y]],2.2);c.save();c.translate(x,y);c.rotate(an);c.shadowColor='rgba(2,3,14,.55)';c.shadowBlur=3*d;c.shadowOffsetX=2*d;c.shadowOffsetY=4*d;c.drawImage(im,-w/2,-2*d,w,w);c.restore()};
+function cordon(R,s,derriere){const j=NL/2,a=R[j][0],b=R[j][NC],cx=(a[0]+b[0])/2,y=(a[1]+b[1])/2,d=dpr,h=Math.min((b[0]-a[0])/2+1.5*d,30*d),
+ tire=doux((s-.14)/.2),f=cl((s-.56)/.42);if(f>=1)return;
+ c.save();
+ if(s<.37){if(derriere){for(const e of [-4,4])torsade(bez([[cx-h,y+e*d],[cx-h*.8,y+(e-8)*d],[cx+h*.8,y+(e-8)*d],[cx+h,y+e*d]]),2.6)}
+ else{/* serré : deux tours qui épousent la taille, puis la boucle s'affaisse */
+  const S=0;for(const e of [-4,4])torsade(bez([[cx-h,y+e*d],[cx-h*.6,y+(e+6)*d+S*.8],[cx+h*.6,y+(e+6)*d+S*(e>0?1.2:.6)],[cx+h,y+e*d+(e>0?S*.5:0)]]),3.2);
+  const K=[cx,y+6.5*d+S*.8],r=1-tire;if(r>.03)for(const e of [-1,1])torsade(bez([K,[K[0]+e*10*d*r,K[1]-13*d*r],[K[0]+e*24*d*r,K[1]-9*d*r],[K[0]+e*21*d*r,K[1]],[K[0]+e*17*d*r,K[1]+7*d*r],[K[0]+e*6*d*r,K[1]+4*d*r],K]),2.6);
+  const g=[K[0]-21*d,K[1]+34*d+S],t=[K[0]+(21+12*tire)*d,K[1]+(34+6*tire)*d+S*.6];
+  torsade(bez([K,[K[0]-12*d,K[1]+6*d],[K[0]-21*d,K[1]+16*d],g]),2.6);torsade(bez([K,[K[0]+(14+14*tire)*d,K[1]+5*d],[t[0]+3*d,t[1]-14*d],t]),2.6);gland(g,.2);gland(t,-.15-.2*tire);
+  c.fillStyle='#86672f';if(tire<.9){c.beginPath();c.ellipse(K[0],K[1],4*d*(1-tire*.6),3.2*d*(1-tire*.6),0,0,TAU);c.fill()}sceau(K,s)}}
+ else{/* dénoué : le tour se desserre et descend en entourant toujours l'étoffe */
+  const bas=cv.height-y+90*d,chute=bas*f*f,yl=y+d*4+44*d*doux((s-.37)/.3)+chute,L=200*d*1.9,TH=Math.PI*.84,
+  /* les bords de l'étoffe à la hauteur du tour : le raccord est exact */bords=v=>{const N=R.length-1,haut=R[0][0][1],t=cl((v-haut)/(R[N][0][1]-haut))*N,k=Math.min(N-1,t|0),u=t-k;return[lp(R[k][0][0],R[k+1][0][0],u),lp(R[k][NC][0],R[k+1][NC][0],u)]},
+  un=()=>{const [g,dr]=bords(yl-chute),mid=(g+dr)/2,demi=(dr-g)/2+4*d,prof=Math.min(13*d,demi*.42),k=doux((s-.37)/.12),
+   th0=lp(Math.PI/2,TH,k),pendA=lp(34,58,k)*d,tour=demi*1.3,
+   /* L = brin pendant + enroulé + bout libre : rien ne s'allonge ni ne raccourcit */PHI=lp(Math.min(2*TAU,(L-pendA-10*d)/tour),th0,doux((s-.64)/.12)),
+   P=[],pt=ph=>{const th=th0-ph;return[mid+demi*Math.cos(th),yl+prof*Math.sin(th)-8*d*ph/TAU,Math.sin(th)>=-.02]},
+   a0=pt(0),n=16;for(let i=n;i>0;i--){const t=i/n;P.push([a0[0]+Math.sin(t*5+s*11)*5*d*t+lp(4,18,k)*d*t,a0[1]+pendA*t,true])}
+   for(let i=0;i<=96;i++)P.push(pt(PHI*i/96));
+   const z=P[P.length-1],reste=Math.max(10*d,L-pendA-PHI*tour),m=20;for(let i=1;i<=m;i++){const t=i/m;P.push([z[0]+Math.sin(t*6-s*13)*6*d*t-6*d*t,z[1]+reste*t,z[2]])}
+   return P},
+  trace=P=>{let run=[];const fin=()=>{if(run.length>1){if(!derriere){c.strokeStyle='rgba(2,3,14,.34)';c.lineWidth=4.5*d;c.lineCap='round';c.beginPath();run.forEach((p,i)=>i?c.lineTo(p[0]+2*d,p[1]+5*d):c.moveTo(p[0]+2*d,p[1]+5*d));c.stroke()}torsade(run,derriere?2.8:3.2)}run=[]};
+   for(let i=0;i<P.length;i++){const p=P[i],ici=p[2]!==derriere;if(ici)run.push(p);else{if(run.length){run.push(p);fin()}const q=P[i+1];if(q&&q[2]!==derriere)run.push(p)}}fin()};
+  const P=un();trace(P);
+  for(const [p,an] of [[P[0],.25*Math.sin(s*14)],[P[P.length-1],-.25*Math.sin(s*12)]])if(p[2]!==derriere)gland(p,an);
+  if(!derriere)sceau(P[16],s)}
+ c.restore()}
+/* les plis du paquet convergent vers le nœud */
+const fronces=(R,a)=>{c.save();c.lineCap='butt';for(const f of [.16,.34,.52,.7,.86]){const i=Math.round(f*NC);for(const [col,w,dx] of [['rgba(4,6,24,'+.5*a+')',6,0],['rgba(178,196,246,'+.32*a+')',2,5]]){c.strokeStyle=col;c.lineWidth=w*dpr;c.beginPath();R.forEach((L,j)=>c[j?'lineTo':'moveTo'](L[i][0]+dx*dpr,L[i][1]));c.stroke()}}c.restore()};
+/* la bordure brodée : un ourlet replié, deux filets d'or terni, entre eux une vague et de petites flammes au point de satin, un coin à chaque angle.
+   Peinte une fois (même soie que le titre : brins serrés, le reflet tourne avec eux), puis posée par ses quatre côtés ; en unités de 1 px écran à plat. */
+let BRD=null;const coudre=g=>{const U=1/tout().k,s=Math.min(1.3,tout().k*dpr*1.3),u=U*s,B=16;
+ if(!BRD||BRD.cle!==s){const w=W/U,h=H/U,h1=(i,k)=>{const x=Math.sin(i*91.7+k*47.3)*43758.5453;return x-Math.floor(x)};BRD=[];BRD.cle=s;
+  /* les quatre côtés (x le long du bord, y vers la carte), chacun dans sa bande, déjà tourné : la lumière vient du même côté pour les quatre */
+  [[0,0,0,w,0,0,w,B],[w,0,Math.PI/2,h,w-B,0,B,h],[w,h,Math.PI,w,0,h-B,w,B],[0,h,-Math.PI/2,h,0,0,B,h]].forEach(([ox,oy,rot,len,bx,by,bw,bh],c4)=>{
+   const toile2=()=>toileDe(Math.ceil(bw*u),Math.ceil(bh*u)),repere=c=>{c.setTransform(u,0,0,u,-bx*u,-by*u);c.translate(ox,oy);c.rotate(rot)},fond2=toile2(),m=toile2(),f=fond2.getContext('2d'),q=m.getContext('2d');repere(f);repere(q);q.fillStyle=q.strokeStyle='#000';q.lineCap='round';q.lineJoin='round';
+   const bord=x=>3.5+.35*Math.sin(x*.047+c4*2)+.22*Math.sin(x*.13+c4),ligne=(P,n,l)=>{q.lineWidth=l;q.beginPath();for(let i=0;i<=n;i++){const p=P(i/n);q[i?'lineTo':'moveTo'](p[0],p[1])}q.stroke()},forme=(P,L,n)=>{for(let i=0;i<n;i++){const a=P(i/n),b2=P((i+1)/n);q.lineWidth=Math.max(.4,L((i+.5)/n));q.beginPath();q.moveTo(a[0],a[1]);q.lineTo(b2[0],b2[1]);q.stroke()}};
+   /* l'ourlet replié, un ton plus sombre : de l'étoffe, pas de la broderie */f.fillStyle='rgba(8,10,32,.82)';f.beginPath();f.moveTo(0,0);f.lineTo(len,0);for(let x=len;x>=0;x-=6)f.lineTo(x,bord(x));f.closePath();f.fill();
+   f.strokeStyle='rgba(132,152,214,.34)';f.lineWidth=.6;f.beginPath();for(let x=3;x<=len-3;x+=6)f[x>3?'lineTo':'moveTo'](x,bord(x));f.stroke();
+   for(const y of [5,13.2])ligne(t=>{const x=5+t*(len-10);return[x,y+.18*Math.sin(x*.21+y)+.12*Math.sin(x*.57)]},Math.round(len/4),1.25);
+   const a=15.5,z=len-15.5,N=Math.max(1,Math.round((z-a)/30)),T=(z-a)/N;
+   for(let k=0;k<N;k++){const x=a+k*T;forme(t=>[x+t*T,9.1-1.8*Math.sin(t*TAU)],t=>1.15+1.25*Math.abs(Math.sin(t*TAU)),14);
+    const fx=x+T*.25;forme(t=>[fx+.5*Math.sin(t*3.1)*t,11.6-t*3.4],t=>2.8*Math.pow(Math.sin(Math.PI*Math.min(1,t*.82+.12)),1.3)*(1-t*.55),7);const nx=x+T*.75;forme(t=>[nx-.8+1.6*t,7],t=>1.9*Math.sin(Math.PI*(t*.8+.1)),3)}
+   /* le coin de tête de ce côté : le carré des filets et quatre pétales */const x=9.1,y=9.1;for(const [dx,dy,ex,ey] of [[-1,-1,1,-1],[1,-1,1,1],[1,1,-1,1],[-1,1,-1,-1]])ligne(t=>[x+4.6*lp(dx,ex,t),y+4.6*lp(dy,ey,t)],2,1.35);
+   for(let i=0;i<4;i++){const an=Math.PI/4+i*Math.PI/2;forme(t=>[x+Math.cos(an)*(.9+3.3*t),y+Math.sin(an)*(.9+3.3*t)],t=>2.3*Math.sin(Math.PI*(t*.8+.14)),6)}
+   f.fillStyle='rgba(8,10,32,.85)';f.fillRect(x-4.4,y-4.4,8.8,8.8);
+   f.setTransform(1,0,0,1,0,0);f.globalAlpha=.8;f.drawImage(broder(m,u),0,0);f.globalAlpha=1;BRD.push({c:fond2,x:bx*u/s,y:by*u/s,w:fond2.width/s,h:fond2.height/s})})}
+ for(const b of BRD)g.drawImage(b.c,b.x,b.y,b.w,b.h)};
+let DOS=null;const dosDe=(tw,th,k)=>{if(!DOS||DOS.width!==tw){DOS=toileDe(tw,th);const g=DOS.getContext('2d');g.fillStyle='#1c2450';g.fillRect(0,0,tw,th);g.setTransform(k,0,0,k,0,0);g.globalAlpha=.62;coudre(g);g.globalAlpha=1}return DOS};
+function soie(u,n,m,s){const k=tout().k*dpr,tw=Math.round(W*k),th=Math.round(H*k),cle=n+S.lang+'|'+tw;
+ if(!toile||toile.cle!==cle){toile=toileDe(tw,th);toile.cle=cle;const g=toile.getContext('2d');g.setTransform(k,0,0,k,0,0);contenu(g,n,tout().k,0,0,true)}
+ serre=s==null?0:1-doux((s-.34)/.5);NL=serre>0?20:4;const {R,x0,y0,Mw}=mailles(u,m);
+ /* elle entre par la gauche, opaque, d'un seul paquet avec son galon */const entre=s==null?Math.round((1-doux(u*T.roule/.4))*-(R[0][NC][0]+20)):Math.round((1-doux(s/.25))*-(Math.max(R[0][NC][0],R[NL][NC][0])+40*dpr));for(const L of R)for(const p of L)p[0]+=entre;
+ c.save();c.setTransform(1,0,0,1,0,0);if(s!=null){cordon(R,s,true)}
+ /* ombre sur le Hub */const O=contour(R,0);c.fillStyle='rgba(2,3,12,.36)';c.beginPath();O.forEach((p,i)=>i?c.lineTo(p[0]+6*dpr,p[1]+10*dpr):c.moveTo(p[0]+6*dpr,p[1]+10*dpr));c.fill();
+ /* rien ne dépasse du contour : les bandes qui débordaient faisaient des pointes en bas */c.save();c.beginPath();O.forEach((p,i)=>{const y=p[1]+(i<=NC?1.5:(i>NC+NL-1&&i<=2*NC+NL)?-1.5:0)*dpr*serre;i?c.lineTo(p[0],y):c.moveTo(p[0],y)});c.clip();
+ const sw=tw/NC,sh=th/NL;
+ /* à plat : l'étoffe d'un seul tenant, sans une seule bande */let plat=0;while(plat<NC&&R.every(L=>L[plat+1][3]>=1))plat++;
+ const bandes=(tex,i0,vu)=>{for(let j=0;j<NL;j++)for(let i=i0;i<NC;i++){if(vu&&!vu(i,j))continue;const a=R[j][i],b=R[j][i+1],d=R[j+1][i],e=R[j+1][i+1],bas=j===NL-1,w=Math.max(b[0]-a[0],e[0]-d[0]),src=Math.min(sw+3,tw-i*sw),hs=Math.min(sh+1,th-j*sh);c.setTransform(w/sw,(bas?e[1]-d[1]:b[1]-a[1])/sw,(d[0]-a[0])/sh,(d[1]-a[1])/sh,a[0],a[1]);c.drawImage(tex,i*sw,j*sh,src,hs,0,0,src,hs)}};
+ const COUPE=[[.06,0],[.25,.17],[.385,.4],[.52,.53],[.655,.8],[.85,1.12]],coupe=v=>{if(v<=COUPE[0][0])return 0;for(let k=1;k<COUPE.length;k++){const [a,p]=COUPE[k-1],[b,q]=COUPE[k];if(v<=b)return lp(p,q,(v-a)/(b-a))}return 1.12};
+ const X=(j,s)=>{if(s>1){const a=R[j][NC];return[a[0]+(s-1)*Mw,a[1]]}const t=cl(s)*NC,i=Math.min(NC-1,t|0),f=t-i,a=R[j][i],b=R[j][i+1];return[lp(a[0],b[0],f),lp(a[1],b[1],f)]},SF=R.map((L,j)=>{const v=j/NL,uj=cl(u-.07*v*(1-u));return coupe(uj)+.09*(.5-v)*Math.min(1,coupe(uj)*4)*(1-doux(u))});
+ /* sous le dos, rien ne se voit : ces bandes-là ne sont pas peintes */bandes(toile,plat,(i,j)=>i<=Math.ceil(cl(Math.max(SF[j],SF[j+1]))*NC));
+ if(plat){c.setTransform(1,0,0,1,0,0);const l=plat*sw;c.drawImage(toile,0,0,l,th,R[0][0][0],R[0][0][1],R[0][plat][0]-R[0][0][0],R[NL][0][1]-R[0][0][1])}
+ c.setTransform(1,0,0,1,0,0);
+ /* les creux dans la nuit, les crêtes au clair de lune */
+ const ton=v=>v>0?'rgba(172,194,246,'+(Math.min(1,v)*.26).toFixed(3)+')':'rgba(3,5,22,'+(Math.min(1,-v)*.6).toFixed(3)+')';
+ for(let i=0,fin=Math.min(NC,Math.ceil(cl(Math.max(...SF))*NC)+1);i<fin;i++){const va=R[2][i][2],vb=R[2][i+1][2];if(Math.abs(va)<.02&&Math.abs(vb)<.02)continue;const A=R[1][i],Z=R[3][i],B=R[1][i+1],dx=Z[0]-A[0],dy=Z[1]-A[1],l2=dx*dx+dy*dy,h=((B[0]-A[0])*dy-(B[1]-A[1])*dx)/l2,g=c.createLinearGradient(A[0],A[1],A[0]+dy*h+.01,A[1]-dx*h);g.addColorStop(0,ton(va));g.addColorStop(1,ton(vb));c.fillStyle=g;c.beginPath();for(let j=0;j<=NL;j++)c.lineTo(R[j][i][0],R[j][i][1]);for(let j=NL;j>=0;j--)c.lineTo(R[j][i+1][0],R[j][i+1][1]);c.fill()}
+/* le pli qui se retourne : à sa droite, on voit encore le dos de la soie ; la coupe est nette */
+ if(SF.some(v=>v<1)){const dos=()=>{c.beginPath();for(let j=0;j<=NL;j++){const s0=cl(SF[j]);c.lineTo(...X(j,s0))}for(let i=Math.ceil(cl(SF[NL])*NC);i<=NC;i++)c.lineTo(R[NL][i][0],R[NL][i][1]);for(let j=NL-1;j>=0;j--)c.lineTo(R[j][NC][0],R[j][NC][1]);for(let i=NC;i>=Math.ceil(cl(SF[0])*NC);i--)c.lineTo(R[0][i][0],R[0][i][1]);c.closePath()};
+  c.save();dos();c.clip();/* le dos est uni : un aplat, puis les seules bandes qui portent le galon */c.fillStyle='#1c2450';c.fill();bandes(dosDe(tw,th,tout().k*dpr),Math.max(0,Math.floor(cl(Math.min(...SF))*NC)-1),(i,j)=>i<2||i>=NC-2||j===0||j===NL-1);c.setTransform(1,0,0,1,0,0);
+  /* les plis du dos */for(let i=0;i<NC;i++){const va=R[NL>>1][i][2],vb=R[NL>>1][i+1][2];if(Math.abs(va)<.02&&Math.abs(vb)<.02)continue;const v=(va+vb)/2;c.fillStyle=v>0?'rgba(172,194,246,'+(Math.min(1,v)*.3).toFixed(3)+')':'rgba(3,5,22,'+(Math.min(1,-v)*.66).toFixed(3)+')';c.beginPath();for(let j=0;j<=NL;j++)c.lineTo(R[j][i][0]-.5,R[j][i][1]);for(let j=NL;j>=0;j--)c.lineTo(R[j][i+1][0]+.5,R[j][i+1][1]);c.fill()}
+  c.restore();
+  /* l'arête du pli : son ombre sur la carte, son jour sur la soie */if(SF.some(v=>v>0)){c.save();const O=contour(R,0);c.beginPath();O.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.clip();const trait=(dx,col,l)=>{c.strokeStyle=col;c.lineWidth=l*dpr;c.beginPath();for(let j=0;j<=NL;j++){const p=X(j,Math.max(0,SF[j]));c.lineTo(p[0]+dx*dpr,p[1])}c.stroke()};trait(-4,'rgba(2,3,14,.42)',7);trait(1,'rgba(150,172,232,.75)',2.2);c.restore()}}
+ if(s!=null&&serre>.01)fronces(R,serre);
+ c.restore();
+ if(s!=null){cordon(R,s,false)}c.restore()}
+/* le petit Veilleur brodé, posé là où l'on est : la pièce du jeu passée par la même recette, cernée d'un fil d'or ; une image par sens, jamais étirée */
+const VEIL={},veilleur=nom=>{const v=BTN&&BTN.veil&&BTN.veil[nom];if(!v)return null;return VEIL[nom]||(VEIL[nom]=(()=>{const {w,h,img}=v,u=h/36,or=toileDe(w,h),o=or.getContext('2d');for(let k=0;k<20;k++){const a=k*Math.PI/10;o.drawImage(img,Math.cos(a)*.38*u,Math.sin(a)*.38*u)}o.globalCompositeOperation='destination-out';o.drawImage(img,0,0);
+ const e=toileDe(w,h),q=e.getContext('2d');q.drawImage(broder(or,u),0,0);/* le corps reste le dessin du jeu, net : les mêmes brins ne lui donnent que leur relief */const gris=toileDe(w,h),gg=gris.getContext('2d');gg.drawImage(img,0,0);gg.globalCompositeOperation='source-in';gg.fillStyle='#6e6e6e';gg.fillRect(0,0,w,h);const c0=toileDe(w,h),b=c0.getContext('2d');b.drawImage(img,0,0);b.globalCompositeOperation='overlay';b.globalAlpha=.62;b.drawImage(broder(gris,u,true,true),0,0);b.globalAlpha=1;b.globalCompositeOperation='destination-in';b.drawImage(img,0,0);q.drawImage(c0,0,0);return Object.assign({},v,{img:e,u})})())};
+const route=n=>{const L=LEGS[n].flatMap(courbe),D=[0];for(let i=1;i<L.length;i++)D.push(D[i-1]+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));return f=>{const d=cl(f)*D[D.length-1];let i=1;while(i<L.length-1&&D[i]<d)i++;const t=(d-D[i-1])/((D[i]-D[i-1])||1);return{x:lp(L[i-1][0],L[i][0],t),y:lp(L[i-1][1],L[i][1],t),dx:L[Math.min(L.length-1,i+4)][0]-L[Math.max(0,i-4)][0],d}}};
+/* la couture avance à vitesse régulière : un trajet long prend plus de temps qu'un court (jamais moins de filMin) ; juste une prise et un arrêt doux, la part bout à chaque bout */
+const duree=n=>{let d=0;for(const P of LEGS[n]||[]){const L=courbe(P);for(let i=1;i<L.length;i++)d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1])}return Math.max(T.filMin,d/T.vit)};
+const regulier=u=>{u=cl(u);const b=T.bout,v=1/(1-b);return u<b?v*u*u/(2*b):u>1-b?1-v*(1-u)*(1-u)/(2*b):v*(u-b/2)};
+const marcheur=(g,n,wf,k,temps)=>{const P=route(n)(wf),A=DEBOUT[n]||[0,0],av=cl((wf-.8)/.2);P.x+=A[0]*av;P.y+=A[1]*av;/* à l'arrivée, un pas de côté pour ne cacher aucun nom */const marche=wf>0&&wf<1,v=veilleur((S.femme?'f':'h')+(P.dx<-4&&marche?'g':'d'));if(!v)return;const haut=Math.max(42,Math.min(66,190*k))/k,e=haut/(v.h-32),an=marche?.07*Math.sin(P.d*.09):0,saut=marche?Math.abs(Math.sin(P.d*.09))*haut*.05:0;
+ g.save();g.translate(P.x,P.y-saut);g.fillStyle='rgba(2,3,14,.45)';g.beginPath();g.ellipse(0,saut,haut*.22,haut*.05,0,0,TAU);g.fill();g.rotate(an);g.drawImage(v.img,-v.ax*e,-v.ay*e,v.w*e,v.h*e);
+ /* sa lanterne : le seul point de lumière */const lx=(v.lx-v.ax)*e,ly=(v.ly-v.ay)*e,R=haut*.26*(1+.05*Math.sin(temps*5)),h=g.createRadialGradient(lx,ly,0,lx,ly,R);h.addColorStop(0,'rgba(255,190,100,.42)');h.addColorStop(.35,'rgba(255,160,60,.16)');h.addColorStop(1,'rgba(255,160,60,0)');g.globalCompositeOperation='lighter';g.fillStyle=h;g.fillRect(lx-R,ly-R,2*R,2*R);g.restore()};
+/* la mer de nuages du centre s'écarte (u de 0 à 1) et la tour y est : deux pans pris dans la mer peinte, au bord fondu, partent de chaque côté ; une frange reste à son pied */
+let MER=null;const mer=()=>MER||(MER=(()=>{const [x,y,w,h]=T.mer,e=toileDe(w,h),q=e.getContext('2d'),k=IMG.width/W;q.drawImage(IMG,(x-w/2)*k,(y-h/2)*k,w*k,h*k,0,0,w,h);q.globalCompositeOperation='destination-in';q.translate(w/2,h/2);q.scale(w/2,h/2);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'#000');d.addColorStop(.62,'#000');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);return e})());
+function sept(g,u){const [x,y,w,h]=T.mer,m=mer(),[px,py]=P7.pts[P7.pts.length-1].slice(-1)[0],k=P7.k,pied=py-T.pied;
+ /* elle monte de la mer à mesure que les nuages s'en vont */g.save();g.beginPath();g.rect(px-w/2,0,w,pied+14);g.clip();g.globalAlpha=cl(u*1.5);g.drawImage(P7.img,px-P7.ax*k,pied-P7.ay*k+(1-u)*90,P7.img.width*k,P7.img.height*k);g.restore();
+ /* la frange au pied */g.drawImage(m,0,0,w,h,px-w*.19,pied-h*.13,w*.38,h*.34);
+ if(u<1){g.globalAlpha=1-u*u;for(const s of [-1,1])g.drawImage(m,s<0?0:w/2,0,w/2,h,px+(s<0?-w*.6:0)+s*u*w*.42,pied-h*.82,w*.6,h*1.25);g.globalAlpha=1}}
+/* la carte à plat : image, brume, fil, noms ; k = échelle à l'écran, ub la brume qui s'ouvre, uf le fil */
+function contenu(g,n,k,ub,uf,o){g.drawImage(fond(n),0,0,W,H);
+ if(o&&ub<1){const e=ease(ub);g.globalAlpha=1-e*e;VOL=VOL||toileDe(600,375);const q=VOL.getContext('2d');q.clearRect(0,0,600,375);neuf(n).forEach((im,i)=>q.drawImage(im,(i?1:-1)*e*330/4,-e*10));g.drawImage(borner(VOL),0,0,W,H);g.globalAlpha=1}
+ if(P7&&n===7)sept(g,o?ease(cl((S.t-(S.noeud?T.noeud:0)-T.br0)/T.brume)):1);
+ const gros=Math.max(1,3.6/(4.6*k));if(o)coutures(g,n,uf,Math.max(1,3.6/(4.6*cadre(n).k)));else for(let z=1;z<=n;z++){fil(g,z,1,gros)}
+ g.drawImage(titre(S.lang),T.titre-13,T.titre-44,620*1.12,130*1.12);coudre(g);
+ g.textAlign='center';g.lineJoin='round';
+ for(const [z,nm,x,y,sz,q] of NOMS){if(z>n)continue;const a=o&&z===n?cl((ub-.5)/.5):1;if(!a)continue;const s2=Math.max(sz,(q?13:11)/k),txt=typeof nm==='string'?nm:nm[S.lang==='en'?1:0];
+  g.globalAlpha=a;g.font=(q===2?'italic 400 ':q?'700 ':'800 ')+s2+'px '+(q===2?'"Alegreya Sans",serif':'"Alegreya SC",serif');g.letterSpacing=q?(s2*.35)+'px':'1px';g.strokeStyle='rgba(16,18,42,.75)';g.lineWidth=s2*.22;g.strokeText(txt,x,y);g.fillStyle=q?'#b3b9d6':'#e8e2d0';g.fillText(txt,x,y)}
+ g.globalAlpha=1;g.letterSpacing='0px';
+ marcheur(g,n,o?regulier((S.t-(S.noeud?T.noeud:0)-T.fil0-.22)/duree(n)):1,k,S.t)}
+const taille=max=>{dpr=Math.min(max||2,devicePixelRatio||1);vw=cv.clientWidth;vh=cv.clientHeight;cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)};
+const borne=m=>{const hw=vw/2/m.k,hh=vh/2/m.k;m.x=2*hw>=W?W/2:Math.max(hw,Math.min(W-hw,m.x));m.y=2*hh>=H?H/2:Math.max(hh,Math.min(H-hh,m.y));return m};
+const cadre=n=>{const P=LEGS[n]?LEGS[n].flat():[],X=P.map(p=>p[0]).concat(CENTRE[n][0]-170,CENTRE[n][0]+170),Y=P.map(p=>p[1]).concat(CENTRE[n][1]-270,CENTRE[n][1]+150),a=Math.min(...X)-90,b=Math.max(...X)+90,d=Math.min(...Y)-70,e=Math.max(...Y)+90;
+ return borne({k:Math.max(Math.min(vw/(b-a),vh/(e-d),.75),Math.max(vw/W,vh/H)),x:(a+b)/2,y:(d+e)/2})};
+const tout=()=>({k:Math.min(vw/W,vh/H)*.86,x:W/2,y:H/2}),pres=n=>borne({k:Math.max(vw/W*1.55,vh/H*1.5),x:CENTRE[n][0],y:CENTRE[n][1]});
+function peint(){const o=S.mode==='ouvre',tn=S.noeud?T.noeud:0,t=o?S.t-tn:99,n=S.n,
+ pose=o?doux((t-T.roule)/.8):1,ub=o?cl((t-T.br0)/T.brume):1,uf=o?regulier((t-T.fil0)/duree(n)):1;
+ let m=S.cam;if(o){const a=tout(),b=cadre(n),u=doux((t-T.cam0)/T.cam),k=a.k*Math.pow(b.k/a.k,u);m={k,x:lp(a.x,b.x,u),y:lp(a.y,b.y,u)}}
+ c.setTransform(1,0,0,1,0,0);
+ c.clearRect(0,0,cv.width,cv.height);c.fillStyle='rgba(5,6,14,.86)';c.fillRect(0,0,cv.width,cv.height);
+ if(o&&t<T.roule){soie(cl(t/T.roule),n,m,S.noeud&&S.t<1.5?S.t:null)}else{c.setTransform(m.k*dpr,0,0,m.k*dpr,cv.width/2-m.x*m.k*dpr,cv.height/2-m.y*m.k*dpr);
+  contenu(c,n,m.k,ub,uf,o);
+  }
+ c.setTransform(dpr,0,0,dpr,0,0);
+}
+const fin=()=>T.fil0+duree(S.n)+T.tient+(S.noeud?T.noeud:0);
+function boucle(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;S.t+=dt;peint();if(S.t<fin())raf=requestAnimationFrame(boucle);else if(api.onFin)api.onFin()}
+/* la carte ouverte au Hub : entière d'abord ; un appui rapproche, un glissé la déplace */
+const api={onFin:null,montre(n,lang){S.entree=false;S.mode='carte';S.n=n;S.lang=lang;cancelAnimationFrame(raf);taille();S.cam=tout();peint()},
+ /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang){cancelAnimationFrame(raf);S.noeud=true;S.n=n;S.lang=lang;taille(T.dpr);toile=null;DOS=null;fond(n);neuf(n);for(let z=1;z<=n;z++)trajet(z);titre(lang);coudre(toileDe(1,1).getContext('2d'));for(const q of ['d','g'])veilleur((S.femme?'f':'h')+q);S.mode='ouvre';S.entree=true;S.t=0;last=performance.now();raf=requestAnimationFrame(boucle)},
+ retaille(){taille(S.entree?T.dpr:2);if(S.mode==='carte')S.cam=tout();peint()},ferme(){cancelAnimationFrame(raf)},langue(l){S.lang=l;peint()},S};
+let p=null;cv.style.touchAction='none';
+cv.addEventListener('pointerdown',e=>{if(S.mode!=='carte')return;p={x:e.clientX,y:e.clientY,cx:S.cam.x,cy:S.cam.y,d:0};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.d=Math.max(p.d,Math.hypot(dx,dy));S.cam=borne({k:S.cam.k,x:p.cx-dx/S.cam.k,y:p.cy-dy/S.cam.k});peint()});
+cv.addEventListener('pointerup',e=>{if(!p)return;if(p.d<6){const r=cv.getBoundingClientRect(),m=S.cam,x=m.x+(e.clientX-r.left-vw/2)/m.k,y=m.y+(e.clientY-r.top-vh/2)/m.k,base=tout().k;S.cam=borne(m.k>base*1.2?tout():{k:base*T.zoom,x,y});peint()}p=null});
+return api}
+
+return{ouvre,MAX};
+})();

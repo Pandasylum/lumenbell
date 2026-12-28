@@ -85,6 +85,7 @@ body{color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.4
 .ver{margin:0 var(--verR) 0 0;font-size:11px;letter-spacing:.14em;color:var(--muted);opacity:.6}
 .tpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="true"]::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}
+#mapBtn[hidden]{display:none}
 .tpill svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 /* réglages : roue en haut à droite */
 .gear{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));right:max(var(--pad),env(safe-area-inset-right,0px));width:var(--touch);height:var(--touch);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}

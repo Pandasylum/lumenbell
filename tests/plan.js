@@ -43,7 +43,7 @@ const GROUPES=[
  {nom:'Son et clavier',t:[['audio.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
  {nom:'Hub',t:[['hub.js','hub'],['hub-septieme.js','hub'],['hub-fins.js','hub']]},
- {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub']]},
+ {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub'],['carte.js','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7','hub'].map(c=>['calques.js '+c,c])},
  {nom:'Calques libérés',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['calques-oubli.js '+c,c])},
  {nom:'Pause et allers-retours',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].flatMap(c=>[['pause-still.js '+c,c],['mem-roundtrip.js '+c,c]])},

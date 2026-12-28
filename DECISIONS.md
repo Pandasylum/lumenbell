@@ -350,3 +350,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C7 : un seul kit de dessin pour le Premier et l'Umbryn (`10-kit7.js`, `tools/c7_kit.py`), images identiques, page de 4,92 à 4,04 Mo · docs/decisions/2026-12-27-c7-kit-commun.md
 - 28 décembre : images de référence jugées sur une empreinte sans compression, fin des échecs selon la machine : [docs/decisions/2026-12-28-empreintes.md](docs/decisions/2026-12-28-empreintes.md)
 - 28 décembre : après une première CI, un push ne rejoue que les tests rouges ou touchés ; jeu ou outil changé : tout : [docs/decisions/2026-12-28-relance-partielle.md](docs/decisions/2026-12-28-relance-partielle.md)
+- 28 décembre : carte des Flèches au Hub, ouverte seule à chaque tour débloquée, VII comprise après sa sortie : [docs/decisions/2026-12-28-carte-des-fleches.md](docs/decisions/2026-12-28-carte-des-fleches.md)

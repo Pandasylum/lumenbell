@@ -169,7 +169,7 @@ function tMount(){const st=LB.$('stage');if(tEl&&tEl.isConnected)return;
   const w=document.createElement('div');w.className='lbfeatw'+(st?'':' fix');w.setAttribute('aria-hidden','true');
   w.innerHTML='<div id="lbFeat" class="mbtn"><canvas></canvas><b></b></div>';(st||document.body).appendChild(w);
   tEl=w.firstChild;tCv=tEl.firstChild;tCx=tCv.getContext('2d');tEl.classList.toggle('grp',!st)}
-const quiet=()=>{try{return document.hidden||!!(LB.cine&&LB.cine.active&&LB.cine.active())||!!(LB.feats.busy&&LB.feats.busy())||!!document.querySelector('.lbcons')}catch(e){return false}};
+const quiet=()=>{try{return document.hidden||!!(LB.cine&&LB.cine.active&&LB.cine.active())||!!(LB.feats.busy&&LB.feats.busy())||!!document.querySelector('.lbcons,#lbCarte')}catch(e){return false}};
 function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*1000);return}
   const f=byId(Q.shift());if(!f)return pump();tOn=true;tMount();const s=read();let sp=null;
   tEl.style.setProperty('--mc',LB.cloches.PG[f.grp].lis);tEl.style.setProperty('--mm',NT.matter);tEl.lastChild.textContent=say(titleOf(f,s));
@@ -267,7 +267,7 @@ LB.feats={state(){return read()},
   reset(){save({got:{},n:{}});RUN.streak=0;try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{reset:true}}))}catch(e){}},
   sync(){syncAll(false)},
   toast(id){Q.push(id);pump()},
-  busy:null,
+  busy:null,annonce:()=>tOn||!!Q.length,   /* annonce : une cloche s'affiche ou attend */
   /* page des hauts faits (hub) */
   /* appelé par le hub : la dernière cloche s'y rallume s'il ne manque plus rien */
   tours(n,reste){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));LB.store.set(LB.key('feats-suite'),reste?'1':'0');syncAll(true)}return tours()},

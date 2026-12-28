@@ -70,7 +70,7 @@ const RV={on:false,doux:false,t:0,t0:0,frais:true,scelle:true,noir:null,bt:null,
   /* fin de la scène, vue ou passée : elle ne se rejoue plus, la tour est là et se touche */
   finir(){if(!this.on)return;const o=this.noir==null?ringAt[7]:null;this.on=false;for(let n=1;n<=7;n++){delete ringAt[n];delete lightAt[n];delete vfx.wire[n]}if(o!=null)ringAt[7]=o;
     LB.store.set(SEPT_VU,'1');document.documentElement.classList.remove('r7');document.documentElement.style.removeProperty('--ui7');this.bt.hidden=true;this.inerte(false);
-    this.mus(1,.5);this.vent(1,.5);LB.audio.scene([]);vfxPoke();apply(states());toursFeats();layout();try{tw[7].focus({preventScroll:true})}catch(e){}}};
+    this.mus(1,.5);this.vent(1,.5);LB.audio.scene([]);vfxPoke();apply(states());toursFeats();layout();try{tw[7].focus({preventScroll:true})}catch(e){}carteSeptieme()}};
 /* ---------- le dessin. Même matière que les six (LB.vol), silhouette à elle : la salle du sommet du Chapitre VII vue du dehors (arcade ouverte, balustrade, grande cloche, dôme bleu crevé).
    Elle est juste devant la lune : corps à l'ombre, liseré des deux côtés. Repère : pied en 0, y vers le haut négatif. K : ce que HB prête (matières, can, M, amas, twr(i), fg()). ---------- */
 const SEPT=K=>{
@@ -161,6 +161,9 @@ function dessine7(c,x,y,s,w){const I=K.twr(6),eye=I.eye;c.drawImage(I.e,x+I.ox,y
     const p=FIN7.v==='porter'?.01:RV.on&&!RV.doux?RV.seg(RV_T.cloche+.6,RV_T.cloche+2.2):1;if(p>.01){poly(c,[[1,3],[1,-22.6],[1+3.4*p,-20.2],[1+3.4*p,3]],lg(c,0,-23,0,3,[[0,css('#9db2ea',.55*cl(w))],[.55,css('#e6edff',.85*cl(w))],[1,css('#ffffff',cl(w))]]));poly(c,[[-6.4,3],[-6.4,-14],[-4,-19.5],[1,-22.6],[1,3]],lg(c,-6.4,0,1,0,[[0,'rgba(60,76,130,.25)'],[1,css('#7f95d6',.5*cl(w)*p)]]));poly(c,[[1,3],[1+3.2*p,3],[7+4*p,9],[-1,9]],css('#eef3ff',.4*cl(w)*p))}}
   if(FIN7.v==='porter')K.fins.coeur(c);bannieres(c,eye);c.restore();
   glow(c,x,y-268*s,(FIN7.v==='porter'?140:96)*s,'226,234,255',(FIN7.v==='porter'?.6:.5)*cl(w))}
+/* la même tour, prêtée à la carte des Flèches (08-carte.js) : une image, son pied, l'échelle (278 unités de carte du pied au sommet du dôme, sous le nom de la tour IV) ; le chemin va du pied de la VI à elle, par la porte du rempart */
+function carte7(){const I=K.twr(6),t=geo&&geo.towers[6];if(!I||!I.e||!t)return null;const s=t.s,D=I.e.width/I.w,m=60*s,w=I.w+2*m,h=I.h+2*m,img=mk(Math.ceil(w*D),Math.ceil(h*D)),q=img.getContext('2d');q.scale(D,D);dessine7(q,m-I.ox,m-I.oy,s,.85);
+  return{img,ax:(m-I.ox)*D,ay:(m-I.oy)*D,k:278/(384*s*D),pts:[[[1452,890],[1446,846],[1400,812],[1340,790],[1266,772]]],centre:[1268,712],debout:[84,8]}}
 /* ---- nuages de la scène ---- */
 const masse=(c,x,y,w,h,...o)=>{const k=c.getTransform().d,e=mk(Math.ceil(w*1.5*k),Math.ceil(h*2*k)),q=e.getContext('2d');q.scale(k,k);const L=o[4];o[4]=[L[0]-x+w*.75,L[1]-y+h*1.6];amas(q,w*.75,h*1.6,w,h,...o);q.globalCompositeOperation='destination-out';q.fillStyle=lg(q,0,h*1.1,0,h*1.58,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,h*1.1,w*1.5,h);c.drawImage(e,x-w*.75,y-h*1.6,w*1.5,h*2);e.width=0};
 function sprites7(){libere();const R=teinte(MER2,'#0c1126',.12),t=geo.towers[6],s=t.s,L=[0,-400],BL=['#5d6da6','#8fa2d8','#c3d1f6','#eaf0ff','#ffffff','#ffffff'];
@@ -223,4 +226,4 @@ function pose(c,par){const t=geo.towers[6],x=t.x+par,s=t.s,y=t.y,up=RV.up(),w=RV
 function nuitFg(){const fg=K.fg();fgN=mk(fg.width,fg.height);const q=fgN.getContext('2d');q.drawImage(fg,0,0,fg.width,fg.height);q.globalCompositeOperation='source-atop';q.fillStyle='rgba(6,9,24,.84)';q.fillRect(0,0,fg.width,fg.height)}
 /* le rempart, la nuit */
 const rempartN=(c,x,y,bx)=>{const n=RV.nuit();if(n<=.004)return;if(!fgN)nuitFg();c.globalAlpha=n;LB.vol.pose(c,fgN,bx,x,y,K.fg().w,K.fg().h);c.globalAlpha=1};
-return{tour7,sprites7,scene7,libere,voile7,onde7,septieme,penombre,point7,rempartN,suis(f){P7=f}}};
+return{carte:carte7,tour7,sprites7,scene7,libere,voile7,onde7,septieme,penombre,point7,rempartN,suis(f){P7=f}}};
