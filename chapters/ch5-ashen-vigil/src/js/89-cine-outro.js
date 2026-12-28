@@ -15,7 +15,7 @@ const MEURT=piste([[0,{k:.6}],[1.3,{k:.58}],[1.6,{k:.2}],[1.95,{k:.5}],[3,{k:.44
 /* la couronne de la tour lâche sa cendre */
 const couronne=(c,t,t0,k)=>{const [x,y]=X5.pt(0,-243);D.lache(c,x,y,38,t-t0,31,.62*k)};
 /* ---- la crypte, après : ce que l'éveil du géant a laissé. Le mur ouvert, les pierres, la chaîne où elle est tombée ---- */
-const apresChute=(c,t)=>{fissures(c,1);D.poser(c,C5||Q.ciel5);nappeJour(c,1,.7);D.rai(c,[[585,10],[935,10],[1110,470],[552,470]],.4,t,9,11);/* rien dans l'ouverture du bracelet : elle doit se lire */const loin=L=>L.filter(p=>p[1]<470||p[1]>590);tombe(c,99,loin(PL1),0,0);tombe(c,99,loin(PL2),0,0)};
+const apresChute=(c,t)=>{fissures(c,1);D.poser(c,C5||Q.ciel5);nappeJour(c,1,.36);D.rai(c,[[585,10],[935,10],[1110,470],[552,470]],.3,t,9,11);/* rien dans l'ouverture du bracelet : elle doit se lire */const loin=L=>L.filter(p=>p[1]<470||p[1]>590);tombe(c,99,loin(PL1),0,0);tombe(c,99,loin(PL2),0,0)};
 const crypte5=(c,t)=>{const a=D.cendres,b=D.coulee;D.cendres=D.coulee=()=>{};S1.arriere(c,t,1,{geant:c=>apresChute(c,t),chaine:0,tab:99,barre:0,dune:.34,pilier:0,feu:1,nu:1,froid:1});/* le pilier abattu et les dalles brûlées pendant le combat sont restés là */creux5(c,{id:'fin'},t,S1,1);D.cendres=a;D.coulee=b};
 /* le ciel dans la brèche ; en le cuisant, on peint une fois la crypte hors de l'écran : ses marques sont prêtes quand elle paraît */
 let C5=null;piece('ciel5',()=>{const o=ciel(VOU2),k=document.createElement('canvas');k.width=1300;k.height=H;const c=k.getContext('2d');c.translate(170,0);C5=o;crypte5(c,3.1);C5=null;LB.mem.zero(k);return o});
