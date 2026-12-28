@@ -20,7 +20,7 @@ R=[
   "{const bx=-52*el*ph-(1-el)*a*60,by=57-.13*Math.abs(bx);LB.battant(c,LB.chaine(T),0,113,bx,by+70,.62);c.translate(bx,by)}"),
  # la lanterne à la ceinture : une platine rivée, un croc, l'anse dedans
  (r"(const z=V\(26,13-34\*[^;]*\);)lanterne\(c,z\[0\],z\[1\],\.86,",
-  r"\1{const K=LB.chaine(T);c.save();c.translate(z[0]-1,z[1]-10);piece(c,'M-6 -5L6 -5L6.6 3L0 6.4L-6.6 3Z',.52,{r:'or7',w:1.5});K.crochet(c,0,0,3.7,.62);c.fillStyle=T('or7',.9);for(const x of [-3.8,3.8]){c.beginPath();c.arc(x,-2.4,1,0,7);c.fill()}c.restore()}lanterne(c,z[0],z[1]+1,.86,"),
+  r"\1{const K=LB.chaine(T);c.save();c.translate(z[0]-6,z[1]-11);piece(c,'M-6 -5L6 -5L6.6 3L0 6.4L-6.6 3Z',.52,{r:'or7',w:1.5});K.crochet(c,0,0,3.7,.62);c.fillStyle=T('or7',.9);for(const x of [-3.8,3.8]){c.beginPath();c.arc(x,-2.4,1,0,7);c.fill()}c.restore()}lanterne(c,z[0]-5,z[1],.86,"),
 ]
 def attaches(js):
     n=[]

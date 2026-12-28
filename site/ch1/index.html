@@ -6624,6 +6624,7 @@ const COLOSSE=(()=>{
     const n=Math.max(1,Math.round(L/(PAS*k))),M=[];let j=0;for(let i=0;i<n;i++){const d=(i+.5)*L/n;while(j<63&&CHL[j+1]<d)j++;const f=(d-CHL[j])/((CHL[j+1]-CHL[j])||1);M.push([lp(CHX[j],CHX[j+1],f),lp(CHY[j],CHY[j+1],f),Math.atan2(CHY[j+1]-CHY[j],CHX[j+1]-CHX[j])])}
     const e=Math.max(.9,Math.min(1.12,L/n/(PAS*k)))*k;for(const [s,q] of[[0,0],[1,1],[2,0]])for(let i=q;i<n;i+=2){if(s===2&&i===n-1)continue;const m=M[i],r=Math.cos(m[2])<0;seg(c,SP.mai[s],m[0],m[1],m[2]+(r?Math.PI:0),r?-e:e,k)}
     return n?M[n-1][2]:0}
+  function entree(k){const X=CHX[64],Y=CHY[64];let i=0;while(i<56&&Math.hypot(CHX[i]-X,CHY[i]-Y)>26*k)i++;return Math.atan2(CHY[i]-Y,CHX[i]-X)}
   function pendue(c,a){c.translate(0,33);boulet(c,a,.8,-Math.PI/2)}
   function boulet(c,a,k,d){c.scale(k,k);seg(c,SP.balP,0,0,a);img(c,SP.balC);seg(c,SP.balF,0,0,a);if(d!=null)seg(c,SP.col,0,0,d)}
   const COLQ={sx:.82},NQ=13,QX=new Float32Array(NQ+2),QY=new Float32Array(NQ+2);
@@ -6883,7 +6884,7 @@ const COLOSSE=(()=>{
     const marteau_=()=>{if(o.sansMarteau||sil)return;c.save();c.translate(head[0],head[1]);c.rotate(an);img(c,SP.ham);c.restore()};
     const boule_=b=>{if(sil)return;const W=sort(b,tip);
       if(s>=.999){c.save();c.translate(sl[0],sl[1]);c.rotate(cro+.02*Math.sin(t*2.2));pendue(c,cro*2);c.restore();return}
-      const sg=(o.sag*(1-s)+4*s)*1.3,w2=[(W[0]*2+tip[0])/3,(W[1]*2+tip[1])/3+sg],w3=[(W[0]+tip[0]*2)/3,(W[1]+tip[1]*2)/3+sg];const dB=Math.atan2(w3[1]-tip[1],w3[0]-tip[0]);chaine(c,[W,w2,w3,tip],.95);if(!behind&&mF.g>.55)serre(c,b,tip);
+      const sg=(o.sag*(1-s)+4*s)*1.3,w2=[(W[0]*2+tip[0])/3,(W[1]*2+tip[1])/3+sg],w3=[(W[0]+tip[0]*2)/3,(W[1]+tip[1]*2)/3+sg];chaine(c,[W,w2,w3,tip],.95);const dB=entree(1-.2*s);if(!behind&&mF.g>.55)serre(c,b,tip);
       if(o.feu)o.feu(c,tip[0],tip[1]);else if(o.heat>.5&&s<.1)halo(c,tip[0],tip[1],56,.5*o.heat);
       c.save();c.translate(tip[0],tip[1]);boulet(c,tip[0]*.012*(1-s)+o.lean*s,1-.2*s,dB);c.restore()};
     const gk=o.griffe||0,mF={ch:!sil&&s<.999,g:Math.max(cl((1-s)*1.6),hm.wF),f:.42+.12*Math.sin(t*1.7+1)+.5*(o.ouvre||0),k:gk,po:.1*Math.sin(t*1.7)},mN={g:hm.wN,f:.36+.14*Math.sin(t*1.7),k:gk,po:.18+.08*Math.sin(t*1.7-.6)};
@@ -6951,7 +6952,7 @@ const COLOSSE=(()=>{
       if(q){seg(c,SP.pla,sl[0],sl[1],0);for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],.92);return}
       seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92)};
     function boule_(){if(sil)return;const sl=ap(B,-46,-121),lib=sl[1]+49,bas=p.bas==null?-20:p.bas,bo=p.bo||0,x=Math.max(0,lib-bas),b=[sl[0]-x*.7+cro*30,Math.min(lib,bas)];let dB=-Math.PI/2;
-      if(bo>0){const G=sort(fa,p.bt),f=q=>[lp(sl[0],G[0],bo),lp(sl[1],G[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;dB=Math.atan2((h[1]+e[1]*2)/3+g-e[1],(h[0]+e[0]*2)/3-e[0]);chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],.92);if(bo>.6&&p.hg>.55)serre(c,fa,p.bt);b[0]=e[0];b[1]=e[1]}
+      if(bo>0){const G=sort(fa,p.bt),f=q=>[lp(sl[0],G[0],bo),lp(sl[1],G[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],.92);dB=entree(lp(.8,p.bk||.8,bo));if(bo>.6&&p.hg>.55)serre(c,fa,p.bt);b[0]=e[0];b[1]=e[1]}
       else chaine(c,[sl,[sl[0],sl[1]+8],[b[0],b[1]-24],[b[0],b[1]-15]],.8);
       if(p.bfeu&&bo>.5)p.bfeu(c,b[0],b[1]);c.save();c.translate(b[0],b[1]);boulet(c,bo>0&&p.bk?p.bt[0]*.012:cro*2-x*.05,lp(.8,p.bk||.8,bo),dB);c.restore();p._b=b}
     c.save();let fa=null;const loin=()=>{fa=br(1,far,p.H,{...main_(far,p.H,p.hg,p.ho,p.ha,1,p.hs,p.hak),ch:!sil&&p.bo>.6})};if(p.fDer){loin();if(p.bDer)boule_()}
