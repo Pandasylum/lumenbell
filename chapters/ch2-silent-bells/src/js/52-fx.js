@@ -81,8 +81,7 @@ WX.drawFl=function(){const L=WX.fl(),E=WX.E;if(!L.length)return;
     const a=Math.min(1,(gt-q.t0)/.25)*f,bob=Math.sin(gt*1.6+q.seed*7)*1.2,y=GY+6+bob;
     ctx.save();ctx.globalAlpha=a;
     if(q.kind==='plank'){ctx.translate(q.x,y);ctx.rotate(.22*(q.seed%2?1:-1)+Math.sin(gt*1.1+q.seed)*.04);const l=E.plank.flot.len,t=E.plank.flot.th;ctx.fillStyle=E.bois;ctx.fillRect(-l,-t/2,l*2,t);ctx.fillStyle='rgba(180,245,222,.34)';ctx.fillRect(-l,-t/2,l*2,1.2);ctx.fillStyle='#0a0f12';ctx.fillRect(-l,t/2-1,l*2,1.4)}
-    else{ctx.strokeStyle='#0a0f12';ctx.lineWidth=2.6;for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(q.x+(j-1)*E.chaine.pas,y+(j%2)*1.5,5,j%2?2.2:3.6,j*.5,0,Math.PI*2);ctx.stroke()}
-      ctx.strokeStyle='#8a6a48';ctx.lineWidth=1.3;for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(q.x+(j-1)*E.chaine.pas,y+(j%2)*1.5,5,j%2?2.2:3.6,j*.5,0,Math.PI*2);ctx.stroke()}}
+    else{const w=E.chaine.pas*1.3;LB.chaine.de('#8a6a48','#e0c09a').fil(ctx,[[q.x-w,y+1],[q.x,y-.5],[q.x+w,y+1.5]],5,.5)}
     ctx.restore();
     if(((gt-q.t0)*.45+q.seed)%1<.5)wxRide(q.x,((gt-q.t0)*.45+q.seed)%1*2,14,.35*f,WX.eau)}};
 /* les cloches rouillées de la cale (16-backgrounds.js) sont des pendules : on leur donne une poussée (sens > 0 : vers la droite, vers l'Ancien) */
