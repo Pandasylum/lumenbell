@@ -18,6 +18,9 @@ const DA=(()=>{
     for(let i=0;i<N-1;i++){const p=[];for(let k=0;k<=seg;k++){const a=A[i][k],b=A[i+1][k],q=.3+r()*.4;p.push([a[0]+(b[0]-a[0])*q,(a[1]+b[1])/2+4+13*(k/seg)*(.5+r())])}V.push(p)}
     return{A,V,seg,N}}
   const GV=geoVolcan();
+  /* la lèvre avant du cratère : des pans de roche dressés entre les coulées, tous différents ; les échancrures laissent passer la lave. Chaque pan : pied gauche, crête, pied droit */
+  const LEVRE=[[[390,165],[394,156],[399,152],[408,154],[415,160],[418,164]],[[425,162],[429,155],[434,154],[436,161]],[[441,162],[443,155],[450,149],[456,152],[463,150],[467,157],[469,162]],[[474,162],[477,154],[481,161]],[[486,161],[489,152],[494,145],[499,150],[502,157],[505,166]]],
+    BORD=[[384,171],...LEVRE.flatMap((p,i)=>i?[[(LEVRE[i-1][LEVRE[i-1].length-1][0]+p[0][0])/2,164],...p]:p)];
   {const doux=(p,n)=>{const q=[];for(let i=0;i<n;i++)q.push(p[i]);return q};[[0,8],[2,10],[3,6],[5,11],[6,7]].forEach(([i,n])=>VEI.push(doux(GV.V[i],n)));}
   const lisse=p=>{const q=new Path2D();q.moveTo(...p[0]);for(let j=1;j<p.length-1;j++)q.quadraticCurveTo(p[j][0],p[j][1],(p[j][0]+p[j+1][0])/2,(p[j][1]+p[j+1][1])/2);q.lineTo(...p[p.length-1]);return q},long=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return l};
   const VP_=VEI.map(lisse),VL=VEI.map(long);
@@ -39,14 +42,15 @@ const DA=(()=>{
       for(let k=0;k<seg;k++){const u=k/seg;          /* face vers la lune : plus claire à droite et en haut ; face d'ombre : bleu profond */
         flanc(c,r,a[k],v[k],v[k+1],a[k+1],['#5a3858','#94687c','#cf9c9c'],pr*.6+.3*(1-u));
         flanc(c,r,v[k],b[k],b[k+1],v[k+1],['#1f1232','#3a2348','#6a4664'],.5*pr+.4*(1-u));}}
-    const F=tr([...A[0],...A[N-1].slice().reverse(),...[7,6,5,4,3,2,1].map(i=>A[i][0])]);c.save();c.clip(F);
+    /* la lèvre : chaque pan a sa face au jour et sa face d'ombre, son pied se perd dans le flanc */LEVRE.forEach((p,j)=>{const n=p.length,y1=p[0][1];for(let i=0;i<n-1;i++){const a=p[i],b=p[i+1],m=[(a[0]+b[0])/2+(r()-.5)*3,y1+5+7*r()],clair=b[1]>a[1];poly(c,[a,b,[b[0]+.4,y1+3+4*r()],m,[a[0]-.4,y1+2+4*r()]],mx(clair?'#94687c':'#3a2348',clair?'#cf9c9c':'#6a4664',.25+.5*r()+.03*j));if(r()<.7)poly(c,[a,[lp(a[0],b[0],.6),lp(a[1],b[1],.6)],m],clair?'rgba(255,214,200,.2)':'rgba(18,8,34,.3)')}});
+    const F=tr([...A[0],...A[N-1].slice().reverse(),...BORD.slice(1).reverse()]);c.save();c.clip(F);
     B(c,null,[-60,150,1080,400],260,'rgba(255,206,196,.075)',71,1.1,44,4);B(c,null,[-60,170,1080,400],240,'rgba(14,6,34,.13)',73,1.9,54,6);
     for(let i=0;i<N;i++){for(let k=0;k<seg;k++)if(r()<.75)ligne(c,[A[i][k],A[i][k+1]],'rgba(255,216,206,'+(.12+.36*i/N)*(.5+.7*r())+')',1.2);ligne(c,A[i].map(q=>[q[0]-2.4,q[1]+1]),'rgba(16,6,34,.35)',1.6)}
     /* ravins de lave : lit sombre, berges qui prennent le feu */
     VEI.forEach((p,i)=>{const w=u=>[3,4,2,4.4,2.4][i]+7*u,a=[],b=[],a2=[],b2=[];p.forEach((q,k)=>{const u=k/p.length;a.push([q[0]-w(u)*2.6,q[1]]);b.push([q[0]+w(u)*2.9,q[1]]);a2.push([q[0]-w(u)*1.35,q[1]]);b2.push([q[0]+w(u)*1.4,q[1]])});poly(c,[...a,...b.reverse()],'rgba(226,84,44,.20)');poly(c,[...a2,...b2.reverse()],'rgba(240,108,50,.30)');/* son lit creusé dans la roche, de largeur inégale */const W_=[4.6,5.8,3.6,6.2,3.8][i],L_=VL[i];lit(c,p,L_,s=>{const h=largC(s,i+2,L_,W_);return[h*1.35+1.2,h*1.3+1]},'#2a0f20');lit(c,p,L_,s=>{const h=largC(s,i+2,L_,W_);return[-h*1.15,h*1.35+1.9]},'rgba(255,170,130,.28)')});
     /* la lueur du cratère sur le haut du cône, posée en aplats */
     [[120,.16],[74,.2],[40,.26]].forEach(([d,q])=>{c.fillStyle='rgba(255,132,70,'+q+')';c.beginPath();c.ellipse(446,150,d*1.05,d,0,0,TAU);c.fill()});c.restore();
-    ligne(c,[...A[8]].slice(0,9),'rgba(255,232,218,.8)',2);[[384,170],[398,152],[414,161],[430,150]].reduce((a,b)=>(ligne(c,[a,b],'#ffb06a',2),b));[[462,148],[476,156],[490,146],[504,164]].reduce((a,b)=>(ligne(c,[a,b],'#ffc88c',2),b))}
+    ligne(c,[...A[8]].slice(0,9),'rgba(255,232,218,.8)',2);LEVRE.forEach((p,j)=>{for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],q=.55+.45*r();ligne(c,[a,[lp(a[0],b[0],q),lp(a[1],b[1],q)]],'rgba(255,186,122,'+(.35+.5*r())+')',.8+.8*r())}})}
   let PA=[];   /* les bouffées du panache, cuites au premier passage */
   function iMont(c,p,t){CK.scene('i1');const z=1.02+.14*ez(p),fy=300-28*p;
     CK.plan(c,z,480,fy,.25,c=>{CK.put(c,'ciel',[XA,-70,XB,470],c=>{c.fillStyle=lg(c,0,-40,0,440,[[0,'#0b1030'],[.34,'#241f4e'],[.6,'#5a3a66'],[.82,'#a65f68'],[1,'#d79078']]);c.fillRect(XA,-70,XB-XA,540);CK.brosse(c,-20,420,'rgba(110,120,214,.03)','rgba(255,170,150,.03)');CK.etoiles(c,190,5,300);colGlow(c,L1[0],L1[1],L1[2]*1.7,'224,150,140',.2);lune1(c,L1);
@@ -61,7 +65,7 @@ const DA=(()=>{
       /* la lave descend : trois tons mats et des paquets clairs qui filent */
       const g=cl(.34+p*.95);c.save();c.lineCap='round';c.lineJoin='round';VP_.forEach((q,i)=>{const l=VL[i]*g*(.86+.14*Math.sin(i*3)),b=.5+.5*Math.sin(t*1.5-i*.9);coulC(c,VEI[i],l,[4.6,5.8,3.6,6.2,3.8][i]*(.9+.12*b),reduce?0:t,i+2,150,170+360*g)});c.restore();
       /* bombes de lave : quelques gerbes courtes */
-      if(!reduce)for(let i=0;i<10;i++){const u=((t*.42+i*.317)%1),vx=((i*53)%90)-45,x=446+vx*u,y=158-(60+(i*29)%50)*Math.sin(u*2.6)*.9+u*u*26,s=(1-u)*8;LB.matiere.flammeche(c,x,y,Math.atan2(u*52-(60+(i*29)%50)*2.34*Math.cos(u*2.6),vx),s,i,t)}
+      if(!reduce)for(let i=0;i<10;i++){const u=((t*.42+i*.317)%1),vx=((i*53)%90)-45,x=446+vx*u,y=158-(60+(i*29)%50)*Math.sin(u*2.6)*.9+u*u*26,s=(1-u)*8;LB.matiere.flammeche(c,x,y,Math.atan2((60+(i*29)%50)*2.34*Math.cos(u*2.6)-u*52,-vx),s,i,t)}
       CK.put(c,'brume1',[XA,400,XB,560],c=>{const r=rnd(40);for(const [dy,a,b] of [[0,'206,154,158','122,82,118'],[18,'184,132,146','110,72,112']])for(let x=XA-40,i=0;x<XB+60;x+=190,i++)nue(c,x+r()*40,440+dy+r()*8,300,26+r()*10,40+i+dy,a,b);CK.voile(c,430,540,'150,98,128',.9)})});
     CK.plan(c,z,480,fy,1.35,c=>CK.put(c,'col',[XA,420,XB,620],c=>{const p=CK.onde(47,XA,XB,478,16,86);CK.crete(c,p,['#7d5272','#4a2f58','#2f1e46'],47,1,620);CK.foret(c,XA,XB,x=>492+8*Math.sin(x*.02),34,15,7,1,'#2a1a40','rgba(196,138,140,.55)');CK.voile(c,486,560,'112,72,112',.55)}));
     /* village endormi sur le replat : la montagne brûle, eux dorment */
@@ -211,13 +215,11 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
      for(let i=0;i<12;i++){const u=(lt-M1.fend-.1-i*.12)/1.5;if(u<=0||u>=1)continue;const j=1+i%6,g=7+22*Math.sqrt(u);LB.matiere.paquets(c,FXN.PT.poudre,[[FL1[j][0]+26*u*(i%2?1:-.7),FL1[j][1]+10-24*u,g,i]],u,.8*(1-u)*Math.min(1,u*6))}}}
    /* la gerbe : la lave part du cratère en arcs, retombe sur les flancs et y coule encore */
    const g=lt-M1.gerbe;if(g>0&&!reduce){const f=ez(g/.35)*(1-.45*ez((g-1.6)/1.5));colGlow(c,446,150,150*f,'255,132,60',.34*f);
-    /* la fontaine : des gerbes de lave vraie qui se relaient sur le feu du cratère ; elles sortent de derrière la lèvre du volcan */
-    c.save();const LV=[];GV.A.forEach((a,i)=>{LV.push([a[0][0],a[0][1]+1]);if(GV.V[i])LV.push([GV.V[i][0][0],GV.V[i][0][1]+1])});c.beginPath();/* ce qui retombe dehors passe derrière l'arête du flanc */c.moveTo(XA,-400);[...GV.A[0]].reverse().forEach(q=>c.lineTo(...q));LV.forEach(q=>c.lineTo(...q));GV.A[GV.A.length-1].forEach(q=>c.lineTo(...q));c.lineTo(XB,-400);c.closePath();c.clip();
-    LB.matiere.criniere(c,[[418,180,15,58*f,-5,1],[446,182,20,96*f,2,2],[476,180,15,66*f,6,3]],t);
+    /* la fontaine : le jet, ses arcs et ses gouttes sortent de derrière la lèvre du volcan */
+    c.save();c.beginPath();/* ce qui retombe dehors passe derrière l'arête du flanc */c.moveTo(XA,-400);[...GV.A[0]].reverse().forEach(q=>c.lineTo(...q));BORD.forEach(q=>c.lineTo(...q));GV.A[GV.A.length-1].forEach(q=>c.lineTo(...q));c.lineTo(XB,-400);c.closePath();c.clip();
     LAVES.fontaine(c,446,184,g,152,84,f*(1-ez((g-3.2)/1.2)));
     c.restore();LB.matiere.lueur(c,446,176,62,'255,150,70',.34*f);
-    const q=rnd(41);for(let i=0;i<64;i++){const t0=q()*3.1,a=-PI/2+(q()-.5)*1.15,v=(150+150*q())*(t0<.5?1.12:.9),e=q(),u=g-t0;if(u<=0||u>1.9)continue;const x=446+(q()-.5)*30+cos(a)*v*u,y=160+sin(a)*v*u+120*u*u,vx=cos(a)*v,vy=sin(a)*v+240*u;if(y>170+Math.abs(x-446)*1.05&&u>.5)continue;
-     LB.matiere.flammeche(c,x,y,Math.atan2(vy,vx),(6+9*e)*(1-u*.42),i,t)}}});
+   }});
   /* les corbeaux de la forêt fuient et passent devant la lune */
   if(!reduce)CK.plan(c,z,480,fy,1.35,c=>{const r=rnd(8);for(let i=0;i<17;i++){const u=(lt-M1.vol-r()*.9)/(3.6+r()),a=r(),b=r();if(u<=0||u>=1)continue;const x=lp(300+a*120,980+b*140,u*(.55+.45*u)),y=lp(486,40+b*150,ez(u*.9+.05))+sin(u*9+i)*9,k=(4+3.4*u)*(.8+.5*a),w=sin(t*(11+a*4)+i*2);c.fillStyle='#140b24';c.beginPath();c.moveTo(x-k*2.2,y-w*k*1.1);c.quadraticCurveTo(x-k*.9,y-k*.55-w*k*.4,x,y);c.quadraticCurveTo(x+k*.9,y-k*.55-w*k*.4,x+k*2.2,y-w*k*1.1);c.quadraticCurveTo(x+k*.8,y+k*.1-w*k*.2,x+k*.2,y+k*.55);c.quadraticCurveTo(x-k*.8,y+k*.1-w*k*.2,x-k*2.2,y-w*k*1.1);c.fill()}});
   c.restore()}
