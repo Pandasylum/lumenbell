@@ -47,7 +47,7 @@ function visage(c,t,o){const st=o.st||0,L=Q['t'+st];pose(c,L);const k=o.clos!=nu
   if(!o.lum||k<=.15)ligne(c,[[-15,-34.600],[-10,-36.800*k+(1-k)*-33],[-4.500,-34]],T('peau',.02),1.5);
   if(st===2){const ou=o.oe==null?1:o.oe;oeil(c,14,-38,.86,ou*cligne(t,3.7,2),-.7+.5*Math.sin(t*.9),.3*Math.sin(t*1.3),-.1)}
   barbe(c,t,o.mu||0,o.lb,o.br);
-  if(st&&o.cour)BL.memoire.visage(c,t,st,+o.bl||0);if(o.cour)pose(c,o.bl?Q['cour'+Math.min(2,+o.bl)]:Q.cour,1,-48,-.06);if(o.bl){}}
+  if(st&&o.cour)BL.memoire.visage(c,t,st,+o.bl||0);if(o.coiffe)pose(c,o.coiffe);else if(o.cour)pose(c,o.bl?Q['cour'+Math.min(2,+o.bl)]:Q.cour,1,-48,-.06);if(o.bl){}}
 
 /* ---------- P1 : le Doyen ---------- */
 /* les pièces de ses vêtements sont dans etoffes.js ; 0 entier, 1 et 2 après les rages */
