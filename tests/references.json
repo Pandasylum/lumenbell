@@ -74,7 +74,7 @@
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"c70846a3ddac"},"accord":{"date":"2026-12-27","mots":"main nickel","decision":"docs/decisions/2026-12-27-mains-veilleur.md"}},
  "p1-cortege":{"sort":"cortege","t":[-0.1],"sha":{"-0.1":"d8c5f59492fb"},"accord":{"date":"2026-12-27","mots":"le reste oui","decision":"docs/decisions/2026-12-27-mains-personnages.md"}},
  "p1-sentier":{"sort":"sentier","t":[0,2],"sha":{"0":"6c2e74adbdfe","2":"24ed137e0fdd"},"accord":{"date":"2026-12-27","mots":"main nickel","decision":"docs/decisions/2026-12-27-mains-veilleur.md"}},
- "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"bfc3a3949f57","3":"e845b6d2642a"},"accord":{"date":"2026-12-27","mots":"le reste oui","decision":"docs/decisions/2026-12-27-mains-personnages.md"}},
+ "p1-foret":{"sort":"foret","t":[0,3],"sha":{"0":"bfc3a3949f57","3":"00f424c7f26d"},"accord":{"date":"2026-12-28","mots":"très beau oui","decision":"docs/decisions/2026-12-28-corps-couches.md"}},
  "p2-fouet":{"sort":"fouet","t":[-0.1],"sha":{"-0.1":"9f2d135f9820"},"accord":{"date":"2026-12-27","mots":"main nickel","decision":"docs/decisions/2026-12-27-mains-veilleur.md"}},
  "p2-racine":{"sort":"racine","t":[-0.05],"sha":{"-0.05":"fc0e1901299f"},"accord":{"date":"2026-12-27","mots":"main nickel","decision":"docs/decisions/2026-12-27-mains-veilleur.md"}},
  "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"bc105b181711","0.6":"88a78160d342"},"accord":{"date":"2026-12-27","mots":"main nickel","decision":"docs/decisions/2026-12-27-mains-veilleur.md"}},
