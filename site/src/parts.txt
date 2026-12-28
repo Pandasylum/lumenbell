@@ -5,6 +5,7 @@ page/style.css
 page/body.html
 js/00-open.js
 @shared
+js/09-hub-pierre.js
 js/09-hub-septieme.js
 js/09-hub-scene.js
 js/09-carillon.js
@@ -15,6 +16,7 @@ js/09-cour-mannequin.js
 js/09-cour-vharos.js
 js/09-cour-fillette.js
 js/09-cour-combo.js
+js/09-cour-sac.js
 js/09-cour-jeu.js
 js/09-cour-son.js
 js/09-cour.js
