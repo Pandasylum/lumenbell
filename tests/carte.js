@@ -5,7 +5,7 @@ const path=require('path'),fs=require('fs'),crypto=require('crypto');const {chro
 const SITE=path.resolve(__dirname,'..','site'),url=r=>'file://'+path.join(SITE,r);
 const errs=[],veut=(ok,quoi)=>{if(!ok)errs.push(quoi)};
 /* ---------- secrets ---------- */
-const FOND='1f071c60206f7c36bb87b4f4da0886863be2a4ee321b428ecb959fb466900395';   // image validée : la changer demande l'accord de Kevin
+const FOND='f009b95116154b17f87fb9b75d56dd4cad3836d4b0b0a27b06547747af21bdc2';   // image validée (soie peinte, Kevin, 28 déc., « Ça rend bien ») : la changer demande son accord
 const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Golau,Gevail,Distaw,Lanv,Cuan,Argoll,Karow,Suantry,Uminn,Hrim,Fonn,Folsk,Trygd,Auden,Naust,Skarth,Vaka,Reyk';
 {const w={};new Function('window',fs.readFileSync(path.join(SITE,'carte.js'),'utf8'))(w);const C=w.LB_CARTE;
  veut(Object.keys(C).join()==='fond,brume,data','carte.js : clés');

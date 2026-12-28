@@ -7,3 +7,11 @@ Planche validée : `docs/planches/carte-monde.html` (dessin, soie, nœud, broder
 - Tour VII : d'abord elle sort de la mer de nuages au Hub, puis la carte (la mer du centre s'écarte, le chemin vient de la Flèche Skarth par la porte), puis sa cloche. Avant, rien d'elle à l'écran ; elle n'est pas dans l'image (`carte.webp`), le Hub la prête.
 - Un appui passe. Une fois par tour, retenue dans la sauvegarde ; quittée en route, elle se rejoue. Anciennes sauvegardes : carte à jour, rien en retard.
 - L'image, la brume et les noms sont dans `site/carte.js`, chargé à l'ouverture et rendu à la fermeture.
+
+## Soie peinte (28 décembre, soir ; remplace le dessin de la planche)
+
+- La carte est une peinture sur soie : lavis en deux ou trois tons, filet d'or mat tracé sur la structure des pièces, grands lavis au fond, mer de nuages peinte, satin discret. Kevin : « Ça rend bien ».
+- Flèches de taille proche, Aelwid juste en dessous, Kroazen en amas dense, petits villages à la même échelle.
+- Sous le pont, sur la carte seulement, ni forge ni lueur : « on dit qu'elle est oubliée à la base ». Le pont du Chapitre I ne change pas.
+- Noms peints ; seuls le titre, la bordure (un quart moins large) et le chemin restent brodés.
+- La tour du centre est peinte par le code (`peinte7`, `08-carte.js`), jamais posée dans l'image.
