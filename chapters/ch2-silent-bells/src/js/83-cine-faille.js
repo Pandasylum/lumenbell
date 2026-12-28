@@ -11,7 +11,7 @@
     P.forEach(([x,y,k],i)=>{if(i){const q=P[i-1],n=2+Math.round(3*k);for(let j=1;j<=n;j++){const u=j/n,K=lp(q[2],k,u),z=j<n?1:.35,s=i*17+j;L.push({x:lp(q[0],x,u)+(H(s,4)-.5)*22*K*z,y:lp(q[1],y,u)+(j<n?(H(s,5)-.5)*(y-q[1])/n*.5:0),k:K,w:1.4+58*Math.pow(K,1.1),a:H(s,7),b:H(s,8),s})}}else L.push({x,y,k,w:1.4,a:.5,b:.5,s:0})});return L})(),M=R.length;
   const iDe=k=>{let i=0;while(i<M-1&&R[i].k<k)i++;return i};
   Q.faille=(c,t,pres)=>{if(!pres){/* dans la plaine, elle quitte le pied de la tour brisée */
-      const k=ez(seg(t,T1,T2-T1));if(k<=0)return;const L=casse([[562,372],[555,379],[559,385],[545,391],[547,397],[530,404],[528,410]],4,2.4,31),n=Math.max(2,Math.ceil(L.length*k));fente(c,L.slice(0,n),(i,u)=>(1+2*i/L.length)*(k<1?1-.7*u:1),TF,5,.5);
+      const k=ez(seg(t,T1,T2-T1));if(k<=0)return;const L=casse([[562,372],[555,379],[559,385],[545,391],[547,397],[530,404],[528,410]],4,2.4,31),n=Math.max(2,Math.ceil(L.length*k));fente(c,L.slice(0,n),(i,u)=>(1+2*i/L.length)*(1-.7*u*(k<1)),TF,5,.5);
       const h=L[Math.min(L.length,n)-1];if(k<1)LB.matiere.nuage(c,'c2terre',[[h[0]-4,h[1]-4,7],[h[0]+5,h[1]-6,9],[h[0]+1,h[1]-11,7]],.86,.5);return}
     const p=seg(t,T2-.05,ARR-T2);if(p<=0)return;const tete=Math.pow(p,1.1)*(M-1),ouv=(.55+.45*ez(seg(t,ARR-.25,.7)))*(1+.10*seg(t,ARR,3)),n=Math.min(M-1,Math.floor(tete)+1);
     /* fentes de côté : elles partent des bords et s'affinent */
