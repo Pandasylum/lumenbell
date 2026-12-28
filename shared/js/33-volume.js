@@ -49,16 +49,18 @@ function crete(c,x0,x1,base,amp,seed,R,lx,bas){const r=rn(seed),S=new Path2D();l
     c.save();c.translate(-s*amp*.34,amp*.13);c.fillStyle=css(ramp(R,.36));c.fill(S);c.restore();c.save();c.translate(-s*amp*.95,amp*.42);c.fillStyle=css(ramp(R,.2),.8);c.fill(S);c.restore();
     B(c,null,[x0,base-amp,w,amp*2.6],Math.round(w/amp*1.5),css(ramp(R,.85),.12),seed*3,s*.55,amp*.7,amp*.07);B(c,null,[x0,base-amp*.5,w,amp*3],Math.round(w/amp*1.5),css(ramp(R,0),.16),seed*5,s*.5,amp*.9,amp*.11);c.restore()}
   c.strokeStyle=css(ramp(R,1),.5);c.lineWidth=1.6;c.stroke(S);c.restore();return S}
+/* un croissant : le disque moins le même disque glissé de e (part du rayon) à l'opposé de l'angle a ; il s'affine jusqu'à rien */
+const croissant=(c,x,y,q,a,e,col)=>{const X=x-Math.cos(a)*q*e,Y=y-Math.sin(a)*q*e;c.fillStyle=col;c.beginPath();c.arc(x,y,q,a-Math.PI/2,a+Math.PI/2);c.arc(X,Y,q,a+Math.PI/2,a-Math.PI/2,true);c.closePath();c.fill()};
 /* lune en relief : mers, cratères ombrés, touches, bord clair du côté u */
 function lune(c,x,y,q,T,seed){const m=new Path2D();m.arc(x,y,q,0,TAU);c.save();c.fillStyle=lg(c,x+q*.5,y-q,x-q*.5,y+q,[[0,T[0]],[.5,T[1]],[1,T[2]]]);c.fill(m);c.clip(m);const r=rn(seed||9);
   for(const [a,b,w,h,ro] of [[-.38,-.28,.36,.26,.3],[-.08,-.5,.24,.13,-.1],[.34,-.16,.27,.2,.5],[-.5,.24,.22,.28,.1],[.04,.26,.32,.18,-.25],[.52,.36,.2,.24,.4],[-.2,.62,.26,.11,0]]){
     c.save();c.translate(x+a*q,y+b*q);c.rotate(ro);c.scale(w*q*1.15,h*q*1.15);const g=c.createRadialGradient(0,0,.35,0,0,1);g.addColorStop(0,css(T[3],.42));g.addColorStop(.6,css(T[3],.3));g.addColorStop(1,css(T[3],0));c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();c.restore()}
   for(let i=0;i<11;i++){const a=r()*TAU,d=Math.sqrt(r())*.86,cx=x+Math.cos(a)*d*q,cy=y+Math.sin(a)*d*q,z=q*(.02+r()*r()*.085),f=Math.sqrt(1-d*d*.8);c.save();c.translate(cx,cy);c.rotate(a);c.scale(f,1);
-    c.fillStyle=css(T[3],.2);c.beginPath();c.arc(0,0,z,0,TAU);c.fill();c.rotate(-a);c.strokeStyle=css(T[0],.34);c.lineWidth=z*.3;c.beginPath();c.arc(0,0,z,.4,2.7);c.stroke();c.strokeStyle=css(T[3],.16);c.beginPath();c.arc(0,0,z*.9,3.5,5.9);c.stroke();c.restore()}
+    c.fillStyle=css(T[3],.2);c.beginPath();c.arc(0,0,z,0,TAU);c.fill();c.rotate(-a);croissant(c,0,0,z*1.15,1.55,.2,css(T[0],.38));croissant(c,0,0,z*1.04,4.7,.2,css(T[3],.2));c.restore()}
   B(c,null,[x-q,y-q,q*2,q*2],Math.round(q*.55),css(T[0],.14),9,-.35,q*.34,q*.05);B(c,null,[x-q,y,q*2,q],Math.round(q*.35),css(T[3],.09),19,-.35,q*.36,q*.055);
   /* la sphère tourne vers l'ombre en bas à gauche */
   const g=c.createRadialGradient(x+q*.3,y-q*.35,q*.55,x+q*.2,y-q*.25,q*1.55);g.addColorStop(0,css(T[2],0));g.addColorStop(1,css(T[3],.72));c.fillStyle=g;c.fillRect(x-q,y-q,2*q,2*q);
-  c.strokeStyle=css(T[0],.9);c.lineWidth=q*.018;c.beginPath();c.arc(x,y,q*.99,-2.2,.7);c.stroke();c.restore();return m}
+  /* le bord que le jour prend : un croissant, plein en haut à droite, qui s'affine et meurt des deux côtés */croissant(c,x,y,q,-.75,.024,css(T[0],.9));c.restore();return m}
 /* bande de nuages en volume (mer de nuages, banc de brume) : masses à lobes comme les cumulus du C1 (bord clair vers la source, corps, ventre fondu), un rang de crête et quelques masses basses.
    o = {w,h,z taille,R tons,seed,b ton de base,larg portée de la lumière,dos nombre de rangs bas,fond ton du bas} ; la crête vit entre 0 et 2.4 z, plein dessous */
 function nuee(c,o){const r=rn(o.seed),{w,h,z,R}=o,b0=o.b||.3,on=x=>Math.sin(x/z*.21+o.seed)*.5+Math.sin(x/z*.083+o.seed*2.3)*.6,K=x=>{const k=1-Math.min(1,Math.abs(o.lx-x)/o.larg);return k*k*(3-2*k)};

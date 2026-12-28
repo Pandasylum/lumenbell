@@ -74,7 +74,7 @@ const RV={on:false,doux:false,t:0,t0:0,frais:true,scelle:true,noir:null,bt:null,
 /* ---------- le dessin. Même matière que les six (LB.vol), silhouette à elle : la salle du sommet du Chapitre VII vue du dehors (arcade ouverte, balustrade, grande cloche, dôme bleu crevé).
    Elle est juste devant la lune : corps à l'ombre, liseré des deux côtés. Repère : pied en 0, y vers le haut négatif. K : ce que HB prête (matières, can, M, amas, twr(i), fg()). ---------- */
 const SEPT=K=>{
-const {TAU,cl,lp,rn,mk,lg,poly,mx,css,ramp,teinte,revol,piton}=LB.vol,{PIERRE,ROC,MER,MER2,can,M,amas}=K;
+const {TAU,cl,lp,rn,mk,lg,poly,mx,css,ramp,teinte,revol}=LB.vol,{PIERRE,ROC,MER,MER2,can,M,amas}=K;
 const DOME=['#070b1e','#0f1a40','#1b2d66','#34498f','#7a90cd','#dbe5fb'],OR=['#3a2a1c','#7a5a30','#c49a52','#f3dca0'];
 const A7={R:35,sol:-250,nais:-281,cle:-302,cor:-311,dome:-364,hw:.3,pas:Math.PI/4,cl:-270};
 let P7=()=>0,on7=null,nu7=null,nuS=null,lm=null,fgN=null,te7=null,cal=null;
@@ -86,7 +86,7 @@ function tour7(t){const s=t.s,eye=(geo.hz-t.y)/s,D_=430,w=170,h=490,oy=378,R=tei
   const pt=(a,y,r)=>pt7(eye,a,y,r),cordon=(c,y,r,k,l)=>{for(let i=0;i<18;i++){const a=-Math.PI/2+Math.PI*i/18,b=a+Math.PI/18,m=Math.abs(Math.sin((a+b)/2));c.strokeStyle=css(ramp(R,(.42+.58*Math.pow(m,2))*k));c.lineWidth=l;c.lineCap='round';c.beginPath();c.moveTo(...pt(a,y,r));c.lineTo(...pt(b,y,r));c.stroke()}};
   const bord=(c,f,y0,y1,l)=>{for(const z of[-1,1]){c.strokeStyle=css('#eef3ff',z>0?.92:.74);c.lineWidth=l||1.3;c.lineCap='round';c.beginPath();for(let i=0;i<=10;i++){const y=lp(y0,y1,i/10);c[i?'lineTo':'moveTo'](z*f(y),y)}c.stroke()}};
   /* derrière : rocher, contreforts, trois étages de fût, galerie, fond de l'arcade */
-  const e=vide(c=>{const ru=ramp(teinte(MER,'#101628',.16),.42);piton(c,{seed:431,w:58,h:104,y:6,n:13,side:1,R:teinte(ROC,'#5d6b93',.12),fond:ru});
+  const e=vide(c=>{const ru=ramp(teinte(MER,'#101628',.16),.42);LB.vol.rocher(c,{seed:431,w:58,h:104,y:6,n:13,side:1,R:teinte(ROC,'#5d6b93',.12),fond:ru});
     const f1=y=>43+(y+40)/46*3,f2=y=>31+(y+140)/96*4.5,f3=y=>26+(y+222)/76*2.5;
     /* contreforts de côté, derrière le fût : ils élargissent le pied */
     const contrefort=(a,k)=>{const q=(r,y)=>pt(a,y,r),z=Math.sin(a)<0?-1:1,l=5.5*Math.cos(a)+2.2;
