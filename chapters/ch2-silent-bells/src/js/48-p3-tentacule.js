@@ -7,15 +7,19 @@ const CH=NV.CH={encre:'#08222e',nuit:'#0a2730',ombre:'#124254',base:'#1f666f',cl
 const CF={...CH,ombre:'#4a9a94',nuit:'#2c6d70',base:'#7fd0c2',clair:'#bdf2e2',vif:'#fffbe6'};
 const TX_=new Float32Array(96);for(let i=0;i<96;i++)TX_[i]=Math.max(0,Math.min(1,.5+.38*Math.sin(i*1.9)+.34*Math.sin(i*.83+2)));
 const M=64,N=new Float32Array(M*2),EP=new Float32Array(M),KL=new Float32Array(M),LA=new Float32Array(M*2),LB_=new Float32Array(M*2);
-const bord=(p,n,f,out)=>{for(let i=0;i<n;i++){const k=f(i)*EP[i];out[i*2]=p[i*2]+N[i*2]*k;out[i*2+1]=p[i*2+1]+N[i*2+1]*k}return out};
+/* dans un virage serré, le bord intérieur s'arrête au centre du virage : au-delà, la chair se retournerait */
+const VI=new Float32Array(M),VB=new Float32Array(M),plie=(i,k)=>k*VI[i]>.7?.7/VI[i]:k;
+const virage=(p,n)=>{for(let i=2;i<n-2;i++){const ax=p[i*2]-p[i*2-4],ay=p[i*2+1]-p[i*2-3],bx=p[i*2+4]-p[i*2],by=p[i*2+5]-p[i*2+1];VB[i]=Math.atan2(ax*by-ay*bx,ax*bx+ay*by)*2/(Math.hypot(ax,ay)+Math.hypot(bx,by)||1)}VB[0]=VB[1]=VB[2];VB[n-1]=VB[n-2]=VB[n-3];/* le plus serré du voisinage, pour que le pli s'ouvre et se ferme en douceur */for(let i=0;i<n;i++){let v=VB[i];for(let j=Math.max(0,i-3);j<=Math.min(n-1,i+3);j++){const q=VB[j]*(1-.12*Math.abs(j-i));if(Math.abs(q)>Math.abs(v))v=q}VI[i]=v}};
+const bord=(p,n,f,out)=>{for(let i=0;i<n;i++){const k=plie(i,f(i)*EP[i]);out[i*2]=p[i*2]+N[i*2]*k;out[i*2+1]=p[i*2+1]+N[i*2+1]*k}return out};
 const forme=(c,n,suite)=>{if(!suite)c.beginPath();c.moveTo(LA[0],LA[1]);NV.lisse(c,LA,n);NV.lisse(c,LB_,n,true);c.closePath()};
 /* une bande d'ombre le long d'un bord, tracée seulement là où elle a une épaisseur */
-const TM=new Float32Array(96),cote=(c,p,n,s0,f)=>{for(const sg of[1,-1]){let i=0;while(i<n){if(-sg*KL[i]<=s0){i++;continue}let a=Math.max(0,i-1),b=i;while(b<n-1&&-sg*KL[b]>s0)b++;const m=b-a+1;i=b+1;if(m<2)continue;for(let j=0;j<m;j++){const q=a+j,k=sg*EP[q],h=sg*(1-Math.max(0,-sg*KL[q]-s0)*f*(.72+.5*TM[q+(sg>0?5:15)]))*EP[q];LA[j*2]=p[q*2]+N[q*2]*k;LA[j*2+1]=p[q*2+1]+N[q*2+1]*k;LB_[j*2]=p[q*2]+N[q*2]*h;LB_[j*2+1]=p[q*2+1]+N[q*2+1]*h}forme(c,m,1)}}};
+const TM=new Float32Array(96),cote=(c,p,n,s0,f)=>{for(const sg of[1,-1]){let i=0;while(i<n){if(-sg*KL[i]<=s0){i++;continue}let a=Math.max(0,i-1),b=i;while(b<n-1&&-sg*KL[b]>s0)b++;const m=b-a+1;i=b+1;if(m<2)continue;for(let j=0;j<m;j++){const q=a+j,k=plie(q,sg*EP[q]),h=plie(q,sg*(1-Math.max(0,-sg*KL[q]-s0)*f*(.72+.5*TM[q+(sg>0?5:15)]))*EP[q]);LA[j*2]=p[q*2]+N[q*2]*k;LA[j*2+1]=p[q*2+1]+N[q*2+1]*k;LB_[j*2]=p[q*2]+N[q*2]*h;LB_[j*2+1]=p[q*2+1]+N[q*2+1]*h}forme(c,m,1)}}};
 /* p : [x0,y0,x1,y1,…] ; n points ; w0 épaisseur à la racine, w1 à la pointe ; o = {v côté des ventouses (1/-1), crocs, al, pw loi d'affinage, t2 tons, racine : évasement, file : ce morceau continue un autre au même endroit, ni bout ni saut de pinceau à la reprise, fine : finit en pointe, vd : longueur sans ventouse à la racine} */
 NV.tentacule=(c,p,n,w0,w1,o={})=>{if(n<3||(o.al??1)<=0)return;RIP.racine(p,n);if(o.om)RIP.ombre(c,p,n,(w0+w1)/2);const v=o.v||1,C=(NV.flash>.25||NV.flash2>.25)?CF:o.t2||CH,pw=o.pw||1;
   for(let i=0;i<n;i++){const a=Math.max(0,i-1),b=Math.min(n-1,i+1),dx=p[b*2]-p[a*2],dy=p[b*2+1]-p[a*2+1],l=Math.hypot(dx,dy)||1,u=i/(n-1);N[i*2]=-dy/l;N[i*2+1]=dx/l;
     EP[i]=.5*lp(w0,w1,Math.pow(u,pw))*(1+(o.racine||0)*Math.pow(Math.max(0,1-u/.16),2))*(o.ep?o.ep(u):1);KL[i]=N[i*2]*-.55+N[i*2+1]*-.83}
   /* les touches de pinceau s'apaisent vers une reprise */for(let i=0;i<96;i++)TM[i]=TX_[i];if(o.file)for(let i=0;i<n;i++){const k=Math.min(1,i/7,(n-1-i)/7);if(k<1)for(const j of[0,3,5,7,11,15])TM[i+j]=lp(.5,TX_[i+j],Math.min(k,1))}
+  if(o.file)virage(p,n);else VI.fill(0);
   const g=c.globalAlpha;c.globalAlpha=g*(o.al??1);c.lineJoin='round';c.lineCap='round';
   const E=o.enc??Math.max(.7,Math.min(1.25,w0*.055));
   /* ventouses : la moitié dépasse de la silhouette, comme vues de côté */

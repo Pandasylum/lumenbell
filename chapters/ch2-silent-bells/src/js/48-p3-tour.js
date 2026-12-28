@@ -31,16 +31,17 @@ const TOUR=2.62,HY=u=>lp(-262,-16,u)*(1+.24*NV.leve),HR=u=>lp(60,121,Math.pow(u,
 /* le crochet : près d'un bord (d radians), le bras descend plus vite qu'ailleurs, à gauche vers le haut, à droite vers le bas */
 const CRO=.5,croc=d=>{d=Math.atan2(Math.sin(d),Math.cos(d))/CRO;return d*Math.exp(.5-d*d/2)};
 /* son point à l'angle a, posé en i */
-function point(t,a,dx,i){const u=(a-A0)/(TOUR*TAU),gl=1+.035*Math.sin(a*1.5-t*1.7)-.07*NV.serre,R=HR(cl(u))*gl,b=a+NV.spin;H_[i*2]=TX+dx*(1-cl(u))*.9+R*Math.sin(b);H_[i*2+1]=G+HY(u)+Math.sin(a*1.5-t*1.7+1)*2.2-.2*R*Math.cos(b)+HL(u)*(.3*croc(b-PI/2)-.62*croc(b+PI/2))}
+const S0=-.4;/* angle où le bras sort de la fonte : il part de la paroi, puis s'en écarte */
+function point(t,a,dx,i){const u=(a-A0)/(TOUR*TAU),gl=(1+.035*Math.sin(a*1.5-t*1.7)-.07*NV.serre)*(1-.28*cl(1-(a-S0)/.7)),R=HR(cl(u))*gl,b=a+NV.spin;H_[i*2]=TX+dx*(1-cl(u))*.9+R*Math.sin(b);H_[i*2+1]=G+HY(u)+Math.sin(a*1.5-t*1.7+1)*2.2-.2*R*Math.cos(b)+HL(u)*(.3*croc(b-PI/2)-.62*croc(b+PI/2))}
 /* l'ombre qu'il porte sur la fonte : pas sur les crochets, qui sont au-dessus du vide */
 const ombreH=(c,n,w,g,d)=>RIP.ombre(c,H_.subarray(g*2),n-g-d,w);
 /* pt : ce morceau porte la pointe, il s'effile (la tour tourne, la pointe fait le tour avec elle) */
 function segment(c,t,A,B,dx,pt,devant,g,d){for(let i=0;i<NH;i++)point(t,lp(A,B,i/(NH-1)),dx,i);
   const ua=(A-A0)/(TOUR*TAU),ub=(B-A0)/(TOUR*TAU);if(devant)ombreH(c,NH,(HL(ua)+HL(ub))/2,g,d);NV.tentacule(c,H_,NH,HL(ua),HL(ub),{v:1,file:1,vd:g>1?HL(ua)*2.1:0,fine:pt,sansVent:!devant,ep:f=>(pt&&f>.45?1-.95*Math.pow((f-.45)/.55,1.5):1)*(1+.09*Math.sin(lp(A,B,f)*1.5-t*1.7+2.4)+(PHG.actif()?PHG.renfle(lp(ua,ub,f)):0))})}
-function helice(c,t,face,dx){if(NV.eveil<.12)return;const a0=A0,fin=a0+TOUR*TAU*NV.eveil,sp=NV.spin,s0=-.4,COIN=.36;
+function helice(c,t,face,dx){if(NV.eveil<.12)return;const a0=A0,fin=a0+TOUR*TAU*NV.eveil,sp=NV.spin,s0=S0,COIN=.36;
   if(!face){for(let k=-2;k<3;k++){if(PI*1.5+k*TAU+.2-sp<s0+.3)continue;const A=Math.max(s0,PI/2+k*TAU-.1-sp),B=PI*1.5+k*TAU+.1-sp;if(A<fin&&B>a0+.3)segment(c,t,A,Math.min(B,fin),dx,B>=fin)}return}
   for(let k=-1;k<4;k++){const bord=-PI/2+k*TAU-COIN-sp,A=Math.max(s0,bord),B=PI/2+k*TAU+COIN-sp;if(A>=fin||B<s0+.3)continue;const g=A===bord?6:1,/* où la pointe quitte la fonte */Q=fin-.57;
-    if(B<fin||Q-A<.9||Q+sp-k*TAU>1.45){if(fin-A>.3){const r_=A===s0&&Math.cos(s0+sp)>.15;let L_,x_,y_;if(r_){point(t,s0,dx,0);x_=H_[0];y_=H_[1];L_=RIP.trou(c,x_-3,y_,19,17,.2,8)}segment(c,t,A,Math.min(B,fin),dx,B>=fin,1,g,B<fin?6:1);if(r_)RIP.levre(c,L_,x_-3,y_,.35)}}
+    if(B<fin||Q-A<.9||Q+sp-k*TAU>1.45){if(fin-A>.3){const r_=A===s0&&Math.cos(s0+sp)>.15;let L_,x_,y_;const biais=f=>{/* vue de biais quand elle arrive au bord */c.save();c.translate(x_-3,0);c.scale(Math.max(.3,Math.cos(s0+sp)),1);c.translate(3-x_,0);f();c.restore()};if(r_){point(t,s0,dx,0);x_=H_[0];y_=H_[1];biais(()=>L_=RIP.trou(c,x_-3,y_,19,17,.2,8))}segment(c,t,A,Math.min(B,fin),dx,B>=fin,1,g,B<fin?6:1);if(r_)biais(()=>RIP.levre(c,L_,x_-3,y_,.35))}}
     else{/* le bout : il se décolle de la tour, la pointe s'enroule */const n=NH,m=15;for(let i=0;i<m;i++)point(t,lp(A,Q,i/(m-1)),dx,i);
       const x=H_[m*2-2],y=H_[m*2-1],an=Math.atan2(y-H_[m*2-3],x-H_[m*2-4]),q=NV.pousse(x,y,an,62,n-m+1,u=>-(2.2+4.6*u)+.5*Math.sin(t*1.4-u*3));for(let i=1;i<=n-m;i++){H_[(m-1+i)*2]=q[i*2];H_[(m-1+i)*2+1]=q[i*2+1]}ombreH(c,n,13,g,8);NV.tentacule(c,H_,n,HL((A-a0)/(TOUR*TAU)),.8,{v:-1,pw:1.5,file:1,vd:26})}}}
 /* le bras libre de gauche (celui qui fouette) : racine sous la cloche du deuxième étage */
