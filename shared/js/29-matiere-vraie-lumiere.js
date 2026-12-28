@@ -93,6 +93,13 @@ const FA=new Map(),fam=q=>{const k=typeof q==='string'?q:q.join();let v=FA.get(k
 const etoile=(c,x,y,r,nb,rot,col)=>{if(!(r>1))return;const m=/rgba\([^,]+,[^,]+,[^,]+,([\d.e-]+)\)/.exec(col),al=m?+m[1]:1,I=gerbe(fam(col)),A=c.globalAlpha;if(al<=.01)return;c.save();c.globalCompositeOperation='screen';c.globalAlpha=A*cl(al);disque(c,I,x,y,rot||0,2.3*r,2.3*r);disque(c,I,x,y,2.1-(rot||0),1.35*r,1.35*r);c.restore()};
 /* r0 : ce que l'éclat a déjà quitté ; il s'ouvre et s'efface en même temps */
 const rais=(c,x,y,r0,r1,n,rot,h,cols)=>{if(r1-r0<2||h<.3)return;const I=gerbe(fam(cols)),A=c.globalAlpha,f=cl(h/9)*Math.sqrt(cl(1-r0/r1));c.save();eclaire(c,x,y,r1*1.5,.6*f*A);c.globalCompositeOperation='screen';c.globalAlpha=A*cl(f*1.15);disque(c,I,x,y,rot||0,2.3*r1,2.3*r1);c.globalAlpha=A*f;disque(c,I,x,y,2.1-(rot||0),1.25*r1,1.25*r1);c.restore()};
+/* le premier instant d'une explosion : une gerbe de rayon r, tournée par la graine, aux rayons inégaux qui se fondent, de force f. Peinte dans les petites toiles gardées de boom : posée en grand sur l'écran, elle coûterait un tiers de l'explosion. n : une rampe */
+const eclosion=(c,x,y,r,f,sd,n)=>{if(f<=.02||r<1)return;const A=c.globalAlpha;c.save();c.globalCompositeOperation='screen';c.globalAlpha=A*Math.min(1,f);disque(c,gerbe(n),x,y,sd*1.7,2*r,2*r);c.restore()};
+/* les tons d'un appel de LB.fx (dièse ou rgba), lus comme une rampe */
+const TX=new Map(),tonsDe=T=>{const k=T.join('|');let v=TX.get(k);if(!v){v=T.map(q=>q[0]==='#'?q:'#'+q.match(/[\d.]+/g).slice(0,3).map(n=>(+n|0).toString(16).padStart(2,'0')).join(''));TX.set(k,v)}return v};
+/* LB.fx.lames, LB.fx.foyer : même appel qu'avant, une seule gerbe posée à chaque fois (les rais d'un coup en posent deux). Le foyer est un cœur chaud dont les rayons inégaux se fondent, et qui éclaire ce qui l'entoure */
+const lames=(c,x,y,r0,r1,n,rot,h,T)=>{if(r1-r0<2||h<.3)return;const A=c.globalAlpha;c.save();c.globalCompositeOperation='screen';c.globalAlpha=A*cl(h/4)*Math.sqrt(cl(1-r0/r1));disque(c,gerbe(fam(tonsDe(T))),x,y,rot||0,2.2*r1,2.2*r1);c.restore()};
+const coeur=(c,x,y,r,t,T)=>{if(!(r>=1))return;const n=fam(tonsDe(T));c.save();eclaire(c,x,y,r*2.4,.5*c.globalAlpha,0,n==='or'?LU:FROID);c.globalCompositeOperation='screen';disque(c,gerbe(n),x,y,t*.3,4.6*r,4.6*r);c.restore()};
 /* ---- ce qu'une lame laisse dans l'air : f(u) son trajet, de la queue (0) au fer (1), e la largeur au plus fort, al, t, n. Des filets inégaux qui partent en retard les uns des autres, le tranchant plus vif dehors ; ce qui est dessous s'éclaire près du fer */
 const lame=(c,f,e,al,t,n)=>{if(al<=.02||e<2)return;n=tonDe(n);const N=20,P=[];for(let i=0;i<=N;i++)P.push(f(i/N));let L=0,cr=0;for(let i=1;i<=N;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(L<12)return;
   const a=P[0],b=P[N>>1],z=P[N];cr=(b[0]-a[0])*(z[1]-b[1])-(b[1]-a[1])*(z[0]-b[0])>0?-1:1;e=Math.min(e,L*.3);
@@ -103,4 +110,4 @@ const lame=(c,f,e,al,t,n)=>{if(al<=.02||e<2)return;n=tonDe(n);const N=20,P=[];fo
     for(let j=0;j<=M_;j++){const q=j/M_,u=lp(u0,1,q)*N,i=Math.min(N-1,u|0),r=u-i,g=Math.pow(q,.7)*Math.pow(1-q,.28)*1.5,o=e*(d*Math.pow(u/N,.6)+.03*sin(q*7+d*30+(t||0)*9)),x=lp(P[i][0],P[i+1][0],r),y=lp(P[i][1],P[i+1][1],r),nx=lp(Q[i][0],Q[i+1][0],r),ny=lp(Q[i][1],Q[i+1][1],r),h=e*w*g;G.push([x+nx*(o+h),y+ny*(o+h)]);D.push([x+nx*(o-h),y+ny*(o-h)])}
     c.beginPath();for(const p of G)c.lineTo(p[0],p[1]);for(const p of D.reverse())c.lineTo(p[0],p[1]);c.fill()}
   c.restore()};
-return{lame,etoile,rais,eclaire,choc,cercle,pousse,gerbes,couchee,darde,tenu}})());
+return{lame,etoile,rais,eclosion,lames,coeur,eclaire,choc,cercle,pousse,gerbes,couchee,darde,tenu}})());
