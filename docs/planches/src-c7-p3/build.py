@@ -89,7 +89,7 @@ def fantomes(js):  # le dessin nu du fantôme : la cape à part, sans sa flamme 
     # le Scribe peut lever son livre (P.lb)
     js=un(js,"[-48,62],'sous',{x:-26,y:78+g*.6","[-48,62-(P.lb||0)*.5],'sous',{x:-26,y:78-(P.lb||0)+g*.6");js=un(js,"const ly=54+g*.6;MN","const ly=54-(P.lb||0)+g*.6;MN")
     # la Désenchaînée (desenchainee.js) : son visage, et la carrure du dessin qui va avec ; ses poses se calculent sur ses épaules à elle
-    js=un(js,"return{D3,D5,D6,gardienne}})();","return{D3,D5,D6,gardienne,visage,oreille,cou,nappe,natte,fil,peau(p){SK=PX[p];teinte()}}})();")
+    js=un(js,"return{D3,D5,D6,gardienne}})();","return{D3,D5,D6,gardienne,visage,oreille,cou,nappe,natte,fil,peau(p){VI.peau(PX[p]);teinte()}}})();")
     # ses cheveux tirés en arrière : les lignes de son portrait, lues là où elles sont
     nap=re.search(r"nappe\(c,(\[\[\[-29,-42\].*?\]\]\]),(\{v:\.24.*?\})\);",js).groups()
     js=un(js,"return{init,portrait,LI,LW,LH,HA,F,VC,",un(un(own('desenchainee.js'),'GA.D5.nappe',nap[0]),'GA.D5.reglage',nap[1])+"return{ELLE,crinF,creteF,epauleF,init,portrait,LI,LW,LH,HA,F,VC,")
@@ -133,7 +133,7 @@ def script(p):
     # hissé, ses jambes pendent : ses pieds suivent sus ; son manteau est celui du combat (src-c7-p2/manteau.js), sans retouche
     # sa main tenue par le fil reste devant lui, entre la poitrine et la ceinture : jamais sur le manteau, jamais sur la lanterne ; épaule, coude, avant-bras et poing se lisent d'un trait. Plus haut que l'épaule, elle va où le fil la tire
     js=un(js,"function points(G,t){","const mainP=(p,q)=>{const s=p.V(24+(q.tw||0),-56+(q.rl||0)),X=s[0]-p.g.x,Y=-s[1],mou=(v,m)=>v<=m-8?v:v>=m+8?m:m-Math.pow(m+8-v,2)/32,y=mou(q.hy,Y+40),b=sm(w(y,Y-26,Y+2));return[mou(p.bx+q.hx-3,X+lp(12,-27,b)),y]};\nfunction points(G,t){")
-    js=un(js,"h:[p.bx+q.hx-(p.S>.5?0:3),q.hy]","h:p.S>.5?[p.bx+q.hx,q.hy]:mainP(p,q)");js=un(js,"main:L(p.bx+q.hx-3,q.hy)","main:L(...mainP(p,q))")
+    js=un(js,"h:libre(p)","h:p.S>.5?[p.bx+q.hx,q.hy]:mainP(p,q)");js=un(js,"main:L(...libre(p))","main:L(...mainP(p,q))")
     # sa cape : arrachée au-dessus du genou à la fin de la phase II (Kevin, 26 déc. 2026) ; elle ne touche plus ni botte, ni sol (F.court, src-c7-p2/manteau.js)
     js=un(js,"lourd:1,us:F.us,cut:F.cut,","lourd:1,court:1,us:F.us,")
     # soulevé, puis relâché, le tissu suit son corps de plus près
@@ -142,7 +142,7 @@ def script(p):
     js=un(js," return MA.monter({L:[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])],"," const LL=[pas(F.av,but[0]-34,but[1]-6,F.av[0]),pas(F.ar,but[0]+27,but[1]+4,F.ar[0])];if(F.sus)LL.forEach((L,i)=>L.sus=t=>F.sus(t,i));return MA.monter({L:LL,")
     js=un(js,"if(hal){F.hal=1;F.grand=EA.combat(F,fin)","if(hal){F.hal=1;if(o.sus)F.sus=o.sus(F);F.grand=EA.combat(F,fin)")
     # les poignets : [x, y, sens de l'avant-bras]. Les fils s'y nouent, derrière la main, jamais dessus
-    js=un(js,"const cz=V(26,","const lo=(x,y)=>{const v=p.V(x,y);return[v[0]-p.g.x,-v[1]]},poig=(H,E,d)=>{const x=H[0]-E[0],y=H[1]-E[1],l=Math.hypot(x,y)||1;return[...L(H[0]-x/l*d,H[1]-y/l*d),Math.atan2(y,x)]},mH=mainP(p,q),Bl=ARM.bras(lo(-20-(q.tw||0),-56-(q.rl||0)),e,2),Sp=lo(24+(q.tw||0),-56+(q.rl||0)),Bp=e.dm>.01?ARM.bras2(Sp,e,mH):null,pL=poig(Bl.W,Bl.El,3),pP=Bp?poig(Bp.W,Bp.El,3):poig(mH,K6.coude(Sp,mH,32,31,-1),17);const cz=V(26,")
+    js=un(js,"const cz=V(26,","const lo=(x,y)=>{const v=p.V(x,y);return[v[0]-p.g.x,-v[1]]},poig=(H,E,d)=>{const x=H[0]-E[0],y=H[1]-E[1],l=Math.hypot(x,y)||1;return[...L(H[0]-x/l*d,H[1]-y/l*d),Math.atan2(y,x)]},mH=mainP(p,q),Bl=ARM.bras(lo(-20-(q.tw||0),-56-(q.rl||0)),e,2),Sp=lo(24+(q.tw||0),-56+(q.rl||0)),Bp=e.dm>.01?ARM.bras2(Sp,e,mH):null,pL=poig(Bl.W,Bl.El,3),pP=Bp?poig(Bp.W,Bp.El,3):poig(mH,BR7.libre(Sp,mH,BR7.PR).El,17);const cz=V(26,")
     js=un(js,"fer:L(...e.fer),","pL,pP,poi:L(...e.h),fer:L(...e.fer),epl:V(-22,-70),epp:V(35,-50),")
     # les mèches d'ombre passent à la langue commune (corps.js)
     js=un(js,"{cl,sm,lp,w,HZ,meche,piste,TAU}=OM,","{cl,sm,lp,w,HZ,piste,TAU}=OM,");js=un(js,"\nfunction bande(c,f,a,b,e,col,al,n){","\nlet meche=OM.meche;function bande(c,f,a,b,e,col,al,n){")

@@ -103,9 +103,13 @@ function eclat(t){const u=(t-EZ.cede)/.9;if(u<=0||u>=1)return;const[x,y]=PALM(),
 /* ---- la Voix ---- */
 function voix(t){if(t<EZ.fond[0])return;const P=pose(t),f=prof(t),c=ctx,k=ez(sg(t,EZ.cede,.62)),fa=t>EZ.fond[0]+.85?1:.9*ez(sg(t,EZ.fond[0],.85))+.1*sg(t,EZ.fond[0],.85);
   if(t>EZ.cede+.2){const o=.5*ez(sg(t,EZ.cede+.2,.5));c.save();c.globalAlpha=o;c.fillStyle='#04121c';c.beginPath();c.ellipse(MI.x+P.x,GY+3,82,7,0,0,TAU);c.fill();c.restore()}
+  const corps=al=>{c.globalAlpha=al;c.save();c.translate(MI.x,f.y);c.scale(f.s,f.s);c.translate(-VPOS[0].x,-GY);S.vPose=P;drawVoice(0,1,0,0);S.vPose=null;c.restore();c.globalAlpha=1},seuil=BAIE.b-VB;
   c.save();if(k<1){/* hors de la glace : d'abord ce qui dépasse devant (tête, mains), puis tout */
-    if(t<EZ.cede){tour(c);c.clip()}else{const h=monde(t,[-3,-60]);c.beginPath();trace(c);const R=112+300*k;c.moveTo(h.x+R,h.y);c.ellipse(h.x,h.y,R,R,0,0,TAU);c.clip()}}
-  c.globalAlpha=fa;c.save();c.translate(MI.x,f.y);c.scale(f.s,f.s);c.translate(-VPOS[0].x,-GY);S.vPose=P;drawVoice(0,1,0,0);S.vPose=null;c.restore();c.globalAlpha=1;
+    if(t<EZ.cede){tour(c);c.clip()}else{c.beginPath();c.rect(0,0,W,seuil);c.clip();const h=monde(t,[-3,-60]);c.beginPath();trace(c);const R=112+300*k;c.moveTo(h.x+R,h.y);c.ellipse(h.x,h.y,R,R,0,0,TAU);c.clip()}}
+  corps(fa);c.restore();
+  /* le bas de la robe passe le seuil en fondu : ni arc de coupe, ni apparition d'un coup */
+  const o=k<1?ez(sg(t,EZ.cede,.22)):0;if(o>0){c.save();c.beginPath();c.rect(0,seuil,W,H-seuil);c.clip();corps(fa*o);c.restore()}
+  c.save();
   /* la profondeur la voile de vert sombre, de moins en moins */
   if(t<EZ.cede){const v=(.34*(1-sg(t,...EZ.fond))+.10)*sg(t,EZ.fond[0],.9);c.fillStyle=`rgba(12,44,58,${v})`;c.fillRect(MI.x-120,MI.y-200,240,420)}
   c.restore()}

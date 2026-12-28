@@ -1,6 +1,6 @@
 /* L'Umbryn, forme finale : il est sorti entier. L'éclipse est son oeil, la salle tient entre ses mains.
    Tout ce qu'on voit est éclairé par cet oeil : quand il se ferme, il ne reste que la lanterne. */
-const CO=(()=>{const {T,piece,cale,pose,tent,cligne,lueur,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise}=K6,{corne,cont,tr,ferme,fus,petit,jour,croc,avale}=UM,AI=170,Q={},E=[722,168],/* l'œil ouvert tombe exactement sur la lune de la salle : même centre, même rayon */DE=[S7.LU[0]-722,S7.LU[1]-188],HH=262,HW=232;
+const CO=(()=>{const {T,piece,cale,pose,cligne,lueur,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise}=K6,{tent,corne,cont,tr,ferme,fus,petit,jour,croc,avale}=UM,AI=170,Q={},E=[722,168],/* l'œil ouvert tombe exactement sur la lune de la salle : même centre, même rayon */DE=[S7.LU[0]-722,S7.LU[1]-188],HH=262,HW=232;
 const LUM=['255,140,60','79,224,204','185,207,90','159,210,240','201,206,211','187,139,255'];
 const kf=()=>Math.min(LB.dpr,1.6);
 /* fente : demi-largeur à la hauteur u (0..1) */

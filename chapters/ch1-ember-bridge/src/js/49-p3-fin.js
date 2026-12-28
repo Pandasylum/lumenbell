@@ -247,7 +247,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   c.save();c.translate(lerp(x,X1,k),lerp(y,Y1,k));c.scale(z,z);c.translate(-x,-y);scene(c,t,HIVER.gros(z));c.restore();BEL3.vig(c)}
  /* ce que la mort laisse, pour la statue et l'outro (SOMMET, 78-cine-kit.js), au repère du combat : le corps de la dernière image, plaies comprises, sans ailes ; derrière lui les morceaux et la masse ; devant, les dalles dressées par la cloche de lumière */
  const FINI=T.fin+4,bles=()=>R&&R.bl&&R.bl.pl?R.bl:{g:1,s:1,b:1,t:1,pl:R?[2,3,4,5,6]:[0,1,2,3,4,5,6]};
- const reste={corps:x=>COLOSSE.vif(x,{...CORPS(FINI),t:FINI,enclume:true,bl:bles()}),derriere(c){RIP.reste(c);masse(c,FINI)},devant(c){RIP.scenes.cloche.dalles(c,RIP.fin(FINI))}};
+ const reste={corps:x=>COLOSSE.vif(x,{...CORPS(FINI),t:FINI,enclume:true,bl:bles()}),derriere(c){RIP.reste(c);masse(c,FINI)},devant(c){RIP.scenes.cloche.dalles(c,RIP.fin(FINI),1)}};
  return{reste,/* court : en Épreuve, la scène s'arrête là, au noir */
  render(c,t,court){c.setTransform(dpr,0,0,dpr,0,0);if(t>=T.approche[0]&&!court){approche(c,t);return}
   c.save();scene(c,t);c.restore();RACCORD.pose(c,t-T.debut);if(court)DEF.noir(c,cl((t-T.debut-court+.5)/.5))},

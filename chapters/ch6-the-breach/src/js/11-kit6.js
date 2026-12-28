@@ -20,6 +20,7 @@ const R={
   pierre:['#0b0c18','#191b2c','#2c3047','#474c66','#6d7189','#a2a3b4','#e9e6ea']};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a),P=d=>typeof d==='string'?new Path2D(d):d,kM=m=>Math.min(LB.dpr,m||2);
 const boite=d=>{const n=(d.match(/-?\d*\.?\d+/g)||[]).map(Number);let a=1e9,b=1e9,e=-1e9,f=-1e9;for(let i=0;i+1<n.length;i+=2){a=Math.min(a,n[i]);e=Math.max(e,n[i]);b=Math.min(b,n[i+1]);f=Math.max(f,n[i+1])}return[a,b,e-a,f-b]};
+/* la pierre de taille commune, dans les tons du chapitre (shared/js/33-pierre.js) */const {taille,tailleP,caillou,patine,assises,rangClaveaux,bil}=LB.pierre.atelier({T,ramp:(r,v)=>ramp(R[r],v),rn,lp,brise,nuit:'6,4,16',clair:'178,160,206'});
 /* pièce peinte ; d : tracé absolu M L Q C Z */
 function piece(c,d,v,o){o=o||{};const p=P(d),bb=o.bb||boite(d),r=o.r||'acier',n=o.n||4,s=o.w||Math.min(bb[2],bb[3])*.085,f=o.far?.55:1,sx=o.sx||-1,sd=(Math.abs(bb[0]*7+bb[1]*3)+301)|0;
   c.fillStyle=T(r,v-.3*f);c.fill(p);c.save();c.clip(p);for(let k=1;k<=n;k++){c.save();c.translate(sx*k*s,-k*s*.55);c.fillStyle=T(r,v-.3*f+k/n*.42*f);c.fill(p);c.restore()}
@@ -51,28 +52,7 @@ const lueur=(c,x,y,r,a,rgb)=>{rgb=rgb||'154,92,255';LB.da.glow(c,x,y,r,rgb,a)};
 
 /* ---------- tentacule de l'Umbryn : une chaîne d'angles, l'onde court de la base vers la pointe ----------
    x,y base ; a angle ; l longueur ; w demi-largeur ; o : t, curl (enroulement), amp (onde), ph, v clarté, suc ventouses (-1 ou 1 : côté), n, r rampe, bout(P) */
-function chaineT(x,y,a,l,o){const n=o.n||18,s=l/n,t=o.t||0,P=[[x,y,a]];let A=a;for(let i=1;i<=n;i++){const u=i/n;A=a+(o.curl||0)*Math.pow(u,o.pw||1.6)+(o.amp==null?.35:o.amp)*u*Math.sin(t*(o.vit||1.5)-u*(o.k||4)+(o.ph||0))+(o.s||0)*Math.sin(u*Math.PI);x+=Math.cos(A)*s;y+=Math.sin(A)*s;P.push([x,y,A])}return P}
-function ruban(c,P,w,o){const gros=w>=9,n=P.length-1,r=o.r||'ombre',v=o.v==null?.4:o.v,L=o.lum||[-.6,-.8],W=i=>w*Math.pow(1-i/n,o.eff||.8)*(o.bulb?1+.18*Math.sin(i*1.9):1)*(o.wi?o.wi[i]:1)*(o.nait?1+o.nait*Math.pow(Math.max(0,1-i*o.pas/(w*2.4)),2):1)+(o.min||.5),
-  bord=(k0,k1,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<=n;i++){const p=P[i],z=W(i)*k0;i?c.lineTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z):c.moveTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z)}for(let i=n;i>=0;i--){const p=P[i],z=W(i)*k1;c.lineTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z)}c.fill()};
-  bord(-1,1,T(r,v-.3));
-  /* modelé : la bande claire reste du côté de la source, quel que soit l'enroulement */
-  for(const [k,z,dv,al] of [[.86,.05,-.1,1],[.8,.42,.1,1],[.7,.56,.3,.9]]){c.fillStyle=T(r,v+dv,al);c.beginPath();const S=P.map((p,i)=>{const nx=-Math.sin(p[2]),ny=Math.cos(p[2]),d=nx*L[0]+ny*L[1],q=Math.max(-1,Math.min(1,d*3));return[p,nx*q,ny*q,W(i),Math.min(1,Math.abs(d)*3)]});/* sur un gros bras, le jour ne court pas d'un bout à l'autre : il se rompt sur les muscles */const Z=S.map((_,i)=>gros&&dv>0?lp(k,z,cl((dv>.2?-.15:.35)+.75*Math.sin(i*1.31)+.45*Math.sin(i*2.77+1))):z);S.forEach(([p,a,b,w],i)=>i?c.lineTo(p[0]+a*w*k,p[1]+b*w*k):c.moveTo(p[0]+a*w*k,p[1]+b*w*k));for(let i=n;i>=0;i--){const [p,a,b,w]=S[i];c.lineTo(p[0]+a*w*Z[i],p[1]+b*w*Z[i])}c.fill()}
-  /* et la peau se plisse en travers, du côté du dos */if(gros){const E=[[],[]];let d=0;for(let i=2;i<n-1;i++){const p=P[i],w=W(i);d+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);if(w<5||d<w*(.55+.4*Math.abs(Math.sin(i*4.1))))continue;d=0;const u=[Math.cos(p[2]),Math.sin(p[2])],m=[-u[1],u[0]],s=o.suc?-o.suc:(m[0]*L[0]+m[1]*L[1]>0?1:-1),at=(a,b)=>[p[0]+m[0]*s*w*a+u[0]*w*b,p[1]+m[1]*s*w*a+u[1]*w*b],h=.05+.05*Math.abs(Math.sin(i*2.3)),j=.28+.3*Math.abs(Math.sin(i*1.7));E[0].push([at(.97,-.12),at(.6,h*1.5),at(j,.1),at(.6,-h*.6)]);E[1].push([at(.9,-.02),at(.62,h*1.5+.1),at(j+.1,.16),at(.62,h*1.5)])}E.forEach((G,k)=>{c.fillStyle=k?T(r,v+.3,.6):T(r,v-.28,.85);c.beginPath();for(const [a,b,e,f] of G){c.moveTo(...a);c.quadraticCurveTo(...b,...e);c.quadraticCurveTo(...f,...a)}c.fill()})}
-  /* ventouses : le ventre du bras est une chair plus pâle ; des coussins y gonflent en quinconce, de plus en plus petits. Large bourrelet, éclairé d'un seul côté, creux étroit et doux. Leur pas suit leur taille : jamais une file d'anneaux égaux */
-  if(o.suc&&w>2.4){const s=o.suc,m0=Math.max(2,n-2),bande=(k0,k1,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<=m0;i++){const p=P[i],z=W(i)*k0*s;i?c.lineTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z):c.moveTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z)}for(let i=m0;i>=0;i--){const p=P[i],z=W(i)*k1*s;c.lineTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z)}c.fill()};
-   bande(.02,.95,T(r,v-.12));bande(.12,.88,T(r,v+.02));const V=[];let d=9e9,m=0,x0=P[1][0],y0=P[1][1];
-   for(let i=1;i<n-1;i++){const p=P[i],z=W(i),g=m%2,q=z*(g?.25:.36);if(q<.7)break;d+=Math.hypot(p[0]-x0,p[1]-y0);x0=p[0];y0=p[1];if(d<z*.6)continue;d=0;m++;const k=(g?.24:.62)*s,X=p[0]-Math.sin(p[2])*z*k,Y=p[1]+Math.cos(p[2])*z*k;V.push([X,Y,q,p[2]])}
-   /* une couleur, un seul tracé pour tout le bras */const e=(u,f,h,col,q0)=>{c.fillStyle=col;c.beginPath();for(const [X,Y,q,a] of V){if(q<=(q0||0))continue;const x=X+L[0]*q*u,y=Y+L[1]*q*u;c.moveTo(x+Math.cos(a)*q*f,y+Math.sin(a)*q*f);c.ellipse(x,y,q*f,q*h,a,0,TAU)}c.fill()};
-    e(-.34,1.2,1.02,T(r,v-.24));e(0,1.12,.94,T(r,v+.08));e(.16,.92,.74,T(r,v+.24));e(.36,.62,.46,T(r,v+.4),1.6);e(.02,.5,.38,o.lueS?T('lum',.4+.3*o.lueS):T(r,v-.22));e(-.12,.34,.22,o.lueS?T('lum',.8,o.lueS):T(r,v+.06),2.6)}
-  /* reflets mouillés : des virgules effilées, posées sur le dos */
-  if(o.mou!==0&&!gros){c.fillStyle=T(r,1,.7);c.beginPath();for(let i=1;i<n-3;i+=5){if(W(i)<1.6)break;/* jamais sur les ventouses */if(o.suc&&w>2.4&&(-Math.sin(P[i][2])*L[0]+Math.cos(P[i][2])*L[1])*o.suc>0)continue;const f=(j,k)=>{const p=P[j],nx=-Math.sin(p[2]),ny=Math.cos(p[2]),d=nx*L[0]+ny*L[1]>0?1:-1;return[p[0]+nx*W(j)*k*d,p[1]+ny*W(j)*k*d]},A=f(i,.66),B=f(i+1,.78),C=f(i+2,.64),D=f(i+1,.54);c.moveTo(...A);c.quadraticCurveTo(...B,...C);c.quadraticCurveTo(...D,...A)}c.fill()}
-  return P}
-/* la racine d'un tentacule : LB.racine (shared), dans les couleurs du chapitre. o.rac : rampe de la peau d'où il sort, vr : sa clarté ; sans rac, il sort de la chair de l'Umbryn ; col : base élargie, ou resserrée si négatif */
-const racine=(c,x,y,a,w,o)=>{const r=o.rac||'ombre',u=o.v==null?.4:o.v,v=o.vr==null?u-.05:o.vr;LB.racine(c,x,y,a,w,(d,al)=>T(r,v+d,al),(d,al)=>T('ombre',Math.max(0,u+d),al),!o.rac)};
-const tent=(c,x,y,a,l,w,o)=>{const P=chaineT(x,y,a,l,o);if(o.rac===0||l<w*2.5)return ruban(c,P,w,o);ruban(c,P,w,{...o,nait:o.col||.2,pas:l/(P.length-1)});racine(c,x,y,P[0][2],w*(1+(o.col||.12))+(o.min||.5),o);return P};
-/* un trait qui part plein et finit en pointe : veines, mèches. deb : il part aussi en pointe */
-const effile=(c,L,w,col,deb)=>{const S=[L[0]],n=L.length-1;for(let i=1;i<n;i++){const m=q=>[(L[i][0]+q[0])/2,(L[i][1]+q[1])/2],a=i>1?m(L[i-1]):L[0],b=i<n-1?m(L[i+1]):L[n];for(let j=1;j<6;j++){const k=j/5,p=1-k;S.push([p*p*a[0]+2*p*k*L[i][0]+k*k*b[0],p*p*a[1]+2*p*k*L[i][1]+k*k*b[1]])}}if(n<2)S.push(L[1]);
-  const N=S.length-1,A=[],B=[];S.forEach((p,i)=>{const e=S[Math.min(N,i+1)],b=S[Math.max(0,i-1)],l=Math.hypot(e[0]-b[0],e[1]-b[1])||1,z=w/2*Math.pow(1-i/N,.7)*(deb?Math.min(1,Math.sqrt(.02+i/N/deb)):1);A.push([p[0]-(e[1]-b[1])/l*z,p[1]+(e[0]-b[0])/l*z]);B.push([p[0]+(e[1]-b[1])/l*z,p[1]-(e[0]-b[0])/l*z])});poly(c,[...A,...B.reverse()],col)};
+/* les bras de l'Umbryn : la chaîne d'angles, le bras et ses ventouses, sa racine, le trait en pointe : shared/js/33-chair.js */const {chaineT,ruban,racine,tent,effile}=LB.chair.bras({T,lp,cl,TAU,poly});
 /* œil étranger : paupière de chair, iris violet, pupille en fente ; ou 0 à 1, rx,ry regard */
 /* œil : celui de la porte (LB.oeil), en petit, sa pupille en fente. Deux pièces cuites à la première ouverture : le globe et ses veines ; l'iris, qui suit le regard. La cornée ne bouge pas. ou : ouverture ; rx, ry : regard */
 /* q : grain de la pièce, plus fin pour un œil peint en grand (derrière la porte), sinon l'iris est flou */
@@ -91,8 +71,6 @@ function eclat(c,L,m,v,o){o=o||{};const n=L.length,lx=-.62,ly=-.78,r=o.r||'obs';
   /* reflet de verre */if(o.ref!==0){const a=L[0],b=L[1];c.fillStyle=T(r,.9,.32);c.beginPath();c.moveTo(lp(a[0],m[0],.25),lp(a[1],m[1],.25));c.lineTo(lp(b[0],m[0],.35),lp(b[1],m[1],.35));c.lineTo(lp(b[0],m[0],.6),lp(b[1],m[1],.6));c.closePath();c.fill()}}
 /* blessure : fêlure sombre où luit l'Umbryn */
 const fis=(c,L,w,k)=>k===0?brise(c,L,T('ombre',0),w||2.4):BL.fente(c,L,(w||2.4)*.95);
-/* chaîne le long d'une courbe de Bézier, s taille d'un maillon */
-function chaine(c,L,s,n,v){v=v||.45;for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),b=bz(L,Math.max(0,u-.02)),a=Math.atan2(q[1]-b[1],q[0]-b[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.03,0],[s*.38,v,0],[s*.12,v+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
 /* lanterne de l'ordre, lumière violette qui bat ; k 0 (vide) à 1. (x,y) : anneau, elle pend dessous */
 function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);c.rotate(o.a||0);c.scale(s,s);c.translate(0,31);
   if(k>0&&o.halo!==0){lueur(c,0,1,62,.62*k)}
@@ -101,7 +79,7 @@ function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);
   /* cas 1 : le verre étoilé ; 2 : une vitre manque */if(o.cas){c.save();c.clip(v);if(o.cas>1){poly(c,[[-10,-9],[-3.500,-9],[-5.200,-2],[-3.600,2],[-6.500,6],[-9.500,1]],T('ombre',.03));ligne(c,[[-3.500,-9],[-5.200,-2],[-3.600,2],[-6.500,6],[-9.500,1]],'#fff',.9)}const I=[3,-1];for(const L of [[[9,-8]],[[1,-9]],[[9,3]],[[5,6],[4,12]],[[-3,3],[-5,11]],[[-3,-4]]])ligne(c,[I,...L],T('lum',.95,.8),.6);ligne(c,[[6.500,-5],[2,-6],[-.5,-2],[.5,2],[4,3],[6.700,.8]],T('lum',.95,.45),.5);c.restore()}
   const m=(d,w,z)=>{c.strokeStyle=T('fer',z);c.lineWidth=w;c.lineCap='round';c.stroke(P(d))};m('M-10.6 -9L-8.8 12M10.6 -9L8.8 12',1.9,.2);m('M-4.9 -9L-4.2 12.4M4.9 -9L4.2 12.4',1.2,.3);m('M-10.9 -8L-9 11.6',.8,.85);
   for(const d of ['M-14 -8.6Q-8.6 -11.6 -6.2 -17.4L6.2 -17.4Q8.6 -11.6 14 -8.6Q0 -5.6 -14 -8.6Z','M-6.8 -17Q-3 -20.6 -1.6 -26L1.6 -26Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.4Q0 14.4 10.6 11.4L8 16.4Q0 18.8 -8 16.4Z']){const p=P(d);c.fillStyle=T('laiton',.42);c.fill(p);c.save();c.clip(p);c.fillStyle=T('laiton',.76);c.fillRect(-14,-27,11,46);c.fillStyle=T('laiton',.16);c.fillRect(5,-27,12,46);c.restore()}
-  m('M-14 -8.6Q0 -5.4 14 -8.6',1.2,.8);c.strokeStyle=T('laiton',.6);c.lineWidth=1.9;c.beginPath();c.arc(0,-30,3.6,0,TAU);c.stroke();c.restore()}
+  m('M-14 -8.6Q0 -5.4 14 -8.6',1.2,.8);LB.anse(c,LB.chaine.de(T("laiton",.42),T("laiton",.92)),8.6,-11.6,-33.4,2,.55);c.restore()}
 
 /* ---------- mains ---------- poignet à l'origine, x vers les doigts ; on voit le dos. s=1 : pouce côté +y, s=-1 : côté -y.
    Doigts en trois phalanges, dessinés de la griffe vers la jointure ; m : matière, g : matière des griffes, L : longueur des doigts, G : griffes, ep : épaisseur */
@@ -123,4 +101,4 @@ function poing(c,x,y,a,s,o){const m=o.m||'peau',v=o.v==null?.6:o.v,k=o.k||1,G=o.
 /* coude d'un bras à deux os : pli +1 ou -1 */
 const coude=(S,H,a,b,pli)=>{const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.max(.01,Math.min(a+b-.5,Math.hypot(dx,dy))),q=Math.acos(cl((a*a+d*d-b*b)/(2*a*d)*.5+.5)*2-1),g=Math.atan2(dy,dx)+pli*q;return[S[0]+Math.cos(g)*a,S[1]+Math.sin(g)*a]};
 const osP=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);return{at,d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`}};
-return{R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,rivet,clous,sangle,plaq,fen,lueur,chaineT,ruban,racine,tent,effile,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();
+return{taille,patine,assises,rangClaveaux,bil,tailleP,caillou,R,T,P,piece,cale,faisceau,pose,bz,mel,rang,etoffe,galon,rivet,clous,sangle,plaq,fen,lueur,chaineT,ruban,racine,tent,effile,oeil,cligne,tic,fis,eclat,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();

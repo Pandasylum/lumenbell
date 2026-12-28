@@ -23,11 +23,13 @@ function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.glo
   {const g=c.createRadialGradient(0,0,4,0,0,mw);g.addColorStop(0,'#01030c');g.addColorStop(.55,'#071634');g.addColorStop(1,'#17406c');c.save();c.scale(1,mh/mw);c.fillStyle=g;c.fillRect(-mw*1.1,-mw*1.1,mw*2.2,mw*2.2);c.restore()}
   if(o.fond)o.fond(c);
   /* quatre anneaux de dents qui se contractent vers la gorge */
-  const vit=(TT*.55)%1;for(let q=4;q>=1;q--){const u=q-vit,k=Math.pow(.76,u),n=20;if(k<.2)continue;const al=Math.min(1,(4-u)*1.5);c.globalAlpha=g0*Math.max(0,al);for(let i=0;i<n;i++){const an=(i+(q%2)*.5)/n*TAU+.03*Math.sin(TT*2+i),p=lev(an,k),z=lev(an,k*.62);GB4.dent(c,p[0],p[1],(z[0]-p[0])*.72,(z[1]-p[1])*.72,5.4*k,-.05-.16*u)}}
+  const vit=(TT*.55)%1;for(let q=4;q>=1;q--){const u=q-vit,k=Math.pow(.76,u),n=20;if(k<.2)continue;const al=Math.min(1,(4-u)*1.5);c.globalAlpha=g0*Math.max(0,al);for(let i=0;i<n;i++){const an=(i+(q%2)*.5)/n*TAU+.03*Math.sin(TT*2+i),p=lev(an,k),z=lev(an,k*.62);GB4.dent(c,p[0],p[1],(z[0]-p[0])*(.62+.3*h2(i,q+11)),(z[1]-p[1])*(.62+.3*h2(i,q+11)),6.4*k,-.05-.13*u,.1+.1*h2(i,q+17))}
+    /* le bourrelet de chair où elles sont plantées, par-dessus leur pied : encre, puis l'arête mouillée, comme de profil */{const B=(z,l,col)=>{c.strokeStyle=col;c.lineWidth=l*k;c.beginPath();for(let i=0;i<=60;i++){const an=i/60*TAU,p=lev(an,k*(z+.012*Math.sin(an*n)));i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.closePath();c.stroke()};B(1.07,17,T('encre',.03));B(1.055,10,T('encre',.2-.03*u));B(1.02,1.7,T('peau',.6-.09*u))}}
   c.globalAlpha=g0;if(o.dev)o.dev(c);if(o.lan!==0){const k=(o.lan==null?1:o.lan)*j;lueur(c,0,4,30,.55*k,'255,186,104');lueur(c,0,4,9,.95*k,'255,236,190')}
   c.restore();
   /* gencive et premier rang : les grandes dents, celles du profil */
-  c.strokeStyle=T('encre',.03);c.lineWidth=9;c.stroke(M);for(let i=0;i<22;i++){const an=(i+.5)/22*TAU,haut=Math.sin(an)<0,p=lev(an,1.03),z=lev(an,.5),l=(haut?.98:.74)*(.78+.42*h2(i,3))*lp(.34,1,j);GB4.dent(c,p[0],p[1],(z[0]-p[0])*l*.72+ (haut?0:0),(z[1]-p[1])*l*.72+(j<.3?(haut?14:-12)*(1-j/.3):0),8.4,.12+.2*(Math.cos(an)>0?1:0))}
+  c.strokeStyle=T('encre',.03);c.lineWidth=9;c.stroke(M);for(let i=0;i<22;i++){const an=(i+.5)/22*TAU,haut=Math.sin(an)<0,p=lev(an,1.03),z=lev(an,.5),l=(haut?.98:.74)*(.78+.42*h2(i,3))*lp(.34,1,j);GB4.dent(c,p[0],p[1],(z[0]-p[0])*l*.72+ (haut?0:0),(z[1]-p[1])*l*.72+(j<.3?(haut?14:-12)*(1-j/.3):0),8.4,.06*(Math.cos(an)>0?1:0),.05+.07*h2(i,7))}
+  c.strokeStyle=T('encre',.04);c.lineWidth=6;c.stroke(M);
   c.strokeStyle=T('os',.9,.5);c.lineWidth=1.4;c.stroke(M);
   /* les yeux : deux grappes qui pleurent l'encre */
   for(const d of [-1,1])YX.forEach(([ex,ey,es],i)=>{const X0=d*ex*lp(.94,1,j),Y0=ey<-10?Yh+(ey+22)*lp(.62,1,j)-lp(4,0,j):ey*1.2,k=typeof R==='function'?R(i*2+(d>0?1:0)):R;if(i<3){c.strokeStyle=T('encre',.02);c.lineWidth=es*.5;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(X0+d*6,Y0+es*1.6,X0+d*3,Y0+es*(2.6+.5*Math.sin(TT+i)));c.stroke()}

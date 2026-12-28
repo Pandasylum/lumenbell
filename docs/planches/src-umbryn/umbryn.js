@@ -1,6 +1,6 @@
 /* L'Umbryn, planche de proposition. Encre presque noire, seule la lumière blanche lui donne un contour.
    Repère : sol du puits à (X0,Y0). S(t) : l'état du corps ; draw : tout le corps. */
-const UM=(()=>{const {T,piece,cale,pose,tent,ruban,seg,griffe,coude,chaine,lueur,cligne,tic,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,etoffe}=K6;const Q={},X0=785,Y0=468;
+const UM=(()=>{const {T,piece,cale,pose,seg,griffe,coude,chaine,lueur,cligne,tic,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,etoffe}=K6;/* ses bras : ventouses en coussins et reflets effilés */const ruban=(c,P,w,o)=>K6.ruban(c,P,w,{...o,coussins:1}),tent=(c,x,y,a,l,w,o)=>ruban(c,K6.chaineT(x,y,a,l,o),w,o);const Q={},X0=785,Y0=468;
 K6.R.nuit=['#030207','#0a0814','#171428','#2d2947','#565279','#a3a2cb','#f6f6ff'];K6.R.toile=['#25232e','#4b4854','#77747f','#a6a4aa','#d3d1d2','#f1f0ee','#ffffff'];
 const LUM=['255,140,60','79,224,204','185,207,90','159,210,240','201,206,211','187,139,255'];
 const lis=(A,i,u)=>{const g=k=>A[Math.max(0,Math.min(A.length-1,k))],a=g(i-1),b=g(i),d=g(i+1),e=g(i+2);return .5*(2*b+(d-a)*u+(2*a-5*b+4*d-e)*u*u+(3*b-a-3*d+e)*u*u*u)};

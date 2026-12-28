@@ -9,3 +9,9 @@ Les deux points repris ensuite (cornes, racines des tentacules et barbes) sont v
 - Barbe : des mèches nées à des hauteurs différentes se recouvrent et cachent la naissance ; une mèche se retire au lieu de devenir translucide. Veines de la joue : `K6.effile`, en pointe.
 
 À éviter : un bras posé par sa coupe droite, une collerette ou un manchon flou commun à plusieurs bras, des mèches qui partent toutes de la même ligne, une mèche à demi transparente.
+
+## Un seul dessin pour le C6 et le C7
+
+Kevin, 28 décembre 2026 : « unicité mon gars, ça évite ce genre de soucis ». Les bras de l'Umbryn, le cœur d'une plaie, la coupe d'un os et les membres du Dévoré (chair, fer, cornes) sont dans `shared/js/33-chair.js` (`LB.chair`). Le C6 les appelle ; `tools/c7_commun.py` met le même appel dans les dessins fabriqués du C7 (`c7_kit.py`, `c7_montee.py`, `c7_films.py`) et s'arrête si la planche et la pièce ne disent plus la même chose. Image identique au pixel avant et après.
+
+Dans la rue de l'intro du C6, une dalle hors de la vue ne se peint plus (`rue6.js`) : même image, moins de tracés.

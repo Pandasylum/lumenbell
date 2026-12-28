@@ -143,6 +143,8 @@ const save=s=>LB.store.set(LB.key('feats'),JSON.stringify(s));
 /* tours ouvertes : écrit par le hub (LB.feats.tours), 3 sans lui ; dans un chapitre, au moins ce chapitre */
 const DEF_TOURS=3,chapIci=()=>+(/^ch(\d)/.exec(LB.id||'')||[0,0])[1];
 const tours=()=>Math.max(DEF_TOURS,chapIci(),+LB.store.get(LB.key('feats-tours'),DEF_TOURS)||0);
+/* une tour reste à venir (écrit par le hub, 2e argument de LB.feats.tours) : la dernière cloche l'attend, sans que rien ne l'annonce */
+const suite=()=>tours()<7&&LB.store.get(LB.key('feats-suite'),'0')==='1';
 const CHAPS=()=>Array.from({length:tours()},(_,i)=>i+1);   // chapitres sortis
 const ouvert=f=>!(parseInt(f.id,10)>tours());
 const PAR_CHAP=['fin','hard','trial'];   // compteurs « un palier par chapitre »
@@ -224,7 +226,7 @@ let cafe=0;
 const carillonDu=()=>tours()>=7;
 /* Une cloche pour les gouverner toutes (L-allbells) : tous les autres hauts faits, tous paliers. Se rééteint quand un chapitre en ajoute (grant faux : sans la rallumer) */
 function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
-  const full=LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
+  const full=!suite()&&LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 /* ---------- API ---------- */
 LB.feats={state(){return read()},
@@ -268,7 +270,7 @@ LB.feats={state(){return read()},
   busy:null,
   /* page des hauts faits (hub) */
   /* appelé par le hub : la dernière cloche s'y rallume s'il ne manque plus rien */
-  tours(n){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));syncAll(true)}return tours()},
+  tours(n,reste){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));LB.store.set(LB.key('feats-suite'),reste?'1':'0');syncAll(true)}return tours()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},

@@ -47,12 +47,7 @@ function balustre(c,x0,x1,y,h,v){const n=Math.round((x1-x0)/(h*.42)),w=(x1-x0)/n
 const pilier=(c,x,y,w,h,v)=>{piece(c,`M${x-w} ${y}L${x-w} ${y-h}L${x+w} ${y-h}L${x+w} ${y}Z`,v,{r:'pierre',w:w*.3});piece(c,`M${x-w*1.250} ${y-h}L${x-w*1.150} ${y-h-w*.6}L${x+w*1.150} ${y-h-w*.6}L${x+w*1.250} ${y-h}Z`,v+.14,{r:'pierre',w:w*.2});piece(c,`M${x-w*1.250} ${y}L${x-w*1.150} ${y-w*.5}L${x+w*1.150} ${y-w*.5}L${x+w*1.250} ${y}Z`,v+.04,{r:'pierre',w:w*.2})};
 /* arbre d'hiver, cyprès : ponctuent les pentes */
 /* cyprès : une flamme de touffes serrées, claires à gauche (la lune), sombres à droite, sur un tronc court */
-const cypres=(c,x,y,h,v)=>{const r=rn(Math.round(x*7+h*3)),W=u=>h*.12*(u<.3?.62+.38*Math.sin(u/.3*Math.PI/2):1-Math.pow((u-.3)/.72,1.35)),n=Math.max(6,Math.min(20,Math.round(h/5)));
- poly(c,[[x-h*.022,y-h*.1],[x+h*.022,y-h*.1],[x+h*.03,y],[x-h*.03,y]],T('bure',v+.06));
- for(let j=0;j<n;j++){/* de bas en haut : la touffe du dessus couvre la pointe de celle du dessous */const u=j/n,w=W(u),e=h*(.2-.05*u),Y=y-h*(.05+.8*u),m=w>h*.05?4:3;
-  for(let i=0;i<m;i++){const k=m-1-i,q=(k+.5)/m*2-1,X=x+q*w*.72+(r()-.5)*w*.2,z=w*(.42+.2*r()),t=Y-e*(1-.35*Math.abs(q))-r()*h*.03,l=v+.62*Math.pow(cl(.46-q*.6),1.5)+.05*r();
-   c.fillStyle=T('pierre',l*.8);c.beginPath();c.moveTo(X+(x-X)*.35,t);c.quadraticCurveTo(X-z*1.15,Y-e*.4,X-z*.7,Y);c.quadraticCurveTo(X,Y+h*.022,X+z*.7,Y);c.quadraticCurveTo(X+z*1.15,Y-e*.4,X+(x-X)*.35,t);c.fill();
-   if(q<.2&&h>26){c.strokeStyle=T('etole',l+.24,.55);c.lineWidth=Math.max(.5,h*.009);c.beginPath();c.moveTo(X+(x-X)*.35,t);c.quadraticCurveTo(X-z*1.05,Y-e*.42,X-z*.66,Y-e*.05);c.stroke()}}}};
+/* le cyprès, commun aux deux chapitres (shared/js/33-bati.js) */const cypres=(c,x,y,h,v,o)=>LB.vol.cypres6(c,x,y,h,v,{tronc:K6.R.bure,...o});
 /* maison de village à deux pans, façade à colombages ; renvoie ses fenêtres */
 function maison(c,x,y,w,h,s,v,o){o=o||{};const m=h*.66,e=w/130,F=[];mur(c,chem([[x,y],[x,y-h],[x+w,y-h],[x+w,y]]),[x,y-h,w,h],11*e,23*e,X=>v+.16*(1-(X-x)/w)*(o.g||1),s);for(const X of [0,.33,.66,1])poly(c,[[x+w*X-3.500*e,y],[x+w*X+3.500*e,y],[x+w*X+3.500*e,y-h],[x+w*X-3.500*e,y-h]],T('corne',v-.06));poly(c,[[x-3*e,y-h*.52],[x+w+3*e,y-h*.52],[x+w+3*e,y-h*.52+6*e],[x-3*e,y-h*.52+6*e]],T('corne',v));for(const X of [.02,.68])brise(c,[[x+w*X,y-h*.5],[x+w*(X+.3),y-h*.96]],T('corne',v-.04),4*e);
   const P=[[x-16*e,y-h+7*e],[x+w*.2,y-h-m],[x+w*.84,y-h-m-5*e],[x+w+16*e,y-h+7*e]];K4.R.tu6=K6.R.etole;K4.rangs(c,chem(P),[x-18*e,y-h-m-8*e,w+36*e,m+17*e],8*e,14*e,(X,Y)=>v*.7+.12+.24*(1-(Y-(y-h-m))/m),s+9,{r:'pc6',bruit:.13});brise(c,P,T('etole',.9,.75),1.700*e);poly(c,[P[0],P[3],[x+w,y-h+18*e],[x,y-h+18*e]],'rgba(6,4,16,.6)');
