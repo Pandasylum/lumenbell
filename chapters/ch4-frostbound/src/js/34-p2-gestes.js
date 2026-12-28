@@ -72,7 +72,7 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),{A,
   /* L'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
   c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hl,A,el);poing(c,Q.pres,H,A,ep);
   if(bl>1)PL4.souffle(c,R([-44,-206]));calque(c,bl>1?'gel2':'gel');
-  if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L)neige(c,H[0]+ca*k-18,H[0]+ca*k+18,3,9,7,-1)}
+  if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L){c.save();c.translate(H[0]+ca*k,0);calque(c,'tas');c.restore()}}
   if(froid)for(let k=0;k<4;k++){const u=(gt*.28*(bl?1.6:1)+k/4)%1,g=c.globalAlpha;c.globalAlpha=g*.5*Math.sin(u*Math.PI);LB.fx.virgule(c,n[0]-32-u*26,n[1]-18+u*u*76,8+u*16,6+u*10,2+k,4.9+k,4,k%2?'#dff6f4':'#86cfe0');c.globalAlpha=g}
   c.restore()}
 /* sillage de la lame : croissants de givre entre deux instants, tirés du vrai geste, fondus vers l'arrière */

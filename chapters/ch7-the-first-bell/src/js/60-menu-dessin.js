@@ -20,7 +20,8 @@ const R={
   pierre:['#0b0c18','#191b2c','#2c3047','#474c66','#6d7189','#a2a3b4','#e9e6ea']};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a);
 let LA_;
-const galon=(c,L,w,v,r)=>(LA_||(LA_=LB.laiton(T))).filet(c,L,w,v,r);
+const laiton=()=>LA_||(LA_=LB.laiton(T)),
+ galon=(c,L,w,v,r)=>laiton().filet(c,L,w,v,r);
 const lueur=(c,x,y,r,a,rgb)=>{rgb=rgb||'154,92,255';LB.da.glow(c,x,y,r,rgb,a)};
 return{R,T,galon,lueur,TAU,cl,lp,rn,lg,poly}})();
 const K7=(()=>{const {R,T,cl}=K6;

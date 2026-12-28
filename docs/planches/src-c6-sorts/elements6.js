@@ -60,6 +60,7 @@ const xA=(o,n,X,d,a)=>o[n]==null?(o[n]=X.Pt(X.t-d+a).x):o[n];
 const dec=(P,x,y)=>[P[0]+x,P[1]+y];
 
 /* ---- ce que l'esprit entier porte sur lui ---- */
+const GL9=[.2,.95,1.5,2.3,2.9,3.7,4.4,5.05,5.8];/* la gloire du géant : neuf gerbes inégales */
 const PEAUX={
  feu:{aura:1,te:['#ff8420','#8a3410',[[0,'rgba(255,236,170,.55)'],[.4,'rgba(255,160,60,.22)'],[1,'rgba(200,50,20,.5)']]],
   /* des langues inégales lèchent le dos, l'épaule et l'ourlet : elles naissent dans la forme, derrière elle */
@@ -70,7 +71,7 @@ const PEAUX={
   /* la foudre suit ses contours : elle saute d'un point du corps au suivant, de l'épaule à la main, de la main à la lanterne */
   sur(c,G,d,t,k){if(k<.3)return;const g=G.GE(d),C=Math.cos(g.le),D=Math.sin(g.le),R=(x,y)=>[G.X0+G.K*(x*C-y*D),HYm-2+G.K*(x*D+y*C)],m=mainE(g),M=[G.X0+G.K*m[0],HYm-2+G.K*m[1]],L=[R(-66,-24),R(-44,-62),R(-24,-98),R(-4,-128),R(20,-100),M,G.LP(d)],n=Math.floor(t*13),f=t*13-n;for(let i=0;i<6;i++){if(i<4&&H2(i+n*5,2061)>.34)continue;LB.fx.eclair(c,L[i],L[i+1],{w:i>3?3.6:2.4,k:cl(f*3+.25),al:k*(1-.55*f),seed:n*3+i*7,br:2,amp:1.6})}}},
  jour:{te:['#ffbe46','#b8863a',[[0,'rgba(255,253,232,.62)'],[.45,'rgba(255,226,150,.28)'],[1,'rgba(255,176,80,.3)']]],
-  sous(c,G,d,t,k){const g=G.GE(d),P=[G.X0+G.K*(4+110*g.le),HYm-G.K*108];c.save();c.globalCompositeOperation='screen';lueur(c,P[0],P[1],330,.75*k,'255,190,100');for(let i=0;i<24;i++)rai(c,P,i/24*TAU+t*.08,(i%2?250:360)*k,5,22,.36*k,'255,220,150');c.restore();c.save();c.globalCompositeOperation='screen';c.globalAlpha*=.8;const R=118*k;for(const [r,w,v] of [[1.02,9,OR3[0]],[1,5,OR3[1]],[1,2,OR3[2]]]){c.strokeStyle=v;c.lineWidth=w*k;c.beginPath();c.arc(P[0],P[1],R*r,0,TAU);c.stroke()}for(let i=0;i<16;i++){const a=i/16*TAU+t*.08,l=i%2?16:30;poly(c,[[P[0]+Math.cos(a-.05)*R,P[1]+Math.sin(a-.05)*R],[P[0]+Math.cos(a)*(R+l*k),P[1]+Math.sin(a)*(R+l*k)],[P[0]+Math.cos(a+.05)*R,P[1]+Math.sin(a+.05)*R]],OR3[1])}c.restore()},
+  sous(c,G,d,t,k){const g=G.GE(d),P=[G.X0+G.K*(4+110*g.le),HYm-G.K*108];c.save();c.globalCompositeOperation='screen';lueur(c,P[0],P[1],330,.75*k,'255,190,100');c.restore();LB.matiere.gerbes(c,P[0],P[1],GL9,t,430*k,.5*k,'or',.1);const R=122*k;for(const z of[1,1.07])LB.matiere.cercle(c,P[0],P[1],R*z,R*z,.3,22*k,'or',z*3+t*.12)},
   sur(){}}};
 
 /* ================= Ce que chaque contre casse dans le lieu ================= */

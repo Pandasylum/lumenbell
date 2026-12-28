@@ -76,3 +76,10 @@ LB.voiles=(T,cale)=>{const {cl,rn,TAU}=LB.da,H=(i,k)=>{const x=Math.sin(i*127.1+
   /* chaque amas penche un peu, selon son numéro et l'endroit où il roule ; jamais dressé, même au bord de l'écran */
   const nuage=(c,B,v,a)=>{if(!B.length)return;c.save();const g0=c.globalAlpha*(a==null?1:a);B.forEach(([x,y,r,m],j)=>{if(r<.8)return;const i=m==null?j:Math.abs(m|0),h=H(i,43),L=voile(v+.12*(H(i,29)-.5),i%4),z=L._b,k=r/60*(2.5+.9*h),kx=k*1.45,ky=k*.82;c.globalAlpha=g0*(.62+.25*H(i,31));c.save();c.translate(x,y);c.rotate((h-.5)*.84+.3*Math.sin((x-y)*.004));c.scale(i%2?1:-1,1);c.drawImage(L,z[0]*kx,z[1]*ky,z[2]*kx,z[3]*ky);c.restore()});c.restore()};
   return{nuage,voile}};
+/* racine d'un tentacule, la même pour tout le jeu : la peau d'où il sort se retrousse en un bourrelet net, taillé à facettes, puis un anneau court passe à la couleur du bras. À poser après le bras.
+   x,y base ; a direction du bras ; w demi-largeur à la base ; peau(d,al) et bras(d,al) : couleur de la peau autour et du bras, d écart de clarté, al opacité ; meme : le bras sort de sa propre chair, sans anneau de passage */
+LB.racine=(()=>{/* de profil en profil : v en travers, dos du bourrelet, son bord, la fin du passage */const N=[[-1.16,-.12,.02,.14],[-.9,-.36,.24,.5],[-.34,-.44,.4,.82],[.32,-.42,.36,.68],[.88,-.34,.26,.56],[1.16,-.1,.04,.16]];
+  return(c,x,y,a,w,peau,bras,meme)=>{const C=Math.cos(a),D=Math.sin(a),p=(u,v)=>[x+(C*u-D*v)*w,y+(D*u+C*v)*w],q=(L,f)=>{c.fillStyle=f;c.beginPath();L.forEach((n,i)=>i?c.lineTo(...n):c.moveTo(...n));c.fill()},bande=(i,j,e)=>[...N.map(n=>p(n[i]+(e||0),n[0])),...N.map(n=>p(n[j]+(e||0),n[0])).reverse()];
+    if(!meme){q(bande(2,3),bras(.02,1));q(bande(2,3),peau(-.04,.5))}
+    /* l'ombre du bourrelet, puis son dessous */q(bande(1,2,.07),bras(-.34,.6));q(bande(1,2),peau(-.14,1));
+    /* facettes : chacune prend le jour selon le côté où elle tourne (il vient d'en haut à gauche) */for(let i=0;i<5;i++){const n=N[i],m=N[i+1],v=(n[0]+m[0])/2,l=(-.6*(-D*v)-.8*(C*v))*.11-.02,k=.7;q([p(n[1],n[0]),p(m[1],m[0]),p(m[1]+(m[2]-m[1])*k,m[0]),p(n[1]+(n[2]-n[1])*k,n[0])],peau(l+.03*(i%2?1:-1),1))}}})();

@@ -4,7 +4,7 @@
 //   node references.js --verif [base]          -> sans navigateur (job « site ») : chaque image a son accord et son empreinte ; par rapport à la base de la PR, une image changée ou retirée sans accord neuf échoue
 // L'accord cite Kevin mot pour mot, ou à défaut la phrase de la décision qui rapporte son accord ; ces mots doivent se lire dans la décision.
 // Une scène = une ligne de tests/references.json : comment y aller, ses instants, la planche ou la décision qui la valide. Seul ce que Kevin a validé y entre.
-//   node references.js ch1 --brut scène instant [photo.png] -> juge désormais cet instant sans compression (photo prise ici, ou celle donnée) ; refusé si la photo, recompressée, n'est pas exactement l'image validée
+//   node references.js ch1 --brut scène|sort instant [photo.png] -> juge désormais cet instant sans compression (photo prise ici, ou celle donnée) ; refusé si la photo, recompressée, n'est pas exactement l'image validée
 // « brut » : d'un processeur à l'autre (avec ou sans AVX-512), quelques pixels bougent d'un ton sur 255 ; la compression peut en faire des blocs entiers. Un tel instant garde sa photo sans perte (.png) et se compare à elle, à un seuil plus sévère. Voir docs/decisions/2026-12-28-images-sans-perte.md
 // L'image ne dépend ni de l'heure, ni du hasard, ni de la machine : temps simulé (horloge.js), une suite de tirages par fonction (espion de squelette-page.js), un seul navigateur (NAVIGATEUR).
 // Vu : ce qui se voit à la taille d'un téléphone posé, au ~quart de la définition. Pas vu : une ligne d'un pixel, un mouvement entre deux instants, ce qui n'a pas d'instant ici, et si une image neuve est belle.
@@ -59,13 +59,13 @@ async function sorts(b,ch,defs,errs,o={}){const {chapitre}=require('../tools/tim
   const f=path.join(d,ch+'.html');fs.writeFileSync(f,chapitre(ch));const out={},file=defs.slice();for(const [sc] of defs)out[sc]={};
   await Promise.all(Array.from({length:3},async()=>{for(let x;x=file.shift();){const [sc,def]=x,cx=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:o.dpr||1});await cx.addInitScript('window.__graine='+espion+';{const f=Math.random;__graine();}');
     const pg=await cx.newPage();pg.on('pageerror',e=>errs.push(`${ch} ${sc} : ${e.message}`));await pg.goto('file://'+f);await pg.waitForFunction(()=>window.__M);await pg.evaluate(()=>{__sq.peindre=true});
-    const r=await pg.evaluate(([id,dk,T,L,H,q,P,js])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
+    const r=await pg.evaluate(([id,dk,T,L,H,q,P,js,B])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
       let tenu=false;A.neuf(s[1],dk);A.vie();A.lance(s);if(js)__dedans(js);const G={tap:[.1,-.02],tenir:[.3,.04],lacher:[.3,-.12],bond:[.45,-.13]};let t1=null;
-      for(let i=0;i<60*30&&Object.keys(O).length<T.length;i++){A.vie();const C=A.coups(),t=A.t();if(t1==null&&C.length)t1=Math.min(...C.map(c=>c.s));
+      for(let i=0;i<60*30&&T.some(x=>O[x]==null);i++){A.vie();const C=A.coups(),t=A.t();if(t1==null&&C.length)t1=Math.min(...C.map(c=>c.s));
         let v=false;for(const h of C){const g=G[h.g];if(g&&!h.fini&&t>=h.s-g[0]&&t<(h.g==='tap'||h.g==='bond'?h.s:h.e)+g[1]){v=true;break}}if(v&&!tenu){A.bas();tenu=true}else if(!v&&tenu){A.haut();tenu=false}
-        __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,A.cv()])}}
-      if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans]);
-    if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t])out[sc][t]=octets(r[t]);else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`);
+        __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,A.cv()]);if(B[x])O['brut'+x]=photo([L,H,'png',A.cv()])}}
+      if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans,def.brut||{}]);
+    if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t]){out[sc][t]=octets(r[t]);if(r['brut'+t])out[sc]['brut'+t]=octets(r['brut'+t])}else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`);
     await cx.close()}}));return out}
 
 /* ---------- comparer ---------- */
@@ -91,7 +91,7 @@ function verif(base){const J=lis(),errs=[],git=(...a)=>cp.execFileSync('git',a,{
   if(base){try{git('cat-file','-e',base);try{V=JSON.parse(git('show',base+':tests/references.json').toString())}catch(e){V={}}}catch(e){errs.push('base introuvable : '+base)}}
   for(const [ch,C] of Object.entries(J))for(const [sc,D] of Object.entries(C)){if(!cite(D.accord))errs.push(`${ch} ${sc} : les mots de Kevin ne sont pas dans la décision citée`);
     for(const t of D.t){const f=fichier(ch,sc,t),p=path.join(DOS,f);cites.add(f);if(!fs.existsSync(p))errs.push(`${f} : image absente`);else if((D.sha||{})[t]!==sha(fs.readFileSync(p)))errs.push(`${f} : l'image n'est pas celle de references.json (passer par --accord)`)}
-    for(const [t,h] of Object.entries(D.brut||{})){const f=fichier(ch,sc,t,'png'),p=path.join(DOS,f);cites.add(f);if(D.sort||!D.t.includes(+t))errs.push(`${f} : « brut » ne vaut que pour un instant d'une scène`);if(!fs.existsSync(p))errs.push(`${f} : photo sans perte absente`);else if(sha(fs.readFileSync(p))!==h)errs.push(`${f} : la photo n'est pas celle de references.json (passer par --brut)`)}
+    for(const [t,h] of Object.entries(D.brut||{})){const f=fichier(ch,sc,t,'png'),p=path.join(DOS,f);cites.add(f);if(!D.t.includes(+t))errs.push(`${f} : « brut » ne vaut que pour un instant de la scène ou du sort`);if(!fs.existsSync(p))errs.push(`${f} : photo sans perte absente`);else if(sha(fs.readFileSync(p))!==h)errs.push(`${f} : la photo n'est pas celle de references.json (passer par --brut)`)}
     const v=V&&V[ch]&&V[ch][sc];if(v&&JSON.stringify(v.accord)===JSON.stringify(D.accord))for(const t of v.t)if((v.sha||{})[t]!==(D.sha||{})[t])errs.push(`${fichier(ch,sc,t)} : image validée ${D.t.includes(t)?'remplacée':'retirée'} sans nouvel accord de Kevin`)}
   if(V)for(const [ch,C] of Object.entries(V))for(const sc of Object.keys(C))if(!(J[ch]||{})[sc])errs.push(`${ch} ${sc} : scène validée retirée`);
   if(fs.existsSync(DOS))for(const ch of fs.readdirSync(DOS))for(const f of fs.readdirSync(path.join(DOS,ch)))if(!cites.has(ch+'/'+f))errs.push(`${ch}/${f} : citée par aucune scène`);
@@ -101,9 +101,9 @@ module.exports={navigateur,film,sorts,PHOTO,octets,compare,verif,TOL,L,H};
 if(require.main===module)(async()=>{const a=process.argv.slice(2);
   if(a[0]==='--verif'){const errs=verif(a[1]);console.log('errs',JSON.stringify(errs,null,1));process.exitCode=errs.length?1:0;return}
   const ch=a.shift(),i=a.indexOf('--accord'),br=a.indexOf('--brut'),[bs,bt,bf]=br>=0?a.splice(br).slice(1):[],ac=i>=0?accord(a.splice(i,2)[1]):null,J=lis();if(!J[ch]){console.log("voir l'en-tête de tests/references.js");process.exitCode=2;return}
-  if(br>=0&&(!J[ch][bs]||J[ch][bs].sort||!J[ch][bs].t.includes(+bt))){console.log('--brut : scène ou instant inconnu, ou sort');process.exitCode=2;return}
+  if(br>=0&&(!J[ch][bs]||!J[ch][bs].t.includes(+bt))){console.log('--brut : scène, sort ou instant inconnu');process.exitCode=2;return}
   const D=Object.entries(J[ch]).filter(([k])=>!a.length||a.includes(k)),errs=[],T0=Date.now(),b=await navigateur(),pg=await b.newPage();fs.rmSync(path.join(SORTIE,ch),{recursive:true,force:true});fs.mkdirSync(path.join(SORTIE,ch),{recursive:true});
-  if(br>=0){const d=J[ch][bs],n=bf?fs.readFileSync(bf):(await film(b,ch,bs,{...d,t:d.t.filter(t=>t<=+bt),brut:{[bt]:1}},errs))['brut'+bt],bon=!errs.length&&sha(await compresse(pg,n))===d.sha[bt];
+  if(br>=0){const d=J[ch][bs],df={...d,t:d.t.filter(t=>t<=+bt),brut:{[bt]:1}},n=bf?fs.readFileSync(bf):(d.sort?(await sorts(b,ch,[[bs,df]],errs))[bs]:await film(b,ch,bs,df,errs))['brut'+bt],bon=!errs.length&&sha(await compresse(pg,n))===d.sha[bt];
     if(bon){fs.writeFileSync(path.join(DOS,fichier(ch,bs,bt,'png')),n);d.brut={...d.brut,[bt]:sha(n)};ecris(J)}else errs.push(`${fichier(ch,bs,bt)} : la photo, recompressée, n'est pas l'image validée ; rien n'est pris (processeur : ${processeur()})`);
     await b.close();console.log('errs',JSON.stringify(errs,null,1));process.exitCode=errs.length?1:0;return}
   console.log('processeur : '+processeur());

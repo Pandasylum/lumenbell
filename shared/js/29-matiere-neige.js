@@ -1,0 +1,34 @@
+/* ================= La neige posée (LB.matiere, suite) =================
+   Elle épouse la pièce qui la porte (armure, capuchon, cristal, toit) : jamais une galette posée dessus.
+   enneige(c, L, o) : L = le dessus de la pièce, en points, de gauche à droite. Elle ne tient que là où ce dessus regarde le ciel, s'amincit jusqu'à rien ailleurs et déborde un peu sur la face.
+     h épaisseur, lap débord sur la face, fin longueur où elle s'amincit aux bouts, mur [gauche, droite] : 1 = le bout bute contre un relief, elle s'y tasse
+     tas [[x, largeur, force], …] : elle s'accumule autour d'un relief (crête, rivet, pied de cristal) ; pente [rien, plein] : ce que le dessus doit regarder le ciel (0 à 1)
+     n rampe, v ton en plus ou en moins (pièce lointaine), cote -1 : jour à gauche, givre force du givre autour, coule nombre de coulures, sd tirage
+   Pièce à cuire : elle suit alors le mouvement de ce qui la porte. */
+Object.assign(LB.matiere,(()=>{const {T,H,cl,lp}=LB.matiere,NEIGE=['#3b6f9f','#6ba0c2','#a2cbdb','#d6ebec','#f8fcf1'],ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
+/* un tirage qui ondule : u en pixels, pas p */const onde=(u,p,sd)=>{const i=Math.floor(u/p),f=u/p-i;return lp(H(i+7,sd),H(i+8,sd),f*f*(3-2*f))};
+/* la courbe passe par les points, un pas tous les 1,2 pixel */
+const suis=L=>{const P=[],n=L.length-1;for(let i=0;i<n;i++){const a=L[Math.max(0,i-1)],b=L[i],d=L[i+1],e=L[Math.min(n,i+2)],m=Math.max(2,Math.ceil(Math.hypot(d[0]-b[0],d[1]-b[1])/1.2));for(let j=0;j<m;j++){const t=j/m,q=k=>.5*(2*b[k]+(d[k]-a[k])*t+(2*a[k]-5*b[k]+4*d[k]-e[k])*t*t+(3*b[k]-a[k]-3*d[k]+e[k])*t*t*t);P.push([q(0),q(1)])}}P.push(L[n]);return P};
+function enneige(c,L,o){o=o||{};const P=suis(L),N=P.length,sd=(o.sd||1)%60,h=o.h||6,lap=o.lap==null?h*1.2:o.lap,fin=o.fin||10,mur=o.mur||[0,0],[p0,p1]=o.pente||[.45,.93],R=o.n||NEIGE,dv=o.v||0,cote=o.cote||-1,gv=o.givre==null?1:o.givre,A=(v,a)=>T(R,cl(v+dv),a),S=[0];
+  for(let i=1;i<N;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const D=S[N-1],nc=o.coule==null?Math.round(D/38):o.coule,C=Array.from({length:nc},(_,i)=>[(i+.2+.6*H(i,sd+3))/nc*D,2.2+2*H(i,sd+4),lap*(.3+.55*H(i,sd+5))]);
+  /* pour chaque point : dessus, bord bas, normale, ce qu'il tient */
+  const Q=P.map((p,i)=>{const a=P[Math.max(0,i-2)],b=P[Math.min(N-1,i+2)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nx=(b[1]-a[1])/l,ny=-(b[0]-a[0])/l;if(ny>0){nx=-nx;ny=-ny}
+    const s=S[i],tasse=v=>(1+.55*Math.exp(-v/7))*(.25+.75*ss(0,5,v)),g=mur[0]?tasse(s):ss(0,fin,s),d=mur[1]?tasse(D-s):ss(0,fin,D-s);let k=ss(p0,p1,-ny)*g*d;for(const [x,w,f] of o.tas||[])k*=1+f*Math.exp(-(p[0]-x)*(p[0]-x)/(w*w));
+    const e=h*k*(.62+.5*onde(s,13,sd)+.16*onde(s,4.5,sd+1));let q=lap*Math.pow(k,.7)*(.35+.85*onde(s,9,sd+2)+.22*onde(s,3.1,sd+6));if(k>.12)for(const [x,w,f] of C)q+=f*cl(k*1.4)*Math.exp(-(s-x)*(s-x)/(w*w));
+    /* elle monte droit, elle glisse le long de la face */const hx=nx*.6,hy=ny*.6-.4,bx=-nx*.55,by=-ny*.55+.45;return{p,k,e,q,n:[nx,ny],H:[p[0]+hx*e,p[1]+hy*e],B:[p[0]+bx*q,p[1]+by*q]}});
+  const aire=(X,Y)=>{c.beginPath();X.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));for(let i=Y.length-1;i>=0;i--)c.lineTo(Y[i][0],Y[i][1]);c.closePath();c.fill()},haut=Q.map(q=>q.H),bas=Q.map(q=>q.B),G=(L_,v,a)=>{c.fillStyle=A(v,a);c.beginPath();for(const [x,y,r,t] of L_){for(let j=0;j<5;j++){const w=t*6+j*1.257,z=r*(.7+.5*H(j,(t*31|0)%50));j?c.lineTo(x+Math.cos(w)*z,y+Math.sin(w)*z):c.moveTo(x+Math.cos(w)*z,y+Math.sin(w)*z)}c.closePath()}c.fill()};
+  /* le givre gagne le métal autour : semis serré sous la neige, qui se perd plus bas et au-delà des bouts */
+  if(gv){const F=[[],[]];for(let i=0;i<N*1.7*gv;i++){const j=Math.floor(H(i,sd+8)*N),q=Q[j],w=H(i,sd+9),z=q.q+(2+lap*1.3)*w*w;if(-q.n[1]<p0-.3)continue;F[i%3?0:1].push([q.p[0]-q.n[0]*z*.55+(H(i,sd+10)-.5)*4,q.p[1]+(.45-q.n[1]*.55)*z,(.35+.75*H(i,sd+11))*(1-.55*w),H(i,sd+12)])}G(F[0],.68,.55);G(F[1],.95,.8)}
+  /* son ombre sur la face, puis sa masse bleutée */c.fillStyle='rgba(8,24,56,.42)';aire(Q.map(q=>q.p),Q.map(q=>[q.B[0]-cote*.7*cl(q.q/3),q.B[1]+Math.min(2.4,q.q*.3)]));c.fillStyle=A(.36);aire(haut,bas);
+  /* le jour vient d'en haut : trois tons qui descendent plus bas du côté éclairé */const bord=(f,sf)=>Q.map((q,i)=>{const w=cl(f*(.72+.56*onde(S[i],7,sf))+q.n[0]*cote*.22);return[lp(q.H[0],q.B[0],w),lp(q.H[1],q.B[1],w)]});
+  c.fillStyle=A(.6);aire(haut,bord(.8,sd+13));c.fillStyle=A(.82);aire(haut,bord(.6,sd+14));c.fillStyle=A(1);aire(haut,bord(.4,sd+15));
+  /* des creux entre les paquets, et des grains au bord : la neige n'a pas de contour net */const K=[],M=[];for(let i=0;i<D/9;i++){const j=Math.floor(H(i,sd+16)*N),q=Q[j];if(q.k<.35)continue;const f=.2+.35*H(i,sd+17),x=lp(q.H[0],q.B[0],f),y=lp(q.H[1],q.B[1],f),l=2+2.6*H(i,sd+18);c.fillStyle=A(.62,.6);c.beginPath();c.moveTo(x-l,y);c.quadraticCurveTo(x,y+1.8,x+l,y-.4);c.quadraticCurveTo(x,y+.5,x-l,y);c.fill()}
+  for(let i=0;i<D*.5;i++){const j=Math.floor(H(i,sd+19)*N),q=Q[j],b=i%3;if(q.k<.03)continue;if(b)K.push([q.B[0]+(H(i,sd+20)-.5)*2,q.B[1]+(H(i,sd+21)-.35)*2.2,.4+.6*H(i,sd+22),H(i,sd+23)]);else M.push([q.H[0]+(H(i,sd+20)-.5)*1.6,q.H[1]+(H(i,sd+21)-.4)*1.2,.4+.5*H(i,sd+22),H(i,sd+23)])}G(K,.74);G(M,1)}
+/* sur un cristal penché (mêmes x, y, a, l, w que cristal) : le flanc qui regarde le ciel, d'autant plus qu'il est couché */
+function enneigeCristal(c,x,y,a,l,w,o){const s=a<0?1:-1;if(Math.abs(a)<.34)return;const f=(u,v)=>[x+Math.cos(a)*u*s*w-Math.sin(a)*v,y+Math.sin(a)*u*s*w+Math.cos(a)*v],L=[f(1,-l*.06),f(.98,-l*.3),f(.9,-l*.52),f(.82,-l*.78)];if(L[0][0]>L[3][0])L.reverse();enneige(c,L,{h:Math.min(3.4,w*.42),lap:w*.55,fin:l*.2,pente:[.25,.95],givre:.5,coule:0,sd:Math.round(Math.abs(x*3+l)),...o})}
+/* la neige qui se détache d'une épaule ou d'un capuchon : des mottes cassées qui s'effritent en tombant, leur poudre qui traîne derrière. d secondes depuis la secousse, w largeur, g tirage, sol : jusqu'où elles tombent */
+function neigeTombe(c,x,y,d,w,g,sol){if(d<0||d>1.1)return;g=Math.abs(Math.round(g))%997;const O=[],J=[],G=[];sol=sol||170;for(let i=0;i<9;i++){const x0=(H(i,g)-.5)*w,v=(H(i,g+1)-.5)*46,t=d-H(i,g+2)*.22;if(t<0)continue;const Y=u=>y-10*u+330*u*u+H(i,g+3)*10,r=(1.6+3.2*H(i,g+4))*(1-.4*cl(t));
+    for(let k=1;k<6;k++){const u=t-k*.022-.01*H(k,g+i);if(u>0&&Y(u)<y+sol)G.push([x+x0+v*u+(H(k,g+i+9)-.5)*r*2.4,Y(u),r*(.36-.045*k)])}
+    if(Y(t)>y+sol)continue;const a=i+t*(3+4*H(i,g+5))*(i%2?1:-1);for(let k=0;k<7;k++){const b=a+k*.898,z=r*(.72+.6*H(k,g+i+20)),p=[x+x0+v*t+Math.cos(b)*z*1.15,Y(t)+Math.sin(b)*z];O.push([p,k]);J.push([[p[0]-r*.12,lp(p[1],Y(t)-r*.35,.42)],k])}}
+  const trace=(L,f)=>{c.fillStyle=f;c.beginPath();for(const [p,k] of L)k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);c.fill()};trace(O,T(NEIGE,.5,.95));trace(J,T(NEIGE,.97));c.fillStyle=T(NEIGE,.9,.75);c.beginPath();for(const [a,b,r] of G)c.rect(a-r,b-r,r*2,r*1.7);c.fill()}
+return{enneige,enneigeCristal,neigeTombe}})());
