@@ -67,8 +67,8 @@
  "p2-repos":{"phase":2,"va":"repos","t":[0.5],"sha":{"0.5":"1b8e3a446134"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p2-fin":{"phase":2,"va":"S.bossHp=1;damage(1)","t":[1.5,3.5,6],"sha":{"6":"97a5a5dc1777","1.5":"f57eedbe9b03","3.5":"910ec72e63a1"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p3-entree":{"phase":3,"t":[1.5,3.5],"sha":{"1.5":"660e2ad644df","3.5":"991800ead48c"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
- "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"8034135a32e1"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
- "p3-fin":{"phase":3,"va":"S.cnt={t0:gt};S.bossHp=1;damage(1)","t":[1.5,3.5,6],"sha":{"6":"6b74314a186f","1.5":"6f703414a6ee","3.5":"a7d4cd019c05"},"accord":{"date":"2026-12-27","mots":"tout ce qui est proposé est parfait","decision":"docs/decisions/2026-12-28-c3-salles.md"}},
+ "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"c207e8555d51"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}},
+ "p3-fin":{"phase":3,"va":"S.cnt={t0:gt};S.bossHp=1;damage(1)","t":[1.5,3.5,6],"sha":{"6":"6b74314a186f","1.5":"86ac1ac2ba4d","3.5":"a7d4cd019c05"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}},
  "p1-ecorce":{"sort":"ecorce","t":[-0.1],"sha":{"-0.1":"b40d7a800683"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p1-roses":{"sort":"roses","t":[-0.05],"sha":{"-0.05":"ca5f61d0aa7a"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"f3e6487dd140"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
@@ -80,11 +80,11 @@
  "p2-boule":{"sort":"boule","t":[-0.1,0.6],"sha":{"-0.1":"42274e598c0a","0.6":"9c58ea0b6846"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p2-etreinte":{"sort":"etreinte","t":[0,2],"sha":{"0":"a93fa98436e4","2":"304ddae377f6"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
  "p2-glands":{"sort":"glands","t":[0,2],"sha":{"0":"9ab587e79bff","2":"abf34ee8924e"},"accord":{"date":"2026-12-28","mots":"Ok","decision":"docs/decisions/2026-12-28-c3-egares-chef.md"}},
- "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"8b1ca534d4da","0.5":"857e5de0dbfd"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
- "p3-rondef":{"sort":"rondef","t":[-0.1,0.5],"sha":{"-0.1":"01b97c68d2b4","0.5":"d1ad04e93ef9"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
- "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"37c4e3ef3113"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
- "p3-reveil":{"sort":"reveil","t":[0,2],"sha":{"0":"851286bdeb02","2":"1d91cd053979"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
- "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"c56a94dc4ce4","2":"e63abf1f1438"},"accord":{"date":"2026-12-27","mots":"tout ce qui est proposé est parfait","decision":"docs/decisions/2026-12-28-c3-salles.md"}}
+ "p3-semis":{"sort":"semis","t":[-0.1,0.5],"sha":{"-0.1":"0f643e09736a","0.5":"e13a6243b5b9"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}},
+ "p3-rondef":{"sort":"rondef","t":[-0.1,0.5],"sha":{"-0.1":"5de733fc0869","0.5":"b68ab28a240f"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}},
+ "p3-vesses":{"sort":"vesses","t":[-0.1],"sha":{"-0.1":"4a44f83f65e2"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}},
+ "p3-reveil":{"sort":"reveil","t":[0,2],"sha":{"0":"5e4c16c24c46","2":"836ea309b48a"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}},
+ "p3-poings":{"sort":"poings","t":[0,2],"sha":{"0":"15910e2798f3","2":"b27a228230d7"},"accord":{"date":"2026-12-28","mots":"Tout ok et avec","decision":"docs/decisions/2026-12-28-c3-cerf-de-pres.md"}}
 },
 "ch4":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"5e7f57db1b6d","10":"0d62b8c39f37","16":"a79da2d8592a","22":"968de12649fe","28":"5c8355f7234b"},"accord":{"date":"2026-12-28","mots":"Le reste est bon","decision":"docs/decisions/2026-12-28-hub-cour-lune.md"}},
