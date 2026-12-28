@@ -89,7 +89,7 @@ function agenoux(c,x,y,t,o){o=o||{};const s=o.s||1.120,b=Math.sin(t*1.050)*1.300
   if(!o.sansL)lanterne(c,-92,-46,1.050,0,{t,a:-.04});c.restore()}
 
 /* ---------- P2 : le Roi Spectral ---------- buste : bassin en (0,-150), épaules en y -238 */
-const DENTS=[[0,-246],[-7,-236],[6,-226],[-7,-216],[7,-206],[-6,-196],[6,-186],[-5,-176],[4,-166],[0,-154]];
+const DENTS=[[0,-246],[-4,-239],[-2.500,-231],[6,-223],[4,-215],[-7,-207],[-5,-200],[-6.500,-193],[5,-185],[3.500,-177],[5,-171],[-3,-164],[0,-154]];
 const CG='M0 -246L-14 -250Q-50 -250 -58 -232Q-58 -200 -42 -178Q-34 -162 -32 -150Q-16 -144 0 -146Z',CD='M0 -246L16 -250Q52 -252 60 -232Q60 -198 44 -178Q36 -162 34 -150Q16 -144 0 -146Z';
 /* une moitié de cuirasse ; sa tranche est une rangée de dents : close, l'armure est une bouche cousue */
 const moitie=g=>cale(150,140,75,265,c=>{const z=DENTS.map(q=>q.slice()),K=new Path2D();c.save();K.moveTo(g<0?-80:80,-262);K.lineTo(0,-262);for(const q of z)K.lineTo(...q);K.lineTo(0,-130);K.lineTo(g<0?-80:80,-130);K.closePath();c.clip(K);

@@ -1,7 +1,7 @@
 /* ================= Le Roi Spectral vivant : les pièces cuites de VH, buste articulé =================
    Repère du boss : pieds en (0, 0), hanches en (0, -152), il regarde à gauche. x place ; alt hauteur en plus ; vol flottement (0 : debout, 1 : en l'air) ; rot penché du buste (négatif : vers le Veilleur) ; rb retard de la robe ; hx hy main lointaine ; nx ny main proche ; a2 f2 poignet et doigts de la lointaine ; p2 poing ; ra tête ; ouv armure ouverte ; vent traîne de la cape ; ch chaîne au poing. bl 0, 1, 2 : armure réellement brisée. */
 const RS=(()=>{const Q={},{coude,oeil,cligne,galon,fen}=K6,HP=-152,
-  DENTS=[[0,-246],[-7,-236],[6,-226],[-7,-216],[7,-206],[-6,-196],[6,-186],[-5,-176],[4,-166],[0,-154]],
+  DENTS=[[0,-246],[-4,-239],[-2.500,-231],[6,-223],[4,-215],[-7,-207],[-5,-200],[-6.500,-193],[5,-185],[3.500,-177],[5,-171],[-3,-164],[0,-154]],
   TP=[[-6,-226,3.5,104,8,1.1,0],[-4,-206,3.05,132,9.5,-1.2,1.3],[-6,-188,2.7,112,8.5,1.6,2.2],[2,-170,2.25,94,7.5,-1.5,3.1],[8,-216,-.35,100,8,-1.1,4],[8,-184,.35,92,7.5,1.4,5.2]];
 /* les pièces du boss, une par état : 0 intact, 1 après la rage de l'armure close, 2 après celle de l'armure ouverte. Dessinées dans src-c6-persos, jamais refaites ici */
 function init(){const V=VH.Q;if(!MO.Q.cu)MO.init();Q.bas=[V.bassin,V.bassinB,V.bassinC];Q.cg=[V.cg,V.cgB,V.cg2];Q.cd=[V.cd,V.cdB,V.cd2];Q.ep=[V.ep,V.epA,V.epA];Q.ep2=[V.ep2,V.ep2,V.ep2B]}
