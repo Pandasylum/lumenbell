@@ -19,6 +19,8 @@ def mort1(js,un):
     js=un(js,"foyer:S.A(TC[0],TC[1]),gueule:","corne:S.T(-98,-298),foyer:S.A(TC[0],TC[1]),gueule:")
     return js
 def mort5(js,un):
+    # sa masse du Chapitre V à jour (PR 749), telle quelle : masse5.js disparaît quand geants.py lira le chapitre
+    i=js.index("const barre=()=>cale(84,370,42,350,");j=js.index("/* ---------- cape de cendre",i);js=js[:i]+"K5.R.rouille=['#150e0d','#2f1f1b','#4c332b','#6b4b3e','#8f6d5c','#b89a88'];\n"+lis(H/'masse5.js')+js[j:]
     # sa masse lui est arrachée : elle ne la dessine plus, le contre s'en charge (sb)
     js=un(js,"return{pose,PEND,agrippe,cubi:","return{barre:c=>DZ.barre(c),pose,PEND,agrippe,cubi:")
     return un(js,"dosO:P.ouv>.5};","dosO:P.ouv>.5};if(GS.B&&P.sb>.5)o.lame=()=>{};")

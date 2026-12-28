@@ -3,10 +3,10 @@ Chaque géant est une scène entière, dans son cadre ; ce que les scènes ont e
 import base64,gzip,json,pathlib,re
 H=pathlib.Path(__file__).resolve().parent
 IDEES=[('Colosse','Gardien du pont, il tient jusqu’au bout','Notre esprit lui abat sa crosse sur le crâne, à deux mains. Il plie, plante ses mains dans les dalles et porte encore, comme la pile d’un pont, pendant que tout son feu part à la voûte. Puis la pile cède et il s’effondre en braises.'),
-('Ancien','La mer le reprend','La hache ouvre l’eau en deux, et lui avec. Deux murs d’eau montent des deux côtés, puis se referment : il coule debout. Sa cloche sonne une dernière fois sous la surface, et l’eau redevient lisse.'),
-('Cerf','Sa ramure redevient un arbre','La faux passe d’un seul grand tour et emporte toutes les feuilles de la salle. Son corps s’ouvre en feuillage et en lucioles. Sa ramure tombe, prend racine entre les dalles et grandit.'),
-('Scribe','Rayé d’un trait','L’épée le barre comme une ligne fausse. Il se déchire de haut en bas, ses pages volent dans toute la salle. Son encre court jusqu’au grand livre, qui se referme d’un coup.'),
-('Désenchaînée','Debout, sans rien qui la retienne','L’ancre se prend dans ses chaînes et tire. Elles cassent une à une et le jour tombe de la voûte. Pour la première fois elle se redresse, lève le casque vers la lumière, et part en cendre debout.')]
+('Ancien','La mer le reprend','Notre esprit sonne sa cloche et la mer répond. Sa propre vague emplit toute la salle. Il coule debout, son cœur est la dernière lumière, puis il s’éteint. L’eau se retire d’un coup.'),
+('Cerf','La forêt la reprend','Le bâton planté réveille la forêt sous les dalles. Un arbre jaillit sous elle et la porte à la voûte, ses bois mêlés aux branches, et tout fleurit d’un coup. L’arbre reste.'),
+('Scribe','Refermé','Ses pages tournent autour de lui et passent à l’or. Son propre livre, immense, se dresse et se referme sur lui. Une main dépasse encore entre les pages, puis glisse dedans.'),
+('Désenchaînée','Debout, sans rien qui la retienne','Sa masse lui est arrachée, tournoie et s’abat. L’aube entre par le soleil d’épées, ses chaînes éclatent. Elle se redresse et part en cendre debout.')]
 CSS='''.idee{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:center;margin:0 0 22px}.idee img{width:100%;display:block;border:1px solid var(--line)}.idee h3{font:600 20px/1.3 "Alegreya SC",serif;color:var(--acc);margin:0 0 6px}.idee p,.note{margin:0;max-width:62ch}h2{font:600 22px/1.3 "Alegreya SC",serif;margin:30px 0 12px}.note{color:var(--mut)}
 @media(max-width:700px){.idee{grid-template-columns:minmax(0,1fr);gap:8px}}
 '''

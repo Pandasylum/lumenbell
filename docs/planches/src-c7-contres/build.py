@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planche des contres finaux de la montée (C7, phase I). Usage : python3 build.py [sortie] [--muet]. Un géant par bouton, avant et après, puis les images clés de ceux qui restent à animer (cles/, faites par build_cles.py).
+"""Planche des contres finaux de la montée (C7, phase I). Usage : python3 build.py [sortie] [--muet]. Un géant par bouton, avant et après.
 Reprend la page des combos (src-c7-montee-combos) telle quelle ; les crochets posés ici ne servent qu'à cette page."""
 import sys,pathlib,importlib.util
 sys.dont_write_bytecode=True
@@ -37,6 +37,6 @@ if __name__=='__main__':
     from salle import salle
     muet=['--muet'] if '--muet' in sys.argv else []
     F=PG.Pages()
-    for nom,(C_,js_) in [('Dragon',(C,js)),('Colosse',salle(1,*muet)),('Désenchaînée',salle(5,*muet))]:
+    for nom,(C_,js_) in [('Dragon',(C,js)),('Colosse',salle(1,*muet)),('Ancien',salle(2,*muet)),('Cerf',salle(3,*muet)),('Scribe',salle(4,*muet)),('Désenchaînée',salle(5,*muet))]:
         F.scene(nom,C_.page(),un,{'/*FONTS*/':C_.M.rd('build/fonts.css'),'/*SONS*/null':C_.sons(),'/*CUITES*/':C_.cuites(),'/*JS*/':js_})
     out.write_text(F.page(),encoding='utf-8');print(out,out.stat().st_size)
