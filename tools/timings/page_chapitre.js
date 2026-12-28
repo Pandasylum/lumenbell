@@ -15,7 +15,8 @@ function chapitre(ch,suite){let s=fs.readFileSync(path.join(R,'site',ch,'index.h
     tirage('vdk()','false','else ','()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>tide(),()=>kwave()',')');
     tirage('vdk()','true','','()=>ring(Q.ring[stage]),moon,trap,()=>cross(),burstOut,reform,storm,()=>cross(true)',',{va:(L,x)=>!(deux(x)&&L.some(deux))})')}
   if(ch==='ch3'){sub('LB.menu.show(false);\napplyLang();LB.loop.add(loop);\n\n})();','LB.menu.show(false);applyLang();LB.menu.hide();'+J+'\n})();');sub('function comboSeries(){','function comboSeries(){if(window.__F)return plan(window.__F,gt);')}
-  if(ch==='ch4'){sub('LB.menu.show(false);applyLang();\n\n})();','LB.menu.show(false);applyLang();'+J+'\n})();');sub('return{NV,SALLE,render,seg,','window.__P3={LEAD,TAIL,K,GEST};return{NV,SALLE,render,seg,')}
+  if(ch==='ch4'){sub('LB.menu.show(false);applyLang();\n\n})();','LB.menu.show(false);applyLang();'+J+'\n})();');sub('return{NV,SALLE,render,seg,','window.__P3={LEAD,TAIL,K,GEST};return{NV,SALLE,render,seg,');
+    sub("S.dk!=='easy'&&r%2?'|'+m:m","S.dk!=='easy'&&r%2&&!window.__seul?'|'+m:m")}   /* sort imposé : pas de dalle qui cède devant ce Frère */
   sub('A.X=land&&sw>aw+4?Math.min(T.max,Math.ceil((sw-aw)/2*W/aw)+2):0}','A.X=120}');sub('ar=on?new DOMRect(s.left+(s.width-aw)/2,s.top,aw,s.height):null;E=A.E=on?Math.min(X,(s.width-aw)/2*W/aw):0}','ar=null;E=A.E=120}');
   s=s.replace('<head>',()=>'<head>'+PRE).replace(/<link[^>]*href="\.\.\/fonts\.css"[^>]*>/,()=>'<!--POLICES-->').replace(/<script[^>]*src="\.\.\/sons\.js"[^>]*><\/script>/,'');return s}
 module.exports={chapitre,R};
