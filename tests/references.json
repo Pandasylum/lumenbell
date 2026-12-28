@@ -105,11 +105,11 @@
  "p1-pagesflot":{"sort":"pagesflot","t":[0.4],"sha":{"0.4":"46e06c347d81"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
  "p1-mur":{"sort":"mur","t":[-0.1],"sha":{"-0.1":"c7ffe507d2ea"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
  "p1-souffle":{"sort":"souffle","t":[0,2],"sha":{"0":"793291bfc7ec","2":"d04ed988dc57"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-c4-neige.md"}},
- "p1-vagues":{"sort":"vagues","t":[0,2],"sha":{"0":"780c9557be4a","2":"d4a90190f167"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
+ "p1-vagues":{"sort":"vagues","t":[0,2],"sha":{"0":"6acc86a9d493","2":"d4a90190f167"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"},"brut":{"0":"539e9845dc38"}},
  "p2-estoc":{"sort":"estoc","t":[-0.1],"sha":{"-0.1":"7214e9301d71"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
  "p2-taille":{"sort":"taille","t":[-0.1,0.5],"sha":{"-0.1":"6ad5fd01fb13","0.5":"846d667e6a71"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
  "p2-ronde":{"sort":"ronde","t":[0,2],"sha":{"0":"cd5bfdda4e9f","2":"021d2b6b8402"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
- "p2-nuit":{"sort":"nuit","t":[0,2],"sha":{"0":"4fedb5cb1085","2":"3cbd27d8f222"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"}},
+ "p2-nuit":{"sort":"nuit","t":[0,2],"sha":{"0":"4fedb5cb1085","2":"3cbd27d8f222"},"accord":{"date":"2026-12-28","mots":"Les autres oj","decision":"docs/decisions/2026-12-28-signe-des-veilleurs.md"},"brut":{"0":"90e11e077274"}},
  "p3-feuillet":{"sort":"feuillet","t":[-0.1,0.5],"sha":{"-0.1":"2b4746743c7a","0.5":"d8a837bc4bd0"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-c4-neige.md"}},
  "p3-plumes":{"sort":"plumes","t":[-0.1],"sha":{"-0.1":"afbee9640c7e"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-c4-neige.md"}},
  "p3-copie":{"sort":"copie","t":[0,3],"sha":{"0":"9822c0df3fe6","3":"818398f14224"},"accord":{"date":"2026-12-28","mots":"nickel","decision":"docs/decisions/2026-12-28-c4-neige.md"}}
