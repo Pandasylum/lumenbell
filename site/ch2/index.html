@@ -8579,10 +8579,11 @@ function vent(){const q=ANCIEN.q,h=q&&q.harp;if(!h||!S.kingHeart)return;const hp
   const r=(gt-hp.p2)/(hp.ret-hp.p2);if(r>.02&&r<1)for(let i=0;i<8;i++){const u=(gt*2.4+R(i,2))%1;goutte(c,ox-co*(60+i*9)+R(i,5)*10,oy+u*u*90,0,140,2.6*(1-u),EAU[2+i%2])}}
 function rafter(r1,r2){let x,y,a=-.15,al=1;const t0=r1.t0;
   if(gt<r1.ti){const s0=t0+.15,k=ein(clamp((gt-s0)/(r1.ti-s0),0,1)),v=1-c1((gt-t0)/.26);x=mqX(lerp(220,354,k));y=mqY(lerp(30,255,k))-96*v*v;a=lerp(.7,-.15,k)+.55*v+sin((gt-t0)*26)*.05*(1-k)}
+  else if(r2.faux){const k=clamp((gt-r1.ti)/(r2.ti-r1.ti),0,1); x=mqX(354+26*k);y=mqY(lerp(255,394,ein(k))-sin(PI*k)*30);al=1-clamp((k-.65)/.35,0,1);a=-.15+.35*k}
   else if(gt<r2.ti){const k=clamp((gt-r1.ti)/(r2.ti-r1.ti),0,1);x=mqX(lerp(354,338,k));y=mqY(lerp(255,279,ein(k))-sin(PI*k)*52);a=-.15+sin(PI*k)*-.12}
   else{const k=clamp((gt-r2.ti)/.35,0,1);x=mqX(338+20*k);y=mqY(lerp(279,394,ein(k)));al=1-clamp((gt-r2.ti-.24)/.15,0,1);a=-.15+.2*k}
   for(let i=0;i<10;i++){const u=(gt-t0-.05*R(i,1))/(.5+.3*R(i,2));if(u<=0||u>=1)continue;ctx.fillStyle=CALE_FX.bois[1+i%3];const s=2+2*R(i,3);ctx.fillRect(mqX(140+R(i,4)*150),u*u*300-6,s*1.6,s)}
-  const e=gt-r1.ti,g=gt-r2.ti;if(e>0&&e<.34)eclat(ctx,mqX(284),mqY(308),e/.34,86,9,BRZ,41,10);if(g>0&&g<.34)eclat(ctx,mqX(274),mqY(330),g/.34,96,10,BRZ,43,10);
+  const e=gt-r1.ti,g=r2.faux?-1:gt-r2.ti;if(e>0&&e<.34)eclat(ctx,mqX(284),mqY(308),e/.34,86,9,BRZ,41,10);if(g>0&&g<.34)eclat(ctx,mqX(274),mqY(330),g/.34,96,10,BRZ,43,10);
   if(g>.3&&g<.95)for(const dd of[-1,1])pous(ctx,x+dd*30,GY+3,dd,(g-.3)/.6,80,POUS);
   return[x,y,a,al]}
 
@@ -8757,7 +8758,8 @@ function rageBanner(n){
   else banner(_('Rising tide','Marée montante'),_('The wave floods the reefs; spikes shoot up as it pulls back.','La vague noie les récifs ; des pics jaillissent quand elle se retire.'));
 }
 const RAIN={normal:[.32,.62],hard:[.32,.62],grace:.13,hurt:.14};   // Hard = Normal's spacing (decision of 19 Dec 2026, docs/decisions/2026-12-19-c2-difficile-facile.md)
-const CRI={cris:[[0,0,.95],[1,1.25,2.2],[2,2.35,3.3],[0,3.5,4.7]],fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
+const CRI={cris:[[0,0,.95],[1,1.25,2.2],[2,2.35,3.3],[0,3.5,4.7]],easy:[[1,0,.95],[0,1.25,2.2]],   
+ fly:.55,hush:.22,end:.4};   // the first breath starts right after the roar (the maquette's 1 s of waiting is dropped)
 const LAME={t0:[.7,3.5,6.8],ti:[3.2,6.8,7.8],len:10,after:.8,tail:.9,   // tail: how long the last block stays in the list after its impact (the picture lasts after it)
   o:{easy:0,normal:0,hard:0},plank1:{},chain1:{hard:5.6},chain2:{normal:1.3,hard:1.3}};
 const VX={
@@ -8841,8 +8843,8 @@ function P2(stage,f,b,final,rage){
     [1,2].forEach((src,j)=>{for(let k=0;k<nS;k++){const s=last+E.break1*f+(j*nS+k)*gap;T.push({k:'shard',t0:s,tl:s+E.tl*f,ti:s+E.ti*f,from:src});end=Math.max(end,s+E.ti*f)}});
     const Z=VOICE_FX.finish,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});
     t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
-  const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish;C.cris.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===C.cris.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
-    const end=t+(C.cris[C.cris.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
+  const criR=cast('cri',()=>{const C=CRI,Z=VOICE_FX.finish,L=K==='easy'?C.easy:C.cris;L.forEach(([w,a,h],i)=>{T.push({k:'cri',w,n:i,big:i===L.length-1?1:0,t0:t+a*f,tl:t+h*f,ti:t+(h+C.fly)*f,real:true})});
+    const end=t+(L[L.length-1][2]+C.fly)*f,c0=end+Z.silence*f;T.push({k:'cwave',t0:c0,tl:c0+Z.form*f,ti:c0+(Z.form+Z.conv)*f,real:true,dbl:K==='hard'?1:0});t=Math.max(t,c0+(Z.form+Z.conv+Z.after)*f)});
   const wail=cast('wail',()=>{const Wl=SP.wail,t1=t+(Wl.tl+Wl.r1*Wl.run)*f,t2=t1+Wl.lag*f,i2=t2+(Wl.tl2+Wl.r2*Wl.run)*f;
     T.push({k:'wail',t0:t,tl:t+Wl.tl*f,ti:t1,real:true});
     T.push({k:'wail',ill:1,t0:t2,tl:t2+Wl.tl2*f,ti:i2,real:true});t=i2-Wl.after*f});
@@ -8977,11 +8979,11 @@ function mirrorTells(){
 function P1(stage,f,b,final,rage){
   const T=[],K=vdk();let t=b,sp='',gi=0;
   const G=fn=>(...a)=>{const n=T.length,g=gi++;fn(...a);for(let i=n;i<T.length;i++)T[i].g=T[i].g==null?g:T[i].g};
-  const harpoon=G(()=>{const H=SP.harpoon,ti=t+H.fly*f,rc=ti+H.stick*f,p1=rc+H.pl1*f,p2=p1+H.gap*f,ret=p2+H.back*f,hp={k:'hpOut',t0:t,ti,rc,p1,p2,tb:ret,ret};
-    T.push(hp);T.push({k:'plank',n:1,t0:rc,ti:p1,hp});T.push({k:'plank',n:2,t0:rc,ti:p2,hp});t=ret+H.after*f;sp='harpoon'});
+  const harpoon=G(()=>{const H=SP.harpoon,ti=t+H.fly*f,rc=ti+H.stick*f,p1=rc+H.pl1*f,un=K==='easy',p2=un?p1:p1+H.gap*f,ret=p2+H.back*f,hp={k:'hpOut',t0:t,ti,rc,p1,p2,tb:ret,ret};
+    T.push(hp);T.push({k:'plank',n:1,t0:rc,ti:p1,hp});if(!un)T.push({k:'plank',n:2,t0:rc,ti:p2,hp});t=ret+H.after*f;sp='harpoon'});
   const wave=(big,anchor)=>{const ti=t+SP.wave.hit*f;T.push({k:'wave',t0:t,tl:t+SP.wave.land*f,ti,big:!!big,anchor:anchor?1:0});
     if(anchor)T.push({k:'slam',t0:t,ti:t+SP.wave.land*f,real:false,done:true});return ti};   // (the slam is only the anchor's picture)
-  const rafter=ti=>{T.push({k:'rafter',n:1,t0:ti,ti:ti+SP.wave.fall1*f});T.push({k:'rafter',n:2,t0:ti+.2*f,ti:ti+SP.wave.fall2*f});t=ti+SP.wave.after*f};
+  const rafter=ti=>{const un=K==='easy';T.push({k:'rafter',n:1,t0:ti,ti:ti+SP.wave.fall1*f,seul:un});if(!un)T.push({k:'rafter',n:2,t0:ti+.2*f,ti:ti+SP.wave.fall2*f});t=ti+SP.wave.after*f};
   const surge=G(()=>{rafter(wave());sp='wave'});
   const sweep=G(()=>{const Z=SP.sweep,D=Z.d[K],n=D.length+1,hw=K==='hard',m=f,tis=[t+Z.ts*f];D.forEach(d=>tis.push(tis[tis.length-1]+d*m));
     const cb={t0:t,tis,types:tis.map((x,i)=>hw&&i===n-1?'plant':i%2===0?'slam':'sweep'),lg:[false,...D.map(d=>d>=Z.long)],end:tis[n-1]+.95},t0=t;
@@ -8997,7 +8999,7 @@ function P1(stage,f,b,final,rage){
     th.filter(x=>x.k==='lame').slice(0,2).forEach((x,i)=>x.vg=i);const last=th[th.length-1];last.tb=last.ti+Z.tail*f;th.forEach(x=>T.push(x));
     (S.lames||(S.lames=[])).push({th,o:th[0],f,dt:o,p1:!!P1});t=last.ti+Z.after*f;sp='lame'});
   const glas=G(()=>{const Q=SP.glas,id=S.glasId=(S.glasId||0)+1,tw0=t+Q.bell*f;let e=t;
-    for(let i=0;i<Q.n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
+    for(let i=0,n=K==='easy'?1:Q.n;i<n;i++){const tw=tw0+i*Q.gap*f,ti=tw+Q.hit*f;T.push({k:'toll',t0:t,tw,ti,gid:id});e=ti}t=e+Q.after*f});
   const decor=G(()=>{if(Math.random()<.5)rafter(t);else{T.push({k:'dchain',t0:t,ti:t+SP.glas.chain*f});t+=(SP.glas.chain+SP.glas.after)*f}});
   const fin=()=>{const fl=SP.floor[K],real=x=>x.real!==false&&x.ti!=null,seen=new Set();let prev=-99;
     for(const x of S.threats)if(real(x)&&!x.done)prev=Math.max(prev,x.ti);
@@ -9009,7 +9011,7 @@ function P1(stage,f,b,final,rage){
     S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return vaguesTenues(T,K)};
   if(rage){(rage>1?dwave:lame)();return fin()}
   if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
-  if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
+  if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0&&K!=='easy')decor();glas()}sp='glas';return fin()}
   const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
   const p0=K==='easy'?one:[...one,...duo],p1=K==='easy'?one:[...duo,trio[0]];   // Hard = Normal's combos (decision of 19 Dec 2026)
   pick(stage?p1:p0)();return fin();
@@ -9022,7 +9024,7 @@ function plankAng(hp,at){const P=PLANK;
 function plankPos(hp,at){const P=PLANK;
   if(at<=hp.rc)return{x:P.q.x,y:P.q.y};
   if(at<=hp.p1){const k=ein(clamp((at-hp.rc)/(hp.p1-hp.rc),0,1));return{x:lerp(P.q.x,P.a.x,k),y:lerp(P.q.y,P.a.y,k)}}
-  const k=clamp((at-hp.p1)/(hp.p2-hp.p1),0,1);return{x:lerp(P.a.x,P.b.x,k),y:lerp(P.a.y,P.b.y,k)}}
+  const k=hp.p2>hp.p1?clamp((at-hp.p1)/(hp.p2-hp.p1),0,1):0;return{x:lerp(P.a.x,P.b.x,k),y:lerp(P.a.y,P.b.y,k)}}
 const SWP={slam:{mid:{a:-1.3,c:-1.3,l:-30},hit:{a:-3.5,c:-3.5,l:-175}},
   plant:{mid:{a:-1.3,c:-1.3,l:-30},hit:{a:-1.7,c:-4.71,l:-130}},   // Hard, last strike: planted upright in front of him (sets off the wave, does not hit the Watcher)
   sweep:{mid:{a:.1,c:.1,l:20},hit:{a:2.7,c:2.7,l:-165}}};
@@ -9128,7 +9130,7 @@ function manilleCale(x,y,hot){const T=CALE_FX,F=T.fer,C=T.chaud;ctx.save();ctx.t
   if(hot>0){const o=ctx.globalAlpha;ctx.globalAlpha=o*hot;ring(C[0],3.6,0,0);ctx.strokeStyle=C[1];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,5,6.2,8.6,0,.3,2.9);ctx.stroke();
     const e=T.clou.eclat*hot,q=e*.24,cy=13.6;cfPoly([0,cy-e,q,cy-q,e,cy,q,cy+q,0,cy+e,-q,cy+q,-e,cy,-q,cy-q],C[2]);ctx.globalAlpha=o}
   ctx.restore()}
-function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2);if(!r1||!r2)return;
+function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.threats.find(t=>t.k==='rafter'&&t.n===2)||(r1&&r1.seul?{faux:1,ti:r1.ti+.45,t0:r1.t0}:null);if(!r1||!r2)return;
   if(S.threats.some(t=>t.k==='dchain'&&!t.done&&t.t0<r1.t0))return;   // a chain falls first: the plank scheduled after it is not shown yet
   if(gt<r1.t0||gt>r2.ti+.4)return;
   let x,y,a=-.15,al=1;
@@ -9137,10 +9139,10 @@ function drawRafter(){const r1=S.threats.find(t=>t.k==='rafter'&&t.n===1),r2=S.t
   else{const k=clamp((gt-r2.ti)/.35,0,1);x=mqX(338+20*k);y=mqY(lerp(279,394,ein(k)));al=1-clamp((gt-r2.ti-.2)/.15,0,1)}
   if(!r1.cr){r1.cr=1;MUSIC.fx('crackRun')}
   [x,y,a,al]=ANFX.rafter(r1,r2);
-  for(const r of[r1,r2])if(gt>=r.ti&&!r.bf){r.bf=1;MUSIC.fx('chunk');burst(HX+30,r.n===1?HY-60:HY-30,r.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
-  const sh=gt<r1.ti?r1:gt<r2.ti?r2:null,lit=sh?lueurM(sh.ti):0;
+  for(const r of r2.faux?[r1]:[r1,r2])if(gt>=r.ti&&!r.bf){r.bf=1;MUSIC.fx('chunk');burst(HX+30,r.n===1?HY-60:HY-30,r.res==='ok'?14:8,'#cdb69a',5,.4,.3)}
+  const sh=gt<r1.ti?r1:gt<r2.ti&&!r2.faux?r2:null,lit=sh?lueurM(sh.ti):0;
   ctx.save();ctx.globalAlpha*=al;plancheCale(x,y,a,190);ctx.save();ctx.translate(x,y);ctx.rotate(a);for(const u of[-.34,.02])clouCale(u*190,10,Math.PI/2+.38,lit);ctx.restore();ctx.restore();
-  sparkM(mqX(284),mqY(308),(gt-r1.ti)/.3,14,52,'#ffd6a0',41);sparkM(mqX(274),mqY(330),(gt-r2.ti)/.3,16,58,'#ffd6a0',43)}
+  sparkM(mqX(284),mqY(308),(gt-r1.ti)/.3,14,52,'#ffd6a0',41);if(!r2.faux)sparkM(mqX(274),mqY(330),(gt-r2.ti)/.3,16,58,'#ffd6a0',43)}
 const lueurM=ti=>gt>=ti-N_LEAD&&gt<ti+.06?clamp(.4+.6*(gt-ti+N_LEAD)/N_LEAD,0,1):0;
 const N_LEAD=HARPOON_FX.nail.lead;
 function drawPlank(){
@@ -9214,7 +9216,7 @@ function P3(stage,f,b,final,rage){
     for(const th of T)th.mEnd=t+M.fall*f};
   const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
   const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
-  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
+  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0,n=vdk()==='easy'?2:Z.n;i<n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
   else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
@@ -9441,7 +9443,7 @@ const BEACON_FX={
   direct:true};
 const COUNTER3={col:'255,246,204',lampOut:1};
 const PHARE_DIFF={
-  easy:{ring:[2,2],storm:2,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:3,lit:.55},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:5,sig:false,rest:.6},
+  easy:{ring:[2,2],storm:1,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:1,lit:.55},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:2,sig:false,rest:.6},
   normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
   hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[1],[1,2]],[[2],[2,3]]]};   // Hard = Normal's combos; it keeps the signature and the 4th spike (decision of 19 Dec 2026)
@@ -10353,7 +10355,7 @@ function P3b(stage,f,b,final,rage){
   const storm=()=>{const Q=SP.storm,N=PD().storm||Q.n,tb=Q.trapTb[vdk()];for(let i=0;i<N;i++){const s=t+i*Q.gap*f;T.push({k:'sring',side:i%2,t0:s,tl:s+Q.tl*f,ti:s+Q.ti*f,fx:'2-bells3'})}t+=(N-1)*Q.gap*f+Q.ti*f+Q.trapGap*f;
     T.push({k:'trap',t0:t,tl:t+Q.trapTl*f,ta:t+Q.trapTa*f,tb:t+tb*f,hold:true,fx:'2-bells3'});t+=tb*f+Q.after*f;sp='bell';T.der='tempete'};
   const gulf=()=>{const Z=BF.gulf,ta=t+Z.open*TL*f,tb=ta+Z.hold[vdk()];T.push({k:'gulf',t0:t,ta,tb,hold:true});let s=tb;
-    Z.spit.forEach((g,i)=>{s+=g*f;const ti=s,tl=ti-Z.fly*f;T.push({k:'spit',t0:tl-Z.climb*f,tl,ti,i,big:i===Z.spit.length-1?1:0})});t=s+Z.after*f;sp='rain'};
+    const R=vdk()==='easy'?Z.spit.slice(1):Z.spit;R.forEach((g,i)=>{s+=g*f;const ti=s,tl=ti-Z.fly*f;T.push({k:'spit',t0:tl-Z.climb*f,tl,ti,i,big:i===R.length-1?1:0})});t=s+Z.after*f;sp='rain'};
   const bellRain=()=>{const Z=BF.rain,W_=BF.wheel;let s=t+Z.pre*f+Z.fall*TL*f;for(let i=0;i<Q.rain;i++){T.push({k:'sbl',thr:1,ronde:1,ri:i,rn:Q.rain,t0:s-Z.fall*TL*f,tl:s-Z.fall*TL*f+Z.leave*f,ti:s,x:HX+20});s+=Z.pattern[i%Z.pattern.length]*f}
     const tr=s+Z.back*f,ta=tr+W_.form*TL*f;T.push({k:'wheel',t0:tr,ta,tb:ta+W_.hold,hold:true,rn:Q.rain});t=ta+W_.hold+W_.after*f;sp='bell'};
   const bellWaves=bellRain;

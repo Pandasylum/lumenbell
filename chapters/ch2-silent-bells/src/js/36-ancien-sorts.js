@@ -123,10 +123,11 @@ function vent(){const q=ANCIEN.q,h=q&&q.harp;if(!h||!S.kingHeart)return;const hp
 /* la planche qui se décroche du plafond : elle pend par un bout, puis tombe ; instants et points de choc du jeu */
 function rafter(r1,r2){let x,y,a=-.15,al=1;const t0=r1.t0;
   if(gt<r1.ti){const s0=t0+.15,k=ein(clamp((gt-s0)/(r1.ti-s0),0,1)),v=1-c1((gt-t0)/.26);x=mqX(lerp(220,354,k));y=mqY(lerp(30,255,k))-96*v*v;a=lerp(.7,-.15,k)+.55*v+sin((gt-t0)*26)*.05*(1-k)}
+  else if(r2.faux){const k=clamp((gt-r1.ti)/(r2.ti-r1.ti),0,1);/* un seul choc (Facile) : elle retombe derrière lui */x=mqX(354+26*k);y=mqY(lerp(255,394,ein(k))-sin(PI*k)*30);al=1-clamp((k-.65)/.35,0,1);a=-.15+.35*k}
   else if(gt<r2.ti){const k=clamp((gt-r1.ti)/(r2.ti-r1.ti),0,1);x=mqX(lerp(354,338,k));y=mqY(lerp(255,279,ein(k))-sin(PI*k)*52);a=-.15+sin(PI*k)*-.12}
   else{const k=clamp((gt-r2.ti)/.35,0,1);x=mqX(338+20*k);y=mqY(lerp(279,394,ein(k)));al=1-clamp((gt-r2.ti-.24)/.15,0,1);a=-.15+.2*k}
   for(let i=0;i<10;i++){const u=(gt-t0-.05*R(i,1))/(.5+.3*R(i,2));if(u<=0||u>=1)continue;ctx.fillStyle=CALE_FX.bois[1+i%3];const s=2+2*R(i,3);ctx.fillRect(mqX(140+R(i,4)*150),u*u*300-6,s*1.6,s)}
-  const e=gt-r1.ti,g=gt-r2.ti;if(e>0&&e<.34)eclat(ctx,mqX(284),mqY(308),e/.34,86,9,BRZ,41,10);if(g>0&&g<.34)eclat(ctx,mqX(274),mqY(330),g/.34,96,10,BRZ,43,10);
+  const e=gt-r1.ti,g=r2.faux?-1:gt-r2.ti;if(e>0&&e<.34)eclat(ctx,mqX(284),mqY(308),e/.34,86,9,BRZ,41,10);if(g>0&&g<.34)eclat(ctx,mqX(274),mqY(330),g/.34,96,10,BRZ,43,10);
   if(g>.3&&g<.95)for(const dd of[-1,1])pous(ctx,x+dd*30,GY+3,dd,(g-.3)/.6,80,POUS);
   return[x,y,a,al]}
 
