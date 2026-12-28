@@ -10,16 +10,10 @@ const RIP=(()=>{const T=RIP_T,G_=LB.grands,ESP=LB.esprit,{cl,sm,eo,lp,w,HZ,TAU}=
 const TON=['#241430','#4a3050','#6d4a62','#8d6472','#b98c88'];
 const poly=(c,P,col)=>{c.fillStyle=col;c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath();c.fill()};
 const trait=(c,P,l,col)=>{c.strokeStyle=col;c.lineWidth=l;c.lineCap=c.lineJoin='round';c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.stroke()};
-/* un bloc taillé, vu de trois quarts : face, chant éclairé par la lune, dessous sombre */
-function bloc(c,x,y,l,h,r,sd,or){c.save();c.translate(x,y);c.rotate(r);const a=l/2,b=h/2,j=i=>(HZ(sd,i)-.5)*3.4,p=Math.min(11,l*.24),F=[[-a+j(1),-b+j(2)],[a-p+j(3),-b+j(4)],[a-p+j(5),b+j(6)],[-a+j(7),b+j(8)]];
- poly(c,[F[1],[F[1][0]+p,F[1][1]+5],[F[2][0]+p,F[2][1]-4],F[2]],TON[1]);poly(c,F,sd%3?TON[2]:'#7b5468');
- poly(c,[F[3],F[2],[F[2][0],F[2][1]-h*.26],[F[3][0]+l*.3,F[3][1]-h*.16]],'rgba(36,20,48,.4)');
- poly(c,[F[0],F[1],[F[1][0]-2,F[1][1]+3.4],[F[0][0]+3.4,F[0][1]+3.6],[F[3][0]+3,F[3][1]-2],F[3]],TON[4]);
- if(l>44&&sd%2){const m=j(12)*3-a*.1;trait(c,[[m,-b+4],[m+1,b-1]],1.8,TON[0]);trait(c,[[m+2.2,-b+5],[m+3,b-2]],1,'rgba(214,176,170,.5)')}
- if(HZ(sd,13)>.62)trait(c,[[a*.2+j(9),-b+5],[a*.34+j(10),-b*.1],[a*.16+j(11),b*.4]],1.2,TON[0]);
- if(or>.02){c.globalAlpha=Math.min(1,or);trait(c,[F[3],F[2]],4.6,'#e2832a');trait(c,[F[3],F[2]],2,'#fff1c0');c.globalAlpha=1}c.restore()}
+/* un bloc taillé du pont : la pierre commune (LB.pierre.bloc) ; or : la lumière de l'esprit tient à son arête du dessous */
+function bloc(c,x,y,l,h,r,sd,or){LB.pierre.bloc(c,sd,x,y,r,l,h,FXN.PT.pont);if(or>.02){c.save();c.translate(x,y);c.rotate(r);c.globalAlpha*=Math.min(1,or);const F=[[-l/2+2,h/2-1],[l/2-2,h/2-1]];trait(c,F,4.6,'#e2832a');trait(c,F,2,'#fff1c0');c.restore()}}
 const gravat=(c,x,y,s,sd)=>{c.fillStyle='rgba(14,6,24,.5)';c.beginPath();c.ellipse(x+2*s,y+1,11*s,2.4*s,0,0,TAU);c.fill();bloc(c,x,y-5*s,20*s,11*s,(HZ(sd,3)-.5)*.3,sd,0)};
-const eclat=(c,x,y,z,r,i)=>{const C=Math.cos(r)*z,S=Math.sin(r)*z,q=.62+.3*HZ(i,71),f=TON[1+i%3];poly(c,[[x+C*1.25,y+S*1.25],[x-S*q,y+C*q],[x-C,y-S],[x+S*q*1.1,y-C*q*1.1]],f);poly(c,[[x+C*1.25,y+S*1.25],[x+S*q*1.1,y-C*q*1.1],[x-C,y-S],[x+C*.1,y+S*.1]],TON[Math.min(4,2+i%3)])};
+const eclat=(c,x,y,z,r,i)=>LB.pierre.vole(c,i,x,y,r,z*1.15,FXN.PT.pont);
 /* un bloc qui retombe, rebondit de rien et reste ; f : secondes depuis sa chute ; trou(x, i) : de combien il descend quand le pont cède */
 const tombe=(c,i,x0,y0,vx,vy,S,l,h,r0,f,trou)=>{const T_=(-vy+Math.sqrt(vy*vy+4*620*(S-y0)))/1240,t=Math.min(f,T_),r=Math.max(0,f-T_),X=x0+vx*t+vx*.12*(1-Math.exp(-r*6)),d=trou?trou(X,i):0,Z=y0+vy*t+620*t*t-12*Math.abs(Math.sin(r*11))*Math.exp(-r*7)+d;if(d>260)return;if(f>T_&&!d){c.fillStyle='rgba(10,4,20,.45)';c.beginPath();c.ellipse(X,S+2,l*.6,3.4,0,0,TAU);c.fill()}bloc(c,X,Z-h*.42,l,h,f>T_?r0+d*.008:t*(i%2?7:-6),i+40,0)};
 /* poussière de pierre, mauve comme la nuit du pont */

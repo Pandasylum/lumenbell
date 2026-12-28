@@ -18,9 +18,9 @@ LV.bosse=(c,x,t,bat,a,pres)=>{if(a<=.02)return;const L=QLAKE+7,g=Math.max(26,Mat
    en une seule nappe (champ de densité, contour au seuil), ceux qui s'éloignent s'étirent, se détachent en gouttes et retombent dans le lac. Trois seuils : bord, chair, cœur.
    u : 0..1 sur la durée ; w : demi-largeur au départ ; h : hauteur du plus haut paquet ; el : élan de côté */
 const TON=[['#a8331a',1],['#ee7a2a',.7],['#ffc266',.36]],SEUIL=[['#a8331a',.3,0],['#cf5420',.44,.15],['#ee7a2a',.66,.3],['#fb9f45',1.05,.55],['#ffc266',1.55,.8],['#ffe7a8',2.4,1.1]];const contour=LB.matiere.contour;let CH2=null,CE=null;
-const gerbe=(c,x,y,u,w,h,sd,t,creux,el=0)=>{if(u<=0||u>=1)return;const R=(i,k)=>HZ(i,sd*13+k),N=Math.round(60+w*1.15),VOL=.74,G=8*h/(VOL*VOL),k0=Math.min(1.3,.86+w/210),P=[];
+const gerbe=(c,x,y,u,w,h,sd,t,creux,el=0)=>{if(u<=0||u>=1)return;const R=(i,k)=>HZ(i,sd*13+k),pe=Math.min(1,(w+8)/64),N=Math.round((60+w*1.15)*(.3+.7*pe)),VOL=.74,G=8*h/(VOL*VOL),k0=Math.min(1.3,.86+w/210),P=[];
  for(let i=0;i<N;i++){const v0=R(i,1)*2-1,v=creux?Math.sign(v0)*(1-creux*(1-Math.abs(v0))):v0,q=Math.pow(R(i,2),1.7),hh=h*(.1+.9*q)*(1-.55*v*v),V=Math.sqrt(2*G*hh),vx=(v*(.45+.75*R(i,3))+el*(.4+.8*q)+(R(i,4)-.5)*.3)*w*1.35,s=u-.15*R(i,5)*(1-.5*q);if(s<=0)continue;
-  const X=x+v*w*.7+vx*s,Y=y+3-V*s+G*s*s/2,vy=-V+G*s,r=(2.1+5.2*R(i,6)*R(i,7)*(1-.6*q)+1.6*(1-q))*k0*(1-.4*u)*Math.min(1,.5+s*6)*cl((X-QEDGE-3)/14);if(Y>y+5||r<.4)continue;
+  const X=x+v*w*.7+vx*s,Y=y+3-V*s+G*s*s/2,vy=-V+G*s,r=(2.1+5.2*R(i,6)*R(i,7)*(1-.6*q)+1.6*(1-q))*k0*(.5+.5*pe)*(1-.4*u)*Math.pow(1-u,.22)*Math.min(1,.5+s*6)*cl((X-QEDGE-3)/14);if(Y>y+5||r<.4)continue;
   const sp=Math.hypot(vx,vy)/(h*4),e=1+Math.min(1.5,sp*1.5);P.push([X,Y,r*2.15,e,Math.atan2(vy,vx)])}
  /* au ras du lac la nappe s'évase et s'y fond */LB.matiere.soude(c,P,SEUIL.map(([col,k,o])=>[col,creux?k*(k>1?2.7:k>.5?2:1):k,o]),y+6)};
 /* il s'arrache : une couronne basse là où son buste crève la lave, puis une gerbe plus haute là où ses jambes la quittent, lancée dans son élan */
@@ -71,13 +71,17 @@ LV.enduit=(x,O,f,t,axe)=>{if(f>LV.part)return;const cv=x.canvas,A=toile('A').get
   f(1.25,r*.22,r*.3,cols[0]);f(1,0,0,cols[1]);f(.5,-r*.14,-r*.12,cols[2])},CL=[['#a5311a','#ee7a2a','#ffb552'],['#a5311a','#f68f34','#ffd27a'],['#8c2717','#c8461a','#e2662a']];
  /* 2 c. sur le corps, l'épaisseur : des plis qui descendent, creux sombres et arêtes claires, bombés autour de la tête et tombant de l'épaule */
  const corps=ez((u-Lt.corps[0])/Lt.corps[1]);
- if(corps>.02&&NX>1&&NY>1){A.globalAlpha=corps;A.fillStyle='#cf4a1a';A.fillRect(VX,VY,VX1-VX,VY1-VY);
+ if(corps>.02&&NX>1&&NY>1){A.globalAlpha=corps;A.fillStyle='#de5c1c';A.fillRect(VX,VY,VX1-VX,VY1-VY);
   const s1=t*62*32/88,s2=t*92*32/46;for(let j=0,q=0;j<NY;j++){const Y=GY+j*PG-O[1],dy=Y+205;for(let i=0;i<NX;i++,q++){const X=GX+i*PG-O[0],dx=X+44,d=Math.sqrt(dx*dx+dy*dy*.8),u=X+(d<150?dx*(1-d/150)*.55:0)+300;/* les plis s'écartent sur le crâne */
    F[q]=.7*E[((Y+500-d*.25)*32/88-s1+65536&255)*TW+((u*16/12.5+6*sin(Y*.021))|0)%TW]+.3*E[((Y+500)*32/46-s2+65536&255)*TW+((u*16/6)|0)%TW]}}
-  for(const [k,sg,col,o] of [[.42,-1,'#a5311a',0],[.3,-1,'#7c2214',1],[.58,1,'#ee7a2a',0],[.68,1,'#ffb04e',-.7],[.79,1,'#ffd98e',-1.2]]){A.fillStyle=col;if(k===.42||k===.58)for(let q=NX*NY;q--;)F[q]=-F[q];contour(A,F,NX,NY,GX+o,GY+o,PG,sg*k)}A.globalAlpha=1}
- /* sur le corps, elles tombent ; sur le bras, elles courent de la main vers l'épaule en tournant autour */
- for(let i=0;i<96;i+=corps>.9?7:corps>.4?3:1){const X=X0+((i*37%96)+.7*HZ(i,21))/96*(X1-X0),v=(t*(.3+.2*HZ(i,23))+HZ(i,22))%1.25,r=4+9*HZ(i,24)*HZ(i,26)+3,m=i;if(X+20<VX||X-20>VX1)continue;langue(u=>[X+13*sin(u*7+m*1.7)+3*sin(t*1.6+m),Y0+u*(Y1-Y0)],v,.12+.16*HZ(i,25),r,CL[i%3])}
- if(axe&&f<=.25){const [m,e]=axe,dx=e[0]-m[0],dy=e[1]-m[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;for(let i=0;i<9;i++){const v=(t*(.55+.35*HZ(i,31))+HZ(i,32))%1.4,s0=(((i*5)%9)/8-.5)*1.7,r=3+3.4*HZ(i,33);langue(u=>{const w=(s0+.45*sin(u*5+i))*(13+9*u);return[m[0]+dx*(u*1.25-.2)+nx*w,m[1]+dy*(u*1.25-.2)+ny*w]},v,.22+.22*HZ(i,34),r,CL[[2,1,2,0,2,2,1,2,0][i]])}}
+  for(const [k,sg,col,o] of [[.39,-1,'#b5391a',0],[.28,-1,'#86260f',1],[.54,1,'#f0802c',0],[.63,1,'#ffb04e',-.7],[.73,1,'#ffde98',-1.2]]){A.fillStyle=col;if(k===.39||k===.54)for(let q=NX*NY;q--;)F[q]=-F[q];contour(A,F,NX,NY,GX+o,GY+o,PG,sg*k)}A.globalAlpha=1}
+ /* sur le bras, les mêmes plis courent de la main vers l'épaule, bombés en travers ; puis des croûtes et des clairs fondus dessous */
+ if(axe&&corps<.98&&NX>1&&NY>1){const [m,e]=axe,dx=e[0]-m[0],dy=e[1]-m[1],d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,s1=t*96;A.save();A.globalAlpha=1-corps;A.fillStyle='#d9571e';A.fillRect(VX,VY,VX1-VX,VY1-VY);
+  for(let j=0,q=0;j<NY;j++){const Y=GY+j*PG-m[1];for(let i=0;i<NX;i++,q++){const X=GX+i*PG-m[0],a=X*ux+Y*uy,b=-X*uy+Y*ux,z=Math.asin(cl(Math.abs(b)/34)*.98)*22*(b<0?-1:1);F[q]=.66*E[((a*.62-s1*.5+4096)&255)*TW+((z*1.5+13*sin(a*.03+t*1.3)+300)|0)%TW]+.34*E[((a*1.3-s1+4096)&255)*TW+((z*3.1+320)|0)%TW]}}
+  for(const [k,sg,col,o] of [[.42,-1,'#b23a1b',0],[.31,-1,'#86270f',.8],[.57,1,'#ee7a2a',0],[.67,1,'#ffb04e',-.6],[.77,1,'#ffdc94',-1]]){A.fillStyle=col;if(k===.42||k===.57)for(let q=NX*NY;q--;)F[q]=-F[q];contour(A,F,NX,NY,GX+o,GY+o,PG,sg*k)}
+  if(!LB.lowMem){const N=(sd,n,r,v,al)=>{const Q=[];for(let i=0;i<n;i++){const u=(t*(.5+.3*HZ(i,sd))+HZ(i,sd+1))%1.2,b=(HZ(i,sd+2)-.5)*44,z=r*(.6+.8*HZ(i,sd+3));Q.push([m[0]+dx*u-uy*b,m[1]+dy*u+ux*b,z],[m[0]+dx*(u-.06)-uy*b,m[1]+dy*(u-.06)+ux*b,z*.7])}LB.matiere.nuage(A,'feu',Q,v,al)};N(371,13,13,.16,.5);N(381,9,6,.9,.3)}A.restore();A.globalCompositeOperation='source-atop'}
+ /* sur le corps, des langues tombent */
+ if(corps>.4)for(let i=0;i<96;i+=corps>.9?7:3){const X=X0+((i*37%96)+.7*HZ(i,21))/96*(X1-X0),v=(t*(.3+.2*HZ(i,23))+HZ(i,22))%1.25,r=4+9*HZ(i,24)*HZ(i,26)+3,m=i;if(X+20<VX||X-20>VX1)continue;langue(u=>[X+13*sin(u*7+m*1.7)+3*sin(t*1.6+m),Y0+u*(Y1-Y0)],v,.12+.16*HZ(i,25),r,CL[i%3])}
  A.globalAlpha=1;
  /* 3. elle se déchire d'en haut vers le bas : fentes étirées, inégales, qui se rejoignent ; restent des lambeaux qui glissent et s'amincissent */
  if(f>0){A.globalCompositeOperation='destination-out';A.fillStyle='#000';contour(A,HO,NX,NY,GX,GY,PG,0)}
@@ -86,7 +90,7 @@ LV.enduit=(x,O,f,t,axe)=>{if(f>LV.part)return;const cv=x.canvas,A=toile('A').get
  /* les arêtes : cinq passes à demi-taille, réunies, puis posées d'un coup ; la silhouette reste nette, elle vient de la couche */
  const hw=Math.ceil(DW/2),hh=Math.ceil(DH/2),z=T.a/2,petit=n=>{const o=toile(n);if(o.width<hw||o.height<hh){o.width=Math.max(o.width,hw);o.height=Math.max(o.height,hh)}const k=o.getContext('2d');k.globalCompositeOperation='source-over';k.globalAlpha=1;k.clearRect(0,0,hw,hh);return k},M=petit('cM'),B=petit('cB'),C=petit('cC');M.drawImage(A.canvas,DX,DY,DW,DH,0,0,hw,hh);
  const ombre=(dx,dy,col,al)=>{B.globalCompositeOperation='source-over';B.fillStyle=col;B.fillRect(0,0,hw,hh);B.globalCompositeOperation='destination-out';B.drawImage(M.canvas,0,0,hw,hh,dx*z,dy*z,hw,hh);C.globalAlpha=al;C.drawImage(B.canvas,0,0,hw,hh,0,0,hw,hh)};
- if(corps>.02)ombre(-20,-9,'#8c2717',.5*corps);ombre(-9,-3,'#7c2214',.55);ombre(-4.5,-1.5,'#541410',.5);{const m=f>0?.42:1;ombre(6*m,3*m,'#ffb04e',.8);ombre(2.4*m,1.4*m,'#ffe6a4',.95)}
+ if(corps>.02)ombre(-20,-9,'#a5311a',.42*corps);ombre(-9,-3,'#7c2214',.55);ombre(-4.5,-1.5,'#541410',.5);{const m=f>0?.42:1;ombre(6*m,3*m,'#ffb04e',.8);ombre(2.4*m,1.4*m,'#ffe6a4',.95)}
  A.globalCompositeOperation='source-atop';A.globalAlpha=1;A.drawImage(C.canvas,0,0,hw,hh,DX,DY,hw*2,hh*2);
  /* sa matière : des courants clairs et des croûtes sombres descendent sous la surface, en voiles */if(corps>.02&&!LB.lowMem){const N=(sd,n,r,v,al)=>{const Q=[];for(let i=0;i<n;i++){const b=t*(.22+.2*HZ(i,sd))+HZ(i,sd+1),v_=b-Math.floor(b),X=X0+HZ(i,sd+2)*(X1-X0),Y=Y0+v_*(Y1-Y0),z=r*(.6+.8*HZ(i,sd+3));if(X+z>VX&&X-z<VX1&&Y+z>VY&&Y-z<VY1)Q.push([X,Y,z],[X+z*.2,Y+z*.9,z*.7])}LB.matiere.nuage(A,'feu',Q,v,al)};A.setTransform(T);N(341,24,34,.08,.8*corps);N(351,18,20,.82,.8*corps);N(361,12,9,1,.7*corps)}
  A.restore();x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(A.canvas,DX,DY,DW,DH,DX/QF,DY/QF,DW/QF,DH/QF);x.restore();};

@@ -518,34 +518,24 @@ function drawJets(){
   if(G.jf)GST.jet(G.jf.o,BAR,G.jf.t/.22,1,t);
   if(b.s!=='fl_out'&&!(b.s==='fl_stab'&&b.t<.25))drawFendu();
 }
-/* météore de la fureur : la nuit se fend d'une faille de braise, puis un bloc de la pierre du Colosse, veiné de feu, tombe en traînant des flammes découpées */
+/* météore de la fureur : les nuages rougeoient, s'ouvrent, puis un bloc de la pierre du Colosse, braise dans ses cassures, tombe en traînant son feu */
 const meteorRock=(x,y,rot,sc)=>FXN.pierre(ctx,x,y,29*sc,rot,'feu',1,1);
-/* la faille de braise dans le ciel (k : ouverture, 0 à 1) ; renvoie ses points */
-function rockFaille(x,k){const w=40+120*k;let sd=23;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  const P=[];for(let i=0;i<=8;i++)P.push([x-w+2*w*i/8,10+(i%2?14:-2)*k+rn()*6]);
-  ctx.save();ctx.lineCap='round';ctx.lineJoin='miter';
-  [[16,'#12040e'],[10,'#8e2418'],[5,'#e9561b'],[2,'#ffe08a']].forEach(([lw,col])=>{ctx.strokeStyle=col;ctx.lineWidth=lw*(.4+.6*k);ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()});
-  ctx.restore();return P}
+/* le ciel qui s'embrase au-dessus du point de départ (k : ouverture, 0 à 1) : la lumière est dans les nuages, des flammèches en tombent */
+function rockFaille(x,k,t){const w=40+120*k,M=LB.matiere,N=[],F=[];for(let i=0;i<11;i++){const u=i/10*2-1,z=1-u*u,q=M.H(i,71);N.push([x+u*w*1.25,2+14*q+9*z*k+3*Math.sin(t*1.7+i*2),(15+20*z)*(.45+.55*k)*(.8+.4*q)]);F.push([x+u*w*.86,3+13*q+5*z*k+4*Math.sin(t*2.6+i),(7+15*z)*(.3+.7*k)*(.75+.5*q)])}
+  M.lueur(ctx,x,0,w*1.7,'255,112,48',.42*k);M.nuage(ctx,'suie',N,.42,.85*k);M.nuage(ctx,'feu',F,.5,.95*k);M.nuage(ctx,'feu',F.filter((_,i)=>i>2&&i<8).map(([a,b,r])=>[a,b-2,r*.6]),.84+.06*Math.sin(t*9),k)}
 const RKT={S:null,x:v=>RKT.S[0]+(RK[0]-RKT.S[0])*ei(v),y:v=>RKT.S[1]+(RK[1]-RKT.S[1])*ei(v)};   /* trajet du bloc */
 function drawRock(){
   const b=G.boss,t=reduce?0:G.time;
   const S=[RKX[b.rki||0],RK_S[1]];
-  if(b.s==='rk_j'&&b.t<VFX.ferme.faille){const k=1-b.t/VFX.ferme.faille;ctx.save();ctx.globalAlpha=k;rockFaille(S[0],k);ctx.restore()}   /* la faille se referme */
+  if(b.s==='rk_j'&&b.t<VFX.ferme.faille){const k=1-b.t/VFX.ferme.faille;rockFaille(S[0],k,t)}   /* les nuages se referment */
   if(b.s==='rk_t'){
-    const k=clamp01(b.t/.5),x=S[0],w=40+120*k,P=rockFaille(x,k);
-    ctx.save();
-    /* flammes qui pendent de la faille */
-    ctx.save();ctx.scale(1,-1);
-    for(let i=1;i<8;i+=2)COLFX.flamme(ctx,P[i][0],-P[i][1]+2,7+5*k,(16+40*k)*(.8+.2*Math.sin(t*15+i)),Math.sin(t*3+i)*6,t*13+i);
-    ctx.restore();
-    for(let i=0;i<9;i++){const ex=x-w*.8+i*w*.2+Math.sin(t*3+i)*6,ey=20+((t*150+i*57)%150),s=2.5+(i%3);
-      COLFX.poly(ctx,[[ex,ey-s],[ex+s*.7,ey],[ex,ey+s],[ex-s*.7,ey]],i%2?'#ffe08a':'#ff9a35')}
-    ctx.restore();
+    const k=clamp01(b.t/.5),x=S[0],w=40+120*k;rockFaille(x,k,t);
+    for(let i=0;i<9;i++){const v=(t*.9+i*.377)%1,s=(3.4+(i%3)*1.6)*k;LB.matiere.flammeche(ctx,x-w*.8+i*w*.2+Math.sin(t*3+i)*6,16+150*v*v+20*v,-Math.PI/2+.2*Math.sin(t*4+i),s*(1-v*.6),i,t)}
   }
   if(b.s==='rk_j'){
     const q=clamp01(b.t/.55),pos=lerp2(S,RK,ei(q));
-    /* traînée : ruban de feu qui s'effile derrière le bloc (LB.fx.ruban) */
-    RKT.S=S;LB.fx.ruban(ctx,RKT.x,RKT.y,Math.max(0,q-.38),q,2.3,t,LB.fx.RUBAN.feu);
+    /* sa traînée : le souffle de feu commun, mince derrière, large au bloc */
+    RKT.S=S;{const q0=Math.max(0,q-.42);LB.matiere.souffle(ctx,u=>[RKT.x(u),RKT.y(u)],u=>3+25*Math.pow(clamp01((u-q0)/Math.max(.02,q-q0)),1.2),q0,q,t,'feu')}
     meteorRock(pos[0],pos[1],G.time*5,1);
     for(let i=0;i<3;i++)COLFX.flamme(ctx,pos[0]+(i-1)*14,pos[1]-18,8,(22+10*Math.sin(t*17+i))*(1+q*.3),-14,t*15+i,.9);
   }
@@ -561,43 +551,37 @@ const BREACH=(()=>{
   const CR=[-2.9,-2.5,-2.1,-1.7,-1.4,-.5,-.1,.25,.65,1.05,1.6].map((an,i)=>{const L=(i%2?110:190)*(.7+r()*.5),pts=[[0,0]];let x=0,y=0;for(let k=1;k<=4;k++){const a2=an+(r()-.5)*.7,l=L/4*(.7+r()*.6);x+=Math.cos(a2)*l;y+=Math.sin(a2)*l*.45;pts.push([x,y])}return pts});
   /* blocs : x relatif à la demi-largeur, largeur, épaisseur, vitesse, rotation, retard, dérive, parapet */
   const BLK=[[-.78,44,30,40,1.2,.02,-26,0],[-.42,52,34,-60,-1.6,.08,-12,1],[-.1,48,30,20,.9,0,8,0],[.2,56,34,-30,-1.1,.06,14,1],[.52,46,30,50,1.5,.03,22,0],[.8,42,34,10,-.8,.1,30,0]];
-  const N_EMB=26,N_DUST=18;
+  const N_EMB=26;
   const EMB=Array.from({length:N_EMB},()=>({xo:r()*2-1,ph:r(),sp:.18+r()*.22,w:r()*6.28}));
-  const DUS=Array.from({length:N_DUST},()=>({xo:r()*2-1,v:.6+r()*.8,s:1.5+r()*1.8}));
   /* contour de la brèche (dx depuis le bord, y depuis DECK) : parapet cassé en haut, dallage arraché, assises inégales aux angles écornés dessous */
   const ch=rn(77),bord=()=>{const P=[[30,-78],[24,-66],[31,-52],[17,-44],[21,-33],[7,-24],[12,-13],[-3,-5]];let y=-1,l=1;while(y<H-DECK+4){const d=l>0?-4-ch()*7:5+ch()*9,h=17+ch()*9;P.push([d+2.5,y],[d,y+3],[d+(ch()-.5)*4,y+h-3],[d+2.5,y+h-.6]);y+=h;l=-l}return P};
   const BG=bord(),BD=bord(),MX=44,HT=80,ptG=(p,s,o)=>s*(HW-p[0]+(o||0));
-  function trou(c,k,ox,oy){c.beginPath();BG.forEach((p,i)=>i?c.lineTo(ox+ptG(p,-1)*k,oy+p[1]):c.moveTo(ox+ptG(p,-1)*k,oy+p[1]));for(let i=BD.length-1;i>=0;i--)c.lineTo(ox+ptG(BD[i],1)*k,oy+BD[i][1]);c.closePath()}
-  /* le puits, cuit une fois : fond de fonderie en aplats, du noir au feu, puis l'épaisseur des pierres, pan par pan, éclairée par dessous */
-  let puits;
-  const FOND=['#1c0d1e','#34131f','#5c1f1f','#96351b','#d4601f','#ff9a3c'];
-  function cuire(){return puits||(puits=LB.cacheLayer(2*(HW+MX),H-DECK+HT,c=>{const ox=HW+MX,oy=HT,b=H-DECK;c.save();trou(c,1,ox,oy);c.clip();
-      c.fillStyle='#120816';c.fillRect(0,oy-4,2*ox,b+8);
-      FOND.forEach((col,j)=>{const w=(HW+26)*(1-j*.125),h=b*(1-j*.165);c.fillStyle=col;c.beginPath();c.moveTo(ox-w,oy+b+4);for(let i=0;i<=8;i++){const u=i/8*2-1,z=(i%2?-7:5)*(1-j*.1);c.lineTo(ox+u*w,oy+b-h*Math.sqrt(Math.max(0,1-u*u*.92))+z)}c.lineTo(ox+w,oy+b+4);c.fill()});
-      /* l'autre rive du trou : tranche du tablier arraché, éclairée par dessous */
-      for(let j=0;j<3;j++){c.fillStyle=['#e9804a','#5a3148','#3a2440'][j];c.beginPath();c.moveTo(0,oy-22);for(let i=0;i<=11;i++)c.lineTo(i/11*2*ox,oy+[7,12,5,14,8,16,9,13,6,11,15,8][i]-j*[0,2,8][j]);c.lineTo(2*ox,oy-22);for(let i=11;i>=0;i--)c.lineTo(i/11*2*ox,oy-10+[0,-5,2,-7,1,-3,3,-6,0,-4,2,-2][i]);c.closePath();c.fill()}
-      [[BG,-1],[BD,1]].forEach(([P,s])=>{for(let i=8,n=0;i+3<P.length;i+=4,n++){const e=[19,27,15,24][n%4],y0=P[i][1],y1=P[i+3][1],v=Math.min(1,Math.max(0,y0/b)),X=(p,o)=>ox+ptG(p,s,-o);
-          const face=(col,a,d,m)=>{c.fillStyle=col;c.beginPath();for(let q=0;q<4;q++)c.lineTo(X(P[i+q],0),oy+P[i+q][1]);c.lineTo(X(P[i+3],e-a),oy+y1-d);c.lineTo(X(P[i],e-a+2),oy+y0+m);c.closePath();c.fill()};
-          face('#1a0c1c',-1.5,0,-1);face(mixc(n%2?'#4a3250':'#3d2947',n%2?'#b4552a':'#94401f',v*.95),0,1.6,.6);
-          c.fillStyle=mixc('#8a5a66','#ffb468',v);c.beginPath();c.moveTo(X(P[i+3],0),oy+y1-1);c.lineTo(X(P[i+3],e-1),oy+y1-2);c.lineTo(X(P[i+3],e-3),oy+y1-4);c.lineTo(X(P[i+2],0),oy+y1-3.4);c.fill()}
-        /* tranche claire du dallage et du parapet arrachés */
-        for(let i=0;i<8;i++){const p=P[i],q=P[i+1],X=(p,o)=>ox+ptG(p,s,-o);c.fillStyle=i%2?'#7a5068':'#573a58';c.beginPath();c.moveTo(X(p,0),oy+p[1]);c.lineTo(X(q,0),oy+q[1]);c.lineTo(X(q,-(4+i%3*2)),oy+q[1]);c.lineTo(X(p,-(5+(i+1)%3*2)),oy+p[1]);c.closePath();c.fill()}})}))}
-  const mixc=(a,b,u)=>{const h=(s,i)=>parseInt(s.slice(i,i+2),16);return 'rgb('+[1,3,5].map(i=>Math.round(h(a,i)+(h(b,i)-h(a,i))*u)).join()+')'};
-  const lueur=['rgba(255,176,84,.16)','rgba(255,206,120,.16)'];
-  /* morceaux du pont : [contour, plan du dessus, plan d'ombre, joints], largeur 1 ; dalle, claveau, moellons encore jointoyés, couronnement du parapet, coin de dalle, éclat */
-  const MA=[.12,-.5,.28,-.2,.75,-.9],MO=[
-    [[-.52,-.13,-.3,-.19,.1,-.15,.5,-.2,.46,.03,.52,.12,.2,.17,-.08,.12,-.46,.18],[-.52,-.13,-.3,-.19,.1,-.15,.5,-.2,.47,-.05,.08,-.03,-.34,-.06,-.5,-.02],[-.49,.04,-.1,.06,-.08,.12,-.46,.18],[.1,-.03,.13,.14]],
-    [[-.42,-.3,.0,-.4,.4,-.28,.27,.3,.02,.36,-.24,.28],[-.42,-.3,0,-.4,.4,-.28,.37,-.17,0,-.27,-.39,-.18],[.14,-.24,.37,-.17,.27,.3,.1,.34],[-.2,-.2,-.12,.1]],
-    [[-.5,-.3,-.16,-.33,-.14,-.42,.3,-.4,.33,-.12,.5,-.1,.46,.3,.05,.34,.02,.24,-.44,.27],[-.14,-.42,.3,-.4,.31,-.3,-.15,-.31],[.33,-.12,.5,-.1,.46,.3,.3,.31],[-.5,-.03,.33,-.08,-.02,-.05,.02,.24]],
-    [[-.5,-.2,-.44,-.34,.4,-.36,.52,-.2,.44,-.12,.4,.3,.16,.22,-.06,.34,-.38,.24,-.42,-.1],[-.5,-.2,-.44,-.34,.4,-.36,.52,-.2,.44,-.14,-.44,-.13],[.2,-.12,.43,-.12,.4,.3,.2,.23],[-.4,.06,.18,.05]],
-    [[-.48,-.1,.2,-.3,.46,.02,.1,.26,-.2,.18],[-.48,-.1,.2,-.3,.3,-.18,-.3,.02],[-.2,.06,.4,-.06,.46,.02,.1,.26],[]],
-    [[-.4,-.16,.12,-.28,.44,.1,.02,.2],[-.4,-.16,.12,-.28,.18,-.14,-.2,-.05],[.18,-.14,.44,.1,.02,.2],[]]];
-  function morceau(x,y,w,a,n){const [F,D,O,J]=MO[n],C=Math.cos(a)*w,S=Math.sin(a)*w,tr=(P,k)=>{ctx.beginPath();for(let i=0;i<P.length;i+=2){const X=P[i]*k,Y=P[i+1]*k;ctx.lineTo(x+X*C-Y*S,y+X*S+Y*C)}ctx.closePath();ctx.fill()};
-    ctx.fillStyle='#1c0e20';tr(F,1.05);ctx.fillStyle='#5a3950';tr(F,.99);ctx.fillStyle='#3a2440';tr(O,.97);ctx.fillStyle='#94687a';tr(D,.98);
-    ctx.save();ctx.translate(x,y);ctx.scale(w,w);ctx.rotate(a);ctx.fillStyle='#e9b59a';ctx.beginPath();ctx.moveTo(D[0]*.98,D[1]*.98);for(let i=2;i<D.length/2+1;i+=2)ctx.lineTo(D[i]*.98,D[i+1]*.98);for(let i=(D.length/2+1&~1)-2;i>0;i-=2)ctx.lineTo(D[i]*.97,D[i+1]*.97+.035);ctx.fill();
-    ctx.fillStyle='#2a1830';for(let i=0;i<J.length;i+=4){const X=J[i],Y=J[i+1],U=J[i+2],V=J[i+3],l=Math.hypot(U-X,V-Y),p=-(V-Y)/l*.013,q=(U-X)/l*.013;ctx.beginPath();ctx.moveTo(X-p,Y-q);ctx.lineTo(U-p,V-q);ctx.lineTo(U+p,V+q);ctx.lineTo(X+p,Y+q);ctx.fill()}
-    ctx.fillStyle='rgba(255,132,58,.75)';ctx.beginPath();const m=F.length/2,h=m>>1;for(let i=h;i<m;i++)ctx.lineTo(F[i*2]*.98,F[i*2+1]*.98);for(let i=m-1;i>=h;i--)ctx.lineTo(F[i*2]*.95,F[i*2+1]*.98-.03);ctx.fill();ctx.restore()}
-  function losange(x,y,r,l){ctx.moveTo(x,y-r*l);ctx.lineTo(x+r*.7,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.7,y)}
+  /* K(y) : ouverture à la profondeur y ; le tablier cède par le haut, les assises suivent */function trou(c,K,ox,oy){c.beginPath();BG.forEach((p,i)=>c[i?'lineTo':'moveTo'](ox+ptG(p,-1)*K(p[1]),oy+p[1]));for(let i=BD.length-1;i>=0;i--)c.lineTo(ox+ptG(BD[i],1)*K(BD[i][1]),oy+BD[i][1]);c.closePath()}
+  const ouvre=(q,y)=>es(clamp01((q/.22-.62*clamp01(y/(H-DECK)))/(1-.62*clamp01(y/(H-DECK))))),UN=()=>1;
+  /* le puits, cuit une fois : la Fonderie en contrebas, chaude au fond et noyée d'ombre en haut, puis l'épaisseur du pont, en vraies pierres (LB.pierre), de plus en plus éclairées par dessous */
+  let puits;const Z=2,mh=(a,b,u)=>'#'+[1,3,5].map(i=>{const A=parseInt(a.slice(i,i+2),16),B=parseInt(b.slice(i,i+2),16);return Math.round(A+(B-A)*u).toString(16).padStart(2,'0')}).join('');
+  /* une pierre du bord : ses quatre coins (haut gauche, haut droit, bas droit, bas gauche), v la chaleur qui l'atteint */
+  const assise=(c,q,A,k,g,v)=>{const l=(Math.hypot(A[1][0]-A[0][0],A[1][1]-A[0][1])+Math.hypot(A[2][0]-A[3][0],A[2][1]-A[3][1]))*.5*Z,h=(Math.hypot(A[3][0]-A[0][0],A[3][1]-A[0][1])+Math.hypot(A[2][0]-A[1][0],A[2][1]-A[1][1]))*.5*Z;
+    LB.pierre(c,(u,w)=>[0,1].map(e=>((A[3][e]*(1-u)+A[2][e]*u)*(1-w)+(A[0][e]*(1-u)+A[1][e]*u)*w)*Z),Math.max(7,l),Math.max(7,h),k,q,g,{pal:[mh('#170b22','#34101a',v),mh('#48304e','#7e3428',v),mh('#8d6472','#e08a4c',v)],lis:v>.5?'255,206,140':'255,214,186',nuit:'14,5,20'})};
+  function cuire(){return puits||(puits=LB.cacheLayer(2*(HW+MX),H-DECK+HT,c=>{const ox=HW+MX,oy=HT,b=H-DECK,q=LB.da.rn(29),M=LB.matiere;c.save();trou(c,UN,ox,oy);c.clip();
+      const fond=c.createLinearGradient(0,oy,0,oy+b);[[0,'#150a1c'],[.3,'#221022'],[.56,'#521c1c'],[.8,'#a8421a'],[1,'#f08a34']].forEach(([s,k])=>fond.addColorStop(s,k));c.fillStyle=fond;c.fillRect(0,oy-4,2*ox,b+8);
+      /* les fumées du four, sombres contre la lueur, et le jour du métal tout en bas */
+      M.lueur(c,ox,oy+b+20,120,'255,196,104',.6);{const N=[],P=[];for(let i=0;i<15;i++){const s=q()<.5?-1:1,y=.2+.62*q();N.push([ox+s*(HW*(.34+.62*q())),oy+b*y,15+17*q()]);if(i<7)P.push([ox+(q()-.5)*HW*1.3,oy+b*(.76+.2*q()),10+13*q()])}M.nuage(c,'suie',N,.2,.8);M.nuage(c,'feu',P,.66,.42)}
+      c.restore();c.save();c.beginPath();c.rect(0,0,2*ox,oy+b);c.clip();c.scale(1/Z,1/Z);
+      /* l'autre rive : l'épaisseur du tablier, une rangée de pierres au bord rompu, à contre-jour */
+      c.save();c.scale(Z,Z);trou(c,UN,ox,oy);c.clip();c.scale(1/Z,1/Z);
+      for(let j=1;j>=0;j--)for(let x=ox-HW-16+j*13,i=0;x<ox+HW+16;i++){const l=21+13*q(),h=(j?9:11)+(j?9*q():0),y=oy-13+j*11;if(!j||q()<.72)assise(c,q,[[x,y],[x+l-1,y],[x+l-1.6,y+h],[x+.4,y+h]],j?.26:.44,1,j?.42:.08);x+=l}
+      c.restore();
+      [[BG,-1],[BD,1]].forEach(([P,s])=>{const X=(p,o)=>ox+ptG(p,s,-o),ordre=A=>s>0?[A[1],A[0],A[3],A[2]]:A;
+        /* les assises du pont, vues par la tranche */
+        for(let i=8,n=0;i+3<P.length;i+=4,n++){const e=[17,31,12,25][n%4]*(.85+.3*q()),y0=P[i][1],y1=P[i+3][1],v=clamp01(y0/b),A=[[X(P[i],-1),oy+y0+.4],[X(P[i],e-2),oy+y0+2.4],[X(P[i+3],e),oy+y1-.6],[X(P[i+3],-1),oy+y1-.4]];
+          assise(c,q,ordre(A),.4+.16*(n%2)+.12*v,-s,v)}
+        /* le parapet et le dallage arrachés */
+        for(let i=0;i<7;i++){const p=P[i],r=P[i+1],e=7+4*(i%3);assise(c,q,ordre([[X(p,-1),oy+p[1]+.3],[X(p,e-2),oy+p[1]+1.4],[X(r,e),oy+r[1]-.3],[X(r,-1),oy+r[1]-.3]]),.5+.12*(i%2),-s,.08)}});
+      c.restore()},{k:Math.max(2,LB.dpr)}))}
+  /* un bloc du pont qui tombe : la pierre commune, rougie par dessous à mesure qu'il descend */
+  const MA=[.12,-.5,.28,-.2,.75,-.9];   /* leur angle au départ */
+  const morceau=(x,y,w,a,n)=>LB.pierre.bloc(ctx,n,x,y,a,w,w*[.42,.66,.6,.56,.5,.52][n],FXN.PT.pont);
   function draw(q){
     const k=es(clamp01(q/.22)),hw=HW*k,tt=G.time;
     /* 1. fissures sur le tablier, du point de frappe vers l'extérieur : pleines, effilées, un filet de braise au fond */
@@ -608,23 +592,23 @@ const BREACH=(()=>{
     if(hw<2)return;
     /* 2. le fond lointain remplace le parapet et le tablier arrachés ; 3. le puits par-dessus */
     const F=pFar(),sk=LB.ailes.k(F),BH=80,pz=cuire();
-    ctx.save();trou(ctx,k,HOLE_X,DECK);ctx.clip();ctx.drawImage(F,(HOLE_X-hw)*sk,(DECK-BH)*sk,2*hw*sk,BH*sk,HOLE_X-hw,DECK-BH,2*hw,BH);ctx.restore();
-    ctx.drawImage(pz,HOLE_X-(HW+MX)*k,DECK-HT,2*(HW+MX)*k,H-DECK+HT);
-    ctx.save();ctx.beginPath();ctx.rect(HOLE_X-hw-20,0,2*hw+40,H);ctx.clip();
-    /* 4. le feu du fond respire : langues mates qui restent sous le bord du trou */
-    for(let j=0;j<2;j++){const w=hw*(.62-.24*j)*(1+.05*Math.sin(tt*2.1+j)),y=DECK+62+j*26,s=6*Math.sin(tt*.9+j*2);ctx.fillStyle=lueur[j];ctx.beginPath();ctx.moveTo(HOLE_X-w,H);ctx.quadraticCurveTo(HOLE_X-w*.9,y+30,HOLE_X-w*.45+s,y+8);ctx.quadraticCurveTo(HOLE_X-w*.2,y+22,HOLE_X+s,y);ctx.quadraticCurveTo(HOLE_X+w*.25,y+26,HOLE_X+w*.5+s,y+12);ctx.quadraticCurveTo(HOLE_X+w*.9,y+34,HOLE_X+w,H);ctx.fill()}
+    ctx.save();trou(ctx,y=>ouvre(q,y),HOLE_X,DECK);ctx.clip();ctx.drawImage(F,(HOLE_X-hw)*sk,(DECK-BH)*sk,2*hw*sk,BH*sk,HOLE_X-hw,DECK-BH,2*hw,BH);if(k<1)ctx.drawImage(pz,HOLE_X-(HW+MX)*k,DECK-HT,2*(HW+MX)*k,H-DECK+HT);ctx.restore();
+    if(k>=1)ctx.drawImage(pz,HOLE_X-(HW+MX),DECK-HT,2*(HW+MX),H-DECK+HT);
+    ctx.save();ctx.beginPath();ctx.rect(HOLE_X-hw-60,0,2*hw+120,H);ctx.clip();
+    /* 4. le feu du fond respire : sa lumière monte et s'éteint avant les bords */
+    LB.matiere.lueur(ctx,HOLE_X+8*Math.sin(tt*.9),H+6,(128+14*Math.sin(tt*2.1))*k,'255,170,84',(.24+.05*Math.sin(tt*3.3))*k);
     /* 5. blocs du tablier qui basculent et tombent, dalles, claveaux et parapet dans la pierre du pont */
     BLK.forEach((b,i)=>{if(reduce&&i%2===0)return;const qq=Math.max(0,q-b[5]);if(qq<=0&&k<.3)return;
       const cx=HOLE_X+b[0]*hw+b[6]*qq,cy=DECK+b[2]/2+b[3]*qq+720*qq*qq,a=Math.min(qq,1.1)*b[4];if(cy>H+70)return;
       morceau(cx,cy,b[1]*(.8+.35*(i%3)/2),a+MA[i%6],i%6);morceau(cx+b[1]*(i%2?.62:-.5),cy-b[2]*.5-26*qq,b[1]*(.34+.1*(i%2)),-a*1.7+i*1.3,(i+2)%6);if(b[7])morceau(cx+b[1]*.2,cy-b[2]*.9-20*qq,b[1]*.5,-a*1.3,3)});
     /* 6. poussière qui retombe dans le trou, braises qui montent */
-    const nd=reduce?7:N_DUST,ne=reduce?10:N_EMB;
-    if(q<2.4){ctx.fillStyle='rgba(190,140,150,'+.6*Math.min(1,q*5)*Math.max(0,1-q/2.4)+')';ctx.beginPath();for(let i=0;i<nd;i++){const d=DUS[i];losange(HOLE_X+d.xo*hw*.9,DECK-60+q*90*d.v,d.s,2)}ctx.fill()}
-    for(let i=0;i<ne;i++){const e=EMB[i],u=(tt*e.sp+e.ph)%1;ctx.globalAlpha=(1-u)*.85*k;ctx.fillStyle=i%3?'#ffb05a':'#ffdc96';ctx.beginPath();losange(HOLE_X+e.xo*hw*.85+Math.sin(tt*1.4+e.w)*10,H+8-u*(H-DECK+170),1.7,2.2);ctx.fill()}
-    ctx.restore();
+    if(q<1.5)LB.matiere.bouffee(ctx,FXN.PT.poudre,HOLE_X,DECK+16,q,hw*.92+20,64,41,{dur:1.5,g:reduce?0:14,a:.8});
+    const ne=reduce?10:N_EMB;ctx.save();
+    for(let i=0;i<ne;i++){const e=EMB[i],u=(tt*e.sp+e.ph)%1;ctx.globalAlpha=(1-u)*.85*k;LB.matiere.flammeche(ctx,HOLE_X+e.xo*hw*.85+Math.sin(tt*1.4+e.w)*10,H+8-u*(H-DECK+170),-Math.PI/2+.5*Math.cos(tt*1.4+e.w),3.4+1.6*(i%3),i,tt)}
+    ctx.restore();ctx.restore();
   }
   const EO=['#ff9a35','#ffe08a'],EL=['#d4501f','#ff9a35','#ffe08a'];
-  return{draw,BG,BD,ptG,morceau};
+  return{draw,BG,BD,ptG,ouvre,morceau};
 })();
 /* orbe de lumière : étoile à six branches, octogone d'or et facettes claires (aplats nets) */
 function render(){
