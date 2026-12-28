@@ -25,7 +25,7 @@ Remplace « deux sorts au plus, suites de la planche » et les suites écrites d
 - Gardé, car le sort ne peut que conclure : les fils qui nous entourent (`cerneS`, `cer2`), en Difficile après la première rage.
 - Gardé : un seul bras de bête par enchaînement, sa main doit redevenir sa main.
 
-- Défaut déjà là, vu en images dans la partie 2 de l'Umbryn : après la nuée son corps, et après la masse son bras, sautent d'une image au départ du sort suivant.
+- Corrigé : en partie 2 de l'Umbryn, l'image sautait au départ du sort suivant (après la nuée, la pose ; après la masse, le cadrage et le bras). La pose et la caméra glissent maintenant vers le sort suivant, et le bras de la masse s'efface en rentrant (partie2.js, greffe.js, 35 et 48).
 
 ## Chapitres II à VI (appliqué)
 Tirage commun `LB.combo.suite` partout ; les listes écrites (Voix, Ancien, Frères) et les tables de tailles sont retirées (remplace pour le C4 `2026-12-24-c4-combos.md`).

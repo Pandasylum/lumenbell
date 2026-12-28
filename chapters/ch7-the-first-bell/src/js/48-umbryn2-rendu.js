@@ -1,5 +1,5 @@
 /* ---------- phase III, deuxième partie : l'image, dans l'ordre des plans de la planche (partie2.js, scene2) ---------- */
-function sceneD(c,t){const p=S.p,F=p.F,C=C7D,I=C.IMP_,U=C.US_,{L,vus,T,fait}=cadreP(c,C);
+function sceneD(c,t){const p=S.p,F=p.F,C=C7D,I=C.IMP_,U=C.US_,{L,vus,T,fait}=cadreP(c,C,.6);
   /* un sort raté rentre d'où il vient ; un percer manqué ne part pas */for(const o of L){if(p.rate&&o.q.der&&!o.x.rate)o.x.rate=1;o.q.vu=o.x}
   C.lieu2(c,F,T,t);I.dos(c,F,T);I.dev(c,F,T,1);
   const v0=p.vieux;if(v0){const k=1-borne((T-v0.t)/D3T.restes);if(k<=0)p.vieux=null;else{c.save();c.globalAlpha=k;for(const {q,x} of v0.L)if(q.s.reste&&x)q.s.reste(c,T-q.t0,F,x);c.restore()}}
