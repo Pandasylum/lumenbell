@@ -5,6 +5,7 @@ page/body.html
 js/00-open.js
 @shared
 js/02-core.js
+js/03-veilleuse.js
 js/06-tables.js
 js/12-da.js
 js/12-pieces.js

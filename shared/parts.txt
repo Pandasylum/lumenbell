@@ -14,6 +14,7 @@ js/18-boss-diff.js
 js/19-phases.js
 js/19-tisse.js
 js/19-mains.js
+js/19-natte.js
 js/20-baton.js
 js/20-watcher.js
 js/20-saut.js

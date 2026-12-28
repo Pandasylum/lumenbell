@@ -43,9 +43,11 @@ const SRC=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),H
 const PROBE=()=>{const A=window.AudioContext;if(!A)return;window.__osc=0;window.__flt=[];window.__src=[];const o=A.prototype.createOscillator,f=A.prototype.createBiquadFilter,bs=A.prototype.createBufferSource,st=AudioBufferSourceNode.prototype.start;
  A.prototype.createOscillator=function(){window.__osc++;return o.call(this)};A.prototype.createBiquadFilter=function(){const x=f.call(this);window.__flt.push(x);return x};
  A.prototype.createBufferSource=function(){const s=bs.call(this),r=s.playbackRate,sv=r.setValueAtTime.bind(r);s.__rate=1;r.setValueAtTime=(v,t)=>{s.__rate=v;return sv(v,t)};return s};
- AudioBufferSourceNode.prototype.start=function(){window.__src.push({rate:this.__rate||1,loop:this.loop,ls:this.loopStart,le:this.loopEnd,dur:this.buffer?this.buffer.duration:0});return st.apply(this,arguments)};
+ AudioBufferSourceNode.prototype.start=function(){window.__src.push({at:performance.now()/1000,rate:this.__rate||1,loop:this.loop,ls:this.loopStart,le:this.loopEnd,dur:this.buffer?this.buffer.duration:0});return st.apply(this,arguments)};
  window.__bells=()=>window.__src.filter(s=>!s.loop&&s.dur>5)};
 const bells=pg=>pg.evaluate(()=>window.__bells().length);
+// sans geste, l'etincelle de la lanterne fait sonner une tour des 4,1 s de page (VFX_T.spark) : voulu ; sur une machine lente, le controle du retour passe apres elle
+const ETIN=(m=>+m[1]+ +m[2])(SRC.match(/spark:\{dur:([\d.]+),first:([\d.]+)/)),bellsRetour=pg=>pg.evaluate(e=>window.__bells().filter(s=>s.at<e).length,ETIN);
 // graines posees une seule fois par contexte : le repere est dans localStorage (le meme stockage que les cles testees, valide par settle), pas dans sessionStorage
 const SEED=keys=>{if(/\.html$/.test(location.pathname)&&!localStorage.getItem('__i')){localStorage.setItem('__i','1');for(const k in keys)localStorage.setItem(k,keys[k])}};
 const BLOCK=()=>{for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('blocked','SecurityError')}})};
@@ -99,10 +101,17 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
  {const vu=pg=>pg.evaluate(()=>{const v=e=>e.getClientRects().length>0,B=[...document.querySelectorAll('#gateLang button')];return[v(document.getElementById('gateBtn')),B.map(x=>v(x)?x.textContent+(x.classList.contains('ghost')?'':'*'):'').join(),document.activeElement.dataset.l||'',localStorage.getItem('lb-lang')||'',document.getElementById('gate').hidden,document.documentElement.lang].join(' ')});
   const joue={doigt:async(pg,l)=>pg.tap('#gateLang [data-l='+l+']'),clavier:async(pg,l,d)=>{if(l!==d)await pg.keyboard.press('ArrowLeft');await pg.keyboard.press('Enter')},
    manette:async(pg,l,d)=>{const app=async i=>{await pg.evaluate(i=>{window.__pad.buttons[i].pressed=true},i);await pg.waitForTimeout(80);await pg.evaluate(i=>{window.__pad.buttons[i].pressed=false},i);await pg.waitForTimeout(80)};if(l!==d)await app(l==='en'?14:15);await app(0)}};
-  for(const [how,d,l] of [['doigt','fr','en'],['clavier','en','fr'],['clavier','fr','fr'],['manette','fr','en'],['manette','en','en']]){const tag='premier lancement '+how+' '+d+' > '+l,{ctx,pg}=await open(b,{neuf:1,lang:d,tag,touch:how==='doigt',vp:how==='doigt'?{width:390,height:844}:null});
+  const appui=async(pg,i)=>{await pg.evaluate(i=>{window.__pad.buttons[i].pressed=true},i);await pg.waitForTimeout(80);await pg.evaluate(i=>{window.__pad.buttons[i].pressed=false},i);await pg.waitForTimeout(80)};
+  const veil={doigt:(pg,f)=>pg.tap('#gateVeil button:nth-of-type('+(f?2:1)+')'),clavier:async(pg,f)=>{if(f)await pg.keyboard.press('ArrowRight');await pg.keyboard.press('Enter')},manette:async(pg,f)=>{if(f)await appui(pg,15);await appui(pg,0)}};
+  for(const [how,d,l] of [['doigt','fr','en'],['doigt','en','fr'],['manette','en','fr'],['clavier','en','fr'],['clavier','fr','fr'],['manette','fr','en'],['manette','en','en']]){const tag='premier lancement '+how+' '+d+' > '+l,{ctx,pg}=await open(b,{neuf:1,lang:d,tag,touch:how==='doigt',vp:how==='doigt'?{width:390,height:844}:null});
    if(how==='manette'){await ctx.addInitScript(()=>{window.__pad={buttons:Array.from({length:17},()=>({pressed:false})),axes:[0,0]};navigator.getGamepads=()=>[window.__pad]});await pg.reload();await pg.waitForTimeout(300);await pg.evaluate(()=>window.dispatchEvent(new Event('gamepadconnected')))}
    const a=await vu(pg);check(a==='false '+(d==='fr'?'English,Français*':'English*,Français')+' '+d+'  false '+d,tag+' : ecran de langue '+a);
-   await joue[how](pg,l,d);await pg.waitForTimeout(300);const z=await pg.evaluate(()=>[localStorage.getItem('lb-lang'),document.getElementById('gate').hidden,document.documentElement.lang,document.getElementById('tutoLbl').textContent,document.activeElement.dataset.n].join());check(z===[l,true,l,l==='fr'?'Tutoriel':'Tutorial',1].join(),tag+' : apres le choix '+z);
+   await joue[how](pg,l,d);await pg.waitForTimeout(450);
+   /* puis le Veilleur ou la Veilleuse : deux silhouettes nommées, l'homme visé d'abord ; le choix ouvre le Hub */
+   const elle=l==='fr',q=await pg.evaluate(()=>{const g=document.getElementById('gateVeil'),B=[...g.querySelectorAll('button')];return[g.hidden,document.getElementById('gateLang').hidden,document.getElementById('gate').hidden,B.indexOf(document.activeElement),B.map(x=>x.getAttribute('aria-label')).join('/')].join()});check(q==='false,true,false,0,'+(l==='fr'?'Le Veilleur/La Veilleuse':'The Watcher, a man/The Watcher, a woman'),tag+' : choix du Veilleur '+q);
+   await veil[how](pg,elle);await pg.waitForTimeout(300);check(await pg.evaluate(()=>localStorage.getItem('lb-veilleur'))===(elle?'f':'h'),tag+' : Veilleur non garde');
+   /* le petit bouton du Hub échange les deux, et le choix reste gardé */
+   const avant=await pg.getAttribute('#veilBtn','aria-label');await pg.click('#veilBtn');await pg.waitForTimeout(700);const ap=await pg.evaluate(()=>[localStorage.getItem('lb-veilleur'),document.getElementById('veilBtn').getAttribute('aria-label')]);check(ap[0]===(elle?'h':'f')&&ap[1]!==avant,tag+' : bouton du Hub '+ap);await pg.evaluate(()=>document.querySelector('.tw[data-n="1"]').focus());const z=await pg.evaluate(()=>[localStorage.getItem('lb-lang'),document.getElementById('gate').hidden,document.documentElement.lang,document.getElementById('tutoLbl').textContent,document.activeElement.dataset.n].join());check(z===[l,true,l,l==='fr'?'Tutoriel':'Tutorial',1].join(),tag+' : apres le choix '+z);
    await settle(ctx,l=>localStorage.getItem('lb-lang')===l,l,tag);await pg.reload();await pg.waitForTimeout(200);const c=await vu(pg);check(/^true , /.test(c),tag+' : redemandee '+c);console.log(tag.padEnd(36),'ok');await ctx.close()}
   for(const [nm,k] of [['une langue',{'lb-lang':'en'}],['une partie',{'lb-ch1-end':'1'}],['ancienne partie',{'eb-end':'1'}],['un reglage',{'lb-mus':'0'}]]){const {ctx,pg}=await open(b,{neuf:1,keys:k,tag:nm});const c=await vu(pg);check(/^true , /.test(c),nm+' : ecran de langue montre '+c);await ctx.close()}}
  // 2. interaction, FR et EN, I et II termines
@@ -145,7 +154,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   nav=0;await pg.dblclick('#mHub');await pg.waitForURL(/\?back=2$/,{timeout:15000}).catch(()=>{});await pg.waitForLoadState('load');await pg.waitForTimeout(400);
   check(nav===1,tag+' : double toucher Chapitres : '+nav+' navigations');
   check(/\/site\/index\.html\?back=2$/.test(pg.url())&&await pg.evaluate(()=>document.getElementById('gate').hidden),tag+' : Chapitres ramene au hub sans ecran '+pg.url());
-  await pg.waitForTimeout(1200);check(await bells(pg)===0,tag+' : tours deja fetees : pas de cloche au retour ('+await bells(pg)+')');
+  await pg.waitForTimeout(1200);{const n=await bellsRetour(pg);check(n===0,tag+' : tours deja fetees : pas de cloche au retour ('+n+')')};
   check(await focusN(pg)===2,tag+' : focus de retour sur la tour II');
   // double toucher sur « Entrer » : une seule navigation
   await pg.click('.tw[data-n="1"]');await pg.waitForTimeout(80);nav=0;await pg.dblclick('#hcGo');await pg.waitForURL(/\/ch1\//);await pg.waitForLoadState('load');await pg.waitForTimeout(400);
