@@ -50,7 +50,7 @@ function cape(c,M,av,t){const sp=Math.abs(M.sp||0),op=cl(sp/11),r=rn(29),bas=[],
 /* un bras de la traverse, et ce qu'il porte ; rend le bout */
 const bout=(M,s)=>{const a=M.y+(s?Math.PI:0),R=BR[s],z=Math.sin(a);return[-Math.cos(a)*R,HE+z*12,z,a]};
 function bras(c,M,s,t){const b=bout(M,s),a=b[3],e=4.600,z=1+.14*b[2],n=Math.abs(Math.cos(a)),k=.3+.2*lum(a+(s?0:0),M.lu)+(s?0:.1);const x0=-Math.cos(a)*14,y0=HE+b[2]*2;
-  if(n>.12){const p=[[x0,y0-e],[b[0],b[1]-e*z],[b[0],b[1]+e*z],[x0,y0+e]];bois(c,p,k,s?3:4,4);trait(c,[p[0],p[1]],b[0]>0?'rgba(255,214,182,.75)':css(mx(ramp(BO,.8),'#ffc070',.4*M.lu)),1.100)}
+  if(n>.12){const p=[[x0,y0-e],[b[0],b[1]-e*z],[b[0],b[1]+e*z],[x0,y0+e]];bois(c,p,k,s?3:4,4,BR[s]-14);trait(c,[p[0],p[1]],b[0]>0?'rgba(255,214,182,.75)':css(mx(ramp(BO,.8),'#ffc070',.4*M.lu)),1.100)}
   /* bout scié : on voit ses cernes quand il vient vers nous */
   const w=e*z*(.35+.75*Math.abs(b[2]));c.fillStyle=css(ramp(BO,.62));c.beginPath();c.ellipse(b[0],b[1],b[2]>0?w:w*.5,e*z,0,0,TAU);c.fill();if(b[2]>.25){c.strokeStyle=css(ramp(BO,.36));c.lineWidth=1;c.beginPath();c.ellipse(b[0],b[1],w*.55,e*z*.55,0,0,TAU);c.stroke()}
   const lx=lp(x0,b[0],.86),ly=lp(y0,b[1],.86);trait(c,[[lx,ly-e*z-.8],[lx,ly+e*z+.8]],'#1c1320',3.200);

@@ -220,9 +220,10 @@ const COLOSSE=(()=>{
   function coude(c,f){const F=f?CU.f:CU.n;cuir(c,'M-17 -13C-7 -21 8 -18 14 -10Q19 0 14 10C8 18 -7 21 -17 13Q-13 0 -17 -13Z',F,[['M-19 1H20V22H-19Z',F[2]]],{ao:6});couture(c,'M-13 -12Q-9 0 -13 12',.8);
     pc(c,'M10 -8C22 -9 34 -5 46 3C34 6 22 9 10 9Z',CO[1],[['M10 0C22 0 34 1 46 3C34 6 22 9 10 9Z',CO[2]]],{ao:4,mat:0,e:1.1});st(c,'M9 -10Q14 0 9 11','rgba(8,0,18,.6)',1.8)}
   /* mains : poing fermé (tient la chaîne ou le manche), paume, et doigts libres en deux phalanges */
-  function poing(c,f){const T=f?TP.f:TP.n;
-    pc(c,'M-9 -14C-2 -20 10 -21 18 -18C24 -10 24 10 18 17C10 20 -2 19 -9 13Z',T[1],[['M-10 -22H26V-7H-10Z',T[0]]],{ao:7,ar:'rgba(255,190,160,.14)'});
-    [[-14.5,.9],[-5,1],[5,1],[14,.86]].forEach(([y,k],i)=>{const a=(y-6*k).toFixed(1),b=(y+5.4*k).toFixed(1);pc(c,`M8 ${a}C16 ${y-7.4*k} 26 ${y-6*k} 29 ${y-1}C30 ${y+4*k} 24 ${b} 18 ${b}L7 ${b}Z`,i>1?T[2]:T[1],[[`M8 ${y+1}H32V${y+8}H6Z`,i>1?T[3]:T[2]]],{ao:3.4,e:1.1,mat:0});
+  function poing(c,f,d){const T=f?TP.f:TP.n;/* la main qui tient la chaîne, en deux pièces ; d 2 : la paume, sous la chaîne ; 1 : les doigts et le pouce, écartés d'un maillon, par-dessus */
+    if(d!==1)pc(c,'M-9 -14C-2 -20 10 -21 18 -18C24 -10 24 10 18 17C10 20 -2 19 -9 13Z',T[1],[['M-10 -22H26V-7H-10Z',T[0]]],{ao:7,ar:'rgba(255,190,160,.14)'});
+    if(d===2)return;
+    (d?[[-15.4,.8],[-6.8,.86],[6.6,.86],[14.8,.8]]:[[-14.5,.9],[-5,1],[5,1],[14,.86]]).forEach(([y,k],i)=>{const a=(y-6*k).toFixed(1),b=(y+5.4*k).toFixed(1);pc(c,`M8 ${a}C16 ${y-7.4*k} 26 ${y-6*k} 29 ${y-1}C30 ${y+4*k} 24 ${b} 18 ${b}L7 ${b}Z`,i>1?T[2]:T[1],[[`M8 ${y+1}H32V${y+8}H6Z`,i>1?T[3]:T[2]]],{ao:3.4,e:1.1,mat:0});
       pc(c,`M21 ${y-3*k}C28 ${y-3*k} 31 ${y+1} 30 ${y+5*k}C26 ${y+5*k} 22 ${y+4*k} 19 ${y+2*k}Z`,CO[1],[],{ao:2,e:.8,mat:0})});
     pc(c,'M-4 17C2 22 14 23 21 18C24 13 20 9 15 10L0 9Z',T[2],[['M-4 17C2 22 14 23 21 18L18 15C10 17 2 16 -3 13Z',T[3]]],{ao:4,e:1.1,mat:0})}
   function paume(c,f){const T=f?TP.f:TP.n;pc(c,'M-9 -14C0 -19 12 -18 21 -14C26 -6 26 6 21 13C12 18 0 17 -9 13Z',T[1],[['M-10 -20H28V-5H-10Z',T[0]],['M-6 6H26V20H-6Z',T[2]]],{ao:6,ar:'rgba(255,190,160,.16)'});st(c,'M4 -11L15 -10M4 -2L16 -1M4 7L15 7','rgba(8,0,18,.4)',1.6)}
@@ -285,7 +286,7 @@ const COLOSSE=(()=>{
     yield;SP.paulR=bake([32,-272,142,86],paulR);yield;SP.paulL=bake([-146,-262,110,72],paulL);yield;SP.corL=bake([-124,-326,84,84],corneL);
     yield;SP.tet=bake([-94,-336,174,144],x=>tete(x));yield;SP.tetB=bake([-94,-336,174,144],x=>tete(x,true));yield;SP.mac=bake([-92,-232,84,60],machoire);
     LUX=[.12,.99];yield;SP.br1=two(f=>bake([-32,-38,122,76],x=>bras1(x,f)));yield;SP.br2=two(f=>bake([-26,-32,108,64],x=>bras2(x,f)));yield;SP.cou=two(f=>bake([-22,-24,74,48],x=>coude(x,f)));
-    yield;SP.poi_=two(f=>bake([-16,-28,56,58],x=>poing(x,f)));yield;SP.pau=two(f=>bake([-16,-26,50,52],x=>paume(x,f)));yield;SP.p1=two(f=>bake([-9,-11,32,22],x=>ph1(x,f)));yield;SP.p2=two(f=>bake([-9,-10,46,20],x=>ph2(x,f)));LUX=[-.72,-.7];
+    yield;SP.poi_=two(f=>bake([-16,-28,56,58],x=>poing(x,f)));yield;SP.poiP=bake([-16,-28,56,58],x=>poing(x,1,2));yield;SP.poiD=bake([-8,-26,42,52],x=>poing(x,1,1));yield;SP.pau=two(f=>bake([-16,-26,50,52],x=>paume(x,f)));yield;SP.p1=two(f=>bake([-9,-11,32,22],x=>ph1(x,f)));yield;SP.p2=two(f=>bake([-9,-10,46,20],x=>ph2(x,f)));LUX=[-.72,-.7];
     const RM='rgba(255,170,104,.9)';yield;SP.ham=liser(bake([-HL-16,-58,HL+70,116],marteau),RM,[2,2]);yield;SP.balP=bake([-52,-52,104,104],bouleP);yield;SP.balC=liser(bake([-30,-30,60,60],bouleC),RM,[1.6,.8]);yield;SP.balF=bake([-30,-30,60,60],bouleF);yield;SP.mai=[1,0].map(p=>bake([-14,-12,28,24],x=>maillon(x,p)));yield;SP.cro=bake([-24,-8,46,52],crochet);
     LUX=[-.25,-.97];yield;SP.eca=[1,.6].map(k=>bake([-32,-32,66,64],ecaille,k));yield;SP.epi=bake([-18,-32,40,44],epine);yield;SP.lam=bake([-16,-42,90,82],lame);LUX=[-.72,-.7];
     /* enclume brisée (phase III) et le morceau arraché */
@@ -402,7 +403,7 @@ const COLOSSE=(()=>{
   /* ---- articulations ---- */
   function ik(S,H,side,l1,l2){l1=l1||L1;l2=l2||L2;const dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);const a=Math.atan2(dy,dx);d=Math.min(l1+l2-1,Math.max(Math.abs(l1-l2)+8,d));const b=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d)),e=a+side*b;return[[S[0]+l1*Math.cos(e),S[1]+l1*Math.sin(e)],[S[0]+d*Math.cos(a),S[1]+d*Math.sin(a)]]}
   /* main : g = prise (1 poing fermé), f = ouverture des doigts (0 repliés, 1 tendus), k = griffes sorties */
-  function main(c,W,a,far,m){if(m.g>.55){seg(c,SP.poi_[far],W[0],W[1],a);return}
+  function main(c,W,a,far,m){if(m.g>.55){seg(c,m.ch?SP.poiP:SP.poi_[far],W[0],W[1],a);return}
     const wa=a+(m.po||0),sg=Math.max(-1,Math.min(1,(.75*Math.sin(wa)+.66*Math.cos(wa))*1.9)),sp=sg<0?-1:1,cu=(lp(1.05,.12,m.f)*(1-.75*m.k)+m.g*.9)*sg,ev=.075+.07*m.f+.12*m.k;c.save();c.translate(W[0],W[1]);c.rotate(a+m.po);
     const dgt=(x,y,r,l,q)=>{const a1=r+cu*.55*q,a2=a1+cu*.85*q,x2=x+15*l*Math.cos(a1),y2=y+15*l*Math.sin(a1);seg(c,SP.p2[far],x2,y2,a2,l*(1+.55*m.k),l*(1+.12*m.k));seg(c,SP.p1[far],x,y,a1,l,l)};
     dgt(18,-10.5,-1.7*ev,.92,1);dgt(21,-3.6,-.5*ev,1.02,1);img(c,SP.pau[far]);dgt(21,3.6,.7*ev,1.02,1);dgt(17,10.5,2*ev,.9,1);
@@ -412,6 +413,13 @@ const COLOSSE=(()=>{
     if(!sansMain)main(c,W,a2,far,m);
     seg(c,SP.br2[far],E[0],E[1],a2);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br2C[far],E[0],E[1],a2);c.restore()}
     const ux=2*E[0]-S[0]-W[0],uy=2*E[1]-S[1]-W[1];seg(c,SP.cou[far],E[0],E[1],Math.hypot(ux,uy)<4?a1-1.57:Math.atan2(uy,ux),.92);return{S,E,W,an:a2}}
+  /* le creux du poing, d'où part la chaîne qu'il tient ; b : ce que rend bras() */
+  const creux=(b,x,y)=>{const C=Math.cos(b.an),S=Math.sin(b.an);return[b.W[0]+C*x-S*y,b.W[1]+S*x+C*y]},
+    /* la chaîne traverse le poing : elle sort du côté où elle tire, un maillon paraît entre les doigts, le bout pend de l'autre côté ; de -1 à 1, sans saut quand la boule passe d'un côté à l'autre */
+    cote=(b,T)=>{const G=creux(b,17,0);return Math.max(-1,Math.min(1,((T[1]-G[1])*Math.cos(b.an)-(T[0]-G[0])*Math.sin(b.an))/22))},sort=(b,T)=>creux(b,17,cote(b,T)*17),
+    serre=(c,b,T)=>{const v=cote(b,T),k=v<0?1:-1,q=Math.abs(v),A=creux(b,17,-k*17),D=creux(b,17,k*19),l=(p,q,i)=>seg(c,SP.mai[i],(p[0]+q[0])/2,(p[1]+q[1])/2,Math.atan2(q[1]-p[1],q[0]-p[0]),.92);
+      if(q>.15)l([D[0],D[1]],[D[0]+k*2,D[1]+13*q],1);const G=creux(b,17,0),d=[(A[0]-D[0])/36,(A[1]-D[1])/36];for(const [m,i] of[[-12.5,0],[12.5,0],[0,1]]){const M=[G[0]+d[0]*m,G[1]+d[1]*m];l([M[0]-d[0]*6,M[1]-d[1]*6],[M[0]+d[0]*6,M[1]+d[1]*6],i)}
+      seg(c,SP.poiD,b.W[0],b.W[1],b.an)};
   /* chaîne : maillons posés un à un sur la courbe */
   function chaine(c,p,n,k){const f=u=>{const v=1-u;return[0,1].map(i=>v*v*v*p[0][i]+3*v*v*u*p[1][i]+3*v*u*u*p[2][i]+u*u*u*p[3][i])};let q=f(0);for(let i=1;i<=n;i++){const r=f(i/n),l=Math.hypot(r[0]-q[0],r[1]-q[1]);seg(c,SP.mai[i%2],(q[0]+r[0])/2,(q[1]+r[1])/2,Math.atan2(r[1]-q[1],r[0]-q[0]),k*Math.max(.8,Math.min(1.3,l/(13*k))),k);q=r}}
   /* boule : les piques et la braise tournent, la lumière reste */
@@ -739,16 +747,16 @@ const COLOSSE=(()=>{
     const vx=MV.vx,tas=res('tas',o.lean*.5-vx*.0016,8,.28),cro=res('cro',-o.lean*.2-vx*.0022,6.5,.16),ven=Math.max(-34,Math.min(34,res('ven',-vx*.1-o.lean*40-lk*26,9,.6))),qL=res('ql',o.lean,5,.5),cha=res('cha',o.lean*18+vx*.03,8,.22);
     const sl=B.pt(-46,-121),tip=o.tip?mixP(o.tip,B.pt(-46,-100),s):B.pt(-46,-100),behind=s<.5&&tip[0]>-20&&tip[1]<-150;
     const marteau_=()=>{if(o.sansMarteau||sil)return;c.save();c.translate(head[0],head[1]);c.rotate(an);img(c,SP.ham);c.restore()};
-    const boule_=W=>{if(sil)return;
+    const boule_=b=>{if(sil)return;const W=sort(b,tip);
       if(s>=.999){c.save();c.translate(sl[0],sl[1]);c.rotate(cro+.02*Math.sin(t*2.2));chaine(c,[[0,0],[0,6],[0,10],[0,16]],1,.8);c.translate(0,33);boulet(c,cro*2,.8);c.restore();return}
-      const sg=(o.sag*(1-s)+4*s)*1.3,w2=[(W[0]*2+tip[0])/3,(W[1]*2+tip[1])/3+sg],w3=[(W[0]+tip[0]*2)/3,(W[1]+tip[1]*2)/3+sg];chaine(c,[W,w2,w3,tip],Math.max(4,Math.round(Math.hypot(tip[0]-W[0],tip[1]-W[1])/14)),.95);
+      const sg=(o.sag*(1-s)+4*s)*1.3,w2=[(W[0]*2+tip[0])/3,(W[1]*2+tip[1])/3+sg],w3=[(W[0]+tip[0]*2)/3,(W[1]+tip[1]*2)/3+sg];chaine(c,[W,w2,w3,tip],Math.max(4,Math.round(Math.hypot(tip[0]-W[0],tip[1]-W[1])/14)),.95);if(!behind&&mF.g>.55)serre(c,b,tip);
       if(o.feu)o.feu(c,tip[0],tip[1]);else if(o.heat>.5&&s<.1)halo(c,tip[0],tip[1],56,.5*o.heat);
       c.save();c.translate(tip[0],tip[1]);boulet(c,tip[0]*.012*(1-s)+o.lean*s,1-.2*s);c.restore()};
     /* mains : la lointaine tient la chaîne ou le manche, la proche le manche ; libres, elles respirent */
-    const gk=o.griffe||0,mF={g:Math.max(cl((1-s)*1.6),hm.wF),f:.42+.12*Math.sin(t*1.7+1)+.5*(o.ouvre||0),k:gk,po:.1*Math.sin(t*1.7)},mN={g:hm.wN,f:.36+.14*Math.sin(t*1.7),k:gk,po:.18+.08*Math.sin(t*1.7-.6)};
-    const Wf=ik(far,H,-1)[1];c.save();
+    const gk=o.griffe||0,mF={ch:!sil&&s<.999,g:Math.max(cl((1-s)*1.6),hm.wF),f:.42+.12*Math.sin(t*1.7+1)+.5*(o.ouvre||0),k:gk,po:.1*Math.sin(t*1.7)},mN={g:hm.wN,f:.36+.14*Math.sin(t*1.7),k:gk,po:.18+.08*Math.sin(t*1.7-.6)};
+    const Bf=(([E,W])=>({W,an:Math.atan2(W[1]-E[1],W[0]-E[0])}))(ik(far,H,-1));c.save();
     {const Q=(o.qP||queueSol(o)).map(q=>q.slice()),r0=B.pt(8,-128),dx=B.pt(Q[0][0],Q[0][1]);Q[1][0]+=dx[0]-Q[0][0];Q[1][1]+=dx[1]-Q[0][1];Q[0]=r0;if(!o.qP){Q[2][0]-=(o.lean-qL)*50;Q[3][0]-=(o.lean-qL)*90+vx*.03;Q[3][1]+=7*Math.sin(t*1.15)*(1-mort)}queue(c,Q,o,o.qP||mort>.5?(o.vol?.6:0):1)}
-    if(dos)marteau_();if(behind)boule_(Wf);
+    if(dos)marteau_();if(behind)boule_(Bf);
     jambes(c,o,B,rl,sil);
     if(o.wound>0&&!sil){c.save();c.strokeStyle='rgba(255,220,140,'+Math.min(1,o.wound)+')';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(-63,-61);c.lineTo(-40,-61);c.moveTo(-63,-61);c.lineTo(-53,-77);c.moveTo(-63,-61);c.lineTo(-53,-45);c.stroke();c.restore()}
     /* bassin, tassettes, ventre, poitrine */
@@ -775,7 +783,7 @@ const COLOSSE=(()=>{
       if(mort>.01){c.save();c.globalAlpha*=mort;c.fillStyle='#120616';c.fill(P('M-80 -247L-60 -233L-53 -231L-23 -253L-24 -238L-43 -224L-56 -224L-78 -234Z'));c.restore()}
       else if(!rm&&!o.hurt&&ey<.6){const b=(t%5.3)-4.9;if(b>0&&b<.2){const k=Math.sin(b/.2*Math.PI);c.save();c.beginPath();c.clip(P('M-81 -249L-60 -235L-53 -233L-22 -256L-23 -238L-43 -223L-56 -223L-79 -234Z'));c.fillStyle=tn(TP.n[2]);c.fillRect(-84,-258,64,10+26*k);c.fillStyle='rgba(8,0,18,.45)';c.fill(P('M-84 -256L-60 -241L-53 -239L-20 -262V-250L-52 -227L-60 -229L-84 -243Z'));st(c,'M-79 '+(-262+26*k)+'L-58 '+(-252+26*k)+'L-46 '+(-251+26*k)+'L-23 '+(-265+26*k),'#ff9a3a',1.5);c.restore()}}}
     c.restore();
-    if(!dos&&hm.wF>.9)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an);if(!behind)boule_(fa.W);
+    if(!dos&&hm.wF>.9)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an);if(!behind)boule_(fa);else if(!sil&&s<.999&&mF.g>.55)serre(c,fa,tip);
     if(sil){c.restore();return null}
     if(o.breath!=null){const N=[hpt(-65,-218),hpt(-49,-219),hpt(-50,-200)];c.save();
       for(let i=0;i<12;i++){const age=((t*.55)+i/12)%1,te=t-age/.55,env=Math.max(0,-Math.sin(te*2.2));if(env<.05)continue;const n=N[i%3],x=n[0]-age*(16+i%4*5)+Math.sin(te*3+i)*3,y=n[1]-age*(34+i%3*8),q=2.5+age*11;
@@ -821,10 +829,10 @@ const COLOSSE=(()=>{
       /* p.tire : la crosse de l'esprit tient la chaîne, elle se tend jusqu'à elle */if(q){for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],Math.max(6,Math.round(Math.hypot(z[0]-q[0],z[1]-q[1])/13)),.92);return}
       chaine(c,[a,m1,m2,sl],11,.92)};
     function boule_(){if(sil)return;const sl=ap(B,-46,-121),lib=sl[1]+49,bas=p.bas==null?-20:p.bas,bo=p.bo||0,x=Math.max(0,lib-bas),b=[sl[0]-x*.7+cro*30,Math.min(lib,bas)];
-      if(bo>0){const f=q=>[lp(sl[0],fa.W[0],bo),lp(sl[1],fa.W[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],Math.max(4,Math.round(Math.hypot(e[0]-h[0],e[1]-h[1])/14)),.92);b[0]=e[0];b[1]=e[1]}
+      if(bo>0){const G=sort(fa,p.bt),f=q=>[lp(sl[0],G[0],bo),lp(sl[1],G[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],Math.max(4,Math.round(Math.hypot(e[0]-h[0],e[1]-h[1])/14)),.92);if(bo>.6&&p.hg>.55)serre(c,fa,p.bt);b[0]=e[0];b[1]=e[1]}
       else chaine(c,[sl,[sl[0],sl[1]+8],[b[0],b[1]-24],[b[0],b[1]-15]],Math.max(1,Math.round(Math.hypot(b[0]-sl[0],b[1]-15-sl[1])/13)),.8);
       if(p.bfeu&&bo>.5)p.bfeu(c,b[0],b[1]);c.save();c.translate(b[0],b[1]);boulet(c,bo>0&&p.bk?p.bt[0]*.012:cro*2-x*.05,lp(.8,p.bk||.8,bo));c.restore();p._b=b}
-    c.save();let fa=null;const loin=()=>{fa=br(1,far,p.H,main_(far,p.H,p.hg,p.ho,p.ha,1,p.hs,p.hak))};if(p.fDer){loin();if(p.bDer)boule_()}
+    c.save();let fa=null;const loin=()=>{fa=br(1,far,p.H,{...main_(far,p.H,p.hg,p.ho,p.ha,1,p.hs,p.hak),ch:!sil&&p.bo>.6})};if(p.fDer){loin();if(p.bDer)boule_()}
     {const q=p.q,r0=ap(B,8,-128),l=res('vq',an,5,.5),k=(an-l)*(p.qk==null?60:p.qk);queue(c,[r0,[q[0],q[1]],[q[2]+k*.5,q[3]],[q[4]+k,q[5]]],{t},p.vieQ==null?.7:p.vieQ)}
     /* la masse : rangée dans le dos (dosM), ou encore derrière lui pendant qu'il la tire (hamDer) */
     if(p.dosM&&!sil){const q=ap(A,94,-256);c.save();c.translate(q[0],q[1]);c.rotate(-62*D+an);c.translate(50,0);img(c,SP.ham);c.restore()}
