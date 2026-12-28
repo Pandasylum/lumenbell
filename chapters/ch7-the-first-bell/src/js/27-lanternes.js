@@ -1,5 +1,5 @@
 /* ---------- la montée : six lanternes à la place de la barre du boss ----------
-   Même emplacement, même largeur et même ligne que la barre (28-ui.js, LB.hud) ; une lanterne par géant, éteinte au départ, allumée dans la couleur de sa tour quand son fantôme salue.
+   Même largeur et même alignement que la barre (28-ui.js, LB.hud), à la hauteur du nom, caché ici ; une lanterne par géant, éteinte au départ, allumée dans la couleur de sa tour quand son fantôme salue.
    Les cases de LB.hud continuent d'être tenues dessous, cachées : la phase II retrouve sa barre telle quelle. Aucun état à part : tout se lit dans S. Décision : docs/decisions/2026-12-28-c7-lanternes-vie.md. */
 const LANT_T={flamme:.7,verre:.45,balance:1.5,   /* s : la flamme prend, le verre s'éclaire, la lanterne se balance à son crochet */
   pas:1.9,decal:.23};                            /* s : dans l'escalier, un balancement ; l'écart d'une lanterne à la suivante */

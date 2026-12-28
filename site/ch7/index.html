@@ -42,7 +42,8 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .pips{display:flex;gap:4px}
 .pips span{flex:1;height:12px}
 .bar.lant .pips,.bar.lant #hpBn{display:none}
-.lants{--l:28px;--h:11px;position:relative;display:flex;height:var(--h);padding:0 3px;margin-bottom:calc(var(--l)*1.5)}
+.bars .bar.lant>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lants{--l:28px;--h:11px;position:relative;display:flex;height:var(--h);padding:0 3px;margin:7px 0 calc(var(--l)*1.5)}
 .lants::before{content:"";position:absolute;inset:-4px -7px;background:color-mix(in srgb,var(--night) 78%,transparent);clip-path:polygon(0 3px,18% 0,52% 2px,83% 0,100% 2px,calc(100% - 4px) 100%,70% calc(100% - 2px),38% 100%,12% calc(100% - 2px),4px 100%)}
 .lants::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h)*.5 - 2px);height:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--lis) 62%,var(--matter)) 0 1px,color-mix(in srgb,var(--lis) 34%,var(--matter)) 1px);clip-path:polygon(0 20%,3px 0,100% 10%,calc(100% - 3px) 100%,2px 90%)}
 .bars .lants span{position:relative;z-index:1;flex:1;height:0}
@@ -63,7 +64,7 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 @keyframes lantB{0%{transform:none}18%{transform:rotate(9deg)}42%{transform:rotate(-6deg)}66%{transform:rotate(3deg)}84%{transform:rotate(-1.4deg)}100%{transform:none}}
 @keyframes lantP{0%{transform:rotate(-4.5deg)}100%{transform:rotate(4.5deg)}}
 .lb-rm .lants *{animation:none!important}
-@media (min-height:521px) and (orientation:landscape){.lants{--l:calc(38px*var(--u,1));--h:calc(14px*var(--u,1))}}
+@media (min-height:521px) and (orientation:landscape){.lants{--l:calc(38px*var(--u,1));--h:calc(14px*var(--u,1));margin-top:calc(5px*var(--u,1))}}
 .stage{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;background:#06080b;overflow:hidden;touch-action:manipulation}
 .stage canvas{display:block;width:100%;height:100%}
 .skip{position:absolute;right:12px;bottom:12px;z-index:5;font-weight:800;font-size:16px;padding:7px 14px;color:var(--fg);cursor:pointer}
