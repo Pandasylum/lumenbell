@@ -85,10 +85,13 @@ const RAM={};
   const foot=f=>c=>{const E=f?C.ecF:C.ec,b=(a,m,e,w)=>({P:spl([a,m,e],7),w:wf(w,1.6,.8)});
     grp(c,[b([2,-14],[16,-4],[40,2],13),b([0,-14],[-20,-5],[-52,1],17),b([-2,-12],[-14,0],[-38,5],13),b([2,-12],[4,0],[-6,6],12),b([4,-12],[18,2],[26,6],10)],E,{rim:f?0:.35,hi:f?0:1});
     pi(c,'M-13 -26C-4 -30 8 -30 14 -25C16 -14 14 -6 8 -3C0 0 -10 -2 -14 -7C-17 -14 -16 -20 -13 -26Z',E[1],[['M-13 -22C-4 -25 6 -25 12 -20L8 -10C0 -8 -8 -9 -14 -12Z',E[2]]],TB)};
-  /* poing fermé sur le bâton : l'axe du bâton est +x ; les doigts de racine l'enserrent */
-  const fist=c=>{const E=C.ec;pi(c,'M-17 -13C-10 -19 10 -19 17 -13C22 -5 21 7 15 13C6 18 -8 18 -15 13C-22 6 -22 -6 -17 -13Z',E[1],[['M-17 -12C-9 -17 10 -17 16 -11L13 0L-15 1Z',E[2]]],TB);
-    for(let i=0;i<4;i++){const x=-14+i*8.6;pi(c,'M'+x+' -15C'+(x+2)+' -19 '+(x+7)+' -19 '+(x+8.4)+' -14L'+(x+9)+' 5C'+(x+9)+' 12 '+(x+5)+' 16 '+(x+3)+' 17C'+(x+1)+' 13 '+(x-.6)+' 8 '+(x-.4)+' 3Z',E[2],[['M'+x+' -15C'+(x+2)+' -19 '+(x+7)+' -19 '+(x+8.4)+' -14L'+(x+7)+' -4L'+(x+1)+' -4Z',E[4]],['M'+(x+1)+' -3L'+(x+7)+' -3L'+(x+6)+' 6L'+(x+1)+' 5Z',E[3]]]);
-      st(c,'M'+(x+8.8)+' -13L'+(x+8.8)+' 6','rgba(6,3,3,.8)',1.5);st(c,'M'+(x+1.4)+' -3.4L'+(x+7)+' -3.4','rgba(6,3,3,.55)',1.2)}};
+  /* poing fermé sur le bâton : l'axe du bâton est +x ; la main commune, dans le ton de l'écorce */
+  LB.mains.ton('chef',{plat:1,ombre:C.ec[2],peau:C.ec[3],jour:C.ec[4]});
+  const fist=loin=>c=>{c.save();c.scale(2.55,2.55);LB.mains.prise(c,[0,0],0,null,{ton:'chef',mir:1,loin});c.restore();
+    /* fil de l'écorce sur le dos de la main */if(!loin)for(const [d,a,w]of[['M-7 21C-9 13 -8 6 -10 0',.6,1.5],['M1 22C-1 14 2 8 0 -1',.55,1.3],['M8 20C6 13 9 7 7 1',.5,1.2]]){st(c,d,'rgba(20,10,5,'+a+')',w)}};
+  /* le poignet reste du côté du coude ; quand l'avant-bras s'aligne sur le bâton, la main tourne avec lui et reste au bout du bras */
+  const poignet=(c,a,h,e)=>{const x=(e[0]-h[0])*Math.cos(a)+(e[1]-h[1])*Math.sin(a),y=(e[1]-h[1])*Math.cos(a)-(e[0]-h[0])*Math.sin(a),d=Math.atan2(x,Math.abs(y)),k=cl((Math.abs(d)-.7)/.8);
+    c.rotate(a);c.scale(1,y<0?-1:1);c.rotate(-Math.sign(d)*1.45*k*k*(3-2*k))};
   /* buste : plastron d'écorce fendu (la sève dort dans la fente), ventre pris dans des racines tressées */
   const torso=c=>{const E=C.ec;
     pi(c,'M-40 -116C-20 -126 24 -126 44 -112C54 -94 52 -66 46 -44C42 -24 42 -6 46 12C30 20 -24 22 -42 14C-40 -8 -36 -26 -40 -48C-48 -70 -50 -96 -40 -116Z',E[0],[['M16 -124C34 -122 44 -118 46 -108C54 -90 52 -66 46 -44C42 -24 42 -6 46 12L18 16C14 -20 24 -70 16 -124Z','#0c0807']],null);
@@ -397,7 +400,7 @@ RAM.chef=(c,o,I)=>{CB.set(o.brk);X=c;HZ=0;c.lineCap=c.lineJoin='round';
     if(St)RAM.staff(c,butt,St.a,t,rg,St.swing||0,B);
     seg(c,...CB.v('faN',[-22,-32,112,64],foArm(0)),eN,hN,FA);rimS(c,eN,hN,16,8,.45,.45);
     c.save();c.translate(eN[0],eN[1]);c.rotate(Math.atan2(eN[1]-(sN[1]+hN[1])/2,eN[0]-(sN[0]+hN[0])/2));bake(c,'elN',[-30,-26,76,52],knob(0,.86));c.restore();
-    if(St&&!St.free){c.save();c.translate(hN[0],hN[1]);c.rotate(St.a);bake(c,'fist',[-32,-28,64,56],fist);c.restore();if(o.gF){c.save();c.translate(hF[0],hF[1]);c.rotate(St.a);c.scale(.94,.94);bake(c,'fist',[-32,-28,64,56],fist);c.restore()}}
+    if(St&&!St.free){c.save();c.translate(hN[0],hN[1]);poignet(c,St.a,hN,eN);bake(c,'fist',[-32,-28,64,56],fist(0));c.restore();if(o.gF){c.save();c.translate(hF[0],hF[1]);poignet(c,St.a,hF,eF);c.scale(.94,.94);bake(c,'fistF',[-32,-28,64,56],fist(1));c.restore()}}
     else griffe(c,hN,Math.atan2((o.dN||[-.4,1])[1],(o.dN||[-.4,1])[0])*.6+Math.atan2(hN[1]-eN[1],hN[0]-eN[0])*.4,.6,1.15,0);
     if(rg>.3){const V=new Path2D();V.moveTo(sN[0],sN[1]);V.quadraticCurveTo(eN[0]-4,eN[1]-14,eN[0],eN[1]);V.lineTo(mixn(eN[0],hN[0],.8),mixn(eN[1],hN[1],.8));seve(c,V,rg*(.35+.45*B),1.5)}
     /* mantelet, épaulière, cou, tête */

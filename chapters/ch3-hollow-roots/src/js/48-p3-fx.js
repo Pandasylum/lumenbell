@@ -14,7 +14,7 @@ const SPLIT_T=3.4;
 const DEBRIS=makeChunks(404,26,STX,330,620,452,SPLIT_T,null);
 const CLODS=makeChunks(505,18,STX,470,520,440,.9,'#141a10');
 const PIECE=()=>[STX+BN.PSOL[0],STY+BN.PSOL[1]];   /* le côté de ramure arraché au chef (P2.ramure) et la couronne arrachée de la souche restent au sol */
-const GS=()=>S,T3=Object.assign({},SP.p3a,SP.p3b),VIL={villageois};
+const GS=()=>S,T3=Object.assign({},SP.p3a,SP.p3b),VIL={villageois,bougie:VI.bougie};
 const SC={};let LY=null,CAV=999,CRV=999,RAGESC=false;
 const reg=(nm,d,fn)=>{SC[nm]={d,fn,rage:/^(rage|ult)/.test(nm)}};
 const CRX=()=>CRV;   /* tenir raté : départ de la casse du dôme, en secondes depuis le départ de la scène (999 : pas de casse) ; le sort continue son geste sur le Veilleur */
@@ -1060,10 +1060,10 @@ CTR.vesseC=ctrVesse(CTB.vesseC,TETEC,(u,T,h,F)=>{GES.hT=h;sceneC(T,{},F,'tete',u
 CTR.ronceC={Q:CTB.ronceC,hits:()=>[[CTB.ronceC.hit,TETEC,1]],fn:(u,T)=>{GES.hT=CTB.ronceC.hit;sceneC(T,{},{},'tete',u)}};   /* la ronce finit toujours par un vortex : sa boule est renvoyée (RVT) */
 /* ---------- souche 4 · Les Porteurs : « Les bougies » (chaque flamme se divise en trois comètes d'ambre qui filent dans le tronc) ---------- */
 const bougN=()=>CTA.bougies.n[S.dk]||2;
-function bougFlights(){const PB=CTA.bougies,n=bougN(),V=Array.from({length:n},(_,i)=>[SHIELD[0]+114+i*70,GYW+2]),C0=V.map(v=>[v[0]+57*.95/1.15,v[1]-49*.95/1.15]),fl=[];
+function bougFlights(){const PB=CTA.bougies,n=bougN(),V=Array.from({length:n},(_,i)=>[SHIELD[0]+114+i*70,GYW+2]),/* leurs bougies, posées droites côte à côte aux pieds du premier : aucune flamme contre un corps ; ici, les mèches */C0=V.map((v,i)=>[V[0][0]-15-21*i,v[1]-13.3]),fl=[];
   C0.forEach((p,i)=>{for(let k=0;k<3;k++)fl.push({p,t0:PB.fly+(i*3+k)*PB.gap,tg:[TRUNK[0]-50+k*30+i*12,TRUNK[1]+30+((k*37+i*13)%50)],k:i*3+k})});return{V,C0,fl}}
 CTR.bougies={Q:CTA.bougies,hit:()=>{const PB=CTA.bougies;return PB.fly+(bougN()*3-1)*PB.gap+PB.dur},hits:()=>{const PB=CTA.bougies;return[[PB.fly+PB.dur,TRUNK,.45],[CTR.bougies.hit(),TRUNK,1]]},fn:(u,T)=>{const PB=CTA.bougies,{V,C0,fl}=bougFlights();
-  sceneS(u,T,fl[0].t0+PB.dur,{mid:c=>V.forEach((v,i)=>VIL.villageois(c,v[0],v[1],.95,T,{k:i,lie:1,still:true,lit:.3})),over:(c,L)=>{spark3(c,L,C0[0],u-CA3);
+  sceneS(u,T,fl[0].t0+PB.dur,{mid:c=>V.forEach((v,i)=>{VIL.villageois(c,v[0],v[1],.95,T,{k:i,lie:1,still:true,noCandle:true});VIL.bougie(c,C0[i][0],C0[i][1]+15,T,1,.3,i,null,.95)}),over:(c,L)=>{spark3(c,L,C0[0],u-CA3);
     C0.forEach(p=>{const g=pg(u,...PB.grow);flame3(c,p[0]+3,p[1],u<PB.fly?6+12*g:6,0,1)});
     fl.forEach(f=>{const q=pg(u,f.t0,f.t0+PB.dur);if(q<=0||q>=1)return;const A=[f.p[0]+6,f.p[1]],M=[lerp(A[0],f.tg[0],.45),Math.min(A[1],f.tg[1])-170-(f.k%3)*40],e=ez(q),P0=bz2(A,M,f.tg,e),P1=bz2(A,M,f.tg,Math.max(0,e-.06)),an=Math.atan2(P0[1]-P1[1],P0[0]-P1[0]);
       const tr=[];for(let k=0;k<8;k++)tr.push(bz2(A,M,f.tg,Math.max(0,e-k*.035)));amber(c,tr,2.4,.8);flame3(c,P0[0],P0[1],16,an,1)});
@@ -1088,7 +1088,7 @@ CTR.arche={Q:CTB.arche,hits:()=>[[CTB.arche.hit,[CX-80,CY-90],1]],fn:(u,T)=>{con
     /* le bois qui rentre sous terre (de sa pointe vers sa base) */
     if(sink<1){const Q=LEC.repos(T,1-sink);SN.rameau(c,Q,1,T,amb);SN.motte(c,CX-250,GYW+7,1-sink*.6,70,17)}
     /* l'arche sous le cerf */
-    if(up>0){const A=[base[0]-100,CY+4],B=[base[0]+80,CY+4],M=[base[0]-10,CY-190*up],P=bzp(A,M,B,20);{const al=1-pg(d,.4,1);BN.rub(c,P.map((q,i)=>[q[0]+7*Math.cos(i*.7),q[1]+6]),[17,14,12,14,17],BN.EO,{n:2,seed:4,li:.6,sec:1});BN.rub(c,P,[20,16,13,15,19],BN.EC,{n:3,seed:5,nl:1,li:.7,rim:1.3,warm:.8*al,sec:1});for(let i=3;i<18;i+=3)BN.doigt?BN.rub(c,BN.sp([P[i],[P[i][0]-3,P[i][1]-10*up],[P[i][0]+4,P[i][1]-22*up]],3),[5,3.4,.4],BN.EC,{li:.8}):0;BN.tr(c,P.slice(1,12).map(q=>[q[0]-6,q[1]-4]),'rgba(255,222,140,'+al+')',2.4);SN.motte(c,A[0],CY+4,1,70,3);SN.motte(c,B[0],CY+4,1,70,4)}}
+    if(up>0){const A=[base[0]-100,CY+4],B=[base[0]+80,CY+4],M=[base[0]-10,CY-190*up],P=bzp(A,M,B,20);{const al=1-pg(d,.4,1);BN.rub(c,P.map((q,i)=>[q[0]+7*Math.cos(i*.7),q[1]+6]),[17,14,12,14,17],BN.EO,{n:2,seed:4,li:.6,sec:1});BN.rub(c,P,[20,16,13,15,19],BN.EC,{n:3,seed:5,nl:1,li:.7,rim:1.3,warm:.8*al,sec:1});for(let i=3;i<18;i+=3)BN.rub(c,BN.sp([P[i],[P[i][0]-3,P[i][1]-10*up],[P[i][0]+4,P[i][1]-22*up]],3),[5,3.4,.4],BN.EC,{li:.8});BN.tr(c,P.slice(1,12).map(q=>[q[0]-6,q[1]-4]),'rgba(255,222,140,'+al+')',2.4);SN.motte(c,A[0],CY+4,1,70,3);SN.motte(c,B[0],CY+4,1,70,4)}}
     if(d>0&&d<.5){c.fillStyle='#141a10';c.beginPath();c.ellipse(base[0],CY+2,100,10,0,0,TAU);c.fill()}},
    over:(c,L)=>{spark3(c,L,LEC.pointe,u-CA3);chunks(c,ARCH_CL,u);pop3(c,base[0],CY-120,d,70);shards(c,base[0],CY-40,d,16,['#1e2116','#3a3a26',B3.AMB[2]],300,61)}},'arche',u)}};
 /* ---------- cerf 3 · Charge fleurie : « La floraison » (les pétales tournent autour du poitrail, une grande fleur d'ambre s'ouvre sur sa poitrine) ---------- */

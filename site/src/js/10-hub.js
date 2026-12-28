@@ -17,7 +17,7 @@
    Retour d'un chapitre (?back=N, lien « Chapitres » ou fin du chapitre) : sans écran de démarrage, l'ambiance repart.
    Tours fêtées (lb-hub-lit, liste des chapitres) : à l'arrivée, une tour terminée pas encore fêtée s'allume devant le joueur
    avec sa cloche, puis est marquée fêtée ; une tour déjà fêtée apparaît allumée, sans animation.
-   Onglet Tuto (pastille livre + libellé, à gauche des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : TUTO (09-tuto.js), entrées et textes dans LB.tuto (shared/js/30-tuto.js).
+   Onglet Tuto (pastille livre + libellé, à gauche de la version, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : TUTO (09-tuto.js), entrées et textes dans LB.tuto (shared/js/30-tuto.js).
    Hauts faits (bouton en haut à gauche, miroir de la roue ; décision docs/decisions/2026-12-14-hauts-faits.md) : page entière, carillon
    (09-carillon.js, table LB.FEATS de shared/js/31-feats.js) ; Veille débloquée après HUB_T.feats.vigil s sans rien toucher.
    Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et
@@ -85,7 +85,7 @@ const HUB_T={
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
-const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['essai','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -94,7 +94,7 @@ const SETTINGS_T=[
 ];
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
    difficultés terminées et déblocages, records, drapeaux « intro vue », tours fêtées. Gardées : langue (lb-lang), réglages (lb-snd,
-   lb-mus, lb-help, lb-touches, lb-ecran) et leurs anciennes clés. keys : clés exactes ; prefix : début de clé. */
+   lb-mus, lb-genv, lb-help, lb-touches, lb-ecran) et leurs anciennes clés. keys : clés exactes ; prefix : début de clé. */
 const RESET_T={
   keys:['lb-hub-lit',     // tours fêtées du hub
     'lb-hub-sept',        // révélation de la septième tour déjà vue
@@ -202,16 +202,16 @@ function vfxF(n,st){const F=VFX_T.fire;if(st==='play'){const g=vfx.next?vsm((T-v
   if(st==='done'&&lightAt[n]!=null)return(vfx.fAt[n]||F.base)*(T<lightAt[n]?1:1-vsm((T-lightAt[n])/F.out));return 0}
 const vfxWireK=n=>vfx.wire[n]==null?null:(T-vfx.wire[n])/VFX_T.wire.dur;
 function vfxHold(n){const k=vfxWireK(n);return k!=null&&k<1}
-function vfxLantern(){const vp=geo.vp;return{x:vp.x+HB.cote()*60*vp.s,y:vp.y-140*vp.s}}
+function vfxLantern(){const vp=geo.vp;/* « Porter » : la lumière part de la tour, où pend sa lanterne */if(FIN7.v==='porter'&&geo.towers[6]){const t=geo.towers[6];return{x:t.x,y:t.y-268*t.s}}return{x:vp.x+HB.cote()*60*vp.s,y:vp.y-140*vp.s}}
 /* point + halo, le signe du hub (point VII) */
 const vfxDot=(c,x,y,r,halo,rgb,a)=>LB.fx.point(c,glow,x,y,r,halo,rgb,a);
 function vfxSpark(c){const sp=vfx.spark;if(!sp)return;const K=VFX_T.spark,u=(T-sp.at)/sp.dur,t=geo.towers[sp.n-1];
   if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet)bell(sp.n,0,K.bell);return}
-  const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
+  const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=FIN7.v?'226,236,255':rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
   LB.fx.etincelle(cx,glow,A,B,Cx,Cy,e,K,U,rgb,fade)}
 function vfxWire(c){for(const k0 in vfx.wire){const n=+k0,k=vfxWireK(n);if(k==null||k<=0)continue;
     if(k>=1){if(!vfx.wireDone[n]){vfx.wireDone[n]=1;if(shown[n+1]==='play')chime(n+1,0)}continue}
-    const pied=t=>({x:t.x,y:t.y-6*t.s}),a=pied(geo.towers[n-1]),b=pied(geo.towers[n%HUB_T.towers]),u=geo.cen.u,mx=(a.x+b.x)/2,my=(a.y+b.y)/2+16*u,col=LB.CH_COL[n],e=vsm(k);
+    const ta=geo.towers[n-1],tb=geo.towers[n%HUB_T.towers],[ax,ay,bx,by]=HB.bouts(ta,tb,ta.x,tb.x),a={x:ax,y:ay},b={x:bx,y:by},u=geo.cen.u,mx=(a.x+b.x)/2,my=(a.y+b.y)/2+16*u,col=LB.CH_COL[n],e=vsm(k);
     c.strokeStyle='rgba('+rgbOf(col)+',.55)';c.lineWidth=1.8;c.beginPath();let px=a.x,py=a.y;
     for(let i=0;i<=24;i++){const v=i/24*e,q=1-v;px=q*q*a.x+2*q*v*mx+v*v*b.x;py=q*q*a.y+2*q*v*my+v*v*b.y;i?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();
     vfxDot(c,px,py,VFX_T.wire.r*u,VFX_T.wire.halo*u,rgbOf(col),1)}}
@@ -339,7 +339,7 @@ const EL_FN={givre:elGivre,cendre:elCendre,ombre:elOmbre};
 function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
   const t=geo.towers[E.n-1],z=1+VFX_T.enter.zoom*vsm((T-E.at)/S.leave),bx=t.x*D,by=(t.y-BAIE(E.n)*t.s)*D;cx.setTransform(z,0,0,z,bx-bx*z,by-by*z)}
 /* sans geste : l'étincelle part de la lanterne vers la tour qui souffre */
-function vfxIdle(){if(RV.on||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||!$('gate').hidden)return;
+function vfxIdle(){if(RV.on||FIN7.v==='porter'||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||finOpen||!$('gate').hidden)return;
   const n=Object.keys(VFX_T.el).map(Number).find(n=>shown[n]==='play');if(!n)return;const K=VFX_T.spark;if(!vfx.idle)vfx.idle=T;{const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   if(vfx.next>=K.count)return;const due=vfx.idle+K.first+vfx.next*K.every;if(T>=due){vfx.next++;vfx.spark={n,at:T,dur:K.dur,quiet:false}}}
 function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
@@ -364,7 +364,7 @@ function build(){const fig=$('fig'),core=$('core');
     const col=LB.CH_COL[n];if(col){b.style.setProperty('--c',col);b.style.setProperty('--cr',rgbOf(col))}
     b.addEventListener('click',e=>{e.stopPropagation();open(n)});fig.insertBefore(b,core);tw[n]=b}}
 /* applique un état aux tours (st : n -> état) ; le plan des tours est redessiné s'il a changé */
-function apply(st){shown=st;
+function apply(st){shown=st;FIN7.lit();finTextes();
   for(let n=1;n<=TOURS;n++){const b=tw[n],s=st[n],on=s!=='closed',c=CH(n);
     for(const k of ['closed','play','done','soon'])b.classList.toggle(k,k===s);
     if(n===7)b.hidden=!on;b.disabled=!on;b.tabIndex=on?0:-1;
@@ -406,7 +406,7 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
   let zones=[...document.querySelectorAll(RV.out?'.tw':'.tw:not([hidden]),#core')].map(box);
-  const boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+  const boxes=[...document.querySelectorAll('#ver,#setBtn,#tutoBtn,#fins:not([hidden]) #finBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -513,14 +513,28 @@ function quitTexts(){if(!window.LB_PC)return;const t=LB._('Quit game','Quitter l
 /* « Non » a le focus à l'ouverture : Entrée ne ferme pas le jeu par erreur */
 function quit(on){if(!window.LB_PC||on===quitOpen)return;quitOpen=on;$('hquit').hidden=!on;$('quitBtn').setAttribute('aria-expanded',String(on));
   if(on){close(false);settings(false);tuto(false);feats(false)}try{$(on?'hqNo':'quitBtn').focus({preventScroll:true})}catch(e){}}
+/* ---------- fins du Chapitre VII : dès deux fins vues, un bouton à côté du Tutoriel ouvre celles-là seulement ; le hub change aussitôt (FIN7, 09-hub-fins.js).
+   Leurs noms : ceux du choix, dans le chapitre (70-texts.js). Rien dans la page tant que la VII est fermée. .hsmenu : la manette y reste (LB.manette). ---------- */
+const FIN_N={partager:['Wake the world','Réveiller le monde'],briser:['Break the seal','Rompre le sceau'],porter:["Take the First's place",'Prendre la place du Premier']};
+let finOpen=false;
+function finMount(){if(TOURS<7)return;const d=document.createElement('div');d.id='fins';d.hidden=true;
+  d.innerHTML='<button class="tpill mbtn" id="finBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/></svg><span></span></button><div class="hsopts"><div class="hsmenu" id="finMenu" role="listbox" hidden></div></div>';
+  $('ver').before(d);
+  for(const n of FIN7.noms){const b=document.createElement('button');b.type='button';b.dataset.v=n;b.setAttribute('role','option');b.addEventListener('click',()=>{FIN7.prend(n);finTextes();fins(false)});$('finMenu').append(b)}
+  $('finBtn').addEventListener('click',e=>{e.stopPropagation();tick();fins(!finOpen)});
+  document.addEventListener('pointerdown',e=>{if(finOpen&&!d.contains(e.target))fins(false,true)},true)}
+function finTextes(){if(TOURS<7||!$('fins'))return;const V=FIN7.v?FIN7.vues():[],t=LB._('Ending','Fin');$('fins').hidden=V.length<2;$('finBtn').lastChild.textContent=t;$('finBtn').title=t;$('finBtn').setAttribute('aria-label',t);$('finMenu').setAttribute('aria-label',t);
+  for(const b of $('finMenu').children){const on=b.dataset.v===FIN7.v;b.textContent=tx(FIN_N[b.dataset.v]);b.hidden=!V.includes(b.dataset.v);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-selected',String(on))}}
+function fins(on,dehors){if(on===finOpen)return;finOpen=on;if(on)close(false);$('finMenu').hidden=!on;$('finBtn').setAttribute('aria-expanded',String(on));
+  if(!dehors)try{(on?$('finMenu').querySelector('[aria-pressed=true]'):$('finBtn')).focus({preventScroll:true})}catch(e){}}
 /* ---------- textes ---------- */
+LB.lang.change.push(()=>lang());
 function lang(){document.documentElement.lang=LB.lang.cur;
   $('gateBtn').textContent=LB._('Start','Commencer');$('hcGo').textContent=LB._('Enter','Entrer');
-  $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));$('langs').setAttribute('aria-label',LB._('Language','Langue'));
+  $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
-  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LB.lang.cur)));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
-  if(tutoRender)tutoRender();featTexts();quitTexts();
+  if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();
   setSync();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
@@ -540,7 +554,7 @@ function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setP
 /* ---------- clavier : flèches (tour suivante / précédente, sens horaire), Entrée (native), Échap (ferme la carte, les réglages) ---------- */
 function focusables(){const o=[];for(let n=1;n<=TOURS;n++)if(shown[n]!=='closed')o.push(n);return o}
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
-function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
+function keys(e){const k=e.key,gl=$('gateLang');if(!$('gate').hidden&&!gl.hidden&&k.startsWith('Arrow')){e.preventDefault();gl.querySelector('.ghost').focus()}if(!$('gate').hidden||leaving)return;
   if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
@@ -556,6 +570,9 @@ function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
   if(setOpen){if(k==='Escape'){e.preventDefault();if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)}
     else if(k==='Tab'){const f=[...$('hset').querySelectorAll('button,input')].filter(e=>e.getClientRects().length),i=f.indexOf(document.activeElement);e.preventDefault();try{f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}catch(x){}}
     return}
+  if(finOpen){const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1,Tab:e.shiftKey?-1:1}[k];if(k==='Escape'){e.preventDefault();fins(false)}
+    else if(d){e.preventDefault();const f=[...$('finMenu').children].filter(b=>!b.hidden),i=f.indexOf(document.activeElement);f[(i+d+f.length)%f.length].focus()}
+    return}
   if(k==='Escape'){if(card){e.preventDefault();close(true)}else if(window.LB_PC&&!e.repeat){e.preventDefault();quit(true)}return}
   const f={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[k];if(!f)return;e.preventDefault();
   const o=focusables();if(!o.length)return;const a=document.activeElement,cur=a&&a.classList&&a.classList.contains('tw')?+a.dataset.n:card||0;
@@ -567,7 +584,7 @@ const safely=f=>{try{f()}catch(e){}};
 function arrive(){safely(featFit);safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
 function back(){safely(featFit);safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
 /* « Commencer » : l'affichage d'abord (écran de démarrage masqué, voile levé), le son ensuite, sans que l'un dépende de l'autre */
-function start(){$('gate').hidden=true;LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
+function start(){$('gate').hidden=true;if(!$('gateLang').hidden)safely(lang);LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
 /* Filet : HUB_T.safe s après « Commencer » (ou après un retour de chapitre), si aucune image n'a été dessinée depuis, le hub est mis en place de
    force (mise en page, dessin direct, voile levé, tours à jour) ; même si la boucle ou la mise en page ont échoué, il n'y a pas d'écran noir */
 function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
@@ -577,14 +594,12 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());toursFeats();setRows();quitMount();
-LB.charte.titre($('brand'),['Lumen','Bell']);
-$('langs').innerHTML=LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('');
-document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{LB.lang.set(b.dataset.lang);lang();b.blur()}));
+vars();build();apply(feastStates());toursFeats();setRows();quitMount();finMount();finTextes();
+LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.titre($('gateBrand'),['Lumen','Bell']);
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(e.target.closest('#langs button,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('hub').addEventListener('click',e=>{if(e.target.closest('#finMenu button,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>{if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)});
 $('hset').querySelector('.hsbox').addEventListener('lbpage',()=>{const b=$('hset').querySelector('.hsbox');$('hsTitle').textContent=LB.settingsPage.titre(b,LB._('Settings','Réglages'));setSync();
@@ -610,4 +625,4 @@ safely(lang);LB.loop.add(frame);   // boucle commune : 60 i/s max sur écran > 1
 document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
 if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{safely(()=>LB.audio.prime());   // sons décodés dès l'écran de démarrage : prêts à l'appui sur « Commencer »
-  try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
+  try{($('gateLang').hidden?$('gateBtn'):$('gateLang').querySelector('.btn:not(.ghost)')).focus({preventScroll:true})}catch(e){}}

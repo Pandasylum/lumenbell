@@ -89,11 +89,15 @@ g=lambda f:own(f).replace('/*JEU1*/',JEU1 if f=='combo1.js' else '').replace('EG
 pieces={n:un(B[n].PIECES,B[n].M.rd('shared/js/39-marteler.js'),'') if n==6 else B[n].PIECES for n in B}
 # la vague du Chapitre II : la même pour l'Ancien et le Scribe
 i=pieces[2].index('const B2=(()=>{');vague=pieces[2][:i];assert pieces[4]==vague;pieces[2]=pieces[2][i:];pieces[4]=''
-def bloc(n):return 'if(k===%d){\n'%(n-1)+pieces[n]+'\n'.join(g(f) for f in [f'geant{n}.js',f'combos{n}.js']+(['fin6.js'] if n==6 else ['fins.js',f'fin{n}.js']))+'\n'
+# les contres finaux et les morts (docs/planches/src-c7-contres) : le moule une fois, puis celui de chaque salle après ses anciennes fins ; C6B, celui de la salle où l'on est
+CN=P/'src-c7-contres';sys.path.insert(0,str(CN));import crochets as CROC,salle as MORTS
+TEINTES={n:re.search(r"teinte:'([^']+)'",own(f'fin{n}.js'))[1] for n in (2,3,4,5)}  # tout ce qui reste des anciennes fins (fins.js, fin2.js à fin5.js)
+def contre(n):return un((CN/f'contre{n}.js').read_text(encoding='utf-8'),'const C6B=(','C6B=(')+'\n'
+def bloc(n):return 'if(k===%d){\n'%(n-1)+pieces[n]+'\n'.join(g(f) for f in [f'geant{n}.js',f'combos{n}.js']+(['fin6.js'] if n==6 else []))+'\n'+("GS.TEINTE='%s';"%TEINTES[n] if n in TEINTES else '')+contre(n)
 VUS=['GS','EGT','encaisse','C1','SOLX']
 def sortie(nom):return 'MET.%s(%s);'%(nom,nom)
 corps=F6+'\n'+'\n'.join(g(f) for f in ['gestes1.js','combo1.js','combo2.js'])+'\n'+''.join(map(sortie,VUS))
-corps+="\nif(!k){"+'\n'.join(g(f) for f in ['chutes.js','fin1.js'])+"\n}else{"+'\n'.join(g(f) for f in ['effets.js','moteur.js','chutes.js'])+'\n'
+corps+='\n'+(CN/'moule.js').read_text(encoding='utf-8')+"\nif(!k){"+'\n'.join(g(f) for f in ['chutes.js','fin1.js'])+'\n'+contre(1)+"\n}else{"+'\n'.join(g(f) for f in ['effets.js','moteur.js','chutes.js'])+'\n'
 corps+="if(k===1||k===3){"+vague+own('vague2.js')+'\n'
 for n in (2,4):corps+=bloc(n)+sortie('G%d'%n)+'}\n'
 corps+='}\n'
@@ -105,10 +109,22 @@ for x,y,n in [("re=g.rate?Math.pow(","re=!g.rate&&g.re!=null?g.re:g.rate?Math.po
   ("L:C.actes.filter(","L:C.actes.map((a,no)=>({...a,no})).filter(",1),
   ("kd=(a,s)=>{const g=a.g;return ","kd=(a,s)=>{const g=a.g;return g.kv!=null?g.kv:",1),
   ("M.bras(V,L,L/(g.nb||g.tc.length),e.r)","M.bras(V,L,g.but!=null?g.but:L/(g.nb||g.tc.length),e.r)",1)]:corps=un(corps,x,y,n)
-corps+=s6+"\nObject.assign(MOTEUR,{suite,ratesC,rateTenir,rateMarteler,FEN:FEN_,GS});"
+corps+=s6+"\nObject.assign(MOTEUR,{suite,ratesC,rateTenir,rateMarteler,FEN:FEN_,GS});GS.version(1);"
 NOMS=VUS+['G2','G3','G4','G5','G6','MT']
-js+="let "+','.join(x for x in NOMS)+";const CUITES={},MOTEUR={},MET={"+','.join('%s:v=>{%s=v}'%(x,x) for x in NOMS)+"};\n"
-js+="function metsSalle(k){SALLE=k;DC=k?1.17:2.02;for(const q in MEM)delete MEM[q];\n"+corps+"\n}\n"
+js+="let C6B,"+','.join(x for x in NOMS)+";const CUITES={},MOTEUR={},MET={"+','.join('%s:v=>{%s=v}'%(x,x) for x in NOMS)+"};\n"
+js+="function metsSalle(k){SALLE=k;DC=k?1.17:2.02;S1.vide();for(const q in MEM)delete MEM[q];\n"+corps+"\n}\n"
+js=CROC.tot(CROC.pose(js,un),un)
+js=un(js,"return{image,margelle,outils,","return{/* une salle quittée rend ses dalles cassées */vide:()=>BL.clear(),image,margelle,outils,")
+for n in (1,5,6):js=MORTS.MORT[n](js,un)
+# les anciens contres et leurs armes de lumière ne servent plus : le contre de la salle est toujours le neuf (GS.B)
+js=un(js,"if(u>=0&&!GS.B)contre(c,k,u,a);","")
+js=un(js,"if(!GS.B)VI.choc(c,frappe(k),cs,1);","");js=un(js,"else if(cs>=0)VI.choc(c,frappe(k),cs,1)});","});")
+js=un(js,"if(!GS.B&&u>=0&&u<=E.part[1]+.1)nuit(c,u,E,","if(0)nuit(c,u,E,")
+i=js.index('const EK=[\n');j=js.index('];\n',i);js=js[:i]+'const EK=Array.from({length:6},()=>({}));\n'+js[j+3:]
+# où chaque géant reçoit le coup, relevé sur les anciens contres : seul reste d'eux, lu par le corps du géant quand il encaisse
+i=js.index('const POI=[');j=js.index('const PTk=',i);js=js[:i]+'const COUP=[[705.7,184.6],[786.8,251.3],[823.2,233.5],[838.3,15.1],[800,28],[837,208]],frappe=k=>COUP[k];\n'+js[j:]
+# « animations réduites » : ni secousse ni caméra pendant le contre
+js=un(js,"if(GS.B&&u>=0){const z=C6B.cam(u);","if(LV&&LV.secoue===0);else if(GS.B&&u>=0){const z=C6B.cam(u);")
 js+="""let pret=0;
 const prepare=()=>{if(!pret){pret=1;PR.init();SL.init({ferme:1});PO.init();GO.init();FA.init()}};
 /* ce que le combat appelle (20-combat.js) */const MOT={ET:EJ,NIV,CUITES,MOTEUR,SO7,palier,noir,entre(k){prepare();SL.cx=480;metsSalle(k)},/* le film de l'entrée (62-films-dessin.js) finit dans la première salle : le tableau du Colosse et ce qui passe devant viennent d'ici */HALL:{prepare,toile(c,t,lum){FA.toile(c,0,S1.CA,t,{la:1,lum})},devant:c=>S1.devant(c)},direct(o){LV=o},HX,ZV,KV,DC:()=>DC};
@@ -135,7 +151,7 @@ js="const RENDS={},SETM=(n,o)=>{RENDS[n]=o.free;return LB.mem.set(n,o)};"+js
 js=un(js,"for(const q in MEM)delete MEM[q];\n","for(const q in MEM)delete MEM[q];for(const n in RENDS)RENDS[n]();\n")
 # les six portraits : chacun se cuit quand sa salle s'ouvre (la planche les cuisait tous, 55 Mo), et rend ses calques avec elle
 js=un(js,"LI.forEach((p,i)=>{VC[i]={fond:fnd","const cuit=(p,i)=>({fond:fnd")
-js=un(js,"c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})}})}","c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
+js=un(js,"[p.n])},{k:3})}})}","[p.n])},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
 js="const PV7={};"+js
 js=un(js,"for(const n in RENDS)RENDS[n]();","for(const n in RENDS)RENDS[n]();for(const i in PV7){for(const q of Object.values(PV7[i]))LB.mem.zero(q);delete PV7[i]}")
 # le jaune de sa lanterne n'est écrit qu'une fois, dans la table du Veilleur
@@ -171,6 +187,9 @@ for v,x in (('o','p'),('S','TEINTE')):js=un(js,"R[k]=%s[k]}try{return f()}finall
 for k in ('glace','arg'):  # les salles III et IV retentent encore une matière à l'intérieur
     js=un(js,"K6.R.%s=K4.R.%s=TEINTE.%s;try{return f()}finally{K6.R.%s=o;K4.R.%s=p}"%((k,)*5),"K6.R.%s=K4.R.%s=TEINTE.%s;TARD.pile.push([[K6.R,'%s',o],[K4.R,'%s',p]]);try{return f()}finally{TARD.pile.pop();K6.R.%s=o;K4.R.%s=p}"%((k,)*7))
 js=un(js,"const m=K6.R.fer;K6.R.fer=r;f();K6.R.fer=m","const m=K6.R.fer;K6.R.fer=r;TARD.pile.push([[K6.R,'fer',m]]);f();TARD.pile.pop();K6.R.fer=m")   # la rouille du Désenchaîné
+# les pièces que le Chapitre VI partage avec celui-ci : lues dans shared/, jamais recopiées
+from c7_commun import commun
+js=commun(js,'bras','coeur','coupe','membres')
 out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path(tempfile.gettempdir())/'c7-montee-brut.js'
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(js,encoding='utf-8');print('réuni :',len(js))
 subprocess.run(['node',R/'tools/c7_arbre.js',out,C7/'src/js/10-montee.js',RACINES],check=True)

@@ -6,6 +6,7 @@ C7FI est une fonction : 80-cine.js la construit quand un film commence et la lâ
 Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer."""
 import sys,subprocess,pathlib,tempfile,re,shutil
 from c7_attaches import attaches
+from c7_commun import commun
 R=pathlib.Path(__file__).resolve().parents[1];C7=R/'chapters/ch7-the-first-bell';S=R/'docs/planches/src-c7-films';T=pathlib.Path(tempfile.mkdtemp())
 def un(s,x,y,n=1):
     assert s.count(x)==n,(s.count(x),x[:90]);return s.replace(x,y)
@@ -36,6 +37,7 @@ i=js.index("function init(){F.ciel=plein(ciel);");k=js.index("F.toile=fondToile(
 js=un(js,"async function pret(){C7M","let FB=0;/* les fins : le Premier et la montagne, une seule fois */function fins(){if(FB)return;FB=1;PR.init();S7.init();IMF.f1montE=mont1(0);IMF.f1mont=mont1(1);[71,29,53].forEach((q,i)=>IMF['f1pic'+i]=mont1(null,q))}\nasync function pret(){C7M")
 js=un(js,"async function pret(){C7M.HALL.prepare();","async function pret(){C7M.HALL.prepare();SL.init();")
 # les planches apportent six chapitres : ne reste que ce que les films nomment, de proche en proche. SANS : nommés par des peintres qu'aucun plan n'appelle (Umbryn, personnages du Chapitre VI, les boss et les cinq autres salles de la montée)
+js=commun(js,'bras','coeur','coupe')  # les pièces partagées avec le Chapitre VI : lues dans shared/
 (T/'tout.js').write_text(js,encoding='utf-8')
 subprocess.run(['node','-e','''const fs=require('fs'),acorn=require(process.env.ACORN||'acorn'),[E,O,A,S]=process.argv.slice(1),{N,noms}=require(A),X=new Set(S.split(',')),t=fs.readFileSync(E,'utf8'),U=[];
 for(const s of acorn.parse(t,{ecmaVersion:2022}).body)if(s.type==='VariableDeclaration')for(const d of s.declarations)U.push({n:noms(d.id),x:N(d),t:s.kind+' '+t.slice(d.start,d.end)+';'});else U.push({n:s.id?[s.id.name]:[],x:N(s),t:t.slice(s.start,s.end)});

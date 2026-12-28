@@ -7,6 +7,8 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 | Crochet, anneau, platine : vieux fer rouillé | ![](fers.webp) | `shared/js/33-bati.js#crochet6`<br>`shared/js/33-bati.js#anneauMur6`<br>`shared/js/33-bati.js#anneauSol6`<br>`shared/js/33-bati.js#platine6`<br>`shared/js/33-bati.js#tige6` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Anneau au nom effacé, main du Colosse | ![](anneau-nom.webp) | `shared/js/33-anneau.js` | « anneau oui », 2026-12-27 |
 | Chaîne : maillons posés un à un | ![](chaine.webp) | `shared/js/33-chaine.js#fil` (`LB.chaine`)<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
+| Dorure : filet, rivet, bague, bord de médaillon | ![](dorure.webp) | `shared/js/33-laiton.js` (`LB.laiton`) | « C7 ok », 2026-12-28 |
+| Pierre sertie et relief ciselé | ![](joyau.webp) | `shared/js/33-joyau.js` (`LB.joyau`) | « Parfait », 2026-12-28 |
 | Bois, hublot, échelle, caisse, tonneau, corde, organeau | ![](bois.webp) | `shared/js/33-bois.js` (`LB.bois`)<br>`shared/js/33-objets.js` (`LB.objets`) | « Aaaah, voilà, la ça commence a être top », 2026-12-27 |
 | Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
 | Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
@@ -30,7 +32,6 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 - **Poussière** : `LB.matiere.poussiere` et `bouffee`, une seule du C1 au C6, chaque chapitre garde sa couleur : ![](poussiere.webp)
 - **Flammèche, goutte en feu** : `LB.matiere.flammeche` (`shared/js/29-matiere.js`), tête claire, queue qui traîne, bord fondu ; jamais une goutte cernée.
 - **Souffle sur le dôme** (C5 et C6 ; le vent du C3 garde le sien) : `LB.passe` (`shared/js/29-passe.js`). **Lumière qui court, choc, cri, aspiration** : `LB.matiere.coule`, `lueur`, `file` (`shared/js/29-matiere-lumiere.js`) ; jamais un trait ni un anneau.
-- **Vraie lumière** (choc, son, rayon, lame, riposte) : `LB.matiere.eclaire`, `choc`, `cercle`, `gerbes`, `tenu`, `darde`, `lame` (`shared/js/29-matiere-vraie-lumiere.js`), planche `docs/planches/lumiere-commune.html` ; elle éclaire ce qu'elle touche, jamais une aiguille, un arc ni un éventail au trait.
 - **Nappe à bords nets** : `LB.matiere.nappe` (`shared/js/29-matiere-nappe.js`), poussière, rouille ou pétales qui filent le long d'un trajet ; la rampe donne la teinte.
 - **Porte** : les bustes de l’arc (`shared/js/33-bati.js#cleMuette6`) sont choisis par Kevin, « Mais bien » (`docs/decisions/2026-12-26-raccords-c5-c6-bis.md`).
 - **Mains** : chaque boss a les siennes ; celle-ci est le modèle de prise et d’articulation, pas un dessin à recopier.
