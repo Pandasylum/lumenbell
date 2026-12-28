@@ -36,6 +36,30 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .bar span b{margin-left:4px;color:var(--fg);font-variant-numeric:tabular-nums}
 .pips{display:flex;gap:4px}
 .pips span{flex:1;height:12px}
+.bar.lant .pips,.bar.lant #hpBn{display:none}
+/* la montée : six lanternes pendues à une tringle, à la place exacte de la barre (js/27-lanternes.js) ; --l : largeur d'une lanterne, --h : hauteur d'une case de vie */
+.lants{--l:28px;--h:11px;position:relative;display:flex;height:var(--h);padding:0 3px;margin-bottom:calc(var(--l)*1.5)}
+.lants::before{content:"";position:absolute;inset:-4px -7px;background:color-mix(in srgb,var(--night) 78%,transparent);clip-path:polygon(0 3px,18% 0,52% 2px,83% 0,100% 2px,calc(100% - 4px) 100%,70% calc(100% - 2px),38% 100%,12% calc(100% - 2px),4px 100%)}
+.lants::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h)*.5 - 2px);height:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--lis) 62%,var(--matter)) 0 1px,color-mix(in srgb,var(--lis) 34%,var(--matter)) 1px);clip-path:polygon(0 20%,3px 0,100% 10%,calc(100% - 3px) 100%,2px 90%)}
+.bars .lants span{position:relative;z-index:1;flex:1;height:0}
+.lants svg{position:absolute;left:50%;top:calc(var(--h)*.5 - var(--l)*.17);width:var(--l);height:calc(var(--l)*1.647);margin-left:calc(var(--l)*-.5);transform-origin:50% 9%;overflow:visible}
+.lants .lp{fill:color-mix(in srgb,var(--night) 82%,transparent)}
+.lants .lv{fill:color-mix(in srgb,var(--matter) 70%,var(--night))}.lants .lo{fill:var(--night);opacity:.55}.lants .lc{fill:var(--lis);opacity:.1}
+.lants .lr{fill:color-mix(in srgb,var(--lis) 40%,var(--matter));fill-rule:evenodd}.lants .lh{fill:color-mix(in srgb,var(--lis) 66%,var(--matter))}
+.lants .lm{fill:color-mix(in srgb,var(--lis) 45%,var(--matter))}.lants .lf{opacity:0;transform-origin:0 10px}
+.lants .on .lv{fill:var(--b)}.lants .on .lo{fill:var(--a);opacity:.8}.lants .on .lc{fill:var(--c);opacity:.75}
+.lants .on .lf{opacity:1;fill:var(--d)}.lants .on .li{fill:#fff}
+.lants .on .lr{fill:color-mix(in srgb,var(--ward) 88%,var(--matter))}.lants .on .lh{fill:color-mix(in srgb,var(--ward) 45%,#fff)}
+.lants .nait .lf{animation:lantF var(--flamme) cubic-bezier(.2,.9,.3,1) both}
+.lants .nait :is(.lv,.lo,.lc){animation:lantV var(--verre) ease-out both}
+.lants .nait svg{animation:lantB var(--balance) ease-out both}
+.lants.marche svg{animation:lantP var(--pas) ease-in-out calc(var(--i)*var(--decal)*-1) infinite alternate}
+@keyframes lantF{0%{opacity:0;transform:scale(.3,.1)}45%{opacity:1;transform:scale(1.15,1.45)}70%{transform:scale(.95,.88)}100%{opacity:1;transform:none}}
+@keyframes lantV{0%{fill:var(--night)}40%{fill:#fff}}
+@keyframes lantB{0%{transform:none}18%{transform:rotate(9deg)}42%{transform:rotate(-6deg)}66%{transform:rotate(3deg)}84%{transform:rotate(-1.4deg)}100%{transform:none}}
+@keyframes lantP{0%{transform:rotate(-4.5deg)}100%{transform:rotate(4.5deg)}}
+.lb-rm .lants *{animation:none!important}
+@media (min-height:521px) and (orientation:landscape){.lants{--l:calc(38px*var(--u,1));--h:calc(14px*var(--u,1))}}
 .stage{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;background:#06080b;overflow:hidden;touch-action:manipulation}
 .stage canvas{display:block;width:100%;height:100%}
 .skip{position:absolute;right:12px;bottom:12px;z-index:5;font-weight:800;font-size:16px;padding:7px 14px;color:var(--fg);cursor:pointer}
