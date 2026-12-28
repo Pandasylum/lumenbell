@@ -3850,7 +3850,7 @@ LB.pierre=(c,F,l,h,k,q,g,o)=>{const {pal,lis}=o,N=o.nuit||'8,4,18',lit=v=>'rgba(
     poly(c,[...rang(0,0,1),...rang(bv*1.25,bu,1-bu).reverse()],ton(pal,cl(k*.5)));poly(c,[...rang(1,0,1),...rang(1-bv,bu,1-bu).reverse()],ton(pal,cl(k*1.2+.13)));
     const cote=(a,b,t)=>poly(c,[p(a,0),p(b,bv),p(b,1-bv),p(a,1)],ton(pal,cl(t)));cote(g>0?1:0,g>0?1-bu:bu,k*1.18+.09);cote(g>0?0:1,g>0?bu:1-bu,k*.58);
     for(let i=0;i<3;i++){const u=.1+.7*q(),v=.15+.5*q(),w=.12+.25*q(),z=.18+.28*q();poly(c,[p(u,v),p(u+w,v+z*.2),p(u+w*.8,v+z),p(u+w*.1,v+z*.8)],ton(pal,cl(k+(q()<.5?.07:-.07))))}
-    for(let i=0;i<l*h/38*(o.trous==null?1:o.trous);i++){const e=p(q(),q());c.fillStyle=q()<.65?nuit(.4):lit(.12+.3*k);c.fillRect(e[0],e[1],.6+.8*q(),.6+.6*q())}
+    const TR=o.trous==null?null:[new Path2D(),new Path2D()];for(let i=0;i<l*h/38*(o.trous==null?1:o.trous);i++){const e=p(q(),q());const s=q()<.65,w=.6+.8*q(),z=.6+.6*q();if(TR)(s?TR[0]:TR[1]).rect(e[0],e[1],w,z);else{c.fillStyle=s?nuit(.4):lit(.12+.3*k);c.fillRect(e[0],e[1],w,z)}}if(TR){c.fillStyle=nuit(.4);c.fill(TR[0]);c.fillStyle=lit(.12+.3*k);c.fill(TR[1])}
     if(q()<(o.fele==null?.2:o.fele)){const u=.2+.6*q(),M=[p(u,1),p(u+.05-.1*q(),.68),p(u+.06,.45),p(u-.04+.1*q(),.15)];line(c,M,nuit(.6),.9);line(c,M.map(e=>[e[0]+.8*g,e[1]+.2]),lit(.08+.22*k),.5)}
     c.restore();c.strokeStyle=lit(.05+.5*k*k);c.lineWidth=.8;c.beginPath();rang(1-.7/h,bu*1.5,(.5+.45*q())).forEach((e,i)=>i?c.lineTo(...e):c.moveTo(...e));c.stroke()};
 LB.pierre.ton=(pal,k)=>ton(pal,cl(k));LB.pierre.line=line}
