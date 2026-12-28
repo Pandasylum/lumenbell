@@ -37,7 +37,7 @@ const DAL5=Array.from({length:26},(_,i)=>{const z=ARC5[Math.min(10,i*11/26|0)];r
 /* un éclat de dalle : la pierre cassée commune (LB.pierre.vole), au ton du sol. En l'air il tourne ; à terre il se pose, son ombre dessous */
 let PI5=null;const pier5=()=>PI5||(PI5=(C=>({pal:[DV.mix(C.st[0],'#0b1c24',.42),DV.mix(C.st[1],C.st[0],.2),DV.mix(C.st[2],C.sol[0],.42)],lis:C.rim,nuit:'8,24,32'}))(DV.pal()));
 const dalle5=(c,z,u)=>{const v=u-z.t;if(v<0)return;const T=-2*z.vy/900,b=Math.min(v,T),q=fen(v,T,T+.25),x=z.x+z.vx*b+z.vx*.08*q,y=z.y+z.vy*b+450*b*b-5*Math.sin(q*Math.PI),r=z.r,h=n=>hz(Math.round(z.s*97),n),a=v<T?z.s+v*(z.vx>0?7:-8):(h(1)-.5)*.3;
-  const e=v<T?.5:1;c.fillStyle='rgba(4,10,14,'+.2*e+')';el(x-r*.15,z.y+r*.5,r*1.5,r*.34,c.fillStyle);el(x-r*.1,z.y+r*.48,r*1.05,r*.22,'rgba(4,10,14,'+.4*e+')');LB.pierre.vole(c,(z.s*97|0),x,y,a,r*1.15,pier5())};
+  const e=v<T?.5:1;for(const[k,o]of[[1.5,.2],[1.05,.4]]){c.fillStyle='rgba(4,10,14,'+o*e+')';c.beginPath();c.ellipse(x-r*.1*k,z.y+r*.5,r*k,r*.22*k,0,0,TAU);c.fill()}LB.pierre.vole(c,(z.s*97|0),x,y,a,r*1.15,pier5())};
 /* la racine qui file dessous : la ronce commune, au ton de sa ramure */
 const RAC5=['#0b0a08','#241c13','#463724','#74603c','#a9946a','#ded3a4'];
 /* une fente : le joint entre deux rangées de dalles qui s'ouvre, le plus proche du point voulu ; deux joints de côté cèdent avec lui. Jamais un trait à travers une dalle */
@@ -60,7 +60,7 @@ const charge5=u=>{const c=X;if(u<S4.front[0]-.05)return;
   ARC5.forEach((z,i)=>{const v=u-z.t;if(v>0&&v<.7)eclats(c,z.x,z.y,v,4,['#2a1f13','#3a2c1a','#46513c'],170,500+i,z.y+6,700)});
   /* elle se cabre devant lui, plus haute que lui, hésite devant la flamme, puis plonge */
   const k=vif(fen(u,...S4.cabre))*(1-lis(fen(u,...S4.plonge)));if(k>.01){const f=lis(fen(u,12.3,12.6)),pl=lis(fen(u,...S4.plonge));for(const [dx,H,e,sd]of[[46,230,20,21],[0,330,32,7],[92,165,15,33]]){const P=[],n=14;for(let j=0;j<=n;j++){const q=j/n;P.push([330+dx+16*Math.sin(q*3.6+dx+u*2.4)*(.4+q)+k*(H*.2)*Math.sin(q*Math.PI)-k*(H*.42)*q*q*q*(1-.55*f)+30*pl*q,GY+16-H*k*Math.sin(Math.min(1,q*1.12)*1.5)+H*.3*Math.max(0,q-.72)*q*2.4*(1-f*.45)])}
-      el(322+dx,GY+8,e*2.1,6,'rgba(4,6,3,.5)');c.save();c.beginPath();c.rect(100,0,700,GY+11);c.clip();LB.matiere.ronce(c,P,e*.66,{w1:e*.09,ton:RAC5,seed:sd,nu2:1});c.restore()}
+      c.fillStyle='rgba(4,6,3,.5)';c.beginPath();c.ellipse(322+dx,GY+8,e*2.1,6,0,0,TAU);c.fill();c.save();c.beginPath();c.rect(100,0,700,GY+11);c.clip();LB.matiere.ronce(c,P,e*.66,{w1:e*.09,ton:RAC5,seed:sd,nu2:1});c.restore()}
     fente5(c,350,GY+11,58,1.2)}};
 /* les mêmes fentes et dalles retournées, une fois la charge passée : elles restent jusqu'au bout du chapitre */
 const marques5=c=>{for(const z of ARC5)fente5(c,z.x,z.y+3,z.w*1.05,1);fente5(c,350,GY+11,58,1.2);DAL5.forEach(z=>dalle5(c,z,99))};

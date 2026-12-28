@@ -43,7 +43,10 @@ function vill(c,x,y,s,t,o){o=o||{};const k=(o.k||0)%3,R=o.gris?gris(k,o.gris):V[
     DV.bois(c,[[...at(0,0),7.6*e+1],[...at(.3,6*e),6.4*e+.6],[...at(.62,-4*e),4.4*e+.4],[...at(.86,5*e),2.6*e],[...at(1,11*e),.8]],11,T,{seed:20+i,rim:.8,vei:2,w:1,s:1});
     if(e>.55){const z=(e-.55)/.45;DV.bois(c,[[...at(.58,-3*e),3.4],[...at(.58+.14*z,-9*z),2.4],[...at(.58+.26*z,-19*z),.7]],7,T,{seed:40+i,rim:.7,vei:0,w:.9,s:1})}})}
   /* pan arrière du manteau, en retard sur le pas */
-  if(Z_){c.save();c.beginPath();c.rect(-90,-170,180,136);c.clip();bas();c.restore()}else bas();
+  if(Z_){c.save();c.beginPath();c.rect(-90,-170,180,136);c.clip();bas();c.restore();
+    /* à genoux et penché : la robe suit le dos, s'arrondit aux reins et retombe sur les talons (le buste ne pivote plus d'une pièce sur la jupe) */
+    const q=clp(ZK*1.4,0,1)*clp(ZL/.55,0,1);if(q>.04){const m=(a,b)=>Zi([lerp(a[0],b[0],q),lerp(a[1],b[1],q)]),H=[14,-28],A=[17,-59],B1=[21.5,-38],C1=m(H,[32,-20]),D=m(H,[37,-12]),E1=m(H,[35.6,-5.4]),Z=gam(R);f(c,[A,[...B1,...C1],[...D,...E1],m(H,[24,-4.6]),[...m(H,[16,-14]),...m(H,[2,-26])]],R[1]);
+      f(c,[A,[...B1,...C1],[...D,...E1],m(H,[31,-5]),[...m(H,[30,-16]),...m(H,[22,-28])],[...m(H,[14,-36]),...A]],Z[3]);for(const[a,b,d]of[[[8,-37],[20,-27],[23,-5.4]],[[13,-37],[26,-26],[28,-5.4]]])tr(c,[m(H,a),[...m(H,b),...m(H,d)]],Z[0],1.1*q);tr(c,[A,[...B1,...C1],[...D,...E1]],RIM(.7),1.3)}}else bas();
   /* bras du fond */
   tr(c,[[-3,-66],[-14,-55],[G[0]+7,G[1]+4]],R[1],8);
   /* bougie dans sa coupelle */

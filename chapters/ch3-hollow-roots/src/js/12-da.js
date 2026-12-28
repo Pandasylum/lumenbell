@@ -47,8 +47,8 @@ const DEC=(()=>{
     c.strokeStyle='#d6cb8c';c.lineWidth=3;c.beginPath();c.moveTo(-62,102);c.lineTo(62,102);c.stroke();
     c.fillStyle='#4a4422';c.beginPath();c.arc(bx,by+4,8,0,6.2832);c.fill();c.fillStyle='#a39348';c.beginPath();c.arc(bx+2.5,by+1.5,3.2,0,6.2832);c.fill();
     c.restore();
-    /* sonnerie : ondes fines autour de la cloche seulement */
-    for(const u of ag)for(let i=0;i<2;i++){const q=(u-i*.2)/1;if(q>0&&q<1){c.strokeStyle='rgba(226,220,160,'+(.7*(1-q))+')';c.lineWidth=1.2;c.beginPath();c.ellipse(p[0],p[1]+BL.dy+12,22+q*40,30+q*50,0,0,6.2832);c.stroke()}}}
+    /* sonnerie : l'onde commune, autour de la cloche seulement */
+    for(const u of ag)for(let i=0;i<2;i++){const q=(u-i*.2)/1;if(q>0&&q<1)LB.matiere.cercle(c,p[0],p[1]+BL.dy+12,22+q*40,30+q*50,q,7,'or',i)}}
   return{bell2,draw:(c,t,o)=>DV.draw(c,t,o),front:c=>DV.front(c),warm,ringBell:a=>{if(LB.prep.actif())return;BRG.ages=a;BRG.ts=performance.now();DV.ring(a)},RIM,MOON,TX,TP,envol:t=>DV.envol(t)};
 })();
 function decor(x,W,H,t,o){return DEC.draw(x,t,o)}
