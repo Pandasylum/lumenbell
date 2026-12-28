@@ -23,7 +23,7 @@ window.__A=(()=>{
   sorts.find(s=>s[0]==='boule')[5]=()=>tire([.1],()=>{R.healed=true;R.rage=0;R.bombe=0;rLaunch('whip')});
   /* Les gestes du Colosse sont dessinés sur les temps du jeu : ils sont étirés pour suivre un temps changé. Le fil qui applique le changement recale le dessin de la même façon. */
   const B0=JSON.parse(JSON.stringify(T)),DU={windup:['windup'],strike:['strike'],rewind:['rewind'],rebound:['rebound'],stagger:['stagger'],release:['release'],sw1w:['sw1w'],sw1:['sw1'],swgap:['swgap'],sw2w:['sw2w'],sw2:['sw2'],swrec:['swrec'],orb:['cast','orb'],fl_in:['fli'],fl_out:['flo'],fl_rec:['flrec'],fl_stab:['dash','coup'],fy_roar:['fyr'],fy_gap:['fyg'],fy_t:['fyt'],fy_j:['fyj'],rk_t:['rkt'],rk_j:['rkj'],fy_cast:['ringAt','anneau'],fy_fail:['fyfail']};
-  window.__PONT=(f,b)=>{const d=DU[b.s],v=T,w={};if(d){const a=d.reduce((s,k)=>s+B0[k],0),c=d.reduce((s,k)=>s+T[k],0);if(a!==c)b=Object.assign({},b,{t:b.t*a/c})}
+  window.__PONT=(f,b)=>{const d=DU[b.s],v=T,w={};if(d){const a=d.reduce((s,k)=>s+B0[k],0),c=d.reduce((s,k)=>s+T[k],0);if(a>0&&c>0&&a!==c)b=Object.assign({},b,{t:b.t*a/c})}
     for(const k of Object.keys(B0))if(typeof v[k]==='number'){w[k]=v[k];v[k]=B0[k]}try{return f(b)}finally{for(const k in w)v[k]=w[k]}};
   const H0={wings:QA.wings,rocks:QA.rocks,waves:RATK.waves},HB={};for(const k in H0)HB[k]=H0[k].hits.map(h=>h.at);
   window.__GESTE=(ph,r)=>{const a=ph===2?Q.atk:ph===3?R.atk:null;if(!r||!a||!HB[a.kind]||Q&&a.hits.some(h=>h.k==='tail'&&a.t>=h.at-.6))return r;const L=a.hits.filter(h=>!h.pre&&!h.flap&&['wave','rock'].includes(h.k)).map(h=>h.at-(a.off||0)),B=HB[a.kind];let x=0,y=0;
