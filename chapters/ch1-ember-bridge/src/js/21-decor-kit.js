@@ -24,7 +24,7 @@ const T={
     drip:[[556,112,6.5,0],[704,104,9,2.2],[1098,150,7.5,4.1]],  /* x, y de la pointe, période (s), décalage */
     cart:{every:26,dur:15}},
   p3:{sway:{a:.03,f:.9,a2:.012,f2:1.7},
-    clap:{lag:.2,gain:1.7,max:.5,len:44,idle:.05},                          /* battant : retard (s), ampleur, butée (rad), longueur, souffle du vent */
+    clap:{pre:.08,vol:.2,f:5.2,idle:.1},                          /* battant : retard (s), ampleur, butée (rad), longueur, souffle du vent */
     clouds:[[72,300,5,.8,0],[176,400,3,.96,1]],                            /* y, largeur, vitesse (px/s), opacité, sprite */
     crows:[{x:68,y:342,s:1.15},{x:137,y:341,s:.9},{x:306,y:101,s:.7}],crow:{out:1.5,away:5.2,back:1.3},
     wisps:[[372,180,70,.2],[398,260,96,.16],[436,220,84,.18]],
