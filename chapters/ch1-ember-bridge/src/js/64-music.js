@@ -96,6 +96,7 @@ function musTick(){
   sceneTick();   /* groupes de sons de la scène, avant tout (la page a pu s'ouvrir sur une scène par URL, sans contexte audio encore) */
   if(musKind())LB.scene.tais();   /* le combat, le menu ou le final chantent : la musique de scène s'efface */
   const ac0=LB.audio.ctx;if(!ac0)return; /* pas de contexte audio */
+  if(LB.audio.held)return;   /* pause : le contexte est suspendu, la piste reste en place (LB.audio.hold) */
   const off=document.hidden||!LB.audio.sound;
   if(off||paused||!R||!menuEl.hidden)ACCORD.stop();
   if(off&&MUS.ctx===ac0&&MUS.cur===null)return; /* sortie rapide : déjà en silence (onglet masqué ou son coupé) ; la bascule vers le silence se fait une fois par le chemin normal, la reprise repart de zéro comme avant */

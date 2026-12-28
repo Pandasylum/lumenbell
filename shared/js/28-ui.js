@@ -402,6 +402,8 @@ LB.pause=(()=>{
     h=hh||{};if(ov)return ov;
     ov=LB.ui.mk('div',{class:'ov',id:'pause',hidden:''},'<div class="card"><p class="eyebrow">Pause</p><h2 id="pTitle">Fight paused</h2><p id="pBody" hidden></p><button class="btn" id="pResume" type="button">Resume</button><button class="btn ghost" id="pRetry" type="button">Retry</button><button class="btn ghost" id="pOpt" type="button" aria-haspopup="dialog">Options</button><button class="btn ghost" id="pMenu" type="button">Menu</button><button class="btn" id="pLeave" type="button" hidden>Leave</button><button class="btn ghost" id="pStay" type="button" hidden>Stay</button></div>');
     LB.fx.glide(ov);stage.insertBefore(ov,after?after.nextSibling:null);
+    /* le son s'arrête avec la carte et reprend quand elle se ferme, par quelque chemin que ce soit (Reprendre, Réessayer, Quitter) */
+    new MutationObserver(()=>LB.audio.hold(!ov.hidden)).observe(ov,{attributes:true,attributeFilter:['hidden']});
     q('#pResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
     /* Réessayer passe par le bouton du chapitre (caché au PC) ; s'il demande une confirmation (Épreuve : « Abandonner ? »), son libellé est repris ici */
     const rb=document.getElementById('retryBtn');q('#pRetry').addEventListener('click',()=>{if(rb)rb.click()});if(rb)new MutationObserver(lang).observe(rb,{childList:true,characterData:true,subtree:true});
