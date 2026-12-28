@@ -6940,7 +6940,8 @@ const SPELLS={
   procession(dk){const c=P1.rage2,o=[];for(let i=0;i<c.n;i++){const h=i===c.hid;o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:c.at*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
 };
 function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P1.guard.hard:P1.guard.normal,items=[];let prev=null,minSp=1e9;
-  for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'));sp.nm=nm;
+  let fouets=0;
+  for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'&&(dk!=='hard'||!fouets++)));sp.nm=nm;
     const first=Math.min(...sp.th.map(x=>x.dt-(S.ph===3&&x.g==='pass'?x.w:0))),last=Math.max(...sp.th.map(x=>x.dt));let start=0;
     if(prev){const vv=prev.kind==='vill'&&sp.kind==='vill',mixed=(prev.kind==='vill')!==(sp.kind==='vill');
       start=Math.max(prev.start,ceilG(prev.last+(vv?P1.gap:Math.max(fl,mixed?gd:0))-first))}
@@ -8997,7 +8998,7 @@ Object.assign(SPELLS,{
   marcheur(dk){const c=P2.marcheur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P2.gap*(i+1),lead:P2.walk,i})}return{th:o,kind:'vill',cn:'liens'}},
   vfinal(dk){return{th:[{k:'vill',g:'rel',dt:P2.gap,lead:P2.walk,i:0}],kind:'vill',cn:'onde'}},
   fouet(dk,fin){   
-    const c=P2.fouet;return{th:c.hit.slice(0,fin&&dk==='normal'?2:c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
+    const c=P2.fouet;return{th:c.hit.slice(0,fin?2:c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
   racine(dk){const c=P2.racine;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'racine',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'pluie'}},
   boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));c.contact.forEach((t,j)=>o.push({k:'ball',g:'rel',dt:t,lead:t,j,vtx:1,from:t-c.tenue[dk],sig:TENIR.sig}));
     if(dk==='hard')o.push({k:'trap',g:'tap',dt:c.trap,lead:c.trap});return{th:o,kind:'att',cn:'onde'}},

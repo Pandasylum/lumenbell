@@ -3,6 +3,8 @@ window.__A=(()=>{
   const FL=['easy','normal','hard'],H=['hard'],NH=['normal','hard'];let vu=null,n=0,force=null;
   LB.scene.joue=()=>false;
   const prete=()=>{for(let k=0;k<1500&&!(S.f||(S.g?S.g.pret:S.g3.pret));k++){gt+=1/60;avance(1/60)}},laisse=s=>{const K=Math.round(s*60);for(let k=0;k<K;k++){gt+=1/60;avance(1/60)}};
+  /* les tables qu'un sort imposé réécrit sont rendues avant le sort suivant */
+  const R0={...RANGS},S0={};for(const k in PARTIES)S0[k]=PARTIES[k].sorts;const rends=()=>{Object.assign(RANGS,R0);for(const k in S0)PARTIES[k].sorts=S0[k];window.__seul=0};
   const frere_=m=>()=>{window.__seul=1;for(const k of Object.keys(RANGS))RANGS[k]=[[m]];S.f.rang=0;S.f.tire=neufTir();S.f.tire.L=Array(50).fill([m]);S.suite=gt};
   const fig=(L,p)=>()=>{const G=S.g;G.part=p||1;G.rang=0;G.tire=neufTir();G.tire.L=Array(50).fill([...L]);suite()};
   const s3=k=>()=>{const G=S.g3;PARTIES[G.part].sorts=[[k]];G.tire=neufTir();lance3(SORTS3[k],0,mots3(SORTS3[k]),POIDS3[k])};
@@ -25,7 +27,7 @@ window.__A=(()=>{
   const suit=()=>{MOTS.L.hold=P1T.garde};
   return{sorts,phases:{1:'Les Frères de givre',2:'La Sentinelle',3:'Le Scribe','3.2':'Le Grand Blanc','3.3':'Le Grand Blanc avancé'},
     tables:{RECUP:[LB.RECUP,'shared/js/18-boss-diff.js'],'VTX4.TV':[VTX4.TV,'39-vortex.js'],TPS:[TPS,'06-tables.js'],P1T:[P1T,'21-p1-tables.js'],P2S:[P2S,'30-p2-tables.js'],P2F:[P2F,'30-p2-tables.js'],P2T:[P2T,'30-p2-tables.js'],P3T:[P3T,'40-p3-tables.js'],LEAD:[window.__P3.LEAD,'49-p3-scene.js'],TAIL:[window.__P3.TAIL,'49-p3-scene.js'],K:[window.__P3.K,'49-p3-scene.js']},apres:suit,
-    neuf(ph,dk){commence(dk,true);const k=Math.floor(ph);if(k>1)entre(k);if(k===3&&ph>3){reprend3();if(ph>3.25)partie3(3)}prete();combat();S.lecon=0;if(S.g3){S.g3.lecon=true;S.suite=1e9;S.g3.sg.len=1e9}else S.suite=1e9;L1=[];laisse(.5);if(S.g3)S.g3.sg.len=1e9},
+    neuf(ph,dk){rends();commence(dk,true);const k=Math.floor(ph);if(k>1)entre(k);if(k===3&&ph>3){reprend3();if(ph>3.25)partie3(3)}prete();combat();S.lecon=0;if(S.g3){S.g3.lecon=true;S.suite=1e9;S.g3.sg.len=1e9}else S.suite=1e9;L1=[];laisse(.5);if(S.g3)S.g3.sg.len=1e9},
     lance(s){this.vie();vu=null;s[5]();if(S.f){for(let k=0;k<600&&!(S.f.cur&&S.f.cur.L);k++){gt+=1/60;avance(1/60)}}else if(!S.g&&!S.g3)laisse(.02);vu=jeton();L1=[];n++},
     pas(){gt+=1/60;avance(1/60);const j=jeton();if(j&&j!==vu){vu=j;L1=[];n++}},
     tour:()=>n,t:()=>gt,
