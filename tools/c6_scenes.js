@@ -23,7 +23,7 @@ une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()&&LB.acce
 if(PL.includes(14)){const k=src.indexOf('if(t1<COUPE[14]){'),z=src.indexOf('return}',k);if(k<0||z<0)throw new Error('COUPE[14]');src=src.slice(0,k)+src.slice(z+7);
   for(const x of [".5*choc(t,A,.18)",".98*Math.pow(1-cl((t1-COUPE[14]-.03)/.6),1.6)"])une("voile(c,'#efe0ff',"+x,"voile(c,'#efe0ff',LB.access.voile()*"+x)}
 // la lumière qui avale l'image en ouvrant puis en quittant le tunnel (plan 10) : réglage « éclairs réduits »
-src=src.replace("voile(c,'#efe0ff',.97*Math.pow(","voile(c,'#efe0ff',LB.access.voile()*.97*Math.pow(").replace("voile(c,'#efe0ff',Math.max(.97*","voile(c,'#efe0ff',LB.access.voile()*Math.max(.97*");
+src=src.replace("voile(c,'#efe0ff',.6*Math.pow(","voile(c,'#efe0ff',LB.access.voile()*.6*Math.pow(").replace("voile(c,'#efe0ff',Math.max(.6*","voile(c,'#efe0ff',LB.access.voile()*Math.max(.6*");
 src=src.split("voile(c,'#efe0ff',.34*choc").join("voile(c,'#efe0ff',LB.access.voile()*.34*choc");
 src=matiere(src);
 // le village de l'intro : son « loin » porte le même nom que celui des plans de combat, et ferait garder toute la rue
