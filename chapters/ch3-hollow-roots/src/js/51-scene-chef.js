@@ -35,7 +35,7 @@ const tete5=u=>mel(640,296,Math.pow(fen(u,...S4.front),1.35));
 const ARC5=Array.from({length:11},(_,i)=>{const x=640-i*33;let a=S4.front[0],b=S4.front[1];for(let k=0;k<22;k++){const m=(a+b)/2;tete5(m)>x?a=m:b=m}return{x,t:a,h:34+34*hz(i,91)+i*3,w:26+15*hz(i,92),e:11+i*.9+5*hz(i,93),y:GY+4+(i%3)*9}});
 const DAL5=Array.from({length:26},(_,i)=>{const z=ARC5[Math.min(10,i*11/26|0)];return{x:z.x+(hz(i,95)-.5)*46,t:z.t+.02+.05*hz(i,96),vy:-210-190*hz(i,97),vx:(hz(i,98)-.62)*120,y:GY+2+hz(i,99)*26,r:7+9*hz(i,100),s:hz(i,101)*6}});
 /* un éclat de dalle : la pierre cassée commune (LB.pierre.vole), au ton du sol. En l'air il tourne ; à terre il se pose, son ombre dessous */
-let PI5=null;const pier5=()=>PI5||(PI5=(C=>({pal:[DV.mix(C.st[0],'#0b1c24',.42),DV.mix(C.st[1],C.st[0],.2),DV.mix(C.st[2],C.sol[0],.42)],lis:C.rim,nuit:'8,24,32'}))(DV.pal()));
+/* un ton par salle : la nuit du combat, le jour de la fin */const PI5=new Map(),pier5=()=>{const C=DV.pal();let o=PI5.get(C);if(!o)PI5.set(C,o=({pal:[DV.mix(C.st[0],'#0b1c24',.42),DV.mix(C.st[1],C.st[0],.2),DV.mix(C.st[2],C.sol[0],.42)],lis:C.rim,nuit:'8,24,32'}));return o};
 const dalle5=(c,z,u)=>{const v=u-z.t;if(v<0)return;const T=-2*z.vy/900,b=Math.min(v,T),q=fen(v,T,T+.25),x=z.x+z.vx*b+z.vx*.08*q,y=z.y+z.vy*b+450*b*b-5*Math.sin(q*Math.PI),r=z.r,h=n=>hz(Math.round(z.s*97),n),a=v<T?z.s+v*(z.vx>0?7:-8):(h(1)-.5)*.3;
   const e=v<T?.5:1;for(const[k,o]of[[1.5,.2],[1.05,.4]]){c.fillStyle='rgba(4,10,14,'+o*e+')';c.beginPath();c.ellipse(x-r*.1*k,z.y+r*.5,r*k,r*.22*k,0,0,TAU);c.fill()}LB.pierre.vole(c,(z.s*97|0),x,y,a,r*1.15,pier5())};
 /* la racine qui file dessous : la ronce commune, au ton de sa ramure */
