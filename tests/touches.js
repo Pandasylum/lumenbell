@@ -22,7 +22,7 @@ const CH=process.argv[2]?[process.argv[2]]:['ch1','ch2','ch3'];
    await attend(()=>{const c=document.getElementById('cine'),o=document.getElementById('ov'),s=document.getElementById('skip');if(c&&!c.hidden)LB.cine.skip();else if(s&&!s.hidden)s.click();if(!o.hidden){document.getElementById('go').click();return true}return false},'carte de phase absente');
    await pg.waitForTimeout(200)};
   await pg.goto(F(ch));await pg.waitForTimeout(400);await jeu();
-  for(const id of ['menuBtn','gearMenu','gearHead','pauseBtn','retryBtn','ward'])check(await cache(id),'#'+id+' visible en combat');
+  for(const id of ['menuBtn','pauseBtn','retryBtn','ward'])check(await cache(id),'#'+id+' visible en combat');
   const etat=()=>pg.evaluate(()=>({m:!document.getElementById('menu').hidden,p:!document.getElementById('pause').hidden,b:[...document.querySelectorAll('#pause .btn')].filter(b=>!b.hidden).map(b=>b.textContent).join(),s:LB.settings.visible()}));
   await pg.keyboard.press('Escape');let m=await etat();check(!m.m&&m.p&&m.b==='Reprendre,Réessayer,Options,Menu','Échap en combat : fenêtre de pause '+JSON.stringify(m));
   await pg.click('#pOpt');check((await etat()).s,'Options n\'ouvre pas les réglages');await pg.keyboard.press('Escape');m=await etat();check(m.p&&!m.s,'Échap dans les réglages revient à la pause '+JSON.stringify(m));

@@ -12,6 +12,8 @@ const kM=(m,z)=>Math.min(m,(LB.coarse?LB.CINE_T.kCoarse:LB.dpr)*(z||1.1)),sg=(t,
 /* cadre : z, x, y sont des pistes (CT4) ; jamais au-delà du dessin (les ailes de l'écran comprises) ; mouvements réduits : le plan entier, immobile */
 const cadre=(c,{z:Z,x:X,y:Y},t)=>{let z=Z(t),x=X(t),y=Y(t);const w=480/z,h=270/z;z=LB.motion.reduced()?1:z;D.cam(c,z,z<=1?480:Math.max(w,Math.min(960-w,x)),z<=1?270:Math.max(h,Math.min(540-h,y)))};
 /* rafale : la neige du sol file au ras du cadre ; a : force, v : couleur */
+/* un grand calque dont l'écran ne montre qu'une part : ne recopier que celle-là (ailes du téléphone comprises) */
+const coupe=(c,I,x,y,w,h)=>{const M=c.getTransform();if(M.b||M.c)return c.drawImage(I,x,y,w,h);const k=c.canvas.width/960,p=I.width/w,q=I.height/h,X=v=>(v*k-M.e)/M.a,Y=v=>(v*k-M.f)/M.d,x0=Math.max(0,Math.floor((X(-E)-x)*p)-1),x1=Math.min(I.width,Math.ceil((X(960+E)-x)*p)+1),y0=Math.max(0,Math.floor((Y(0)-y)*q)-1),y1=Math.min(I.height,Math.ceil((Y(540)-y)*q)+1);if(x1>x0&&y1>y0)c.drawImage(I,x0,y0,x1-x0,y1-y0,x+x0/p,y+y0/q,(x1-x0)/p,(y1-y0)/q)};
 const rafale=(c,t,a,y0,h,g)=>{if(a<=.02)return;const r=rn(g||91);for(let j=0;j<2;j++){c.fillStyle=j?'rgba(250,255,250,'+.75*a+')':'rgba(176,212,228,'+.6*a+')';c.beginPath();for(let i=0;i<26;i++){const v=330+r()*420,x=((r()*1500+t*v)%1500)-270,y=y0+r()*h+Math.sin(t*2+i)*5,l=26+r()*70,w=.8+r()*1.8;c.moveTo(x,y);c.quadraticCurveTo(x-l*.4,y-w*2,x-l,y+3);c.quadraticCurveTo(x-l*.4,y+w,x,y)}c.fill()}};
 /* bosse : de 0 à 0 depuis a, en d secondes, 1 au milieu */
 const bosse4=(t,a,d)=>Math.sin(Math.PI*avancee(t,a,d));
@@ -96,7 +98,7 @@ const pont4=()=>LB.cacheLayer(PL4+10,300,c=>{c.translate(PL4,70);const W0=-PL4,s
   rangs(c,p,[W0,0,PL4+6,46],9,18,(x,y)=>.42-y*.004,61,{bruit:.1});c.save();c.clip(p);c.strokeStyle=T('pierre',.86);c.lineWidth=2;for(let x=-50+4;x>W0-span;x-=span){const a=Math.min(4,x+span-15),b=x+9;c.beginPath();c.moveTo((a+b)/2,19);c.quadraticCurveTo((a+b)/2-(a-b)*.3,20,b+1,44);c.stroke()}c.restore();
   c.fillStyle=T('pierre',.66);c.fillRect(W0,-1,PL4+4,3);glacons(c,W0,2,4,13,63,7);
   /* garde-corps : balustres, main courante, neige */
-  for(let x=W0+3;x<0;x+=7){c.fillStyle=T('pierre',.3);c.fillRect(x,-13,3.2,13);c.fillStyle=T('pierre',.76);c.fillRect(x+2.2,-13,1,13)}c.fillStyle=T('pierre',.44);c.fillRect(W0,-16.5,PL4+3,4);c.fillStyle=T('pierre',.1);c.fillRect(W0,-12.6,PL4+3,1);for(let x=W0;x<0;x+=70)neige(c,x,Math.min(2,x+78),-16,4,x,1);
+  for(let x=W0+3;x<0;x+=7){c.fillStyle=T('pierre',.3);c.fillRect(x,-13,3.2,13);c.fillStyle=T('pierre',.46+.14*((x*5&3)/3));c.fillRect(x+2.2,-12.4+(x*3&3)*.8,1,8.6+(x&3))}c.fillStyle=T('pierre',.44);c.fillRect(W0,-16.5,PL4+3,4);c.fillStyle=T('pierre',.1);c.fillRect(W0,-12.6,PL4+3,1);for(let x=W0;x<0;x+=70)neige(c,x,Math.min(2,x+78),-16,4,x,1);
   for(let i=0;i<5;i++){const x=-40-i*122;c.save();c.translate(x-62,-14);c.scale(.36,.36);P1D.garde(c,0,0,i===2,300+i);c.restore();
     c.save();c.translate(x,1);c.scale(.17,.17);c.translate(0,-436);lampe4(c);c.restore()}
   c.save();c.globalCompositeOperation='source-atop';voile(c,60,230,'#86b9cf',0,1,W0,10);c.restore()},{jet:true,k:kM(1.4)});
@@ -115,7 +117,7 @@ const falaise5=()=>LB.cacheLayer(440,250,c=>{c.translate(E,-314);const r=rn(23),
   B4(c,null,[-180,340,400,230],60,T('neige',.95,.2),25,-.12,70,7);B4(c,null,[-180,360,400,210],60,T('neige',.05,.16),27,-.2,64,8);
   /* la route : elle sort du pont et s'élargit vers nous */
   c.fillStyle=T('neige',.3,.55);c.fill(new Path2D('M-190 566C-120 470 10 390 198 342L208 347C120 392 30 460 -4 566Z'));c.fillStyle=T('neige',.62,.8);c.fill(new Path2D('M-128 566C-72 476 50 396 201 344C104 398 20 470 -42 566Z'));
-  for(const P of [[[-190,566],[-110,458],[30,384],[198,342]],[[-4,566],[24,468],[104,396],[208,347]]]){ligne(c,P.map(p=>[p[0]+4,p[1]+4]),T('neige',.22,.6),6);ligne(c,P,T('neige',1,.85),3)}
+  for(const P of [[[-190,566],[-110,458],[30,384],[198,342]],[[-4,566],[24,468],[104,396],[208,347]]]){ligne(c,P.map(p=>[p[0]+5,p[1]+5]),T('neige',.2,.26),11);ligne(c,P.map(p=>[p[0]+3,p[1]+3]),T('neige',.22,.34),5);ligne(c,P,T('neige',1,.34),4.6)}
   for(const [x,y,w] of [[66,470,46],[128,410,34],[92,512,44],[-60,400,60]]){lisse(c,[[x-w,y],[x-w*.4,y-w*.16],[x+w*.3,y-w*.13],[x+w,y+2],[x+w*.2,y+w*.05]],1);c.fillStyle=T('neige',.92,.7);c.fill();lisse(c,[[x-w,y+2],[x-w*.2,y+w*.04],[x+w,y+3],[x+w*.2,y+w*.16]],1);c.fillStyle=T('neige',.14,.4);c.fill()}
   /* le long du bord, la neige s'arrondit avant de tomber : un pli d'ombre douce, de plus en plus large vers nous */
   for(const [d,v,a] of [[1,.98,.8],[.45,.55,.5]]){c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=B.length-1;i>=0;i--){const p=B[i],w=(p[1]-332)*.085*d*(1+.35*Math.sin(i*.9));c.lineTo(p[0]-w,p[1]+w*.2)}c.closePath();c.fillStyle=T('neige',v,a);c.fill()}c.restore();
@@ -128,9 +130,9 @@ const falaise5=()=>LB.cacheLayer(440,250,c=>{c.translate(E,-314);const r=rn(23),
 const brume5=(c,t)=>{c.save();c.beginPath();c.moveTo(1150,337);for(const p of BORD5)c.lineTo(p[0]+(p[1]-337)*.02,p[1]+(p[1]-337)*.12+6);c.lineTo(1150,590);c.clip();c.drawImage(Q.m1,-E-220+Math.sin(t*.09)*26,446,1560,150);c.restore()};
 /* borne de la route : fût de pierre taillé, chapeau de neige, bourrelet au pied */
 function borne4(c,x,y,s,i){c.save();c.translate(x,y);c.scale(s,s);c.rotate([-.05,.06,.02][i%3]);c.fillStyle=T('neige',.1,.4);c.beginPath();c.moveTo(-5,0);c.quadraticCurveTo(-26,8,-40,18);c.quadraticCurveTo(-16,14,5,2);c.fill();
-  poly(c,[[-5,2],[-4.4,-27],[0,-31],[4.4,-27],[5,2]],T('pierre',.24));poly(c,[[.8,2],[.6,-30],[4.4,-27],[5,2]],T('pierre',.72));c.fillStyle=T('pierre',.05);c.fillRect(-2.6,-22,3,8);brise(c,[[4.4,-27],[5,2]],T('neige',1),.8);neige(c,-5.4,5.6,-28,6,i,1);neige(c,-13,14,2,7,i+5,1);c.restore()}
+  {/* trois assises, deux faces ; la niche est creusée, son fond au noir */const q=LB.vol.rn(i*7+3);poly(c,[[-5.4,2],[-4.8,-27],[0,-31],[4.8,-27],[5.4,2]],T('pierre',.04));for(let j=0;j<3;j++){const a=2-j*9.8,b=a-9.3;K4.bloc(c,(u,v)=>[lp(-5+.1*j,1.7,u),lp(a,b,v)],24,34,.27+.05*(q()-.5),q,1);K4.bloc(c,(u,v)=>[lp(2.1,5.1-.12*j,u),lp(a,b,v)-.6*u],12,34,.6+.07*(q()-.5),q,1)}poly(c,[[-4.6,-27.4],[1.8,-27.4],[0,-31]],T('pierre',.3));poly(c,[[1.8,-27.4],[4.8,-27.6],[0,-31]],T('pierre',.74));poly(c,[[-3.4,-13],[-3.4,-21],[-1.7,-23],[0,-21],[0,-13]],T('pierre',.03));poly(c,[[-.7,-13.4],[-.7,-21.4],[0,-20.6],[0,-13]],T('pierre',.5));poly(c,[[-3.8,-13],[.4,-13],[.4,-12],[-3.8,-12]],T('pierre',.56))}brise(c,[[4.4,-27],[5,2]],T('neige',1),.8);neige(c,-5.4,5.6,-28,6,i,1);neige(c,-13,14,2,7,i+5,1);c.restore()}
 /* mer de nuages : deux rangs en volume */
-const mer4=(s,z,b)=>LB.cacheLayer(1560,200,c=>V.nuee(c,{w:1560,h:200,z,R:['#2f689b','#4d8bb4','#7bb2cb','#aed6dc','#dff0e4','#fbfcee'],seed:s,lx:860,larg:760,b,dos:3}),{jet:true,k:kM(1)});
+const mer4=(s,z,b)=>LB.cacheLayer(1560,200,c=>V.houle(c,{x0:0,x1:1560,y:200*b+z*.72,h:z*1.35,rangs:3,R:['#1d4f84','#3a78a8','#6aa5c4','#a2cdd8','#dcefe6','#fbfcee'],seed:s,lx:860,larg:560}),{jet:true,k:kM(1)});
 /* ciel, cimes et nuages de la phase I, sans les tours basses */
 function dehors(c,t,o){o=o||{};const q=P1D.Q;{const X=K4.E+24;c.drawImage(q.ciel,-X,0,960+2*X,400)}   /* un peu plus large que l'écran : la caméra glisse de 20 */
   ;{const r=rn(77);c.fillStyle='#f4fbf0';for(let i=0;i<16;i++){const x=-E+r()*1300,y=r()*r()*150,f=.5+r()*1.3;c.globalAlpha=.15+.6*(.5+.5*Math.sin(t*f+i*2.1));c.fillRect(x,y,2,2)}c.globalAlpha=1}
@@ -141,13 +143,13 @@ const VG={tu:false},vig4=c=>{if(!VG.tu)c.drawImage(P1D.Q.vig,-K4.E,0,960+2*K4.E,
 /* le pont, de la porte jusqu'à lg unités de là */
 function pontVers(c,tx,tby,ts,lg_,I){const im=I||Q.pont,k=im.width/(PL4+10),x0=PL4-lg_;c.drawImage(im,x0*k,0,(lg_+10)*k,im.height,tx-(lg_+24)*ts,tby-69*ts,(lg_+10)*ts,300*ts)}
 /* le plan de la tour (intro 1, outro 3) ; rime : givre qui monte, de 0 à 1 */
-function planTour(c,t,rime){const [tx,tby,ts]=CT4.i1.tw,q=Q;dehors(c,t,{dy:-8});c.drawImage(q.m1,-E-40-((t*3)%60),tby+18,1560,150);
+function planTour(c,t,rime){const [tx,tby,ts]=CT4.i1.tw,q=Q;dehors(c,t,{dy:-8});coupe(c,q.m1,-E-40-((t*3)%60),tby+18,1560,150);
   c.drawImage(q.pit,tx-150*ts,tby-14*ts,300*ts,240*ts);pontVers(c,tx,tby,ts,300);
   const im=I=>c.drawImage(I,tx-100*ts,tby-392*ts,200*ts,420*ts);im(q.t4z);
   if(rime>0){const y=lp(tby+22,tby-392*ts,rime),F=[];for(let i=0;i<=14;i++){const u=i/14*2-1;F.push([tx+u*66,y+(i%2?-9-((i*7)%5)*3.4:7)+Math.abs(u)*16])}c.save();c.beginPath();c.moveTo(tx-90,tby+30);c.lineTo(tx-90,F[0][1]);F.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(tx+90,F[14][1]);c.lineTo(tx+90,tby+30);c.clip();im(q.t4g);c.restore();
     /* le front : pointes de givre qui poussent, poudre qui tombe */
     if(rime<.985){const w=rime<.42?27:rime<.72?21:lp(24,3,(rime-.72)/.28);for(let i=0;i<7;i++){const u=i/6*2-1,g=.5+.5*Math.sin(t*5+i*2.3);cristal(c,tx+u*w*.94,y+4+Math.abs(u)*5,u*.8+Math.sin(i*5)*.2,(9+9*g)*(1-.3*Math.abs(u)),2.4,.1)}const r=rn(5);c.fillStyle=T('neige',1,.85);c.beginPath();for(let i=0;i<14;i++){const k=(t*.8+r())%1,x=tx+(r()-.5)*w*2.4,yy=y+k*46,z=1.5*(1-k);c.moveTo(x+z,yy);c.arc(x,yy,z,0,TAU)}c.fill()}}
-  c.drawImage(q.m2,-E-90+Math.sin(t*.06)*40,tby+58,1560,190);c.drawImage(q.fal,-E,314,440,250);brume5(c,t)}
+  coupe(c,q.m2,-E-90+Math.sin(t*.06)*40,tby+58,1560,190);c.drawImage(q.fal,-E,314,440,250);brume5(c,t)}
 /* la même pièce à contre-jour : la nuit la refroidit sans l'aplatir, la neige reste bleue et garde ses ombres */const froid4=(I,w,h,k)=>LB.cacheLayer(w,h,c=>{c.drawImage(I,0,0,w,h);c.globalCompositeOperation='multiply';c.fillStyle='#7f9fd2';c.fillRect(0,0,w,h);c.globalCompositeOperation='destination-in';c.drawImage(I,0,0,w,h)},{jet:true,k});
 piece('t4c',()=>froid4(Q.t4z,200,420,kM(2.2,2.3)),['i1','o3']);piece('pontC',()=>froid4(Q.pont,PL4+10,300,kM(1.4)),['i1','o3']);
 piece('t4',()=>tourIV(0),['i4']);piece('t4z',()=>tourIV(0,2.3),['i1','o3']);piece('t4g',()=>tourIV(1,2.3),['o3']);piece('pit',piton4,['i1','i4','o3']);piece('pont',pont4,['i1','i4','o3']);piece('fal',falaise5,['i1','o3']);piece('m1',()=>mer4(12,26,.26),['i1','i4','o3']);piece('m2',()=>mer4(31,40,.34),['i1','o3']);
@@ -168,4 +170,4 @@ const fanal=(flamme)=>LB.cacheLayer(96,150,c=>{c.translate(48,34);const f=v=>T('
   for(const [P,v] of [[[[-24,24],[-14,24],[-20,60],[-23,58]],.72],[[[8,24],[24,24],[21,52],[12,40]],.92],[[[12,60],[21,58],[20,84],[8,84]],.78],[[[-20,66],[-10,58],[-8,84],[-21,84]],.5]])poly(c,P,T('glace',v,.62));brise(c,[[-24,40],[-12,52],[-18,70],[-6,84]],T('glace',1,.75),1.1);brise(c,[[24,30],[12,46],[18,62],[8,82]],T('glace',1,.85),1.1);
   for(const [a,b] of [[-27,-23],[0,0],[27,23]]){brise(c,[[a,20],[b,88]],f(.12),4.4);brise(c,[[a+1.4,20],[b+1.4,88]],f(a<0?.5:.86),1.1)}poly(c,[[-30,88],[30,88],[25,99],[-25,99]],f(.2));poly(c,[[4,88],[30,88],[25,99],[4,99]],f(.5));c.fillStyle=f(.9);c.fillRect(-30,87,60,1.8);neige(c,-28,28,13,8,5,1);glacons(c,-26,26,99,15,7,6);glacons(c,-31,31,20,17,9,7)},{jet:true,k:kM(1.6)});
 piece('fmort',()=>fanal(0),['o1']);
-return{lampe4,cadre,rafale,bosse4,fanal,E,Q,piece,prepare,plan,kM,sg,PT,EN,ecrit,dehors,vig4,VG,planTour,pontVers,B4,FX,D}})();
+return{lampe4,cadre,rafale,coupe,bosse4,fanal,E,Q,piece,prepare,plan,kM,sg,PT,EN,ecrit,dehors,vig4,VG,planTour,pontVers,B4,FX,D}})();

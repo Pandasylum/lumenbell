@@ -23,14 +23,11 @@ function fdBrin(c,x,y,a,l){const col='#4c2c50',hi='rgba(255,170,124,.75)',pas=23
 function fdRebordAnim(t){
   ctx.save();ctx.translate(0,QFLOOR-592*FD.ZW);ctx.scale(FD.ZW,FD.ZW);
   const s=Math.sin(t*1.1)*4;
-  ctx.strokeStyle='#14070f';ctx.lineWidth=15;ctx.beginPath();ctx.arc(74,350,19,0,6.283);ctx.stroke();ctx.strokeStyle='#7a4656';ctx.lineWidth=9;ctx.stroke();
   fdChaine(ctx,[[74,366],[70,412],[82+s*.5,444],[88+s,486]],7,14,'#7a4a5e','#f0b49a');fdRompu(ctx,89+s,506,15,Math.PI/2+.1,9);
   fdChaine(ctx,[[30,590],[52,578],[70,598],[104,590]],5,12,'#6a3e52','#e0a08a');fdRompu(ctx,40,574,25,-.5,13);
   /* petite lanterne orange à côté de la chaîne : faible, pulsation lente */
   const p=.5+.5*Math.sin(t*6.283*.35);colGlow(ctx,132,572,52+10*p,'255,122,42',.34+.24*p);
-  ctx.translate(132,574);ctx.scale(1.35,1.35);ctx.translate(-438,-578);
-  fdP(ctx,[[430,568],[446,568],[443,590],[433,590]],'rgb('+(200+40*p|0)+','+(96+28*p|0)+',34)');fdP(ctx,[[427,563],[438,555],[449,563],[449,568],[427,568]],'#2a141c');fdP(ctx,[[430,590],[446,590],[448,595],[428,595]],'#2a141c');
-  ctx.strokeStyle='#2a141c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(434,568);ctx.lineTo(435,590);ctx.moveTo(442,568);ctx.lineTo(441,590);ctx.stroke();
+  ctx.globalAlpha=.25+.45*p;fdP(ctx,[[122,592],[142,592],[143.4,567],[120.6,567]],'rgba(255,196,96,.5)');fdP(ctx,[[130,592],[134,592],[134.6,584],[132.3,575-3*p],[129.6,583]],'#fff6d0');ctx.globalAlpha=1;
   ctx.restore();
 }
 /* rocher lancé (phases II et III) : bloc de la pierre du Colosse, à facettes (face éclairée, face d'ombre, liseré chaud), veiné de braise quand il est brûlant ;
@@ -104,9 +101,7 @@ function fdAxe(c,K,x,y,a,l){const p=new Path2D();p.moveTo(-l,0);p.lineTo(l,0);c.
 function fdCrDraw(c,g){
   const X=g.X;
   /* chariot : à cheval sur le rail (galets sur la semelle haute, deux flasques devant la poutre), caisson sous la poutre où les câbles s'attachent */
-  [-40,40].forEach(d=>{fdRiv(c,X+d,92,9,'#2a1230');fdRiv(c,X+d,92,3,'#c8786a')});
-  fdR(c,X-56,98,112,6,'#4a2448');[-56,48].forEach(d=>{fdR(c,X+d,98,8,66,'#4a2448');fdR(c,X+d,98,3,66,FD_BORD)});
-  fdR(c,X-70,153,140,24,'#4a2448');fdR(c,X-70,153,140,5,FD_BORD);[-48,48].forEach(d=>{fdRiv(c,X+d,172,11,'#2a1230');fdRiv(c,X+d,172,4,'#c8786a')});
+  FDN.chariot(c,X);
   const K=LB.chaine.de(...FD_FONTE),bout=(a,b)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;return[(a[0]-b[0])/d,(a[1]-b[1])/d]};
   g.cab.forEach(([a,b,riv,patte])=>{const n=bout(a,b);fdLien(c,a,riv?[b[0]+n[0]*15,b[1]+n[1]*15]:b);if(!patte)fdAxe(c,K,a[0],a[1]-2,0,9)});
   if(g.cuve){const q=g.cuve;c.save();c.translate(q.C[0],q.C[1]);c.rotate(q.ang);c.scale(q.S,q.S);FDN.cuve(c,q.plein);c.restore()}
