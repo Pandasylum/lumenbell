@@ -672,8 +672,12 @@ const lame=(e,h)=>[[-e,F[0][1]],[0,F[0][1]-h],[e,F[0][1]],[e,F[1][1]],[0,F[1][1]
 function forge(c,x,y,k,T,o){o=o||{};const v=o.v==null?.56:o.v,e=o.e||1.45,D=ecart(e),I=ecart(-e),L=lame(e*.72,1.2);c.save();c.translate(x,y);c.scale(k,k);
   c.save();c.translate(.95,1.55);tour(D,I,(d,i)=>pan(c,[d[0],d[1],i[1],i[0]],T(.03,.75)));pan(c,L,T(.03,.7));c.restore();
   tour(D,I,(d,i,m,q)=>{pan(c,[d[0],d[1],m[1],m[0]],T(cl(v+q*.36)));pan(c,[m[0],m[1],i[1],i[0]],T(cl(v-q*.3)))});pan(c,[L[0],L[1],L[4],L[5]],T(cl(v+.26)));pan(c,[L[1],L[2],L[3],L[4]],T(cl(v-.2)));c.restore()}
+function grave(c,x,y,k,T,o){o=o||{};const v=o.v==null?.3:o.v,e=o.e||1.3,L=lame(e*.8,.9);c.save();c.translate(x,y);c.scale(k,k);
+  if(!o.flamme){const D=ecart(e),I=ecart(-e);tour(D,I,(d,i,m,q)=>{pan(c,[d[0],d[1],m[1],m[0]],T(cl(v-.16-q*.3)));pan(c,[m[0],m[1],i[1],i[0]],T(cl(v-.16+q*.3)))});
+    const l=ecart(e+.45);tour(l,D,(a,b,m,q)=>{if(q<-.3)pan(c,[a[0],a[1],b[1],b[0]],T(cl(v+.42),.85))})}
+  pan(c,[L[0],L[1],L[4],L[5]],T(cl(v-.27)));pan(c,[L[1],L[2],L[3],L[4]],T(cl(v+.14)));c.restore()}
 const trace=(c,k)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0]*k,p[1]*k):c.moveTo(p[0]*k,p[1]*k));c.closePath();c.moveTo(F[0][0]*k,F[0][1]*k);c.lineTo(F[1][0]*k,F[1][1]*k)};
-return{P,F,de,forge,trace}})();
+return{P,F,de,forge,grave,trace}})();
 LB.mains=(()=>{
   const TONS={'':{bord:'#6f4438',ombre:'#a87a5c',peau:'#d9b08a',jour:'#f0cda4'}},K=.55,PI=Math.PI,cl=x=>x<0?0:x>1?1:x;
   const YD=[7.2,2.5,-2.6,-7.4],LD=[1,1.13,1.06,.86];
