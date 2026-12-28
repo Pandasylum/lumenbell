@@ -8660,6 +8660,8 @@ const RAM={};
   LB.mains.ton('chef',{plat:1,ombre:C.ec[2],peau:C.ec[3],jour:C.ec[4]});
   const fist=loin=>c=>{c.save();c.scale(2.55,2.55);LB.mains.prise(c,[0,0],0,null,{ton:'chef',mir:1,loin});c.restore();
     if(!loin)for(const [d,a,w]of[['M-7 21C-9 13 -8 6 -10 0',.6,1.5],['M1 22C-1 14 2 8 0 -1',.55,1.3],['M8 20C6 13 9 7 7 1',.5,1.2]]){st(c,d,'rgba(20,10,5,'+a+')',w)}};
+  const poignet=(c,a,h,e)=>{const x=(e[0]-h[0])*Math.cos(a)+(e[1]-h[1])*Math.sin(a),y=(e[1]-h[1])*Math.cos(a)-(e[0]-h[0])*Math.sin(a),d=Math.atan2(x,Math.abs(y)),k=cl((Math.abs(d)-.7)/.8);
+    c.rotate(a);c.scale(1,y<0?-1:1);c.rotate(-Math.sign(d)*1.45*k*k*(3-2*k))};
   const torso=c=>{const E=C.ec;
     pi(c,'M-40 -116C-20 -126 24 -126 44 -112C54 -94 52 -66 46 -44C42 -24 42 -6 46 12C30 20 -24 22 -42 14C-40 -8 -36 -26 -40 -48C-48 -70 -50 -96 -40 -116Z',E[0],[['M16 -124C34 -122 44 -118 46 -108C54 -90 52 -66 46 -44C42 -24 42 -6 46 12L18 16C14 -20 24 -70 16 -124Z','#0c0807']],null);
     const R=(p,w)=>({P:spl(p,8),w:u=>w*(.7+.5*Math.sin(Math.min(1,u*1.15)*3))});
@@ -8902,7 +8904,7 @@ RAM.chef=(c,o,I)=>{CB.set(o.brk);X=c;HZ=0;c.lineCap=c.lineJoin='round';
     if(St)RAM.staff(c,butt,St.a,t,rg,St.swing||0,B);
     seg(c,...CB.v('faN',[-22,-32,112,64],foArm(0)),eN,hN,FA);rimS(c,eN,hN,16,8,.45,.45);
     c.save();c.translate(eN[0],eN[1]);c.rotate(Math.atan2(eN[1]-(sN[1]+hN[1])/2,eN[0]-(sN[0]+hN[0])/2));bake(c,'elN',[-30,-26,76,52],knob(0,.86));c.restore();
-    if(St&&!St.free){c.save();c.translate(hN[0],hN[1]);c.rotate(St.a);bake(c,'fist',[-32,-28,64,56],fist(0));c.restore();if(o.gF){c.save();c.translate(hF[0],hF[1]);c.rotate(St.a);c.scale(.94,.94);bake(c,'fistF',[-32,-28,64,56],fist(1));c.restore()}}
+    if(St&&!St.free){c.save();c.translate(hN[0],hN[1]);poignet(c,St.a,hN,eN);bake(c,'fist',[-32,-28,64,56],fist(0));c.restore();if(o.gF){c.save();c.translate(hF[0],hF[1]);poignet(c,St.a,hF,eF);c.scale(.94,.94);bake(c,'fistF',[-32,-28,64,56],fist(1));c.restore()}}
     else griffe(c,hN,Math.atan2((o.dN||[-.4,1])[1],(o.dN||[-.4,1])[0])*.6+Math.atan2(hN[1]-eN[1],hN[0]-eN[0])*.4,.6,1.15,0);
     if(rg>.3){const V=new Path2D();V.moveTo(sN[0],sN[1]);V.quadraticCurveTo(eN[0]-4,eN[1]-14,eN[0],eN[1]);V.lineTo(mixn(eN[0],hN[0],.8),mixn(eN[1],hN[1],.8));seve(c,V,rg*(.35+.45*B),1.5)}
     c.save();c.translate(hip[0],hip[1]);c.rotate(-lean);c.translate(0,br2*1.6);
