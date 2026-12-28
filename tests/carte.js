@@ -5,12 +5,14 @@ const path=require('path'),fs=require('fs'),crypto=require('crypto');const {chro
 const SITE=path.resolve(__dirname,'..','site'),url=r=>'file://'+path.join(SITE,r);
 const errs=[],veut=(ok,quoi)=>{if(!ok)errs.push(quoi)};
 /* ---------- secrets ---------- */
-const FOND='55e9405928d4a37c9a1c84f5b973f54fd8a813e009bd6e7c1ea42c4bac14bf75';   // image validée (soie peinte, Kevin, 28 déc., « Ça rend bien ») : la changer demande son accord
+const FOND='b9315feefe0f7b6e8689351086018eaa05a741df45e1a8d56e2811de9e92a4f3';   // soie peinte (Kevin, 28 déc. : « Ça rend bien » ; puis « Décaler Suantry un peu sur la gauche en dessous tout simplement », « Remonter légèrement la citadelle pour aérer un peu ? », « Bouger Fonn vers le haut ») : la changer demande son accord
 const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Golau,Gevail,Distaw,Lanv,Cuan,Argoll,Karow,Suantry,Uminn,Hrim,Fonn,Folsk,Trygd,Auden,Naust,Skarth,Vaka,Reyk';
 {const w={};new Function('window',fs.readFileSync(path.join(SITE,'carte.js'),'utf8'))(w);const C=w.LB_CARTE;
  veut(Object.keys(C).join()==='fond,brume,data','carte.js : clés');
  veut(crypto.createHash('sha256').update(Buffer.from(C.fond.split(',')[1],'base64')).digest('hex')===FOND,'carte.js : image différente de la validée');
  veut(Object.keys(C.brume).join()==='1,2,3,4,5,6'&&Object.keys(C.data.legs).join()==='1,2,3,4,5,6','carte.js : pas six zones');
+ /* la traversée Cuan → Flèche Lanv : hors du trajet II, elle vient après le chapitre */
+ {const fin=L=>L[L.length-1].slice(-1)[0],a=fin(C.data.legs[2]),b=C.data.suite[2][0];veut(Math.hypot(a[0]-668,a[1]-970)<1&&Math.hypot(b.slice(-1)[0][0]-C.data.legs[3][0][0][0],b.slice(-1)[0][1]-C.data.legs[3][0][0][1])<40,'trajet II : à Cuan, puis la traversée jusqu\'au phare')}
  veut(C.data.noms.map(n=>[].concat(n[1])[0].replace('Flèche ','')).join()===NOMS,'carte.js : liste des noms');}
 (async()=>{
  const br=await chromium.launch({args:['--no-sandbox','--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});
@@ -35,4 +37,8 @@ const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Golau,Gevail,Distaw,Lanv,Cuan,Argoll,
   await p.locator('#mapBtn').tap();await prete(p);await p.goBack();await p.waitForTimeout(400);veut(!(await ouverte())&&p.url().endsWith('index.html'),'bouton : retour referme et reste au Hub');
   await p.locator('#mapBtn').tap();await prete(p);await p.locator('#lbCarte button').tap();await p.waitForTimeout(400);veut(!(await ouverte()),'bouton : la flèche referme');
   await p.context().close()}
+ /* la couture à l'ouverture de la tour II (la traversée Cuan → phare absente), puis de la tour III (déjà cousue), et au bouton ensuite */
+ {const cousu=p=>p.waitForFunction(()=>{const b=document.getElementById('lbCarte');return b&&b.dataset.cousu!==undefined&&{v:b.dataset.cousu}},null,{timeout:20000}).then(h=>h.jsonValue()).then(o=>o.v);
+  for(const [save,deja] of [[{'lb-ch1-intro':'1','lb-ch1-end':'1'},'1'],[{'lb-ch1-intro':'1','lb-ch1-end':'1','lb-ch2-end':'1','lb-ch1-carte':'1'},'1,2,2s']]){const p=await hub(save);let c=await cousu(p);veut(c===deja,'ouverture : déjà cousu '+c+' au lieu de '+deja);
+   await p.keyboard.press('Escape');await p.waitForTimeout(900);await p.locator('#mapBtn').tap();c=await cousu(p);veut(c===deja,'bouton : déjà cousu '+c+' au lieu de '+deja);await p.context().close()}}
  await br.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

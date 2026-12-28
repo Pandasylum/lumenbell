@@ -15,3 +15,6 @@ Planche validée : `docs/planches/carte-monde.html` (dessin, soie, nœud, broder
 - Sous le pont, sur la carte seulement, ni forge ni lueur : « on dit qu'elle est oubliée à la base ». Le pont du Chapitre I ne change pas.
 - Noms peints ; seuls le titre, la bordure (un quart moins large) et le chemin restent brodés.
 - La tour du centre est peinte par le code (`peinte7`, `08-carte.js`), jamais posée dans l'image.
+
+Traversée (Kevin, 28 déc.) : le trajet II s'arrête à Cuan, où commence le chapitre. Cuan → Flèche Lanv apparaît déjà cousu quand la carte s'ouvre pour la tour III, et reste ensuite.
+Trajet III (Kevin, 28 déc.) : il s'arrête à Suantry ; le IV repart de la Flèche Karow.
