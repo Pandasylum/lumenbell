@@ -2,7 +2,6 @@
    Les huit attaques, leurs gestes et leurs contres viennent de la planche validée (14-umbryn-final.js, FINAL.A) ; ici, seulement ce que le direct y ajoute. Règles : docs/decisions/2026-12-27-c7-umbryn-p3-code.md.
    « Du cinéma plus que de la difficulté » : fenêtres larges, un tenir ne fatigue pas, le percer de la huitième attend. */
 const P3F={
-  reprise:{easy:3,normal:1,hard:1},   /* battu ici, on reprend à cette partie de la phase */
   fen:{easy:.95,normal:.62,hard:.45}, /* bloquer, sauter : un appui aussi tôt compte */
   grace:.07,                          /* et aussi tard */
   avant:.02,                          /* l'image s'arrête ce temps avant l'instant qui attend notre geste */

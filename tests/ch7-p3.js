@@ -51,6 +51,6 @@ function robot(){window.robot=async(o)=>{const Z=window.__lbTest.chap,S=()=>Z.S(
       await gagne();await pret();S().hp=1;await gagne();await pret();l.push([S().mode,S().part,S().hp===S().hpMax].join());
       S().hp=1;await window.robot({max:60});await window.__avance(6000);Z.reessaie();await window.__avance(200);l.push(S().mode+S().part);
       for(let i=0;i<3&&S().mode==='play';i++){await gagne();await pret()}l.push([S().mode,S().part].join());Z.LB.card.show=montre;P.length=0;P.push(...vraies);return l.join(' ')},d);
-    dit('les trois parties',r,r==='play,2,2,4,true,0 card play,1,true play,3,true play'+(d==='easy'?3:1)+' card,3');
+    dit('les trois parties',r,r==='play,2,2,4,true,0 card play,1,true play,3,true play1 card,3');
     await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

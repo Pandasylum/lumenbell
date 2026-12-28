@@ -79,8 +79,7 @@ function enterPhase(n,o){o=o||{};LB.parfait.reset();LB.pause.hide();const key=S.
   if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}];
   entree3()}   /* phase III : l'entrée est le réveil par le chef (48-p3-fx.js) */
 function jumpPhase(n){if(S.d.trial||S.mode==='menu'||n>READY)return;LB.pause.hide();enterPhase.call(null,n,{first:true})}
-function retryPhase(){const ph=S.ph||1,part=S.part;S=fresh(S.key,ph);if(!(ph===3&&part===2))LB.feats.phase(3,ph,featRun());   /* la partie 2 (le cerf) repart sans remettre les coups de la souche à zéro */
-  if(ph===3&&part===2){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}   /* la partie 2 reprend au cerf : la souche et son bras restent au sol */
+function retryPhase(){const ph=S.ph||1;S=fresh(S.key,ph);LB.feats.phase(3,ph,featRun());   /* après une défaite : la phase depuis sa première partie */
   hideCard();hideMenu();hud();beginPlay()}
 function setPause(p){if(S.mode!=='play'){if(!p){S.paused=false;LB.pause.hide()}return}S.paused=p;   /* hors combat : reprendre ferme toujours la carte (jamais bloquée sous une cinématique), pauser ne fait rien */
   if(p){up();LB.pause.show()}else LB.pause.hide()}

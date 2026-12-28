@@ -22,6 +22,12 @@ Kevin, 28 décembre 2026, 20 h 12 UTC : « Oui », à la question « Oui à tout
 ## Chapitre I : aucun combo (Kevin)
 Kevin, 28 décembre 2026, 20 h 13 UTC : « Pas de de combo en C1 on est d'accord ? » Aucun, dans aucune difficulté ; les règles de combo valent du C2 au C7. Vérifié : le C1 n'emploie pas `LB.combo` et lance un sort par tour. Ses rages et derniers assauts enchaînent des sorts dans une suite fixe, déjà décidée (`2026-12-27-c1-ultimes-rages-fixes.md`) : ce ne sont pas des combos.
 
+## Après une défaite : partie 1, partout (Kevin)
+Kevin, 28 décembre 2026, 21 h 09 UTC : « Non, on est censé reprendre partie 1 partout » ; 21 h 11, phases en trois parties comprises : « Partie 1 partout ».
+- Une phase en plusieurs parties reprend à sa première partie, dans toutes les difficultés (C3 III, C5 III, C6 II et III, C7 III ; C1 et C2 le faisaient déjà). PV, rages et blessures repartent comme à l'entrée de la phase. Les textes de défaite restent ceux de la partie où l'on est tombé.
+- Exception gardée (Kevin, 22 décembre) : au C4, battu par le Grand Blanc 1 ou 2, on reprend au Grand Blanc 1.
+- Remplace : le choix « à la partie atteinte » du C6 (`2026-12-26-percer-marteler-c6-corrections.md`, PR 658), la reprise en partie 2 du C5 III (`2026-12-26-c5-p3-code.md`), la reprise en partie 3 du C7 en Facile (`2026-12-25-c7-reponses.md`), et le point 1 de `2026-12-26-relecture-oeil-neuf.md` pour ces chapitres.
+
 ## Mesure du squelette : tirage imposé (choix de la Direction, 28 décembre 2026)
 
 `tests/squelette-page.js` (`TIRAGE`) rejoue, au C4 II et au C5 I, les sorts que la fenêtre de mesure jouait avant le tirage commun. Limites et marges inchangées : C4 II 22 Mo de calques (limite 20), C5 I 4,0 Mpx (limite 3).

@@ -23454,8 +23454,8 @@ function sortP(T){const p=S.p,F=p.F,C=C7P,R=p.R;if(S.d.trial||!R||R.k!=='ult'||R
   if(T>=o+C.VT.fin)cartePhase();return true}
 const noirSortie=()=>{const p=S.p;return p.so?doux((heureP()-p.so.o-C7P.VT.fin+P2E.noirS)/P2E.noirS):0};
 const PARTIES=[];
-const PART={soin:{2:false,3:true},reprise:{easy:[1,1,3],normal:[1,1,1],hard:[1,1,1]}};
-const jeu3=()=>S.ph===3?PARTIES[S.part]:null,suite3=()=>S.ph===3&&PARTIES[S.part+1]||null,reprise3=()=>S.ph===3?PART.reprise[S.dk][S.part-1]:1;
+const PART={soin:{2:false,3:true}};
+const jeu3=()=>S.ph===3?PARTIES[S.part]:null,suite3=()=>S.ph===3&&PARTIES[S.part+1]||null;
 function seul3(){const L=S.ph===3&&jeu3().lieu();for(const P of PARTIES)if(L&&P&&P.lieu()!==L&&P.lieu().ouvert())P.lieu().rend()}
 function passe3(){const a=S,n=a.part+1;LB.scene.fin();S=Object.assign(neuf(a.key,3,n),{mode:'intro',runT:a.runT,hits:a.hits,perfects:a.perfects});if(!PART.soin[n])S.hp=a.hp;seul3();
   LB.parfait.reset();TF.reset();vies();LB.scene.joue('p3in'+n,carteEntree,S.d.trial)}
@@ -23572,7 +23572,6 @@ function sceneU(c,t){const p=S.p,F=p.F,C=C7U,I=C.IMP_,U=C.US_,SO=C.SORTS,{L,vus,
   if(b){ if(b.tot&&T>=b.t1)U.silhouette(c,h=>veilleurP(h,t,T));U.garde(c,T,b)}
   I.dev(c,F,T);fait(()=>devantP(c,C,vus,T,v));p.coups=p.coups.filter(h=>T-h<2);if(p.mort!=null)C.acheve(c,F,T,p.mort+P2T.mort.coup);C.SL.avant(c,t)}
 const P3F={
-  reprise:{easy:3,normal:1,hard:1},   
   fen:{easy:.95,normal:.62,hard:.45}, 
   grace:.07,                          
   avant:.02,                          
@@ -26463,7 +26462,7 @@ const MUSIQUE=(()=>{
   const voulue=s=>s==='phase1'&&S.m.air?F.entree:s.startsWith('phase')&&S.mode!=='play'?null:s==='phase1'?F.phase1[Math.max(0,S.m.k)]:s==='phase3'?S.part<3?F.phase3[S.part-1][S.rageN?1:0]:null:s==='outro'?FILM.heure()==null?null:F[FILM.nomFin()]:F[s];
   const salle7=()=>{const k=Math.max(0,S.m.k);if(S.m.film||S.m.air)return[['entree','phase1','heurts'],'salle2'];return[k?['phase1','heurts','salle'+(k+1)]:['phase1','heurts'],k<5?'salle'+(k+2):'phase2']};
   const P3G=[['phase3','p3ar'],['p3b','p3br']];
-  const partie3=()=>{if(S.part>2)return[['final','sommet','heurts'],'outro'];const i=S.part-1,r=S.rageN?1:0;return[['sommet','heurts',P3G[i][r]],S.mode==='dead'?['phase3','p3b','final'][reprise3()-1]:r?i?'final':'p3b':P3G[i][1]]};
+  const partie3=()=>{if(S.part>2)return[['final','sommet','heurts'],'outro'];const i=S.part-1,r=S.rageN?1:0;return[['sommet','heurts',P3G[i][r]],S.mode==='dead'?'phase3':r?i?'final':'p3b':P3G[i][1]]};
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   let M=null;const ouF=()=>{if(!M)return-9;const t=M.de+LB.audio.ctx.currentTime-M.t0;return t<M.a?t:M.a-(M.a-M.b)+(t-M.a)%(M.a-M.b)};
   const reperes=k=>{const f=C7F.FINAL,A=f.A[k]('N',0,0),R=[0];for(const b of A.beats)if(b.k==='mart')R.push(b.t1);else if(b.k==='tenir'||b.k==='percer')R.push(b.t);R.push(A.h);return R.sort((a,b)=>a-b)};
@@ -26524,7 +26523,7 @@ function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
-function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph,null,true,reprise3());if(!S.m)combat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph,null,true,1);if(!S.m)combat()}   
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 function pause(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}
 function appuie(){if(S.mode!=='play'||S.paused)return;LB.audio.ensure();$('ward').classList.add('down');if(S.m)return appuieM();appuieP()}

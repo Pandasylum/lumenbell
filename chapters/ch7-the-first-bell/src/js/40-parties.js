@@ -8,8 +8,8 @@
    avance(dt), peint(c,t), bouton() : facultatifs, pour une partie qui se joue sans le moteur du Premier (la troisième) ; elle appelle alors elle-même carteEntree(), meurt(), carteDefaite(), passe3() ou cartePhase(), et tient S.p.G pour le clavier (suivantP) */
 const PARTIES=[];
 /* PV du Veilleur rendus en entrant (la partie 2 garde ceux de la 1) ; où l'on reprend, tombé en 1, 2 ou 3 */
-const PART={soin:{2:false,3:true},reprise:{easy:[1,1,3],normal:[1,1,1],hard:[1,1,1]}};
-const jeu3=()=>S.ph===3?PARTIES[S.part]:null,suite3=()=>S.ph===3&&PARTIES[S.part+1]||null,reprise3=()=>S.ph===3?PART.reprise[S.dk][S.part-1]:1;
+const PART={soin:{2:false,3:true}};
+const jeu3=()=>S.ph===3?PARTIES[S.part]:null,suite3=()=>S.ph===3&&PARTIES[S.part+1]||null;
 /* les images des autres parties sont rendues */
 function seul3(){const L=S.ph===3&&jeu3().lieu();for(const P of PARTIES)if(L&&P&&P.lieu()!==L&&P.lieu().ouvert())P.lieu().rend()}
 /* la partie suivante : jauge neuve, compteurs gardés, aucun panneau */

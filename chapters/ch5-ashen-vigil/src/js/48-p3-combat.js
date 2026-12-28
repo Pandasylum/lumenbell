@@ -1,6 +1,6 @@
 /* ---------- phase III, dans la chambre : deux parties, sur le combat commun (20-combat.js) ----------
    S.part 1 : L'Argenté et le Désenchaîné, côte à côte (pistes f et fa). S.part 2 : Cendre-Argent (pistes f et fs, la silhouette). Chaque partie a ses PV (hp3), ses rages et son ultime.
-   Le dernier coup de la partie 1 ouvre le passage (88-passage-p3.js) sans coupure ; « Réessayer » en partie 2 reprend en partie 2.
+   Le dernier coup de la partie 1 ouvre le passage (88-passage-p3.js) sans coupure ; Après une défaite en partie 2, on reprend en partie 1.
    Dessins : 42 à 47. Scènes : 87 à 89. */
 const deux3=()=>S.part===2,fait3=id=>!!S.etat5[id],
   /* où en est Cendre-Argent : 0 entier, 1 plastron ouvert, 2 heaume fendu et plus d'ami */usure3=()=>!deux3()?0:fait3('rage2b')?2:fait3('rage1b')?1:0,

@@ -33,4 +33,8 @@ for(const dk of list){
   await avance(pg,4000);
   const o=await pg.evaluate(()=>{const S=window.__lbTest.c3.S();return{mode:S.mode,ph:S.ph,part:S.part,hp:S.hp,boss:S.bossHp,rageN:S.rageN,wd:S.wd,card:document.getElementById('ovEye').textContent}});
   console.log('misses',JSON.stringify(await pg.evaluate(()=>window.__log)));console.log(dk,res||'timeout','part2:'+part2,JSON.stringify(card),JSON.stringify(o));if(res!==(PART1?'part1':'ko'))errs.push(dk+' : le bot ne gagne pas ('+(res||'timeout')+')');await ctx.close()}
+/* battu au cerf (partie 2), il reprend à la partie 1 */
+  {const ctx=await b.newContext();await horloge(ctx,30);const pg=await ctx.newPage();await pg.addInitScript(()=>{window.__lbTest={skip:6}});await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,500);
+    const r=await pg.evaluate(()=>{const Z=window.__lbTest.c3;Z.startRun('normal',true);Z.enterPhase(3,{first:true});const S=Z.S();S.part=2;S.mode='dead';Z.retryKey();const N=Z.S();return[N.part,N.bossHp===N.bossMax,N.hp===N.hpMax].join()});
+    console.log('reprise après la partie 2',r);if(r!=='1,true,true')errs.push('reprise : '+r);await ctx.close()}
 console.log('errs',errs);await b.close();process.exit(errs.length?1:0)})();
