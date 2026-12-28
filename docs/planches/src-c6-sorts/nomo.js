@@ -55,7 +55,7 @@ function draw(c,P,t,o){o=o||{};const N=o.bl||0,q=VH.Q,Q=MO.Q,G=geo(P,t),{b,I}=G,
   if(!o.so){const h=cl(P.alt/200);c.fillStyle=`rgba(5,3,10,${.6*(1-.5*h)})`;c.beginPath();c.ellipse(P.x+5+(P.p1+P.p2)*.4,GY+3,119*(1-.25*h),10,0,0,TAU);c.fill()}
   c.save();c.translate(P.x,G.Y);c.scale(s,s);if(!o.nu)lueur(c,0,-230,300,.2);const haut=()=>{c.save();c.translate(0,-150+P.de);c.rotate(P.ro);c.translate(0,150)};
   const cas2=N>1?{cas:{0:.4,2:.62}}:0,cas1=N>0?{cas:N>1?{0:.62,1:.4,2:.5}:{1:.42}}:0,ouv=()=>{NO.aile(c,[-20,-286+b],{t,a:-.3+.08*bt-P.w+(N>1?.3:0),mir:-1,k:.78,far:1,dech:.7,vn:1,B:[-40,-190],tp:-P.w*.4,trou:N>0,...cas2});NO.aile(c,[40,-286+b],{t:t+.3,a:-.28+.08*Math.sin(t*1.25-.25)-P.w*(N?.75:1)+(N?.32:0),k:.82,dech:.8,vn:1,B:[60,-180],tp:-P.w*.4+(N?.15:0),trou:N>0,...cas1})};
-  haut();if(P.f<.5)ouv();c.restore();
+  /* o.ailes : 1 elles seules, 0 tout sauf elles (sa coque les laisse tomber à part) */haut();if(P.f<.5&&o.ailes!==0)ouv();c.restore();if(o.ailes===1){c.restore();return G}
   const Lg=(H,K,J,F,dx,li,f)=>{/* au sol, le pied reste où il est posé */const a=(X0+dx-P.x)/s,F1=[lp(F[0]+a,F[0]*.7+22,v),lp(P.alt/s-li,-34+(f?6:0),v)],dX=F1[0]-F[0],K1=[K[0]+dX*.35-li*.35,K[1]+hy*.5-li*.55-(v?14*v:0)],J1=[J[0]+dX*.82,J[1]-li*.8+(P.alt/s)*(1-v)-30*v],ap=-.5*cl(li/40)-.5*v,pq=plie6(H,K1,J1);pose(c,Q['pd'+f],F1[0],F1[1],ap,1.16);os(c,Q['mt'+f],J1,[F1[0],F1[1]-10],38,1.3);os(c,Q['tb'+f],K1,J1,60,1.12+.3*pq);os(c,Q['cs'+f],H,K1,62,1.1+.3*pq);/* la genouillère est la cubitière, en plus grand */coudeP(c,f,H,K1,J1,1.2)};
   Lg([-26,-148+hy],[-74,-96],[-52,-40],[-66,-10],P.p1,P.l1,1);Lg([40,-148+hy],[48,-92],[90,-42],[78,-10],P.p2,P.l2,0);
   if(N>0){c.save();c.translate(42,-116+hy);c.rotate(-.12);ouverte(c,Q.cuis,t,{ph:.8});c.restore()}

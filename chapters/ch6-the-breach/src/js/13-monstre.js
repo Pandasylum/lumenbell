@@ -60,7 +60,7 @@ const tunique=()=>cale(120,100,60,14,c=>{etoffe(c,[[[-36,-6],[-42,16],[-40,34],[
 /* debout, deux pieds au sol à (x,y) ; un bras barre la route, l'autre tient la chaîne de la bête. G : collier (repère de l'appelant)
    o : h2, a2, f2 main lointaine ; h main proche ; pli ; ra tête ; pe buste ; sansC */
 function debout(c,x,y,t,s,G,o){o=o||{};const q=VH.Q,b=Math.sin(t*1.700)*2,pe=(o.pe||0)-.03+.012*Math.sin(t*.9),hy=-122+b*.4;c.save();c.translate(x,y);c.scale(s,s);
-  if(!o.so){c.fillStyle='rgba(5,3,10,.55)';c.beginPath();c.ellipse(-6,3,84,8,0,0,TAU);c.fill();}pose(c,Q.capeDb,26,-216+b,.03*Math.sin(t*1.200));
+  if(!o.so){c.fillStyle='rgba(5,3,10,.55)';c.beginPath();c.ellipse(-6,3,84,8,0,0,TAU);c.fill();}pose(c,Q.capeDb,26,-216+b,.03*Math.sin(t*1.200),lp(.72,1,o.cap==null?1:o.cap),o.cap==null?1:Math.max(.05,o.cap));
   const R=p=>{const X=p[0],Y=p[1]+122;return[X*Math.cos(pe)-Y*Math.sin(pe),X*Math.sin(pe)+Y*Math.cos(pe)+hy]};
   jambe(c,[-18,-112+b*.4],[-34,-62],[-28,-13],0,1);jambe(c,[18,-112+b*.4],[26,-62],[34,-12],0);pose(c,Q.tuni,0,-118+b*.4,.015*Math.sin(t*1.300));
   const loin=()=>{const S=R([-52,-206+b]),H=o.h2||[-150+Math.sin(t*.9)*4,-204+Math.sin(t*1.300)*5],E=coudeB(S,H,52,54);VH.os(c,q.osA2,S,E,o.dev2?1.3:1);if(o.dev2){c.save();c.translate(S[0]-10,S[1]+2);c.rotate(-.42+VH.suit(S,E,2.3));c.scale(.8,.8);pose(c,q.ep2B,0,0);c.restore()};main(c,H[0],H[1],Math.atan2(H[1]-E[1],H[0]-E[0])+(o.a2==null?.05:o.a2),1,{v:.5,m:'acier',k:1.400,L:1.450,G:13,f:o.f2!=null?o.f2:.32+.12*Math.sin(t*1.700),e:.85,t});VH.os(c,q.osB2,E,H)};if(!o.dev2)loin();
