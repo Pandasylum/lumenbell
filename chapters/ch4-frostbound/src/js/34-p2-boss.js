@@ -6,6 +6,8 @@ const SB={w:375,h:390,ox:180,oy:372};
 const HM={w:150,h:120,ox:70,oy:96};
 const HELM=P2('M30 6Q24 -6 29 -24Q32 -54 6 -68Q-18 -76 -30 -60Q-34 -54 -37 -47L-31 -42Q-38 -32 -40 -22Q-38 -6 -30 5Q-20 -1 -10 -2Q8 -4 30 6Z');
 const TOP=P2('M-36 -47L-12 -46L-12 -41L-31 -40Q-34 -26 -28 4L-32 5Q-38 -10 -37 -26Q-36 -36 -33 -42Z');
+/* son bord de laiton : au ras de l'ouverture, en dehors */
+const BORD_T=[[-37.4,-48.5],[-10.5,-47.5],[-10.5,-39.5],[-29.6,-38.6],[-31,-30],[-31,-21],[-29.4,-9],[-26.2,5.4],[-33,6.4],[-37.4,-5],[-39,-16],[-38.6,-27],[-37.4,-35],[-34.6,-41.4]];
 const SW={w:360,h:80,ox:76,oy:40},SW_L=240,PRISE=26,UA=78,FA=68,SHN=[-70,-252],SHF=[44,-252],COU=[-8,-280];
 /* plaque d'acier : ton d'ombre, couches de plus en plus claires qui glissent vers la rosace (en haut à gauche), arête vive, touches */
 function plaque(c,d,bb,v,o){o=o||{};const p=typeof d==='string'?P2(d):d,r=o.r||'acier',s=o.w||Math.min(bb[2],bb[3])*.085,n=o.n||4,sd=(bb[0]*7+bb[1]*3+301)|0,far=o.far?.6:1;v=v==null?.5:v;
@@ -14,8 +16,8 @@ function plaque(c,d,bb,v,o){o=o||{};const p=typeof d==='string'?P2(d):d,r=o.r||'
   band(s*.55,s*.3,T(r,v+.02));                                                                /* bord qui tourne, sous l'arête */
   B(c,null,bb,Math.round(bb[2]*bb[3]/170)+3,T(r,1,.1),sd,o.an==null?-1.25:o.an,15,2);B(c,null,bb,Math.round(bb[2]*bb[3]/200)+3,T(r,0,.2),sd+9,o.an==null?-1.1:o.an,13,2.4);
   band(-1.6,-1,T(r,v-.1,.8));band(1.7,1.1,T(r,Math.min(1,v+.46*far+.04)));c.restore();return p}
-const galon=(c,P,w,v)=>{v=v||.5;ligne(c,P,T('or',.08),w+1.6);ligne(c,P,T('or',v),w);ligne(c,P.map(q=>[q[0]-.4,q[1]-w*.26]),T('or',v+.34),w*.34)};
-const clous=(c,L,v)=>{for(const [x,y] of L){c.fillStyle=T('acier',.04);c.beginPath();c.arc(x+.6,y+.8,2.4,0,TAU);c.fill();c.fillStyle=T('or',v||.6);c.beginPath();c.arc(x,y,1.9,0,TAU);c.fill();c.fillStyle=T('or',1);c.fillRect(x-1,y-1.2,1,1)}};
+/* filets et rivets : la dorure commune (K4.OR) ; les pièces de l'épaule lointaine sont dessinées en miroir, leur jour vient donc de l'autre côté */
+const {filet:galon,clous}=K4.OR,MIR={jour:[.55,-.83]};
 const fente=(c,P,w)=>{ligne(c,P,T('acier',.02),w||2);ligne(c,P.map(q=>[q[0]+.5,q[1]+(w||2)*.75]),T('acier',.78,.7),.9)};
 /* mailles : rangs d'anneaux */
 function mailles(c,p,b,v){c.fillStyle=T('acier',v-.12);c.fill(p);c.save();c.clip(p);for(let y=b[1],j=0;y<b[1]+b[3];y+=4.4,j++){const P=new Path2D();for(let x=b[0]+(j%2)*2.6;x<b[0]+b[2];x+=5.2){P.moveTo(x-2.4,y);P.arc(x,y,2.4,Math.PI,0,true)}c.strokeStyle=T('acier',v+.22-.1*(j/(b[3]/4.4)));c.lineWidth=1.2;c.stroke(P)}c.fillStyle=lg(c,b[0],0,b[0]+b[2],0,[[0,'rgba(7,13,30,0)'],[1,'rgba(7,13,30,.6)']]);c.fillRect(...b);c.restore()}
@@ -48,9 +50,9 @@ const bustP2=c=>{const F=FAR;
   ligne(c,[[-24,-280],[-36,-248],[-34,-224]],T('acier',.02),3);ligne(c,[[-26.5,-280],[-38.5,-248],[-36.5,-224]],T('acier',1),1.7);
   plaque(c,'M-76 -211Q-52 -216 -36 -248Q-20 -216 51 -213Q46 -196 32 -184L-50 -184Q-68 -194 -76 -211Z',[-76,-248,127,64],.5,{w:6});galon(c,[[-77,-211],[-52,-217],[-36,-248],[-20,-217],[51,-214]],3);clous(c,[[-62,-203],[-46,-207],[-26,-207],[-6,-205],[16,-204],[38,-204]]);
   /* emblème passé de l'ordre */
-  {const x=-6,y=-250;c.lineJoin='round';for(const [w,v] of [[3.4,.06],[1.9,.66]]){c.strokeStyle=T('or',v);c.lineWidth=w;c.beginPath();c.moveTo(x-6,y+9);c.lineTo(x-7,y-5);c.lineTo(x,y-14);c.lineTo(x+7,y-5);c.lineTo(x+6,y+9);c.closePath();c.moveTo(x,y-4);c.lineTo(x,y+5);c.stroke()}}
+  /* un creux dans l'acier, le laiton serti dedans */{const x=-6,y=-250,E=[[x-6.4,y+9],[x-7.4,y-5],[x,y-14.6],[x+7.4,y-5],[x+6.4,y+9]];poly(c,E,T('acier',.14));poly(c,[[x-5,y+8],[x+6.4,y+9],[x+7.4,y-5],[x+5,y-3]],T('acier',.34));galon(c,[[x,y-4],[x,y+5.4]],2.2,.44);galon(c,E,2.4,.48,null,{droit:1,ferme:1,sd:3})}
   /* ceinture, gorgerin à trois lames */
-  plaque(c,'M-55 -196L36 -196L38 -184L-57 -184Z',[-57,-196,95,12],.3,{r:'bois',n:2,w:2});poly(c,[[-34,-199],[-14,-199],[-14,-181],[-34,-181]],T('or',.16));poly(c,[[-32,-197],[-16,-197],[-16,-183],[-32,-183]],T('or',.56));poly(c,[[-28,-193],[-20,-193],[-20,-187],[-28,-187]],T('or',.12));
+  plaque(c,'M-55 -196L36 -196L38 -184L-57 -184Z',[-57,-196,95,12],.3,{r:'bois',n:2,w:2});galon(c,[[-31.5,-196.5],[-16.5,-196.5],[-16.5,-183.5],[-31.5,-183.5]],4,.46,null,{droit:1,ferme:1,sd:6});galon(c,[[-24,-195],[-24,-185]],2.2,.5);
   plaque(c,'M-46 -270Q-10 -300 30 -278L27 -258Q-10 -276 -43 -254Z',[-46,-300,76,46],.52);fente(c,[[-45,-264],[-10,-284],[29,-269]],2);galon(c,[[-46,-271],[-26,-282],[-8,-287],[14,-284],[30,-278]],2.4);};
 const givreP2=c=>{
   /* fentes de gel dans l'acier, givre qui remonte des jambes */
@@ -63,9 +65,9 @@ const gelP2=c=>{const C=cristal;
   neige(c,-150,140,5,20,81,-1);neige(c,-112,-34,0,12,83,-1);neige(c,26,104,1,11,85,-1);};
 const PB={x:-135,xl:-16,y:-335,w:125,h:152};
 const epauliere=mir=>LB.cacheLayer(PB.w,PB.h,c=>{c.translate(mir?-PB.xl:-PB.x,-PB.y);if(mir){c.translate(-26,0);c.scale(-1,1)}c.translate(-70,-254);c.scale(.86,.86);c.translate(50,252);const o=mir?{far:1}:{},v=mir?.38:.6;
-  plaque(c,'M-84 -218Q-56 -204 -22 -212L-24 -192Q-56 -182 -82 -198Z',[-84,-218,62,36],v-.06,o);galon(c,[[-82,-199],[-56,-185],[-25,-193]],2,mir?.36:.5);plaque(c,'M-88 -234Q-56 -218 -18 -226L-20 -207Q-56 -198 -86 -214Z',[-88,-234,70,36],v-.03,o);
+  plaque(c,'M-84 -218Q-56 -204 -22 -212L-24 -192Q-56 -182 -82 -198Z',[-84,-218,62,36],v-.06,o);galon(c,[[-82,-199],[-56,-185],[-25,-193]],2.2,mir?.36:.46,null,mir&&MIR);plaque(c,'M-88 -234Q-56 -218 -18 -226L-20 -207Q-56 -198 -86 -214Z',[-88,-234,70,36],v-.03,o);
   plaque(c,'M-88 -234Q-96 -272 -60 -288Q-26 -296 -12 -268Q-8 -246 -17 -224Q-54 -214 -88 -234Z',[-96,-296,88,82],v,{...o,w:7,n:5});for(const P of [[[-84,-246],[-72,-268],[-50,-280]],[[-70,-236],[-60,-262],[-42,-280]],[[-48,-230],[-42,-256],[-30,-278]]])fente(c,P,1.8);
-  plaque(c,'M-34 -282Q-24 -310 -8 -302Q-4 -282 -16 -264Z',[-34,-310,30,46],v+.04,o);galon(c,[[-33,-282],[-23,-303],[-8,-302]],2,mir?.36:.56);galon(c,[[-88,-235],[-54,-220],[-17,-227]],3,mir?.38:.54);clous(c,[[-76,-233],[-54,-224],[-32,-226]],mir?.4:.62);
+  plaque(c,'M-34 -282Q-24 -310 -8 -302Q-4 -282 -16 -264Z',[-34,-310,30,46],v+.04,o);galon(c,[[-33,-282],[-23,-303],[-8,-302]],2.2,mir?.36:.5,null,mir&&MIR);galon(c,[[-88,-235],[-54,-220],[-17,-227]],3.2,mir?.36:.48,null,mir&&MIR);clous(c,[[-76,-233],[-54,-224],[-32,-226]],mir?.4:.62);
   cristal(c,-74,-276,-.7,40,7,-.06);cristal(c,-60,-284,-.34,52,8,.02);cristal(c,-46,-287,.02,34,6,.08);cristal(c,-84,-262,-1.1,26,6,.06);neige(c,-90,-26,-274,12,mir?91:93,-1);glacons(c,-84,-24,-198,20,mir?95:97,6)},{k:kB()});
 /* cubitière : une coque à arête qui coiffe la pointe du coude (x vers le dehors), creusée du côté du pli pour laisser voir les deux moitiés du bras */
 function coude(o,v){return LB.cacheLayer(60,60,c=>{c.translate(30,30);const p=P2('M-11 -17Q4 -21.500 15 -13Q22.500 -6 22.500 0Q22.500 6 15 13Q4 21.500 -11 17Q-5 9 -6 0Q-5 -9 -11 -17Z');plaque(c,p,[-12,-23,38,46],v+.02,{...o,w:2.6,n:3});c.save();c.clip(p);
@@ -93,7 +95,7 @@ const heaume=c=>{plaque(c,'M6 -8Q28 -10 40 4L37 15Q20 9 4 12Z',[4,-10,36,25],.4,
   fente(c,[[-8,-46],[14,-44],[29,-34]],2);fente(c,[[-2,-20],[12,-16],[28,-18]],1.8);for(let i=0;i<4;i++){c.fillStyle=T('acier',.02);c.beginPath();c.ellipse(4+i*6,-29+i*.8,1.7,3.4,.1,0,TAU);c.fill()}c.restore();
   /* crête */
   c.save();c.beginPath();c.moveTo(-30,-62);c.quadraticCurveTo(-8,-86,16,-74);c.quadraticCurveTo(34,-60,36,-32);c.lineTo(30,-33);c.quadraticCurveTo(27,-56,12,-66);c.quadraticCurveTo(-6,-74,-26,-57);c.closePath();c.fillStyle=T('acier',.3);c.fill();c.restore();galon(c,[[-29,-60],[-8,-77],[14,-70],[29,-52],[33,-33]],2.4,.56);
-  c.save();c.lineJoin='round';for(const [w,v] of [[7.4,.06],[4.8,.44],[1.6,.86]]){c.lineWidth=w;c.strokeStyle=T('or',v);c.stroke(TOP)}c.restore();c.save();c.clip(HELM);fillP(c,TOP,'#01030a');c.save();c.clip(TOP);poly(c,[[-40,-48],[-10,-48],[-10,-44],[-30,-43]],'rgba(28,72,120,.6)');c.restore();c.restore();clous(c,[[2,-51],[20,-12],[14,-3]]);
+  galon(c,BORD_T,3.2,.46,null,{droit:1,ferme:1,sd:8});c.save();c.clip(HELM);fillP(c,TOP,'#01030a');c.save();c.clip(TOP);poly(c,[[-40,-48],[-10,-48],[-10,-44],[-30,-43]],'rgba(28,72,120,.6)');c.restore();c.restore();clous(c,[[2,-51],[20,-12],[14,-3]]);
   neige(c,-26,27,-66,9,101,-1);for(const [x,y,l] of [[-37,-14,15],[-32,2,20],[-25,4,13],[-39,-22,10]]){poly(c,[[x-2.6,y],[x+2.6,y],[x,y+l]],T('glace',.5));poly(c,[[x-2.6,y],[x-.2,y],[x,y+l]],T('glace',.95))}};
 /* grande épée : gouttière, tranchant de gel, garde tombante, pommeau en lanterne */
 const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T('acier',v);
@@ -103,7 +105,7 @@ const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T
   for(const [x,l,h,v] of [[40,34,7,.9],[86,26,5,.8],[122,40,8,.94],[166,24,5,.86]]){poly(c,[[x,-11],[x+l*.3,-11-h],[x+l*.55,-9.6-h*.5],[x+l,-9.5],[x+l*.5,-6]],T('glace',v));poly(c,[[x+l*.3,-11-h],[x+l*.55,-9.6-h*.5],[x+l*.5,-6]],T('glace',v-.34))}for(const [x,l] of [[58,13],[104,18],[148,11],[182,15]])poly(c,[[x-4,10],[x+4,10],[x+1,10+l]],T('glace',.72));
   poly(c,[[-50,-5.4],[11,-5.4],[11,5.4],[-50,5.4]],T('bois',.12));for(let x=-48;x<8;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.5),2);brise(c,[[x,-5],[x+1.6,-1]],T('bois',.86),1.2)}
   plaque(c,'M2 -36Q14 -30 13 -9L13 9Q14 30 2 36L16 37Q25 24 24 9L24 -9Q25 -24 16 -37Z',[2,-37,23,74],.56,{w:3});galon(c,[[17,-34],[22,-20],[22,20],[17,34]],2.2);
-  plaque(c,'M-70 0L-60 -11L-48 -5V5L-60 11Z',[-70,-11,22,22],.6,{w:2.4,r:'or'});poly(c,[[-63,-4],[-55,-4],[-55,4],[-63,4]],T('glace',.7))},{k:kB()});
+  plaque(c,'M-70 0L-60 -11L-48 -5V5L-60 11Z',[-70,-11,22,22],.34,{w:2.4,r:'or'});poly(c,[[-63,-4],[-55,-4],[-55,4],[-63,4]],T('glace',.7))},{k:kB()});
 /* lambeau de cape bleue : plis lourds, ourlet déchiré, pris par le givre ; LES : les lés de gauche partis avec l'épaule */
 const LES=5;
 /* un lé : quatre tons posés d'un creux à l'autre, l'arête au jour, l'ourlet mangé et givré. haut, coude de la courbe et bas de ses deux bords ; i le tirage */
