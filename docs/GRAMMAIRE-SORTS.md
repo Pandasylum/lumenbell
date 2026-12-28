@@ -58,6 +58,13 @@ Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), se
 ## Rythme commun
 Le même dans tous les chapitres et toutes les difficultés (`2026-12-24-rythme-commun.md`) : signe suivant selon le type du dernier sort, toujours la même pause pour un même sort (`LB.RECUP`, `2026-12-24-pauses-par-sort.md`) : après l'impact du contre, vif 1,95 s, moyen 2,4 s, lourd 2,85 s ; après un raté, 1,2 s, lourd 1,65 s (Facile : 3 s et 1,8 s, lourd 3,45 s et 2,25 s) ; 0,9 s au plus entre deux coups à taper ou à sauter d'un même sort (`LB.ECART`) ; un coup à taper s'annonce 0,7 s au moins ; le contre part sans attente, sa durée suit son animation.
 
+## Combos, point faible, bouton (Kevin, 28 décembre 2026)
+- Chapitre I : aucun combo, dans aucune difficulté. Ses rages et derniers assauts suivent une suite fixe.
+- Du C2 au C7, un seul tirage (`LB.combo`) : un sort au premier tour d'un combat ; Facile 1 ; Normal et Difficile 1 ou 2 avant la rage, 2 après ; 3 seulement en Difficile, partie 2 d'un boss en deux parties, après sa rage 2, une fois sur quatre. Les sorts pas encore vus passent d'abord.
+- Coups au plus, percer hors compte : Facile 2 par sort, 3 en rage, 4 au dernier assaut ; rages et derniers assauts : 8 en Normal, 10 en Difficile.
+- Percer un point faible : ouvert 1,3 s en Facile, 1 s en Normal et Difficile (`LB.PERCER`).
+- Blocage et coup reçu : les sons du Veilleur au niveau du C1 (`LB.SON_HERO`). Touche R : recommencer, partout.
+
 ## Exceptions validées
 | Où | Quoi | Décision |
 |---|---|---|
