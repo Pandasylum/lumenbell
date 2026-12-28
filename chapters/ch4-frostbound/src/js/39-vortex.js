@@ -44,7 +44,9 @@ const debout=(c,x,y,s,sx,sy,al,t,rot)=>{if(al<=.01||s<=.01||sy<=.01)return;const
 const buee=(c,x,y,r,i,al)=>FEU4.volute(c,x,y,r,i,al,BUEE);
 const ombres=(c,o,dos)=>{const al=o.al*(1-.5*(o.p||0));for(let i=0;i<30;i++){const h=HZ(i,31),p=place(o,.1+i*.2,8+86*h*h,0,(HZ(i,33)-.5)*20);if(!p||p[4]>.8||(p[2]<0&&p[4]<=0)!==dos)continue;const z=p[2];buee(c,p[0],z>0?lp(p[1],SY+z*R0*AP,.8*z):p[1],(20+16*HZ(i,35))*(1-.3*z)*(1-p[4]),i+o.t*.4,al*(dos?.62:.34)*p[3])}
   for(let i=FIG.n-1;i>=0;i--)for(let e=1;e>=0;e--){const p=place(o,i*TAU/3+e*.2,2,0,0);if(!p||p[4]>=.97)continue;const z=p[2],k=p[4];if((z<0&&k<=0)!==dos)continue;const m=(1+(z>0?.3:.16)*z)*(1-.88*Math.pow(k,.8))*(1-.4*(o.p||0)),sx=Math.max(.4,Math.pow(Math.abs(z),.6));
-    debout(c,p[0],p[1]+(k>0?40*(1-k):0)*Math.min(1,k*3),FIG.s*m,(z<0?1:-1)*sx,i?sm(p[3]):1,al*[1,.22][e]*(z>0?.88:.9),o.t+i*.4,k>0?-k*4:0)}};
+    /* le dôme levé, elles restent dehors (docs/GRAMMAIRE-SORTS.md) : devant, elles l'enjambent, les pieds sur son bord ; derrière, elles s'effacent sous le verre */
+    const D=LB.DOME_FX.r,up=levee(o,o.t)*(1-Math.min(1,k*3)),dx=(p[0]-VX)/(D+40),dessus=VY-D*Math.sqrt(Math.max(0,1-dx*dx))-14,sur=z>0?up*w(z,0,.25):0,y=lp(p[1],Math.min(p[1],dessus),sur),sous=z<=0?up*(1-w(Math.abs(dx),.55,1)):0;
+    debout(c,p[0],y+(k>0?40*(1-k):0)*Math.min(1,k*3),FIG.s*m*(1-.3*sur*Math.max(0,1-dx*dx)),(z<0?1:-1)*sx,i?sm(p[3]):1,al*[1,.22][e]*(z>0?.88:.9)*(1-.8*sous),o.t+i*.4,k>0?-k*4:0)}};
 /* elle quitte la Sentinelle, glisse sur le mur et la rosace, et arrive derrière lui */
 const glisse=(c,t,U,Z,src)=>{const k=w(t,U-Z.vole,U-Z.jaillit+.02);if(k<=0||t>=U-Z.jaillit+.02)return;const e=k*k*(1.5-.5*k),x=lp(640,src[0],e),y=lp(VY+4,src[1],e),s=lp(FIG.mur,FIG.s*.92,e);for(let i=0;i<4;i++)buee(c,x+40+i*34*(1-.4*k),y-30-22*HZ(i,41),(30-4*i)*Math.min(1,k*4),i+t,.5);for(let q=1;q>=0;q--)debout(c,x+q*30,y,s,1,1,[.78,.22][q]*Math.min(1,k*6),t,0)};
 /* un brin, coupé là où il passe derrière lui */
