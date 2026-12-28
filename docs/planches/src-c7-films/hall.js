@@ -15,7 +15,7 @@ function travees(c,pres){const C=TP.CAM,z=c.getTransform().a,vd=(u,Z)=>.4+.22*cl
  if(bout){TP.voute(c,pf,ZC[5],ZF_-60,1,18,vd,86)}TP.doubleau(c,pf,ZC[5],34,34,vd);
  for(let i=4;i>=0;i--){if(pr(ZC[i])<90)break;TP.voute(c,pf,ZC[i],ZC[i+1],3,18,vd,80+i);if(i&&pr(ZC[i])>150)TP.doubleau(c,pf,ZC[i],34,34,vd)}
  for(const d of [-1,1])poutre(c,d,z)}
-function hall(c){const C=TP.CAM,z=c.getTransform().a;if(!HT.fond){SOLE=SOLE||dallage();HT.bg=basGauche();HT.eg=eleve(true);HT.ed=eleve(false);HT.tr=[0,1,2,3,4,5,6,7,8,9,10].map(k=>tranche(HT.eg,.64-.036*k,.72-.036*k,.5-.036*k));
+function hall(c){const C=TP.CAM,z=c.getTransform().a;if(!HT.fond){SOLE=SOLE||dallage();HT.bg=basGauche();HT.eg=eleve(true);HT.ed=eleve(false);HT.tr=[0,1,2,3,4,5,6,7,8,9,10].map(k=>tranche(HT.eg,.64-.036*k,.72-.036*k,.5-.036*k,k<5?1:k===5?2:3));
   HT.fond=calque(c=>{pose(c,absideMur(),430,770,rond,0,HA,2);coupole(c);triomphe(c)});HT.autel=calque(c=>{autel(c);cierges(c)});HT.marg=calque(c=>margelle(c,{libre:1}));
   HT.pl=plat(2000,-SB,2,c=>{TP.marbre(c,null,[0,0,2000,-SB],50,110,(x,y)=>.36-.12*y/-SB,91);TP.moulure(c,0,2000,0,9,.66);TP.moulure(c,0,2000,9,5,.62,{r:'orT'});TP.moulure(c,0,2000,-SB-26,26,.3)});
   HT.lo=plat(1500,800,1.3,c=>{c.drawImage(SOLE,150*1.15,(FL-1580)*1.15,1500*1.15,800*1.15,0,0,1500,800);
@@ -24,7 +24,7 @@ function hall(c){const C=TP.CAM,z=c.getTransform().a;if(!HT.fond){SOLE=SOLE||dal
  c.fillStyle=T('temple',.14);c.fillRect(-170,-70,1300,680);
  poseSol(c,SOLE,VY+(OE+C.h)*KD(.3),Math.min(560,P(0,0,ZB_)[1]+1),z);porter(c,HT.fond,ZF_-60);travees(c,0);
  for(let i=5;i>1;i--)for(const d of [-1,1])TP.colonne(c,d*(W-20),ZC[i],36,HV,{v:d<0?.47+.02*i:.6+.012*i});
- porter(c,HT.autel,ZA);for(const [X,Z,h] of LA){const [x,y,s]=P(X,h,Z);ligne(c,[[x,-70],[x,y-26*s]],T('orT',.5),Math.max(.8,2.4*s));for(const d of [-1,1])ligne(c,[[x,y-26*s],[x+d*24*s,y]],T('orT',.62),Math.max(.6,1.8*s));c.fillStyle=lg(c,x-24*s,0,x+24*s,0,[[0,T('orT',.9)],[.4,T('orT',.6)],[1,T('orT',.2)]]);c.beginPath();c.moveTo(x-26*s,y);c.quadraticCurveTo(x-20*s,y+22*s,x,y+28*s);c.quadraticCurveTo(x+20*s,y+22*s,x+26*s,y);c.ellipse(x,y,26*s,3.4*s,0,0,-Math.PI,true);c.fill();c.beginPath();c.arc(x,y+31*s,3.6*s,0,TAU);c.fill()}
+ porter(c,HT.autel,ZA);for(const [X,Z,h] of LA){const [x,y,s]=P(X,h,Z);TP.coupe(c,x,-70,y,s)}
  const kf=(F+ZF_)/(F+ZF_+C.z),yf=VY+(215-VY)*kf+C.h*F/(F+ZF_+C.z);c.save();c.globalCompositeOperation='screen';let G=c.createRadialGradient(VX,yf,10*kf,VX,yf+25*kf,330*Math.pow(kf,.6));G.addColorStop(0,'rgba(255,206,140,.42)');G.addColorStop(.4,'rgba(255,170,110,.17)');G.addColorStop(1,'rgba(255,150,110,0)');c.fillStyle=G;c.fillRect(-170,-70,1300,680);c.restore();
  porter(c,HT.marg,ZB_);
  /* le sol bas, les marches */const Zs=ZB_-34*NM,s0=P(0,SB,Zs);{const H=OE+C.h-SB,d=1/z,e=HT.lo;for(let y=s0[1];y<612;y+=d){const s=(y+d/2-VY)/H,Z=F*(1/s-1)-C.z,Z2=F*(1/((y+d*1.5-VY)/H)-1)-C.z,n=Math.max(.8,(Z-Z2)*e.q),v=((-(Z-Zs))%800+800)%800;if(F+Z+C.z<20)break;c.drawImage(e,0,Math.max(0,Math.min(e.height-n,v*e.q-n/2)),e.width,n,VX-750*s,y,1500*s,d*1.35)}}

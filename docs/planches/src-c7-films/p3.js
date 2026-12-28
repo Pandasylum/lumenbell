@@ -1,6 +1,6 @@
 /* ---------- plan 3 : la première cloche. On la voit d'en dessous, elle bat ; la caméra passe sous elle, sort par l'arche, et les six autres répondent l'une après l'autre ----------
    Dedans, l'unité est celle du temple (le Veilleur : 155) ; UT unités du temple = 1 u de la tour. Un seul œil pour les deux : la mer et les tours glissent à leur vraie vitesse derrière l'arcade. */
-const UT=155/VU,MN={temple:['#0a0f2a','#1c254b','#3a4670','#66739a','#9aa5c4','#ced6ea','#f6f8ff'],orT:['#241a22','#54401f','#8c6c25','#caa03e','#f1d583','#fff5cf']},AR=S7.arc,TT=TP.T;
+const UT=155/VU,MN={temple:['#0a0f2a','#1c254b','#3a4670','#66739a','#9aa5c4','#ced6ea','#f6f8ff'],orT:['#241a22','#54401f','#7b6031','#b4934c','#e2ca84','#fff2cd']},AR=S7.arc,TT=TP.T;
 const AC={Z:430,ep:96,w:122,pas:330,hn:330,hs:520,ht:1250,la:2300};/* l'arcade : profondeur, épaisseur, demi-largeur d'une arche, pas, naissance, clé, haut du mur, largeur */
 /* une arche, point par point : (x milieu, q débord, Y hauteur -> écran) ; la même courbe pour le jour, les moulures et les pierres */
 const arc3=(x,q,Y)=>{const W=AC.w+q,hn=AC.hn,H=AC.hs-hn+q*.95,p=[[x-W,Y(-4)],[x-W,Y(hn)]];for(let i=1;i<30;i++){const a=Math.PI/2*i/30;p.push([x-W*Math.pow(Math.cos(a),.92),Y(hn+H*Math.pow(Math.sin(a),1.12))])}p.push([x,Y(hn+H)]);for(let i=29;i>0;i--){const a=Math.PI/2*i/30;p.push([x+W*Math.pow(Math.cos(a),.92),Y(hn+H*Math.pow(Math.sin(a),1.12))])}p.push([x+W,Y(hn)],[x+W,Y(-4)]);return p};
