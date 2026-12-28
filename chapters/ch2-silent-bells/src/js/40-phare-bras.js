@@ -46,7 +46,7 @@ const courbe=(b,W)=>{const e=E(),t=W.t+RPR.exT(W.t),B=W.B(),ra=1-sm(w(e,1.45,D))
  return{O,P,T,W_:b.l*W.RB*(.5+.4)*n+3*(1-n),n}};
 const peint=(c,b,Z)=>NV.tentacule(c,Z.O,N_,Z.W_,Math.max(1,Z.W_*.09),{v:b.s,crocs:b.i<2,pw:.85,racine:.3});
 /* ou : 0 le bras entier, dans la brèche ; 1 la part sortie, devant l'épave : elle seule, fondue sur ses premiers pixels, là où la lueur de la brèche s'arrête */
-const TB=document.createElement('canvas');
+const TB=Object.assign(document.createElement('canvas'),{width:0,height:0});
 const bras=(c,W,ou)=>{for(const b of BS){const Z=courbe(b,W);if(!Z)continue;if(!ou){peint(c,b,Z);continue}
  if(TB.width!==c.canvas.width||TB.height!==c.canvas.height){TB.width=c.canvas.width;TB.height=c.canvas.height}const x=TB.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,TB.width,TB.height);x.setTransform(c.getTransform());
  let k=0,m=1e9;for(let i=0;i<N_;i++){const d=Math.hypot(Z.O[i*2]-Z.P[0],Z.O[i*2+1]-Z.P[1]);if(d<m){m=d;k=i}}if(k>=N_-2)continue;const g=[],h=[],l_=Z.W_*.9+7;for(let i=k;i<N_;i++){const l=l_*Math.min(1,(i-k+.2)/3.5);const a=Math.max(k,i-1),q=Math.min(N_-1,i+1),X=Z.O[q*2]-Z.O[a*2],Y=Z.O[q*2+1]-Z.O[a*2+1],D_=Math.hypot(X,Y)||1,f=i===N_-1?10:0;g.push([Z.O[i*2]-Y/D_*l+X/D_*f,Z.O[i*2+1]+X/D_*l+Y/D_*f]);h.unshift([Z.O[i*2]+Y/D_*l+X/D_*f,Z.O[i*2+1]-X/D_*l+Y/D_*f])}

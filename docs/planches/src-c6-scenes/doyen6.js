@@ -28,7 +28,7 @@ const visage=(c,t,P,bl,ra,sw,lb)=>{VH.visage(c,t,{st:0,mu:0,lum:P.lum,clos:P.clo
 /* ---------- la robe ---------- */
 const botte=(c,x,y,a,v)=>{c.save();c.translate(x,y);c.rotate(a||0);piece(c,'M-7 -16Q0 -13 8 -16L9 1L-17 1Q-18 -5 -8 -8Z',v,{r:'corne',w:2,t:.3});ligne(c,[[-16,.4],[9,.4]],T('corne',.06),2);c.restore()};
 const L0=[[[-18,-112],[-28,-76],[-30,-38],[-37,-3]],[[0,-120],[-6,-76],[-4,-38],[-8,0]],[[24,-120],[34,-76],[36,-38],[40,-1]],[[34,-108],[50,-76],[56,-38],[74,-2]]];
-const EMBL={w:2.4,s:.8,u:.5,relief:.22,pas:.8,ton:l=>T('laiton',cl(.6+l*(l<0?.8:.3))),creux:'rgba(20,8,34,.85)'},pan=(c,A,B,v,seed)=>{const S=etoffe(c,[A,K6.mel(A,B,.5),B],4,{r:'etole',seed,v:u=>v+.06-.16*u,f:.45,ar:1.1}),a=A[3],b=B[3];LB.tisse.etoffe(c,LB.signe.de(1),S,{...EMBL,y:(a[1]+b[1])/2-13});galon(c,[a,[lp(a[0],b[0],.5),lp(a[1],b[1],.5)+.8],b],1.6,.5);for(let i=0;i<5;i++){const x=lp(a[0],b[0],.06+i*.22),y=lp(a[1],b[1],.06+i*.22);ligne(c,[[x,y+1],[x-.8,y+8]],T('laiton',.5),1.1)}};
+const pan=ET.panE;
 const corde=(c,L)=>{ligne(c,L.map(p=>[p[0],p[1]+1]),T('lin',.1),5);ligne(c,L,T('lin',.55),3);for(let i=1;i<L.length;i++)for(let j=0;j<7;j++){const x=lp(L[i-1][0],L[i][0],j/7),y=lp(L[i-1][1],L[i][1],j/7);ligne(c,[[x-1.2,y-1.4],[x+1.2,y+1.6]],T('lin',.15,.8),.9)}};
 /* où va un point de la robe entière : le haut suit le buste, l'ourlet suit les pieds et traîne */
 const suivre=(P,e,A,B)=>([x,y])=>{const h=cl(-y/70),u=1-cl(-y/112),co=Math.cos(P.rot),si=Math.sin(P.rot),r=cl((-y-70)/30),X0=px+(x-px)*co-(y-py)*si,Y0=py+(x-px)*si+(y-py)*co,q=cl((x+34)/70),f=lp(A[0],B[0],q),g=Math.pow(u,1.6);return[lp(x,X0,r)+P.hx*lp(.0,1,h)+f*.92*g+(-46*e)*u*u+(y>-60&&P.dy>0?(x>8?1:-1)*P.dy*.34*Math.sin(PI*cl(-y/70)):0),lp(y,Y0,r)+P.dy*h+lp(A[1],B[1],q)*.35*g]};

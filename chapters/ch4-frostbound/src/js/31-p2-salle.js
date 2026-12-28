@@ -36,7 +36,7 @@ const remplage=()=>LB.cacheLayer(RZ.s+60,RZ.s+60,x=>{x.translate(-RZ.x+30,-RZ.y+
     /* deux ordres : les claveaux du dehors, puis un tore plus clair au bord des vitres */an(26,RO.R+6,RO.R+23.4,.17,.22);x.strokeStyle=T('pierre',0,.6);x.lineWidth=3;x.beginPath();x.arc(RO.x,RO.y,RO.R+7.4,0,TAU);x.stroke();an(36,RO.R-.4,RO.R+6.4,.36,.24);
     
     /* neige prise sur l'arc, glaçons dessous */
-    const nv=(e,v,w)=>{x.fillStyle=T('neige',v);x.beginPath();for(let q=0;q<2;q++)for(let i=0;i<=18;i++){const k=q?18-i:i,a=Math.PI*(1.2+.6*k/18),h=q?RO.R+20-e:RO.R+20+w*Math.sin(Math.PI*k/18)*(.75+.25*Math.sin(k*2.3));x[q||i?'lineTo':'moveTo'](RO.x+Math.cos(a)*h,RO.y+Math.sin(a)*h)}x.fill()};nv(5,.45,11);nv(1,.96,10);
+    LB.matiere.enneige(x,Array.from({length:19},(_,k)=>{const a=Math.PI*(1.18+.64*k/18);return[RO.x+Math.cos(a)*(RO.R+21),RO.y+Math.sin(a)*(RO.R+21)]}),{h:11,lap:8,fin:40,pente:[.5,.95],coule:5,cote:-1,sd:27});
     for(let i=0;i<20;i++){const a=Math.PI*(1.2+.6*i/19),X=RO.x+Math.cos(a)*(RO.R-1),Y=RO.y+Math.sin(a)*(RO.R-1),l=7+((i*7)%9)*2.4;poly(x,[[X-2.8,Y-2],[X+2.8,Y-2],[X,Y+l]],T('glace',.44));poly(x,[[X,Y-2],[X+2.8,Y-2],[X,Y+l]],T('glace',.9))}},{k:Math.min(LB.dpr,1.6)});
 /* ---------- la salle ---------- */
 const cla=(x,y)=>Math.max(0,1-Math.hypot((x-RO.x)/1.2,(y-RO.y-20))/430);                     /* clarté tombée de la rosace */

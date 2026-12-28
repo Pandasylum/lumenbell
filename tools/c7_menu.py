@@ -33,7 +33,9 @@ js=un(js,"const S7=(()=>","const BRUME=(c,y,h,a,off,rgb,s)=>LB.da.mist(c,y,h,rgb
 def ote(js,a,b):
     i=js.index(a);return js[:i]+js[js.index(b,i):]
 for a,b in (('const BL=(()=>','/* ================= C7 · kit des planches'),('const MN=(()=>','/* ================= C7 · le sommet de la tour'),('const UM=(()=>','/* ================= C7 · la salle du sommet')):js=ote(js,a,b)
-js=js.replace("K7.TE[n][2]","TON[n]");js=un(js,"const LO=[[","const TON={VI:'#8f4ff0',I:'#ff9a3c',III:'#a9cc40'},LO=[[")   # des tours allumées, une seule teinte sert
+# la hampe des bannières : la dorure commune, dans le fer (sans effet quand le kit du C6 l'emploie déjà)
+g=js.find("const galon=(c,L,w,v,r)=>{r=r||'laiton'")
+if g>=0:js=js[:g]+"let LA_;const galon=(c,L,w,v,r)=>(LA_||(LA_=LB.laiton(T))).filet(c,L,w,v,r);"+js[js.index("\n",g):]
 js+="\nconst APPELS=()=>[SL.init,SL.rends,SL.fond,SL.rais,SL.avant,SL.pj,MENU7.nuit,MENU7.veilleur,MENU7.place];\n"
 (T/'brut.js').write_text(js,encoding='utf-8')
 subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7N','--titre','le menu : le sommet vide sous la lune','--source','tools/c7_menu.py','--planche','docs/planches/src-menus-c5-c7',T/'brut.js',C7/'src/js/60-menu-dessin.js','SL,MENU7,APPELS'],check=True)

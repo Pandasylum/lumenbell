@@ -187,6 +187,9 @@ for v,x in (('o','p'),('S','TEINTE')):js=un(js,"R[k]=%s[k]}try{return f()}finall
 for k in ('glace','arg'):  # les salles III et IV retentent encore une matière à l'intérieur
     js=un(js,"K6.R.%s=K4.R.%s=TEINTE.%s;try{return f()}finally{K6.R.%s=o;K4.R.%s=p}"%((k,)*5),"K6.R.%s=K4.R.%s=TEINTE.%s;TARD.pile.push([[K6.R,'%s',o],[K4.R,'%s',p]]);try{return f()}finally{TARD.pile.pop();K6.R.%s=o;K4.R.%s=p}"%((k,)*7))
 js=un(js,"const m=K6.R.fer;K6.R.fer=r;f();K6.R.fer=m","const m=K6.R.fer;K6.R.fer=r;TARD.pile.push([[K6.R,'fer',m]]);f();TARD.pile.pop();K6.R.fer=m")   # la rouille du Désenchaîné
+# les pièces que le Chapitre VI partage avec celui-ci : lues dans shared/, jamais recopiées
+from c7_commun import commun
+js=commun(js,'bras','coeur','coupe','membres')
 out=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path(tempfile.gettempdir())/'c7-montee-brut.js'
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(js,encoding='utf-8');print('réuni :',len(js))
 subprocess.run(['node',R/'tools/c7_arbre.js',out,C7/'src/js/10-montee.js',RACINES],check=True)

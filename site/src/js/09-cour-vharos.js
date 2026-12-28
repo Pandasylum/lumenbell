@@ -34,7 +34,7 @@ function etoffe(c,L,n,o){const r=rn(o.seed),W=o.r||'bure',U=[0];for(let i=0;i<n;
   for(let i=0;i<n;i++){const a=rang(L,U[i]),b=rang(L,U[i+1]),m=(U[i]+U[i+1])/2,v=o.v(m)+(r()-.5)*.07,A=bz(a,0),Z=bz(a,1),F=o.f==null?.7:o.f,bas=o.bas||0,g=(d0,d1)=>lg(c,A[0],A[1],Z[0],Z[1],[[0,T(W,v+d0)],[.6,T(W,v+d1)],[1,T(W,v+d1+bas)]]),pt=o.pt?[(r()-.5)*5+(o.px||0),o.pt*(.4+r()*.9)]:null;
     V.push(v);bd(a,b,pt,g(-.16,-.2));bd(mel(a,b,.02),mel(a,b,.7),pt&&[pt[0]*.6,pt[1]*.6],g(-.03,-.03));bd(mel(a,b,.04),mel(a,b,.3),pt&&[pt[0]*.4,pt[1]*.3],g(.06+.08*F,.05+.1*F));
     if(F>.2){const e=mel(a,b,.04),k0=.03+r()*.2,k1=.5+r()*.45,w=o.ar||1.5;c.beginPath();for(let j=0;j<=N;j++){const q=bz(e,lp(k0,k1,j/N));j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}for(let j=N;j>=0;j--){const q=bz(e,lp(k0,k1,j/N));c.lineTo(q[0]+w*Math.sin(Math.PI*j/N),q[1])}c.fillStyle=T(W,Math.min(1,v+.22+.2*F),.9);c.fill()}}return{L,U,V}/* pour LB.tisse.etoffe */}
-const galon=(c,L,w,v,r)=>{r=r||'laiton';v=v||.5;ligne(c,L,T(r,.05),w+1.6);ligne(c,L,T(r,v),w);ligne(c,L.map(q=>[q[0]-.4,q[1]-w*.26]),T(r,v+.34),w*.34)};
+const LA=LB.laiton(T),galon=LA.filet;   /* la dorure commune, dans son laiton éteint */
 /* ---------- mains ---------- poignet à l'origine, x vers les doigts ; on voit le dos. s=1 : pouce côté +y, s=-1 : côté -y.
    Doigts en trois phalanges, dessinés de la griffe vers la jointure ; m : matière, g : matière des griffes, L : longueur des doigts, G : griffes, ep : épaisseur */
 const seg=(c,x,y,a,l,w0,w1,m,v)=>{c.save();c.translate(x,y);c.rotate(a);const up=Math.cos(a+.6)>=0?-1:1,g=(k,dy)=>{c.beginPath();c.moveTo(-w0*.55,-w0*k+dy);c.quadraticCurveTo(l*.3,-w0*k*.86+dy,l*.86,-w1*k*1.06+dy);c.quadraticCurveTo(l+w1*.8,0+dy,l*.86,w1*k*1.06+dy);c.quadraticCurveTo(l*.3,w0*k*.86+dy,-w0*.55,w0*k+dy);c.quadraticCurveTo(-w0*1.1,dy,-w0*.55,-w0*k+dy);c.fill()};
@@ -92,7 +92,7 @@ const tete=()=>cale(110,110,56,86,c=>{
   /* la tempe grisonne : trois fils clairs dans le noir */for(const [L,w,v] of [[[[6,-50],[12,-48],[15.500,-39],[17,-26]],1,.42],[[[8,-45],[12.500,-43],[15,-35],[16,-24]],1.300,.62],[[[4,-52],[13,-53],[19,-43],[21,-28]],.7,.3]])meche(c,L,w,v,'gris');
   /* oreille */c.fillStyle=T('peau',.56);c.beginPath();c.ellipse(9,-33,4.2,6.6,-.2,0,TAU);c.fill();c.strokeStyle=T('peau',.9);c.lineWidth=1.200;c.beginPath();c.ellipse(9,-33,3.800,6.200,-.2,2.400,5.400);c.stroke();c.fillStyle=T('peau',.18);c.beginPath();c.ellipse(9.300,-32.600,1.700,3.500,-.2,0,TAU);c.fill()},3);
 /* le catogan, à part : il balance */
-const cato=()=>cale(40,50,8,28,c=>{meche(c,[[21,-22],[27,-17],[26,-6],[31,4]],3.200,.3);meche(c,[[20,-20],[24,-14],[24,-4],[27,2]],2,.52);ligne(c,[[17.500,-17],[22.500,-15.500],[27,-18.500]],T('laiton',.55),2);});
+const cato=()=>cale(40,50,8,28,c=>{meche(c,[[21,-22],[27,-17],[26,-6],[31,4]],3.200,.3);meche(c,[[20,-20],[24,-14],[24,-4],[27,2]],2,.52);galon(c,[[17.500,-17],[22.500,-15.500],[27,-18.500]],2.2,.5);});
 /* ---------- robe ---------- droite, sans pièce ni accroc */
 const LI=[[[-18,-122],[-23,-84],[-25,-40],[-31,-3]],[[0,-128],[-5,-84],[-3,-40],[-6,0]],[[20,-128],[27,-84],[30,-40],[34,-1]],[[28,-118],[38,-84],[43,-40],[55,-2]]];
 const robe=()=>cale(170,170,75,160,c=>{
@@ -106,7 +106,7 @@ const pied=()=>cale(50,20,45,14,c=>{piece(c,'M-24 -8L-10 -10L-8 1L-39 1Q-37 -6 -
 const mant=()=>cale(130,80,62,155,c=>{c.save();c.translate(1,5);c.fillStyle='rgba(8,5,14,.4)';c.fill(new Path2D('M-25 -124Q-28 -108 -29 -99L0 -93L36 -95L42 -108Q38 -136 16 -140Z'));c.restore();
   etoffe(c,[[[-15,-135],[-25,-130],[-30,-117],[-30,-102]],[[-6,-136],[-10,-124],[-12,-110],[-13,-97]],[[9,-139],[14,-126],[15,-112],[15,-95]],[[18,-141],[34,-135],[41,-120],[42,-102]]],8,{r:'bure',seed:34,v:u=>.82-.34*u,pt:4,f:.85,ar:1.5})},3);
 const col=()=>cale(80,50,40,165,c=>{piece(c,'M-21 -128Q-6 -122 11 -128Q22 -133 23 -147Q15 -140 8 -138.500Q-6 -133.500 -18 -135.500Q-23 -133 -21 -128Z',.5,{r:'etole',w:2});galon(c,[[-21,-128.500],[-6,-123.500],[11,-129],[21.500,-140]],1.600,.55);
-  c.fillStyle=T('laiton',.08);c.beginPath();c.arc(-11,-125,4.400,0,TAU);c.fill();c.fillStyle=T('laiton',.72);c.beginPath();c.arc(-11.500,-125.500,3.200,0,TAU);c.fill();c.fillStyle=T('laiton',.98);c.beginPath();c.arc(-12.300,-126.400,1.200,0,TAU);c.fill()},3);
+  /* l'agrafe : un médaillon de laiton, creux, rivé au col */c.save();c.translate(-11.300,-125.200);c.fillStyle=T('laiton',.04);c.beginPath();c.arc(.5,.8,4.900,0,TAU);c.fill();c.fillStyle=T('laiton',.26);c.beginPath();c.arc(0,0,4,0,TAU);c.fill();LA.bord(c,4.700,{v:.56,sd:3,n:28});LA.rivet(c,0,0,1.700,.62);c.restore()},3);
 /* le pan du mantelet qui recouvre l'épaule et la naissance de la manche */
 const vol=()=>cale(80,70,-2,158,c=>{etoffe(c,[[[7,-137],[4,-128],[3,-117],[2,-108]],[[14,-141],[18,-130],[21,-117],[22,-103]],[[20,-143],[34,-137],[42,-121],[45,-101]]],5,{r:'bure',seed:29,v:u=>.72-.3*u,f:.75,ar:1.300,pt:4});c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-120,0,-100,[[0,T('ombre',.05,0)],[1,T('ombre',.05,.36)]]);c.fillRect(0,-122,70,30);c.restore()});
 /* une étoffe cuite qui ondule : bandes cisaillées, le bord d'une bande est toujours celui de la suivante. dx(y) : décalage à la hauteur y */

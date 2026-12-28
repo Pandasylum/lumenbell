@@ -60,11 +60,11 @@ const corps=()=>LB.cacheLayer(BX[2],BX[3],c=>{c.translate(-BX[0],-BX[1]);
   etoffe(c,[[[640,346],[610,350],[610,392],[590,438]],[[664,340],[632,350],[636,396],[620,440]],[[694,336],[668,350],[668,396],[654,440]],[[722,338],[706,356],[702,400],[694,440]],[[744,344],[742,372],[734,404],[738,440]]],6,{seed:36,v:u=>.52-.2*u,pt:8,px:-3,gel:.4,ar:2.2,f:1});
   /* cuisses sous l'étoffe : le dessus prend la fenêtre */
   c.fillStyle=lg(c,622,0,724,0,[[0,T('gel',.86)],[.6,T('gel',.56)],[1,T('gel',.34)]]);c.beginPath();c.moveTo(618,364);c.quadraticCurveTo(622,340,650,336);c.quadraticCurveTo(690,328,724,336);c.quadraticCurveTo(690,344,660,348);c.quadraticCurveTo(634,352,618,364);c.fill();
-  /* revers de la cape, liseré d'or ancien */
-  {const A=[[706,250],[726,296],[716,372],[724,440]],P=[];for(let i=0;i<=18;i++)P.push(bz(A,i/18));brise(c,P.map(q=>[q[0]-3,q[1]]),T('gel',.03,.8),6);ligne(c,P,T('or',.36),3.6);ligne(c,P.map(p=>[p[0]-.8,p[1]]),T('or',.8),1.3)}
-  /* ceinture, cordelière, lanterne éteinte */
-  ligne(c,[[674,338],[694,345],[718,346]],T('gel',.04),7);ligne(c,[[674,336.6],[694,343.6],[718,344.6]],T('or',.5),3.4);ligne(c,[[674,335.6],[694,342.6],[712,343.6]],T('or',.84),1);
-  brise(c,[[LAN[0],344],[LAN[0],LAN[1]-6]],T('or',.12),3.4);brise(c,[[LAN[0]-.6,344],[LAN[0]-.6,LAN[1]-6]],T('or',.62),1.4);
+  /* revers de la cape ; son liseré de laiton se pose après la ceinture, qui passe dessous */
+  let bordCape;{const A=[[706,250],[726,296],[716,372],[724,440]],P=[];for(let i=0;i<=18;i++)P.push(bz(A,i/18));brise(c,P.map(q=>[q[0]-3,q[1]]),T('gel',.03,.8),6);bordCape=()=>K4.OR.filet(c,P,2.8,.5)}
+  /* ceinture de cuir, lanterne éteinte */
+  ligne(c,[[674,338],[694,345],[718,346]],T('gel',.04),8.4);ligne(c,[[674,337.4],[694,344.4],[716,345.4]],T('bois',.34),6.4);ligne(c,[[674,335.2],[694,342.2],[714,343.2]],T('bois',.6),1.2);K4.OR.clous(c,[[680,340],[703,345.4]],.5,1.5);bordCape();
+  K4.OR.filet(c,[[LAN[0],344],[LAN[0],LAN[1]-6]],2.6,.4);K4.OR.rivet(c,LAN[0],343.6,2.6,.48);
   c.save();c.translate(LAN[0],LAN[1]);const f=v=>T('fer',v);c.strokeStyle=f(.06);c.lineWidth=2.4;c.beginPath();c.arc(0,-2,5,Math.PI,TAU);c.stroke();poly(c,[[-11,3],[-3,-6],[3,-6],[11,3],[9,7],[-9,7]],f(.34));poly(c,[[-11,3],[-3,-6],[0,-6],[-1,7],[-9,7]],f(.7));poly(c,[[-9,7],[9,7],[7,31],[-7,31]],T('glace',.1));poly(c,[[-9,7],[-1,7],[-1,31],[-7,31]],T('glace',.4));poly(c,[[-6.6,9],[-4,9],[-3.8,25],[-5.4,25]],T('glace',.9));for(const x of [-8.6,0,8.6])brise(c,[[x,7],[x*.8,31]],f(.1),2);brise(c,[[-9,7],[-7.2,31]],f(.88),1);poly(c,[[-10,31],[10,31],[6,37],[-6,37]],f(.26));poly(c,[[-10,31],[10,31],[9,33],[-10,33]],f(.8));glacons(c,-7,7,36,13,5,4);c.restore();
   /* givre : la traîne se fige en longues lames couchées */
   for(const [x,y,a,l,w] of [[884,438,1.2,46,6],[862,440,.98,36,5],[902,440,1.38,44,5],[838,441,.74,24,4],[600,441,-1.1,26,4],[612,442,-.7,18,3.2]])K4.cristal(c,x,y,a,l,w,0);
@@ -96,10 +96,9 @@ const traits=(c,jour)=>{const V=LB.visage({sk:VS.sk[jour],hc:VS.hc,rn,blanc:'#dc
   if(!jour){c.save();c.translate(663.5,239.6);c.rotate(-.2);c.scale(10.5,4.8);const g=c.createRadialGradient(-.25,-.1,0,0,0,1);for(const [k,v] of [[0,.8],[.35,.62],[.7,.2],[1,0]])g.addColorStop(k,al(sk(.7),v));c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();c.fillStyle='#e9f6f6';c.beginPath();c.ellipse(661.8,226.2,1,1.1,0,0,TAU);c.fill()}
   c.restore();c.globalCompositeOperation='destination-in';c.fill(P(VS.profil));c.fill(P('M610 182L652 195L676 195Q688 206 692 218Q695 238 682 256Q672 264 658 270L610 290Z'))},{k:kM(1.8)});
   c.drawImage(im,630,190,80,90);LB.mem.zero(im);
-  /* la lunette : cercle mince, plus épais du côté de l'ombre ; la branche file sous le capuchon */
-  const L=(d,v,a)=>{c.fillStyle=T('or',v,a);c.fill(P(d),'evenodd')},e=(x,y,a,b)=>`M${x-a} ${y}A${a} ${b} 0 1 0 ${x+a} ${y}A${a} ${b} 0 1 0 ${x-a} ${y}Z`;
-  L(e(665.4,226.4,8.4,9.2)+e(664.9,226,7,7.9),jour?.3:.2);L(e(665,226,7.9,8.8)+e(665.4,226.5,7.2,8),jour?.8:.3);if(!jour)L('M665.4 217.4Q656.6 218.4 657 227Q657.6 233.4 662.4 235Q658.8 231.6 658.6 226.4Q658.8 219.8 665.4 217.4Z',.86);
-  brise(c,[[673.4,225],[684,221.6]],T('or',.14),1.7);brise(c,[[673.4,224.6],[681,222.2]],T('or',jour?.56:.26),.8)};
+  /* la lunette : un cercle de laiton mince ; dans l'ombre, seul son bord tourné vers la fenêtre prend le jour ; la branche file sous le capuchon */
+  const rond=(a0,a1,n)=>Array.from({length:n},(_,i)=>{const a=lp(a0,a1,i/(n-1));return[665.2+7.7*Math.cos(a),226.2+8.5*Math.sin(a)]});
+  K4.OR.filet(c,[[672.6,225.2],[684,221.6]],1.2,jour?.4:.24);K4.OR.filet(c,rond(0,TAU*23/24,24),1.3,jour?.5:.3,null,{ferme:1,droit:1,sd:4});if(!jour)K4.OR.filet(c,rond(2.2,4.5,9),1.2,.66,null,{droit:1,ombre:0,sd:2})};
 const tete=()=>LB.cacheLayer(TX[2],TX[3],c=>{c.translate(-TX[0],-TX[1]);
   const H=new Path2D('M650 192Q664 172 694 168Q730 166 760 152Q780 146 796 156Q780 160 768 176Q758 192 758 214Q760 238 742 258Q720 278 692 280Q668 280 654 266Q678 268 690 250Q698 230 692 210Q682 192 650 192Z');
   /* envers du capuchon */
@@ -109,10 +108,10 @@ const tete=()=>LB.cacheLayer(TX[2],TX[3],c=>{c.translate(-TX[0],-TX[1]);
   etoffe(c,[[[792,154],[690,170],[712,232],[664,274]],[[794,155],[716,176],[730,240],[680,284]],[[796,156],[742,176],[744,250],[704,290]],[[797,157],[762,176],[770,246],[744,290]]],4,{seed:44,v:u=>.5-.2*u,gel:.04,ar:2.4,f:.8});
   c.restore();
   traits(c,0);
-  /* bord du capuchon : galon d'or ancien */
-  {const G=[[652,192],[678,192],[694,212],[696,236],[686,258],[658,268]];ligne(c,G,T('gel',.05),8);ligne(c,G,T('or',.4),5);ligne(c,G.map(p=>[p[0]-1.2,p[1]-.6]),T('or',.8),1.7)}
+  /* bord du capuchon : un galon de laiton terni */
+  {const G=[[652,192],[678,192],[694,212],[696,236],[686,258],[658,268]];ligne(c,G,T('gel',.05),5.8);K4.OR.filet(c,G,4.4,.5,null,{sd:5})}
   /* neige sur le capuchon */
-  c.fillStyle=T('neige',.48);lisse(c,[[656,190],[672,175],[698,169],[730,166],[752,158],[748,168],[724,176],[700,180],[678,186]],1);c.fill();c.fillStyle=T('neige',.98);lisse(c,[[660,185],[676,173],[700,166],[730,163],[748,157],[728,170],[700,174],[680,179]],1);c.fill();
+  LB.matiere.enneige(c,[[656,186],[668,176],[680,171],[694,168],[728.5,163],[746,157.5],[760,152],[774,150]],{h:4.6,lap:7,fin:14,sd:51});
   glacons(c,774,794,160,16,8,6)},{k:kM(1.8)});
 /* le visage revenu : les mêmes traits, au jour, yeux clos */
 const visage=()=>LB.cacheLayer(80,90,c=>{c.translate(-630,-190);traits(c,1)},{k:kM(1.8)});
@@ -129,7 +128,7 @@ function barbe(c,t,sl){BARBE.forEach((q,i)=>{const s=Math.sin(t*.8+i*.7)*2.4-sl*
 const PX=[664,226,150,130];
 const pele=()=>LB.cacheLayer(PX[2],PX[3],c=>{c.translate(-PX[0],-PX[1]);const L=[[[684,250],[680,272],[676,292],[676,306]],[[704,246],[708,276],[704,300],[706,326]],[[724,238],[746,268],[742,300],[748,336]],[[744,232],[782,254],[784,288],[794,320]]];
   c.save();c.translate(2,3);c.globalAlpha=.32;c.fillStyle='#040a22';c.beginPath();c.moveTo(684,250);c.quadraticCurveTo(676,280,676,306);c.quadraticCurveTo(712,338,748,336);c.quadraticCurveTo(774,332,794,320);c.quadraticCurveTo(784,262,744,232);c.fill();c.restore();
-  etoffe(c,L,5,{seed:52,v:u=>.56-.24*u,pt:15,gel:.3,ar:2.2,f:1});c.fillStyle=T('neige',.5);lisse(c,[[738,232],[760,238],[782,258],[790,284],[778,268],[762,252],[744,244]],1);c.fill();c.fillStyle=T('neige',.98);lisse(c,[[738,230],[762,236],[782,255],[789,276],[774,260],[758,246],[744,239]],1);c.fill()},{k:kM(1.8)});
+  etoffe(c,L,5,{seed:52,v:u=>.56-.24*u,pt:15,gel:.3,ar:2.2,f:1});LB.matiere.enneige(c,[[737,232],[751,233],[765,239],[778,250],[787,266]],{h:3.6,lap:7,fin:9,pente:[.25,.85],sd:53})},{k:kM(1.8)});
 /* la main qui écrit : longue, osseuse ; pouce et index pincent la hampe, les autres doigts se replient. Repère : poignet à droite, plume en (-7,4) */
 const doigt=(c,P,w,v)=>{for(let i=0;i<P.length-1;i++){c.strokeStyle='#050b22';c.lineWidth=w*2+1.1;c.lineCap='round';c.beginPath();c.moveTo(P[i][0],P[i][1]);c.lineTo(P[i+1][0],P[i+1][1]);c.stroke()}
   for(let i=0;i<P.length-1;i++)SC4.os4(c,P[i],P[i+1],w*(1-.16*i),w*(.86-.22*i),v);const a=P[P.length-2],b=P[P.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=(b[0]-a[0])/l,y=(b[1]-a[1])/l;poly(c,[[b[0]-x*4-y*w*.7,b[1]-y*4+x*w*.7],[b[0]-x*4+y*w*.7,b[1]-y*4-x*w*.7],[b[0]+x*5,b[1]+y*5]],T('encre',.04))};
@@ -140,7 +139,7 @@ return{mainDos,mainDev,LAN,barbe,meche,etoffe,bz,mel,BX,SX,TX,PX,Q}})();
 const scribe=function(c,t,o){const T=K4.T,Q=S5.Q,sl=o.slump||0,warm=o.warm==null?1:o.warm,vein=o.vein==null?1:o.vein,br=Math.sin(t*1.1)*.9,g0=c.globalAlpha,B=S5.BX,X=S5.TX;
   c.drawImage(Q.corps,B[0],B[1],B[2],B[3]);c.globalAlpha=g0*(.82+.18*Math.sin(t*.9));c.drawImage(Q.corps.souv,...S5.SX);c.globalAlpha=g0;
   /* main lointaine, posée sur le bord du pupitre */
-if(!GE3.loin(c)){K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[622,300],[668,292],[668,300],[624,308]],T('gel',.5));K4.brise(c,[[622,300],[629,326]],T('or',.6),2.2);SC4.os4(c,[628,310],[618,307],4,3.6,.4);
+if(!GE3.loin(c)){K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16));K4.poly(c,[[622,300],[668,292],[668,300],[624,308]],T('gel',.5));K4.OR.filet(c,[[622,300],[629,326]],2.4,.44);SC4.os4(c,[628,310],[618,307],4,3.6,.4);
   for(let i=3;i>=0;i--){const x=600+i*5.4,y=308-i*1.9;SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}}
   const H=o.hand||[lp(580,618,o.w||0),lp(334,320,o.w||0)+Math.sin((o.w||0)*TAU*6)*1.2],rc=ez(cl((H[0]-612)/40))*ez(cl((304-H[1])/50));   /* la tête recule quand la main monte devant elle */
   const tt=f=>{c.save();c.translate(700+14*rc,250);c.rotate(-.16*sl+.13*rc+(o.tete||0));c.translate(-700,-250+sl*10+br);f();c.restore()};
@@ -156,7 +155,7 @@ if(!GE3.loin(c)){K4.poly(c,[[622,300],[668,292],[672,330],[630,326]],T('gel',.16
   /* ouverture de la manche : doublure noire d'encre, galon, pointe givrée */
   {const a=haut[3],b=bas[3],q=[lp(a[0],b[0],.5)-11,lp(a[1],b[1],.5)+2],p=[lp(a[0],b[0],.5)+9,lp(a[1],b[1],.5)-3];c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(q[0],q[1],b[0],b[1]);c.quadraticCurveTo(p[0],p[1],a[0],a[1]);c.fillStyle='#050b22';c.fill();
     SC4.os4(c,[wr[0]+8,wr[1]+4],[H[0]+4,H[1]],4.4,3.4,.6);
-    c.lineCap='round';for(const [col,W,d] of [[T('or',.36),4,0],[T('or',.8),1.4,-1]]){c.strokeStyle=col;c.lineWidth=W;c.beginPath();c.moveTo(a[0]+d+3,a[1]+1);c.quadraticCurveTo(p[0]+d,p[1],b[0]+d,b[1]-1);c.stroke()}
+    K4.OR.filet(c,Array.from({length:9},(_,i)=>{const u=i/8,k=1-u;return[k*k*(a[0]+3)+2*k*u*p[0]+u*u*b[0],k*k*(a[1]+1)+2*k*u*p[1]+u*u*(b[1]-1)]}),3.4,.5,null,{droit:1,sd:7});
     for(let i=0;i<4;i++){const e=S5.bz(bas,1-i*.075);K4.poly(c,[[e[0]-2.4,e[1]-1.5],[e[0]+2.4,e[1]-1.5],[e[0]+.4,e[1]+14-i*2.6]],T('glace',.86))}}
   /* l'encre remonte de la plume vers le cœur ; des grains pâles redescendent */
   if(vein>0){c.globalAlpha=g0*vein;for(let k=0;k<3;k++){const A=S5.mel(haut,bas,.14+k*.16);K4.ligne(c,[[H[0]+5,H[1]-3+k*2.6],A[3],S5.bz(A,.72),S5.bz(A,.45-.06*k),S5.bz(A,.24+.05*k)],T('encre',.02),2.3-k*.45)}const K=BOSS_T.vein,A=S5.mel(haut,bas,.22);for(let i=0;i<K.n;i++){const u=(t*K.v+i/K.n)%1,p=u<.3?m([S5.LAN[0],S5.LAN[1]],A[0],u/.3):u<.86?S5.bz(A,(u-.3)/.56):m(A[3],H,(u-.86)/.14);c.fillStyle='#e8f8f2';c.beginPath();c.arc(p[0],p[1],1.5,0,TAU);c.fill()}c.globalAlpha=g0}
