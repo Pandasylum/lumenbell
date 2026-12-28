@@ -45,7 +45,7 @@ function corps(c,fn,o){const g=toile(O1,c),M=c.getTransform();O1=g.canvas;M.e+=a
 function plie(c,X,L,am){const u=c.canvas.width/W,e=ail(c),lg=LB.ailes.rw(c.canvas),ht=c.canvas.height,p=5*u,x0=Math.max(0,(X-L)*u+e),x1=Math.min(lg,(X+L)*u+e);if(x1-x0<8||am<.4)return;const g=toile(O2,c);O2=g.canvas;c.save();LB.ailes.raw(c);g.drawImage(c.canvas,x0,0,x1-x0,ht,x0,0,x1-x0,ht);
   for(let x=x0;x<x1;x+=p){const v=((x-e)/u-X)/L,s=Math.max(x0,Math.min(x1-p-1,x-am*u*Math.sin(v*Math.PI)*(1-v*v)*1.6));c.drawImage(O2,s,0,p,ht,x,0,p+1,ht)}c.restore()}
 /* rais de lumière : fuseaux qui s'ouvrent et s'éteignent au loin */
-function rais(c,x,y,L,al,rgb){if(al<=.01)return;for(const [a,o,l] of L.a){const R=L.r*l,g=c.createRadialGradient(x,y,4,x,y,R);g.addColorStop(0,'rgba('+rgb+','+al+')');g.addColorStop(.3,'rgba('+rgb+','+al*.45+')');g.addColorStop(.7,'rgba('+rgb+','+al*.12+')');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;for(const z of [1,.5]){c.beginPath();c.moveTo(x+Math.cos(a+1.57)*3,y+Math.sin(a+1.57)*3);c.lineTo(x+Math.cos(a-o*z)*R,y+Math.sin(a-o*z)*R);c.lineTo(x+Math.cos(a+o*z)*R,y+Math.sin(a+o*z)*R);c.lineTo(x+Math.cos(a-1.57)*3,y+Math.sin(a-1.57)*3);c.fill()}}}
+function rais(c,x,y,L,al,rgb){if(al<=.01||!L.a.length)return;const n=L.a.length;LB.matiere.gerbes(c,x,y,L.a.map(q=>q[0]),0,L.r*1.25,Math.min(1,al*2.2),rgb,1.5*L.a.reduce((s,q)=>s+q[1],0)/n)}
 /* poussière de bois soulevée par un choc */
 function poudre(c,x,y,u,k,sd){if(u<0||u>1.1)return;LB.matiere.poussiere(c,x,y+8*k,u,120*k,70*k,sd,{dur:1.15,v:.5})}
 const nuit=(c,k)=>{if(k>0){c.fillStyle='rgba(3,5,14,'+k+')';c.fillRect(-260,-60,W+520,H+120)}};   /* plus large que les ailes : image penchée par la caméra comprise */

@@ -51,9 +51,9 @@ function claveaux(c,L,e0,e1,l,vf,r,s,mince){const S=[0];for(let i=1;i<L.length;i
 function membre(c,P,wd,l,v,s,q,dv){c.save();c.lineCap='butt';c.lineJoin='miter';c.strokeStyle=T('pierre',.02);c.lineWidth=wd+2;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore();const h=wd/2,z=wd*.28;claveaux(c,P,s>0?-h:-h+z,s>0?h-z:h,l,()=>v,q,s,wd<5);claveaux(c,P,s>0?h-z:-h+z,s>0?h:-h,l,()=>v+(dv==null?.24:dv),q,s,1)}
 /* le bois et le fer du chapitre : la trousse commune, dans la nuit */
 const BO={...LB.bois.de({bois:['#0a0d1a','#181c2e','#2b2d40','#46444f','#726a6c','#b0a699'],fer:R.fer}),pose:LB.bois.pose,rectP:LB.bois.rectP};
-/* corniche de neige : bourrelet peint en trois tons, lèvre qui déborde ; le clair est du côté s (1 : droite) */
-function neige(c,x0,x1,y,h,seed,s){const r=rn(seed),w=x1-x0,n=Math.max(3,Math.round(w/16)),H=[],L=[];for(let i=0;i<=n;i++){const u=i/n,e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*.96+.02))),.35);H.push([x0-3+(w+6)*u,y-h*e*(.65+r()*.5)]);L.push([x1+3-(w+6)*u,y+h*(.12+r()*.42)])}
-  const P=H.concat(L);lisse(c,P,1);c.fillStyle=T('neige',.42);c.fill();c.save();c.clip();c.translate((s||1)*-1.2,-h*.3);lisse(c,P,1);c.fillStyle=T('neige',.74);c.fill();c.translate((s||1)*2,-h*.26);lisse(c,P,1);c.fillStyle=T('neige',.98);c.fill();c.restore()}
+/* neige d'un rebord, d'un chapiteau, d'un pied de mur : la neige posée commune (LB.matiere.enneige), en congères inégales, d'un bout à l'autre ; h son épaisseur, le clair est du côté s (1 : droite) */
+function neige(c,x0,x1,y,h,seed,s){const w=x1-x0,b=Math.min(w*.2,h*1.1+2),n=Math.floor(w/64),r=rn(seed);
+  LB.matiere.enneige(c,[[x0-2.5,y+h*.32],[x0+b*.4,y+h*.05],[x0+b,y],[x1-b,y],[x1-b*.4,y+h*.05],[x1+2.5,y+h*.32]],{h,lap:Math.max(1.6,Math.min(8,h*.66)),fin:Math.min(w*.3,h*1.7+2),pente:[.2,.75],tas:Array.from({length:n},(_,k)=>[x0+w*(k+.2+.6*r())/n,14+24*r(),r()*1.05-.45]),givre:h<4?.25:.45,coule:h<5?0:Math.round(w/90),cote:s||1,sd:1+Math.abs(Math.round(seed||0))%59})}
 /* glaçons sous une arête */
 function glacons(c,x0,x1,y,len,seed,pas){const r=rn(seed);for(let x=x0+r()*6;x<x1;x+=(pas||7)*(.5+r()*1.2)){const l=len*(.25+r()*r()*1.1),w=1.4+l*.07;poly(c,[[x-w,y],[x+w,y],[x+.3,y+l]],T('glace',.5));poly(c,[[x,y],[x+w,y],[x+.3,y+l]],T('glace',.86));if(l>len*.6){c.fillStyle=T('glace',1,.9);c.fillRect(x+w*.3,y,.8,l*.45)}}}
 /* cristal : prisme de glace à trois pans, pointe biseautée ; (x,y) pied, a angle (0 : vers le haut), l longueur, w demi-largeur, v clarté */
@@ -79,6 +79,8 @@ function tour(c,x,by,s,o){o=o||{};const side=o.side||1,Rp=o.R||R.pierre,Rt=o.Rt|
   c.restore()}
 /* nappe de lumière sur un calque : fond en bas d'une forme */
 const voile=(c,y0,y1,col,a0,a1,x0,x1)=>{c.fillStyle=lg(c,0,y0,0,y1,[[0,css(col,a0)],[1,css(col,a1)]]);c.fillRect(x0==null?-E:x0,Math.min(y0,y1),(x1==null?960+2*E:x1-x0),Math.abs(y1-y0))};
+/* la dorure commune, dans l'or terni du chapitre (LB.laiton) */
+const OR=LB.laiton(T,'or');
 /* le fer des chaînes du chapitre (LB.chaine) */
 const CH=()=>LB.chaine.de('#2a4c74','#a9cbe0');
-return{CH,E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,membre,BO,hexa,neige,glacons,cristal,pic,tour,voile}})();
+return{CH,OR,E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,membre,BO,hexa,neige,glacons,cristal,pic,tour,voile}})();

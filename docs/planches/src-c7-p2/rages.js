@@ -26,7 +26,12 @@ const fissO=(c,x0,t,h,t1)=>{const k=w(t,h,h+.36),al=1-sm(w(t,t1,t1+.7));if(k<=0|
 /* il hurle : pas un mot, un souffle qui part de lui */
 const cri=(c,p,u)=>{for(let i=0;i<4;i++){const d=u-i*.17;if(d<=0||d>.6)continue;for(let j=0;j<9;j++){const a=-PI+(j-4)*.24-.2,r=24+230*d,l=60*(1-d/.6);bande(c,v=>[p[0]+Cs(a+.1*v)*(r+l*v),p[1]+Sn(a+.1*v)*(r+l*v)],0,1,7*(1-d/.6),BL.slice(1),.8*(1-d/.6),7)}}};
 /* l'ombre remonte la chaîne, du puits à son épaule */
-const monte_=(c,F,t,t0,t1)=>{const k=w(t,t0,t0+.9),al=1-sm(w(t,t1,t1+.5));if(k<=0||al<=0)return;const q=corps(F,t),r=SL.TROU,A=[r[0]-14,r[1]-6],f=v=>{const p=mil(A,q.dos,v);return[p[0]+4*Sn(v*17-t*9),p[1]+30*Sn(PI*v)*.4*(1-F.P(t).tir)+4*Cs(v*15-t*9)]};bande(c,f,0,k,17,OB.slice(0,3),al,26);bande(c,v=>{const p=f(v);return[p[0],p[1]-5]},Math.max(0,k-.5),k,5,OB.slice(2),al*.9,18)};
+const monte_=(c,F,t,t0,t1)=>{const k=w(t,t0,t0+.9),al=1-sm(w(t,t1,t1+.5));if(k<=0||al<=0)return;const q=corps(F,t),r=SL.TROU,A=[r[0]-14,r[1]-6],C=EA.dosL()||[q.dos,mil(A,q.dos,.5),A],L=[...C.slice().reverse()],S=[0];L.unshift([r[0]-3,r[1]+5]);for(let i=1;i<L.length;i++)S.push(S[i-1]+Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));
+ const tot=S[S.length-1],at=d=>{let i=1;while(i<L.length-1&&S[i]<d)i++;return mil(L[i-1],L[i],cl((d-S[i-1])/((S[i]-S[i-1])||1)))},k1=sm(k)*(.35+.65*al)*.97,N=72;
+ c.save();c.globalAlpha*=Math.min(1,al*1.6);/* deux bras de l'Umbryn (la pièce commune du C6) s'enroulent à la chaîne, tour après tour ; là où ils passent derrière, elle les recouvre */
+ for(const [e,ph,amp,su,v,k2] of [[4.2,PI,8,-1,.2,.82],[8.2,0,9.5,1,.3,1]]){const P=[],Z=[],kk=k1*k2;for(let i=0;i<=N;i++){const u=i/N*kk,d=u*tot,p=at(d),n=at(d+3),o=at(Math.max(0,d-3)),l=Math.hypot(n[0]-o[0],n[1]-o[1])||1,g=d/62*TAU+ph-t*1.1,m=amp*Math.min(1,d/40)*(1-.45*u)+1.6*Sn(t*2.3+d*.05);P.push([p[0]-(n[1]-o[1])/l*Sn(g)*m,p[1]+(n[0]-o[0])/l*Sn(g)*m]);Z.push(Cs(g)<-.1?p:null)}
+  P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)];p[2]=Math.atan2(b[1]-a[1],b[0]-a[0])});K6.ruban(c,P,e,{t,r:'nuit',v,suc:su,coussins:1,eff:.55,min:.6});
+  {c.save();c.beginPath();for(const p of Z)if(p){c.moveTo(p[0]+9,p[1]);c.arc(p[0],p[1],9,0,TAU)}c.clip();EA.chaine(c);c.restore()}}c.restore()};
 /* étoffe et tôle arrachées : elles volent, tombent, restent. r 'ivoire' : la cape, de grands pans doublés de bleu ; 'nuit' : la manche, des bandes courtes et deux éclats de tôle.
    Un pan est une vraie étoffe (K6.etoffe) : ses deux bords ondulent, l'air le freine, un bout touche avant l'autre, il se couche en gardant ses plis. pa : sa place le long du pan (0 à 1), e : d'un bord à l'autre (-1 à 1) */
 function lambeaux(c,p,d,n,sd,r){if(d<0)return;const cape=r==='ivoire',m=cape?6:4;

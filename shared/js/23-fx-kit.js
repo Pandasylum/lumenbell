@@ -27,7 +27,7 @@ function ruban(c,px,py,v0,v1,z,t,tons){if(z<.05)return;tons=tons||RUBAN.or;const
   if(gros>7&&gamme(tons)){const P=[],n=18;for(let j=0;j<=n;j++){const v=v0+(v1-v0)*j/n;P.push([px(v),py(v)])}
     /* un trajet qui se casse (un rebond, une arme qui repart) s'arrondit : la lumière coule, elle ne se plie pas */for(let k=0;k<2;k++)for(let j=1,a=P[0];j<n;j++){const p=P[j],b=P[j+1],q=[(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4];a=p;P[j]=q}
     for(let j=0;j<=n;j++){const u=j/n,a=P[Math.max(0,j-1)],b=P[Math.min(n,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;P[j].push(-dy/l,dx/l,gros*(.08+.92*Math.pow(u,1.2))*(u>.9?Math.sqrt(1-Math.pow((u-.9)/.105,2)):1))}
-    if(LB.matiere.clarte(c,P,t,gamme(tons),{f:640,libre:1}))return}
+    if(LB.matiere.lame){LB.matiere.lame(c,v=>{const m=v*n,i=Math.min(n-1,m|0),r=m-i;return[P[i][0]+(P[i+1][0]-P[i][0])*r,P[i][1]+(P[i+1][1]-P[i][1])*r]},gros*2.2,1,t,gamme(tons));return}if(LB.matiere.clarte(c,P,t,gamme(tons),{f:640,libre:1}))return}
   for(const [w,col,l] of tons){const s=v1-(v1-v0)*l;if(v1-s<.02)continue;
     for(let j=0;j<=N;j++){const k=part(j),v=s+(v1-s)*k,a=Math.min(1,v+.01),b=Math.max(0,v-.01),an=Math.atan2(py(a)-py(b),px(a)-px(b)),h=w*z*Math.pow(k,1.3)*(1+.14*Math.sin(k*11-t*20))*(gros>4&&j>N-3?[.1,.6,.9][N-j]:1),x=px(v),y=py(v),si=Math.sin(an)*h,co=Math.cos(an)*h;
       EH[j*2]=x-si;EH[j*2+1]=y+co;EB[j*2]=x+si;EB[j*2+1]=y-co}
@@ -64,10 +64,9 @@ function gerbe(c,x,y,k,n,d,col,seed){if(k<=0||k>=1)return;seed=seed==null?1:seed
 function etoile(c,x,y,r,nb,rot,col){LB.matiere.etoile(c,x,y,r,nb,rot,col)}
 /* virgule : arc de pinceau effilé aux deux bouts, de a0 à a1 sur l'ellipse (rx, ry), ep épaisseur au plus fort ; z rayon d'arrivée (part du départ : une spirale si z n'est pas 1) */
 function virgule(c,x,y,rx,ry,a0,a1,ep,col,z){if(ep<.3||rx<1)return;const N=Math.max(6,Math.min(16,Math.ceil(Math.abs(a1-a0)*7)));for(let q=0;q<2;q++)for(let i=0;i<=N;i++){const u=(q?N-i:i)/N,a=a0+(a1-a0)*u,e=ep*Math.pow(Math.sin(Math.PI*(.02+.96*u)),.8)*(q?-.42:.58);const s=z==null?1:1+(z-1)*u;pt(x+Math.cos(a)*(rx*s+e),y+Math.sin(a)*(ry*s+e*(.35+.65*Math.min(1,ry/rx))))}lisse(c,col)}
-/* onde : un cercle en coups de pinceau qui se chevauchent, épais et fins, chacun avec son filet clair. e avancement (0 à 1) : elle s'amincit et se rompt en s'ouvrant ; T = [ton, clair] */
-const ONDE=[[0,2.5,1],[2.1,1.7,.62],[3.6,2.2,.86],[5.5,1.25,.5]];
-function onde(c,x,y,rx,ry,e,ep,T,ph){if(e<=0||e>=1||rx<2)return;const f=1-e,g=c.globalAlpha;c.globalAlpha=g*Math.min(1,f*2.2);
-  for(let i=0;i<4;i++){const [a,l,k]=ONDE[i],s=a+(ph||0)+e*.5,L=l*(1-.45*e),w=ep*k*(.3+.7*f),d=(i%2?-1:1)*ep*.35;virgule(c,x,y,rx+d,ry+d*ry/rx,s,s+L,w,T[0]);virgule(c,x,y,rx+d-w*.06,ry+(d-w*.06)*ry/rx,s+L*.14,s+L*.8,w*.42,T[1])}c.globalAlpha=g}
+/* onde : un cercle de son ou d'air (LB.matiere.cercle). e avancement (0 à 1) : il se déchire en s'ouvrant ; T = [ton, clair] ; ep force */
+const CHAUD={},orDe=T=>{const k=String(T);if(CHAUD[k]==null){const m=/#(..)..(..)/.exec([].concat(T).find(v=>v[0]==='#')||'#000000');CHAUD[k]=parseInt(m[1],16)-parseInt(m[2],16)>50?1:0}return CHAUD[k]?'or':LB.matiere.rampe(T)};/* un son doré est toujours du même or */
+const onde=(c,x,y,rx,ry,e,ep,T,ph)=>LB.matiere.cercle(c,x,y,rx,ry,e,ep,orDe(T),ph);
 /* lames : gerbe de lumière, pétales effilés et courbes, longs et courts ; r0 pied, r1 pointe, h largeur, T tons du dehors au cœur */
 function lames(c,x,y,r0,r1,n,rot,h,T){if(r1-r0<2||h<.3)return;const J=T.length;for(let j=0;j<J;j++){const k=1-j/J*.62;c.fillStyle=T[j];c.beginPath();
     for(let i=0;i<n;i++){const a=rot+i*TAU/n+.22*Math.sin(i*4.1),q=[1,.52,.78,.42,.9,.6][i%6],l=r0+(r1-r0)*q*(1-j*.1),w=h*k*(.55+.45*q),C=Math.cos(a),S=Math.sin(a),m=r0+(l-r0)*.3,v=(i%2?1:-1)*(l-r0)*.05,ex=x+C*l-S*v,ey=y+S*l+C*v;

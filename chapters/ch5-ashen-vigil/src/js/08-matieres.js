@@ -58,13 +58,13 @@ const R={
   pierre:LB.vol.R5.pierre};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a),P=d=>typeof d==='string'?new Path2D(d):d;
 /* touches d'une pièce : celles de LB.da.brush, tracées par lots de même force et même largeur (un bras vivant en compte deux mille par image) */
-function touches(c,b,n,col,seed,an,len,w){const r=rn(seed),G=n<10?2:4,L=[];for(let i=0;i<n;i++){const x=b[0]+r()*b[2],y=b[1]+r()*b[3],l=len*(.4+r()),a=an+(r()-.5)*.5,al=.25+r()*.75,la=w*(.4+r()),g=L[i%G]=L[i%G]||{p:new Path2D(),al,la},dx=Math.cos(a)*l,dy=Math.sin(a)*l;g.p.moveTo(x,y);g.p.quadraticCurveTo(x+dx*.5+(r()-.5)*5,y+dy*.5,x+dx,y+dy)}
+function touches(c,b,n,col,seed,an,len,w,lots){const r=rn(seed),G=lots||(n<10?2:4),L=[];for(let i=0;i<n;i++){const x=b[0]+r()*b[2],y=b[1]+r()*b[3],l=len*(.4+r()),a=an+(r()-.5)*.5,al=.25+r()*.75,la=w*(.4+r()),g=L[i%G]=L[i%G]||{p:new Path2D(),al,la},dx=Math.cos(a)*l,dy=Math.sin(a)*l;g.p.moveTo(x,y);g.p.quadraticCurveTo(x+dx*.5+(r()-.5)*5,y+dy*.5,x+dx,y+dy)}
   const ga=c.globalAlpha;c.lineCap='round';c.strokeStyle=col;for(const g of L){c.globalAlpha=ga*g.al;c.lineWidth=g.la;c.stroke(g.p)}c.globalAlpha=ga}
 /* pièce peinte : ton d'ombre, couches de plus en plus claires vers la source (en haut à gauche), arêtes, touches */
 function piece(c,d,bb,v,o){o=o||{};const p=P(d),r=o.r||'cendre',n=o.n||4,s=o.w||Math.min(bb[2],bb[3])*.085,f=o.far?.55:1,sx=o.sx==null?-1:o.sx,sd=(Math.abs(bb[0]*7+bb[1]*3)+301)|0;
   c.fillStyle=T(r,v-.3*f);c.fill(p);c.save();c.clip(p);for(let k=1;k<=n;k++){c.save();c.translate(sx*k*s,-k*s*.55);c.fillStyle=T(r,v-.3*f+k/n*.42*f);c.fill(p);c.restore()}
   if(o.croute)croute(c,bb,v,o);
-  touches(c,bb,Math.round(bb[2]*bb[3]/190)+3,T(r,1,.09),sd,o.an==null?-1.2:o.an,15,2.2);touches(c,bb,Math.round(bb[2]*bb[3]/220)+3,T(r,0,.2),sd+9,o.an==null?-1.05:o.an,13,2.6);
+  touches(c,bb,Math.round(bb[2]*bb[3]/190)+3,T(r,1,.09),sd,o.an==null?-1.2:o.an,15,2.2,o.lots);touches(c,bb,Math.round(bb[2]*bb[3]/220)+3,T(r,0,.2),sd+9,o.an==null?-1.05:o.an,13,2.6,o.lots);
   const big=[bb[0]-60,bb[1]-60,bb[2]+120,bb[3]+120],band=(dx,dy,col)=>{const q=new Path2D();q.rect(...big);q.addPath(p,new DOMMatrix().translate(dx,dy));c.fillStyle=col;c.fill(q,'evenodd')};
   band(sx*1.7,-1.1,T(r,v-.34*f,.8));band(-sx*1.7,1.1,T(r,Math.min(1,v+.34*f),o.ar==null?.9:o.ar));c.restore();return p}
 /* cendre durcie : plaques de boue sèche, chacune son ton ; joint sombre, ou de lumière (o.jl) quand le Lumen passe dessous */
@@ -80,7 +80,7 @@ function etoffe(c,L,n,o){const r=rn(o.seed),W=o.r||'drap',U=[0];for(let i=0;i<n;
   for(let i=0;i<n;i++){const a=rang(L,U[i]),b=rang(L,U[i+1]),m=(U[i]+U[i+1])/2,v=o.v(m)+(r()-.5)*.07,A=bz(a,0),Z=bz(a,1),F=o.f==null?.7:o.f,bas=o.bas||0,g=(d0,d1)=>lg(c,A[0],A[1],Z[0],Z[1],[[0,T(W,v+d0)],[.6,T(W,v+d1)],[1,T(W,v+d1+bas)]]),pt=o.pt?[(r()-.5)*5+(o.px||0),o.pt*(.4+r()*.9)]:null;
     V.push(v);bd(a,b,pt,g(-.16,-.2));bd(mel(a,b,.02),mel(a,b,.7),pt&&[pt[0]*.6,pt[1]*.6],g(-.03,-.03));bd(mel(a,b,.04),mel(a,b,.3),pt&&[pt[0]*.4,pt[1]*.3],g(.06+.08*F,.05+.1*F));
     if(F>.2){const e=mel(a,b,.04),k0=.03+r()*.2,k1=.5+r()*.45,w=o.ar||1.5;c.beginPath();for(let j=0;j<=N;j++){const q=bz(e,lp(k0,k1,j/N));j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}for(let j=N;j>=0;j--){const q=bz(e,lp(k0,k1,j/N));c.lineTo(q[0]+w*Math.sin(Math.PI*j/N),q[1])}c.fillStyle=T(W,Math.min(1,v+.22+.2*F),.9);c.fill()}}return{L,U,V}/* pour LB.tisse.etoffe */}
-const galon=(c,L,w,v)=>{v=v||.5;ligne(c,L,T('laiton',.05),w+1.6);ligne(c,L,T('laiton',v),w);ligne(c,L.map(q=>[q[0]-.4,q[1]-w*.26]),T('laiton',v+.34),w*.34)};
+/* la dorure : la commune (LB.laiton) */const galon=LB.laiton(T).filet;
 const fente=(c,L,w,r)=>{ligne(c,L,T(r||'cendre',.02),w||2);ligne(c,L.map(q=>[q[0]-.4,q[1]+(w||2)*.75]),T(r||'cendre',.8,.6),.9)};
 /* volume d'un corps entier : jour en haut à gauche, ombre en bas à droite, reflet froid au ras de l'ombre */
 function volume(c,x0,y0,x1,y1,a){c.save();c.globalCompositeOperation='source-atop';const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(240,238,232,'+.2*a+')');g.addColorStop(.34,'rgba(240,238,232,0)');g.addColorStop(.52,'rgba(14,12,20,0)');g.addColorStop(1,'rgba(14,12,20,'+.66*a+')');c.fillStyle=g;c.fillRect(-900,-900,1800,1800);c.restore()}

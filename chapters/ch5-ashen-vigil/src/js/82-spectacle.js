@@ -3,8 +3,8 @@ const ajoute=(p,o)=>Object.assign(p,o);
 /* cadre, dans les limites du décor */
 const cadre=(T,t)=>{let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}const u=a===b?0:ez(S01(t,a[0],b[0]-a[0])),k=lp(a[1],b[1],u),m=599.5*(1-1/k);return[k,Math.max(480-m,Math.min(480+m,lp(a[2],b[2],u))),Math.max(270/k,Math.min(540-270/k,lp(a[3],b[3],u)))]};
 
-/* trois largeurs l'une dans l'autre : le bord d'un rayon se perd dans l'air */
-const rayons=(c,x,y,A,t,l,a)=>A.forEach((g,i)=>{const r=g+.07*Math.sin(t*.7+i*2.1),L=l*(.72+.28*Math.sin(t*1.3+i*1.7)),g0=c.createRadialGradient(x,y,6,x,y,L);g0.addColorStop(0,'rgba(248,250,252,0)');g0.addColorStop(.1,'rgba(248,250,252,'+a*.36+')');g0.addColorStop(.38,'rgba(226,232,238,'+a*.2+')');g0.addColorStop(1,'rgba(214,221,228,0)');c.fillStyle=g0;for(const q of [1.5,.95,.45]){const w=(.05+.035*(i%3))*q,e=5*q;c.beginPath();c.moveTo(x+Math.cos(r+1.57)*e,y+Math.sin(r+1.57)*e);c.lineTo(x+Math.cos(r-w)*L,y+Math.sin(r-w)*L);c.lineTo(x+Math.cos(r+w)*L,y+Math.sin(r+w)*L);c.lineTo(x-Math.cos(r+1.57)*e,y-Math.sin(r+1.57)*e);c.fill()}});
+/* des rayons d'argent : ceux de tout le jeu */
+const rayons=(c,x,y,A,t,l,a)=>LB.matiere.gerbes(c,x,y,A,t,l*1.25,Math.min(1,a*1.3),'claire',.09);
 /* ================= Le spectacle, commun à toutes les scènes =================
    Un temps de film (tf) étire, retient ou presse le plan ; la nuit se perce autour des lanternes ; le géant se découpe sur le jour ; le dernier contre fait mal avant chaque fin.
    Une scène de film = { p plan, r son rendu, len, tf, SEC secousses, gr(T) tremblement, cj(T) contre-jour [ombre, liseré], nuit(T), trous(T,t) lumières [x, y, rayon, force], apres(c,T,t), pres(c,T) tout près de l'objectif, cam }. */
@@ -13,7 +13,7 @@ let CJ=null,DANS=0,DERG=null,DERA=null,FILM5=0;
 /* le géant passe par ici dès qu'une scène le met à contre-jour */
 {const d0=GT.draw;GT.draw=(c,P,t,o)=>{if(FILM5)DERG=[P,t,o];if(!(CJ&&CJ[0]+CJ[1]>.01))return d0(c,P,t,o);DANS=1;const R=contreJour(c,CJ[0],CJ[1],z=>d0(z,P,t,o));DANS=0;return R};GT.nu=d0;
 /* où est la lanterne du vieil homme, d'où qu'il soit dessiné */const a0=AV.draw;AV.draw=(c,P,...r)=>{if(FILM5)DERA=[MC(c),AV.geo(P).lant];return ARGCJ?contreJour(c,ARGCJ[0],ARGCJ[1],z=>a0(z,P,...r)):a0(c,P,...r)}}
-/* posé sur le lit, il sort de l'ombre du géant peu à peu, sans saut de lumière */let LITCJ=0;{const a0=AG.couche;AG.couche=(c,...r)=>LITCJ>.01&&CJ&&!DANS?contreJour(c,CJ[0]*LITCJ,CJ[1]*LITCJ,z=>a0(z,...r)):a0(c,...r)}
+/* posé sur le lit, il sort de l'ombre du géant peu à peu, sans saut de lumière */let LITCJ=0;{const a0=COUCHE5.pose;COUCHE5.pose=(c,...r)=>LITCJ>.01&&CJ&&!DANS?contreJour(c,CJ[0]*LITCJ,CJ[1]*LITCJ,z=>a0(z,...r)):a0(c,...r)}
 const lantA=c=>{if(!DERA)return[-999,-999];const q=new DOMPoint(...DERA[1]).matrixTransform(DERA[0]).matrixTransform(MC(c).inverse());return[q.x,q.y]};
 
 /* la nuit, percée de lumières */

@@ -279,10 +279,12 @@ function drawGesture(t){
   const lw=S.mode==='play'&&S.th.some(th=>th.learn&&!th.res&&t>th.t0+P1.learn.arrive-.4)&&!(S.held&&TN-S.pressT>=REL.min);   /* la leçon attend : ombre du dôme et bouton qui bat */
   LB.leconBouton(lw);if(lw)LB.drawDomeHint(X,HXF,HYF,t,DOMER);
   relFx(X,t,relT())}
+/* le dôme rend le coup : une onde d'or le quitte, seulement au-dessus du sol */
+function rideD(r,u){X.save();X.beginPath();X.rect(HXF-r-60,HYF-r-60,2*r+120,r+60);X.clip();LB.fx.onde(X,HXF,HYF,r,r,.1+.8*u,16,OND_A,r|0);X.restore()}
 /* chargé : éclat au plein, puis le dôme vire à l'ambre et bat, la lanterne flambe, des étincelles montent vers elle */
 function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
   if(f<.35){const u=f/.35;X.save();X.globalCompositeOperation='screen';gl(X,L[0],L[1],80*(1-u)+30,'255,214,120',1-u);X.restore();star(X,L[0],L[1],46*(1-u),10,.3,'rgba(255,224,138,.9)',.4);
-    const R=DOMER+30*ez(u);X.save();X.globalAlpha=1-u;LB.fx.virgule(X,HXF,HYF,R,R,Math.PI-.02,TAU+.02,13*(1-u)+2,OND_A[0]);LB.fx.virgule(X,HXF,HYF,R,R,Math.PI+.2,TAU-.35,5*(1-u)+1,OND_A[1]);X.restore()}
+    const R=DOMER+30*ez(u);X.save();X.globalAlpha=1-u;rideD(R,u);X.restore()}
   X.save();X.globalCompositeOperation='screen';const g=X.createRadialGradient(HXF,HYF,DOMER*.3,HXF,HYF,DOMER);g.addColorStop(0,'rgba(255,200,110,0)');g.addColorStop(1,'rgba(255,200,110,'+(.12+.1*b)+')');
   X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
   for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
@@ -339,7 +341,7 @@ function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.
   const Cr=S.crush;if(Cr)LB.domeCrush(X,HXF,HYF,DOMER,(t-Cr.t0)/LB.DOME_CRUSH,{seed:(Cr.t0*10|0)+5,bleu:Cr.bleu});
   if(F&&F.dome===1&&!S.held){const q=1-(t-F.t0)/TENIR.reste;if(q>0&&q<=1)LB.drawDome(X,HXF,HYF,{a:q,t})}   /* tenu jusqu'au bout : le dôme s'efface avec ce qui passe encore dessus */
   if(F){const u=(t-F.t0)/GUARD_FX.dur;if(u>=0&&u<1){X.save();X.globalCompositeOperation='lighter';X.lineCap='round';const a=F.perfect?GUARD_FX.perfect:1;
-    if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.save();X.globalAlpha*=(1-u)*a;LB.fx.virgule(X,HXF,HYF,r,r,Math.PI-.02,TAU+.02,8*(1-u)+1.5,OND_A[0]);LB.fx.virgule(X,HXF,HYF,r,r,Math.PI+.3,TAU-.2,3.4*(1-u)+.6,OND_A[1]);X.restore()}
+    if(F.dome){const r=DOMER+GUARD_FX.dome*u;X.save();X.globalAlpha*=(1-u)*a;rideD(r,u);X.restore()}
     X.restore()}
     if(F.perfect&&!F.dome){X.save();seveParfait(X,HXF+16+GUARD_FX.r*1.25,HYF-80,HYF+4,t-F.t0,(F.t0*10|0)+3);X.restore()}}
   }

@@ -132,13 +132,15 @@ if(require.main===module)(async()=>{const [quoi,...dks]=process.argv.slice(2).fi
   if(!C){console.log('errs',JSON.stringify([(quoi||'?')+' : pas de ligne dans CHAPITRES (tests/tenirs.js) ; y déclarer chaque tenir et sa lecture, « dessus » ou « autour »']));process.exitCode=1;return b.close()}
   if(quoi==='modele')require('child_process').execFileSync('python3',[path.join(ROOT,'tools/nouveau_chapitre.py'),'ch9-modele','Modele','--essai'],{stdio:'inherit'});
   const html=quoi==='modele'?copie(path.join(ROOT,'build/out/modele/page/index.html'),'ch9'):copie(path.join(ROOT,'site',quoi,'index.html'),quoi);
-  await Promise.all((dks.length?dks:['easy','normal','hard']).flatMap(dk=>C.phases.map(async ph=>{const ctx=await b.newContext({viewport:{width:915,height:412}}),ou=quoi+' '+dk+' phase '+ph;await ctx.addInitScript(()=>{window.__mkLB=()=>window.__LB={}});await horloge(ctx,30);
+  /* huit pages à la fois : les 51 du C7 ouvertes d'un coup se partagent deux cœurs, et les dernières dépassaient les 30 s de chargement */
+  const file=(dks.length?dks:['easy','normal','hard']).flatMap(dk=>C.phases.map(ph=>async()=>{const ctx=await b.newContext({viewport:{width:915,height:412}}),ou=quoi+' '+dk+' phase '+ph;await ctx.addInitScript(()=>{window.__mkLB=()=>window.__LB={}});await horloge(ctx,30);
     const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(ou+' : '+e.message));
     try{await pg.goto('file://'+html);await avance(pg,400);const lu=Object.assign({},...Object.values(C.tenirs)),o=await pg.evaluate(robot,{lien:LIEN[quoi]||LIEN.modele,ph,dk,T,CAS,lu,ici:Object.keys(C.tenirs[ph]||{}),graine:77,sans:!Object.keys(lu).length});
       console.log(ou,': calme',o.calme.toFixed(2),'s ·',o.duree,'s jouées ·',Object.keys(o.R).join(', '));
       if(o.calme<T.calme)errs.push(ou+' : '+o.calme.toFixed(2)+' s de calme avant la première attaque, attendu '+T.calme);if(Object.keys(o.rates).length)errs.push(ou+' : le robot rate des coups ordinaires '+JSON.stringify(o.rates));
       for(const [k,r] of Object.entries(o.R)){if(!lu[k]){errs.push(ou+' : tenir « '+k+' » non déclaré (CHAPITRES, tests/tenirs.js)');continue}(vus[k]=vus[k]||new Set()).add(dk);
         const E=juge(r,lu[k],o.fat);if(detail||E.length)for(const [c,v] of Object.entries(r.cas))console.log('     ',k.padEnd(12),c.padEnd(8),JSON.stringify(v));for(const e of E)errs.push(ou+' · '+k+' · '+e)}}
-    catch(e){errs.push(ou+' : '+e.message.split('\n').slice(0,2).join(' '))}await ctx.close()})));
+    catch(e){errs.push(ou+' : '+e.message.split('\n').slice(0,2).join(' '))}await ctx.close()}));
+  await Promise.all(Array.from({length:8},async()=>{while(file.length)await file.shift()()}));
   for(const k of Object.keys(Object.assign({},...Object.values(C.tenirs))))if(!vus[k])errs.push(quoi+' : tenir « '+k+' » déclaré, jamais vu');
   await b.close();console.log('errs',JSON.stringify(errs,null,1));process.exitCode=errs.length?1:0})();

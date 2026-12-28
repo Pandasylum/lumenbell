@@ -12,16 +12,16 @@ RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B
 def finale(js):
     """De la forme finale (parties 2 et 3), les parties 1 et 2 ne prennent que les phalanges de la grande main et les nuits de l'Umbryn."""
     co=(R/'docs/planches/src-umbryn/colosse.js').read_text(encoding='utf-8');um=(R/'docs/planches/src-umbryn/umbryn.js').read_text(encoding='utf-8')
-    l=lambda k:next(x for x in co.split('\n') if x.startswith(k));cuit=co[co.index('const L=[[108,34]'):];cuit=cuit[:cuit.index('},\n')]
+    l=lambda k:next(x for x in co.split('\n') if x.startswith(k))
     nu=um[um.index("K6.R.nuit=[")+10:];nu=nu[:nu.index(';')]
     i=js.index("const FIN=(()=>{");z=js.index("\n})();\n",js.index("},draw,finale,avant,lampe",i))+7
-    js=js[:i]+"const FIN=(()=>{const {T,piece,cale,ligne,rn,TAU}=K6,{cont,tr,ferme,fus,jour}=UM,Q={};\n"+l('const phal=')+'\n'+l('const ongle=')+"\nreturn{NU:"+nu+",CO:{Q},init(){"+cuit+"}}})();\n"+js[z:]
+    js=js[:i]+"const FIN=(()=>{const {T,piece,cale,ligne,rn,TAU}=K6,{cont,tr,ferme,fus,jour}=UM,Q={};\n"+l('const phal=')+'\n'+l('const ongle=')+'\n'+l('const doigts=')+"\nreturn{NU:"+nu+",CO:{Q,doigts},init(){doigts(Q)}}})();\n"+js[z:]
     # la partie 2 y ajoute trois détails de peau et la voûte qui s'ouvre : son ciel (celui du décor cuit) et ses pans de pierre, taillés dans la salle cuite la première fois qu'ils tombent. Le même objet sert aux deux parties, dans le kit commun
     U_=R/'docs/planches/src-umbryn';um=(U_/'umbryn.js').read_text(encoding='utf-8').split('\n');l=lambda k:next(x for x in um if x.startswith('const '+k+'='))
     db=(U_/'debris.js').read_text(encoding='utf-8');db=db[db.index("const DB=(()=>{"):]
     for a,b in (("/* ---------- éclats","/* ---------- pans de mur"),("/* ---------- la ronde","return{roc,")):db=db[:db.index(a)]+db[db.index(b):]
     db=un(un(db,"SL.met(c,SL.Q.bati)","c.drawImage(SL.C,-AI,-140,1300,680)"),"return{roc,loin,gros,pres,dessine,Q,init(){","return{dessine,Q,rends(){for(const k in Q){for(const f of ['av','ar'])if(Q[k][f])LB.mem.zero(Q[k][f].L);delete Q[k]}},init(){if(Q.a)return;")
-    js=un(js,",CO:{Q},init(){",",CO:{Q,ciel(c,t,o,k){c.fillStyle='#070a22';c.fillRect(-AI,-300,1300,162);c.drawImage(SL.C0,-AI,-140,1300,680);c.fillStyle=`rgba(7,8,26,${k})`;c.fillRect(-AI,-300,1300,840)}},DB,avec(f){DB.init();const g=K6.R.nuit;K6.R.nuit=this.NU;try{f()}finally{K6.R.nuit=g}},UM:{fus,ride,pores,perle},init(){")
+    js=un(js,",CO:{Q,doigts},init(){",",CO:{Q,doigts,ciel(c,t,o,k){c.fillStyle='#070a22';c.fillRect(-AI,-300,1300,162);c.drawImage(SL.C0,-AI,-140,1300,680);c.fillStyle=`rgba(7,8,26,${k})`;c.fillRect(-AI,-300,1300,840)}},DB,avec(f){DB.init();const g=K6.R.nuit;K6.R.nuit=this.NU;try{f()}finally{K6.R.nuit=g}},UM:{fus,ride,pores,perle},init(){")
     i=js.index("const FIN=(()=>{");k=js.index("\nreturn{NU:",i);js=js[:k]+'\n'+'\n'.join(map(l,('ride','pores','perle')))+'\nconst AI=170;\n'+db.rstrip()+js[k:]
     return js
 def adapte(bas):
@@ -34,7 +34,7 @@ def monte(bas):
     # soulevé, ses pieds suivent les fils : lu à chaque pas
     bas=un(bas,"const G={L:g(),relit(t){","if(F.sus){const g_=g;g=()=>g_().map((L,i)=>(L.sus=t=>F.sus(t,i),L))}const G={L:g(),relit(t){");bas=un(bas,"const g=()=>[pas(","let g=()=>[pas(")
     # il ne peint que ce que ces parties montrent ; tout se rend en quittant la phase
-    bas=un(bas,"init(){umb(()=>{UM.init();LI.init()});FIN.plans&&initF();umb(()=>{PA=pauM(.34,1);PD=pauM(.32,0);AV=avb();QS={};for(const n of ['g0','g1','g2','d0','d1','d2','og','od'])QS[n]=sombreV(FIN.CO.Q[n])})}","init(){umb(()=>{UM.init();FIN.init();PA=pauM(.34,1);PD=pauM(.32,0);AV=avb();QS={};for(const n of ['g0','g1','g2','d0','d1','d2','og','od'])QS[n]=sombreV(FIN.CO.Q[n])})}")
+    bas=un(bas,"init(){umb(()=>{UM.init();LI.init()});FIN.plans&&initF();umb(()=>{PA=pauM(.34,1);PD=pauM(.32,0);AV=avb();QS={};for(const n of ['g0','g1','g2','d0','d1','d2','og','od'])QS[n]=sombreV(FIN.CO.Q[n]);petites()})}","init(){umb(()=>{UM.init();FIN.init();PA=pauM(.34,1);PD=pauM(.32,0);AV=avb();QS={};for(const n of ['g0','g1','g2','d0','d1','d2','og','od'])QS[n]=sombreV(FIN.CO.Q[n]);petites()})}")
     return bas
 def bruts():
     sys.path.insert(0,str(P3));sp=importlib.util.spec_from_file_location('c7p3',P3/'build.py');B=importlib.util.module_from_spec(sp);sp.loader.exec_module(B)

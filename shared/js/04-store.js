@@ -2,7 +2,7 @@
    Clés communes à la série : lb-<nom> pour les noms de COMMON ; propres à un chapitre : lb-<id>-<nom> (LB.key).
    LB.store.get lit la nouvelle clé, sinon les anciennes dans l'ordre (OLD_KEYS communes, puis celles du chapitre, puis
    les préfixes du chapitre) et recopie la première trouvée dans la nouvelle. Les anciennes clés ne sont jamais effacées ni écrites. */
-LB.COMMON=['lang','snd','mus','help','tuto','feats','feats-tours','feats-suite','touches','ecran','bg','shake','flash','deux','dalton'];
+LB.COMMON=['lang','snd','mus','genv','help','tuto','feats','feats-tours','feats-suite','touches','ecran','bg','shake','flash','deux','dalton','veilleur'];
 LB.OLD_KEYS={'lb-lang':['pn-lang','eb-lang'],'lb-snd':['db-optSnd'],'lb-mus':['db-optMus'],'lb-help':['db-optHelp']};
 LB.id='';LB.old={};LB.oldPrefix=[];
 LB.key=name=>LB.COMMON.includes(name)?'lb-'+name:'lb-'+LB.id+'-'+name;
@@ -13,6 +13,8 @@ LB.store={get(k,d){try{let v=localStorage.getItem(k);
   return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* Le choix de la fin du Chapitre VI, gardé pour le Chapitre VII : LB.choixVharos('sceller' | 'sacrifier') l'écrit, LB.choixVharos() le rend, null si le Chapitre VI n'est pas fini. Finir le chapitre l'écrit ; revoir la fin depuis le menu n'y touche pas. */
 LB.choixVharos=v=>{const k='lb-ch6-choix';if(v==='sceller'||v==='sacrifier')LB.store.set(k,v);const r=LB.store.get(k,null);return r==='sceller'||r==='sacrifier'?r:null};
+/* Le Veilleur ou la Veilleuse (lb-veilleur : 'h' ou 'f'), choisi au premier lancement puis au Hub : LB.heroine() dit si c'est elle, LB.heroine(true | false) l'écrit. Rien d'autre n'en dépend : mêmes gestes, même progression, mêmes hauts faits. */
+{let elle=null;LB.heroine=v=>{if(v!=null)LB.store.set('lb-veilleur',v?'f':'h');if(v!=null||elle===null)elle=v!=null?!!v:LB.store.get('lb-veilleur','h')==='f';return elle}}
 /* Vraie fin vue (lb-<id>-end) : ouvre l'Épreuve quand le chapitre ne l'ouvre pas d'office (TRIAL_OPEN du chapitre) */
 LB.endSeen=()=>LB.store.get(LB.key('end'),'0')==='1';
 /* À appeler en tête du chapitre, avant toute lecture : id (préfixe lb-<id>-), old ({nouvelle clé:[anciennes]}),

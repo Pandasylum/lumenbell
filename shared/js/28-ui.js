@@ -120,7 +120,7 @@ LB.HUD_CSS=()=>{const T=LB.HUD_T,s='.bars .pips span',sock='color-mix(in srgb,va
  '@keyframes hudM{0%{transform:skewX('+(-T.skew)+'deg) translateY(-5px) scale(1.9)}100%{transform:skewX('+(-T.skew)+'deg)}}\n'+
  '.lb-rm .bars .pips span::before,.lb-rm .bars .pips span::after,.lb-rm .bars .bar .pips,.lb-rm .bars .bar span b,.lb-rm .bars .pips span>i{animation:none!important}\n'};
 LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
-  OUT='.mbtn:not(.gear),.phases li,.langs button:not(.gear),.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
+  OUT='.mbtn:not(.gear),.phases li,.btn.ghost,.mlink,.mph button,.hsopts button,.skip',   /* contour --lis, fond --matter */
   CARD='.card,.mcard .tnote,.hsbox',   /* contour --lis, fond dégradé */
   SOLID='.btn:not(.ghost)',   /* plein --lis */
   ALL=OUT+','+CARD+','+SOLID+',.ward',
@@ -140,7 +140,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  '.ward::before{background:var(--ward)}\n'+
  '.ward::after{top:'+T.wardTop+'px;right:'+T.right+'px;background:linear-gradient(color-mix(in srgb,var(--ward) 20%,transparent),color-mix(in srgb,var(--ward) 5%,transparent)),var(--night)}\n'+
  /* survol et état actif */
- '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.langs button:not(.gear):not([aria-pressed=true]):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
+ '.mbtn:not(.gear):hover::after,.phases li:not(.on):hover::after,.btn.ghost:hover::after,.mlink:hover::after,.mph button:not([aria-pressed=true]):not(:disabled):hover::after,.hsopts button:not([aria-pressed=true]):not(:disabled):hover::after,.skip:hover::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  '.btn:not(.ghost):hover::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  '.ward:active::after,.ward.down::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
  /* bouton d'action : bleu au repos (aux trois chapitres), doré à l'appui ; le doré monte du centre (LB.wardFx, LB.WARD_FX) ; clic sec au changement de phase */
@@ -157,7 +157,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  'html.kbd :is('+OUT+'):not([aria-pressed=true]):not(:disabled):focus-visible::after,html.kbd .phases li:not(.on):focus-within::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}\n'+
  'html.kbd .btn:not(.ghost):focus-visible::after{background:color-mix(in srgb,var(--lis) 80%,#fff)}\n'+
  'html.kbd .ward:focus-visible::after{background:color-mix(in srgb,var(--ward) 30%,var(--night))}\n'+
- '.phases li.on::after,.mph button[aria-pressed=true]::after,.langs button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
+ '.phases li.on::after,.mph button[aria-pressed=true]::after,.hsopts button[aria-pressed=true]::after{background:var(--lis)}\n'+
  '.ov.clear .card::after{opacity:.84}\n'+
  '.ov.bas{place-items:end center!important;padding-bottom:14px!important;background:none!important}\n'+   /* carte posée au bas de la dernière image d'un film (LB.card.show({bas:true})) */
  /* panneau des réglages (hub, menu, pause) : c'est le voile qui défile, pas le panneau, pour que le fond et le cadre couvrent tout ; sans barre */
@@ -165,7 +165,7 @@ LB.FRAME_CSS=()=>{LB.charte.pose();const T=LB.FRAME_T,
  '#lbSet::-webkit-scrollbar,#hset::-webkit-scrollbar{display:none}\n'+
  '#lbSet .hsbox,#hset .hsbox{flex:none;margin:auto;max-height:none;overflow:visible}\n'+
  /* couleurs du texte */
- '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.langs button[aria-pressed=true],.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
+ '.phases li.on,.mph button[aria-pressed=true] b,.mph button[aria-pressed=true] span,.hsopts button[aria-pressed=true],.btn:not(.ghost){color:var(--ink)}\n'+
  '.btn.ghost,.mlink,.mph button b{color:var(--lis)}\n'+
  /* polices : libellés en petites capitales (Alegreya SC), texte en Alegreya Sans ; aucune capitale forcée */
  '.eyebrow,.bar span,.rtab small{font-family:var(--font-display);font-weight:700;text-transform:none;letter-spacing:.04em;font-size:15px}\n'+
@@ -461,7 +461,7 @@ LB.menu=(()=>{
     m.appendChild(particles());
     m.appendChild(LB.ui.mk('button',{type:'button',class:'mbtn',id:'introBtn'},'▶ Intro'));
     m.appendChild(LB.ui.mk('button',{type:'button',class:'mbtn',id:'outroBtn',hidden:''},'▶ Outro'));
-    m.appendChild(LB.ui.mk('div',{class:'langs',id:'langs',role:'group','aria-label':'Language'},LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('')+LB.gearBtn()));
+    m.appendChild(LB.ui.mk('div',{class:'langs',id:'langs'},LB.gearBtn()));
     LB.settings.mount(stage,$('mGear'),h.onSet);
     nb=document.querySelectorAll('#phases button').length;LB.phases.lit();LB.phases.change.push(()=>{phases();LB.hud.verrous()});
     const b=(dk,pr)=>'<button type="button" data-diff="'+dk+'"'+(pr?' aria-pressed="true"':'')+'><b></b><span></span></button>';
@@ -500,7 +500,7 @@ LB.menu=(()=>{
     $('introBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onIntro)h.onIntro()});
     $('outroBtn').addEventListener('click',e=>{e.currentTarget.blur();if(h.onOutro)h.onOutro()});
     if(LB.fromHub)$('mHub').addEventListener('click',e=>{e.currentTarget.blur();LB.toHub(C.n)});   /* une seule navigation, même au double appui */
-    document.querySelectorAll('#langs button[data-lang]').forEach(bt=>bt.addEventListener('click',()=>{LB.lang.set(bt.dataset.lang);lang();if(h.onLang)h.onLang();bt.blur()}));
+    LB.lang.change.push(()=>{lang();if(h.onLang)h.onLang()});
     lang();
     return m;
   }
@@ -530,8 +530,6 @@ LB.menu=(()=>{
     $('introBtn').textContent='▶ Intro';$('outroBtn').textContent='▶ Outro';
     if(LB.fromHub){$('mHub').querySelector('.nm').textContent=LB._('Chapters','Chapitres');$('mHub').setAttribute('aria-label',LB._('Back to the chapters','Retour aux chapitres'))}
     $('mphM').setAttribute('aria-label',LB._('Choose difficulty','Choisir la difficulté'));$('mphT').setAttribute('aria-label',LB.tx(C.trial.name));
-    document.querySelectorAll('#langs').forEach(e=>e.setAttribute('aria-label',LB._('Language','Langue')));
-    document.querySelectorAll('#langs button[data-lang]').forEach(bt=>bt.setAttribute('aria-pressed',String(bt.dataset.lang===LB.lang.cur)));
     LB.pause.lang();LB.settings.lang();fitLabels();
   }
   /* titres des boutons : une seule ligne, police réduite seulement si le titre dépasse (ex. « Épreuve de la terre ») */
@@ -739,11 +737,13 @@ LB.cue=(()=>{
   return{track}})();
 
 /* ---------- LB.settings : roue de réglages du menu des chapitres (décision docs/decisions/2026-11-02-chapter-settings.md) ----------
-   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Musique lb-mus, Bruitages lb-snd, (type slider : curseur 0-100 %, lb-musv / lb-sndv),
+   Même panneau et même style que le hub (classes hset, hsbox, hsrow…). Lignes : LB.SETTINGS_T (Langue lb-lang, Volume général lb-genv, Musique lb-mus, Bruitages lb-snd, (type slider : curseur 0-100 %, lb-musv / lb-sndv),
    Aide visuelle lb-help), au même format que SETTINGS_T du hub (type toggle : get, set) ; off() : ligne verrouillée (aide en Difficile et en Épreuve,
    affichée Off sans toucher à lb-help). La roue est dans #langs du menu (LB.gearBtn). mount(stage, bouton, onSet) ; onSet(id) après
    un changement. Échap ferme, Tab reste dans le panneau, le focus revient à la roue. */
 LB.SETTINGS_T=[
+  {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>LB.lang.set(l)},
+  {id:'gen',type:'slider',label:['Master volume','Volume général'],get:()=>LB.audio.genV,set:v=>LB.audio.setMasterLevel(v)},
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'bg',type:'toggle',label:['Play sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},

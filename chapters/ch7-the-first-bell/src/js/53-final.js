@@ -98,7 +98,9 @@ function avanceC(dt){const C=S.p.fx.choix;if(!S.held)C.libre=true;
   if(tient&&C.t>=P3C.T0){if(r<P3C.lit)C.t+=dt;else if(r>P3C.D-.8)C.t+=P3C.lit-r}else{C.t+=dt;if(C.t>=P3C.T0+3*P3C.D)C.t-=3*P3C.D}}
 /* le choix est fait : la fin choisie est gardée (finChoisie, lue par la fin ; clé « fin » du chapitre), puis l'outro */
 const finChoisie=v=>{const k=LB.key('fin');if(v)LB.store.set(k,v);return LB.store.get(k,'')};
-function finitC(v){finChoisie(v);LB.feats.vu('7-fins',v,P3C.noms);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
+/* chaque fin vue débloque son hub, la dernière s'y affiche (clés « fins » et « hub », lues par site/src/js/09-hub-fins.js) */
+function hubFin(v){const k=LB.key('fins');let L=[];try{L=JSON.parse(LB.store.get(k,'[]'))}catch(e){}L=P3C.noms.filter(n=>n===v||n===LB.store.get(LB.key('fin'),'')||Array.isArray(L)&&L.includes(n));LB.store.set(k,JSON.stringify(L));LB.store.set(LB.key('hub'),v)}
+function finitC(v){hubFin(v);finChoisie(v);LB.feats.vu('7-fins',v,P3C.noms);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
 /* la musique suit l'image (64-music.js) */
 const syncF=o=>MUSIQUE.final(o);
 /* la partie s'inscrit (40-parties.js) : elle se joue sans le moteur du Premier */

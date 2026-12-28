@@ -18,9 +18,8 @@ function ruban(c,pt,q,w,T,tail){if(q<=0)return;tail=tail||.42;const k1=min(1,q),
 function croissant(c,x,y,rx,ry,a0,a1,e,col,rot){if(e<.3||rx<=0||ry<=0)return;const N=16,co=cos(rot||0),si=sin(rot||0),p=(r,s,a)=>{const u=cos(a)*r,v=sin(a)*s;return[x+u*co-v*si,y+u*si+v*co]};c.fillStyle=col;c.beginPath();
   for(let i=0;i<=N;i++){const q=p(rx,ry,a0+(a1-a0)*i/N);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}
   for(let i=N;i>=0;i--){const k=e*Math.pow(sin(PI*i/N),.8),q=p(max(0,rx-k),max(0,ry-k*ry/rx),a0+(a1-a0)*i/N);c.lineTo(q[0],q[1])}c.closePath();c.fill()}
-/* onde de choc : anneau brisé en croissants inégaux, trois tons ; elle s'amincit au lieu de pâlir */
-function onde(c,x,y,rx,ry,e,T,seed,n){if(e<1.1)return;n=n||5;for(let i=0;i<n;i++){const a=(i+R(i,seed)*.5)/n*TAU+seed,l=TAU/n*(.55+.4*R(i,seed+3)),k=.65+.5*R(i,seed+5),s=1-.05*R(i,seed+9);
-    croissant(c,x,y,rx*s,ry*s,a,a+l,e*k,T[0]);croissant(c,x,y,rx*s,ry*s,a+l*.06,a+l*.94,e*k*.62,T[1]);croissant(c,x,y,rx*s,ry*s,a+l*.18,a+l*.8,e*k*.28,T[3])}}
+/* onde de choc : le cercle commun (LB.matiere.cercle), or ou froid selon ses tons ; il pâlit à mesure que e, son épaisseur, tombe */
+function onde(c,x,y,rx,ry,e,T,seed){if(e>=.6)LB.matiere.cercle(c,x,y,rx,ry,.3,e*1.8,T===OR||T===GLA?'or':'claire',seed)}
 /* étoile de choc irrégulière, trois tons */
 function etoile(c,x,y,r,n,T,seed,rot){if(r<1)return;const a=rot||0;LB.matiere.etoile(c,x,y,r,n,a,T[1]);LB.matiere.etoile(c,x,y,r*.6,n,a+.3,T[3])}
 /* éclat : lames effilées qui fusent du point d'impact ; q de 0 à 1 */
@@ -165,8 +164,8 @@ function toll(){const Hd=S.kingTop||{x:664,y:GY-252},Ip={x:HX+54,y:GY-88},c=ctx,
     if(th.res&&th.res!=='ok'){const q=(gt-th.okT)/.34;if(q<1)eclat(c,Ip.x,Ip.y,q,80,10,GLA,5,6)}}})}
 /* la cloche de tête vibre : deux gerbes de croissants de part et d'autre (repère du corps, appelé par drawBoss1) */
 /* dernier glas : la cloche de tête sonne une fois, l'onde s'éteint avec la lampe */
-function glasFin(u){if(u>1.9)return;const c=ctx,q=ANCIEN.q,h=q&&q.head;if(!h)return;const x=700+h[0]-20,y=GY+h[1]-34;c.save();for(let i=0;i<3;i++){const k=c1((u-i*.22)/1.4);if(k<=0||k>=1)continue;const r=54+130*eo(k),e=7*(1-k)*c1(k*9);for(const s of[-1,1])son(c,x,y,r,r*.92,.55,e,GLA,s>0?-.35:PI+.35)}c.restore()}
-function tollTete(a){const c=ctx,q=ANCIEN.q,h=q&&q.head,x=h?h[0]:-34,y=GY+(h?h[1]:-250)-34;c.save();for(let i=0;i<3;i++){const u=(gt*1.7+i/3)%1,r=58+58*u,e=6.5*sin(PI*u)*c1(a*1.3);for(const s of[-1,1])son(c,x,y,r,r*.92,.5,e,GLA,s>0?-.35:PI+.35)}c.restore()}
+function glasFin(u){if(u>1.9)return;const c=ctx,q=ANCIEN.q,h=q&&q.head;if(!h)return;const x=700+h[0]-20,y=GY+h[1]-34;c.save();for(let i=0;i<3;i++){const k=c1((u-i*.22)/1.4);if(k<=0||k>=1)continue;const r=54+130*eo(k);LB.matiere.cercle(c,x,y,r,r*.72,k,13,'or',i)}c.restore()}
+function tollTete(a){const c=ctx,q=ANCIEN.q,h=q&&q.head,x=h?h[0]:-34,y=GY+(h?h[1]:-250)-34;c.save();for(let i=0;i<3;i++){const u=(gt*1.7+i/3)%1,r=58+58*u;LB.matiere.cercle(c,x,y,r,r*.8,u,13*c1(a*1.3),'or',i)}c.restore()}
 function echoes(){if(!S.echoes||!S.echoes.length)return;S.echoes=S.echoes.filter(e=>gt-e.t0<1);plat(ctx,()=>{for(const e of S.echoes){const age=gt-e.t0,u=c1(age/.6),h=headPos(),tx=h.x-30,ty=h.y-34,an=at2(ty-e.y,tx-e.x);
     if(u<1){const k=eout(u),x=lerp(e.x,tx,k),y=lerp(e.y,ty,k);for(let i=2;i>=0;i--)son(ctx,x-cos(an)*(24+i*17),y-sin(an)*(24+i*17),24,46-i*8,1.1,11-i*2.6,OR,an)}
     else{const q=(age-.6)/.4;eclat(ctx,tx,ty,q,110,11,OR,4,8);onde(ctx,tx,ty,24+74*eo(q),22+66*eo(q),9*(1-q),OR,6,5)}}})}

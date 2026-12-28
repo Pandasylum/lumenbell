@@ -44,7 +44,7 @@ async function shots(dir,files){fs.mkdirSync(dir,{recursive:true});const b=await
   const shot=async k=>{await pg.mouse.move(0,0);await pg.waitForTimeout(60);await pg.screenshot({path:path.join(dir,tag+'-'+k+'.png'),animations:'disabled'})};
   const click=async sel=>{await pg.evaluate(s=>{const e=document.querySelector(s);if(!e)throw new Error('absent: '+s);e.click()},sel)};
   await adv(30);
-  if(lang)await click('#langs button[data-lang='+lang+']');
+  if(lang)await click('#lbSet [data-id=langue] [data-v='+lang+']');
   await adv(60);await shot('menu');
   if(nm==='old')continue;
   // sous-menu de l'Epreuve (nom, records, note), puis retour
@@ -204,11 +204,11 @@ async function cineShots(dir,files){fs.mkdirSync(dir,{recursive:true});const b=a
   let now=0;
   if(ch==='ch1'){
    const adv=n=>pg.evaluate(n=>window.__adv(n),n);
-   await adv(30);await click('#langs button[data-lang='+lang+']');await adv(30);
+   await adv(30);await click('#lbSet [data-id=langue] [data-v='+lang+']');await adv(30);
    await click(k==='intro'?'#mphM [data-diff=normal]':'#outroBtn');if(k==='intro')await click('#mphP [data-ph="1"]');
    for(const t of CINE_AT.ch1[k]){await adv(Math.round((t-now)*60));now=Math.round(t*60)/60;await shot(t)}
   }else{
-   await pg.evaluate(l=>{document.querySelector('#langs button[data-lang='+l+']').click();const T=window.__t;if(T.LB.cine)T.LB.cine.manual=true},lang);
+   await pg.evaluate(l=>{document.querySelector('#lbSet [data-id=langue] [data-v='+l+']').click();const T=window.__t;if(T.LB.cine)T.LB.cine.manual=true},lang);
    await pg.evaluate(k=>{const T=window.__t;if(k==='intro')T.startRun('normal',false);else T.playEpilogue(()=>{})},k);
    for(const t of CINE_AT.ch2[k]){const n=Math.round((t-now)*60)-1;await pg.evaluate(n=>{for(let i=0;i<n;i++)window.__t.step(1/60,false);window.__t.step(1/60,true)},n);now=Math.round(t*60)/60;await shot(t)}
   }

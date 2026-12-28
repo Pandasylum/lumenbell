@@ -5,6 +5,7 @@ page/body.html
 js/00-open.js
 @shared
 js/02-core.js
+js/03-veilleuse.js
 js/04-sfx.js
 js/06-tables.js
 js/08-matieres.js
@@ -34,6 +35,7 @@ js/33-p2-contres.js
 js/34-p2-plans.js
 js/35-p2-sons.js
 js/36-p2-combat.js
+js/40-p3-couche.js
 js/40-p3-meubles.js
 js/40-p3-decor.js
 js/41-p3-lanterne.js

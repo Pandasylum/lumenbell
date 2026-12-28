@@ -19,7 +19,7 @@ const TITLE=CH==='commun'?'du code partagé (tous les chapitres)':'du Chapitre '
 const errs=[];
 const code=script(fs.readFileSync(DIST,'utf8'));
 // _(en, fr) commune a la serie (shared/js/08-lang.js), reprise par le chapitre
-if(!/LB\._=\(en,fr\)=>LB\.lang\.cur==='fr'\?fr:en;/.test(code)||!/const _=LB\._;/.test(code))errs.push('definition _(en,fr) absente du dist');
+if(!/LB\._=\(en,fr\)=>LB\.elle\(LB\.lang\.cur==='fr'\?fr:en\);/.test(code)||!/const _=LB\._;/.test(code))errs.push('definition _(en,fr) absente du dist');
 // appels _(en, fr) + cartons {d, en, fr} (duree en secondes), dans l'ordre du script
 const Q="(?:'(?:[^'\\\\\\n]|\\\\.)*'|\"(?:[^\"\\\\\\n]|\\\\.)*\"|`(?:[^`\\\\]|\\\\.)*`)";
 const SC=new RegExp('\\{[^{}]*?\\bd:\\s*([\\d.]+)[^{}]*?\\ben:\\s*('+Q+')\\s*,\\s*fr:\\s*('+Q+')[^{}]*?\\}','g');
@@ -34,6 +34,9 @@ if(CH==='ch3'){const m=code.match(/const CAP=(\{[\s\S]*?\]\]\});/);
  if(!m)errs.push('table CAP (legendes des films) introuvable');
  else Object.values(Function('return '+m[1])()).flat().forEach((c,i)=>{if(c[0]||c[1])rows.push({at:m.index+i/1000,args:[JSON.stringify(c[0]),JSON.stringify(c[1])],d:''})})}
 rows.sort((a,b)=>a.at-b.at);
+// 6. la Veilleuse : chaque « avant » de LB.elle.mots (03-veilleuse.js du chapitre) est un texte du jeu, mot pour mot ; sinon il resterait au masculin sans que rien le dise.
+//    Un texte neuf qui parle du héros (il, lui, « Touché ») demande sa ligne dans ce fichier : le test ne peut pas le deviner.
+let nElle=0;if(CH!=='commun'){const T=new Set(rows.flatMap(c=>c.args.map(lit)));for(const m of code.matchAll(/LB\.elle\.mots\((\[\[[\s\S]*?\]\])\);/g))for(const [a,b] of JSON.parse(m[1])){nElle++;if(!T.has(a)&&!code.includes("'"+a+"'")&&!code.includes('"'+a+'"'))errs.push('LB.elle.mots : texte absent du jeu '+JSON.stringify(a));if(a===b)errs.push('LB.elle.mots : rien ne change dans '+JSON.stringify(a))}}
 const cell=a=>{const v=lit(a);return v===null?'`'+a.replace(/`/g,"'")+'`':v===''?'*(vide)*':v.replace(/\|/g,'\\|').replace(/\n/g,' ')};
 const md='# Textes '+TITLE+' (EN / FR)\n\n'+
  'Genere par `node tests/texts.js '+CH+' --write` depuis `site/'+(CH==='commun'?'ch1':CH)+'/index.html` : tous les appels `_(en, fr)`'+(CH==='ch1'?' et les cartons `{d, en, fr}` (durée en secondes, après le numéro)':'')+(CH==='ch3'?' et les légendes des films (table `CAP`)':'')+', dans l\'ordre du script. '+
@@ -70,5 +73,5 @@ if(CH==='ch2'){const sp=specTexts(),have=new Set(rows.map(c=>JSON.stringify([lit
  for(const c of rows)for(const a of c.args){const v=lit(a);if(v===null)continue;for(const o of OLD)if(has(v,o))errs.push('texte retire encore present ('+o+') : '+JSON.stringify(v))}
  for(const o of OLD)if(has(page.replace(/<[^>]*>/g,' '),o))errs.push('texte retire encore present dans la page ('+o+')');
  console.log('cahier des charges :',sp.pairs.length,'textes,',sp.titles.length,'titres,',sp.bosses.length,'noms ;',OLD.length,'textes retires controles')}
-console.log(CH,'couples',rows.length,'dont',nLit,'litteraux ; reference',path.relative(ROOT,REF));
+console.log(CH,'couples',rows.length,'dont',nLit,'litteraux ;',nElle,'accords ; reference',path.relative(ROOT,REF));
 console.log('errs',errs);process.exitCode=errs.length?1:0;

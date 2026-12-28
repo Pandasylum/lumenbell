@@ -196,14 +196,16 @@ function fond(c,t,cam,o){o=o||{};const A=Q;c.drawImage(o.voute||A.ciel,-E,0,960+
 function oiseaux(c,t){c.strokeStyle='rgba(10,30,70,.8)';c.lineWidth=1.6;c.lineCap='round';c.beginPath();for(let i=0;i<5;i++){const u=((t*.012+i*.02)%1.2)-.1,x=1120-u*1300+Math.sin(i*4)*24,y=118+i*9+Math.sin(t*.5+i)*7,f=Math.sin(t*(5+i*.4)+i*2)*3.4,s=.8+.1*i;c.moveTo(x-7*s,y-f);c.quadraticCurveTo(x-3*s,y-1.6,x,y);c.quadraticCurveTo(x+3*s,y-1.6,x+7*s,y-f)}c.stroke()}
 function lanternePendue(c,x,y,t,i){const g=.5+.5*Math.sin(t*.37+i*1.7),a=Math.sin(t*1.25+i)*(.05+.13*g)-.05*g;c.save();c.translate(x,y);c.rotate(a);c.drawImage(Q.fan,-17,-4,34,60);c.restore()}
 /* bannière de l'ordre : drap raide de gel, plis qui respirent, bas déchiré ; l'emblème est passé */
-const PLI4=[.34,.5,.28,.46,.62],EMB4={l:[[[[-6,9],[-7,-4],[0,-12],[7,-4],[6,9]],1],[[[0,-4],[0,5]],0]],w:1.6,pas:1.1,ton:l=>T('or',.61+l*.95,.8)};
+const PLI4=[.34,.5,.28,.46,.62],EMB4={l:LB.signe.de(1.12,1).l,w:1.6,pas:1.1,ton:l=>T('or',.61+l*.95,.8)};
 function banniere(c,x,y,t,i){const g=.5+.5*Math.sin(t*.37+i*1.7),n=5,w=38,h=92,X=(k,u)=>x+k/n*w+Math.sin(t*1.7-u*2.6+k*.5+i)*(1+3.4*g)*u,Y=(k,u)=>y+u*(h+[0,-12,8,-18,4,-9][k])+Math.sin(k*1.4)*1.5;
   for(let k=0;k<n;k++){const v=PLI4[k]+.05*Math.sin(t*1.7+k);c.fillStyle=T('robe',v);c.beginPath();c.moveTo(X(k,0),Y(k,0));c.lineTo(X(k+1,0),Y(k+1,0));c.quadraticCurveTo(X(k+1,.5)+1,Y(k+1,.5),X(k+1,1),Y(k+1,1));c.lineTo((X(k,1)+X(k+1,1))/2,Math.max(Y(k,1),Y(k+1,1))+6);c.lineTo(X(k,1),Y(k,1));c.quadraticCurveTo(X(k,.5)+1,Y(k,.5),X(k,0),Y(k,0));c.fill()}
   /* le creux de chaque pli tient l'ombre, son dos un filet de lune */c.fillStyle=T('robe',.04,.55);c.beginPath();for(let k=1;k<n;k++){const e=PLI4[k]<PLI4[k-1]?1:-1;c.moveTo(X(k,0),Y(k,0));c.quadraticCurveTo(X(k,.5)+1,Y(k,.5),X(k,1),Y(k,1));c.quadraticCurveTo(X(k,.5)+1+e*3.4,Y(k,.5),X(k,0)+e*1.2,Y(k,0))}c.fill();c.strokeStyle=T('robe',.86,.5);c.lineWidth=.8;c.beginPath();for(let k=1;k<n;k+=2){c.moveTo(X(k,.03),Y(k,.03));c.quadraticCurveTo(X(k,.5)+1,Y(k,.5),X(k,.97),Y(k,.97))}c.stroke();
   /* l'emblème, tissé dans les cinq plis : même courbe que leurs bords */const q=(k,u)=>(1-u)*(1-u)*X(k,0)+2*u*(1-u)*(X(k,.5)+1)+u*u*X(k,1);LB.tisse(c,EMB4,(a,b)=>{const k=2.5+a/w*n,u=.4+b/h,i=k|0,r=k-i;return[q(k,u),y+h*u-.4*Math.cos(r*TAU),PLI4[i]-.41+.05*Math.sin(t*1.7+i)+(r<.14?.1:r>.84?-.1:0)]},EMB4);
   brise(c,[[x-3,y],[x+w+3,y]],T('fer',.3),3.4);c.fillStyle=T('neige',.95);c.fillRect(x-2,y-3.4,w+4,2.6)}
 /* mécanisme de la porte : mêmes places et mêmes temps que la planche validée */
-function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp-22,op=ds.open,pull=ds.pull;
+/* où la porte vient d'être dessinée, en pixels de l'image : la lumière part de là */
+const SEUIL=[0,0];
+function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp-22,op=ds.open,pull=ds.pull;{const m=c.getTransform(),X=dx+dw/2;SEUIL[0]=m.a*X+m.c*Y+m.e;SEUIL[1]=m.b*X+m.d*Y+m.f}
   c.save();const p=new Path2D();p.moveTo(dx,Y+1);p.lineTo(dx,sp);p.quadraticCurveTo(dx+2,top+6,dx+dw/2,top);p.quadraticCurveTo(dx+dw-2,top+6,dx+dw,sp);p.lineTo(dx+dw,Y+1);p.closePath();c.clip(p);c.drawImage(Q.int,dx-13,top-2,150,Y-top+4);
   if(op>.02){c.globalAlpha=.5*op;poly(c,[[dx+40,Y-50],[dx+84,Y-50],[dx+120,Y+2],[dx+6,Y+2]],T('glace',.6));c.globalAlpha=1}
   /* tympan de bois ferré */
@@ -215,7 +217,7 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
   PL.forEach((q,i)=>{const s=i?1:-1;poly(c,[[q[0]-6,q[1]-18],[q[0]+6,q[1]-18],[q[0]+4,q[1]],[q[0]-4,q[1]]],T('fer',.24));chaine(c,[WH[0]+s*18,WH[1]+11],[q[0],q[1]-8],sag*.5+jolt,1-pull);chaine(c,[q[0]-s*7,q[1]+2],ring[i],sag*.7+jolt,1-pull);
     c.fillStyle=T('fer',.2);c.beginPath();c.arc(q[0],q[1],8.6,0,TAU);c.fill();c.strokeStyle=T('fer',.8);c.lineWidth=1.3;c.beginPath();c.arc(q[0],q[1],7.6,-2.2,.4);c.stroke();c.fillStyle=T('fer',.6);c.beginPath();c.arc(q[0],q[1],2.6,0,TAU);c.fill();c.strokeStyle=T('fer',.5);c.lineWidth=2.8;c.beginPath();c.arc(ring[i][0],ring[i][1],5.4,0,TAU);c.stroke();c.strokeStyle=T('fer',.95);c.lineWidth=1;c.beginPath();c.arc(ring[i][0],ring[i][1],6.2,-2,.3);c.stroke()});
   poly(c,[[WH[0]-32,WH[1]-7],[WH[0]+32,WH[1]-7],[WH[0]+27,WH[1]+7],[WH[0]-27,WH[1]+7]],T('fer',.16));c.save();c.translate(WH[0],WH[1]);c.rotate(pull*.8+op*5.5);c.drawImage(Q.roue,-32,-32,64,64);c.restore();
-  neige(c,WH[0]-13,WH[0]+13,WH[1]-28,5,5,-1);
+  c.drawImage(Q.neiR||(Q.neiR=LB.cacheLayer(40,20,g=>neige(g,7,33,11,5,5,-1),{k:kMax()})),WH[0]-20,WH[1]-39,40,20);
   const d=ds.lt-2.8;if(d>.2)LB.fx.gerbe(c,WH[0],WH[1],(d-.2)/.9,20,90,T('glace',.95),5);PL.forEach((q,i)=>{if(d>.05)LB.fx.gerbe(c,(q[0]+ring[i][0])/2,(q[1]+ring[i][1])/2,(d-i*.05)/.7,12,60,T('glace',.9),i*3+7)})}
 /* la chaîne commune, dans le fer du C4 ; le givre s'en va quand elle se tend */
 const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
@@ -241,4 +243,4 @@ function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});cons
 function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220)/every);k<=Math.ceil((o+960+E)/every);k++){const x=k*every-o+HS(k,3)*90,i=k&1,y=462+HS(k,5)*14;const x2=(k+1)*every-o+HS(k+1,3)*90,y2=462+HS(k+1,5)*14;
     c.save();c.transform(1,(y2-y)/(x2-x-86),0,1,x+100,y+28);const l=x2-x-86;c.drawImage(Q.chn,-l*.008,0,l*1.017,64*(1+Math.sin(t*.8+k)*.03));c.restore();
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
-return{prepare,decor,fond,dalles,avant,garde,chaine,scelle,platine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
+return{SEUIL,prepare,decor,fond,dalles,avant,garde,chaine,scelle,platine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
