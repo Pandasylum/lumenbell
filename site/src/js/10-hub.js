@@ -17,7 +17,7 @@
    Retour d'un chapitre (?back=N, lien « Chapitres » ou fin du chapitre) : sans écran de démarrage, l'ambiance repart.
    Tours fêtées (lb-hub-lit, liste des chapitres) : à l'arrivée, une tour terminée pas encore fêtée s'allume devant le joueur
    avec sa cloche, puis est marquée fêtée ; une tour déjà fêtée apparaît allumée, sans animation.
-   Onglet Tuto (pastille livre + libellé, à gauche des langues, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : TUTO (09-tuto.js), entrées et textes dans LB.tuto (shared/js/30-tuto.js).
+   Onglet Tuto (pastille livre + libellé, à gauche de la version, décision docs/decisions/2026-11-08-onglet-tuto-hub.md) : TUTO (09-tuto.js), entrées et textes dans LB.tuto (shared/js/30-tuto.js).
    Hauts faits (bouton en haut à gauche, miroir de la roue ; décision docs/decisions/2026-12-14-hauts-faits.md) : page entière, carillon
    (09-carillon.js, table LB.FEATS de shared/js/31-feats.js) ; Veille débloquée après HUB_T.feats.vigil s sans rien toucher.
    Réglages (roue en haut à droite) : table SETTINGS_T ; réinitialisation : RESET_T. Tout réglage est dans HUB_CH, HUB_T, SETTINGS_T et
@@ -87,6 +87,7 @@ const HUB_T={
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
 const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
+  {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>{LB.lang.set(l);lang()}},
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   /* dès deux fins du Chapitre VII vues : le hub de l'une ou de l'autre. Leurs noms : ceux du choix, dans le chapitre (70-texts.js) */
   ...HUB_CH.some(c=>c.n===7)?[{id:'fin7',type:'liste',label:['Ending','Fin'],opts:[['partager','Wake the world','Réveiller le monde'],['briser','Break the seal','Rompre le sceau'],['porter',"Take the First's place",'Prendre la place du Premier']],cache:()=>!FIN7.v||FIN7.vues().length<2,montre:n=>FIN7.vues().includes(n),get:()=>FIN7.v,set:n=>FIN7.prend(n)}]:[],
@@ -408,7 +409,7 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
   let zones=[...document.querySelectorAll(RV.out?'.tw':'.tw:not([hidden]),#core')].map(box);
-  const boxes=[...document.querySelectorAll('#langs button,#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+  const boxes=[...document.querySelectorAll('#ver,#setBtn,#tutoBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -519,9 +520,8 @@ function quit(on){if(!window.LB_PC||on===quitOpen)return;quitOpen=on;$('hquit').
 /* ---------- textes ---------- */
 function lang(){document.documentElement.lang=LB.lang.cur;
   $('gateBtn').textContent=LB._('Start','Commencer');$('hcGo').textContent=LB._('Enter','Entrer');
-  $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));$('langs').setAttribute('aria-label',LB._('Language','Langue'));
+  $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
-  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LB.lang.cur)));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
   if(tutoRender)tutoRender();featTexts();quitTexts();
   setSync();apply(shown);if(card)open(card,true);layout()}
@@ -543,7 +543,7 @@ function vars(){const R=document.documentElement.style,T=HUB_T,set=(k,v)=>R.setP
 /* ---------- clavier : flèches (tour suivante / précédente, sens horaire), Entrée (native), Échap (ferme la carte, les réglages) ---------- */
 function focusables(){const o=[];for(let n=1;n<=TOURS;n++)if(shown[n]!=='closed')o.push(n);return o}
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
-function keys(e){if(!$('gate').hidden||leaving)return;const k=e.key;
+function keys(e){const k=e.key,gl=$('gateLang');if(!$('gate').hidden&&!gl.hidden&&k.startsWith('Arrow')){e.preventDefault();gl.querySelector('.ghost').focus()}if(!$('gate').hidden||leaving)return;
   if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
@@ -570,7 +570,7 @@ const safely=f=>{try{f()}catch(e){}};
 function arrive(){safely(featFit);safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
 function back(){safely(featFit);safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
 /* « Commencer » : l'affichage d'abord (écran de démarrage masqué, voile levé), le son ensuite, sans que l'un dépende de l'autre */
-function start(){$('gate').hidden=true;LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
+function start(){$('gate').hidden=true;if(!$('gateLang').hidden)safely(lang);LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
 /* Filet : HUB_T.safe s après « Commencer » (ou après un retour de chapitre), si aucune image n'a été dessinée depuis, le hub est mis en place de
    force (mise en page, dessin direct, voile levé, tours à jour) ; même si la boucle ou la mise en page ont échoué, il n'y a pas d'écran noir */
 function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
@@ -582,12 +582,10 @@ tutoCatchUp();
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
 vars();build();apply(feastStates());toursFeats();setRows();quitMount();
 LB.charte.titre($('brand'),['Lumen','Bell']);
-$('langs').innerHTML=LB.LANGS.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>').join('');
-document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{LB.lang.set(b.dataset.lang);lang();b.blur()}));
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(e.target.closest('#langs button,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('hub').addEventListener('click',e=>{if(e.target.closest('#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>{if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)});
 $('hset').querySelector('.hsbox').addEventListener('lbpage',()=>{const b=$('hset').querySelector('.hsbox');$('hsTitle').textContent=LB.settingsPage.titre(b,LB._('Settings','Réglages'));setSync();
@@ -613,4 +611,4 @@ safely(lang);LB.loop.add(frame);   // boucle commune : 60 i/s max sur écran > 1
 document.documentElement.classList.add('lb-ready');   // hub monté (css : #gate .btn)
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>document.documentElement.classList.add('lb-fonts'),()=>document.documentElement.classList.add('lb-fonts'));   // polices prêtes : l'écran de garde apparaît en fondu (css : #gate)
 if(backN){$('gate').hidden=true;LB.lift();watch();back()}else{safely(()=>LB.audio.prime());   // sons décodés dès l'écran de démarrage : prêts à l'appui sur « Commencer »
-  try{$('gateBtn').focus({preventScroll:true})}catch(e){}}
+  try{($('gateLang').hidden?$('gateBtn'):$('gateLang').querySelector('.btn:not(.ghost)')).focus({preventScroll:true})}catch(e){}}

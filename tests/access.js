@@ -4,7 +4,7 @@ const vue0=pg=>pg.evaluate(()=>document.querySelector('canvas.hsapercu').dataset
 const errs=[],R=path.resolve(__dirname,'../site');const ok=(c,m)=>{if(!c)errs.push(m)};
 (async()=>{const b=await launch();
   for(const [nom,dir,gear] of [['ch1','ch1','#mGear'],['hub','','#setBtn']]){
-    const pg=await b.newPage({viewport:{width:915,height:412}});pg.on('pageerror',e=>errs.push(nom+': '+e.message));
+    const pg=await b.newPage({viewport:{width:915,height:412}});pg.on('pageerror',e=>errs.push(nom+': '+e.message));if(!dir)await pg.addInitScript(()=>localStorage.setItem('lb-lang','en'));
     await pg.goto('file://'+path.join(R,dir,'index.html'));await pg.waitForTimeout(500);if(!dir){await pg.click('#gateBtn');await pg.waitForTimeout(200)}
     await pg.click(gear);const vus=()=>pg.evaluate(()=>[...document.querySelectorAll('.hsrow')].filter(r=>r.getClientRects().length).map(r=>r.dataset.id).join(' '));
     const a=await vus();ok(a.includes('bg')&&a.includes('acc')&&!a.includes('shake'),nom+': panneau '+a);
