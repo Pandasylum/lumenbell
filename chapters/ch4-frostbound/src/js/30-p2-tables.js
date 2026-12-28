@@ -37,7 +37,7 @@ const P2T={
   onde:.7,saut:[.62,78],                                   /* traversée de l'onde ; durée et hauteur du saut */
   geste:{leve:.08,cast:.55,choc:.5},recul:10,
   /* rage 1 : la ronde. tenir de h1 - tenue à h1, puis les coups */
-  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',5.8],['rtap',6.7]],normal:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]],hard:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]]},
+  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',5.8]],normal:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]],hard:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]]},
     part:.8,terre:270,presse:172,large:214,ferme:.9,ouvre:.4,reprise:1.5,
     tour:{lent:.7,vite:3.3,pas:.45,frein:.7,des:1.2},          /* la file tourne (radians/s) : avant le tenir, à la fin du tenir, pendant les coups ; temps pour freiner ; départ */
     file:{apres:.15,des:1.47,pas:.045,chute:.72,pose:.45}},

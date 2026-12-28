@@ -4,6 +4,7 @@
 const HU=P1D.VP[0]+(VX-P1D.VP[0])/P1D.S(VY);                                                   /* le Veilleur, ramené au rang de référence des places u */
 const Uh=(cam,y,dx)=>cam+P1D.VP[0]+(VX+(dx||0)-P1D.VP[0])/P1D.S(y);                           /* point du monde sous lui, à dx près, au rang y */
 const fat=()=>LB.HERO_T.release.fatigue[S.dk];
+const brechesP1=()=>S.dk==='easy'?P1T.ult.brechesFacile:P1T.ult.breches;
 function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,lourd:0,tire:neufTir(),n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
 /* ---------- la marche ---------- */
 const mAt=(m,t)=>{let v=0;for(const s of m)v+=(s.b-v)*es((t-s.t0)/s.d);return v};             /* m : suite de changements d'allure {t0, d, b}, chacun fondu sur le précédent */
@@ -39,7 +40,7 @@ function range(vide){const F=S.f,R=roles(9),B=P1T.breche,V=P1T.v,bord=vide?-1e9:
     let u;if(o.r==='seul'){const C=combo(rangDe(o.n),true);u=Math.max(i||F.dernier!=null?pu+P1T.frere.pas:0,st+V*(C.fin+P1T.vide+1.5)+C.murs*P1T.mur.bond[0]+VX+P1T.passe)}
     else if(o.r==='barre')u=st+V*(P1T.r1.form+.5-P1T.r1.frein/2)+VX+P1T.r1.x0[o.i];
     else if(o.r==='devant')u=st+V*P1T.r2.devant[o.i][2]+VX+P1T.passe;
-    else u=st+V*(P1T.ult.leve+P1T.ult.vagues[2]+P1T.ult.tc+1.5)+2*B.w+VX+P1T.passe+P1T.ult.ecart;
+    else u=st+V*(P1T.ult.leve+P1T.ult.vagues[2]+P1T.ult.tc+1.5)+brechesP1().length*B.w+VX+P1T.passe+P1T.ult.ecart;
     if(!b){b=frere(vide?u:Math.max(u,bord));F.file.push(b);F.br.push(b)}else if(b.u>bord&&!vide)b.u=Math.max(u,bord);
     b.role=o.r;b.uT=u;b.yT=o.r==='ult'?VY+4:null;pu=u}
   while(F.file.length>R.length&&F.file[F.file.length-1].u>bord-5)F.br.splice(F.br.indexOf(F.file.pop()),1)}   /* après le dernier : personne, tant qu'on ne l'a pas vu */
@@ -61,9 +62,9 @@ function rage1(){const F=S.f,T=P1T.r1,neuve=!F.r1,B=neuve?F.file.splice(0,3):F.r
   if(neuve){let d=T.form;for(let i=0;i<2;i++){R.form1=gt+d+.5;R.tS=R.form1-T.frein;R.camS=F.cam+P1T.v*(R.tS-gt+T.frein/2);d=Math.max(d,...B.map((b,k)=>Math.abs(b.u-(R.camS+VX+T.x1[k]))/T.court))}
     R.form0=gt;B.forEach((b,k)=>{b.bar={k,u0:b.u,u1:R.camS+VX+T.x1[k],a:gt+k*.25,b:R.form1-.5+k*.25};b.role='barre'});allure(0,T.frein,R.tS);R.lift=R.form1-T.leve;R.cond=R.form1-.1;R.h0=R.form1+T.souffle}
   else{R.form0=F.r1.form0;R.form1=F.r1.form1;R.camS=F.r1.camS;R.lift=gt+.2;R.cond=gt+.5;R.h0=gt+T.relance;glisse(T.pousse,1.1)}
-  R.h1=R.h0+T.tenue[S.dk];R.blocs=T.blocs.map(x=>R.h1+x);R.tc=R.part0=1e9;F.r1=R;
+  R.h1=R.h0+T.tenue[S.dk];R.blocs=T.blocs.slice(0,T.nBlocs[S.dk]).map(x=>R.h1+x);R.tc=R.part0=1e9;F.r1=R;
   const L=[{k:'souffle',g:'tenir',th:R.h0,long:R.h1-R.h0},...R.blocs.map((th,i)=>({k:'bloc',g:'bloc',th,i}))];L.forEach((q,i)=>{q.b=B[Math.max(0,i-1)];q.res=null;q.t0=q.th-1;F.q.push(q)});
-  F.cur={L,ok:0,parf:0,rate:false,rage:1,fin:R.blocs[2]};F.etat='rage1'}
+  F.cur={L,ok:0,parf:0,rate:false,rage:1,fin:R.blocs[R.blocs.length-1]};F.etat='rage1'}
 /* ---------- rage 2 (Difficile) : le chœur, dans son dos ---------- */
 function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
   const D=F.br.filter(b=>b.passe).sort((a,b)=>b.u-a.u).slice(0,3),A=F.file.splice(0,3),L=[];
@@ -74,7 +75,7 @@ function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
   F.r2={t0:t,D,A,t1:t+T.devant[2][2]-.5,joints:L.filter(q=>q.dir<0).map(q=>q.th)};F.cur={b:A[2],L,ok:0,parf:0,rate:false,rage:2,fin:t+T.devant[2][1][1]};F.etat='rage2';range()}
 /* ---------- ultime : trois déferlantes, la dalle qui s'ouvre, la dernière lanterne ---------- */
 function ultime(){const F=S.f,T=P1T.ult,B=P1T.breche,b=F.file.shift(),t=gt+T.leve;crie(2);S.finalDone=true;S.rageNext=0;
-  b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+2*B.w+VX+P1T.passe+T.ecart;b.yT=VY+4;b.role='ult';
+  b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+brechesP1().length*B.w+VX+P1T.passe+T.ecart;b.yT=VY+4;b.role='ult';
   const camF=b.uT-T.ecart-VX-P1T.contre.avant+P1T.v*(P1T.contre.vol+P1T.fin.seuil);F.END=camF+480+80/P1D.SA;
   F.ult={b,t0:gt,tA:gt,cam:b.uT-camA(t)};vagues(t);F.etat='ultime'}
 function vagues(t){const F=S.f,U=F.ult;U.th=P1T.ult.vagues.map(x=>t+x);U.gaps=false;U.tc=null;
@@ -190,5 +191,5 @@ function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   else if(F.etat==='rage2'){const R=F.r2;for(const b of R.A)if(!b.passe&&b!==R.A[2]&&pres(b)&&b.serie.every(q=>q.res)){b.passe=true;if(b.serie.every(q=>q.res==='ok')){b.tc=gt+P1T.contre.vol;son('riposte')}}
     if(fini)presse(c.b);if(fini&&pres(c.b)&&gt>c.fin+.3){R.t1=gt+.4;R.D.forEach(b=>{b.uT=b.u;b.suit=null});R.fini=gt;passe(c.b,!c.rate,1)}}
   else if(F.etat==='ultime'){const U=F.ult,B=P1T.breche;
-    if(!U.gaps&&U.q.some(q=>q.i===1&&q.res==='ok'&&q.th===U.th[1])&&gt>U.th[2]-.95){U.gaps=true;let u=camA(U.th[2])+HU;for(const [i,x] of P1T.ult.breches.entries()){u+=i?B.w+B.rive+P1T.v*(x-P1T.ult.breches[0]-B.bond):P1T.v*x;F.gaps.push({u,w:B.w,th:1e9,ult:1,t:U.th[2]+x,n:90+i})}}
+    if(!U.gaps&&U.q.some(q=>q.i===1&&q.res==='ok'&&q.th===U.th[1])&&gt>U.th[2]-.95){U.gaps=true;let u=camA(U.th[2])+HU;for(const [i,x] of brechesP1().entries()){u+=i?B.w+B.rive+P1T.v*(x-brechesP1()[0]-B.bond):P1T.v*x;F.gaps.push({u,w:B.w,th:1e9,ult:1,t:U.th[2]+x,n:90+i})}}
     if(fini&&!c.rate&&libre()&&pres(c.b)&&gt>c.fin+.3)passe(c.b,true,3)}}

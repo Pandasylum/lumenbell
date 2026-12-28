@@ -6039,9 +6039,9 @@ const P1T={
   frere:{pas:220,court:95,marge:1250},                     
   marche:{calme:1,demi:.42,vite:150,court:14,marge:270,avance:1,front:34,passe:[235,300],forme:2.6,gros:[5,22,29],grosse:[8,34,46],saut:.52,grand:.68,tard:.4},
   genou:{apres:.12,duree:.75,leve:.8},                     
-  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:.9,normal:1.1,hard:1.1},pousse:30,blocs:[1.1,2,2.9],fin:.5,elan:1.5,ouvre:.5,repart:1.5},
+  r1:{x0:[270,400,530],x1:[240,302,266],y1:[BY-2,VY+14,VY+48],form:2.3,court:130,frein:1.4,leve:.4,souffle:1.2,relance:1.9,tenue:{easy:.9,normal:1.1,hard:1.1},pousse:30,blocs:[1.1,2,2.9],nBlocs:{easy:2,normal:3,hard:3},    fin:.5,elan:1.5,ouvre:.5,repart:1.5},
   r2:{suit:[150,96,40],form:2.4,joints:[['gel',3.1],['lance',9.1],['pages',14.7]],flot:1.3,devant:[[['gel',5.8],['lance',6.7],9.6],[['lance',11.3],['gel',12.2],15.1],[['gel',17.9],['lance',18.8],21.7]]},
-  ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],relance:3.6,tc:3.6,ecart:40},   
+  ult:{leve:4.2,vagues:[0,1.25,2.5],vol:1.15,breches:[1.3,2.5],brechesFacile:[1.3],    relance:3.6,tc:3.6,ecart:40},   
   fin:{lanterne:[.16,.56],genou1:1.02,genou2:1.62,main:[1.85,2.5],fonte:[2.35,3.5],chute:3.62,eteint:[3.75,4.15],porte:3.95,marche:4.2,pas:78,seuil:3.1,tire:-.2,ouvre:[.7,2.8],carte:7.8},
   entree:{duree:18.4,marche:4.9,titre:15.4,x:[440,528,700,790,970],tour:[3.2,3.75,4.25,4.7,5.15],leve:7.3,casse:10.5,pas:[[10.5,10.86,-40],[10.86,11.26,-44],[11.24,11.62,-62],[14.75,15.17,-16],[15.2,15.62,-32],[15.64,16.06,10],[16.08,16.48,-8]],reprise:16.55,retient:13.1,froid:14.5}};
 const BRUIT={gel:[['gel','th',-1.2]],lance:[['lance','th',-.5]],pages:[['pages','th',-.45]],pagesTour:[['pages','th',-1.2],['pages','th',-.2],['pages','th',.6]],boule:[['tasse','th',-3.55],['tasse','th',-2.75],['tasse','th',-1.95],['boule','th',-1.1]],mur:[['mur','t0',0]],souffle:[['souffle','th',0]],bloc:[['bloc','th',0]],vague:[['vague','th',-1.15]],
@@ -6070,6 +6070,7 @@ return o})();
 const HU=P1D.VP[0]+(VX-P1D.VP[0])/P1D.S(VY);                                                   
 const Uh=(cam,y,dx)=>cam+P1D.VP[0]+(VX+(dx||0)-P1D.VP[0])/P1D.S(y);                           
 const fat=()=>LB.HERO_T.release.fatigue[S.dk];
+const brechesP1=()=>S.dk==='easy'?P1T.ult.brechesFacile:P1T.ult.breches;
 function neufP1(){return{cam:0,m:[],off:[],br:[],file:[],gaps:[],murs:[],q:[],act:[],sec:[],cur:null,etat:'attend',rang:0,lourd:0,tire:neufTir(),n:0,r1:null,r2:null,ult:null,END:1e9,r:[0,0,0],chute:null,charge:null,touche:-9,frappe:null,base:0,dernier:null,nb:0,garde:-9,ent:null}}
 const mAt=(m,t)=>{let v=0;for(const s of m)v+=(s.b-v)*es((t-s.t0)/s.d);return v};             
 const allure=(b,d,t0)=>{const F=S.f;if(t0==null)F.m=F.m.filter(s=>s.t0<=gt);F.m.push({t0:t0==null?gt:t0,d,b})};
@@ -6099,7 +6100,7 @@ function range(vide){const F=S.f,R=roles(9),B=P1T.breche,V=P1T.v,bord=vide?-1e9:
     let u;if(o.r==='seul'){const C=combo(rangDe(o.n),true);u=Math.max(i||F.dernier!=null?pu+P1T.frere.pas:0,st+V*(C.fin+P1T.vide+1.5)+C.murs*P1T.mur.bond[0]+VX+P1T.passe)}
     else if(o.r==='barre')u=st+V*(P1T.r1.form+.5-P1T.r1.frein/2)+VX+P1T.r1.x0[o.i];
     else if(o.r==='devant')u=st+V*P1T.r2.devant[o.i][2]+VX+P1T.passe;
-    else u=st+V*(P1T.ult.leve+P1T.ult.vagues[2]+P1T.ult.tc+1.5)+2*B.w+VX+P1T.passe+P1T.ult.ecart;
+    else u=st+V*(P1T.ult.leve+P1T.ult.vagues[2]+P1T.ult.tc+1.5)+brechesP1().length*B.w+VX+P1T.passe+P1T.ult.ecart;
     if(!b){b=frere(vide?u:Math.max(u,bord));F.file.push(b);F.br.push(b)}else if(b.u>bord&&!vide)b.u=Math.max(u,bord);
     b.role=o.r;b.uT=u;b.yT=o.r==='ult'?VY+4:null;pu=u}
   while(F.file.length>R.length&&F.file[F.file.length-1].u>bord-5)F.br.splice(F.br.indexOf(F.file.pop()),1)}   
@@ -6116,9 +6117,9 @@ function rage1(){const F=S.f,T=P1T.r1,neuve=!F.r1,B=neuve?F.file.splice(0,3):F.r
   if(neuve){let d=T.form;for(let i=0;i<2;i++){R.form1=gt+d+.5;R.tS=R.form1-T.frein;R.camS=F.cam+P1T.v*(R.tS-gt+T.frein/2);d=Math.max(d,...B.map((b,k)=>Math.abs(b.u-(R.camS+VX+T.x1[k]))/T.court))}
     R.form0=gt;B.forEach((b,k)=>{b.bar={k,u0:b.u,u1:R.camS+VX+T.x1[k],a:gt+k*.25,b:R.form1-.5+k*.25};b.role='barre'});allure(0,T.frein,R.tS);R.lift=R.form1-T.leve;R.cond=R.form1-.1;R.h0=R.form1+T.souffle}
   else{R.form0=F.r1.form0;R.form1=F.r1.form1;R.camS=F.r1.camS;R.lift=gt+.2;R.cond=gt+.5;R.h0=gt+T.relance;glisse(T.pousse,1.1)}
-  R.h1=R.h0+T.tenue[S.dk];R.blocs=T.blocs.map(x=>R.h1+x);R.tc=R.part0=1e9;F.r1=R;
+  R.h1=R.h0+T.tenue[S.dk];R.blocs=T.blocs.slice(0,T.nBlocs[S.dk]).map(x=>R.h1+x);R.tc=R.part0=1e9;F.r1=R;
   const L=[{k:'souffle',g:'tenir',th:R.h0,long:R.h1-R.h0},...R.blocs.map((th,i)=>({k:'bloc',g:'bloc',th,i}))];L.forEach((q,i)=>{q.b=B[Math.max(0,i-1)];q.res=null;q.t0=q.th-1;F.q.push(q)});
-  F.cur={L,ok:0,parf:0,rate:false,rage:1,fin:R.blocs[2]};F.etat='rage1'}
+  F.cur={L,ok:0,parf:0,rate:false,rage:1,fin:R.blocs[R.blocs.length-1]};F.etat='rage1'}
 function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
   const D=F.br.filter(b=>b.passe).sort((a,b)=>b.u-a.u).slice(0,3),A=F.file.splice(0,3),L=[];
   D.forEach((b,k)=>{b.suit={k,u0:b.u,t0:t+.3*k};b.tc=b.tc==null?t-9:b.tc});
@@ -6127,7 +6128,7 @@ function rage2(){const F=S.f,T=P1T.r2,t=gt;crie(2);
   T.devant.forEach((d,j)=>{const b=A[j];b.serie=d.slice(0,2).map(([k,r])=>{const q=P(k==='gel'?'g':'l',b,r);L.push(q);return q});b.uT=camA(t+d[2])+VX+P1T.passe});
   F.r2={t0:t,D,A,t1:t+T.devant[2][2]-.5,joints:L.filter(q=>q.dir<0).map(q=>q.th)};F.cur={b:A[2],L,ok:0,parf:0,rate:false,rage:2,fin:t+T.devant[2][1][1]};F.etat='rage2';range()}
 function ultime(){const F=S.f,T=P1T.ult,B=P1T.breche,b=F.file.shift(),t=gt+T.leve;crie(2);S.finalDone=true;S.rageNext=0;
-  b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+2*B.w+VX+P1T.passe+T.ecart;b.yT=VY+4;b.role='ult';
+  b.uT=F.cam+P1T.v*(T.leve+T.vagues[2]+T.tc+1.5)+brechesP1().length*B.w+VX+P1T.passe+T.ecart;b.yT=VY+4;b.role='ult';
   const camF=b.uT-T.ecart-VX-P1T.contre.avant+P1T.v*(P1T.contre.vol+P1T.fin.seuil);F.END=camF+480+80/P1D.SA;
   F.ult={b,t0:gt,tA:gt,cam:b.uT-camA(t)};vagues(t);F.etat='ultime'}
 function vagues(t){const F=S.f,U=F.ult;U.th=P1T.ult.vagues.map(x=>t+x);U.gaps=false;U.tc=null;
@@ -6229,7 +6230,7 @@ function avanceP1(dt){const F=S.f,p=S.pl;S.runT+=dt;LB.hero.step(p,dt);
   else if(F.etat==='rage2'){const R=F.r2;for(const b of R.A)if(!b.passe&&b!==R.A[2]&&pres(b)&&b.serie.every(q=>q.res)){b.passe=true;if(b.serie.every(q=>q.res==='ok')){b.tc=gt+P1T.contre.vol;son('riposte')}}
     if(fini)presse(c.b);if(fini&&pres(c.b)&&gt>c.fin+.3){R.t1=gt+.4;R.D.forEach(b=>{b.uT=b.u;b.suit=null});R.fini=gt;passe(c.b,!c.rate,1)}}
   else if(F.etat==='ultime'){const U=F.ult,B=P1T.breche;
-    if(!U.gaps&&U.q.some(q=>q.i===1&&q.res==='ok'&&q.th===U.th[1])&&gt>U.th[2]-.95){U.gaps=true;let u=camA(U.th[2])+HU;for(const [i,x] of P1T.ult.breches.entries()){u+=i?B.w+B.rive+P1T.v*(x-P1T.ult.breches[0]-B.bond):P1T.v*x;F.gaps.push({u,w:B.w,th:1e9,ult:1,t:U.th[2]+x,n:90+i})}}
+    if(!U.gaps&&U.q.some(q=>q.i===1&&q.res==='ok'&&q.th===U.th[1])&&gt>U.th[2]-.95){U.gaps=true;let u=camA(U.th[2])+HU;for(const [i,x] of brechesP1().entries()){u+=i?B.w+B.rive+P1T.v*(x-brechesP1()[0]-B.bond):P1T.v*x;F.gaps.push({u,w:B.w,th:1e9,ult:1,t:U.th[2]+x,n:90+i})}}
     if(fini&&!c.rate&&libre()&&pres(c.b)&&gt>c.fin+.3)passe(c.b,true,3)}}
 const FB=(()=>{const {T,cl,ez,lp,cristal,TAU}=K4,sin=Math.sin,cos=Math.cos,H=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const N=b=>!b.bl?0:gt<b.tB?b.bl-1:b.bl;
@@ -6424,7 +6425,7 @@ function coup(b,q,T){const a=q.t0,h=q.th,n=q.ne==null?-9:q.ne;
   return null}
 function barre(b,T,p){const F=S.f,X=F.r1,k=b.bar.k,l=X.lift+k*.12;let w=e3(S1(T,l-.3,.25))*(1-e3(S1(T,X.tc+k*.12,.12)));if(w<=0)return[p,0];
   const g=suite([[l-.3,'repos'],[l-.02,{hx:-25,hy:-52,fx:-17,fy:-55,pen:-.1,nod:-.1,acc:10},'d'],[l+.32,{hx:-50,hy:-104,fx:-43,fy:-106,pen:.07,nod:.09,acc:-3},'d'],[l+.6,{hy:-93,fy:-96,pen:.02,nod:.02,acc:0}],[X.h0-1.0,{}],[X.h0-.56,{hx:-40,hy:-100,fx:-34,fy:-103,pen:.17,nod:.19,av:8,acc:-3},'d'],[X.h0-.36,{hx:-54,hy:-86,fx:-45,fy:-90,pen:-.2,nod:-.05,av:-13,acc:8},'a'],[X.h1,{pen:-.16,av:-10}],[X.h1+.35,{hx:-46,hy:-88,fx:-38,fy:-91,pen:-.02,nod:0,av:0,acc:0}]])(T);
-  const o=mele(p,g,w),tb=X.blocs[k],e=T-tb+.4;   
+  const o=mele(p,g,w),tb=X.blocs[k],e=tb==null?-9:T-tb+.4;   
   const j=pis([[-.42,0],[-.1,1,'d'],[0,1],[.09,-1.25,'a'],[.3,-.8],[.75,0]])(e);if(w>.5){o[4]+=.15*j;o[5]+=.1*j;o[6]+=9*j;o[2]+=17*j;o[3]-=Math.abs(j)*5;o[7]+=6*Math.max(0,-j)}
   return[o,w*S1(T,X.h0-.4,.1)*(1-S1(T,X.h1,.2))*1.4]}
 function ultime(b,T,p){const U=S.f.ult,w=e3(S1(T,U.tA+.35,.3))*(1-e3(S1(T,b.tc==null?1e9:b.tc,.1)));if(w<=0)return p;const u0=U.tA+.6;   
@@ -6702,7 +6703,7 @@ function heros(c,T,h){const k=1-.45*h.air,o={k:h.k},x=h.x;
   return r&&r.lx!=null?[r.lx,r.ly]:[x+45,h.y-140-(o.saut?o.saut.y:0)]}
 function chargeP1(c,T,cam,devant){const F=S.f;for(const a of F.act){if(a.k!=='charge'&&a.k!=='grand'||a.k==='charge'&&F.act.some(x=>x.k==='grand'&&x.c===a.t0))continue;const g=a.k==='grand',t0=g?a.c:a.t0;
   LB.fx.neigeSaut(c,g?PG(Uh(a.cam,VY),VY,cam):VX,VY,T,{t0,tp:t0+P1T.charge,tr:g?a.t0:a.rel==null?1e9:a.rel,seed:1+Math.round(t0*7)%50,bond:g},devant)}}
-function souffleP1(c,T,h,ST,PT,out,cam){const R=S.f.r1;if(!R||T<R.cond-.1||T>R.blocs[2]+1.6)return;const ix=R.B.map(b=>S.f.br.indexOf(b));
+function souffleP1(c,T,h,ST,PT,out,cam){const R=S.f.r1;if(!R||T<R.cond-.1||T>R.blocs[R.blocs.length-1]+1.6)return;const ix=R.B.map(b=>S.f.br.indexOf(b));
   NS1.haleine(c,T,ix.map(i=>out[i]&&out[i].mouth||[VX+250,VY-126]));
   R.blocs.forEach((tb,k)=>{const P=PT[ix[k]];if(!P)return;const a=[P.lant[0]-cam-30,P.lant[1]-2],z=[VX+84,VY-76],fl=.4,s=(T-(tb-fl))/fl;G4.fleur(c,a[0],a[1],es((T-(tb-.95))/.5)*(1-es((T-(tb-.3))/.25)),T);
     NS1.eclat(c,a,z,s,T-tb,k,T)})}
@@ -6859,7 +6860,7 @@ const P2T={
   retour:.4,                                               
   onde:.7,saut:[.62,78],                                   
   geste:{leve:.08,cast:.55,choc:.5},recul:10,
-  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',5.8],['rtap',6.7]],normal:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]],hard:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]]},
+  r1:{h1:3.8,tenue:{easy:.9,normal:1.1,hard:1.1},coups:{easy:[['rtap',4.9],['rtap',5.8]],normal:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]],hard:[['rtap',4.9],['rtap',5.8],['rsaut',6.7],['rtap',7.6]]},
     part:.8,terre:270,presse:172,large:214,ferme:.9,ouvre:.4,reprise:1.5,
     tour:{lent:.7,vite:3.3,pas:.45,frein:.7,des:1.2},          
     file:{apres:.15,des:1.47,pas:.045,chute:.72,pose:.45}},
