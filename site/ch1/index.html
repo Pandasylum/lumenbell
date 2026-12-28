@@ -6860,8 +6860,8 @@ const COLOSSE=(()=>{
     dgt(18,-10.5,-1.7*ev,.92,1);dgt(21,-3.6,-.5*ev,1.02,1);img(c,SP.pau[far]);dgt(21,3.6,.7*ev,1.02,1);dgt(17,10.5,2*ev,.9,1);
     {const q=sp*(.45+.55*Math.abs(sg)),b=1.1*q;seg(c,SP.p2[far],4+13*Math.cos(b),9*q+13*Math.sin(b),(.55-.2*m.k)*q,.85*(1+.4*m.k),.9);seg(c,SP.p1[far],4,9*q,b,.86,.95)}c.restore()}
   const coteF=(S,H,s)=>{const a=Math.atan2(H[1]-S[1],H[0]-S[0]),u=a<-Math.PI/2?-1:cl((2.75-a)/.5)*2-1,v=a>0?u:a<-Math.PI/2?-1:cl((a+.5)/.5)*2-1;return(s==null||s<=-1?v:lp(v,s,(s+1)/2))*cl((Math.hypot(H[0]-S[0],H[1]-S[1])-6)/50)},
-    pliF=(S,H,s)=>{const k=coteF(S,H,s);if(Math.abs(k)>=1)return ik(S,H,k);const [E,W]=ik(S,H,1),a=Math.atan2(W[1]-S[1],W[0]-S[0]),C=Math.cos(a),Z=Math.sin(a),u=(E[0]-S[0])*C+(E[1]-S[1])*Z,v=((E[1]-S[1])*C-(E[0]-S[0])*Z)*k;return[[S[0]+C*u-Z*v,S[1]+Z*u+C*v],W]};
-  function bras(c,S,H,far,vn,m,sansMain){const s0=m&&m.cote!=null?m.cote:-1,[E,W]=far?pliF(S,H,s0):ik(S,H,s0),k1=Math.max(.5,Math.hypot(E[0]-S[0],E[1]-S[1])/L1),k2=Math.max(.5,Math.hypot(W[0]-E[0],W[1]-E[1])/L2),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
+    pliF=(S,H,s,q)=>{const k0=coteF(S,H,s),k=q?lp(k0,-1,q):k0;if(Math.abs(k)>=1)return ik(S,H,k);const [E,W]=ik(S,H,1),a=Math.atan2(W[1]-S[1],W[0]-S[0]),C=Math.cos(a),Z=Math.sin(a),u=(E[0]-S[0])*C+(E[1]-S[1])*Z,v=((E[1]-S[1])*C-(E[0]-S[0])*Z)*k;return[[S[0]+C*u-Z*v,S[1]+Z*u+C*v],W]};
+  function bras(c,S,H,far,vn,m,sansMain){const s0=m&&m.cote!=null?m.cote:-1,[E,W]=far?pliF(S,H,s0,m&&m.pose):ik(S,H,s0),k1=Math.max(.5,Math.hypot(E[0]-S[0],E[1]-S[1])/L1),k2=Math.max(.5,Math.hypot(W[0]-E[0],W[1]-E[1])/L2),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
     seg(c,SP.br1[far],S[0],S[1],a1,k1,1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br1C[far],S[0],S[1],a1,k1,1);c.restore()}
     if(!sansMain)main(c,W,a2,far,m);
     seg(c,SP.br2[far],E[0],E[1],a2,k2,1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br2C[far],E[0],E[1],a2,k2,1);c.restore()}
@@ -7200,7 +7200,7 @@ const COLOSSE=(()=>{
     const ca=p.ca||0,ra=p.ra||0,rl=p.rl||0,feuK=p.feu||0,foy=p.foy||0,sf=(p.sou==null?1:p.sou)*Math.sin(t*2.2),pul=foy*(.7+.3*Math.sin(t*(p.pouls||2.2)-.6));
     const vx=MV.vx,tas=res('vtas',an*.35-vx*.0016,8,.28),ven=Math.max(-40,Math.min(40,res('vven',-vx*.12-(an+p.te)*18,9,.6))),cha=res('vcha',an*16+vx*.03,8,.22),cro=res('vcro',-an*.2-vx*.0022,6.5,.16);
     const far=ap(A,-70+(p.dF||0)/E,-215),near=ap(A,70+(p.dN||0)/E,-215);
-    const main_=(S,H,g,o,w,ph,s,kw)=>{const cote=s==null?-1:s,e=S===far?pliF(S,H,cote):ik(S,H,cote),f=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);return{cote,g:g||0,f:Math.max(0,Math.min(1,(o==null?.42:o)+.08*Math.sin(t*1.7+ph))),k:p.gr||0,po:lp(.12+.06*Math.sin(t*1.7+ph),w==null?0:Math.max(-1.7,Math.min(1.7,norm(w-f))),w==null?0:kw==null?1:kw)}};
+    const main_=(S,H,g,o,w,ph,s,kw)=>{const cote=s==null?-1:s,e=S===far?pliF(S,H,cote,p.ht):ik(S,H,cote),f=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);return{cote,pose:p.ht,g:g||0,f:Math.max(0,Math.min(1,(o==null?.42:o)+.08*Math.sin(t*1.7+ph))),k:p.gr||0,po:lp(.12+.06*Math.sin(t*1.7+ph),w==null?0:Math.max(-1.7,Math.min(1.7,norm(w-f))),w==null?0:kw==null?1:kw)}};
     const br=(f,S,H,m)=>bras(c,S,H,f,ra,m);
     const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121),q=p.tire&&p.tire(ap(A,-6,-178));
       if(q){seg(c,SP.pla,sl[0],sl[1],0);for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],.92);return}
@@ -11902,7 +11902,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   [T.vide+.18,{H:[-172,-176],ho:.5}],[T.plie,{H:[-150,-84],ho:.35}],[T.debut,{hs:-1}],[T.main-.14,{hs:-1}],[T.main-.12,{H:[-216,-62],ho:.9}],[T.main,{H:[-222,-14],ho:.9},'i'],[T.main+.1,{hs:1}],
   [T.cede-.04,{H:[-222,-14]}],[T.choc,{H:[-234,-12],ho:.7},'i'],[T.choc+.6,{H:[-234,-12],ho:.55}],[T.pousse,{H:[-234,-12],ho:.4}],
   [T.pousse+.16,{H:[-222,-30],ho:.9}],[T.prend-.06,{H:[-190,-21],hg:0,ho:.8}],[T.prend+.04,{H:[-188,-21],hg:1,ho:.2}],
-  [T.prend+.32,{H:[-184,-34]}],[T.ouvre-.06,{H:[-188,-21],hg:1}],[T.ouvre+.08,{hg:0,ho:.9,H:[-188,-22]}],[T.pied-.36,{hs:1}],[T.pied-.24,{H:[-206,-56],ho:.6}],[T.pied-.08,{hs:-1}],[T.pied+.1,{H:[-134,-84],ho:.35}],
+  [T.prend+.32,{H:[-184,-34]}],[T.ouvre-.06,{H:[-188,-21],hg:1}],[T.ouvre+.08,{hg:0,ho:.9,H:[-188,-22]}],[T.pied-.36,{hs:1}],[T.debut,{ht:0}],[T.pied-.3,{ht:0}],[T.pied+.1,{ht:1}],[T.pied-.24,{H:[-206,-56],ho:.6}],[T.pied-.08,{hs:-1}],[T.pied+.1,{H:[-134,-84],ho:.35}],
   [T.dresse+.1,{H:[-124,-72],ho:.4}],[T.salut,{H:[-122,-58],ho:.5}],[T.regard,{H:[-116,-50],ho:.75}],
   [T.debut,{N:[-46,-182],ng:0,no:.6}],[T.debut+.16,{N:[78,-262],no:1},'o'],[T.lache-.04,{N:[92,-206],no:.9}],[T.lache+.06,{ng:0,no:1}],
   [T.lache+.22,{N:[150,-236],no:1},'o'],[2.84,{N:[150,-120],no:.6}],[T.genou+.02,{N:[128,-70],no:.5}],[T.genou+.16,{N:[118,-34],no:.6},'o'],

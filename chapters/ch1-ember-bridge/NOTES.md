@@ -240,4 +240,5 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - Fissures du corps : `fendu` (LB.fx.casse + LB.fx.fente). `signe` garde le trait égal, pour les runes des armes seulement.
 - Gueule : `gorge` et `OUV`, un seul dessin. Bloc tenu : `COLOSSE.tientBloc`. Sangle du marteau rangé : `SP.san`.
 - Phase III : `casse3` garde corne et épaulière cassées pendant les ultimes.
+- La statue de la fin garde son ancien bras, main offerte avec l'anneau : piste `ht` de 49-p3-fin.js.
 - Une pièce cuite change de forme : bâtir, `node tools/colosse-cadres.js`, bâtir.

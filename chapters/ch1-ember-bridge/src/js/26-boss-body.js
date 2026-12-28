@@ -432,10 +432,10 @@ const COLOSSE=(()=>{
     const dgt=(x,y,r,l,q)=>{const a1=r+cu*.55*q,a2=a1+cu*.85*q,x2=x+15*l*Math.cos(a1),y2=y+15*l*Math.sin(a1);seg(c,SP.p2[far],x2,y2,a2,l*(1+.55*m.k),l*(1+.12*m.k));seg(c,SP.p1[far],x,y,a1,l,l)};
     dgt(18,-10.5,-1.7*ev,.92,1);dgt(21,-3.6,-.5*ev,1.02,1);img(c,SP.pau[far]);dgt(21,3.6,.7*ev,1.02,1);dgt(17,10.5,2*ev,.9,1);
     {const q=sp*(.45+.55*Math.abs(sg)),b=1.1*q;seg(c,SP.p2[far],4+13*Math.cos(b),9*q+13*Math.sin(b),(.55-.2*m.k)*q,.85*(1+.4*m.k),.9);seg(c,SP.p1[far],4,9*q,b,.86,.95)}c.restore()}
-  /* le bras lointain : son coude va dehors, jamais devant le ventre. Il passe d'un côté à l'autre, ou la main près de l'épaule, en pointant vers nous : le bras se raccourcit, il ne saute pas */
+  /* le bras lointain : son coude va dehors, jamais devant le ventre. Il passe d'un côté à l'autre, ou la main près de l'épaule, en pointant vers nous : le bras se raccourcit, il ne saute pas. q (p.ht) : la main posée à plat devant lui, le coude reste rentré (la statue, sa main offerte) */
   const coteF=(S,H,s)=>{const a=Math.atan2(H[1]-S[1],H[0]-S[0]),u=a<-Math.PI/2?-1:cl((2.75-a)/.5)*2-1,v=a>0?u:a<-Math.PI/2?-1:cl((a+.5)/.5)*2-1;return(s==null||s<=-1?v:lp(v,s,(s+1)/2))*cl((Math.hypot(H[0]-S[0],H[1]-S[1])-6)/50)},
-    pliF=(S,H,s)=>{const k=coteF(S,H,s);if(Math.abs(k)>=1)return ik(S,H,k);const [E,W]=ik(S,H,1),a=Math.atan2(W[1]-S[1],W[0]-S[0]),C=Math.cos(a),Z=Math.sin(a),u=(E[0]-S[0])*C+(E[1]-S[1])*Z,v=((E[1]-S[1])*C-(E[0]-S[0])*Z)*k;return[[S[0]+C*u-Z*v,S[1]+Z*u+C*v],W]};
-  function bras(c,S,H,far,vn,m,sansMain){const s0=m&&m.cote!=null?m.cote:-1,[E,W]=far?pliF(S,H,s0):ik(S,H,s0),k1=Math.max(.5,Math.hypot(E[0]-S[0],E[1]-S[1])/L1),k2=Math.max(.5,Math.hypot(W[0]-E[0],W[1]-E[1])/L2),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
+    pliF=(S,H,s,q)=>{const k0=coteF(S,H,s),k=q?lp(k0,-1,q):k0;if(Math.abs(k)>=1)return ik(S,H,k);const [E,W]=ik(S,H,1),a=Math.atan2(W[1]-S[1],W[0]-S[0]),C=Math.cos(a),Z=Math.sin(a),u=(E[0]-S[0])*C+(E[1]-S[1])*Z,v=((E[1]-S[1])*C-(E[0]-S[0])*Z)*k;return[[S[0]+C*u-Z*v,S[1]+Z*u+C*v],W]};
+  function bras(c,S,H,far,vn,m,sansMain){const s0=m&&m.cote!=null?m.cote:-1,[E,W]=far?pliF(S,H,s0,m&&m.pose):ik(S,H,s0),k1=Math.max(.5,Math.hypot(E[0]-S[0],E[1]-S[1])/L1),k2=Math.max(.5,Math.hypot(W[0]-E[0],W[1]-E[1])/L2),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
     seg(c,SP.br1[far],S[0],S[1],a1,k1,1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br1C[far],S[0],S[1],a1,k1,1);c.restore()}
     if(!sansMain)main(c,W,a2,far,m);
     seg(c,SP.br2[far],E[0],E[1],a2,k2,1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br2C[far],E[0],E[1],a2,k2,1);c.restore()}
@@ -863,7 +863,7 @@ const COLOSSE=(()=>{
     const ca=p.ca||0,ra=p.ra||0,rl=p.rl||0,feuK=p.feu||0,foy=p.foy||0,sf=(p.sou==null?1:p.sou)*Math.sin(t*2.2),pul=foy*(.7+.3*Math.sin(t*(p.pouls||2.2)-.6));
     const vx=MV.vx,tas=res('vtas',an*.35-vx*.0016,8,.28),ven=Math.max(-40,Math.min(40,res('vven',-vx*.12-(an+p.te)*18,9,.6))),cha=res('vcha',an*16+vx*.03,8,.22),cro=res('vcro',-an*.2-vx*.0022,6.5,.16);
     const far=ap(A,-70+(p.dF||0)/E,-215),near=ap(A,70+(p.dN||0)/E,-215);
-    const main_=(S,H,g,o,w,ph,s,kw)=>{const cote=s==null?-1:s,e=S===far?pliF(S,H,cote):ik(S,H,cote),f=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);return{cote,g:g||0,f:Math.max(0,Math.min(1,(o==null?.42:o)+.08*Math.sin(t*1.7+ph))),k:p.gr||0,po:lp(.12+.06*Math.sin(t*1.7+ph),w==null?0:Math.max(-1.7,Math.min(1.7,norm(w-f))),w==null?0:kw==null?1:kw)}};
+    const main_=(S,H,g,o,w,ph,s,kw)=>{const cote=s==null?-1:s,e=S===far?pliF(S,H,cote,p.ht):ik(S,H,cote),f=Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);return{cote,pose:p.ht,g:g||0,f:Math.max(0,Math.min(1,(o==null?.42:o)+.08*Math.sin(t*1.7+ph))),k:p.gr||0,po:lp(.12+.06*Math.sin(t*1.7+ph),w==null?0:Math.max(-1.7,Math.min(1.7,norm(w-f))),w==null?0:kw==null?1:kw)}};
     const br=(f,S,H,m)=>bras(c,S,H,f,ra,m);
     const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121),q=p.tire&&p.tire(ap(A,-6,-178));
       /* p.tire : la crosse de l'esprit tient la chaîne, elle se tend jusqu'à elle */if(q){seg(c,SP.pla,sl[0],sl[1],0);for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],.92);return}
