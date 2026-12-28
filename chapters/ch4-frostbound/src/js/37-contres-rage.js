@@ -6,10 +6,6 @@ let F1=null,LO=null;LB.mem.set('contres4',{uses:[],free(){LB.mem.zero(F1);LB.mem
 const OR=['#8a3d14','#e08a30','#ffc860','#fff4cf'];
 /* un morceau de lune : cassure franche, face pâle, tranche d'ambre dans l'ombre */
 const LUNOR={pal:['#a4561f','#f0b45c','#fff6d6'],lis:'255,250,224',nuit:'70,26,10'},lunat=(c,q,x,y,a,s,al)=>{const A=c.globalAlpha;c.globalAlpha=A*al;LB.pierre.vole(c,Math.round(Math.abs(q[0][0]*3+q[1][1])),x,y,a,s*17,LUNOR);c.globalAlpha=A};
-const verre=(c,q,x,y,a,s,sy,k,al)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s*(sy||1));const A=c.globalAlpha,P=()=>{c.beginPath();q.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath()};
-  c.globalAlpha=A*al*(1-k);P();c.fillStyle='#3f86b0';c.fill();c.fillStyle='#a9dbe6';c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.lineTo(q[2][0]*.3,q[2][1]*.3);c.fill();
-  c.globalAlpha=A*al*k;P();c.fillStyle=OR[1];c.fill();c.fillStyle=OR[2];c.beginPath();for(let i=0;i<Math.ceil(q.length*.6);i++)c[i?'lineTo':'moveTo'](q[i][0],q[i][1]);c.lineTo(0,0);c.fill();c.fillStyle=OR[3];c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.lineTo(q[1][0]*.5,q[1][1]*.5);c.fill();
-  c.restore()};
 const eclatsOr=(c,x,y,u,n,v,sd,an,ou,sol)=>{if(u<0||u>1.5)return;for(let i=0;i<n;i++){const a=an+(HZ(i,sd)-.5)*ou,s=v*(.3+HZ(i,sd+1)),X=x+Math.cos(a)*(s*u*(1-.18*u)+14*HZ(i,sd+5));let Y=y+Math.sin(a)*(s*u+14*HZ(i,sd+5))+560*u*u;const po=Y>sol;if(po)Y=sol+6*HZ(i,sd+6);const z=(5+13*HZ(i,sd+2)*HZ(i,sd+7))*Math.min(1,.3+u*8)*(1-sm((u-1)/.5)),r=po?HZ(i,sd+3)*3:HZ(i,sd+3)*6+u*(6+9*HZ(i,sd+4))*(i%2?1:-1);LB.matiere.eclat(c,i%4?'or':'givre',i&7,X,Y,r,z*.062,po?1:LB.matiere.culbute(i,u,HZ(i,sd+4)))}};
 /* ---------- la Sentinelle, rage 1 : le lustre ----------
    Le Veilleur rallume les bougies mortes du grand lustre de fer. La glace fond, une chaîne lâche : il traverse la salle en contre-jour, la frappe de plein fouet, rebondit dans la rosace qui vole en éclats, et s'écrase au sol. */
