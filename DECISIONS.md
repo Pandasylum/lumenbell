@@ -355,3 +355,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - [2026-12-28 · règles communes aux sept chapitres : dôme, marge d'un tenir, sons, percer, saut, touche R](docs/decisions/2026-12-28-regles-communes.md)
 - 2026-12-28 : C5, la main sur la poignée de Cendre-Argent, bagues de fer forgé → docs/decisions/2026-12-28-c5-prise-cendre-argent.md
 - 2026-12-28 : nom anglais « The Unbound » (C5) → docs/decisions/2026-12-28-textes.md
+- 2026-12-28 : Aelwid visible au Chapitre I (intro, fond du pont, cour) → docs/decisions/2026-12-28-aelwid-c1.md

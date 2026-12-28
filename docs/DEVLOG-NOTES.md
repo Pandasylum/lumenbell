@@ -672,3 +672,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Après une défaite, on reprend toujours la phase à sa première partie (au C4, le Grand Blanc reste au Grand Blanc 1).
 
 - C5 : Cendre-Argent tient enfin son épée par la poignée, avec un manche de fer forgé au bout cassé.
+- 28 déc. 2026 · Chapitre I : la citadelle des Veilleurs se voit au loin sur sa montagne, dans l'intro et depuis le pont ; dans la cour, elle a gagné ses remparts et sa porte.
