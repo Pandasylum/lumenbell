@@ -64,7 +64,7 @@ function ouvre(o){
  const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
- if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img),k:o.sept.k*1.15}};
+ if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};
  precharge(o.racine||'').then(([fond,brume,data])=>{if(mort)return;const femme=LB.heroine();sc=scene(cv,fond,brume,data,{sceau:joue?sceau():null,veil:veilleurs(femme),sept:o.sept||null});sc.S.femme=femme;sc.onFin=()=>fin();
   if(joue)sc.ouvre(n,LB.lang.cur);else sc.montre(n,LB.lang.cur);requestAnimationFrame(()=>box.classList.add('pret'))},joue?()=>fin(false):()=>self.ferme());
  return self}
@@ -256,7 +256,7 @@ function contenu(g,n,k,ub,uf,o,cam){g.drawImage(fond(n),0,0,W,H);
  maille(o?cadre(n).k:tout().k);const gros=Math.max(1,3.6/(4.6*k));if(o)coutures(g,n,uf,Math.max(1,3.6/(4.6*cadre(n).k)));else for(let z=1;z<=n;z++){fil(g,z,1,gros)}
  /* au zoom, le titre et le blason s'effacent en fondu : jamais coupés par le cadre */const loin=cl(1-(k/tout().k-1.02)/.16);if(loin<1){const [x,y,w,h,dy]=T.blason;g.globalAlpha=1-loin;g.drawImage(patch(),x-w/2,y-h/2);g.globalAlpha=1}if(loin>0){g.globalAlpha=loin;g.drawImage(titre(S.lang),T.titre-13,T.titre-44,620*1.12,130*1.12);g.globalAlpha=1}coudre(g);
  /* le Veilleur passe sous les noms : ils restent lisibles */ marcheur(g,n,o?regulier((S.t-(S.noeud?T.noeud:0)-T.fil0-.22)/duree(n)):1,k,S.t)
- for(const [z,nm,x,y,sz,q] of NOMS){if(z>n)continue;const a=o&&z===n?cl((ub-.5)/.5):1;if(!a)continue;const s2=Math.max(sz,(q?13:11)/k),txt=typeof nm==='string'?nm:nm[S.lang==='en'?1:0];
+ for(const [z,nm,x,y,sz,q] of NOMS){if(z>n)continue;const a=o&&z===n?cl((ub-.5)/.5):1;if(!a)continue;/* à l'écran aussi le rang se lit : Flèches, puis Aelwid et Kroazen, puis les villages */const s2=Math.max(sz,(q?13:sz>=34?13.5:sz>=28?11:8.6)/k),txt=typeof nm==='string'?nm:nm[S.lang==='en'?1:0];
   const b=nom(txt,s2,q,k),bord=cam?Math.min(x-b.w/2-(cam.x-vw/2/k),cam.x+vw/2/k-x-b.w/2,y-b.b-(cam.y-vh/2/k),cam.y+vh/2/k-y+b.b-b.h):99;/* un nom que le cadre couperait s'efface, comme le titre */g.globalAlpha=a*cl(bord*k/14);g.drawImage(b.img,x-b.w/2,y-b.b,b.w,b.h)}
  g.globalAlpha=1}
 /* un nom, cousu au point de satin comme le titre : fil mat, des brins en travers, son ombre sur la soie */

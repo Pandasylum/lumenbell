@@ -11,7 +11,7 @@ Planche validée : `docs/planches/carte-monde.html` (dessin, soie, nœud, broder
 ## Soie peinte (28 décembre, soir ; remplace le dessin de la planche)
 
 - La carte est une peinture sur soie : lavis en deux ou trois tons, filet d'or mat tracé sur la structure des pièces, grands lavis au fond, mer de nuages peinte, satin discret. Kevin : « Ça rend bien ».
-- Flèches de taille proche, Aelwid juste en dessous, Kroazen en amas dense, petits villages à la même échelle.
+- Noms rangés par taille : Flèches, puis Aelwid et Kroazen, puis villages ; les dessins ne changent pas de taille (« Je voulais parler de la taille des noms »).
 - Sous le pont, sur la carte seulement, ni forge ni lueur : « on dit qu'elle est oubliée à la base ». Le pont du Chapitre I ne change pas.
 - Noms peints ; seuls le titre, la bordure (un quart moins large) et le chemin restent brodés.
 - La tour du centre est peinte par le code (`peinte7`, `08-carte.js`), jamais posée dans l'image.
