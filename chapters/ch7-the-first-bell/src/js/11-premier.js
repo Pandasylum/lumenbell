@@ -2,8 +2,8 @@
    Fabriqué par tools/c7_premier.py d'après les planches validées (docs/planches/src-c7-p2), ne pas retoucher ici. */
 const C7P=(()=>{'use strict';
 const P_={};
-const O_={toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:1,LARGE_:[-190,-160,1340,740],VOILE_:.2},{FERME_,LARGE_}=O_,K_=C7K_(O_,['S7','UM','LI','SL','VIF','FIN','CL7','M6','EF','MA','ARM','IMP_','MA_','EA','US_']);
-const {K6,D6,K7,BR7,PR,UM_DH,NB,OM,EB,US}=K_;
+const O_={toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:1,LARGE_:[-190,-160,1340,740],VOILE_:.2},{FERME_,LARGE_}=O_,K_=C7K_(O_,['S7','UM','LI','SL','VIF','FIN','M6','EF','MA','ARM','IMP_','MA_','EA','US_']);
+const {K6,D6,K7,BR7,PR,UM_DH,NB,OM,EB,US,CL7}=K_;
 const S7=(()=>{const {T,TAU,lp,rn,lg,poly,brise,piece,galon}=K6,
  {embleme,TISSU}=K7,
  W=960,
@@ -24,7 +24,7 @@ function sonne(c,b,son){b=Math.max(-1,Math.min(1,b));c.drawImage(F.cloche,-135,-
   c.fillStyle=T('or7',.06);c.beginPath();c.ellipse(0,Y+1.5,X+4,h+4.5,0,0,TAU);c.fill();c.fillStyle=T('or7',.5);c.beginPath();c.ellipse(0,Y,X+3,h+3.2,0,0,TAU);c.fill();
   /* dedans : la paroi du fond prend la lumière du sol */c.save();E(0);c.clip();c.fillStyle=lg(c,0,Y-h,0,Y+h,[[0,'#05050f'],[.45,'#15101c'],[1,'#5a4330']]);c.fillRect(-X,Y-h,2*X,2*h);for(const [d,v,w] of [[-5,.3,2],[-10,.2,1.6]]){c.strokeStyle=T('or7',v);c.lineWidth=w;c.beginPath();c.ellipse(0,Y+d,X*.96,h,0,.1,Math.PI-.1);c.stroke()}if(son>0){c.fillStyle=`rgba(255,246,222,${.4*son})`;c.fillRect(-X,Y-h,2*X,2*h)}c.restore();
   c.strokeStyle=T('or7',.95);c.lineWidth=1.8;E(2,.06,Math.PI-.06);c.stroke();
-  /* battant : tige forgée, boule, bout */c.save();/* tout ce qui remonte dans la cloche est caché par la lèvre avant */c.beginPath();c.moveTo(-X-9,Y+80);c.lineTo(-X-9,Y);c.ellipse(0,Y-1.5,X+1,h,0,Math.PI,TAU);c.lineTo(X+9,Y);c.lineTo(X+9,Y+80);c.closePath();c.clip();const LT=1600;c.translate(0,Y+1-LT);c.rotate(-Math.asin(b*(X-19)/LT));c.translate(0,LT-139);const M=lg(c,-5,0,5,0,[[0,T('fer',.72)],[.4,T('fer',.36)],[1,T('fer',.08)]]);poly(c,[[-3.4,60],[3.4,60],[5,130],[-5,130]],M);piece(c,'M-15 139Q-15 124 0 123Q15 124 15 139Q14 153 0 154Q-14 153 -15 139Z',.42,{r:'fer',w:4,n:6});piece(c,'M-5 152L5 152L5 157Q0 160 -5 157Z',.34,{r:'fer',w:1.6});c.fillStyle=T('fer',.98,.85);c.beginPath();c.ellipse(-6,132,3.4,2.3,-.6,0,TAU);c.fill();c.restore();
+  /* battant */LB.battant(c,T,b,Y,X-2,h-1,.82,.25);
   /* la lèvre avant repasse sur la tige */c.lineCap='butt';for(const [d,v,w] of [[-1.4,.08,6],[-1.6,.56,4],[-3,.96,1.3]]){c.strokeStyle=T('or7',v);c.lineWidth=w;E(d,Math.PI+.03,TAU-.03);c.stroke()}}
 function toile(c,t,o){const w=66,h=107;c.save();c.beginPath();c.rect(-w,-h,2*w,2*h);c.clip();c.drawImage(F.toile,-w,-h,2*w,2*h);c.translate(17,146);PR.premier(c,0,0,t,{s:.94,cr:'nuit',j:1,sansC:1,vent:.15,h:[-14,-108],lev:.35,a:.06,mn:1,...o});c.restore();c.save();c.beginPath();c.rect(-w,-h,2*w,2*h);c.clip();c.drawImage(F.vernis,-w,-h,2*w,2*h);c.restore()}
 function cadre(c,w,h,e,v,om){/* baguette de laiton moulurée, coins à l'emblème */const V=v||.5;if(om!==0){c.fillStyle='rgba(6,8,24,.5)';c.fillRect(-w-e+7,-h-e+9,2*(w+e),2*(h+e))}
@@ -895,6 +895,7 @@ const versFond=(c,t,a,al)=>{const {T0,T1}=VT;c.fillStyle=`rgba(5,5,20,${.34*sm(w
 const versMil=(c,F,t,o,a,r)=>{const u=t-o,{T0,T1}=VT;monte_(c,F,t,o+T0+.3,1e9);const q=r.att;brasO(c,q[3],q[5],q[4],sm(w(u,T1-.15,T1+.9)),a);brasO(c,q[1],q[6],q[0],sm(w(u,5.9,6.7)),a);if(u>TD_)lambeaux(c,[PX+62,BY-52],u-TD_,9,277,'ivoire')};
 function brasO(c,A,E,B,k,a){if(k<=0)return;const f=v=>{const g=v*2,m=(p,q,u)=>mil(p,q,u);return v<.36?m(A,E,g):v>.64?m(E,B,g-1):bz([m(A,E,.72),E,E,m(E,B,.28)],(v-.36)/.28)};bande(c,f,0,k,23,[OB[0],OB[0],OB[1]],.95,22);for(let j=0;j<3;j++)bande(c,v=>{const p=f(v);return[p[0]+5*Sn(v*11+j*2+a*2),p[1]+5*Cs(v*9+j*2)]},.05,k*(.95-.1*j),3,OB.slice(2),.8,14);for(let i=0;i<5;i++){const u=(a*.6+HZ(i,341))%1,p=f(k*HZ(i,342));meche(c,[0,1,2,3,4].map(j=>[p[0]+6*Sn(j+i+a*3),p[1]-j*7-20*u]),6*(1-u),OB[0],k*Sn(PI*u))}}
 const rendsP=()=>{OM.rendsC();for(const e of [FA,FB,OG&&OG.s,OG])if(e)LB.mem.zero(e);FA=FB=OG=null};
+SL.cloche=CL7.cloche;
 const APPELS=()=>[EA.combat,EA.peint,EA.neuf,EA.arrive,EA.len,EA.AC,EA.TI,EA.T,MA_.etat,MA_.bouclier,SL.init,SL.rends,SL.cam,SL.decor,SL.avant,PR.init,ARM.init,IMP_.dos,IMP_.dev,IMP_.cam,IMP_.vent,IMP_.secousse,IMP_.sons];
-Object.assign(P_,{SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve,regle,pareC,MA_,frontM,BUTE,cadre1,VO,NO,dire,EPR,VT,VP,versFond,versMil,rendsP,APPELS});}
+Object.assign(P_,{SORTS,SL,VIF,MA,EA,IMP_,EF,US,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,H0,SAUT,EC,CL_,sol,rage,RET,HACHE,acheve,regle,pareC,MA_,frontM,BUTE,cadre1,VO,NO,dire,EPR,VT,VP,versFond,versMil,CL7,rendsP,APPELS});}
 return P_})();

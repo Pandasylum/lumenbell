@@ -190,6 +190,9 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
 const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
 function chaine(c,a,b,sag,giv){const P=[];for(let i=0;i<=32;i++){const u=i/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
   fer4().fil(c,P,4.6,.55,{reflet:giv>.05?T('neige',.9,.3+.6*giv):null})}
+/* ce qui la retient : au sol, un œillet de fer scellé dans la dalle ; au harnois, une platine rivée et son anneau */
+function scelle(c,p){const K=fer4(),a=new Path2D();K.couche(c,p[0],p[1]+2,6.4,.5);a.ellipse(p[0],p[1]-8,5.6,7.6,0,0,TAU);K.fer(c,a,3.2,.6,0,1)}
+const platine=(c,p)=>fer4().attache(c,p[0],p[1],6.4,.62);
 /* ds : porte (pull, open, lt) ; au besoin mats : places des réverbères, voute : autre calque de ciel (intro) ; lan : x de la lanterne à l'écran ; END : place de la porte ; ciel() : dessiné entre le ciel et les cimes */
 function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});const oB=cam*SA-VP[0]*(1-SA);
   const wx=PX(END-cam,YA);
@@ -210,4 +213,4 @@ function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220
     const q=[];for(let j=0;j<=32;j++){const u=j/32;q.push([lp(x+100,x2+14,u),lp(y+40,y2+40,u)+Math.sin(u*Math.PI)*(36+Math.sin(t*.8+k)*2.5)])}
     fer4().fil(c,q,8,.4,{reflet:T('neige',.62,.7)});attache(c,x+100,y+40);attache(c,x2+14,y2+40);
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
-return{SEUIL,prepare,decor,fond,dalles,avant,garde,chaine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
+return{SEUIL,prepare,decor,fond,dalles,avant,garde,chaine,scelle,platine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();

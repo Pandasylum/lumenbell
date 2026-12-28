@@ -52,6 +52,7 @@ js/33-oeil.js
 js/33-facade.js
 js/33-anneau.js
 js/33-chaine.js
+js/33-anse.js
 js/33-tour5.js
 js/33-lointains.js
 js/34-menu-scene.js
