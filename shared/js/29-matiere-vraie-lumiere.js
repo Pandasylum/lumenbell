@@ -37,9 +37,9 @@ const choc=(c,x,y,u,o)=>{o=o||{};if(u<0||u>1)return;const pf=!!o.pf,n=o.n||'or',
   c.globalCompositeOperation='screen';
   if(q<1){const g=eo(q*1.7),al=Math.pow(f,.8);
     /* l'air poussé : une coque claire qui part vers l'adversaire et se perd */
-    for(let i=0;i<(pf?2:1);i++){const v=(u-i*.055)/(pf?.33:.24);if(v<=0||v>=1)continue;const e=eo(v),h=pf?(150+150*e)*(1-.2*i):70+110*e,w=h*(pf?.5:.34);c.globalAlpha=A*(1-v)*(i?.5:.9);pose(c,front(n),x+(pf?-46+(132+20*i)*e:-24+18*e),y,0,w,h,0)}
+    for(let i=0;i<(pf?2:1);i++){const v=(u-i*.055)/(pf?.33:.24);if(v<=0||v>=1)continue;const e=eo(v),h=pf?(150+150*e)*(1-.2*i):70+110*e,w=h*(pf?.5:.34);c.globalAlpha=A*(1-v)*(i?.5:.9);coque(c,front(n),x+(pf?-46+(132+20*i)*e:-24+18*e),y,0,w,h,0)}
     /* le corps de la lumière : des voiles d'or jetés vers l'avant, qui s'ouvrent et se défont (la matière des explosions) */
-    {c.globalCompositeOperation='source-over';c.globalAlpha=A;const B=[],B2=[],k=pf?1:.55;for(let i=0;i<(pf?11:7);i++){const b=(pf?-.05:-.2)+(H(i,sd+51)-.5)*(pf?2.1:2.9),d=(18+(pf?150:52)*H(i,sd+52)*cos(b*.7))*g;B.push([x+cos(b)*d,y+sin(b)*d*(pf?.85:1.3),(26+24*H(i,sd+53))*k*(.6+.6*g)]);if(i<5)B2.push([x+cos(b)*d*.45,y+sin(b)*d*.5,30*k*(.7+.4*g)])}M.nuage(c,n,B,.52,.75*al);M.nuage(c,n,B2,.86,.95*al);c.globalCompositeOperation='screen'}
+    {c.globalCompositeOperation='source-over';c.globalAlpha=A;const B=[],B2=[],k=pf?1:.55;for(let i=0;i<(pf?11:7);i++){const b=(pf?-.05:-.2)+(H(i,sd+51)-.5)*(pf?2.1:2.9),d=(18+(pf?150:52)*H(i,sd+52)*cos(b*.7))*g;B.push([x+cos(b)*d,y+sin(b)*d*(pf?.85:1.3),(26+24*H(i,sd+53))*k*(.6+.6*g)]);if(i<(pf?5:3))B2.push([x+cos(b)*d*.45,y+sin(b)*d*.5,30*k*(.7+.4*g)])}M.nuage(c,n,B,.52,.75*al);M.nuage(c,n,B2,.86,.95*al);c.globalCompositeOperation='screen'}
     /* le cœur : deux gerbes qui tournent à contre-sens, écrasées sur la garde quand le coup est encaissé */
     const R=(pf?168:92)*(.62+.5*g);c.globalAlpha=A*al;disque(c,gerbe(n),x+(pf?20*g:4),y,.35+sd,2*R*(pf?1.12:.72),2*R);c.save();c.translate(x+(pf?10*g:2),y);c.scale(pf?1:.7,1);disque(c,gerbe(n),0,0,-1.1-sd-q*.5,1.25*R,1.25*R);c.restore();
     /* des langues de lumière qui partent et se défont derrière elles */
@@ -55,9 +55,11 @@ const cercle=(c,x,y,rx,ry,e,ep,n,ph)=>{if(e<=0||e>=1||rx<4)return;const f=1-e,A=
 /* de même pour une gerbe (son disque) et un rayon (son coin) : les angles vides de l'image ne sont jamais repeints */
 const motif=(c,I)=>I._mo||(I._mo=c.createPattern(I,'no-repeat')),
  disque=(c,I,x,y,a,w,h)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(w/I.width,h/I.height);c.translate(-I.width/2,-I.height/2);c.fillStyle=motif(c,I);c.beginPath();c.arc(I.width/2,I.height/2,I.width/2,0,TAU);c.fill();c.restore()},
+ /* l'air poussé : la moitié d'ovale qu'il remplit, sans les coins vides ; ox comme dans pose */
+ coque=(c,I,x,y,a,w,h,ox)=>{const W=I.width,H_=I.height;c.save();c.translate(x,y);if(a)c.rotate(a);c.translate(-w*ox,-h/2);c.scale(w/W,h/H_);c.fillStyle=motif(c,I);c.beginPath();c.ellipse(0,H_/2,1.06*W,.56*H_,0,-PI/2,PI/2);c.fill();c.restore()},
  coin=(c,I,x,y,a,w,h)=>{const W=I.width,H_=I.height;c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(w/W,h/H_);c.translate(0,-H_/2);c.fillStyle=motif(c,I);c.beginPath();c.moveTo(0,H_*.44);c.lineTo(W,0);c.lineTo(W,H_);c.lineTo(0,H_*.56);c.fill();c.restore()};
 /* une poussée de son vers un point : la coque d'air, tournée dans la direction a */
-const BRONZE=['#3a1a06','#7a3f0e','#b8721c','#dda03c','#f4cc78','#ffe9b4'],pousse=(c,x,y,a,h,al)=>{if(al<=.02||h<6)return;const g=c.globalAlpha;c.save();c.globalCompositeOperation='screen';c.globalAlpha=g*cl(al*.4);pose(c,front(BRONZE),x,y,a,h*.42,h,.86);c.restore()};
+const BRONZE=['#3a1a06','#7a3f0e','#b8721c','#dda03c','#f4cc78','#ffe9b4'],pousse=(c,x,y,a,h,al)=>{if(al<=.02||h<6)return;const g=c.globalAlpha;c.save();c.globalCompositeOperation='screen';c.globalAlpha=g*cl(al*.4);coque(c,front(BRONZE),x,y,a,h*.42,h,.86);c.restore()};
 /* ---- des rayons qui sortent d'une ouverture : même appel que LUX.rayons. Chacun a sa largeur, sa portée et sa force ; ils éclairent ce qu'ils touchent et la poussière qu'ils traversent */
 const RAY=(x,y)=>{const u=(x+1)/2,w=.1+.86*u,v=y/w,e=Math.max(0,1-v*v),l=.55+.6*br((v+1)*3.5,99,771)*(1-.4*u)+.25*br((v+1)*9,99,772);return[Math.pow(e,1.6)*l*Math.pow(1-u,1.25)*Math.min(1,u*14)*.9,.55+.4*(1-u)]};
 /* L angles, r portée, a force, l demi-ouverture ; n : un ton, ou 'r,g,b' (froid : claire, chaud : or). Trop de rayons font un éventail : on n'en garde que cinq, sept tout autour d'un corps qui éclate */
