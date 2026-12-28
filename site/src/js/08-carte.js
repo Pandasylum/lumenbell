@@ -42,7 +42,7 @@ function ouvre(o){
  return self}
 /* la scène : une toile cv, l'image de la carte IMG, la brume FOG[zone] (deux moitiés), D les noms et trajets (carte.js), BTN le sceau et le Veilleur. Coordonnées 2400 x 1500. */
 function scene(cv,IMG,FOG,D,BTN){const W=2400,H=1500,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ease=u=>u*u*(3-2*u),lp=(a,b,u)=>a+(b-a)*u,
-T={blason:[190,1330,130,190,185],mer:[1268,712,560,230],pied:34,noeud:.62,roule:1.45,br0:1.4,brume:1.3,fil0:2.45,titre:112,filMin:1.7,vit:290,bout:.1,cam0:1.4,cam:1.6,tient:1.5,dpr:1.5,zoom:2.6},doux=u=>{u=cl(u);return u*u*u*(u*(6*u-15)+10)};
+T={blason:[190,1330,130,190,185],mer:[1268,712,560,230],merSrc:[1200,712,330,150],   /* merSrc : des nuages seuls, sans rempart ni tour, sinon leurs doubles flottent */pied:34,noeud:.62,roule:1.45,br0:1.4,brume:1.3,fil0:2.45,titre:112,filMin:1.7,vit:290,bout:.1,cam0:1.4,cam:1.6,tient:1.5,dpr:1.5,zoom:2.6},doux=u=>{u=cl(u);return u*u*u*(u*(6*u-15)+10)};
 const P7=BTN.sept,LEGS={...D.legs},CENTRE={...D.centre},NOMS=D.noms,DEBOUT={...D.debout};if(P7){LEGS[7]=P7.pts;CENTRE[7]=P7.centre;DEBOUT[7]=P7.debout}
 const courbe=P=>{const L=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)];for(let k=0;k<24;k++){const t=k/24,f=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t*t*t);L.push([f(0),f(1)])}}L.push(P[P.length-1]);return L};
 /* ---------- UNE SEULE RECETTE DE BRODERIE : titre, bordure, chemin, Veilleur ----------
@@ -216,25 +216,25 @@ const marcheur=(g,n,wf,k,temps)=>{const P=route(n)(wf),A=DEBOUT[n]||[0,0],av=cl(
 /* de la mer unie, prise juste au-dessus du blason, au bord fondu : de quoi l'effacer */
 let PA=null;const patch=()=>PA||(PA=(()=>{const [x,y,w,h,dy]=T.blason,e=toileDe(w,h),q=e.getContext('2d'),k=IMG.width/W;q.drawImage(IMG,(x-w/2)*k,(y-h/2-dy)*k,w*k,h*k,0,0,w,h);q.globalCompositeOperation='destination-in';q.translate(w/2,h/2);q.scale(w/2,h/2);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'#000');d.addColorStop(.78,'#000');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);return e})());
 /* la mer de nuages du centre s'écarte (u de 0 à 1) et la tour y est : deux pans pris dans la mer peinte, au bord fondu, partent de chaque côté ; une frange reste à son pied */
-let MER=null;const mer=()=>MER||(MER=(()=>{const [x,y,w,h]=T.mer,e=toileDe(w,h),q=e.getContext('2d'),k=IMG.width/W;q.drawImage(IMG,(x-w/2)*k,(y-h/2)*k,w*k,h*k,0,0,w,h);q.globalCompositeOperation='destination-in';q.translate(w/2,h/2);q.scale(w/2,h/2);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'#000');d.addColorStop(.62,'#000');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);return e})());
+let MER=null;const mer=()=>MER||(MER=(()=>{const [x,y,w,h]=T.mer,e=toileDe(w,h),q=e.getContext('2d'),k=IMG.width/W;const [sx,sy,sw,sh]=T.merSrc;q.drawImage(IMG,(sx-sw/2)*k,(sy-sh/2)*k,sw*k,sh*k,0,0,w,h);q.globalCompositeOperation='destination-in';q.translate(w/2,h/2);q.scale(w/2,h/2);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'#000');d.addColorStop(.62,'#000');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);return e})());
 function sept(g,u){const [x,y,w,h]=T.mer,m=mer(),[px,py]=P7.pts[P7.pts.length-1].slice(-1)[0],k=P7.k,pied=py-T.pied;
  /* elle monte de la mer à mesure que les nuages s'en vont */g.save();g.beginPath();g.rect(px-w/2,0,w,pied+14);g.clip();g.globalAlpha=cl(u*1.5);g.drawImage(P7.img,px-P7.ax*k,pied-P7.ay*k+(1-u)*90,P7.img.width*k,P7.img.height*k);g.restore();
  /* la frange au pied */g.drawImage(m,0,0,w,h,px-w*.19,pied-h*.13,w*.38,h*.34);
- if(u<1){g.globalAlpha=1-u*u;for(const s of [-1,1])g.drawImage(m,s<0?0:w/2,0,w/2,h,px+(s<0?-w*.6:0)+s*u*w*.42,pied-h*.82,w*.6,h*1.25);g.globalAlpha=1}}
+ if(u<1){g.globalAlpha=1-u*u;for(const s of [-1,1])g.drawImage(m,s<0?0:w/2,0,w/2,h,px+(s<0?-w*.6:0)+s*u*w*.3,pied-h*.82,w*.6,h*1.25);g.globalAlpha=1}}
 /* la carte à plat : image, brume, fil, noms ; k = échelle à l'écran, ub la brume qui s'ouvre, uf le fil */
-function contenu(g,n,k,ub,uf,o){g.drawImage(fond(n),0,0,W,H);
+function contenu(g,n,k,ub,uf,o,cam){g.drawImage(fond(n),0,0,W,H);
  if(o&&ub<1){const e=ease(ub);g.globalAlpha=1-e*e;VOL=VOL||toileDe(600,375);const q=VOL.getContext('2d');q.clearRect(0,0,600,375);neuf(n).forEach((im,i)=>q.drawImage(im,(i?1:-1)*e*330/4,-e*10));g.drawImage(borner(VOL),0,0,W,H);g.globalAlpha=1}
  if(P7&&n===7)sept(g,o?ease(cl((S.t-(S.noeud?T.noeud:0)-T.br0)/T.brume)):1);
  maille(o?cadre(n).k:tout().k);const gros=Math.max(1,3.6/(4.6*k));if(o)coutures(g,n,uf,Math.max(1,3.6/(4.6*cadre(n).k)));else for(let z=1;z<=n;z++){fil(g,z,1,gros)}
  /* au zoom, le titre et le blason s'effacent en fondu : jamais coupés par le cadre */const loin=cl(1-(k/tout().k-1.02)/.16);if(loin<1){const [x,y,w,h,dy]=T.blason;g.globalAlpha=1-loin;g.drawImage(patch(),x-w/2,y-h/2);g.globalAlpha=1}if(loin>0){g.globalAlpha=loin;g.drawImage(titre(S.lang),T.titre-13,T.titre-44,620*1.12,130*1.12);g.globalAlpha=1}coudre(g);
  /* le Veilleur passe sous les noms : ils restent lisibles */ marcheur(g,n,o?regulier((S.t-(S.noeud?T.noeud:0)-T.fil0-.22)/duree(n)):1,k,S.t)
  for(const [z,nm,x,y,sz,q] of NOMS){if(z>n)continue;const a=o&&z===n?cl((ub-.5)/.5):1;if(!a)continue;const s2=Math.max(sz,(q?13:11)/k),txt=typeof nm==='string'?nm:nm[S.lang==='en'?1:0];
-  const b=nom(txt,s2,q,k);g.globalAlpha=a;g.drawImage(b.img,x-b.w/2,y-b.b,b.w,b.h)}
+  const b=nom(txt,s2,q,k),bord=cam?Math.min(x-b.w/2-(cam.x-vw/2/k),cam.x+vw/2/k-x-b.w/2,y-b.b-(cam.y-vh/2/k),cam.y+vh/2/k-y+b.b-b.h):99;/* un nom que le cadre couperait s'efface, comme le titre */g.globalAlpha=a*cl(bord*k/14);g.drawImage(b.img,x-b.w/2,y-b.b,b.w,b.h)}
  g.globalAlpha=1}
 /* un nom, cousu au point de satin comme le titre : fil mat, des brins en travers, son ombre sur la soie */
-const NM={},nom=(txt,s2,q,k)=>{const e=Math.min(3,Math.max(1,Math.round(k*dpr*8)/8)),cle=txt+'|'+Math.round(s2)+'|'+e;return NM[cle]||(NM[cle]=(()=>{const f=(q===2?'italic 400 ':q?'700 ':'800 ')+s2*e+'px '+(q===2?'"Alegreya Sans",serif':'"Alegreya SC",serif'),sp=(q?s2*.35:1)*e+'px',pose=c=>{c.font=f;c.letterSpacing=sp;c.textAlign='center';c.lineJoin='round'};
- const t=toileDe(1,1).getContext('2d');pose(t);const w=Math.ceil(t.measureText(txt).width+s2*e*.8),h=Math.ceil(s2*e*1.6),base=s2*e*1.1,m=toileDe(w,h),c=m.getContext('2d');pose(c);c.fillStyle=c.strokeStyle=q?'#8f95b4':'#c2b698';c.lineWidth=s2*e*.04;c.strokeText(txt,w/2,base);c.fillText(txt,w/2,base);
- const img=toileDe(w,h),o=img.getContext('2d');pose(o);/* la soie s'assombrit sous les points : le nom se lit sur la neige comme sur la mer */o.shadowColor='rgba(8,9,26,.9)';o.shadowBlur=s2*e*.22;o.strokeStyle='rgba(14,16,40,.8)';o.lineWidth=s2*e*.2;o.strokeText(txt,w/2,base);o.shadowColor='transparent';o.drawImage(broder(m,Math.max(1.1,s2*e/17),true),0,0);
+const NM={},nom=(txt,s2,q,k)=>{const e=k*dpr<=.55?.5:k*dpr<=1.15?1:2,cle=txt+'|'+Math.round(s2)+'|'+e;return NM[cle]||(NM[cle]=(()=>{const f=(q===2?'italic 700 ':q?'700 ':'800 ')+s2*e+'px '+(q===2?'"Alegreya Sans",serif':'"Alegreya SC",serif'),sp=(q?s2*.35:1)*e+'px',pose=c=>{c.font=f;c.letterSpacing=sp;c.textAlign='center';c.lineJoin='round'};
+ const t=toileDe(1,1).getContext('2d');pose(t);const w=Math.ceil(t.measureText(txt).width+s2*e),h=Math.ceil(s2*e*1.6),base=s2*e*1.1,m=toileDe(w,h),c=m.getContext('2d');pose(c);c.fillStyle=c.strokeStyle=q?'#8f95b4':'#c2b698';c.lineWidth=s2*e*.04;c.strokeText(txt,w/2,base);c.fillText(txt,w/2,base);
+ const img=toileDe(w,h),o=img.getContext('2d');pose(o);/* la soie s'assombrit sous les points : le nom se lit sur la neige comme sur la mer */o.shadowColor='rgba(8,9,26,.9)';o.shadowBlur=s2*e*.22;o.strokeStyle='rgba(14,16,40,.8)';o.lineWidth=s2*e*.42;o.strokeText(txt,w/2,base);o.shadowColor='transparent';/* une couture fine autour des lettres : des points d'or terni, à un fil du bord */o.setLineDash([Math.max(2,s2*e*.13),Math.max(1.5,s2*e*.085)]);o.strokeStyle='#c2a35f';o.lineWidth=s2*e*.31;o.strokeText(txt,w/2,base);o.setLineDash([]);o.strokeStyle='#14172f';o.lineWidth=s2*e*.2;o.strokeText(txt,w/2,base);o.drawImage(s2*e<30?m:broder(m,Math.max(1.2,s2*e/12),true),0,0);/* trop petit pour des brins : le fil uni, seule la couture autour *//* le point de satin : des brins en biais, un sillon puis un dos au jour, dans les lettres seulement */const p=Math.max(3,s2*e/8);if(s2*e>=30)for(const [dx,col,l] of [[0,'rgba(34,26,30,.32)',.3],[p*.4,'rgba(255,246,214,.22)',.24]]){const t2=toileDe(w,h),c2=t2.getContext('2d');c2.strokeStyle=col;c2.lineWidth=p*l;c2.beginPath();for(let X=-h;X<w;X+=p){c2.moveTo(X+dx,h);c2.lineTo(X+dx+h*.8,0)}c2.stroke();c2.globalCompositeOperation='destination-in';c2.drawImage(m,0,0);o.drawImage(t2,0,0)}
  return{img,w:w/e,h:h/e,b:base/e}})())};
 const taille=max=>{dpr=Math.min(max||2,devicePixelRatio||1);vw=cv.clientWidth;vh=cv.clientHeight;cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)};
 const borne=m=>{const hw=vw/2/m.k,hh=vh/2/m.k;m.x=2*hw>=W?W/2:Math.max(hw,Math.min(W-hw,m.x));m.y=2*hh>=H?H/2:Math.max(hh,Math.min(H-hh,m.y));return m};
@@ -247,7 +247,7 @@ function peint(){const o=S.mode==='ouvre',tn=S.noeud?T.noeud:0,t=o?S.t-tn:99,n=S
  c.setTransform(1,0,0,1,0,0);
  c.clearRect(0,0,cv.width,cv.height);c.fillStyle='rgba(5,6,14,.86)';c.fillRect(0,0,cv.width,cv.height);
  if(o&&t<T.roule){soie(cl(t/T.roule),n,m,S.noeud&&S.t<1.5?S.t:null)}else{c.setTransform(m.k*dpr,0,0,m.k*dpr,cv.width/2-m.x*m.k*dpr,cv.height/2-m.y*m.k*dpr);
-  contenu(c,n,m.k,ub,uf,o);
+  contenu(c,n,m.k,ub,uf,o,m);
   }
  c.setTransform(dpr,0,0,dpr,0,0);
 }
