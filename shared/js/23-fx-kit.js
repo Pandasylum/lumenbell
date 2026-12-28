@@ -135,8 +135,8 @@ function leave(fn){if(still()||!document.body||!document.body.animate){fn();retu
    blesse(c, h) : h ce qu'il en reste (le C1 tient son propre compte) ; touche(c, d) : d secondes depuis le coup. À appeler dans le repère de l'écran, après la vignette. */
 const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLost(()=>{bordB=null});   // pré-rendu une fois, petit calque étiré
 function blesse(c,h){if(!(h>0))return;
-  if(!bordB){bordB=document.createElement('canvas');bordB.width=240;bordB.height=135;const x=bordB.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),n=BLESSE.rgb;
-    g.addColorStop(0,'rgba('+n+',0)');g.addColorStop(.55,'rgba('+n+',.35)');g.addColorStop(1,'rgba('+n+',.95)');x.fillStyle=g;x.fillRect(0,0,240,135)}
+  if(!bordB){bordB=document.createElement('canvas');bordB.width=120;bordB.height=68;const x=bordB.getContext('2d'),g=x.createRadialGradient(60,33.75,20,60,33.75,75),n=BLESSE.rgb;
+    g.addColorStop(0,'rgba('+n+',0)');g.addColorStop(.55,'rgba('+n+',.35)');g.addColorStop(1,'rgba('+n+',.95)');x.fillStyle=g;x.fillRect(0,0,120,68)}
   c.save();c.globalAlpha=Math.min(1,h*BLESSE.k)*LB.access.voile();c.drawImage(bordB,0,0,960,540);c.restore()}
 const touche=(c,d)=>{if(d>=0)blesse(c,BLESSE.h-BLESSE.baisse*d)};
 /* voile de nuit : à l'impact la nuit se referme derrière les personnages, à la place d'un éclair blanc plein écran (C1, lot 5 ; C2, lot 8). À appeler après le décor, avant les personnages.
