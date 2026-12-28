@@ -90,6 +90,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
 .hsrow>span{font-size:15px}
 .hsopts{display:flex;gap:4px}
+.hsrow[data-id="fin7"] .hsmenu{width:max-content}   /* noms des fins : plus longs que le bouton */
 .hsopts button,.hshold{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1;letter-spacing:.03em;min-width:var(--touch);min-height:var(--touch);padding:6px 12px;color:var(--fg);cursor:pointer}
 .hshold{position:relative;overflow:hidden;width:100%;display:grid;gap:4px;justify-items:center;padding:8px 12px;margin-top:4px;--lis:var(--warn);color:var(--warn);touch-action:none}   /* cadre .mlink de LB.FRAME_CSS, contour couleur d'alerte */
 .hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}

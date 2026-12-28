@@ -22283,7 +22283,8 @@ function avanceC(dt){const C=S.p.fx.choix;if(!S.held)C.libre=true;
   const T=P3C.texte[0]-P3C.T0;if(!C.vu&&gt-C.o<T){C.t=Math.min(P3C.T0-.01,C.t+dt);return}C.vu=true;
   if(tient&&C.t>=P3C.T0){if(r<P3C.lit)C.t+=dt;else if(r>P3C.D-.8)C.t+=P3C.lit-r}else{C.t+=dt;if(C.t>=P3C.T0+3*P3C.D)C.t-=3*P3C.D}}
 const finChoisie=v=>{const k=LB.key('fin');if(v)LB.store.set(k,v);return LB.store.get(k,'')};
-function finitC(v){finChoisie(v);LB.feats.vu('7-fins',v,P3C.noms);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
+function hubFin(v){const k=LB.key('fins');let L=[];try{L=JSON.parse(LB.store.get(k,'[]'))}catch(e){}L=P3C.noms.filter(n=>n===v||n===LB.store.get(LB.key('fin'),'')||Array.isArray(L)&&L.includes(n));LB.store.set(k,JSON.stringify(L));LB.store.set(LB.key('hub'),v)}
+function finitC(v){hubFin(v);finChoisie(v);LB.feats.vu('7-fins',v,P3C.noms);LB.store.set(LB.key('unl'),'3');LB.store.set(LB.key('end'),'1');jaugeF(true);fin()}
 const syncF=o=>MUSIQUE.final(o);
 PARTIES[3]={...PARTIES[1],kit:()=>C7F,lieu:()=>SOMMETF,mem:'final',avance:avanceF,peint:(c,t)=>peintF(c,t),bouton:appuieF};
 function duelF(b){const B=LB.marteler;b.vif=t=>{const V=B.arme({}),M=S.p.fx.mar,L=M?M.L.filter((_,i)=>b.tc[i]<=t+1e-6):[],n=L.length;L.forEach((h,i)=>B.bras(V,i,i/b.but,h-(i?L[i-1]:M.t0)));

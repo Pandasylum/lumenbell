@@ -55,7 +55,7 @@ Plus rien de bloquant. Il reste les petits points ci-dessous, et les sorts, que 
 |---|---|---|
 | 6 | Le septième portrait est détruit au final, mais la fin « porter » le montre avec un nouveau visage. | Il se décroche, tombe sans se déchirer et finit sur notre dalle. |
 | 7 | La salle se détruit d'un coup (planche validée) ou coup par coup (règle des huit coups) ? | Les deux : l'Umbryn arrache murs et toit en sortant, puis chaque coup prend une pièce de ce qui reste. |
-| 9 | Que montre le Hub une fois le jeu fini ? | La dernière fin choisie. On peut rejouer la phase III pour voir les autres. |
+| 9 | Que montre le Hub une fois le jeu fini ? | Chaque fin vue débloque son Hub. La dernière vue s'affiche, et on en change dans les réglages (Kevin, 28 déc., remplace « la dernière fin choisie »). |
 | 10 | Nom de la phase III au menu, et nom sur la jauge ? | « Le Premier » en partie 1, aucun nom ensuite. Titre de la phase : **[DÉCIDÉ]** « Le serment » / "The Oath" (26 déc.). |
 | 11 | Où va le sort du Difficile, « ses fils nous entourent » ? | En partie 1, après la première rage. |
 | 12 | L'Épreuve se termine-t-elle par le choix ? | Non : après le huitième coup, le tableau de fin. |
@@ -555,7 +555,7 @@ Le jeu devra donc garder ce choix en mémoire dès le codage du C6. Si le C6 a �
 
 **[DÉCIDÉ]** 26 déc., avec les plans des trois fins :
 
-| Dernière fin choisie | Ce que montre le Hub |
+| Fin | Ce que montre le Hub (chaque fin vue le débloque, choix dans les réglages, 28 déc.) |
 |---|---|
 | Partager | la cloche du centre est entière, de petites lumières montent les chemins vers les tours, le fanal du C1 est plus fort |
 | Briser | la cloche du centre est fendue, les fenêtres sont éteintes, l'ombre voile le ciel, traversée de perles de lumière ; seule la lanterne blanche du Veilleur brûle |

@@ -88,6 +88,8 @@ const HUB_T={
 const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
+  /* dès deux fins du Chapitre VII vues : le hub de l'une ou de l'autre. Leurs noms : ceux du choix, dans le chapitre (70-texts.js) */
+  ...HUB_CH.some(c=>c.n===7)?[{id:'fin7',type:'liste',label:['Ending','Fin'],opts:[['partager','Wake the world','Réveiller le monde'],['briser','Break the seal','Rompre le sceau'],['porter',"Take the First's place",'Prendre la place du Premier']],cache:()=>!FIN7.v||FIN7.vues().length<2,montre:n=>FIN7.vues().includes(n),get:()=>FIN7.v,set:n=>FIN7.prend(n)}]:[],
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
   /* pour les tests : efface les hauts faits seuls (cloches et compteurs de lb-feats) ; la progression, la langue et les réglages restent */
   {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
@@ -364,7 +366,7 @@ function build(){const fig=$('fig'),core=$('core');
     const col=LB.CH_COL[n];if(col){b.style.setProperty('--c',col);b.style.setProperty('--cr',rgbOf(col))}
     b.addEventListener('click',e=>{e.stopPropagation();open(n)});fig.insertBefore(b,core);tw[n]=b}}
 /* applique un état aux tours (st : n -> état) ; le plan des tours est redessiné s'il a changé */
-function apply(st){shown=st;
+function apply(st){shown=st;FIN7.lit();
   for(let n=1;n<=TOURS;n++){const b=tw[n],s=st[n],on=s!=='closed',c=CH(n);
     for(const k of ['closed','play','done','soon'])b.classList.toggle(k,k===s);
     if(n===7)b.hidden=!on;b.disabled=!on;b.tabIndex=on?0:-1;
@@ -445,7 +447,8 @@ function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
   if(S.type==='touches'){LB.touches.sync(row);continue}
-  if(S.type==='liste'){LB.liste.sync(row,S);continue}
+  if(S.cache)row.hidden=S.cache();   /* ligne qui n'a pas encore lieu d'être ; montre : de même pour une valeur */
+  if(S.type==='liste'){LB.liste.sync(row,S);if(S.montre)row.querySelectorAll('.hsmenu button').forEach(b=>{b.hidden=!S.montre(b.dataset.v)});continue}
   row.firstChild.textContent=tx(S.label);if(S.type==='slider'){LB.slider.sync(row,S.get());continue}const v=String(S.get()),opts=S.type==='toggle'?[[true,'On','Oui'],[false,'Off','Non']]:S.opts;
   row.querySelectorAll('.hsopts button').forEach((b,i)=>{b.textContent=LB._(opts[i][1],opts[i][2]);b.setAttribute('aria-pressed',String(b.dataset.v===v))})}}
 /* appui maintenu : la jauge se remplit en S.hold s ; relâcher (ou perdre le doigt, le focus) avant la fin annule ; un clic ne fait rien */

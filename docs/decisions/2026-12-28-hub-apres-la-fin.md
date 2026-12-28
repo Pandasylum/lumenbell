@@ -1,0 +1,20 @@
+# Hub après la fin du Chapitre VII (28 décembre 2026)
+
+Planche des trois états jugée par Kevin le 28 déc., 0 h 12 : « Wow, trop beau ». Son choix ensuite, sur une carte : « Débloquer, puis choisir ». Remplace « la dernière fin choisie » de `docs/C7-FICHE.md` (question 9, partie 12).
+Images de référence : `docs/planches/hub-apres-fin/`.
+
+- **Partager** : un sentier taillé dans chaque rocher, des habitants qui montent avec leur lanterne, le fanal du Chapitre I plus fort, quatre veilleurs sous la grande cloche.
+- **Briser** : la grande cloche fendue, tout est éteint, l'ombre voile le ciel, des perles de lumière la traversent, la lanterne du Veilleur est blanche.
+- **Porter** : seules les tours gardées brillent (la VI selon le choix du Chapitre VI), une lumière blanche bat sous la grande cloche.
+
+## Règles
+- Chaque fin vue débloque son Hub ; la dernière vue s'affiche au retour. Pas de scène de plus.
+- Le réglage n'apparaît qu'à partir de deux fins vues et ne montre que celles-là. « Réinitialiser la progression » referme tout.
+- Les tours restent ouvertes et se touchent dans les trois états.
+- Tour VII fermée au public : rien de tout cela n'y est visible, et l'image des habitants n'est ni dans l'APK publié ni dans le zip itch.io.
+
+## Écart avec la planche
+- Téléphone : les nouveaux nuages du Hub couvrent le haut du rocher des tours I et VI. Le tour du bas du sentier y semblait flotter, il est retiré sur ces deux tours.
+
+## À valider
+- Le nom du réglage, « Fin » / « Ending ». Les valeurs reprennent les titres du choix dans le chapitre : « Réveiller le monde », « Rompre le sceau », « Prendre la place du Premier ».

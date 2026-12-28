@@ -16,15 +16,15 @@ const RV={on:false,doux:false,t:0,t0:0,frais:true,scelle:true,noir:null,bt:null,
   garde(n){return n===1||n===3||(n===6&&this.scelle)},
   monte(t){const [a,b]=RV_T.leve,u=vcl((t-a)/(b-a));/* départ lourd, long glissement, arrêt posé */return u<.5?.5*Math.pow(2*u,2.1):1-.5*Math.pow(2-2*u,2.3)},
   /* lumière d'une des six tours : 1 allumée, 0 éteinte */
-  L(n){if(!this.on||this.doux)return 1;const t=this.t,e=RV_T.ex[n-1];const v=t<e?1:1-vsm((t-e)/RV_T.exd),r=vsm((t-RV_T.cloche-RV_T.onde)/.8);
+  L(n){if(!this.on&&FIN7.nuit)return FIN7.v==='porter'?this.garde(n)?1:.16:0;if(!this.on||this.doux)return 1;const t=this.t,e=RV_T.ex[n-1];const v=t<e?1:1-vsm((t-e)/RV_T.exd),r=vsm((t-RV_T.cloche-RV_T.onde)/.8);
     /* un dernier sursaut avant de s'éteindre */
     return Math.max(v*(t>e-.35&&t<e?.75+.25*Math.cos((t-e)*38):1),r)},
-  nuit(){if(!this.on||this.doux)return 0;let s=0;for(let n=1;n<=6;n++)s+=1-vsm((this.t-RV_T.ex[n-1])/1);const f=1-s/6;return f*(1-.42*this.seg(RV_T.cloche-2.4,RV_T.cloche+.6))*(1-this.seg(RV_T.cloche+.1,RV_T.cloche+2.3))},
+  nuit(){if(!this.on&&FIN7.nuit)return FIN7.v==='briser'?.62:.5;if(!this.on||this.doux)return 0;let s=0;for(let n=1;n<=6;n++)s+=1-vsm((this.t-RV_T.ex[n-1])/1);const f=1-s/6;return f*(1-.42*this.seg(RV_T.cloche-2.4,RV_T.cloche+.6))*(1-this.seg(RV_T.cloche+.1,RV_T.cloche+2.3))},
   up(){return this.on&&!this.doux?this.monte(this.t):this.on||this.out?1:0},
   /* mouvement réduit : part du fondu de la tour */
   fondu(){return this.on&&this.doux?this.seg(0,RV_T.doux.fondu):1},
   /* lumière blanche : point du hub, trois battements, puis pleine */
-  blanc(){const t=this.t;if(!this.on||this.doux)return this.on||this.out?(rm()?.85:.72+.28*Math.sin(T*TAU/HUB_T.beat)):0;const B=RV_T.bat,A=[.36,.64,1],R=[.12,.26,.72];let v=0;
+  blanc(){const t=this.t,b=(k,q)=>rm()?0:k*Math.sin(T*TAU/HUB_T.beat*q);if(!this.on&&FIN7.v)return{partager:.5+b(.06,1),briser:0,porter:.5+b(.22,.5)}[FIN7.v];if(!this.on||this.doux)return this.on||this.out?(rm()?.85:.72+.28*Math.sin(T*TAU/HUB_T.beat)):0;const B=RV_T.bat,A=[.36,.64,1],R=[.12,.26,.72];let v=0;
     for(let i=0;i<3;i++)if(t>=B[i]){const d=t-B[i];v=R[i]+(A[i]-R[i])*Math.min(1,d/.16)*Math.exp(-Math.max(0,d-.16)*2.4)}
     {const l=RV_T.leve[0]+1;if(t>l)v=Math.max(v,.72+.2*vsm((t-l)/4))};if(t>RV_T.cloche){const d=t-RV_T.cloche;v=Math.max(v,.92+.4*Math.exp(-d*1.3))}
     const f=RV_T.cloche+2.2;return t>f?lp7(v,.72+.28*Math.sin(T*TAU/HUB_T.beat),vsm((t-f)/2)):v},
@@ -141,7 +141,7 @@ function tour7(t){const s=t.s,eye=(geo.hz-t.y)/s,D_=430,w=170,h=490,oy=378,R=tei
   return{e,av,ox:-w/2*s,oy:-oy*s,w:w*s,h:h*s,n:7,side:1,eye}}
 /* grande cloche du sommet : or sombre, signes en frise */
 const CL7=new Path2D('M-1.6 -3H1.6V1.5Q7 2.6 8 11Q8.8 20 12.6 25H-12.6Q-8.8 20 -8 11Q-7 2.6 -1.6 1.5Z');
-function cloche7(c,w){const b=ringAt[7],a=rm()?0:Math.sin(T*.6)*.012+(b!=null&&T>=b?Math.sin((T-b)*2.9)*.2*Math.exp(-(T-b)/3.4):0);c.save();c.translate(0,A7.cor+9);c.rotate(a);c.scale(.86,.92);
+function cloche7(c,w){const b=ringAt[7],a=rm()?0:Math.sin(T*.6)*.012+(b!=null&&T>=b?Math.sin((T-b)*2.9)*.2*Math.exp(-(T-b)/3.4):0);c.save();c.translate(0,A7.cor+9);c.rotate(a+(FIN7.v==='briser'?.12:0));c.scale(.86,.92);if(FIN7.v==='briser'){K.fins.fendue(c,CL7,OR);c.restore();return}
   c.fillStyle='#14101d';c.beginPath();c.arc(Math.sin(a*4)*3,26.5,2.7,0,TAU);c.fill();c.fillStyle=css(OR[0]);c.fill(CL7);c.save();c.clip(CL7);c.fillStyle=css(OR[1]);c.fillRect(2,-4,4.4,32);c.fillStyle=css(OR[2],.85);c.fillRect(6,-4,1.6,32);c.fillStyle=css(OR[2],.55+.45*w);c.fillRect(-14,22.4,28,2.8);c.fillStyle=css('#fffdf2',.8*w);c.fillRect(-14,24,28,1.4);c.fillStyle=css(OR[2],.6);c.fillRect(-14,16.6,28,.9);c.restore();c.restore()}
 /* deux longues bannières crème, l'emblème de la lanterne : les mêmes que dans la salle du sommet ; plis en long, bas qui bat au vent */
 function bannieres(c,eye){for(const [a,k] of[[-.66,0],[.66,1]]){const q=pt7(eye,a,-240,43.2),N=10,L=74,l=5.4,v=i=>Math.sin(T*1.35-i*.55+k*1.7)*Math.pow(i/N,1.4)*3.2,col=(u0,u1,f)=>{const p=new Path2D(),X=(u,i)=>q[0]+v(i)+u*l*(1+.06*Math.sin(T*1.1+i*.7+k));for(let i=0;i<=N;i++)i?p.lineTo(X(u0,i),q[1]+i/N*L-(i===N?(1-Math.abs(u0))*8:0)):p.moveTo(X(u0,0),q[1]);for(let i=N;i>=0;i--)p.lineTo(X(u1,i),q[1]+i/N*L-(i===N?(1-Math.abs(u1))*8:0));p.closePath();c.fillStyle=f;c.fill(p)};
@@ -152,13 +152,13 @@ function bannieres(c,eye){for(const [a,k] of[[-.66,0],[.66,1]]){const q=pt7(eye,
 /* la tour, une image : fond, lumière blanche sous la cloche, cloche, devant */
 function dessine7(c,x,y,s,w){const I=K.twr(6),eye=I.eye;c.drawImage(I.e,x+I.ox,y+I.oy,I.w,I.h);c.save();c.translate(x,y);c.scale(s,s);
   {c.save();const u=new Path2D();for(let i=-2;i<=2;i++)u.addPath(arche7(eye,i*A7.pas,1));c.clip(u);c.fillStyle='rgba(19,27,62,.62)';c.fillRect(-44,-340,88,100);const k=cl(w);c.fillStyle=lg(c,0,A7.sol-3,0,A7.cle,[[0,css('#ffffff',k)],[.3,css('#f4f7ff',k)],[.62,css('#b9c8f2',k*.8)],[1,css('#5a70b8',k*.55)]]);c.fillRect(-44,-340,88,100);c.restore()}
-  cloche7(c,cl(w));c.restore();c.drawImage(I.av,x+I.ox,y+I.oy,I.w,I.h);
+  cloche7(c,cl(w));if(FIN7.v==='partager')K.fins.veilleurs(c);c.restore();c.drawImage(I.av,x+I.ox,y+I.oy,I.w,I.h);
   c.save();c.translate(x,y);c.scale(s,s);
   /* la lumière sort des arches : elle prend la balustrade par derrière et le dessous de la corniche, en aplats */
   if(w>.01){c.strokeStyle=css('#ffffff',.75*cl(w));c.lineWidth=1.1;c.beginPath();for(let i=0;i<=12;i++){const q=pt7(eye,-.85+i*1.7/12,-259,42);c[i?'lineTo':'moveTo'](...q)}c.stroke();for(let i=-1;i<=1;i++){c.strokeStyle=css('#ffffff',.6*cl(w));c.lineWidth=1;c.stroke(arche7(eye,i*A7.pas,1))}
     /* la porte s'entrouvre quand sa cloche a sonné */
-    const p=RV.on&&!RV.doux?RV.seg(RV_T.cloche+.6,RV_T.cloche+2.2):1;if(p>.01){poly(c,[[1,3],[1,-22.6],[1+3.4*p,-20.2],[1+3.4*p,3]],lg(c,0,-23,0,3,[[0,css('#9db2ea',.55*cl(w))],[.55,css('#e6edff',.85*cl(w))],[1,css('#ffffff',cl(w))]]));poly(c,[[-6.4,3],[-6.4,-14],[-4,-19.5],[1,-22.6],[1,3]],lg(c,-6.4,0,1,0,[[0,'rgba(60,76,130,.25)'],[1,css('#7f95d6',.5*cl(w)*p)]]));poly(c,[[1,3],[1+3.2*p,3],[7+4*p,9],[-1,9]],css('#eef3ff',.4*cl(w)*p))}}
-  bannieres(c,eye);c.restore();
+    const p=FIN7.v==='porter'?.01:RV.on&&!RV.doux?RV.seg(RV_T.cloche+.6,RV_T.cloche+2.2):1;if(p>.01){poly(c,[[1,3],[1,-22.6],[1+3.4*p,-20.2],[1+3.4*p,3]],lg(c,0,-23,0,3,[[0,css('#9db2ea',.55*cl(w))],[.55,css('#e6edff',.85*cl(w))],[1,css('#ffffff',cl(w))]]));poly(c,[[-6.4,3],[-6.4,-14],[-4,-19.5],[1,-22.6],[1,3]],lg(c,-6.4,0,1,0,[[0,'rgba(60,76,130,.25)'],[1,css('#7f95d6',.5*cl(w)*p)]]));poly(c,[[1,3],[1+3.2*p,3],[7+4*p,9],[-1,9]],css('#eef3ff',.4*cl(w)*p))}}
+  if(FIN7.v==='porter')K.fins.coeur(c);bannieres(c,eye);c.restore();
   glow(c,x,y-268*s,96*s,'226,234,255',.5*cl(w))}
 /* ---- nuages de la scène ---- */
 const masse=(c,x,y,w,h,...o)=>{const k=c.getTransform().d,e=mk(Math.ceil(w*1.5*k),Math.ceil(h*2*k)),q=e.getContext('2d');q.scale(k,k);const L=o[4];o[4]=[L[0]-x+w*.75,L[1]-y+h*1.6];amas(q,w*.75,h*1.6,w,h,...o);q.globalCompositeOperation='destination-out';q.fillStyle=lg(q,0,h*1.1,0,h*1.58,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,h*1.1,w*1.5,h);c.drawImage(e,x-w*.75,y-h*1.6,w*1.5,h*2);e.width=0};
@@ -221,5 +221,5 @@ function pose(c,par){const t=geo.towers[6],x=t.x+par,s=t.s,y=t.y,up=RV.up(),w=RV
 /* calque du rempart la nuit */
 function nuitFg(){const fg=K.fg();fgN=mk(fg.width,fg.height);const q=fgN.getContext('2d');q.drawImage(fg,0,0,fg.width,fg.height);q.globalCompositeOperation='source-atop';q.fillStyle='rgba(6,9,24,.84)';q.fillRect(0,0,fg.width,fg.height)}
 /* le rempart, la nuit */
-const rempartN=(c,x,y,bx)=>{const n=RV.nuit();if(n<=.004)return;c.globalAlpha=n;LB.vol.pose(c,fgN,bx,x,y,K.fg().w,K.fg().h);c.globalAlpha=1};
+const rempartN=(c,x,y,bx)=>{const n=RV.nuit();if(n<=.004)return;if(!fgN)nuitFg();c.globalAlpha=n;LB.vol.pose(c,fgN,bx,x,y,K.fg().w,K.fg().h);c.globalAlpha=1};
 return{tour7,sprites7,scene7,libere,voile7,onde7,septieme,penombre,point7,rempartN,suis(f){P7=f}}};

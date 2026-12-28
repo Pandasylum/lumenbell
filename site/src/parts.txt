@@ -6,6 +6,7 @@ page/body.html
 js/00-open.js
 @shared
 js/09-hub-pierre.js
+js/09-hub-fins.js
 js/09-hub-septieme.js
 js/09-hub-scene.js
 js/09-carillon.js

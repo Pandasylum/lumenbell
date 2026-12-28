@@ -13,7 +13,8 @@ const PIERRE=['#0a0e1d','#161d33','#2a3452','#4c5a82','#8d9bc4','#dbe3f8'],ARDOI
 const MER=['#161e38','#212b4b','#35426a','#5a6a94','#93a2ca','#e3eafb'],LOIN=['#232c4b','#2f3a5d','#445174','#6b789d','#a0abcb','#e4e9f7'];
 const MER2=['#10172f','#1f2a50','#3b4a78','#6b7bab','#aebce2','#f1f5ff'];
 const ETEINT=['#2c3244','#4e566b','#7b8396'];                               /* fenêtre du clocher éteinte : grise */
-const S7=SEPT({PIERRE,ROC,MER,MER2,can:(...a)=>can(...a),M:()=>M(),amas:(...a)=>amas(...a),twr:i=>twr[i],fg:()=>fg});   /* la septième tour (09-hub-septieme.js) */
+const F7=FINS({twr:i=>twr[i]});                                            /* le hub après la fin du Chapitre VII (09-hub-fins.js) */
+const S7=SEPT({fins:F7,PIERRE,ROC,MER,MER2,can:(...a)=>can(...a),M:()=>M(),amas:(...a)=>amas(...a),twr:i=>twr[i],fg:()=>fg});   /* la septième tour (09-hub-septieme.js) */
 let twrN=null;                                                            /* les six tours, fenêtres éteintes : sa révélation seulement */
 let VT=null;                                                              /* demi-tour du Veilleur (LB.watcherTour, shared/js/20-watcher.js) */
 let G=null,key='',sky=null,rows=null,twr=null,fg=null,nu=null,vo=null,lan={};
@@ -83,7 +84,7 @@ function fenetre(c,n,st,eye,R,side){const on=st==='play'||st==='done',col=LB.vol
   for(const s of[-1,1])HUB_P.fente(c,s*12,-96.5,-110,1.35,R,side,on?C:[ETEINT[0],ETEINT[0],ETEINT[1]],n*3+s,s===side?.5:.3,s);HUB_P.baie(c,new Path2D(PORTE),R,side,C,on,eye);return on?col:null}
 function tour(t,off){const {n,s,depth}=t,st=off?'done':shown[n],side=t.x<M().x?1:-1,eye=(geo.hz-t.y)/s,D_=430,P=prof(n),brume=(1-depth)*.42,f=a=>teinte(a,'#5d6b93',brume),RP=f(PIERRE),RR=f(ROC),on=st==='play'||st==='done'||st==='soon',th=THEME[n]&&on?THEME[n]:null,RT=f(th?ARDOISE.map((a,i)=>mx(a,mx(th[0],a,.25+.1*i),th[1]*1.6)):ARDOISE);
   const w=130,h=300,e=can(w*s,h*s,c=>{c.scale(s,s);c.translate(w/2,205);
-    LB.vol.rocher(c,{seed:50+n*7,w:33,h:88,y:4,n:9,side,R:RR,fond:ramp(teinte(MER,'#101628',.08+.25*depth),.42)});
+    const roc={seed:50+n*7,w:33,h:88,y:4,n:9,side,R:RR,fond:ramp(teinte(MER,'#101628',.08+.25*depth),.42)};LB.vol.rocher(c,roc);if(FIN7.v==='partager'&&!off)F7.taille(c,n,roc);
     const o={eye,D:D_,side,R:RP},S=Math.sin,at=(a,y,q)=>[S(a)*q,y+Math.cos(a)*q*(y-eye)/D_],K=(v,a)=>css(ramp(RP,v),a);
     /* l'ombre que la tour pose sur son rocher, l'embase à deux ressauts, le fût, son bandeau */
     c.fillStyle='rgba(6,8,22,.4)';c.beginPath();c.ellipse(-side*4,9.5,31,Math.max(2.5,31*(9-eye)/D_),0,0,TAU);c.fill();
@@ -121,7 +122,7 @@ function tour(t,off){const {n,s,depth}=t,st=off?'done':shown[n],side=t.x<M().x?1
     if(st==='soon'){c.strokeStyle=LB.CH_COL[n];c.lineWidth=1.2;c.stroke(new Path2D(PORTE))}
   });return{e,ox:-w/2*s,oy:-205*s,w:w*s,h:h*s,n,side}}
 /* une tour dont l'état n'a pas changé garde son calque */
-function tours(){const av=twr||[];twr=geo.towers.map((t,i)=>{const k=t.n===7?RV.on||RV.out:shown[t.n],a=av[i];if(a&&a.cle===k)return a;const e=t.n===7?k?S7.tour7(t):{}:tour(t);e.cle=k;return e})}
+function tours(){const av=twr||[];twr=geo.towers.map((t,i)=>{const k=t.n===7?RV.on||RV.out:shown[t.n]+(FIN7.v==='partager'?'+':''),a=av[i];if(a&&a.cle===k)return a;const e=t.n===7?k?S7.tour7(t):{}:tour(t);e.cle=k;return e})}
 /* ---- rempart : boîte en perspective, point de fuite sous la lune ---- */
 let RP=null;
 function rempart(){if(geo.aff)return bastion();const vp=geo.vp,hz=geo.hz,top=vp.y,m=Math.max(46*vp.s,40),f=y=>(y-hz)/(top-hz),P3=(X,y,h)=>[W/2+(X-W/2)*f(y),y-h*f(y)],bk=top-m*.62,bb=bk-m*.34,hw=m*.52,hm=m*1.02,r=rn(57),mg=26;
@@ -293,9 +294,9 @@ function zones(){const u=geo.cen.u,vp=geo.vp,Q=vp.s,V=[vp.x-112*Q,vp.y-178*Q,vp.
   if(sp){const t=geo.towers[sp.n-1],a=vfxLantern(),K=VFX_T.spark,g=(K.halo+12)*u,by=t.y-BAIE(sp.n)*t.s;ajoute([Math.min(a.x,t.x)-g,Math.min(a.y,by)-K.lift*u-g,Math.max(a.x,t.x)+g,Math.max(a.y,by)+g])}
   const b=vol(.1);if(b)ajoute([b.x-(b.d>0?90:20)*u,b.y-22*u,b.x+(b.d>0?20:90)*u,b.y+22*u]);
   return Z}
-function draw(){let k=RV.on?'r':'';for(let n=1;n<=TOURS;n++)k+=(shown[n]||'')+(n>1&&vfxHold(n-1)?'h':'')+',';
-  if(G!==geo){G=geo;key=k;build();entieres=2}else if(k!==key){key=k;tours();entieres=2}
-  if(RV.on){entieres=2;if(!RV.doux){if(!twrN)twrN=geo.towers.slice(0,6).map(t=>tour(t,1));S7.scene7()}}else if(twrN){twrN.forEach(q=>{q.e.width=0});twrN=null;S7.libere()}
+function draw(){let k=(RV.on?'r':'')+FIN7.v+',';for(let n=1;n<=TOURS;n++)k+=(shown[n]||'')+(n>1&&vfxHold(n-1)?'h':'')+',';
+  if(G!==geo){G=geo;key=k;build();entieres=2}else if(k!==key){key=k;tours();F7.libere();entieres=2}
+  if(RV.on){entieres=2;if(!RV.doux){if(!twrN)twrN=geo.towers.slice(0,6).map(t=>tour(t,1));S7.scene7()}}else if(FIN7.nuit){if(!twrN)twrN=geo.towers.slice(0,6).map(t=>tour(t,1))}else if(twrN){twrN.forEach(q=>{q.e.width=0});twrN=null;S7.libere()}
   if(entieres<=0&&!rm()&&!anime())for(const z of zones()){const a=Math.max(0,Math.floor(z[0]*D)),b=Math.max(0,Math.floor(z[1]*D)),e=Math.min(cv.width,Math.ceil(z[2]*D)),f=Math.min(cv.height,Math.ceil(z[3]*D));if(e<=a||f<=b)continue;
     cx.save();cx.setTransform(1,0,0,1,0,0);cx.beginPath();cx.rect(a,b,e-a,f-b);cx.clip();Vz=[a/D,b/D,e/D,f/D];
     try{if(z.heros){const w=e-a,h=f-b;if(!der)der=veille(mk(1,1));if(der.width!==w||der.height!==h){der.width=w;der.height=h;derOk=false}
@@ -314,7 +315,7 @@ function peint(){
   if(!R){const r=rn(77);c.fillStyle='#f6f2ff';for(let i=0;i<14;i++){const x=r()*W,y=r()*r()*geo.hz*.85,f=.6+r()*1.4;if(Math.hypot(x-m.x,y-m.y)<m.r*1.1)continue;c.globalAlpha=.15+.75*(.5+.5*Math.sin(T*f+i*2.1));c.beginPath();c.arc(x,y,1.25,0,TAU);c.fill()}c.globalAlpha=1}
   T_.nuages.forEach(([y,w,v,q],i)=>{const wd=W*w,h=wd*150/420,span=W+wd*1.3,x=((i*span*.37+span*.2+t*v)%span)-wd*1.15;c.globalAlpha=.94;if(vu(x,geo.hz*y-h*.5,x+wd,geo.hz*y+h*.5))c.drawImage(nu[q],x,geo.hz*y-h*.5,wd,h)});c.globalAlpha=1;
   /* un vol d'oiseaux, de temps en temps */
-  if(RV.on)S7.voile7(c);
+  if(FIN7.v==='briser')F7.ombre(c);if(RV.on)S7.voile7(c);
   {const b=R?null:vol(),K=T_.oiseaux;if(b){const {d,x:bx,y:by}=b;c.fillStyle='rgba(12,16,34,.9)';
     for(let i=0;i<K.n;i++){const x=bx-d*(i*13+(i%2)*5)*cen.u,y=by+((i*7)%11-5)*cen.u*1.6+Math.sin(T*1.3+i)*2,z=K.size*cen.u*(.9+(i%3)*.18),a=.55*Math.sin(T*K.flap+i*1.7);c.beginPath();c.moveTo(x-z,y-z*a);c.quadraticCurveTo(x-z*.4,y-z*.35,x,y+z*.12);c.quadraticCurveTo(x+z*.4,y-z*.35,x+z,y-z*a);c.quadraticCurveTo(x+z*.35,y+z*.02,x,y+z*.32);c.quadraticCurveTo(x-z*.35,y+z*.02,x-z,y-z*a);c.fill()}}}
   const par=t0=>o*(t0.depth<.2?A.back:t0.depth<.7?A.mid:A.front),pos=i=>[geo.towers[i].x+par(geo.towers[i])];S7.suis(par);
@@ -324,7 +325,7 @@ function peint(){
     if(!R&&gi>0)voile(c,T_.voile[gi-1],20+gi*9,T);
     if(gi===2&&!RV.on&&!RV.out){const p=R?.5:.5+.5*Math.sin(T*TAU/HUB_T.beat);glow(c,cen.x+o*.6,cen.y,20*cen.u,'255,255,255',.08+.12*p);c.fillStyle='rgba(255,255,255,'+(.35+.35*p)+')';c.beginPath();c.arc(cen.x+o*.6,cen.y,Math.max(2,2.6*cen.u),0,TAU);c.fill()}
     for(const i of pr){if(i===6){const t7=geo.towers[6];if(t7&&vu(t7.x-170*t7.s,t7.y-420*t7.s,t7.x+170*t7.s,t7.y+90*t7.s))S7.septieme(c,par(t7));continue}
-      const t0=geo.towers[i],n=t0.n,l7=RV.L(n),x=t0.x+par(t0),y=t0.y,s=t0.s,img=twr[i],hold=n>1&&vfxHold(n-1),st=hold?'closed':shown[n],el=VFX_T.el[n],f=el?vfxF(n,st)*l7:0,on=st==='play'||st==='done';if(!vu(x-75*s,y-300*s,x+130*s,y+100*s))continue;
+      const t0=geo.towers[i],n=t0.n,l7=RV.L(n),x=t0.x+par(t0),y=t0.y,s=t0.s,img=twr[i],hold=n>1&&vfxHold(n-1),st=hold?'closed':shown[n],el=VFX_T.el[n],f=el?vfxF(n,st)*l7:0,on=st==='play'||st==='done',fan=n===1&&FIN7.v==='partager';if(!vu(x-(fan?185:75)*s,y-300*s,x+(fan?185:130)*s,y+(fan?185:100)*s))continue;
       const T1=T;if(R)T=0;   /* mouvement réduit : éléments, cloche et fanion figés */
       try{
       if(el==='fire'&&f>.01)feu(c,x,y,s,n,f,img);else c.drawImage(img.e,x+img.ox,y+img.oy,img.w,img.h);
@@ -332,16 +333,17 @@ function peint(){
       if(on){const col=LB.CH_COL[n],a=lightOf(n,st);glow(c,x,y-107*s,(card===n?52:36)*s,rgbOf(col),.34*a*l7);if(st==='done'&&lightAt[n]!=null&&a<1){c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=1-a;c.fillStyle=css(ETEINT[1]);c.fill(new Path2D(PORTE));c.restore()}}
       clocheD(c,x,y,s,n,on&&l7>.4);
       if(el==='fire')feuAv(c,x,y,s,n,f);else if(el==='eau')eau(c,x,y,s,n,f);else if(EL_FN[el]&&f>.01){const q=t0.x;t0.x=x;try{EL_FN[el](c,t0,f,{porte:new Path2D(PORTE),cloche:()=>clocheD(c,0,0,1,n,on)})}finally{t0.x=q}}else if(el==='ronce'&&f>.01){const q=t0.x;t0.x=x;try{elRonce(c,t0,f,{porte:new Path2D(PORTE),cloche:()=>clocheD(c,0,0,1,n,on)})}finally{t0.x=q}}
-      fanion(c,t0,x,y,s,n,st)}finally{T=T1}}});
+      fanion(c,t0,x,y,s,n,st);if(FIN7.v==='partager'){F7.sentier(c,x,y,s,n);if(fan)F7.fanal(c,x,y,s)}}finally{T=T1}}});
   rang(1e9);if(!R)voile(c,T_.voile[2],47,T);vfxWire(c);
   if(!R){const Mo=HUB_T.motes,r=rn(99);c.fillStyle='#dfe7fb';for(let i=0;i<14;i++){const x=r()*W,sp=Mo.speed[0]+r()*Mo.speed[1],y=H-((r()*H+T*sp)%(H*.6)),a=r();c.globalAlpha=(.12+.3*a)*(.6+.4*Math.sin(T*1.1+i));c.beginPath();c.arc(x+Math.sin(T*.6+i)*Mo.sway,y,.8+a,0,TAU);c.fill()}c.globalAlpha=1}
   /* rempart, lumière de la lanterne, Veilleur */
-  if(RV.on){if(!RV.doux)S7.penombre(c,par);S7.point7(c,o)}
-  if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);if(RV.on)S7.rempartN(c,-fg.mg+of,RP.y0,fg.bx);const al=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);
-  for(const z of[1,-1]){const w=(1+fl*z)/2;if(w<.01)continue;const l=geo.aff?lan2:chaude(z);c.globalAlpha=al*w;c.drawImage(l,l.x+of,l.y,l.w,l.h)}c.globalAlpha=1}   /* pendant un demi-tour, la lumière passe d'un côté à l'autre */
+  if(FIN7.nuit)S7.penombre(c,par);if(FIN7.v==='briser')F7.perles(c,par);if(RV.on){if(!RV.doux)S7.penombre(c,par);S7.point7(c,o)}
+  if(vu(0,RP.y0-2,W,H))LB.vol.pose(c,fg,fg.bx||(fg.bx=LB.vol.decoupe(fg)),-fg.mg+of,RP.y0,fg.w,fg.h);if(RV.on||FIN7.nuit)S7.rempartN(c,-fg.mg+of,RP.y0,fg.bx);const al=R?1:.92+.08*Math.sin(T*5.1)*Math.sin(T*3.3+1);
+  for(const z of[1,-1]){const w=(1+fl*z)/2;if(w<.01)continue;const l=geo.aff?lan2:chaude(z);c.globalAlpha=al*w;c.drawImage(FIN7.v==='briser'?F7.lanterne(l):l,l.x+of,l.y,l.w,l.h)}c.globalAlpha=1}   /* pendant un demi-tour, la lumière passe d'un côté à l'autre */
   if(passe===1)return;
-  glow(c,vp.x+of+fl*60*S2,vp.y-140*S2,66*S2,rgbOf(LB.BRAND.lantern),.3);
-  if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H))LB.drawWatcherTour(c,vp.x+of,vp.y,S2,VT,'idle',T,{glow:.55,breath:!R});
+  glow(c,vp.x+of+fl*60*S2,vp.y-140*S2,66*S2,FIN7.v==='briser'?'226,236,255':rgbOf(LB.BRAND.lantern),.3);
+  if(vu(vp.x-130*S2,vp.y-215*S2,vp.x+130*S2,H))LB.drawWatcherTour(c,vp.x+of,vp.y,S2,VT,'idle',T,FIN7.v==='briser'?{lanternCol:'#f4f8ff',glow:.3,breath:!R}:{glow:.55,breath:!R});
+  if(FIN7.v==='briser')F7.blanche(c,vp.x+of+fl*60*S2,vp.y-140*S2,S2);
   vfxTop()}
 /* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
 function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
