@@ -34,6 +34,7 @@ js/29-matiere-plante.js
 js/29-matiere-foudre.js
 js/29-matiere-glace.js
 js/29-matiere-vortex.js
+js/29-matiere-poussiere.js
 js/29-matiere-nappe.js
 js/29-matiere-lumiere.js
 js/29-matiere-vraie-lumiere.js
@@ -47,6 +48,7 @@ js/32-ailes.js
 js/33-volume.js
 js/33-bois.js
 js/33-pierre.js
+js/33-debris.js
 js/33-objets.js
 js/33-bati.js
 js/33-oeil.js
