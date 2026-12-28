@@ -1,11 +1,12 @@
 // Chaque contre et chaque fin de phase se jouent sans erreur de script : node tests/contres.js ch1 [easy|normal|hard ...]   Sortie attendue : errs []
+//   node tests/contres.js ch7 hard 1 2 fins    -> au C7, trop long d'un bloc : les seules phases citées (leur rang), et « fins »
 // Aucune image n'est jugée ni même peinte (leger, rien:true) ; le dessin tourne une image sur quatre, pour que son code passe.
 // Chapitres I à IV : chaque sort de tools/timings (toutes les rages et tous les derniers assauts) est lancé seul et joué sans faute ; chapitres V à VII : le joueur sans faute des tests de chaque phase la traverse en entier.
 // Puis, pour les sept : chaque fin et chaque changement de phase (FINS de squelette-page.js), dans chaque difficulté.
 const fs=require('fs'),path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge,avance}=require('./horloge');
-const [CH,...DD]=process.argv.slice(2),D=DD.length?DD:['easy','normal','hard'],errs=new Set(),N=4;
+const [CH,...DD]=process.argv.slice(2),DITS=DD.filter(a=>/^(easy|normal|hard)$/.test(a)),D=DITS.length?DITS:['easy','normal','hard'],PART=DD.filter(a=>/^(\d+|fins)$/.test(a)),veut=x=>!PART.length||PART.includes(x),errs=new Set(),N=4;
 /* les calques hors écran ne sont peints qu'aux chapitres qui mesurent les leurs (sans quoi leur dessin lève une fausse erreur) : les peindre triple la durée */
-const OPT={rien:true,calques:['ch2','ch3'].includes(CH)&&false};
+const OPT={rien:true,calques:CH==='ch7'};
 const ecoute=(pg,ou)=>pg.on('pageerror',e=>errs.add(ou+' : '+e.message+(process.env.PILE?'\n'+e.stack:'')));
 
 /* ---------- I à IV : sort par sort ---------- */
@@ -47,7 +48,7 @@ const PHASES={
     /* les trois fins au choix : le combat entier une fois, puis le dernier tour seul (p.depart) */
     ...['partager','briser','porter'].map((nom,choix)=>({nom:'phase 3, partie 3, '+nom,robot:R('ch7-p3-final.js'),o:{joue:1,choix,max:500},entre:'Z.entre(3,null,true,3);for(let i=0;i<400;i++){const p=Z.S().p;if(p.fx&&p.fx.sc&&Z.S().mode==="play")break;p.depart='+(choix?7:0)+';await avance(33)}'}))]}};
 async function phases(b,d){
-  for(const p of PHASES[CH]()){const ou=d+' '+p.nom,t1=Date.now();
+  for(const p of PHASES[CH]().filter((p,i)=>veut(String(i+1)))){const ou=d+' '+p.nom,t1=Date.now();
     const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx,OPT);await ctx.addInitScript(()=>{window.__lbTest={}});const pg=await ctx.newPage();ecoute(pg,ou);
     try{await pg.goto('file://'+path.resolve(__dirname,'../site/'+CH+'/index.html'));await avance(pg,500);
       const r=await pg.evaluate(async([d,N,o,entre,robot,pret])=>{const Z=window.__lbTest.chap,avance=window.__avance,S=Z.LB.still,saute=S.skip;let i=0;S.skip=(...a)=>i++%N!==0||saute.apply(S,a);
@@ -77,5 +78,5 @@ async function fins(b,d){const {FINS}=require('./squelette-page'),F=FINS[CH],ctx
 
 (async()=>{if(!/^ch\d$/.test(CH||'')){console.log('voir l\'en-tête de tests/contres.js');process.exit(2)}
   const b=await launch(),t0=Date.now();
-  for(const d of D){await (PHASES[CH]?phases:sorts)(b,d);await fins(b,d)}
+  for(const d of D){await (PHASES[CH]?phases:sorts)(b,d);if(veut('fins'))await fins(b,d)}
   await b.close();console.log(CH,Math.round((Date.now()-t0)/1000),'s');console.log('errs',JSON.stringify([...errs],null,1));process.exit(errs.size?1:0)})();

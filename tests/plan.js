@@ -50,6 +50,8 @@ const GROUPES=[
  /* un chapitre en deux morceaux, pour qu'aucun test ne tienne une machine à lui seul : les règles des scènes, puis les mesures de toutes les scènes (les deux font le « squelette.js chN » complet) */
  ...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>({nom:'Squelette · '+c,t:['scenes','menu phase1 phase2 phase3 intro outro'].map(s=>[`squelette.js ${c} ${s}`,c])})),
  {nom:'Images de référence',t:['ch1','ch2','ch3','ch4'].map(c=>['references.js '+c,c])},   // C5, C6 : une ligne chacun dès que leurs images sont prises
+ /* chaque contre et chaque fin de phase jouent sans erreur de script ; le C7, trop long, en deux morceaux */
+ {nom:'Contres et fins',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>DIF.map(d=>[`contres.js ${c} ${d}`,c])),...DIF.flatMap(d=>['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 ${d} ${p}`,'ch7']))]},
  {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
