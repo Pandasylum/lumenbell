@@ -138,6 +138,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   /* réaction : monte en 80 ms, tient (hold), revient en d */
   const choc=(t,t0,d,hold)=>{const u=t-t0,h=hold==null?.2:hold;if(u<0)return 0;if(u<.08)return u/.08;if(u<.08+h)return 1;return Math.pow(1-cl((u-.08-h)/d),2)};
   LB.watcherChoc=choc;
+  /* son bâton seul, sans lui (Hub, fin « Porter ») : sb le talon, st le haut du fût ; o.lamp 0 = éteinte, false = décrochée, o.sw balancement. Rend le centre de la lanterne */
+  LB.watcherBaton=(c,sb,st,t,o)=>{clk=t;return hampe(c,sb,st,o.glow||0,o.lanternCol||W.lantern.idle,o.sw||0,o.lamp==null?1:o.lamp)};
   const A0=()=>Object.assign({},Z0);
   /* repos vivant : respiration, regard, cape, hampe, lanterne, flamme, éclat de visière */
   function idleA(t){const o=A0(),r=Math.sin(t*2.9),L=W.idle.loop,tt=((t%L)+L)%L;
@@ -432,7 +434,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     for(const [d,f] of[['M-19.6 22Q-28 18 -27.4 7Q-21.6 11 -20.6 18Z','#a06c34'],['M-20.8 -4Q-29 -10 -26 -20Q-20.4 -15 -20 -8Z','#c79350'],['M-9 38Q-20 41 -25 33Q-17 29.6 -11.6 34Z','#c79350'],['M-13.6 -28.6Q-17 -37.4 -9 -42.6Q-7 -36.4 -9.6 -31.6Z','#d9a656']]){c.fillStyle=f;c.fill(Pd(d));tr(c,d,'rgba(75,44,27,.7)',.7)}
     c.restore();c.restore();
     /* la lanterne pend au crochet : elle garde un peu l'aplomb tant que le bâton est presque droit */
-    const ti=nr(a+PI/2),k=.45+.55*ez((Math.abs(ti)-.4)/.6),an=ti*k+sw,H=[st[0]+Math.sin(ti)*31,st[1]-Math.cos(ti)*31];
+    if(lamp===false)return null;const ti=nr(a+PI/2),k=.45+.55*ez((Math.abs(ti)-.4)/.6),an=ti*k+sw,H=[st[0]+Math.sin(ti)*31,st[1]-Math.cos(ti)*31];
     const C=[H[0]-Math.sin(an)*31,H[1]+Math.cos(an)*31];LANT(c,C[0],C[1],gl,col,an,lamp);return C}
   /* ---- tête : heaume d'acier sous une capuche ajustée ; fente en T allumée ---- */
   function tete(c,rim,cl,fl){

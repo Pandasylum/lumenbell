@@ -21,12 +21,12 @@ const BRUITS={partager:7,briser:12,porter:14};
       /* le choix, par le joueur du final */L.cine.manual=true;const saute=L.still.skip;let i=0;L.still.skip=(...a)=>i++%20!==0||saute.apply(L.still,a);
       Z.commence('normal',true);Z.entre(3,null,true,3);for(let k=0;k<400;k++){const p=Z.S().p;if(p.fx&&p.fx.sc&&Z.S().mode==='play')break;p.depart=7;await window.__avance(33)}
       const c=await window.robot({joue:1,choix:['partager','briser','porter'].indexOf(n),max:90});for(let k=0;k<60&&!F.outro.playing();k++)await window.__avance(33);
-      const R={choix:c.choix,joue:F.outro.playing(),garde:L.store.get(L.key('fin'),'')};await window.__avance(66);
+      const R={choix:c.choix,joue:F.outro.playing(),garde:L.store.get(L.key('fin'),''),/* ce que lira le hub */hub:L.store.get(L.key('hub'),'')+L.store.get(L.key('fins'),'')};await window.__avance(66);
       document.createElement=x=>{const e=neuf(x);/* les images peintes d'une salle ou du menu (08-images.js) arrivent quand elles veulent */if(x==='canvas'&&!/\bdecode\b/.test(Error().stack))creees.add(e);return e};const play=L.audio.play;L.audio.play=(k,o)=>{if(!/^(musique|ambiance|fin-vent)/.test(k))faits.push(k);return play.call(L.audio,k,o)};
       Object.assign(R,await joue());R.bruits=faits.length;L.audio.play=play;R.duree=Math.round(Z.FILMS7.duree(n)*10)/10;Z.FILMS7.rend();
       R.menu=[Z.S().mode,$('menu').hidden,F.heure()].join();R.reste=poids();creees.clear();
       /* rejouée, puis passée */F.outro.replay();for(let k=0;k<4;k++)L.cine.step(PAS);await ici(()=>Z.FILMS7.pret('fins'));for(let k=0;k<100;k++)L.cine.step(PAS);const avant=F.outro.playing();nes=creees.size;L.cine.skip();R.passe=[avant,F.outro.playing(),F.heure(),nes>20&&poids()<2].join();return R},[n,PAS]);
     const total=r.duree+1.5,plans=DIT[n].filter(Boolean);
-    const ok=r.choix===1&&r.joue&&r.garde===n&&r.h0===null&&r.depart===0&&Math.abs(r.t-total)<=2*PAS&&r.dits.length===plans.length&&r.dits.every((x,i)=>x.replace(/'/g,'’').startsWith(plans[i]))&&r.bruits===BRUITS[n]&&r.menu==='menu,false,'&&r.reste<2&&r.passe==='true,false,,true';
+    const ok=r.choix===1&&r.joue&&r.garde===n&&r.hub===n+'["'+n+'"]'&&r.h0===null&&r.depart===0&&Math.abs(r.t-total)<=2*PAS&&r.dits.length===plans.length&&r.dits.every((x,i)=>x.replace(/'/g,'’').startsWith(plans[i]))&&r.bruits===BRUITS[n]&&r.menu==='menu,false,'&&r.reste<2&&r.passe==='true,false,,true';
     if(!ok||process.env.TOUT)console.log(n,JSON.stringify(r));if(!ok)errs.push(n);await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

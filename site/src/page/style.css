@@ -8,7 +8,7 @@ html.lb-fonts #gate{animation-delay:0s}
 @keyframes gateIn{to{opacity:1}}
 /* Hub de la série (site/index.html) : la scène de la maquette validée (docs/decisions/da/hub-maquette.html) dessinée sur le canvas #hcv
    (js/10-hub.js) ; par-dessus : titre, roue des réglages (haut droite), boutons transparents des tours, carte d'entrée, rangée du bas
-   (Tutoriel, langues, version). Polices de la série (build/fonts.css : Alegreya SC, Alegreya Sans), aucune capitale forcée. Cadres
+   (Tutoriel, version). Polices de la série (build/fonts.css : Alegreya SC, Alegreya Sans), aucune capitale forcée. Cadres
    « A · Estampe » des boutons, de la carte et des panneaux : règles de LB.FRAME_CSS (shared/js/28-ui.js), posées par js/10-hub.js ; ici
    seulement mesures et placement. Couleurs neutres du hub (--lis, --matter, --ink, --night, --acc) ; la carte d'entrée prend le --lis de
    son chapitre (LB.CH_LIS). Mesures : tables du hub (HUB_T, LB.CH_COL, LB.BRAND), posées en variables CSS par js/10-hub.js. */
@@ -58,13 +58,18 @@ body{color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.4
 .hcard.row{grid-auto-flow:column;align-items:center;gap:6px;padding:4px 4px 4px 10px}
 .hcard.row .btn{padding:0 12px}
 /* boutons : cadres de LB.FRAME_CSS (contour --lis, fond --matter ; « Entrer » et « Commencer » pleins) ; ici les mesures */
-.hcard .btn,.langs button,.tpill{font:700 16px/1 var(--font-display);min-height:var(--touch);min-width:var(--touch);padding:0 14px;cursor:pointer;color:var(--fg)}
+.hcard .btn,.tpill{font:700 16px/1 var(--font-display);min-height:var(--touch);min-width:var(--touch);padding:0 14px;cursor:pointer;color:var(--fg)}
 .btn{font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:.03em;cursor:pointer;padding:10px 26px;min-height:var(--touch)}
 .btn.big{font-size:24px;padding:12px 44px}
+/* langue, au tout premier lancement */
+.glang{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.glang[hidden]{display:none}
+.glang .brand{flex:0 0 100%;font-size:max(var(--titleFs),52px);margin-bottom:14px;text-align:center}
+.glang .btn{min-width:210px}
+.gate .glang .btn.ghost{color:var(--fg);box-shadow:none}
 .hcard .btn{padding:0 20px}
-/* bas droite : Tutoriel, langues, version (à la hauteur des langues) */
+/* bas droite : Tutoriel, version */
 .hfoot{position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap}
-.langs{display:flex;gap:8px}
 .ver{margin:0 var(--verR) 0 0;font-size:11px;letter-spacing:.14em;color:var(--muted);opacity:.6}
 .tpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="true"]::after{background:color-mix(in srgb,var(--lis) 18%,var(--matter))}
@@ -90,6 +95,12 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hsrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
 .hsrow>span{font-size:15px}
 .hsopts{display:flex;gap:4px}
+/* fins du Chapitre VII : bouton à côté du Tutoriel, son choix s'ouvre au-dessus */
+#fins{position:relative}
+#fins[hidden]{display:none}
+#fins .hsmenu{top:auto;bottom:calc(100% + 8px);right:0;width:max-content}
+#fins .hsmenu button{white-space:nowrap}
+#fins .hsmenu button[hidden]{display:none}
 .hsopts button,.hshold{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1;letter-spacing:.03em;min-width:var(--touch);min-height:var(--touch);padding:6px 12px;color:var(--fg);cursor:pointer}
 .hshold{position:relative;overflow:hidden;width:100%;display:grid;gap:4px;justify-items:center;padding:8px 12px;margin-top:4px;--lis:var(--warn);color:var(--warn);touch-action:none}   /* cadre .mlink de LB.FRAME_CSS, contour couleur d'alerte */
 .hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}
