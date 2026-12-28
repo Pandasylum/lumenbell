@@ -56,10 +56,10 @@ function orage(c,a,b,seed,n,amp,w){LB.matiere.arc(c,a,b,w,seed,1,2,'orage');cons
 /* éclair : la foudre commune pousse de a vers b (o.k 0 à 1), fourche (o.br), s'amincit ; o.seed fixe le tracé, o.T ses trois tons, o.al opacité ; rend la pointe */
 const HZ=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 function eclair(c,a,b,o){const k=o.k==null?1:cl(o.k),al=(o.al==null?1:cl(o.al))*LB.access.foudre();if(k<=0||al<=0)return b;const M=LB.matiere;return M.foudre(c,a,b,{w:(o.w||4)*.92,k,al,br:o.br==null?3:o.br,sd:(o.seed||1)%97,n:o.T?M.rampe(o.T):'or',am:Math.min(30,Math.hypot(b[0]-a[0],b[1]-a[1])*.1)*(o.amp||1)})}
-/* gerbe : aiguilles effilées et petits losanges qui s'écartent et retombent (un seul remplissage) ; k 0 à 1, d portée */
-function gerbe(c,x,y,k,n,d,col,seed){if(k<=0||k>=1)return;seed=seed==null?1:seed;const e=1-(1-k)*(1-k),f=1-k;c.fillStyle=col;c.beginPath();for(let i=0;i<n;i++){const a=(i*2.399+seed)%TAU,r=d*e*(.4+.6*HZ(i,seed)),ca=Math.cos(a),sa=Math.sin(a)*.8,px=x+ca*r,py=y+sa*r+k*k*30*(.6+HZ(i,3));
-    if(i%4===3){const s=(1.6+2.6*HZ(i,5))*f+.3,q=a+k*9,u=Math.cos(q)*s,v=Math.sin(q)*s;c.moveTo(px+u,py+v);c.lineTo(px-v*.6,py+u*.6);c.lineTo(px-u,py-v);c.lineTo(px+v*.6,py-u*.6);c.closePath()}
-    else{const l=(7+d*.13*(1+HZ(i,7)))*f+1,w=(1.1+1.2*HZ(i,9))*f+.25;c.moveTo(px+ca*l,py+sa*l);c.lineTo(px-sa*w,py+ca*w);c.lineTo(px-ca*l*.55,py-sa*l*.55);c.lineTo(px+sa*w,py-ca*w);c.closePath()}}c.fill()}
+/* gerbe : étincelles qui jaillissent chacune à son heure et à sa vitesse, une tête ronde et une queue qui suit leur chute, puis retombent en s'éteignant ; jamais des aiguilles en soleil. k 0 à 1, d portée */
+function gerbe(c,x,y,k,n,d,col,seed){if(k<=0||k>=1)return;seed=seed==null?1:seed;const A=c.globalAlpha,B=[];for(let i=0;i<n;i++){const v=k/(.5+.5*HZ(i,seed));if(v>=1)continue;const a=(i+.8*HZ(i,seed+1))*2.399+seed,ca=Math.cos(a),sa=Math.sin(a)*.85,R=d*(.2+.95*HZ(i,seed+2)*HZ(i,seed+5)+.25*HZ(i,seed+3)),G=d*(.3+.4*HZ(i,seed+3)),e=1-(1-v)*(1-v),o=5+d*.05*HZ(i,seed+6),vx=ca*R*2*(1-v),vy=sa*R*2*(1-v)+2*G*v-d*.2*(1-2*v),l=Math.hypot(vx,vy)||1;
+    B.push([x+ca*(o+R*e),y+sa*(o+R*e)+G*v*v-d*.2*v*(1-v),(.8+1.7*HZ(i,seed+4)*HZ(i,seed+4))*(1-v*v)*Math.min(1,.35+v*6),vx/l,vy/l,Math.min(.075*l,.17*d)*Math.min(1,v*7)*(.25+.9*HZ(i,seed+7))])}
+  /* deux passes : la lueur, puis le cœur */c.fillStyle=col;for(const[z,q,al]of[[2,1,.34],[1,.62,1]]){c.globalAlpha=A*al;c.beginPath();for(const[X,Y,r,C,S,t]of B){const w=r*z,b=t*q+w*1.2;c.moveTo(X+C*w,Y+S*w);c.quadraticCurveTo(X+C*w*.6-S*w*1.3,Y+S*w*.6+C*w*1.3,X-C*b,Y-S*b);c.quadraticCurveTo(X+C*w*.6+S*w*1.3,Y+S*w*.6-C*w*1.3,X+C*w,Y+S*w)}c.fill()}c.globalAlpha=A}
 /* éclat d'impact : un seul dans tout le jeu, à toutes les tailles (29-matiere.js) */
 function etoile(c,x,y,r,nb,rot,col){LB.matiere.etoile(c,x,y,r,nb,rot,col)}
 /* virgule : arc de pinceau effilé aux deux bouts, de a0 à a1 sur l'ellipse (rx, ry), ep épaisseur au plus fort ; z rayon d'arrivée (part du départ : une spirale si z n'est pas 1) */
@@ -67,12 +67,9 @@ function virgule(c,x,y,rx,ry,a0,a1,ep,col,z){if(ep<.3||rx<1)return;const N=Math.
 /* onde : un cercle de son ou d'air (LB.matiere.cercle). e avancement (0 à 1) : il se déchire en s'ouvrant ; T = [ton, clair] ; ep force */
 const CHAUD={},orDe=T=>{const k=String(T);if(CHAUD[k]==null){const m=/#(..)..(..)/.exec([].concat(T).find(v=>v[0]==='#')||'#000000');CHAUD[k]=parseInt(m[1],16)-parseInt(m[2],16)>50?1:0}return CHAUD[k]?'or':LB.matiere.rampe(T)};/* un son doré est toujours du même or */
 const onde=(c,x,y,rx,ry,e,ep,T,ph)=>LB.matiere.cercle(c,x,y,rx,ry,e,ep,orDe(T),ph);
-/* lames : gerbe de lumière, pétales effilés et courbes, longs et courts ; r0 pied, r1 pointe, h largeur, T tons du dehors au cœur */
-function lames(c,x,y,r0,r1,n,rot,h,T){if(r1-r0<2||h<.3)return;const J=T.length;for(let j=0;j<J;j++){const k=1-j/J*.62;c.fillStyle=T[j];c.beginPath();
-    for(let i=0;i<n;i++){const a=rot+i*TAU/n+.22*Math.sin(i*4.1),q=[1,.52,.78,.42,.9,.6][i%6],l=r0+(r1-r0)*q*(1-j*.1),w=h*k*(.55+.45*q),C=Math.cos(a),S=Math.sin(a),m=r0+(l-r0)*.3,v=(i%2?1:-1)*(l-r0)*.05,ex=x+C*l-S*v,ey=y+S*l+C*v;
-      c.moveTo(x+C*r0,y+S*r0);c.quadraticCurveTo(x+C*m-S*w*1.5,y+S*m+C*w*1.5,ex,ey);c.quadraticCurveTo(x+C*m+S*w*1.5,y+S*m-C*w*1.5,x+C*r0,y+S*r0)}c.fill()}}
-/* foyer : cœur de lumière peint, bord en pétales courts qui respirent (à la place d'un disque ou d'un halo) */
-function foyer(c,x,y,r,t,T){if(r<1)return;for(let j=0;j<T.length;j++){const R=r*(1-j*.27);for(let i=0;i<14;i++){const a=i*TAU/14+t*(j%2?-.6:.5),k=i%2?1.1+.09*Math.sin(t*9+i*2.3):.93;pt(x+Math.cos(a)*R*k,y+Math.sin(a)*R*k)}lisse(c,T[j])}}
+/* lames : gerbe de lumière ; r0 pied, r1 pointe, h largeur, T tons du dehors au cœur. foyer : cœur de lumière. Une seule vraie lumière pour les deux (LB.matiere, 29-matiere-vraie-lumiere.js) */
+function lames(c,x,y,r0,r1,n,rot,h,T){LB.matiere.lames(c,x,y,r0,r1,n,rot,h,T)}
+function foyer(c,x,y,r,t,T){LB.matiere.coeur(c,x,y,r,t,T)}
 /* coulée de lave : du bec a au point b. k0, k1 part visible (la tête tombe, puis la queue se tarit), w demi-largeur au bec. Corde de métal épais : flanc d'ombre, trois tons, veine claire, renflements qui descendent */
 const LAVE=['#6e1a16','#b8371b','#ee6e24','#ffa844','#ffe39a'],LL=[1,.86,.66,.42,.17],LD=[.12,0,-.08,-.16,-.24];
 function coulee(c,a,b,k0,k1,w,t){if(k1-k0<.03||w<.5)return;const N=13,dx=b[0]-a[0],dy=b[1]-a[1],sec=k0>0?1-k0*.55:1,tete=k1<1;
