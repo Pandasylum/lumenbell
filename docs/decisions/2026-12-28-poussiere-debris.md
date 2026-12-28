@@ -16,3 +16,5 @@ Retiré : les copies mortes de l'ancienne vague de cendre (C6 `15-matiere.js`, C
 Règle : un chapitre choisit la teinte (la rampe, ou `{pal, lis, nuit}` pour la pierre), jamais la façon de dessiner. Pas de boule, pas de dune, pas de bloc à contour.
 
 Temps, zones, dégâts, sons et textes inchangés.
+
+Images de référence accordées avec ces mots : C1 `p3-fin` (1,5 et 7 s, neige secouée à la mort du Colosse) et C3 `p3-vesses` (spores). Ces deux scènes n'étaient pas sur la planche, qui montrait la neige du réveil (C1) et la fumée de la géante (C3) ; même pièce, annoncée à Kevin par « plus de boules, au C1, C3, C5 et C7 ».

@@ -29,9 +29,9 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  # Sans navigateur : site/ est bien le résultat du build, DA, plan des tests à jour ; puis la liste des lots à lancer.
-  site:
-    name: Site et plan
+  # La liste des lots, calculée à part : les lots partent sans attendre les contrôles de « site », qui tournent en même temps.
+  plan:
+    name: Lots à lancer
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -42,6 +42,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          sparse-checkout: |
+            tests
+            chapters
       - name: Lots à lancer
         id: plan
         env:
@@ -58,6 +61,17 @@ jobs:
           fi
           echo "cibles=$C" | tee -a "$GITHUB_OUTPUT"
           echo "lots=$(node tests/plan.js --lots "$C")" | tee -a "$GITHUB_OUTPUT"
+
+  # Sans navigateur : site/ est bien le résultat du build, DA, plan des tests à jour.
+  site:
+    name: Site et plan
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Le build reproduit exactement site/
         run: |
           python3 build/build_site.py
@@ -92,27 +106,33 @@ jobs:
 
   lots:
     name: Lot ${{ matrix.lot }}
-    needs: site
-    if: needs.site.outputs.lots != '[]'
+    needs: plan
+    if: needs.plan.outputs.lots != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        lot: ${{ fromJson(needs.site.outputs.lots) }}
+        lot: ${{ fromJson(needs.plan.outputs.lots) }}
     steps:
+      # sans les planches (500 Mo, lues par aucun test d'un lot)
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/planches/
       - uses: ./.github/actions/preparer
       - name: Tests du lot
         env:
           LOT: ${{ matrix.lot }}
-          CIBLES: ${{ needs.site.outputs.cibles }}
+          CIBLES: ${{ needs.plan.outputs.cibles }}
         run: node tests/plan.js --lot "$LOT" "$CIBLES"
 
   # Le résultat unique à regarder : échoue si un lot échoue ou est annulé ; aucun lot à lancer n'est pas un échec.
   tests:
     name: Tests
-    needs: [site, lots]
+    needs: [plan, site, lots]
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5
