@@ -88,7 +88,8 @@ function qRage(dur){
   b.s='rage';b.t=0;b.dur=dur;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.shake=reduce?0:10;Q.flash=.35;
   roar(true);
-  say(_('The Colossus flies into a rage. Each attack will end with a swing of his flaming tail.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
+  /* Facile : la queue ne suit plus chaque attaque, la phrase ne l'annonce pas */
+  say(DIFF.easy?_('The Colossus flies into a rage.','Le Colosse s\'enrage.'):_('The Colossus flies into a rage. Each attack will end with a swing of his flaming tail.','Le Colosse s\'enrage. Une queue enflammée terminera chaque attaque.'));
 }
 function qLaunch(kind){
   const d=QA[kind],b=Q.boss;
