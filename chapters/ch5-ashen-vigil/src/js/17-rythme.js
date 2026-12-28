@@ -25,10 +25,9 @@ const FEINTE=1.3,RY={
 let BRAS=0;const ATTENTE=1.5,attente=()=>BRAS?ATTENTE:0;
 const PERCE={chaine:'tard',rassemblee:'semblant'},/* il reçoit la riposte là où il s'est relevé, sans revenir en avant */surPlace=(K,o)=>K.map(k=>k[0]>o.to+.3&&k[0]<o.to+.75&&k[1].x!=null?[k[0],{...k[1],x:606},...k.slice(2)]:k),percer=(id,o)=>{if(BRAS&&o.gx)o={g:'poids'};const p=facile()||BRAS?0:PERCE[id];return p==='tard'?Object.assign({tard:.9,av:1.24},o):p==='semblant'?Object.assign({cede:1.3,faux:1},o):o};
 /* ---- combos ---- (Kevin, 24 déc. 2026 : « un sort mécanique + combo comme sur C2 »)
-   Tailles tirées au sort, reprises de l'Ancien du C2 (38-spells.js, p0 et p1) : un ou deux sorts avant la rage, une fois sur deux ; deux ensuite, trois une fois sur quatre. Difficile comme Normal ; Facile, un seul sort.
-   Jamais deux fois le même sort, jamais deux sorts à tenir. Le contre (percer) vient à la fin du combo, un seul par combo, comme au C2.
+   La taille et les sorts viennent du tirage commun (LB.combo, shared/js/18-tirage.js). Jamais deux sorts à tenir. Le contre (percer) vient à la fin du combo, un seul par combo, comme au C2.
    SOUFFLE : du dernier coup d'un sort au premier signe du suivant ; son annonce dure ensuite ce qu'elle dure quand il est seul */
-const TAILLES={facile:[[1],[1]],normal:[[1,2],[2,2,2,3]],difficile:[[1,2],[2,2,2,3]]},SOUFFLE=.3,
+const SOUFFLE=.3,
   rythmer=(p,ph)=>{(p.beats||[]).forEach((b,i)=>{const r=((RY[ph]||{})[p.id]||[])[i];if(typeof r==='object'){b.e=facile()&&r.f||r.e;b.feinte=r.feinte&&!facile();b.deja=r.deja;b.ret=r.ret}else if(r)b.e=r});return p},
   /* un combo : les plans des sorts mis bout à bout, chacun dans son propre temps (D son décalage) */
   /* pistes : K le corps du boss, A le vieil homme et S la silhouette en phase III. Le premier signe est commun : q.signe, sinon la première pose, comme dans cadence() */

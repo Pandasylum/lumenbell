@@ -35,10 +35,9 @@ function combat5(D){
   /* ---- fabrique : le prochain tour est prêt avant qu'on en ait besoin, sa pose comprise ---- */
   const habille=(p,x)=>{const n=S.blesse;p.jeu=1;if(!p.bl||x)p.bl=()=>n;p.etat5=S.etat5;return p};
   const seul=(f)=>rythmer(f(),D.ph);
-  function tire(){const rage=!!S.etat5[D.noms[0]],G=TAILLES[NIV][rage?1:0],n=G[Math.random()*G.length|0],L=[],ids=Object.keys(D.SORTS);
+  function tire(){const rage=!!S.etat5[D.noms[0]],ids=Object.keys(D.SORTS),tenir=id=>D.SORTS[id].tenir;
     if(rage&&D.relais&&NIV==='difficile'&&J().dernier!=='relais'&&Math.random()<.25)return['relais'];
-    const libres=ids.filter(id=>!D.SORTS[id].tenir).length,max=Math.min(n,libres+(libres<ids.length?1:0));
-    while(L.length<max){const id=ids[Math.random()*ids.length|0];if(L.includes(id)||!L.length&&id===J().dernier||D.SORTS[id].tenir&&L.some(q=>D.SORTS[q].tenir))continue;L.push(id)}return L}
+    return LB.combo.suite(S.tir,ids,S.dk,S.rageN,D.ph==='p3'&&S.part===2,{va:(L,id)=>!(tenir(id)&&L.some(tenir))})}
   function combo(L){if(L[0]==='relais')return habille(seul(D.relais),1);
     BRAS=S.etat5[D.noms[0]]&&NIV==='difficile'&&D.protege?1:0;const p=enchaine(L.map(id=>{const x=seul(D.SORTS[id].f);for(const b of x.beats||[])b.sort=id;return x}),D.ph,{id:'combo'},D.protege);BRAS=0;return habille(p,1)}
   function choisit(){const R=LB.rageState,n=R.check(S,seuils(),true);let p,g='sort',L=null;

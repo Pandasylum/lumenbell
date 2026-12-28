@@ -667,3 +667,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 - Tests plus rapides (CI) : rien ne change pour le joueur.
 - 28 déc. 2026 · Facile : les attaques sont plus courtes, deux gestes au plus, trois en fureur, quatre au dernier assaut. En Normal et Difficile, deux derniers assauts interminables sont raccourcis.
+1. C7 : le Premier et l’Umbryn enchaînent leurs sorts au hasard, dans tous les ordres, deux au plus ; trois en Difficile à la deuxième partie de l’Umbryn après sa seconde rage.

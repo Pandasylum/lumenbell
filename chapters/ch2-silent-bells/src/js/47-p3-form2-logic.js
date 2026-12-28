@@ -37,11 +37,11 @@ function P3b(stage,f,b,final,rage){
     T.push({k:'implode',t0:s-d/Z.k*f+Z.last.t0*f,ta:s-d/Z.k*f+Z.last.ta*f,tb:s-d/Z.k*f+Z.last.tb*f,hold:true});t=s-d/Z.k*f+Z.last.after*f;sp='glas'};
   if(rage){(rage>1?bellWaves:gulf)();T.spell=sp;T.rage=rage;return T}   // T.rage : donnée seulement, pour que le contre de la Sans-Fond distingue la rage 2 (46-p3-form2-da-game.js)
   if(final){glas();T.spell=sp;return T}
-  // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
-  const p0=[()=>ring(Q.ring[0]),moon,trap,()=>cross(),burstOut,reform];
-  const p1=[()=>ring(Q.ring[1]),moon,trap,()=>cross(),burstOut,reform,storm];
-  if(Q.sig)p1.push(()=>cross(true));   // Hard signature, in the normal rotation (not in the rages)
-  comboOf(stage?p1:p0,comboSize(2,stage)).forEach(fn=>{T.der=null;fn()});
+  // single spells; a combo (LB.combo) chains n different ones, one counter for the whole series
+  const M={ring:()=>ring(Q.ring[stage]),moon,trap,cross:()=>cross(),burstOut,reform};if(stage)M.storm=storm;
+  if(stage&&Q.sig)M.crossSig=()=>cross(true);   // Hard signature, in the normal rotation (not in the rages)
+  const deux=x=>x==='cross'||x==='crossSig';   // le même sort sous deux formes : jamais les deux à la suite
+  LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,true,{va:(L,x)=>!(deux(x)&&L.some(deux))}).forEach(id=>{T.der=null;M[id]()});
   T.spell=sp;return T;
 }
 

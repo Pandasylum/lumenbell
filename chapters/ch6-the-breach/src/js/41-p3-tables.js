@@ -27,13 +27,12 @@ const P3S={
     ...apresM('ultime',[['claque',.1,1.2],['feu',.12,1.1],['surcharge',.4,1],['explose',.6,1],/* son dernier contre : les bruits de la planche de la fin */['montee',.6,1],['rayon',1.6,1],['lourd',1.78,.95],['vent',1.8,1.3],['porte2',2.7,1.1],['onde6',2.8,1.2],['tour',3.25,1.1],['fracas',3.3,1.4],['bloc',3.6,1]])]};
 /* le décor déjà cassé sous un plan : l'armure du Roi depuis la phase II, la dalle du vitrail après la rage en selle, celle du jour après la première rage du Monstre */
 const restesP3=(et,id,i,bl)=>{const R=C6.PLANS[3].restes,L=[PLANS.un('roi',R.roi)];if(i===2)L.push(PLANS.un('armure',R.armure));if(i>0||bl>0)L.push(PLANS.un('verre',R.verre));if(i===2&&bl>0)L.push(PLANS.un('jour',R.jour));return L};
-const TAILLES3={easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]};
 TABLES[3]={sons:P3S,restes:restesP3,parties:[
-  {id:'selle',premier:'morsure',combo:TAILLES3,rages:['rage1'],facile:['rage1','morsure'],
+  {id:'selle',premier:'morsure',rages:['rage1'],facile:['rage1','morsure'],
     sorts:{morsure:{poids:'moyen'},souffle:{poids:'lourd',seul:1},plaques:{poids:'lourd',tient:1,seul:1},reconnait:{poids:'moyen'}}},
-  {id:'terre',bl:1,repos:'reposT',premier:'griffes',combo:{easy:[[1],[1]],normal:[[1,2],[1,2]],hard:[[1,2],[1,2]]},rages:[],
+  {id:'terre',bl:1,repos:'reposT',premier:'griffes',rages:[],
     sorts:{griffes:{poids:'vif'},tete:{poids:'moyen'},boit:{poids:'lourd',tient:1,seul:1}}},
-  {id:'monstre',repos:'reposM',premier:'griffesM',combo:TAILLES3,rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
+  {id:'monstre',seconde:1,repos:'reposM',premier:'griffesM',rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
     sorts:{griffesM:{poids:'moyen'},ailes:{poids:'moyen',tient:1},retenue:{poids:'moyen'},coeur:{poids:'lourd',tient:1,seul:1},lanterne:{poids:'lourd',seul:1},prise:{poids:'lourd',seul:1,dur:1,apres:1}}}]};
 /* ---------- ses scènes (27-p1-scenes.js) : l'arrivée de Nocthrys, le dragon qui s'écrase, il lui prend tout, tout tombe ----------
    Les musiques des passages et de la fin portent en tête le silence du contre qui se termine (tue). */

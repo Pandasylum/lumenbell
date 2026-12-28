@@ -16,9 +16,8 @@ const P2T={
 const P2R={reprise:2.95,ouvre:LB.PERCER,pleine:.3,leurre:.16,passe:.1,garde:1.25,retour:2.4,vise:.33,tir:.36,corps:[.42,.62,1.17],fin:4.4,arret:.1};
 /* où viser les pièces de l'image 9 (tools/c7_premier.py) : x, y, largeur, hauteur, échelle */
 const P2D={g:[0,0,145,645,1.4],d:[210,0,40,670,1.4],t:[0,945,1300,160,1.6]};
-/* ses enchaînements (Kevin, 26 déc. 2026 : deux sorts au plus en Normal). Un sort seul, ou l'un de ceux de debut puis un autre : la cloche et le rayon ne font que conclure, comme sur la planche */
-/* en Facile, un seul sort par tour ; trois : en Difficile, après sa première rage, la suite de trois sorts et sa chance */
-const P2S={tous:['chaine','eclats','rayon','cloche'],debut:['chaine','eclats'],deux:.6,trois:['eclats','chaine','cloche'],chance3:.25};
+/* ses enchaînements : le tirage commun (LB.combo, shared/js/18-tirage.js). Ses quatre sorts s'enchaînent dans tous les ordres */
+const P2S={tous:['chaine','eclats','rayon','cloche']};
 /* l'ultime du Difficile : ce qu'il faut d'appuis pour repousser sa boule ; le reste vient de M7M (la montée) */
 const P2M={nb:8};
 /* ses scènes (36-premier-scenes.js), dans le temps de la planche. vu : le passage du Dragon l'a déjà montré assis, l'entrée reprend là ; recul : la vue s'approche moins sur un écran large ; noir : la fin de la marche ; marche : le Veilleur entre à pied ;

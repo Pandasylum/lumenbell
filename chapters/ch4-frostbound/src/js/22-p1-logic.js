@@ -25,7 +25,7 @@ function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
     q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
 const lourdP1=o=>o.r==='seul'&&LOURD1.test(rangDe(o.n))?LB.repitLourd():0;
-const rangDe=r=>tirage(S.f.tire,RANGS[S.dk],[1],r)[0];
+const rangDe=r=>{const m=tirage(S.f.tire,RANGS[S.dk],r,COMBO1).join('');return S.dk!=='easy'&&r%2?'|'+m:m};
 /* la suite prévue, si tout réussit : un rôle par Frère */
 function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}
@@ -85,7 +85,7 @@ function emporte(){const F=S.f,U=F.ult,t=gt+P1T.ult.relance;F.q=F.q.filter(q=>q.
   glisse(-(camA(t)-(U.b.uT-U.cam)),1.15);vagues(t)}
 /* ---------- tour de jeu ---------- */
 function crie(n){son('colere');TF.rage();secoue(CHOC.rage);S.rageNext=0}
-function tourP1(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultime();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1();else if(r)rage2();else solo()}
+function tourP1(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultime();const r=n||S.rageNext;S.rageNext=0;if(n)S.f.tire.L.length=Math.min(S.f.tire.L.length,S.f.rang);   /* les combos pas encore armés se retirent à la taille d'après la rage */if(r===1)rage1();else if(r)rage2();else solo()}
 const libre=()=>!S.f.chute&&!S.f.off.length&&!S.f.gaps.some(g=>!g.saute);   /* aucune brèche à franchir avant le prochain sort */
 /* après un sort raté il presse le pas : le signe suivant vient LB.RECUP.rate après le dernier coup, comme partout ; sa marche ordinaire le ferait attendre deux fois plus que s'il avait réussi */
 const avantP1=b=>P1T.contre.avant+(b.role==='ult'?P1T.ult.ecart:0);   /* la distance où part le contre */
