@@ -223,6 +223,19 @@
     "mots": "exactement ce que je veux",
     "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
    }
+  },
+  "dorure": {
+   "nom": "Dorure : filet, rivet, bague, bord de médaillon",
+   "famille": "dorure",
+   "dessin": [
+    "shared/js/33-laiton.js"
+   ],
+   "image": "docs/catalogue/dorure.webp",
+   "accord": {
+    "date": "2026-12-28",
+    "mots": "C7 ok",
+    "decision": "docs/decisions/2026-12-28-c7-dorure-commune.md"
+   }
   }
  },
  "neuves": {
