@@ -28,7 +28,7 @@ function forge(){return DZ.cale(110,500,55,470,c=>{const {ligne,piece,P,B}=K5,A=
   /* garde : la platine du mur, tordue en deux ailes, une pierre encore prise dedans */
   for(const s of [-1,1]){const g=s<0?[[-5,-84],[-22,-94],[-40,-116],[-37,-92],[-24,-76],[-5,-72]]:[[5,-84],[20,-92],[34,-108],[36,-88],[22,-74],[5,-72]];poly(c,g,T('fer',.16));poly(c,[g[0],g[1],g[2],[s*30,-96],[s*18,-84],[s*5,-79]],T('fer',s<0?.84:.55));brise(c,[g[0],g[1],g[2]],T('fer',1),1.2);c.fillStyle=T('fer',.02);c.beginPath();c.arc(s*19,-82,2.6,0,TAU);c.fill()}
   piece(c,P('M-11 -92L-4 -101L8 -97L13 -84L6 -72L-9 -73Z'),[-11,-101,24,29],.62,{r:'pierre',w:3});brise(c,[[-3,-99],[1,-88],[-4,-80],[2,-73]],A(1),1.6);
-  /* poignée : la barre nue ; pommeau : son bout arraché */DZ.hampe(c,-74,8,5);for(const y of [-38,-28,-18]){ligne(c,[[-9,y+3],[0,y],[9,y-3]],T('fer',.04),5.4);ligne(c,[[-9,y+2.4],[0,y-.6],[9,y-3.6]],T('fer',.66),2.6)}DZ.cassure(c)},3)}
+  /* poignée : la barre nue ; pommeau : son bout arraché */poly(c,[[-7.5,-74],[7.5,-74],[8.5,4],[-8.5,4]],T('fer',.2));poly(c,[[-7.5,-74],[-2,-74],[-2,4],[-8.5,4]],T('fer',.74));poly(c,[[4,-74],[7.5,-74],[8.5,4],[5,4]],T('fer',.03));for(const y of [-38,-28,-18]){ligne(c,[[-9,y+3],[0,y],[9,y-3]],T('fer',.04),5.4);ligne(c,[[-9,y+2.4],[0,y-.6],[9,y-3.6]],T('fer',.66),2.6)}poly(c,[[-10,0],[9,-2],[12,12],[2,24],[-3,14],[-9,17]],T('fer',.22));poly(c,[[-10,0],[0,-1],[-2,13],[-9,17]],T('fer',.8))},3)}
 function lame(c,t,p){const A=(v,a)=>T('argent',v,a);
   /* halo serré, dans la forme de la lame */c.save();c.lineCap='round';c.lineJoin='round';for(const [w,a] of [[74,.05],[54,.07],[36,.1]]){c.strokeStyle=A(.8,a*(.8+.5*p));c.lineWidth=w;c.beginPath();c.moveTo(0,-110);c.lineTo(0,-380);c.stroke()}c.restore();
   DZ.pose(c,Q.fer);
