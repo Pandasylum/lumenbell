@@ -148,6 +148,8 @@ function nuit(c,a,N){if(!(a>0))return;c.save();c.setTransform(1,0,0,1,0,0);c.fil
    Un chapitre crée son objet une fois (LB.fx.temps()), appelle cam(c, fx, fy, fixe) après la secousse de son rendu (fx, fy : point visé, entre les deux combattants)
    et braises(c) avant de refermer la scène ; fixe = mouvement réduit (ni caméra ni gerbe). */
 const TEMPS={k:1,coup:{z:.055,att:.05,dec:.5},rage:{z:.045,att:.45,tenue:.9,dec:.8},gerbe:{n:36,vie:[.55,1.2],v:[150,420],g:310,r:[1.8,4.2],vent:-90,teinte:[255,[140,212],60]}};   /* teinte [R,V,B] : un nombre, ou [min,max] qui varie d'une braise à l'autre ; défaut C1 (braise), C2 et C3 passent la leur à temps(teinte) */
+/* une goutte lancée, braise ou sève : ronde devant, étirée derrière elle selon sa vitesse, un reflet sur la tête. Sa couleur : fillStyle */
+function perle(c,x,y,vx,vy,r){if(r<.3)return;const l=Math.hypot(vx,vy)||1,C=vx/l,S=vy/l,L=r*(1.6+Math.min(3.6,l*.013)),k=r*.86,A=c.globalAlpha;c.beginPath();c.moveTo(x+C*r,y+S*r);c.quadraticCurveTo(x+C*r-S*k,y+S*r+C*k,x-S*k,y+C*k);c.quadraticCurveTo(x-C*L*.45-S*k*.7,y-S*L*.45+C*k*.7,x-C*L,y-S*L);c.quadraticCurveTo(x-C*L*.45+S*k*.7,y-S*L*.45-C*k*.7,x+S*k,y-C*k);c.quadraticCurveTo(x+C*r+S*k,y+S*r-C*k,x+C*r,y+S*r);c.fill();if(r>1.1){const f=c.fillStyle;c.globalAlpha=A*.6;c.fillStyle='#fffbe0';c.beginPath();c.ellipse(x+C*r*.2-r*.2,y+S*r*.2-r*.26,r*.36,r*.24,Math.atan2(S,C),0,TAU);c.fill();c.fillStyle=f;c.globalAlpha=A}}
 function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v==='number'?v:Math.round(v[0]+(v[1]-v[0])*u);const P=[],now=()=>performance.now()/1000,sm=x=>{x=cl(x);return x*x*(3-2*x)};let tc=-9,tr=-9,kz=1;
   return LB.fx_tf={   /* LB.fx_tf : les temps forts du chapitre ouvert (un seul par page), pour LB.parfait */
     reset(){tc=tr=-9;kz=1;P.length=0},
@@ -161,7 +163,7 @@ function temps(teinte){const TN=teinte||TEMPS.gerbe.teinte,tv=(v,u)=>typeof v===
       if(z<1.0005)return;c.translate(fx,fy);c.scale(z,z);c.translate(-fx,-fy)},
     braises(c){if(!P.length)return;const n=now(),g=TEMPS.gerbe;
       for(let i=P.length-1;i>=0;i--){const p=P[i],e=n-p.t0;if(e>p.vie){P.splice(i,1);continue}
-        const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';c.beginPath();c.arc(p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.s*(1-.5*u),0,TAU);c.fill()}}}}
+        const u=e/p.vie;c.fillStyle='rgba('+tv(TN[0],p.u)+','+tv(TN[1],p.u)+','+tv(TN[2],p.u)+','+(1-u*u)+')';perle(c,p.x+p.vx*e*(1-.35*u),p.y+p.vy*e+.5*g.g*e*e,p.vx*(1-.7*u),p.vy+g.g*e,p.s*(1-.5*u))}}}}
 /* poudre de neige soulevée : une vague lobée, pleine, deux tons, qui s'ouvre puis se couche (d secondes depuis le départ, l demi-largeur, h hauteur) */
 function poudre(c,x,y,d,l,h,seed,dur){const s=LB.matiere.sol;LB.matiere.poussiere(c,x,y,d,l*1.05,h*1.15,seed||1,{dur:(dur||.9)*1.1,v:s.v,a:s.a})}
 /* élan d'un saut chargé dans la neige (Kevin, 22 déc. 2026 : pas de vortex pour un saut, rien n'est renvoyé). Autour des pieds (x, y) : la neige se soulève en tournant pendant la charge
@@ -188,5 +190,5 @@ function fente(c,P,l,T,sd,e){const n=P.length-1;if(n<1)return;const U=[],B=[],m=
   c.fillStyle=T[2];c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(B[i][0]-.3,B[i][1]+Math.min(1.5,.35+m[i]*.32));c.closePath();c.fill()}
 /* coupe une ligne brisée en pas courts et inégaux : les bords d'une cassure ne sont jamais droits */
 function casse(P,pas,j,sd){const L=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/pas));for(let k=0;k<n;k++){const u=k/n,q=k?(HZ(i*31+k,sd)-.5)*j:0;L.push([lpF(a[0],b[0],u)-(b[1]-a[1])/(d||1)*q,lpF(a[1],b[1],u)+(b[0]-a[0])/(d||1)*q,i*31+k])}}L.push(P[P.length-1].concat(999));return L}
-return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,perle,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,temps,TEMPS};
 })();
