@@ -4,7 +4,7 @@ const C7F_=TOILES=>{'use strict';const toile_=garde=>{const e=document.createEle
 const P_={};
 const O_={toile_,calque_,vu_,guide_:f=>{P_.guide=f},FERME_:0,LARGE_:[-420,-300,1900,1100],VOILE_:.2},{LARGE_,VOILE_}=O_,K_=C7K_(O_,['S7','SL','VIF','FIN','CL7','MA','ARM','IMP_','EA','US_']);
 const {K4,K6,ET,D6,K7,MN,PR,NB,UM,LI,PO_L,OM,US}=K_;
-const S7=(()=>{const {T,TAU,lp,rn,lg,poly,B,ligne,brise,piece,galon}=K6,
+const S7=(()=>{const {T,TAU,cl,lp,rn,lg,poly,B,brise,piece,galon}=K6,
  {embleme,TISSU}=K7,
  W=960,
  H=540,
@@ -58,12 +58,20 @@ function sonne(c,b,son){b=Math.max(-1,Math.min(1,b));c.drawImage(vu_(F.cloche),-
 function toile(c,t,o){const w=66,h=107;c.save();c.beginPath();c.rect(-w,-h,2*w,2*h);c.clip();c.drawImage(vu_(F.toile),-w,-h,2*w,2*h);c.translate(17,146);PR.premier(c,0,0,t,{s:.94,cr:'nuit',j:1,sansC:1,vent:.15,h:[-14,-108],lev:.35,a:.06,mn:1,...o});c.restore();c.save();c.beginPath();c.rect(-w,-h,2*w,2*h);c.clip();c.drawImage(vu_(F.vernis),-w,-h,2*w,2*h);c.restore()}
 const fondToile=()=>calque_(132,214,c=>{c.fillStyle=lg(c,0,0,0,214,[[0,'#1a2148'],[.5,'#56608a'],[1,'#c9b8a4']]);c.fillRect(0,0,132,214);B(c,null,[0,0,132,214],70,'rgba(255,236,206,.14)',5,-.5,60,12);B(c,null,[0,0,132,214],60,'rgba(14,18,50,.26)',9,-.6,60,14);K4.tour(c,22,206,.62,{side:1,neige:0,R:['#1a2148','#2c3664','#4c5888','#7f88ac','#b9b8c8','#ece2d6','#fff6e4'],Rt:['#1a2148','#2c3664','#4c5888','#7f88ac','#b9b8c8','#ece2d6','#fff6e4'],baie:'#fff6e0'})},{k:3});
 const vernis=()=>calque_(132,214,c=>{const r=rn(9);c.strokeStyle='rgba(20,16,30,.2)';c.lineWidth=.6;for(let i=0;i<34;i++){let x=r()*132,y=r()*214;c.beginPath();c.moveTo(x,y);for(let j=0;j<4;j++){x+=(r()-.5)*16;y+=(r()-.5)*16;c.lineTo(x,y)}c.stroke()}const g=c.createRadialGradient(60,90,40,66,107,140);g.addColorStop(0,'rgba(255,230,180,.07)');g.addColorStop(1,'rgba(16,10,26,.55)');c.fillStyle=g;c.fillRect(0,0,132,214);poly(c,[[0,0],[40,0],[0,70]],'rgba(255,255,255,.08)')},{k:3});
-function cadre(c,w,h,e,v,om){/* baguette de laiton moulurée, coins à l'emblème */const V=v||.5;if(om!==0){c.fillStyle='rgba(6,8,24,.5)';c.fillRect(-w-e+7,-h-e+9,2*(w+e),2*(h+e))}
-  /* la moulure : cinq pentes taillées, coins assemblés en onglet, un ton par bout de laiton, le jour cassé. Aucun reflet qui court d'un bout à l'autre */const q0=rn(w*3+h|0),C=k=>{const a=w+e*k,b=h+e*k;return[[-a,-b],[a,-b],[a,b],[-a,b]]},J=[.15,-.12,-.19,.11],f=(P,j,t)=>{const i=(j+1)%4;return[lp(P[j][0],P[i][0],t),lp(P[j][1],P[i][1],t)]};
-  for(let j=0;j<4;j++)poly(c,[f(C(1.05),j,0),f(C(1.05),j,1),f(C(-.03),j,1),f(C(-.03),j,0)],T('or7',.07));
-  for(const [k0,k1,p] of [[1,.74,1],[.7,.6,-1],[.57,.33,0],[.3,.22,1],[.2,0,-1]]){const A=C(k0),B=C(k1),D=C(k0-.05);for(let j=0;j<4;j++){const n=j%2?8:5;let u=0;while(u<1){let z=Math.min(1,u+(.5+q0())/n);if(z>.94)z=1;poly(c,[f(A,j,u),f(A,j,z),f(B,j,z),f(B,j,u)],T('or7',V+(p?p*J[j]*1.25:.05)+(q0()-.5)*.09));if(p===1&&k0===1&&J[j]>0&&q0()<.5)ligne(c,[f(D,j,u+.008),f(D,j,lp(u,z,.35+.5*q0()))],T('or7',V+.4),e*.06);if(!p&&q0()<.4){const m=f(C(lp(k0,k1,.2+.6*q0())),j,lp(u,z,q0())),g=e*(.02+.03*q0());c.fillStyle=T('or7',V-.28);c.fillRect(m[0],m[1],g,g)}u=z}}}
-  for(const [X,Y] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const x=X*(w+e*.5),y=Y*(h+e*.5),q=e*.95;/* un chaton de laiton à quatre pans, une pierre taillée dedans */const D=k=>[[x,y-q*k],[x+q*k,y],[x,y+q*k],[x-q*k,y]],E=D(1.08),F_=D(1),G=D(.56),K=D(.46),M=D(.2);poly(c,E,T('or7',.07));for(let i=0;i<4;i++){const j=(i+1)%4,l=[-.02,-.26,-.08,.2][i];poly(c,[F_[i],F_[j],G[j],G[i]],T('or7',V+.08+l));poly(c,[K[i],K[j],M[j],M[i]],T('nuit',[.42,.2,.3,.62][i]))}poly(c,M,T('nuit',.5));ligne(c,[[lp(F_[3][0],F_[0][0],.2),lp(F_[3][1],F_[0][1],.2)],[lp(F_[3][0],F_[0][0],.6),lp(F_[3][1],F_[0][1],.6)]].map(p=>[p[0]+q*.05,p[1]+q*.05]),T('or7',V+.42),e*.05)}
-  const q=e*1.500;piece(c,`M${-q} ${-h-e}Q${-q*.8} ${-h-e-q*1.300} 0 ${-h-e-q*1.700}Q${q*.8} ${-h-e-q*1.300} ${q} ${-h-e}Z`,V+.06,{r:'or7',w:3});embleme(c,0,-h-e-q*.55,e*.062,.95)}
+const CADRES={};
+function cadre(c,w,h,e,v,om,tons){if(om!==0){/* son ombre sur le mur, jamais sur la toile */c.save();const q=new Path2D();q.rect(-w-e-20,-h-e-20,2*(w+e)+60,2*(h+e)+60);q.rect(-w,-h,2*w,2*h);c.clip(q,'evenodd');c.fillStyle='rgba(6,8,24,.5)';c.fillRect(-w-e+7,-h-e+9,2*(w+e),2*(h+e));c.restore()}
+  const W=w+e/2,H=h+e/2,RC=e*.94,RB=e*.9,q=e*1.36,R=e*2.3,y0=-h-e*.9,max=(a,b,k)=>{const u=Math.max(0,k-Math.abs(a-b));return Math.max(a,b)+u*u/(4*k)},
+   boss=(x,y)=>Math.max(RC-Math.hypot(Math.abs(x)-W,Math.abs(y)-H),RB-Math.hypot(x,y-H)),
+   ogive=(x,y)=>y>y0?(y<-h?q-Math.abs(x):-99):R-Math.hypot(Math.abs(x)+R-q,y-y0),
+   ext=(x,y)=>{const k=e-Math.max(Math.abs(x)-w,Math.abs(y)-h);return max(max(k,boss(x,y),2.6),y<-h?ogive(x,y):-99,2.6)},int=(x,y)=>max(Math.max(Math.abs(x)-w,Math.abs(y)-h),boss(x,y),2.2),
+   /* le signe de l'ordre, en relief au fond de l'écusson */SG=[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]].map(p=>[p[0]*.94,p[1]*.94+y0-e*.2]),seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)},
+   signe=(x,y)=>{let d=99;for(let i=0;i<5;i++)d=Math.min(d,seg(x,y,SG[i],SG[(i+1)%5]));return Math.min(d,seg(x,y,[0,y0-e*.2-5],[0,y0-e*.2+2.6])+.35)},
+   haut=(x,y)=>{const o=ext(x,y),i=int(x,y);let z=o<2.6?o*.8:o<3.7?2.1:o<4.4?.9:1.5;if(i<3.4)z=Math.min(z,i<2.2?i*.62:i<2.8?1.36:.85);if(o>4.4&&y<-h-e*.3){const g=ogive(x,y);if(g>4.6){z-=1.5*cl((g-4.6)/.9);const s=signe(x,y);if(s<1.9)z+=Math.min(2.2,.5+(1.9-s)*1.25)*cl((1.9-s)*3)}}return z},
+   o={T:V=>T('or7',V),v:v||.55,k:3,sd:5,bord:(x,y)=>Math.min(ext(x,y),int(x,y)),haut,/* le fond de l'écusson, patiné */fonce:(x,y)=>y<-h-e*.3&&ogive(x,y)>5.2&&signe(x,y)>1.9?.17:0,bout:(x,y)=>Math.abs(x)/w>Math.abs(y)/h?Math.floor(y/23+40.3)+(x>0?60:0):Math.floor(x/21+30.4)+(y>0?90:120)},
+   P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([X,Y],i)=>({x:X*W,y:Y*H,r:e*.45,tons:'saphir',sd:21+i*7})),cle=[w,h,e,v].join();
+  let L=CADRES[cle];if(!L){const lx=2*(w+e+8),ly=2*(h+e)+40;L=CADRES[cle]=toile_();L.width=lx*3;L.height=ly*3;const g=L.getContext('2d');g.scale(3,3);g.translate(lx/2,h+e+34);LB.joyau.cisele(g,Object.assign({x:-lx/2,y:-h-e-34,l:lx,h:ly,pierres:P},o));L.lx=lx;L.ly=ly}
+  c.drawImage(vu_(L),-L.lx/2,-h-e-34,L.lx,L.ly);
+  LB.joyau.cisele(c,Object.assign({x:-20,y:H-16,l:40,h:32,pierres:[{x:0,y:H,r:e*.44,tons:tons||'quartz',sd:5,n:7}]},o))}
 const FANAL={l:[TISSU.l[0],[[[0,-7],[0,4.5]],0]]};
 const oriflamme=(c,x,y,w,h,t,ph,v)=>{const vt=SL.vent||[0,0],ra=VIF.rafale(t/.8-ph*.5);t+=vt[1]*7;const X=(u,s)=>x+s*w/2*(1-.18*vt[0]*u)+Math.sin(t*1.250+ph-u*3.400)*(12+10*vt[0]+5*ra)*u*u+u*u*(16-62*vt[0]+20*ra),Y=u=>y+h*u,BAS=1+24/h,N=26,
     onde=u=>Math.cos(t*1.250+ph-u*3.400)*Math.min(1,u),pd=u=>.12*Math.sin(t*1.250+ph-u*3.400)*Math.min(1,u),
@@ -86,7 +94,7 @@ function avant(c,t){const r=rn(51);for(let i=0;i<44;i++){const x=-AI+((r()*1300+
   D6.brume(c,500,34,.1,t*9,'210,215,240',5)}
 function init(){F.ciel=plein(ciel);F.haut=calque_(1300,142,c=>{c.fillStyle=lg(c,0,0,0,142,[[0,'#04061a'],[1,'#070a22']]);c.fillRect(0,0,1300,142);const r=rn(6);for(let i=0;i<60;i++){c.fillStyle=`rgba(255,250,236,${.2+.5*r()})`;c.fillRect(r()*1300,r()*142,1.3,1.3)}/* le halo de la lune continue ici */for(const [q,a] of [[430,.2],[300,.22],[205,.26]]){const g=c.createRadialGradient(LU[0]+AI,LU[1]+140,RL*.8,LU[0]+AI,LU[1]+140,q);g.addColorStop(0,`rgba(226,226,240,${a})`);g.addColorStop(1,'rgba(226,226,240,0)');c.fillStyle=g;c.fillRect(0,0,1300,142)}});
   F.n0=nue(26,5,.34,250);F.n1=nue(38,8,.28,220);F.n2=nue(54,13,.2,190,560);F.tours=plein(tours);F.cloche=cloche();F.toile=fondToile();F.vernis=vernis();
-  F.cadre=calque_(200,300,c=>{c.translate(100,160);const p=new Path2D();p.rect(-100,-160,200,300);p.rect(-66,-107,132,214);c.clip(p,'evenodd');cadre(c,66,107,15,null,0)/* son ombre est peinte sur le mur, dans salle.js */},{k:2});}
+  F.cadre=calque_(200,300,c=>{c.translate(100,160);cadre(c,66,107,15,null,0)/* son ombre est peinte sur le mur, dans salle.js */},{k:2});}
 return{nue,HN,CO,init,fond,avant,sonne,cadre,toile,plein,met,oriflamme,F,LU,arc,CO}})();
 const SL=(()=>{const {T,TAU,cl,ez,lp,rn,lg,poly,B,ligne,brise,piece,chaine,lueur}=K6,
  AI=170,
@@ -590,7 +598,7 @@ function portrait(c,i,t,o){o=o||{};const e=o.e||0,vif=o.vif;let L;
   if(e>0){/* la toile ondule : tranches décalées */const m=c.getTransform(),k=Math.min(4,Math.max(1,Math.hypot(m.a,m.b)));TP=TP||tampon();const w=Math.ceil(150*k),h=Math.ceil(210*k);if(TP.width!==w||TP.height!==h){TP.width=w;TP.height=h}const x=TP.getContext('2d');x.setTransform(k,0,0,k,w/2,h/2);L=scene(x,p,q,t,e,vif);x.drawImage(vu_(p.net?net_():F.vernis),-LW,-LH,150,210);c.drawImage(vu_(TP),-LW,-LH,150,210);onde(c,TP,k,150,210,p.L[0],p.L[1]+16,front(e),HA[p.n])}
   else{c.save();c.beginPath();c.rect(-LW,-LH,150,210);c.clip();L=scene(c,p,q,t,0,vif);c.drawImage(vu_(p.net?net_():F.vernis),-LW,-LH,150,210);c.restore()}
   c.drawImage(vu_(q.cadre),-110,-160,220,300);if(e>0&&vif!==0){c.save();p.hors(c,t,ez(cl((e-.35)/.65)),e);c.restore()}return L}
-function init(){F.vernis=S7.F.vernis;F.vide=toile_();F.vide.width=F.vide.height=1;F.mart=P1.mart();F.chap=P2.chap();LI.forEach((p,i)=>{VC[i]={fond:fnd(p.fond),corps:cal(p.corps),mante:cal(p.mante),tete:cal(p.tete),cadre:calque_(220,300,c=>{c.translate(110,160);const q=new Path2D();q.rect(-110,-160,220,300);q.rect(-LW,-LH,150,210);c.clip(q,'evenodd');S7.cadre(c,LW,LH,15);/* sceau de la tour, à sa teinte */c.fillStyle=T('or7',.08);c.beginPath();c.arc(0,LH+8,8.4,0,TAU);c.fill();c.fillStyle=TE[p.n][1];c.beginPath();c.arc(0,LH+8,6.4,0,TAU);c.fill();c.fillStyle=TE[p.n][3];c.beginPath();c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})}})}
+function init(){F.vernis=S7.F.vernis;F.vide=toile_();F.vide.width=F.vide.height=1;F.mart=P1.mart();F.chap=P2.chap();LI.forEach((p,i)=>{VC[i]={fond:fnd(p.fond),corps:cal(p.corps),mante:cal(p.mante),tete:cal(p.tete),cadre:calque_(220,300,c=>{c.translate(110,160);/* la pierre de la tour, en bas, à sa teinte sourde */S7.cadre(c,LW,LH,15,null,null,{I:'grenat',II:'aigue',III:'peridot',IV:'glace',V:'quartz',VI:'amethyste'}[p.n])},{k:3})}})}
 P5.hp=()=>[43,50,.13];
 P6.hp=()=>[30,60,0];
 P5.arme=(c,t,e)=>{const [X,Y,a]=P5.hp();c.save();c.translate(X,Y);c.rotate(a);baton5(c,-78,80,{tete:1,t});c.restore()};

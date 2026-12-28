@@ -137,7 +137,7 @@ js="const RENDS={},SETM=(n,o)=>{RENDS[n]=o.free;return LB.mem.set(n,o)};"+js
 js=un(js,"for(const q in MEM)delete MEM[q];\n","for(const q in MEM)delete MEM[q];for(const n in RENDS)RENDS[n]();\n")
 # les six portraits : chacun se cuit quand sa salle s'ouvre (la planche les cuisait tous, 55 Mo), et rend ses calques avec elle
 js=un(js,"LI.forEach((p,i)=>{VC[i]={fond:fnd","const cuit=(p,i)=>({fond:fnd")
-js=un(js,"c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})}})}","c.arc(-2,LH+6,2.4,0,TAU);c.fill()},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
+js=un(js,"[p.n])},{k:3})}})}","[p.n])},{k:3})});for(const i of LI.keys())Object.defineProperty(VC,i,{configurable:true,get(){if(!PV7[i])PV7[i]=cuit(LI[i],i);return PV7[i]}})}")
 js="const PV7={};"+js
 js=un(js,"for(const n in RENDS)RENDS[n]();","for(const n in RENDS)RENDS[n]();for(const i in PV7){for(const q of Object.values(PV7[i]))LB.mem.zero(q);delete PV7[i]}")
 # le jaune de sa lanterne n'est écrit qu'une fois, dans la table du Veilleur
