@@ -98,7 +98,7 @@ const pont4=()=>LB.cacheLayer(PL4+10,300,c=>{c.translate(PL4,70);const W0=-PL4,s
   rangs(c,p,[W0,0,PL4+6,46],9,18,(x,y)=>.42-y*.004,61,{bruit:.1});c.save();c.clip(p);c.strokeStyle=T('pierre',.86);c.lineWidth=2;for(let x=-50+4;x>W0-span;x-=span){const a=Math.min(4,x+span-15),b=x+9;c.beginPath();c.moveTo((a+b)/2,19);c.quadraticCurveTo((a+b)/2-(a-b)*.3,20,b+1,44);c.stroke()}c.restore();
   c.fillStyle=T('pierre',.66);c.fillRect(W0,-1,PL4+4,3);glacons(c,W0,2,4,13,63,7);
   /* garde-corps : balustres, main courante, neige */
-  for(let x=W0+3;x<0;x+=7){c.fillStyle=T('pierre',.3);c.fillRect(x,-13,3.2,13);c.fillStyle=T('pierre',.76);c.fillRect(x+2.2,-13,1,13)}c.fillStyle=T('pierre',.44);c.fillRect(W0,-16.5,PL4+3,4);c.fillStyle=T('pierre',.1);c.fillRect(W0,-12.6,PL4+3,1);for(let x=W0;x<0;x+=70)neige(c,x,Math.min(2,x+78),-16,4,x,1);
+  for(let x=W0+3;x<0;x+=7){c.fillStyle=T('pierre',.3);c.fillRect(x,-13,3.2,13);c.fillStyle=T('pierre',.46+.14*((x*5&3)/3));c.fillRect(x+2.2,-12.4+(x*3&3)*.8,1,8.6+(x&3))}c.fillStyle=T('pierre',.44);c.fillRect(W0,-16.5,PL4+3,4);c.fillStyle=T('pierre',.1);c.fillRect(W0,-12.6,PL4+3,1);for(let x=W0;x<0;x+=70)neige(c,x,Math.min(2,x+78),-16,4,x,1);
   for(let i=0;i<5;i++){const x=-40-i*122;c.save();c.translate(x-62,-14);c.scale(.36,.36);P1D.garde(c,0,0,i===2,300+i);c.restore();
     c.save();c.translate(x,1);c.scale(.17,.17);c.translate(0,-436);lampe4(c);c.restore()}
   c.save();c.globalCompositeOperation='source-atop';voile(c,60,230,'#86b9cf',0,1,W0,10);c.restore()},{jet:true,k:kM(1.4)});
