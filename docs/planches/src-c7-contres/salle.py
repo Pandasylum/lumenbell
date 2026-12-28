@@ -11,8 +11,19 @@ def mort1(js,un):
     # la pile cède d'en bas : les jambes d'abord, la tête en dernier
     js=un(js,"t:.34+.0011*d+.1*z,","t:.34+.0011*d+.1*z,te:.1+.00055*Math.max(0,-p.c[1])+.06*z,")
     js=un(js,"v=Math.max(0,u-q.t),dx=p.c[0]-X","v=Math.max(0,u-(EX?q.te:q.t)),dx=p.c[0]-X")
+    # sa corne lointaine casse net, comme dans son chapitre (mêmes tracés) : le pied reste sur la tête, le bout tombe
+    js=un(js,"arrache(c,CL_L,[.4,1])}","arrache(c,CL_L,[.4,1])}let CG_=null;const corneG=()=>CG_||(CG_={pied:bake([-124,-326,84,84],corneL2),bout:bake([-124,-330,84,90],x=>{corne(x,COR_L,13,7);ouvreP(x,[[-60,-240],[-97,-262],[-90,-276],[-97,-283],[-88,-292],[-60,-290],[-30,-300],[-30,-240]]);ouvreP(x,[[-130,-250],[-101,-262],[-94,-272],[-40,-230]])})});")
+    js=un(js,"app(M.T);img(c,SP.corL);","app(M.T);img(c,p.cl>.5?corneG().pied:SP.corL);")
+    js=un(js,"return{outils:()=>({boulet,","return{boutCorne(c){c.save();c.translate(98,298);img(c,corneG().bout);c.restore()},outils:()=>({boulet,")
+    js=un(js,"trouK:sm(P.ouv),","cl:P.cl||0,trouK:sm(P.ouv),")
+    js=un(js,"foyer:S.A(TC[0],TC[1]),gueule:","corne:S.T(-98,-298),foyer:S.A(TC[0],TC[1]),gueule:")
     return js
-MORT={1:mort1,5:lambda js,un:js}
+def mort5(js,un):
+    # sa masse lui est arrachée : elle ne la dessine plus, le contre s'en charge (sb)
+    js=un(js,"return{pose,PEND,agrippe,cubi:","return{barre:c=>DZ.barre(c),pose,PEND,agrippe,cubi:")
+    return un(js,"dosO:P.ouv>.5};","dosO:P.ouv>.5};if(GS.B&&P.sb>.5)o.lame=()=>{};")
+rien=lambda js,un:js
+MORT={1:mort1,2:rien,3:rien,4:rien,5:mort5}
 def salle(N,*opts):
     """(C, js) : C la page des combos de la salle N, js son code avec le contre neuf"""
     av=sys.argv;sys.argv=[av[0],'--salle',str(N),*opts]
