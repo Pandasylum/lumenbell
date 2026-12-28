@@ -81,7 +81,7 @@ const vineS=(P0,w0,w1,front,burn)=>{if(P0.length>1)LB.matiere.ronce(X,P0,w0*.5,{
 const racinePousse=(c,P,w0,w1)=>{membre(c,P,u=>{const w=(w0+(w1-w0)*u)/2*(1+.09*Math.sin(u*21));return[w,w]},BOIS,{r:1.5});c.save();c.strokeStyle=SEVE;c.lineWidth=1.6;c.lineCap='round';c.globalAlpha*=.7;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore()};
 /* impact sur la garde : traits effilés, éclats de la matière du sort */
 /* le relâcher : une seule poussée de lumière, ronde, qui s'amincit en avançant */
-const relFx=(c,tau,t0)=>{const d=tau-t0;if(d<0||d>.7)return;const u=d/.7,e=ez(u);c.save();c.globalAlpha*=1-u*u;const ar=(R,a0,a1,l,al)=>{const P=[];for(let i=0;i<=16;i++){const v=i/16,a=mix(a0,a1,v);P.push([HXF+Math.cos(a)*R,HYF+Math.sin(a)*R,Math.cos(a),Math.sin(a),l*Math.sin(Math.PI*(.06+.88*v))])}const g=c.globalAlpha;c.globalAlpha=g*al;LB.matiere.clarte(c,P,d+3,'or',{f:320,libre:1});c.globalAlpha=g};
+const relFx=(c,tau,t0)=>{const d=tau-t0;if(d<0||d>.7)return;const u=d/.7,e=ez(u);c.save();c.globalAlpha*=1-u*u;const ar=(R,a0,a1,l,al)=>LB.matiere.lame(c,v=>{const a=mix(a0,a1,v);return[HXF+Math.cos(a)*R,HYF+Math.sin(a)*R]},l*2.4,al,d+3,'or');
   ar(DOMER+40*e,-Math.PI+.12,-.12,4.5*(1-u)+1.2,.8);ar(DOMER+12+130*e,-.95+.42*u,-.01,13*(1-u)+2,1);
   for(let i=0;i<9;i++){const v=(i*.618)%1,a=mix(-1.05,-.05,v),R=DOMER+(120+90*v)*e;goutte(c,HXF+Math.cos(a)*R,HYF+Math.sin(a)*R-20*u*u,a,4*(1-u),.9)}c.restore()};
 const impactV=(c,p,d,cols,seed)=>{if(d<0)return;rayons(c,p,d/.34,62,11,seed,[cols[0],'#fffbea']);if(d<.14)LB.matiere.lueur(c,p[0],p[1],46,'255,240,196',.9*(1-d/.14));eclats(c,p[0],p[1],d,16,cols,240,seed,HYF+4)};

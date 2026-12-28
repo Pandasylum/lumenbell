@@ -103,7 +103,7 @@ RIP.memb=(()=>{const X=400,Y0=168,Y1=366,YM=267,CR=.62,SN=.9,h=(i,s)=>HZ(i,s)-.5
  /* ce que la vague porte : [avance sur la crête, hauteur, instant, demi-longueur, point touché, reste planté : point du buste où il est entré (0 : il ricoche)] ; le premier entre par la plaie du bélier, les deux autres crèvent la cage et s'arrêtent derrière son barreau du milieu */
  const EP=[[60,.5,H,92,[640,292],[-66,-143]],[20,.8,1.66,70,[612,214],0],[36,.24,1.78,78,[694,330],[-2,-174]],[-10,.95,H2,100,[770,214],[-6,-203]]];
  const LA=[3.02,3.2,3.4,3.1];/* les mâts glissent hors de la fonte et tombent devant le quai */
- const DO_=document.createElement('canvas'),TB_=.32,CT=[292,318],
+ const DO_=Object.assign(document.createElement('canvas'),{width:0,height:0}),TB_=.32,CT=[292,318],
  /* la vague : xc son milieu, h sa hauteur, sx son sens (1 : vers le Veilleur, -1 : vers l'Ancien), sy, k : la crête penche */
  mer=u=>{const r=eo(w(u,H,H+.6)),f=w(u,.42,.95),t=f<.45?lp(1,.42,sm(f/.45)):-lp(.42,.7+.3*w(u,1,H),sm((f-.45)/.55)),z=Math.pow(w(u,.98,H),1.7),h=lp(lp(60,140,sm(w(u,0,TB_))),206,sm(w(u,.45,1.2)))*(1-r)+(1-r)*3*Math.sin(u*9),
   xc=u<TB_?lp(735,408,Math.pow(w(u,0,TB_),.85)):lp(408,424,sm(w(u,TB_,.7)))+44*z;return{xc,h,sx:t,sy:1+.5*Math.sin(PI*w(u,TB_,1.1)),k:.2*sm(w(u,TB_,.5))*(1-sm(w(u,.52,.74)))-.42*sm(w(u,.58,.8))*(1-sm(w(u,.9,1.25)))-.16*z*(1-r),al:sm(w(u,0,.08))*(1-sm(w(u,H+.15,H+.6)))}},

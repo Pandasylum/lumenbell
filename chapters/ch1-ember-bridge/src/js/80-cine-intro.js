@@ -237,7 +237,10 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   const d=T.a;c.save();c.setTransform(1,0,0,1,0,0);if(rev<1){teinte(OS,encre);teinte(OR,teinteBord);const k=1-rev;c.globalAlpha=.75*k;c.drawImage(OR,-2.6*d,-2*d,CW,CH);c.drawImage(OR,2.6*d,-1.2*d,CW,CH);c.globalAlpha=1;c.drawImage(OS,0,0,CW,CH);if(veines>0){c.globalAlpha=veines*.28;c.drawImage(OL,0,0,CW,CH)}}
   if(rev>0){c.globalAlpha=rev;c.drawImage(OL,0,0,CW,CH)}c.restore();
   if(yeux>0&&rev<1){const O=COLOSSE.os(p);for(const q of [O.T(-66,-236),O.T(-39,-239)]){const X_=x+q[0]*sc,Y_=y+q[1]*sc;glow(c,X_,Y_,20,'255,170,60',.9*yeux*(1-rev));c.fillStyle='rgba(255,226,150,'+Math.min(1,yeux)*(1-rev)+')';c.beginPath();c.ellipse(X_,Y_,5,2.6*Math.min(1,yeux),.15+p.b+p.v+p.a+p.te,0,TAU);c.fill()}}
-  if(vague){c.save();c.beginPath();vague(c);c.clip();c.setTransform(1,0,0,1,0,0);c.drawImage(OL,0,0,CW,CH);c.restore()}return g}
+  if(vague){/* la lumière le découvre peu à peu : elle s'éteint sur deux cents pas, avec des avancées et des creux, jamais un bord net */const [lx,ly,R]=vague,g=OS.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W_,H_);g.setTransform(T.a*fin,0,0,T.d*fin,T.e*fin,T.f*fin);
+   const tache=(X,Y,r0,r1,a)=>{const q=g.createRadialGradient(X,Y,Math.max(0,r0),X,Y,r1);q.addColorStop(0,'rgba(0,0,0,'+a+')');q.addColorStop(.35,'rgba(0,0,0,'+a*.72+')');q.addColorStop(.7,'rgba(0,0,0,'+a*.22+')');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(X,Y,r1,0,TAU);g.fill()};
+   tache(lx,ly,R-190,R+50,1);for(let i=0;i<9;i++){const a=-1.15+i*.27,d=R-90+34*sin(i*2.7+t*2);tache(lx+cos(a)*d,ly+sin(a)*d,0,95+30*sin(i*1.9),.6)}
+   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in';g.drawImage(OL,0,0);g.globalCompositeOperation='source-over';c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(OS,0,0,CW,CH);c.restore()}return g}
  const BASE={hx:0,hy:2,b:-.015,v:-.027,a:-.028,te:-.2,ja:0,el:1,F:[-56,-35.5,0],P:[66,-25,0],kf:[0,0,0],kn:[92,-33,0],H:[-138,-118],hg:1,ho:.4,hs:-1,N:[112,-104],ng:0,no:.4,ns:-1,bo:1,bt:[-112,-20],bs:30,q:[150,-56,104,18,196,-26],pl:0,pr:0,wL:.14,wR:.14,pL:0,pR:0,feu:1,foy:.8,ca:0,ra:0,rl:0,yeux:.15,clos:0,sou:1};
  const dresse=(p,t)=>{p.t=t;p.brise=0;p.dosM=1;return p};
  /* ---- 4 a : la chaîne, seule et énorme, tient quelque chose qui tire. Deux secousses, puis tout se tend, le maillon se fend en trois fois, un souffle, il casse.
@@ -346,8 +349,8 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   pont(c,t,{trou:1,ix:CX-BX,lan:.45+.55*rev,x:wx,feu:.25+.2*rev,sous:()=>{c.fillStyle='rgba(28,8,30,'+.42*(1-rev)+')';c.fillRect(XA,0,XB-XA,540);c.fillStyle=lg(c,0,120,0,400,[[0,'rgba(200,70,46,0)'],[1,'rgba(236,96,50,.34)']]);c.fillRect(XA,120,XB-XA,280)}});
   if(rev<1){c.fillStyle='rgba(20,6,30,'+.34*(1-rev)+')';c.fillRect(XA,360,XB-XA,220)}sautille(c,[[M5.pas,1.2],[M5.pas+.74,1.3]],lt,30,930,DECK+6,40,9);
   {const O=(x,rx,a,ry)=>{c.fillStyle='rgba(6,3,14,'+a+')';c.beginPath();c.ellipse(x,DECK+4,rx,ry,0,0,TAU);c.fill()};O(CX+q.hx*CS_,150,.36,13);for(const [f,y0] of [[q.F,-35.5],[q.P,-25]])O(Wd(f)[0]-8,54,.5*cl(1-(y0-f[1])/50),6)}
-  /* la lumière gagne de proche en proche ; son bord est une vague */
-  const R=60+w*900,vague=w>0&&w<1?c=>{for(let i=0;i<=40;i++){const a=i/40*TAU,d=R*(1+.03*sin(a*7+t*3)+.02*sin(a*13-t*4));c.lineTo(L[0]+cos(a)*d,L[1]+sin(a)*d)}}:null;
+  /* la lumière gagne de proche en proche ; son bord se perd dans l'ombre */
+  const R=60+w*900,vague=w>0&&w<1?[L[0],L[1],R]:null;
   ombreVif(c,CX,DECK,CS_,q,t,{rev:w>=1?1:0,veines:w>=1?0:ve,vague,yeux:q.yeux});
   DEF.heurt(c,DECK,CX-64,lt-M5.pas,1.1,42);DEF.heurt(c,DECK,CX+66,lt-M5.pas-.74,1.2,43);
   ombreV(c,wx);{const e=ez((lt-M5.leve+.1)/.12)*(1-ez((lt-M5.leve-.5)/.7));if(e>0){colGlow(c,L[0],L[1],230*e,'255,214,130',.5*e)}}
