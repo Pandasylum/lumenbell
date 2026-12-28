@@ -111,7 +111,7 @@ function dessOuv(c,t,o,X){const L=X.L,G=X.Gt(o.tc),C=o.cible||G.lant,P0=o.cible|
   const cib=o.cible||null,Q=cib||X.G.lant,kc=chaudDe(t,o);deborde(c,Q,kc*.6,t,cib?1.1:1);expose(c,X.G,Q,o,t);if(o.manque)return;const P=X.Gt(Math.min(t,o.hit)).poitrine;
   if(!o.gros){const a=S01(t,o.ts,o.hit-o.ts),b=S01(t,o.ts+.1,.26);if(a>0&&b<1){const q=arc(L,P,18);LB.fx.ruban(c,v=>q(v)[0],v=>q(v)[1],b,a,1.25,t,RUBO);if(a<1){const p=q(a);LB.fx.etoile(c,p[0],p[1],17,6,t*8,'#fffaf0',.34)}}}
   else if(!contre5(c,t,o,X,P,'devant')){const e=t-o.ts;if(e>0&&e<3){large(c,()=>{FD.charge(c,e,L,o.hit-o.ts);FD.foudre(c,e,o.hit-o.ts,P,!!o.ult,HY+4)});dansEclair(c,t,o,P,X.corps)}}
-  const d=t-o.hit;if(d>=0&&d<1.4){const k=o.gros?1.7:1;touche5(c,P,d,k);LB.fx.gerbe(c,P[0],P[1],cl(d/.95),Math.round(24*k),150*k,'#ffd58a',11);
+  const d=t-o.hit;if(d>=0&&d<1.4){const k=o.gros?1.7:1;touche5(c,P,d,k);gerbe5(c,P[0],P[1],cl(d/.95),Math.round(24*k),150*k,'#ffd58a',11);
     /* la cendre saute de son manteau */CD.bouffee(c,P[0]+34,P[1]+34,d-.06,32*k,24*k,17,{vx:80,dur:.8,v:.56,n:9})}}
 /* morceaux d'étoffe arrachés : ils tournent, tombent et restent au sol. d âge, (x, y) départ */
 function lambeaux(c,x,y,d,n,seed,m,k){m=m||'drap';k=k||1;if(d<0)return;for(let i=0;i<n;i++){const a=H2(i,seed),b=H2(i,seed+2),vx=(30+120*a)*(k>1?i%2?-.7:.8:1),vy=-(150+150*b)/k,Ts=lp(.9,1.5,b),u=Math.min(d,Ts),sol=HY-2+b*16,X=x+vx*u*(1-.18*u)+Math.sin(u*6+i)*6,yy=y+vy*u+ (sol-y-vy*Ts)*(u/Ts)*(u/Ts),q=u*(5+4*a)+i,pl=d>=Ts?.28:.35+.65*Math.abs(Math.cos(q*.8)),z=(6+9*b)*k;c.save();c.translate(X,yy);c.rotate(d>=Ts?.1*(i%3-1):q*.6);c.scale(1,pl);poly(c,[[-z,-z*.7],[-z*.2,-z],[z*.4,-z*.5],[z,-z*.7],[z*.7,z*.2],[z*.2,z*.9],[-z*.3,z*.4],[-z*.9,z*.6]],T(m,.2));poly(c,[[-z,-z*.7],[-z*.2,-z],[z*.4,-z*.5],[z,-z*.7],[z*.6,-.1*z],[-z*.8,.1*z]],T(m,i%3?.5:.36));c.restore()}}
@@ -202,7 +202,7 @@ function renvoi(c,t,tr,G,dv,R){const x=t-tr;if(x<0||TENU5.perdu||TENU5.tombe)ret
     c.save();c.translate(P[0],P[1]);c.rotate(an);c.scale(1+.36*file,1-.17*file);c.rotate(-an);CD.VX.noyau(c,'cendre',0,0,r,{seed:9,time:t+x*3});
     const tr2=t*3+x*4;for(let i=0;i<12;i++){const a=i*2.4+tr2,d=r*.94*Math.sqrt((i+.5)/12);CD.flocon(c,Math.cos(a)*d,Math.sin(a)*d,a+1.2,(.34+.2*eclatsRV[i][0])*P[2]*1.5)}CD.VX.noyauDessus(c,'cendre',0,0,r,.7,9);
     if(P[3]<0){c.fillStyle='rgba(16,14,20,'+.5*-P[3]+')';c.beginPath();c.arc(0,0,r*1.12,0,TAU);c.fill()}c.restore();
-    if(x<.4)LB.fx.gerbe(c,RV.C[0],RV.C[1],x/.4,12,64,'#ffd58a',3);return}
+    if(x<.4)gerbe5(c,RV.C[0],RV.C[1],x/.4,12,64,'#ffd58a',3);return}
   if(!dv)return;const d=x-H;/* le coup : elle crève sur sa tête, la cendre passe derrière lui et retombe */
   touche5(c,[G[0]-6,G[1]],d,1);
   if(d<1.6)eclatsRV.forEach((e,i)=>{const a=-.5+(e[0]-.5)*3.4,v=210+330*e[1],f=1-Math.exp(-d*3.4),al=1-cl((d-.9-e[2]*.4)/.35);if(al<=0)return;c.save();c.globalAlpha*=al;CD.flocon(c,G[0]+Math.cos(a)*v*f*.62+Math.sin(d*5+i)*10*d,Math.min(HY+6+e[2]*20,G[1]+Math.sin(a)*v*f*.55+330*d*d*(.35+.5*e[3])),i+d*(4+e[3]*7)*(i%2?1:-1),.45+.5*e[0]);c.restore()});

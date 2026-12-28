@@ -197,6 +197,6 @@ function arriere(c,t,perso,k,ab){/* les débris sont ceux de la dalle */CAIL5.r=
   D.poser(c,Q3.LIT);if(ab)D.poser(c,Q3.LIV);if(TOIT.apres)TOIT.apres(c,t,D);if(perso)Q3.CH(c,t);if(perso&&(k||perso===2)){lui(c);}
   D.cendres(c,t,{n:60,z:1.8,vy:k?-30:13,vx:k?8:3,v:.98,a:.8,seed:6,b:[140,60,740,400]});
   D.coulee(c,300,140,250,t,1,1.1);D.coulee(c,790,140,240,t,3.3,1.2);D.coulee(c,972,140,250,t,5,.9);D.bancs(c,t*(k?3:1),430,.09,31,5)}
-function devant(c,t,k){if(k){/* la cendre du sol se lève en couronne autour de Cendre-Argent */const r=rn(44);for(let i=0;i<46;i++){const a=t*(.5+r()*.25)+r()*TAU,R=190+r()*120,z=Math.sin(a),x=650+Math.cos(a)*R,y=470+z*26-r()*46-10*Math.sin(t*1.6+i);if(z<-.1)continue;c.fillStyle=T('cendre',.6+.4*r(),.75);const s=1.6+r()*3.4;poly(c,[[x-s,y],[x,y-s*.7],[x+s,y+.4],[x+s*.2,y+s*.6]],c.fillStyle)}}
+function devant(c,t,k){if(k){/* la cendre du sol se lève en couronne autour de Cendre-Argent */const r=rn(44),G=[[],[]];for(let i=0;i<46;i++){const a=t*(.5+r()*.25)+r()*TAU,R=190+r()*120,z=Math.sin(a),x=650+Math.cos(a)*R,y=470+z*26-r()*46-10*Math.sin(t*1.6+i);if(z<-.1)continue;const v=r();G[v>.5?1:0].push([x,y,1.3+r()*2.5,i+t*3])}CD.grains(c,G[0],.68,.75);CD.grains(c,G[1],.92,.75)}
   D.cendres(c,t,{n:k?60:40,z:2.6,vy:k?-24:15,vx:k?14:4,v:.84,a:.75,seed:38});D.poser(c,Q3.A);D.cendres(c,t*1.3,{n:12,z:5,vy:k?-36:26,vx:7,v:.5,a:.5,seed:42})}
 return{ciel,trous:TROUS,dalles:()=>D.dallesDe(V,398,35,{r:'cendre',w:96}),baieCassee,flanc:c=>D.poser(c,Q3.FLA),ROUE,Q:Q3,lui,arriere,avant:devant}})();
