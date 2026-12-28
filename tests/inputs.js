@@ -26,15 +26,15 @@ async function pause(pg,tag,step){
  const a=await pg.evaluate(()=>window.__n.p);
  for(const [k,v] of seq){await pg.keyboard.press(k);await step();check(await vis()===v,tag+': pause apres '+JSON.stringify(k)+' : '+!v)}
  check(await pg.evaluate(()=>window.__n.p)===a,tag+': un appui sur le Veilleur pendant la pause')
- // roue de reglages en jeu : cliquee -> pause active et panneau ouvert ; fermer ne reprend pas ; deja en pause : rien de plus
- await pg.evaluate(()=>document.getElementById('gearHead').click());await step();
- check(await vis()&&await pg.evaluate(()=>!document.getElementById('lbSet').hidden),tag+': roue en jeu : pause + panneau attendus');
+ // « Menu » en jeu : le menu porte la roue (seule en combat) ; il met la partie en pause, le panneau s'y ouvre, « Reprendre » rend le combat
+ check(await pg.evaluate(()=>!document.querySelector('.top .gear')),tag+': plus de roue dans l\'en-tete');
+ await pg.evaluate(()=>document.getElementById('menuBtn').click());await step();
+ await pg.evaluate(()=>document.getElementById('mGear').click());await step();
+ check(await pg.evaluate(()=>!document.getElementById('menu').hidden&&!document.getElementById('mResume').hidden&&!document.getElementById('lbSet').hidden),tag+': Menu puis roue : menu (Reprendre) + panneau attendus');
  await pg.keyboard.press('Escape');await step();
- check(await vis()&&await pg.evaluate(()=>document.getElementById('lbSet').hidden),tag+': fermer le panneau ne doit pas reprendre');
- await pg.evaluate(()=>document.getElementById('gearHead').click());await step();await pg.keyboard.press('Escape');await step();
- check(await vis(),tag+': roue deja en pause : la pause doit rester');
- await pg.keyboard.press('Escape');await step();
- check(!await vis(),tag+': Reprendre apres la roue')}
+ check(await pg.evaluate(()=>!document.getElementById('menu').hidden&&document.getElementById('lbSet').hidden),tag+': fermer le panneau reste au menu');
+ await pg.evaluate(()=>document.getElementById('mResume').click());await step();
+ check(await pg.evaluate(()=>document.getElementById('menu').hidden),tag+': Reprendre apres les reglages')}
 (async()=>{const b=await launch();
  // Chapitre I
  {const ctx=await b.newContext({viewport:{width:1100,height:760},hasTouch:true,locale:'fr-FR'});const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('ch1: pageerror: '+e.message));
