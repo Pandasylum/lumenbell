@@ -50,6 +50,7 @@ js/33-objets.js
 js/33-bati.js
 js/33-oeil.js
 js/33-facade.js
+js/33-chair.js
 js/33-anneau.js
 js/33-chaine.js
 js/33-laiton.js
