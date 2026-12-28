@@ -186,7 +186,9 @@ const manche=(c,L,T,l,s)=>{c.save();c.scale(s,1);piston(c,10,2,l-4,13,L);piston(
 const paume=(c,L,T)=>{vol(c,'M-23 -20Q0 -28 23 -20L25 4Q14 14 0 13Q-14 14 -25 4Z',T,L,{ct:3.2});joint(c,'M-20 -9Q0 -15 20 -9',2);rivet(c,-10,0,2.2,T);rivet(c,9,0,2.2,T)};
 /* poing refermé sur une hampe : x le long de la hampe */
 const poing=(c,L,T)=>{[[-17,0],[0,1.5],[17,0]].forEach(([x,y],i)=>{vol(c,`M${x-8} ${-18+y}Q${x} ${-25+y} ${x+8} ${-18+y}L${x+8.6} ${-2+y}L${x+7.4} ${14+y}Q${x} ${21+y} ${x-7.4} ${14+y}L${x-8.6} ${-2+y}Z`,T,L,{m:17,ct:3.2});joint(c,`M${x-8} ${-2+y}Q${x} ${-6+y} ${x+8} ${-2+y}`,1.8);rivet(c,x,-13+y,1.9,T)});
-  vol(c,'M-27 8Q-34 22 -20 27L6 27Q14 23 8 17L-12 15Z',T,L,{m:14,ct:3})};
+  /* le pouce, en deux phalanges : sa base sort du côté de la main, il se replie par-dessus les deux premiers doigts */
+  const os=(x,y,a,w,l)=>{c.save();c.translate(x,y);c.rotate(a);phal(c,[L[0]*cos(a)+L[1]*sin(a),L[1]*cos(a)-L[0]*sin(a)],T,w,l);c.restore()};
+  os(-29,1,-.62,17,21);os(-16,19,-1.72,14.5,19);rivet(c,-4,17,1.7,T)};
 const PIECES={
   jupeD:[[-125,-140,250,80],c=>{const e=.86*cE(SK,1);c.fillStyle=lg(c,0,SK.y1-cE(SK,1),0,SK.y1+e,[[0,'#07040c'],[.6,'#0f0a18'],[1,'#1b1426']]);c.beginPath();c.ellipse(0,SK.y1,SK.R-.5,cE(SK,1),0,PI,TAU);c.ellipse(0,SK.y1,SK.R-.5,e,0,0,PI);c.fill();
     c.save();c.clip();const g=c.createRadialGradient(-14,SK.y1-6,2,-14,SK.y1-4,78);g.addColorStop(0,'rgba(90,225,255,.34)');g.addColorStop(1,'rgba(90,225,255,0)');c.fillStyle=g;c.fillRect(-120,-140,240,80);c.restore();c.strokeStyle=`rgba(${LUNE},.5)`;c.lineWidth=1.3;c.beginPath();c.ellipse(0,SK.y1,SK.R-1,e-.6,0,.02,PI-.02);c.stroke()}],
@@ -220,6 +222,14 @@ const PIECES={
   paumeN:[[-40,-40,80,70],(c,L)=>paume(c,L,BR)],poingN:[[-50,-40,100,90],(c,L)=>poing(c,L,BR)],poingL:[[-50,-40,100,90],(c,L)=>{c.scale(.8,.8);poing(c,L,BL)}],paumeL:[[-40,-40,80,70],(c,L)=>{c.scale(.8,.8);paume(c,L,BL)}],
   ph1:[[-20,-20,40,60],(c,L)=>phal(c,L,BR,16,17)],ph2:[[-20,-20,40,60],(c,L)=>{vol(c,'M-7 0Q-8 -8 0 -8Q8 -8 7 0L4.6 14L0 23L-4.6 14Z',BR,L,{ct:2.6});c.fillStyle='rgba(20,8,20,.7)';c.beginPath();c.arc(0,0,3,0,TAU);c.fill()}],
   ancre:[[-110,-240,470,480],ancreP],
+  /* l'ancre tient au dos : la chaîne commune (LB.chaine) fait deux tours sur la verge, sous le jas, et ses brins descendent derrière les épaules ; origine à la prise (G0), repère du buste */
+  attache:[[-90,-60,150,150],c=>{const K=LB.chaine.de(BR[2],BR[4]),ux=cos(PHI),uy=sin(PHI),P=(d,e)=>[ux*d-uy*e,uy*d+ux*e],v=.62;
+    /* les deux brins, tendus et parallèles, filent derrière l'épaule */
+    for(const d of[-19,-6]){const A=P(d+2,8),B=[A[0]-50,A[1]+43];K.fil(c,[A,B],5,v)}
+    /* les tours : maillons serrés contre la verge (demi-largeur h), de plus en plus de profil vers les bords, qui passent derrière ; l'ombre ne sort pas de la verge */
+    const h=8.6,T=d=>{const L=[];for(let i=0;i<7;i++){const th=(i/6-.5)*2.7,o=h*sin(th);L.push([d+o*.3,o,max(.26,cos(th))])}return L};
+    for(const d of[-19,-6]){c.save();c.beginPath();for(const q of[P(-32,-h),P(20,-h),P(20,h),P(-32,h)])c.lineTo(q[0],q[1]);c.closePath();c.clip();c.strokeStyle='rgba(10,3,10,.5)';c.lineWidth=7;c.beginPath();for(const[dd,o]of T(d)){const q=P(dd+4,o);c.lineTo(q[0],q[1])}c.stroke();c.restore();
+      T(d).forEach(([dd,o,k],i)=>{const q=P(dd,o);c.save();c.translate(q[0],q[1]);c.rotate(PHI-PI/2);c.scale(k,1);K.maille(c,0,0,.3,4.6,v*(.45+.55*k),i%2);c.restore()})}}],
   /* la même en aplat : son flanc (bas, haut, arête) et son ombre, pour l'ancre couchée sur le pont */
   ancreF0:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF0')],ancreF1:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF1')],ancreF2:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF2')],
   harpon:[[-130,-40,300,80],harponP],
@@ -416,7 +426,7 @@ function corps(c,st,q){
   q.B=B;
   /* ancre au dos */
   const dos=a=>{c.save();c.translate(px,py);c.rotate(sp+(st.ancre||0));c.translate(-22*sin(ps),124);c.translate(G0[0],G0[1]);c.rotate(PHI);note(c,'ancre');put2(c,'ancre',PHI);c.restore()};
-  if(st.dos)dos();
+  if(st.dos){dos();if(!q.cp.sangle){c.save();c.translate(px,py);c.rotate(sp);c.translate(-22*sin(ps),124);c.translate(G0[0],G0[1]);put(c,'attache');c.restore()}}
   /* jambes */
   const jambe=i=>{const f=F[i],H=[hx*.9+HIP[i][0]+4*sin(ps)*(i?1:-1),HIP[i][1]+bb],fx=PIED[i][0]+f.dx,fy=PIED[i][1]-f.dy,an=[fx+(f.dy>0?4:0),fy-20],K=ik(H[0],H[1],an[0],an[1],JL[0],JL[1],i?-1:1),n=i?'N':'L',s=i?1.1:.98;
     /* le genou : hauteur gardée si la jambe s'étire */
