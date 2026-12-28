@@ -13,7 +13,7 @@ const trait=(c,P,l,col)=>{c.strokeStyle=col;c.lineWidth=l;c.lineCap=c.lineJoin='
 /* un bloc taillé du pont : la pierre commune (LB.pierre.bloc) ; or : la lumière de l'esprit tient à son arête du dessous */
 function bloc(c,x,y,l,h,r,sd,or){LB.pierre.bloc(c,sd,x,y,r,l,h,FXN.PT.pont);if(or>.02){c.save();c.translate(x,y);c.rotate(r);c.globalAlpha*=Math.min(1,or);const F=[[-l/2+2,h/2-1],[l/2-2,h/2-1]];trait(c,F,4.6,'#e2832a');trait(c,F,2,'#fff1c0');c.restore()}}
 const gravat=(c,x,y,s,sd)=>{c.fillStyle='rgba(14,6,24,.5)';c.beginPath();c.ellipse(x+2*s,y+1,11*s,2.4*s,0,0,TAU);c.fill();bloc(c,x,y-5*s,20*s,11*s,(HZ(sd,3)-.5)*.3,sd,0)};
-/* un morceau de lui : la roche brute de son corps, dans ses rouges */const ROC={...FXN.PT.feu,brut:1},roc=(c,x,y,z,r,i)=>LB.pierre.bloc(c,i,x,y,r,z*2.2,z*1.8,ROC);
+/* un morceau de lui : la roche brute de son corps, dans ses rouges */const ROC={...FXN.PT.feu,brut:1},roc=(c,x,y,z,r,i)=>{const g=HZ(i,91),k=z*(.45+1.5*g*g*g+(i%7?0:.5));LB.pierre.bloc(c,i,x,y,r,k*(1.7+1.5*HZ(i,92)),k*(1.1+.9*HZ(i,93)),ROC)};
 /* les étincelles que le coup arrache : des gouttes de feu communes, tête ronde et queue dans leur course ; u depuis le coup, n nombre, v vitesse, an sens, ou ouverture */
 const etinc=(c,p,u,n,v,sd,an,ou)=>{if(u<0||u>1.1)return;for(let i=0;i<n;i++){const t=u/(.5+.6*HZ(i,sd));if(t>=1)continue;const a=an+(HZ(i,sd+1)-.5)*ou,s=v*(.4+.8*HZ(i,sd+2)),q=u*(1-.25*u),vx=Math.cos(a)*s*(1-.5*u),vy=Math.sin(a)*s*(1-.5*u)+1240*u;LB.matiere.flammeche(c,p[0]+Math.cos(a)*s*q,p[1]+Math.sin(a)*s*q+620*u*u,Math.atan2(vy,vx),(6+11*HZ(i,sd+3)*HZ(i,sd+4))*(1-t*t),i,u)}};
 const eclat=(c,x,y,z,r,i)=>LB.pierre.vole(c,i,x,y,r,z*1.15,FXN.PT.pont);
