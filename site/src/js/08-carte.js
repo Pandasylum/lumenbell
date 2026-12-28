@@ -113,7 +113,7 @@ function mailles(u,m){const x0=cv.width/2-W*m.k*dpr/2+(W/2-m.x)*m.k*dpr,y0=cv.he
  for(let q=0;q<6;q++)for(const L of R){let av=L[0][1];for(let i=1;i<NC;i++){const y=L[i][1];L[i][1]=(av+2*y+L[i+1][1])/4;av=y}}
  return{R,x0,y0,Mw,Mh}}
 let serre=0;
-const galon=(P,a)=>{c.save();c.globalAlpha=a;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.strokeStyle='rgba(8,9,24,.75)';c.lineWidth=4*dpr;c.stroke();c.strokeStyle='#8a7042';c.lineWidth=1.8*dpr;c.stroke();c.setLineDash([1.6*dpr,3*dpr]);c.strokeStyle='#cdb071';c.lineWidth=1*dpr;c.stroke();c.restore()};
+const galon=(P,a)=>{c.save();c.globalAlpha=a;c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();/* sans contour : le galon porte son ombre sur la soie */c.shadowColor='rgba(8,9,24,.75)';c.shadowOffsetY=1.6*dpr;c.strokeStyle='#8a7042';c.lineWidth=2.2*dpr;c.stroke();c.shadowColor='transparent';c.setLineDash([1.6*dpr,3*dpr]);c.strokeStyle='#cdb071';c.lineWidth=1*dpr;c.stroke();c.restore()};
 const contour=(R,d)=>{const P=[],x=(j,i)=>R[j][i][0]+(i===0?d:i===NC?-d:0);
  for(let i=0;i<=NC;i++)P.push([x(0,i),R[0][i][1]+d]);for(let j=1;j<NL;j++)P.push([x(j,NC),R[j][NC][1]]);for(let i=NC;i>=0;i--)P.push([x(NL,i),R[NL][i][1]-d]);for(let j=NL-1;j>0;j--)P.push([x(j,0),R[j][0][1]]);return P};
 /* le cordon d'or, le fil du chemin : deux tours à la taille et une boucle ; s (secondes) : un brin est tiré, la boucle glisse, le nœud cède, le cordon tombe */
