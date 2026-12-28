@@ -117,12 +117,9 @@ function fissures(c,q,t,B){const or=1-seg01(t,3.0,.9),e=1-seg01(t,MZ.encre-.3,1)
   c.restore()}
 /* ---------- la Rémanence : le Lumen volé monte, du turquoise au blanc ; il ne retourne pas dans la lanterne ---------- */
 const HAUT=-70;
-/* une colonne de lumière qui coule vers le ciel (LB.matiere.coule) : un cœur et des brins qui s'y tressent, chacun parti à son moment ; leur pied quitte la flaque quand elle s'épuise, et ce qui les entoure s'éclaire */
-function voiles(c,t){const a=seg01(t,MZ.rompt,.5)*(1-seg01(t,11.9,1.5));if(a<=0)return;const ox=NAP[0]-6;
-  LB.matiere.eclaire(c,ox,SOLB-6,150,.55*a);LB.matiere.eclaire(c,ox,SOLB-150,190,.24*a);
-  for(let k=0;k<6;k++){const mt=1.05*eo(seg01(t,MZ.rompt+k*.07,1.7)),ba=ei(seg01(t,10.5+k*.16,2));if(mt-ba<.06)continue;const n=18,L=[],coeur=k===0;
-    for(let i=0;i<=n;i++){const u=lp(ba,mt,i/n),am=(coeur?7:34)*u+(coeur?0:5);L.push([ox+Math.sin(u*(coeur?3.2:6.4)-t*1.1+k*1.26)*am+Math.sin(u*11-t*1.7+k)*4*u,lp(SOLB-8,HAUT,u)])}
-    const w0=coeur?11:5+2.2*(k%3);LB.matiere.coule(c,L,u=>w0*(.6+1.1*u)*(1-.7*u*u),a*(coeur?.62:.56),t+k*.7,k%2||coeur?'claire':'mer',18)}}
+/* le Lumen volé jaillit de lui comme une eau de lumière (LB.matiere.sourd), puis son pied quitte la flaque quand elle s'épuise */
+const jaillie=t=>seg01(t,MZ.rompt,.35)*(1-seg01(t,12.1,1.4));
+function voiles(c,t){const a=jaillie(t);if(a<=0)return;LB.matiere.sourd(c,NAP[0]-6,SOLB-4,t,SOLB-HAUT+30,34,1.1*eo(seg01(t,MZ.rompt,1.5)),1.15*ei(seg01(t,10.6,2.2)),a)}
 const GR=[];{const r=rnd(61);for(let i=0;i<230;i++)GR.push([r(),r(),r(),r(),r()])}
 function grains(c,t){c.save();for(let i=0;i<GR.length;i++){const[a,b,d,e,f]=GR[i];/* fuite lente pendant l'agonie, puis tout part */const av=i<50,t0=av?3.0+a*5.6:MZ.rompt+.02+a*a*2.4,D=av?2.2+b:2.8+b*2.2,k=(t-t0)/D;if(k<=0||k>=1)continue;const B=av?corpsA(t0):null,ox=av?B.x+(d-.5)*70:NAP[0]+(d-.5)*(110-40*k),oy=av?B.y-20-30*e*(1-AF(t0)):SOLB-12,h=av?90+80*e:430+90*e,x=ox+Math.sin(k*7+i)*(av?10:22)*k+(av?0:(d-.5)*90*k),y=oy-h*(av?eo(k):Math.pow(k,.85)),w=cl(k*1.7-.1),s=(1+2.3*f)*(1-.55*k)*(av?.8:1);
     c.globalAlpha=Math.min(1,k*9)*(1-k*k)*.95;c.fillStyle=`rgb(${Math.round(lp(96,255,w))},${Math.round(lp(236,255,w))},${Math.round(lp(226,255,w))})`;c.beginPath();c.moveTo(x,y-s*1.9);c.quadraticCurveTo(x+s*.9,y-s*.2,x,y+s*1.2);c.quadraticCurveTo(x-s*.9,y-s*.2,x,y-s*1.9);c.fill();if(i%13===0)gl(c,x,y,13,'190,255,246',.45*(1-k))}c.restore()}
@@ -183,6 +180,8 @@ const frappe=(x,y,u,R,d,n)=>{for(const s of[0,1])CK.chasse(x,y,u,{dir:s?-.15:Mat
 function lachent(c,t){if(t>=.62)return;const B=corpsA(t),k=1-ei(seg01(t,.34,.28)),lv=B.y+.47*RB,BX=TX+CHUTE.tete.x,BY=G-34;c.save();c.beginPath();c.rect(B.x-300,lv,600,400);c.clip();
   for(const g of[-1,1]){const q=(x,y)=>[lp(B.x+g*34,x,k),lp(lv-16,y,k)];NV.tentacule(c,NV.courbe([[B.x+g*24,lv-12],q(B.x+g*74,lv+26),q(BX+g*78,BY-20),q(BX+g*12,BY-40)],24,3,7,(t+BAT)*4),24,15,4,{v:g,pw:1.1})}c.restore()}
 /* le Veilleur frappe : éclairs du ciel et de la lanterne. Dessiné après lui, pour partir de sa lanterne telle qu'elle est à cette image */
+/* le Lumen qui jaillit éclaire aussi le Veilleur, du côté où il monte : posé après lui */
+const surLui=(c,t)=>LB.matiere.eclaire(c,LAMP.x-14,LAMP.y+72,92,.8*jaillie(t)*(1-seg01(t,11,1.6))*(.9+.1*Math.sin(t*9)),1.25,[.62,.94,.92]);
 function coups(c,t){if(t>4.8)return;const F=CFX,B=corpsA(t);
   const ox=LAMP.x+0,oy=LAMP.y,bx=B.x,by=B.y-24;
   if(t<2.8){const a=cl(t*3)*(1-seg01(t,2.7,.1));gl(c,ox,oy,54+20*seg01(t,1.4,1.2),'255,214,120',.6*a);for(let k=0;k<2;k++){const an=k*2.6+Math.floor(t*14)*1.7,x=Math.cos(an),y=Math.sin(an);F.foudre(c,ox+x*17,oy+y*20,ox+x*50,oy+y*50,1.8,a,Math.floor(t*14)+k)}}   /* de petits arcs quittent la lanterne ; elle reste lisible */
@@ -244,4 +243,4 @@ const fele=(c,q,k)=>{if(k<=0||!q)return;c.save();c.translate(q.x,q.y);c.rotate(q
     if(!j){const g=c.createLinearGradient(0,-26,0,-50);g.addColorStop(0,'rgba(255,190,96,.9)');g.addColorStop(1,'rgba(214,96,40,0)');c.beginPath();A.forEach((p,i)=>{const mx=(p[0]+C[i][0])/2,h=(C[i][0]-p[0])*.2;i?c.lineTo(mx-h,p[1]):c.moveTo(mx-h,p[1])});for(let i=C.length-1;i>=0;i--){const mx=(A[i][0]+C[i][0])/2,h=(C[i][0]-A[i][0])*.2;c.lineTo(mx+h,C[i][1])}c.closePath();c.fillStyle=g;c.fill()}});
   c.restore()};
 const reste=c=>{flaque(c,1);crocsSol(c,99)};
-return{MZ,scene,coups,cam,heros,nuit,fele,reste}};
+return{MZ,scene,coups,surLui,cam,heros,nuit,fele,reste}};

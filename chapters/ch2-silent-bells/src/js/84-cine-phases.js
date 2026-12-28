@@ -81,6 +81,6 @@ function pharNaissance(t){const D=DA4(),P=[{x:HX+30-phOx(),y:HY-40-phOy()},{x:(S
 /* fin : la mort (DA4().MORT, 86-cine-fond-mort.js), fondu, plan final ; le Veilleur marche vers la cloche (S.heroDX) */
 function pharMort(t){const D=DA4(),O=CINE_PH.out,L=outMortLen(),m=t<L+O.fade;if(m)D.MORT.heros(t);ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:(S.orbX!=null?S.orbX:HX+60)-phOx(),y:(S.orbY!=null?S.orbY:GY-100)-phOy()});
   let sh=0;if(m){const r=D.MORT.scene(ctx,t,rt);sh=r.sh;S.heroDX=r.dx;
-    S.post=()=>{ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:S.orbX+S.heroDX-phOx(),y:S.orbY-phOy()});if(!RIP.f())D.MORT.coups(ctx,t);ctx.restore()}}
+    S.post=()=>{ctx.save();ctx.translate(phOx(),phOy());D.pts({x:HX+30-phOx(),y:HY-40-phOy()},{x:S.orbX+S.heroDX-phOx(),y:S.orbY-phOy()});if(!RIP.f())D.MORT.coups(ctx,t);D.MORT.surLui(ctx,t);ctx.restore()}}
   else{D.planFinal(ctx,t-L-O.fade,rt);S.heroDX=D.CLOCHE[0]-420;S.heroPose=S.heroW=S.heroAnim=null;S.heroVit=0;D.MORT.reste(ctx)}
   ctx.restore();S.shake=Math.max(S.shake,sh*.9)}
