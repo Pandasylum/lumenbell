@@ -7,7 +7,7 @@ const ROOT=path.resolve(__dirname,'..'),errs=[],ok=(c,m)=>{if(!c)errs.push(m)};
 const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error('repère du hub introuvable : '+a);return s.replace(a,()=>b)};
 const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),'try{HB.draw()}catch(e){}',"try{HB.draw()}catch(e){console.error('dessin du hub : '+e.message)}");
 let ESSAI=change(PUB,'const HUB_ESSAI=false;','const HUB_ESSAI=true;');
-ESSAI=change(ESSAI,'LB.hubStart=start;','LB.hubStart=start;window.__h={FIN7,RV,reset,settings,etats:()=>shown,peint(t){T=t;HB.draw()}};');
+ESSAI=change(ESSAI,'LB.hubStart=start;','LB.hubStart=start;window.__h={LB,FIN7,RV,reset,settings,etats:()=>shown,peint(t){T=t;HB.draw()}};');
 ESSAI=change(ESSAI,'function frame(now){const dt=','function frame(now){if(window.__fige)return;const dt=');
 const TYPE={'.html':'text/html; charset=utf-8','.webp':'image/webp'};
 const srv=require('http').createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(ROOT,u==='/site/essai.html'?'site/index.html':u);
@@ -32,7 +32,7 @@ const vues=(...L)=>({'lb-ch7-fins':JSON.stringify(L),'lb-ch7-fin':L[L.length-1],
       for(const f of L){__h.FIN7.prend(f);__h.peint(1040);if(f==='partager')await new Promise(k=>setTimeout(k,600));__h.peint(1040);__h.peint(1040);const a=pris();for(let i=0;i<6;i++)__h.peint(1040);const z=pris();let n=0,d=0;
         for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-z[i])+Math.abs(a[i+1]-z[i+1])+Math.abs(a[i+2]-z[i+2])>30)n++;if(avant&&Math.abs(a[i]-avant[i])>12)d++}O.push([f,__h.FIN7.v,+(n/a.length*400).toFixed(3),avant?+(d/a.length*400).toFixed(1):100]);avant=a}return O},[['partager','briser','porter'],o.doux]);
     /* « Porter » : le Veilleur n'est plus là, son bâton reste ; les deux autres le gardent, sans bâton seul */
-    const q=await pg.evaluate(L=>L.map(f=>{const V=LB.drawWatcherTour,S=LB.watcherBaton;let v=0,s=0;LB.drawWatcherTour=function(){v++;return V.apply(this,arguments)};LB.watcherBaton=function(){s++;return S.apply(this,arguments)};__h.FIN7.prend(f);__h.peint(1041);__h.peint(1042);LB.drawWatcherTour=V;LB.watcherBaton=S;return f+(v?' veilleur':'')+(s?' bâton':'')}).join(),['partager','briser','porter']);ok(q==='partager veilleur,briser veilleur,porter bâton',nom+' : au rempart '+q);
+    const q=await pg.evaluate(L=>L.map(f=>{const LB=__h.LB,V=LB.drawWatcherTour,S=LB.watcherBaton;let v=0,s=0;LB.drawWatcherTour=function(){v++;return V.apply(this,arguments)};LB.watcherBaton=function(){s++;return S.apply(this,arguments)};__h.FIN7.prend(f);__h.peint(1041);__h.peint(1042);LB.drawWatcherTour=V;LB.watcherBaton=S;return f+(v?' veilleur':'')+(s?' bâton':'')}).join(),['partager','briser','porter']);ok(q==='partager veilleur,briser veilleur,porter bâton',nom+' : au rempart '+q);
     console.log(nom,JSON.stringify(r));for(const [f,v,n,d] of r){ok(v===f,nom+' '+f+' : montre '+v);ok(n<.05,nom+' '+f+' : couture entre les zones, '+n+' % des points');ok(d>5,nom+' '+f+' : même image que la précédente, '+d+' %')}
     ok(vu.some(u=>/habitants\.webp$/.test(u)),nom+' : habitants pas demandés');await ctx.close()}
 
