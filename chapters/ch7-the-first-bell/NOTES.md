@@ -31,3 +31,6 @@
 
 ## 27 déc. 2026 — musiques des scènes de passage
 Sept pièces branchées (source : dossier partagé son/theme-c7/src/scenes_c7.py). Leurs temps sont ceux de la scène : changer la durée d’une scène = recaler la pièce.
+
+## 28 déc. 2026 — contres finaux de la montée
+Ils viennent de `docs/planches/src-c7-contres/` par `tools/c7_montee.py`. `EK` est vide au départ, `GS.version(1)` y met l'esprit de la salle ; `COUP` garde le point où le géant reçoit le coup. Après toute refabrication, regarder les six contres en images, dans le jeu. La caméra du contre bouge à chaque image : rien de cuit ne doit dépendre de l'échelle de l'écran (`fige`, `blessure` par quarts, `crochets.py`), sinon tout se recuit à chaque pas, mémoire et calcul. Une marque au sol se fixe par `MOULE.la`, pas sur `gx`, qui suit le géant.
