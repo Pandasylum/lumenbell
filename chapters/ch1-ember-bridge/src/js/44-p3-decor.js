@@ -44,12 +44,12 @@ const BEL3=(()=>{
   function sabliere(c){
     posB(c,[[262,110],[534,110],[534,126],[262,126]],.4,23);poly(c,[[262,126],[534,126],[530,132],[266,132]],'#0f0a18');rect(c,262,110,272,1.6,'rgba(255,222,204,.55)');rect(c,266,131,264,1,'rgba(150,130,190,.25)');
     [286,362,428,500].forEach(x=>{rect(c,x,107,9,25,'#14101f');rect(c,x+7,107,1.6,25,'rgba(232,214,246,.6)');c.fillStyle='#8d86ae';c.beginPath();c.arc(x+4.4,113,1.5,0,TAU);c.arc(x+4.4,124,1.5,0,TAU);c.fill()});
-    [[300,1],[496,-1]].forEach(([x,s])=>{const p=[[x,166],[x+s*36,131],[x+s*47,131],[x,177]];poly(c,[[x,177],[x+s*47,131],[x+s*47,134],[x,181]],'#0b0714');posB(c,p,s<0?.46:.3,s+31);ligne(c,s<0?[p[1],p[0]]:[p[0],p[1]],s<0?'rgba(255,220,202,.6)':'rgba(255,214,196,.25)',1.2)});}
-  /* glaçons sous la sablière */
-  function glacons(c){const r=rnd(13);for(let x=314;x<486;x+=6+r()*15){const h=(5+r()*15)*(Math.abs(x-398)<16?.45:1);poly(c,[[x-2,130],[x+2,130],[x+.2,130+h]],'#8f9ad6');poly(c,[[x,130],[x+2,130],[x+.2,130+h]],'#f0f2ff')}}
+    [[300,1],[496,-1]].forEach(([x,s])=>{const p=[[x,166],[x+s*36,131],[x+s*47,131],[x,177]];poly(c,[[x,177],[x+s*47,131],[x+s*47,134],[x,181]],'#0b0714');posB(c,p,s<0?.46:.3,s+31);ligne(c,s<0?[p[1],p[0]]:[p[0],p[1]],s<0?'rgba(255,220,202,.6)':'rgba(255,214,196,.25)',1.2)});
+    /* ses glaçons */
+    {const r=rnd(13);for(let x=314;x<486;x+=6+r()*15){const h=(5+r()*15)*(Math.abs(x-398)<16?.45:1);poly(c,[[x-2,130],[x+2,130],[x+.2,130+h]],'#8f9ad6');poly(c,[[x,130],[x+2,130],[x+.2,130+h]],'#f0f2ff')}}}
   /* ce qui passe devant la cloche : la poutre de façade, ses aisseliers, ses glaçons, entre les deux piliers */
   const DEVB=[306,106,490,182];
-  function devant(c){c.save();c.beginPath();c.rect(DEVB[0],DEVB[1],DEVB[2]-DEVB[0],DEVB[3]-DEVB[1]);c.clip();sabliere(c);glacons(c);c.restore()}
+  function devant(c){c.save();c.beginPath();c.rect(DEVB[0],DEVB[1],DEVB[2]-DEVB[0],DEVB[3]-DEVB[1]);c.clip();sabliere(c);c.restore()}
   function beffroi(c){
     /* piliers et arc du fond, dans l'ombre */
     [[312,30,71],[494,30,73]].forEach(([x,w,s])=>{mur(c,x,104,w,336,Object.assign({seed:s,h:15,w:[13,24]},SD));rect(c,x+w-2,104,2,336,'rgba(200,184,236,.35)')});
@@ -98,7 +98,6 @@ const BEL3=(()=>{
       {const G=(y,h,o,a,b)=>{c.fillStyle=lg(c,x-o,0,x+w+o,0,[[0,a],[1,b]]);c.fillRect(x-o,y,w+o*2,h)};G(118,6,8,'#454272','#8d87ba');rect(c,x-8,123.4,w+16,1.8,'rgba(6,4,20,.7)');for(let i=0;i<4;i++)G(125+i*1.6,1.7,6.5-i*1.5,['#2b2850','#353160','#3e3b6c','#474478'][i],['#4f4b80','#625e93','#746fa4','#8781b4'][i]);G(131.4,2.6,2.8,'#3d3a6a','#a39bcb');rect(c,x-2.8,134,w+5.6,1.6,'rgba(6,4,20,.7)');for(let i=0;i<5;i++){const X=x+3+i*9;poly(c,[[X,125],[X+4,125],[X+3.4,131.4],[X+.6,131.4]],'#55528a');rect(c,X+3,125,1,5.6,'rgba(236,224,250,.55)');poly(c,[[X-3,125],[X,125],[X+.6,131.4],[X-1,131.4]],'rgba(6,4,20,.5)')}rect(c,x-8,118,w+16,1,'rgba(244,232,252,.5)');const k=s<0?x+w+8:x-8,d=s<0?9:-9;poly(c,[[k,118],[k+d,119.5],[k+d,125],[k,124]],s<0?'#8d87ba':'#16132c')}
       coussin(c,x-8,x+w+8,119,6,sd+2);
       [262,390].forEach((y,i)=>{c.fillStyle=lg(c,0,y+9,0,y+24,[[0,'rgba(6,4,20,.6)'],[1,'rgba(6,4,20,0)']]);c.fillRect(x-1,y+9,w+2,15);poly(c,[[x-1,y-5],[x+w+1,y-5],[x+w+5,y+2],[x-5,y+2]],'#7d78ac');c.fillStyle=lg(c,x-5,0,x+w+5,0,[[0,'#34315c'],[1,'#8a84b8']]);c.fillRect(x-5,y+2,w+10,6);rect(c,x-5,y+8,w+10,1.8,'rgba(6,4,20,.75)');coussin(c,x-5,x+w+5,y+.5,3.4,sd+5+i,{fe:1.2})})});
-    glacons(c);
     /* pied noyé dans la brume des nuages */
     c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,286,0,420,[[0,'rgba(96,80,140,0)'],[1,'rgba(112,92,150,.86)']]);c.fillRect(200,286,400,180);c.globalCompositeOperation='source-over'}
   /* ---- la cloche, tournée au tour : tons qui suivent le galbe, frise en relief ; bronze éclairé à droite par la lune, réchauffé en bas à gauche par la lanterne ---- */
