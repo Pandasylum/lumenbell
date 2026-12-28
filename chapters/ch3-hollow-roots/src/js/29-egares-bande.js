@@ -119,22 +119,22 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
   X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.16+.14*rgE)*nk+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.beginPath();X.arc(760,330,400,0,TAU);X.fill();X.restore();
   const E1=ENT1.on(),EU=t-S.cineT0;web(t,tellK,rgE,E1?ENT1.relie(t):IDS.filter(i=>!arrivalOf(i,t)));if(E1)ENT1.bougies(EU,t);
   const K=ctxMain.canvas.width/W,zc=S.mode==='intro'?1.25:1;
-  const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts).sort((a,b)=>a.y-b.y);
+  const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts,[3,4,5].map(k=>({y:SL[k].y+21,fn:()=>cassees(t,k)}))).sort((a,b)=>a.y-b.y);
   /* deux passes : les surfaces pleines des égarés de devant, puis le dessin (ce qu'elles cachent n'est pas peint) */
   FR++;const ids9=IDS.length,OCC=ord.map(()=>[]),un=(it,n,pre)=>{if(it.fn){if(!pre)it.fn();return}const i=it.i,Q=SL[i],o=ko?ov[i]||{}:EG.EB.PB(ov[i]||{},i,t),a=arrivalOf(i,t);let gk=1;
     let gr=1;if(a){if(pre)return;gr=arriveE(i,a,t);if(gr<=0)return;gk=Math.max(.001,clE((gr-TF.t0)/(1-TF.t0)))}
     const f=ko?FIN1.chute(i,t):null,V1=E1?ENT1.pose(i,EU):null,e=f?EG.EB.PB(Object.assign({},o,f.o),i,t):V1?Object.assign({},o,V1):o,sz=Q.s*SZ[i]*EKH,sk=a?skA(gk):1,dA=a?dxA(gk):0,wu=a?gr/TF.w:1;EXT[i]=e;
     HZ=hzE(Q);const lie=f?f.b:0,sg=f&&f.G?1:-1;
     if(E1){if(!pre)ENT1.chapeau(i,Q,sz,t)}else if(a)tombe(i,Q,sz,gk,t);
-    if(!pre)el(Q.x-6+dA*.35*sz+(e.dx||0)*.0+lie*46*sg*sz+(o.dx||0),Q.y+3,(58+lie*48)*sz*sk*(wu<1?mixE(.6,1,smE(wu)):1),9.5*Q.s,'rgba(0,0,0,.55)');
+    if(!pre){X.save();X.translate(Q.x-6+dA*.35*sz+lie*46*sg*sz+(o.dx||0),Q.y+3);X.scale((58*Math.max(1,EG.N9[i].larg*.95)+lie*48)*sz*sk*(wu<1?mixE(.6,1,smE(wu)):1)/30,9.5*Q.s/5);LB.watcherShadow(X,0,-1,.55);X.restore()}
     X.save();if(wu<1){lisiere(Q,wu,true);X.clip()}X.translate(Q.x+(EKX+dA)*sz+(o.dx||0),Q.y+(o.dy||0));X.scale(sz*sk,sz*sk);
     const raise=E1?V1.raise:f?f.o.raise:o.raise!=null&&o.raise>.02?Math.max(o.raise,(.55*rgE)*(1-tellK*.2)):Math.max(0,tellK*(i===LD?.75:.3)+.55*rgE*(1-tellK*.2)+(e.raise||0));
     const oE=Object.assign({},e,{id:i,mo:a?TRZ.mo(gk):null,t,k:i,beat:Bt,mouth:V1?mixE(V1.mouth,.25+.6*Bt*(i===LD?1:.6),V1.mr):e.mouth!=null?e.mouth:a?TRZ.mouth(gk,Bt):.25+.6*Bt*(i===LD?1:.6),rage:f?0:rgE,raise:Math.min(1,raise),reach:f?f.o.reach:V1?V1.reach:o.reach||0,spk:f?f.o.spk:a?TRZ.spk(gk):1,bow:(e.bow||0)+(a&&!E1?TRZ.bow(gk):0),eyes:(e.eyes==null?1:e.eyes)*(a?TRZ.eyes(gk):1),res:K*sz*zc});if(a){oE.hk=hkA(i,sz,sk);if(wu<1)oE.hM={}}if(!pre){const oc=OCC.slice(n+1).flat();if(HZ>.13&&ids9>3&&!a&&!f&&tellK<.01&&S.mode==='play'&&!Object.keys(o).some(k=>k!=='calme'&&o[k]))relais(i,oE,oc);else if(!f||!FIN1.dormeur(i,t,sz,()=>{EG.devant(null);EG.egare(oE)})){EG.devant(oc);EG.egare(oE)}}else if(!a&&!(e.pend||e.couche||e.assis))OCC[n]=EG.plein2(oE);
     EG.devant(null);X.restore();HZ=0;if(wu<1){HZ=hzE(Q);const hV={};X.save();lisiere(Q,wu,false);X.clip();if(E1)ENT1.villageois(i,EU,t,hV);else VI.villageois(X,Q.x-4,Q.y,Q.s*1.25*.98,t,{id:'a'+i,k:i,drap:EG.N9[i].drap,ph:0,still:1,fl:0,noCandle:true,crouch:.6,hM:hV});X.restore();{X.save();X.translate(o.dx||0,0);if(E1){const k=ENT1.PENTE[i];X.transform(1,0,k[0],k[1],-k[0]*Q.y,Q.y*(1-k[1]))}grimpe(Q,wu,i);X.restore()}
       /* un seul couvre-chef, qui passe d'une tête à l'autre sans saut */const A=hV.m,B=oE.hM.m;if(A){const m=B||A,q=smE(wu),n=['a','b','c','d','e','f'].map(z=>mixE(A[z],m[z],q));X.save();X.setTransform(...n);EG.ctx(X,Math.min(LB.lowMem?1.6:2.6,Math.ceil(Math.hypot(n[0],n[1])*1.3*2)/2));EG.coiffe(i,EG.N9[i].drap);X.restore()}HZ=0}};
-  if(F1)FIN1.feuilles(t-S.koT,false);ord.forEach((it,n)=>un(it,n,true));ord.forEach((it,n)=>un(it,n,false));if(E1)ENT1.devant(EU);cassees(t);if(F1)FIN1.apres(t-S.koT);EG.entier(false)}
-/* le choc d'une rage : écorce, racines et bois volent, retombent, puis s'effacent (EB.choc, 25-egares-corps.js) */
-function cassees(t){EG.EB.choc(t,(k,a)=>{const Q=SL[k],s=Q.s*SZ[k]*EKH;return[Q.x+EKX*s,Q.y,s,EG.sq(k,{k},a)]})}
+  if(F1)FIN1.feuilles(t-S.koT,false);ord.forEach((it,n)=>un(it,n,true));ord.forEach((it,n)=>un(it,n,false));if(E1)ENT1.devant(EU);if(F1)FIN1.apres(t-S.koT);EG.entier(false)}
+/* le choc d'une rage : écorce, racines et bois volent, retombent, puis s'effacent ; ils tombent à la place de leur propriétaire, derrière ceux de devant (EB.choc, 25-egares-corps.js) */
+function cassees(t,i){EG.EB.choc(t,(k,a)=>{const Q=SL[k],s=Q.s*SZ[k]*EKH;return[Q.x+EKX*s,Q.y,s,EG.sq(k,{k},a)]},[i])}
 const K1E=()=>ctxMain.canvas.width/W;
 /* le passage : mêmes instants que le jeu. TF.w : part de la pousse où les racines montent le long du manteau (dessous l'égaré, dessus le villageois, jamais les deux) ; TF.t0 : le corps ne grandit qu'une fois couvert */
 const TF={w:.24,t0:.17,dx:-33,fin:.5,chute:.36},skA=g=>TRZ.sk(g)*(1+.32*(1-smE(g/.5))),dxA=g=>TF.dx*(1-smE(g/TF.fin)),hkA=(i,sz,sk)=>SL[i].s*1.25*.98/(sz*sk);
