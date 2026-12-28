@@ -25,22 +25,30 @@ const FUT=NV.memo(()=>cuire(-60,-262,120,230,c=>{for(const[y0,y1,r0,r1]of[[-100,
 const PB=[[-256,47],[-250,58],[-243,60],[-237,50],[-233,44]],PLA=NV.memo(()=>cuire(-70,-284,140,64,c=>{rev(c,PB,-.17,{t:BRZ});filet(c,-245.5,60,-.17,4);filet(c,-235,46,-.17,2.4)}));
 function plateau(c,dx,th){c.save();c.translate(TX+dx,G-68*NV.leve);poser(c,PLA());
   for(let k=0;k<20;k++){const a=th*1+k*TAU/20,z=Math.cos(a);if(z<.08)continue;const x=57*Math.sin(a),y=-238-9.6*z,w=5.5*z+.8;c.fillStyle=LAI.encre;c.fillRect(x-w-.6,y-.6,w*2+1.2,8.2);c.fillStyle=x>22?LAI.ombre:LAI.base;c.fillRect(x-w,y,w*2,7);c.fillStyle=x>22?LAI.base:LAI.vif;c.fillRect(x-w,y,w*1.1,2)}c.restore()}
-/* hélice : un seul long bras étrangle la tour ; ph : le bras glisse en serrant */
-const TOUR=2.62,HY=u=>lp(-262,-16,u)*(1+.24*NV.leve),HR=u=>lp(60,121,Math.pow(u,.85)),NH=26,H_=new Float32Array(NH*2);
-function segment(c,t,A,B,dx,al,rond){const a0=-PI;for(let i=0;i<NH;i++){const a=lp(A,B,i/(NH-1)),u=(a-a0)/(TOUR*TAU),gl=1+.035*Math.sin(a*1.5-t*1.7)-.07*NV.serre,R=HR(cl(u))*gl,b=a+NV.spin;H_[i*2]=TX+dx*(1-cl(u))*.9+R*Math.sin(b);H_[i*2+1]=G+HY(u)+Math.sin(a*1.5-t*1.7+1)*2.2-.2*R*Math.cos(b)}
-  const w=u=>lp(25,8,Math.pow(cl(u),1.5)),ua=(A-a0)/(TOUR*TAU),ub=(B-a0)/(TOUR*TAU);NV.tentacule(c,H_,NH,w(ua),w(ub),{v:1,al,rond,ep:f=>1+.09*Math.sin(lp(A,B,f)*1.5-t*1.7+2.4)+(PHG.actif()?PHG.renfle(lp(ua,ub,f)):0),om:rond})}
-function helice(c,t,face,dx){if(NV.eveil<.12)return;const a0=-PI,fin=a0+TOUR*TAU*NV.eveil,sp=NV.spin;
-  const s0=-.4;if(!face){for(let k=-2;k<3;k++){if(PI*1.5+k*TAU+.2-sp<s0+.3)continue;const A=Math.max(s0,PI/2+k*TAU-.2-sp),B=PI*1.5+k*TAU+.2-sp;if(A<fin&&B>a0+.3)segment(c,t,A,Math.min(B,fin),dx,1)}return}
-  for(let k=-1;k<3;k++){const A=Math.max(s0,-PI/2+k*TAU+.16-sp),B=PI/2+k*TAU+.1-sp;if(A>=fin||B<a0+.3)continue;
-    if(B<fin||fin-A<1.76||sp>.02){if(fin-A>.3){const r_=A===s0&&Math.cos(s0+sp)>.15,u_=(s0-a0)/(TOUR*TAU);let L_;const x_=TX+dx*.9+HR(u_)*Math.sin(s0+sp),y_=G+HY(u_)-.2*HR(u_)*Math.cos(s0+sp);if(r_)L_=RIP.trou(c,x_-3,y_,19,17,.2,8);segment(c,t,A,Math.min(B,fin),dx,1,1);if(r_)RIP.levre(c,L_,x_-3,y_,.35)}}
-    else{/* le bout : il se décolle de la tour, la pointe s'enroule */const n=NH;for(let i=0;i<14;i++){const a=lp(A,A+1.75,i/13),u=(a-a0)/(TOUR*TAU),R=HR(cl(u));H_[i*2]=TX+R*Math.sin(a);H_[i*2+1]=G+HY(u)-.2*R*Math.cos(a)+Math.sin(a*1.5-t*1.7+1)*2.2}
-      const x=H_[26],y=H_[27],an=Math.atan2(y-H_[25],x-H_[24]),q=NV.pousse(x,y,an,62,n-13,u=>-(2.2+4.6*u)+.5*Math.sin(t*1.4-u*3));for(let i=1;i<n-13;i++){H_[(13+i)*2]=q[i*2];H_[(13+i)*2+1]=q[i*2+1]}NV.tentacule(c,H_,n,17,2.4,{v:-1,pw:1.2,rond:1})}}}
+/* hélice : un seul long bras étrangle la tour ; ph : le bras glisse en serrant.
+   Aux deux bords, il déborde de la fonte et se recourbe : sa part de devant tourne le coin et recouvre la part de derrière, qui continue le même chemin. Aucun bout coupé au bord du mur. */
+const TOUR=2.62,HY=u=>lp(-262,-16,u)*(1+.24*NV.leve),HR=u=>lp(60,121,Math.pow(u,.85)),NH=26,H_=new Float32Array(NH*2),A0=-PI,HL=u=>lp(25,8,Math.pow(cl(u),1.5));
+/* le crochet : près d'un bord (d radians), le bras descend plus vite qu'ailleurs, à gauche vers le haut, à droite vers le bas */
+const CRO=.5,croc=d=>{d=Math.atan2(Math.sin(d),Math.cos(d))/CRO;return d*Math.exp(.5-d*d/2)};
+/* son point à l'angle a, posé en i */
+function point(t,a,dx,i){const u=(a-A0)/(TOUR*TAU),gl=1+.035*Math.sin(a*1.5-t*1.7)-.07*NV.serre,R=HR(cl(u))*gl,b=a+NV.spin;H_[i*2]=TX+dx*(1-cl(u))*.9+R*Math.sin(b);H_[i*2+1]=G+HY(u)+Math.sin(a*1.5-t*1.7+1)*2.2-.2*R*Math.cos(b)+HL(u)*(.3*croc(b-PI/2)-.62*croc(b+PI/2))}
+/* l'ombre qu'il porte sur la fonte : pas sur les crochets, qui sont au-dessus du vide */
+const ombreH=(c,n,w,g,d)=>RIP.ombre(c,H_.subarray(g*2),n-g-d,w);
+/* pt : ce morceau porte la pointe, il s'effile (la tour tourne, la pointe fait le tour avec elle) */
+function segment(c,t,A,B,dx,pt,devant,g,d){for(let i=0;i<NH;i++)point(t,lp(A,B,i/(NH-1)),dx,i);
+  const ua=(A-A0)/(TOUR*TAU),ub=(B-A0)/(TOUR*TAU);if(devant)ombreH(c,NH,(HL(ua)+HL(ub))/2,g,d);NV.tentacule(c,H_,NH,HL(ua),HL(ub),{v:1,file:1,vd:g>1?HL(ua)*2.1:0,fine:pt,sansVent:!devant,ep:f=>(pt&&f>.45?1-.95*Math.pow((f-.45)/.55,1.5):1)*(1+.09*Math.sin(lp(A,B,f)*1.5-t*1.7+2.4)+(PHG.actif()?PHG.renfle(lp(ua,ub,f)):0))})}
+function helice(c,t,face,dx){if(NV.eveil<.12)return;const a0=A0,fin=a0+TOUR*TAU*NV.eveil,sp=NV.spin,s0=-.4,COIN=.36;
+  if(!face){for(let k=-2;k<3;k++){if(PI*1.5+k*TAU+.2-sp<s0+.3)continue;const A=Math.max(s0,PI/2+k*TAU-.1-sp),B=PI*1.5+k*TAU+.1-sp;if(A<fin&&B>a0+.3)segment(c,t,A,Math.min(B,fin),dx,B>=fin)}return}
+  for(let k=-1;k<4;k++){const bord=-PI/2+k*TAU-COIN-sp,A=Math.max(s0,bord),B=PI/2+k*TAU+COIN-sp;if(A>=fin||B<s0+.3)continue;const g=A===bord?6:1,/* où la pointe quitte la fonte */Q=fin-.57;
+    if(B<fin||Q-A<.9||Q+sp-k*TAU>1.45){if(fin-A>.3){const r_=A===s0&&Math.cos(s0+sp)>.15;let L_,x_,y_;if(r_){point(t,s0,dx,0);x_=H_[0];y_=H_[1];L_=RIP.trou(c,x_-3,y_,19,17,.2,8)}segment(c,t,A,Math.min(B,fin),dx,B>=fin,1,g,B<fin?6:1);if(r_)RIP.levre(c,L_,x_-3,y_,.35)}}
+    else{/* le bout : il se décolle de la tour, la pointe s'enroule */const n=NH,m=15;for(let i=0;i<m;i++)point(t,lp(A,Q,i/(m-1)),dx,i);
+      const x=H_[m*2-2],y=H_[m*2-1],an=Math.atan2(y-H_[m*2-3],x-H_[m*2-4]),q=NV.pousse(x,y,an,62,n-m+1,u=>-(2.2+4.6*u)+.5*Math.sin(t*1.4-u*3));for(let i=1;i<=n-m;i++){H_[(m-1+i)*2]=q[i*2];H_[(m-1+i)*2+1]=q[i*2+1]}ombreH(c,n,13,g,8);NV.tentacule(c,H_,n,HL((A-a0)/(TOUR*TAU)),.8,{v:-1,pw:1.5,file:1,vd:26})}}}
 /* le bras libre de gauche (celui qui fouette) : racine sous la cloche du deuxième étage */
 const NB=30,F_=new Float32Array(NB*2);
 
 function poseRepos(t,out){return NV.pousse(TX-56,G-187*(1+.24*NV.leve),PI*.80,152,NB,u=>.9+(u>.5?(u-.5)*17:0)+1.0*Math.sin(t*1.5-u*4.2)*(.25+u),out)}
 NV.reposG=poseRepos;const R1=new Float32Array(NB*2),R2=new Float32Array(NB*2);
-NV.brasGauche=(c,t,s,V)=>{const E=NV.eveil;if(E<.1)return;if(E<1){NV.tentacule(c,NV.pousse(TX-56,G-187,PI*.80,152*E,NB,u=>.9+(u>.5?(u-.5)*17:0)+1.0*Math.sin(t*1.5-u*4.2)*(.25+u),R1),NB,22*lp(.5,1,E),2.6,{v:1,pw:1.1});return}const f=s.sansTour===1&&t>s.tw[0]&&t<s.tw[1],p=f?NV.fouetPose(t,s.tw[0],s.tw[1]-.7,V.imp,F_):poseRepos(t,R1);NV.tentacule(c,p,NB,22,f?4:2.6,{v:1,pw:1.1,rond:1})};
+NV.brasGauche=(c,t,s,V)=>{const E=NV.eveil;if(E<.1)return;if(E<1){NV.tentacule(c,NV.pousse(TX-56,G-187,PI*.80,152*E,NB,u=>.9+(u>.5?(u-.5)*17:0)+1.0*Math.sin(t*1.5-u*4.2)*(.25+u),R1),NB,22*lp(.5,1,E),2.6,{v:1,pw:1.1});return}const f=s.sansTour===1&&t>s.tw[0]&&t<s.tw[1],p=f?NV.fouetPose(t,s.tw[0],s.tw[1]-.7,V.imp,F_):poseRepos(t,R1);NV.tentacule(c,p,NB,22,.8,{v:1,pw:1.1,rond:1})};
 /* fouet : le bras au repos se ramasse, se cambre haut derrière, puis l'onde part de la racine et la pointe claque la dernière, à l'instant ti */
 const HAUT=[[TX-56,G-187],[TX-120,G-330],[TX-262,G-368],[TX-226,G-250]],eio=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 NV.fouetPose=(t,t0,ti,imp,out)=>{const base=poseRepos(t,R1),h=NV.courbe(HAUT,NB,9,7,t*7,R2),C=[[TX-56,G-187],[TX-190,G-262],[TX-330,imp.y-150],[imp.x,imp.y]],q=NV.courbe(C,NB,0,0,0),o=out||F_,a=ti-.28;
@@ -49,7 +57,7 @@ NV.fouetPose=(t,t0,ti,imp,out)=>{const base=poseRepos(t,R1),h=NV.courbe(HAUT,NB,
     const bx=Math.exp(-Math.pow((u-cl((t-a)/.28))/.2,2))*Math.sin(PI*cl((t-a)/.28))*34,x=lp(lp(base[i*2],h[i*2],k1),q[i*2],k2),y=lp(lp(base[i*2+1],h[i*2+1],k1),q[i*2+1],k2)-bx;
     const rec=t>ti?Math.sin((t-ti)*26-u*5)*7*Math.exp(-(t-ti)*7)*Math.sin(PI*u):0;o[i*2]=lp(x,base[i*2],k3);o[i*2+1]=lp(y+rec,base[i*2+1],k3)}return o};
 /* bras libre de droite : il cherche l'ancre, lentement */
-const brasDroit=(c,t)=>{const E=NV.eveil;if(E<.1)return;const p=NV.pousse(TX+48,G-172*(1+.24*NV.leve),-.35,150*E,26,u=>-1.5*Math.sin(u*3.4)+(u>.5?(u-.5)*17:0)+.7*Math.sin(t*1.25-u*4)*u*1.4);NV.tentacule(c,p,26,20*lp(.5,1,E),2.4,{v:1,pw:1.15})};
+const brasDroit=(c,t)=>{const E=NV.eveil;if(E<.1)return;const p=NV.pousse(TX+48,G-172*(1+.24*NV.leve),-.35,150*E,26,u=>-1.5*Math.sin(u*3.4)+(u>.5?(u-.5)*17:0)+.7*Math.sin(t*1.25-u*4)*u*1.4);NV.tentacule(c,p,26,20*lp(.5,1,E),.8,{v:1,pw:1.15})};
 /* clous fixes : ils ne tournent pas ; trois par point de blessure. Ils virent à l'or juste avant que le contre frappe là */
 const CL={bas:[[-84,-34],[-58,-28],[-30,-25]],mi:[[-54,-199],[-33,-205],[-10,-208]],haut:[[-34,-334],[-17,-338],[0,-340],[17,-338],[34,-334]]},OU={spike:'bas',kwave:'bas',tide:'bas',whip:'mi',chunk:'mi',night:'haut',morse:'haut',dazzle:'haut'};
 const clou=NV.memo(()=>cuire(-9,-9,18,18,c=>{const f=(r,col,dx=0,dy=0)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){const a=PI/8+i*PI/4;c.lineTo(dx+Math.cos(a)*r,dy+Math.sin(a)*r)}c.closePath();c.fill()};f(6.7,LAI.encre);f(5.8,LAI.ombre);f(5,LAI.base,-.5,-.5);f(3.6,LAI.clair,-.9,-1);f(1.8,LAI.vif,-1.3,-1.6)},3));
@@ -77,10 +85,22 @@ const CP=NV.memo(()=>cuire(670,G-33,32,23,c=>plaque(c,`M676 ${G-29}L696 ${G-29}L
 /* la même chaîne quand le poing la tire : deux maillons cuits (face, profil), posés le long de la courbe */
 const MAI=NV.memo(()=>[0,1].map(i=>cuire(-14,-9,28,18,c=>{const a=i?-6.5:-19.5,l=6.5-a;chaine(c,[[a,0],[a+l/3,0],[a+l*2/3,0],[6.5,0]],2-i,7,BRZ,2-i,2-i)}))),chaineVive=(c,p,n)=>{const M=MAI(),f=(u,k)=>{const v=1-u;return v*v*v*p[0][k]+3*v*v*u*p[1][k]+3*v*u*u*p[2][k]+u*u*u*p[3][k]};let x=p[0][0],y=p[0][1];for(let i=1;i<=n;i++){const X=f(i/n,0),Y=f(i/n,1);c.save();c.translate((x+X)/2,(y+Y)/2);c.rotate(Math.atan2(Y-y,X-x));c.scale(Math.hypot(X-x,Y-y)/13,1);poser(c,M[i%2]);c.restore();x=X;y=Y}};
 const CE=NV.memo(()=>cuire(480,G-80,230,90,c=>{chaine(c,[[500,G-58],[526,G-8],[612,G-2],[683,G-19]],15,7);plaque(c,`M676 ${G-29}L696 ${G-29}L698 ${G-14}L674 ${G-14}Z`,LAI.base,[[`M676 ${G-29}L686 ${G-29}L685 ${G-14}L674 ${G-14}Z`,LAI.clair]],null,2)})),ceinture=(c,q)=>{const m=PHG.actif()&&NV.poingD;if(m){chaineVive(c,[[500+m[0],G-58+m[1]],[526+m[0]*.6,G-8+m[1]*.45],[612,G-2],[683,G-19]],15);poser(c,CP())}else poser(c,CE());if(q){const e=attache(q);chaine(c,[[689,G-19],[752,G-2],[Math.min(812,(e[0]+752)/2+30),G-4],e],14,7)}};
-/* lambeau de cape coincé sous le pied : le bleu et l'or du Veilleur */
-const lambeau=(c,t)=>{const w=Math.sin(t*1.6)*3,x=TX-150;c.save();c.translate(x,G);const f=()=>{c.beginPath();c.moveTo(14,-17);c.bezierCurveTo(-18,-20,-30,-5,-52,-8);c.bezierCurveTo(-70,-11,-82,-3+w*.4,-104,-12+w);c.lineTo(-92,-3+w*.5);c.lineTo(-112,3+w*.3);c.lineTo(-86,3);c.lineTo(-94,10);c.bezierCurveTo(-62,6,-40,12,-16,7);c.lineTo(14,6);c.closePath()};
-  f();c.lineJoin='round';c.strokeStyle='#0e1430';c.lineWidth=2.2;c.stroke();c.fillStyle='#212a68';c.fill();c.save();c.clip();c.fillStyle='#3b478e';c.beginPath();c.moveTo(14,-20);c.bezierCurveTo(-18,-20,-30,-5,-52,-8);c.bezierCurveTo(-70,-11,-82,-3+w*.4,-106,-14+w);c.lineTo(-90,-5+w*.5);c.bezierCurveTo(-62,-1,-34,2,14,-9);c.fill();c.fillStyle='#111b40';c.beginPath();c.moveTo(14,2);c.quadraticCurveTo(-30,8,-94,8);c.lineTo(-94,14);c.lineTo(14,12);c.fill();c.restore();
-  c.strokeStyle='#c4a668';c.lineWidth=1.8;c.beginPath();c.moveTo(-104,-12+w);c.lineTo(-93,-3+w*.5);c.lineTo(-110,2.6+w*.3);c.lineTo(-86,3);c.stroke();c.restore()};
+/* lambeau de cape coincé sous le pied : le bleu et l'or du Veilleur. Un drap froissé, couché sur les planches : ses plis partent du pied qui le pince, son bout est arraché.
+   bord haut et bord bas, du pied (0) au bout (1) ; un pli = [place, largeur, creux ou crête] */
+const CAP={haut:[[34,-3],[16,-9],[-2,-15],[-20,-11],[-36,-15],[-54,-9],[-70,-12],[-86,-6],[-101,-10]],bas:[[34,3],[16,5],[-3,9],[-20,8],[-38,12],[-54,9],[-68,11],[-80,8],[-91,10]],
+  bout:[[-101,-10],[-94,-5],[-108,-3],[-96,1],[-106,5],[-88,5],[-91,10]]};
+const lambeau=(c,t)=>{const x=TX-150,on=(p)=>{const k=cl((10-p[0])/110);return[p[0],p[1]+k*k*(p[1]<2?3:1)*Math.sin(t*1.6+p[0]*.03)]},H=CAP.haut.map(on),B=CAP.bas.map(on),Z=CAP.bout.map(on),
+   co=(L,f)=>{f?c.moveTo(...L[0]):c.lineTo(...L[0]);for(let i=1;i<L.length-1;i++)c.quadraticCurveTo(L[i][0],L[i][1],(L[i][0]+L[i+1][0])/2,(L[i][1]+L[i+1][1])/2);c.lineTo(...L[L.length-1])},
+   tr=()=>{c.beginPath();co(H,1);for(const p of Z.slice(1,-1))c.lineTo(...p);co([...B].reverse());c.closePath()},en=(k,v)=>{const i=k*(H.length-1),j=Math.min(H.length-2,i|0),f=i-j,a=[lp(H[j][0],H[j+1][0],f),lp(H[j][1],H[j+1][1],f)],b=[lp(B[j][0],B[j+1][0],f),lp(B[j][1],B[j+1][1],f)];return[lp(a[0],b[0],v),lp(a[1],b[1],v)]},
+   /* un pli : une langue qui naît au pied, s'ouvre et meurt avant le bout */pli=(k0,k1,v0,v1,l,col)=>{const U=[],D_=[];for(let i=0;i<=8;i++){const f=i/8,k=lp(k0,k1,f),v=lp(v0,v1,f)+.07*Math.sin(f*7+v0*9),w=l*Math.sin(PI*Math.pow(f,.7));U.push(en(k,v-w));D_.unshift(en(k,v+w))}c.fillStyle=col;c.beginPath();co(U,1);co(D_);c.fill()};
+  c.save();c.translate(x,G);
+  /* son ombre sur les planches */c.save();c.translate(-3,4);tr();c.fillStyle='rgba(2,6,14,.5)';c.fill();c.restore();
+  tr();c.fillStyle='#1d2558';c.fill();c.save();c.clip();
+  pli(0,1,.12,.1,.17,'#37437f');pli(.04,.72,.62,.74,.15,'#2c3870');pli(0,.98,.34,.42,.10,'#0f1538');pli(.1,.84,.9,.93,.12,'#0f1538');pli(.3,1,.62,.60,.07,'#121a42');
+  pli(.05,.66,.10,.05,.06,'#5a69ae');pli(.42,.98,.22,.17,.05,'#6d7cbd');pli(.12,.5,.6,.66,.045,'#46549a');
+  /* sous le pied, il s'enfonce dans l'ombre */const g=c.createLinearGradient(-26,0,16,0);g.addColorStop(0,'rgba(6,8,22,0)');g.addColorStop(1,'rgba(6,8,22,.8)');c.fillStyle=g;c.fillRect(-26,-24,70,44);c.restore();
+  /* le galon, cousu au bord, arraché avec le bout : il suit la déchirure et s'interrompt */c.save();tr();c.clip();c.lineJoin='round';c.lineCap='round';for(const[a,b]of[[0,3],[4,6]])for(const[w,col,o]of[[5,'#2e2430',.5],[3.4,'#7d6844',0],[1,'#bda36c',.6]]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let i=a;i<=b;i++)i===a?c.moveTo(Z[i][0]+2.4,Z[i][1]+o):c.lineTo(Z[i][0]+2.4,Z[i][1]+o);c.stroke()}c.restore();
+  c.restore()};
 /* pièces du phare, de l'arrière vers l'avant */
 const mt=(c,pose,n,p)=>{const q=pose[n];if(q)NV.mettre(c,NV.piece(p||n)||{nom:p||n},q)};
 const FIXE=new Set(['ancre','piedL','piedR','brasLB','harpon','poing','t0']);
@@ -131,7 +151,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.th
   if(lv){c.save();c.translate(0,G);c.scale(1,1+lv);c.translate(0,-G)}if(hausse){c.save();c.beginPath();c.rect(TX-90,G-218,180,240);c.clip()}fut(c);if(hausse)c.restore();if(lv)c.restore();mt(c,pose,'t0','t0f')});etages('bas',['t1','rL0','rL1'],G-160,120);
   const et=(n)=>{if(pose[n])vifEtage(c,pose[n],n,t,lum*RPR.allum(n))},an=(n,k)=>{const q=pose[n];if(!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx*.5,q.sy*1.25);rivets(c,0,60,-.12,14,ROT[k](t)*1.5+1,2.7);c.restore()};
   et('t0');an('rL0','t1');an('rL1','t0');brasDroit(c,t);etages('mi',['t1','t2','rL2','rR0'],G-250,190);et('t1');an('rL2','t2');an('rR0','t1');c.save();c.translate(suit*1.07,suit*-.5);if(NV.eveil<1||!PHC.gauche(c,t,s,V)&&!PHG.gauche(c,t))NV.brasGauche(c,t,s,V);c.restore();etages('hauts',['t2','rR1','rR2'],G-310,190);et('t2');an('rR1','t0');an('rR2','t2');
-  PHG.monte(c,LQ);helice(c,t,true,dx);
+  /* les brèches des étages sont dans la fonte : le bras qui serre passe devant */RIP.plaiesPh(c,pose,1);PHG.monte(c,LQ);helice(c,t,true,dx);
   /* les deux bras serrent la tour : épaule boulonnée sur la fonte ; la main gauche tient le harpon, la droite s'appuie au quai */
   if(zq!=='haut')remet(c,t,cu,kd,zq);/* sa racine sort de derrière l'épaule ou le coude */
   mt(c,pose,'brasLH');mt(c,pose,'brasLB');
@@ -146,7 +166,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.th
   if(zq==='haut'&&pose.cage&&cu<DB.fin){/* il sort de derrière la lanterne, passe devant la cloche */const g=pose.cage;c.save();c.beginPath();c.rect(0,-300,1400,1300);c.rect(g.x-47*g.sx,g.y-44*g.sy,94*g.sx,90*g.sy);c.clip('evenodd');remet(c,t,cu,kd,zq);c.restore()}
   /* il se recale : un claquement de fonte, deux éclats au joint */
   {const u=cu-DB.cale;if(u>0&&u<.22&&kd!==null){const k=1-u/.22,y=G+({mi:-206,bas:-112,haut:-318})[zq],w=zq==='haut'?54:zq==='mi'?70:98;for(const sg of[-1,1]){lueur(c,TX+sg*w,y,30*k+6,'255,214,150',.7*k);eclat(c,TX+sg*(w+14*u/.22),y,15*k,'#fff1cf',sg*.3)}}}
-  RIP.plaiesPh(c,pose);if(pose.veilleuse&&pose.cage&&Math.abs(pose.veilleuse.x-TX-80)<30)crochet(c,dx,pose.veilleuse,t,cu);
+  RIP.plaiesPh(c,pose,2);if(pose.veilleuse&&pose.cage&&Math.abs(pose.veilleuse.x-TX-80)<30)crochet(c,dx,pose.veilleuse,t,cu);
   mt(c,pose,'veilleuse');
   for(let i=0;i<2;i++)if(LQ[i].z>=-.08){duo(LQ[i],i)}
   ceinture(c,pose.ancre);
