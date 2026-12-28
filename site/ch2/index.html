@@ -9011,7 +9011,7 @@ function P1(stage,f,b,final,rage){
     S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return vaguesTenues(T,K)};
   if(rage){(rage>1?dwave:lame)();return fin()}
   if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
-  if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0&&K!=='easy')decor();glas()}sp='glas';return fin()}
+  if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0&&(K!=='easy'||i===1))decor();   glas()}sp='glas';return fin()}
   const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
   const p0=K==='easy'?one:[...one,...duo],p1=K==='easy'?one:[...duo,trio[0]];   // Hard = Normal's combos (decision of 19 Dec 2026)
   pick(stage?p1:p0)();return fin();
@@ -9216,7 +9216,7 @@ function P3(stage,f,b,final,rage){
     for(const th of T)th.mEnd=t+M.fall*f};
   const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
   const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
-  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0,n=vdk()==='easy'?2:Z.n;i<n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
+  const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
   else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
@@ -9443,7 +9443,7 @@ const BEACON_FX={
   direct:true};
 const COUNTER3={col:'255,246,204',lampOut:1};
 const PHARE_DIFF={
-  easy:{ring:[2,2],storm:1,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:1,lit:.55},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:2,sig:false,rest:.6},
+  easy:{ring:[2,2],storm:1,rain:4,tell:1.5,holdTol:.2,tapInBubble:true,night:{n:1,lit:.55},crossDark:.6,salvo:[2,2],spike:[0,1.05],blows:2,sonic:{n:[2,3],shrink:1},glas:3,sig:false,rest:.6},
   normal:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:false,rest:.9},
   hard:{ring:[3,5],storm:4,rain:5,tell:1,holdTol:0,tapInBubble:false,night:{n:4,lit:.55},crossDark:.4,salvo:[2,3],spike:[0,1.05,1.45,2.0],blows:3,sonic:{n:[4,5],shrink:.88},glas:6,sig:true,rest:1.2}};
 const PHARE_COMBO={easy:[[[1],[1]],[[1],[1]]],normal:[[[1],[1,2]],[[2],[2,3]]],hard:[[[1],[1,2]],[[2],[2,3]]]};   // Hard = Normal's combos; it keeps the signature and the 4th spike (decision of 19 Dec 2026)

@@ -5,7 +5,7 @@
    CRI_T, VOL_T : instants en s depuis le départ de la scène. arme : il se ramasse · saut · haut : sorti de l'image · lune : la silhouette arrive, s'arrête · plie : il replie ses ailes, ses yeux s'allument · pique · choc : le coup · recul : il bondit en arrière · garde : la pose du combat. */
 const CRI_T={cri:.48,fin:1.45},VOL_T={arme:.5,saut:.66,haut:1.02,lune:[1.3,1.95],plie:2.5,pique:2.72,choc:3.3,recul:3.62,garde:4.3,fin:4.35};
 /* les sorts d'avant le vol, par difficulté : n = coups gardés (sinon tous ; la charge du Facile suit DIFFS.easy.cut3), q = coups de queue */
-const ULT3A=[[{k:'charge'},{k:'vol'}],[{k:'charge'},{k:'claws'},{k:'vol'}],[{k:'charge'},{k:'claws',q:2},{k:'vol'}]];
+const ULT3A=[[{k:'charge'},{k:'claws',n:1},{k:'vol'}],[{k:'charge'},{k:'claws'},{k:'vol'}],[{k:'charge'},{k:'claws',q:2},{k:'vol'}]];
 Object.assign(RIP_T,{cri3a:{choc:9,fin:CRI_T.fin},vol:{choc:VOL_T.choc,fin:VOL_T.fin}});
 Object.assign(RIP_SON,{cri3a:[[CRI_T.cri,()=>{roar(true);snd('ailes',.8,{rate:.8})}]],
  vol:[[VOL_T.saut-.04,()=>{snd('ailes',1,{rate:.65});thud(1.2);whoosh(.6,.09,true)}],[VOL_T.lune[0]+.32,()=>snd('ailes',.35,{rate:.8})],[VOL_T.lune[1]+.26,()=>snd('ailes',.35,{rate:.8})],[VOL_T.plie-.08,()=>cry('cri-rage',.6)],[VOL_T.pique+.12,()=>snd('feu-jet',.9,{rate:.75})],[VOL_T.choc-.28,()=>whoosh(.5,.1,true)],

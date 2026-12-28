@@ -239,7 +239,7 @@ const RAGE3S={rage1s:1,rage2s:1,ults:1};
 /* sons des rages de la phase III, en s depuis le départ de la rage (mêmes temps que les scènes de 48-p3-fx.js) : la cloche fêlée de la tour à l'entrée de la souche (une fois),
    puis pour le cerf le brame, la harde qui sort, la nuit qui tombe, les cerfs qui bondissent et se brisent en feuilles, la harde qui charge, le sol qui gronde sous le coup de sabot */
 const RAGE3CUE={rage1s:()=>[[RGT.bell.r1,'towerBell']],rage2s:()=>[[RGT.bell.r2,'towerBell']],ults:()=>[[RGT.bell.fin,'towerBell']],
-  rage1c:()=>{const R=SP.p3b.rage1c,V=RGT.vc,ch=R.hold[1];return[[HARDE3[0],'harde'],[R.hold[0][1]-1.2,'deerCall'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
+  rage1c:()=>{const R=dk3(SP.p3b.rage1c),V=RGT.vc,ch=R.hold[1];return[[HARDE3[0],'harde'],[R.hold[0][1]-1.2,'deerCall'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
     .concat(R.stomps.map(t=>[t-V.bond,'harde']),R.stomps.map(t=>[t,'feuilles']),[[ch[0],'harde'],[ch[0]+.5,'harde'],[ch[1],'feuilles']])},
   rage2c:()=>{const R=SP.p3b.rage2c;return[[HARDE3[1],'harde'],[RGT.vc.r2[0]+.6,'veil'],[R.stomp-RGT.tell.lead,'sol']]},
   ultc:()=>{const R=SP.p3b.ultc;return[[HARDE3[1],'harde'],[HARDE3[2],'harde'],[RGT.vc.fin[0]+.6,'veil'],[R.hold[1][0],'harde'],[R.hold[1][1],'feuilles']]}};
