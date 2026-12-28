@@ -13,7 +13,7 @@
 LB.parfait=(()=>{
   const T={k:1,
     choc:{stop:.16,cam:.6,sec:.35},
-    garde:{dx:26,dy:84,monte:.3},
+    garde:{dx:26,dy:84,monte:.3,nait:.2},
     lueur:{r:3,tour:1.7,rx:24,ry:8,bas:3,pente:-.22,file:.5,suit:.07,loin:260},   /* rayon ; tour en rad/s ; demi-axes de la ronde, posée bas sous le toit de la lanterne, sa pente ; traîne (rad) ; suivi (s) ; au-delà de loin, ce n'est pas la lanterne du coup */
     ting:{vol:.6,gamme:[1,1.122,1.26,1.335,1.498,1.682,1.888,2],rompu:.3},
     chute:{t:.7,g:1100},
@@ -56,7 +56,7 @@ LB.parfait=(()=>{
         /* derrière la lanterne, elle s'efface : elle passe vraiment autour */
         const z=v<1?1:p[2],der=z<0?1-.9*sm(-z*2.2)*(1-sm((Math.abs(Math.cos(p[3]))-.35)/.35)):1,r=L.r*(1.5-.5*u)*(.86+.14*z);
         if(!fx&&v>=1)for(let j=5;j>0;j--){const q=place(i,H.length,n-L.file*j/5/L.tour);c.save();rond(c,q[0],q[1],r*(.75-.12*j),'#ffc85e',c.globalAlpha*.42*(1-j/6)*der);c.restore()}
-        lueur(c,X(v),Y(v),r,false,der*(z<0?.8:1))}
+        lueur(c,X(v),Y(v),r,false,der*(z<0?.8:1)*sm(e/G.nait))}
       else if(h.m==='chute'){if(e>T.chute.t){H.splice(i,1);continue}
         lueur(c,h.x,Math.min(h.gy-4,h.y+.5*T.chute.g*e*e),T.lueur.r*(1.1-.4*e/T.chute.t),true,1-e/T.chute.t)}
       else{if(e<0){lueur(c,h.x,h.y,T.lueur.r,false,1);continue}

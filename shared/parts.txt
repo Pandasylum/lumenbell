@@ -14,6 +14,7 @@ js/18-boss-diff.js
 js/19-phases.js
 js/19-tisse.js
 js/19-mains.js
+js/20-baton.js
 js/20-watcher.js
 js/20-saut.js
 js/20-chute.js
@@ -33,8 +34,10 @@ js/29-matiere-plante.js
 js/29-matiere-foudre.js
 js/29-matiere-glace.js
 js/29-matiere-vortex.js
+js/29-matiere-poussiere.js
 js/29-matiere-nappe.js
 js/29-matiere-lumiere.js
+js/29-matiere-vraie-lumiere.js
 js/29-passe.js
 js/28-ui.js
 js/29-parfait.js
@@ -45,10 +48,12 @@ js/32-ailes.js
 js/33-volume.js
 js/33-bois.js
 js/33-pierre.js
+js/33-debris.js
 js/33-objets.js
 js/33-bati.js
 js/33-oeil.js
 js/33-facade.js
+js/33-chair.js
 js/33-anneau.js
 js/33-chaine.js
 js/33-laiton.js

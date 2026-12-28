@@ -61,7 +61,7 @@ const CDA=(()=>{const {TAU,cl,lp,rn,lg,rect,B,P,poly,line,ton,spr,puff,still}=DK
     c.strokeStyle=ton(pal,.12);c.lineWidth=4.4;c.stroke(P('M-64 -20Q10 -6 68 -26'));c.strokeStyle=ton(pal,.86);c.lineWidth=2.6;c.stroke(P('M-64 -20.6Q10 -6.6 68 -26.6'));c.strokeStyle=ton(pal,.6);c.lineWidth=2;c.stroke(P('M-64 -20Q0 -41 68 -26'));c.strokeStyle='rgba('+lis+',.7)';c.lineWidth=1;c.stroke(P(sl>0?'M10 -13.6Q44 -17 68 -27':'M-64 -21Q-30 -14 0 -13.6'));
     line(c,[[68,-28],[60,0]],ton(pal,.7),3);line(c,[[-64,-22],[-52,-2]],ton(pal,.24),3);c.restore()}
   /* l'ombre du Sans-nom : même silhouette, mêmes instants et même force que dans le jeu, sur un calque assez large pour les ailes du paysage (celui du jeu la coupe net à x = 960) */
-  const SN=document.createElement('canvas'),ST=[0,6,13,20,27,33],SK=1.2;
+  const SN=Object.assign(document.createElement('canvas'),{width:0,height:0}),ST=[0,6,13,20,27,33],SK=1.2;
   /* le corps du Sans-nom se cuit à son premier dessin : on le fait à la coupe, dans le noir, pas au milieu d'un plan */
   const chauffeSN=()=>{const e=document.createElement('canvas');e.width=e.height=2;X().sansFond(e.getContext('2d'),480,330,330,0,1,1,{lum:0})};
   function ombreSN(G,plan,t,px,py,r){const T=ST[plan]+t,a=.35*(still()?(T<22?0:1):eio(seg(T,22,11)));if(a<=0)return;const m=G.m+20,w=Math.round((W+2*m)*SK),h=Math.round((H+80)*SK);if(SN.width!==w||SN.height!==h){SN.width=w;SN.height=h}

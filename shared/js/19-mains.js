@@ -39,10 +39,11 @@ LB.mains=(()=>{
     if(clip)c.restore()}
   const PLI=[.6,1.42,1.5,1.56,1.62],
     /* le pouce se referme autour de la hampe : la base se voit, le bout se pose sur l'index */
-    FOND={s:1,r:PI-.2,d:PLI,ec:.05,pouce:[[4,6,-2],[11,9.6,-7],[16.6,11.2,-9]]},DEVANT={s:-1,r:.18,d:PLI,ec:.05,pz:-1,pouce:[[5,5,-1],[11.6,9.6,-1],[17.6,9.4,-3],[21,6,-6]]};
+    POING={s:1,r:PI-.2,d:PLI,ec:.05,pouce:[[4,6,-2],[11,9.6,-7],[16.6,11.2,-9]]},   /* sans bras donné (u) : le poing seul, celui du Chef du C3 */
+    FOND={s:1,r:PI+.1,d:PLI,ec:.05,pouce:[[4,6,-2],[11,9.4,-7],[18.6,9.6,-9]]},DEVANT={s:-1,r:.18,d:PLI,ec:.05,pz:-1,pouce:[[5,5,-1],[11.6,9.6,-1],[17.6,9.4,-3],[21,6,-6]]};
   function prise(c,h,a,u,o){const O=o||0,loin=!!O.loin,part=O.part||0,m=O.mir?-1:1;if(m<0){a=PI-a;u=u&&[-u[0],u[1]]}
-    const p=a+PI/2,f=u?Math.atan2(u[1],u[0]):p;let d=Math.atan2(Math.sin(f-p),Math.cos(f-p));d=Math.max(-.6,Math.min(.6,d*.6));
-    c.save();c.translate(h[0],h[1]);if(m<0)c.scale(-1,1);if(O.kx)c.scale(O.kx,1);c.rotate(p+d);c.translate(-16.5*K*.86,0);c.scale(K*.86,K);pose(c,garde('p'+loin+part,()=>Object.assign({part},loin?FOND:DEVANT),O.ton));c.restore()}
+    const p=a+PI/2,f=u?Math.atan2(u[1],u[0]):p;let d=Math.atan2(Math.sin(f-p),Math.cos(f-p));d=Math.max(-.6,Math.min(.6,d*(loin?.1:.6)));   /* la main du fond reste d'équerre sur la hampe : c'est le poignet qui plie */
+    c.save();c.translate(h[0],h[1]);if(m<0)c.scale(-1,1);if(O.kx)c.scale(O.kx,1);c.rotate(p+d);c.translate(-16.5*K*.86,0);c.scale(K*.86,K);pose(c,garde('p'+loin+part+(u?'':'s'),()=>Object.assign({part},loin?u?FOND:POING:DEVANT),O.ton));c.restore()}
   const CRAN=40;   /* pli des doigts : un dessin par quarantième, le pas est plus fin qu'un pixel */
   function libre(c,H,u,f,o){const O=o||0,loin=!!O.loin,m=O.mir?-1:1,ux=u[0]*m,sol=O.sol||0;c.save();c.translate(H[0]-u[0]*5,H[1]-u[1]*5);if(m<0)c.scale(-1,1);
     /* avant-bras vers le bas : la main détendue pend de son poids ; bras ballant, poing souple */

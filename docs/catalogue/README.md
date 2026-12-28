@@ -24,6 +24,8 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 | Plaie, cassure du corps | ![](plaie.webp) | `ch6-the-breach/18-elements.js#plaie`<br>`ch1-ember-bridge/27-plaies.js#PLAIES` | « c'est ça que je veux », 2026-12-26 |
 | Mains du Veilleur | ![](mains-veilleur.webp) | `shared/js/19-mains.js` | « main nickel », 2026-12-27 |
 | Mains et prise | ![](mains.webp) | `ch6-the-breach/11-kit6.js#main` | « exactement ce que je veux », 2026-12-26 |
+| Poudre en paquets (neige, spores), mur de poussière qui roule | ![](poussiere-debris.webp) | `shared/js/29-matiere-poussiere.js` (`LB.matiere.paquets`, `deferle`) | « Tout ok », 2026-12-28 |
+| Débris de pierre : tas au sol, éclats qui volent | ![](poussiere-debris.webp) | `shared/js/33-debris.js` (`LB.pierre.tas`, `vole`, `volee`, `gravat`, `moellon`, `plaque`) | « Tout ok », 2026-12-28 |
 
 - **Tenir et relâcher** : la cour d'entraînement (`site/src/js/09-cour-jeu.js`) montre les six cas justes : ![](tenir.webp) En haut, réussi : le sort passe par-dessus (`LB.flot`) ou tourne autour. Au milieu, sans dôme : il traverse et touche ; relâché trop tôt : le dôme se brise, puis le sort touche. En bas, `LB.vortex` : la boule grossit avec ce qu'elle absorbe, jamais pour un saut, et repart dans la tête du boss ; relâchée trop tôt, elle retombe sur lui.
 - **Escalier** : aucun dessin commun validé. Le plus abouti est celui de la salle du C2 (`17-decors.js`) : ![](escalier.webp)

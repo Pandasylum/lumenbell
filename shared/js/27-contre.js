@@ -49,34 +49,10 @@ LB.contre=(()=>{
     c.globalAlpha=A}
 
   /* ---- 2. l'arrêt : simple, il encaisse (le coup s'écrase et ricoche) ; parfait, il renvoie (la lumière claque vers l'avant). (x, y) point du coup ; u secondes ; sol y du sol */
-  function arret(c,x,y,u,o){o=o||{};if(u<0||u>1)return;const A=c.globalAlpha,pf=!!o.pf,sol=o.sol,sd=o.seed||3;
-    if(!pf){
-      if(u<.24){const q=u/.24,f=1-q;FX.etoile(c,x+4,y,66*(1-q*.55),8,.35,'#f7b44a',.4);FX.etoile(c,x+4,y,44*(1-q*.8),8,.75,'#fff3bf',.42);
-        /* le coup s'aplatit contre la garde : deux langues qui filent en haut et en bas */
-        for(let s=-1;s<2;s+=2)FX.virgule(c,x-26,y,40+34*eo(q),54+64*eo(q),s*.18,s*(.5+.75*eo(q)),11*f,'#ffd27a')}
-      if(u<.34){const q=u/.34;c.globalAlpha=A*(1-q);FX.virgule(c,x-10,y,20+70*eo(q),30+72*eo(q),-1.05,1.05,9*(1-q),'#dff5ff')}c.globalAlpha=A;
-      jet(c,x+4,y,u,16,-.35,2.3,430,OR,sd,sol,.6);return}
-    const q=u/.34;
-    if(q<1){const f=1-q,g=eo(q*1.6);c.globalAlpha=A*Math.min(1,f*2.4);
-      for(let i=0;i<9;i++){const a=(i-4)*.34+(HZ(i,sd)-.5)*.16,l=(58+118*g)*(.55+.6*HZ(i,sd+1))*Math.cos(a*.55),r0=12+l*.75*q*q,e=(5.5+3*HZ(i,sd+2))*f,C=Math.cos(a),S=Math.sin(a),m=r0+(l-r0)*.22;for(let j=0;j<2;j++){const w=e*(j?.45:1);poly(c,[x+C*r0,y+S*r0,x+C*m-S*w,y+S*m+C*w,x+C*l,y+S*l,x+C*m+S*w,y+S*m-C*w],j?'#fffdf0':'#ffc85e')}}
-      FX.etoile(c,x,y,86*(1-.6*q),9,.2,'#ffb84a',.44);FX.etoile(c,x,y,64*(1-.65*q),9,.55,'#fffdf0',.46);
-      /* trois croissants de lumière renvoyés vers l'adversaire */
-      for(let i=0;i<3;i++){const v=(u-i*.045)/.3;if(v<=0||v>=1)continue;const e=eo(v);c.globalAlpha=A*(1-v*v);FX.virgule(c,x-34+e*(120+26*i),y-4*i,34+10*i,(66+20*i)*(.6+.4*e),-1.2,1.2,17*(1-v)*(1-i*.18),i?'#ffe39a':'#fffbe2')}}
-    c.globalAlpha=A;
-    jet(c,x,y,u,30,-.12,1.5,640,['#ffffff','#fff0b8','#ffc85e','#d9782c'],sd,sol,.85);jet(c,x,y,u,8,-1.6,2.6,330,OR,sd+9,sol,.8)}
+  const arret=(c,x,y,u,o)=>LB.matiere.choc(c,x,y,u,Object.assign({ec:LB.matiere.rampe(MATC())},o));
 
-  /* ---- 4. le rayon de la lanterne : une hampe de lumière qui enfle vers sa cible, deux rubans qui s'enroulent autour, des pulsations qui courent dedans. A, B points, w épaisseur du jeu, al 0 à 1, t horloge */
-  const EX=new Float32Array(80);
-  function rayon(c,A,Bp,w,al,t){if(al<=.01)return;const dx=Bp[0]-A[0],dy=Bp[1]-A[1],L=Math.hypot(dx,dy);if(L<6)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,G=c.globalAlpha,N=16,W0=w*2.5*(.35+.65*al);c.save();c.globalAlpha=G*Math.min(1,al*1.7);
-    const spi=dv=>{for(let k=0;k<2;k++){let on=0;const M=26;const ferme=()=>{if(on>2){for(let i=on-1;i>=0;i--)P(EX[i*2],EX[i*2+1]);lisse(c,dv?(k?'#fff0b8':'#ffd27a'):'#c96a24')}else n=0;on=0};
-      for(let i=0;i<=M;i++){const v=i/M,th=v*L*.034-t*17+k*PI,z=Math.sin(th);if((z>0)===!!dv){const R=W0*(1.05+.8*v)*(.55+.45*Math.min(1,v*5)),o=Math.cos(th)*R,e=(1.1+W0*.17)*Math.abs(z),X=A[0]+dx*v,Y=A[1]+dy*v;P(X+nx*(o+e),Y+ny*(o+e));EX[on*2]=X+nx*(o-e);EX[on*2+1]=Y+ny*(o-e);on++}else ferme()}ferme()}};
-    spi(0);
-    for(let j=0;j<4;j++){const k=[1,.72,.44,.2][j];for(let q=0;q<2;q++)for(let i=0;i<=N;i++){const v=(q?N-i:i)/N,pl=Math.pow(Math.max(0,Math.sin(v*9-t*26)),6),h=W0*k*(.42+.62*Math.pow(v,.7)+.38*pl)*(1+.1*Math.sin(v*31-t*40+j+q*2)),s=q?-1:1;P(A[0]+dx*v+nx*h*s,A[1]+dy*v+ny*h*s)}lisse(c,['rgba(240,146,48,.62)','#ffc45a','#ffeeb0','#ffffff'][j])}
-    spi(1);
-    FX.lames(c,A[0],A[1],3,W0*2.6,9,t*3,W0*.3,['#f7a83c','#ffe9a8','#ffffff']);
-    /* au contact : la lumière s'écrase et revient en gerbe */
-    const an=Math.atan2(-uy,-ux);for(let i=0;i<11;i++){const v=(t*3.4+i*.19)%1,a=an+(HZ(i,4)-.5)*2.9,r=W0*(1.2+5*v),l=W0*(1.5+1.6*HZ(i,6))*(1-v),e=W0*.3*(1-v),X=Bp[0]+Math.cos(a)*r,Y=Bp[1]+Math.sin(a)*r;poly(c,[X+Math.cos(a)*l,Y+Math.sin(a)*l,X-Math.sin(a)*e,Y+Math.cos(a)*e,X-Math.cos(a)*l*.6,Y-Math.sin(a)*l*.6,X+Math.sin(a)*e,Y-Math.cos(a)*e],i%3?'#ffd67a':'#fffbe2')}
-    FX.etoile(c,Bp[0],Bp[1],W0*(3.1+.5*Math.sin(t*38)),9,t*5,'#ffc85e',.45);FX.etoile(c,Bp[0],Bp[1],W0*1.9,9,-t*6,'#fffdf0',.5);c.restore()}
+  /* ---- 4. le rayon de la lanterne (LB.matiere.jet) : A, B points, w épaisseur du jeu, al 0 à 1, t horloge */
+  const rayon=(c,A,B,w,al,t)=>LB.matiere.tenu(c,A,B,w,al,t);
 
   /* ---- 5. le coup porté : la lumière entre dans le corps (éclair serré), éclate, une onde passe, la matière du boss vole et retombe. d secondes, p point, k taille, an direction du coup, M tons de la matière */
   const MAT=['#7c4c58','#3f2440','#ff9a35'],MATC=()=>{const m=LB.impact.T.mat;return(typeof m==='function'?m():m)||MAT};

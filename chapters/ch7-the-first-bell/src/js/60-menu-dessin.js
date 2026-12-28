@@ -1,32 +1,8 @@
 /* ---------- le menu : le sommet vide sous la lune ----------
    Fabriqué par tools/c7_menu.py d'après les planches validées (docs/planches/src-menus-c5-c7), ne pas retoucher ici. */
 const C7N=(()=>{'use strict';
-const K4=(()=>{const D=LB.da,
- V=LB.vol,
- {TAU,cl,lp,rn,lg,poly}=D,
- {ramp,css}=V;
-const E=170;
-const R={
-  pierre:['#071229','#10244a','#1d3d6b','#356391','#5f96b8','#a3cfdc','#e8f5ee'],
-  loin:['#214a7c','#386a9a','#5a8fb5','#86b6cb','#b5d6dc','#e6f1e6'],
-  glace:['#0d3565','#1c5f94','#3f96bf','#86cfe0','#c9f0f2','#fbfff6'],
-  neige:['#3b6f9f','#6ba0c2','#a2cbdb','#d6ebec','#f8fcf1'],
-  fer:['#050b18','#0d1a2e','#1a3048','#31506c','#6f9db6','#cfe6ea'],
-  robe:['#050d1e','#0b1c36','#142f52','#214a74','#3c7299','#8fc0d2','#e2f3ee'],
-  bois:['#0b0d16','#1a1b28','#2e2c38','#4a4248','#75645c','#b39a80'],
-  or:['#1d1410','#4a3320','#7d5a32','#b48a4c','#e6c886','#fff3cf'],
-  chaud:['#3a1c12','#8a4a20','#d98a38','#ffc768','#fff0c0']};
-const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a);
-const lisse=(c,P,ferme)=>{const n=P.length;c.beginPath();if(ferme){c.moveTo((P[n-1][0]+P[0][0])/2,(P[n-1][1]+P[0][1])/2);for(let i=0;i<n;i++){const q=P[(i+1)%n];c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+q[0])/2,(P[i][1]+q[1])/2)}c.closePath()}
-  else{c.moveTo(P[0][0],P[0][1]);for(let i=1;i<n-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[n-1][0],P[n-1][1])}};
-const ligne=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';lisse(c,P);c.stroke()};
-function neige(c,x0,x1,y,h,seed,s){const r=rn(seed),w=x1-x0,n=Math.max(3,Math.round(w/16)),H=[],L=[];for(let i=0;i<=n;i++){const u=i/n,e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*.96+.02))),.35);H.push([x0-3+(w+6)*u,y-h*e*(.65+r()*.5)]);L.push([x1+3-(w+6)*u,y+h*(.12+r()*.42)])}
-  const P=H.concat(L);lisse(c,P,1);c.fillStyle=T('neige',.42);c.fill();c.save();c.clip();c.translate((s||1)*-1.2,-h*.3);lisse(c,P,1);c.fillStyle=T('neige',.74);c.fill();c.translate((s||1)*2,-h*.26);lisse(c,P,1);c.fillStyle=T('neige',.98);c.fill();c.restore()}
-const lueur=D.glow;
-return{E,R,T,V,TAU,cl,lp,rn,lg,poly,css,ramp,ligne,neige,lueur}})();
 const K6=(()=>{const {TAU,cl,lp,rn,lg,poly}=LB.da,
- {ramp,css}=LB.vol,
- {ligne}=K4;
+ {ramp,css}=LB.vol;
 const R={
   bure:['#0d0a13','#1e1826','#372e40','#594d61','#83768a','#b1a5b2','#e2d9e0'],
   etole:['#130b20','#2b1a45','#4b3170','#7253a0','#9f83c8','#cdbbe6','#f1eafa'],
@@ -43,9 +19,10 @@ const R={
   corne:['#120e18','#2a2230','#4b3f4d','#776874','#a99ba0','#dccfcb'],
   pierre:['#0b0c18','#191b2c','#2c3047','#474c66','#6d7189','#a2a3b4','#e9e6ea']};
 const T=(r,v,a)=>css(ramp(R[r],v),a==null?1:a);
-const galon=(c,L,w,v,r)=>{r=r||'laiton';v=v||.5;ligne(c,L,T(r,.05),w+1.6);ligne(c,L,T(r,v),w);ligne(c,L.map(q=>[q[0]-.4,q[1]-w*.26]),T(r,v+.34),w*.34)};
+let LA_;
+const galon=(c,L,w,v,r)=>(LA_||(LA_=LB.laiton(T))).filet(c,L,w,v,r);
 const lueur=(c,x,y,r,a,rgb)=>{rgb=rgb||'154,92,255';LB.da.glow(c,x,y,r,rgb,a)};
-return{R,T,galon,lueur,TAU,cl,lp,rn,lg,poly,ligne}})();
+return{R,T,galon,lueur,TAU,cl,lp,rn,lg,poly}})();
 const K7=(()=>{const {R,T,cl}=K6;
 Object.assign(R,{
   ivoire:['#15172b','#343852','#666980','#9f9ca2','#d2c8b8','#f1e8d5','#fffdf5'],
@@ -111,9 +88,11 @@ const RAIS=[[452,330,46,112,.2,0],[492,424,20,56,.16,1.3],[404,238,16,48,.12,2.1
 function rais(c,t,s){c.save();c.globalCompositeOperation='screen';RAIS.forEach((q,i)=>{c.globalAlpha=(.82+.18*Math.sin(t*.45+q[5]))*(1-.45*(s.roi||0));c.drawImage(Q.r[i],110,-150,480,640)});c.restore();
   const r=rn(19);for(let i=0;i<40;i++){const u=((r()+t*(.012+r()*.02))%1),z=r()*2-1,x=lp(452,330,u)+z*lp(40,100,u)+8*Math.sin(t*.5+i),y=-20+u*480;c.fillStyle=`rgba(255,250,236,${(.2+.6*r())*Math.sin(Math.PI*u)*(.5+.5*Math.sin(t*(.8+r())+i))})`;const q=.8+r()*1.6;c.fillRect(x,y,q,q)}}
 function voiles(c,t){for(const [i,h,ph,v] of [[-5,150,0,.5],[-4,126,1.7,.54],[-3,112,3.1,.58]]){const z=pa(AC(i),R0-60,HS+190),s=z[2];S7.oriflamme(c,z[0],z[1],34*s*1.15,h*s*1.5,t*.8+ph,ph,v)}}
-const TON={VI:'#8f4ff0',I:'#ff9a3c',III:'#a9cc40'},
- LO=[['VI',1,2.66],['I',1,2.93],['II',0,3.3],['III',1,2.4],['IV',0,5.95],['V',0,.42]];
-function logements(c,t,rep){for(const [n,on,a] of LO){const z=pa(a,609,0),x=z[0],y=z[1],s=z[2],p=on?.5+.2*Math.sin(t*1.3+a*3)+.5*rep(x):0;if(x<-200||x>1160)continue;if(on)LB.da.glow(c,x,y,(26+30*rep(x))*s,K7.HA[n],.5*p);c.save();c.translate(x,y);c.scale(s,s*.24);for(const [r,col] of [[21,T('or7',.06)],[18.5,T('or7',.6)],[14,T('or7',.14)],[12.5,on?TON[n]:'#0a0c22']]){c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,TAU);c.fill()}if(on){c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.arc(-3.5,-4,3,0,TAU);c.fill()}else{c.strokeStyle='rgba(120,128,170,.5)';c.lineWidth=1.6;c.beginPath();c.moveTo(-9,-4);c.lineTo(0,3);c.lineTo(8,-6);c.stroke()}c.restore()}}
+const LO=[['VI',1,2.66],['I',1,2.93],['II',0,3.3],['III',1,2.4],['IV',0,5.95],['V',0,.42]];
+const eclat=n=>{const h=K7.HA[n].split(',').map(Number);return[[0,.3],[0,.62],[0,1],[.42,1],[.8,1]].map(([b,k])=>'#'+h.map(v=>Math.round((v*k)*(1-b)+255*b).toString(16).padStart(2,'0')).join(''))};
+const MUET=['#0a0c1c','#161a30','#262b46','#3f4666','#6a7190'],
+ loge=(n,on)=>S7.F['loge'+n]||(S7.F['loge'+n]=LB.cacheLayer(52,52,c=>{c.fillStyle='rgba(6,6,20,.6)';c.beginPath();c.arc(26,29,21,0,TAU);c.fill();LB.joyau.serti(c,26,26,12.4,{e:7,k:1.6,T:v=>T('or7',v),v:.46,n:14,droit:1,g:0,sd:5,tons:on?eclat(n):MUET})},{k:1.6}));
+function logements(c,t,rep){for(const [n,on,a] of LO){const z=pa(a,609,0),x=z[0],y=z[1],s=z[2],p=on?.5+.2*Math.sin(t*1.3+a*3)+.5*rep(x):0;if(x<-200||x>1160)continue;if(on)LB.da.glow(c,x,y,(26+30*rep(x))*s,K7.HA[n],.5*p);c.save();c.translate(x,y);c.scale(s,s*.24);c.drawImage(loge(n,on),-26,-26,52,52);c.restore()}}
 function lune(c,t,s){/* halo derrière lui : il se découpe */lueur(c,S7.LU[0],S7.LU[1],300,.13+.02*Math.sin(t*.6),'214,220,250')}
 return{pj,init(I){K6.R.nuit=NB;Object.assign(S7.F,I);Q.salle=I.salle;Q.r=RAIS.map(lame)},rends(){for(const e of Q.r||[])LB.mem.zero(e);Q.r=null;Q.salle=null;for(const n in S7.F){LB.mem.zero(S7.F[n]);delete S7.F[n]}},fond(c,t){c.save();c.translate((SL.cx-480)*.16,0);S7.fond(c,t);lune(c,t);c.restore();c.drawImage(Q.salle,-AI,48,1300,542);logements(c,t,()=>0);voiles(c,t)},avant(c,t,pres){S7.avant(c,t);const g=c.createRadialGradient(560,250,300,560,250,760);g.addColorStop(0,'rgba(8,7,22,0)');g.addColorStop(1,'rgba(8,7,22,.55)');c.fillStyle=g;c.fillRect(-AI,-140,1300,740)},rais,cx:480}})();
 const MENU7=(()=>{const cl=u=>Math.max(0,Math.min(1,u)),

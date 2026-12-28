@@ -28,7 +28,7 @@ const inv=(p,l,q)=>{const y=(p[1]-q*SOL)/(1-q);return[p[0]-l*(SOL-y),y]};
 /* le dessin : la robe se couche depuis le sol ; la main lointaine, elle, reste sur le pupitre */
 let P=null;
 function dessine3(c,T,p,o){const h=inv([p.x,p.y],p.l,p.q);c.save();c.transform(1,0,-p.l,1-p.q,p.l*SOL,p.q*SOL);P=p;try{scribe(c,T,{...o,hand:h,qa:p.qa,slump:p.sl,tete:p.n})}finally{P=null}c.restore()}
-function loin(c){if(!P)return false;const I=q=>inv(q,P.l,P.q),T=K4.T,a=I([622,300]),b=I([630,326]);K4.poly(c,[a,[672,290],[678,331],b],T('gel',.16));K4.poly(c,[a,[672,290],[672,298],I([624,308])],T('gel',.5));K4.brise(c,[a,I([629,326])],T('or',.6),2.2);SC4.os4(c,I([628,310]),I([618,307]),4,3.6,.4);
+function loin(c){if(!P)return false;const I=q=>inv(q,P.l,P.q),T=K4.T,a=I([622,300]),b=I([630,326]);K4.poly(c,[a,[672,290],[678,331],b],T('gel',.16));K4.poly(c,[a,[672,290],[672,298],I([624,308])],T('gel',.5));K4.OR.filet(c,[a,I([629,326])],2.4,.44);SC4.os4(c,I([628,310]),I([618,307]),4,3.6,.4);
   c.save();const k=1/(1-P.q);c.transform(1,0,P.l*k,k,-P.l*k*SOL,-P.q*k*SOL);for(let i=3;i>=0;i--){const x=600+i*5.4,y=308-i*1.9;SC4.griffe(c,[x+13,y-3],[x+4,y-4],[x-1,y+6],.5+.06*i)}c.restore();return true}
 const souffle=(c,T,p,f)=>{c.save();c.translate(p.l*(SOL-250),p.q*(SOL-250));f();c.restore()};
 /* poudre de ses ailes et feuilles du pupitre : ce que le geste secoue */
