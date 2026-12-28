@@ -83,6 +83,8 @@ LV.enduit=(x,O,f,t,axe)=>{if(f>LV.part)return;const cv=x.canvas,A=toile('A').get
  /* sur le corps, des langues tombent */
  if(corps>.4)for(let i=0;i<96;i+=corps>.9?7:3){const X=X0+((i*37%96)+.7*HZ(i,21))/96*(X1-X0),v=(t*(.3+.2*HZ(i,23))+HZ(i,22))%1.25,r=4+9*HZ(i,24)*HZ(i,26)+3,m=i;if(X+20<VX||X-20>VX1)continue;langue(u=>[X+13*sin(u*7+m*1.7)+3*sin(t*1.6+m),Y0+u*(Y1-Y0)],v,.12+.16*HZ(i,25),r,CL[i%3])}
  A.globalAlpha=1;
+ /* 2 d. la lave épouse ce qu'elle couvre : le crâne, les cornes, les mâchoires et les plaques se lisent dessous, dans ses tons */
+ A.save();A.setTransform(1,0,0,1,0,0);const pose=(m,al)=>{A.globalCompositeOperation=m;A.globalAlpha=al;A.drawImage(cv,DX/QF,DY/QF,DW/QF,DH/QF,DX,DY,DW,DH)};pose('soft-light',.85);pose('color-dodge',.4);if(corps>.02)pose('soft-light',.5*corps);A.globalCompositeOperation='source-atop';A.globalAlpha=.24-.1*corps;A.fillStyle='#f08a36';A.fillRect(DX,DY,DW,DH);A.restore();A.globalCompositeOperation='source-atop';A.globalAlpha=1;
  /* 3. elle se déchire d'en haut vers le bas : fentes étirées, inégales, qui se rejoignent ; restent des lambeaux qui glissent et s'amincissent */
  if(f>0){A.globalCompositeOperation='destination-out';A.fillStyle='#000';contour(A,HO,NX,NY,GX,GY,PG,0)}
  /* 4. seulement sur lui ; puis le volume : côté lave éclairé, l'autre dans l'ombre, tirés de sa propre silhouette */
