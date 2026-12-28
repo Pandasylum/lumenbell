@@ -127,8 +127,10 @@ function lanterne(c,x,y,s,k,o){o=o||{};c.save();c.translate(x,y);c.rotate(o.a||0
   const m=(d,w,z)=>{c.strokeStyle=T('fer',z);c.lineWidth=w;c.lineCap='round';c.stroke(new Path2D(d))};m('M-10.6 -9L-8.8 12M10.6 -9L8.8 12',1.9,.2);m('M-4.9 -9L-4.2 12.400M4.9 -9L4.2 12.4',1.2,.3);m('M-10.9 -8L-9 11.6',.8,.85);
   const toit=['M-14 -8.600Q-8.6 -11.6 -6.2 -17.400H6.200Q8.6 -11.6 14 -8.600Q0 -5.6 -14 -8.600Z','M-6.8 -17Q-3 -20.6 -1.6 -26H1.600Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.400Q0 14.4 10.6 11.400L8 16.400Q0 18.8 -8 16.400Z'];
   toit.forEach((d,i)=>{const p=new Path2D(d);c.save();if(i<2&&ch>0){c.translate(0,-6.5*ch+.5*ch*Math.sin((o.t||0)*21));c.rotate(-.09*ch)}c.fillStyle=T('fer',.5);c.fill(p);c.save();c.clip(p);c.fillStyle=T('fer',.68);c.fillRect(-14,-27,10,46);c.fillStyle=T('fer',.24);c.fillRect(4.5,-27,12,46);/* fer patiné : rouille dans les creux, coups */c.fillStyle=T('rouille',.42,.42);for(const [x,y,a,b] of [[-7,-11,4,1.300],[6,-10,3.600,1.700],[2,-19,1.800,2.600],[-4,15,4.500,1.200],[5,14,3,1.500]]){c.beginPath();c.ellipse(x,y,a,b,-.3,0,TAU);c.fill()}c.fillStyle=T('fer',.92,.5);for(const [x,y,l] of [[-9,-10,3],[-3.500,-16,1.600],[-5,13.500,2.400]])c.fillRect(x,y,l,.6);c.restore();c.restore()});
-  if(ch<.05)m('M-14 -8.600Q0 -5.4 14 -8.6',1.2,.8);m('M-10.6 11.400Q0 14.4 10.6 11.4',1,.75);tore(c,.2,-29.600,2.900,3.700,1.900,.5);c.restore()}
-/* maillon et chaîne de fer */
-/* maillon et chaîne de fer */
-function chaine(c,L,s,n,v){for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),a=Math.atan2(q[1]-p[1],q[0]-p[0]),f=i%2;tore(c,p[0],p[1],s*1.05,f?s*.2:s*.62,s*.46,v||.4,{ro:a})}}
-return{arete,R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,tas,monceau,onde,courbe,grain,trait,ombre,tore,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
+  if(ch<.05)m('M-14 -8.600Q0 -5.4 14 -8.6',1.2,.8);m('M-10.6 11.400Q0 14.4 10.6 11.4',1,.75);LB.anse(c,LB.chaine(T),8.6,-11.6,-33.4,2.1,.55);c.restore()}
+/* la chaîne commune, dans le fer du C5, le long d'une courbe : n maillons */
+function chaine(c,L,s,n,v){const K=LB.chaine(T),P=K.pts(L,32);let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);K.fil(c,P,l/n/1.34,v||.4,{ep:.42})}
+/* ce qui tient une chaîne à une armure ou à une arme : une rosace rivée, et son anneau ; (x,y) : le premier maillon */
+function oeillet(c,x,y,s,v){v=v||.45;const K=LB.chaine(T),y0=y-s*.7,p=new Path2D();for(const [r,z,d] of [[1.22,.05,.1],[1.08,v*.75,0],[.8,v*1.15,-.07]]){c.fillStyle=T('fer',z);c.beginPath();for(let i=0;i<16;i++){const q=i/16*TAU,m=r*s*(i%2?.95:1);c.lineTo(x+Math.cos(q)*m+d*s,y0+Math.sin(q)*m+d*s)}c.fill()}
+  p.ellipse(x,y0+s*.45,s*.62,s*.78,0,0,TAU);K.fer(c,p,s*.36,v,0,1);const q=new Path2D();q.moveTo(x-s*.5,y0-s*.12);q.lineTo(x+s*.5,y0-s*.12);K.fer(c,q,s*.42,v*1.2,0,1)}
+return{arete,R,T,P,piece,croute,volume,bz,mel,rang,etoffe,galon,fente,depot,nappe,tas,monceau,onde,courbe,grain,trait,ombre,tore,lanterne,chaine,oeillet,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
