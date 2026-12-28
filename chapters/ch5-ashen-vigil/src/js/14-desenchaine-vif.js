@@ -22,7 +22,7 @@ function corps(c,P,t,G,pieds){const q=DZ.Q[0],b=G.br;entrer(c,P,G);
   c.save();c.translate(0,-172);c.scale(1,1-.4*P.bas);c.translate(0,172);pose(c,Q.bas);c.restore();
   DZ.hautBras(c,G.S2,G.E2,.36,1);
   c.save();pencher(c,P.rot);D(c,q.buste,Math.sin(t*.47)*1.1,b);
-  {const a=Math.sin(t*1.05)*.07-P.rot,X=-10,Y=-300+b;chaine(c,[[X,Y+4],[X,Y+10],[X-a*18,Y+20],[X-a*30,Y+30]],6,3,.6);lanterne(c,X-Math.sin(a)*72,Y+82,1.75,0,{a,t,halo:0})}
+  {const a=Math.sin(t*1.05)*.07-P.rot,X=-10,Y=-300+b;DZ.maillons(c,[[X,Y+4],[X,Y+10],[X-a*18,Y+20],[X-a*30,Y+30]],6,.6);lanterne(c,X-Math.sin(a)*72,Y+82,1.75,0,{a,t,halo:0})}
   D(c,q.ep2,-96+P.ax,-290+b+P.ay,-.16+P.ar);D(c,q.col,0,b);
   c.save();c.translate(-56+Math.sin(t*.47)*2.2+P.tx,-306+Math.sin(t*1.15-.35)*3.2+P.ty);c.rotate(P.tr-P.rot+.018*Math.sin(t*.8));c.scale(.94,.94);pose(c,q.tete);
   const cg=P.oeil*(1-Math.max(0,1-Math.abs((t%5.5)-5)/.1));for(const E of [[[-57,-37],[-42,-30],[-43,-26.5],[-56,-32]],[[-24,-29],[9,-40.5],[8,-36],[-17,-25.5]]]){const my=E.reduce((a,z)=>a+z[1],0)/4,R=E.map(z=>[z[0],my+(z[1]-my)*cg]);if(cg>.05){c.fillStyle='rgba(201,206,211,.28)';c.beginPath();R.forEach((z,i)=>i?c.lineTo(z[0]+(i>1?1:0),z[1]+(i>1?3:-3)):c.moveTo(z[0]-3,z[1]-3));c.fill()}poly(c,R,T('argent',.9))}
