@@ -38,7 +38,7 @@ filtre('N',PL);filtre('RESTES',PL.map(k=>LIEU_DE[k]));filtre('USES',PL.flatMap(k
 if(Math.max(...PL)<8){let k=src.indexOf('  F.s0=plein(');src=src.slice(0,k)+src.slice(src.indexOf('\nreturn{V,raccord',k)).replace(/^\n/,'}\n').replace(/^/,'');src=src.replace("Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);",'').replace(";Q.luneR=lune(172)",'')}
 // et, avec plusieurs phases, seulement ceux de la phase jouée (init(n)) : 1 la porte (vue aussi de l'entrée de la II), 2 le rempart, 3 la brèche (vue aussi de la fin de la II)
 if(Math.max(...PL)>=8){une('function init(){Q.aV=','function init(n){Q.aV=');une('  F.q0=plein(','  if(n<3){F.q0=plein(');une(';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});',';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
-const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','voile','S'],txt);
+const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','voile','S',...(PL.includes(14)?['coques6']:[])],txt);
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 const H=`/* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
