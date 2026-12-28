@@ -2,7 +2,7 @@
    Phare : pied en (0,0), fût ±70 à ±46, galerie à -250, beffroi ouvert, toit, flèche à -412. o = {pal:[ombre, moyen, clair], rim, jo joint, lis (rvb) l'arête, s côté de la lumière (1 droite), toit, boisJ, fer, mousse}.
    Récif : milieu du pied (x, y), demi-largeur w, hauteur h. Tout se cuit dans un calque. */
 {const {TAU,cl,lp,rn,lg}=LB.da,B=LB.da.brush,P=d=>new Path2D(d);
-const pp=p=>{const t=new Path2D();p.forEach((q,i)=>i?t.lineTo(q[0],q[1]):t.moveTo(q[0],q[1]));t.closePath();return t};
+const pp=p=>{const t=new Path2D(),[a,...L]=p;t.moveTo(...a);for(const q of L)t.lineTo(...q);t.closePath();return t};
 const poly=(c,p,col)=>{c.fillStyle=col;c.fill(pp(p))},line=(c,p,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let i=0;i<p.length;i++)i?c.lineTo(p[i][0],p[i][1]):c.moveTo(p[i][0],p[i][1]);c.stroke()},ton=LB.pierre.ton;
 LB.phare=(c,o)=>{const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),r=rn(o.seed||12),s=o.s||1,pal=o.pal,TL=s*.95,
   w=y=>70+(46-70)*(-y/250),e=y=>10*(-y/250),X=(th,y,k)=>(k||1)*w(y)*Math.sin(th),Y=(th,y)=>y-e(y)*Math.cos(th);

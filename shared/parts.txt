@@ -13,6 +13,7 @@ js/16-hero.js
 js/18-boss-diff.js
 js/19-phases.js
 js/19-tisse.js
+js/19-mains.js
 js/20-watcher.js
 js/20-saut.js
 js/20-chute.js
@@ -51,6 +52,7 @@ js/33-facade.js
 js/33-anneau.js
 js/33-chaine.js
 js/33-phare.js
+js/33-anse.js
 js/33-tour5.js
 js/33-lointains.js
 js/34-menu-scene.js
