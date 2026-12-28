@@ -31,9 +31,12 @@ LB.JEUNE=({KP,Pd,pc,tr,lin,grad,ez,nr,mixA,rgbOf,still,W,PI,clk})=>{const LIN='#
     const q=Math.max(0,Math.min(1,g)),lp=lamp==null?1:Math.max(0,Math.min(1,lamp)),A=rgbOf(col||W.lantern.idle),t=still()?0:clk(),rg=(r,s)=>c.createRadialGradient(0,4,r,0,3,s),al=(a,v)=>'rgba('+a.map(Math.round).join(',')+','+v+')';
     c.save();c.translate(x,y);c.rotate(an);
     if(lp>0){const R=24+30*q,h=rg(1,R);h.addColorStop(0,al(mixA(A,[255,214,150],.5),(.3+.24*q)*lp));h.addColorStop(.4,al(mixA(A,[255,190,110],.5),(.09+.14*q)*lp));h.addColorStop(1,'rgba(255,190,100,0)');c.fillStyle=h;c.beginPath();c.arc(0,3,R,0,6.283);c.fill()}
-    /* corde, nouée à la branche */
-    tr(c,'M-.3 -26.4Q1.2 -22 0 -17.4','#6b5140',1.9);tr(c,'M-.3 -26.4Q1.2 -22 0 -17.4',LIN,1.1);
-    c.scale(.86,.86);c.strokeStyle='#8a5f40';c.lineWidth=1.8;c.beginPath();c.arc(0,-22,2.8,0,6.283);c.stroke();
+    /* attache : une boucle de lin fait le tour de la branche (centrée en 0,-30) et retient l'anse commune ; un brin passe derrière l'anse, l'autre devant et dessous */
+    const brin=(d,k,l)=>{c.strokeStyle=k;c.lineWidth=l;c.stroke(Pd(d))};c.lineCap='butt';brin('M1.5 -29.6C1.9 -26.4 1.1 -23.6 .2 -22.5','#8f6f54',1.5);
+    LB.anse(c,FER||(FER=LB.chaine.de('#5a3d33','#a9826a')),5.4,-13.2,-23.8,1.3,.55);c.lineCap='butt';
+    for(const [k,l] of[['#8f6f54',1.9],[LIN,1.2]]){brin('M1.6 -31.5C.7 -30.2 .3 -28.8 .4 -27',k,l);brin('M-.2 -31.9C-1.7 -29.8 -1.7 -25.6 .1 -22.7',k,l)}
+    c.fillStyle='#8f6f54';c.fill(Pd('M-2.2 -27.4Q-.2 -28.6 1.7 -27.2Q1.7 -25.7 -.1 -25.5Q-2.1 -25.8 -2.2 -27.4Z'));c.fillStyle=LINC;c.fill(Pd('M-1.9 -27.4Q-.2 -28.3 1.3 -27.2Q-.2 -26.2 -1.9 -27.4Z'));c.lineCap='round';
+    c.scale(.83,.83);
     /* verre dépoli, sombre, éclairé d'en bas par la flamme */
     const v=rg(1,17),D=[58,34,40];v.addColorStop(0,al(mixA(D,mixA(A,[255,196,110],.6),(.72+.2*q)*lp),1));v.addColorStop(.5,al(mixA(D,mixA(A,[226,130,64],.7),(.42+.26*q)*lp),1));v.addColorStop(1,al(mixA(D,mixA(A,[150,70,50],.8),(.2+.2*q)*lp),1));c.fillStyle=v;c.fill(Pd('M-9 -10H9L7 11H-7Z'));
     if(lp>.05){const z=(.74+.28*q)*lp,w=Math.sin(t*9)*.9+Math.sin(t*15.7)*.4,h=1+.1*Math.sin(t*23),fl=(a,b,cc)=>{c.fillStyle=cc;c.beginPath();c.moveTo(w*b*z,10-19*h*b*z);c.bezierCurveTo(1.8*a*z,10-12*b*z,5*a*z,10-7*b*z,4*a*z,10-2*b*z);c.quadraticCurveTo(0,11.4,-4*a*z,10-2*b*z);c.bezierCurveTo(-5*a*z,10-6.4*b*z,-1.6*a*z,10-10*b*z,w*b*z,10-19*h*b*z);c.fill()};fl(1.1,1,al(mixA(A,[255,160,70],.5),.8));fl(.75,.72,al(mixA(A,[255,236,180],.7),1));fl(.38,.4,'#fffaf0')}
@@ -41,7 +44,7 @@ LB.JEUNE=({KP,Pd,pc,tr,lin,grad,ez,nr,mixA,rgbOf,still,W,PI,clk})=>{const LIN='#
     for(const [d,f] of[['M-9.6 -11H-6.6L-5 12H-7.6Z','#a87850'],['M6.6 -11H9.6L7.6 12H5Z','#5c3a30'],['M-3 -20H3L12.6 -10.4H-12.6Z','#94683f'],['M.8 -20H3L12.6 -10.4H4Z','#63422f'],['M-9.4 10.4H9.4L10.4 15H-10.4Z','#8a5f40'],['M3 10.4H9.4L10.4 15H4Z','#583a2c']]){c.fillStyle=f;c.fill(Pd(d))}
     tr(c,'M-12 -10.6H12','#e8c08a',1.1);tr(c,'M-9.2 10.6H8.8','rgba(232,192,138,.75)',.8);tr(c,'M-2.6 -19.6L-11 -11.4','rgba(232,192,138,.6)',.9);tr(c,'M-6.4 -14.6L-4.8 -18','rgba(50,24,22,.5)',.8);
     c.restore()}
-  const COURBE=[[0,58,0,46,-3.2,37,-7.4,27],[-7.4,27,-11.6,18,-14.6,6,-11.6,-5],[-11.6,-5,-9.4,-14,-4.6,-20.6,3.4,-24.6]];
+  const COURBE=[[0,58,0,46,-4,37,-9.5,27],[-9.5,27,-15.5,17,-19,5,-16.6,-6],[-16.6,-6,-14,-18,-6,-25,3.4,-25.6]];let FER;
   function hampeJ(c,sb,st,gl,col,sw,lamp){
     const a=Math.atan2(st[1]-sb[1],st[0]-sb[0]),L=Math.hypot(st[0]-sb[0],st[1]-sb[1]),lp=lamp==null?1:Math.min(1,lamp);c.save();c.translate(st[0],st[1]);c.rotate(a+PI/2);c.lineCap='round';c.lineJoin='round';
     /* bâton de novice : un seul bois, du pied au bout où pend la lanterne. Il se courbe et s'amincit ; fi, de -1 à 1, passe la courbe de l'autre côté quand le bâton se couche.
@@ -54,24 +57,26 @@ LB.JEUNE=({KP,Pd,pc,tr,lin,grad,ez,nr,mixA,rgbOf,still,W,PI,clk})=>{const LIN='#
       c.fillStyle=col;c.beginPath();const D=P(0,u);c.moveTo(D[0],D[1]);cote(u,1);const F=P(n-1,v);c.lineTo(F[0],F[1]);cote(v,0);c.closePath();c.fill()},
       bois=A=>{ruban(A,-1,1,'#8a5f40');ruban(A,-1,-.3,'#5b3a2b');ruban(A,.3,.82,'#b98957')};
     /* la fourche : le chicot d'une branche coupée, qui sort du bois */
-    bois([[-12.7*fi,5,.8],[-13.8*fi,1,1.9],[-15.6*fi,-6,1.6],[-16.4*fi,-10.4,1.5]]);c.fillStyle='#d9ac74';c.beginPath();c.ellipse(-16.5*fi,-10.6,1.6,.8,.16*fi,0,6.283);c.fill();
+    bois([[-17.2*fi,6,.8],[-18.8*fi,1,1.9],[-20.8*fi,-6,1.6],[-21.6*fi,-10.4,1.5]]);c.fillStyle='#d9ac74';c.beginPath();c.ellipse(-21.7*fi,-10.6,1.6,.8,.16*fi,0,6.283);c.fill();
     /* brindille et ses deux feuilles */
-    const X=x=>x*fi,v=still()?0:Math.sin(clk()*3.1)*.6;c.fillStyle='#5b3a2b';c.beginPath();c.moveTo(X(-9),25.4);c.quadraticCurveTo(X(-17),23,X(-20.4),13.6);c.quadraticCurveTo(X(-15.6),20,X(-9.6),21);c.fill();
+    const X=x=>x*fi,v=still()?0:Math.sin(clk()*3.1)*.6;c.fillStyle='#5b3a2b';c.beginPath();c.moveTo(X(-10.4),26);c.quadraticCurveTo(X(-20),24,X(-24.4),14.4);c.quadraticCurveTo(X(-19.4),20,X(-13),20.4);c.fill();
+    c.save();c.translate(X(-4),.8);
     for(const [d,f,n] of[[[-28,12+v,-29,3+v,-21,4+v],'#7f8f4a',[-25,9+v,-26.6,5.4+v]],[[-23,23+v,-30,23-v,-28,15-v],'#5f7440',[-24,18.6,-27.6,20.6]]]){c.fillStyle=f;c.beginPath();c.moveTo(X(-20),14);c.quadraticCurveTo(X(d[0]),d[1],X(d[2]),d[3]);c.quadraticCurveTo(X(d[4]),d[5],X(-20),14);c.fill();
-      c.strokeStyle='rgba(40,46,30,.45)';c.lineWidth=.7;c.beginPath();c.moveTo(X(-20),14);c.quadraticCurveTo(X(n[0]),n[1],X(n[2]),n[3]);c.stroke()}
+      c.strokeStyle='rgba(40,46,30,.45)';c.lineWidth=.7;c.beginPath();c.moveTo(X(-20),14);c.quadraticCurveTo(X(n[0]),n[1],X(n[2]),n[3]);c.stroke()}c.restore();
     bois(ax);
     /* écorce : nœuds et rides, sur tout le bois */
     c.strokeStyle='rgba(50,24,22,.5)';c.lineWidth=.9;c.beginPath();for(const [x,y] of[[-2.4,L-11],[-.6,L-26]]){c.moveTo(x,y-1.4);c.quadraticCurveTo(x+1.4,y+.6,x+2.8,y-.6)}for(const [q,e] of[[11,.9],[16,.7]]){const P=ax[q];c.moveTo(P[0]-1.9*e,P[1]-1.2*e);c.quadraticCurveTo(P[0]-.6*e,P[1]+.6*e,P[0]+.5*e,P[1]+.2*e)}c.stroke();
     c.fillStyle='rgba(50,24,22,.65)';c.beginPath();c.ellipse(-.4,L-34,1.1,1.9,0,0,6.283);c.fill();
-    /* deux liens de lin serrés sur le bois : à la fourche, et au bout, où se noue la corde de la lanterne. [courbe, de, à, demi-largeur, tours] */
-    for(const [n,t0,t1,w,k] of[[1,.7,.98,2.3,4],[2,.72,.9,1.9,3]]){const A=[0,.33,.67,1].map(q=>{const P=bz(COURBE[n],t0+(t1-t0)*q);return[P[0]*fi,P[1],w]});ruban(A,-1,1,LIN);ruban(A,-1,-.35,'#a8896b');ruban(A,.3,.8,'#ead7b4');
+    /* un lien de lin serré à la fourche. [courbe, de, à, demi-largeur, tours] */
+    for(const [n,t0,t1,w,k] of[[1,.66,.92,2.3,4]]){const A=[0,.33,.67,1].map(q=>{const P=bz(COURBE[n],t0+(t1-t0)*q);return[P[0]*fi,P[1],w]});ruban(A,-1,1,LIN);ruban(A,-1,-.35,'#a8896b');ruban(A,.3,.8,'#ead7b4');
       const x=A[3][0]-A[0][0],y=A[3][1]-A[0][1],l=Math.hypot(x,y)||1;c.strokeStyle=LINS;c.lineWidth=.8;c.lineCap='butt';c.beginPath();for(let q=1;q<k;q++){const e=q/k,X0=A[0][0]+x*e,Y0=A[0][1]+y*e;c.moveTo(X0+y/l*w-x/l*.7,Y0-x/l*w-y/l*.7);c.lineTo(X0-y/l*w+x/l*.7,Y0+x/l*w+y/l*.7)}c.stroke();c.lineCap='round'}
     /* prise : la bande de lin fait le tour du bois ; chaque tour est bombé et passe sur le précédent */
     const g0=L-46,g1=Math.max(54,L-100);
     if(g0>g1){c.fillStyle=LIN;c.beginPath();c.moveTo(-3.3,g0);c.lineTo(-3.3,g1);c.quadraticCurveTo(0,g1+1.4,3.3,g1-1.4);c.lineTo(3.3,g0-1.4);c.quadraticCurveTo(0,g0+1.4,-3.3,g0);c.fill();c.save();c.clip();c.fillStyle='rgba(96,62,52,.45)';c.fillRect(-3.4,g1-2,2.4,g0-g1+4);c.fillStyle='rgba(255,240,212,.5)';c.fillRect(1.2,g1-2,1.4,g0-g1+4);
       c.strokeStyle=LINS;c.lineWidth=.9;c.beginPath();for(let y=g0-4;y>g1+1;y-=6){c.moveTo(-3.4,y);c.quadraticCurveTo(.4,y+.4,3.4,y-3.4)}c.stroke();c.restore()}
     c.restore();
-    const ti=nr(a+PI/2),k=.45+.55*ez((Math.abs(ti)-.4)/.6),an=ti*k+sw*1.3,H=[st[0]+Math.sin(ti)*24,st[1]-Math.cos(ti)*24],C=[H[0]-Math.sin(an)*27,H[1]+Math.cos(an)*27];
+    /* la lanterne pend d'aplomb, où que soit le bâton ; elle se balance avec lui */
+    const ti=nr(a+PI/2),an=ti*.1+sw*1.3,H=[st[0]+Math.sin(ti)*25,st[1]-Math.cos(ti)*25],C=[H[0]-Math.sin(an)*30,H[1]+Math.cos(an)*30];
     lantJ(c,C[0],C[1],gl,col,an,lamp);return C}
   /* grand col de lin bleu, trop large : il tombe en plis sur les épaules */
   function mantJ(c,rim){pc(c,'M-22 -26C-24 -40 -11 -49 3 -49C15 -49.4 24.6 -42 25 -31C22.6 -25.4 18.6 -24.6 14.4 -26.6C9.6 -18.6 -1 -15.4 -9.6 -17.4C-17 -18.4 -21.4 -21 -22 -26Z','#3d50a8',['M-22 -27.2C-19 -22.2 -15 -20.2 -9 -19.2C-1 -17.4 8 -20.6 13.8 -28.6C18.6 -26.4 22.4 -27.4 25 -32.6C22.6 -29.4 18.6 -28.4 13.4 -30.6C8 -22.8 -1 -19.4 -8.6 -21C-15 -22 -19.4 -24 -22 -27.2Z',LIN,'M-23 -26C-23 -41 -10 -50 3 -50L5 -45C-7 -45 -15 -38 -16 -24Z','rgba(160,178,255,.4)','M12 -50L27 -49V-26L14 -27C16 -34 16 -43 12 -50Z','rgba(8,10,42,.36)','M-10 -16C-5 -25 -4 -33 -5 -41L1 -41C3 -31 1 -23 -3 -16Z','rgba(8,10,42,.32)']);
