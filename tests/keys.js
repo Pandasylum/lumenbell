@@ -24,6 +24,8 @@ const COMMON=[
   keys:{'lb-snd':'0','lb-mus':'0','lb-help':'1','db-optSnd':'0'}},
  {nom:'options lb-* prioritaires',set:{'lb-snd':'1','db-optSnd':'0','lb-mus':'0','lb-help':'0','db-optHelp':'1'},want:{snd:true,mus:false,help:false},
   keys:{'lb-snd':'1','lb-help':'0'}},
+ {nom:'niveaux par chapitre reunis',set:{'lb-ch2-musv':'40','lb-ch5-sndv':'70','lb-hub-sndv':'60'},want:{snd:true,mus:true},keys:{'lb-musv':'40','lb-sndv':'60'}},
+ {nom:'niveau garde, coupe ailleurs',set:{'lb-ch2-musv':'40','lb-mus':'0'},want:{mus:false},keys:{'lb-mus':'0'}},
 ];
 // cas propres au Chapitre I (anciennes cles eb-*)
 const CH1=[
@@ -81,9 +83,9 @@ for(const [ch,c] of [...COMMON.flatMap(c=>[['ch1',c],['ch2',c]]),...CH1.map(c=>[
 // Ecriture dans chaque chapitre : cles lb-* seulement ; puis l'autre chapitre (meme origine file://) relit le choix
 for(const [ch,other] of [['ch1','ch2'],['ch2','ch1']]){
  const c={nom:'ecriture',locale:'fr-FR',keep:true};const {ctx,pg}=await open(b,ch,c);   // keep : pas de script d'init (il viderait le stockage vu par la 2e page)
- await pg.click('#langs button[data-lang=en]');await pg.evaluate(()=>{const s=((id,v)=>{const g=document.getElementById('mGear');g.click();document.querySelector('#lbSet [data-id='+id+'] [data-v='+v+']').click();g.click()}),z=id=>{const g=document.getElementById('mGear');g.click();const i=document.querySelector('#lbSet [data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}));g.click()};z('snd');z('mus');s('help',true)});
+ await pg.evaluate(()=>document.querySelector('#lbSet [data-id=langue] [data-v=en]').click());await pg.evaluate(()=>{const s=((id,v)=>{const g=document.getElementById('mGear');g.click();document.querySelector('#lbSet [data-id='+id+'] [data-v='+v+']').click();g.click()}),z=id=>{const g=document.getElementById('mGear');g.click();const i=document.querySelector('#lbSet [data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}));g.click()};z('snd');z('mus');s('help',true)});
  const k=await pg.evaluate(()=>{const o={...localStorage};delete o.__init;return o});console.log(ch,'ecriture',JSON.stringify(k));
- if(k['lb-lang']!=='en'||k['lb-snd']!=='0'||k['lb-mus']!=='0'||k['lb-help']!=='1')errs.push(ch+' ecriture : cles lb-* non ecrites');
+ if(k['lb-lang']!=='en'||k['lb-musv']!=='0'||k['lb-sndv']!=='0'||Object.keys(k).some(x=>/-(ch\d)-(musv|sndv)$/.test(x))||k['lb-snd']!=='0'||k['lb-mus']!=='0'||k['lb-help']!=='1')errs.push(ch+' ecriture : cles lb-* non ecrites');
  if(Object.keys(k).some(x=>/^(pn|db|eb)-/.test(x)))errs.push(ch+' ecriture : ancienne cle ecrite');
  const p2=await ctx.newPage();p2.on('pageerror',e=>errs.push(other+' relecture: pageerror: '+e.message));
  await p2.goto('file://'+F[other]);

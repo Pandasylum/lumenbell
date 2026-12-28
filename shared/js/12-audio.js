@@ -200,7 +200,7 @@ LB.audio=(()=>{
     config(o){o=Object.assign({},o||{});if('teinte' in o){tei=o.teinte||null;delete o.teinte;wire()}Object.assign(lv,o);apply()},
     /* niveaux Musique et Bruitages, 0 à 100 % au pour cent près (réglage commun du hub et des chapitres : une seule valeur, lb-musv / lb-sndv ;
        lb-mus / lb-snd gardent 0 / 1 = coupé ou non, lus aussi par les anciennes sauvegardes) */
-    load(){const lvl=(k,old)=>{const v=parseInt(LB.store.get(LB.key(k+'v'),''),10);return v>=0&&v<=100?v:LB.store.get(LB.key(old),'1')==='1'?100:0};
+    load(){const lvl=(k,old)=>{const v=parseInt(LB.store.get(LB.key(k+'v'),''),10);return LB.store.get(LB.key(old),'1')!=='1'?0:v>=0&&v<=100?v:100};
       const g=parseInt(LB.store.get(LB.key('genv'),''),10);A.genV=g>=0&&g<=100?g:100;A.musV=lvl('mus','mus');A.sndV=lvl('snd','snd');A.music=A.musV>0;A.sound=A.sndV>0;apply()},
     setMasterLevel(v){A.genV=Math.min(100,Math.max(0,Math.round(+v)||0));LB.store.set(LB.key('genv'),String(A.genV));apply(true);if(A.genV)ensure()},
     setSoundLevel(v){A.sndV=Math.min(100,Math.max(0,Math.round(+v)||0));A.sound=A.sndV>0;LB.store.set(LB.key('sndv'),String(A.sndV));LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},

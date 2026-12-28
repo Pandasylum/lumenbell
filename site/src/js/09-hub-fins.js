@@ -102,20 +102,21 @@ let pe=null,peT=-1;function perles(c,par){const t=geo.towers[6],k=Math.max(W/960
 /* Briser : la lumière de la lanterne sur la pierre, blanche */
 const lanB=new WeakMap(),lanterne=l=>{let e=lanB.get(l);if(!e){e=mk(l.width,l.height);const q=e.getContext('2d');q.filter='grayscale(1) brightness(1.5)';q.drawImage(l,0,0);q.filter='none';q.globalCompositeOperation='source-atop';q.fillStyle='rgba(176,200,255,.35)';q.fillRect(0,0,l.width,l.height);lanB.set(l,e)}return e};
 function blanche(c,x,y,S){c.save();c.globalCompositeOperation='screen';glow(c,x,y,230*S,'150,176,255',.3);glow(c,x,y,110*S,'206,222,255',.6);c.restore();glow(c,x,y,46*S,'226,236,255',.7);glow(c,x,y,17*S,'255,255,255',.95)}
-/* Porter : la lumière blanche qui bat au centre, sous la cloche, comme le point du début */
-function coeur(c){const p=.5+.5*Math.sin(t_()*TAU/HUB_T.beat*.5);O(c,-272,40+10*p,'214,226,255',.5+.3*p);O(c,-272,13+3*p,'255,255,255',.9);c.fillStyle='#fff';c.beginPath();c.arc(0,-272,2.6+.5*p,0,TAU);c.fill()}
-/* Porter : il n'est plus là. Son bâton reste, appuyé contre un merlon, lanterne éteinte : sa lumière est dans la tour (Kevin, 28 déc. 2026).
-   A : {pied, mur (pied du mur sous l'appui), appui (arête du merlon), k} à l'écran ; rend le centre de la lanterne */
-let ba=null,baT=-1,baL=null;function baton(c,A){const {pied:p,mur:m,appui:a,k}=A,L=Math.hypot(a[0]-p[0],a[1]-p[1]),u=[(a[0]-p[0])/L,(a[1]-p[1])/L],q=[p[0]+u[0]*140*k,p[1]+u[1]*140*k];
+/* Porter : sa lanterne blanche, montée là-haut et pendue à la clé de l'arche, devant la cloche ; c'est elle, la lumière de la tour, et elle bat (Kevin, 28 déc. 2026). lampe : l'objet, derrière la balustrade ; coeur : ce qu'elle éclaire */
+const FER=LB.chaine.de('#3a4058','#cdd6f2'),LP={y:-272,k:.46,cle:-302},bat=()=>.5+.5*Math.sin(t_()*TAU/HUB_T.beat*.5);
+function lampe(c){const a=rm()?0:.035*Math.sin(t_()*.8),L=LP.y-LP.cle,p=bat();c.save();c.translate(0,LP.cle);c.rotate(a);O(c,L,30,'236,242,255',.75);FER.fil(c,[[0,0],[0,L-32*LP.k]],1.15,.5);c.translate(0,L);c.scale(LP.k,LP.k);LB.drawLantern(c,0,0,.25+.3*p,'#f4f8ff',0,1);c.restore()}
+function coeur(c){const p=bat();O(c,LP.y,44+12*p,'214,226,255',.3+.2*p);O(c,LP.y+1,8+3*p,'250,252,255',.55+.3*p)}
+/* Porter : il n'est plus là. Son bâton reste, appuyé contre un merlon, sans sa lanterne.
+   A : {pied, mur (pied du mur sous l'appui), appui (arête du merlon), k} à l'écran */
+let ba=null;function baton(c,A){const {pied:p,mur:m,appui:a,k}=A,L=Math.hypot(a[0]-p[0],a[1]-p[1]),u=[(a[0]-p[0])/L,(a[1]-p[1])/L],q=[p[0]+u[0]*140*k,p[1]+u[1]*140*k];
   /* ombre : large et douce au pied, serrée là où le bois touche la pierre */
   c.save();c.lineCap='butt';c.lineJoin='round';for(const [w,o,e] of[[1,1,.2],[.62,.8,.24],[.3,.55,.3]]){const d=9*k*o,z=7*k*w;poly(c,[[p[0]-d*.35-z*.4,p[1]],[p[0]-d*.35+z*.4,p[1]],[m[0]-d+z,m[1]],[a[0]+1.6*k,a[1]+1],[a[0]-2.6*k,a[1]+1],[m[0]-d-z,m[1]]],`rgba(4,6,18,${e})`)}
   c.fillStyle='rgba(4,6,18,.5)';for(const [x,y] of[[9,2.6],[5.5,1.6]]){c.beginPath();c.ellipse(p[0]-1.5*k,p[1]+.4*k,x*k,y*k,0,0,TAU);c.fill()}c.restore();
-  /* éteint, il n'a plus que la lumière de la lune : peint à part, une fois par image, puis assombri */
-  const w=100*k,h=200*k,n=Math.ceil(w*D),v=Math.ceil(h*D);if(!ba)ba=mk(1,1);if(baT!==T||ba.width!==n||ba.height!==v){baT=T;ba.width=n;ba.height=v;const b=ba.getContext('2d');b.scale(D*k,D*k);b.translate(30,190);baL=LB.watcherBaton(b,[0,0],[(q[0]-p[0])/k,(q[1]-p[1])/k],t_(),{lamp:0,sw:rm()?0:.03*Math.sin(t_()*1.1)});
+  /* il n'a plus que la lumière de la lune : peint une fois, puis assombri */
+  const w=100*k,h=200*k,n=Math.ceil(w*D),v=Math.ceil(h*D);if(!ba)ba=mk(1,1);if(ba.width!==n||ba.height!==v){ba.width=n;ba.height=v;const b=ba.getContext('2d');b.scale(D*k,D*k);b.translate(30,190);LB.watcherBaton(b,[0,0],[(q[0]-p[0])/k,(q[1]-p[1])/k],t_(),{lamp:false});
     b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='source-atop';b.fillStyle='rgba(18,24,58,.36)';b.fillRect(0,0,n,v);b.globalCompositeOperation='source-over'}
-  c.drawImage(ba,p[0]-30*k,p[1]-190*k,w,h);const r=baL;
-  /* la pierre mord un peu le fût, à l'arête */c.strokeStyle='rgba(4,6,18,.55)';c.lineWidth=1.1*k;c.beginPath();c.moveTo(a[0]-3.4*k,a[1]+.8*k);c.lineTo(a[0]+3.2*k,a[1]+.8*k);c.stroke();
-  return[p[0]+r[0]*k,p[1]+r[1]*k]}
+  c.drawImage(ba,p[0]-30*k,p[1]-190*k,w,h);
+  /* la pierre mord un peu le fût, à l'arête */c.strokeStyle='rgba(4,6,18,.55)';c.lineWidth=1.1*k;c.beginPath();c.moveTo(a[0]-3.4*k,a[1]+.8*k);c.lineTo(a[0]+3.2*k,a[1]+.8*k);c.stroke()}
 /* rend ses calques quand le hub montre autre chose */
-function libere(){for(const e of[omC,pe])if(e)e.width=0;omC=omS=pe=null;peT=-1}
-return{taille,perles,sentier,veilleurs,fanal,fendue,ombre,lanterne,blanche,baton,coeur,libere}};
+function libere(){for(const e of[omC,pe,ba])if(e)e.width=0;omC=omS=pe=ba=null;peT=-1}
+return{taille,perles,sentier,veilleurs,fanal,fendue,ombre,lanterne,blanche,baton,lampe,coeur,libere}};
