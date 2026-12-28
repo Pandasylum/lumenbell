@@ -12,6 +12,7 @@ Règles :
 - `LB.heroine()` lit le choix ; `opt.femme` 0 ou 1 l'impose pour un autre personnage (les anciens restent ce qu'ils sont) ;
 - une seule tresse, `LB.natte` ;
 - un texte ne change que s'il parle du joueur : `LB.elle`, table `LB.elle.mots` de chaque chapitre (`03-veilleuse.js`).
+- défaites du C3 et du C4 : « la Veilleuse, et garde… », « la Veilleuse et reste blanche… », parce que « Elle » pouvait la désigner (« ok ») ;
 
 ## La cape et la tresse
 
