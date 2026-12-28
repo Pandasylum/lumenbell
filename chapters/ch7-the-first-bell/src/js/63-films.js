@@ -5,7 +5,7 @@ const F7_T={nuit:'#0a0e28',
   /* l'entrée : le nom de la phase paraît à `nom` (s) ; sa dernière image met `fond` s à se fondre dans la salle, puis vient la carte */nom:12.6,fond:.9,/* le loquet, puis les gonds */porte:.7,
   /* ce que chaque plan de l'intro prépare pour la suite, une pièce toutes les `pas` s, et ce qu'il rend de celui d'avant */pas:.2,vient:[['p3'],['p3','p4'],['p4'],[],[]],fini:[[],[],[],['p3'],[]],
   images:{intro:['m6a1','m6a2','m6bf','m6br','m6c1','m6c2','m6pi','m6po','m6re','m6st'],entree:Array.from({length:25},(_,i)=>'c'+String(i).padStart(2,'0')),
-    /* les trois fins : le sommet, puis les tours et les lieux des autres chapitres */fins:['b2beff','b2clo','b2dev','b2fan','b2fond','b2sol','b2stat','f2ci','f2cl','f2ep','f2ph','f2ra','f2rb','f2rc','f4t4']}};
+    /* les trois fins : le sommet, puis les tours et les lieux des autres chapitres */fins:['b2av','b2beff','b2clo','b2dev','b2fan','b2fond','b2sol','b2stat','f2ci','f2cl','f2ep','f2ph','f2ra','f2rb','f2rc','f4t4']}};
 const FILMS7=(()=>{let D=null,IM={},veut=new Set(),la=new Set(),n=0,plan=-1,der=0;
   /* la dernière vue du hall est la première salle elle-même */const salle1=()=>IMAGES.pret(1)?C7M.CUITES[1]:null;
   function charge(g){if(veut.has(g))return;veut.add(g);const moi=n;IMAGES.brutes(F7_T.images[g].map(k=>'film-'+k)).then(o=>{if(moi!==n)return;for(const k in o)IM[k.slice(5)]=o[k];la.add(g);if(D)D.I7.pret()})}
