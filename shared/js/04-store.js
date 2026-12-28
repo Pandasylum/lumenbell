@@ -2,10 +2,8 @@
    Clés communes à la série : lb-<nom> pour les noms de COMMON ; propres à un chapitre : lb-<id>-<nom> (LB.key).
    LB.store.get lit la nouvelle clé, sinon les anciennes dans l'ordre (OLD_KEYS communes, puis celles du chapitre, puis
    les préfixes du chapitre) et recopie la première trouvée dans la nouvelle. Les anciennes clés ne sont jamais effacées ni écrites. */
-LB.COMMON=['lang','snd','mus','genv','musv','sndv','help','tuto','feats','feats-tours','feats-suite','touches','ecran','bg','shake','flash','deux','dalton'];
+LB.COMMON=['lang','snd','mus','genv','help','tuto','feats','feats-tours','feats-suite','touches','ecran','bg','shake','flash','deux','dalton'];
 LB.OLD_KEYS={'lb-lang':['pn-lang','eb-lang'],'lb-snd':['db-optSnd'],'lb-mus':['db-optMus'],'lb-help':['db-optHelp']};
-/* niveaux Musique et Bruitages : un par chapitre avant le 28 décembre 2026 ; le premier trouvé (hub, puis chapitres) devient celui de tout le jeu */
-for(const k of ['musv','sndv'])LB.OLD_KEYS['lb-'+k]=['hub','ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>'lb-'+c+'-'+k);
 LB.id='';LB.old={};LB.oldPrefix=[];
 LB.key=name=>LB.COMMON.includes(name)?'lb-'+name:'lb-'+LB.id+'-'+name;
 LB.oldKeys=k=>{const o=(LB.OLD_KEYS[k]||[]).concat(LB.old[k]||[]);

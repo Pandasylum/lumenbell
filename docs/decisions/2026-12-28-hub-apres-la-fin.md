@@ -14,7 +14,7 @@ Images de référence : `docs/planches/hub-apres-fin/`.
 - Plus de fils ni de points lumineux entre les tours dans les trois états (Kevin, 28 déc. : « on devrait simplement les enlèver »). Le Hub d'avant la fin les garde ; le film n'en a pas.
 - La lanterne du Veilleur est blanche dans les Hubs d'après la fin (Kevin, 28 déc. : « Vu qu'il a absorbé toute les couleurs »).
 - Réveiller le monde : les nuages dégagent le pied des tours où montent les habitants (Kevin, 28 déc.).
-- Volume général dans les réglages, commun à tous les chapitres ; Musique et Bruitages aussi (Kevin, 28 déc., « Un bouton de réglage de son général »).
+- Volume général dans les réglages, commun à tous les chapitres (Kevin, 28 déc., « Un bouton de réglage de son général »).
 - Tour VII fermée au public : rien de tout cela n'y est visible, et l'image des habitants n'est ni dans l'APK publié ni dans le zip itch.io.
 
 ## Écart avec la planche
