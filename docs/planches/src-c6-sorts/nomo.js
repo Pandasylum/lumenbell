@@ -52,7 +52,7 @@ const coudeP=(c,f,S_,E,Z,z)=>{if(z){c.save();c.translate(E[0],E[1]);c.scale(z,z)
   if(m>0){c.globalAlpha=g*m;pose(c,Q['cf'+f],E[0]+pl*50*Math.cos(A),E[1]+pl*50*Math.sin(A),Math.atan2(Z[1]-S_[1],Z[0]-S_[0]));const u=.4+.6*cl(pl/.15),d=pl*50+14*cl(pl/.15);pose(c,Q['pq'+f],E[0]+d*Math.cos(A),E[1]+d*Math.sin(A),A,u,1)}
   if(k>0){c.globalAlpha=g*k;for(const b of [b1,b2]){const q=((b-A)%TAU+TAU+Math.PI)%TAU-Math.PI;/* de 90 degrés, tendu, à 160, plié */pose(c,Q['lc'+f],E[0],E[1],A+Math.sign(q)*(.74+.72*Math.max(0,Math.abs(q)-1.571)))}pose(c,Q['cb'+f],E[0],E[1],A)}c.globalAlpha=g};
 function draw(c,P,t,o){o=o||{};const N=o.bl||0,q=VH.Q,Q=MO.Q,G=geo(P,t),{b,I}=G,bt=Math.sin(t*1.25),R=.5+.5*Math.sin(t*1.15),tw=P.tw||0,im=P.im||0,hy=b*.45+P.de,cri=P.cri,v=P.vol;
-  {const h=cl(P.alt/200);c.fillStyle=`rgba(5,3,10,${.6*(1-.5*h)})`;c.beginPath();c.ellipse(P.x+5+(P.p1+P.p2)*.4,GY+3,119*(1-.25*h),10,0,0,TAU);c.fill()}
+  if(!o.so){const h=cl(P.alt/200);c.fillStyle=`rgba(5,3,10,${.6*(1-.5*h)})`;c.beginPath();c.ellipse(P.x+5+(P.p1+P.p2)*.4,GY+3,119*(1-.25*h),10,0,0,TAU);c.fill()}
   c.save();c.translate(P.x,G.Y);c.scale(s,s);if(!o.nu)lueur(c,0,-230,300,.2);const haut=()=>{c.save();c.translate(0,-150+P.de);c.rotate(P.ro);c.translate(0,150)};
   const cas2=N>1?{cas:{0:.4,2:.62}}:0,cas1=N>0?{cas:N>1?{0:.62,1:.4,2:.5}:{1:.42}}:0,ouv=()=>{NO.aile(c,[-20,-286+b],{t,a:-.3+.08*bt-P.w+(N>1?.3:0),mir:-1,k:.78,far:1,dech:.7,vn:1,B:[-40,-190],tp:-P.w*.4,trou:N>0,...cas2});NO.aile(c,[40,-286+b],{t:t+.3,a:-.28+.08*Math.sin(t*1.25-.25)-P.w*(N?.75:1)+(N?.32:0),k:.82,dech:.8,vn:1,B:[60,-180],tp:-P.w*.4+(N?.15:0),trou:N>0,...cas1})};
   haut();if(P.f<.5)ouv();c.restore();

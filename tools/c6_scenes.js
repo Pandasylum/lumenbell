@@ -15,8 +15,6 @@ if(PL.includes(7))une("if(t1<COUPE[7]){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z
 if(PL.includes(10))une("if(t0<OF){film(c,[[0,1.02,520,270],[Z,1,480,270],[Z+2.6,1,480,270],[OF,1.2,640,262]],t0,2);contreUl(c,2,t0-Z,t0+3);voile(c,'#05030b',S(t0,OF-.35,OF));return}",'');
 une("[...S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}]]),Lx_(1,S6.LUMIERES_F())]","S6.restes6([[S6.PORTE_L(),{xc:740,xf:740}],[S6.GARDIENS_F(),{}],[S6.LUMIERES_F(),{}]])");
 // les deux corps qui se brisent : cuits à leur première image (préparée pendant l'ultime), vidés par libere()
-const I14=x=>{const k=src.indexOf('CEL.'+x+'=cellules(L_.'+x+','),z=src.indexOf(';',k),b=src.indexOf('L_.'+x+'=plein(');if(k<0||b<0)throw new Error('CEL.'+x);return'cellules('+src.slice(b+6,src.indexOf(';L_.',b))+src.slice(k+('CEL.'+x+'=cellules(L_.'+x).length,z)};
-if(PL.includes(14))une('const CEL={},','const CEL_={},CEL={get co(){return CEL_.co=CEL_.co||'+I14('co')+'},get rs(){return CEL_.rs=CEL_.rs||'+I14('rs')+'}},');
 if(PL.includes(14))une("Lx_(3,S6.BRECHE_J())","Object.assign(S6.BRECHE_J(),{xc:653.2,xf:653.2})");
 if(PL.includes(10))une('Lx_(2,S6.CHAINES_F())','...S6.restes6([[S6.CHAINES_F(),{xf:780}]])');// là où il s'abat, à la fin de l'ultime
 une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()&&LB.access.get('shake')){const z=1+a*2.200/540");
@@ -50,6 +48,6 @@ g.txt=g.txt.replace('return{H2,ez,S01,nuage','return{LC,H2,ez,S01,nuage');if(!g.
 fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-y-scenes.js',H+g.txt+`
 const D_={${PL.map(k=>k+':'+(+/\bd:([\d.]+)/.exec('')||0)).join(',')}};
 /* libere : ses calques rendus (le Roi et le Monstre compris si roi) ; init les refait */
-return{*init(n){MO.init();yield;RS.init();P6.init(n);yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};M6.LC.forEach(LB.mem.zero);M6.LC.length=0;${PL.includes(14)?'for(const k in CEL_){LB.mem.zero(CEL_[k].L);delete CEL_[k]}':''}for(const o of [P6.Q,D6.F])for(const k of o===D6.F?['q0','qn','q1','s0','s1','s2','t1']:Object.keys(o))if(o[k]&&o[k].getContext)LB.mem.zero(o[k]);for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1','s0','s1','s2','t1'])},draw(c,n,t,d){VIE.cine=1;c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();VIE.cine=0;D6.vign(c,.42)}}})();
+return{*init(n){MO.init();yield;RS.init();P6.init(n);yield;DY.init()},libere(roi){const vide=(o,L)=>{for(const k of L||Object.keys(o))delete o[k]};M6.LC.forEach(LB.mem.zero);M6.LC.length=0;${PL.includes(14)?'for(const k in COQ_){LB.mem.zero(COQ_[k].L);COQ_[k].Q.forEach(q=>LB.mem.zero(q.I));delete COQ_[k]}':''}for(const o of [P6.Q,D6.F])for(const k of o===D6.F?['q0','qn','q1','s0','s1','s2','t1']:Object.keys(o))if(o[k]&&o[k].getContext)LB.mem.zero(o[k]);for(const o of [P6.Q,US,LIEUX,...(roi?[RS.Q,MO.Q]:[])])vide(o);vide(D6.F,['q0','qn','q1','s0','s1','s2','t1'])},draw(c,n,t,d){VIE.cine=1;c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();VIE.cine=0;D6.vign(c,.42)}}})();
 `.replace(/const D_=.*\n/,''));
 console.log(g.txt.length,S6.join(' '));
