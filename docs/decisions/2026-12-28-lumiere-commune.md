@@ -1,6 +1,6 @@
 # Une seule lumière pour les chocs, les sons, les rayons, les lames et les ripostes
 
-État : VALIDÉ par Kevin le 28 déc. 2026 (« j'adore », sur le modèle, puis étendu à tout le jeu). Planche `docs/planches/lumiere-commune.html`. Suite de `2026-12-26-effets-communs.md`.
+État : VALIDÉ par Kevin le 28 déc. 2026 (« j'adore », sur le modèle ; puis « Nickel », à 8 h 51 UTC, sur la lumière du C1 au C7, une planche avant/après par chapitre). Planche `docs/planches/lumiere-commune.html`. Suite de `2026-12-26-effets-communs.md`.
 
 Avant : aiguilles, arcs et éventails au trait, posés par-dessus l'image sans rien éclairer.
 
