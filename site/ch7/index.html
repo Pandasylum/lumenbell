@@ -1013,7 +1013,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   let CSOL=-1.5;   
   const CN=7,CL=[17.5,17,14.5];
   function capeInit(A,sc){const p=[];for(let j=0;j<3;j++)for(let i=0;i<CN;i++){const x=A[j][0]-i*CL[j]*(.86-.2*j),y=A[j][1]+i*CL[j]*(.45+.3*j);p.push([x,Math.min(-1,y),x,Math.min(-1,y)])}return p}
-  const TISSU={g:980,air:3.5,file:.35,geste:2.9};   
+  const TISSU={g:980,air:3.5,file:.35,geste:2.9,creux:7,vague:8.5};   
   const air=(t,r,j,v)=>{const b=.92+.2*Math.sin(t*.83+.4)+.15*Math.sin(t*1.57-1.1)+.12*Math.sin(t*2.9);return[(112+72*v)*Math.max(.35,b)*(.72+.72*r)*(1+.6*r*Math.sin(t*2.7-r*3.9+j*.7)),(38+34*v)*r*(1.25+Math.sin(t*3.1-r*4.6+j*.8)+.5*Math.sin(t*5.3-r*6.4+j*1.9))]};
   let CDOS=1e9;   
   function capePas(p,A,t,v,fx,up){const h=1/60,h2=h*h,D=TISSU;
@@ -1029,9 +1029,11 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
       if(CDOS<1e9)for(let j=0;j<3;j++)for(let i=1;i<CN;i++){const q=p[j*CN+i],m=A[0][0]+CDOS+j*7;if(q[0]>m){q[0]=m;if(q[2]>m)q[2]=m}}
       for(let k=0;k<p.length;k++)if(p[k][1]>CSOL+5&&p[k][2]<=CBORD+.01&&p[k][0]>CBORD)p[k][0]=p[k][2]=CBORD;else if(p[k][1]>CSOL&&p[k][0]>CBORD){p[k][1]=CSOL;p[k][2]=p[k][0]-(p[k][0]-p[k][2])*.5}}}
   const crb=LB.crb=(c,P,first)=>{if(first)c.moveTo(P[0][0],P[0][1]);else c.lineTo(P[0][0],P[0][1]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],d=P[i+1],e=P[i+2]||d;c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}};
+  const pan3=(p,j)=>{const z=CN-1,T=still()?0:clk,O=TISSU,K=p.slice(j*CN,j*CN+CN),L=CL[j]*z,k=Math.min(1,Math.max(.25,(Math.hypot(K[z][0]-K[0][0],K[z][1]-K[0][1])/L-.72)/.2)),S=1-.22*j;return K.map((q,i)=>{if(!i)return q;const u=i/z,a=K[i-1],b=K[Math.min(z,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,
+        e=k*S*(O.creux*Math.sin(Math.PI*Math.min(1,u*1.12))+O.vague*Math.min(1,u*1.5)*Math.sin(u*8.8-T*3.1+j*.55));return[q[0]+dy/l*e,Math.min(q[1]-dx/l*e,Math.max(q[1],CSOL))]})};
   function cape(c,p,rim,dbl){
-    const R=j=>p.slice(j*CN,j*CN+CN),K0=R(0),K1=R(1),K2=R(2),z=CN-1,T=still()?0:clk,
-      mi=(A,B,k)=>A.map((a,i)=>{const q=k+(k>.05&&k<.95?.1*i/z*Math.sin(T*1.9-i*.85+k*5+(A===K0?0:2)):0);return[a[0]+(B[i][0]-a[0])*q,a[1]+(B[i][1]-a[1])*q]}),
+    const z=CN-1,T=still()?0:clk,R=j=>pan3(p,j),K0=R(0),K1=R(1),K2=R(2),
+      mi=(A,B,k0,k1=k0)=>A.map((a,i)=>{const k=k0+(k1-k0)*i/z,q=k+(k>.05&&k<.95?.1*i/z*Math.sin(T*1.9-i*.85+k*5+(A===K0?0:2)):0);return[a[0]+(B[i][0]-a[0])*q,a[1]+(B[i][1]-a[1])*q]}),
       bas=q=>{const o=[];for(let i=0;i<=10;i++){const u=i/5,A=u<1?K0:K1,B=u<1?K1:K2,k=u<1?u:u-1,a=A[z],b=B[z],a1=A[z-1],b1=B[z-1],dx=a[0]-a1[0]+(b[0]-b1[0]-a[0]+a1[0])*k,dy=a[1]-a1[1]+(b[1]-b1[1]-a[1]+a1[1])*k,l=Math.hypot(dx,dy)||1,
         e=i%10?2.2*Math.sin(u*Math.PI*.5)+2.3*Math.sin(u*Math.PI*2.5+.9+.5*Math.sin(T*1.7+u*2)):0,m=e-(q?q*(i%10?1:.92):0);o.push([a[0]+(b[0]-a[0])*k+dx/l*m,Math.min(Math.max(a[1],b[1],CSOL),a[1]+(b[1]-a[1])*k+dy/l*m)])}return o},H0=bas(0),
       form=()=>{c.beginPath();crb(c,K0,1);crb(c,H0,0);crb(c,K2.slice().reverse(),0);c.closePath()};
@@ -1041,8 +1043,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     c.fillStyle='rgba(104,124,216,.26)';c.beginPath();crb(c,K0,1);crb(c,mi(K0,K1,.42).reverse(),0);c.closePath();c.fill();
     c.lineCap='round';
     {const a=H0[0],d=H0[10];c.fillStyle=lin(c,a[0],a[1],d[0],d[1],JN?JN.ourlet:[[0,OL],[.45,'#d2a259'],[1,'#a97a41']]);c.beginPath();crb(c,bas(3.2),1);crb(c,bas(5.6).map((p,i,L)=>{const k=Math.abs(i-5)/5,b=H0[i],f=(3.2+2.4*(1-k*k*.7))/5.6;return[b[0]+(p[0]-b[0])*f,b[1]+(p[1]-b[1])*f]}).reverse(),0);c.closePath();c.fill()}
-    const pl=[[0,.36,3.6,1.1],[0,.78,5,1.3],[1,.22,4,1.1],[1,.72,3.4,.9]];
-    for(const [j,k,w,l] of pl){const A=mi(j?K1:K0,j?K2:K1,k),q=A.slice(1);c.strokeStyle='rgba(4,5,24,.5)';c.lineWidth=w;c.beginPath();crb(c,q,1);c.stroke();
+    const pl=[[0,.46,.24,1,7,3.6,1.1],[0,.4,.98,2,7,5,1.3],[1,.3,.42,1,5,3.6,1],[1,.5,.8,2,7,3.4,.9]];
+    for(const [j,k,k1,a,b,w,l] of pl){const A=mi(j?K1:K0,j?K2:K1,k,k1),q=A.slice(a,b);c.strokeStyle='rgba(4,5,24,.5)';c.lineWidth=w;c.beginPath();crb(c,q,1);c.stroke();
       c.strokeStyle=j?'rgba(92,110,196,.32)':'rgba(140,158,240,.5)';c.lineWidth=l;c.beginPath();crb(c,q.map(v=>[v[0],v[1]-w*.55]),1);c.stroke()}
     c.strokeStyle='rgba(120,138,226,.13)';c.lineWidth=5;c.beginPath();for(const [j,k,a,b] of[[0,.2,2,4],[0,.6,3,6],[1,.45,2,4]])crb(c,mi(j?K1:K0,j?K2:K1,k).slice(a,b),1);c.stroke();
     if(dbl>.01){c.fillStyle='rgba(6,7,30,'+.5*dbl+')';c.fillRect(-150,-120,300,130)}
@@ -1417,7 +1419,7 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
     [90,[[-13,-90,-20,-79,-27,-63,-37,-48,-49,-35,-61,-25,-71,-17],[-6,-89,-8,-79,-13,-62,-20,-45,-29,-30,-38,-18,-45,-7],[3,-88,7,-78,8,-62,5.5,-45,1,-29,-5,-16,-12,-5]]],
     [108,[[-15,-89,-20,-79,-28,-65,-39,-51,-52,-39,-65,-29,-76,-21],[-13,-88,-15,-79,-19,-62,-26,-45,-36,-31,-46,-18,-55,-7],[-9,-86,-11,-78,-13.5,-62,-17,-45,-21.5,-29,-28,-16,-35,-6]]]].map(k=>[k[0],k[1].flat()]);
   function capeV(c,a,m,w,fl,rim){
-    const sim=a>VO.ordre?ez((a-VO.ordre)/(VO.a1-VO.ordre)):0,e=ez((a-20)/85),B=cle(a,VC),d=ez(1-a/60),K=[0,1,2].map(j=>{const o=[];for(let i=0;i<CN;i++){const v=i/(CN-1),v2=v*v,n=(j*CN+i)*2,q=m.cp[j*CN+i],x=B[n]+[1,.5,0][j]*w*v2*d-fl*(11-3*j)*v2,y=B[n+1]-fl*(9-3*j)*v2*(1-.3*j);o.push([x+(q[0]-x)*sim,y+(q[1]-y)*sim])}return o}),
+    const sim=a>VO.ordre?ez((a-VO.ordre)/(VO.a1-VO.ordre)):0,e=ez((a-20)/85),B=cle(a,VC),d=ez(1-a/60),K=[0,1,2].map(j=>{const o=[],vu=sim?pan3(m.cp,j):null;for(let i=0;i<CN;i++){const v=i/(CN-1),v2=v*v,n=(j*CN+i)*2,q=vu?vu[i]:m.cp[j*CN+i],x=B[n]+[1,.5,0][j]*w*v2*d-fl*(11-3*j)*v2,y=B[n+1]-fl*(9-3*j)*v2*(1-.3*j);o.push([x+(q[0]-x)*sim,y+(q[1]-y)*sim])}return o}),
       z=CN-1,mi=(A,D,k)=>A.map((p,i)=>[p[0]+(D[i][0]-p[0])*k,p[1]+(D[i][1]-p[1])*k]),col=s=>s<.5?mi(K[0],K[1],s*2):mi(K[1],K[2],s*2-1),
       h1=mx(5,2,e),h2=mx(5,1,e),ourlet=(P,Q,R)=>{c.quadraticCurveTo((P[0]+Q[0])/2+5*e,(P[1]+Q[1])/2+h1,Q[0],Q[1]);c.quadraticCurveTo((R[0]+Q[0])/2+6*e,(R[1]+Q[1])/2+h2,R[0],R[1])},
       bande=(s0,s1,f)=>{c.fillStyle=f;c.beginPath();crb(c,col(s0),1);crb(c,col(s1).reverse(),0);c.closePath();c.fill()};
