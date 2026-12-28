@@ -56,4 +56,3 @@ const CH={
   if(B.scroll>B.page+1||B.canvas[1]>B.page+1||B.canvas[0]<-1)errs.push(tag+': debordement horizontal (page '+B.page+', defilement '+B.scroll+', canvas '+B.canvas+')');
   await ctx.close()}}
  console.log('errs',errs);await b.close();process.exitCode=errs.length?1:0})().catch(e=>{console.log('errs',errs.concat('exception: '+e.message));process.exit(1)});
-// essai de relance partielle
