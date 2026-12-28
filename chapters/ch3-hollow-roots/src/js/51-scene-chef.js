@@ -34,12 +34,12 @@ const lune5=u=>Math.max(lis(fen(u,S4.saut[0],S4.saut[1]))*(1-lis(fen(u,S4.saut[2
 const tete5=u=>mel(640,296,Math.pow(fen(u,...S4.front),1.35));
 const ARC5=Array.from({length:11},(_,i)=>{const x=640-i*33;let a=S4.front[0],b=S4.front[1];for(let k=0;k<22;k++){const m=(a+b)/2;tete5(m)>x?a=m:b=m}return{x,t:a,h:34+34*hz(i,91)+i*3,w:26+15*hz(i,92),e:11+i*.9+5*hz(i,93),y:GY+4+(i%3)*9}});
 const DAL5=Array.from({length:26},(_,i)=>{const z=ARC5[Math.min(10,i*11/26|0)];return{x:z.x+(hz(i,95)-.5)*46,t:z.t+.02+.05*hz(i,96),vy:-210-190*hz(i,97),vx:(hz(i,98)-.62)*120,y:GY+2+hz(i,99)*26,r:7+9*hz(i,100),s:hz(i,101)*6}});
-/* un éclat de dalle : la pierre du sol, avec sa tranche. En l'air il tourne ; à terre il est à plat, sa face vers le ciel, la tranche vers nous */
-const dalle5=(c,z,u)=>{const v=u-z.t;if(v<0)return;const T=-2*z.vy/900,b=Math.min(v,T),q=fen(v,T,T+.25),x=z.x+z.vx*b+z.vx*.08*q,y=z.y+z.vy*b+450*b*b-5*Math.sin(q*Math.PI),r=z.r,C=DV.pal(),M=DV.mix,h=n=>hz(Math.round(z.s*97),n),a=v<T?z.s+v*(z.vx>0?7:-8):(h(1)-.5)*.16,f=v<T?.45+.4*Math.abs(Math.sin(v*9+z.s)):.36,e=r*(.3+.14*h(2)),t=.2*h(3);
-  c.fillStyle='rgba(4,10,14,.45)';chemin(c,[[x-r*1.35,z.y+e+1],[x-r*.3,z.y-r*.1],[x+r*1.05,z.y+e*.4],[x+r*.8,z.y+e+2.4],[x-r*.8,z.y+e+3]]);c.fill();
-  c.save();c.translate(x,y);c.rotate(a);const k=h(4)*.5-.25,P=[[-r*(.95+.1*h(5)),r*(.35-k)*f],[-r*(.6+.25*h(6)),-r*.75*f],[r*(.3+.3*h(7)),-r*(.95-k)*f],[r,-r*(.25+k)*f],[r*(.6+.25*h(8)),r*.8*f],[-r*.25,r*(.9+.2*h(9))*f]],bas=[P[0],P[5],P[4],P[3]];
-  const S0=M(C.st[0],'#0a171d',.45),S1=M(C.st[0],C.st[1],.35),D0=M(M(C.st[1],C.sol[2],.5),C.st[0],t),D1=M(C.st[2],C.sol[0],.35);c.fillStyle=S0;chemin(c,bas.concat(bas.slice().reverse().map(p=>[p[0],p[1]+e])));c.fill();c.fillStyle=S1;chemin(c,[P[0],P[5],[P[5][0],P[5][1]+e],[P[0][0],P[0][1]+e]]);c.fill();
-  c.fillStyle=D0;chemin(c,P);c.fill();c.fillStyle=M(D0,D1,.3);chemin(c,[P[1],P[2],[r*.25,r*.05*f],[-r*.5,r*.2*f]]);c.fill();c.fillStyle=M(D0,S0,.25);chemin(c,[P[5],P[4],[r*.3,r*.3*f]]);c.fill();c.strokeStyle=M(D0,D1,.75);c.lineWidth=.8;c.beginPath();c.moveTo(P[1][0],P[1][1]);c.lineTo(P[2][0],P[2][1]);c.lineTo(P[3][0],P[3][1]);c.stroke();c.restore()};
+/* un éclat de dalle : la pierre cassée commune (LB.pierre.vole), au ton du sol. En l'air il tourne ; à terre il se pose, son ombre dessous */
+/* un ton par salle : la nuit du combat, le jour de la fin */const PI5=new Map(),pier5=()=>{const C=DV.pal();let o=PI5.get(C);if(!o)PI5.set(C,o=({pal:[DV.mix(C.st[0],'#0b1c24',.42),DV.mix(C.st[1],C.st[0],.2),DV.mix(C.st[2],C.sol[0],.42)],lis:C.rim,nuit:'8,24,32'}));return o};
+const dalle5=(c,z,u)=>{const v=u-z.t;if(v<0)return;const T=-2*z.vy/900,b=Math.min(v,T),q=fen(v,T,T+.25),x=z.x+z.vx*b+z.vx*.08*q,y=z.y+z.vy*b+450*b*b-5*Math.sin(q*Math.PI),r=z.r,h=n=>hz(Math.round(z.s*97),n),a=v<T?z.s+v*(z.vx>0?7:-8):(h(1)-.5)*.3;
+  const e=v<T?.5:1;for(const[k,o]of[[1.5,.2],[1.05,.4]]){c.fillStyle='rgba(4,10,14,'+o*e+')';c.beginPath();c.ellipse(x-r*.1*k,z.y+r*.5,r*k,r*.22*k,0,0,TAU);c.fill()}LB.pierre.vole(c,(z.s*97|0),x,y,a,r*1.15,pier5())};
+/* la racine qui file dessous : la ronce commune, au ton de sa ramure */
+const RAC5=['#0b0a08','#241c13','#463724','#74603c','#a9946a','#ded3a4'];
 /* une fente : le joint entre deux rangées de dalles qui s'ouvre, le plus proche du point voulu ; deux joints de côté cèdent avec lui. Jamais un trait à travers une dalle */
 const JO5={};
 const joints5=(x,y,w_)=>{const K=(x|0)+'_'+(y|0)+'_'+(w_|0);if(JO5[K])return JO5[K];const L=[];DV.dalles(q=>L.push(q));let b=1e9,yr=y;for(const q of L){const m=(q[2][1]+q[3][1])/2,d=Math.abs(m-y);if(Math.min(q[2][0],q[3][0])<x+w_&&Math.max(q[2][0],q[3][0])>x-w_&&d<b){b=d;yr=m}}
@@ -55,12 +55,12 @@ const charge5=u=>{const c=X;if(u<S4.front[0]-.05)return;
   for(const z of ARC5)if(u>z.t)fente5(c,z.x,z.y+3,z.w*1.05*Math.min(1,(u-z.t)/.12),1);
   ARC5.forEach((z,i)=>{const v=u-z.t;if(v<0)return;const D_=Math.min(.62,11.95-z.t+.1),h=v<.16?vif(v/.16):v<D_?1-.1*Math.sin((v-.16)*9):Math.max(0,1-lis((v-D_)/.4));if(h<=0)return;
     const P=[];for(let j=0;j<=10;j++){const q=j/10;P.push([z.x+(q-.5)*2*z.w+5*Math.sin(q*6+u*9+i)*h,z.y+8-Math.sin(q*Math.PI)*(z.h+8)*h+(i%2?1:-1)*3*Math.sin(q*9)])}
-    c.save();c.beginPath();c.rect(z.x-120,z.y-200,240,203);c.clip();RAM.rz(c,P,0,0,{w:q=>z.e*(.75+.35*Math.sin(Math.PI*q)),epi:1,pas:5,le:10,sd:i+3});c.restore()});
+    c.save();c.beginPath();c.rect(z.x-120,z.y-200,240,203);c.clip();LB.matiere.ronce(c,P,z.e*.62,{w1:z.e*.46,ton:RAC5,seed:i+3,nu2:1});c.restore()});
   DAL5.forEach(z=>dalle5(c,z,u));
   ARC5.forEach((z,i)=>{const v=u-z.t;if(v>0&&v<.7)eclats(c,z.x,z.y,v,4,['#2a1f13','#3a2c1a','#46513c'],170,500+i,z.y+6,700)});
   /* elle se cabre devant lui, plus haute que lui, hésite devant la flamme, puis plonge */
   const k=vif(fen(u,...S4.cabre))*(1-lis(fen(u,...S4.plonge)));if(k>.01){const f=lis(fen(u,12.3,12.6)),pl=lis(fen(u,...S4.plonge));for(const [dx,H,e,sd]of[[46,230,20,21],[0,330,32,7],[92,165,15,33]]){const P=[],n=14;for(let j=0;j<=n;j++){const q=j/n;P.push([330+dx+16*Math.sin(q*3.6+dx+u*2.4)*(.4+q)+k*(H*.2)*Math.sin(q*Math.PI)-k*(H*.42)*q*q*q*(1-.55*f)+30*pl*q,GY+16-H*k*Math.sin(Math.min(1,q*1.12)*1.5)+H*.3*Math.max(0,q-.72)*q*2.4*(1-f*.45)])}
-      el(322+dx,GY+8,e*2.1,6,'rgba(4,6,3,.5)');c.save();c.beginPath();c.rect(100,0,700,GY+11);c.clip();RAM.rz(c,P,0,0,{w:q=>e*(1.1-.92*q),epi:1,pas:5,le:12,sd});c.restore()}
+      c.fillStyle='rgba(4,6,3,.5)';c.beginPath();c.ellipse(322+dx,GY+8,e*2.1,6,0,0,TAU);c.fill();c.save();c.beginPath();c.rect(100,0,700,GY+11);c.clip();LB.matiere.ronce(c,P,e*.66,{w1:e*.09,ton:RAC5,seed:sd,nu2:1});c.restore()}
     fente5(c,350,GY+11,58,1.2)}};
 /* les mêmes fentes et dalles retournées, une fois la charge passée : elles restent jusqu'au bout du chapitre */
 const marques5=c=>{for(const z of ARC5)fente5(c,z.x,z.y+3,z.w*1.05,1);fente5(c,350,GY+11,58,1.2);DAL5.forEach(z=>dalle5(c,z,99))};

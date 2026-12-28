@@ -53,7 +53,7 @@ function glace(c,im,P,FO,FA){/* ce qui reste du verre : le cadre et les facettes
 const vpos=()=>({x:VPOS[0].x,y:VPOS[0].y});
 function face(t){const P=pose(t),A=VOICE_ART.s,vp=vpos(),a=P.buste,y0=-92,x0=-3,ca=Math.cos(P.tete),sa=Math.sin(P.tete),hx=x0*ca-(y0+52)*sa,hy=-52+x0*sa+(y0+52)*ca,X=hx*Math.cos(a)-(hy-40)*Math.sin(a),Y=40+hx*Math.sin(a)+(hy-40)*Math.cos(a);return{x:vp.x+P.x+X*A,y:vp.y+P.y-6+Y*A,r:P.buste+P.tete}}
 /* ---- ride et goutte dans l'eau ---- */
-function ride(x,u,r,a,y=GY+5){if(u<=0||u>=1)return;const e=1-(1-u)**2;ctx.save();for(let i=0;i<2;i++){const R=r*(e-i*.28);if(R<2)continue;ctx.globalAlpha=a*(1-u)*(i?.55:1);ctx.strokeStyle=i?'#8fd8d0':'#dffcf4';ctx.lineWidth=1.8*(1-u*.6);ctx.beginPath();ctx.ellipse(x,y,R,R*.15,0,0,TAU);ctx.stroke()}ctx.restore()}
+function ride(x,u,r,a,y=GY+5){if(u<=0||u>=1)return;const e=1-(1-u)**2;ctx.save();for(let i=0;i<2;i++){const R=r*(e-i*.28);if(R<2)continue;RPR.ride(ctx,x,y,R,u,i?'143,216,208':'223,252,244',1.25*a*(1-u)*(i?.55:1),.15,3.2)}ctx.restore()}
 /* gerbe d'eau : celle du jeu entier ; une larme ne lance que des gouttes */
 function gerbe(x,y,u,w,h,sd,petit){LB.matiere.jaillit(ctx,'mer',x,y,u,w,h*(petit?2.2:1.5),sd,1,petit)}
 const LARM=[];{let t=VZ.larmes[0],i=0;while(t<VZ.larmes[1]){LARM.push([t,i]);t+=.17+.2*hz(i,31);i++}}

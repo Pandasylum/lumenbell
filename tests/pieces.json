@@ -263,6 +263,19 @@
     "decision": "docs/decisions/2026-12-28-c7-cadre-joyaux.md"
    }
   },
+  "bronze": {
+   "nom": "Bronze des cloches",
+   "famille": "dorure",
+   "dessin": [
+    "shared/js/33-bronze.js"
+   ],
+   "image": "docs/catalogue/bronze.webp",
+   "accord": {
+    "date": "2026-12-28",
+    "mots": "le reste ok",
+    "decision": "docs/decisions/2026-12-28-bronze-commun.md"
+   }
+  },
   "poussiere-paquets": {
    "nom": "Poudre en paquets, mur de poussière",
    "famille": "poussiere",
@@ -291,6 +304,11 @@
   }
  },
  "neuves": {
+  "shared/js/29-matiere-glace.js#glacons": {
+   "date": "2026-12-28",
+   "mots": "C4/C5 ok pour moi",
+   "decision": "docs/decisions/2026-12-28-c4-scenes.md"
+  },
   "chapters/ch7-the-first-bell/src/js/62-films-dessin.js#poing": {
    "date": "2026-12-28",
    "mots": "Mieux, j'ai vu les corrections en cours, ça me va",
@@ -651,7 +669,8 @@
   "watcherVolte": "ch1 ch2 ch3 ch4 ch5 ch6",
   "laiton": "ch1 ch2 ch3",
   "baton": "ch1 ch2 ch3 ch4 ch5 ch6 ch7",
-  "joyau": "ch1 ch2 ch3 ch4 ch5 ch6"
+  "joyau": "ch1 ch2 ch3 ch4 ch5 ch6",
+  "bronze": "ch3 ch4 ch5 ch6 ch7"
  },
  "dessins": {
   "chapters/ch1-ember-bridge/src/js/22-p1-decor.js": {

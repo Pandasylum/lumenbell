@@ -16,12 +16,13 @@ A.harde=(c,u,t,HA,ghost)=>{if(u<0)return;HA.concat(HA.map((g,i)=>({x1:g.x1-260-i
 
 /* ---------- le Chef : la lune perce derrière lui ----------
    Sa ramure la cachait : ses branches cèdent sous le bras de l'esprit, le jour passe ; au coup elle éclate derrière lui, et l'éclaire jusqu'à sa chute. */
-{const T=TC.chef,M=[708,182,118],NOEUD=[[566,86],[866,96],[640,34],[796,40]];
+{const LUNE=['#20241f','#59604f','#a3a688','#dcd9b4','#f6f0d2','#fffdf0'],lueurs=(c,L,t,a,l)=>LB.matiere.gerbes(c,M[0],M[1],L,t,900,Math.min(1,a),LUNE,l);/* les rayons de la lune : la lumière commune, au ton de la lune */
+ const T=TC.chef,M=[708,182,118],NOEUD=[[566,86],[866,96],[640,34],[796,40]];
  A.chef={
  lune(c,u,t){this.faite=true;/* une fois par image : sous le voile tant que la rage tient (rageUnder), puis ici */const h=T.coups[0],tard=u>3.6,n=T.casse.filter(x=>u>=x).length,k=u<h?.13*n:1,e=u<h?0:Math.exp(-(u-h)*1.6),f=u<h?1:1-.45*sm(w(u,2.2,3.2))+.4*sm(w(u,6.4,7.2))-.7*sm(w(u,8.2,10.6));if(k*f<=0)return;
    c.save();c.globalAlpha*=f*(u<h?k:.5+.5*e)*(1-sm(w(u,3,3.6)));c.fillStyle='#f3e8bd';c.beginPath();c.arc(M[0],M[1],M[2],0,TAU);c.fill();c.fillStyle='#fffbe6';c.beginPath();c.arc(M[0]-14,M[1]-16,M[2]*.78,0,TAU);c.fill();c.fillStyle='rgba(214,196,142,.6)';for(const [x,y,r]of [[34,-30,20],[-44,22,15],[20,44,24],[-20,-60,11],[66,22,13]]){c.beginPath();c.ellipse(M[0]+x,M[1]+y,r,r*.86,.3,0,TAU);c.fill()}c.restore();
-   const L={r:760,a:[]};if(u<h){for(let i=0;i<n;i++){const q=NOEUD[i],a=Math.atan2(q[1]-M[1],q[0]-M[0]);L.a.push([a,.06,1],[a+Math.PI*.94,.035,.8])}rais(c,M[0],M[1],L,.5,'236,226,180')}
-   else{for(let i=0;i<15;i++)L.a.push([i*TAU/15+.05*Math.sin(t*.5+i*3)+.12*HZ(i,8),.05+.06*HZ(i,3),.6+.4*HZ(i,6)]);c.save();if(tard){c.beginPath();c.rect(-300,-300,1600,1200);c.arc(M[0],M[1],M[2]-2,0,TAU,true);c.clip('evenodd')}rais(c,M[0],M[1],L,(.42+.55*e)*f,'250,236,186');c.restore()}},
+   const L=[];if(u<h){for(let i=0;i<n;i++){const q=NOEUD[i],a=Math.atan2(q[1]-M[1],q[0]-M[0]);L.push(a,a+Math.PI*.94)}lueurs(c,L,t,n?.9:0,.07)}
+   else{for(let i=0;i<15;i++)L.push(i*TAU/15+.12*HZ(i,8));c.save();if(tard){c.beginPath();c.rect(-300,-300,1600,1200);c.arc(M[0],M[1],M[2]-2,0,TAU,true);c.clip('evenodd')}lueurs(c,L,t,(.6+.6*e)*f,.09);c.restore()}},
  corps(fn,u,t){if(!this.faite&&u<11)this.lune(X,u,t);const h=T.coups[0],k=u<h?.06*T.casse.filter(x=>u>=x).length:.62*(1-.62*sm(w(u,2,3.1))+.5*sm(w(u,6.4,7.2))-.75*sm(w(u,8,9.6)));const c=X;if(k<=.02){fn();return}corps(c,g=>{X=g;try{fn()}finally{X=c}},{sombre:k,nuit:'6,9,16',bord:[0,4,'#f6ecc2',cl(k*1.9)],z:[360,-20,1130,540]})}}}
 
 /* ---------- les Égarés : la voûte leur retombe dessus en feu ----------

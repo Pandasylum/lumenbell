@@ -46,10 +46,8 @@ const FONDE=(()=>{const T=FF,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,char
  function heros(c,t){const g=GEST(t),y=t>T.tir-.4&&t<T.fini+.3,x=QH[0]+g.dx;c.fillStyle='rgba(6,3,14,.4)';c.beginPath();c.ellipse(x,QH[1]+46,26,4,0,0,TAU);c.fill();const r=LB.drawWatcher(c,x,QH[1],'idle',t,{sy:1,rot:g.ro,glow:g.gl,breath:!y,body:{dy:44,s:.8},hand:[g.hx,g.hy],sa:g.sa,L:78,anim:{lean:g.le,cape:g.ca,capeUp:g.cu,vent:g.ve}});return[r.lx,r.ly]}
  /* gouttes : arrachées au corps, elles suivent leur parabole et finissent dans le lac */
  function gouttes(c,x,y,u,n,v0,seed){if(u<0||u>1.6)return;const q=k3rnd(seed);for(let i=0;i<n;i++){const a=-PI/2+(q()-.5)*2.3,v=v0*(.45+.75*q()),r=2.4+q()*4.4,px=x+(q()-.5)*90+cos(a)*v*u,vy=sin(a)*v+640*u,py=y+sin(a)*v*u+320*u*u;if(py>L+6)continue;const l=Math.min(3.4,1+Math.hypot(cos(a)*v,vy)/220),b=Math.atan2(vy,cos(a)*v);LB.matiere.flammeche(c,px,py,b+PI,r*(l+1.8),i+seed,u)}}
- /* gerbe de lave : une nappe épaisse qui se dresse en couronne, doigts ronds inégaux qui s'écartent, s'étirent et retombent */
- function gerbeL(c,x,y,u,w,h,sd,t,creux){if(u<=0||u>=1)return;const m=u<.3?1-Math.pow(1-u/.3,2.2):1-Math.pow((u-.3)/.7,1.9),N=Math.max(5,Math.round(w/15)),q=k3rnd(sd*37+5),R=[];for(let i=0;i<N;i++)R.push([q(),q(),q()]);const o=.7+.5*Math.pow(u,.6);
-  [['#b03a1c',1,0],['#e2621f',.9,3],['#ffa23c',.7,6],['#ffdf93',.42,9]].forEach(([col,k,dy])=>{const P=[[x-w*o*1.16,y+dy],[x-w*o*1.04,y+dy-h*m*.07*k]];for(let i=0;i<N;i++){const v=(i+.5)/N*2-1,[a,b,d]=R[i],hh=h*m*(.26+.84*Math.pow(a,1.25))*(1-.38*v*v)*(1-(creux||0)*(1-v*v))*k,bw=w*o/N*(.42+.42*b)*(1-.3*u)*(.55+.45*k),X1=x+v*w*o+(d-.5)*w/N*.9,l=v*w*(.1+.34*u)*(.6+d)+sin(t*7+i*2)*2,cr=y+dy-h*m*(.16+.1*d)*(1-.3*v*v)*k*(1-.6*u);P.push([X1-w*o/N*.92,cr],[X1-bw*.75+l*.35,y+dy-hh*.5],[X1-bw*.8+l*.8,y+dy-hh*.86],[X1-bw*.5+l,y+dy-hh],[X1+bw*.6+l*1.06,y+dy-hh*1.01],[X1+bw+l*.86,y+dy-hh*.84],[X1+bw*.8+l*.35,y+dy-hh*.46])}
-   P.push([x+w*o*1.04,y+dy-h*m*.07*k],[x+w*o*1.16,y+dy]);c.fillStyle=col;c.beginPath();P.forEach((p,i)=>{const n=P[(i+1)%P.length],e=[(p[0]+n[0])/2,(p[1]+n[1])/2];i?c.quadraticCurveTo(p[0],p[1],e[0],e[1]):c.moveTo(p[0],p[1])});c.lineTo(x+w*o*1.16,y+dy);c.closePath();c.fill()})}
+ /* gerbe de lave : celle de toute la Fonderie (LAVES.gerbe, 39-lave.js), des paquets lancés pour de vrai qui se soudent, s'étirent et retombent */
+ const gerbeL=(c,x,y,u,w,h,sd,t,creux)=>LAVES.gerbe(c,x,y,u,w*.8,h,sd,t,creux||0);
  /* rides de la lave autour d'un corps ou d'un choc : ovales qui s'élargissent à la surface */
  const rides=(c,x,u,k)=>{for(let i=0;i<3;i++){const v=(u-i*.22)/1.3;if(v<=0||v>=1)continue;const r=(40+230*(1-Math.pow(1-v,2)))*k;c.strokeStyle='rgba(255,236,176,'+.7*(1-v)+')';c.lineWidth=5*(1-v)+.6;c.beginPath();c.ellipse(x,L+13,r,r*.1,0,0,TAU);c.stroke()}};
  function scene(c,t){const p=pose(t),O=orig(t);p.sol=(L+4-O[1])/S;Q.bx=QB[0];Q.by=QB[1];Q.hx=QH[0];Q.hy=QH[1];
@@ -70,7 +68,7 @@ const FONDE=(()=>{const T=FF,{X,ez,cl,lerp,choc,TAU,sin,cos,mix,cadre,ailes,char
   const l=heros(c,t);
   /* 1. le rayon, tenu ; 2. la paume le reçoit et l'écarte ; elle est repoussée contre le torse */
   if(t<T.tir+.05)charge(c,l,ez(t/1),t);
-  if(t>T.tir&&t<T.fini+.16){const f=cl((t-T.tir)/.06)*(1-ez((t-T.fini+.02)/.16)),a=1-Math.pow(1-cl((t-T.tir)/(T.coup-T.tir)),1.6),km=ez((t-T.main+.14)/.16)*(1-ez((t-T.plaque-.02)/.1)),V=A(-22,-168),M=Wd(p.H),P=mix(V,[M[0]-14,M[1]-10],km),e=1+.4*ez((t-T.plaque)/.2);rayon(c,l,P,a,f,20*e+3*sin(t*50),t);X.foyer(c,l[0],l[1],9*f+3,t*3,['#ffb84a','#ffe58a','#fffbea']);if(t>T.coup)gicle(c,P,f,t,lerp(80,120,km))}
+  if(t>T.tir&&t<T.fini+.16){const f=cl((t-T.tir)/.06)*(1-ez((t-T.fini+.02)/.16)),a=1-Math.pow(1-cl((t-T.tir)/(T.coup-T.tir)),1.6),km=ez((t-T.main+.14)/.16)*(1-ez((t-T.plaque-.02)/.1)),V=A(-22,-168),M=Wd(p.H),P=mix(V,[M[0]-14,M[1]-10],km),e=1+.4*ez((t-T.plaque)/.2);rayon(c,l,P,a,f,20*e+3*sin(t*50),t);DEF.foyer(c,l,9*f+3,t);if(t>T.coup)gicle(c,P,f,t,lerp(80,120,km))}
   {const u=t-T.coup;if(u>=0&&u<1)FXN.eclats(c,co[0],co[1],u,30,['#ffe58a','#6a3a50','#ff9a35','#2c1534'],400,41,L)}
   /* 3. trois fissures : le ventre, le flanc, la racine de l'aile */
   [[B(-30,-150),-1.0,120],[A(72,-170),1.1,140],[A(-66,-240),-.75,170]].forEach(([q,a,h],i)=>jaillit(c,q,a,t-T.creve[i],h,20+i*4,50+i*9,t,L));

@@ -5,6 +5,8 @@ const eo=u=>1-Math.pow(1-cl(u),3);
 const SH=[VX+82,HY-76];
 const W_={moon:1,mx:LM.x,my:LM.y,ms:LM.s,mr:0,bites:0,crack:0,dark:0,adv:0,under:null};
 const wReset=()=>Object.assign(W_,{moon:1,mx:LM.x,my:LM.y,ms:LM.s,mr:0,bites:0,crack:0,dark:0,adv:0,under:null,vx:0,vy:0,bel:1});
+/* la roche de la lune, pour LB.pierre : les tons de sa cassure */
+const ROCLUNE={pal:['#2c6089','#8db3c6','#f6fbf0'],lis:'255,255,246',nuit:'12,34,70',poudre:['#2c6089','#477fa6','#6c9fbf','#a9cbd8','#dfecea','#fdfef6']};
 const BITES=[[-116,-34,58],[-56,-72,56],[-62,14,58]];
 /* ---------- le requin avancé : la lune dans le ventre, derrière les côtes ; grappe d'yeux ouverte ; crête de givre ; aileron allongé ---------- */
 const EYES3=[[.075,-39,4.6],[.105,-47,4],[.2,-40,5],[.225,-24,4.2],[.205,-10,3.4],[.25,-44,3.6],[.04,-24,3],[.185,-52,3]];

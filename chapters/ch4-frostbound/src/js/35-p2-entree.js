@@ -13,6 +13,13 @@ function etat(t){const eff=t>5&&t<5.6?1.3*Math.sin(t*70)*S1(t,5,.4):0,X=P.x(t)+e
 const Zc=pis([[0,2.25],[.5,2.25],[2.95,2.05],[4.2,1.95],[5.05,1.2],[5.5,1.27],[5.74,1.16,'d'],[6.7,1],[8.4,1],[8.75,1.05,'a'],[9.6,1]]),X_=pis([[0,646],[2.95,642],[4.2,636],[5.05,470],[5.5,486],[6.9,468],[9.5,480]]),Y_=pis([[0,356],[.5,350],[2.95,140],[4.2,142],[5.05,262],[9.5,270]]);
 /* sillage de la lame : le croissant entre deux instants */
 function sillage(c,t,a,b){if(t<a||t>b+.12)return;for(let k=0;k<5;k++){const u=Math.max(a,t-.028*(k+1)),v=Math.max(a,t-.028*k),p=etat(u),q=etat(v),z=(s,l)=>[s.H[0]+Math.cos(s.A)*l,s.H[1]+Math.sin(s.A)*l],m=(p.A+q.A)/2,h=[(p.H[0]+q.H[0])/2,(p.H[1]+q.H[1])/2],l=l=>[h[0]+Math.cos(m)*l,h[1]+Math.sin(m)*l],A=z(p,236),B=z(q,236),C=z(q,184+k*9),D=z(p,184+(k+1)*9);if(Math.abs(q.A-p.A)<.01)continue;c.fillStyle='rgba(206,238,246,'+.3*(1-k/5)*(1-k/5)+')';c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...l(236/Math.cos((q.A-p.A)/2)),...B);c.lineTo(...C);c.lineTo(...D);c.closePath();c.fill()}}
+/* la gangue qui lâche : ses gros morceaux s'écartent d'abord de leur vraie place, au pied et le long de la lame, puis partent en tournant ; les petits sortent des cassures juste après. d secondes depuis la rupture.
+   GANG : [x, y depuis ses pieds, éclat, taille, angle, vx, vy] */
+const GANG=[[-138,-14,2,1.9,.2,-420,-330],[-104,-30,5,1.7,-1.25,-330,-520],[-66,-16,0,2.3,-.1,-210,-420],[-52,-66,6,1.9,-1.7,-250,-640],[-22,-34,3,2,.5,-70,-600],[4,-78,4,1.6,-1.45,40,-700],[30,-20,1,2.2,.1,130,-440],[62,-44,7,1.8,-1.9,240,-560],[98,-16,2,1.8,2.9,330,-380],[132,-20,5,1.4,-1.2,430,-420]];
+function gangue(c,d){if(d<0||d>1.9)return;const M=LB.matiere,H=M.H,e=d<.12?d*d/.24:d-.06,sol=GY+6,pose=(x,y,vx,vy,g,s)=>{const Y=y+vy*e+g/2*e*e;if(Y<s)return[x+vx*e*(1-.12*e),Y,0];const T=(-vy+Math.sqrt(vy*vy+2*g*(s-y)))/g,f=e-T;return[x+vx*(T*(1-.12*T)+.22*(1-Math.exp(-5*f))),s-Math.abs(Math.sin(f*9))*16*Math.exp(-6*f),f]};
+  M.bouffee(c,'glacee',SX,GY+2,d,210,64,71,{dur:1.5});
+  for(let i=0;i<72;i++){const G=GANG[i%10],q=d-.05-.11*H(i,61);if(q<0)continue;const a=Math.atan2(G[6],G[5])+(H(i,62)-.5)*1.5,v=260+560*H(i,63),x=SX+G[0]+(H(i,64)-.5)*46,y=GY+G[1]+(H(i,65)-.5)*30,z=(.14+.52*Math.pow(H(i,66),2.6))*(1-S1(d,1.15+.3*H(i,67),.4)),X=x+Math.cos(a)*v*q*(1-.2*q);let Y=y+Math.sin(a)*v*q+450*q*q;const po=Y>sol+i%5*2;if(po)Y=sol+i%5*2;M.eclat(c,'givre',H(i,68)<.5?i%4:4+i%4,X,Y,po?.12*(i%3-1):i+q*(6+9*H(i,69))*(i%2?1:-1),z,po?.7:M.culbute(i,q,H(i,69)))}
+  GANG.forEach((G,i)=>{const[x,y,f]=pose(SX+G[0],GY+G[1],G[5],G[6],1250,sol+i%3*3),w=(i%2?1:-1)*(2.2+2*H(i,70)),k=G[3]*(1-S1(d,1.35+.03*i,.45));M.eclat(c,'givre',G[2],x,y-4*G[3],f?Math.round((G[4]+w*(e-f))/Math.PI)*Math.PI+.1*(i%3-1):G[4]+w*e,k,f?.85:1-.35*Math.abs(Math.sin(w*1.3*e)))})}
 const eclair=(c,x,y,r,a)=>{if(a>0)LB.matiere.etoile(c,x,y,r*a,8,.4,'#fffbe8')};
 return{
  heros(v,t){const o={id:1};
@@ -32,7 +39,7 @@ return{
   c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(S.H[0],S.H[1]);c.rotate(S.A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hl,S.A,el);poing(c,Q.pres,S.H,S.A,ep);
   calque(c,'gel');
   /* la glace remonte le long de la lame, puis éclate */
-  if(t<5.62||t>10.5){const px=S.H[0]+ca*((-3-S.H[1])/sa);c.save();c.translate(px,0);calque(c,'tas');c.restore();if(t<5.62)for(const [x,a,l,w,v] of [[-34,-.3,46,9,.02],[-6,.28,40,8,-.06],[-22,-.06,60,9,.08]])cristal(c,x+eps(t)*x*.02,2,a,l*(1+.06*S1(t,5.2,.4)),w,v)}
+  if(t<5.62||t>10.5){const px=S.H[0]+ca*((-3-S.H[1])/sa);c.save();c.translate(px,0);/* ses cristaux sortent de la neige, jamais posés dessus */if(t<5.62){c.translate(-px,0);for(const [x,a,l,w,v] of [[-34,-.3,46,9,.02],[-6,.28,40,8,-.06],[-22,-.06,60,9,.08]])cristal(c,x+eps(t)*x*.02,2,a,l*(1+.06*S1(t,5.2,.4)),w,v);c.translate(-25,1);calque(c,'tas');c.translate(px+25,-1)}calque(c,'tas');c.restore()}
   if(sa>.99&&t>5&&t<5.62)for(let i=0;i<3;i++){const u=S1(t,5+i*.17,.4);if(u>0)LB.fx.brisure(c,[[-22,-8-i*12],[-34+i*22,-24-i*6],[-26+i*16,-44]],u,2.2,'#f4fffb',.4)}
   /* le froid coule du heaume dès qu'il bouge */
   const f=S1(t,3.35,.6);if(f>0)for(let k=0;k<5;k++){const u=((t-3.35)*.34+k/5)%1;if((t-3.35)*.34+k/5<1&&k&&t<4.4)continue;const g=c.globalAlpha;c.globalAlpha=g*.55*f*Math.sin(u*Math.PI);LB.fx.virgule(c,n[0]-32-u*30,n[1]-18+u*u*80,8+u*18,6+u*11,2+k,4.9+k,4,k%2?'#dff6f4':'#86cfe0');c.globalAlpha=g}
@@ -40,6 +47,6 @@ return{
   const q=S1(t,7.25,.75);if(q>0&&q<1){const l=30+205*q;eclair(c,S.H[0]+ca*l,S.H[1]+sa*l,26,Math.sin(q*Math.PI))}const g=S1(t,8.8,.5);if(g>0&&g<1)eclair(c,S.H[0]+ca*238,S.H[1]+sa*238,30,Math.sin(g*Math.PI));
   c.restore();
   const h=[SX+n[0],GY+n[1]];G4.paquets(c,h[0]-6,h[1]-60,t-3.32,60,820);G4.bris(c,h[0]-22,h[1]-10,t-3.34,12,80,821,.55);G4.paquets(c,h[0]+4,h[1]-62,t-3.78,64,822);G4.paquets(c,h[0]-30,h[1]+6,t-3.84,30,831);G4.bris(c,h[0]-14,h[1]-6,t-3.8,18,110,823,.6);for(const [x,g] of [[-78,824],[-50,832],[54,833]])G4.paquets(c,SX+x,GY-280,t-4.6-(g%3)*.06,56,g);
-  SO4.eclats(c,P2G.motte[0],P2G.motte[1]-8,t-E.arrache,{n:44,v:470,s:14,seed:61,sol:VY+8,vie:1.3});for(const [x,y,s] of [[470,78,.12],[318,74,.2],[800,96,.16],[390,52,.3],[880,150,.26]])for(let k=0;k<2;k++)G4.paquets(c,x+k*22,y,t-E.arrache-s-k*.1,70,826+x+k);
+  gangue(c,t-E.arrache);for(const [x,y,s] of [[470,78,.12],[318,74,.2],[800,96,.16],[390,52,.3],[880,150,.26]])for(let k=0;k<2;k++)G4.paquets(c,x+k*22,y,t-E.arrache-s-k*.1,70,826+x+k);
   SO4.eclats(c,SX-20,GY-6,t-10.5,{n:22,v:300,s:10,seed:62,sol:VY+8,vie:1})}}})();
 return{ENT2,prepare,...GE2,PL4,arrachee,FIN2,nocturne,sol,poing:st=>[SX+st.H[0],GY+st.H[1]]}})();

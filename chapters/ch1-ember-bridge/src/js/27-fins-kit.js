@@ -38,7 +38,9 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
   return(c,M)=>{[1,-1].forEach(sd=>{const n=sd<0?'L':'R',A=M.A,r=a['w'+n],p=a['p'+n],e=v('w'+n)-corps*sd;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(sd*o.x,o.y);c.scale(sd,1);c.rotate(r+.02*sin(t*1.7+sd));const k=o.k*lerp(1,.6,Math.max(0,p));c.scale(k,k);
    COLOSSE.aileV(c,sd<0,!!o.ronge,{l1:-e*.45+.02*sin(t*1.7-.7),l2:-e*.8+.03*sin(t*1.7-1.5),pli:p,creux:.24+Math.max(-.12,Math.min(.16,e*.25)),t:t+sd});c.restore()})}}
  /* la lanterne prend la lumière : filets courbes, un foyer qui gonfle, aucune étoile */
- function charge(c,L,k,t){if(k<=0)return;X.foyer(c,L[0],L[1],5+13*k,t*3,['#ffb84a','#ffe58a','#fffbea']);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*1.9+i/7)%1;X.ruban(c,q=>L[0]+cos(a+q*1.3)*(1-q)*74,q=>L[1]+sin(a+q*1.3)*(1-q)*74,Math.max(0,v-.3),v,.5*k*sin(Math.PI*v),t*6)}}
+ /* un cœur de lumière : il éclaire ce qui l'entoure et se fond, sans bord */
+ function foyer(c,p,r,t,n){const M=LB.matiere,k=1+.05*sin(t*19)+.04*sin(t*31+1);M.eclaire(c,p[0],p[1],r*7*k,.5);M.lueur(c,p[0],p[1],r*2.6*k,n||'255,226,160',.8)}
+ function charge(c,L,k,t){if(k<=0)return;foyer(c,L,5+13*k,t);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*1.9+i/7)%1;X.ruban(c,q=>L[0]+cos(a+q*1.3)*(1-q)*74,q=>L[1]+sin(a+q*1.3)*(1-q)*74,Math.max(0,v-.3),v,.5*k*sin(Math.PI*v),t*6)}}
  /* rayon tenu : celui de tout le jeu (LB.contre.rayon) ; a de 0 à 1 longueur, f force */
  function rayon(c,A,B,a,f,w,t){if(a<=0||f<=0)return;LB.contre.rayon(c,A,[A[0]+(B[0]-A[0])*a,A[1]+(B[1]-A[1])*a],w*.42,f,t)}
  /* là où le rayon frappe : la lumière s'écrase et repart, en braises, vers la lanterne et tout autour */
@@ -54,4 +56,4 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
  const PIER=['#8a6074','#5a3950','#3a2440','#e9b59a'];
  function heurt(c,D,x,u,k,seed,sens){if(u<0||u>2)return;rouleau(c,D,x,u,k,seed,sens);if(k>1.5)rouleau(c,D,x,u-.09,k*1.25,seed+5,sens,1.5);FXN.eclats(c,x,D-3,u,Math.round(9*k),PIER,190+70*k,seed,D+6)}
  const noir=(c,v)=>{if(v>0){c.fillStyle='rgba(4,3,12,'+Math.min(1,v)+')';c.fillRect(-130,0,1220,540)}};
- return{X,ez,cl,lerp,choc,TAU,sin,cos,EB,PIER,mix,cadre,ailes,charge,rayon,gicle,jaillit,fumee,rouleau,heurt,noir}})();
+ return{X,ez,cl,lerp,choc,TAU,sin,cos,EB,PIER,mix,cadre,ailes,foyer,charge,rayon,gicle,jaillit,fumee,rouleau,heurt,noir}})();

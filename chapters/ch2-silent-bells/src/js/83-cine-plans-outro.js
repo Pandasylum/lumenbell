@@ -27,7 +27,7 @@
         /* longue ombre vers la droite */
         c.save();c.fillStyle='rgba(20,12,34,.44)';c.beginPath();c.moveTo(430,GY+4);c.lineTo(960,GY-1);c.lineTo(W+60,GY+40);c.lineTo(560,GY+34);c.closePath();c.fill();c.restore();c.drawImage(e,0,0,W,H);
         /* bord pris par le soleil, à gauche */
-        const b=document.createElement('canvas');b.width=1600;b.height=900;const v=b.getContext('2d');v.drawImage(e,0,0);v.globalCompositeOperation='destination-out';v.drawImage(e,3.4,2.2);v.globalCompositeOperation='source-in';v.fillStyle='#ffd2a0';v.fillRect(0,0,1600,900);c.globalAlpha=.9;c.drawImage(b,0,0,W,H);c.globalAlpha=1;b.width=b.height=e.width=e.height=0}},
+        const b=document.createElement('canvas');b.width=1600;b.height=900;const v=b.getContext('2d');v.drawImage(e,0,0);v.globalCompositeOperation='destination-out';v.drawImage(e,2.2,1.3);v.globalCompositeOperation='source-in';/* le soleil est bas à gauche : la lumière glisse et meurt vers la droite et vers le sol, jamais un liseré tout autour */{const l=v.createLinearGradient(520,0,1500,0);l.addColorStop(0,'rgba(255,205,150,.75)');l.addColorStop(.5,'rgba(255,180,130,.4)');l.addColorStop(1,'rgba(255,170,130,.12)');v.fillStyle=l}v.fillRect(0,0,1600,900);c.globalAlpha=.9;c.drawImage(b,0,0,W,H);c.globalAlpha=1;b.width=b.height=e.width=e.height=0}},
       avant:{dep:1.3,z:1.28,y0:400,f:(c,m)=>{const R=['#140f24','#43324e','#d0947c'];DK.recif(c,30,566,130,110,3,R,OR,-1);DK.recif(c,900,574,150,96,7,R,OR,-1);if(m>120){DK.recif(c,-140,570,120,140,33,R,OR,-1);DK.recif(c,1100,570,120,140,35,R,OR,-1)}}}}};
   /* une bague de fer autour d'un bâton : dessous sombre, dos au jour */
   function K_bague(c,x,y,a){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#241620';c.fillRect(-3.2,-1.6,6.4,3.4);c.fillStyle='#8a5a48';c.fillRect(-3,-1.5,4,2.6);c.fillStyle='#ffd8aa';c.fillRect(-2.8,-1.4,1.4,1.4);c.restore()}
@@ -36,23 +36,22 @@
   const HC='M-60 5C-46 -6 -46 -28 -38 -52Q-28 -80 0 -80Q28 -80 38 -52C46 -28 46 -6 60 5L48 4L42 19L32 3L20 6L12 -4L0 4L-10 -5L-18 8L-26 1L-34 22L-44 4Z',FEL='M20 -74L26 -58L18 -48L31 -36L24 -20L34 -6L29 4';
   function cloche(c){/* repère de clocheMuette : bord en y 5, sommet en -80 ; un corps de révolution vu d'un peu bas : chaque anneau remonte au milieu */
     const R=['#1f0e16','#7a4330','#f3ab72'],GAL=(()=>{const L=[];for(let i=0;i<=20;i++){const u=i/20,q=1-u;L.push([q*q*0+2*u*q*28+u*u*38,q*q*-80+2*u*q*-80+u*u*-52])}for(let i=1;i<=20;i++){const u=i/20,q=1-u;L.push([q*q*q*38+3*q*q*u*46+3*q*u*u*46+u*u*u*60,q*q*q*-52+3*q*q*u*-28+3*q*u*u*-6+u*u*u*5])}return L})(),W_=y=>{if(y<=-79.5)return 12;for(let i=1;i<GAL.length;i++)if(y<=GAL[i][1]){const a=GAL[i-1],b=GAL[i];return Math.max(12,lp(a[0],b[0],(y-a[1])/(b[1]-a[1]||1)))}return 60+(y-5)*.6},Y=(y,a)=>y-(3+9*cl((y+80)/85))*Math.cos(a),A=(a,y,e)=>[(W_(y)+(e||0))*Math.sin(a),Y(y,a)],
-      nu=a=>'rgba(16,6,14,'+a+')',lit=a=>'rgba(255,226,182,'+a+')',jour=a=>{const m=Math.sin(a);return cl(.1+.76*Math.pow(cl(1-Math.abs(m+.52)/.95),1.6)+(m>.8?(m-.8)*1.3:0))},r=rn(4);
+      nu=a=>'rgba(16,6,14,'+a+')',lit=a=>'rgba(255,226,182,'+a+')',jour=a=>{const m=Math.sin(a);return cl(.1+.76*Math.pow(cl(1-Math.abs(m+.52)/.95),1.6)+(m>.8?(m-.8)*1.3:0))},r=rn(4),B_={A,W:W_,jour,r,ton:k=>ton(R,k)},Z_=LB.bronze;
     /* dedans : la paroi du fond, qui s'enfonce dans le noir, et le battant */c.fillStyle=lg(c,-54,0,54,0,[[0,'#0d050b'],[.55,'#2b151b'],[.85,'#5a3028'],[1,'#1c0c14']]);c.fill(P('M-54 2Q0 -24 54 2Q0 26 -54 2Z'));
     {const K=DK.trousse(R);DK.fut(K,c,u=>[-6+2.4*u,-4+24*u],2.2,2.8,.4,7,-1,{noeud:0});const g=c.createRadialGradient(-6.6,20,1,-3,24,9.4);g.addColorStop(0,'#eeb07c');g.addColorStop(.35,'#965a40');g.addColorStop(1,'#1c0d14');c.fillStyle=g;c.beginPath();c.ellipse(-3,24,8.8,8.2,0,0,TAU);c.fill();c.fillStyle=nu(.3);for(let i=0;i<16;i++)c.fillRect(-10+14*r(),18+12*r(),.7,.6)}
     /* l'anse : trois brins fondus ensemble, ronds, scellés dans le cerveau de la cloche */
-    for(const [x0,x1,h,w,k] of[[-15,15,19,3.6,.3],[-10,12,17,3.4,.46]])for(let j=0;j<5;j++){const u=j/4;c.strokeStyle=ton(R,cl(k*(.35+1.5*u)));c.lineWidth=w*2*(1-.8*u)+.4;c.lineCap='butt';c.beginPath();c.moveTo(x0-u*1.1,-74);c.bezierCurveTo(x0-1-u*1.1,-78-h-u,x1+1-u*1.1,-78-h-u,x1-u*1.1,-74);c.stroke()}
+    for(const [x0,x1,h,w,k] of[[-15,15,19,3.6,.3],[-10,12,17,3.4,.46]])Z_.anse(c,B_.ton,x0,x1,-74,h,w,k);
     const F=P(HC);c.save();c.clip(F);
     /* le bronze : le galbe en pans fins, sa lueur rasante à gauche, un reflet froid à droite */
-    const n=54;for(let i=0;i<n;i++){const a=-1.6+3.2*i/n,b=-1.6+3.2*(i+1.25)/n,p=[];for(let y=-88;y<=28;y+=5)p.push(A(a,y,1));for(let y=28;y>=-88;y-=5)p.push(A(b,y,1));poly(c,p,ton(R,jour((a+b)/2)))}
+    Z_.pans(c,B_,-88,28);
     rect(c,-64,-90,128,120,lg(c,0,-86,0,26,[[0,lit(.2)],[.16,lit(0)],[.62,nu(0)],[1,nu(.24)]]));
     /* martelé, piqué, poli par le vent */
-    for(let i=0;i<420;i++){const a=-1.45+2.9*r(),y=-80+98*r(),p=A(a,y),k=jour(a),q=.7+1.9*r();c.save();c.translate(...p);c.scale(Math.max(.25,Math.cos(a)),1);c.fillStyle=r()<.5?ton(R,cl(k+.1+.08*r())):ton(R,cl(k-.13));c.globalAlpha=.42;c.beginPath();c.ellipse(0,0,q*1.3,q,r()*3,0,TAU);c.fill();c.restore()}
-    for(let i=0;i<260;i++){const p=A(-1.5+3*r(),-80+100*r());c.fillStyle=nu(.2+.4*r());c.fillRect(p[0],p[1],.4+.5*r(),.35+.4*r())}
+    Z_.martele(c,B_,-80,98,420,260);
     /* vert-de-gris et rouille : ils naissent sous une moulure, coulent, s'amincissent */
-    const cou=(a,y,l,col,m)=>{for(let i=0;i<m;i++){const b=a+(r()-.5)*.34,L=l*(.3+.8*r()),w=.5+1.5*r(),g=[],d=[];for(let j=0;j<=6;j++){const u=j/6,p=A(b+.02*Math.sin(u*5+i),y+L*u),z=w*(1-u*.8)*(1+.3*Math.sin(j*2+i))*Math.max(.3,Math.cos(b));g.push([p[0]-z,p[1]]);d.push([p[0]+z,p[1]])}poly(c,[...g,...d.reverse()],'rgba('+col+','+(.1+.18*r())+')')}};
-    for(const [a,y,l,m] of[[-.72,-50,26,8],[.05,-50,34,10],[.7,-50,24,7],[-.9,-12,16,8],[-.2,-12,14,6],[.4,-12,18,9],[-.4,-76,20,5]])cou(a,y,l,'106,190,166',m);for(const [a,y,l,m] of[[-.35,-50,30,8],[.42,-50,28,8],[-.6,-12,18,8],[.85,-12,16,6]])cou(a,y,l,'150,58,34',m);
+    
+    for(const [a,y,l,m] of[[-.72,-50,26,8],[.05,-50,34,10],[.7,-50,24,7],[-.9,-12,16,8],[-.2,-12,14,6],[.4,-12,18,9],[-.4,-76,20,5]])Z_.coule(c,B_,a,y,l,'106,190,166',m);for(const [a,y,l,m] of[[-.35,-50,30,8],[.42,-50,28,8],[-.6,-12,18,8],[.85,-12,16,6]])Z_.coule(c,B_,a,y,l,'150,58,34',m);
     /* moulures : un boudin rond entre deux gorges, son ombre portée dessous */
-    for(const [y,g] of[[-51,1.5],[-47.4,.7],[-12,1.7],[-7.6,.7],[2,1.3]]){const rg=d=>Array.from({length:33},(_,i)=>A(-1.56+3.12*i/32,y+d,.6)),q=(d,w,f)=>{const L=rg(d),g_=lg(c,-W_(y),0,W_(y),0,Array.from({length:15},(_,i)=>[i/14,f(Math.asin(Math.max(-1,Math.min(1,-1+i/7))))]));line(c,L,g_,w)};c.lineCap='butt';c.lineJoin='round';line(c,rg(g*1.5),nu(.42),g*2);q(0,g*2.1,a=>ton(R,cl(jour(a)*.62)));q(-g*.3,g*1.3,a=>ton(R,cl(jour(a)*.95+.06)));q(-g*.62,g*.5,a=>ton(R,cl(jour(a)*1.25+.12)));line(c,rg(-g*1.3),nu(.4),.5)}
+    for(const [y,g] of[[-51,1.5],[-47.4,.7],[-12,1.7],[-7.6,.7],[2,1.3]])Z_.moulure(c,B_,y,g);
     /* berniques, chacune un cône côtelé avec son ombre */
     const b=rn(23);for(let i=0;i<11;i++){const x=29+b()*20,y=-14+b()*17,q=1.3+b()*1.900;c.fillStyle=nu(.55);c.beginPath();c.ellipse(x+q*.4,y+q*.5,q*1.25,q*.95,0,0,TAU);c.fill();for(let j=0;j<8;j++){const a=j/8*TAU,z=a+TAU/8,m=(a+z)/2;poly(c,[[x+Math.cos(a)*q,y+Math.sin(a)*q*.8],[x+Math.cos(z)*q,y+Math.sin(z)*q*.8],[x+Math.cos(z)*q*.36,y-q*.4+Math.sin(z)*q*.28],[x+Math.cos(a)*q*.36,y-q*.4+Math.sin(a)*q*.28]],mix('#4c4248','#e8d8bc',cl(.42-.38*Math.cos(m)-.2*Math.sin(m)+.1*(j%2))))}c.fillStyle='#1c1016';c.beginPath();c.ellipse(x,y-q*.4,q*.3,q*.22,0,0,TAU);c.fill()}
     /* la fêlure : le métal s'est ouvert, large en bas, un cheveu en haut ; sa tranche gauche est à l'ombre, la droite prend le jour */
