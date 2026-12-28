@@ -8,7 +8,7 @@ const VAR=['normal','cpu','son-casse','lent'];
 (async()=>{
   const br=await chromium.launch({args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
   for(let i=0;i<N;i++){
-    const v=VAR[i%VAR.length],ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();
+    const v=VAR[i%VAR.length],ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('lb-lang','en'));
     p.on('pageerror',e=>{if(v!=='son-casse')errs.push(i+' '+v+' pageerror '+String(e).slice(0,160))});
     if(v==='son-casse')await p.addInitScript(()=>{const A=function(){throw new Error('audio')};window.AudioContext=A;window.webkitAudioContext=A;
       if(window.OfflineAudioContext)window.OfflineAudioContext=A});
@@ -29,7 +29,7 @@ const VAR=['normal','cpu','son-casse','lent'];
     await ctx.close();
   }
   // Script du hub interrompu avant la fin (getContext echoue en haut du script) : le bouton est visible des le chargement et son clic masque l'ecran de demarrage
-  {const ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();
+  {const ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('lb-lang','en'));
     await p.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=function(){throw new Error('script coupe')}});
     try{await p.goto(URL,{waitUntil:'domcontentloaded'});
       await p.waitForSelector('#gateBtn',{state:'visible',timeout:15000});

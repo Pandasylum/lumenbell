@@ -29,6 +29,7 @@ const PROBE=()=>{const A=window.AudioContext;window.__ac=[];if(A){const W=functi
  window.__probe=()=>({ac:window.__ac.length,state:window.__ac.map(c=>c.state),lis,iv:iv.size,bell})};
 async function page(b,tag,keys,blocked){const ctx=await b.newContext({viewport:{width:1280,height:720},locale:'fr-FR'});if(blocked)await ctx.addInitScript(BLOCKED);await ctx.addInitScript(PROBE);
  if(keys)await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');for(const x in k)localStorage.setItem(x,k[x])}},keys);
+ await ctx.addInitScript(()=>{if(!localStorage.getItem('lb-hub-lit'))localStorage.setItem('lb-hub-lit','[]')});   // déjà venu : pas d'écran de langue
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+': console: '+m.text())});return{ctx,pg}}
 // geste = vrai appui dans CETTE page (l'activation de Chromium, elle, survit a une navigation sur le meme site et aux evaluate de Playwright)
 const BLOCKED=()=>{const A=window.AudioContext;if(!A)return;let g=false;for(const ev of ['pointerdown','keydown'])window.addEventListener(ev,()=>{g=true},true);const act=()=>g;

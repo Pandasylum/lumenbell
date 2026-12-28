@@ -19,7 +19,7 @@
 //    fond ni de cloche synthetises), cloche de chaque tour a sa vitesse (1 / 0,841 / 0,749) et a son passe-bas ; plein ecran absent (hub et chapitres).
 // 4. tailles 375x667, 390x844, 844x390 (tactile), 1280x720, 1920x1080 : zones tactiles >= 48 px, rien hors de l'ecran, pas de
 //    defilement, les tours ne chevauchent ni le titre ni le bas ; titre sur le meme axe vertical que la figure (ecart <= 2 px) ; version
-//    dans le coin bas droit a la hauteur des langues ; carte d'entree (petite, a cote de la tour : dessous, dessus ou sur un cote) : dans
+//    dans le coin bas droit a la hauteur du Tutoriel ; carte d'entree (petite, a cote de la tour : dessous, dessus ou sur un cote) : dans
 //    l'ecran, pour chacune des six tours son rectangle ne recouvre la zone d'aucune tour ni du centre, la pointe est sur la carte, tour
 //    choisie marquee, toucher une autre tour deplace la carte, fond ou Echap la ferme ; rotation en cours de route.
 //    Les six tours : le hub n'a que trois chapitres ; une copie temporaire du hub (HUB_CH a six entrees, tours toutes ouvertes) sert
@@ -55,7 +55,7 @@ async function settle(ctx,fn,arg,tag){const w=await ctx.newPage();try{await w.go
  catch(e){errs.push((tag||'')+': ecriture localStorage non validee : '+e.message.split('\n')[0])}finally{await w.close()}}
 async function open(b,o){o=o||{};const ctx=await b.newContext({viewport:o.vp||{width:1280,height:720},locale:o.lang==='en'?'en-US':'fr-FR',reducedMotion:o.reduced?'reduce':'no-preference',hasTouch:!!o.touch,isMobile:!!o.touch});
  await ctx.addInitScript(PROBE);
- if(o.block)await ctx.addInitScript(BLOCK);else await ctx.addInitScript(SEED,o.keys||{});
+ if(o.block)await ctx.addInitScript(BLOCK);else await ctx.addInitScript(SEED,{...(o.neuf?{}:{'lb-hub-lit':'[]'}),...(o.keys||{})});   // tours fêtées écrites : un joueur déjà venu (sinon : écran de langue, section 1b)
  if(o.lit)await ctx.addInitScript(v=>{if(/\.html$/.test(location.pathname)&&!localStorage.getItem('__l')){localStorage.setItem('__l','1');localStorage.setItem('lb-hub-lit',v)}},o.lit);
  const pg=await ctx.newPage(),tag=o.tag||'';
  pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+': console: '+m.text())});
@@ -95,10 +95,20 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   T.forEach((t,i)=>{const closed=want[i]==='closed';check(t.dis===closed&&(closed?t.hid==='true'&&!t.label:!!t.label&&!t.hid),nm+' : tour '+t.n+' desactivee / libelle '+JSON.stringify(t))});
   check(!SECRET.test(await secret(pg)),nm+' : mot interdit');
   console.log(nm.padEnd(30),T.map(t=>t.st).join(' '));await ctx.close()}
+ // 1b. tout premier lancement : la langue d'abord, une seule fois ; celle de l'appareil est déjà choisie (bouton plein, focus) ; doigt, clavier, manette ; EN/FR ensuite dans les réglages
+ {const vu=pg=>pg.evaluate(()=>{const v=e=>e.getClientRects().length>0,B=[...document.querySelectorAll('#gateLang button')];return[v(document.getElementById('gateBtn')),B.map(x=>v(x)?x.textContent+(x.classList.contains('ghost')?'':'*'):'').join(),document.activeElement.dataset.l||'',localStorage.getItem('lb-lang')||'',document.getElementById('gate').hidden,document.documentElement.lang].join(' ')});
+  const joue={doigt:async(pg,l)=>pg.tap('#gateLang [data-l='+l+']'),clavier:async(pg,l,d)=>{if(l!==d)await pg.keyboard.press('ArrowLeft');await pg.keyboard.press('Enter')},
+   manette:async(pg,l,d)=>{const app=async i=>{await pg.evaluate(i=>{window.__pad.buttons[i].pressed=true},i);await pg.waitForTimeout(80);await pg.evaluate(i=>{window.__pad.buttons[i].pressed=false},i);await pg.waitForTimeout(80)};if(l!==d)await app(l==='en'?14:15);await app(0)}};
+  for(const [how,d,l] of [['doigt','fr','en'],['clavier','en','fr'],['clavier','fr','fr'],['manette','fr','en'],['manette','en','en']]){const tag='premier lancement '+how+' '+d+' > '+l,{ctx,pg}=await open(b,{neuf:1,lang:d,tag,touch:how==='doigt',vp:how==='doigt'?{width:390,height:844}:null});
+   if(how==='manette'){await ctx.addInitScript(()=>{window.__pad={buttons:Array.from({length:17},()=>({pressed:false})),axes:[0,0]};navigator.getGamepads=()=>[window.__pad]});await pg.reload();await pg.waitForTimeout(300);await pg.evaluate(()=>window.dispatchEvent(new Event('gamepadconnected')))}
+   const a=await vu(pg);check(a==='false '+(d==='fr'?'English,Français*':'English*,Français')+' '+d+'  false '+d,tag+' : ecran de langue '+a);
+   await joue[how](pg,l,d);await pg.waitForTimeout(300);const z=await pg.evaluate(()=>[localStorage.getItem('lb-lang'),document.getElementById('gate').hidden,document.documentElement.lang,document.getElementById('tutoLbl').textContent,document.activeElement.dataset.n].join());check(z===[l,true,l,l==='fr'?'Tutoriel':'Tutorial',1].join(),tag+' : apres le choix '+z);
+   await settle(ctx,l=>localStorage.getItem('lb-lang')===l,l,tag);await pg.reload();await pg.waitForTimeout(200);const c=await vu(pg);check(/^true , /.test(c),tag+' : redemandee '+c);console.log(tag.padEnd(36),'ok');await ctx.close()}
+  for(const [nm,k] of [['une langue',{'lb-lang':'en'}],['une partie',{'lb-ch1-end':'1'}],['ancienne partie',{'eb-end':'1'}],['un reglage',{'lb-mus':'0'}]]){const {ctx,pg}=await open(b,{neuf:1,keys:k,tag:nm});const c=await vu(pg);check(/^true , /.test(c),nm+' : ecran de langue montre '+c);await ctx.close()}}
  // 2. interaction, FR et EN, I et II termines
  for(const lang of ['fr','en']){const tag='interaction '+lang,{ctx,pg}=await open(b,{keys:{'lb-ch1-end':'1','lb-ch2-end':'1'},lang,tag});
   const F=lang==='fr';
-  check(await pg.evaluate(()=>!document.getElementById('gate').hidden&&document.querySelectorAll('#gate button').length===1),tag+' : ecran de demarrage a un seul bouton');
+  check(await pg.evaluate(()=>!document.getElementById('gate').hidden&&[...document.querySelectorAll('#gate button')].filter(x=>x.getClientRects().length).length===1),tag+' : ecran de demarrage a un seul bouton');
   check((await pg.textContent('#gateBtn'))===(F?'Commencer':'Start'),tag+' : bouton de demarrage');
   await pg.click('#gateBtn');await pg.waitForTimeout(150);
   check(await focusN(pg)===1,tag+' : focus apres Commencer sur la tour I ('+await focusN(pg)+')');
@@ -176,7 +186,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
  // 3a. cadres « A · Estampe » (LB.FRAME_CSS, sans copie) et polices Alegreya, sans capitales forcees ; carte : --lis du chapitre
  {const tag='cadres',{ctx,pg}=await open(b,{tag,keys:{'lb-ch1-end':'1'},lit:'[1]'});await pg.click('#gateBtn');await pg.waitForTimeout(100);await pg.click('.tw[data-n="2"]');await pg.waitForTimeout(100);
   const F=await pg.evaluate(()=>{const cs=(s,p)=>{const e=document.querySelector(s);return e?getComputedStyle(e,p):null},clip=s=>{const c=cs(s,'::before');return!!c&&c.clipPath!=='none'};
-   return{frame:!!document.getElementById('lbFrame'),clips:['#langs button','#tutoBtn','#hcard','#hcGo','#gateBtn'].map(clip),lis:getComputedStyle(document.getElementById('hcard')).getPropertyValue('--lis').trim(),
+   return{frame:!!document.getElementById('lbFrame'),clips:['.hsrow[data-id=langue] button','#tutoBtn','#hcard','#hcGo','#gateBtn'].map(clip),lis:getComputedStyle(document.getElementById('hcard')).getPropertyValue('--lis').trim(),
     root:['--lis','--matter','--ink','--night','--acc'].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim()),
     font:[getComputedStyle(document.getElementById('brand')).fontFamily,getComputedStyle(document.body).fontFamily],
     upper:[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).textTransform==='uppercase').map(e=>e.id||e.className)}});
@@ -194,12 +204,12 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.click('#setBtn');await pg.waitForTimeout(80);
   const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].filter(r=>r.getClientRects().length).map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Accessibilité ›','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Music 100 %','Sound effects 100 %','Play sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Accessibility ›','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
+  const W=F?['Langue EN FR','Volume général 100 %','Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Accessibilité ›','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Language EN FR','Master volume 100 %','Music 100 %','Sound effects 100 %','Play sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Accessibility ›','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
   await pg.evaluate(()=>{for(const id of ['mus','snd']){const i=document.querySelector('.hsrow[data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}))}});await pg.waitForTimeout(50);
   const K=await pg.evaluate(()=>({mus:localStorage.getItem('lb-mus'),snd:localStorage.getItem('lb-snd'),mo:localStorage.getItem('lb-pref-motion'),pr:[...document.querySelectorAll('.hsrow [aria-pressed=true]')].filter(b=>b.getClientRects().length).map(b=>b.dataset.v).join(' ')}));
-  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr==='false',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
+  check(K.mus==='0'&&K.snd==='0'&&K.mo===null&&K.pr===lang+' false',tag+' : reglages ecrits et appliques, aucune cle de mouvement '+JSON.stringify(K));
   await pg.keyboard.press('Escape');await pg.waitForTimeout(50);check(await pg.evaluate(()=>document.getElementById('hset').hidden&&document.activeElement.id==='setBtn'),tag+' : Echap ferme les reglages');
   // dans les chapitres : son et musique relus
   await settle(ctx,()=>localStorage.getItem('lb-mus')==='0'&&localStorage.getItem('lb-snd')==='0',null,tag);
@@ -213,7 +223,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const {ctx,pg}=await open(b,{tag,keys:Object.assign({},KEEP,GONE)});await pg.click('#gateBtn');await pg.waitForTimeout(100);
   const ks=()=>pg.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o});
   const n0=Object.keys(await ks()).length;
-  await pg.click('#setBtn');await pg.waitForTimeout(50);const hb=await pg.locator('#hs-reset').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
+  await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.locator('#hs-reset').scrollIntoViewIfNeeded();const hb=await pg.locator('#hs-reset').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
   await pg.click('#hs-reset');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : un clic n\'efface rien');
   await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(1000);const mid=await pg.evaluate(()=>+getComputedStyle(document.getElementById('hs-reset')).getPropertyValue('--p'));
   await pg.mouse.up();await pg.waitForTimeout(1300);
@@ -237,7 +247,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const rows=await pg.evaluate(()=>[...document.querySelectorAll('#hsRows .hsrow')].map(r=>r.dataset.id).join(' '));
   check(/reset resetFeats$/.test(rows),tag+' : le bouton suit « Réinitialiser la progression » : '+rows);
   check((await pg.textContent('#hs-resetFeats b'))==='Réinitialiser les hauts faits',tag+' : libelle FR');
-  const hb=await pg.locator('#hs-resetFeats').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
+  await pg.locator('#hs-resetFeats').scrollIntoViewIfNeeded();const hb=await pg.locator('#hs-resetFeats').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
   await pg.click('#hs-resetFeats');await pg.waitForTimeout(100);check(await nGot()===2,tag+' : un clic n\'efface rien');
   await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(1000);await pg.mouse.up();await pg.waitForTimeout(300);check(await nGot()===2,tag+' : relache avant 2 s : rien d\'efface');
   await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(2300);await pg.mouse.up();await pg.waitForTimeout(150);
@@ -261,21 +271,21 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   check(bl.length===1&&near(bl[0].rate,1)&&A.flt.some(f=>f[0]==='lowpass'&&f[1]===12000),'son : cloche de la tour I '+JSON.stringify([bl,A.flt]));
   await pg.click('.tw[data-n="2"]');await pg.waitForTimeout(300);A=await pg.evaluate(()=>({src:window.__src,flt:window.__flt.map(f=>[f.type,f.frequency.value])}));
   const b2=A.src.filter(s=>!s.loop&&s.dur>5);check(b2.length===2&&near(b2[1].rate,.841)&&A.flt.some(f=>f[0]==='lowpass'&&f[1]===3200),'son : cloche de la tour II '+JSON.stringify([b2,A.flt]));
-  const n0=A.src.length;await pg.click('#langs button[data-lang="en"]');await pg.waitForTimeout(200);A=await pg.evaluate(()=>window.__src);
+  await pg.click('#setBtn');await pg.waitForTimeout(200);const n0=await pg.evaluate(()=>window.__src.length);await pg.click('.hsrow[data-id=langue] [data-v=en]');await pg.waitForTimeout(200);A=await pg.evaluate(()=>window.__src);
   check(A.length===n0+1&&A[n0].dur<.5,'son : bouton '+JSON.stringify(A.slice(n0)));
   console.log('son'.padEnd(36),'musique',mus&&mus.dur.toFixed(2)+'s','| vent',wind&&wind.dur.toFixed(2)+'s','| cloches',bl.concat(b2.slice(1)).map(s=>s.rate).join(' '));await ctx.close()}
  // 4. tailles, rotation
  const SZ=[[375,667,true],[390,844,true],[844,390,true],[1280,720,false],[1920,1080,false]];
  const geo=pg=>pg.evaluate(()=>{const r=e=>{const q=e.getBoundingClientRect();return[q.left,q.top,q.width,q.height]},vis=e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getClientRects().length>0;
   const W=innerWidth,H=innerHeight,out=[],small=[],ov=[];
-  const ctl=[...document.querySelectorAll('.tw:not(:disabled),#langs button,#setBtn,#hcGo,#gateBtn')].filter(vis);
+  const ctl=[...document.querySelectorAll('.tw:not(:disabled),#setBtn,#hcGo,#gateBtn')].filter(vis);
   for(const e of ctl){const q=r(e);if(q[2]<48||q[3]<48)small.push((e.id||'tw'+e.dataset.n)+' '+q.map(Math.round))}
   for(const e of [...ctl,...document.querySelectorAll('.tw,#brand,.hfoot,#ver,#hcard,#core,#setBtn')].filter(vis)){const q=r(e);if(q[0]<-.5||q[1]<-.5||q[0]+q[2]>W+.5||q[1]+q[3]>H+.5)out.push((e.id||e.className)+' '+q.map(Math.round))}
   const hb=document.getElementById('brand').getBoundingClientRect(),fb=document.querySelector('.hfoot').getBoundingClientRect();
   const aff=document.documentElement.classList.contains('affiche');   // grand écran : titre seul en haut à gauche, à côté des tours et non au-dessus
   for(const d of document.querySelectorAll('.tw')){const q=d.getBoundingClientRect();if(q.top<hb.bottom&&(!aff||q.left<hb.right&&q.right>hb.left)||q.bottom>fb.top)ov.push('tour '+d.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
-  // version au coin bas droit, a la hauteur des langues
-  const vr=document.getElementById('ver').getBoundingClientRect(),lg=document.getElementById('langs').getBoundingClientRect();
+  // version au coin bas droit, a la hauteur du Tutoriel
+  const vr=document.getElementById('ver').getBoundingClientRect(),lg=document.getElementById('tutoBtn').getBoundingClientRect();
   const ver=[W-vr.right,Math.abs((vr.top+vr.bottom)/2-(lg.top+lg.bottom)/2)];
   // meme axe vertical : le titre (texte seul, sans l'espace de lettre apres la derniere lettre) et la figure (son centre, celui du point central)
   const rg=document.createRange();rg.selectNodeContents(document.getElementById('brand'));const tr=rg.getBoundingClientRect(),ls=parseFloat(getComputedStyle(document.getElementById('brand')).letterSpacing)||0,
