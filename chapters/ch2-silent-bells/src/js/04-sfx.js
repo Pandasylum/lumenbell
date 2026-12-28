@@ -13,7 +13,7 @@ const GUARD_SND={hum:{vol:.3,rate:.4918,in:.15,out:.1}};
 const SND_MAX={'voix-rage':1.6,'ancien-rage':1.6,'phare-rage':1.6,'sansfond-rage':1.8,'voix-cri':.9,fade:.12};
 const SFX_MASTER=.7,SND_GAP={def:.08,step:.15,clank:.1,bellSoft:.08,glints:.3,wailEcho:.15};
 const SND_FX={
-  block:[['bloquer',.5],['veilleur-blocage',.3]],dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:[['encaisser',.55],['veilleur-touche',.4]],
+  block:LB.SON_HERO.arret,dodge:[['esquiver',.5],['veilleur-esquive',.28]],hurt:LB.SON_HERO.touche,
   fool:[['scintille',.38,1.2]],thud:[['impact',.77]],squelch:[['eclabousse',.4]],toll:[['glas-court',.5]],
   charge:[['charge',.35]],bolt:[['foudre',.8]],snap:[['garde-claque',.6]],shatter:[['bouclier-brise',.5]],shield:[['veilleur-blocage',.48]],
   counter:[['riposte',.5]],ko:[['sourd-profond',.5]],win:[['victoire',.5]],

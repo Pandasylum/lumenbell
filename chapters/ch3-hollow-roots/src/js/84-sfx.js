@@ -12,7 +12,7 @@ const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,merge:.8,sol:.3,slap:.2};
 const SND_FX={
   /* le Veilleur (commun) */
-  block:[['bloquer',.5],['veilleur-blocage',.3]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.43]],
+  block:LB.SON_HERO.arret,hurt:LB.SON_HERO.touche,raise:[['veilleur-blocage',.43]],
   charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.57,1.5]],
   /* le vortex du tenir (phase III, planche c3-tenir-vortex) : son souffle quand il naît, puis la boule pleine se fend et crépite (le signal du relâcher, pour l'oreille) */
   vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.38,1.7],['clochette',.45,1.5]],tapCue:[['etincelle',.48,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],

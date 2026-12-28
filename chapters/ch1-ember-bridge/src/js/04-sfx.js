@@ -86,10 +86,10 @@ function cry(n,m,d,dl){
 const clampM=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* Veilleur / Veilleure : mêmes sons. */
 function sBlockUp(){snd('veilleur-blocage')}
-function sBlock(){snd('bloquer');snd('veilleur-blocage',.6)}
+function sBlock(){for(const[n,v]of LB.SON_HERO.arret)snd(n,v/SFX[n].v)}
 function sDodgeUp(){snd('veilleur-esquive')}
 function sDodge(){snd('esquiver');snd('veilleur-esquive',.6)}
-function sHurt(){snd('encaisser');snd('veilleur-touche')}
+function sHurt(){for(const[n,v]of LB.SON_HERO.touche)snd(n,v/SFX[n].v)}
 function tombe(){LB.feats.lost(1,R?3:Q?2:1)}   /* le son de la chute est commun : LB.chute */
 function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
