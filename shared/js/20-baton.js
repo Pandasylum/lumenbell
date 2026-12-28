@@ -25,23 +25,23 @@ const ARC=(()=>{const P=[[0,54.5],[0,52.2]],B=[[0,50,0,37,-20,34,-20.6,10],[-20.
  /* racine, pointe, flanc du dehors, flanc du dedans */FEU=[[-20.1,20,-27.4,7,-28,18,-21.6,11],[-20.4,-6,-26,-20,-29,-10,-20.4,-15],[-10.3,36,-25,33,-20,41,-17,29.6],[-11.6,-30,-9,-42.6,-17,-37.4,-7,-36.4]];
 const q2=(a,b,d,u)=>{const v=1-u;return v*v*a+2*v*u*b+u*u*d};
 const crosse=note_=>{const c=note_;
-  bande(c,-1,1,()=>.03,.42);bande(c,-1,1,()=>.5,0);
-  bande(c,-1,-.42,(a,i)=>.26+.34*Math.max(0,-a.nx*-.35+a.ny*.94)+.12*coup(i,3));   /* le dos : la lune ne le touche qu'en haut */
-  bande(c,-.42,.3,(a,i)=>.56+.22*coup(i,5));
-  bande(c,.3,1,(a,i)=>.68+.16*coup(i,7))},
- jour=c=>{bande(c,.42,1,(a,i)=>bruit(Math.floor(i/1.9),11)<.3?null:.86+.14*bruit(i>>1,13));   /* le bord que la lanterne éclaire, rongé */
-  bande(c,-.42,-.2,(a,i)=>bruit(Math.floor(i/2.3),17)<.62?null:.78)},
+  bande(c,-1,1,()=>.03,.42);bande(c,-1,1,()=>.5,0,1);
+  bande(c,-1,-.42,(a,i)=>.2*Math.round((.26+.34*Math.max(0,-a.nx*-.35+a.ny*.94)+.12*coup(i,3))*5),0,1);   /* le dos : la lune ne le touche qu'en haut */
+  bande(c,-.42,.3,(a,i)=>.56+.22*coup(i,5),0,1);
+  bande(c,.3,1,(a,i)=>.68+.16*coup(i,7),0,1);
+  /* le pied, dans la même note : il coiffe la barre, qui s'arrête juste au-dessus */collier(c,53,3.6,4.3,-1)},
+ jour=c=>{bande(c,.42,1,(a,i)=>bruit(Math.floor(i/1.9),11)<.3?null:.86+.14*bruit(i>>1,13),0,1);   /* le bord que la lanterne éclaire, rongé */
+  bande(c,-.42,-.2,(a,i)=>bruit(Math.floor(i/2.3),17)<.62?null:.78,0,1)},
  feuilles=c=>{for(const [x,y,X,Y,a,b,d,e] of FEU){const m=(a+d)/2,n=(b+e)/2,D=`M${x} ${y}Q${a} ${b} ${X} ${Y}Q${d} ${e} ${x} ${y}Z`;c.strokeStyle=T(.12);c.lineWidth=1.2;c.stroke(D);c.fillStyle=T(.72);c.fill(D);
     /* pliée sur sa nervure : un versant dans l'ombre, l'autre au jour */plein(c,.5,`M${x} ${y}Q${a} ${b} ${X} ${Y}Q${m} ${n} ${x} ${y}Z`)}
   for(const [x,y,X,Y,a,b,d,e] of FEU){const m=(a+d)/2,n=(b+e)/2,tr=(p,q,k0,k1,v,l)=>{c.strokeStyle=T(v);c.lineWidth=l;c.beginPath();for(let i=0;i<=5;i++){const u=lp(k0,k1,i/5);c[i?'lineTo':'moveTo'](q2(x,p,X,u),q2(y,q,Y,u))}c.stroke()};
-    tr(m,n,.12,.86,.1,.6);tr(d,e,.3,.62,.92,.7);tr(d,e,.7,.92,.92,.7);tr(a,b,.5,.8,.62,.6)}},
+    tr(m,n,.12,.86,.1,.6);tr(d,e,.3,.62,.92,.7);tr(d,e,.7,.92,.92,.7)}},
  /* la feuille est soudée sous un lien qui serre la crosse */liens=c=>{for(const [x,y] of FEU){let k=0;ARC.forEach((p,i)=>{if(Math.hypot(p.x-x,p.y-y)<Math.hypot(ARC[k].x-x,ARC[k].y-y))k=i});k=Math.min(k,ARC.length-3);const n=(u,v,g)=>bande(c,u,v,()=>g,0,k,k+2);n(-1.3,1.3,.2);const L=(u,v,g)=>{const a=ARC[k],b=ARC[k+2],P=(q,w)=>{const x=lp(a.x,b.x,q),y=lp(a.y,b.y,q),m=lp(a.nx,b.nx,q),z=lp(a.ny,b.ny,q),h=a.h*w;return[x+m*h,y+z*h]};c.fillStyle=T(g);c.beginPath();c.moveTo(...P(.1,u));c.lineTo(...P(.8,u));c.lineTo(...P(.8,v));c.lineTo(...P(.1,v));c.closePath();c.fill()};L(-1.22,-.4,.4);L(-.4,.4,.7);L(.4,1.22,.9)}};
 /* ---- un collier forgé : cinq pans autour de la hampe, un bord au jour, son ombre dessous ---- */
 const PANS=[[-1,-.72,.2],[-.72,-.2,.4],[-.2,.42,.7],[.42,.8,.5],[.8,1,.24]],
  /* m : -1, le jour de l'autre côté */collier=(c,y,h,w,m)=>{m=m||1;const r=(a,b,y0,y1,v)=>{c.fillStyle=T(v);c.beginPath();c.moveTo(a,y0);c.lineTo(b,y0);c.lineTo(b,y1);c.lineTo(a,y1);c.closePath();c.fill()};r(-w-.3,w+.3,y-.35,y+h+.55,.03);
-  for(const [a,b,v] of PANS)r(a*w*m,b*w*m+.04*m,y,y+h,v);r(-.12*w*m,.5*w*m,y,y+h*.3,.95);r(-w,w,y+h*.78,y+h,.12)},
- /* le pied : la barre s'évase et coiffe le bois ; sa lèvre et sa goupille, d'une seule pièce avec elle */
- douille=c=>{collier(c,53,3.6,4.3,-1);plein(c,.2,'M-1.1 48.9L.2 48.4L1.4 49.2L1.3 50.6L0 51.2L-1.2 50.4Z');plein(c,.8,'M-.8 49L.2 48.7L.9 49.3L.7 50.2L-.2 50.5L-.9 50Z')},
+  for(const [a,b,v] of PANS)r(a*w*m,b*w*m+.04*m,y,y+h*.8,v);r(-.12*w*m,.5*w*m,y,y+h*.3,.95)},
+ /* la goupille du pied, posée avec les liens : par-dessus la barre */goupille=c=>{plein(c,.2,'M-1.1 48.9L.2 48.4L1.4 49.2L1.3 50.6L0 51.2L-1.2 50.4Z');plein(c,.7,'M-.8 49L.2 48.7L.9 49.3L.7 50.2L-.2 50.5L-.9 50Z')},
  FU=new Map(),fut=(c,L)=>{const k=Math.round(L*4);let f=FU.get(k);if(!f){if(FU.size>60)FU.clear();const l=k/4;FU.set(k,f=note(q=>{if(l>112)collier(q,l-47,3,4);collier(q,l-12,3,3.8);
    /* le talon : une pointe à trois pans, usée au bout */plein(q,.03,`M-3.8 ${l-9}H3.8L2.7 ${l-2.8}L0 ${l+2}L-2.7 ${l-2.8}Z`);plein(q,.24,`M-3.4 ${l-9}H-1L-.6 ${l-2.6}L0 ${l+1.6}L-2.4 ${l-3}Z`);plein(q,.58,`M-1 ${l-9}H1.6L1 ${l-3}L0 ${l+1.6}L-.6 ${l-2.6}Z`);plein(q,.4,`M1.6 ${l-9}H3.4L2.4 ${l-3}L0 ${l+1.6}L1 ${l-3}Z`);plein(q,.95,`M.3 ${l-9}H1.5L1.2 ${l-5.6}H.5Z`)}))}rejoue(c,f)};
 /* ---- la monture : un toit à pans, un faîte martelé, un socle ; mêmes contours qu'avant ---- */
@@ -56,6 +56,6 @@ const toit=c=>{plein(c,.03,'M-14.4 -8.3Q-9 -11.6 -6.8 -17.2Q-3.4 -20.6 -2 -26.2H
   plein(c,.24,'M-3 17.4H3L1.4 20.4H-1.4Z')},
  cloche=c=>{plein(c,.03,'M-4.2 10C-4 1.2 4 1.2 4.2 10L6.5 13.3H-6.5Z');plein(c,.6,'M-3.8 10C-3.6 1.6 3.6 1.6 3.8 10L6 12.8H-6Z');plein(c,.22,'M-3.8 10C-3.7 6 -2.4 4 -1.4 3.8Q-2.2 7 -2.2 10L-3.4 12.8H-6Z');plein(c,.36,'M3.8 10C3.7 6 2.6 4.2 1.8 3.9Q2.5 7 2.5 10L4 12.8H6Z');
   plein(c,.92,'M.2 4.6L1.1 4.8L1.4 7.2L.5 7.2ZM.6 8L1.5 8L1.6 9.4L.7 9.4ZM-.4 11.4H2.6L3 12.4H-.4Z');c.strokeStyle=T(.12);c.lineWidth=.7;c.beginPath();c.moveTo(-3.9,10);c.lineTo(3.9,10);c.stroke()};
-return{crosse(c,l){rejoue(c,fait('crosse',crosse));const a=c.globalAlpha;c.globalAlpha=a*(.35+.65*(l==null?1:cl(l)));rejoue(c,fait('jour',jour));c.globalAlpha=a;rejoue(c,fait('douille',douille));rejoue(c,fait('feuilles',feuilles));rejoue(c,fait('liens',liens))},
+return{crosse(c,l){rejoue(c,fait('crosse',crosse));const a=c.globalAlpha;c.globalAlpha=a*(.35+.65*(l==null?1:cl(l)));rejoue(c,fait('jour',jour));c.globalAlpha=a;rejoue(c,fait('feuilles',feuilles));rejoue(c,fait('liens',q=>{liens(q);goupille(q)}))},
  fut,toit:c=>rejoue(c,fait('toit',toit)),cloche:c=>rejoue(c,fait('cloche',cloche)),
  tour(c,f,w){f();if(w>.004){c.save();c.globalAlpha*=w;c.scale(-1,1);f();c.restore()}}}})();
