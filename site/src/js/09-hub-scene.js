@@ -265,8 +265,10 @@ function eau(c,x,y,s,n,f){if(f<=.01)return;c.save();c.translate(x,y);c.scale(s,s
     c.globalAlpha=al*cl(f*1.8);c.fillStyle=col;c.beginPath();for(let i=0;i<=N;i++){const v=i/N*len;c.lineTo(px(v)-q(v),py(v))}for(let i=N;i>=0;i--){const v=i/N*len;c.lineTo(px(v)+q(v),py(v))}c.closePath();c.fill()};
   for(const [a,w,ph] of [[-1.12,2.6,.1],[-.72,3.2,.5],[-.3,4.4,.9],[.1,5,.3],[.5,4,.7],[.9,2.8,.2],[1.2,2.2,.6]]){const l=.95+.05*Math.sin(ph*17+T*.9);brin(a,w*(.8+.4*f),ph,1,EAU[0],.55);brin(a,w*.8,ph+.1,l,EAU[1],.95);brin(a-.05,w*.42,ph+.3,l*.94,EAU[2],.9);brin(a+.03,w*.16,ph+.6,l*.8,EAU[3],1)}c.globalAlpha=cl(f*1.8);
   for(let i=0;i<9;i++){const u=(T*.8+i*.37)%1,a=(i/8-.5)*2.4;c.globalAlpha=(1-u)*f;c.fillStyle=i%3?EAU[2]:EAU[3];c.beginPath();c.ellipse(Math.sin(a)*30+Math.sin(i*5)*8*u,8-Math.sin(u*Math.PI)*9,1.5+u*3.4,1+u*1.6,0,0,TAU);c.fill()}c.restore()}
+/* les deux bouts d'un fil, au bord des embases (rayon 27), jamais au milieu des tours ; xa, xb : leur place à l'image */
+const bouts=(a,b,xa,xb)=>{const x0=xa+(xb<xa?-1:1)*27*a.s,x1=xb+(x0<xb?-1:1)*27*b.s;return[x0,a.y-6*a.s,x1,b.y-6*b.s]};
 /* fils entre les tours : une chaîne de lumière ; éteinte, un simple trait pâle */
-function fils(c,pos,ds){for(let i=0;i<6;i++){const j=(i+1)%6,a=geo.towers[i],b=geo.towers[j],on=shown[a.n]==='done'&&LB.CH_COL[a.n]&&!vfxHold(a.n);if(ds!==(Math.min(a.depth,b.depth)<.2))continue;const A=pos(i),Z=pos(j),X0=A[0],Y0=a.y-6*a.s,X1=Z[0],Y1=b.y-6*b.s,mxx=(X0+X1)/2,my=(Y0+Y1)/2+16*geo.cen.u;
+function fils(c,pos,ds){for(let i=0;i<6;i++){const j=(i+1)%6,a=geo.towers[i],b=geo.towers[j],on=shown[a.n]==='done'&&LB.CH_COL[a.n]&&!vfxHold(a.n);if(ds!==(Math.min(a.depth,b.depth)<.2))continue;const A=pos(i),Z=pos(j),[X0,Y0,X1,Y1]=bouts(a,b,A[0],Z[0]),mxx=(X0+X1)/2,my=(Y0+Y1)/2+16*geo.cen.u;
     c.strokeStyle=on?css(LB.CH_COL[a.n],.75):'rgba(214,224,250,.16)';c.lineWidth=on?1.7:1.1;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(mxx,my,X1,Y1);c.stroke();
     if(on&&!rm()){for(let k=0;k<3;k++){const v=(T*.05+k/3)%1,q=1-v;c.fillStyle=css(mx(LB.CH_COL[a.n],'#fff8e0',.6),Math.sin(v*Math.PI)*.9);c.beginPath();c.arc(q*q*X0+2*q*v*mxx+v*v*X1,q*q*Y0+2*q*v*my+v*v*Y1,1.9*geo.cen.u,0,TAU);c.fill()}}}}
 function build(){ciel();mer();tours();rempart();sprites();
@@ -334,4 +336,4 @@ function peint(){
   vfxTop()}
 /* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
 function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
-return{draw,cote,amas,bancN,monts}})();   /* amas, bancN : nuages, repris par la cour d'entraînement (09-cour-decor.js) */
+return{draw,cote,amas,bancN,monts,bouts}})();   /* amas, bancN : nuages, repris par la cour d'entraînement (09-cour-decor.js) */
