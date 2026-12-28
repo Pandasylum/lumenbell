@@ -219,7 +219,7 @@ function rempart(c,t,o){o=o||{};const m=o.lev==null?0:o.lev;if(o.fond)o.fond(c);
   met(c,F.r2);if(o.ind!==0)met(c,F.rI);CR.forEach(([x,k],i)=>{const [dx,dy,a]=k?vol(t,i,m):[0,0,0];if(k&&m>.02){c.fillStyle=T('lum',.5,.8*m);c.fillRect(x-31,369,62,3);}pose(c,F.crV?F.crV[i]:F.cr,x+dx,371+dy,a)});met(c,F.r3);
   if(m>0){const r=rn(43);for(let i=0;i<26;i++){const x=330+r()*620,h=20+r()*230,z=3+r()*r()*13,Y=lp(408,400-h+Math.sin(t*.8+i)*8,m);c.save();c.translate(x+Math.sin(t*.5+i)*6,Y);c.rotate(t*.2*(r()-.5)+i);K6.caillou(c,[[-z,z*.3],[-z*.5,-z*.8],[z*.4,-z*.8],[z,0],[z*.4,z*.8]],[0,0],.42,{r:'pierre',ref:0,ar:1});c.restore()}}
   /* bannières au vent, sur hampe */for(const [x,p] of [[-150,0]]){for(const [d,w,v] of [[0,5.6,.14],[-.5,3.8,.34],[-1.7,1.1,.68]])ligne(c,[[x+d,372],[x+d,212]],T('fer',v),w);poly(c,[[x,198],[x-4,209],[x,214]],T('fer',.66));poly(c,[[x,198],[x+4,209],[x,214]],T('fer',.28));const N=10,q=[];for(let i=0;i<=N;i++){const u=i/N;q.push([x-u*92,220+u*10+Math.sin(t*2.600+p-u*4.200)*9*u])}for(let i=0;i<N;i++){const h0=48*(1-.25*i/N),h1=48*(1-.25*(i+1)/N),d=Math.cos(t*2.600+p-i/N*4.200)*.12;const z=q[i+1][0]-.8;poly(c,[q[i],[z,q[i+1][1]],[z,q[i+1][1]+h1],[q[i][0],q[i][1]+h0]],T('etole',.46+d));poly(c,[[q[i][0],q[i][1]+h0-4],[z,q[i+1][1]+h1-4],[z,q[i+1][1]+h1],[q[i][0],q[i][1]+h0]],T('laiton',.6+d))}}
-  {const a=(.05+.1*m)*Math.sin(t*1.300);pose(c,F.po,236,420);c.save();c.translate(236,296);c.rotate(a);battant6(c,-a*46,53);pose(c,F.cl,0,0);c.restore()}
+  {const a=(.05+.1*m)*Math.sin(t*1.300);pose(c,F.po,284,420);c.save();c.translate(284,296);c.rotate(a);battant6(c,-a*46,53);pose(c,F.cl,0,0);c.restore()}
   if(F.rv)pose(c,F.rv,150,424);  brume(c,440,26,.12,t*16,'190,140,215',9)}
 
 /* ---------- III · la brèche ---------- */

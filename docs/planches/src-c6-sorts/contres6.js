@@ -98,7 +98,7 @@ const POIDS=()=>{const O=[414,-40];let G0=null;const but=X=>{if(G0)return G0;con
 /* ---- 4. rage du Roi, armure close : la cloche d'alarme ----
    La lanterne frappe la cloche du rempart. Trois coups ; à chacun, le son passe, visible, et l'armure résonne : elle se fend, elle s'ouvre, elle éclate. */
 const croissant=(c,P,r,a0,a1,w,col,seed)=>{const n=30,A=[],Z=[];for(let i=0;i<=n;i++){const u=i/n,a=lp(a0,a1,u),z=w*Math.pow(Math.sin(PI*u),.7)*(.75+.5*H2(i>>1,seed));A.push([P[0]+Math.cos(a)*r,P[1]+Math.sin(a)*r*.86]);Z.push([P[0]+Math.cos(a)*(r-z),P[1]+Math.sin(a)*(r-z)*.86])}poly(c,A.concat(Z.reverse()),col)};
-const CLOCHE=()=>{const E=[0,.52,1.04],AV=.3,B=[236,296],ang=d=>{const u=d+AV+.12;return u<0?0:Math.min(1,u*9)*.78*Math.exp(-.42*u)*Math.sin(u*PI/.52)};let F0=null;return{coups:E,force:2,
+const CLOCHE=()=>{const E=[0,.52,1.04],AV=.3,B=[284,296],ang=d=>{const u=d+AV+.12;return u<0?0:Math.min(1,u*9)*.78*Math.exp(-.42*u)*Math.sin(u*PI/.52)};let F0=null;return{coups:E,force:2,
  avant(){F0=D6.F.cl;D6.F.cl=this.V=this.V||cale(10,10,5,5,()=>{})},apres(){D6.F.cl=F0},
  fond(c,d,X){if(d<-1.1)return;const a=ang(d),g=elan(E.map(e=>e-AV),d,3);c.save();c.globalCompositeOperation='screen';lueur(c,B[0],B[1]+20,60+130*g,.9*g,'255,190,100');c.restore();c.save();c.translate(...B);c.rotate(-a*1.5);D6.battant6(c,0,53);c.restore();c.save();c.translate(...B);c.rotate(-a);pose(c,D6.F.cl,0,0);if(g>.05){c.globalAlpha*=g;poly(c,[[-10,14],[-3,13],[-6,45],[-21,44]],OR3[1]);poly(c,[[2,13],[8,14],[15,45],[7,46]],OR3[2]);c.globalAlpha/=g}c.restore();
   gloire(c,[B[0],B[1]+22],X.t,.55*g,380,14,601)},
