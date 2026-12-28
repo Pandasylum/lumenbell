@@ -291,6 +291,11 @@
   }
  },
  "neuves": {
+  "shared/js/29-matiere-glace.js#glacons": {
+   "date": "2026-12-28",
+   "mots": "C4/C5 ok pour moi",
+   "decision": "docs/decisions/2026-12-28-c4-scenes.md"
+  },
   "chapters/ch7-the-first-bell/src/js/62-films-dessin.js#poing": {
    "date": "2026-12-28",
    "mots": "Mieux, j'ai vu les corrections en cours, ça me va",
