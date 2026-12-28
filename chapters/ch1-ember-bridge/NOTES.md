@@ -236,9 +236,8 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - 27 déc. 2026, Fonderie, fin et fond de la phase III (`docs/decisions/2026-12-27-c1-fonderie.md`). Pièces : `FNP` (`35-p2-pierres.js`), `VALLEE` (`80-cine-vallee.js`, intro et fin), `BRP.sommet`, `BRP.tas` et `BRP.morceau` (gravats, `22-p1-pierres.js`), `LB.phare` et `LB.recif` (communs). Les tas du contre de la cloche sont cuits d'avance, un par image (`cloche.cuit`) : ne pas les dessiner en direct. La fin a désormais son propre village (`CK.logis`) : la ligne du dessus sur `CK.maison` est périmée.
 
 ## 2026-12-28 · Colosse : défauts du relevé des boss (dessin seul)
-- Bras lointain : `coteF`/`pliF` (26-boss-body.js) mettent le coude dehors ; quand il change de côté, ou main près de l'épaule, le bras se raccourcit au lieu de sauter.
+- Bras lointain : inchangé. Un coude tourné vers l'extérieur a été essayé et refusé par Kevin (« Je le trouve moins bien, on reste sur l'ancien »).
 - Fissures du corps : `fendu` (LB.fx.casse + LB.fx.fente). `signe` garde le trait égal, pour les runes des armes seulement.
 - Gueule : `gorge` et `OUV`, un seul dessin. Bloc tenu : `COLOSSE.tientBloc`. Sangle du marteau rangé : `SP.san`.
 - Phase III : `casse3` garde corne et épaulière cassées pendant les ultimes.
-- La statue de la fin garde son ancien bras, main offerte avec l'anneau : piste `ht` de 49-p3-fin.js.
 - Une pièce cuite change de forme : bâtir, `node tools/colosse-cadres.js`, bâtir.
