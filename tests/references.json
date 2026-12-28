@@ -20,9 +20,9 @@
  "p2-debris":{"sort":"debris","t":[-0.15,1.6],"sha":{"-0.15":"bbc0bdeafda2","1.6":"9cfc963a2eec"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p2-rage":{"sort":"griffesqueue","t":[-0.1,1.5,3],"sha":{"3":"559b24be7eee","-0.1":"84a5fe3a20b8","1.5":"bf6e658d68be"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p3-guerre":{"sort":"guerre","t":[-0.1],"sha":{"-0.1":"daa33e413c6e"},"accord":{"date":"2026-12-28","mots":"Tout le reste non cite ok","decision":"docs/decisions/2026-12-28-colosse-defauts.md"}},
- "p3-grele":{"sort":"grele","t":[0.1],"sha":{"0.1":"12a6b1bc077b"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
+ "p3-grele":{"sort":"grele","t":[0.1],"sha":{"0.1":"12a6b1bc077b"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"},"brut":{"0.1":"f61406967a83"}},
  "p3-charge":{"sort":"charge","t":[-0.1,0.7,1.4],"sha":{"-0.1":"fb37710a6d0f","0.7":"e80bcf8096f3","1.4":"5e26374c156f"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
- "p3-boule":{"sort":"boule","t":[-0.1,1],"sha":{"1":"42f9c315120a","-0.1":"f699475ed458"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
+ "p3-boule":{"sort":"boule","t":[-0.1,1],"sha":{"1":"42f9c315120a","-0.1":"f699475ed458"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"},"brut":{"1":"803eb6942d15"}},
  "p3-ondes":{"sort":"ondes","t":[-0.1],"sha":{"-0.1":"e73b09eed5a6"},"accord":{"date":"2026-12-28","mots":"Tout le reste non cite ok","decision":"docs/decisions/2026-12-28-colosse-defauts.md"}},
  "p3-rale":{"sort":"rale","t":[1,3.4,4.4],"sha":{"1":"6cf1b315c4b8","3.4":"8c7a2c5cb191","4.4":"ef2c1d336cc7"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}},
  "p3-dernier":{"sort":"dernier","dk":"hard","t":[1.7,5,8.6],"sha":{"5":"a5e820c42caf","1.7":"e2abded9394a","8.6":"6ea732998c0c"},"accord":{"date":"2026-12-28","mots":"Nickel","decision":"docs/decisions/2026-12-28-lumiere-commune.md"}}
