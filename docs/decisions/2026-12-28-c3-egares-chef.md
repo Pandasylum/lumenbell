@@ -14,7 +14,6 @@ Dessin seul : aucun temps, aucun PV, aucune zone, aucun texte changé.
 
 ## Le Chef (phases II et III)
 - Poings sur le bâton : la main commune `LB.mains.prise`, ton `chef` (écorce), sans contour.
-- Le poignet reste du côté du coude quand le bâton passe par-dessus l'épaule (`poignet`).
 
 ## À savoir
 - Les sorts partent de la main (`EG.mainW`) : l'épine, l'écorce et le lasso démarrent un peu plus bas. Une main trop basse ferait passer le lasso devant les visages.
