@@ -404,11 +404,9 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */
-  
-  if(now-S.hurtT<.3){X.fillStyle='rgba(255,90,70,'+(.22*(1-(now-S.hurtT)/.3))+')';X.fillRect(0,0,W,H)}
   if(FILM&&FILM.apres)FILM.apres(X,now);if(!(FILM&&FILM.tout)){drawCue(now);DY3.braises(X)}X.restore();
   X.setTransform(k,0,0,k,0,0);
   const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');if(FILM&&FILM.vg)X.globalAlpha=FILM.vg();X.fillStyle=vg;X.fillRect(0,0,W,H);
-  X.globalAlpha=1;if(!FILM||FILM.over)drawOver(now);if(FILM&&FILM.fin)FILM.fin(X)
+  X.globalAlpha=1;LB.fx.touche(X,now-S.hurtT);if(!FILM||FILM.over)drawOver(now);if(FILM&&FILM.fin)FILM.fin(X)
   /* le nom du boss à la fin de chaque entrée (planche entrées, 22 déc.) */
   if(S.mode==='intro'&&!(FILM&&FILM.sansNom)){const reste=PHs().intro.dur-(now-S.cineT0);LB.scene.nom(X,NOM_IN-reste,PHN().eye(),PHN().boss(),CHAPTER.color,reste)}}

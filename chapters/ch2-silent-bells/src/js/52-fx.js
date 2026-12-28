@@ -39,7 +39,7 @@ const wxN=n=>wxRM()<1?Math.max(2,Math.round(n*.5)):n;
 /* halo plat (ellipse) : un sprite de glowC étiré, aucun dégradé créé */
 function wxHalo(x,y,rx,ry,rgb,a){if(a<=0||rx<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);glowC(0,0,rx,rgb,a*wxRM());ctx.restore()}
 /* ride à plat qui s'élargit (u 0..1, w = demi-largeur finale) */
-function wxRide(x,u,w,a,rgb,y){if(u<=0||u>=1)return;const e=eout(u),Y=y==null?GY+4:y;ctx.strokeStyle=`rgba(${rgb||WX.eau},${.75*a*(1-u)*wxRM()})`;ctx.lineWidth=2.8*(1-u)+.6;ctx.beginPath();ctx.ellipse(x,Y,6+w*e,2+w*.15*e,0,0,Math.PI*2);ctx.stroke()}
+function wxRide(x,u,w,a,rgb,y){if(u<=0||u>=1)return;const e=eout(u),Y=y==null?GY+4:y;RPR.ride(ctx,x,Y,6+w*e,u,rgb||WX.eau,.95*a*(1-u)*wxRM(),.16,4)}
 /* gerbe de gouttes (u 0..1) : n gouttes, portée w, hauteur h, elles retombent dans l'eau */
 function wxDrops(x,u,n,w,h,seed,rgb,y){if(u<=0||u>=1)return;n=wxN(n);const Y=y==null?GY+2:y;ctx.fillStyle=`rgba(${rgb||WX.eau},${.9*(1-u*u)*wxRM()})`;ctx.beginPath();
   for(let i=0;i<n;i++){const r1=(i*.618+seed*.37)%1,r2=(i*.382+seed*.71)%1,d=i%2?1:-1,px=x+d*w*(.2+.8*r1)*u,py=Y-h*(.35+.65*r2)*4*u*(1-u),r=(1.3+2.2*r2)*(1-u*.5),a=Math.atan2(h*(.35+.65*r2)*4*(2*u-1),d*w*(.2+.8*r1));LB.matiere.petale(ctx,px,py,r*1.7,a,.55)}ctx.fill()}
@@ -130,7 +130,7 @@ WX.voice=function(){const V=WX.V;if(S.phase!==2||S.cine)return;
       if(gt<th.tl+.3){const k=clamp((gt-th.t0)/(th.tl-th.t0),0,1),f=1-clamp((gt-th.tl)/.3,0,1);   // le son appuie sur l'eau : elle se creuse sous la Voix
         wxHalo(sp.x,GY+5,Z.creux.w*(1+.5*k),Z.creux.h*(1+.5*k),V.sombre,Z.creux.a*k*f);wxRide(sp.x,1-k*.9,Z.creux.w,.5*k*f,V.pale)}
       if(gt>=th.tl){const u=(gt-th.tl)/(th.ti-th.tl+.1),R=Math.abs(sp.x-HX)+50;   // une onde concentrique file vers le Veilleur
-        for(let j=0;j<2;j++){const v=u-j*Z.onde.lag;if(v>0&&v<1){ctx.strokeStyle=`rgba(${V.pale},${Z.onde.a*(1-v)*(j?.6:1)*wxRM()})`;ctx.lineWidth=3*(1-v)+.8;ctx.beginPath();ctx.ellipse(sp.x,GY+4,10+R*eout(v),3+R*eout(v)*.09,0,0,Math.PI*2);ctx.stroke()}}
+        for(let j=0;j<2;j++){const v=u-j*Z.onde.lag;if(v>0&&v<1){RPR.ride(ctx,sp.x,GY+4,10+R*eout(v),v,V.pale,1.3*Z.onde.a*(1-v)*(j?.6:1)*wxRM(),.1,5)}}
         const q=(gt-th.tl)/Z.dur;if(q<1){wxRain(W*.5,W*.45,q,Z.gouttes,th.n*5+1,V.froid,0);   // des gouttes tombent du plafond
           if(q<Z.frem*2)for(const [si] of SHARDS.entries()){if(S.shardGone&&S.shardGone[si]>gt)continue;const m=shardPos(si);glowC(m.x,m.y,36,V.vio,.3*(1-q/(Z.frem*2))*(.5+.5*Math.sin(gt*42+si))*wxRM())}}}}   // les miroirs frémissent
   }

@@ -133,5 +133,5 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   if(T-G.touche<.3)SO4.choc(c,T-G.touche,[VX+22,VY-70]);
   LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);c.restore();
   /* premier plan : il suit la caméra, plus vite que le décor */
-  G4.neigeAir(c,T*.6,0);LUX.premier(c,()=>P2D.avant(c,T,nuit));friseP2(c);
+  G4.neigeAir(c,T*.6,0);LUX.premier(c,()=>P2D.avant(c,T,nuit));LB.fx.touche(c,T-G.touche);friseP2(c);
   if(S.mode==='intro'){const E=P2T.entree,X=TXT[2];if(t1<.6){c.fillStyle='rgba(0,0,0,'+(1-es(t1/.6))+')';c.fillRect(X0,0,WW,H)}LB.nomPhase(c,t1-E.titre,X.eye(),X.boss(),CHAPTER.color)}}

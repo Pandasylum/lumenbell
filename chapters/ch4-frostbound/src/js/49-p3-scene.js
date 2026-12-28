@@ -226,7 +226,7 @@ function peintTour(c,sg,t,T){TTG=T;BLT=t;
   LB.parfait.draw(c);SCN4.dev(c);TF.braises(c);const vol=arch?0:NV.devant(c,sg,t,T,Rq);
   c.restore();
   if(arch)roomFront(c,T);else{voidFront(c,T);NV.bas(c,sg);if(vol>0)NV.vol(c,T,Math.min(1,vol),-560,90,16,3)}
-  vign4(c,.5+.12*(dk>0?1:0));
+  vign4(c,.5+.12*(dk>0?1:0));LB.fx.touche(c,gt-S.g3.touche);
 }
 /* bout de la mâchoire du bas, où l'hameçon se plante */
 function gueule2(S,T){const H=sPt(S,T,.2,0),s=SC(),j=S.jaw*.62,ca=Math.cos(S.a),sa=Math.sin(S.a),x=(-70*Math.cos(j)-5*Math.sin(j))*s,y=(28+70*Math.sin(j)-5*Math.cos(j))*s;return[H[0]+(x*ca-y*sa)*S.fl,H[1]+x*sa+y*ca]}

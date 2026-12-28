@@ -3,12 +3,12 @@ const FX={sparksMax:1500}; /* plafond d'étincelles vivantes (burst, dust, qBurs
 /* ---------- VFX des sorts et contres (lot 5 de la refonte VFX, planche docs/archive/planches/c1-sorts-vfx.html validée le 18 déc. 2026) ----------
    Réglages de dessin seulement, aucune durée de combat. La phase III fait foi pour les impacts (k3contact, 46-p3-boss.js).
    nuit : à l'impact la nuit se referme derrière les personnages (remplace le voile blanc plein écran) : opacité = éclair × k, plafonnée à max.
-   blesse : coup reçu, la braise mord les bords de l'image (remplace le voile rouge plein écran). sol : étincelles posées (vie en s, glissade).
+   sol : étincelles posées (vie en s, glissade).
    coup : taille du contact d'un contre de la phase I (× le rayon de COL_H). cometes : contre du souffle (départ, écart, vol en s, arcs en px, longueur du ruban en part du trajet).
    fendu : souffle paré qui se fend en gerbes sur la garde (vie en s ; reste : durée des flammes laissées sur les dalles ; sol : x, y, demi-largeur, hauteur, vie de chacune).
    trainee : durée de la traînée d'une arme (s). sol2 : lumière de la lanterne sur les dalles, au repos et pendant le bloc. ferme : fissures qui se referment (s).
    boule : double crochet, les deux embrasements de la boule (instants en part de l'élan, largeur). rebond : accélération de la boule vers le visage. gueule : montée de la fissure du souffle enchaîné (s), gueuleK : sa taille ; boule.k : taille de l'embrasement (signaux accentués à la demande de Kevin). */
-const VFX={nuit:{k:1.15,max:.62,rgb:'9,7,24'},blesse:{k:2.2,rgb:'120,10,22'},sol:{vie:[.5,.95],glisse:.15},
+const VFX={nuit:{k:1.15,max:.62,rgb:'9,7,24'},sol:{vie:[.5,.95],glisse:.15},
   coup:{k:1.3},cometes:{n:3,depart:.04,ecart:.06,vol:.26,arc:[-64,-26,-96],ruban:.62},fendu:{vie:.34,reste:1.3,sol:[[0,2,10,40,.75],[44,7,7,33,.84],[71,-3,9,26,.93],[118,5,8,19,1.02],[160,0,6,40,.75]]},sol2:{repos:.62,act:.85},ferme:{jet:.22,faille:.3},trainee:.12,
   boule:{temps:[.3,.78],larg:.2,prend:.18,r:37,queue:.15,langues:[[-1.25,44,15],[1.25,44,15],[-.62,66,19],[.62,66,19],[0,88,23]],tour:{cx:-78,dy:36,rx:44,ry:38,a0:1.2,a1:10.2,monte:.2,fin:.78,haut:[BX-172,126],arc:14}},rebond:1.8,gueule:.28,gueuleK:1.7,
   or:['#fffbea','#ffe9a0','#ffd66a','#f2b640','#d9a23c'],feu:['#ffe08a','#ff9a35','#d4501f','#8e2418']};
@@ -54,11 +54,7 @@ const DYN=(()=>{
   return {chaine,vol,garde,cam,braises:()=>TF.braises(ctx)};
 })();
 function fxNuit(f){LB.fx.nuit(ctx,f,VFX.nuit)}   /* dessin commun (shared/js/23-fx-kit.js) */
-let fxBL=null;LB.mem.onLost(()=>{fxBL=null}); /* bords de braise, pré-rendus une fois (petit calque étiré) */
-function fxBlesse(h){if(!(h>0))return;
-  if(!fxBL){fxBL=document.createElement('canvas');fxBL.width=240;fxBL.height=135;const x=fxBL.getContext('2d'),g=x.createRadialGradient(120,67,40,120,67,150),c=VFX.blesse.rgb;
-    g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.55,'rgba('+c+',.35)');g.addColorStop(1,'rgba('+c+',.95)');x.fillStyle=g;x.fillRect(0,0,240,135)}
-  ctx.save();ctx.globalAlpha=Math.min(1,h*VFX.blesse.k);ctx.drawImage(fxBL,0,0,W,H);ctx.restore()}
+const fxBlesse=h=>LB.fx.blesse(ctx,h);   /* dessin commun (shared/js/23-fx-kit.js) */
 /* étincelles : éclats taillés aux tons de la lanterne et de la braise (ni carrés, ni bleu, ni blanc pur) ; celles qui retombent se posent (fxPoser) et refroidissent. pas : une sur « pas » (0 : toutes) */
 const fxTon={};
 function fxTeinte(c){let v=fxTon[c];if(v)return v;v=c;if(c[0]==='#'&&c.length===7){const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);

@@ -17,7 +17,7 @@ function peintM(c,t){lanternes7();const M=S.m,k=c.canvas.width/W,calme=LB.motion
   const T=heureM();let kd=null;
   if(M.p){domes7();kd=tenusM();const p=M.p,g=M.leve&&M.leve.g,L=M.L.map(l=>{const o=Object.assign({},l);for(const n of ['t','t1','ap','casse','tp'])if(o[n]!=null&&o[n]<LOIN)o[n]-=p.t;if(o.k==='bloquer')o.t=o.ap+.11;if(l.g)o.tc=l.g.tc;return o});p.m.gv=p.m.g.concat(L)}
   C7M.direct({kd,chute:S.hp<=0,secoue:fixe?0:1,lampe:S.hp>0&&(S.pl.deny>0||S.pl.s==='recover')?LB.watcherLanternCol(S.pl):null});
-  c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);TF.cam(c,480,300,calme);C7M.palier(c,T,t+3,Q,{long:1,nl:M.k});TF.braises(c);LB.parfait.draw(c);c.restore();
+  c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);TF.cam(c,480,300,calme);C7M.palier(c,T,t+3,Q,{long:1,nl:M.k});TF.braises(c);LB.parfait.draw(c);c.restore();LB.fx.touche(c,gt-S.hurtT);
   /* du noir à la salle, de la salle au noir */const F=M7T.fondu;C7M.noir(c,Math.max(1-(gt-M.noir)/F,calme&&M.fin<LOIN?1-(M.fin-T)/F:0));
   if(S.mode==='play'){friseM(c);if(LB.help.on()&&!M.gagne)LB.drawRecoveryBar(c,C7M.HX,C7M.ZV,S.pl)}
   if(M.reste)resteFilm(c);else if(S.mode==='intro'&&!M.nomme){const X=TXT[1];LB.nomPhase(c,gt-S.t0,X.eye(),X.boss(),CHAPTER.color)}}

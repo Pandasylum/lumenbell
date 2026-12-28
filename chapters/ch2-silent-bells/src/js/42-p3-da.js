@@ -113,13 +113,13 @@ const SOMMET=()=>[TX,G-280];
 const eclair=(c,t,t0,h,src)=>NV.eclair(c,t,t0,h,src,IMP);
 /* faisceau parti de la bouche de la lampe qui pivote : cône fin (pre) puis plein ; B = {side,ts,D,pre,x0,bx} */
 function balai(c,t,B){const src=boucheL(B.side);if(t>=B.ts-B.pre&&t<B.ts)faisceau(c,src,B.x0,false,S01(t,B.ts-B.pre,.2));if(t>=B.ts&&t<B.ts+B.D)faisceau(c,src,B.bx,true,1);if(t>=B.ts-B.pre&&t<B.ts+B.D){mettre(c,B.side?PC.epR:PC.epL,LQ[B.side]);oeil(c,LQ[B.side],.9)}}
-/* les récifs partent du pied de la tour et avancent : une dent après l'autre pendant l'annonce (t0..h) */
+/* les récifs partent du pied de la tour et avancent : une gerbe d'eau après l'autre pendant l'annonce (t0..h), l'eau du jeu entier (LB.matiere.jaillit).
+   Chacune est à sa pleine hauteur quand l'ancienne pointe l'était ; la dernière, au Veilleur, tient plus longtemps */
 function recifs(c,t,t0,h){const x0=TX-135,x1=IMP.x-24,dur=Math.max(.3,h-t0),dep=h-dur,n=9;
-  for(let i=0;i<=n;i++){const u=i/n,quand=dep+(dur-.06)*u,a=S01(t,quand-.06,.1),b=1-S01(t,quand+(i===n?.4:.2),.3);if(a*b<=0)continue;const x=lp(x0,x1,u);dent(c,x,(38+u*62+(i%2)*12)*(NV.rebond(a))*b);sparks(c,x,G,(t-quand)/.35,5,26,'#cff7ef',i);if(i<n)gl(c,x,G,34,'111,240,255',.5*a*b)}
-  /* planche : une petite onde d'eau court devant le front des coraux, et le dernier corail s'allume fort juste avant la pointe */
-  {const f=S01(t,dep,dur-.06),a=S01(t,dep,.15)*(1-S01(t,h,.25)),x=lp(x0,x1,f)-16;if(a>0){haloU(c,x,G+5,46,8,EAU,.7*a);c.strokeStyle=`rgba(${EAU},${.85*a})`;c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(x+16,G+5);c.quadraticCurveTo(x+2,G-11,x-18,G-2);c.stroke();
-    for(let k=0;k<7;k++){const v=(t*4.5+k/7)%1;dot(c,x-6-v*16,G-7-Math.sin(Math.PI*v)*12,1.9*(1-v)+.4,`rgba(${EAU},${a*(1-v)})`)}for(let k=1;k<4;k++)ride(c,lp(x0,x1,cl(f-k*.09)),.35+k*.18,26,a)}
-   const p=S01(t,h-.38,.3)*(1-S01(t,h+.04,.18));if(p>0){gl(c,x1,G-34,40+70*p,'200,252,255',.95*p);ring(c,x1,G+3,30-10*p,6-2*p,`rgba(220,254,255,${p})`,2.5)}}}
+  for(let i=0;i<=n;i++){const u=i/n,q=t-(dep+(dur-.06)*u)+.12,d=i===n?.86:.66;if(q<=0||q>=d*1.35)continue;const x=lp(x0,x1,u),hh=(46+u*68+(i%2)*16)*(.92+.2*RPR.H(i,5)),l=30+u*12+6*RPR.H(i,6);RPR.remous(c,x,G+4,l*.9,q,d,i*7+3,.16);RPR.gerbe(c,x,G+5,hh,l,q,d,i*7+2);RPR.embruns(c,x,G+5,hh,l,q,d,i*7+4,9,k=>G+5+12*RPR.H(k,i+31))}
+  /* devant elles, une petite houle court sur le pont ; l'eau s'éclaire sous le Veilleur juste avant la dernière */
+  {const f=S01(t,dep,dur-.06),a=S01(t,dep,.15)*(1-S01(t,h,.25)),x=lp(x0,x1,f)-12;if(a>0){RPR.houle(c,x,G+8,40,10+7*f,a,5);RPR.brume(c,x,G+2,44,17,.6*a)}
+   const p=S01(t,h-.38,.3)*(1-S01(t,h+.04,.18));if(p>0)gl(c,x1,G-20,40+56*p,'200,252,255',.8*p)}}
 /* le fouet : l'un des tentacules qui ceinturent la tour se desserre (t0..ti-.28), se cambre, claque en .28 s, se réenroule */
 function fouet(c,t,t0,ti){cratere(c,IMP.x+30,(t-ti)/.9,70,3);   // planche : la pointe claque dans l'eau, sillage d'écume
   NV.fouetFx(c,t,t0,ti,IMP)}
@@ -135,14 +135,14 @@ function pierre(c,t,t0,tl,ti,okT,nom){cratere(c,IMP.x+34,t-ti,74,5);const o=POSE
 function vagueP(c,t,ts,bx,hMax){sparks(c,TX-120,G,(t-ts)/.5,18,80,'#cff7ef',1);if(t>ts)vague(c,bx,lp(30,hMax,eo(S01(t,ts,.5))),1)}
 
 /* les contres du Phare : 51-phare-contres.js */
-const dent=(c,x,h,or)=>{if(h>=3)NV.dent(c,x,h,or)},cerceau=(c,x,y,r,s,o)=>NV.cerceau(c,x,y,r,o);
+const cerceau=(c,x,y,r,s,o)=>NV.cerceau(c,x,y,r,o);
 
 /* l'entrée de la phase III : 86-cine-phare-entree.js, avec les outils de cette liaison */
 const ENT=PHE({G,TX,TAU,lp,gl,mix,abs,P_,PC,LISTE,mettre,ring,chaines,sceneTour});   // 86-cine-phare-entree.js
 /* >>> réactions de l'eau (planche C2 P3, 6 décembre 2026) : tout se passe dans l'eau, l'eau de cale au pied des personnages ou la ligne de mer ; dessin seulement, aucun temps du jeu */
 const EAU='214,255,244';   // RM : flash plein écran atténué si mouvement réduit
 /* une ride à plat qui s'élargit (u 0..1, w = demi-largeur finale) */
-function ride(c,x,u,w,a=1,y=G+4,col=EAU){if(u<=0||u>=1)return;const e=eo(u);ring(c,x,y,6+w*e,2+w*.15*e,`rgba(${col},${.75*a*(1-u)})`,2.8*(1-u)+.6)}
+function ride(c,x,u,w,a=1,y=G+4,col=EAU){if(u<=0||u>=1)return;const e=eo(u);RPR.ride(c,x,y,6+w*e,u,col,.95*a*(1-u),.16,4)}
 /* gerbe de gouttes (u 0..1) : n gouttes, portée w, hauteur h ; elles retombent dans l'eau */
 function gouttes(c,x,u,n,w,h,seed,col=EAU,y=G+2){if(u<=0||u>=1)return;for(let i=0;i<n;i++){const r1=(i*.618+seed*.37)%1,r2=(i*.382+seed*.71)%1,d=i%2?1:-1,px=x+d*w*(.2+.8*r1)*u,py=y-h*(.35+.65*r2)*4*u*(1-u);dot(c,px,py,(1.3+2.2*r2)*(1-u*.5),`rgba(${col},${.9*(1-u*u)})`)}}
 /* cratère d'écume : creux clair, deux rides, une couronne de gouttes (u 0..1 sur 1 s, w = largeur) */
@@ -173,7 +173,7 @@ function fente(c,x,y,s,i,t,t0,col='111,240,255',ang=0){const P=WOUND_FX.fente[i%
 const pts=(imp,lamp)=>{IMP.x=imp.x;IMP.y=imp.y;LAMP.x=lamp.x;LAMP.y=lamp.y};
 /* helpers de dessin prêtés aux plans d'intro et d'outro (82-cine-da.js) : mêmes fonctions que la maquette, aucune copie */
 const X={sansFond,K,G,TX,lisere,pc,mettre,PC,LISTE,SOUCHE,abs,P_};
-return{ride,gouttes,traceEclair,reflet,braises,haloU,fente,WOUNDS:WOUND_FX.chute,...ENT,X,TX,G,IMP,SOMMET,pleinCadre,faisceau,vague,ln,ring,dot,sparks,cl,lp,eo,pts,decor,phare:pharePose,tour:sceneTour,eclair,balai,recifs,fouet,pierre,vagueP,boucheL,POSE0,geste,key,eio,S01,gl:gl,dent,bez};
+return{ride,gouttes,traceEclair,reflet,braises,haloU,fente,WOUNDS:WOUND_FX.chute,...ENT,X,TX,G,IMP,SOMMET,pleinCadre,faisceau,vague,ln,ring,dot,sparks,cl,lp,eo,pts,decor,phare:pharePose,tour:sceneTour,eclair,balai,recifs,fouet,pierre,vagueP,boucheL,POSE0,geste,key,eio,S01,gl:gl,bez};
 
 };
 /* mémoire (LB.mem) : tout ce que bati() construit (bâton, pièces, halos) est libéré hors du menu, des cinématiques et de la phase III ; le prochain DA3() le reconstruit.

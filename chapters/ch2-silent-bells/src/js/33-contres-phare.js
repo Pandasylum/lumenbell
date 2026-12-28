@@ -89,9 +89,9 @@ RIP.phare={E,C,GU:{E,C,part:[1.4,1.78]},voile:u=>sm(w(u,1.7,2.5)),zoom:[[.5,.015
 /* le ciel tombe d'une seule pièce, puis des arcs courent sur la tour et sur ce qui en tombe, de plus en plus rares (Kevin, 25 déc. : « foudre forte, un peu de reste électrique quand elle s'effondre ») */
 {const F=RIP.phare,d0=F.dev,ec=eclair,C=RIP_T.phare.H;
 /* le calendrier des arcs : des pauses de plus en plus longues */const T=[];for(let t=0,p=.035,i=0;t<5.2;i++){T.push([t,.17+.13*HZ(i,501),i]);p*=1.042;t+=p*(.6+.8*HZ(i,502))}
-/* un arc qui court sur le métal : il naît, glisse le long de la pièce, meurt en étincelles */
-const court=(c,A,B,l,i,d,D)=>{const q=d/D,a=Math.pow(Math.sin(PI*Math.min(1,.12+q*.88)),.5),z=.22*q;ec(c,[lp(A[0],B[0],z),lp(A[1],B[1],z)],[lp(A[0],B[0],Math.min(1,.45+q)),lp(A[1],B[1],Math.min(1,.45+q))],l,i*7+Math.floor(d*30)*3+520,a,l>2?2:1,l*.5)};
-RIP.residus=(c,v,at)=>{T.forEach(([t,D,i])=>{const d=v-t;if(d<0||d>D+.5)return;const k=1-w(t,0,5.2),P=at(i);if(!P)return;if(d<D){court(c,P[0],P[1],1.1+3.2*k*k+.7*HZ(i,503),i,d,D);ESP.lumiere(c,(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2,.5*(1-d/D)*(.35+.65*k),90,'255,206,120')}if(i%2===0)braises(c,P[1][0],P[1][1],d-D*.4,3+Math.round(6*k),120+90*k,i+530,-PI/2,2.6,.5)})};
+/* un reste d'électricité, court et mince, saute encore du métal */
+const court=(c,A,B,l,i,d,D)=>{const q=d/D,L=Math.hypot(B[0]-A[0],B[1]-A[1])||1,z=Math.min(1,34/L),X=lp(A[0],B[0],.2+.4*HZ(i,508)),Y=lp(A[1],B[1],.2+.4*HZ(i,508));ec(c,[X,Y],[X+(B[0]-A[0])*z,Y+(B[1]-A[1])*z-6],l*.2,i*7+Math.floor(d*30)*3+520,Math.pow(Math.sin(PI*Math.min(1,.12+q*.88)),.5),2,l*.14)};
+RIP.residus=(c,v,at)=>{T.forEach(([t,D,i])=>{const d=v-t;if(d<0||d>D+.5||i%2)return;const k=1-w(t,0,5.2),P=at(i);if(!P)return;if(d<D)court(c,P[0],P[1],1.1+3.2*k*k+.7*HZ(i,503),i,d,D);braises(c,P[1][0],P[1][1],d-D*.4,3+Math.round(6*k),120+90*k,i+530,-PI/2,2.6,.5)})};
 /* sur la tour debout, repère du jeu : d'un bord d'étage à l'autre */
 const tour=(X,G,h)=>i=>{const y=G-14-h*HZ(i,504),s=i%2?1:-1,l=y=>lp(112,48,cl((G-y)/290)),y2=y-(46+50*HZ(i,505))*(HZ(i,506)>.35?1:-.6),g=Math.min(G-6,y2);return[[X+s*l(y)*.9,y],[X-s*l(g)*(.2+.7*HZ(i,507)),g]]};
 F.zoom=[[.5,.015],[.98,.03],[C,.12]];const s0=F.sec;F.sec=u=>Math.min(34,s0(u)+(u>C?9*Math.exp(-(u-C)*3.2)+(u>1.52?9*Math.exp(-(u-1.52)*8):0):0));
