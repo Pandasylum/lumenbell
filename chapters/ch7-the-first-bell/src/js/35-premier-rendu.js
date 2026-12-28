@@ -28,8 +28,8 @@ function veilleurP(c,t,T){const p=S.pl,q=S.p,C=kit(),X=C.HX,Y=C.GY,w=C.w,sm=C.sm
   if(B&&m>=B.t-C.BUTE-.2)C.MA_.bouclier(c,B,m,bat?dx:0);
   const g=q.G.find(g=>g.k==='tenir'&&(!g.res||gt-(g.mal||g.fini||gt)<.4));LB.tenir.dessine(c,X,Y,d,gt,g&&g.vortex&&g.casse!=null?-Math.PI/2:g&&g.ca!=null?g.ca:-.4);return{l:l&&l.lx!=null?[l.lx+dx,l.ly]:null}}
 /* ce qui est commun aux deux phases : la vue, le souffle, les secousses, les sorts à montrer ; fait : ce qui s'éteint quand nous tombons */
-function cadreP(c,C){const p=S.p,F=p.F,SL=C.SL,I=C.IMP_,T=heureP(),calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake');SL.cx=480;SL.zoom=1;
-  const L=p.L.map((q,i)=>({q,u:T-q.t0,x:sait(q,i,T),s:q.s})).filter(o=>o.u>=0),vus=L.filter(o=>o.q.der||o.u<o.s.dur+(o.s.suit||2.2)),cam=L.reduce((m,o)=>{if(!o.s.cam)return m;const v=o.s.cam(o.u);return v[0]!==1?v:m},[1,480,270]),V=calme?[1,480,270]:I.cam(F,T,F.vue?F.vue(T,cam):F.opt&&F.opt.cam?F.opt.cam(T,F):cam);
+function cadreP(c,C,glisse){const p=S.p,F=p.F,SL=C.SL,I=C.IMP_,T=heureP(),calme=LB.motion.reduced(),fixe=calme||!LB.access.get('shake');SL.cx=480;SL.zoom=1;
+  const L=p.L.map((q,i)=>({q,u:T-q.t0,x:sait(q,i,T),s:q.s})).filter(o=>o.u>=0),vus=L.filter(o=>o.q.der||o.u<o.s.dur+(o.s.suit||2.2)),/* glisse : au départ d'un sort enchaîné, la caméra quitte le cadre du précédent en douceur */cam=L.reduce((m,o,i)=>{if(!o.s.cam)return m;const v=o.s.cam(o.u);if(v[0]===1)return m;const k=glisse&&i?borne(o.u/glisse):1;return k<1?v.map((x,j)=>m[j]+(x-m[j])*k*k*(3-2*k)):v},[1,480,270]),V=calme?[1,480,270]:I.cam(F,T,F.vue?F.vue(T,cam):F.opt&&F.opt.cam?F.opt.cam(T,F):cam);
   /* le souffle, et le chemin qu'il fait faire aux plis */const v=Math.max(L.reduce((m,o)=>m+(o.s.vent?o.s.vent(o.u):0),0),I.vent(F,T));p.vent=(p.vent||0)+v*Math.min(.05,Math.max(0,T-(p.vt||T)));p.vt=T;
   SL.zoom=V[0];SL.cam(c,...V);SL.vent=[v,p.vent];
   if(!fixe){const sx=[...F.sec,...I.secousse(F)].reduce((m,[h,k])=>{const d=T-h;return d>0&&d<.5?m+Math.sin(d*70)*k*Math.pow(1-d/.5,2):m},0);c.translate(sx,Math.abs(sx)*.5)}
