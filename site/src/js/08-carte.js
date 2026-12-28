@@ -20,7 +20,9 @@ const charge=(racine,fait,rate)=>{const s=document.createElement('script');s.src
  s.onload=()=>{const A=window.LB_CARTE;delete window.LB_CARTE;s.remove();if(!A)return rate();const img=u=>new Promise((ok,non)=>{const e=new Image();e.onload=()=>ok(e);e.onerror=non;e.src=u});
   Promise.all([img(A.fond),Promise.all(Object.keys(A.brume).map(z=>Promise.all(A.brume[z].map(img)).then(l=>[z,l]))),document.fonts&&document.fonts.load?document.fonts.load('800 20px "Alegreya SC"').catch(()=>{}):0])
    .then(([fond,brume])=>fait(fond,Object.fromEntries(brume),A.data),rate)};document.head.appendChild(s)};
-const style=()=>{if(CSS)return;CSS=document.createElement('style');CSS.textContent='#lbCarte{position:fixed;inset:0;z-index:130;touch-action:none;animation:lbcarte .3s ease}#lbCarte.part{opacity:0;transition:opacity '+FONDU+'ms ease;pointer-events:none}#lbCarte canvas{position:absolute;inset:0;width:100%;height:100%}'+
+/* à l'arrivée au Hub, la carte due se charge d'avance ; tout est rendu à la fermeture */
+let PRE=null;const precharge=racine=>PRE||(PRE=new Promise((ok,non)=>charge(racine,(...a)=>ok(a),()=>{PRE=null;non()})));
+const style=()=>{if(CSS)return;CSS=document.createElement('style');CSS.textContent='#lbCarte{position:fixed;inset:0;z-index:130;touch-action:none;animation:lbcarte .3s ease}#lbCarte.part{opacity:0;transition:opacity '+FONDU+'ms ease;pointer-events:none}#lbCarte canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}#lbCarte.pret canvas{opacity:1}'+
  '#lbCarte .mbtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:56px;height:48px;padding:0;cursor:pointer}#lbCarte .mbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}@keyframes lbcarte{from{opacity:0}}';document.head.appendChild(CSS)};
 /* o = {n : la zone atteinte, arrivee : à l'arrivée au Hub (sans bouton, un appui passe), sept : la tour du centre {img, ax, ay, k : échelle, pts, centre, debout}, onPart : dès que la carte commence à se retirer, racine : '' au Hub, '../' dans un chapitre, onFin : à la fin de l'ouverture ou d'un appui, onFerme} ; rend {ferme, passe} */
 function ouvre(o){
@@ -32,15 +34,15 @@ function ouvre(o){
  const taille=()=>{if(sc)sc.retaille()};addEventListener('resize',taille);
  let part=false;const fin=vu=>{if(mort||part)return;const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   /* vu : false seulement si carte.js manque */
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   /* vu : false seulement si carte.js manque */
- const self=cur={ferme(){if(mort)return;mort=true;cur=null;if(sc)sc.ferme();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
+ const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
- charge(o.racine||'',(fond,brume,data)=>{if(mort)return;const femme=LB.heroine();sc=scene(cv,fond,brume,data,{sceau:joue?sceau():null,veil:veilleurs(femme),sept:o.sept||null});sc.S.femme=femme;sc.onFin=()=>fin();
-  if(joue)sc.ouvre(n,LB.lang.cur);else sc.montre(n,LB.lang.cur)},joue?()=>fin(false):()=>self.ferme());
+ precharge(o.racine||'').then(([fond,brume,data])=>{if(mort)return;const femme=LB.heroine();sc=scene(cv,fond,brume,data,{sceau:joue?sceau():null,veil:veilleurs(femme),sept:o.sept||null});sc.S.femme=femme;sc.onFin=()=>fin();
+  if(joue)sc.ouvre(n,LB.lang.cur);else sc.montre(n,LB.lang.cur);requestAnimationFrame(()=>box.classList.add('pret'))},joue?()=>fin(false):()=>self.ferme());
  return self}
 /* la scène : une toile cv, l'image de la carte IMG, la brume FOG[zone] (deux moitiés), D les noms et trajets (carte.js), BTN le sceau et le Veilleur. Coordonnées 2400 x 1500. */
 function scene(cv,IMG,FOG,D,BTN){const W=2400,H=1500,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ease=u=>u*u*(3-2*u),lp=(a,b,u)=>a+(b-a)*u,
-T={mer:[1268,712,560,230],pied:34,noeud:.62,roule:1.45,br0:1.4,brume:1.3,fil0:2.45,titre:112,filMin:1.7,vit:290,bout:.1,cam0:1.4,cam:1.6,tient:1.5,dpr:1.5,zoom:2.6},doux=u=>{u=cl(u);return u*u*u*(u*(6*u-15)+10)};
+T={blason:[190,1330,130,190,185],mer:[1268,712,560,230],pied:34,noeud:.62,roule:1.45,br0:1.4,brume:1.3,fil0:2.45,titre:112,filMin:1.7,vit:290,bout:.1,cam0:1.4,cam:1.6,tient:1.5,dpr:1.5,zoom:2.6},doux=u=>{u=cl(u);return u*u*u*(u*(6*u-15)+10)};
 const P7=BTN.sept,LEGS={...D.legs},CENTRE={...D.centre},NOMS=D.noms,DEBOUT={...D.debout};if(P7){LEGS[7]=P7.pts;CENTRE[7]=P7.centre;DEBOUT[7]=P7.debout}
 const courbe=P=>{const L=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)];for(let k=0;k<24;k++){const t=k/24,f=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t*t*t);L.push([f(0),f(1)])}}L.push(P[P.length-1]);return L};
 /* ---------- UNE SEULE RECETTE DE BRODERIE : titre, bordure, chemin, Veilleur ----------
@@ -209,6 +211,8 @@ const regulier=u=>{u=cl(u);const b=T.bout,v=1/(1-b);return u<b?v*u*u/(2*b):u>1-b
 const marcheur=(g,n,wf,k,temps)=>{const P=route(n)(wf),A=DEBOUT[n]||[0,0],av=cl((wf-.8)/.2);P.x+=A[0]*av;P.y+=A[1]*av;/* à l'arrivée, un pas de côté pour ne cacher aucun nom */const marche=wf>0&&wf<1,v=veilleur((S.femme?'f':'h')+(P.dx<-4&&marche?'g':'d'));if(!v)return;const haut=Math.max(42,Math.min(66,190*k))/k,e=haut/(v.h-32),an=marche?.07*Math.sin(P.d*.09):0,saut=marche?Math.abs(Math.sin(P.d*.09))*haut*.05:0;
  g.save();g.translate(P.x,P.y-saut);g.fillStyle='rgba(2,3,14,.45)';g.beginPath();g.ellipse(0,saut,haut*.22,haut*.05,0,0,TAU);g.fill();g.rotate(an);g.drawImage(v.img,-v.ax*e,-v.ay*e,v.w*e,v.h*e);
  /* sa lanterne : le seul point de lumière */const lx=(v.lx-v.ax)*e,ly=(v.ly-v.ay)*e,R=haut*.26*(1+.05*Math.sin(temps*5)),h=g.createRadialGradient(lx,ly,0,lx,ly,R);h.addColorStop(0,'rgba(255,190,100,.42)');h.addColorStop(.35,'rgba(255,160,60,.16)');h.addColorStop(1,'rgba(255,160,60,0)');g.globalCompositeOperation='lighter';g.fillStyle=h;g.fillRect(lx-R,ly-R,2*R,2*R);g.restore()};
+/* de la mer unie, prise juste au-dessus du blason, au bord fondu : de quoi l'effacer */
+let PA=null;const patch=()=>PA||(PA=(()=>{const [x,y,w,h,dy]=T.blason,e=toileDe(w,h),q=e.getContext('2d'),k=IMG.width/W;q.drawImage(IMG,(x-w/2)*k,(y-h/2-dy)*k,w*k,h*k,0,0,w,h);q.globalCompositeOperation='destination-in';q.translate(w/2,h/2);q.scale(w/2,h/2);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'#000');d.addColorStop(.78,'#000');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);return e})());
 /* la mer de nuages du centre s'écarte (u de 0 à 1) et la tour y est : deux pans pris dans la mer peinte, au bord fondu, partent de chaque côté ; une frange reste à son pied */
 let MER=null;const mer=()=>MER||(MER=(()=>{const [x,y,w,h]=T.mer,e=toileDe(w,h),q=e.getContext('2d'),k=IMG.width/W;q.drawImage(IMG,(x-w/2)*k,(y-h/2)*k,w*k,h*k,0,0,w,h);q.globalCompositeOperation='destination-in';q.translate(w/2,h/2);q.scale(w/2,h/2);const d=q.createRadialGradient(0,0,0,0,0,1);d.addColorStop(0,'#000');d.addColorStop(.62,'#000');d.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=d;q.fillRect(-1,-1,2,2);return e})());
 function sept(g,u){const [x,y,w,h]=T.mer,m=mer(),[px,py]=P7.pts[P7.pts.length-1].slice(-1)[0],k=P7.k,pied=py-T.pied;
@@ -220,12 +224,12 @@ function contenu(g,n,k,ub,uf,o){g.drawImage(fond(n),0,0,W,H);
  if(o&&ub<1){const e=ease(ub);g.globalAlpha=1-e*e;VOL=VOL||toileDe(600,375);const q=VOL.getContext('2d');q.clearRect(0,0,600,375);neuf(n).forEach((im,i)=>q.drawImage(im,(i?1:-1)*e*330/4,-e*10));g.drawImage(borner(VOL),0,0,W,H);g.globalAlpha=1}
  if(P7&&n===7)sept(g,o?ease(cl((S.t-(S.noeud?T.noeud:0)-T.br0)/T.brume)):1);
  const gros=Math.max(1,3.6/(4.6*k));if(o)coutures(g,n,uf,Math.max(1,3.6/(4.6*cadre(n).k)));else for(let z=1;z<=n;z++){fil(g,z,1,gros)}
- g.drawImage(titre(S.lang),T.titre-13,T.titre-44,620*1.12,130*1.12);coudre(g);
+ /* au zoom, le titre et le blason s'effacent en fondu : jamais coupés par le cadre */const loin=cl(1-(k/tout().k-1.02)/.16);if(loin<1){const [x,y,w,h,dy]=T.blason;g.globalAlpha=1-loin;g.drawImage(patch(),x-w/2,y-h/2);g.globalAlpha=1}if(loin>0){g.globalAlpha=loin;g.drawImage(titre(S.lang),T.titre-13,T.titre-44,620*1.12,130*1.12);g.globalAlpha=1}coudre(g);
+ /* le Veilleur passe sous les noms : ils restent lisibles */ marcheur(g,n,o?regulier((S.t-(S.noeud?T.noeud:0)-T.fil0-.22)/duree(n)):1,k,S.t)
  g.textAlign='center';g.lineJoin='round';
  for(const [z,nm,x,y,sz,q] of NOMS){if(z>n)continue;const a=o&&z===n?cl((ub-.5)/.5):1;if(!a)continue;const s2=Math.max(sz,(q?13:11)/k),txt=typeof nm==='string'?nm:nm[S.lang==='en'?1:0];
   g.globalAlpha=a;g.font=(q===2?'italic 400 ':q?'700 ':'800 ')+s2+'px '+(q===2?'"Alegreya Sans",serif':'"Alegreya SC",serif');g.letterSpacing=q?(s2*.35)+'px':'1px';g.strokeStyle='rgba(16,18,42,.75)';g.lineWidth=s2*.22;g.strokeText(txt,x,y);g.fillStyle=q?'#b3b9d6':'#e8e2d0';g.fillText(txt,x,y)}
- g.globalAlpha=1;g.letterSpacing='0px';
- marcheur(g,n,o?regulier((S.t-(S.noeud?T.noeud:0)-T.fil0-.22)/duree(n)):1,k,S.t)}
+ g.globalAlpha=1;g.letterSpacing='0px';}
 const taille=max=>{dpr=Math.min(max||2,devicePixelRatio||1);vw=cv.clientWidth;vh=cv.clientHeight;cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)};
 const borne=m=>{const hw=vw/2/m.k,hh=vh/2/m.k;m.x=2*hw>=W?W/2:Math.max(hw,Math.min(W-hw,m.x));m.y=2*hh>=H?H/2:Math.max(hh,Math.min(H-hh,m.y));return m};
 const cadre=n=>{const P=LEGS[n]?LEGS[n].flat():[],X=P.map(p=>p[0]).concat(CENTRE[n][0]-170,CENTRE[n][0]+170),Y=P.map(p=>p[1]).concat(CENTRE[n][1]-270,CENTRE[n][1]+150),a=Math.min(...X)-90,b=Math.max(...X)+90,d=Math.min(...Y)-70,e=Math.max(...Y)+90;
@@ -245,7 +249,7 @@ const fin=()=>T.fil0+duree(S.n)+T.tient+(S.noeud?T.noeud:0);
 function boucle(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;S.t+=dt;peint();if(S.t<fin())raf=requestAnimationFrame(boucle);else if(api.onFin)api.onFin()}
 /* la carte ouverte au Hub : entière d'abord ; un appui rapproche, un glissé la déplace */
 const api={onFin:null,montre(n,lang){S.entree=false;S.mode='carte';S.n=n;S.lang=lang;cancelAnimationFrame(raf);taille();S.cam=tout();peint()},
- /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang){cancelAnimationFrame(raf);S.noeud=true;S.n=n;S.lang=lang;taille(T.dpr);toile=null;DOS=null;fond(n);neuf(n);for(let z=1;z<=n;z++)trajet(z);titre(lang);coudre(toileDe(1,1).getContext('2d'));for(const q of ['d','g'])veilleur((S.femme?'f':'h')+q);S.mode='ouvre';S.entree=true;S.t=0;last=performance.now();raf=requestAnimationFrame(boucle)},
+ /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang){cancelAnimationFrame(raf);S.noeud=true;S.n=n;S.lang=lang;taille(T.dpr);toile=null;DOS=null;fond(n);neuf(n);for(let z=1;z<=n;z++)trajet(z);titre(lang);coudre(toileDe(1,1).getContext('2d'));for(const q of ['d','g'])veilleur((S.femme?'f':'h')+q);S.mode='ouvre';S.entree=true;S.t=0;peint();last=performance.now();raf=requestAnimationFrame(boucle)},
  retaille(){taille(S.entree?T.dpr:2);if(S.mode==='carte')S.cam=tout();peint()},ferme(){cancelAnimationFrame(raf)},langue(l){S.lang=l;peint()},S};
 let p=null;cv.style.touchAction='none';
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='carte')return;p={x:e.clientX,y:e.clientY,cx:S.cam.x,cy:S.cam.y,d:0};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
@@ -253,5 +257,5 @@ cv.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.c
 cv.addEventListener('pointerup',e=>{if(!p)return;if(p.d<6){const r=cv.getBoundingClientRect(),m=S.cam,x=m.x+(e.clientX-r.left-vw/2)/m.k,y=m.y+(e.clientY-r.top-vh/2)/m.k,base=tout().k;S.cam=borne(m.k>base*1.2?tout():{k:base*T.zoom,x,y});peint()}p=null});
 return api}
 
-return{ouvre,MAX};
+return{ouvre,precharge,MAX};
 })();

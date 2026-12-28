@@ -1,7 +1,7 @@
 // Révélation de la septième tour au hub (site/src/js/09-hub-septieme.js ; planche docs/planches/hub-septieme.html). Usage : node hub-septieme.js (python3 build/build_site.py avant). Sortie attendue : errs []
 // La VII est fermée dans site/ : le test sert le hub du site, puis une copie où HUB_ESSAI vaut true, avec un crochet (window.__h). Temps simulé : la boucle est figée, RV.pas avance la scène.
-// 1. jeu public : rien d'une septième tour, même le Chapitre VI fini, et le hub se peint en entier (paysage, puis téléphone debout).   2. avant la fin du VI : fermée, cachée, sans nom, aucun haut fait du VII, la dernière cloche attend.
-// 3. sauvegarde neuve : la scène se joue, ses sons partent dans l'ordre, rien ne se touche, puis la tour s'ouvre ; elle ne se rejoue pas ; coupée en route, elle se rejoue.
+// 1. jeu public : rien d'une septième tour, même le Chapitre VI fini (ni dans la carte), et le hub se peint en entier (paysage, puis téléphone debout).   2. avant la fin du VI : fermée, cachée, sans nom, aucun haut fait du VII, la dernière cloche attend.
+// 3. sauvegarde neuve : la scène se joue, ses sons partent dans l'ordre, rien ne se touche, puis la tour s'ouvre et la carte la montre (une seule fois) ; elle ne se rejoue pas ; coupée en route, elle se rejoue.
 // 4. ancienne sauvegarde (VI déjà fêtée) ; « Passer » au bouton et à Échap ; choix du VI (cloche muette si sacrifiée) ; mouvement réduit.
 // 5. hauts faits : sept tours sonnées par open() -> Carillon de nuit, puis Une cloche pour les gouverner toutes.
 // 6. entrer, revenir une fois le VII fini ; réinitialiser : tour refermée, scène rendue, hauts faits gardés ; « Tout ouvert ».   7. tailles : chaque tour se touche, la carte ne couvre rien.
@@ -31,13 +31,13 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
   // 1. jeu public
   for(const vp of [{width:915,height:412},{width:412,height:915}]){const {pg,ctx}=await ouvre('public '+vp.width,FINI(6),{page:'index.html',vp});await pg.waitForTimeout(1800);
     const r=await pg.evaluate(()=>({n:document.querySelectorAll('.tw').length,peint:window.__ok===1,r7:document.documentElement.classList.contains('r7'),p:!!document.getElementById('r7pass'),vu:localStorage.getItem('lb-hub-sept'),tours:localStorage.getItem('lb-feats-tours'),txt:document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,'')}));
-    ok(r.n===6&&r.peint&&!r.r7&&!r.p&&r.vu===null&&r.tours==='3'&&!/First Bell/.test(r.txt),'public : '+JSON.stringify({...r,txt:0}));await ctx.close()}
+    ok(await pg.evaluate(()=>localStorage.getItem('lb-ch7-carte-du')===null&&!document.getElementById('lbCarte')),'public : une carte du VII');ok(r.n===6&&r.peint&&!r.r7&&!r.p&&r.vu===null&&r.tours==='3'&&!/First Bell/.test(r.txt),'public : '+JSON.stringify({...r,txt:0}));await ctx.close()}
 
   // 2. avant la fin du VI
   {const {pg,ctx}=await ouvre('avant',{...FINI(5),'lb-hub-lit':'[1,2,3,4,5]'});await pg.waitForTimeout(1500);const e=await etat(pg);
     ok(e.t==='done done done done done play closed'&&!e.on&&e.cache&&!e.nom&&e.tours==='6'&&e.reste==='1','avant : '+JSON.stringify(e));
     const f=await pg.evaluate(()=>{const F=__h.LB.feats,s={got:{},n:{}};for(const f of __h.LB.FEATS)if(!/^7-|^L-allbells|^V-chimes/.test(f.id))s.got[f.id]=f.tiers?f.tiers.length:1;localStorage.setItem('lb-feats',JSON.stringify(s));F.tours(6,true);const a=!!F.state().got['L-allbells'];__h.open(7);return{a,sept:F.liste().some(f=>String(f.grp)==='7'),carte:__h.carte()}});
-    ok(!f.a&&!f.sept&&!f.carte,'avant : la dernière cloche sonne trop tôt, ou un haut fait du VII se voit '+JSON.stringify(f));await ctx.close()}
+    ok(await pg.evaluate(()=>localStorage.getItem('lb-ch7-carte-du')===null),'avant : la carte du VII est due');ok(!f.a&&!f.sept&&!f.carte,'avant : la dernière cloche sonne trop tôt, ou un haut fait du VII se voit '+JSON.stringify(f));await ctx.close()}
 
   // 3. sauvegarde neuve
   {const tag='neuve',{pg,ctx}=await ouvre(tag,{...FINI(6),'lb-hub-lit':'[1,2,3,4,5]'},{q:'?back=6'});await scene(pg,tag);
@@ -48,9 +48,12 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
     ok(r.son.filter(s=>s[0]==='lampe-eteinte').length===6&&r.son.filter(s=>s[0]==='sourd-profond').length===3&&r.son.filter(s=>s[0]==='cloche'&&s[1]===.53).length>=2,tag+' : compte des sons '+JSON.stringify(r.son));
     ok((await etat(pg)).vu===null,tag+' : vue avant la fin');await pg.reload();await scene(pg,tag+' coupée');
     r=await pg.evaluate(()=>{const o={frais:__h.RV.frais,t:__h.RV.t};__h.pas(30);__h.peint();__h.peint();return o});ok(!r.frais&&r.t>2,tag+' coupée : la VI est fêtée deux fois '+JSON.stringify(r));
+    // la tour sortie : sa carte s'ouvre seule, peinte avec elle ; un appui la passe
+    await pg.waitForFunction(()=>{const c=document.querySelector('#lbCarte.pret canvas');return c&&c.width>300},null,{timeout:20000}).catch(()=>ok(0,tag+' : la carte du VII ne vient pas'));await pg.waitForTimeout(600);await pg.keyboard.press('Escape');await pg.waitForTimeout(900);
+    ok(await pg.evaluate(()=>!document.getElementById('lbCarte')&&localStorage.getItem('lb-ch7-carte-du')==='0'),tag+' : la carte du VII ne passe pas');
     let e=await etat(pg);ok(e.t===SIX+'play'&&!e.on&&e.out&&e.vu==='1'&&e.tours==='7'&&e.reste==='0'&&!e.cache&&e.nom==='Chapitre VII · The First Bell'&&!e.r7,tag+' : après '+JSON.stringify(e));
     ok(await pg.evaluate(()=>!document.getElementById('figwrap').inert&&document.activeElement.dataset.n==='7'&&document.getElementById('r7pass').hidden),tag+' : le hub ne reprend pas la main');
-    await pg.reload();await pg.waitForTimeout(1500);e=await etat(pg);ok(!e.on&&e.out&&e.t===SIX+'play',tag+' : rejouée au rechargement '+JSON.stringify(e));await ctx.close()}
+    await pg.reload();await pg.waitForTimeout(1500);e=await etat(pg);ok(await pg.evaluate(()=>!document.getElementById('lbCarte')),tag+' : carte du VII rejouée');ok(!e.on&&e.out&&e.t===SIX+'play',tag+' : rejouée au rechargement '+JSON.stringify(e));await ctx.close()}
 
   // 4. ancienne sauvegarde, « Passer », choix du VI, mouvement réduit
   for(const [tag,moyen,choix] of [['ancienne, bouton','clic','sceller'],['ancienne, Échap','touche','sacrifier']]){const {pg,ctx}=await ouvre(tag,{...FINI(6),...LIT6,'lb-ch6-choix':choix});

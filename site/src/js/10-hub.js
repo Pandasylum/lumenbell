@@ -546,7 +546,7 @@ function carteDoit(fresh){if(sansCarte())return;const st=states(),neuve=z=>!lu('
 const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
 function suite(){const f=carteSuite;carteSuite=null;if(f)f()}
 /* f : la fête, lancée quand la carte se retire (ou tout de suite s'il n'y en a pas) */
-function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carteDue())return suite();carteT=setTimeout(()=>{if(carteVue||leaving)return;if(!carteDue())return suite();if(occupe())return carteArrivee(HUB_T.carte.revoit,carteSuite);
+function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carteDue())return suite();LB.carte.precharge('').catch(()=>{});carteT=setTimeout(()=>{if(carteVue||leaving)return;if(!carteDue())return suite();if(occupe())return carteArrivee(HUB_T.carte.revoit,carteSuite);
   const n=carteDue();try{document.activeElement.blur()}catch(e){}montreCarte({n,arrivee:true,onPart:suite,onFin(){LB.store.set('lb-ch1-carte','1');for(let z=1;z<=n;z++)LB.store.set(CARTE_DU(z),'0');suite()}})},delai*1000)}
 /* la septième tour vient de sortir des nuages (09-hub-septieme.js) : sa carte, puis sa cloche */
 function carteSeptieme(){if(sansCarte())return chime(7,0);LB.store.set(CARTE_DU(7),'1');carteArrivee(HUB_T.carte.apres,()=>chime(7,0))}
