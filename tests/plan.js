@@ -119,7 +119,8 @@ function herite(){const cp=require('child_process'),dit=t=>console.error('relanc
   if(!['success','failure'].includes(avant.conclusion)){dit(`CI ${avant.id} ${avant.conclusion||'pas finie'} : série complète`);return[]}
   const J=JSON.parse(gh(`runs/${avant.id}/jobs?per_page=100`)),plan=J.jobs.find(j=>j.name==='Lots à lancer');
   if(!plan||plan.conclusion!=='success'||J.jobs.length!==J.total_count||J.jobs.some(j=>!['success','failure','skipped'].includes(j.conclusion))){dit(`CI ${avant.id} incomplète : série complète`);return[]}
-  const journal=j=>gh(`jobs/${j.id}/logs`),P=journal(plan),arbre=/^\S+Z TESTE ([0-9a-f]{40}) ([0-9a-f]{40})\s*$/m.exec(P),deja=/^\S+Z HERITE (\[.*\])\s*$/m.exec(P);
+  /* un journal porte des codes de couleur : un gh récent refuse de le rendre sans cette option, un plus ancien ne la connaît pas */
+  const journal=j=>{const u=`repos/${depot}/actions/jobs/${j.id}/logs`,lit=(...o)=>cp.execFileSync('gh',['api',...o,u],{maxBuffer:1<<28,stdio:['ignore','pipe','pipe']}).toString();try{return lit('--allow-escape-sequences')}catch(e){return lit()}},P=journal(plan),arbre=/^\S+Z TESTE ([0-9a-f]{40}) ([0-9a-f]{40})\s*$/m.exec(P),deja=/^\S+Z HERITE (\[.*\])\s*$/m.exec(P);
   if(!arbre||!deja){dit(`CI ${avant.id} sans trace de ce qu'elle a testé : série complète`);return[]}
   const verts=new Set(JSON.parse(deja[1]));for(const j of J.jobs)if(/^Lot \d+$/.test(j.name)&&j.conclusion!=='skipped')for(const m of journal(j).matchAll(/^\S+Z (?:##\[group\]|::group::)ok · (.+?) · \d+ s\s*$/gm))verts.add(m[1]);
   const fichiers=git('-c','core.quotepath=off','diff','--no-renames','--name-only',git('merge-tree','--write-tree',arbre[1],arbre[2]),'HEAD').split('\n').filter(Boolean);
