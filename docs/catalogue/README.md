@@ -6,7 +6,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 |---|---|---|---|
 | Crochet, anneau, platine : vieux fer rouillé | ![](fers.webp) | `shared/js/33-bati.js#crochet6`<br>`shared/js/33-bati.js#anneauMur6`<br>`shared/js/33-bati.js#anneauSol6`<br>`shared/js/33-bati.js#platine6`<br>`shared/js/33-bati.js#tige6` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Anneau au nom effacé, main du Colosse | ![](anneau-nom.webp) | `shared/js/33-anneau.js` | « anneau oui », 2026-12-27 |
-| Chaîne : maillons posés un à un | ![](chaine.webp) | `ch6-the-breach/11-kit6.js#chaine`<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
+| Chaîne : maillons posés un à un | ![](chaine.webp) | `shared/js/33-chaine.js#fil` (`LB.chaine`)<br>`ch1-ember-bridge/26-boss-body.js#chaine` | « effet chaîne, crochet 100% mieux », 2026-12-26 |
 | Bois, hublot, échelle, caisse, tonneau, corde, organeau | ![](bois.webp) | `shared/js/33-bois.js` (`LB.bois`)<br>`shared/js/33-objets.js` (`LB.objets`) | « Aaaah, voilà, la ça commence a être top », 2026-12-27 |
 | Feu : flamme, souffle, braises | ![](feu.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
 | Explosion et coup | ![](explosion.webp) | `shared/js/29-matiere.js` | « feu et d'explosion tres beau, on part sur ce modèle? », 2026-12-26 |
@@ -20,6 +20,7 @@ Une pièce, un dessin. On reprend la fonction, on change la couleur au besoin, o
 | Porte, vantaux, ferrures | ![](porte.webp) | `ch6-the-breach/14-decors.js#porteMur` | « Ok », 2026-12-25 |
 | Tour et rempart | ![](tour.webp) | `ch1-ember-bridge/22-p1-decor.js#tour` | « nickel », 2026-12-21 |
 | Plaie, cassure du corps | ![](plaie.webp) | `ch6-the-breach/18-elements.js#plaie`<br>`ch1-ember-bridge/27-plaies.js#PLAIES` | « c'est ça que je veux », 2026-12-26 |
+| Mains du Veilleur | ![](mains-veilleur.webp) | `shared/js/19-mains.js` | « main nickel », 2026-12-27 |
 | Mains et prise | ![](mains.webp) | `ch6-the-breach/11-kit6.js#main` | « exactement ce que je veux », 2026-12-26 |
 
 - **Tenir et relâcher** : la cour d'entraînement (`site/src/js/09-cour-jeu.js`) montre les six cas justes : ![](tenir.webp) En haut, réussi : le sort passe par-dessus (`LB.flot`) ou tourne autour. Au milieu, sans dôme : il traverse et touche ; relâché trop tôt : le dôme se brise, puis le sort touche. En bas, `LB.vortex` : la boule grossit avec ce qu'elle absorbe, jamais pour un saut, et repart dans la tête du boss ; relâchée trop tôt, elle retombe sur lui.

@@ -54,10 +54,10 @@ function houle(c,t,o,va,vb){const n=o.n;va=va==null?o.x0:Math.max(o.x0,va);vb=vb
     const xa=o.x0+Math.max(0,Math.floor((va-o.x0)/st)-1)*st,xb=vb+st*2,bas=i<n-1?Math.min(o.y1+2,RY(i+1)):o.y1+2;c.fillStyle=T[i];c.beginPath();c.moveTo(xa,bas);
     const f=x=>{const k=x/lam*Math.PI+ph;return y+bob-A*(1-Math.pow(Math.abs(Math.sin(k)),.8))*(.62+.38*Math.sin(x*.0071+i*2.1+t*.13))};
     let xe=xa;for(let x=xa;x<=Math.min(xb,o.x1+st);x+=st){c.lineTo(x,f(x));xe=x}c.lineTo(xe,bas);c.fill();
-    /* crêtes : une lame claire, plus vive sur le chemin de lune */
+    /* crêtes : une lame claire, plus vive sur le chemin de lune ; au rang de l'horizon, minuscules et séparées, celles hors du chemin font un seul tracé */
     const m0=Math.ceil((Math.max(o.x0,va-lam)/lam*Math.PI+ph)/Math.PI),m1=Math.floor((Math.min(o.x1,vb+lam)/lam*Math.PI+ph)/Math.PI),Lu=o.lune;
-    for(let m=m0;m<=m1;m++){const x=(m*Math.PI-ph)/Math.PI*lam,yy=f(x);let k=0;if(Lu){const w=Lu.w[0]+(Lu.w[1]-Lu.w[0])*d;k=cl(1-Math.abs(x-Lu.x)/w)}
-      const l=lam*(.2+.2*k),h=1+A*(.16+.3*k)*(.7+.3*Math.sin(t*2.1+m*2.3+i));c.fillStyle=k>.05?'rgba('+Lu.rgb+','+(.22+Lu.a*k)+')':o.cr;c.beginPath();c.moveTo(x-l,yy+A*.5+h*.3);c.quadraticCurveTo(x-l*.2,yy-.4,x,yy-.2);c.quadraticCurveTo(x+l*.2,yy-.2,x+l,yy+A*.5+h*.3);c.quadraticCurveTo(x,yy+h*1.1,x-l,yy+A*.5+h*.3);c.fill()}}
+    const G=i?null:new Path2D();for(let m=m0;m<=m1;m++){const x=(m*Math.PI-ph)/Math.PI*lam,yy=f(x);let k=0;if(Lu){const w=Lu.w[0]+(Lu.w[1]-Lu.w[0])*d;k=cl(1-Math.abs(x-Lu.x)/w)}
+      const l=lam*(.2+.2*k),h=1+A*(.16+.3*k)*(.7+.3*Math.sin(t*2.1+m*2.3+i));const g=G&&k<=.05?G:c;if(g===c){c.fillStyle=k>.05?'rgba('+Lu.rgb+','+(.22+Lu.a*k)+')':o.cr;c.beginPath()}g.moveTo(x-l,yy+A*.5+h*.3);g.quadraticCurveTo(x-l*.2,yy-.4,x,yy-.2);g.quadraticCurveTo(x+l*.2,yy-.2,x+l,yy+A*.5+h*.3);g.quadraticCurveTo(x,yy+h*1.1,x-l,yy+A*.5+h*.3);if(g===c)c.fill()}if(G){c.fillStyle=o.cr;c.fill(G)}}
   if(o.lune){const Lu=o.lune;c.fillStyle='rgba('+Lu.rgb+',1)';const g=c.globalAlpha;for(let i=0;i<(Lu.n||26);i++){const q=(i*.618)%1,d=q*q,y=o.y0+2+d*(o.y1-o.y0)*.94,w=Lu.w[0]+(Lu.w[1]-Lu.w[0])*d,x=Lu.x+(((i*.377)%1)-.5)*w*1.7+Math.sin(t*.8+i*2)*4,b=Math.sin(t*1.9+i*1.7);if(b<-.35)continue;const l=(4+d*30)*(.6+.4*b),h=.7+d*2.2;c.globalAlpha=g*Lu.a*(.35+.5*b);c.beginPath();c.moveTo(x-l,y);c.quadraticCurveTo(x,y-h,x+l,y);c.quadraticCurveTo(x,y+h,x-l,y);c.fill()}c.globalAlpha=g}}
 /* bordé : planches longues, même principe, avec fil du bois et clous. o.dy(x) : courbure de la virure */
 function borde(c,clip,box,seed,o){const r=rn(seed),[x0,y0,w,h]=box;c.save();if(clip)c.clip(clip);rect(c,x0,y0-20,w,h+40,o.joint);const D=o.dy||(()=>0);
@@ -152,14 +152,16 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,
   pile(-20,by-3,7,60,.1);pile(20,by-3,7,60,.16);
   {c.fillStyle='#1b120f';c.fillRect(-34,-322,68,13);c.fillStyle=o.boisJ||'#4c3a30';c.fillRect(-34,-322,68,9);c.fillStyle='rgba('+o.lis+',.45)';c.fillRect(-34,-322,68,1.6);B(c,P('M-34 -322H34V-309H-34Z'),[-34,-322,68,13],14,'rgba(6,4,6,.4)',31,.02,24,1.6);
     /* ferrures vides : une chaîne rompue, un crochet nu */
-    c.strokeStyle='#0c0a0c';c.lineWidth=4.4;c.beginPath();c.moveTo(-14,-311);c.lineTo(-14,-303);c.moveTo(14,-311);c.lineTo(14,-304);c.stroke();
-    for(let i=0;i<4;i++){c.strokeStyle='#120c0c';c.lineWidth=3;c.beginPath();c.ellipse(-14+(i%2)*.6,-299+i*7,i%2?1.2:3,4.4,0,0,TAU);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.3;c.stroke()}
-    c.strokeStyle='#120c0c';c.lineWidth=4;c.beginPath();c.moveTo(14,-304);c.lineTo(14,-297);c.arc(10,-296,4,0,2.5);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.4;c.stroke()}
+    {const K=LB.chaine.de('#6e4a38',o.fer||'#b88664'),P=[];for(let i=0;i<=12;i++)P.push([-14+Math.sin(i*.3)*.5,-303+i*2.5]);K.attache(c,-14,-303,4.6,.55);K.fil(c,P,5,.55);
+      /* le crochet nu : même platine, même fer que la chaîne */const t=new Path2D('M14 -303L14 -297');K.attache(c,14,-303,4.6,.55);K.ferP(c,t,3.2,.55,-s*Math.PI/2,1);K.crochet(c,14,-298,4.6,.55)}}
   pile(-33,by+2,11,66,.3);pile(33,by+2,11,66,.46);
   /* garde-corps : montants puis lisse courbe, une travée arrachée */
-  for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;c.strokeStyle='#0b151c';c.lineWidth=2.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+(i===6?3:0),y-17);c.stroke();c.strokeStyle='rgba('+o.lis+','+(.12+.5*lum(th))+')';c.lineWidth=.9;c.beginPath();c.moveTo(x+s,y);c.lineTo(x+s+(i===6?3:0),y-17);c.stroke()}
-  const lisse=(a,b)=>{c.beginPath();for(let i=0;i<=10;i++){const th=a+(b-a)*i/10,x=61*Math.sin(th),y=gy-29-9*Math.cos(th);i?c.lineTo(x,y):c.moveTo(x,y)}};
-  lisse(-1.45,.02);c.strokeStyle='#0b151c';c.lineWidth=3.6;c.stroke();c.strokeStyle='rgba('+o.lis+',.4)';c.lineWidth=1.2;c.stroke();lisse(.5,1.45);c.strokeStyle='#0b151c';c.lineWidth=3.6;c.stroke();c.strokeStyle='rgba('+o.lis+',.75)';c.lineWidth=1.2;c.stroke();
+  /* fer forgé, celui des chaînes : barres minces, main courante d'une pièce, arrachée à la brèche ; la rouille part des joints et coule */
+  const G=LB.chaine.de('#20343a',o.fer||'#86aca0'),barre=(d,w,a)=>G.ferP(c,new Path2D(d),w,.6,a,1,1),pt=th=>[61*Math.sin(th),gy-29-9*Math.cos(th)];
+  for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;const tx=x+(i===6?3:0);barre(i===6?`M${x} ${y}Q${x-1} ${y-10} ${tx+2} ${y-14}`:`M${x} ${y}L${x} ${y-17}`,1.9,-s*Math.PI/2);if(i!==6){G.rouiller(c,[[x,y-16],[x,y-1],[x,y-8]],3.4,23+i,.7);c.fillStyle='rgba(122,62,36,.55)';c.beginPath();c.moveTo(x-.8,y-15.5);c.lineTo(x+.8,y-15.5);c.lineTo(x+.15,y-15.500+4+(i*7%5));c.fill()}}
+  const lisse=(a,b,bout)=>{let d='';const Q=[];for(let i=0;i<=16;i++){const q=pt(a+(b-a)*i/16);Q.push(q);d+=(i?'L':'M')+q[0]+' '+q[1]}barre(d,2.9,0);G.rouiller(c,Q,3.2,51+Q.length*bout,.4);
+    /* le bout arraché : tordu, aminci, déchiré */const [x,y]=pt(bout>0?b:a),t=bout>0?`M${x} ${y}q4 0 5 3.500`:`M${x} ${y}q-4 -.5 -4.500 -4`;barre(t,2,0);G.rouiller(c,[[x,y],[x+bout*2,y+bout]],4,7,1)};
+  lisse(-1.45,.02,1);lisse(.5,1.45,-1);
   /* ---- toit : cloche d'ardoises, rangs courbes ---- */
   const T=new Path2D('M-52 -330Q-26 -340 -9 -382L0 -398L9 -382Q26 -340 52 -330Q0 -318 -52 -330Z');c.fillStyle='rgba(3,8,14,.8)';c.beginPath();c.ellipse(0,-330,46,6,0,0,TAU);c.fill();
   c.fillStyle=o.toit[0];c.fill(T);c.save();c.clip(T);const tw=y=>{const u=cl((-330-y)/66);return 52*Math.pow(1-u,1.9)+7*(1-u)*u*2+1};
