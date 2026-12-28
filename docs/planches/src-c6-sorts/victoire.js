@@ -32,7 +32,7 @@ const couve=(c,t,P,q,R,an,dessus)=>{if(q<=0||q>=1)return;const bat=.5+.5*Math.si
   langues=(n,j,z,l,or)=>{for(let i=0;i<n;i++){const a=(i+.8*H(i,j))/n*TAU+.1*Math.sin(t*7+i),p=pt(a,z),b=a+.55*Math.sin(-PI/2-a);flammeJ(c,p[0],p[1],b,r*l*(.55+.6*H(i,j+2)+.18*Math.sin(t*(13+5*H(i,j+3))+i*2))*dir(a),i+j,t,or)}};
  masse(c,rang(10,1,.55,.95,.34),'lum',.4);langues(9,5,.6,.95,false);masse(c,rang(13,9,.3,.8,.32),'or',.22);langues(11,13,.45,.9,true);masse(c,rang(10,17,.1,.5,.3),'or',.55);masse(c,rang(6,21,0,.24,.28),'or',.92)};
 /* un lambeau de flamme, arraché : la flamme commune ; le pied à l'origine, vers le haut */
-const lambeF=(c,w,h,ph,G)=>LB.matiere.foyer(c,0,h*.08,w*2.2,h*1.2,ph/11,Math.round(w*7)%23,0,G===TL?K6.R.lum:'feu');
+const lambeF=(c,w,h,ph,G)=>foyer6(c,0,h*.08,w*2.2,h*1.2,ph/11,Math.round(w*7)%23,0,G===TL?palV:palF);
 /* la boule de feu d'un seul tenant : son propre violet au dehors, brûlé par l'or ; ses langues tiennent au corps, se courbent, puis tout se déchire en montant. v ouverture, f ce qui reste, R rayon */
 const boule6=(c,t,P,an,v,f,R,seed)=>{const m=1-f,mo=64*m*m,H=(i,j)=>H2(i,seed+j),di=e=>an==null?1:.62+.62*Math.pow(.5+.5*Math.cos(e-an),1.4),f2=Math.pow(f,.55),
    /* un point du feu : angle, distance (1 au bord) ; il roule en s'ouvrant et monte en s'éteignant */pt=(a,q)=>[P[0]+Math.cos(a)*R*v*q*di(a),P[1]+Math.sin(a)*R*v*q*di(a)*.86-mo*(.4+q)-R*.1*v*q],
