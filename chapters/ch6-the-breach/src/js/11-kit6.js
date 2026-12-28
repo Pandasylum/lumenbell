@@ -79,7 +79,7 @@ function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);
   /* cas 1 : le verre étoilé ; 2 : une vitre manque */if(o.cas){c.save();c.clip(v);if(o.cas>1){poly(c,[[-10,-9],[-3.500,-9],[-5.200,-2],[-3.600,2],[-6.500,6],[-9.500,1]],T('ombre',.03));ligne(c,[[-3.500,-9],[-5.200,-2],[-3.600,2],[-6.500,6],[-9.500,1]],'#fff',.9)}const I=[3,-1];for(const L of [[[9,-8]],[[1,-9]],[[9,3]],[[5,6],[4,12]],[[-3,3],[-5,11]],[[-3,-4]]])ligne(c,[I,...L],T('lum',.95,.8),.6);ligne(c,[[6.500,-5],[2,-6],[-.5,-2],[.5,2],[4,3],[6.700,.8]],T('lum',.95,.45),.5);c.restore()}
   const m=(d,w,z)=>{c.strokeStyle=T('fer',z);c.lineWidth=w;c.lineCap='round';c.stroke(P(d))};m('M-10.6 -9L-8.8 12M10.6 -9L8.8 12',1.9,.2);m('M-4.9 -9L-4.2 12.4M4.9 -9L4.2 12.4',1.2,.3);m('M-10.9 -8L-9 11.6',.8,.85);
   for(const d of ['M-14 -8.6Q-8.6 -11.6 -6.2 -17.4L6.2 -17.4Q8.6 -11.6 14 -8.6Q0 -5.6 -14 -8.6Z','M-6.8 -17Q-3 -20.6 -1.6 -26L1.6 -26Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.4Q0 14.4 10.6 11.4L8 16.4Q0 18.8 -8 16.4Z']){const p=P(d);c.fillStyle=T('laiton',.42);c.fill(p);c.save();c.clip(p);c.fillStyle=T('laiton',.76);c.fillRect(-14,-27,11,46);c.fillStyle=T('laiton',.16);c.fillRect(5,-27,12,46);c.restore()}
-  m('M-14 -8.6Q0 -5.4 14 -8.6',1.2,.8);c.strokeStyle=T('laiton',.6);c.lineWidth=1.9;c.beginPath();c.arc(0,-30,3.6,0,TAU);c.stroke();c.restore()}
+  m('M-14 -8.6Q0 -5.4 14 -8.6',1.2,.8);LB.anse(c,LB.chaine.de(T("laiton",.42),T("laiton",.92)),8.6,-11.6,-33.4,2,.55);c.restore()}
 
 /* ---------- mains ---------- poignet à l'origine, x vers les doigts ; on voit le dos. s=1 : pouce côté +y, s=-1 : côté -y.
    Doigts en trois phalanges, dessinés de la griffe vers la jointure ; m : matière, g : matière des griffes, L : longueur des doigts, G : griffes, ep : épaisseur */
