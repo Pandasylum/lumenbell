@@ -338,6 +338,11 @@
    "date": "2026-12-27",
    "mots": "ça me semble bien",
    "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
+  },
+  "chapters/ch5-ashen-vigil/src/js/32-p2-decor.js#colonne": {
+   "date": "2026-12-27",
+   "mots": "tout ce qui est proposé est parfait",
+   "decision": "docs/decisions/2026-12-28-c5-salles.md"
   }
  },
  "contourne": [
@@ -560,6 +565,7 @@
   "wardFx": "interne",
   "wardSym": "ch1 ch2",
   "watcherChoc": "ch2 ch3 ch4 ch5 ch6",
+  "visage": "ch1 ch2 ch3 ch4 ch6",
   "watcherLanternCol": "",
   "watcherShadow": "ch1",
   "watcherTour": "ch2 ch3 ch6 ch7",
