@@ -97,6 +97,13 @@ const heaume=c=>{plaque(c,'M6 -8Q28 -10 40 4L37 15Q20 9 4 12Z',[4,-10,36,25],.4,
   c.save();c.beginPath();c.moveTo(-30,-62);c.quadraticCurveTo(-8,-86,16,-74);c.quadraticCurveTo(34,-60,36,-32);c.lineTo(30,-33);c.quadraticCurveTo(27,-56,12,-66);c.quadraticCurveTo(-6,-74,-26,-57);c.closePath();c.fillStyle=T('acier',.3);c.fill();c.restore();galon(c,[[-29,-60],[-8,-77],[14,-70],[29,-52],[33,-33]],2.4,.56);
   galon(c,BORD_T,3.2,.46,null,{droit:1,ferme:1,sd:8});c.save();c.clip(HELM);fillP(c,TOP,'#01030a');c.save();c.clip(TOP);poly(c,[[-40,-48],[-10,-48],[-10,-44],[-30,-43]],'rgba(28,72,120,.6)');c.restore();c.restore();clous(c,[[2,-51],[20,-12],[14,-3]]);
   neige(c,-26,27,-66,9,101,-1);for(const [x,y,l] of [[-37,-14,15],[-32,2,20],[-25,4,13],[-39,-22,10]]){poly(c,[[x-2.6,y],[x+2.6,y],[x,y+l]],T('glace',.5));poly(c,[[x-2.6,y],[x-.2,y],[x,y+l]],T('glace',.95))}};
+/* pommeau forgé, vu droit (la fusée part vers le bas) : une poire à sept pans qui s'évase depuis le collier, sa tranche à l'ombre, un éclat de glace taillé pris dans son chaton, le bouton où la soie est rivée */
+const POM=[[-4.6,8.6],[-9.6,-2.4],[-7.4,-9],[0,-11.4],[7.4,-9],[9.6,-2.4],[4.6,8.6]],GEL_P=['#173a5e','#33749f','#69b0cf','#a6dae6','#eaf9f7'];
+const pommeau=c=>{const O=K4.OR,n=POM.length,pan=(x,y)=>{let b=1e9,k=0;for(let i=0;i<n;i++){const p=POM[i],q=POM[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],d=((x-p[0])*-dy+(y-p[1])*dx)/Math.hypot(dx,dy);if(d<b){b=d;k=i}}return[b,k]},tr=(dx,dy)=>POM.map(p=>[p[0]+dx,p[1]+dy]);
+  O.bague(c,0,7.6,5.8,4.6,.42,null,{co:1.1,sd:5});
+  /* le bouton de rivure, puis l'épaisseur de la pièce */poly(c,[[-2.8,-10.4],[-2.2,-13.2],[2.2,-13.2],[2.8,-10.4]],T('or',.2));poly(c,[[-2.8,-10.4],[-2.2,-13.2],[.3,-13.2],[0,-10.4]],T('or',.52));poly(c,tr(1.7,1.5),T('or',.05));poly(c,tr(1.1,.9),T('or',.2));
+  /* la face : un chanfrein, une gorge, le plat martelé où la glace est prise */LB.joyau.cisele(c,{x:-11,y:-13,l:22,h:23,k:4,T:v=>T('or',v),v:.44,sd:9,bord:(x,y)=>pan(x,y)[0],haut:(x,y)=>{const b=pan(x,y)[0];return b<1.9?b*.9:b<2.5?1.71-(b-1.9)*1.2:1.2},bout:(x,y)=>pan(x,y)[1],pierres:[{x:0,y:-2.6,r:4.3,ry:1.22,tons:GEL_P,n:6,droit:1,a0:Math.PI/6,g:4,ag:0,sd:4}]});
+  /* le givre a pris une épaule et coule le long du pan */poly(c,[[-9.8,-3.4],[-8,-9.8],[-2.6,-12],[1.6,-11.9],[-1,-10],[-3.6,-9.6],[-5.6,-7.4],[-7,-6.4],[-7.8,-1.4]],T('neige',.6));poly(c,[[-9.4,-5],[-7.8,-9.9],[-2.4,-12.2],[.6,-12],[-3,-10.8],[-6.4,-8.6],[-8,-5.6]],T('neige',.97))};
 /* grande épée : gouttière, tranchant de gel, garde tombante, pommeau en lanterne */
 const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T('acier',v);
   poly(c,[[10,-12],[196,-9],[SW_L,0],[196,9],[10,12]],A(.3));poly(c,[[10,-12],[196,-9],[SW_L,0],[10,0]],A(.78));poly(c,[[10,-4],[176,-3],[186,0],[10,0]],A(.36));poly(c,[[10,0],[186,0],[176,3],[10,4]],A(.58));poly(c,[[196,-9],[SW_L,0],[186,0]],A(.96));poly(c,[[196,9],[SW_L,0],[186,0]],A(.44));B(c,PP([[10,-12],[196,-9],[SW_L,0],[196,9],[10,12]]),[10,-12,230,24],34,A(1).replace(',1)',',.3)'),81,0,26,1.4);
@@ -105,7 +112,7 @@ const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T
   for(const [x,l,h,v] of [[40,34,7,.9],[86,26,5,.8],[122,40,8,.94],[166,24,5,.86]]){poly(c,[[x,-11],[x+l*.3,-11-h],[x+l*.55,-9.6-h*.5],[x+l,-9.5],[x+l*.5,-6]],T('glace',v));poly(c,[[x+l*.3,-11-h],[x+l*.55,-9.6-h*.5],[x+l*.5,-6]],T('glace',v-.34))}for(const [x,l] of [[58,13],[104,18],[148,11],[182,15]])poly(c,[[x-4,10],[x+4,10],[x+1,10+l]],T('glace',.72));
   poly(c,[[-50,-5.4],[11,-5.4],[11,5.4],[-50,5.4]],T('bois',.12));for(let x=-48;x<8;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.5),2);brise(c,[[x,-5],[x+1.6,-1]],T('bois',.86),1.2)}
   plaque(c,'M2 -36Q14 -30 13 -9L13 9Q14 30 2 36L16 37Q25 24 24 9L24 -9Q25 -24 16 -37Z',[2,-37,23,74],.56,{w:3});galon(c,[[17,-34],[22,-20],[22,20],[17,34]],2.2);
-  plaque(c,'M-70 0L-60 -11L-48 -5V5L-60 11Z',[-70,-11,22,22],.34,{w:2.4,r:'or'});poly(c,[[-63,-4],[-55,-4],[-55,4],[-63,4]],T('glace',.7))},{k:kB()});
+  c.save();c.translate(-60,0);c.rotate(-Math.PI/2);pommeau(c);c.restore()},{k:kB()});
 /* lambeau de cape bleue : plis lourds, ourlet déchiré, pris par le givre ; LES : les lés de gauche partis avec l'épaule */
 const LES=5;
 /* un lé : quatre tons posés d'un creux à l'autre, l'arête au jour, l'ourlet mangé et givré. haut, coude de la courbe et bas de ses deux bords ; i le tirage */
