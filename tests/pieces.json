@@ -39,11 +39,24 @@
     "decision": "docs/decisions/2026-12-27-anneau-colosse.md"
    }
   },
+  "mains-veilleur": {
+   "nom": "Mains du Veilleur",
+   "famille": "mains",
+   "dessin": [
+    "shared/js/19-mains.js"
+   ],
+   "image": "docs/catalogue/mains-veilleur.webp",
+   "accord": {
+    "date": "2026-12-27",
+    "mots": "main nickel",
+    "decision": "docs/decisions/2026-12-27-mains-veilleur.md"
+   }
+  },
   "chaine": {
    "nom": "Chaîne : maillons posés un à un",
    "famille": "fers",
    "dessin": [
-    "chapters/ch6-the-breach/src/js/11-kit6.js#chaine",
+    "shared/js/33-chaine.js#fil",
     "chapters/ch1-ember-bridge/src/js/26-boss-body.js#chaine"
    ],
    "image": "docs/catalogue/chaine.webp",
@@ -226,6 +239,11 @@
   }
  },
  "neuves": {
+  "chapters/ch4-frostbound/src/js/34-p2-boss.js#poing": {
+   "date": "2026-12-27",
+   "mots": "le reste oui",
+   "decision": "docs/decisions/2026-12-27-mains-personnages.md"
+  },
   "chapters/ch6-the-breach/src/js/18-elements.js#foyer6": {
    "date": "2026-12-26",
    "mots": "feu et d'explosion tres beau, on part sur ce modèle?",
@@ -265,6 +283,46 @@
    "date": "2026-12-27",
    "mots": "c'est ce genre de détail que j'adore voir, oui je valide",
    "decision": "docs/decisions/2026-12-27-maisons-en-volume.md"
+  },
+  "chapters/ch1-ember-bridge/src/js/22-p1-pierres.js#arche": {
+   "date": "2026-12-27",
+   "mots": "très bien",
+   "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
+  },
+  "chapters/ch1-ember-bridge/src/js/22-p1-pierres.js#tour": {
+   "date": "2026-12-27",
+   "mots": "très bien",
+   "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
+  },
+  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js#colonnes": {
+   "date": "2026-12-27",
+   "mots": "très bien",
+   "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js#main": {
+   "date": "2026-12-27",
+   "mots": "ça me semble bien",
+   "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js#poing": {
+   "date": "2026-12-27",
+   "mots": "ça me semble bien",
+   "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js#poing7": {
+   "date": "2026-12-27",
+   "mots": "ça me semble bien",
+   "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/11-premier.js#poing7": {
+   "date": "2026-12-27",
+   "mots": "ça me semble bien",
+   "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
+  },
+  "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js#poing7": {
+   "date": "2026-12-27",
+   "mots": "ça me semble bien",
+   "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
   }
  },
  "contourne": [
@@ -356,21 +414,23 @@
   "affichage": "interne",
   "ailes": "",
   "anneauNom": "ch2 ch3 ch4 ch5 ch6 ch7",
+  "anse": "ch1 ch2 ch3",
   "apercu": "interne",
   "audio": "",
-  "bois": "ch1 ch7",
+  "battant": "ch1 ch2 ch3 ch4 ch5 ch6",
+  "bois": "",
   "bossDiff": "",
   "bossDmg": "",
   "cacheLayer": "",
   "card": "",
-  "chaine": "ch1 ch3 ch4 ch5 ch6 ch7",
+  "chaine": "ch3",
   "chapterName": "ch1 ch2 ch3 ch5 ch6 ch7",
   "charte": "interne",
   "choixVharos": "ch1 ch2 ch3 ch4 ch5",
   "chute": "interne",
   "cine": "",
   "cloches": "interne",
-  "coarse": "ch1 ch2 ch5 ch7",
+  "coarse": "ch1 ch2 ch5",
   "consigne": "ch7",
   "consigneMot": "interne",
   "contre": "",
@@ -432,6 +492,7 @@
   "loop": "",
   "lowMem": "ch6",
   "manette": "interne",
+  "mains": "ch1 ch2 ch4 ch6 ch7",
   "marteler": "ch1 ch2 ch3 ch4 ch5",
   "matiere": "",
   "mem": "",
@@ -451,6 +512,7 @@
   "pc": "interne",
   "perfSeries": "",
   "phases": "interne",
+  "pierre": "ch2 ch3 ch4 ch5 ch6 ch7",
   "plein": "ch1 ch2 ch3 ch4 ch5",
   "prep": "ch4",
   "quality": "",
@@ -498,9 +560,6 @@
   "chapters/ch1-ember-bridge/src/js/36-p2-decor.js": {
    "arc": 1
   },
-  "chapters/ch1-ember-bridge/src/js/38-p2-render.js": {
-   "fers": 1
-  },
   "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": {
    "arc": 1
   },
@@ -514,9 +573,6 @@
   "chapters/ch1-ember-bridge/src/js/80-cine-mains.js": {
    "mains": 3
   },
-  "chapters/ch2-silent-bells/src/js/16-backgrounds.js": {
-   "fers": 2
-  },
   "chapters/ch2-silent-bells/src/js/17-decors.js": {
    "fers": 1,
    "pilier": 1,
@@ -525,13 +581,7 @@
   "chapters/ch2-silent-bells/src/js/25-voix-corps.js": {
    "mains": 1
   },
-  "chapters/ch2-silent-bells/src/js/33-contres-ancien.js": {
-   "fers": 1
-  },
   "chapters/ch2-silent-bells/src/js/35-ancien-corps.js": {
-   "fers": 1
-  },
-  "chapters/ch2-silent-bells/src/js/37-ancien-gestes.js": {
    "fers": 1
   },
   "chapters/ch2-silent-bells/src/js/39-voix-sorts.js": {
@@ -539,9 +589,6 @@
   },
   "chapters/ch2-silent-bells/src/js/43-p3-da-game.js": {
    "tour": 1
-  },
-  "chapters/ch2-silent-bells/src/js/48-p3-dessin.js": {
-   "fers": 1
   },
   "chapters/ch2-silent-bells/src/js/48-p3-tour-pieces.js": {
    "pilier": 1
@@ -556,7 +603,6 @@
    "tour": 1
   },
   "chapters/ch2-silent-bells/src/js/86-cine-ancien.js": {
-   "porte": 1,
    "fers": 1
   },
   "chapters/ch2-silent-bells/src/js/86-cine-voix-entree.js": {
@@ -574,9 +620,6 @@
   "chapters/ch3-hollow-roots/src/js/25-egares-corps.js": {
    "mains": 1,
    "plaie": 1
-  },
-  "chapters/ch3-hollow-roots/src/js/26-villageois.js": {
-   "mains": 1
   },
   "chapters/ch3-hollow-roots/src/js/29-contres-rages.js": {
    "mains": 1
@@ -605,8 +648,7 @@
    "tour": 1
   },
   "chapters/ch4-frostbound/src/js/11-terrasse.js": {
-   "porte": 2,
-   "fers": 1
+   "porte": 2
   },
   "chapters/ch4-frostbound/src/js/12-feu.js": {
    "givre": 1
@@ -668,12 +710,8 @@
    "tour": 1,
    "givre": 1
   },
-  "chapters/ch5-ashen-vigil/src/js/11-argente.js": {
-   "mains": 1
-  },
   "chapters/ch5-ashen-vigil/src/js/15-cendre.js": {
-   "vague": 1,
-   "fers": 1
+   "vague": 1
   },
   "chapters/ch5-ashen-vigil/src/js/17-rythme.js": {
    "plaie": 1
@@ -764,9 +802,6 @@
    "fers": 1,
    "porte": 3
   },
-  "shared/js/20-watcher.js": {
-   "mains": 2
-  },
   "shared/js/26-foudre.js": {
    "foudre": 1
   },
@@ -782,7 +817,7 @@
    "fers": 1
   },
   "site/src/js/09-cour-decor.js": {
-   "tour": 2,
+   "tour": 1,
    "porte": 1
   },
   "site/src/js/09-cour-fillette.js": {
@@ -951,7 +986,7 @@
   "chapters/ch7-the-first-bell/src/js/10-montee.js": {
    "feu": 5,
    "tour": 10,
-   "fers": 18,
+   "fers": 15,
    "plaie": 3,
    "givre": 10,
    "vague": 3,
@@ -964,9 +999,9 @@
   "chapters/ch7-the-first-bell/src/js/10-kit7.js": {
    "tour": 3,
    "porte": 6,
-   "fers": 3,
+   "fers": 2,
    "givre": 2,
-   "mains": 4
+   "mains": 1
   },
   "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": {
    "tour": 1,
@@ -984,11 +1019,15 @@
   },
   "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": {
    "pilier": 2,
-   "tour": 5,
-   "porte": 6,
+   "tour": 6,
+   "porte": 7,
    "fers": 2,
-   "givre": 1,
-   "mains": 1
+   "givre": 2,
+   "mains": 3,
+   "arc": 1
+  },
+  "docs/planches/src-c7-films": {
+   "givre": 1
   }
  },
  "feu": {
@@ -1000,7 +1039,6 @@
   "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": 1,
   "chapters/ch1-ember-bridge/src/js/47-p3-contres.js": 2,
   "chapters/ch1-ember-bridge/src/js/61-menu-scene.js": 1,
-  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 4,
   "chapters/ch1-ember-bridge/src/js/86-outro-braises.js": 1,
   "chapters/ch2-silent-bells/src/js/33-contres-phare.js": 1,
   "chapters/ch2-silent-bells/src/js/51-phare-contres.js": 1,
@@ -1041,10 +1079,7 @@
  },
  "cerne": {
   "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
-  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 1,
-  "chapters/ch2-silent-bells/src/js/17-decors.js": 2,
   "chapters/ch2-silent-bells/src/js/19-decor-recifs.js": 2,
-  "chapters/ch2-silent-bells/src/js/20-decor-cale.js": 7,
   "chapters/ch2-silent-bells/src/js/25-voix-corps.js": 2,
   "chapters/ch2-silent-bells/src/js/33-contres-ancien.js": 4,
   "chapters/ch2-silent-bells/src/js/48-p3-tour-pieces.js": 2,
@@ -1057,7 +1092,6 @@
   "chapters/ch2-silent-bells/src/js/86-cine-voix-mort.js": 1,
   "chapters/ch3-hollow-roots/src/js/27-rages.js": 1,
   "chapters/ch3-hollow-roots/src/js/29-contres-ultimes.js": 1,
-  "chapters/ch4-frostbound/src/js/11-terrasse.js": 1,
   "chapters/ch4-frostbound/src/js/34-p2-boss.js": 2,
   "chapters/ch4-frostbound/src/js/39-contres-sentinelle.js": 1,
   "chapters/ch4-frostbound/src/js/41-p3-archives.js": 2,
@@ -1066,7 +1100,6 @@
   "chapters/ch5-ashen-vigil/src/js/10-desenchaine.js": 1,
   "chapters/ch5-ashen-vigil/src/js/11-argente.js": 1,
   "chapters/ch5-ashen-vigil/src/js/12-cendre-argent.js": 1,
-  "chapters/ch5-ashen-vigil/src/js/21-p1-plans.js": 1,
   "chapters/ch5-ashen-vigil/src/js/33-p2-contres.js": 1,
   "chapters/ch6-the-breach/src/js/13-monstre.js": 1,
   "chapters/ch6-the-breach/src/js/14-decors.js": 2,
@@ -1093,9 +1126,10 @@
   "docs/planches/src-contres-rages": 6,
   "docs/planches/src-umbryn": 7,
   "chapters/ch7-the-first-bell/src/js/10-montee.js": 38,
-  "chapters/ch7-the-first-bell/src/js/10-kit7.js": 9,
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js": 8,
   "chapters/ch7-the-first-bell/src/js/11-premier.js": 2,
   "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": 13,
-  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 5
+  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 5,
+  "docs/planches/src-c7-films": 1
  }
 }

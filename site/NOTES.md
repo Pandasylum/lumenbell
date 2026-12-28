@@ -52,3 +52,4 @@ Dixième choix : trois gestes au hasard puis un petit final (`09-cour-combo.js`)
 - 26 déc. 2026, marteler lisible (docs/decisions/2026-12-26-marteler-lisible.md) : la cour garde ses temps (`TG.hammer`) ; `brasFer` y accorde les crans de `LB.marteler.bras`, le dernier juste avant la casse.
 
 - 27 déc. 2026 · Hub : les grandes flammes de la tour I sont peintes dans un calque (FEU, 09-hub-scene.js) et repeintes une image sur trois, même dessin. Depuis la PR 699 elles pesaient 20 points de charge et le hub s’ouvrait quatre fois plus lentement sur appareil lent.
+- 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : la cour reprend `tourelle6`, `maison6`, `LB.bois` et `LB.cloches` ; palette `RC`, vue `OEIL`.
