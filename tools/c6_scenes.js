@@ -1,8 +1,8 @@
 // C6 : porte dans le jeu les plans de films6.js (cinématiques validées, docs/planches/src-c6-scenes), sans les recopier à la main.
-// Usage : ACORN=<dossier de node_modules/acorn> node tools/c6_scenes.js 6,7        (numéros des plans ; 6 et 7 = entrée et fin de la phase I, 8 à 10 = phase II, 11 à 14 = phase III)
+// Usage : ACORN=<dossier de node_modules/acorn> node tools/c6_scenes.js        (tous les plans du jeu ; une liste, 6,7 par exemple, n'écrit que ceux-là : pour un essai seulement ; 6 et 7 = entrée et fin de la phase I, 8 à 10 = phase II, 11 à 14 = phase III)
 // Fabrique la planche (build.py cines), en garde seulement ce que ces plans appellent, et écrit chapters/ch6-the-breach/src/js/19-y-scenes.js. Ne pas retoucher ce fichier à la main : ajouter un numéro ici et relancer.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),acorn=require(process.env.ACORN||'acorn'),{garde,matiere}=require('./c6_arbre.js');
-const R=path.resolve(__dirname,'..'),PL=(process.argv[2]||'6,7').split(',').map(Number),T=path.join(require('os').tmpdir(),'c6-cines.html');
+const R=path.resolve(__dirname,'..'),PL=(process.argv[2]||'6,7,8,9,10,11,12,13,14,24').split(',').map(Number),T=path.join(require('os').tmpdir(),'c6-cines.html');
 execFileSync('python3',[R+'/docs/planches/src-c6-scenes/build.py','cines',T,'--sans-son']);
 const s=fs.readFileSync(T,'utf8'),i=s.lastIndexOf('/*',s.lastIndexOf('la matière du spectacle')),a=s.indexOf('/* ---------- LB.vortex',i),j=s.indexOf('{fenteCiel,creuxCiel,coudeB,T6,RU6,DN}=S6;',a),e=s.indexOf('\n})();',s.indexOf('return{D6,TI,S6,sons',j));
 let src=s.slice(i,a)+'\n'+s.slice(s.indexOf('\n',j)+1,e);
@@ -36,10 +36,8 @@ une("lanternCol:'#ffe066'",'lanternCol:LB.BRAND.lantern',6);
 const filtre=(nom,clefs)=>{const A=acorn.parse('(()=>{'+src+'})()',{ecmaVersion:2022}),b=A.body[0].expression.callee.body.body;for(const st of b)if(st.type==='VariableDeclaration')for(const d of st.declarations)if(d.id.name===nom){const o=6;if(d.init.type==='ArrayExpression'){src=src.slice(0,d.init.start-o)+'{'+d.init.elements.map((x,k)=>clefs.includes(k)?k+':'+src.slice(x.start-o,x.end-o):0).filter(Boolean).join(',\n')+'}'+src.slice(d.init.end-o);return}
     src=src.slice(0,d.init.start-o)+'{'+d.init.properties.filter(p=>clefs.includes(p.key.name!=null?p.key.name:p.key.value)).map(p=>src.slice(p.start-o,p.end-o)).join(',')+'}'+src.slice(d.init.end-o);return}throw new Error(nom)};
 filtre('N',PL);filtre('RESTES',PL.map(k=>LIEU_DE[k]));filtre('USES',PL.flatMap(k=>US_DE[k]||[]));
-// P6 : ne cuire que les calques de ces plans
-if(Math.max(...PL)<8){let k=src.indexOf('  F.s0=plein(');src=src.slice(0,k)+src.slice(src.indexOf('\nreturn{V,raccord',k)).replace(/^\n/,'}\n').replace(/^/,'');src=src.replace("Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);",'').replace(";Q.luneR=lune(172)",'')}
-// et, avec plusieurs phases, seulement ceux de la phase jouée (init(n)) : 1 la porte (vue aussi de l'entrée de la II), 2 le rempart, 3 la brèche (vue aussi de la fin de la II)
-if(Math.max(...PL)>=8){une('function init(){Q.aV=','function init(n){Q.aV=');une('  F.q0=plein(','  if(n<3){F.q0=plein(');une(';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});',';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
+// P6 ne cuit que les calques de la phase jouée (init(n)) : 1 la porte (vue aussi de l'entrée de la II), 2 le rempart, 3 la brèche (vue aussi de la fin de la II)
+{une('function init(){Q.aV=','function init(n){Q.aV=');une('  F.q0=plein(','  if(n<3){F.q0=plein(');une(';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});',';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
 const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','voile','S'],txt);
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 const H=`/* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------
