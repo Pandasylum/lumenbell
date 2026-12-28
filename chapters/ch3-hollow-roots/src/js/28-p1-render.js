@@ -334,8 +334,8 @@ const CNTR=u=>({pose:'counter',o:{k:u<.3?ez(u/.3):1-ez(clp((u-(P1.riposte.durRag
 const MOTTE=['#0d0907','#1a120c','#2c2016','#43321f','#5e4a2e','#87704a'];
 function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)return;const r=rndS(seed),cols=['#d9ee7e','#9bc23a','#f4ffc0'];
   for(let i=0;i<Z.n;i++){const a=-Math.PI*.5+(r()-.5)*1.7,s=Z.v*(.4+r()*.6),L=.45+r()*.4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=cols[i%3];LB.fx.perle(c,x+Math.cos(a)*s*t,Math.min(sol,y+Math.sin(a)*s*t+Z.g*t*t),Math.cos(a)*s,Math.sin(a)*s+2*Z.g*t,2+r()*1.6)}
-  for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;LB.matiere.eclat(c,MOTTE,i,x+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t),t*6+i,z*.05)}
-  if(t<.6){c.globalAlpha=1-t/.6;c.strokeStyle='#1a100a';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x-50,sol-1);c.quadraticCurveTo(x,sol+4-6*Math.sin(t*5),x+50*(.4+.6*ez(t/.3)),sol-1);c.stroke()}
+  for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;LB.matiere.eclat(c,MOTTE,i,x+(i/Math.max(1,Z.clods-1)-.5)*70+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t),t*6+i,z*.05*Math.min(1,t*14))}
+  /* le sillon : la terre se fend sous l'arrêt (LB.fx.fente), un creux qui s'ouvre puis se referme, jamais un trait */if(t<.6){const k=ez(Math.min(1,t/.16)),o=1-ez(Math.max(0,(t-.2)/.4)),q=seed%30;c.globalAlpha=Math.min(1,o*1.6);LB.fx.fente(c,LB.fx.casse([[x-46*k,sol+1],[x-8,sol+3],[x+48*k,sol]],7,2.4,q),(i,u)=>.2+2.6*o*Math.pow(Math.sin(Math.PI*Math.min(1,.04+.92*u)),.8),['#120d0a','#3a2a1c','rgba(150,122,82,.55)'],q,.7)}
   c.globalAlpha=1}
 function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
   /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
