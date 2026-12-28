@@ -23,18 +23,12 @@ function bouffee(c,x,y,d,o){const vie=o.vie||1.1;if(d<0||d>vie+.35)return;const 
 /* gerbe : plusieurs langues peintes ton par ton, donc fondues en une seule masse. L : [X, W, k0, k1, phase, force des tons 0 à 3] */
 function fondu(c,L,t,o){for(let j=0;j<4;j++)for(const [X,W,k0,k1,ph,F] of L){const f=F?F[j]:1;if(f>.04)flux(c,X,u=>W(u)*f,k0,k1,t+ph,Object.assign({seul:j},o))}}
 function deflag(c,x,y,d,o){const vie=o.vie||.66;if(d<0||d>vie*1.5)return;LB.matiere.boom(c,x,y,d,(o.R||110)*1.02,{ton:LB.matiere.ton(o.tons),nuit:'suie',an:o.ouv==null||o.ouv>5?null:o.dir||0,dur:vie,seed:o.seed||1,sansF:o.fumee===0})}
-/* ---- glace : éclats taillés dans la masse, quatre facettes et une cassure, cuits une fois. 0 à 3 : morceaux trapus ; 4 à 7 : échardes */
-let GL=null;const FORMES=[[[-15,4],[-9,-9],[4,-12],[15,-4],[11,8],[-3,12],[1,-1]],[[-13,-5],[-1,-12],[13,-7],[12,6],[2,11],[-12,7],[-2,0]],[[-16,1],[-5,-10],[9,-8],[16,3],[5,9],[-8,10],[2,-1]],[[-11,-8],[6,-11],[14,1],[8,11],[-6,9],[-14,3],[-1,-2]],
-  [[-31,2],[-12,-7],[8,-6],[30,-1],[10,5],[-10,7],[-4,-1]],[[-28,-3],[-6,-6],[16,-7],[28,2],[6,7],[-16,4],[2,0]],[[-33,0],[-18,-6],[4,-8],[33,1],[2,4],[-14,5],[-6,-2]],[[-26,4],[-14,-5],[10,-6],[27,-3],[14,5],[-4,8],[1,-1]]];
-const glace=()=>GL||(GL=FORMES.map((F,k)=>LB.cacheLayer(76,34,c=>{c.translate(38,17);const m=F[6],P=F.slice(0,6),T=v=>K4.T('glace',v);for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6],up=-((a[1]+b[1])/2-m[1])/12,dr=((a[0]+b[0])/2-m[0])/(k>3?40:18);K4.poly(c,[a,b,m],T(cl(.5+.34*up+.16*dr+.05*(i%2))))}
-  /* veine de cassure et cœur plus sombre : on voit l'épaisseur */
-  K4.poly(c,[[m[0]-5,m[1]+1],[m[0]+3,m[1]-1],[m[0]+7,m[1]+3],[m[0]-1,m[1]+5]],T(.34));K4.brise(c,[[lp(P[0][0],m[0],.3),lp(P[0][1],m[1],.3)],m,[lp(P[3][0],m[0],.35),lp(P[3][1],m[1],.35)]],K4.T('glace',.98,.85),.9);K4.brise(c,[P[0],P[1],P[2]],K4.T('glace',1,.95),1.3)},{k:Math.min(LB.dpr,2)})));
-LB.mem.onLost(()=>{GL=null});
-function bloc(c,i,x,y,a,s){if(s<=.05)return;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.drawImage(glace()[i&7],-38,-17,76,34);c.restore()}
+/* ---- glace : le morceau de glace commun (LB.matiere, 'givre'). 0 à 3 : trapus ; 4 à 7 : échardes ; p : vu de biais */
+const bloc=(c,i,x,y,a,s,p)=>LB.matiere.eclat(c,'givre',i,x,y,a,s,p);
 /* débris : ils volent, rebondissent une fois et restent couchés au sol, puis fondent. o : n, v, dir, ouv, s, sol, vie, seed, ech (part d'échardes) */
 function debris(c,x,y,d,o){const vie=o.vie||1.2;if(d<0||d>vie)return;const q=rn(o.seed||3),sol=o.sol==null?1e4:o.sol,G=900;for(let i=0;i<(o.n||12);i++){const h=q(),h2=q(),h3=q(),a=(o.dir==null?-Math.PI/2:o.dir)+(h-.5)*(o.ouv==null?TAU:o.ouv),v=(o.v||300)*(.35+.85*h2),s=(o.s||.55)*(.35+h3*h3*1.1),vx=cos(a)*v,vy=sin(a)*v-40,Y0=sol+(i%4)*3-y;const e0=(o.r0||0)*Math.min(1,.6+h2);let X=vx*d+cos(a)*e0,Y=vy*d+G/2*d*d+sin(a)*e0*(sol<1e4?0:1),r=h*6+(h2-.5)*18*d;
     if(sol<1e4){const tc=(-vy+Math.sqrt(Math.max(0,vy*vy+2*G*Y0)))/G;if(d>tc){const e=d-tc,v2=-(vy+G*tc)*.3,Yb=v2*e+G/2*e*e;X=vx*tc+cos(a)*e0+vx*.35*Math.min(e,.35);if(Yb<0)Y=Y0+Yb;else Y=Y0;r=h*6+(h2-.5)*18*tc+(Yb<0?(h-.5)*5*e:0);if(Yb>=0)r=Math.round(r/Math.PI)*Math.PI+.08*(i%3-1)}}
-    const f=1-cl((d-vie*.62)/(vie*.38));bloc(c,h3>(o.ech==null?.55:1-o.ech)?4+i%4:i%4,x+X,y+Y,r,s*Math.sqrt(f))}}
+    const f=1-cl((d-vie*.62)/(vie*.38));bloc(c,h3>(o.ech==null?.55:1-o.ech)?4+i%4:i%4,x+X,y+Y,r,s*Math.sqrt(f),LB.matiere.culbute(i,d,h2))}}
 /* braises : elles filent, freinent, puis montent en se tordant */
 function braises(c,x,y,d,o){const vie=o.vie||1;if(d<0||d>vie)return;const q=rn(o.seed||9);for(let i=0;i<(o.n||16);i++){const h=q(),h2=q(),a=(o.dir==null?0:o.dir)+(h-.5)*(o.ouv==null?TAU:o.ouv),L=vie*(.45+.55*h2);if(d>L)continue;const e=d/L,s=1-Math.pow(1-e,2.4),D=(o.R||120)*(.35+h2)*s,X=x+cos(a)*D+sin(d*9+i)*5*e,Y=y+sin(a)*D*.85-70*e*e*(.4+h)+(o.g||0)*d*d,l=(1.2+3.4*(1-e))*(.6+.7*h);c.fillStyle=i%3?(e<.5?'#ffc768':'#ff9a35'):(e<.6?'#fff3cf':'#d4501f');const b=a+(e>.5?-.9*(e-.5):0),A=cos(b)*l*2.1*(1-e*.6),B=sin(b)*l*2.1*(1-e*.6)-l*e;c.beginPath();c.moveTo(X+A,Y+B);c.lineTo(X-B*.3,Y+A*.3);c.lineTo(X-A*.8,Y-B*.8);c.lineTo(X+B*.3,Y-A*.3);c.fill()}}
 /* flammes qui restent accrochées : pts [x, y, taille], k force */

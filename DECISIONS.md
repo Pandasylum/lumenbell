@@ -351,3 +351,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-28 · Nombre de coups : Facile sort 2, rage 3, dernier assaut 4 ; rage et dernier assaut 8 au plus en Normal, 10 en Difficile ; percer hors compte (Kevin) · docs/decisions/2026-12-28-nombre-de-coups.md
 - [2026-12-28 · combos communs, deux sorts au plus](docs/decisions/2026-12-28-combos-communs.md)
 - 28 décembre : images de référence jugées sur une empreinte sans compression, fin des échecs selon la machine : [docs/decisions/2026-12-28-empreintes.md](docs/decisions/2026-12-28-empreintes.md)
+- 28 décembre : après une première CI, un push ne rejoue que les tests rouges ou touchés ; jeu ou outil changé : tout : [docs/decisions/2026-12-28-relance-partielle.md](docs/decisions/2026-12-28-relance-partielle.md)

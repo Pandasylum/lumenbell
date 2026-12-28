@@ -80,7 +80,7 @@ const ENT1=(()=>{const T=E1,{X,ez,cl,lerp,TAU,ailes,rouleau,heurt,jaillit}=DEF,{
   /* le tour de boule : la traînée suit la vraie course de la boule */
   if(t>T.arme+.05&&t<T.abat+.12){const v=q=>Wd(corps(q).bt),a=Math.max(T.arme,t-.13),b=Math.min(t,T.abat);if(b>a+.02)X.ruban(c,q=>v(lerp(a,b,q))[0],q=>v(lerp(a,b,q))[1],0,1,.8,t*6)}
   /* l'impact : pierre, flammes courtes, deux vagues de poussière */
-  {const u=t-T.abat;if(u>0&&u<2){heurt(c,D,IMP,u,1.9,120);FXN.eclats(c,IMP,D-4,u,28,['#ffc15a','#ff7a2b','#8a6074','#5a3950'],420,83,D+8);jaillit(c,[IMP-22,D],-.7,u,84,14,60,t,D+6);jaillit(c,[IMP+26,D],.6,u-.03,70,12,70,t,D+6);if(u<.09){c.globalAlpha=1-u/.09;X.foyer(c,IMP,D-14,40,t,['#ff9a35','#ffd98a','#fff6d8']);c.globalAlpha=1}}
+  {const u=t-T.abat;if(u>0&&u<2){heurt(c,D,IMP,u,1.9,120);FXN.eclats(c,IMP,D-4,u,28,['#ffc15a','#ff7a2b','#8a6074','#5a3950'],420,83,D+8);jaillit(c,[IMP-22,D],-.7,u,84,14,60,t,D+6);jaillit(c,[IMP+26,D],.6,u-.03,70,12,70,t,D+6);if(u<.3)LB.matiere.boom(c,IMP,D-12,u,62,{ton:'feu',dur:.3,seed:5,sansF:1})}
    TRACES.saute(c,'e1',u,16,1,31)}
   /* le cri */
   lueur(c,gu,T,t);
@@ -127,8 +127,8 @@ const ENT2=(()=>{const T=E2,{ez,cl,TAU,sin,cos,cadre,ailes,fumee}=DEF,{tremble,l
   if(h.y>-90){const v=1-ez((QH[1]-h.y)/220);if(v>.02){c.fillStyle='rgba(6,3,14,'+.4*v+')';c.beginPath();c.ellipse(h.x,QH[1]+46,26*v,4,0,0,TAU);c.fill()}LB.drawWatcher(c,h.x,h.y,'idle',t,o)}
   const s=t-T.pose;if(s>0&&s<1)RET.poussEntree(t-RECU)}
  /* le tablier du pont pleut avant lui et avec lui : chaque pierre tourne, tombe dans la lave et la fait sauter */
- /* un morceau de tablier : bloc taillé, cassé d'un côté, dessus éclairé par la lune, dessous par la lave */
- const dalleT=(c,x,y,r,a,k)=>{const q=k3rnd(k+500),e=.55+.3*q(),j=()=>1+(q()-.5)*.35,P=[[-r*1.15,-r*e*j()],[r*.7*j(),-r*e],[r*1.2*j(),-r*e*.2],[r*.85,r*e*j()],[-r*.3,r*e*1.15],[-r*1.1*j(),r*e*.7]];c.save();c.translate(x,y);c.rotate(a);k3poly(c,P,'#5a3950');k3poly(c,[P[0],P[1],P[2],[r*.45,-r*e*.3],[-r*.8,-r*e*.35]],cos(a)>0?'#a87b8c':'#3a2440');k3poly(c,[P[3],P[4],P[5],[-r*.75,r*e*.35],[r*.5,r*e*.45]],cos(a)>0?'#a5502f':'#7a5068');c.strokeStyle='#2a1630';c.lineWidth=1.3;c.beginPath();c.moveTo(-r*.2,-r*e*.32);c.lineTo(-r*.05,r*e*.1);c.lineTo(-r*.3,r*e*.42);c.stroke();c.restore()};
+ /* un morceau de tablier : la pierre commune du pont */
+ const dalleT=(c,x,y,r,a,k)=>LB.pierre.bloc(c,k,x,y,a,r*2.4,r*1.5,FXN.PT.pont);
  const PI2=(()=>{const q=k3rnd(19);return Array.from({length:13},(_,i)=>({t:T.pierres+i*.085+q()*.05,x:[560,700,640,820,600,760,690,540,790,650,850,610,730][i]+q()*20,r:7+q()*13,a:q()*6,w:(q()-.5)*9,k:i}))})();
  const chute=(o,t)=>{const u=t-o.t;return-40+90*u+760*u*u},DUREE=(()=>{let u=0;while(-40+90*u+760*u*u<L)u+=.005;return u})();
  function pierres(c,t){for(const o of PI2){const u=t-o.t;if(u<0||u>=DUREE)continue;const y=chute(o,t),r=o.r;for(let j=1;j<4;j++){c.globalAlpha=.2/j;c.fillStyle='#c9a2a0';FXN.fuseau(c,o.x-r*.4+j*r*.2,y-r*1.4,o.x-r*.4+j*r*.2,y-r*(3+j*1.6),r*.16,'#8c6679')}c.globalAlpha=1;dalleT(c,o.x,y,r,o.a+o.w*u,o.k)}}
@@ -187,10 +187,10 @@ const ENT3=(()=>{const T=E3,{X,ez,cl,lerp,choc,TAU,sin,cos,cadre,ailes}=DEF,{tre
  /* ---- la silhouette : le vrai corps, en petit, d'une seule teinte ; deux coups d'ailes devant la lune ---- */
  const VOL=piste([[0,{hx:0,hy:0,b:-.34,v:-.1,a:-.08,te:.5,ja:6,el:1,F:[-40,-22,-1],P:[60,-14,-1],kf:[0,0,0],kn:[0,0,0],H:[-150,-120],hg:0,ho:.7,hs:-1,N:[130,-110],ng:0,no:.7,ns:-1,pl:0,pr:0,q:[90,-20,130,60,190,100],feu:1.2,foy:1,ca:.5,ra:0,rl:0,yeux:1,clos:0,sou:1,pL:0,pR:0,wL:-.5,wR:-.5}],[.42,{wL:-.66,wR:-.62}],[.62,{wL:.5,wR:.46},'i'],[.96,{wL:-.6,wR:-.56}],[1.16,{wL:.5,wR:.46},'i'],[1.5,{wL:-.4,wR:-.4}]]);
  let sil=null;LB.mem.onLost(()=>sil=null);
- function silhouette(c,t){const u=(t-T.vol[0])/(T.vol[1]-T.vol[0]);if(u<=0||u>=1)return;const e=u*u*.45+u*.55,x=lerp(856,560,u)+40*sin(u*PI),y=lerp(430,-150,e)+10*choc(t,.62,.4,.08),k=lerp(.2,.42,e),w=620,h=560,r=.62*Math.min(1.6,dpr);
-  sil=sil||document.createElement('canvas');const W_=Math.ceil(w*r),H_=Math.ceil(h*r);if(sil.width!==W_||sil.height!==H_){sil.width=W_;sil.height=H_}const s=sil.getContext('2d');s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,W_,H_);s.setTransform(r,0,0,r,w/2*r,(h-110)*r);
+ function silhouette(c,t){const u=(t-T.vol[0])/(T.vol[1]-T.vol[0]);if(u<=0||u>=1)return;const e=u*u*.45+u*.55,x=lerp(856,560,u)+40*sin(u*PI),y=lerp(430,-150,e)+10*choc(t,.62,.4,.08),k=lerp(.2,.42,e),w=960,h=860,r=.62*Math.min(1.6,dpr);
+  sil=sil||document.createElement('canvas');const W_=Math.ceil(w*r),H_=Math.ceil(h*r);if(sil.width!==W_||sil.height!==H_){sil.width=W_;sil.height=H_}const s=sil.getContext('2d');s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,W_,H_);s.setTransform(r,0,0,r,w/2*r,(h-260)*r);
   const p=VOL(t);p.t=t;p.brise=0;p.dosM=1;p.bas=1e9;p.dos=ailes(VOL,t,{x:40,y:-240,k:.95});COLOSSE.vif(s,p);s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-atop';s.fillStyle='rgba(24,17,56,'+lerp(.93,.7,e)+')';s.fillRect(0,0,W_,H_);
-  c.save();c.beginPath();c.rect(-140,-40,1240,374);c.clip();c.translate(x,y);c.drawImage(sil,-w/2*k,-(h-110)*k,w*k,h*k);
+  c.save();c.beginPath();c.rect(-140,-40,1240,374);c.clip();c.translate(x,y);c.drawImage(sil,-w/2*k,-(h-260)*k,w*k,h*k);
   c.restore()}
  /* ---- le Veilleur : il suit l'ombre des yeux, se campe, encaisse le choc, puis le cri ---- */
  const RP=[...LB.WATCHER_REST.hand,LB.WATCHER_REST.sa],GEST=piste([[0,{hx:28,hy:-94,sa:-1.5,le:0,gl:.7,ca:.2,cu:0,ve:1,dx:0}],[T.voitH,{hx:28,hy:-94,sa:-1.5,le:0,gl:.7}],[T.voitH+.24,{hx:32,hy:-112,sa:-1.35,le:-.1,gl:1}],[T.choc-.12,{hx:26,hy:-96,sa:-1.55,le:-.02,dx:0}],[T.choc+.05,{le:0,ca:.4,ve:1.4,dx:0}],[T.choc+.22,{hx:18,hy:-82,sa:-1.75,le:.22,ca:1.5,cu:.35,ve:5,dx:-22},'o'],[T.choc+.62,{hx:20,hy:-84,sa:-1.7,le:.18,ca:1.2,cu:.1,ve:3.6,dx:-26}],[T.tete,{hx:28,hy:-94,sa:-1.5,le:.02,ca:.3,cu:0,ve:1.2,dx:-26}],[T.pousse,{hx:32,hy:-104,sa:-1.3,le:.04,gl:1}],[T.cri+.06,{hx:28,hy:-94,sa:-1.5,le:.04,ca:.4,ve:1.4,dx:-26}],[T.cri+.24,{hx:20,hy:-84,sa:-1.7,le:.2,ca:1.5,ve:5,dx:-34},'o'],[T.finCri-.1,{hx:22,hy:-86,sa:-1.66,le:.18,ca:1.4,ve:4.4,dx:-38}],[T.garde-.04,{hx:RP[0],hy:RP[1],sa:RP[2],le:0,gl:.7,ca:.2,ve:1,dx:0}],[T.fin,{dx:0}]]);

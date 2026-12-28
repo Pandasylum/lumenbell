@@ -87,7 +87,7 @@ const TIS=[null,[[-34,-44,-150,-150,62,15,'#4b397b','#9d86cf'],[16,-165,130,-170
   [[34,-130,190,-150,82,18,'#1d1237','#5b4788'],[-8,60,-170,-130,84,18,'#655580','#c3b6c6'],[56,90,170,-70,70,16,'#281a49','#64519a'],[90,-40,210,-40,64,10,'#33245a','#8f78c4'],[-44,-30,-190,-120,46,13,'#4b397b','#9d86cf']]];
 const VER=[null,[[8,6,-150,-260,11],[14,16,90,-300,8],[4,18,-60,-200,6],[18,8,190,-220,6]],[[14,-24,150,-300,12],[18,4,210,-230,14],[12,24,-90,-280,11],[20,-10,70,-380,9],[10,14,-170,-200,8],[24,18,260,-160,7]]];
 /* gerbe d'eau : couronne de langues effilées, gouttes, onde qui s'élargit */
-function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;if(RIP.f()){w*=.5;h*=.42}const m=sin(Math.PI*Math.pow(v,.7)),A=c.globalAlpha;c.globalAlpha=A*Math.min(1,(1-v)*2.6);c.strokeStyle='rgba(166,227,204,.7)';c.lineWidth=1.6*(1-v)+.4;c.beginPath();c.ellipse(x,y+1,w*(.6+1.5*v),(w*(.6+1.5*v))*.17,0,0,TAU);c.stroke();
+function gicle(c,x,y,v,w,h,g){if(v<=0||v>=1)return;if(RIP.f()){w*=.5;h*=.42}const m=sin(Math.PI*Math.pow(v,.7)),A=c.globalAlpha;c.globalAlpha=A*Math.min(1,(1-v)*2.6);RPR.ride(c,x,y+1,w*(.6+1.5*v),v,'166,227,204',.8,.17,3);
   for(let j=0;j<3;j++){const k=[1,.74,.4][j];c.fillStyle=['#1d5c62','#5fa6a4','#d8fff0'][j];c.beginPath();for(let i=0;i<7;i++){const q=i/3-1,H1=h*m*(.45+.7*H(i,g))*(1-.35*q*q)*k,b=w*.17*k,X=x+q*w*.8,l=q*w*.6*v;c.moveTo(X-b,y+2);c.quadraticCurveTo(X-b*.5+l*.5,y-H1*.6,X+l*1.3,y-H1);c.quadraticCurveTo(X+b*.7+l*.5,y-H1*.5,X+b,y+2)}c.fill()}
   c.fillStyle='#c9f5e6';c.beginPath();for(let i=0;i<8;i++){const q=(i-3.5)/3.5,X=x+q*w*(.6+2*v),Y=y-h*(1+H(i,g+3))*3.6*v*(1-v);c.moveTo(X+2,Y);c.arc(X,Y,(1.2+1.4*H(i,g+5))*(1-v*.6),0,TAU)}c.fill();c.globalAlpha=A}
 let D0=null;

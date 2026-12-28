@@ -33,7 +33,7 @@ LU.e2={Z:pis([[0,3.3],[2.95,2.5],[3.3,2.5],[3.8,2.75],[4.6,3.1],[5.1,2.3],[5.55,
  lum(e){return{om:pis([[0,.62],[2.4,.42],[4.4,.5],[5.5,.7],[5.65,.1],[7,.2],[8.7,.45],[10,.16]])(e),col:'#040d28',re:1,w:3,src:RO,au:[640,250],rc:'#eefaf8',ch:[318,250,330,.55*S01(e,5.8,1)]}},
  dev(c,e){const L=[[RO[0],RO[1],250,.9*S01(e,1.5,2)],[318,244,230,.95*S01(e,.6,1)],[640,lp(400,130,ez(S01(e,.4,2.6))),lp(150,190,S01(e,2,1))*(1-.35*bo(e,4,4.6,.5)),.95]];if(e>8.3&&e<10.2)L.push([430,410,130,1]);if(e>4.4&&e<5.7)L.push([632,390,170,.95*S01(e,4.4,.5)]);nuit(c,N(e),L,'#020818');
   /* la glace lâche : le souffle, les lances qui passent devant nous */
-  const d=e-5.6;if(d>0&&d<1.6){lueur(c,632,GY-20,420,1*Math.exp(-d*4),'226,248,252');for(let i=0;i<7;i++)SO4.eclats(c,628,GY-30,d,{n:4,v:640+60*i,s:22+4*i,seed:930+i,a0:-2.95,da:2.7,vie:1.3});SO4.eclats(c,628,GY-10,d,{n:46,v:620,s:13,seed:941,sol:GY+4,vie:1.5})}
+  const d=e-5.6;if(d>0&&d<1.6){lueur(c,632,GY-20,420,1*Math.exp(-d*4),'226,248,252')}
   for(const [t,y] of [[3.32,96],[3.78,110]])SO4.eclats(c,610,y,e-t,{n:14,v:300,s:9,seed:950+y,vie:.9});
   flash(c,.85*ec(e,5.6));if(e>8.7&&e<9.3)lueur(c,430,VY-6,120,.9*Math.exp(-(e-8.72)*6),'236,250,252');objectif(c,e,.12+.8*bo(e,5.6,5.8,1.8)+.3*bo(e,10.5,10.6,.7),-360,90,28)}}}
 /* ---- III, entrée : une page, un œil dans le noir ; puis tout ce qui dormait se lève en contre-jour ---- */

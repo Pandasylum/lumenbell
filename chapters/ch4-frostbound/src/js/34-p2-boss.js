@@ -59,9 +59,9 @@ const givreP2=c=>{
   for(const P of [[[-60,-240],[-50,-228],[-54,-218],[-44,-206]],[[24,-258],[18,-242],[26,-232],[16,-222]],[[-40,-78],[-34,-60],[-42,-44],[-36,-30]]]){LB.fx.brisure(c,P,1,2.4,'#0b1c3a',.4);LB.fx.brisure(c,P,1,1.3,'#c9f0f2',.4)}
   c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-150,0,0,[[0,'rgba(134,207,224,0)'],[1,'rgba(134,207,224,.3)']]);c.fillRect(-SB.ox,-150,SB.w,150);c.fillStyle=lg(c,-60,0,150,0,[[0,'rgba(7,13,30,0)'],[1,'rgba(7,13,30,.34)']]);c.fillRect(-60,-SB.oy,SB.w,SB.h);c.restore();
   glacons(c,-78,46,-119,24,71,7);glacons(c,-62,44,-159,12,73,9);};
-const gelP2=c=>{const C=cristal;
-  /* le gel la soude au sol : cristaux montés sur les pieds, congère */
-  for(const [x,a,l,w,v] of [[-112,-.6,34,8,-.1],[-92,-.35,52,9,-.04],[-72,-.12,66,9,.02],[64,.2,60,10,-.1],[84,.42,48,9,-.04],[108,.66,34,8,.02],[-18,-.08,44,8,-.12],[2,.1,54,8,-.06],[-124,-.9,22,6,.06],[124,.95,24,6,.08],[-56,.16,40,7,.08],[46,-.1,40,7,.06]])C(c,x,2,a,l,w,v);
+const gelP2=c=>{const C=LB.matiere.cristal;
+  /* le gel la soude au sol : deux grands blocs qui la tiennent aux chevilles, leurs rejets couchés dehors, presque rien entre les pieds */
+  for(const [x,a,l,w,v] of [[-18,-.2,22,6,.02],[-7,.16,31,6,.04],[14,-.05,17,5,.06],[-58,.34,30,8,.02],[-98,-.3,40,8,-.02],[-80,-.13,84,13,.04],[-66,.1,47,9,.08],[-108,-.72,52,9,.05],[-126,-1.02,26,6,.1],[-117,-.5,20,5,.12],[-92,.12,24,7,.12],[47,-.3,26,7,.02],[60,-.02,43,9,.02],[76,.16,71,12,.04],[92,.5,34,8,.08],[103,.74,48,8,.04],[122,1.08,24,6,.1],[86,.02,22,7,.12]])C(c,x,3,a,l,w,v);
   enneige(c,[[-152,7],[-128,3],[-96,-4],[-62,-7],[-26,-1],[12,-1],[48,-6],[84,-5],[116,2],[142,7]],{h:13,lap:11,fin:24,sd:45,givre:.5,coule:0});};
 /* l'épaule lointaine est dessinée en miroir : son jour vient de l'autre côté, un ton plus bas */const LOIN_=mir=>mir?{cote:1,v:-.1}:{};
 /* la neige tassée au pied des deux chaînes */const bouts=c=>{enneige(c,[[-170,6],[-160,2.5],[-149,1],[-138,3],[-130,6]],{h:6,lap:9,fin:8,pente:[.3,.8],sd:49,coule:0,givre:.5});enneige(c,[[144,6],[154,2.5],[165,1],[176,3],[184,6]],{h:6,lap:9,fin:8,pente:[.3,.8],sd:52,coule:0,givre:.5})};
@@ -137,7 +137,7 @@ const PO={rest:{H:[-20,-190],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:
 /* estoc vers une vitre : la pointe finit au cœur de la vitre */
 function versVitre(p){const b=[566,196],d=Math.hypot(b[0]-p[0],b[1]-p[1]),x=p[0]+(b[0]-p[0])/d*236,y=p[1]+(b[1]-p[1])/d*236,A=Math.atan2(p[1]-y,p[0]-x);return{e:{H:[x-SX,y-GY],A,c:-.08},w:{H:[x-SX+78,y-GY-12],A:A+.06,c:-.03}}}
 /* ---------- calques, cuits à la demande ---------- */
-const BU=[-114,-354,228,328],BG=[-174,-70,360,88];   /* cadres du buste et du gel, au plus juste : x, y, largeur, hauteur */
+const BU=[-114,-354,228,328],BG=[-174,-82,360,100];   /* cadres du buste et du gel, au plus juste : x, y, largeur, hauteur */
 const cadree=(b,f)=>{const i=LB.cacheLayer(b[2],b[3],c=>{c.translate(-b[0],-b[1]);f(c)},{k:kB()});i.cadre=b;return i},calque=(c,k)=>c.drawImage(Q[k],...Q[k].cadre);
 const REC={ep:()=>epauliere(false),epl:()=>epauliere(true),entier:casque,epee,pres:()=>bras(false),loin:()=>bras(true),ombre:()=>ombre('#061430',.6),givre:()=>ombre('#86cfe0',.6),buste:()=>cadree(BU,c=>{dosP2(c);bustP2(c);givreP2(c)}),gel:()=>cadree(BG,c=>{gelP2(c);bouts(c)}),
   jambes:()=>{const J={};for(const k in JAMBES){const [f,w,h,ox,oy,x,y]=JAMBES[k],i=LB.cacheLayer(w,h,c=>{c.translate(ox,oy);c.save();c.translate(x,y);f(c);c.restore()},{k:kB()});i.o=[ox,oy,w,h];J[k]=i}return J},

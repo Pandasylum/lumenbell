@@ -35,7 +35,7 @@ function choixF(c,t){const x=S.p.fx,C=x.choix,F=C7F.FINAL,X=TXT[3];X.choix().for
 const poseF=(c,e)=>{const E=LB.ailes.E||0;c.drawImage(e,-E,0,W+2*E,H)};
 function peintF(c,t){const p=S.p,x=p.fx,k=c.canvas.width/W,sh=LB.motion.reduced()||!LB.access.get('shake')?0:S.shake;c.setTransform(k,0,0,k,0,0);LB.mem.use('final');
   if(!x||!x.sc||x.n!==SOMMETF.n()){c.fillStyle='#04050f';c.fillRect(0,0,W,H);return}
-  c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);if(LB.ailes.E){const e=x.large||(x.large=document.createElement('canvas'));if(!TOILES_F.includes(e)){e.__g=1;TOILES_F.push(e)}largeF(e).f(g=>{x.sc.f(g,x.u,t);if(x.choix)choixF(g,t)});poseF(c,e)}else{x.sc.f(c,x.u,t);if(x.choix)choixF(c,t)}LB.parfait.draw(c);c.restore();
+  c.save();c.translate(Math.sin(t*71)*sh*.5,Math.cos(t*57)*sh*.35);if(LB.ailes.E){const e=x.large||(x.large=document.createElement('canvas'));if(!TOILES_F.includes(e)){e.__g=1;TOILES_F.push(e)}largeF(e).f(g=>{x.sc.f(g,x.u,t);if(x.choix)choixF(g,t)});poseF(c,e)}else{x.sc.f(c,x.u,t);if(x.choix)choixF(c,t)}LB.parfait.draw(c);c.restore();LB.fx.touche(c,gt-S.hurtT);
   if(x.im){const q=(gt-x.im.t)/P3F.fondu;if(q>=1){LB.mem.zero(x.im.e);x.im=null}else{c.save();c.globalAlpha=1-q;poseF(c,x.im.e);c.restore()}}
   jaugeF();const C=x.choix;C7M.noir(c,Math.max(1-(gt-p.noir)/P2T.fondu,C&&C.fait!=null?borne((gt-C.fait-.25)/(P3F.noirS-.3)):0));
   if(x.dit){const [d,a,b]=[P3F.voix.d,P3F.voix.a,P3F.voix.b],v=x.u-x.h-P3F.voix.t;if(v<d)C7P.dire(c,TXT[3].tenir(),doux(v/a)*doux((d-v)/b),508)}

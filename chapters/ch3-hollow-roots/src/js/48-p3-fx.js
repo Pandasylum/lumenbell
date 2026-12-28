@@ -882,12 +882,13 @@ const KH=CHEF.toG(kneelP,kneelP.hN),GB=[KH[0]-20,-2];       /* le bâton lâché
 const dir=a=>[Math.cos(a),Math.sin(a)];
 /* pose finale : à genoux contre son bâton planté, éteint */
 function drawChef(c,x,y,T,P,st,o){return CHEF.draw(c,x,y,Object.assign({t:T,staff:st,whip:{tip:[-160,0],mid:[-90,0],amp:4,ph:0}},P,o||{}))}
-/* cercle de racines qui s'allume au sol autour du pied de la tour (n : part allumée 0 à 1, fl : éclat) */
-function sigil(c,n,fl,T){if(n<=0)return;const cx=STX,cy=STY+2,rx=210,ry=28,r=rnd(31);c.save();c.lineCap='round';
-  for(let i=0;i<36;i++){const u0=i/36;if(u0>n)break;const a0=Math.PI*.5+u0*TAU,a1=a0+TAU/36*1.05,w=r()*6-3;
-    c.strokeStyle='rgba(185,207,90,'+(.45+.45*fl)+')';c.lineWidth=1.6+fl*1.6;c.beginPath();c.moveTo(cx+Math.cos(a0)*rx,cy+Math.sin(a0)*ry+w*.3);c.quadraticCurveTo(cx+Math.cos((a0+a1)/2)*(rx+w),cy+Math.sin((a0+a1)/2)*(ry+w*.4),cx+Math.cos(a1)*rx,cy+Math.sin(a1)*ry);c.stroke();
-    if(i%4===0){const a=a0,p=[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry];c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]+Math.cos(a)*14,p[1]+Math.sin(a)*4-6);c.stroke()}}
-  c.restore()}
+/* le cercle : le sol se fend autour du pied de la tour, la sève y brille par-dessous (n : part ouverte 0 à 1, fl : éclat). La fente commune, sa lueur, des grains qui en montent */
+const SIG=['#10200c','#2f5220','#5f9038','#9ccf66','#d2f2a6','#fbffe8'];
+function sigil(c,n,fl,T){if(n<=.02)return;const cx=STX,cy=STY+2,rx=210,ry=28,N=48,m=Math.max(2,Math.round(N*Math.min(1,n))),B=[],A=c.globalAlpha;for(let i=0;i<=m;i++){const u=i/N,a=Math.PI*.5+u*TAU,w=u>0&&u<1?6*LB.matiere.H(i,31)-3:0;B.push([cx+Math.cos(a)*(rx+w),cy+Math.sin(a)*(ry+w*.5)])}
+  const ouv=(P,l,sd)=>{const Q=LB.fx.casse(P,9,2.2,sd),f=z=>(i,u)=>l*z*(LB.matiere.H(i>>1,sd+9)<.3?.3:.45+.85*LB.matiere.H(i,sd))*Math.min(1,(1-u)*9+(n>=1?1:.1));LB.fx.fente(c,Q,f(1),['#0a1307','#1c2f10','rgba(150,186,100,.35)'],sd,1);c.globalAlpha=A*(.35+.4*fl)*(.85+.15*Math.sin(T*7+sd));LB.fx.fente(c,Q,f(.24),['#c9ec92','#78ad48','#e6f8c4'],sd,1);c.globalAlpha=A};
+  c.save();LB.matiere.coule(c,B,u=>7+5*fl,.1+.16*fl,T,SIG);ouv(B,1.8+1.1*fl,31);
+  for(let i=3;i<m;i+=7){const p=B[i],k=16+16*LB.matiere.H(i,33),s=p[0]<cx?-1:1,d=p[1]<cy?-1:1;ouv([p,[p[0]+s*k*.6,p[1]+d*3+1],[p[0]+s*k,p[1]+d*(4+5*LB.matiere.H(i,34))]],1.1+.7*fl,40+i)}
+  const G=[];for(let i=0;i<16;i++){const q=(T*.55+LB.matiere.H(i,35))%1,p=B[Math.floor(LB.matiere.H(i,36)*m)];G.push([p[0]+6*Math.sin(T*2+i),p[1]-46*q,(1+1.6*LB.matiere.H(i,37))*(1-q),i+T*3])}LB.matiere.grains(c,SIG,G,.86,A*(.3+.6*fl));c.restore()}
 
 /* ---------- l'image ---------- */
 /* les tenues d'une scène, vues par le dessin du vortex : ch = départ du vortex, res = ok (relâché à temps), tot (trop tôt), tard (le dôme cède), none (pas tenu) */

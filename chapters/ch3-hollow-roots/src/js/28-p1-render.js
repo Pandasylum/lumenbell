@@ -331,10 +331,11 @@ const CNTR=u=>({pose:'counter',o:{k:u<.3?ez(u/.3):1-ez(clp((u-(P1.riposte.durRag
 /* repères de réussite et de fatigue, communs aux trois phases (comme l'arc de lumière et l'éclat du dôme du C2) : parade = garde commune (LB.contre ; parfaite : gouttes de sève en plus),
    tenir réussi ou relâcher = anneau sur le dôme, garde qui cède (tenue trop longue) = le contour du dôme se brise */
 /* signature du parfait au C3 : gouttes de sève (aplats) lancées du point d'impact, mottes sombres et sillon de racine sur le sol dessous ; rien sur le Veilleur ni la lanterne */
+const MOTTE=['#0d0907','#1a120c','#2c2016','#43321f','#5e4a2e','#87704a'];
 function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)return;const r=rndS(seed),cols=['#d9ee7e','#9bc23a','#f4ffc0'];
-  for(let i=0;i<Z.n;i++){const a=-Math.PI*.5+(r()-.5)*1.7,s=Z.v*(.4+r()*.6),L=.45+r()*.4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=cols[i%3];c.beginPath();c.arc(x+Math.cos(a)*s*t,Math.min(sol,y+Math.sin(a)*s*t+Z.g*t*t),2+r()*1.6,0,6.283);c.fill()}
-  for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=i%2?'#3a2a1c':'#241a12';c.save();c.translate(x+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t));c.rotate(t*6+i);c.fillRect(-z/2,-z/2,z,z*.8);c.restore()}
-  if(t<.6){c.globalAlpha=1-t/.6;c.strokeStyle='#1a100a';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x-50,sol-1);c.quadraticCurveTo(x,sol+4-6*Math.sin(t*5),x+50*(.4+.6*ez(t/.3)),sol-1);c.stroke()}
+  for(let i=0;i<Z.n;i++){const a=-Math.PI*.5+(r()-.5)*1.7,s=Z.v*(.4+r()*.6),L=.45+r()*.4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=cols[i%3];LB.fx.perle(c,x+Math.cos(a)*s*t,Math.min(sol,y+Math.sin(a)*s*t+Z.g*t*t),Math.cos(a)*s,Math.sin(a)*s+2*Z.g*t,2+r()*1.6)}
+  for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;LB.matiere.eclat(c,MOTTE,i,x+(i/Math.max(1,Z.clods-1)-.5)*70+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t),t*6+i,z*.05*Math.min(1,t*14))}
+  /* le sillon : la terre se fend sous l'arrêt (LB.fx.fente), un creux qui s'ouvre puis se referme, jamais un trait */if(t<.6){const k=ez(Math.min(1,t/.16)),o=1-ez(Math.max(0,(t-.2)/.4)),q=seed%30;c.globalAlpha=Math.min(1,o*1.6);LB.fx.fente(c,LB.fx.casse([[x-46*k,sol+1],[x-8,sol+3],[x+48*k,sol]],7,2.4,q),(i,u)=>.2+2.6*o*Math.pow(Math.sin(Math.PI*Math.min(1,.04+.92*u)),.8),['#120d0a','#3a2a1c','rgba(150,122,82,.55)'],q,.7)}
   c.globalAlpha=1}
 function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */
   /* dôme brisé (tenir raté ou fatigue) : effet commun LB.domeCrush, shared/js/20-watcher.js */
@@ -404,11 +405,9 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */
-  
-  if(now-S.hurtT<.3){X.fillStyle='rgba(255,90,70,'+(.22*(1-(now-S.hurtT)/.3))+')';X.fillRect(0,0,W,H)}
   if(FILM&&FILM.apres)FILM.apres(X,now);if(!(FILM&&FILM.tout)){drawCue(now);DY3.braises(X)}X.restore();
   X.setTransform(k,0,0,k,0,0);
   const vg=X.createRadialGradient(480,300,200,480,300,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');if(FILM&&FILM.vg)X.globalAlpha=FILM.vg();X.fillStyle=vg;X.fillRect(0,0,W,H);
-  X.globalAlpha=1;if(!FILM||FILM.over)drawOver(now);if(FILM&&FILM.fin)FILM.fin(X)
+  X.globalAlpha=1;LB.fx.touche(X,now-S.hurtT);if(!FILM||FILM.over)drawOver(now);if(FILM&&FILM.fin)FILM.fin(X)
   /* le nom du boss à la fin de chaque entrée (planche entrées, 22 déc.) */
   if(S.mode==='intro'&&!(FILM&&FILM.sansNom)){const reste=PHs().intro.dur-(now-S.cineT0);LB.scene.nom(X,NOM_IN-reste,PHN().eye(),PHN().boss(),CHAPTER.color,reste)}}

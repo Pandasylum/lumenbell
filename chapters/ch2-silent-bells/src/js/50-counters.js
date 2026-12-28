@@ -126,6 +126,6 @@ function draw(){
   if(S.flashHit>0&&!propre()&&!F_){const h=heartPos();LB.matiere.lueur(ctx,h.x,h.y,560,'255,244,214',S.flashHit*LB.access.voile())}
   if(S.mode==='play'&&S.phase===3&&S.form===2&&gt-S.roarT<.35){   // la Sans-Fond seule : les trois autres ont leur réveil (52-rages.js)
     const h=heartPos();LB.matiere.lueur(ctx,h.x,h.y-60,620,'214,248,240',.34*(1-(gt-S.roarT)/.35)*LB.access.voile())}
-  const hk=gt-S.hurtT;if(hk<.3){ctx.fillStyle=`rgba(255,40,30,${.25*(1-hk/.3)})`;ctx.fillRect(0,0,W,H)}
+  LB.fx.touche(ctx,gt-S.hurtT);
 }
 

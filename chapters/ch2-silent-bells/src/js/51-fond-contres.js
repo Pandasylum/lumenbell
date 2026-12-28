@@ -58,7 +58,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone
   function trap(M,e,v){const c=C();
     if(v<0){for(const[x,y]of[[HX-124,GY-126],[HX+12,GY-236],[HX+132,GY-126]])son(x,y,e-.02,.8);}
     else{const y=c[1]+24;CK.chasse(c[0]-70,y,v,{dir:PI-.2,ev:.8,R:130,n:6,e:12,sd:3});CK.chasse(c[0]+70,y,v,{dir:.2,ev:.8,R:130,n:6,e:12,sd:5});choc(c[0],c[1]-84,v,{dir:PI/2,f:.9,sd:35});goutte(c[0],c[1]+60,v,34,280,PI/2,3.6,57);for(let i=0;i<3;i++)son(c[0],c[1]-10,v-.02-i*.14,1.7-.25*i);
-      const z=v-.50;CK.chasse(c[0],c[1]-60,z,{dir:-PI/2,ev:.9,R:140,n:7,e:12,sd:9,col:['#1d6f7a','#6fc4bd','#eafff6']});goutte(c[0],c[1]-60,z,30,420,-PI/2,1.5,59)}}
+      const z=v-.50;CK.chasse(c[0],c[1]-60,z,{dir:-PI/2,ev:.9,R:140,n:7,e:12,sd:9,eau:1});goutte(c[0],c[1]-60,z,30,420,-PI/2,1.5,59)}}
 
   /* ---- tempête : ses deux cloches d'épaule se referment sur elle comme des cymbales ---- */
   const CY=(M,e,v,i)=>{const h=M.h,c=C(),s=i?1:-1,a=[HX+(i?132:-124)+20,GY-126],T0=h*(.14+.06*i),T1=h-(i?0:.13),k=c1(e,T0,T1),q=k*k*(1.5-.5*k),out=[c[0]+s*190,c[1]-30],b=k<1?bz(a,i?[LX+30,GY-600]:[LX-300,GY-420],out,sm(c1(q,0,.72))):out,u=v+(i?0:.13);
@@ -76,7 +76,7 @@ const FDC=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,OR3,MER3,fil,corde,rai,cone
   function cross(M,e,v){const L=lampe(),h=M.h,g=GU();
     for(const i of[0,1]){const A=SP(M,e,v,i),B=bouA(A),t0=h*(.06+.06*i),u=c1(e,t0,t0+h*.32),f=z=>bz([L.x,L.y],i?[LX-60,GY-600]:[LX-330,GY-330],B,z);if(u>0&&u<1)fil(f,Math.max(0,u-.45),u,10,1);const w=e-t0-h*.32;if(w>0)CK.chasse(B[0],B[1],w,{dir:i?PI*.6:PI*.75,ev:.8,R:70,n:5,e:8,sd:3+i});
       const ch=c1(e,h*.5,h)*(1-c1(v,.42,.46));if(ch>0)glowC(B[0],B[1],30+34*ch,'255,196,96',.95*ch);
-      if(v>=0&&v<.46){const d=vif(c1(v,-.05,.02)),al=1-c1(v,.40,.46),b=[lp(B[0],g[0],d),lp(B[1],g[1]+(i?6:-6),d)];rai(B,b,17+2*sin(gt*50+i),12,al,7)}
+      if(v>=0&&v<.46){const d=vif(c1(v,-.05,.02)),al=1-c1(v,.40,.46),b=[lp(B[0],g[0],d),lp(B[1],g[1]+(i?6:-6),d)];LB.matiere.rayon(ctx,B,b,7,23+2*sin(gt*50+i),al,gt,'or',{nl:6,ng:16})}
       const z=v-.44;if(z>0)verre(B,z,71+i*9,i?-.6:PI+.6)}
     if(v>=0){const al=c1(v,.02,.08)*(1-c1(v,.42,.52));glowC(g[0],g[1],74+8*sin(gt*44),'255,190,96',.95*al);glowC(g[0],g[1],36,'255,244,208',al);for(let i=0;i<4;i++)CK.chasse(g[0],g[1],v-.02-i*.10,{dir:(i%2?-1:1)*1.45-(i>1?.3:0),ev:.75,R:120,n:5,e:9,sd:13+i,d:.26});goutte(g[0],g[1]+30,v,26,330,-PI/2,2.8,47)
       if(M.sp==='cross'&&S.threats.some(q=>q.k==='bolt')&&v<.4)NV.foudre(ctx,[L.x,L.y],g,{or:1,w:6*(1-c1(v,.2,.4)),al:1-c1(v,.2,.4),seed:Math.floor(gt*20)%9})}}

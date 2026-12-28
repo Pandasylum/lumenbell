@@ -20,26 +20,29 @@ const can=(w,h,draw,k)=>{k=k||D;const e=mk(Math.max(1,Math.round(w*k)),Math.max(
 /* calque dont le navigateur reprend les pixels : tout est refait à l'image suivante */
 const veille=e=>{for(const v of ['contextlost','contextrestored'])e.addEventListener(v,()=>{if(e.width)stale=true});return e};
 const M=()=>{if(geo.aff)return{x:geo.mx,y:geo.my,r:geo.mr};const mr=Math.min(W,H)*.21;return{x:W/2,y:geo.hz-mr*.15,r:mr}};
-/* ---- nuages peints (planche docs/planches/hub-affiche.html) : de grandes masses à la gouache. La lumière ne prend que le bord tourné vers la lune, le ventre se perd dans la brume ---- */
-/* contour d'une masse : quelques gros dômes, des petits sur les bords ; pied en (x, y) */
-function dome(r,x,y,w,h){const S=new Path2D(),n=Math.max(4,Math.round(w/h*1.5)+1),p=.3+r()*.4;for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,e=Math.pow(1-u*u*.94,.7)*(.5+.5*Math.exp(-Math.pow((u-(p*2-1))/.5,2)))*(.82+r()*.3),q=Math.max(h*.12,Math.min(h*.5,w/n*.72)*(.62+.5*e)),a=x+u*w*.46,b=y-Math.max(0,h*e-q);S.moveTo(a+q*1.25,b);S.ellipse(a,b,q*1.25,q,0,0,TAU);
-    if(b<y-q*.6){S.moveTo(a+q*1.5,y);S.rect(a-q*1.2,b,q*2.4,y-b)}
-    const v=r()<.5?-1:1,d=q*(.42+r()*.2);S.moveTo(a+v*q*.95+d*1.2,b-q*.42);S.ellipse(a+v*q*.95,b-q*.42+d*.3,d*1.2,d,0,0,TAU)}
-  S.moveTo(x+w*.52,y);S.ellipse(x,y,w*.52,h*.16,0,0,TAU);return S}
-/* un cumulus : v = ton du corps, k = force de la lumière, F = couleur de la brume où il se perd ; sans F, son pied s'efface */
-function amas(c,x,y,w,h,seed,R,v,k,L,F){const r=rn(seed),d=Math.hypot(L[0]-x,L[1]-y)||1,ux=(L[0]-x)/d*.8,uy=Math.min(-.55,(L[1]-y)/d),m=Math.hypot(ux,uy),dx=ux/m,dy=uy/m,V=[[0,1,1,0,1],[-.24+r()*.1,.56,.62,.03,.7],[.2+r()*.12,.6,.5,.05,.62],[-.02+r()*.1,.72,.27,.07,.4]];
-  for(const [o,a,b,p,f] of V){const X=x+o*w,Y=y+p*h,ww=w*a,hh=h*b,S=dome(r,X,Y,ww,hh),e=h*.052*(.6+.4*b),kk=k*f,st=(q,t,al)=>{c.save();c.translate(-dx*e*q,-dy*e*q);c.fillStyle=css(ramp(R,t),al);c.fill(S);c.restore()};
-    c.save();c.clip(S);c.fillStyle=css(ramp(R,v+kk));c.fillRect(X-ww,Y-hh*2,ww*2,hh*3);st(1,v+kk*.6);st(2.6,v+kk*.3);st(5.2,v+kk*.1,.8);
-    B(c,null,[X-ww*.5,Y-hh,ww,hh*.55],Math.round(5+ww/hh*2),css(ramp(R,v+kk*.55),.16),(r()*900|0)+3,dx*.35,hh*.34,hh*.04);B(c,null,[X-ww*.5,Y-hh*.6,ww,hh*.45],Math.round(5+ww/hh*2),css(ramp(R,v*.72),.18),(r()*900|0)+5,.04,hh*.5,hh*.05);
-    if(!F)c.globalCompositeOperation='destination-out';const fo=F||'#000000';c.fillStyle=lg(c,0,Y-hh*.62,0,Y+hh*.06,[[0,css(fo,0)],[.55,css(fo,.5)],[1,css(fo,1)]]);c.fillRect(X-ww,Y-hh*.62,ww*2,hh*2);c.restore()}}
+/* ---- nuages peints : des bouffées qui se recouvrent, de la plus haute à la plus basse. Le jour se fond sur leur dos, du côté de la lune ; le ventre se perd dans les suivantes, puis dans la brume. Aucun trait ---- */
+/* un cumulus, pied en (x, y) : v = ton du corps, k = force de la lumière, F = couleur de la brume où il se perd ; sans F, son pied s'efface ; fin = 0 pour un modèle recopié en petit */
+function amas(c,x,y,w,h,seed,R,v,k,L,F,fin){const r=rn(seed),d=Math.hypot(L[0]-x,L[1]-y)||1,/* banc étiré : bouffées larges et couchées, jour pris par le haut */ long=fin===0?0:cl((w/h-4)/3),ux=(L[0]-x)/d*.85*(1-.65*long),uy=Math.min(-.5-.4*long,(L[1]-y)/d),m=Math.hypot(ux,uy),dx=ux/m,dy=uy/m,N=[],bas=F||css(ramp(R,v*.8)),cime=.28+r()*.44,creux=.15+r()*.7;
+  const gros=fin===0?0:cl((h-50)/170),pt_=1-.34*gros,env=u=>{const e=Math.pow(Math.max(0,1-Math.pow(Math.abs(u*2-1),2.4)),.62),a=(u-cime)/.24,b=(u-creux)/.09;return e*(.5+.5*Math.exp(-a*a)-.16*Math.exp(-b*b))},n=fin===0?13:Math.round(Math.max(20,Math.min(lp(20,44,cl((h-24)/50)),12+w/h*9))*(1+gros*.7)*(1-.3*long));
+  /* le dos : de petites bouffées serrées sur le contour ; le corps : de plus grosses, dessous */
+  for(let i=0;i<n;i++){const u=cl((i-.4+1.8*r())/n),e=env(u),q=h*(.07+.13*e+.09*r()*r())*pt_*(1+.45*long);N.push([x+(u-.5)*w,y-Math.max(q*.3,h*e-q)+(1-gros)*h*.1*r(),q*(1.1+.4*(1-gros)*r()+.2*r())*(1+.75*long),q,1])}
+  for(let i=0;i<n*1.3;i++){const u=.06+.88*r(),e=env(u),g=.1+.72*r(),q=h*(.09+.14*e)*(.75+.6*r())*pt_*(1+.3*gros);N.push([x+(u-.5)*w,y-h*e*g,q*(1.12+.36*r())*(1+.75*long),q,(.42+.6*g*g)*(1-.42*gros)])}
+  N.sort((a,b)=>a[1]-a[3]*.4-b[1]+b[3]*.4);
+  {const g=c.createLinearGradient(0,y-h*.8,0,y+h*.05);g.addColorStop(0,css(ramp(R,v+k*.22)));g.addColorStop(.7,css(ramp(R,v)));g.addColorStop(1,css(F||ramp(R,v*.85)));c.fillStyle=g;c.beginPath();c.moveTo(x-w*.47,y+h*.06);for(let i=0;i<=20;i++)c.lineTo(x+(i/20-.5)*w*.96,y-h*env(i/20)*.8);c.lineTo(x+w*.47,y+h*.06);c.fill()}
+  for(const [X,Y,a,b,f] of N){const w0=r()*6,cote=cl(.55+.45*(X-x)/(w*.5)*Math.sign(dx)*Math.min(1,Math.abs(dx)*1.6)),l=k*f*(.45+.55*cote),g=c.createLinearGradient(X+dx*a*.95,Y+dy*b,X-dx*a*.42,Y-dy*b*.7),t1=ramp(R,v+l*.34),t2=F?mx(ramp(R,v*.92),F,.35*cl(1-(y-Y)/h)):ramp(R,v*.86);
+    g.addColorStop(0,css(ramp(R,v+l*1.12)));g.addColorStop(.16,css(ramp(R,v+l*.86)));g.addColorStop(.42,css(t1,.94));g.addColorStop(.72,css(t2,.5));g.addColorStop(1,css(t2,0));c.fillStyle=g;const Pt=[],K=fin===0?14:40;
+    for(let i=0;i<K;i++){const t=i/K*TAU,q=.94+.13*Math.abs(Math.sin(t*2.5+w0))+(fin===0?0:.06*Math.abs(Math.sin(t*5.5+w0*2)))+.03*Math.sin(t*3+w0);Pt.push([X+Math.cos(t)*a*q,Y+Math.sin(t)*b*q])}LB.vol.trace.lisse(c,Pt,1);c.fill()}
+  /* le pied */c.save();if(!F)c.globalCompositeOperation='destination-out';else{c.globalCompositeOperation='source-atop'}
+  if(F){c.fillStyle=lg(c,0,y-h*.5,0,y+h*.02,[[0,css(F,0)],[.6,css(F,.45)],[1,css(F,.95)]]);c.beginPath();c.moveTo(x-w*.62,y+h*.3);for(let i=0;i<=20;i++)c.lineTo(x+(i/20-.5)*w*1.2,y-h*Math.min(.5,env(i/20)*.6+.04));c.lineTo(x+w*.62,y+h*.3);c.fill()}
+  else{c.fillStyle=lg(c,0,y-h*.42,0,y+h*.06,[[0,'rgba(0,0,0,0)'],[.55,'rgba(0,0,0,.45)'],[1,'#000']]);c.fillRect(x-w,y-h*.42,w*2,h*2)}c.restore()}
 /* bande de mer de nuages : rangs de l'arrière vers l'avant ; o = {w,h,z,seed,R,lx,ly,larg,v,k,creux}. creux : la mer se creuse sous la lune, les masses montent sur les bords.
    Au loin, des centaines de petits nuages : quelques modèles peints une fois par bande (NM.formes × NM.jours), recopiés à leur taille, retournés selon le côté de la lune. Devant, chacun est peint. */
 const NM={formes:4,jours:[0,.5,1],direct:16,l:6,h:1.5};
 function bandeN(c,o){const {w,h,z,R}=o,r=rn(o.seed),kk=c.getTransform().d,K=x=>{const u=1-Math.min(1,Math.abs(o.lx-x)/o.larg);return u*u*(3-2*u)},ton=x=>ramp(R,o.v+.08+.42*o.k*K(x)),force=k=>o.k*(.32+.68*k),A=[];
   for(let y=z*2.2;y<h+z*.6;y+=z*(1.02+r()*.3)){const g=[];for(let x=-z*2+r()*z*3;x<w+z*3;){const b=1-o.creux*K(x)*.5,s=.55+Math.pow(r(),1.6)*1.1,W1=z*(4.2+r()*4)*(.7+.5*s);g.push([x,W1,Math.min(z*2.05,z*(.75+.85*s)*b*(A.length?.85:1)),(r()*9e4|0)+1,r()]);x+=W1*(.4+r()*.34)}g.sort((a,b)=>b[2]-a[2]);A.push([y,g])}
   const G=c.createLinearGradient(o.lx-o.larg,0,o.lx+o.larg,0);for(let j=0;j<=8;j++)G.addColorStop(j/8,css(ton(o.lx+(j/4-1)*o.larg)));
-  const peint=(W1,h1,s,v,k,L)=>{const e=mk(Math.ceil(W1*1.5*kk),Math.ceil(h1*1.9*kk)),q=e.getContext('2d');q.scale(kk,kk);amas(q,W1*.75,h1*1.6,W1,h1,s,R,v,k,L);return e},pose=(e,x,y,W1,h1)=>c.drawImage(e,x-W1*.75,y-h1*1.6,W1*1.5,h1*1.9);
-  const lot=A.reduce((n,a)=>n+a[1].length,0)>NM.direct,S=[];if(lot)NM.jours.forEach((d,i)=>{S[i]=[];for(let f=0;f<NM.formes;f++)S[i].push(peint(z*NM.l,z*NM.h,o.seed*31+f*97+7,o.v*(.92+.05*f),force(d),[z*NM.l*(1.6-.85*d),-z*9]))});
+  const lot=A.reduce((n,a)=>n+a[1].length,0)>NM.direct,peint=(W1,h1,s,v,k,L)=>{const e=mk(Math.ceil(W1*1.5*kk),Math.ceil(h1*1.9*kk)),q=e.getContext('2d');q.scale(kk,kk);amas(q,W1*.75,h1*1.6,W1,h1,s,R,v,k,L,null,lot?0:1);return e},pose=(e,x,y,W1,h1)=>c.drawImage(e,x-W1*.75,y-h1*1.6,W1*1.5,h1*1.9);
+  const S=[];if(lot)NM.jours.forEach((d,i)=>{S[i]=[];for(let f=0;f<NM.formes;f++)S[i].push(peint(z*NM.l,z*NM.h,o.seed*31+f*97+7,o.v*(.92+.05*f),force(d),[z*NM.l*(1.6-.85*d),-z*9]))});
   for(const [y,g] of A){c.fillStyle=G;c.fillRect(0,y,w,h);g.forEach(([x,W1,h1,s,q],j)=>{const yy=y+z*.3*(j/g.length);if(yy-h1*1.6>h)return;
     if(!lot){const e=peint(W1,h1,s,o.v*(.9+.16*q),force(K(x)),[o.lx-x+W1*.75,o.ly-yy+h1*1.6]);pose(e,x,yy,W1,h1);e.width=0;return}
     const e=S[Math.min(NM.jours.length-1,Math.round(K(x)*(NM.jours.length-1)))][s%NM.formes];if(x>o.lx){c.save();c.translate(x,0);c.scale(-1,1);pose(e,0,yy,W1,h1);c.restore()}else pose(e,x,yy,W1,h1)})}
