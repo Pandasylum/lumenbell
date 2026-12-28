@@ -21,5 +21,6 @@
 - 26 déc. 2026, relecture en images (docs/decisions/2026-12-26-relecture-c4-c6.md) : `nomD` d'une scène décale son titre ; `casse6` donne cinq formes d'éclats ; `VUS6` empêche de repeindre une dalle déjà cassée. `19-y-scenes.js` se régénère, sa source est `docs/planches/src-c6-scenes`.
 
 - 27 déc. 2026 : maisons, puits et lampadaire en vrai volume (`LB.vol.croisee`, `huis`, `poutre`, `LB.bois`) ; docs/decisions/2026-12-27-maisons-en-volume.md. Dernier plan du C5 et porte du C6 : mêmes stalles, statues, corps, à changer ensemble.
+- 27 déc. 2026, volume (docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md) : villages rangés par `LB.vol.ranger6` ; tour lointaine sans fenêtre, elle est secrète.
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : index du Doyen : `chutH` le pose sur les lèvres, il suit la tête.
 - 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : rayons des films : mêmes changements dans docs/planches/src-c6-scenes et les fichiers fabriqués.

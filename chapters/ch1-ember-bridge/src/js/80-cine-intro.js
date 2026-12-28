@@ -140,7 +140,7 @@ const DA=(()=>{
   const RV={pierre:['#160c24','#2f2042','#4c3558','#755470','#a47c8a','#d6aca4','#f6dcc8'],corne:['#1a0d1e','#38202e','#5c3a40','#8a5c54','#b98672','#e6bc9a'],etole:['#1a1030','#35244e','#5a4066','#866078','#bb8c94','#f0cab8'],ombre:['#0c0618','#1a0f28'],fer:['#120b1c','#2c2236','#544660','#8d7c92','#d8c8d0'],laiton:['#24140e','#5e3a1e','#9c6a2e','#d8a552','#ffe7ae'],lum:['#7a3416','#c8652a','#f5a848','#ffd98e','#fff4d2'],rouille:['#2a1210','#5a2a1c','#94502c','#c88450']},
     TV=(r,v,a)=>LB.vol.css(LB.vol.ramp(RV[r],v),a==null?1:a);
   /* une maison : x son bord gauche, y son pied, l sa largeur, g côté du long mur ; dessinée trois fois plus grand puis réduite. Rend ses fenêtres et sa cheminée pour la vie du village */
-  function logis(c,x,y,l,sd,g){const r=rnd(sd),k=1/3,s=l/49,w=l/k/1.06,x0=x/k,F=[];c.save();c.scale(k,k);const f=LB.vol.maison6(c,x0,y/k,w,w*(.43+.06*r()),sd,.5,{d:g,R:RV}),e=w/60;
+  function logis(c,x,y,l,sd,g){const r=rnd(sd),k=1/3,s=l/49,w=l/k/1.06,x0=x/k,F=[];c.save();c.scale(k,k);const f=LB.vol.maison6(c,x0,y/k,w,w*(.43+.06*r()),sd,.5,{d:g,R:RV,avant:1}),e=w/60;
     for(let i=0;i<2;i++){const a=(i?3.6:4.6)*e,h=(i?6:7)*e,[X,Y]=f[i],bi=i?-g*.2:0,q=(m,n)=>[X+m*a,Y+n*h+m*a*bi];/* encadrement de bois, tableau, carreaux, croisée, appui */
       poly(c,[q(-.72,-.66),q(.72,-.66),q(.72,.62),q(-.72,.62)],TV('corne',.12));poly(c,[q(-.5,-.5),q(.5,-.5),q(.5,.5),q(-.5,.5)],TV('lum',.45));poly(c,[q(-.5,-.1),q(.5,-.1),q(.5,.5),q(-.5,.5)],TV('lum',.72));ligne(c,[q(0,-.5),q(0,.5)],TV('corne',.16),1);ligne(c,[q(-.5,0),q(.5,0)],TV('corne',.16),1);poly(c,[q(-.86,.6),q(.86,.6),q(.86,.8),q(-.86,.8)],TV('pierre',.78));ligne(c,[q(-.7,-.68),q(.7,-.68)],TV('corne',.7),.9);
       F.push([(X-a/2)*k,(Y-h/2)*k,a*k,h*k])}
