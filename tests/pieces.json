@@ -379,6 +379,11 @@
    "date": "2026-12-27",
    "mots": "tout ce qui est proposé est parfait",
    "decision": "docs/decisions/2026-12-28-c5-salles.md"
+  },
+  "chapters/ch6-the-breach/src/js/14-decors.js#tourbillon": {
+   "date": "2026-12-28",
+   "mots": "C6/C1 ok",
+   "decision": "docs/decisions/2026-12-28-c6-salles.md"
   }
  },
  "contourne": [

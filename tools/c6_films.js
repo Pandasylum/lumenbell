@@ -1,7 +1,7 @@
 // C6 : porte dans le jeu les plans de l'intro et de la fin (cinématiques validées, docs/planches/src-c6-scenes), sans les recopier à la main.
 // Usage : ACORN=<dossier de node_modules/acorn> node tools/c6_films.js
 // Fabrique la planche (build.py cines), en garde seulement ce que ces plans appellent, et écrit chapters/ch6-the-breach/src/js/19-x-films.js. Ne pas retoucher ce fichier à la main : changer la planche ou cet outil, et relancer.
-const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),acorn=require(process.env.ACORN||'acorn'),{garde}=require('./c6_arbre.js');
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),acorn=require(process.env.ACORN||'acorn'),{garde,matiere}=require('./c6_arbre.js');
 const R=path.resolve(__dirname,'..'),PL=[0,1,2,3,4,5,15,16,17,18,19,20,21,22],T=path.join(require('os').tmpdir(),'c6-cines-films.html');
 execFileSync('python3',[R+'/docs/planches/src-c6-scenes/build.py','cines',T,'--sans-son']);
 const s=fs.readFileSync(T,'utf8'),i=s.lastIndexOf('/*',s.lastIndexOf('la matière du spectacle')),a=s.indexOf('/* ---------- LB.vortex',i),j=s.indexOf('{fenteCiel,creuxCiel,coudeB,T6,RU6,DN}=S6;',a),e=s.indexOf('\n})();',s.indexOf('return{D6,TI,S6,sons',j));
@@ -9,6 +9,7 @@ const s=fs.readFileSync(T,'utf8'),i=s.lastIndexOf('/*',s.lastIndexOf('la matièr
 const r0=s.indexOf('const T6R=',a),r1=s.indexOf('\nreturn{RUE,rempart,q3,longue,pignon}};',r0),T6R=s.slice(r0,s.indexOf('};',r1)+2);
 let src=s.slice(i,a)+'\n'+T6R+'\n'+s.slice(s.indexOf('\n',j)+1,e);
 const une=(x,y,n)=>{const k=src.split(x).length-1;if(k!==(n||1))throw new Error(k+' × '+x.slice(0,70));src=src.split(x).join(y)};
+src=matiere(src);
 une('S6.T6R(','T6R(',2);
 une("=>{if(a>0){const z=1+a*2.200/540","=>{if(a>0&&!LB.motion.reduced()&&LB.access.get('shake')){const z=1+a*2.200/540");
 une("voile(c,'#fff2d8',q>0?.22*","voile(c,'#fff2d8',q>0?LB.access.voile()*.22*");
