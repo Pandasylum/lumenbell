@@ -31,7 +31,7 @@ const monte=(E,u)=>E.forme?E.forme(u):eo(w(u,...E.ne));
 ESP.vie=(E,u)=>monte(E,u)*(1-sm(w(u,...E.part)));
 /* son corps : le vrai dessin du Veilleur, teint en or, qui monte du sol puis se défait en poudre */
 const petit=o=>{if(!o){o=LB.mem.watch(document.createElement('canvas'));o.width=o.height=4}return o};
-const homme=(q,u,E,M,A,an)=>LB.drawWatcher(q,0,0,'idle',u,{id:'esprit',sy:1,glow:0,lit:true,breath:false,hand:M,sa:A,L:E.L||76,sansBaton:E.lame?sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))):0,anim:an}),
+const homme=(q,u,E,M,A,an)=>LB.drawWatcher(q,0,0,'idle',u,{id:'esprit',visage:E.arme?false:'main',sy:1,glow:0,lit:true,breath:false,hand:M,sa:A,L:E.L||76,sansBaton:E.lame?sm(w(u,...E.arme.ne))*(1-sm(w(u,...E.part))):0,anim:an}),
 /* TOUT SON CORPS (Kevin, 25 déc. 2026 : « tout l'esprit, mais ne pas oublié le bas du corps »). E.pas = {ar, av, plie, deux, recul} : l'effort part des pieds. Le bassin part le premier, le buste le suit et s'arme plus loin, la main et le bâton arrivent à l'instant du geste, là où il les met ; le bras libre fait contrepoids, la tête garde le boss en vue.
    Chaque botte est posée en un point du sol et n'en part que pour un pas ; trop loin, son talon se lève, puis le bassin descend de ce qu'il faut : jamais elle ne glisse. */
 JB={hip:[2,-45.5],pied:[-10,13],hanche:[[-5,3],[7,2]],long:40.2,talon:.75,/* avances en s : bassin, buste */bassin:.06,buste:.025,arme:1.18,tete:.45,bras:44,libre:[-30,16]},

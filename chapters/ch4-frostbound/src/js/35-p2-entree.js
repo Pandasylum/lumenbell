@@ -29,7 +29,7 @@ return{
   const n=S.R(COU);c.save();c.translate(n[0],n[1]);c.rotate(S.c);c.scale(.95,.95);c.drawImage(Q.entier,-HM.ox,-HM.oy,HM.w,HM.h);c.restore();
   const ep=brasA(c,Q.pres,sN,S.H);let ua=Math.atan2(ep[1]-sN[1],ep[0]-sN[0]);if(ua<0)ua+=TAU;dans(()=>autour(c,SHN,Math.max(-.15,Math.min(.45,(ua-S.r-1.75)*.35)),()=>c.drawImage(Q.ep,PB.x,PB.y,PB.w,PB.h)));
   sillage(c,t,6.05,6.98);sillage(c,t,8.35,8.74);
-  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(S.H[0],S.H[1]);c.rotate(S.A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hl,S.A);poing(c,Q.pres,S.H,S.A);
+  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(S.H[0],S.H[1]);c.rotate(S.A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hl,S.A,el);poing(c,Q.pres,S.H,S.A,ep);
   calque(c,'gel');dj([-150,2],S.R([-62,-170]),14);
   /* la glace remonte le long de la lame, puis éclate */
   if(t<5.62||t>10.5){const px=S.H[0]+ca*((-3-S.H[1])/sa);neige(c,px-20,px+20,2,9,7,-1);if(t<5.62)for(const [x,a,l,w,v] of [[-34,-.3,46,9,.02],[-6,.28,40,8,-.06],[-22,-.06,60,9,.08]])cristal(c,x+eps(t)*x*.02,2,a,l*(1+.06*S1(t,5.2,.4)),w,v)}
