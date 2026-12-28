@@ -5850,7 +5850,7 @@ const embleme=(c,x,y,s,v,r)=>{c.save();c.translate(x,y);c.scale(s,s);c.lineJoin=
 const TISSU={l:[[[[-5,8],[-7,-6],[0,-14],[7,-6],[5,8]],1],[[[0,-5],[0,3]],0]],w:2,pas:1.2,ton:l=>T('or7',cl(.44+l*.8)),creux:'rgba(48,34,34,.7)'};
 const hexa=(r,v)=>{const R=K6.R[r],k=cl(v)*(R.length-1),i=Math.min(R.length-2,k|0),a=R[i],b=R[i+1];return'#'+[1,3,5].map(n=>Math.round(lp(parseInt(a.slice(n,n+2),16),parseInt(b.slice(n,n+2),16),k-i)).toString(16).padStart(2,'0')).join('')},
  trois=h=>[1,3,5].map(n=>parseInt(h.slice(n,n+2),16)).join();
-function taille(c,f,l,h,v,q,g,o){o=o||{};const m=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])*1.1;l=Math.min(l,Math.max(5,m(f(0,.5),f(1,.5))));h=Math.min(h,Math.max(4,m(f(.5,0),f(.5,1))));const r=o.r||'temple',e=o.e||.26;LB.pierre(c,f,l,h,.5,q,g||1,{pal:[hexa(r,v-e),hexa(r,v),hexa(r,v+e*.85)],lis:trois(hexa(r,Math.min(1,v+.34))),nuit:trois(hexa(r,Math.max(.04,(v-.3)*.75))),fele:o.fele==null?.1:o.fele})}
+function taille(c,f,l,h,v,q,g,o){o=o||{};const m=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])*1.1;l=Math.min(l,Math.max(5,m(f(0,.5),f(1,.5))));h=Math.min(h,Math.max(4,m(f(.5,0),f(.5,1))));const r=o.r||'temple',e=o.e||.26;LB.pierre(c,f,l,h,.5,q,g||1,{pal:[hexa(r,v-e),hexa(r,v),hexa(r,v+e*.85)],lis:trois(hexa(r,Math.min(1,v+.34))),nuit:trois(hexa(r,Math.max(.04,(v-.3)*.75))),fele:o.fele==null?.1:o.fele,trous:taille.trous})}
 return{taille,TE,HA,pouls,lanterne,embleme,TISSU}})();
 const MN=(()=>{const {T,piece,lp,TAU}=K6,
  W={hampe:[20,0],leve:[0,20],ecrit:[25,-1],repos:[0,0],sous:[0,14]};
@@ -9535,7 +9535,7 @@ const OV=['#2a1420','#5a3222','#94602a','#cf9a45','#f3cf85','#fff3cf'],
  {temple:['#160c30','#38235f','#715199','#ae91c4','#dfcee4','#f8eef4','#fffcff'],orT:['#241030','#5a3040','#94602a','#cf9a45','#f3cf85','#fff3cf'],orV:OV,obs:['#0b0618','#1d1136','#3b2466','#6f4ba6','#b48fe0','#f3e2ff']},
  {temple:['#0d1230','#232c54','#46527c','#74809f','#a5adc2','#d3d8e4','#f6f7fb'],orT:['#241a22','#54401f','#8c6c25','#caa03e','#f1d583','#fff5cf'],orV:OV}];
 const VE=['I','II','III','IV','V','VI','VI'],
- te=(k,f)=>TI[k]?GB.teinte(TI[k],f):f();
+ te=(k,f)=>{/* cuit en jouant : moins de piqûres par pierre */const t=TP.taille;t.trous=.3;try{return TI[k]?GB.teinte(TI[k],f):f()}finally{t.trous=1}};
 const huit=b=>{const k=Math.PI/4,d=((b+k/2)%k+k)%k-k/2;return .924/Math.cos(d)-1},
  cour=(b,h)=>Math.cos(2*b+h*.068),
  ecai=(b,h)=>{const u=h/25,j=Math.floor(u),a=((b*9/Math.PI+(j&1)/2)%1+1)%1-.5,k=u-j-Math.pow(Math.abs(a)*2,1.7)*.5;return k>0?.1*(1-k)*(1-.5*Math.abs(a)):.06*Math.max(0,-k)*(1-.5*(.5-Math.abs(a)))},

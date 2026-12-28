@@ -13,7 +13,7 @@ const OV=['#2a1420','#5a3222','#94602a','#cf9a45','#f3cf85','#fff3cf'],TI=[null,
  {temple:['#1c1634','#43355a','#7f6a84','#bb9fa6','#e2ccc4','#f8eadb','#fffcf4'],orT:['#241c34','#4c425e','#837d96','#b9b6c6','#e4e2e8','#ffffff'],orV:OV},
  {temple:['#160c30','#38235f','#715199','#ae91c4','#dfcee4','#f8eef4','#fffcff'],orT:['#241030','#5a3040','#94602a','#cf9a45','#f3cf85','#fff3cf'],orV:OV,obs:['#0b0618','#1d1136','#3b2466','#6f4ba6','#b48fe0','#f3e2ff']},
  {temple:['#0d1230','#232c54','#46527c','#74809f','#a5adc2','#d3d8e4','#f6f7fb'],orT:['#241a22','#54401f','#8c6c25','#caa03e','#f1d583','#fff5cf'],orV:OV}];
-const VE=['I','II','III','IV','V','VI','VI'],te=(k,f)=>TI[k]?GB.teinte(TI[k],f):f();
+const VE=['I','II','III','IV','V','VI','VI'],te=(k,f)=>{/* cuit en jouant : moins de piqûres par pierre */const t=TP.taille;t.trous=.3;try{return TI[k]?GB.teinte(TI[k],f):f()}finally{t.trous=1}};
 const huit=b=>{const k=Math.PI/4,d=((b+k/2)%k+k)%k-k/2;return .924/Math.cos(d)-1},cour=(b,h)=>Math.cos(2*b+h*.068),
  ecai=(b,h)=>{const u=h/25,j=Math.floor(u),a=((b*9/Math.PI+(j&1)/2)%1+1)%1-.5,k=u-j-Math.pow(Math.abs(a)*2,1.7)*.5;return k>0?.1*(1-k)*(1-.5*Math.abs(a)):.06*Math.max(0,-k)*(1-.5*(.5-Math.abs(a)))},
  cann={rel:b=>-.07*Math.pow(.5+.5*Math.cos(b*18),1.6),pr:2};
