@@ -349,3 +349,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · Bruitages, contrôle lot 1 : la musique baisse sous les voix partout, C6 et C7 au volume du C5, cloche claire au critique du C6, deux fins de son adoucies, élan aux poings du C7 II · docs/decisions/2026-12-27-sons-controle-lot1.md
 - 2026-12-27 · C7 : un seul kit de dessin pour le Premier et l'Umbryn (`10-kit7.js`, `tools/c7_kit.py`), images identiques, page de 4,92 à 4,04 Mo · docs/decisions/2026-12-27-c7-kit-commun.md
 - 2026-12-28 · C7, phase I : contre final et mort du Dragon refaits, modèle des cinq autres géants (« Dragon Parfait », Kevin) · docs/decisions/2026-12-28-c7-contre-dragon.md
+- 2026-12-28 · C7, phase I : contres finaux et morts de cinq géants, le pouvoir de chacun retourné contre lui, Scribe en givre (« oui comme ça et on valide », Kevin) · docs/decisions/2026-12-28-c7-contres-finaux.md

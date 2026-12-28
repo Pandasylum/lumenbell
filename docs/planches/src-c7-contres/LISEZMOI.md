@@ -1,5 +1,5 @@
 # C7, phase I : les contres finaux et les morts (planche)
-Page : `docs/planches/c7-contres-finaux.html`. Demande de Kevin (27 déc. 2026) : « ça manque de puissance et de spectaculaire, le dragon c'était Meh », « leurs animations de mort défaite que ça soit stylé ». **Dragon validé le 28 déc. (« Dragon Parfait ») : il sert de modèle. Les six sont animés ; les cinq autres sont à juger. Rien dans le jeu.**
+Page : `docs/planches/c7-contres-finaux.html`. Demande de Kevin (27 déc. 2026) : « ça manque de puissance et de spectaculaire, le dragon c'était Meh », « leurs animations de mort défaite que ça soit stylé ». **Dragon validé le 28 déc. (« Dragon Parfait ») : il sert de modèle. Les cinq autres validés par Kevin le 28 déc. (« oui comme ça et on valide ») ; le Scribe en givre, idée validée, image à relire. Rien dans le jeu.**
 Construire : `python3 build.py [sortie] [--muet]`. Rien n'est recopié : la page des combos du Dragon et ses vraies pièces, avec des crochets.
 
 | Fichier | Contenu |
@@ -27,4 +27,4 @@ Un seul mouvement : coup, décor qui réagit, arrêt, rupture, ce qui reste. L'e
 - Méthode acceptée par Kevin (28 déc.) : montée, arrêt, UN choc qui emplit l'écran, calme. Le grand geste d'abord, les débris 0,2 s après.
 - Ce qui se peint dans `avant` passe sous la brume : l'arbre du Cerf se peint dans `chute`, juste avant elle.
 - Ancien : sous l'eau, il est peint une deuxième fois par-dessus la teinte (`dedans`), sinon on le perd.
-- Scribe : le livre est un vrai volume (`V3`, `B3`, `P4`), l'œil à hauteur d'épaule ; toute pièce du livre passe par ces trois fonctions.
+- Scribe : la statue est cuite une fois (`statue` : glace de derrière, lui, glace de devant), à sa pose de 1,5 s ; elle ne bouge plus. Ses morceaux sont découpés dans cette cuisson. Le livre géant (essai du 28 déc.) est refusé par Kevin (« le scribe me fait peur, plutôt un contre de givre ? »).
