@@ -20,7 +20,7 @@ function passStep(th){if(S.held&&gt>th.ti-th.w)th.vu=1;const pa=th.ti-th.w,lim=p
   /* la charge du cerf : ratée, le coup arrive avec les bois ; lâchée, le dôme se brise tout de suite ; prise trop tard, il cède au choc */
   if(S.ph===3&&(th.fi||!S.held||S.pressT>lim)){if(!th.fi){th.fi=gt;if(th.vu&&!S.held)briseC3(th.ser)}if(gt<th.ti)return;if(S.held){S.held=false;$('ward').classList.remove('down');briseC3(th.ser)}th.choc=1;missTh(th);return}
   if(!S.held||S.pressT>lim){th.res='miss';th.mT=gt;hurt(th);return}
-  if(gt>=th.ti){th.res='ok';th.okT=gt;S.fb={t0:gt,perfect:false,dome:1}}}
+  if(gt>=th.ti){th.res='ok';th.okT=S.fat0=gt;S.fb={t0:gt,perfect:false,dome:1}}}
 /* le tour du chef (phase II) : rage, dernier assaut ou série tirée au hasard */
 function turn2(){
   const n=LB.rageState.check(S,thrKeys(),true);

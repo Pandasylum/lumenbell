@@ -82,7 +82,7 @@ function combat5(D){
     const parf=LB.hero.perfect(p,gt),saut=q.k==='saut';LB.hero.stopped(p);if(saut)LB.hero.saute();reussi(T,q,parf);
     if(!saut)son('arret');LB.parfait.arret(HX+84,HY-76,HY+4,parf,T.parf===T.ok)}
   function tient(T){const x=prochain(T),d=S.dome;
-    if(S.held&&x&&x.k==='tenir'&&gt>=x.a-TPS.leve)LB.tenir.leve(d,gt);
+    if(S.held&&x&&x.k==='tenir')LB.tenir.leve(d,gt);
     for(const q of LB.tenir.pas(d,tenus(),gt)){if(q.res==='ok'){LB.hero.stopped(S.pl,q.vortex?'release':true);q.src.res='ok';son('arret');if(q.vortex)S.lance=gt}else{q.res=null;rate(T,q)}if(S.mode!=='play')return}
     if(S.held&&d.brise===gt)S.held=false}
   /* ---- frapper : l'ouverture est là, un appui suffit ---- */

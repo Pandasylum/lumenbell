@@ -72,7 +72,7 @@ function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
-function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
+function okTh(th,perfect){th.res='ok';th.okT=gt;S.fat0=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
   th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}
   LB.parfait.arret(hx+16+GUARD_FX.r,HY-80,HY+4,!!perfect,(th.ser.np||0)===th.ser.ns);   /* parfait et critique lisibles (commun : LB.parfait), au point d'impact de la parade */   /* parfait : le contre de la série fait 2 (LB.hitDmg) */
@@ -167,8 +167,8 @@ function update(dt){
   if(S.mode==='dead'){if(gt-S.deadT>LB.CHUTE_T.ecran&&!S.deadShown){S.deadShown=true;deathCard()}return}
   S.runT+=dt;   /* temps de la run (tableau de l'Épreuve) : seulement le combat, pas les cartes ni les cinématiques */
   LB.hero.step(S.pl,dt,{gesture:'block'});if(S.choc&&gt>=S.choc.t){const h=S.choc.th;S.choc=null;hurt(h);if(S.mode!=='play')return}
-  if(S.held)S.amb=gt-S.pressT>TENIR.ambre*FAT()&&!S.th.some(th=>th.learn&&!th.res);   /* la fatigue prévient : le dôme passe à l'ambre */
-  if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;briseC3(S.ser);$('ward').classList.remove('down');
+  if(S.held)S.amb=gt-ft0()>TENIR.ambre*FAT()&&!S.th.some(th=>th.learn&&!th.res);   /* la fatigue prévient : le dôme passe à l'ambre */
+  if(S.held&&gt-ft0()>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;briseC3(S.ser);$('ward').classList.remove('down');
     if(S.ph>1){const v=S.th.find(h=>!h.res&&h.g==='rel'&&h.vx!=null);if(v)romptC3(v)}}   /* tenue maximale continue : la garde cède, il faut relâcher ; un vortex cède avec elle */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   /* vortex du tenir (phase III, et boule du chef) : il naît sur le premier tenir en attente, dès que la tenue est chargée (LB.HERO_T.release.min) et que le sort appelle la tenue (th.hs) ; jamais sans maintien */

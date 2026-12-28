@@ -50,7 +50,7 @@ const suivantP=()=>S.p.G.find(g=>!g.res)||null,tenusP=()=>S.p.G.filter(g=>g.k===
 function rateP(g){const p=S.p,y=p.G.find(q=>!q.res&&q!==g);if(S.ph===3&&p.L&&p.L[g.i]&&p.L[g.i].n==='cerneS')LB.feats.spoil('fils');g.res='rate';g.mal=gt;p.rate=true;if(p.R)rateR(g);LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(y.a||y.t)-gt:99);S.held=false;
   if(g.k!=='tenir'&&!p.R)p.coups.push(heureP());S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurtP()}
 function jugeP(){const p=S.p,pl=S.pl,x=suivantP();
-  if(S.held&&x&&x.k==='tenir'&&(p.R||gt>=x.a-P2T.vue))LB.tenir.leve(S.dome,gt);
+  if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt);
   for(const g of LB.tenir.pas(S.dome,tenusP(),gt)){if(g.res==='ok'){g.fini=gt;LB.hero.stopped(pl,g.vortex?'release':true);LB.contre.reset();son('arret');if(p.R)tenuR(g)}else{rateP(g);if(S.mode!=='play')return}}
   for(const g of tenusP())if(g.tombe!=null&&g.casse==null){g.casse=gt;p.rate=true;if(p.R)casseR(g)}
   if(S.held&&S.dome.brise===gt)S.held=false;

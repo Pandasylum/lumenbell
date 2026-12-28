@@ -2,7 +2,8 @@
 /* Pulsation de la berceuse : 0,45 s, identique en Facile, Normal et Difficile. Tous les impacts tombent sur un multiple. */
 const PULSE=.45;
 const REL=LB.HERO_T.release;
-const FAT=()=>REL.fatigue[S.dk];   /* fatigue de la tenue : table commune (LB.HERO_T.release.fatigue), selon la difficulté */   /* tenir puis relâcher : valeurs communes */
+const ft0=()=>Math.max(S.pressT,S.fat0||0),FAT=()=>REL.fatigue[S.dk];   /* ft0 : la fatigue part de l'appui, ou du dernier tenir réussi */
+   /* fatigue de la tenue : table commune (LB.HERO_T.release.fatigue), selon la difficulté */   /* tenir puis relâcher : valeurs communes */
 /* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 20-p1-logic.js), identiques au C1 et au C2.
    floor = plancher entre impacts réels de sorts différents, la pause après une série est commune à tous les chapitres (LB.RECUP, shared/js/18-boss-diff.js), holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
 /* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */

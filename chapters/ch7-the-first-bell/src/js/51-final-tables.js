@@ -5,7 +5,6 @@ const P3F={
   reprise:{easy:3,normal:1,hard:1},   /* battu ici, on reprend à cette partie de la phase */
   fen:{easy:.95,normal:.62,hard:.45}, /* bloquer, sauter : un appui aussi tôt compte */
   grace:.07,                          /* et aussi tard */
-  vue:1.5,                            /* au-delà, un appui est une garde ordinaire */
   avant:.02,                          /* l'image s'arrête ce temps avant l'instant qui attend notre geste */
   brise:{easy:1.9,normal:1.25,hard:1.25},   /* marteler : sans appui pendant ce temps, le bouclier se brise */
   vite:1.67,                          /* marteler : l'image ne court jamais plus vite que cela d'un cran à l'autre */

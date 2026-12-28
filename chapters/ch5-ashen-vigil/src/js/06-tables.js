@@ -5,7 +5,6 @@ const TPS={debut:1.2,mort:LB.CHUTE_T.ecran,demiTour:2.4,
   retour:.95,      /* il revient en garde après une ouverture manquée */
   echec:.2,        /* un sort raté : il se reprend ce temps après le dernier coup */
   bras:1.35,       /* le bras du géant rentre dans la dune */
-  leve:1.4,        /* bouton gardé en avance : le dôme se lève au plus tôt ce temps avant le sort */
   avance:80,       /* pas de marche calculés d'avance par image (120 par seconde de plan) */
   appui:.12,       /* l'appui qui frappe : le dessin rejoint son élan */
   chute:.45,       /* saut du Veilleur : rapidité de la montée */

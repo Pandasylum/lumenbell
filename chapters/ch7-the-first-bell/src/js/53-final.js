@@ -35,7 +35,7 @@ function rateF(g,cas){const p=S.p,x=p.fx,R=(RATES[x.k][g.k]||[])[g.k==='tenir'?(
 function blesseF(g){const p=S.p;p.fx.blesse=null;LB.parfait.fin();LB.contre.reset();S.dome.t0=null;S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0){meurt();p.mort=p.fx.u;p.fx.A.viv=vivF}}
 /* ---------- juger ---------- */
 function jugeF(){const p=S.p,x=p.fx,g=suivantP();heuresF();if(!g)return;const u=x.u,b=g.b;
-  if(g.k==='tenir'){if(S.held&&u>=g.ta-P3F.vue)LB.tenir.leve(S.dome,gt);
+  if(g.k==='tenir'){if(S.held)LB.tenir.leve(S.dome,gt);
     const q=g.q||(g.q={autour:g.autour,vortex:g.vortex});q.a=g.a;q.b=g.b1;const F=LB.tenir.pas(S.dome,[q],gt);
     if(q.tombe!=null&&!g.casse){g.casse=gt;rateF(g,'tot');x.blesse={g,t:q.tombe};return}
     if(F.length){if(q.res==='ok'){g.res='ok';g.fini=gt;S.dome.t0=null;LB.hero.stopped(S.pl,g.vortex?'release':true);LB.contre.reset();son('arret');syncF()}else rateF(g,'sans')}return}
@@ -59,7 +59,7 @@ function appuieF(){const p=S.p,x=p.fx;if(!x||!C7F)return;if(x.choix)return appui
   if(g&&g.k==='percer'){if(u>=g.b.t-P3F.percer[0]){g.res='ok';g.fini=gt;x.perce=gt;x.u=Math.max(u,g.b.t-P3F.percer[1]);LB.hero.stopped(S.pl);syncF()}return}
   if(g&&g.k==='mart'&&u>=g.b.t-P3F.tot){if(x.mar){x.mar.att=1;x.mar.vu=gt}return}
   if(g&&(g.k==='saut'||g.k==='tap')&&g.b.t-u<=P3F.fen[S.dk]){if(g.app!=null)return;g.app=gt;S.pl=LB.hero.create();LB.hero.press(S.pl,g.k==='saut'?'dodge':'block',gt);if(g.k==='saut'){p.saut=gt;son('elan');S.held=false}return}
-  if(g&&g.k==='tenir'&&g.ta-u<=P3F.vue)return;
+  if(g&&g.k==='tenir')return;
   LB.hero.press(S.pl,'block',gt)}
 /* ---------- notre contre : la couleur arrive, tous les PV reviennent ; la huitième achève ---------- */
 function contreF(){const p=S.p,x=p.fx;x.rend=true;LB.parfait.contre(false);LB.feats.unlock('k-riposte');if(!LB.motion.reduced()&&!x.A.fige)LB.impact.stop();
