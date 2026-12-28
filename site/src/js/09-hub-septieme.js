@@ -159,7 +159,7 @@ function dessine7(c,x,y,s,w){const I=K.twr(6),eye=I.eye;c.drawImage(I.e,x+I.ox,y
     /* la porte s'entrouvre quand sa cloche a sonné */
     const p=FIN7.v==='porter'?.01:RV.on&&!RV.doux?RV.seg(RV_T.cloche+.6,RV_T.cloche+2.2):1;if(p>.01){poly(c,[[1,3],[1,-22.6],[1+3.4*p,-20.2],[1+3.4*p,3]],lg(c,0,-23,0,3,[[0,css('#9db2ea',.55*cl(w))],[.55,css('#e6edff',.85*cl(w))],[1,css('#ffffff',cl(w))]]));poly(c,[[-6.4,3],[-6.4,-14],[-4,-19.5],[1,-22.6],[1,3]],lg(c,-6.4,0,1,0,[[0,'rgba(60,76,130,.25)'],[1,css('#7f95d6',.5*cl(w)*p)]]));poly(c,[[1,3],[1+3.2*p,3],[7+4*p,9],[-1,9]],css('#eef3ff',.4*cl(w)*p))}}
   if(FIN7.v==='porter')K.fins.coeur(c);bannieres(c,eye);c.restore();
-  glow(c,x,y-268*s,96*s,'226,234,255',.5*cl(w))}
+  glow(c,x,y-268*s,(FIN7.v==='porter'?140:96)*s,'226,234,255',(FIN7.v==='porter'?.9:.5)*cl(w))}
 /* ---- nuages de la scène ---- */
 const masse=(c,x,y,w,h,...o)=>{const k=c.getTransform().d,e=mk(Math.ceil(w*1.5*k),Math.ceil(h*2*k)),q=e.getContext('2d');q.scale(k,k);const L=o[4];o[4]=[L[0]-x+w*.75,L[1]-y+h*1.6];amas(q,w*.75,h*1.6,w,h,...o);q.globalCompositeOperation='destination-out';q.fillStyle=lg(q,0,h*1.1,0,h*1.58,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);q.fillRect(0,h*1.1,w*1.5,h);c.drawImage(e,x-w*.75,y-h*1.6,w*1.5,h*2);e.width=0};
 function sprites7(){libere();const R=teinte(MER2,'#0c1126',.12),t=geo.towers[6],s=t.s,L=[0,-400],BL=['#5d6da6','#8fa2d8','#c3d1f6','#eaf0ff','#ffffff','#ffffff'];

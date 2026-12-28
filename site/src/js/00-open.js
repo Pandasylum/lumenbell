@@ -5,6 +5,6 @@
 {const g=document.getElementById('gate'),b=document.getElementById('gateBtn');
   if(b)b.addEventListener('click',()=>{try{g.hidden=true}catch(e){}try{LB.lift()}catch(e){document.documentElement.classList.add('lb-go')}try{if(LB.hubStart)LB.hubStart()}catch(e){}});
   /* tout premier lancement (ni langue ni partie enregistrée, reconnu par le script fpLang de body.html) : la langue, puis le hub. Le bouton choisi est plein, l'autre en contour */
-  const L=document.getElementById('gateLang');if(L&&b)for(const x of L.children){
-    x.addEventListener('focus',()=>{for(const y of L.children)y.classList.toggle('ghost',y!==x)});
+  const L=document.getElementById('gateLang');const B=L?L.querySelectorAll('button'):[];if(b)for(const x of B){
+    x.addEventListener('focus',()=>{for(const y of B)y.classList.toggle('ghost',y!==x)});
     x.addEventListener('click',()=>{try{localStorage.setItem('lb-lang',x.dataset.l)}catch(e){}try{LB.lang.set(x.dataset.l)}catch(e){}b.click()})}}

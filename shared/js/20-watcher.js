@@ -138,6 +138,8 @@ LB.WATCHER_REST={hand:[40,-62],staff:[[29,0],[54,-140]],sa:-1.394};
   /* réaction : monte en 80 ms, tient (hold), revient en d */
   const choc=(t,t0,d,hold)=>{const u=t-t0,h=hold==null?.2:hold;if(u<0)return 0;if(u<.08)return u/.08;if(u<.08+h)return 1;return Math.pow(1-cl((u-.08-h)/d),2)};
   LB.watcherChoc=choc;
+  /* son bâton seul, sans lui (Hub, fin « Porter ») : sb le talon, st le haut du fût ; o.lamp 0 = éteinte, o.sw balancement. Rend le centre de la lanterne */
+  LB.watcherBaton=(c,sb,st,t,o)=>{clk=t;return hampe(c,sb,st,o.glow||0,o.lanternCol||W.lantern.idle,o.sw||0,o.lamp==null?1:o.lamp)};
   const A0=()=>Object.assign({},Z0);
   /* repos vivant : respiration, regard, cape, hampe, lanterne, flamme, éclat de visière */
   function idleA(t){const o=A0(),r=Math.sin(t*2.9),L=W.idle.loop,tt=((t%L)+L)%L;

@@ -36,7 +36,6 @@ function habitant(c,q,x,y,h,sens,ph){if(!charge())return;const k=h/175,j=((ph%1+
    PASSE : [y du bord à gauche, au milieu (l'œil est au-dessus : le devant descend), à droite] ; VX : arêtes du rocher, de -1 (gauche) à 1 (droite). taille() est peinte dans le calque de la tour, avec le rocher. ---- */
 const PASSE=[[62,60,45],[37.5,36,22]],VX=[-1,-.72,-.3,.14,.56,.84,1],GEO={};
 const hauteur=(P,X)=>{const [a,m,b]=P,f=x=>{const u=(x+1)/2;return lp(a,b,u)+(m-(a+b)/2)*(1-x*x)};for(let i=0;i<VX.length-1;i++)if(X<=VX[i+1]||i===VX.length-2){const u=(X-VX[i])/(VX[i+1]-VX[i]);return lp(f(VX[i]),f(VX[i+1]),u)}};
-/* hors affiche, les nuages couvrent le haut du rocher des deux tours de devant : le tour du bas, seul visible, aurait l'air de flotter */const passes=n=>!geo.aff&&(n===1||n===6)?[PASSE[1]]:PASSE;
 const PROF=6.4,VUE=.5,NM=17;
 function taille(c,n,o){const {side,R,fond:ru}=o,cv=c.canvas,m=c.getTransform(),K2=2,z=mk(200*K2,60*K2),zc=z.getContext('2d',{willReadFrequently:true});zc.setTransform(K2,0,0,K2,100*K2,-10*K2);LB.vol.rocher(zc,o);   /* sa silhouette, lue sur un petit calque : 2 points par unité, de y = 10 à 70 */
   const im=zc.getImageData(0,0,z.width,z.height).data,bords=y=>{let a=1e9,b=-1e9;const r=Math.round((y-10)*K2);for(let x=0;x<z.width;x++)if(im[(r*z.width+x)*4+3]>200){if(x<a)a=x;if(x>b)b=x}return[a/K2-100,(b+1)/K2-100]};
@@ -45,10 +44,10 @@ function taille(c,n,o){const {side,R,fond:ru}=o,cv=c.canvas,m=c.getTransform(),K
     pt=(P,X,d,h)=>{const y=hauteur(P,X),a=xl(y),b=xr(y),co=Math.sqrt(Math.max(0,1-X*X));return[lp(a,b,(X+1)/2)-X*d,y-co*d*VUE-(h||0)]};
   GEO[n]={pt};
   /* les entailles des bords : le rocher rentre d'une marche, on voit la mer derrière */
-  c.save();c.globalCompositeOperation='destination-out';c.fillStyle='#000';for(const P of passes(n))for(const z of[-1,1]){const y=hauteur(P,z),x=(z<0?xl:xr)(y),H_=Math.min(14.5,y-9.5);poly(c,[[x+z*9,y-.2],[x-z*PROF*.8,y-.2],[x-z*(PROF*.8+.6),y-H_*.55],[x-z*PROF*.45,y-H_+1.6],[x+z*9,y-H_-.6]],'#000')}c.restore();
+  c.save();c.globalCompositeOperation='destination-out';c.fillStyle='#000';for(const P of PASSE)for(const z of[-1,1]){const y=hauteur(P,z),x=(z<0?xl:xr)(y),H_=Math.min(14.5,y-9.5);poly(c,[[x+z*9,y-.2],[x-z*PROF*.8,y-.2],[x-z*(PROF*.8+.6),y-H_*.55],[x-z*PROF*.45,y-H_+1.6],[x+z*9,y-H_-.6]],'#000')}c.restore();
   /* le reste dans un calque, pris par la même brume que le rocher */
   const e=mk(cv.width,cv.height),q=e.getContext('2d'),r=rn(n*31+5);q.setTransform(m);const lum=X=>.5+.5*X*side;
-  for(const P of passes(n)){const haut=X=>{const y=hauteur(P,X);return Math.max(8.5,Math.min(14.8,y-Math.sqrt(1-X*X)*PROF*VUE-9.6))};
+  for(const P of PASSE){const haut=X=>{const y=hauteur(P,X);return Math.max(8.5,Math.min(14.8,y-Math.sqrt(1-X*X)*PROF*VUE-9.6))};
     for(let f=0;f<VX.length-1;f++){const a=VX[f],b=VX[f+1],M=(a+b)/2,A0=pt(P,a,PROF),B0=pt(P,b,PROF),ha=haut(a),hb=haut(b),A1=[A0[0],A0[1]-ha],B1=[B0[0],B0[1]-hb],v=.07+.13*lum(M);
       /* la paroi, au fond de l'entaille : dans l'ombre, un pan par facette, deux ou trois cassures */
       const j=1.1*(r()-.5),mid=[lp(A1[0],B1[0],.4+.2*r()),lp(A1[1],B1[1],.5)+(f===0||f===VX.length-2?0:.5+1.1*r())];poly(q,[A0,B0,B1,mid,A1],css(ramp(R,v+(f%2?.05:0))));
@@ -67,7 +66,7 @@ function taille(c,n,o){const {side,R,fond:ru}=o,cv=c.canvas,m=c.getTransform(),K
 /* ceux qui montent : pieds au milieu de la marche. La lueur éclaire la paroi et les marches autour d'eux */
 const QUI=[0,2,3,1,4,7,5,6,1,0,3,7,2,4,6];
 function sentier(c,x,y,s,n){const G=GEO[n];if(!G)return;c.save();c.translate(x,y);c.scale(s,s);const L=[];
-  passes(n).forEach((P,k)=>{for(let i=0;i<4;i++){const X=((i*.5+.12*Math.sin(i*5+n+k)+t_()*.055+n*.17+k*.21)%2+2)%2-1;L.push([P,X,k*4+i])}});
+  PASSE.forEach((P,k)=>{for(let i=0;i<4;i++){const X=((i*.5+.12*Math.sin(i*5+n+k)+t_()*.055+n*.17+k*.21)%2+2)%2-1;L.push([P,X,k*4+i])}});
   for(const [P,X,i] of L){const f=cl((.97-Math.abs(X))*14);if(f<=0)continue;const u=(X+1)/2*NM,m_=Math.floor(u),st=(m_+.5+cl((u-m_-.72)/.28))/NM*2-1,a=G.pt(P,X,PROF*.42),b=G.pt(P,st,PROF*.42),h=12.4;c.globalAlpha=f;
     c.save();c.globalCompositeOperation='screen';c.translate(a[0]+3,b[1]-5);O(c,0,15,'255,176,84',.5*f);c.translate(0,5);c.scale(1,.32);O(c,0,17,'255,196,110',.6*f);c.restore();
     habitant(c,QUI[(i+n*3)%15],a[0],b[1]+.2,h,1,X/.15+i*.37);c.save();c.translate(a[0]+3.1,b[1]-5.2);O(c,0,4.6,'255,232,170',.8*f);c.restore()}
@@ -105,6 +104,18 @@ const lanB=new WeakMap(),lanterne=l=>{let e=lanB.get(l);if(!e){e=mk(l.width,l.he
 function blanche(c,x,y,S){c.save();c.globalCompositeOperation='screen';glow(c,x,y,230*S,'150,176,255',.3);glow(c,x,y,110*S,'206,222,255',.6);c.restore();glow(c,x,y,46*S,'226,236,255',.7);glow(c,x,y,17*S,'255,255,255',.95)}
 /* Porter : la lumière blanche qui bat au centre, sous la cloche, comme le point du début */
 function coeur(c){const p=.5+.5*Math.sin(t_()*TAU/HUB_T.beat*.5);O(c,-272,40+10*p,'214,226,255',.5+.3*p);O(c,-272,13+3*p,'255,255,255',.9);c.fillStyle='#fff';c.beginPath();c.arc(0,-272,2.6+.5*p,0,TAU);c.fill()}
+/* Porter : il n'est plus là. Son bâton reste, appuyé contre un merlon, lanterne éteinte : sa lumière est dans la tour (Kevin, 28 déc. 2026).
+   A : {pied, mur (pied du mur sous l'appui), appui (arête du merlon), k} à l'écran ; rend le centre de la lanterne */
+let ba=null,baT=-1,baL=null;function baton(c,A){const {pied:p,mur:m,appui:a,k}=A,L=Math.hypot(a[0]-p[0],a[1]-p[1]),u=[(a[0]-p[0])/L,(a[1]-p[1])/L],q=[p[0]+u[0]*140*k,p[1]+u[1]*140*k];
+  /* ombre : large et douce au pied, serrée là où le bois touche la pierre */
+  c.save();c.lineCap='butt';c.lineJoin='round';for(const [w,o,e] of[[1,1,.2],[.62,.8,.24],[.3,.55,.3]]){const d=9*k*o,z=7*k*w;poly(c,[[p[0]-d*.35-z*.4,p[1]],[p[0]-d*.35+z*.4,p[1]],[m[0]-d+z,m[1]],[a[0]+1.6*k,a[1]+1],[a[0]-2.6*k,a[1]+1],[m[0]-d-z,m[1]]],`rgba(4,6,18,${e})`)}
+  c.fillStyle='rgba(4,6,18,.5)';for(const [x,y] of[[9,2.6],[5.5,1.6]]){c.beginPath();c.ellipse(p[0]-1.5*k,p[1]+.4*k,x*k,y*k,0,0,TAU);c.fill()}c.restore();
+  /* éteint, il n'a plus que la lumière de la lune : peint à part, une fois par image, puis assombri */
+  const w=100*k,h=200*k,n=Math.ceil(w*D),v=Math.ceil(h*D);if(!ba)ba=mk(1,1);if(baT!==T||ba.width!==n||ba.height!==v){baT=T;ba.width=n;ba.height=v;const b=ba.getContext('2d');b.scale(D*k,D*k);b.translate(30,190);baL=LB.watcherBaton(b,[0,0],[(q[0]-p[0])/k,(q[1]-p[1])/k],t_(),{lamp:0,sw:rm()?0:.03*Math.sin(t_()*1.1)});
+    b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='source-atop';b.fillStyle='rgba(18,24,58,.36)';b.fillRect(0,0,n,v);b.globalCompositeOperation='source-over'}
+  c.drawImage(ba,p[0]-30*k,p[1]-190*k,w,h);const r=baL;
+  /* la pierre mord un peu le fût, à l'arête */c.strokeStyle='rgba(4,6,18,.55)';c.lineWidth=1.1*k;c.beginPath();c.moveTo(a[0]-3.4*k,a[1]+.8*k);c.lineTo(a[0]+3.2*k,a[1]+.8*k);c.stroke();
+  return[p[0]+r[0]*k,p[1]+r[1]*k]}
 /* rend ses calques quand le hub montre autre chose */
 function libere(){for(const e of[omC,pe])if(e)e.width=0;omC=omS=pe=null;peT=-1}
-return{taille,perles,sentier,veilleurs,fanal,fendue,ombre,lanterne,blanche,coeur,libere}};
+return{taille,perles,sentier,veilleurs,fanal,fendue,ombre,lanterne,blanche,baton,coeur,libere}};

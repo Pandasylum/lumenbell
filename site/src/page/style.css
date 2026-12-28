@@ -64,6 +64,7 @@ body{color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.4
 /* langue, au tout premier lancement */
 .glang{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
 .glang[hidden]{display:none}
+.glang .brand{flex:0 0 100%;font-size:max(var(--titleFs),52px);margin-bottom:14px;text-align:center}
 .glang .btn{min-width:210px}
 .gate .glang .btn.ghost{color:var(--fg);box-shadow:none}
 .hcard .btn{padding:0 20px}

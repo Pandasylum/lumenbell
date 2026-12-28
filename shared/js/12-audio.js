@@ -3,7 +3,7 @@
    Niveaux par chapitre : LB.setup({audio:{master,sfx,mus}}), 1 par défaut. LB.audio.dest = sortie brute (musique qui a sa propre chaîne).
    Teinte par chapitre (fonte des bruitages dans l'ambiance, tools/son/fonte/) : LB.setup({audio:{teinte:{grave:[Hz,dB],aigu:[Hz,dB],lp:Hz}}}) ; le bus sfx passe alors par
    étagère basse → étagère haute → passe-bas → compresseur doux (TEINTE_COMP) avant le master. Sans teinte (hub) : sfx → master, comme avant. La musique n'y passe jamais.
-   Réglages Son / Musique (niveaux 0-100, lb-sndv, lb-musv ; lb-snd, lb-mus = 0 ou 1) lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
+   Volume général (0-100, lb-genv) : sur le master, donc sur tout, voix comprises. Réglages Son / Musique (niveaux 0-100, lb-sndv, lb-musv ; lb-snd, lb-mus = 0 ou 1) lus par LB.store (load, appelé par LB.setup), écrits par setSound / setMusic.
    Arrière-plan (fenêtre plus active, onglet caché, écran verrouillé, page quittée) : le contexte est suspendu, relancé au retour ou au premier geste.
    Fichiers son : window.LB_SND = {nom: mp3 en base64}, écrit par build/build_chapter.py (absent des sources et des copies de test) ; LB.audio.add(nom, base64 | ArrayBuffer) en ajoute.
    Décodés une seule fois, au premier geste (ou à l'ajout s'il a déjà eu lieu) ; cache vidé si le contexte est recréé. Voir shared/NOTES.md (LB.audio.play).
@@ -58,9 +58,9 @@ LB.audio=(()=>{
       for(let i=0;i<pts;i++){const x=(i/(pts-1)*2-1)*max,a=Math.abs(x);courbe[i]=a<=k?x:Math.sign(x)*(k+(1-k)*Math.tanh((a-k)/(1-k)))}}
     const g=ctx.createGain(),w=ctx.createWaveShaper();g.gain.value=1/PLAFOND.max;w.curve=courbe;master.connect(g);g.connect(w);w.connect(ctx.destination);
   }
-  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
+  const lv={master:1,sfx:1,mus:1},A={sound:true,music:true,genV:100,musV:100,sndV:100,stat:{made:0,file:0,dec:0,free:0,pack:0}};
   /* smooth : le bus musique suit en fondu (constante de temps 0,12 s, celle de l'arrêt de la musique du Chapitre I) ; sinon il prend sa valeur d'un coup (création du contexte) */
-  const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
+  const apply=smooth=>{if(!ctx)return;master.gain.value=lv.master*A.genV/100;sfx.gain.value=A.sound?lv.sfx*A.sndV/100:0;
     const m=A.music?lv.mus*A.musV/100:0;mus.gain.cancelScheduledValues(0);if(smooth)mus.gain.setTargetAtTime(m,ctx.currentTime,.12);else mus.gain.value=m};
   function ensure(){
     try{
@@ -201,7 +201,8 @@ LB.audio=(()=>{
     /* niveaux Musique et Bruitages, 0 à 100 % au pour cent près (réglage commun du hub et des chapitres : une seule valeur, lb-musv / lb-sndv ;
        lb-mus / lb-snd gardent 0 / 1 = coupé ou non, lus aussi par les anciennes sauvegardes) */
     load(){const lvl=(k,old)=>{const v=parseInt(LB.store.get(LB.key(k+'v'),''),10);return v>=0&&v<=100?v:LB.store.get(LB.key(old),'1')==='1'?100:0};
-      A.musV=lvl('mus','mus');A.sndV=lvl('snd','snd');A.music=A.musV>0;A.sound=A.sndV>0;apply()},
+      const g=parseInt(LB.store.get(LB.key('genv'),''),10);A.genV=g>=0&&g<=100?g:100;A.musV=lvl('mus','mus');A.sndV=lvl('snd','snd');A.music=A.musV>0;A.sound=A.sndV>0;apply()},
+    setMasterLevel(v){A.genV=Math.min(100,Math.max(0,Math.round(+v)||0));LB.store.set(LB.key('genv'),String(A.genV));apply(true);if(A.genV)ensure()},
     setSoundLevel(v){A.sndV=Math.min(100,Math.max(0,Math.round(+v)||0));A.sound=A.sndV>0;LB.store.set(LB.key('sndv'),String(A.sndV));LB.store.set(LB.key('snd'),A.sound?'1':'0');apply();if(A.sound)ensure()},
     setMusicLevel(v){A.musV=Math.min(100,Math.max(0,Math.round(+v)||0));A.music=A.musV>0;LB.store.set(LB.key('musv'),String(A.musV));LB.store.set(LB.key('mus'),A.music?'1':'0');apply(true);if(A.music)ensure()},
     setSound(on){A.setSoundLevel(on?(A.sndV||100):0)},

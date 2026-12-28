@@ -85,7 +85,7 @@ const HUB_T={
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
-const SET_COMMON=['essai','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['essai','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>{LB.lang.set(l);lang()}},
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
@@ -95,7 +95,7 @@ const SETTINGS_T=[
 ];
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
    difficultés terminées et déblocages, records, drapeaux « intro vue », tours fêtées. Gardées : langue (lb-lang), réglages (lb-snd,
-   lb-mus, lb-help, lb-touches, lb-ecran) et leurs anciennes clés. keys : clés exactes ; prefix : début de clé. */
+   lb-mus, lb-genv, lb-help, lb-touches, lb-ecran) et leurs anciennes clés. keys : clés exactes ; prefix : début de clé. */
 const RESET_T={
   keys:['lb-hub-lit',     // tours fêtées du hub
     'lb-hub-sept',        // révélation de la septième tour déjà vue
@@ -203,12 +203,12 @@ function vfxF(n,st){const F=VFX_T.fire;if(st==='play'){const g=vfx.next?vsm((T-v
   if(st==='done'&&lightAt[n]!=null)return(vfx.fAt[n]||F.base)*(T<lightAt[n]?1:1-vsm((T-lightAt[n])/F.out));return 0}
 const vfxWireK=n=>vfx.wire[n]==null?null:(T-vfx.wire[n])/VFX_T.wire.dur;
 function vfxHold(n){const k=vfxWireK(n);return k!=null&&k<1}
-function vfxLantern(){const vp=geo.vp;return{x:vp.x+HB.cote()*60*vp.s,y:vp.y-140*vp.s}}
+function vfxLantern(){const vp=geo.vp;/* « Porter » : la lumière part de la tour, sa lanterne est éteinte */if(FIN7.v==='porter'&&geo.towers[6]){const t=geo.towers[6];return{x:t.x,y:t.y-268*t.s}}return{x:vp.x+HB.cote()*60*vp.s,y:vp.y-140*vp.s}}
 /* point + halo, le signe du hub (point VII) */
 const vfxDot=(c,x,y,r,halo,rgb,a)=>LB.fx.point(c,glow,x,y,r,halo,rgb,a);
 function vfxSpark(c){const sp=vfx.spark;if(!sp)return;const K=VFX_T.spark,u=(T-sp.at)/sp.dur,t=geo.towers[sp.n-1];
   if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet)bell(sp.n,0,K.bell);return}
-  const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
+  const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=FIN7.v?'226,236,255':rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
   LB.fx.etincelle(cx,glow,A,B,Cx,Cy,e,K,U,rgb,fade)}
 function vfxWire(c){for(const k0 in vfx.wire){const n=+k0,k=vfxWireK(n);if(k==null||k<=0)continue;
     if(k>=1){if(!vfx.wireDone[n]){vfx.wireDone[n]=1;if(shown[n+1]==='play')chime(n+1,0)}continue}
@@ -340,7 +340,7 @@ const EL_FN={givre:elGivre,cendre:elCendre,ombre:elOmbre};
 function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
   const t=geo.towers[E.n-1],z=1+VFX_T.enter.zoom*vsm((T-E.at)/S.leave),bx=t.x*D,by=(t.y-BAIE(E.n)*t.s)*D;cx.setTransform(z,0,0,z,bx-bx*z,by-by*z)}
 /* sans geste : l'étincelle part de la lanterne vers la tour qui souffre */
-function vfxIdle(){if(RV.on||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||finOpen||!$('gate').hidden)return;
+function vfxIdle(){if(RV.on||FIN7.v==='porter'||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||finOpen||!$('gate').hidden)return;
   const n=Object.keys(VFX_T.el).map(Number).find(n=>shown[n]==='play');if(!n)return;const K=VFX_T.spark;if(!vfx.idle)vfx.idle=T;{const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   if(vfx.next>=K.count)return;const due=vfx.idle+K.first+vfx.next*K.every;if(T>=due){vfx.next++;vfx.spark={n,at:T,dur:K.dur,quiet:false}}}
 function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
@@ -595,7 +595,7 @@ tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
 vars();build();apply(feastStates());toursFeats();setRows();quitMount();finMount();finTextes();
-LB.charte.titre($('brand'),['Lumen','Bell']);
+LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.titre($('gateBrand'),['Lumen','Bell']);
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());

@@ -31,6 +31,8 @@ const vues=(...L)=>({'lb-ch7-fins':JSON.stringify(L),'lb-ch7-fin':L[L.length-1],
     const r=await pg.evaluate(async([L,doux])=>{window.__fige=true;const cv=document.querySelector('#hub canvas'),pris=()=>cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,O=[];let avant=null;
       for(const f of L){__h.FIN7.prend(f);__h.peint(1040);if(f==='partager')await new Promise(k=>setTimeout(k,600));__h.peint(1040);__h.peint(1040);const a=pris();for(let i=0;i<6;i++)__h.peint(1040);const z=pris();let n=0,d=0;
         for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-z[i])+Math.abs(a[i+1]-z[i+1])+Math.abs(a[i+2]-z[i+2])>30)n++;if(avant&&Math.abs(a[i]-avant[i])>12)d++}O.push([f,__h.FIN7.v,+(n/a.length*400).toFixed(3),avant?+(d/a.length*400).toFixed(1):100]);avant=a}return O},[['partager','briser','porter'],o.doux]);
+    /* « Porter » : le Veilleur n'est plus là, son bâton reste ; les deux autres le gardent, sans bâton seul */
+    const q=await pg.evaluate(L=>L.map(f=>{const V=LB.drawWatcherTour,S=LB.watcherBaton;let v=0,s=0;LB.drawWatcherTour=function(){v++;return V.apply(this,arguments)};LB.watcherBaton=function(){s++;return S.apply(this,arguments)};__h.FIN7.prend(f);__h.peint(1041);__h.peint(1042);LB.drawWatcherTour=V;LB.watcherBaton=S;return f+(v?' veilleur':'')+(s?' bâton':'')}).join(),['partager','briser','porter']);ok(q==='partager veilleur,briser veilleur,porter bâton',nom+' : au rempart '+q);
     console.log(nom,JSON.stringify(r));for(const [f,v,n,d] of r){ok(v===f,nom+' '+f+' : montre '+v);ok(n<.05,nom+' '+f+' : couture entre les zones, '+n+' % des points');ok(d>5,nom+' '+f+' : même image que la précédente, '+d+' %')}
     ok(vu.some(u=>/habitants\.webp$/.test(u)),nom+' : habitants pas demandés');await ctx.close()}
 
