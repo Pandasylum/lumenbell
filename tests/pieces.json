@@ -1017,11 +1017,15 @@
   },
   "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": {
    "pilier": 2,
-   "tour": 5,
-   "porte": 6,
+   "tour": 6,
+   "porte": 7,
    "fers": 2,
-   "givre": 1,
-   "mains": 1
+   "givre": 2,
+   "mains": 3,
+   "arc": 1
+  },
+  "docs/planches/src-c7-films": {
+   "givre": 1
   }
  },
  "feu": {
@@ -1123,6 +1127,7 @@
   "chapters/ch7-the-first-bell/src/js/10-kit7.js": 8,
   "chapters/ch7-the-first-bell/src/js/11-premier.js": 2,
   "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": 13,
-  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 5
+  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 5,
+  "docs/planches/src-c7-films": 1
  }
 }

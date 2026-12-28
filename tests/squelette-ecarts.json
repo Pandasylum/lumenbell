@@ -173,7 +173,11 @@
    "outro calques": 37,
    "outro clarte bas": -13,
    "intro mpx": 778,
-   "intro traces": 1263
+   "intro traces": 1548,
+   "outro mpx": 18,
+   "outro traces": 3600,
+   "outro légende 1": 18,
+   "outro légende 2": 18
   },
   "code": {
    "copie 10-montee.js = ch1/02-core.js": 8,
@@ -264,12 +268,13 @@
    "copie 10-montee.js = shared/33-chaine.js": 4,
    "copie 62-films-dessin.js = ch4/08-matieres.js": 23,
    "copie 62-films-dessin.js = ch5/08-matieres.js": 7,
-   "copie 62-films-dessin.js = ch5/89-cine-breche.js": 60,
-   "copie 62-films-dessin.js = ch6/11-kit6.js": 31,
-   "copie 62-films-dessin.js = ch6/12-blessures.js": 4,
+   "copie 62-films-dessin.js = ch5/89-cine-breche.js": 92,
+   "copie 62-films-dessin.js = ch6/11-kit6.js": 42,
+   "copie 62-films-dessin.js = ch6/12-blessures.js": 7,
    "copie 62-films-dessin.js = ch6/12-fente.js": 7,
    "copie 62-films-dessin.js = ch6/14-bati.js": 36,
-   "copie 62-films-dessin.js = ch6/14-decors.js": 132,
+   "copie 62-films-dessin.js = ch6/14-decors.js": 157,
+   "copie 62-films-dessin.js = shared/19-mains.js": 2,
    "copie 62-films-dessin.js = shared/33-lointains.js": 2
   },
   "avis": {
