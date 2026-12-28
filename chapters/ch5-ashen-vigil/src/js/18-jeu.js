@@ -216,7 +216,7 @@ const EP=[746,318],LB1=104,LB2=118;
 const bras3=(B,t)=>{const S=[EP[0]+(B.sx||0),EP[1]+(B.sy||0)],H=[B.hx,B.hy+Math.sin(t*1.2-.5)*2],dx=H[0]-S[0],dy=H[1]-S[1],d=Math.min(LB1+LB2-1,Math.hypot(dx,dy)),l=Math.hypot(dx,dy)||1,u=[dx/l,dy/l],k=(LB1*LB1-LB2*LB2+d*d)/(2*d),h=Math.sqrt(Math.max(0,LB1*LB1-k*k))*B.s;return{S,H:[S[0]+u[0]*d,S[1]+u[1]*d],E:[S[0]+u[0]*k-u[1]*h,S[1]+u[1]*k+u[0]*h]}};
 const avantBrasGeant=(c,B,t)=>{const {S,E,H}=bras3(B,t),A=Math.atan2(H[1]-E[1],H[0]-E[0]);
   DZ.mainLibre(c,H[0]+Math.cos(A)*8,H[1]+Math.sin(A)*8,B.am,-1,.54,{f:B.f,e:B.e,t});DZ.poignet(c,H[0],H[1],Math.atan2(Math.sin(A)+Math.sin(B.am),Math.cos(A)+Math.cos(B.am)),.5);DZ.avantBras(c,S,E,H,.48,0,0,1);
-  /* un bout de chaîne pend encore au bracelet */const w=Math.sin(t*1.7)*5,q=[lp(E[0],H[0],.74)+6,lp(E[1],H[1],.74)+22];K5.oeillet(c,q[0],q[1],6,.46);K5.chaine(c,[q,[q[0]+1,q[1]+18],[q[0]+w*.5,q[1]+36],[q[0]+w,q[1]+54]],8,5,.46)};
+  /* un bout de chaîne pend encore au bracelet */const w=Math.sin(t*1.7)*5,q=[lp(E[0],H[0],.74)+1,lp(E[1],H[1],.74)+5];K5.oeillet(c,q[0],q[1],6,.46);DZ.maillons(c,[q,[q[0]+1,q[1]+18],[q[0]+w*.5,q[1]+36],[q[0]+w,q[1]+54]],8,.46)};
 const BAS={hx:690,hy:480,am:4.51,s:-1,sx:0,sy:0,f:.6,e:.3,av:0};
 /* t0 et t1 : entier, yeux fermés puis ouverts ; a l'arrière, e l'épaulière lointaine, h0 et h1 le devant */
 const DORX=()=>[S1.GP[0]+18,S1.GP[1]+146],DOR=(()=>{const cuit=f=>()=>LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();f((tri,oeil)=>DZ.draw(x,...DORX(),3.4,{s:.86,dort:1,oeil,tri}),x)},{k:2}),tout=oeil=>cuit((D,x)=>{D(1,oeil);const b=bras3(BAS,0);DZ.hautBras(x,b.S,b.E,.44,1);D(2,oeil);D(3,oeil)});
