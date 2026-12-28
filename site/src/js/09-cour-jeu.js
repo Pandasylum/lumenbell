@@ -259,16 +259,13 @@ function sacBal(u){const s=sacPos(u),t=u+J.b,d=u-J.T.hit,L=Math.max(0,s.y-62-POU
   s.x=(s.x||0)+Math.sin(a(0))*L;s.q-=a(.12)*1.300;/* le mannequin tire dessus quand il bascule : le sac monte ou descend d'autant */if(J.g!=='dodge')s.y-=.55*tirage();return s}
 /* de combien le cou s'est écarté de la poulie (px), par rapport au repos */
 const REPOS_COU=MANN.noeud(MX,SOL,{y:Y0}),tirage=()=>MANN.noeud(MX,SOL,J.M)[0]-REPOS_COU[0];
-function sac(c){const u=J.u,s=sacBal(u),x=HX+(s.x||0),S=['#171021','#3b2932','#6b4e4c','#9b7565','#cba087','#f0cfb1'];
+function sac(c){const u=J.u,s=sacBal(u),x=HX+(s.x||0);
   /* la corde passe la poulie et file jusqu'au treuil du mannequin */
   const t=u+J.b,dg=J.g==='dodge',d=u-J.T.hit,chute=dg?ez((u-J.T.hit+J.T.vol)/.22)*(1-ez((s.r||0)/.5)):0,fouet=dg&&d>0?Math.exp(-1.700*d):0,y1=s.y-62,M0=MANN.noeud(MX,SOL,J.M),P=[],d0=u+J.b-chocJ(J,u),secoue=dg?0:7*Math.exp(-2.600*d0)*Math.min(1,d0/.05),tend=tirage();
   for(let i=0;i<=24;i++){const v=i/24,w=Math.sin(Math.PI*v);P.push([lp(POU[0]+7,M0[0],v),lp(POU[1]+3,M0[1],v)+(lp(24,64,chute)-Math.max(-26,Math.min(14,tend*.7)))*2*v*(1-v)+w*(secoue*Math.sin(v*9+d0*19)+(2.200+5*chute+13*fouet)*Math.sin(v*8-t*(2.600+6*chute))+1.400*Math.sin(v*15+t*3.700)+(s.f?Math.sin(u*50+v*9)*1.500*s.f:0))])}corde(c,P,1.500);
   /* le brin qui tient le sac : une onde y descend ; il fouette au choc, reste mou au sol, se retend quand le treuil tire */
   {const Q=[],L=Math.max(1,y1-POU[1]-6),n=Math.max(2,Math.round(L/16)),mou=cl(L/300)*(dg?chute*(6+15*fouet)+3.500*Math.sin(Math.PI*cl(s.r||0)):1);for(let i=0;i<=n;i++){const v=i/n,w=Math.sin(Math.PI*v);Q.push([lp(POU[0]-4*chute-1,x+Math.sin(s.q)*62,v)+w*mou*(Math.sin(v*7-u*9)+.45*Math.sin(v*13-u*14+1)-.5*chute),lp(POU[1]+lp(10,4,chute),s.y-Math.cos(s.q)*62,v)])}corde(c,Q,2)}
-  c.save();c.translate(x,s.y);c.rotate(s.q);c.scale(1+s.e*.9,1-s.e);
-  const p=new Path2D('M-6 -60C-9 -54 -8 -50 -13 -45C-25 -34 -26 -12 -21 -3C-12 3 13 3 21 -3C27 -13 25 -34 13 -45C8 -50 9 -54 6 -60Z');c.fillStyle=css(ramp(S,.42));c.fill(p);c.save();c.clip(p);poly(c,[[8,-60],[30,-60],[30,6],[4,6],[13,-20]],css(ramp(S,.22)));poly(c,[[-30,-50],[-13,-46],[-19,-22],[-14,6],[-30,6]],css(ramp(S,.62)));poly(c,[[20,-46],[30,-46],[30,0],[21,0],[23.500,-20]],'rgba(255,214,182,.7)');
-  LB.da.brush(c,null,[-24,-46,48,46],18,css(ramp(S,.7),.35),5,1.300,16,1.500);LB.da.brush(c,null,[-24,-46,48,46],16,css(ramp(S,.1),.35),9,1.400,18,1.800);poly(c,[[-12,-30],[1,-32],[3,-18],[-10,-16]],css(ramp(S,.56)));c.setLineDash([2.500,2.500]);trait(c,[[-12,-30],[1,-32],[3,-18],[-10,-16],[-12,-30]],css(ramp(S,.12)),1);c.setLineDash([]);c.restore();
-  poly(c,[[-6,-60],[-11,-67],[-3,-64],[1,-69],[4,-64],[11,-66],[6,-60]],css(ramp(S,.5)));trait(c,[[-7.500,-55],[7.500,-55]],'#2a1c18',4);trait(c,[[-7.500,-55.500],[7.500,-55.500]],'#b08468',2);c.restore();
+  c.save();c.translate(x,s.y);c.rotate(s.q);c.scale(1+s.e*.9,1-s.e);SAC.dessine(c);c.restore();
   /* poussière qui tombe avant lui : on lève les yeux */
   if(s.f>0)for(let i=0;i<7;i++){const q=(u*1.700+i*.31)%1;c.fillStyle='rgba(214,190,146,'+.7*s.f*(1-q)+')';c.beginPath();c.arc(HX-16+((i*13)%34),s.y+3+q*q*90,1.500,0,TAU);c.fill()}}
 function ombreSac(c){if(J.g!=='dodge')return;const u=J.u,h=J.T.hit,s=sacBal(u),k=cl((s.y-150)/(SOL-150)),f=u<h-J.T.vol?.35*ez((u-J.T.tell-.2)/.5):lp(.35,1,k)*(s.r?1-s.r:1);if(f<=0)return;c.fillStyle='rgba(16,7,28,'+.6*f+')';c.beginPath();c.ellipse(HX+(s.x||0),SOL+3,lp(38,27,k)*(.6+.4*f),7,0,0,TAU);c.fill()}
