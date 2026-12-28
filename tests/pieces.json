@@ -265,11 +265,6 @@
   }
  },
  "neuves": {
-  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js#poing": {
-   "date": "2026-12-27",
-   "mots": "ça me semble bien",
-   "decision": "docs/decisions/2026-12-27-c7-bras-du-premier.md"
-  },
   "chapters/ch3-hollow-roots/src/js/45-p3-corps.js#mainBois": {
    "date": "2026-12-28",
    "mots": "Ok",
