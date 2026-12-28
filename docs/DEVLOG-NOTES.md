@@ -666,3 +666,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · Les chaînes : la même dans les sept chapitres, maillons en volume enfilés les uns dans les autres, scellées ou munies d'un croc.
 
 - Tests plus rapides (CI) : rien ne change pour le joueur.
+1. C7 : le Premier et l’Umbryn enchaînent leurs sorts au hasard, dans tous les ordres, deux au plus ; trois en Difficile à la deuxième partie de l’Umbryn après sa seconde rage.

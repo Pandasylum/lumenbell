@@ -13,11 +13,8 @@ function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base=
   F.vue=(T,Z)=>{const k=S.p.contre;return k&&k.CT.cam&&T>k.tc?k.CT.cam(T-k.tc,Z):Z}}
 /* la salle et elle, telles que le dernier enchaînement les a laissées */
 const resteD=B=>{const{plaies,la,us}=B;return{plaies,la:()=>la,usure:()=>us}};
-/* chaque sort une fois avant d'en revoir un ; une suite de deux dès que le premier est passé. En Difficile, sa première rage passée, les deux suites dures viennent d'abord, une fois chacune */
-function choisitD(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,six=LB.choixVharos()==='sacrifier',tous=six?[...D3S.tous,D3S.dragon]:D3S.tous;if(!p.tas||!p.tas.length)p.tas=tous.slice();
-  const suites=S.dk==='easy'?[]:D3S.suites.filter(L=>(six||!L.includes(D3S.dragon))&&L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),dur=(p.dur||[]).find(L=>!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
-  const L=dur||(vus.length&&suites.length&&Math.random()<D3S.deux?au(suites):[au(seuls.length?seuls:tous.filter(n=>!vus.includes(n)))]);
-  if(dur)p.dur=p.dur.filter(x=>x!==dur);p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
+function choisitD(){const p=S.p,vus=p.vus,ids=D3S.tous.concat(LB.choixVharos()==='sacrifier'?[D3S.dragon]:[],S.dk==='hard'&&S.rageN>0?[D3S.cerne]:[]),bras=x=>D3S.bras.includes(x);
+  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN,true):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===D3S.cerne,va:(L,x)=>!(bras(x)&&L.some(bras))})}
 /* un raté, ou notre chute, l'a laissé devant : il revient d'un bond derrière nous */
 function bondD(F,T){const [dx,dy]=C7D.px2(F,T),loin=Math.abs(dx)>D3T.bond[2];F.dou=t=>{const u=borne((t-T)/D3T.bond[0]),k=1-doux(u);return[dx*k,dy*k-(loin?D3T.bond[1]*Math.sin(Math.PI*u):0)]}}
 function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();bondD(F,T);B.la=F.opt.la(T,F);B.us=F.opt.usure(T,F);
@@ -26,7 +23,7 @@ function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();
 /* ---------- ses rages ---------- */
 function rageD(k){const p=S.p,L=C7D.RAGES[k].L;p.repris=p.der===k;p.rg=p.der=k;enchaine(p.repris?L.slice(1):L)}
 /* touchée : les attaques normales reprennent */
-function calmeD(){const p=S.p;if(p.rg==='r1'&&S.dk==='hard')p.dur=D3S.dur;p.rg=p.der=null;p.repris=false}
+function calmeD(){const p=S.p;p.rg=p.der=null;p.repris=false}
 /* le dernier coup porté : la barre reste à l'écran le temps qu'elle se remplisse, puis le rideau de la scène */
 function koD(T){const p=S.p,k=p.contre;if(p.rideau)return;const t=p.rg==='ult'&&k?k.tc+C7D.UF.plein:T;if(p.rg==='ult'&&!p.pleine&&T>=t){p.pleine=true;S.bossHp=S.bossMax;vies()}if(p.rg!=='ult'||T>=t+D3T.jauge){p.rideau=true;sceneKo()}}
 function gesteD(q,g,b){const o=S.p.o+q.t0;

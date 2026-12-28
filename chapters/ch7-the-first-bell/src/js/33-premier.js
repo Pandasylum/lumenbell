@@ -29,10 +29,10 @@ const lieP=(avant,n,T)=>t=>{const u=(t-T)/P2T.lie;if(u>=1)return n(t);const A=av
 /* brut : la pose que ses clés demandent, avant que les fils ne le tirent (phase III) */const brut=(F,T)=>Object.assign({},(F.Q||F.P)(T));
 function pose2(F,K,T){const C=kit();F.keys=K;const n=C.piste(K,C.B0,C.RET);if(F.Q){F.Q=lieP(F.Q,n,T);F.P=lieP(F.P,C.pantin(F.Q,F.suite,F),T)}else F.P=lieP(F.P,n,T)}
 /* ---------- un enchaînement ---------- */
-function choisit(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,reste=(L,n)=>L.filter(x=>x!==n);
+/* le premier tour : un sort seul. Ensuite la taille et les sorts du tirage commun */
+function choisit(){const p=S.p,vus=p.vus;
   if(p.force)return p.force;if(S.ph===3)return jeu3().choisit();
-  let L;if(S.dk==='easy'){/* un seul sort à la fois : on les voit tous les quatre avant d'en revoir un */if(!p.tas||!p.tas.length)p.tas=P2S.tous.slice();const n=au(reste(p.tas,vus[0]));p.tas=reste(p.tas,n);L=[n]}else if(S.dk==='hard'&&p.us&&vus.length<3&&Math.random()<P2S.chance3)L=P2S.trois.slice();else if(vus.length&&Math.random()<P2S.deux){const a=au(P2S.debut);L=[a,au(reste(P2S.tous,a))]}else L=[au(reste(P2S.tous,vus.length?vus[vus.length-1]:null))];
-  if(L.join()===vus.join())return choisit();return p.vus=L}
+  return p.vus=LB.combo.tire(P2S.tous,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[])})}
 function enchaine(L){const p=S.p,F=p.F,C=kit(),T=heureP(),SO=C.SORTS;if(p.L.some(CHAINE))F.deja=1;   /* le bloc de balustrade est au sol, il ne revient pas */
   let t=T+.02,K=[[T,brut(F,T)],[t,{...C.B0}]];const av=[C.AV0],ar=[C.AR0];p.L=[];p.G=[];if(S.ph===3)jeu3().noue(L);
   L.forEach((n,i)=>{const s=SO[n],der=i===L.length-1,t0=t,h=P2H[n]||P3H[n]||{},f=t0+s.dur+s.fin;p.L.push({n,s,t0,der,x:null,kv:1});

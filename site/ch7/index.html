@@ -617,6 +617,19 @@ LB.rageState={
     return 0}
 };
 LB.healFor=(heal,startHp,hp)=>heal===true?startHp:heal?Math.min(startHp,hp+heal):hp;
+LB.combo={
+  TAILLES:{easy:[[1],[1],[1]],normal:[[1,2],[2],[2]],hard:[[1,2],[2],[2]]},
+  SECONDE:{hard:[[1,2],[2],[2,2,2,3]]},
+  taille:(dk,rages,seconde)=>{const L=(seconde&&LB.combo.SECONDE[dk])||LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
+  tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
+    let Q=[];
+    for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
+        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
+      suite([]);if(Q.length)break}
+    if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
+    const L=Q[Math.random()*Q.length|0];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
+    return L}
+};
 LB.libre=()=>false;
 LB.phases=(()=>{
   const DK=['easy','normal','hard'],N=3;let W=null;const change=[];
@@ -22321,7 +22334,7 @@ const P2T={
   mort:{eteint:.5,coup:.95,elan:.88,pas:[-.43,-.21,30],retour:[1.05,1.35],garde:1.15,plie:.35,sec:9,noir:[3.05,3.6,3.75,4.45],assis:[1.12,1.2,5.4,.3,1.8]}};
 const P2R={reprise:2.95,ouvre:{easy:1.2,normal:.9,hard:.9},pleine:.3,leurre:.16,passe:.1,garde:1.25,retour:2.4,vise:.33,tir:.36,corps:[.42,.62,1.17],fin:4.4,arret:.1};
 const P2D={g:[0,0,145,645,1.4],d:[210,0,40,670,1.4],t:[0,945,1300,160,1.6]};
-const P2S={tous:['chaine','eclats','rayon','cloche'],debut:['chaine','eclats'],deux:.6,trois:['eclats','chaine','cloche'],chance3:.25};
+const P2S={tous:['chaine','eclats','rayon','cloche']};
 const P2M={nb:8};
 const P2E={vu:1.2,recul:.2,noir:.5,marche:3.6,appui:.12,salut:3.6,nom:3.4,voix:[4.3,.3,.4],sortie:.2,prise:1.1,noirS:.6};
 const P2H={chaine:{autour:true},eclats:{autour:true,plein:()=>C7P.EC.pleine},rayon:{},cloche:{autour:true,plein:()=>C7P.CL_.pleine}};
@@ -22346,10 +22359,9 @@ const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,
 const lieP=(avant,n,T)=>t=>{const u=(t-T)/P2T.lie;if(u>=1)return n(t);const A=avant(t);if(u<=0)return A;const q=doux(u),R=Object.assign({},n(t));for(const i in R)if(typeof R[i]==='number'&&typeof A[i]==='number')R[i]=A[i]+(R[i]-A[i])*q;return R};
 const brut=(F,T)=>Object.assign({},(F.Q||F.P)(T));
 function pose2(F,K,T){const C=kit();F.keys=K;const n=C.piste(K,C.B0,C.RET);if(F.Q){F.Q=lieP(F.Q,n,T);F.P=lieP(F.P,C.pantin(F.Q,F.suite,F),T)}else F.P=lieP(F.P,n,T)}
-function choisit(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,reste=(L,n)=>L.filter(x=>x!==n);
+function choisit(){const p=S.p,vus=p.vus;
   if(p.force)return p.force;if(S.ph===3)return jeu3().choisit();
-  let L;if(S.dk==='easy'){ if(!p.tas||!p.tas.length)p.tas=P2S.tous.slice();const n=au(reste(p.tas,vus[0]));p.tas=reste(p.tas,n);L=[n]}else if(S.dk==='hard'&&p.us&&vus.length<3&&Math.random()<P2S.chance3)L=P2S.trois.slice();else if(vus.length&&Math.random()<P2S.deux){const a=au(P2S.debut);L=[a,au(reste(P2S.tous,a))]}else L=[au(reste(P2S.tous,vus.length?vus[vus.length-1]:null))];
-  if(L.join()===vus.join())return choisit();return p.vus=L}
+  return p.vus=LB.combo.tire(P2S.tous,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[])})}
 function enchaine(L){const p=S.p,F=p.F,C=kit(),T=heureP(),SO=C.SORTS;if(p.L.some(CHAINE))F.deja=1;   
   let t=T+.02,K=[[T,brut(F,T)],[t,{...C.B0}]];const av=[C.AV0],ar=[C.AR0];p.L=[];p.G=[];if(S.ph===3)jeu3().noue(L);
   L.forEach((n,i)=>{const s=SO[n],der=i===L.length-1,t0=t,h=P2H[n]||P3H[n]||{},f=t0+s.dur+s.fin;p.L.push({n,s,t0,der,x:null,kv:1});
@@ -22537,7 +22549,7 @@ const P3T={
   ouvre:P2R.ouvre,    
   pose:.5,            
   ko:.3};             
-const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],suites:[['nueeS','chaineU'],['espritU','lanterneU'],['pendusU','mainS']],deux:.5,cerne:['nueeS','cerneS'],trois:['pendusU','mainS','chaineU']};
+const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],cerne:'cerneS'};
 const P3D={easy:'F',normal:'N',hard:'D'};
 const P3U=[1,3];
 const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};
@@ -22547,11 +22559,8 @@ function ouvreU(F){const p=S.p,C=C7U,L=p.fil=[0,1,2,3,4].map(()=>({c:null,n:null
   F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;
   F.opt={coupe:t=>L.map(f=>f.c==null?0:t>=f.c?1:t>=f.c-P3T.cede?.5:0),casse:i=>L[i].c==null?9:heureP()-L[i].c,pousse:t=>L.map(f=>f.n==null?1:C.w(t,f.n,f.n+P3T.pousse))};
   F.base=F.opt;F.Q=F.P;F.P=C.pantin(F.Q,F.suite,F);F.sus=C.SUS(F)}
-function choisitU(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus;if(!p.tas||!p.tas.length)p.tas=P3S.tous.slice();
-  const dur=S.dk==='hard'&&p.us>0;if(dur&&vus.length<3&&Math.random()<P2S.chance3){p.tas=p.tas.filter(n=>!P3S.trois.includes(n));return p.vus=P3S.trois.slice()}
-  const suites=(dur?P3S.suites.concat([P3S.cerne]):P3S.suites).filter(L=>L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
-  const L=S.dk!=='easy'&&vus.length&&suites.length&&Math.random()<P3S.deux?au(suites):[au(seuls.length?seuls:P3S.tous.filter(n=>!vus.includes(n)))];
-  p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
+function choisitU(){const p=S.p,vus=p.vus,ids=S.dk==='hard'&&S.rageN>0?P3S.tous.concat(P3S.cerne):P3S.tous;
+  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===P3S.cerne})}
 function noueU(L){const p=S.p,F=p.F,CT=p.rg?C7U.RAGES[p.rg].contre:C7U.SORTS[L[L.length-1]].contre,f=p.fil[CT.fil];F.suite=p.L;F.beats=[];F.ct=CT;F.m.rate=1;for(const k in F)if(/^_/.test(k)||k==='GE')F[k]=null;
   if(f&&f.c!=null){f.c=null;f.n=heureP()}}
 function rageU(k){const p=S.p,F=p.F,C=C7U,G=C.RAGES[k],suite=p.der===k,B=F.base,L=p.fil,T=heureP();p.rg=p.der=k;
@@ -22760,7 +22769,7 @@ const D3T={
   chute:.2,
   tombe:[.9,1.55,2.3],
   vise:{tete:[-20,-20],flanc:[-70,-170],epaule:[-90,-206],hanche:[30,-90],dos:[40,-190]}};   
-const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',suites:[['nuee2','ancreN'],['mainB2','dragonN'],['nuee2','plumeN']],dur:[['masseN','mainB2','tetes2'],['plumeN','cer2']],deux:.5};
+const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',bras:['ancreN','plumeN','masseN','dragonN'],cerne:'cer2'};
 Object.assign(P3H,{ancreN:{},plumeN:{autour:true},nuit2S:{},vag2:{},cer2:{autour:true,plein:()=>C7D.CE.r-.3}});
 LB.mem.set('umbryn2',{uses:['p3'],free:()=>SOMMET3D.rend()});
 const SOMMET3D=sommetDe(P3T.images,C7D,()=>{C7D.PR.init();C7D.ARM.init();C7D.US_.init();C7D.CL7.init()});
@@ -22768,16 +22777,14 @@ for(const CT of [...[...D3S.tous,D3S.dragon,'cer2'].map(n=>C7D.SORTS[n].contre),
 function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base={plaies:[],la:[0,0,0,0,0],us:0};F.opt=resteD(F.base);F.Q=F.P;F.P=C7D.pantin(F.Q);
   F.vue=(T,Z)=>{const k=S.p.contre;return k&&k.CT.cam&&T>k.tc?k.CT.cam(T-k.tc,Z):Z}}
 const resteD=B=>{const{plaies,la,us}=B;return{plaies,la:()=>la,usure:()=>us}};
-function choisitD(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus,six=LB.choixVharos()==='sacrifier',tous=six?[...D3S.tous,D3S.dragon]:D3S.tous;if(!p.tas||!p.tas.length)p.tas=tous.slice();
-  const suites=S.dk==='easy'?[]:D3S.suites.filter(L=>(six||!L.includes(D3S.dragon))&&L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),dur=(p.dur||[]).find(L=>!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
-  const L=dur||(vus.length&&suites.length&&Math.random()<D3S.deux?au(suites):[au(seuls.length?seuls:tous.filter(n=>!vus.includes(n)))]);
-  if(dur)p.dur=p.dur.filter(x=>x!==dur);p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
+function choisitD(){const p=S.p,vus=p.vus,ids=D3S.tous.concat(LB.choixVharos()==='sacrifier'?[D3S.dragon]:[],S.dk==='hard'&&S.rageN>0?[D3S.cerne]:[]),bras=x=>D3S.bras.includes(x);
+  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN,true):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===D3S.cerne,va:(L,x)=>!(bras(x)&&L.some(bras))})}
 function bondD(F,T){const [dx,dy]=C7D.px2(F,T),loin=Math.abs(dx)>D3T.bond[2];F.dou=t=>{const u=borne((t-T)/D3T.bond[0]),k=1-doux(u);return[dx*k,dy*k-(loin?D3T.bond[1]*Math.sin(Math.PI*u):0)]}}
 function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();bondD(F,T);B.la=F.opt.la(T,F);B.us=F.opt.usure(T,F);
   if(!F.m.rate)for(const [n] of F.ct.plaie||[])if(!B.plaies.includes(n))B.plaies.push(n);
   p.vieux={L:F.suite.map(q=>({q,x:q.vu})),t:heureP()};F.suite=p.L;F.beats=[];F.ct=G?G.contre:C7D.SORTS[L[L.length-1]].contre;F.m.rate=1;F.opt=Object.assign(resteD(B),G&&G.o({la:B.la,us:B.us}),{repris:p.repris});for(const k in F)if(/^_/.test(k)||['co','gu','fiG'].includes(k))F[k]=null}
 function rageD(k){const p=S.p,L=C7D.RAGES[k].L;p.repris=p.der===k;p.rg=p.der=k;enchaine(p.repris?L.slice(1):L)}
-function calmeD(){const p=S.p;if(p.rg==='r1'&&S.dk==='hard')p.dur=D3S.dur;p.rg=p.der=null;p.repris=false}
+function calmeD(){const p=S.p;p.rg=p.der=null;p.repris=false}
 function koD(T){const p=S.p,k=p.contre;if(p.rideau)return;const t=p.rg==='ult'&&k?k.tc+C7D.UF.plein:T;if(p.rg==='ult'&&!p.pleine&&T>=t){p.pleine=true;S.bossHp=S.bossMax;vies()}if(p.rg!=='ult'||T>=t+D3T.jauge){p.rideau=true;sceneKo()}}
 function gesteD(q,g,b){const o=S.p.o+q.t0;
   if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+D3T.ouvre;g.cap=b.t-D3T.tient[0];g.tp=b.t}

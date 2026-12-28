@@ -31,3 +31,6 @@
 
 ## 27 déc. 2026 — musiques des scènes de passage
 Sept pièces branchées (source : dossier partagé son/theme-c7/src/scenes_c7.py). Leurs temps sont ceux de la scène : changer la durée d’une scène = recaler la pièce.
+
+## 28 décembre 2026 : combos communs
+Les phases II et III (parties 1 et 2) tirent leurs sorts avec `LB.combo` (`shared/js/18-tirage.js`) : deux au plus, trois en Difficile à la partie 2 de l’Umbryn après sa rage 2. `docs/decisions/2026-12-28-combos-communs.md`.

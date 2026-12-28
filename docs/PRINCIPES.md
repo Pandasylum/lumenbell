@@ -20,6 +20,7 @@ Règles de Kevin, déjà tranchées : elles ne se redemandent pas, un nouveau ch
 
 - Difficile se distingue par ces valeurs et par un sort plus complexe ou une mécanique par boss, avec modération.
 - Aucune accélération par difficulté ni par rage ; un accélérateur de boss ≠ 1 s'écrit dans `docs/decisions`. Seule exception : la durée d'un contre suit son animation. Planchers d'écart entre impacts : ceux du C1.
+- Combos (`2026-12-28-combos-communs.md`) : `LB.combo` ; deux sorts au plus, trois seulement en Difficile à la partie 2 d'un boss en deux parties après sa rage 2. Facile : un sort.
 - Rage : elle se relance tant que le boss n'a pas été touché. Une rage validée ne se retouche pas sans Kevin.
 - Leçons en combat (`2026-12-23-lecons.md`) : premier bloquer du C1, première vague de larmes du C2 (phase I, tout premier sort), premier relâcher du C3 et du C4, premier Percer du C5 et premier Marteler du C6 (phase I) ; Facile et Normal, jamais en Épreuve. Même recette : elle attend la réussite, puis ne revient plus (`LB.lecon`, effacée avec la progression) ; phrase (`LB.consigne`), pointillés (`LB.drawBlockHint`, `LB.drawDomeHint`) et bouton qui bat (`LB.leconBouton`). Aucune pour l'esquive ni le parfait.
 
