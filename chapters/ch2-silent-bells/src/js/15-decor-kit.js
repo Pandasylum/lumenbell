@@ -152,14 +152,16 @@ DK.phare=(c,o)=>{const {TAU,cl,rn,lg,B,P,poly,ton}=DK,r=rn(o.seed||12),s=o.s||1,
   pile(-20,by-3,7,60,.1);pile(20,by-3,7,60,.16);
   {c.fillStyle='#1b120f';c.fillRect(-34,-322,68,13);c.fillStyle=o.boisJ||'#4c3a30';c.fillRect(-34,-322,68,9);c.fillStyle='rgba('+o.lis+',.45)';c.fillRect(-34,-322,68,1.6);B(c,P('M-34 -322H34V-309H-34Z'),[-34,-322,68,13],14,'rgba(6,4,6,.4)',31,.02,24,1.6);
     /* ferrures vides : une chaîne rompue, un crochet nu */
-    c.strokeStyle='#0c0a0c';c.lineWidth=4.4;c.beginPath();c.moveTo(-14,-311);c.lineTo(-14,-303);c.moveTo(14,-311);c.lineTo(14,-304);c.stroke();
-    for(let i=0;i<4;i++){c.strokeStyle='#120c0c';c.lineWidth=3;c.beginPath();c.ellipse(-14+(i%2)*.6,-299+i*7,i%2?1.2:3,4.4,0,0,TAU);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.3;c.stroke()}
-    c.strokeStyle='#120c0c';c.lineWidth=4;c.beginPath();c.moveTo(14,-304);c.lineTo(14,-297);c.arc(10,-296,4,0,2.5);c.stroke();c.strokeStyle=o.fer||'#9a6a4e';c.lineWidth=1.4;c.stroke()}
+    {const K=LB.chaine.de('#6e4a38',o.fer||'#b88664'),P=[];for(let i=0;i<=12;i++)P.push([-14+Math.sin(i*.3)*.5,-303+i*2.5]);K.attache(c,-14,-303,4.6,.55);K.fil(c,P,5,.55);
+      /* le crochet nu : même platine, même fer que la chaîne */const t=new Path2D('M14 -303L14 -297');K.attache(c,14,-303,4.6,.55);K.ferP(c,t,3.2,.55,-s*Math.PI/2,1);K.crochet(c,14,-298,4.6,.55)}}
   pile(-33,by+2,11,66,.3);pile(33,by+2,11,66,.46);
   /* garde-corps : montants puis lisse courbe, une travée arrachée */
-  for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;c.strokeStyle='#0b151c';c.lineWidth=2.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+(i===6?3:0),y-17);c.stroke();c.strokeStyle='rgba('+o.lis+','+(.12+.5*lum(th))+')';c.lineWidth=.9;c.beginPath();c.moveTo(x+s,y);c.lineTo(x+s+(i===6?3:0),y-17);c.stroke()}
-  const lisse=(a,b)=>{c.beginPath();for(let i=0;i<=10;i++){const th=a+(b-a)*i/10,x=61*Math.sin(th),y=gy-29-9*Math.cos(th);i?c.lineTo(x,y):c.moveTo(x,y)}};
-  lisse(-1.45,.02);c.strokeStyle='#0b151c';c.lineWidth=3.6;c.stroke();c.strokeStyle='rgba('+o.lis+',.4)';c.lineWidth=1.2;c.stroke();lisse(.5,1.45);c.strokeStyle='#0b151c';c.lineWidth=3.6;c.stroke();c.strokeStyle='rgba('+o.lis+',.75)';c.lineWidth=1.2;c.stroke();
+  /* fer forgé, celui des chaînes : barres minces, main courante d'une pièce, arrachée à la brèche ; la rouille part des joints et coule */
+  const G=LB.chaine.de('#20343a',o.fer||'#86aca0'),barre=(d,w,a)=>G.ferP(c,new Path2D(d),w,.6,a,1,1),pt=th=>[61*Math.sin(th),gy-29-9*Math.cos(th)];
+  for(let i=0;i<13;i++){const th=-1.45+i*2.9/12,x=61*Math.sin(th),y=gy-12-9*Math.cos(th);if(i===7)continue;const tx=x+(i===6?3:0);barre(i===6?`M${x} ${y}Q${x-1} ${y-10} ${tx+2} ${y-14}`:`M${x} ${y}L${x} ${y-17}`,1.9,-s*Math.PI/2);if(i!==6){G.rouiller(c,[[x,y-16],[x,y-1],[x,y-8]],3.4,23+i,.7);c.fillStyle='rgba(122,62,36,.55)';c.beginPath();c.moveTo(x-.8,y-15.5);c.lineTo(x+.8,y-15.5);c.lineTo(x+.15,y-15.500+4+(i*7%5));c.fill()}}
+  const lisse=(a,b,bout)=>{let d='';const Q=[];for(let i=0;i<=16;i++){const q=pt(a+(b-a)*i/16);Q.push(q);d+=(i?'L':'M')+q[0]+' '+q[1]}barre(d,2.9,0);G.rouiller(c,Q,3.2,51+Q.length*bout,.4);
+    /* le bout arraché : tordu, aminci, déchiré */const [x,y]=pt(bout>0?b:a),t=bout>0?`M${x} ${y}q4 0 5 3.500`:`M${x} ${y}q-4 -.5 -4.500 -4`;barre(t,2,0);G.rouiller(c,[[x,y],[x+bout*2,y+bout]],4,7,1)};
+  lisse(-1.45,.02,1);lisse(.5,1.45,-1);
   /* ---- toit : cloche d'ardoises, rangs courbes ---- */
   const T=new Path2D('M-52 -330Q-26 -340 -9 -382L0 -398L9 -382Q26 -340 52 -330Q0 -318 -52 -330Z');c.fillStyle='rgba(3,8,14,.8)';c.beginPath();c.ellipse(0,-330,46,6,0,0,TAU);c.fill();
   c.fillStyle=o.toit[0];c.fill(T);c.save();c.clip(T);const tw=y=>{const u=cl((-330-y)/66);return 52*Math.pow(1-u,1.9)+7*(1-u)*u*2+1};
