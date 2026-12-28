@@ -269,7 +269,7 @@ Textes à l'écran : docs/decisions/2026-12-15-lore-c4.md.
 
 **Outro.** Plan 5 : la tour VI, silhouette d'un Doyen au sommet, violet clair qui fonce. Plan 6 : « Chapitre VI · The Breach. À suivre. » en violet.
 
-**Ouvert.** Le gameplay (détail des ouvertures, passage de la protection de l'un à l'autre, attaques de Cendre-Argent) ; le gris argenté face au givre du IV (Q19) ; la vérification des noms (TMview, INPI) : Ashen Vigil, The Silvered, The Unchained, Silvergrave.
+**Ouvert.** Le gameplay (détail des ouvertures, passage de la protection de l'un à l'autre, attaques de Cendre-Argent) ; le gris argenté face au givre du IV (Q19) ; la vérification des noms (TMview, INPI) : Ashen Vigil, The Silvered, The Unbound, Silvergrave.
 
 Textes à l'écran et indices de décor : docs/decisions/2026-12-22-lore-c5.md.
 
