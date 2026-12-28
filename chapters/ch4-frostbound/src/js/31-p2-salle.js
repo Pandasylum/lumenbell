@@ -61,7 +61,7 @@ function claveaux(c,q,pt,n,e0,e1,v,dv,l){for(let i=0;i<n;i++)bloc(c,(u,z)=>pt(le
 const droit=(c,q,x,y,w,h,v,s)=>bloc(c,(u,z)=>[x+w*u,y+h*(1-z)],w,h,v,q,s);
 const ogive=(x0,x1,top,b)=>{const m=(x0+x1)/2,h=(x1-x0)*.62;return new Path2D(`M${x0} ${b}V${top+h}Q${x0+(m-x0)*.08} ${top+h*.34} ${m} ${top}Q${x1-(x1-m)*.08} ${top+h*.34} ${x1} ${top+h}V${b}Z`)};
 /* l'emblème taillé en creux dans la clé de voûte, même pierre : bord bas droit éclairé, haut gauche dans l'ombre, un peu de givre dans les arêtes */
-/* le signe des Frères, creusé au ciseau : le fond, l'ombre que jette la lèvre du haut, le jour pris par celle du bas ; aucun filet régulier */
+/* le signe des Frères, creusé au ciseau : le fond, l'ombre que jette la lèvre du haut, le jour pris par celle du bas ; aucun filet régulier ; dessin à part de LB.signe, gardé par Kevin le 28 déc. 2026 */
 function sculpte(c,x,y){const M=[[-5.4,7.4],[-6.2,-3.8],[.2,-11.2],[6.3,-4.1],[5.2,7.1]].map(([a,b])=>[x+a,y+b]),I=[[-3,4.9],[-3.7,-2.7],[.1,-7.3],[3.9,-2.9],[3,4.8]].map(([a,b])=>[x+a,y+b]),f=(i,v)=>{const j=(i+1)%5;poly(c,[M[i],M[j],I[j],I[i]],T('pierre',v))};
   /* une rigole en V : ses pans, chacun à son ton */f(0,.08);f(1,.05);f(2,.13);f(3,.24);f(4,.5);poly(c,I,T('pierre',.3));poly(c,[I[1],I[2],[x+.4,y-4.6],[x-2.6,y-1.6]],T('pierre',.24));
   poly(c,[[x-1.3,y-3.6],[x+1.1,y-4],[x+1.3,y+2.9],[x-1.1,y+3.2]],T('pierre',.07));poly(c,[[x+.3,y-3.8],[x+1.1,y-4],[x+1.3,y+2.9],[x+.5,y+3]],T('pierre',.4));
