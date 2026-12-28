@@ -331,9 +331,10 @@ const CNTR=u=>({pose:'counter',o:{k:u<.3?ez(u/.3):1-ez(clp((u-(P1.riposte.durRag
 /* repères de réussite et de fatigue, communs aux trois phases (comme l'arc de lumière et l'éclat du dôme du C2) : parade = garde commune (LB.contre ; parfaite : gouttes de sève en plus),
    tenir réussi ou relâcher = anneau sur le dôme, garde qui cède (tenue trop longue) = le contour du dôme se brise */
 /* signature du parfait au C3 : gouttes de sève (aplats) lancées du point d'impact, mottes sombres et sillon de racine sur le sol dessous ; rien sur le Veilleur ni la lanterne */
+const MOTTE=['#0d0907','#1a120c','#2c2016','#43321f','#5e4a2e','#87704a'];
 function seveParfait(c,x,y,sol,t,seed){const Z=GUARD_FX.sap;if(t<0||t>Z.dur)return;const r=rndS(seed),cols=['#d9ee7e','#9bc23a','#f4ffc0'];
-  for(let i=0;i<Z.n;i++){const a=-Math.PI*.5+(r()-.5)*1.7,s=Z.v*(.4+r()*.6),L=.45+r()*.4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=cols[i%3];c.beginPath();c.arc(x+Math.cos(a)*s*t,Math.min(sol,y+Math.sin(a)*s*t+Z.g*t*t),2+r()*1.6,0,6.283);c.fill()}
-  for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=i%2?'#3a2a1c':'#241a12';c.save();c.translate(x+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t));c.rotate(t*6+i);c.fillRect(-z/2,-z/2,z,z*.8);c.restore()}
+  for(let i=0;i<Z.n;i++){const a=-Math.PI*.5+(r()-.5)*1.7,s=Z.v*(.4+r()*.6),L=.45+r()*.4;if(t>L)continue;c.globalAlpha=1-t/L;c.fillStyle=cols[i%3];LB.fx.perle(c,x+Math.cos(a)*s*t,Math.min(sol,y+Math.sin(a)*s*t+Z.g*t*t),Math.cos(a)*s,Math.sin(a)*s+2*Z.g*t,2+r()*1.6)}
+  for(let i=0;i<Z.clods;i++){const a=-Math.PI*.5+(r()-.5)*2,s=150*(.4+r()*.6),L=.45+r()*.3,z=3+r()*4;if(t>L)continue;c.globalAlpha=1-t/L;LB.matiere.eclat(c,MOTTE,i,x+Math.cos(a)*s*t,Math.min(sol-1,sol+Math.sin(a)*s*t+520*t*t),t*6+i,z*.05)}
   if(t<.6){c.globalAlpha=1-t/.6;c.strokeStyle='#1a100a';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(x-50,sol-1);c.quadraticCurveTo(x,sol+4-6*Math.sin(t*5),x+50*(.4+.6*ez(t/.3)),sol-1);c.stroke()}
   c.globalAlpha=1}
 function heroFeedback(t){LB.parfait.draw(X);const F=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9?null:S.fb;   /* pendant la casse, le dôme est seul à l'écran (pas d'anneau de réussite en plus) */

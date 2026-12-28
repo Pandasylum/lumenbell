@@ -48,6 +48,11 @@ const restes1=(c,v)=>{const L=E1.P.map((z,i)=>[z,rep1(i),i]).filter(e=>!e[0].pre
 /* les mêmes, cuits, pour les scènes d'après */
 let RS1=null;const restesPoses=c=>{const d=c.getTransform().d;/* cuit dans un calque : sa hauteur n'est pas celle de l'écran, l'échelle vient du repère */if(!E1.im||E1.k<d*1.45)image1(c,d);if(!RS1){const k=Math.min(2.25,d)*1.3,e=document.createElement('canvas');e.width=620*k;e.height=130*k;const g=e.getContext('2d');g.setTransform(k,0,0,k,-430*k,-390*k);restes1(g,99);RS1=e}c.drawImage(RS1,430,390,620,130)};
 const sol1=()=>[[N1.eclat,14],[N1.eclat+.12,9],[N1.choc,16],[N1.choc+.12,8]];
+/* le bois se fend de haut en bas : la fente commune (LB.fx.fente), son bord sombre, puis le jour vert qu'elle laisse voir ; deux gerçures en partent. q : ce qui est ouvert */
+const VERT1=['#10200c','#2f5220','#5f9038','#9ccf66','#d2f2a6','#fbffe8'],BRAN1=[[1,-13,15],[2,12,19]];
+const fissure1=(c,F,q,k,v)=>{const S_=(F[0][0]|0)%50,n=F.length-1,m=n*q,sou=[];/* la ligne suit le fil : une courbe, que la cassure déchire menu */for(let i=0;i<=22;i++){const u=i/22*m,a=Math.min(n-1,u|0),z=lis(u-a);sou.push([mel(F[a][0],F[a+1][0],z),mel(F[a][1],F[a+1][1],u-a)])}
+  const ou=(Q,l,s)=>{const P=LB.fx.casse(Q,3.2,2.1,s),f=z=>(i,u)=>.12+l*z*Math.pow(Math.sin(Math.PI*Math.min(1,.04+.96*u)),.75);LB.fx.fente(c,P,f(1),['#0a1307','#1c2f10','rgba(170,206,112,.4)'],s,1);const A=c.globalAlpha;c.globalAlpha=A*(.75+.25*Math.sin(v*13+s));LB.fx.fente(c,P,f(.42),['#d6f7a0','#86bf4c','#f2ffd4'],s,1);c.globalAlpha=A};
+  c.save();c.globalAlpha*=Math.min(1,q*5);LB.matiere.coule(c,sou,u=>8*k*Math.sin(Math.PI*c1(.08+.9*u)),.3*q,v,VERT1);ou(sou,2.7*k*(.35+.65*q),S_);BRAN1.forEach(([i,dx,dy],j)=>{const z=c1((m-i)*1.4);if(z<.1||!F[i])return;const p=sou[Math.min(22,Math.round(i/m*22))];ou([p,[p[0]+dx*z*.55*k,p[1]+dy*z*.3],[p[0]+dx*z*k,p[1]+dy*z]],1.1*k,S_+j+3)});c.restore()};
 function peint(c,t){const T=t;image1(c);c.save();
   const ap=v>=N1.eclat,d=v-N1.eclat,lum=lis(fen(v,N1.choc,N1.choc+1.1)),gr=ap?lis(fen(v,5.9,7.1))*(1-lis(fen(v,N1.choc-.25,N1.choc+.16))):0;
   const gronde=ap?0:1.7*lis(fen(v,...N1.gronde)),se=chocs(v,sol1())+gronde;vise(c,cam1(v),v,se);
@@ -63,8 +68,8 @@ function peint(c,t){const T=t;image1(c);c.save();
     const Lh=veilleur(c,T,'idle',{},0);noir(c,.985*n,[[Lh[0],Lh[1],120+8*Math.sin(v*9),.75],[703,300,190,.10*(y)+.2*gg]]);
     /* dernières braises dans les fentes */const br=n*(1-lis(fen(v,2.7,3.8)));if(br>0)for(let i=0;i<16;i++){const x=610+190*hz(i,1),h=300+170*hz(i,2);halo(c,x,h,16+10*hz(i,3),'255,120,40',.55*br*(.5+.5*Math.sin(v*7+i)))}
     if(y>.02||gg>0){const y0_=277;for(const [x,s]of[[686,1],[727,-1]]){yeux1(c,x,y0_,s,y,v,gg)}
-      /* la fente s'ouvre du dedans : un fil de jour vert qui tremble et s'élargit */if(gg>0){halo(c,706,300,190,'176,232,110',.42*gg);for(const [F,z_,d0]of[[[[706,352],[699,372],[711,398],[702,428],[709,470]],1,0],[[[664,286],[655,316],[664,346],[648,384],[652,430]],.8,.2],[[[750,282],[760,312],[751,346],[768,392],[762,440]],.8,.35]]){const g2=c1((gg-d0)/(1-d0));if(g2<=0)continue;const Q=F.map((q,i)=>[mel(F[0][0],q[0],g2)+Math.sin(v*43+i*2)*1.4*g2,mel(F[0][1],q[1],g2)]);for(const [w_,col]of[[6.4,'#4f8a2c'],[3.4,'#b9ec7a'],[1.4,'#f6ffd8']]){c.fillStyle=col;c.beginPath();const n_=Q.length,e=(i,k)=>Math.sin(Math.PI*(i+.35)/(n_-.3))*w_*z_*g2*(.8+.4*hz(i,k))+.15;Q.forEach((q,i)=>i?c.lineTo(q[0]-e(i,3),q[1]):c.moveTo(q[0]-e(i,3),q[1]));for(let i=n_-1;i>=0;i--)c.lineTo(Q[i][0]+e(i,7),Q[i][1]);c.fill()}}
-        for(let i=0;i<14;i++){const q=(v*1.3+hz(i,4))%1;c.fillStyle='rgba(196,240,130,'+gg*(1-q)+')';c.beginPath();c.arc(703+(hz(i,5)-.5)*70*q,300+(hz(i,6)-.5)*200-30*q,1.6*(1-q*.5),0,TAU_);c.fill()}}}}
+      /* la fente s'ouvre du dedans : un fil de jour vert qui tremble et s'élargit */if(gg>0){halo(c,706,300,190,'176,232,110',.42*gg);for(const [F,z_,d0]of[[[[706,352],[699,372],[711,398],[702,428],[709,470]],1,0],[[[664,286],[655,316],[664,346],[648,384],[652,430]],.8,.2],[[[750,282],[760,312],[751,346],[768,392],[762,440]],.8,.35]]){const g2=c1((gg-d0)/(1-d0));if(g2<=0)continue;fissure1(c,F,g2,z_,v)}
+        const G=[];for(let i=0;i<14;i++){const q=(v*1.3+hz(i,4))%1;G.push([703+(hz(i,5)-.5)*70*q,300+(hz(i,6)-.5)*200-30*q,2*(1-q)*gg,i+v*5])}LB.matiere.grains(c,VERT1,G,.86,.9);}}}
   /* 4. la bête : noire contre la lune, puis la lumière lui revient */
   if(ap){const lisr=mel(.95,0,lum);
     c.save();c.translate(0,0);gcorps(c,g=>cerf1(g,v),{sombre:ombre*.96,nuit:'5,10,17',bord:lisr>.03?[0,4,'#eaf3dc',lisr]:null,z:[330,-40,1130,540]});c.restore();
