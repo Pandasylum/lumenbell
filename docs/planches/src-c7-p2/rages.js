@@ -136,7 +136,7 @@ function rage(k,m){const V=m.v,F_=m.d==='F',D=m.d==='D',seul=k==='fei',nc=m.rate
       for(const O of OM_)if(!O.cape){const xo=xP(O),d=t-O.t+.44;fissO(c,xo,t,O.t-.44,O.r+.1);if(sword&&d>0){/* la lame entre dans la dalle : lumière et pierres jaillissent de part et d'autre de lui */if(d<1.6)lueur(c,xo,GY-14,170,'226,234,255',.9*Math.exp(-d*6));EF.choc(c,[xo,GY-16],d,.95,'encre7',251)}}
       for(const [n,q] of L){if(n==='poing')poingO(c,F,G,t,q,a);if(n==='chaine')chaineE(c,G,t,q)}
       if(mart)pousseM(c,t,mart,corpsE(G,t).main);
-      if(mart&&!vif){const E=ME===undefined?ME=espritM(mart,V&&V.manque):ME;if(E&&t>=E.ne[0]&&t<E.part[1])ESP.corps(c,t,E)}
+      if(mart&&!vif&&(nc||u<0)){/* une fois le contre parti, il ne revient pas monter la garde */const E=ME===undefined?ME=espritM(mart,V&&V.manque):ME;if(E&&t>=E.ne[0]&&t<E.part[1])ESP.corps(c,t,E)}
       if(V&&V.manque)ouvertO(c,t,PF(t),op,LOIN_,V.manque);if(!nc){ouvertO(c,t,PF(t),op,tp,c0);perceO(c,t,tp,PF(t),a)}
       if(vif){GU=null;const en=k==='r2'&&u>E.choc&&u<E.tire[1]+.3;if(en)enroule(c,G,E,t,u,false);ESP.corps(c,u,E);if(en)enroule(c,G,E,t,u,true);if(u>=E.choc&&u<E.choc+.95){/* l'éclat reste où elle a touché */const p=prise(E,E.choc);choc(c,p,u-E.choc,k==='ult'?2.4:1.3,.2,261);if(k==='ult')ESP.lumiere(c,p[0],p[1],1-sm(w(u,E.choc,E.choc+.6)),700,'255,214,140')}
        if(k==='ult'&&u>E.choc)heurt(c,G,t,u,E,c0)}},
