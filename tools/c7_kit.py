@@ -9,6 +9,7 @@ sys.dont_write_bytecode=True
 import c7_premier as P,c7_umbryn as U,c7_umbryn2 as D,c7_umbryn3 as F
 from c7_premier import R,C7,T,un
 from c7_attaches import attaches
+from c7_commun import commun
 P2,P3='docs/planches/src-c7-p2','docs/planches/src-c7-p3';J=C7/'src/js'
 OUTILS="{toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:%d,LARGE_:[-190,-160,1340,740],VOILE_:%s}"
 DESSINS={'P':(P,'11-premier','C7P','le Premier et le sommet : ses gestes, son manteau, ses quatre sorts, ses rages','c7_premier.py',P2,OUTILS%(1,'.2')),
@@ -25,6 +26,7 @@ def main():
         haut,bas,rac=m.bruts()
         for n,s in (('haut',haut),('bas',bas)):
             s=s.replace('fillRect(-190,-160,1340,740)','fillRect(...LARGE_)').replace('.05*(q.ec==null','VOILE_*(q.ec==null').replace('.2*(q.ec==null','VOILE_*(q.ec==null')
+            if n=='haut':s=commun(s,'bras','coeur','coupe')  # les pièces partagées avec le Chapitre VI : lues dans shared/
             if n=='bas':s=s.replace('const GU=(()=>','const GUEULE_=(()=>').replace('gueule:GU}','gueule:GUEULE_}');s=re.sub(r'\bGU\b','GU_.v',s);s=un(s,'let GU_.v=null;','const GU_={v:null};')# le guide de l'esprit : un état que le kit et le dessin écrivent tous deux
             (T/f'{k}.{n}.js').write_text(s,encoding='utf-8')
         (T/f'{k}.rac').write_text(','.join(rac),encoding='utf-8')

@@ -43,7 +43,7 @@ const vole6=(c,V,q,e,k)=>{const et=e.m==='bure'||e.m==='etole',s=e.s||1,G_=e.G||
  /* jamais sur le Veilleur */if(x<300&&q>tf)return;c.save();c.fillStyle='rgba(5,3,14,.42)';c.beginPath();c.ellipse(x,yS+4,V.r*lp(.5,1,cl(1-(yS-y)/260)),V.r*.22,0,0,TAU);c.fill();c.translate(x,y);c.scale(1,pl);c.rotate(a);c.transform(...V.M,0,0);c.drawImage(V.I,V.b[0]-V.O[0],V.b[1]-V.O[1],V.b[2],V.b[3]);c.restore();if(q>tf&&q<tf+.5)CD.bouffee(c,x,yS+4,q-tf,40,16,2431+k,{dur:.6})};
 /* les pièces, telles que nommées dans VH, RS, MO et NO */
 const PC6={robe:()=>VH.Q.robe,mant:()=>VH.Q.mant,vol:()=>VH.Q.vol,ep:()=>[VH.Q.ep,VH.Q.epA,VH.Q.epB],ep2:()=>[VH.Q.ep2,VH.Q.ep2B],cg:()=>[VH.Q.cg,VH.Q.cgB,VH.Q.cg2],cd:()=>[VH.Q.cd,VH.Q.cdB,VH.Q.cd2],bas:()=>[VH.Q.bassin,VH.Q.bassinB,VH.Q.bassinC],cour:()=>[VH.Q.cour,VH.Q.cour1,VH.Q.cour2],
- col:()=>[VH.Q.colH],mp:()=>[MO.Q.eb0,MO.Q.eo0],ml:()=>[MO.Q.eb1,MO.Q.eo1],cornes:()=>[0,1,2].map(i=>MO.Q['cornes'+i]),corps:()=>[NO.Q.corps],cuisse:()=>[NO.Q.cuisse]};
+ col:()=>[VH.Q.colH],mp:()=>[MO.Q.eb0,MO.Q.eo0],ml:()=>[MO.Q.eb1,MO.Q.eo1],cornes:()=>[0,1,2].map(i=>MO.Q['corneL'+i]),corps:()=>[NO.Q.corps],cuisse:()=>[NO.Q.cuisse]};
 
 /* ================= Le décor casse pour de vrai =================
    (Kevin, 25 déc., 1 h 37 : « jouer avec l'environnement », « s'intègre bien au combat, pas comme un effet rajouté »)

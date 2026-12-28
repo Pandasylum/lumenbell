@@ -30,7 +30,7 @@ const ombreS=(c,x,w,a)=>{c.fillStyle=`rgba(5,3,14,${a})`;c.beginPath();c.ellipse
 const ombreV=(c,X,w)=>{const N=X.vol6&&X.vol6[0];if(N&&N[1]<-3)ombreS(c,X.P.x+N[0],w*(1-.45*S01(-N[1],0,120)),.55-.2*S01(-N[1],0,120))};
 
 /* la lanterne pleine qui éclate : langues d'or ancrées au point, rais, verre, laiton et fer qui volent dans tous les plans, onde couchée sur la dalle */
-const langueO=(c,x,y,w,h,ph,fine)=>[[1,OR3[0]],[.66,OR3[1]],[.34,OR3[2]]].forEach(([k,v],i)=>{const W=w*k,Hh=h*(1-.2*i),s=Math.sin(ph+i)*w*.4;c.fillStyle=v;c.beginPath();/* arrachée au feu : pointue aux deux bouts */if(fine){const b=y+h*(.2-.12*i);c.moveTo(x,b);c.bezierCurveTo(x-W*.7,y-Hh*.3,x-W*.1+s*.3,y-Hh*.6,x+s,y-Hh);c.bezierCurveTo(x+W*.24+s*.6,y-Hh*.62,x+W*.75,y-Hh*.3,x,b);c.fill();return}c.moveTo(x-W*.32,y);c.bezierCurveTo(x-W*.9,y-Hh*.34,x-W*.1+s*.3,y-Hh*.6,x+s,y-Hh);c.bezierCurveTo(x+W*.24+s*.6,y-Hh*.62,x+W*.95,y-Hh*.36,x+W*.32,y);c.quadraticCurveTo(x,y+W*.3,x-W*.32,y);c.fill()});
+const langueO=(c,x,y,w,h,ph)=>LB.matiere.foyer(c,x,y+h*.1,w*1.7,h*1.25,ph/11,Math.abs(Math.round(x))%23,0,'feu');
 const ondeSol=(c,x,y,d,k)=>{const u=d/.7;if(u<=0||u>=1)return;const e=1-Math.pow(1-u,2.4),R=60+560*k*e;c.save();c.beginPath();c.rect(-300,HYm-14,1700,200);c.clip();LB.matiere.cercle(c,x,y,R,R*APL*.5,u,13,'or',1);c.restore()};
 const LANT={
  fond(c,P,d){if(d<0||d>1.6)return;gerbe3(c,P,d,931,{r:'laiton',n:9,z:6,f:1.1,quoi:'ar'});ondeSol(c,P[0],HYm+12,d,1);
