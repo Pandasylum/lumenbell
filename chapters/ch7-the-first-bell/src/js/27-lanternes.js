@@ -3,6 +3,8 @@
    Les cases de LB.hud continuent d'être tenues dessous, cachées : la phase II retrouve sa barre telle quelle. Aucun état à part : tout se lit dans S. Décision : docs/decisions/2026-12-28-c7-lanternes-vie.md. */
 const LANT_T={flamme:.7,verre:.45,balance:1.5,   /* s : la flamme prend, le verre s'éclaire, la lanterne se balance à son crochet */
   pas:1.9,decal:.23};                            /* s : dans l'escalier, un balancement ; l'écart d'une lanterne à la suivante */
+/* rang, dans les teintes de la tour (C7M.TE), du fond du verre, de sa masse, de sa facette et du halo ; le givre et la cendre, trop pâles et trop proches, descendent d'un ton */
+const LANT_TON=[[1,2,3,2],[1,2,3,2],[1,2,3,2],[0,1,2,1],[0,1,2,3],[1,2,3,2]];
 const LANT_SVG='<svg viewBox="-17 -35 34 56" aria-hidden="true" focusable="false">'+
   '<path class="lp" d="M-5-34L5-35 7-25 16-20 14-8 15 19-14 20-15-8-16-19-6-25Z"/>'+   /* le papier sombre qui la détache du décor */
   '<path class="lv" d="M-9.5-11H9.5L11 11H-11Z"/><path class="lo" d="M-10.2 2L10.4-1 11 11H-11Z"/><path class="lc" d="M-9.5-11H-4L-6.5 11H-11Z"/>'+   /* le verre : la masse, son bas plus sombre, sa facette claire */
@@ -15,7 +17,7 @@ function lanternes7(){const M=S.m,B=$('lantB'),b=B.parentNode,Q=M&&M.Q,r=!!M&&LB
     n=M?S.bossMax-S.bossHp-(M.gagne&&M.fait&&Q&&heureM()<Q.valide[0]?1:0):0,v=M?[n,!!M.pas&&!M.pas.fini,r,LB.lang.cur].join():'';
   if(v===LANT_V)return;const avant=LANT_V===''?-1:parseInt(LANT_V);LANT_V=v;b.classList.toggle('lant',!!M);B.hidden=!M;if(!M)return;
   if(!B.firstChild){for(const k in LANT_T)B.style.setProperty('--'+k,LANT_T[k]+'s');
-    C7M.TE.forEach((T,i)=>{const e=document.createElement('span');e.style.cssText=`--a:${T[1]};--b:${T[2]};--c:${T[3]};--d:${T[4]};--i:${i}`;e.innerHTML=LANT_SVG;B.appendChild(e)})}
+    C7M.TE.forEach((T,i)=>{const N=LANT_TON[i],e=document.createElement('span');e.style.cssText=`--a:${T[N[0]]};--b:${T[N[1]]};--c:${T[N[2]]};--g:${T[N[3]]};--d:${T[4]};--i:${i}`;e.innerHTML=LANT_SVG;B.appendChild(e)})}
   B.classList.toggle('marche',!!M.pas&&!M.pas.fini);
   [...B.children].forEach((e,i)=>{e.classList.toggle('on',i<n);e.classList.toggle('nait',i<n&&(avant>=0&&i>=avant||e.classList.contains('nait')&&n===avant))});
   B.setAttribute('aria-label',_('Lanterns lit: '+n+' of '+S.bossMax,'Lanternes allumées : '+n+' sur '+S.bossMax))}

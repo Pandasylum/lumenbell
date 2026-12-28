@@ -43,12 +43,15 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .pips span{flex:1;height:12px}
 .bar.lant .pips,.bar.lant #hpBn{display:none}
 .bars .bar.lant>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.lants{--l:28px;--h:11px;position:relative;display:flex;height:var(--h);padding:0 3px;margin:7px 0 calc(var(--l)*1.5)}
+.lants{--l:28px;--h:11px;position:relative;isolation:isolate;display:flex;height:var(--h);padding:0 3px;margin:7px 0 calc(var(--l)*1.5)}
 .lants::before{content:"";position:absolute;inset:-4px -7px;background:color-mix(in srgb,var(--night) 78%,transparent);clip-path:polygon(0 3px,18% 0,52% 2px,83% 0,100% 2px,calc(100% - 4px) 100%,70% calc(100% - 2px),38% 100%,12% calc(100% - 2px),4px 100%)}
 .lants::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h)*.5 - 2px);height:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--lis) 62%,var(--matter)) 0 1px,color-mix(in srgb,var(--lis) 34%,var(--matter)) 1px);clip-path:polygon(0 20%,3px 0,100% 10%,calc(100% - 3px) 100%,2px 90%)}
-.bars .lants span{position:relative;z-index:1;flex:1;height:0}
-.lants svg{position:absolute;left:50%;top:calc(var(--h)*.5 - var(--l)*.17);width:var(--l);height:calc(var(--l)*1.647);margin-left:calc(var(--l)*-.5);transform-origin:50% 9%;overflow:visible}
-.lants .lp{fill:color-mix(in srgb,var(--night) 82%,transparent)}
+.bars .lants span{position:relative;flex:1;height:0}
+.lants svg{position:absolute;z-index:2;left:50%;top:calc(var(--h)*.5 - var(--l)*.17);width:var(--l);height:calc(var(--l)*1.647);margin-left:calc(var(--l)*-.5);transform-origin:50% 9%;overflow:visible}
+.bars .lants span::before{content:"";position:absolute;left:50%;top:calc(var(--h)*.5 + var(--l)*.86);z-index:1;width:calc(var(--l)*2.5);height:calc(var(--l)*2.7);transform:translate(-50%,-50%);opacity:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--g) 55%,#fff) 0 24%,color-mix(in srgb,color-mix(in srgb,var(--g) 82%,#fff) 72%,transparent) 44%,color-mix(in srgb,var(--g) 34%,transparent) 62%,color-mix(in srgb,var(--g) 11%,transparent) 80%,transparent)}
+.bars .lants span.on::before{opacity:.85}.lants .on .lp{opacity:0}
+.bars .lants span.nait::before{animation:lantH var(--flamme) ease-out both}
+.lants .lp{transition:opacity var(--verre);fill:color-mix(in srgb,var(--night) 82%,transparent)}
 .lants .lv{fill:color-mix(in srgb,var(--matter) 70%,var(--night))}.lants .lo{fill:var(--night);opacity:.55}.lants .lc{fill:var(--lis);opacity:.1}
 .lants .lr{fill:color-mix(in srgb,var(--lis) 40%,var(--matter));fill-rule:evenodd}.lants .lh{fill:color-mix(in srgb,var(--lis) 66%,var(--matter))}
 .lants .lm{fill:color-mix(in srgb,var(--lis) 45%,var(--matter))}.lants .lf{opacity:0;transform-origin:0 10px}
@@ -60,10 +63,11 @@ h1{margin:2px 0 0;font-family:var(--font-display);font-weight:800;font-size:clam
 .lants .nait svg{animation:lantB var(--balance) ease-out both}
 .lants.marche svg{animation:lantP var(--pas) ease-in-out calc(var(--i)*var(--decal)*-1) infinite alternate}
 @keyframes lantF{0%{opacity:0;transform:scale(.3,.1)}45%{opacity:1;transform:scale(1.15,1.45)}70%{transform:scale(.95,.88)}100%{opacity:1;transform:none}}
+@keyframes lantH{0%{opacity:0}45%{opacity:1}}
 @keyframes lantV{0%{fill:var(--night)}40%{fill:#fff}}
 @keyframes lantB{0%{transform:none}18%{transform:rotate(9deg)}42%{transform:rotate(-6deg)}66%{transform:rotate(3deg)}84%{transform:rotate(-1.4deg)}100%{transform:none}}
 @keyframes lantP{0%{transform:rotate(-4.5deg)}100%{transform:rotate(4.5deg)}}
-.lb-rm .lants *{animation:none!important}
+.lb-rm .lants *,.lb-rm .lants span::before{animation:none!important;transition:none!important}
 @media (min-height:521px) and (orientation:landscape){.lants{--l:calc(38px*var(--u,1));--h:calc(14px*var(--u,1));margin-top:calc(5px*var(--u,1))}}
 .stage{position:relative;aspect-ratio:16/9;width:100%;max-width:100%;background:#06080b;overflow:hidden;touch-action:manipulation}
 .stage canvas{display:block;width:100%;height:100%}
@@ -21508,6 +21512,7 @@ function avanceM(dt){const M=S.m;S.dt=dt;if(!M)return;const e=gt-S.t0;
 function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
 const LANT_T={flamme:.7,verre:.45,balance:1.5,   
   pas:1.9,decal:.23};                            
+const LANT_TON=[[1,2,3,2],[1,2,3,2],[1,2,3,2],[0,1,2,1],[0,1,2,3],[1,2,3,2]];
 const LANT_SVG='<svg viewBox="-17 -35 34 56" aria-hidden="true" focusable="false">'+
   '<path class="lp" d="M-5-34L5-35 7-25 16-20 14-8 15 19-14 20-15-8-16-19-6-25Z"/>'+   
   '<path class="lv" d="M-9.5-11H9.5L11 11H-11Z"/><path class="lo" d="M-10.2 2L10.4-1 11 11H-11Z"/><path class="lc" d="M-9.5-11H-4L-6.5 11H-11Z"/>'+   
@@ -21520,7 +21525,7 @@ function lanternes7(){const M=S.m,B=$('lantB'),b=B.parentNode,Q=M&&M.Q,r=!!M&&LB
     n=M?S.bossMax-S.bossHp-(M.gagne&&M.fait&&Q&&heureM()<Q.valide[0]?1:0):0,v=M?[n,!!M.pas&&!M.pas.fini,r,LB.lang.cur].join():'';
   if(v===LANT_V)return;const avant=LANT_V===''?-1:parseInt(LANT_V);LANT_V=v;b.classList.toggle('lant',!!M);B.hidden=!M;if(!M)return;
   if(!B.firstChild){for(const k in LANT_T)B.style.setProperty('--'+k,LANT_T[k]+'s');
-    C7M.TE.forEach((T,i)=>{const e=document.createElement('span');e.style.cssText=`--a:${T[1]};--b:${T[2]};--c:${T[3]};--d:${T[4]};--i:${i}`;e.innerHTML=LANT_SVG;B.appendChild(e)})}
+    C7M.TE.forEach((T,i)=>{const N=LANT_TON[i],e=document.createElement('span');e.style.cssText=`--a:${T[N[0]]};--b:${T[N[1]]};--c:${T[N[2]]};--g:${T[N[3]]};--d:${T[4]};--i:${i}`;e.innerHTML=LANT_SVG;B.appendChild(e)})}
   B.classList.toggle('marche',!!M.pas&&!M.pas.fini);
   [...B.children].forEach((e,i)=>{e.classList.toggle('on',i<n);e.classList.toggle('nait',i<n&&(avant>=0&&i>=avant||e.classList.contains('nait')&&n===avant))});
   B.setAttribute('aria-label',_('Lanterns lit: '+n+' of '+S.bossMax,'Lanternes allumées : '+n+' sur '+S.bossMax))}
