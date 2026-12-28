@@ -73,12 +73,12 @@ const corps=()=>LB.cacheLayer(BX[2],BX[3],c=>{c.translate(-BX[0],-BX[1]);
 /* tête : capuchon en pointe, visage perdu dans l'ombre (nez et pommette) */
 const TX=[610,136,200,150],OV='M654 196Q640 216 646 240Q650 260 672 268Q692 256 694 232Q694 206 678 194Q664 188 654 196Z';
 /* ses traits : le vieil homme de son portrait du chapitre VII (nez busqué, œil bleu, lunette de copiste, sourcil blanc). La peau, l'œil, le sourcil et les rides viennent de LB.visage ; tourné vers son pupitre, il n'en montre que le côté proche, et le nez fait la silhouette.
-   jour 0 : au combat, il lit sa page, le capuchon garde le front et la joue dans l'ombre ; 1 : le visage revenu, yeux clos */
+   jour 0 : au combat, il lit sa page, perdu dans l'ombre du capuchon ; seuls le nez, la pommette, le bord de la lunette et un éclat dans l'œil prennent la lumière ; 1 : le visage revenu, yeux clos */
 const VS={sk:[['#0b2044','#17395f','#2c5f88','#4f88ab','#7fb0c6','#b4d6da','#f2faee'],['#13294c','#2f5076','#557d9b','#86a9b9','#b9cfcf','#dfe8de','#fdf9e8']],hc:['#2b5580','#4c80a8','#7eaac6','#a9cbd9','#d0e6ea','#e8f4f0','#f8fcf1'],
   f:{jo:0,m:-1,k:1,ew:11,et:-.16,bi:-3,bh:-1,be:4,lw:11,lu:-1,lh:.8,os:1.8,sa:.001,bw:3.6,bv:.95,ag:1,iris:['#0f3357','#33688c','#8cc4e0'],lev:['#3d759c','#5f93b3','#17395f']},
-  yeux:[{eh:6.2,ep:.42,gx:-.34,gy:.44},{eh:1,ep:1}],ombre:[[[656,194,662,224,[[0,'#0a1a48'],[.5,'#2a4a80'],[1,'#fff']]],[693,238,661,231,[[0,'#081440'],[.4,'#1c3a72'],[1,'#fff']]]],[[656,192,660,214,[[0,'#3a5c8c'],[1,'#fff']]],[694,236,668,231,[[0,'#2c4c80'],[1,'#fff']]]]],
+  yeux:[{eh:6.2,ep:.42,gx:-.34,gy:.44},{eh:1,ep:1}],ombre:[[[650,222,656.5,224,[[0,'#fff'],[.45,'#6f8fb8'],[1,'#34548c']]],[652,210,650,222,[[0,'#2c4a82'],[1,'#fff']]],[694,240,660,232,[[0,'#1a2c62'],[1,'#fff']]]],[[656,192,660,214,[[0,'#3a5c8c'],[1,'#fff']]],[694,236,668,231,[[0,'#2c4c80'],[1,'#fff']]]]],
   profil:'M656 193Q648 198 646.5 208Q645.6 213 646.4 216Q649.6 219 648.6 222Q645 229 641.4 235Q637.6 241 637.8 244Q640 247.4 647 246.4Q648.4 250 648 262L690 284L702 236L690 190Z'};
-const traits=(c,jour)=>{const V=LB.visage({sk:VS.sk[jour],hc:VS.hc,rn,blanc:'#dcecee',paupiere:'rgba(8,22,54,.5)',cils:'#0a1a3a',levre:'rgba(220,240,244,.2)'}),{sk}=V,P=d=>new Path2D(d);
+const traits=(c,jour)=>{const V=LB.visage({sk:VS.sk[jour],hc:VS.hc,rn,blanc:'#dcecee',paupiere:'rgba(8,22,54,.5)',cils:'#0a1a3a',levre:'rgba(220,240,244,.2)'}),{sk,al}=V,P=d=>new Path2D(d);
   /* peint à part puis découpé d'un seul coup : un bord net, sans liseré */
   const im=LB.cacheLayer(80,90,c=>{c.translate(-630,-190);c.save();
   c.fillStyle=sk(.72);c.fillRect(620,180,90,110);
@@ -88,16 +88,18 @@ const traits=(c,jour)=>{const V=LB.visage({sk:VS.sk[jour],hc:VS.hc,rn,blanc:'#dc
   c.fillStyle=sk(.97);c.fill(P('M640 216L649.4 220Q648.8 228 645.6 234Q644 240 640.6 243.6L634 244Z'));c.fillStyle=sk(.22);c.fill(P('M638 244.6Q643 244.4 646.4 243.4Q649 242.4 650.4 244.4Q649 247.6 644 247.6Z'));
   /* yeux clos : la paupière bombée, le pli, les cils en arc */
   if(jour){c.fillStyle=sk(.74);c.beginPath();c.ellipse(665.6,226,7.4,6,0,0,TAU);c.fill();c.fillStyle=sk(.94);c.beginPath();c.ellipse(664.6,225.2,5,3,0,0,TAU);c.fill();ligne(c,[[658.6,223.4],[664.6,220.8],[672,223.6]],sk(.4),.9);c.fillStyle=sk(.03);c.fill(P('M658.2 226Q664.4 231.4 673.2 225.2Q665.6 233.6 658.2 226Z'))}
-  /* l'ombre du capuchon : elle tombe du front, et la joue s'y perd */
-  c.globalCompositeOperation='multiply';for(const [x0,y0,x1,y1,S] of VS.ombre[jour]){c.fillStyle=lg(c,x0,y0,x1,y1,S);c.fillRect(620,180,90,110)}c.globalCompositeOperation='source-over';
   /* le sourcil, en broussaille, et le poil blanc de la tempe qui rejoint la barbe */
-  for(const [L,w,v] of [[[[650,218],[657,213],[667,212.6],[677,218]],2.2,.5],[[[650,216.6],[656,212.4],[664,211.6],[672,214]],1.5,.9],[[[666,213.4],[673,213.4],[679,218.4]],1.2,.72],[[[684,218],[686.4,232],[683,246],[674,262]],2.6,.16],[[[681,222],[682.6,235],[679,248],[670,262]],2.5,.34],[[[678.4,229],[679,239],[675,250],[667,260]],1.9,.56]])V.fil(c,L,w,v-(jour?0:.12));
+  for(const [L,w,v] of [[[[650,218],[657,213],[667,212.6],[677,218]],2.2,.5],[[[650,216.6],[656,212.4],[664,211.6],[672,214]],1.5,.9],[[[666,213.4],[673,213.4],[679,218.4]],1.2,.72],[[[684,218],[686.4,232],[683,246],[674,262]],2.6,.16],[[[681,222],[682.6,235],[679,248],[670,262]],2.5,.34],[[[678.4,229],[679,239],[675,250],[667,260]],1.9,.56]])V.fil(c,L,w,v);
+  /* l'ombre du capuchon, par-dessus les traits */
+  c.globalCompositeOperation='multiply';for(const [x0,y0,x1,y1,S] of VS.ombre[jour]){c.fillStyle=lg(c,x0,y0,x1,y1,S);c.fillRect(620,180,90,110)}c.globalCompositeOperation='source-over';
+  /* ce que la lumière attrape : la pommette, un éclat dans l'œil */
+  if(!jour){c.save();c.translate(663.5,239.6);c.rotate(-.2);c.scale(10.5,4.8);const g=c.createRadialGradient(-.25,-.1,0,0,0,1);for(const [k,v] of [[0,.8],[.35,.62],[.7,.2],[1,0]])g.addColorStop(k,al(sk(.7),v));c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();c.fillStyle='#e9f6f6';c.beginPath();c.ellipse(661.8,226.2,1,1.1,0,0,TAU);c.fill()}
   c.restore();c.globalCompositeOperation='destination-in';c.fill(P(VS.profil));c.fill(P('M610 182L652 195L676 195Q688 206 692 218Q695 238 682 256Q672 264 658 270L610 290Z'))},{k:kM(1.8)});
   c.drawImage(im,630,190,80,90);LB.mem.zero(im);
   /* la lunette : cercle mince, plus épais du côté de l'ombre ; la branche file sous le capuchon */
   const L=(d,v,a)=>{c.fillStyle=T('or',v,a);c.fill(P(d),'evenodd')},e=(x,y,a,b)=>`M${x-a} ${y}A${a} ${b} 0 1 0 ${x+a} ${y}A${a} ${b} 0 1 0 ${x-a} ${y}Z`;
-  L(e(665.4,226.4,8.4,9.2)+e(664.9,226,7,7.9),jour?.3:.2);L(e(665,226,7.9,8.8)+e(665.4,226.5,7.2,8),jour?.8:.66);
-  brise(c,[[673.4,225],[684,221.6]],T('or',.14),1.7);brise(c,[[673.4,224.6],[681,222.2]],T('or',.56),.8)};
+  L(e(665.4,226.4,8.4,9.2)+e(664.9,226,7,7.9),jour?.3:.2);L(e(665,226,7.9,8.8)+e(665.4,226.5,7.2,8),jour?.8:.3);if(!jour)L('M665.4 217.4Q656.6 218.4 657 227Q657.6 233.4 662.4 235Q658.8 231.6 658.6 226.4Q658.8 219.8 665.4 217.4Z',.86);
+  brise(c,[[673.4,225],[684,221.6]],T('or',.14),1.7);brise(c,[[673.4,224.6],[681,222.2]],T('or',jour?.56:.26),.8)};
 const tete=()=>LB.cacheLayer(TX[2],TX[3],c=>{c.translate(-TX[0],-TX[1]);
   const H=new Path2D('M650 192Q664 172 694 168Q730 166 760 152Q780 146 796 156Q780 160 768 176Q758 192 758 214Q760 238 742 258Q720 278 692 280Q668 280 654 266Q678 268 690 250Q698 230 692 210Q682 192 650 192Z');
   /* envers du capuchon */
