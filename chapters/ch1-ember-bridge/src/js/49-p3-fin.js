@@ -205,7 +205,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   if(t<T.lache)p.dosM=true;CL.fin(p,CORPS(T.genou+.14),t<T.genou+.14?cl((cu-RIP_T.cloche.choc)/.07):0);p.dos=ailes(t);
   let g;CL.corps(c,x=>{g=colosse(x,t,p)},cu);masse(c,t,true);const co=Wd(g.coeur),tt=Wd(g.tete),A=(x,y)=>Wd(g.A(x,y)),B=(x,y)=>Wd(g.B(x,y));
   /* le cœur bat encore sous la pierre : deux coups, le second plus faible, puis plus rien */
-  if(t>T.pierre[0]+.3&&t<T.braise+1.6){const k=Math.max(.35*(1-ez((t-T.braise)/.3)),choc(t,12.92,.3,.03),.65*choc(t,13.32,.3,.03))*(1-ez((t-T.braise-.2)/.25));if(k>0){colGlow(c,co[0],co[1],62*k+10,'255,150,60',.75*k);X.foyer(c,co[0],co[1],5+8*k,t,['#d4501f','#ff9a35','#ffe08a'])}filetF(c,[co[0],co[1]-4],t,ez((t-T.braise-.1)/.3)*(1-ez((t-T.braise-.8)/.7)),7)}
+  if(t>T.pierre[0]+.3&&t<T.braise+1.6){const k=Math.max(.35*(1-ez((t-T.braise)/.3)),choc(t,12.92,.3,.03),.65*choc(t,13.32,.3,.03))*(1-ez((t-T.braise-.2)/.25));if(k>0){colGlow(c,co[0],co[1],62*k+10,'255,150,60',.75*k);DEF.foyer(c,co,5+8*k,t,'255,170,80')}filetF(c,[co[0],co[1]-4],t,ez((t-T.braise-.1)/.3)*(1-ez((t-T.braise-.8)/.7)),7)}
   CL.liens(c,cu);RIP.enLair(c);const h=heros(c,t);BEL3.fanal(c);fanal(c,t,true);
   /* 1. la cloche de lumière s'en va */
   CL.devant(c,cu);
@@ -217,7 +217,7 @@ const CORPS=(()=>{const T=FIN,[S1,S2,S3,S4,S5]=T.sursaut,debF=[-56,-35.5,0],debP
   [[0,-1],[1,1]].forEach(([i,sd])=>{const u=t-T.coupe[i],w=u-CEDE;if(u<-.02||u>1.5)return;const o0=fixe('l'+sd,T.coupe[i]),r=Wd(o0.A(sd*52,-246));tranche(c,sd<0?[r[0]-96,r[1]-66]:[r[0]-86,r[1]-60],sd<0?[r[0]+58,r[1]+62]:[r[0]+62,r[1]+70],-.32,u+.03);jaillit(c,A(sd*38,-240),sd*.75,w,92,15,130+i,t);FXN.eclats(c,r[0],r[1],w,20,['#6a3050','#2c1534','#ff9a35','#ffe58a'],300,140+i,D+5)});
   heurt(c,BX3-150,t-AT[0]-1.03,.6,150,0);heurt(c,BX3+170,t-AT[1]-1.03,.6,151,0);
   /* 4. le bond, la lanterne qui prend toute la lumière, la frappe */
-  if(t>5.55&&t<T.coup){const k=ez((t-5.55)/.4);X.foyer(c,h.lant[0],h.lant[1],10+15*k,t*3,['#ffb84a','#ffe58a','#fffbea']);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*2.1+i/7)%1;X.ruban(c,q=>h.lant[0]+cos(a+q*1.3)*(1-q)*78,q=>h.lant[1]+sin(a+q*1.3)*(1-q)*78,Math.max(0,v-.3),v,.5*k*sin(PI*v),t*6)}}
+  if(t>5.55&&t<T.coup){const k=ez((t-5.55)/.4);DEF.foyer(c,h.lant,10+15*k,t);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*2.1+i/7)%1;X.ruban(c,q=>h.lant[0]+cos(a+q*1.3)*(1-q)*78,q=>h.lant[1]+sin(a+q*1.3)*(1-q)*78,Math.max(0,v-.3),v,.5*k*sin(PI*v),t*6)}}
   if(t>5.93&&t<T.coup+.12){const a=[606,110];const k1=cl((t-5.93)/(T.coup-5.93));if(k1<1)X.ruban(c,q=>lerp(a[0]+58,h.lant[0],q),q=>lerp(a[1]-40,h.lant[1],q),.25,1,1.5*k1,t*6)}
   {const u=t-T.coup;if(u>=0&&u<1.2){k3contact(c,co,u,104,41,['#fffbea','#ffe58a','#ff9a35','#2c1534']);X.onde(c,co[0],co[1],20+u*360,20+u*330,u/.5,18,['#ff9a35','#ffe9a8'],.4)}
    if(t>T.coup&&t<T.vide){const k=ez((t-T.coup)/.2);/* la lumière court dans ses fissures, de la plaie vers les membres */colGlow(c,co[0],co[1],130+40*sin(t*30),'255,190,90',.5*k*(1-ez((t-T.vide+.1)/.1)))}}
