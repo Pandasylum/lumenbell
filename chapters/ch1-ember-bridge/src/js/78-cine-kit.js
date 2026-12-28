@@ -101,6 +101,8 @@ const SOMMET=(()=>{
   const {rect,oiseaux}=DK,{XA,XB}=CK,DT=42,SOL=452,FX=150,CL=BEL3.pieces,XW=XB-XA;
   const au=(c,o,fn)=>{c.save();c.beginPath();c.rect(XA,-120,XW,760);c.clip();c.translate(o.beff[0],o.beff[1]);c.scale(o.beff[2],o.beff[2]);c.translate(-398,-108);fn(c);c.restore()};
   const beffroi=(c,o)=>{au(c,o,x=>DEGATS.avec(2,()=>CL.beffroi(x)));if(o.voileBeff){c.save();c.globalCompositeOperation='source-atop';o.voileBeff(c);c.restore()}};
+  /* la poutre de façade, ses glaçons : devant la cloche, à la même heure */
+  const poutre=(c,o)=>{au(c,o,CL.devant);if(o.voileBeff){c.save();c.globalCompositeOperation='source-atop';o.voileBeff(c);c.restore()}};
   /* o.stat [x, échelle] : où pose la statue. Le sol défoncé, la masse, les morceaux et les dalles dressées du combat y sont à leur place autour d'elle (FINV.reste, 49-p3-fin.js) */
   const combat=(c,o,fn)=>{const k=o.stat[1]/C3;c.save();c.translate(o.stat[0],SOL);c.scale(k,k);c.translate(-BX-C3X,-DECK);fn(c);c.restore()};
   const trou=c=>{const M=c.getTransform().inverse(),e=LB.da.mk(c.canvas.width,c.canvas.height);e.getContext('2d').drawImage(c.canvas,0,0);CASSE.sol(c,{...TRACES.m('e3'),src:x=>{x.save();x.transform(M.a,M.b,M.c,M.d,M.e,M.f);x.drawImage(e,0,0);x.restore()}});LB.mem.zero(e)};
@@ -114,8 +116,9 @@ const SOMMET=(()=>{
   /* z : zoom de la caméra (déjà posée) ; ang : angle de la cloche */
   function draw(c,t,z,ang,o){const S=CK.S();
     CK.put(c,'fond',[XA,-60,XB,430],o.fond);if(!reduce)oiseaux(c,DK.T.p3.birds,t,'rgba(50,40,86,.8)');
-    const b=vers(o,z);c.save();c.translate(b[0],b[1]);c.scale(b[2]/o.beff[2],b[2]/o.beff[2]);c.translate(-o.beff[0],-o.beff[1]);CK.put(c,'beff',[XA,-60,o.beff[0]+224*o.beff[2],o.beff[1]+322*o.beff[2]],c=>beffroi(c,o));c.restore();
+    const b=vers(o,z),B=o.beff,la=f=>{c.save();c.translate(b[0],b[1]);c.scale(b[2]/B[2],b[2]/B[2]);c.translate(-B[0],-B[1]);f();c.restore()},[u0,v0,u1,v1]=CL.DEVB;la(()=>CK.put(c,'beff',[XA,-60,B[0]+224*B[2],B[1]+322*B[2]],c=>beffroi(c,o)));
     {const r=R;R={time:t};au(c,{beff:b},c=>CL.vieBeff(c,t));c.save();c.translate(b[0],b[1]);c.scale(b[2],b[2]);c.translate(-BELL[0],-BELL[1]+18);CL.cloche(c,ang,1,S.clo||(S.clo=CL.spCloche(o.robe)));c.restore();R=r}
+    la(()=>CK.put(c,'devant',[B[0]+(u0-398)*B[2],B[1]+(v0-108)*B[2],B[0]+(u1-398)*B[2],B[1]+(v1-108)*B[2]],c=>poutre(c,o)));
     CK.put(c,'sol',[XA,300,XB,600],c=>sol(c,o));
     if(z>1.3){const [x,y]=o.main;c.save();c.globalAlpha=Math.min(1,(z-1.3)/.4);CK.put(c,'pres',[x-140,y-96,x+176,y+88],c=>sol(c,o),2.3);c.restore()}
     /* le fanal du Clocher, allumé : feu mat, lumière posée sur les dalles */

@@ -34,7 +34,7 @@ const T={
     sol:{lan:{x:PX+48,rx:158,ry:46,cols:['rgba(255,178,104,.46)','rgba(246,142,98,.30)','rgba(220,116,122,.17)']},   /* lumières posées sur les dalles : lanterne, braise du Colosse */
       bra:{x:BX-20,rx:200,ry:48,cols:['rgba(255,136,70,.30)','rgba(236,104,66,.19)','rgba(196,80,76,.10)']}},
     neige:{n:[36,26,7],r:[[.5,1.1],[1,2],[2,2.9]],vx:[9,24,58],vy:[13,26,56],a:[.45,.75,.4]},   /* trois profondeurs : nombre, rayon, vitesses, opacité */
-    rope:{x:446,len:250,f:.8,amp:5},banner:{f:2.2,amp:3},recul:{s:.74,o:[398,165],dx:34},tours:[[92,.66],[862,.6],[604,.4],[212,.48]],toursY:306}};
+    rope:{x:446,len:250,f:.8,amp:5},banner:{f:2.2,amp:3},recul:{s:.74,o:[398,165],dx:34},pend:{y:34,k:.87},tours:[[92,.66],[862,.6],[604,.4],[212,.48]],toursY:306}};
 const rect=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 /* nuage mat (silhouette de bosses, touche claire en haut, sombre en bas, bords fondus) : recopié, jamais redessiné */
 function nuage(col,hi,lo,seed){return LB.cacheLayer(320,96,q=>{const r=rnd(seed),sh=new Path2D();
