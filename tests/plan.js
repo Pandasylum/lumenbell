@@ -30,6 +30,7 @@ const GROUPES=[
  {nom:'Chapitre V · d’une traite',t:DIF.map(d=>['ch5-parcours.js '+d,'ch5'])},
  {nom:'Chapitre VI · phase I',t:[...DIF.map(d=>['ch6-p1.js '+d,'ch6']),['ch6-films.js','ch6'],['texts.js ch6','ch6 textes']]},
  {nom:'Chapitre VI · d’une traite',t:DIF.map(d=>['ch6-parcours.js '+d,'ch6'])},
+ {nom:'Chapitre VI · coudes',t:[1,2,3].map(p=>['ch6-coudes.js '+p,'ch6'])},
  {nom:'Chapitre VI · phase II',t:DIF.map(d=>['ch6-p2.js '+d,'ch6'])},
  {nom:'Chapitre VI · phase III',t:DIF.map(d=>['ch6-p3.js '+d,'ch6'])},
  {nom:'Chapitre VII · la montée',t:[...DIF.map(d=>['ch7-p1.js '+d,'ch7']),['texts.js ch7','ch7 textes']]},
