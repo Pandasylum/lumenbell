@@ -6,8 +6,8 @@
 const ENTRAINE=(()=>{
 const G=['block','dodge','parfait','still','hold','release','jump','pierce','hammer','combo'],DK=['easy','normal','hard'];
 const VERS={block:'block',tot:'block',dodge:'dodge',riposte:'parfait',still:'still',parfait:'parfait',hold:'hold',release:'release',jump:'jump',pierce:'pierce',hammer:'hammer'};   /* entrée du tutoriel -> geste de la cour */
-/* dpr = finesse au plus ; bas = écran bas (px) ; vue = hauteur du monde montrée ; monte = le monde remonte d'autant au plus sur un écran bas ; pas = images jouées au plus par image ; succes = attente avant le haut fait (s) ; voile = la fenêtre revient avant la fin du bond (s) */
-const T={dpr:2,bas:520,vue:{pc:540,tel:492},monte:40,pas:4,succes:.55,voile:.1};
+/* dpr = finesse au plus ; bas = écran bas (px) ; vue = hauteur du monde montrée ; monte = le monde remonte d'autant au plus sur un écran bas ; pas = images jouées au plus par image ; succes = attente avant le haut fait (s) */
+const T={dpr:2,bas:520,vue:{pc:540,tel:492},monte:40,pas:4,succes:.55};
 const IC={block:'M8 3.5c5 2 5 15 0 17M12.5 6.5c2.6 3 2.6 8 0 11M20 12h-4M19 6.5l-3 2M19 17.5l-3-2',dodge:'M17 3.5v17M12.5 19.5C6 19 4 14 5.5 8.5M2.8 11.2l2.7-3.4 3.4 2.6',parfait:'M12 2.8l2.2 7 7 2.2-7 2.2-2.2 7-2.2-7-7-2.2 7-2.2z',still:'M9 20.5V12c0-5 6-5 6 0v8.5zM10.8 11.5h2.4M4 8.5v2M4 13v2M4 17.5v2M20 8.5v2M20 13v2M20 17.5v2',hold:'M3 19.5c0-19 18-19 18 0zM10 19.5V14c0-3.5 4-3.5 4 0v5.5',release:'M12 12m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M12 5.5V2.5M12 21.5v-3M5.5 12h-3M21.5 12h-3M7.4 7.4L5.3 5.3M18.7 18.7l-2.100-2.100M16.6 7.4l2.100-2.100M5.3 18.7l2.100-2.100',pierce:'M12 4.500a7.500 7.500 0 1 0 7.500 7.500M12 8.500a3.500 3.500 0 1 0 3.500 3.500M12 12l8-8M20 7.500V4h-3.500',hammer:'M4 7l5 5-5 5M10 7l5 5-5 5M19.500 4.500v15',jump:'M2.500 19.500H8v-4M21.500 19.500H16v-4M4.500 12C6.500 3 16 3 18.800 10.500M20.800 7.200l-2 3.600-3.700-1.500',lock:'M6.5 11h11v9h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2'};
 IC.combo='M5 16.5m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M12 16.5m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M19 16.5m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M12 2.500l1.400 3.600 3.600 1.400-3.600 1.400-1.400 3.600-1.400-3.600-3.600-1.400 3.600-1.400z';const W=LB.LAND_T.ward;
 const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{top:75%}@media (max-height:520px){body:has(#hcour:not([hidden])) #lbFeat{top:71%}}
@@ -27,7 +27,11 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 #hcour .co-t i{position:absolute;right:8px;top:5px;width:32px;height:32px;display:grid;place-items:center;font:400 22px/1 var(--font-body,system-ui);font-style:normal;color:var(--fg);opacity:.8}
 #hcour .co-q{position:absolute;top:max(6px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));width:48px;height:48px;border:0;background:none;color:var(--fg);font:800 26px/1 var(--font-display);cursor:pointer;text-shadow:0 2px 0 var(--night)}#hcour .co-q[aria-pressed=true]{color:var(--lantern)}
 @media (min-width:1500px) and (min-height:800px){#hcour .co-t{top:92px;width:590px;padding:13px 44px 17px}#hcour .co-t h3{font-size:28px}#hcour .co-t p{font-size:20px}#hcour .co-t .cm{font-size:19px}#hcour .co-q{font-size:34px;width:64px;height:64px;top:16px;left:18px}}
-@media (max-height:520px){#hcour .co-t{top:calc(max(6px,env(safe-area-inset-top)) + 45px);width:min(440px,calc(100% - 120px));padding:5px 30px 7px}#hcour .co-t h3{font-size:17px}#hcour .co-t p{font-size:14.5px;line-height:1.2;margin-top:1px}#hcour .co-t .cm{font-size:14.5px;margin-top:2px}}
+/* téléphone : la fenêtre passe sous les pieds, entre le bouton des gestes et le bouton d'action ; au-dessus, elle cachait le sac, le Veilleur et le mannequin */
+@media (max-height:520px){#hcour .co-t{top:auto;bottom:max(3px,env(safe-area-inset-bottom));left:calc(max(${W.m}px,env(safe-area-inset-left)) + var(--co-m,180px) + 8px);right:calc(max(${W.m}px,env(safe-area-inset-right)) + ${W.d+8}px);width:auto;max-width:560px;margin:0 auto;transform:none;animation-name:coTel;padding:7px 24px 3px 10px}#hcour .co-t h3{font-size:14px}#hcour .co-t p{font-size:12.5px;line-height:1.14;margin-top:1px}#hcour .co-t .cm{font-size:12.5px;margin-top:1px}#hcour .co-t i{right:2px;top:1px;width:24px;height:24px;font-size:19px}#hcour.co-ouv .co-t{display:none}}
+/* téléphone étroit : le texte se serre, et le bouton des gestes aussi, pour que la fenêtre reste sous les pieds */
+@media (max-height:520px) and (max-width:700px){#hcour .co-m button{font-size:14px;gap:6px;padding:5px 9px 8px 8px}#hcour .co-t{padding:6px 14px 2px 6px}#hcour .co-t h3{font-size:12.5px}#hcour .co-t p,#hcour .co-t .cm{font-size:11px;line-height:1.1;margin-top:0}}
+@keyframes coTel{from{opacity:0;transform:translateY(8px)}}
 .tu-li .off i{font-style:normal}
 /* bouton d'action : celui des combats (LB.LAND_T.ward, LB.WARD_FX), au doigt seulement ; au-dessus des gestes sur une tablette, dans le coin sur un téléphone */
 #hcour .co-a{all:unset;box-sizing:border-box;position:absolute;z-index:1;display:none;place-items:center;isolation:isolate;right:max(${W.m}px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);width:136px;height:136px;color:var(--fg);--ward:${LB.WARD_FX.rest};cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
@@ -60,8 +64,8 @@ function taille(){const d=Math.min(T.dpr,LB.dpr),w=Math.round(cv.clientWidth*d),
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(!COUR_D.pret||n!==kf){kf=n;COUR_D.cuit(n)}
   k=n;ox=(w/k-960)/2;oy=tel?Math.max(h/k-540,-T.monte):Math.min(0,(h/k-540)/2)}
 function dessine(){taille();if(!k)return;c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);
-  /* saut chargé : sur téléphone, la fenêtre s'efface le temps du bond, sinon elle cache sa tête */
-  const J=COUR.J,B=J.bond;el.querySelector('.co-t').classList.toggle('co-s',!!B&&innerHeight<=T.bas&&J.u-B.t<B.D-T.voile||J.g==='final')}
+  /* la fenêtre s'efface le temps du final d'« Entraîne-toi » */
+  el.querySelector('.co-t').classList.toggle('co-s',COUR.J.g==='final')}
 /* « Souvenir de jeunesse » : le premier geste réussi dans la cour, seule chose notée ici */
 function souvenir(){const J=COUR.J;if(J.souv)return;const r=J.res,ok=Array.isArray(r)?r.every(x=>x&&x!=='rate'):r==='ok'&&(J.g!=='jump'||J.res2==='ok');if(!ok)return;
   if(J.tOk==null)J.tOk=J.u;if(J.u<J.tOk+T.succes)return;J.souv=1;LB.feats.unlock('V-cour')}
@@ -91,7 +95,9 @@ function rendu(){if(!el){el=document.createElement('div');el.id='hcour';el.setAt
 const menuOuvert=()=>el.classList.contains('co-ouv')&&innerHeight<=T.bas;
 function menu(on){el.classList.toggle('co-ouv',on);el.querySelector('.co-m button').setAttribute('aria-expanded',String(on));if(on)el.querySelector('.co-g [aria-pressed=true]').focus({preventScroll:true})}
 const marque=()=>{el.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===cur)));el.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===dk)));
-  el.querySelector('.co-m button').innerHTML=svg(IC[cur])+'<span>'+mot(cur)[0]+'</span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16l8-8 8 8"/></svg>'};
+  el.querySelector('.co-m button').innerHTML=svg(IC[cur])+'<span>'+mot(cur)[0]+'</span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16l8-8 8 8"/></svg>';
+  /* la fenêtre du téléphone commence après ce bouton, dont la largeur suit le nom du geste */
+  const w=el.querySelector('.co-m button').offsetWidth;if(w)el.style.setProperty('--co-m',w+'px')};
 /* la cour continue de vivre d'un geste à l'autre : chats, corbeau et vent ne repartent pas du début */
 const suite=()=>COUR.J.b+COUR.J.u;
 function choisir(id){cur=id;alt=0;menu(false);marque();fenetre();neuf(suite())}

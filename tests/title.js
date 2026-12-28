@@ -25,7 +25,7 @@ const CH={
     return f.apply(this,arguments)}});
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(ch+' '+w+'x'+h+' '+lang+': pageerror: '+e.message));
   await pg.goto('file://'+file);await pg.waitForTimeout(150);
-  const B=await pg.evaluate(([l,start])=>{document.querySelector('#langs button[data-lang='+l+']').click();
+  const B=await pg.evaluate(([l,start])=>{document.querySelector('#lbSet [data-id=langue] [data-v='+l+']').click();
    const r=eval('('+start+')')(),dt=1/60;let n=0;
    if(r.at!=null){for(;n<Math.round((r.at+1)*60);n++)r.step(dt,false)}
    else{window.__boxes=[];for(;n<60*60;n++){r.step(dt,n>60*20&&n%6===0);if(window.__boxes.some(x=>x.t==='Lumen'))break;window.__boxes=[]}window.__boxes=null;for(let i=0;i<59;i++)r.step(dt,false)}
