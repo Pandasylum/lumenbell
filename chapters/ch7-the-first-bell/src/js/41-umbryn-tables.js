@@ -18,4 +18,4 @@ const P3S={tous:['chaineU','pendusU','lanterneU','espritU','mainS','nueeS'],suit
 const P3D={easy:'F',normal:'N',hard:'D'};
 /* à l'ultime, seuls ces fils-là restent cassés : pour les autres, il en redescend un neuf */
 const P3U=[1,3];
-const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};
+const P3H={chaineU:{autour:true},pendusU:{autour:true,plein:()=>C7U.EC.pleine-(C7U.SORTS.pendusU.coupe||0)},cerneS:{autour:true,plein:()=>C7U.CE.r-.3}};

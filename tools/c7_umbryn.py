@@ -8,7 +8,7 @@ sys.dont_write_bytecode=True
 import c7_premier as P2_
 from c7_premier import R,C7,T,un
 P3=R/'docs/planches/src-c7-p3'
-RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,SAUT,EC,CL_,sol,RET,HACHE,acheve,regle,US_,UM,CL7,SUS,suspS,pantin,marion,etatF,depuis,HIT,OM,RY,MU,tireU,rendsU,RAGES,POSS,CAS,ND_,CE,neufs,APPELS'.split(',')
+RACINES='SORTS,SL,MA,EA,IMP_,PR,ARM,corps,premier,choc,poudre,lache,piste,w,sm,B0,AV0,AR0,GY,HX,PX,GARDE,RD,BLC,CLB,SAUT,EC,CL_,sol,RET,HACHE,acheve,regle,US_,UM,CL7,SUS,suspS,pantin,marion,etatF,depuis,HIT,OM,RY,MU,tireU,rendsU,RAGES,POSS,CAS,ND_,CE,neufs,APPELS,NU_'.split(',')
 def finale(js):
     """De la forme finale (parties 2 et 3), les parties 1 et 2 ne prennent que les phalanges de la grande main et les nuits de l'Umbryn."""
     co=(R/'docs/planches/src-umbryn/colosse.js').read_text(encoding='utf-8');um=(R/'docs/planches/src-umbryn/umbryn.js').read_text(encoding='utf-8')

@@ -21,7 +21,7 @@ const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init();C7P.CL7.i
 LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */
 const POSE_=()=>[[0,{}]];
-function ouvreP(){const p=S.p,C=kit();C.regle(C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_(),coupe:null,cut:t=>F.coupe!=null&&t>=F.coupe};
+function ouvreP(){const p=S.p,C=kit();regle7(C,C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_(),coupe:null,cut:t=>F.coupe!=null&&t>=F.coupe};
   F.P=C.piste(F.keys,C.B0,C.RET);if(S.ph===3)jeu3().ouvre(F);F.grand=C.EA.combat(F);F.grand.F=F;p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
 const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
 /* ses poses changent à l'instant T : la nouvelle suite prend le relais en P2T.lie */

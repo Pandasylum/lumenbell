@@ -25,7 +25,7 @@ function rageU(k){const p=S.p,F=p.F,C=C7U,G=C.RAGES[k],suite=p.der===k,B=F.base,
   F.opt=Object.assign({},B,G.o,{repris:suite,neuf:[suite?G.o.neuf[1]:G.o.neuf[0],...G.o.neuf.slice(1)]});
   /* l'ultime : tous les fils tiennent au nœud, ils claquent en cascade (planche, CAS) */if(k==='ult'){if(!suite)L.forEach((f,i)=>{if(f.c!=null&&!P3U.includes(i)){f.c=null;f.n=T}});
     const g=t=>{const q=p.L[p.L.length-1];return F.m.rate||q.tc==null?-1:t-q.tc};F.opt.coupe=t=>L.map((f,i)=>f.c!=null||g(t)>C.CAS(i,5)?1:.5);F.opt.casse=i=>L[i].c!=null?B.casse(i):g(heureP())<0?9:g(heureP())-C.CAS(i,5)}
-  enchaine(suite?G.L.slice(1):G.L)}
+  const Lr=S.dk==='easy'?G.L.filter(n=>!(k==='r1'&&n==='abatS')):G.L;enchaine(suite?Lr.slice(1):Lr)}
 /* touché : les attaques normales reprennent */
 function calmeU(){const p=S.p;if(p.rg)p.us=1;p.rg=p.der=null;p.F.opt=p.F.base}
 /* l'ultime arrêté : le nœud prend la suite */
