@@ -4,7 +4,7 @@
    tx, ty, tr tête ; ax, ay, ar épaule lointaine ; bx, by, br épaule proche ;
    main lointaine : fx, fy, fam angle, ff repli, fe écart, f1, f2 longueurs (raccourci), fs côté du coude ;
    main proche : nx, ny, nam, nf, prise 0 ou 1 (1 : elle tient la barre), inc inclinaison du poing, pg prise sur la barre (62 debout), n1, n2, ns ; barre : ba angle, qx, qy sa base ; pieds : p1x, p1y, p2x, p2y ; oeil ; eff effort (tremblement). */
-const DV=(()=>{const {T,TAU,lp,poly,lanterne,chaine}=K5,{cale,pose,J,PRISE}=DZ,W0=[6,-186],C1=[[-26,-160],[-74,-98],[-72,0]],C2=[[46,-160],[84,-90],[106,0]],Q={},an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
+const DV=(()=>{const {T,TAU,lp,poly,lanterne,chaine,oeillet}=K5,{cale,pose,J,PRISE}=DZ,W0=[6,-186],C1=[[-26,-160],[-74,-98],[-72,0]],C2=[[46,-160],[84,-90],[106,0]],Q={},an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
 const REC={bas:()=>DZ.bas(0,1)};[[C1,.34,1,11],[C2,.5,0,13]].forEach(([C,v,far,sd],i)=>[1,2,3].forEach(p=>{const o=C[p-1];REC[i+'-'+p]=()=>cale(200,190,100,p===3?120:80,c=>{c.translate(-o[0],-o[1]);DZ.jambe(c,...C,v,0,far,sd,p)},1.9)}));GEANT5.cuve(REC,Q,f=>DZ.ton(0,f));
 /* deux os, a vers z ; s côté du pli */
 const os=(a,z,l1,l2,s)=>{const dx=z[0]-a[0],dy=z[1]-a[1],l=Math.hypot(dx,dy)||1,m=(l1+l2)*.998,k0=l>m?l/m:1;l1*=k0;l2*=k0;const k=Math.max(-l1,Math.min(l1,(l1*l1-l2*l2+l*l)/(2*l))),h=Math.sqrt(Math.max(0,l1*l1-k*k))*s;return[a[0]+dx/l*k-dy/l*h,a[1]+dy/l*k+dx/l*h]};
@@ -31,10 +31,10 @@ function corps(c,P,t,G,pieds){const q=DZ.Q[0],b=G.br;entrer(c,P,G);
 /* bras : avant-bras, mains et barre. lointain, proche : lesquels */
 function bras(c,P,t,G,lointain,proche,dune){entrer(c,P,G);
   if(lointain){const {S2,E2,H2}=G,A=an(E2,H2);DZ.mainLibre(c,H2[0]+Math.cos(A)*8,H2[1]+Math.sin(A)*8,P.fam,-1,.5,{t,f:P.ff,e:P.fe});DZ.poignet(c,...H2,Math.atan2(Math.sin(A)+Math.sin(P.fam),Math.cos(A)+Math.cos(P.fam)),.46);DZ.avantBras(c,S2,E2,H2,.42,0,1,1);
-    const w=Math.sin(t*1.2+1)*5,q=[lp(E2[0],H2[0],.74),lp(E2[1],H2[1],.74)+22];chaine(c,[q,[q[0]+1,q[1]+22],[q[0]+w*.5,q[1]+45],[q[0]-2+w,q[1]+68]],11,6,.46)}
+    const w=Math.sin(t*1.2+1)*5,q=[lp(E2[0],H2[0],.74),lp(E2[1],H2[1],.74)+22];oeillet(c,q[0],q[1],7,.46);chaine(c,[q,[q[0]+1,q[1]+22],[q[0]+w*.5,q[1]+45],[q[0]-2+w,q[1]+68]],11,6,.46)}
   if(proche){const {S1,E1,H1,aP}=G,A=an(E1,H1);/* tant que la dune cache le corps, le bras entier passe devant elle, depuis l'épaulière */if(dune){DZ.hautBras(c,S1,E1,.52,0);c.save();pencher(c,P.rot);D(c,DZ.Q[0].ep,96+P.bx,-296+G.br+P.by,.12+P.br);c.restore()}
     const k=P.prise>.6,am=k?aP:P.nam,mo=Math.atan2(Math.sin(A)+Math.sin(am),Math.cos(A)+Math.cos(am));if(k)DZ.mainPrise(c,H1[0],H1[1],am,.56);else DZ.mainLibre(c,H1[0]+Math.cos(A)*8,H1[1]+Math.sin(A)*8,am,1,.56,{t,f:P.nf,e:.7});DZ.poignet(c,H1[0],H1[1],mo,.52);DZ.avantBras(c,S1,E1,[H1[0]-Math.cos(mo)*5,H1[1]-Math.sin(mo)*5],.54,0,0,0)}
   c.restore()}
 /* la barre, et le bout de chaîne qui y pend */
-function barre(c,P,t,G){const {u,q,h}=G;entrer(c,P,G);c.save();c.translate(q[0],q[1]);c.rotate(P.ba);DZ.barre(c);c.restore();if(P.prise>0){const k=P.prise,n=[-u[1],u[0]],m=[h[0]+u[0]*232+n[0]*20,h[1]+u[1]*232+n[1]*20],w=Math.sin(t*1.1)*8;c.globalAlpha=k;chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],9,9,.5)}c.restore()}
+function barre(c,P,t,G){const {u,q,h}=G;entrer(c,P,G);c.save();c.translate(q[0],q[1]);c.rotate(P.ba);DZ.barre(c);c.restore();if(P.prise>0){const k=P.prise,n=[-u[1],u[0]],m=[h[0]+u[0]*232+n[0]*15,h[1]+u[1]*232+n[1]*15],w=Math.sin(t*1.1)*8;c.globalAlpha=k;oeillet(c,m[0],m[1],10,.5);chaine(c,[m,[m[0]+2,m[1]+36],[m[0]+2+w*.5,m[1]+72],[m[0]+w,m[1]+108]],9,9,.5)}c.restore()}
 return{geo,corps,bras,barre,Q,os}})();

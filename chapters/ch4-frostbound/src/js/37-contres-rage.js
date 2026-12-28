@@ -17,7 +17,7 @@ const eclatsOr=(c,x,y,u,n,v,sd,an,ou,sol)=>{if(u<0||u>1.5)return;for(let i=0;i<n
 const glace=(c,x,y,u,o)=>{const V=o.vie||1.3;if(u<0||u>V)return;const a0=o.a0==null?-Math.PI:o.a0,da=o.da||Math.PI*2;for(let i=0;i<o.n;i++){const sd=o.seed,a=a0+da*HZ(i,sd),v=o.v*(.25+.9*HZ(i,sd+1)),r0=o.s*(1.2+3*HZ(i,sd+5)),X=x+Math.cos(a)*(r0+v*u*(1-.2*u));let Y=y+Math.sin(a)*(r0+v*u)+640*u*u;const po=o.sol!=null&&Y>o.sol;if(po)Y=o.sol+4*HZ(i,sd+6);const z=o.s*(.35+1.1*HZ(i,sd+2)*HZ(i,sd+7))*Math.min(1,.35+u*7)*(1-sm((u/V-.75)/.25)),R=po?HZ(i,sd+3)*3:HZ(i,sd+3)*6+u*(4+8*HZ(i,sd+4))*(i%2?1:-1);verre(c,[[1.5,0],[.1,-.55],[-1.3,-.15],[.2,.6]],X,Y,R,z,po?.35:1,0,1)}};
 const FERS=['#050a18','#0f1c3c','#23406e','#5f92b8'];
 A.lustre={
- place(u){const t=TC.lustre,A=[118,52],Hi=[572,176],R=[404,206],S_=[388,372];
+ place(u){const t=TC.lustre,A=[106,70],Hi=[572,176],R=[404,206],S_=[388,372];
   if(u<t.lache){const k=w(u,.3,t.lache);return{x:A[0]+2.2*Math.sin(u*46)*k,y:A[1],s:1,r:.045*Math.sin(u*1.7)+.02*Math.sin(u*40)*k,vx:0}}
   if(u<t.coups[0]){const v=w(u,t.lache,t.coups[0]),e=Math.pow(v,1.9);return{x:lp(A[0],Hi[0],e),y:lp(A[1],Hi[1],e)+118*Math.sin(Math.PI*Math.pow(e,.8)),s:1+1.05*Math.sin(Math.PI*.5*Math.min(1,e*1.35)),r:lp(.05,-.62,sm(e))+.42*Math.sin(Math.PI*e),vx:e<1?1:0}}
   if(u<t.coups[1]){const v=w(u,t.coups[0],t.coups[1]),e=eo(v*.8)/eo(.8);return{x:lp(Hi[0],R[0],e),y:lp(Hi[1],R[1],v)-26*Math.sin(Math.PI*v),s:lp(2.05,1.6,v),r:lp(-.62,.5,e),vx:-.6}}
@@ -26,7 +26,7 @@ A.lustre={
  allume(i,u){const t=TC.lustre,a=t.bougie[0]+((i*7)%10)*t.bougie[1],m=t.coups[2]+.25+((i*3)%10)*.17;return sm(w(u,a,a+.12))*(1-sm(w(u,m,m+.22)))},
  /* un anneau de fer vu d'un peu dessous, dix bougies, quatre bras ; les flammes se couchent dans la course */
  dessine(c,u,t){const P=this.place(u),TT=TC.lustre,casse=u>TT.coups[2],plat=casse?.2:.17,Rx=62,fer=(k)=>FERS[k];c.save();
-  /* la chaîne, encore tendue pendant la course */if(u<TT.coups[0]+.02){const px=lp(118,372,sm(w(u,TT.lache,TT.lache+.25))),dx=px-P.x,dy=-150-P.y,l=Math.hypot(dx,dy),n=Math.round(l/11);for(let i=0;i<n;i++){const v=i/n,x=P.x+dx*v,y=P.y+dy*v;if(y<-20)break;c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));c.strokeStyle=i%2?fer(2):fer(1);c.lineWidth=(i%2?1.6:3)*Math.min(1.5,P.s);c.beginPath();c.ellipse(0,0,6.4,i%2?.8:3,0,0,TAU);c.stroke();c.restore()}}
+  /* la chaîne, encore tendue pendant la course */if(u<TT.coups[0]+.02){const qc=sm(w(u,TT.lache,TT.lache+.25)),px=lp(106,372,qc),dx=px-P.x,dy=lp(36,-150,qc)-P.y,m=dy<-60?Math.min(1,(P.y+26)/-dy):1;/* rien au-dessus de l'écran */K4.CH().fil(c,[[P.x,P.y-8],[P.x+dx*m,P.y+dy*m]],4.2*Math.min(1.5,P.s),.5)}
   c.translate(P.x,P.y);c.rotate(P.r);c.scale(P.s,P.s);const yR=38,ry=Rx*plat+3,feu_=(i)=>this.allume(i,u);
   const chaud=u<TT.coups[2]+1?.0:0;
   const arc=(a0,a1,wd,col,dy)=>{c.strokeStyle=col;c.lineWidth=wd;c.beginPath();c.ellipse(0,yR+(dy||0),Rx,ry,0,a0,a1);c.stroke()};

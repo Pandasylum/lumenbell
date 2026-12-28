@@ -200,7 +200,7 @@ const PIECES={
   barB:[[-60,-66,120,132],c=>barreauxB(c)],
   barreaux:[[-60,-66,120,132],c=>{['M-27 -44Q-36 -2 -24 44','M-4 -48Q-11 -4 -2 46','M19 -46Q12 -2 23 40'].forEach((d,i)=>{tr(c,d,ENCRE,7.6);tr(c,d,BR[1],6.4);c.save();c.translate(-1.6,0);tr(c,d,'rgba(130,240,255,.75)',1.3);c.restore();c.save();c.translate(1.9,0);tr(c,d,'rgba(120,236,255,.45)',1);c.restore()});for(const[x,y]of[[-28,-43],[-5,-46],[19,-44],[-24,42],[-2,44],[22,39]])rivet(c,x,y,3.4)}],
   teteA:[[-90,-130,180,170],c=>{c.rotate(-.3);
-    c.save();c.translate(0,-88);c.strokeStyle=ENCRE;c.lineWidth=9.6;c.beginPath();c.arc(0,-4,14,PI*.86,PI*2.14);c.stroke();c.strokeStyle=HD.T[2];c.lineWidth=8;c.stroke();c.strokeStyle=HD.T[4];c.lineWidth=2.6;c.beginPath();c.arc(-1,-5,15.6,PI*.95,PI*1.6);c.stroke();c.strokeStyle=FROID;c.lineWidth=1.8;c.beginPath();c.arc(0,-4,17,PI*1.65,PI*2.1);c.stroke();c.restore();
+    /* l'anse descend d'un seul tenant jusque sous le bord du cerveau */const an=new Path2D('M-14 16V-4A14 14 0 0 1 14 -4V16');c.save();c.translate(0,-88);c.strokeStyle=ENCRE;c.lineWidth=9.6;c.stroke(an);c.strokeStyle=HD.T[2];c.lineWidth=8;c.stroke(an);c.strokeStyle=HD.T[4];c.lineWidth=2.6;c.beginPath();c.arc(-1,-5,15.6,PI*.95,PI*1.6);c.stroke();c.strokeStyle=FROID;c.lineWidth=1.8;c.beginPath();c.arc(0,-4,17,PI*1.65,PI*2.1);c.stroke();c.restore();
     cloche(c,HD);
     /* fêlure de la cloche du Phare */
     tr(c,'M20 -76L27 -62L19 -50L31 -34L24 -24',ENCRE,3.4);tr(c,'M21.6 -75L28.6 -62L20.8 -50L32.6 -34','rgba(255,207,151,.5)',1)}],
@@ -314,7 +314,7 @@ function etoffe(c,key,A,L,w0,w1,wind,front){let q=Z[key];if(!q||q.t0==null){q=Z[
   const mx=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],ux=(p[z][0]-p[z-1][0])/L,uy=(p[z][1]-p[z-1][1])/L,bas=[[0,0],[.18,-13],[.34,5],[.52,-9],[.7,9],[.86,-6],[1,-1]].map(([k,h])=>{const m=mx(l[z],r[z],k);return[m[0]+ux*h,m[1]+uy*h]});
   c.beginPath();crb(l,1);bas.forEach(q=>c.lineTo(q[0],q[1]));crb(r.slice().reverse(),0);c.closePath();c.fillStyle=front?'#212a68':'#12163c';c.fill();
   c.save();c.clip();const pli=(k,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();crb(l.map((a,i)=>mx(a,r[i],k)),1);c.stroke()};
-  if(front){pli(.1,'rgba(112,130,214,.5)',5);pli(.42,'rgba(5,6,28,.6)',5);pli(.54,'rgba(104,124,216,.5)',2.4);pli(.86,'rgba(5,6,28,.6)',7)}else{pli(.3,'rgba(92,110,196,.35)',4);pli(.75,'rgba(3,4,20,.6)',7)}
+  if(front){pli(.1,'rgba(112,130,214,.5)',5);pli(.26,'rgba(5,6,28,.42)',4);pli(.33,'rgba(126,146,228,.34)',1.8);pli(.7,'rgba(96,114,204,.38)',3.4);pli(.42,'rgba(5,6,28,.6)',5);pli(.54,'rgba(104,124,216,.5)',2.4);pli(.86,'rgba(5,6,28,.6)',7)}else{pli(.3,'rgba(92,110,196,.35)',4);pli(.75,'rgba(3,4,20,.6)',7)}
   /* galon de laiton, en partie arraché */
   c.strokeStyle='rgba(214,172,96,.9)';c.lineWidth=2;c.beginPath();bas.slice(0,5).forEach((q,i)=>i?c.lineTo(q[0]-ux*4,q[1]-uy*4):c.moveTo(q[0]-ux*4,q[1]-uy*4));c.stroke();c.restore();
   c.strokeStyle='rgba(168,184,255,.7)';c.lineWidth=1.1;c.beginPath();crb(l,1);c.stroke()}
