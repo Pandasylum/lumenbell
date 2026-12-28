@@ -236,6 +236,32 @@
     "mots": "exactement ce que je veux",
     "decision": "docs/decisions/2026-12-26-verrous-visuels.md"
    }
+  },
+  "poussiere-paquets": {
+   "nom": "Poudre en paquets, mur de poussière",
+   "famille": "poussiere",
+   "dessin": [
+    "shared/js/29-matiere-poussiere.js"
+   ],
+   "image": "docs/catalogue/poussiere-debris.webp",
+   "accord": {
+    "date": "2026-12-28",
+    "mots": "Tout ok",
+    "decision": "docs/decisions/2026-12-28-poussiere-debris.md"
+   }
+  },
+  "debris": {
+   "nom": "Débris de pierre : tas, éclats qui volent",
+   "famille": "debris",
+   "dessin": [
+    "shared/js/33-debris.js"
+   ],
+   "image": "docs/catalogue/poussiere-debris.webp",
+   "accord": {
+    "date": "2026-12-28",
+    "mots": "Tout ok",
+    "decision": "docs/decisions/2026-12-28-poussiere-debris.md"
+   }
   }
  },
  "neuves": {
