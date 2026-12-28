@@ -577,7 +577,7 @@ LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
 LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.finalHp))if(x<hp&&x>fl)fl=x;return Math.max(0,Math.min(n,hp-fl))};
 LB.rageState={
-  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false}),
+  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false,tir:{}}),
   isFinal:(S,withFinal)=>withFinal&&S.bossHp<=LB.BOSS_RULES.finalHp,
   dur:n=>n>1?LB.BOSS_RULES.rageDur2:LB.BOSS_RULES.rageDur,
   check:(S,thr,withFinal)=>{
@@ -596,11 +596,12 @@ LB.combo={
   tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
     let Q=[];
     for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
-        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
+        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length)||!L.length&&o.suit&&o.suit(id))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
       suite([]);if(Q.length)break}
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
-    const L=Q[Math.random()*Q.length|0];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
-    return L}
+    const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
+    return L},
+  suite:(mem,ids,dk,rages,seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages,seconde):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
 LB.phases=(()=>{
@@ -6483,7 +6484,7 @@ const TYPE={p1:{baton:'vif',manquee:'vif',chaine:'moyen',vague:'lourd',rassemble
   pause=(ty,n)=>LB.recup(n,ty);
 let BRAS=0;const ATTENTE=1.5,attente=()=>BRAS?ATTENTE:0;
 const PERCE={chaine:'tard',rassemblee:'semblant'}, surPlace=(K,o)=>K.map(k=>k[0]>o.to+.3&&k[0]<o.to+.75&&k[1].x!=null?[k[0],{...k[1],x:606},...k.slice(2)]:k),percer=(id,o)=>{if(BRAS&&o.gx)o={g:'poids'};const p=facile()||BRAS?0:PERCE[id];return p==='tard'?Object.assign({tard:.9,av:1.24},o):p==='semblant'?Object.assign({cede:1.3,faux:1},o):o};
-const TAILLES={facile:[[1],[1]],normal:[[1,2],[2,2,2,3]],difficile:[[1,2],[2,2,2,3]]},SOUFFLE=.3,
+const SOUFFLE=.3,
   rythmer=(p,ph)=>{(p.beats||[]).forEach((b,i)=>{const r=((RY[ph]||{})[p.id]||[])[i];if(typeof r==='object'){b.e=facile()&&r.f||r.e;b.feinte=r.feinte&&!facile();b.deja=r.deja;b.ret=r.ret}else if(r)b.e=r});return p},
   PIST5=['K','A','S'],DECAL5=['Gt','bout','base','At','crosse','crosseS'],enchaine=(L,ph,o,protege)=>{const S=[],T={},B=[],SC=[];let D=0,fin=0;L.forEach((q,i)=>{const der=i===L.length-1,bt=q.beats.filter(b=>present(b.t)),t0=q.signe||(q.K||[]).concat(q.A||[]).map(k=>k[0]).filter(t=>t>.01).sort((a,b)=>a-b)[0];if(i)D=fin+.5-t0;
       for(const n of PIST5){if(!q[n])continue;const M=T[n]||(T[n]=[]);let N=q[n].filter(k=>present(k[0])&&(!i||k[0]>t0)&&(der||k[0]<q.ouv.to)).map(k=>[k[0]+D,...k.slice(1)]);
@@ -6990,10 +6991,9 @@ function combat5(D){
   const J=()=>S.jeu,N=()=>NORMES[NIV];
   const habille=(p,x)=>{const n=S.blesse;p.jeu=1;if(!p.bl||x)p.bl=()=>n;p.etat5=S.etat5;return p};
   const seul=(f)=>rythmer(f(),D.ph);
-  function tire(){const rage=!!S.etat5[D.noms[0]],G=TAILLES[NIV][rage?1:0],n=G[Math.random()*G.length|0],L=[],ids=Object.keys(D.SORTS);
+  function tire(){const rage=!!S.etat5[D.noms[0]],ids=Object.keys(D.SORTS),tenir=id=>D.SORTS[id].tenir;
     if(rage&&D.relais&&NIV==='difficile'&&J().dernier!=='relais'&&Math.random()<.25)return['relais'];
-    const libres=ids.filter(id=>!D.SORTS[id].tenir).length,max=Math.min(n,libres+(libres<ids.length?1:0));
-    while(L.length<max){const id=ids[Math.random()*ids.length|0];if(L.includes(id)||!L.length&&id===J().dernier||D.SORTS[id].tenir&&L.some(q=>D.SORTS[q].tenir))continue;L.push(id)}return L}
+    return LB.combo.suite(S.tir,ids,S.dk,S.rageN,D.ph==='p3'&&S.part===2,{va:(L,id)=>!(tenir(id)&&L.some(tenir))})}
   function combo(L){if(L[0]==='relais')return habille(seul(D.relais),1);
     BRAS=S.etat5[D.noms[0]]&&NIV==='difficile'&&D.protege?1:0;const p=enchaine(L.map(id=>{const x=seul(D.SORTS[id].f);for(const b of x.beats||[])b.sort=id;return x}),D.ph,{id:'combo'},D.protege);BRAS=0;return habille(p,1)}
   function choisit(){const R=LB.rageState,n=R.check(S,seuils(),true);let p,g='sort',L=null;

@@ -42,7 +42,7 @@ LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.fin
    fresh() : champs à remettre à zéro ; check(S, seuils, avecFinal) : renvoie le n° de la rage qui part maintenant (0 sinon), appel à chaque tour du boss ;
    isFinal(S, avecFinal) : le dernier assaut est dû ; dur(n) : durée du rugissement de la rage n. */
 LB.rageState={
-  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false}),
+  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false,tir:{}}),
   isFinal:(S,withFinal)=>withFinal&&S.bossHp<=LB.BOSS_RULES.finalHp,
   dur:n=>n>1?LB.BOSS_RULES.rageDur2:LB.BOSS_RULES.rageDur,
   check:(S,thr,withFinal)=>{

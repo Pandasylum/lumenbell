@@ -53,12 +53,9 @@ const SP={p1:{
   cortege:{n:{easy:2,normal:3,hard:3},hid:{easy:[],normal:[1],hard:[1]}},
   promeneur:{n:{easy:1,normal:1,hard:1},hid:{easy:[],normal:[],hard:[]}},
   semis:{delay:1.8,max:2},
-  /* séries, même mécanique que le C2 (PHARE_COMBO, 40-p3-logic.js ; Kevin, 7 déc. 2026, pour les trois phases) : à chaque série, une taille tirée
-     au hasard dans la liste de l'étape (0 avant la rage 1, 1 après, 2 après la rage 2), puis autant de sorts différents tirés au hasard ; un contre par série.
-     Facile : un sort par série ; Normal : un sort ou un combo de 2, puis combos de 2 ou 3 ; Difficile : comme le Normal (décision du 19 déc. 2026).
-     rest : pause de plus avant la série qui suit un combo, à 0 depuis cette décision. Aucun multiplicateur de vitesse. */
+  /* séries : la taille et les sorts viennent du tirage commun (LB.combo, shared/js/18-tirage.js) ; un contre par série.
+     rest : pause de plus avant la série qui suit un combo, à 0 depuis la décision du 19 déc. 2026. Aucun multiplicateur de vitesse. */
   pool:['ecorce','roses','liane','cortege','promeneur'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   cortegeFrom:4,                /* villageois moins nombreux au début (retours Kevin 7 déc.) : aucun Cortège avant la 4e série tirée */
   /* apprentissage du relâcher (même recette que la leçon « tenir » du C2, sur la Voix) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
@@ -114,7 +111,6 @@ const SP={p1:{
   /* Rage 2 (Difficile) « La pluie de glands » : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse. Chaque gland se détache de la ramure (from, +dx par gland), monte (up s) puis tombe (down s) sur le bouclier */
   glands:{lead:1,hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:62,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   /* Double Ramure : temps refaits sur la pulsation (planche c3-rages) ; finalAt = départ de chaque sort depuis le début de la série (racines à 4,95 et 5,85 en Normal ; la boule
      passe à 6,3, relâcher à 9,45 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
@@ -157,7 +153,7 @@ const SP={p1:{
   ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.95,3.85]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
-  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
+  rest:{hard:0},
   /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
@@ -193,7 +189,7 @@ const SP={p1:{
   brame:{easy:{w:[1.35],big:2.25},normal:{w:[1.35],big:2.25},hard:{w:[1.35],big:2.25}},
   brameFrom:{easy:1.35,normal:1.2,hard:1.2},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; tenue de 0,9 s en Facile, 1,05 s ailleurs */
   pool:['luc','bois','chg','brame','semisC','vesC'],   /* semisC, vesC : le Semis et les Vesses de la souche, repris par le cerf ; mêmes temps (p3a.semis, p3a.ves), mêmes gestes */
-  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
+  rest:{hard:0},
   rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[1.05,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   /* dernier assaut « Le chant s'arrête » ; f = instants de la mort du cerf, en secondes après le départ du contre (planche c3-cerf-fin) : trois coups (hit, b2, b3), il retombe (pose), brame muet jusqu'à muet, les trois racines de la lanterne cèdent (l1 à l3), elle touche le sol (lant), genoux, flanc, tête, yeux éteints (nuit), la forêt le reprend (pousse), marche du Veilleur [départ, arrivée], glas (glasN coups, tous les glasP s), fin du plan */

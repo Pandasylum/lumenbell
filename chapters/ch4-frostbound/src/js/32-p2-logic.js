@@ -10,7 +10,7 @@ function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,
 /* ---------- les scènes ---------- */
 function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},P2S[k].long?{long:P2S[k].long}:null,o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
 function suite(){const G=S.g,b=[];let c='lance',der='';
-  for(const f of tirage(G.tire,P2R[S.dk][G.part],P2N[S.dk][G.part],G.rang++,P2SUIT)){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
+  for(const f of tirage(G.tire,P2R[S.dk][G.part],G.rang++,{suit:x=>x==='r',va:P2SUIT})){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
   ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c,lourd:LOURD2.includes(der)?LB.repitLourd():0});G.etat='serie'}
 function rage1P2(){const G=S.g,R=P2T.r1,a=scene(),re=a&&a.k==='rage1';crie(1);let o={fc:'foudre',r0:R.terre,p0:0};
   if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:RON.rot(a,t)-RON.rot({p0:0},R.reprise)}}
@@ -25,7 +25,7 @@ function frappeur(s,b){let m=0,d=9;for(let j=0;j<12;j++){const f=RON.reflet(s,j,
 function tourP2(){const n=LB.rageState.check(S,seuils(),true);if(LB.rageState.isFinal(S,true))return ultimeP2();const r=n||S.rageNext;S.rageNext=0;if(r===1)rage1P2();else if(r)rage2P2();else suite()}
 function frappeP2(s){const G=S.g,rage=s.k!=='serie',n=LB.bossDmg(S.bossHp,seuils(),LB.hitDmg(1,LB.perfSeries(visees(s.b),s.parf))),p=['couronne','orbe','foudre'].includes(s.c.k)?P2G.heaume:s.c.k==='talon'?P2G.motte:P2G.cuirasse;
   s.fait=true;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('impact');if(!rage)son('flamme');son('plaque');LB.impact.stop();secoue(CHOC.contre*(s.k==='ultime'?1.5:1));if(!rage||s.k==='rage2')TF.coup(p[0],p[1],LB.motion.reduced());vies();
-  if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tire=neufTir();G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   /* sans rage 2, l'ultime laisse la même blessure */
+  if(s.k==='rage1'){LB.feats.award('4-douze');G.bl=1;G.part=2;G.rang=0;G.tire=neufTir((G.tire.L[G.tire.L.length-1]||[]).slice(-1)[0]);G.tS=gt}else if(s.k==='rage2'||S.bossHp<=0&&G.bl<2){G.bl=2;G.tB=gt}   /* sans rage 2, l'ultime laisse la même blessure */
   if(S.bossHp<=0){G.tF=gt+P2T.fin.brise;G.etat='fin';tombe();return}
   G.etat='pause';S.suite=gt+(rage?P2T.apres:P2T.pause[G.part]+LB.repit()+s.lourd)}
 /* ---------- un coup est jugé à son impact ---------- */

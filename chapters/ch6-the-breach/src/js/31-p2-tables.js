@@ -23,9 +23,9 @@ const P2T={sons:P2S,facile:['rage1','rage2'],
   restes:(et,id,i)=>C6.restes.roi(et,i>0,id,PLANS.un),
   parties:[
     {id:'clos',sorts:{anneau:{poids:'vif'},traverse:{poids:'moyen',tient:1},couture:{poids:'lourd',tient:1,seul:1},rappel:{poids:'lourd',tient:1,dur:1,apres:1}},
-      premier:'anneau',combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
+      premier:'anneau',
       /* sa boule lui revient dans la tête, et l'armure s'ouvre : le dernier PV se prend toujours sur elle */rages:[{id:'rage1',bl:1},{id:'rage1B',bl:1}],dernier:'couture'},
-    {id:'ouvert',bl:1,repos:'repos2',sorts:{pierres:{poids:'moyen'},bras:{poids:'vif'},oeil:{poids:'moyen'},rayon:{poids:'lourd',seul:1}},
-      premier:'pierres',combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
+    {id:'ouvert',seconde:1,bl:1,repos:'repos2',sorts:{pierres:{poids:'moyen'},bras:{poids:'vif'},oeil:{poids:'moyen'},rayon:{poids:'lourd',seul:1}},
+      premier:'pierres',
       rages:[{id:'rage2',bl:2},{id:'rage2B',bl:2}],fin:'ultime'}]};
 TABLES[2]=P2T;

@@ -577,7 +577,7 @@ LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
 LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.finalHp))if(x<hp&&x>fl)fl=x;return Math.max(0,Math.min(n,hp-fl))};
 LB.rageState={
-  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false}),
+  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false,tir:{}}),
   isFinal:(S,withFinal)=>withFinal&&S.bossHp<=LB.BOSS_RULES.finalHp,
   dur:n=>n>1?LB.BOSS_RULES.rageDur2:LB.BOSS_RULES.rageDur,
   check:(S,thr,withFinal)=>{
@@ -596,11 +596,12 @@ LB.combo={
   tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
     let Q=[];
     for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
-        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
+        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length)||!L.length&&o.suit&&o.suit(id))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
       suite([]);if(Q.length)break}
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
-    const L=Q[Math.random()*Q.length|0];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
-    return L}
+    const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
+    return L},
+  suite:(mem,ids,dk,rages,seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages,seconde):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
 LB.phases=(()=>{
@@ -5640,7 +5641,6 @@ const SP={p1:{
   promeneur:{n:{easy:1,normal:1,hard:1},hid:{easy:[],normal:[],hard:[]}},
   semis:{delay:1.8,max:2},
   pool:['ecorce','roses','liane','cortege','promeneur'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   cortegeFrom:4,                
   learn:{on:{easy:true,normal:true,hard:false},stop:470,arrive:2.2,walk:1.6},
@@ -5673,7 +5673,6 @@ const SP={p1:{
     arch:[{S:[630,360],C:[420,-90],E:58},{S:[720,320],C:[540,-60],E:132},{S:[790,350],C:[360,-30],E:30},{S:[860,370],C:[600,-20],E:160},{S:[690,340],C:[480,-70],E:95}]},
   glands:{lead:1,hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:62,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   finalAt:{easy:[.9,2.7],normal:[.9,3.6,4.5,9.45],hard:[.9,3.6,4.5,9.45]},
   ultWhip:{from:[600,330],win:[.3,.15,.55],arc:[70,20],lash:[.4,.2,.1]},
@@ -5697,7 +5696,7 @@ const SP={p1:{
   ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.95,3.85]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
-  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},      
+  rest:{hard:0},
   rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
   ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85,6.3]},x:[430,370,310]},
@@ -5721,7 +5720,7 @@ const SP={p1:{
   brame:{easy:{w:[1.35],big:2.25},normal:{w:[1.35],big:2.25},hard:{w:[1.35],big:2.25}},
   brameFrom:{easy:1.35,normal:1.2,hard:1.2},   
   pool:['luc','bois','chg','brame','semisC','vesC'],   
-  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   
+  rest:{hard:0},
   rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95},
   rage2c:{hold:[[1.05,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   ultc:{hold:[[1.05,2.25],[5.55,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05],hold:[[1.35,2.25],[5.55,6.75]]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
@@ -6539,9 +6538,9 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   if(S.ph===3)for(const sp of items)(S.sps=S.sps||[]).push({nm:sp.nm,st:base+sp.start,ser});   
   return ser}
 const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
-function comboSeries(){const Z=PHs(),C=Z.combo[S.dk],st=Math.min(stageOf(),C.length-1),sz=C[st],n=sz[Math.floor(Math.random()*sz.length)];
+function comboSeries(){const Z=PHs();
   S.sn=(S.sn||0)+1;const pool=Z.pool.filter(nm=>nm!=='cortege'||S.sn>=P1.cortegeFrom);
-  return plan(pool.map(nm=>[Math.random(),nm]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]),gt)}
+  return plan(LB.combo.suite(S.tir,pool,S.dk,S.rageN,S.ph===3&&S.part===2),gt)}
 const learning=()=>S.ph===1&&!S.d.trial&&!S.learnTh&&!!P1.learn.on[S.dk]&&!LB.lecon.faite();
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
 const briseC3=(ser,bleu)=>{S.crush={t0:gt,ser,bleu:bleu||!S.amb}};

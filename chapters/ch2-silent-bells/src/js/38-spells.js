@@ -264,9 +264,7 @@ function P2(stage,f,b,final,rage){
   else if(final){dance();rageEcho()}
   else if(LEARN_FIRST()){S.learn.first=true;wail()}   // learning the hold (TENIR.lecon): the first spell of the chapter is the wave of tears, no draw
   else{
-    const p0=[volley,volley,wail,volley,()=>{wail();volley()},rain];
-    const p1=[volley,volley,()=>{volley();wail()},()=>{rain();wail()},()=>{volley();rain()},()=>{wail();volley()},rain,()=>{rain();volley()}];
-    pick(K==='easy'?[volley,wail,rain]:stage?p1:p0)();   // Easy: one spell per series (decision of 19 Dec 2026)
+    const M={volley,wail,rain};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());
     // the echo only comes during the rages, never in this rotation
   }
   // Hard: the permanent echo fires one orb after each spell, rages and final assault included
@@ -450,10 +448,8 @@ function P1(stage,f,b,final,rage){
   if(rage){(rage>1?dwave:lame)();return fin()}
   if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0)decor();glas()}sp='glas';return fin()}
-  // one counter per series: Easy = one spell per series; Normal = 3 single spells and 3 combos, then only combos after the rage; Hard = combos of 2 spells, of 3 after the second rage
-  const one=[harpoon,sweep,surge],duo=[()=>{harpoon();sweep()},()=>{sweep();surge()},()=>{surge();harpoon()}],trio=[()=>{sweep();surge();harpoon()},()=>{surge();sweep();harpoon()},()=>{harpoon();surge();sweep()}];
-  const p0=K==='easy'?one:[...one,...duo],p1=K==='easy'?one:[...duo,trio[0]];   // Hard = Normal's combos (decision of 19 Dec 2026)
-  pick(stage?p1:p0)();return fin();
+  // one counter per series, sizes and order drawn by LB.combo
+  const M={harpoon,sweep,surge};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());return fin();
 }
 /* the plank torn out by the harpoon (phase II): stuck in the wood behind the Watcher (q), then flown to his head (a: first block) and
    down his body (b: second block), tilted by `ang`; the harpoon is planted in it */
@@ -702,15 +698,14 @@ function P3(stage,f,b,final,rage){
   // the columns stay up and all fall at the end of the rage (drawing only: same threats and timings as before)
   const morse=()=>{const M=BF.morse,t00=t,mk={morse:t00};for(let r=0;r<M.reps;r++)for(const g of M.seq){if(g==='L')beamAt(r%2?1:-1,M.long,mk);else{bolt(null,false,mk);t-=(BF.bolt.gap-M.gap)*f}}
     for(const th of T)th.mEnd=t+M.fall*f};
-  // single spells; a combo (PHARE_COMBO) chains n different ones, one counter for the whole series
-  const p0=[()=>bolt(),()=>sweep(-1),spike,whip,chunk,()=>kwave()];
-  const p1=[()=>bolt(),()=>sweep(Math.random()<.5?-1:1),spike,whip,chunk,tide,()=>kwave()];
+  // single spells; a combo (LB.combo) chains n different ones, one counter for the whole series
+  const M={bolt:()=>bolt(),sweep:()=>sweep(stage&&Math.random()<.5?1:-1),spike,whip,chunk,kwave:()=>kwave()};if(stage)M.tide=tide;
   // final rage of Part 1, Dazzle (code name): n sweeps (hold) that the Watcher absorbs; the counter sends the light back at the central lighthouse
   // refonte 1 Dec 2026: after the sweeps he rises to his full height and pours a giant beam on the Watcher (hold `hold` s after `rise` s of rising)
   const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
-  else comboOf(stage?p1:p0,comboSize(1,stage)).forEach(fn=>fn());
+  else LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,false).forEach(id=>M[id]());
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 

@@ -577,7 +577,7 @@ LB.perfSeries=(n,p)=>n>0&&p===n;
 LB.hitDmg=(base,perfect)=>perfect?Math.max(base,LB.BOSS_RULES.perfectDmg):base;
 LB.bossDmg=(hp,rages,n)=>{let fl=0;for(const x of rages.concat(LB.BOSS_RULES.finalHp))if(x<hp&&x>fl)fl=x;return Math.max(0,Math.min(n,hp-fl))};
 LB.rageState={
-  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false}),
+  fresh:()=>({rageN:0,rageHp0:null,rageNext:0,finalDone:false,tir:{}}),
   isFinal:(S,withFinal)=>withFinal&&S.bossHp<=LB.BOSS_RULES.finalHp,
   dur:n=>n>1?LB.BOSS_RULES.rageDur2:LB.BOSS_RULES.rageDur,
   check:(S,thr,withFinal)=>{
@@ -596,11 +596,12 @@ LB.combo={
   tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
     let Q=[];
     for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
-        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
+        for(const id of ids){if(L.includes(id)||id===o.der&&(jamais||!L.length)||!L.length&&o.suit&&o.suit(id))continue;if(L.length&&(o.fin&&o.fin(L[L.length-1])||o.va&&!o.va(L,id)))continue;suite(L.concat(id))}};
       suite([]);if(Q.length)break}
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
-    const L=Q[Math.random()*Q.length|0];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
-    return L}
+    const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
+    return L},
+  suite:(mem,ids,dk,rages,seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages,seconde):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
 LB.phases=(()=>{
@@ -9838,10 +9839,12 @@ function tour(){const F=S.f,T=F.T,fin=!!T.fin,n=LB.rageState.check(S,seuils(),fi
 const rageDe=(T,r)=>{const x=T.rages[r-1];return x.id?x:{id:x,bl:r}};
 const crie=()=>{son('rage');TF.rage();secoue(CHOC.rage)};
 const tire=L=>L[Math.floor(Math.random()*L.length)];
-function combo(){const F=S.f,T=F.T,ap=S.rageN>0?1:0,N=tire(T.combo[S.dk][ap]);if(!F.n&&T.premier){F.n++;return[F.der=T.premier]}F.n++;
-  const dispo=Object.keys(T.sorts).filter(k=>{const s=T.sorts[k];return(!s.dur||S.dk==='hard')&&(!s.apres||ap)&&k!==F.der}),L=[];
-  const pool=dispo.slice();L.unshift(T.dernier&&LB.rageState.isFinal(S,true)?T.dernier:tire(pool));while(L.length<N){const q=pool.filter(k=>!L.includes(k)&&!T.sorts[k].seul&&!(T.sorts[k].tient&&L.some(x=>T.sorts[x].tient)));if(!q.length)break;L.unshift(tire(q))}
-  F.der=L[L.length-1];return L}
+function combo(){const F=S.f,T=F.T,ap=S.rageN>0?1:0,mem=S.tir;if(!F.n&&T.premier){F.n++;return[mem.der=T.premier]}F.n++;
+  const ids=Object.keys(T.sorts).filter(k=>{const s=T.sorts[k];return(!s.dur||S.dk==='hard')&&(!s.apres||ap)}),tient=k=>T.sorts[k].tient,
+    o={fin:k=>T.sorts[k].seul,va:(L,k)=>!(tient(k)&&L.some(tient))};   
+  if(!(T.dernier&&LB.rageState.isFinal(S,true)))return LB.combo.suite(mem,ids,S.dk,S.rageN,T.seconde,o);
+  const d=T.dernier,n=mem.der?LB.combo.taille(S.dk,S.rageN,T.seconde):1,avant=ids.filter(k=>k!==d&&!T.sorts[k].seul&&!(tient(d)&&tient(k)));
+  const L=(n>1?LB.combo.tire(avant,n-1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o)):[]).concat(d);mem.der=d;return L}
 function lance(id){const F=S.f;F.id=id;plan(id,F.grand?0:COMBAT.signe);for(const g of F.G)if(g.k==='tap'||g.k==='saut')F.vises++}
 const dernier=()=>!S.f.file.length;
 const suivant=()=>{const F=S.f;return F.G&&F.G.find(g=>!g.res&&!(g.k==='ouv'&&!g.ouvert))};
@@ -9948,7 +9951,6 @@ const P1T={
   dit:{son:'doyen4',apres:.35,dure:3.3},
   sorts:{encensoir:{poids:'vif'},cle:{poids:'moyen'},etole:{poids:'moyen',tient:1},flammes:{poids:'lourd',tient:1,seul:1},flamme:{poids:'lourd',seul:1},silence:{poids:'moyen'},mesure:{poids:'moyen',dur:1,apres:1}},
   premier:'encensoir',
-  combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
   rages:['rage1','rage2'],fin:'ultime',facile:['rage1'],
   restes:(et,id,i,bl)=>[...(bl>0?PLANS.un('porte',C6.restes.porte):[]),...(bl>1?PLANS.un('gardiens',C6.restes.gardiens):[])]};
 TABLES[1]=P1T;S=Object.assign(neuf('normal',1),{mode:'menu'});
@@ -10020,10 +10022,10 @@ const P2T={sons:P2S,facile:['rage1','rage2'],
   restes:(et,id,i)=>C6.restes.roi(et,i>0,id,PLANS.un),
   parties:[
     {id:'clos',sorts:{anneau:{poids:'vif'},traverse:{poids:'moyen',tient:1},couture:{poids:'lourd',tient:1,seul:1},rappel:{poids:'lourd',tient:1,dur:1,apres:1}},
-      premier:'anneau',combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
+      premier:'anneau',
       rages:[{id:'rage1',bl:1},{id:'rage1B',bl:1}],dernier:'couture'},
-    {id:'ouvert',bl:1,repos:'repos2',sorts:{pierres:{poids:'moyen'},bras:{poids:'vif'},oeil:{poids:'moyen'},rayon:{poids:'lourd',seul:1}},
-      premier:'pierres',combo:{easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]},
+    {id:'ouvert',seconde:1,bl:1,repos:'repos2',sorts:{pierres:{poids:'moyen'},bras:{poids:'vif'},oeil:{poids:'moyen'},rayon:{poids:'lourd',seul:1}},
+      premier:'pierres',
       rages:[{id:'rage2',bl:2},{id:'rage2B',bl:2}],fin:'ultime'}]};
 TABLES[2]=P2T;
 const P3M={souffle:63.05,lanterne:62.75,prise:66.3,rage1:72.75,rage2:70.95,rage3:70.95,ultime:72.45},
@@ -10051,13 +10053,12 @@ const P3S={
   ultime:[['boit',1.1,1.1],['vent',1.3,1],['gronde',2.0,1],['elanG',3.8,.8],['lourd',5.55,1.2],['obsi',5.6,1],['murmure',6.9,1],['yeux',7.2,.9],['elanG',9.4,.8],['etoffe',11.65,1],['claque',11.82,1],['boit',12.25,1.2],
     ...apresM('ultime',[['claque',.1,1.2],['feu',.12,1.1],['surcharge',.4,1],['explose',.6,1], ['montee',.6,1],['rayon',1.6,1],['lourd',1.78,.95],['vent',1.8,1.3],['porte2',2.7,1.1],['onde6',2.8,1.2],['tour',3.25,1.1],['fracas',3.3,1.4],['bloc',3.6,1]])]};
 const restesP3=(et,id,i,bl)=>{const R=C6.PLANS[3].restes,L=[PLANS.un('roi',R.roi)];if(i===2)L.push(PLANS.un('armure',R.armure));if(i>0||bl>0)L.push(PLANS.un('verre',R.verre));if(i===2&&bl>0)L.push(PLANS.un('jour',R.jour));return L};
-const TAILLES3={easy:[[1],[1]],normal:[[1,2],[2,2,2,3]],hard:[[1,2],[2,2,2,3]]};
 TABLES[3]={sons:P3S,restes:restesP3,parties:[
-  {id:'selle',premier:'morsure',combo:TAILLES3,rages:['rage1'],facile:['rage1'],
+  {id:'selle',premier:'morsure',rages:['rage1'],facile:['rage1'],
     sorts:{morsure:{poids:'moyen'},souffle:{poids:'lourd',seul:1},plaques:{poids:'lourd',tient:1,seul:1},reconnait:{poids:'moyen'}}},
-  {id:'terre',bl:1,repos:'reposT',premier:'griffes',combo:{easy:[[1],[1]],normal:[[1,2],[1,2]],hard:[[1,2],[1,2]]},rages:[],
+  {id:'terre',bl:1,repos:'reposT',premier:'griffes',rages:[],
     sorts:{griffes:{poids:'vif'},tete:{poids:'moyen'},boit:{poids:'lourd',tient:1,seul:1}}},
-  {id:'monstre',repos:'reposM',premier:'griffesM',combo:TAILLES3,rages:['rage2','rage3'],facile:['rage2'],fin:'ultime',
+  {id:'monstre',seconde:1,repos:'reposM',premier:'griffesM',rages:['rage2','rage3'],facile:['rage2'],fin:'ultime',
     sorts:{griffesM:{poids:'moyen'},ailes:{poids:'moyen',tient:1},retenue:{poids:'moyen'},coeur:{poids:'lourd',tient:1,seul:1},lanterne:{poids:'lourd',seul:1},prise:{poids:'lourd',seul:1,dur:1,apres:1}}}]};
 SC[3]={
   entree:{n:11,d:10,nomD:[-312,-34],dit:[[5.8,9.4]],sons:[['ailes',1.2,.9],['gronde',4.4,1.15]]},

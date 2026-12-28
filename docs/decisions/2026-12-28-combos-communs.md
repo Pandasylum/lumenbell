@@ -27,5 +27,10 @@ Remplace « deux sorts au plus, suites de la planche » et les suites écrites d
 
 - Défaut déjà là, vu en images dans la partie 2 de l'Umbryn : après la nuée son corps, et après la masse son bras, sautent d'une image au départ du sort suivant.
 
-## Chapitres II à VI (pas encore appliqué)
-Ils passeront au tirage commun dans un second lot.
+## Chapitres II à VI (appliqué)
+Tirage commun `LB.combo.suite` partout ; les listes écrites (Voix, Ancien, Frères) et les tables de tailles sont retirées (remplace pour le C4 `2026-12-24-c4-combos.md`).
+- Trois sorts en Difficile après la rage 2 : la Sans-Fond (forme II), le cerf, le Grand Blanc avancé, C5 phase III partie 2, C6 phase II partie 2 et le Monstre.
+- Gardé : Facile des Frères, des reflets de la Sentinelle et du C4 phase III dans l'ordre écrit ; jamais deux tenirs (C5, C6) ; au C6 un sort « seul » conclut ; un leurre au plus à la Sentinelle, le renvoi jamais en tête.
+- Frères de givre : un sort en Facile (contre parfois deux). Jamais deux formes du même sort à la suite ; le mur ouvre le combo ou n'y est pas ; un coup dans le dos ne l'ouvre pas. La dalle cède devant un Frère sur deux.
+- Phare Noyé, partie II : le faisceau croisé et sa forme du Difficile jamais à la suite.
+- Rage des Frères : les combos pas encore armés sont retirés à la nouvelle taille.
