@@ -216,6 +216,12 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   const r=await ev(()=>[__t.LB.audio.sound,__t.LB.audio.music,(__t.LB.settings.toggle(true),(id=>+document.querySelector('#lbSet .hsrow[data-id="'+id+'"] input').value>0)('snd')),(id=>+document.querySelector('#lbSet .hsrow[data-id="'+id+'"] input').value>0)('mus')]);   // cases retirees : roue de reglages (LB.settings)
   ok(r.join()==='false,false,false,false',ch+' test : reglages relus apres rechargement ('+r+')');
   await ev(()=>{__t.LB.audio.setSound(true);__t.LB.audio.setMusic(true)});
+  // volume general : meme piece dans la roue, au-dessus de la Musique ; sur le master, donc sur la musique, les bruitages et les voix ; garde
+  const gv=()=>ev(()=>{const A=__t.LB.audio,i=document.querySelector('#lbSet .hsrow[data-id="gen"] input');return[A.genV,+A.master.gain.value.toFixed(3),+i.value,localStorage.getItem('lb-genv')].join()});
+  const v0=await gv();await ev(()=>{__t.LB.audio.ensure();const i=document.querySelector('#lbSet .hsrow[data-id="gen"] input');i.value=40;i.dispatchEvent(new Event('input',{bubbles:true}))});await sleep(100);const v1=await gv();
+  await p.reload();await sleep(500);await ev(()=>{__t.LB.audio.ensure();__t.LB.settings.toggle(true)});await sleep(100);const v2=await gv();
+  ok(/^100,.*,100,$/.test(v0)&&v1==='40,0.4,40,40'&&v2===v1&&await ev(()=>[...document.querySelectorAll('#lbSet .hsrow')].map(r=>r.dataset.id).join().includes('gen,mus,snd')),ch+' test : volume general '+[v0,v1,v2].join(' | '));
+  await ev(()=>{__t.LB.audio.setMasterLevel(100);__t.LB.settings.toggle(false)});
   // fichiers son, en fin de boucle (en tete, leur delai decalait le test du fondu musique du ch2) : son de test ajoute a la page (jamais integre au jeu), apres un geste
   await p.mouse.click(5,5);await sleep(300);
   await p.evaluate(b=>{__t.LB.audio.add('test-bip',b);__t.LB.audio.add('test-casse','AAAAAAAA')},BIP);await sleep(600);
