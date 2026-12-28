@@ -94,10 +94,11 @@ function criBouche(x,y,s,a){if(a<=0)return;a=clamp(a,0,1);const e=VO.ez(a);ctx.s
   /* le verre s'écarte : neuf lames autour du trou */
   for(let i=0;i<9;i++){const q=i/9*Math.PI*2+.25,r=(21+3*Math.sin(gt*38+i))*e;VS.lame(Math.cos(q)*r*1.05,4+Math.sin(q)*r*1.4,6+3*(i%3),q+.5*Math.sin(i*2.7)+.25*Math.sin(gt*30+i),i%2?.5:2.7,a,i%2?VS.lameVi():null)}
   /* la voix sort en lumière : un creux sombre aux bords fondus, un cœur clair, des cordes qui vibrent ; aucune découpe nette */
-  const w=1+.07*Math.sin(gt*47)+.04*Math.sin(gt*31);LB.matiere.lueur(ctx,0,3,44*e*w,'176,124,255',.55*a);
-  ctx.save();ctx.translate(0,3);ctx.scale(.62*e,e);LB.matiere.lueur(ctx,0,0,30*w,'11,2,24',.95*a);ctx.restore();
-  LB.matiere.lueur(ctx,0,7,17*e*w,'226,204,255',.62*a);
-  ctx.lineCap='round';ctx.strokeStyle=`rgba(246,238,255,${.7*a})`;ctx.lineWidth=1;for(let i=-1;i<2;i++){ctx.beginPath();ctx.moveTo(i*2.5*e,-13*e);ctx.quadraticCurveTo(i*5*e+Math.sin(gt*70+i)*4,3,i*3*e,20*e);ctx.stroke()}ctx.restore()}
+  const w=1+.07*Math.sin(gt*47)+.04*Math.sin(gt*31);LB.matiere.lueur(ctx,0,3,46*e*w,'176,124,255',.6*a);
+  /* la bouche ouverte : un creux sombre et net, aux courbes souples, sans pointe ni contour ; la voix l'éclaire du fond, les cordes vibrent */
+  const bx=10.5*e*w,hy=17*e*w,bouche=()=>{ctx.beginPath();ctx.moveTo(0,3-hy);ctx.bezierCurveTo(bx*1.15,3-hy*.85,bx*1.1,3+hy*.9,0,3+hy*1.15);ctx.bezierCurveTo(-bx*1.1,3+hy*.9,-bx*1.15,3-hy*.85,0,3-hy);ctx.closePath()};
+  bouche();ctx.fillStyle='#0b0218';ctx.fill();ctx.save();ctx.clip();LB.matiere.lueur(ctx,0,3+hy*.55,13*e,'176,124,255',.55*a);
+  ctx.lineCap='round';ctx.strokeStyle=`rgba(246,238,255,${.95*a})`;ctx.lineWidth=1.1;for(let i=-1;i<2;i++){ctx.beginPath();ctx.moveTo(i*2.5,3-hy);ctx.quadraticCurveTo(i*5+Math.sin(gt*70+i)*4,3,i*3,3+hy*1.15);ctx.stroke()}ctx.restore();ctx.restore()}
 function criDraw(th){if(gt>=th.ti+.4)return;const w=th.w,E=criEtat(w),vp=voicePos(w);let o,sA,sL,sB;
   if(w===0){const P=VA.pose(0,0,0,false);o=[vp.x+P.x,vp.y-96+P.y];sA=1.2+th.big*.5;sL=1+th.big*.6;sB=1.1+.5*th.big}else{o=[vp.x,vp.y+E.gonf*16-96*(VK[w]||1)*criSc(E)];sA=sL=sB=.7}
   {const v=voVu(w,'vis');if(v)o=[v.x,v.y]}
