@@ -51,6 +51,7 @@ js/33-anneau.js
 js/33-chaine.js
 js/33-tour5.js
 js/33-lointains.js
+js/33-visage.js
 js/34-menu-scene.js
 js/35-charte.js
 js/36-ecran.js
