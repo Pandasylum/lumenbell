@@ -239,6 +239,16 @@
   }
  },
  "neuves": {
+  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js#colonne": {
+   "date": "2026-12-27",
+   "mots": "tout ce qui est proposé est parfait",
+   "decision": "docs/decisions/2026-12-27-c1-fonderie.md"
+  },
+  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js#brasier": {
+   "date": "2026-12-27",
+   "mots": "tout ce qui est proposé est parfait",
+   "decision": "docs/decisions/2026-12-27-c1-fonderie.md"
+  },
   "site/src/js/09-hub-septieme.js#tour7": {
    "date": "2026-12-25",
    "mots": "début un peu plus rapide je pense, mais !!! parft !!!",
@@ -300,11 +310,6 @@
    "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
   },
   "chapters/ch1-ember-bridge/src/js/22-p1-pierres.js#tour": {
-   "date": "2026-12-27",
-   "mots": "très bien",
-   "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
-  },
-  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js#colonnes": {
    "date": "2026-12-27",
    "mots": "très bien",
    "decision": "docs/decisions/2026-12-27-c1-pont-menu-intro.md"
@@ -521,6 +526,7 @@
   "pause": "",
   "pc": "interne",
   "perfSeries": "",
+  "phare": "ch3 ch4 ch5 ch6 ch7",
   "phases": "interne",
   "pierre": "ch2 ch3 ch4 ch5 ch6 ch7",
   "plein": "ch1 ch2 ch3 ch4 ch5",
@@ -528,6 +534,7 @@
   "quality": "",
   "rageHp": "",
   "rageState": "ch1",
+  "recif": "ch3 ch4 ch5 ch6 ch7",
   "recup": "",
   "repit": "ch1 ch2 ch3 ch5 ch6 ch7",
   "repitLourd": "ch1 ch2 ch3 ch5 ch6 ch7",
@@ -1041,10 +1048,10 @@
   }
  },
  "feu": {
+  "chapters/ch1-ember-bridge/src/js/80-cine-intro.js": 4,
   "chapters/ch1-ember-bridge/src/js/10-effects.js": 1,
   "chapters/ch1-ember-bridge/src/js/21-decor-kit.js": 1,
   "chapters/ch1-ember-bridge/src/js/27-casse.js": 1,
-  "chapters/ch1-ember-bridge/src/js/36-p2-decor.js": 5,
   "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
   "chapters/ch1-ember-bridge/src/js/39-p2-sortie.js": 1,
   "chapters/ch1-ember-bridge/src/js/47-p3-contres.js": 2,

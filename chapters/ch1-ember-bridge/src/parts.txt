@@ -31,6 +31,7 @@ js/29-p1-saut.js
 js/29-marques.js
 js/29-contres-pont.js
 js/30-p2-logic.js
+js/35-p2-pierres.js
 js/36-p2-decor.js
 js/38-p2-render.js
 js/39-contre-fonte.js
@@ -60,6 +61,7 @@ js/64-music.js
 js/70-texts.js
 js/72-boot.js
 js/78-cine-kit.js
+js/80-cine-vallee.js
 js/80-cine-mains.js
 js/80-cine-intro.js
 js/86-outro-braises.js

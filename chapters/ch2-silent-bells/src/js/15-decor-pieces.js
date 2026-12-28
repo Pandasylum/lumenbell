@@ -55,25 +55,7 @@ DK.crete=(c,x0,x1,base,amp,seed,cols,s,bas)=>{const r=rn(seed*7+3),pied=Math.min
   c.globalAlpha=.5;for(let i=0;i<L.length-1;i++)if((L[i+1][1]-L[i][1])*s>.2)line(c,[L[i],L[i+1]],cols[3],.8);c.restore()};
 /* un récif : des blocs qui se pressent, taillés en pans dont la clarté suit leur pente ; strates, fêlures, éboulis, pied mouillé. (x, y) milieu du pied, w demi-largeur, h hauteur, s côté du jour ;
    sec : hors de l'eau ; crete : points du haut imposés, pour un rocher qui porte une tour */
-DK.recif=(c,x,y,w,h,seed,pal,lis,s,sec,crete,petit)=>{const r=rn(seed*31+11),nb=petit?1:3+(w>50)+(w>110)+(w>180),BL=[],c0=.34+.3*r();
-  for(let k=0;k<nb;k++){const d=k?((k%2?1:-1)*(k+1>>1)*(.62/nb)+(r()-.5)*.08):0;BL.push([cl(c0+d),(k?.5:.72)/Math.sqrt(nb)*(.75+.5*r()),k?(.86-.2*(k+1>>1))*(.72+.45*r()):1.06,.1+.3*r(),(r()-.5)*.5])}
-  const I=u=>{const X=x-w+2*w*u;for(let i=1;i<crete.length;i++)if(X<=crete[i][0]){const a=crete[i-1],b=crete[i];return y-lp(a[1],b[1],(X-a[0])/(b[0]-a[0]||1))}return 0},
-   top=u=>{if(crete)return Math.max(0,I(u));let m=0;for(const [k,l,q,a,p] of BL){const d=(u-k)/l,e=Math.abs(d);if(e<1)m=Math.max(m,q*(e<a?1-p*d*.6:(1-p*d*.6)*Math.pow(1-(e-a)/(1-a),.72)))}return h*m*Math.pow(Math.sin(Math.PI*cl(u)),.42)};
-  const cel=Math.max(4.5,Math.min(17,4+h*.1+w*.035)),N=Math.max(5,Math.min(34,Math.round(2*w/cel))),M=Math.max(2,Math.min(9,Math.round(h/cel*.8))),G=[];
-  for(let i=0;i<=N;i++){const u=i===0||i===N?i/N:(i+(r()-.5)*.62)/N,H=top(u)*(i===0||i===N?1:.93+.14*r()),Q=[];for(let j=0;j<=M;j++){const v=Math.pow(j/M,.86),J=j===0||j===M?0:1;Q.push([x-w+2*w*u+J*(r()-.5)*cel*.8,y-H*(1-v)+(j===M?1.5:0)+J*(r()-.5)*Math.min(cel*.7,H/M),v*h*.55+(r()-.5)*cel*1.25+Math.sin(u*nb*6.3+seed)*cel*.55])}G.push(Q)}
-  c.save();const F=pp([...G.map(q=>q[0]),[x+w,y+1.5],[x-w,y+1.5]]);c.fillStyle=ton(pal,.2);c.fill(F);c.clip(F);
-  const V=[s*.66,-.62,.42],T=(a,b,d)=>{const p=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],q=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];let n=[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];const l=Math.hypot(...n)||1,g=n[2]<0?-1/l:1/l,k=(n[0]*V[0]+n[1]*V[1]+n[2]*V[2])*g,b_=((a[1]+b[1]+d[1])/3-(y-h))/h,col=ton(pal,cl(.07+.86*Math.pow(cl(k*.62+.4),1.75)*(1-.42*cl(b_))+(r()-.5)*.07));c.fillStyle=c.strokeStyle=col;c.lineWidth=.7;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.closePath();c.fill();c.stroke()};
-  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=G[i][j],b=G[i+1][j],d=G[i+1][j+1],e=G[i][j+1];if(r()<.5){T(a,b,d);T(a,d,e)}else{T(a,b,e);T(b,d,e)}}
-  /* la matière : touches dans le sens des blocs, strates usées, fêlures qui suivent les pans, éclats */
-  const nuit=a=>'rgba(3,11,17,'+a+')',lit=a=>'rgba('+lis+','+a+')',ec=crete?.6:Math.max(.6,Math.min(1.2,h/60));
-  if(!petit){B(c,null,[x-w,y-h,2*w,h],Math.round(w*.5),nuit(.2),seed+2,1.2*s,h*.16+3,2.2*ec);B(c,null,[x-w,y-h,2*w,h],Math.round(w*.34),lit(.09),seed+4,1.2*s,h*.13+3,1.6*ec);
-   for(let k=0;k<w/14;k++){const i=1+r()*(N-3)|0,j=1+r()*(M-1)|0,n=Math.min(N,i+1+(r()*3|0)),A=[];for(let q=i;q<=n;q++)A.push([G[q][j][0],G[q][j][1]]);line(c,A,nuit(.5),1.1*ec);line(c,A.map(p=>[p[0]+.3,p[1]+1.1*ec]),lit(.2),.7*ec)}
-   for(let k=0;k<w/22;k++){const i=1+r()*(N-1)|0,n=Math.min(M,2+(r()*M|0)),A=[];for(let q=0;q<=n;q++)A.push([G[i][q][0]+(q?(r()-.5)*2:0),G[i][q][1]]);line(c,A,nuit(.6),1.2*ec);line(c,A.map(p=>[p[0]+s*1.1*ec,p[1]]),lit(.2),.7*ec)}
-   c.fillStyle=nuit(.32);for(let k=0;k<w*h/90;k++)c.fillRect(x-w+2*w*r(),y-h*r(),.8+r(),.7+.6*r());c.fillStyle=lit(.16);for(let k=0;k<w*h/150;k++)c.fillRect(x-w+2*w*r(),y-h*r(),.8+r(),.7)}
-  if(!sec){/* le pied que la mer mouille : noir, puis des algues, puis la laisse de sel */const m=Math.min(h*.34,20);c.fillStyle=lg(c,0,y-m,0,y,[[0,'rgba(2,14,20,0)'],[.35,'rgba(2,14,20,.42)'],[1,'rgba(2,12,18,.72)']]);c.fillRect(x-w,y-m,2*w,m+2);if(!petit)for(let k=0;k<w*.5;k++){const X=x-w+2*w*r(),Y=y-m*(.1+.6*r());c.fillStyle='rgba(38,112,94,'+(.12+.24*r())+')';c.beginPath();c.ellipse(X,Y,1.5+3*r(),.8+1.3*r(),0,0,TAU);c.fill();if(k%3===0)line(c,[[X,Y-m*.5],[X+3+5*r(),Y-m*.5-r()]],lit(.12+.16*r()),.7)}}
-  c.restore();
-  /* le jour accroche l'arête par endroits seulement */for(let i=0;i<N;i++){const a=G[i][0],b=G[i+1][0],k=(b[1]-a[1])*s/(b[0]-a[0]);if(k>-.45&&r()<.72)line(c,[[a[0],a[1]+.5],[lp(a[0],b[0],.55+.45*r()),lp(a[1],b[1],.8)+.5]],lit(.28+.42*cl(k+.4)),(.7+.6*r())*ec)}
-  if(!petit&&!crete&&w>24)for(let k=0;k<3+w/40;k++){const g=k%2?1:-1,q=(3+r()*.09*w)*(.7+.6*r()),X=x+g*w*(.72+.34*r());DK.recif(c,X,y+1+r()*2,q,q*(.7+.5*r()),seed*5+k,pal,lis,s,sec,null,1)}};
+DK.recif=LB.recif;   /* le récif commun, shared/js/33-phare.js */
 /* ---------- la grande épave dans l'eau : ligne d'eau en y 0, longueur ~270, arrière à gauche, brisée à droite (membrures à nu), deux mâts ----------
    o = {pal bois [ombre, moyen, clair], lis, s côté de la lumière, voile [ombre, moyen, clair]} */
 DK.navire=(c,o)=>{const r=rn(o.seed||5),pal=o.pal,s=o.s||1,K=DK.trousse(pal),nu=a=>'rgba(3,11,17,'+a+')',lit=a=>'rgba('+o.lis+','+a+')',f=DK.fut,esq=(x,y,a,w,sd,l)=>DK.esquilles(c,pal,x,y,a,w,sd,s,l);c.save();c.lineCap='round';c.lineJoin='round';
