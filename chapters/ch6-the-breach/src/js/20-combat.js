@@ -45,11 +45,13 @@ function tour(){const F=S.f,T=F.T,fin=!!T.fin,n=LB.rageState.check(S,seuils(),fi
 const rageDe=(T,r)=>{const x=T.rages[r-1];return x.id?x:{id:x,bl:r}};
 const crie=()=>{son('rage');TF.rage();secoue(CHOC.rage)};
 const tire=L=>L[Math.floor(Math.random()*L.length)];
-function combo(){const F=S.f,T=F.T,ap=S.rageN>0?1:0,N=tire(T.combo[S.dk][ap]);if(!F.n&&T.premier){F.n++;return[F.der=T.premier]}F.n++;
-  const dispo=Object.keys(T.sorts).filter(k=>{const s=T.sorts[k];return(!s.dur||S.dk==='hard')&&(!s.apres||ap)&&k!==F.der}),L=[];
-  /* le dernier d'abord : lui seul peut porter son contre dans le geste */
-  const pool=dispo.slice();L.unshift(T.dernier&&LB.rageState.isFinal(S,true)?T.dernier:tire(pool));while(L.length<N){const q=pool.filter(k=>!L.includes(k)&&!T.sorts[k].seul&&!(T.sorts[k].tient&&L.some(x=>T.sorts[x].tient)));if(!q.length)break;L.unshift(tire(q))}
-  F.der=L[L.length-1];return L}
+function combo(){const F=S.f,T=F.T,ap=S.rageN>0?1:0,mem=S.tir;if(!F.n&&T.premier){F.n++;return[mem.der=T.premier]}F.n++;
+  const ids=Object.keys(T.sorts).filter(k=>{const s=T.sorts[k];return(!s.dur||S.dk==='hard')&&(!s.apres||ap)}),tient=k=>T.sorts[k].tient,
+    o={fin:k=>T.sorts[k].seul,va:(L,k)=>!(tient(k)&&L.some(tient))};   /* un sort « seul » porte son contre dans le geste : il conclut ; jamais deux sorts à tenir */
+  if(!(T.dernier&&LB.rageState.isFinal(S,true)))return LB.combo.suite(mem,ids,S.dk,S.rageN,T.seconde,o);
+  /* le dernier PV : le sort « dernier » conclut, précédé du reste du tirage */
+  const d=T.dernier,n=mem.der?LB.combo.taille(S.dk,S.rageN,T.seconde):1,avant=ids.filter(k=>k!==d&&!T.sorts[k].seul&&!(tient(d)&&tient(k)));
+  const L=(n>1?LB.combo.tire(avant,n-1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o)):[]).concat(d);mem.der=d;return L}
 function lance(id){const F=S.f;F.id=id;plan(id,F.grand?0:COMBAT.signe);for(const g of F.G)if(g.k==='tap'||g.k==='saut')F.vises++}
 /* ---------- juger ---------- */
 const dernier=()=>!S.f.file.length;
@@ -58,7 +60,7 @@ const tenus=()=>{const F=S.f;return F&&F.G?F.G.filter(g=>g.k==='tenir').map(g=>g
 function reussi(g,parf){const F=S.f,p=F.p;g.res='ok';F.ok++;if(parf)F.parf++;p.beats.push(g.k==='tenir'?Object.assign({},g.b,{from:Math.max(g.a-.3,g.leve-F.t0)}):g.b)}
 function rateC(g,v){const F=S.f,t=hor(),y=F.G.find(x=>!x.res&&x!==g&&x.t>t&&x.k!=='ouv');g.res='rate';g.fin=t;if(g.rel&&F.p.chute==null){F.p.chute=t-LB.TENIR_T.boule+.03;F.p.sans=true}/* sans dôme : c'est déjà sur lui */F.rate=true;if(g.k==='tenir')F.p.perdu=true;LB.parfait.fin();LB.hero.hurt(S.pl,y?(y.a||y.from||y.t)-t:99);S.held=false;S.hp--;S.hits++;S.hurtT=gt;F.dos=v||0;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');LB.feats.spoil('s-'+F.id);vies();if(S.hp<=0)meurt()}
 function juger(){const F=S.f,t=hor(),pl=S.pl;
-  const x=suivant();if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
+  const x=suivant();if(S.held&&x&&x.k==='tenir'&&gt>=F.t0/* pas avant que son sort commence */)LB.tenir.leve(S.dome,gt),x.leve=x.leve||gt;
   for(const h of LB.tenir.pas(S.dome,tenus(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.rel?'release':true);son('arret');reussi(g,false);if(g.rel){F.cast=gt;F.p.lache=t}}else{rateC(g);if(S.mode!=='play')return}}
   if(S.held&&S.dome.brise===gt)S.held=false;
   for(const g of F.G){if(g.res)continue;
@@ -150,6 +152,6 @@ const HEROS={dome(c,x,y){const F=S.f,V=F.p&&F.p.vif,M=V&&F.G?F.G.find(g=>g.k==='
     if(gt-F.cast<.55){v.pose='cast';v.k=1-doux((gt-F.cast-.3)/.25);return v}
     if(S.dome.t0!=null&&gt-S.dome.t0>=.06){v.pose='hold';return v}
     if(pl.s==='act'&&pl.g!=='dodge'){v.pose='block';v.k=Math.min(1,pl.t/LB.WATCHER_T.raise);v.bl=pl.t;v.act=LB.hero.dur('block').act;v.ba=1}
-    const s=LB.saut(gt-F.saut,T[1],T[2]);if(s){v.o.saut=s;v.saut=s.y}
+    const s=LB.saut(gt-F.saut,LB.saut.duree(),T[2]);if(s){v.o.saut=s;v.saut=s.y}
     return v}};
 const puissance=(L,t)=>{let q=0;for(const a of L)if(t>=a&&t<a+.24)q=Math.max(q,1-doux((t-a)/.24));return q};

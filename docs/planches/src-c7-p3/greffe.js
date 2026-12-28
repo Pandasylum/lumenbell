@@ -167,12 +167,12 @@ const greffeM=(c,u,X)=>{if(u<.22)return;const F=X.F,p=GB(Math.min(u,MS.tp)),g=X.
  /* trois anneaux entre la boule et le poignet, puis le bras : elle est au bout de lui, rien ne pend */const D_=MP.r*gr+2.6*MP.pas*lp(.2,1,m),M=[C[0]+Cs(b)*D_,C[1]+Sn(b)*D_],Z=.62,h={x:M[0]-Cs(b)*130*Z,y:M[1]-Sn(b)*130*Z,a:b+PI,z:Z,m},
  o={s:1,q:1,C,rot:p.rot+.05*Sn(X.t*2.6)*p.o,gr,fl:[0,0],sw:0},{R,n}=posM(M,F,o,X.t),K=R.length,V=g!=null?j=>g-.05-.55*Math.pow(j/K,.8):()=>-1,ang=j=>{const a=R[Math.max(0,j-1)]||R[j],b=R[Math.min(K-1,j+1)]||R[j];return Math.atan2(b[1]-a[1],b[0]-a[0])},zr=1.12*lp(.6,1,m);
  if(part<.5)ombreB(c,C[0],C[1],76*(g!=null?1-w(g,0,.4):1),m);
- if(g==null||g<.6)MUE.membre(c,al,F,z=>US_.umb(()=>{const Q=mainB(z,h,F,{la:206,lb:170,l:25,e:13,pli:34,doigts:m<.92?1:0,Z:i=>[C[0]+Cs(b+PI*.72+i*.62)*MP.r*gr*.9,C[1]+Sn(b+PI*.72+i*.62)*MP.r*gr*.9]});
+ /* rentré, le bras s'efface en quelques images au lieu de disparaître d'un coup */const reste=1-sm(w(part,.25,PASSE));c.save();c.globalAlpha*=reste;if(g==null||g<.6)MUE.membre(c,al,F,z=>US_.umb(()=>{const Q=mainB(z,h,F,{la:206,lb:170,l:25,e:13,pli:34,doigts:m<.92?1:0,Z:i=>[C[0]+Cs(b+PI*.72+i*.62)*MP.r*gr*.9,C[1]+Sn(b+PI*.72+i*.62)*MP.r*gr*.9]});
   if(m>.12)calq(z,sm(cl((m-.12)/.4)),z=>{/* les pattes, dressées en pics */for(let j=K-1;j>0;j--){const P=R[j];if(!P||V(j)>=0)continue;const a=ang(j),dr=j<n&&j>n-9;if(j<n&&!dr)continue;z.save();z.translate(...P);z.rotate(a);for(const s of [-1,1])patte(z,s,((dr?30:15)+(dr?6*HZ(j,2621):0))*sm(cl((m-.3)/.6)),.12*Sn(X.t*11-j*.9+(s>0?1.6:0)),.33);z.restore()}
    for(let j=K-1;j>0;j--)if(R[j]&&V(j)<0)segment(z,R[j],ang(j),j,{z:zr,br:.9});
    if(R[0]&&V(0)<0)teteM(z,[lp(R[0][0],C[0],op),lp(R[0][1],C[1],op)],op>.02?ang(0)*(1-op)+.05*op:ang(0),{z:(1.05+.42*op)*lp(.6,1,m),o:.3+.7*op+.15*Sn(X.t*5)*op,oe:.45+.55*op,br:.95,t:X.t})});
   /* le premier anneau sort de la peau du poignet : elle le recouvre encore */MUE.fond(z,Q.S,F.s.voile||0)}));
- else rendB(c,F,g-.6,.8,h);
+ else rendB(c,F,g-.6,.8,h);c.restore();
  if(g!=null)for(let j=K-1;j>=0;j--)if(V(j)>=0&&R[j]&&V(j)<2.2)US_.umb(()=>casseM(c,R[j],ang(j),j,V(j),X.t));
  if(op>.1&&u<MS.tp+.1)ouvertO(c,u,C,MS.op,MS.tp,MS.tp+.1);if(u>=MS.tp&&!X.manque)perce2(c,u,MS.tp,C,X.t,0,0)};
 const masseN=S_({...masse2,um:mue(()=>masseN,recule(masse2,{ox:u=>lp(-26,36,sm(w(u,MS.T-.1,MS.T+.3))),tx:u=>lp(6,86,sm(w(u,MS.T-.1,MS.T+.3))),ty:80},MS.tp+1.9,MS.tp+2.9),.22,1.496,1.78),marque(c,u,X){X.S=masseN;X.F._at=1;greffeM(c,u,X)}});

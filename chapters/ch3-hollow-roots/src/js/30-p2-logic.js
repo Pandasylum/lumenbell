@@ -4,7 +4,8 @@
 Object.assign(SPELLS,{
   marcheur(dk){const c=P2.marcheur,o=[];for(let i=0;i<c.n[dk];i++){const h=c.hid[dk].includes(i);o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:P2.gap*(i+1),lead:P2.walk,i})}return{th:o,kind:'vill',cn:'liens'}},
   vfinal(dk){return{th:[{k:'vill',g:'rel',dt:P2.gap,lead:P2.walk,i:0}],kind:'vill',cn:'onde'}},
-  fouet(dk){const c=P2.fouet;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
+  fouet(dk,fin){   /* fin : ce fouet perd un coup au dernier assaut (8 au plus en Normal : les deux ; 10 en Difficile : le premier) */
+    const c=P2.fouet;return{th:c.hit.slice(0,fin?2:c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
   racine(dk){const c=P2.racine;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'racine',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'pluie'}},
   /* Boule : la chaîne traverse (tenir jusqu'à la fin du passage), rappelée vers le haut, relancée au ras du sol : on relâche à l'impact comme pour un villageois. Difficile : Relâche piégée, un tap à trap entre les deux */
   boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));c.contact.forEach((t,j)=>o.push({k:'ball',g:'rel',dt:t,lead:t,j,vtx:1,from:t-c.tenue[dk],sig:TENIR.sig}));
@@ -20,7 +21,7 @@ function passStep(th){if(S.held&&gt>th.ti-th.w)th.vu=1;const pa=th.ti-th.w,lim=p
   /* la charge du cerf : ratée, le coup arrive avec les bois ; lâchée, le dôme se brise tout de suite ; prise trop tard, il cède au choc */
   if(S.ph===3&&(th.fi||!S.held||S.pressT>lim)){if(!th.fi){th.fi=gt;if(th.vu&&!S.held)briseC3(th.ser)}if(gt<th.ti)return;if(S.held){S.held=false;$('ward').classList.remove('down');briseC3(th.ser)}th.choc=1;missTh(th);return}
   if(!S.held||S.pressT>lim){th.res='miss';th.mT=gt;hurt(th);return}
-  if(gt>=th.ti){th.res='ok';th.okT=gt;S.fb={t0:gt,perfect:false,dome:1}}}
+  if(gt>=th.ti){th.res='ok';th.okT=S.fat0=gt;S.fb={t0:gt,perfect:false,dome:1}}}
 /* le tour du chef (phase II) : rage, dernier assaut ou série tirée au hasard */
 function turn2(){
   const n=LB.rageState.check(S,thrKeys(),true);

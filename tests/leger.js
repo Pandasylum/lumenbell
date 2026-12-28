@@ -4,7 +4,10 @@
 // Jamais sautés : les textes (fillText, strokeText), les mesures, les calques hors écran, et drawImage d'un calque de taille 0 (il lève son erreur).
 // leger(ctx,{calques:false}) : les calques hors écran non plus, sauf ceux que le jeu relit (willReadFrequently). Pour les tests qui ne lisent que des textes.
 // Le rendu lui-même est couvert par smoke.js, calques.js et cine.js, en temps réel : ne pas utiliser leger pour eux.
-module.exports=(ctx,o={})=>ctx.addInitScript(calques=>{
+// leger(ctx,{rien:true}) : rien n'est jamais peint sur les canvas affichés (les calques hors écran le sont, sauf avec calques:false, qui ne garde que ceux que le jeu relit) : pour un test qui ne cherche que les erreurs de script.
+module.exports=(ctx,o={})=>o.rien?ctx.addInitScript(calques=>{const P=CanvasRenderingContext2D.prototype,relus=new WeakMap(),lu=x=>{let r=relus.get(x);if(r===undefined)relus.set(x,r=!!x.getContextAttributes().willReadFrequently);return r};
+  for(const f of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText','strokeText']){const vrai=P[f];
+    P[f]=function(...a){const i=a[0];if(!this.canvas.isConnected&&(calques||lu(this))||(f==='drawImage'&&(!i||i.tagName==='CANVAS'&&!(i.width&&i.height))))return vrai.apply(this,a)}}},o.calques!==false):ctx.addInitScript(calques=>{
   let saute=true,k=0;setInterval(()=>{saute=(k=(k+1)%10)!==0},100);
   const P=CanvasRenderingContext2D.prototype,relus=new WeakMap(),lu=x=>{let r=relus.get(x);if(r===undefined)relus.set(x,r=!!x.getContextAttributes().willReadFrequently);return r};
   for(const f of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage']){const o=P[f];

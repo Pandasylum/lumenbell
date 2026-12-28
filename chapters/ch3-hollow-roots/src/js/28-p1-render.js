@@ -321,7 +321,7 @@ function heroPose(t){const p=S.pl;
       rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2),anim:tir(u,TIR.p12)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
   const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
-  if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/REL.min,0,1),full:t-S.pressT-REL.min<=FAT()-REL.min||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-REL.min:-1};   /* charge active REL.charge s (sans limite pendant l'apprentissage) */   /* la charge : le dôme monte dès qu'on maintient, plein à holdMin */
+  if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/REL.min,0,1),full:t-ft0()<=FAT()||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-REL.min:-1};   /* charge active REL.charge s (sans limite pendant l'apprentissage) */   /* la charge : le dôme monte dès qu'on maintient, plein à holdMin */
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
   return{pose:'idle',o:{}}}
@@ -354,7 +354,7 @@ function drawHero(t){if(LB.prep.actif())return[HXF+60,HYF-200];   /* préparatio
   if(S.mode==='play'&&LB.help.on())LB.drawRecoveryBar(X,HXF,HYF,S.pl);   /* barre de récupération sous les pieds, repère d'aide commun (comme au C2) */
   /* tenir : le dôme se charge ; la charge éteinte (relâcher ne repousse plus), il tremble en ambre et s'estompe, pour qu'on voie qu'il faut relâcher */
   const brk=S.crush&&t>=S.crush.t0&&t-S.crush.t0<.9;   /* dôme qui casse : c'est lui qui se brise (LB.domeCrush), il n'est plus dessiné en entier */
-  if(p.dome&&!brk){const lim=FAT(),exp=S.held&&t-S.pressT>lim&&!S.th.some(th=>th.learn&&!th.res);
+  if(p.dome&&!brk){const lim=FAT(),exp=S.held&&t-ft0()>lim&&!S.th.some(th=>th.learn&&!th.res);
     LB.drawDome(X,HXF,HYF,{a:exp?.5:p.dome,warn:exp||S.held&&S.amb,t});if(p.full>=0&&!exp)charged(t,p.full,r?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200])}
   heroFeedback(t);
   return r&&r.lx!=null?[HXF+(p.dx||0)+r.lx*HS,HYF+r.ly*HS]:[HXF+60,HYF-200]}

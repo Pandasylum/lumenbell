@@ -14,7 +14,7 @@ function entre(ph,garde,part){const avant=S;S=Object.assign(neuf(avant.key,ph),{
 function finEntree(){if(S.film){const f=S.film;S.t0=Math.min(S.t0,gt-f.len);const q=f.cam(f.len);if(q)S.cam0=[gt,q];S.film=null}S.mode='card'}
 function carteEntree(){const T=TXT[S.ph];LB.scene.fin();finEntree();if(S.d.trial){commenceCombat();return}montre({eye:T.eye(),title:T.boss(),desc:T.entree(),go:_('Start','Commencer'),onGo:commenceCombat})}
 function commenceCombat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;vies()}
-function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={eye:_('Defeat','Défaite')+' · '+T.eye(),title:nomBoss(),desc:S.ph===3&&S.part===2?T.mort2():T.mort(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
+function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={defaite:true,eye:_('Defeat','Défaite')+' · '+T.eye(),title:nomBoss(),desc:S.ph===3&&S.part===2?T.mort2():T.mort(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
 const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','Phase II terminée'),_('Phase III cleared','Phase III terminée')][n-1];
@@ -26,7 +26,8 @@ function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,
     table:[[_('Time','Temps'),duree(S.runT)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),duree(mieux?S.runT:r),true]]})}
-function reessaie(){if(S.d.trial)return commence(S.key,true);entre(S.ph,null,S.part);LB.scene.coupe();finEntree();commenceCombat()}
+function relance(part){entre(S.ph,null,part);LB.scene.coupe();finEntree();commenceCombat()}
+function reessaie(){if(S.d.trial)return commence(S.key,true);relance()}   /* après une défaite : toujours la partie 1 */
 function menu(){const reprend=S.mode==='play'||!!carte;if(S.mode==='play')S.paused=true;if(!reprend)S.mode='menu';LB.card.hide();LB.pause.hide();LB.menu.show(reprend)}
 /* pause du jeu ; le nom pause est celui du rythme des sorts (17-rythme.js) */
 function suspend(p){if(S.mode!=='play')return;S.paused=p;if(p){relache();LB.pause.show()}else LB.pause.hide()}

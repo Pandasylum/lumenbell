@@ -29,7 +29,8 @@ const SPELLS={
 };
 /* ---------- planification d'une série : sorts mis bout à bout sur la grille, plancher et garde-fou respectés (jamais d'impact supprimé) ---------- */
 function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P1.guard.hard:P1.guard.normal,items=[];let prev=null,minSp=1e9;
-  for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&nm==='roses');sp.nm=nm;
+  let fouets=0;
+  for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'&&(dk!=='hard'||!fouets++)));sp.nm=nm;
     const first=Math.min(...sp.th.map(x=>x.dt-(S.ph===3&&x.g==='pass'?x.w:0))),last=Math.max(...sp.th.map(x=>x.dt));let start=0;
     if(prev){const vv=prev.kind==='vill'&&sp.kind==='vill',mixed=(prev.kind==='vill')!==(sp.kind==='vill');
       start=Math.max(prev.start,ceilG(prev.last+(vv?P1.gap:Math.max(fl,mixed?gd:0))-first))}
@@ -51,10 +52,10 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   if(S.ph===3)for(const sp of items)(S.sps=S.sps||[]).push({nm:sp.nm,st:base+sp.start,ser});   /* phase III : chaque sort est une scène dessinée depuis son départ (48-p3-fx.js) */
   return ser}
 const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
-/* une série comme au C2 : taille tirée dans P1.combo[dk][étape], puis autant de sorts différents tirés au hasard (comboOf du C2) */
-function comboSeries(){const Z=PHs(),C=Z.combo[S.dk],st=Math.min(stageOf(),C.length-1),sz=C[st],n=sz[Math.floor(Math.random()*sz.length)];
+/* une série : taille et sorts du tirage commun (LB.combo) */
+function comboSeries(){const Z=PHs();
   S.sn=(S.sn||0)+1;const pool=Z.pool.filter(nm=>nm!=='cortege'||S.sn>=P1.cortegeFrom);
-  return plan(pool.map(nm=>[Math.random(),nm]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]),gt)}
+  return plan(LB.combo.suite(S.tir,pool,S.dk,S.rageN,S.ph===3&&S.part===2),gt)}
 const learning=()=>S.ph===1&&!S.d.trial&&!S.learnTh&&!!P1.learn.on[S.dk]&&!LB.lecon.faite();
 /* ---------- impacts ---------- */
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
@@ -72,7 +73,7 @@ function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
-function okTh(th,perfect){th.res='ok';th.okT=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
+function okTh(th,perfect){th.res='ok';th.okT=gt;S.fat0=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
   th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}
   LB.parfait.arret(hx+16+GUARD_FX.r,HY-80,HY+4,!!perfect,(th.ser.np||0)===th.ser.ns);   /* parfait et critique lisibles (commun : LB.parfait), au point d'impact de la parade */   /* parfait : le contre de la série fait 2 (LB.hitDmg) */
@@ -167,8 +168,8 @@ function update(dt){
   if(S.mode==='dead'){if(gt-S.deadT>LB.CHUTE_T.ecran&&!S.deadShown){S.deadShown=true;deathCard()}return}
   S.runT+=dt;   /* temps de la run (tableau de l'Épreuve) : seulement le combat, pas les cartes ni les cinématiques */
   LB.hero.step(S.pl,dt,{gesture:'block'});if(S.choc&&gt>=S.choc.t){const h=S.choc.th;S.choc=null;hurt(h);if(S.mode!=='play')return}
-  if(S.held)S.amb=gt-S.pressT>TENIR.ambre*FAT()&&!S.th.some(th=>th.learn&&!th.res);   /* la fatigue prévient : le dôme passe à l'ambre */
-  if(S.held&&gt-S.pressT>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;briseC3(S.ser);$('ward').classList.remove('down');
+  if(S.held)S.amb=gt-ft0()>TENIR.ambre*FAT()&&!S.th.some(th=>th.learn&&!th.res);   /* la fatigue prévient : le dôme passe à l'ambre */
+  if(S.held&&gt-ft0()>FAT()&&!S.th.some(th=>th.learn&&!th.res)){S.tired=true;S.held=false;briseC3(S.ser);$('ward').classList.remove('down');
     if(S.ph>1){const v=S.th.find(h=>!h.res&&h.g==='rel'&&h.vx!=null);if(v)romptC3(v)}}   /* tenue maximale continue : la garde cède, il faut relâcher ; un vortex cède avec elle */
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   /* vortex du tenir (phase III, et boule du chef) : il naît sur le premier tenir en attente, dès que la tenue est chargée (LB.HERO_T.release.min) et que le sort appelle la tenue (th.hs) ; jamais sans maintien */

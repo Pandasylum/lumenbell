@@ -16,7 +16,8 @@ const D3T={
   chute:.2,
   tombe:[.9,1.55,2.3],
   vise:{tete:[-20,-20],flanc:[-70,-170],epaule:[-90,-206],hanche:[30,-90],dos:[40,-190]}};   /* où le coup porte, compté de sa tête ou de son corps */
-/* un seul bras de bête par enchaînement ; le Dragon seulement si sa tour a été sacrifiée (LB.choixVharos). Un seul sort par tour en Facile, deux au plus en Normal. En Difficile, juste après sa première rage (dur) : trois sorts d'affilée, puis sa plume et ses fils qui nous entourent */
-const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',suites:[['nuee2','ancreN'],['mainB2','dragonN'],['nuee2','plumeN']],dur:[['masseN','mainB2','tetes2'],['plumeN','cer2']],deux:.5};
+/* le tirage commun (LB.combo). Un seul bras de bête par enchaînement (sa main doit redevenir sa main) ; le Dragon seulement si sa tour a été sacrifiée (LB.choixVharos) ;
+   cerne : en Difficile, après sa première rage, sa plume et ses fils nous entourent, toujours en fin de suite */
+const D3S={tous:['mainB2','nuee2','tetes2','ancreN','plumeN','masseN'],dragon:'dragonN',bras:['ancreN','plumeN','masseN','dragonN'],cerne:'cer2'};
 /* les tenirs de la partie : l'eau, la nuit et la vague passent par-dessus le dôme, le givre monte tout autour ; ses fils tournent autour, et on les relâche pleins */
 Object.assign(P3H,{ancreN:{},plumeN:{autour:true},nuit2S:{},vag2:{},cer2:{autour:true,plein:()=>C7D.CE.r-.3}});

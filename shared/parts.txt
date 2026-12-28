@@ -11,6 +11,7 @@ js/12-audio.js
 js/14-quality.js
 js/16-hero.js
 js/18-boss-diff.js
+js/18-tirage.js
 js/19-phases.js
 js/19-tisse.js
 js/19-mains.js

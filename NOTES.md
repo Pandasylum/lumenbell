@@ -27,3 +27,6 @@ Même recette aux quatre chapitres, réglée dans chaque `64-music.js` : docs/de
 
 ## 27 déc. 2026 · bruitages, contrôle lot 1
 Baisse de la musique sous les voix : commune (`shared/js/12-audio.js`). Détail : docs/decisions/2026-12-27-sons-controle-lot1.md.
+
+## 28 déc. 2026 · Nombre de coups
+Facile raccourci dans les sept chapitres (C5 déjà dans la règle) ; C2 II Glas et C3 II dernier raccourcis en Normal et Difficile. Décision : `docs/decisions/2026-12-28-nombre-de-coups.md`. C7 : `42-facile.js` (liste raccourcie ou morceau de temps sauté).

@@ -2,7 +2,8 @@
 /* Pulsation de la berceuse : 0,45 s, identique en Facile, Normal et Difficile. Tous les impacts tombent sur un multiple. */
 const PULSE=.45;
 const REL=LB.HERO_T.release;
-const FAT=()=>REL.fatigue[S.dk];   /* fatigue de la tenue : table commune (LB.HERO_T.release.fatigue), selon la difficulté */   /* tenir puis relâcher : valeurs communes */
+const ft0=()=>Math.max(S.pressT,S.fat0||0),FAT=()=>REL.fatigue[S.dk];   /* ft0 : la fatigue part de l'appui, ou du dernier tenir réussi */
+   /* fatigue de la tenue : table commune (LB.HERO_T.release.fatigue), selon la difficulté */   /* tenir puis relâcher : valeurs communes */
 /* DG : réglages de geste par difficulté (fiche § 1). act, win (action + grâce) et perfect ne sont plus ici : ils viennent de LB.hero.dur (dgv, 20-p1-logic.js), identiques au C1 et au C2.
    floor = plancher entre impacts réels de sorts différents, la pause après une série est commune à tous les chapitres (LB.RECUP, shared/js/18-boss-diff.js), holdReq = tenue exigée la plus longue. Valeurs provisoires. Aucune de ces valeurs ne change le rythme interne des attaques. */
 /* GUARD_FX : repères de réussite du Veilleur (arc de la parade, anneau du tenir, étincelles), même mesure que le C2 (GUARD_FX.arc) ; dur = durée (s), perfect = opacité de la parade parfaite */
@@ -53,12 +54,9 @@ const SP={p1:{
   cortege:{n:{easy:2,normal:3,hard:3},hid:{easy:[],normal:[1],hard:[1]}},
   promeneur:{n:{easy:1,normal:1,hard:1},hid:{easy:[],normal:[],hard:[]}},
   semis:{delay:1.8,max:2},
-  /* séries, même mécanique que le C2 (PHARE_COMBO, 40-p3-logic.js ; Kevin, 7 déc. 2026, pour les trois phases) : à chaque série, une taille tirée
-     au hasard dans la liste de l'étape (0 avant la rage 1, 1 après, 2 après la rage 2), puis autant de sorts différents tirés au hasard ; un contre par série.
-     Facile : un sort par série ; Normal : un sort ou un combo de 2, puis combos de 2 ou 3 ; Difficile : comme le Normal (décision du 19 déc. 2026).
-     rest : pause de plus avant la série qui suit un combo, à 0 depuis cette décision. Aucun multiplicateur de vitesse. */
+  /* séries : la taille et les sorts viennent du tirage commun (LB.combo, shared/js/18-tirage.js) ; un contre par série.
+     rest : pause de plus avant la série qui suit un combo, à 0 depuis la décision du 19 déc. 2026. Aucun multiplicateur de vitesse. */
   pool:['ecorce','roses','liane','cortege','promeneur'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   cortegeFrom:4,                /* villageois moins nombreux au début (retours Kevin 7 déc.) : aucun Cortège avant la 4e série tirée */
   /* apprentissage du relâcher (même recette que la leçon « tenir » du C2, sur la Voix) : la première série du combat est un Promeneur qui s'arrête à stop (x). Il n'avance
@@ -76,7 +74,7 @@ const SP={p1:{
   /* ultime « La forêt entière » : temps refaits (planche c3-rages), sur la pulsation ; [sorte, impact (s)] : e écorce, v villageois, h égaré caché, t épine, r rose (ne rien faire),
      l liane (un seul coup, sans retour). Normal = planche ; Facile et Difficile : même grammaire, nombre d'éléments de la fiche (à valider). */
   annonceFin:{e:1.3,t:1.5,r:1.5,l:1.8},
-  ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['e',8.1],['v',9.9]],   /* Facile : 5 éléments (décision du 20 déc. 2026, docs/decisions/2026-12-20-facile-doux.md) */
+  ultime:{easy:[['e',1.8],['v',3.6],['v',5.4],['e',8.1]],   /* Facile : 4 éléments (4 coups au plus au dernier assaut, 28 déc. 2026) */
          
           normal:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]],
           hard:[['e',1.8],['v',3.6],['h',5.4],['t',6.3],['r',6.75],['t',7.65],['l',8.55],['e',9.45],['v',11.25]]},
@@ -114,7 +112,6 @@ const SP={p1:{
   /* Rage 2 (Difficile) « La pluie de glands » : cinq glands « 2 + 1 + 2 » à bloquer, au pas de la berceuse. Chaque gland se détache de la ramure (from, +dx par gland), monte (up s) puis tombe (down s) sur le bouclier */
   glands:{lead:1,hit:[1.35,1.8,2.7,3.6,4.05],from:[640,190],dx:30,top:62,dtop:8,up:[.9,.55],jerk:[1,.92,.7]},
   pool:['marcheur','fouet','racine','boule'],
-  combo:{easy:[[1],[1],[1]],normal:[[1,2],[2,3],[2,3]],hard:[[1,2],[2,3],[2,3]]},
   rest:{hard:0},
   /* Double Ramure : temps refaits sur la pulsation (planche c3-rages) ; finalAt = départ de chaque sort depuis le début de la série (racines à 4,95 et 5,85 en Normal ; la boule
      passe à 6,3, relâcher à 9,45 ; le second fouet suit le contact). Facile et Difficile : même grammaire, mêmes écarts (à valider) */
@@ -157,12 +154,12 @@ const SP={p1:{
   ves:{easy:{X:[430,385],o:[[1,1.35],[0,1.8]],G:null},normal:{X:[440,400,360,322],o:[[2,1.35],[0,1.8],[3,2.25],[1,3.15]],G:null},hard:{X:[450,414,378,342,306],o:[[2,1.35],[4,1.8],[0,2.25],[3,3.15]],G:[1,3.6,4.95,3.85]}},
   ports:{easy:[[2.25,{}]],normal:[[1.8,{}],[3.6,{k:1}]],hard:[[1.8,{}],[3.6,{k:1}]]},
   pool:['semis','ronde','ves','ports'],
-  combo:{easy:[[1],[1]],normal:[[1],[1,2]],hard:[[1],[1,2]]},rest:{hard:0},   /* formes comme PHARE_COMBO du C2, partie 1 (étape 0 avant la rage 1, 1 après ; 9 déc. 2026) : jamais 3 sorts d'affilée */   /* séries comme au C2 (PHARE_COMBO) et aux phases I et II */
+  rest:{hard:0},
   /* rage 1 (fists : poings à bloquer, port : contacts des Porteurs, roots : racines surgies), rage 2 (Difficile : slamL/slamR poings alternés, port, trap = racine pendant la relâche piégée),
      dernier assaut « Il s'arrache » (hold : étau puis balayage, port, roots ; split : la souche se fend, s'ouvre sur le cerf) */
-  rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95]},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
+  rage1s:{fists:[.9,1.8],port:[3.6],roots:[4.5,4.95],easy:{roots:[]}},   /* « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup, 5,4 s d'attaque au lieu de 9 ; fists = poing sur le bouclier puis poing au sol (racine sous le Veilleur) */
   rage2s:{slamL:[1.35,2.25],slamR:[1.8,2.7],port:4.5,trap:4.95},
-  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85,6.3]},x:[430,370,310]},
+  ults:{hold:[[2,2.9],[7.2,8.1]],port:4.5,roots:[5.85,6.3,6.75],easy:{roots:[5.85]},x:[430,370,310]},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},          /* le contre : touche à hit s (CT.hit de la planche) ; durBig : rages et ultime (29-contres-finaux.js) */
   lag:{n:.25,rage:.3},                                   /* départ du contre après la dernière menace résolue */
   fx:{keep:2.2},
@@ -193,11 +190,11 @@ const SP={p1:{
   brame:{easy:{w:[1.35],big:2.25},normal:{w:[1.35],big:2.25},hard:{w:[1.35],big:2.25}},
   brameFrom:{easy:1.35,normal:1.2,hard:1.2},   /* début de la tenue, toujours sur la première rafale visible (aucune rafale à ignorer) ; tenue de 0,9 s en Facile, 1,05 s ailleurs */
   pool:['luc','bois','chg','brame','semisC','vesC'],   /* semisC, vesC : le Semis et les Vesses de la souche, repris par le cerf ; mêmes temps (p3a.semis, p3a.ves), mêmes gestes */
-  combo:{easy:[[1],[1]],normal:[[2],[2,3]],hard:[[2],[2,3]]},rest:{hard:0},   /* comme PHARE_COMBO du C2, partie 2 (9 déc. 2026) */
-  rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95},
+  rest:{hard:0},
+  rage1c:{hold:[[.9,1.8],[5.55,6.75]],stomps:[2.7,3.15],port:4.95,easy:{stomps:[]}},
   rage2c:{hold:[[1.05,2.25]],raf:[3.15,3.6,4.05,4.5,4.95,5.4],stomp:6.3},
   /* dernier assaut « Le chant s'arrête » ; f = instants de la mort du cerf, en secondes après le départ du contre (planche c3-cerf-fin) : trois coups (hit, b2, b3), il retombe (pose), brame muet jusqu'à muet, les trois racines de la lanterne cèdent (l1 à l3), elle touche le sol (lant), genoux, flanc, tête, yeux éteints (nuit), la forêt le reprend (pousse), marche du Veilleur [départ, arrivée], glas (glasN coups, tous les glasP s), fin du plan */
-  ultc:{hold:[[1.05,2.25],[5.55,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6,4.05],hold:[[1.35,2.25],[5.55,6.75]]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
+  ultc:{hold:[[1.05,2.25],[5.55,6.75]],raf:[3.15,3.6,4.05,4.5,4.95],easy:{raf:[3.15,3.6],hold:[[1.35,2.25],[5.55,6.75]]},f:{hit:.9,b2:1.24,b3:1.58,pose:2.55,brame:3.9,muet:4.7,l1:4.55,l2:4.85,l3:5.15,lant:5.63,genou:5.97,flanc:6.73,tete:7.13,nuit:7.85,pousse:8.05,marche:[9,11.2],glas:9.2,glasP:1.5,glasN:3,fin:13.2}},
   riposte:{hit:.9,dur:1.9,durBig:3.2,dmg:1},
   lag:{n:.25,rage:.3},
   fx:{keep:2.2},

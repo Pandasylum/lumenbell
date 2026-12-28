@@ -21,9 +21,12 @@ LB.SAUT_T={elan:.15,monte:.8,recep:.32,
     [3,{}]]};
 {const Z={iy:1,q:0,lr:0,lv:0,an:0,av:0,pr:0,pv:0,ct:.75,cb:0,cf:0,ba:0,ti:0,w:0},es=u=>u*u*(3-2*u);
 const lit=p=>{const K=LB.SAUT_T.cles;let i=0;while(i<K.length-2&&K[i+1][0]<=p)i++;const [a,A]=K[i],[b,B]=K[i+1],u=es(Math.max(0,Math.min(1,(p-a)/(b-a)))),r={};for(const n in Z){const x=A[n]==null?Z[n]:A[n],y=B[n]==null?Z[n]:B[n];r[n]=x+(y-x)*u}return r};
+/* durée du saut du Veilleur, la même dans tous les chapitres : VOL [avant le sommet, après], étirée avec l'esquive en Facile */
 LB.saut=(e,d,h,o)=>{o=o||{};const T=LB.SAUT_T,el=o.elan==null?T.elan:o.elan,R=T.recep;if(!(e>=0&&e<d+R))return null;
   const v=e<el?0:Math.min(1,(e-el)/(d-el)),m=Math.pow(v,o.monte||T.monte),air=e>=d?0:4*m*(1-m),p=e<el?(o.plie?.6+.4*e/el:e/el):e<d?1+m:2+(e-d)/R;
   return Object.assign(lit(p),{y:h*air,air,p})};
+LB.saut.VOL=[.27,.36];
+LB.saut.duree=()=>(LB.saut.VOL[0]+LB.saut.VOL[1])*Math.sqrt(LB.hero.dur('dodge').act/LB.HERO_T.dodge.act);
 LB.saut.ramasse=k=>{const r=lit(.6);for(const n in Z)r[n]=Z[n]+(r[n]-Z[n])*k;return Object.assign(r,{y:0,air:0,p:0})};
 /* la cape suit le saut : p ses trois chaînes de n points longs de L[j], accrochées en A ; le tissu garde ses plis et son vent, la forme d'ensemble est tenue */
 LB.saut.cape=(p,A,S,n,L,sol)=>{const f=S.cf;if(f>0)for(let j=0;j<3;j++){let x=A[j][0],y=A[j][1];for(let i=1;i<n;i++){const a=S.ct+S.cb*(i/(n-1)*2-1)-.16*(j-1);x-=Math.sin(a)*L[j];y+=Math.cos(a)*L[j];

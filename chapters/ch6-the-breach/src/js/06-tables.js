@@ -8,7 +8,7 @@ const CHOC={touche:9,cran:4.5,parfait:14,rage:8,baisse:40};   /* secousses de l'
    vue : au-delà, un appui est une garde ordinaire */
 const COMBAT={signe:.45,souffle:.3,lie:.42,reste:.5,resteG:1.4,/* ms par image, pour cuire la scène de fin pendant l'ultime */prep:5,vue:1.4,saut:[.27,.63,66],rate:.35,nuit:2.2,
   /* ouvre : temps pour frapper, selon la difficulté (docs/decisions/2026-12-23-c6-sorts.md) */
-  ouvre:{easy:1.2,normal:.9,hard:.9},
+  ouvre:LB.PERCER,
   /* marteler : n, appuis d'un sort de base et d'un finish ; dr, terrain regagné par seconde ; cad, cadence de référence ; souple : temps sans appui avant qu'elle revienne ; brise : le bouclier cède ; dit : pendant la leçon, la phrase qui explique l'échec, ce temps après l'appui ; attend : pendant la leçon, le jet tient sa place ce temps, puis l'horloge du plan recule de moitié */
   mart:{base:{easy:4,normal:6,hard:8},fin:{easy:6,normal:10,hard:12},dr:.34,cad:4.6,souple:.4,brise:LB.marteler.BRAS.brise,retour:1.1,dit:.62,attend:24},
   /* un appui pendant le silence : il frappe tout de suite */

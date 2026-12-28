@@ -76,7 +76,7 @@ function deathCard(o){
 function prepare(n,ms){if(n<2)LB.prep.arrete();else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare],ms)}
 function showEnd(){
   const win=G.mode==='won';
-  const o={onGo:start,onMenu:toMenu,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),
+  const o={onGo:start,onMenu:toMenu,defaite:!win,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),
   title:win?_('The Colossus','Le Colosse'):_('Crushed against the stone.','Écrasé sur la pierre.'),
   stats:_('Blocks ','Blocages ')+G.blocks+_(' · Perfects ',' · Parfaits ')+(G.pfs||0)+_(' · Hits taken ',' · Coups subis ')+G.grabs+trStr(1),
   desc:win?(G.p2?_('The Colossus smashes the bridge and dives through the hole into the foundry hidden under the arch, as if he knew the way.',"Le Colosse fracasse le pont et plonge par la brèche dans la fonderie cachée sous l'arche, comme s'il en connaissait le chemin."):_(`Phase II will start with his next attacks.`,`La phase II s'ouvrira avec ses prochaines attaques.`)):_(`The lantern rolls across the stones of the bridge and goes out. Nothing stands in the Colossus's way now: the road to the valleys is open.`,`La lanterne roule sur les pierres du pont et s'éteint. Plus rien ne retient le Colosse : la route des vallées est ouverte.`),

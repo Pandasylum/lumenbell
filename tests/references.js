@@ -39,6 +39,8 @@ const PHOTO=([L,H,q,id])=>{const f=document.getElementById('cineC'),c=id?(id.get
   CanvasRenderingContext2D.prototype.drawImage.call(x,c,(L-w*k)/2,(H-c.height*k)/2,w*k,c.height*k);return q==='png'?t.toDataURL('image/png'):t.toDataURL('image/webp',q)};
 const T_=o=>'L' in o?[o.L,o.H,o.q]:[L,H,QUAL];   /* taille de la photo : celle des références, ou celle demandée (0 : la pleine définition) */
 const octets=u=>Buffer.from(u.split(',')[1],'base64');
+/* def.tirage : les séries de sorts de la scène, imposées au tirage commun (LB.combo), pour que l'image validée reste celle du même sort au même instant quand la règle du tirage change */
+const IMPOSE=T=>`{const T=${JSON.stringify(T)},v=LB.combo.suite;LB.combo.suite=(...a)=>T.length?T.shift():v.apply(LB.combo,a)}`;
 /* une scène du jeu livré : entrée, combat au repos ou fin d'une phase, intro, fin du chapitre */
 async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./horloge'),{copie,espion,FINS}=require('./squelette-page'),F=FINS[ch],out={};
   const cx=await b.newContext({viewport:{width:960,height:432},isMobile:true,hasTouch:true,locale:'fr-FR',deviceScaleFactor:o.dpr||1});
@@ -47,6 +49,7 @@ async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./hor
   await pg.goto('file://'+copie(path.join(ROOT,'site',ch,'index.html'),'ref-'+ch+'-'+sc));await avance(pg,400);
   const dit=c=>pg.evaluate(c=>{__dedans(c)},c),peint=v=>pg.evaluate(v=>{__sq.peindre=v},v);await peint(false);
   await dit('LB.lecon.faite=()=>true;LB.lecon.neuf=()=>false;LB.consigne.neuf=()=>false;');
+  if(def.tirage)await dit(IMPOSE(def.tirage));
   if(def.phase){await pg.evaluate(()=>{const c=(s)=>document.querySelector(s).click();c('#menu [data-diff=normal]');c('#mphP [data-ph="1"]')});await avance(pg,300);await dit(F.va(def.phase));
     if(def.va){for(let i=0;i<400;i++){const go=await pg.evaluate(()=>{const v=s=>{const e=document.querySelector(s);return e&&!e.hidden&&e.offsetParent!==null&&!e.disabled?(e.click(),1):0};return v('#go')||(v('#cineSkip'),v('#skip'),0)});if(go)break;await avance(pg,250)}
       await avance(pg,1000);await dit(F.vie);if(def.va!=='repos')await dit(def.va)}}
@@ -60,12 +63,12 @@ async function sorts(b,ch,defs,errs,o={}){const {chapitre}=require('../tools/tim
   const f=path.join(d,ch+'.html');fs.writeFileSync(f,chapitre(ch));const out={},file=defs.slice();for(const [sc] of defs)out[sc]={};
   await Promise.all(Array.from({length:3},async()=>{for(let x;x=file.shift();){const [sc,def]=x,cx=await b.newContext({viewport:{width:960,height:540},deviceScaleFactor:o.dpr||1});await cx.addInitScript('window.__graine='+espion+';{const f=Math.random;__graine();}');
     const pg=await cx.newPage();pg.on('pageerror',e=>errs.push(`${ch} ${sc} : ${e.message}`));await pg.goto('file://'+f);await pg.waitForFunction(()=>window.__M);await pg.evaluate(()=>{__sq.peindre=true});
-    const r=await pg.evaluate(([id,dk,T,L,H,q,P,js,B])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
-      let tenu=false;A.neuf(s[1],dk);A.vie();A.lance(s);if(js)__dedans(js);const G={tap:[.1,-.02],tenir:[.3,.04],lacher:[.3,-.12],bond:[.45,-.13]};let t1=null;
+    const r=await pg.evaluate(([id,dk,T,L,H,q,P,js,B,T0])=>{const A=__A,s=A.sorts.find(s=>s[0]===id);if(!s)return{err:'sort inconnu'};const photo=eval('('+P+')'),O={};
+      let tenu=false;if(T0)__dedans(T0);A.neuf(s[1],dk);A.vie();A.lance(s);if(js)__dedans(js);const G={tap:[.1,-.02],tenir:[.3,.04],lacher:[.3,-.12],bond:[.45,-.13]};let t1=null;
       for(let i=0;i<60*30&&T.some(x=>O[x]==null);i++){A.vie();const C=A.coups(),t=A.t();if(t1==null&&C.length)t1=Math.min(...C.map(c=>c.s));
         let v=false;for(const h of C){const g=G[h.g];if(g&&!h.fini&&t>=h.s-g[0]&&t<(h.g==='tap'||h.g==='bond'?h.s:h.e)+g[1]){v=true;break}}if(v&&!tenu){A.bas();tenu=true}else if(!v&&tenu){A.haut();tenu=false}
         __tic();A.pas();if(t1!=null)for(const x of T)if(O[x]==null&&A.t()>=t1+x){A.dessine();O[x]=photo([L,H,q,A.cv()]);if(B)O['brut'+x]=photo([L,H,'png',A.cv()])}}
-      if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans,!!o.brut]);
+      if(tenu)A.haut();return O},[def.sort,def.dk||'normal',def.t,...T_(o),String(PHOTO),def.dedans,!!o.brut,def.tirage&&IMPOSE(def.tirage)]);
     if(r.err)errs.push(`${ch} ${sc} : ${r.err}`);else for(const t of def.t)if(r[t]){out[sc][t]=octets(r[t]);if(r['brut'+t])out[sc]['brut'+t]=octets(r['brut'+t])}else errs.push(`${ch} ${sc} : instant ${t} jamais atteint`);
     await cx.close()}}));return out}
 

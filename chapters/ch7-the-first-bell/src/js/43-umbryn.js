@@ -11,12 +11,8 @@ function ouvreU(F){const p=S.p,C=C7U,L=p.fil=[0,1,2,3,4].map(()=>({c:null,n:null
   F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;
   F.opt={coupe:t=>L.map(f=>f.c==null?0:t>=f.c?1:t>=f.c-P3T.cede?.5:0),casse:i=>L[i].c==null?9:heureP()-L[i].c,pousse:t=>L.map(f=>f.n==null?1:C.w(t,f.n,f.n+P3T.pousse))};
   F.base=F.opt;F.Q=F.P;F.P=C.pantin(F.Q,F.suite,F);F.sus=C.SUS(F)}
-/* chaque sort une fois avant d'en revoir un ; une suite dès que le premier est passé, sauf en Facile */
-function choisitU(){const p=S.p,au=L=>L[Math.floor(Math.random()*L.length)],vus=p.vus;if(!p.tas||!p.tas.length)p.tas=P3S.tous.slice();
-  const dur=S.dk==='hard'&&p.us>0;if(dur&&vus.length<3&&Math.random()<P2S.chance3){p.tas=p.tas.filter(n=>!P3S.trois.includes(n));return p.vus=P3S.trois.slice()}
-  const suites=(dur?P3S.suites.concat([P3S.cerne]):P3S.suites).filter(L=>L.some(n=>p.tas.includes(n))&&!vus.includes(L[0])),seuls=p.tas.filter(n=>!vus.includes(n));
-  const L=S.dk!=='easy'&&vus.length&&suites.length&&Math.random()<P3S.deux?au(suites):[au(seuls.length?seuls:P3S.tous.filter(n=>!vus.includes(n)))];
-  p.tas=p.tas.filter(n=>!L.includes(n));return p.vus=L}
+function choisitU(){const p=S.p,vus=p.vus,ids=S.dk==='hard'&&S.rageN>0?P3S.tous.concat(P3S.cerne):P3S.tous;
+  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===P3S.cerne})}
 /* un enchaînement commence : le fil que son contre cassera doit être là */
 function noueU(L){const p=S.p,F=p.F,CT=p.rg?C7U.RAGES[p.rg].contre:C7U.SORTS[L[L.length-1]].contre,f=p.fil[CT.fil];F.suite=p.L;F.beats=[];F.ct=CT;F.m.rate=1;for(const k in F)if(/^_/.test(k)||k==='GE')F[k]=null;
   if(f&&f.c!=null){f.c=null;f.n=heureP()}}
@@ -25,7 +21,7 @@ function rageU(k){const p=S.p,F=p.F,C=C7U,G=C.RAGES[k],suite=p.der===k,B=F.base,
   F.opt=Object.assign({},B,G.o,{repris:suite,neuf:[suite?G.o.neuf[1]:G.o.neuf[0],...G.o.neuf.slice(1)]});
   /* l'ultime : tous les fils tiennent au nœud, ils claquent en cascade (planche, CAS) */if(k==='ult'){if(!suite)L.forEach((f,i)=>{if(f.c!=null&&!P3U.includes(i)){f.c=null;f.n=T}});
     const g=t=>{const q=p.L[p.L.length-1];return F.m.rate||q.tc==null?-1:t-q.tc};F.opt.coupe=t=>L.map((f,i)=>f.c!=null||g(t)>C.CAS(i,5)?1:.5);F.opt.casse=i=>L[i].c!=null?B.casse(i):g(heureP())<0?9:g(heureP())-C.CAS(i,5)}
-  enchaine(suite?G.L.slice(1):G.L)}
+  const Lr=S.dk==='easy'?G.L.filter(n=>!(k==='r1'&&n==='abatS')):G.L;enchaine(suite?Lr.slice(1):Lr)}
 /* touché : les attaques normales reprennent */
 function calmeU(){const p=S.p;if(p.rg)p.us=1;p.rg=p.der=null;p.F.opt=p.F.base}
 /* l'ultime arrêté : le nœud prend la suite */
@@ -33,7 +29,7 @@ function noeudU(){const p=S.p,F=p.F,C=C7U,q0=p.L[p.L.length-1];if(p.rg!=='ult'||
   const s=C.SORTS.noeudS,T=heureP(),t0=Math.max(T+.05,q0.t0+q0.s.dur+q0.s.fin+P2T.suite),q={n:'noeudS',s,t0,der:true,x:null,kv:1},K=F.keys.filter(k=>k[0]<t0);q0.der=false;p.L.push(q);
   K.push([t0,{...C.B0,hx:4}],...decale(s.clesH,t0).filter(k=>k[0]>t0+.001));pose2(F,K,T);for(const [h,k] of s.sec)F.sec.push([h+t0,k]);
   p.sons=p.sons.concat(C.IMP_.sons({bruits:s.bruits.map(([t,son,v])=>({t:t+t0,son,v}))})).sort((a,b)=>a[0]-b[0]);
-  for(const b of s.gestes(P3D[S.dk])){const g={k:b.k,n:q.n,i:p.L.length-1,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
+  for(const b of s.gestes(P3D[S.dk])){const g={k:b.k,n:q.n,i:p.L.length-1,deb:p.o+t0,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
 /* ce qu'un geste de la planche devient en direct ; cap : l'heure du sort où il attend */
 function gesteU(q,g,b){const o=S.p.o+q.t0;
   if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+P3T.ouvre[S.dk];g.cap=b.t-P3T.tient[0];g.tp=b.t}

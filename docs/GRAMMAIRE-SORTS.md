@@ -48,13 +48,22 @@ Un seul code pour la boule (`LB.vortex` ; au C4, `VTX4` y conduit les brins), se
 ## Temps d'un tenir
 - Il commence quand le sort est sur lui, sans attente. 0,3 s de grâce seulement si le sort l'**entoure** déjà sans le toucher ; aucune pour ce qui frappe ou qui passe.
 - Un court temps de lecture avant, ni nul ni long (0,35 s aux cloches-pièges du C2).
-- Même durée en Normal et en Difficile, plus courte en Facile seulement. Garde prise dès que le sort l'entoure, il reste 0,3 s avant la fatigue du Difficile.
+- Même durée en Normal et en Difficile, plus courte en Facile seulement.
+- À l'appui, le dôme se lève dès que le tenir est le prochain coup, jamais avant le début visible du sort ; la fatigue démarre et repart à chaque tenir réussi.
+- Marge en Difficile : appuyer environ 0,2 s tôt et relâcher un peu tard ne casse pas ; un tenir simple dure donc 1,6 s au plus (`2026-12-28-regles-communes.md`).
 - Entre le coup précédent et le contact du tenir : au moins 1,4 s en Normal, 1,5 s en Difficile, le temps de recharger.
 - Début de combat : 1 s de calme avant la première attaque.
 - Relâcher : dès que la boule est pleine, soit la garde du relâcher commun avant le coup (`LB.hero.dur('dodge').act` : 0,67 s en Facile, 0,33 en Normal, 0,25 en Difficile).
 
 ## Rythme commun
 Le même dans tous les chapitres et toutes les difficultés (`2026-12-24-rythme-commun.md`) : signe suivant selon le type du dernier sort, toujours la même pause pour un même sort (`LB.RECUP`, `2026-12-24-pauses-par-sort.md`) : après l'impact du contre, vif 1,95 s, moyen 2,4 s, lourd 2,85 s ; après un raté, 1,2 s, lourd 1,65 s (Facile : 3 s et 1,8 s, lourd 3,45 s et 2,25 s) ; 0,9 s au plus entre deux coups à taper ou à sauter d'un même sort (`LB.ECART`) ; un coup à taper s'annonce 0,7 s au moins ; le contre part sans attente, sa durée suit son animation.
+
+## Combos, point faible, bouton (Kevin, 28 décembre 2026)
+- Chapitre I : aucun combo, dans aucune difficulté. Ses rages et derniers assauts suivent une suite fixe.
+- Du C2 au C7, un seul tirage (`LB.combo`) : un sort au premier tour d'un combat ; Facile 1 ; Normal et Difficile 1 ou 2 avant la rage, 2 après ; 3 seulement en Difficile, partie 2 d'un boss en deux parties, après sa rage 2, une fois sur quatre. Les sorts pas encore vus passent d'abord.
+- Coups au plus, percer hors compte : Facile 2 par sort, 3 en rage, 4 au dernier assaut ; rages et derniers assauts : 8 en Normal, 10 en Difficile.
+- Percer un point faible : ouvert 1,3 s en Facile, 1 s en Normal et Difficile (`LB.PERCER`).
+- Blocage et coup reçu : les sons du Veilleur au niveau du C1 (`LB.SON_HERO`). Touche R : recommencer, partout.
 
 ## Exceptions validées
 | Où | Quoi | Décision |

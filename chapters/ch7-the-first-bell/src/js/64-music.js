@@ -15,7 +15,7 @@ const MUSIQUE=(()=>{
   const salle7=()=>{const k=Math.max(0,S.m.k);if(S.m.film||S.m.air)return[['entree','phase1','heurts'],'salle2'];return[k?['phase1','heurts','salle'+(k+1)]:['phase1','heurts'],k<5?'salle'+(k+2):'phase2']};
   /* la phase III : la musique en cours, et celle qui vient (la rage, la partie suivante, ou celle de la reprise quand nous sommes tombés) */
   const P3G=[['phase3','p3ar'],['p3b','p3br']];
-  const partie3=()=>{if(S.part>2)return[['final','sommet','heurts'],'outro'];const i=S.part-1,r=S.rageN?1:0;return[['sommet','heurts',P3G[i][r]],S.mode==='dead'?['phase3','p3b','final'][reprise3()-1]:r?i?'final':'p3b':P3G[i][1]]};
+  const partie3=()=>{if(S.part>2)return[['final','sommet','heurts'],'outro'];const i=S.part-1,r=S.rageN?1:0;return[['sommet','heurts',P3G[i][r]],S.mode==='dead'?'phase3':r?i?'final':'p3b':P3G[i][1]]};
   function arrete(){if(!piste)return;const c=LB.audio.ctx,p=piste;piste=null;p.g.gain.setTargetAtTime(0,c.currentTime,T.fondu/3);p.hs.forEach(h=>{try{h.stop(c.currentTime+T.fondu*1.5)}catch(e){}})}
   /* le final : une seule musique, un instrument de moins à chaque attaque, silence à la nuit, tout revient à la huitième. Elle suit l'image : à chaque repère (l'attaque commence, le marteler ou le tenir gagné, le percer, notre contre) elle s'y recale si elle s'est écartée ;
      le joueur prend son temps : les dernières mesures avant le repère suivant se répètent. M = { h la piste, de, a, t0 : jouée depuis de, jusqu'à a } */

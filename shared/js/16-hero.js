@@ -10,6 +10,10 @@
    Réglages propres à une attaque (fenêtre courte du souffle, marge de plus en Difficile) : jamais ici, le chapitre les passe à
    LB.hero.stops(p, {win, grace, graceAdd}) et LB.hero.hurt(p, écart, {dur, min}). Noms d'état gardés (p.s, p.t, p.rd, p.rk, p.deny,
    p.at) : lus par le dessin et par les tests. Durées en secondes, reprises telles quelles des deux chapitres. */
+/* Sons du Veilleur, les mêmes aux sept chapitres (niveau du Chapitre I) : [nom du son, volume]. arret : attaque arrêtée ; touche : coup reçu.
+   .7 : volume général des bruitages du C1. Le bus propre à chaque chapitre (LB.setup audio.sfx) reste. */
+LB.SON_HERO={arret:[['bloquer',.5],['veilleur-blocage',.24]],touche:[['encaisser',.55],['veilleur-touche',.4]]};
+LB.sonHero=(k,v,r)=>{for(const[n,g]of LB.SON_HERO[k])LB.audio.play(n,{vol:g*.7*(v==null?1:v),rate:r||1})};
 LB.HERO_T={
   block:{act:.333,rec:.7,grace:.06,perf:.13},
   dodge:{act:.333,rec:.7,grace:.05,perf:.13},

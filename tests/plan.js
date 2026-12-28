@@ -53,6 +53,11 @@ const GROUPES=[
  {nom:'Tenirs et vortex',t:[...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['tenirs.js '+c,c]),['tenirs.js modele','modele']]},
  {nom:'Squelette · modèle',t:[['squelette.js modele','modele']]},
  {nom:'Robot du Chapitre II (manuel)',manuel:'bot',t:[['ch2-bot.js 100 --check','bot']]}
+,
+ /* AVANT CHAQUE APK OU .EXE, à la main (jamais dans la CI d'une PR : environ 1 h de machines) : chaque contre et chaque fin de phase, 7 chapitres, 3 difficultés. `gh workflow run tests.yml -f scopes=contres`, ou Actions > Tests > Run workflow, cibles « contres » */
+ /* dans une PR : le seul chapitre touché, en Difficile (toutes les rages) ; jamais dans la série complète (shared), qui doit rester vers 9 min */
+ {nom:'Contres et fins · chapitre touché',touche:true,t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>[`contres.js ${c} hard`,c]),...['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 hard ${p}`,'ch7'])]},
+ {nom:'Contres et fins (manuel)',manuel:'contres',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>DIF.map(d=>[`contres.js ${c} ${d}`,'contres'])),...DIF.flatMap(d=>['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 ${d} ${p}`,'contres']))]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */
 const AIDES=['launch.js','leger.js','horloge.js','ch6-robot.js','ch7-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
@@ -78,7 +83,7 @@ function cibles(fichiers){const C=new Set();
 /* cible inconnue du plan (nouveau chapitre sans test) : tout se lance */
 const lus=s=>{const L=s.split(/\s+/).filter(Boolean),connus=new Set(GROUPES.flatMap(g=>g.t.flatMap(([c,q])=>[fichierDe(c),...q.split(' ')])));
   return new Set(L.some(c=>c!=='shared'&&!connus.has(c)&&!OUTILS[c])?[...L,'shared']:L)};
-const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):C.has('shared')||C.has(fichierDe(cmd))||q.split(' ').some(c=>c&&C.has(c))).map(x=>x[0]);
+const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):g.touche&&C.has('shared')?false:C.has('shared')||C.has(fichierDe(cmd))||q.split(' ').some(c=>c&&C.has(c))).map(x=>x[0]);
 
 /* Lots de la CI : un test seul n'occupe que la moitié des cœurs d'une machine (il attend surtout des minuteries), il en passe donc FRONT à la fois ; ceux qui mesurent le temps
    ou qui sont capricieux (SEUL) passent d'abord, un par un. 18 machines : GitHub en donne 20 à la fois, les deux restantes pour les autres travaux (planches, résultat).

@@ -348,6 +348,9 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-27 · C2, la cale et la salle de la poulie dans un seul bois, pièces communes `LB.bois`, `LB.objets`, `LB.chaine` (« Aaaah, voilà, la ça commence a être top », Kevin) · docs/decisions/2026-12-27-c2-bois-cale-salle.md
 - 2026-12-27 · Bruitages, contrôle lot 1 : la musique baisse sous les voix partout, C6 et C7 au volume du C5, cloche claire au critique du C6, deux fins de son adoucies, élan aux poings du C7 II · docs/decisions/2026-12-27-sons-controle-lot1.md
 - 2026-12-27 · C7 : un seul kit de dessin pour le Premier et l'Umbryn (`10-kit7.js`, `tools/c7_kit.py`), images identiques, page de 4,92 à 4,04 Mo · docs/decisions/2026-12-27-c7-kit-commun.md
+- 2026-12-28 · Nombre de coups : Facile sort 2, rage 3, dernier assaut 4 ; rage et dernier assaut 8 au plus en Normal, 10 en Difficile ; percer hors compte (Kevin) · docs/decisions/2026-12-28-nombre-de-coups.md
+- [2026-12-28 · combos communs, deux sorts au plus](docs/decisions/2026-12-28-combos-communs.md)
 - 28 décembre : images de référence jugées sur une empreinte sans compression, fin des échecs selon la machine : [docs/decisions/2026-12-28-empreintes.md](docs/decisions/2026-12-28-empreintes.md)
 - 28 décembre : après une première CI, un push ne rejoue que les tests rouges ou touchés ; jeu ou outil changé : tout : [docs/decisions/2026-12-28-relance-partielle.md](docs/decisions/2026-12-28-relance-partielle.md)
+- [2026-12-28 · règles communes aux sept chapitres : dôme, marge d'un tenir, sons, percer, saut, touche R](docs/decisions/2026-12-28-regles-communes.md)
 - 28 décembre : carte des Flèches au Hub, ouverte seule à chaque tour débloquée, VII comprise après sa sortie : [docs/decisions/2026-12-28-carte-des-fleches.md](docs/decisions/2026-12-28-carte-des-fleches.md)

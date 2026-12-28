@@ -12,7 +12,7 @@ const SND_MAX={'egares-rage':1.4,'chef-rugit':1.8,'chef-hurle':2.2,'souche-rugit
 const SND_GAP={def:.08,stepLeaf:.2,sprout:.12,awaken:.6,fall:.12,egareEffort:.35,egareEffort2:.35,egareHurt:.4,chefEffort1:.3,chefEffort2:.3,chefHurt:.4,chefRoar:1,chefCry:1,chefMoan:1,chefCall:1,massEffort:.4,massHurt:.4,candle:.18,bellDull:.5,eyes:.3,deerCall:.8,stump:.6,split:.6,merge:.8,sol:.3,slap:.2};
 const SND_FX={
   /* le Veilleur (commun) */
-  block:[['bloquer',.5],['veilleur-blocage',.3]],hurt:[['encaisser',.55],['veilleur-touche',.4]],raise:[['veilleur-blocage',.43]],
+  block:LB.SON_HERO.arret,hurt:LB.SON_HERO.touche,raise:[['veilleur-blocage',.43]],
   charge:[['charge',.3]],holdOn:[['charge',.3,.8]],holdNow:[['clochette',.57,1.5]],
   /* le vortex du tenir (phase III, planche c3-tenir-vortex) : son souffle quand il naît, puis la boule pleine se fend et crépite (le signal du relâcher, pour l'oreille) */
   vortex:[['ronde-tourne',.3,1.15]],crackle:[['souche-craque',.38,1.7],['clochette',.45,1.5]],tapCue:[['etincelle',.48,1.3]],release:[['relache',.45]],sleep:[['endormi',.35,1,.3]],villFall:[['villageois-tombe',.45]],
@@ -239,7 +239,7 @@ const RAGE3S={rage1s:1,rage2s:1,ults:1};
 /* sons des rages de la phase III, en s depuis le départ de la rage (mêmes temps que les scènes de 48-p3-fx.js) : la cloche fêlée de la tour à l'entrée de la souche (une fois),
    puis pour le cerf le brame, la harde qui sort, la nuit qui tombe, les cerfs qui bondissent et se brisent en feuilles, la harde qui charge, le sol qui gronde sous le coup de sabot */
 const RAGE3CUE={rage1s:()=>[[RGT.bell.r1,'towerBell']],rage2s:()=>[[RGT.bell.r2,'towerBell']],ults:()=>[[RGT.bell.fin,'towerBell']],
-  rage1c:()=>{const R=SP.p3b.rage1c,V=RGT.vc,ch=R.hold[1];return[[HARDE3[0],'harde'],[R.hold[0][1]-1.2,'deerCall'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
+  rage1c:()=>{const R=dk3(SP.p3b.rage1c),V=RGT.vc,ch=R.hold[1];return[[HARDE3[0],'harde'],[R.hold[0][1]-1.2,'deerCall'],[V.r1[0],'veil'],[R.hold[0][1]-RGT.tell.lead,'sol']]
     .concat(R.stomps.map(t=>[t-V.bond,'harde']),R.stomps.map(t=>[t,'feuilles']),[[ch[0],'harde'],[ch[0]+.5,'harde'],[ch[1],'feuilles']])},
   rage2c:()=>{const R=SP.p3b.rage2c;return[[HARDE3[1],'harde'],[RGT.vc.r2[0]+.6,'veil'],[R.stomp-RGT.tell.lead,'sol']]},
   ultc:()=>{const R=SP.p3b.ultc;return[[HARDE3[1],'harde'],[HARDE3[2],'harde'],[RGT.vc.fin[0]+.6,'veil'],[R.hold[1][0],'harde'],[R.hold[1][1],'feuilles']]}};
