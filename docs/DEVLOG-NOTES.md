@@ -666,3 +666,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 27 déc. 2026 · Les chaînes : la même dans les sept chapitres, maillons en volume enfilés les uns dans les autres, scellées ou munies d'un croc.
 
 - Tests plus rapides (CI) : rien ne change pour le joueur.
+- 28 déc. 2026 · C7 (pas encore ouvert) : les six géants de la montée ont un vrai contre final. La vague de l'Ancien l'engloutit, un arbre en fleur emporte le Cerf, le Scribe gèle dans son propre souffle et vole en éclats.

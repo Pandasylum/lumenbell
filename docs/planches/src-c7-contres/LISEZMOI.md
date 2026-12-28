@@ -1,5 +1,5 @@
 # C7, phase I : les contres finaux et les morts (planche)
-Page : `docs/planches/c7-contres-finaux.html`. Demande de Kevin (27 déc. 2026) : « ça manque de puissance et de spectaculaire, le dragon c'était Meh », « leurs animations de mort défaite que ça soit stylé ». **Dragon validé le 28 déc. (« Dragon Parfait ») : il sert de modèle. Les cinq autres validés par Kevin le 28 déc. (« oui comme ça et on valide ») ; le Scribe en givre, idée validée, image à relire. Rien dans le jeu.**
+Page : `docs/planches/c7-contres-finaux.html`. Demande de Kevin (27 déc. 2026) : « ça manque de puissance et de spectaculaire, le dragon c'était Meh », « leurs animations de mort défaite que ça soit stylé ». **Dragon validé le 28 déc. (« Dragon Parfait ») : il sert de modèle. Les cinq autres validés par Kevin le 28 déc. (« oui comme ça et on valide ») ; le Scribe en givre aussi (« ça me plait »). Dans le jeu par `tools/c7_montee.py`, qui lit `contre1.js` à `contre6.js`, `moule.js`, `crochets.py` et `salle.py` : changer ici, puis refabriquer.**
 Construire : `python3 build.py [sortie] [--muet]`. Rien n'est recopié : la page des combos du Dragon et ses vraies pièces, avec des crochets.
 
 | Fichier | Contenu |

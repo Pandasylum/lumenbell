@@ -33,7 +33,7 @@ const branches=(c,X,u)=>{const k=cime(u);if(k<=0)return;arbre(X).B.forEach(b=>po
 const feuillage=(c,X,u,av)=>{const A=arbre(X),k=w(u,I.jaillit+.16,I.fleur+.12),v=u-I.fleur;if(k<=0)return;const vent=.05*Math.sin(u*1.7)+(v>0?.6*Math.exp(-v*3)*Math.sin(v*18):0);for(const f of A.F){if(!!f.av!==!!av)continue;const n=sm(w(k*1.5-f.t,.0,.4));if(n<=.03)continue;A3.leaf(c,f.x,f.y,(10+8*f.s)*n,f.a+vent*(1+f.s),A3.LEAFV[f.i%A3.LEAFV.length],0)}
  if(v>0)for(const f of A.F){if(!!f.av!==!!av||HZ(f.i,468)<.45)continue;const d=Math.hypot(f.x-A.N[0],f.y-A.N[1])/3400,z=w(v-d,0,.26);if(z<=0)continue;const g=z<1?1.35*Math.sin(z*PI*.62):1.35*Math.sin(PI*.62);A3.blossom(c,f.x+5,f.y-3,(5+9*f.s*f.s)*g,1)}};
 /* ---- autour ---- */
-let FO=null,TE=null;const TON={n:'mousse',dalle:['#1d2a20','#3b4c3a','#6b7d60','#a4b08e','#d6dcc0','#fbfbea'],voute:'226,240,176'},CR={RX:262,RY:20,fond:['#141a0e','#2b3a1a','#5d7434'],quartiers:['#28331c','#3a4a28','#1c2414'],tranche:'#2e3a28',arete:'rgba(240,250,210,.6)',ombre:'12,18,8'};
+let FO=null,TE=null;const TON={n:'mousse',dalle:['#1d2a20','#3b4c3a','#6b7d60','#a4b08e','#d6dcc0','#fbfbea'],haut:'226,240,176'},CR={RX:262,RY:20,fond:['#141a0e','#2b3a1a','#5d7434'],quartiers:['#28331c','#3a4a28','#1c2414'],tranche:'#2e3a28',arete:'rgba(240,250,210,.6)',ombre:'12,18,8'};
 const voir=(q,R)=>{const J=R&&R.I||q&&q.R&&q.R.I;if(J){FO=ecr(q,J.foyer);TE=ecr(q,J.tete)}};
 const pied=()=>{const g=ESP.geste(E,DC);return[g.x+E.K*g.hx-10,ZG+12]};
 /* la lumière court sous les dalles, du bâton jusqu'à elle, puis dans le bois */

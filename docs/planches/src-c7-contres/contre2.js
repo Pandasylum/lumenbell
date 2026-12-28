@@ -17,7 +17,7 @@ const agonie=MOULE.piste([[-.01,{}],
  /* il se tourne vers ce qui se lève derrière lui */[r(2.16),{lean:.14,ps:.24,te:.44,bb:14,arm:-1.5,clap:-4.5,gl:.2,bat:.1,vi:.2,ouv:1,vrai:.6}],[r(I.haute),{lean:.18,ps:.26,te:.5,bb:20,vi:.3}],
  /* elle tombe sur lui */[r(I.ferme)-.06,{lean:.12,te:.34,bb:34,vi:.8,gl:0,bat:0}],[r(I.ferme)+.08,{lean:-.2,ps:-.1,te:-.3,bb:56,arm:-1.95,clap:-4.12,vi:1,vrai:.9},'in'],[r(3.6),{lean:-.12,ps:-.06,te:-.2,bb:20,vi:.5,ouv:1}],[r(I.coeur),{lean:-.2,te:.1,bb:0,vi:0,ouv:.5,ete:1,vrai:.6}],[99,{}]]);
 /* ---- l'eau ---- celle du Chapitre II : la coulée (jet), la gerbe (jaillit), la masse */
-const MER=['#052029','#0c4350','#1d6e76','#46a399','#9adccb','#effdf5'],DALLE=['#16262f','#2f4953','#587780','#8fb0b0','#c8dcd6','#f4fbf4'],TON={n:'pierre',dalle:DALLE,voute:'190,232,226'};
+const MER=['#052029','#0c4350','#1d6e76','#46a399','#9adccb','#effdf5'],DALLE=['#16262f','#2f4953','#587780','#8fb0b0','#c8dcd6','#f4fbf4'],TON={n:'pierre',dalle:DALLE,haut:'190,232,226'};
 let T0=0,FO=null,TE=null;
 /* le calme revient : 1 l'eau bout, 0 elle est lisse */const houle=u=>Math.max(.0,1-sm(w(u,I.glas+.1,I.lisse+.5)));
 const CR={RX,RY,fond:['#04202a','#0b4854','#2a8c8e'],quartiers:['#0a3a46','#0f4a56','#08303c'],tranche:'#213c46',arete:'rgba(214,248,240,.65)',ombre:'4,18,26',
