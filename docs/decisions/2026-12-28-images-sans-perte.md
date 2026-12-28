@@ -13,3 +13,5 @@ Outillage seulement : rien ne change dans le jeu, aucune image validée n'est re
 - Injecté dans le jeu à cet instant, ce trait fait échouer le contrôle.
 
 Les autres images restent jugées comme avant. À n'inscrire en `brut` que si le même écart apparaît d'une machine à l'autre. Le journal du contrôle écrit maintenant le processeur.
+
+**Ajout du même jour.** Deux sorts du C1, `p3-grele-0_1` et `p3-boule-1`, refusés dans la CI sur un processeur sans AVX-512 (3 blocs, juste au seuil) et acceptés ailleurs. `--brut` accepte maintenant un sort comme une scène ; seuils et images validées inchangés. Contrôle : un trait pâle de 24 × 3 pixels, ajouté à la photo, est vu dans les deux.

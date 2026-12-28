@@ -431,13 +431,15 @@ const k3cometes=(c,A,t0,t,cible,tm)=>{for(let i=0;i<5;i++){const u=(t-t0-i*.09)/
 /* la grande cloche sonne : de larges ondes qui roulent du beffroi jusqu'à sa tête (du son, jamais de choc) ; u = secondes depuis la cloche */
 const K3SON=['rgba(240,186,88,.75)','#fff0bc'];
 function k3ondesCloche(c,u,cible,force){if(u<0||u>1.7)return;const b=[BELL[0],BELL[1]+60],g=c.globalAlpha;
-  c.globalAlpha=g*.75;for(let i=0;i<4;i++){const v=(u-i*.13)/.75;if(v>0)LB.fx.onde(c,b[0],b[1],46+v*430,46+v*430,v,14*force,K3SON,i*1.6)}
+  /* la cloche et le sol dessous prennent la lumière quand elle sonne */
+  {const q=Math.exp(-u*3.2);LB.matiere.eclaire(c,b[0],b[1],215,.5*q*Math.min(1,force));LB.matiere.eclaire(c,b[0],DECK+8,260,.5*q,.14)}
+  for(let i=0;i<4;i++){const v=(u-i*.13)/.75;if(v>0)LB.fx.onde(c,b[0],b[1],46+v*430,46+v*430,v,14*force,K3SON,i*1.6)}
   const a=Math.atan2(cible[1]-b[1],cible[0]-b[0]),D=Math.hypot(cible[0]-b[0],cible[1]-b[1]);
-  for(let i=0;i<6;i++){const v=(u-.1-i*.1)/.5;if(v>0&&v<1){const d=30+v*(D-30),R_=26+60*v,x=b[0]+Math.cos(a)*(d-R_),y=b[1]+Math.sin(a)*(d-R_),e=(13*(1-v*.5)+2)*force;c.globalAlpha=g*(1-v*.55);LB.fx.virgule(c,x,y,R_,R_,a-1.05,a+1.05,e,K3SON[0]);LB.fx.virgule(c,x,y,R_-e*.06,R_-e*.06,a-.8,a+.8,e*.45,K3SON[1])}}c.globalAlpha=g}
+  for(let i=0;i<6;i++){const v=(u-.1-i*.1)/.5;if(v>0&&v<1){const d=30+v*(D-30);LB.matiere.pousse(c,b[0]+Math.cos(a)*d,b[1]+Math.sin(a)*d,a,2.2*(26+60*v),(1-v)*force)}}}
 /* sonné : l'air vibre autour de son crâne, des arcs de son tournent (k : 0 à 1) */
-function k3acouphene(c,p,k,tm){if(k<=.02)return;const g=c.globalAlpha;
-  for(let s=0;s<2;s++)for(let i=0;i<3;i++){const r=62+i*17+Math.sin(tm*26+i)*3,a=s?0:Math.PI;c.globalAlpha=g*k*(.95-i*.22);LB.fx.virgule(c,p[0],p[1],r,r,a-.7,a+.7,8-i*1.6,K3SON[0]);LB.fx.virgule(c,p[0],p[1],r,r,a-.5,a+.5,3.6-i*.7,K3SON[1])}
-  c.globalAlpha=g*k;for(let i=0;i<3;i++){const a=tm*4.4+i*K3TAU/3;LB.fx.virgule(c,p[0],p[1]-62,58,15,a,a+1.15,7,'#e9b25a');LB.fx.virgule(c,p[0],p[1]-62,58,15,a+.15,a+1.05,3.4,'#fff3c4')}c.globalAlpha=g}
+function k3acouphene(c,p,k,tm){if(k<=.02)return;const M=LB.matiere,T=M.rampe(K3SON);
+  for(let i=0;i<3;i++){const v=(tm*1.5+i/3)%1,r=54+58*v;M.cercle(c,p[0]+2*Math.sin(tm*40+i),p[1],r,r*.96,.12+.82*v,11*k,T,i*2.1)}
+  const v=(tm*1.7)%1;M.cercle(c,p[0],p[1]-62,44+26*v,12+7*v,.12+.8*v,16*k,T,tm)}
 /* la foudre : un tronc épais, des branches ; u = secondes depuis l'éclair (0,75 s de vie) */
 const k3eclair=LB.fx.orage;
 function k3foudre(c,u,p){if(u<0||u>.75)return;const s=reduce?61:61+((u*22)|0),a=u<.42?1:1-(u-.42)/.33;c.save();c.globalAlpha=a;

@@ -1,7 +1,7 @@
 /* ================= Le Doyen vivant : les pièces cuites de VH, articulées =================
    Pose (repère du boss, pieds à l'origine, il regarde à gauche) : x place ; rot penché du buste (négatif : vers le Veilleur) ; dy genoux ; hx hy main lointaine, celle de la lanterne ; nx ny na nf main proche ; tete ; clos ; lum yeux ; lant lumière.
    np : 0 main, 1 poing. doigt : l'index levé devant les lèvres. lib : la lanterne a quitté sa main (chaîne ca angle, cr longueur). bl 0, 1, 2 : étoffes réellement ouvertes. */
-const VD=(()=>{const Q={},K=1.12,{coude,seg}=K6;
+const VD=(()=>{const COTES={},Q={},K=1.12,{coude,seg}=K6;
 /* étoffes, volant, barbe roussie et marques : celles du personnage (VH), états 0, 1, 2. Les robes 1 et 2 sont déjà penchées, on les redresse : le buste se penche ici de lui-même */
 const PENTE=[0,6,14],DECH=[0,.42,.62],DECHL=[0,0,.32],BR=[null,[1,.92,.7,.95,1],[.7,.5,.74,.42,.66]];
 function init(){}
@@ -14,14 +14,14 @@ function draw(c,P,t,o){o=o||{};const G=geo(P),bl=o.bl||0,b=Math.sin(t*1.3)*1.2,v
   /* pieds : chacun reste posé pendant que l'autre passe */if(Math.abs(v)>6||o.pieds)for(const [i,x0] of [[0,-26],[1,8]]){const f=((P.x/58+i*.5)%1+1)%1,st=f<.5?lp(-13,13,f*2):lp(13,-13,(f-.5)*2),lv=f<.5?0:Math.sin((f-.5)*TAU)*5;const X=x0+st;piece(c,`M${X-19} ${1-lv}Q${X-18} ${-7-lv} ${X-4} ${-10-lv}L${X+9} ${-10-lv}L${X+10} ${1-lv}Z`,.26,{r:'corne',w:2})}
   /* robe : elle suit le buste, l'ourlet traîne derrière la marche */c.save();c.transform(1,0,-G.si-PENTE[bl]/76,1,0,0);c.transform(1,0,Math.max(-.12,Math.min(.12,v*.0006))*-1,1,0,0);c.scale(1+.0025*Math.abs(G.d)+.006*Math.sin(P.x*.12),1-(G.d)/120);if(o.brule)o.brule(c);pose(c,VH.Q.robe[bl]);c.restore();
   c.translate(G.w,G.d);c.translate(0,-70);c.rotate(P.rot);c.translate(0,70);
-  /* bras lointain, lanterne */const H=[G.H[0],G.H[1]],E=coudeB([-14,-108],H,30,34);VH.manche(c,[-14,-109+b],E,H,.42,t,1,DECHL[bl]);
+  /* bras lointain, lanterne */const H=[G.H[0],G.H[1]],E=coudeB([-14,-108],H,30,34,0,[COTES,1,t]);VH.manche(c,[-14,-109+b],E,H,.42,t,1,DECHL[bl]);
   if(!P.lib&&!o.sansL){c.save();c.translate(H[0]-9,H[1]+4);c.rotate(-P.rot+P.bal+Math.sin(t*1.2)*.05);if(o.morte)carcasse(c,0,0,1.05,t);else K6.lanterne(c,0,0,1.05*(1+(o.gonfle||0)),P.lant,{t,cas:bl});c.restore()}
   poing(c,H[0],H[1],Math.atan2(H[1]-E[1],H[0]-E[0])*.45+PI*.55*Math.sign(H[1]-E[1]||1)*(H[0]<E[0]?1:.3),-1,{v:.6,k:.68});
   if(bl>1)ET.lambeau(c,-26,-94+b,30,11,.12-P.rot,t,{s:4,v:.5});pose(c,VH.Q.mant[bl],0,b);
   const tx=-17,ty=-121+b;c.save();c.translate(tx,ty);c.rotate(-.05+P.tete-P.rot*.55+.02*Math.sin(t*.7));c.scale(.8,.8);VH.visage(c,t,{st:0,mu:0,lum:P.lum,clos:P.clos>.02?P.clos:null,br:BR[bl]});if(bl)VH.marques(c,bl,t);c.restore();
   if(P.lant>.1&&!P.lib&&!o.morte){c.save();c.globalCompositeOperation='screen';lueur(c,H[0]+6,H[1]-28,38,.24*P.lant);c.restore()}
   /* bras proche. Le haut du bras reste sous le volant, l'avant-bras passe devant ; levé, il emporte le bord du volant. Le coude tombe toujours : en avant quand la main est devant, en dehors quand elle est derrière l'épaule (entre les deux, le bras tourne en profondeur) */
-  const h=G.N,S_=[24,-110+b],dv=h[1]<-90,le=S01(-h[1],104,18),e=coudeB(S_,h,32,34,1);
+  const h=G.N,S_=[24,-110+b],dv=h[1]<-90,le=S01(-h[1],104,18),e=coudeB(S_,h,32,34,1,[COTES,0,t]);
   if(dv)pose(c,VH.Q.vol[bl],0,b);VH.manche(c,S_,e,h,.52,t+2,0,DECH[bl]);
   if(dv){const L=Math.hypot(e[0]-S_[0],e[1]-S_[1])||1,ux=(e[0]-S_[0])/L,uy=(e[1]-S_[1])/L,q=L*lp(.8,.12,le),P2=(x,y)=>[S_[0]+ux*x-uy*y,S_[1]+uy*x+ux*y],R=[P2(-18,-17),P2(q-3,-17),P2(q+4,-6),P2(q+5,5),P2(q-2,17),P2(-18,17)];c.save();c.beginPath();R.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.clip();pose(c,VH.Q.vol[bl],0,b);if(le>.2){ligne(c,R.slice(1,5),T('bure',.06,.8*le),3);ligne(c,R.slice(1,5).map(p=>[p[0]-ux*2.2,p[1]-uy*2.2]),T('bure',.74,.7*le),1)}c.restore()}
   if(bl===1)ET.lambeau(c,44,-109+b,33,11,-.1-P.rot,t,{s:7,v:.42});if(bl>1)ET.lambeau(c,31,-124+b,44,13,-.2-P.rot,t,{s:9,v:.4});if(!dv)pose(c,VH.Q.vol[bl],0,b);const A=poignetA(P.na-P.rot,Math.atan2(h[1]-e[1],h[0]-e[0]));

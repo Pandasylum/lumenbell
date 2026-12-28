@@ -3,8 +3,11 @@
 (function(){
 const{TAU,PI,cl,lp,S01,G,H1,ENC,BRZ,BRF,LAI,lueur,ruban,eclat,cuire,poser,rev,filet,rivets,plaque}=NV;
 const OR='255,214,120',FR='150,240,255';
+/* la lumière froide des phares : son cœur reste bleu d'eau, un cœur blanc virait au rose sur le ciel */
+NV.PHARE=['#07303c','#146a7c','#3fa9bd','#6fd0de','#9fe6ee','#c4f3f4'];
 /* onde : couronne effilée (épaisse devant, fine derrière), au lieu d'un cercle au trait */
-NV.onde=(c,x,y,rx,ry,col,w)=>{if(rx<=0||ry<=0||w<=0)return;if(rx<13||w<1.6){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.stroke();return}
+/* une couleur transparente est une onde de lumière : le cercle commun ; une couleur pleine est une matière (la jante de la roue) */
+NV.onde=(c,x,y,rx,ry,col,w)=>{if(rx<=0||ry<=0||w<=0)return;const q=/^rgba\((\d+),\d+,(\d+),([^)]+)/.exec(col);if(q&&rx>=13){if(+q[1]>60){const g=c.globalAlpha;c.globalAlpha=g*cl(+q[3]);LB.matiere.cercle(c,x,y,rx,ry,.3,w*2.4,+q[1]>+q[2]?'or':'claire',2);c.globalAlpha=g}return}if(rx<13||w<1.6){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.stroke();return}
   const g=w*.75,k=Math.min(1,ry/rx);c.fillStyle=col;c.beginPath();c.ellipse(x,y+g*.2*k,rx+g*.5,ry+g*.5*k+.3,0,0,TAU);const ix=Math.max(.1,rx-g*.45),iy=Math.max(.1,ry-g*.55*k-.3);c.ellipse(x,y-g*.36*k,ix,iy,0,TAU,0,true);c.fill('evenodd')};
 /* éclats : aiguilles effilées et petits losanges qui retombent (un seul remplissage) */
 NV.gerbe=LB.fx.gerbe;
@@ -13,7 +16,7 @@ const T_OR=['rgba(255,176,60,.34)','#ffd066','#fffbe8'],T_FR=['rgba(70,190,240,.
 NV.foudre=(c,a,b,o={})=>{o.T=o.or?T_OR:T_FR;const p=LB.fx.eclair(c,a,b,o),x=p[0],y=p[1];if((o.k==null||o.k>0)&&(o.al==null||o.al>0))lueur(c,x,y,(o.w||4)*7,o.or?OR:FR,.8*(o.al==null?1:o.al));return[x,y]};
 /* faisceau : la lumière commune, de la lampe au sol, et sa tache. Même emprise que le jeu (w1 de chaque côté) */
 NV.cone=(c,s,tx,w0,w1,al,t,sol=G+4)=>{if(al<=0)return;const[ox,oy]=s,M=LB.matiere,dx=tx-ox,dy=sol-oy,l=Math.hypot(dx,dy)||1,ry=w1*.15+2,q=w1*Math.abs(dx)/l;c.save();
-  /* il va un peu plus loin que le sol, et c'est le sol qui l'arrête */c.beginPath();c.rect(-400,-500,2000,500+sol+ry*.6);c.clip();M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al,t,'claire',{nl:7,ng:18});c.restore();
+  /* il va un peu plus loin que le sol, et c'est le sol qui l'arrête */c.beginPath();c.rect(-400,-500,2000,500+sol+ry*.6);c.clip();/* il éclaire le brouillard et l'eau qu'il traverse */c.save();c.globalCompositeOperation='color-dodge';M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al*.6,t,NV.PHARE,{nl:0,ng:0});c.restore();M.eclaire(c,tx,sol,w1*3.2,.55*al,.3,[.8,.95,.95]);M.rayon(c,s,[tx+dx/l*q,sol+dy/l*q],w0,w1*Math.max(.55,Math.abs(dy)/l),al,t,'claire',{nl:7,ng:18});c.restore();
   M.tache(c,tx,sol,w1*1.15,ry*1.5,al,'claire');
   c.save();c.globalAlpha*=al;c.fillStyle='#eaffff';c.beginPath();for(let i=0;i<9;i++){const u=(t*2.1+i/9)%1,x=tx+((i*.618)%1*2-1)*w1*.95,y=sol-u*(16+w1*.24)*(.5+H1(i,6)),r=(1-u)*2.3;c.moveTo(x+r,y);c.ellipse(x,y,r*.7,r*1.3,0,0,TAU)}c.fill();c.restore();
   lueur(c,ox,oy,w0*2.1+8,'200,250,255',.7*al)};

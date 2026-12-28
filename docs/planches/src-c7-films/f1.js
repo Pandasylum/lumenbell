@@ -17,6 +17,6 @@ function fin1(c,t){const g=so(w(t,0,3.4)),r=so(w(t,F1.recul[0],F1.recul[1]+.6)),
  sommetF(c,t,V,{jour:jo,nuit:nu,flou:.8,pris:1,tour:r>0,lx:690,ref:{x:0,z:-9},apres(c){puitsF(c,t,{f,lum:.85*son*(1-f),sang:1-es(t,F1.coup,F1.clos[0]+.6),joint:es(t,F1.clos[1]-.7,F1.clos[1])*(1-.75*es(t,F1.clos[1]+.2,F1.clos[1]+3))});
    /* la clarté de la cloche tombe sur les dalles */if(son>.02){c.save();c.globalCompositeOperation='screen';for(let i=0;i<5;i++)poly(c,cercle3(170+i*62,0).filter(p=>p[1]<900),`rgba(255,214,140,${.05*son})`);c.restore()}},
  },[[60,()=>ombre1(c,t,0)],[CLO1.Z,()=>clocheF(c,CLO1.X,CLO1.h,CLO1.Z,CLO1.k,{a:bat,a1:batF1(t-.3),a2:batF1(t-.7),b:batt,son,t,o:.75-.3*jo,f:.42+.3*jo})],[-8,()=>ombre1(c,t,1)],
-  [-22,()=>figV(c,X,-22,1,(c,om)=>mar?LB.drawWatcher(c,0,0,'walk',t,{id:'f1',vit:100}):LB.drawWatcher(c,0,0,'raise',t,{id:'f1',k:es(t,F1.leve,F1.coup),lanternCol:'#fff6de',...geste1(t),...(om?{glow:0}:null)}))],
+  [-22,()=>figV(c,X,-22,1,(c,om)=>mar?LB.drawWatcher(c,0,0,'walk',t,{id:'f1',vit:100,lanternCol:'#f4f8ff'}):LB.drawWatcher(c,0,0,'raise',t,{id:'f1',k:es(t,F1.leve,F1.coup),lanternCol:'#f4f8ff',...geste1(t),...(om?{glow:0}:null)}))],
   [40,()=>{const l=es(t,F1.chaine+.9,F1.chaine+2.6),q=es(t,F1.coup,F1.coup+.3)*(1-es(t,F1.coup+.3,F1.coup+1.4)),px=-365;const P=figL(c,px,40,1.02,c=>{c.scale(-1,1);return PR.premier(c,0,0,t,{...JEU.mel(JEU.ench,JEU.delivre(t),x=>es(x,F1.chaine+.9,F1.chaine+2.8),t,{proche:.5}),vent:.3+.5*son})});if(P)chainesP(c,t,'pa1',px,P,[F1.chaine,F1.chaine+.32])}]]);
  onde1(c,t);vign(c,.5+.2*nu)}
