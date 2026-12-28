@@ -110,7 +110,7 @@ function robot({lien,ph,dk,T,CAS,lu,ici,graine,sans}){
       const avant=act.filter(o=>o!==c&&o.e<=c.s+.02).pop();   /* le coup d'avant doit être fini quand le bouton s'abaisse, et assez relâché pour que la fatigue reparte de zéro ; après un saut, elle ne compte qu'une fois retombé */
       c.libre=avant?avant.e+.06:0;const cas=reste.find(k=>{const p=plan(k,c);/* le dôme ne se lève qu'à l'approche du sort (vue) : pris plus tôt, il ne fatigue pas encore */if(k==='fatigue'&&A.vue&&p[0]<c.s-A.vue()){r.essais[k]=T.essais;return false}if(p&&(p[0]<=t+N||avant&&p[0]<avant.e+(k==='fatigue'?avant.k==='saut'?.5:.2:.06))){if(k==='fatigue'||k==='tient')r.essais[k]=(r.essais[k]||0)+1;return false}return true});
       vus.add(c.q);if(!cas)continue;const suite=act.find(o=>o.s>c.s+.02&&o!==c);
-      x={c,q:c.q,cas,p:plan(cas,c),r,s:c.s,e:c.e,W:Math.min(c.e+T.fin,suite?suite.s-.12:1e9),b0:A.brise(),pv:null,hit:null,fois:0,ap:null,re:null,br:null}}
+      x={c,q:c.q,cas,p:plan(cas,c),r,s0:c.s,s:c.s,e:c.e,W:Math.min(c.e+T.fin,suite?suite.s-.12:1e9),b0:A.brise(),pv:null,hit:null,fois:0,ap:null,re:null,br:null}}
     /* un essai en cours : tant que le sort n'est pas sur lui, ses temps peuvent encore bouger */
     if(x){const c=L.find(o=>o.q===x.q);if(c&&t<x.s-T.avant-.1&&Math.abs(c.s-x.s)>1e-4){c.lu=x.c.lu;c.choc=x.c.choc;c.libre=x.c.libre;x.W+=c.e-x.e;x.s=c.s;x.e=c.e;x.p=plan(x.cas,c)}}
     const pris=x&&t>=Math.min(x.s-T.avant,x.p?x.p[0]:1e9)-.02;
@@ -123,7 +123,7 @@ function robot({lien,ph,dk,T,CAS,lu,ici,graine,sans}){
       else{const c=act.find(o=>!(x&&o.q===x.q)&&!(o.fait)&&t<reussi(o)[1]);if(c&&t>=reussi(c)[0]&&!(x&&x.p&&reussi(c)[1]>x.p[0])){if(S().held)ote();A.bas();main={q:c.q}}else if(S().held&&!main)ote()}}
     const pv=S().hp;A.pas();
     if(x&&x.pv!=null){const b=A.brise(),t2=A.t();if(b!==x.b0&&x.br==null)x.br=b;if(S().hp<x.pv){x.fois+=x.pv-S().hp;x.pv=S().hp;if(x.hit==null)x.hit=t2}
-      if(t2>=x.W||!A.joue()){const k=v=>v==null?null:+(v-x.s).toFixed(3);x.r.cas[x.cas]={pv:x.fois,hit:k(x.hit),br:k(x.br),ap:k(x.ap),re:k(x.re),e:k(x.e),W:k(x.W)};ote();x=null;plein()}}
+      if(t2>=x.W||!A.joue()){const k=v=>v==null?null:+(v-x.s).toFixed(3);/* le sort a changé d'heure après l'appui (combo recousu) : l'essai de fatigue ne prouve rien */if(x.cas==='fatigue'&&Math.abs(x.s-x.s0)>.1)x.r.essais[x.cas]=(x.r.essais[x.cas]||0)+1;else x.r.cas[x.cas]={pv:x.fois,hit:k(x.hit),br:k(x.br),ap:k(x.ap),re:k(x.re),e:k(x.e),W:k(x.W)};ote();x=null;plein()}}
     else if(S().hp<9){if(!x){const c=L.filter(o=>o.g!=='rien'&&Math.abs(o.e-t)<.25).sort((a,b)=>Math.abs(a.e-t)-Math.abs(b.e-t))[0],k=c?c.k+' '+c.g:'?';rates[k]=(rates[k]||0)+1}plein()}
     if(n&&n%600===0&&ici.every(k=>R[k])&&Object.values(R).every(r=>CAS.every(k=>r.cas[k]||k==='garde'&&r.g==='tenir'||(r.essais[k]||0)>=T.essais)))break}
   return{R,calme,rates,fat:fat(),duree:Math.round(n*N)}}
