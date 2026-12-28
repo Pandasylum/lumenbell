@@ -12,6 +12,7 @@ js/08-state.js
 js/10-effects.js
 js/20-p1-logic.js
 js/21-decor-kit.js
+js/21-citadelle.js
 js/22-p1-pierres.js
 js/22-p1-decor.js
 js/23-decor-matiere.js

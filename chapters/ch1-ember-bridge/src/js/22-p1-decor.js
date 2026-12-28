@@ -46,8 +46,10 @@ function cretes(c,base,amp,seed,cols,k){const p=ridge(c,base,amp,seed,cols[1],0)
       for(const [x,y,w,h,sd,a] of [[268,262,420,40,11,1],[905,262,300,44,23,.95]].concat(XL<0?[[XL+40,240,240,34,31,.9]]:[]))LB.vol.nues(c,x-w/2,y,w,h,sd,'206,140,132','74,50,104',a,1);
       c.translate(0,DY);
       cretes(c,316,28,3,['#6f4468','#99667b','#dca08c'],.8);
+      /* la crête de la citadelle des Veilleurs : mêmes tons, mêmes versants, même brume que ses voisines */{const pts=[[222,376],[229,342],[231,322],[233,308],[237,298],[252,297],[272,296.5],[294,297.5],[305,298],[309,309],[312,322],[318,342],[326,376]],p=new Path2D(),cols=['#6f4468','#99667b','#dca08c'];p.moveTo(222,H+30);for(const q of pts)p.lineTo(...q);p.lineTo(326,H+30);p.closePath();c.fillStyle=cols[1];c.fill(p);c.save();c.clip(p);BRP.versants(c,pts,28,19,cols);/* la neige : les mêmes faces, en clair, sur tout le plateau, le bas en dents inégales qui descendent par endroits sur les flancs, et quelques plaques plus bas */{c.save();const n=new Path2D();[[215,280],[335,280],[335,311],[323,306],[317,322],[313,308],[306,303],[297,306],[293,302],[283,304],[279,309],[272,302],[263,305],[258,300],[249,303],[243,308],[239,322],[234,307],[226,311],[215,307]].forEach((q,i)=>i?n.lineTo(...q):n.moveTo(...q));n.closePath();for(const P of[[[244,321],[251,318],[256,324],[249,327]],[[298,322],[304,319],[307,328],[301,331]],[[266,316],[272,314],[270,321]]]){P.forEach((q,i)=>i?n.lineTo(...q):n.moveTo(...q));n.closePath()}c.clip(n);BRP.versants(c,pts,28,19,['#96708f','#b98ea4','#e4bcba']);c.restore()}c.strokeStyle='rgba(255,220,192,.44)';c.lineWidth=1.3;c.stroke(p);c.restore()}
       c.fillStyle=lg(c,0,300,0,372,[[0,'rgba(226,150,128,0)'],[1,'rgba(226,150,128,.62)']]);c.fillRect(XL,296,XW,90);
       BRP.tour(c,432,232,9,{fen:.6});if(XR>W+60)BRP.tour(c,W+58,238,7,{fen:.4});
+      CITA.loin(c,{x:270,y:298,s:.4,jour:1,neige:{ns:'#6f4468',nm6:'#99667b',nl:'#e6b09c'},air:'176,112,128',a:.3});
       BRP.viaduc(c);
       cretes(c,354,23,8,['#462a4c','#6e4562','#b57a7a'],.9);
       BRP.tour(c,112,112,27,{fen:.8});

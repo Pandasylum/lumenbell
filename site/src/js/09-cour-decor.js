@@ -60,38 +60,8 @@ function ciel(c){c.fillStyle=lg(c,0,0,0,316,[[0,'#0c1131'],[.26,'#23264f'],[.5,'
   HB.monts(c,[-MG,960+MG],278,44,11,.46,Lm,LO,'#dba086');c.fillStyle=lg(c,0,238,0,300,[[0,'rgba(232,166,134,0)'],[1,'rgba(236,172,138,.72)']]);c.fillRect(-MG,238,W,100);
   HB.monts(c,[-MG,960+MG],304,32,29,.26,Lm,LO,'#a2707e');c.fillStyle=lg(c,0,278,0,332,[[0,'rgba(214,146,128,0)'],[1,'rgba(222,154,132,.7)']]);c.fillRect(-MG,278,W,70)}
 /* ---------- 2. la citadelle des Veilleurs, sur son éperon ---------- */
-const CI=['#33234a','#4a3259','#6a4769','#93647a','#cf957f','#ffe2c4'];
-/* les pierres et les ardoises sont celles du bâti commun (shared/js/33-bati.js), noyées dans l'air du soir ; la lune est à droite */
-const RC={pierre:CI,laiton:BO,bure:['#1c1330','#33234a','#543a63','#7a5472','#b07f86','#f0c8ae'],toit:['#241a3e','#3b2b56','#5a4270','#86607f','#c69189','#ffe0c4'],corne:BO,ombre:CI,etole:['#4a3259','#7c5772','#b3808a','#dba690','#f6cdaa','#fff0da'],fer:['#1c1330','#33234a','#5a4270','#93647a','#cf957f','#ffe2c4'],lum:['#3a1a1c','#7a3a24','#c9743c','#f3b56a','#ffd999','#fff3d6']},OEIL=(x,y)=>LB.vol.vue({x,y,s:1,hy:HZ});
-/* une tour au loin : x, b son pied, w demi-largeur, top - toit la pointe ; o.f : ses fenêtres, [de côté, sous la corniche] */
-function tourL(c,x,b,w,top,toit,sd,o){o=o||{};const q=w*.84,h=b-top+toit-17-q*2.9,k=o.k||0;LB.vol.tourelle6(c,OEIL(x,b),0,0,q,h,{R:RC,v:.36,cote:1,seed:sd,k:1,rond:1,hh:4.6,sw:7.5,voile:()=>['#c98a78',.1+k*.9],fen:(o.f||[]).map(([d,y])=>[h-8-y,d/q])})}
-function murL(c,x0,x1,b,top,v){LB.vol.nappe(c,(u,z)=>[x0+u,b-z],x1-x0,b-top,{R:CI,hh:5.4,sw:10,j:.5,seed:x0|0,ton:(u,z)=>v+.05*z/(b-top)});poly(c,[[x0,top+3],[x0,top+6],[x1,top+6],[x1,top+3]],css(ramp(CI,.06),.7));poly(c,[[x0-1,top+3],[x0-1,top],[x1+1,top],[x1+1,top+3]],css(ramp(CI,v+.16)));trait(c,[[x0-1,top],[x1+1,top]],css(ramp(CI,.86),.8),.8);
-  /* merlons : face, flanc que prend la lune, chaperon */for(let x=x0;x<x1-6;x+=10){poly(c,[[x,top],[x,top-6],[x+5,top-6],[x+5,top]],css(ramp(CI,v+.06)));poly(c,[[x+5,top],[x+5,top-6],[x+7,top-6.6],[x+7,top-.6]],css(ramp(CI,.7)));poly(c,[[x-.6,top-6],[x+1.2,top-7.8],[x+7.6,top-7.8],[x+5.6,top-6]],css(ramp(CI,.92)));trait(c,[[x+.4,top-3],[x+4.6,top-3]],css(ramp(CI,v-.14),.7),.6)}}
-const TER=[424,560,266],BEF=[318,150],FAN=[[268,112,-1],[356,92,1],[846,140,1]],CHEM=[391,196];
-function citadelle(c){
-  c.save();c.translate(330,250);piton(c,{seed:19,w:118,h:92,R:teinte(CI,'#b9796f',.18),side:1,n:15,y:0,fond:'#cf8f7c'});c.restore();
-  /* la terrasse : arches qui plongent dans les nuages, puis un pont */
-  const [a,b,y]=TER;for(let i=0;i<5;i++){const x=a-6+i*29,w=29;poly(c,[[x,y+6],[x+w,y+6],[x+w,340],[x,340]],css(ramp(CI,.26)));c.fillStyle=css(ramp(teinte(CI,'#d79a82',.55),.62));c.beginPath();c.moveTo(x+6,340);c.lineTo(x+6,y+27);c.quadraticCurveTo(x+w/2+1,y+9,x+w-3,y+27);c.lineTo(x+w-3,340);c.fill();c.fillStyle=css(ramp(CI,.74));c.fillRect(x+w-3,y+22,3,90);c.fillStyle=css(ramp(CI,.12));c.fillRect(x+3.4,y+20,2.6,90)}
-  poly(c,[[a-14,y+8],[a-14,y-1],[b+2,y-1],[b+2,y+8]],css(ramp(CI,.4)));poly(c,[[a-14,y-1],[a-6,y-5],[b-4,y-5],[b+2,y-1]],css(ramp(CI,.8)));trait(c,[[a-14,y-1],[b+2,y-1]],css(ramp(CI,1),.8),1);
-  /* corps de la citadelle */
-  tourL(c,268,300,15,158,44,3,{f:[[1,16]],k:.12});tourL(c,392,300,11,206,24,5,{k:.1});murL(c,250,420,300,222,.24);
-  tourL(c,356,300,21,152,58,7,{f:[[-5,18],[5,42]]});
-  /* le petit beffroi : quatre piliers, un toit, et le vide où pend la cloche */
-  {const [x,q]=BEF,V=OEIL(x,300),R=RC,U=(t,a)=>css(ramp(CI,t),a),y1=q+36,h=300-y1,o_={R:CI,hh:4.6,sw:7.5,cote:1,n:14,rond:1,seed:9,voile:()=>['#c98a78',.1]};LB.vol.fut(c,V,0,0,()=>14,0,h-6,{...o_,v:.36});LB.vol.fut(c,V,0,0,Y=>14+3.4*cl((Y-h+6)/6),h-6,h,{...o_,hh:3,sw:4,v:.24});LB.vol.fut(c,V,0,0,()=>17.4,h,h+4,{...o_,hh:4,v:.44});
-   LB.vol.fente6(c,(X,Y,Z)=>[x-2+X+(Z||0)*.3,300-Y],0,h-26,2.1,12,(t,a)=>css(ramp(CI,t),a==null?1:a),R,.42,1,1);
-   /* la chambre ouverte : le plancher, les piliers du fond dans l'ombre, l'intérieur du toit, puis les piliers de devant, face et flanc */const pi=(X,w,y,z,f,g)=>{poly(c,[[X,z],[X,y],[X+w,y],[X+w,z]],U(f));poly(c,[[X+w,z],[X+w,y],[X+w+2,y-.8],[X+w+2,z-.8]],U(g));for(let Y=y+4;Y<z;Y+=5){trait(c,[[X+.4,Y],[X+w-.2,Y]],U(f-.14,.8),.6);trait(c,[[X+w+.2,Y],[X+w+1.8,Y-.6]],U(g-.2,.7),.6)}for(const Y of[y,z-2.2]){poly(c,[[X-1,Y+2.2],[X-1,Y],[X+w+1,Y],[X+w+1,Y+2.2]],U(f+.16));poly(c,[[X+w+1,Y+2.2],[X+w+1,Y],[X+w+3,Y-.8],[X+w+3,Y+1.4]],U(Math.min(1,g+.14)))}};
-   poly(c,[[x-15,y1-4],[x-12,y1-7],[x+18,y1-7],[x+15,y1-4]],U(.5));for(const d of[-10.5,8.5])pi(x+d,2.6,q+4,y1-6,.12,.34);poly(c,[[x-17,q+6],[x-12,q+1],[x+14,q+1],[x+18,q+6]],U(.03));for(let i=0;i<6;i++)trait(c,[[x-14+i*5.4,q+6],[x-10+i*4.4,q+2]],U(.2),.8);
-   /* la poutre qui porte la cloche */poly(c,[[x-14,q+7],[x-14,q+3.6],[x+14,q+3.6],[x+14,q+7]],css(ramp(BO,.2)));trait(c,[[x-14,q+3.8],[x+14,q+3.8]],css(ramp(BO,.62)),.7);
-   for(const d of[-16,11])pi(x+d,3.6,q+4,y1-3,.3,.78);
-   /* sablière à deux faces, bouts de chevrons, puis le toit : deux versants d'ardoises, l'arête, son épi */poly(c,[[x-19,q+6],[x-19,q+2.6],[x+16,q+2.6],[x+16,q+6]],U(.3));poly(c,[[x+16,q+6],[x+16,q+2.6],[x+20.5,q+1],[x+20.5,q+4.2]],U(.72));for(let i=0;i<8;i++)poly(c,[[x-18+i*4.4,q+4],[x-18+i*4.4,q+1.6],[x-16+i*4.4,q+1.6],[x-16+i*4.4,q+4]],U(.52));
-   const cb=(a,b,u)=>[lp(a[0],b[0],u)-Math.sin(Math.PI*u)*(a[0]-b[0])*.17,lp(a[1],b[1],u)],s0=[x-1,q-30],A=[x-23,q+3],B_=[x+15,q+3.6],C_=[x+24,q+.6],pan=(P0,P1,v,sd)=>LB.vol.nappe(c,(u,z)=>{const a=cb(P0,s0,z/34),b=cb(P1,s0,z/34);return[lp(a[0],b[0],u/40),lp(a[1],b[1],u/40)]},40,33.6,{R:RC.toit,hh:4,sw:5.4,j:.3,ecaille:1,bruit:.14,seed:sd,ton:()=>v});pan(A,B_,.34,5);pan(B_,C_,.74,8);
-   {const L_=[];for(let i=0;i<=8;i++)L_.push(cb(B_,s0,i/8));trait(c,L_,css(ramp(RC.toit,.95),.8),1);const M_=[];for(let i=0;i<=8;i++)M_.push(cb(C_,s0,i/8));trait(c,M_,css(ramp(RC.toit,1),.8),.9);trait(c,[A,B_],U(.06),1.2);trait(c,[B_,C_],U(.3),1)}trait(c,[s0,[s0[0],s0[1]-9]],U(.3),1.4);c.fillStyle=U(.86);c.beginPath();c.arc(s0[0],s0[1]-3,1.8,0,TAU);c.fill()}
-  /* logis bas : une vraie maison du bâti commun, trois fenêtres allumées */
-  {const M=LB.vol.maison6(c,383,248,34,19,17,.4,{R:RC,type:1,d:-1,lune:-1});for(const f of M){const [X,Y,q]=f;c.fillStyle='#f3b56a';c.fillRect(X-1.5,Y-2.2,3,4.4);c.fillStyle='#ffe2ac';c.fillRect(X-1.5,Y-2.2,1.2,4.4)}if(M.ch){CHEM[0]=M.ch[0];CHEM[1]=M.ch[1]}}/* le mur passe devant elle */murL(c,366,424,300,240,.34);
-  /* tout au bout, une tour seule : une autre maison des Veilleurs */
-  tourL(c,846,330,9,184,44,13,{k:.42,f:[[0,12]]});
-  /* la brume monte du vide et mange les pieds */
-  c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,226,0,316,[[0,'rgba(222,154,132,0)'],[.6,'rgba(222,154,132,.42)'],[1,'rgba(230,166,140,.9)']]);c.fillRect(-MG,220,W,130);c.restore()}
+/* la pièce est celle du Chapitre I (chapters/ch1-ember-bridge/src/js/21-citadelle.js) */
+const {CI,RC,OEIL,TER,BEF,FAN,CHEM,citadelle}=CITA;
 /* ---------- 3. la cour ---------- */
 /* rempart du fond : merlons vus en perspective, flanc tourné vers le point de fuite ; un pan est tombé */
 const ZR=800,ZR2=884,H0=78,XG=60,XD=1180,MER=[];for(let x=74,i=0;x<1180;x+=150,i++)MER.push([x,x+92,i===3?102:142,i===3]);
