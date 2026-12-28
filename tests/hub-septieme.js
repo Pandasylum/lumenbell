@@ -19,7 +19,7 @@ const srv=require('http').createServer((q,r)=>{const u=decodeURIComponent(q.url.
 const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-end','1']));
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const B='http://127.0.0.1:'+srv.address().port+'/site/',b=await launch();
   const ouvre=async(tag,keys,o={})=>{const ctx=await b.newContext({viewport:o.vp||{width:915,height:412},locale:'fr-FR',reducedMotion:o.doux?'reduce':'no-preference'});
-    await ctx.addInitScript(k=>{if(!localStorage.getItem('__i')){localStorage.setItem('__i','1');for(const a in k)localStorage.setItem(a,k[a])}},keys);
+    await ctx.addInitScript(k=>{if(!localStorage.getItem('__i')){localStorage.setItem('lb-lang','fr');localStorage.setItem('__i','1');for(const a in k)localStorage.setItem(a,k[a])}},keys);
     const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+' : '+m.text())});
     await pg.goto(B+(o.page||'essai.html')+(o.q||''));if(!o.q&&!o.garde)await pg.click('#gateBtn');return{pg,ctx}};
   const scene=async(pg,tag)=>{const a=await pg.waitForFunction(()=>window.__h.RV.on,null,{timeout:15000}).then(()=>1,()=>0);ok(a,tag+' : la scène ne part pas');

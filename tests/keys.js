@@ -81,7 +81,7 @@ for(const [ch,c] of [...COMMON.flatMap(c=>[['ch1',c],['ch2',c]]),...CH1.map(c=>[
 // Ecriture dans chaque chapitre : cles lb-* seulement ; puis l'autre chapitre (meme origine file://) relit le choix
 for(const [ch,other] of [['ch1','ch2'],['ch2','ch1']]){
  const c={nom:'ecriture',locale:'fr-FR',keep:true};const {ctx,pg}=await open(b,ch,c);   // keep : pas de script d'init (il viderait le stockage vu par la 2e page)
- await pg.click('#langs button[data-lang=en]');await pg.evaluate(()=>{const s=((id,v)=>{const g=document.getElementById('mGear');g.click();document.querySelector('#lbSet [data-id='+id+'] [data-v='+v+']').click();g.click()}),z=id=>{const g=document.getElementById('mGear');g.click();const i=document.querySelector('#lbSet [data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}));g.click()};z('snd');z('mus');s('help',true)});
+ await pg.evaluate(()=>document.querySelector('#lbSet [data-id=langue] [data-v=en]').click());await pg.evaluate(()=>{const s=((id,v)=>{const g=document.getElementById('mGear');g.click();document.querySelector('#lbSet [data-id='+id+'] [data-v='+v+']').click();g.click()}),z=id=>{const g=document.getElementById('mGear');g.click();const i=document.querySelector('#lbSet [data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}));g.click()};z('snd');z('mus');s('help',true)});
  const k=await pg.evaluate(()=>{const o={...localStorage};delete o.__init;return o});console.log(ch,'ecriture',JSON.stringify(k));
  if(k['lb-lang']!=='en'||k['lb-snd']!=='0'||k['lb-mus']!=='0'||k['lb-help']!=='1')errs.push(ch+' ecriture : cles lb-* non ecrites');
  if(Object.keys(k).some(x=>/^(pn|db|eb)-/.test(x)))errs.push(ch+' ecriture : ancienne cle ecrite');
