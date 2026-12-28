@@ -26,13 +26,15 @@ function fins7(T){const Q=S.m.Q,dl=MO.GS.DL!=null?MO.GS.DL:Q.k<5?1.65:2.4,c=T+C7
   if(LB.motion.reduced()){Q.pars=M.court?LOIN:Q.rentre[1]+.5;M.fin=M.court?Q.valide[1]+M7T.revuFin:Q.pars+M7T.sort;return}
   /* le passage (29-passage.js) l'emmène ; déjà vue, le fantôme rentre plus vite */if(M.court)Q.rentre=[Q.valide[1]+.1,Q.valide[1]+1.3];Q.pars=LOIN;M.fin=Q.rentre[1]+M7T.pose}
 /* ---------- une passe : le combo du début ---------- */
+/* le début visible du sort tenu : la première pose de son géant ; salle I (combos écrits à la main) : 1,3 s avant, comme les autres */
+function debut7(g,m){const a=g.a;return a&&a.geste?a.geste(a,m)[0][0]:g.a0-1.3}
 function passe7(t){const M=S.m,Q=M.Q,N=C7M.NIV[C7M.ET.n],m=Q.S.mk(N.pas,C7M.ET.n);
   m.per=m.g.filter(g=>g.k==='percer');m.op=m.per[0].op;if(m.op2)m.op2=LOIN+3;m.dur=LOIN;
   for(const g of m.g){g.pl=g.t;   /* pl : l'instant prévu par la planche */
     if(g.k==='percer'){g.t=LOIN;if(g.deux)g.op=LOIN+3}
     else if(g.k==='sauter')g.t=LOIN;
-    else if(g.k==='tenir'){g.sans=1;g.kv=0;g.a0=g.f==null?m.f:g.f}
-    else if(g.k==='relâcher'){g.sans=1;g.kv=0;g.a0=g.t;g.pl=g.t1;g.t1=LOIN;g.re=0}
+    else if(g.k==='tenir'){g.sans=1;g.kv=0;g.a0=g.f==null?m.f:g.f;g.deb=debut7(g,m)}
+    else if(g.k==='relâcher'){g.sans=1;g.kv=0;g.a0=g.t;g.pl=g.t1;g.t1=LOIN;g.re=0;g.deb=debut7(g,m)}
     else if(g.k==='marteler'){g.nb=g.tc.length;g.tc=[];g.pl=g.t1;g.t1=LOIN;g.but=0}}
   /* avant le marteler gagné, il ne s'ouvre pas et rien ne suit */
   if(m.g[m.g.length-2].k==='marteler')m.op=m.per[0].op=LOIN+1;
@@ -44,7 +46,7 @@ function refait(){const M=S.m,m=M.p.m,s=heureM()-M.p.t,old=m.kp;listes();if(!old
   const w=x=>{const u=(x-s)/M7T.lie,B=n(x);if(u>=1){if(m.kp===w)m.kp=n;return B}const A=Object.assign({},old(x)),q=doux(u),R=Object.assign({},B);for(const i in R)if(typeof R[i]==='number'&&typeof A[i]==='number')R[i]=A[i]+(R[i]-A[i])*q;return R};m.kp=w}
 /* tout ce qui suit le geste g glisse de d secondes (marteler dure ce que le joueur le fait durer) */
 function glisse7(m,g,d){const i=m.L.indexOf(g.a),av=g.a.f1,un=(o,K)=>{for(const n of K)if(typeof o[n]==='number'&&o[n]<LOIN)o[n]+=d};
-  for(const a of m.L.slice(i+1)){un(a,['t','f','f1','nb','v','v0','plein','vr','vh','fin']);if(a.e)a.e=a.e.map(x=>x+d);const h=a.g;un(h,['t','t1','f','v0','plein','imp','fe','a0','pl']);if(h.tc)h.tc=h.tc.map(x=>x+d)}
+  for(const a of m.L.slice(i+1)){un(a,['t','f','f1','nb','v','v0','plein','vr','vh','fin']);if(a.e)a.e=a.e.map(x=>x+d);const h=a.g;un(h,['t','t1','f','v0','plein','imp','fe','a0','pl','deb']);if(h.tc)h.tc=h.tc.map(x=>x+d)}
   m.coups=m.coups.map(c=>c>av?c+d:c);m.chocs=m.chocs.map(([c,f])=>[c>av?c+d:c,f]);g.a.f1+=d;for(const s of S.m.sons)if(s.t-S.m.p.t>av)s.t+=d;
   if(m.g.some(h=>h.k==='percer')&&i<m.L.length-1){m.op+=d;m.per[0].op=m.op}}
 /* ---------- les bruits ---------- */
@@ -62,7 +64,7 @@ function rate7(g,dt){const M=S.m,p=M.p,m=p.m,s=heureM()-p.t;g.res='rate';g.rate=
 /* un combo raté finit de se jouer ; la même pause que sur la planche, puis il recommence */
 function finRate(){const {m,t}=S.m.p,N=C7M.NIV[C7M.ET.n],der=m.g[m.g.length-1],L=m.g.reduce((n,q)=>Math.max(n,q.casse||0,q.t1<LOIN?q.t1:q.pl,q.k==='sauter'?q.imp:q.t<LOIN?q.t:0),0);m.fin=der.k==='relâcher'&&der.rate&&der.tt!=null?der.tt+LB.recup('rate'):L+LB.recup('rate');S.m.p.fin=t+m.fin}
 function juger7(){const M=S.m,p=M.p,m=p.m,pl=S.pl,s=heureM()-p.t,x=suivant7();
-  if(S.held&&x&&TENU(x)&&x!==M.leurre)LB.tenir.leve(S.dome,gt);
+  if(S.held&&x&&TENU(x)&&x!==M.leurre)LB.tenir.leve(S.dome,gt,M.t0+p.t+x.deb);
   for(const h of LB.tenir.pas(S.dome,tenus7(),gt)){const g=h.g;if(h.res==='ok'){LB.hero.stopped(pl,g.k==='relâcher'?'release':true);LB.contre.reset();son('arret');reussi7(g)}else{if(h.pris==null)g.nu=1;rate7(g);if(S.mode!=='play')return}}
   for(const h of tenus7())if(h.tombe!=null&&h.g.casse==null){/* le dôme vient de céder : ce qu'il tenait retombe */const g=h.g;g.casse=s;g.rate=1;g.tt=h.tombe-M.t0-p.t;g.amb=!S.dome.bleu;if(!M.rate){M.rate=true;m.rv=1;m.g=m.g.filter(q=>q.k!=='percer');M.leurre=null}finRate();refait()}
   if(S.held&&S.dome.brise===gt)S.held=false;

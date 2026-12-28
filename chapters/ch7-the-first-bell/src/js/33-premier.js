@@ -39,7 +39,7 @@ function enchaine(L){const p=S.p,F=p.F,C=kit(),T=heureP(),SO=C.SORTS;if(p.L.some
     let k=decale(s.clesH,t0),A=decale2(s.av,t0),Z=decale2(s.ar,t0);
     if(!der){const e=f+P2T.suite,ra=(Q,x0)=>{const l=Q[Q.length-1];if(l&&l[2]!==x0)Q.push([Math.max(l[1]+.02,e-.26),e,x0,7])};k=k.filter(q=>q[0]<e);A=A.filter(q=>q[0]<e-.25);Z=Z.filter(q=>q[0]<e-.25);k.push([e,{...C.B0,hx:4}]);ra(A,C.AV0);ra(Z,C.AR0)}
     K.push(...k.filter(q=>q[0]>K[K.length-1][0]+.001));av.push(...A);ar.push(...Z);
-    for(const b of s.gestes(S.ph===3?P3D[S.dk]:'N')){const g={k:b.k,n,i,t:p.o+t0+b.t,ca:b.ca,res:null};if(b.k==='tenir'){g.a=p.o+t0+b.coups[0];g.autour=!!h.autour;g.vortex=!!b.rel;g.b=h.plein?p.o+t0+h.plein()+C7M.NIV[C7M.ET.n].fen:g.t}if(S.ph===3)jeu3().geste(p.L[i],g,b);p.G.push(g)}
+    for(const b of s.gestes(S.ph===3?P3D[S.dk]:'N')){const g={k:b.k,n,i,t:p.o+t0+b.t,ca:b.ca,res:null};if(b.k==='tenir'){g.deb=p.o+t0;g.a=p.o+t0+b.coups[0];g.autour=!!h.autour;g.vortex=!!b.rel;g.b=h.plein?p.o+t0+h.plein()+C7M.NIV[C7M.ET.n].fen:g.t}if(S.ph===3)jeu3().geste(p.L[i],g,b);p.G.push(g)}
     t=f+P2T.suite});
   pose2(F,K,T);F.av=av;F.ar=ar;F.grand.relit(T);
   Object.assign(F,{chocs:[],sec:[],bruits:[]});F.imp=p.L.flatMap(({s,t0})=>s.coups(X0=>C.corps(F,t0+X0)).map(b=>({k:1,ton:'b',...b,t:b.t+t0}))).sort((a,b)=>a.t-b.t);
@@ -50,7 +50,7 @@ const suivantP=()=>S.p.G.find(g=>!g.res)||null,tenusP=()=>S.p.G.filter(g=>g.k===
 function rateP(g){const p=S.p,y=p.G.find(q=>!q.res&&q!==g);if(S.ph===3&&p.L&&p.L[g.i]&&p.L[g.i].n==='cerneS')LB.feats.spoil('fils');g.res='rate';g.mal=gt;p.rate=true;if(p.R)rateR(g);LB.parfait.fin();LB.contre.reset();LB.hero.hurt(S.pl,y?(y.a||y.t)-gt:99);S.held=false;
   if(g.k!=='tenir'&&!p.R)p.coups.push(heureP());S.hp--;S.hits++;S.hurtT=gt;son('touche');secoue(CHOC.touche);LB.feats.hit({tenir:'hold',rien:'bouge',mart:'mou'}[g.k]||'tap');vies();if(S.hp<=0)meurtP()}
 function jugeP(){const p=S.p,pl=S.pl,x=suivantP();
-  if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt);
+  if(S.held&&x&&x.k==='tenir')LB.tenir.leve(S.dome,gt,x.deb);
   for(const g of LB.tenir.pas(S.dome,tenusP(),gt)){if(g.res==='ok'){g.fini=gt;LB.hero.stopped(pl,g.vortex?'release':true);LB.contre.reset();son('arret');if(p.R)tenuR(g)}else{rateP(g);if(S.mode!=='play')return}}
   for(const g of tenusP())if(g.tombe!=null&&g.casse==null){g.casse=gt;p.rate=true;if(p.R)casseR(g)}
   if(S.held&&S.dome.brise===gt)S.held=false;

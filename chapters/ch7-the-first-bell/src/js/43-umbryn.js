@@ -33,7 +33,7 @@ function noeudU(){const p=S.p,F=p.F,C=C7U,q0=p.L[p.L.length-1];if(p.rg!=='ult'||
   const s=C.SORTS.noeudS,T=heureP(),t0=Math.max(T+.05,q0.t0+q0.s.dur+q0.s.fin+P2T.suite),q={n:'noeudS',s,t0,der:true,x:null,kv:1},K=F.keys.filter(k=>k[0]<t0);q0.der=false;p.L.push(q);
   K.push([t0,{...C.B0,hx:4}],...decale(s.clesH,t0).filter(k=>k[0]>t0+.001));pose2(F,K,T);for(const [h,k] of s.sec)F.sec.push([h+t0,k]);
   p.sons=p.sons.concat(C.IMP_.sons({bruits:s.bruits.map(([t,son,v])=>({t:t+t0,son,v}))})).sort((a,b)=>a[0]-b[0]);
-  for(const b of s.gestes(P3D[S.dk])){const g={k:b.k,n:q.n,i:p.L.length-1,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
+  for(const b of s.gestes(P3D[S.dk])){const g={k:b.k,n:q.n,i:p.L.length-1,deb:p.o+t0,t:p.o+t0+b.t,res:null,sons:[],sec:[]};gesteU(q,g,b);p.G.push(g)}p.fin=t0+s.dur+s.fin;return true}
 /* ce qu'un geste de la planche devient en direct ; cap : l'heure du sort où il attend */
 function gesteU(q,g,b){const o=S.p.o+q.t0;
   if(b.k==='percer'){g.o=o+b.op;g.fin=g.o+P3T.ouvre[S.dk];g.cap=b.t-P3T.tient[0];g.tp=b.t}

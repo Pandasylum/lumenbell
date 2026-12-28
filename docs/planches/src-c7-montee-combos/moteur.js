@@ -13,7 +13,7 @@ function combo(C){return{lab:C.lab,
    else if(a.k==='sauter')a.g={k:'sauter',t:t-SAUTE,imp:t,hs:a.hs};
    else if(a.k==='feinte')a.g={k:'ne rien faire',t:t-.42,t1:t+.3,fe:t};
    else if(a.k==='tenir'){a.f=t;t=a.f1=t+TEN[d];a.e=[a.f-.42,a.f1-.6];a.g={k:'tenir',t:a.f-.12,t1:a.f1,f:a.f,tc:[a.f,a.f+.4,a.f+.8].filter(q=>q<a.f1),ca:a.ca==null?-.5:a.ca};ch(a.f-.3,.45)}
-   else if(a.k==='relâcher'){a.v=t;a.nb=t-(a.nait||.95);a.v0=t+.35;a.plein=a.v0+(d?1.05:.95);a.vr=a.plein+[.4,.28,.2][d];t=a.vh=a.vr+.46;a.g={k:'relâcher',t:a.v,t1:a.vr,f:a.v,v0:a.v0,plein:a.plein,ca:-.85};ch(a.vh,.6)}
+   else if(a.k==='relâcher'){a.v=t;a.nb=t-(a.nait||.95);a.v0=t+.35;a.plein=a.v0+([.95,1.05,1][d]);a.vr=a.plein+[.4,.28,.2][d];t=a.vh=a.vr+.46;a.g={k:'relâcher',t:a.v,t1:a.vr,f:a.v,v0:a.v0,plein:a.plein,ca:-.85};ch(a.vh,.6)}
    else{a.f=t;a.tc=Array.from({length:MARTELER.n[d]},(_,i)=>a.f+.12+i*MARTELER.pas*D);t=a.f1=a.tc[a.tc.length-1]+.12;a.g={k:'marteler',t:a.f,t1:a.f1,tc:a.tc,f:a.f};ch(a.f1+.3,.7)}
    if(TAP[a.k]&&!a.muet)m.coups.push(a.t);for(const [u,f] of a.chocs||[])ch(a.t+u,f);a.fin=t;a.g.a=a;a.i=m.L.indexOf(a);m.g.push(a.g);p=a}
   m.op=t+(p.k==='relâcher'?.8:.75);const per=percerG(m.op);m.g.push(per);if(C.double&&d===2){m.op2=per.t+1.15;m.g.push({...percerG(m.op2),deux:1})}m.per=m.g.filter(g=>g.k==='percer');m.dur=m.per[m.per.length-1].t+.17;return m},

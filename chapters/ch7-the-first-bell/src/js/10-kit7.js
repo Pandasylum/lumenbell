@@ -2273,9 +2273,9 @@ const feuO=(c,G,t,al,dev)=>{if(al<=.02)return;const q=corpsE(G,t),u=[Cs(q.p.la),
 const ombreA=(c,G,t,al)=>{if(al<=.02)return;const q=corpsE(G,t),ux=Cs(q.p.la),a=q.main[0]-ux*40,b=q.main[0]+ux*190,h=cl((GY-(q.main[1]+Sn(q.p.la)*150))/300),y=GY+9;c.save();c.globalAlpha*=al*(.85-.4*h);c.fillStyle='rgba(4,3,14,1)';const n=5+7*h;for(const [e,o] of [[1,.45],[.62,.7]]){c.globalAlpha*=o/.6;c.beginPath();c.moveTo(a,y);c.quadraticCurveTo(lp(a,b,.5),y-n*.5*e,lp(a,b,.72),y-n*.7*e);c.quadraticCurveTo(lp(a,b,.86),y-n*1.7*e,b,y);c.quadraticCurveTo(lp(a,b,.86),y+n*1.7*e,lp(a,b,.72),y+n*.7*e);c.quadraticCurveTo(lp(a,b,.5),y+n*.5*e,a,y);c.fill()}c.restore()};
 const HOLDS={N:1.15,F:.9};
 const HREL=1.55;
-const HCAPES={N:1.75,F:1.5};
+const HCAPES={N:1.75,F:1.5,D:1.65};
 const VOL=.56;
-function deroule(k,F_,D){const h=TR.h0,L=[],HOLD=HOLDS[F_?'F':'N'],HCAPE=HCAPES[F_?'F':'N'];let t=h;const a=(n,d,o)=>{t+=d;L.push([n,t,o||{}])};
+function deroule(k,F_,D){const h=TR.h0,L=[],HOLD=HOLDS[F_?'F':'N'],HCAPE=HCAPES[F_?'F':D?'D':'N'];let t=h;const a=(n,d,o)=>{t+=d;L.push([n,t,o||{}])};
  if(k==='fei'){a('feinte',.9,{d:1.7});a('haut',2.1);return L}
  if(k==='r1'){a('haut',0);if(!F_)a('feinte',1.85,{d:1});a('ombre',F_?1.7:1.6,{d:HOLD});a('chaine',HOLD+1.05);return L}
  if(k==='r2'){a('chaine',0);a('ombre',1.65,{d:HREL,rel:1});a('poing',HREL+1.75);a('feinte',1.75,{d:.9});a('ombre',1.6,{d:HOLD});return L}

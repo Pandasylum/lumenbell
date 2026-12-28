@@ -57,7 +57,7 @@ function combat5(D){
     return O&&g>O.op?attend(o.op,O.op):T.C.vers(g)}
   /* ---- un tour commence : la pose d'avant se fond dans la sienne ---- */
   function lance(T){const j=J(),av=j.T,P=pose();T.t0=gt;if(T.g==='ultime'&&j.reprise){T.t0=gt-tempsJeu(T.C,D.reprise[0]);j.reprise=false}
-    if(av)j.prec={p:av.p,t:temps5(av),gt};T.td0=T.C.vers(gt-T.t0);fondDe(T,P,TPS.raccord);T.son=T.td0;if(T.g==='rage'&&S.rage1==null)S.rage1=S.hits;/* coups déjà reçus à la première rage */for(const q of T.L){q.a+=T.t0;q.b+=T.t0}/* désormais à l'horloge du jeu */j.T=T;j.dernier=T.ids[T.ids.length-1]}
+    if(av)j.prec={p:av.p,t:temps5(av),gt};T.td0=T.C.vers(gt-T.t0);fondDe(T,P,TPS.raccord);T.son=T.td0;if(T.g==='rage'&&S.rage1==null)S.rage1=S.hits;/* coups déjà reçus à la première rage */for(const q of T.L){q.a+=T.t0;q.b+=T.t0;/* le début visible de son sort, dans un combo */const s=(T.p.sorts||[]).filter(s=>s.D<=q.src.t).pop();q.deb=T.t0+(s?tempsJeu(T.C,s.D):0)}/* désormais à l'horloge du jeu */j.T=T;j.dernier=T.ids[T.ids.length-1]}
   const fondDe=(T,A,d0)=>{for(const n of CORPS()){const f=T.p[n+'0'],P=A[n],t0=T.td0;if(!f||!P)continue;const d=Math.min(.7,Math.max(d0,Math.abs(P.x-f(t0).x)/110));T.p[n]=s=>s>=t0+d?f(s):mele(P,f(s),ez((s-t0)/d))}};
   /* une forme de lumière (av) ne glisse pas d'une place à l'autre : elle s'efface, puis revient */
   const mele=(P,Q,u)=>P.av==null||Math.abs(P.x-Q.x)<30&&(P.av<.5)===(Q.av<.5)?melePose(P,Q,u):u<.5?Object.assign({},P,{a:P.a*(1-2*u)}):Object.assign({},Q,{a:Q.a*(2*u-1)});
@@ -82,7 +82,7 @@ function combat5(D){
     const parf=LB.hero.perfect(p,gt),saut=q.k==='saut';LB.hero.stopped(p);if(saut)LB.hero.saute();reussi(T,q,parf);
     if(!saut)son('arret');LB.parfait.arret(HX+84,HY-76,HY+4,parf,T.parf===T.ok)}
   function tient(T){const x=prochain(T),d=S.dome;
-    if(S.held&&x&&x.k==='tenir')LB.tenir.leve(d,gt);
+    if(S.held&&x&&x.k==='tenir')LB.tenir.leve(d,gt,x.deb);
     for(const q of LB.tenir.pas(d,tenus(),gt)){if(q.res==='ok'){LB.hero.stopped(S.pl,q.vortex?'release':true);q.src.res='ok';son('arret');if(q.vortex)S.lance=gt}else{q.res=null;rate(T,q)}if(S.mode!=='play')return}
     if(S.held&&d.brise===gt)S.held=false}
   /* ---- frapper : l'ouverture est là, un appui suffit ---- */
@@ -116,7 +116,7 @@ function combat5(D){
       else if(T.g==='ultime'&&!S.d.trial&&S.sortieDe!==T.p&&gt>T.t0+.5){S.sortieDe=T.p;S.sortie=PHASES[S.ph].sortie(T.p)}},
     appuie(){const T=J().T;if(ouverte(T)||ouverte2(T)){perce(T);S.held=true;return}
       if(LB.tenir.tard(S.dome,tenus(),gt))return;const x=prochain(T),g=x&&x.k==='saut'?'dodge':'block';
-      if(LB.hero.press(S.pl,g,gt)){S.held=true;if(x&&x.k==='tenir')LB.tenir.leve(S.dome,gt);S.pressT=gt;if(g==='dodge'){S.saut={t0:gt,d:LB.saut.duree()};son('saut')}}},
+      if(LB.hero.press(S.pl,g,gt)){S.held=true;if(x&&x.k==='tenir')LB.tenir.leve(S.dome,gt,x.deb);S.pressT=gt;if(g==='dodge'){S.saut={t0:gt,d:LB.saut.duree()};son('saut')}}},
     relache(){LB.tenir.relache(S.dome,gt)},
     tenue(){const x=prochain(J().T);return!!x&&x.k==='tenir'},
     sons(){const T=J().T;if(!T)return;const t=temps5(T);for(const [a,n,v,r] of T.p.sons)if(a>T.son&&a<=t)son(n,v,r);T.son=Math.max(T.son,t)},

@@ -13,7 +13,7 @@ function rageR(k){const p=S.p,F=p.F,C=C7P,T=heureP(),suite=p.der===k;if(p.L.some
   const t0=T-(suite?P2R.reprise:0),v={us:p.us,suite,mals:[],lu:t=>C.corps(F,t+t0)};p.R={k,v,t0,r:null,vieux:F.imp};p.der=k;Object.assign(p,{par:null,L:[],rate:false,taps:0,parf:0,contre:null,perce:null});refaitR();
   const r=p.R.r,o=p.o+t0,N=C7M.NIV[C7M.ET.n];
   p.G=r.L.map(([n,t,q])=>{const g={n,q:t,t:o+t,k:{feinte:'rien',chaine:'saut',ombre:'tenir'}[n]||'tap',res:null};if(n!=='ombre')return g;const O=r.O.find(x=>x.t===t);O.kv=1;
-    return Object.assign(g,{n:q.cape?'cape':q.rel?'encre':'ombre',O,a:o+t,t:o+O.pl,autour:!!q.cape,vortex:!!q.rel,b:o+O.pl+(q.rel?N.fen-P2R.pleine:0),ca:q.cape?-1.3:-.5})})}
+    return Object.assign(g,{n:q.cape?'cape':q.rel?'encre':'ombre',O,deb:o+t-1.02/* son bras se lève (planche) */,a:o+t,t:o+O.pl,autour:!!q.cape,vortex:!!q.rel,b:o+O.pl+(q.rel?N.fen-P2R.pleine:0),ca:q.cape?-1.3:-.5})})}
 /* la rage reconstruite d'après v ; ses poses, ses pas et ses bruits prennent la suite de ce qui se jouait */
 function refaitR(){const p=S.p,R=p.R,F=p.F,C=C7P,T=heureP(),t0=R.t0,avant=R.r,r=R.r=C.rage(R.k,{d:{easy:'F',hard:'D'}[S.dk]||'N',v:R.v}),f=r.F,ici=b=>({...b,t:b.t+t0});
   if(avant)r.G.P=lieP(avant.G.P,r.G.P,T-t0);F.P=lieP(F.P,t=>f.P(t-t0),T);
