@@ -5,7 +5,7 @@
 Sauf deux points, repris ensuite, encore à juger :
 
 - **Cornes du Dévoré** (« trop devant », « on dirait qu'elle est au milieu ») : une corne de chaque côté du crâne, au-dessus de la tempe ; celle du fond passe derrière la tête (`corneL`).
-- **Racine des tentacules** (« on voit la coupure ») : une seule pièce, `LB.racine` (`shared/js/22-da-kit.js`). Le bras s'évase, la peau d'où il sort monte dessus et vire à sa couleur. `K6.tent` la pose tout seul ; `o.rac` donne la rampe de la peau (`peau` au menton), sans elle le bras sort de la chair de l'Umbryn. `racineU` (bras des sorts) l'appelle aussi.
-- Barbe : des mèches fines cachent la naissance ; une mèche se retire au lieu de devenir translucide. Veines de la joue : `K6.effile`, en pointe.
+- **Racine des tentacules** (« on voit la coupure ») : une seule pièce, `LB.racine` (`shared/js/22-da-kit.js`). La peau d'où sort le bras se retrousse en un bourrelet net, à facettes, puis un anneau court passe à sa couleur ; un bourrelet par bras, la forme du menton ne change pas (`o.col` élargit ou resserre la base). `K6.tent` la pose tout seul ; `o.rac` donne la rampe de la peau (`peau` au menton), sans elle le bras sort de la chair de l'Umbryn. `racineU` (bras des sorts) l'appelle aussi.
+- Barbe : des mèches nées à des hauteurs différentes se recouvrent et cachent la naissance ; une mèche se retire au lieu de devenir translucide. Veines de la joue : `K6.effile`, en pointe.
 
-À éviter : un bras posé par sa coupe droite, un bourrelet en collerette autour de la base, une mèche à demi transparente.
+À éviter : un bras posé par sa coupe droite, une collerette ou un manchon flou commun à plusieurs bras, des mèches qui partent toutes de la même ligne, une mèche à demi transparente.

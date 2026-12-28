@@ -76,11 +76,10 @@ LB.voiles=(T,cale)=>{const {cl,rn,TAU}=LB.da,H=(i,k)=>{const x=Math.sin(i*127.1+
   /* chaque amas penche un peu, selon son numéro et l'endroit où il roule ; jamais dressé, même au bord de l'écran */
   const nuage=(c,B,v,a)=>{if(!B.length)return;c.save();const g0=c.globalAlpha*(a==null?1:a);B.forEach(([x,y,r,m],j)=>{if(r<.8)return;const i=m==null?j:Math.abs(m|0),h=H(i,43),L=voile(v+.12*(H(i,29)-.5),i%4),z=L._b,k=r/60*(2.5+.9*h),kx=k*1.45,ky=k*.82;c.globalAlpha=g0*(.62+.25*H(i,31));c.save();c.translate(x,y);c.rotate((h-.5)*.84+.3*Math.sin((x-y)*.004));c.scale(i%2?1:-1,1);c.drawImage(L,z[0]*kx,z[1]*ky,z[2]*kx,z[3]*ky);c.restore()});c.restore()};
   return{nuage,voile}};
-/* racine d'un tentacule, la même pour tout le jeu : la peau d'où il sort se soulève, monte sur le bras et vire à sa couleur jusqu'à s'y perdre. Rien ne montre où il commence. À poser après le bras, dont la base s'évase d'un tiers.
-   x,y base ; a direction du bras ; w demi-largeur à la base ; peau(d,al) et bras(d,al) : couleur de la peau autour et du bras, d écart de clarté, al opacité ; meme : le bras sort de sa propre chair, le passage est plus court */
-LB.racine=(()=>{const B=[[-.3,-1.24],[.35,-1.36,.75,-1.06],[1.3,-.86,2.4,-.5],[2.6,.1,2.3,.5],[1.3,.9,.75,1.06],[.35,1.36,-.3,1.24],[-1.3,0,-.3,-1.24]],PLI=[[-.8,-.25,1.3],[-.28,.1,.95],[.3,-.1,1.5],[.82,.05,1]];
-  return(c,x,y,a,w,peau,bras,meme)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(w,w);const g=c.createLinearGradient(-.8,0,2.3,0);
-    g.addColorStop(0,peau(0,0));g.addColorStop(.22,peau(0,.96));g.addColorStop(meme?.3:.34,peau(.03,.96));g.addColorStop(meme?.5:.6,bras(-.02,.8));g.addColorStop(1,bras(0,0));
-    c.fillStyle=g;c.beginPath();B.forEach((q,i)=>i?c.quadraticCurveTo(...q):c.moveTo(...q));c.fill();
-    /* plis : la peau tire vers le bras, creux d'un côté, arête de l'autre */const e=-.12*Math.sign(Math.cos(a)||1);for(const [q,b,h] of PLI)for(const [d,col] of [[0,bras(-.34,.5)],[e,bras(.32,.4)]]){c.fillStyle=col;c.beginPath();c.moveTo(b,q*1.12+d);c.quadraticCurveTo((b+h)/2,q+d-.07,h,q*.8+d*.6);c.quadraticCurveTo((b+h)/2,q+d+.07,b,q*1.12+d);c.fill()}
-    c.restore()}})();
+/* racine d'un tentacule, la même pour tout le jeu : la peau d'où il sort se retrousse en un bourrelet net, taillé à facettes, puis un anneau court passe à la couleur du bras. À poser après le bras.
+   x,y base ; a direction du bras ; w demi-largeur à la base ; peau(d,al) et bras(d,al) : couleur de la peau autour et du bras, d écart de clarté, al opacité ; meme : le bras sort de sa propre chair, sans anneau de passage */
+LB.racine=(()=>{/* de profil en profil : v en travers, dos du bourrelet, son bord, la fin du passage */const N=[[-1.16,-.12,.02,.14],[-.9,-.36,.24,.5],[-.34,-.44,.4,.82],[.32,-.42,.36,.68],[.88,-.34,.26,.56],[1.16,-.1,.04,.16]];
+  return(c,x,y,a,w,peau,bras,meme)=>{const C=Math.cos(a),D=Math.sin(a),p=(u,v)=>[x+(C*u-D*v)*w,y+(D*u+C*v)*w],q=(L,f)=>{c.fillStyle=f;c.beginPath();L.forEach((n,i)=>i?c.lineTo(...n):c.moveTo(...n));c.fill()},bande=(i,j,e)=>[...N.map(n=>p(n[i]+(e||0),n[0])),...N.map(n=>p(n[j]+(e||0),n[0])).reverse()];
+    if(!meme){q(bande(2,3),bras(.02,1));q(bande(2,3),peau(-.04,.5))}
+    /* l'ombre du bourrelet, puis son dessous */q(bande(1,2,.07),bras(-.34,.6));q(bande(1,2),peau(-.14,1));
+    /* facettes : chacune prend le jour selon le côté où elle tourne (il vient d'en haut à gauche) */for(let i=0;i<5;i++){const n=N[i],m=N[i+1],v=(n[0]+m[0])/2,l=(-.6*(-D*v)-.8*(C*v))*.11-.02,k=.7;q([p(n[1],n[0]),p(m[1],m[0]),p(m[1]+(m[2]-m[1])*k,m[0]),p(n[1]+(n[2]-n[1])*k,n[0])],peau(l+.03*(i%2?1:-1),1))}}})();

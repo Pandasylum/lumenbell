@@ -52,7 +52,7 @@ const lueur=(c,x,y,r,a,rgb)=>{rgb=rgb||'154,92,255';LB.da.glow(c,x,y,r,rgb,a)};
 /* ---------- tentacule de l'Umbryn : une chaîne d'angles, l'onde court de la base vers la pointe ----------
    x,y base ; a angle ; l longueur ; w demi-largeur ; o : t, curl (enroulement), amp (onde), ph, v clarté, suc ventouses (-1 ou 1 : côté), n, r rampe, bout(P) */
 function chaineT(x,y,a,l,o){const n=o.n||18,s=l/n,t=o.t||0,P=[[x,y,a]];let A=a;for(let i=1;i<=n;i++){const u=i/n;A=a+(o.curl||0)*Math.pow(u,o.pw||1.6)+(o.amp==null?.35:o.amp)*u*Math.sin(t*(o.vit||1.5)-u*(o.k||4)+(o.ph||0))+(o.s||0)*Math.sin(u*Math.PI);x+=Math.cos(A)*s;y+=Math.sin(A)*s;P.push([x,y,A])}return P}
-function ruban(c,P,w,o){const gros=w>=9,n=P.length-1,r=o.r||'ombre',v=o.v==null?.4:o.v,L=o.lum||[-.6,-.8],W=i=>w*Math.pow(1-i/n,o.eff||.8)*(o.bulb?1+.18*Math.sin(i*1.9):1)*(o.wi?o.wi[i]:1)*(o.nait?1+.32*Math.pow(Math.max(0,1-i*o.pas/(w*2.4)),2):1)+(o.min||.5),
+function ruban(c,P,w,o){const gros=w>=9,n=P.length-1,r=o.r||'ombre',v=o.v==null?.4:o.v,L=o.lum||[-.6,-.8],W=i=>w*Math.pow(1-i/n,o.eff||.8)*(o.bulb?1+.18*Math.sin(i*1.9):1)*(o.wi?o.wi[i]:1)*(o.nait?1+o.nait*Math.pow(Math.max(0,1-i*o.pas/(w*2.4)),2):1)+(o.min||.5),
   bord=(k0,k1,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<=n;i++){const p=P[i],z=W(i)*k0;i?c.lineTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z):c.moveTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z)}for(let i=n;i>=0;i--){const p=P[i],z=W(i)*k1;c.lineTo(p[0]-Math.sin(p[2])*z,p[1]+Math.cos(p[2])*z)}c.fill()};
   bord(-1,1,T(r,v-.3));
   /* modelé : la bande claire reste du côté de la source, quel que soit l'enroulement */
@@ -67,12 +67,12 @@ function ruban(c,P,w,o){const gros=w>=9,n=P.length-1,r=o.r||'ombre',v=o.v==null?
   /* reflets mouillés : des virgules effilées, posées sur le dos */
   if(o.mou!==0&&!gros){c.fillStyle=T(r,1,.7);c.beginPath();for(let i=1;i<n-3;i+=5){if(W(i)<1.6)break;/* jamais sur les ventouses */if(o.suc&&w>2.4&&(-Math.sin(P[i][2])*L[0]+Math.cos(P[i][2])*L[1])*o.suc>0)continue;const f=(j,k)=>{const p=P[j],nx=-Math.sin(p[2]),ny=Math.cos(p[2]),d=nx*L[0]+ny*L[1]>0?1:-1;return[p[0]+nx*W(j)*k*d,p[1]+ny*W(j)*k*d]},A=f(i,.66),B=f(i+1,.78),C=f(i+2,.64),D=f(i+1,.54);c.moveTo(...A);c.quadraticCurveTo(...B,...C);c.quadraticCurveTo(...D,...A)}c.fill()}
   return P}
-/* la racine d'un tentacule : LB.racine (shared), dans les couleurs du chapitre. o.rac : rampe de la peau d'où il sort, vr : sa clarté ; sans rac, il sort de la chair de l'Umbryn */
-const racine=(c,x,y,a,w,o)=>{const r=o.rac||'ombre',v=o.vr==null?.3:o.vr,u=o.v==null?.4:o.v;LB.racine(c,x,y,a,w,(d,al)=>T(r,v+d,al),(d,al)=>T('ombre',Math.max(0,u+d),al),!o.rac)};
-const tent=(c,x,y,a,l,w,o)=>{const P=chaineT(x,y,a,l,o);if(o.rac===0||l<w*2.5)return ruban(c,P,w,o);ruban(c,P,w,{...o,nait:1,pas:l/(P.length-1)});racine(c,x,y,P[0][2],w+(o.min||.5),o);return P};
+/* la racine d'un tentacule : LB.racine (shared), dans les couleurs du chapitre. o.rac : rampe de la peau d'où il sort, vr : sa clarté ; sans rac, il sort de la chair de l'Umbryn ; col : base élargie, ou resserrée si négatif */
+const racine=(c,x,y,a,w,o)=>{const r=o.rac||'ombre',u=o.v==null?.4:o.v,v=o.vr==null?u-.05:o.vr;LB.racine(c,x,y,a,w,(d,al)=>T(r,v+d,al),(d,al)=>T('ombre',Math.max(0,u+d),al),!o.rac)};
+const tent=(c,x,y,a,l,w,o)=>{const P=chaineT(x,y,a,l,o);if(o.rac===0||l<w*2.5)return ruban(c,P,w,o);ruban(c,P,w,{...o,nait:o.col||.2,pas:l/(P.length-1)});racine(c,x,y,P[0][2],w*(1+(o.col||.12))+(o.min||.5),o);return P};
 /* un trait qui part plein et finit en pointe : veines, mèches. deb : il part aussi en pointe */
 const effile=(c,L,w,col,deb)=>{const S=[L[0]],n=L.length-1;for(let i=1;i<n;i++){const m=q=>[(L[i][0]+q[0])/2,(L[i][1]+q[1])/2],a=i>1?m(L[i-1]):L[0],b=i<n-1?m(L[i+1]):L[n];for(let j=1;j<6;j++){const k=j/5,p=1-k;S.push([p*p*a[0]+2*p*k*L[i][0]+k*k*b[0],p*p*a[1]+2*p*k*L[i][1]+k*k*b[1]])}}if(n<2)S.push(L[1]);
-  const N=S.length-1,A=[],B=[];S.forEach((p,i)=>{const e=S[Math.min(N,i+1)],b=S[Math.max(0,i-1)],l=Math.hypot(e[0]-b[0],e[1]-b[1])||1,z=w/2*Math.pow(1-i/N,.7)*(deb?Math.min(1,.15+i/N/deb):1);A.push([p[0]-(e[1]-b[1])/l*z,p[1]+(e[0]-b[0])/l*z]);B.push([p[0]+(e[1]-b[1])/l*z,p[1]-(e[0]-b[0])/l*z])});poly(c,[...A,...B.reverse()],col)};
+  const N=S.length-1,A=[],B=[];S.forEach((p,i)=>{const e=S[Math.min(N,i+1)],b=S[Math.max(0,i-1)],l=Math.hypot(e[0]-b[0],e[1]-b[1])||1,z=w/2*Math.pow(1-i/N,.7)*(deb?Math.min(1,Math.sqrt(.02+i/N/deb)):1);A.push([p[0]-(e[1]-b[1])/l*z,p[1]+(e[0]-b[0])/l*z]);B.push([p[0]+(e[1]-b[1])/l*z,p[1]-(e[0]-b[0])/l*z])});poly(c,[...A,...B.reverse()],col)};
 /* œil étranger : paupière de chair, iris violet, pupille en fente ; ou 0 à 1, rx,ry regard */
 /* œil : celui de la porte (LB.oeil), en petit, sa pupille en fente. Deux pièces cuites à la première ouverture : le globe et ses veines ; l'iris, qui suit le regard. La cornée ne bouge pas. ou : ouverture ; rx, ry : regard */
 /* q : grain de la pièce, plus fin pour un œil peint en grand (derrière la porte), sinon l'iris est flou */
