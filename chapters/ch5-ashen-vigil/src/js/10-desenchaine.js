@@ -113,7 +113,7 @@ const tete=k=>cale(190,220,85,165,c=>{
    Repère d'une main : poignet à l'origine, x vers les doigts, y vers le petit doigt ou le pouce. s : côté du pouce (1 : main proche, la gauche ; -1 : main lointaine, la droite). On voit toujours le DOS de la main.
    Chaque plaque est posée dans le repère du corps (et non tournée) : la lumière vient du même côté partout. */
 const tr=(d,x,y,a)=>{const p=new Path2D(),k=Math.cos(a),q=Math.sin(a);p.addPath(new Path2D(d),new DOMMatrix([k,q,-q,k,x,y]));return p};
-const plq=(c,d,x,y,a,e,v,w,o)=>pl(c,tr(d,x,y,a),[x-e,y-e,2*e,2*e],v,{w,n:4,...o});
+const plq=(c,d,x,y,a,e,v,w,o)=>pl(c,tr(d,x,y,a),[x-e,y-e,2*e,2*e],v,{w,n:4,/* une phalange fait vingt pixels : deux lots de touches suffisent */lots:2,...o});
 const loc=(x,y,a)=>{const k=Math.cos(a),q=Math.sin(a);return(u,w)=>[x+u*k-w*q,y+u*q+w*k]};
 const phal=(l,w)=>`M-4 ${-w*.86}Q${l*.35} ${-w*1.16} ${l*.82} ${-w}Q${l+3.4} ${-w*.7} ${l+3.4} 0Q${l+3.4} ${w*.7} ${l*.82} ${w}Q${l*.35} ${w*1.1} -4 ${w*.86}Q-7 0 -4 ${-w*.86}Z`;
 const ongle=(l,w,k)=>`M-4 ${-w*.9}C${l*.35} ${-w*1.2} ${l*.78} ${-w*(.72-.5*k)} ${l} ${k*w*1.1}C${l*.7} ${w*(.72+.5*k)} ${l*.35} ${w*1.1} -4 ${w*.9}Q-7 0 -4 ${-w*.9}Z`;

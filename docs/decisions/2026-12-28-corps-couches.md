@@ -7,3 +7,4 @@
 - C5, porté (`COUCHE5.bras`, `COUCHE5.jambes`) : un seul corps, tête renversée, bras qui pend de l'épaule, genoux par-dessus l'avant-bras du géant. Fin de la phase I et passage de la phase III.
 - C3 (`dort`, `26-villageois.js`) : villageois étendus, bougie posée droite à leurs pieds, jamais allumée contre eux.
 - Aucun sort, temps ni texte changé.
+- C5, raccord avec L'Argenté debout : manche blessée en lin jusqu'au cuir, dorures mates du laiton commun (`LB.laiton`). Validé : « ok » (Kevin, 28 déc., 10 h 40 UTC).
