@@ -8,6 +8,7 @@ import re,sys,subprocess
 sys.dont_write_bytecode=True
 import c7_premier as P,c7_umbryn as U,c7_umbryn2 as D,c7_umbryn3 as F
 from c7_premier import R,C7,T,un
+from c7_attaches import attaches
 P2,P3='docs/planches/src-c7-p2','docs/planches/src-c7-p3';J=C7/'src/js'
 OUTILS="{toile_:()=>document.createElement('canvas'),calque_:(...a)=>LB.cacheLayer(...a),vu_:e=>e,guide_:f=>LB.esprit.guide(f),FERME_:%d,LARGE_:[-190,-160,1340,740],VOILE_:%s}"
 DESSINS={'P':(P,'11-premier','C7P','le Premier et le sommet : ses gestes, son manteau, ses quatre sorts, ses rages','c7_premier.py',P2,OUTILS%(1,'.2')),
@@ -18,7 +19,7 @@ def titre(t,o,p):return f"/* ---------- {t} ----------\n   Fabriqué par tools/{
 # la chaîne des planches est remplacée par la pièce commune (LB.chaine), et la grande chaîne des rages se peint de près
 def commune(js):
     js=re.sub(r"function chaine\(c,L,s,n,v\)\{v=v\|\|\.45;.*",lambda m:"function chaine(c,L,s,n,v){const K=LB.chaine(T);return K.fil(c,K.pts(L,40),s*1.15,v||.45)}",js)
-    return js.replace("fil(c,P,13,.4,GY);","fil(c,P,13,.52,{pres:1,sol:GY+9});")
+    return attaches(js).replace("fil(c,P,13,.4,GY);","fil(c,P,13,.52,{pres:1,sol:GY+9});")
 def main():
     for k,(m,*_) in DESSINS.items():
         haut,bas,rac=m.bruts()
