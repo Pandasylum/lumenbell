@@ -15,3 +15,7 @@ def pose(js,un):
     # il encaisse le souffle du coup sans se pencher : notre esprit est devant lui
     js=un(js,"...VI.reagit(u),...((cs>0||","...(GS.B?GS.sobre(VI.reagit(u)):VI.reagit(u)),...((cs>0||")
     return js
+def tot(js,un):
+    # le corps du géant peut jouer avant le dernier coup (GS.T0, négatif) : il se fige à la pose où le premier l'a pris
+    js=un(js,"GS.P=(q=>cs>0&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?","GS.P=(q=>cs>(GS.T0||0)&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?")
+    return un(js,"Math.min(s,Q.choc-p.t):s,m):null),gF=","Math.min(s,Q.choc-p.t+(GS.T0||0)):s,m):null),gF=")
