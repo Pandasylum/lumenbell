@@ -15,3 +15,7 @@ Outillage seulement : rien ne change dans le jeu, aucune image validée n'est re
 Les autres images restent jugées comme avant. À n'inscrire en `brut` que si le même écart apparaît d'une machine à l'autre. Le journal du contrôle écrit maintenant le processeur.
 
 **Ajout du même jour.** Deux sorts du C1, `p3-grele-0_1` et `p3-boule-1`, refusés dans la CI sur un processeur sans AVX-512 (3 blocs, juste au seuil) et acceptés ailleurs. `--brut` accepte maintenant un sort comme une scène ; seuils et images validées inchangés. Contrôle : un trait pâle de 24 × 3 pixels, ajouté à la photo, est vu dans les deux.
+
+**Ajout du même jour (2).** Trois sorts du C3, `p1-foret-0`, `p2-etreinte-0` et `p3-poings-0` : même refus sans AVX-512 (5 à 12 blocs), acceptés avec, pour le même code. Inscrits en `--brut` ; seuils et images validées inchangés.
+
+**Ajout du même jour (3).** Un quatrième sort du C3, `p3-reveil-0` : même refus sans AVX-512 (16 blocs), accepté avec, pour le même code. Inscrit en `--brut` ; seuils inchangés, photo reprise à l'identique du jeu, sous l'accord des lueurs du parfait.

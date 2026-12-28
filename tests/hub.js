@@ -43,9 +43,11 @@ const SRC=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),H
 const PROBE=()=>{const A=window.AudioContext;if(!A)return;window.__osc=0;window.__flt=[];window.__src=[];const o=A.prototype.createOscillator,f=A.prototype.createBiquadFilter,bs=A.prototype.createBufferSource,st=AudioBufferSourceNode.prototype.start;
  A.prototype.createOscillator=function(){window.__osc++;return o.call(this)};A.prototype.createBiquadFilter=function(){const x=f.call(this);window.__flt.push(x);return x};
  A.prototype.createBufferSource=function(){const s=bs.call(this),r=s.playbackRate,sv=r.setValueAtTime.bind(r);s.__rate=1;r.setValueAtTime=(v,t)=>{s.__rate=v;return sv(v,t)};return s};
- AudioBufferSourceNode.prototype.start=function(){window.__src.push({rate:this.__rate||1,loop:this.loop,ls:this.loopStart,le:this.loopEnd,dur:this.buffer?this.buffer.duration:0});return st.apply(this,arguments)};
+ AudioBufferSourceNode.prototype.start=function(){window.__src.push({at:performance.now()/1000,rate:this.__rate||1,loop:this.loop,ls:this.loopStart,le:this.loopEnd,dur:this.buffer?this.buffer.duration:0});return st.apply(this,arguments)};
  window.__bells=()=>window.__src.filter(s=>!s.loop&&s.dur>5)};
 const bells=pg=>pg.evaluate(()=>window.__bells().length);
+// sans geste, l'etincelle de la lanterne fait sonner une tour des 4,1 s de page (VFX_T.spark) : voulu ; sur une machine lente, le controle du retour passe apres elle
+const ETIN=(m=>+m[1]+ +m[2])(SRC.match(/spark:\{dur:([\d.]+),first:([\d.]+)/)),bellsRetour=pg=>pg.evaluate(e=>window.__bells().filter(s=>s.at<e).length,ETIN);
 // graines posees une seule fois par contexte : le repere est dans localStorage (le meme stockage que les cles testees, valide par settle), pas dans sessionStorage
 const SEED=keys=>{if(/\.html$/.test(location.pathname)&&!localStorage.getItem('__i')){localStorage.setItem('__i','1');for(const k in keys)localStorage.setItem(k,keys[k])}};
 const BLOCK=()=>{for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('blocked','SecurityError')}})};
@@ -152,7 +154,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   nav=0;await pg.dblclick('#mHub');await pg.waitForURL(/\?back=2$/,{timeout:15000}).catch(()=>{});await pg.waitForLoadState('load');await pg.waitForTimeout(400);
   check(nav===1,tag+' : double toucher Chapitres : '+nav+' navigations');
   check(/\/site\/index\.html\?back=2$/.test(pg.url())&&await pg.evaluate(()=>document.getElementById('gate').hidden),tag+' : Chapitres ramene au hub sans ecran '+pg.url());
-  await pg.waitForTimeout(1200);check(await bells(pg)===0,tag+' : tours deja fetees : pas de cloche au retour ('+await bells(pg)+')');
+  await pg.waitForTimeout(1200);{const n=await bellsRetour(pg);check(n===0,tag+' : tours deja fetees : pas de cloche au retour ('+n+')')};
   check(await focusN(pg)===2,tag+' : focus de retour sur la tour II');
   // double toucher sur « Entrer » : une seule navigation
   await pg.click('.tw[data-n="1"]');await pg.waitForTimeout(80);nav=0;await pg.dblclick('#hcGo');await pg.waitForURL(/\/ch1\//);await pg.waitForLoadState('load');await pg.waitForTimeout(400);
