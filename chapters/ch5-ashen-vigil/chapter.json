@@ -6,6 +6,7 @@
   "sounds": {
     "bloquer": {"fichier": "bloquer-c1", "groupe": "commun"},
     "encaisser": {"fichier": "encaisser-c1", "groupe": "commun"},
+    "encaisser-f": {"fichier": "encaisser-c1-f", "groupe": "commun"},
     "ambiance-p1": "phase1",
     "ambiance-p2": "phase2",
     "ambiance-p3": "phase3",
