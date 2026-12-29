@@ -21,7 +21,7 @@
      entre = s de fondu enchaîné au début, l'image d'abord à la place exacte de l'arène ; sort = [a, b, fin] (s dans le dernier carton) : de a à b elle reprend la place de l'arène,
      de b à fin elle s'efface, puis done. L'arène dessine la même image dessous tant que LB.cine.dessous() rend {i, lt} (carton et temps) ; null = le film couvre tout.
    - amorce = [[carton, s], …] : instants dessinés à blanc avant le film (LB.prep), pour que leurs décors soient déjà cuits quand ils paraissent. film.prepare(ms) les lance, sous le menu ;
-     film.pret(fn) : fn (le départ) quand tout est cuit, au plus tard après LB.CINE_T.patience s, l'écran d'avant restant affiché.
+     film.pret(fn) : fn (le départ) quand les « debut » premiers instants sont cuits (tous par défaut), la suite se cuit pendant le film ; au plus tard après LB.CINE_T.patience s, l'écran d'avant restant affiché.
    - LB.cine.guette(fn) : fn est appelée quand un film commence ou finit ; ce qui tourne sous le film (il couvre tout l'écran) s'arrête alors avec LB.cine.active().
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
@@ -153,7 +153,10 @@ LB.cine=(()=>{
     function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
       try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
-    const prepare=ms=>{if(!cur&&o.amorce)LB.prep.lance('intro',o.amorce.map(([i,lt])=>()=>essai(i,lt)),ms,true)},pret=fn=>{if(LB.prep.presse())return;prepare();LB.prep.finit(fn,T.patience)};
+    let cuit=-1;   /* LB.mem.gen de la préparation finie : elle vaut tant qu'aucun autre écran n'est venu et que rien n'a été réparé */
+    const prepare=ms=>{if(cur||!o.amorce||LB.prep.pour()==='intro'||cuit===LB.mem.gen&&LB.mem.attendu()==='intro')return;cuit=-1;
+        LB.prep.lance('intro',[...o.amorce.map(([i,lt])=>()=>essai(i,lt)),()=>{cuit=LB.mem.gen}],ms,{reste:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
+      pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
     const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     return self;

@@ -97,11 +97,11 @@ const DA=(()=>{
       /* merlons : deux assises pleines, le flanc vers le milieu, le dessus au jour */for(let x=408,i=0;x<734;x+=17,i++){const s=x+5<566?1:-1,e=s>0?x+10:x,k=.42+jour(x),P=L=>L.map(([a,b])=>[a*z,b*z]);c.fillStyle='rgba(10,4,22,.35)';c.beginPath();c.ellipse((x+6)*z,347.4*z,6.4*z,.8*z,0,0,TAU);c.fill();rect(c,(x+.2)*z,338.2*z,9.6*z,9*z,BRP.ton(IN.pal,.16));poly(c,P([[e,347.4],[e+s*2.2,346.2],[e+s*2.2,336.6],[e,338]]),BRP.ton(IN.pal,s>0?.14:.6));
         const h=342.6,B2=(a,b,y0,y1)=>LB.pierre(c,(u,v)=>[z*(a+.12+(b-a-.24)*u),z*(y1-.12-(y1-y0-.24)*v)],z*(b-a),z*(y1-y0),k+(q()-.5)*.1,q,-1,IN);const m=i%2?6.2:3.8;B2(x,x+10,h,347.4);B2(x,x+m,338,h);B2(x+m,x+10,338,h);poly(c,P([[x,338.1],[x+10,338.1],[x+10+s*2.2,336.5],[x+s*2.2,336.5]]),BRP.ton(IN.pal,.84+jour(x)))}});
     /* les deux piles des bouts, celles du combat */for(const [x,s] of [[399,1],[745,-1]]){c.save();c.translate(x,347.4);c.scale(.27,.27);c.translate(-900,-FYP);BRP.pile(c,900,FYP-104,s);if(s>0){c.fillStyle='rgba(16,7,28,.55)';c.fillRect(915.4,FYP-103,10,102)}c.restore()}}
-  function fondArche(c){ /* la vraie Fonderie (décor de la phase II), en veilleuse : seuls le lac et la gueule du four rougeoient */
-    c.save();c.clip(new Path2D(AR+'Z'));rect(c,440,360,260,140,'#1c0c22');c.save();const s=.262;c.translate(566-590*s,489-474*s);c.scale(s,s);FDN.fond(c);c.restore();
+  /* la vraie Fonderie (décor de la phase II), en veilleuse : seuls le lac et la gueule du four rougeoient ; une suite de dessins */
+  const FOND_ARCHE=[c=>{c.save();c.clip(new Path2D(AR+'Z'));rect(c,440,360,260,140,'#1c0c22');c.save();const s=.262;c.translate(566-590*s,489-474*s);c.scale(s,s)},...FDN.FONDS,c=>{c.restore();
     c.fillStyle='rgba(20,7,32,.42)';c.fillRect(440,360,260,140);c.fillStyle=lg(c,0,368,0,480,[[0,'rgba(12,4,26,.75)'],[.5,'rgba(12,4,26,.2)'],[1,'rgba(12,4,26,0)']]);c.fillRect(440,360,260,140);
     /* épaisseur de la voûte : ses pierres, à peine tièdes à gauche, chaudes à droite */
-    {const q=rnd(33);c.strokeStyle='#241014';c.lineWidth=17;c.stroke(new Path2D(AR));c.save();c.scale(1/Z3,1/Z3);pierresArc(c,q,23,-8.4,-.4,u=>.3+.34*Math.pow(u,1.3),BRP.FEU);c.restore();for(let i=0;i<8;i++){c.strokeStyle='rgba(255,132,64,.055)';c.lineWidth=6+i*7;c.stroke(new Path2D(AR))}}c.restore()}
+    {const q=rnd(33);c.strokeStyle='#241014';c.lineWidth=17;c.stroke(new Path2D(AR));c.save();c.scale(1/Z3,1/Z3);pierresArc(c,q,23,-8.4,-.4,u=>.3+.34*Math.pow(u,1.3),BRP.FEU);c.restore();for(let i=0;i<8;i++){c.strokeStyle='rgba(255,132,64,.055)';c.lineWidth=6+i*7;c.stroke(new Path2D(AR))}}c.restore()}];
   /* le village et sa route : maisons, lampadaires et vie dans le kit (CK.logis, CK.fanal, CK.route, CK.vie), partagés avec l'outro */
   /* le village : chaque maison a son terrain (bord gauche, pied, largeur, graine, côté du long mur) ; aucune n'en touche une autre, et plus elle est haute dans l'image, plus elle est petite */
   const VILLAGE=[[138,417,31,3,1],[205,398,28,5,-1],[222,467,44,8,1],[258,381,25,11,1],[301,365,22,14,-1],[-62,484,52,21,1],[20,457,45,23,1],[259,423,32,26,-1],[96,445,40,29,-1],[284,467,43,33,-1],[314,417,31,37,1]];
@@ -151,7 +151,7 @@ const DA=(()=>{
     c.save();cam(c,z,fx,fy);
     CK.put(c,'gorge',[XA,56,XB,640],[...VALLEE2(),c=>{VI=VILLAGE.map(m=>CK.logis(c,...m))}]);
     if(VI)CK.vie(c,VI,t);
-    CK.put(c,'pont',[384,300,760,496],[fondArche,pontV],lp(1,2.4,LB.dpr>1.6?.6:1));CK.put(c,'culees',[336,358,816,550],culees,lp(1,2.4,LB.dpr>1.6?.6:1));
+    CK.put(c,'pont',[384,300,760,496],[...FOND_ARCHE,pontV],lp(1,2.4,LB.dpr>1.6?.6:1));CK.put(c,'culees',[336,358,816,550],culees,lp(1,2.4,LB.dpr>1.6?.6:1));
     /* la braise remonte sous l'arche : le lac et le four respirent */
     const f=ez((p-.45)/.4);c.save();c.clip(new Path2D(AR+'Z'));c.fillStyle='rgba(14,5,26,'+.55*(1-f)+')';c.fillRect(440,360,260,140);for(let i=0;i<5;i++){const y=474+i*3,w=18+i*8+6*Math.sin(t*2+i);c.globalAlpha=(.3+.4*f)*(.6+.4*Math.sin(t*1.7+i*2));c.fillStyle='#ffe0a0';c.beginPath();c.ellipse(607+Math.sin(t+i)*3,y,w*.4,.8,0,0,TAU);c.fill()}c.globalAlpha=1;
       if(!reduce)for(let i=0;i<14;i++){const q=(t*(.12+(i%4)*.03)+i*.171)%1,x=490+(i*67)%170+Math.sin(q*9+i)*5,y=484-q*96,r=(1-q)*1.5*f;if(r>.2)poly(c,[[x,y-r*2],[x+r,y],[x,y+r],[x-r,y]],i%3?'#ff9a45':'#ffe8a4')}c.restore();
@@ -188,7 +188,7 @@ const A5={sort:3.4,titre:4.4};
   const K4=()=>{const s=CK.S();if(!s.m0){s.m0=maillon(0,0);s.mc=chauffe(s.m0,0);s.mf=chauffe(s.m0,1);s.b0=bout(s.m0,0);s.b1=bout(s.m0,1);s.m1=maillon(1,0);s.m2=maillon(0,1)}return s};
   const tireM=(c,e,x,y,a,k)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(k,k);c.drawImage(e,-100,-70,200,140);c.restore()};
   const DUST=()=>{CK.bouffee('d1','#94697c','#cb9c9c','rgba(84,52,80,.5)',0,-1,5);CK.bouffee('d2','#7a5470','#a97c88','rgba(62,38,70,.5)',0,-1,9);CK.bouffee('fu','#6a3448','#96505a','rgba(60,26,50,.6)','rgba(232,104,56,.8)',1,13)};
-  function gouffre(c){c.save();c.translate(480-600*1.7,300-300*1.7);c.scale(1.7,1.7);FDN.fond(c);c.restore();}
+  const GOUFFRE=[c=>{c.save();c.translate(480-600*1.7,300-300*1.7);c.scale(1.7,1.7)},...FDN.FONDS,c=>c.restore()];   /* le même contexte d'un dessin au suivant : chacun hérite des réglages du précédent, comme dans FDN.fond */
   /* ------------------------------------------------ les cinq plans animés (planche docs/planches/c1-intro.html, décision docs/decisions/2026-12-23-c1-intro-outro.md) ------------------------------------------------
      Mêmes textes, durées et instants forts qu'avant : la bande-son est un seul fichier. Corps : COLOSSE.vif et piste (27-fins-kit.js). Repère du Colosse : pieds au repos, dalles à 0. */
   /* calques de l'ombre du Colosse, créés à la demande */
@@ -283,9 +283,9 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   [A4.casse+.13,{hx:18,hy:20,b:.1,v:.1,a:.16,te:-.3,ja:20,H:[-176,-150],hs:-1,N:[176,-150],wL:.1,wR:.1,F:[-66,-35.5,0],P:[84,-25,0]},'o'],[1.8,{hx:0,hy:-4,b:-.03,v:-.04,a:-.05,te:-.1,ja:16,H:[-190,-120],N:[190,-118],wL:-.62,wR:-.58,pL:.05,pR:.05,feu:1.5,foy:1.1}],[1.97,{hy:44,b:-.12,v:-.1,a:-.12,te:.24,ja:4,H:[-170,-120],N:[172,-118],wL:-.95,wR:-.9,ry:0}],[2.0,{ry:0}],[2.13,{hy:-6,b:-.02,v:-.02,a:0,te:.34,wL:.62,wR:.6,pL:.5,pR:.5,H:[-150,-70],N:[150,-64],F:[-50,-10,-.6],P:[62,-4,-.6],feu:1.6}],[2.55,{ry:-520,wL:.3,wR:.3},'i']]);
  /* maillons le long d'une courbe ; mou : flèche ; v : vibration */
  
- function forge(c){CK.put(c,'gouf',[XA,-40,XB,580],c=>{gouffre(c);c.fillStyle='rgba(28,10,42,.5)';c.fillRect(XA,-40,XB-XA,620);c.fillStyle=lg(c,0,140,0,580,[[0,'rgba(210,84,60,0)'],[1,'rgba(244,116,62,.6)']]);c.fillRect(XA,140,XB-XA,440);
+ function forge(c){CK.put(c,'gouf',[XA,-40,XB,580],[...GOUFFRE,c=>{c.fillStyle='rgba(28,10,42,.5)';c.fillRect(XA,-40,XB-XA,620);c.fillStyle=lg(c,0,140,0,580,[[0,'rgba(210,84,60,0)'],[1,'rgba(244,116,62,.6)']]);c.fillRect(XA,140,XB-XA,440);
    const ro=(p_,sd,g)=>{c.save();const q=tr(p_);c.clip(q);CK.falaise(c,q,[g?XA:700,-40,460,630],sd,g?1:-1,['#24163a','#3a1a30','#2a1a40','#1f1234','rgba(196,88,66,.5)','rgba(150,130,190,.4)','rgba(255,170,130,.06)']);c.restore();ligne(c,p_.slice(1,-2),'rgba(255,146,96,.26)',1.4)};
-   ro([[XA,-40],[118,-40],[92,60],[122,150],[64,250],[96,340],[40,450],[76,580],[XA,580]],31,1);ro([[XB,-40],[852,-40],[884,70],[846,160],[902,260],[868,350],[926,460],[890,580],[XB,580]],37,0)})}
+   ro([[XA,-40],[118,-40],[92,60],[122,150],[64,250],[96,340],[40,450],[76,580],[XA,580]],31,1);ro([[XB,-40],[852,-40],[884,70],[846,160],[902,260],[868,350],[926,460],[890,580],[XB,580]],37,0)}])}
  /* fêlure à cheval sur une barre du maillon (repère du maillon) : k 0..1, trois branches */
  function felure(c,y,m,k){c.save();c.translate(20,y);c.scale(1,m);const h=15*cl(k*1.3),C=LB.fx.casse([[-2.5,-13],[1.5,-13+h],[-1,-13+h*1.7]],4,2.4,m>0?7:12);LB.fx.fente(c,C,(_,u)=>(1.1+1.7*k)*(1-.8*u),['#1c0a16','#7c2a1a','rgba(255,232,190,.8)'],3,1);c.restore()}
  /* ce que le fer crache en cédant : les étincelles communes ; u 0..1 */
@@ -406,6 +406,6 @@ const CINE=(()=>{
   ];
   /* bande-son : un seul fichier (sounds/musique-intro.mp3, toute la musique et les bruits de la séquence), du début à la fin ou à « Passer » (bandeSon : 64-music.js) */
   const SON=bandeSon('musique-intro');
-  return LB.cine.create({key:'intro',amorce:[[0,0],[0,3],[1,0],[1,5],[2,0],[2,5],[3,0],[3,1.8],[3,2.7],[3,5],[3,8],[4,0],[4,4],[4,6]],onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
+  return LB.cine.create({key:'intro',amorce:[[0,0],[0,3],[1,0],[1,5],[2,0],[2,5],[3,0],[3,1.8],[3,2.7],[3,5],[3,8],[4,0],[4,4],[4,6]],debut:2,onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
     if(st&&st.lien&&i===SC.length-1&&lt>SUITE_T.lien[2]-SUITE_T.copie)SUITE.prend(x=>DA.plans[i](x,p,t,lt))}},s))});
 })();

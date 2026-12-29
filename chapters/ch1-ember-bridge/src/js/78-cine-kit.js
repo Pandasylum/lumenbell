@@ -3,12 +3,12 @@
    XA, XB : bords peints, au-delà du cadre 960 x 540 (ailes du téléphone en paysage). */
 const CK=(()=>{
   const {TAU,rnd,B,lg,rect,poly}=DK,{tr,ligne,sapin}=KT,{cam,cl,lp}=LB.da,XA=-190,XB=1150;
-  let S={},cle='',vu=false;const TOUS={};   /* TOUS : les calques de chaque plan ; vu : le plan courant a été montré, pas seulement préparé (LB.prep) */
+  let S={},cle='',vu='';const TOUS={};   /* TOUS : les calques de chaque plan ; vu : le dernier plan montré pour de vrai, pas seulement préparé (LB.prep) */
   LB.mem.set('c1-cines',{uses:['cine','intro'],legue:['p3'],free:()=>vide()});
   const rend=p=>{const s=TOUS[p];for(const k in s)LB.mem.zero(s[k].e||s[k]);delete TOUS[p]};
-  function vide(){for(const p in TOUS)rend(p);S={};cle='';vu=false}
+  function vide(){for(const p in TOUS)rend(p);S={};cle=vu=''}
   /* plan(scène) : au changement de scène les calques de la précédente sont rendus ; ceux des plans préparés et pas encore montrés restent */
-  const scene=k=>{LB.mem.use('c1-cines');const a=LB.prep.actif();if(cle!==k){if(vu&&!a)rend(cle);cle=k;vu=false;S=TOUS[k]||(TOUS[k]={})}if(!a)vu=true};
+  const scene=k=>{LB.mem.use('c1-cines');if(!LB.prep.actif()&&vu!==k){if(vu)rend(vu);vu=k}if(cle!==k){cle=k;S=TOUS[k]||(TOUS[k]={})}};
   /* calque : [x0,y0,x1,y1] zone utile, k finesse (en plus de LB.dpr) ; fn : un dessin, ou une liste de dessins posés l'un sur l'autre (LB.prep peut s'arrêter entre deux) */
   const cal=(n,z,fn,k)=>{const d=S[n];if(d&&!d.suite)return d;let l=d;
     if(!l){LB.prep.point();const L=[].concat(fn);let m=1;l=KT.bande(z[0],z[1],z[2],z[3],c=>{for(let i=0;i<m;i++)L[i](c)},LB.dpr*(k||1));l.suite=()=>{L[m++](l.e.getContext('2d'));LB.prep.peint(l.e);if(m>=L.length)l.suite=null};if(L.length<2)l.suite=null;S[n]=l}
