@@ -3566,7 +3566,7 @@ function lanterne(c,x,y,s,k,o){o=o||{};c.save();c.translate(x,y);c.rotate(o.a||0
   const toit=['M-14 -8.600Q-8.6 -11.6 -6.2 -17.400H6.200Q8.6 -11.6 14 -8.600Q0 -5.6 -14 -8.600Z','M-6.8 -17Q-3 -20.6 -1.6 -26H1.600Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.400Q0 14.4 10.6 11.400L8 16.400Q0 18.8 -8 16.400Z'];
   toit.forEach((d,i)=>{const p=new Path2D(d);c.save();if(i<2&&ch>0){c.translate(0,-6.5*ch+.5*ch*Math.sin((o.t||0)*21));c.rotate(-.09*ch)}c.fillStyle=T('fer',.5);c.fill(p);c.save();c.clip(p);c.fillStyle=T('fer',.76);c.fillRect(-14,-27,11,46);c.fillStyle=T('fer',.26);c.fillRect(5,-27,12,46);c.restore();c.restore()});
   if(ch<.05)m('M-14 -8.600Q0 -5.4 14 -8.6',1.2,.8);m('M-10.6 11.400Q0 14.4 10.6 11.4',1,.75);c.strokeStyle=T('fer',.6);c.lineWidth=1.8;c.beginPath();c.arc(0,-30,3.4,0,TAU);c.stroke();c.restore()}
-function chaine(c,L,s,n,v){for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),a=Math.atan2(q[1]-p[1],q[0]-p[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.04,0],[s*.38,v||.4,0],[s*.12,(v||.4)+.4,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
+function chaine(c,L,s,n,v,bout){const K=LB.chaine(T),P=K.pts(L,40),r=s*1.25;v=v||.45;if(!bout)return K.fil(c,P,r,v);/* chaîne qui pend : l'alternance finit sur un maillon de face */const M=K.fil(NUL,P,r,v);M.saut=(M.length-1)%2;K.tresse(c,M,r,v);return M}
 return{R,T,P,piece,croute,volume,bz,mel,etoffe,galon,fente,depot,nappe,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
 const DZ=(()=>{const {T,piece,etoffe,galon,nappe,depot,lanterne,chaine,volume,bz,lp,cl,rn,lg,poly,ligne,brise,TAU}=K5,
  kM=m=>Math.min(LB.dpr,m||2),
@@ -4028,7 +4028,7 @@ const langues=(P,bl,G)=>DZ.LANG.map(([x,y,X,Y,w,v,p],i)=>{const e=G.ev,D=DOSL[i]
 const serre=(c,H,a,v,g)=>{if(Math.abs(g)<.5)return DZ.mainPrise(c,H[0],H[1],a,v);c.save();c.translate(H[0],H[1]);c.rotate(a);c.scale(1,-1);DZ.mainPrise(c,0,0,0,v);c.restore()};
 const poing=(c,G,m,a)=>{const H=m==='P'?G.mainP:G.mainL;c.save();c.translate(...H);c.scale(.9,.9);serre(c,[0,0],a,m==='P'?.56:.48,m==='P'?0:1);c.restore()};
 const PEND={on:1,L:[]};
-const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;const h=sol-m[1];if(h>=l){chaine(c,[m,[m[0]+2,m[1]+l/3],[m[0]+2+w*.5,m[1]+l*2/3],[m[0]+w,m[1]+l]],s,n,v);return}
+const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;const h=sol-m[1];if(h>=l){chaine(c,[m,[m[0]+2,m[1]+l/3],[m[0]+2+w*.5,m[1]+l*2/3],[m[0]+w,m[1]+l]],s,n,v,1);return}
   const H=Math.max(0,h),pt=q=>q<=H?[m[0]+2*Math.min(1,q/30),m[1]+q]:[m[0]+2+d*(q-H)*.92,sol+3*Math.sin((q-H)*.09)];if(l-H>6){c.fillStyle='rgba(5,5,9,.45)';c.beginPath();c.ellipse(m[0]+2+d*(l-H)*.46,sol+4,(l-H)*.5+6,4,0,0,TAU);c.fill()}
   for(let i=0;i<n;i++){const q=(i+.5)/n*l,a=pt(q-4),b=pt(q+4),p=pt(q),pl=q>H,f=i%2;c.save();c.translate(p[0],p[1]);c.rotate(an(a,b));for(const [z,t,e] of [[s*.5,v*.42,0],[s*.38,v*.86,-s*.04],[s*.12,v+.26,-s*.1]]){c.strokeStyle=T('fer',t);c.lineWidth=z;c.beginPath();c.ellipse(0,e,s*1.05,f?s*.2:s*(pl?.42:.62),0,0,TAU);c.stroke()}c.restore()}};
 const brasP=(c,P,t,G,k)=>{const {S1,E1,H1,aP}=G,A=an(E1,H1),v=lp(k?.41:.54,k?.34:.4,G.ev),tient=P.prise>.6,sd=1,am=tient?aP:A+P.na,mo=Math.atan2(Math.sin(A)+Math.sin(am),Math.cos(A)+Math.cos(am));
@@ -4139,7 +4139,7 @@ const cligne=(t,P,d)=>{const u=((t+d)%P)/.2;return u<1?1-Math.sin(Math.PI*u):1};
 const tic=(t,P,d,l)=>{const u=((t-d)%P+P)%P/l;return u<1?Math.sin(Math.PI*u)**2:0};
 const eclat=C7C.eclat(T,cl,lp);
 const fis=(c,L,w,k)=>k===0?brise(c,L,T('ombre',0),w||2.4):BL.fente(c,L,(w||2.4)*.95);
-function chaine(c,L,s,n,v){v=v||.45;for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),b=bz(L,Math.max(0,u-.02)),a=Math.atan2(q[1]-b[1],q[0]-b[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.03,0],[s*.38,v,0],[s*.12,v+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
+function chaine(c,L,s,n,v){const K=LB.chaine(T);return K.fil(c,K.pts(L,40),s*1.25,v||.45)}
 function lanterne(c,x,y,s,k,o){o=o||{};const t=o.t||0;c.save();c.translate(x,y);c.rotate(o.a||0);c.scale(s,s);c.translate(0,31);
   if(k>0&&o.halo!==0){lueur(c,0,1,62,.62*k)}
   const v=P('M-10.6 -9L10.6 -9L8.8 12L-8.8 12Z');if(k>0){const g=c.createRadialGradient(0,2,1,0,1,15);g.addColorStop(0,T('lum',.35+.6*k));g.addColorStop(.5,T('lum',.2+.42*k));g.addColorStop(1,T('lum',.05+.3*k));c.fillStyle=g}else c.fillStyle=T('ombre',.04);c.fill(v);
@@ -4155,7 +4155,16 @@ const poing=C7C.poing_2(T,TAU,griffe,piece,seg);
 const coude=(S,H,a,b,pli)=>{const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.max(.01,Math.min(a+b-.5,Math.hypot(dx,dy))),q=Math.acos(cl((a*a+d*d-b*b)/(2*a*d)*.5+.5)*2-1),g=Math.atan2(dy,dx)+pli*q;return[S[0]+Math.cos(g)*a,S[1]+Math.sin(g)*a]};
 const osP=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1])||1,u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);return{at,d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`}};
 return{R,T,P,piece,cale,pose,bz,mel,etoffe,orPlis,galon,rivet,clous,sangle,plaq,fen,lueur,chaineT,ruban,racine,tent,effile,oeil,cligne,tic,fis,eclat,chaine,lanterne,seg,griffe,main,poing,coude,osP,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise}})();
-const CH6=C7C.CH6(K6);
+const CH6=(()=>{const {T,TAU,cl,lp,bz,rn}=K6,
+ PI=Math.PI,
+ R=(c,p,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.stroke(p)};
+/* le maillon, le fil et le tour sont ceux de tout le jeu (shared/js/33-chaine.js) */const {maille,fil,tour,pts,fer,pose,champ,tresse,couche}=LB.chaine(T);
+const bras=C7C.bras_2(R,T,TAU,cl,lp,tour,tresse);
+const menotte=C7C.menotte(R,T,TAU);
+const poignet=(G,n,coudeB)=>{const l=n==='loin',S=l?G.S2:G.S1,H=l?G.H2:G.H1,E=coudeB(S,H,46*G.al,48*G.al,l?0:1),d=Math.hypot(H[0]-E[0],H[1]-E[1])||1,A=G.B(...E),Z=G.B(lp(H[0],E[0],10/d),lp(H[1],E[1],10/d));return[Z[0],Z[1],Math.atan2(Z[1]-A[1],Z[0]-A[0])]};
+const anneau=C7C.anneau_2(PI,R,T,TAU,fer);
+K6.chaine=(c,L,s,n,v)=>{const d=Math.hypot(L[3][0]-L[0][0],L[3][1]-L[0][1]);if(s===8&&d<100&&(n===8||n===9)){tour(c,L,7,v*.95);/* le maillon qui porte l'anneau ; couché, l'anneau tient au dernier maillon */if(L[2][0]>L[0][0]+35){const b=bz(L,.4);maille(c,b[0]-1,b[1]+7,1.57,6.5,.46,1)}return}fil(c,pts(L,40),s*.92,v,s===7.4&&Math.abs(L[3][1]-L[2][1])<8?{sol:L[3][1]+3}:{})};
+return{maille,fil,tour,bras,anneau,menotte,poignet,pts}})();
 const BL=(()=>{const {T,cale,pose,poly,ligne,brise,lueur,ruban,chaineT,eclat,cl,lp,rn,TAU}=K6;
 const lisseP=(c,P)=>{const n=P.length;c.beginPath();for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];i?c.quadraticCurveTo(...a,...m):(()=>{const z=P[n-1];c.moveTo((z[0]+a[0])/2,(z[1]+a[1])/2);c.quadraticCurveTo(...a,...m)})()}c.closePath()};
 const cote=C7C.cote(T,poly);
@@ -4775,7 +4784,7 @@ const cligne=(t,P,d)=>{const u=((t+d)%P)/.2;return u<1?1-Math.sin(Math.PI*u):1};
 const tic=(t,P,d,l)=>{const u=((t-d)%P+P)%P/l;return u<1?Math.sin(Math.PI*u)**2:0};
 const eclat=C7C.eclat(T,cl,lp);
 const fis=(c,L,w,k)=>k===0?brise(c,L,T('ombre',0),w||2.4):BL.fente(c,L,(w||2.4)*.95);
-function chaine(c,L,s,n,v){v=v||.45;for(let i=0;i<n;i++){const u=(i+.5)/n,p=bz(L,u),q=bz(L,Math.min(1,u+.02)),b=bz(L,Math.max(0,u-.02)),a=Math.atan2(q[1]-b[1],q[0]-b[0]);c.save();c.translate(p[0],p[1]);c.rotate(a);const f=i%2;for(const [w,z,d] of [[s*.62,.03,0],[s*.38,v,0],[s*.12,v+.42,-s*.1]]){c.strokeStyle=T('fer',z);c.lineWidth=w;c.beginPath();c.ellipse(0,d,s*1.05,f?s*.2:s*.62,0,0,TAU);c.stroke()}c.restore()}}
+function chaine(c,L,s,n,v){const K=LB.chaine(T);return K.fil(c,K.pts(L,40),s*1.25,v||.45)}
 const lanterne=C7C.lanterne(P,T,ligne,lueur,poly);
 const seg=C7C.seg(T,TAU);
 const griffe=(c,x,y,a,l,w,k,m,v)=>{c.save();c.translate(x,y);c.rotate(a);const d=(q,z)=>{c.beginPath();c.moveTo(-w*.6,-w*q);c.quadraticCurveTo(l*.5,-w*q*.9,l,k*l*.34);c.quadraticCurveTo(l*.4,w*q*.7+k*l*.06,-w*.6,w*q);c.fill()};c.fillStyle=T(m,v-.3);d(1);const up=Math.cos(a+.6)>=0?-1:1;c.translate(0,up*w*.18);c.fillStyle=T(m,v+.22);d(.5);c.restore()};
@@ -5174,7 +5183,7 @@ const corne=C7C.corne(T,cont,entaille,ligne,piece,poly,tr);
 const jour=(c,a,d,v)=>{/* jour.mat : la pièce est cuite sans son fil de lumière */if(jour.mat)return;const w=c.canvas.width,h=c.canvas.height,m=document.createElement('canvas'),k=c.getTransform().a;m.width=w;m.height=h;const x=m.getContext('2d');x.drawImage(c.canvas,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#dfe3f2';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';v?x.drawImage(c.canvas,0,-v*(d||2)*k):x.drawImage(c.canvas,-(d||2)*k,(d||2)*.25*k);c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(m,0,0);c.restore()};
 const TORS=[[[2,60],[-2,-20],[2,-110],[2,-205],[-4,-286],[-10,-318]],[128,78,62,104,116,86]];
 const torse=C7C.torse(TORS,avale,cale,cont,corne,entaille,fus,jour,perle,piece,pores,ride,rn,tr,veine);
-const bras=C7C.bras_2(T,cale,cont,corne,entaille,fus,jour,ligne,piece,pores,ride,rn,tr,veine);
+const bras=C7C.bras_3(T,cale,cont,corne,entaille,fus,jour,ligne,piece,pores,ride,rn,tr,veine);
 const TETE=ferme([[-20,72],[-46,44],[-57,2],[-50,-44],[-22,-82],[24,-97],[76,-84],[112,-48],[118,-14],[84,4],[56,30],[30,62],[4,80]]);
 const tete=C7C.tete_2(T,TAU,TETE,avale,cale,entaille,fus,jour,perle,piece,pores,ride,rn,tr,veine);
 const cour=C7C.cour(cale,corne,jour,piece);
@@ -6837,13 +6846,13 @@ const MEM={};
 function palier(c,t,a,Q,o){o=o||{};VI.on=SA[Q.k]?1:0;VI.S=SA[Q.k];VI.L=null;const {k,S}=Q,g=gde(t,Q.coups),cs=Q.choc!=null?t-Q.choc:-1,u=Q.contre!=null?t-Q.contre:-1,p=[...Q.passes].reverse().find(p=>t>=p.t),m=p&&p.m,s=p?t-p.t:-1,gar=gardee(k),so=Q.rentre?(t<Q.libre[1]?w(t,...Q.sort):1-w(t,...Q.rentre)):w(t,...Q.sort),li=Q.libre?sm(w(t,...Q.libre)):0,actif=m&&t<p.fin+(m.mt==null?1e9:0)&&s>=0;
  const vol=actif&&S.vol?S.vol(s,m):0,gP=GS.P=(q=>cs>(GS.T0||0)&&q?GS.agonie(cs,q):q)(S.corps&&m&&s>=0?S.corps(Q.choc!=null&&m===Q.passes[Q.passes.length-1].m?Math.min(s,Q.choc-p.t+(GS.T0||0)):s,m):null),gF=GS.fan=S.fan&&m&&s>=0?S.fan(s,m):null,gx=GX[k]+(gP?(k?gP.dX:gP.X)*EGT:0),gy=ZG-86*vol-(gP?(k?gP.dY:gP.Y)*EGT:0);
  /* les dalles tremblent : chaque appui du géant, chaque coup, le choc */const sec=(Q.chocs||Q.coups.map(C=>[C,1])).reduce((n,[C,f])=>t>=C&&t<C+.6?n+f*Math.exp(-(t-C)*8)*Math.sin((t-C)*60)*5:n,0)+(cs>=0&&cs<.6?Math.exp(-cs*8)*Math.sin(cs*60)*4:0)+(cs>0?GS.sec(cs):0)+(SA[k]?VI.APP.map(q=>[q[0]*GO.L[k].LV,0,q[1]]):GO.L[k].APP||[]).reduce((n,[b,,f])=>{const v=t-Q.leve[0]-b*(Q.leve[1]-Q.leve[0])/GO.L[k].LV;return v>=0&&v<.4?n+Math.exp(-v*11)*Math.sin(v*62)*1.5*f:n},0);
- c.save();if(LV&&LV.secoue===0);else if(GS.B&&u>=0){const z=C6B.cam(u);c.translate(z.x,z.y);c.scale(z.z,z.z);c.translate(-z.x,-z.y);c.translate(.5*C6B.secs(u+.02),C6B.secs(u))}else c.translate(0,sec);(SA[k]?SA[k].decor(c,a):PA.decor(c,a,k,{porte:o.porte||0}));const rl=Q.rentre?sm(w(t,Q.rentre[1]-.5,Q.rentre[1])):0;FA.toile(c,k,CAD(k),a,{la:!Q.libre||t<Q.libre[1]?1-sm(w(t,Q.sort[0],Q.sort[0]+.2)):sm(w(t,Q.rentre[1]-.2,Q.rentre[1])),lum:Q.rentre&&t>Q.libre[1]?rl:o.eveil||0});if(!o.pas)SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);
+ c.save();if(!LB.access.get('shake')||LV&&LV.secoue===0);else if(GS.B&&u>=0){const z=C6B.cam(u);c.translate(z.x,z.y);c.scale(z.z,z.z);c.translate(-z.x,-z.y);c.translate(.5*C6B.secs(u+.02),C6B.secs(u))}else c.translate(0,sec);(SA[k]?SA[k].decor(c,a):PA.decor(c,a,k,{porte:o.porte||0}));const rl=Q.rentre?sm(w(t,Q.rentre[1]-.5,Q.rentre[1])):0;FA.toile(c,k,CAD(k),a,{la:!Q.libre||t<Q.libre[1]?1-sm(w(t,Q.sort[0],Q.sort[0]+.2)):sm(w(t,Q.rentre[1]-.2,Q.rentre[1])),lum:Q.rentre&&t>Q.libre[1]?rl:o.eveil||0});if(!o.pas)SA[k]?SA[k].air(c,a):PA.air(c,a,k,o);
  /* les marques d'abord : elles restent jusqu'à la fin */const pi=i=>[Math.max(HX+150,FX_-210+18*i),ZF-6];if(Q.sols)Q.sols.forEach((C,i)=>SA[k].blessure(c,SOLX+(i%2)*9,ZF-10,t-C,96,11+i,IMPACT[k].G));else if(!S.vol)Q.coups.forEach((C,i)=>{if(i<1||C-Q.coups[0]>2.6)(SA[k]?SA[k].blessure:cassure)(c,pi(i)[0],pi(i)[1]-4,t-C,SA[k]?96:62+8*(k===4?1:0),11+k*3+i,IMPACT[k].G)});c.save();if(SA[k]){/* rien ne déborde sur la bordure de marbre */c.beginPath();c.rect(-200,-100,1500,582.5);c.clip()}Q.passes.forEach(q=>{if(t>=q.t)S.trac(c,t-q.t,{m:q.m})});c.restore();
  if(!gar&&cs>0)(SA[k]?VI.encre:encre)(c,k,cs,a);
  if(SA[k]&&GS.B&&u>=0)C6B.nuitB(c,u);if(SA[k]&&cs>=0){GS.avant(c,cs,{gx})}
  if(gP&&S.fond&&cs<0){const s_=s;S.fond(c,s_,{m,gx,gy})}
  let R=null;if(t>Q.leve[0]&&cs<GS.TF.fin)R=(SA[k]&&t<Q.leve[1]?(c,k,x,y,a,o)=>VI.leve(c,k,x,y,a,o.lev,o):GO.geant)(c,k,gx,gy,a,{s:TG[k],omb:gP?gP.omb:1,jour:gP?1-.75*gP.emb:1,lev:w(t,...Q.leve),g:gP?-.4-.7*(1-(k?gP.ar:Math.max(gP.foy,gP.br))):g,chute:GS.chute,casse:cs>=0?GS.brise(cs):null,de:cs<0?FXk(k):null,dey:ZF,hit:cs>=0?PTk(k,gx):null,fin:gar?'lum':'encre',teinte:K7.HA[COL[k]]});
- if(LV&&LV.secoue===0)c.translate(0,-sec);if(vol>.02){c.fillStyle=`rgba(5,7,24,${.5*Math.min(1,vol)})`;c.beginPath();c.ellipse(gx,ZG+2,230*(1-.3*vol),14,0,0,7);c.fill()}
+ if(LB.access.get('shake')&&LV&&LV.secoue===0)c.translate(0,-sec);if(vol>.02){c.fillStyle=`rgba(5,7,24,${.5*Math.min(1,vol)})`;c.beginPath();c.ellipse(gx,ZG+2,230*(1-.3*vol),14,0,0,7);c.fill()}
  const q=m?{m,R,Q,gx,gy,D:NI().pas,kd:s=>{const G=m.gv.find(g=>g.k==='tenir'&&(g.nu||g.casse!=null));if(LV&&LV.kd!=null)return LV.kd;return G?G.nu?0:1-w(s,G.casse,G.casse+.12):1}}:null;
  if(gar&&cs>0)monteeL(c,k,cs-GS.TF.cede-.3,a);
  if(Q.sols)Q.sols.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)SA[k].frappe(c,[SOLX+(i%2)*9,ZF-6],e,1)});else if(!S.vol)Q.coups.forEach((C,i)=>{const e=t-C;if(e>=0&&e<1.6)(SA[k]?SA[k].frappe:CH[k])(c,pi(i),e,1)});
@@ -6998,11 +7007,21 @@ const TEN=[.9,1.2,1.2],REC=[1.6,1.5,1.55],PER=.38,FEN_=typeof LB!=='undefined'&&
    CH6.tour(c,L,s,v)   un tour autour d'un membre ou d'un cou, L : Bézier de bord à bord ; les bouts fuient derrière
    CH6.bras(c,E,H,a)   la chaîne de Vharos : fer scellé au poignet, trois tours serrés, bout pris dans une patte rivée
    CH6.anneau(c,x,y,q,a,o) l'anneau du Lié ; o.k aplatissement, o.part 'ar' ou 'av' : la moitié qui passe derrière ou devant un cou */
-const CH6=C7C.CH6(K6);
+const CH6=(()=>{const {T,TAU,cl,lp,bz,rn}=K6,PI=Math.PI,R=(c,p,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.stroke(p)};
+/* le maillon, le fil et le tour sont ceux de tout le jeu (shared/js/33-chaine.js) */const {maille,fil,tour,pts,fer,pose,champ,tresse,couche}=LB.chaine(T);
+const bras=C7C.bras_2(R,T,TAU,cl,lp,tour,tresse);
+/* fer autour d'un poignet : x,y le centre du membre, a son axe, w sa demi-largeur, q la lumière qui y passe. La chaîne dessinée avant finit dessous */
+const menotte=C7C.menotte(R,T,TAU);
+/* où le fer serre un bras du Roi (G : ce que rend RS.geo ; n : 'loin' ou 'pr') : un peu au-dessus de la main, dans l'axe de l'avant-bras */
+const poignet=(G,n,coudeB)=>{const l=n==='loin',S=l?G.S2:G.S1,H=l?G.H2:G.H1,E=coudeB(S,H,46*G.al,48*G.al,l?0:1),d=Math.hypot(H[0]-E[0],H[1]-E[1])||1,A=G.B(...E),Z=G.B(lp(H[0],E[0],10/d),lp(H[1],E[1],10/d));return[Z[0],Z[1],Math.atan2(Z[1]-A[1],Z[0]-A[0])]};
+const anneau=C7C.anneau_2(PI,R,T,TAU,fer);
+/* même appel que l'ancienne : n ne sert plus, le pas vient de la taille. Un tour court (collier de Nocthrys) s'enroule ; un bout couché au sol porte son ombre */
+K6.chaine=(c,L,s,n,v)=>{const d=Math.hypot(L[3][0]-L[0][0],L[3][1]-L[0][1]);if(s===8&&d<100&&(n===8||n===9)){tour(c,L,7,v*.95);/* le maillon qui porte l'anneau ; couché, l'anneau tient au dernier maillon */if(L[2][0]>L[0][0]+35){const b=bz(L,.4);maille(c,b[0]-1,b[1]+7,1.57,6.5,.46,1)}return}fil(c,pts(L,40),s*.92,v,s===7.4&&Math.abs(L[3][1]-L[2][1])<8?{sol:L[3][1]+3}:{})};
+return{maille,fil,tour,bras,anneau,menotte,poignet,pts}})();
 
 const C1=(()=>{const TAU=Math.PI*2,PI=Math.PI,{masse:nue,grainsM,bandeC,flammeJ,foyer6,choc6,H2}=F6;
 /* la chaîne : ses maillons, un à un, de la main à la boule ; elle pend de mou au milieu */
-const chaine=(c,a,b,mou)=>{const k=.98*EGT,d=Math.hypot(a[0]-b[0],a[1]-b[1]);CH6.fil(c,CH6.pts([a,[lp(a[0],b[0],.33),lp(a[1],b[1],.33)+mou],[lp(a[0],b[0],.67),lp(a[1],b[1],.67)+mou],b],Math.max(12,Math.round(d/9))),8.6*k,.62,{pres:1,vole:1})};
+const chaine=(c,a,b,mou)=>{const k=.98*EGT,d=Math.hypot(a[0]-b[0],a[1]-b[1]);const K=LB.chaine(K6.T),r=8.6*k;K.tresse(c,K.fil(NUL,CH6.pts([a,[lp(a[0],b[0],.33),lp(a[1],b[1],.33)+mou],[lp(a[0],b[0],.67),lp(a[1],b[1],.67)+mou],b],Math.max(12,Math.round(d/9))),r,.62),r,.62,K.ferP)};
 /* la chaîne sort du bas du poing qui la serre, jamais du poignet */const poing=(c,m)=>{c.beginPath();c.rect(-300,-300,1700,1200);c.arc(m[0],m[1],19*EGT,0,TAU);c.clip('evenodd')};const serree=(m,p)=>{const d=Math.hypot(p[0]-m[0],p[1]-m[1])||1,k=0;return[m[0]+(p[0]-m[0])/d*k,m[1]+(p[1]-m[1])/d*k]};
 /* un trajet f(t) devenu bande : de l'instant s à s - du, r demi-largeur à la tête */
 const sillon=(f,s,du,r,n)=>{const Q=[],P=[];n=n||14;for(let i=0;i<=n;i++){const q=f(s-du*i/n);if(!Q.length||Math.hypot(q[0]-Q[Q.length-1][0],q[1]-Q[Q.length-1][1])>2)Q.push(q)}const m=Q.length-1;if(m<3)return null;let L=0;for(let i=1;i<=m;i++)L+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);const k=Math.min(1,L/(r*2));for(let i=0;i<=m;i++){const a=Q[Math.max(0,i-1)],b=Q[Math.min(m,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=i/m,z=r*k*Math.pow(1-u,.8);P.push([Q[i][0],Q[i][1],-(b[1]-a[1])/l,(b[0]-a[0])/l,-z,z])}return P};

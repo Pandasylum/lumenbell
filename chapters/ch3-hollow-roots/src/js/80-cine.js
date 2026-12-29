@@ -24,7 +24,7 @@ const CT={
 const CINE3=(()=>{
   const {VX,TX,TP,sm,pv,SON}=SC3,TAU=Math.PI*2,B=LB.da.brush,lin=LB.da.lg,poly=LB.da.poly,rn=LB.da.rn,{f,tr,el}=PERSO;
   const lum=(c,x,y,r,a)=>{if(a<=0)return;c.save();c.globalAlpha*=Math.min(1,a);c.drawImage(DEC.warm(),x-r,y-r,2*r,2*r);c.restore()};
-  const nuit=(c,a)=>{if(a>0){c.fillStyle='rgba(6,20,34,'+a+')';c.fillRect(0,0,W,H)}},chaud=(c,a)=>{if(a>0){c.fillStyle='rgba(255,224,160,'+a+')';c.fillRect(0,0,W,H)}};
+  const nuit=(c,a)=>{if(a>0){c.fillStyle='rgba(6,20,34,'+a+')';c.fillRect(0,0,W,H)}},chaud=(c,a)=>{if(a>0){c.fillStyle='rgba(255,224,160,'+a*LB.access.voile()+')';c.fillRect(0,0,W,H)}};
   const camS=SC3.cam;
   /* le Veilleur des cinés : même appui (HYF) et même taille (HS) qu'en combat, sur les dalles du premier plan ; à GY il marchait au bord du fond, trop haut pour sa taille */
   const veil=(c,x,pose,t,o)=>{c.save();c.translate(x,HYF);c.scale(HS,HS);LB.watcherShadow(c,0,0);const r=LB.drawWatcher(c,0,0,pose,t,o||{});c.restore();return r&&r.lx!=null?{lx:x+r.lx*HS,ly:HYF+r.ly*HS}:null};

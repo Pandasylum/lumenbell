@@ -316,7 +316,7 @@ function draw(t){
   const CN=ctrNow(t),Bs=CN&&CN.K.B?CN.K.B(CN.u):null,ms=(CN&&CN.K.ms?CN.K.ms(CN.u,CN.cf):0)+CTN.ms(t);   /* contre d'un sort simple : ronces (liens), masse qui tressaille */
   if(CN)shake+=CN.K.hits().reduce((a,[h,,k])=>a+LB.impact.shake(CN.u-h,k),0);   /* coup porté (LB.impact) */
   const land=branchAt(t,ko);
-  X.save();if(shake)X.translate(Math.sin(t*71)*shake,Math.cos(t*53)*shake*.6);
+  X.save();if(shake&&LB.access.get('shake'))X.translate(Math.sin(t*71)*shake,Math.cos(t*53)*shake*.6);
   fondFilm(()=>decor(X,W,H,t,BRANCH.broken()?{branch:BRANCH.back}:{}),t);CTN.voile();   /* branche maîtresse cassée : le décor la peint en direct (12-da.js) */
   rageUnder(t);RAM.armVide(t);const F3=ko?null:CF3.f();if(F3)CF3.fond(X);   /* rages : le voile, la ramure (au-dessus de la masse) */
   /* racines qui courent du bâton vers chaque égaré (fusion) */

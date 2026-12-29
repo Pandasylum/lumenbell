@@ -108,7 +108,7 @@ function hero(u){const D=2.9,L=280+AV;if(u<D){const q=u/D,f=.45;return{pose:'wal
   if(u<r1){const q=w(u,r0,r1);return{pose:'hurt',o:{k:.55*Math.sin(Math.min(1,q*1.4)*Math.PI)},dx:(AV-10)*(1-sec(q))}}
   return{pose:'raise',o:{k:.8*sm(w(u,r1,r1+.3))*(1-sm(w(u,10.7,11.5))),glow:1},dx:0}}
 const CAM=[[0,1.6,60,400],[2.0,1.45,260,400],[3.7,1.22,565,400],[4.4,1.27,560,400],[5.06,1.42,570,400],[5.2,1.3,560,400],[6.1,1.36,590,400],[6.9,1.3,590,400],[7.2,1.25,570,400],[8.5,1.2,560,400],[8.9,1.24,540,400],[A.step+.16,1.15,510,322],[A.cri[1]-.05,1.17,500,322],[A.cri[1]+.2,1.06,480,286],[11.2,1,480,270]];
-function cam(u){let n=1;while(n<CAM.length-1&&CAM[n][0]<u)n++;const a=CAM[n-1],b=CAM[n],q=sm(w(u,a[0],b[0])),s=secousse(u);return[mix(a[1],b[1],q),mix(a[2],b[2],q)+s[0],mix(a[3],b[3],q)+s[1]]}
+function cam(u){let n=1;while(n<CAM.length-1&&CAM[n][0]<u)n++;const a=CAM[n-1],b=CAM[n],q=sm(w(u,a[0],b[0])),s=LB.access.get('shake')?secousse(u):[0,0];return[mix(a[1],b[1],q),mix(a[2],b[2],q)+s[0],mix(a[3],b[3],q)+s[1]]}
 /* poussière douce, dans la lumière de la lune */
 function poudre(x,y,v,k,seed){LB.matiere.poussiere(X,x,y+3,v,(k||1)*140,(k||1)*56,(seed|0)%50,{dur:1.5,v:.55,g:14})}
 /* bandes fines, et l'image qui s'ouvre */

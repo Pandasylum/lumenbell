@@ -631,7 +631,7 @@ const corne=C7C.corne(T,cont,entaille,ligne,piece,poly,tr);
 const jour=(c,a,d,v)=>{/* jour.mat : la pièce est cuite sans son fil de lumière */if(jour.mat)return;const w=c.canvas.width,h=c.canvas.height,m=toile_(),k=c.getTransform().a;m.width=w;m.height=h;const x=m.getContext('2d');x.drawImage(vu_(c.canvas),0,0);x.globalCompositeOperation='source-in';x.fillStyle='#dfe3f2';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';v?x.drawImage(vu_(c.canvas),0,-v*(d||2)*k):x.drawImage(vu_(c.canvas),-(d||2)*k,(d||2)*.25*k);c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(vu_(m),0,0);c.restore()};
 const TORS=[[[2,60],[-2,-20],[2,-110],[2,-205],[-4,-286],[-10,-318]],[128,78,62,104,116,86]];
 const torse=C7C.torse(TORS,avale,cale,cont,corne,entaille,fus,jour,perle,piece,pores,ride,rn,tr,veine);
-const bras=C7C.bras_2(T,cale,cont,corne,entaille,fus,jour,ligne,piece,pores,ride,rn,tr,veine);
+const bras=C7C.bras_3(T,cale,cont,corne,entaille,fus,jour,ligne,piece,pores,ride,rn,tr,veine);
 const TETE=ferme([[-20,72],[-46,44],[-57,2],[-50,-44],[-22,-82],[24,-97],[76,-84],[112,-48],[118,-14],[84,4],[56,30],[30,62],[4,80]]);
 const tete=C7C.tete_2(T,TAU,TETE,avale,cale,entaille,fus,jour,perle,piece,pores,ride,rn,tr,veine);
 const cour=C7C.cour(cale,corne,jour,piece);
@@ -1289,7 +1289,7 @@ function etat(E,F,p,t,ent,i){const d=D[i],loc=P=>{const e=ecran(P);return[(e[0]-
  /* la main quitte le genou, s'ouvre, se referme doigt après doigt */const m=sm(w(t,...PRISE)),g0=1-sm(w(t,4.6,PRISE[0]+.1)),H=[lp(Hq[0]+22*g0,h[0],m)-7*Sn(PI*m),lp(Hq[1]+7*g0,h[1],m)-9*Sn(PI*m)],f=k=>cl(1-w(t,PRISE[1]-.02+k*.07,PRISE[1]+.2+k*.07));
  return{h:H,g:h,an,ou:[f(4),f(0),f(1),f(2),f(3)],k:m,pc:d.pc,bas:t<PRISE[0]+.22?lp(.75,.12,sm(w(t,PRISE[0]-.15,PRISE[0]+.2))):null,fente:d.f?loc([F0x(E),sol(F0x(E),EST[1]-30),EST[1]-30]):null,plante:d.f&&t<TIRE[1]-.02,tip:c,sol:loc([c.x,sol(c.x,c.z),c.z])}}
 const al_=(E,t)=>{const g=E.allure(t-.2);return sm(w(t,E.T.pas,E.T.pas+.8))*(.022*g.tw+.03*g.ploie)};
-const bras=C7C.bras_3(BR7,Cs,K6,PI,PI2,Sn,cl,lp,sm);
+const bras=C7C.bras_4(BR7,Cs,K6,PI,PI2,Sn,cl,lp,sm);
 const fente=(c,e,i)=>{if(e.fente){const [x,y]=e.fente,r=i?6:9;poly(c,[[x-r-3,y+.4],[x-r*.4,y-2.6],[x+r*.5,y-2],[x+r+4,y+.8],[x+r*.4,y+2.6],[x-r*.5,y+2.2]],T('marbre',.06));ligne(c,[[x-r-3,y+.8],[x-r*.5,y+2.6],[x+r*.4,y+3],[x+r+4,y+1.2]],T('marbre',.72),1);ligne(c,[[x+r+3,y+.8],[x+r+9,y-1.4],[x+r+13,y-.6]],T('marbre',.08),1.1);ligne(c,[[x-r-2,y+.4],[x-r-8,y+2]],T('marbre',.08),1.1)}};
 const peint=C7C.peint(PI2,Q,TAU,cl,pose,sol);
 const poing7=C7C.poing7(BR7,Q,pose);
@@ -1320,7 +1320,7 @@ const V=(q,F)=>typeof q.x==='function'?q.x(F):q.x;
 function dos(c,F,t){for(const [i,q] of (F.imp||[]).entries()){const d=t-q.t;if(d<0)continue;const x=V(q,F),y=q.y||GY+5,s=q.sorte;if(d<.4){/* l'éclair du choc éclaire la salle, jamais les visages */c.fillStyle=`rgba(${RG_[q.ton]},${VOILE_*(q.ec==null?1:q.ec)*q.k*Math.exp(-d*13)})`;c.fillRect(...LARGE_);lueur(c,q.fx||x,q.fy||y-30,330*(q.r||q.k),RG_[q.ton],.75*Math.exp(-d*9))}
   if(s==='dalle'){plaques(c,x,y,d,q.k,31+i*17,q.ton,false);couronne(c,x,y,d,q.k,41+i*13,q.ton,false)}if(s==='brulure')brulure(c,x,q.x1,d,q.k,q.ton);if(s==='garde'){plaques(c,HX+6,GY+4,d,q.k*.62,31+i*17,q.ton,false);couronne(c,HX+40,GY+5,d,q.k*.7,43+i*13,q.ton,false)}}}
 const dev=C7C.dev(GY,HX,V,couronne,gerbe,pierres,plaques);
-const cam=(F,t,Z)=>{let k=0,X=0,Y=0;for(const q of F.imp||[]){const d=t-q.t;if(d>=0&&d<1.2){const z=.05*q.k*Math.min(1,d*30)*Math.exp(-d*6);if(z>k){k=z;X=V(q,F);Y=GY-60}}}return k>.0005?[Z[0]*(1+k),lp(Z[1],X,k/(1+k)),lp(Z[2],Y,k/(1+k))]:Z};
+const cam=(F,t,Z)=>{let k=0,X=0,Y=0;for(const q of LB.access.get('shake')&&F.imp||[]){const d=t-q.t;if(d>=0&&d<1.2){const z=.05*q.k*Math.min(1,d*30)*Math.exp(-d*6);if(z>k){k=z;X=V(q,F);Y=GY-60}}}return k>.0005?[Z[0]*(1+k),lp(Z[1],X,k/(1+k)),lp(Z[2],Y,k/(1+k))]:Z};
 const vent=(F,t)=>{let k=0;for(const q of F.imp||[]){const d=t-q.t;if(d>0&&d<3)k=Math.max(k,.55*q.k*sm(d/.12)*Math.exp(-d*1.7))}return k};
 const secousse=F=>(F.imp||[]).map(q=>[q.t,9*q.k]);
 const SONS=C7C.SONS();
@@ -1479,7 +1479,7 @@ const mainP=(p,q)=>{const s=p.V(24+(q.tw||0),-56+(q.rl||0)),X=s[0]-p.g.x,Y=-s[1]
 const points=C7C.points(ARM,BR7,MA,cl,mainP);
 const ou=t=>{const p=MA.pose(F0,t);return p.O[0]};
 return{chaine,T:T_,x0:X0,allure,ou,AC,TI,HA,RE,quand,get F(){return F0},arrive,len,peint,garde,combat,points}})();
-function scene(c,F,t,a,D){const p=F.P(t),us=F.us?F.us(t):0;const V=IMP_.cam(F,t,F.cam?F.cam(t):[1,480,270]);SL.zoom=V[0];SL.cam(c,...V);SL.vent=F.vent?F.vent(t):[0,0];SL.vent=[Math.max(SL.vent[0],IMP_.vent(F,t)),SL.vent[1]];const sx=[...(F.sec||[]),...IMP_.secousse(F)].reduce((m,[h,k])=>{const d=t-h;return d>0&&d<.5?m+Sn(d*70)*k*Math.pow(1-d/.5,2):m},0);c.translate(sx,Math.abs(sx)*.5);
+function scene(c,F,t,a,D){const p=F.P(t),us=F.us?F.us(t):0;const V=IMP_.cam(F,t,F.cam?F.cam(t):[1,480,270]);SL.zoom=V[0];SL.cam(c,...V);SL.vent=F.vent?F.vent(t):[0,0];SL.vent=[Math.max(SL.vent[0],IMP_.vent(F,t)),SL.vent[1]];const sx=[...(F.sec||[]),...IMP_.secousse(F)].reduce((m,[h,k])=>{const d=t-h;return d>0&&d<.5?m+Sn(d*70)*k*Math.pow(1-d/.5,2):m},0);if(LB.access.get('shake'))c.translate(sx,Math.abs(sx)*.5);
   SL.decor(c,a,{sc:.5,tir:p.tir,ba:F.ba?F.ba(t):undefined});sol(c,D.n1||0,D.n2||0);IMP_.dos(c,F,t);if(D.fond)D.fond(c);IMP_.dev(c,F,t,1);if(D.marque)D.marque(c);const r=premier(c,F,t,a);if(D.mil)D.mil(c,r);const v=veilleur(c,F,t,a);defenses(c,F,t,a,v);IMP_.dev(c,F,t);if(D.dev)D.dev(c,r,v);SL.avant(c,a)}
 const VO=EA.arrive+.7;
 const NO=VO+4.5;

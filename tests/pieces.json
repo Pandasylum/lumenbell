@@ -595,6 +595,7 @@
   "id": "interne",
   "impact": "ch1",
   "input": "",
+  "journal": "interne",
   "key": "",
   "lang": "",
   "lanternBeam": "interne",
@@ -1116,7 +1117,7 @@
   "chapters/ch7-the-first-bell/src/js/10-montee.js": {
    "feu": 4,
    "tour": 3,
-   "fers": 7,
+   "fers": 4,
    "plaie": 3,
    "givre": 4,
    "vague": 1,
