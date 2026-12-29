@@ -430,3 +430,10 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-29 : bouton Crédits dans les réglages du Hub, signature et merci sous « Fin » → docs/decisions/2026-12-29-credits.md
 - 2026-12-29 : cinq hauts faits de plus, 120 en tout → docs/decisions/2026-12-29-succes-cinq.md
 - 2026-12-29 : cour, le premier « Bloquer » attend l'appui → docs/decisions/2026-12-29-cour-lecon.md
+- 2026-12-29 : C1, Colosse, dix défauts de l'œil neuf, vraies déchirures → docs/decisions/2026-12-29-colosse-oeil-neuf.md
+- 2026-12-29 : C2, Voix blessée et femme dans l'eau → docs/decisions/2026-12-29-voix-gardienne.md
+- 2026-12-29 : C3, défauts de l'œil neuf : racines du chef, bois fendu, sève, arche, écorce lancée → docs/decisions/2026-12-29-c3-defauts-oeil-neuf.md
+- 2026-12-29 : C4, Sentinelle rhabillée : garde de tour, acier forgé, maille, mains sur l'épée → docs/decisions/2026-12-29-sentinelle-membres.md
+- 2026-12-29 : C4, déchirures, yeux et regard du Grand Blanc, lance des Frères → docs/decisions/2026-12-29-c4-grand-blanc-dechirures.md
+- 2026-12-29 : C5, cinq défauts des boss corrigés → docs/decisions/2026-12-29-c5-releve-boss.md
+- 2026-12-29 : C7, défauts de l'œil neuf corrigés, cri de l'Umbryn par la gueule du torse → docs/decisions/2026-12-29-c7-oeil-neuf.md
