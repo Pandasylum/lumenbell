@@ -37,9 +37,12 @@ function poing(c){pose_(c,-2,-74,0,.84,c=>{AP(c,'basB');c.translate(0,100);const
 /* le harpon : hampe de bois, crochets de fer pâle */
 function harpon(c){pose_(c,-65+Math.sin(.527)*133,104-Math.cos(.527)*133,PI/2+.527,.89,c=>AP(c,'harpon'));}
 const ancre=c=>pose_(c,80,-122,ANCIEN.PHI,1,c=>AP(c,'ancre'));
-/* le battant : tige, bourrelet et poire de fer lisse, tombée d'une cloche entière ; l'ébréchée de l'Ancien se lisait comme un poing (œil neuf, 29 déc. 2026) */
-function poire(c){const f=(m,s,col)=>{c.save();c.translate(m,m*.6);c.scale(s,1);c.beginPath();c.moveTo(-2.4,-9);c.lineTo(2.4,-9);c.lineTo(3.2,11);c.bezierCurveTo(6.5,17,11.5,20,11.5,28);c.bezierCurveTo(11.5,34,7.5,37,4,38);c.lineTo(3.4,43);c.lineTo(-3.4,43);c.lineTo(-4,38);c.bezierCurveTo(-7.5,37,-11.5,34,-11.5,28);c.bezierCurveTo(-11.5,20,-6.5,17,-3.2,11);c.closePath();c.restore();if(col){c.fillStyle=col;c.fill()}};
-  c.lineJoin='round';f(0,1);c.strokeStyle=ENC;c.lineWidth=2.8;c.stroke();f(0,1,'#272138');c.save();f(0,1);c.clip();f(-2.6,.9,'#423a52');f(-5.2,.55,'#675e76');c.fillStyle=ENC;c.fillRect(-14,37.2,28,1.3);c.fillStyle='rgba(12,8,20,.5)';c.fillRect(-14,-10,28,14);c.restore()}
+/* le battant : son anneau, sa tige, sa boule de fer martelée ; une poire se lisait comme une bouteille (la Direction, 29 déc. 2026) */
+function poire(c){c.lineJoin=c.lineCap='round';const F=(d,col)=>{const p=new Path2D(d);if(col){c.fillStyle=col;c.fill(p)}else{c.strokeStyle=ENC;c.lineWidth=2.8;c.stroke(p)}};
+  for(const[col,w]of[[ENC,5.4],['#675e76',2.8]]){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.ellipse(0,-8,5.4,5.8,0,0,TAU);c.stroke()}
+  const T='M-2.6 -5Q0 -7.4 2.6 -5L2.2 21L-2.2 21Z',V='M-5 17.5L5 17.5L5.8 21.5L-5.8 21.5Z';F(T);F(T,'#423a52');F('M-2.6 -5Q-1 -6.8 -.4 -6L-.6 21L-2.2 21Z','#675e76');
+  c.fillStyle=ENC;c.beginPath();c.arc(0,31,12.4,0,TAU);c.fill();c.save();c.beginPath();c.arc(0,31,11,0,TAU);c.clip();c.fillStyle='#272138';c.fillRect(-12,18,24,26);F('M-12 18L7 18L8.5 27L4 36L-5 41L-12 40Z','#423a52');F('M-9 22L1 20.5L3.5 27L-2 33.5L-9.5 32Z','#675e76');F('M-7 24L-2 22.4L-1 26.4L-5.6 28.6Z','#9c92a6');c.restore();
+  F(V);F(V,'#423a52');F('M-5 17.5L-.5 17.5L-.7 21.5L-5.8 21.5Z','#675e76')}
 /* la cloche de tête : bouche en y = 30, l'ambre volée au fond, anse forgée */
 const PT=PROF(60,88).map(([y,r])=>[y+30,r]);const ET=-.3;
 /* la tête de l'Ancien, redressée : sa lampe est morte, il n'en reste que la cloche */
