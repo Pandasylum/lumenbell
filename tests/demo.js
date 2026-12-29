@@ -1,6 +1,6 @@
 // Demo gratuite (itch.io) : la construit (LB_DEMO=1, build/demo.py contrôle qu'aucun chapitre exclu n'y est), puis ouvre le hub et les deux chapitres,
 // vérifie le zip (limites itch.io : 1000 fichiers, chemins de 240 caractères au plus, index.html à la racine), fait jouer les robots des tests : le Chapitre I en entier
-// (3 phases) et la phase I du II jusqu'à l'écran « Acheter le jeu », sans rien forcer ; puis ouvre Hub, C1, C2 en FR et EN, sur PC et sur téléphone.
+// (3 phases) et le II (la Voix, l'Ancien, l'entrée coupée de la phase III) jusqu'à l'écran « Acheter le jeu », sans rien forcer ; puis ouvre Hub, C1, C2 en FR et EN, sur PC et sur téléphone.
 // Usage : node tests/demo.js   (depuis la racine du dépôt ; écrit dans build/out/demo/, site/ n'est pas touché)
 const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'),launch=require('./launch');
 const R=path.resolve(__dirname,'..'),S=path.join(R,'build/out/demo/site'),errs=[];
@@ -10,10 +10,10 @@ if(zip.length>1000)errs.push('zip : '+zip.length+' fichiers');
 if(zip.some(f=>f.length>240))errs.push('zip : chemin trop long');
 if(!zip.includes('index.html'))errs.push('zip : pas d\'index.html à la racine');
 if(zip.some(f=>/^ch[3-9]\//.test(f)||/nuit\.js|habitants/.test(f)))errs.push('zip : fichier d\'un chapitre exclu');
-// l'écran de fin : une copie du chapitre II avec un crochet sur phaseCleared (la page publiée n'en a pas)
+// l'écran de fin : une copie du chapitre II avec un crochet sur enterPhase (la page publiée n'en a pas)
 {const t=fs.readFileSync(path.join(S,'ch2/index.html'),'utf8'),i=t.lastIndexOf('})();');
  if(i<0||!t.includes('function finDemo'))errs.push('ch2 : écran de fin absent');
- fs.writeFileSync(path.join(S,'ch2/test.html'),t.slice(0,i)+'window.__d={phaseCleared:()=>phaseCleared(),S:()=>S};\n'+t.slice(i))}
+ fs.writeFileSync(path.join(S,'ch2/test.html'),t.slice(0,i)+'window.__d={entre:()=>enterPhase(3,{first:true}),S:()=>S};\n'+t.slice(i))}
 // le Chapitre I de la demo avec les crochets du bot (ceux de build/build_test.py, qui fabrique la copie de test du jeu complet)
 execFileSync('python3',['build/build_test.py'],{cwd:R});
 {const T=fs.readFileSync(path.join(R,'build/out/test.html'),'utf8'),hook=T.slice(T.indexOf('function adv(dt)'),T.lastIndexOf('</script>')).trimEnd()+'\n';
@@ -40,6 +40,12 @@ process.env.CH2_DIST=path.join(S,'ch2/index.html');
   await p.evaluate(l=>{const b=[...document.querySelectorAll('button')].find(e=>e.offsetParent&&(e.innerText.trim()||e.getAttribute('aria-label')||'').trim()===l);if(b)b.click()},lang==='fr'?'Le Veilleur':'The Watcher, a man');await p.waitForTimeout(3500);
   const hub=await p.evaluate(()=>document.body.innerText);
   if(!/(Tutoriel|Tutorial)/.test(hub))errs.push(tag+'hub : bouton du Tutoriel absent');
+  {const m=await p.evaluate(()=>{const b=document.getElementById('buyBtn'),t=document.getElementById('demoTag');return{b:b&&b.offsetParent?b.innerText.trim():'',t:t?t.innerText.trim():''}});   // le Hub de la demo : la mention et le bouton d'achat
+   if(!(lang==='fr'?/^acheter le jeu$/i:/^buy the game$/i).test(m.b))errs.push(tag+'hub : bouton Acheter absent ('+m.b+')');
+   if(!(lang==='fr'?/^démo$/i:/^demo$/i).test(m.t))errs.push(tag+'hub : mention Démo absente ('+m.t+')');
+   await p.evaluate(()=>{window.__ouvre=[];window.open=(...a)=>{window.__ouvre.push(a);return null}});await p.click('#buyBtn');   // le lien : espionné, aucune page ne s'ouvre
+   const o=await p.evaluate(()=>window.__ouvre[0]||null);
+   if(!o||!/example\.invalid\/boutique/.test(o[0])||o[2]!=='noopener')errs.push(tag+'hub : le bouton Acheter n\'ouvre pas la boutique ('+JSON.stringify(o)+')')}
   const carte=()=>p.evaluate(()=>!!document.getElementById('lbCarte'));
   await p.waitForTimeout(6000);   /* la carte s'ouvre seule a la 1re arrivee : on la laisse, puis on la ferme et on la rouvre au bouton */
   if(await carte()){await p.keyboard.press('Escape');await p.waitForTimeout(1500)}
@@ -57,8 +63,8 @@ process.env.CH2_DIST=path.join(S,'ch2/index.html');
   await p.goto('file://'+S+'/ch2/test.html');await p.waitForTimeout(3000);
   await p.getByText('Normal',{exact:true}).first().click();await p.waitForTimeout(1200);
   for(let i=0;i<30;i++){if(await p.evaluate(()=>window.__d.S().mode)==='play')break;await p.keyboard.press('Space');await p.waitForTimeout(600)}
-  await p.evaluate(()=>window.__d.phaseCleared());
-  let m='';for(let i=0;i<30;i++){await p.waitForTimeout(700);m=await p.evaluate(()=>window.__d.S().mode);if(m==='card')break;if(i%4===0)await p.keyboard.press('Space')}
+  await p.evaluate(()=>window.__d.entre());   // l'entrée de la phase III : 6,6 s dans le noir, puis l'écran d'achat (la cinématique se regarde en entier la première fois)
+  let m='';for(let i=0;i<40;i++){await p.waitForTimeout(500);m=await p.evaluate(()=>window.__d.S().mode);if(m==='card')break}
   await p.waitForTimeout(1500);
   const fin=await p.evaluate(()=>document.body.innerText);
   if(!(lang==='fr'?/Acheter le jeu[\s\S]*Revenir aux tours/:/Buy the game[\s\S]*Back to the towers/).test(fin))errs.push(tag+'écran de fin absent : '+fin.slice(0,120).replace(/\n/g,' '));

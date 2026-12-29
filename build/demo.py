@@ -1,24 +1,20 @@
 """Version demo (itch.io, Steam) : la meme recette de build, avec une option. `LB_DEMO=1 python3 build/build_site.py`
 ecrit build/out/demo/ (site/ et le zip) ; le jeu complet (site/) n'est ni lu ni touche.
 La demo ne contient que le hub, le Tutoriel et les chapitres de KEEP : rien des autres chapitres n'est dans les fichiers.
-Le Chapitre II s'arrete apres sa phase I (la Voix) : cut_c2() retire ses phases II et III et son outro (build/demo-c2/coupe.mjs, Node et
-rollup, installe au premier build), et finit sur l'ecran « Acheter le jeu ». Lien de la boutique : BOUTIQUE, ou LB_DEMO_BOUTIQUE=<adresse>.
+Le Chapitre II est entier jusqu'a la defaite de l'Ancien ; l'entree de la phase III, coupee court et assombrie, finit sur l'ecran
+« Acheter le jeu » (cut_c2() ci-dessous : quelques remplacements exacts, la source du chapitre ne bouge pas). Lien de la boutique : BOUTIQUE,
+ou LB_DEMO_BOUTIQUE=<adresse>.
 cut() retire des morceaux communs et du hub ce qui appartient aux autres chapitres ; control() echoue si quelque chose s'y glisse.
 Chaque retrait exige de trouver sa cible : une source qui bouge arrete le build au lieu de laisser passer.
 """
-import base64, hashlib, json, os, re, subprocess
+import base64, json, os, re
 from pathlib import Path
 from strip import strip_js
 
 ROOT = Path(__file__).resolve().parent.parent
-KEEP = (1, 2)        # chapitres de la demo ; du II, seulement la phase I
+KEEP = (1, 2)        # chapitres de la demo ; du II, la Voix et l'Ancien (la phase III s'arrete a son entree)
 BOUTIQUE = os.environ.get("LB_DEMO_BOUTIQUE", "")   # page ou l'on achete le jeu (bouton dore de l'ecran de fin)
 C2 = "ch2-silent-bells"
-C2_DIR = ROOT / "build/demo-c2"
-# morceaux du II qui ne servent qu'aux phases II et III ou a l'outro : retires en entier. Le reste est trie par coupe.mjs.
-C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!dessin)|49-(?!sur-dome)|33-contres-(ancien|fond|phare)|40-(phare|fond|ancien)-|83-cine-faille|51-(phare|fond|rouille)-|81-|83-cine-(plans-)?outro|86-cine-(ancien|phare|fond)|88-)")
-C2_FEATS = {"2-eye", "k-mirror", "2-miroir"}   # hauts faits du II que sa phase I permet de gagner
-C2_NOMS = r"Rust Elder|Ancien de Rouille|Bottomless|Sans-Fond|The Reefs|Les récifs|sur les récifs|on the reefs|The Hold|in the Hold|[Ll]a cale\b|Bell storm|Tempête de cloches|Rising tide|Marée montante|Funeral toll|Glas funèbre"
 OUT = ROOT / "build/out/demo"
 HUB_STUBS = {"09-hub-septieme.js": "septieme.js", "09-hub-fins.js": "fins.js"}   # build/demo-hub/
 SECRETS = r"umbryn|grand blanc|great white|shark|requin|megalodon|tour centrale|central tower"
@@ -37,50 +33,83 @@ def _out(n):
     return int(n) not in KEEP
 
 
-def c2_sources():
-    """[(nom, texte)] des morceaux du II retires en entier, dans l'ordre de parts.txt (ceux pris au III compris)."""
-    src = ROOT / "chapters" / C2 / "src"
-    out = []
-    for l in (src / "parts.txt").read_text(encoding="utf-8").splitlines():
-        if l.endswith(".js") and not l.startswith("#") and (l.startswith("../") or C2_OUT.match(l.split("/")[-1])):
-            out.append((l, (src / l).read_text(encoding="utf-8")))
-    assert len(out) > 30, "demo : morceaux du Chapitre II introuvables"
-    return out
-
-
-def empreinte():
-    """Empreinte des dessins cuits par tools/demo-cuire.js (l'ombre du Phare et celle du Sans-nom)."""
-    js = ROOT / "chapters" / C2 / "src/js"
-    fs = [f for f in sorted(js.glob("*.js")) if re.match(r"41-|42-|48-p3-", f.name)]
-    return hashlib.sha256(b"".join(f.read_bytes() for f in fs)).hexdigest()[:16]
-
-
 def cut_c2(s):
-    """La page du Chapitre II, reduite a sa phase I."""
-    s = _drop(s, r'<li><button type="button" data-ph="2" aria-label="Phase II">II</button></li><li><button type="button" data-ph="3" aria-label="Phase III">III</button></li>')
-    s = _drop(s, re.escape("onChoix:n=>{if(n<2)LB.prep.arrete();else phaseQuiVient(ORDER[n-1],LB.PREP_T.choix)},"))  # preparation des phases II et III au menu
-    if not (C2_DIR / "node_modules/rollup").is_dir():
-        subprocess.run(["npm", "ci", "--no-audit", "--no-fund", "--silent"], cwd=C2_DIR, check=True)
-    planche = json.loads((C2_DIR / "planche.json").read_text(encoding="utf-8"))
-    if planche.pop("source") != empreinte():
-        print("ATTENTION demo : le Phare ou la Sans-Fond ont change depuis la cuisson des ombres, relancer node tools/demo-cuire.js")
+    """La page du Chapitre II : tout, sauf que l'entree de la phase III (la montee du Phare) s'arrete court, dans le noir, sur l'ecran d'achat."""
     if not BOUTIQUE:
         print("ATTENTION demo : lien de la boutique vide (LB_DEMO_BOUTIQUE), le bouton Acheter ne fait rien")
-    img = lambda n: "data:image/webp;base64," + base64.b64encode((C2_DIR / n).read_bytes()).decode()
-    m = re.search(r"(<script>\n)(.*?)(</script>)", s, re.S)
-    r = subprocess.run(["node", str(C2_DIR / "coupe.mjs")], capture_output=True, text=True, encoding="utf-8", input=json.dumps(
-        {"js": m[2], "sources": c2_sources(), "ombre": img("ombre.webp"), "phare": img("phare.webp"), "planche": planche, "boutique": BOUTIQUE}))
-    assert r.returncode == 0, r.stderr[:4000]
-    return s[:m.start(2)] + r.stdout + s[m.end(2):]
+    s = _drop(s, r"3:\{in:13\.8,out:22\.3,p2:12\}", "3:{in:6.4,out:22.3,p2:12}")   # l'entree de la phase III : 6,4 s au lieu de 13,8
+    s = _drop(s, re.escape("hud();playCine(id,'in',()=>introCard(id));"), "hud();playCine(id,'in',()=>id===3?finDemo():introCard(id));")
+    # la lumiere tombe de 2,2 s a 3,2 s : decor au fond, tout le reste (epave, tour, bete, Veilleur) en silhouette noire devant la lune ;
+    # seuls restent allumes les yeux et la gueule du Sans-Fond (les pixels les plus clairs de sa tete) ; puis le noir, de 5,0 s a 6,2 s
+    s = _drop(s, re.escape("  [bg1,RAGE.salle,bg3][ph-1]();\n"),
+              "  [bg1,RAGE.salle,bg3][ph-1]();\n"
+              "  let dsC=null;{const u=demoSilU();if(u>0){ctx.fillStyle='rgba(0,0,0,'+(.5*u)+')';ctx.fillRect(-W,-H,3*W,3*H);const cv=ctx.canvas;\n"
+              "    if(!DEMO_F||DEMO_F.width!==cv.width||DEMO_F.height!==cv.height){DEMO_F=document.createElement('canvas');DEMO_F.width=cv.width;DEMO_F.height=cv.height}\n"
+              "    const f=DEMO_F.getContext('2d');f.setTransform(1,0,0,1,0,0);f.clearRect(0,0,DEMO_F.width,DEMO_F.height);f.setTransform(ctx.getTransform());dsC=ctx;ctx=f}}\n")
+    s = _drop(s, re.escape("  ctx.globalAlpha=1;ctx.restore();ctx.restore();bords();\n"),
+              "  if(dsC){ctx=dsC;dsC=null;const M=ctx.getTransform(),u=demoSilU();ctx.save();ctx.setTransform(1,0,0,1,0,0);\n"
+              "    if(u<1){ctx.globalAlpha=1;ctx.drawImage(DEMO_F,0,0)}\n"
+              "    ctx.globalAlpha=u;ctx.filter='brightness(0)';ctx.drawImage(DEMO_F,0,0);\n"
+              "    ctx.save();ctx.setTransform(M);ctx.beginPath();ctx.rect(DEMO_TETE[0],DEMO_TETE[1],DEMO_TETE[2],DEMO_TETE[3]);ctx.setTransform(1,0,0,1,0,0);ctx.clip();\n"
+              "    ctx.filter='grayscale(1) brightness(.62) contrast(14) sepia(.8)';ctx.globalCompositeOperation='lighter';ctx.globalAlpha=u*clamp((gt-S.cine.t0-4.05)/.3,0,1);ctx.drawImage(DEMO_F,0,0);ctx.restore();\n"
+              "    ctx.filter='none';ctx.globalAlpha=1}   // la sauvegarde du dessus remplace celle que le calque a gardee\n"
+              "  ctx.globalAlpha=1;ctx.restore();ctx.restore();bords();\n")
+    s = _drop(s, re.escape("  if(S.cine)cineOverlay();\n"),
+              "  if(S.cine)cineOverlay();\n"
+              "  if(S.cine&&S.cine.k==='in'&&S.phase===3){const t=gt-S.cine.t0;\n"
+              "    if(!DEMO_SNAP&&t>=4.9){const cv=ctx.canvas;DEMO_SNAP=document.createElement('canvas');DEMO_SNAP.width=cv.width;DEMO_SNAP.height=cv.height;DEMO_SNAP.getContext('2d').drawImage(cv,0,0)}   // le fond de l'ecran d'achat\n"
+              "    const u=clamp((t-5.0)/1.2,0,1);if(u>0){ctx.fillStyle='rgba(0,0,0,'+u+')';ctx.fillRect(0,0,W,H)}}\n")
+    s = _drop(s, re.escape("  if(S.mode==='card'&&S.still){ctx.save();drawStill(S.still);"),
+              "  if(S.mode==='card'&&S.still===9){ctx.fillStyle='#02080c';ctx.fillRect(0,0,W,H);   // l'ecran d'achat : la lune et la silhouette, tres sombres\n"
+              "    if(DEMO_SNAP){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.7;ctx.drawImage(DEMO_SNAP,0,0);ctx.restore()}\n"
+              "    const g=ctx.createRadialGradient(W/2,H*.5,0,W/2,H*.5,300);g.addColorStop(0,'rgba(2,8,12,.62)');g.addColorStop(1,'rgba(2,8,12,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);return}\n"
+              "  if(S.mode==='card'&&S.still){ctx.save();drawStill(S.still);")
+    s = _drop(s, re.escape("const TRIAL_OPEN=true;"), "const TRIAL_OPEN=false;")   # l'Epreuve enchaine les trois phases : elle reste fermee
+    s = _drop(s, re.escape("const endSeen=LB.endSeen;"), "const endSeen=()=>false;")
+    fin = """let DEMO_F=null,DEMO_SNAP=null;const DEMO_TETE=[600,130,180,160];   // calque du premier plan, fond de l'ecran d'achat, zone de la tete du Sans-Fond (le monde)
+const demoSilU=()=>S.cine&&S.cine.k==='in'&&S.phase===3&&hasFilter?clamp((gt-S.cine.t0-2.2)/1,0,1):0;
+function finDemo(){S.mode='card';S.still=9;const url=%s;
+  showCard({title:' ',desc:_('The rest of the road is in the full game.','La suite du chemin est dans le jeu complet.'),go:_('Buy the game','Acheter le jeu'),
+    onGo:()=>{if(url)window.open(url,'_blank','noopener')},onMenu:()=>LB.toHub(2)});
+  const E=LB.card.el;E.title.textContent='';E.ov.classList.add('demofin');
+  /* planche docs/planches/demo-fin.html, B : texte centre sans cadre, bouton dore, bouton bleu nuit, barres et en-tete effaces */
+  const st=document.createElement('style');st.textContent='#ov.demofin .card{justify-items:center;text-align:center;max-width:min(94vw,680px);gap:14px}#ov.demofin .card::before,#ov.demofin .card::after{display:none}'+
+    '#ov.demofin #ovTitle{color:#a6e3cc}#ov.demofin #ovDesc{color:#f0e8df}#ov.demofin .cbtns{margin-top:12px;gap:18px}#ov.demofin #go{--lis:#ffdf98;--ink:#1c1626}#ov.demofin #goMenu{--matter:#26304f;--lis:#8f9fe0;color:#f0e8df}'+
+    'body:has(#ov.demofin) :is(.bars,.top,.controls){visibility:hidden}';document.head.append(st);
+  const b=document.createElement('span');b.style.display='inline-block';b.textContent=_('The watch goes on.','La veille continue.');E.title.append(b);
+  E.menu.textContent=_('Back to the towers','Revenir aux tours');try{E.menu.focus({preventScroll:true})}catch(e){}   /* un appui de trop en fin de combat n'ouvre pas la boutique */
+}
+function introCard(id){""" % json.dumps(BOUTIQUE)
+    s = _drop(s, re.escape("function introCard(id){"), fin.replace("\\", "\\\\"))
+    return s
 
 
-def sounds(cid, page, groups):
-    """Les groupes de sons d'un chapitre ; pour le II, ni ceux des phases II et III, ni ceux que sa page reduite ne nomme plus."""
-    if cid != C2:
-        return groups
-    ok = lambda n: n.startswith("musique-s-2") or f"'{n}'" in page or f'"{n}"' in page
-    out = {g: {n: b for n, b in l.items() if ok(n)} for g, l in groups.items() if not re.fullmatch(r"phase[23]|palier\d|outro", g)}
-    return {g: l for g, l in out.items() if l}
+HUB_ACHAT = os.environ.get("LB_DEMO_HUB_ACHAT", "1") != "0"   # 0 : pas de bouton d'achat au Hub (CrazyGames ne le veut que sur PC) ; la mention « Demo » reste
+
+
+def _ins(s, pat, new):
+    """Insere : remplace pat (texte exact, une seule fois) par new, sans rien retirer (rien a surveiller dans control())."""
+    assert s.count(pat) == 1, f"demo : {s.count(pat)} occurrence(s) au lieu de 1 pour {pat[:60]}"
+    return s.replace(pat, new)
+
+
+def hub_demo(s):
+    """Au Hub : la mention « Demo » sous le titre, et le bouton « Acheter le jeu » (meme dessin et meme lien que l'ecran de fin du II), en haut a cote de la roue."""
+    s = _ins(s, "<i>Bell</i></h1>\n", '<i>Bell</i></h1>\n    <small class="demotag" id="demoTag"></small>\n')
+    css = (".demotag{display:block;text-align:center;margin-top:.5em;font:800 max(12px,calc(var(--titleFs)*.3))/1 var(--font-display);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#ffdf98;-webkit-text-stroke:.28em #0a1020;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.8)}\n"
+           )
+    lang = "$('demoTag').textContent=LB._('Demo','Démo');\n  "
+    if HUB_ACHAT:
+        css += ("#buyBtn{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));right:calc(max(var(--pad),env(safe-area-inset-right,0px)) + var(--touch) + 8px);--lis:#ffdf98;--ink:#1c1626;color:#1c1626;font-size:16px;padding:0 18px;white-space:nowrap}\n"
+                "html.r7 #buyBtn{opacity:var(--ui7,1);pointer-events:none}\n")
+        s = _ins(s, '  <button class="gear" id="setBtn"', '  <button class="btn" id="buyBtn" type="button"></button>\n  <button class="gear" id="setBtn"')
+        lang += "$('buyBtn').textContent=LB._('Buy the game','Acheter le jeu');\n  "
+        s = _ins(s, "$('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoOpen)});",
+                  "$('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoOpen)});\n"
+                  "$('buyBtn').addEventListener('click',e=>{e.stopPropagation();tick();const u=%s;if(u)window.open(u,'_blank','noopener')});" % json.dumps(BOUTIQUE))
+    s = _ins(s, "const tt=LB._('Tutorial','Tutoriel');", lang + "const tt=LB._('Tutorial','Tutoriel');")
+    s = _ins(s, "</style>\n</head>\n<body>", css + "</style>\n</head>\n<body>")
+    return s
 
 
 def cut(s):
@@ -112,13 +141,11 @@ def cut(s):
     s = _drop(s, r"LB\.TUTO_T=\{ids:\[[^\]]*\]", "LB.TUTO_T={ids:[%s]" % ",".join(f"'{i}'" for i in ids if not _out(ch[i])))
     if not hub:
         return cut_c2(s) if "id:'ch2',old:" in s else s
+    s = hub_demo(s)
     # hub : tours, leurs elements, et les scenes du Tutoriel qui montrent un autre chapitre
     for n_ in (2, 3, 4, 5, 6, 7):
         if _out(n_):
-            if n_ >= 4:
-                s = _drop(s, r"^if\(HUB_ESSAI\)HUB_CH\.push\(\{n:%d,.*?\n" % n_)
-            else:
-                s = _drop(s, r",?\n  \{n:%d,title:'[^\n]*?\}\}(?=,?\n)" % n_)
+            s = _drop(s, r",?\n  \{n:%d,title:'[^\n]*?\}\}(?=,?\n)" % n_)
     for i in ids:
         if _out(ch[i]):
             pat = r"^ +%s:\{im:.*?(?=^ +\w+:\{im:|^const VX=)" % i
@@ -165,8 +192,11 @@ def control(files):
         t = strip_js(t)
         pairs = re.findall(r"_\(\s*(%s)\s*,\s*(%s)" % (Q, Q), t) + re.findall(r"\ben:\s*(%s)\s*,\s*fr:\s*(%s)" % (Q, Q), t)
         return {w[1:-1] for p in pairs for w in p if len(w) > 14 and " " in w}
-    srcs = lambda d: [f.read_text(encoding="utf-8") for f in sorted(d.rglob("*.js")) if not (C2 in f.parts and C2_OUT.match(f.name))]
+    srcs = lambda d: [f.read_text(encoding="utf-8") for f in sorted(d.rglob("*.js"))]
     kept = [t for d in kept_dirs for t in srcs(d)]
+    # le II bati le Sans-Fond sur deux morceaux du III (parts.txt, lignes « ../ ») : ils sont dans sa page, comme dans le jeu complet
+    src2 = ROOT / "chapters" / C2 / "src"
+    kept += [(src2 / l).resolve().read_text(encoding="utf-8") for l in (src2 / "parts.txt").read_text(encoding="utf-8").splitlines() if l.startswith("../")]
     ok_lines, kept_raw = set().union(*map(lines, kept)), "\n".join(kept)
     # ce que cut() a retire des sources communes ne doit plus y etre
     for block in removed:
@@ -183,33 +213,20 @@ def control(files):
     for b in sorted(removed):
         bad += [f"morceau retire encore la : {l[:80]}" for l in sorted(lines(b + "\n") & page - ok_lines)] if b.count("{") == b.count("}") else []
         bad += [f"haut fait retire encore la : {m}" for m in re.findall(r'\{id:"([^"]+)"', b) if f'id:"{m}"' in blob]
-    # Chapitre II : ni ligne ni texte des morceaux retires, ni nom des boss et des lieux des phases II et III, ni sons de leurs groupes
-    c2 = "\n".join(t for r, t in text.items() if r.startswith("ch2/") and "/sounds/" not in r)
-    nu = lambda l: re.sub(r"[;\s]", "", l)   # rollup ajoute des points-virgules
-    ok_nu, page_nu, c2_raw = set(map(nu, ok_lines)), set(map(nu, c2.splitlines())), c2_sources()
-    c2_lines = {nu(l): n for n, t in c2_raw for l in lines(t)}
-    bad += [f"code de {c2_lines[l]} : {l[:80]}" for l in sorted(page_nu & (set(c2_lines) - ok_nu))]
-    bad += [f"texte de {n} : {w[:80]}" for n, t in c2_raw for w in sorted(words(t)) if w in blob and w not in kept_raw]
-    bad += [f"nom des phases II ou III dans {r} : {m}" for r, t in text.items() if "/sounds/" not in r and r != "sons.js"
-            for m in sorted(set(re.findall(C2_NOMS, re.sub(r'^ \{id:"[^\n]*', "", re.sub(r"base64,[A-Za-z0-9+/=]+", "", t), flags=re.M))))]   # hors table des hauts faits (tous visibles, bloques)
-    have2 = {n for r, t in text.items() if r.startswith("ch2/sounds/") for n in re.findall(r'"([a-z0-9_-]+)":', t)}
-    bad += [f"groupe de sons du II : {r}" for r in files if re.fullmatch(r"ch2/sounds/(phase[23]|palier\d|outro)\.js", r)]
     # sons : ceux des listes des chapitres exclus, sauf s'ils servent aussi a ce qui est garde
     def snd(d):
         cfg = json.loads((d / "chapter.json").read_text(encoding="utf-8")).get("sounds", {})
-        return {v["fichier"] if isinstance(v, dict) and "fichier" in v else n for n, v in cfg.items() if d.name != C2 or not garde or n in have2}
-    garde = True
+        return {v["fichier"] if isinstance(v, dict) and "fichier" in v else n for n, v in cfg.items()}
     needed = set().union(*(snd(d) for d in chapters if not _out(d.name[2])))
-    garde = False
     needed |= {f.stem for f in (ROOT / "site/src/sounds").rglob("*.mp3")}
     needed |= set(re.findall(r'"([\w-]+)"', re.search(r"SONS_COUR = \(([^)]*)\)", (ROOT / "build/build_site.py").read_text(encoding="utf-8"))[1]))
     have = {(ROOT / "shared/sounds" / (n + ".mp3")).read_bytes() for n in needed if (ROOT / "shared/sounds" / (n + ".mp3")).is_file()}
     for d in chapters:
-        if _out(d.name[2]) or d.name == C2:
+        if _out(d.name[2]):
             for n in sorted(snd(d) - needed):
                 data = (ROOT / "shared/sounds" / (n + ".mp3")).read_bytes()
                 if data not in have and base64.b64encode(data).decode() in blob:
-                    bad.append(f"son de {d.name}{' (phases II et III)' if d.name == C2 else ''} : {n}")
+                    bad.append(f"son de {d.name} : {n}")
     img = images()
     bad += [f"image d'un chapitre exclu : {r}" for r in files if r.startswith("img/") and Path(r).stem not in img]
     assert not bad, "demo : contenu exclu present\n  " + "\n  ".join(bad[:40])

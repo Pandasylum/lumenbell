@@ -304,6 +304,11 @@
   }
  },
  "neuves": {
+  "chapters/ch2-silent-bells/src/js/85-cine-gardienne.js#main": {
+   "date": "2026-12-29",
+   "mots": "le reflet dans l'eau devrait la représenter elle adulte (voir la petite fille dans du tuto)",
+   "decision": "docs/decisions/2026-12-29-voix-gardienne.md"
+  },
   "chapters/ch1-ember-bridge/src/js/21-citadelle.js#tourL": {"date": "2026-12-28", "mots": "Ok, la base pas un peu large ? Sinon ok", "decision": "docs/decisions/2026-12-28-aelwid-c1.md"},
   "chapters/ch1-ember-bridge/src/js/21-citadelle.js#porte": {"date": "2026-12-28", "mots": "Ok, la base pas un peu large ? Sinon ok", "decision": "docs/decisions/2026-12-28-aelwid-c1.md"},
   "shared/js/29-matiere-glace.js#glacons": {
@@ -572,6 +577,7 @@
   "fit": "interne",
   "flecheRoche": "ch2 ch3 ch4 ch5 ch6 ch7",
   "flot": "ch1 ch5 ch6",
+  "forge": "ch1 ch2 ch3 ch5 ch6 ch7",
   "foudre": "ch1 ch2 ch4 ch7",
   "fps": "interne",
   "fromHub": "interne",

@@ -35,7 +35,7 @@ CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "c
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
 
-FERMEES = ("ch7/", "sounds/nuit.js", "img/habitants.webp")  # tours pas encore ouvertes : dans site/ pour les tests, absentes du zip itch.io, de l'APK et du .exe publies ; la version d'essai les garde (vider quand la VII ouvre)
+FERMEES = ()  # fichiers des tours pas encore ouvertes (prefixes) : dans site/ pour les tests, absents du zip, de l'APK et du .exe publies ; la version d'essai les garde. Vide : les sept tours sont sorties
 
 def dedoublonne(files):
     """Site assemble seulement (web, itch.io, APK) : les polices, inlinees dans chaque page, deviennent un fichier commun ; un son present dans
@@ -105,9 +105,6 @@ _lt = re.search(r"lantern:\{idle:'(#[0-9a-fA-F]{6})'", (ROOT / "shared/js/20-wat
 s = s.replace("__LANTERN_RGB__", ",".join(str(int(_lt[i:i + 2], 16)) for i in (1, 3, 5))).replace("__LANTERN__", _lt)
 assert "__LANTERN" not in s
 s = s.replace("<style>\n", "<style>\n" + (ROOT / "build/fonts.css").read_text(encoding="utf-8") + "\n", 1)
-if os.environ.get("LB_ESSAI") == "1":  # APK d'essai : tours des chapitres en chantier ouvertes ; jamais commite, jamais publie
-    assert s.count("const HUB_ESSAI=false;") == 1
-    s = s.replace("const HUB_ESSAI=false;", "const HUB_ESSAI=true;")
 low = s.lower()
 assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le hub"
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)

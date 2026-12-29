@@ -25,13 +25,15 @@ const braises=n=>{LB.mem.use('c1-marques');if(braise&&braise.n===n)return braise
 function rougit(c){for(const n of [1,2]){const u=depuis(G,n);if(u<0||u>3.4)continue;const k=(1-ez((u-.5)/2.7))*ez(u/.06)*(.9+(reduce?0:.1*sin(u*11)));if(k<=.01)continue;const b=braises(n);c.save();c.globalAlpha=k;CASSE.pose(c,b);c.globalCompositeOperation='lighter';c.globalAlpha=.26*k;CASSE.pose(c,{...b,o:b.f});c.restore()}}
 const lit=(c,q,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.beginPath();q.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.stroke()};
 const TOMBE={1:[506],2:[506,568,630,692,754]},BRE={1:[],2:[[520,642]]};
-const gravat=(c,x,y,s,sd)=>{c.fillStyle='rgba(14,6,24,.5)';c.beginPath();c.ellipse(x+2*s,y+1,11*s,2.4*s,0,0,TAU);c.fill();const w=8*s,h=(6+3*HZ(sd,1))*s,k=2*s;poly(c,[[x-w,y],[x-w+k,y-h],[x+w*.6,y-h-1],[x+w*.7,y]],'#3a2645');poly(c,[[x+w*.7,y],[x+w*.6,y-h-1],[x+w+2*s,y-h*.7],[x+w+3*s,y-1]],'#6d4a62');poly(c,[[x-w+k,y-h],[x-w+k+4*s,y-h-3*s],[x+w*.8,y-h-3.2*s],[x+w+2*s,y-h*.7],[x+w*.6,y-h-1]],'#a87a7e')};
+const gravat=(c,x,y,s,sd)=>RIP.outils.gravat(c,x,y,s,sd);
 /* fe : teinte du fond des joints ; donnée, on ne garde que lui, les dalles sont évidées */
 function sol(c,n,fe){const R=n>1?285:175;c.save();c.beginPath();c.rect(LB.ailes.XL,FY+4,LB.ailes.XR-LB.ailes.XL,NY-FY-4);c.clip();
  /* la lune passe maintenant par la brèche et se pose sur les dalles */
  if(n>1&&!fe){const pj=(x,y)=>P.LU[0]+(x-P.LU[0])*(y-250)/(FY-250);poly(c,[[524,FY+4],[638,FY+4],[pj(638,NY),NY],[pj(524,NY),NY]],'rgba(255,214,184,.17)')}
  let i=0;P.dalles((q,m,y)=>{i++;const d=Math.hypot((m-CX)/R,(y-412)/(R*.2))+.3*(HZ(i,2)-.5);if(d>1)return;const k=1-d,h=HZ(i,3),ro=(HZ(i,4)-.5)*(.05+.18*k),dy=(HZ(i,5)-.55)*(2+10*k),z=1-.13*k-.07*h,l=Math.max(0,1-Math.abs(m-P.LU[0])/330);
   poly(c,[[q[0][0]-1.4,q[0][1]-1.4],[q[1][0]+1.4,q[1][1]-1.4],[q[2][0]+2,q[2][1]+1.6],[q[3][0]-2,q[3][1]+1.6]],fe?fe(k,i):'#150a1c');if(fe)c.globalCompositeOperation='destination-out';
+  if(h<.1+.2*k&&!fe){/* la dalle a sauté : son lit de moellons, plus bas, dans l'ombre du bord du fond ; pas un vide */
+   RIP.outils.lit(c,q,i*17+3);return}
   if(h<.1+.2*k){for(let g=0;g<7;g++){const x=lerp(q[0][0]+5,q[1][0]-5,HZ(i,20+g)),Y=lerp(q[0][1]+3,q[2][1]-1,HZ(i,30+g)),s=3+5*HZ(i,40+g);poly(c,[[x-s,Y],[x-s*.3,Y-s*.5],[x+s*.8,Y-s*.4],[x+s,Y+s*.1],[x,Y+s*.3]],['#6d4a62','#8d6472','#4a3050'][g%3])}c.globalCompositeOperation='source-over';return}
   const pt=p=>{const X=(p[0]-m)*z,Y=(p[1]-y)*z;return[m+X-Y*ro*2,y+Y+X*ro+dy]},Q=q.map(pt);
   poly(c,[Q[3],Q[2],[Q[2][0],Q[2][1]+3+3*k],[Q[3][0],Q[3][1]+3+3*k]],'#2a1833');poly(c,Q,['#8a6172','#6f4c62','#9a6c78','#5f4058'][i%4]);if(l>.25)poly(c,Q,'rgba(255,206,172,'+.2*l+')');
@@ -44,10 +46,17 @@ function abime(c,n){/* parapet : créneaux arrachés, brèche ouverte sur le cie
  c.save();c.globalCompositeOperation='destination-out';for(const x of TOMBE[n]){const e=n===1;poly(c,e?[[x+9,330],[x+13,344],[x+22,341],[x+26,348],[x+36,346],[x+38,330]]:[[x-6,330],[x-6,348],[x+4,350.5],[x+20,349],[x+28,351],[x+37,350],[x+37,330]],'#000')}
  for(const [a,b] of BRE[n])poly(c,[[a,340],[a+3,353],[a+11,357],[a+13,364],[a+30,367],[a+44,372],[a+70,370],[a+88,373],[b-20,367],[b-15,358],[b-5,355],[b,340]],'#000');c.restore();
  for(const x of TOMBE[n])if(n===1){poly(c,[[x+9,338],[x+13,344],[x+22,341],[x+26,348],[x+34,347],[x+34,351],[x+9,351]],'#5d3f58');lit(c,[[x+9,336],[x+13,344],[x+22,341],[x+26,348],[x+34,347]],1.4,'rgba(255,214,184,.7)')}
- for(const [a,b] of BRE[n]){const B=[[a,349],[a+3,353],[a+11,357],[a+13,364],[a+30,367],[a+44,372],[a+70,370],[a+88,373],[b-20,367],[b-15,358],[b-5,355],[b,349]];/* l'épaisseur du mur rompu */for(let i=0;i<B.length-1;i++){const p=B[i],q=B[i+1];poly(c,[p,q,[q[0]+(i>7?1:-1),q[1]+5],[p[0]+(i>7?1:-1),p[1]+5]],i%2?'#6d4a62':'#543853')}lit(c,B,1.5,'rgba(255,220,192,.8)')}
+ for(const [a,b] of BRE[n]){const B=[[a,349],[a+3,353],[a+11,357],[a+13,364],[a+30,367],[a+44,372],[a+70,370],[a+88,373],[b-20,367],[b-15,358],[b-5,355],[b,349]];/* l'épaisseur du mur rompu */for(let i=0;i<B.length-1;i++){const p=B[i],q=B[i+1];poly(c,[p,q,[q[0]+(i>7?1:-1),q[1]+5],[p[0]+(i>7?1:-1),p[1]+5]],i%2?'#6d4a62':'#543853')}lit(c,B,1.1,'rgba(255,214,186,.42)')}
  sol(c,n);
  const G=n===1?[[498,381,.7],[534,384,.9],[552,380,.5]]:[[498,381,.8],[528,386,1.15],[552,380,.8],[574,388,1.3],[604,383,.9],[628,389,1.1],[656,382,.7],[846,386,1],[868,381,.7],[884,390,.9]];G.forEach(([x,y,s],i)=>gravat(c,x,y,s,i));
- if(n>1){/* le rebord proche : un morceau est parti dans le vide */const A=[[566,NY+3],[574,NY-4],[588,NY-2],[598,NY-10],[613,NY-7],[626,NY-14],[642,NY-9],[656,NY-12],[668,NY-5],[684,NY-8],[697,NY-1],[708,NY-4],[718,NY+3]];c.fillStyle='#150a1c';c.beginPath();c.moveTo(564,NY+17);A.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(720,NY+17);c.fill();A.forEach((p,k)=>{const e=A[k+1];if(e)poly(c,[p,e,[e[0]-1,e[1]+5],[p[0]+1,p[1]+6]],p[1]>e[1]?'#7a5468':'#513650')});for(let k=0;k<12;k++){const x=574+k*11.6+3*HZ(k,1),y=NY+4+(k%2)*6,W_=8+4*HZ(k,2);if(k%4!==2)poly(c,[[x,y],[x+W_,y-1],[x+W_-1,y+5],[x+1,y+5]],k%3?'#33203c':'#452c4a')}lit(c,A,1.5,'rgba(255,222,194,.85)')}}
+ if(n>1){/* le rebord proche : un morceau est parti dans le vide. La maçonnerie du tablier à nu, dans l'ombre, puis la tranche des dalles rompues, chacune sa pierre */
+  const A=[[564,NY+2],[573,NY-4],[587,NY-3],[597,NY-9],[613,NY-7],[625,NY-13],[643,NY-10],[656,NY-12],[669,NY-6],[684,NY-8],[697,NY-2],[709,NY-4],[720,NY+2]],q=LB.da.rn(57),PO={pal:['#160b20','#452c46','#8a6070'],lis:'255,204,174',nuit:'8,3,18'},
+   pierre=(x0,y0,x1,y1,h0,h1,k)=>{const Z=2.5,l=Math.hypot(x1-x0,y1-y0);c.save();c.scale(1/Z,1/Z);LB.pierre(c,(u,v)=>[lerp(x0,x1,u)*Z,lerp(lerp(y0,y1,u)+lerp(h0,h1,u),lerp(y0,y1,u),v)*Z],Math.max(7,l*Z),Math.max(7,(h0+h1)/2*Z),k,q,1,PO);c.restore()};
+  c.save();c.beginPath();c.moveTo(562,NY+17);A.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(722,NY+17);c.closePath();c.clip();{const g=c.createLinearGradient(0,NY-12,0,NY+17);g.addColorStop(0,'#0d0615');g.addColorStop(1,'#1f1029');c.fillStyle=g;c.fillRect(560,NY-16,164,36)}
+  for(let j=0;j<3;j++)for(let x=558-j*5;x<724;){const l=11+15*q(),h=6.5+2.5*q(),y=NY-3+j*7+(q()-.5)*2;if(q()<.86)pierre(x,y,x+l-1.2,y+(q()-.5)*1.6,h,h+(q()-.5)*1.6,.1+.09*j+.1*q());x+=l}
+  {const g=c.createLinearGradient(0,NY-12,0,NY+6);g.addColorStop(0,'rgba(8,3,16,.85)');g.addColorStop(1,'rgba(8,3,16,0)');c.fillStyle=g;c.fillRect(560,NY-16,164,24)}c.restore();
+  for(let i=0;i<A.length-1;i++){const p=A[i],r=A[i+1],h=5+3.4*q();pierre(p[0],p[1],r[0],r[1],h,h*(.7+.5*q()),.36+.2*q()+(r[1]>p[1]?-.1:.05));const a=.1+.22*q(),b=.62+.3*q();lit(c,[[lerp(p[0],r[0],a),lerp(p[1],r[1],a)],[lerp(p[0],r[0],b),lerp(p[1],r[1],b)]],.9,'rgba(255,214,184,'+(.16+.2*q()).toFixed(2)+')')}
+  for(const[x,y,z]of[[583,NY-8,2.6],[606,NY-13,3.2],[676,NY-12,2.8],[703,NY-7,2.4]])LB.pierre.gravat(c,q,x,y,z,PO)}}
 /* pierres du parapet chassées dans le vide, dalles qui sautent, joints rougis qui refroidissent */
 function choPont(c,u,n){if(u<0)return;const q=rn(40+n);
  if(u<1.5)for(let i=0;i<(n>1?34:12);i++){const x0=n>1?510+q()*280:512+q()*30,vx=(q()-.3)*170-40,vy=-(110+q()*260),X=x0+vx*u,Y=346+vy*u+460*u*u,s=3+q()*7;if(Y<372||X<PX)FXN.pierre(c,X,Math.min(Y,600),s,u*(i%2?6:-5)+i,'feu',0,i)}

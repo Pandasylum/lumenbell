@@ -13,7 +13,8 @@ const RONCES=(()=>{const {cl,sm,eo,w:fen,HZ,braises}=LB.grands;let K=null;
     /* écorce : des creux effilés dans le sens de la tige */
     if(b.w0>20)for(let q=0;q<Math.floor(b.lg/34);q++){const u=(q+.5+.4*HZ(q,3))/(b.lg/34);if(u<a+.02||u>z-.12)continue;const i=Math.round((u-a)/(z-a)*n),m=Math.min(n-1,i+3+Math.round(3*HZ(q,5))),z0=(HZ(q,7)-.5)*.62;if(m-i<3)continue;const Q=P.slice(i,m).map((p,j)=>{const r=P[i+j+1],l=Math.hypot(r[0]-p[0],r[1]-p[1])||1,W=w((i+j)/n)*z0;return[p[0]-(r[1]-p[1])/l*W,p[1]+(r[0]-p[0])/l*W]});band(c,Q,v=>4.4*Math.sin(Math.PI*Math.min(1,v+.03)),0,1,'rgba(3,4,2,.55)')}
     c.save();if(o.rim)edge(c,P,w,o.rim,o.gros?1.8:1.3);c.restore();
-    if(!ft&&o.rg>0&&n>5){c.strokeStyle='rgba(120,150,60,'+.55*o.rg+')';c.lineCap='round';c.lineWidth=Math.max(1,b.w0*.045);c.beginPath();for(let q=0;q<5;q++){const i=Math.floor(n*(q+.12)/5),j=Math.min(n-2,Math.floor(n*(q+.7)/5));for(let m=i;m<=j;m++){const p=P[m];m===i?c.moveTo(p[0],p[1]):c.lineTo(p[0]+Math.sin(m*2.1)*b.w0*.05,p[1])}}c.stroke()}
+    /* la sève de la rage sourd de vraies fentes (EG.seve), dans le gros bois seulement */
+    if(!ft&&o.rg>0&&b.w0>(o.gros?20:13)){const m=Math.max(3,Math.min(7,Math.round(b.lg/(o.gros?90:60)))),I=[];for(let q=0;q<m;q++){const u=(q+.18+.2*HZ(q,b.w0+3))/m,v=u+.5/m;if(u>a+.02&&v<z-.1)I.push([u,v,(HZ(q,b.w0+4)-.5)*.34])}if(I.length){const A=c.globalAlpha;c.globalAlpha=A*Math.min(1,o.rg);EG.seve(c,L,ep,I,Math.round(b.w0),T);c.globalAlpha=A}}
     if(!ft)return;
     /* la braise : gerçures courtes, blanches au passage du feu, puis rouges ; le bois autour reste noir */
     const G=Math.max(3,Math.round(b.lg*(z-a)/(o.gros?26:20)));for(let q=0;q<G;q++){const v=(q+.5)/G,u=at(v),d=ft(u);if(d<=0)continue;const vif=Math.exp(-d*2.6),i=Math.round(v*n),L_=2+Math.round(2*HZ(q,b.w0+1)),m=Math.min(n,i+L_),z0=(HZ(q,b.w0+2)-.5)*.66;if(m-i<2)continue;

@@ -22,7 +22,7 @@
 //    dans le coin bas droit a la hauteur du Tutoriel ; carte d'entree (petite, a cote de la tour : dessous, dessus ou sur un cote) : dans
 //    l'ecran, pour chacune des six tours son rectangle ne recouvre la zone d'aucune tour ni du centre, la pointe est sur la carte, tour
 //    choisie marquee, toucher une autre tour deplace la carte, fond ou Echap la ferme ; rotation en cours de route.
-//    Les six tours : le hub n'a que trois chapitres ; une copie temporaire du hub (HUB_CH a six entrees, tours toutes ouvertes) sert
+//    Les six tours : une copie temporaire du hub (IV a VI « a venir », sans la VII, tours toutes ouvertes) sert
 //    aux six tours.
 // Usage : node hub.js (python3 build/build_site.py avant). Sortie attendue : errs []
 const path=require('path'),fs=require('fs'),os=require('os');const launch=require('./launch');
@@ -70,7 +70,7 @@ const cardInfo=pg=>pg.evaluate(()=>{const c=document.getElementById('hcard'),g=d
 // carte d'entree : dans l'ecran, rectangle sans toucher la zone d'aucune tour (bouton pose sur son dessin) ni du centre, ancree (a cote
 // de la tour choisie : dessous, dessus ou sur un cote, la tour en face de la carte, pointe sur la carte)
 const cardGeo=pg=>pg.evaluate(()=>{const c=document.getElementById('hcard'),q=c.getBoundingClientRect(),W=innerWidth,H=innerHeight,sel=[...document.querySelectorAll('.tw.sel')].map(e=>+e.dataset.n),
- ds=[...document.querySelectorAll('.tw,#core')].map(e=>{const r=e.getBoundingClientRect();return{id:e.id||e.dataset.n,l:r.left,t:r.top,r:r.right,b:r.bottom}}),
+ ds=[...document.querySelectorAll('.tw:not([hidden]),#core')].map(e=>{const r=e.getBoundingClientRect();return{id:e.id||e.dataset.n,l:r.left,t:r.top,r:r.right,b:r.bottom}}),
  hit=ds.filter(d=>q.left<d.r-.5&&q.right>d.l+.5&&q.top<d.b-.5&&q.bottom>d.t+.5).map(d=>d.id),
  t=ds.find(d=>String(d.id)===String(sel[0])),up=c.classList.contains('up'),L=c.classList.contains('left'),R=c.classList.contains('right'),tip=c.querySelector('.tip').getBoundingClientRect();
  const side=up?'^':L?'>':R?'<':'v',tx=t&&(t.l+t.r)/2,ty=t&&(t.t+t.b)/2;
@@ -81,15 +81,15 @@ const cardOk=(tag,G,n)=>check(G.open&&G.discs===7&&!G.hit.length&&G.inside&&G.an
 const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.classList.contains('tw')?+a.dataset.n:a&&a.id});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));BASE='http://127.0.0.1:'+server.address().port;HUB=BASE+'/site/index.html';const b=await launch();
  // 1. profils
- const P=[['vierge',{},['play','closed','closed','closed','closed','closed']],
-  ['I termine',{'lb-ch1-end':'1'},['done','play','closed','closed','closed','closed']],
-  ['I et II termines',{'lb-ch1-end':'1','lb-ch2-end':'1'},['done','done','play','closed','closed','closed']],
-  ['II sans I',{'lb-ch2-end':'1'},['play','closed','closed','closed','closed','closed']],
-  ['ancienne cle eb-end',{'eb-end':'1'},['done','play','closed','closed','closed','closed']],
-  ['cle partielle (I a 0, II a 1)',{'lb-ch1-end':'0','lb-ch2-end':'1'},['play','closed','closed','closed','closed','closed']],
-  ['cles corrompues',{'lb-ch1-end':'true','lb-ch2-end':'{"x":','lb-lang':'zz'},['play','closed','closed','closed','closed','closed']],
-  ['cles vides',{'lb-ch1-end':'','lb-ch2-end':' 1'},['play','closed','closed','closed','closed','closed']],
-  ['stockage bloque',null,['play','closed','closed','closed','closed','closed']]];
+ const P=[['vierge',{},['play','closed','closed','closed','closed','closed','closed']],
+  ['I termine',{'lb-ch1-end':'1'},['done','play','closed','closed','closed','closed','closed']],
+  ['I et II termines',{'lb-ch1-end':'1','lb-ch2-end':'1'},['done','done','play','closed','closed','closed','closed']],
+  ['II sans I',{'lb-ch2-end':'1'},['play','closed','closed','closed','closed','closed','closed']],
+  ['ancienne cle eb-end',{'eb-end':'1'},['done','play','closed','closed','closed','closed','closed']],
+  ['cle partielle (I a 0, II a 1)',{'lb-ch1-end':'0','lb-ch2-end':'1'},['play','closed','closed','closed','closed','closed','closed']],
+  ['cles corrompues',{'lb-ch1-end':'true','lb-ch2-end':'{"x":','lb-lang':'zz'},['play','closed','closed','closed','closed','closed','closed']],
+  ['cles vides',{'lb-ch1-end':'','lb-ch2-end':' 1'},['play','closed','closed','closed','closed','closed','closed']],
+  ['stockage bloque',null,['play','closed','closed','closed','closed','closed','closed']]];
  for(const [nm,keys,want] of P){const {ctx,pg}=await open(b,{keys:keys||{},block:keys===null,tag:nm,lit:nm==='cles corrompues'?'pas du json':null});
   await pg.click('#gateBtn');await pg.waitForTimeout(1100);   // apres l'allumage des tours pas encore fetees
   const T=await towers(pg);
@@ -264,15 +264,15 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   check([1,2].every(n=>K['lb-ch'+n+'-phases']==='{}'),tag+' : phases refermées '+K['lb-ch2-phases']);
   check(Object.keys(JSON.parse(K['lb-feats']||'{}').got||{}).length===0,tag+' : hauts faits effaces aussi '+K['lb-feats']);
   check(!left.length&&!lost.length,tag+' : cles restantes '+left+' / reglages perdus '+lost);
-  let T=(await towers(pg)).map(t=>t.st).join(' ');check(T==='play closed closed closed closed closed'&&await pg.evaluate(()=>document.getElementById('hset').hidden),tag+' : hub vierge apres effacement '+T);
+  let T=(await towers(pg)).map(t=>t.st).join(' ');check(T==='play closed closed closed closed closed closed'&&await pg.evaluate(()=>document.getElementById('hset').hidden),tag+' : hub vierge apres effacement '+T);
   await settle(ctx,k=>k.every(x=>localStorage.getItem(x)===null),Object.keys(GONE).filter(k=>k!=='lb-hub-lit'),tag);
   await pg.goto(HUB);await pg.waitForTimeout(150);await pg.click('#gateBtn');await pg.waitForTimeout(1200);T=(await towers(pg)).map(t=>t.st).join(' ');K=await ks();
-  check(T==='play closed closed closed closed closed'&&!('lb-ch1-end' in K)&&(await pg.evaluate(()=>document.documentElement.lang))==='fr',tag+' : rechargement : toujours vierge '+T+' '+JSON.stringify(K));
+  check(T==='play closed closed closed closed closed closed'&&!('lb-ch1-end' in K)&&(await pg.evaluate(()=>document.documentElement.lang))==='fr',tag+' : rechargement : toujours vierge '+T+' '+JSON.stringify(K));
   console.log(tag.padEnd(36),'| restent',Object.keys(K).join(' '));await ctx.close()}
  // 3c. son : fichiers (HUB_T.snd), table lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
  {const near=(x,y)=>Math.abs(x-y)<=.002,N=HT.snd,tag='table son';
   check(N.mus.vol===.42&&N.wind.vol===.3&&N.breath.vol===1&&N.bell>=1&&N.btn>=.6&&/tail:14,bell:\.[5-9]/.test(SRC)&&N.mus.loopStart==null&&N.mus.loopEnd==null&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));
-  check(JSON.stringify(HC.map(c=>c.bell.rate))==='[1,0.841,0.749]'&&HC.every((c,i)=>!i||c.bell.lp<HC[i-1].bell.lp&&c.bell.vol<HC[i-1].bell.vol),tag+' : cloches (vitesse, plus sourdes au loin) '+JSON.stringify(HC.map(c=>c.bell)));
+  check(JSON.stringify(HC.map(c=>c.bell.rate))==='[1,0.841,0.749,0.667,0.595,0.53,0.42]'&&HC.slice(0,6).every((c,i)=>!i||c.bell.lp<HC[i-1].bell.lp&&c.bell.vol<HC[i-1].bell.vol),tag+' : cloches (vitesse, plus sourdes au loin) '+JSON.stringify(HC.map(c=>c.bell)));
   check(!('bed' in HT)&&!/HUB_T\.bed|partials/.test(SRC),tag+' : fond et cloche synthetises retires');
   for(const k of ['cloche','vent','souffle','bouton','musique'])check(new RegExp('"'+k+'":"[A-Za-z0-9+/=]{1000,}"').test(SRC),tag+' : son '+k+' absent de window.LB_SND');
   check((SRC.match(/<script>/g)||[]).length===1,tag+' : une seule balise script du jeu');
@@ -294,10 +294,10 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const W=innerWidth,H=innerHeight,out=[],small=[],ov=[];
   const ctl=[...document.querySelectorAll('.tw:not(:disabled),#setBtn,#hcGo,#gateBtn')].filter(vis);
   for(const e of ctl){const q=r(e);if(q[2]<48||q[3]<48)small.push((e.id||'tw'+e.dataset.n)+' '+q.map(Math.round))}
-  for(const e of [...ctl,...document.querySelectorAll('.tw,#brand,.hfoot,#ver,#hcard,#core,#setBtn')].filter(vis)){const q=r(e);if(q[0]<-.5||q[1]<-.5||q[0]+q[2]>W+.5||q[1]+q[3]>H+.5)out.push((e.id||e.className)+' '+q.map(Math.round))}
+  for(const e of [...ctl,...document.querySelectorAll('.tw:not([hidden]),#brand,.hfoot,#ver,#hcard,#core,#setBtn')].filter(vis)){const q=r(e);if(q[0]<-.5||q[1]<-.5||q[0]+q[2]>W+.5||q[1]+q[3]>H+.5)out.push((e.id||e.className)+' '+q.map(Math.round))}
   const hb=document.getElementById('brand').getBoundingClientRect(),fb=document.querySelector('.hfoot').getBoundingClientRect();
   const aff=document.documentElement.classList.contains('affiche');   // grand écran : titre seul en haut à gauche, à côté des tours et non au-dessus
-  for(const d of document.querySelectorAll('.tw')){const q=d.getBoundingClientRect();if(q.top<hb.bottom&&(!aff||q.left<hb.right&&q.right>hb.left)||q.bottom>fb.top)ov.push('tour '+d.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
+  for(const d of document.querySelectorAll('.tw:not([hidden])')){const q=d.getBoundingClientRect();if(q.top<hb.bottom&&(!aff||q.left<hb.right&&q.right>hb.left)||q.bottom>fb.top)ov.push('tour '+d.dataset.n+' '+[q.top,q.bottom].map(Math.round))}
   // version au coin bas droit, a la hauteur du Tutoriel
   const vr=document.getElementById('ver').getBoundingClientRect(),lg=document.getElementById('tutoBtn').getBoundingClientRect();
   const ver=[W-vr.right,Math.abs((vr.top+vr.bottom)/2-(lg.top+lg.bottom)/2)];
@@ -330,8 +330,8 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
    check((await cardInfo(pg)).open,tag+' : carte gardee a la rotation')}
   console.log(tag.padEnd(30),'figure',G.fig,'px');await ctx.close()}
  // 4b. les six tours : copie temporaire du hub (six chapitres, toutes les tours ouvertes) ; la carte de chacune, a chaque taille
- {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A3="{n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}",B=",soon:true,bell:{rate:.749,vol:.7,lp:1600}}",
-   six=src.replace(A3,A3+",{n:4,title:'Test Four'"+B+",{n:5,title:'Test Five'"+B+",{n:6,title:'Test Six'"+B).replace("prev=st[n]==='done'","prev=true"),
+ {const src=fs.readFileSync(path.resolve(__dirname,'../site/index.html'),'utf8'),A=src.indexOf("  {n:4,title:'Frostbound'"),Z=src.indexOf('const HUB_T={'),B=",soon:true,bell:{rate:.749,vol:.7,lp:1600}}",
+   six=(src.slice(0,A)+"  {n:4,title:'Test Four'"+B+",\n  {n:5,title:'Test Five'"+B+",\n  {n:6,title:'Test Six'"+B+"\n];\n"+src.slice(Z)).replace("prev=st[n]==='done'","prev=true"),
    f=null;
   check(six!==src&&six.includes('prev=true')&&six.includes("{n:6,title:'Test Six'"),'six tours : copie de test non construite');SIX=six.replace('href="fonts.css"','href="/site/fonts.css"');   // servie hors de site/
   try{for(const [w,h,touch] of SZ)for(const lang of ['fr','en']){const tag='six tours '+w+'x'+h+' '+lang,{ctx,pg}=await open(b,{vp:{width:w,height:h},touch,lang,url:BASE+'/__six.html',tag});

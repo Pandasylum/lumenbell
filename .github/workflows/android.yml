@@ -105,7 +105,8 @@ jobs:
       - name: Rotation libre, plein ecran, fond noir
         run: |
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" android/app/build.gradle
-          sed -i 's/versionName "[^"]*"/versionName "0.2.0"/' android/app/build.gradle
+          V=$(sed -n "s/^LB.VERSION='\(.*\)';$/\1/p" ../shared/js/28-ui.js); test -n "$V"; echo "LB_VERSION=$V" >> "$GITHUB_ENV"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"$V\"/" android/app/build.gradle
           grep -n 'versionName' android/app/build.gradle
           grep -n 'versionCode' android/app/build.gradle
           M=android/app/src/main/AndroidManifest.xml
@@ -164,11 +165,12 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > /tmp/ember.jks
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/aligned.apk
-          $BT/apksigner sign --ks /tmp/ember.jks --ks-pass env:KEY_PASS --key-pass env:KEY_PASS --ks-key-alias ember --out Lumenbell.apk /tmp/aligned.apk
-          $BT/apksigner verify --print-certs Lumenbell.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab Lumenbell.aab
-          jarsigner -keystore /tmp/ember.jks -storepass:env KEY_PASS -keypass:env KEY_PASS -sigalg SHA256withRSA -digestalg SHA-256 Lumenbell.aab ember
-          jarsigner -verify Lumenbell.aab | head -n 3
+          $BT/apksigner sign --ks /tmp/ember.jks --ks-pass env:KEY_PASS --key-pass env:KEY_PASS --ks-key-alias ember --out "LumenBell-$LB_VERSION.apk" /tmp/aligned.apk
+          $BT/apksigner verify --print-certs "LumenBell-$LB_VERSION.apk"
+          rm -f LumenBell-*.idsig
+          cp android/app/build/outputs/bundle/release/app-release.aab "LumenBell-$LB_VERSION.aab"
+          jarsigner -keystore /tmp/ember.jks -storepass:env KEY_PASS -keypass:env KEY_PASS -sigalg SHA256withRSA -digestalg SHA-256 "LumenBell-$LB_VERSION.aab" ember
+          jarsigner -verify "LumenBell-$LB_VERSION.aab" | head -n 3
       - name: Zip itch.io (site entier)
         working-directory: .
         run: ls -la build/out/lumenbell-site.zip
@@ -180,5 +182,5 @@ jobs:
         with:
           name: lumenbell-android
           path: |
-            apk/Lumenbell.apk
-            apk/Lumenbell.aab
+            apk/LumenBell-*.apk
+            apk/LumenBell-*.aab

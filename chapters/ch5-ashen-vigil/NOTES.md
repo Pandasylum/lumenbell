@@ -28,3 +28,10 @@
 - 28 déc. 2026, chambre dans le bois commun et barre du géant en volume (`docs/decisions/2026-12-28-c5-chambre-masse-c6-oeil.md`) : meubles dans `40-p3-meubles.js`, barre dans `10-desenchaine.js`.
 
 - 28 déc. : Cendre-Argent, prise et poignée refaites (GT.geo ; `brut` dans vise). Poignée : 12-cendre-argent.js.
+
+## 29 déc. 2026, relevé de l'œil neuf (cinq défauts des boss)
+- Bras lointain du géant endormi (`BR`, 21-p1-plans.js ; `bras3`, 18-jeu.js) : coude toujours au-dessus (`s:1`), haut du bras plus sombre que le mur, sinon il s'y perd et le bras a l'air coupé. `jaillit` : la cendre saute où il sort. Scène de fin : même pose que `BAS` (`ex`, `ey`), et l'autre bras sort de la dune en fondu (toile 13).
+- L'Argenté : `avantVu` (13-argente-vif.js) tend le bras de la lanterne juste assez pour qu'elle ne cache pas l'avant-bras.
+- Cendre-Argent : `GL.dalle` porte l'épée devant elle (`gx:-30`), bras tendu ; levée à 72, sous le visage.
+- Mort du vieil homme : `corpsV` dessine le corps avec `bl:2`, sans la cape perdue.
+- Phase II : la masse debout toute seule est plantée exprès (31-p2-jeu.js), rien changé.

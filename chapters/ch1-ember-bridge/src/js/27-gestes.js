@@ -213,7 +213,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   p.N=mix2(p.N,m,gn);p.ng=gn;p.H=mix2(p.H,B0,gf);if(gf>.5)p.hg=1}
  const mix2=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  /* tout le feu de la rage sort de lui. La bouche de chaque jet est un point du corps et bouge avec lui ; l'impact ne change pas */
- const JO=JET_O.map(q=>q.slice()),FO=[-20,-168],SE=1.1;let BO=null;
+ const JO=JET_O.map(q=>q.slice()),FO=[-12,-184],SE=1.1;let BO=null;
  const bout=([E,W],l)=>{const x=W[0]-E[0],y=W[1]-E[1],n=Math.hypot(x,y)||1;return[W[0]+x/n*l,W[1]+y/n*l]};
  function bouches(r,W){const [f,n]=r.plaies.bras,L=[bout(f,20),r.gueule,bout(n,22),r.A(...FO)].map(W);L.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});BO={bras:[f.map(W),null,n.map(W)],ang:r.ang}}
  const flE=(c,x,y,w,h,l,ph)=>FXN.flamme(c,x,y,w,h,l,ph);
@@ -234,12 +234,22 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
   c.restore()}
  /* la poitrine qui s'ouvre : une déchirure de lumière dans la pierre, en aplats, qui suit l'axe du torse */
  const FT=[[0,-34],[7,-20],[4,-10],[13,0],[7,11],[9,20],[1,34],[-6,20],[-3,11],[-13,2],[-6,-9],[-9,-20]];
+ /* le feu crève la poitrine : la plaie est pleine de braise, il en déborde de tous côtés, et ses lèvres de pierre passent devant la racine du jet */
+ /* PL : la plaie du torse, la même brèche que ses autres plaies (26-boss-body.js) */
+ const PL=[[2,-52],[13,-34],[9,-20],[25,-11],[16,3],[24,17],[13,26],[4,42],[-9,31],[-7,19],[-25,11],[-14,-3],[-22,-16],[-9,-27]],
+  PF=[[[[13,-34],[23,-44],[21,-55],[30,-66]],3],[[[24,17],[37,20],[44,30],[57,30]],3],[[[25,-11],[38,-14],[47,-8]],2.4]];
+ function creve(c,o,f,t,al){if(al<.01)return;const v=.94+.06*sin(t*23);c.save();c.globalAlpha=cl(al);c.translate(o[0],o[1]);c.rotate(BO.ang);
+  for(const [b,h,w,k] of [[-2.3,44,13,0],[-1.6,58,15,1],[-.9,46,13,2],[2.2,30,11,6]]){c.save();c.translate(cos(b)*12,sin(b)*22);c.rotate(b+Math.PI/2);flE(c,0,6,w,h*v*(.85+.15*sin(t*19+k*2.1)),4*sin(t*7+k),t*15+k*1.3);c.restore()}
+  COLOSSE.outils().breche(c,PL,{m:[0,0],ep:6.5,s:12,hal:.2,cotes:[],fentes:PF});c.restore();
+  /* le fond : la braise au creux, puis le feu qui en sort de travers, en langues serrées, et le jet dont la racine naît dedans */
+  c.save();c.globalAlpha=cl(al);c.translate(o[0],o[1]);c.rotate(BO.ang);LB.matiere.lueur(c,0,-2,30,'255,176,84',.95);for(const [x,y,b,h,w] of [[4,-26,-1.35,34,9],[-6,-12,-1.9,30,10],[10,0,-1.1,28,9],[-8,14,-2.3,26,9],[6,20,-1.5,24,8]]){c.save();c.translate(x,y);c.rotate(b+Math.PI/2);flE(c,0,8,w,h*v*(.8+.2*sin(t*21+x)),3*sin(t*8+y),t*16+x);c.restore()}c.restore();
+  const n=Math.hypot(f[0]-o[0],f[1]-o[1])||1;jetL(c,[o[0]-(f[0]-o[0])/n*10,o[1]-(f[1]-o[1])/n*10],f,28,9,t,al);LB.matiere.lueur(c,o[0]+(f[0]-o[0])/n*4,o[1]+(f[1]-o[1])/n*8,18,'255,214,130',.7*cl(al))}
  function fente(c,x,y,e,t){if(e<.02)return;c.save();c.translate(x,y);c.rotate(BO.ang);['#8e2418','#d4501f','#ff9a35','#fff0b4'].forEach((q,j)=>{const w=(1.5-.36*j)*e*(1+.05*sin(t*21+j)),h=(1.12-.17*j)*(.35+.65*e);c.fillStyle=q;c.beginPath();FT.forEach(([a,b],n)=>n?c.lineTo(a*w,b*h):c.moveTo(a*w,b*h));c.closePath();c.fill()});c.restore();
   [[-8,-10,6,24],[8,-4,6,22]].forEach(([a,b,w,h],j)=>flE(c,x+a*e,y+b,w*e,h*e*(.8+.2*sin(t*18+j*3)),a,t*16+j*2))}
  /* le jet commun (LB.fx.jet), mais né aussi large que sa bouche : il l'emplit avant de s'étirer. lb : demi-largeur au départ */
  function jetL(c,o,f,wd,lb,t,al){const dx=f[0]-o[0],dy=f[1]-o[1],L=Math.hypot(dx,dy);if(L<4||al<.01)return;const g=c.globalAlpha,m=Math.min(1,L/50),b0=lb*(.5+.5*m),b1=Math.max(b0,wd*(.35+.65*Math.min(1,L/130)));c.globalAlpha=cl(al);
   LB.matiere.souffle(c,u=>[o[0]+dx*u,o[1]+dy*u+sin(t*17-u*8)*7*u],u=>lerp(b0,b1,Math.pow(u,.75)),0,1,t);c.globalAlpha=g}
- function depart(o,f,al,w,t){const i=JET_O.indexOf(o),c=ctx;if(i===3){c.save();c.globalAlpha=cl(al);fente(c,o[0],o[1],1,t);c.restore()}jetL(c,o,f,14+w*30,[13,15,14,17][Math.max(0,i)],t,al)}
+ function depart(o,f,al,w,t){const i=JET_O.indexOf(o),c=ctx;jetL(c,o,f,14+w*30,[13,15,14,24][Math.max(0,i)],t,al);if(i===3)creve(c,o,[o[0]+(f[0]-o[0])*Math.min(1,90/(Math.hypot(f[0]-o[0],f[1]-o[1])||1)),o[1]+(f[1]-o[1])*Math.min(1,90/(Math.hypot(f[0]-o[0],f[1]-o[1])||1))],t,al)}
  const repose=()=>JO.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});
  function dessine(c,o0){const T_=c.getTransform(),ex=(T_.e-E.M.e)/E.M.a,ey=(T_.f-E.M.f)/E.M.d,ph=E.ph,rip=ph===3?RIP.p3():null,libre=rip&&rip.s.libre?rip:null;if((!E.actif||o0.tour)&&!libre){E.p=null;E.o={o:o0,X:ex,Y:ey};return COLOSSE.draw(c,o0)}
   const o=COLOSSE.voute(o0),g=E.g,K=g?g.K:REPOS,d=K(g?g.t:0),e=K(g?Math.max(0,g.t-.06):0),[X0,Y0,s]=org(),t=o.t||0,p=base(o,ph);

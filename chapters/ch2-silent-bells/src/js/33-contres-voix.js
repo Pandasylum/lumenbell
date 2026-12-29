@@ -22,7 +22,7 @@ const gros=u=>{const t0=2.02;if(u<t0||u>=HF)return null;const Z=2.52;if(u<Z){con
 /* sa robe : chaque éclat ouvre son accroc plus haut. Les déchirures sont celles du jeu, poussées plus loin, et elles suivent les plis */
 /* sans la rage 2, sa seconde blessure est celle du dernier coup : elle ne s'ouvre qu'à cet instant */const vraie=()=>S.ble&&S.ble[1]!=null&&S.ble[1]<(S.koT||0)-.01,fin_=()=>S.phase===2&&(S.mode==='ko'||S.cine&&S.cine.k==='out')&&!vraie();RIP.tete_=N=>N>1&&fin_()&&!(ici()&&RIP.u>=HF)?1:N;RIP.robe_=N=>N>1&&fin_()&&!(ici()&&RIP.u>=TI[0])?1:N;
 const cou=k=>HT.reduce((a,h,i)=>a+(h[2]===k&&RIP.u>=TI[i]?eo(w(RIP.u,TI[i],TI[i]+.12)):0),0)/3,ici=()=>RIP.k==='voix';
-RIP.robe=R=>{if(!ici()||RIP.u<TI[0])return R;return R.map((L,k)=>{const z=cou(k);return L.map((q,j)=>{const b=q[1]>=1.1;return[q[0]+(k===0?(q[0]>-1.1?.13*z:0):k===2?(q[0]<.9?-.15*z:0):0),b?q[1]:q[1]*(1-[.56,.42,.52][k]*z)+(j%2?.03:-.02)*z,q[2]||0]})})};
+RIP.robe=R=>{if(!ici()||RIP.u<TI[0])return R;return R.map((L,k)=>{const z=cou(k);return L.map((q,j)=>{const b=q[1]>=1.1;return[q[0]+(k===0?(q[0]>-1.1?.13*z:0):k===2?(q[0]<.9?-.15*z:0):0)+(.05*Math.sin(q[1]*13+k*2.2)+.03*Math.sin(q[1]*31+k)+Math.max(0,q[1]-.8)*.7*(k===0?(q[0]>-1.1?1:0):k===2?(q[0]<.9?-1:0):q[0]<0?-1:1))*z,b?q[1]:q[1]*(1-[.56,.42,.52][k]*z)+(j%2?.008:-.006)*z,q[2]||0]})})};
 RIP.dos=i=>ici()?1-(cou(0)+cou(1)+cou(2))/3*(i%2?.08+.16*HZ(i,87):.3+.22*HZ(i,88)):1;
 RIP.rub=()=>ici()?1-.5*w(RIP.u,TI[1],TI[8]):1;let TV=null;
 RIP.trv=()=>ici()&&RIP.u>=HF?TV||(TV=new Path2D('M-13 -9L-19 -17L-10 -23L-7 -40L40 -40L40 40L-9 40L-6 27L-15 19L-10 11L-18 3Z')):null;

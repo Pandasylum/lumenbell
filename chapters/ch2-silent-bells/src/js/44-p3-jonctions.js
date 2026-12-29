@@ -16,6 +16,6 @@ const JONC=H=>{
   return{
     /* une seule tache plate sous la souche, l'ancre et les étais (aplats, pas de halo) */
     ombre:c=>{c.save();c.fillStyle='rgba(1,8,12,.42)';c.beginPath();c.ellipse(TX+6,G+7,300,14,0,0,TAU_);c.fill();
-      c.fillStyle='rgba(1,6,10,.5)';c.beginPath();c.ellipse(TX-6,G+5,232,9,0,0,TAU_);c.fill();c.beginPath();c.ellipse(TX+214,G+5,74,7,0,0,TAU_);c.fill();c.restore()},
+      c.fillStyle='rgba(1,6,10,.5)';c.beginPath();c.ellipse(TX-6,G+5,232,9,0,0,TAU_);c.fill();c.beginPath();c.ellipse(TX+214,G+5,74,7,0,0,TAU_);c.fill();/* contact : le pied de la tour écrase son ombre */c.fillStyle='rgba(1,4,8,.72)';c.beginPath();c.ellipse(TX,G+1,126,8,0,0,TAU_);c.fill();c.restore()},
     /* l'assise : seulement autour de l'ancre plantée ou tombée à droite */
     assise:(c,q)=>{if(Math.abs(q.y-(G-104))>30||Math.abs((q.r||0)+.5)>.25)return;mettre(c,P.assise,{x:886,y:G-8,r:0,sx:1,sy:1})}}};

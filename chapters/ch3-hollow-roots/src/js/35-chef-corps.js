@@ -114,6 +114,11 @@ const RAM={};
     st(c,'M-40 5C-20 13 24 11 45 3','rgba(255,222,154,.35)',1.1);
     pi(c,'M-34 12L-18 14L-15 32C-20 38 -32 37 -36 31Z','#3a2618',[['M-34 12L-28 13L-28 36L-36 31Z','#5b3d25']],TB);st(c,'M-35 20L-16 22','rgba(8,4,3,.7)',2);pi(c,'M-29 16L-23 16.6L-23 22L-29 21.4Z',C.oc[2]);
     st(c,'M44 -112C54 -94 52 -66 46 -44',RM(.5),2);st(c,'M46 -44C42 -24 42 -6 46 10',RM(.2),1.4);st(c,'M-41 -112C-49 -96 -48 -72 -41 -52',WR(.42),1.5)};
+  /* le tronc sous la ceinture : mêmes racines que le ventre, qui s'évasent vers la souche (0 : la ceinture, 64 : dans la greffe) */
+  const taille=c=>{const E=C.ec,R=(x0,x1,x2,w)=>({P:spl([[x0,0],[x1,30],[x2,68]],8),w:u=>w*(.85+.3*u)});
+    pi(c,'M-42 0C-42 24 -48 46 -60 68L62 68C50 46 46 24 46 0Z',E[0],[],null);
+    grp(c,[R(-36,-34,-50,15),R(38,38,52,15)],E,{rim:.2,d0:0});grp(c,[R(-14,-24,-20,17),R(20,24,20,17)],E,{rim:.22,d0:0});grp(c,[R(-26,-6,6,15),R(6,2,-34,12)],E,{rim:.25,d0:0});
+    c.save();c.globalCompositeOperation='source-atop';const g=c.createLinearGradient(0,0,0,30);g.addColorStop(0,'rgba(4,2,2,.75)');g.addColorStop(1,'rgba(4,2,2,0)');c.fillStyle=g;c.fillRect(-68,-4,136,40);c.restore()};
   /* mantelet : rangs d'écailles d'écorce, frange de mousse, cordon ocre */
   const mantle=c=>{const E=C.ec,
       /* lame : du col vers la pointe, trois plans (clair, corps, ombre) et une arête */
@@ -384,6 +389,8 @@ RAM.chef=(c,o,I)=>{CB.set(o.brk);X=c;HZ=0;c.lineCap=c.lineJoin='round';
     seg(c,'uaF',[-28,-32,124,66],upArm(1),sF,eF,UA);
     if(!(o.gF&&o.staff))griffe(c,hF,Math.atan2((o.dF||[-.3,1])[1],(o.dF||[-.3,1])[0])*.55+Math.atan2(hF[1]-eF[1],hF[0]-eF[0])*.45+.04*Math.sin(t*1.9),.35+.35*(o.jaw||0)+.1*Math.sin(t*1.3),1.2,1);
     seg(c,...CB.v('faF',[-22,-32,112,64],foArm(1)),eF,hF,FA);c.save();c.translate(eF[0],eF[1]);c.rotate(Math.atan2(eF[1]-(sF[1]+hF[1])/2,eF[0]-(sF[0]+hF[0])/2));bake(c,'elF',[-30,-26,76,52],knob(1,.8));c.restore();rimS(c,sF,eF,16,12,.45);rimS(c,eF,hF,15,8,.45);
+    /* pris dans la souche : le tronc qui porte la ceinture et descend dans la greffe ; le haut suit le bassin, le pied reste planté. Il se tend quand il se dresse : jamais de vide sous la taille */
+    {const g=sm((heap-.6)/.35);if(g>0){const b=[mixn(hip[0],0,.75),-86],h=(b[1]-hip[1])*g/64;c.save();c.transform(1,0,(b[0]-hip[0])/64,h,b[0]-(b[0]-hip[0]),b[1]-64*h);bake(c,'taille',[-68,-4,136,74],taille);c.restore()}}
     /* pagne : cinq pans qui balancent, sous la ceinture */
     c.save();c.translate(hip[0],hip[1]);c.rotate(-lean);
     if(heap<.98){const kk=o.cape||0;for(let i=4;i>=0;i--){const x=-38+i*18,w=22,s=Math.sin(t*1.2-i*.7)*3+kk*(4+i*2)+(lean-.14)*46,L=62+(i%2?14:0)-kn*18,f=i>2;c.fillStyle=f?C.ma[0]:C.ma[1];c.beginPath();c.moveTo(x,8);c.lineTo(x+w,6);c.quadraticCurveTo(x+w+3+s*.4,L*.6,x+w-2+s,L-6);c.lineTo(x+w*.5+s,L+8);c.lineTo(x+1+s,L-4);c.quadraticCurveTo(x-2+s*.4,L*.6,x,8);c.fill();

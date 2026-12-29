@@ -35,12 +35,13 @@ const plqE=c=>vol(c,PLQ,BOIS,{s:9,l:5,r:2,ra:.85,wa:.5,det:c=>{for(const [d,w]of
   plein(c,'M-42 -20 C-30 -26 -18 -22 -14 -17 C-18 -11 -26 -13 -30 -9 C-36 -8 -42 -12 -42 -20Z','#33482a');plein(c,'M-39 -20 C-31 -24 -22 -21 -18 -18 C-24 -15 -30 -16 -36 -14Z','#5a7843');plein(c,'M20 14 C26 10 34 11 36 16 C32 21 22 21 20 14Z','#33482a')}});
 const plqI=c=>vol(c,PLQ,['#4a3a22','#7c6540','#b09563','#d8c08c'],{s:10,l:5,r:1.8,ra:.9,det:c=>{for(const d of['M-38 -12 C-14 -8 14 -14 40 -10','M-40 0 C-14 4 12 -2 42 2','M-37 11 C-12 14 14 8 38 11'])trait(c,d,'#7c6540',1.8,.8)}});
 const plqS=c=>plein(c,PLQ,'#1a120a');
-const plqV=c=>{for(const [w,col]of[[5,'#26380f'],[2.8,VE[2]],[1.1,VE[3]]])trait(c,'M-27 3 L-12 -3 L-3 6 L9 -4 L18 1 L31 -4 M-3 6 L2 14 M9 -4 L12 -13',col,w)};
+const plqV=c=>EG.seve(c,[[-32,3],[-12,-3],[10,4],[34,-4]],()=>25,[[.04,.42,0],[.55,.92,.1]],5,BOIS);
 /* la plaque tourne sur sa longueur : face d'écorce, tranche, face pâle */
 function plaque(c,x,y,rot,s,ph,k,al){const C=Math.cos(ph),Q=Math.sin(ph),e=6*Math.abs(Q)*s,sg=C>=0?1:-1,h=Math.max(.09,Math.abs(C));c.save();if(al!=null)c.globalAlpha*=al;c.translate(x,y);c.rotate(rot);for(const z of[1,.5])spr(c,'plS',BXP,plqS,0,e*z*(Q*sg>=0?1:-1),0,s,h*s);if(C>=0){spr(c,'plE',BXP,plqE,0,0,0,s,h*s);if(k>0)spr(c,'plV',BXP,plqV,0,0,0,s,h*s,k)}else spr(c,'plI',BXP,plqI,0,0,0,s,h*s);c.restore()}
-/* un lé de la plaque (assemblage dans la main) */
-const LEX=[-52,-28,-11,8,26,52];
-function le(c,j,dx,dy,rot,s){spr(c,'plL'+j,[LEX[j]-8,-34,LEX[j+1]-LEX[j]+16,68],c=>{c.beginPath();c.moveTo(LEX[j]+(j?3:0),-40);c.lineTo(LEX[j]-(j?3:0),-8);c.lineTo(LEX[j]+(j?4:0),10);c.lineTo(LEX[j]-(j?2:0),40);c.lineTo(LEX[j+1]-(j<4?2:0),40);c.lineTo(LEX[j+1]+(j<4?4:0),10);c.lineTo(LEX[j+1]-(j<4?3:0),-8);c.lineTo(LEX[j+1]+(j<4?3:0),-40);c.closePath();c.clip();plqE(c)},dx,dy,rot,s)}
+const plqF=c=>plein(c,PLQ,'#7c6540');
+/* les doigts qui passent devant la plaque et la tiennent par le bas */
+const DGT=[[-13,29,-15,18,-11,7],[-4,31,-5,18,-2,4],[5,30,6,18,8,6],[15,30,19,23,20,14]];
+function doigts(c,k,a){if(a<=0)return;const P=EG.PEAU[EG.N9[k%9].peau];for(const [x0,y0,x1,y1,x2,y2]of DGT){const u=mix(.35,1,a);membre(c,cr([[x0,y0],[x1,mix(y0,y1,u)],[mix(x1,x2,u),mix(y0,y2,u)]],5),v=>{const w=3.4*(1-.72*v*v);return[w,w]},[P[0],P[1],P[2],P[3]],{r:.9})}}
 const ECL=['M-15 -4 L-6 -9 L4 -7 L16 -3 L8 1 L12 5 L-2 7 L-12 5 L-8 0Z','M-12 -7 L2 -9 L13 -2 L6 3 L-3 8 L-10 4 L-14 0Z','M-18 -2 L-4 -5 L18 -3 L5 1 L10 4 L-8 4Z'];
 const BXC=[-24,-14,48,28],eclat=j=>c=>vol(c,ECL[j],j===1?['#4a3a22','#7c6540','#b09563','#d8c08c']:BOIS,{s:4,l:2.4,r:1.3,ra:.8,det:c=>{trait(c,'M-10 -1 L10 0',j===1?'#7c6540':BOIS[0],1.3,.8)}});
 /* épine : corne de ronce, moignon arraché, goutte de sève ; la même en braise pour le contre */
@@ -89,23 +90,24 @@ const slabBits=(c,x0,y0,d,seed,al)=>{const r=rndS(seed);for(let i=0;i<8;i++){con
     if(q<0){gx=x0+vx*d;gy=y0+vy*d+g*d*d;rot+=d*w}else{const e=Math.min(q,Tb);gx=x0+vx*T1+vx*.35*e;gy=sol-vb*e+g*e*e;rot=mix(rot+T1*w,Math.round((rot+T1*w)/Math.PI)*Math.PI+(r()-.5)*.3,sm(q/Tb))}
     spr(c,'ec'+(i%3),BXC,eclat(i%3),gx,gy,rot,.7+r()*.6,null,al)}};
 
-/* ===== écorce : les lés se détachent de son dos, filent en spirale le long du bras et s'ajustent dans la main ===== */
+/* ===== écorce : une plaque se décolle de son avant-bras, monte dans la main, qui se referme dessus ===== */
 const armeP=(i,o)=>{const s=SL[i].s*SZ[i]*EKH,q=EG.sq(i,Object.assign({},EXT[i],o),TN),Q=p=>[SL[i].x+EKX*s+(o&&o.dx||0)+s*p[0],SL[i].y+s*p[1]];return{sn:Q(q.sn),en:Q(q.en),hn:Q(q.hn),s}};
-const teinteL=[BOIS[0],BOIS[1],BOIS[2],BOIS[3]];
-const drawEcorce=(th,t,ov)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;
-  if(t>A-1.15&&t<L){const a=armeP(i,ov[i]||{}),H=handW(i,ov[i]||{},TN),hp=[H[0]+4,H[1]-15],u0=t-(A-1.15),rot=-.16+Math.sin(t*3)*.05+.5*sm((t-L+.2)/.2),S1=.95;m.h=hp;m.r=rot;
-    for(let j=0;j<5;j++){const jo=[2,1,3,0,4][j],z=u0-j*.07,q=cl(z/.44);if(q<=0)continue;const cx=(LEX[jo]+LEX[jo+1])/2*S1,to=[hp[0]+Math.cos(rot)*cx,hp[1]+Math.sin(rot)*cx],back=[a.sn[0]+(34+j*5)*a.s,a.sn[1]+(6+j*13)*a.s];
-      if(q<1){/* le lé vole : un copeau qui se déroule, tourne autour du bras */
-        const f=v=>{v=cl(v);const k=Math.sin(v*Math.PI),an=v*7+j*1.3,b=v<.5?lp2(back,[a.sn[0]+4,a.sn[1]-26*a.s],sm(v*2)):lp2([a.sn[0]+4,a.sn[1]-26*a.s],to,sm(v*2-1));return[b[0]+Math.cos(an)*24*k*a.s,b[1]+Math.sin(an)*13*k*a.s-10*k]},P=[],q1=q*q*(3-2*q),q0=Math.max(0,q1-.26*Math.sin(q*Math.PI)-.05);for(let n=0;n<=9;n++)P.push(f(mix(q0,q1,n/9)));
-        const tw=Math.abs(Math.cos(q*7+j)),pal=Math.cos(q*7+j)>0?teinteL:['#4a3a22','#7c6540','#b09563','#d8c08c'];const w=(7+7*q)*(.35+.65*tw);membre(X,P,v=>{const h=w*Math.pow(Math.sin(cl(.08+v*.9)*Math.PI),.6);return[h,h]},pal,{r:1.4})}
-      else{/* il s'ajuste : petit rebond */const g=cl((z-.44)/.16),e=1-(1-g)*(1-g),bo=Math.sin(g*Math.PI)*3;X.save();X.translate(hp[0],hp[1]);X.rotate(rot);le(X,jo,(1-e)*(jo-2)*7,-bo,(1-e)*(j%2?.35:-.35),S1);X.restore()}}
+/* elle part de derrière : tant qu'elle n'a pas dépassé un égaré plus proche que son lanceur, elle se dessine dans son dos (drawBoss, dos = 1), puis devant */
+const auDos=(i,x,q)=>IDS.some(k=>(SL[k].y>SL[i].y||SL[k].s>SL[i].s&&q>.2)&&x>SL[k].x-84*SL[k].s),ecY=(th,t)=>{const i=th.src;return t>th.ti-.336?Math.min(...IDS.filter(k=>SL[k].s>SL[i].s).map(k=>SL[k].y-.5),SL[i].y+.5):SL[i].y+.5};
+const drawEcorce=(th,t,ov,dos)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;dos=!!dos;
+  if(t>A-1.15&&t<L){const a=armeP(i,ov[i]||{}),H=handW(i,ov[i]||{},TN),hp=[H[0]+4,H[1]-15],u0=t-(A-1.15),rot=-.16+Math.sin(t*3)*.05+.5*sm((t-L+.2)/.2),S1=.95;m.h=hp;m.r=rot;if(auDos(i,hp[0])===dos){
+    /* la plaque entière se décolle de l'avant-bras, glisse jusqu'à la paume en se redressant ; sa tranche de bois frais dessous ; jamais devant le visage */
+    const q=sm(u0/.6),b=Math.sin(q*Math.PI*.5),x0=mix(a.en[0],a.hn[0],.45),y0=mix(a.en[1],a.hn[1],.45),r0=Math.atan2(a.hn[1]-a.en[1],a.hn[0]-a.en[0])+Math.PI,h=mix(.42,1,b),sz=S1*mix(.62,1,b),e=5*(1-q)+1.5;
+    X.save();X.globalAlpha*=sm(u0/.1);X.translate(mix(x0,hp[0],q)-20*Math.sin(q*Math.PI),mix(y0,hp[1],q));X.rotate(mix(r0>Math.PI?r0-Math.PI*2:r0,rot,q));for(const z of[1,.5])spr(X,'plF',BXP,plqF,0,e*z,0,sz,h*sz);spr(X,'plE',BXP,plqE,0,0,0,sz,h*sz);X.restore();
+    {const g=sm((u0-.54)/.12);if(g>0){X.save();X.translate(hp[0],hp[1]);X.rotate(rot);X.scale(a.s,a.s);EG.ctx(X,rs());const h=HZ;HZ=0;doigts(X,i,g);HZ=h;X.restore()}}
     const v=sm((u0-.5)/.22);if(v>0){X.save();X.translate(hp[0],hp[1]);X.rotate(rot);spr(X,'plV',BXP,plqV,0,0,0,S1,S1,v*(.75+.25*Math.sin(t*20)));X.restore()}
     /* poussière d'écorce qui tombe du dos */
-    const r=rndS(((A*10)|0)+7);for(let n=0;n<(LB.lowMem?4:9);n++){const s0=r()*.4,z=(u0-s0)/.55,x=a.sn[0]+(16+r()*52)*a.s,y=a.sn[1]+r()*50*a.s;if(z>0&&z<1){X.save();X.globalAlpha*=1-z;X.translate(x+(r()-.3)*22*z,y+110*z*z);X.rotate(z*6+n);X.fillStyle=n%2?'#5f4b30':'#3f301e';X.fillRect(-3,-1.4,6,2.8);X.restore()}else{r()}}}
-  if(t>=L&&t<A){const h0=m.h||(()=>{const H0=handW(i,{raise:1},TN);return[H0[0]+4,H0[1]-15]})(),q=(t-L)/.42,ei=q*q*.35+q*.65,mm=[lerp(h0[0],PIMP[0],.5),Math.min(h0[1],PIMP[1])-70],[fx,fy]=traj(h0,mm,PIMP),[x,y]=versLui(th,t,[fx(ei),fy(ei)]);
-    FX_.ruban(X,fx,fy,Math.max(0,ei-.5),ei,sm(q*5),t*.6,TR.bois);
-    const r=rndS(((A*10)|0)+3);for(let n=0;n<(LB.lowMem?3:7);n++){const v=ei-.08-n*.06;if(v<0)break;const w=(r()-.5)*24*(ei-v)*4;X.save();X.globalAlpha*=1-n/8;X.translate(fx(v),fy(v)+w+30*(ei-v));X.rotate(t*9+n*2);X.fillStyle=n%2?'#b09563':'#5f4b30';X.fillRect(-4+n*.3,-1.6,8-n*.6,3.2);X.restore()}
-    plaque(X,x,y,(m.r==null?-.16:m.r)*(1-q)+Math.PI*.95*Math.min(1,q*1.05)*-1+.0*q,.95+.12*Math.sin(q*Math.PI),t<L?0:q*Math.PI*5,1)}
+    const r=rndS(((A*10)|0)+7);for(let n=0;n<(LB.lowMem?4:9);n++){const s0=r()*.4,z=(u0-s0)/.55,x=a.sn[0]+(16+r()*52)*a.s,y=a.sn[1]+r()*50*a.s;if(z>0&&z<1){X.save();X.globalAlpha*=1-z;X.translate(x+(r()-.3)*22*z,y+110*z*z);X.rotate(z*6+n);X.fillStyle=n%2?'#5f4b30':'#3f301e';X.fillRect(-3,-1.4,6,2.8);X.restore()}else{r()}}}}
+  if(t>=L&&t<A){const h0=m.h||(()=>{const H0=handW(i,{raise:1},TN);return[H0[0]+4,H0[1]-15]})(),q=(t-L)/.42,ei=q*q*.35+q*.65,mm=[lerp(h0[0],PIMP[0],i===3?.5:.12),Math.min(h0[1],PIMP[1])-(i===3?70:270)]/* celui qui lance de derrière lance en cloche, par-dessus la tête du premier */,[fx,fy]=traj(h0,mm,PIMP),[x1,y1]=versLui(th,t,[fx(ei),fy(ei)]),/* la main l'emmène au début du geste, puis la lâche */lz=i===3?sm(q/.16):1,HM=lz<1?handW(i,ov[i]||{},TN):null,x=HM?mix(HM[0]+4,x1,lz):x1,y=HM?Math.min(y1,mix(HM[1]-15,y1,lz)):y1;/* jamais plus bas que l'arc : la main redescend sans elle */
+    if(auDos(i,h0[0],q)===dos){FX_.ruban(X,fx,fy,Math.max(0,ei-.5),ei,sm(q*5),t*.6,TR.bois);
+    const r=rndS(((A*10)|0)+3);for(let n=0;n<(LB.lowMem?3:7);n++){const v=ei-.08-n*.06;if(v<0)break;const w=(r()-.5)*24*(ei-v)*4;X.save();X.globalAlpha*=1-n/8;X.translate(fx(v),fy(v)+w+30*(ei-v));X.rotate(t*9+n*2);X.fillStyle=n%2?'#b09563':'#5f4b30';X.fillRect(-4+n*.3,-1.6,8-n*.6,3.2);X.restore()}}
+    if(auDos(i,x,q)===dos)plaque(X,x,y,(m.r==null?-.16:m.r)*(1-q)+Math.PI*.95*Math.min(1,q*1.05)*-1+.0*q,.95+.12*Math.sin(q*Math.PI),t<L?0:Math.pow(q,1.5)*Math.PI*5,1)}
+  if(dos)return;
   if(th.res==='ok'&&d>=0){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3],VE[2]],11);slabBits(X,PIMP[0],PIMP[1],d,7,(d<2?1:Math.max(0,1-(d-2)/.5))*fadeOf(th,t))}
   if(th.res==='miss'&&d>=0){if(d<HITG){const p=hitGlide(PIMP,d);plaque(X,p[0],p[1],-3-d*8,.95,Math.PI*5+d*22,1)}missFx(X,PIMP,d,[VE[3],BK[2],'#c33'],12);if(d>=HITG)slabBits(X,HITV[0],HITV[1],d-HITG,9,Math.max(0,1-(d-1.2)/.5)*fadeOf(th,t))}};
 
@@ -284,7 +286,7 @@ const drawEnd=(t,L)=>{if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;GF1.charg
     for(let i=0;i<2;i++)onde(X,HXF,HYF+4,900,.16,(v-i*.2)/1,.8);rayons(X,[HXF+44,HYF-96],v/.45,170,13,123,['#f2a43a','#fffbea']);braisesV(X,[HXF+80,HYF-90],v/1.6,44,520,123,true,HYF+6)}
   if(u>E.glas&&u<E.glas+5){const v=u-E.glas,tb=TOWER;for(let i=0;i<3;i++)onde(X,tb[0],tb[1],66,1,(v-i*E.ecart)/1.4,.9)}};
 /* pièces des sorts, cuites d'avance pendant l'entrée (EG.amorce) */
-const amorce=()=>{const c=X;GC3.cuire(1);for(const f of[0,1,2.6])plaque(c,0,0,0,1,f,1);for(let j=0;j<5;j++)le(c,j,0,0,0,1);for(let j=0;j<3;j++)spr(c,'ec'+j,BXC,eclat(j),0,0,0,1);epine(c,0,0,0,1,1,.5);roseV(c,0,0,0,1,.5,1);eclot(c,0,0,0,1,.5);cloche(c,0,0,1,1,0,0,0);
+const amorce=()=>{const c=X;GC3.cuire(1);for(const f of[0,1,2.6])plaque(c,0,0,0,1,f,1);spr(c,'plF',BXP,plqF,0,0,0,1);for(let j=0;j<3;j++)spr(c,'ec'+j,BXC,eclat(j),0,0,0,1);epine(c,0,0,0,1,1,.5);roseV(c,0,0,0,1,.5,1);eclot(c,0,0,0,1,.5);cloche(c,0,0,1,1,0,0,0);
   for(let j=0;j<2;j++)spr(c,'fe'+j,[-4,-15,30,24],feuille(j),0,0,0,1);spr(c,'pq',[-10,-22,24,28],piquant,0,0,0,1);spr(c,'pe',BXT,petP,0,0,0,1);spr(c,'peR',BXT,petR,0,0,0,1)};
-return{epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd,amorce}})();
+return{ecY,epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd,amorce}})();
 const {epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd}=SO;

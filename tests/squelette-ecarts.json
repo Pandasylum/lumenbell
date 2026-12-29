@@ -89,8 +89,10 @@
  "ch5": {
   "code": {
    "copie 08-matieres.js = ch4/08-matieres.js": 11,
+   "copie 08-matieres.js = shared/33-forge.js": 12,
    "copie 81-cine-neige.js = ch4/08-matieres.js": 22,
    "copie 81-cine-neige.js = ch4/83-cine-outro.js": 7,
+   "copie 89-cine-breche.js = shared/33-forge.js": 1,
    "pièce LB.nomPhase": 1
   },
   "jeu": {
@@ -127,8 +129,10 @@
    "phase3 traces": 1923
   },
   "code": {
+   "copie 11-chaine.js = shared/33-chaine.js": 5,
    "copie 11-kit6.js = ch5/08-matieres.js": 5,
    "copie 11-kit6.js = ch5/89-cine-breche.js": 24,
+   "copie 11-kit6.js = shared/33-forge.js": 1,
    "copie 14-bati.js = ch5/89-cine-breche.js": 37,
    "copie 14-decors.js = ch5/89-cine-breche.js": 44,
    "copie 15-matiere.js = ch5/15-cendre.js": 10,
@@ -136,8 +140,7 @@
    "copie 17-masse.js = ch5/18-jeu.js": 15,
    "copie 19-x-films.js = ch5/89-cine-breche.js": 7,
    "pièce LB.nomPhase": 1,
-   "texte à écrire": 1,
-   "copie 11-chaine.js = shared/33-chaine.js": 5
+   "texte à écrire": 1
   },
   "avis": {
    "demi-tour 16-muraille.js": 1
@@ -182,6 +185,7 @@
    "copie 09-pieces7.js = ch6/14-decors.js": 77,
    "copie 09-pieces7.js = ch6/17-pousse.js": 4,
    "copie 09-pieces7.js = shared/33-bati.js": 2,
+   "copie 09-pieces7.js = shared/33-forge.js": 1,
    "copie 09-pieces7.js = shared/33-lointains.js": 3,
    "copie 10-kit7.js = ch4/08-matieres.js": 3,
    "copie 10-kit7.js = ch5/89-cine-breche.js": 8,
@@ -239,6 +243,7 @@
    "copie 10-montee.js = ch6/16-dragon.js": 22,
    "copie 10-montee.js = ch6/16-monstre.js": 21,
    "copie 10-montee.js = ch6/17-pousse.js": 17,
+   "copie 10-montee.js = shared/33-forge.js": 9,
    "copie 10-montee.js = shared/33-lointains.js": 3,
    "copie 14-umbryn2.js = ch2/48-p3-dessin.js": 55,
    "copie 14-umbryn2.js = ch2/48-p3-meduse.js": 56,

@@ -59,10 +59,9 @@ NV.fouetPose=(t,t0,ti,imp,out)=>{const base=poseRepos(t,R1),h=NV.courbe(HAUT,NB,
     const rec=t>ti?Math.sin((t-ti)*26-u*5)*7*Math.exp(-(t-ti)*7)*Math.sin(PI*u):0;o[i*2]=lp(x,base[i*2],k3);o[i*2+1]=lp(y+rec,base[i*2+1],k3)}return o};
 /* bras libre de droite : il cherche l'ancre, lentement */
 const brasDroit=(c,t)=>{const E=NV.eveil;if(E<.1)return;const p=NV.pousse(TX+48,G-172*(1+.24*NV.leve),-.35,150*E,26,u=>-1.5*Math.sin(u*3.4)+(u>.5?(u-.5)*17:0)+.7*Math.sin(t*1.25-u*4)*u*1.4);NV.tentacule(c,p,26,20*lp(.5,1,E),.8,{v:1,pw:1.15})};
-/* clous fixes : ils ne tournent pas ; trois par point de blessure. Ils virent à l'or juste avant que le contre frappe là */
+/* points de blessure : le métal chauffe là, juste avant que le contre frappe. Aucune boule posée (« les petites billes en métal rendent bizarre », Kevin, 29 déc. 2026) */
 const CL={bas:[[-84,-34],[-58,-28],[-30,-25]],mi:[[-54,-199],[-33,-205],[-10,-208]],haut:[[-34,-334],[-17,-338],[0,-340],[17,-338],[34,-334]]},OU={spike:'bas',kwave:'bas',tide:'bas',whip:'mi',chunk:'mi',night:'haut',morse:'haut',dazzle:'haut'};
-const clou=NV.memo(()=>cuire(-9,-9,18,18,c=>{const f=(r,col,dx=0,dy=0)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){const a=PI/8+i*PI/4;c.lineTo(dx+Math.cos(a)*r,dy+Math.sin(a)*r)}c.closePath();c.fill()};f(6.7,LAI.encre);f(5.8,LAI.ombre);f(5,LAI.base,-.5,-.5);f(3.6,LAI.clair,-.9,-1);f(1.8,LAI.vif,-1.3,-1.6)},3));
-function clous(c,t,s,q){const b=clou(),z=OU[s.ripSp],k=s.riposte?S01(t,s.riposte-.5,.42)*(1-S01(t,s.riposte+.06,.55)):0;for(const n of['bas','mi']){for(let i=0;i<CL[n].length;i++){const[x,y]=CL[n][i];if(n==='mi'&&!i)continue;const X=TX+x+(n==='mi'?q*1.1:0);c.drawImage(b.e,X+b.ox,G+y+b.oy,b.w,b.h);if(z===n&&k>0){lueur(c,X,G+y,26*k+8,'255,214,120',.95*k);PHC.joue()||eclat(c,X,G+y,20*k,'#fff6d2',.2+i)}}}
+function clous(c,t,s,q){const z=OU[s.ripSp],k=s.riposte?S01(t,s.riposte-.5,.42)*(1-S01(t,s.riposte+.06,.55)):0;for(const n of['bas','mi']){for(let i=0;i<CL[n].length;i++){const[x,y]=CL[n][i];if(n==='mi'&&!i)continue;const X=TX+x+(n==='mi'?q*1.1:0);if(z===n&&k>0){lueur(c,X,G+y,26*k+8,'255,214,120',.95*k);PHC.joue()||eclat(c,X,G+y,20*k,'#fff6d2',.2+i)}}}
   if(z==='haut'&&k>0)for(const[x,y]of CL.haut){lueur(c,TX+x,G+y+2,24*k+6,'255,214,120',.9*k);PHC.joue()||eclat(c,TX+x,G+y+2,17*k,'#fff6d2',x)}}
 /* runes gravées de la cloche de tête : elles glissent autour quand le haut pivote */
 const RU=[...ANCIEN.o.GLY,...ANCIEN.o.GLY];
@@ -70,13 +69,13 @@ function vifTete(c,q,th,t,feu){c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.
   for(let i=0;i<RU.length;i++){const a=th+i*TAU/RU.length,z=Math.cos(a);if(z<.2)continue;const r=rayon(NV.PT,-10)*.93,x=r*Math.sin(a),y=-10+e*r*z;c.save();c.translate(x,y);c.scale(z,1);c.lineCap='round';c.lineJoin='round';c.strokeStyle='rgba(12,4,7,.92)';c.lineWidth=3;c.stroke(NV.P2(RU[i]));if(feu>0){c.globalAlpha*=feu;c.strokeStyle='#ffcf7d';c.lineWidth=1.3;c.stroke(NV.P2(RU[i]))}else{c.translate(.9,.9);c.strokeStyle='rgba(255,207,151,.6)';c.lineWidth=1;c.stroke(NV.P2(RU[i]))}c.restore()}
   rivets(c,20,52,e,10,th,2.1);
   /* battant : il balance en retard sur les crans */
-  const cb=gt-S.bossFlash,b=.16*Math.sin(t*2.2)+.1*Math.sin(t*5.1)+(cb>0&&cb<2.4?.62*Math.exp(-cb*2)*Math.sin(cb*9.5):0);const cou=Math.abs(q.r||0)>.5?-(q.r)*.35:0;c.save();c.translate(0,22);c.rotate(b+cou);{const z=NV.piece('battant');c.drawImage(z.img,z.ox,z.oy,z.w,z.h)}c.restore();c.restore()}
-/* les griffes : les six colonnes de la lanterne se prolongent jusqu'à la cloche et se referment sur sa lèvre. Cloche tombée : elles restent ouvertes, tordues */
-function griffes(c,g,q,th){const S_=g.sx,ici=q&&Math.abs(q.x-g.x)<22&&g.y-q.y<92&&g.y-q.y>50,ca=Math.cos(q?q.r||0:0),sa=Math.sin(q?q.r||0:0),W=(x,y)=>[q.x+(x*ca-y*sa)*q.sx,q.y+(x*sa+y*ca)*q.sy];c.lineCap='round';c.lineJoin='round';
-  for(let i=0;i<6;i++){const a=th+PI/6+i*PI/3,z=Math.cos(a),s=Math.sin(a);if(z<.06)continue;const A=[g.x+45*S_*s,g.y-(38-5*z)*S_],w=3.4+3.4*z;let M,B,C;
-    if(ici){B=W(61*s,30+NV.ET*61*z+3);C=W(54*s,30+NV.ET*54*z-11);M=[Math.max(-1,Math.min(1,s*1.2))*8+(A[0]+B[0])/2,(A[1]+B[1])/2+1]}else{B=[A[0]+20*s*S_,A[1]-20];[B,C]=RPR.casse(A,B,C,i,s);M=[A[0]+5*s,A[1]-5]}
-    const tr=()=>{c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...M,...B);c.lineTo(...C)};tr();c.strokeStyle=FER.encre;c.lineWidth=w+2.2;c.stroke();c.strokeStyle=s>.3?FER.ombre:FER.base;c.lineWidth=w;c.stroke();c.save();c.translate(-w*.22,-.3);tr();c.strokeStyle=s>.3?FER.clair:FER.vif;c.lineWidth=w*.28;c.stroke();c.restore();
-    ANCIEN.o.rivet(c,C[0],C[1],w*.52);ANCIEN.o.rivet(c,A[0],A[1],w*.5)}}
+  const cb=gt-S.bossFlash,b=.16*Math.sin(t*2.2)+.1*Math.sin(t*5.1)+(cb>0&&cb<2.4?.62*Math.exp(-cb*2)*Math.sin(cb*9.5):0);const cou=Math.abs(q.r||0)>.5?-(q.r)*.35:0;/* il pend du fond de la cloche : le bord de devant passe sur son anneau, la tige et la boule dépassent */c.save();{const R=rayon(NV.PT,30)*.93;c.beginPath();c.moveTo(-R,30);c.ellipse(0,30,R,Math.abs(e)*R,0,PI,TAU);c.lineTo(R,200);c.lineTo(-R,200);c.closePath();c.clip()}c.translate(0,33);c.rotate(b+cou);c.scale(.95,.95);{const z=NV.piece('battant');c.drawImage(z.img,z.ox,z.oy,z.w,z.h)}c.restore();c.restore()}
+/* les griffes : les montants de la lanterne se prolongent jusqu'à la cloche et se referment sur sa lèvre, fers plats de cuivre qui s'affinent. Cloche tombée ou volée : il n'en reste rien, jamais un bout de tube posé (« les deux tubes gris moche », Kevin, 29 déc. 2026) */
+function griffes(c,g,q,th){const S_=g.sx,ici=q&&Math.abs(q.x-g.x)<22&&g.y-q.y<92&&g.y-q.y>50;if(!ici)return;const BR=ANCIEN.o.BR,ca=Math.cos(q.r||0),sa=Math.sin(q.r||0),W=(x,y)=>[q.x+(x*ca-y*sa)*q.sx,q.y+(x*sa+y*ca)*q.sy];c.save();c.lineJoin='round';
+  for(let i=0;i<6;i++){const a=th+PI/6+i*PI/3,z=Math.cos(a),s=Math.sin(a);if(z<.35)continue;/* au bord, la cloche est crevée : rien à serrer */const A=[g.x+45*S_*s,g.y-(38-5*z)*S_],w=(3+2.6*z)/2,B=W(61*s,30+NV.ET*61*z+3),C=W(54*s,30+NV.ET*54*z-11),M=[Math.max(-1,Math.min(1,s*1.2))*8+(A[0]+B[0])/2,(A[1]+B[1])/2+1],
+    f=(u,v)=>{c.beginPath();c.moveTo(A[0]+u*w,A[1]);c.quadraticCurveTo(M[0]+u*w,M[1],B[0]+u*w*.9,B[1]);c.lineTo(C[0]+(u+v)*w*.2,C[1]);c.lineTo(B[0]+v*w*.9,B[1]+w*.6);c.quadraticCurveTo(M[0]+v*w,M[1],A[0]+v*w,A[1]);c.closePath()},o=s>.3;
+    f(-1,1);c.strokeStyle=FER.encre;c.lineWidth=2.4;c.stroke();c.fillStyle=BR[o?1:2];c.fill();f(-1,.2);c.fillStyle=BR[o?2:3];c.fill();f(-1,-.5);c.fillStyle=BR[o?3:5];c.fill();
+    c.fillStyle=FER.encre;c.fillRect(A[0]-w-2.6,A[1]-4.4,w*2+5.2,8.8);c.fillStyle=BR[o?2:3];c.fillRect(A[0]-w-1.6,A[1]-3.4,w*2+3.2,6.8);c.fillStyle=BR[o?3:4];c.fillRect(A[0]-w-1.6,A[1]-3.4,w*2+3.2,1.7);ANCIEN.o.rivet(c,A[0],A[1]+.4,1.5)}c.restore()}
 /* la petite lanterne pend à une potence rivée sur la galerie, plus jamais dans le vide quand les lampes tournent */
 function crochet(c,dx,q,t,cu){const x=TX+dx+48,y=G-250,X=TX+dx+82,Y=G-262;for(const[k,w,o]of[[FER.encre,7.4,0],[FER.base,5.2,0],[FER.vif,1.4,-1.2]]){c.strokeStyle=k;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x,y+4+o);c.lineTo(x+16,Y-5+o);c.lineTo(X,Y-2+o);c.stroke()}ANCIEN.o.rivet(c,x+4,y+3,2.4);const b=.05*Math.sin(t*1.7)+(cu>0&&cu<2.4?.4*Math.exp(-cu*1.9)*Math.sin(cu*8):0);q.r=b;q.x=X-Math.sin(b)*40;q.y=Y+40*Math.cos(b)-1}
 /* amarres et ceinture */
@@ -145,23 +144,24 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.th
   lambeau(c,t);
   /* étage du haut déboîté : le haut du fût part avec lui */const hausse=zq==='mi'&&Math.abs(kd)>.02,suit=zq==='mi'?28*kd:0;
   /* pieds, bras, harpon, ancre, fût et premier étage ne bougent pas : un seul calque */
-  const ann=(c,n)=>{if(pose[n])NV.mettre(c,{nom:'anneau'},pose[n])},etages=(id,N,y,h)=>NV.lot(id,c,NV.clePose(pose,N),TX-155,y,310,h,c=>{if(id==='mi'){mt(c,pose,'t1','t1f');mt(c,pose,'t2','t2d')}else mt(c,pose,...(id==='bas'?['t1','t1d']:['t2','t2f']));for(const n of N)if(n[0]==='r')ann(c,n)});
+  const ann=(c,n)=>{if(pose[n])NV.mettre(c,{nom:'anneau'},pose[n])},etages=(id,N,y,h)=>NV.lot(id,c,NV.clePose(pose,N),TX-155,y,310,h,c=>{/* l'ombre de la cloche du dessus sur l'anneau qu'elle coiffe */if(id!=='bas')RPR.coiffeP(c,pose,id==='mi'?'t1':'t2');if(id==='mi'){mt(c,pose,'t1','t1f');mt(c,pose,'t2','t2d')}else mt(c,pose,...(id==='bas'?['t1','t1d']:['t2','t2f']));RPR.assis(c,pose[{bas:'rL0',mi:'rL2',hauts:'rR1'}[id]]);for(const n of N)if(n[0]==='r')ann(c,n)});
   NV.lot('pieds',c,NV.clePose(pose,AR),TX-250,60,570,G-28,c=>{for(const n of AR){const pl=n==='ancre'&&pose.ancre&&Math.abs(pose.ancre.y-G+104)<30;if(pl){c.save();c.beginPath();c.rect(TX-100,-200,500,G+203);c.clip()}mt(c,pose,n,n==='piedL'?'pied':n);if(pl)c.restore();if(n==='ancre'&&pose.ancre)V.assise(c,pose.ancre)}});
   
   NV.lot('socle',c,[...NV.clePose(pose,['piedR','t0']),lv*300,hausse?1:0],TX-160,G-290,350,330,c=>{mt(c,pose,'piedR','pied');
-  if(lv){c.save();c.translate(0,G);c.scale(1,1+lv);c.translate(0,-G)}if(hausse){c.save();c.beginPath();c.rect(TX-90,G-218,180,240);c.clip()}fut(c);if(hausse)c.restore();if(lv)c.restore();mt(c,pose,'t0','t0f')});etages('bas',['t1','rL0','rL1'],G-160,120);
+  if(lv){c.save();c.translate(0,G);c.scale(1,1+lv);c.translate(0,-G)}if(hausse){c.save();c.beginPath();c.rect(TX-90,G-218,180,240);c.clip()}fut(c);if(hausse)c.restore();if(lv)c.restore();RPR.semelle(c,pose.t0);mt(c,pose,'t0','t0f')});etages('bas',['t1','rL0','rL1'],G-160,120);
   const et=(n)=>{if(pose[n])vifEtage(c,pose[n],n,t,lum*RPR.allum(n))},an=(n,k)=>{const q=pose[n];if(!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx*.5,q.sy*1.25);rivets(c,0,60,-.12,14,ROT[k](t)*1.5+1,2.7);c.restore()};
   et('t0');an('rL0','t1');an('rL1','t0');brasDroit(c,t);etages('mi',['t1','t2','rL2','rR0'],G-250,190);et('t1');an('rL2','t2');an('rR0','t1');c.save();c.translate(suit*1.07,suit*-.5);if(NV.eveil<1||!PHC.gauche(c,t,s,V)&&!PHG.gauche(c,t))NV.brasGauche(c,t,s,V);c.restore();etages('hauts',['t2','rR1','rR2'],G-310,190);et('t2');an('rR1','t0');an('rR2','t2');
   /* les brèches des étages sont dans la fonte : le bras qui serre passe devant */RIP.plaiesPh(c,pose,1);PHG.monte(c,LQ);helice(c,t,true,dx);
   /* les deux bras serrent la tour : épaule boulonnée sur la fonte ; la main gauche tient le harpon, la droite s'appuie au quai */
   if(zq!=='haut')remet(c,t,cu,kd,zq);/* sa racine sort de derrière l'épaule ou le coude */
+  /* l'épaule pèse sur la tour : son ombre d'abord */for(const n of['brasLH','brasRH'])if(pose[n])RPR.ombrePiece(NV,c,n,pose[n]);
   mt(c,pose,'brasLH');mt(c,pose,'brasLB');
   NV.lot('poing',c,NV.clePose(pose,['brasRH','poing']),TX+30,G-225,220,250,c=>{mt(c,pose,'brasRH');mt(c,pose,'poing')});clous(c,t,s,suit);
   plateau(c,dx,th);
   /* la lanterne du sommet : verre, la Sans-Fond dedans, colonnes qui tournent */
   if(pose.cage){const q=pose.cage;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx,q.sy);{const b=NV.piece('cageFond');c.drawImage(b.img,b.ox,b.oy,b.w,b.h)}NV.colonnes(c,th,false);c.save();c.beginPath();c.rect(-41,-40,82,78);c.clip();NV.cale('cage',c,-41,-40,82,78,V.corps,s.riposte||(gt-S.bossFlash<1)||s.gueule?null:'r');c.restore();
     c.save();c.beginPath();c.rect(-40,-37,80,72);c.clip();c.globalAlpha=.16;c.fillStyle='#eafeff';const g=((th*20+t*7)%150+150)%150-75;for(const[o,w]of[[0,9],[14,3]]){c.beginPath();c.moveTo(g+o,40);c.lineTo(g+o+w,40);c.lineTo(g+o+w+26,-40);c.lineTo(g+o+26,-40);c.fill()}c.restore();
-    c.globalAlpha=1;{const z=NV.piece('roue');c.save();c.beginPath();c.rect(-41,-38,82,76);c.clip();for(const[x,y,k,d]of[[-27,22,.86,1],[26,25,.78,-1.1]]){lueur(c,x,y,38,'190,248,255',RPR.allum('cage'));c.save();c.translate(x,y);c.rotate(ROT.t1(t)*d*1.4+x);c.scale(k,k);c.drawImage(z.img,z.ox,z.oy,z.w,z.h);c.restore()}c.restore()}NV.socleCage(c);NV.colonnes(c,th,true);NV.corniche(c);c.restore()}
+    c.globalAlpha=1;{const z=NV.piece('roue');c.save();c.beginPath();c.rect(-41,-38,82,76);c.clip();for(const[x,y,k,d]of[[-27,22,.86,1],[26,25,.78,-1.1]]){lueur(c,x,y,38,'190,248,255',RPR.allum('cage'));c.save();c.translate(x,y);c.rotate(ROT.t1(t)*d*1.4+x);c.scale(k,k);c.drawImage(z.img,z.ox,z.oy,z.w,z.h);c.restore()}c.restore()}NV.cageAvant(c,th);c.restore()}
   if(pose.tete){mt(c,pose,'tete');vifTete(c,pose.tete,th,t,s.ripSp&&OU[s.ripSp]==='haut'&&s.riposte?S01(t,s.riposte-.5,.4)*(1-S01(t,s.riposte+.1,.5)):0);const q=pose.tete;lueur(c,q.x-Math.sin(q.r||0)*34,q.y+Math.cos(q.r||0)*34,46,'255,190,104',.32*(1-nuit))}
   if(pose.cage)griffes(c,pose.cage,pose.tete,th);
   if(zq==='haut'&&pose.cage&&cu<DB.fin){/* il sort de derrière la lanterne, passe devant la cloche */const g=pose.cage;c.save();c.beginPath();c.rect(0,-300,1400,1300);c.rect(g.x-47*g.sx,g.y-44*g.sy,94*g.sx,90*g.sy);c.clip('evenodd');remet(c,t,cu,kd,zq);c.restore()}
@@ -177,7 +177,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.th
   if(NV.flash>0)for(const n of['ancre','piedL','brasLH','brasLB','harpon','t0','t1','t2','brasRH','poing','cage','tete'])if(pose[n])NV.blanc(c,n==='piedL'?'pied':n==='cage'?'cageFace':/^t\d/.test(n)?n+'f':n,pose[n],.42*NV.flash);NV.flash=0};
 /* contre de l'anneau, voir sorts.js */NV.ROT=ROT;NV.lambeau=lambeau;
 /* ce que le combat dessine sur chaque pièce, prêté aux cinématiques (40-phare-matiere.js) */
-{const K_={TX,G,ROT,vifEtage,vifTete,plateau,griffes,crochet,rivets,fut,clouP:(c,n)=>{const b=clou();for(const[x,y]of CL[n])c.drawImage(b.e,TX+x+b.ox,G+y+b.oy,b.w,b.h)}};NV.vifP=(c,p,q)=>RPR.matP(K_,NV,c,p,q);NV.futP=(c,n,q)=>RPR.fut(K_,c,n,q);NV.consP=(c,d)=>RPR.consP(NV,c,d);NV.griffP=(c,g,q)=>griffes(c,g,q,NV.thT||0);NV.rouesP=(c,p,q)=>RPR.rouesP(K_,NV,c,p,q)}
+{const K_={TX,G,ROT,vifEtage,vifTete,plateau,griffes,crochet,rivets,fut};NV.vifP=(c,p,q)=>RPR.matP(K_,NV,c,p,q);NV.futP=(c,n,q)=>RPR.fut(K_,c,n,q);NV.consP=(c,d)=>RPR.consP(NV,c,d);NV.griffP=(c,g,q)=>griffes(c,g,q,NV.thT||0);NV.rouesP=(c,p,q)=>RPR.rouesP(K_,NV,c,p,q)}
 
 /* forme II : la chaîne s'arrête à la jambe (l'ancre vole avec la ronde) */
 NV.ceinture2=c=>{ceinture(c,null);chaine(c,[[689,G-19],[740,G-2],[790,G-6],[828,G-30]],10,7)};NV.NB=NB;

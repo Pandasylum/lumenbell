@@ -85,9 +85,12 @@ function eclats(c,t){const u=t-RU;if(u<=0||u>2.4)return;VIS.forEach(([vx,vy,s,w,
 /* sortie : encre et eau de cale en gerbe, anneau au sol */
 function souffle(c,t){const x0=BXC-10,y0=G-150,u=(t-SORT)/.8;if(u<=0||u>=1)return;const e=1-(1-u)**3;gl(c,x0,y0,70+170*e,'120,240,232',.9*(1-u)**1.6);c.save();for(let i=0;i<46;i++){const a=-Math.PI/2+(hz(i,41)-.5)*3.0,v=170+300*hz(i,42),q=u*.95,x=x0+Math.cos(a)*v*(q+.08),y=y0+Math.sin(a)*v*(q+.08)+460*q*q,s=(1.5+3.2*hz(i,43)**2)*(1-u*.7);if(y>G+24)continue;c.fillStyle=i%3===0?'#0f3b48':i%3===1?'#5fd6cc':'#d9fff2';c.beginPath();c.ellipse(x,y,s*.62,s*1.35,Math.atan2(Math.sin(a)*v+920*q,Math.cos(a)*v)-Math.PI/2,0,TAU);c.fill()}c.restore();ring(c,BXC,G+6,50+260*e,8+20*e,`rgba(214,255,244,${.5*(1-u)})`,4*(1-u)+1)}
 /* filaments visqueux entre elle et la lanterne ; ils s'étirent et cassent à la sortie */
-function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),bas=[B.x,B.y+RB*B.k*.2],ca=Math.cos(cg.r),sa=Math.sin(cg.r);c.lineCap='round';[-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=[bas[0]+dx*B.k*1.4,bas[1]];if(b[1]>a[1]-10)return;c.strokeStyle=i%2?'#bff6ea':'#5fc9bd';c.lineWidth=(1.4+(i%2)*1.2)*(1-.6*casse);c.beginPath();
-    if(casse<=0){const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l<8)return;c.moveTo(...a);c.quadraticCurveTo((a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4,...b)}
-    else if(casse<1){const h=26*(1-casse);c.moveTo(...a);c.quadraticCurveTo(a[0]+dx*.3,a[1]-h,a[0]+dx*.5*casse,a[1]-h+30*casse);c.moveTo(...b);c.quadraticCurveTo(b[0],b[1]+h*.6,b[0]+dx*.1,b[1]+h)}c.stroke()})}
+function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),ca=Math.cos(cg.r),sa=Math.sin(cg.r);
+  /* un fil de bave : à peine plus large là où il colle, fin au milieu, une goutte au bout quand il casse ; il part de l'ourlet de la jupe */
+  const brin=(a,m,b,wa,wb,wm)=>{const nx=[],R=[];for(let j=0;j<=10;j++){const u=j/10,v=1-u,x=v*v*a[0]+2*u*v*m[0]+u*u*b[0],y=v*v*a[1]+2*u*v*m[1]+u*u*b[1],w=wm+(wa-wm)*v**3+(wb-wm)*u**3;nx.push([x-w,y]);R.unshift([x+w,y])}c.beginPath();nx.concat(R).forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();for(const[p,w]of[[a,wa],[b,wb]]){c.beginPath();c.arc(p[0],p[1],w,0,TAU);c.fill()}};
+  [-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=mondeB(B,dx*.017,.27),e=1+(i%2)*.5;if(b[1]>a[1]-6)return;c.fillStyle=i%2?'#8fdccf':'#4fb3aa';
+    if(casse<=0)brin(a,[(a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4],b,1.1*e,.9*e,.4*e);
+    else if(casse<1){const k=1-casse,h=26*k;brin(a,[a[0]+dx*.1,a[1]-h*.6],[a[0]+dx*.3*casse,a[1]-h],1.1*e*k,.3,.4*e*k);const y=b[1]+h;brin(b,[b[0],b[1]+h*.5],[b[0]+dx*.1,y],.9*e*k,.4,.4*e*k);c.beginPath();c.ellipse(b[0]+dx*.1,y,1*e*k,1.6*e*k,0,0,TAU);c.fill()}})}
 /* la gerbe de la sortie : ses deux pieds à l'écran, avant et après le recul de la vue */
 const GERBE_=t=>({m:cam(t),a:[448,236],b:[505,292],z:.72,v:560,t:5.87});
 /* ---------- la scène ---------- */
@@ -98,17 +101,17 @@ const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pi
   c.save();c.fillStyle='#010a0e';for(const n of HAUT){const s=SOLP[n],h=Math.max(0,s.y-P[n].y);if(h>150)continue;c.globalAlpha=.34*(1-h/150);c.beginPath();c.ellipse(P[n].x,G+Math.max(6,s.y-G+10),n==='tete'?58:n==='cage'?46:n[0]==='e'?36:24,5.5,0,0,TAU);c.fill()}c.restore();
   /* la souche reste debout ; les chocs la font frémir */
   const f=CHOC.reduce((v,[h,a])=>v+(t>h&&t<h+.5?a*.32*Math.exp(-(t-h)*9)*Math.sin((t-h)*36):0),0)+4*pic(t,5.0,.02,.12);
-  const S0=NOMS.filter(n=>SOUCHE.has(n)),socle=x=>{for(const n of S0)mettre(x,PC[P_[n][1]],P0[n]);NV.ceinture2(x)},ps={};S0.forEach(n=>ps[n]=P0[n]);c.save();c.translate(0,f);NV.lot('souche',c,[...NV.clePose(ps,S0),1],TX-260,110,540,G-78,socle);c.restore();
+  const S0=NOMS.filter(n=>SOUCHE.has(n)),socle=x=>{RPR.souche(NV,x,P0,S0,mettre,PC,P_);NV.ceinture2(x)},ps={};S0.forEach(n=>ps[n]=P0[n]);c.save();c.translate(0,f);NV.lot('souche',c,[...NV.clePose(ps,S0),1],TX-260,110,540,G-78,socle);c.restore();
   c.save();c.translate(0,f);RIP.plaiesPh(c,P0,1);c.restore();const B=corpsB(t,rt_),med={x:B.x,y:B.y,r:RB*B.k},cg=P.cage,dedans=t<SORT+.16&&t>.0,TE=.75;if(t<2.3){const z=1-ez(sg(t,1.9,.36)),o_=1-ez(sg(t,.35,.9));B.x=med.x=lp(B.x,cg.x,z);B.y=med.y=lp(B.y,cg.y+5,z);B.rot=lp(B.rot,cg.r,z);B.o=lp(B.o,.62,o_)}
   const une=n=>{const q=P[n],v=prise(n,q,B,t);if(v){NV.sansJupe=n==='cage'?false:NV.sansJupe;SF.lien(c,n,v,med,TE,0,rt_)}
     if(n==='cage'){mettre(c,PC.cageFond,q);if(dedans){const k=1;c.save();c.globalAlpha*=k;c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();if(t>3.02)c.rect(-400,-54,800,54-44*cg.sy);else c.rect(-400,-700,800,700-44*cg.sy);/* au-dessus du bord, elle est redessinée par-dessus la façade : pas deux fois */c.rect(-40*cg.sx,-46*cg.sy,80*cg.sx,84*cg.sy);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);gl(c,cg.x,cg.y,56+20*sg(t,2.2,.8),'111,240,255',.55);if(t>=2.5){appuis(c,B,t,cg)}monstre(c,t,rt_,B);c.restore()}mettre(c,PC.cageFace,q);if(dedans&&t>=2.5){c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-500,-700,1000,1300);c.moveTo(-47,-56);c.lineTo(-50,62);c.lineTo(50,62);c.lineTo(47,-56);c.closePath();c.clip('evenodd');c.rotate(-cg.r);c.translate(-cg.x,-cg.y);appuis(c,B,t,cg);c.restore();
       c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-300,-700,600,648);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);if(t>3.02)monstre(c,t,rt_,B);c.restore()}if(t>3&&dedans)fils(c,t,B,cg)}
-    else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)};
+    else mettre(c,PC[RPR.brasP(n,P,P_)],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)};
   if(t<RU+.62)lache(c,t,cg);
   NV.sansJupe=true;const der=HAUT.filter(n=>P[n].z<0),dev=HAUT.filter(n=>P[n].z>=0);der.filter(n=>!(n==='tete'&&P.tete.z===-2)).forEach(une);NV.sansJupe=false;
   if(!dedans){if(t<4.6)dev.splice(0,dev.length,...dev.filter(n=>n!=='cage'),...dev.filter(n=>n==='cage'));if(t<4.6)fils(c,t,B,cg);appuis(c,B,t,cg);monstre(c,t,rt_,B)}
   if(!dedans&&dev.some(n=>prise(n,P[n],B,t))&&t>5.95){NV.sansJupe=true;dev.forEach(n=>{const v=prise(n,P[n],B,t);if(v)SF.lien(c,n,v,med,TE,0,rt_)});NV.sansJupe=false;NV.jupe(c);
-    dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
+    dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[RPR.brasP(n,P,P_)],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
   else dev.forEach(une);
   RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);RIP.gerbe(c,t-SORT+.14,GERBE_(t));
   /* poussière et rouille à chaque choc */

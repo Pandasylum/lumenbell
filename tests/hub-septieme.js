@@ -1,6 +1,6 @@
 // Révélation de la septième tour au hub (site/src/js/09-hub-septieme.js ; planche docs/planches/hub-septieme.html). Usage : node hub-septieme.js (python3 build/build_site.py avant). Sortie attendue : errs []
-// La VII est fermée dans site/ : le test sert le hub du site, puis une copie où HUB_ESSAI vaut true, avec un crochet (window.__h). Temps simulé : la boucle est figée, RV.pas avance la scène.
-// 1. jeu public : rien d'une septième tour, même le Chapitre VI fini (ni dans la carte), et le hub se peint en entier (paysage, puis téléphone debout).   2. avant la fin du VI : fermée, cachée, sans nom, aucun haut fait du VII, la dernière cloche attend.
+// Le test sert le hub du site, avec une copie à crochet (window.__h). Temps simulé : la boucle est figée, RV.pas avance la scène.
+// 2. avant la fin du VI : fermée, cachée, sans nom, aucun haut fait du VII, la dernière cloche attend.
 // 3. sauvegarde neuve : la scène se joue, ses sons partent dans l'ordre, rien ne se touche, puis la tour s'ouvre et la carte la montre (une seule fois) ; elle ne se rejoue pas ; coupée en route, elle se rejoue.
 // 4. ancienne sauvegarde (VI déjà fêtée) ; « Passer » au bouton et à Échap ; choix du VI (cloche muette si sacrifiée) ; mouvement réduit.
 // 5. hauts faits : sept tours sonnées par open() -> Carillon de nuit, puis Une cloche pour les gouverner toutes.
@@ -10,8 +10,7 @@ const ROOT=path.resolve(__dirname,'..'),errs=[],ok=(c,m)=>{if(!c)errs.push(m)};
 const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error('repère du hub introuvable : '+a);return s.replace(a,()=>b)};
 // la boucle du hub avale une image qui échoue (écran à moitié peint, sans erreur) : le test la signale
 const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),'try{HB.draw()}catch(e){LB.journal.note(e)}',"try{HB.draw();window.__ok=1}catch(e){console.error('dessin du hub : '+e.message)}");
-let ESSAI=change(PUB,'const HUB_ESSAI=false;','const HUB_ESSAI=true;');
-ESSAI=change(ESSAI,'LB.hubStart=start;','LB.hubStart=start;window.__h={RV,RV_T,LB,HB,open,close,reset,states,vfx,sonnees,etats:()=>shown,geo:()=>geo,carte:()=>card,pas(s,d=.05){for(let i=0;i<s/d-1e-6&&RV.on;i++){T+=d;RV.pas(d)}},peint(){HB.draw()}};');
+let ESSAI=change(PUB,'LB.hubStart=start;','LB.hubStart=start;window.__h={RV,RV_T,LB,HB,open,close,reset,states,vfx,sonnees,etats:()=>shown,geo:()=>geo,carte:()=>card,pas(s,d=.05){for(let i=0;i<s/d-1e-6&&RV.on;i++){T+=d;RV.pas(d)}},peint(){HB.draw()}};');
 ESSAI=change(ESSAI,'function frame(now){const dt=','function frame(now){if(window.__fige)return;const dt=');
 const srv=require('http').createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(ROOT,u==='/site/essai.html'?'site/index.html':u);
   if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
@@ -27,11 +26,6 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
     await pg.evaluate(()=>{window.__fige=true;window.__s=[];const A=window.__h.LB.audio,p=A.play;A.play=function(k,o){window.__s.push([k,+((o&&o.rate)||1).toFixed(3),+window.__h.RV.t.toFixed(1)]);return p.apply(A,arguments)}})};
   const etat=pg=>pg.evaluate(()=>({t:Object.values(__h.etats()).join(' '),on:__h.RV.on,out:__h.RV.out,vu:localStorage.getItem('lb-hub-sept'),tours:localStorage.getItem('lb-feats-tours'),reste:localStorage.getItem('lb-feats-suite'),cache:document.querySelector('.tw[data-n="7"]').hidden,nom:document.querySelector('.tw[data-n="7"]').getAttribute('aria-label'),r7:document.documentElement.classList.contains('r7')}));
   const SIX='done done done done done done ',LIT6={'lb-hub-lit':'[1,2,3,4,5,6]'};
-
-  // 1. jeu public
-  for(const vp of [{width:915,height:412},{width:412,height:915}]){const {pg,ctx}=await ouvre('public '+vp.width,FINI(6),{page:'index.html',vp});await pg.waitForTimeout(1800);
-    const r=await pg.evaluate(()=>({n:document.querySelectorAll('.tw').length,peint:window.__ok===1,r7:document.documentElement.classList.contains('r7'),p:!!document.getElementById('r7pass'),vu:localStorage.getItem('lb-hub-sept'),tours:localStorage.getItem('lb-feats-tours'),txt:document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,'')}));
-    ok(await pg.evaluate(()=>localStorage.getItem('lb-ch7-carte-du')===null&&!document.getElementById('lbCarte')),'public : une carte du VII');ok(r.n===6&&r.peint&&!r.r7&&!r.p&&r.vu===null&&r.tours==='3'&&!/First Bell/.test(r.txt),'public : '+JSON.stringify({...r,txt:0}));await ctx.close()}
 
   // 2. avant la fin du VI
   {const {pg,ctx}=await ouvre('avant',{...FINI(5),'lb-hub-lit':'[1,2,3,4,5]'});await pg.waitForTimeout(1500);const e=await etat(pg);
