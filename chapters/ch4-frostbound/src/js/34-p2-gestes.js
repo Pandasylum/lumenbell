@@ -5,9 +5,9 @@
    Le bassin et la jupe tournent moins que le buste (TAILLE), une hanche avance quand l'autre recule ; la jambe qui porte plie dans l'axe de son pied, l'autre se tend. */
 const GE2=(()=>{const S1=avancee,am=secousse,PEL=[-10,-160],HA=[-44,-158],HB=[22,-158],TAI=[-10,-186],AN=PIED[0],AL=PIED[1],JB=144.4,TAILLE=.4;   /* bassin, hanches, taille, chevilles (avant, arrière), jambe tendue ; part de la bascule que prend le bassin */
 const V=(p,r,X,Y,o)=>({...PO[p],r,X,Y,...o}),B={rest:V('rest',0,0,1),
- thW:V('thW',.13,20,8,{H:[44,-196],A:2.93,c:-.12,L:[-164,-262],f:1}),thC:V('thW',.17,25,13,{H:[54,-192],A:2.96,c:-.15,L:[-160,-270],f:1}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
+ thW:V('thW',.13,20,8,{H:[8,-154],A:3.0,c:-.12,L:[-164,-262],f:1}),thC:V('thW',.17,25,13,{H:[18,-148],A:3.03,c:-.15,L:[-160,-270],f:1}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
  lowB:V('lowB',.11,20,17,{H:[30,-140],A:2.98,c:-.16}),lowC:V('lowB',.15,25,23,{H:[42,-138],A:3.04,c:-.18}),low:V('low',-.2,-34,27,{H:[-76,-98],A:2.75,c:.05}),
- over:V('over',.1,14,3,{H:[74,-300],A:-1.22,c:-.06}),overC:V('over',.16,20,9,{H:[88,-297],A:-1.08,c:-.09}),slam:V('slam',-.24,-38,25,{H:[-75,-138],A:2.94,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
+ over:V('over',.08,12,3,{H:[128,-338],A:-1.3,c:-.05,L:[-172,-246],f:1}),overC:V('over',.13,18,9,{H:[140,-334],A:-1.12,c:-.08,L:[-168,-256],f:1}),slam:V('slam',-.24,-38,25,{H:[-75,-138],A:2.94,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
  pese:V('pese',-.17,-32,14,{H:[-70,-145],A:2.86,c:.06}),pese2:V('pese2',-.27,-42,28,{H:[-83,-141],A:2.94,c:.12}),cede:V('cede',.1,12,7,{H:[-60,-196],A:2.42,c:.16,M:[122,-206],g:1}),retombe:V('retombe',-.15,-26,21,{H:[-68,-112],A:2.8,c:.04}),
  lift:V('lift',.05,8,0,{H:[-14,-222],c:.06}),liftC:V('lift',.08,11,0,{H:[-11,-230],c:.08}),stab:V('stab',-.13,-14,24,{c:.05}),
  aim:V('aim',-.04,-16,6,{H:[-14,-158],A:2.5}),aimE:V('aim',-.13,-30,12,{H:[-22,-150],A:2.54,c:.02}),salute:V('salute',.04,3,2,{H:[-30,-184]}),press:V('salute',-.09,-20,9,{H:[-44,-196],c:.04}),
@@ -64,7 +64,7 @@ const hanches=p=>{const R=bas(p),v=Math.max(-1,Math.min(1,p.r*4));return[R([HA[0
 function cale(p){const Z=hanches(p);let m=0;for(const [q,a] of [[Z[0],AN],[Z[1],AL]]){const dx=q[0]-a[0];m=Math.max(m,a[1]-Math.sqrt(JB*JB-dx*dx)-q[1])}p.Y+=m;return p}
 function drape(c,st,T,bl){c.save();c.translate(SX+st.X*.8,GY);c.transform(1,0,-st.r*.9,1-st.Y/300,0,0);c.translate(-SX,-GY);cape(c,T+st.r*10,bl);c.restore()}
 /* le buste cuit d'un seul tenant se plie à la taille : bas 1, la jupe et le bassin ; bas 0, le torse, qui passe dessus et s'arrête sous la ceinture */
-const COUPE=-183,moitie=(c,i,bas)=>{const b=i.cadre,k=i.height/b[3],y0=bas?COUPE-22:b[1],y1=bas?b[1]+b[3]:COUPE;c.drawImage(i,0,(y0-b[1])*k,i.width,(y1-y0)*k,b[0],y0,b[2],y1-y0)};
+const COUPE=-177,moitie=(c,i,bas)=>{const b=i.cadre,k=i.height/b[3],y0=bas?COUPE-14:b[1],y1=bas?b[1]+b[3]:COUPE;c.drawImage(i,0,(y0-b[1])*k,i.width,(y1-y0)*k,b[0],y0,b[2],y1-y0)};
 /* les coudes s'écartent du corps ; la main du fond à hauteur d'épaule : son coude part vers le dehors, presque à l'horizontale */
 const cote=(s,k)=>[s*lp(.6,1,k),lp(.8,-.1,k)],leve=(S,H)=>ez(cl((S[1]-H[1]-4)/20));
 /* main trop loin : l'épaule avance un peu, le bras ne s'allonge jamais */
