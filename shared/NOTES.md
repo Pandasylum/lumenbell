@@ -11,6 +11,7 @@ Version compressée le 29 novembre 2026 ; copie intégrale : `docs/archive/notes
 | Fichier | Contenu |
 |---|---|
 | `js/00-lb.js` | `const LB={}` ; `LB.FONT` (`display` : Alegreya SC, `body` : Alegreya Sans, piles de repli des canvas) ; `LB.coarse`, `LB.dpr` (plafond tactile `LB.DPR_COARSE_MAX`), `LB.$`, `LB.cacheLayer(w,h,draw,{k,y0,round})` |
+| `js/04-journal.js` | `LB.journal.note/liste/vide/texte` (clé `lb-journal`, 20 lignes) |
 | `js/04-store.js` | `LB.COMMON`, `LB.OLD_KEYS`, `LB.key(nom)`, `LB.store.get/set`, `LB.endSeen()`, `LB.setup({id, old, oldPrefix})` |
 | `js/08-lang.js` | `LB.LANGS` (EN, FR), `LB.lang.cur/init/set`, `LB._(en, fr)` |
 | `js/10-loop.js` | `LB.LOOP_T`, `LB.loop` (`add(fn)`, `remove(id)`, `hz`, `capped`) : l'unique `requestAnimationFrame` de la série ; au plus une image toutes les 10,5 ms quand l’écran mesure 100 Hz ou plus (60 par seconde à 120 Hz), fréquence native sinon ; chaque abonné calcule son dt (aucune logique par image) |
