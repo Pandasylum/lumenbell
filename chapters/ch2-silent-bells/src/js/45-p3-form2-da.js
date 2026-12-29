@@ -31,8 +31,8 @@ const JC=JONC({pc,tr,lg,piece,mettre,TX,G,rnd});   /* jonctions du Phare (44-p3-
 function eclatee(c,pose,med,t,tent,jonc){const noms=LISTE.map(l=>l[0]);const derriere=noms.filter(n=>pose[n]&&(pose[n].z??-1)<0),devant=noms.filter(n=>pose[n]&&(pose[n].z??-1)>=0);
   const lien=n=>{const q=pose[n];if(tent<=0||SOUCHE.has(n))return;SF.lien(c,n,q,med,tent,0,t)};   // le bras et le tour arrière (41-sans-fond.js)
   const une=n=>{une0(n);if(tent>0&&!SOUCHE.has(n)&&pose[n])SF.lien(c,n,pose[n],med,tent,1,t)};   // puis le tour avant, sur la pièce
-  const une0=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);mettre(c,PC.cageFace,pose[n])}else mettre(c,PC[P_[n][1]],pose[n])};
-  const socle=c0=>{const c1=c;c=c0;derriere.filter(n=>SOUCHE.has(n)).forEach(une);if(jonc)NV.ceinture2(c);c=c1};if(!(NV.flash2>0))NV.lot('souche',c,[...NV.clePose(pose,derriere.filter(n=>SOUCHE.has(n))),jonc?1:0],TX-260,110,540,G-78,socle);else socle(c);NV.sansJupe=true;derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});NV.sansJupe=false;
+  const une0=n=>{if(n==='cage'){mettre(c,PC.cageFond,pose[n]);mettre(c,PC.cageFace,pose[n])}else{if(n==='ancre'&&tent>0)RPR.ombrePiece(NV,c,n,pose[n]);mettre(c,PC[P_[n][1]],pose[n])}};
+  const socle=c0=>{const c1=c;c=c0;RPR.souche(NV,c,pose,derriere.filter(n=>SOUCHE.has(n)),mettre,PC,P_);if(jonc)NV.ceinture2(c);c=c1};if(!(NV.flash2>0))NV.lot('souche',c,[...NV.clePose(pose,derriere.filter(n=>SOUCHE.has(n))),jonc?1:0],TX-260,110,540,G-78,socle);else socle(c);NV.sansJupe=true;derriere.filter(n=>!SOUCHE.has(n)&&!(n==='tete'&&pose.tete.z===-2)).forEach(n=>{lien(n);une(n)});NV.sansJupe=false;
   if(med.dessin)med.dessin();else if(med.a!==0)sansFond(c,med.x,med.y,med.r,t,med.a??1,med.o??1);
   NV.sansJupe=false;if(tent>0&&devant.length){NV.sansJupe=true;devant.forEach(lien);NV.sansJupe=false;NV.jupe(c)}devant.forEach(une);if(pose.tete&&pose.tete.z===-2)une('tete')}
 const gestes=(t,list,amp,a)=>list.reduce((v,h)=>{const g=geste(t,h,amp,a);return Math.abs(g)>Math.abs(v)?g:v},0);
@@ -88,9 +88,9 @@ function etatLune(t){const T1=[IMP.x+6,IMP.y],P1=[T1[0]-Math.cos(2.95)*LUNE,T1[1
   if(t<4.65)return[[P2[0]+(t>4.1?Math.sin(t*70)*2:0),P2[1]],2.2];
   const k=eio(S01(t,4.65,.8));return arcL(P2,[520,130],orbiteL[0],2.2,orbiteL[1],k)}
 const dessinLune=t=>{const[g0,sh]=etatLune(t),g=[g0[0],g0[1]-(t>1.5&&t<3?SUR.leve(g0,sh,LUNE):0)],tete=[g[0]+Math.cos(sh)*LUNE,g[1]+Math.sin(sh)*LUNE];return{g,sh,q:frappe(tete[0],tete[1],sh-1.89,.52),tete}};
-function luneFx(c,t){if(t<.3||t>5.45)return;const D=dessinLune(t),g=gripPt(D.q),u=[Math.cos(D.sh),Math.sin(D.sh)],B=[MED.x-14,MED.y+22],P=[B,[B[0]-50,B[1]+70],[g[0]-u[0]*120,g[1]-u[1]*120],g];{const k=FDG.cote(g[0]);if(k!=null){P[1]=[B[0]+50*k,B[1]+70+40*(1+k)];if(k>-.8)P[2][1]+=60*(k+.8);P.cote=k}}ST.lunePts=P;
+function luneFx(c,t){if(t<.3||t>5.45)return;const D=dessinLune(t),g=gripPt(D.q),u=[Math.cos(D.sh),Math.sin(D.sh)],B=[MED.x-14,MED.y+22],P=[B,[B[0]-50,B[1]+70],/* il arrive par le travers de la verge, sous le jas : on le voit entrer dans ses tours */[g[0]-u[0]*34+(B[0]-g[0])*.3,g[1]-u[1]*34+(B[1]-g[1])*.1],g];{const k=FDG.cote(g[0]);if(k!=null){P[1]=[B[0]+50*k,B[1]+70+40*(1+k)];if(k>-.8)P[2][1]+=60*(k+.8);P.cote=k}}ST.lunePts=P;
    for(const h of[1.95,3.55])if(t>h-.2&&t<h+.02)for(const[r,al]of[[.07,.14],[.035,.28]]){c.save();c.globalAlpha=al*(SUR.sur(IMP.x)&&h<2?0:1);ancreDos(c,dessinLune(t-r).q);c.restore()}
-   chair(c,P,34,.55);gl(c,...D.tete,60,'170,245,255',.4);ancreDos(c,D.q);chair(c,[[g[0]+4,g[1]-4],[g[0]-24,g[1]-18],[g[0]-18,g[1]+28],[g[0]+16,g[1]+8]],16,.35);
+   chair(c,P,34,.44);gl(c,...D.tete,60,'170,245,255',.4);ancreDos(c,D.q);/* il serre la verge : trois tours qui passent derrière elle, le dernier plus fin */{const z=D.q[3]/1;for(const[o,w]of[[-23,25],[0,27],[22,20]]){const p=NV.tampon(),n=9;for(let i=0;i<n;i++){const f=i/(n-1)*2-1,a=(o+4*f+3*(1-f*f))*z,b=f*17*z;p[i*2]=g[0]+u[0]*a-u[1]*b;p[i*2+1]=g[1]+u[1]*a+u[0]*b}NV.tentacule(c,p,n,w*z,w*z*.96,{sansVent:1,rond:1,rond2:1})}}
    /* le fer racle le dôme : étincelles au point qui frotte */{dessinLune(t);const p=t>1.5&&t<3?SUR.leve.p:null;if(p){gl(c,p[0],p[1],34,'214,250,255',.8);for(let i=0;i<4;i++)sparks(c,p[0],p[1],((t*5+i*.25)%1),6,54,i%2?'#ffd9a0':'#bff6ff',70+i)}else if(!SUR.sur(IMP.x))sparks(c,IMP.x+8,IMP.y,(t-1.95)/.4,18,80,'#bff6ff',61)}sparks(c,IMP.x+8,IMP.y,(t-3.55)/.4,26,110,'#bff6ff',62)}
 
 /* ---------- Cloche piège et Tempête de cloches : ses pièces l'encerclent ---------- */
@@ -167,8 +167,8 @@ function gueule(c,t,r,a,jour){if(a<=0||r<3)return;SF.gouffre(c,t,r,a,IM_(),jour)
 /* le Gouffre, phase d'aspiration (temps de scène de la maquette : ouverture .4, aspiration de 1,4 à 4,92, cloches avalées à 2,5 / 3,5 / 4,75, la gueule claque à 5) */
 const GOUFFRE_B=[[1.5,2.5,110,90,1.9],[2.5,3.5,430,385,1.9],[3.4,4.75,925,345,4.2]];
 function gouffre(c,t,rt_){const M_=IM_(),ouv=eio(S01(t,.4,1.1))*(1-eio(S01(t,4.94,.34))),asp=S01(t,1.5,.5)*(1-S01(t,4.92,.09)),R_=34+104*ouv;
- if(ouv>0)for(let i=0;i<10;i++){const sg=i<5?-1:1,j=i%5,an=-1.15+j*.55,L_=(240+(j%2)*40)*ouv,bx=M_[0]+sg*R_*.7,by=M_[1]+30+j*14,onde=Math.sin(rt_*4+i)*26;
-  tentacule(c,[bx,by],[bx+sg*L_*.45,by+Math.sin(an)*L_*.3+onde],[bx+sg*L_*.8,by+Math.sin(an)*L_*.9-onde],[bx+sg*L_,by+Math.sin(an)*L_+onde],20-j*1.5,S01(ouv,.03,.09))}
+ if(ouv>0)for(let i=0;i<10;i++){const sg=i<5?-1:1,j=i%5,an=-1.15+j*.55,L_=(240+(j%2)*40)*ouv,ra=.1+j*.31,bx=M_[0]+sg*R_*.45*Math.cos(ra),by=M_[1]+R_*.45*Math.sin(ra),onde=Math.sin(rt_*4+i)*26;
+  /* leurs racines s'étagent autour de la gueule, qui les couvre : jamais toutes d'un point, en éventail */SF.tent(c,Object.assign([[bx,by],[bx+sg*L_*.45,by+Math.sin(an)*L_*.3+onde],[bx+sg*L_*.8,by+Math.sin(an)*L_*.9-onde],[bx+sg*L_,by+Math.sin(an)*L_+onde]],{libre:1}),20-j*1.5,S01(ouv,.03,.09),0,.12,false)}
  if(t<5)gueule(c,rt_,R_,t>4.9?S01(ouv,.02,.3):ouv>.14?Math.max(.85,ouv):0);
  const sp=(u,r0,a0)=>{const r=r0*Math.pow(1-u,1.35),a=a0+u*u*3.4;return[M_[0]+Math.cos(a)*r,M_[1]+Math.sin(a)*r*.78]};
  if(asp>0){for(let i=0;i<46;i++){const u=(rt_*(.55+R01(i,1)*.5)+R01(i,2))%1,r0=300+R01(i,3)*520,a0=R01(i,4)*TAU,p=[0,1,2,3].map(j=>sp(Math.max(0,u-j*.022),r0,a0));NV.souffle(c,p,`rgba(${i%5?'120,226,214':'236,255,250'},${asp*Math.min(1,u*2.5)*.75})`,(1-u)*(i%7?3:7.5)+.8);}

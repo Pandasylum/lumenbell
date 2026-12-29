@@ -19,12 +19,12 @@ NV.tentacule=(c,p,n,w0,w1,o={})=>{if(n<3||(o.al??1)<=0)return;RIP.racine(p,n);if
   for(let i=0;i<n;i++){const a=Math.max(0,i-1),b=Math.min(n-1,i+1),dx=p[b*2]-p[a*2],dy=p[b*2+1]-p[a*2+1],l=Math.hypot(dx,dy)||1,u=i/(n-1);N[i*2]=-dy/l;N[i*2+1]=dx/l;
     EP[i]=.5*lp(w0,w1,Math.pow(u,pw))*(1+(o.racine||0)*Math.pow(Math.max(0,1-u/.16),2))*(o.ep?o.ep(u):1);KL[i]=N[i*2]*-.55+N[i*2+1]*-.83}
   /* les touches de pinceau s'apaisent vers une reprise */for(let i=0;i<96;i++)TM[i]=TX_[i];if(o.file)for(let i=0;i<n;i++){const k=Math.min(1,i/7,(n-1-i)/7);if(k<1)for(const j of[0,3,5,7,11,15])TM[i+j]=lp(.5,TX_[i+j],Math.min(k,1))}
-  if(o.file)virage(p,n);else VI.fill(0);
+  if(o.file||o.serre)virage(p,n);else VI.fill(0);
   const g=c.globalAlpha;c.globalAlpha=g*(o.al??1);c.lineJoin='round';c.lineCap='round';
   const E=o.enc??Math.max(.7,Math.min(1.25,w0*.055));
   /* ventouses : la moitié dépasse de la silhouette, comme vues de côté */
   const vent=!o.sansVent&&w0>7,cs=o._cs||(o._cs=[]);let m=0;
-  if(vent){let d=0,next=o.vd||w0*.5;for(let i=1;i<n-1;i++){d+=Math.hypot(p[i*2]-p[i*2-2],p[i*2+1]-p[i*2-1]);if(d>=next){const e=EP[i],r=e*.40;if(r<1.1)break;const q=cs[m]||(cs[m]=[]);m++;q[0]=p[i*2]+N[i*2]*e*.9*v;q[1]=p[i*2+1]+N[i*2+1]*e*.9*v;q[2]=r;q[3]=Math.atan2(N[i*2+1]*v,N[i*2]*v);next=r*2.5;d=0}}
+  if(vent){let d=0,next=o.vd||w0*.5;for(let i=1;i<n-1;i++){const ax=p[i*2]-p[i*2-2],ay=p[i*2+1]-p[i*2-1],l=Math.hypot(ax,ay);d+=l;if(d>=next){const e=EP[i],r=e*.40;/* au creux d'un pli serré, les ventouses sont cachées : jamais entassées */if(v*(N[i*2+2]*ax+N[i*2+3]*ay-N[i*2-2]*ax-N[i*2-1]*ay)*-.5*e>.62*l*l)continue;if(r<1.1)break;const q=cs[m]||(cs[m]=[]);m++;q[0]=p[i*2]+N[i*2]*e*.9*v;q[1]=p[i*2+1]+N[i*2+1]*e*.9*v;q[2]=r;q[3]=Math.atan2(N[i*2+1]*v,N[i*2]*v);next=r*2.5;d=0}}
   }
   if(o.crocs){c.beginPath();for(let i=3;i<n-2;i+=3){const e=EP[i],s=-v,h=e*1.0+3.5,nx=N[i*2]*s,ny=N[i*2+1]*s,ax=N[i*2+1],ay=-N[i*2],bx=p[i*2]+nx*e*.8,by=p[i*2+1]+ny*e*.8,k=e*.42;
       c.moveTo(bx+ax*k,by+ay*k);c.quadraticCurveTo(bx+nx*h*.8+ax*k*.3,by+ny*h*.8+ay*k*.3,bx+nx*h-ax*h*.55,by+ny*h-ay*h*.55);c.quadraticCurveTo(bx+nx*h*.35-ax*k*.5,by+ny*h*.35-ay*k*.5,bx-ax*k,by-ay*k);c.closePath()}
@@ -40,9 +40,9 @@ NV.tentacule=(c,p,n,w0,w1,o={})=>{if(n<3||(o.al??1)<=0)return;RIP.racine(p,n);if
   if(w0>10){c.beginPath();cote(c,p,n,.2,.5);c.fillStyle=C.nuit;c.fill()}
   bord(p,n,i=>KL[i]*.62+.16+.24*TM[i+3],LA);bord(p,n,i=>KL[i]*.62-.16-.24*TM[i+11],LB_);forme(c,n);c.fillStyle=C.clair;c.fill();
   if(w0<6)return void(c.globalAlpha=g);
-  const k=Math.max(3,Math.ceil(n*.82));/* reflet posé au pinceau : il s'épaissit, se casse, repart */bord(p,k,i=>KL[i]*.72+.15*TM[i],LA);bord(p,k,i=>KL[i]*.72-.15*TM[i+7],LB_);forme(c,k);c.fillStyle=C.vif;c.fill();
+  const k=Math.max(3,Math.ceil(n*.82));/* reflet posé au pinceau : il s'épaissit, se casse, repart */const pl=i=>VI[i]*EP[i]>.55||VI[i]*EP[i]<-.55?0:.15;/* pas de reflet dans un pli */bord(p,k,i=>KL[i]*.72+pl(i)*TM[i],LA);bord(p,k,i=>KL[i]*.72-pl(i)*TM[i+7],LB_);forme(c,k);c.fillStyle=C.vif;c.fill();
   /* liseré : les bandes fines s'en passent */
-  if(w0>=10){c.beginPath();let f=1;for(let i=1;i<n-1;i++){const s=KL[i]>=0?1:-1;if(Math.abs(KL[i])<.25){f=1;continue}const x=p[i*2]+N[i*2]*EP[i]*.93*s,y=p[i*2+1]+N[i*2+1]*EP[i]*.93*s;f?c.moveTo(x,y):c.lineTo(x,y);f=0}c.lineJoin='bevel';c.lineCap='butt';c.strokeStyle=C.lis;c.globalAlpha=g*(o.al??1)*.75;c.lineWidth=Math.max(.7,w0*.05);c.stroke();c.globalAlpha=g*(o.al??1)}
+  if(w0>=10){c.beginPath();let f=1;for(let i=1;i<n-1;i++){const s=KL[i]>=0?1:-1;if(Math.abs(KL[i])<.25||Math.abs(VI[i]*EP[i])>.55){f=1;continue}const x=p[i*2]+N[i*2]*EP[i]*.93*s,y=p[i*2+1]+N[i*2+1]*EP[i]*.93*s;f?c.moveTo(x,y):c.lineTo(x,y);f=0}c.lineJoin='bevel';c.lineCap='butt';c.strokeStyle=C.lis;c.globalAlpha=g*(o.al??1)*.75;c.lineWidth=Math.max(.7,w0*.05);c.stroke();c.globalAlpha=g*(o.al??1)}
   if(vent&&m){c.beginPath();for(let j=0;j<m;j++){const[x,y,r,a]=cs[j];c.moveTo(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62);c.ellipse(x,y,r*.62,r,a,0,TAU)}c.fillStyle=C.vent;c.fill();
     c.beginPath();for(let j=0;j<m;j++){const[x,y,r,a]=cs[j],q=x+Math.cos(a)*r*.12,z=y+Math.sin(a)*r*.12;c.moveTo(q+Math.cos(a)*r*.34,z+Math.sin(a)*r*.34);c.ellipse(q,z,r*.34,r*.58,a,0,TAU)}c.fillStyle=C.ventO;c.fill()}
   c.globalAlpha=g};

@@ -59,10 +59,9 @@ NV.fouetPose=(t,t0,ti,imp,out)=>{const base=poseRepos(t,R1),h=NV.courbe(HAUT,NB,
     const rec=t>ti?Math.sin((t-ti)*26-u*5)*7*Math.exp(-(t-ti)*7)*Math.sin(PI*u):0;o[i*2]=lp(x,base[i*2],k3);o[i*2+1]=lp(y+rec,base[i*2+1],k3)}return o};
 /* bras libre de droite : il cherche l'ancre, lentement */
 const brasDroit=(c,t)=>{const E=NV.eveil;if(E<.1)return;const p=NV.pousse(TX+48,G-172*(1+.24*NV.leve),-.35,150*E,26,u=>-1.5*Math.sin(u*3.4)+(u>.5?(u-.5)*17:0)+.7*Math.sin(t*1.25-u*4)*u*1.4);NV.tentacule(c,p,26,20*lp(.5,1,E),.8,{v:1,pw:1.15})};
-/* clous fixes : ils ne tournent pas ; trois par point de blessure. Ils virent à l'or juste avant que le contre frappe là */
+/* points de blessure : le métal chauffe là, juste avant que le contre frappe. Aucune boule posée (« les petites billes en métal rendent bizarre », Kevin, 29 déc. 2026) */
 const CL={bas:[[-84,-34],[-58,-28],[-30,-25]],mi:[[-54,-199],[-33,-205],[-10,-208]],haut:[[-34,-334],[-17,-338],[0,-340],[17,-338],[34,-334]]},OU={spike:'bas',kwave:'bas',tide:'bas',whip:'mi',chunk:'mi',night:'haut',morse:'haut',dazzle:'haut'};
-const clou=NV.memo(()=>cuire(-9,-9,18,18,c=>{const f=(r,col,dx=0,dy=0)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){const a=PI/8+i*PI/4;c.lineTo(dx+Math.cos(a)*r,dy+Math.sin(a)*r)}c.closePath();c.fill()};f(6.7,LAI.encre);f(5.8,LAI.ombre);f(5,LAI.base,-.5,-.5);f(3.6,LAI.clair,-.9,-1);f(1.8,LAI.vif,-1.3,-1.6)},3));
-function clous(c,t,s,q){const b=clou(),z=OU[s.ripSp],k=s.riposte?S01(t,s.riposte-.5,.42)*(1-S01(t,s.riposte+.06,.55)):0;for(const n of['bas','mi']){for(let i=0;i<CL[n].length;i++){const[x,y]=CL[n][i];if(n==='mi'&&!i)continue;const X=TX+x+(n==='mi'?q*1.1:0);c.drawImage(b.e,X+b.ox,G+y+b.oy,b.w,b.h);if(z===n&&k>0){lueur(c,X,G+y,26*k+8,'255,214,120',.95*k);PHC.joue()||eclat(c,X,G+y,20*k,'#fff6d2',.2+i)}}}
+function clous(c,t,s,q){const z=OU[s.ripSp],k=s.riposte?S01(t,s.riposte-.5,.42)*(1-S01(t,s.riposte+.06,.55)):0;for(const n of['bas','mi']){for(let i=0;i<CL[n].length;i++){const[x,y]=CL[n][i];if(n==='mi'&&!i)continue;const X=TX+x+(n==='mi'?q*1.1:0);if(z===n&&k>0){lueur(c,X,G+y,26*k+8,'255,214,120',.95*k);PHC.joue()||eclat(c,X,G+y,20*k,'#fff6d2',.2+i)}}}
   if(z==='haut'&&k>0)for(const[x,y]of CL.haut){lueur(c,TX+x,G+y+2,24*k+6,'255,214,120',.9*k);PHC.joue()||eclat(c,TX+x,G+y+2,17*k,'#fff6d2',x)}}
 /* runes gravées de la cloche de tête : elles glissent autour quand le haut pivote */
 const RU=[...ANCIEN.o.GLY,...ANCIEN.o.GLY];
@@ -145,16 +144,17 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.th
   lambeau(c,t);
   /* étage du haut déboîté : le haut du fût part avec lui */const hausse=zq==='mi'&&Math.abs(kd)>.02,suit=zq==='mi'?28*kd:0;
   /* pieds, bras, harpon, ancre, fût et premier étage ne bougent pas : un seul calque */
-  const ann=(c,n)=>{if(pose[n])NV.mettre(c,{nom:'anneau'},pose[n])},etages=(id,N,y,h)=>NV.lot(id,c,NV.clePose(pose,N),TX-155,y,310,h,c=>{if(id==='mi'){mt(c,pose,'t1','t1f');mt(c,pose,'t2','t2d')}else mt(c,pose,...(id==='bas'?['t1','t1d']:['t2','t2f']));for(const n of N)if(n[0]==='r')ann(c,n)});
+  const ann=(c,n)=>{if(pose[n])NV.mettre(c,{nom:'anneau'},pose[n])},etages=(id,N,y,h)=>NV.lot(id,c,NV.clePose(pose,N),TX-155,y,310,h,c=>{/* l'ombre de la cloche du dessus sur l'anneau qu'elle coiffe */if(id!=='bas')RPR.coiffeP(c,pose,id==='mi'?'t1':'t2');if(id==='mi'){mt(c,pose,'t1','t1f');mt(c,pose,'t2','t2d')}else mt(c,pose,...(id==='bas'?['t1','t1d']:['t2','t2f']));RPR.assis(c,pose[{bas:'rL0',mi:'rL2',hauts:'rR1'}[id]]);for(const n of N)if(n[0]==='r')ann(c,n)});
   NV.lot('pieds',c,NV.clePose(pose,AR),TX-250,60,570,G-28,c=>{for(const n of AR){const pl=n==='ancre'&&pose.ancre&&Math.abs(pose.ancre.y-G+104)<30;if(pl){c.save();c.beginPath();c.rect(TX-100,-200,500,G+203);c.clip()}mt(c,pose,n,n==='piedL'?'pied':n);if(pl)c.restore();if(n==='ancre'&&pose.ancre)V.assise(c,pose.ancre)}});
   
   NV.lot('socle',c,[...NV.clePose(pose,['piedR','t0']),lv*300,hausse?1:0],TX-160,G-290,350,330,c=>{mt(c,pose,'piedR','pied');
-  if(lv){c.save();c.translate(0,G);c.scale(1,1+lv);c.translate(0,-G)}if(hausse){c.save();c.beginPath();c.rect(TX-90,G-218,180,240);c.clip()}fut(c);if(hausse)c.restore();if(lv)c.restore();mt(c,pose,'t0','t0f')});etages('bas',['t1','rL0','rL1'],G-160,120);
+  if(lv){c.save();c.translate(0,G);c.scale(1,1+lv);c.translate(0,-G)}if(hausse){c.save();c.beginPath();c.rect(TX-90,G-218,180,240);c.clip()}fut(c);if(hausse)c.restore();if(lv)c.restore();RPR.semelle(c,pose.t0);mt(c,pose,'t0','t0f')});etages('bas',['t1','rL0','rL1'],G-160,120);
   const et=(n)=>{if(pose[n])vifEtage(c,pose[n],n,t,lum*RPR.allum(n))},an=(n,k)=>{const q=pose[n];if(!q)return;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx*.5,q.sy*1.25);rivets(c,0,60,-.12,14,ROT[k](t)*1.5+1,2.7);c.restore()};
   et('t0');an('rL0','t1');an('rL1','t0');brasDroit(c,t);etages('mi',['t1','t2','rL2','rR0'],G-250,190);et('t1');an('rL2','t2');an('rR0','t1');c.save();c.translate(suit*1.07,suit*-.5);if(NV.eveil<1||!PHC.gauche(c,t,s,V)&&!PHG.gauche(c,t))NV.brasGauche(c,t,s,V);c.restore();etages('hauts',['t2','rR1','rR2'],G-310,190);et('t2');an('rR1','t0');an('rR2','t2');
   /* les brèches des étages sont dans la fonte : le bras qui serre passe devant */RIP.plaiesPh(c,pose,1);PHG.monte(c,LQ);helice(c,t,true,dx);
   /* les deux bras serrent la tour : épaule boulonnée sur la fonte ; la main gauche tient le harpon, la droite s'appuie au quai */
   if(zq!=='haut')remet(c,t,cu,kd,zq);/* sa racine sort de derrière l'épaule ou le coude */
+  /* l'épaule pèse sur la tour : son ombre d'abord */for(const n of['brasLH','brasRH'])if(pose[n])RPR.ombrePiece(NV,c,n,pose[n]);
   mt(c,pose,'brasLH');mt(c,pose,'brasLB');
   NV.lot('poing',c,NV.clePose(pose,['brasRH','poing']),TX+30,G-225,220,250,c=>{mt(c,pose,'brasRH');mt(c,pose,'poing')});clous(c,t,s,suit);
   plateau(c,dx,th);
@@ -177,7 +177,7 @@ NV.tour=(c,t,s,V)=>{const{pose,LQ,nuit,bas}=V,lum=(1-nuit)*(1-bas);NV.tT=t;NV.th
   if(NV.flash>0)for(const n of['ancre','piedL','brasLH','brasLB','harpon','t0','t1','t2','brasRH','poing','cage','tete'])if(pose[n])NV.blanc(c,n==='piedL'?'pied':n==='cage'?'cageFace':/^t\d/.test(n)?n+'f':n,pose[n],.42*NV.flash);NV.flash=0};
 /* contre de l'anneau, voir sorts.js */NV.ROT=ROT;NV.lambeau=lambeau;
 /* ce que le combat dessine sur chaque pièce, prêté aux cinématiques (40-phare-matiere.js) */
-{const K_={TX,G,ROT,vifEtage,vifTete,plateau,griffes,crochet,rivets,fut,clouP:(c,n)=>{const b=clou();for(const[x,y]of CL[n])c.drawImage(b.e,TX+x+b.ox,G+y+b.oy,b.w,b.h)}};NV.vifP=(c,p,q)=>RPR.matP(K_,NV,c,p,q);NV.futP=(c,n,q)=>RPR.fut(K_,c,n,q);NV.consP=(c,d)=>RPR.consP(NV,c,d);NV.griffP=(c,g,q)=>griffes(c,g,q,NV.thT||0);NV.rouesP=(c,p,q)=>RPR.rouesP(K_,NV,c,p,q)}
+{const K_={TX,G,ROT,vifEtage,vifTete,plateau,griffes,crochet,rivets,fut};NV.vifP=(c,p,q)=>RPR.matP(K_,NV,c,p,q);NV.futP=(c,n,q)=>RPR.fut(K_,c,n,q);NV.consP=(c,d)=>RPR.consP(NV,c,d);NV.griffP=(c,g,q)=>griffes(c,g,q,NV.thT||0);NV.rouesP=(c,p,q)=>RPR.rouesP(K_,NV,c,p,q)}
 
 /* forme II : la chaîne s'arrête à la jambe (l'ancre vole avec la ronde) */
 NV.ceinture2=c=>{ceinture(c,null);chaine(c,[[689,G-19],[740,G-2],[790,G-6],[828,G-30]],10,7)};NV.NB=NB;

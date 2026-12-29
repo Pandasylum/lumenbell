@@ -75,9 +75,7 @@ const CHUTE=(()=>{const o={},v={  /* [x, y au repos, angle, instant] ; tout rest
  for(const k in v){const [x,y,r,ft]=v[k],q=P_[k][3];o[k]={x,y,r,sx:q.sx*(k==='tete'?.95:1),sy:q.sy*(k==='tete'?.95:1),ft}}
  o.ancre.sx=o.ancre.sy=.6;return o})();
 function fele(c,q,k){if(k<=0)return;c.save();c.translate(q.x,q.y);c.rotate(q.r);c.scale(q.sx,q.sy);c.translate(0,30);
-  const pts=[[2,-80],[10,-68],[22,-58],[16,-44],[30,-34],[24,-18],[36,-4]];let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-  let rest=L*k;const chemin=()=>{let r=rest;c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length&&r>0;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]),f=Math.min(1,r/d);c.lineTo(lp(pts[i-1][0],pts[i][0],f),lp(pts[i-1][1],pts[i][1],f));r-=d}};
-  c.lineJoin='miter';chemin();c.strokeStyle='#050208';c.lineWidth=5.4;c.stroke();c.translate(2.8,0);chemin();c.strokeStyle='rgba(230,255,244,.95)';c.lineWidth=1.5;c.stroke();c.restore()}
+  const P=LB.fx.casse([[3,-80],[10,-66],[15,-50],[23,-34],[27,-18],[34,-4]],6,2.4,17),n=Math.max(2,Math.ceil(P.length*k));LB.fx.fente(c,P.slice(0,n),(i,u)=>3.4*(1-u*.82),['#050208','#3b1c22','#c98a66'],17,1);c.restore()}
 function brisure(c,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.translate(TX,G-222);pc(c,'M-40 10L-34 -16L-25 -2L-17 -30L-8 -6L2 -14L8 2L19 -24L25 -4L35 -12L40 10Q0 -4 -40 10Z','#2a1a1c',[['M-40 10L-34 -16L-30 6Z','rgba(255,174,122,.4)'],['M-17 -30L-8 -6L-14 4Z','rgba(176,244,220,.35)']],6);c.restore()}
 /* l'Ancien à terre : pièces du combat posées au sol, assombries par le contre-jour */
 function decombres(c){const e=document.createElement('canvas');e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);

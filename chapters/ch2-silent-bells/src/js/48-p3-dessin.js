@@ -12,9 +12,9 @@ const G=424,TX=686,RAD=PI/180;
 /* trait : fin et teinté dans la matière, comme la nouvelle Voix (jamais un cerne noir épais) */
 const ENC='#160a16',KE=.4;
 /* les tons sont ceux de l'Ancien de Rouille (ANCIEN : BR près, BL loin, FE fer) : le Phare est fait de lui */
-const BRZ={encre:'#1b0e19',base:'#7c3d35',nuit:'#1b0e19',ombre:'#45222c',clair:'#964b39',vif:'#c27852',froid:'#4a3444',refl:'#5b4a58',lis:'#dda47c'};
+const BRZ={encre:'#1b0e19',base:'#743a34',nuit:'#1b0e19',ombre:'#45222c',clair:'#8a4637',vif:'#b26a4c',froid:'#4a3444',refl:'#5b4a58',lis:'#d39a74'};
 const BRF={encre:'#170d19',base:'#50282e',nuit:'#170d19',ombre:'#2d1826',clair:'#743c34',vif:'#9b5b45',froid:'#2c2236',refl:'#3d3a4c',lis:'#b98263'};
-const LAI={encre:'#1b0e19',base:'#964b39',nuit:'#391c28',ombre:'#673131',clair:'#c27852',vif:'#dda47c',froid:'#5a3a40',refl:'#7a5a58',lis:'#dda47c'};
+const LAI={encre:'#1b0e19',base:'#8a4637',nuit:'#391c28',ombre:'#5e2d2f',clair:'#b26a4c',vif:'#d39a74',froid:'#5a3a40',refl:'#7a5a58',lis:'#d39a74'};
 const FER={encre:'#130f1b',base:'#544a63',nuit:'#1a1526',ombre:'#332b45',clair:'#675e76',vif:'#9c92a6',froid:'#322c44',refl:'#4e5a70',lis:'#ddd3dd'};
 const VDG='#4f9384',VDC='#86ccb6';
 /* bandes de ton d'un corps tourné, en degrés depuis la face ; l = angle de la lumière (elle tourne avec la pièce) ; un reflet de mer remonte du côté de l'ombre */
