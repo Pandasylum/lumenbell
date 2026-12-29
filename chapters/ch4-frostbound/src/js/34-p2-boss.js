@@ -8,7 +8,7 @@ const HM={w:190,h:240,ox:85,oy:190};
 const HELM=P2('M31 5Q38 -18 34 -41Q27 -67 3 -74Q-21 -78 -36 -60Q-45 -46 -45 -28L-42 -7L-30 9L-19 18L-8 9Q10 3 31 5Z');
 const TOP=P2('M-45 -34L-25 -24L-17 -24L16 -40L18 -29L-4 -18L-13 -13L-15 8L-20 12L-25 7L-26 -13L-44 -22Z');
 const REGARD=[[[-42,-29],[-28,-22],[-29,-19.4],[-39,-24]],[[-12,-22],[13,-34],[9,-28.4],[-9,-19.4]]];
-const SW={w:378,h:80,ox:94,oy:40},SW_L=240,PRISE=[17,45],UA=78,FA=68,SHN=[-70,-252],SHF=[44,-252],COU=[-8,-280],PIED=[[-66,-14],[48,-14]];   /* chevilles, prises dans la glace : avant, arrière */
+const SW={w:404,h:80,ox:120,oy:40},SW_L=240,PRISE=[17,61],UA=78,FA=68,SHN=[-70,-252],SHF=[44,-252],COU=[-8,-280],PIED=[[-66,-14],[48,-14]];   /* chevilles, prises dans la glace : avant, arrière */
 /* plaque d'acier : la tôle forgée commune (LB.forge), puis ce que le combat et le gel lui ont fait : des rayures courtes, du givre resté dans l'ombre du bas */
 const FO=LB.forge(T);
 function plaque(c,d,bb,v,o){o=o||{};const p=typeof d==='string'?P2(d):d,m=Math.min(bb[2],bb[3]);v=v==null?.5:v;FO.piece(c,p,bb,v,{r:'acier',w:m*.1,n:5,ar:o.far?.8:1,...o});
@@ -113,7 +113,7 @@ const epauliere=(mir,nu)=>LB.cacheLayer(PB.w,PB.h,c=>{c.translate(mir?-PB.xl:-PB
   modele(c,mir?-14:-122,-300,mir?-128:6,-190,mir?.9:.7,'M-98 -262Q-92 -292 -58 -299Q-20 -302 -4 -264L0 -217L-9 -166Q-56 -145 -116 -166L-124 -193L-112 -240Z');
   if(!nu)pend(c,DENTS.map(q=>[q[0],q[1]+4,q[2]]))},{k:kB()});
 /* le coude : une coque forgée assise sur l'articulation, plus large que les deux tôles qui y entrent ; x vers la pointe du coude. Une arête, un pan au jour, un pan à l'ombre, un bord battu tout autour */
-function coude(o,v){return LB.cacheLayer(60,60,c=>{c.translate(30,30);const sx=o.far?-1:1,C='M-13 -12.500Q-6 -18.500 4 -18Q14.500 -14 19.500 0Q14.500 14 4 18Q-6 18.500 -13 12.500Q-17 0 -13 -12.500Z';
+function coude(o,v){return LB.cacheLayer(60,60,c=>{c.translate(30,30);c.scale(.82,.8);const sx=o.far?-1:1,C='M-13 -12.500Q-6 -18.500 4 -18Q14.500 -14 19.500 0Q14.500 14 4 18Q-6 18.500 -13 12.500Q-17 0 -13 -12.500Z';
   c.save();c.translate(-.6,1.2);c.fillStyle=T('acier',0,.6);c.lineWidth=2;c.strokeStyle=T('acier',.02,.6);c.fill(P2(C));c.stroke(P2(C));c.restore();plaque(c,C,[-17,-19,37,38],v,{...o,sx,ar:0,an:0,w:2.2,n:6});
   c.save();c.clip(P2(C));poly(c,[[-18,-2],[-6,-13],[5,-14.500],[13,-10],[19.500,0],[4,-.6]],T('acier',cl(v+(o.far?.1:.2)),.8));poly(c,[[-18,2],[4,-.6],[19.500,0],[12,10],[4,14.500],[-7,13]],T('acier',Math.max(0,v-.2),.75));poly(c,[[4,-.6],[19.500,0],[13,-10],[8,-12.600]],T('acier',cl(v+(o.far?.2:.34)),.8));ombre(c,[[-20,10],[-6,14],[5,15.500],[14,10],[22,0],[22,22],[-20,22]],.36);c.restore();
   brise(c,[[-9,-14.500],[3,-16],[12,-11.500],[17,-3]],T('acier',o.far?.66:.98,.85),1.2);brise(c,[[-7,-1],[5,-.7],[18,0]],T('acier',o.far?.6:.92,.8),1);clous(c,[[-8,0]],o.far?.36:.46,1.900)},{k:kB()})}
@@ -187,10 +187,10 @@ const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=(v,a
   for(let i=0;i<9;i++){const x=24+20*i+9*h(i,11),y=(h(i,12)-.5)*20,l=5+9*h(i,13);brise(c,[[x,y],[x+l,y+l*.5]],A(.06,.7),.9);brise(c,[[x+.4,y+1],[x+l+.4,y+l*.5+1]],A(.86,.5),.7)}
   /* le givre pris au talon */givre(c,[[12,-13],[40,-11],[70,-12]],71,6);givre(c,[[14,2],[44,3],[84,2.500]],72,4);givre(c,[[100,-9],[150,-8]],73,5);c.restore();
   for(let i=2;i<N-1;i++)if(h(i,21)>.68)brise(c,[H[i],[lp(H[i][0],H[i+1][0],.7),lp(H[i][1],H[i+1][1],.7)]],A(.9),1.1);
-  /* fusée gainée de cuir gelé */poly(c,[[-62,-5.6],[11,-5.6],[11,5.6],[-62,5.6]],T('bois',.08));for(let x=-60;x<8;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.36),2);brise(c,[[x,-5],[x+1.6,-1]],T('bois',.7),1.2)}
+  /* fusée gainée de cuir gelé */poly(c,[[-89,-5.6],[11,-5.6],[11,5.6],[-89,5.6]],T('bois',.34));for(let x=-89;x<8;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.06),1.6);brise(c,[[x,-5],[x+2.2,0]],T('bois',.8),1.5)}
   /* la garde : une barre forgée, deux quillons tombants qui finissent en pointe, l'écusson au milieu */
   plaque(c,'M-1 -10L3 -26L10 -36L30 -39L20 -30L15 -20L16 0L15 20L20 30L30 39L10 36L3 26L-1 10Z',[-1,-39,31,78],.5,{w:3});plaque(c,'M-3 -11L12 -13L24 0L12 13L-3 11Z',[-3,-13,27,26],.56,{w:3});clous(c,[[6,0]],.44,2.6);clous(c,[[9,-26],[9,26]],.4,1.8);
-  c.save();c.translate(-71,0);c.rotate(-Math.PI/2);pommeau(c);c.restore()},{k:kB()});
+  c.save();c.translate(-98,0);c.rotate(-Math.PI/2);pommeau(c);c.restore()},{k:kB()});
 /* la glace qui prend la lame : une seule gaine. Elle naît de l'acier en langues de givre, épouse les deux fils, s'épaissit et finit en une pointe taillée. x0 : où elle commence ; X : où est la pointe ; z : sa force ; g : le tirage */
 const GL_={estoc:[96,268,.8,3],taille:[52,272,1,7],grand:[44,286,1.35,11]},GC=[330,96,10,48];
 const gaine=(x0,X,z,g)=>LB.cacheLayer(GC[0],GC[1],c=>{c.translate(GC[2],GC[3]);const h=(i,k)=>{const x=Math.sin(i*127.1+(k+g)*311.7)*43758.5453;return x-Math.floor(x)},I=(v,a)=>T('glace',cl(v),a),xs=196,larg=x=>{const e=z*(.8+4.6*Math.pow(cl((x-x0)/(xs-x0)),1.2)),W=u=>lameL(u)+e;return x<xs?W(x):W(xs)*Math.pow(1-(x-xs)/(X-xs),.82)};
@@ -224,7 +224,7 @@ const cape=(c,TT,bl,att)=>{const at=att||(q=>q);const s=k=>Math.sin(TT*.8+k)*3,n
     le(c,pa,[lp(pa[0],A,.6),lp(pa[1],L[i],.42)],[A,L[i]],pb,[lp(pb[0],Bq,.6),lp(pb[1],L[i+1],.42)],[Bq,L[i+1]],TONS_LE[i],i)}c.restore()};
 const casque=()=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c)},{k:kB()});
 /* ---------- poses : H main sur la fusée, A angle de la lame, c penché du heaume ---------- */
-const PO={rest:{H:[-26,-170],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:[-96,-222],A:2.57,c:-.08},lowB:{H:[-78,-142],A:2.72,c:-.1},low:{H:[-92,-130],A:2.6,c:-.12},
+const PO={rest:{H:[-26,-165],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:[-96,-222],A:2.57,c:-.08},lowB:{H:[-78,-142],A:2.72,c:-.1},low:{H:[-92,-130],A:2.6,c:-.12},
   over:{H:[-28,-258],A:-.62,c:.07},slam:{H:[-90,-186],A:2.73,c:-.08},perce:{H:[-184,-126],A:2.72,c:-.2},lift:{H:[-26,-238],A:1.57,c:.04},stab:{H:[-20,-172],A:1.57,c:-.07},aim:{H:[-58,-206],A:2.22,c:-.05},salute:{H:[-36,-238],A:-1.57,c:.05},
   pese:{H:[-92,-194],A:2.64,c:-.07},pese2:{H:[-94,-180],A:2.77,c:-.11},cede:{H:[-74,-206],A:2.36,c:.03},retombe:{H:[-86,-150],A:2.62,c:-.07},   /* la grande taille appuie sur le dôme, sa glace éclate, la lame retombe */
   cmd:{H:[-52,-232],A:-1.95,c:-.04},recoil:{H:[-50,-206],A:1.9,c:.14},bowed:{H:[-20,-190],A:1.57,c:.24},wake:{H:[-20,-190],A:1.57,c:-.05},wrench:{H:[-30,-262],A:1.62,c:.02}};
@@ -258,8 +258,8 @@ function plie(S,H,a,b,V){const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy)||1,
 function os(c,i,l,L,a,b){c.save();c.translate(a[0],a[1]);c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));c.scale(Math.max(.35,Math.hypot(b[0]-a[0],b[1]-a[1])/l),1);membre(c,i,L,[0,0],0);c.restore()}
 function cubitiere(c,i,S,E,M,k){const a1=Math.atan2(S[1]-E[1],S[0]-E[0]),a2=Math.atan2(M[1]-E[1],M[0]-E[0]);let b=(a1+a2)/2;if(Math.abs(a1-a2)>Math.PI)b+=Math.PI;const q=Math.max(.5,k),pli=(a,d,f)=>{c.save();c.translate(E[0],E[1]);c.rotate(a);c.translate(d,0);f();c.restore()};
   /* la maille, seulement au creux du pli ; une lame sur chaque tôle, puis la coque par-dessus les trois : bras et avant-bras entrent dedans */
-  let th=Math.abs(a1-a2);if(th>Math.PI)th=TAU-th;const pl=cl((2.75-th)/.8),lame=a=>pli(a+Math.PI,-15*q,()=>{if(Math.cos(a)>0)c.scale(1,-1);c.drawImage(i.lame,-8,-20,30,40)});if(pl>0)pli(b,5+4*pl,()=>{c.scale(.4+.4*pl,.36+.24*pl);c.drawImage(i.mail,-22,-30,44,60)});lame(a2);lame(a1);
-  let d=a1-b;d=Math.atan2(Math.sin(d),Math.cos(d));/* tendu, la coque reste assise au milieu ; plié, elle avance sur la pointe */pli(b+Math.PI,2+3*pl,()=>{c.scale(q,1);c.drawImage(i,-30,-30,60,60)})}
+  let th=Math.abs(a1-a2);if(th>Math.PI)th=TAU-th;const pl=cl((2.75-th)/.8),lame=a=>pli(a+Math.PI,-13*q,()=>{if(Math.cos(a)>0)c.scale(1,-1);c.drawImage(i.lame,-8,-20,30,40)});if(pl>0)pli(b,5+4*pl,()=>{c.scale(.4+.4*pl,.36+.24*pl);c.drawImage(i.mail,-22,-30,44,60)});lame(a2);lame(a1);
+  let d=a1-b;d=Math.atan2(Math.sin(d),Math.cos(d));/* tendu, la coque reste assise au milieu ; plié, elle avance sur la pointe */pli(b+Math.PI,1.5*pl,()=>{c.scale(q,1);c.drawImage(i,-30,-30,60,60)})}
 function brasA(c,L,S,H,V,A){if(A!=null)H=poignet(plie(S,H,UA,FA,V).E,H,A);const {E,M,k}=plie(S,H,UA,FA,V);os(c,L.upper,UA,UA+28,S,E);os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,k);return E}
 /* l'épaulière suit le bras : de combien elle tourne sur l'épaule S pour que son bord regarde le coude E ; r : la bascule du buste */
 const suitBras=(E,S,r,far)=>{let a=Math.atan2(E[1]-S[1],E[0]-S[0]);if(a<-1.57)a+=TAU;if(far){const x=a-r-1.57;/* coude levé vers le dehors : toute la coque pivote avec lui */return x<-1.1?Math.max(-1.12,-.35+(x+1.1)*1.9):Math.max(-.35,Math.min(.5,x*.5))}const x=a-r-1.75;return x<-1.1?Math.max(-.85,-.5+(x+1.1)*1.75):Math.max(-.5,Math.min(.72,x*.5))};
