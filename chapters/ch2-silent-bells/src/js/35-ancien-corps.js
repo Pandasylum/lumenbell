@@ -176,16 +176,18 @@ const gantelet=(c,L,T,s)=>{   /* avant-bras : coude en 0, main vers +y */
   /* bourrelet du poignet */
   vol(c,'M-38 76Q0 92 38 76L40 90Q0 107 -40 90Z',T,L,{m:22,ct:3.4});for(const[x,y]of[[-29,88],[-11,93.6],[10,93.8],[29,88.6]])rivet(c,x,y,2.8,T);
   c.restore();disque(c,s*21,T,L)};
+/* la tranche d'une tôle arrachée : une épaisseur de cuivre à l'ombre, son arête au jour, jamais un liseré clair en zigzag (Kevin, 29 déc. 2026) */
+const tranche=(c,d,T)=>{tr(c,d,ENCRE,4.4);tr(c,d,T[1],3);c.save();c.translate(-.5,-.7);tr(c,d,T[3],1.2);c.restore()};
 /* gantelet perdu : l'os de fer, deux pistons, un reste de tôle déchirée au coude et le bourrelet du poignet */
 const ganteletB=(c,L,T)=>{
   vol(c,'M-8 4H8V84H-8Z',FE,L,{ct:3});piston(c,-15,10,84,11,L);piston(c,15,10,84,11,L);
   c.save();const g=c.createLinearGradient(0,20,0,80);g.addColorStop(0,'rgba(40,200,232,0)');g.addColorStop(.5,'rgba(60,214,240,.42)');g.addColorStop(1,'rgba(40,200,232,0)');c.globalCompositeOperation='source-atop';c.fillStyle=g;c.fillRect(-8,14,16,70);c.restore();
   for(const y of[34,58]){vol(c,`M-21 ${y}H21V${y+7}H-21Z`,FE,L,{ct:2.6});rivet(c,-15,y+3.5,1.8,FE);rivet(c,15,y+3.5,1.8,FE)}
   /* tôle restée au coude, bord retourné */
-  vol(c,'M-17 14C-18 24 -20 32 -23 40L-15 34L-12 44L-5 32L1 38L7 28L13 36L16 27L20 30C18 24 17 18 17 14Q0 6 -17 14Z',T,L,{m:24,ct:3.2});
-  tr(c,'M-23 40L-15 34L-12 44L-5 32L1 38L7 28L13 36L16 27L20 30',ENCRE,2.4);tr(c,'M-22.4 38.4L-15 32.6L-12 42L-5 30.6L1 36.4L7 26.6L13 34.4L16 25.6L19.4 28.6',T[5]||T[4],1.2);rivet(c,-9,22,2.3,T);
+  vol(c,'M-17 14C-18 24 -20 32 -22 44L-17 46L-14 39L-8 38L-5 29L2 27L6 31L8 40L13 41L15 32L20 29C18 24 17 18 17 14Q0 6 -17 14Z',T,L,{m:24,ct:3.2});
+  tranche(c,'M-22 44L-17 46L-14 39L-8 38L-5 29L2 27L6 31L8 40L13 41L15 32L20 29',T);rivet(c,-9,22,2.3,T);
   vol(c,'M-38 76Q0 92 38 76L40 90Q0 107 -40 90Z',T,L,{m:22,ct:3.4});for(const[x,y]of[[-29,88],[-11,93.6],[10,93.8]])rivet(c,x,y,2.8,T);
-  vol(c,'M-34 79L-30 66L-25 72L-20 62L-15 82Z',T,L,{m:12,ct:2.8});tr(c,'M-34 79L-30 66L-25 72L-20 62L-15 82',ENCRE,1.8);
+  vol(c,'M-34 79L-31 66L-26 64L-23 70L-17 72L-15 82Z',T,L,{m:12,ct:2.8});tr(c,'M-34 79L-31 66L-26 64L-23 70L-17 72L-15 82',ENCRE,1.8);
   disque(c,21,T,L)};
 /* cage du torse : la tôle est arrachée plus loin, les trois barreaux tiennent, tordus, rivetés au bord (le Phare les reprend autour de sa lanterne) */
 const barreauxB=c=>{['M-34 -57Q-46 -14 -37 8Q-30 28 -33 57','M-5 -61Q-15 -22 -6 2Q4 24 -2 60','M24 -59Q17 -16 25 6Q34 28 29 55'].forEach(d=>{tr(c,d,ENCRE,7.6);tr(c,d,BR[1],6.4);c.save();c.translate(-1.6,0);tr(c,d,'rgba(130,240,255,.75)',1.3);c.restore();c.save();c.translate(1.9,0);tr(c,d,'rgba(120,236,255,.45)',1);c.restore()});
@@ -393,7 +395,7 @@ Object.assign(PIECES,{
     sous(c,[-60,-100,120,120],c=>{pol(c,[[-17,-66],[17,-66],[25,-30],[32,-6],[18,0],[-14,1],[-29,-5],[-24,-30]],'#0c0610');fond(c,-6,-30,40,.7);piston(c,-9,-62,-2,13,L);piston(c,8,-62,-2,13,L);tuyau(c,'M-20 -52C-32 -36 -12 -26 -25 -6','#3a6f78',3.6)});
     c.save();c.translate(0,-70);disque(c,17,BR,L);tr(c,'M-15 -6L-5 -2L-1 5L8 7L15 12',ENCRE,3);tr(c,'M-15 -7L-5 -3L-1 4L8 6L15 11',BR[5],1);c.restore()}],
   /* genou et cuisse du premier coup : la plaque pend */
-  cuisseNB:[[-40,-20,80,100],(c,L)=>{piston(c,-8,-4,56,14,L);piston(c,9,-4,56,14,L);vol(c,'M-24 -8Q0 -16 24 -8L22 10L14 6L9 17L2 9L-4 20L-11 11L-21 16Z',BR,L,{ct:3.2});tr(c,'M22 10L14 6L9 17L2 9L-4 20L-11 11L-21 16',BR[5],1.2)}],
+  cuisseNB:[[-40,-20,80,100],(c,L)=>{piston(c,-8,-4,56,14,L);piston(c,9,-4,56,14,L);vol(c,'M-24 -8Q0 -16 24 -8L22 9L17 13L13 8L6 9L3 18L-4 21L-8 13L-15 12L-21 17Z',BR,L,{ct:3.2});tranche(c,'M22 9L17 13L13 8L6 9L3 18L-4 21L-8 13L-15 12L-21 17',BR)}],
   /* ce qui part */
   eT1:[[-40,-34,80,68],(c,L)=>{vol(c,'M-28 -14Q-2 -26 27 -17L29 -3L22 1L25 9L15 8L9 16L-1 11L-8 18L-15 12L-25 13L-23 4Z',BR,L,{m:38,ct:3.2});joint(c,'M-26 -5Q0 -15 28 -8');for(const x of[-17,0,17])rivet(c,x,-13-3*(1-abs(x)/17),2.4,BR);coulure(c,-5,3,13,3,VG[2],.6)}],
   eT2:[[-40,-34,80,68],(c,L)=>{vol(c,'M-13 -24Q8 -22 17 -10Q22 4 17 19L10 14L6 21L0 10L-6 13L-7 3L-14 0L-9 -9Z',BR,L,{m:30,ct:3});rivet(c,2,-14,2.2,BR);rivet(c,12,-2,2.2,BR)}],

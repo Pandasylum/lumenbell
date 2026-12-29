@@ -37,10 +37,13 @@ function poing(c){pose_(c,-2,-74,0,.84,c=>{AP(c,'basB');c.translate(0,100);const
 /* le harpon : hampe de bois, crochets de fer pâle */
 function harpon(c){pose_(c,-65+Math.sin(.527)*133,104-Math.cos(.527)*133,PI/2+.527,.89,c=>AP(c,'harpon'));}
 const ancre=c=>pose_(c,80,-122,ANCIEN.PHI,1,c=>AP(c,'ancre'));
+/* le battant : tige, bourrelet et poire de fer lisse, tombée d'une cloche entière ; l'ébréchée de l'Ancien se lisait comme un poing (œil neuf, 29 déc. 2026) */
+function poire(c){const f=(m,s,col)=>{c.save();c.translate(m,m*.6);c.scale(s,1);c.beginPath();c.moveTo(-2.4,-9);c.lineTo(2.4,-9);c.lineTo(3.2,11);c.bezierCurveTo(6.5,17,11.5,20,11.5,28);c.bezierCurveTo(11.5,34,7.5,37,4,38);c.lineTo(3.4,43);c.lineTo(-3.4,43);c.lineTo(-4,38);c.bezierCurveTo(-7.5,37,-11.5,34,-11.5,28);c.bezierCurveTo(-11.5,20,-6.5,17,-3.2,11);c.closePath();c.restore();if(col){c.fillStyle=col;c.fill()}};
+  c.lineJoin='round';f(0,1);c.strokeStyle=ENC;c.lineWidth=2.8;c.stroke();f(0,1,'#272138');c.save();f(0,1);c.clip();f(-2.6,.9,'#423a52');f(-5.2,.55,'#675e76');c.fillStyle=ENC;c.fillRect(-14,37.2,28,1.3);c.fillStyle='rgba(12,8,20,.5)';c.fillRect(-14,-10,28,14);c.restore()}
 /* la cloche de tête : bouche en y = 30, l'ambre volée au fond, anse forgée */
 const PT=PROF(60,88).map(([y,r])=>[y+30,r]);const ET=-.3;
-/* la tête de l'Ancien, redressée : sa lampe reste allumée au fond */
-function tete(c){c.save();c.translate(0,26);c.rotate(.3);for(const n of['teteA','lampe','levre']){c.save();AP(c,n);c.restore()}c.restore();couronne(c)}
+/* la tête de l'Ancien, redressée : sa lampe est morte, il n'en reste que la cloche */
+function tete(c){c.save();c.translate(0,26);c.rotate(.3);for(const n of['teteA','levre']){c.save();AP(c,n);c.restore()}c.restore();couronne(c)}
 /* la couronne forgée qui pose l'anse sur le dôme : ses deux bouts s'arrêtaient en l'air, au-dessus du bronze */
 function couronne(c){c.save();c.lineJoin='round';
   const f=(d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))},B='M-25 -51.6L-23.4 -58Q-22 -62.6 -17 -63.4Q0 -66 17 -63.4Q22 -62.6 23.4 -58L25 -51.6Q12 -55.6 0 -56.2Q-12 -55.6 -25 -51.6Z',b=new Path2D(B);
@@ -57,8 +60,8 @@ function colonnes(c,th,face){for(let k=0;k<6;k++){const a=th+PI/6+k*PI/3,z=Math.
     c.strokeStyle=LAI.encre;c.lineWidth=w+1.4;c.lineCap='butt';c.beginPath();c.moveTo(x,-36+y*.5);c.lineTo(x,34+y);c.stroke();if(!face){c.strokeStyle='#1d3f48';c.lineWidth=w;c.stroke();continue}
     c.strokeStyle=x>16?FER.ombre:FER.base;c.lineWidth=w;c.stroke();c.strokeStyle=x>16?'#3f8fa0':'#9fe9f4';c.lineWidth=w*.26;c.beginPath();c.moveTo(x-w*.22,-35+y*.5);c.lineTo(x-w*.22,33+y);c.stroke();
     for(const yy of[-31+y*.55,29+y]){c.fillStyle=LAI.encre;c.fillRect(x-w*.9-.6,yy-2.6,w*1.8+1.2,5.2);c.fillStyle=x>16?LAI.ombre:LAI.clair;c.fillRect(x-w*.9,yy-2,w*1.8,4)}}}
-const SOC=c=>{A.vol(c,'M-49 40L-46 24L-37 33L-29 19L-20 31L-10 24L1 33L11 21L20 31L30 20L38 32L46 25L49 40Q46 48 40 50Q0 60 -40 50Q-46 48 -49 40Z',A.BR,A.LUM,{m:40});for(const x of[-38,-20,0,20,38])A.rivet(c,x,46+4.5*(1-x*x/1500),2.4)},
-  COR_=c=>{A.vol(c,'M-46 -46Q0 -56 46 -46L48 -36L41 -24L33 -33L24 -20L15 -31L4 -23L-6 -32L-17 -21L-26 -32L-35 -23L-42 -33L-48 -36Z',A.BR,A.LUM,{m:36});for(const x of[-37,-19,0,19,37])A.rivet(c,x,-42-3*(1-x*x/1400),2.2)};
+const SOC=c=>{A.vol(c,'M-49 40L-47 25L-41 23L-36 29L-28 32L-21 30L-17 22L-9 20L-4 27L4 35L14 34L19 27L25 26L30 32L38 30L42 22L47 24L49 40Q46 48 40 50Q0 60 -40 50Q-46 48 -49 40Z',A.BR,A.LUM,{m:40});for(const x of[-38,-20,0,20,38])A.rivet(c,x,46+4.5*(1-x*x/1500),2.4)},
+  COR_=c=>{A.vol(c,'M-46 -46Q0 -56 46 -46L48 -36L44 -27L37 -24L32 -31L21 -35L14 -28L10 -21L1 -22L-4 -31L-15 -34L-24 -31L-29 -23L-37 -22L-41 -30L-48 -34Z',A.BR,A.LUM,{m:36});for(const x of[-37,-19,0,19,37])A.rivet(c,x,-42-3*(1-x*x/1400),2.2)};
 const poseP=(c,n)=>{const b=NV.piece(n);c.drawImage(b.img,b.ox,b.oy,b.w,b.h)},socleCage=c=>poseP(c,'socle'),corniche=c=>poseP(c,'corniche');
 function cageFace(c){SOC(c);colonnes(c,0,true);COR_(c)}
 /* bras de lampe : console de fonte entre le collier tournant et l'œillet de la lampe */
@@ -107,7 +110,7 @@ function veilleuse(c){chaine(c,[[0,-40],[1,-32],[-1,-24],[0,-14]],3,4.4);c.trans
 /* le lambeau de cape : bleu du Veilleur, galon doré arraché, sa fibule */
 function cape(c){plaque(c,'M-12 -60C-20 -32 -14 4 -24 48L-15 38L-10 56L-1 40L7 58L11 36L18 44C12 0 16 -36 20 -58Z','#212a68',[['M-12 -60C-20 -32 -14 4 -24 48L-16 40C-10 0 -8 -28 0 -60Z','#3b478e'],['M12 -60L22 -58C16 -36 12 0 18 44L11 36C6 0 8 -34 12 -60Z','#12163c'],['M2 -58C-2 -20 -2 10 -1 40','#0c0f34',4]],'M-13 -58C-20 -32 -14 4 -23 45',2,'#a8b8ff');c.strokeStyle='#d6ac60';c.lineWidth=2;c.beginPath();c.moveTo(-23,45);c.lineTo(-15,35);c.lineTo(-10,52);c.lineTo(-1,37);c.lineTo(7,54);c.stroke();c.translate(4,-60);AP(c,'fibule')}
 /* table des pièces cuites (paresseuse) : même taille de boîte que PC */
-const B={ancre:[500,520,ancre,1.35],socle:[120,120,SOC],corniche:[120,120,COR_],battant:[60,90,c=>AP(c,'battant')],roue:[80,80,c=>AP(c,'roue')],pied:[190,200,pied],anneau:[90,60,anneau,3.4],t0:[290,200,c=>etage(c,TIER.t0)],t1:[290,200,c=>etage(c,TIER.t1)],t2:[290,240,c=>etage(c,TIER.t2)],t0f:[290,170,c=>face(c,TIER.t0)],t0d:[260,50,c=>bouche(c,TIER.t0)],t1f:[290,170,c=>face(c,TIER.t1)],t1d:[260,50,c=>bouche(c,TIER.t1)],t2f:[290,240,c=>face(c,TIER.t2)],t2d:[260,50,c=>bouche(c,TIER.t2)],cageFond:[110,110,cageFond],cageFace:[120,120,cageFace],tete:[190,210,tete],
+const B={ancre:[500,520,ancre,1.35],socle:[120,120,SOC],corniche:[120,120,COR_],battant:[60,90,poire],roue:[80,80,c=>AP(c,'roue')],pied:[190,200,pied],anneau:[90,60,anneau,3.4],t0:[290,200,c=>etage(c,TIER.t0)],t1:[290,200,c=>etage(c,TIER.t1)],t2:[290,240,c=>etage(c,TIER.t2)],t0f:[290,170,c=>face(c,TIER.t0)],t0d:[260,50,c=>bouche(c,TIER.t0)],t1f:[290,170,c=>face(c,TIER.t1)],t1d:[260,50,c=>bouche(c,TIER.t1)],t2f:[290,240,c=>face(c,TIER.t2)],t2d:[260,50,c=>bouche(c,TIER.t2)],cageFond:[110,110,cageFond],cageFace:[120,120,cageFace],tete:[190,210,tete],
   brasLH:[200,200,brasLH],brasLB:[260,220,brasLB],harpon:[260,320,harpon],brasRH:[190,200,brasRH],poing:[170,240,poing],cape:[90,170,cape],veilleuse:[70,120,veilleuse]};
 const CU=NV.reserve(new Map());
 NV.piece=nom=>{const pn_=RIP.phn(nom),cf_=pn_&&pn_[1],k_=pn_?nom+pn_[0]:nom;if(CU.has(k_))return CU.get(k_);const b_=B[nom],d=cf_?[b_[0],b_[1],c=>cf_(c,b_[2]),b_[3]]:b_;if(!d)return null;const[w,h,fn,s]=d,b=cuire(-w/2,-h/2,w,h,fn,s||1.9);const p={img:b.e,ox:b.ox,oy:b.oy,w:b.w,h:b.h,nom};CU.set(k_,p);return p};

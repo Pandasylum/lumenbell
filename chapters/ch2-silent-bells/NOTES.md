@@ -184,3 +184,6 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - Tour : toujours poser les étages par `RPR.pose` ou `RPR.souche` (bouche, anneaux, puis jupe), sinon ils paraissent collés. `RPR.assis`, `RPR.coiffe` : ombres ; `RPR.semelle` : la bride au sol ; `RPR.ombrePiece` : l'ombre d'une pièce qui passe devant.
 - Les boules de cuivre des points de blessure sont retirées ; seule la lueur du contre reste.
 - Ancre : la verge est à 20 du milieu de la pièce (`DX` dans `NV.lien`).
+- Chair à nu : `couches` (peau, gras, muscle, abysse, deux ou trois fibres) sert à toutes les plaies de la Sans-Fond ; `couronne` ferme le bas, `col` est le manchon de muscle d'où sort un bras, `pan` le lambeau qui pend. La chair garde le galbe de la peau (`z0`) : un creux dans la silhouette dessinait un visage.
+- Tôle arrachée : `tranche` (35-ancien-corps.js), une épaisseur à l'ombre et son arête, sur des bords inégaux ; jamais un zigzag à liseré clair. Sert à l'Ancien et au Phare.
+- Cloche cassée du Phare (« souci de texture évident », Kevin) : plus de lampe dedans (`cas.ph`), même cuivre à l'ombre ; son battant est à lui (`poire`, 48-p3-tour-pieces.js), l'ébréché de l'Ancien se lisait comme un poing.
