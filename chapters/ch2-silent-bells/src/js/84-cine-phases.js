@@ -1,5 +1,5 @@
 /* ---------- cinematics: phase entries and exits ---------- */
-const CINE_LEN={1:{in:10.45,out:10.6},2:{in:8.9,out:12.7},3:{in:13.8,out:22.3,p2:12}};   // 3 : in, la montée du Phare ; out, la mort de la Sans-Fond (86-cine-fond-mort.js, 13,8 s), fondu, plan final de 8 s, p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
+const CINE_LEN={1:{in:10.45,out:10.6},2:{in:11.5,out:12.7},3:{in:13.8,out:22.3,p2:12}};   // 3 : in, la montée du Phare ; out, la mort de la Sans-Fond (86-cine-fond-mort.js, 13,8 s), fondu, plan final de 8 s, p2 : la Sans-Fond sort de la caisse (CINE_PH, refonte du 1er décembre 2026)
 /* beats inside the cinematics (s). Phase I (the Voice): EZ and VZ, 86-cine-voix-*.js. Phase II entry (internal 1): the King hauls the anchor off the
    floor by its chain (`haul`) and slings it on his back (`lift`, until `slung`); before that the Watcher drops through the hatch, lands, and the camera pulls back while the Elder walks in (CINE_A). Phase II end: the set stays as in the fight; the pieces fall (CINE_A.tombe).
    Phase III entry: 86-cine-phare-entree.js (camera and Watcher included). Phase III end: the camera closes in on the bell from `zoom` s. */

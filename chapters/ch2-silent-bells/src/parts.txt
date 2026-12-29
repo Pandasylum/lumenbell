@@ -92,6 +92,7 @@ js/81-cerf-ferme.js
 js/83-cine-outro-gestes.js
 js/83-cine-faille.js
 js/84-cine-phases.js
+js/85-cine-gardienne.js
 js/85-cine-voix.js
 js/86-cine-voix-mort.js
 js/86-cine-voix-entree.js

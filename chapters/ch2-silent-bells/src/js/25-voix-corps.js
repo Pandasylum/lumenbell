@@ -39,7 +39,7 @@ const line=(c,p,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(
 const RUB=[[8,-46,-.10,9,25,'#6a539c','#33245a'],[10,-28,.02,8,27,'#57448a','#2a1d4c'],[12,-4,.10,7,23,'#48387a','#231840'],[10,18,.34,6.4,24,'#3b2d66','#1c1236']];
 function rubans(c,s,T,P,a){const N=9;
   for(let r=3;r>=0;r--){const R=RUB[r],pts=[],W=[];const ef=P.eff||0;let x=R[0]+ef*(14+r*6),y=R[1]+ef*(174-R[1]-r*3),an=R[2]+s.turn*.2;
-    for(let j=0;j<N;j++){pts.push([x,y]);const u=j/(N-1),tw=T*.9+r*1.9-j*.62+s.turn;W.push((R[3]*(.55+.6*sin(Math.min(1,u*1.25+.12)*Math.PI*.82)))*(.38+.62*Math.abs(cos(tw)))*(1-u*u*(VB.ruban(r)<1?.45:.92))+.35);
+    for(let j=0;j<N;j++){pts.push([x,y]);const u=j/(N-1),tw=T*.9+r*1.9-j*.62+s.turn;W.push((R[3]*(.55+.6*sin(Math.min(1,u*1.25+.12)*Math.PI*.82)))*(.38+.62*Math.abs(cos(tw)))*(VB.ruban(r)<1?(1-u*u*.35)*(1-u**12*.96):1-u*u*.92)+.35);
       const g=La(s.L,.15+u*.85),gy=La(s.Ly,.15+u*.85);
       const aj=an+(.10+u*.42)*(1+s.v*.7)*sin(s.ph*1.15-j*.78+r*1.55)+.22*sin(T*.6+r)*u+u*u*.5*(r-1.4)*.5-g*.006*u*2.2+gy*.03*u;
       const l=R[4]*VB.ruban(r)*(1+Math.max(-.3,Math.min(.35,g*.006)))*(1+s.v*.07);if(ef>0){const A2=lp(aj,.05*sin(j*1.3+r),ef*ef)+sin(Math.PI*Math.min(1,ef))*.9*u*(1-ef),l2=l*(1-.45*ef);x+=cos(A2)*l2;y=Math.min(181-r*2,y+sin(A2)*l2)}else{x+=cos(aj)*l;y+=sin(aj)*l}}
@@ -63,6 +63,8 @@ function robe(c,s,T,P,a,main){
   const cl2=t=>Math.max(-Math.PI/2,Math.min(Math.PI/2,t));
   for(let i=0;i<=m;i++){const th=i===0?L[0][0]-st/2:i<m?(L[i-1][0]+L[i][0])/2:L[m-1][0]+st/2,o=pt(PT[z++],cl2(th),-1),k=i<m?L[i][1]:(L[m-1][1]+1)%n;o[4][1]-=13+11*H(k,5)-3*v;V.push(o)}
   for(let i=0;i<m;i++){const o=pt(PT[z++],cl2(L[i][0]),1),k=L[i][1],lo=H(k,8);/* pointes effilées, chacune à son rythme */o[4][1]+=9+25*lo*lo+(7*sin(ph*1.2+k*2)+4*sin(ph*.7-k*1.3))*(1-ef);o[4][0]+=sin(ph*.9+k*1.7)*(5+10*lo)*(1-ef*.6)+La(s.L,1)*.3;Q.push(o)}
+  /* le milieu du bas de la robe : le reflet de l'eau se pose dessous (CV.pied) */
+  if(!NB){const g=c.getTransform();let X=0,Y=0;for(const o of Q){X+=o[4][0]/m;Y+=o[4][1]/m}s.pied=[g.a*X+g.c*Y+g.e,g.b*X+g.d*Y+g.f]}
   /* intérieur : le pan du dos, sombre, visible entre les lambeaux */
   c.globalAlpha=a*.9;c.fillStyle=lin(c,'dos',0,60,0,190,[[0,'#0d0719'],[.7,'#150c28'],[1,'rgba(30,20,56,.35)']]);
   c.beginPath();c.moveTo(V[0][2][0]+4,V[0][2][1]);c.lineTo(V[0][4][0]+5,V[0][4][1]);
@@ -114,10 +116,11 @@ function bras(s,i,T,P){const B=BR[i],q=i?P.bd+sin(T*1.7+2.2)*.05:P.bg+sin(T*1.7)
   if(!i&&P.plaie>0&&!tk){wx=lp(wx,-13,P.plaie);wy=lp(wy,-6,P.plaie)}const h=s.h[i];if(!h||s.hT==null)s.h[i]=[wx,wy,0,0];else{const dt=Math.min(.05,T-(s.hT[i]||T)),k=1-Math.exp(-dt*30),px=h[0],py=h[1];h[0]+=(wx-h[0])*k;h[1]+=(wy-h[1])*k;if(dt>1e-5){const vx=(h[0]-px)/dt,vy=(h[1]-py)/dt,kk=1-Math.exp(-dt*9);h[2]+=(vx-h[2])*kk;h[3]+=(vy-h[3])*kk}}
   if(!s.hT)s.hT=[T,T];s.hT[i]=T;const W=s.h[i];wx=W[0];wy=W[1];
   const l1=T_.bras.l1,l2=T_.bras.l2;let ddx=wx-ex,ddy=wy-ey,d=Math.hypot(ddx,ddy)||1;const D=Math.min(d,l1+l2-2);if(d>D){wx=ex+ddx/d*D;wy=ey+ddy/d*D}ddx/=d;ddy/=d;
-  const a0=(l1*l1-l2*l2+D*D)/(2*D),hh=Math.sqrt(Math.max(0,l1*l1-a0*a0)),sg=i?-1:1,   /* le coude du fond reste toujours du même côté : il ne se retourne jamais */
-    cx=ex+ddx*a0+ddy*hh*sg,cy=ey+ddy*a0-ddx*hh*sg;
+  /* bras nu, main ramenée au visage : le coude tombe dehors, sous le bord de la cape */const vis=!i&&VB.n()?ez((48-d)/28):0;
+  const a0=(l1*l1-l2*l2+D*D)/(2*D),hh=Math.min(!i&&VB.n()?27:99,Math.sqrt(Math.max(0,l1*l1-a0*a0))),sg=i?-1:VB.n()?VB.plie(ddx,ddy):1,   /* le coude du fond reste toujours du même côté : il ne se retourne jamais */
+    cx=lp(ex+ddx*a0+ddy*hh*sg,ex-50,vis),cy=lp(ey+ddy*a0-ddx*hh*sg,ey+20,vis);
   return{S:[ex,ey],E:[cx,cy],W:[wx,wy],vx:W[2],vy:W[3],an:Math.atan2(wy-cy,wx-cx)}}
-function manche(c,s,A,i,T,P){const {S,E,W}=A,an=A.an,ml=(S[0]+W[0])/2,mt=(S[1]+W[1])/2;let ox=E[0]-ml,oy=E[1]-mt;const ol=Math.hypot(ox,oy)||1;ox/=ol;oy/=ol;
+function manche(c,s,A,i,T,P,dv){const {S,E,W}=A,an=A.an,ml=(S[0]+W[0])/2,mt=(S[1]+W[1])/2;let ox=E[0]-ml,oy=E[1]-mt;const ol=Math.hypot(ox,oy)||1;ox/=ol;oy/=ol;
   /* o : côté du coude (dehors, dessous) ; el : avant-bras levé, la manche glisse vers le coude et y pend */
   let nx=-sin(an),ny=cos(an);if(nx*ox+ny*oy<0){nx=-nx;ny=-ny}const el=ez((-sin(an)-.1)/.8),k=lp(.62,.40,el),C=[lp(E[0],W[0],k),lp(E[1],W[1],k)],w1=11,w2=lp(14,11,el),
     Ci=[C[0]-nx*w1,C[1]-ny*w1],Co=[C[0]+nx*w2,C[1]+ny*w2],fl=sin(s.ph*1.1+i*2)*3.5*(1+s.v),
@@ -135,12 +138,12 @@ function manche(c,s,A,i,T,P){const {S,E,W}=A,an=A.an,ml=(S[0]+W[0])/2,mt=(S[1]+W
   c.restore();
   const oc=[(Ci[0]+Co[0])/2,(Ci[1]+Co[1])/2];c.save();c.translate(oc[0],oc[1]);c.rotate(an);c.fillStyle='#090414';c.beginPath();c.ellipse(1,0,5,(w1+w2)/2,0,0,TAU);c.fill();c.strokeStyle=i?'#5d5684':'#b7afd2';c.lineWidth=1.9;c.beginPath();c.ellipse(1,0,5,(w1+w2)/2,0,-Math.PI/2,Math.PI/2);c.stroke();c.restore();
   c.lineJoin='round';c.strokeStyle=i?'rgba(166,227,204,.45)':'rgba(206,178,255,.75)';c.lineWidth=1.2;c.beginPath();dess();c.stroke();
-  c.strokeStyle=i?'rgba(166,227,204,.35)':'rgba(170,140,230,.5)';c.beginPath();c.moveTo(Co[0],Co[1]);bas();c.stroke()}
+  if(dv)return;c.strokeStyle=i?'rgba(166,227,204,.35)':'rgba(170,140,230,.5)';c.beginPath();c.moveTo(Co[0],Co[1]);bas();c.stroke()}
 /* avant-bras et main : paume, quatre doigts à deux phalanges, pouce, griffes de verre */
 function main_(c,s,A,i,T,P,a){const {E,W,an}=A,k=!i&&VB.n()?.02:lp(.60,.38,ez((-sin(an)-.1)/.8)),B=[lp(E[0],W[0],k),lp(E[1],W[1],k)];
   c.save();c.globalAlpha=a;
-  const mid=[lp(B[0],W[0],.5),lp(B[1],W[1],.5)];limb(c,[B,mid,W],[6.4,6,4.2]);c.fillStyle=i?'#2c2150':'#4a3a78';c.fill();
-  limb(c,[[B[0]+sin(an)*2.4,B[1]-cos(an)*2.4],[mid[0]+sin(an)*3,mid[1]-cos(an)*3],[W[0]+sin(an)*2,W[1]-cos(an)*2]],[1.6,2,1.2]);c.fillStyle=i?'rgba(150,124,204,.5)':'rgba(206,184,246,.75)';c.fill();
+  const mid=[lp(B[0],W[0],.5),lp(B[1],W[1],.5)];if(!i&&VB.n())VB.avantAp(c,A,P);else{limb(c,[B,mid,W],[6.4,6,4.2]);c.fillStyle=i?'#2c2150':'#4a3a78';c.fill();
+  limb(c,[[B[0]+sin(an)*2.4,B[1]-cos(an)*2.4],[mid[0]+sin(an)*3,mid[1]-cos(an)*3],[W[0]+sin(an)*2,W[1]-cos(an)*2]],[1.6,2,1.2]);c.fillStyle=i?'rgba(150,124,204,.5)':'rgba(206,184,246,.75)';c.fill()}
   if(i||!VB.n()){c.fillStyle='rgba(6,2,16,.6)';limb(c,[B,[lp(B[0],W[0],.16),lp(B[1],W[1],.16)],[lp(B[0],W[0],.3),lp(B[1],W[1],.3)]],[6.5,6,2]);c.fill()}   /* ombre de la manche */
   /* bracelet d'argent terni */
   c.save();c.translate(lp(B[0],W[0],.72),lp(B[1],W[1],.72));c.rotate(an);c.fillStyle='#4c4a66';c.fillRect(-2.6,-6.4,5.2,12.8);c.fillStyle='#c9c4de';c.fillRect(-2.6,-6.4,1.8,12.8);c.fillStyle='#f4f0ff';c.fillRect(-2.6,-5,1.8,3.4);c.restore();
@@ -223,7 +226,6 @@ function casse(c,T,n,ch){if(!pTR)pTR={1:P2(TROU[1]),2:P2(TROU[2])};const p=n>1&&
   c.fillStyle='#150b28';for(const d of n>1?['M9 -9L16 -12L10 -4Z','M10.4 13L19 15L6 21Z','M12 -34L18 -24L8 -21Z','M7 30L15 29L4 36Z']:['M12.5 14L18 18L11 22Z','M34 3L26 7L28 15Z','M20 1.5L21 8L14 4Z'])c.fill(P2(d));c.restore();
   c.lineJoin='miter';c.strokeStyle='#0a0414';c.lineWidth=3.4;c.stroke(p);c.save();c.translate(-.8,-.3);c.strokeStyle='#efe8ff';c.lineWidth=1.3;c.stroke(p);c.restore();c.strokeStyle='rgba(178,236,222,.8)';c.lineWidth=.6;c.stroke(p);c.restore();
   c.lineCap='round';c.lineJoin='round';
-  if(n<2){c.strokeStyle='#0b0716';c.lineWidth=2.4;const q=P2('M26 19L29.6 18L27.6 23L32 24.6');c.stroke(q);c.strokeStyle='#c39aff';c.lineWidth=.9;c.stroke(q)}
   /* la lumière s'échappe : filets effilés qui montent, jamais un halo plein */
   if(n>1)for(let i=0;i<5;i++){const u=(T*.42+i*.2)%1,x=18+i*2.4+u*(13+5*sin(i*2.1)),y=(i*37%30)-14-u*40,w=(1-u)*2.6*Math.min(1,u*6);c.globalAlpha=(1-u)*.85;c.fillStyle=i%2?'#cdb2ff':'#f1e8ff';c.beginPath();c.moveTo(x-4-6*u,y+15);c.quadraticCurveTo(x+w+3*sin(T*2+i),y+5,x+4*sin(T*1.7+i),y-9);c.quadraticCurveTo(x-w,y+4,x-4-6*u,y+15);c.fill()}
   c.globalAlpha=1}
@@ -261,10 +263,10 @@ function draw(c,T,P,F,s,main){
   rubans(c,s,T,P,a);
   if(!P.devant)manche(c,s,A1,1,T,P);if(!P.mains&&!P.devant)main_(c,s,A1,1,T,P,a);
   robe(c,s,T,P,a,main);gorge(c,s,T,P,a,main);
-  if(!P.devant||VB.n())proche(c,s,A0,T,P);mantelet(c,s,T,P,a);
+  const nu=VB.n();if(!P.devant)proche(c,s,A0,T,P);else if(nu)proche(c,s,VB.bas(A0,P.bas||0),T,P);/* l'épaule reste sous la cape */mantelet(c,s,T,P,a);if(P.devant&&nu)manche(c,s,A1,1,T,P,1)
   c.save();c.translate(-6*dx,dx*212);c.translate(0,-52);{const e=dx?ez((dx-.45)/.55):0;c.rotate(P.tete+sin(T*1.1)*.05*(1-dx)-dx*.5-e*.72);c.scale(1-.12*e,1-.30*e)}c.translate(0,52);const o=capuche(c,s,T,P,F,main);{const m=c.getTransform(),t=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];s.vis=t(o[0],o[1]+5);s.gor=t(o[0]+2,o[1]+58)}
     if(!F.noFace){visage(c,s,T,P,F,o,main);VB.souffle(c,T,VB.n(),o[0]+20,o[1]-10)}else gl(c,o[0],o[1]+6,30,'80,220,200',.7*(1-dx));c.restore();
-  if(P.devant){manche(c,s,A1,1,T,P);main_(c,s,A1,1,T,P,a);if(!VB.n())manche(c,s,A0,0,T,P)}   /* bras nu : il part de sous le mantelet, l'avant-bras passe devant ; les mains devant le visage */
+  if(P.devant){if(VB.n()){/* devant la capuche ne passe que la manche de l'avant-bras ; l'épaule et le tombant restent dessous */c.save();c.save();c.translate(A1.E[0],A1.E[1]);c.rotate(A1.an);c.beginPath();c.rect(-13,-17,140,34);c.restore();c.clip();manche(c,s,A1,1,T,P,1);c.restore()}else manche(c,s,A1,1,T,P);main_(c,s,A1,1,T,P,a);if(!VB.n())manche(c,s,A0,0,T,P)}   /* bras nu : l'épaule sort de sous la capuche, l'avant-bras passe devant ; les mains devant le visage */
   if(P.mains)main_(c,s,A1,1,T,P,a);main_(c,s,A0,0,T,P,a);
   if(!F.noFace)encre(c,s,T,a);
   c.restore()}
@@ -292,7 +294,7 @@ function voCorps(x,y,alpha,i,cast,ko,ill){
   const b=[-250,-250,560,500],e=DA2.plane('p2','vo_brouillon',SC,()=>{const e=document.createElement('canvas');e.width=Math.ceil(b[2]*k);e.height=Math.ceil(b[3]*k);return e}),q=e.getContext('2d');
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.clearRect(0,0,e.width,e.height);q.setTransform(k,0,0,k,-b[0]*k,-b[1]*k);place(q,0,0);VO.draw(q,T,P,F,s,false);q.setTransform(1,0,0,1,0,0);
   ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(e,x+b[0],y+b[1],b[2],b[3]);ctx.restore();
-  const m=ctx.getTransform(),t=v=>{const X=v[0]/k+x+b[0],Y=v[1]/k+y+b[1];return[m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f]};s.vis=t(s.vis);s.gor=t(s.gor);s.vt=gt}
+  const m=ctx.getTransform(),t=v=>{const X=v[0]/k+x+b[0],Y=v[1]/k+y+b[1];return[m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f]};s.vis=t(s.vis);s.gor=t(s.gor);s.pied=t(s.pied);s.vt=gt}
 /* la Voix ou un de ses reflets, avec ses éclats de miroir en orbite (derrière puis devant) */
 const cl01=v=>v<0?0:v>1?1:v;
 function drawVoice(i,alpha,cast,ko,pos){
