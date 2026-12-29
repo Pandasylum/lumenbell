@@ -370,7 +370,7 @@ function camOf(t){ZG=1;
 function drawOver(t){
   if(S.ph===3){D3.over(X,t);return}if(D2.ENT2.on())D2.ENT2.bandes(t-S.cineT0);
   if(ENT1.on())ENT1.bandes(t-S.cineT0);
-  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.3*(1-(u-E.boom)/.4)+')';X.fillRect(0,0,W,H)}
+  if(S.mode==='ko'&&S.ph!==2){const E=P1.end,u=t-S.koT;if(u>=E.boom&&u<E.boom+.4){X.fillStyle='rgba(255,246,214,'+.3*(1-(u-E.boom)/.4)*LB.access.voile()+')';X.fillRect(0,0,W,H)}
   }
   if(enFin(1))bandesFin(t-S.koT,P1.end.bandes);
   if(enFin(2))bandesFin(t-S.koT,P2.fin.bandes)}

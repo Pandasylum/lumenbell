@@ -82,7 +82,7 @@ function miroirs(c,sg,t,T){for(const b of sg.beats)if(b.k==='mirF'||b.k==='mirB'
   if(e>0&&e<1.2){SO4.eclats(c,x,322,e,{n:34,v:520,s:12,seed:b.k==='mirF'?601:602,a0:s<0?2.2:-.95,da:1.9,sol:HY+6,vie:1.2});for(let i=0;i<3;i++)SO4.eclats(c,x,310,e,{n:3,v:700,s:28,seed:610+i,a0:s<0?2.2:-.95,da:1.9,vie:.8});lueur(c,x+s*40,322,260,.9*Math.exp(-e*6),'230,248,252')}}}
 /* ---- accroches du combat ---- */
 /* caméra : elle recule quand il s'élance, serre à l'impact, suit le corps jeté en arrière */
-function cam(c,sg,t,T){if(LB.motion.reduced())return;let z=1,x=430,y=300,r=0;for(const b of sg.beats){const g=GEST[b.k];if(g==='rien'||g==='libre')continue;const e=t-b.t,i=e<0?0:Math.exp(-e*5.2)*S1(e,0,.04),p=e<0&&e>-.8?ez(S1(e,-.8,.55)):0;z+=(MORD.test(b.k)?.17:.09)*i+.035*p*(e<0?1:0);r+=.012*i*(b.k==='mirB'?-1:1)}
+function cam(c,sg,t,T){if(LB.motion.reduced())return;let z=1,x=430,y=300,r=0;for(const b of sg.beats){const g=GEST[b.k];if(g==='rien'||g==='libre')continue;const e=t-b.t,i=e<0||!LB.access.get('shake')?0:Math.exp(-e*5.2)*S1(e,0,.04),p=e<0&&e>-.8?ez(S1(e,-.8,.55)):0;z+=(MORD.test(b.k)?.17:.09)*i+.035*p*(e<0?1:0);r+=.012*i*(b.k==='mirB'?-1:1)}
   if(sg.th!=null&&sg.contre.k!=='rate'){const e=t-sg.th;if(e>-.6&&e<2){const k=e<0?ez(S1(e,-.6,.6))*.3:e<.05?.3+.7*e/.05:Math.exp(-(e-.05)*2.1);z+=.2*k;x=lp(430,600,cl(k*1.2));y=lp(300,230,cl(k*1.2))}}
   const m=4e3;x=Math.max(480-480/z*1.0+0,x);c.translate(x,y);c.rotate(r);c.scale(z,z);c.translate(-x,-y)}
 /* derrière l'île : l'onde, la bosse, la gerbe de sa chute */
