@@ -427,7 +427,7 @@ LB.pause=(()=>{
 /* ---------- Premier rendu : le voile CSS (style.css de la page : html:not(.lb-go) body * masqué, sauf #gate du hub) est levé ici, dès que
    l'écran de démarrage #gate du hub est masqué ou absent (chapitres : toujours absent, levée immédiate).
    Décision docs/decisions/2026-11-04-premier-rendu.md ---------- */
-(()=>{const R=document.documentElement,g=document.getElementById('gate'),go=LB.lift=()=>{if(R.classList.contains('lb-go'))return;R.classList.add('lb-go');try{LB.fx.arrive()}catch(e){}};   /* LB.lift : levée immédiate, avant un focus() (un élément masqué ne prend pas le focus) */
+(()=>{const R=document.documentElement,g=document.getElementById('gate'),go=LB.lift=()=>{if(R.classList.contains('lb-go'))return;R.classList.add('lb-go');if(LB.seuil.tient())return;try{LB.fx.arrive()}catch(e){}};   /* LB.lift : levée immédiate, avant un focus() (un élément masqué ne prend pas le focus) */
   
   if(!g||g.hidden){go();return}
   const mo=new MutationObserver(()=>{if(g.hidden){go();mo.disconnect()}});mo.observe(g,{attributes:true,attributeFilter:['hidden']})})();
@@ -454,7 +454,7 @@ LB.menu=(()=>{
     return w}
   function mount(CH,hh){
     C=CH;h=hh||{};if(m)return m;
-    LB.ui.style(C);
+    LB.ui.style(C);LB.seuil.ouvre(C.n);
     m=LB.fx.glide($('menu'));const stage=m.parentNode;
     if(!LB.card.el.ov)LB.card.mount(stage,m);
     if(LB.fromHub)LB.audio.prime();else LB.audio.ensure();setTimeout(()=>{if(h.onStart)h.onStart()},0)   /* démarrage direct (hub ou lien direct) : son relancé, au premier appui s'il est bloqué ; depuis le hub (geste déjà fait) : prime() décode tout de suite la musique du menu ; après la fin du démarrage du chapitre */

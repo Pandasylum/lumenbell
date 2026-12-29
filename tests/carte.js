@@ -1,4 +1,4 @@
-// Carte des Flèches (site/src/js/08-carte.js), sur site/ : plus d'ouverture à l'arrivée au Hub (29 déc.) ; elle se déplie (bruit de soie) à la première entrée dans CHAQUE tour (le chemin jusqu'à elle), un appui passe, puis la tour s'ouvre ;
+// Carte des Flèches (site/src/js/08-carte.js), sur site/ : plus d'ouverture à l'arrivée au Hub (29 déc.) ; à la première entrée dans CHAQUE tour, la page de la tour la déplie (bruit de soie) et se prépare derrière elle (shared/js/27-seuil.js), un appui passe, puis le menu ;
 // ancienne sauvegarde (tour déjà commencée) : rien ; la fête de la tour marche sans elle. Bouton « Carte » : ouverte et refermée par la flèche, Échap et le retour.
 // Secrets : site/carte.js ne porte que l'image validée (empreinte) et les six zones, avec la liste exacte des noms (la tour du centre est prêtée par le Hub, une fois montrée). Usage : node tests/carte.js. Sortie attendue : errs []
 const path=require('path'),fs=require('fs'),crypto=require('crypto');const {chromium}=require('playwright');
@@ -27,14 +27,17 @@ const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Lac Golau,Gevail,Distaw,Lanv,Cuan,Arg
  /* 29 déc. : plus d'ouverture à l'arrivée au Hub, ni toute première fois, ni après une cloche ; la fête de la tour marche sans elle */
  {const p=await hub();await p.waitForTimeout(2500);veut(!(await etat(p)).carte,'arrivée : rien ne s\'ouvre seul');await p.context().close()}
  {const p=await hub({'lb-ch1-intro':'1','lb-ch1-end':'1'});await p.waitForTimeout(2500);const e=await etat(p);veut(!e.carte&&e.lit==='[1]','tour II : pas de carte, la fête a lieu '+JSON.stringify(e));await p.context().close()}
- /* première entrée dans chaque tour : la carte d'abord (chemin jusqu'à elle), un appui passe, puis la tour s'ouvre ; une seule fois par tour */
- {const p=await hub();await entre(p,1);await prete(p);veut((await etat(p)).carte,'tour I : la carte à la première entrée');
-  await p.waitForTimeout(500);veut(await p.evaluate(()=>!!document.querySelector('#lbCarte.arrivee')&&!location.search.includes('from')),'tour I : la tour n\'est pas encore entrée');
-  await p.locator('#lbCarte').tap();await p.waitForTimeout(900);let e=await etat(p);veut(!e.carte&&e.vue==='1'&&await p.evaluate(()=>localStorage.getItem('lb-ch1-carte-vue')==='1'),'tour I : un appui passe, vue notée '+JSON.stringify(e));
-  await p.waitForURL(/ch1/,{timeout:8000}).catch(()=>veut(0,'tour I : la tour s\'ouvre après la carte'));await p.context().close()}
- {const p=await hub({'lb-ch1-carte-vue':'1'});await entre(p,1);await p.waitForTimeout(500);veut(!(await etat(p)).carte,'tour I : déjà vue, pas de carte');await p.context().close()}
- for(const save of [{'eb-intro':'1'},{'lb-ch1-intro':'1'}]){const p=await hub(save);await entre(p,1);await p.waitForTimeout(500);veut(!(await etat(p)).carte,'ancienne sauvegarde : pas de carte '+JSON.stringify(save));await p.context().close()}
- {const p=await hub({'lb-ch1-intro':'1','lb-ch1-end':'1','lb-ch1-carte':'1','lb-hub-lit':'[1]'});await entre(p,2);await prete(p);veut((await etat(p)).carte,'tour II : la carte à sa première entrée');await p.context().close()}
+ /* première entrée dans chaque tour : la page de la tour s'ouvre, la carte s'y déplie sur un fond fixe, le menu et l'intro se préparent quand elle est immobile ; un appui la passe ; une seule fois par tour */
+ const dedans=(p,n)=>p.waitForURL(new RegExp('/ch'+n+'/index\\.html\\?from=hub$'),{timeout:15000});
+ const seuil=p=>p.evaluate(()=>({seuil:!!document.getElementById('seuil'),carte:!!document.getElementById('lbCarte'),menu:document.querySelector('#menu canvas').width}));
+ const leve=p=>p.waitForFunction(()=>document.documentElement.classList.contains('lb-go')&&!document.getElementById('seuil')&&!document.getElementById('lbCarte'),null,{timeout:60000});
+ {const p=await hub();await entre(p,1);await dedans(p,1);await prete(p);let s=await seuil(p);veut(s.seuil&&s.carte&&s.menu<=300,'tour I : la carte dans la tour, menu pas encore fait '+JSON.stringify(s));
+  veut(await p.evaluate(()=>localStorage.getItem('lb-ch1-carte-vue')===null),'tour I : pas notée vue avant la fin');
+  await p.locator('#lbCarte').tap();await leve(p);s=await seuil(p);const e=await etat(p);veut(s.menu>300&&e.vue==='1'&&await p.evaluate(()=>localStorage.getItem('lb-ch1-carte-vue')==='1'),'tour I : un appui passe, menu prêt, vue notée '+JSON.stringify([s,e]));
+  await p.reload();await leve(p);veut(await p.evaluate(()=>!sessionStorage.getItem('lb-carte-due')),'tour I : plus de carte due');await p.context().close()}
+ {const p=await hub({'lb-ch1-carte-vue':'1'});await entre(p,1);await dedans(p,1);await p.waitForFunction(()=>document.documentElement.classList.contains('lb-go'));veut(!(await etat(p)).carte,'tour I : déjà vue, pas de carte');await leve(p);await p.context().close()}
+ for(const save of [{'eb-intro':'1'},{'lb-ch1-intro':'1'}]){const p=await hub(save);await entre(p,1);await dedans(p,1);await leve(p);veut(await p.evaluate(()=>!localStorage.getItem('lb-ch1-carte-vue')),'ancienne sauvegarde : pas de carte '+JSON.stringify(save));await p.context().close()}
+ {const p=await hub({'lb-ch1-intro':'1','lb-ch1-end':'1','lb-ch1-carte':'1','lb-hub-lit':'[1]'});await entre(p,2);await dedans(p,2);await prete(p);veut((await etat(p)).carte,'tour II : la carte à sa première entrée');await p.context().close()}
  {const p=await page();await p.goto(url('ch1/index.html'));await p.waitForTimeout(800);await p.locator('button:has-text("À la loyale")').first().tap();await p.waitForTimeout(700);await p.locator('button:has-text("Phase I"):visible').first().tap();await p.waitForTimeout(900);
   veut(await p.evaluate(()=>!document.getElementById('lbCarte')&&!document.getElementById('cine').hidden),'ch1 : intro directe, pas de carte');await p.context().close()}
  {const p=await hub({'lb-ch1-intro':'1'});await p.waitForTimeout(1500);

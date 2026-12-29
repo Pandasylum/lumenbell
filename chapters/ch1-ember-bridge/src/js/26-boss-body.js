@@ -451,10 +451,10 @@ const COLOSSE=(()=>{
   function ik(S,H,side,l1,l2){l1=l1||L1;l2=l2||L2;const dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);const a=Math.atan2(dy,dx);d=Math.min(l1+l2-1,Math.max(Math.abs(l1-l2)+8,d));const b=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d)),e=a+side*b;return[[S[0]+l1*Math.cos(e),S[1]+l1*Math.sin(e)],[S[0]+d*Math.cos(a),S[1]+d*Math.sin(a)]]}
   /* main : g = prise (1 poing fermé), f = ouverture des doigts (0 repliés, 1 tendus), k = griffes sorties */
   function main(c,W,a,far,m){if(m.g>.55&&m.pr!=null)a=m.pr;if(m.g>.55){seg(c,m.ch?SP.poiP:SP.poi_[far],W[0],W[1],a);return}
-    const wa=a+(m.po||0),sg=Math.max(-1,Math.min(1,(.75*Math.sin(wa)+.66*Math.cos(wa))*1.9)),sp=sg<0?-1:1,cu=(lp(1.05,.12,m.f)*(1-.75*m.k)+m.g*.9)*sg,ev=.075+.07*m.f+.12*m.k;c.save();c.translate(W[0],W[1]);c.rotate(a+m.po);
+    const wa=a+(m.po||0),sg=Math.max(-1,Math.min(1,(.75*Math.sin(wa)+.66*Math.cos(wa))*1.9)),cu=(lp(1.05,.12,m.f)*(1-.75*m.k)+m.g*.9)*sg,ev=.075+.07*m.f+.12*m.k;c.save();c.translate(W[0],W[1]);c.rotate(a+m.po);
     const dgt=(x,y,r,l,q)=>{const a1=r+cu*.55*q,a2=a1+cu*.85*q,x2=x+15*l*Math.cos(a1),y2=y+15*l*Math.sin(a1);seg(c,SP.p2[far],x2,y2,a2,l*(1+.55*m.k),l*(1+.12*m.k));seg(c,SP.p1[far],x,y,a1,l,l)};
     dgt(18,-10.5,-1.7*ev,.92,1);dgt(21,-3.6,-.5*ev,1.02,1);img(c,SP.pau[far]);dgt(21,3.6,.7*ev,1.02,1);dgt(17,10.5,2*ev,.9,1);
-    {const q=sp*(.45+.55*Math.abs(sg)),b=1.1*q;seg(c,SP.p2[far],4+13*Math.cos(b),9*q+13*Math.sin(b),(.55-.2*m.k)*q,.85*(1+.4*m.k),.9);seg(c,SP.p1[far],4,9*q,b,.86,.95)}c.restore()}
+    {/* la main se retourne : le pouce traverse la paume, il ne saute pas d'un bord à l'autre */const u=Math.max(.4,Math.abs(sg)),q=sg/u*(.45+.55*u),b=1.1*q;seg(c,SP.p2[far],4+13*Math.cos(b),9*q+13*Math.sin(b),(.55-.2*m.k)*q,.85*(1+.4*m.k),.9);seg(c,SP.p1[far],4,9*q,b,.86,.95)}c.restore()}
   function bras(c,S,H,far,vn,m,sansMain){const [E,W]=ik(S,H,m&&m.cote!=null?m.cote:-1),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
     seg(c,SP.br1[far],S[0],S[1],a1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br1C[far],S[0],S[1],a1);c.restore()}
     if(!sansMain)main(c,W,a2,far,m);
@@ -469,9 +469,11 @@ const COLOSSE=(()=>{
       seg(c,SP.poiD,b.W[0],b.W[1],b.an)};
   /* chaîne : autant de maillons que sa longueur en demande, jamais un trou ; chacun passe dans le suivant. n : 0, les compter ; rend l'angle du bout */
   const CHX=new Float32Array(65),CHY=new Float32Array(65),CHL=new Float32Array(65);
-  function chaine(c,p,k){let L=0;for(let i=0;i<=64;i++){const u=i/64,v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;CHX[i]=a*p[0][0]+b*p[1][0]+d*p[2][0]+e*p[3][0];CHY[i]=a*p[0][1]+b*p[1][1]+d*p[2][1]+e*p[3][1];if(i)L+=Math.hypot(CHX[i]-CHX[i-1],CHY[i]-CHY[i-1]);CHL[i]=L}
-    const n=Math.max(1,Math.round(L/(PAS*k))),M=[];let j=0;for(let i=0;i<n;i++){const d=(i+.5)*L/n;while(j<63&&CHL[j+1]<d)j++;const f=(d-CHL[j])/((CHL[j+1]-CHL[j])||1);M.push([lp(CHX[j],CHX[j+1],f),lp(CHY[j],CHY[j+1],f),Math.atan2(CHY[j+1]-CHY[j],CHX[j+1]-CHX[j])])}
-    const e=Math.max(.9,Math.min(1.12,L/n/(PAS*k)))*k;for(const [s,q] of[[0,0],[1,1],[2,0]])for(let i=q;i<n;i+=2){if(s===2&&i===n-1)continue;const m=M[i],r=Math.cos(m[2])<0;seg(c,SP.mai[s],m[0],m[1],m[2]+(r?Math.PI:0),r?-e:e,k)}
+  /* suit : nom d'une chaîne qui bouge sans cesse ; elle garde son nombre de maillons tant qu'il lui va, sinon ils se redistribuent d'un coup au moindre balancement */
+  const CHN={};
+  function chaine(c,p,k,suit){let L=0;for(let i=0;i<=64;i++){const u=i/64,v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;CHX[i]=a*p[0][0]+b*p[1][0]+d*p[2][0]+e*p[3][0];CHY[i]=a*p[0][1]+b*p[1][1]+d*p[2][1]+e*p[3][1];if(i)L+=Math.hypot(CHX[i]-CHX[i-1],CHY[i]-CHY[i-1]);CHL[i]=L}
+    const l=L/(PAS*k),n=suit&&Math.abs(l-CHN[suit])<1.3?CHN[suit]:Math.max(1,Math.round(l)),M=[];if(suit)CHN[suit]=n;let j=0;for(let i=0;i<n;i++){const d=(i+.5)*L/n;while(j<63&&CHL[j+1]<d)j++;const f=(d-CHL[j])/((CHL[j+1]-CHL[j])||1);M.push([lp(CHX[j],CHX[j+1],f),lp(CHY[j],CHY[j+1],f),Math.atan2(CHY[j+1]-CHY[j],CHX[j+1]-CHX[j])])}
+    const e=Math.max(.86,Math.min(1.16,L/n/(PAS*k)))*k;for(const [s,q] of[[0,0],[1,1],[2,0]])for(let i=q;i<n;i+=2){if(s===2&&i===n-1)continue;const m=M[i],r=Math.cos(m[2])<0;seg(c,SP.mai[s],m[0],m[1],m[2]+(r?Math.PI:0),r?-e:e,k)}
     return n?M[n-1][2]:0}
   /* où la chaîne qu'on vient de tracer entre dans la boule (k : son échelle) : le collier se met là, même chaîne molle */
   function entree(k){const X=CHX[64],Y=CHY[64];let i=0;while(i<56&&Math.hypot(CHX[i]-X,CHY[i]-Y)>26*k)i++;return Math.atan2(CHY[i]-Y,CHX[i]-X)}
@@ -831,7 +833,7 @@ const COLOSSE=(()=>{
     if(!dos)marteau_();if(act&&hm.wN>.55)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an);
     c.save();applyM(o.dF);c.translate(0,-1.6*sf);img(c,SP.paulL);voile(c,SP.paulLC,Math.min(ra,ca));c.restore();
     /* bandoulière : de l'épaule proche à la hanche, elle balance */
-    if(!sil){const a=pt(58+o.dN*.4,-226),m1=pt(40+cha*.5,-186),m2=V.pt(0+cha,-140);seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92);if(s<.999)seg(c,SP.cro,sl[0],sl[1],cro)}
+    if(!sil){const a=pt(58+o.dN*.4,-226),m1=pt(40+cha*.5,-186),m2=V.pt(0+cha,-140);seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92,'bandou');if(s<.999)seg(c,SP.cro,sl[0],sl[1],cro)}
     /* tête */
     c.save();headM();c.translate(-46,-230);c.scale(1.08,1.08);c.translate(46,230);halo(c,-34,-280,58,.42*warm*fl*(1-mort));if(!sil&&mort<.98)couronne(c,rm?.3:t*1.02,warm,1-mort,ven);
     img(c,o.brise?SP.tetB:SP.tet);voile(c,o.brise?SP.tetBC:SP.tetC,ca);const j=(o.jaw||0)*.95;
@@ -893,7 +895,7 @@ const COLOSSE=(()=>{
       return bras(c,S,H,f,ra,m)};
     const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5,-186),m2=ap(V,cha,-140),sl=ap(B,-46,-121),q=p.tire&&p.tire(ap(A,-6,-178));
       /* p.tire : la crosse de l'esprit tient la chaîne, elle se tend jusqu'à elle */if(q){seg(c,SP.pla,sl[0],sl[1],0);for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],.92);return}
-      seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92)};
+      seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92,'bandou')};
     function boule_(){if(sil)return;const sl=ap(B,-46,-121),lib=sl[1]+49,bas=p.bas==null?-20:p.bas,bo=p.bo||0,x=Math.max(0,lib-bas),b=[sl[0]-x*.7+cro*30,Math.min(lib,bas)];let dB=-Math.PI/2;
       if(bo>0){const G=sort(fa,p.bt),f=q=>[lp(sl[0],G[0],bo),lp(sl[1],G[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;/* la flamme de la boule passe sous la chaîne : on voit toujours ce qui la tient */if(p.bfeu&&bo>.5)p.bfeu(c,e[0],e[1]);chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],.92);dB=entree(lp(.8,p.bk||.8,bo));if(bo>.6&&p.hg>.55)serre(c,fa,p.bt);b[0]=e[0];b[1]=e[1]}
       else chaine(c,[sl,[sl[0],sl[1]+8],[b[0],b[1]-24],[b[0],b[1]-15]],.8);

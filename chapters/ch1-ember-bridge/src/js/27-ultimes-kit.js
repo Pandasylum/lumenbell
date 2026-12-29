@@ -36,7 +36,15 @@ function dessine(c,t,regle){const P=V.P,kf=P.kf||0,kn=P.kn||0,/* à genoux ; hl 
  return{det,pointe:[p.ham.x,p.ham.y],coeur:S.tete,ham:[p.ham.x,p.ham.y,a],loin:P.tc<.5?Z.loin:(([E,W])=>{const l=Math.hypot(W[0]-E[0],W[1]-E[1])||1;return[W[0]+(W[0]-E[0])/l*13,W[1]+(W[1]-E[1])/l*13]})(Z.plaies.bras[0]),foyer:S.A(TC[0],TC[1]),gueule:Z.gueule,tete:S.T(-52,-244),ang:S.ang}}
 /* la boule de sa ceinture, vraie image du Chapitre I */
 const boulet=(c,x,y,a,z,d)=>{c.save();c.translate(x,y);COLOSSE.outils().boulet(c,a,z,d);c.restore()};
-const V={P:null,piste:(K,B)=>OM.piste([[-2,{}],...K],B),corps,bord,R0,PO7,pose:poseK,dessine,boulet};return V})();
+/* une main qui passe tout contre son épaule faisait tourner le bras d'un demi-tour en une image : le geste contourne l'épaule à DET.r, dans le même sens, et dure au moins DET.m de part et d'autre ; t0 à t1 : la durée de la scène.
+   Les instants des clés loin de l'épaule ne bougent pas. Contrôle : tests/sauts.js */
+const DET={r:58,m:.12,pas:1/120};function detour(pose,t0,t1){let L=null;const ep=P=>{const S=COLOSSE.os({hx:P.hx,hy:P.hy,b:P.b,v:P.v,a:P.a,te:P.te,el:P.el,F:[P.F,-35.5,0],P:[P.P,-25,0]});return[S.A(-70+P.dF/P.el,-215),S.A(70+P.dN/P.el,-215)]},MA=[['Hx','Hy'],['mx','my']],
+  pol=(P,E,k)=>{const x=P[MA[k][0]]-E[k][0],y=P[MA[k][1]]-E[k][1];return[Math.hypot(x,y),Math.atan2(y,x)]};
+ const fait=()=>{L=[];const n=Math.ceil((t1-t0)/DET.pas),T=[];for(let i=0;i<=n;i++){const t=t0+i*DET.pas,P=pose(t),E=ep(P);T.push([t,pol(P,E,0),pol(P,E,1),P.lh])}const g=Math.round(DET.m/DET.pas);
+  for(const k of [0,1])for(let i=0;i<=n;i++){if(T[i][k+1][0]>=DET.r*.8||T[i][3]<.99)continue;let j=i;while(j<n&&T[j+1][k+1][0]<DET.r*.8)j++;const a=Math.max(0,i-g),b=Math.min(n,j+g);let tour=0;for(let q=a;q<b;q++){const d=T[q+1][k+1][1]-T[q][k+1][1];tour+=d-2*Math.PI*Math.round(d/2/Math.PI)}
+   L.push({k,a:T[a][0],b:T[b][0],r:[T[a][k+1][0],T[b][k+1][0]],o:T[a][k+1][1],tour});i=b}};
+ return t=>{const P=pose(t);if(!L)fait();for(const D of L){if(t<=D.a||t>=D.b)continue;const E=ep(P)[D.k],u=(t-D.a)/(D.b-D.a),r=Math.max(lp(D.r[0],D.r[1],u),DET.r*Math.sin(Math.PI*Math.min(1,Math.max(0,u)))),o=D.o+D.tour*lp(u,sm(u),.7);P[MA[D.k][0]]=E[0]+Math.cos(o)*r;P[MA[D.k][1]]=E[1]+Math.sin(o)*r}return P}}
+const V={P:null,detour,piste:(K,B)=>OM.piste([[-2,{}],...K],B),corps,bord,R0,PO7,pose:poseK,dessine,boulet};return V})();
 const F6=(()=>{const M=LB.matiere,
  {H:H2}=M;
 const TONS={},

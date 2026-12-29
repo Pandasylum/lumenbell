@@ -45,6 +45,7 @@ js/29-matiere-nappe.js
 js/29-matiere-lumiere.js
 js/29-matiere-vraie-lumiere.js
 js/29-passe.js
+js/27-seuil.js
 js/28-ui.js
 js/29-parfait.js
 js/29-tenir.js

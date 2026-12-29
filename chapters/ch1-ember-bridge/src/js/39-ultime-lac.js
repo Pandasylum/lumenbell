@@ -23,7 +23,7 @@ function coups(){const n=ULTN();if(MEM[n])return MEM[n];const T=LAC_T,e=T.pas[n]
  m.sons=[[T.cri,()=>{roar(true);snd('ailes',.9,{rate:.75});snd('embrasement',.6)}],[1.5,()=>snd('plongeon',.6,{rate:1.4})],[1.86,()=>snd('feu-jet',.7,{rate:.85})],...V.flatMap(t=>[[t-.48,()=>snd('ailes',1,{rate:.7})],[t-.4,()=>snd('feu-jet',.7,{rate:.8,layer:true})]]),
   ...(b?[[b-.94,()=>snd('plongeon',.7,{rate:1.2})],[b-.28,()=>whoosh(.5,.09,true)]]:[]),[z-2.3,()=>snd('ailes',1,{rate:.65})],[z-1.84,()=>snd('plongeon',1,{rate:.95})],...[1.35,.95].map(d=>[z-d,()=>snd('coup-sourd',.9,{rate:.6})]),[z-.56,()=>{snd('plongeon',1,{rate:1.25,layer:true});snd('feu-jet',1,{rate:.75,layer:true});cry('cri-rage',.7)}],[z,()=>boom(1.6,.28)]];
  if(b){const f=OM.piste([[b-.94,{x:612,y:456}],[b-.8,{x:618,y:436}],[b-.58,{x:624,y:262}],[b-.38,{x:706,y:112}],[b-.27,{x:716,y:104}],[b,{x:BORD[0],y:BORD[1]},'in']],{x:0,y:0});m.bp=t=>{const q=f(t);return[q.x,q.y]}}
- m.pose=poseU(m,poses(m));return MEM[n]=m}
+ m.pose=poseU(m,GS.detour(poses(m),0,m.fin));return MEM[n]=m}
 /* ses gestes, du cri à l'ouverture */
 function poses(m){const K=[[0,{}],/* il se ramasse, puis hurle, ailes grandes ouvertes */[.26,{hx:14,hy:26,b:-.1,v:-.08,a:-.2,te:-.22,ja:3,Hx:-92,Hy:-92,mx:74,my:-86,wL:.5,wR:.5,bat:0,sw:-.5,Y:14}],[.42,{hx:6,hy:-4,b:.06,v:.07,a:.2,te:.34,ja:24,Hx:-196,Hy:-190,mx:176,my:-210,ho:1,no:1,wL:-.55,wR:-.55,yeux:1,foy:1,ca:.7,emb:.35,sw:.4,Y:-20},'out'],[1.05,{te:.3,ja:20,Y:-26}],
   /* 1. il plonge les deux bras dans la lave */[1.52,{hx:-10,hy:34,b:-.16,v:-.12,a:-.34,te:-.1,ja:8,Hx:-126,Hy:-6,mx:26,my:-2,wL:-.7,wR:-.7,emb:.1,Y:44,sw:-.6,fus:0}],[1.75,{Hx:-122,Hy:0,Y:47,fus:.6}],
