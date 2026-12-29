@@ -529,6 +529,7 @@ LB.audio=(()=>{
     for(const n of [...bufs.keys()])if(!wanted(n)){if(bufs.get(n))A.stat.free++;bufs.delete(n)}
     decodeAll();
   }
+  const FEMME={'encaisser':'encaisser-f'};
   const VOIX={nom:/^voix-c\d/,k:.5,in:.12,out:.25};
   function sourdine(t,d){const g=mus.gain,v=A.music?lv.mus*A.musV/100:0;g.cancelScheduledValues(t);g.setTargetAtTime(v*VOIX.k,t,VOIX.in);g.setTargetAtTime(v,t+d,VOIX.out)}
   function play(n,o){
@@ -536,7 +537,7 @@ LB.audio=(()=>{
     if(!ctx||bg||held)return null;
     const bus=o.bus||'sfx';
     if(bus==='sfx'&&!A.sound||bus==='mus'&&!A.music)return null;
-    const b=bufs.get(n);if(!b)return null;
+    const b=bufs.get(LB.heroine&&LB.heroine()&&FEMME[n]&&bufs.get(FEMME[n])?FEMME[n]:n);if(!b)return null;   
     if(ctx.state!=='running')ensure();
     try{
       const t=Math.max(o.when||0,ctx.currentTime),s=ctx.createBufferSource(),g=ctx.createGain();
