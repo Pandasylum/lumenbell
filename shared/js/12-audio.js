@@ -113,6 +113,8 @@ LB.audio=(()=>{
     decodeAll();
   }
   /* une voix de récit parle (voix-c<n>-*, pas les cris des boss) : la musique baisse le temps de la phrase, dans tous les chapitres. k : niveau pendant la voix ; in, out : constantes de temps de la baisse et de la remontée (s) */
+  /* voix du joueur : son joué quand le joueur est la Veilleuse (LB.heroine) ; un autre personnage n'a pas ce nom, il garde sa voix */
+  const FEMME={'encaisser':'encaisser-f'};
   const VOIX={nom:/^voix-c\d/,k:.5,in:.12,out:.25};
   function sourdine(t,d){const g=mus.gain,v=A.music?lv.mus*A.musV/100:0;g.cancelScheduledValues(t);g.setTargetAtTime(v*VOIX.k,t,VOIX.in);g.setTargetAtTime(v,t+d,VOIX.out)}
   /* joue le fichier n ; o={vol (1), bus ('sfx' par défaut, 'mus', ou un nœud audio), when (instant du contexte), rate (vitesse : 2 = une octave plus haut), loop,
@@ -123,7 +125,7 @@ LB.audio=(()=>{
     if(!ctx||bg||held)return null;
     const bus=o.bus||'sfx';
     if(bus==='sfx'&&!A.sound||bus==='mus'&&!A.music)return null;
-    const b=bufs.get(n);if(!b)return null;
+    const b=bufs.get(LB.heroine&&LB.heroine()&&FEMME[n]&&bufs.get(FEMME[n])?FEMME[n]:n);if(!b)return null;   /* la Veilleuse a sa voix : un seul endroit, les chapitres jouent le même nom */
     if(ctx.state!=='running')ensure();
     try{
       const t=Math.max(o.when||0,ctx.currentTime),s=ctx.createBufferSource(),g=ctx.createGain();

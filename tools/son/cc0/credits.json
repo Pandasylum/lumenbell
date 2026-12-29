@@ -658,6 +658,21 @@
   "url": "https://freesound.org/s/547209/",
   "user": "MrFossy"
  },
+ "encaisser-c1-f": {
+  "id": 464673,
+  "mp3": "https://cdn.freesound.org/previews/464/464673_7358035-lq.mp3",
+  "note": "Voix de la Veilleuse (30 déc. 2026) : même coup 841274 que encaisser-c1, grognement 547209 remplacé par un vrai enregistrement de femme (BranndyBottle, 2019, CC0 lu sur la page), niveau de voix et volume total alignés sur la version homme ; joué à la place de encaisser quand LB.heroine() (shared/js/12-audio.js) ; hors cc0.py",
+  "title": "FemaleGrunt3.wav",
+  "url": "https://freesound.org/s/464673/",
+  "user": "BranndyBottle"
+ },
+ "encaisser-c1-f (coup)": {
+  "id": 841274,
+  "mp3": "",
+  "title": "soft_impact3",
+  "url": "https://freesound.org/s/841274/",
+  "user": "peoplearehappy"
+ },
  "endormi": {
   "id": 121801,
   "mp3": "https://cdn.freesound.org/previews/121/121801_1525789-lq.mp3",

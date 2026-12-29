@@ -10,6 +10,7 @@
     "bloquer": {"fichier": "bloquer-c1", "groupe": "commun"},
     "bouclier-brise": "commun",
     "encaisser": {"fichier": "encaisser-c1", "groupe": "commun"},
+    "encaisser-f": {"fichier": "encaisser-c1-f", "groupe": "commun"},
     "cloche": "commun",
     "clochette": "commun",
     "cri": "commun",
