@@ -34,6 +34,7 @@ js/28-esprit.js
 js/28-elements.js
 js/29-matiere.js
 js/29-matiere-eau.js
+js/29-matiere-flamme.js
 js/29-matiere-plante.js
 js/29-matiere-foudre.js
 js/29-matiere-glace.js

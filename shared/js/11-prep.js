@@ -7,16 +7,18 @@
        Une tâche remet elle-même en place (try / finally) l'état de module qu'elle change.
    - lance(…, {reste}) : pour un film, qui n'a droit à aucun arrêt. Chaque calque cuit est aussi peint pour de bon (peint) ; finit(fn) n'attend que le début (il reste au plus « reste » tâches),
      la suite se prépare pendant le film, T.film ms par image. finit(fn, s) : patience propre ; pour() : l'écran en préparation.
+   - lance(écran déjà affiché, …) : la phase se joue pendant ce travail. T.jeu ms par image au plus, rien pendant un sort (occupe), rien après une image trop longue (T.lent) ; au pire une étape toutes les T.force s.
+   - LB.prep.occupe : fonction du chapitre, vraie pendant un sort ou un contre.
    - LB.prep.toile() : contexte de 1 x 1 pixel pour ces dessins à blanc.
    - LB.prep.sans(ctx, fn) : fn dessine dans ce vrai contexte, mais rien ne s'y pose (découpe vide) : mêmes repères, donc mêmes pièces cuites que dans le jeu.
    - LB.prep.point() : sans effet hors d'une préparation. La première pièce passe toujours : chaque image avance.
    - LB.prep.actif() : vrai pendant une tâche.
    - LB.prep.finit(fn) : le joueur est prêt avant la préparation : elle accélère, puis fn ; presse() : vrai pendant cette attente.
    S'arrête seul au changement d'écran (LB.mem.enter) ; rien ne se prépare en mémoire réduite (LB.lowMem). */
-LB.PREP_T={ms:10,menu:5,choix:10,film:9,presse:24,patience:1.2,attente:.35};   /* temps pris par image (ms), sous la carte, au menu, dont la scène continue de vivre, et au menu des phases, où le joueur va appuyer ; départ après l'arrivée de la carte (s) ; presse et patience : phase choisie avant la fin, temps par image (ms) puis attente la plus longue (s) */
+LB.PREP_T={ms:10,menu:5,choix:10,film:9,jeu:3,lent:21,force:1.5,presse:24,patience:1.2,attente:.35};   /* temps pris par image (ms), sous la carte, au menu, dont la scène continue de vivre, et au menu des phases, où le joueur va appuyer ; départ après l'arrivée de la carte (s) ; presse et patience : phase choisie avant la fin, temps par image (ms) puis attente la plus longue (s) ; jeu, lent, force : pendant qu'une phase se joue */
 LB.prep=(()=>{
   const T=LB.PREP_T,STOP={};
-  let raf=0,suite=null,fond=false,but=null,seuil=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null;
+  let raf=0,suite=null,fond=false,but=null,seuil=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null,avant=0,fait=0,sur=false;
   const arrete=()=>{if(raf)LB.loop.remove(raf);raf=0;file=[];it=null},part=()=>{const f=suite;suite=null;if(f)f()};
   function avance(){
     while(file.length){
@@ -27,11 +29,12 @@ LB.prep=(()=>{
   function pas(now){
     if(LB.mem.screen()!==de){if(fond&&LB.mem.screen()===but){de=but;ms=T.film}else{arrete();suite=null;return}}
     if(!t0)t0=now;if(now-t0<T.attente*1000)return;
+    if(sur){const d=now-avant;avant=now;if(O.occupe&&O.occupe())return;if(d>T.lent&&now-fait<T.force*1000)return;fait=now}
     fin=performance.now()+ms;n=0;
     try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf||file.length<=seuil)part()}
-  return{
-    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;ms=parImage||T.ms;de=LB.mem.screen();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+  const O={occupe:null,
+    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
     arrete,
     /* fn part quand la préparation est finie, au plus tard après T.patience ; tout de suite s'il n'y en a pas. L'écran continue de vivre, au lieu de se figer sur ce qui reste */
     finit(fn,patience){if(!raf||file.length<=seuil){fn();return}suite=fn;ms=T.presse;t0=-1e9;setTimeout(()=>{if(suite===fn){arrete();part()}},(patience||T.patience)*1000)},
@@ -45,4 +48,5 @@ LB.prep=(()=>{
     actif:()=>fin>0,
     reste:()=>file.length,
     toile(){if(!cx){const c=document.createElement('canvas');c.width=c.height=1;cx=c.getContext('2d')}cx.setTransform(1,0,0,1,0,0);return cx}};
+  return O;
 })();
