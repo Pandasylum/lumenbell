@@ -36,6 +36,16 @@ function poing(c){pose_(c,-2,-74,0,.84,c=>{AP(c,'basB');c.translate(0,100);const
     d(-20,-2,.5,-.8,.92);AP(c,'paumeN');[[-15,8],[0,11],[15,8]].forEach(([x,y],i)=>d(x,y,(i-1)*-.12+.2,.5,1));c.translate(0,-100);chaine(c,[[-36,84],[-14,99],[14,99],[36,84]],8,7)})}
 /* le harpon : hampe de bois, crochets de fer pâle */
 function harpon(c){pose_(c,-65+Math.sin(.527)*133,104-Math.cos(.527)*133,PI/2+.527,.89,c=>AP(c,'harpon'));}
+/* le harpon tenu : où sont son anneau et sa pointe à l'écran, pour une pose donnée */
+const HL=[-65+Math.sin(.527)*133,104-Math.cos(.527)*133],HX=(q,x)=>{const a=PI/2+.527,X=(HL[0]+Math.cos(a)*x*.89)*q.sx,Y=(HL[1]+Math.sin(a)*x*.89)*q.sy,C=Math.cos(q.r||0),S_=Math.sin(q.r||0);return[q.x+X*C-Y*S_,q.y+X*S_+Y*C]};
+NV.harponAnneau=q=>HX(q,-114);
+/* le côté de l'anneau qui repasse devant le bras ; a0, a1 : le secteur, à l'écran */
+NV.harponDevant=(c,q,a0,a1)=>{const[x,y]=HX(q,-114);c.save();c.beginPath();c.moveTo(x,y);c.arc(x,y,24*q.sy,a0,a1);c.closePath();c.clip();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx,q.sy);pose_(c,HL[0],HL[1],PI/2+.527,.89,c=>AP(c,'anneauH'));c.restore()};
+/* planté : la pointe est dans le plancher, le bois a éclaté autour */
+NV.harponPlante=(c,q)=>{const[x,y]=HX(q,150),k=q.sy,p=(L,f)=>{c.beginPath();L.forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](x+a*k,y+b*k));c.closePath();c.fillStyle=f;c.fill()};c.save();c.lineJoin='round';
+  /* le trou, puis deux lattes soulevées dans le fil des planches, devant la pointe */p([[-19,-4],[-7,-8],[7,-8],[20,-3],[9,1],[-10,1]],'#050b11');
+  p([[-20,-3],[-9,-6],[-4,-10],[-2,-4],[2,-3],[1,3],[-9,3]],'#0a141b');p([[-18.6,-3],[-9,-5],[-4.8,-8.4],[-3,-3.4],[.6,-2],[0,2],[-9,2]],'#2a3b43');p([[-18.6,-3],[-9,-5],[-4.8,-8.4],[-5.6,-4.4],[-10,-2.6]],'#4c646c');
+  p([[1,-2],[5,-7],[9,-5],[22,-2],[12,3],[2,3]],'#0a141b');p([[2,-1.6],[5.4,-5.4],[9,-3.8],[20,-1.8],[11.6,2],[2.8,2]],'#22323a');p([[2,-1.6],[5.4,-5.4],[9,-3.8],[14,-2.8],[6,-1.6]],'#3f555d');c.restore()};
 const ancre=c=>pose_(c,80,-122,ANCIEN.PHI,1,c=>AP(c,'ancre'));
 /* le battant : son anneau, sa tige, sa boule de fer martelée ; une poire se lisait comme une bouteille (la Direction, 29 déc. 2026) */
 function poire(c){c.lineJoin=c.lineCap='round';const F=(d,col)=>{const p=new Path2D(d);if(col){c.fillStyle=col;c.fill(p)}else{c.strokeStyle=ENC;c.lineWidth=2.8;c.stroke(p)}};
@@ -59,14 +69,27 @@ function couronne(c){c.save();c.lineJoin='round';
 /* la brèche du cœur devient la lanterne : ses rouages derrière le verre, ses barreaux autour, sa tôle arrachée en haut et en bas */
 function cageFond(c){c.fillStyle='#062430';c.fillRect(-40,-36,80,70);const g=c.createRadialGradient(-2,0,3,-2,0,52);g.addColorStop(0,'#7fe6f6');g.addColorStop(.35,'#2aa6c2');g.addColorStop(.75,'#0f5a74');g.addColorStop(1,'rgba(6,48,63,0)');c.fillStyle=g;c.fillRect(-40,-36,80,70);
   c.save();c.beginPath();c.rect(-40,-36,80,70);c.clip();for(const[x,y,k]of[[24,-20,.62],[-28,18,.7],[27,24,.5]]){c.save();c.translate(x,y);c.scale(k,k);AP(c,'roue');c.restore()}c.restore()}
-function colonnes(c,th,face){for(let k=0;k<6;k++){const a=th+PI/6+k*PI/3,z=Math.cos(a);if(face?z<=.02:z>.02)continue;const x=39*Math.sin(a),w=face?2+3.2*z:2.4,y=face?-9*z:4;
-    c.strokeStyle=LAI.encre;c.lineWidth=w+1.4;c.lineCap='butt';c.beginPath();c.moveTo(x,-36+y*.5);c.lineTo(x,34+y);c.stroke();if(!face){c.strokeStyle='#1d3f48';c.lineWidth=w;c.stroke();continue}
-    c.strokeStyle=x>16?FER.ombre:FER.base;c.lineWidth=w;c.stroke();c.strokeStyle=x>16?'#3f8fa0':'#9fe9f4';c.lineWidth=w*.26;c.beginPath();c.moveTo(x-w*.22,-35+y*.5);c.lineTo(x-w*.22,33+y);c.stroke();
-    for(const yy of[-31+y*.55,29+y]){c.fillStyle=LAI.encre;c.fillRect(x-w*.9-.6,yy-2.6,w*1.8+1.2,5.2);c.fillStyle=x>16?LAI.ombre:LAI.clair;c.fillRect(x-w*.9,yy-2,w*1.8,4)}}}
-const SOC=c=>{A.vol(c,'M-49 40L-47 25L-41 23L-36 29L-28 32L-21 30L-17 22L-9 20L-4 27L4 35L14 34L19 27L25 26L30 32L38 30L42 22L47 24L49 40Q46 48 40 50Q0 60 -40 50Q-46 48 -49 40Z',A.BR,A.LUM,{m:40});for(const x of[-38,-20,0,20,38])A.rivet(c,x,46+4.5*(1-x*x/1500),2.4)},
-  COR_=c=>{A.vol(c,'M-46 -46Q0 -56 46 -46L48 -36L44 -27L37 -24L32 -31L21 -35L14 -28L10 -21L1 -22L-4 -31L-15 -34L-24 -31L-29 -23L-37 -22L-41 -30L-48 -34Z',A.BR,A.LUM,{m:36});for(const x of[-37,-19,0,19,37])A.rivet(c,x,-42-3*(1-x*x/1400),2.2)};
+/* les montants : fers plats de cuivre à arêtes, pris dans les deux cercles, sans boule (« les deux tubes gris moche », Kevin, 29 déc. 2026) */
+function colonnes(c,th,face){for(let k=0;k<6;k++){const a=th+PI/6+k*PI/3,z=Math.cos(a);if(face?z<=.02:z>.02)continue;const x=39*Math.sin(a),w=face?2+2.4*z:2,o=x>16,F=(x0,x1,col)=>{c.fillStyle=col;c.fillRect(x+x0*w,-42,(x1-x0)*w,84)};
+    c.fillStyle=ENC;c.fillRect(x-w*.5-1,-42,w+2,84);if(!face){F(-.5,.5,'#241a2c');continue}
+    F(-.5,.5,A.BR[o?1:2]);F(-.5,.12,A.BR[o?2:3]);F(-.5,-.24,A.BR[o?3:5])}}
+/* hauteur d'un bord arraché à l'abscisse x */
+const HAUT_=[[-49,40],[-47,25],[-41,23],[-36,29],[-28,32],[-21,30],[-17,22],[-9,20],[-4,27],[4,35],[14,34],[19,27],[25,26],[30,32],[38,30],[42,22],[47,24],[49,40]],BAS_=[[-48,-34],[-41,-30],[-37,-22],[-29,-23],[-24,-31],[-15,-34],[-4,-31],[1,-22],[10,-21],[14,-28],[21,-35],[32,-31],[37,-24],[44,-27],[48,-36]],
+  aBord=(L,x)=>{for(let i=1;i<L.length;i++)if(x<=L[i][0])return lp(L[i-1][1],L[i][1],(x-L[i-1][0])/(L[i][0]-L[i-1][0]));return L[L.length-1][1]};
+/* les bagues : chaque montant entre dans les deux cercles par une bride rivetée */
+function bagues(c,th){for(let k=0;k<6;k++){const a=th+PI/6+k*PI/3,z=Math.cos(a);if(z<=.02)continue;const x=39*Math.sin(a),w=(2+2.4*z)*.5+2.6*(.45+.55*z),o=x>16;for(const y of[aBord(BAS_,x)-2,aBord(HAUT_,x)+2]){
+    c.fillStyle='rgba(10,5,16,.5)';c.fillRect(x-w,y+3,w*2+1.4,2.6);c.fillStyle=ENC;c.fillRect(x-w-1,y-4.6,w*2+2,9.2);c.fillStyle=A.BR[o?2:3];c.fillRect(x-w,y-3.6,w*2,7.2);c.fillStyle=A.BR[o?3:4];c.fillRect(x-w,y-3.6,w*2,1.8);c.fillStyle=A.BR[1];c.fillRect(x-w,y+2.2,w*2,1.4);A.rivet(c,x,y+.2,1.1+.5*z)}}}
+/* le bord du verre, et l'ombre des deux tôles dessus */
+function bordVerre(c){const f=(L,dy,y)=>{c.beginPath();L.forEach(([x,Y],i)=>c[i?'lineTo':'moveTo'](x+1.5,Y+dy));c.lineTo(50,y);c.lineTo(-50,y);c.closePath()};c.save();c.beginPath();c.rect(-40,-44,80,88);c.clip();c.fillStyle='rgba(4,16,30,.5)';f(BAS_,6,-60);c.fill();f(HAUT_,-2.5,60);c.fill();c.restore();
+  for(const[x,o]of[[-39.4,0],[39.4,1]]){c.fillStyle=ENC;c.fillRect(x-1.7,-42,3.4,84);c.fillStyle=o?'#1d5a6c':'#7fdcea';c.fillRect(x-(o?.9:.7),-42,1.6,84)}}
+/* toute la face, d'une pièce : verre, montants, cercles, brides */
+function cageAvant(c,th,cuit){bordVerre(c);colonnes(c,th,true);if(cuit){SOC(c);COR_(c)}else{socleCage(c);corniche(c)}bagues(c,th)}
+/* l'épaisseur de la tôle : le même bord, décalé vers le vide, à l'ombre, avec son arête */
+const chant=(c,L,dy)=>{for(const[w,k]of[[5,-1],[3,1]]){c.lineJoin='round';c.lineCap='butt';c.strokeStyle=k<0?ENC:A.BR[1];c.lineWidth=w;c.beginPath();L.slice(1,-1).forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y+dy));c.stroke()}};
+const SOC=c=>{chant(c,HAUT_,-1.6);A.vol(c,'M-49 40L-47 25L-41 23L-36 29L-28 32L-21 30L-17 22L-9 20L-4 27L4 35L14 34L19 27L25 26L30 32L38 30L42 22L47 24L49 40Q46 48 40 50Q0 60 -40 50Q-46 48 -49 40Z',A.BR,A.LUM,{m:40});for(const x of[-38,-20,0,20,38])A.rivet(c,x,46+4.5*(1-x*x/1500),2.4)},
+  COR_=c=>{chant(c,BAS_,1.8);A.vol(c,'M-46 -46Q0 -56 46 -46L48 -36L44 -27L37 -24L32 -31L21 -35L14 -28L10 -21L1 -22L-4 -31L-15 -34L-24 -31L-29 -23L-37 -22L-41 -30L-48 -34Z',A.BR,A.LUM,{m:36});for(const x of[-37,-19,0,19,37])A.rivet(c,x,-42-3*(1-x*x/1400),2.2)};
 const poseP=(c,n)=>{const b=NV.piece(n);c.drawImage(b.img,b.ox,b.oy,b.w,b.h)},socleCage=c=>poseP(c,'socle'),corniche=c=>poseP(c,'corniche');
-function cageFace(c){SOC(c);colonnes(c,0,true);COR_(c)}
+function cageFace(c){cageAvant(c,0,1)}
 /* bras de lampe : console de fonte entre le collier tournant et l'œillet de la lampe */
 function console_(c,x0,y0,x1,y1,z){const f=1+.12*z;membre(c,x0,y0,x1,y1,[[0,13*f],[.2,9*f],[.55,8*f],[.82,9*f],[1,12*f]],{e:.2,peint:1,apres:(c,L)=>{if(L>16){filet(c,L*.12,12*f,.2,3);filet(c,L*.86,9.6*f,.2,2.4)}}});}
 /* la lampe : cloche couchée, dessinée vivante ; al = lacet (0 : de face, ±90° : de profil, 180° : de dos), ouv = iris, feu = lumière */
@@ -122,7 +145,7 @@ NV.PC={};for(const n of[...Object.keys(B),'yL','yR','epL','epR'])NV.PC[n]={nom:n
 /* silhouette claire d'une pièce (coup reçu) : petit calque, jamais de filtre plein cadre */
 const BL=NV.reserve(new Map());NV.blanc=(c,n,q,a)=>{const b=NV.piece(n);if(!b)return;let e=BL.get(n);if(!e){BL.set(n,e=NV.toile(b.w*.7,b.h*.7));const x=e.getContext('2d');x.drawImage(b.img,0,0,e.width,e.height);x.globalCompositeOperation='source-in';x.fillStyle='#fff3cf';x.fillRect(0,0,e.width,e.height)}
   c.save();c.globalAlpha*=a;c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx??1,q.sy??1);c.drawImage(e,b.ox,b.oy,b.w,b.h);c.restore()};
-Object.assign(NV,{TIER,rayon,lampe,console_,colonnes,socleCage,corniche,creux,LUM,LUV,CY,PT,ET});
+Object.assign(NV,{TIER,rayon,lampe,console_,colonnes,cageAvant,socleCage,corniche,creux,LUM,LUV,CY,PT,ET});
 /* mettre : la pièce neuve à la place de l'ancienne ; les lampes sont vivantes */
 const FEU={};NV.allume=(n,k)=>{const f=FEU[n]||(FEU[n]={k:0,t:0});f.k=Math.max(k,f.k*Math.exp(-Math.max(0,rt-f.t)*7));f.t=rt};const feuDe=n=>{const f=FEU[n];return f?cl(f.k*Math.exp(-Math.max(0,rt-f.t)*7)):0};
 NV.mettre=(c,p,q)=>{NV.vive();const n=p.nom;q.nom=n;if(n==='yL'||n==='yR'){const d=n==='yL'?-1:1;c.save();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(Math.abs(q.sx),q.sy);NV.consP(c,d);c.restore();return true}

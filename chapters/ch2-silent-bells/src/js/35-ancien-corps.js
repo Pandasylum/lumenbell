@@ -154,17 +154,19 @@ const ancreP=(c,L)=>{
   /* frettes */
   for(const x of[-58,20,64,214,262]){vol(c,`M${x} -13H${x+12}V13H${x}Z`,FE,L,{ct:2.8});rivet(c,x+6,-6,1.8,FE);rivet(c,x+6,6,1.8,FE)}
   /* jas */
-  vol(c,'M-46 -56L-28 -56L-25 0L-28 56L-46 56L-49 0Z',FE,L,{m:22,ct:3.4});for(const s of[-1,1]){c.save();c.translate(-37,s*60);vol(c,'M-13 0A13 13 0 1 0 13 0A13 13 0 1 0 -13 0Z',BR,L,{b:[-13,-13,26,26]});c.restore()}joint(c,'M-49 -14H-26M-49 14H-26',2);
+  /* fer plat de cuivre à bouts carrés : le tube gris à boules, plus jamais (Kevin, 29 déc. 2026) */vol(c,'M-45 -58L-29 -58L-25 0L-29 58L-45 58L-49 0Z',BR,L,{m:22,ct:3.4});tr(c,'M-41.5 -54L-44 0L-41.5 54','rgba(211,154,116,.5)',1.1);tr(c,'M-33 -54L-31 0L-33 54','rgba(20,8,20,.45)',1.6);for(const s of[-1,1]){c.save();c.translate(-37,s*61);vol(c,'M-12 -5L-10 -6.5H10L12 -5V5L10 6.5H-10L-12 5Z',BR,L,{m:14,ct:3});rivet(c,-5,0,1.8);rivet(c,5,0,1.8);c.restore()}joint(c,'M-49 -14H-26M-49 14H-26',2);
   /* cordage rompu, coquillages, algue morte */
   for(let i=0;i<7;i++){const x=88+i*8;tr(c,`M${x} -13Q${x+9} 0 ${x+3} 13`,ENCRE,6.4);tr(c,`M${x} -12Q${x+9} 0 ${x+3} 12`,'#6f6248',5);tr(c,`M${x-.6} -10Q${x+6} -4 ${x+5} 1`,'#a8997a',1.5)}
   berniques(c,288,-34,18,30,4,61);
   const r=rn(9);for(let i=0;i<13;i++){const s=i%2?1:-1,u=r(),x=300-90*u*u-6,y=s*(20+u*140);c.fillStyle=VG[i%3];c.globalAlpha=.5;c.beginPath();c.ellipse(x,y,3+r()*5,2+r()*3,s*.9,0,TAU);c.fill()}c.globalAlpha=1};
 const aplat=(c,L,key)=>{ancreP(c,L);c.globalCompositeOperation='source-atop';c.fillStyle=SOLP[key];c.fillRect(-120,-250,490,500)};
+/* l'anneau du harpon : fer rond forgé, à facettes, pris dans la douille ; à part, pour qu'un tentacule passe dedans */
+const annH=(c,L)=>{c.save();c.translate(-114,0);const la=at2(L[1],L[0]);for(const[w,k]of[[8.4,ENCRE],[6,BR[2]]]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.arc(0,0,11.4,0,TAU);c.stroke()}c.lineCap='butt';for(const[r,w,a,k]of[[12,3.6,1.5,BR[3]],[12.8,2,1,BR[4]],[13.2,1,.6,BR[5]],[9.6,1.8,-1.3,BR[1]]]){const m=a<0?la+Math.PI:la,h=abs(a);c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.arc(0,0,a<0?13:r,m-h,m+h);c.stroke()}c.restore()};
 const harponP=(c,L)=>{   /* origine à la prise, pointe vers +x */
   vol(c,'M-100 -4L92 -5L92 5L-100 4Z',['#1a1014','#33201c','#563526','#7d5236','#ab7a50','#e6bd8c'],L,{m:10,ct:3});
   for(let i=0;i<6;i++){const x=-70+i*9;tr(c,`M${x} -5.4L${x+6} 5.4`,'#2a1a16',3.4);tr(c,`M${x} -5L${x+5.4} 5`,'#8a7a5e',1.7)}
-  c.save();c.translate(-108,0);c.strokeStyle=ENCRE;c.lineWidth=5.4;c.beginPath();c.arc(0,0,9,0,TAU);c.stroke();c.strokeStyle=FE[3];c.lineWidth=4;c.stroke();c.strokeStyle=FE[5];c.lineWidth=1.2;const la=at2(L[1],L[0]);c.beginPath();c.arc(0,0,10,la-.9,la+.9);c.stroke();c.restore();
-  vol(c,'M74 -8L104 -6L104 6L74 8Z',FE,L,{ct:3});rivet(c,82,0,2,FE);
+  annH(c,L);/* la douille : le bois entre dedans, deux rivets la tiennent */vol(c,'M-103 -5.6L-99 -7L-79 -7L-77 -5.6L-77 5.6L-79 7L-99 7L-103 5.6Z',BR,L,{m:14,ct:2.8});c.fillStyle='rgba(20,8,20,.5)';c.fillRect(-77,-5,3,10);for(const x of[-95,-84])rivet(c,x,0,1.8);
+  vol(c,'M74 -8L104 -6L104 6L74 8Z',BR,L,{ct:3});rivet(c,82,0,2);
   vol(c,'M150 0L112 -13L100 -6L84 -25L78 -23L90 -4L90 4L78 20L84 23L100 6L112 13Z',BR,L,{m:22,ct:3.2});
   tr(c,'M147 0L98 0','rgba(20,8,20,.6)',1.8);tr(c,'M147 -.8L98 -1.8','rgba(255,222,188,.4)',1);coulure(c,96,2,9,2.4,'#d8743a',.6)};
 const gantelet=(c,L,T,s)=>{   /* avant-bras : coude en 0, main vers +y */
@@ -242,7 +244,7 @@ const PIECES={
       T(d).forEach(([dd,o,k],i)=>{const q=P(dd,o);c.save();c.translate(q[0],q[1]);c.rotate(PHI-PI/2);c.scale(k,1);K.maille(c,0,0,.3,4.6,v*(.45+.55*k),i%2);c.restore()})}}],
   /* la même en aplat : son flanc (bas, haut, arête) et son ombre, pour l'ancre couchée sur le pont */
   ancreF0:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF0')],ancreF1:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF1')],ancreF2:[[-110,-240,470,480],(c,L)=>aplat(c,L,'ancreF2')],
-  harpon:[[-130,-40,300,80],harponP],
+  harpon:[[-134,-40,304,80],harponP],anneauH:[[-134,-20,40,40],annH],
   cuisseN:[[-40,-20,80,100],(c,L)=>{piston(c,-8,-4,56,14,L);piston(c,9,-4,56,14,L);vol(c,'M-24 -8Q0 -16 24 -8L20 22Q0 32 -20 22Z',BR,L,{ct:3.2});joint(c,'M-21 12Q0 22 21 12')}],
   cuisseL:[[-40,-20,80,100],(c,L)=>{piston(c,-7,-4,56,13,L);piston(c,8,-4,56,13,L);vol(c,'M-21 -8Q0 -16 21 -8L18 22Q0 32 -18 22Z',BL,L,{ct:3.2})}],
   tibiaN:[[-60,-100,120,120],(c,L)=>{cloche(c,BN);c.save();c.translate(0,-70);disque(c,17,BR,L);c.restore()}],tibiaL:[[-60,-100,120,120],(c,L)=>{cloche(c,BF);c.save();c.translate(0,-70);disque(c,15,BL,L);c.restore()}],

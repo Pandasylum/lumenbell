@@ -107,6 +107,14 @@ const regard=(t,i)=>{const u=(t+i*.07)%4.4;let o=.86;if(u<.2)o*=Math.abs(u/.1-1)
 function bras(c,q,u,L,w,ph,o,crocs,rec=1){const zc=q.r>=44&&FB.coupe(u);if(zc)return FB.moignon(c,q,u,L,w,ph,zc);const sg=Math.sign(u)||1,p0=D(q,u,.2),n=26,a=PI/2-sg*(.15+.75*Math.abs(u)+(NV.G2&&q.r>=44?NV.G2.ou*.9:0))+(NV.G2&&q.r>=44?NV.G2.tr:0),en=nage(q.t-.35)*.35;
   const p=pousse(p0[0],p0[1],a,L*q.r,n,x=>sg*(1.1*Math.sin(x*2.6)+en)*rec-(x>.5?sg*(x-.5)*(33+5*Math.sin(q.t*.8+ph)):0)+(.35+1.5*x)*Math.sin(q.t*1.45-x*4.4+ph));
   const nu=q.r>=44&&FB.nu(u);tentacule(c,p,n,w*q.r,Math.max(.8,w*q.r*.035),{v:sg>0?1:-1,crocs,pw:.9,racine:.25,vd:nu?w*q.r:0});if(nu)FB.col(c,p,w*q.r)}
+/* le bras qui tient le harpon : il descend jusqu'à l'anneau, passe dedans, ressort derrière et s'enroule par-dessus (« Sir le harpon », Kevin, 29 déc. 2026). H : la pose du harpon, k : la prise (0 libre, 1 tenu). Il lâche si le corps s'éloigne : le harpon, lui, reste planté */
+const BH=new Float32Array(104);
+function brasH(c,q,x,y,rot,o){const H=NV.tenirH,A=H&&NV.harponAnneau(H.q);if(!A)return 0;const C=Math.cos(-rot),S_=Math.sin(-rot),dx=A[0]-x,dy=A[1]-y,ax=dx*C-dy*S_,ay=dx*S_+dy*C,r=q.r,p0=D(q,-.95,.2),d=Math.hypot(ax-p0[0],ay-p0[1]),k=es(H.k)*(1-es((d/r-3.1)/.5));if(k<.02||ax>p0[0]+r*.3)return 0;
+  const n=52,s=H.q.sy,w=r*.29,sw=Math.sin(q.t*1.3)*r*.07,B=[[p0[0],p0[1]],[p0[0]-r*.2,p0[1]+r*.75+sw],[ax+r*.75,ay+r*.5+sw],[ax+12*s,ay+2.5*s]],T=[[ax+12*s,ay+2.5*s],[ax+3*s,ay-.5*s],[ax-8*s,ay-.5*s],[ax-19*s,ay-4*s],[ax-20*s,ay-15*s],[ax-9*s,ay-20*s],[ax-1*s,ay-13*s],[ax+1*s,ay-6*s]],
+   a=PI/2+.15+.7125,F=pousse(p0[0],p0[1],a,2.7*(.5+.5*o)*r,n,u=>-(1.1*Math.sin(u*2.6)+nage(q.t-.35)*.35)+(u>.5?(u-.5)*(33+5*Math.sin(q.t*.8)):0)+(.35+1.5*u)*Math.sin(q.t*1.45-u*4.4));
+  for(let i=0;i<n;i++){let X,Y;if(i<28){const u=i/27,v=1-u,e=j=>v*v*v*B[0][j]+3*v*v*u*B[1][j]+3*v*u*u*B[2][j]+u*u*u*B[3][j];X=e(0);Y=e(1)}else{const z=(i-27)/24*(T.length-1),j=Math.min(T.length-2,z|0),f=z-j,g=m=>T[Math.max(0,Math.min(T.length-1,m))],e=m=>{const a=g(j-1)[m],b=g(j)[m],c=g(j+1)[m],d=g(j+2)[m];return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f)};X=e(0);Y=e(1)}BH[i*2]=lp(F[i*2],X,k);BH[i*2+1]=lp(F[i*2+1],Y,k)}
+  const nu=FB.nu(-.95);tentacule(c,BH,n,w,2.6,{v:-1,crocs:0,pw:.55,racine:.25,serre:1,vd:nu?w:0});if(nu)FB.col(c,BH,w);
+  if(k>.97){c.save();c.rotate(-rot);c.translate(-x,-y);NV.harponDevant(c,H.q,PI*.78,PI*1.22);c.restore()}return 1}
 function filament(c,q,u,L,ph){const p0=D(q,u,.18),n=20,p=pousse(p0[0],p0[1],PI/2-u*.4,L*q.r,n,x=>1.6*Math.sin(q.t*1.2-x*5+ph)*(.3+x));tentacule(c,p,n,q.r*.1,.5,{sansVent:1,enc:.8,pw:.8,racine:.4})}
 /* ================= blessures de la Sans-Fond, v2 (dans NV) =================
    Niveau n = 0, 1, 2. 1 : le manteau est arraché depuis l'ourlet, on voit la doublure et l'abysse ; deux bras tranchés, des crocs cassés, un œil poché.
@@ -239,7 +247,7 @@ const choc=(c,sol)=>{if(S.phase!==3||S.form!==2)return;const g=950;teinte();(S.w
 return{ourlet,pans,n,nu,col,couronne,tronc,hors,med,pieces,manteau,jupeT,pendent,coupe,moignon,fuite,oeilN,sansOeil,croc,choc}})();
 function corps(c,x,y,r,t,a,o,Q){teinte();const q={def:Q.def,r,t,pli:Q.pli||0,lum:Q.lum??1},clos=Q.clos||0,grand=r>=44,E=Math.max(.7,Math.min(1.4,r*.014));
   c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(Q.rot||0);
-  if(Q.bras)Q.bras(c,0);else if(grand){for(let k=0;k<5;k++)filament(c,q,(k-2)*.42,2.1+(k%3)*.3,k*1.7);for(const[u,L,w,ph]of[[-.95,2.7,.29,0],[.95,2.6,.29,1.4],[-.55,2.5,.27,2.6],[.55,2.55,.27,4]])bras(c,q,u,L*(.5+.5*o),w,ph,o,1)}
+  if(Q.bras)Q.bras(c,0);else if(grand){for(let k=0;k<5;k++)filament(c,q,(k-2)*.42,2.1+(k%3)*.3,k*1.7);for(const[u,L,w,ph]of[[-.95,2.7,.29,0],[.95,2.6,.29,1.4],[-.55,2.5,.27,2.6],[.55,2.55,.27,4]])if(u!==-.95||!brasH(c,q,x,y,Q.rot||0,o))bras(c,q,u,L*(.5+.5*o),w,ph,o,1)}
   if(q.pli)dessous(c,q);   /* déployée, la jupe et les bras le cachent entièrement */
   /* les bras de devant sortent du dessous, la jupe couvre leur racine */
   const avant=()=>{if(Q.bras)Q.bras(c,1);else if(grand)for(const[u,L,w,ph]of[[-.68,1.75,.2,.7],[.7,1.7,.2,3.1],[-.26,2.05,.21,2.0],[.3,1.95,.21,5.0]])bras(c,q,u,L*(.55+.45*o),w,ph,o,0,.55);else for(const[u,ph]of[[-.6,.7],[-.2,2],[.25,3.1],[.65,5]])bras(c,q,u,1.0,.2,ph,o,0,.5);};
