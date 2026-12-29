@@ -7,7 +7,7 @@ const GE2=(()=>{const S1=avancee,am=secousse,PEL=[-10,-160],HA=[-44,-158],HB=[22
 const V=(p,r,X,Y,o)=>({...PO[p],r,X,Y,...o}),B={rest:V('rest',0,0,1),
  thW:V('thW',-.06,-12,18,{H:[30,-134],A:2.8,c:-.03}),thC:V('thW',-.03,-6,22,{H:[36,-132],A:2.82,c:-.05}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
  lowB:V('lowB',.11,20,17,{H:[30,-140],A:2.98,c:-.16}),lowC:V('lowB',.15,25,23,{H:[42,-138],A:3.04,c:-.18}),low:V('low',-.2,-34,27,{H:[-76,-98],A:2.75,c:.05}),
- over:V('over',.06,12,16,{H:[109,-269],A:-.8,c:-.1,p:.6}),overC:V('over',.08,10,30,{H:[114,-266],A:-.76,c:-.14,p:.55}),slam:V('slam',-.24,-38,25,{H:[-92,-190],A:2.71,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
+ over:V('over',.06,12,16,{H:[95,-251],A:-.72,c:-.1,p:.62}),overC:V('over',.08,10,30,{H:[99,-246],A:-.68,c:-.14,p:.6}),slam:V('slam',-.24,-38,25,{H:[-92,-190],A:2.71,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
  pese:V('pese',-.17,-32,14,{H:[-82,-178],A:2.71,c:.06}),pese2:V('pese2',-.27,-42,28,{H:[-100,-194],A:2.71,c:.12}),cede:V('cede',.1,12,7,{H:[-40,-184],A:2.42,c:.16,M:[122,-206],g:1}),retombe:V('retombe',-.15,-26,21,{H:[-84,-148],A:2.63,c:.04}),
  lift:V('lift',.05,8,0,{H:[-24,-196],c:.06}),liftC:V('lift',.08,11,0,{H:[-22,-203],c:.08}),stab:V('stab',-.13,-14,24,{c:.05}),
  aim:V('aim',-.04,-16,6,{H:[-14,-158],A:2.5}),aimE:V('aim',-.13,-30,12,{H:[-22,-150],A:2.54,c:.02}),salute:V('salute',.04,3,2,{H:[-30,-184]}),press:V('salute',-.09,-20,9,{H:[-44,-196],c:.04}),
@@ -75,10 +75,10 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   va=(a,b,k)=>k?[lp(a[0],b[0],k),lp(a[1],b[1],k)]:a,/* la main de devant juste sous la garde, celle du fond au talon : chacune garde sa place sur la fusée, seule ou à deux */fN=cl(((st.f||0)-.12)/.3),au=l=>[H[0]-ca*l,H[1]-sa*l],Hn=va(au(PRISE[0]),st.L,st.f),Hf=va(au(PRISE[1]),st.M,st.g),fF=cl(((st.g||0)-.12)/.3),serre=(E,P,k)=>k?lerpA(A,Math.atan2(P[1]-E[1],P[0]-E[0])-Math.PI/2,k):A;
   P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([40,-104]),6,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>{cotte(c,st.X,st.r);moitie(c,corps,1)});dans(()=>moitie(c,corps,0));
   /* une épaule et son bras, dans l'ordre où ils se cachent : l'épaulière coiffe le haut du bras, qui sort par son bord ; replié, l'avant-bras revient devant elle */
-  const cou=(s,p,P0,far,kS)=>{const S0=R(p),E0=plie(S0,P0,UA,FA,cote(s,far?leve(S0,P0):0)).E,P=poignet(E0,P0,serre(E0,P0,kS)),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
+  const cou=(s,p,P0,far,kS)=>{const S0=R(p),E0=plie(S0,P0,UA,FA,cote(s,far?leve(S0,P0):0)).E,P=poignet(E0,P0,serre(E0,P0,kS)),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E:E1,M,k:kc}=plie(S,P,UA,FA,V),/* poing à l'épaule : le pli n'a plus de sens à lui, le coude pend dessous, un peu dehors */z=far?ez(cl((62-Math.hypot(P[0]-S[0],P[1]-S[1]))/24)):0,E=z?[lp(E1[0],(S[0]+P[0])/2+36,z),lp(E1[1],(S[1]+P[1])/2+62,z)]:E1,a=suitBras(E,S,st.r,far),nu=a<-.5;
     /* l'aisselle : la maille passe sous la tôle du bras */c.save();c.translate(S[0]+s*3,S[1]+6);c.drawImage(L.mail,-22,-30,44,60);c.restore();os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
     if(far||bl<2){c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>coiffe(c,p,a,s,()=>c.drawImage(Q[(far?'epl':'ep')+(nu?'n':'')],far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()}
-    if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}E.av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};return E};
+    if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}else if(far&&Math.hypot(P[0]-S[0],P[1]-S[1])<45)av();/* poing à l'épaule : tout l'avant-bras passe devant elle */E.av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};return E};
   const el=cou(1,SHF,Hf,1,fF);
   const n=R(st.n?[COU[0]+st.n[0],COU[1]+st.n[1]]:COU);c.save();c.translate(n[0],n[1]);c.rotate(st.c+st.r*.6);PL4.tetiere(c,bl);c.restore();
   if(bl>1)dans(()=>PL4.epaule(c));
