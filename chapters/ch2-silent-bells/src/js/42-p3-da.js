@@ -12,8 +12,8 @@ function calque(fn){const e=nouvCalque();e.width=1600;e.height=900;const x=e.get
 
 function chaines(c,k,a=1){if(a<=0)return;c.save();c.globalAlpha*=a;  /* bandoulière -> amarres vers les récifs */
   const m=(p,q)=>[lp(p[0],q[0],k),lp(p[1],q[1],k)];
-  chaine(c,[m([TX+76,G-266],[TX-20,G-150]),m([TX+48,G-196],[TX-90,G-96]),m([TX-20,G-142],[TX-140,G-92]),m([TX-84,G-126],[TX-212,G+2])],17,7,'#7c4c38','#eaa47c');
-  if(k>.5){c.globalAlpha*=(k-.5)*2;chaine(c,[[TX+22,G-150],[TX+96,G-96],[TX+150,G-80],[TX+224,G+2]],15,7,'#7c4c38','#eaa47c')}c.restore()}
+  chaine(c,[m([TX+76,G-266],[TX-20,G-150]),m([TX+48,G-196],[TX-90,G-96]),m([TX-20,G-142],[TX-140,G-92]),m([TX-84,G-126],[TX-212,G+2])],17,7,'#743a34','#b26a4c');
+  if(k>.5){c.globalAlpha*=(k-.5)*2;chaine(c,[[TX+22,G-150],[TX+96,G-96],[TX+150,G-80],[TX+224,G+2]],15,7,'#743a34','#b26a4c')}c.restore()}
 
 function vague(c,x,h,al,dir=1){if(al<=0||h<=1)return;if(SUR.vague(c,x,h,o=>lameOn(o,G,x,h,al,gt,'sea')))return;c.save();c.translate(x,0);c.scale(dir,1);lameOn(c,G,0,h,al,typeof gt==='number'?gt:0,'sea');c.restore()}   // the living wave of the game (34-p2-boss.js)
 /* mécanique : le mouvement attend, part d'un coup, dépasse un peu, claque et s'arrête (boucle de 4,8 s) */
@@ -57,7 +57,7 @@ function phare(x,o={}){const r=rnd(12);
   /* le beffroi du sommet : quatre piles, un joug, et rien dessous */
   pc(x,'M-38 -250V-330H-26V-250ZM26 -250V-330H38V-250Z','#26373c',[['M-38 -250V-330H-33V-250Z','rgba(160,220,204,.28)']],8);
   pc(x,'M-30 -318H30V-306H-30Z','#3a2c26',[['M-30 -318H30V-315H-30Z','rgba(255,200,150,.2)']],5);
-  tr(x,'M-14 -306v8M14 -306v5','#120a0c',6);chaine(x,[[-14,-298],[-16,-290],[-13,-284],[-15,-276]],3,4,'#6e4636','#e2a07a');
+  tr(x,'M-14 -306v8M14 -306v5','#120a0c',6);chaine(x,[[-14,-298],[-16,-290],[-13,-284],[-15,-276]],3,4,'#743a34','#b26a4c');
   tr(x,'M9 -301l5 6 5 -6','#4a2c24',3.4);
   pc(x,'M-48 -330Q-24 -340 -8 -382L0 -396L8 -382Q24 -340 48 -330Z','#16242a',[['M-48 -330Q-24 -340 -8 -382L0 -396L-6 -360Q-14 -336 -30 -330Z','rgba(160,220,204,.2)']],10);
   tr(x,'M0 -396V-412','#2a3b40',2.4);
