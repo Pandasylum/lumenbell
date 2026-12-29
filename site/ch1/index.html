@@ -3770,7 +3770,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fat
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
-  libre:['block','dodge','parfait']};   
+  libre:['block','dodge','riposte','parfait','tot']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
 LB.leconBouton=(on,bat)=>{const w=LB.$('ward');if(!w)return;if(w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on);if(w.classList.contains('bat')!==!!(on&&bat)){w.classList.toggle('bat',!!(on&&bat));w.style.setProperty('--bat',(bat||0)+'s')}};
 LB.tuto={
@@ -3788,7 +3788,7 @@ LB.tuto={
     hammer:[LB._("Mash","Marteler"),LB._("This attack just keeps pushing. Push it back, step by step.","Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.")],
     jump:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
-  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,c]},
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
       parfait:{pc:LB._("*Click* or press *{t}* at the very last moment.","*Clique* ou appuie sur *{t}* au tout dernier instant."),

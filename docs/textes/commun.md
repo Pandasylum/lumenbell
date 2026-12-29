@@ -83,51 +83,49 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 77 | Chapter  | Chapitre  |
 | 78 | Locked | À débloquer |
 | 79 | Available in  | Accessible dans le  |
-| 80 | Available in | Accessible dans |
-| 81 | Chapter  | <i>le </i>Chapitre  |
-| 82 | *Click* or press *{t}* at the very last moment. | *Clique* ou appuie sur *{t}* au tout dernier instant. |
-| 83 | *Tap* the screen at the very last moment. | *Touche* l'écran au tout dernier instant. |
-| 84 | Press *A* at the very last moment. | Appuie sur *A* au tout dernier instant. |
-| 85 | *Click* or press *{t}* when you reach the edge. | *Clique* ou appuie sur *{t}* arrivé au bord. |
-| 86 | *Tap* the screen when you reach the edge. | *Touche* l'écran arrivé au bord. |
-| 87 | Press *A* when you reach the edge. | Appuie sur *A* arrivé au bord. |
-| 88 | *Click* or press *{t}* just before it reaches you. | *Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne. |
-| 89 | *Tap* the screen just before it reaches you. | *Touche* l'écran juste avant qu'il t'atteigne. |
-| 90 | Press *A* just before it reaches you. | Appuie sur *A* juste avant qu'il t'atteigne. |
-| 91 | One hit, *one press*. | Un coup, *un appui*. |
-| 92 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
-| 93 | *Do not press.* | *N'appuie pas.* |
-| 94 | `o.en` | `o.fr` |
-| 95 | Locked | À débloquer |
-| 96 | *Click* or press *{t}* just as the hit lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
-| 97 | *Tap* the screen just as the hit lands. | *Touche* l'écran au moment du coup. |
-| 98 | Press *A* just as the hit lands. | Appuie sur *A* au moment du coup. |
-| 99 | *Hold* the mouse button or {t} until the attack is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
-| 100 | *Hold* your finger on the screen until the attack is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
-| 101 | *Hold* A until the attack is over. | *Maintiens* A jusqu'à la fin du coup. |
-| 102 | *Click* or press {t} to hold, then *press again* after the attack. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
-| 103 | *Tap* the screen to hold, then *tap again* after the attack. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
-| 104 | *Press* A to hold, then *press again* after the attack. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
-| 105 | *Hold* the mouse button or {t}, then *let go* when the ball shakes. | *Maintiens* le clic ou {t}, puis *relâche* quand la boule tremble. |
-| 106 | *Hold* your finger on the screen, then *let go* when the ball shakes. | *Maintiens* le doigt sur l'écran, puis *relâche* quand la boule tremble. |
-| 107 | *Hold* A, then *let go* when the ball shakes. | *Maintiens* A, puis *relâche* quand la boule tremble. |
-| 108 | *Click* or press {t}, then *press again* when the ball shakes. | *Clique* ou appuie sur {t}, puis *recommence* quand la boule tremble. |
-| 109 | *Tap* the screen, then *tap again* when the ball shakes. | *Touche* l'écran, puis *recommence* quand la boule tremble. |
-| 110 | *Press* A, then *press again* when the ball shakes. | *Appuie* sur A, puis *recommence* quand la boule tremble. |
-| 111 | *Click* or press *{t}* when the weak spot opens. | *Clique* ou appuie sur *{t}* quand le point faible s'ouvre. |
-| 112 | *Tap* the screen when the weak spot opens. | *Touche* l'écran quand le point faible s'ouvre. |
-| 113 | Press *A* when the weak spot opens. | Appuie sur *A* quand le point faible s'ouvre. |
-| 114 | *Click* or press *{t}* quickly, over and over. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
-| 115 | *Tap* the screen quickly, over and over. | *Touche* l'écran, vite et plusieurs fois. |
-| 116 | Press *A* quickly, over and over. | Appuie sur *A*, vite et plusieurs fois. |
-| 117 | *Again!* One press is not enough. | *Encore !* Un seul appui ne suffit pas. |
-| 118 | *Let go*, then press again and again. | *Relâche*, puis appuie encore et encore. |
-| 119 | Action | Action |
-| 120 | Pause | Pause |
-| 121 | Retry | Réessayer |
-| 122 | Space | Espace |
-| 123 | Shift | Maj |
-| 124 | Keys | Touches |
-| 125 | Default | Par défaut |
-| 126 | `S.label[0]` | `S.label[1]` |
-| 127 | `o[1]` | `o[2]` |
+| 80 | *Click* or press *{t}* at the very last moment. | *Clique* ou appuie sur *{t}* au tout dernier instant. |
+| 81 | *Tap* the screen at the very last moment. | *Touche* l'écran au tout dernier instant. |
+| 82 | Press *A* at the very last moment. | Appuie sur *A* au tout dernier instant. |
+| 83 | *Click* or press *{t}* when you reach the edge. | *Clique* ou appuie sur *{t}* arrivé au bord. |
+| 84 | *Tap* the screen when you reach the edge. | *Touche* l'écran arrivé au bord. |
+| 85 | Press *A* when you reach the edge. | Appuie sur *A* arrivé au bord. |
+| 86 | *Click* or press *{t}* just before it reaches you. | *Clique* ou appuie sur *{t}* juste avant qu'il t'atteigne. |
+| 87 | *Tap* the screen just before it reaches you. | *Touche* l'écran juste avant qu'il t'atteigne. |
+| 88 | Press *A* just before it reaches you. | Appuie sur *A* juste avant qu'il t'atteigne. |
+| 89 | One hit, *one press*. | Un coup, *un appui*. |
+| 90 | *Nothing to press*: it strikes on its own. | *Aucun appui* : elle part toute seule. |
+| 91 | *Do not press.* | *N'appuie pas.* |
+| 92 | `o.en` | `o.fr` |
+| 93 | Locked | À débloquer |
+| 94 | *Click* or press *{t}* just as the hit lands. | *Clique* ou appuie sur *{t}* au moment du coup. |
+| 95 | *Tap* the screen just as the hit lands. | *Touche* l'écran au moment du coup. |
+| 96 | Press *A* just as the hit lands. | Appuie sur *A* au moment du coup. |
+| 97 | *Hold* the mouse button or {t} until the attack is over. | *Maintiens* le clic ou {t} jusqu'à la fin du coup. |
+| 98 | *Hold* your finger on the screen until the attack is over. | *Maintiens* le doigt sur l'écran jusqu'à la fin du coup. |
+| 99 | *Hold* A until the attack is over. | *Maintiens* A jusqu'à la fin du coup. |
+| 100 | *Click* or press {t} to hold, then *press again* after the attack. | *Clique* ou appuie sur {t} pour tenir, puis *recommence* après le coup. |
+| 101 | *Tap* the screen to hold, then *tap again* after the attack. | *Touche* l'écran pour tenir, puis *recommence* après le coup. |
+| 102 | *Press* A to hold, then *press again* after the attack. | *Appuie* sur A pour tenir, puis *recommence* après le coup. |
+| 103 | *Hold* the mouse button or {t}, then *let go* when the ball shakes. | *Maintiens* le clic ou {t}, puis *relâche* quand la boule tremble. |
+| 104 | *Hold* your finger on the screen, then *let go* when the ball shakes. | *Maintiens* le doigt sur l'écran, puis *relâche* quand la boule tremble. |
+| 105 | *Hold* A, then *let go* when the ball shakes. | *Maintiens* A, puis *relâche* quand la boule tremble. |
+| 106 | *Click* or press {t}, then *press again* when the ball shakes. | *Clique* ou appuie sur {t}, puis *recommence* quand la boule tremble. |
+| 107 | *Tap* the screen, then *tap again* when the ball shakes. | *Touche* l'écran, puis *recommence* quand la boule tremble. |
+| 108 | *Press* A, then *press again* when the ball shakes. | *Appuie* sur A, puis *recommence* quand la boule tremble. |
+| 109 | *Click* or press *{t}* when the weak spot opens. | *Clique* ou appuie sur *{t}* quand le point faible s'ouvre. |
+| 110 | *Tap* the screen when the weak spot opens. | *Touche* l'écran quand le point faible s'ouvre. |
+| 111 | Press *A* when the weak spot opens. | Appuie sur *A* quand le point faible s'ouvre. |
+| 112 | *Click* or press *{t}* quickly, over and over. | *Clique* ou appuie sur *{t}*, vite et plusieurs fois. |
+| 113 | *Tap* the screen quickly, over and over. | *Touche* l'écran, vite et plusieurs fois. |
+| 114 | Press *A* quickly, over and over. | Appuie sur *A*, vite et plusieurs fois. |
+| 115 | *Again!* One press is not enough. | *Encore !* Un seul appui ne suffit pas. |
+| 116 | *Let go*, then press again and again. | *Relâche*, puis appuie encore et encore. |
+| 117 | Action | Action |
+| 118 | Pause | Pause |
+| 119 | Retry | Réessayer |
+| 120 | Space | Espace |
+| 121 | Shift | Maj |
+| 122 | Keys | Touches |
+| 123 | Default | Par défaut |
+| 124 | `S.label[0]` | `S.label[1]` |
+| 125 | `o[1]` | `o[2]` |
