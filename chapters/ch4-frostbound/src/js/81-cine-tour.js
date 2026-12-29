@@ -4,7 +4,7 @@
    E : les pièces des films sont composées une fois pour toutes sur 1300 unités (960 et deux ailes de 170), quel que soit l'écran ; celles de la terrasse gardent la largeur de l'écran (K4.E).
    Finesse : kM(m, z), jamais plus que l'image du film ne montre (LB.CINE_T.kCoarse sur téléphone), z étant l'agrandissement du plan. */
 const CI=(()=>{
-const {R,T,V,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,brise,forme,rangs,neige,glacons,cristal,voile}=K4,E=170,B4=K4.B,D=LB.da,FX=LB.fx;
+const {R,T,V,TAU,cl,ez,lp,rn,lg,poly,lisse,ligne,brise,forme,rangs,neige,glacon,glacons,cristal,voile}=K4,E=170,B4=K4.B,D=LB.da,FX=LB.fx;
 const papier=['#13294c','#2f5076','#6189a5','#a5c4cd','#dfe8de','#fdf9e8'];
 Object.assign(R,{papier,encre:['#03060f','#0c1830','#1d3a63','#4b7196'],cuir3:['#150f1e','#3a2430','#6a4242','#a9786a','#e3c4a8'],verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4'],main:['#132338','#33586f','#6a92a4','#a6c8d0','#e4f2ea'],
   cendre:['#101118','#25262f','#454550','#6f6e78','#a3a2a8','#d5d6d8','#f2f3f1'],suie:['#0b0a0d','#1a171b','#322b2e','#544a4a','#82746e','#b5a89e'],loin5:['#34353f','#50505a','#74727a','#9b979a','#c0bab6','#e6e0d6']});
@@ -51,28 +51,31 @@ const MUR4=[[[-.2,.24,.7,.115],[.17,.9,.56,.125],[0,.58,1,.105],[-.1,.42,.5,.135
 function mur4(c,bord,y,n,l,f,sd,v){const q=rn(sd),b=bord(y);c.save();c.globalCompositeOperation='source-atop';poly(c,[[n*b,y-l*.1],[n*(b-l*.26),y+l*.06],[n*(b-l*.32),y+l*.3],[n*(b-l*.12),y+l*.5],[n*b,y+l*.46]],'rgba(22,62,128,.4)');c.restore();
   croute4(c,n*(b-l*.06),y+l*.05,l*.24,l*.4,sd+1,v-.08);for(const [d,a,k,e] of MUR4[f]){const Y=y+d*l,z=l*.13;pousse4(c,n*(bord(Y)-z),Y+l*.07,n*(a+(q()-.5)*.08),l*k+z,Math.max(1.5,l*k*e),v+.12*(q()-.5))}
   /* le gel repasse sur les pieds, de petits éclats y percent */croute4(c,n*(b-l*.12),y+l*.1,l*.1,l*.24,sd+2,v+.04);for(let i=0;i<4;i++){const s=(i-1.5)/1.5,Y=y+l*(.07+s*.14);pousse4(c,n*(bord(Y)-l*(.05+.08*q())),Y,n*(.55+s*.22+(q()-.5)*.25),l*(.15+.09*q()),l*(.04+.012*q()),v+.05)}}
+/* sous4 : le dessous d'une ogive (ouvre4), pour y pendre des glaçons */
+const sous4=(X,Y,w,h)=>{const A=LB.vol.arc(0,0,w,h,14);return x=>{let m=0;for(let i=1;i<A.length;i++){const a=A[i-1],b=A[i],u=(x-X-a[0])/(b[0]-a[0]);if(u>=0&&u<=1)m=Math.max(m,lp(a[1],b[1],u))}return Y-(m||h*.6)}};
 /* ---------- la tour IV : la tour des archives prise dans le givre. Pied en 0, 352 de haut ; g : la version toute givrée de l'outro 3 ; z : agrandissement des gros plans ---------- */
 function tourIV(g,z){return LB.cacheLayer(200,420,c=>{c.translate(100,392);const base={eye:-60,D:460,side:1,R:R.pierre};let v;
   const lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(Math.sin(a)-.08)/.92),1.25);
   /* au pied, derrière : la même glace qu'au sommet, deux grandes gerbes inégales serrées contre le mur */gerbe4(c,-36,2,-.1,56,-1,201,-.14);gerbe4(c,39,4,.14,44,1,203,.02);
   V.revol(c,{...base,prof:y=>27+(y+152)/152*6,y0:6,y1:-150,hh:10,sw:14,seed:31,lum:lum(.6,.16)});
-  /* coulées de glace, meurtrières */
-  for(const [x,l,w] of [[-21,84,5],[-6,52,4],[6,62,4],[21,66,4]]){poly(c,[[x-w,-150],[x+w,-150],[x+w*.5,-150+l*.6],[x,-150+l],[x-w*.6,-150+l*.55]],T('glace',x<0?.3:.56));poly(c,[[x,-150],[x+w,-150],[x+w*.5,-150+l*.6],[x,-150+l]],T('glace',x<0?.5:.86))}
   /* un cordon à mi-hauteur, deux contreforts */v=V.revol(c,{...base,prof:y=>30.6+(y+152)/152*6,y0:-76,y1:-80,hh:4,sw:11,seed:33,lum:lum(.62,.22)});V.arete(c,v,-80,R.pierre,1,1.1,1);neige(c,-33,33,-79,3,34,1);contref4(c,-21,9,6,-54,35);contref4(c,22,9,6,-54,36);
   for(const [x,y] of [[1,-56],[-9,-106],[11,-122]])ouvre4(c,x,y,2.7,15,6,.26,(c,B)=>{ligne(c,[[x+2,y],[x+2,y-17]],T('fer',.2),.8)});
-  /* les corbeaux qui portent l'anneau : chacun sa face, son flanc, son ombre */for(let i=0;i<9;i++){const a=-1.25+i*2.5/8,q=28*Math.sin(a),w=5.2*Math.cos(a)+.6,t=.2+.34*cl((Math.sin(a)+.4)/1.4);poly(c,[[q-w*.5-2,-134],[q-w*.5,-150],[q+w*.5,-150],[q-1,-136]],'rgba(3,9,30,.45)');poly(c,[[q-w*.5,-150],[q-w*.5,-143],[q-w*.34,-138],[q+w*.34,-138],[q+w*.5,-143],[q+w*.5,-150]],T('pierre',t));poly(c,[[q+w*.5,-150],[q+w*.5,-143],[q+w*.34,-138],[q+w*.34+1.8*Math.cos(a),-139.4],[q+w*.5+2.2*Math.cos(a),-144],[q+w*.5+2.2*Math.cos(a),-150]],T('pierre',t+.34));ligne(c,[[q-w*.5,-143],[q+w*.5,-143]],T('pierre',t+.24,.7),.5)}
+  /* les corbeaux qui portent l'anneau : chacun sa face, son flanc ; puis l'ombre de l'anneau, fondue, sur eux et sur le mur */
+  for(let i=0;i<9;i++){const a=-1.25+i*2.5/8,q=28*Math.sin(a),w=5.2*Math.cos(a)+.6,t=.2+.34*cl((Math.sin(a)+.4)/1.4);poly(c,[[q-w*.5,-150],[q-w*.5,-143],[q-w*.34,-138],[q+w*.34,-138],[q+w*.5,-143],[q+w*.5,-150]],T('pierre',t));poly(c,[[q+w*.5,-150],[q+w*.5,-143],[q+w*.34,-138],[q+w*.34+1.8*Math.cos(a),-139.4],[q+w*.5+2.2*Math.cos(a),-144],[q+w*.5+2.2*Math.cos(a),-150]],T('pierre',t+.34));ligne(c,[[q-w*.5,-143],[q+w*.5,-143]],T('pierre',t+.24,.7),.5)}
+  c.save();c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,0,-150,0,-126,[[0,'rgba(3,9,30,.6)'],[1,'rgba(3,9,30,0)']]);c.fillRect(-34,-152,68,26);c.restore();
+  /* coulées de glace, collées au mur */{const q=rn(37);for(const [x,l,w] of [[-22,68,4.2],[-17.5,34,2.7],[-6,25,2.7],[2.5,64,3.8],[17,27,2.6],[21.5,54,3.4]])glacon(c,x,-153,l,w,q)}
   /* porte : ogive à voussure, battants pris */
-  ouvre4(c,0,3,10.5,42,7,.34,(c,B,p)=>{c.save();c.clip(B);for(const g of [-1,1]){/* deux battants bardés, leurs planches, le jour entre eux */const x0=g<0?-11:.5,x1=g<0?-.5:11;poly(c,[p(x0,0,7),p(x0,44,7),p(x1,44,7),p(x1,0,7)],T('bois',g<0?.22:.32));for(let k=1;k<4;k++){const X=lp(x0,x1,k/4);ligne(c,[p(X,0,7),p(X,44,7)],T('bois',.04),.7);ligne(c,[p(X+.6,0,7),p(X+.6,44,7)],T('bois',.6,.5),.4)}for(const Y of [8,23,35]){poly(c,[p(x0,Y,6.6),p(x0,Y+2.4,6.6),p(x1,Y+2.4,6.6),p(x1,Y,6.6)],T('fer',.34));ligne(c,[p(x0,Y+2.4,6.6),p(x1,Y+2.4,6.6)],T('fer',.8,.8),.5);for(let k=0;k<4;k++){const q=p(lp(x0+1.2,x1-1.2,k/3),Y+1.2,6.4);c.fillStyle=T('fer',.9);c.fillRect(q[0]-.4,q[1]-.5,.9,.9)}}const q=p(g*2.2,18,6);c.strokeStyle=T('fer',.75);c.lineWidth=.8;c.beginPath();c.arc(q[0],q[1],1.5,0,TAU);c.stroke()}c.restore()});glacons(c,-10,10,-40,14,9,3.4);neige(c,-15,15,3,6,11,1);
+  ouvre4(c,0,3,10.5,42,7,.34,(c,B,p)=>{c.save();c.clip(B);for(const g of [-1,1]){/* deux battants bardés, leurs planches, le jour entre eux */const x0=g<0?-11:.5,x1=g<0?-.5:11;poly(c,[p(x0,0,7),p(x0,44,7),p(x1,44,7),p(x1,0,7)],T('bois',g<0?.22:.32));for(let k=1;k<4;k++){const X=lp(x0,x1,k/4);ligne(c,[p(X,0,7),p(X,44,7)],T('bois',.04),.7);ligne(c,[p(X+.6,0,7),p(X+.6,44,7)],T('bois',.6,.5),.4)}for(const Y of [8,23,35]){poly(c,[p(x0,Y,6.6),p(x0,Y+2.4,6.6),p(x1,Y+2.4,6.6),p(x1,Y,6.6)],T('fer',.34));ligne(c,[p(x0,Y+2.4,6.6),p(x1,Y+2.4,6.6)],T('fer',.8,.8),.5);for(let k=0;k<4;k++){const q=p(lp(x0+1.2,x1-1.2,k/3),Y+1.2,6.4);c.fillStyle=T('fer',.9);c.fillRect(q[0]-.4,q[1]-.5,.9,.9)}}const q=p(g*2.2,18,6);c.strokeStyle=T('fer',.75);c.lineWidth=.8;c.beginPath();c.arc(q[0],q[1],1.5,0,TAU);c.stroke()}c.restore()});glacons(c,-8,8,-40,13,9,3,sous4(0,3,10.5,42));neige(c,-15,15,3,6,11,1);
   /* corniche et terrasse en anneau */
   v=V.revol(c,{...base,prof:y=>27+(-150-y)*.55,y0:-148,y1:-160,hh:6,sw:10,seed:41,lum:lum(.62,.22)});V.arete(c,v,-160,R.pierre,1,1.1,1.3);
-  V.revol(c,{...base,prof:()=>31,y0:-160,y1:-173,hh:13,sw:7,j:1.6,seed:43,lum:lum(.62,.2)});v=V.revol(c,{...base,prof:()=>33,y0:-172,y1:-176,hh:4,sw:12,seed:45,lum:lum(.6,.3)});neige(c,-33,33,-176,5,47,1);glacons(c,-26,27,-149,20,49,5);
+  V.revol(c,{...base,prof:()=>31,y0:-160,y1:-173,hh:13,sw:7,j:1.6,seed:43,lum:lum(.62,.2)});v=V.revol(c,{...base,prof:()=>33,y0:-172,y1:-176,hh:4,sw:12,seed:45,lum:lum(.6,.3)});neige(c,-33,33,-176,5,47,1);glacons(c,-27,27,-149,29,53,5.4,x=>-148.5-5.2*Math.sqrt(Math.max(0,1-x*x/790)));
   /* fût haut, chambre de la cloche */
   V.revol(c,{...base,prof:y=>21+(y+262)/87*4,y0:-177,y1:-262,hh:9,sw:12,seed:51,lum:lum(.64,.17)});
   const cloche4=c=>{c.fillStyle='#0a2752';c.fillRect(-14,-252,34,64);/* la poutre qui la porte */poly(c,[[-14,-236],[20,-236],[20,-231],[-14,-231]],T('bois',.2));ligne(c,[[-14,-236],[20,-236]],T('bois',.6,.8),.7);
 
   poly(c,[[-13,-190],[-13,-232],[-4,-240],[5,-236],[13,-226],[13,-190]],T('glace',.24));poly(c,[[2,-190],[5,-236],[13,-226],[13,-190]],T('glace',.5));
   c.fillStyle=T('fer',.3);c.fill(new Path2D('M-2 -232H2V-228Q7 -226 7.4 -212L10 -204H-10L-7.4 -212Q-7 -226 -2 -228Z'));c.fillStyle=T('fer',.66);c.fill(new Path2D('M1 -228Q6 -226 6.4 -212L8.6 -205H2Z'));c.fillStyle=T('fer',.3);c.beginPath();c.arc(0,-202,2.2,0,TAU);c.fill();
-  poly(c,[[-9,-190],[-11,-214],[-3,-236],[-5,-190]],T('glace',.86,.2));poly(c,[[4,-190],[8,-222],[11,-216],[9,-190]],T('glace',1,.24))};ouvre4(c,0,-190,11.5,56,7,.32,(c,B)=>{c.save();c.clip(B);cloche4(c);c.restore()});glacons(c,-10,10,-243,11,55,3);
+  poly(c,[[-9,-190],[-11,-214],[-3,-236],[-5,-190]],T('glace',.86,.2));poly(c,[[4,-190],[8,-222],[11,-216],[9,-190]],T('glace',1,.24))};ouvre4(c,0,-190,11.5,56,7,.32,(c,B)=>{c.save();c.clip(B);cloche4(c);c.restore()});glacons(c,-8.5,9,-243,15,55,3,sous4(0,-190,11.5,56));
   /* collerette, flèche d'ardoises */
   v=V.revol(c,{...base,prof:y=>21+(-262-y)*1.1,y0:-260,y1:-271,hh:5.5,sw:9,seed:61,lum:lum(.62,.22)});V.arete(c,v,-271,R.pierre,1,1.1,1.3);glacons(c,-29,30,-270,22,63,4.6);
   V.revol(c,{...base,prof:y=>{const u=(-271-y)/82;return Math.max(1,30*(1-u)*(1-.2*Math.sin(Math.PI*u)))},y0:-271,y1:-352,hh:6,sw:6.4,j:.5,ecaille:1,seed:71,lum:lum(.6,.13)});
@@ -90,7 +93,7 @@ function tourIV(g,z){return LB.cacheLayer(200,420,c=>{c.translate(100,392);const
   if(g){/* tout pris : le givre couvre chaque pierre, les arêtes blanchissent */
     c.save();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(196,228,234,.6)';c.fillRect(-100,-392,200,420);c.fillStyle='rgba(60,128,170,.28)';c.fillRect(-100,-392,92,420);const r=rn(12);c.lineCap='round';
     for(let i=0;i<340;i++){const x=(r()-.5)*70,y=10-r()*360,l=5+r()*11,a=-1.57+(r()-.5)*1.5;c.strokeStyle=T('neige',x>-6?1:.62,.35+.5*r());c.lineWidth=.8+r()*1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();if(l>11){c.lineWidth=.8;for(const s of [-.8,.8]){const m=[x+Math.cos(a)*l*.5,y+Math.sin(a)*l*.5];c.beginPath();c.moveTo(m[0],m[1]);c.lineTo(m[0]+Math.cos(a+s)*l*.4,m[1]+Math.sin(a+s)*l*.4);c.stroke()}}}c.restore();
-    glacons(c,-26,26,-150,44,81,4);glacons(c,-20,21,-262,48,83,4);glacons(c,-14,14,-236,40,85,3);for(const [x,y,w] of [[-24,-120,14],[14,-84,18],[-20,-40,16],[-16,-206,12]])neige(c,x-w/2,x+w/2,y,6,x+90,1);
+    glacons(c,-26,26,-150,44,81,4);glacons(c,-20,21,-262,48,83,4);glacons(c,-8.5,9,-236,30,85,3,sous4(0,-190,11.5,56));for(const [x,y,w] of [[-24,-120,14],[14,-84,18],[-20,-40,16],[-16,-206,12]])neige(c,x-w/2,x+w/2,y,6,x+90,1);
     /* le gel monte : la glace gagne d'autres coins */mur4(c,fut,-30,1,26,0,313,.14);mur4(c,ter,-164,-1,20,3,317,.08)}
   },{jet:true,k:z>1?kM(2.2,z):kM(1.5)})}
 /* piton sous la tour, perdu dans la mer de nuages */

@@ -54,8 +54,21 @@ const BO={...LB.bois.de({bois:['#0a0d1a','#181c2e','#2b2d40','#46444f','#726a6c'
 /* neige d'un rebord, d'un chapiteau, d'un pied de mur : la neige posée commune (LB.matiere.enneige), en congères inégales, d'un bout à l'autre ; h son épaisseur, le clair est du côté s (1 : droite) */
 function neige(c,x0,x1,y,h,seed,s){const w=x1-x0,b=Math.min(w*.2,h*1.1+2),n=Math.floor(w/64),r=rn(seed);
   LB.matiere.enneige(c,[[x0-2.5,y+h*.32],[x0+b*.4,y+h*.05],[x0+b,y],[x1-b,y],[x1-b*.4,y+h*.05],[x1+2.5,y+h*.32]],{h,lap:Math.max(1.6,Math.min(8,h*.66)),fin:Math.min(w*.3,h*1.7+2),pente:[.2,.75],tas:Array.from({length:n},(_,k)=>[x0+w*(k+.2+.6*r())/n,14+24*r(),r()*1.05-.45]),givre:h<4?.25:.45,coule:h<5?0:Math.round(w/90),cote:s||1,sd:1+Math.abs(Math.round(seed||0))%59})}
-/* glaçons sous une arête */
-function glacons(c,x0,x1,y,len,seed,pas){const r=rn(seed);for(let x=x0+r()*6;x<x1;x+=(pas||7)*(.5+r()*1.2)){const l=len*(.25+r()*r()*1.1),w=1.4+l*.07;poly(c,[[x-w,y],[x+w,y],[x+.3,y+l]],T('glace',.5));poly(c,[[x,y],[x+w,y],[x+.3,y+l]],T('glace',.86));if(l>len*.6){c.fillStyle=T('glace',1,.9);c.fillRect(x+w*.3,y,.8,l*.45)}}}
+/* glacon : un seul glaçon, d'eau gelée ; (x, y) naissance, l longueur, w demi-largeur au pied, q tirage. Il s'évase au pied, s'affine par bosses, un peu tors ; rond (ombre d'un côté, jour de l'autre), on voit la pierre au travers ; casse : le bout manque */
+function glacon(c,x,y,l,w,q,casse){const N=9,b=(q()-.5)*l*.07,f=q()*TAU,k=casse?.5+.2*q():1,G=[],D=[],A=u=>{const e=w*(Math.pow(1-u,.8)*(.74+.1*Math.sin(u*(7+l*.12)+f))+.5*Math.pow(1-Math.min(1,u/.22),2)),m=x+b*u*u+.12*w*Math.sin(u*5+f);return[m,y+l*u,Math.max(.16,e)]};
+  for(let i=0;i<=N;i++){const p=A(k*i/N);G.push([p[0]-p[2],p[1]]);D.push([p[0]+p[2],p[1]+(casse&&i===N?-w*.5:0)])}
+  const P=[...G,...D.reverse()],g=lg(c,x-w,0,x+w,0,[[0,T('glace',.2,.95)],[.24,T('glace',.42,.92)],[.5,T('glace',.6,.84)],[.78,T('glace',.84,.94)],[1,T('glace',.62,.97)]]);poly(c,P,g);
+  /* l'eau du coeur, plus sombre ; le reflet, mince, coupé par une bosse */const fil=(u0,u1,d,e,v,a)=>{const L=[],M=[];for(let i=0;i<=5;i++){const u=lp(u0,u1,i/5)*k,p=A(u),z=p[2]*e*Math.sin(Math.PI*i/5);L.push([p[0]+p[2]*d-z,p[1]]);M.push([p[0]+p[2]*d+z,p[1]])}poly(c,[...L,...M.reverse()],T('glace',v,a))};
+  fil(.06,.62,-.3,.26,.1,.42);const h=.3+.2*q();fil(.04,h,.42,.17,1,.92);fil(h+.07,.9,.36,.2,1,.8);
+  /* pied blanchi par le gel */const z=lg(c,0,y-1,0,y+Math.min(l*.3,w*2.4),[[0,T('glace',.96,.9)],[1,T('glace',.9,0)]]);poly(c,P,z);
+  if(casse){const p=A(k);poly(c,[[p[0]-p[2],p[1]],[p[0]+p[2],p[1]-w*.5],[p[0]+p[2]*.2,p[1]+w*.12]],T('glace',.98))}else if(l>9&&q()<.3){const p=A(1);c.fillStyle=T('glace',.96);c.beginPath();c.ellipse(p[0],p[1]+.3,.34+w*.05,.6+w*.08,0,0,TAU);c.fill()}}
+/* glaçons sous une arête, de x0 à x1 : l'eau a coulé à quelques endroits, le reste est nu. Des grappes soudées au pied autour d'un grand, des isolés, des trous ; tous naissent d'un bourrelet de gel qui suit la pierre.
+   len : longueur des plus grands ; pas : écart moyen ; bord(x) : où finit la pierre, quand elle n'est pas droite */
+function glacons(c,x0,x1,y,len,seed,pas,bord){const r=rn(seed),Y=bord||(()=>y),e=pas||7,L=[],W=x1-x0;let x=x0+e*.5*r();
+  while(x<x1-e*.15){const n=r()<.36?1:2+Math.floor(r()*2.6),l=len*(n===1?.22+.4*r():.5+.62*r()*r()+.12*r()),m=Math.floor(r()*n);for(let i=0;i<n&&x<x1;i++){const h=i===m?l:l*(.16+.42*r()),w=.8+h*(.066+.034*r())+len*.014;L.push([x,h,w]);x+=w*(1.15+.55*r())+e*.1}x+=e*(.35+1.7*r()*r())}
+  /* le bourrelet : épais là où ça coule, presque rien ailleurs */const n=Math.max(8,Math.round(W/Math.max(.9,e*.22))),H=[],B=[];for(let i=0;i<=n;i++){const u=x0+W*i/n;let g=0;for(const [a,h,w] of L)g=Math.max(g,(w*.9+.4)*Math.max(0,1-Math.abs(u-a)/(w*2.1)));H.push([u,Y(u)-.5]);B.push([u,Y(u)+(g+.25+.45*r())*Math.min(1,Math.min(i,n-i)/2)])}
+  for(const [a,h,w] of L.slice().sort((p,q)=>q[1]-p[1]))glacon(c,a,Y(a)+.2,h,w,r,h>len*.3&&r()<.14);
+  poly(c,[...H,...B.slice().reverse()],T('neige',.7,.95));poly(c,[...B,...B.slice().reverse().map(([u,v])=>[u,lp(Y(u),v,.55)])],T('glace',.62,.7))}
 /* cristal : prisme de glace à trois pans, pointe biseautée ; (x,y) pied, a angle (0 : vers le haut), l longueur, w demi-largeur, v clarté */
 function cristal(c,x,y,a,l,w,v){if(l<1)return;v=v||0;c.save();c.translate(x,y);c.rotate(a);const t=l*.74;
   poly(c,[[-w,0],[-w*.86,-t],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.3+v));poly(c,[[w*.2,0],[w*.3,-t*.94],[-w*.1,-l],[w*.9,-t*.9],[w,0]],T('glace',.74+v));poly(c,[[-w*.35,0],[-w*.25,-t],[-w*.1,-l],[w*.3,-t*.94],[w*.2,0]],T('glace',.5+v));
@@ -83,4 +96,4 @@ const voile=(c,y0,y1,col,a0,a1,x0,x1)=>{c.fillStyle=lg(c,0,y0,0,y1,[[0,css(col,a
 const OR=LB.laiton(T,'or');
 /* le fer des chaînes du chapitre (LB.chaine) */
 const CH=()=>LB.chaine.de('#2a4c74','#a9cbe0');
-return{CH,OR,E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,membre,BO,hexa,neige,glacons,cristal,pic,tour,voile}})();
+return{CH,OR,E,R,T,D,V,TAU,cl,ez,lp,rn,lg,poly,B,css,ramp,mx,lisse,ligne,brise,forme,rangs,bloc,rond,lumR,dalle,claveaux,membre,BO,hexa,neige,glacon,glacons,cristal,pic,tour,voile}})();
