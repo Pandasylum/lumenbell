@@ -5,7 +5,7 @@ const path=require('path'),fs=require('fs'),crypto=require('crypto');const {chro
 const SITE=path.resolve(__dirname,'..','site'),url=r=>'file://'+path.join(SITE,r);
 const errs=[],veut=(ok,quoi)=>{if(!ok)errs.push(quoi)};
 /* ---------- secrets ---------- */
-const FOND='b9315feefe0f7b6e8689351086018eaa05a741df45e1a8d56e2811de9e92a4f3';   // soie peinte (Kevin, 28 déc. : « Ça rend bien » ; puis « Décaler Suantry un peu sur la gauche en dessous tout simplement », « Remonter légèrement la citadelle pour aérer un peu ? », « Bouger Fonn vers le haut ») : la changer demande son accord
+const FOND='4705b45600a101e967dda60ac4306c0a430f240413fa4a3d01daf163f9f2e526';   // soie peinte (Kevin, 28 déc. : « Ça rend bien » ; puis « Décaler Suantry un peu sur la gauche en dessous tout simplement », « Remonter légèrement la citadelle pour aérer un peu ? », « Bouger Fonn vers le haut », « la ville est sous Skarth vu qu’on la voit dans la cinématique », « Suantry pourrait être légèrement remonté ») : la changer demande son accord
 const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Golau,Gevail,Distaw,Lanv,Cuan,Argoll,Karow,Suantry,Uminn,Hrim,Fonn,Folsk,Trygd,Auden,Naust,Skarth,Vaka,Reyk';
 {const w={};new Function('window',fs.readFileSync(path.join(SITE,'carte.js'),'utf8'))(w);const C=w.LB_CARTE;
  veut(Object.keys(C).join()==='fond,brume,data','carte.js : clés');
