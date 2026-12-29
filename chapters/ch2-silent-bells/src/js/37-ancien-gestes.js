@@ -22,7 +22,7 @@ const AG=(()=>{const{TAU,sin,cos,c1,sm,vif,lp,H,cle,poly}=CK;
   const choc=(x,y,v,o)=>{if(v<0)return;const f=o.f||1,d=o.dir||0;glowC(x,y,70*f,'255,186,92',.8*(1-c1(v,.04,.42)));for(let i=0;i<4;i++)CK.fente(x+(H(i,o.sd)-.5)*14,y+(H(i,o.sd+1)-.5)*14,d+[-1.9,-.5,.8,2.3][i],[34,46,40,28][i]*f,3*(1-c1(v,.3,.8)),v/.07,1,o.sd+i);
     CK.chasse(x,y,v,{dir:d+Math.PI,ev:1.2,R:120*f,n:6,e:11,sd:o.sd,d:.26});CK.bris(x,y,v,{n:Math.round(16*f),dir:d-1.3,ev:2.8,v:340*f,r:7.5,pal:'rouille',pal2:'or',sd:o.sd+3,lx:50*f,ly:50*f,sol:GY+6});CK.bris(x,y,v,{n:9,dir:d+Math.PI,ev:1.7,v:430*f,r:4,long:1,pal:'or',sd:o.sd+8,sol:GY+6,trait:1})};
   const chaine=(A,B,mou,al)=>{const P=[];for(let i=0;i<=30;i++){const u=i/30;P.push([lp(A[0],B[0],u),lp(A[1],B[1],u)+mou*sin(Math.PI*u)])}
-    ctx.save();ctx.globalAlpha*=al;LB.chaine.de('#c4781e','#ffd67e').fil(ctx,P,10,.85);ctx.restore()};
+    ctx.save();ctx.globalAlpha*=al;LB.chaine.de('#c4781e','#ffd67e').fil(ctx,P,10,.66,{pres:'nu',ep:.36});ctx.restore()};
   /* ---- l'ancre : la même, en lumière, pend à la poutre et revient par le chemin de son coup ---- */
   const PV=[470,-118],LG=372;
   const ancre=()=>CK.cuit('ancreOr',500,500,dans(x=>{x.save();x.translate(250,120);ANCIEN.held(0,0,Math.PI/2);x.restore();dore(x,500,500)}));

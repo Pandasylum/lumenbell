@@ -17,6 +17,7 @@ Les chapitres ne sont pas listes ici : chapters() les decouvre par chapters/*/sr
 Usage : from assemble import source, parts, chapters   (source('ch2-silent-bells') pour le Chapitre II ; sans argument : le premier chapitre)
 """
 import os, re
+import subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHARED_DIR = ROOT / "shared"
@@ -123,12 +124,18 @@ def gate_expand(items, rgb=None):
             "une copie recopiee a la main diverge de shared/css/gate.css ; la remplacer par une ligne '@gate <blocs>' (ou '@gate-js' dans LB.UI_CSS)")
     return res
 
+def _commit():
+    r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    return re.sub(r"[^0-9a-f]", "", r.stdout)
+
 def shared_parts():
     """Morceaux communs (shared/parts.txt), dans l'ordre."""
     out = [_read(p, "shared/" + line) for line, p in _listed(SHARED_DIR)]
     _no_stray(SHARED_DIR, {o[0] for o in out})
     if os.environ.get("LB_ESSAI") == "1":  # version d'essai : tout ouvert, avec son reglage (jamais commite, jamais publie ; tests/phases.js)
-        out.append(_read(ESSAI_JS, "shared/essai/essai.js"))
+        name, text = _read(ESSAI_JS, "shared/essai/essai.js")
+        assert text.count("LB.BUILD='';") == 1
+        out.append((name, text.replace("LB.BUILD='';", f"LB.BUILD='{_commit()}';")))
     return out
 
 def parts(chapter=None):
