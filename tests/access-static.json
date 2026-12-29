@@ -1,6 +1,7 @@
 [
  "chapters/ch1-ember-bridge/src/js/26-boss-body.js :: translate(hp[0]+50*Math.cos(ha),hp[1]+50*Math.sin(ha))",
  "chapters/ch1-ember-bridge/src/js/27-fins-kit.js :: translate(d*w*.7*cos(a),d*w*.4*sin(a)-2)",
+ "chapters/ch1-ember-bridge/src/js/27-gestes.js :: translate(cos(b)*12,sin(b)*22)",
  "chapters/ch1-ember-bridge/src/js/27-vivant.js :: translate(tx[0]+cos(a)*d,tx[1]+sin(a)*d*.7+s*s*160)",
  "chapters/ch1-ember-bridge/src/js/29-contres-pont.js :: translate(480+Math.sin(u*83)*k*5,270+Math.cos(u*71)*k*5)",
  "chapters/ch1-ember-bridge/src/js/29-contres-pont.js :: translate(480+Math.sin(u*83)*k*7,270+Math.cos(u*71)*k*8)",
@@ -34,6 +35,7 @@
  "chapters/ch3-hollow-roots/src/js/13-foret.js :: translate(x+3*Math.sin(t*.7+i),y-(1-q)*(ry*2+60))",
  "chapters/ch3-hollow-roots/src/js/29-contres-rages.js :: translate(Q[0]+(d>0?6*Math.exp(-d*7)*Math.sin(d*80):0),Q[1]+(u>R?5*Math.exp(-(u-R)*9)*Math.cos((u-R)*",
  "chapters/ch3-hollow-roots/src/js/29-egares-bande.js :: translate(Q.x+(cx+74*u)*sz,Q.y+(cy*(1-v)-10*Math.sin(Math.PI*u)-8*kz*v)*sz)",
+ "chapters/ch3-hollow-roots/src/js/29-egares-sorts.js :: translate(mix(x0,hp[0],q)-20*Math.sin(q*Math.PI),mix(y0,hp[1],q))",
  "chapters/ch3-hollow-roots/src/js/38-p2-render.js :: translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5)",
  "chapters/ch3-hollow-roots/src/js/45-p3-corps.js :: translate(S.x+Math.sin(S.t*61)*S.shake,S.y-S.lift+S.rise)",
  "chapters/ch3-hollow-roots/src/js/50-scene-outils.js :: translate(x+Math.sin(v*1.7)*.8,y)",
