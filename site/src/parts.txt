@@ -9,6 +9,7 @@ js/09-hub-pierre.js
 js/09-hub-fins.js
 js/09-hub-septieme.js
 js/09-hub-scene.js
+js/08-carte.js
 js/09-carillon.js
 js/09-cour-jeune.js
 js/09-cour-chats.js

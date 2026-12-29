@@ -27,7 +27,7 @@ const PROBE=()=>{const A=window.AudioContext;window.__ac=[];if(A){const W=functi
  const iv=new Set(),si=window.setInterval,ci=window.clearInterval;window.setInterval=function(...a){const id=si.apply(this,a);iv.add(id);return id};window.clearInterval=function(id){iv.delete(id);return ci(id)};
  let bell=0;if(A){const st=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(!this.loop&&this.buffer&&this.buffer.duration>5)bell++;return st.apply(this,arguments)}}
  window.__probe=()=>({ac:window.__ac.length,state:window.__ac.map(c=>c.state),lis,iv:iv.size,bell})};
-async function page(b,tag,keys,blocked){const ctx=await b.newContext({viewport:{width:1280,height:720},locale:'fr-FR'});if(blocked)await ctx.addInitScript(BLOCKED);await ctx.addInitScript(PROBE);
+async function page(b,tag,keys,blocked){const ctx=await b.newContext({viewport:{width:1280,height:720},locale:'fr-FR'});await ctx.addInitScript(()=>{window.LB_SANS_CARTE=true});if(blocked)await ctx.addInitScript(BLOCKED);await ctx.addInitScript(PROBE);
  if(keys)await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');for(const x in k)localStorage.setItem(x,k[x])}},keys);
  await ctx.addInitScript(()=>{if(!localStorage.getItem('lb-hub-lit'))localStorage.setItem('lb-hub-lit','[]')});   // déjà venu : pas d'écran de langue
  const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+': pageerror: '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+': console: '+m.text())});return{ctx,pg}}
