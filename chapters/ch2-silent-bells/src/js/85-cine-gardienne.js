@@ -53,15 +53,36 @@ function tete(c,o){
   /* les cheveux partagés sur le front, comme petite, mais longs */c.fillStyle=T('poil',.2);c.fill(P('M-14 -12Q-14 -30 -4.500 -31Q7 -31 7.500 -8L5 -7Q5.500 -17 2.500 -22Q-.5 -25.500 -4.500 -26.500Q-9.500 -24 -11 -19.500Q-11.500 -15 -12 -11Z'));
   for(const[d,v,w]of[['M-4.500 -29.500Q-10.500 -26.500 -12.200 -18',.46,2],['M-3.500 -29.500Q3 -26.500 4.800 -18',.5,2.100],['M-3 -30Q5 -28 6.200 -14',.38,1.700],['M-5 -30Q-9 -28 -11 -23',.78,.7],['M-2.500 -29.300Q3 -27 4.700 -21',.82,.8]])tr(c,d,T('poil',v),w);
   c.restore();tr(c,O,T('vio',.2),2.400);tr(c,O,T('vio',.74),1.400)}
-/* sa lanterne de Veilleuse : cuivre, flamme turquoise. Accroche à l'origine */
-function lanterne(c,t,sol){const a=sol?0:.05*sin(t*1.3);c.save();c.rotate(a);VO.gl(c,0,24,30,'90,232,212',.2);tr(c,'M-5 12Q-6 1 0 0Q6 1 5 12',T('cuivre',.5),1.7);
-  c.fillStyle='rgba(30,110,112,.9)';c.fill(P('M-7 15H7L8.500 34H-8.500Z'));const y=.6*sin(t*7)+.4*sin(t*17);c.fillStyle='#4fc9b8';c.fill(P('M0 '+f(23.500-y)+'Q3.400 28 2.300 31Q0 33.300 -2.300 31Q-3.400 28 0 '+f(23.500-y)+'Z'));c.fillStyle='#c9fff2';c.fill(P('M0 '+f(27-y)+'Q1.500 29.500 1 31Q0 32 -1 31Q-1.500 29.500 0 '+f(27-y)+'Z'));
-  for(const d of['M-7 15L-8.500 34','M7 15L8.500 34','M0 34V32'])tr(c,d,T('cuivre',.42),1.5);piece(c,'M-9 15L-4 9.500H4L9 15Z','cuivre',.55,1.4);piece(c,'M-10 34H10L8.500 38.500H-8.500Z','cuivre',.5,1.4);c.restore()}
+/* sa lanterne de Veilleuse, celle de l'ordre (cage à trois vitres en ogive, toit à deux pentes) : cuivre usé, verre vert d'eau, petite flamme turquoise qui éclaire le métal par en dessous. Accroche à l'origine, dans le creux de l'anse */
+let LC=null;
+function lanterne(c,t,sol){const a=sol?0:.05*sin(t*1.3),L=LC||(LC={m:LB.laiton.de(R.cuivre,'#ffe0b0'),k:LB.chaine.de(R.cuivre[2],R.cuivre[4])}),q=(d,col)=>{c.fillStyle=col;c.fill(P(d))},b=.85+.1*sin(t*7)+.05*sin(t*17);
+  c.save();c.rotate(a);c.scale(.84,.84);c.translate(0,33);VO.gl(c,0,4,46,'90,232,212',.26*b);
+  LB.anse(c,L.k,9,-13,-33,2.100,.55);
+  /* les vitres : sombres en haut, éclairées par la flamme en bas ; celle de gauche dans l'ombre */
+  const v=P('M-10.600 -9H10.600L8.800 12H-8.800Z'),g=c.createRadialGradient(0,8,1,0,5,17);g.addColorStop(0,'#5fd6c4');g.addColorStop(.35,'#2c8f8c');g.addColorStop(.75,'#15505a');g.addColorStop(1,'#0c2e3a');c.fillStyle=g;c.fill(v);q('M-10.600 -9H-5L-4.300 12H-8.800Z','rgba(4,20,32,.42)');q('M10.600 -9H5L4.300 12H8.800Z','rgba(4,20,32,.16)');
+  /* bec, mèche, flamme faible */q('M-3 12L-2.200 9.300H2.200L3 12Z',T('cuivre',.36));q('M-2.200 9.300H-.6L-1 12H-3Z',T('cuivre',.72));tr(c,'M0 9.300L.2 7.400',T('cuivre',0),1);
+  const h=6.500+1.200*b+.5*sin(t*11),x=.7*sin(t*5),fl=(w,z,col)=>q('M'+f(x*z)+' '+f(8.600-h*1.350*z)+'C'+f(1.500*w)+' '+f(8.600-h*.8*z)+' '+f(3.400*w)+' '+f(8.600-h*.5*z)+' '+f(2.700*w)+' '+f(8.600-h*.16*z)+'Q0 '+f(9.500)+' '+f(-2.700*w)+' '+f(8.600-h*.16*z)+'C'+f(-3.500*w)+' '+f(8.600-h*.48*z)+' '+f(-1*w)+' '+f(8.600-h*.75*z)+' '+f(x*z)+' '+f(8.600-h*1.350*z)+'Z',col);
+  VO.gl(c,0,4.500,11,'150,255,236',.5*b);fl(1.250,1.050,'rgba(79,214,196,.6)');fl(.9,.8,'#a4f5e6');fl(.45,.46,'#f6fffc');
+  /* un reflet court sur le verre */q('M-3.300 -7.200H-1.300L-2.400 .5L-3.900 1.500Z','rgba(226,255,246,.42)');q('M7.400 -6.800L8.900 -6.800L8.300 .2L7.100 1.200Z','rgba(226,255,246,.3)');
+  /* montants : tranche, face, arête au jour ; les ogives entre eux */
+  for(const[d,w]of[['M-10.200 -9L-8.500 12',2.700],['M10.200 -9L8.500 12',2.700],['M-4.900 -9L-4.200 12.200',1.900],['M4.900 -9L4.200 12.200',1.900]]){tr(c,d,T('cuivre',.06),w);c.save();c.translate(-.3,0);tr(c,d,T('cuivre',.42),w*.62);c.restore()}
+  tr(c,'M-9.200 -4Q-8.600 -7.400 -7.500 -8.300Q-6 -7 -5.300 -3.800M-4.300 -3.200Q-2.500 -7.200 0 -8.400Q2.500 -7.200 4.300 -3.200M5.300 -3.800Q6 -7 7.500 -8.300Q8.600 -7.400 9.200 -4',T('cuivre',.24),1.300);
+  tr(c,'M-10.700 -7.500L-10 .5M-9.500 5L-9.200 9M4.300 -7L4 -1',T('cuivre',.92),.7);tr(c,'M9.200 3L8.600 10.500M-8 5L-7.700 10.500M3.600 4L3.500 10.500','rgba(140,244,226,.5)',.55);
+  /* toit : dessous dans l'ombre, éclairé par la flamme, deux pentes à trois pans, cheminée */
+  q('M-13.500 -9.600Q0 -5.400 13.500 -9.600L10.600 -7.200Q0 -4.600 -10.600 -7.200Z',T('cuivre',.05));tr(c,'M-6.500 -6.700Q0 -5.300 6.500 -6.700','rgba(120,236,218,.55)',.9);
+  const pan=(d,m)=>{for(let n=0;n<3;n++)q(d[n],T('cuivre',m[n]))};
+  pan(['M-14 -9.400Q-8.600 -12 -6.200 -17.400L-2.400 -16.900Q-3.400 -11.600 -5.400 -8.300Q-10 -8.300 -14 -9.400Z','M-5.400 -8.300Q-3.400 -11.600 -2.400 -16.900H2.600Q3.600 -11.600 5.600 -8.300Q0 -7.500 -5.400 -8.300Z','M5.600 -8.300Q3.600 -11.600 2.600 -16.900L6.200 -17.400Q8.600 -12 14 -9.400Q10 -8.300 5.600 -8.300Z'],[.66,.48,.26]);
+  pan(['M-6.800 -17Q-3.200 -20 -2.400 -24.500H-.9Q-1.400 -20 -2.600 -16.200Q-5 -16.300 -6.800 -17Z','M-2.600 -16.200Q-1.400 -20 -.9 -24.500H1Q1.500 -20 2.800 -16.200Q0 -15.700 -2.600 -16.200Z','M2.800 -16.200Q1.500 -20 1 -24.500H2.400Q3.200 -20 6.800 -17Q5 -16.300 2.800 -16.200Z'],[.72,.5,.24]);
+  L.m.filet(c,[[-14,-9.400],[-7,-8],[0,-7.500],[7,-8],[14,-9.400]],1.900,.5,null,{sd:5});L.m.filet(c,[[-6.900,-17],[0,-15.700],[6.900,-17]],1.500,.52,null,{sd:9});L.m.bague(c,0,-26,2.900,1.900,.52,null,{sd:4,n:8});
+  /* usure : du vert-de-gris au creux du bord et sous la cheminée */q('M-13 -10.100Q-9.500 -11.300 -7.800 -13.300Q-7.400 -11 -8.600 -9.500Q-10.800 -9.400 -13 -10.100Z','rgba(74,140,122,.34)');q('M7 -9.300Q8.200 -11.400 7.400 -13.600Q9.300 -11.200 12.400 -10Q10 -9.200 7 -9.300Z','rgba(58,120,108,.36)');q('M-5.600 -16.400Q0 -14.900 5.600 -16.400L5 -15Q2.600 -14 .5 -14.400Q-2 -13.300 -5 -15Z',T('cuivre',.14,.5));
+  /* socle à deux marches, le dessus éclairé par la flamme */q('M-9.400 11.300Q0 13.800 9.400 11.300L11 13.400Q0 16.400 -11 13.400Z',T('cuivre',.4));tr(c,'M-6.500 12.600Q0 14.200 6.500 12.600','rgba(130,240,222,.6)',.9);
+  pan(['M-11 13.400Q-8 14.500 -4.300 14.900L-3.600 18.700Q-7 18.300 -9.600 17.300Z','M-4.300 14.900Q0 15.500 4.500 14.900L3.800 18.700Q0 19.100 -3.600 18.700Z','M4.500 14.900Q8 14.500 11 13.400L9.600 17.300Q7 18.300 3.800 18.700Z'],[.62,.44,.22]);L.m.filet(c,[[-11,13.400],[-5,14.900],[0,15.300],[5,14.900],[11,13.400]],1.500,.54,null,{sd:3});tr(c,'M-9.400 17.400Q0 20 9.400 17.400',T('cuivre',.04),1.100);
+  c.restore()}
 /* une larme qui tombe, de la forme et de la couleur de celles de la Voix */
 function goutte(c,x,y,l,k){c.save();c.globalAlpha*=k;VO.gl(c,x,y,6,'120,240,226',.28);c.fillStyle='#9ff3e6';c.fill(P('M'+f(x)+' '+f(y-l)+'Q'+f(x+2.900)+' '+f(y-1)+' '+f(x)+' '+f(y+2.700)+'Q'+f(x-2.900)+' '+f(y-1)+' '+f(x)+' '+f(y-l)+'Z'));c.fillStyle='#f4fffc';c.beginPath();c.ellipse(x-.3,y,.9,1.600,0,0,TAU);c.fill();c.restore()}
 function dessine(c,x,y,sx,s,o){const t=o.t,w=sin(t*1.1),e=o.tend,p=cl(o.pleure||0),la=cl(o.larme||0),tb=p*(.7*sin(t*31)+.5*sin(t*47)),BU=-.085-.035*p,TX=-3.500,TY=-140;c.save();c.translate(x,y);c.scale(sx*s,s);
   const r=(o.tete||0)-.05*p,K=(x,y)=>[TX+x*cos(r)-y*sin(r),TY+x*sin(r)+y*cos(r)];
-  if(o.sol){c.save();c.translate(45,-39);lanterne(c,t,1);c.restore()}   /* posée dans l'eau près d'elle : ses deux mains sont libres */
+  if(o.sol){c.save();c.translate(45,-42);lanterne(c,t,1);c.restore()}   /* posée dans l'eau près d'elle : ses deux mains sont libres */
   /* robe : dix plis partis de la taille, ourlet entier */
   const N=9,L=[];for(let i=0;i<=N;i++){const u=i/N,z=w*2.2*sin(u*5+1);L.push([lp(-10,12,u),-101+1.5*sin(Math.PI*u),lp(-19,21,u),-52,lp(-35,40,u)+z,-1.5+5*sin(Math.PI*u)+(i%2?-2.500:1)])}
   const g=q=>'C'+f(lp(q[0],q[2],.45))+' '+f(q[1]+18)+' '+f(q[2])+' '+f(q[3]-6)+' '+f(q[4])+' '+f(q[5]),b=q=>'C'+f(q[2])+' '+f(q[3]-6)+' '+f(lp(q[0],q[2],.45))+' '+f(q[1]+18)+' '+f(q[0])+' '+f(q[1]);

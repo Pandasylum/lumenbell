@@ -156,7 +156,7 @@ const reflet=t=>{const[a,b,c,d]=EZ.reflet;return ez(sg(t,a,b))*(1-ez(sg(t,c,d)))
 /* la femme dans l'eau, à l'entrée : triste, sans larmes (la Voix ne pleure pas ici) : la main sur le cœur, la lanterne basse, elle relève à peine les yeux */
 const geste=t=>({tend:0,tete:lp(-.26,-.18,ez(sg(t,6.0,.4))),ouvre:lp(.35,.75,ez(sg(t,6.0,.3)))});
 function onde(t){MV.veilleuse(t,reflet(t));const u=(t-EZ.onde)/1.0;for(let i=0;i<3;i++)ride(MI.x,u*1.2-i*.14,170,.8,GY+44)}
-function entree(t){const vp={x:VPOS[0].x,y:VPOS[0].y};S.lagRef=null;S.vPose=null;S.calme=ez(sg(t,...EZ.calme));heros(t);CV.lagSnap(t,vp);const n=NUIT(t);if(n>.004)fadeAll(n);
+function entree(t){const vp={x:VPOS[0].x,y:VPOS[0].y};S.lagRef=null;S.vPose=null;S.calme=ez(sg(t,...EZ.calme));heros(t);CV.lagSnap(M,vp);const n=NUIT(t);if(n>.004)fadeAll(n);
   fantome(t);dedans(t);if(t<EZ.cede)voix(t);vol(t);buee(t);felure(t);biseau(t);if(t>=EZ.cede){morceaux(t,false);voix(t);morceaux(t,true)}eclat(t);chant(t);
   const s=t-EZ.cede;S.shake=s>0&&s<.5?7*(1-s/.5):t>EZ.fele[0]&&t<EZ.cede?1.6*sg(t,...EZ.fele):t>7.1&&t<7.7?4*(1-(t-7.1)/.6):0}
 /* le temps des gestes : le même que la scène, sauf de RA à RA+RL, où il coule presque à l'arrêt le temps de lire le Veilleur, la femme, puis la Voix. RP : ce que la scène y gagne */
