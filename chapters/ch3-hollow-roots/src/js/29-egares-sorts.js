@@ -92,19 +92,22 @@ const slabBits=(c,x0,y0,d,seed,al)=>{const r=rndS(seed);for(let i=0;i<8;i++){con
 
 /* ===== écorce : une plaque se décolle de son avant-bras, monte dans la main, qui se referme dessus ===== */
 const armeP=(i,o)=>{const s=SL[i].s*SZ[i]*EKH,q=EG.sq(i,Object.assign({},EXT[i],o),TN),Q=p=>[SL[i].x+EKX*s+(o&&o.dx||0)+s*p[0],SL[i].y+s*p[1]];return{sn:Q(q.sn),en:Q(q.en),hn:Q(q.hn),s}};
-const drawEcorce=(th,t,ov)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;
-  if(t>A-1.15&&t<L){const a=armeP(i,ov[i]||{}),H=handW(i,ov[i]||{},TN),hp=[H[0]+4,H[1]-15],u0=t-(A-1.15),rot=-.16+Math.sin(t*3)*.05+.5*sm((t-L+.2)/.2),S1=.95;m.h=hp;m.r=rot;
+/* elle part de derrière : tant qu'elle n'a pas dépassé un égaré plus proche que son lanceur, elle se dessine dans son dos (drawBoss, dos = 1), puis devant */
+const auDos=(i,x,q)=>IDS.some(k=>(SL[k].y>SL[i].y||SL[k].s>SL[i].s&&q>.2)&&x>SL[k].x-84*SL[k].s),ecY=(th,t)=>{const i=th.src;return t>th.ti-.336?Math.min(...IDS.filter(k=>SL[k].s>SL[i].s).map(k=>SL[k].y-.5),SL[i].y+.5):SL[i].y+.5};
+const drawEcorce=(th,t,ov,dos)=>{const A=th.ti,i=th.src,d=t-A,m=me(th),L=A-.42;dos=!!dos;
+  if(t>A-1.15&&t<L){const a=armeP(i,ov[i]||{}),H=handW(i,ov[i]||{},TN),hp=[H[0]+4,H[1]-15],u0=t-(A-1.15),rot=-.16+Math.sin(t*3)*.05+.5*sm((t-L+.2)/.2),S1=.95;m.h=hp;m.r=rot;if(auDos(i,hp[0])===dos){
     /* la plaque entière se décolle de l'avant-bras, glisse jusqu'à la paume en se redressant ; sa tranche de bois frais dessous ; jamais devant le visage */
     const q=sm(u0/.6),b=Math.sin(q*Math.PI*.5),x0=mix(a.en[0],a.hn[0],.45),y0=mix(a.en[1],a.hn[1],.45),r0=Math.atan2(a.hn[1]-a.en[1],a.hn[0]-a.en[0])+Math.PI,h=mix(.42,1,b),sz=S1*mix(.62,1,b),e=5*(1-q)+1.5;
     X.save();X.globalAlpha*=sm(u0/.1);X.translate(mix(x0,hp[0],q)-20*Math.sin(q*Math.PI),mix(y0,hp[1],q));X.rotate(mix(r0>Math.PI?r0-Math.PI*2:r0,rot,q));for(const z of[1,.5])spr(X,'plF',BXP,plqF,0,e*z,0,sz,h*sz);spr(X,'plE',BXP,plqE,0,0,0,sz,h*sz);X.restore();
     {const g=sm((u0-.54)/.12);if(g>0){X.save();X.translate(hp[0],hp[1]);X.rotate(rot);X.scale(a.s,a.s);EG.ctx(X,rs());const h=HZ;HZ=0;doigts(X,i,g);HZ=h;X.restore()}}
     const v=sm((u0-.5)/.22);if(v>0){X.save();X.translate(hp[0],hp[1]);X.rotate(rot);spr(X,'plV',BXP,plqV,0,0,0,S1,S1,v*(.75+.25*Math.sin(t*20)));X.restore()}
     /* poussière d'écorce qui tombe du dos */
-    const r=rndS(((A*10)|0)+7);for(let n=0;n<(LB.lowMem?4:9);n++){const s0=r()*.4,z=(u0-s0)/.55,x=a.sn[0]+(16+r()*52)*a.s,y=a.sn[1]+r()*50*a.s;if(z>0&&z<1){X.save();X.globalAlpha*=1-z;X.translate(x+(r()-.3)*22*z,y+110*z*z);X.rotate(z*6+n);X.fillStyle=n%2?'#5f4b30':'#3f301e';X.fillRect(-3,-1.4,6,2.8);X.restore()}else{r()}}}
+    const r=rndS(((A*10)|0)+7);for(let n=0;n<(LB.lowMem?4:9);n++){const s0=r()*.4,z=(u0-s0)/.55,x=a.sn[0]+(16+r()*52)*a.s,y=a.sn[1]+r()*50*a.s;if(z>0&&z<1){X.save();X.globalAlpha*=1-z;X.translate(x+(r()-.3)*22*z,y+110*z*z);X.rotate(z*6+n);X.fillStyle=n%2?'#5f4b30':'#3f301e';X.fillRect(-3,-1.4,6,2.8);X.restore()}else{r()}}}}
   if(t>=L&&t<A){const h0=m.h||(()=>{const H0=handW(i,{raise:1},TN);return[H0[0]+4,H0[1]-15]})(),q=(t-L)/.42,ei=q*q*.35+q*.65,mm=[lerp(h0[0],PIMP[0],i===3?.5:.12),Math.min(h0[1],PIMP[1])-(i===3?70:270)]/* celui qui lance de derrière lance en cloche, par-dessus la tête du premier */,[fx,fy]=traj(h0,mm,PIMP),[x1,y1]=versLui(th,t,[fx(ei),fy(ei)]),/* la main l'emmène au début du geste, puis la lâche */lz=i===3?sm(q/.16):1,HM=lz<1?handW(i,ov[i]||{},TN):null,x=HM?mix(HM[0]+4,x1,lz):x1,y=HM?Math.min(y1,mix(HM[1]-15,y1,lz)):y1;/* jamais plus bas que l'arc : la main redescend sans elle */
-    FX_.ruban(X,fx,fy,Math.max(0,ei-.5),ei,sm(q*5),t*.6,TR.bois);
-    const r=rndS(((A*10)|0)+3);for(let n=0;n<(LB.lowMem?3:7);n++){const v=ei-.08-n*.06;if(v<0)break;const w=(r()-.5)*24*(ei-v)*4;X.save();X.globalAlpha*=1-n/8;X.translate(fx(v),fy(v)+w+30*(ei-v));X.rotate(t*9+n*2);X.fillStyle=n%2?'#b09563':'#5f4b30';X.fillRect(-4+n*.3,-1.6,8-n*.6,3.2);X.restore()}
-    plaque(X,x,y,(m.r==null?-.16:m.r)*(1-q)+Math.PI*.95*Math.min(1,q*1.05)*-1+.0*q,.95+.12*Math.sin(q*Math.PI),t<L?0:Math.pow(q,1.5)*Math.PI*5,1)}
+    if(auDos(i,h0[0],q)===dos){FX_.ruban(X,fx,fy,Math.max(0,ei-.5),ei,sm(q*5),t*.6,TR.bois);
+    const r=rndS(((A*10)|0)+3);for(let n=0;n<(LB.lowMem?3:7);n++){const v=ei-.08-n*.06;if(v<0)break;const w=(r()-.5)*24*(ei-v)*4;X.save();X.globalAlpha*=1-n/8;X.translate(fx(v),fy(v)+w+30*(ei-v));X.rotate(t*9+n*2);X.fillStyle=n%2?'#b09563':'#5f4b30';X.fillRect(-4+n*.3,-1.6,8-n*.6,3.2);X.restore()}}
+    if(auDos(i,x,q)===dos)plaque(X,x,y,(m.r==null?-.16:m.r)*(1-q)+Math.PI*.95*Math.min(1,q*1.05)*-1+.0*q,.95+.12*Math.sin(q*Math.PI),t<L?0:Math.pow(q,1.5)*Math.PI*5,1)}
+  if(dos)return;
   if(th.res==='ok'&&d>=0){shieldHit(X,d);impactV(X,PIMP,d,[VE[3],BK[2],BK[3],VE[2]],11);slabBits(X,PIMP[0],PIMP[1],d,7,(d<2?1:Math.max(0,1-(d-2)/.5))*fadeOf(th,t))}
   if(th.res==='miss'&&d>=0){if(d<HITG){const p=hitGlide(PIMP,d);plaque(X,p[0],p[1],-3-d*8,.95,Math.PI*5+d*22,1)}missFx(X,PIMP,d,[VE[3],BK[2],'#c33'],12);if(d>=HITG)slabBits(X,HITV[0],HITV[1],d-HITG,9,Math.max(0,1-(d-1.2)/.5)*fadeOf(th,t))}};
 
@@ -285,5 +288,5 @@ const drawEnd=(t,L)=>{if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;GF1.charg
 /* pièces des sorts, cuites d'avance pendant l'entrée (EG.amorce) */
 const amorce=()=>{const c=X;GC3.cuire(1);for(const f of[0,1,2.6])plaque(c,0,0,0,1,f,1);spr(c,'plF',BXP,plqF,0,0,0,1);for(let j=0;j<3;j++)spr(c,'ec'+j,BXC,eclat(j),0,0,0,1);epine(c,0,0,0,1,1,.5);roseV(c,0,0,0,1,.5,1);eclot(c,0,0,0,1,.5);cloche(c,0,0,1,1,0,0,0);
   for(let j=0;j<2;j++)spr(c,'fe'+j,[-4,-15,30,24],feuille(j),0,0,0,1);spr(c,'pq',[-10,-22,24,28],piquant,0,0,0,1);spr(c,'pe',BXT,petP,0,0,0,1);spr(c,'peR',BXT,petR,0,0,0,1)};
-return{epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd,amorce}})();
+return{ecY,epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd,amorce}})();
 const {epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd}=SO;

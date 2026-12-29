@@ -9,4 +9,4 @@ Validé :
 - Rage des Égarés : la sève sort de vraies fentes de l'écorce (`EG.seve`). Plus de trait posé.
 - Arche du chef : elle éclate en morceaux de son propre bois, plus en pavés.
 
-À juger en mouvement : l'arc de l'écorce lancée. Ceux de derrière lancent en cloche, par-dessus la tête du premier ; instants, dégâts et arrivée inchangés.
+À juger en mouvement : l'arc de l'écorce lancée. Ceux de derrière lancent en cloche ; l'écorce passe derrière l'égaré de devant, puis devant une fois qu'elle l'a dépassé. Kevin, 13 h 03 UTC : « pas grave si ça se voit moins, ça donne un peu de challenge ». Instants, dégâts et arrivée inchangés.
