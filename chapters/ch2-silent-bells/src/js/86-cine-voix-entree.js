@@ -37,7 +37,7 @@ function pose(t){const P={mains:false};for(const k in K)P[k]=K[k](t);
   /* paupière : elle s'ouvre quand la paume se pose ; elle regarde l'eau, puis le Veilleur */
   P.ferme=lp(.18,1,ez(sg(t,3.6,.3)))*(1-.5*ch);const e=ez(sg(t,5.75,.3))*(1-ez(sg(t,6.6,.3)));P.voir=t<8.4?[lp(-6,-2,e),lp(2,9,e)]:null;return P}
 /* taille et pied : du fond du miroir jusqu'à la salle */
-const prof=t=>{const u=sg(t,...EZ.fond),s=lp(.30,.86,Math.pow(u,1.25)*(1.35-.35*u)),k=ez(sg(t,...EZ.sort));return{s:lp(s,1,k),y:lp(lp(GY-62,GY-8,Math.pow(u,1.25)),GY,k)}};
+const prof=t=>{const u=sg(t,...EZ.fond),s=lp(.72,.86,u),k=ez(sg(t,...EZ.sort));return{s:lp(s,1,k),y:lp(lp(GY-18,GY-8,u),GY,k)}};
 const monde=(t,q)=>{const P=pose(t),f=prof(t),vy=VPOS[0].y;return{x:MI.x+(P.x+q[0]*.95)*f.s,y:f.y+(vy+P.y-6+q[1]*.95-GY)*f.s}};
 const PALM=()=>PALM.v||(PALM.v=(q=>[q.x+3,q.y-20])(monde(4.0,PAU)));
 /* ---- les miroirs de la salle : allumés l'un après l'autre par la lanterne, une forme passe dedans ---- */
@@ -71,7 +71,8 @@ function dedans(t){const c=ctx,f=1-ez(sg(t,5.35,.7));if(f<=0||pose1(t,3)<1)retur
   /* arches en enfilade, dalles qui fuient */
   for(let i=0;i<4;i++){const s=1-.2*i,y=lp(GY,GY-66,i/4+.1),w=74*s,h=250*s;c.strokeStyle=`rgba(${70+i*22},${140+i*20},${150+i*14},${.55-.07*i})`;c.lineWidth=7*s;c.beginPath();c.moveTo(MI.x-w,y);c.lineTo(MI.x-w,y-h*.6);c.quadraticCurveTo(MI.x-w*.9,y-h*.92,MI.x,y-h);c.quadraticCurveTo(MI.x+w*.9,y-h*.92,MI.x+w,y-h*.6);c.lineTo(MI.x+w,y);c.stroke()}
   c.strokeStyle='rgba(120,206,200,.22)';c.lineWidth=1.2;for(let i=-4;i<=4;i++){c.beginPath();c.moveTo(MI.x+i*8,GY-66);c.lineTo(MI.x+i*40,GY);c.stroke()}for(let i=1;i<6;i++){const y=GY-66+66*(i/6)**1.8;c.beginPath();c.moveTo(MI.x-120,y);c.lineTo(MI.x+120,y);c.stroke()}
-  const r=1-ez(sg(t,3.45,.4));if(r>0){const x=MI.x-26,y=GY-34,s=.56;VO.gl(c,x+22,y-94,92,'255,196,110',.85*r);c.save();c.globalAlpha=r;c.translate(x,y);c.scale(-s,s);LB.drawWatcher(c,0,0,'idle',rt,{lamp:1,breath:true,anim:false});c.restore();c.fillStyle=`rgba(12,44,62,${.16*r})`;c.fillRect(MI.x-120,MI.y-200,240,420)}
+  /* la femme qu'elle était (GARD), dans la glace : triste, la main sur le cœur ; elle relève les yeux, puis la Voix prend sa place, visage sur visage */
+  const r=1-ez(sg(t,3.25,.5));if(r>0){const h=monde(t,[-3,-92]),dy=BAIE.b-GY-2,y=prof(t).y-8-dy,z=(y+dy-h.y)/155,x=h.x+12*z-(BAIE.x-MI.x);VO.gl(c,x,y-120,120,'150,232,214',.5*r);c.save();c.globalAlpha=r;GARD.dessine(c,x,y,z,z,{t:rt,tend:0,tete:lp(-.24,-.12,ez(sg(t,2.7,.5))),ouvre:lp(.35,.8,ez(sg(t,2.7,.5)))});c.restore();c.fillStyle=`rgba(12,44,62,${.2*r})`;c.fillRect(MI.x-120,MI.y-200,240,420)}
   c.restore()}
 const secteur=(c,i)=>{const F=FA[i];F.P.forEach((q,j)=>c[j?'lineTo':'moveTo'](MI.x+F.c[0]+q[0],MI.y+F.c[1]+q[1]));c.closePath()};
 /* l'épaisseur : la glace est prise dans la pierre. L'arche lui fait de l'ombre en haut et à gauche, son biseau suit la courbe, clair du côté de la lanterne */
@@ -104,7 +105,7 @@ function morceaux(t,av){if(t<EZ.cede)return;if(!MOR.ok)initMor();const c=ctx;for
 /* poussière de verre et souffle violet au moment où la glace cède */
 function eclat(t){const u=(t-EZ.cede)/.9;if(u<=0||u>=1)return;const[x,y]=PALM(),e=1-(1-u)**3,c=ctx;VO.gl(c,x,y,90+190*e,'176,130,255',.5*(1-u)**2);c.save();for(let i=0;i<30;i++){const a=i*2.4+hz(i,31),d=(60+230*hz(i,32))*e;c.globalAlpha=(1-u)*.9;c.fillStyle=i%3?'#d9fff2':'#d9c4ff';c.beginPath();c.ellipse(x+Math.cos(a)*d-20*e,y+Math.sin(a)*d*.8+150*u*u,1+1.6*hz(i,33),1+1.6*hz(i,33),0,0,TAU);c.fill()}c.restore()}
 /* ---- la Voix ---- */
-function voix(t){if(t<EZ.fond[0])return;const P=pose(t),f=prof(t),c=ctx,k=ez(sg(t,EZ.cede,.62)),fa=t>EZ.fond[0]+.85?1:.9*ez(sg(t,EZ.fond[0],.85))+.1*sg(t,EZ.fond[0],.85);
+function voix(t){if(t<EZ.fond[0])return;const P=pose(t),f=prof(t),c=ctx,k=ez(sg(t,EZ.cede,.62)),fa=ez(sg(t,EZ.fond[0]+.22,.55));
   if(t>EZ.cede+.2){const o=.5*ez(sg(t,EZ.cede+.2,.5));c.save();c.globalAlpha=o;c.fillStyle='#04121c';c.beginPath();c.ellipse(MI.x+P.x,GY+3,82,7,0,0,TAU);c.fill();c.restore()}
   const corps=al=>{c.globalAlpha=al;c.save();c.translate(MI.x,f.y);c.scale(f.s,f.s);c.translate(-VPOS[0].x,-GY);S.vPose=P;drawVoice(0,1,0,0);S.vPose=null;c.restore();c.globalAlpha=1},seuil=BAIE.b-VB;
   c.save();if(k<1){/* hors de la glace : d'abord ce qui dépasse devant (tête, mains), puis tout */
