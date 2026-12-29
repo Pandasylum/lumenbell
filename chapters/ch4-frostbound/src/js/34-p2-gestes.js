@@ -7,9 +7,9 @@ const GE2=(()=>{const S1=avancee,am=secousse,PEL=[-10,-160],HA=[-44,-158],HB=[22
 const V=(p,r,X,Y,o)=>({...PO[p],r,X,Y,...o}),B={rest:V('rest',0,0,1),
  thW:V('thW',.13,20,8,{H:[44,-196],A:2.93,c:-.12,L:[-164,-262],f:1}),thC:V('thW',.17,25,13,{H:[54,-192],A:2.96,c:-.15,L:[-160,-270],f:1}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
  lowB:V('lowB',.11,20,17,{H:[30,-140],A:2.98,c:-.16}),lowC:V('lowB',.15,25,23,{H:[42,-138],A:3.04,c:-.18}),low:V('low',-.2,-34,27,{H:[-76,-98],A:2.75,c:.05}),
- over:V('over',.1,14,3,{H:[8,-368],A:-.95,c:.03}),overC:V('over',.16,20,9,{H:[20,-370],A:-.78,c:0}),slam:V('slam',-.24,-38,25,{H:[-75,-138],A:2.94,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
+ over:V('over',.1,14,3,{H:[74,-300],A:-1.22,c:-.06}),overC:V('over',.16,20,9,{H:[88,-297],A:-1.08,c:-.09}),slam:V('slam',-.24,-38,25,{H:[-75,-138],A:2.94,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
  pese:V('pese',-.17,-32,14,{H:[-70,-145],A:2.86,c:.06}),pese2:V('pese2',-.27,-42,28,{H:[-83,-141],A:2.94,c:.12}),cede:V('cede',.1,12,7,{H:[-60,-196],A:2.42,c:.16,M:[122,-206],g:1}),retombe:V('retombe',-.15,-26,21,{H:[-68,-112],A:2.8,c:.04}),
- lift:V('lift',.05,8,0,{H:[-10,-338],c:.06}),liftC:V('lift',.08,11,0,{H:[-6,-348],c:.08}),stab:V('stab',-.13,-14,24,{c:.05}),
+ lift:V('lift',.05,8,0,{H:[-14,-222],c:.06}),liftC:V('lift',.08,11,0,{H:[-11,-230],c:.08}),stab:V('stab',-.13,-14,24,{c:.05}),
  aim:V('aim',-.04,-16,6,{H:[-14,-158],A:2.5}),aimE:V('aim',-.13,-30,12,{H:[-22,-150],A:2.54,c:.02}),salute:V('salute',.04,3,2,{H:[-30,-184]}),press:V('salute',-.09,-20,9,{H:[-44,-196],c:.04}),
  cmdW:V('salute',.12,18,7,{H:[6,-200],A:-1.02,c:-.06,M:[132,-196],g:1}),cmd:V('cmd',-.13,-34,12,{H:[-176,-206],A:-2.36,c:.05,M:[104,-176],g:1})};
 const mel=(a,b,u,dir)=>{const o={H:[lp(a.H[0],b.H[0],u),lp(a.H[1],b.H[1],u)],A:lerpA(a.A,b.A,u,dir)};for(const k of ['c','r','X','Y'])o[k]=lp(a[k],b[k],u);/* une main libre : elle quitte la poignée, elle y revient */for(const [m,k] of [['L','f'],['M','g']]){const f=lp(a[k]||0,b[k]||0,u),p=a[m]||b[m],q=b[m]||a[m];if(f>0){o[k]=f;o[m]=[lp(p[0],q[0],u),lp(p[1],q[1],u)]}}return o};
@@ -65,20 +65,19 @@ function cale(p){const Z=hanches(p);let m=0;for(const [q,a] of [[Z[0],AN],[Z[1],
 function drape(c,st,T,bl){c.save();c.translate(SX+st.X*.8,GY);c.transform(1,0,-st.r*.9,1-st.Y/300,0,0);c.translate(-SX,-GY);cape(c,T+st.r*10,bl);c.restore()}
 /* le buste cuit d'un seul tenant se plie à la taille : bas 1, la jupe et le bassin ; bas 0, le torse, qui passe dessus et s'arrête sous la ceinture */
 const COUPE=-183,moitie=(c,i,bas)=>{const b=i.cadre,k=i.height/b[3],y0=bas?COUPE-22:b[1],y1=bas?b[1]+b[3]:COUPE;c.drawImage(i,0,(y0-b[1])*k,i.width,(y1-y0)*k,b[0],y0,b[2],y1-y0)};
-/* les coudes s'écartent du corps */const cote=(s,k)=>[s*lp(.6,1,k),lp(.8,-.35,k)];
-/* un bras levé : de 0 (main sous l'épaule) à 1 (main au-dessus de la tête) ; l'épaule monte avec lui et le bras passe devant son épaulière, sinon elle le cache */
-const leve=(S,H)=>ez(cl((S[1]-H[1]-8)/62)),monte=(S,k,s,H)=>{const x=S[0]+s*5*k,y=S[1]-15*k,d=Math.hypot(H[0]-x,H[1]-y),u=Math.max(0,Math.min(14,d-UA-FA+2))/(d||1);return[x+(H[0]-x)*u,y+(H[1]-y)*u]};   /* main trop loin : l'épaule avance un peu, le bras ne s'allonge jamais */
-/* le bras levé sort de l'épaulière par son ouverture : le trou d'abord, puis le bras, coupé par la lèvre de devant */
-const emmanche=(c,S,E,arm)=>{const a=Math.atan2(E[1]-S[1],E[0]-S[0]),X=22,Y=8,O=15,ov=(z,w)=>{z.ellipse(O,0,Y+w,X+w,0,0,TAU)};c.save();c.translate(...S);c.rotate(a);c.fillStyle=T('acier',.7);c.beginPath();ov(c,1.7);c.fill();c.fillStyle='#030a1c';c.beginPath();ov(c,0);c.fill();c.restore();
- const p=new Path2D(),q=new Path2D();ov(q,0);q.rect(O,-90,300,180);p.addPath(q,new DOMMatrix().translate(S[0],S[1]).rotate(a*180/Math.PI));c.save();c.clip(p);arm();c.restore();
- /* l'ombre de la lèvre sur la tôle du bras */c.save();c.translate(...S);c.rotate(a);c.fillStyle='rgba(2,8,23,.42)';c.beginPath();c.ellipse(O,0,Y,X-3,0,Math.PI/2,-Math.PI/2);c.ellipse(O,0,1,X-3,0,-Math.PI/2,Math.PI/2,true);c.fill();c.restore()};
+/* les coudes s'écartent du corps ; la main du fond à hauteur d'épaule : son coude part vers le dehors, presque à l'horizontale */
+const cote=(s,k)=>[s*lp(.6,1,k),lp(.8,-.1,k)],leve=(S,H)=>ez(cl((S[1]-H[1]-4)/20));
+/* main trop loin : l'épaule avance un peu, le bras ne s'allonge jamais */
+const porte=(S,H)=>{const d=Math.hypot(H[0]-S[0],H[1]-S[1]),u=Math.max(0,Math.min(14,d-UA-FA+2))/(d||1);return[S[0]+(H[0]-S[0])*u,S[1]+(H[1]-S[1])*u]};
 /* l'armure en pièces : jambes, buste, bras ; bl : ses blessures (PL4) ; froid : le souffle qui coule du heaume, et le sillage de la lame */
 function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=bas(st),{A,H}=st,ca=Math.cos(A),sa=Math.sin(A),Hl=[H[0]-ca*PRISE,H[1]-sa*PRISE],[hn,hl]=hanches(st),autourT=(O,D,r,f)=>{c.save();c.translate(...D);c.rotate(r);c.translate(-O[0],-O[1]);f();c.restore()},dans=f=>autourT(TAI,RB(TAI),st.r,f),jupe=f=>autourT(PEL,[PEL[0]+st.X,PEL[1]+st.Y],st.r*TAILLE,f),
   va=(a,b,k)=>k?[lp(a[0],b[0],k),lp(a[1],b[1],k)]:a,Hn=va(H,st.L,st.f),Hf=va(Hl,st.M,st.g),fN=cl(((st.f||0)-.12)/.3),fF=cl(((st.g||0)-.12)/.3),serre=(E,P,k)=>k?lerpA(A,Math.atan2(P[1]-E[1],P[0]-E[0])-Math.PI/2,k):A;
   P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([42,-156]),10,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>moitie(c,corps,1));dans(()=>moitie(c,corps,0));
-  /* une épaule et son bras, dans l'ordre où ils se cachent */const cou=(s,p,P,far)=>{const S0=R(p),k=leve(S0,P),S=monte(S0,k,s,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),E=plie(S,P,UA,FA,V).E,arm=()=>brasA(c,L,S,P,V),
-    pau=()=>{if(!far&&bl>1)return;c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>autour(c,p,suitBras(E,S,st.r,far),()=>c.drawImage(far?Q.epl:Q.ep,far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()};
-    if(k>.3){pau();if(!far&&bl>1)arm();else emmanche(c,S,E,arm)}else{arm();pau()}return E};
+  /* une épaule et son bras, dans l'ordre où ils se cachent : l'épaulière coiffe le haut du bras, qui sort par son bord ; replié, l'avant-bras revient devant elle */
+  const cou=(s,p,P,far)=>{const S0=R(p),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
+    os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
+    if(far||bl<2){c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>autour(c,p,a,()=>c.drawImage(Q[(far?'epl':'ep')+(nu?'n':'')],far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()}
+    if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}return E};
   const el=cou(1,SHF,Hf,1);
   const n=R(st.n?[COU[0]+st.n[0],COU[1]+st.n[1]]:COU);c.save();c.translate(n[0],n[1]);c.rotate(st.c+st.r*.6);PL4.tetiere(c,bl);c.restore();
   if(bl>1)dans(()=>PL4.epaule(c));
