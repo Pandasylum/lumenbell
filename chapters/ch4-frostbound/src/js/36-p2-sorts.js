@@ -10,9 +10,9 @@ function eclats(c,x,y,u,o){const vie=(o.vie||.8)*1.1,a0=o.a0==null?-Math.PI:o.a0
   if(n>5)LB.matiere.bouffee(c,'glacee',x,y+4,u,v*.34,v*.22,(o.seed||3)%80,{dur:vie*.8,v:.78,g:26,a:.8})}
 function choc(c,d,p){if(d<0||d>.3)return;const v=d/.3;LB.matiere.rais(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),FROID3);FX.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)}
 /* ---------- givre sur la lame ---------- */
-/* la glace que prend la lame à l'instant t de la scène s : [levée, gaine] ; l'épée la porte (st.gl, 34-p2-gestes.js), les bras passent devant. Puis l'éclat de sa pointe */
-function gelLame(st,s,t){for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)st.gl=[es(S01(-d,-.8,.6)),'estoc'];if(b.k==='taille')st.gl=[es(S01(-d,-1-(b.long||0),.6)),b.big?'grand':'taille'];if(st.gl&&st.gl[0]>0)return}}
-function pointeLame(c,st){if(st.gl&&st.gl[1]==='estoc'&&st.gl[0]>.9)FX.etoile(c,SX+st.H[0]+Math.cos(st.A)*266,GY+st.H[1]+Math.sin(st.A)*266,12,4,gt*2,'#fbfff6',.3)}
+/* la glace que prend la lame à l'instant t de la scène s : sa levée, de 0 à 1 ; au grand coup comme à l'estoc, c'est la même gaine ; l'épée la porte (st.gl, 34-p2-gestes.js), les bras passent devant. Puis l'éclat de sa pointe */
+function gelLame(st,s,t){for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1){st.gl=es(S01(-d,-.8,.6));st.perce=1}if(b.k==='taille')st.gl=es(S01(-d,-1-(b.long||0),.6));if(st.gl>0)return}}
+function pointeLame(c,st){if(st.perce&&st.gl>.9)FX.etoile(c,SX+st.H[0]+Math.cos(st.A)*266,GY+st.H[1]+Math.sin(st.A)*266,12,4,gt*2,'#fbfff6',.3)}
 /* ---------- signes au sol ---------- */
 const L_=P2G.lame,bout=s=>{const a=Math.PI+.56-1.12*s;return[SX+410*Math.cos(a),GY+2+66*Math.sin(a)]},arc=(a,b,n)=>Array.from({length:n+1},(x,i)=>bout(lp(a,b,i/n)));   /* l'arc que suit la pointe de la lame fauchée */
 const filet=(c,P,al)=>{const g=c.globalAlpha;if(al!=null)c.globalAlpha=al;fillP(c,PP(P),NU);c.globalAlpha=g};   /* l'ombre de la fusée, de l'armure jusqu'au signe */
