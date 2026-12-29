@@ -11,10 +11,12 @@ let cur=null,CSS=null;
 const sceau=()=>{const e=toileDe(192,192),c=e.getContext('2d'),L=LB.laiton.de(['#160f08','#3d2d14','#70582b','#9c7f45','#c8ac70']),R=90,TAU=Math.PI*2;c.translate(96,96);
  L.jante(c,(t,k)=>{const a=t*TAU,q=R*.9*(1-k);return[Math.cos(a)*q,Math.sin(a)*q]},56,[[0,1,0]],{v:.44,sd:3,taches:7});L.bord(c,R,{v:.5,sd:5,n:56});LB.signe.forge(c,0,4,5.4,(v,a)=>L.T('laiton',v,a),{v:.7,e:1.6});return e};
 /* le Veilleur du joueur (lui ou elle), tourné à droite et à gauche comme au jeu, recadré : 220 px de haut ; ax, ay ses pieds, lx, ly sa lanterne */
-const veilleurs=femme=>{const out={};for(const [q,dir] of [['d',1],['g',-1]]){const W=900,e=toileDe(W,W),c=e.getContext('2d',{willReadFrequently:true});c.translate(450,700);c.scale(dir*3,3);const R=LB.drawWatcher(c,0,0,'idle',.4,{femme:femme?1:0,far:dir<0,id:'carte-'+q});
+const veilleurs=(femme,q)=>{const dir=q==='d'?1:-1,W=900,e=toileDe(W,W),c=e.getContext('2d',{willReadFrequently:true});c.translate(450,700);c.scale(dir*3,3);const R=LB.drawWatcher(c,0,0,'idle',.4,{femme:femme?1:0,far:dir<0,id:'carte-'+q});
  const d=c.getImageData(0,0,W,W).data;let x0=W,y0=W,x1=0,y1=0;for(let y=0;y<W;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>200){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  const s=220/(y1-y0||1),m=16,w=Math.ceil((x1-x0)*s)+2*m,h=220+2*m,img=toileDe(w,h);img.getContext('2d').drawImage(e,x0,y0,x1-x0,y1-y0,m,m,(x1-x0)*s,220);const px=v=>(v-x0)*s+m,py=v=>(v-y0)*s+m;
- out[(femme?'f':'h')+q]={img,w,h,ax:px(450),ay:py(700),lx:px(450+R.lx*dir*3),ly:py(700+R.ly*3)}}return out};
+ return{img,w,h,ax:px(450),ay:py(700),lx:px(450+R.lx*dir*3),ly:py(700+R.ly*3)}};
+/* broder tout d'un bloc figeait le Hub plus d'une seconde : L, une pièce par image, puis fin() ; rend de quoi arrêter */
+const parImage=(L,fin)=>{let r=0,i=0;const pas=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<8)L[i++]();r=requestAnimationFrame(i<L.length?pas:fin)};r=requestAnimationFrame(pas);return()=>cancelAnimationFrame(r)};
 /* carte.js, puis ses images ; rien n'est gardé après la fermeture */
 const charge=(racine,fait,rate)=>{const s=document.createElement('script');s.src=racine+'carte.js';s.onerror=()=>{s.remove();rate()};
  s.onload=()=>{const A=window.LB_CARTE;delete window.LB_CARTE;s.remove();if(!A)return rate();const img=u=>new Promise((ok,non)=>{const e=new Image();e.onload=()=>ok(e);e.onerror=non;e.src=u});
@@ -65,8 +67,8 @@ function ouvre(o){
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
  if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};
- precharge(o.racine||'').then(([fond,brume,data])=>{if(mort)return;const femme=LB.heroine();sc=scene(cv,fond,brume,data,{sceau:joue?sceau():null,veil:veilleurs(femme),sept:o.sept||null});sc.S.femme=femme;box.dataset.cousu=sc.deja(n).join();   /* lu par tests/carte.js */sc.onFin=()=>fin();
-  if(joue)sc.ouvre(n,LB.lang.cur);else sc.montre(n,LB.lang.cur);requestAnimationFrame(()=>box.classList.add('pret'))},joue?()=>fin(false):()=>self.ferme());
+ precharge(o.racine||'').then(([fond,brume,data])=>{if(mort)return;const femme=LB.heroine();const B={sceau:null,veil:{},sept:o.sept||null},avant=['d','g'].map(q=>()=>{B.veil[(femme?'f':'h')+q]=veilleurs(femme,q)});if(joue)avant.push(()=>{B.sceau=sceau()});sc=scene(cv,fond,brume,data,B);sc.S.femme=femme;box.dataset.cousu=sc.deja(n).join();   /* lu par tests/carte.js */sc.onFin=()=>fin();
+  sc[joue?'ouvre':'montre'](n,LB.lang.cur,avant,()=>requestAnimationFrame(()=>box.classList.add('pret')))},joue?()=>fin(false):()=>self.ferme());
  return self}
 /* la scène : une toile cv, l'image de la carte IMG, la brume FOG[zone] (deux moitiés), D les noms et trajets (carte.js), BTN le sceau et le Veilleur. Coordonnées 2400 x 1500. */
 function scene(cv,IMG,FOG,D,BTN){const W=2400,H=1500,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ease=u=>u*u*(3-2*u),lp=(a,b,u)=>a+(b-a)*u,
@@ -187,11 +189,11 @@ function cordon(R,s,derriere){const j=NL/2,a=R[j][0],b=R[j][NC],cx=(a[0]+b[0])/2
 /* les plis du paquet convergent vers le nœud */
 const fronces=(R,a)=>{c.save();c.lineCap='butt';for(const f of [.16,.34,.52,.7,.86]){const i=Math.round(f*NC);for(const [col,w,dx] of [['rgba(4,6,24,'+.5*a+')',6,0],['rgba(178,196,246,'+.32*a+')',2,5]]){c.strokeStyle=col;c.lineWidth=w*dpr;c.beginPath();R.forEach((L,j)=>c[j?'lineTo':'moveTo'](L[i][0]+dx*dpr,L[i][1]));c.stroke()}}c.restore()};
 /* la bordure brodée : un ourlet replié, deux filets d'or terni, entre eux une vague et de petites flammes au point de satin, un coin à chaque angle.
-   Peinte une fois (même soie que le titre : brins serrés, le reflet tourne avec eux), puis posée par ses quatre côtés ; en unités de 1 px écran à plat. */
+   Peinte une fois (même soie que le titre : brins serrés, le reflet tourne avec eux), puis posée par ses quatre côtés (sans g : un côté de plus est brodé, rien n'est posé) ; en unités de 1 px écran à plat. */
 let BRD=null;const coudre=g=>{const U=.75/tout().k,s=Math.min(1.3,tout().k*dpr*1.3),u=U*s,B=16;
- if(!BRD||BRD.cle!==s){const w=W/U,h=H/U,h1=(i,k)=>{const x=Math.sin(i*91.7+k*47.3)*43758.5453;return x-Math.floor(x)};BRD=[];BRD.cle=s;
+ if(!BRD||BRD.cle!==s||BRD.length<4){const w=W/U,h=H/U,h1=(i,k)=>{const x=Math.sin(i*91.7+k*47.3)*43758.5453;return x-Math.floor(x)};if(!BRD||BRD.cle!==s){BRD=[];BRD.cle=s}let fait=0;
   /* les quatre côtés (x le long du bord, y vers la carte), chacun dans sa bande, déjà tourné : la lumière vient du même côté pour les quatre */
-  [[0,0,0,w,0,0,w,B],[w,0,Math.PI/2,h,w-B,0,B,h],[w,h,Math.PI,w,0,h-B,w,B],[0,h,-Math.PI/2,h,0,0,B,h]].forEach(([ox,oy,rot,len,bx,by,bw,bh],c4)=>{
+  [[0,0,0,w,0,0,w,B],[w,0,Math.PI/2,h,w-B,0,B,h],[w,h,Math.PI,w,0,h-B,w,B],[0,h,-Math.PI/2,h,0,0,B,h]].forEach(([ox,oy,rot,len,bx,by,bw,bh],c4)=>{if(c4<BRD.length||!g&&fait++)return;
    const toile2=()=>toileDe(Math.ceil(bw*u),Math.ceil(bh*u)),repere=c=>{c.setTransform(u,0,0,u,-bx*u,-by*u);c.translate(ox,oy);c.rotate(rot)},fond2=toile2(),m=toile2(),f=fond2.getContext('2d'),q=m.getContext('2d');repere(f);repere(q);q.fillStyle=q.strokeStyle='#000';q.lineCap='round';q.lineJoin='round';
    const bord=x=>3.5+.35*Math.sin(x*.047+c4*2)+.22*Math.sin(x*.13+c4),ligne=(P,n,l)=>{q.lineWidth=l;q.beginPath();for(let i=0;i<=n;i++){const p=P(i/n);q[i?'lineTo':'moveTo'](p[0],p[1])}q.stroke()},forme=(P,L,n)=>{for(let i=0;i<n;i++){const a=P(i/n),b2=P((i+1)/n);q.lineWidth=Math.max(.4,L((i+.5)/n));q.beginPath();q.moveTo(a[0],a[1]);q.lineTo(b2[0],b2[1]);q.stroke()}};
    /* l'ourlet replié, un ton plus sombre : de l'étoffe, pas de la broderie */f.fillStyle='rgba(8,10,32,.82)';f.beginPath();f.moveTo(0,0);f.lineTo(len,0);for(let x=len;x>=0;x-=6)f.lineTo(x,bord(x));f.closePath();f.fill();
@@ -204,10 +206,12 @@ let BRD=null;const coudre=g=>{const U=.75/tout().k,s=Math.min(1.3,tout().k*dpr*1
    for(let i=0;i<4;i++){const an=Math.PI/4+i*Math.PI/2;forme(t=>[x+Math.cos(an)*(.9+3.3*t),y+Math.sin(an)*(.9+3.3*t)],t=>2.3*Math.sin(Math.PI*(t*.8+.14)),6)}
    f.fillStyle='rgba(8,10,32,.85)';f.fillRect(x-4.4,y-4.4,8.8,8.8);
    f.setTransform(1,0,0,1,0,0);f.globalAlpha=.8;f.drawImage(broder(m,u),0,0);f.globalAlpha=1;BRD.push({c:fond2,x:bx*u/s,y:by*u/s,w:fond2.width/s,h:fond2.height/s})})}
- for(const b of BRD)g.drawImage(b.c,b.x,b.y,b.w,b.h)};
+ if(g)for(const b of BRD)g.drawImage(b.c,b.x,b.y,b.w,b.h)};
 let DOS=null;const dosDe=(tw,th,k)=>{if(!DOS||DOS.width!==tw){DOS=toileDe(tw,th);const g=DOS.getContext('2d');g.fillStyle='#1c2450';g.fillRect(0,0,tw,th);g.setTransform(k,0,0,k,0,0);g.globalAlpha=.62;coudre(g);g.globalAlpha=1}return DOS};
-function soie(u,n,m,s){const k=tout().k*dpr,tw=Math.round(W*k),th=Math.round(H*k),cle=n+S.lang+'|'+tw;
- if(!toile||toile.cle!==cle){toile=toileDe(tw,th);toile.cle=cle;const g=toile.getContext('2d');g.setTransform(k,0,0,k,0,0);contenu(g,n,tout().k,0,0,true)}
+/* l'étoffe roulée : la carte peinte à plat, une fois */
+const etoffe=n=>{const k=tout().k*dpr,tw=Math.round(W*k),th=Math.round(H*k),cle=n+S.lang+'|'+tw;
+ if(!toile||toile.cle!==cle){toile=toileDe(tw,th);toile.cle=cle;const g=toile.getContext('2d');g.setTransform(k,0,0,k,0,0);contenu(g,n,tout().k,0,0,true)}return[tw,th]};
+function soie(u,n,m,s){const [tw,th]=etoffe(n);
  serre=s==null?0:1-doux((s-.34)/.5);NL=serre>0?20:4;const {R,x0,y0,Mw}=mailles(u,m);
  /* elle entre par la gauche, opaque, d'un seul paquet avec son galon */const entre=s==null?Math.round((1-doux(u*T.roule/.4))*-(R[0][NC][0]+20)):Math.round((1-doux(s/.25))*-(Math.max(R[0][NC][0],R[NL][NC][0])+40*dpr));for(const L of R)for(const p of L)p[0]+=entre;
  c.save();c.setTransform(1,0,0,1,0,0);if(s!=null){cordon(R,s,true)}
@@ -271,7 +275,7 @@ const borne=m=>{const hw=vw/2/m.k,hh=vh/2/m.k;m.x=2*hw>=W?W/2:Math.max(hw,Math.m
 const cadre=n=>{const P=LEGS[n]?LEGS[n].flat():[],X=P.map(p=>p[0]).concat(CENTRE[n][0]-170,CENTRE[n][0]+170),Y=P.map(p=>p[1]).concat(CENTRE[n][1]-270,CENTRE[n][1]+150),a=Math.min(...X)-90,b=Math.max(...X)+90,d=Math.min(...Y)-70,e=Math.max(...Y)+90;
  return borne({k:Math.max(Math.min(vw/(b-a),vh/(e-d),.75),Math.max(vw/W,vh/H)),x:(a+b)/2,y:(d+e)/2})};
 const tout=()=>({k:Math.min(vw/W,vh/H)*.86,x:W/2,y:H/2}),pres=n=>borne({k:Math.max(vw/W*1.55,vh/H*1.5),x:CENTRE[n][0],y:CENTRE[n][1]});
-function peint(){const o=S.mode==='ouvre',tn=S.noeud?T.noeud:0,t=o?S.t-tn:99,n=S.n,
+function peint(){if(S.mode==='attend')return;const o=S.mode==='ouvre',tn=S.noeud?T.noeud:0,t=o?S.t-tn:99,n=S.n,
  pose=o?doux((t-T.roule)/.8):1,ub=o?cl((t-T.br0)/T.brume):1,uf=o?regulier((t-T.fil0)/duree(n)):1;
  let m=S.cam;if(o){const a=tout(),b=cadre(n),u=doux((t-T.cam0)/T.cam),k=a.k*Math.pow(b.k/a.k,u);m={k,x:lp(a.x,b.x,u),y:lp(a.y,b.y,u)}}
  c.setTransform(1,0,0,1,0,0);
@@ -284,9 +288,12 @@ function peint(){const o=S.mode==='ouvre',tn=S.noeud?T.noeud:0,t=o?S.t-tn:99,n=S
 const fin=()=>T.fil0+duree(S.n)+T.tient+(S.noeud?T.noeud:0);
 function boucle(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;S.t+=dt;peint();if(S.t<fin())raf=requestAnimationFrame(boucle);else if(api.onFin)api.onFin()}
 /* la carte ouverte au Hub : entière d'abord ; un appui rapproche, un glissé la déplace */
-const api={onFin:null,deja,montre(n,lang){S.entree=false;S.mode='carte';S.n=n;S.lang=lang;cancelAnimationFrame(raf);taille();S.cam=tout();peint()},
- /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang){cancelAnimationFrame(raf);S.noeud=true;S.n=n;S.lang=lang;taille(T.dpr);toile=null;DOS=null;fond(n);neuf(n);maille(cadre(n).k);for(const z of [...deja(n),n])trajet(z);titre(lang);coudre(toileDe(1,1).getContext('2d'));for(const q of ['d','g'])veilleur((S.femme?'f':'h')+q);S.mode='ouvre';S.entree=true;S.t=0;peint();last=performance.now();raf=requestAnimationFrame(boucle)},
- retaille(){taille(S.entree?T.dpr:2);if(S.mode==='carte')S.cam=tout();peint()},ferme(){cancelAnimationFrame(raf)},langue(l){S.lang=l;peint()},S};
+let halte=()=>{};
+const pret=(n,lang,avant,dpr0,k,L,fin)=>{cancelAnimationFrame(raf);halte();S.mode='attend';S.t=0;S.n=n;S.lang=lang;taille(dpr0);
+ halte=parImage([...avant,()=>masque(),()=>fond(n),()=>maille(k()),...[...deja(n),n].map(z=>()=>trajet(z)),()=>titre(lang),...[0,1,2,3].map(()=>()=>coudre(null)),...['d','g'].map(q=>()=>veilleur((S.femme?'f':'h')+q)),...L],fin)};
+const api={onFin:null,deja,montre(n,lang,avant,vu){S.entree=false;pret(n,lang,avant,2,()=>tout().k,[],()=>{S.mode='carte';S.cam=tout();peint();vu()})},
+ /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang,avant,vu){S.noeud=true;S.entree=true;toile=null;DOS=null;pret(n,lang,avant,T.dpr,()=>cadre(n).k,[()=>neuf(n),()=>etoffe(n)],()=>{S.mode='ouvre';S.t=0;peint();last=performance.now();raf=requestAnimationFrame(boucle);vu()})},
+ retaille(){taille(S.entree?T.dpr:2);if(S.mode==='carte')S.cam=tout();peint()},ferme(){cancelAnimationFrame(raf);halte()},langue(l){S.lang=l;peint()},S};
 let p=null;cv.style.touchAction='none';
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='carte')return;p={x:e.clientX,y:e.clientY,cx:S.cam.x,cy:S.cam.y,d:0};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
 cv.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.d=Math.max(p.d,Math.hypot(dx,dy));S.cam=borne({k:S.cam.k,x:p.cx-dx/S.cam.k,y:p.cy-dy/S.cam.k});peint()});

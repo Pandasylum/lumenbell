@@ -6,7 +6,7 @@ const DZ=(()=>{const {T,piece,etoffe,nappe,depot,lanterne,chaine,oeillet,volume,
 const seg=(A,Z,wa,wm,wz)=>{const l=Math.hypot(Z[0]-A[0],Z[1]-A[1]),u=[(Z[0]-A[0])/l,(Z[1]-A[1])/l],n=[-u[1],u[0]],at=(k,w)=>[A[0]+u[0]*l*k+n[0]*w,A[1]+u[1]*l*k+n[1]*w],f=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
   return{d:`M${f(at(0,wa))}Q${f(at(.4,wm*1.12))} ${f(at(1,wz))}L${f(at(1,-wz))}Q${f(at(.4,-wm*1.12))} ${f(at(0,-wa))}Z`,at,bb:[Math.min(A[0],Z[0])-wm,Math.min(A[1],Z[1])-wm,Math.abs(A[0]-Z[0])+2*wm,Math.abs(A[1]-Z[1])+2*wm]}};
 /* DK : acier plus sombre quand le Lumen l'éclaire de l'intérieur ; gardé dans la recette de chaque calque */
-let DK=0;const cale=(w,h,ox,oy,f,k)=>{const dk=DK,L=LB.cacheLayer(w,h,c=>{DK=dk;c.translate(ox,oy);f(c)},{k:kM(k)});L._b=[-ox,-oy,w,h];return L},pose=(c,L)=>c.drawImage(L,...L._b);
+let DK=0;const cale=(w,h,ox,oy,f,k)=>{const dk=DK,L=LB.cacheLayer(w,h,c=>{DK=dk;c.translate(ox,oy);f(c)},{k:kM(k)});L._b=[-ox,-oy,w,h];return L},/* sans son vide (LB.rogne) : pas pour une pièce découpée en lés selon sa hauteur (capes, têtes) */rogne=L=>{const R=LB.rogne(L);R._b=LB.place(R,L._b);return R},pose=(c,L)=>c.drawImage(L,...L._b);
 /* plaque d'armure : acier brûlé ; bords rongés par la cendre */
 const pl=(c,d,bb,v,o)=>piece(c,d,bb,v-DK,{r:'acier',w:Math.min(bb[2],bb[3])*.1,n:5,ar:1,...o});
 const fen=(c,L,w)=>{ligne(c,L,T('acier',.01),w||2.2);ligne(c,L.map(q=>[q[0]-.5,q[1]+(w||2.2)*.8]),T('acier',.86,.75),1.1)};
@@ -240,4 +240,4 @@ function draw(c,x,y,t,o){o=o||{};const k=o.k||0,q=prep(k),e=o.e||0,br=Math.sin(t
   if(!o.dort){const P=TAU/1.15,u=((t-1.5)%P+P)%P/2.6;if(u<1)for(let i=0;i<7;i++){const w=cl(u*1.35-i*.05);if(w<=0||w>=1)continue;const r=2+w*(9+i*1.3);const X=-104-w*(34+i*7),Y=-298+i*2.4-w*i*2+w*w*10,R=r*1.7,g=c.createRadialGradient(X,Y,0,X,Y,R),q=k?'238,242,245':'196,192,188';g.addColorStop(0,`rgba(${q},${.3*(1-w)*Math.min(1,w*6)})`);g.addColorStop(1,`rgba(${q},0)`);c.fillStyle=g;c.fillRect(X-R,Y-R,2*R,2*R)}c.globalAlpha=1;
   /* cendre qui coule des plaques, par filets */for(let i=0;i<4;i++){const g=tic(t,6.2+i*1.3,i*1.9,2.2);if(g<.02)continue;const X=[-138,48,148,-30][i],Y=[-262,-262,-176,-168][i]+b;c.fillStyle=k?T('argent',.86,.7*g):T('cendre',.7,.6*g);for(let j=0;j<9;j++){const w=((t*.9+j/9)%1);c.beginPath();c.arc(X+Math.sin(j*4+t)*2.4-w*5,Y+w*w*70,1.5*(1-w)+.4,0,TAU);c.fill()}}}
   if(o.tri&&o.tri<3)c.restore();c.restore()}
-return{casse:0,maillons,fente,J,Q,PRISE,LANG,NB,prep,pl,fen,clou,ecailles,calc,jambe,coque,galon,bas,cape,mainPrise,mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),hampe,cassure,tic,ton,draw,seg,cale,pose,fis}})();
+return{casse:0,maillons,fente,J,Q,PRISE,LANG,NB,prep,pl,fen,clou,ecailles,calc,jambe,coque,galon,bas,cape,mainPrise,mainLibre,poignet,hautBras,avantBras,barre:c=>pose(c,Q.barre),hampe,cassure,tic,ton,draw,seg,cale,rogne,pose,fis}})();

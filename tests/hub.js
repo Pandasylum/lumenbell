@@ -98,13 +98,14 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   check(!SECRET.test(await secret(pg)),nm+' : mot interdit');
   console.log(nm.padEnd(30),T.map(t=>t.st).join(' '));await ctx.close()}
  // 1b. tout premier lancement : la langue d'abord, une seule fois ; celle de l'appareil est déjà choisie (bouton plein, focus) ; doigt, clavier, manette ; EN/FR ensuite dans les réglages
+ // la manette est lue une fois par image : un appui dure exactement une lecture, quelle que soit la vitesse de la machine (tenu 80 ms, il se perdait entre deux images ; tenu plus, il se répétait)
+ const appui=(pg,i)=>pg.evaluate(i=>new Promise(ok=>{window.__file={i,n:0,ok}}),i),PAD=()=>{const pad={buttons:Array.from({length:17},()=>({pressed:false})),axes:[0,0]};navigator.getGamepads=()=>{const f=window.__file;if(f){pad.buttons[f.i].pressed=!f.n;if(f.n++>1){window.__file=null;f.ok()}}return[pad]}};
  {const vu=pg=>pg.evaluate(()=>{const v=e=>e.getClientRects().length>0,B=[...document.querySelectorAll('#gateLang button')];return[v(document.getElementById('gateBtn')),B.map(x=>v(x)?x.textContent+(x.classList.contains('ghost')?'':'*'):'').join(),document.activeElement.dataset.l||'',localStorage.getItem('lb-lang')||'',document.getElementById('gate').hidden,document.documentElement.lang].join(' ')});
   const joue={doigt:async(pg,l)=>pg.tap('#gateLang [data-l='+l+']'),clavier:async(pg,l,d)=>{if(l!==d)await pg.keyboard.press('ArrowLeft');await pg.keyboard.press('Enter')},
-   manette:async(pg,l,d)=>{const app=async i=>{await pg.evaluate(i=>{window.__pad.buttons[i].pressed=true},i);await pg.waitForTimeout(80);await pg.evaluate(i=>{window.__pad.buttons[i].pressed=false},i);await pg.waitForTimeout(80)};if(l!==d)await app(l==='en'?14:15);await app(0)}};
-  const appui=async(pg,i)=>{await pg.evaluate(i=>{window.__pad.buttons[i].pressed=true},i);await pg.waitForTimeout(80);await pg.evaluate(i=>{window.__pad.buttons[i].pressed=false},i);await pg.waitForTimeout(80)};
+   manette:async(pg,l,d)=>{if(l!==d)await appui(pg,l==='en'?14:15);await appui(pg,0)}};
   const veil={doigt:(pg,f)=>pg.tap('#gateVeil button:nth-of-type('+(f?2:1)+')'),clavier:async(pg,f)=>{if(f)await pg.keyboard.press('ArrowRight');await pg.keyboard.press('Enter')},manette:async(pg,f)=>{if(f)await appui(pg,15);await appui(pg,0)}};
   for(const [how,d,l] of [['doigt','fr','en'],['doigt','en','fr'],['manette','en','fr'],['clavier','en','fr'],['clavier','fr','fr'],['manette','fr','en'],['manette','en','en']]){const tag='premier lancement '+how+' '+d+' > '+l,{ctx,pg}=await open(b,{neuf:1,lang:d,tag,touch:how==='doigt',vp:how==='doigt'?{width:390,height:844}:null});
-   if(how==='manette'){await ctx.addInitScript(()=>{window.__pad={buttons:Array.from({length:17},()=>({pressed:false})),axes:[0,0]};navigator.getGamepads=()=>[window.__pad]});await pg.reload();await pg.waitForTimeout(300);await pg.evaluate(()=>window.dispatchEvent(new Event('gamepadconnected')))}
+   if(how==='manette'){await ctx.addInitScript(PAD);await pg.reload();await pg.waitForTimeout(300);await pg.evaluate(()=>window.dispatchEvent(new Event('gamepadconnected')))}
    const a=await vu(pg);check(a==='false '+(d==='fr'?'English,Français*':'English*,Français')+' '+d+'  false '+d,tag+' : ecran de langue '+a);
    await joue[how](pg,l,d);await pg.waitForTimeout(450);
    /* puis le Veilleur ou la Veilleuse : deux silhouettes nommées, l'homme visé d'abord ; le choix ouvre le Hub */

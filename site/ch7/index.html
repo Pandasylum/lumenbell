@@ -247,6 +247,11 @@ LB.mem=(()=>{
     tracker:mkTrack,zero,
     stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}
 })();
+LB.boite=L=>{let s=L,w=L.width,h=L.height;const T=[];for(let i=0;i<3;i++){const p=[w,h];w=Math.ceil(w/2);h=Math.ceil(h/2);const e=document.createElement('canvas');e.width=w;e.height=h;const x=e.getContext('2d',{willReadFrequently:i===2});x.globalCompositeOperation='lighter';for(let j=0;j<4;j++)x.drawImage(s,0,0,p[0]/2,p[1]/2);s=e;T.push(e)}
+  const D=s.getContext('2d').getImageData(0,0,w,h).data;T.forEach(LB.mem.zero);let a=w,b=h,e=-1,f=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(D[(j*w+i)*4+3]){if(i<a)a=i;if(i>e)e=i;if(j<b)b=j;f=j}
+  if(e<0)return null;a=Math.max(0,a-1)*8;b=Math.max(0,b-1)*8;return[a,b,Math.min(L.width,(e+2)*8)-a,Math.min(L.height,(f+2)*8)-b]};
+LB.rogne=L=>{const W=L.width,H=L.height,B=W&&H?LB.boite(L):null;if(!B||B[2]*B[3]>W*H*.92)return L;const R=LB.cacheLayer(B[2],B[3],c=>c.drawImage(L,-B[0],-B[1]),{jet:true,k:1});R._z=[B[0]/W,B[1]/H,B[2]/W,B[3]/H];const re=L.__re;if(re)LB.mem.keep(R,e=>{const t=document.createElement('canvas');t.width=W;t.height=H;re(t);e.getContext('2d').drawImage(t,-B[0],-B[1]);LB.mem.zero(t)});LB.mem.zero(L);return R};
+LB.place=(R,B)=>{const z=R._z;return z?[B[0]+B[2]*z[0],B[1]+B[3]*z[1],B[2]*z[2],B[3]*z[3]]:B};
 LB.LOOP_T={
   win:30,      
   every:10,    
