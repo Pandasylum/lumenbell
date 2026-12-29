@@ -71,7 +71,7 @@
  "p3-entree":{"phase":3,"t":[1.5,3.5],"sha":{"1.5":"26f8c4090019","3.5":"a7a089044020"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
  "p3-repos":{"phase":3,"va":"repos","t":[0.5],"sha":{"0.5":"4a289778bc1a"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
  "p3-fin":{"phase":3,"va":"S.cnt={t0:gt};S.bossHp=1;damage(1)","t":[1.5,3.5,6],"sha":{"6":"3a8fdc4f7b42","1.5":"4674637d26cf","3.5":"c30b5dae54e7"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
- "p1-ecorce":{"sort":"ecorce","t":[-0.1],"sha":{"-0.1":"aa3d49ebb80b"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
+ "p1-ecorce":{"sort":"ecorce","t":[-0.1],"sha":{"-0.1":"cc7eac18abd6"},"accord":{"date":"2026-12-29","mots":"nickel","decision":"docs/decisions/2026-12-29-c3-defauts-oeil-neuf.md"}},
  "p1-roses":{"sort":"roses","t":[-0.05],"sha":{"-0.05":"9beb64ab31a6"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
  "p1-liane":{"sort":"liane","t":[-0.1],"sha":{"-0.1":"7eabcf2034e9"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
  "p1-cortege":{"sort":"cortege","t":[-0.1],"sha":{"-0.1":"cf0cd9f2c8c4"},"accord":{"date":"2026-12-28","mots":"parfait","decision":"docs/decisions/2026-12-28-c3-scenes.md"}},
