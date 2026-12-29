@@ -36,7 +36,6 @@ function face(c,p,a,s,t,o){const g=o.g||0,N=NO.Q;if(g<=.12||N.mach===RIEN)return
   K6.lueur(c,-34,24,44*g,.75*g);pose(c,N.mach,-6,20,-w);c.restore();
   /* la tête est celle de src-c6-persos ; sa mâchoire est déjà posée, on la lui retire le temps du tracé */const M=N.mach;N.mach=RIEN;face0(c,p,a,s,t,{...o,g:0});N.mach=M}
 let face0,RIEN;
-/* l'aile part de l'épaule : la racine d'écailles enveloppe le pied de l'os, a : son angle. Repliée vers l'avant, elle se retourne pour garder le jour en haut */
-const attache=(c,x,y,a)=>{const h=cl((.25-Math.cos(a))/.5),q=s=>{c.save();c.translate(x,y);c.rotate(a);c.scale(1,s);pose(c,Q.racine);c.restore()};if(h<1)q(1);if(h>0){const g=c.globalAlpha;c.globalAlpha=g*h;q(-1);c.globalAlpha=g}};
+/* le pied de l'aile, pris sous les écailles de l'épaule : shared/js/33-chair.js */const attache=(c,x,y,a)=>LB.chair.attache({cl,pose},Q.racine,c,x,y,a);
 function init(){if(Q.corps)return;if(!face0){face0=NO.face;NO.face=face;RIEN=cale(2,2,0,0,()=>{})}Q.corps=corps();Q.epaule=epaule();Q.racine=racine();for(const [f,k] of [[0,''],[1,2]]){Q['cuisse'+k]=cuisse(f);Q['jambe'+k]=jambe(f);Q['canon'+k]=canon(f);Q['rotule'+k]=rotule(f);Q['pied'+k]=pied(f)}}
 return{attache,Q,init,arriere,HA:[226,-150],HL:[182,-158]}})();

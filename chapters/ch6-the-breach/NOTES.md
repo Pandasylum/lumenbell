@@ -30,4 +30,4 @@
 - Vharos : `VH.dedans` (13-vharos.js) peint l'intérieur du corps derrière la cuirasse, jusque sous ses bords ; servi aussi par `RS.draw`.
 - Aile proche de Nocthrys : option `flanc` de `NO.aile` (1 : pan sombre à plis et couture d'écailles, .5 : pan seul, en vol) ; `DN.attache` pose la racine d'écailles au pied de l'os.
 - Doyen : `dressee`, `fosse`, `quartiers` (dalle cuite une fois, elle casse sur ses fentes) ; `breche`, `ecart` (planches rompues, fers arrachés).
-- Le C7 garde ses copies : relancer tools/c7_* si on veut l'y porter.
+- L'aile (toile, pan de flanc, couture) et son pied sont dans `shared/js/33-chair.js` (`LB.chair.aile`, `LB.chair.attache`), les mêmes au C7.
