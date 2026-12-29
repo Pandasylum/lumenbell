@@ -358,4 +358,3 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-28 : nom anglais « The Unbound » (C5) → docs/decisions/2026-12-28-textes.md
 - 2026-12-28 : Aelwid visible au Chapitre I (intro, fond du pont, cour) → docs/decisions/2026-12-28-aelwid-c1.md
 - 2026-12-29 : C2 et C4, grosses chaînes forgées dans la matière de leur porteur ; une pièce validée ne se retouche pas sans Kevin → docs/decisions/2026-12-29-chaines-epaisses.md
-- 2026-12-29 : C1, nouveau cri de douleur du Colosse → docs/decisions/2026-12-29-c1-cri-douleur.md
