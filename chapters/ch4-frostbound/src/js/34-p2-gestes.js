@@ -77,7 +77,7 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   const cou=(s,p,P0,far,kS)=>{const S0=R(p),E0=plie(S0,P0,UA,FA,cote(s,far?leve(S0,P0):0)).E,P=poignet(E0,P0,serre(E0,P0,kS)),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
     /* l'aisselle : la maille passe sous la tôle du bras */c.save();c.translate(S[0]+s*3,S[1]+7);c.scale(1.15,1.2);c.drawImage(L.mail,-22,-22,44,44);c.restore();os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
     if(far||bl<2){c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>coiffe(c,p,a,s,()=>c.drawImage(Q[(far?'epl':'ep')+(nu?'n':'')],far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()}
-    if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}return E};
+    if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}E.av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};return E};
   const el=cou(1,SHF,Hf,1,fF);
   const n=R(st.n?[COU[0]+st.n[0],COU[1]+st.n[1]]:COU);c.save();c.translate(n[0],n[1]);c.rotate(st.c+st.r*.6);PL4.tetiere(c,bl);c.restore();
   if(bl>1)dans(()=>PL4.epaule(c));
@@ -85,7 +85,7 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   const ep=cou(-1,SHN,Hn,0,fN);
   if(froid)sillages(c);
   /* L'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
-  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);poseEpee(c,A);c.restore();poing(c,Q.loin,Hf,serre(el,Hf,fF),el);poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep);
+  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);poseEpee(c,A);c.restore();/* l'estoc d'une main : le talon de l'épée passe derrière l'avant-bras */if(fN>.5&&Math.abs(ca)>.75)el.av();poing(c,Q.loin,Hf,serre(el,Hf,fF),el);poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep);
   calque(c,bl>1?'gel2':'gel');
   if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L){c.save();c.translate(H[0]+ca*k,0);calque(c,'tas');c.restore()}}
   c.restore()}
