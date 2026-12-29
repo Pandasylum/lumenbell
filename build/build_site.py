@@ -80,6 +80,8 @@ def hub_source():
             out += shared_parts()
             continue
         o = _read(p, line)
+        if DEMO and Path(line).name in demo.HUB_STUBS:   # la demo n'embarque ni la 7e tour, ni les fins, ni la carte : un fichier vide de dessin a la place
+            o = (o[0], (ROOT / "build/demo-hub" / demo.HUB_STUBS[Path(line).name]).read_text(encoding="utf-8"))
         out.append((o[0], _svg(o[1], o[0])))
         own.add(o[0])
     own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.rglob("*.mp3")}  # sons du hub : integres a part (with_sounds, COUR)
@@ -113,10 +115,12 @@ assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)
 s = with_sounds(s, sounds(dirs=[SOUNDS]))  # dans le script du jeu (le seul <script> nu), apres strip_page
 assert s.count("<script>window.LB_SND=") == 1
-s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=["cour","nuit"];\nwindow.LB_SND=', 1)
+s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=%s;\nwindow.LB_SND=' % ('["cour"]' if DEMO else '["cour","nuit"]'), 1)   # la demo n'a pas la revelation de la 7e tour
 partages = sounds(dirs=[ROOT / "shared/sounds"])
 files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: partages[n] for n in SONS_COUR}, **sounds(dirs=[COUR])}.items()))),
          "sounds/nuit.js": pack_js("nuit", {n: partages[n] for n in SONS_NUIT})}
+if DEMO:
+    del files["sounds/nuit.js"]
 for d, cid in CHAPTERS:
     dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")

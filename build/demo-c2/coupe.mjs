@@ -70,7 +70,14 @@ rem("[P1,P2,P3][id-1]","P2");rem("f2?P3b:P2","P2");
 rem("id===3&&!f2?'':[null,_('Funeral toll','Glas funèbre'),_('Chorus of reflections','Chœur des reflets'),_('Implosion','Implosion')][id]","_('Chorus of reflections','Chœur des reflets')");
 rem("sorts:['harpoon','wave','sweep','spike','kwave','bolt','chunk','whip','beam']","sorts:[]");
 /* dessin */
-rem("[bg1,bg2,bg3][ph-1]();","bg2();");
+rem("[bg1,RAGE.salle,bg3][ph-1]();","RAGE.salle();");
+/* La Veilleuse (03-veilleuse.js) : les phrases des défaites des phases II et III partent, celles de la Voix restent */
+{const a=js.indexOf('  ["Terrassé dans la cale."'),fin='"The sea takes the Watcher and keeps her."]]);',b=js.indexOf(fin);if(a<0||b<a)stop('03-veilleuse : phrases des phases II et III');
+ js=js.slice(0,a).replace(/,\s*$/,'')+']);'+js.slice(b+fin.length)}
+/* réveils de rage (52-rages.js) : la Voix seule ; l'Ancien et le Phare partent, et ce qu'ils accrochaient aux autres boss avec eux */
+{const a=js.indexOf("  /* ---- l'Ancien ---- */"),b=js.indexOf("  /* devant tout : l'eau, le gong, l'air qui plie */");if(a<0||b<a)stop('rages : sections Ancien et Phare');
+ js=js.slice(0,a)+"  const ROU=['#2a1610','#6d3820','#b0703c'];\n"+js.slice(b)}
+rem("if(2===2){eau(u);const v=u-E2;for(const d of[0,.24])if(v>d&&v<d+.5)plie(bossCore().x-215-1000*(v-d),70,8*(1-(v-d)/.5))}else if(2===1)gong(u);else if(1===1){const v=u-E3;if(v>0&&v<.45)plie(NV.TX-60-1700*v,80,11*(1-v/.45))}","{eau(u);const v=u-E2;for(const d of[0,.24])if(v>d&&v<d+.5)plie(bossCore().x-215-1000*(v-d),70,8*(1-(v-d)/.5))}");
 rem("if(c&&c.k===1)return kingCounterFx(c);","");
 fonction('drawCounter',"function drawCounter(){RV.contre()}");
 {const f=decl(parse(js),'drawStill'),t=js.slice(f.start,f.end),i=t.indexOf('else if(id===1)');if(i<0)stop('drawStill');js=js.slice(0,f.start)+t.slice(0,i)+'}'+js.slice(f.end)}
@@ -82,10 +89,10 @@ sansInstr('gestes de l\'Ancien',1,(n,t)=>t.startsWith('{const M=null;'));
 /* outils communs aux phases : de la lame d'eau (34-p2-boss.js) et du dôme (49-sur-dome.js), la Voix ne prend que sa vague */
 rem("const lameDraw=LAMEFX.draw,lameWave=LAMEFX.wave,lameOn=LAMEFX.on;","const lameOn=LAMEFX.on;");
 {const r=decl(parse(js),'LAMEFX').init.callee.body.body.at(-1);if(r.type!=='ReturnStatement')stop('LAMEFX');js=js.slice(0,r.start)+'return{on};'+js.slice(r.end)}
-rem("return{H,sur,rayon,geant,leve,roue,vague,larmes,rouille,lameFond,retard,avant}","return{larmes,avant}");
+rem("return{souffle,coupe,cloches,reste,porteur,centre,H,sur,rayon,geant,leve,racle,roue,vague,larmes,rouille,lameFond,retard,avant}","return{reste,larmes,avant}");
 /* intro et menu : ce qu'on y aperçoit du Phare et du Sans-nom est une image déjà cuite (tools/demo-cuire.js), pas le dessin des boss */
 {const Z=IN.planche;
-rem("const f=DA3().phare(PH[0],PH[1],PH[2]);x.drawImage(f,0,0,W,H);LB.mem.zero(f);","if(DEMO_IM.phare.complete&&DEMO_IM.phare.naturalWidth)x.drawImage(DEMO_IM.phare,660,0,320,470);");
+rem("x.translate(PH[0],PH[1]);x.scale(PH[2],PH[2]);DK.phare(x,{s:-1,nu:1,pal:['#051d26','#12434c','#4d948d'],rim:'#d2f7e4',jo:'#03141b',lis:'190,240,222',toit:['#041a22','#0e3a44','#3f827e'],bois:['#04141b','#0f333b','#336f6e']});","if(DEMO_IM.phare.complete&&DEMO_IM.phare.naturalWidth)x.drawImage(DEMO_IM.phare,660,0,320,470);");
 rem("X().sansFond(q,px,py,r,still()?0:T,1,1,{lum:0});",`DEMO_IM.nom(q,px,py,r,still()?0:T);`);
 {const a=js.indexOf('  const chauffeSN=()=>'),b=js.indexOf('\n',a);if(a<0)stop('chauffeSN');js=js.slice(0,a)+"  const chauffeSN=()=>{};"+js.slice(b)}
 {const a=js.indexOf('  function pieces(){const {sansFond,K,G,TX'),z='return{sansFond,decombres}}',b=js.indexOf(z,a);if(a<0||b<0)stop('pieces');js=js.slice(0,a)+js.slice(b+z.length)}

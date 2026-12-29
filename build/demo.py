@@ -16,10 +16,13 @@ BOUTIQUE = os.environ.get("LB_DEMO_BOUTIQUE", "")   # page ou l'on achete le jeu
 C2 = "ch2-silent-bells"
 C2_DIR = ROOT / "build/demo-c2"
 # morceaux du II qui ne servent qu'aux phases II et III ou a l'outro : retires en entier. Le reste est trie par coupe.mjs.
-C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!dessin)|49-(?!sur-dome)|51-(phare|fond)-|81-|83-cine-(plans-)?outro|86-cine-(ancien|phare|fond)|88-)")
+C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!dessin)|49-(?!sur-dome)|33-contres-(ancien|fond|phare)|40-(phare|fond|ancien)-|83-cine-faille|51-(phare|fond|rouille)-|81-|83-cine-(plans-)?outro|86-cine-(ancien|phare|fond)|88-)")
+FEATS_IMPOSSIBLES = {"V-tale", "V-ici", "V-chimes"}   # toutes les intros et outros, la carte, les sept tours : rien de cela n'existe dans la demo
+FEATS_UN_PALIER = ("L-glass", "L-trials")             # un palier par chapitre ou par epreuve : la demo n'en offre qu'un (L-spires, ci-dessous)
 C2_FEATS = {"2-eye", "k-mirror", "2-miroir"}   # hauts faits du II que sa phase I permet de gagner
 C2_NOMS = r"Rust Elder|Ancien de Rouille|Bottomless|Sans-Fond|The Reefs|Les récifs|sur les récifs|on the reefs|The Hold|in the Hold|[Ll]a cale\b|Bell storm|Tempête de cloches|Rising tide|Marée montante|Funeral toll|Glas funèbre"
 OUT = ROOT / "build/out/demo"
+HUB_STUBS = {"09-hub-septieme.js": "septieme.js", "09-hub-fins.js": "fins.js", "08-carte.js": "carte.js"}   # build/demo-hub/
 SECRETS = r"umbryn|grand blanc|great white|shark|requin|megalodon|tour centrale|central tower"
 removed = set()      # tout ce que cut() a retire : control() verifie qu'aucune de ces lignes ne reste
 
@@ -92,7 +95,7 @@ def cut(s):
     gone, kept = set(), set()
     def feat(m):
         line, cid, grp, g = m.group(0), m["id"], m["grp"], m["g"]
-        out = (cid[0].isdigit() and _out(cid[0])) or (grp.isdigit() and _out(grp)) or (grp == "2" and cid not in C2_FEATS)
+        out = (cid[0].isdigit() and _out(cid[0])) or (grp.isdigit() and _out(grp)) or (grp == "2" and cid not in C2_FEATS) or cid in FEATS_IMPOSSIBLES
         (gone if out else kept).add(g)
         if out:
             removed.add(line)
@@ -100,10 +103,17 @@ def cut(s):
     s, n = re.subn(r'^ \{id:"(?P<id>[^"]+)",grp:"?(?P<grp>\w+)"?,g:"(?P<g>[^"]+)".*?\n', feat, s, flags=re.M)
     assert n > 40 and gone, "demo : table LB.FEATS introuvable"
     for g in sorted(gone - kept):
-        s = _drop(s, r"^ +case'" + g + r"':.*?(?=^ +case'|^  \}\n)")
-    for n_ in (1, 2, 3, 4):
+        pat = r"^ +case'" + g + r"':.*?(?=^ +case'|^ {0,2}\}\n)"
+        last = re.search(pat, s, re.S | re.M).group(0).rstrip().endswith("break;}")   # la derniere ligne ferme aussi le switch
+        s = _drop(s, pat, "  }\n" if last else "")
+    for n_ in range(1, 8):
         if _out(n_):
             s = _drop(s, r"^ %d:\{num:'[IVX]+',n:.*?\n" % n_)
+    # « Longue haleine » : un palier par chapitre fini, par fin Difficile, par epreuve ; la demo n'en permet qu'un, les autres paliers n'y sont pas
+    for fid in ("L-spires",) + FEATS_UN_PALIER:
+        s, k = re.subn(r'(\{id:"%s".*?tiers:\[\{[^}]*\}),\{.*?(?=\],h:)(.*?q:\[1)[0-9,]*(\])' % fid, r"\1\2\3", s, count=1, flags=re.S)
+        assert k == 1, "demo : succes %s introuvable" % fid
+    s = _drop(s, r"^/\* Le choix de la fin du Chapitre VI[^\n]*\nLB\.choixVharos=[^\n]*\n")
     for name in ("CHF", "PHF", "RIRE"):
         m = re.search(r"^const %s=\{(.*?)\};[^\n]*\n" % name, s, re.S | re.M)
         assert m, name
@@ -113,6 +123,7 @@ def cut(s):
         body = ",".join(f"{k}:{v}" for k, (a, b, v) in zip(keys, entries) if not _out(a or b) and not (name == "CHF" and b == "2") and k not in ("'2:2'", "'2:3'"))
         removed.add(m.group(0))
         s = s[:m.start()] + "const %s={%s};\n" % (name, body) + s[m.end():]
+    s = re.sub(r"[ \t]*//[^\n]*(?:septième|seventh)[^\n]*", "", s)   # commentaires qui nomment la tour du centre
     s = _drop(s, r"const DEF_TOURS=3,", "const DEF_TOURS=%d," % max(KEEP))
     # Tutoriel : les gestes qu'un chapitre absent ouvrirait ne sont plus proposes
     ch = dict(re.findall(r"(\w+):(\d)", re.search(r"ch:\{([^}]*)\},\s*/\* chapitre qui ouvre", s).group(1)))
@@ -148,8 +159,9 @@ def cut(s):
         s = _drop(s, r"else if\(el==='eau'\)eau\(c,x,y,s,n,f\);")
         s = _drop(s, r",2:'eau'")
     if _out(3):
-        s = _drop(s, r"/\* ===== Élément de la tour III.*?(?=/\* vue : avancée)")
+        s = _drop(s, r"/\* ===== Élément de la tour III.*?^const EL_FN=\{[^\n]*\};\n")   # la ronce, puis le givre, la cendre et l'ombre (tours IV à VI) et leurs aides communes
         s = _drop(s, r"else if\(el==='ronce'&&f>\.01\)\{.*?t0\.x=q\}\}")
+        s = _drop(s, r"else if\(EL_FN\[el\]&&f>\.01\)\{.*?finally\{t0\.x=q\}\}")
         s = _drop(s, r",3:'ronce'")
     return s
 
@@ -177,7 +189,7 @@ def control(files):
                                             for m in re.finditer(r"\b(?:%s)\b" % SECRETS, re.sub(r"base64,[A-Za-z0-9+/=]+|\"[A-Za-z0-9+/=]{200,}\"", "", t), re.I)})]
     chapters = sorted(p for p in (ROOT / "chapters").iterdir() if (p / "src").is_dir())
     kept_dirs = [p for p in chapters if not _out(p.name[2])] + [ROOT / "site/src", ROOT / "shared"]
-    lines = lambda t: {l.strip() for l in strip_js(t).splitlines() if len(l.strip()) > 60}
+    lines = lambda t: {l for l in (re.sub(r"\s+//\s.*$", "", l.strip()) for l in strip_js(t).splitlines()) if len(l) > 60}   # sans commentaire de fin de ligne
     Q = r'''\'(?:[^\'\\\n]|\\.)*\'|"(?:[^"\\\n]|\\.)*"'''
     def words(t):   # les textes a l'ecran, en deux langues : _('en','fr') et {en:'..',fr:'..'}
         t = strip_js(t)

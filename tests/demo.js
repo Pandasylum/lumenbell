@@ -1,0 +1,47 @@
+// Demo gratuite (itch.io) : la construit (LB_DEMO=1, build/demo.py contrôle qu'aucun chapitre exclu n'y est), puis ouvre le hub et les deux chapitres,
+// vérifie le zip (limites itch.io : 1000 fichiers, chemins de 240 caractères au plus, index.html à la racine) et mène la phase I du II jusqu'à l'écran « Acheter le jeu ».
+// Usage : node tests/demo.js   (depuis la racine du dépôt ; écrit dans build/out/demo/, site/ n'est pas touché)
+const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'),launch=require('./launch');
+const R=path.resolve(__dirname,'..'),S=path.join(R,'build/out/demo/site'),errs=[];
+execFileSync('python3',['build/build_site.py'],{cwd:R,env:{...process.env,LB_DEMO:'1',LB_DEMO_BOUTIQUE:'https://example.invalid/boutique'},stdio:'inherit'});
+const zip=execFileSync('unzip',['-Z1',path.join(R,'build/out/demo/lumenbell-demo.zip')],{encoding:'utf8'}).split('\n').filter(Boolean);
+if(zip.length>1000)errs.push('zip : '+zip.length+' fichiers');
+if(zip.some(f=>f.length>240))errs.push('zip : chemin trop long');
+if(!zip.includes('index.html'))errs.push('zip : pas d\'index.html à la racine');
+if(zip.some(f=>/^ch[3-9]\//.test(f)||/nuit\.js|habitants|carte\.js/.test(f)))errs.push('zip : fichier d\'un chapitre exclu');
+// l'écran de fin : une copie du chapitre II avec un crochet sur phaseCleared (la page publiée n'en a pas)
+{const t=fs.readFileSync(path.join(S,'ch2/index.html'),'utf8'),i=t.lastIndexOf('})();');
+ if(i<0||!t.includes('function finDemo'))errs.push('ch2 : écran de fin absent');
+ fs.writeFileSync(path.join(S,'ch2/test.html'),t.slice(0,i)+'window.__d={phaseCleared:()=>phaseCleared(),S:()=>S};\n'+t.slice(i))}
+(async()=>{
+ const b=await launch();
+ for(const lang of ['fr','en'])for(const [nom,vp,mob] of [['pc',{width:1280,height:720},false],['tel',{width:844,height:390},true]]){
+  const ctx=await b.newContext({viewport:vp,isMobile:mob,hasTouch:mob}),p=await ctx.newPage(),tag=`${nom} ${lang} : `;
+  p.on('pageerror',e=>errs.push(tag+e.message));
+  const ext=[];p.on('request',r=>{const u=r.url();if(!/^(file|data|blob):/.test(u))ext.push(u)});
+  await p.goto('file://'+S+'/index.html');await p.waitForTimeout(1200);
+  await p.getByText(lang==='fr'?'Français':'English',{exact:true}).first().click();await p.waitForTimeout(2500);
+  await p.evaluate(l=>{const b=[...document.querySelectorAll('button')].find(e=>e.offsetParent&&(e.innerText.trim()||e.getAttribute('aria-label')||'').trim()===l);if(b)b.click()},lang==='fr'?'Le Veilleur':'The Watcher, a man');await p.waitForTimeout(3500);
+  const hub=await p.evaluate(()=>document.body.innerText);
+  if(!/(Tutoriel|Tutorial)/.test(hub))errs.push(tag+'hub : bouton du Tutoriel absent');
+  await p.click('#setBtn');await p.waitForTimeout(800);
+  if(!/(Crédits|Credits)/.test(await p.evaluate(()=>document.body.innerText)))errs.push(tag+'réglages : bouton Crédits absent');
+  const tout=await p.evaluate(()=>document.documentElement.outerHTML+document.body.innerText);
+  if(/Hollow Roots|Frostbound|Ashen Vigil|The Breach|First Bell|Umbryn/i.test(tout))errs.push(tag+'hub : nom d\'un chapitre exclu à l\'écran');
+  await p.goto('file://'+S+'/ch1/index.html');await p.waitForTimeout(2500);
+  if(!/(Ember Bridge)/.test(await p.evaluate(()=>document.body.innerText)))errs.push(tag+'C1 : menu absent');
+  await p.goto('file://'+S+'/ch2/test.html');await p.waitForTimeout(3000);
+  await p.getByText('Normal',{exact:true}).first().click();await p.waitForTimeout(1200);
+  for(let i=0;i<30;i++){if(await p.evaluate(()=>window.__d.S().mode)==='play')break;await p.keyboard.press('Space');await p.waitForTimeout(600)}
+  await p.evaluate(()=>window.__d.phaseCleared());
+  let m='';for(let i=0;i<30;i++){await p.waitForTimeout(700);m=await p.evaluate(()=>window.__d.S().mode);if(m==='card')break;if(i%4===0)await p.keyboard.press('Space')}
+  await p.waitForTimeout(1500);
+  const fin=await p.evaluate(()=>document.body.innerText);
+  if(!(lang==='fr'?/Acheter le jeu[\s\S]*Revenir aux tours/:/Buy the game[\s\S]*Back to the towers/).test(fin))errs.push(tag+'écran de fin absent : '+fin.slice(0,120).replace(/\n/g,' '));
+  if(ext.length)errs.push(tag+'requête externe : '+ext[0]);
+  await ctx.close();
+ }
+ await b.close();
+ fs.rmSync(path.join(S,'ch2/test.html'),{force:true});
+ console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0);
+})().catch(e=>{console.log(e);process.exit(1)});
