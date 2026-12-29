@@ -24,7 +24,7 @@ const depart=()=>{const a=N0.anc[2]-ANCIEN.PHI+BACK_DIR,C=Math.cos(a),S_=Math.si
 const ancreA=(c,p,al)=>{const a=p[2]-AXE;c.save();c.globalAlpha*=al==null?1:al;c.translate(p[0],p[1]);c.scale(p[3],p[3]);c.rotate(a);c.translate(-335,50);c.rotate(-a);ANCIEN.held(0,0,a);c.restore()};
 /* maillons de fer, face puis profil, un liseré de lumière du Veilleur du côté de la lanterne */
 const chaine=(c,A,B,mou,k)=>{const d=Math.hypot(B[0]-A[0],B[1]-A[1]);if(d<6)return;const m=[(A[0]+B[0])/2,(A[1]+B[1])/2+mou],P=[];
-  for(let i=0;i<=30;i++){const v=i/30*(k==null?1:k),q=1-v;P.push([q*q*A[0]+2*q*v*m[0]+v*v*B[0],q*q*A[1]+2*q*v*m[1]+v*v*B[1]])}if(k==null||k>0)LB.chaine.de(FER_[3],FER_[5]).fil(c,P,8,.55)};
+  for(let i=0;i<=30;i++){const v=i/30*(k==null?1:k),q=1-v;P.push([q*q*A[0]+2*q*v*m[0]+v*v*B[0],q*q*A[1]+2*q*v*m[1]+v*v*B[1]])}if(k==null||k>0)LB.chaine.de(FER_[3],FER_[5]).fil(c,P,11,.8)};
 /* le sillage : la nappe balayée par les deux pattes, mate, plus dense près de l'ancre */
 const sillage=(c,u)=>{const n=12,Q=[];for(let i=0;i<=n;i++){const p=vole(Math.max(TIRE,u-.085*i/n));Q.push([pt_(p,335,-50),pt_(p,150,-190)])}for(let i=0;i<n;i++){const a=(1-i/n)*(1-i/n);for(const[f,g,col]of[[0,1,'rgba(120,58,38,'+.22*a+')'],[0,.45,'rgba(226,150,92,'+.2*a+')'],[0,.12,'rgba(255,224,170,'+.5*a+')']]){const A=Q[i],B=Q[i+1],m=(P,v)=>[lp(P[0][0],P[1][0],v),lp(P[0][1],P[1][1],v)],a1=m(A,f),a2=m(A,g),b1=m(B,f),b2=m(B,g);c.fillStyle=col;c.beginPath();c.moveTo(...a1);c.lineTo(...a2);c.lineTo(...b2);c.lineTo(...b1);c.fill()}}};
 /* après le dernier coup : elle reste plantée dans lui un instant, bascule par-dessus son dos et se fiche dans le quai, là où sa scène de fin l'attend */
