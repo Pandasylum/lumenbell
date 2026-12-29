@@ -9,7 +9,7 @@ Suite de `2026-12-29-rythme-cines.md` (PR 816). Kevin, sur l'ultime du Colosse :
 - C6 : contrôlé, rien à corriger. Les secousses de caméra sur un choc sont voulues.
 
 ## Dessins par image, à image égale
-- `LB.chaine(T).cuit(s)` : un maillon vu de près est peint une fois par inclinaison, puis reposé. C7 : 480 dessins de moins par image en phase III ; pire image de la phase II, 3163 -> 2174.
+- `LB.chaine(T).cuit(s)` : un maillon vu de près est peint une fois par inclinaison, puis reposé. C7 : 480 dessins de moins par image en phase III, 330 de plus avec les pierres flottantes et l'anneau d'épaule, peints une fois ; pire image de la phase II, 3163 -> 2174.
 - C5 : les petites pierres qui volent, de même (`caillou5`) ; pire image de la phase II, 2689 -> 2356. C2 : crêtes de la mer hors du chemin de lune, un tracé par rang ; médiane de la phase III, 1462 -> 1286.
 - Restent au-dessus de la cible (1500) : voir `CONNUS` dans `tests/budget.js`. Plafonds à faire baisser, jamais monter. Rien n'est mesuré sur le Redmi.
 
