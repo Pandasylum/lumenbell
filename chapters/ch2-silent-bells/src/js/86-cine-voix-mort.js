@@ -5,7 +5,7 @@
    Le corps est celui du combat (VO, 25-voix-corps.js) ; les instants sont dans VZ, les sons dans CSFX (87). */
 const MV=(()=>{
 const{piste}=CDA,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},lp=(a,b,k)=>a+(b-a)*k,sg=(t,a,d)=>cl((t-a)/d),hz=VO.H;
-const VZ={coup:[0,.55],mains:[1.0,.75],sanglots:[1.95,2.6,3.2],larmes:[1.7,6.3],ouvre:[3.75,.6],penche:[4.15,.8],reflet:[4.45,.6,6.95,.5],miroirs:[4.3,.17],
+const VZ={coup:[0,.55],mains:[1.0,.75],sanglots:[1.95,2.6,3.2],larmes:[1.7,6.3],ouvre:[3.75,.6],penche:[4.15,.8],reflet:[4.35,.35,6.95,.5],miroirs:[4.3,.17],
   tend:[5.35,.95],fac:[[3.5,8],[4.2,4],[4.75,0],[5.5,7]],eclat:6.7,lanterne:6.85,chute:.72,vide:[7.0,1.35],coule:[8.55,1.5],trappe:9.1,noir:[10.0,.6],fin:10.6};
 const PRE=2.1,KO=.45,/* la pose du coup final fond dans celle de la scène */CF={charge:[-1.85,.7],tir:-1.12,vol:.16,plein:[-.9,.72],fin:-.02};   // coup final, avant l'instant 0
 /* sanglot : une inspiration qui remonte les épaules, puis la chute du souffle, qui tremble */
@@ -97,8 +97,8 @@ function eau(t){const[v0,vd]=VZ.vide,[c0,cd]=VZ.coule,x=vpos().x-12,P=pose(t);
 const CAM={z:piste([[-2.1,1],[-.2,1.10],[.9,1.12],[2.0,1.62],[3.6,1.68],[4.7,1.4],[5.3,1.38],[6.3,1.16],[7.2,1.14],[8.4,1.12],[9.7,1]]),x:piste([[-2.1,480],[-.2,520],[.9,548],[2,712],[3.6,706],[4.7,690],[5.3,640],[6.3,505],[7.2,510],[8.4,500],[9.7,480]]),y:piste([[-2.1,270],[-.2,254],[.9,252],[2,226],[3.5,232],[4.7,362],[5.25,362],[6.3,286],[7.2,290],[9.7,270]])};
 const cam=t=>{const z=CAM.z(t),hw=W/2/z,hh=H/2/z;return{z,x:Math.max(hw,Math.min(W-hw,CAM.x(t))),y:Math.max(hh,Math.min(H-hh,CAM.y(t)))}};
 const reflet=t=>{const[a,b,c,d]=VZ.reflet;return ez(sg(t,a,b))*(1-ez(sg(t,c,d)))};
-/* ce que fait la femme dans l'eau : le geste de la Voix, un souffle après elle */
-const geste=t=>{const e=ez(sg(t,VZ.tend[0]+.12,VZ.tend[1])),c=Math.sin((t-4)*2.1);return{tend:e,tete:lp(.13,-.02,e)+.012*c,ouvre:lp(.62,1,ez(sg(t,5.1,.5)))*(Math.abs(t-5.02)<.07?.1:1)}};
+/* ce que fait la femme dans l'eau : elle pleure quand la Voix pleure, les mains sur le visage ; puis elle tend la main avec elle, sans force, un souffle après ; quand les larmes de la Voix s'arrêtent, les siennes aussi */
+const geste=t=>{const e=ez(sg(t,VZ.tend[0]+.12,VZ.tend[1])),c=Math.sin((t-4)*2.1);return{sol:true,tend:e,tete:lp(-.24,-.13,e)+.012*c,ouvre:lp(.35,.75,e),pleure:1-ez(sg(t,4.85,.62)),larme:sg(t,1.7,.2)*(1-ez(sg(t,VZ.larmes[1],.35)))}};
 /* la lumière de la lanterne : or du Lumen, un faisceau plein qui ondule, sans éclair ni étoile */
 const ORB=()=>({x:(S.orbX||HX+40)+(S.heroDX||0),y:(S.orbY||GY-170)+(S.heroDY||0)});
 function coup(t){if(t>.7)return;const o=ORB(),f=face(Math.min(t,-.001)),c=ctx,ch=ez(sg(t,...CF.charge))*(1-ez(sg(t,CF.tir+.1,.25)));
@@ -124,13 +124,13 @@ function mort(t){const vp=vpos();S.calme=1-ez((t+PRE)/KO);if(S.trace)for(const i
 const lanterneAir=t=>{if(t<VZ.lanterne+VZ.chute)lanterne(t)};
 /* après l'eau : ce qui est sous la surface */
 const onde={c:null};
-function veilleuse(t,k0){const L=S.lagRef;if(!L||!L.keep)return;const k=k0!=null?k0:reflet(t),h=L.h,im=L.keep,HB=Math.min(104,VUE.y+H/2/VUE.z-GY-3),e=HB/104,X=L.x0+L.w*(1-e)/2,lx=X+(L.lx-L.x0)*e;   /* elle tient toujours entière dans l'eau visible */ctx.save();
-  VO.gl(ctx,L.x0+L.w/2+8,GY+HB*.45,120,'3,22,34',.85*k);
+function veilleuse(t,k0){const L=S.lagRef;if(!L||!L.keep)return;const k=k0!=null?k0:reflet(t),h=L.h,im=L.keep,p=CV.pied(),px=p?p.x:L.x0+L.w/2,dy=p?Math.max(0,Math.min(9,(GY-p.y)*.3)):0,HB=Math.min(104,VUE.y+H/2/VUE.z-GY-3-dy),e=HB/104,Y=GY+dy,X=px-L.w*e/2,lx=X+(L.lx-L.x0)*e;   /* elle tient toujours entière dans l'eau visible, juste sous le bas de la robe, un peu plus bas quand la robe monte */ctx.save();
+  VO.gl(ctx,px,Y+HB*.45,120,'3,22,34',.85*k);
   /* l'ondulation se fait à part, par rangs de pixels entiers, puis le reflet se pose d'un coup : aucune rayure entre les rangs */
   const w=im.width,ih=im.height,R0=ih*(1-200/h);if(!onde.c||onde.c.width!==w||onde.c.height!==ih)onde.c=LB.cacheLayer(L.w,h,()=>{},{k:w/L.w});
   const q=onde.c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,ih);for(let y=R0|0;y<ih;y+=4){const u=(ih-y)/(ih-R0),i=u*104;q.drawImage(im,0,y,w,4,((.7+2.2*u)*Math.sin(t*1.9+i*.17)+(1-k)*8*Math.sin(i*.33+t*3))*w/L.w,y,w,4)}
-  ctx.globalAlpha=k*.94;ctx.scale(1,-1);ctx.drawImage(onde.c,0,R0,w,ih-R0,X,-(GY+HB),L.w*e,HB);
-  ctx.scale(1,-1);ctx.globalAlpha=1;VO.gl(ctx,lx,GY+(L.ly-GY)*e,40,'90,232,212',.4*k);ctx.restore()}
+  ctx.globalAlpha=k*.94;ctx.scale(1,-1);ctx.drawImage(onde.c,0,R0,w,ih-R0,X,-(Y+HB),L.w*e,HB);
+  ctx.scale(1,-1);ctx.globalAlpha=1;VO.gl(ctx,lx,Y+(L.ly-GY)*e,30,'90,232,212',.22*k);ctx.restore()}
 function sous(t){veilleuse(t);if(t>=VZ.lanterne+VZ.chute)lanterne(t);const k=sg(t,VZ.lanterne+VZ.chute+.05,1.1);S.lampDim=k>0&&k<1?Math.sin(Math.PI*k)*(Math.sin(t*37)>-.3?1:.6):0;
   S.hatchPre=cl((t-(VZ.trappe-HATCH.pre))/HATCH.pre);if(S.hatchPre>0&&once('winch')){MUSIC.fx('chainSlip');MUSIC.fx('clank')}
   S.hatchK=ez(sg(t,VZ.trappe,.8));if(S.hatchK>0&&once('hatch')){MUSIC.fx('plant');S.shake=6}if(S.hatchK>0)glow(HATCH.x,GY-30,90,'rgba(79,224,204,.8)',.3*S.hatchK)}

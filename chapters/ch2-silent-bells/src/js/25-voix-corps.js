@@ -63,6 +63,8 @@ function robe(c,s,T,P,a,main){
   const cl2=t=>Math.max(-Math.PI/2,Math.min(Math.PI/2,t));
   for(let i=0;i<=m;i++){const th=i===0?L[0][0]-st/2:i<m?(L[i-1][0]+L[i][0])/2:L[m-1][0]+st/2,o=pt(PT[z++],cl2(th),-1),k=i<m?L[i][1]:(L[m-1][1]+1)%n;o[4][1]-=13+11*H(k,5)-3*v;V.push(o)}
   for(let i=0;i<m;i++){const o=pt(PT[z++],cl2(L[i][0]),1),k=L[i][1],lo=H(k,8);/* pointes effilées, chacune à son rythme */o[4][1]+=9+25*lo*lo+(7*sin(ph*1.2+k*2)+4*sin(ph*.7-k*1.3))*(1-ef);o[4][0]+=sin(ph*.9+k*1.7)*(5+10*lo)*(1-ef*.6)+La(s.L,1)*.3;Q.push(o)}
+  /* le milieu du bas de la robe : le reflet de l'eau se pose dessous (CV.pied) */
+  if(!NB){const g=c.getTransform();let X=0,Y=0;for(const o of Q){X+=o[4][0]/m;Y+=o[4][1]/m}s.pied=[g.a*X+g.c*Y+g.e,g.b*X+g.d*Y+g.f]}
   /* intérieur : le pan du dos, sombre, visible entre les lambeaux */
   c.globalAlpha=a*.9;c.fillStyle=lin(c,'dos',0,60,0,190,[[0,'#0d0719'],[.7,'#150c28'],[1,'rgba(30,20,56,.35)']]);
   c.beginPath();c.moveTo(V[0][2][0]+4,V[0][2][1]);c.lineTo(V[0][4][0]+5,V[0][4][1]);
@@ -292,7 +294,7 @@ function voCorps(x,y,alpha,i,cast,ko,ill){
   const b=[-250,-250,560,500],e=DA2.plane('p2','vo_brouillon',SC,()=>{const e=document.createElement('canvas');e.width=Math.ceil(b[2]*k);e.height=Math.ceil(b[3]*k);return e}),q=e.getContext('2d');
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.clearRect(0,0,e.width,e.height);q.setTransform(k,0,0,k,-b[0]*k,-b[1]*k);place(q,0,0);VO.draw(q,T,P,F,s,false);q.setTransform(1,0,0,1,0,0);
   ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(e,x+b[0],y+b[1],b[2],b[3]);ctx.restore();
-  const m=ctx.getTransform(),t=v=>{const X=v[0]/k+x+b[0],Y=v[1]/k+y+b[1];return[m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f]};s.vis=t(s.vis);s.gor=t(s.gor);s.vt=gt}
+  const m=ctx.getTransform(),t=v=>{const X=v[0]/k+x+b[0],Y=v[1]/k+y+b[1];return[m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f]};s.vis=t(s.vis);s.gor=t(s.gor);s.pied=t(s.pied);s.vt=gt}
 /* la Voix ou un de ses reflets, avec ses éclats de miroir en orbite (derrière puis devant) */
 const cl01=v=>v<0?0:v>1?1:v;
 function drawVoice(i,alpha,cast,ko,pos){

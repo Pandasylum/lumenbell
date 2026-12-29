@@ -58,13 +58,14 @@ function robeAp(c,s,T,N){if(RIP.robe_)N=RIP.robe_(N);c.restore();const Z=CAR[1],
   const p=m(N>1?.34:.44),r=m(N>1?.72:.7);lambeau(c,s,p[0],p[1]-3,N>1?62:40,N>1?15:11,4,.12,'#5b4784','#9d8cb8');lambeau(c,s,r[0]+2,r[1]-3,N>1?46:30,N>1?12:9,8,-.1,'#37285c','#6a5593');
   if(N>1){const e=CAR[2],k=e[Math.round(e.length*.55)];lambeau(c,s,k[0],k[1]-4,54,13,12,-.18,'#231840','#4b3a78')}}
 /* cordes de la voix : entières au premier coup, trois sur cinq rompues au second ; les bouts rompus s'enroulent et fouettent */
-function cordes(c,s,T,N,at,df){const g=s.sing,w=u(),neuf=N>1&&w>=0&&w<1.6?Math.exp(-w*2.6):0;c.lineCap='round';
+function cordes(c,s,T,N,at,df){const g=s.sing,w=u(),neuf=N>1&&w>=0&&w<1.6?Math.exp(-w*2.6):0;c.lineCap='round';const bt=[0,0,0];
   for(let i=0;i<5;i++){const x=(i-2)*.13-.06,A=at([x*.5,.08]),rompt=N>1?i!==1&&i!==3:i===4,b=at([x*1.5,.99]);let P;
-    if(!rompt){const am=1+3*g+(N>1?1.2:0),m=at([x*1.1,.55]);P=k=>[k<.5?lp(A[0],m[0],k*2):lp(m[0],b[0],k*2-1),lp(A[1],b[1],k),sin(k*Math.PI)*am*sin(T*(37+i*7)+k*6)]}
+    if(!rompt){bt[0]+=b[0];bt[1]+=b[1];bt[2]++;const am=1+3*g+(N>1?1.2:0),m=at([x*1.1,.55]);P=k=>[k<.5?lp(A[0],m[0],k*2):lp(m[0],b[0],k*2-1),lp(A[1],b[1],k),sin(k*Math.PI)*am*sin(T*(37+i*7)+k*6)]}
     else{const l=[.34,0,.62,0,.48][i],e=at([x*1.3,l]);P=k=>{const z=Math.max(0,k-.62)/.38,q=z*4.6*(i%2?1:-1)+sin(T*2.2+i)*.3*z,r=11*z*(1-z*.35);return[lp(A[0],e[0],Math.min(1,k/.62))+sin(q)*r*(i>2?1:-1)+s.L[5]*.09*k+neuf*sin(T*38+k*9+i)*26*k,lp(A[1],e[1],Math.min(1,k/.62))+(1-cos(q))*r*.8-neuf*44*k,0]}}
     c.beginPath();for(let k=0;k<=16;k++){const q=P(k/16);k?c.lineTo(q[0]+q[2],q[1]):c.moveTo(q[0],q[1])}
     c.strokeStyle='rgba(128,80,222,.45)';c.lineWidth=4.2;c.stroke();c.strokeStyle=rompt?'#b795f2':'#ecdfff';c.lineWidth=rompt?1.5:1.7;c.stroke();
-    if(rompt){const q=P(1);VO.gl(c,q[0],q[1],9,'226,206,255',.7+.3*sin(T*5+i))}}}
+    if(rompt){const q=P(1);VO.gl(c,q[0],q[1],9,'226,206,255',.7+.3*sin(T*5+i))}}
+  /* les cordes descendent plus bas que la robe déchirée : le reflet se pose sous leurs bouts (CV.pied) */const m=c.getTransform(),X=bt[0]/bt[2],Y=bt[1]/bt[2];s.pied=[m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f]}
 /* ---- capuche ---- */
 const CP=[null,dech([[-2,0],[4,9],[9,3],[15,15],[24,20]],2,2,5),dech([[-6,2],[4,16],[10,12],[13,26],[24,30],[19,44],[31,54],[27,68],[39,78],[31,92],[37,104],[29,114],[34,126]],6,4,6)];
 function capuAv(c,s,T,m,tp,N){if(RIP.tete_)N=RIP.tete_(N); /* m : base de la pointe, tp : la pointe. 1, la pointe est partie ; 2, tout le côté droit s'ouvre jusqu'au cou */
