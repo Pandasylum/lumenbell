@@ -25,7 +25,7 @@ const dedans=c=>{pol(c,[[-52,-270],[-72,-256],[-78,-232],[-72,-206],[-52,-184],[
 function ouvreHaut(c,n){mord(c,BOX,[[-114,-262],[-98,-276],[-84,-282],[-76,-300],[-64,-306],[-58,-330]],[[-58,-356],[-114,-356]],null,2);
   if(n<2)mord(c,BOX,[[-58,-246],[-47,-256],[-41,-247],[-31,-258],[-25,-249],[-14,-262],[-9,-276],[-3,-300]],[[-3,-312],[-58,-312]],dedans,2.6);
   else mord(c,BOX,[[2,-300],[-6,-281],[4,-268],[-9,-255],[1,-243],[-10,-231],[0,-219],[-13,-209],[-6,-198],[-22,-190],[-30,-172]],[[-125,-172],[-125,-352],[2,-352]],dedans,3);
-  if(n>1){for(const P of [[[4,-268],[16,-258],[13,-246],[28,-238]],[[0,-219],[14,-214],[22,-202]]])fente(c,P,2.2)}else fente(c,[[-31,-258],[-27,-240],[-34,-226],[-26,-212]],2.4)}
+  if(n>1){breche(c,[[4,-268],[16,-258],[13,-246],[28,-238]],2.6,4,[[.45,.4,8,2.4]]);breche(c,[[0,-219],[14,-214],[22,-202]],2.2,6)}else breche(c,[[-31,-258],[-27,-240],[-34,-226],[-26,-212]],2.8,5,[[.7,-.3,9,2.6],[.5,.35,7,2.2]])}
 /* la tassette arrachée : la maille déchirée pend dessous */
 const ouvreBas=c=>mord(c,BOX,[[-90,-152],[-76,-147],[-68,-136],[-56,-140],[-49,-128],[-38,-132],[-30,-120],[-20,-124]],[[-20,-104],[-92,-104]],c=>{mailles(c,P2('M-82 -160L-14 -160L-16 -112L-24 -98L-32 -110L-43 -92L-51 -108L-62 -101L-68 -116L-79 -112Z'),[-84,-160,72,70],.4)},2.6);
 /* la jambe : vide et gel sous la grève ; vu : dessiner ce qu'il y a dedans */
@@ -37,7 +37,7 @@ const busteN=n=>cadree(BU,c=>{dosP2(c);torse(c);ouvreHaut(c,n);ouvreBas(c)});
 const BRK1=[[-48,-30],[-35,-33],[-29,-42],[-20,-36],[-12,-46],[-3,-40],[6,-52],[14,-48],[23,-62],[36,-62]],BRK2=[[-14,18],[-9,4],[-17,-7],[-6,-15],[-13,-27],[-1,-34],[2,-47],[13,-46],[21,-60],[36,-62]];
 const FH=n=>n<2?[[36,-92],[-56,-92]]:[[36,-92],[-58,-92],[-58,18]];
 const creux=c=>{pol(c,[[-20,-8],[-28,-24],[-24,-46],[-8,-62],[12,-62],[28,-46],[32,-8],[10,4]],T('acier',.14));pol(c,[[-14,-8],[-22,-24],[-18,-43],[-4,-56],[12,-56],[26,-42],[28,-6],[8,2]],NOIR);froid(c,0,-18,26,.5);cristal(c,-8,-2,-.3,26,5,0);cristal(c,2,-2,.12,34,6,.04);cristal(c,12,-4,.42,22,5,-.08);brise(c,[[-20,-8],[-28,-24],[-24,-46],[-8,-62],[12,-62],[26,-50]],T('acier',.62),2)};
-const casqueN=n=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c);mord(c,[-HM.ox,-HM.oy,HM.w,HM.h],n<2?BRK1:BRK2,FH(n),creux,2.4);if(n>1)fente(c,[[-6,-15],[8,-12],[14,-2]],1.8)},{k:kB()});
+const casqueN=n=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c);mord(c,[-HM.ox,-HM.oy,HM.w,HM.h],n<2?BRK1:BRK2,FH(n),creux,2.4);if(n>1)breche(c,[[-6,-15],[8,-12],[14,-2]],2,7)},{k:kB()});
 /* ---- ce qui part : découpé dans les vraies pièces ---- */
 const brut=(c,L,fn,w)=>{const e=K=>{traj(c,L);c.closePath()};c.save();c.translate(1.4,2.2);pol(c,L,'rgba(2,8,23,.9)');c.restore();c.save();e();c.clip();fn(c);traj(c,L.slice(w));c.lineJoin='round';c.strokeStyle=T('acier',.3);c.lineWidth=5;c.stroke();c.strokeStyle='#e8fbf6';c.lineWidth=1.6;c.stroke();c.restore()};
 const bitN=(w,h,x,y,L,fn,s)=>LB.cacheLayer(w,h,c=>{c.translate(w/2-x,h/2-y);brut(c,L,fn,s)},{k:kB()});
@@ -76,4 +76,4 @@ function souffle(c,o){const A=c.globalAlpha;for(let k=0;k<4;k++){const u=(gt*.3+
 /* rend les pièces qui ne servent plus : à un nouveau combat celles des blessures, puis celles d'avant chaque blessure */
 const allege=bl=>{if(!bl)Object.keys({...L1,...L2}).forEach(jette);if(bl>0)['buste','entier'].forEach(jette);if(bl>1)['buste1','c1','gel'].forEach(jette)};
 [L1,L2].forEach(range);
-return{Q,brut,cadree,BU,pol,traj,piece,T,plie,tetiere,epaule,proche,souffle,vole,allege,L1,L2,R:()=>R}})();
+return{Q,breche,brut,cadree,BU,pol,traj,piece,T,plie,tetiere,epaule,proche,souffle,vole,allege,L1,L2,R:()=>R}})();

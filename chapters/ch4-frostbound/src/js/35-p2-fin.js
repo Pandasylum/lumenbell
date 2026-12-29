@@ -5,13 +5,13 @@
 const FIN2=(()=>{const TF2=P2T.fin;
 const pis=piste,am=secousse,S1=avancee,PLI=.7;
 /* la lumière court encore dans la poitrine ouverte */
-const FENTES=[[[-56,-262],[-44,-246],[-52,-232],[-34,-218],[-42,-200]],[[-44,-246],[-22,-240],[-12,-226]],[[-34,-218],[-14,-206],[-20,-190]]];
-const HA=[-44,-158],HB=[22,-158],PEL=[-10,-160],CU=68,GR=76;
+const FENTES=[[[4,-268],[16,-258],[13,-246],[28,-238]],[[0,-219],[14,-214],[22,-202]]];   /* les brèches de sa poitrine (PL4) : la chaleur du bouclier y rougeoie encore */
+const HA=[-44,-158],HB=[22,-158],PEL=[-10,-160],CU=68,GR=76,AXE=-.45;   /* la jambe du fond a le pied de face : son genou s'ouvre un peu vers la droite */
 const P={tx:pis([[0,0],[.08,15,'d'],[.5,9],[1.05,8],[1.22,16],[1.62,-34,'a'],[1.72,-30],[2.0,-34],[2.3,-38],[2.86,-66,'a'],[3.3,-66]]),
  ty:pis([[0,0],[.1,9,'d'],[.55,3],[1.1,5],[1.4,1],[1.62,9,'a'],[1.8,5],[2.3,8],[2.86,74,'a'],[2.96,71,'d'],[3.08,74]]),
  r:pis([[0,0],[.08,.15,'d'],[.55,.05],[1.05,.06],[1.3,.1],[1.62,-.09,'a'],[1.85,-.03],[2.08,-.1],[2.3,-.07],[2.86,-.11,'a'],[3.35,-.15]]),
  c:pis([[0,0],[.1,.24,'d'],[.6,-.04],[1.2,.05],[1.66,-.2,'a'],[1.9,-.08],[2.86,-.1],[2.96,-.22,'d'],[3.1,-.14],[3.4,-.4],[3.62,-.46]]),
- nx:pis([[1.12,-42],[1.62,-122],[2.36,-122],[2.7,-150]]),ny:pis([[1.12,-14],[1.36,-44],[1.62,-14,'a'],[2.36,-14],[2.52,-19],[2.7,-14,'a']]),na:pis([[1.1,0],[1.25,-.3],[1.5,.22],[1.62,0,'a']]),
+ nx:pis([[1.12,PIED[0][0]],[1.62,-122],[2.36,-122],[2.7,-150]]),ny:pis([[1.12,-14],[1.36,-44],[1.62,-14,'a'],[2.36,-14],[2.52,-19],[2.7,-14,'a']]),na:pis([[1.1,0],[1.25,-.3],[1.5,.22],[1.62,0,'a']]),
  fa:pis([[1.3,0],[1.62,.12],[2.3,.14],[2.8,.95]]),fy:pis([[2.4,-14],[2.86,-21]]),
  hx:pis([[0,-20],[.08,-6,'d'],[.55,-14],[1.1,-12],[1.5,-60],[1.86,-150],[2.08,-198,'a'],[2.86,-205],[3.35,-206]]),
  hy:pis([[0,-190],[.08,-196,'d'],[.55,-190],[1.1,-191],[1.42,-240],[1.86,-252],[2.08,-206,'a'],[2.16,-208],[2.36,-204],[2.86,-172,'a'],[3.35,-170]]),
@@ -20,17 +20,18 @@ const P={tx:pis([[0,0],[.08,15,'d'],[.5,9],[1.05,8],[1.22,16],[1.62,-34,'a'],[1.
  m:pis([[1.5,0],[2.0,.55],[2.7,.72],[3.16,1]])};
 function etat(e){const f=Math.min(e,4.6),j=e<1?1.6*Math.sin(e*64)*(1-S1(e,.35,.6)):0,X=P.tx(f)+j,Y=P.ty(f)+Math.max(0,am(f,2.86,2,20,6)),r=P.r(f),V=PL4.R(),q=1-es(e/PLI),a=V[0]*q,D=[X-26*Math.sin(a),Y+26*(Math.cos(a)-1)+V[1]*q,r+a],place=(X,Y,r)=>{const ca=Math.cos(r),sa=Math.sin(r);return p=>{const x=p[0]-PEL[0],y=p[1]-PEL[1];return[PEL[0]+X+x*ca-y*sa,PEL[1]+Y+x*sa+y*ca]}},R=place(...D);
   const H=[P.hx(f),P.hy(f)],A=P.A(f),Hl=[H[0]-Math.cos(A)*PRISE,H[1]-Math.sin(A)*PRISE],co=R([-22,-236]),m=P.m(f),hl=[lp(Hl[0],co[0],m)+Math.sin(m*Math.PI)*-14,lp(Hl[1],co[1],m)+Math.sin(m*Math.PI)*26];
-  return{X:D[0],Y:D[1],r:D[2],R,n:R([COU[0]+V[3],COU[1]+V[4]]),H,A,hl,la:lerpA(A,-2.75,m),c:P.c(f)+D[2]+V[2]*q,nA:[P.nx(f),P.ny(f)],na:P.na(f),lA:[25,P.fy(f)],fa:P.fa(f)}}
+  return{X:D[0],Y:D[1],r:D[2],R,n:R([COU[0]+V[3],COU[1]+V[4]]),H,A,hl,la:lerpA(A,-2.75,m),c:P.c(f)+D[2]+V[2]*q,nA:[P.nx(f),P.ny(f)],na:P.na(f),lA:[PIED[1][0],P.fy(f)],ce:1-S1(f,1.12,.5),fa:P.fa(f)}}
 /* bras de l'épée : la main passe devant l'épaule ; le coude descend sous elle au lieu de faire le tour, le bras se raccourcit vers nous */
 const COU_T=[1.24,1.98];
 function brasPres(c,e,S){const v=COU_T.map(t=>{const Z=etat(t),s=Z.R(SHN),E=plie(s,Z.H,UA,FA).E;return[E[0]-s[0],E[1]-s[1]]}),s=S.R(SHN),H=S.H,w=S1(e,COU_T[0],COU_T[1]),E=[s[0]+lp(v[0][0],v[1][0],w),s[1]+lp(v[0][1],v[1][1],w)+Math.sin(w*Math.PI)*10],tient=(p,l)=>{const x=E[0]-p[0],y=E[1]-p[1],d=Math.hypot(x,y);if(d>l){E[0]=p[0]+x/d*l;E[1]=p[1]+y/d*l}};
   for(let i=0;i<8;i++){tient(H,FA);tient(s,UA)}
   os(c,Q.u2,UA,UA+28,s,E);os(c,Q.pres.fore,FA,FA+30,E,H);cubitiere(c,Q.pres.cou,s,E,H,1);return E}
 /* genou : toujours vers l'avant (la gauche), longueurs constantes */
-function genou(h,a){const dx=a[0]-h[0],dy=a[1]-h[1],d0=Math.hypot(dx,dy),d=Math.min(CU+GR-.5,d0),an=Math.atan2(dy,dx),q=Math.acos(cl((CU*CU+d*d-GR*GR)/(2*CU*d)*.5+.5)*2-1);return[h[0]+Math.cos(an+q)*CU,h[1]+Math.sin(an+q)*CU]}
-const im=(c,i,x,y,a)=>{c.save();c.translate(x,y);c.rotate(a);c.drawImage(i,-i.o[0],-i.o[1],i.o[2],i.o[3]);c.restore()};
+function genou(h,a,v){v=v==null?1:v;const dx=a[0]-h[0],dy=a[1]-h[1],d0=Math.hypot(dx,dy),d=Math.min(CU+GR-.5,d0),an=Math.atan2(dy,dx),q=Math.acos(cl((CU*CU+d*d-GR*GR)/(2*CU*d)*.5+.5)*2-1),l=Math.cos(q)*CU,b=Math.sin(q)*CU*v;return[h[0]+Math.cos(an)*l-Math.sin(an)*b,h[1]+Math.sin(an)*l+Math.cos(an)*b]}
+const im=(c,i,x,y,a,k)=>{c.save();c.translate(x,y);c.rotate(a);if(k)c.scale(1,k);c.drawImage(i,-i.o[0],-i.o[1],i.o[2],i.o[3]);c.restore()};
 const dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])-Math.PI/2;
-function jambe(c,h,a,fa,p,cuisse,J){J=J||Q.jambes;const k=genou(h,a);im(c,J['s'+p],a[0],a[1],fa);if(cuisse)im(c,J['c'+p],h[0],h[1],dir(h,k));im(c,J['g'+p],k[0],k[1],dir(k,a));if(!cuisse&&p==='n'){c.save();c.translate(k[0],k[1]);c.rotate(dir(k,a));vide(c,0,-4,19,Math.PI,TAU);c.restore()}else im(c,J['k'+p],k[0],k[1],dir(h,k)*.45+dir(k,a)*.55);return k}
+/* v : où le genou pointe, 1 vers la gauche, 0 vers nous, moins vers la droite ; de face, cuisse et grève se raccourcissent */
+function jambe(c,h,a,fa,p,cuisse,J,v){J=J||Q.jambes;const k=genou(h,a,v),rc=(a,b,l)=>v==null||v===1?1:Math.max(.7,Math.hypot(b[0]-a[0],b[1]-a[1])/l);im(c,J['s'+p],a[0],a[1],fa);if(cuisse)im(c,J['c'+p],h[0],h[1],dir(h,k),rc(h,k,CU));im(c,J['g'+p],k[0],k[1],dir(k,a),rc(k,a,GR));if(!cuisse&&p==='n'){c.save();c.translate(k[0],k[1]);c.rotate(dir(k,a));vide(c,0,-4,19,Math.PI,TAU);c.restore()}else im(c,J['k'+p],k[0],k[1],dir(h,k)*.45+dir(k,a)*.55);return k}
 /* pièce qui se détache : elle part de sa place exacte, tombe, rebondit une fois, reste */
 function lache(c,e,t0,de,vx,vy,sol,a1,f){const G=1500,d=e-t0,tl=(-vy+Math.sqrt(vy*vy+2*G*Math.max(1,sol-de[1])))/G,v=Math.min(d,tl),q=v/tl,r=d-tl,bo=r>0?-12*Math.abs(Math.sin(r*12))*Math.exp(-r*7):0,x=de[0]+vx*v+(r>0?vx*.14*(1-Math.exp(-r*5)):0);
   c.save();c.translate(x,de[1]+vy*v+.5*G*v*v+bo);c.rotate(lp(de[2],a1,q*q*(3-2*q))+(r>0?.09*Math.sin(r*16)*Math.exp(-r*6):0));f(c);c.restore();return tl+t0}
@@ -58,11 +59,11 @@ function dessine(c,e,T){const S=etat(e),J={...Q.jambes,...Q.jambes2};c.save();c.
   /* ombre au sol */
   c.fillStyle='rgba(3,10,28,.36)';c.beginPath();c.ellipse(lp(0,-60,cl((e-1.2)/1.5)),3,128,8,0,0,TAU);c.fill();
   chaines(c,e,S,0);const der=e<TF2.cape[0]+.3;if(der)toile(c,e,T,S);
-  jambe(c,hl,S.lA,S.fa,'l',e<TF2.cuisse-.06,J);if(e>=TF2.cuisse-.06){const Z=etat(TF2.cuisse-.06),h=Z.R(HB),k=genou(h,Z.lA);lache(c,e,TF2.cuisse-.06,[(h[0]+k[0])/2,(h[1]+k[1])/2,dir(h,k)],46,-30,-13,1.62,x=>im(x,J.cl,0,-32,0))}
+  jambe(c,hl,S.lA,S.fa,'l',e<TF2.cuisse-.06,J,lp(1,AXE,S.ce));if(e>=TF2.cuisse-.06){const Z=etat(TF2.cuisse-.06),h=Z.R(HB),k=genou(h,Z.lA);lache(c,e,TF2.cuisse-.06,[(h[0]+k[0])/2,(h[1]+k[1])/2,dir(h,k)],46,-30,-13,1.62,x=>im(x,J.cl,0,-32,0))}
   jambe(c,hn,S.nA,S.na,'n',e<TF2.cuisse,J);
   if(gl){/* la glace rompue : il n'en reste que le pied */c.save();c.beginPath();c.rect(-170,-13,350,40);c.clip();calque(c,'gel2');c.restore()}
   const corpsB=x=>{vide(x,-8,-280,33,Math.PI,TAU);if(!CF4.tole.buste(x))calque(x,'buste2')};
-  if(B0){dans(()=>{corpsB(c);const q=1-S1(e,.7,1.2);if(q>0){for(const P of FENTES){LB.fx.brisure(c,P,1,4.4*q,'#d9702c',.4);LB.fx.brisure(c,P,1,2.4*q,'#ffe2a0',.4)}}})}
+  if(B0){dans(()=>{corpsB(c);const q=1-S1(e,.7,1.2);if(q>0){for(const P of FENTES){const L=LB.fx.casse(P,7,4,3);LB.fx.fente(c,L,(_,u)=>(1-.7*u)*3.6*q,['#12030e','#5a2a1c','#e8fbf6'],3,1);LB.fx.fente(c,L,(_,u)=>(1-.7*u)*1.9*q,['#d9702c','#ff9d45','#ffe2a0'],3,1)}}})}
   else{const Z=etat(TF2.buste),m=Z.R(BAR);c.save();c.beginPath();c.rect(-400,-600,900,609);c.clip();lache(c,e,TF2.buste,[m[0],m[1],Z.r],118,-60,-58,1.5,x=>{x.translate(-BAR[0],-BAR[1]);corpsB(x);x.fillStyle='#020817';x.beginPath();x.ellipse(-11,-116,56,13,0,0,TAU);x.fill();x.strokeStyle=T_('acier',.85,.8);x.lineWidth=1.5;x.beginPath();x.ellipse(-11,-116,56,13,0,0,Math.PI);x.stroke()});c.restore()}
   if(e>=TF2.cuisse){const Z=etat(TF2.cuisse),h=Z.R(HA),k=genou(h,Z.nA);lache(c,e,TF2.cuisse,[(h[0]+k[0])/2,(h[1]+k[1])/2,dir(h,k)],30,-20,-14,1.45,x=>im(x,J.cn,0,-32,0))}
   /* bras du fond, épaulière du fond */
@@ -87,4 +88,4 @@ function dessine(c,e,T){const S=etat(e),J={...Q.jambes,...Q.jambes2};c.save();c.
 /* le Veilleur : il se garde du pas, puis comprend et baisse sa garde */
 const HG=[[1.2,'idle'],[1.45,'block'],[2.95,'idle']];
 function heros(e,v){if(!(e>1.2))return v;let i=0;while(i<HG.length-1&&e>=HG[i+1][0])i++;return{x:VX,pose:HG[i][1],k:1,bloc:-1,dome:0,o:{id:1,glow:HG[i][1]==='idle'?.6:1,lit:1,dx:-am(e,1.62,5,9,3)-am(e,TF2.genou,3,9,3)}}}
-return{cuisse:(c,h,a,p,J)=>jambe(c,h,a,0,p,true,J),dessine,heros}})();
+return{cuisse:(c,h,a,p,J)=>jambe(c,h,a,0,p,true,J,p==='l'?AXE:1),dessine,heros}})();

@@ -34,12 +34,13 @@
  const TR=[[-66,-238],[-58,-250],[-52,-246],[-47,-264],[-37,-257],[-29,-270],[-22,-256],[-12,-259],[-15,-243],[-4,-236],[-14,-226],[-8,-211],[-21,-212],[-27,-198],[-37,-208],[-48,-197],[-52,-211],[-64,-211],[-59,-224]],ME=[-35,-232];
  CF4.tole={
   /* percée depuis le coup de l'ultime, jusqu'à sa mort */perce:()=>{const z=S.g&&S.g.cf&&S.g.cf.forge;return z!=null&&gt>=z+h},
-  buste(c){if(!this.perce())return false;c.drawImage(this.cuit(),...SE4.PL4.BU);return true},
+  image(){if(!this.perce())return null;const i=this.cuit();i.cadre=SE4.PL4.BU;return i},
+  buste(c){const i=this.image();if(!i)return false;c.drawImage(i,...i.cadre);return true},
   /* cuite avant le dernier coup */prepare(){if(!this.b){this.cuit();return true}for(const i of[0,1])if(!this.m||!this.m[i]){this.bouts(i);return true}return false},
   cuit(){const P=SE4.PL4;LB.mem.use('c4-tole');return this.b||(this.b=P.cadree(P.BU,c=>{const b=P.Q.buste2;c.drawImage(b,...b.cadre);const T=P.T,n=TR.length,I=TR.map((m,i)=>{const x=m[0]-ME[0],y=m[1]-ME[1],l=Math.hypot(x,y),k=1+(4+6*HZ(i,4))/l;return[ME[0]+x*k,ME[1]+y*k]});
    c.save();c.globalCompositeOperation='source-atop';c.lineJoin='round';P.traj(c,I);c.closePath();c.strokeStyle='rgba(2,6,18,.75)';c.lineWidth=7;c.stroke();for(let i=0;i<n;i++){const j=(i+1)%n,a=Math.atan2((TR[i][1]+TR[j][1])/2-ME[1],(TR[i][0]+TR[j][0])/2-ME[0]),v=.5+.42*Math.sin(a+.6);P.pol(c,[TR[i],TR[j],I[j],I[i]],T('acier',v));P.pol(c,[TR[i],I[i],[(I[i][0]+I[j][0])/2,(I[i][1]+I[j][1])/2]],T('acier',Math.min(1,v+.22)))}
    P.traj(c,I);c.closePath();c.strokeStyle=T('acier',.95);c.lineWidth=.9;c.stroke();
-   for(const L of [[[-4,-236],[8,-240],[14,-232],[27,-236],[36,-228]],[[-8,-211],[4,-204],[10,-208],[22,-198]],[[-29,-270],[-24,-280],[-28,-290]]]){LB.fx.brisure(c,L,1,3,'#020817',.35);LB.fx.brisure(c,L.map(q=>[q[0]+1,q[1]+1.2]),1,1,T('acier',.9),.35)}c.restore();
+   for(const L of [[[-4,-236],[8,-240],[14,-232],[27,-236],[36,-228]],[[-8,-211],[4,-204],[10,-208],[22,-198]],[[-29,-270],[-24,-280],[-28,-290]]])P.breche(c,L,2.4,L.length+9);c.restore();
    c.save();c.globalCompositeOperation='destination-out';P.pol(c,TR,'#000');c.restore();
    /* langues de tôle tordues vers le vide */for(const i of [2,6,9,12,15]){const m=TR[i],a=TR[i-1],e=TR[i+1],q=[m[0]+(ME[0]-m[0])*.34+4,m[1]+(ME[1]-m[1])*.3+3];P.pol(c,[a,q,e],T('acier',.2));P.pol(c,[a,q,m],T('acier',.62))}}))},
   /* les morceaux : taillés dans la dossière, chassés derrière elle, ils restent au sol */
