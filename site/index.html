@@ -248,6 +248,32 @@ LB.setup=({id,old={},oldPrefix=[],audio})=>{LB.id=id;LB.old=old;LB.oldPrefix=old
     for(const [n,a] of oldPrefix)ks.filter(k=>k.startsWith(a)).forEach(k=>want.push(n+k.slice(a.length)));
     want.forEach(k=>LB.store.get(k))}catch(e){}
   LB.lang.init();LB.audio.config(audio);LB.audio.load()};
+LB.JOURNAL_T={max:20,msg:140,ecrit:5000};
+LB.journal=(()=>{
+  const T=LB.JOURNAL_T,CLE='lb-journal',vus=new Set();let attend=new Map(),timer=0;
+  const lit=()=>{try{const a=JSON.parse(LB.store.get(CLE,'[]'));return Array.isArray(a)?a.filter(x=>x&&typeof x.m==='string'):[]}catch(e){return[]}};
+  function ecrit(){clearTimeout(timer);timer=0;if(!attend.size)return;
+    const a=lit();for(const [k,x] of attend){const o=a.find(y=>y.m+'|'+y.c+'|'+y.l===k);if(o){o.n=(+o.n||1)+x.n;o.d=x.d;o.v=x.v}else a.push(x)}
+    attend=new Map();LB.store.set(CLE,JSON.stringify(a.sort((x,y)=>y.d-x.d).slice(0,T.max)))}
+  function endroit(e,f,li,co){const s=e&&typeof e.stack==='string'?e.stack.split('\n'):[];
+    for(const l of s){const r=/(?:at\s+(?:([^\s(]+)\s+\()?|([^@\s]*)@)?([^\s()@]+):(\d+):(\d+)\)?\s*$/.exec(l);if(r)return court(r[3])+':'+r[4]+':'+r[5]+((r[1]||r[2])?' '+(r[1]||r[2]):'')}
+    return f?court(f)+':'+(li||0)+':'+(co||0):''}
+  const court=u=>String(u).split(/[?#]/)[0].split('/').slice(-2).join('/').replace(/^site\//,'').slice(-40);
+  const lieu=()=>{const s=LB.mem&&LB.mem.screen&&LB.mem.screen();return(LB.id||'hub')+(s?' '+s:'')};
+  function note(e,f,li,co){try{
+    const m=String(e&&e.message!==undefined?(e.name&&e.name!=='Error'?e.name+': ':'')+e.message:e).slice(0,T.msg),c=endroit(e,f,li,co),l=lieu(),k=m+'|'+c+'|'+l;
+    let x=attend.get(k);if(!x){if(attend.size>=T.max)return;attend.set(k,x={n:0,m,c,l})}
+    x.n++;x.d=Date.now();x.v=(LB.VERSION||'')+(LB.BUILD?' '+LB.BUILD:'');
+    if(!vus.has(k)&&vus.size<50){vus.add(k);ecrit()}else if(!timer)timer=setTimeout(ecrit,T.ecrit)}catch(x){}}   
+  window.addEventListener('error',ev=>{if(ev.message||ev.error)note(ev.error||ev.message,ev.filename,ev.lineno,ev.colno)});
+  window.addEventListener('unhandledrejection',ev=>note(ev.reason));
+  window.addEventListener('pagehide',ecrit);document.addEventListener('visibilitychange',()=>{if(document.hidden)ecrit()});
+  const date=d=>{const t=new Date(d),z=n=>String(n).padStart(2,'0');return isNaN(t)?'?':z(t.getDate())+'/'+z(t.getMonth()+1)+' '+z(t.getHours())+':'+z(t.getMinutes())};
+  return{note,
+    liste(){ecrit();return lit()},
+    vide(){attend=new Map();vus.clear();LB.store.set(CLE,'[]')},
+    texte(){return LB.journal.liste().map(x=>date(x.d)+' · v'+x.v+' · '+x.l+' · ×'+x.n+'\n'+x.m+'\n'+x.c).join('\n\n')}};
+})();
 LB.access=(()=>{
   const DEF={bg:false,shake:true,flash:false,deux:false,dalton:false},memo={};
   const get=k=>k in memo?memo[k]:(memo[k]=LB.store.get(LB.key(k),DEF[k]?'1':'0')==='1');
@@ -289,8 +315,8 @@ LB.mem=(()=>{
   let nLost=0,back=0,cached=[];const hooks=[];
   function keep(c,redraw){if(typeof WeakRef!=='function')return;c.__re=redraw;if(cached.length>=512)cached=cached.filter(r=>{const e=r.deref();return e&&e.width});cached.push(new WeakRef(c))}
   function repair(){senFill();sets.forEach(s=>{if(s.built)free(s)});if(LB.da)LB.da.free();
-    const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){}}
-    for(const f of hooks)try{f()}catch(e){}}
+    const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){LB.journal.note(e)}}
+    for(const f of hooks)try{f()}catch(e){LB.journal.note(e)}}
   function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;
     if(++nLost>=2&&!LB.lowMem){try{localStorage.setItem('lb-lowmem','1')}catch(e){}}   
     repair();return true}
@@ -368,7 +394,7 @@ LB.prep=(()=>{
     if(LB.mem.screen()!==de){arrete();suite=null;return}
     if(!t0)t0=now;if(now-t0<T.attente*1000)return;
     fin=performance.now()+ms;n=0;
-    try{avance()}catch(e){if(e!==STOP){arrete();console.warn('prep',e)}}finally{fin=0}
+    try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf)part()}
   return{
     lance(ecran,taches,parImage){arrete();if(LB.lowMem)return;ms=parImage||T.ms;de=LB.mem.screen();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
@@ -2066,8 +2092,8 @@ LB.cine=(()=>{
       if(!st)return;const d=st.done,sk0=st.skipped;if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   
-      try{o.onEnd&&o.onEnd()}catch(e){}
-      try{d&&d()}catch(e){}
+      try{o.onEnd&&o.onEnd()}catch(e){LB.journal.note(e)}
+      try{d&&d()}catch(e){LB.journal.note(e)}
       signale();
     }
     function play(done,lien){
@@ -3649,20 +3675,20 @@ LB.cue=(()=>{
 
 LB.SETTINGS_T=[
   {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>LB.lang.set(l)},
+  {id:'acc',type:'page',label:['Accessibility','Accessibilité']},
   {id:'gen',type:'slider',label:['Master volume','Volume général'],get:()=>LB.audio.genV,set:v=>LB.audio.setMasterLevel(v)},
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'bg',type:'toggle',label:['Play sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},
   {id:'ecran',type:'liste',label:['Display','Affichage'],get opts(){return LB.affichage.MODES},get:()=>LB.affichage.get(),set:v=>LB.affichage.set(v),change:f=>LB.affichage.change(f),utile:()=>LB.affichage.utile()},   
   {id:'touches',type:'touches',utile:()=>LB.touches.utile()},   
-  {id:'acc',type:'page',label:['Accessibility','Accessibilité']},
   {id:'help',page:'acc',type:'toggle',label:['Visual cues','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
   ...[['shake','Screen shake',"Secousses de l'écran"],['flash','Reduce flashes','Éclairs réduits'],['deux','Hold with two taps','Tenir en deux appuis'],['dalton','Color-blind mode','Mode daltonien']]
     .map(([k,en,fr])=>({id:k,page:'acc',type:'toggle',label:[en,fr],get:()=>LB.access.get(k),set:v=>LB.access.set(k,v)}))
 ];
 LB.settingsPage={
-  monte(row,box){row.innerHTML='<span></span><div class="hsopts"><button type="button">›</button></div>';row.querySelector('button').addEventListener('click',()=>{box.classList.add('acc');box.dispatchEvent(new CustomEvent('lbpage'))})},
-  sync(row,S){row.firstChild.textContent=LB._(S.label[0],S.label[1]);row.querySelector('button').setAttribute('aria-label',LB._(S.label[0],S.label[1]))},
+  monte(row,box){row.innerHTML='<span></span><div class="hsopts"><button type="button"></button></div>';row.querySelector('button').addEventListener('click',()=>{box.classList.add('acc');box.dispatchEvent(new CustomEvent('lbpage'))})},
+  sync(row,S){row.firstChild.textContent=LB._(S.label[0],S.label[1]);row.querySelector('button').textContent=LB._('Open','Ouvrir');row.querySelector('button').setAttribute('aria-label',LB._(S.label[0],S.label[1]))},
   titre(box,principal){return box.classList.contains('acc')?LB._('Accessibility','Accessibilité'):principal},
   retour(box){if(!box.classList.contains('acc'))return false;box.classList.remove('acc');box.dispatchEvent(new CustomEvent('lbpage'));const b=box.querySelector('.hsrow[data-id=acc] button');if(b)b.focus({preventScroll:true});return true}
 };
@@ -8604,7 +8630,7 @@ const HUB_T={
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart mini entre le bouton et le titre (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
   safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
-const SET_COMMON=['essai','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['essai','journal','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -8819,7 +8845,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
   $('hcard').classList.remove('vfx-in');$('hcard').classList.add('vfx-out');$('hub').classList.add('vfx-leave')}
 
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){LB.journal.note(e)}}
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
   for(let n=1;n<=TOURS;n++){const b=document.createElement('button');b.type='button';b.className='tw';b.dataset.n=n;
@@ -9034,14 +9060,14 @@ function keys(e){const k=e.key,gl=$($('gateLang').hidden?'gateVeil':'gateLang');
   const o=focusables();if(!o.length)return;const a=document.activeElement,cur=a&&a.classList&&a.classList.contains('tw')?+a.dataset.n:card||0;
   if(card)close(false);
   const i=o.indexOf(cur),n=i<0?home():o[(i+f+o.length)%o.length];try{tw[n].focus({preventScroll:true})}catch(x){}}
-const safely=f=>{try{f()}catch(e){}};
+const safely=f=>{try{f()}catch(e){LB.journal.note(e)}};
 function arrive(){safely(featFit);safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
 function back(){safely(featFit);safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
 function start(){$('gate').hidden=true;if(!$('gateLang').hidden||!$('gateVeil').hidden)safely(lang);LB.lift();watch();safely(()=>LB.audio.ensure());arrive()}
 function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
 function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=true});R.classList.add('lb-go','lb-ready');safely(()=>{$('hub').hidden=false});
   safely(layout);safely(()=>apply(states()));
-  try{HB.draw()}catch(e){safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height)})}}
+  try{HB.draw()}catch(e){LB.journal.note(e);safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height)})}}
 tutoCatchUp();
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
 vars();build();apply(feastStates());toursFeats();setRows();quitMount();finMount();finTextes();VEIL.monte();

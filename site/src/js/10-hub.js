@@ -87,7 +87,7 @@ const HUB_T={
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
    type toggle : oui / non (get, set) ; choice : une valeur parmi opts [valeur, en, fr] ; hold : appui maintenu `hold` s, jauge
    visible, jamais un simple clic (run). Musique et Bruitages : lignes de LB.SETTINGS_T (shared, coupure du bus de LB.audio, clés lb-mus et lb-snd), non recopiées ici. Pas de réglage de mouvement : le hub suit la préférence du système (LB.motion). */
-const SET_COMMON=['essai','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
+const SET_COMMON=['essai','journal','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
   {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
@@ -358,7 +358,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){LB.journal.note(e)}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -610,7 +610,7 @@ function keys(e){const k=e.key,gl=$($('gateLang').hidden?'gateVeil':'gateLang');
   const i=o.indexOf(cur),n=i<0?home():o[(i+f+o.length)%o.length];try{tw[n].focus({preventScroll:true})}catch(x){}}
 /* ---------- démarrage ---------- */
 /* Chaque étape est isolée : le son (ambiance) ne peut jamais empêcher l'affichage des tours, ni l'inverse */
-const safely=f=>{try{f()}catch(e){}};
+const safely=f=>{try{f()}catch(e){LB.journal.note(e)}};
 function arrive(){safely(featFit);safely(()=>amb.start());safely(celebrate);safely(()=>tw[home()].focus({preventScroll:true}))}   // après « Commencer »
 function back(){safely(featFit);safely(()=>LB.audio.prime());safely(()=>amb.start());safely(celebrate);safely(()=>tw[backN&&states()[backN]!=='closed'?backN:home()].focus({preventScroll:true}))}   // retour d'un chapitre, sans écran (la page s'ouvre sur un geste fait dans le chapitre)
 /* « Commencer » : l'affichage d'abord (écran de démarrage masqué, voile levé), le son ensuite, sans que l'un dépende de l'autre */
@@ -620,7 +620,7 @@ function start(){$('gate').hidden=true;if(!$('gateLang').hidden||!$('gateVeil').
 function watch(){const t0=performance.now();setTimeout(()=>{if(drawnAt>t0)return;rescue()},HUB_T.safe*1000)}
 function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=true});R.classList.add('lb-go','lb-ready');safely(()=>{$('hub').hidden=false});
   safely(layout);safely(()=>apply(states()));
-  try{HB.draw()}catch(e){safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height)})}}
+  try{HB.draw()}catch(e){LB.journal.note(e);safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height)})}}
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}

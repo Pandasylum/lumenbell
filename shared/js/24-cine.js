@@ -129,8 +129,8 @@ LB.cine=(()=>{
       if(!st)return;const d=st.done,sk0=st.skipped;if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
-      try{o.onEnd&&o.onEnd()}catch(e){}
-      try{d&&d()}catch(e){}
+      try{o.onEnd&&o.onEnd()}catch(e){LB.journal.note(e)}
+      try{d&&d()}catch(e){LB.journal.note(e)}
       signale();
     }
     function play(done,lien){
