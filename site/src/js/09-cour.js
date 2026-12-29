@@ -115,7 +115,7 @@ function clavier(e){if(!ouvert())return;const bas=e.type==='keydown',a=document.
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(bas){const L=G.filter(ouverte);choisir(L[(L.indexOf(cur)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length]);cible()}return}
   if(e.key===' '||LB.touches.est('act',e)){e.preventDefault();if(!bas)COUR.lache();else if(!e.repeat)COUR.appui()}}
 addEventListener('keydown',clavier,true);addEventListener('keyup',clavier,true);
-addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache()}});
+addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache(true)}});
 /* la musique et le vent du hub se taisent dans la cour, et reviennent à la sortie */
 function ouvre(id){rendu();kf=0;/* le Tutoriel a pu cuire la cour à sa taille */el.hidden=false;amb.stop();COUR_SON.entre();cur=VERS[id]||'block';alt=0;dite=true;menu(false);marque();fenetre();neuf();av=performance.now();if(!boucle)boucle=LB.loop.add(tour);cible()}
 function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();RIEUSE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();

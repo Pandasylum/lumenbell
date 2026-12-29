@@ -38,7 +38,7 @@ const fly=u=>{u=cl(u,0,1);return u*(.55+.45*u)};
 /* étau : deux grosses racines sortent de part et d'autre du Veilleur et se referment sur lui */
 /* tempête de pétales : un flot pâle qui part de la ramure et passe sur le Veilleur */
 function tint(c,a){if(a>0){c.fillStyle='rgba(120,210,90,'+(.08*a)+')';c.fillRect(0,0,W,H)}}
-function lift(c,a){if(a>0){c.fillStyle='rgba(255,246,214,'+a+')';c.fillRect(0,0,W,H)}}
+function lift(c,a){if(a>0){c.fillStyle='rgba(255,246,214,'+a*LB.access.voile()+')';c.fillRect(0,0,W,H)}}
 function bars(c,k){if(k>0){c.fillStyle='#000';c.fillRect(0,0,W,62*k);c.fillRect(0,H-62*k,W,62*k)}}
 function glas(c,u){for(let k=0;k<3;k++){const v=u-k*.22;if(v<=0||v>=1)continue;LB.fx.onde(c,BELL[0],BELL[1],14+v*60,14+v*60,v,4.5,OND_G,k*1.7)}}
 
@@ -1170,7 +1170,7 @@ const finU=t=>S.ph===3&&S.part===2&&(S.mode==='ko'||S.mode==='card'&&S.cleared)?
 function draw(c,t){BN.FC.choc.v=0;const g=GS(),F=Fs(t);
   const IM=F.filter(f=>f.imp),imp=(fn)=>IM.reduce((m,f)=>m+f.imp.hits.reduce((a,[h,,k])=>a+fn(f.imp.u-h,k),0),0);   /* coup porté des contres simples (LB.impact) */
   const sh=F.reduce((m,f)=>Math.max(m,f.shake||0),0)+imp(LB.impact.shake),mute=F.some(f=>f.mute)||!!(g.wd&&g.wd.ant);
-  c.save();if(sh)c.translate(Math.sin(t*83)*sh,Math.cos(t*71)*sh*.6);
+  c.save();if(sh&&LB.access.get('shake'))c.translate(Math.sin(t*83)*sh,Math.cos(t*71)*sh*.6);
   BRANCH.set({k:'sol'});decor(c,W,H,t,{noCortege:true,noSonneur:mute,branch:BRANCH.back});BRANCH.ground(c);CTN.voile();   /* la branche maîtresse cassée en phase II : moignon sur l'arbre, couchée à son pied, derrière le boss */
   for(const f of F)if(f.glas!=null)glas(c,f.glas);
   {const e=finU(t);if(e<.6)CH.morceau(c,2,...P2.ramure.sol[1],1);else if(e<2)FIN_.bois2(c,e)}   /* la tornade du dernier contre l'emporte */

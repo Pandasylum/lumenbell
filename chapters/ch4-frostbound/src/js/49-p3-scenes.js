@@ -45,7 +45,7 @@ function naissance(c,t,T){if(t<8.98)salleN(c,t,T);else videN(c,t,T);vign4(c,.5+.
 function salleN(c,t,T){const lt=t+1.1,lamp=t<3.9?1:lp(1,.5,q01(t,3.9,4.4)),fd=sg(lt,3,5),mg=q01(t,3.95,4.6),k=VOL(t),p=t<1.9?volP(k):sheetPt(fd),s0=[PILE[0]-24,PILE[1]-22];
   const cx=t<1.9?lp(480,p[0],q01(t,.05,.7)):lp(p[0],s0[0]+0,q01(t,1.9,2.6)),cy=t<1.9?lp(270,p[1]+10,q01(t,.05,.7)):lp(p[1],s0[1],q01(t,1.9,2.6)),w=q01(t,3.95,4.4),fx=FX_(t);
   let X=lp(cx,480,w),Y=lp(cy,270,w);if(t>6.6){const f=q01(t,6.6,8.0);X=lp(480,340,f);Y=lp(270,345,f)}
-  const [sx,sy]=secoue(t,[[4.02,13,.9],[6.42,5,.5],[8.3,12,.6]]),gr=t>6.4&&t<8.35?(2+5*q01(t,7,8.2)):0;c.save();cadre(c,NZ(t),X,Y,NR(t));c.translate(sx+Math.sin(T*83)*gr*.5,sy+Math.cos(T*71)*gr*.4);
+  const [sx,sy]=secoue(t,[[4.02,13,.9],[6.42,5,.5],[8.3,12,.6]]),gr=LB.access.get('shake')&&t>6.4&&t<8.35?(2+5*q01(t,7,8.2)):0;c.save();cadre(c,NZ(t),X,Y,NR(t));c.translate(sx+Math.sin(T*83)*gr*.5,sy+Math.cos(T*71)*gr*.4);
   roomBack(c,T);const ext=q01(t,3.95,4.7);
   const so={w:.46,slump:sg(lt,.8,2),quill:t<.12,warm:lamp*(1-ext*.7),vein:1-sg(lt,1,2),eye:sg(lt,.9,1.4)};
   pal(c,.3*ext);if(ext>0)rayons(c,480,150,[1.1,1.32,1.55,1.8,2.05],T,430,.3*ext,'150,206,232',.06);
@@ -102,7 +102,7 @@ function fissures(c,T,t){/* la lumière fuit par les morsures */const k=q01(t,0,
 const chipsMini=(c,x,y,a,s,al)=>{const g=c.globalAlpha;c.globalAlpha=g*cl(al);LB.pierre.vole(c,Math.round(s*9),x,y,a,s*1.25,ROCLUNE);c.globalAlpha=g};
 function lune(c,t,T){W_.adv=0;W_.bites=3;W_.crack=1;W_.S=null;if(t<7.08)chuteL(c,t,T);else ventreL(c,t,T);vign4(c,.6)}
 function chuteL(c,t,T){const f=S1(t,1.6,1.5),bob=t>3.7?Math.sin(T*1.6)*4:0;W_.moon=1;W_.ms=MOS(t);W_.mx=MOX(t)+(t<1.6?Math.sin(T*47)*2.4*q01(t,.2,1.4):0);W_.my=MOY(t)+bob;W_.mr=MOR_(t);W_.dark=lp(.05,.34,q01(t,4,6));
-  const [sx,sy]=secoue(t,[[1.62,7,.5],[3.1,20,1.1],[5.05,7,.5],[5.9,14,.6]]),gr=t>5.6?8*q01(t,5.6,6.4):0;c.save();cadre(c,LZ(t),LX(t),LY(t),.05*Math.sin(PI*S1(t,1.4,1.9)));c.translate(sx+Math.sin(T*83)*gr*.6,sy+Math.cos(T*71)*gr*.4);
+  const [sx,sy]=secoue(t,[[1.62,7,.5],[3.1,20,1.1],[5.05,7,.5],[5.9,14,.6]]),gr=LB.access.get('shake')&&t>5.6?8*q01(t,5.6,6.4):0;c.save();cadre(c,LZ(t),LX(t),LY(t),.05*Math.sin(PI*S1(t,1.4,1.9)));c.translate(sx+Math.sin(T*83)*gr*.6,sy+Math.cos(T*71)*gr*.4);
   /* ce qui tourne derrière elle, ce qui monte sous elle */
   W_.under=c=>{if(t>3.1){lueur(c,W_.mx,W_.my,420,.34,'206,234,244');rayons(c,W_.mx,W_.my,[3.5,3.9,4.3,4.71,5.1,5.5,5.95],T,620,.2*q01(t,3.1,3.6),'220,240,242',.06)}
     if(t>1.7&&t<3.2){const L=[];for(let i=0;i<=20;i++){const q=t-.75*(1-i/20);L.push([MOX(q),MOY(q)])}trait(c,L,20,250,u=>'rgba(190,226,240,'+.022*u+')');for(let i=0;i<70;i++){const u=h2(i,51),q=t-u*.8;if(q<1.6)continue;chipsMini(c,MOX(q)+(h2(i,52)-.5)*230,MOY(q)-60-90*u,i+t*6,2+7*h2(i,53)*(1-u),1-u)}}};
@@ -127,7 +127,7 @@ function chuteL(c,t,T){const f=S1(t,1.6,1.5),bob=t>3.7?Math.sin(T*1.6)*4:0;W_.mo
 /* dans le noir ; puis elle s'allume dans son ventre */
 const COL=i=>10.3+i*.125;
 const TETE={x:600,y:236,s:1.95};
-function ventreL(c,t,T){const e=t-7.08,vb=q01(t,9.8,11),rr=q01(t,11.55,11.8)*(1-q01(t,12.7,13.3)),pl=q01(t,13.0,14.6);W_.moon=0;W_.adv=1;W_.dark=lp(.95,.22,q01(t,10.3,13.6));
+function ventreL(c,t,T){const e=t-7.08,vb=q01(t,9.8,11),rr=(LB.access.get('shake')?1:0)*q01(t,11.55,11.8)*(1-q01(t,12.7,13.3)),pl=q01(t,13.0,14.6);W_.moon=0;W_.adv=1;W_.dark=lp(.95,.22,q01(t,10.3,13.6));
   const Z=pis([[7.08,1.55],[8.3,1.42],[9.7,1.04],[10.35,1.3],[11.3,1.34],[11.55,1.06,'d'],[11.75,1.2,'d'],[12.7,1.14],[14.6,1]])(t),X=pis([[7.08,300],[8.3,310],[9.7,490],[10.35,600],[11.3,620],[11.55,490,'d'],[11.75,470],[14.6,480]])(t),Y=pis([[7.08,350],[8.3,345],[9.7,268],[10.35,236],[11.3,236],[11.55,262,'d'],[11.8,262],[14.6,270]])(t);
   const [sx,sy]=secoue(t,[[7.08,20,.6],[9.82,6,.5]]);O5.colle=i=>t>=COL(i)?ez(S1(t,COL(i),.15)):0;c.save();cadre(c,Z,X,Y,0);c.translate(sx+Math.sin(T*83)*7*rr,sy+Math.cos(T*71)*5*rr);
   voidBack(c,T);isle4(c,T);snow(c,T,.35*q01(t,8,9));

@@ -16,6 +16,7 @@ const TYPE={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/
 /* le hub est dans une fonction : la copie servie ouvre au test la cour et ses sons */
 let HUB=fs.readFileSync(path.join(SITE,'index.html'),'utf8');for(const n of['COUR','COUR_SON','VEILLE','COMBO','RIEUSE']){check(HUB.split('const '+n+'=(()=>').length===2,n+' introuvable dans le hub');HUB=HUB.replace('const '+n+'=(()=>','const '+n+'=window.__'+n+'=(()=>')}
 check(HUB.split('LB.audio=(()=>').length===2,'LB.audio introuvable');HUB=HUB.replace('LB.audio=(()=>','LB.audio=window.__AUDIO=(()=>');
+check(HUB.split('LB.access=(()=>').length===2,'LB.access introuvable');HUB=HUB.replace('LB.access=(()=>','LB.access=window.__ACCESS=(()=>');
 const server=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(SITE,u);if(u==='/index.html'){r.writeHead(200,{'content-type':TYPE['.html']});return r.end(HUB)}
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
  r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'text/plain'});r.end(fs.readFileSync(f))});
@@ -70,6 +71,9 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
   check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');
   const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);
   const f=await pg.evaluate(FILLETTE);for(const n in RIT)check(f[n]===RIT[n],'petite fille, '+n+' : '+f[n]);
+  /* « Tenir en deux appuis » : l'appui qui commence une tenue la garde, le suivant la relâche */
+  const deux=await pg.evaluate(()=>{const C=window.__COUR,c=(g,v)=>{window.__ACCESS.set('deux',v==='1');C.neuf(g,'normal');for(let i=0;i<600&&C.J.u<C.J.T.hit-.16;i++)C.pas();C.appui();C.lache();const garde=C.J.held;for(let i=0;i<600&&C.J.u<C.J.T.hit+C.J.T.dur.normal+.08;i++)C.pas();C.appui();C.lache();for(let i=0;i<30;i++)C.pas();return[garde,C.J.held,C.J.res]};return['dessus','autour','release'].map(g=>c(g,'1').join()+' '+c(g,'0')[0])});
+  check(deux.every(x=>x==='true,false,ok false'),'Tenir en deux appuis dans la cour : '+JSON.stringify(deux));
   const e=await pg.evaluate(ENTRAINE_TOI);check(!e.pb.length&&e.vus===10&&e.finals===15&&e.rates===45,'Entraine-toi : '+JSON.stringify(e));await ctx.close();return r})();
  for(const n in R)check(R[n].every(x=>x===(ATTENDU[n]||'rate touche')),n+' : '+R[n].join(' | '));
  const ecran=pg=>pg.evaluate(()=>({cour:!!document.querySelector('#hcour:not([hidden]) canvas'),tuto:!document.querySelector('#htuto').hidden,geste:(document.querySelector('#hcour [data-g][aria-pressed=true]')||{dataset:{}}).dataset.g,
