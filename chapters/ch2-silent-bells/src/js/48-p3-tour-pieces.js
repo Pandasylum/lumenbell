@@ -28,9 +28,9 @@ function anneau(c){c.save();c.scale(.5,1.25);rev(c,[[-8,56],[-6,60],[6,60],[8,57
 function pied(c){c.translate(0,4.5);c.scale(.86,.86);AP(c,'piedN');c.translate(0,-12);AP(c,'tibiaNB')}
 /* une pièce de l'Ancien posée entre deux points de notre repère */
 const pose_=(c,x,y,a,s,f)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);f(c);c.restore()};
-function brasLH(c){pose_(c,25,-15,Math.atan2(37.4,-41.5)-PI/2,.92,c=>{AP(c,'hautN');A.disque(c,21,A.BR,A.LUM)})}
+function brasLH(c,k){pose_(c,25,-15,Math.atan2(37.4,-41.5)-PI/2,.92,c=>{AP(c,k==='c'?'hautNc':'hautN');A.disque(c,21,A.BR,A.LUM)})}
 function brasLB(c){pose_(c,8,-50,2.387-PI/2,.92,c=>{AP(c,'basB');c.save();c.translate(0,99);c.rotate(PI/2);c.scale(1.18,1.18);AP(c,'poingL');c.restore()})}
-function brasRH(c){pose_(c,-14,-30,Math.atan2(41,35)-PI/2,1.02,c=>{AP(c,'hautB');A.disque(c,24,A.BR,A.LUM)})}
+function brasRH(c,k){pose_(c,-14,-30,Math.atan2(41,35)-PI/2,1.02,c=>{AP(c,k==='c'?'hautBc':'hautB');A.disque(c,24,A.BR,A.LUM)})}
 /* avant-bras, paume, trois doigts refermés, chaîne du nom effacé au poignet */
 function poing(c){pose_(c,-2,-74,0,.84,c=>{AP(c,'basB');c.translate(0,100);const d=(x,y,a,b,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.save();c.translate(0,17);c.rotate(b);AP(c,'ph2');c.restore();AP(c,'ph1');c.restore()};
     d(-20,-2,.5,-.8,.92);AP(c,'paumeN');[[-15,8],[0,11],[15,8]].forEach(([x,y],i)=>d(x,y,(i-1)*-.12+.2,.5,1));c.translate(0,-100);chaine(c,[[-36,84],[-14,99],[14,99],[36,84]],8,7)})}
@@ -42,10 +42,13 @@ NV.harponAnneau=q=>HX(q,-114);
 /* le côté de l'anneau qui repasse devant le bras ; a0, a1 : le secteur, à l'écran */
 NV.harponDevant=(c,q,a0,a1)=>{const[x,y]=HX(q,-114);c.save();c.beginPath();c.moveTo(x,y);c.arc(x,y,24*q.sy,a0,a1);c.closePath();c.clip();c.translate(q.x,q.y);c.rotate(q.r||0);c.scale(q.sx,q.sy);pose_(c,HL[0],HL[1],PI/2+.527,.89,c=>AP(c,'anneauH'));c.restore()};
 /* planté : la pointe est dans le plancher, le bois a éclaté autour */
-NV.harponPlante=(c,q)=>{const[x,y]=HX(q,150),k=q.sy,p=(L,f)=>{c.beginPath();L.forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](x+a*k,y+b*k));c.closePath();c.fillStyle=f;c.fill()};c.save();c.lineJoin='round';
-  /* le trou, puis deux lattes soulevées dans le fil des planches, devant la pointe */p([[-19,-4],[-7,-8],[7,-8],[20,-3],[9,1],[-10,1]],'#050b11');
-  p([[-20,-3],[-9,-6],[-4,-10],[-2,-4],[2,-3],[1,3],[-9,3]],'#0a141b');p([[-18.6,-3],[-9,-5],[-4.8,-8.4],[-3,-3.4],[.6,-2],[0,2],[-9,2]],'#2a3b43');p([[-18.6,-3],[-9,-5],[-4.8,-8.4],[-5.6,-4.4],[-10,-2.6]],'#4c646c');
-  p([[1,-2],[5,-7],[9,-5],[22,-2],[12,3],[2,3]],'#0a141b');p([[2,-1.6],[5.4,-5.4],[9,-3.8],[20,-1.8],[11.6,2],[2.8,2]],'#22323a');p([[2,-1.6],[5.4,-5.4],[9,-3.8],[14,-2.8],[6,-1.6]],'#3f555d');c.restore()};
+NV.harponPlante=(c,q)=>{const[x,y]=HX(q,150),k=q.sy,L=(a,o)=>{c.beginPath();a.forEach(([u,v],i)=>c[i?'lineTo':'moveTo'](x+u*k,y+v*k));if(o)c.closePath()},f=(a,col)=>{L(a,1);c.fillStyle=col;c.fill()},t=(a,col,w)=>{L(a);c.strokeStyle=col;c.lineWidth=w*k;c.stroke()};c.save();c.lineJoin=c.lineCap='round';
+  /* le trou, long dans le fil des planches */f([[-13,-11],[-6,-11],[3,-7],[9,-1],[14,8],[8,7],[0,4],[-8,-2]],'#050b0f');t([[-12,-10],[-19,-19]],'#0a151a',1.1);t([[13,7],[20,17]],'#0a151a',1.1);
+  /* les échardes : [pied, pied, bout, bout], couchées dans le fil ou soulevées vers la pointe, bouts arrachés ; le bois du plancher, sa veine, à peine d'arête */
+  for(const[A_,B_,Y_,Z,h]of[[[-11,-12],[-5,-12],[-15,-22],[-19,-21],0],[[5,-6],[10,0],[13,-8],[10,-11],1],[[-13,-9],[-8,-2],[-17,-8],[-18,-12],0],[[-8,-3],[-2,2],[-5,-8],[-8,-9],1],[[10,3],[14,8],[22,17],[19,17],0],[[-1,3],[6,6],[7,-2],[4,-4],1],[[4,6],[9,8],[14,17],[11,18],0]]){
+    const T=[A_,Z,[(Y_[0]+Z[0])/2+.8,(Y_[1]+Z[1])/2+1.8],Y_,B_],M_=(a,b,u)=>[lp(a[0],b[0],u),lp(a[1],b[1],u)];
+    L(T,1);c.strokeStyle='#0c181d';c.lineWidth=1.3*k;c.stroke();c.fillStyle=h?'#3a5052':'#2f4448';c.fill();f([M_(A_,B_,.6),M_(Z,Y_,.6),Y_,B_],h?'#2a3d41':'#24373b');for(const u of[.3,.75])t([M_(A_,B_,u),M_(M_(A_,B_,u),M_(Z,Y_,u),.8)],'#1a2a2f',.5);t([A_,Z],h?'#64807e':'#4a6365',.6)}
+  c.restore()};
 const ancre=c=>pose_(c,80,-122,ANCIEN.PHI,1,c=>AP(c,'ancre'));
 /* le battant : son anneau, sa tige, sa boule de fer martelée ; une poire se lisait comme une bouteille (la Direction, 29 déc. 2026) */
 function poire(c){c.lineJoin=c.lineCap='round';const F=(d,col)=>{const p=new Path2D(d);if(col){c.fillStyle=col;c.fill(p)}else{c.strokeStyle=ENC;c.lineWidth=2.8;c.stroke(p)}};
@@ -137,7 +140,7 @@ function veilleuse(c){chaine(c,[[0,-40],[1,-32],[-1,-24],[0,-14]],3,4.4);c.trans
 function cape(c){plaque(c,'M-12 -60C-20 -32 -14 4 -24 48L-15 38L-10 56L-1 40L7 58L11 36L18 44C12 0 16 -36 20 -58Z','#212a68',[['M-12 -60C-20 -32 -14 4 -24 48L-16 40C-10 0 -8 -28 0 -60Z','#3b478e'],['M12 -60L22 -58C16 -36 12 0 18 44L11 36C6 0 8 -34 12 -60Z','#12163c'],['M2 -58C-2 -20 -2 10 -1 40','#0c0f34',4]],'M-13 -58C-20 -32 -14 4 -23 45',2,'#a8b8ff');c.strokeStyle='#d6ac60';c.lineWidth=2;c.beginPath();c.moveTo(-23,45);c.lineTo(-15,35);c.lineTo(-10,52);c.lineTo(-1,37);c.lineTo(7,54);c.stroke();c.translate(4,-60);AP(c,'fibule')}
 /* table des pièces cuites (paresseuse) : même taille de boîte que PC */
 const B={ancre:[500,520,ancre,1.35],socle:[120,120,SOC],corniche:[120,120,COR_],battant:[60,90,poire],roue:[80,80,c=>AP(c,'roue')],pied:[190,200,pied],anneau:[90,60,anneau,3.4],t0:[290,200,c=>etage(c,TIER.t0)],t1:[290,200,c=>etage(c,TIER.t1)],t2:[290,240,c=>etage(c,TIER.t2)],t0f:[290,170,c=>face(c,TIER.t0)],t0d:[260,50,c=>bouche(c,TIER.t0)],t1f:[290,170,c=>face(c,TIER.t1)],t1d:[260,50,c=>bouche(c,TIER.t1)],t2f:[290,240,c=>face(c,TIER.t2)],t2d:[260,50,c=>bouche(c,TIER.t2)],cageFond:[110,110,cageFond],cageFace:[120,120,cageFace],tete:[190,210,tete],
-  brasLH:[200,200,brasLH],brasLB:[260,220,brasLB],harpon:[260,320,harpon],brasRH:[190,200,brasRH],poing:[170,240,poing],cape:[90,170,cape],veilleuse:[70,120,veilleuse]};
+  brasLH:[200,200,brasLH],brasLHc:[200,200,c=>brasLH(c,'c')],brasRHc:[190,200,c=>brasRH(c,'c')],brasLB:[260,220,brasLB],harpon:[260,320,harpon],brasRH:[190,200,brasRH],poing:[170,240,poing],cape:[90,170,cape],veilleuse:[70,120,veilleuse]};
 const CU=NV.reserve(new Map());
 NV.piece=nom=>{const pn_=RIP.phn(nom),cf_=pn_&&pn_[1],k_=pn_?nom+pn_[0]:nom;if(CU.has(k_))return CU.get(k_);const b_=B[nom],d=cf_?[b_[0],b_[1],c=>cf_(c,b_[2]),b_[3]]:b_;if(!d)return null;const[w,h,fn,s]=d,b=cuire(-w/2,-h/2,w,h,fn,s||1.9);const p={img:b.e,ox:b.ox,oy:b.oy,w:b.w,h:b.h,nom};CU.set(k_,p);return p};
 /* noms des pièces, pour mettre() de 42 et 45 */

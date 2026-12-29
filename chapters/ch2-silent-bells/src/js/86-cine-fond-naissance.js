@@ -106,12 +106,12 @@ const scene=(c,t,rt_,tombe)=>{let sh=0;for(const[h,a]of CHOC)sh=Math.max(sh,a*pi
   const une=n=>{const q=P[n],v=prise(n,q,B,t);if(v){NV.sansJupe=n==='cage'?false:NV.sansJupe;SF.lien(c,n,v,med,TE,0,rt_)}
     if(n==='cage'){mettre(c,PC.cageFond,q);if(dedans){const k=1;c.save();c.globalAlpha*=k;c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();if(t>3.02)c.rect(-400,-54,800,54-44*cg.sy);else c.rect(-400,-700,800,700-44*cg.sy);/* au-dessus du bord, elle est redessinée par-dessus la façade : pas deux fois */c.rect(-40*cg.sx,-46*cg.sy,80*cg.sx,84*cg.sy);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);gl(c,cg.x,cg.y,56+20*sg(t,2.2,.8),'111,240,255',.55);if(t>=2.5){appuis(c,B,t,cg)}monstre(c,t,rt_,B);c.restore()}mettre(c,PC.cageFace,q);if(dedans&&t>=2.5){c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-500,-700,1000,1300);c.moveTo(-47,-56);c.lineTo(-50,62);c.lineTo(50,62);c.lineTo(47,-56);c.closePath();c.clip('evenodd');c.rotate(-cg.r);c.translate(-cg.x,-cg.y);appuis(c,B,t,cg);c.restore();
       c.save();c.translate(cg.x,cg.y);c.rotate(cg.r);c.beginPath();c.rect(-300,-700,600,648);c.clip();c.rotate(-cg.r);c.translate(-cg.x,-cg.y);if(t>3.02)monstre(c,t,rt_,B);c.restore()}if(t>3&&dedans)fils(c,t,B,cg)}
-    else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)};
+    else mettre(c,PC[RPR.brasP(n,P,P_)],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)};
   if(t<RU+.62)lache(c,t,cg);
   NV.sansJupe=true;const der=HAUT.filter(n=>P[n].z<0),dev=HAUT.filter(n=>P[n].z>=0);der.filter(n=>!(n==='tete'&&P.tete.z===-2)).forEach(une);NV.sansJupe=false;
   if(!dedans){if(t<4.6)dev.splice(0,dev.length,...dev.filter(n=>n!=='cage'),...dev.filter(n=>n==='cage'));if(t<4.6)fils(c,t,B,cg);appuis(c,B,t,cg);monstre(c,t,rt_,B)}
   if(!dedans&&dev.some(n=>prise(n,P[n],B,t))&&t>5.95){NV.sansJupe=true;dev.forEach(n=>{const v=prise(n,P[n],B,t);if(v)SF.lien(c,n,v,med,TE,0,rt_)});NV.sansJupe=false;NV.jupe(c);
-    dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[P_[n][1]],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
+    dev.forEach(n=>{const q=P[n],v=prise(n,q,B,t);if(n==='cage'){mettre(c,PC.cageFond,q);mettre(c,PC.cageFace,q)}else mettre(c,PC[RPR.brasP(n,P,P_)],q);if(v)SF.lien(c,n,v,med,TE,1,rt_)})}
   else dev.forEach(une);
   RIP.plaiesPh(c,P,2);RIP.breches(c,t,P,P0,NV,TX,G);eclats(c,t);souffle(c,t);RIP.gerbe(c,t-SORT+.14,GERBE_(t));
   /* poussière et rouille à chaque choc */

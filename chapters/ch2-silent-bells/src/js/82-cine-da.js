@@ -80,7 +80,7 @@ function brisure(c,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.translate(TX,G-
 /* l'Ancien à terre : pièces du combat posées au sol, assombries par le contre-jour */
 function decombres(c){const e=document.createElement('canvas');e.width=1600;e.height=900;const x=e.getContext('2d');x.setTransform(K,0,0,K,0,0);
     const pose={};LISTE.forEach(([n,,,T])=>{if(SOUCHE.has(n))pose[n]=abs(T);else if(CHUTE[n])pose[n]=abs(CHUTE[n])});
-    RIP.repos=1;try{[...LISTE.filter(l=>l[0]!=='tete'),P_.tete].forEach(([n])=>{if(!pose[n])return;if(n==='cage'){mettre(x,PC.cageFond,pose[n]);mettre(x,PC.cageFace,pose[n])}else mettre(x,PC[P_[n][1]],pose[n])});}finally{RIP.repos=0}
+    RIP.repos=1;try{[...LISTE.filter(l=>l[0]!=='tete'),P_.tete].forEach(([n])=>{if(!pose[n])return;if(n==='cage'){mettre(x,PC.cageFond,pose[n]);mettre(x,PC.cageFace,pose[n])}else mettre(x,PC[RPR.brasP(n,pose,P_)],pose[n])});}finally{RIP.repos=0}
     brisure(x,1);fele(x,pose.tete,1);
     x.save();x.globalCompositeOperation='source-atop';x.fillStyle='rgba(1,12,18,.38)';x.fillRect(0,0,W,H);x.restore();
     c.fillStyle='rgba(1,8,12,.7)';c.beginPath();c.ellipse(TX,G+6,250,12,0,0,TAU);c.fill();

@@ -194,7 +194,10 @@ const ganteletB=(c,L,T)=>{
 /* cage du torse : la tôle est arrachée plus loin, les trois barreaux tiennent, tordus, rivetés au bord (le Phare les reprend autour de sa lanterne) */
 const barreauxB=c=>{['M-34 -57Q-46 -14 -37 8Q-30 28 -33 57','M-5 -61Q-15 -22 -6 2Q4 24 -2 60','M24 -59Q17 -16 25 6Q34 28 29 55'].forEach(d=>{tr(c,d,ENCRE,7.6);tr(c,d,BR[1],6.4);c.save();c.translate(-1.6,0);tr(c,d,'rgba(130,240,255,.75)',1.3);c.restore();c.save();c.translate(1.9,0);tr(c,d,'rgba(120,236,255,.45)',1);c.restore()});
   for(const[x,y]of[[-34,-56],[-5,-60],[24,-58],[-33,56],[-2,58],[29,54]])rivet(c,x,y,3.4)};
-const manche=(c,L,T,l,s)=>{c.save();c.scale(s,1);piston(c,10,2,l-4,13,L);piston(c,-9,2,l-4,13,L);vol(c,`M-23 -10C-29 8 -25 ${l*.4} -18 ${l*.62}Q0 ${l*.74} 18 ${l*.62}C25 ${l*.4} 28 8 22 -10Z`,T,L,{m:42,ct:3.2});joint(c,`M-24 ${l*.4}Q0 ${l*.52} 24 ${l*.4}`);rivet(c,-14,l*.3,2.6,T);rivet(c,0,l*.34,2.6,T);rivet(c,14,l*.3,2.6,T);coulure(c,-6,l*.42,14,3,VG[1],.6);c.restore()};
+/* os d'un bras arraché : court, en cuivre sombre, rompu de biais ; on voit l'épaisseur du tube et son creux (« les deux tubes gris moche », Kevin, 29 déc. 2026). e : le bord rompu, [place de -1 à 1, écart] */
+const osCasse=(c,x,y0,y1,w,L,k)=>{const h=w*.46,E=[[[-1,4],[-.55,3],[-.35,-3],[.2,-5],[.5,-1],[1,-8]],[[-1,-7],[-.5,-5],[-.2,1],[.25,2],[.45,6],[1,3]]][k],b=E.map(([u,d])=>[x+u*h,y1+d]),D_=q=>q.map(([a,b],i)=>(i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)).join(''),f=[...b].reverse().map(([a,d],i)=>[x+(a-x)*.62,d-3.4-(i%2)*1.6]);
+  vol(c,`M${x-h} ${y0}${D_(b).replace('M','L')}L${x+h} ${y0}Z`,BL,L,{ct:2.6});c.fillStyle=ENCRE;c.fill(P(D_([...b,...f])+'Z'));tr(c,D_(b),BR[1],2.6);c.save();c.translate(-.4,-.7);tr(c,D_(b),BR[4],1);c.restore();tr(c,`M${x-h*.5} ${y0}V${y1-9}`,'rgba(211,154,116,.35)',1.4)};
+const manche=(c,L,T,l,s,os)=>{c.save();c.scale(s,1);if(os){osCasse(c,10,2,l-9,13,L,0);if(os>1)osCasse(c,-9,2,l-6,13,L,1)}else{piston(c,10,2,l-4,13,L);piston(c,-9,2,l-4,13,L)}vol(c,`M-23 -10C-29 8 -25 ${l*.4} -18 ${l*.62}Q0 ${l*.74} 18 ${l*.62}C25 ${l*.4} 28 8 22 -10Z`,T,L,{m:42,ct:3.2});joint(c,`M-24 ${l*.4}Q0 ${l*.52} 24 ${l*.4}`);rivet(c,-14,l*.3,2.6,T);rivet(c,0,l*.34,2.6,T);rivet(c,14,l*.3,2.6,T);coulure(c,-6,l*.42,14,3,VG[1],.6);c.restore()};
 const paume=(c,L,T)=>{vol(c,'M-23 -20Q0 -28 23 -20L25 4Q14 14 0 13Q-14 14 -25 4Z',T,L,{ct:3.2});joint(c,'M-20 -9Q0 -15 20 -9',2);rivet(c,-10,0,2.2,T);rivet(c,9,0,2.2,T)};
 /* poing refermé sur une hampe : x le long de la hampe */
 const poing=(c,L,T)=>{[[-17,0],[0,1.5],[17,0]].forEach(([x,y],i)=>{vol(c,`M${x-8} ${-18+y}Q${x} ${-25+y} ${x+8} ${-18+y}L${x+8.6} ${-2+y}L${x+7.4} ${14+y}Q${x} ${21+y} ${x-7.4} ${14+y}L${x-8.6} ${-2+y}Z`,T,L,{m:17,ct:3.2});joint(c,`M${x-8} ${-2+y}Q${x} ${-6+y} ${x+8} ${-2+y}`,1.8);rivet(c,x,-13+y,1.9,T)});
@@ -384,9 +387,10 @@ const fond=(c,x,y,r,a)=>{const g=c.createRadialGradient(x,y,1,x,y,r);g.addColorS
 const sous=(c,B,fn)=>{const m=c.getTransform(),k=hyp(m.a,m.b),e=D.mk(Math.ceil(B[2]*k),Math.ceil(B[3]*k)),x=e.getContext('2d');x.setTransform(k,0,0,k,-B[0]*k,-B[1]*k);x.lineCap=x.lineJoin='round';fn(x);c.save();c.globalCompositeOperation='destination-over';c.drawImage(e,B[0],B[1],e.width/k,e.height/k);c.restore();e.width=e.height=0};
 Object.assign(PIECES,{
   /* haut du bras proche : la manche est ouverte du coude à l'épaule */
-  hautB:[[-50,-40,100,130],(c,L)=>{manche(c,L,BR,62,1);const B=dech([[-30,12],[-17,4],[-8,14],[1,2],[10,16],[13,34],[8,52]],5,6,6);
+  hautNc:[[-50,-40,100,130],(c,L)=>manche(c,L,BR,62,1,2)],hautBc:[[-50,-40,100,130],(c,L)=>PIECES.hautB[1](c,L,1)],
+  hautB:[[-50,-40,100,130],(c,L,os)=>{manche(c,L,BR,62,1,os===1?1:0);const B=dech([[-30,12],[-17,4],[-8,14],[1,2],[10,16],[13,34],[8,52]],5,6,6);
     mord(c,B,[[8,74],[-40,74],[-40,12]],c=>{c.globalCompositeOperation='source-over';},BR);
-    const g=c.globalCompositeOperation;c.globalCompositeOperation='destination-over';fond(c,-6,30,30,.5);c.globalCompositeOperation=g;c.save();traj(c,[...B,[8,74],[-40,74],[-40,12]]);c.closePath();c.clip();piston(c,-10,2,58,14,L);tuyau(c,'M-22 6C-34 22 -10 34 -22 58','#3a6f78',3.4);c.restore()}],
+    const g=c.globalCompositeOperation;c.globalCompositeOperation='destination-over';fond(c,-6,30,30,.5);c.globalCompositeOperation=g;c.save();traj(c,[...B,[8,74],[-40,74],[-40,12]]);c.closePath();c.clip();if(os===1){osCasse(c,-10,2,47,14,L,1);vol(c,'M-17.4 2H-2.6V24H-17.4Z',BR,L,{ct:2.4});joint(c,'M-17.4 19H-2.6',1.6);/* le tuyau de cuivre, arraché : sa bouche s'est ouverte */tuyau(c,'M-22 6C-32 16 -20 25 -23 35',BR[2],3.4);vol(c,'M-25 33L-21 33.4L-18.6 39L-21 38L-22.4 42L-24.4 38.6L-28 40Z',BR,L,{ct:1.8});c.fillStyle=ENCRE;c.fill(P('M-24.6 36.6L-21.4 36.4L-22.4 39.6Z'))}else{piston(c,-10,2,58,14,L);tuyau(c,'M-22 6C-34 22 -10 34 -22 58','#3a6f78',3.4)}c.restore()}],
   /* avant-bras lointain dénudé */
   basLB:[[-60,-40,120,170],(c,L)=>{c.scale(.78,.78);ganteletB(c,L,BL)}],
   /* tibia proche : la cloche de la jambe a perdu son devant */
