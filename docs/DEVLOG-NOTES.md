@@ -766,3 +766,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Démo CrazyGames : après 4 minutes de jeu, une pub peut passer après une défaite ou entre deux phases, jamais pendant un combat ; sur téléphone, pas de bouton d'achat.
 - 29 déc. : la carte ne s'ouvre plus seule en arrivant au Hub ; elle se déplie avec un bruit de soie à chaque ouverture (bouton compris) et s'ouvre d'elle-même à la première entrée dans chaque tour, avec le chemin jusqu'à elle.
 - 29 déc. : la Veilleuse a sa voix. Quand on est touché, elle pousse un grognement de femme au lieu d'un grognement d'homme ; le reste du son ne change pas.
+- Chapitre IV : la glace de la tour est redessinée, avec de vrais glaçons sous la couronne et des cristaux en grappes ; les glaçons des salles et du pont changent aussi.

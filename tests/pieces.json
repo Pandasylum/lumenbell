@@ -304,6 +304,7 @@
   }
  },
  "neuves": {
+  "chapters/ch4-frostbound/src/js/08-matieres.js#glacon": {"date": "2026-12-29", "mots": "parfait", "decision": "docs/decisions/2026-12-29-c4-tour-glace.md"},
   "chapters/ch4-frostbound/src/js/34-p2-boss.js#glaceLame": {"date": "2026-12-29", "mots": "ok ca ira", "decision": "docs/decisions/2026-12-29-sentinelle-une-epee.md"},
   "chapters/ch4-frostbound/src/js/34-p2-boss.js#mainLibre": {"date": "2026-12-29", "mots": "ok ca ira", "decision": "docs/decisions/2026-12-29-sentinelle-une-epee.md"},
   "chapters/ch2-silent-bells/src/js/85-cine-gardienne.js#main": {
