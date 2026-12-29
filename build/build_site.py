@@ -10,7 +10,7 @@ LB_DEMO=1 : version demo (voir build/demo.py), dans build/out/demo/.
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
-import hashlib, os, re, shutil, sys, zipfile
+import base64, hashlib, json, os, re, shutil, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,6 +23,7 @@ SITE = ROOT / "site"
 SRC = SITE / "src"
 IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
+CARTE = SRC / "carte"    # carte du monde (images sans secret, brume, noms) : un seul fichier, site/carte.js, charge a l'ouverture de la carte (shared/js/43-carte.js)
 COUR = SOUNDS / "cour"   # cour d'entrainement : ses sons et sa musique, hors de la page (site/sounds/cour.js), charges a son ouverture
 SONS_NUIT = ("grondement", "grosse-cloche", "lampe-eteinte", "sourd-profond")  # revelation de la septieme tour (09-hub-septieme.js) : sons du jeu, charges avec la scene (site/sounds/nuit.js)
 SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-blocage", "veilleur-esquive", "veilleur-touche")  # sons du jeu qu'elle reprend (shared/sounds/)
@@ -65,6 +66,13 @@ def dedoublonne(files):
     if dup:
         files[SONS_JS] = "window.LB_DUP={" + ",".join(f'"{k}":"{dup[k]}"' for k in sorted(dup)) + "};\n"
 
+def carte_js():
+    """window.LB_CARTE : le fond, les deux couches de brume de chaque zone et les donnees (chemin, noms). En script, pas en fetch : la page s'ouvre aussi en file://."""
+    uri = lambda n: "data:image/webp;base64," + base64.b64encode((CARTE / n).read_bytes()).decode("ascii")
+    o = {"fond": uri("carte.webp"), "brume": {str(z): [uri(f"brume-{z}{c}.webp") for c in "gd"] for z in range(1, 7)},
+         "data": json.loads((CARTE / "carte.json").read_text(encoding="utf-8"))}
+    return "window.LB_CARTE=" + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + ";\n"
+
 def hub_source():
     out, own = [], set()
     for line, p in _listed(SRC):
@@ -76,6 +84,7 @@ def hub_source():
         own.add(o[0])
     own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.rglob("*.mp3")}  # sons du hub : integres a part (with_sounds, COUR)
     own |= {f.relative_to(ROOT).as_posix() for f in IMAGES.glob("*.webp")}
+    own |= {f.relative_to(ROOT).as_posix() for f in CARTE.glob("*") if f.suffix in (".webp", ".json")}
     _no_stray(SRC, own)
     # ecran de demarrage : regles de shared/css/gate.css ; le halo du bouton lit --lanternRgb (posee ci-dessous depuis LB.WATCHER_T)
     return "".join(t for _, t in gate_expand(out, rgb="var(--lanternRgb)"))
@@ -84,6 +93,8 @@ s = hub_source()
 if DEMO:
     assert os.environ.get("LB_ESSAI") != "1", "pas d'essai en demo"
     s = demo.cut(s)
+    assert s.count("const HUB_CARTE=true;") == 1  # la carte montre tout le monde : pas en demo
+    s = s.replace("const HUB_CARTE=true;", "const HUB_CARTE=false;")
     CHAPTERS = [c for c in CHAPTERS if int(c[0][2:]) in demo.KEEP]
     SITE, OUT = demo.OUT / "site", demo.OUT
 assert s.startswith("<!doctype html>\n<html lang=\"en\">\n<head>\n")
@@ -113,6 +124,8 @@ for d, cid in CHAPTERS:
         for f in sorted((dist.parent / nom).glob("*.js")):
             files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
+if not DEMO:
+    files["carte.js"] = carte_js()
 if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}
     for d in FERMEES:

@@ -3698,7 +3698,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fat
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
-  libre:['block']};   
+  libre:['block','dodge','parfait']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
 LB.leconBouton=(on,bat)=>{const w=LB.$('ward');if(!w)return;if(w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on);if(w.classList.contains('bat')!==!!(on&&bat)){w.classList.toggle('bat',!!(on&&bat));w.style.setProperty('--bat',(bat||0)+'s')}};
 LB.tuto={
@@ -3887,7 +3887,7 @@ function tMount(){const st=LB.$('stage');if(tEl&&tEl.isConnected)return;
   const w=document.createElement('div');w.className='lbfeatw'+(st?'':' fix');w.setAttribute('aria-hidden','true');
   w.innerHTML='<div id="lbFeat" class="mbtn"><canvas></canvas><b></b></div>';(st||document.body).appendChild(w);
   tEl=w.firstChild;tCv=tEl.firstChild;tCx=tCv.getContext('2d');tEl.classList.toggle('grp',!st)}
-const quiet=()=>{try{return document.hidden||!!(LB.cine&&LB.cine.active&&LB.cine.active())||!!(LB.feats.busy&&LB.feats.busy())||!!document.querySelector('.lbcons')}catch(e){return false}};
+const quiet=()=>{try{return document.hidden||!!(LB.cine&&LB.cine.active&&LB.cine.active())||!!(LB.feats.busy&&LB.feats.busy())||!!document.querySelector('.lbcons,#lbCarte')}catch(e){return false}};
 function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*1000);return}
   const f=byId(Q.shift());if(!f)return pump();tOn=true;tMount();const s=read();let sp=null;
   tEl.style.setProperty('--mc',LB.cloches.PG[f.grp].lis);tEl.style.setProperty('--mm',NT.matter);tEl.lastChild.textContent=say(titleOf(f,s));
@@ -3969,7 +3969,7 @@ LB.feats={state(){return read()},
   reset(){save({got:{},n:{}});RUN.streak=0;try{window.dispatchEvent(new CustomEvent(FT.ev,{detail:{reset:true}}))}catch(e){}},
   sync(){syncAll(false)},
   toast(id){Q.push(id);pump()},
-  busy:null,
+  busy:null,annonce:()=>tOn||!!Q.length,   
   tours(n,reste){if(n>0){LB.store.set(LB.key('feats-tours'),String(n));LB.store.set(LB.key('feats-suite'),reste?'1':'0');syncAll(true)}return tours()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
