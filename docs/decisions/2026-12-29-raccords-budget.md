@@ -20,3 +20,7 @@ Suite de `2026-12-29-rythme-cines.md` (PR 816). Kevin, sur l'ultime du Colosse :
 
 ## À valider
 Deux images de référence prises pendant un raccord : `ch2/p2-repos-0_5` (bras loin de l'Ancien) et `ch3/p2-repos-0_5` (le chef). 158 autres identiques.
+
+## Accord (Kevin, 29 déc., 23:26 UTC)
+
+- À la question « Je fusionne la PR 819 dès que c'est vert ? Elle change aussi deux images de contrôle, le bras de l'Ancien et le chef du C3, pris en plein geste », avant et après joints, Kevin répond : « ok. Tu peux déjà fusionner ça oui ». Il vaut pour ces deux images et la fusion.
