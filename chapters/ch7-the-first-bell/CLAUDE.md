@@ -20,7 +20,8 @@ Tour fermée au public et à l'essai : ni dans `HUB_CH` ni dans `HUB_ESSAI`, et 
 - [ ] Septième palier
 
 ## Où est quoi (`src/js/`)
-- `10-montee.js` : les six salles, fabriqué par `ACORN=<dossier d'acorn> python3 tools/c7_montee.py` depuis `docs/planches/src-c7-*`. Jamais retouché à la main : changer la planche, ou un crochet de l'outil. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.
+- `09-pieces7.js` : les morceaux que les huit fichiers de dessin répétaient, une seule copie de chacun (`C7C.nom(...)` rend un exemplaire neuf), fabriqué par `ACORN=<dossier d'acorn> node tools/c7_doublons.js` (eslint-scope à côté d'acorn). `--deplie` remet tout en place, à lancer avant de retoucher un de ces fichiers, puis relancer sans option ; `--verif` contrôle (`docs/decisions/2026-12-29-c7-pieces-uniques.md`).
+- `10-montee.js` : les six salles, né de `tools/c7_montee.py` et de `docs/planches/src-c7-*`. L'outil est gelé depuis le 29 décembre 2026 : ce fichier se retouche à la main, déplié. Objet `C7M` : `entre(salle)`, `palier(c, heure, t, Q)`, `direct({...})`.
 - `08-images.js` : le décor cuit de chaque salle (`images/N.webp`), chargé une salle d'avance, deux au plus en mémoire.
 - `21-p1-tables.js` : temps, sons, voix (`M7T`, `M7M`, `P1S`, `P1V`). `22-montee.js` : le combat. `28-montee-rendu.js` : l'image, les dômes, l'aide visuelle. `29-passage.js` : d'une salle à l'autre ; son dessin est `C7M.PS` (`docs/planches/src-c7-passage/passage.js`, à refabriquer avec `tools/c7_montee.py`).
 - `10-kit7.js` : le kit que le Premier et l'Umbryn partagent, écrit une seule fois. Un seul outil refait les cinq fichiers : `ACORN=<dossier d'acorn> python3 tools/c7_kit.py`. `C7K_()` rend un exemplaire neuf par dessin : le texte est commun, jamais l'état (`docs/decisions/2026-12-27-c7-kit-commun.md`)

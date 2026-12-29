@@ -124,7 +124,7 @@ const ENVIE=['corbeau','rien','ciel','pieds','rien','penche'],PE=4.700,envie=t=>
 const MUR1=[-7.500,-9.500,2.750,.35,.15],MUR2=[29.500,-4.500,1.250,.85,.12];
 const G_fort=()=>G&&G.fort||0;
 const vers=(A,Z,k,arc)=>A.map((v,i)=>mi(v,Z[i],k)+(i<2?arc[i]*sin(Math.PI*k):0));
-function suit(J,t,fixe){const u0=J.u;if(fixe){G=null}else{if(vu!==J){vu=J;juge=false}if(!juge&&J.app.length){const q=lit(J);if(q){juge=true;suite=q==='bravo'?suite+1:0;G={k:q,t:t+FT.apres,fort:suite>=FT.serie?1:0}}}}
+function suit(J,t,fixe){const u0=J.u;if(fixe){G=null}else{if(vu!==J){vu=J;juge=false}if(!juge&&J.app.length){const q=lit(J);if(q){juge=true;if(q==='bravo'&&LB.feats&&LB.feats.cour)LB.feats.cour('bravo');suite=q==='bravo'?suite+1:0;G={k:q,t:t+FT.apres,fort:suite>=FT.serie?1:0}}}}
   let at=0;for(const h of coups(J))at=Math.max(at,ez((u0-h+1.100)/.8)*(1-ez((u0-h-.1)/.5)));if(fixe)at=0;
   const dt=av==null?0:cl(t-av);av=t;const u=G?t-G.t:-1,rit=G&&G.k==='rit'&&u>0?u:-1,bra=G&&G.k==='bravo'&&u>0?u:-1;
   const L=(k,v)=>fixe?(M[k]=v):(M[k]+=(v-M[k])*(1-Math.exp(-dt*16)));

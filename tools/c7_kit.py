@@ -28,6 +28,7 @@ def main():
             s=s.replace('fillRect(-190,-160,1340,740)','fillRect(...LARGE_)').replace('.05*(q.ec==null','VOILE_*(q.ec==null').replace('.2*(q.ec==null','VOILE_*(q.ec==null')
             if n=='haut':s=commun(s,'bras','coeur','coupe')  # les pièces partagées avec le Chapitre VI : lues dans shared/
             if n=='bas':s=s.replace('const GU=(()=>','const GUEULE_=(()=>').replace('gueule:GU}','gueule:GUEULE_}');s=re.sub(r'\bGU\b','GU_.v',s);s=un(s,'let GU_.v=null;','const GU_={v:null};')# le guide de l'esprit : un état que le kit et le dessin écrivent tous deux
+            if k!='P':s=s.replace('24*Sn(PI*w(u,h-.42,h+.1)),BL.slice(1),.55,18','40*Sn(PI*w(u,h-.42,h+.1)),BL.slice(1),.9,18')  # la traînée de la hallebarde n'a été affinée que chez le Premier (a00ea30b) : la version de l'Umbryn ne se peint jamais (vérifié en jeu), elle est gardée telle quelle pour que l'outil redonne le fichier en place
             (T/f'{k}.{n}.js').write_text(s,encoding='utf-8')
         (T/f'{k}.rac').write_text(','.join(rac),encoding='utf-8')
     subprocess.run(['node',R/'tools/c7_kit.js',T,T/'',','.join(DESSINS)],check=True)
@@ -40,4 +41,5 @@ def main():
     S=J/'10-kit7.js';S.write_text(titre("le kit du sommet : matières, corps, décor et sorts que le Premier et l'Umbryn partagent",'c7_kit.py',P2+', '+P3)+"const C7K_=(O_,SANS_)=>{\nconst {toile_,calque_,vu_,guide_,FERME_,LARGE_,VOILE_}=O_;\n"+commune(k)+"\n};\n",encoding='utf-8')
     subprocess.run(['node',R/'tools/c7_vues.js',S],check=True)
     for f in [S]+[J/(d[1]+'.js') for d in DESSINS.values()]:print(f.name,f.stat().st_size)
+    subprocess.run(['node',R/'tools/c7_doublons.js'],check=True)  # ce que les fichiers du chapitre répètent : une seule copie, dans 09-pieces7.js
 if __name__=='__main__':main()

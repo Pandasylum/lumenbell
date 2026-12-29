@@ -94,7 +94,7 @@ function sBlock(){for(const[n,v]of LB.SON_HERO.arret)snd(n,v/SFX[n].v)}
 function sDodgeUp(){snd('veilleur-esquive')}
 function sDodge(){snd('esquiver');snd('veilleur-esquive',.6)}
 function sHurt(){for(const[n,v]of LB.SON_HERO.touche)snd(n,v/SFX[n].v)}
-function tombe(){LB.feats.lost(1,R?3:Q?2:1)}   /* le son de la chute est commun : LB.chute */
+function tombe(){const o=R||Q||G;LB.feats.lost(1,R?3:Q?2:1,{bossHp:o&&o.bhp})}   /* le son de la chute est commun : LB.chute */
 function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
