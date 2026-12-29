@@ -8,6 +8,8 @@ ipcRenderer.on('screen-change', (e, v) => { mode = v; suite.forEach(f => f()); }
 
 contextBridge.exposeInMainWorld('LB_PC', {
   quit: () => ipcRenderer.send('quit'),
+  saveLoad: () => ipcRenderer.sendSync('save-load'),                       // { prog, reg : {etat, cles}, cree } : les clés lb-… des deux fichiers (pc/sauvegarde.js)
+  saveWrite: (prog, reg) => ipcRenderer.send('save-write', { prog, reg }),  // réécrit les deux fichiers (shared/js/04-sauvegarde.js)
   screen: () => mode,
   setScreen: v => { mode = v; ipcRenderer.send('screen-set', v); },
   onScreen: f => { suite.push(f); }
