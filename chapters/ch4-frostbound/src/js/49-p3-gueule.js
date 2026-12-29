@@ -33,7 +33,7 @@ function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.glo
   c.strokeStyle=T('os',.9,.5);c.lineWidth=1.4;c.stroke(M);
   /* les yeux : deux grappes qui pleurent l'encre */
   for(const d of [-1,1])YX.forEach(([ex,ey,es],i)=>{const X0=d*(ey<-10?ex*lp(.94,1,j):Math.max(ex*lp(.94,1,j),mw+(i===8?28:14))),/* ceux des joues restent hors des lèvres */Y0=ey<-10?Yh+(ey+22)*lp(.62,1,j)-lp(4,0,j):ey*1.2,k=typeof R==='function'?R(i*2+(d>0?1:0)):R;if(i<3){c.strokeStyle=T('encre',.02);c.lineWidth=es*.5;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(X0+d*6,Y0+es*1.6,X0+d*3,Y0+es*(2.6+.5*Math.sin(TT+i)));c.stroke()}
-    if(k>.03)lueur(c,X0,Y0,es*3.4,.34*k,'190,232,244');c.save();c.translate(X0,Y0);c.scale(d,1);OEILB(c,0,0,es*1.05,-.2-i*.015,k,{gx:-.12+d*.2*Math.sin(TT*.6),gy:.45});c.restore()});
+    if(k>.03)lueur(c,X0,Y0,es*3.4,.34*k,'190,232,244');c.save();c.translate(X0,Y0);c.scale(d,1);OEILB(c,0,0,es*1.05,-.2-i*.015,k,{gx:-.12,gy:.45});c.restore()});
   c.restore()}
 /* vu du dedans : le palais et la mâchoire se referment sur ce qu'il avale. k : 0 grand ouvert, 1 fermé */
 function dedans(c,k,TT){const N=11,rang=(haut,pr)=>{const s=pr?1:.74,y0=haut?lp(-150,268,k)+(pr?16:-14):lp(690,272,k)-(pr?16:-14),d=haut?1:-1,arc=x=>y0+d*-.00055*(x-480)*(x-480)*-1*lp(1,.25,k),P=[[-260,haut?-300:840]];for(let i=0;i<=24;i++){const x=-260+i*60;P.push([x,arc(x)+d*7*Math.sin(i*1.9)])}P.push([1220,haut?-300:840]);

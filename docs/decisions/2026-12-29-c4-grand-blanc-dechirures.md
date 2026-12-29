@@ -21,3 +21,12 @@ Demande de Kevin, 29 déc. : « oeil du requin à la umbrynn ? ».
 - Le gros œil noir est celui du parasite : globe noir en volume, anneau pâle de l'éclipse, enfoncé dans une orbite de glace taillée (`orbiteN`).
 - Coût : un petit œil est une seule image cuite, un grand se peint en direct.
 - L'œil du dos est posé sur les feuillets, plus à cheval sur le bord de la tête. Les yeux partis avec le front ne reviennent plus dans la scène de la lune.
+
+## Regard du gros œil
+
+Retour de Kevin, 29 déc., 13 h 39 UTC : « le requin : son oeil principal : il fait un peu perdu en train de chercher son chemin et pas focus sur une cible ». À JUGER.
+
+- Le gros œil ne cherche plus : il vise la vraie position du Veilleur (`cibleB`), sans dérive, demi-tour compris. Les yeux de la gueule de face ne dérivent plus.
+- Anneau de glace plus vif et pupille en fente, comme les petits yeux. La plaque de glace du dessus a un bord droit qui plonge vers le museau et coupe l'anneau.
+- Défaut trouvé en route, corrigé : au demi-tour, les lueurs des petits yeux restaient dans le vide, à côté de la tête. Elles suivent la tête (`W_.yT`).
+- Les petits yeux, déjà validés, gardent leur dessin et leur regard.
