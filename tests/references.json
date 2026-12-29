@@ -30,9 +30,9 @@
 "ch2":{
  "intro":{"va":"document.querySelector('#introBtn').click()","t":[4,10,16,22,28],"sha":{"4":"5d82fe1ad845","10":"a39c8edcce55","16":"71cbf0f58cc4","22":"5eea080d4be6","28":"f85bf1d6cba5"},"accord":{"date":"2026-12-28","mots":"ok","decision":"docs/decisions/2026-12-28-c2-scenes.md"}},
  "outro":{"va":"document.querySelector('#outroBtn').click()","t":[4,10,16,22,28],"sha":{"4":"0aa3ecfc7a9f","10":"8e962016c4cf","16":"938049a8fef9","22":"39f31f6b5ab4","28":"b2bbfcf7c3bc"},"accord":{"date":"2026-12-29","mots":"Parfait corrige","decision":"docs/decisions/2026-12-28-controle-2-corrections.md"}},
- "p1-entree":{"phase":1,"t":[1.5,3.5],"sha":{"1.5":"179b1bd7c400","3.5":"de199b4d5932"},"accord":{"date":"2026-12-29","mots":"j'aime bien","decision":"docs/decisions/2026-12-29-voix-gardienne.md"}},
- "p1-repos":{"phase":1,"va":"repos","t":[0.5],"sha":{"0.5":"215898519a4d"},"accord":{"date":"2026-12-28","mots":"ok","decision":"docs/decisions/2026-12-28-la-veilleuse.md"},"tirage":[["rain"]]},
- "p1-fin":{"phase":1,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"2c12366b1528","1.5":"e69873128ab5","3.5":"ff85b97f7bf6"},"accord":{"date":"2026-12-29","mots":"non non, c'est bon si c'est le bon reflet","decision":"docs/decisions/2026-12-29-voix-gardienne.md"}},
+ "p1-entree":{"phase":1,"t":[1.5,3.5],"sha":{"1.5":"179b1bd7c400","3.5":"db775752024c"},"accord":{"date":"2026-12-29","mots":"<3","decision":"docs/decisions/2026-12-29-voix-gardienne.md"}},
+ "p1-repos":{"phase":1,"va":"repos","t":[0.5],"sha":{"0.5":"4f6c52231578"},"accord":{"date":"2026-12-29","mots":"<3","decision":"docs/decisions/2026-12-29-voix-gardienne.md"},"tirage":[["rain"]]},
+ "p1-fin":{"phase":1,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"7469e2748191","1.5":"382174c32fb5","3.5":"caf6ceaa8a1c"},"accord":{"date":"2026-12-29","mots":"<3","decision":"docs/decisions/2026-12-29-voix-gardienne.md"}},
  "p2-entree":{"phase":2,"t":[1.5,3.5],"sha":{"1.5":"52d2178841a8","3.5":"20d86d1af6d6"},"accord":{"date":"2026-12-28","mots":"ok","decision":"docs/decisions/2026-12-28-c2-scenes.md"}},
  "p2-repos":{"phase":2,"va":"repos","t":[0.5],"sha":{"0.5":"ea7e906432ba"},"accord":{"date":"2026-12-28","mots":"ok","decision":"docs/decisions/2026-12-28-la-veilleuse.md"},"tirage":[["surge"]]},
  "p2-fin":{"phase":2,"va":"S.bossHp=1;damageBoss(1)","t":[1.5,3.5,6],"sha":{"6":"f6fd133bb2bd","1.5":"f2b015976069","3.5":"cf8b82431d70"},"accord":{"date":"2026-12-28","mots":"ok","decision":"docs/decisions/2026-12-28-la-veilleuse.md"}},
