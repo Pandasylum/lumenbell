@@ -85,9 +85,12 @@ function eclats(c,t){const u=t-RU;if(u<=0||u>2.4)return;VIS.forEach(([vx,vy,s,w,
 /* sortie : encre et eau de cale en gerbe, anneau au sol */
 function souffle(c,t){const x0=BXC-10,y0=G-150,u=(t-SORT)/.8;if(u<=0||u>=1)return;const e=1-(1-u)**3;gl(c,x0,y0,70+170*e,'120,240,232',.9*(1-u)**1.6);c.save();for(let i=0;i<46;i++){const a=-Math.PI/2+(hz(i,41)-.5)*3.0,v=170+300*hz(i,42),q=u*.95,x=x0+Math.cos(a)*v*(q+.08),y=y0+Math.sin(a)*v*(q+.08)+460*q*q,s=(1.5+3.2*hz(i,43)**2)*(1-u*.7);if(y>G+24)continue;c.fillStyle=i%3===0?'#0f3b48':i%3===1?'#5fd6cc':'#d9fff2';c.beginPath();c.ellipse(x,y,s*.62,s*1.35,Math.atan2(Math.sin(a)*v+920*q,Math.cos(a)*v)-Math.PI/2,0,TAU);c.fill()}c.restore();ring(c,BXC,G+6,50+260*e,8+20*e,`rgba(214,255,244,${.5*(1-u)})`,4*(1-u)+1)}
 /* filaments visqueux entre elle et la lanterne ; ils s'étirent et cassent à la sortie */
-function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),bas=[B.x,B.y+RB*B.k*.2],ca=Math.cos(cg.r),sa=Math.sin(cg.r);c.lineCap='round';[-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=[bas[0]+dx*B.k*1.4,bas[1]];if(b[1]>a[1]-10)return;c.strokeStyle=i%2?'#bff6ea':'#5fc9bd';c.lineWidth=(1.4+(i%2)*1.2)*(1-.6*casse);c.beginPath();
-    if(casse<=0){const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(l<8)return;c.moveTo(...a);c.quadraticCurveTo((a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4,...b)}
-    else if(casse<1){const h=26*(1-casse);c.moveTo(...a);c.quadraticCurveTo(a[0]+dx*.3,a[1]-h,a[0]+dx*.5*casse,a[1]-h+30*casse);c.moveTo(...b);c.quadraticCurveTo(b[0],b[1]+h*.6,b[0]+dx*.1,b[1]+h)}c.stroke()})}
+function fils(c,t,B,cg){if(t<3.15||t>4.5)return;const casse=sg(t,SORT-.03,.4),ca=Math.cos(cg.r),sa=Math.sin(cg.r);
+  /* un fil de bave : à peine plus large là où il colle, fin au milieu, une goutte au bout quand il casse ; il part de l'ourlet de la jupe */
+  const brin=(a,m,b,wa,wb,wm)=>{const nx=[],R=[];for(let j=0;j<=10;j++){const u=j/10,v=1-u,x=v*v*a[0]+2*u*v*m[0]+u*u*b[0],y=v*v*a[1]+2*u*v*m[1]+u*u*b[1],w=wm+(wa-wm)*v**3+(wb-wm)*u**3;nx.push([x-w,y]);R.unshift([x+w,y])}c.beginPath();nx.concat(R).forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();for(const[p,w]of[[a,wa],[b,wb]]){c.beginPath();c.arc(p[0],p[1],w,0,TAU);c.fill()}};
+  [-29,-14,2,17,30].forEach((dx,i)=>{const a=[cg.x+dx*ca+46*sa,cg.y+dx*sa-46*ca],b=mondeB(B,dx*.017,.27),e=1+(i%2)*.5;if(b[1]>a[1]-6)return;c.fillStyle=i%2?'#8fdccf':'#4fb3aa';
+    if(casse<=0)brin(a,[(a[0]+b[0])/2+Math.sin(t*9+i)*3,(a[1]+b[1])/2+4],b,1.1*e,.9*e,.4*e);
+    else if(casse<1){const k=1-casse,h=26*k;brin(a,[a[0]+dx*.1,a[1]-h*.6],[a[0]+dx*.3*casse,a[1]-h],1.1*e*k,.3,.4*e*k);const y=b[1]+h;brin(b,[b[0],b[1]+h*.5],[b[0]+dx*.1,y],.9*e*k,.4,.4*e*k);c.beginPath();c.ellipse(b[0]+dx*.1,y,1*e*k,1.6*e*k,0,0,TAU);c.fill()}})}
 /* la gerbe de la sortie : ses deux pieds à l'écran, avant et après le recul de la vue */
 const GERBE_=t=>({m:cam(t),a:[448,236],b:[505,292],z:.72,v:560,t:5.87});
 /* ---------- la scène ---------- */

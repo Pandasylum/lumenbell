@@ -7,7 +7,8 @@ const PI=Math.PI,TAU=PI*2,D=LB.da,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Mat
 const rn=D.rn,PM=new Map(),P=d=>{let p=PM.get(d);if(!p)PM.set(d,p=new Path2D(d));return p};
 const cl=v=>v<0?0:v>1?1:v,sm=v=>{v=cl(v);return v*v*(3-2*v)},ad=(a,b)=>{let d=(a-b)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d};
 /* ---- tons : du plus sombre au plus clair ; près, loin, fer ---- */
-const BR=['#1b0e19','#391c28','#673131','#9b4d3a','#cf835a','#f8cda2'],BL=['#140c18','#25152a','#42242f','#643637','#8c5447','#c4927a'],FE=['#130f1b','#272138','#423a52','#675e76','#9c92a6','#ddd3dd'];
+/* un seul cuivre pour l'Ancien, le Phare, l'ancre, les chaînes et les débris (Kevin, 29 décembre 2026 : « surtout côté métal que ça me choque ») : BL est le même, dans l'ombre */
+const BR=['#1b0e19','#391c28','#673131','#964b39','#c27852','#dda47c'],BL=['#170d19','#2d1826','#50282e','#743c34','#9b5b45','#b98263'],FE=['#130f1b','#272138','#423a52','#675e76','#9c92a6','#ddd3dd'];
 const VG=['#234f4c','#3f8175','#79bfa9'],FROID='#a6e6d2',ENCRE='#160a16';
 const LUM=[-.74,-.67];
 /* ---- cuisson des pièces ---- */
@@ -39,8 +40,8 @@ function vol(c,d,T,L,o){o=o||{};const p=typeof d==='string'?P(d):d,b=o.b||bornes
   c.save();c.clip(p);const g=c.createLinearGradient(cx+L[0]*e,cy+L[1]*e,cx-L[0]*e,cy-L[1]*e);g.addColorStop(0,T[4]);g.addColorStop(.3,T[3]);g.addColorStop(.72,T[2]);g.addColorStop(1,T[1]);c.fillStyle=g;c.fillRect(b[0]-40,b[1]-40,b[2]+80,b[3]+80);
   const pan=(k,col,al)=>{c.globalAlpha=al;c.fillStyle=col;c.fill(dec(p,L[0]*k*m,L[1]*k*m),'evenodd')};
   pan(.44,T[1],.62);pan(.2,T[0],.7);if(m>9)pan(-.13,T[4],.6);c.globalAlpha=1;
-  c.save();c.translate(L[0]*.9,L[1]*.9);tr(c,p,`rgba(${LUNE},.4)`,1.4);c.restore();
-  c.save();c.translate(-L[0]*.7,-L[1]*.7);c.globalAlpha=.72;tr(c,p,T[5],o.hl||1.2);c.restore();c.restore();return p}
+  /* un seul contour : l'arête prend le jour du côté de la lumière, la lune de l'autre ; jamais un fil clair tout autour, qui fait autocollant */
+  const fil=(k,col,al)=>{c.globalAlpha=al;c.fillStyle=col;c.fill(dec(p,-L[0]*k,-L[1]*k),'evenodd')};fil(-1.1,`rgb(${LUNE})`,.3);fil((o.hl||1.2)*1.1,T[5],.8);c.restore();return p}
 const rivet=(c,x,y,r,T)=>{T=T||BR;c.fillStyle='rgba(20,8,20,.62)';c.beginPath();c.arc(x+.5,y+.8,r+.5,0,TAU);c.fill();c.fillStyle=T[3];c.beginPath();c.arc(x,y,r*.92,0,TAU);c.fill();c.fillStyle=T[5];c.beginPath();c.ellipse(x-r*.3,y-r*.36,r*.42,r*.3,-.7,0,TAU);c.fill()};
 /* jointure : un pli d'ombre, un fil clair dessous */
 const joint=(c,d,w)=>{tr(c,d,'rgba(20,8,20,.62)',(w||2.4)*.75);c.save();c.translate(.4,1.3);tr(c,d,`rgba(${CHAUD},.38)`,.8);c.restore()};
@@ -85,7 +86,7 @@ function cloche(c,B){const T=B.T,r=rn(B.seed),N=26,poly=(pts,col)=>{c.fillStyle=
   {const e=D_.map(([a,d])=>[a,1+d]),tl=(dy,col,w)=>{c.lineWidth=w;c.strokeStyle=col;c.beginPath();e.forEach(([a,v],i)=>{const q=sur(B,a,v);i?c.lineTo(q[0],q[1]-dy):c.moveTo(q[0],q[1]-dy)});c.stroke()};tl(2.4,HG(T[3],T[4],T[2],T[1]),5);tl(5.4,'rgba(20,8,20,.4)',1.2);tl(.7,HG(T[4],T[5],T[4],`rgba(${LUNE},.9)`),1.3)}
   /* arêtes : lanterne à gauche, lune à droite */
   const edge=(sd,col,w,k)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let i=0;i<=16;i++){const q=sur(B,sd*(H-.02),i/16);i?c.lineTo(q[0]-sd*k,q[1]):c.moveTo(q[0]-sd*k,q[1])}c.stroke()};
-  edge(-1,`rgba(${CHAUD},.42)`,1.3,.6);edge(1,`rgba(${LUNE},.9)`,1.8,.8);
+  edge(-1,`rgba(${CHAUD},.42)`,1.3,.6);edge(1,`rgba(${LUNE},.5)`,1.5,.7);
   if(B.plus)B.plus(c,B,r,sur);c.restore();return p}
 /* détail posé sur la surface qui tourne : (c, cloche, angle, hauteur, fn dans le repère du détail) */
 function pose(c,B,a,v,f){a=ad(a,0);const k=cos(a);if(k<.12)return;const q=sur(B,a,v),sl=cE(B,v)*sin(a)/(cR(B,v)*k);c.save();c.translate(q[0],q[1]);c.transform(k,sl*k,0,1,0,0);const o=c.globalAlpha;if(k<.32)c.globalAlpha=o*(k-.12)/.2;f(k,a);c.restore()}
@@ -93,7 +94,7 @@ function pose(c,B,a,v,f){a=ad(a,0);const k=cos(a);if(k<.12)return;const q=sur(B,
 const SK={R:115,y0:-164,y1:-98,e0:.13,e1:.12,seed:11,T:BR,dent:.13,nd:24,cordons:[.82],ao:[.42,.74],creux:0};
 const WA={R:107,y0:-190,y1:-119,e0:.16,e1:.15,seed:19,T:BR,dent:.12,nd:22,cordons:[.8],ao:[.42,.72],creux:0};
 const CH={R:101,y0:-288,y1:-134,e0:.3,e1:.19,seed:27,T:BR,dent:.06,nd:20,cordons:[.3,.9],vg:6,creux:0};
-const HD={R:60,y0:-84,y1:4,e0:.34,e1:.3,seed:35,T:['#20101b','#45222b','#7a3b34','#b25f42','#e39a68','#ffdcb0'],dent:.09,nd:16,cordons:[.32,.8],vg:5,dedans:'#1a0c0a',bordCreux:'rgba(255,200,130,.75)',lueur:['255,196,110',-6,1,.95]};
+const HD={R:60,y0:-84,y1:4,e0:.34,e1:.3,seed:35,T:BR,dent:.09,nd:16,cordons:[.32,.8],vg:5,dedans:'#1a0c0a',bordCreux:'rgba(255,200,130,.75)',lueur:['255,196,110',-6,1,.95]};
 /* dedans de la cloche de tête, vu d'en dessous : la paroi de bronze remonte vers la couronne, seize pans de réflecteur, une lentille d'ambre en gradins sertie de fer, et l'œillet du battant. lit : 0 éteinte, 1 la lumière seule (posée par-dessus) */
 function LAMPE(c,B,lit){const an=(v,k=1,dy=0)=>{const r=cR(B,v)*k;return[0,cY(B,v)+dy,r,r*.285]},el=q=>{c.beginPath();c.ellipse(q[0],q[1],q[2],q[3],0,0,TAU)},pt=(a,q)=>[q[0]+q[2]*cos(a),q[1]+q[3]*sin(a)];
   const A0=an(1),A1=an(.95,.93),A2=an(.90,.86),A3=an(.76,.74,2),L0=[0,-3,31,9.6],n=14;
@@ -157,8 +158,8 @@ const harponP=(c,L)=>{   /* origine à la prise, pointe vers +x */
   for(let i=0;i<6;i++){const x=-70+i*9;tr(c,`M${x} -5.4L${x+6} 5.4`,'#2a1a16',3.4);tr(c,`M${x} -5L${x+5.4} 5`,'#8a7a5e',1.7)}
   c.save();c.translate(-108,0);c.strokeStyle=ENCRE;c.lineWidth=5.4;c.beginPath();c.arc(0,0,9,0,TAU);c.stroke();c.strokeStyle=FE[3];c.lineWidth=4;c.stroke();c.strokeStyle=FE[5];c.lineWidth=1.2;const la=at2(L[1],L[0]);c.beginPath();c.arc(0,0,10,la-.9,la+.9);c.stroke();c.restore();
   vol(c,'M74 -8L104 -6L104 6L74 8Z',FE,L,{ct:3});rivet(c,82,0,2,FE);
-  vol(c,'M150 0L112 -13L100 -6L84 -25L78 -23L90 -4L90 4L78 20L84 23L100 6L112 13Z',['#1a1216','#3a2a2c','#6a4a42','#a57a64','#dcb396','#fff0d8'],L,{m:22,ct:3.2});
-  tr(c,'M147 0L98 0','rgba(20,8,20,.6)',1.8);tr(c,'M147 -.8L98 -1.8','rgba(255,240,216,.7)',1);coulure(c,96,2,9,2.4,'#d8743a',.6)};
+  vol(c,'M150 0L112 -13L100 -6L84 -25L78 -23L90 -4L90 4L78 20L84 23L100 6L112 13Z',BR,L,{m:22,ct:3.2});
+  tr(c,'M147 0L98 0','rgba(20,8,20,.6)',1.8);tr(c,'M147 -.8L98 -1.8','rgba(255,222,188,.4)',1);coulure(c,96,2,9,2.4,'#d8743a',.6)};
 const gantelet=(c,L,T,s)=>{   /* avant-bras : coude en 0, main vers +y */
   c.save();c.scale(s,1);
   vol(c,'M-13 6H13V40H-13Z',FE,L,{ct:3});

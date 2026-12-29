@@ -171,3 +171,7 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - Fin : `RIP.repos` coupe le bras vivant pendant la cuisson de l'épave (c'était l'arc vert au-dessus de la cloche couchée). La crevasse a ses parois de terre en couches ; le toit tombe en deux morceaux.
 - Foudre qui s'éteint : `pt` (29-matiere-foudre.js) la termine en pointe.
 - 29 déc. 2026, chaînes (docs/decisions/2026-12-29-chaines-epaisses.md) : ancre par `chaine` (33-contres-ancien.js), accrochée à la pose dessinée `RIP.MA` ; chaîne dorée par `fil` (37), en `pres:'nu'`.
+
+29 déc. 2026, tentacules attachés et métal unifié, image seule (aucun temps, aucun dégât, aucun point touché changé).
+- Sans-Fond blessée : là où la jupe est arrachée, une couronne de chair porte les bras (`FB.couronne`, `FB.col` par `LB.racine`, 48-p3-meduse.js) ; un bras tranché finit en chair déchirée (`arrache`, `FB.tronc`), jamais en rond coupé net ; `tranche` n'existe plus. La mort (86-cine-fond-mort.js) prend les mêmes pièces. Naissance : fils de bave effilés (`fils`).
+- Un seul cuivre : `BR` et `BL` (35-ancien-corps.js) servent à l'Ancien, au Phare, à l'ancre, au harpon, aux chaînes et aux débris. `vol()` éclaire l'arête d'un seul côté : ne plus poser de fil clair ou menthe tout autour. Une couleur de cuivre écrite en dur = un écart.

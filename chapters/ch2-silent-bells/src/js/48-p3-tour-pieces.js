@@ -14,7 +14,7 @@ function creux(c,R,e,chaud){const h=Math.abs(e)*R;c.fillStyle=BRZ.encre;c.beginP
 function breches(c,R,e,L){for(const[d,w,h]of L){const a=d*RAD,x=R*Math.sin(a),y=e*R*Math.cos(a);c.fillStyle=ENC;c.beginPath();c.moveTo(x-w,y+3);c.lineTo(x-w*.45,y-h*.55);c.lineTo(x-w*.1,y-h*.35);c.lineTo(x+w*.25,y-h);c.lineTo(x+w,y+3);c.closePath();c.fill();c.strokeStyle=LAI.vif;c.lineWidth=1.1;c.beginPath();c.moveTo(x+w*.25,y-h);c.lineTo(x+w*.95,y+1);c.stroke()}}
 /* les trois étages : jupe, taille et buste de l'Ancien, même cloche ébréchée, mêmes coulures */
 const mel=(k)=>A.BR.map((h,i)=>{const p=x=>parseInt(x,16),b=A.BL[i],m=(j)=>Math.round(p(h.substr(j,2))*(1-k)+p(b.substr(j,2))*k).toString(16).padStart(2,'0');return'#'+m(1)+m(3)+m(5)});
-const TIER={t0:{T:mel(.7),R:121,h:66,e:-.055,seed:11,cordons:[.8]},t1:{T:mel(.5),R:119,h:64,e:-.10,seed:19,cordons:[.8]},t2:{T:mel(.25),R:118,h:96,e:-.15,seed:27,cordons:[.3,.9]}};
+const TIER={t0:{T:mel(.32),R:121,h:66,e:-.055,seed:11,cordons:[.8]},t1:{T:mel(.28),R:119,h:64,e:-.10,seed:19,cordons:[.8]},t2:{T:mel(.24),R:118,h:96,e:-.15,seed:27,cordons:[.3,.9]}};
 for(const k in TIER)TIER[k].P=PROF(TIER[k].R,TIER[k].h);
 const cl_=(T,o)=>({R:T.R,y0:-T.h,y1:0,e0:-T.e*1.1,e1:-T.e,seed:T.seed,T:T.T||A.BR,dent:.12,cordons:T.cordons,ao:[.3,.62],dedans:'#0b0f1a',lueur:['47,150,176',0,.8,.4],bordCreux:'rgba(207,131,90,.55)',...o});
 /* pièce entière (en vol), face seule et bouche seule : dans la tour, l'anneau passe entre les deux */
@@ -44,10 +44,10 @@ function tete(c){c.save();c.translate(0,26);c.rotate(.3);for(const n of['teteA',
 /* la couronne forgée qui pose l'anse sur le dôme : ses deux bouts s'arrêtaient en l'air, au-dessus du bronze */
 function couronne(c){c.save();c.lineJoin='round';
   const f=(d,col)=>{c.fillStyle=col;c.fill(new Path2D(d))},B='M-25 -51.6L-23.4 -58Q-22 -62.6 -17 -63.4Q0 -66 17 -63.4Q22 -62.6 23.4 -58L25 -51.6Q12 -55.6 0 -56.2Q-12 -55.6 -25 -51.6Z',b=new Path2D(B);
-  c.strokeStyle='#22101c';c.lineWidth=2;c.stroke(b);c.fillStyle='#7a3a32';c.fill(b);c.save();c.clip(b);
-  f('M-27 -50L-24 -66L-7 -66L-8 -50Z','#b8623f');f('M-22 -50L-19.5 -66L-14 -66L-16 -50Z','#e39a68');f('M8 -50L7 -66L27 -66L27 -50Z','#4c2229');f('M-27 -50Q0 -60.4 27 -50L27 -48L-27 -48Z','rgba(26,10,20,.45)');c.restore();
-  c.lineCap='round';c.lineWidth=1.2;c.strokeStyle='#f0b184';c.stroke(new Path2D('M-22 -59.6Q-20.8 -62 -16.6 -62.6Q-6 -64.2 3 -64.1'));c.strokeStyle='#a4e6d0';c.stroke(new Path2D('M8 -63.7Q19.6 -62.8 21.8 -59.4L23.6 -53.4'));
-  for(const x of[-15,0,15]){c.fillStyle='#22101c';c.beginPath();c.arc(x,-59.4+x*x*.004,2.5,0,TAU);c.fill();c.fillStyle=x>9?'#8a4a3c':'#c9774d';c.beginPath();c.arc(x,-59.6+x*x*.004,1.8,0,TAU);c.fill();c.fillStyle=x>9?'#b9785c':'#ffcf9e';c.beginPath();c.arc(x-.6,-60.2+x*x*.004,.7,0,TAU);c.fill()}
+  c.strokeStyle='#22101c';c.lineWidth=2;c.stroke(b);c.fillStyle=A.BR[2];c.fill(b);c.save();c.clip(b);
+  f('M-27 -50L-24 -66L-7 -66L-8 -50Z',A.BR[3]);f('M-22 -50L-19.5 -66L-14 -66L-16 -50Z',A.BR[4]);f('M8 -50L7 -66L27 -66L27 -50Z','#4c2229');f('M-27 -50Q0 -60.4 27 -50L27 -48L-27 -48Z','rgba(26,10,20,.45)');c.restore();
+  c.lineCap='round';c.lineWidth=1.2;c.strokeStyle=A.BR[5];c.stroke(new Path2D('M-22 -59.6Q-20.8 -62 -16.6 -62.6Q-6 -64.2 3 -64.1'));c.strokeStyle='#a4e6d0';c.stroke(new Path2D('M8 -63.7Q19.6 -62.8 21.8 -59.4L23.6 -53.4'));
+  for(const x of[-15,0,15]){c.fillStyle='#22101c';c.beginPath();c.arc(x,-59.4+x*x*.004,2.5,0,TAU);c.fill();c.fillStyle=x>9?A.BL[3]:A.BR[3];c.beginPath();c.arc(x,-59.6+x*x*.004,1.8,0,TAU);c.fill();c.fillStyle=x>9?A.BL[5]:A.BR[5];c.beginPath();c.arc(x-.6,-60.2+x*x*.004,.7,0,TAU);c.fill()}
   c.restore()}
 /* la cage de verre : fond (verre, colonnes du dos) ; la face vit (colonnes tournantes) */
 /* la brèche du cœur devient la lanterne : ses rouages derrière le verre, ses barreaux autour, sa tôle arrachée en haut et en bas */
