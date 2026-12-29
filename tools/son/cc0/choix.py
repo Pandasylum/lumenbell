@@ -3,7 +3,8 @@
 # 20 déc. soir (cohérence avec l'image) : chaîne = vraie grosse chaîne, grave ; haut fait = un seul coup de cloche (celui du carillon du hub), plus de carillon de 10 s.
 C = {
  'veilleur-blocage':370203,'veilleur-chute':504626,'veilleur-esquive':391448,'veilleur-touche':276600,'charge':558736,'riposte':507466,'grand-elan':523230,'lancer':346373,'impact':841274,'frappe':270588,'atterrit':669714,
- 'pas':390764,'pas-sable':778568,'epee':441666,'cri-entree':476083,'cri-chute':748550,'feu-preparation':186374,
+# cri-chute : découpe validée par Kevin, faite hors cc0.py (voir credits.json) ; ne pas la régénérer
+ 'pas':390764,'pas-sable':778568,'epee':441666,'cri-entree':476083,'cri-chute':618192,'feu-preparation':186374,
  'feu-annonce':260555,'bombe':315826,'plongeon':442773,'tonnerre':234736,'grondement':719551,
  'sourd-profond':539968,'bouclier-brise':721363,'glace':262635,'eclat':541601,'chute-bloc':843547,
  'montee':403003,'accroche':718005,'contre-leger':321477,'decharge':840628,'rayon':260554,'recharge':668375,
