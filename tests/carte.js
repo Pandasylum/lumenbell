@@ -1,5 +1,5 @@
-// Carte des Flèches (site/src/js/08-carte.js), sur site/ : elle s'ouvre seule au Hub à la toute première arrivée (tour I) puis quand une tour vient de s'ouvrir, une fois par tour ; la fête de la tour (lb-hub-lit)
-// attend qu'elle se retire ; un appui passe ; quittée en route, elle se rejoue ; ancienne sauvegarde : rien en retard ; jamais avant une intro. Bouton « Carte » : ouverte et refermée par la flèche, Échap et le retour.
+// Carte des Flèches (site/src/js/08-carte.js), sur site/ : plus d'ouverture à l'arrivée au Hub (29 déc.) ; elle se déplie (bruit de soie) à la première entrée dans CHAQUE tour (le chemin jusqu'à elle), un appui passe, puis la tour s'ouvre ;
+// ancienne sauvegarde (tour déjà commencée) : rien ; la fête de la tour marche sans elle. Bouton « Carte » : ouverte et refermée par la flèche, Échap et le retour.
 // Secrets : site/carte.js ne porte que l'image validée (empreinte) et les six zones, avec la liste exacte des noms (la tour du centre est prêtée par le Hub, une fois montrée). Usage : node tests/carte.js. Sortie attendue : errs []
 const path=require('path'),fs=require('fs'),crypto=require('crypto');const {chromium}=require('playwright');
 const SITE=path.resolve(__dirname,'..','site'),url=r=>'file://'+path.join(SITE,r);
@@ -22,13 +22,19 @@ const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Lac Golau,Gevail,Distaw,Lanv,Cuan,Arg
  const prete=p=>p.waitForFunction(()=>{const c=document.querySelector('#lbCarte canvas');return c&&c.width>300},null,{timeout:20000});
  const arrive=async p=>{await p.waitForSelector('html.lb-ready #gateBtn',{state:'visible'});await p.click('#gateBtn')};
  const hub=async save=>{const p=await page(save);await p.goto(url('index.html'));await arrive(p);return p};
- {const p=await hub();await prete(p);   // toute première arrivée
-  await p.reload();await arrive(p);await prete(p);veut((await etat(p)).carte,'tour I : quittée en route, elle se rejoue');
-  await p.locator('#lbCarte').tap();await p.waitForTimeout(900);let e=await etat(p);veut(!e.carte&&e.vue==='1','tour I : un appui passe '+JSON.stringify(e));
-  await p.reload();await arrive(p);await p.waitForTimeout(2500);veut(!(await etat(p)).carte,'tour I : une seule fois');await p.context().close()}
- for(const save of [{'eb-intro':'1'},{'lb-ch1-intro':'1'},{'lb-ch1-end':'1','lb-hub-lit':'[1]'}]){const p=await hub(save);await p.waitForTimeout(2500);veut(!(await etat(p)).carte,'ancienne sauvegarde sans carte '+JSON.stringify(save));await p.context().close()}
- {const p=await hub({'lb-ch1-intro':'1','lb-ch1-end':'1'});await prete(p);let e=await etat(p);veut(e.du.endsWith(',1')&&!(e.lit||'').includes('1'),'tour II : la carte avant la fête '+JSON.stringify(e));
-  await p.keyboard.press('Escape');await p.waitForTimeout(900);e=await etat(p);veut(!e.carte&&e.lit==='[1]'&&e.du.endsWith(',0'),'tour II : puis la fête '+JSON.stringify(e));await p.context().close()}
+ const entre=async(p,n)=>{await p.locator('.tw[data-n="'+n+'"]').tap();await p.waitForSelector('#hcGo',{state:'visible'});await p.locator('#hcGo').tap()};
+ const ici=p=>p.evaluate(()=>location.pathname.endsWith('index.html')&&!location.search.includes('from'));
+ /* 29 déc. : plus d'ouverture à l'arrivée au Hub, ni toute première fois, ni après une cloche ; la fête de la tour marche sans elle */
+ {const p=await hub();await p.waitForTimeout(2500);veut(!(await etat(p)).carte,'arrivée : rien ne s\'ouvre seul');await p.context().close()}
+ {const p=await hub({'lb-ch1-intro':'1','lb-ch1-end':'1'});await p.waitForTimeout(2500);const e=await etat(p);veut(!e.carte&&e.lit==='[1]','tour II : pas de carte, la fête a lieu '+JSON.stringify(e));await p.context().close()}
+ /* première entrée dans chaque tour : la carte d'abord (chemin jusqu'à elle), un appui passe, puis la tour s'ouvre ; une seule fois par tour */
+ {const p=await hub();await entre(p,1);await prete(p);veut((await etat(p)).carte,'tour I : la carte à la première entrée');
+  await p.waitForTimeout(500);veut(await p.evaluate(()=>!!document.querySelector('#lbCarte.arrivee')&&!location.search.includes('from')),'tour I : la tour n\'est pas encore entrée');
+  await p.locator('#lbCarte').tap();await p.waitForTimeout(900);let e=await etat(p);veut(!e.carte&&e.vue==='1'&&await p.evaluate(()=>localStorage.getItem('lb-ch1-carte-vue')==='1'),'tour I : un appui passe, vue notée '+JSON.stringify(e));
+  await p.waitForURL(/ch1/,{timeout:8000}).catch(()=>veut(0,'tour I : la tour s\'ouvre après la carte'));await p.context().close()}
+ {const p=await hub({'lb-ch1-carte-vue':'1'});await entre(p,1);await p.waitForTimeout(500);veut(!(await etat(p)).carte,'tour I : déjà vue, pas de carte');await p.context().close()}
+ for(const save of [{'eb-intro':'1'},{'lb-ch1-intro':'1'}]){const p=await hub(save);await entre(p,1);await p.waitForTimeout(500);veut(!(await etat(p)).carte,'ancienne sauvegarde : pas de carte '+JSON.stringify(save));await p.context().close()}
+ {const p=await hub({'lb-ch1-intro':'1','lb-ch1-end':'1','lb-ch1-carte':'1','lb-hub-lit':'[1]'});await entre(p,2);await prete(p);veut((await etat(p)).carte,'tour II : la carte à sa première entrée');await p.context().close()}
  {const p=await page();await p.goto(url('ch1/index.html'));await p.waitForTimeout(800);await p.locator('button:has-text("À la loyale")').first().tap();await p.waitForTimeout(700);await p.locator('button:has-text("Phase I"):visible').first().tap();await p.waitForTimeout(900);
   veut(await p.evaluate(()=>!document.getElementById('lbCarte')&&!document.getElementById('cine').hidden),'ch1 : intro directe, pas de carte');await p.context().close()}
  {const p=await hub({'lb-ch1-intro':'1'});await p.waitForTimeout(1500);
@@ -39,6 +45,7 @@ const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Lac Golau,Gevail,Distaw,Lanv,Cuan,Arg
   await p.context().close()}
  /* la couture à l'ouverture de la tour II (la traversée Cuan → phare absente), puis de la tour III (déjà cousue), et au bouton ensuite */
  {const cousu=p=>p.waitForFunction(()=>{const b=document.getElementById('lbCarte');return b&&b.dataset.cousu!==undefined&&{v:b.dataset.cousu}},null,{timeout:20000}).then(h=>h.jsonValue()).then(o=>o.v);
-  for(const [save,deja] of [[{'lb-ch1-intro':'1','lb-ch1-end':'1'},'1'],[{'lb-ch1-intro':'1','lb-ch1-end':'1','lb-ch2-end':'1','lb-ch1-carte':'1'},'1,2,2s']]){const p=await hub(save);let c=await cousu(p);veut(c===deja,'ouverture : déjà cousu '+c+' au lieu de '+deja);
-   await p.keyboard.press('Escape');await p.waitForTimeout(900);await p.locator('#mapBtn').tap();c=await cousu(p);veut(c===deja,'bouton : déjà cousu '+c+' au lieu de '+deja);await p.context().close()}}
+  for(const [save,deja,n] of [[{'lb-ch1-intro':'1','lb-ch1-end':'1'},'1',2],[{'lb-ch1-intro':'1','lb-ch1-end':'1','lb-ch2-end':'1','lb-ch1-carte':'1'},'1,2,2s',3]]){
+   let p=await hub(save);await entre(p,n);let c=await cousu(p);veut(c===deja,'entrée : déjà cousu '+c+' au lieu de '+deja);await p.context().close();
+   p=await hub(save);await p.waitForTimeout(800);await p.locator('#mapBtn').tap();c=await cousu(p);veut(c===deja,'bouton : déjà cousu '+c+' au lieu de '+deja);await p.context().close()}}
  await br.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

@@ -764,3 +764,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre II : la Sans-Fond et le Phare sont redessinés pièce par pièce, avec de vraies déchirures ; l'ancre et le harpon de l'Ancien passent en cuivre.
 - La Sentinelle tient toujours la même épée, à deux mains, en garde à la hanche ; ses épaulières suivent ses bras et la glace pousse sur la lame.
 - Démo CrazyGames : après 4 minutes de jeu, une pub peut passer après une défaite ou entre deux phases, jamais pendant un combat ; sur téléphone, pas de bouton d'achat.
+- 29 déc. : la carte ne s'ouvre plus seule en arrivant au Hub ; elle se déplie avec un bruit de soie à chaque ouverture (bouton compris) et s'ouvre d'elle-même à la première entrée dans chaque tour, avec le chemin jusqu'à elle.

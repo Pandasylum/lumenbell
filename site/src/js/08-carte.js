@@ -54,12 +54,14 @@ const peinte7=src=>{const W=src.width,H=src.height,e=toileDe(W,H),g=e.getContext
  filet([[234,594],[218,720],[192,860],[172,960]],3.8,1);filet([[350,594],[372,720],[396,860],[420,960]],3,1);filet([[250,640],[236,860],[216,990]],2.4,1,.7);filet([[338,640],[354,860],[372,990]],2.2,1,.6);
  /* le pied se fond dans la mer de nuages */g.globalCompositeOperation='destination-out';const f=g.createLinearGradient(0,880,0,1060);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'#000');g.fillStyle=f;g.fillRect(0,880,579,340);return e};
 /* o = {n : la zone atteinte, arrivee : à l'arrivée au Hub (sans bouton, un appui passe), sept : la tour du centre {img, ax, ay, k : échelle, pts, centre, debout}, onPart : dès que la carte commence à se retirer, racine : '' au Hub, '../' dans un chapitre, onFin : à la fin de l'ouverture ou d'un appui, onFerme} ; rend {ferme, passe} */
+const SON_VOL=1.6;   /* niveau du bruit de soie (bus effets) : mesuré face à la musique du Hub × 0,42 */
 function ouvre(o){
  if(cur)return cur;style();const n=Math.max(1,Math.min(o.sept?MAX:MAX-1,o.n||1)),box=document.createElement('div');box.id='lbCarte';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
  const cv=document.createElement('canvas');box.appendChild(cv);let btn=null,sc=null,mort=false;const lang=()=>{const t=LB._('Map','Carte');box.setAttribute('aria-label',t);if(btn){btn.setAttribute('aria-label',LB._('Back','Retour'))}if(sc)sc.langue(LB.lang.cur)};
  const joue=!!o.arrivee;
  if(!joue){btn=document.createElement('button');btn.type='button';btn.className='tpill mbtn';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';btn.addEventListener('click',()=>self.ferme());box.appendChild(btn)}
  if(joue)box.className='arrivee';document.body.appendChild(box);lang();
+ if(LB.audio&&LB.audio.has&&LB.audio.has('carte'))try{LB.audio.play('carte',{vol:SON_VOL})}catch(e){}   /* le bruit de la soie qui se déplie, à chaque ouverture (29 déc.) */
  const taille=()=>{if(sc)sc.retaille()};addEventListener('resize',taille);
  let part=false;const fin=vu=>{if(mort||part)return;const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   /* vu : false seulement si carte.js manque */
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   /* vu : false seulement si carte.js manque */

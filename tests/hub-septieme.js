@@ -31,7 +31,7 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
   {const {pg,ctx}=await ouvre('avant',{...FINI(5),'lb-hub-lit':'[1,2,3,4,5]'});await pg.waitForTimeout(1500);const e=await etat(pg);
     ok(e.t==='done done done done done play closed'&&!e.on&&e.cache&&!e.nom&&e.tours==='6'&&e.reste==='1','avant : '+JSON.stringify(e));
     const f=await pg.evaluate(()=>{const F=__h.LB.feats,s={got:{},n:{}};for(const f of __h.LB.FEATS)if(!/^7-|^L-allbells|^V-chimes/.test(f.id))s.got[f.id]=f.tiers?f.tiers.length:1;localStorage.setItem('lb-feats',JSON.stringify(s));F.tours(6,true);const a=!!F.state().got['L-allbells'];__h.open(7);return{a,sept:F.liste().some(f=>String(f.grp)==='7'),carte:__h.carte()}});
-    ok(await pg.evaluate(()=>localStorage.getItem('lb-ch7-carte-du')===null),'avant : la carte du VII est due');ok(!f.a&&!f.sept&&!f.carte,'avant : la dernière cloche sonne trop tôt, ou un haut fait du VII se voit '+JSON.stringify(f));await ctx.close()}
+    ok(!f.a&&!f.sept&&!f.carte,'avant : la dernière cloche sonne trop tôt, ou un haut fait du VII se voit '+JSON.stringify(f));await ctx.close()}
 
   // 3. sauvegarde neuve
   {const tag='neuve',{pg,ctx}=await ouvre(tag,{...FINI(6),'lb-hub-lit':'[1,2,3,4,5]'},{q:'?back=6'});await scene(pg,tag);
@@ -42,9 +42,8 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
     ok(r.son.filter(s=>s[0]==='lampe-eteinte').length===6&&r.son.filter(s=>s[0]==='sourd-profond').length===3&&r.son.filter(s=>s[0]==='cloche'&&s[1]===.53).length>=2,tag+' : compte des sons '+JSON.stringify(r.son));
     ok((await etat(pg)).vu===null,tag+' : vue avant la fin');await pg.reload();await scene(pg,tag+' coupée');
     r=await pg.evaluate(()=>{const o={frais:__h.RV.frais,t:__h.RV.t};__h.pas(30);__h.peint();__h.peint();return o});ok(!r.frais&&r.t>2,tag+' coupée : la VI est fêtée deux fois '+JSON.stringify(r));
-    // la tour sortie : sa carte s'ouvre seule, peinte avec elle ; un appui la passe
-    await pg.waitForFunction(()=>{const c=document.querySelector('#lbCarte.pret canvas');return c&&c.width>300},null,{timeout:20000}).catch(()=>ok(0,tag+' : la carte du VII ne vient pas'));await pg.waitForTimeout(600);await pg.keyboard.press('Escape');await pg.waitForTimeout(900);
-    ok(await pg.evaluate(()=>!document.getElementById('lbCarte')&&localStorage.getItem('lb-ch7-carte-du')==='0'),tag+' : la carte du VII ne passe pas');
+    // la tour sortie : plus de carte à l'arrivée (29 déc.), la cloche seule
+    await pg.waitForTimeout(2500);ok(await pg.evaluate(()=>!document.getElementById('lbCarte')),tag+' : la carte du VII ne s\'ouvre pas seule');
     let e=await etat(pg);ok(e.t===SIX+'play'&&!e.on&&e.out&&e.vu==='1'&&e.tours==='7'&&e.reste==='0'&&!e.cache&&e.nom==='Chapitre VII · The First Bell'&&!e.r7,tag+' : après '+JSON.stringify(e));
     ok(await pg.evaluate(()=>!document.getElementById('figwrap').inert&&document.activeElement.dataset.n==='7'&&document.getElementById('r7pass').hidden),tag+' : le hub ne reprend pas la main');
     await pg.reload();await pg.waitForTimeout(1500);e=await etat(pg);ok(await pg.evaluate(()=>!document.getElementById('lbCarte')),tag+' : carte du VII rejouée');ok(!e.on&&e.out&&e.t===SIX+'play',tag+' : rejouée au rechargement '+JSON.stringify(e));await ctx.close()}

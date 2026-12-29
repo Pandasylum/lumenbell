@@ -59,7 +59,6 @@ const HUB_T={
   sept:{aff:.555,tel:.42,droit:.5,h:372,w:86,baie:268},   // VII, au centre : hauteur (part de la hauteur de l'écran, affiche ou non ; droit : part de la largeur, au plus), dessin de h × w unités, hauteur de sa cloche
   pulse:3.4,                                 // « à jouer » : période de la pulsation de la baie (s)
   beat:1.6,coreZ:26,                         // VII : période du battement (s) ; côté de sa zone (× u, px ; 12 px au moins), que la carte évite
-  carte:{delai:.5,apres:.6,revoit:.5},       // carte d'arrivée : attente à l'arrivée, après la sortie de la VII, puis nouvel essai tant qu'un autre écran est ouvert (s)
   light:{dur:1.6,delay:.7,gap:.6},           // tour fêtée à l'arrivée : durée du fondu, délai après l'arrivée, écart entre deux tours (s)
   swing:{dur:2.5,amp:.25,speed:5},           // cloche qui sonne : durée du balancement (s), amplitude (rad), vitesse (rad/s)
   motes:{n:22,speed:[8,14],sway:8,a:[.12,.3]},   // particules qui montent : nombre, vitesse (px/s, mini + aléa), balancement (px), opacité
@@ -381,12 +380,11 @@ function chime(n,delay,fresh){bell(n,delay);const b=tw[n],at=performance.now()/1
 function feastStates(){const lit=readLit();return states(n=>lit.includes(n))}
 function celebrate(){const now=states(),before=feastStates(),fresh=doneOf(now).filter(n=>before[n]!=='done'),id=++feast;
   if(now[6]==='done'&&septDue()){LB.store.set(LIT,JSON.stringify(doneOf(now)));apply(now);RV.jouer(fresh.includes(6));return}
-  carteDoit(fresh);
-  if(!fresh.length){LB.store.set(LIT,JSON.stringify(doneOf(now)));apply(now);carteArrivee(HUB_T.carte.delai);return}
+  if(!fresh.length){LB.store.set(LIT,JSON.stringify(doneOf(now)));apply(now);return}
   /* le délai part après la première image : préparer les calques peut prendre plus longtemps que lui sur un petit appareil */
   const fete=()=>{if(id!==feast||leaving)return;LB.store.set(LIT,JSON.stringify(doneOf(now)));fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)};
   apply(before);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id!==feast||leaving)return;
-    if(carteDue())carteArrivee(HUB_T.carte.delai,fete);else setTimeout(fete,HUB_T.light.delay*1000)}))}
+    setTimeout(fete,HUB_T.light.delay*1000)}))}
 /* ---------- carte ---------- */
 const sonnees=new Set();   // tours que le joueur a fait sonner pendant cette visite du hub : les sept, « Carillon de nuit »
 /* hauts faits d'un chapitre : seulement sa tour ouverte. Ceux de la VII attendent la révélation (rien ne la trahit avant) ; une fois montrés, ils restent, même la progression effacée. 2e argument : une tour reste à venir, la dernière cloche attend */
@@ -401,7 +399,11 @@ function open(n,quiet){if(RV.on)return;const s=shown[n],c=CH(n);if(!c||s==='clos
   if(!quiet)try{(c.soon?hc:$('hcGo')).focus({preventScroll:true})}catch(e){}}
 function close(focus){if(!card)return;const n=card;card=0;tw[n].classList.remove('sel');$('hcard').hidden=true;if(focus)try{tw[n].focus({preventScroll:true})}catch(e){}}
 /* Entrer : cloche et souffle, l'ambiance s'éteint, le chapitre s'ouvre après HUB_T.snd.leave s (une seule fois) */
-function enter(){const c=CH(card);if(!c||c.soon||leaving)return;leaving=true;$('hcGo').disabled=true;
+function enter(){const c=CH(card);if(!c||c.soon||leaving)return;
+  if(carteAVoir(card)&&!carteVue){const n=card;$('hcGo').disabled=true;try{document.activeElement.blur()}catch(e){}   /* la carte d'abord, puis la tour */
+    return montreCarte({n,arrivee:true,onFin(){LB.store.set(CARTE_VUE(n),'1');LB.store.set('lb-ch1-carte','1');open(n,true);enterTour()}})}
+  enterTour()}
+function enterTour(){const c=CH(card);if(!c||c.soon||leaving)return;leaving=true;$('hcGo').disabled=true;
   bell(card,0,S.enter);soon(()=>{if(!LB.audio.has('souffle'))return false;const ctx=LB.audio.ctx;if(ctx)LB.audio.play('souffle',{vol:S.breath.vol,when:ctx.currentTime+S.breath.delay});return true});
   amb.stop();vfxEnter(card);setTimeout(()=>{location.href=c.path+'?from='+LB.HUB.from},S.leave*1000)}
 /* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
@@ -558,25 +560,19 @@ function finTextes(){if(TOURS<7||!$('fins'))return;const V=FIN7.v?FIN7.vues():[]
   for(const b of $('finMenu').children){const on=b.dataset.v===FIN7.v;b.textContent=tx(FIN_N[b.dataset.v]);b.hidden=!V.includes(b.dataset.v);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-selected',String(on))}}
 function fins(on,dehors){if(on===finOpen)return;finOpen=on;if(on)close(false);$('finMenu').hidden=!on;$('finBtn').setAttribute('aria-expanded',String(on));
   if(!dehors)try{(on?$('finMenu').querySelector('[aria-pressed=true]'):$('finBtn')).focus({preventScroll:true})}catch(e){}}
-/* carte des Flèches (LB.carte, 08-carte.js) : la brume ouverte jusqu'à la dernière tour ouverte ; le retour Android la referme. Elle s'ouvre seule à l'arrivée quand une tour vient de s'ouvrir (la première :
-   à la toute première arrivée), une fois par tour : dette lb-chN-carte-du, effacée à la fin ou au passage ; quittée en route, elle se rejoue. La fête de la tour (cloche, lumière, étincelles) attend qu'elle se retire.
-   Elle attend aussi que rien d'autre ne soit ouvert. */
-let carteVue=null,carteT=0,carteSuite=null;
+/* carte des Flèches (LB.carte, 08-carte.js) : la brume ouverte jusqu'à la dernière tour ouverte ; le retour Android la referme. Plus d'ouverture à l'arrivée au Hub (29 déc.) :
+   elle se déplie (bruit de soie) au bouton « Carte », et seule, à la première entrée dans une tour (CARTE_ENTREE), puis le chapitre s'ouvre. Quittée en route : elle se rejoue.
+   Une tour déjà commencée (ancienne sauvegarde) ne la rejoue pas. */
+let carteVue=null;
 const atteinte=()=>{const st=states();let z=1;for(let n=2;n<=LB.carte.MAX;n++)if(st[n]==='play'||st[n]==='done')z=n;return z};
-const CARTE_DU=n=>'lb-ch'+n+'-carte-du',lu=k=>LB.store.get(k,'0')==='1';
+const lu=k=>LB.store.get(k,'0')==='1';
 const sansCarte=()=>!HUB_CARTE||!!window.LB_SANS_CARTE;   /* LB_SANS_CARTE : les tests du Hub, la carte a le sien (tests/carte.js) */
-function carteDue(){if(sansCarte())return 0;for(let n=LB.carte.MAX;n>0;n--)if(lu(CARTE_DU(n)))return n;return 0}
-/* dettes : la tour I tant qu'on n'a rien commencé (ancienne sauvegarde : rien), la tour n + 1 quand la fête de n l'ouvre, sauf chapitre déjà commencé */
-function carteDoit(fresh){if(sansCarte())return;const st=states(),neuve=z=>!lu('lb-ch'+z+'-intro')&&st[z]==='play';
-  if(!lu('lb-ch1-carte')&&!lu('eb-intro')&&neuve(1))LB.store.set(CARTE_DU(1),'1');
-  for(const n of fresh)if(n+1<LB.carte.MAX&&neuve(n+1))LB.store.set(CARTE_DU(n+1),'1')}
-const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||resetOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
-function suite(){const f=carteSuite;carteSuite=null;if(f)f()}
-/* f : la fête, lancée quand la carte se retire (ou tout de suite s'il n'y en a pas) */
-function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carteDue())return suite();LB.carte.precharge('').catch(()=>{});carteT=setTimeout(()=>{if(carteVue||leaving)return;if(!carteDue())return suite();if(occupe())return carteArrivee(HUB_T.carte.revoit,carteSuite);
-  const n=carteDue();try{document.activeElement.blur()}catch(e){}montreCarte({n,arrivee:true,onPart:suite,onFin(){LB.store.set('lb-ch1-carte','1');for(let z=1;z<=n;z++)LB.store.set(CARTE_DU(z),'0');suite()}})},delai*1000)}
-/* la septième tour vient de sortir des nuages (09-hub-septieme.js) : sa carte, puis sa cloche */
-function carteSeptieme(){if(sansCarte())return chime(7,0);LB.store.set(CARTE_DU(7),'1');carteArrivee(HUB_T.carte.apres,()=>chime(7,0))}
+/* CARTE_ENTREE : 'tour' = à la première entrée dans CHAQUE tour (le chemin jusqu'à elle) ; 'jeu' = une seule fois, à la première tour */
+const CARTE_ENTREE='tour',CARTE_VUE=n=>'lb-ch'+n+'-carte-vue';
+const dejaCommence=n=>lu('lb-ch'+n+'-intro')||(n===1&&(lu('eb-intro')||lu('lb-ch1-carte')));
+function carteAVoir(n){if(sansCarte()||n>LB.carte.MAX)return false;if(CARTE_ENTREE==='jeu'){for(let z=1;z<=LB.carte.MAX;z++)if(lu(CARTE_VUE(z)))return false;return n===1&&!dejaCommence(1)}
+  return !lu(CARTE_VUE(n))&&!dejaCommence(n)}
+function carteSeptieme(){chime(7,0)}   /* la VII sort des nuages : sa cloche, la carte se rouvre au bouton ou à la première entrée */
 function carte(){if(carteVue||leaving)return;close(false);settings(false);tuto(false);feats(false);fins(false,true);montreCarte({n:atteinte()})}
 function montreCarte(o){if(LB.feats&&LB.feats.carte)LB.feats.carte(o.n);try{history.pushState({carte:1},'')}catch(e){}
   carteVue=LB.carte.ouvre({...o,sept:o.n===7?HB.carte7():null,racine:'',onFerme(){carteVue=null;try{if(history.state&&history.state.carte)history.back()}catch(e){}try{(o.arrivee?tw[home()]:$('mapBtn')).focus({preventScroll:true})}catch(e){}}})}
