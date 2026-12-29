@@ -75,7 +75,7 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([40,-104]),6,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>moitie(c,corps,1));dans(()=>moitie(c,corps,0));
   /* une épaule et son bras, dans l'ordre où ils se cachent : l'épaulière coiffe le haut du bras, qui sort par son bord ; replié, l'avant-bras revient devant elle */
   const cou=(s,p,P0,far,kS)=>{const S0=R(p),E0=plie(S0,P0,UA,FA,cote(s,far?leve(S0,P0):0)).E,P=poignet(E0,P0,serre(E0,P0,kS)),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
-    os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
+    /* l'aisselle : la maille passe sous la tôle du bras */c.save();c.translate(S[0]+s*3,S[1]+7);c.scale(1.15,1.2);c.drawImage(L.mail,-22,-22,44,44);c.restore();os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
     if(far||bl<2){c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>coiffe(c,p,a,s,()=>c.drawImage(Q[(far?'epl':'ep')+(nu?'n':'')],far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()}
     if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}return E};
   const el=cou(1,SHF,Hf,1,fF);

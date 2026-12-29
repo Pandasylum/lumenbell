@@ -48,7 +48,7 @@ const bitN=(w,h,x,y,L,fn,s)=>LB.cacheLayer(w,h,c=>{c.translate(w/2-x,h/2-y);brut
 /* L1, L2 : les pièces de chaque état ; cuites entre deux figures, peu avant de servir (cuisineP2) */
 const L1={buste1:()=>busteN(1),
   c1:()=>casqueN(1),
-  p1:()=>bitN(92,66,-2,-58,[[-38,-40],[-29,-42],[-20,-36],[-12,-46],[-3,-40],[6,-52],[14,-48],[23,-62],[34,-62],[24,-74],[4,-82],[-18,-80],[-34,-62]],heaume,0),
+  /* la couronne, arrachée d'un bloc ; ses cristaux ont cassé court */p1:()=>LB.cacheLayer(124,102,c=>{c.translate(62,125);heaume(c);c.globalCompositeOperation='destination-out';pol(c,[...BRK1,[80,-62],[80,60],[-80,60],[-80,-33]],'#000');pol(c,[[-80,-104],[-34,-106],[-28,-112],[-20,-104],[-12,-114],[-2,-103],[5,-120],[12,-107],[19,-113],[28,-104],[34,-109],[80,-102],[80,-260],[-80,-260]],'#000');c.globalCompositeOperation='source-atop';traj(c,BRK1);c.strokeStyle='rgba(2,8,23,.8)';c.lineWidth=7;c.stroke();traj(c,BRK1);c.strokeStyle=T('acier',.46);c.lineWidth=3.6;c.stroke();arete(c,BRK1);c.fillStyle='rgba(6,16,46,.34)';c.fillRect(-80,-140,160,160)},{k:kB()}),
   p3:()=>bitN(76,60,-54,-132,[[-86,-150],[-60,-146],[-22,-150],[-20,-128],[-32,-119],[-44,-126],[-54,-112],[-72,-118],[-82,-132]],torse,4),
   p6:()=>LB.cacheLayer(40,60,c=>{c.translate(18,52);cristal(c,0,0,.08,46,9,.02)},{k:kB()})},
  L2={buste2:()=>busteN(2),
@@ -66,7 +66,7 @@ const tas=n=>()=>{const [x,y,w,h]=CT[n];return LB.cacheLayer(w,h,c=>{c.translate
 L1.tas1=tas(1);L2.tas2=tas(2);
 const ombreSol=(c,x,y,rx,k)=>{c.save();c.globalAlpha*=k;c.translate(x,y);c.scale(1,.17);const g=c.createRadialGradient(0,0,rx*.3,0,0,rx);g.addColorStop(0,'rgba(2,8,23,.72)');g.addColorStop(.6,'rgba(2,8,23,.42)');g.addColorStop(1,'rgba(2,8,23,0)');c.fillStyle=g;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()},poseTas=(c,n,u)=>{const k=ez(cl((u-.75)/.45)),t=CT[n];if(k<=0)return;c.save();c.translate(SX+t[0],GY+t[1]);const y=-t[1]+14;c.translate(0,y*(1-k));c.scale(1,k);c.drawImage(Q['tas'+n],0,0,t[2],t[3]);c.restore()};
 const im=(c,k,w,h)=>c.drawImage(Q[k],-w/2,-h/2,w,h),JET=[null,
-  [[c=>im(c,'p1',92,66),-14,-336,-150,-330,-9,0,2.7+TAU,0],[c=>im(c,'p3',76,60),-54,-134,-190,-250,-9,0,-2.9,.05],[c=>im(c,'p6',40,60),-88,-300,-230,-260,-8,-.6,-1.7-TAU,.02],[c=>im(c,'p6',34,50),-60,-310,150,-330,-7,-.3,1.6+TAU,.04]],
+  [[c=>im(c,'p1',115,95),-14,-344,-150,-330,-30,0,1.28+TAU,0],[c=>im(c,'p3',76,60),-54,-134,-190,-250,-9,0,-2.9,.05],[c=>im(c,'p6',40,60),-88,-300,-230,-260,-8,-.6,-1.7-TAU,.02],[c=>im(c,'p6',34,50),-60,-310,150,-330,-7,-.3,1.6+TAU,.04]],
   [[c=>im(c,'p4',96,110),-44,-232,-240,-300,-16,0,-1.8,.02],[c=>im(c,'p2',60,84),-34,-300,-140,-420,-11,0,-1.7-TAU,0],[c=>im(c,'p5',76,70),-58,-88,-250,-220,-10,0,2.9,.07],[c=>im(c,'p6',34,50),-20,-250,130,-300,-7,.4,1.7,.05]]];
 /* u1, u2 : temps depuis chaque choc ; les morceaux volent, retombent et restent au sol */
 function vole(c,bl,u1,u2){if(!bl)return;ombreSol(c,SX-212,GY+4,130,cl((u1-.5)/.3));JET[1].forEach(p=>piece(c,p,u1));if(bl>1)JET[2].forEach(p=>piece(c,p,u2));poseTas(c,1,u1);const u=bl>1?u2:u1;if(u<0||u>1.3)return;
@@ -80,7 +80,7 @@ function plie(bl){if(!bl){R=PQ[0];return}const G=S.g,u=gt-(bl>1?G.tB:G.tS),dt=Ma
 const tetiere=(c,bl)=>{c.translate(0,-5);c.scale(.93,.93);c.drawImage(bl?Q['c'+bl]:Q.entier,-HM.ox,-HM.oy,HM.w,HM.h)};
 /* l'épaule nue : la maille, le bord arraché */
 const epaule=c=>{mailles(c,P2('M-90 -246Q-92 -268 -70 -272Q-48 -268 -50 -240Q-60 -226 -78 -230Z'),[-92,-274,46,50],.34);brise(c,[[-90,-248],[-82,-262],[-70,-258],[-60,-268],[-50,-256]],T('acier',.54),2)};
-const proche=bl=>bl>1?{upper:Q.u2,fore:Q.pres.fore,cou:Q.pres.cou,fist:Q.pres.fist,man:Q.pres.man}:Q.pres;
+const proche=bl=>bl>1?{upper:Q.u2,fore:Q.pres.fore,cou:Q.pres.cou,mail:Q.pres.mail,fist:Q.pres.fist,man:Q.pres.man}:Q.pres;
 /* rend les pièces qui ne servent plus : à un nouveau combat celles des blessures, puis celles d'avant chaque blessure */
 const allege=bl=>{if(!bl)Object.keys({...L1,...L2}).forEach(jette);if(bl>0)['buste','entier'].forEach(jette);if(bl>1)['buste1','c1','gel','ep','epn'].forEach(jette)};
 [L1,L2].forEach(range);
