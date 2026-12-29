@@ -240,7 +240,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const D=await pg.evaluate(()=>({open:!document.getElementById('hreset').hidden,set:document.getElementById('hset').hidden,foc:document.activeElement.id,steam:document.getElementById('hrSteam').hidden,
     t:[...document.querySelectorAll('#hreset h2,#hreset button')].map(e=>e.innerText.replace(/\s+/g,' ').trim())}));
   check(D.open&&D.set&&D.foc==='hrNo'&&D.steam,tag+' : le choix s\'ouvre, Annuler a le focus, pas de phrase Steam '+JSON.stringify(D));
-  check(JSON.stringify(D.t)===JSON.stringify(['Réinitialiser le jeu ?','Garder mes hauts faits Maintenir pour effacer','Tout effacer Maintenir pour effacer','Annuler']),tag+' : textes FR '+JSON.stringify(D.t));
+  check(JSON.stringify(D.t)===JSON.stringify(['Réinitialiser le jeu ?','Garder mes hauts faits Maintenir pour effacer le reste','Tout effacer Maintenir pour effacer','Annuler']),tag+' : textes FR '+JSON.stringify(D.t));
   check(Object.keys(await ks()).length===n0,tag+' : ouvrir le choix n\'efface rien');
   await pg.keyboard.press('Enter');await pg.waitForTimeout(150);check(await pg.evaluate(()=>document.getElementById('hreset').hidden)&&Object.keys(await ks()).length===n0,tag+' : Entree sur Annuler : ferme, rien d\'efface');
   await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.click('#hs-reset');await pg.waitForTimeout(100);await pg.keyboard.press('Escape');await pg.waitForTimeout(100);

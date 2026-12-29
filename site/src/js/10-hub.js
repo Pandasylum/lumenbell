@@ -458,7 +458,8 @@ function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('
 function hold(b,S){let t0=0,raf=0,on=false;const p=v=>b.style.setProperty('--p',v.toFixed(3));
   const stop=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);b.classList.remove('on');p(0)};
   const tick=()=>{if(!on)return;const k=Math.min(1,(performance.now()-t0)/(S.hold*1000));p(k);if(k>=1){stop();S.run();return}raf=requestAnimationFrame(tick)};
-  const go=()=>{if(on)return;on=true;t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(tick)};
+  const go=()=>{if(on)return;on=true;const g=b.querySelector('.gauge');if(g)g.style.clipPath=getComputedStyle(b,'::before').clipPath;   /* le remplissage suit la découpe de la plaque */
+    t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(tick)};
   b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}go()});
   for(const ev of ['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(ev,stop);
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)go()}});
@@ -533,7 +534,7 @@ function resetTexts(){if(!$('hreset'))return;
   $('hrText').textContent=LB._('Chapters, lessons and endings seen will be erased.','Les chapitres, les leçons et les fins vues seront effacés.');
   $('hrSteam').hidden=!HUB_T.reset.steam;$('hrSteam').textContent=LB._('Achievements already unlocked on Steam stay on your Steam account.','Les hauts faits déjà validés par Steam restent sur ton compte Steam.');
   const hold=LB._('Hold to erase','Maintenir pour effacer');
-  $('hrKeep').querySelector('b').textContent=LB._('Keep my achievements','Garder mes hauts faits');$('hrKeep').querySelector('small').textContent=hold;
+  $('hrKeep').querySelector('b').textContent=LB._('Keep my achievements','Garder mes hauts faits');$('hrKeep').querySelector('small').textContent=LB._('Hold to erase the rest','Maintenir pour effacer le reste');
   $('hrAll').querySelector('b').textContent=LB._('Erase everything','Tout effacer');$('hrAll').querySelector('small').textContent=hold;
   $('hrNo').textContent=LB._('Cancel','Annuler')}
 function resetOuvre(on){if(on===resetOpen)return;resetOpen=on;$('hreset').hidden=!on;

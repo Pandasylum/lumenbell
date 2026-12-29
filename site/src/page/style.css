@@ -94,8 +94,13 @@ html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="t
 #hquit .hsbox{width:min(420px,100%);text-align:center}   /* « Quitter le jeu ? » (version PC) */
 #hquit h2{padding:0}
 #hreset .hrb{display:grid;gap:10px;padding:6px 0}
-#hreset p{margin:0 0 6px;text-align:center;font-family:var(--font-body);color:var(--muted)}
+#hreset p{margin:0 0 6px;text-align:left;font-family:var(--font-body);color:var(--muted)}
 #hreset .hshold{margin-top:0}
+#hreset #hrKeep{--lis:color-mix(in srgb,var(--fg) 55%,var(--night));color:var(--fg);--gaugeRgb:96,120,190}   /* ne rougit pas : seul « Tout effacer » est en alerte */
+#hreset #hrAll{--gaugeRgb:var(--warnRgb)}
+#hreset .hshold:is(:hover,:focus-visible,.on,.lb-pad) small{color:var(--ink);opacity:1}   /* plaque claire pendant l'appui : texte sombre */
+#hreset .hshold .gauge{background:rgba(var(--gaugeRgb),.55)}
+#hreset #hrAll .gauge{background:rgba(214,64,74,.6)}
 #hquit .hqb{display:flex;justify-content:center;gap:14px;padding:4px 0}
 #hquit .btn{min-width:84px}
 html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
