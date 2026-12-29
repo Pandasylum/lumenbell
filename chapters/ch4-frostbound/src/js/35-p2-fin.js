@@ -69,12 +69,12 @@ function dessine(c,e,T){const S=etat(e),J={...Q.jambes,...Q.jambes2};c.save();c.
   /* bras du fond, épaulière du fond */
   const coude=(sh,H)=>plie(sh,H,UA,FA),membres=(L,t0,sh,H,la,vs)=>{if(e<t0)return;const Z=etat(t0),s=Z.R(sh),h=H(Z),{E}=coude(s,h);lache(c,e,t0+.05,[(s[0]+E[0])/2,(s[1]+E[1])/2,Math.atan2(E[1]-s[1],E[0]-s[0])],vs[0],-20,-11,vs[1],x=>haut(L)(x));lache(c,e,t0,[(h[0]+E[0])/2,(h[1]+E[1])/2,Math.atan2(h[1]-E[1],h[0]-E[0])],vs[2],-10,-9,vs[3],x=>bas(L)(x))};
   const epau=el=>{const t0=TF2.epl;if(e<t0){const s=S.R(SHF),g=e>t0-.28?(1-Math.cos(S1(e,t0-.28,.28)*Math.PI/2))*.5:0;dans(()=>autour(c,SHF,suitBras(el,s,S.r,1)+g,()=>c.drawImage(Q.epl,PB.xl,PB.y,PB.w,PB.h)))}else{const Z=etat(t0),s=Z.R(SHF);lache(c,e,t0,[s[0],s[1],Z.r+suitBras(coude(s,Z.hl).E,s,Z.r,1)+.5],150,-70,-19,1.2,x=>paul(x,'epl',44))}};
-  let el;if(e<TF2.brasl){const s=S.R(SHF);el=brasA(c,Q.loin,s,S.hl);if(e>1.5)poing(c,Q.loin,S.hl,S.la,el)}else membres('loin',TF2.brasl,SHF,Z=>Z.hl,0,[70,.2,120,2.9]);
+  let el;if(e<TF2.brasl){const s=S.R(SHF);el=brasA(c,Q.loin,s,S.hl,null,S.la);if(e>1.5)poing(c,Q.loin,S.hl,S.la,el)}else membres('loin',TF2.brasl,SHF,Z=>Z.hl,0,[70,.2,120,2.9]);
   epau(el);
   if(e<TF2.heaume){c.save();c.translate(S.n[0],S.n[1]);c.rotate(S.c);PL4.tetiere(c,2);c.restore()}
   if(e<TF2.bras)dans(()=>PL4.epaule(c));
   /* bras de devant : il lâche la fusée */
-  chaines(c,e,S,1);let ep;if(e<TF2.bras)ep=e>COU_T[0]&&e<COU_T[1]?brasPres(c,e,S):brasA(c,PL4.proche(2),S.R(SHN),S.H);else membres('pres',TF2.bras,SHN,Z=>Z.H,0,[-24,.12,-66,2.95]);
+  chaines(c,e,S,1);let ep;if(e<TF2.bras)ep=e>COU_T[0]&&e<COU_T[1]?brasPres(c,e,S):brasA(c,PL4.proche(2),S.R(SHN),S.H,null,S.A);else membres('pres',TF2.bras,SHN,Z=>Z.H,0,[-24,.12,-66,2.95]);
   const lg0=(-3-S.H[1])/Math.sin(S.A),px=S.H[0]+Math.cos(S.A)*lg0;
   /* l'épée, plantée dans la dalle : elle reste debout */
   const lame=haut=>{const vib=am(e,TF2.plante,.03,38,7)+am(e,TF2.bras,.025,26,4);c.save();c.beginPath();if(haut)c.rect(-600,-700,1200,700+S.H[1]+25);else c.rect(-600,-700,1200,699);c.clip();c.translate(px,-3);c.rotate(vib);c.translate(-px,3);c.translate(S.H[0],S.H[1]);c.rotate(S.A);poseEpee(c,S.A);c.restore()};lame(0);

@@ -74,15 +74,15 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   va=(a,b,k)=>k?[lp(a[0],b[0],k),lp(a[1],b[1],k)]:a,Hn=va(H,st.L,st.f),Hf=va(Hl,st.M,st.g),fN=cl(((st.f||0)-.12)/.3),fF=cl(((st.g||0)-.12)/.3),serre=(E,P,k)=>k?lerpA(A,Math.atan2(P[1]-E[1],P[0]-E[0])-Math.PI/2,k):A;
   P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([42,-156]),10,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>moitie(c,corps,1));dans(()=>moitie(c,corps,0));
   /* une épaule et son bras, dans l'ordre où ils se cachent : l'épaulière coiffe le haut du bras, qui sort par son bord ; replié, l'avant-bras revient devant elle */
-  const cou=(s,p,P,far)=>{const S0=R(p),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
+  const cou=(s,p,P0,far,kS)=>{const S0=R(p),E0=plie(S0,P0,UA,FA,cote(s,far?leve(S0,P0):0)).E,P=poignet(E0,P0,serre(E0,P0,kS)),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
     os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
-    if(far||bl<2){c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>autour(c,p,a,()=>c.drawImage(Q[(far?'epl':'ep')+(nu?'n':'')],far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()}
+    if(far||bl<2){c.save();c.translate(S[0]-S0[0],S[1]-S0[1]);dans(()=>coiffe(c,p,a,s,()=>c.drawImage(Q[(far?'epl':'ep')+(nu?'n':'')],far?PB.xl:PB.x,PB.y,PB.w,PB.h)));c.restore()}
     if(nu){if(far||bl<2)pendent(c,S,a+st.r,s);av()}return E};
-  const el=cou(1,SHF,Hf,1);
+  const el=cou(1,SHF,Hf,1,fF);
   const n=R(st.n?[COU[0]+st.n[0],COU[1]+st.n[1]]:COU);c.save();c.translate(n[0],n[1]);c.rotate(st.c+st.r*.6);PL4.tetiere(c,bl);c.restore();
   if(bl>1)dans(()=>PL4.epaule(c));
   /* la chaîne tient au ceinturon : le bras, l'épée et les poings passent devant elle */P1D.scelle(c,[-150,2]);P1D.platine(c,RB([-62,-170]));P1D.entrave(c,[-150,-9],RB([-62,-170]),14);
-  const ep=cou(-1,SHN,Hn);
+  const ep=cou(-1,SHN,Hn,0,fN);
   if(froid)sillages(c);
   /* L'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
   c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);poseEpee(c,A);c.restore();poing(c,Q.loin,Hf,serre(el,Hf,fF),el);poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep);

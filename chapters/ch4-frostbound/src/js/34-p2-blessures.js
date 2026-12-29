@@ -37,7 +37,7 @@ const gelDePlus=c=>{for(const [x,a,l,w,v] of [[-112,-.6,34,8,-.1],[-92,-.35,40,9
 const busteN=n=>cadree(BU,c=>{dosP2(c);torse(c);ouvreHaut(c,n);ouvreBas(c)});
 /* ---- heaume ---- */
 const BRK1=[[-62,-33],[-46,-29],[-35,-33],[-29,-42],[-20,-36],[-12,-46],[-3,-40],[6,-52],[14,-48],[23,-62],[36,-62]],BRK2=[[-14,18],[-9,4],[-17,-7],[-6,-15],[-13,-27],[-1,-34],[2,-47],[13,-46],[21,-60],[36,-62]];
-const FH=n=>n<2?[[90,-62],[90,-138],[-60,-138]]:[[90,-62],[90,-138],[-60,-138],[-60,40],[-14,40]];
+const FH=n=>n<2?[[90,-62],[90,-188],[-60,-188]]:[[90,-62],[90,-188],[-60,-188],[-60,40],[-14,40]];
 const creux=c=>{pol(c,[[-15,-2],[-23,-14],[-21,-24],[-31,-38],[-24,-49],[-21,-61],[-8,-60],[0,-70],[13,-66],[27,-52],[32,-8],[10,4]],T('acier',.2));pol(c,[[-14,-8],[-22,-24],[-18,-43],[-4,-56],[12,-56],[26,-42],[28,-6],[8,2]],NOIR);froid(c,0,-18,26,.5);cristal(c,-8,-2,-.3,26,5,0);cristal(c,2,-2,.12,34,6,.04);cristal(c,12,-4,.42,22,5,-.08);{/* la tôle de la nuque, vue par la tranche : un ruban d'acier inégal, tourné vers la rosace */const O=[[-15,-2],[-23,-14],[-21,-24],[-31,-38],[-24,-49],[-21,-61],[-8,-60],[0,-70],[13,-66],[27,-52]],I=[[-14,-6],[-18.500,-15],[-16,-25],[-25.500,-37],[-19,-46],[-16.500,-55.500],[-6,-55],[1,-64],[11,-61.500],[23,-50]];for(let i=0;i<9;i++)pol(c,[O[i],O[i+1],I[i+1],I[i]],T('acier',[.5,.66,.44,.78,.6,.86,.72,.8,.5][i]))}};
 const casqueN=n=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c);mord(c,[-HM.ox,-HM.oy,HM.w,HM.h],n<2?BRK1:BRK2,FH(n),creux,2.4);if(n>1){breche(c,[[-6,-15],[8,-12],[14,-2]],2,7);/* il baisse la tête : le jour de la rosace prend le dessus du timbre et le cimier */c.globalCompositeOperation='source-atop';c.fillStyle=lg(c,-34,-86,26,-14,[[0,'rgba(176,220,234,.16)'],[.5,'rgba(150,200,220,.1)'],[1,'rgba(150,200,220,0)']]);c.fillRect(-90,-140,200,190);const G=c.createLinearGradient(20,-100,40,-30);G.addColorStop(0,'rgba(176,220,234,.26)');G.addColorStop(1,'rgba(176,220,234,0)');c.fillStyle=G;c.fillRect(8,-140,100,120);c.globalCompositeOperation='source-over'}},{k:kB()});
 /* ---- ce qui part : découpé dans les vraies pièces ---- */
@@ -77,10 +77,10 @@ const PQ=[[0,0,0,0,0],[-.065,4,-.13,-3,2],[-.19,12,-.22,-7,6]];let R=PQ[0],g=1,t
 function plie(bl){if(!bl){R=PQ[0];return}const G=S.g,u=gt-(bl>1?G.tB:G.tS),dt=Math.min(.05,Math.max(0,gt-tp)),occ=G.etat==='serie'||G.etat==='contre';tp=gt;g+=((occ?.55:1)-g)*Math.min(1,dt*4);
   const e=u<0||u>5?1:ez(cl((u-.5)/1.2)),k=u<0||u>3?0:Math.sin(Math.min(1,u/.08)*Math.PI/2)*Math.exp(-Math.max(0,u-.12)*2.6),tr=u<0||u>2?0:Math.exp(-u*3.4)*Math.sin(u*50),q=i=>lp(PQ[bl-1][i],PQ[bl][i],e)*g;
   const s=Math.sin(gt*1.1)*.006*bl;R=[q(0)+s+.05*k+.012*tr,q(1)-3*k+Math.sin(gt*1.1+.6)*.8*bl,q(2)+.12*k+.05*tr+Math.sin(gt*.8)*.015*bl,q(3)+7*k,q(4)]}
-const tetiere=(c,bl)=>{c.scale(1.05,1.05);c.drawImage(bl?Q['c'+bl]:Q.entier,-HM.ox,-HM.oy,HM.w,HM.h)};
+const tetiere=(c,bl)=>{c.translate(0,-5);c.scale(.93,.93);c.drawImage(bl?Q['c'+bl]:Q.entier,-HM.ox,-HM.oy,HM.w,HM.h)};
 /* l'épaule nue : la maille, le bord arraché */
 const epaule=c=>{mailles(c,P2('M-90 -246Q-92 -268 -70 -272Q-48 -268 -50 -240Q-60 -226 -78 -230Z'),[-92,-274,46,50],.34);brise(c,[[-90,-248],[-82,-262],[-70,-258],[-60,-268],[-50,-256]],T('acier',.54),2)};
-const proche=bl=>bl>1?{upper:Q.u2,fore:Q.pres.fore,cou:Q.pres.cou,fist:Q.pres.fist}:Q.pres;
+const proche=bl=>bl>1?{upper:Q.u2,fore:Q.pres.fore,cou:Q.pres.cou,fist:Q.pres.fist,man:Q.pres.man}:Q.pres;
 /* rend les pièces qui ne servent plus : à un nouveau combat celles des blessures, puis celles d'avant chaque blessure */
 const allege=bl=>{if(!bl)Object.keys({...L1,...L2}).forEach(jette);if(bl>0)['buste','entier'].forEach(jette);if(bl>1)['buste1','c1','gel','ep','epn'].forEach(jette)};
 [L1,L2].forEach(range);
