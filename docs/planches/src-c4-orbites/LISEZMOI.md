@@ -1,5 +1,5 @@
 # Ce qui tourne autour du Veilleur (C4) : sources de la planche
-`python3 build.py <racine du dépôt> <sortie.html>` accroche `orbite.js` (`ORB`) au vrai jeu (`site/ch4/index.html`). Règles d'orbite reprises de `src-c3-cerf-gestes/lecture.js`.
+`python3 build.py <racine du dépôt> <sortie.html>` accroche `orbite.js` (`ORB`) au vrai jeu (`site/ch4/index.html`). Règles d'orbite reprises de `src-c3-sorts/lecture.js`.
 Trois sorts : ronde des douze reflets (phase II), copies du Scribe, tempête du Grand Blanc, plus son contre (brasier, dessin de `src-c4-sorts`, avec la profondeur). Impacts et fenêtres inchangés.
 `accroches.py` : points à coder. La place du reflet qui frappe suit la nouvelle ronde (`place`) ; sans effet sur le jeu.
 Coût par image, serveur 960×540, médiane avant puis après : ronde 22 et 25 ms, copies 21 et 21, tempête 21 et 21, brasier 24 et 24. Pas mesuré sur Redmi.

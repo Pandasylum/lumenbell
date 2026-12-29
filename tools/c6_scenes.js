@@ -37,14 +37,14 @@ const filtre=(nom,clefs)=>{const A=acorn.parse('(()=>{'+src+'})()',{ecmaVersion:
 if(PL.includes(14))une('if(D)D.pieces(c,-99)}}}return q}','if(D)D.pieces(c,-99)},*cuit(){if(D)yield*D.cuit();const c=LB.prep.toile();for(const Q of R){c.save();Q.marque(c,12,{t:0,Pt:()=>({x:Q.xf}),P:{x:Q.xf},coeur:[Q.xf,GY-170]});c.restore();yield}}}}return q}');
 filtre('N',PL);filtre('RESTES',PL.map(k=>LIEU_DE[k]));filtre('USES',PL.flatMap(k=>US_DE[k]||[]));
 // P6 ne cuit que les calques de la phase jouée (init(n)) : 1 la porte (vue aussi de l'entrée de la II), 2 le rempart, 3 la brèche (vue aussi de la fin de la II)
-{une('function init(){Q.aV=','function* init(n){Q.aV=');une(';Q.an2=anneau(57,.3);',';yield;Q.an2=anneau(57,.3);yield;');une('  F.q0=plein(','  if(n<3){F.q0=plein(');une(';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});',';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
+{une('function init(){Q.aV=','function* init(n){Q.aV=');une(';Q.an2=anneau(57,.3);',';yield;Q.an2=anneau(57,.3);yield;');une('morceaux6();/*','if(n>1){morceaux6();yield}/*');/* la porte n'éclate qu'à la fin de la II : rien à préparer en I */une('  F.q0=plein(','  if(n<3){F.q0=plein(');une(';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)});',';F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}');une('  F.s0=plein(','  if(n===2){F.s0=plein(');une('F.s2=plein(c=>D6.rempFond(c,2));F.t1=','F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=')}
 const txt='(()=>{'+src+'})()',A=acorn.parse(txt,{ecmaVersion:2022}),g=garde(A.body[0].expression.callee.body.body.filter(z=>z.type!=='ReturnStatement'&&!/^(FILMS|for)/.test(txt.slice(z.start,z.start+5))),['N','voile','S',...(PL.includes(14)?['coques6','lieu']:[])],txt);
 const S6=[...new Set((g.txt.match(/S6\.[A-Za-z0-9_]+/g)||[]).map(x=>x.slice(3)))];
 const H=`/* ---------- les scènes de phase, portées des cinématiques validées (docs/planches/src-c6-scenes) : plans ${PL.join(', ')} ----------
    Fabriqué par tools/c6_scenes.js, ne pas retoucher ici. draw(c, n, t) : le plan n à t secondes, comme dans la planche. */
 const SCENES_F=(()=>{const S6={${S6.map(x=>({carcasse:'carcasse:VD.carcasse',VI:'VI:P3.restes.verre',JO:'JO:P3.restes.jour',R1:'R1:P2.R1'})[x]||x).join(',')}};
 `;
-g.txt=g.txt.replace('return{H2,ez,S01,nuage','return{LC,H2,ez,S01,nuage');if(!g.txt.includes('return{LC,'))throw new Error('M6 : LC');
+g.txt=g.txt.replace('return{H2,ez,S01,nuage','return{LC,H2,ez,S01,nuage').replace('bouffee,toile,','bouffee,');if(!g.txt.includes('return{LC,'))throw new Error('M6 : LC');
 fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-y-scenes.js',H+g.txt+`
 const D_={${PL.map(k=>k+':'+(+/\bd:([\d.]+)/.exec('')||0)).join(',')}};
 /* libere : ses calques rendus (le Roi et le Monstre compris si roi) ; init les refait */

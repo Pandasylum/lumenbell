@@ -72,10 +72,10 @@ LB.contre=(()=>{
       c.globalAlpha=A*(.13+.22*bord+.05*pl);pan(0,1,0,1);lisse(c,warn?Z.a:j%2?'#6fc4f5':'#4a97dc');
       c.globalAlpha=A*(.1+.2*bord+.08*pl);pan(.55,1,.02,.96);lisse(c,warn?Z.b:'#b5e8ff');
       c.globalAlpha=A*(.3+.35*bord);pan(.9,1,.01,.98);lisse(c,warn?Z.c:'#f0fbff');
-      const q=(t*.6+j*.41)%1,p=pt(lp(g0,g1,.8),lm*q),z=5*Math.sin(PI*q);c.globalAlpha=A*.9*e;poly(c,[p[0],p[1]-z*2.4,p[0]+z*.75,p[1],p[0],p[1]+z*1.8,p[0]-z*.75,p[1]],warn?Z.e:'#ffffff')}
+      /* le verre accroche le jour : un reflet court qui court sur la couture, jamais un petit losange blanc posé dessus */const q=(t*.6+j*.41)%1,z=Math.sin(PI*q),F1=lp(g0,g1,.8),P0=pt(F1,lm*Math.max(0,q-.13)),P1=pt(F1,lm*q),P2=pt(F1,lm*Math.min(1,q+.13));c.globalAlpha=A*.55*e*z;c.strokeStyle=warn?Z.e:'#ffffff';c.lineCap='round';c.lineWidth=.4+1.3*z;c.beginPath();c.moveTo(...P0);c.quadraticCurveTo(...P1,...P2);c.stroke()}
     /* bord : pinceau épais du côté du danger, qui s'affine vers le dos */
     c.globalAlpha=A*.95;const br=warn?Z.br:'#bfeaff';if(NO){const w=.05*Math.sin(t*3.3);FX.virgule(c,0,0,r,r,.02,-lm*.43+w,7,br);FX.virgule(c,0,0,r,r,-lm*.62+w,-lm*.97,4.5,br);FX.virgule(c,0,0,r,r,-PI-.02,-PI+lm*.34-w,5,br);FX.virgule(c,0,0,r,r,-PI+lm*.6-w,-PI+lm*.9,3.5,br);FX.virgule(c,0,0,r-2,r-2,-.14,-lm*.42,3,'#ffffff')}else{FX.virgule(c,0,0,r,r,.02,-lm-.25,13,br);FX.virgule(c,0,0,r,r,-PI-.02,-PI+lm+.1,8,br);FX.virgule(c,0,0,r-3,r-3,-.1,-lm*.85,5.5,'#ffffff')}
-    if(a<1&&!NO){const q=1-a;for(let i=0;i<9;i++){const f=-PI/2+PI*(i+.5)/9,p=pt(f,lm);c.globalAlpha=A*q;const s=5*q+1;poly(c,[p[0],p[1]-s*3,p[0]+s*.7,p[1],p[0],p[1]+s,p[0]-s*.7,p[1]],'#ffffff')}}
+    if(a<1&&!NO){const q=1-a;for(let i=0;i<9;i++){const f=-PI/2+PI*(i+.5)/9,p=pt(f,lm);c.globalAlpha=A*q*.7;c.strokeStyle='#ffffff';c.lineCap='round';c.lineWidth=.6+1.4*q;const p0=pt(f,lm*(1-.16*q));c.beginPath();c.moveTo(...p0);c.lineTo(...p);c.stroke()}}
     /* le coup : rides qui courent sur la courbure depuis le point touché */
     if(ch>=0&&ch<.6){const X=r*Math.cos(ca),Y=r*Math.sin(ca);c.save();c.beginPath();c.arc(0,0,r+3,PI,0);c.closePath();c.clip();for(let i=0;i<3;i++){const v=(ch-i*.07)/.45;if(v<=0||v>=1)continue;c.globalAlpha=A*(1-v);c.save();c.translate(X*(1-.3*v),Y*(1-.3*v));c.rotate(ca);FX.onde(c,0,0,8+70*v,14+150*v,v,12,[warn?Z.on:'#9fe0ff','#ffffff'],i);c.restore()}c.restore()}
     /* fatigue : les coutures cèdent */

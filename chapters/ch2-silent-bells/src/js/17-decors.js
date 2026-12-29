@@ -34,17 +34,6 @@ function pierres(c,clip,box,seed,o){const r=rnd(seed),[x0,y0,w,h]=box;c.save();i
     y+=hh}
   c.restore()}
 /* bordé : longues planches (mêmes règles que pierres), fil du bois, abouts cloués ; cour(x,y) -> y : courbure de la coque */
-function bordes(c,clip,box,seed,o){const r=rnd(seed),[x0,y0,w,h]=box,cb=o.cour||((x,y)=>y);c.save();if(clip)c.clip(clip);c.lineCap='butt';
-  for(let y=y0;y<y0+h;y+=o.h){let x=x0-r()*o.w[1];
-    while(x<x0+w){const sw=o.w[0]+r()*(o.w[1]-o.w[0]),v=(r()-.5)*(o.v==null?.26:o.v),n=Math.max(1,Math.round(sw/26));
-      for(let i=0;i<n;i++){const xa=x+sw*i/n,xb=x+sw*(i+1)/n,L=o.lum((xa+xb)/2,y+o.h/2),t=ton(o.M,L[0],L[1],v),ya=cb(xa,y),yb=cb(xb,y),za=cb(xa,y+o.h),zb=cb(xb,y+o.h);
-        c.fillStyle=rg(t);c.beginPath();c.moveTo(xa,ya);c.lineTo(xb+.6,yb);c.lineTo(xb+.6,zb);c.lineTo(xa,za);c.closePath();c.fill();
-        c.strokeStyle=rg(ton(o.M,L[0]*.4,L[1]*.4,-.45),.9);c.lineWidth=1.8;c.beginPath();c.moveTo(xa,za-.6);c.lineTo(xb+.6,zb-.6);c.stroke();
-        const k=Math.max(L[0],L[1]);if(k>.1){c.strokeStyle=rg(ton(o.M,L[0]*1.4+.1,L[1]*1.4,.35),Math.min(.8,k*1.1));c.lineWidth=1.1;c.beginPath();c.moveTo(xa,ya+.8);c.lineTo(xb+.6,yb+.8);c.stroke()}
-        c.strokeStyle=rg(ton(o.M,L[0]*.6,L[1]*.6,-.22),.5);c.lineWidth=.9+r();for(let j=0;j<2;j++){const u=.2+r()*.6;c.beginPath();c.moveTo(xa+r()*6,ya+(za-ya)*u);c.lineTo(xb-r()*8,yb+(zb-yb)*(u+(r()-.5)*.08));c.stroke()}}
-      const L=o.lum(x,y+o.h/2),d=rg(ton(o.M,L[0]*.3,L[1]*.3,-.5),.95);c.fillStyle=d;const yy=cb(x,y);c.fillRect(x-.8,yy,1.7,o.h);c.fillRect(x+3,yy+o.h*.24,1.9,1.9);c.fillRect(x+3,yy+o.h*.66,1.9,1.9);c.fillRect(x-6,yy+o.h*.24,1.9,1.9);c.fillRect(x-6,yy+o.h*.66,1.9,1.9);
-      x+=sw}}
-  c.restore()}
 /* sol en fuite vers V : rangées ys (croissantes), pas p en bas d'écran ; dalle(c, quad, x, y, rang, hasard) peint chaque pièce */
 function solFuite(V,ys,p,seed,cb,dec){const r=rnd(seed),bas=ys[ys.length-1],X=(x,y)=>V[0]+(x-V[0])*(y-V[1])/(bas-V[1]);
   for(let j=0;j<ys.length-1;j++){const a=ys[j],b=ys[j+1],s=dec?((j*.37)%1)*p:0,n=Math.ceil((W/2+AX+60)/p*(bas-V[1])/(a-V[1]))+1;

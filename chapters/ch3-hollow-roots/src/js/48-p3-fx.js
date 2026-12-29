@@ -258,7 +258,7 @@ function stompOnde(c,lt,ti,x0){if(lt>ti-.45&&lt<ti)onde(c,lerp(x0,SHIELD[0]+10,p
 const jabOf=(lt,hits)=>hits.reduce((m,ti)=>Math.max(m,bump(lt,ti-.22,ti,ti+.2)),0);
 const LOWER=(low,jab)=>({bx:-100*low-26*jab,pitch:-.07*low,neck:-.92*low-.06*jab,head:-.42*low-.12*jab});
 /* repères du monde */
-const CROWN=[STX-122,STY-236],SHOULDER_R=[STX+122,STY-140],TRUNK=[STX+6,STY-170];
+const TRUNK=[STX+6,STY-170];
 const CHEST=[CX-72*B3.SC,CY-218*B3.SC],ANTW=[CX-182,CY-312];
 const ANT_REST={x:478,y:494,rot:-1.42};
 const breakAnt=(lt,ti)=>{if(ti==null||lt<ti)return null;const k=pg(lt,ti,ti+.8);return{x:lerp(ANTW[0],ANT_REST.x,ez(k)),y:lerp(ANTW[1],ANT_REST.y,ei(k)),rot:lerp(0,ANT_REST.rot,ez(k))}};

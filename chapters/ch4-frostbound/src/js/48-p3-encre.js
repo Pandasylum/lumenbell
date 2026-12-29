@@ -1,5 +1,5 @@
 /* ---------- NS3 : phase III. L'encre sans contour blanc, et douze contres qui ont chacun leur matière et leur choc ---------- */
-const NS3=(()=>{const N=FEU4,sin=Math.sin,cos=Math.cos,PI=Math.PI,ENC=['#0c2246','#07152e','#030a1a','#1d4470'],AIR=1e4,HZ=N.HZ;
+const NS3=(()=>{const N=FEU4,sin=Math.sin,cos=Math.cos,PI=Math.PI,AIR=1e4,HZ=N.HZ;
 const bez=(A,M,B)=>u=>{const v=1-u;return[v*v*A[0]+2*v*u*M[0]+u*u*B[0],v*v*A[1]+2*v*u*M[1]+u*u*B[1]]};
 /* ---- l'encre : elle boit le sol par ses bords (deux auréoles qui bavent), le cœur est noir, un reflet mouillé court dedans, le givre n'en prend que des bouts */
 function bande(c,L,w,a){if(L.length<2||a<=0)return;const n=L.length-1,g=c.globalAlpha,D3=L.map((p,i)=>{const q=L[Math.min(n,i+1)],o=L[Math.max(0,i-1)],dx=q[0]-o[0],dy=(q[1]-o[1])*2.4,l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l*.42,w(i/n)]});c.save();

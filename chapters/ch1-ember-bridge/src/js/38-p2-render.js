@@ -3,9 +3,7 @@ const qflame=(x,y,w,h,ph)=>{const t=R?R.time:Q?Q.time:G.time;FXN.flamme(ctx,x,y,
 /* ===== Phase II : la Fonderie. Le décor (calques, lave, vie) est dans 36-p2-decor.js (FDN) ; ici, les pièces dessinées à la main par-dessus : chaînes, creuset, ailes, Colosse ===== */
 const FD={ZW:DK.T.p2.zw};
 /* chaînes, axes et manilles du creuset : la fonte de sa cuve et la lueur de son bain */const FD_FONTE=['#542a4e','#e08672'];
-const FD_BORD='rgba(255,160,110,.55)';
 function fdP(c,pts,col){c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
-function fdR(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function fdRiv(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
 /* la chaîne commune, dans les deux tons de l'endroit ; s : la taille d'un maillon */
 function fdChaine(c,p,n,s,col,hi){return LB.chaine.de(col,hi).bz(c,p,s*1.55,{v:.44,ep:.45})}

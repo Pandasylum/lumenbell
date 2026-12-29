@@ -2,7 +2,7 @@
 {const{Z,ESP,EL,TAU,cl,sm,eo,w,lp,HZ,sec,braises,bois,corps,brume,charge,PI,ROU,VER,poudre,plie,brise,ruban,eclair,ZB}=RIP.K;
 /* ======== l'Ancien (l'eau) : chaque poing arrache un morceau, à l'endroit où il touche ; ce qui tombe reste au sol, sa scène de fin part de cette ruine ======== */
 {/* [instant, point touché, ce que ça lui prend] : pièces du boss (id) ou plaque crevée (b) */
-const HT=[[1.13,[536,306],'harp'],[1.18,[592,232],'ep0'],[1.48,[596,300],'armLow'],[1.54,[640,150],'b1'],[1.78,[632,300],'b2'],[1.83,[690,128],'b3'],[2.03,[752,384],'lant'],[2.08,[768,236],'b0'],[2.25,[742,330],'b4'],[2.29,[826,226],'ep1'],[2.47,[692,262],'torse'],[3.65,[664,140],'fin']],N=HT.length-1,TI=i=>HT[i][0],PT=i=>HT[i][1],TF=2.47,CT=HT.map(h=>h[0]),W3=['rgba(35,98,110,.8)','rgba(96,176,180,.8)','rgba(226,248,238,.8)'],TE=['#4c9da4','#c4ece2','#ffffff'];
+const HT=[[1.13,[536,306],'harp'],[1.18,[592,232],'ep0'],[1.48,[596,300],'armLow'],[1.54,[640,150],'b1'],[1.78,[632,300],'b2'],[1.83,[690,128],'b3'],[2.03,[752,384],'lant'],[2.08,[768,236],'b0'],[2.25,[742,330],'b4'],[2.29,[826,226],'ep1'],[2.47,[692,262],'torse'],[3.65,[664,140],'fin']],N=HT.length-1,TI=i=>HT[i][0],PT=i=>HT[i][1],TF=2.47,CT=HT.map(h=>h[0]),TE=['#4c9da4','#c4ece2','#ffffff'];
 /* place de chaque pièce sur lui (repère de la scène) au moment où elle part */
 const N0={anc:[815.2,160.7,2.033,1],ep0:[616.7,227.4,.265,1.06],armUp:[622.1,207.4,.265,1],armLow:[601.4,283.6,1.143,1],harp:[527.4,310.8,2.193,1],lant:[752.1,388.5,-.04,1],ep1:[821.5,246.9,-.185,1.2]},QD={ep0:1.18,lant:2.03,ep1:2.29,harp:1.13,armLow:1.48,anc:.66,armUp:3.65},TOUR={ep0:-1,ep1:1,harp:-1,armLow:-1,armUp:-1,lant:1};
 RIP.arr=()=>{const o={},u=U_();for(const k in QD)if(u>=QD[k])o[k]=1;return o};
@@ -24,7 +24,7 @@ const depart=()=>{const a=N0.anc[2]-ANCIEN.PHI+BACK_DIR,C=Math.cos(a),S_=Math.si
 const ancreA=(c,p,al)=>{const a=p[2]-AXE;c.save();c.globalAlpha*=al==null?1:al;c.translate(p[0],p[1]);c.scale(p[3],p[3]);c.rotate(a);c.translate(-335,50);c.rotate(-a);ANCIEN.held(0,0,a);c.restore()};
 /* maillons de fer, face puis profil, un liseré de lumière du Veilleur du côté de la lanterne */
 const chaine=(c,A,B,mou,k)=>{const d=Math.hypot(B[0]-A[0],B[1]-A[1]);if(d<6)return;const m=[(A[0]+B[0])/2,(A[1]+B[1])/2+mou],P=[];
-  for(let i=0;i<=30;i++){const v=i/30*(k==null?1:k),q=1-v;P.push([q*q*A[0]+2*q*v*m[0]+v*v*B[0],q*q*A[1]+2*q*v*m[1]+v*v*B[1]])}if(k==null||k>0)LB.chaine.de(FER_[3],FER_[5]).fil(c,P,8,.55)};
+  for(let i=0;i<=30;i++){const v=i/30*(k==null?1:k),q=1-v;P.push([q*q*A[0]+2*q*v*m[0]+v*v*B[0],q*q*A[1]+2*q*v*m[1]+v*v*B[1]])}if(k==null||k>0)LB.chaine.de(FER_[3],FER_[5]).fil(c,P,11,.8)};
 /* le sillage : la nappe balayée par les deux pattes, mate, plus dense près de l'ancre */
 const sillage=(c,u)=>{const n=12,Q=[];for(let i=0;i<=n;i++){const p=vole(Math.max(TIRE,u-.085*i/n));Q.push([pt_(p,335,-50),pt_(p,150,-190)])}for(let i=0;i<n;i++){const a=(1-i/n)*(1-i/n);for(const[f,g,col]of[[0,1,'rgba(120,58,38,'+.22*a+')'],[0,.45,'rgba(226,150,92,'+.2*a+')'],[0,.12,'rgba(255,224,170,'+.5*a+')']]){const A=Q[i],B=Q[i+1],m=(P,v)=>[lp(P[0][0],P[1][0],v),lp(P[0][1],P[1][1],v)],a1=m(A,f),a2=m(A,g),b1=m(B,f),b2=m(B,g);c.fillStyle=col;c.beginPath();c.moveTo(...a1);c.lineTo(...a2);c.lineTo(...b2);c.lineTo(...b1);c.fill()}}};
 /* après le dernier coup : elle reste plantée dans lui un instant, bascule par-dessus son dos et se fiche dans le quai, là où sa scène de fin l'attend */
@@ -89,7 +89,7 @@ const phx=(p,remis,seul)=>(c,fn)=>{const M=c.getTransform(),m=p==='t'?M.translat
 const RT=[{i:1,o:[30,-62],d:[10,-7],r:.27,corde:[[[2,-66],[16,-70]],[[7,-55],[22,-60]],[[14,-42],[28,-50]]],bride:[[[22,-30],[38,-42]]]}],RB=[{i:0,o:[58,-225],d:[9,-7],r:.13,s:.95,bride:[[[18,-262],[48,-266]],[[14,-228],[44,-226]]],corde:[[[28,-198],[48,-206]],[[42,-184],[60,-194]]]},{i:2,o:[60,-142],d:[4,9],r:-.17,s:.96,bride:[[[44,-168],[52,-140]]],corde:[[[66,-178],[70,-154]],[[80,-170],[84,-148]]]}];
 RIP.phx={tete:phx('t',RT),t2:phx('b',RB),t2f:phx('b',RB)};const nus={tete:phx('t'),t2:phx('b'),t2f:phx('b')};
 /* à la naissance, l'étage et la tête arrivent troués ; un bras ramasse ensuite chaque morceau et le plaque de travers. [morceau, départ, arrivée, repos sur le quai, place sur la tour (repère du pied), échelle, angle] */
-const RF=[[0,7.6,8.2,[184,25],[52,-229],.68,.13],[4,7.95,8.6,[230,16],[50,-186],.68,-.17],[3,9.02,9.72,[112,36],[37,-401],.92,.27]],TPO={t2:8.2,t2f:8.2,tete:9.72};
+const RF=[[0,7.6,8.2,[184,25],[52,-229],.68,.13],[4,7.95,8.6,[230,16],[50,-186],.68,-.17],[3,9.02,9.72,[112,36],[37,-401],.92,.27]];
 const partis=p=>RIP.k==='phare'?RIP.pieces.filter(z=>z[1]===p&&RIP.u>=z[0]).map(z=>z[2]):[],PV_={};
 RIP.phn=n=>{const f=RIP.phx[n];if(!f)return null;if(RIP.seul!=null){const p=n==='tete'?'t':'b',i=RIP.seul;return['!'+i,PV_[n+i]||(PV_[n+i]=phx(p,[(p==='t'?RT:RB)[i]],1))]}return['~',nus[n]]};
 /* Les morceaux remis tiennent mal : chacun pend à ses brides, part en retard sur la tour, cogne la fonte et rebondit. Les cordages se tendent et se détendent avec lui.

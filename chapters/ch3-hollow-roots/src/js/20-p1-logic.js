@@ -51,7 +51,6 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   ser.combo=names.length>1&&!o.rage&&!o.fin;S.ser=ser;
   if(S.ph===3)for(const sp of items)(S.sps=S.sps||[]).push({nm:sp.nm,st:base+sp.start,ser});   /* phase III : chaque sort est une scène dessinée depuis son départ (48-p3-fx.js) */
   return ser}
-const stageOf=()=>S.rageN>=2?2:S.rageN>=1?1:0;
 /* une série : taille et sorts du tirage commun (LB.combo) */
 function comboSeries(){const Z=PHs();
   S.sn=(S.sn||0)+1;const pool=Z.pool.filter(nm=>nm!=='cortege'||S.sn>=P1.cortegeFrom);

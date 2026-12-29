@@ -109,5 +109,5 @@ function showMenu(){
   MUSIC.bedStop();setTheme(4);
 }
 function hideMenu(){LB.menu.hide()}
-function setPause(p){if(S.mode!=='play'){if(!p){S.paused=false;LB.pause.hide()}return}S.paused=p;if(p){up();MUSIC.stop();LB.pause.show()}else{LB.pause.hide();setTheme(S.phase)}}
+function setPause(p){if(S.mode!=='play'){if(!p){S.paused=false;LB.pause.hide()}return}S.paused=p;if(p){up();LB.pause.show()}else{LB.pause.hide();if(MUSIC.cur==null)setTheme(S.phase)}}
 

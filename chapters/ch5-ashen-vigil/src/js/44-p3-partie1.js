@@ -53,9 +53,6 @@ const pA3=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=
   CD.emporte(c,t,T2-.24,T2+.02,X.bout,2,3);CD.bouffee(c,GARDE[0]+30,GARDE[1]+18,t-T2,44,50,26,{vx:80,dur:.9});{const g=X.At(ta).talon;CD.bouffee(c,g[0]-8,HY+4,t-ta,64,44,72,{dur:1,vx:-20})}}}};
 
 /* ---- ouverture manquée ---- */
-const pAM=()=>{const T1=2.0,O=ouvV(2.95,{manque:1,par:'vieux',gp:{la:3.3}}),F=GP.frappe;return{id:'manque1',g:'Partie 1 · Côte à côte',lab:'Ouverture manquée',len:7.8,beats:[{k:'tap',t:T1,f:1.4}],ouv:O,sec:[[T1,9]],
- K:[[0,{x:GX3}],[.2,{}],[.85,armeG(F.x+90)],...COUPS(T1,F),[T1+.6,recul(F.x+90)],[O.tc,RG({x:GX3+16,rot:.04})],[O.ts+.6,RG({x:GX3+14,rot:.02})],[O.ts+1.5,RG({x:GX3})]],
- A:[[0,g3(AX3)],[.2,{}],...repli(.85,1.4,XV-20),[T1+.3,g3(XV-20)],...clesDev(O)],dev(c,t,X){CD.emporte(c,t,T1-.24,T1+.02,X.bout,2,3);CD.bouffee(c,GARDE[0]+30,GARDE[1]+18,t-T1,44,50,26,{vx:80,dur:.9})}}};
 /* ce qui tombe d'un corps blessé : plaques et cendre, depuis un point */
 const casseG=(c,t,h,p,n,seed)=>{eclats(c,p[0],p[1],t-h,n,seed,{dx:-.1,k:1.1});CD.bouffee(c,p[0]+20,p[1]+36,t-h-.08,60,44,seed+1,{vx:70,dur:1,n:13})};
 

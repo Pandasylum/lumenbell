@@ -31,7 +31,7 @@ const ROBOT=async o=>{const Z=window.__lbTest.chap,J={n:0,ids:new Set(),court:9,
     const rep=await pg.evaluate(async()=>{const Z=window.__lbTest.chap,o=[],nom=()=>document.getElementById('nmB').textContent;for(const p of[0,1,2]){Z.entre(3);Z.reessaie();if(p)Z.partie(p);await window.__avance(100);Z.S().hp=1;Z.reessaie();await window.__avance(100);const S=Z.S();o.push([S.part,S.bossHp,S.hp===S.hpMax,nom()].join('/'))}Z.entre(3);o.push(Z.S().part);return o});
     dit('reprise à la partie 1',rep,rep.slice(0,3).every(x=>x.startsWith('0/'+pv[0]+'/true/')&&/Nocthrys/.test(x))&&rep[3]===0);
     await H.raz();r=await part({joue:1,soigne:1,rate:11,max:900});dit('un geste sur onze raté',r,r.mode==='ko'&&r.part===2&&r.perdus>0);await H.voir('un geste sur onze raté',[],['6-peur']);
-    r=await part({fou:1,max:120});dit('martèle sans regarder',r,r.mode==='dead');
+    /* les sorts sont tirés au hasard : il meurt après 68 à plus de 108 s selon le tirage (vu aussi sur main à 120 s de limite) */r=await part({fou:1,max:240});dit('martèle sans regarder',r,r.mode==='dead');
     for(const [p,L] of [[0,['morsure','souffle','plaques','reconnait','rage1']],[1,['griffes','tete','boit']],[2,['griffesM','ailes','retenue','coeur','lanterne',...(d==='hard'?['prise']:[]),'rage2','rage3','ultime']]])for(const s of L){
       r=await part({seul:s,part:p,joue:1,max:30});if(r.perdus||r.boss>=(s==='ultime'?1:pv[p]))dit(s+' réussi',r,false);
       r=await part({seul:s,part:p,max:30});if(!r.perdus||r.temps>27)dit(s+' raté',r,false)}

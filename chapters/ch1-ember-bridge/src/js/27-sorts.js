@@ -50,7 +50,6 @@ const SRT=(()=>{
     for(const s of[-1,1]){const p=W(R*Math.cos(b)*.96,s*R*Math.sin(b));FX.etoile(c,p[0],p[1],R*.2,4,t*6*s,'#fffbe2',.3)}}
 
   /* ---- le contre de la rage (I) : la lumière entre dans le pont, court dessous et le crève en lames de plus en plus hautes jusqu'au Colosse, puis jaillit sous lui et lui arrache ses flammes. Mêmes instants : 0 frappe, .55 arrivée ---- */
-  function lameL(c,x,y,w,h,pen,al){c.globalAlpha=al;for(let j=0;j<3;j++){const k=[1,.62,.28][j];P(x-w*k,y+3);P(x-w*k*.8+pen*.2,y-h*.35*k);P(x+pen*.75,y-h*(.8-.06*j));P(x+pen,y-h*(1-.1*j));P(x+pen*.82+w*k*.25,y-h*(.74-.06*j));P(x+w*k*.9+pen*.25,y-h*.3*k);P(x+w*k,y+3);lisse(c,['#f0a03c','#ffd97a','#fffdf0'][j])}}
 
   /* ---- le rayon de la lanterne et tout ce qui en vient (contres des griffes, de la tête, des débris, du creuset) : celui des contres communs, dans la durée du jeu ---- */
   function rayon(c,f,to,u,w){if(u<=0||u>=1)return;const l=eo(u/.16),g=1-sm((u-.62)/.38);LB.contre.rayon(c,f,[lp(f[0],to[0],l),lp(f[1],to[1],l)],w*(Math.abs(to[0]-f[0])<30?.27:.42),g,hor())}

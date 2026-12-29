@@ -1,5 +1,4 @@
 /* ================= Les plans de la phase I ================= */
-const E4=(o,...k)=>Object.assign({},o,...k);
 /* ligne au sol, de a à b, un peu brisée */
 const chemin=(a,b,seed)=>{const r=rn(seed),P=[];for(let i=0;i<=12;i++){const u=i/12;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+(i%12?(r()-.5)*7:0)])}return P};
 const sillonne=(c,t,a,Tt,P,seed,ph,h)=>{const u=Math.pow(S01(t,a,Tt-a),1.25);if(u<=0)return;if(ph==='sol')CD.sillon(c,P,u,t,seed,{al:1-S01(t,Tt+1.6,1.2)});else{CD.crete(c,P,t<Tt?u:1+(t-Tt)*1.1,t,h||54,seed);const e=P[P.length-1];CD.bouffee(c,e[0],e[1]+3,t-Tt+.05,50,(h||54)*1.15,seed,{dur:1.05,vx:-24})}};
@@ -78,8 +77,6 @@ const pRass=()=>{const t0=1.25,tj=2.65,tc=2.8,tp=4.0,tr=4.4,th=tr+RV.H,T2=7.0,O=
   /* talon du bâton : la dalle saute */{const g=X.Gt(6.53).talon;CD.bouffee(c,g[0]-8,HY+4,t-6.53,64,44,72,{dur:1,vx:-20})}}}};
 
 /* ---- 5. ouverture manquée ---- */
-const pManque=()=>{const T1=1.7,O=ouvV(2.5,{manque:1}),x1=xT(PO.frappe);return{id:'manquee',g:'Ouvertures',lab:'Ouverture manquée',len:7,beats:[{k:'tap',t:T1,baton:1}],ouv:O,sec:[[T1,5]],
- K:[[0,{...PO.garde}],[.35,{x:GX}],[.9,{...PO.arme,x:x1+40}],[T1-.2,{...PO.arme,x:x1+34,rot:-.2}],[T1,{...PO.frappe,x:x1},'vif'],[T1+.2,{...PO.rebond,x:x1+14},'out'],...clesOuv(O)],dev(c,t,X){CD.emporte(c,t,T1-.24,T1+.02,X.bout,1,3);CD.bouffee(c,GARDE[0]+18,GARDE[1]+10,t-T1,24,34,6,{vx:52,dur:.8,n:8})}}};
 
 /* ================= Le bras du géant (rage 1, relais) =================
    Son bras lointain, attaché à son épaule : il perce la crête de la dune par-derrière, passe par-dessus elle pour frapper, puis s'enfonce au même endroit.
@@ -216,4 +213,3 @@ const pFin=()=>{const ch=2.2,V=LEV,s0=.86,dort={hx:826.6,hy:402,s:s0,rot:0,bas:0
  dev(c,t){poussiere(c,t,4.4,5,9);t-=SF;for(const [a,n,s] of [[V.abat,6,3],[V.pousse-.2,8,4],[V.pose,7,6]])poussiere(c,t,a,n,s,[540,900]);/* la cendre se lève */const a=V.tasse;if(t>a){const G=[];for(let i=0;i<120;i++){const d=(t-a)*(.5+.5*H2(i,1))-H2(i,2)*1.6;if(d<0)continue;const u=(d*.34)%1;G.push([lp(300,1060,H2(i,3))+Math.sin(d*2+i)*16,HY+6-u*430,(1.4+3*H2(i,5))*Math.sin(PI*Math.min(1,u*1.1)),i+d*4])}CD.grains(c,G,.8,.85)}}}};
 
 /* ---- 12. blessures ---- */
-const pBless=()=>({id:'blessures',g:'Blessures',lab:'Trois états',len:12,beats:[],K:[[0,{...PO.garde,x:240}]],sansV:1,sansA:1,sol(c){pansAuSol(c,1,[472,HY+17]);pansAuSol(c,2,[752,HY+19])},mil(c,t,X){[0,1,2].forEach(i=>AV.draw(c,AV.voute(Object.assign(base0(),{x:200+i*235,bl:i,lant:i>1?.8+.15*Math.sin(t*11)*Math.sin(t*3.1):1}),i),t+3+i*.7,{}))}});

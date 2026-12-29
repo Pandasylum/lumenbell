@@ -129,7 +129,6 @@ function appuieC(){const F=S.f,pl=S.pl,t=hor(),g=F.p&&F.p.id!=='repos'&&!F.k?sui
   if(LB.tenir.tard(S.dome,tenus(),gt))return;
   const s=g&&g.k==='saut'&&g.t-t<COMBAT.vue;if(!LB.hero.press(pl,s?'dodge':'block',gt))return;
   S.pressT=gt;if(s){F.saut=gt;son('elan')}else S.held=true}
-function relacheC(){LB.tenir.relache(S.dome,gt)}
 /* sans dôme (jamais levé, ou brisé), le sort tenu passe à travers lui ; un tenir réussi garde son tour du dôme jusqu'au bout. La bascule prend .12 s : un dôme levé tout juste repousse la masse */
 /* p.chute : le dôme cède, la boule tombe et le touche à l'instant où le coup compte. p.serre, 0 à 1 : sans dôme, ce qui tourne autour de lui se referme et le touche à la fin de la grâce ; un dôme levé à temps le repousse */
 function sansDome(){const F=S.f,g=F.G&&!F.k?F.G.filter(g=>g.k==='tenir'&&hor()>g.a-.5).pop():null,v=g&&g.res!=='ok'&&(S.dome.t0==null||g.res)?1:0,D=C6.DOM,e=borne((gt-(F.nuT||0))/.12);F.nuT=gt;D.nu=e>=1?v:D.nu+(v-D.nu>0?1:-1)*Math.min(Math.abs(v-D.nu),e);
