@@ -24,7 +24,7 @@ Demande de Kevin, 29 déc. : « oeil du requin à la umbrynn ? ».
 
 ## Regard du gros œil
 
-Retour de Kevin, 29 déc., 13 h 39 UTC : « le requin : son oeil principal : il fait un peu perdu en train de chercher son chemin et pas focus sur une cible ». À JUGER.
+Retour de Kevin, 29 déc., 13 h 39 UTC : « le requin : son oeil principal : il fait un peu perdu en train de chercher son chemin et pas focus sur une cible ». VALIDÉ de profil par Kevin le 29 déc. 2026, 14 h 14 UTC : « yes », en réponse à « Le profil te va ? » (œil et dents).
 
 - Le gros œil ne cherche plus : il vise la vraie position du Veilleur (`cibleB`), sans dérive, demi-tour compris. Les yeux de la gueule de face ne dérivent plus.
 - Anneau de glace plus vif et pupille en fente, comme les petits yeux. La plaque de glace du dessus a un bord droit qui plonge vers le museau et coupe l'anneau.
@@ -34,8 +34,10 @@ Retour de Kevin, 29 déc., 13 h 39 UTC : « le requin : son oeil principal : il 
 
 ## Dents
 
-Demande de Kevin, 29 déc., 14 h 01 UTC : « gère bien les dents aussi » (capture du demi-tour). À JUGER.
+Demande de Kevin, 29 déc., 14 h 01 UTC : « gère bien les dents aussi » (capture du demi-tour). VALIDÉ de profil par Kevin le 29 déc. 2026, 14 h 14 UTC : « yes », en réponse à « Le profil te va ? » (œil et dents). Le demi-tour reste À JUGER.
 
 - Les barres à bout carré deviennent les crocs de la gueule de face (`croc`, qui ne change pas) : triangles couchés vers la gorge, tailles inégales, pieds qui se touchent et sortent de la gencive, second rang sombre derrière. Une seule table pour le profil et le demi-tour (`HAUTES`, `BASSES`, `GB4.rangee`, `GB4.gencive`).
 - Les dents du bas tombent entre celles du haut. Blessé, trois dents du haut sont des moignons, comme avant.
 - L'avant de la gueule est ouvert : le fond noir ne fait plus un rectangle derrière les deux premiers crocs.
+- Demi-tour : la rangée de l'autre joue est plus sombre, plus courte, une dent sur deux, sans arête claire, et le noir de la gorge passe derrière elle (`fondL`, 45-p3-blessures.js).
+- Coût mesuré sur serveur, le requin seul, avant et après les dents : demi-tour 19,4 puis 20,6 ms, demi-tour blessé 19,2 puis 21,1 ms ; profil inchangé (15,5 puis 15,6 ms). Pas essayé sur le Redmi.
