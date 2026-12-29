@@ -81,6 +81,12 @@ function glyph(c,g){c.beginPath();
    case'vigil':c.moveTo(6,25);c.arc(0,34,10,-1,1);c.arc(4.5,34,7.6,.85,-.85,true);break;
    case'chimes':for(let i=0;i<6;i++){const a=i*1.047+.3,x=Math.cos(a)*9,y=34+Math.sin(a)*5;c.moveTo(x+1.6,y);c.arc(x,y,1.6,0,6.283)}c.moveTo(1,34);c.arc(0,34,1,0,6.283);break;
    case'tale':c.moveTo(0,27);c.quadraticCurveTo(-5,24,-11,26);c.lineTo(-11,41);c.quadraticCurveTo(-5,39,0,42);c.quadraticCurveTo(5,39,11,41);c.lineTo(11,26);c.quadraticCurveTo(5,24,0,27);c.lineTo(0,42);break;
+   /* 29 déc. : cinq de plus (Veillées) */
+   case'presque':c.moveTo(-11,34);c.lineTo(2,34);c.moveTo(-2.6,29.6);c.lineTo(2,34);c.lineTo(-2.6,38.4);c.moveTo(8,23);c.lineTo(8,45);c.moveTo(11.4,26);c.lineTo(11.4,42);break;
+   case'bis':c.moveTo(-3.2,31);c.arc(-4.4,31,1.2,0,TAU);c.moveTo(-3.2,37);c.arc(-4.4,37,1.2,0,TAU);c.moveTo(1.4,23);c.lineTo(1.4,45);c.moveTo(5.4,23);c.lineTo(5.4,45);c.moveTo(9.4,23);c.lineTo(9.4,45);c.moveTo(-11,28);c.lineTo(-8,28);c.moveTo(-11,40);c.lineTo(-8,40);break;
+   case'applaudir':for(const k of[-1,1]){c.save();c.translate(k*3.6,40);c.rotate(k*.22);c.moveTo(2.8,0);c.ellipse(0,0,2.8,7,0,0,TAU);c.restore()}c.moveTo(0,30);c.lineTo(0,23.6);c.moveTo(-3.4,30.6);c.lineTo(-7,25.4);c.moveTo(3.4,30.6);c.lineTo(7,25.4);c.moveTo(-6.4,34);c.lineTo(-11.6,31.6);c.moveTo(6.4,34);c.lineTo(11.6,31.6);break;
+   case'ici':c.moveTo(0,47);c.bezierCurveTo(-10,36,-9.4,22,0,22);c.bezierCurveTo(9.4,22,10,36,0,47);c.moveTo(3.2,31);c.arc(0,31,3.2,0,TAU);break;
+   case'etages':c.moveTo(-7,46);c.lineTo(-7,23);c.lineTo(0,19.6);c.lineTo(7,23);c.lineTo(7,46);c.closePath();c.moveTo(-7,29);c.lineTo(7,29);c.moveTo(-7,35);c.lineTo(7,35);c.moveTo(-7,41);c.lineTo(7,41);fl(0,43.4,.3);c.moveTo(-2,25.6);c.lineTo(2,25.6);c.moveTo(-2,31.6);c.lineTo(2,31.6);c.moveTo(-2,37.6);c.lineTo(2,37.6);break;
    case'allbells':bl(0,33,1.8);c.moveTo(-11,43);c.lineTo(11,43);break;
    case'boulet':c.moveTo(3.5,38);c.arc(-3,38,6.5,0,TAU);c.moveTo(4.6,31);c.ellipse(3,31.6,2.6,1.7,-.8,0,TAU);c.moveTo(8.6,27);c.ellipse(6.8,27.6,2.6,1.7,-.8,0,TAU);c.moveTo(12.4,23);c.ellipse(10.6,23.6,2.6,1.7,-.8,0,TAU);c.moveTo(-6,35.4);c.quadraticCurveTo(-5,33.6,-3,33.8);break;
    case'miroir':c.moveTo(7,30);c.ellipse(0,30,7,8,0,0,TAU);c.moveTo(0,38);c.lineTo(0,46);c.moveTo(-2.4,46);c.lineTo(2.4,46);c.moveTo(-3,32);c.lineTo(2,25);c.moveTo(0,33);c.lineTo(3.4,28);break;
