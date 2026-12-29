@@ -101,6 +101,7 @@ const RESET_T={
   keys:['lb-hub-lit',     // tours fêtées du hub
     'lb-hub-sept',        // révélation de la septième tour déjà vue
     'lb-tuto',            // entrées de l'onglet Tuto (gestes réussis)
+    'lb-cour-lecon',      // leçon du premier bloquer dans la cour d'entraînement
     'eb-end','eb-intro',  // anciennes clés du Chapitre I (lb-ch1-end, lb-ch1-intro), sinon recopiées à la lecture
     'db-unl'],            // ancienne clé du Chapitre II (lb-ch2-unl)
   prefix:['lb-ch',        // tout ce qui est propre à un chapitre : lb-chN-end, lb-chN-intro, lb-chN-unl, lb-chN-best-…
