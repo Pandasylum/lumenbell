@@ -28,5 +28,14 @@ Retour de Kevin, 29 déc., 13 h 39 UTC : « le requin : son oeil principal : il 
 
 - Le gros œil ne cherche plus : il vise la vraie position du Veilleur (`cibleB`), sans dérive, demi-tour compris. Les yeux de la gueule de face ne dérivent plus.
 - Anneau de glace plus vif et pupille en fente, comme les petits yeux. La plaque de glace du dessus a un bord droit qui plonge vers le museau et coupe l'anneau.
+- Après l'avis demandé par Kevin (13 h 55 UTC) : de profil, la plaque est remontée, même pente, pour laisser voir presque tout l'anneau (un œil à demi couvert a l'air lassé) ; son dessous est plus sombre.
 - Défaut trouvé en route, corrigé : au demi-tour, les lueurs des petits yeux restaient dans le vide, à côté de la tête. Elles suivent la tête (`W_.yT`).
 - Les petits yeux, déjà validés, gardent leur dessin et leur regard.
+
+## Dents
+
+Demande de Kevin, 29 déc., 14 h 01 UTC : « gère bien les dents aussi » (capture du demi-tour). À JUGER.
+
+- Les barres à bout carré deviennent les crocs de la gueule de face (`croc`, qui ne change pas) : triangles couchés vers la gorge, tailles inégales, pieds qui se touchent et sortent de la gencive, second rang sombre derrière. Une seule table pour le profil et le demi-tour (`HAUTES`, `BASSES`, `GB4.rangee`, `GB4.gencive`).
+- Les dents du bas tombent entre celles du haut. Blessé, trois dents du haut sont des moignons, comme avant.
+- L'avant de la gueule est ouvert : le fond noir ne fait plus un rectangle derrière les deux premiers crocs.
