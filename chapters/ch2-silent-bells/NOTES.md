@@ -180,6 +180,7 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - Yeux : `oeil` (48-p3-meduse.js) reprend les pièces de `LB.oeil` (globe, iris) dans ses couleurs ; `oeilPoche` est le même œil, blessé. Tout est découpé dans la peau (`dome`, `FB.hors`).
 - `NV.dechire(c,P,h,graine,o)` : la déchirure de chair (lèvres, épaisseur, creux, fibres, lueur au fond). Sert à l’œil blessé. `NV.ouvre` : la grande plaie à ourlet retroussé qui part d’un bord ; à la mort, trois plaies (`PLA`, 86-cine-fond-mort.js), ouvertes un peu plus à chaque éclair. Jamais de zigzag. Phare : `creve` ; Ancien : `fuite`, `LB.fx.fente`.
 - Gueule : `rang` place les dents d’équerre sur la gencive (devant et fond), un côté décalé d’un demi-pas pour s’emboîter en se fermant ; `gencive` les prend dans le bourrelet ; dents cassées : `CR` (rang, côté).
+- Œil : `oeil` (orbite à arêtes, arcade `ARC`, trou `ORB`, anneau `irisO`), jamais d’amande ni de pli de paupière ; `fu` : les yeux restants brûlent plus fort quand elle est blessée ; `bl` : l’œil touché.
 - Tour : toujours poser les étages par `RPR.pose` ou `RPR.souche` (bouche, anneaux, puis jupe), sinon ils paraissent collés. `RPR.assis`, `RPR.coiffe` : ombres ; `RPR.semelle` : la bride au sol ; `RPR.ombrePiece` : l'ombre d'une pièce qui passe devant.
 - Les boules de cuivre des points de blessure sont retirées ; seule la lueur du contre reste.
 - Ancre : la verge est à 20 du milieu de la pièce (`DX` dans `NV.lien`).
