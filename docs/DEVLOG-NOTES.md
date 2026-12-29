@@ -672,3 +672,74 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Après une défaite, on reprend toujours la phase à sa première partie (au C4, le Grand Blanc reste au Grand Blanc 1).
 
 - C5 : Cendre-Argent tient enfin son épée par la poignée, avec un manche de fer forgé au bout cassé.
+
+## 2026-12-29 · documents (lignes des 27, 28 et 29 décembre)
+- Hub : la première tour brûle pareil, mais le Hub s’ouvre de nouveau vite sur un téléphone lent.
+- Sons : la musique baisse quand une voix parle ; les tours VI et VII (pas encore ouvertes) ont des bruitages plus présents.
+- Les films des Chapitres IV et V ont des bruitages discrets sous la musique.
+- Hauts faits : moins de « sans être touché » aux Chapitres I, V et VI, quelques-uns se gagnent en se faisant avoir ; ceux du septième chapitre sont prêts (tour encore fermée).
+- Des symboles gravés, taillés ou tissés pour de vrai (Chapitres II, IV et V) et les roues de la Fonderie en volume.
+- Chapitre II : la salle de la poulie et la cale du navire sont redessinées, bois, hublots, cordes, caisses et chaînes ; la trappe s’ouvre pour de vrai quand le Veilleur tombe dans la cale.
+- Les maisons du village d’Ashen Vigil et la rue de The Breach ont pris du volume : fenêtres creusées, volets, charpentes, puits avec son seau. Au bout de la rue de The Breach, la tour montre la vraie porte du premier combat.
+- Le Veilleur a de vraies mains : ses doigts se referment sur le bâton, et il ne le lâche plus quand il saute ou prend un coup.
+- Les autres personnages ont aussi de vraies mains : le Colosse serre sa chaîne entre ses doigts, le vieil homme tient sa lanterne par l’anneau, la Sentinelle a des gantelets articulés.
+- Chapitre I : le pont, le menu et l’intro sont redessinés pierre par pierre ; dans la vallée, un vrai village borde la route, et la cloche se voit en haut du Clocher.
+- Les tours, le rempart, les villages des Chapitres V et VI, le clocher du Chapitre I et la cour du tutoriel ont pris du volume ; la tour gelée et les réverbères du Chapitre IV aussi.
+- Hollow Roots : la tour, le muret, les grands arbres et le village sont redessinés en volume, au combat, au menu et dans les films. Le dernier plan de la fin montre un vrai nord, avec ses montagnes et ses sapins sous la neige.
+- La Fonderie est retaillée pierre par pierre : voûte, four, roues, lave. Après une rage, le four et la voûte gardent une vraie cassure. À la fin du chapitre, le village enneigé a ses vraies maisons.
+- Chapitre II : récifs, village de pêcheurs, menu et fin redessinés pièce par pièce. La cloche gravée et les Flèches de la vallée ont une vraie matière.
+- Toute la fin du Chapitre I et le ciel du Clocher ont de nouvelles montagnes, une vraie mer de nuages et une lune peinte.
+- Chapitre IV : la terrasse, la salle de la rosace et les archives sont rebâties pierre par pierre et planche par planche. Vrais nuages et vraies montagnes au loin, neige plus douce.
+- The Breach : murs, dalles et tours taillés pierre par pierre ; nuages plus doux, et un tourbillon qui aspire vraiment.
+- Le Hub et la cour d’entraînement ont été repeints : pierres, rochers, nuages et lumière ont maintenant du volume. La lune est plus douce dans tout le jeu.
+- Chapitre VI : la porte plie et un œil vivant regarde par la fente. Chapitre V : la chambre et l’arme du géant sont redessinées.
+- Ashen Vigil : la crypte, la tour et la chambre sont refaites pierre par pierre, avec leurs montagnes, leurs nuages et leurs fers forgés.
+- Les lanternes, les chaînes et la masse du Colosse tiennent vraiment à ce qui les porte.
+- Chapitre V : le vieil homme repose vraiment dans son lit, la tête dans l’oreiller, et il respire jusqu’à ce qu’il donne sa lumière. Dans les bras du géant, son corps s’abandonne.
+- Chapitre III : les villageois délivrés s’étendent vraiment sur le sol, leur bougie posée droite à leurs pieds.
+- Le sac de la leçon d’esquive est une vraie toile de jute, cousue et nouée.
+- Sur mobile, plus de roue dentée pendant le combat : « Menu » est seul dans le coin, et les réglages sont dans le menu qu’il ouvre.
+- Chapitre V, fin : l’armure du géant éclate en vrais morceaux, sa lame se brise, la cendre et les étincelles sont repeintes. Par la fente de son heaume, on voit enfin son visage : une vieille guerrière à la tresse blanche, dont l’œil se ferme à la fin. La Désenchaînée porte de vraies sangles de cuir déchirées à la ceinture, et sa jambe se plie sous elle.
+- Ashen Vigil : l’armure de la Désenchaînée a de vraies cubitières forgées, des rivets de fer et des filets de laiton terni.
+- La Désenchaînée : son dos s’ouvre sur ses côtes de fer et sa lanterne, sa masse crève la dalle, ses bras tiennent à ses épaules.
+- Vharos et Nocthrys redessinés de près : bras, jambes, cornes, plaies, armure du Roi, feu dans la gueule. Les cornes de Vharos partent de ses tempes, et les tentacules de sa barbe sortent vraiment de sa peau. (à publier avec la tour VI)
+- Chapitre II : à l’entrée la robe de la Voix garde ses pointes ; elle flotte vraiment au-dessus de l’eau. Son cri sort en lumière, et ses éclats de verre sont de vraies lames.
+- Chapitre II : l’ancre de l’Ancien est enchaînée à son dos, et ses poings ont un vrai pouce.
+- Chapitre IV : sous son capuchon, le Scribe a enfin un visage : un vieil homme à lunette, penché sur sa page, qui ferme les yeux à la fin.
+- Chapitre V : le vieil homme a de vraies jambes dans ses bottes, et le bras qui tient sa lanterne part de son épaule.
+- Chapitre IV : la Sentinelle a de vrais bras, des cubitières forgées, un col de mailles sous le casque et une cape qui plisse. Les cinq Frères de givre ne se ressemblent plus.
+- Chapitre I : le Colosse a une vraie gueule et des fissures creusées dans la pierre ; ce qu’on lui casse reste cassé jusqu’au bout.
+- Chapitre II : les tentacules s’enroulent vraiment autour du Phare, et chaque rage déchire sa coque en tôle tordue.
+- Chapitre III : les Égarés lèvent le bras depuis l’épaule sans se cacher le visage, chacun a sa propre blessure, et leurs robes se plient quand ils tombent. Le Chef serre son bâton dans de vraies mains.
+- Chapitre III : la Souche a de vraies mains de racines qui griffent le sol, ses bras sortent du tronc, sa mousse est touffue, et au dernier coup elle brûle du dedans.
+- Chapitre III : le Cerf est en bois jusqu’aux sabots : genoux noueux, sabots fendus, une queue de racines, et de vraies lianes enroulées à sa ramure, qui pendent quand il baisse la tête.
+- La poussière, la cendre soufflée et la neige secouée volent en vraie poudre, et les pierres cassées sont de vrais blocs taillés, les mêmes dans tout le jeu.
+- Parades, sons de cloche, rayons et ripostes sont de vraies lumières : elles éclairent le décor et les boss au lieu d’être posées dessus.
+- Les réglages ont un volume général, au-dessus de la musique et des bruitages.
+- La langue se choisit dans les réglages, au Hub comme dans les chapitres, et vaut pour tout le jeu. Au tout premier lancement, le jeu la demande.
+- Chapitre IV : les dorures de la Sentinelle et du Scribe sont en vieux laiton terni, usé, pris dans l’armure et l’étoffe.
+- Cour d’entraînement : l’agrafe et les galons du vieux maître sont en laiton terni.
+- Le Veilleur a un bâton de vieux laiton forgé, et l’or de sa tenue est peint dans le tissu : il suit les plis. Sa main du bas serre vraiment le bâton. Dans la cour, Vharos jeune a un vrai bâton d’apprenti, taillé dans une branche.
+- The Breach : l’or du Doyen et du Roi est peint dans leurs étoffes, il suit les plis. (à publier avec la tour VI)
+- Ashen Vigil : les dernières dorures du vieil homme et de sa lanterne sont en laiton terni.
+- Chaque parade parfaite allume une petite lueur qui tourne autour de la lanterne du Veilleur, à la place des losanges dorés.
+- Au premier lancement, tu choisis le Veilleur ou la Veilleuse, et tu peux changer au Hub. Leur cape est un vrai tissu lourd : une vague la descend, l’ourlet ondule, et la tresse de la Veilleuse la suit.
+- Chapitre IV : la neige épouse l’armure de la Sentinelle et le capuchon du Scribe ; elle se détache en mottes quand on frappe.
+- Les Veilleurs n’ont plus qu’un signe, le même partout : sur la tunique, les bannières, les armures et la pierre.
+- Sur téléphone, dans la cour, l’explication du geste s’affiche sous les pieds du Veilleur : elle ne cache plus le sac ni le mannequin.
+- Les boss enchaînent leurs sorts au hasard partout de la même façon : deux au plus, trois seulement en Difficile à la fin d’un boss en deux parties.
+- Le blocage et le coup reçu sonnent pareil dans tous les chapitres. Percer laisse le même temps partout, R relance depuis la carte de défaite, et le dôme se lève dès qu’on appuie avant un sort à tenir.
+- Chapitre V : à la fin du premier combat, un vrai mur de flammes se lève derrière le vieil homme ; à la fin du deuxième, la verrière éclate en vraies lames de verre.
+- Chapitre IV : la glace se brise en vrais morceaux épais, les pages s’enroulent en volant, et la Sentinelle refroidit du bord vers le cœur quand elle tombe. À la fin, le givre pousse sur la tour en bouquets de cristaux.
+- Chapitre III : la Souche éclate dans le fil de son bois et laisse sortir une lumière verte, le feu qui chasse les Égarés est un vrai mur de flammes, et les racines qui bâillonnent la cloche ou emportent un villageois sont de vraies ronces.
+- Chapitre II : les pics du Phare sont de vraies gerbes d’eau et de vrais rochers, le miroir de la Voix éclate en lames de verre, et à la fin la terre se déchire pour de bon jusqu’à nos pieds.
+- La lueur du coup reçu a la même force dans tous les chapitres.
+- Dans les contres, les explosions s’ouvrent en vraie lumière, sans traits ni aiguilles.
+- Dans les contres, les étincelles sont de vraies braises rondes, avec leur traîne.
+- Chapitre I : le volcan crache de vraies gerbes de lave, le pont s’ouvre sur un vrai trou de pierres et de feu, et le Colosse ressort du four couvert d’une lave qui épouse son visage. À la fin, les tours se fendent pour de bon.
+- The Breach : les contres sont de vraies flammes et de vraie lumière, le dragon s’illumine à travers ses propres écailles, et la porte éclate en vraies planches. À la fin, l’obsidienne gagne tout le corps du Monstre, casse en plaques et laisse voir le Roi, puis le vieil homme. (à publier avec la tour VI)
+- Chapitre I : la cloche du Clocher pend au cœur de sa charpente, derrière la poutre et ses glaçons. Elle est en vieux bronze martelé, et son battant frappe vraiment le bord.
+- Chapitre I : la citadelle des Veilleurs se voit au loin sur sa montagne, dans l’intro et depuis le pont ; dans la cour, elle a gagné ses remparts et sa porte.
+- Une carte des Flèches liées s’ouvre dans le Hub (bouton Carte) : le chemin parcouru s’y coud après chaque cloche.
+- Dans la cour, les leçons d’esquive et de coup critique (« Le geste parfait ») sont ouvertes dès le début, et « Entraîne-toi » aussi.
+- Sur écran large, le Chapitre VI remplit tout l’écran. Les ombres du Chapitre IV glissent sur le dôme au lieu d’y entrer. La porte du Chapitre VI éclate en vraies pièces de bois et de fer. L’esprit mène le navire du Chapitre II de loin. Sons : pause commune, volumes rapprochés, boucles sans clic. (à publier avec la tour VI)
