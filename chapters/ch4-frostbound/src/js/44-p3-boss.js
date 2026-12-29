@@ -89,17 +89,58 @@ const Q=cuve('requin',{fin:()=>plume(104,122,40,30),pl:()=>plume(110,40,8,22),c0
 /* ondulation : bandes du calque, chacune posée sur l'échine avec sa pente */
 function onde(c,im,t,al){const n=26,x0=-24,w=SL+44,g=c.globalAlpha;c.globalAlpha=g*al;const kx=im.width/w,sw=im.width,sh=im.height;for(let i=0;i<n;i++){const a=x0+w*i/n,b=x0+w*(i+1)/n+.7,ya=spine(Math.max(0,a/SL),t),yb=spine(Math.max(0,(a+w/n)/SL),t),m=(yb-ya)/(w/n);c.save();c.transform(1,m,0,1,0,ya-m*a);const X=(a-x0)*kx,W1=Math.min(sw-X,(b-a)*kx);c.drawImage(im,X,0,W1,sh,a,-140,W1/kx,250);c.restore()}c.globalAlpha=g}
 return{onde,dent,dechire,feles,LIP,corps,nageoire,Q}})();
+/* ---------- ses yeux : la recette commune (LB.oeil : globe mouillé, iris à fibres, pupille en fente), dans ses tons de glace ----------
+   Demande de Kevin, 29 déc. 2026 : « oeil du requin à la umbrynn ? ». L'orbite est creusée d'encre, les paupières sont taillées comme la peau qui les porte.
+   oeilB(c,x,y,s,an,k,o) : s demi-largeur ; k ouverture ; o.p paupières ('glace' la tête, 'page' le dos et le ventre, 'encre' l'aileron) ; o.nu : le globe seul, qui reste allumé dans l'ombre ; o.gx, o.gy regard.
+   Un petit œil est une seule image cuite (ouverture et regard par crans) ; un grand se peint en direct. */
+const OEILB=(()=>{const FIN=[34,20,12,7,4.5],CR={k:12,g:4},L=new Map(),R=[[0,[3,12,34]],[.35,[24,86,132]],[.62,[72,160,196]],[.85,[164,222,234]],[1,[240,252,248]]];
+  const Tg=(r,v,a)=>{v=cl(v);let i=1;while(i<R.length-1&&R[i][0]<v)i++;const [u0,A]=R[i-1],[u1,B]=R[i],m=(v-u0)/(u1-u0);return`rgba(${A.map((q,j)=>Math.round(lp(q,B[j],m))).join()},${a==null?1:a})`};
+  const P={},cuit=(n,f)=>{const l=P[n];return l&&l.width?l:P[n]=LB.cacheLayer(100,100,c=>{c.translate(50,50);f(c)},{k:n==='irisN'?2:1.6})};
+  const piece={globe:c=>LB.oeil.globe(c,0,0,34,{tons:['#38598a','#152a54','#070f29','#02040f'],r:24,veine:'rgba(120,176,220,.28)',veines:14,fourche:1}),
+    globeN:c=>LB.oeil.globe(c,0,0,34,{tons:['#2c4470','#101d40','#050b20','#01030c'],r:22,veine:'rgba(96,140,190,.3)',veines:16,fourche:1}),
+    /* un anneau de glace allumé autour d'une fente : rien d'humain */iris:c=>{const h=c.createRadialGradient(0,0,14,0,0,34);h.addColorStop(0,'rgba(120,206,236,.55)');h.addColorStop(1,'rgba(60,140,196,0)');c.fillStyle=h;c.fillRect(-36,-36,72,72);LB.oeil.iris(c,0,0,24,(r,v,a)=>Tg(r,.34+v*.66,a),{trou:.42,n:58});const g=c.createRadialGradient(0,0,5,0,0,17);g.addColorStop(0,'rgba(2,6,20,.96)');g.addColorStop(.6,'rgba(4,14,38,.82)');g.addColorStop(1,'rgba(10,40,80,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,17,0,TAU);c.fill();LB.oeil.fente(c,0,0,25,7,Tg)},
+    /* celui du parasite : presque noir, l'anneau pâle de l'éclipse pour tout regard */irisN:c=>{LB.oeil.iris(c,0,0,20,(r,v,a)=>Tg(r,v*.27,a==null?1:a*.7),{trou:.5,n:54});LB.oeil.eclipse(c,0,0,8.4,Tg,.8)}};
+  const pose=(c,n,x,y,z,qx,qy)=>{const h=50*z;c.drawImage(cuit(n,piece[n]),x-h*(qx||1),y-h*(qy||1),2*h*(qx||1),2*h*(qy||1))};
+  /* la fente des paupières, élargie de d */
+  const am=(c,s,k,d,l)=>{const X=l*s+d,h=.94*s*k+d,b=.7*s*k+d;c.beginPath();/* l'arcade tombe vers le museau : le regard est mauvais */c.moveTo(-X,.2*s);c.bezierCurveTo(-.72*X,-h*.62,.3*X,-h*1.42,X,-.16*s);c.bezierCurveTo(.86*X,b*1.24,-.5*X,b*1.36,-X,.2*s)};
+  const PAU={glace:['peau',.4,.68,.95],page:['peau',.36,.58,.9],encre:['encre',.3,.46,.74]};
+  function vif(c,s,k,o){const T=K4.T,N=o.noir,l=N?1.06:o.p==='page'||o.p==='encre'?1.36:.98,[ra,v0,v1,v2]=PAU[o.p||'glace'],kk=cl(k),gx=o.gx==null?-.4:o.gx,gy=o.gy||0,mi=o.p==='page'?.5:.8;c.lineJoin='round';
+    if(!o.nu){/* le creux, puis deux paupières épaisses : celle du haut avance et prend la lune, celle du bas est dans l'ombre */
+      c.fillStyle=T('encre',.02);am(c,s,Math.max(mi,kk),s*(o.loin?.52:.36),l);c.fill();
+      c.save();am(c,s,Math.max(mi*.94,kk*.96),s*.25,l);c.clip();c.fillStyle=T(ra,v0);c.fillRect(-3*s,-2*s,6*s,2*s);c.fillStyle=T(ra,v0-.2);c.fillRect(-3*s,.02*s,6*s,2*s);
+      K4.poly(c,[[-l*s*1.3,-.05*s],[-.6*l*s,-1.05*s],[.05*s,-1.5*s],[.2*l*s,-.62*s],[-.5*l*s,-.5*s]],T(ra,v1));K4.poly(c,[[.2*l*s,-.62*s],[.1*l*s,-1.5*s],[l*s*1.3,-.6*s],[l*s*1.2,0]],T(ra,(v0+v1)/2));K4.poly(c,[[-.2*l*s,.5*s],[.5*l*s,.5*s],[.7*l*s,1.4*s],[-.3*l*s,1.4*s]],T(ra,v0-.08));
+      c.restore();c.strokeStyle=T(ra==='encre'?'encre':'os',v2,.9);c.lineWidth=s*.09;c.beginPath();c.moveTo(-(l*s+s*.2),-.1*s);c.bezierCurveTo(-.6*l*s,-1.05*s*Math.max(mi,kk)-s*.27,.36*l*s,-1.12*s*Math.max(mi,kk)-s*.27,l*s*.92,-.42*s);c.stroke()}
+    if(kk<.06){if(!o.nu){c.strokeStyle=T('encre',.02);c.lineWidth=s*.14;c.beginPath();c.moveTo(-l*s,.1*s);c.quadraticCurveTo(0,.34*s,l*s,0);c.stroke()}return}
+    if(!o.nu){c.fillStyle=T('encre',.02);am(c,s,kk,s*.1,l);c.fill()}
+    c.save();am(c,s,kk,0,l);c.clip();const z=s/34*Math.max(1,l*.92),X=gx*s*.3*l,Y=gy*s*.2;pose(c,N?'globeN':'globe',0,0,z*1.06);
+    const vu=o.vu==null?1:o.vu;if(vu>.02){const g=c.globalAlpha;c.globalAlpha=g*vu;pose(c,N?'irisN':'iris',X,Y,s/34*1.1,1-.14*Math.abs(gx),1);c.globalAlpha=g;if(o.nu&&!N){/* il reste allumé dans l'ombre : l'anneau brûle froid */const h=c.createRadialGradient(X,Y,s*.2,X,Y,s*.82);h.addColorStop(0,'rgba(150,226,248,0)');h.addColorStop(.38,'rgba(206,246,255,.95)');h.addColorStop(.62,'rgba(150,226,248,.7)');h.addColorStop(1,'rgba(70,160,214,0)');c.fillStyle=h;c.fillRect(-2*s,-2*s,4*s,4*s)}if((o.loin||o.nu)&&!N){/* de loin, une pupille franche */c.fillStyle='#030817';c.beginPath();c.ellipse(X,Y,s*.15,s*.6,0,0,TAU);c.fill()}}
+    /* l'ombre de la paupière sur le globe, puis la cornée, qui ne suit pas le regard */
+    const y0=-.9*s*kk,O=c.createLinearGradient(0,y0,0,y0+.75*s);O.addColorStop(0,'rgba(3,10,30,.85)');O.addColorStop(.5,'rgba(3,10,30,.28)');O.addColorStop(1,'rgba(3,10,30,0)');if(!o.nu||s>12){c.fillStyle=O;c.fillRect(-1.6*s,y0-s*.4,3.2*s,1.2*s)}
+    LB.oeil.mouille(c,X*.5,Y*.4,s*.92,Math.min(1,kk*1.5)*(N?.85:1));c.restore()}
+  LB.mem.set('p3-yeux',{uses:['p3'],free(){L.forEach(LB.mem.zero);L.clear();for(const n in P){LB.mem.zero(P[n]);delete P[n]}}});
+  const q=(v,n)=>Math.round(v*n)/n;
+  return(c,x,y,s,an,k,o)=>{o=o||{};LB.mem.use('p3-yeux');c.save();c.translate(x,y);c.rotate(an);const M=c.getTransform(),px=s*Math.max(Math.hypot(M.a,M.b),Math.hypot(M.c,M.d));
+    if(px>FIN[0])vif(c,s,k,o);
+    else{let n=0;while(n<4&&px<=FIN[n+1])n++;const F=FIN[n],u=Object.assign({},o,{gx:q(o.gx==null?-.4:o.gx,CR.g),gy:q(o.gy||0,CR.g),vu:q(o.vu==null?1:o.vu,6),loin:n>1}),kq=q(cl(k),CR.k),cle=[F,kq,u.gx,u.gy,u.p||'',u.nu?1:0,u.noir?1:0,u.vu].join();let im=L.get(cle);
+      /* peint en grand puis réduit d'un coup : à la taille du jeu, la fente et la paupière restent nettes */if(!im||!im.width)L.set(cle,im=LB.cacheLayer(F*4,F*3.6,g=>{const B=LB.cacheLayer(136,122.4,h=>{h.translate(68,61.2);vif(h,34,kq,u)},{k:1,jet:true});g.imageSmoothingQuality='high';g.drawImage(B,0,0,F*4,F*3.6);LB.mem.zero(B)},{k:1}));const z=s/F;c.drawImage(im,-F*2*z,-F*1.8*z,F*4*z,F*3.6*z)}
+    c.restore()}})();
+/* le regard, commun à toute la grappe : il cherche le Veilleur, glisse, s'arrête, repart */
+const regardB=t=>{const u=t*.42,i=Math.floor(u),f=ez(S01(u-i,0,.16)),h=n=>LB.matiere.H(n,61);return{gx:-.15-.75*lp(h(i-1),h(i),f),gy:.1+.6*lp(h(i+90)-.4,h(i+91)-.4,f)}};
 /* ---------- la plume, partout la même : aileron, queue, plume du Scribe ---------- */
 const vane=function(c,L,Hh,o){o=o||{};const Q=GB4.Q,big=Hh>L*.6,im=big?Q.fin:Q.pl,l=big?104:110,h=big?122:40,d=big?40:8;c.save();c.scale(L/l,Hh/h);if(!o.deep){c.beginPath();c.rect(-l,-h-20,l*3,h+20);c.clip()}c.drawImage(im,-l*.12,-h-8,l*1.3,h+d+16);c.restore();
   const e=o.eye==null?0:o.eye,x=BOSS_T.quill.eye[0]*L+L*.06,y=BOSS_T.quill.eye[1]*Hh,s=L*.066;c.save();c.translate(x,y);c.rotate(-.6);
-  if(e>.02){c.fillStyle='#020612';c.beginPath();c.moveTo(-s*1.9,0);c.quadraticCurveTo(0,-s*1.9*e-1,s*1.9,0);c.quadraticCurveTo(0,s*1.9*e+1,-s*1.9,0);c.fill();c.fillStyle='#8fc4d8';c.beginPath();c.ellipse(0,0,s*1.05,s*.86*e,0,0,TAU);c.fill();c.fillStyle='#effaf4';c.beginPath();c.ellipse(-s*.1,-s*.12*e,s*.8,s*.6*e,0,0,TAU);c.fill();c.fillStyle='#020612';c.beginPath();c.ellipse(0,0,s*.17,s*.74*e,0,0,TAU);c.fill()}
+  if(e>.02)OEILB(c,0,0,s*1.32,0,Math.min(1,e),{p:'encre',gx:-.3});
   else{c.strokeStyle='#5f92b2';c.lineWidth=Math.max(.6,L*.014);c.beginPath();c.moveTo(-s*1.4,0);c.quadraticCurveTo(0,s*.7,s*1.4,0);c.stroke()}c.restore()};
 const quill=function(c,x,y,a,al,o){o=o||{};const K=BOSS_T.quill,T=K4.T;c.save();c.translate(x,y);c.rotate(a);c.globalAlpha*=al;K4.poly(c,[[6,-1.9],[K.len,-1.1],[K.len,1.1],[6,1.9]],T('encre',.04));K4.poly(c,[[8,-1.5],[K.len,-.8],[K.len,0],[8,-.1]],T('os',.92));K4.poly(c,[[-1,0],[10,-3],[15,-1.4],[15,1.4],[10,3]],T('encre',.05));K4.poly(c,[[1,0],[10,-2],[14,-1],[4,.2]],T('os',.5));c.translate(K.vane[0],0);vane(c,K.vane[1],K.vane[2],{eye:o.eye});c.restore()};
 /* la lune avalée, derrière les côtes */
 const bellyMoon=(c,x,y,A,t)=>{const Rr=31,b=A*(W_.bel==null?1:W_.bel),g=c.globalAlpha;c.save();c.translate(x,y);c.globalAlpha=g*A;c.fillStyle='#051030';c.fillRect(-150,-60,300,120);c.globalAlpha=g*b;if(b>0){for(let i=0;i<11;i++){const a=i/11*TAU+t*.1,w=.07+.05*((i*3)%4)/3;c.fillStyle=i%2?'rgba(96,160,200,.42)':'rgba(170,214,226,.36)';c.beginPath();c.moveTo(Math.cos(a)*20,Math.sin(a)*20);c.lineTo(Math.cos(a-w)*160,Math.sin(a-w)*160);c.lineTo(Math.cos(a+w)*160,Math.sin(a+w)*160);c.fill()}
     c.fillStyle='rgba(150,206,226,.5)';c.beginPath();c.arc(0,0,Rr+7,0,TAU);c.fill();c.rotate(Math.sin(t*.4)*.2);c.drawImage(V4.Q.lune,-Rr*1.1,-Rr*1.1,Rr*2.2,Rr*2.2)}c.restore()};
-/* œil pâle et fixe, pris dans l'encre */
-const oeil4=(c,x,y,s,an,k)=>{c.save();c.translate(x,y);c.rotate(an);c.fillStyle='#030817';c.beginPath();c.ellipse(0,0,s+3.2,s*.7+2.6,0,0,TAU);c.fill();c.fillStyle='#8cc0d4';c.beginPath();c.ellipse(0,0,s,Math.max(.3,s*.66*k),0,0,TAU);c.fill();c.fillStyle='#f4fcf2';c.beginPath();c.ellipse(-s*.08,-s*.1*k,s*.74,Math.max(.2,s*.44*k),0,0,TAU);c.fill();c.fillStyle='#030817';c.beginPath();c.ellipse(-s*.12,0,s*.15+.2,Math.max(.2,s*.58*k),0,0,TAU);c.fill();c.restore()};
+/* œil de la grappe, pris dans la glace */
+const oeil4=(c,x,y,s,an,k,o)=>OEILB(c,x,y,s+1,-.1+.12*Math.sin(an*5),k,o);
+/* l'œil du parasite, dans l'orbite du requin : la glace s'est creusée autour, le globe noir y est enfoncé ; vu : ce qui lui reste de regard */
+const orbiteN=(c,x,y,k,rg,vu)=>{const T=K4.T,Z=[[-15,1],[-13,-8],[-5,-12.6],[6,-12.4],[14,-6],[14.6,3],[8,10.6],[-4,11.4],[-12,8]];c.save();c.translate(x,y);c.scale(k,k);Z.forEach((p,i)=>{const n=Z[(i+1)%9],v=[.52,.8,.96,.86,.6,.3,.16,.2,.34][i];K4.poly(c,[p,n,[n[0]*.8,n[1]*.78],[p[0]*.8,p[1]*.78]],T('peau',v))});K4.poly(c,Z.map(p=>[p[0]*.84,p[1]*.82]),T('encre',.02));
+  OEILB(c,0,.4,11.4,-.2,.98,{noir:1,nu:1,gx:rg.gx*.8,gy:rg.gy*.8,vu});
+  /* la paupière de glace mord sur le globe */K4.poly(c,[[-12.6,-1],[-10.6,-6.6],[-4,-10.2],[5,-10],[11.6,-5],[12,-1.6],[7,-6],[0,-7.6],[-7,-5.6]],T('peau',.5));K4.brise(c,[[-12.6,-1],[-7,-5.6],[0,-7.6],[7,-6],[12,-1.6]],T('encre',.02),1.2);K4.brise(c,[[-13,-7],[-5,-11.6],[6,-11.4],[13,-5.6]],T('os',1,.95),1.3);c.restore()};
 const shark=function(c,X,Y,o){const bl=W_.bl||{},nb=(bl.mus|0)+(bl.nag|0)+(bl.dos|0)+(bl.fin|0)+(bl.queue|0),A=o.adv||0,ek=o.eyesK==null?1:o.eyesK,t=o.t,jaw=o.jaw||0,K=BOSS_T.shark,Q=GB4.Q,T=K4.T,yAt=u=>spine(u,t),g0=c.globalAlpha,pt=o.part,tout=!pt,inv=W_.S&&W_.S.fl<0;   /* part : une pièce seule, pour le demi-tour */
   c.save();if(o.clip!=null){c.beginPath();c.rect(-300,-400,W+600,o.clip+400);c.clip()}c.translate(X,Y);c.rotate((o.a||0)+(tout&&!W_.sansNag?nb:0)*.007*Math.sin(o.t*5.1)*Math.max(0,Math.sin(o.t*1.15)));c.translate(-SL*.45,0);
   const nag=(im,s)=>{c.save();c.translate(SL*.33,yAt(.33)+hw(.33)*.46);c.scale(s,s);c.rotate(.5+Math.sin(t*1.3+(s<1?1:0))*.12);c.drawImage(im,-14,-34,130,120);c.restore()};if(tout&&!W_.sansNag)nag(bl.nag&&inv?BLW.nag(1):Q.nf,.82);
@@ -126,12 +167,13 @@ const shark=function(c,X,Y,o){const bl=W_.bl||{},nb=(bl.mus|0)+(bl.nag|0)+(bl.do
     /* côtes : os courbes, une de haut, une de bas */
     for(let i=1;i<M;i++){const a=up[i],b=dn[i],gap=b[1]-a[1];if(gap<3)continue;const f=i%2,l=gap*(.84-.42*A),x=a[0],y=f?a[1]-2:b[1]+2,d=f?1:-1,w=3.6;for(const [k,v] of [[1,.36],[.45,.86]]){c.fillStyle=T('os',v-(f?0:.14));c.beginPath();c.moveTo(x-w*k,y);c.quadraticCurveTo(x-6-w*k,y+d*l*.5,x+4,y+d*l);c.quadraticCurveTo(x-1.6+w*k*.4,y+d*l*.5,x+w*k,y);c.fill()}}
     c.restore();K4.ligne(c,up.map(q=>[q[0],q[1]-2.6]),T('os',.95,.8),1.5);K4.ligne(c,dn.map(q=>[q[0],q[1]+2.4]),T('peau',.9,.55),1.1);if(cou)NS3.points(c,up,dn,cou)}
+  const rg=regardB(t);
   /* yeux à l'encre sur les feuillets : ils s'ouvrent l'un après l'autre */
-  [[.34,-.55],[.5,.6],[.63,-.55],[.8,-.1]].forEach(([u,v],i)=>{if(A>.5&&i&&i<3)return;const x=u*SL,y=yAt(u)+hw(u)*v,op=cl(Math.sin(t*.7+i*1.9)*1.4+.5)*(W_.oeil?W_.oeil(12+i):1),s=6.6-i*.6;c.save();c.translate(x,y);c.rotate(.1);c.fillStyle='#030817';c.beginPath();c.moveTo(-s*2,0);c.quadraticCurveTo(0,-s*1.5*op-1.4,s*2,0);c.quadraticCurveTo(0,s*1.5*op+1.4,-s*2,0);c.fill();if(op>.08){c.fillStyle='#d8eeec';c.beginPath();c.ellipse(-s*.2,0,s*.86,s*.62*op,0,0,TAU);c.fill();c.fillStyle='#030817';c.beginPath();c.ellipse(-s*.35,0,s*.17,s*.56*op,0,0,TAU);c.fill()}c.restore()});
+  [[.388,-.64],[.5,.68],[.63,-.68],[.8,-.1]].forEach(([u,v],i)=>{if(A>.5&&i&&i<3)return;const x=u*SL,y=yAt(u)+hw(u)*v,op=cl(Math.sin(t*.7+i*1.9)*1.4+.5)*(W_.oeil?W_.oeil(12+i):1),s=6.6-i*.6;OEILB(c,x,y,s*[1.12,.94,1.02,.84][i],.1,cl(op),Object.assign({p:'page'},rg))});
   /* orbite qui pleure l'encre, grappe d'yeux */
   {const ex=SL*.1,ey=y0-15;for(let k=0;k<3;k++){c.strokeStyle=T('encre',.03);c.lineWidth=3.2-k*.8;c.beginPath();c.moveTo(ex-3+k*5,ey+5);c.bezierCurveTo(ex-2+k*7,ey+14,ex+5+k*8,ey+18,ex+4+k*10,ey+26+k*4);c.stroke();const u=(t*.5+k*.31)%1;c.globalAlpha=g0*(1-u*u);c.fillStyle=T('encre',.05);c.beginPath();c.ellipse(ex+5+k*10,ey+30+k*4+u*u*60,1.5,3.6,0,0,TAU);c.fill();c.globalAlpha=g0}
-    c.fillStyle='#020612';c.beginPath();c.ellipse(ex,ey,12.6,9.6,-.2,0,TAU);c.fill();c.strokeStyle=T('os',.95,.9);c.lineWidth=1.5;c.beginPath();c.ellipse(ex,ey,12.4,9.4,-.2,Math.PI*1.05,Math.PI*1.9);c.stroke();if(!W_.oeil||W_.oeil(11)>.1){c.fillStyle='#f4fcf2';c.beginPath();c.arc(ex-1,ey,1.7,0,TAU);c.fill()}}
-  (A>0?K.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):K.eyes).forEach(([u,dy,s0],i)=>bl.mus&&BLW.creve(u*SL,dy)?0:oeil4(c,u*SL,yAt(u)+dy,s0*.86*(1+.3*A),-.5+i*.23,(.8+.2*A)*ek*(W_.oeil?W_.oeil(i):1)));
+    orbiteN(c,ex,ey,1,rg,W_.oeil?W_.oeil(11):1)}
+  (A>0?K.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):K.eyes).forEach(([u,dy,s0],i)=>bl.mus&&BLW.creve(u*SL,dy)?0:oeil4(c,u*SL,yAt(u)+dy,s0*.86*(1+.3*A),-.5+i*.23,(.8+.2*A)*ek*(W_.oeil?W_.oeil(i):1),rg));
   if(o.tear>0)pearl(c,SL*.1,y0-12+o.tear*10,15*o.tear,t);
   if(tout&&!W_.sansNag)nag(bl.nag&&!inv?BLW.nag():Q.n,1);if(nb&&tout&&!W_.sec)BLW.suinte(c,t,bl,A,yAt,g0);c.restore()};
 const finCut=function(c,x,y,t,s,eye){c.save();c.translate(x-52*s,y+4);c.scale(s,s);if(W_.bl&&W_.bl.fin)BLW.fin(c,104,122,{eye:eye==null?1:eye});else vane(c,104,122,{eye:eye==null?1:eye});c.restore();

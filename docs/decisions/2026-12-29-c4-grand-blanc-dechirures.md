@@ -1,4 +1,4 @@
-# C4 : déchirures du Grand Blanc, lance des Frères (à valider)
+# C4 : déchirures et yeux du Grand Blanc, lance des Frères (à valider)
 
 Demande de Kevin : « toujours une vraie déchirure », « Laisse l'oeil neuf pointer les défauts ensuite ».
 
@@ -8,3 +8,12 @@ Demande de Kevin : « toujours une vraie déchirure », « Laisse l'oeil neuf po
 - Frères de givre : la lance est tenue au poing jusqu'au lâcher (`LANCE1`), jamais devant le visage. Instant du coup inchangé.
 - Relecture par un œil neuf, corrigé : boule de la nageoire (plaque taillée), cordons des ouïes (coulures qui s'amincissent), bout de queue, œil qui débordait de la cassure, œil posé sur les dents de face, corps en marches d'escalier au demi-tour.
 - Relevé, pas corrigé, dessins d'avant ce lot : demi-tour rapide, bandages qui disparaissent au demi-tour, base de l'aileron au demi-tour, côtes de la lune à la mort, liseré orange du ventre, rayons de lune, main des Frères au lâcher.
+
+## Yeux (à valider)
+
+Demande de Kevin, 29 déc. : « oeil du requin à la umbrynn ? ».
+
+- Tous les yeux (tête, dos, ventre, queue, aileron, demi-tour, gueule de face, livre) passent par la recette commune `LB.oeil` : globe presque noir, iris en anneau de glace allumé, pupille en fente, arcade qui tombe vers le museau (`OEILB`, 44-p3-boss.js). Rien d'humain (pas de blanc d'œil, pas de coin rose : retour de Kevin sur le Sans-Fond). Toute la grappe regarde dans le même axe, vers le Veilleur.
+- Le gros œil noir est celui du parasite : globe noir en volume, anneau pâle de l'éclipse, enfoncé dans une orbite de glace taillée (`orbiteN`).
+- Coût : un petit œil est une seule image cuite, un grand se peint en direct.
+- L'œil du dos est posé sur les feuillets, plus à cheval sur le bord de la tête. Les yeux partis avec le front ne reviennent plus dans la scène de la lune.

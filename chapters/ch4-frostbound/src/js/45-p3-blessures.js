@@ -148,9 +148,9 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
     /* bout du museau */
     {const Z=[P(-12,-1,-1),P(-12,-1,1),P(-8,5,1),P(-8,5,-1)];poly(c,Z,T('peau',.8+dk));brise(c,[Z[0],Z[1]],T('os',1),1.4);if(s>.3)for(const q of [-1,1]){const z=P(9,-5,q);c.fillStyle=T('encre',.02);c.beginPath();c.ellipse(z[0],z[1],2.6*s*kf,1.9*kf,q*.5,0,TAU);c.fill()}}
     /* yeux : chaque joue a les siens */
-    for(const q of [loin,pr]){const vis=q===pr?ab*.85+s*.6:s*.6-ab*.85;if(vis<.08)continue;const vx=Math.min(1,vis);
-      {const z=P(44,-13,q);c.save();c.translate(z[0],z[1]);c.scale(vx*(q*C>=0&&ab>.2?pr:q*-1),1);c.scale(kf,kf);c.fillStyle='#020612';c.beginPath();c.ellipse(0,0,12.6,9.8,-.2,0,TAU);c.fill();c.strokeStyle=T('os',.95,.9);c.lineWidth=1.5;c.beginPath();c.ellipse(0,0,12.4,9.6,-.2,Math.PI*1.05,Math.PI*1.9);c.stroke();c.fillStyle='#f4fcf2';c.beginPath();c.arc(-1,0,2,0,TAU);c.fill();c.restore()}
-      (A>0?BOSS_T.shark.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):BOSS_T.shark.eyes).forEach(([u,dy,r0],i)=>{const x=u*SL,h=lin(HAUT,x);if(bl.mus&&BLW.creve(x,dy))return;const z=P(x,Math.max(dy,h+5),q);c.save();c.translate(z[0],z[1]);c.scale(vx*pr,1);oeil4(c,0,0,r0*.86*(1+.3*A)*kf,-.5+i*.23,(.8+.2*A)*(S.eyesK==null?1:S.eyesK));c.restore()})}
+    for(const q of [loin,pr]){const vis=q===pr?ab*.85+s*.6:s*.6-ab*.85;if(vis<.14)continue;const vx=Math.min(1,vis)*S01(vis,.12,.36);/* vu par la tranche, l'œil rentre dans la glace */
+      {const z=P(44,-13,q);c.save();c.translate(z[0],z[1]);c.scale(vx*(q*C>=0&&ab>.2?pr:q*-1),1);c.scale(kf,kf);orbiteN(c,0,0,1,regardB(t),1);c.restore()}
+      (A>0?BOSS_T.shark.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):BOSS_T.shark.eyes).forEach(([u,dy,r0],i)=>{const x=u*SL,h=lin(HAUT,x);if(bl.mus&&BLW.creve(x,dy))return;const z=P(x,Math.max(dy,h+5),q);c.save();c.translate(z[0],z[1]);c.scale(vx*pr,1);oeil4(c,0,0,r0*.86*(1+.3*A)*kf,-.5+i*.23,(.8+.2*A)*(S.eyesK==null?1:S.eyesK),regardB(t));c.restore()})}
     /* de profil, la peinture du flanc revient par-dessus */
     const al=S01(ab,.86,.07);if(al>0){c.save();c.globalAlpha=g0*al;for(let i=0;i<16;i++){const xa=lp(-20,152,i/16),xb=lp(-20,152,(i+1)/16),y=lin(HAUT,xa)*.3,R=x=>{const f=S01(x,92,56),u=Math.max(0,x/SL),z=at(zs,u),zh=zj-(x-PV)*s,a2=th(u);return[lp(P(x,y,pr)[0],px(u)+pr*hw(u)*.434*Math.sin(a2)*K(z),f),lp(K(zh),K(z),f),lp(zh,z,f)*TOUR_T.plonge]},A1=R(xa),B1=R(xb);bande([A1[0],xa],[B1[0],xb],0,(A1[1]+B1[1])/2,A1[2],B1[2])}c.restore()}
     crocs(pr)}
