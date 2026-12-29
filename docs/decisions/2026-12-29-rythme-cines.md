@@ -31,3 +31,7 @@ Deux passages : plus aucun arrêt aux changements de plan. Attente avant le film
 - Cause : le corps du combat et celui du sort étaient deux images fondues l'une dans l'autre, et feu, ailes et secousse repartaient de zéro.
 - Le sort part de la pose exacte du corps (`GST.prise`, `m.prend`) et la rend au combat (`m.rend`) : contre, raté et défaite compris. Au Clocher, il décroche le marteau de son dos et l'y range. Un coup raté n'emmène plus la caméra vers la cloche.
 - Phase II : d'un sort au suivant, la pose glisse en 0,3 s au lieu de sauter. Temps des sorts, coups et contres inchangés.
+
+## Accord (Kevin, 29 déc., 20:58 UTC)
+
+- À la question « Si le raccord te va, je fusionne tout. Avec ça, 21 images du C1 changent très légèrement (maillons de la chaîne, doigts, jambes, flammes). Ton accord vaudra aussi pour elles. », avant et après joints, Kevin répond : « Ok ». Il vaut pour le raccord de l'ultime, les 21 images de référence du C1 et la fusion.
