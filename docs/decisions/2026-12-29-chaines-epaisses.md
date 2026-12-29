@@ -13,3 +13,6 @@ Planche : `docs/planches/chaines-epaisses.jpg` (validé, avant, après).
 - Une chaîne garde sa grosse taille, mais prend la matière, la teinte et la lumière de la pièce qui la porte : rouille de l'ancre, acier de la Sentinelle. Agrandir ou éclaircir un appel ne suffit pas : le dessin de loin devient gris uni, avec une rouille en pointillés.
 - Pièce commune, `LB.chaine` (`shared/js/33-chaine.js`) : `pres:'nu'` pour une grosse chaîne vue de près sans ombre portée, `pres:'cuit'` si elle reste à l'écran tout le combat (maillons cuits par inclinaison).
 - La chaîne passe dans l'anneau : le dernier maillon se repose par-dessus, et suit la pièce telle qu'elle est dessinée.
+
+## Images gardées
+C4 : intro, outro et phase II reprises. C2 : deux instants neufs, l'ancre lancée (`p2-ancre`) et la chaîne dorée (`p2-chainedoree`), qui n'avaient aucune image de référence.
