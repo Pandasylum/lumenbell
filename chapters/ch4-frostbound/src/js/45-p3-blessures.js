@@ -1,22 +1,26 @@
 const BLW=(()=>{const {T,poly,brise,ligne,forme}=K4,G=620;/* un seul corps blessé en mémoire, deux le temps d'un passage ; cuit par prevoir() pendant la pause d'avant la rage */
 let C={},vus=[];LB.mem.set('p3-blessures',{uses:['p3'],free(){for(const k in C)LB.mem.zero(C[k]);C={};vus=[]}});
 /* découpes : museau et dos dans le repère du corps, aileron et queue en parts de la plume */
-const MUS=[[2,-40],[11,-21],[19,-13],[27,-19],[34,-8],[45,-14],[52,-25],[63,-20],[70,-33],[80,-37],[83,-80],[2,-80]],
+const MUS=[[2,-40],[11,-21],[18,-13],[25,-16],[29,-26],[38,-31],[49,-30],[57,-25],[61,-15],[67,-19],[71,-33],[80,-37],[83,-80],[2,-80]],   /* la glace tient encore autour de l'orbite : l'œil reste logé dans son os */
+  CREVE=[[2,-40],[11,-21],[19,-13],[27,-19],[34,-8],[45,-14],[52,-25],[63,-20],[70,-33],[80,-37],[83,-80],[2,-80]],   /* les petits yeux partis avec le front */
   DOS=[[208,-90],[216,-36],[227,-20],[237,-23],[249,-10],[263,-13],[277,-5],[291,-10],[304,-7],[318,-90]],
   /* une grande déchirure en biais, une seule fente profonde le long d'une barbe */
   FIN=[[-.4,-.6],[.15,-.62],[.25,-.6],[.33,-.52],[.36,-.34],[.4,-.47],[.52,-.44],[.64,-.31],[.8,-.27],[1.3,-.24],[1.3,-1.5],[-.4,-1.5]],
   QUE=[[.3,-1.6],[.31,-.8],[.4,-.74],[.45,-.6],[.37,-.42],[.5,-.52],[.6,-.4],[.64,-.24],[.72,-.1],[.7,.5],[2,.5],[2,-1.6]];
 const dedans=(P,x,y)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])k=!k}return k};
-const creve=(x,y)=>dedans(MUS,x,y-3)||dedans(MUS,x,y+3);
-const bordM=MUS.slice(1,10),bordD=DOS.slice(1,9);
+const creve=(x,y)=>dedans(CREVE,x,y-3)||dedans(CREVE,x,y+3);
+const bordM=MUS.slice(1,12),bordD=DOS.slice(1,9);
 /* côte effilée, large au pied, en pointe (ou cassée net) au bout */
 const cote=(c,P,w,net,col,m)=>{const A=[],Z=[];for(let i=0;i<=8;i++){const k=i/8,q=1-k,x=q*q*P[0][0]+2*q*k*P[1][0]+k*k*P[2][0],y=q*q*P[0][1]+2*q*k*P[1][1]+k*k*P[2][1],W=w*(net?1-.25*k:1-Math.pow(k,1.7))+(m||0)*(k<1?1:.4)*.5;A.push([x-W,y]);Z.push([x+W,y])}poly(c,[...A,...Z.reverse()],col)};
 /* dans le calque du corps : la matière part vraiment, dessous l'encre et l'os */
 function plaies(c,A,bl,p){const troue=P=>{c.save();c.globalCompositeOperation='destination-out';c.fillStyle='#000';c.fill(forme(P));c.restore()};
-  if(bl.mus){troue(MUS);const M=bordM,O=M.map((q,i)=>[q[0]+(i%2?1.6:-1),q[1]+(i%2?12:8)]);poly(c,[...M,...O.slice().reverse()],T('encre',.05));
-    for(let i=0;i<M.length-1;i++){const a=M[i],b=M[i+1],k=[lp(a[0],b[0],.5),lp(a[1],b[1],.5)+6];poly(c,[a,b,k],T('os',i%2?.62:.36))}
-    brise(c,M,T('os',1),1.9);
-    for(const L of [[[34,-6],[38,6],[33,13],[37,21]],[[63,-18],[72,-6],[69,4],[80,16],[78,27]],[[80,-36],[96,-30],[103,-18],[118,-14]],[[19,-12],[17,-3],[22,4]]]){brise(c,L,T('encre',0),3.4);brise(c,L.map(q=>[q[0]+1.7,q[1]+.9]),T('os',.98,.85),1.1)}}
+  if(bl.mus){troue(MUS);const M=bordM,H=LB.matiere.H,F=M.map((q,i)=>[q[0]+2.5+2*H(i,3),q[1]-5-5*H(i,4)]),d=A?-.1:0;
+    /* derrière le bord, le creux du crâne, puis l'autre joue, cassée plus haut : on voit l'épaisseur de la tête */
+    c.save();c.clip(p);c.globalCompositeOperation='destination-over';poly(c,[...M,...M.map((q,i)=>[q[0]+1,q[1]-2.6-1.6*H(i,5)]).reverse()],T('encre',.03));for(let i=0;i<M.length-1;i++)poly(c,[M[i],M[i+1],F[i+1],F[i]],T('peau',.2+.16*H(i,6)+d));brise(c,F,T('os',.5),2);c.restore();
+    /* la tranche de la glace : une facette par éclat, plus haute là où il en est parti davantage, et son ombre dessous */
+    const e=M.map((q,i)=>3.4+4.4*H(i,7)),O=M.map((q,i)=>[q[0]+(H(i,8)-.5)*3,q[1]+e[i]]);poly(c,[...M,...O.map(q=>[q[0]+1,q[1]+1.8]).reverse()],T('encre',.06,.7));
+    for(let i=0;i<M.length-1;i++){const a=M[i],b=M[i+1],m=b[1]<a[1]?.42:.78;poly(c,[a,b,O[i+1],O[i]],T('peau',m-.14+d));poly(c,[a,b,[lp(O[i][0],O[i+1][0],.35),lp(O[i][1],O[i+1][1],.35)]],T('peau',m+.1+d))}
+    brise(c,M,T('os',1),1.1)}
   if(bl.dos){troue(DOS);const M=bordD;
     /* fond de la plaie : l'intérieur de l'autre flanc, plus bas que l'échine */
     const F=[];for(let i=0;i<=10;i++){const x=lp(216,304,i/10);F.push([x,-hw(x/SL)*(.66+.08*Math.sin(i*2.3))])}poly(c,[...F,...M.slice().reverse()],T('encre',.04));
@@ -84,7 +88,6 @@ const angle=(p,d,u)=>{const f=ez(cl((p-TOUR_T.retard*u)/(1-TOUR_T.retard)));retu
 /* le flanc, tel qu'il est peint de profil, sur une feuille à part */
 function flanc(o){const k=Math.min(LB.dpr*1.1,1.6);if(buf&&buf._k===k&&buf._n<1&&Math.abs(o.t-buf._t)<.05){buf._n++;return buf}if(!buf||buf._k!==k){buf=document.createElement('canvas');buf.width=(SL+44)*k;buf.height=250*k;buf._k=k}buf._t=o.t;buf._n=0;const x=buf.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,buf.width,buf.height);x.setTransform(k,0,0,k,24*k,140*k);shark(x,SL*.45,0,Object.assign({},o,{a:0,part:'flanc'}));return buf}
 const PLQ=[[[[-12,-1],[4,-14],[24,-28],[34,-11],[10,3]],.66],[[[24,-28],[52,-42],[64,-20],[34,-11]],.84],[[[52,-42],[90,-55],[98,-30],[64,-20]],.64],[[[90,-55],[140,-66],[140,-38],[98,-30]],.74],[[[-12,-1],[10,3],[34,-11],[64,-20],[60,5],[42,18],[13,8]],.52],[[[64,-20],[98,-30],[106,-2],[60,5]],.44],[[[98,-30],[140,-38],[132,12],[106,-2]],.5],[[[60,5],[106,-2],[132,12],[112,52],[88,30],[42,18]],.36]];
-const FEL=[[[30,-22],[42,-14],[38,-6],[50,2]],[[84,-48],[92,-32],[86,-18],[98,-8],[94,4]],[[112,-52],[118,-40],[114,-30]]];
 const MAC=[[8,-8],[-28,-3],[-64,-9],[-82,-6],[-77,6],[-54,18],[-18,27],[20,25],[24,2]],MF=[[[3,2,5,4],.72],[[2,1,6,5],.56],[[1,0,8,6],.4],[[8,7,6],.24]];
 function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Math.sin(Math.PI*cl(p)),s0=S.sc||SC(),th=u=>angle(p,d,u);
   const jaw=Math.max(S.jaw||0,lp(S.jaw||0,TOUR_T.gueule,Math.pow(m,.8))),o={t,jaw,bite:S.bite,gash:S.gash,adv:A,eyesK:S.eyesK,tear:0,finEye:S.finEye,lan:(1-cl((S.X-SL*.45*s0-330)/250))*(1-S01(d>0?p:1-p,0,.25))};
@@ -132,7 +135,7 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
     const machoire=(q,loin)=>{const D=lum(q)+dk+(loin?-.16*ab:0);for(let k=0;k<8;k++){const u=k/8+.06,x=lp(-79,-6,u),y=u<.25?-8:lp(-9,-3,cl((u-.25)*1.3)),l=(12+((k*7)%8))*(k%2?1-S01(s,.5,.34):1),b=J([x,y+2],q),e=J([x+1,y+2-l],q);if(l>1.5)GB4.dent(c,b[0],b[1],e[0]-b[0],e[1]-b[1],3.7*kf,D+.02*(k%2))}
       for(const [I,v] of MF)facetteJ(I.map(i=>J(i,q)),v+D);ligne(c,[0,1,2,3].map(i=>J(i,q)),T('encre',.02),5);ligne(c,[0,1,2,3].map(i=>{const z=J(i,q);return[z[0],z[1]+2.2]}),T('os',.82+D,.85),1.2);if(!loin&&o.lan>.02){const g=c.globalAlpha;c.globalAlpha=g*o.lan;brise(c,[4,5,6].map(i=>J(i,q)),'#ffc27a',2.4);c.globalAlpha=g}};
     const facetteJ=(Z,v)=>{poly(c,Z,T('peau',v));poly(c,[Z[0],Z[1],[(Z[0][0]+Z[2][0])/2,(Z[0][1]+Z[2][1])/2]],T('peau',v+.14));brise(c,[...Z,Z[0]],T('peau',.04,.8),1.5)};
-    const joue=(q,loin)=>{const D=lum(q)+dk*1.2+(loin?-.1*ab:0);for(const [L,v] of PLQ)facette(q,sub(L),v+D,L===PLQ[3][0]||L===PLQ[6][0]);for(const F of FEL){if(bM&&F===FEL[0])continue;const Z=F.map(z=>P(z[0],z[1],q));brise(c,Z,T('encre',.02),2.2);brise(c,Z.map(z=>[z[0]+1.1,z[1]+1]),T('os',.9,.6),.8)}};
+    const joue=(q,loin)=>{const D=lum(q)+dk*1.2+(loin?-.1*ab:0);for(const [L,v] of PLQ)facette(q,sub(L),v+D,L===PLQ[3][0]||L===PLQ[6][0]);GB4.feles(c,.55+D,(x,y)=>P(x,Math.max(y,haut(x)),q),bM)};
     const crocs=q=>{ligne(c,LV(q).map(z=>[z[0],z[1]+.5]),T('encre',.02),6.4*kf);for(let k=0;k<11;k++){const x=lp(-4,86,k/11+.045),y=lin(LEV,x),l=(11+12*Math.sin(Math.PI*(k/11*.8+.12))+((k*5)%3)*2)*(k%2?1-S01(s,.5,.34):1+.15*s)*(bl.mus&&(k===2||k===3||k===6)?.3:1),b=P(x,y+1,q),e=P(x+1.5+k*.3,y+1+l,q,larg(x,y)*.97);if(l>1.5)GB4.dent(c,b[0],b[1],e[0]-b[0],e[1]-b[1],lp(3.9,4.8,s)*kf,lum(q)+.02*(k%3))}ligne(c,LV(q).map(z=>[z[0],z[1]-2.6]),T('os',.9,.8),1.3)};
     const loin=-pr;machoire(loin,1);joue(loin,1);crocs(loin);machoire(pr,0);
     /* menton, entre les deux branches */

@@ -14,6 +14,21 @@ const plume=(L,Hh,dp,n)=>LB.cacheLayer(L*1.3,Hh+dp+16,c=>{c.translate(L*.12,Hh+8
   c.fillStyle=T('encre',.3);c.fill(forme([...lead,...lin.slice().reverse()]));for(let i=0;i<20;i++)brise(c,[lin[i],lead[i+1>20?20:i+1]],T('encre',.62),L*.008);
   ligne(c,lin,T('encre',.02),L*.05);ligne(c,lin,T('os',.5),L*.03);ligne(c,lin.map(p=>[p[0]-L*.005,p[1]-L*.004]),T('os',1),L*.011);ligne(c,lead,T('os',.95),L*.013);
   B(c,null,[0,-Hh,L,Hh],16,T('encre',.95,.12),n*3,-.9,L*.16,L*.014)},{k:kM(2)});
+/* ---------- la glace de sa tête se déchire ----------
+   Une fente commune (LB.fx.casse, LB.fx.fente) ouverte dans l'épaisseur : lèvres écaillées, paroi de glace à l'ombre, feuillets de la chair au fond, puis l'encre ; la lèvre de droite prend la lune.
+   P : le trajet, l : demi-largeur la plus grande, o.pied : ouverte dès le départ (elle part d'une plaie), o.br : ses ramures, o.F(x, y) : où tombe le point (la joue qui tourne) */
+const pinceau=(c,G,plat)=>{const F=plat?G:(a,b)=>G(b,-a);return{set fillStyle(v){c.fillStyle=v},beginPath(){c.beginPath()},moveTo(a,b){c.moveTo(...F(a,b))},lineTo(a,b){c.lineTo(...F(a,b))},closePath(){c.closePath()},fill(){c.fill()}}};   /* celle qui descend est peinte couchée : la fente commune éclaire sa lèvre du bas, qui devient celle de droite */
+const dechire=(c,P,l,sd,v,o)=>{o=o||{};const p0=P[0],p1=P[P.length-1],plat=Math.abs(p1[0]-p0[0])>Math.abs(p1[1]-p0[1]),z=pinceau(c,o.F||((x,y)=>[x,y]),plat),H=LB.matiere.H,Q=LB.fx.casse(plat?P:P.map(q=>[-q[1],q[0]]),8,2.4,sd),n=Q.length-1,L=u=>l*(o.pied?Math.pow(1-u,.7):Math.pow(Math.sin(Math.PI*Math.min(1,.05+.95*u)),.75))+.12,pl=(A,col)=>{z.fillStyle=col;z.beginPath();A.forEach((q,i)=>i?z.lineTo(q[0],q[1]):z.moveTo(q[0],q[1]));z.closePath();z.fill()};
+  for(const b of o.br||[])dechire(c,b,l*.45,sd+7,v,{F:o.F,pied:1});
+  /* la tranche de la glace, éclatée en larges pans le long des lèvres : à l'ombre à gauche, au jour à droite */
+  for(const s of [-1,1])for(let i=0;i<n;i++){const a=Q[i],b=Q[i+1],h=H(i+(s>0?40:0),sd),w0=L(i/n),w1=L((i+1)/n);if(Math.max(w0,w1)<l*.35||h<.3)continue;const e=.8+l*(.3+.55*h);pl([a,[lp(a[0],b[0],.12),a[1]+s*(w0+e*.6)],[lp(a[0],b[0],.62),lp(a[1],b[1],.62)+s*(lp(w0,w1,.62)+e)],b],T('peau',v+(s>0?.34:-.2)+.12*(h-.6)))}
+  LB.fx.fente(z,Q,(i,u)=>L(u),[T('encre',0),T('peau',.14),T('os',1)],sd,1);
+  /* dans la paroi des plus larges, la tranche de ses feuillets : deux lits, rompus par endroits */
+  if(l>2.5)for(const [e,h,t] of [[-.62,.2,.42],[-.16,.16,.3]])for(let i=1;i<n;i++){const w=L(i/n),x=L((i+1)/n);if(Math.min(w,x)<l*.32||H(i,sd+e*50)<.22)continue;const A=Q[i],B=Q[i+1],k=.7+.3*H(i,sd+9);pl([[A[0]+.5,A[1]+w*e],[lp(A[0],B[0],k),lp(A[1],B[1],k)+x*e],[lp(A[0],B[0],k)-.7,lp(A[1],B[1],k)+x*(e+h)],[A[0]+.2,A[1]+w*(e+h*1.3)]],T('peau',t))}};
+/* ses déchirures, [trajet, demi-largeur, tirage, ramures, ouverte dès la plaie] : le museau, sous l'orbite, la grande de la joue, la courte devant les ouïes. Le museau emporté (rage 1), les trois premières ont couru et partent de la plaie */
+const COURTE=[[[111,-55],[118,-42],[113,-29]],2.6,14,[[[117,-42],[125,-36]]]],BRJ=[[[91,-34],[100,-30],[103,-23]],[[87,-19],[79,-12],[78,-5]]],JOUE=[[83,-49],[92,-33],[86,-18],[98,-8],[93,9]];
+const FELES=[[[[13,-5],[18,0],[17,4],[23,8]],1.5,11],[[[54,-6],[65,4],[63,11],[72,18]],2.1,12],[JOUE,4,13,BRJ],COURTE],FELES_M=[[[[19,-17],[17,-3],[22,5]],2.4,24,,1],[[[34,-12],[38,4],[33,12],[37,20]],2.8,21,,1],[[[62,-24],[70,-6],[66,5],[76,20]],3.8,22,,1],[[[76,-46],...JOUE.slice(1)],5,13,BRJ,1],COURTE];
+const feles=(c,v,F,mus)=>(mus?FELES_M:FELES).forEach(([P,l,sd,br,pied])=>dechire(c,P,l,sd,v,{br,F,pied}));
 /* ---------- le corps ---------- */
 const TOP=[[-12,-1],[4,-14],[24,-28],[52,-42],[90,-55],[132,-65.5]],LIP=[[-8,4],[13,7],[30,14],[52,19],[72,23],[88,28]];
 const contour=()=>{const t=TOP.slice(),b=[];for(let i=15;i<=48;i++){const u=i/50;t.push([u*SL,-hw(u)])}for(let i=48;i>=12;i--){const u=i/50;b.push([u*SL,hw(u)*.82])}b.push([98,45],[91,34]);return[t,[...t,...b,...LIP.slice().reverse()]]};
@@ -41,7 +56,7 @@ function corps(A,bl){bl=bl||{};return LB.cacheLayer(SL+44,250,c=>{c.translate(24
   /* museau de glace : plaques taillées */
   const PL=[[[[-12,-1],[4,-14],[24,-28],[34,-11],[10,3]],.66],[[[24,-28],[52,-42],[64,-20],[34,-11]],.84],[[[52,-42],[90,-55],[98,-30],[64,-20]],.64],[[[90,-55],[140,-68],[140,-38],[98,-30]],.74],[[[-12,-1],[10,3],[34,-11],[64,-20],[60,5],[42,18],[13,8]],.52],[[[64,-20],[98,-30],[106,-2],[60,5]],.44],[[[98,-30],[140,-38],[126,12],[106,-2]],.5],[[[60,5],[106,-2],[126,12],[112,52],[88,30],[42,18]],.36]];
   for(const [q,v0] of PL){const v=v0+dk*1.2,m=q.reduce((s,z)=>[s[0]+z[0]/q.length,s[1]+z[1]/q.length],[0,0]);poly(c,q,T('peau',v));poly(c,[q[0],q[1],m],T('peau',v+.16));poly(c,[q[1],q[2],m],T('peau',v+.07));poly(c,[q[q.length-1],q[q.length-2],m],T('peau',v-.12));brise(c,[...q,q[0]],T('peau',.04,.9),1.8);brise(c,[q[0],q[1],q[2]].map(z=>[z[0]+.6,z[1]+1.6]),T('os',1,.85),1.3)}
-  poly(c,[[140,-70],[134,-34],[122,12],[112,56],[128,58],[136,14],[148,-32],[154,-70]],T('peau',.06,.6));for(const P of [[[30,-26],[42,-16],[38,-6],[50,2]],[[84,-48],[92,-32],[86,-18],[98,-8],[94,4]],[[112,-52],[118,-40],[114,-30]],[[2,-8],[12,-6],[18,0]]]){brise(c,P,T('encre',.02),2.2);brise(c,P.map(z=>[z[0]+1.2,z[1]+1]),T('os',.9,.6),.8)}
+  poly(c,[[140,-70],[134,-34],[122,12],[112,56],[128,58],[136,14],[148,-32],[154,-70]],T('peau',.06,.6));feles(c,.55+dk,null,bl.mus);
   poly(c,[[8,-6],[15,-9],[17,-6],[11,-3]],T('encre',.02));
   /* ouïes : cinq fentes sur le vide */
   for(let i=0;i<5;i++){const x=(.262+i*.026)*SL,h=hw(x/SL),g=[[x+2,-h*.4],[x-4,-h*.05],[x-2,h*.34],[x+3,h*.4],[x+4,-h*.02]];lisse(c,g,1);c.fillStyle=T('encre',0);c.fill();ligne(c,[[x+5,-h*.4],[x+7,-h*.02],[x+6,h*.38]],T('os',.74,.85),2)}
@@ -64,7 +79,7 @@ const nageoire=(far,cas)=>LB.cacheLayer(130,120,c=>{c.translate(14,34);const d=f
 const Q=cuve('requin',{fin:()=>plume(104,122,40,30),pl:()=>plume(110,40,8,22),c0:()=>corps(0),j:()=>machoire(0),jf:()=>machoire(1),n:()=>nageoire(0),nf:()=>nageoire(1)});
 /* ondulation : bandes du calque, chacune posée sur l'échine avec sa pente */
 function onde(c,im,t,al){const n=26,x0=-24,w=SL+44,g=c.globalAlpha;c.globalAlpha=g*al;const kx=im.width/w,sw=im.width,sh=im.height;for(let i=0;i<n;i++){const a=x0+w*i/n,b=x0+w*(i+1)/n+.7,ya=spine(Math.max(0,a/SL),t),yb=spine(Math.max(0,(a+w/n)/SL),t),m=(yb-ya)/(w/n);c.save();c.transform(1,m,0,1,0,ya-m*a);const X=(a-x0)*kx,W1=Math.min(sw-X,(b-a)*kx);c.drawImage(im,X,0,W1,sh,a,-140,W1/kx,250);c.restore()}c.globalAlpha=g}
-return{onde,dent,LIP,corps,nageoire,Q}})();
+return{onde,dent,dechire,feles,LIP,corps,nageoire,Q}})();
 /* ---------- la plume, partout la même : aileron, queue, plume du Scribe ---------- */
 const vane=function(c,L,Hh,o){o=o||{};const Q=GB4.Q,big=Hh>L*.6,im=big?Q.fin:Q.pl,l=big?104:110,h=big?122:40,d=big?40:8;c.save();c.scale(L/l,Hh/h);if(!o.deep){c.beginPath();c.rect(-l,-h-20,l*3,h+20);c.clip()}c.drawImage(im,-l*.12,-h-8,l*1.3,h+d+16);c.restore();
   const e=o.eye==null?0:o.eye,x=BOSS_T.quill.eye[0]*L+L*.06,y=BOSS_T.quill.eye[1]*Hh,s=L*.066;c.save();c.translate(x,y);c.rotate(-.6);
