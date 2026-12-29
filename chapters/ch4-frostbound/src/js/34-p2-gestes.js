@@ -85,7 +85,7 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   const ep=cou(-1,SHN,Hn);
   if(froid)sillages(c);
   /* L'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
-  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hf,serre(el,Hf,fF),el);poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep);
+  c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);poseEpee(c,A);c.restore();poing(c,Q.loin,Hf,serre(el,Hf,fF),el);poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep);
   calque(c,bl>1?'gel2':'gel');
   if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L){c.save();c.translate(H[0]+ca*k,0);calque(c,'tas');c.restore()}}
   c.restore()}

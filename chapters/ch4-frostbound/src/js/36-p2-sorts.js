@@ -12,7 +12,7 @@ function choc(c,d,p){if(d<0||d>.3)return;const v=d/.3;LB.matiere.rais(c,p[0],p[1
 /* ---------- givre sur la lame ---------- */
 const surLame=(c,st,f)=>{c.save();c.beginPath();c.rect(-300,-300,1600,GY+297);c.clip();c.translate(SX+st.H[0],GY+st.H[1]);c.rotate(st.A);f();c.restore()},C_=cristal;
 /* la gangue : elle pousse depuis l'acier, de la garde vers la pointe, mince puis plus épaisse, prise dans le métal ; l'arête du milieu reste nue. x0 : où elle commence, k : sa levée, z : sa force */
-const DL=x=>x<196?12-3*(x-10)/186:Math.max(0,9*(240-x)/44),hl=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
+const DL=x=>x<196?17-5*(x-10)/186:Math.max(0,12*(240-x)/44),hl=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
 function gangue(c,x0,k,z){const g=x=>es(cl(k*1.7-.7*(x-x0)/(236-x0)));for(const s of [-1,1]){const N=13,O=[],M=[],I=[];for(let i=0;i<=N;i++){const x=x0+(236-x0)*(i+(i&&i<N?.7*(hl(i,s+3)-.5):0))/N,u=(x-x0)/(236-x0),e=(i?1.2+(i%3===1?1:.45)*(3+9*Math.pow(u,1.3))*(.55+.6*hl(i,s+5)):0)*z*g(x),y=DL(x);O.push([x+e*.5,s*(y+e)]);M.push([x,s*(y+e*.3)]);I.push([x-2,s*Math.max(1.5,y-(1.5+4.5*hl(i,s+8))*g(x))])}
     for(let i=0;i<N;i++){const v=s<0?.74:.34,q=hl(i,s+11);poly(c,[I[i],I[i+1],M[i+1],M[i]],T('glace',v-.16+.14*q,.8));poly(c,[M[i],M[i+1],O[i+1],O[i]],T('glace',v+.22*q));if(q>.45)poly(c,[M[i],O[i],[(O[i][0]+O[i+1][0])/2,(O[i][1]+O[i+1][1])/2]],T('glace',s<0?.97:.7))}}}
 /* un cristal couché dans le sens de la lame, enraciné sur son bord ; b : combien il s'en écarte */

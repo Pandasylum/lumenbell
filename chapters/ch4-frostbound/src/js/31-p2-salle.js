@@ -2,7 +2,7 @@
    La lune est derrière la rosace : ses vitres de glace éclairent les dalles, le flanc gauche de l'armure et le dos du Veilleur.
    Tout est cuit une fois, pièce par pièce : P2D.prepare() en cuit une par appel, l'entrée reste noire le temps de tout cuire (38-p2-render.js), aucun arrêt pendant le combat.
    Le premier plan (haut, bas) ne suit ni la caméra ni les secousses. */
-Object.assign(K4.R,{acier:['#070d1e','#122240','#28436a','#4a7198','#86aec4','#cfe8e8','#fbfff6'],verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4'],cape:['#06102e','#0b2456','#15438c','#2a68ba','#74aae4','#d6eaf8']});
+Object.assign(K4.R,{acier:['#070c19','#152136','#2b3e58','#4d6582','#829bb0','#bed1da','#eff7f5'],passe:['#0d0c11','#2a2523','#51452f','#826c41','#b39c68','#e4d6ac'],drap:['#060b1c','#0e1b38','#1c3558','#38597f','#7b9fb8','#d3e6ea'],verre:['#0d2c58','#1c5488','#3a86b4','#78bcd4','#bfe8ea','#f8fff4'],cape:['#06102e','#0b2456','#15438c','#2a68ba','#74aae4','#d6eaf8']});
 const P2D=(()=>{const {E,T,R,TAU,lp,rn,neige,glacons,rangs,bloc,BO,ligne,brise,poly,B,voile,forme,lg}=K4,V=LB.vol,lerp=lp,{S01,PP,bbox}=O2;
 const {WB,DOOR,RO}=P2G;
 const kM=m=>Math.min(LB.dpr,m||1.6),X0=-E,WW=960+2*E,F2=v=>T('pierre',v);
