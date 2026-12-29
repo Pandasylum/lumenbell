@@ -3681,7 +3681,7 @@ function lanterne(c,x,y,s,k,o){o=o||{};c.save();c.translate(x,y);c.rotate(o.a||0
   const toit=['M-14 -8.600Q-8.6 -11.6 -6.2 -17.400H6.200Q8.6 -11.6 14 -8.600Q0 -5.6 -14 -8.600Z','M-6.8 -17Q-3 -20.6 -1.6 -26H1.600Q3 -20.6 6.8 -17Q0 -15.4 -6.8 -17Z','M-10.6 11.400Q0 14.4 10.6 11.400L8 16.400Q0 18.8 -8 16.400Z'];
   toit.forEach((d,i)=>{const p=new Path2D(d);c.save();if(i<2&&ch>0){c.translate(0,-6.5*ch+.5*ch*Math.sin((o.t||0)*21));c.rotate(-.09*ch)}c.fillStyle=T('fer',.5);c.fill(p);c.save();c.clip(p);c.fillStyle=T('fer',.76);c.fillRect(-14,-27,11,46);c.fillStyle=T('fer',.26);c.fillRect(5,-27,12,46);c.restore();c.restore()});
   if(ch<.05)m('M-14 -8.600Q0 -5.4 14 -8.6',1.2,.8);m('M-10.6 11.400Q0 14.4 10.6 11.4',1,.75);c.strokeStyle=T('fer',.6);c.lineWidth=1.8;c.beginPath();c.arc(0,-30,3.4,0,TAU);c.stroke();c.restore()}
-function chaine(c,L,s,n,v){const K=LB.chaine(T);return K.fil(c,K.pts(L,40),s*1.25,v||.45)}
+function chaine(c,L,s,n,v,bout){const K=LB.chaine(T),P=K.pts(L,40),r=s*1.25;v=v||.45;if(!bout)return K.fil(c,P,r,v);/* chaîne qui pend : l'alternance finit sur un maillon de face */const M=K.fil(NUL,P,r,v);M.saut=(M.length-1)%2;K.tresse(c,M,r,v);return M}
 return{R,T,P,piece,croute,volume,bz,mel,etoffe,galon,fente,depot,nappe,lanterne,chaine,TAU,cl,ez,lp,rn,lg,poly,B,lisse,ligne,brise,forme}})();
 const DZ=(()=>{const {T,piece,etoffe,galon,nappe,depot,lanterne,chaine,volume,bz,lp,cl,rn,lg,poly,ligne,brise,TAU}=K5,
  kM=m=>Math.min(LB.dpr,m||2),
@@ -4145,7 +4145,7 @@ const langues=(P,bl,G)=>DZ.LANG.map(([x,y,X,Y,w,v,p],i)=>{const e=G.ev,D=DOSL[i]
 const serre=(c,H,a,v,g)=>{if(Math.abs(g)<.5)return DZ.mainPrise(c,H[0],H[1],a,v);c.save();c.translate(H[0],H[1]);c.rotate(a);c.scale(1,-1);DZ.mainPrise(c,0,0,0,v);c.restore()};
 const poing=(c,G,m,a)=>{const H=m==='P'?G.mainP:G.mainL;c.save();c.translate(...H);c.scale(.9,.9);serre(c,[0,0],a,m==='P'?.56:.48,m==='P'?0:1);c.restore()};
 const PEND={on:1,L:[]};
-const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;const h=sol-m[1];if(h>=l){chaine(c,[m,[m[0]+2,m[1]+l/3],[m[0]+2+w*.5,m[1]+l*2/3],[m[0]+w,m[1]+l]],s,n,v);return}
+const pend=(c,m,l,n,s,v,w,sol,d)=>{PEND.L.push([m,l,n,s,w]);if(!PEND.on)return;const h=sol-m[1];if(h>=l){chaine(c,[m,[m[0]+2,m[1]+l/3],[m[0]+2+w*.5,m[1]+l*2/3],[m[0]+w,m[1]+l]],s,n,v,1);return}
   const H=Math.max(0,h),pt=q=>q<=H?[m[0]+2*Math.min(1,q/30),m[1]+q]:[m[0]+2+d*(q-H)*.92,sol+3*Math.sin((q-H)*.09)];if(l-H>6){c.fillStyle='rgba(5,5,9,.45)';c.beginPath();c.ellipse(m[0]+2+d*(l-H)*.46,sol+4,(l-H)*.5+6,4,0,0,TAU);c.fill()}
   for(let i=0;i<n;i++){const q=(i+.5)/n*l,a=pt(q-4),b=pt(q+4),p=pt(q),pl=q>H,f=i%2;c.save();c.translate(p[0],p[1]);c.rotate(an(a,b));for(const [z,t,e] of [[s*.5,v*.42,0],[s*.38,v*.86,-s*.04],[s*.12,v+.26,-s*.1]]){c.strokeStyle=T('fer',t);c.lineWidth=z;c.beginPath();c.ellipse(0,e,s*1.05,f?s*.2:s*(pl?.42:.62),0,0,TAU);c.stroke()}c.restore()}};
 const brasP=(c,P,t,G,k)=>{const {S1,E1,H1,aP}=G,A=an(E1,H1),v=lp(k?.41:.54,k?.34:.4,G.ev),tient=P.prise>.6,sd=1,am=tient?aP:A+P.na,mo=Math.atan2(Math.sin(A)+Math.sin(am),Math.cos(A)+Math.cos(am));
