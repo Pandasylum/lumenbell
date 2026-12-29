@@ -3,15 +3,18 @@
    XA, XB : bords peints, au-delà du cadre 960 x 540 (ailes du téléphone en paysage). */
 const CK=(()=>{
   const {TAU,rnd,B,lg,rect,poly}=DK,{tr,ligne,sapin}=KT,{cam,cl,lp}=LB.da,XA=-190,XB=1150;
-  let S={},cle='';
-  LB.mem.set('c1-cines',{uses:['cine'],legue:['p3'],free:()=>vide()});
-  function vide(){for(const k in S)LB.mem.zero(S[k].e||S[k]);S={};cle=''}
-  /* plan(scène) : au changement de scène les calques de la précédente sont rendus */
-  const scene=k=>{LB.mem.use('c1-cines');if(cle!==k){vide();cle=k}};
-  /* calque : [x0,y0,x1,y1] zone utile, k finesse (en plus de LB.dpr) */
-  const cal=(n,z,fn,k)=>S[n]||(S[n]=KT.bande(z[0],z[1],z[2],z[3],fn,LB.dpr*(k||1)));
+  let S={},cle='',vu=false;const TOUS={};   /* TOUS : les calques de chaque plan ; vu : le plan courant a été montré, pas seulement préparé (LB.prep) */
+  LB.mem.set('c1-cines',{uses:['cine','intro'],legue:['p3'],free:()=>vide()});
+  const rend=p=>{const s=TOUS[p];for(const k in s)LB.mem.zero(s[k].e||s[k]);delete TOUS[p]};
+  function vide(){for(const p in TOUS)rend(p);S={};cle='';vu=false}
+  /* plan(scène) : au changement de scène les calques de la précédente sont rendus ; ceux des plans préparés et pas encore montrés restent */
+  const scene=k=>{LB.mem.use('c1-cines');const a=LB.prep.actif();if(cle!==k){if(vu&&!a)rend(cle);cle=k;vu=false;S=TOUS[k]||(TOUS[k]={})}if(!a)vu=true};
+  /* calque : [x0,y0,x1,y1] zone utile, k finesse (en plus de LB.dpr) ; fn : un dessin, ou une liste de dessins posés l'un sur l'autre (LB.prep peut s'arrêter entre deux) */
+  const cal=(n,z,fn,k)=>{const d=S[n];if(d&&!d.suite)return d;let l=d;
+    if(!l){LB.prep.point();const L=[].concat(fn);let m=1;l=KT.bande(z[0],z[1],z[2],z[3],c=>{for(let i=0;i<m;i++)L[i](c)},LB.dpr*(k||1));l.suite=()=>{L[m++](l.e.getContext('2d'));LB.prep.peint(l.e);if(m>=L.length)l.suite=null};if(L.length<2)l.suite=null;S[n]=l}
+    while(l.suite){LB.prep.point();l.suite()}return l};
   const put=(c,n,z,fn,k)=>KT.pose(c,cal(n,z,fn,k));
-  const spr=(n,w,h,fn,k)=>S[n]||(S[n]=LB.cacheLayer(w,h,fn,{k:k||LB.dpr}));
+  const spr=(n,w,h,fn,k)=>S[n]||(LB.prep.point(),S[n]=LB.cacheLayer(w,h,fn,{k:k||LB.dpr}));
   /* un plan de profondeur : la caméra (zoom z, visée x, y) l'entraîne d'autant plus qu'il est proche (d = 0 loin, 1 = plan de référence) */
   const plan=(c,z,x,y,d,fn)=>{c.save();cam(c,1+(z-1)*d,480+(x-480)*d,270+(y-270)*d);fn(c);c.restore()};
   const etoiles=(c,n,sd,h,col)=>{const r=rnd(sd);for(let i=0;i<n;i++){c.fillStyle='rgba('+(col||'255,240,226')+','+(.15+r()*.65)+')';c.fillRect(XA+r()*(XB-XA),-60+r()*r()*h,r()<.9?1:2,1)}};

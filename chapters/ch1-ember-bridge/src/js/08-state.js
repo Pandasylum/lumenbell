@@ -73,7 +73,7 @@ function deathCard(o){
   return o;
 }
 /* la phase II ou III se cuit d'avance (LB.prep) : sous la carte de victoire, ou au menu des phases */
-function prepare(n,ms){if(n<2)LB.prep.arrete();else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare],ms)}
+function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare],ms)}
 function showEnd(){
   const win=G.mode==='won';
   const o={onGo:start,onMenu:toMenu,defaite:!win,eye:win?_('Phase I cleared','Phase I terminée'):_('Defeat','Défaite'),

@@ -115,23 +115,23 @@ const DA=(()=>{
   function rive(c){const P=[[398,349],[388,372],[378,404],[362,434],[343,462],[330,486],[318,512],[312,560],[312,640],[470,640],[462,496],[440,446],[412,372],[408,352]];
     paroi(c,P,(x,y)=>.52-.24*cl((x-330)/110)-.12*cl((y-360)/170),(x,y)=>.42-.34*cl((x-350)/70),RIVE,29,{pas:9,ax:300,n:[7,8,9]});dansR(c,P,()=>nuitGorge(c,300,190,.5));
     /* le bord du pré : la terre, puis l'herbe qui déborde */const r=rnd(8),B=[];for(let i=0;i<7;i++)for(let u=0;u<1;u+=.25)B.push([lp(P[i][0],P[i+1][0],u),lp(P[i][1],P[i+1][1],u)]);const bord=(a,b,col)=>poly(c,[...B.map(([x,y])=>[x-4.5,y-3]),...B.slice().reverse().map(([x,y],i)=>[x+a+b*r(),y+1+3*r()])],col);bord(2.5,4,'#2c1a38');bord(0,4,'#4b3357');bord(-3,2.4,'#5f4363')}
-  function vallee2(c){ /* flancs de la gorge, route, villages, Clocher */
-    const G=new Path2D('M-190 462L-80 462Q60 448 150 420Q250 382 330 354L398 346L412 372Q404 410 440 446Q462 496 470 640H-190Z');
-    const gorge=new Path2D('M380 366Q430 392 456 470L460 640H716L716 470Q716 396 780 366Z');c.save();c.clip(gorge);c.fillStyle=lg(c,0,366,0,560,[[0,'#7a4a68'],[.45,'#3c2048'],[1,'#160b26']]);c.fillRect(370,360,420,290);c.restore();
-    montagne(c);
+  /* flancs de la gorge, route, villages, Clocher : une suite de dessins */
+  const VALLEE2=()=>{const G=new Path2D('M-190 462L-80 462Q60 448 150 420Q250 382 330 354L398 346L412 372Q404 410 440 446Q462 496 470 640H-190Z');
+    const gorge=new Path2D('M380 366Q430 392 456 470L460 640H716L716 470Q716 396 780 366Z');return[c=>{c.save();c.clip(gorge);c.fillStyle=lg(c,0,366,0,560,[[0,'#7a4a68'],[.45,'#3c2048'],[1,'#160b26']]);c.fillRect(370,360,420,290);c.restore()},
+    montagne,c=>{
     /* dessus herbeux : ruban clair qui suit la crête */
     c.save();c.clip(G);c.strokeStyle='#6f4c6c';c.lineWidth=26;c.stroke(G);c.strokeStyle='#a87a86';c.lineWidth=2.4;c.stroke(G);c.restore();
     /* pentes de prairie à gauche, où vivent les villages */
-    const pente=CK.crete(c,[[-190,476],[-60,462],[60,448],[150,432],[240,408],[330,372],[396,356],[404,372],[380,420],[330,470]],['#7a5270','#563a5e','#3f2a50'],91,-1,640,'rgba(255,214,200,.45)');pre(c,G,[-190,350,470,500],150,61,.62);pre(c,pente,[-190,390,440,520],220,62,.8);rive(c);
+    const pente=CK.crete(c,[[-190,476],[-60,462],[60,448],[150,432],[240,408],[330,372],[396,356],[404,372],[380,420],[330,470]],['#7a5270','#563a5e','#3f2a50'],91,-1,640,'rgba(255,214,200,.45)');pre(c,G,[-190,350,470,500],150,61,.62);pre(c,pente,[-190,390,440,520],220,62,.8)},rive,c=>{
     /* quelques sapins sur la crête, derrière la route du Clocher */
     CK.foret(c,762,800,342,15,13,75,-1,'#2c1b42','rgba(206,152,152,.55)');
     c.lineCap='round';c.lineJoin='round';
     CK.route(c,[[-190,500],[-60,508],[30,482],[86,460],[150,450],[214,442],[196,428],[180,412],[232,400],[262,392],[318,368],[352,352],[400,351]],15,5.6,41);CK.route(c,[[750,351],[794,348],[822,331],[850,315],[842,304],[832,291],[858,279],[886,266],[880,254],[876,243],[898,232],[912,225],[922,217]],5.6,3.4,43);
-    /* les lampadaires au bord de la route : flaque chaude au sol, plus petits en s'éloignant */
+    },c=>{/* les lampadaires au bord de la route : flaque chaude au sol, plus petits en s'éloignant */
     [[340,357,.105,-1],[243,391,.115,1],[180,428,.13,1],[82,455,.145,1],[806,335,.105,1],[862,272,.095,1]].forEach(([x,y,k,g])=>CK.fanal(c,x,y,k,g));
     /* le Clocher : tour de garde en pierre, la congère à son pied, baie allumée en couleur */
     c.save();c.translate(932,218);congere(c);c.restore();c.save();c.translate(932,219);c.scale(1/3,1/3);clocher(c);c.restore();
-    pins(c,-190,60,452,40,16,71,-1);}
+    pins(c,-190,60,452,40,16,71,-1)}]};
   /* les pieds du pont pris dans la roche : des blocs encastrés devant le bord de chaque pile, leur neige, et l'ombre du pont sur la rive de droite */
   function culees(c){const r=rnd(77);c.save();c.beginPath();c.rect(752,366,60,140);c.clip();for(let i=0;i<6;i++){c.fillStyle='rgba(20,9,36,.13)';poly(c,[[752,366],[757+i*4,366],[764+i*6,430],[760+i*7,500],[752,500]],'rgba(20,9,36,.13)')}c.restore();
     /* la roche monte contre la pile et mord sur son bord */
@@ -149,9 +149,9 @@ const DA=(()=>{
         CITA.loin(c,{x:318,y:318,s:.44,jour:-1,neige:C,air:'170,116,152',a:.26});
         CK.crete(c,CK.onde(67,XA,XB,336,15,80),['#a5748a','#6f4b72','#543860'],67,-1,492);CK.foret(c,XA,XB,x=>346+6*Math.sin(x*.03),17,10,81,-1,'#523660','rgba(220,166,162,.5)');CK.voile(c,340,470,'190,126,140',.7)}));
     c.save();cam(c,z,fx,fy);
-    CK.put(c,'gorge',[XA,56,XB,640],c=>{vallee2(c);VI=VILLAGE.map(m=>CK.logis(c,...m))});
+    CK.put(c,'gorge',[XA,56,XB,640],[...VALLEE2(),c=>{VI=VILLAGE.map(m=>CK.logis(c,...m))}]);
     if(VI)CK.vie(c,VI,t);
-    CK.put(c,'pont',[384,300,760,496],c=>{fondArche(c);pontV(c)},lp(1,2.4,LB.dpr>1.6?.6:1));CK.put(c,'culees',[336,358,816,550],culees,lp(1,2.4,LB.dpr>1.6?.6:1));
+    CK.put(c,'pont',[384,300,760,496],[fondArche,pontV],lp(1,2.4,LB.dpr>1.6?.6:1));CK.put(c,'culees',[336,358,816,550],culees,lp(1,2.4,LB.dpr>1.6?.6:1));
     /* la braise remonte sous l'arche : le lac et le four respirent */
     const f=ez((p-.45)/.4);c.save();c.clip(new Path2D(AR+'Z'));c.fillStyle='rgba(14,5,26,'+.55*(1-f)+')';c.fillRect(440,360,260,140);for(let i=0;i<5;i++){const y=474+i*3,w=18+i*8+6*Math.sin(t*2+i);c.globalAlpha=(.3+.4*f)*(.6+.4*Math.sin(t*1.7+i*2));c.fillStyle='#ffe0a0';c.beginPath();c.ellipse(607+Math.sin(t+i)*3,y,w*.4,.8,0,0,TAU);c.fill()}c.globalAlpha=1;
       if(!reduce)for(let i=0;i<14;i++){const q=(t*(.12+(i%4)*.03)+i*.171)%1,x=490+(i*67)%170+Math.sin(q*9+i)*5,y=484-q*96,r=(1-q)*1.5*f;if(r>.2)poly(c,[[x,y-r*2],[x+r,y],[x,y+r],[x-r,y]],i%3?'#ff9a45':'#ffe8a4')}c.restore();
@@ -406,6 +406,6 @@ const CINE=(()=>{
   ];
   /* bande-son : un seul fichier (sounds/musique-intro.mp3, toute la musique et les bruits de la séquence), du début à la fin ou à « Passer » (bandeSon : 64-music.js) */
   const SON=bandeSon('musique-intro');
-  return LB.cine.create({key:'intro',onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
+  return LB.cine.create({key:'intro',amorce:[[0,0],[0,3],[1,0],[1,5],[2,0],[2,5],[3,0],[3,1.8],[3,2.7],[3,5],[3,8],[4,0],[4,4],[4,6]],onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
     if(st&&st.lien&&i===SC.length-1&&lt>SUITE_T.lien[2]-SUITE_T.copie)SUITE.prend(x=>DA.plans[i](x,p,t,lt))}},s))});
 })();

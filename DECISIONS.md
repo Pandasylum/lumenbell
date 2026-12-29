@@ -440,3 +440,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-29 : C2, la Sans-Fond et le Phare pièce par pièce, un seul cuivre, l'Ancien compris → docs/decisions/2026-12-29-sans-fond.md
 - 2026-12-29 : C4, la Sentinelle, une seule épée, deux mains, épaulières qui suivent → docs/decisions/2026-12-29-sentinelle-une-epee.md
 - 2026-12-29 : pubs de la démo CrazyGames → docs/decisions/2026-12-29-pubs-crazygames.md
+- 2026-12-29 : cinématiques sans arrêt ni saut, décors prêts avant le départ, horloge commune → docs/decisions/2026-12-29-rythme-cines.md
