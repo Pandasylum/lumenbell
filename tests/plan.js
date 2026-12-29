@@ -95,7 +95,8 @@ const seul=c=>SEUL.includes(fichierDe(c));
 const repris=()=>{try{return new Set(JSON.parse(process.env.SAUF||'[]'))}catch(e){return new Set()}};
 function lots(C){const D=durees(),sauf=repris(),T=GROUPES.flatMap(g=>choisis(g,C)).filter(c=>!sauf.has(c)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
   if(!T.length)return[];
-  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60))),L=Array.from({length:n},()=>({s:0,t:[]}));
+  const n=Math.max(1,Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60)))),   /* au moins une : un seul test de 0 s laissait aucun lot */
+    L=Array.from({length:n},()=>({s:0,t:[]}));
   for(const [c,p] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=p;l.t.push(c)}
   return L.map(l=>l.t)}
 /* ---------- relance partielle ----------
