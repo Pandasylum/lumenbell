@@ -188,7 +188,7 @@ function pump(){if(tOn||!Q.length)return;if(quiet()){setTimeout(pump,NT.wait*100
     if(swing){const ang=t<W.dur?W.amp*Math.sin(t*W.speed)*Math.pow(1-t/W.dur,2):0,r=tCv.getBoundingClientRect(),d=LB.dpr;
       if(tCv.width!==Math.round(r.width*d)){tCv.width=Math.max(1,Math.round(r.width*d));tCv.height=Math.max(1,Math.round(r.height*d))}
       tCx.setTransform(1,0,0,1,0,0);tCx.clearRect(0,0,tCv.width,tCv.height);const k=tCv.width/NT.bell.w;tCx.setTransform(k,0,0,k,0,0);
-      if(!sp||sp.k!==k){sp=LB.cloches.sprite(f,{on:true,k,jet:true});sp.k=k}
+      if(!sp||sp.k!==k){sp=LB.cloches.sprite(f,{on:true,k});sp.k=k}
       LB.cloches.pose(tCx,sp,NT.bell.x,NT.bell.y,1,ang,-.9*ang)}
     if(t<tot){requestAnimationFrame(step);return}
     tOn=false;tEl.style.opacity=0;tCv.width=tCv.height=1;if(sp)sp.e.width=0;pump()};

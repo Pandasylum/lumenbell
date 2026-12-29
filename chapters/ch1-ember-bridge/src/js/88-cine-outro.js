@@ -11,7 +11,7 @@ const OUTRO=(()=>{
     {d:6,en:"At dawn, lantern in hand, the Watcher set out for the coast.",fr:"À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte."},
     {d:7,col:LB.CH_COL[2],en:"Chapter II · Silent Bells. To be continued.",fr:"Chapitre II · Silent Bells. À suivre."}
   ];
-let STAT=null;
+let STAT=null;LB.mem.onLost(()=>{STAT=null});
 function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext('2d');x.setTransform(B,0,0,B,420*B,440*B);
   const rig=FINV.reste.corps(x);   /* le corps même de la dernière image du combat : ailes tranchées, plaies ouvertes */
   const g=mk(e.width,e.height),y=g.getContext('2d');y.filter='grayscale(1) brightness(1.18) contrast(1.02)';y.drawImage(e,0,0);y.filter='none';
