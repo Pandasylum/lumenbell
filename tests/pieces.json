@@ -304,6 +304,8 @@
   }
  },
  "neuves": {
+  "chapters/ch4-frostbound/src/js/34-p2-boss.js#glaceLame": {"date": "2026-12-29", "mots": "ok ca ira", "decision": "docs/decisions/2026-12-29-sentinelle-une-epee.md"},
+  "chapters/ch4-frostbound/src/js/34-p2-boss.js#mainLibre": {"date": "2026-12-29", "mots": "ok ca ira", "decision": "docs/decisions/2026-12-29-sentinelle-une-epee.md"},
   "chapters/ch2-silent-bells/src/js/85-cine-gardienne.js#main": {
    "date": "2026-12-29",
    "mots": "le reflet dans l'eau devrait la représenter elle adulte (voir la petite fille dans du tuto)",
