@@ -762,3 +762,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre VI : Vharos a un intérieur sous sa cuirasse, l'aile de Nocthrys et la porte du Doyen sont redessinées.
 - Chapitre VII : l'Umbryn crie par la gueule de son torse, son bras et ses coups reçus sont redessinés, comme la plaie du Dragon et le sol brisé du Cerf.
 - Chapitre II : la Sans-Fond et le Phare sont redessinés pièce par pièce, avec de vraies déchirures ; l'ancre et le harpon de l'Ancien passent en cuivre.
+- Démo CrazyGames : après 4 minutes de jeu, une pub peut passer après une défaite ou entre deux phases, jamais pendant un combat ; sur téléphone, pas de bouton d'achat.

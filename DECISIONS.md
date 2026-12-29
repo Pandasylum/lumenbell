@@ -438,3 +438,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-29 : C5, cinq défauts des boss corrigés → docs/decisions/2026-12-29-c5-releve-boss.md
 - 2026-12-29 : C7, défauts de l'œil neuf corrigés, cri de l'Umbryn par la gueule du torse → docs/decisions/2026-12-29-c7-oeil-neuf.md
 - 2026-12-29 : C2, la Sans-Fond et le Phare pièce par pièce, un seul cuivre, l'Ancien compris → docs/decisions/2026-12-29-sans-fond.md
+- 2026-12-29 : pubs de la démo CrazyGames → docs/decisions/2026-12-29-pubs-crazygames.md
