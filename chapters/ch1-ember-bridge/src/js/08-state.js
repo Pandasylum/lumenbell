@@ -73,8 +73,8 @@ function deathCard(o){
   return o;
 }
 /* la phase II ou III se cuit d'avance (LB.prep) : sous la carte de victoire, ou au menu des phases */
-/* ses flammes d'ultime (LB.matiere.flamme) se cuisent avec elle, et rien ne se prépare pendant un sort (LB.prep.occupe) */
-function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.lance('p1',[()=>LB.matiere.flammes()],ms);else CINE.prepare(ms)}else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare,()=>LB.matiere.flammes()],ms)}
+/* rien ne se prépare pendant un sort (LB.prep.occupe) */
+function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare],ms)}
 LB.prep.occupe=()=>{const S=R||Q||G;return!!S&&S.mode==='play'&&S.boss.s!=='idle'};
 function showEnd(){
   const win=G.mode==='won';

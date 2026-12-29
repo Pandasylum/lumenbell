@@ -361,7 +361,8 @@ LB.prep=(()=>{
     try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf||file.length<=seuil)part()}
   const O={occupe:null,
-    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    ajoute(tache){if(raf&&sur)file.push(tache);else if(!raf)O.lance(LB.mem.screen(),[tache])},
     arrete,
     finit(fn,patience){if(!raf||file.length<=seuil){fn();return}suite=fn;ms=T.presse;t0=-1e9;setTimeout(()=>{if(suite===fn){arrete();part()}},(patience||T.patience)*1000)},
     presse:()=>!!suite,
@@ -2742,8 +2743,8 @@ const image=(c,n,i)=>{const p=i/K.n,X=u=>[Math.sin(p*TAU-u*5)*13*u,-K.H*u],W=u=>
 const cle=n=>typeof n==='string'?n:n.join();
 function* cuit(n){const k=cle(n);LB.mem.use('flammes');let q=S[k];if(!q){const e=document.createElement('canvas');e.width=K.w*K.col*K.fin;e.height=K.h*Math.ceil(K.n/K.col)*K.fin;q=S[k]={e,i:0}}while(q.i<K.n){image(q.e.getContext('2d'),n,q.i++);if(q.i<K.n)yield}}
 if(LB.mem.set)LB.mem.set('flammes',{uses:['p1','p2','p3','combat','phase1','phase2','phase3'],free:()=>{for(const k in S){LB.mem.zero(S[k].e);delete S[k]}}});
-M.flammes=n=>cuit(n||'feu');
-M.flamme=(c,x,y,h,l,pen,ph,n)=>{if(h<2||l<.5)return;n=n||'feu';let q=S[cle(n)];if(!q||q.i<K.n){for(const _ of cuit(n));q=S[cle(n)]}LB.mem.use('flammes');const i=Math.floor(((ph/TAU)%1+1)%1*K.n)%K.n;
+M.dresseCuit=n=>cuit(n||'feu');
+M.dresse=(c,x,y,h,l,pen,ph,n)=>{if(h<2||l<.5)return;n=n||'feu';let q=S[cle(n)];if(!q||q.i<K.n){for(const _ of cuit(n));q=S[cle(n)]}LB.mem.use('flammes');const i=Math.floor(((ph/TAU)%1+1)%1*K.n)%K.n;
   c.save();c.transform(l/K.L,0,-pen/K.H,h/K.H,x,y);c.drawImage(q.e,(i%K.col)*K.w*K.fin,Math.floor(i/K.col)*K.h*K.fin,K.w*K.fin,K.h*K.fin,-K.w/2,-K.pied,K.w,K.h);c.restore()};
 }
 Object.assign(LB.matiere,(()=>{const {T,H,cl,lp,nuage,grains}=LB.matiere,PI=Math.PI;
@@ -14175,7 +14176,7 @@ const FL={},souffle=(c,s,o,vitre)=>{const D=o.D||[.42,.34,.42],id=D.join(),W=FL[
  if(vitre>.5&&o.f!=null){const A=-.5,q=[HX+Math.cos(A)*(RD+8),ZV+Math.sin(A)*(RD+8)],k2=w(s,o.f-.04,o.f+.06)*(1-w(s,o.f1-.15,o.f1+.1));if(F6.feu())choc6(c,q,s-o.f+.03,1.05,'feu',3);else F6.boom(c,q,s-o.f+.03,96,3,{dur:.6,lu:.5});if(k2>0){const M=[];for(let i=0;i<9;i++){const a=A+(i-4)*.12,r=RD+10+7*Math.abs(Math.sin(s*17+i*1.9));M.push([HX+Math.cos(a)*r,ZV+Math.sin(a)*r,(15+7*H2(i,131))*k2])}nue(c,M,'feu',.6);nue(c,M.slice(3,7).map(m=>[m[0],m[1],m[2]*.6]),'feu',.92)}}c.restore()};
 const langues=(c,s,o,al)=>{const k=o.k;if(k<=.02)return;c.save();if(al!=null)c.globalAlpha*=al;const B=[];o.pts.forEach((p,i)=>{const z=(p[2]||1)*k;for(let j=0;j<2;j++){const v=(s*.7+H2(i*2+j,141))%1;B.push([p[0]+(H2(i*2+j,142)-.5)*34*z+(o.dx||0)*v,p[1]-34*z-60*z*v,(15+8*H2(i,143))*z*(1-v*v)*Math.min(1,v*5)])}});nue(c,B,'feu',.14);
  const G=[];o.pts.forEach((p,i)=>{const z=(p[2]||1)*k,sd=(o.sd||0)*7+i;for(let j=0;j<2;j++){const e=sd*3+j,v=(s*(.75+.3*H2(e,146))+H2(e,147))%1,h=(132+62*H2(e,145))*z*(j?.62:1)*(.72+.34*Math.sin(PI*v)),la=(23+8*H2(e,144))*z*(j?.7:1),x0=p[0]+(j?(H2(e,148)-.5)*46*z:0),pen=(o.dx||0)*(.7+.5*H2(e,149))+22*z*(H2(e,150)-.5),X=u=>[x0+pen*Math.pow(u,1.5)+Math.sin(s*7.5-u*5+e*2)*13*z*u,p[1]+4*z-h*u],W=u=>la*Math.pow(1-u,1.05)*(1.15+.35*Math.sin(PI*Math.min(1,u*1.8)));
-  c.save(); LB.matiere.flamme(c,x0,p[1]+4*z,h,la,pen,s*7.5+e*2,F6.R('feu'));c.restore();for(let g=0;g<3;g++){const u=(s*(.9+.4*H2(e*5+g,151))+H2(e*5+g,152))%1,q=X(Math.min(1.15,u*1.2));G.push([q[0]+(H2(e*5+g,153)-.5)*la*1.7,q[1],(1.2+1.8*H2(e*5+g,154))*(1-u),g+s*8])}}});grainsM(c,'feu',G,.85);c.restore()};
+  c.save(); LB.matiere.dresse(c,x0,p[1]+4*z,h,la,pen,s*7.5+e*2,F6.R('feu'));c.restore();for(let g=0;g<3;g++){const u=(s*(.9+.4*H2(e*5+g,151))+H2(e*5+g,152))%1,q=X(Math.min(1.15,u*1.2));G.push([q[0]+(H2(e*5+g,153)-.5)*la*1.7,q[1],(1.2+1.8*H2(e*5+g,154))*(1-u),g+s*8])}}});grainsM(c,'feu',G,.85);c.restore()};
 const tison=(c,s,g,r,i)=>{const p=g(s),P=sillon(g,s,.13+.07*H2(i,151),r*1.25,9);if(P){bandeC(c,P,s,.42,300,0,'feu',1.5);const n=P.length-1,q=P[Math.min(n,3)],a=Math.atan2(q[1]-p[1]-2,q[0]-p[0]);c.save();c.translate(p[0],p[1]);c.rotate(a+PI/2);foyer6(c,0,r*.9,r*1.15,r*(5+2.4*H2(i,152)),s,i,0);c.restore()}return[p[0],p[1],r*.85]};
 const happee=(c,x,y,A,r,s,i)=>{flammeJ(c,x,y,A+PI,r*5.2,i,s,1);flammeJ(c,x,y,A+PI+.3,r*3.4,i+7,s,1);nue(c,[[x,y,r]],'feu',.86)};
 const points=(c,L,s)=>{for(const m of [0,1]){const G=L.filter((q,i)=>i%2===m&&q[3]>.05).map(q=>[q[0],q[1],q[2]*1.25*Math.min(1,q[3]*1.3),q[4]+s*9]);if(G.length)grainsM(c,'feu',G,m?.72:.92)}};

@@ -5,7 +5,7 @@ const MARQUES_T={pont:.98,fond:.45};   /* du cri de rage au choc (s) */
 const MARQUES=(()=>{const {ez,cl,lerp,sin,TAU,heurt}=DEF,rn=s=>k3rnd(s),HZ=LB.grands.HZ,P=BRD.outils,{poly,FY,NY}=P,CX=BX-24,TC=.62;   /* TC : le pan de voûte touche la lave (s après le choc) */
 const etat=S=>S&&S.marque?S.marque.n-(S.time<S.marque.t0?1:0):0;
 /* une rage commence : palier = les PV du boss, qui ne comptent qu'une fois */
-function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.vus.includes(palier)||m.n>1)return;m.vus.push(palier);m.n++;m.t0=S.time+d;if(S===G){cuit(m.n);braises(m.n)}}
+function rage(S,palier,d){const m=S.marque||(S.marque={n:0,t0:-9,vus:[]});if(m.vus.includes(palier)||m.n>1)return;m.vus.push(palier);m.n++;m.t0=S.time+d;/* les flammes de l'ultime se cuisent dès la première rage, entre deux sorts : 4 Mo, inutiles avant */if(m.n===1)LB.prep.ajoute(()=>LB.matiere.dresseCuit());if(S===G){cuit(m.n);braises(m.n)}}
 /* le pont abîmé, un calque par état ; celui d'avant est rendu dès que le suivant paraît */
 const CUIT={};let braise=null;const neuf=()=>{for(const n in CUIT){LB.mem.zero(CUIT[n]);delete CUIT[n]}if(braise){LB.mem.zero(braise.o);LB.mem.zero(braise.f);braise=null}};LB.mem.set('c1-marques',{uses:['p1'],free:neuf});
 /* le pont et les traces de ses chocs (27-casse.js) : la boule de l'entrée ; le trou de l'intro, si elle vient d'être vue */

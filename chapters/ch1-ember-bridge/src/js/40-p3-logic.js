@@ -106,6 +106,7 @@ function rUlt(lv){
     if(R.healed)return rTour();
     R.boss.s='cri';R.boss.t=0;RIP.lance(R,'cri3a');say(_('Final assault.','Dernier assaut.'));return;
   }
+  if(R.healed)LB.prep.ajoute(()=>LB.matiere.dresseCuit());   /* comme aux phases I et II (MARQUES.rage) : l'ultime vient après */
   const o=RAGE3[R.healed?1:0][lv===55?1:0][ULTN()];
   R.rage=Math.max(R.rage,lv===55?2:1);   /* ensuite, chaque sort garde son coup de queue ; deux après la rage 2 du Difficile */
   rSuite(o.L,{ult:o.ult||'rale',lv,q:o.q});

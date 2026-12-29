@@ -333,7 +333,8 @@ LB.prep=(()=>{
     try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf||file.length<=seuil)part()}
   const O={occupe:null,
-    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    ajoute(tache){if(raf&&sur)file.push(tache);else if(!raf)O.lance(LB.mem.screen(),[tache])},
     arrete,
     finit(fn,patience){if(!raf||file.length<=seuil){fn();return}suite=fn;ms=T.presse;t0=-1e9;setTimeout(()=>{if(suite===fn){arrete();part()}},(patience||T.patience)*1000)},
     presse:()=>!!suite,
@@ -2714,8 +2715,8 @@ const image=(c,n,i)=>{const p=i/K.n,X=u=>[Math.sin(p*TAU-u*5)*13*u,-K.H*u],W=u=>
 const cle=n=>typeof n==='string'?n:n.join();
 function* cuit(n){const k=cle(n);LB.mem.use('flammes');let q=S[k];if(!q){const e=document.createElement('canvas');e.width=K.w*K.col*K.fin;e.height=K.h*Math.ceil(K.n/K.col)*K.fin;q=S[k]={e,i:0}}while(q.i<K.n){image(q.e.getContext('2d'),n,q.i++);if(q.i<K.n)yield}}
 if(LB.mem.set)LB.mem.set('flammes',{uses:['p1','p2','p3','combat','phase1','phase2','phase3'],free:()=>{for(const k in S){LB.mem.zero(S[k].e);delete S[k]}}});
-M.flammes=n=>cuit(n||'feu');
-M.flamme=(c,x,y,h,l,pen,ph,n)=>{if(h<2||l<.5)return;n=n||'feu';let q=S[cle(n)];if(!q||q.i<K.n){for(const _ of cuit(n));q=S[cle(n)]}LB.mem.use('flammes');const i=Math.floor(((ph/TAU)%1+1)%1*K.n)%K.n;
+M.dresseCuit=n=>cuit(n||'feu');
+M.dresse=(c,x,y,h,l,pen,ph,n)=>{if(h<2||l<.5)return;n=n||'feu';let q=S[cle(n)];if(!q||q.i<K.n){for(const _ of cuit(n));q=S[cle(n)]}LB.mem.use('flammes');const i=Math.floor(((ph/TAU)%1+1)%1*K.n)%K.n;
   c.save();c.transform(l/K.L,0,-pen/K.H,h/K.H,x,y);c.drawImage(q.e,(i%K.col)*K.w*K.fin,Math.floor(i/K.col)*K.h*K.fin,K.w*K.fin,K.h*K.fin,-K.w/2,-K.pied,K.w,K.h);c.restore()};
 }
 Object.assign(LB.matiere,(()=>{const {T,H,cl,lp,nuage,grains}=LB.matiere,PI=Math.PI;
