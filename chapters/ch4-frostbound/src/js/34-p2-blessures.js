@@ -15,7 +15,7 @@ function mord(c,box,b,F,dessous,w){const K=ACIER();c.save();c.globalCompositeOpe
   for(let i=2;i<n-1;i+=2){const m=b[i],a=b[i-1],e=b[i+1],d=dir(m),l=w*(1.2+2*H(i,3)),p=[m[0]+d[0]*l+d[1]*l*.5,m[1]+d[1]*l-d[0]*l*.5],q=[lp(m[0],a[0],.4),lp(m[1],a[1],.4)];pol(c,[q,p,[lp(m[0],e[0],.4),lp(m[1],e[1],.4)]],K[0]);pol(c,[q,p,m],K[1])}}
 const froid=(c,x,y,r,a)=>{const g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,`rgba(150,226,240,${a})`);g.addColorStop(.5,`rgba(46,120,176,${a*.45})`);g.addColorStop(1,'rgba(10,30,80,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
 /* ---- le corps ---- */
-const BOX=[-SB.ox,-SB.oy,SB.w,SB.h],torse=c=>{bustP2(c);givreP2(c)},jambeN=c=>{JAMBES.gn[0](c);JAMBES.kn[0](c)};
+const BOX=[-SB.ox,-SB.oy,SB.w,SB.h],torse=c=>{bustP2(c);bordsGeles(c)},jambeN=c=>{JAMBES.gn[0](c);JAMBES.kn[0](c)};
 /* ce qu'on voit par la poitrine ouverte : la dossière, le vide, le gel qui a poussé dedans */
 /* le col : un manchon de mailles vide, tenu par la dossière, sur lequel pose le heaume ; son bord du devant est déchiré avec la tôle */
 const col=(c,n)=>{c.fillStyle=NOIR;c.fill(P2('M-34 -262Q-32 -284 -26 -302Q-2 -309 23 -302Q28 -284 33 -262Z'));ligne(c,[[-26,-302],[-14,-306],[-2,-307],[12,-306],[23,-302]],T('acier',.4),1.6);const p=P2(n>1?'M-31 -276Q-30 -290 -26 -302Q-17 -296 -2 -295Q14 -296 23 -302Q27 -290 30 -272L20 -276L12 -268L5 -275L-3 -267L-11 -276L-18 -269L-25 -278Z':'M-36 -258Q-33 -282 -26 -302Q-17 -296 -2 -295Q14 -296 23 -302Q28 -282 36 -262L26 -264L19 -254L12 -262L4 -250L-5 -260L-13 -247L-20 -257L-28 -246Z');mailles(c,p,[-38,-306,76,62],n>1?.24:.42);
@@ -48,7 +48,7 @@ const bitN=(w,h,x,y,L,fn,s)=>LB.cacheLayer(w,h,c=>{c.translate(w/2-x,h/2-y);brut
 /* L1, L2 : les pièces de chaque état ; cuites entre deux figures, peu avant de servir (cuisineP2) */
 const L1={buste1:()=>busteN(1),
   c1:()=>casqueN(1),
-  /* le haut du heaume, arraché d'un bloc */p1:()=>LB.cacheLayer(124,102,c=>{c.translate(62,125);heaume(c);c.globalCompositeOperation='destination-out';pol(c,[...BRK1,[80,-62],[80,60],[-80,60],[-80,-33]],'#000');c.globalCompositeOperation='source-atop';traj(c,BRK1);c.strokeStyle='rgba(2,8,23,.8)';c.lineWidth=7;c.stroke();traj(c,BRK1);c.strokeStyle=T('acier',.46);c.lineWidth=3.6;c.stroke();arete(c,BRK1);c.fillStyle='rgba(6,16,46,.34)';c.fillRect(-80,-140,160,160)},{k:kB()}),
+  /* le haut du heaume, arraché d'un bloc */p1:()=>LB.cacheLayer(124,102,c=>{c.translate(62,125);heaume(c);c.globalCompositeOperation='destination-out';pol(c,[...BRK1,[80,-62],[80,60],[-80,60],[-80,-33]],'#000');c.globalCompositeOperation='source-atop';traj(c,BRK1);c.strokeStyle=T('acier',.04,.85);c.lineWidth=6;c.stroke();traj(c,BRK1);c.strokeStyle=T('acier',.46);c.lineWidth=3.6;c.stroke();arete(c,BRK1);c.fillStyle='rgba(6,16,46,.34)';c.fillRect(-80,-140,160,160)},{k:kB()}),
   p3:()=>bitN(76,60,-54,-132,[[-86,-150],[-60,-146],[-22,-150],[-20,-128],[-32,-119],[-44,-126],[-54,-112],[-72,-118],[-82,-132]],torse,4),
   p6:()=>LB.cacheLayer(40,60,c=>{c.translate(18,52);cristal(c,0,0,.08,46,9,.02)},{k:kB()})},
  L2={buste2:()=>busteN(2),
