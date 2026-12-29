@@ -675,9 +675,9 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 
 ## 2026-12-29 · documents (lignes des 27, 28 et 29 décembre)
 - Hub : la première tour brûle pareil, mais le Hub s’ouvre de nouveau vite sur un téléphone lent.
-- Sons : la musique baisse quand une voix parle ; les tours VI et VII (pas encore ouvertes) ont des bruitages plus présents.
+- Sons : la musique baisse quand une voix parle ; la tour VI (pas encore ouverte) a des bruitages plus présents.
 - Les films des Chapitres IV et V ont des bruitages discrets sous la musique.
-- Hauts faits : moins de « sans être touché » aux Chapitres I, V et VI, quelques-uns se gagnent en se faisant avoir ; ceux du septième chapitre sont prêts (tour encore fermée).
+- Hauts faits : moins de « sans être touché » aux Chapitres I, V et VI, quelques-uns se gagnent en se faisant avoir.
 - Des symboles gravés, taillés ou tissés pour de vrai (Chapitres II, IV et V) et les roues de la Fonderie en volume.
 - Chapitre II : la salle de la poulie et la cale du navire sont redessinées, bois, hublots, cordes, caisses et chaînes ; la trappe s’ouvre pour de vrai quand le Veilleur tombe dans la cale.
 - Les maisons du village d’Ashen Vigil et la rue de The Breach ont pris du volume : fenêtres creusées, volets, charpentes, puits avec son seau. Au bout de la rue de The Breach, la tour montre la vraie porte du premier combat.
