@@ -1,6 +1,6 @@
 # C4 phase II : la Sentinelle rhabillée (jambes, bras, armure, blessures)
 
-Statut : validée par Kevin le 29 décembre 2026, 12 h 47 UTC : « Sentinelle OK : juste les mains sur l'épée pendant les mouvement à revoir ». Mains reprises ensuite (dernière règle ci-dessous). Dessin seul : aucun temps, geste, PV ni zone touchée changé.
+Statut : validée par Kevin le 29 décembre 2026, 12 h 47 UTC : « Sentinelle OK : juste les mains sur l'épée pendant les mouvement à revoir ». Mains reprises ensuite dans les douze gestes : « ça me semble bon », 12 h 57 UTC (`docs/planches/c4-sentinelle-mains.jpg`). Dessin seul : aucun temps, geste, PV ni zone touchée changé.
 Planche : `docs/planches/c4-sentinelle-membres.jpg` (repos dans le jeu, gros plans, estoc, grand coup, blessure 2, mort).
 
 - Ses demandes, 29 décembre : « pas fan de la sentinelle (la position des bras pas imagénique) », « il a vraiment de soucis de mobilité : tema les genoux de B », « Puis B la fissure dégueulasse jamais reprise », « ça a été fait 4 fois et ça recommence 😐 Bon, bah on refait ».
