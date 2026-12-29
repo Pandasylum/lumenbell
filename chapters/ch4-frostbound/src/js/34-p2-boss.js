@@ -237,8 +237,8 @@ function le(c,a,ma,A,b,mb,Z,lum,i){const m=Math.max(A[1],Z[1])+9,P=(p,q,w)=>[lp(
   /* l'arête : une touche qui s'effile, puis un pli mort dans l'ombre */c.fillStyle=T('drap',lum+.2,.7);c.beginPath();c.moveTo(...p(.6,.3));c.quadraticCurveTo(...p(.54,.62),...p(.6,.93));c.quadraticCurveTo(...p(.72,.62),...p(.6,.3));c.fill();c.fillStyle=T('drap',lum-.2,.6);c.beginPath();c.moveTo(...p(.2,.42));c.quadraticCurveTo(...p(.12,.7),...p(.2,.98));c.quadraticCurveTo(...p(.34,.7),...p(.2,.42));c.fill();
   }
 const TONS_LE=[.5,.4,.46,.33,.28,.22,.26,.2,.27,.34,.26];
-const cape=(c,TT,bl)=>{const s=k=>Math.sin(TT*.8+k)*3,n=11,X0_=-126,X1=132,L=[-132,-104,-122,-82,-96,-64,-80,-46,-66,-38,-72,-118];c.save();c.translate(SX,GY);for(let i=bl>1?LES:0;i<n;i++){const W=k=>k/n+(k&&k<n?.032*Math.sin(k*2.6):0),u=W(i),v=W(i+1),a=lp(-72,58,u),b=lp(-72,58,v),A=lp(X0_,X1,u)+s(i*.5),Bq=lp(X0_,X1,v)+s(i*.5+.5);
-    le(c,[a,-268],[lp(a,A,.6),-196],[A,L[i]],[b,-268],[lp(b,Bq,.6),-196],[Bq,L[i+1]],TONS_LE[i],i)}c.restore()};
+const cape=(c,TT,bl,att)=>{const at=att||(q=>q);const s=k=>Math.sin(TT*.8+k)*3,n=11,X0_=-126,X1=132,L=[-132,-104,-122,-82,-96,-64,-80,-46,-66,-38,-72,-118];c.save();c.translate(SX,GY);for(let i=bl>1?LES:0;i<n;i++){const W=k=>k/n+(k&&k<n?.032*Math.sin(k*2.6):0),u=W(i),v=W(i+1),a=lp(-72,58,u),b=lp(-72,58,v),A=lp(X0_,X1,u)+s(i*.5),Bq=lp(X0_,X1,v)+s(i*.5+.5);const pa=at([a,-268]),pb=at([b,-268]);
+    le(c,pa,[lp(pa[0],A,.6),lp(pa[1],L[i],.42)],[A,L[i]],pb,[lp(pb[0],Bq,.6),lp(pb[1],L[i+1],.42)],[Bq,L[i+1]],TONS_LE[i],i)}c.restore()};
 const casque=()=>LB.cacheLayer(HM.w,HM.h,c=>{c.translate(HM.ox,HM.oy);heaume(c)},{k:kB()});
 /* ---------- poses : H main sur la fusée, A angle de la lame, c penché du heaume ---------- */
 const PO={rest:{H:[-26,-180],A:1.57,c:0},thW:{H:[14,-232],A:2.62,c:-.04},thE:{H:[-96,-222],A:2.57,c:-.08},lowB:{H:[-78,-142],A:2.72,c:-.1},low:{H:[-92,-130],A:2.6,c:-.12},
@@ -293,5 +293,7 @@ const arrachee=(c,u)=>{PL4.ombreSol(c,SX+190,GY+5,110,cl((u-.5)/.3));piece(c,ARR
 /* ---------- silhouette : l'armure fondue dans la nuit ---------- */
 const SIL={w:700,h:520,ox:350,oy:500};
 function peint(x,st,bl,col){x.save();x.translate(SIL.ox-SX,SIL.oy-GY);armure(x,st,bl,false);x.restore();x.save();x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.restore()}
+/* son ombre détachée (39-vortex.js) : l'armure entière sans son drap, lame tendue ; pieds en 0, 0 */
+function ombre2(x){const st={...REPOS,X:0,Y:0,r:0,H:[-104,-170],A:2.62,c:-.05};x.save();x.translate(-SX,-GY);armure(x,st,0,false);x.restore()}
 function nocturne(c,st,bl,a){const e=Q.nuit,x=e.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.width,e.height);x.setTransform(e.width/SIL.w,0,0,e.width/SIL.w,0,0);peint(x,st,bl,'#050e26');const g=c.globalAlpha;c.globalAlpha=g*a;c.drawImage(e,SX-SIL.ox,GY-SIL.oy,SIL.w,SIL.h);c.globalAlpha=g}
 const sol=c=>fillP(c,P2('M560 418L700 420Q820 436 900 474L720 482Q640 452 560 418Z'),'rgba(4,14,40,.42)');
