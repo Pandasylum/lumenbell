@@ -17,7 +17,7 @@ LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>tremb
 const FORTS=LB.fx.temps([[201,206,211],[240,243,248],255]);   /* temps forts : la caméra se resserre, teinte du chapitre */
 /* fin d'une phase, gagnée ou perdue. La scène de fin (sortie) a été préparée avec l'ultime */
 function gagne(){const T=S.jeu.T;S.mode='ko';S.t0=gt;S.film=S.d.trial?null:S.sortie||PHASES[S.ph].sortie(T&&T.p);if(S.film)S.film.i=0;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
-function perd(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph)}
+function perd(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph,{bossHp:S.bossHp})}
 const tremble=n=>{S.shake=Math.max(S.shake,n)};
 /* ---- les poses : d'une pose à une autre, sans saut ; un pied qui change de place se lève ---- */
 const ANGLES5=['ba','la','st'],melePose=(A,B,u)=>{if(u>=1)return B;if(u<=0)u=0;const R=Object.assign({},B);for(const k in B){const a=A[k],b=B[k];if(typeof a!=='number'||typeof b!=='number')continue;R[k]=ANGLES5.includes(k)?b+Math.atan2(Math.sin(a-b),Math.cos(a-b))*(1-u):lp(a,b,u)}

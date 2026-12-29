@@ -551,7 +551,7 @@ function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carte
 /* la septième tour vient de sortir des nuages (09-hub-septieme.js) : sa carte, puis sa cloche */
 function carteSeptieme(){if(sansCarte())return chime(7,0);LB.store.set(CARTE_DU(7),'1');carteArrivee(HUB_T.carte.apres,()=>chime(7,0))}
 function carte(){if(carteVue||leaving)return;close(false);settings(false);tuto(false);feats(false);fins(false,true);montreCarte({n:atteinte()})}
-function montreCarte(o){try{history.pushState({carte:1},'')}catch(e){}
+function montreCarte(o){if(LB.feats&&LB.feats.carte)LB.feats.carte(o.n);try{history.pushState({carte:1},'')}catch(e){}
   carteVue=LB.carte.ouvre({...o,sept:o.n===7?HB.carte7():null,racine:'',onFerme(){carteVue=null;try{if(history.state&&history.state.carte)history.back()}catch(e){}try{(o.arrivee?tw[home()]:$('mapBtn')).focus({preventScroll:true})}catch(e){}}})}
 addEventListener('popstate',()=>{if(carteVue)carteVue.joue?carteVue.passe():carteVue.ferme()});
 /* ---------- textes ---------- */

@@ -3888,9 +3888,9 @@ LB.FEATS=[
  {id:"V-tortue",grp:"V",g:"tortue",t:{en:"Slow and Steady",fr:"Rien ne sert de courir"},h:{en:"If you rush the lantern, it turns red.",fr:"La lanterne rougit quand on la presse."},c:{en:"Press too early 5 times in the same phase.",fr:"Appuie trop tôt 5 fois dans la même phase."}},
  {id:"V-cour",grp:"V",g:"cour",t:{en:"The Good Old Days",fr:"Souvenir de jeunesse"},h:{en:"A yard, a branch, and one tiny flame.",fr:"Une cour, une branche, une toute petite flamme."},c:{en:"Land one move in the training yard.",fr:"Réussis un geste dans la cour d’entraînement."}},
  {id:"V-presque",grp:"V",g:"presque",t:{en:"So Close!",fr:"Si près du but"},h:{en:"One hit point from victory, and he was still standing.",fr:"Un seul point de vie de la victoire, et il tenait encore."},c:{en:"Fall when the boss has only one hit point left.",fr:"Tombe alors qu’il ne reste qu’un point de vie au boss."}},
- {id:"V-bis",grp:"V",g:"aiguiser",t:{en:"I’m Not Stubborn, I’m a Perfectionist",fr:"C’est pas de l’acharnement, c’est du perfectionnisme"},h:{en:"You already did it. You did it again anyway.",fr:"Déjà fait. Refais-le quand même."},c:{en:"Finish a chapter you have already finished.",fr:"Termine un chapitre que tu as déjà fini."}},
+ {id:"V-bis",grp:"V",g:"rocher",t:{en:"I’m Not Stubborn, I’m a Perfectionist",fr:"C’est pas de l’acharnement, c’est du perfectionnisme"},h:{en:"You already did it. You did it again anyway.",fr:"Déjà fait. Refais-le quand même."},c:{en:"Finish a chapter you have already finished.",fr:"Termine un chapitre que tu as déjà fini."}},
  {id:"V-fan",grp:"V",g:"applaudir",t:{en:"Fan Club",fr:"Fan club"},h:{en:"She never gets tired of it.",fr:"Elle ne s’en lasse pas."},c:{en:"Get applauded ten times by the little girl on the rampart in the training yard.",fr:"Fais-toi applaudir dix fois par la petite fille du rempart, dans la cour d’entraînement."}},
- {id:"V-ici",grp:"V",g:"carte",t:{en:"You Are Here",fr:"Vous êtes ici"},h:{en:"One dot on the map, and the whole road makes sense.",fr:"Un point sur la carte, et tout le chemin se lit."},c:{en:"Open the map once every tower is lit.",fr:"Ouvre la carte une fois toutes les tours rallumées."},s:1},
+ {id:"V-ici",grp:"V",g:"carte",t:{en:"You Are Here",fr:"Vous êtes ici"},h:{en:"It’s not the destination that matters. But you got here.",fr:"Ce n’est pas la destination qui compte. Mais tu y es arrivé."},c:{en:"Open the map once every tower is lit.",fr:"Ouvre la carte une fois toutes les tours rallumées."},s:1},
  {id:"V-etages",grp:"V",g:"bougie",t:{en:"The Lights Are On, but Nobody’s Home",fr:"Pas la lumière à tous les étages"},h:{en:"Your master sighed. Five times.",fr:"Le maître a soupiré. Cinq fois."},c:{en:"Let your master down five times in the training yard.",fr:"Déçois ton maître cinq fois dans la cour d’entraînement."}},
  {id:"V-chimes",grp:"V",g:"chimes",t:{en:"Night Chimes",fr:"Carillon de nuit"},h:{en:"Every spire has a voice. Listen to them all.",fr:"Chaque flèche a sa voix. Écoute-les toutes."},c:{en:"Ring the bells of all seven towers in a single visit to the hub.",fr:"Fais sonner les sept tours en une seule visite du hub."},s:1}
 ];
@@ -3959,13 +3959,14 @@ const RIRE={'1:ball':'1-boulet','1:wave':'1-arch','1:whip':'1-crucible','2:foole
   '5:baton':'5-deux','6:s-cle':'6-nu','7:feinte':'7-avril','7:fils':'7-pantin'};
 const GESTES=['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'];
 const gestes=(id,s)=>{if(GESTES.includes(id)&&!s.got['6-kungfu']&&GESTES.every(g=>s.got[g]))LB.feats.unlock('6-kungfu')};
-const CNT={streak:50,relit:20,tot:5,cafe:60};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
+const CNT={streak:50,relit:20,tot:5,cafe:60,fan:10,decu:5};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
 const RUN={help:false,ch:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,tot:0,fell3:false};
 const helpOn=()=>!!(LB.help&&LB.help.on());
 const flag=k=>{const s=read();if(s.n[k]!==1){s.n[k]=1;save(s)}};
 const flags=p=>{const n=read().n;return CHAPS().filter(c=>n[p+c]===1).length};
 function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
-  F.unlock(C.end);flag('fin'+c);F.unlock('L-spires',flags('fin'));
+  const deja=read().n['fin'+c]===1||tiersOf(byId(C.end),read())>0;   // chapitre déjà fini avant celui-ci : « C’est pas de l’acharnement… »
+  F.unlock(C.end);flag('fin'+c);if(deja)F.unlock('V-bis');F.unlock('L-spires',flags('fin'));
   if(RUN.dk==='hard'){F.unlock(C.hard);flag('hard'+c);F.unlock('L-glass',flags('hard'))}
   if(RUN.trial){F.unlock(C.trial);flag('trial'+c);F.unlock('L-trials',flags('trial'));
     if(!RUN.runHits)F.unlock('L-cloak');if(!RUN.denied)F.unlock('L-lantern');if(RUN.fell3)F.unlock('V-revenant');RUN.fell3=false}}
@@ -3973,8 +3974,9 @@ const palier=(id,t)=>{const n=byId(id).q.filter(q=>t>=q).length;if(n)LB.feats.un
 const rire=k=>{const id=RIRE[RUN.ch+':'+k];if(id)LB.feats.unlock(id)};
 let cafe=0;
 const carillonDu=()=>tours()>=7;
+const tardif=f=>f.id==='V-chimes'||f.id==='V-ici';   // cloches qui attendent la septième tour : hors du compte et de la dernière cloche jusque-là
 function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
-  const full=!suite()&&LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
+  const full=!suite()&&LB.FEATS.every(f=>f.id==='L-allbells'||tardif(f)&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 LB.feats={state(){return read()},
   unlock(id,tier){const f=byId(id);if(!f)return false;const s=read(),was=tiersOf(f,s),now=f.tiers?Math.min(f.tiers.length,Math.max(was,tier||1)):1;
@@ -3994,8 +3996,11 @@ LB.feats={state(){return read()},
   vu(id,v,fins){flag(id+':'+v);const n=read().n;if(fins.every(x=>n[id+':'+x]===1))LB.feats.unlock(id)},
   denied(){if(!RUN.ph)return;if(RUN.trial)RUN.denied++;if(++RUN.tot===CNT.tot)LB.feats.unlock('V-tortue')},   // appui refusé (lanterne rouge), appelé par LB.hero.press
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
+  cour(k){if(k==='bravo'&&LB.feats.add('fan',1)>=CNT.fan)LB.feats.unlock('V-fan');else if(k==='non'&&LB.feats.add('decu',1)>=CNT.decu)LB.feats.unlock('V-etages')},
+  carte(n){if(n>=7)LB.feats.unlock('V-ici')},   // carte ouverte une fois la septième tour allumée (bouton du hub ou arrivée)
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
-  lost(chap,n){LB.feats.unlock('k-fall');LB.feats.add('def-'+chap+'-'+n,1);if(chap===7&&[1,2,3].every(p=>read().n['def-7-'+p]>0))LB.feats.unlock('7-chutes');   // tombé dans ses trois phases
+  lost(chap,n,o){LB.feats.unlock('k-fall');if(o&&o.bossHp>0&&o.bossHp<=LB.BOSS_RULES.finalHp)LB.feats.unlock('V-presque');   // tombé alors qu'il ne reste qu'un point de vie au boss
+   LB.feats.add('def-'+chap+'-'+n,1);if(chap===7&&[1,2,3].every(p=>read().n['def-7-'+p]>0))LB.feats.unlock('7-chutes');   // tombé dans ses trois phases
    RUN.streak=0;if(RUN.trial&&n===3)RUN.fell3=true},
   won(chap,n,o){o=o||{};LB.phases.gagne(RUN.dk,n);   // ouvre la phase suivante
     if(RUN.dk!=='easy')for(const e of PHF[chap+':'+n]||[]){const ks=e.slice(1);if(ks.length?ks.every(k=>!RUN.kinds[k]):!RUN.hits)LB.feats.unlock(e[0])}
@@ -4013,7 +4018,7 @@ LB.feats={state(){return read()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},
-  compte(){const s=read(),L=LB.FEATS.filter(f=>ouvert(f)&&(f.id!=='V-chimes'||carillonDu()||litOf(f,s)));return{got:L.filter(f=>litOf(f,s)).length,all:L.length}},
+  compte(){const s=read(),L=LB.FEATS.filter(f=>ouvert(f)&&(!tardif(f)||carillonDu()||litOf(f,s)));return{got:L.filter(f=>litOf(f,s)).length,all:L.length}},
   sonne(on){sound(on?CLO:{rate:CLO.rate*CLO.off.rate,vol:CLO.vol*CLO.off.vol})}};
 if(LB.help)for(const k of['set','enable'])if(LB.help[k]){const f=LB.help[k];LB.help[k]=function(){const r=f.apply(this,arguments);if(helpOn())RUN.help=true;return r}}   // aide allumée en plein essai : l'essai ne compte pas pour « Je suis un grand garçon »
 LB.feats.sync();   // une cloche « Toutes les cloches » rallumée avant l'ajout d'un chapitre se rééteint dès le chargement
@@ -5887,8 +5892,8 @@ function glyph(c,g){c.beginPath();
    case'vigil':c.moveTo(6,25);c.arc(0,34,10,-1,1);c.arc(4.5,34,7.6,.85,-.85,true);break;
    case'chimes':for(let i=0;i<6;i++){const a=i*1.047+.3,x=Math.cos(a)*9,y=34+Math.sin(a)*5;c.moveTo(x+1.6,y);c.arc(x,y,1.6,0,6.283)}c.moveTo(1,34);c.arc(0,34,1,0,6.283);break;
    case'tale':c.moveTo(0,27);c.quadraticCurveTo(-5,24,-11,26);c.lineTo(-11,41);c.quadraticCurveTo(-5,39,0,42);c.quadraticCurveTo(5,39,11,41);c.lineTo(11,26);c.quadraticCurveTo(5,24,0,27);c.lineTo(0,42);break;
-   case'presque': c.moveTo(-1.8,21);c.lineTo(-1.8,25.2);c.moveTo(-.2,26.8);c.arc(-1.8,26.8,1.6,0,TAU);c.moveTo(-3.2,28.2);c.lineTo(-3.6,30.2);c.moveTo(-1.8,28.4);c.lineTo(-1.8,30.4);c.moveTo(-.4,28.2);c.lineTo(0,30.2); c.moveTo(-5.8,47);c.lineTo(-5.8,40);c.quadraticCurveTo(-9.2,38.6,-7.8,35.6);c.quadraticCurveTo(-5.6,35.8,-3.8,38);c.lineTo(-3.8,35.4);c.quadraticCurveTo(-1.9,32.2,0,35.4);c.lineTo(0,38);c.quadraticCurveTo(4.8,37.6,5.6,41);c.lineTo(5.6,47);break;
-   case'aiguiser': c.rect(-11,41.4,22,4.8); c.save();c.translate(-1,39.4);c.rotate(-.2);c.moveTo(-11.6,-1.6);c.lineTo(-5.4,-1.6);c.lineTo(-5.4,1.6);c.lineTo(-11.6,1.6);c.closePath();c.moveTo(-5.4,-3.2);c.lineTo(-5.4,3.2); c.moveTo(-5.4,-2);c.lineTo(10,-2);c.quadraticCurveTo(13,-.6,14,1.6);c.lineTo(-5.4,1.6);c.restore(); c.moveTo(7.4,30);c.lineTo(8.6,33);c.moveTo(11.2,31.4);c.lineTo(11.4,34.2);c.moveTo(4,31.6);c.lineTo(4.6,34);break;
+   case'presque': c.moveTo(-2.6,21.4);c.lineTo(-2.6,29);c.bezierCurveTo(-11.4,32.6,-10.4,47,0,47);c.bezierCurveTo(10.4,47,11.4,32.6,2.6,29);c.lineTo(2.6,21.4);c.moveTo(-4.2,21.4);c.lineTo(4.2,21.4); c.moveTo(0,32.6);c.bezierCurveTo(3,36,2.8,38.8,0,39.2);c.bezierCurveTo(-2.8,38.8,-3,36,0,32.6);c.moveTo(-6.4,43.8);c.quadraticCurveTo(-3.2,41.8,0,43.8);c.quadraticCurveTo(3.2,45.8,6.4,43.8);break;
+   case'rocher': c.moveTo(-12.4,46.4);c.lineTo(12.4,29.4);c.moveTo(-3.7+6.7,32.5);c.arc(-3.7,32.5,6.7,0,TAU);c.moveTo(-6.6,30);c.quadraticCurveTo(-4.4,31.6,-5.2,34.4);c.moveTo(-1.2,28.8);c.lineTo(-.4,31); c.moveTo(1.4,45.4);c.lineTo(8,41);c.moveTo(4.4,40.4);c.lineTo(8,41);c.lineTo(7.4,44.6);break;
    case'applaudir': for(const k of[-1,1]){c.save();c.translate(k*10.8,46.6);c.rotate(-k*.6); c.moveTo(-3.6,2);c.lineTo(-3.6,-13);c.quadraticCurveTo(-3.6,-16,0,-16);c.quadraticCurveTo(3.6,-16,3.6,-13);c.lineTo(3.6,-2);c.quadraticCurveTo(3.4,1.4,0,2.4);c.quadraticCurveTo(-3,2.4,-3.6,2); c.moveTo(-1.2,-16);c.lineTo(-1.2,-10.6);c.moveTo(1.2,-16);c.lineTo(1.2,-10.6);c.moveTo(-3.6,-8);c.quadraticCurveTo(-6.4,-8.4,-5.8,-5.4);c.quadraticCurveTo(-5,-3.6,-3.6,-3.6);c.restore()} c.moveTo(-1,28.4);c.lineTo(-1,24.4);c.moveTo(-5.4,29.6);c.lineTo(-8,26.4);c.moveTo(3.6,29.6);c.lineTo(6.2,26.4);break;
    case'carte': c.moveTo(-8.4,26);c.lineTo(10.6,26);c.lineTo(10.6,42);c.lineTo(-8.4,42);c.moveTo(-6.6,34);c.ellipse(-8.4,34,2.2,8.2,0,0,TAU); c.moveTo(1.6,30.4);c.lineTo(6.8,35.6);c.moveTo(6.8,30.4);c.lineTo(1.6,35.6);c.moveTo(-3.4,39);c.lineTo(-1.6,37.8);c.moveTo(0,37);c.lineTo(1.4,38.4);break;
    case'bougie': c.moveTo(-3.4,44);c.lineTo(-3.4,32.4);c.lineTo(3.4,32.4);c.lineTo(3.4,44);c.moveTo(-9,45);c.lineTo(9,45);c.moveTo(-9,45);c.quadraticCurveTo(0,47.6,9,45); c.moveTo(0,32.4);c.lineTo(0,29.6);c.moveTo(0,27.4);c.quadraticCurveTo(-4,25.4,-.2,23.2);c.quadraticCurveTo(3.6,21,.4,19.2); c.moveTo(-3.4,35.8);c.quadraticCurveTo(-5,38,-3.4,40.4);break;
@@ -6299,7 +6304,7 @@ function hurt(th){
   {let nx=99;for(const o of S.threats)if(o!==th&&!o.done&&o.real!==false){const at=o.hold?o.ta:o.ti;if(at!=null&&at>gt)nx=Math.min(nx,at-gt)}
    LB.hero.hurt(S.pl,nx,{g:gest(),dur:th&&th.k==='shard'?RAIN.hurt:undefined})}
   burst(HX,GY-70,18,'#ff6a5a',5,.55);play('hurt');MUSIC.fx('chunk');hud();
-  if(S.hp<=0){LB.feats.lost(2,gpOf(S.phase));S.mode='dead';S.deadT=gt;S.holding=false;MUSIC.fin();say(_('The Watcher falls. Defeat.','Le Veilleur tombe. Défaite.'))}
+  if(S.hp<=0){LB.feats.lost(2,gpOf(S.phase),{bossHp:S.bossHp});S.mode='dead';S.deadT=gt;S.holding=false;MUSIC.fin();say(_('The Watcher falls. Defeat.','Le Veilleur tombe. Défaite.'))}
 }
 const SHOCK={shake:13,hitstop:.16,flash:.45,   // hitstop .11 -> .16 and flash .4 -> .45 (ripostes given weight, 1 Dec 2026)
   rage:{shake:20,hitstop:.25,flash:.6},   // the hit of a rage counter (S.cnt.big)
