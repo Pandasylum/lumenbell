@@ -10,7 +10,7 @@ const CSFX=(()=>{const L={'1:in':[[0,'rumble'],[.05,'hatchGroan'],[.1,'bilge'],[
   return L})();
 /* la Voix entre : ses passages d'un miroir à l'autre, les éclats qui se posent, la glace qui cède par à-coups, son chant */
 CSFX['2:in']=(E=>[[.2,'step'],[.65,'step'],[1.1,'step'],[.3,'weepFar'],[E.arche[0],'echoArrive'],...[1,5,9,13].map(i=>[E.passe[0]+i*E.passe[1]*.8,'glints']),...[0,3,6,9].map(i=>[E.eclats[0]+i*E.eclats[1]+E.eclats[2],'ringTink']),
-  [E.fond[0],'swell'],[E.paume[0]+E.paume[1],'heart'],...[0,.33,.66].map(k=>[E.fele[0]+k*E.fele[1],'crackGlass']),[E.cede,'shatter'],[E.cede+.12,'glassRain'],[E.reflet[0],'echoArrive'],[E.titre,'sting'],[E.chant[0]+.05,'voice'],[E.chant[0]+.12,'bellHit']])(EV.EZ);
+  ...E.tours.flatMap(([a,b])=>[[a,'glints'],...[.12,.3,.48].map(k=>[a+k,'ringTink'])]),[E.fond[0],'swell'],[E.paume[0]+E.paume[1],'heart'],...[0,.33,.66].map(k=>[E.fele[0]+k*E.fele[1],'crackGlass']),[E.cede,'shatter'],[E.cede+.12,'glassRain'],[E.reflet[0],'echoArrive'],[E.titre,'sting'],[E.chant[0]+.05,'voice'],[E.chant[0]+.12,'bellHit']])(EV.EZ);
 /* la Voix meurt : la lumière dans le miroir, les pleurs, chaque miroir de la salle qui s'éteint, sa lanterne dans l'eau, la trappe */
 CSFX['2:out']=((V,p)=>[[.3,'charge'],[p-1.12,'throw'],[p-.96,'impactLight'],[p-.9,'overload'],[p,'crackGlass'],[p+.02,'glints'],[p+V.larmes[0],'weepFar'],...V.fac.map(f=>[p+f[0],'ringTink']),...CINE_V.die.order.map((si,o)=>[p+V.miroirs[0]+o*V.miroirs[1],'mirrorOut']),
   [p+V.reflet[0],'echoArrive'],[p+V.eclat,'wailLast'],[p+V.eclat,'shatter'],[p+V.eclat,'explosion'],[p+V.eclat+.1,'glassRain'],[p+V.lanterne+V.chute,'lanternSplash'],[p+V.lanterne+V.chute+.05,'flameDim'],[p+V.trappe-.9,'hatchGroan'],[p+V.trappe,'rumble'],[p+V.trappe+.2,'bilge']])(MV.VZ,MV.PRE);
