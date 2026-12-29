@@ -39,7 +39,7 @@ const CK=(()=>{const TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,c1=(x,a,b)=>Math.ma
   /* flaque de lumière sous ce qui passe */
   const flaque=(x,l,a,y)=>{if(a<=0)return;ctx.save();ctx.globalAlpha*=a;for(const[k,c]of[[1,'rgba(214,118,34,.35)'],[.66,'rgba(255,184,78,.4)'],[.3,'rgba(255,240,196,.6)']]){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y==null?GY+5:y,l*k,l*k*.13,0,0,TAU);ctx.fill()}ctx.restore()};
   /* dessin fait une fois, gardé tant que la taille d'écran ne change pas (DA2.plane vide le groupe d'une autre phase) */
-  const MEM={};const cuit=(id,w,h,f)=>{const m=MEM[id];if(m&&m.k===SC)return m.c;const c=document.createElement('canvas');c.width=Math.ceil(w*SC);c.height=Math.ceil(h*SC);const x=c.getContext('2d');x.scale(SC,SC);f(x);MEM[id]={k:SC,c};return c};
+  const MEM={};LB.mem.onLost(()=>{for(const i in MEM)delete MEM[i]});const cuit=(id,w,h,f)=>{const m=MEM[id];if(m&&m.k===SC)return m.c;const c=document.createElement('canvas');c.width=Math.ceil(w*SC);c.height=Math.ceil(h*SC);const x=c.getContext('2d');x.scale(SC,SC);f(x);MEM[id]={k:SC,c};return c};
   /* le contre en cours, gardé un peu après sa fin : les morceaux retombent sans être coupés */
   let M=null;const cours=()=>{const c=S.cnt;if(c&&(!M||M.t!==c.t))M={side:c.side||0,ri:c.ri,t:c.t,h:c.hitAt,dur:c.dur,k:c.k,sp:c.spell,rage:c.rage,big:c.big,frz:(S.frz||[]).slice(),lp:null,touche:null};if(M&&(gt<M.t-.01||gt>M.t+M.dur+.9))M=null;return M};
   /* ---- matières de lumière des contres du Phare et de la Sans-Fond ---- */
