@@ -5,7 +5,7 @@ Demande de Kevin (23 déc., 22 h 50) : un bouton du tutoriel ouvre un terrain o�
 ## Règles
 - Il est novice : on ne le dit pas, on le devine (plus jeune, bâton de novice, petite lanterne de bois, contres maladroits). `docs/LORE.md` n'est pas touché.
 - Gestes : Bloquer, Esquiver, Le geste parfait, Feinte, Tenir, Relâcher, Sauter (saut chargé compris), Percer / Pierce, Marteler. Trois difficultés, avec les vraies fenêtres du héros (`LB.hero`).
-- Bloquer est ouvert dès le début. Les autres : « Accessible dans le Chapitre N », ouverts quand la leçon est apprise. Percer et Marteler restent fermés tant que leurs chapitres (V et VI) n'existent pas.
+- Bloquer, Esquiver et Le geste parfait (le coup critique) sont ouverts dès le début, donc aussi « Entraîne-toi » (Kevin, 29 déc. ; avant : Bloquer seul). Les autres : « Accessible dans le Chapitre N », ouverts quand la leçon est apprise. Percer et Marteler restent fermés tant que leurs chapitres (V et VI) n'existent pas.
 - Pas de contre à chaque réussite (« c'est juste pour apprendre »). Percer lance un petit caillou de la main libre ; une série parfaite lance une petite boule de lumière.
 - « Rester en place / Stand still » devient « Feinte / Feint », avec un indice : le mannequin tourne la tête, un vrai coup te fixe.
 - Rien n'est noté dans la cour (hauts faits, tutoriel), sauf « Souvenir de jeunesse » (`V-cour`), au premier geste réussi.
