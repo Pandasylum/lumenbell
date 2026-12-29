@@ -169,3 +169,4 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - Pics de la phase III, flèche du Phare et débris : `LB.recif`, `LB.matiere.eclat`, `DK.esquilles` ; plus de dents taillées à la main.
 - Fin : `RIP.repos` coupe le bras vivant pendant la cuisson de l'épave (c'était l'arc vert au-dessus de la cloche couchée). La crevasse a ses parois de terre en couches ; le toit tombe en deux morceaux.
 - Foudre qui s'éteint : `pt` (29-matiere-foudre.js) la termine en pointe.
+- 29 déc. 2026, chaînes (docs/decisions/2026-12-29-chaines-epaisses.md) : ancre par `chaine` (33-contres-ancien.js), accrochée à la pose dessinée `RIP.MA` ; chaîne dorée par `fil` (37), en `pres:'nu'`.
