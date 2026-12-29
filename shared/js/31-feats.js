@@ -129,6 +129,11 @@ LB.FEATS=[
  {id:"V-cafe",grp:"V",g:"tasse",t:{en:"Coffee Break",fr:"Pause café"},h:{en:"The boss can wait.",fr:"Le boss attendra."},c:{en:"Leave a fight paused for one minute.",fr:"Laisse un combat en pause pendant une minute."}},
  {id:"V-tortue",grp:"V",g:"tortue",t:{en:"Slow and Steady",fr:"Rien ne sert de courir"},h:{en:"If you rush the lantern, it turns red.",fr:"La lanterne rougit quand on la presse."},c:{en:"Press too early 5 times in the same phase.",fr:"Appuie trop tôt 5 fois dans la même phase."}},
  {id:"V-cour",grp:"V",g:"cour",t:{en:"The Good Old Days",fr:"Souvenir de jeunesse"},h:{en:"A yard, a branch, and one tiny flame.",fr:"Une cour, une branche, une toute petite flamme."},c:{en:"Land one move in the training yard.",fr:"Réussis un geste dans la cour d’entraînement."}},
+ {id:"V-presque",grp:"V",g:"presque",t:{en:"So Close!",fr:"Si près du but"},h:{en:"One hit point from victory, and he was still standing.",fr:"Un seul point de vie de la victoire, et il tenait encore."},c:{en:"Fall when the boss has only one hit point left.",fr:"Tombe alors qu’il ne reste qu’un point de vie au boss."}},
+ {id:"V-bis",grp:"V",g:"rocher",t:{en:"I’m Not Stubborn, I’m a Perfectionist",fr:"C’est pas de l’acharnement, c’est du perfectionnisme"},h:{en:"You already did it. You did it again anyway.",fr:"Déjà fait. Refais-le quand même."},c:{en:"Finish a chapter you have already finished.",fr:"Termine un chapitre que tu as déjà fini."}},
+ {id:"V-fan",grp:"V",g:"applaudir",t:{en:"Fan Club",fr:"Fan club"},h:{en:"She never gets tired of it.",fr:"Elle ne s’en lasse pas."},c:{en:"Get applauded ten times by the little girl on the rampart in the training yard.",fr:"Fais-toi applaudir dix fois par la petite fille du rempart, dans la cour d’entraînement."}},
+ {id:"V-ici",grp:"V",g:"carte",t:{en:"You Are Here",fr:"Vous êtes ici"},h:{en:"It’s not the destination that matters. But you got here.",fr:"Ce n’est pas la destination qui compte. Mais tu y es arrivé."},c:{en:"Open the map once every tower is lit.",fr:"Ouvre la carte une fois toutes les tours rallumées."},s:1},
+ {id:"V-etages",grp:"V",g:"bougie",t:{en:"The Lights Are On, but Nobody’s Home",fr:"Pas la lumière à tous les étages"},h:{en:"Your master sighed. Five times.",fr:"Le maître a soupiré. Cinq fois."},c:{en:"Let your master down five times in the training yard.",fr:"Déçois ton maître cinq fois dans la cour d’entraînement."}},
  {id:"V-chimes",grp:"V",g:"chimes",t:{en:"Night Chimes",fr:"Carillon de nuit"},h:{en:"Every spire has a voice. Listen to them all.",fr:"Chaque flèche a sa voix. Écoute-les toutes."},c:{en:"Ring the bells of all seven towers in a single visit to the hub.",fr:"Fais sonner les sept tours en une seule visite du hub."},s:1}
 ];
 {
@@ -208,13 +213,14 @@ const RIRE={'1:ball':'1-boulet','1:wave':'1-arch','1:whip':'1-crucible','2:foole
 const GESTES=['k-guard','k-dodge','k-dome','k-return','k-riposte','4-saut','4-bond','5-percer','6-marteler'];
 /* regardé à chaque geste réussi, même déjà gagné : qui les avait tous avant l'ajout de cette cloche la gagne au geste suivant */
 const gestes=(id,s)=>{if(GESTES.includes(id)&&!s.got['6-kungfu']&&GESTES.every(g=>s.got[g]))LB.feats.unlock('6-kungfu')};
-const CNT={streak:50,relit:20,tot:5,cafe:60};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
+const CNT={streak:50,relit:20,tot:5,cafe:60,fan:10,decu:5};   // série d'affilée, défaites avant la victoire, appuis refusés dans une phase, combat en pause (s) ; les paliers sont dans LB.FEATS (q)
 const RUN={help:false,ch:0,ph:0,dk:'normal',trial:false,hits:0,kinds:{},streak:0,runHits:0,denied:0,tot:0,fell3:false};
 const helpOn=()=>!!(LB.help&&LB.help.on());
 const flag=k=>{const s=read();if(s.n[k]!==1){s.n[k]=1;save(s)}};
 const flags=p=>{const n=read().n;return CHAPS().filter(c=>n[p+c]===1).length};
 function finish(c){const C=CHF[c],F=LB.feats;if(!C)return;
-  F.unlock(C.end);flag('fin'+c);F.unlock('L-spires',flags('fin'));
+  const deja=read().n['fin'+c]===1||tiersOf(byId(C.end),read())>0;   // chapitre déjà fini avant celui-ci : « C’est pas de l’acharnement… »
+  F.unlock(C.end);flag('fin'+c);if(deja)F.unlock('V-bis');F.unlock('L-spires',flags('fin'));
   if(RUN.dk==='hard'){F.unlock(C.hard);flag('hard'+c);F.unlock('L-glass',flags('hard'))}
   if(RUN.trial){F.unlock(C.trial);flag('trial'+c);F.unlock('L-trials',flags('trial'));
     if(!RUN.runHits)F.unlock('L-cloak');if(!RUN.denied)F.unlock('L-lantern');if(RUN.fell3)F.unlock('V-revenant');RUN.fell3=false}}
@@ -224,9 +230,10 @@ const rire=k=>{const id=RIRE[RUN.ch+':'+k];if(id)LB.feats.unlock(id)};
 let cafe=0;
 /* Carillon de nuit demande les sept tours : il ne compte (compte, dernière cloche) qu'une fois la septième ouverte */
 const carillonDu=()=>tours()>=7;
+const tardif=f=>f.id==='V-chimes'||f.id==='V-ici';   // cloches qui attendent la septième tour : hors du compte et de la dernière cloche jusque-là
 /* Une cloche pour les gouverner toutes (L-allbells) : tous les autres hauts faits, tous paliers. Se rééteint quand un chapitre en ajoute (grant faux : sans la rallumer) */
 function syncAll(grant){const s=read(),f0=byId('L-allbells');if(!f0)return;
-  const full=!suite()&&LB.FEATS.every(f=>f.id==='L-allbells'||f.id==='V-chimes'&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
+  const full=!suite()&&LB.FEATS.every(f=>f.id==='L-allbells'||tardif(f)&&!carillonDu()||!ouvert(f)||tiersOf(f,s)>=nPal(f)),was=litOf(f0,s);
   if(full&&!was){if(grant)LB.feats.unlock('L-allbells')}else if(!full&&was){delete s.got['L-allbells'];save(s)}}
 /* ---------- API ---------- */
 LB.feats={state(){return read()},
@@ -251,8 +258,12 @@ LB.feats={state(){return read()},
   vu(id,v,fins){flag(id+':'+v);const n=read().n;if(fins.every(x=>n[id+':'+x]===1))LB.feats.unlock(id)},
   denied(){if(!RUN.ph)return;if(RUN.trial)RUN.denied++;if(++RUN.tot===CNT.tot)LB.feats.unlock('V-tortue')},   // appui refusé (lanterne rouge), appelé par LB.hero.press
   pause(on){clearTimeout(cafe);cafe=on&&RUN.ph?setTimeout(()=>LB.feats.unlock('V-cafe'),CNT.cafe*1000):0},   // LB.pause ouverte ou fermée : « Pause café »
+  /* cour d'entraînement : la petite fille applaudit ('bravo', dix fois), Vharos soupire ('non', cinq fois) ; compteurs cumulés, jamais remis à zéro */
+  cour(k){if(k==='bravo'&&LB.feats.add('fan',1)>=CNT.fan)LB.feats.unlock('V-fan');else if(k==='non'&&LB.feats.add('decu',1)>=CNT.decu)LB.feats.unlock('V-etages')},
+  carte(n){if(n>=7)LB.feats.unlock('V-ici')},   // carte ouverte une fois la septième tour allumée (bouton du hub ou arrivée)
   award(id){return id&&RUN.dk!=='easy'?LB.feats.unlock(id):false},
-  lost(chap,n){LB.feats.unlock('k-fall');LB.feats.add('def-'+chap+'-'+n,1);if(chap===7&&[1,2,3].every(p=>read().n['def-7-'+p]>0))LB.feats.unlock('7-chutes');   // tombé dans ses trois phases
+  lost(chap,n,o){LB.feats.unlock('k-fall');if(o&&o.bossHp>0&&o.bossHp<=LB.BOSS_RULES.finalHp)LB.feats.unlock('V-presque');   // tombé alors qu'il ne reste qu'un point de vie au boss
+   LB.feats.add('def-'+chap+'-'+n,1);if(chap===7&&[1,2,3].every(p=>read().n['def-7-'+p]>0))LB.feats.unlock('7-chutes');   // tombé dans ses trois phases
    RUN.streak=0;if(RUN.trial&&n===3)RUN.fell3=true},
   won(chap,n,o){o=o||{};LB.phases.gagne(RUN.dk,n);   // ouvre la phase suivante
     if(RUN.dk!=='easy')for(const e of PHF[chap+':'+n]||[]){const ks=e.slice(1);if(ks.length?ks.every(k=>!RUN.kinds[k]):!RUN.hits)LB.feats.unlock(e[0])}
@@ -274,7 +285,7 @@ LB.feats={state(){return read()},
   liste:()=>LB.FEATS.filter(ouvert),rang:f=>Math.min(nPal(f),tiersOf(f,read())),paliers:nPal,lit:f=>litOf(f,read()),
   titre(f){const s=read();return f.s&&!litOf(f,s)?LB._('Locked','À débloquer'):say(titleOf(f,s))},
   avance(f){return PAR_CHAP.includes(f.u)?flags(f.u):+read().n[f.u]||0},
-  compte(){const s=read(),L=LB.FEATS.filter(f=>ouvert(f)&&(f.id!=='V-chimes'||carillonDu()||litOf(f,s)));return{got:L.filter(f=>litOf(f,s)).length,all:L.length}},
+  compte(){const s=read(),L=LB.FEATS.filter(f=>ouvert(f)&&(!tardif(f)||carillonDu()||litOf(f,s)));return{got:L.filter(f=>litOf(f,s)).length,all:L.length}},
   sonne(on){sound(on?CLO:{rate:CLO.rate*CLO.off.rate,vol:CLO.vol*CLO.off.vol})}};
 if(LB.help)for(const k of['set','enable'])if(LB.help[k]){const f=LB.help[k];LB.help[k]=function(){const r=f.apply(this,arguments);if(helpOn())RUN.help=true;return r}}   // aide allumée en plein essai : l'essai ne compte pas pour « Je suis un grand garçon »
 LB.feats.sync();   // une cloche « Toutes les cloches » rallumée avant l'ajout d'un chapitre se rééteint dès le chargement

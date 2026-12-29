@@ -111,4 +111,4 @@ function avanceM(dt){const M=S.m;S.dt=dt;if(!M)return;const e=gt-S.t0;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   if(M.leurre){/* il ne se remet pas avant le vrai coup */const q=M.leurre,r=(TENU(q)?q.a0:q.imp||q.pl)-(heureM()-M.p.t);if(S.pl.s==='ready'||S.pl.s==='recover'&&S.pl.rk==='act'){S.pl.s='recover';S.pl.t=0;S.pl.rk='leurre';S.pl.rd=Math.max(.1,r*M7T.mord)}}
   juger7();if(S.mode==='play'&&heureM()>=M.p.fin)passe7(M.p.fin)}
-function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
+function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph,{bossHp:S.bossHp})}

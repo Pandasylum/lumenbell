@@ -4,13 +4,13 @@
 - Chapitres I à VI codés de bout en bout, ouverts par le hub « La Couronne » (`site/`) ; les tours encore fermées au public et la version d'essai sont réglées dans `site/NOTES.md` et `build/build_site.py`. Le Chapitre VII est codé, pas encore ouvert.
 - Moteur commun `shared/` : une seule règle de combat, un seul dessin par matière et par objet, Veilleur ou Veilleuse au choix, langue, réglages, hauts faits.
 - Animations, sorts, contres, scènes, décors, sons et musiques repris et validés ; carte des Flèches au Hub.
-- Contrôle du jeu et des sons, lot de corrections, premier grand nettoyage du code et du dossier partagé.
+- Contrôle du jeu et des sons, lot de corrections, optimisation sur mobile, grand nettoyage du code et du dossier partagé.
+- Crédits, accessibilité, hauts faits.
 
-## Prochaines étapes (ordre de Kevin, 28 déc.)
-1. Optimisation sur mobile.
-2. Fin du nettoyage.
-3. Test de tous les contres, puis APK et `.exe` de développement : juger sur téléphone.
-4. Dépôt privé, en dernier ; ouverture des tours, démo et Steam ensuite.
+## Prochaines étapes
+1. APK et `.exe` d'essai : juger sur téléphone, puis un lot de corrections.
+2. Mise en vente : page itch.io et visuels, démo gratuite dans le navigateur, puis Steam et Android.
+3. Fin du nettoyage, CI allégée, dépôt privé en dernier.
 
 ## Idées notées pour plus tard
 - **Session « sorts et équilibrage »** (après C1) : régler fenêtres et durées des nouveaux sorts du Chapitre II (codés, voir `chapters/ch2-silent-bells/CH2-SPEC.md`). En tête : la phase III en Difficile (84 / 9 / 0 victoires du bot à 40 / 70 / 100 ms), le Difficile en général, la pénalité du reflet (0,6 s).

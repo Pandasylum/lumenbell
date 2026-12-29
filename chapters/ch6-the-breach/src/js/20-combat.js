@@ -23,7 +23,7 @@ const PLANS=(()=>{let L=new Map(),pret=0,sc=0,lege=0;
   /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
     scenes=(ph,X)=>{if(lege&&lege!==X)libere();base(ph);if(sc!==ph){for(const _ of C6.scenes(ph,X&&X.lieux));sc=ph}},rend=ph=>{if(lege)libere();else if(sc){sc=0;C6.rend(ph)}},
     /* une scène de fin qui change de lieu : dès sa première image, le combat ne sert plus, ses calques sont rendus */allege=X=>{if(lege===X||!X.lieux)return;lege=X;vide();uns.clear();if(S.f)S.f.av=null;C6.quitte(pret)},
-    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes(ph,X.lieux);sc=ph}yield;if(X.n===14)yield*C6.scene.coques();C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
+    avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){base(ph);yield;if(sc!==ph){yield*C6.scenes(ph,X.lieux);sc=ph}yield;if(X.n===14||X.n===10)yield*C6.scene.coques(X.n);C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
   return{base,scenes,rend,allege,avance,vide,un,get(ph,nom,F){base(ph);const id=nom==='repos'&&F.T.repos||nom,f=S.dk==='easy'&&(F.T.facile||[]).includes(id),R=restes(F,id),q=cle(R),c=id+'|'+q+(f?'f':'');let p=L.get(c);
     if(!p){p=C6.PLANS[ph][id](f);const R0=p.restes||[];p.restes=[...R0,...R];p.cleR=!R0.length&&q?ph+'-'+q:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
@@ -98,7 +98,7 @@ function contre(){const F=S.f,k=F.k;if(!k.fait&&gt>=k.coup)frappe(k);
   if(F.grand===3)return;if(hor()>=fin&&gt>=k.suite-.35){F.k=null;F.p.guide=false;let s=k.suite;if(F.grand){const r=rageDe(F.T,F.grand);F.bl=Math.max(F.bl,r.bl);if(!F.et.includes(r.id))F.et.push(r.id)}repos(0);const D=F.T.dit;if(D&&!F.dit&&!S.d.trial){F.dit={a:gt+D.apres,b:gt+D.apres+D.dure};s=Math.max(s,F.dit.b+COMBAT.souffle)}S.suite=s}}
 function frappe(k){const F=S.f;k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n);LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);k.suite=gt+LB.recup('ok',F.grand?null:F.T.sorts[F.id].poids);
   if(!k.grand)son('impact');LB.impact.stop();vies();if(S.bossHp<=0)tombe()}
-function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph)}
+function meurt(){S.mode='dead';S.t0=gt;S.held=false;LB.feats.lost(CHAPTER.n,S.ph,{bossHp:S.bossHp})}
 /* le dernier contre finit de se jouer, puis la scène de fin le reprend sur la même image */
 /* une partie est finie, une autre suit : sa scène, puis partie() ; jauge pleine, sorts et décor de la suivante */
 const passage6=()=>{const P=(TABLES[S.ph]||{}).parties,L=SC[S.ph]&&SC[S.ph].passages;return P&&S.part<P.length-1?L&&L[S.part]||{d:COMBAT.passe,de:COMBAT.passe,dit:[],sons:[]}:null};

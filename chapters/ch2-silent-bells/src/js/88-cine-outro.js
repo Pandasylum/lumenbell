@@ -19,7 +19,7 @@ const EPI_QUAKE={base:3,ramp:1.2,hits:[[EPI_DARK,10],[EPI_SHOTS[2]+2.1,9],[EPI_S
 function epiQuake(t){let a=0;if(t>=EPI_SHOTS[2]&&t<EPI_SHOTS[3])a=EPI_QUAKE.base*Math.min(1,(t-EPI_SHOTS[2])/EPI_QUAKE.ramp);for(const h of EPI_QUAKE.hits){const q=t-h[0];if(q>=0&&q<EPI_QUAKE.decay)a=Math.max(a,h[1]*(1-q/EPI_QUAKE.decay))}return a}
 function drawEpilogue(t){
   const shot=t<EPI_TITLE?EPI_SHOTS.filter(s=>t>=s).length-1:4;   // carton 5 (next chapter): LB.nextCard over the forest-green card of the mock-up
-  const qa=epiQuake(t);ctx.save();if(qa>0)ctx.translate(Math.sin(t*61)*qa,Math.cos(t*47)*qa*.8);
+  const qa=LB.access.get('shake')?epiQuake(t):0;ctx.save();if(qa>0)ctx.translate(Math.sin(t*61)*qa,Math.cos(t*47)*qa*.8);
   CDA.outro(shot,t-(shot<4?EPI_SHOTS[shot]:EPI_TITLE));ctx.restore();
   ctx.save();ctx.globalCompositeOperation='lighter';for(const p of S.parts){const q=gt-p.t0,k=1-q/p.life;ctx.globalAlpha=k;ctx.fillStyle=p.c;drawPart(ctx,p,q,k)}ctx.restore();
   EFXL.forEach((c,i)=>{if(t>=c[0]&&once('efx'+i))MUSIC.fx(c[1])});

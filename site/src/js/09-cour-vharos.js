@@ -153,7 +153,7 @@ const VEILLE=(()=>{const {cl,ez}=LB.vol,VT={x:105,z:-60,taille:.92,apres:.35,oui
 let vu=null,juge=false,suite=0,G=null;
 /* fin du geste : réussi, raté, ou rien encore */
 function lit(J){const r=[].concat(J.res),fait=r.every(x=>x);if(J.g==='jump'?J.res2:fait){const ok=r.every(x=>x&&x!=='rate')&&(J.g!=='jump'||J.res2==='ok');return ok?(J.g==='parfait'&&r.every(x=>x==='parfait')?'parfait':'oui'):'non'}return J.touche>0?'non':null}
-function suit(J){if(vu!==J){vu=J;juge=false}if(juge||!J.app.length)return;const q=lit(J);if(!q)return;juge=true;if(J.dern&&q!=='non'){suite=0;return}const t=J.b+J.u+VT.apres;
+function suit(J){if(vu!==J){vu=J;juge=false}if(juge||!J.app.length)return;const q=lit(J);if(!q)return;juge=true;if(q==='non'&&LB.feats&&LB.feats.cour)LB.feats.cour('non');if(J.dern&&q!=='non'){suite=0;return}const t=J.b+J.u+VT.apres;
   suite=q==='non'?Math.min(suite,0)-1:Math.max(suite,0)+1;const k=q==='parfait'||suite>=VT.serie?'barbe':q==='oui'?'oui':suite<=-VT.serie?'front':'non';if(k==='barbe'||k==='front')suite=0;G={k,t}}
 /* ---------- ce qu'il fait en attendant ---------- */
 /* d'un pied sur l'autre : il reste, puis bascule en une seconde */

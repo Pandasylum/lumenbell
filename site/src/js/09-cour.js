@@ -37,7 +37,7 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 #hcour .co-a{all:unset;box-sizing:border-box;position:absolute;z-index:1;display:none;place-items:center;isolation:isolate;right:max(${W.m}px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);width:136px;height:136px;color:var(--fg);--ward:${LB.WARD_FX.rest};cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 #hcour .co-a::before,#hcour .co-a::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:${W.cut};background:var(--ward)}
 #hcour .co-a::after{inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}
-#hcour .co-a.down{transform:scale(${W.down});--ward:${LB.WARD_FX.live};color:${LB.WARD_FX.live}}#hcour .co-a .wsym{display:block;width:58%;height:58%;pointer-events:none}
+#hcour .co-a.hint{animation:wardHint .9s steps(1,end) infinite}#hcour .co-a.down{transform:scale(${W.down});--ward:${LB.WARD_FX.live};color:${LB.WARD_FX.live}}#hcour .co-a .wsym{display:block;width:58%;height:58%;pointer-events:none}
 @media (pointer:coarse){#hcour .co-a{display:grid}}
 #hcour .co-m{display:none}
 @media (max-height:520px){#hcour .co-a{bottom:max(${W.m}px,env(safe-area-inset-bottom));width:${W.d}px;height:${W.d}px}
@@ -47,6 +47,9 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 @media (max-height:520px){#hcour .co-g .off span{font-size:11px;letter-spacing:0;white-space:nowrap}#hcour .co-g .off b{font-size:12.5px;white-space:nowrap}#htuto .tu-li button.off span,#htuto .tu-li button.off i{display:none}#hcour .co-g .off span{font-size:11px!important}#hcour .co-g .off b{font-size:12.5px!important}}
 @media (max-height:520px) and (max-width:950px){#hcour .co-g .off span,#hcour .co-g .off i{display:none}}
 @media (max-height:520px) and (max-width:800px){#hcour .co-g .off b{font-size:11px!important;letter-spacing:0}}
+/* phrase de la leçon (LB.consigne) : au-dessus de la rangée des gestes ; sur téléphone, après le bouton du geste */
+#hcour .lbcons{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 98px);left:50%;transform:translateX(-50%);font-size:20px;padding:6px 18px 8px}
+@media (max-height:520px){#hcour .lbcons{bottom:max(${W.m}px,env(safe-area-inset-bottom));left:calc(var(--co-m,145px) + max(${W.m}px,env(safe-area-inset-left)) + 14px);transform:none;font-size:16px;max-width:calc(100% - var(--co-m,145px) - 190px)}}
 .tu-go{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:1;min-height:46px;padding:6px 28px 9px;cursor:pointer;font:800 19px/1.1 var(--font-display);letter-spacing:.03em;color:var(--ink);display:grid;place-items:center;filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--night) 80%,transparent));transition:transform .07s;-webkit-tap-highlight-color:transparent}
 .tu-go[hidden]{display:none}.tu-go::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:${LB.FRAME_T.cut};background:var(--ch-tl) 0 0/260px 84px,var(--lantern)}
 .tu-go:active{transform:translateX(-50%) translateY(2.5px)}html.kbd .tu-go:focus-visible{outline:2px solid var(--lis);outline-offset:3px}
@@ -63,7 +66,9 @@ function taille(){const d=Math.min(T.dpr,LB.dpr),w=Math.round(cv.clientWidth*d),
   const tel=cv.clientHeight<=T.bas,n=Math.max(h/(tel?T.vue.tel:T.vue.pc),w/(960+2*COUR_D.MG));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(!COUR_D.pret||n!==kf){kf=n;COUR_D.cuit(n)}
   k=n;ox=(w/k-960)/2;oy=tel?Math.max(h/k-540,-T.monte):Math.min(0,(h/k-540)/2)}
-function dessine(){taille();if(!k)return;c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);
+/* leçon du bloquer : la phrase et le bouton qui scintille, comme au C1 (LB.consigne, LB.leconBouton) */
+function lecon(){const J=COUR.J,u=J.u,T=J.T,att=J.att&&!J.combo,dif=J.dif&&!J.combo&&!J.res&&u>T.hit-LB.CONSIGNE_T.avant&&u<T.hit+.3;el.querySelector('.co-a').classList.toggle('hint',att);if((att||dif)&&!dite)LB.consigne('block',cv)}   /* la fenêtre d'explication dit déjà la même chose : la phrase n'apparaît qu'une fois la fenêtre fermée */
+function dessine(){taille();if(!k)return;lecon();c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);
   /* le coup reçu rougit les bords, comme en combat (pièce commune) */const J=COUR.J;if(J.touche>0){c.setTransform(cv.width/960,0,0,cv.height/540,0,0);LB.fx.touche(c,J.u-J.touche)}
   /* la fenêtre s'efface le temps du final d'« Entraîne-toi » */
   el.querySelector('.co-t').classList.toggle('co-s',COUR.J.g==='final')}
@@ -115,7 +120,7 @@ function clavier(e){if(!ouvert())return;const bas=e.type==='keydown',a=document.
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(bas){const L=G.filter(ouverte);choisir(L[(L.indexOf(cur)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length]);cible()}return}
   if(e.key===' '||LB.touches.est('act',e)){e.preventDefault();if(!bas)COUR.lache();else if(!e.repeat)COUR.appui()}}
 addEventListener('keydown',clavier,true);addEventListener('keyup',clavier,true);
-addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache()}});
+addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache(true)}});
 /* la musique et le vent du hub se taisent dans la cour, et reviennent à la sortie */
 function ouvre(id){rendu();kf=0;/* le Tutoriel a pu cuire la cour à sa taille */el.hidden=false;amb.stop();COUR_SON.entre();cur=VERS[id]||'block';alt=0;dite=true;menu(false);marque();fenetre();neuf();av=performance.now();if(!boucle)boucle=LB.loop.add(tour);cible()}
 function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();RIEUSE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();

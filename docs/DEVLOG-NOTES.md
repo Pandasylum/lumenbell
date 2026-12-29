@@ -743,3 +743,13 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Une carte des Flèches liées s’ouvre dans le Hub (bouton Carte) : le chemin parcouru s’y coud après chaque cloche.
 - Dans la cour, les leçons d’esquive et de coup critique (« Le geste parfait ») sont ouvertes dès le début, et « Entraîne-toi » aussi.
 - Sur écran large, le Chapitre VI remplit tout l’écran. Les ombres du Chapitre IV glissent sur le dôme au lieu d’y entrer. La porte du Chapitre VI éclate en vraies pièces de bois et de fer. L’esprit mène le navire du Chapitre II de loin. Sons : pause commune, volumes rapprochés, boucles sans clic. (à publier avec la tour VI)
+- C2 : la chaîne qui arrache l'ancre est en gros maillons rouillés, vraiment passée dans l'anneau. C4 : grosses chaînes forgées dans l’acier de la Sentinelle, avec un peu de neige ; même soin pour celles de la porte et des films.
+
+## 2026-12-29 · derniers lots
+- Le Colosse a un nouveau cri de douleur.
+- Chapitre VI : l'à-coup quand la porte éclate est bien plus court. (à publier avec la tour VI)
+- « Accessibilité » est juste sous « Langue » dans les réglages ; secousses coupées, éclairs réduits et tenir en deux appuis s'appliquent partout.
+- Chapitre II, phase III : la brume ne disparaît plus en cours de partie.
+- Les réglages du Hub ont un bouton « Crédits », et le jeu se termine sur la signature de Pandasylum et un merci.
+- Dans la cour, le premier « Bloquer » attend ton appui, comme au premier combat, puis reprend à vitesse normale.
+- Cinq hauts faits de plus (120 en tout) ; les applaudissements de la petite fille et les soupirs du maître comptent.

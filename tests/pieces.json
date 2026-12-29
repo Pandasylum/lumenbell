@@ -595,6 +595,7 @@
   "id": "interne",
   "impact": "ch1",
   "input": "",
+  "journal": "interne",
   "key": "",
   "lang": "",
   "lanternBeam": "interne",
@@ -1114,50 +1115,53 @@
    "fers": 1
   },
   "chapters/ch7-the-first-bell/src/js/10-montee.js": {
-   "feu": 5,
-   "tour": 10,
-   "fers": 15,
+   "feu": 4,
+   "tour": 3,
+   "fers": 4,
    "plaie": 3,
-   "givre": 10,
-   "vague": 3,
-   "mains": 5,
-   "porte": 14,
-   "pilier": 5,
+   "givre": 4,
+   "vague": 1,
+   "porte": 10,
+   "pilier": 4,
    "arc": 3,
    "escalier": 1
   },
   "chapters/ch7-the-first-bell/src/js/10-kit7.js": {
-   "tour": 3,
-   "porte": 6,
-   "fers": 2,
-   "givre": 2,
-   "mains": 1
+   "porte": 3,
+   "fers": 1,
+   "givre": 1
   },
   "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": {
    "tour": 1,
-   "fers": 2,
-   "mains": 3,
-   "porte": 1,
-   "pilier": 3,
-   "feu": 2,
+   "fers": 1,
+   "mains": 2,
+   "pilier": 2,
+   "feu": 1,
    "plaie": 5
   },
   "chapters/ch7-the-first-bell/src/js/14-umbryn2.js": {
    "fers": 1,
-   "givre": 2,
-   "plaie": 1
+   "givre": 1
   },
   "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": {
-   "pilier": 2,
-   "tour": 6,
-   "porte": 7,
+   "pilier": 1,
+   "tour": 3,
+   "porte": 3,
    "fers": 2,
    "givre": 2,
-   "mains": 3,
+   "mains": 1,
    "arc": 1
   },
   "docs/planches/src-c7-films": {
    "givre": 1
+  },
+  "chapters/ch7-the-first-bell/src/js/09-pieces7.js": {
+   "fers": 4,
+   "givre": 3,
+   "tour": 3,
+   "mains": 5,
+   "pilier": 1,
+   "porte": 3
   }
  },
  "feu": {
@@ -1204,8 +1208,7 @@
   "docs/planches/src-entrainement": 1,
   "docs/planches/src-hub-menus": 1,
   "docs/planches/src-tutoriel": 2,
-  "docs/planches/src-umbryn": 1,
-  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 1
+  "docs/planches/src-umbryn": 1
  },
  "cerne": {
   "chapters/ch1-ember-bridge/src/js/38-p2-render.js": 1,
@@ -1254,18 +1257,15 @@
   "docs/planches/src-c7-premier": 14,
   "docs/planches/src-contres-rages": 6,
   "docs/planches/src-umbryn": 7,
-  "chapters/ch7-the-first-bell/src/js/10-montee.js": 27,
-  "chapters/ch7-the-first-bell/src/js/10-kit7.js": 6,
-  "chapters/ch7-the-first-bell/src/js/11-premier.js": 1,
-  "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": 10,
-  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 3,
-  "docs/planches/src-c7-films": 1
+  "chapters/ch7-the-first-bell/src/js/10-montee.js": 14,
+  "chapters/ch7-the-first-bell/src/js/10-kit7.js": 1,
+  "chapters/ch7-the-first-bell/src/js/14-umbryn-final.js": 5,
+  "docs/planches/src-c7-films": 1,
+  "chapters/ch7-the-first-bell/src/js/09-pieces7.js": 3
  },
  "tube": {
   "chapters/ch6-the-breach/src/js/11-kit6.js": 1,
-  "chapters/ch7-the-first-bell/src/js/10-kit7.js": 1,
-  "chapters/ch7-the-first-bell/src/js/10-montee.js": 4,
-  "chapters/ch7-the-first-bell/src/js/62-films-dessin.js": 1,
+  "chapters/ch7-the-first-bell/src/js/10-montee.js": 2,
   "docs/planches/src-c4-refonte": 2,
   "docs/planches/src-c5-decors": 1,
   "docs/planches/src-c5-persos": 2,

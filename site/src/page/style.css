@@ -102,6 +102,13 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 .hsx{position:absolute;top:6px;right:6px;width:var(--touch);height:var(--touch);border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer}
 .hsx:hover{color:var(--fg)}
 .hsrows{display:grid;gap:10px}
+#hcred .hsbox{width:min(560px,100%)}   /* crédits et licences : des phrases, plus larges que les réglages */
+.crv{display:grid;gap:10px;font-size:15px;line-height:1.45}
+.crv p{margin:0}
+.crv .hsopts{justify-content:center}
+.crv summary{min-height:var(--touch);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;cursor:pointer}
+.crv small{color:var(--muted)}
+.crv details p{white-space:pre-wrap;font-size:13px;color:var(--muted);padding-bottom:6px}
 .hsrow[data-page]{display:none}
 .hsbox.acc .hsrow{display:none}
 .hsbox.acc .hsrow[data-page]{display:flex}

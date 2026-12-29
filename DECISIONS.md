@@ -423,3 +423,10 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-28 · Éclat commun des chocs → docs/decisions/2026-12-28-eclat-des-chocs.md
 - 2026-12-28 · Un seul bronze pour les cloches, cloche du Clocher au centre de sa charpente → docs/decisions/2026-12-28-bronze-commun.md
 - 2026-12-28 · Corrections du contrôle 2 → docs/decisions/2026-12-28-controle-2-corrections.md
+- 2026-12-29 : C2 et C4, grosses chaînes forgées dans la matière de leur porteur ; une pièce validée ne se retouche pas sans Kevin → docs/decisions/2026-12-29-chaines-epaisses.md
+- 2026-12-29 : nouveau cri de douleur du Colosse → docs/decisions/2026-12-29-c1-cri-douleur.md
+- 2026-12-29 : C7, montée, la chaîne commune remplace les anciennes → docs/decisions/2026-12-29-c7-chaines-montee.md
+- 2026-12-29 : C7, une seule copie de chaque morceau de dessin répété → docs/decisions/2026-12-29-c7-pieces-uniques.md
+- 2026-12-29 : bouton Crédits dans les réglages du Hub, signature et merci sous « Fin » → docs/decisions/2026-12-29-credits.md
+- 2026-12-29 : cinq hauts faits de plus, 120 en tout → docs/decisions/2026-12-29-succes-cinq.md
+- 2026-12-29 : cour, le premier « Bloquer » attend l'appui → docs/decisions/2026-12-29-cour-lecon.md

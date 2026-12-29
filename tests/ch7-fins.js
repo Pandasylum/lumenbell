@@ -26,7 +26,7 @@ const BRUITS={partager:7,briser:12,porter:14};
       Object.assign(R,await joue());R.bruits=faits.length;L.audio.play=play;R.duree=Math.round(Z.FILMS7.duree(n)*10)/10;Z.FILMS7.rend();
       R.menu=[Z.S().mode,$('menu').hidden,F.heure()].join();R.reste=poids();creees.clear();
       /* rejouée, puis passée */F.outro.replay();for(let k=0;k<4;k++)L.cine.step(PAS);await ici(()=>Z.FILMS7.pret('fins'));for(let k=0;k<100;k++)L.cine.step(PAS);const avant=F.outro.playing();nes=creees.size;L.cine.skip();R.passe=[avant,F.outro.playing(),F.heure(),nes>20&&poids()<2].join();return R},[n,PAS]);
-    const total=r.duree+1.5,plans=DIT[n].filter(Boolean);
+    const total=r.duree+4,plans=DIT[n].filter(Boolean);
     const ok=r.choix===1&&r.joue&&r.garde===n&&r.hub===n+'["'+n+'"]'&&r.h0===null&&r.depart===0&&Math.abs(r.t-total)<=2*PAS&&r.dits.length===plans.length&&r.dits.every((x,i)=>x.replace(/'/g,'’').startsWith(plans[i]))&&r.bruits===BRUITS[n]&&r.menu==='menu,false,'&&r.reste<2&&r.passe==='true,false,,true';
     if(!ok||process.env.TOUT)console.log(n,JSON.stringify(r));if(!ok)errs.push(n);await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

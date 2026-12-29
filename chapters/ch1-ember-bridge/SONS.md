@@ -11,3 +11,4 @@
 - Contrôle général (22 déc.) : aucun son fabriqué ni repli, un fichier absent se tait ; un son joué dans plusieurs phases va en `commun` ; bus sfx recalé sur les nouvelles musiques. `docs/decisions/2026-12-22-controle-sons.md`.
 - Foudre et pont (22 déc.) : `foudre` en groupe `phase3` (elle restait muette) ; `foudre-c1` et `pont-brise` sont faits de plusieurs prises superposées (liste dans `choix.py`).
 - Accord tenu de la fin (24 déc.) : `musique-c1-pont` (`FIN.pont`, `ACCORD` dans `64-music.js`), fondus dans le fichier ; notes : `docs/planches/src-c1-fin-continue/pont.py`.
+- 29 déc. : cri de douleur neuf (`cri-chute`), joué en entier, une voix (`CRY.pain`) ; `docs/decisions/2026-12-29-c1-cri-douleur.md`.

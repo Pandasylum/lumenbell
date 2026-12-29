@@ -2,6 +2,7 @@
 # (dans l'IIFE du chapitre, juste apres son ouverture). Colles bout a bout, sans rien ajouter : l'ordre compte.
 js/00-lb.js
 js/04-store.js
+js/04-journal.js
 js/05-access.js
 js/08-lang.js
 js/09-mem.js
@@ -79,3 +80,4 @@ js/39-marteler.js
 js/40-cloches.js
 js/41-scene-musique.js
 js/42-apercu.js
+js/41-credits.js
