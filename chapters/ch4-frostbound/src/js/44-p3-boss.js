@@ -38,6 +38,14 @@ const dent=(c,x,y,dx,dy,w,v,cb)=>{if(cb!=null)return croc(c,x,y,dx,dy,w,v,cb);co
 const croc=(c,x,y,dx,dy,w,v,cb)=>{const l=Math.hypot(dx,dy);if(l<2)return;c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));/* a le long de la dent, b en travers : le bord s'arrondit au pied et file en pointe, tout l'axe se courbe */const P=(a,b)=>[l*a,cb*l*a*a+b*w*Math.pow(1-a,.72)*(1+.35*a)],Z=[0,.12,.25,.38,.5,.62,.74,.84,.93,1],F=(b0,b1,a0,col)=>{const V=Z.filter(a=>a>=a0);poly(c,[...V.map(a=>P(a,b0)),...V.slice().reverse().map(a=>P(a,b1))],col)};
   F(-1,1,0,T('os',.3+v));F(-.98,-.42,.12,T('os',.14+v));F(-.12,1,0,T('os',.72+v));F(.42,.98,.12,T('os',.93+v));
   /* stries de l'ivoire, l'arête qui accroche la lune */brise(c,[P(.16,-.6),P(.34,-.5),P(.5,-.55)],T('os',0,.5),w*.07);brise(c,[P(.14,.2),P(.3,.27),P(.44,.2)],T('os',.42+v,.75),w*.07);brise(c,[.2,.45,.7,1].map(a=>P(a,-.1)),T('os',1,.8),w*.1);c.restore()};
+/* l'encre descend de l'aileron page par page : au ras de l'échine la feuille est noyée, plus bas elle n'a bu que par le haut, le bord mouillé reste plus sombre que la tache et la fibre l'étire ; p : distance sous l'échine, posée dans le repère de la page */
+const BOIT={x0:132,x1:292,f:26,sec:.12};
+const boit=(c,x,p,l,hh,sd)=>{const H=LB.matiere.H,u=(x-BOIT.x0)/(BOIT.x1-BOIT.x0);if(u<=0||u>=1)return;const fond=(8+50*Math.pow(H(Math.floor(x/16),41),1.4)+9*H(sd,42))*Math.pow(Math.sin(Math.PI*u),.55),m=(fond-p)/BOIT.f+.5;if(m<BOIT.sec)return;
+  const bas=lp(-hh,hh*1.2,cl(m)),n=7,E=[];for(let i=0;i<=n;i++)E.push([lp(-l*.42,l*.7,i/n),m>=1?hh*1.2:Math.min(hh*1.2,bas+(H(sd*9+i,43)-.5)*hh*.7)]);
+  c.save();c.beginPath();[[-l*.4,-hh],[l*.62,-hh*.8],[l*.7,hh*.9],[l*.3,hh*1.15],[-l*.42,hh]].forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.clip();
+  poly(c,[[-l*.45,-hh*1.1],[l*.75,-hh*1.1],...E.slice().reverse()],T('encre',.1+.12*H(sd,44),lp(.72,.94,cl(m))));if(m<1)brise(c,E,T('encre',.03,.85),1.3);
+  /* la feuille garde son relief sous l'encre : tranche haute et coin corné, à peine plus clairs */
+  poly(c,[[-l*.4,-hh],[l*.62,-hh*.8],[l*.62,-hh*.8+1.1],[-l*.4,-hh+1.3]],T('peau',.3,.7));poly(c,[[l*.3,hh*1.15],[l*.7,hh*.9],[l*.66,hh*.1]],T('peau',.24,.5));c.restore()};
 function corps(A,bl){bl=bl||{};return LB.cacheLayer(SL+44,250,c=>{c.translate(24,140);const [top,all]=contour(),p=forme(all),r=rn(507+A),dk=A?-.13:0,tv=(x,y)=>{const u=Math.max(.02,x/SL),n=y/hw(u),s=ez(cl((n+.62)/1.25));return lp(.2,.74,s)+dk+.05*Math.sin(x*.05)};
   /* échine : registres plantés dans le dos, crête de glace de la lune avalée */
   for(let u=.5;u<.9;u+=.04){if(bl.dos&&u<.7){r();continue}const x=u*SL,y=-hw(u),h=12*(1.16-u),q=['cuir0','cuir1','cuir2','cuir3'][(u*100|0)%4];c.save();c.translate(x,y+3);c.rotate(.18+(r()-.5)*.24);poly(c,[[-6,2],[-5,-h],[6,-h+2],[8,2]],T(q,.4+dk));poly(c,[[-5,-h],[6,-h+2],[6.4,-h+5],[-5,-h+3]],T('papier',.72));poly(c,[[3,2],[2,-h+1],[6,-h+2],[8,2]],T(q,.66+dk));c.restore()}
@@ -46,11 +54,10 @@ function corps(A,bl){bl=bl||{};return LB.cacheLayer(SL+44,250,c=>{c.translate(24
   /* peau de feuillets, de la queue vers la tête : chaque page couvre la suivante */
   for(let k=0,x=SL*.94;x>SL*.2;x-=10.5,k++){const h=hw(x/SL);for(let j=0;j<8;j++){const n=-.96+(j+(k%2)*.5)*.25,y=h*n*(n>0?.9:1),l=(13+h*.17)*(.9+.3*r()),hh=h*.16+1.4,v=tv(x,y)+(r()-.5)*.15,a=.1+(n)*(x/SL>.3?-.16:.05)+(r()-.5)*.16;c.save();c.translate(x,y);c.rotate(a);
       poly(c,[[-l*.4,-hh],[l*.62,-hh*.8],[l*.7,hh*.9],[l*.3,hh*1.15],[-l*.42,hh]],T('peau',v));poly(c,[[l*.3,hh*1.15],[l*.7,hh*.9],[l*.66,hh*.1]],T('peau',v+.2));poly(c,[[-l*.4,-hh],[l*.62,-hh*.8],[l*.62,-hh*.8+1.1],[-l*.4,-hh+1.3]],T('peau',v+.24));c.fillStyle=T('peau',Math.max(0,v-.3),.75);c.fillRect(-l*.42,hh-.6,l*.74,1.3);
-      if(r()<.3&&h>22){c.fillStyle=T('encre',.1,.55);for(let q=0;q<3;q++)c.fillRect(-l*.3,-hh*.5+q*hh*.5,l*(.3+((q*5+k)%4)*.1),.9)}c.restore()}}
+      if(r()<.3&&h>22){c.fillStyle=T('encre',.1,.55);for(let q=0;q<3;q++)c.fillRect(-l*.3,-hh*.5+q*hh*.5,l*(.3+((q*5+k)%4)*.1),.9)}boit(c,x,y+h,l,hh,k*8+j);c.restore()}}
   /* les côtes saillent : creux sombre, os clair */
   for(let u=.28;u<.88;u+=.047){const x=u*SL,h=hw(u);ligne(c,[[x+7,-h*.8],[x-7,-h*.25],[x-5,h*.2],[x+4,h*.66]],T('peau',0,.42),6.4*(1.1-u*.6));ligne(c,[[x+11,-h*.78],[x-2.6,-h*.24],[x-.6,h*.2],[x+8,h*.62]],T('peau',.98,.26),2.4)}
-  /* l'encre de la plume gagne tout le dos */
-  for(let i=0;i<9;i++){const x0=150+i*13,a=1.1+i*.13,P=[[x0,-hw(x0/SL)-2]];let x=x0,y=P[0][1],q=a;for(let k=0;k<6;k++){q+=(r()-.5)*.9;x+=Math.cos(q)*(8+r()*7);y+=Math.sin(q)*(7+r()*7);P.push([x,y])}for(let k=0;k<P.length-1;k++)brise(c,[P[k],P[k+1]],T('encre',.05),3.6-k*.55)}
+  /* l'encre de la plume boit les pages du dos (voir `boit`) ; dessous l'aileron elle a tout pris */
   poly(c,[[128,-70],[262,-70],[238,-47],[212,-54],[196,-43],[172,-55],[152,-47]],T('encre',.06));
   B(c,null,[90,-66,SL-90,60],70,T('peau',0,.16),508,.06,34,3);B(c,null,[90,0,SL*.6,52],44,T('peau',1,.14),509,.02,30,2.6);
   /* museau de glace : plaques taillées */
