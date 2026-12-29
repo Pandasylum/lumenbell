@@ -84,6 +84,34 @@ function introCard(id){""" % json.dumps(BOUTIQUE)
     return s
 
 
+HUB_ACHAT = os.environ.get("LB_DEMO_HUB_ACHAT", "1") != "0"   # 0 : pas de bouton d'achat au Hub (CrazyGames ne le veut que sur PC) ; la mention « Demo » reste
+
+
+def _ins(s, pat, new):
+    """Insere : remplace pat (texte exact, une seule fois) par new, sans rien retirer (rien a surveiller dans control())."""
+    assert s.count(pat) == 1, f"demo : {s.count(pat)} occurrence(s) au lieu de 1 pour {pat[:60]}"
+    return s.replace(pat, new)
+
+
+def hub_demo(s):
+    """Au Hub : la mention « Demo » sous le titre, et le bouton « Acheter le jeu » (meme dessin et meme lien que l'ecran de fin du II), en haut a cote de la roue."""
+    s = _ins(s, "<i>Bell</i></h1>\n", '<i>Bell</i></h1>\n    <small class="demotag" id="demoTag"></small>\n')
+    css = (".demotag{display:block;margin-top:.5em;font:800 max(12px,calc(var(--titleFs)*.3))/1 var(--font-display);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#ffdf98;-webkit-text-stroke:.28em #0a1020;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.8)}\n"
+           "html.affiche .demotag{padding-left:0}\n")
+    lang = "$('demoTag').textContent=LB._('Demo','Démo');\n  "
+    if HUB_ACHAT:
+        css += ("#buyBtn{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));right:calc(max(var(--pad),env(safe-area-inset-right,0px)) + var(--touch) + 8px);--lis:#ffdf98;--ink:#1c1626;color:#1c1626;font-size:16px;padding:0 18px;white-space:nowrap}\n"
+                "html.r7 #buyBtn{opacity:var(--ui7,1);pointer-events:none}\n")
+        s = _ins(s, '  <button class="gear" id="setBtn"', '  <button class="btn" id="buyBtn" type="button"></button>\n  <button class="gear" id="setBtn"')
+        lang += "$('buyBtn').textContent=LB._('Buy the game','Acheter le jeu');\n  "
+        s = _ins(s, "$('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoOpen)});",
+                  "$('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoOpen)});\n"
+                  "$('buyBtn').addEventListener('click',e=>{e.stopPropagation();tick();const u=%s;if(u)window.open(u,'_blank','noopener')});" % json.dumps(BOUTIQUE))
+    s = _ins(s, "const tt=LB._('Tutorial','Tutoriel');", lang + "const tt=LB._('Tutorial','Tutoriel');")
+    s = _ins(s, "</style>\n</head>\n<body>", css + "</style>\n</head>\n<body>")
+    return s
+
+
 def cut(s):
     """Une page assemblee (hub ou chapitre), avant le retrait des commentaires."""
     hub = "const HUB_CH=[" in s
@@ -113,6 +141,7 @@ def cut(s):
     s = _drop(s, r"LB\.TUTO_T=\{ids:\[[^\]]*\]", "LB.TUTO_T={ids:[%s]" % ",".join(f"'{i}'" for i in ids if not _out(ch[i])))
     if not hub:
         return cut_c2(s) if "id:'ch2',old:" in s else s
+    s = hub_demo(s)
     # hub : tours, leurs elements, et les scenes du Tutoriel qui montrent un autre chapitre
     for n_ in (2, 3, 4, 5, 6, 7):
         if _out(n_):

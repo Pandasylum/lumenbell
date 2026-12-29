@@ -40,6 +40,12 @@ process.env.CH2_DIST=path.join(S,'ch2/index.html');
   await p.evaluate(l=>{const b=[...document.querySelectorAll('button')].find(e=>e.offsetParent&&(e.innerText.trim()||e.getAttribute('aria-label')||'').trim()===l);if(b)b.click()},lang==='fr'?'Le Veilleur':'The Watcher, a man');await p.waitForTimeout(3500);
   const hub=await p.evaluate(()=>document.body.innerText);
   if(!/(Tutoriel|Tutorial)/.test(hub))errs.push(tag+'hub : bouton du Tutoriel absent');
+  {const m=await p.evaluate(()=>{const b=document.getElementById('buyBtn'),t=document.getElementById('demoTag');return{b:b&&b.offsetParent?b.innerText.trim():'',t:t?t.innerText.trim():''}});   // le Hub de la demo : la mention et le bouton d'achat
+   if(!(lang==='fr'?/^acheter le jeu$/i:/^buy the game$/i).test(m.b))errs.push(tag+'hub : bouton Acheter absent ('+m.b+')');
+   if(!(lang==='fr'?/^démo$/i:/^demo$/i).test(m.t))errs.push(tag+'hub : mention Démo absente ('+m.t+')');
+   await p.evaluate(()=>{window.__ouvre=[];window.open=(...a)=>{window.__ouvre.push(a);return null}});await p.click('#buyBtn');   // le lien : espionné, aucune page ne s'ouvre
+   const o=await p.evaluate(()=>window.__ouvre[0]||null);
+   if(!o||!/example\.invalid\/boutique/.test(o[0])||o[2]!=='noopener')errs.push(tag+'hub : le bouton Acheter n\'ouvre pas la boutique ('+JSON.stringify(o)+')')}
   const carte=()=>p.evaluate(()=>!!document.getElementById('lbCarte'));
   await p.waitForTimeout(6000);   /* la carte s'ouvre seule a la 1re arrivee : on la laisse, puis on la ferme et on la rouvre au bouton */
   if(await carte()){await p.keyboard.press('Escape');await p.waitForTimeout(1500)}
