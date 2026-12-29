@@ -16,7 +16,7 @@ const OUVERTES=[5,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV',
   await pg.addInitScript(k=>{for(const n in k)localStorage.setItem(n,k[n])},{'lb-lang':lang,...keys});await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');return{ctx,pg}};
  const etat=pg=>pg.evaluate(()=>({L:[...document.querySelectorAll('.tu-li button')].map(e=>[!e.classList.contains('off'),e.textContent.trim()]),titre:document.querySelector('.tu-tx h3').textContent,p:document.querySelector('.tu-tx p').textContent,
   cmd:document.querySelector('.tu-cmd').hidden,sel:document.querySelector('.tu-li [aria-pressed=true]').dataset.id}));
- const FIN=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-end','1']));
+ const FIN=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-end','1']).concat([['lb-hub-sept','1']]));   // la scène de la septième tour (27 s, boutons du hub inertes) est déjà vue : elle a son test, hub-septieme.js
  for(let n=0;n<=6;n++){const fr=n%2===0,tag='chapitre '+n+' fini',{ctx,pg}=await ouvre(tag,[1280,720],fr?'fr':'en',FIN(n)),e=await etat(pg);
   check(e.L.length===11&&e.L.filter(x=>x[0]).length===OUVERTES[n],tag+' : entrees ouvertes '+e.L.filter(x=>x[0]).length);
   e.L.forEach(([ok,t],i)=>check(ok?t.length>2:t===(fr?'Chapitre ':'Chapter ')+CHAP[i],tag+' : entree '+i+' « '+t+' »'));

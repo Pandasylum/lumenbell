@@ -70,6 +70,7 @@ function ballAt(u,top){
 /* ---------- état de l'instant ---------- */
 
 
+const LI2={},LI2R={};for(const k of['hip','lean','kN','fN','kF','fF','eN','hN','eF','hF','hd','jaw','cape','sa','pl'])LI2R[k]=IDLE[k];
 const EARTH=['#2a1f13','#1a120b','#3a2c1a','#46513c'];
 /* sort « ronce » (phase II) : un égaré de la masse la jette de la main, une ronce épineuse jaillit en jet dans les airs jusqu'au Veilleur (d : temps avant l'impact ; départ à -0,75, impact à 0) */
 /* l'égaré qui la lance : tiré au hasard dans le lot au premier sort de la série, il lève le bras (raise) et la ronce part de sa main (HANDPOS, relevée au dessin) */
@@ -311,6 +312,7 @@ function draw(t){
   else{const o=playPose(t);P=o.P;fx=o.fx;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P=DY3.chef(P,t);P.rg=Math.max(rgm,.25)}
   const play=!intro&&!ko;
   P.brk=ramureN(t,ko);const uB=P.brk?t-ramureT(P.brk,ko):-1;if(play)P=RAM.CB.pose(P,t,P.brk,uB>4?-1:uB,!!gr||!!S.roar);else if(ko&&ku<.6&&P.brk)P=lp(RAM.CB.pose(P,t,P.brk,-1,true),P,EIO(win(ku,0,.6)));
+  if(play)P=LB.lie(LI2,P,S.roar||S.cnt||(gr?gr.st:0),t,LI2R);   /* d'un geste au suivant, sans saut */
   if(hurt>0){P=lp(P,PO.stagger,.35*hurt);P.eyes=Math.min(P.eyes==null?1:P.eyes,1-.6*hurt)}
   const Pl=ko?FIN2.place(ku):null,lift=gather*(ko?FIN2.pris(ku):1),feetY=Pl?Pl.y:lerp(GY,372,lift),sc=Pl?Pl.s:lerp(.88,.82,lift),cxh=Pl?Pl.x:intro?ENT2.place(ci):CXc;
   const CN=ctrNow(t),Bs=CN&&CN.K.B?CN.K.B(CN.u):null,ms=(CN&&CN.K.ms?CN.K.ms(CN.u,CN.cf):0)+CTN.ms(t);   /* contre d'un sort simple : ronces (liens), masse qui tressaille */

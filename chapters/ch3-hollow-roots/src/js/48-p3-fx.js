@@ -139,6 +139,7 @@ const fondu=(d,n,k,arr)=>({boss:c=>{let P=[];A_.cap=o=>P.push(o);d.boss(c);n.bos
     for(const i of['bx','pitch','neck','head','drop','jaw','ear','vein','y','gal','bloom','open','grow','trail'])if(p[i]!=null||q[i]!=null)o[i]=mix(p[i]||(i==='y'?CY:0),q[i]||(i==='y'?CY:0),k);
     o.x=mix(p.x==null?CX:p.x,q.x==null?CX:q.x,k);o.eyes=mix(p.eyes==null?1:p.eyes,q.eyes==null?1:q.eyes,k);o.feet={};for(const i in F0){const A=ff[i]||[F0[i][0]+(p.bx||0),F0[i][1]],B_=fp[i]||[F0[i][0]+(q.bx||0),F0[i][1]];o.feet[i]=[mix(A[0],B_[0],k),mix(A[1],B_[1],k)]}
     stag(c,o)}});
+{const C=A_.corps;A_.corps=(F,g,t)=>{const f=C(F,g,t);A_.cle=f?(f.nm||'')+(f.st||'')+(f.imp?'i':''):'';return f}}   /* le geste à l'écran, pour LB.lie */
 A_.cerf=(k,u)=>CF[k](u);
 /* le brame : à chaque rafale il se gonfle, puis la crache de tout le corps ; pour la grande, il se cabre et retombe */
 A_.brame=(P,lt,Q)=>{let i=0,s=0;for(const t of Q.w){i+=bmp(lt-t+1.08,.24,.1);s+=bmp(lt-t+.78,.1,.36)}const B=Q.big-.75,r=bmp(lt-B+.3,.26,.1),c=env(lt-B+.03,.09,.6,1.05);
@@ -215,12 +216,15 @@ return A_})();
 
 function sceneStump(c,lt,T,o){o=o||{};const wd=GS().wd||{},A0=o.A||armsRest(T),G=o.nm?GES.souche(o.nm,lt,T,o):GES.souR(lt,T,o,A0),A=G?G.A:A0;if(wd.armR)delete A.R;
   const S=stumpLife(stumpPose(Object.assign({t:T},wd.crown?{crown:1,crownFall:1}:{},wd.armR?{sh:{R:'torn'}}:{},o.S||{},G?G.S:{})),A,T,lt,G?null:o.hits);if(G)G.fin(S);
-  frame(c,T,Object.assign({piece:!!wd.crown||undefined,under:wd.armR?c=>armDown(c,1):null,boss:c=>{drawStump(c,S);drawArms(c,S,A,o.vein);if(G)G.sol(c)}},o.F||{}))}
+  frame(c,T,Object.assign({piece:!!wd.crown||undefined,under:wd.armR?c=>armDown(c,1):null,boss:c=>{lieS(S,A);drawStump(c,S);drawArms(c,S,A,o.vein);if(G)G.sol(c)}},o.F||{}))}
 
 /* ---------- forme II : marche, galop, poses ---------- */
 
 /* le cerf : les blessures déjà reçues (poitrail ouvert, ramure fleurie puis brisée) s'ajoutent à la pose, sauf dans les rages et l'ultime qui les jouent eux-mêmes */
-function stag(c,o){if(GES.cap){GES.cap(o);return}o=DY3.cerf(o);if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
+const LIC={},LIS={},cle3=()=>GES.cle+'|'+(S.roar?S.roar.t0:0);   /* d'un sort au suivant, le corps glisse (LB.lie) */
+/* la souche : son tronc et ses deux bras */
+function lieS(Z,A){if(S.mode!=='play')return;const M={lean:Z.lean||0,bs:Z.bs||[1,1]},rep={lean:0,bs:[1,1]},bras={el:[0,0],fi:[0,0],dir:[0,1],open:.5};for(const n of['L','R'])if(A[n]){M[n]=A[n];rep[n]=bras}LB.lie(LIS,M,cle3(),gt,rep);Z.lean=M.lean;Z.bs=M.bs;for(const n of['L','R'])if(A[n])A[n]=M[n]}
+function stag(c,o){if(GES.cap){GES.cap(o);return}o=DY3.cerf(o);if(S.mode==='play'){const b=o.bx||0,f=(x,y)=>[x+b,y];o=LB.lie(LIC,Object.assign({},o),cle3(),gt,{x:CX,bx:0,drop:0,pitch:0,neck:0,head:0,jaw:0,ear:0,eyes:1,feet:{fn:f(-122,0),ff:f(-80,-9),hn:f(118,0),hf:f(154,-9)}})}if(!RAGESC){const wd=GS().wd||{},p3=!!wd.open,p4=!!wd.ant;
     o=Object.assign({},o,{pal:Math.max(o.pal||2,p4?4:p3?3:2),bloom:Math.max(o.bloom||0,p3?1:0)*(o.bloomK==null?1:o.bloomK),open:Math.max(o.open||0,p3?1:0),grow:Math.max(o.grow||0,p4?1:0),trail:Math.max(o.trail||0,p4?.6:0),antN:o.antN||(p4?ANT_REST:null)})}
   const P=stagPose(o);drawStag(c,FILM&&FILM.cerf&&!RAGESC?FILM.cerf(P,TN):P)}
 
@@ -523,7 +527,7 @@ reg('ults',18,(c,lt,T)=>{
   const G=GES.souR(lt,T,{S:{vein:rg,trail:rg}},A);
   const nu=lt-ca-CT.hit;frame(c,T,{cu:lt-ca,big:1,net:1,piece:1,cam:nu>0?NAI.cam(nu):null,bars:nu>0?NAI.bars(nu):0,rage:lt<ca?rg:0,shake:(lt<1.6?2:0)+cShake(lt-ca,1)+(nu>0?NAI.secousse(nu):0),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk);if(tk>0)armDown(c,tk);chunks(c,CLODS,lt+2);CER.etau(c,lt,T,e1)},
-    boss:c=>{const corps=c=>{if(lt>=ca+CT.hit){NAI.boss(c,nu,T,{stumpPose,armsRest,STX,STY,CX,CY});return}const S=stumpPose({t:T,antRise:0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>0?'torn':1},vein:rg,trail:rg,shake:1.2+cStun(lt-ca)*2});if(G){S.lean=(S.lean||0)+G.S.lean;S.shake+=G.S.shake;S.jaw=G.S.jaw;S.bs=S.bs||[1,1];G.fin(S)}drawStump(c,S);drawArms(c,S,A,rg);if(G)G.sol(c)};if(lt>ca)GC3.souche.derriere(c,lt-ca,T);corps(c)},
+    boss:c=>{const corps=c=>{if(lt>=ca+CT.hit){NAI.boss(c,nu,T,{stumpPose,armsRest,STX,STY,CX,CY});return}const S=stumpPose({t:T,antRise:0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>0?'torn':1},vein:rg,trail:rg,shake:1.2+cStun(lt-ca)*2});if(G){S.lean=(S.lean||0)+G.S.lean;S.shake+=G.S.shake;S.jaw=G.S.jaw;S.bs=S.bs||[1,1];G.fin(S)}lieS(S,A);drawStump(c,S);drawArms(c,S,A,rg);if(G)G.sol(c)};if(lt>ca)GC3.souche.derriere(c,lt-ca,T);corps(c)},
     mid:c=>{RG.dim(c,vk);CER.dos(()=>CER.debris(c,lt,H_[2],CER.main(A.L)));porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>groundTell(c,X[i],GYW+8,lt,ti,30,RG.lead(ti,RT)));RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
     over:(c,L)=>{CER.etau(c,lt,T,e1,1);hitFx(c,lt,taps,101);CER.serres(c,lt,H_[0]);releaseFx(c,lt,[H_[1]],1);CER.debris(c,lt,H_[2],CER.main(A.L));if(lt>ca)GC3.souche.devant(c,lt-ca)}})});   /* la hache : 29-contres-ultimes.js ; le cerf naît dans la braise : 29-contres-rage.js */
 
@@ -718,7 +722,7 @@ A.serres=(c,lt,[a,b])=>vortex(c,lt,'serres'+b,{mat:'bark',N:44,seed:29,a,b,nat:(
   return u>=1?[g[0],g[1],an*2,V.sz[i]*1.3,1,1]:[VX+Math.cos(f)*r,GYW+Math.sin(f)*r,t*7+i,V.sz[i]*1.45*Math.min(1,.4+u*3),1,1]}});
 A.debris=(c,lt,[a,b],B)=>A.anneau(c,lt,{key:'debris',mat:'bark',N:92,seed:41,a:a-.05,b,f0:a-.36,fe:.5,fin:b-vAct()-.12,src:i=>[B[0]+((i*.37)%1-.5)*90,GYW+6-((i*.61)%1)*20],M:14,W:14,nu:1,ar:'rgba(84,80,60,.4)',av:'rgba(176,166,126,.3)',fil:'rgba(232,224,184,.25)'});
 /* son bras : il part en arrière, fauche le sol vers le Veilleur juste avant, puis reste levé et tourne avec le sort ; il retombe au contact */
-A.bras=(L,lt,[a,b])=>{const mx=(p,q,k)=>[lerp(p[0],q[0],k),lerp(p[1],q[1],k)],av=ez(W3(lt,a-.66,a-.48))*(1-W3(lt,a-.48,a-.44)),fa=ez(W3(lt,a-.48,a-.3)),le=sm(W3(lt,a-.26,a+.08)),re=sm(W3(lt,b-.02,b+.5)),w=(lt-a)*6.2;let f=mx(L.fi,[-210,-120],av),e=mx(L.el,[-190,-170],av);if(fa>0){f=mx([-210,-120],[-330,-16],fa);e=mx([-190,-170],[-250,-120],fa)}
+A.bras=(L,lt,[a,b])=>{const mx=(p,q,k)=>[lerp(p[0],q[0],k),lerp(p[1],q[1],k)],av=sm(W3(lt,a-.66,a-.48))*(1-W3(lt,a-.48,a-.44)),fa=ez(W3(lt,a-.48,a-.3)),le=sm(W3(lt,a-.26,a+.08)),re=sm(W3(lt,b-.02,b+.5)),w=(lt-a)*6.2;let f=mx(L.fi,[-210,-120],av),e=mx(L.el,[-190,-170],av);if(fa>0){f=mx([-210,-120],[-330,-16],fa);e=mx([-190,-170],[-250,-120],fa)}
   if(le>0){f=mx(f,[-282+34*Math.cos(w),-196+30*Math.sin(w)],le);e=mx(e,[-226,-206],le)}if(re>0){f=mx(f,L.fi,re);e=mx(e,L.el,re)}if(lt<a-.66)return;L.fi=f;L.el=e;L.dir=le>.5&&re<.5?[-.6,-1]:fa>0&&re<.5?[-1,.3]:[-.3,1];L.open=le>0&&re<1?1:fa>0?.6:L.open};
 A.main=L=>[STX+L.fi[0]-20,STY+L.fi[1]];
 /* la charge du cerf : il recule plus loin, et ce sont ses bois qui touchent le bord du dôme, au choc, jamais avant ; il est repoussé d'autant */

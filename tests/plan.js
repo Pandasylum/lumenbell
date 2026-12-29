@@ -59,6 +59,7 @@ const GROUPES=[
  /* AVANT CHAQUE APK OU .EXE, à la main (jamais dans la CI d'une PR : environ 1 h de machines) : chaque contre et chaque fin de phase, 7 chapitres, 3 difficultés. `gh workflow run tests.yml -f scopes=contres`, ou Actions > Tests > Run workflow, cibles « contres » */
  /* dans une PR : le seul chapitre touché, en Difficile (toutes les rages) ; jamais dans la série complète (shared), qui doit rester vers 9 min */
  {nom:'Contres et fins · chapitre touché',touche:true,t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>[`contres.js ${c} hard`,c]),...['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 hard ${p}`,'ch7'])]},
+ {nom:'Sauts et budget · chapitre touché',touche:true,t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].flatMap(c=>['1','2','3',...(c==='ch7'?['3.5']:[])].flatMap(p=>[[`sauts.js ${c} ${p}`,c],[`budget.js ${c} ${p}`,c]]))},
  {nom:'Contres et fins (manuel)',manuel:'contres',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>DIF.map(d=>[`contres.js ${c} ${d}`,'contres'])),...DIF.flatMap(d=>['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 ${d} ${p}`,'contres']))]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */

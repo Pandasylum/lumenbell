@@ -531,6 +531,7 @@
  ],
  "commun": {
   "access": "",
+  "lie": "interne",
   "affichage": "interne",
   "seuil": "interne",
   "ailes": "",

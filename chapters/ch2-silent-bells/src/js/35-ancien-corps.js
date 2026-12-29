@@ -292,6 +292,10 @@ function AXES(S,A,B_,w,l1,l2){const d=(a,b)=>{let e=ad(a,b);if(e>2.1)e-=TAU;retu
 /* le coude pend : des deux plis possibles, le plus bas ; il change de côté en passant par-dessous, sans saut. La main reste exactement où le geste la veut */
 function COUDE(n,S,H,l1,l2){const A=ik(S[0],S[1],H[0],H[1],l1,l2,1),B_=ik(S[0],S[1],H[0],H[1],l1,l2,-1),e=(A.ey-B_.ey)/l1,k='cs'+n;if(Z[k]==null)Z[k]=e>.12?1:0;else if(e>.25)Z[k]=1;else if(e<.12)Z[k]=0;
   const w=suit('cd'+n,Z[k],24);if(w<.004)return B_;if(w>.996)return A;const a1=B_.a1+ad(A.a1,B_.a1)*w,ex=S[0]+cos(a1)*l1,ey=S[1]+sin(a1)*l1;return{a1,ex,ey,hx:A.hx,hy:A.hy,a2:at2(A.hy-ey,A.hx-ex)}}
+/* un geste coupé par le suivant (retour encore en cours, claquement qui repart) : le bras sautait d'un demi-tour en une image. Un saut des axes, que rien n'annonce à l'image d'avant, ouvre un raccord : l'écart fond (LB.lie) */
+const LN={m:{},n:0,d:0,a:null,t:-9};
+function LIEN(K,S,l1){const v=[K.a1,K.a2],o=LN.a;if(o&&T_>=LN.t&&T_-LN.t<.12){const d=max(abs(ad(v[0],o[0])),abs(ad(v[1],o[1]))),saut=d>.4&&d>2.2*LN.d+.1,z=saut?LN.out:o;v[0]=z[0]+ad(v[0],z[0]);v[1]=z[1]+ad(v[1],z[1]);if(saut)LN.n++;else LN.d=d}else LN.d=0;LN.a=v;LN.t=T_;
+  const q=LB.lie(LN.m,{a:v},LN.n,T_,{a:[0,0]});LN.out=q.a;if(q.a!==v){K.a1=q.a[0];K.a2=q.a[1];K.ex=S[0]+cos(K.a1)*l1;K.ey=S[1]+sin(K.a1)*l1;K.hx=K.ex+cos(K.a2)*L2;K.hy=K.ey+sin(K.a2)*L2}}
 /* ce que le buste vient de tourner, rendu aux rouages */
 const TOUR=(p,s)=>{const v=p*1.2-s*1.5,o=Z.tour==null?v:Z.tour;Z.tour=v;return v-o};
 /* ---- le torse : une seule cloche, assez haute pour porter toute la déchirure ; la tête est tenue par un cou de fer et assise dans un collier rivé au buste ---- */
@@ -514,7 +518,7 @@ function brasN(c,st,q){const {ps,B}=q,cp=cos(ps),mN=suit('mN',st.om.ep1?0:1,7),A
   else{const e=st.T.e,r=[R0[0]+q.balH[0]+34*(st.rug||0),R0[1]+q.balH[1]-84*(st.rug||0)];H=B([r[0]+(G0[0]-r[0])*e,r[1]+(G0[1]-r[1])*e])}
   const Hr=H;if(q.cp.hN){const g=q.cp.hN,w=q.cp.wN==null?1:q.cp.wN;H=[H[0]+(g[0]-H[0])*w,H[1]+(g[1]-H[1])*w]}
   /* en combat, le geste fait tourner les deux axes ; en scène, la main suit ses clés */
-  const K=q.cp.hN&&!st.tient&&!S.cine?AXES(A_,ik(A_[0],A_[1],Hr[0],Hr[1],l1,L2,-1),COUDE('N',A_,q.cp.hN,l1,L2),q.cp.wN==null?1:q.cp.wN,l1,L2):COUDE('N',A_,H,l1,L2),r1=K.a1-PI/2,r2=K.a2-PI/2;H=[K.hx,K.hy];q.H=H;q.av=[(K.ex+K.hx)/2,(K.ey+K.hy)/2];
+  const K=q.cp.hN&&!st.tient&&!S.cine?AXES(A_,ik(A_[0],A_[1],Hr[0],Hr[1],l1,L2,-1),COUDE('N',A_,q.cp.hN,l1,L2),q.cp.wN==null?1:q.cp.wN,l1,L2):COUDE('N',A_,H,l1,L2);if(!S.cine&&!st.tient)LIEN(K,A_,l1);const r1=K.a1-PI/2,r2=K.a2-PI/2;H=[K.hx,K.hy];q.H=H;q.av=[(K.ex+K.hx)/2,(K.ey+K.hy)/2];
   const aN=JEU('N',r1);if(!st.om.ep1)EPAU(c,A_,aN,1.2,'epN');c.save();c.translate(A_[0],A_[1]);c.rotate(r1);c.translate(0,l1-L1);put2(c,AB.cle('hautN'),r1);c.restore();if(!st.om.ep1)EPAU(c,A_,aN,1.2,'epNf');
   c.save();c.translate(K.ex,K.ey);c.rotate(r2);put2(c,BLC.niv()?'basB':'basN',r2);c.restore();
   const w=[K.ex+cos(K.a2)*88,K.ey+sin(K.a2)*88];

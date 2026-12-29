@@ -443,3 +443,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-29 : cinématiques sans arrêt ni saut, décors prêts avant le départ, horloge commune → docs/decisions/2026-12-29-rythme-cines.md
 - Voix de la Veilleuse (29 déc.) : docs/decisions/2026-12-29-voix-veilleuse.md ; seul le grognement du coup reçu avait une voix d'homme, version femme CC0 jouée par LB.audio.play selon LB.heroine().
 - 2026-12-29 : C4, glaçons et cristaux de la tour de glace, une seule pièce pour tout le chapitre → docs/decisions/2026-12-29-c4-tour-glace.md
+- 2026-12-29 : d'un geste au suivant sans saut (C2 à C7), moins de dessins par image, contrôles sauts.js et budget.js → docs/decisions/2026-12-29-raccords-budget.md

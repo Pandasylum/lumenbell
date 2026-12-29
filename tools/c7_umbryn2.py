@@ -22,6 +22,9 @@ def bruts():
     # en Facile la nuée ne garde que deux câbles (42-facile.js) : rien ne doit en supposer trois
     bas=un(bas,"N2.h[2]+.5,N2.h[2]+.95","N2.h[N2.h.length-1]+.5,N2.h[N2.h.length-1]+.95")
     bas=un(bas,"X.F._fn=[0,1,2].map(i=>{const K=cab2({...X,g:Math.min(g,h)},N2.h[2]+","X.F._fn=N2.h.map((_,i)=>{const K=cab2({...X,g:Math.min(g,h)},N2.h[N2.h.length-1]+")
+    # la nuit qui tombe passe devant le Premier en fondu, et non d'une image à l'autre (tests/sauts.js)
+    bas=un(bas,' if(k<=.5){US_.surLui(c,1,h=>{const c0=c;c=h;colonne_();c=c0});return}\n',' if(k<=.5){const av=X.F._kb==null?1:sm(w(X.t-X.F._kb,0,.2));if(av>0){c.save();c.globalAlpha*=av;US_.surLui(c,1,h=>{const c0=c;c=h;colonne_();c=c0});c.restore()}return}\n')
+    bas=un(bas,'if(k<=.5)X.F._tb=X.t;else colonne_();',"if(k<=.5){/* quand le dôme cède, elle passe de derrière lui à devant lui : en fondu, le Premier ne disparaît pas d'une image à l'autre */X.F._tb=X.t;if(X.F._kb==null||X.t<X.F._kb)X.F._kb=X.t;if(X.t<X.F._kb+.2)colonne_()}else{X.F._kb=null;colonne_()}")
     # ---------- les étapes des phases II et III, partie 1 ----------
     # les ombres de géants ne servent qu'à l'ancienne version des quatre armes, gardée dans la planche
     i=haut.index(B.G2(B.rd)[:400]);k=haut.index("const FIN=(()=>{",i);haut=haut[:i]+haut[k:]
