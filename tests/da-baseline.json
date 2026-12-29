@@ -266,25 +266,28 @@
  "ch6-the-breach/80-cine.js": {
   "halo": 1
  },
- "ch7-the-first-bell/10-montee.js": {
-  "halo": 259
+ "ch7-the-first-bell/09-pieces7.js": {
+  "halo": 22
  },
  "ch7-the-first-bell/10-kit7.js": {
-  "halo": 47
+  "halo": 36
+ },
+ "ch7-the-first-bell/10-montee.js": {
+  "halo": 237
  },
  "ch7-the-first-bell/11-premier.js": {
-  "halo": 11
+  "halo": 4
  },
  "ch7-the-first-bell/14-umbryn-final.js": {
-  "halo": 51
+  "halo": 36
  },
  "ch7-the-first-bell/14-umbryn2.js": {
   "halo": 14
  },
  "ch7-the-first-bell/60-menu-dessin.js": {
-  "halo": 5
+  "halo": 4
  },
  "ch7-the-first-bell/62-films-dessin.js": {
-  "halo": 67
+  "halo": 56
  }
 }

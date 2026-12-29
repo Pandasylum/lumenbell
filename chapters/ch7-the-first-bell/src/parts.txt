@@ -9,6 +9,7 @@ js/03-veilleuse.js
 js/04-sfx.js
 js/06-tables.js
 js/08-images.js
+js/09-pieces7.js
 js/10-montee.js
 js/10-kit7.js
 js/11-premier.js
