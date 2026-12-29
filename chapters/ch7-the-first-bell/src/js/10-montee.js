@@ -442,10 +442,10 @@ function ailes(c,o,w){accord();if(!SP)build();const dr=(o.drop||0)+(o.plie||0)*2
       c.save();c.translate(X_,Y_);c.scale(sd,1);c.rotate(an-lv);c.scale(k,ky);aileV(c,sd<0,w.ronge,vs);c.restore()}}
 function ik(S,H,side,l1,l2){l1=l1||L1;l2=l2||L2;const dx=H[0]-S[0],dy=H[1]-S[1];let d=Math.hypot(dx,dy);const a=Math.atan2(dy,dx);d=Math.min(l1+l2-1,Math.max(Math.abs(l1-l2)+8,d));const b=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d)),e=a+side*b;return[[S[0]+l1*Math.cos(e),S[1]+l1*Math.sin(e)],[S[0]+d*Math.cos(a),S[1]+d*Math.sin(a)]]}
 function main(c,W,a,far,m){if(m.g>.55){seg(c,m.ch?SP.poiP:SP.poi_[far],W[0],W[1],a);return}
-    const wa=a+(m.po||0),sg=Math.max(-1,Math.min(1,(.75*Math.sin(wa)+.66*Math.cos(wa))*1.9)),sp=sg<0?-1:1,cu=(lp(1.05,.12,m.f)*(1-.75*m.k)+m.g*.9)*sg,ev=.075+.07*m.f+.12*m.k;c.save();c.translate(W[0],W[1]);c.rotate(a+m.po);
+    const wa=a+(m.po||0),sg=Math.max(-1,Math.min(1,(.75*Math.sin(wa)+.66*Math.cos(wa))*1.9)),cu=(lp(1.05,.12,m.f)*(1-.75*m.k)+m.g*.9)*sg,ev=.075+.07*m.f+.12*m.k;c.save();c.translate(W[0],W[1]);c.rotate(a+m.po);
     const dgt=(x,y,r,l,q)=>{const a1=r+cu*.55*q,a2=a1+cu*.85*q,x2=x+15*l*Math.cos(a1),y2=y+15*l*Math.sin(a1);seg(c,SP.p2[far],x2,y2,a2,l*(1+.55*m.k),l*(1+.12*m.k));seg(c,SP.p1[far],x,y,a1,l,l)};
     dgt(18,-10.5,-1.7*ev,.92,1);dgt(21,-3.6,-.5*ev,1.02,1);img(c,SP.pau[far]);dgt(21,3.6,.7*ev,1.02,1);dgt(17,10.5,2*ev,.9,1);
-    {const q=sp*(.45+.55*Math.abs(sg)),b=1.1*q;seg(c,SP.p2[far],4+13*Math.cos(b),9*q+13*Math.sin(b),(.55-.2*m.k)*q,.85*(1+.4*m.k),.9);seg(c,SP.p1[far],4,9*q,b,.86,.95)}c.restore()}
+    {const u=Math.max(.4,Math.abs(sg)),q=sg/u*(.45+.55*u),b=1.1*q;seg(c,SP.p2[far],4+13*Math.cos(b),9*q+13*Math.sin(b),(.55-.2*m.k)*q,.85*(1+.4*m.k),.9);seg(c,SP.p1[far],4,9*q,b,.86,.95)}c.restore()}
 function bras(c,S,H,far,vn,m,sansMain){const [E,W]=ik(S,H,m&&m.cote!=null?m.cote:-1),a1=Math.atan2(E[1]-S[1],E[0]-S[0]),a2=Math.atan2(W[1]-E[1],W[0]-E[0]);
     seg(c,SP.br1[far],S[0],S[1],a1);if(vn>.01&&c!==LIS.P){c.save();c.globalAlpha*=vn;seg(c,SP.br1C[far],S[0],S[1],a1);c.restore()}
     if(!sansMain)main(c,W,a2,far,m);
@@ -460,9 +460,10 @@ const creux=(b,x,y)=>{const C=Math.cos(b.an),S=Math.sin(b.an);return[b.W[0]+C*x-
 const CHX=new Float32Array(65),
  CHY=new Float32Array(65),
  CHL=new Float32Array(65);
-function chaine(c,p,k){let L=0;for(let i=0;i<=64;i++){const u=i/64,v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;CHX[i]=a*p[0][0]+b*p[1][0]+d*p[2][0]+e*p[3][0];CHY[i]=a*p[0][1]+b*p[1][1]+d*p[2][1]+e*p[3][1];if(i)L+=Math.hypot(CHX[i]-CHX[i-1],CHY[i]-CHY[i-1]);CHL[i]=L}
-    const n=Math.max(1,Math.round(L/(PAS*k))),M=[];let j=0;for(let i=0;i<n;i++){const d=(i+.5)*L/n;while(j<63&&CHL[j+1]<d)j++;const f=(d-CHL[j])/((CHL[j+1]-CHL[j])||1);M.push([lp(CHX[j],CHX[j+1],f),lp(CHY[j],CHY[j+1],f),Math.atan2(CHY[j+1]-CHY[j],CHX[j+1]-CHX[j])])}
-    const e=Math.max(.9,Math.min(1.12,L/n/(PAS*k)))*k;for(const [s,q] of[[0,0],[1,1],[2,0]])for(let i=q;i<n;i+=2){if(s===2&&i===n-1)continue;const m=M[i],r=Math.cos(m[2])<0;seg(c,SP.mai[s],m[0],m[1],m[2]+(r?Math.PI:0),r?-e:e,k)}
+const CHN={};
+  function chaine(c,p,k,suit){let L=0;for(let i=0;i<=64;i++){const u=i/64,v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;CHX[i]=a*p[0][0]+b*p[1][0]+d*p[2][0]+e*p[3][0];CHY[i]=a*p[0][1]+b*p[1][1]+d*p[2][1]+e*p[3][1];if(i)L+=Math.hypot(CHX[i]-CHX[i-1],CHY[i]-CHY[i-1]);CHL[i]=L}
+    const l=L/(PAS*k),n=suit&&Math.abs(l-CHN[suit])<1.3?CHN[suit]:Math.max(1,Math.round(l)),M=[];if(suit)CHN[suit]=n;let j=0;for(let i=0;i<n;i++){const d=(i+.5)*L/n;while(j<63&&CHL[j+1]<d)j++;const f=(d-CHL[j])/((CHL[j+1]-CHL[j])||1);M.push([lp(CHX[j],CHX[j+1],f),lp(CHY[j],CHY[j+1],f),Math.atan2(CHY[j+1]-CHY[j],CHX[j+1]-CHX[j])])}
+    const e=Math.max(.86,Math.min(1.16,L/n/(PAS*k)))*k;for(const [s,q] of[[0,0],[1,1],[2,0]])for(let i=q;i<n;i+=2){if(s===2&&i===n-1)continue;const m=M[i],r=Math.cos(m[2])<0;seg(c,SP.mai[s],m[0],m[1],m[2]+(r?Math.PI:0),r?-e:e,k)}
     return n?M[n-1][2]:0}
 function entree(k){const X=CHX[64],Y=CHY[64];let i=0;while(i<56&&Math.hypot(CHX[i]-X,CHY[i]-Y)>26*k)i++;return Math.atan2(CHY[i]-Y,CHX[i]-X)}
 function pendue(c,a){c.translate(0,33);boulet(c,a,.8,-Math.PI/2)}
@@ -799,7 +800,7 @@ function core_(c,o,g,sil){if(o.tour){while(cuireTour());return tourCore(c,o,sil)
     if(!dos)marteau_();if(act&&hm.wN>.55)seg(c,SP.poi_[0],na.W[0],na.W[1],na.an);
     c.save();applyM(o.dF);c.translate(0,-1.6*sf);img(c,SP.paulL);voile(c,SP.paulLC,Math.min(ra,ca));c.restore();
     /* bandoulière : de l'épaule proche à la hanche, elle balance */
-    if(!sil){const a=pt(58+o.dN*.4,-226),m1=pt(40+cha*.5,-186),m2=V.pt(0+cha,-140);seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92);if(s<.999)seg(c,SP.cro,sl[0],sl[1],cro)}
+    if(!sil){const a=pt(58+o.dN*.4,-226),m1=pt(40+cha*.5,-186),m2=V.pt(0+cha,-140);seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92,'bandou');if(s<.999)seg(c,SP.cro,sl[0],sl[1],cro)}
     /* tête */
     c.save();headM();c.translate(-46,-230);c.scale(1.08,1.08);c.translate(46,230);halo(c,-34,-280,58,.42*warm*fl*(1-mort));if(!sil&&mort<.98)couronne(c,rm?.3:t*1.02,warm,1-mort,ven);
     img(c,o.brise?SP.tetB:SP.tet);voile(c,o.brise?SP.tetBC:SP.tetC,ca);const j=(o.jaw||0)*.95;
@@ -841,7 +842,7 @@ function vifCore_(c,p,M,sil){const t=p.t||0,app=m=>c.transform(m[0],m[1],m[2],m[
     const br=(f,S,H,m)=>bras(c,S,H,f,ra,m);
     const band=()=>{if(sil)return;const a=ap(A,58,-226),m1=ap(A,40+cha*.5+40*(p.trouK||0),-186+26*(p.trouK||0)),m2=ap(V,cha+44*(p.trouK||0),-140+46*(p.trouK||0)),sl=ap(B,-46,-121),q=p.tire&&p.tire(ap(A,-6,-178));
       /* p.tire : la crosse de l'esprit tient la chaîne, elle se tend jusqu'à elle */if(q){seg(c,SP.pla,sl[0],sl[1],0);for(const z of[a,sl])chaine(c,[z,[lp(z[0],q[0],.33),lp(z[1],q[1],.33)+3],[lp(z[0],q[0],.66),lp(z[1],q[1],.66)+3],q],.92);return}
-      seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92)};
+      seg(c,SP.pla,sl[0],sl[1],0);chaine(c,[a,m1,m2,sl],.92,'bandou')};
     function boule_(){if(sil)return;const sl=ap(B,-46,-121),lib=sl[1]+49,bas=p.bas==null?-20:p.bas,bo=p.bo||0,x=Math.max(0,lib-bas),b=[sl[0]-x*.7+cro*30,Math.min(lib,bas)];let dB=-Math.PI/2;
       if(bo>0){const G=sort(fa,p.bt),f=q=>[lp(sl[0],G[0],bo),lp(sl[1],G[1],bo)][q],h=[f(0),f(1)],e=[lp(b[0],p.bt[0],bo),lp(b[1],p.bt[1],bo)],g=(p.bs==null?30:p.bs)*bo;chaine(c,[h,[(h[0]*2+e[0])/3,(h[1]*2+e[1])/3+g],[(h[0]+e[0]*2)/3,(h[1]+e[1]*2)/3+g],e],.92);dB=entree(lp(.8,p.bk||.8,bo));if(bo>.6&&p.hg>.55)serre(c,fa,p.bt);b[0]=e[0];b[1]=e[1]}
       else chaine(c,[sl,[sl[0],sl[1]+8],[b[0],b[1]-24],[b[0],b[1]-15]],.8);
@@ -7054,7 +7055,7 @@ const FL={},souffle=(c,s,o,vitre)=>{const D=o.D||[.42,.34,.42],id=D.join(),W=FL[
 /* ce qui brûle : des foyers, aucun pareil ; dx : le vent qui les couche */
 const langues=(c,s,o,al)=>{const k=o.k;if(k<=.02)return;c.save();if(al!=null)c.globalAlpha*=al;const B=[];o.pts.forEach((p,i)=>{const z=(p[2]||1)*k;for(let j=0;j<2;j++){const v=(s*.7+H2(i*2+j,141))%1;B.push([p[0]+(H2(i*2+j,142)-.5)*34*z+(o.dx||0)*v,p[1]-34*z-60*z*v,(15+8*H2(i,143))*z*(1-v*v)*Math.min(1,v*5)])}});nue(c,B,'feu',.14);/* chaque flamme est la coulée du souffle, dressée : du pied à la pointe, sombre dehors, claire au cœur ; elle respire, penche et se rompt à son heure */
  const G=[];o.pts.forEach((p,i)=>{const z=(p[2]||1)*k,sd=(o.sd||0)*7+i;for(let j=0;j<2;j++){const e=sd*3+j,v=(s*(.75+.3*H2(e,146))+H2(e,147))%1,h=(132+62*H2(e,145))*z*(j?.62:1)*(.72+.34*Math.sin(PI*v)),la=(23+8*H2(e,144))*z*(j?.7:1),x0=p[0]+(j?(H2(e,148)-.5)*46*z:0),pen=(o.dx||0)*(.7+.5*H2(e,149))+22*z*(H2(e,150)-.5),X=u=>[x0+pen*Math.pow(u,1.5)+Math.sin(s*7.5-u*5+e*2)*13*z*u,p[1]+4*z-h*u],W=u=>la*Math.pow(1-u,1.05)*(1.15+.35*Math.sin(PI*Math.min(1,u*1.8)));
-  const B=(m0,m,l,t,vit)=>{const P=LB.matiere.trajet(X,q=>W(q)*l*Math.pow(sm(cl((q-m0)/.22+.15)),.7),m0,m,14).map(q=>[q[0],q[1],q[2],q[3],-q[4],q[4]]);bandeC(c,P,s+e*.7,t,vit*z,0,'feu',.55)};c.save();c.globalAlpha*=.5;B(0,1,1.1,.26,200);c.globalAlpha*=1.5;B(.1,.92,.84,.44,230);B(.2,.8,.54,.6,260);c.globalAlpha*=.8;B(.27,.62,.3,.8,280);c.restore();for(let g=0;g<3;g++){const u=(s*(.9+.4*H2(e*5+g,151))+H2(e*5+g,152))%1,q=X(Math.min(1.15,u*1.2));G.push([q[0]+(H2(e*5+g,153)-.5)*la*1.7,q[1],(1.2+1.8*H2(e*5+g,154))*(1-u),g+s*8])}}});grainsM(c,'feu',G,.85);c.restore()};
+  c.save();/* cuite d'avance : une seule pose par flamme */LB.matiere.dresse(c,x0,p[1]+4*z,h,la,pen,s*7.5+e*2,F6.R('feu'));c.restore();for(let g=0;g<3;g++){const u=(s*(.9+.4*H2(e*5+g,151))+H2(e*5+g,152))%1,q=X(Math.min(1.15,u*1.2));G.push([q[0]+(H2(e*5+g,153)-.5)*la*1.7,q[1],(1.2+1.8*H2(e*5+g,154))*(1-u),g+s*8])}}});grainsM(c,'feu',G,.85);c.restore()};
 /* une braise de la ronde : une comète, sa traînée suit la ronde */
 const tison=(c,s,g,r,i)=>{const p=g(s),P=sillon(g,s,.13+.07*H2(i,151),r*1.25,9);if(P){bandeC(c,P,s,.42,300,0,'feu',1.5);const n=P.length-1,q=P[Math.min(n,3)],a=Math.atan2(q[1]-p[1]-2,q[0]-p[0]);c.save();c.translate(p[0],p[1]);c.rotate(a+PI/2);foyer6(c,0,r*.9,r*1.15,r*(5+2.4*H2(i,152)),s,i,0);c.restore()}return[p[0],p[1],r*.85]};
 /* une braise happée par la boule : la même, sa flamme couchée derrière elle ; A : où elle va */

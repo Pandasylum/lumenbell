@@ -151,7 +151,7 @@ function cretes(c,base,amp,seed,cols,k){const p=ridge(c,base,amp,seed,cols[1],0)
 })();
 /* mémoire (LB.mem) : calques du pont (ciel, pont, vignette) libérés pendant la phase III (25 Mo à dpr 2, inutiles au sommet), refaits au prochain accès ;
    accès toujours par pFar() / pBridge() / pVig() */
-LB.mem.set('c1-bridge',{uses:['p1','p2','menu'],free:()=>{for(const c of [bgFar,bgBridge,vig])LB.mem.zero(c);bgFar=bgBridge=vig=null;BRD.free()}});
+LB.mem.set('c1-bridge',{uses:['p1','p2','menu','intro'],free:()=>{for(const c of [bgFar,bgBridge,vig])LB.mem.zero(c);bgFar=bgBridge=vig=null;BRD.free()}});
 function pEns(){if(!bgFar)buildStatic();else LB.mem.use('c1-bridge')}
 const pFar=()=>{pEns();return bgFar},pBridge=()=>{pEns();return bgBridge},pVig=()=>{pEns();return vig};
 function buildStatic(){

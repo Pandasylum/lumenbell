@@ -185,10 +185,20 @@ function fdPose(){
 }
 /* il vole : jambes pendantes qui balancent un peu */
 function fdLegs(tt){const w=Math.sin(tt*2.4);return {f:[-5-4*w,16+6*w,.05],n:[5+3*w,14+6*Math.sin(tt*2.4+1),-.04]}}
+/* d'un sort au suivant, l'écart avec la dernière pose fond en FD_LIE s : la fin d'un sort coupe un retour encore en cours (il sautait de 70 px en une image). Un coup reçu, lui, prend d'un coup */
+const FD_LIE=.3,FDL={S:null,a:null,p:null,off:null,t:0},FD_LI=['lean','drop','sx','dF','dN','tete','plie','dx','dy','griffe','flap','wA'];
+function fdLie(o){
+  const L=FDL,v=FD_LI.map(k=>o[k]).concat(o.off,o.nn);
+  if(L.S!==Q||Q.time<L.vu||Q.time>L.vu+.1){L.p=L.off=null;L.S=Q;L.a=Q.atk}
+  if(L.a!==Q.atk){L.a=Q.atk;L.off=L.p&&!Q.cn&&!reduce?L.p.map((x,i)=>x-v[i]):null;L.t=Q.time}
+  L.vu=Q.time;
+  if(L.off){const k=1-fdE((Q.time-L.t)/FD_LIE);if(k<=0)L.off=null;else{L.off.forEach((x,i)=>v[i]+=x*k);const n=FD_LI.length;FD_LI.forEach((q,i)=>o[q]=v[i]);o.off=[v[n],v[n+1]];o.nn=[v[n+2],v[n+3]]}}
+  L.p=v;return o}
+let T2f=1;
 function drawBoss2(){
   GST.suit(Q,2);
-  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(GST.fond(fdPose),b),s=FD_S;
-  const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;QR.rage=P.rageF;   /* le feu de la rage part de son dos : LAVES.feuDos, peint avec ses ailes (27-gestes.js) */
+  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdLie(GST.fond(fdPose)),b),s=FD_S;
+  const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;if(Q.rac!=null){const k=fdE((Q.time-Q.rac)/.5);P.rageF*=k;T2f=k}else T2f=1;QR.rage=P.rageF;   /* au retour de l'ultime, les flammes de sa rage reprennent, elles ne surgissent pas */   /* le feu de la rage part de son dos : LAVES.feuDos, peint avec ses ailes (27-gestes.js) */
   QR.front=[X0-40*s,Y0-248*s];
   const wa=wingAngle(),wo=Q.wo;
   const T2=tailTip(),fol=1-T2.strike,tip=[(T2.tip[0]+P.dx*fol-X0)/s,(T2.tip[1]+P.dy*fol-Y0)/s];
@@ -214,7 +224,7 @@ function drawBoss2(){
   if(P.tornade>.02&&!reduce){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,t);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,t+2.1)}
   else if(P.tornade>.02){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,0);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,0)}
   /* feu et lueur au bout de la queue */
-  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire*(1-DEPART.k(2));colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
+  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2f*T2.fire*(1-DEPART.k(2));colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
 }
 
 function tailTip(){

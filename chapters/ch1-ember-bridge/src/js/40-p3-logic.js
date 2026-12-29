@@ -106,6 +106,7 @@ function rUlt(lv){
     if(R.healed)return rTour();
     R.boss.s='cri';R.boss.t=0;RIP.lance(R,'cri3a');say(_('Final assault.','Dernier assaut.'));return;
   }
+  if(R.healed)LB.prep.ajoute(()=>LB.matiere.dresseCuit());   /* comme aux phases I et II (MARQUES.rage) : l'ultime vient après */
   const o=RAGE3[R.healed?1:0][lv===55?1:0][ULTN()];
   R.rage=Math.max(R.rage,lv===55?2:1);   /* ensuite, chaque sort garde son coup de queue ; deux après la rage 2 du Difficile */
   rSuite(o.L,{ult:o.ult||'rale',lv,q:o.q});
@@ -114,7 +115,7 @@ function rUlt(lv){
 const rSuite=(L,o)=>rLaunch(L[0].k,{...o,fixe:true,n:L[0].n,qs:L[0].q||0,chain:L.slice(1)});
 /* l'ultime de la seconde partie : 49-ultime-tour.js. La scène porte le cri, les coups et leur image */
 function rTour(){
-  const m=departU(TOUR.coups());RACCORD.prend();R.rac=R.time;R.tour=m;
+  const m=departU(TOUR.coups());m.prend(m);R.tour=m;
   R.atk={kind:'tour',t:0,pt:0,off:0,hits:m.hits.map(([k,at])=>({k,at,ok:null,done:false})),end:m.fin,miss:0,chain:null,ult:'dernier',lv:1,tn:0,cf:null,m};
   R.boss.s='atk';R.boss.t=0;say(_('Final blaze','Embrasement final')+'.');
 }
@@ -178,7 +179,7 @@ function rResolve(h){
 }
 function rAtkEnd(){
   const a=R.atk,b=R.boss;R.atk=null;
-  if(a.m&&a.miss){RACCORD.prend();R.rac=R.time;R.tour=null}
+  if(a.m&&a.miss){a.m.rend(a.m);R.tour=null}
   if(a.chain&&a.chain.length&&R.mode==='play'){rSuite(a.chain,{q:a.q,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
   if(a.miss===0){
     if(a.ult)LB.feats.award({dernier:'1-flames',danse:'1-chain'}[a.ult]);   /* rage traversée sans coup (le dernier sort d'un enchaînement compris) */

@@ -36,7 +36,15 @@ function dessine(c,t,regle){const P=V.P,kf=P.kf||0,kn=P.kn||0,/* à genoux ; hl 
  return{det,pointe:[p.ham.x,p.ham.y],coeur:S.tete,ham:[p.ham.x,p.ham.y,a],loin:P.tc<.5?Z.loin:(([E,W])=>{const l=Math.hypot(W[0]-E[0],W[1]-E[1])||1;return[W[0]+(W[0]-E[0])/l*13,W[1]+(W[1]-E[1])/l*13]})(Z.plaies.bras[0]),foyer:S.A(TC[0],TC[1]),gueule:Z.gueule,tete:S.T(-52,-244),ang:S.ang}}
 /* la boule de sa ceinture, vraie image du Chapitre I */
 const boulet=(c,x,y,a,z,d)=>{c.save();c.translate(x,y);COLOSSE.outils().boulet(c,a,z,d);c.restore()};
-const V={P:null,piste:(K,B)=>OM.piste([[-2,{}],...K],B),corps,bord,R0,PO7,pose:poseK,dessine,boulet};return V})();
+/* une main qui passe tout contre son épaule faisait tourner le bras d'un demi-tour en une image : le geste contourne l'épaule à DET.r, dans le même sens, et dure au moins DET.m de part et d'autre ; t0 à t1 : la durée de la scène.
+   Les instants des clés loin de l'épaule ne bougent pas. Contrôle : tests/sauts.js */
+const DET={r:58,m:.12,pas:1/120};function detour(pose,t0,t1){let L=null;const ep=P=>{const S=COLOSSE.os({hx:P.hx,hy:P.hy,b:P.b,v:P.v,a:P.a,te:P.te,el:P.el,F:[P.F,-35.5,0],P:[P.P,-25,0]});return[S.A(-70+P.dF/P.el,-215),S.A(70+P.dN/P.el,-215)]},MA=[['Hx','Hy'],['mx','my']],
+  pol=(P,E,k)=>{const x=P[MA[k][0]]-E[k][0],y=P[MA[k][1]]-E[k][1];return[Math.hypot(x,y),Math.atan2(y,x)]};
+ const fait=()=>{L=[];const n=Math.ceil((t1-t0)/DET.pas),T=[];for(let i=0;i<=n;i++){const t=t0+i*DET.pas,P=pose(t),E=ep(P);T.push([t,pol(P,E,0),pol(P,E,1),P.lh])}const g=Math.round(DET.m/DET.pas);
+  for(const k of [0,1])for(let i=0;i<=n;i++){if(T[i][k+1][0]>=DET.r*.8||T[i][3]<.99)continue;let j=i;while(j<n&&T[j+1][k+1][0]<DET.r*.8)j++;const a=Math.max(0,i-g),b=Math.min(n,j+g);let tour=0;for(let q=a;q<b;q++){const d=T[q+1][k+1][1]-T[q][k+1][1];tour+=d-2*Math.PI*Math.round(d/2/Math.PI)}
+   L.push({k,a:T[a][0],b:T[b][0],r:[T[a][k+1][0],T[b][k+1][0]],o:T[a][k+1][1],tour});i=b}};
+ return t=>{const P=pose(t);if(!L)fait();for(const D of L){if(t<=D.a||t>=D.b)continue;const E=ep(P)[D.k],u=(t-D.a)/(D.b-D.a),r=Math.max(lp(D.r[0],D.r[1],u),DET.r*Math.sin(Math.PI*Math.min(1,Math.max(0,u)))),o=D.o+D.tour*lp(u,sm(u),.7);P[MA[D.k][0]]=E[0]+Math.cos(o)*r;P[MA[D.k][1]]=E[1]+Math.sin(o)*r}return P}}
+const V={P:null,detour,piste:(K,B)=>OM.piste([[-2,{}],...K],B),corps,bord,R0,PO7,pose:poseK,dessine,boulet};return V})();
 const F6=(()=>{const M=LB.matiere,
  {H:H2}=M;
 const TONS={},
@@ -70,7 +78,7 @@ const explose=(c,p,u,B,t,sd,sol,an,ec)=>{if(u<0||u>2.6)return;F6.boom(c,p,u,135*
  /* des flammèches finissent sur la dalle */if(sol!=null)for(let i=0;i<5;i++){const f=w(u,.3+.05*i,.5+.05*i)*(1-w(u,1.1+.7*H2(i,sd+9),1.7+.8*H2(i,sd+9)));if(f>0){const z=(.4+.8*Math.pow(H2(i,sd+10),1.6))*Math.min(1.2,B+.25),x=p[0]+(H2(i,sd+11)-.5)*230*B;if(Math.abs(x-HX)<46)continue;foyer6(c,x,sol+7*H2(i,sd+12),12*z*f,38*z*f,u,i+sd,5*(H2(i,sd+13)-.3))}}};
 const langues=(c,s,o,al)=>{const k=o.k;if(k<=.02)return;c.save();if(al!=null)c.globalAlpha*=al;const B=[];o.pts.forEach((p,i)=>{const z=(p[2]||1)*k;for(let j=0;j<2;j++){const v=(s*.7+H2(i*2+j,141))%1;B.push([p[0]+(H2(i*2+j,142)-.5)*34*z+(o.dx||0)*v,p[1]-34*z-60*z*v,(15+8*H2(i,143))*z*(1-v*v)*Math.min(1,v*5)])}});nue(c,B,'feu',.14);/* chaque flamme est la coulée du souffle, dressée : du pied à la pointe, sombre dehors, claire au cœur ; elle respire, penche et se rompt à son heure */
  const G=[];o.pts.forEach((p,i)=>{const z=(p[2]||1)*k,sd=(o.sd||0)*7+i;for(let j=0;j<2;j++){const e=sd*3+j,v=(s*(.75+.3*H2(e,146))+H2(e,147))%1,h=(132+62*H2(e,145))*z*(j?.62:1)*(.72+.34*Math.sin(PI*v)),la=(23+8*H2(e,144))*z*(j?.7:1),x0=p[0]+(j?(H2(e,148)-.5)*46*z:0),pen=(o.dx||0)*(.7+.5*H2(e,149))+22*z*(H2(e,150)-.5),X=u=>[x0+pen*Math.pow(u,1.5)+Math.sin(s*7.5-u*5+e*2)*13*z*u,p[1]+4*z-h*u],W=u=>la*Math.pow(1-u,1.05)*(1.15+.35*Math.sin(PI*Math.min(1,u*1.8)));
-  const B=(m0,m,l,t,vit)=>{const P=LB.matiere.trajet(X,q=>W(q)*l*Math.pow(sm(cl((q-m0)/.22+.15)),.7),m0,m,14).map(q=>[q[0],q[1],q[2],q[3],-q[4],q[4]]);bandeC(c,P,s+e*.7,t,vit*z,0,'feu',.55)};c.save();c.globalAlpha*=.5;B(0,1,1.1,.26,200);c.globalAlpha*=1.5;B(.1,.92,.84,.44,230);B(.2,.8,.54,.6,260);c.globalAlpha*=.8;B(.27,.62,.3,.8,280);c.restore();for(let g=0;g<3;g++){const u=(s*(.9+.4*H2(e*5+g,151))+H2(e*5+g,152))%1,q=X(Math.min(1.15,u*1.2));G.push([q[0]+(H2(e*5+g,153)-.5)*la*1.7,q[1],(1.2+1.8*H2(e*5+g,154))*(1-u),g+s*8])}}});grainsM(c,'feu',G,.85);c.restore()};
+  c.save();/* cuite d'avance : une seule pose par flamme */LB.matiere.dresse(c,x0,p[1]+4*z,h,la,pen,s*7.5+e*2,F6.R('feu'));c.restore();for(let g=0;g<3;g++){const u=(s*(.9+.4*H2(e*5+g,151))+H2(e*5+g,152))%1,q=X(Math.min(1.15,u*1.2));G.push([q[0]+(H2(e*5+g,153)-.5)*la*1.7,q[1],(1.2+1.8*H2(e*5+g,154))*(1-u),g+s*8])}}});grainsM(c,'feu',G,.85);c.restore()};
 const file=(c,s,f,ch)=>{if(ch>.02){c.save();c.globalAlpha*=Math.min(1,ch*1.4);queue(c,s,f,37*.8*EGT*1.05*ch,.12);c.restore()}};
 return{chaine,serree,file,boule,explose,langues,queue}})();
 const poly=(c,P,f)=>{c.fillStyle=f;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};

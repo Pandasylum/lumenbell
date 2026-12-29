@@ -14,7 +14,7 @@ import base64, hashlib, json, os, re, shutil, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from strip import strip_page
+from strip import strip_js, strip_page
 from build_chapter import build as build_chapter, pack_js, sounds, with_sounds
 from assemble import ROOT, _listed, _read, _svg, _no_stray, shared_parts, gate_expand
 import demo
@@ -123,6 +123,9 @@ for d, cid in CHAPTERS:
         for f in sorted((dist.parent / nom).glob("*.js")):
             files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
+if not DEMO:   # la carte montree dans une tour a la premiere entree (shared/js/27-seuil.js) : le meme code qu'au hub et son bruit de soie, charges seulement alors
+    files["carte-vue.js"] = ("window.LB_CARTE_VUE=LB=>{'use strict';\n" + strip_js((SRC / "js/08-carte.js").read_text(encoding="utf-8"))
+                             + "\nLB.audio.add('carte','" + sounds(dirs=[SOUNDS])["carte"] + "');\n};\n")
 files["carte.js"] = carte_js()   # la carte des Fleches, comme la voit un nouveau joueur : les tours III a VI sous la brume
 if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}

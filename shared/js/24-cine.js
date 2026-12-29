@@ -15,16 +15,18 @@
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
    - Durées : LB.CINE_T (fondu, légende, durée minimale d'un carton) ; la durée de chaque carton est dans la table du chapitre.
    - Horloge : LB.loop (shared/js/10-loop.js). Le temps suit l'horloge réelle (dtMax = 1 s, pour ignorer seulement une pause) : sur un téléphone lent, des images sautent
-     mais l'image reste calée sur la musique (avant : dtMax .1 ralentissait l'image, la musique continuait). Tactile : canvas à LB.CINE_T.kCoarse (1) pixel par pixel logique, au lieu de LB.dpr. LB.cine.manual = true (copies de test) : plus de rAF, le test
+     mais l'image reste calée sur la musique (avant : dtMax .1 ralentissait l'image, la musique continuait). Un arrêt isolé (LB.CINE_T.arret : plus de min s et de k fois l'image médiane des n dernières) est rattrapé peu à peu, rend = part de temps en plus. Tactile : canvas à LB.CINE_T.kCoarse (1) pixel par pixel logique, au lieu de LB.dpr. LB.cine.manual = true (copies de test) : plus de rAF, le test
      appelle LB.cine.step(dt, dessiner).
    - play(done, lien) : raccord sans noir avec l'arène, au début, à la fin ou aux deux. lien = {place, entre, sort} : place() rend le rectangle 16:9 de l'arène ;
      entre = s de fondu enchaîné au début, l'image d'abord à la place exacte de l'arène ; sort = [a, b, fin] (s dans le dernier carton) : de a à b elle reprend la place de l'arène,
      de b à fin elle s'efface, puis done. L'arène dessine la même image dessous tant que LB.cine.dessous() rend {i, lt} (carton et temps) ; null = le film couvre tout.
+   - amorce = [[carton, s], …] : instants dessinés à blanc avant le film (LB.prep), pour que leurs décors soient déjà cuits quand ils paraissent. film.prepare(ms) les lance, sous le menu ;
+     film.pret(fn) : fn (le départ) quand les « debut » premiers instants sont cuits (tous par défaut), la suite se cuit pendant le film ; au plus tard après LB.CINE_T.patience s, l'écran d'avant restant affiché.
    - LB.cine.guette(fn) : fn est appelée quand un film commence ou finit ; ce qui tourne sous le film (il couvre tout l'écran) s'arrête alors avec LB.cine.active().
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
 LB.CINE_T={raccord:1.5,   /* s : après un raccord, l'image passe de la taille de l'arène à la sienne */
-  fade:.8,dit:.3,phrases:/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/,capIn:.5,capFade:.6,min:6,dtMax:1,kCoarse:1,keys:['Escape','Enter',' '],
+  fade:.8,dit:.3,phrases:/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/,capIn:.5,capFade:.6,min:6,dtMax:1,patience:8,arret:{min:.1,k:3,n:9,rend:.08},kCoarse:1,keys:['Escape','Enter',' '],
   land:{low:520,max:170,pad:0,capH:96,capPad:10,dim:.55,tol:24}};   /* paysage bas (téléphone) : image pleine hauteur, élargie aux bords de l'écran, légende posée sur le bas de l'image */
 LB.CINE_CSS='.cine{position:fixed;inset:0;z-index:120;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}\n'+
  '.cine[hidden]{display:none}\n'+
@@ -119,9 +121,13 @@ LB.cine=(()=>{
         cx.fillStyle='#000';cx.fillRect(0,0,e*2+w,h);cx.globalCompositeOperation='source-over'}
       cx.setTransform(K,0,0,K,0,0);cx.globalAlpha=1-st.al;cx.fillStyle='#000';cx.fillRect(0,0,960+2*E,540);cx.globalAlpha=1;
     }
+    /* un arrêt isolé (image bien plus longue que ses voisines) ne fait pas sauter le film : il reprend où il était, puis rejoint la musique sans que ça se voie. Un appareil lent, lui, a toutes ses images longues : son temps passe entier */
+    function horloge(d){const A=T.arret,h=st.pas,m=h.length?h.slice().sort((x,y)=>x-y)[h.length>>1]:1/60;h.push(d);if(h.length>A.n)h.shift();
+      if(d>A.min&&d>A.k*m){st.du+=d-m;return m}
+      const r=Math.min(st.du,d*A.rend);st.du-=r;return d+r}
     function frame(now){
       if(!st)return;
-      const dt=Math.min(T.dtMax,(now-st.last)/1000);st.last=now;
+      const dt=horloge(Math.min(T.dtMax,(now-st.last)/1000));st.last=now;
       if(!advance(dt))return;
       render();
     }
@@ -136,15 +142,24 @@ LB.cine=(()=>{
     function play(done,lien){
       if(st||cur)return;LB.audio.ensure();wings();cvs.width=(960+2*E)*K;cvs.height=540*K;
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';sk.hidden=false;
-      box.hidden=false;st={joue:[],t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
+      box.hidden=false;st={joue:[],pas:[],du:0,t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
       st.suite=sc=>{const s=st.sc[st.i];st.sc=[...st.sc.slice(0,st.i),{...s,d:st.lt,net:1},...sc.map((x,k)=>k?x:{...x,franc:1})]};
       if(st.lien&&st.lien.entre)raccord(st,1,0);
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
     }
-    const self={play,replay:play,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    /* un instant du film, dessiné à blanc dans son vrai repère */
+    function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
+      wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
+      try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
+    let cuit=-1;   /* LB.mem.gen de la préparation finie : elle vaut tant qu'aucun autre écran n'est venu et que rien n'a été réparé */
+    const prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()==='intro'||cuit===LB.mem.gen&&LB.mem.attendu()==='intro')return;cuit=-1;
+        LB.prep.lance('intro',[...o.amorce.map(([i,lt])=>()=>essai(i,lt)),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
+      pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
+    const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
+    if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
   }
   return{create,mount,manual:false,wing:()=>cur?E:0,active:()=>cur,dessous:()=>cur?cur.dessous():null,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};

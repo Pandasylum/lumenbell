@@ -27,6 +27,7 @@ LB.menuScene('mScene',A=>{const {SL,MENU7}=C7N,V=M7N.vue;let x=168,br=null,nuit=
   function nappe(c,t){for(let i=0;i<16;i++){const v=(t/17+i/16)%1,a=i*2.4,r=40+v*190,[px,py,s]=SL.pj(785+Math.cos(a)*r,0,Math.sin(a)*r*.8),al=.3*Math.sin(Math.PI*v),L=(46+60*v)*s;c.save();c.translate(px,py-5);c.rotate(.05*Math.sin(t*.4+i));c.scale(L,7+5*v);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(176,186,228,${al})`);g.addColorStop(.6,`rgba(150,160,212,${al*.4})`);g.addColorStop(1,'rgba(150,160,212,0)');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}}
   return{max:160,
     build(){x=MENU7.place(A);br=A.brume('176,184,224',3,440,60,14,.26);nuit=MENU7.nuit('10,14,44',.5);veut=true;clearTimeout(att);attend()},
+    pret:()=>pret,   /* ses images peintes sont là (LB.seuil l'attend) */
     libere(){veut=false;clearTimeout(att);br=null;LB.mem.zero(nuit);nuit=null;if(pret)SL.rends();pret=false},
     lent(c,t,R){if(!pret){c.fillStyle=M7N.nuit;c.fillRect(-A.E,0,W+2*A.E,H);return}
       c.save();SL.cx=V.x;c.translate(480-V.x,270-V.y);SL.fond(c,t*.6);SL.rais(c,t,{t});nappe(c,t);for(const f of M7N.f)fumerolle(c,t,f);SL.avant(c,t);c.restore();

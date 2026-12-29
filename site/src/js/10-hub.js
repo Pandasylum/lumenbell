@@ -400,10 +400,9 @@ function open(n,quiet){if(RV.on)return;const s=shown[n],c=CH(n);if(!c||s==='clos
 function close(focus){if(!card)return;const n=card;card=0;tw[n].classList.remove('sel');$('hcard').hidden=true;if(focus)try{tw[n].focus({preventScroll:true})}catch(e){}}
 /* Entrer : cloche et souffle, l'ambiance s'éteint, le chapitre s'ouvre après HUB_T.snd.leave s (une seule fois) */
 function enter(){const c=CH(card);if(!c||c.soon||leaving)return;
-  if(carteAVoir(card)&&!carteVue){const n=card;$('hcGo').disabled=true;try{document.activeElement.blur()}catch(e){}   /* la carte d'abord, puis la tour */
-    return montreCarte({n,arrivee:true,onFin(){LB.store.set(CARTE_VUE(n),'1');LB.store.set('lb-ch1-carte','1');open(n,true);enterTour()}})}
-  enterTour()}
-function enterTour(){const c=CH(card);if(!c||c.soon||leaving)return;leaving=true;$('hcGo').disabled=true;
+  leaving=true;$('hcGo').disabled=true;
+  /* à chaque entrée (Kevin, 29 déc. : « On pourrait la garder à chaque fois »), la carte se dépliera dans la tour, qui se prépare derrière elle ; revu : tour déjà connue, chemin tracé, plus courte (LB.seuil, 27-seuil.js) ; la septième tour y est peinte sur les mesures prêtées par le Hub */
+  try{const K=LB.SEUIL_T.cle,v=!sansCarte()&&card<=LB.carte.MAX,s=v&&card===7?HB.carte7():null;if(s)s.img={width:s.img.width,height:s.img.height};if(v&&(card<7||s))sessionStorage.setItem(K,JSON.stringify({n:card,sept:s,revu:!carteAVoir(card)}));else sessionStorage.removeItem(K)}catch(e){}
   bell(card,0,S.enter);soon(()=>{if(!LB.audio.has('souffle'))return false;const ctx=LB.audio.ctx;if(ctx)LB.audio.play('souffle',{vol:S.breath.vol,when:ctx.currentTime+S.breath.delay});return true});
   amb.stop();vfxEnter(card);setTimeout(()=>{location.href=c.path+'?from='+LB.HUB.from},S.leave*1000)}
 /* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
@@ -561,22 +560,22 @@ function finTextes(){if(TOURS<7||!$('fins'))return;const V=FIN7.v?FIN7.vues():[]
 function fins(on,dehors){if(on===finOpen)return;finOpen=on;if(on)close(false);$('finMenu').hidden=!on;$('finBtn').setAttribute('aria-expanded',String(on));
   if(!dehors)try{(on?$('finMenu').querySelector('[aria-pressed=true]'):$('finBtn')).focus({preventScroll:true})}catch(e){}}
 /* carte des Flèches (LB.carte, 08-carte.js) : la brume ouverte jusqu'à la dernière tour ouverte ; le retour Android la referme. Plus d'ouverture à l'arrivée au Hub (29 déc.) :
-   elle se déplie (bruit de soie) au bouton « Carte », et seule, à la première entrée dans une tour (CARTE_ENTREE), puis le chapitre s'ouvre. Quittée en route : elle se rejoue.
-   Une tour déjà commencée (ancienne sauvegarde) ne la rejoue pas. */
+   elle se déplie (bruit de soie) au bouton « Carte », et seule, à la première entrée dans une tour (CARTE_ENTREE) : la page de la tour la montre (27-seuil.js), le Hub la lui demande (enter). Quittée en route : elle se rejoue.
+   Aux entrées suivantes, tour déjà commencée comprise : la même, chemin déjà tracé, dépliage plus court. */
 let carteVue=null;
 const atteinte=()=>{const st=states();let z=1;for(let n=2;n<=LB.carte.MAX;n++)if(st[n]==='play'||st[n]==='done')z=n;return z};
 const lu=k=>LB.store.get(k,'0')==='1';
 const sansCarte=()=>!HUB_CARTE||!!window.LB_SANS_CARTE;   /* LB_SANS_CARTE : les tests du Hub, la carte a le sien (tests/carte.js) */
 /* CARTE_ENTREE : 'tour' = à la première entrée dans CHAQUE tour (le chemin jusqu'à elle) ; 'jeu' = une seule fois, à la première tour */
-const CARTE_ENTREE='tour',CARTE_VUE=n=>'lb-ch'+n+'-carte-vue';
+const CARTE_ENTREE='tour',CARTE_VUE=LB.SEUIL_T.vue;
 const dejaCommence=n=>lu('lb-ch'+n+'-intro')||(n===1&&(lu('eb-intro')||lu('lb-ch1-carte')));
 function carteAVoir(n){if(sansCarte()||n>LB.carte.MAX)return false;if(CARTE_ENTREE==='jeu'){for(let z=1;z<=LB.carte.MAX;z++)if(lu(CARTE_VUE(z)))return false;return n===1&&!dejaCommence(1)}
   return !lu(CARTE_VUE(n))&&!dejaCommence(n)}
 function carteSeptieme(){chime(7,0)}   /* la VII sort des nuages : sa cloche, la carte se rouvre au bouton ou à la première entrée */
 function carte(){if(carteVue||leaving)return;close(false);settings(false);tuto(false);feats(false);fins(false,true);montreCarte({n:atteinte()})}
 function montreCarte(o){if(LB.feats&&LB.feats.carte)LB.feats.carte(o.n);try{history.pushState({carte:1},'')}catch(e){}
-  carteVue=LB.carte.ouvre({...o,sept:o.n===7?HB.carte7():null,racine:'',onFerme(){carteVue=null;try{if(history.state&&history.state.carte)history.back()}catch(e){}try{(o.arrivee?tw[home()]:$('mapBtn')).focus({preventScroll:true})}catch(e){}}})}
-addEventListener('popstate',()=>{if(carteVue)carteVue.joue?carteVue.passe():carteVue.ferme()});
+  carteVue=LB.carte.ouvre({...o,sept:o.n===7?HB.carte7():null,racine:'',onFerme(){carteVue=null;try{if(history.state&&history.state.carte)history.back()}catch(e){}try{$('mapBtn').focus({preventScroll:true})}catch(e){}}})}
+addEventListener('popstate',()=>{if(carteVue)carteVue.ferme()});
 /* ---------- textes ---------- */
 LB.lang.change.push(()=>lang());
 function lang(){document.documentElement.lang=LB.lang.cur;

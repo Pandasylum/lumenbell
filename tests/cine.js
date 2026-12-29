@@ -53,7 +53,8 @@ async function state(pg,ch){return pg.evaluate(k=>({cine:!document.getElementByI
  card:!document.getElementById('ov').hidden||!document.getElementById('skip')?.hidden&&!!document.getElementById('skip')||document.getElementById('menu').hidden&&document.getElementById('cine').hidden,   // Chapitre II : la cinematique d'entree de la phase I (obligatoire la premiere fois, sans bouton Passer) tient lieu de carte
  menu:!document.getElementById('menu').hidden}),KEY[ch])}
 async function startNormal(pg,ch){
- await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(400)}
+ await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');
+ /* le film part quand ses décors sont prêts, le menu restant affiché */await pg.waitForFunction(()=>document.getElementById('menu').hidden||!document.getElementById('cine').hidden,null,{timeout:20000});await pg.waitForTimeout(400)}
 const CARD={};
 (async()=>{const b=await launch();
  // 1. passage et drapeau, dist publies
