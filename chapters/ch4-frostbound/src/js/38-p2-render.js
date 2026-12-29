@@ -120,7 +120,7 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   if(bris>=0)corps(c,g=>SCN4.eclaire(g,z=>SE4.FIN2.dessine(z,bris,T)));
   else if(ent)SCN4.eclaire(c,z=>SE4.ENT2.dessine(z,t1,T));
   else{for(const s of G.sc)SO4.gelLame(st,s,heureP2(s));corps(c,g=>SCN4.eclaire(g,z=>{SE4.drape(z,st,T,G.bl);SE4.armure(z,st,G.bl,true)}));SE4.effets(c);
-    if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
+    if(nuit>0){SE4.nocturne(c,st,G.bl,.72*nuit);if(st.gl>0){/* dans le noir, la glace garde son éclat : c'est elle qui annonce le coup */c.save();c.globalAlpha*=nuit;c.translate(...SE4.poing(st));c.rotate(st.A);SE4.glaceLame(c,st.A,st.gl);c.restore()}}
     SO4.pointeLame(c,st)}
   GC4.sol(c,0,z=>SE4.PL4.vole(z,G.bl,T-G.tS,T-G.tB));if(CF4.est('forge'))GC4.sol(c,1,z=>CF4.tole.vole(z,CF4.u));if(CF4.est('sent2'))CF4.sent2.derriere(c,CF4.u);
   for(const s of G.sc)chocsP2(c,s,heureP2(s),true);
