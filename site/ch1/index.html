@@ -3077,16 +3077,17 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||E.ton,el=o.el||E.el(
   for(const s of [-1,1])for(let i=0;i<4;i++){const a=T0+.1+i*.3;if(a>T1)break;bouffee(c,HX+s*(R+26),HY+8,t-a,70,34,181+i*2+s,{vx:s<0?-150:-10,dur:.6,n:9,g:10})}c.restore()}
 return{JET,souffle,pied,corps}};
 return{bande,voiles,sur}})();
-LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e'};   
+LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e',calme:[4,24,.9],images:3};   
 LB.seuil=(()=>{
   const T=LB.SEUIL_T;let la=null,box=null,sc=null,intro=null,carte=null,parti=false;
   const tient=()=>{if(la===null){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}la=!!q&&q.get('from')===LB.HUB.from&&!q.get('fin')&&!!document.getElementById('menu');
     if(la){box=document.createElement('div');box.id='seuil';box.setAttribute('aria-hidden','true');box.style.cssText='position:fixed;inset:0;z-index:129;background:'+T.fond;document.body.appendChild(box)}}return la};
   const clef=e=>{if(!la||!/^(Enter|Escape| |Arrow.*|Tab)$/.test(e.key))return;e.stopImmediatePropagation();e.preventDefault();if(e.type==='keydown'&&!e.repeat&&carte&&/^(Enter|Escape| )$/.test(e.key))carte.passe()};
   function leve(doux){if(!la)return;la=false;removeEventListener('keydown',clef,true);removeEventListener('keyup',clef,true);if(sc)sc.part();box.remove();box=null;if(!doux)LB.fx.arrive()}
-  function prepare(tout,fin){const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
+  function calme(fin){let n=0,p=0,t0=0;const f=t=>{if(!t0)t0=t;n=p&&t-p<T.calme[1]?n+1:0;p=t;n>=T.calme[0]||t-t0>T.calme[2]*1000?fin():requestAnimationFrame(f)};requestAnimationFrame(f)}
+  function prepare(tout,pret){const fin=()=>{if(!tout)LB.prep.arrete();calme(pret)};const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
     const film=()=>{if(!intro||intro.seen()||LB.lowMem)return fin();intro.prepare(LB.PREP_T.presse,tout);LB.prep.finit(fin,T.patience[+tout])};
-    image(()=>{try{if(sc)sc.batir()}finally{image(()=>{try{if(sc)sc.peint()}finally{image(film)}})}})}
+    image(()=>{try{if(sc)sc.batir()}finally{const t=performance.now(),peint=()=>image(()=>{if(sc&&!sc.pret()&&performance.now()-t<T.images*1000)return peint();try{if(sc)sc.peint()}finally{image(film)}});peint()}})}
   function deplie(d){const s=document.createElement('script'),sans=()=>prepare(false,()=>leve());s.src='../carte-vue.js';s.onerror=()=>{s.remove();sans()};
     s.onload=()=>{s.remove();const f=window.LB_CARTE_VUE;delete window.LB_CARTE_VUE;if(!f)return sans();f(LB);
       if(LB.feats&&LB.feats.carte)LB.feats.carte(d.n);
@@ -5453,7 +5454,7 @@ LB.menuScene=(id,faire)=>{
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);addEventListener('resize',()=>{if(ouvert)marche()});
   LB.cine.guette(maj);
-  LB.seuil.scene({batir:prepare,peint(){for(let i=0;i<T.bandes;i++)image(T.fixe+i*.03,false);cx.getImageData(0,0,1,1)},part:maj});maj();return{}};
+  LB.seuil.scene({batir:prepare,pret:()=>!scene.pret||scene.pret(),peint(){for(let i=0;i<T.bandes;i++)image(T.fixe+i*.03,false);cx.getImageData(0,0,1,1)},part:maj});maj();return{}};
 LB.CHARTE_T={appui:.07,roue:.35,titre:9,mot:.5,motPas:.07,   
   tx:'260px 84px',tp:'420px 260px',                             
   lettre:{pas:.06,monte:.45,eclat:[.2,.3,1.1],nuit:'#090a12',ombre:.045,halo:.16},   

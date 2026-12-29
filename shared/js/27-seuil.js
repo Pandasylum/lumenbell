@@ -1,10 +1,11 @@
 /* ---------- LB.seuil : l'entrée dans une tour depuis le Hub (Kevin, 29 déc. 2026 ; docs/decisions/2026-12-29-rythme-cines.md) ----------
    La page s'ouvre sur un fond fixe ; rien d'animé ne tourne dessous. La scène du menu et l'intro (si elle n'a pas été vue) s'y préparent, puis le menu paraît, déjà peint.
    À la première entrée dans une tour, la carte des Flèches (LB.carte, le même code qu'au Hub, pris dans carte-vue.js) se déplie par-dessus : le travail attend qu'elle soit immobile,
-   et elle reste tant qu'il n'est pas fini. Un appui l'amène tout de suite à sa fin. Sans carte : le menu et le début de l'intro seulement, la suite se prépare pendant le film.
+   et elle reste tant qu'il n'est pas fini. Un appui l'amène tout de suite à sa fin. Sans carte : le menu et le début de l'intro seulement, la suite se prépare pendant le film, jamais sous le menu.
    - Le Hub laisse la carte due dans sessionStorage (LB.SEUIL_T.cle) : {n, sept}. Page ouverte sans le Hub : pas de seuil, le menu tout de suite.
-   - tient() : vrai tant que le seuil est là ; scene({batir, peint, part}) : la scène du menu (34-menu-scene.js) ; film(f) : l'intro (24-cine.js) ; ouvre(n) : appelé par LB.menu.mount. */
-LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e'};   /* patience : attente la plus longue de l'intro (s), sans carte puis sous la carte */
+   images : attente la plus longue des images peintes du menu (s).
+   - tient() : vrai tant que le seuil est là ; scene({batir, pret, peint, part}) : la scène du menu (34-menu-scene.js) ; film(f) : l'intro (24-cine.js) ; ouvre(n) : appelé par LB.menu.mount. */
+LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e',calme:[4,24,.9],images:3};   /* patience : attente la plus longue de l'intro (s), sans carte puis sous la carte */
 LB.seuil=(()=>{
   const T=LB.SEUIL_T;let la=null,box=null,sc=null,intro=null,carte=null,parti=false;
   const tient=()=>{if(la===null){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}la=!!q&&q.get('from')===LB.HUB.from&&!q.get('fin')&&!!document.getElementById('menu');
@@ -13,9 +14,11 @@ LB.seuil=(()=>{
   const clef=e=>{if(!la||!/^(Enter|Escape| |Arrow.*|Tab)$/.test(e.key))return;e.stopImmediatePropagation();e.preventDefault();if(e.type==='keydown'&&!e.repeat&&carte&&/^(Enter|Escape| )$/.test(e.key))carte.passe()};
   function leve(doux){if(!la)return;la=false;removeEventListener('keydown',clef,true);removeEventListener('keyup',clef,true);if(sc)sc.part();box.remove();box=null;if(!doux)LB.fx.arrive()}
   /* une étape par image : l'écran répond entre deux */
-  function prepare(tout,fin){const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
+  /* le menu ne paraît qu'une fois la page calme : T.calme[0] images de suite de moins de T.calme[1] ms, T.calme[2] s au plus */
+  function calme(fin){let n=0,p=0,t0=0;const f=t=>{if(!t0)t0=t;n=p&&t-p<T.calme[1]?n+1:0;p=t;n>=T.calme[0]||t-t0>T.calme[2]*1000?fin():requestAnimationFrame(f)};requestAnimationFrame(f)}
+  function prepare(tout,pret){const fin=()=>{if(!tout)LB.prep.arrete();calme(pret)};const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
     const film=()=>{if(!intro||intro.seen()||LB.lowMem)return fin();intro.prepare(LB.PREP_T.presse,tout);LB.prep.finit(fin,T.patience[+tout])};
-    image(()=>{try{if(sc)sc.batir()}finally{image(()=>{try{if(sc)sc.peint()}finally{image(film)}})}})}
+    image(()=>{try{if(sc)sc.batir()}finally{const t=performance.now(),peint=()=>image(()=>{if(sc&&!sc.pret()&&performance.now()-t<T.images*1000)return peint();try{if(sc)sc.peint()}finally{image(film)}});peint()}})}
   function deplie(d){const s=document.createElement('script'),sans=()=>prepare(false,()=>leve());s.src='../carte-vue.js';s.onerror=()=>{s.remove();sans()};
     s.onload=()=>{s.remove();const f=window.LB_CARTE_VUE;delete window.LB_CARTE_VUE;if(!f)return sans();f(LB);
       if(LB.feats&&LB.feats.carte)LB.feats.carte(d.n);
