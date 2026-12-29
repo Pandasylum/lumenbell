@@ -3675,20 +3675,20 @@ LB.cue=(()=>{
 
 LB.SETTINGS_T=[
   {id:'langue',type:'choice',label:['Language','Langue'],opts:LB.LANGS.map(l=>[l,l.toUpperCase(),l.toUpperCase()]),get:()=>LB.lang.cur,set:l=>LB.lang.set(l)},
+  {id:'acc',type:'page',label:['Accessibility','Accessibilité']},
   {id:'gen',type:'slider',label:['Master volume','Volume général'],get:()=>LB.audio.genV,set:v=>LB.audio.setMasterLevel(v)},
   {id:'mus',type:'slider',label:['Music','Musique'],get:()=>LB.audio.musV,set:v=>LB.audio.setMusicLevel(v)},
   {id:'snd',type:'slider',label:['Sound effects','Bruitages'],get:()=>LB.audio.sndV,set:v=>LB.audio.setSoundLevel(v)},
   {id:'bg',type:'toggle',label:['Play sound in background','Son hors de la fenêtre'],get:()=>LB.access.get('bg'),set:v=>LB.access.set('bg',v)},
   {id:'ecran',type:'liste',label:['Display','Affichage'],get opts(){return LB.affichage.MODES},get:()=>LB.affichage.get(),set:v=>LB.affichage.set(v),change:f=>LB.affichage.change(f),utile:()=>LB.affichage.utile()},   
   {id:'touches',type:'touches',utile:()=>LB.touches.utile()},   
-  {id:'acc',type:'page',label:['Accessibility','Accessibilité']},
   {id:'help',page:'acc',type:'toggle',label:['Visual cues','Aide visuelle'],get:()=>LB.help.on(),set:v=>LB.help.set(v),off:()=>LB.help.locked()},
   ...[['shake','Screen shake',"Secousses de l'écran"],['flash','Reduce flashes','Éclairs réduits'],['deux','Hold with two taps','Tenir en deux appuis'],['dalton','Color-blind mode','Mode daltonien']]
     .map(([k,en,fr])=>({id:k,page:'acc',type:'toggle',label:[en,fr],get:()=>LB.access.get(k),set:v=>LB.access.set(k,v)}))
 ];
 LB.settingsPage={
-  monte(row,box){row.innerHTML='<span></span><div class="hsopts"><button type="button">›</button></div>';row.querySelector('button').addEventListener('click',()=>{box.classList.add('acc');box.dispatchEvent(new CustomEvent('lbpage'))})},
-  sync(row,S){row.firstChild.textContent=LB._(S.label[0],S.label[1]);row.querySelector('button').setAttribute('aria-label',LB._(S.label[0],S.label[1]))},
+  monte(row,box){row.innerHTML='<span></span><div class="hsopts"><button type="button"></button></div>';row.querySelector('button').addEventListener('click',()=>{box.classList.add('acc');box.dispatchEvent(new CustomEvent('lbpage'))})},
+  sync(row,S){row.firstChild.textContent=LB._(S.label[0],S.label[1]);row.querySelector('button').textContent=LB._('Open','Ouvrir');row.querySelector('button').setAttribute('aria-label',LB._(S.label[0],S.label[1]))},
   titre(box,principal){return box.classList.contains('acc')?LB._('Accessibility','Accessibilité'):principal},
   retour(box){if(!box.classList.contains('acc'))return false;box.classList.remove('acc');box.dispatchEvent(new CustomEvent('lbpage'));const b=box.querySelector('.hsrow[data-id=acc] button');if(b)b.focus({preventScroll:true});return true}
 };
