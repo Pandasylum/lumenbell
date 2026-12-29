@@ -122,7 +122,7 @@ const pommeau=c=>{const O=K4.OR,n=POM.length,pan=(x,y)=>{let b=1e9,k=0;for(let i
 /* grande épée : gouttière, tranchant de gel, garde tombante, pommeau en lanterne */
 const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=v=>T('acier',v);
   poly(c,[[10,-12],[196,-9],[SW_L,0],[196,9],[10,12]],A(.3));poly(c,[[10,-12],[196,-9],[SW_L,0],[10,0]],A(.78));poly(c,[[10,-4],[176,-3],[186,0],[10,0]],A(.36));poly(c,[[10,0],[186,0],[176,3],[10,4]],A(.58));poly(c,[[196,-9],[SW_L,0],[186,0]],A(.96));poly(c,[[196,9],[SW_L,0],[186,0]],A(.44));B(c,PP([[10,-12],[196,-9],[SW_L,0],[196,9],[10,12]]),[10,-12,230,24],34,A(1).replace(',1)',',.3)'),81,0,26,1.4);
-  brise(c,[[12,-11.6],[196,-8.8],[SW_L,0]],'#fbfff6',1.5);
+  brise(c,[[12,-11.6],[196,-8.8],[SW_L,0]],A(.9),1.2);
   /* croûte de gel sur le tranchant */
   for(const [x,l,h,v] of [[40,34,7,.9],[86,26,5,.8],[122,40,8,.94],[166,24,5,.86]]){poly(c,[[x,-11],[x+l*.3,-11-h],[x+l*.55,-9.6-h*.5],[x+l,-9.5],[x+l*.5,-6]],T('glace',v));poly(c,[[x+l*.3,-11-h],[x+l*.55,-9.6-h*.5],[x+l*.5,-6]],T('glace',v-.34))}for(const [x,l] of [[58,13],[104,18],[148,11],[182,15]])poly(c,[[x-4,10],[x+4,10],[x+1,10+l]],T('glace',.72));
   poly(c,[[-50,-5.4],[11,-5.4],[11,5.4],[-50,5.4]],T('bois',.12));for(let x=-48;x<8;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.5),2);brise(c,[[x,-5],[x+1.6,-1]],T('bois',.86),1.2)}
@@ -176,11 +176,11 @@ const autour=(c,P,a,f)=>{c.save();c.translate(P[0],P[1]);c.rotate(a);c.translate
 /* ---------- une pièce du harnois qui part et retombe
    [dessin (pivot en 0, 0), départ x, y, vitesse x, y, sol, angle de départ, angle posé, retard] ---------- */
 const vide=(c,x,y,rx,a0,a1)=>{c.fillStyle='#020817';c.beginPath();c.ellipse(x,y,rx,7,0,0,TAU);c.fill();c.strokeStyle=T('acier',.9,.7);c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,rx,7,0,a0,a1);c.stroke()};
-const haut=L=>c=>membre(c,(L==='pres'?PL4.proche(2):Q[L]).upper,UA+28,[-UA/2,0],0),bas=L=>c=>{membre(c,Q[L].fore,FA+30,[-FA/2,0],0);poing(c,Q[L],[FA/2+4,0],-Math.PI/2)},paul=(c,k,x)=>c.drawImage(Q[k],(k==='ep'?PB.x:PB.xl)-x,PB.y+252,PB.w,PB.h);
-const ARRACHE=[c=>paul(c,'ep',-70),-70,-252,250,-250,-15,0,1.2,0];   /* l'épaulière de la seconde blessure : elle vole derrière l'armure, vers la porte */
+const haut=L=>c=>membre(c,(L==='pres'?PL4.proche(2):Q[L]).upper,UA+28,[-UA/2,0],0),bas=L=>c=>{membre(c,Q[L].fore,FA+30,[-FA/2,0],0);poing(c,Q[L],[FA/2+4,0],-Math.PI/2)},paul=(c,k,x)=>c.drawImage(Q[k],(k==='epsol'?PB.x:PB.xl)-x,PB.y+252,PB.w,PB.h);
+const ARRACHE=[c=>paul(c,'epsol',-70),-70,-252,250,-250,-15,0,1.2,0];   /* l'épaulière de la seconde blessure : elle vole derrière l'armure, vers la porte */
 function piece(c,p,u){const G=1500,d=Math.max(0,u-p[8]),tl=(-p[4]+Math.sqrt(p[4]*p[4]+2*G*Math.max(1,p[5]-p[2])))/G,v=Math.min(d,tl),q=v/tl,r=d-tl,bo=r>0?-14*Math.abs(Math.sin(r*11))*Math.exp(-r*7):0;   /* posée : un petit rebond qui s'amortit */
   c.save();c.translate(SX+p[1]+p[3]*v+(r>0?p[3]*.12*(1-Math.exp(-r*5)):0),GY+p[2]+p[4]*v+.5*G*v*v+bo);c.rotate(lp(p[6],p[7],q*q*(3-2*q)));p[0](c);c.restore()}
-const arrachee=(c,u)=>piece(c,ARRACHE,u);
+const arrachee=(c,u)=>{PL4.ombreSol(c,SX+190,GY+5,110,cl((u-.5)/.3));piece(c,ARRACHE,u);PL4.poseTas(c,2,u)};
 /* ---------- silhouette : l'armure fondue dans la nuit ---------- */
 const SIL={w:700,h:520,ox:350,oy:500};
 function peint(x,st,bl,col){x.save();x.translate(SIL.ox-SX,SIL.oy-GY);armure(x,st,bl,false);x.restore();x.save();x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,SIL.w,SIL.h);x.restore()}

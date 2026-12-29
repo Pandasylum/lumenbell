@@ -69,7 +69,7 @@ const COUPE=-183,moitie=(c,i,bas)=>{const b=i.cadre,k=i.height/b[3],y0=bas?COUPE
 const cote=(s,k)=>[s*lp(.6,1,k),lp(.8,-.1,k)],leve=(S,H)=>ez(cl((S[1]-H[1]-4)/20));
 /* main trop loin : l'épaule avance un peu, le bras ne s'allonge jamais */
 const porte=(S,H)=>{const d=Math.hypot(H[0]-S[0],H[1]-S[1]),u=Math.max(0,Math.min(14,d-UA-FA+2))/(d||1);return[S[0]+(H[0]-S[0])*u,S[1]+(H[1]-S[1])*u]};
-/* l'armure en pièces : jambes, buste, bras ; bl : ses blessures (PL4) ; froid : le souffle qui coule du heaume, et le sillage de la lame */
+/* l'armure en pièces : jambes, buste, bras ; bl : ses blessures (PL4) ; froid : le sillage de la lame */
 function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=bas(st),{A,H}=st,ca=Math.cos(A),sa=Math.sin(A),Hl=[H[0]-ca*PRISE,H[1]-sa*PRISE],[hn,hl]=hanches(st),autourT=(O,D,r,f)=>{c.save();c.translate(...D);c.rotate(r);c.translate(-O[0],-O[1]);f();c.restore()},dans=f=>autourT(TAI,RB(TAI),st.r,f),jupe=f=>autourT(PEL,[PEL[0]+st.X,PEL[1]+st.Y],st.r*TAILLE,f),
   va=(a,b,k)=>k?[lp(a[0],b[0],k),lp(a[1],b[1],k)]:a,Hn=va(H,st.L,st.f),Hf=va(Hl,st.M,st.g),fN=cl(((st.f||0)-.12)/.3),fF=cl(((st.g||0)-.12)/.3),serre=(E,P,k)=>k?lerpA(A,Math.atan2(P[1]-E[1],P[0]-E[0])-Math.PI/2,k):A;
   P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([42,-156]),10,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>moitie(c,corps,1));dans(()=>moitie(c,corps,0));
@@ -86,9 +86,8 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   if(froid)sillages(c);
   /* L'épée passe devant les épaulières, les poings se referment dessus ; plantée, sa pointe disparaît dans la glace */
   c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A);c.drawImage(Q.epee,-SW.ox,-SW.oy,SW.w,SW.h);c.restore();poing(c,Q.loin,Hf,serre(el,Hf,fF),el);poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep);
-  if(bl>1)PL4.souffle(c,R([-44,-206]));calque(c,bl>1?'gel2':'gel');
+  calque(c,bl>1?'gel2':'gel');
   if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L){c.save();c.translate(H[0]+ca*k,0);calque(c,'tas');c.restore()}}
-  if(froid)for(let k=0;k<4;k++){const u=(gt*.28*(bl?1.6:1)+k/4)%1,g=c.globalAlpha;c.globalAlpha=g*.5*Math.sin(u*Math.PI);LB.fx.virgule(c,n[0]-32-u*26,n[1]-18+u*u*76,8+u*16,6+u*10,2+k,4.9+k,4,k%2?'#dff6f4':'#86cfe0');c.globalAlpha=g}
   c.restore()}
 /* sillage de la lame : croissants de givre entre deux instants, tirés du vrai geste, fondus vers l'arrière */
 const FAUCHE=['ras','taille','rtap','rsaut','leurre','estoc'];
@@ -97,6 +96,7 @@ function sillages(c){const s=scene();if(!s||s.k==='entree')return;const t=heureP
     if(da>.004||dl>.5){const z=(s,l)=>[s.H[0]+Math.cos(s.A)*l,s.H[1]+Math.sin(s.A)*l],w=1-k/(N+1),l0=236-90*w,A=z(p,236),B=z(e,236),C=z(e,l0+8),E=z(p,l0),h=[(p.H[0]+e.H[0])/2+Math.cos(m)*236/Math.cos(da/2),(p.H[1]+e.H[1])/2+Math.sin(m)*236/Math.cos(da/2)];c.fillStyle='rgba(206,238,246,'+.42*w*w+')';c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...h,...B);c.lineTo(...C);c.lineTo(...E);c.closePath();c.fill()}}p=e}}}
 /* ce que l'effort arrache : neige des épaules, glace des pieds qui craque, poudre sous la pointe replantée */
 function effets(c){for(const s of S.g.sc){if(s.k==='entree')continue;const t=heureP2(s),bris=(d,x,n,v,g)=>{if(d>=0&&d<1)SO4.eclats(c,SX+x,GY-8,d,{n,v,s:9,seed:g,sol:VY+8,vie:1})},nei=(d,w,g)=>{for(const x of [-74,46])G4.paquets(c,SX+x,GY-282,d-(x>0?.04:0),w,g+x)};
-  for(const b of s.b){const d=t-b.t+(b.k==='taille'?b.long||0:0);if(['estoc','ras','leurre','rtap','rsaut'].includes(b.k))nei(d-.02,40,300+b.n*3);if(b.k==='taille'){nei(d-.02,58,340);bris(d-.02,-60,9,180,341);bris(d-.02,40,7,150,342)}if(b.k==='onde')nei(d+P2T.onde-.02,54,350)}
+  for(const b of s.b){const d=t-b.t+(b.k==='taille'?b.long||0:0);if(['estoc','ras','leurre','rtap','rsaut'].includes(b.k))nei(d-.02,40,300+b.n*3);if(b.k==='taille'){nei(d-.02,58,340);bris(d-.02,-60,9,180,341);bris(d-.02,40,7,150,342)}if(b.k==='onde')nei(d+P2T.onde-.02,54,350);
+    /* la glace de la lame casse au coup : ses morceaux tombent de tout son long */const f=t-b.t;if((b.k==='taille'||b.k==='estoc')&&f>=0&&f<1){const e=val(s.K,b.t);for(const x of b.k==='taille'?[96,150,204]:[170,214])SO4.eclats(c,SX+e.H[0]+Math.cos(e.A)*x,GY+e.H[1]+Math.sin(e.A)*x,f,{n:7,v:110,s:6,seed:370+x%80,sol:VY+8,vie:.9})}}
   if(s.th!=null){const d=t-s.th;nei(d-.03,64,360);bris(d-.03,-58,14,260,361);bris(d-.06,46,10,220,362);if(s.c.k!=='talon'){G4.poudre(c,SX-38,GY-4,d-.56,40,16,363,1);bris(d-.56,-38,9,170,364)}}}}
 return{pose,cles,drape,armure,effets,REPOS:B.rest}})(),{armure,REPOS}=GE2;

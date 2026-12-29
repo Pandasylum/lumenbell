@@ -75,4 +75,5 @@ const L=()=>LU[cle];
 return{suis,cam(c){if(!cle)return false;const l=L(),[a,b]=LUX.secoue(ee,l.sec);c.translate(a,b);LUX.cadre(c,lp(1,l.Z(ee),p),lp(480,l.X(ee),p),lp(270,l.Y(ee),p),l.R(ee)*p);return true},
  dos(c){if(cle)L().dos(c,ee)},dev(c){if(cle)L().dev(c,ee)},lant(out){LU.e1.lant(out.map(o=>o&&o.lant))},
  /* x, y, s : pieds et taille d'un Frère (la zone à éclairer) ; sans eux, tout l'écran */
+ ombre:()=>cle?L().lum(ee).om*p:0,
  eclaire(c,f,x,y,s){if(!cle)return f(c);const l=L(),o=l.lum(ee,x,y);o.om*=p;o.re*=p;if(o.ch)o.ch[3]*=p;if(s)o.z=[x-190*s,y-330*s,x+190*s,y+60*s];return LUX.eclaire(c,f,o)}}})();
