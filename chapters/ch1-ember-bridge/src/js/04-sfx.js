@@ -27,8 +27,9 @@ const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6}
   /* durée du cri (s) : il s'éteint en fondu (constante fade) quand l'image a fini */
   dur:{'cri-entree':2.2,'cri-rage':1.5},touche:.9,fade:.12,
   /* cri de douleur (gros coups) : une seule voix, à sa vitesse, joué en entier. vol, m (poids borné) ; garde : un coup dans ces secondes ne le relance pas ;
-     relais : fondu quand un nouveau cri le remplace ; sort : fondu quand un sort du Colosse part (constantes de temps, s) */
-  pain:{vol:1.3,m:[.85,1.2],garde:2.5,relais:.15,sort:.2}};
+     relais : fondu quand un nouveau cri le remplace ;
+     sort : un sort qui part apres tant de secondes l'efface avec ce fondu ; avant, le cri continue sous lui (fondus : constantes de temps, s) */
+  pain:{vol:1.3,m:[.85,1.2],garde:2.5,relais:.15,sort:{apres:2.4,fondu:.25}}};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
 /* Chaque attaque a son geste (21 déc.) : plus d'enclume par défaut au lancement. [fichier, volume, vitesse] ; null = aucun son (le geste porte déjà le sien, ex. le cri). */
 const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:null,fire:['feu-preparation'],bomb:['feu-preparation'],
@@ -98,7 +99,7 @@ function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
-function sLaunch(kind){painStop(CRY.pain.sort);const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
+function sLaunch(kind){painSort();const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
 /* avance d'un sort en cours : le départ (une rage le retarde : a.pt part alors sous zéro), puis les temps du geste */
 function sortSon(a){
   const t3=a.pt!=null,t=t3?a.pt:a.t;if(t<0)return;
@@ -118,6 +119,7 @@ function whoosh(d,v,up){snd('grand-elan',clampM((v||.06)/.08,.5,1.2))}
 /* le cri de douleur en cours : {son, t : son départ (horloge audio)} */
 let PAIN=null;
 function painStop(f){if(PAIN&&!PAIN.son.ended)PAIN.son.stop(0,f);PAIN=null}
+function painSort(){const S=CRY.pain.sort;if(PAIN&&LB.audio.now()-PAIN.t>=S.apres)painStop(S.fondu)}
 /* d (durée de l'image) n'est plus lue : le cri vit ses 4 s ; v : force du coup */
 function painCry(d,v){
   const P=CRY.pain,t=LB.audio.now();
