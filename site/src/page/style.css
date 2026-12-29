@@ -93,6 +93,9 @@ html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="t
 .gear:hover,.gear[aria-expanded="true"]{color:var(--fg)}
 #hquit .hsbox{width:min(420px,100%);text-align:center}   /* « Quitter le jeu ? » (version PC) */
 #hquit h2{padding:0}
+#hreset .hrb{display:grid;gap:10px;padding:6px 0}
+#hreset p{margin:0 0 6px;text-align:center;font-family:var(--font-body);color:var(--muted)}
+#hreset .hshold{margin-top:0}
 #hquit .hqb{display:flex;justify-content:center;gap:14px;padding:4px 0}
 #hquit .btn{min-width:84px}
 html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
