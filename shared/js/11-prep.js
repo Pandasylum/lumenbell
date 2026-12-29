@@ -26,7 +26,7 @@ LB.prep=(()=>{
     if(LB.mem.screen()!==de){arrete();suite=null;return}
     if(!t0)t0=now;if(now-t0<T.attente*1000)return;
     fin=performance.now()+ms;n=0;
-    try{avance()}catch(e){if(e!==STOP){arrete();console.warn('prep',e)}}finally{fin=0}
+    try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf)part()}
   return{
     lance(ecran,taches,parImage){arrete();if(LB.lowMem)return;ms=parImage||T.ms;de=LB.mem.screen();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},

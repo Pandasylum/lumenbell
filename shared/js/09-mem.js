@@ -42,8 +42,8 @@ LB.mem=(()=>{
   /* calque de LB.cacheLayer : la recette (redraw) vit sur le calque, la liste ne le retient pas */
   function keep(c,redraw){if(typeof WeakRef!=='function')return;c.__re=redraw;if(cached.length>=512)cached=cached.filter(r=>{const e=r.deref();return e&&e.width});cached.push(new WeakRef(c))}
   function repair(){senFill();sets.forEach(s=>{if(s.built)free(s)});if(LB.da)LB.da.free();
-    const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){}}
-    for(const f of hooks)try{f()}catch(e){}}
+    const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){LB.journal.note(e)}}
+    for(const f of hooks)try{f()}catch(e){LB.journal.note(e)}}
   function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;
     if(++nLost>=2&&!LB.lowMem){try{localStorage.setItem('lb-lowmem','1')}catch(e){}}   /* 2 pertes : finesse tactile au prochain chargement (jamais en plein combat) */
     repair();return true}
