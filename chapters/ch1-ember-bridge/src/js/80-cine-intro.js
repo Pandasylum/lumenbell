@@ -194,7 +194,7 @@ const A5={sort:3.4,titre:4.4};
   /* calques de l'ombre du Colosse, créés à la demande */
   let OL=null,OS=null,OR=null;
 const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d)=>t>=a&&t<a+d?1-(t-a)/d:0;
- const secoue=(c,t,s)=>{if(!reduce&&s>0)c.translate(sin(t*83)*s*.6,cos(t*71)*s)};
+ const secoue=(c,t,s)=>{if(!reduce&&s>0&&LB.access.get('shake'))c.translate(sin(t*83)*s*.6,cos(t*71)*s)};
  /* grains de poussière et gravats qui sautent quand le sol tremble ; L : [instant, force] */
  function sautille(c,L,t,x0,x1,y,n,sd){const r=rnd(sd);for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),dy=r()*26,q=1.3+r()*2.4,o=.5+r(),a0=r()*3,k=r()>.5;let h=0,a=a0;for(const [t0,f] of L){const u=t-t0-.05*r();if(u<0||u>.6)continue;const v=(66*u*o-300*u*u)*f;if(v>h)h=v;a+=u*9*o}
    c.save();c.translate(x,y+dy-h);c.rotate(a);poly(c,[[-q,q*.6],[-q*.6,-q*.7],[q*.5,-q*.8],[q,q*.5]],k?'#3a2440':'#6a4660');c.restore()}}
