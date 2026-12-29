@@ -1,5 +1,6 @@
 // Demo gratuite (itch.io) : la construit (LB_DEMO=1, build/demo.py contrôle qu'aucun chapitre exclu n'y est), puis ouvre le hub et les deux chapitres,
-// vérifie le zip (limites itch.io : 1000 fichiers, chemins de 240 caractères au plus, index.html à la racine) et mène la phase I du II jusqu'à l'écran « Acheter le jeu ».
+// vérifie le zip (limites itch.io : 1000 fichiers, chemins de 240 caractères au plus, index.html à la racine), fait jouer les robots des tests : le Chapitre I en entier
+// (3 phases) et la phase I du II jusqu'à l'écran « Acheter le jeu », sans rien forcer ; puis ouvre Hub, C1, C2 en FR et EN, sur PC et sur téléphone.
 // Usage : node tests/demo.js   (depuis la racine du dépôt ; écrit dans build/out/demo/, site/ n'est pas touché)
 const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'),launch=require('./launch');
 const R=path.resolve(__dirname,'..'),S=path.join(R,'build/out/demo/site'),errs=[];
@@ -13,9 +14,24 @@ if(zip.some(f=>/^ch[3-9]\//.test(f)||/nuit\.js|habitants|carte\.js/.test(f)))err
 {const t=fs.readFileSync(path.join(S,'ch2/index.html'),'utf8'),i=t.lastIndexOf('})();');
  if(i<0||!t.includes('function finDemo'))errs.push('ch2 : écran de fin absent');
  fs.writeFileSync(path.join(S,'ch2/test.html'),t.slice(0,i)+'window.__d={phaseCleared:()=>phaseCleared(),S:()=>S};\n'+t.slice(i))}
+// le Chapitre I de la demo avec les crochets du bot (ceux de build/build_test.py, qui fabrique la copie de test du jeu complet)
+execFileSync('python3',['build/build_test.py'],{cwd:R});
+{const T=fs.readFileSync(path.join(R,'build/out/test.html'),'utf8'),hook=T.slice(T.indexOf('function adv(dt)'),T.lastIndexOf('</script>')).trimEnd()+'\n';
+ const f=path.join(S,'ch1/index.html'),t=fs.readFileSync(f,'utf8'),tail='LB.loop.add(frame);\n})();';
+ if(t.split(tail).length!==2)errs.push('ch1 : fin du script introuvable');
+ fs.writeFileSync(path.join(S,'ch1/test.html'),t.replace(tail,()=>hook).replace("LB.cine.create({key:'intro',","LB.cine.create({key:'intro',testSeen:true,"))}
+try{execFileSync('node',['tests/ch1-bot.js','2','--check'],{cwd:R,env:{...process.env,CH1_TEST:path.join(S,'ch1/test.html')},stdio:'inherit'})}catch(e){errs.push('robot du Chapitre I : échec')}
+process.env.CH2_DIST=path.join(S,'ch2/index.html');
 (async()=>{
+ {const b=await launch(),bot=require('./ch2-bot'),{pg,errs:e2}=await bot.open(b);
+  for(const [dk,sigma] of [['normal',.04],['hard',.03]]){
+   await pg.reload();await pg.waitForTimeout(300);
+   const r=await bot.run(pg,{dk,sigma,seed:1000}),fin=await pg.evaluate(()=>!!window.__fin);
+   if(!fin||r.hits>2)errs.push(`robot du Chapitre II (${dk}) : ${r.res}, ${r.hits} coups, écran de fin ${fin?'atteint':'absent'}`);
+   console.log('robot C2',dk,r.res,'coups reçus',r.hits,'écran de fin',fin)}
+  errs.push(...e2);await b.close()}
  const b=await launch();
- for(const lang of ['fr','en'])for(const [nom,vp,mob] of [['pc',{width:1280,height:720},false],['tel',{width:844,height:390},true]]){
+ for(const [lang,nom,vp,mob] of [['fr','pc',{width:1280,height:720},false],['en','tel',{width:844,height:390},true]]){
   const ctx=await b.newContext({viewport:vp,isMobile:mob,hasTouch:mob}),p=await ctx.newPage(),tag=`${nom} ${lang} : `;
   p.on('pageerror',e=>errs.push(tag+e.message));
   const ext=[];p.on('request',r=>{const u=r.url();if(!/^(file|data|blob):/.test(u))ext.push(u)});
@@ -42,6 +58,6 @@ if(zip.some(f=>/^ch[3-9]\//.test(f)||/nuit\.js|habitants|carte\.js/.test(f)))err
   await ctx.close();
  }
  await b.close();
- fs.rmSync(path.join(S,'ch2/test.html'),{force:true});
+ for(const f of ['ch1/test.html','ch2/test.html'])fs.rmSync(path.join(S,f),{force:true});
  console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0);
 })().catch(e=>{console.log(e);process.exit(1)});

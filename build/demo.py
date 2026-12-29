@@ -123,6 +123,9 @@ def cut(s):
         body = ",".join(f"{k}:{v}" for k, (a, b, v) in zip(keys, entries) if not _out(a or b) and not (name == "CHF" and b == "2") and k not in ("'2:2'", "'2:3'"))
         removed.add(m.group(0))
         s = s[:m.start()] + "const %s={%s};\n" % (name, body) + s[m.end():]
+    s = re.sub(r"^const FIN_N=\{[^\n]*\};$", "const FIN_N={};", s, flags=re.M)   # noms des fins : aucun
+    s = re.sub(r"FIN7\.v===?'(?:partager|briser|porter)'", "false", s)   # les fins du dernier chapitre : le Hub de la demo n'en a aucune
+    s = re.sub(r"FIN7\.v!==?'(?:partager|briser|porter)'", "true", s)
     s = re.sub(r"[ \t]*//[^\n]*(?:septième|seventh)[^\n]*", "", s)   # commentaires qui nomment la tour du centre
     s = _drop(s, r"const DEF_TOURS=3,", "const DEF_TOURS=%d," % max(KEEP))
     # Tutoriel : les gestes qu'un chapitre absent ouvrirait ne sont plus proposes
