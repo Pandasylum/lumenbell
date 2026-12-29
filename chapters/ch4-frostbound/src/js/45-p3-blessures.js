@@ -8,7 +8,7 @@ const MUS=[[2,-40],[11,-21],[18,-13],[25,-16],[29,-26],[38,-31],[49,-30],[57,-25
   FIN=[[-.4,-.6],[.15,-.62],[.25,-.6],[.33,-.52],[.36,-.34],[.4,-.47],[.52,-.44],[.64,-.31],[.8,-.27],[1.3,-.24],[1.3,-1.5],[-.4,-1.5]],
   QUE=[[.3,-1.6],[.31,-.8],[.4,-.74],[.45,-.6],[.37,-.42],[.5,-.52],[.6,-.4],[.64,-.24],[.72,-.1],[.7,.5],[2,.5],[2,-1.6]];
 const dedans=(P,x,y)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])k=!k}return k};
-const creve=(x,y)=>dedans(CREVE,x,y-3)||dedans(CREVE,x,y+3);
+const creve=(x,y)=>dedans(CREVE,x,y-3)||dedans(CREVE,x,y+3)||dedans(CREVE,x-6,y);
 const bordM=MUS.slice(1,12),bordD=DOS.slice(1,9);
 /* côte effilée, large au pied, en pointe (ou cassée net) au bout */
 const cote=(c,P,w,net,col,m)=>{const A=[],Z=[];for(let i=0;i<=8;i++){const k=i/8,q=1-k,x=q*q*P[0][0]+2*q*k*P[1][0]+k*k*P[2][0],y=q*q*P[0][1]+2*q*k*P[1][1]+k*k*P[2][1],W=w*(net?1-.25*k:1-Math.pow(k,1.7))+(m||0)*(k<1?1:.4)*.5;A.push([x-W,y]);Z.push([x+W,y])}poly(c,[...A,...Z.reverse()],col)};
@@ -101,13 +101,14 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
   const Cn=Math.cos(th(.33)),pr=Cn>=0?1:-1;
   part(.95,'queue');nag(-pr);aileron();part(.77,'petites');
   /* le corps, de la queue vers la tête : la tranche, puis le flanc qu'on voit encore */
-  const bande=(xa,xb,off,k,dy)=>{const e=(xb[0]-xa[0])/(xb[1]-xa[1]);if(Math.abs(e)<.02)return;const X=(xa[1]+24)*ik,w=Math.min(im.width-X,(xb[1]-xa[1]+.9)*ik);c.save();c.transform(e,0,0,k,xa[0]+off,dy);c.drawImage(im,X,0,w,im.height,0,-140,w/ik,250);c.restore()};
+  /* dy2 : la hauteur au bord suivant ; chaque bande rejoint la voisine, sans marche */
+  const bande=(xa,xb,off,k,dy,dy2)=>{const e=(xb[0]-xa[0])/(xb[1]-xa[1]);if(Math.abs(e)<.02)return;const X=(xa[1]+24)*ik,w=Math.min(im.width-X,(xb[1]-xa[1]+.9)*ik);c.save();c.transform(e,((dy2==null?dy:dy2)-dy)/(xb[1]-xa[1]),0,k,xa[0]+off,dy);c.drawImage(im,X,0,w,im.height,0,-140,w/ik,250);c.restore()};
   const M=24;
   for(let i=M;i>0;i--){const ub=lp(.27,1,i/M),ua=lp(.27,1,(i-1)/M),um=(ua+ub)/2,a=th(um),C=Math.cos(a),s=Math.sin(a),z=at(zs,um),k=K(z),h=hw(um),w=h*.7,cote=C>=0?1:-1,ouv=bl.dos&&um>.48&&um<.71;
     if(um<.96&&s>.16){const y=yAt(um)*k+z*TOUR_T.plonge,ht=(ouv?.34:1)*h*k,rx=w*s*k;c.save();c.translate(px(um),y);{const H1=(h+h*.84)*k*75/70,y0=-h*k*75/70,f=Math.max(0,(-ht-y0)/H1),W0=Q.tr.width,H0=Q.tr.height;if(ouv)c.drawImage(Q.tr,0,H0*f,W0,H0*(1-f),-rx*60/56,y0+H1*f,rx*2*60/56,H1*(1-f));else c.drawImage(Q.tr,-rx*60/56,y0,rx*2*60/56,H1)}
       if(ouv){c.fillStyle=T('encre',.04);c.beginPath();c.ellipse(0,-ht,rx*.92,4,0,0,TAU);c.fill();if(A>0){c.fillStyle='rgba(200,238,236,'+.5*A+')';c.beginPath();c.ellipse(0,-ht,rx*.6,2.4,0,0,TAU);c.fill()}if(i%2)for(const q of [-1,1])BLW.cote(c,[[q*rx*.8,-ht+4],[q*rx*1.04,-h*k*.8],[q*rx*.66,-h*k*1.14]],2.6,0,T('os',.9),0)}
       c.restore()}
-    bande([px(ua),ua*SL],[px(ub),ub*SL],cote*w*.62*s*k,k,z*TOUR_T.plonge)}
+    {const bord=u=>[px(u)+cote*hw(u)*.434*Math.sin(th(u))*K(at(zs,u)),u*SL],haut=u=>at(zs,u)*TOUR_T.plonge;bande(bord(ua),bord(ub),0,k,haut(ua),haut(ub))}}
   if(Math.abs(Cn)<.72)nag(pr);tete();if(Math.abs(Cn)>=.72)nag(pr);
   if(bl.dos||bl.mus){const C=Math.cos(th(.5)),q=S01(Math.abs(C),.55,.4);if(q>0){c.save();c.globalAlpha=g0*q;c.translate(px(.5),py(.5,0));c.scale(C,1);c.translate(-.5*SL,0);BLW.suinte(c,t,Object.assign({},bl,{mus:0,nag:0,queue:0}),A,yAt,g0*q);c.restore()}}
   /* des feuillets arrachés suivent la queue */
@@ -151,7 +152,7 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
       {const z=P(44,-13,q);c.save();c.translate(z[0],z[1]);c.scale(vx*(q*C>=0&&ab>.2?pr:q*-1),1);c.scale(kf,kf);c.fillStyle='#020612';c.beginPath();c.ellipse(0,0,12.6,9.8,-.2,0,TAU);c.fill();c.strokeStyle=T('os',.95,.9);c.lineWidth=1.5;c.beginPath();c.ellipse(0,0,12.4,9.6,-.2,Math.PI*1.05,Math.PI*1.9);c.stroke();c.fillStyle='#f4fcf2';c.beginPath();c.arc(-1,0,2,0,TAU);c.fill();c.restore()}
       (A>0?BOSS_T.shark.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):BOSS_T.shark.eyes).forEach(([u,dy,r0],i)=>{const x=u*SL,h=lin(HAUT,x);if(bl.mus&&BLW.creve(x,dy))return;const z=P(x,Math.max(dy,h+5),q);c.save();c.translate(z[0],z[1]);c.scale(vx*pr,1);oeil4(c,0,0,r0*.86*(1+.3*A)*kf,-.5+i*.23,(.8+.2*A)*(S.eyesK==null?1:S.eyesK));c.restore()})}
     /* de profil, la peinture du flanc revient par-dessus */
-    const al=S01(ab,.86,.07);if(al>0){c.save();c.globalAlpha=g0*al;for(let i=0;i<16;i++){const xa=lp(-20,152,i/16),xb=lp(-20,152,(i+1)/16),y=lin(HAUT,xa)*.3,R=x=>{const f=S01(x,92,56),u=Math.max(0,x/SL),z=at(zs,u),zh=zj-(x-PV)*s,a2=th(u);return[lp(P(x,y,pr)[0],px(u)+pr*hw(u)*.434*Math.sin(a2)*K(z),f),lp(K(zh),K(z),f),lp(zh,z,f)*TOUR_T.plonge]},A1=R(xa),B1=R(xb);bande([A1[0],xa],[B1[0],xb],0,A1[1],A1[2])}c.restore()}
+    const al=S01(ab,.86,.07);if(al>0){c.save();c.globalAlpha=g0*al;for(let i=0;i<16;i++){const xa=lp(-20,152,i/16),xb=lp(-20,152,(i+1)/16),y=lin(HAUT,xa)*.3,R=x=>{const f=S01(x,92,56),u=Math.max(0,x/SL),z=at(zs,u),zh=zj-(x-PV)*s,a2=th(u);return[lp(P(x,y,pr)[0],px(u)+pr*hw(u)*.434*Math.sin(a2)*K(z),f),lp(K(zh),K(z),f),lp(zh,z,f)*TOUR_T.plonge]},A1=R(xa),B1=R(xb);bande([A1[0],xa],[B1[0],xb],0,(A1[1]+B1[1])/2,A1[2],B1[2])}c.restore()}
     crocs(pr)}
 }
 return{draw,angle,Q}})();
