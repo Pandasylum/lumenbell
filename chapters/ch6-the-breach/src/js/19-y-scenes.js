@@ -85,7 +85,7 @@ function planches(c,x,y,d,n,seed,k,libre){/* libre : aucune ne part vers la gauc
   c.save();c.globalAlpha*=1-cl((d-1.7)/.5);c.translate(X,Y);c.rotate(r);c.scale(s,s);c.scale(q,1);
   /* son épaisseur : le flanc sombre, puis la tranche claire du bois cassé */if(e){c.save();c.translate(e/q,Math.abs(e));tr6(c,A.P);c.fillStyle=T('corne',.1);c.fill();c.translate(-e*.5/q,-Math.abs(e)*.5);tr6(c,A.P);c.fillStyle=T('corne',.62);c.fill();c.restore()}
   c.drawImage(A.L,...A.L._b);if(s<.9){tr6(c,A.P);c.fillStyle=`rgba(120,86,184,${Math.min(.45,(.9-s)*.9)})`;c.fill()}c.restore()}}
-function init(n){Q.aV=bande('150,84,255','232,206,255','96,40,200');Q.aR=bande('206,96,214','255,206,240','120,40,170');Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);
+function init(n){morceaux6();/* la porte découpée d'avance : rien à peindre au moment où elle éclate */Q.aV=bande('150,84,255','232,206,255','96,40,200');Q.aR=bande('206,96,214','255,206,240','120,40,170');Q.an1=anneau(31,.44);Q.an2=anneau(57,.3);
   const lune=(R)=>LB.cacheLayer(400,400,c=>LB.vol.lune(c,200,200,R,['#fff4f4','#f0d6e4','#cba6cf','#8f6cab'],9),{jet:true,k:2});Q.lune=lune(150);Q.luneR=lune(172);
   if(n<3){F.q0=plein(c=>D6.porteFond(c,0),1);F.qn=plein(c=>{for(const [x,y,w,h,s,a,b,k] of [[-190,128,430,64,11,'196,146,186','92,70,134',.85],[150,92,360,52,13,'206,154,190','108,80,146',.85],[830,58,430,72,23,'118,92,164','62,48,110',.8]])LB.vol.nues(c,x,y,w,h,s,a,b,k,1)},1);F.q1=plein(c=>{D6.porteFond(c,1);D6.fondV(c)})}
   if(n===2){F.s0=plein(c=>D6.rempFond(c,0),1);F.s1=plein(c=>D6.rempFond(c,1));F.s2=plein(c=>D6.rempFond(c,2))}if(n>1)F.t1=plein(c=>D6.brFond(c,1));
