@@ -94,6 +94,7 @@ const SETTINGS_T=[
   /* pour les tests : efface les hauts faits seuls (cloches et compteurs de lb-feats) ; la progression, la langue et les réglages restent */
   {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()}
 ];
+{const i=SETTINGS_T.findIndex(S=>S.id==='journal');if(i>=0)SETTINGS_T.push(...SETTINGS_T.splice(i,1))}   // version d'essai : le journal reste tout en bas, sous les réinitialisations
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
    difficultés terminées et déblocages, records, drapeaux « intro vue », tours fêtées. Gardées : langue (lb-lang), réglages (lb-snd,
    lb-mus, lb-genv, lb-help, lb-touches, lb-ecran) et leurs anciennes clés. keys : clés exactes ; prefix : début de clé. */

@@ -4,8 +4,8 @@ LB.ESSAI=true;
 LB.BUILD='';   /* empreinte du commit, posée par build/assemble.py : le journal la garde avec chaque erreur */
 LB.libre=()=>LB.store.get('lb-essai','1')==='1';
 LB.SETTINGS_T.unshift({id:'essai',type:'toggle',label:['Everything unlocked','Tout ouvert'],get:()=>LB.libre(),set:v=>{LB.store.set('lb-essai',v?'1':'0');LB.phases.maj()}});
-/* Journal d'erreurs (LB.journal, shared/js/04-journal.js) : « Voir » l'ouvre ; Copier, Vider, Fermer. */
-LB.SETTINGS_T.splice(1,0,{id:'journal',type:'choice',get label(){const n=LB.journal.liste().length;return["Error log ("+n+")","Journal d'erreurs ("+n+")"]},opts:[['voir','View','Voir']],get:()=>'',set:()=>{
+/* Journal d'erreurs (LB.journal, shared/js/04-journal.js), tout en bas des réglages (Kevin, 29 déc.) : « Voir » l'ouvre ; Copier, Vider, Fermer. */
+LB.SETTINGS_T.push({id:'journal',type:'choice',get label(){const n=LB.journal.liste().length;return["Error log ("+n+")","Journal d'erreurs ("+n+")"]},opts:[['voir','View','Voir']],get:()=>'',set:()=>{
   const L=LB._,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},fond=el('div','hset'),boite=el('div','hsbox'),zone=el('textarea'),rang=el('div','hsopts');
   fond.id='lbJournal';fond.style.cssText='position:fixed;inset:0;z-index:99';fond.setAttribute('role','dialog');fond.setAttribute('aria-modal','true');
   const montre=()=>{zone.value=LB.journal.texte()||L('No errors.','Aucune erreur.')};
