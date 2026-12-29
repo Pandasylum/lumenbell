@@ -18,3 +18,4 @@ Planche validée : `docs/planches/carte-monde.html` (dessin, soie, nœud, broder
 
 Traversée (Kevin, 28 déc.) : le trajet II s'arrête à Cuan, où commence le chapitre. Cuan → Flèche Lanv apparaît déjà cousu quand la carte s'ouvre pour la tour III, et reste ensuite.
 Trajet III (Kevin, 28 déc.) : il s'arrête à Suantry ; le IV repart de la Flèche Karow.
+- 29 déc. (Kevin) : le VI s'arrête à Vaka, sous Skarth ; une rivière légère d'Uminn à la mer près de Cuan ; le village Golau devient le « Lac Golau » / « Lake Golau ».

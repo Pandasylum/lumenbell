@@ -5,14 +5,14 @@ const path=require('path'),fs=require('fs'),crypto=require('crypto');const {chro
 const SITE=path.resolve(__dirname,'..','site'),url=r=>'file://'+path.join(SITE,r);
 const errs=[],veut=(ok,quoi)=>{if(!ok)errs.push(quoi)};
 /* ---------- secrets ---------- */
-const FOND='4705b45600a101e967dda60ac4306c0a430f240413fa4a3d01daf163f9f2e526';   // soie peinte (Kevin, 28 déc. : « Ça rend bien » ; puis « Décaler Suantry un peu sur la gauche en dessous tout simplement », « Remonter légèrement la citadelle pour aérer un peu ? », « Bouger Fonn vers le haut », « la ville est sous Skarth vu qu’on la voit dans la cinématique », « Suantry pourrait être légèrement remonté ») : la changer demande son accord
-const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Golau,Gevail,Distaw,Lanv,Cuan,Argoll,Karow,Suantry,Uminn,Hrim,Fonn,Folsk,Trygd,Auden,Naust,Skarth,Vaka,Reyk';
+const FOND='0dc7cb1bb40663525798d0560a7f493d9735118aa83821c041a005c16dfa2f3e';   // soie peinte (Kevin, 28 déc. : « Ça rend bien » ; puis « Décaler Suantry un peu sur la gauche en dessous tout simplement », « Remonter légèrement la citadelle pour aérer un peu ? », « Bouger Fonn vers le haut », « la ville est sous Skarth vu qu’on la voit dans la cinématique », « Suantry pourrait être légèrement remonté », « Vaka, le nom dessous, la ville juste sous le nom Sarthe », « Il en faudrait une ou deux légère oui », « Une comme toi et un petit lac », « A la place de Golau un lac je dirais ») : la changer demande son accord
+const NOMS='Marvorin,Aelwid,Deffro,Kroazen,Lac Golau,Gevail,Distaw,Lanv,Cuan,Argoll,Karow,Suantry,Uminn,Hrim,Fonn,Folsk,Trygd,Auden,Naust,Skarth,Vaka,Reyk';
 {const w={};new Function('window',fs.readFileSync(path.join(SITE,'carte.js'),'utf8'))(w);const C=w.LB_CARTE;
  veut(Object.keys(C).join()==='fond,brume,data','carte.js : clés');
  veut(crypto.createHash('sha256').update(Buffer.from(C.fond.split(',')[1],'base64')).digest('hex')===FOND,'carte.js : image différente de la validée');
  veut(Object.keys(C.brume).join()==='1,2,3,4,5,6'&&Object.keys(C.data.legs).join()==='1,2,3,4,5,6','carte.js : pas six zones');
  /* la traversée Cuan → Flèche Lanv : hors du trajet II, elle vient après le chapitre */
- {const fin=L=>L[L.length-1].slice(-1)[0],a=fin(C.data.legs[2]),b=C.data.suite[2][0];veut(Math.hypot(a[0]-668,a[1]-970)<1&&Math.hypot(b.slice(-1)[0][0]-C.data.legs[3][0][0][0],b.slice(-1)[0][1]-C.data.legs[3][0][0][1])<40,'trajet II : à Cuan, puis la traversée jusqu\'au phare')}
+ {const fin=L=>L[L.length-1].slice(-1)[0],a=fin(C.data.legs[2]),b=C.data.suite[2][0];veut(Math.hypot(a[0]-690,a[1]-946)<1&&Math.hypot(b.slice(-1)[0][0]-C.data.legs[3][0][0][0],b.slice(-1)[0][1]-C.data.legs[3][0][0][1])<40,'trajet II : à Cuan, puis la traversée jusqu\'au phare')}
  veut(C.data.noms.map(n=>[].concat(n[1])[0].replace('Flèche ','')).join()===NOMS,'carte.js : liste des noms');}
 (async()=>{
  const br=await chromium.launch({args:['--no-sandbox','--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});
