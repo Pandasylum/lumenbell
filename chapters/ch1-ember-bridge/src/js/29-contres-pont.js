@@ -94,7 +94,7 @@ const bras=(()=>{const{choc:C,mur:D}=T.bras,Q_=[624,199],XA=252,XB=406,E={pas:{a
   cles:[[0,20,-104,-1.4,.0,.3,1,120],[.3,8,-92,-2.0,-.16,.9,2,104],[.58,-10,-70,-3.5,-.06,1,3,98],[.7,0,-66,-4.1,.12,1.2,3,112],[D,44,-64,-5.75,.4,2.2,-6,158,1],[C,46,-104,-6.7,.16,2,-4,172,1],[1.28,36,-116,-7.5,-.06,1,2,170],[1.7,30,-110,-7.68,0,.5,1.4,166],[9,22,-104,-7.7,0,.3,1,164]]};
  const POSE=piste([[0,{lean:0,tete:0,plie:0,dx:0,dy:0,rot:0,nn:[0,0],ff:[0,0]}],[C-.1,{lean:-.02,tete:.1,plie:.15,dx:3}],[C-.01,{lean:.01,tete:.12,plie:.2,dx:5}],[C+.07,{lean:.24,tete:.66,plie:0,dx:20,dy:-7,rot:.04,nn:[44,-74],ff:[22,-70]},'o'],[C+.42,{lean:.2,tete:.5,plie:.3,dx:54,dy:0,rot:.03,nn:[50,-70],ff:[26,-66]},'o'],[1.9,{lean:-.14,tete:-.2,plie:.8,dx:50,dy:2,rot:0,nn:[2,14],ff:[8,16]}],[2.5,{lean:-.12,tete:-.14,plie:.6,dx:40,dy:1,nn:[-4,12],ff:[8,12]}],[3.3,{lean:0,tete:0,plie:0,dx:0,dy:0,nn:[0,0],ff:[0,0]}]]);
 /* les gros morceaux retombent sur les dalles et y restent */
- const VX=[-190,-120,-260,60,-70,-330,130,-20],SOL=[4,12,9,16,18,14,8,22],LB_=[44,30,36,26,34,24,30,22],HB=[24,18,20,16,18,15,18,14],RB=[.06,-.12,.1,-.05,.16,-.1,.08,.02];
+ /* aucun bloc entre 515 et 630 : la dalle dressée de la rage 2 y est, les pierres passeraient au travers */const VX=[-190,-155,-260,-312,-163,-330,130,50],SOL=[4,12,9,16,18,14,8,22],LB_=[44,30,36,26,34,24,30,22],HB=[24,18,20,16,18,15,18,14],RB=[.06,-.12,.1,-.05,.16,-.1,.08,.02];
  const morceaux=(c,v,trou)=>{for(const i of[0,2,6,1,3,5,4,7])/* du fond vers nous */tombe(c,i,Q_[0]-20,Q_[1],VX[i],-60-190*HZ(i,31),Y+SOL[i],LB_[i],HB[i],RB[i],v,trou)};
  return{E,C:[C],
   corps(R,u){const p=POSE(u);R.lean=p.lean;R.tete=p.tete;R.plie=p.plie;R.dx=p.dx;R.nn=p.nn.slice();R.ff=p.ff.slice();R.dN=0;R.flash=0;R.eteint=.6*w(u,C,C+.1)*(1-w(u,2.2,3.2));R.fissure=Math.max(0,1-Math.abs(u-C-.2)/.5);return p},
@@ -139,7 +139,7 @@ const levier=(()=>{const{bascule:C,choc:F}=T.levier,PV=[572,Y+6],GA=128,DR=212,A
    for(let i=0;i<16;i++)LB.pierre.gravat(c,u,PV[0]-GA+u()*(GA+DR-10),Y+24+9*u(),1.6+2.6*u(),SOL_);
    for(let i=0;i<9;i++){const x=PV[0]-140+HZ(i,4)*330;trait(c,[[x,Y+(i%2?28:-14)],[x+(HZ(i,5)-.5)*30,Y+(i%2?33:-20)],[x+(HZ(i,6)-.5)*60,Y+(i%2?38:-23)]],1.2,PV_[0])}},{k:2.5});c.drawImage(trou.e,PV[0]-150,Y-30,400,70)};
  const casse=78;
- const VX=[-130,60,-210,150,-60,210],SOL=[14,18,9,12,24,20],LL=[50,40,30,34,26,24],HL=[22,20,17,18,15,14],RL=[.06,-.12,.1,-.05,.16,-.1],BOUT=P3(DR-16,4,AM);
+ const VX=[-35,60,95,150,5,210],SOL=[14,18,9,12,24,20],LL=[50,40,30,34,26,24],HL=[22,20,17,18,15,14],RL=[.06,-.12,.1,-.05,.16,-.1],BOUT=P3(DR-16,4,AM);
  const morceaux=(c,f,trou)=>{for(const i of[2,3,0,1,5,4])tombe(c,i,BOUT[0]-10,BOUT[1],VX[i],-90-160*HZ(i,31),Y+SOL[i],LL[i],HL[i],RL[i],f,trou)};
  const dalle=(c,u)=>{c.save();c.beginPath();c.rect(-300,-400,1600,Y+427);c.clip();plaque(c,ang(u),-GA,u<F?DR:casse,1,1);c.restore()};
  return{E,C:[C],trou,
