@@ -2,7 +2,7 @@
 
 VALIDÉ par Kevin le 29 déc. 2026, 13 h 28 UTC : « Ok », en réponse à « Je valide tout le requin, avec ses déchirures et la nouvelle encre du dos ? » (planche des yeux jointe). Cela couvre les yeux, les déchirures et la nouvelle encre du dos.
 Huit images de référence de la phase III reprises avec cet accord : seul y change l'œil de la plume, la même pièce que l'aileron du requin.
-PAS ENCORE VALIDÉ : la lance des Frères, que cette question ne nommait pas ; l'image p1-lance attend ses mots.
+Lance des Frères VALIDÉE par Kevin le 29 déc. 2026, 13 h 31 UTC : option « Oui, je valide la lance » choisie sur la carte « Valider la lance des Frères de givre, tenue au poing ? ». Image p1-lance reprise avec cet accord.
 
 Demande de Kevin : « toujours une vraie déchirure », « Laisse l'oeil neuf pointer les défauts ensuite ».
 
