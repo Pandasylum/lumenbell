@@ -14,14 +14,16 @@ const ok=(c,m)=>{if(!c){errs.push(m);console.log('KO',m)}else console.log('ok',m
     await p.goto('file://'+copie(path.join(ROOT,'site',ch,'index.html'),ch+'-pause'));await sleep(400);await p.mouse.click(5,200);
     await p.evaluate(([l,ph])=>{window.__LB.audio.ensure();window.__dedans(l).neuf(ph,'normal')},[LIEN[ch],ch==='ch2'?2:CHAPITRES[ch].phases[0]]);await sleep(1500);
     const lis=()=>p.evaluate(()=>{const A=window.__LB.audio;return{etat:A.state,held:A.held,t:A.now(),carte:!document.getElementById('pause').hidden}});
+    /* attend que l'etat voulu soit atteint (6 s au plus) : sur un lot charge, 300 ms ne suffisent pas toujours */
+    const attend=async f=>{let l=await lis();for(let k=0;k<30&&!f(l);k++){await sleep(200);l=await lis()}return l};
     await p.keyboard.press('Escape');await sleep(500);const a=await lis();await sleep(1200);const z=await lis();
     ok(a.carte&&a.held&&a.etat==='suspended',ch+' : pause, contexte suspendu ('+a.etat+')');
     ok(z.t===a.t,ch+' : pause, l\'horloge du son n\'avance pas');
     ok(await p.evaluate(()=>{const A=window.__LB.audio;return A.loaded().every(n=>A.play(n)===null)}),ch+' : pause, aucun son neuf ne part');
-    await p.keyboard.press('Escape');await sleep(600);const r=await lis();
+    await p.keyboard.press('Escape');const r=await attend(l=>!l.carte&&!l.held&&l.etat==='running');
     ok(!r.carte&&!r.held&&r.etat==='running'&&r.t-z.t<1,ch+' : reprise au même endroit ('+(r.t-z.t).toFixed(2)+' s)');
     /* fermée sans passer par LB.pause.hide (le C1 le fait pour « Quitter ») */
-    await p.keyboard.press('Escape');await sleep(300);await p.evaluate(()=>{document.getElementById('pause').hidden=true});await sleep(300);const q=await lis();
+    await p.keyboard.press('Escape');await sleep(300);await p.evaluate(()=>{document.getElementById('pause').hidden=true});const q=await attend(l=>!l.held&&l.etat==='running');
     ok(!q.held&&q.etat==='running',ch+' : carte fermée par un autre chemin, le son revient');
     await ctx.close();
   }

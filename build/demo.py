@@ -16,10 +16,11 @@ BOUTIQUE = os.environ.get("LB_DEMO_BOUTIQUE", "")   # page ou l'on achete le jeu
 C2 = "ch2-silent-bells"
 C2_DIR = ROOT / "build/demo-c2"
 # morceaux du II qui ne servent qu'aux phases II et III ou a l'outro : retires en entier. Le reste est trie par coupe.mjs.
-C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!dessin)|49-(?!sur-dome)|51-(phare|fond)-|81-|83-cine-(plans-)?outro|86-cine-(ancien|phare|fond)|88-)")
+C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!dessin)|49-(?!sur-dome)|33-contres-(ancien|fond|phare)|40-(phare|fond|ancien)-|83-cine-faille|51-(phare|fond|rouille)-|81-|83-cine-(plans-)?outro|86-cine-(ancien|phare|fond)|88-)")
 C2_FEATS = {"2-eye", "k-mirror", "2-miroir"}   # hauts faits du II que sa phase I permet de gagner
 C2_NOMS = r"Rust Elder|Ancien de Rouille|Bottomless|Sans-Fond|The Reefs|Les récifs|sur les récifs|on the reefs|The Hold|in the Hold|[Ll]a cale\b|Bell storm|Tempête de cloches|Rising tide|Marée montante|Funeral toll|Glas funèbre"
 OUT = ROOT / "build/out/demo"
+HUB_STUBS = {"09-hub-septieme.js": "septieme.js", "09-hub-fins.js": "fins.js"}   # build/demo-hub/
 SECRETS = r"umbryn|grand blanc|great white|shark|requin|megalodon|tour centrale|central tower"
 removed = set()      # tout ce que cut() a retire : control() verifie qu'aucune de ces lignes ne reste
 
@@ -88,32 +89,23 @@ def cut(s):
     # PV propres a un chapitre (noms des boss du IV)
     if any(n not in KEEP for n in (4,)):
         s = _drop(s, r"^LB\.BOSS_OVERRIDE=.*?(?=^/\* table)", "LB.BOSS_OVERRIDE={};\n")
-    # hauts faits : entrees, gravures et pages des autres chapitres
-    gone, kept = set(), set()
+    # hauts faits : tous visibles, aucun gagnable (les chapitres absents n'existent pas) ; ceux qui disent un secret n'ont plus de texte et s'affichent « A debloquer »
+    SECRET_IDS = {"V-chimes", "V-ici", "7-fins"}
     def feat(m):
-        line, cid, grp, g = m.group(0), m["id"], m["grp"], m["g"]
-        out = (cid[0].isdigit() and _out(cid[0])) or (grp.isdigit() and _out(grp)) or (grp == "2" and cid not in C2_FEATS)
-        (gone if out else kept).add(g)
-        if out:
-            removed.add(line)
-        return "" if out else line
+        line = m.group(0)
+        if not (m["id"] in SECRET_IDS or re.search(r"\bs:1\b", line) or re.search(SECRETS, line, re.I)):
+            return line
+        line = re.sub(r"\b([thc]):\{en:\"[^\"]*\",fr:\"[^\"]*\"\}", r'\1:{en:"",fr:""}', line)
+        line = re.sub(r"tiers:\[.*?\](?=,[a-z]+:)", 'tiers:[{en:"",fr:""}]', line) if "tiers:" in line else line
+        return line if re.search(r"\bs:1\b", line) else line.replace("},\n", ",s:1},\n") if line.endswith("},\n") else line
     s, n = re.subn(r'^ \{id:"(?P<id>[^"]+)",grp:"?(?P<grp>\w+)"?,g:"(?P<g>[^"]+)".*?\n', feat, s, flags=re.M)
-    assert n > 40 and gone, "demo : table LB.FEATS introuvable"
-    for g in sorted(gone - kept):
-        s = _drop(s, r"^ +case'" + g + r"':.*?(?=^ +case'|^  \}\n)")
-    for n_ in (1, 2, 3, 4):
-        if _out(n_):
-            s = _drop(s, r"^ %d:\{num:'[IVX]+',n:.*?\n" % n_)
-    for name in ("CHF", "PHF", "RIRE"):
-        m = re.search(r"^const %s=\{(.*?)\};[^\n]*\n" % name, s, re.S | re.M)
-        assert m, name
-        entries = re.findall(r"(?:'(\d):[^']*'|\b(\d)):(\{[^}]*\}|\[\[.*?\]\]|'[^']*')", m.group(1))
-        keys = re.findall(r"('\d:[^']*'|\b\d):(?:\{[^}]*\}|\[\[.*?\]\]|'[^']*')", m.group(1))
-        assert entries and len(entries) == len(keys), name
-        body = ",".join(f"{k}:{v}" for k, (a, b, v) in zip(keys, entries) if not _out(a or b) and not (name == "CHF" and b == "2") and k not in ("'2:2'", "'2:3'"))
-        removed.add(m.group(0))
-        s = s[:m.start()] + "const %s={%s};\n" % (name, body) + s[m.end():]
-    s = _drop(s, r"const DEF_TOURS=3,", "const DEF_TOURS=%d," % max(KEEP))
+    assert n > 40, "demo : table LB.FEATS introuvable"
+    s = _drop(s, r"^/\* Le choix de la fin du Chapitre VI[^\n]*\nLB\.choixVharos=[^\n]*\n")
+    s = re.sub(r"^const FIN_N=\{[^\n]*\};$", "const FIN_N={};", s, flags=re.M)   # noms des fins : aucun
+    s = re.sub(r"FIN7\.v===?'(?:partager|briser|porter)'", "false", s)   # les fins du dernier chapitre : le Hub de la demo n'en a aucune
+    s = re.sub(r"FIN7\.v!==?'(?:partager|briser|porter)'", "true", s)
+    s = re.sub(r"[ \t]*//[^\n]*(?:septième|seventh)[^\n]*", "", s)   # commentaires qui nomment la tour du centre
+    s = _drop(s, r"const DEF_TOURS=3,", "const DEF_TOURS=7,")   # tous les hauts faits visibles, bloques
     # Tutoriel : les gestes qu'un chapitre absent ouvrirait ne sont plus proposes
     ch = dict(re.findall(r"(\w+):(\d)", re.search(r"ch:\{([^}]*)\},\s*/\* chapitre qui ouvre", s).group(1)))
     ids = re.search(r"LB\.TUTO_T=\{ids:\[([^\]]*)\]", s).group(1).replace("'", "").split(",")
@@ -129,24 +121,14 @@ def cut(s):
             pat = r"^ +%s:\{im:.*?(?=^ +\w+:\{im:|^const VX=)" % i
             last = re.search(pat, s, re.S | re.M)
             s = _drop(s, pat, "};\n" if last and s.startswith("const VX=", last.end()) else "")   # la derniere scene ferme la table
-    # le pays dessine derriere chaque page des hauts faits (09-carillon.js)
-    for n_ in (2, 3, 4):
-        if _out(n_):
-            pat = r"^ %d:\{num:1,ciel:.*?\n" % n_
-            s = _drop(s, pat, "};\n" if re.search(pat, s, re.S | re.M).group(0).endswith("}};\n") else "")   # la derniere ligne ferme la table
-    if not _out(2) and _out(3) and _out(4):
-        s = _drop(s, r"^  else if\(P\.sol==='bois'\).*?(?=^  c\.fillStyle=lg\(c,0,0,0,yB\*\.5)")
-    elif all(_out(n_) for n_ in (2, 3, 4)):
-        s = _drop(s, r"^  else if\(P\.sol==='recifs'\).*?(?=^  c\.fillStyle=lg\(c,0,0,0,yB\*\.5)")
-    else:
-        raise AssertionError("demo : garder aussi les pays des chapitres retenus (09-carillon.js)")
     if _out(2):
         s = _drop(s, r"/\* -+ eau de la tour II.*?(?=/\* fils entre les tours)")
         s = _drop(s, r"else if\(el==='eau'\)eau\(c,x,y,s,n,f\);")
         s = _drop(s, r",2:'eau'")
     if _out(3):
-        s = _drop(s, r"/\* ===== Élément de la tour III.*?(?=/\* vue : avancée)")
+        s = _drop(s, r"/\* ===== Élément de la tour III.*?^const EL_FN=\{[^\n]*\};\n")   # la ronce, puis le givre, la cendre et l'ombre (tours IV à VI) et leurs aides communes
         s = _drop(s, r"else if\(el==='ronce'&&f>\.01\)\{.*?t0\.x=q\}\}")
+        s = _drop(s, r"else if\(EL_FN\[el\]&&f>\.01\)\{.*?finally\{t0\.x=q\}\}")
         s = _drop(s, r",3:'ronce'")
     return s
 
@@ -174,7 +156,7 @@ def control(files):
                                             for m in re.finditer(r"\b(?:%s)\b" % SECRETS, re.sub(r"base64,[A-Za-z0-9+/=]+|\"[A-Za-z0-9+/=]{200,}\"", "", t), re.I)})]
     chapters = sorted(p for p in (ROOT / "chapters").iterdir() if (p / "src").is_dir())
     kept_dirs = [p for p in chapters if not _out(p.name[2])] + [ROOT / "site/src", ROOT / "shared"]
-    lines = lambda t: {l.strip() for l in strip_js(t).splitlines() if len(l.strip()) > 60}
+    lines = lambda t: {l for l in (re.sub(r"\s+//\s.*$", "", l.strip()) for l in strip_js(t).splitlines()) if len(l) > 60}   # sans commentaire de fin de ligne
     Q = r'''\'(?:[^\'\\\n]|\\.)*\'|"(?:[^"\\\n]|\\.)*"'''
     def words(t):   # les textes a l'ecran, en deux langues : _('en','fr') et {en:'..',fr:'..'}
         t = strip_js(t)
@@ -206,7 +188,7 @@ def control(files):
     bad += [f"code de {c2_lines[l]} : {l[:80]}" for l in sorted(page_nu & (set(c2_lines) - ok_nu))]
     bad += [f"texte de {n} : {w[:80]}" for n, t in c2_raw for w in sorted(words(t)) if w in blob and w not in kept_raw]
     bad += [f"nom des phases II ou III dans {r} : {m}" for r, t in text.items() if "/sounds/" not in r and r != "sons.js"
-            for m in sorted(set(re.findall(C2_NOMS, re.sub(r"base64,[A-Za-z0-9+/=]+", "", t))))]
+            for m in sorted(set(re.findall(C2_NOMS, re.sub(r'^ \{id:"[^\n]*', "", re.sub(r"base64,[A-Za-z0-9+/=]+", "", t), flags=re.M))))]   # hors table des hauts faits (tous visibles, bloques)
     have2 = {n for r, t in text.items() if r.startswith("ch2/sounds/") for n in re.findall(r'"([a-z0-9_-]+)":', t)}
     bad += [f"groupe de sons du II : {r}" for r in files if re.fullmatch(r"ch2/sounds/(phase[23]|palier\d|outro)\.js", r)]
     # sons : ceux des listes des chapitres exclus, sauf s'ils servent aussi a ce qui est garde

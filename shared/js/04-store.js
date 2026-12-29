@@ -10,7 +10,7 @@ LB.oldKeys=k=>{const o=(LB.OLD_KEYS[k]||[]).concat(LB.old[k]||[]);
   for(const [n,a] of LB.oldPrefix)if(k.startsWith(n))o.push(a+k.slice(n.length));return o};
 LB.store={get(k,d){try{let v=localStorage.getItem(k);
   if(v==null)for(const o of LB.oldKeys(k)){v=localStorage.getItem(o);if(v!=null){try{localStorage.setItem(k,v)}catch(e){}break}}
-  return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}if(LB.save&&LB.save.touche)LB.save.touche()}};
 /* Le choix de la fin du Chapitre VI, gardé pour le Chapitre VII : LB.choixVharos('sceller' | 'sacrifier') l'écrit, LB.choixVharos() le rend, null si le Chapitre VI n'est pas fini. Finir le chapitre l'écrit ; revoir la fin depuis le menu n'y touche pas. */
 LB.choixVharos=v=>{const k='lb-ch6-choix';if(v==='sceller'||v==='sacrifier')LB.store.set(k,v);const r=LB.store.get(k,null);return r==='sceller'||r==='sacrifier'?r:null};
 /* Le Veilleur ou la Veilleuse (lb-veilleur : 'h' ou 'f'), choisi au premier lancement puis au Hub : LB.heroine() dit si c'est elle, LB.heroine(true | false) l'écrit. Rien d'autre n'en dépend : mêmes gestes, même progression, mêmes hauts faits. */

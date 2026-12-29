@@ -15,7 +15,7 @@
     "appId": "com.lumenbell.game",
     "productName": "LumenBell",
     "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "www/**"],
+    "files": ["main.js", "preload.js", "sauvegarde.js", "www/**"],
     "win": { "icon": "../apk/assets/icon-only.png" },
     "portable": { "artifactName": "LumenBell-${version}-Windows.exe" }
   }
