@@ -100,12 +100,20 @@ function gueule(c,r,o,clos,lum,t=0,jour=0){const gy=-.34*r,k=(.3+.7*o)*(1-.96*cl
   forme(.034+Math.min(.016,1.3/r));c.fillStyle=P.encre;c.fill();forme(.034);c.fillStyle=P.levreC;c.fill();forme(0);c.fillStyle=P.gorge;c.fill();
   c.save();forme(0);c.clip();for(let i=0;i<5;i++){const f=1-((i+(t*.32)%1)/5);c.fillStyle=i%2?P.gorgeN:'#34163a';c.globalAlpha=.9;c.beginPath();c.ellipse(0,gy+(1-f)*.05*r,Math.max(.1,rx*f*.98),ry*f*.94,0,0,TAU);c.fill()}c.globalAlpha=1;
   c.fillStyle=P.gorgeN;c.beginPath();c.ellipse(0,gy+.05*r,rx*.5,ry*.5,0,0,TAU);c.fill();if(lum>0){lueur(c,0,gy+.1*r,.24*r,P.CY,.95*lum);c.globalAlpha=lum;c.fillStyle='#f2fffc';c.beginPath();c.ellipse(0,gy+.1*r,.022*r*(.5+.5*o),.04*r*(.5+.5*o),0,0,TAU);c.fill();c.globalAlpha=1}if(jour>0){c.save();c.translate(0,gy);c.scale(Math.max(.05,rx/ry),1);for(let i=0;i<2;i++)lueur(c,0,0,ry*1.5*jour,'56,190,180',.95);LB.fx.foyer(c,0,0,ry*1.12*jour,t,['#17626e','#4fc4bb','#dafff0']);c.restore()}if(RPR.dedans)RPR.dedans(c,gy,r);c.restore();
-  /* crocs : rang du fond (sombre) puis rang de devant ; ils se croisent, plantés dans la gencive */
-  const croc=(sg,u,len,wd,fd)=>{const bx=bord(sg,u,.018),by=Y(u),l=Math.min(len*r,rx*hw(u)*1.3+.03*r),b=wd*r,dy=(u-.5)*.55,ul=Math.hypot(1,dy),vx=-sg/ul,vy=dy/ul,px=-vy,py=vx;if(l<1.5)return;
-    const g=()=>{c.beginPath();c.moveTo(bx+px*b,by+py*b);c.quadraticCurveTo(bx+vx*l*.6+px*b*.5,by+vy*l*.6+py*b*.5,bx+vx*l,by+vy*l+(u<.5?1:-1)*l*.16);c.quadraticCurveTo(bx+vx*l*.5-px*b*.5,by+vy*l*.5-py*b*.5,bx-px*b,by-py*b);c.closePath()};
-    g();c.strokeStyle=P.osB;c.lineWidth=Math.max(1,r*.022);c.stroke();c.fillStyle=fd?P.osO:P.os;c.fill();if(!fd&&r>40){c.fillStyle=P.osO;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+vx*l,by+vy*l+(u<.5?1:-1)*l*.16);c.quadraticCurveTo(bx+vx*l*.5+px*b*.5*(u<.5?-sg:sg)*-1,by+vy*l*.5+Math.abs(py*b*.5),bx,by+Math.abs(b)*.9);c.closePath();c.fill()}};
-  for(const[u,l,w]of[[.2,.12,.03],[.36,.17,.034],[.52,.18,.036],[.68,.16,.034],[.82,.1,.028]]){croc(-1,u+.03,l,w,1);croc(1,u-.03,l,w,1)}
-  for(const[u,l,w]of[[.12,.1,.03],[.27,.21,.042],[.44,.27,.05],[.61,.23,.046],[.76,.22,.046],[.9,.1,.03]]){croc(-1,u,r>=44?FB.croc(-1,u,l):l,w);croc(1,u+.075,r>=44?FB.croc(1,u,l*.92):l*.92,w*.95)}
+  /* crocs (Kevin, 29 déc. 2026) : chacun est planté d'équerre dans la gencive, base large prise dans un bourrelet, pointe vers le dedans ; un côté tombe entre les dents de l'autre, si bien qu'ils s'emboîtent sans se croiser quand la gueule se ferme */
+  const fin=r>=40,rang=(fd,n,len,b0)=>{const L=[];for(const sg of[-1,1])for(let i=0;i<n-!!fd;i++){const v=(i+(fd?1:.5))/n,u=.06+.88*(v+sg*.25/n*Math.min(1,1.6*Math.sin(PI*v))),e=fd?-.03*k:.004,X=v=>bord(sg,v,e),d=.02,tx=X(u+d)-X(u-d),ty=2*d*2*ry,g=Math.hypot(tx,ty),nx=-sg*ty/g,ny=sg*tx/g,mi=Math.sin(PI*u),h=H1(i*3+(sg>0?1:0),fd?71:37),w=rx*hw(u),b=b0*r*(.66+.34*mi)*(.9+.2*h),
+      l=Math.min(len*r*(.55+.45*mi)*(.82+.36*h),w/Math.max(.3,Math.abs(nx))*(fd?.6:.72+.4*Math.pow(Math.abs(nx),6))+.012*r);if(l>1.2)L.push({x:X(u),y:Y(u),nx,ny,tx:-ny,ty:nx,b,l,h,ca:fd||!fin?1:FB.croc(sg,i),cb:(u<.5?1:-1)*(nx>0?1:-1)})}return L};
+  const dent=(d,fd)=>{const{x,y,nx,ny,tx,ty,b,l}=d,Q=(a,z)=>[x+nx*l*a+tx*b*z,y+ny*l*a+ty*b*z],q=(m,e)=>{const M=Q(...m),E_=Q(...e);c.quadraticCurveTo(M[0],M[1],E_[0],E_[1])},ln=e=>{const E_=Q(...e);c.lineTo(E_[0],E_[1])},mv=e=>{const E_=Q(...e);c.moveTo(E_[0],E_[1])},cb=d.cb*.34,K=d.ca;
+    /* entière : une pointe un peu courbe ; cassée : un tronçon au bord ébréché */const f=()=>{c.beginPath();mv([-.12,-1]);if(K<1){q([K*.6,-.95],[K*.86,-.72]);ln([K*1.12,-.3]);ln([K*.8,.02]);ln([K,.36]);ln([K*.72,.7]);q([K*.4,.98],[-.12,1])}else{q([.52,-.86],[1,cb]);q([.52,.86],[-.12,1])}c.closePath()};
+    f();c.strokeStyle=P.osB;c.lineWidth=Math.max(1,r*.02);c.stroke();if(fd){c.fillStyle='#92795f';c.fill();return}if(!fin){c.fillStyle=P.os;c.fill();return}
+    const g=c.createLinearGradient(x,y,x+nx*l,y+ny*l);g.addColorStop(0,'#5a3440');g.addColorStop(.2,'#7a5a4e');g.addColorStop(.42,P.osO);g.addColorStop(.7,P.os);g.addColorStop(1,'#fff8e2');c.fillStyle=g;c.fill();
+    /* le côté à l'ombre, puis l'arête qui prend le jour */const s=ty>0?1:-1;c.save();f();c.clip();c.fillStyle='rgba(92,62,62,.5)';c.beginPath();mv([-.2,s*.2]);q([.5,s*.3],[1.1,cb]);ln([1.1,s*1.2]);ln([-.2,s*1.2]);c.fill();c.strokeStyle='rgba(255,252,236,.75)';c.lineWidth=b*.2;c.beginPath();mv([.3,-s*.5]);q([.55,-s*.42],[K<1?K*.7:.86,cb*.8-s*.04]);c.stroke();if(K<1){c.strokeStyle='#5e3440';c.lineWidth=b*.5;c.beginPath();mv([K*.86,-.72]);ln([K*1.12,-.3]);ln([K*.8,.02]);ln([K,.36]);ln([K*.72,.7]);c.stroke()}c.restore()};
+  /* la gencive : un bourrelet continu, bombé autour de chaque racine */
+  const gencive=(L,fd)=>{const E_=(d,k1,k2,o=0)=>{const a=Math.atan2(d.ty,d.tx),m=fd?-r*.004:d.b*.16,X=d.x+d.nx*m+o,Y_=d.y+d.ny*m+o;c.moveTo(X+Math.cos(a)*d.b*k1,Y_+Math.sin(a)*d.b*k1);c.ellipse(X,Y_,d.b*k1,Math.min(d.b,d.l)*k2,a,0,TAU)},T=(kx,ky,o,col)=>{c.beginPath();for(const d of L)E_(d,kx,ky,o);c.fillStyle=col;c.fill()},bo=(w,col,o=0)=>{forme((fd?-.03*k:.004)+o);c.strokeStyle=col;c.lineWidth=r*w;c.stroke()};
+    if(fd){T(1.25,.62,0,P.gorge);T(1.1,.46,0,P.levreO);return}
+    T(1.3,.74,0,P.encre);bo(.05,P.encre);T(1.16,.6,0,P.levre);bo(.034,P.levre);if(fin){T(.92,.4,-r*.005,P.levreC);bo(.017,P.levreC,.004);T(.34,.13,-r*.011,P.doublV)}};
+  const F1=rang(1,8,.15,.036),F2=rang(0,8,.185,.046);if(rx>.09*r){c.save();forme(.004);c.clip();for(const d of F1)dent(d,1);gencive(F1,1);c.restore()}
+  for(const d of F2)dent(d,0);gencive(F2,0);
   /* reflet mouillé */c.strokeStyle=P.levreV;c.lineWidth=r*.022;c.lineCap='round';c.beginPath();for(let i=2;i<=6;i++){const u=i/N,x=bord(-1,u,.13),y=gy+(u*2-1)*ry*1.08;i===2?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
 /* états du visage : clignement lent, yeux plissés au coup reçu, grands ouverts pendant un sort */
 const regard=(t,i)=>{const u=(t+i*.07)%4.4;let o=.86;if(u<.2)o*=Math.abs(u/.1-1);const h=gt-S.bossFlash;if(S.phase===3&&h>=0&&h<.8)o*=lp(.12,1,es((h-.25)/.5));if(S.threats&&S.threats.length&&S.form===2)o*=1.12;return Math.min(1.05,o)};
@@ -192,9 +200,9 @@ const goutte=(c,x,y,t,f,h,s)=>{const u=(t*.5+f*.31)%1,g=u<.4?u/.4:1,yy=y+(u<.4?0
 const fuite=(c,q)=>{const k=n();if(!k||q.pli)return;const A=c.globalAlpha;for(const[x,y,m]of k>1?[[-.85,0,7],[.6,-.95,12]]:[[-.85,0,8]])for(let i=0;i<m;i++){const v=(q.t*.16+H(i,m))%1,b=D(q,x+(H(i,3)-.5)*.6,y+(H(i,7)-.5)*.25),X_=b[0]+Math.sin(v*6+i)*q.r*.13*v,Y_=b[1]-v*q.r*1.25,s=q.r*(.011+.016*H(i,5));c.globalAlpha=A*Math.min(1,v*8)*(1-v)*.95;lueur(c,X_,Y_,s*4.5,P.CY,.5);c.fillStyle='#d8fff8';c.beginPath();c.arc(X_,Y_,s,0,TAU);c.fill()}c.globalAlpha=A};
 /* visage : l'œil poché est peint par oeilPoche ; l'œil emporté avec le dôme n'est plus dessiné */
 const oeilN=(i,o)=>{const k=n();if(i===2&&k>1)return o*.85;return o},sansOeil=i=>i===3&&n()>1;
-/* crocs cassés : part gardée */
-const CR=[null,{'0.27-1':.36,'0.44-1':.5,'0.611':.4},{'0.27-1':.36,'0.44-1':.3,'0.611':.4,'0.44-0':0,'0.441':.42,'0.76-1':.3,'0.271':.34}];
-const croc=(sg,u,l)=>{const k=n();return k?l*(CR[k][u+''+(sg<0?-1:1)]??1):l};
+/* crocs cassés : part gardée ; clé : rang dans la mâchoire, du haut vers le bas, puis côté */
+const CR=[null,{'2-1':.56},{'2-1':.56,'41':.5}];
+const croc=(sg,i)=>{const k=n();return k?CR[k][i+''+sg]??1:1};
 /* ---- posture : elle penche du côté ouvert, s'affaisse sur la tour, respire par à-coups ; ce qu'elle tient descend avec elle ---- */
 const PO=[[0,0,0,1],[-.1,-7,9,.985],[.13,5,20,.965]];
 /* part : 1 en l'air, 0 posée sur sa cloche (le Glas) */
