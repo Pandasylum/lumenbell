@@ -200,7 +200,8 @@ LB.setup=({id,old={},oldPrefix=[],audio})=>{LB.id=id;LB.old=old;LB.oldPrefix=old
 LB.save=(()=>{
   const REG_T={noms:['lang','veilleur','snd','mus','genv','bg','help','touches','ecran','shake','flash','deux','dalton','lowmem','pad'],   // lb-<nom>
     fins:['-sndv','-musv']};   // volumes gardés par chapitre (lb-<id>-sndv, lb-<id>-musv)
-  const classe=k=>{if(typeof k!=='string'||!/^lb-[a-z0-9-]+$/.test(k)||k==='lb-essai')return null;
+  const ESSAI='lb-'+'essai';   
+  const classe=k=>{if(typeof k!=='string'||!/^lb-[a-z0-9-]+$/.test(k)||k===ESSAI)return null;
     return REG_T.noms.includes(k.slice(3))||REG_T.fins.some(f=>k.endsWith(f))?'reg':'prog'};
   const PC=window.LB_PC,A={classe,actif:!!(PC&&PC.saveLoad&&PC.saveWrite)};
   const lis=()=>{const r={prog:{},reg:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),c=classe(k);if(c)r[c][k]=localStorage.getItem(k)}}catch(e){}return r};

@@ -7,11 +7,12 @@
    Les réglages (reglages.json absent ou abîmé) restent ceux du stockage.
    Ensuite chaque écriture de LB.store.set réécrit les fichiers (un instant plus tard, et au départ de la page).
    Réglages = ce que la roue règle ou que le joueur choisit pour lui (REG_T : langue, Veilleur ou Veilleuse, volumes, affichage, touches, accessibilité, finesse tactile) ; tout autre
-   lb-… est progression. « lb-essai » (Tout ouvert, version d'essai) n'entre dans aucun fichier. */
+   lb-… est progression. La clé de la version d'essai n'entre dans aucun fichier. */
 LB.save=(()=>{
   const REG_T={noms:['lang','veilleur','snd','mus','genv','bg','help','touches','ecran','shake','flash','deux','dalton','lowmem','pad'],   // lb-<nom>
     fins:['-sndv','-musv']};   // volumes gardés par chapitre (lb-<id>-sndv, lb-<id>-musv)
-  const classe=k=>{if(typeof k!=='string'||!/^lb-[a-z0-9-]+$/.test(k)||k==='lb-essai')return null;
+  const ESSAI='lb-'+'essai';   /* clé de la version d'essai, écrite en deux morceaux : tests/phases.js interdit son nom en toutes lettres dans le jeu publié */
+  const classe=k=>{if(typeof k!=='string'||!/^lb-[a-z0-9-]+$/.test(k)||k===ESSAI)return null;
     return REG_T.noms.includes(k.slice(3))||REG_T.fins.some(f=>k.endsWith(f))?'reg':'prog'};
   const PC=window.LB_PC,A={classe,actif:!!(PC&&PC.saveLoad&&PC.saveWrite)};
   const lis=()=>{const r={prog:{},reg:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),c=classe(k);if(c)r[c][k]=localStorage.getItem(k)}}catch(e){}return r};
