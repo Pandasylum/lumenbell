@@ -30,6 +30,7 @@ LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
    au niveau vol (× HUB_T.snd.bell) et adouci par un passe-bas lp (Hz, plus sourd au loin). Couleur : LB.CH_COL[n]. Une tour sans
    entrée reste fermée. */
 const HUB_ESSAI=false;   /* APK d'essai : le build le passe à true (LB_ESSAI=1, .github/workflows/android.yml) et ouvre les tours des chapitres en chantier */
+const HUB_CARTE=true;   /* la carte des Flèches et son bouton ; le build de la démo le passe à false */
 const HUB_CH=[
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
@@ -59,6 +60,7 @@ const HUB_T={
   sept:{aff:.555,tel:.42,droit:.5,h:372,w:86,baie:268},   // VII, au centre : hauteur (part de la hauteur de l'écran, affiche ou non ; droit : part de la largeur, au plus), dessin de h × w unités, hauteur de sa cloche
   pulse:3.4,                                 // « à jouer » : période de la pulsation de la baie (s)
   beat:1.6,coreZ:26,                         // VII : période du battement (s) ; côté de sa zone (× u, px ; 12 px au moins), que la carte évite
+  carte:{delai:.5,apres:.6,revoit:.5},       // carte d'arrivée : attente à l'arrivée, après la sortie de la VII, puis nouvel essai tant qu'un autre écran est ouvert (s)
   light:{dur:1.6,delay:.7,gap:.6},           // tour fêtée à l'arrivée : durée du fondu, délai après l'arrivée, écart entre deux tours (s)
   swing:{dur:2.5,amp:.25,speed:5},           // cloche qui sonne : durée du balancement (s), amplitude (rad), vitesse (rad/s)
   motes:{n:22,speed:[8,14],sway:8,a:[.12,.3]},   // particules qui montent : nombre, vitesse (px/s, mini + aléa), balancement (px), opacité
@@ -356,7 +358,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){}}if(stale){stale=false;geo=null;try{layout()}catch(e){}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -376,11 +378,13 @@ function chime(n,delay,fresh){bell(n,delay);const b=tw[n],at=performance.now()/1
    leur cloche, puis sont marquées fêtées (lb-hub-lit) ; celles déjà fêtées sont déjà allumées, sans animation */
 function feastStates(){const lit=readLit();return states(n=>lit.includes(n))}
 function celebrate(){const now=states(),before=feastStates(),fresh=doneOf(now).filter(n=>before[n]!=='done'),id=++feast;
-  LB.store.set(LIT,JSON.stringify(doneOf(now)));
-  if(now[6]==='done'&&septDue()){apply(now);RV.jouer(fresh.includes(6));return}
-  if(!fresh.length){apply(now);return}
+  if(now[6]==='done'&&septDue()){LB.store.set(LIT,JSON.stringify(doneOf(now)));apply(now);RV.jouer(fresh.includes(6));return}
+  carteDoit(fresh);
+  if(!fresh.length){LB.store.set(LIT,JSON.stringify(doneOf(now)));apply(now);carteArrivee(HUB_T.carte.delai);return}
   /* le délai part après la première image : préparer les calques peut prendre plus longtemps que lui sur un petit appareil */
-  apply(before);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{if(id!==feast||leaving)return;fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)},HUB_T.light.delay*1000)))}
+  const fete=()=>{if(id!==feast||leaving)return;LB.store.set(LIT,JSON.stringify(doneOf(now)));fresh.forEach((n,i)=>chime(n,i*HUB_T.light.gap,true));apply(now);if(card)open(card,true)};
+  apply(before);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id!==feast||leaving)return;
+    if(carteDue())carteArrivee(HUB_T.carte.delai,fete);else setTimeout(fete,HUB_T.light.delay*1000)}))}
 /* ---------- carte ---------- */
 const sonnees=new Set();   // tours que le joueur a fait sonner pendant cette visite du hub : les sept, « Carillon de nuit »
 /* hauts faits d'un chapitre : seulement sa tour ouverte. Ceux de la VII attendent la révélation (rien ne la trahit avant) ; une fois montrés, ils restent, même la progression effacée. 2e argument : une tour reste à venir, la dernière cloche attend */
@@ -406,7 +410,7 @@ function placeCard(){const hc=$('hcard'),T=HUB_T.card;if(!card||hc.hidden)return
     tip=T.tip*Math.SQRT1_2,sat=parseFloat(getComputedStyle($('hhead')).paddingTop)||0,me=box(tw[card]),tx=(me.l+me.r)/2,my=(me.t+me.b)/2,
     rg=document.createRange();rg.selectNodeContents($('brand'));let cw=0,ch=0;
   let zones=[...document.querySelectorAll(RV.out?'.tw':'.tw:not([hidden]),#core')].map(box);
-  const boxes=[...document.querySelectorAll('#ver,#setBtn,#veilBtn,#tutoBtn,#fins:not([hidden]) #finBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
+  const boxes=[...document.querySelectorAll('#ver,#setBtn,#veilBtn,#tutoBtn,#mapBtn:not([hidden]),#fins:not([hidden]) #finBtn,#featBtn,#quitBtn')].map(box).concat([(q=>({l:q.left,t:q.top,r:q.right,b:q.bottom}))(rg.getBoundingClientRect())]),
     hit=(a,o)=>a.l<o.r+T.clear&&a.r>o.l-T.clear&&a.t<o.b+T.clear&&a.b>o.t-T.clear,
     slide=(lo,hi,ideal,z)=>{const v=[ideal];for(let p=lo;p<hi;p+=T.step)v.push(p);v.push(hi);return v.filter(p=>p>=lo&&p<=hi).sort((a,b)=>Math.abs(a-ideal)-Math.abs(b-ideal))};
   const inner=tx<W/2?'right':'left',outer=inner==='right'?'left':'right';
@@ -500,7 +504,7 @@ let quitOpen=false;
 function quitMount(){if(!window.LB_PC)return;
   const b=document.createElement('button');b.type='button';b.id='quitBtn';b.className='tpill mbtn';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 4H6v16h7M10 12h10M17 8.5l3.5 3.5-3.5 3.5" stroke-linecap="round"/></svg><span></span>';
-  $('tutoBtn').after(b);
+  $('mapBtn').after(b);
   const d=document.createElement('div');d.className='hset';d.id='hquit';d.hidden=true;d.tabIndex=-1;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hqTitle');
   d.innerHTML='<div class="hsbox"><h2 id="hqTitle"></h2><div class="hqb"><button class="btn" id="hqYes" type="button"></button><button class="btn" id="hqNo" type="button"></button></div></div>';
   $('hfeat').after(d);
@@ -527,6 +531,29 @@ function finTextes(){if(TOURS<7||!$('fins'))return;const V=FIN7.v?FIN7.vues():[]
   for(const b of $('finMenu').children){const on=b.dataset.v===FIN7.v;b.textContent=tx(FIN_N[b.dataset.v]);b.hidden=!V.includes(b.dataset.v);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-selected',String(on))}}
 function fins(on,dehors){if(on===finOpen)return;finOpen=on;if(on)close(false);$('finMenu').hidden=!on;$('finBtn').setAttribute('aria-expanded',String(on));
   if(!dehors)try{(on?$('finMenu').querySelector('[aria-pressed=true]'):$('finBtn')).focus({preventScroll:true})}catch(e){}}
+/* carte des Flèches (LB.carte, 08-carte.js) : la brume ouverte jusqu'à la dernière tour ouverte ; le retour Android la referme. Elle s'ouvre seule à l'arrivée quand une tour vient de s'ouvrir (la première :
+   à la toute première arrivée), une fois par tour : dette lb-chN-carte-du, effacée à la fin ou au passage ; quittée en route, elle se rejoue. La fête de la tour (cloche, lumière, étincelles) attend qu'elle se retire.
+   Elle attend aussi que rien d'autre ne soit ouvert. */
+let carteVue=null,carteT=0,carteSuite=null;
+const atteinte=()=>{const st=states();let z=1;for(let n=2;n<=LB.carte.MAX;n++)if(st[n]==='play'||st[n]==='done')z=n;return z};
+const CARTE_DU=n=>'lb-ch'+n+'-carte-du',lu=k=>LB.store.get(k,'0')==='1';
+const sansCarte=()=>!HUB_CARTE||!!window.LB_SANS_CARTE;   /* LB_SANS_CARTE : les tests du Hub, la carte a le sien (tests/carte.js) */
+function carteDue(){if(sansCarte())return 0;for(let n=LB.carte.MAX;n>0;n--)if(lu(CARTE_DU(n)))return n;return 0}
+/* dettes : la tour I tant qu'on n'a rien commencé (ancienne sauvegarde : rien), la tour n + 1 quand la fête de n l'ouvre, sauf chapitre déjà commencé */
+function carteDoit(fresh){if(sansCarte())return;const st=states(),neuve=z=>!lu('lb-ch'+z+'-intro')&&st[z]==='play';
+  if(!lu('lb-ch1-carte')&&!lu('eb-intro')&&neuve(1))LB.store.set(CARTE_DU(1),'1');
+  for(const n of fresh)if(n+1<LB.carte.MAX&&neuve(n+1))LB.store.set(CARTE_DU(n+1),'1')}
+const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
+function suite(){const f=carteSuite;carteSuite=null;if(f)f()}
+/* f : la fête, lancée quand la carte se retire (ou tout de suite s'il n'y en a pas) */
+function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carteDue())return suite();LB.carte.precharge('').catch(()=>{});carteT=setTimeout(()=>{if(carteVue||leaving)return;if(!carteDue())return suite();if(occupe())return carteArrivee(HUB_T.carte.revoit,carteSuite);
+  const n=carteDue();try{document.activeElement.blur()}catch(e){}montreCarte({n,arrivee:true,onPart:suite,onFin(){LB.store.set('lb-ch1-carte','1');for(let z=1;z<=n;z++)LB.store.set(CARTE_DU(z),'0');suite()}})},delai*1000)}
+/* la septième tour vient de sortir des nuages (09-hub-septieme.js) : sa carte, puis sa cloche */
+function carteSeptieme(){if(sansCarte())return chime(7,0);LB.store.set(CARTE_DU(7),'1');carteArrivee(HUB_T.carte.apres,()=>chime(7,0))}
+function carte(){if(carteVue||leaving)return;close(false);settings(false);tuto(false);feats(false);fins(false,true);montreCarte({n:atteinte()})}
+function montreCarte(o){try{history.pushState({carte:1},'')}catch(e){}
+  carteVue=LB.carte.ouvre({...o,sept:o.n===7?HB.carte7():null,racine:'',onFerme(){carteVue=null;try{if(history.state&&history.state.carte)history.back()}catch(e){}try{(o.arrivee?tw[home()]:$('mapBtn')).focus({preventScroll:true})}catch(e){}}})}
+addEventListener('popstate',()=>{if(carteVue)carteVue.joue?carteVue.passe():carteVue.ferme()});
 /* ---------- textes ---------- */
 LB.lang.change.push(()=>lang());
 function lang(){document.documentElement.lang=LB.lang.cur;
@@ -534,6 +561,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   $('fig').setAttribute('aria-label',LB._('Chapters','Chapitres'));
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
+  const ct=LB._('Map','Carte');$('mapLbl').textContent=ct;$('mapBtn').setAttribute('aria-label',ct);$('mapBtn').title=ct;if(carteVue)carteVue.langue();
   if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();VEIL.textes();
   setSync();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
@@ -556,6 +584,8 @@ function focusables(){const o=[];for(let n=1;n<=TOURS;n++)if(shown[n]!=='closed'
 function home(){const o=focusables();return o.find(n=>shown[n]==='play')||o[0]||1}
 function keys(e){const k=e.key,gl=$($('gateLang').hidden?'gateVeil':'gateLang');if(!$('gate').hidden&&!gl.hidden&&k.startsWith('Arrow')){e.preventDefault();gl.querySelector('.ghost').focus()}if(!$('gate').hidden||leaving)return;
   if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
+  if(carteVue){if(carteVue.joue){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)carteVue.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault()}
+    else if(k==='Escape'){e.preventDefault();if(!e.repeat)carteVue.ferme()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
     return}
@@ -599,11 +629,12 @@ LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(e.target.closest('#finMenu button,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('hub').addEventListener('click',e=>{if(e.target.closest('#finMenu button,#mapBtn,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>{if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)});
 $('hset').querySelector('.hsbox').addEventListener('lbpage',()=>{const b=$('hset').querySelector('.hsbox');$('hsTitle').textContent=LB.settingsPage.titre(b,LB._('Settings','Réglages'));setSync();
   if(b.classList.contains('acc'))b.querySelector('.hsrow[data-page] button').focus({preventScroll:true})});
+$('mapBtn').hidden=!HUB_CARTE;$('mapBtn').addEventListener('click',e=>{e.stopPropagation();tick();carte()});
 $('tutoBtn').addEventListener('click',e=>{e.stopPropagation();tick();tuto(!tutoOpen)});
 $('htClose').addEventListener('click',()=>tuto(false));
 $('featBtn').addEventListener('click',e=>{e.stopPropagation();tick();feats(!featOpen)});

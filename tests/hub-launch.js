@@ -8,7 +8,7 @@ const VAR=['normal','cpu','son-casse','lent'];
 (async()=>{
   const br=await chromium.launch({args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
   for(let i=0;i<N;i++){
-    const v=VAR[i%VAR.length],ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('lb-lang','en'));
+    const v=VAR[i%VAR.length],ctx=await br.newContext({viewport:{width:1280,height:720}}),p=await ctx.newPage();await p.addInitScript(()=>{window.LB_SANS_CARTE=true;localStorage.setItem('lb-lang','en')});
     p.on('pageerror',e=>{if(v!=='son-casse')errs.push(i+' '+v+' pageerror '+String(e).slice(0,160))});
     if(v==='son-casse')await p.addInitScript(()=>{const A=function(){throw new Error('audio')};window.AudioContext=A;window.webkitAudioContext=A;
       if(window.OfflineAudioContext)window.OfflineAudioContext=A});

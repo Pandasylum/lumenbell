@@ -304,6 +304,8 @@
   }
  },
  "neuves": {
+  "chapters/ch1-ember-bridge/src/js/21-citadelle.js#tourL": {"date": "2026-12-28", "mots": "Ok, la base pas un peu large ? Sinon ok", "decision": "docs/decisions/2026-12-28-aelwid-c1.md"},
+  "chapters/ch1-ember-bridge/src/js/21-citadelle.js#porte": {"date": "2026-12-28", "mots": "Ok, la base pas un peu large ? Sinon ok", "decision": "docs/decisions/2026-12-28-aelwid-c1.md"},
   "shared/js/29-matiere-glace.js#glacons": {
    "date": "2026-12-28",
    "mots": "C4/C5 ok pour moi",

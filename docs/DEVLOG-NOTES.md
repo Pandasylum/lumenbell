@@ -670,3 +670,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 1. C7 : le Premier et l’Umbryn enchaînent leurs sorts au hasard, dans tous les ordres, deux au plus ; trois en Difficile à la deuxième partie de l’Umbryn après sa seconde rage.
 - 28 déc. 2026 · Partout : le dôme se lève dès l'appui quand on doit tenir, les coups sonnent pareil d'un chapitre à l'autre et R relance après une défaite. En Difficile, le dernier assaut du chef au Chapitre III a un coup de moins.
 - Après une défaite, on reprend toujours la phase à sa première partie (au C4, le Grand Blanc reste au Grand Blanc 1).
+
+- C5 : Cendre-Argent tient enfin son épée par la poignée, avec un manche de fer forgé au bout cassé.

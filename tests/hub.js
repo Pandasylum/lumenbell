@@ -56,7 +56,7 @@ const BLOCK=()=>{for(const k of ['localStorage','sessionStorage'])Object.defineP
 async function settle(ctx,fn,arg,tag){const w=await ctx.newPage();try{await w.goto(BASE+'/tests/hub.js');await w.waitForFunction(fn,arg,{timeout:8000})}
  catch(e){errs.push((tag||'')+': ecriture localStorage non validee : '+e.message.split('\n')[0])}finally{await w.close()}}
 async function open(b,o){o=o||{};const ctx=await b.newContext({viewport:o.vp||{width:1280,height:720},locale:o.lang==='en'?'en-US':'fr-FR',reducedMotion:o.reduced?'reduce':'no-preference',hasTouch:!!o.touch,isMobile:!!o.touch});
- await ctx.addInitScript(PROBE);
+ await ctx.addInitScript(PROBE);await ctx.addInitScript(()=>{window.LB_SANS_CARTE=true});   // la carte d'arrivée a son test (carte.js)
  if(o.block)await ctx.addInitScript(BLOCK);else await ctx.addInitScript(SEED,{...(o.neuf?{}:{'lb-hub-lit':'[]'}),...(o.keys||{})});   // tours fêtées écrites : un joueur déjà venu (sinon : écran de langue, section 1b)
  if(o.lit)await ctx.addInitScript(v=>{if(/\.html$/.test(location.pathname)&&!localStorage.getItem('__l')){localStorage.setItem('__l','1');localStorage.setItem('lb-hub-lit',v)}},o.lit);
  const pg=await ctx.newPage(),tag=o.tag||'';
