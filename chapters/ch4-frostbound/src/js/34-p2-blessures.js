@@ -48,7 +48,7 @@ const bitN=(w,h,x,y,L,fn,s)=>LB.cacheLayer(w,h,c=>{c.translate(w/2-x,h/2-y);brut
 /* L1, L2 : les pièces de chaque état ; cuites entre deux figures, peu avant de servir (cuisineP2) */
 const L1={buste1:()=>busteN(1),
   c1:()=>casqueN(1),
-  /* le haut du heaume, arraché d'un bloc */p1:()=>LB.cacheLayer(124,102,c=>{c.translate(62,125);heaume(c);c.globalCompositeOperation='destination-out';pol(c,[...BRK1,[80,-62],[80,60],[-80,60],[-80,-33]],'#000');c.globalCompositeOperation='source-atop';traj(c,BRK1);c.strokeStyle=T('acier',.04,.85);c.lineWidth=6;c.stroke();traj(c,BRK1);c.strokeStyle=T('acier',.46);c.lineWidth=3.6;c.stroke();arete(c,BRK1);c.fillStyle='rgba(6,16,46,.34)';c.fillRect(-80,-140,160,160)},{k:kB()}),
+  /* le haut du heaume, arraché d'un bloc */p1:()=>LB.cacheLayer(124,102,c=>{c.translate(62,125);heaume(c);c.globalCompositeOperation='destination-out';pol(c,[...BRK1,[80,-62],[80,60],[-80,60],[-80,-33]],'#000');c.globalCompositeOperation='source-atop';traj(c,BRK1);c.strokeStyle=T('acier',.4);c.lineWidth=4.4;c.stroke();arete(c,BRK1);c.fillStyle='rgba(6,16,46,.34)';c.fillRect(-80,-140,160,160)},{k:kB()}),
   p3:()=>bitN(76,60,-54,-132,[[-86,-150],[-60,-146],[-22,-150],[-20,-128],[-32,-119],[-44,-126],[-54,-112],[-72,-118],[-82,-132]],torse,4),
   p6:()=>LB.cacheLayer(40,60,c=>{c.translate(18,52);cristal(c,0,0,.08,46,9,.02)},{k:kB()})},
  L2={buste2:()=>busteN(2),
@@ -79,7 +79,7 @@ function plie(bl){if(!bl){R=PQ[0];return}const G=S.g,u=gt-(bl>1?G.tB:G.tS),dt=Ma
   const s=Math.sin(gt*1.1)*.006*bl;R=[q(0)+s+.05*k+.012*tr,q(1)-3*k+Math.sin(gt*1.1+.6)*.8*bl,q(2)+.12*k+.05*tr+Math.sin(gt*.8)*.015*bl,q(3)+7*k,q(4)]}
 const tetiere=(c,bl)=>{c.translate(0,-5);c.scale(.93,.93);c.drawImage(bl?Q['c'+bl]:Q.entier,-HM.ox,-HM.oy,HM.w,HM.h)};
 /* l'épaule nue : la maille, le bord arraché */
-const epaule=c=>{/* ce qui la tient encore au col : un pan de cotte, tendu */const L=P2('M-84 -260Q-62 -284 -30 -295L-22 -282L-29 -276L-36 -266L-43 -262L-47 -250L-54 -238L-76 -232Z');mailles(c,L,[-86,-298,66,68],.26,{n:2,k:.8});c.save();c.clip(L);c.fillStyle=lg(c,-70,0,-24,0,[[0,'rgba(2,8,23,0)'],[1,'rgba(2,8,23,.62)']]);c.fillRect(-86,-298,66,68);c.restore();mailles(c,P2('M-90 -246Q-92 -268 -70 -272Q-48 -268 -50 -240Q-60 -226 -78 -230Z'),[-92,-274,46,50],.34);brise(c,[[-90,-248],[-82,-262],[-70,-258],[-60,-268],[-50,-256]],T('acier',.54),2)};
+const epaule=c=>{/* ce qui la tient encore au col : un pan de cotte, tendu */const L=P2('M-84 -262Q-60 -277 -34 -277L-14 -270L-7 -258L-16 -251L-25 -254L-35 -241L-50 -237L-76 -232Z');mailles(c,L,[-86,-280,82,52],.26,{n:2,k:.8});c.save();c.clip(L);c.fillStyle=lg(c,-66,0,-8,0,[[0,'rgba(2,8,23,0)'],[1,'rgba(2,8,23,.62)']]);c.fillRect(-86,-280,82,52);c.restore();mailles(c,P2('M-90 -246Q-92 -268 -70 -272Q-48 -268 -50 -240Q-60 -226 -78 -230Z'),[-92,-274,46,50],.34);brise(c,[[-90,-248],[-82,-262],[-70,-258],[-60,-268],[-50,-256]],T('acier',.54),2)};
 const proche=bl=>bl>1?{upper:Q.u2,fore:Q.pres.fore,cou:Q.pres.cou,mail:Q.pres.mail,fist:Q.pres.fist,man:Q.pres.man}:Q.pres;
 /* rend les pièces qui ne servent plus : à un nouveau combat celles des blessures, puis celles d'avant chaque blessure */
 const allege=bl=>{if(!bl)Object.keys({...L1,...L2}).forEach(jette);if(bl>0)['buste','entier'].forEach(jette);if(bl>1)['buste1','c1','gel','ep','epn'].forEach(jette)};
