@@ -1,7 +1,7 @@
 {
   "name": "lumenbell-pc",
   "productName": "LumenBell",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "LumenBell",
   "author": "Pandasylum",
   "private": true,
@@ -17,6 +17,6 @@
     "directories": { "output": "dist" },
     "files": ["main.js", "preload.js", "sauvegarde.js", "www/**"],
     "win": { "icon": "../apk/assets/icon-only.png" },
-    "portable": { "artifactName": "LumenBell.exe" }
+    "portable": { "artifactName": "LumenBell-${version}-Windows.exe" }
   }
 }

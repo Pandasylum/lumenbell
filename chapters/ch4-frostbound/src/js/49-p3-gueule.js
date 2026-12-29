@@ -1,7 +1,7 @@
 /* ---------- la gueule de face (dans P3) : même tête que de profil (plaques de glace, grappe d'yeux, plume d'encre), vue par celui qu'elle va avaler ---------- */
 const GU=(()=>{const {S01:S1,H:h2,lueur,cl,lp}=LUX,PI=Math.PI,T=K4.T,poly=K4.poly,brise=K4.brise;
 /* demi-tête, à droite ; l'autre est son reflet, un ton plus bas : la lune vient de la droite */
-const YX=[[34,-54,11],[62,-40,8],[84,-20,6.4],[24,-82,5.6],[52,-72,6.8],[80,-54,5],[104,-34,5.6],[116,-4,4.6],[97,4,4],[70,-88,4],[10,-64,4.4]];
+const YX=[[34,-54,11],[62,-40,8],[84,-20,6.4],[24,-82,5.6],[52,-72,6.8],[80,-54,5],[104,-34,5.6],[116,-4,4.6],[97,4,4],[60,-90,4],[10,-64,4.4]];
 /* o : j ouverture 0-1, regard 0-1, fond (au fond de la gorge), dev (dans la gueule, devant les anneaux de dents), nag, fin */
 function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.globalAlpha,R=o.regard==null?1:o.regard;c.save();c.translate(x,y);if(o.a)c.rotate(o.a);c.scale(s,s);
   const Yh=-mh-0,Yb=mh*.96;
@@ -14,7 +14,7 @@ function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.glo
     const a=lev(-PI/2,1),b=lev(-1.12,1),e=lev(-.62,1),f=lev(-.12,1),g=lev(.42,1),h=lev(.95,1),i=lev(PI/2,1);
     P([A,B,b,a],.62);P([A,B,[20,Yh-30]],.8);P([B,C,e,b],.5);P([B,C,[70,Yh*.9-38]],.7);P([C,D_,f,e],.42);P([C,D_,[112,Yh*.5-20]],.56);P([D_,E,f],.3);P([E,F,g,f],.36);P([F,G,h,g],.26);P([G,I,h],.34);P([I,J,i,h],.22);P([I,J,[14,Yb+26]],.36);
     for(const q of [[A,[20,Yh-30],b],[B,[70,Yh*.9-38],e],[C,[112,Yh*.5-20],f],[E,g],[F,h],[I,h]])brise(c,q,T('peau',cl(.95+v),.5),1.2);
-    for(const q of [[[20,Yh-30],[32,Yh-22],[30,Yh-12]],[[118,-4],[128,8],[124,24]],[[66,Yb+30],[60,Yb+22],[68,Yb+12]]])brise(c,q,T('encre',.05,.8),1.6);
+    [[[[96,24],[112,28],[123,21],[139,31]],3.4],[[[56,Yb-4],[65,Yb+13],[58,Yb+23],[67,Yb+42]],3.2]].forEach(([q,l],i)=>GB4.dechire(c,q,l,31+i,.36+v,{pied:1}));/* elles partent des lèvres */
     /* ouïes de profil perdu */for(let k=0;k<4;k++){const X0=143+k*7;K4.ligne(c,[[X0,-34+k*4],[X0+7,2],[X0,40-k*3]],T('encre',.02),5);K4.ligne(c,[[X0+3,-32+k*4],[X0+10,2],[X0+3,38-k*3]],T('os',cl(.7+v),.9),1.6)}
     brise(c,[A,B,C,D_,E],T('os',d>0?1:.6,.95),d>0?3:1.6);brise(c,[E,F,G,I],T('os',.6,d>0?.55:.25),1.6);c.restore()};
   dem(-1);dem(1);
@@ -32,8 +32,8 @@ function gueule(c,x,y,s,TT,o){const j=o.j,mh=lp(9,96,j),mw=lp(96,106,j),g0=c.glo
   c.strokeStyle=T('encre',.04);c.lineWidth=6;c.stroke(M);
   c.strokeStyle=T('os',.9,.5);c.lineWidth=1.4;c.stroke(M);
   /* les yeux : deux grappes qui pleurent l'encre */
-  for(const d of [-1,1])YX.forEach(([ex,ey,es],i)=>{const X0=d*ex*lp(.94,1,j),Y0=ey<-10?Yh+(ey+22)*lp(.62,1,j)-lp(4,0,j):ey*1.2,k=typeof R==='function'?R(i*2+(d>0?1:0)):R;if(i<3){c.strokeStyle=T('encre',.02);c.lineWidth=es*.5;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(X0+d*6,Y0+es*1.6,X0+d*3,Y0+es*(2.6+.5*Math.sin(TT+i)));c.stroke()}
-    c.fillStyle=T('encre',0);c.beginPath();c.ellipse(X0,Y0,es*1.35,es*1.1,d*.3,0,TAU);c.fill();if(k<.03)return;lueur(c,X0,Y0,es*3.4,.34*k,'190,232,244');c.save();c.translate(X0,Y0);c.rotate(d*(.25+i*.1));c.fillStyle='#f2fbf6';c.beginPath();c.ellipse(0,0,es,es*.76*k,0,0,TAU);c.fill();c.fillStyle='#030817';c.beginPath();c.ellipse(0,0,es*.2,es*.7*k,0,0,TAU);c.fill();c.restore()});
+  for(const d of [-1,1])YX.forEach(([ex,ey,es],i)=>{const X0=d*(ey<-10?ex*lp(.94,1,j):Math.max(ex*lp(.94,1,j),mw+(i===8?28:14))),/* ceux des joues restent hors des lèvres */Y0=ey<-10?Yh+(ey+22)*lp(.62,1,j)-lp(4,0,j):ey*1.2,k=typeof R==='function'?R(i*2+(d>0?1:0)):R;if(i<3){c.strokeStyle=T('encre',.02);c.lineWidth=es*.5;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(X0+d*6,Y0+es*1.6,X0+d*3,Y0+es*(2.6+.5*Math.sin(TT+i)));c.stroke()}
+    if(k>.03)lueur(c,X0,Y0,es*3.4,.34*k,'190,232,244');c.save();c.translate(X0,Y0);c.scale(d,1);OEILB(c,0,0,es*1.05,-.2-i*.015,k,{gx:-.12,gy:.45});c.restore()});
   c.restore()}
 /* vu du dedans : le palais et la mâchoire se referment sur ce qu'il avale. k : 0 grand ouvert, 1 fermé */
 function dedans(c,k,TT){const N=11,rang=(haut,pr)=>{const s=pr?1:.74,y0=haut?lp(-150,268,k)+(pr?16:-14):lp(690,272,k)-(pr?16:-14),d=haut?1:-1,arc=x=>y0+d*-.00055*(x-480)*(x-480)*-1*lp(1,.25,k),P=[[-260,haut?-300:840]];for(let i=0;i<=24;i++){const x=-260+i*60;P.push([x,arc(x)+d*7*Math.sin(i*1.9)])}P.push([1220,haut?-300:840]);

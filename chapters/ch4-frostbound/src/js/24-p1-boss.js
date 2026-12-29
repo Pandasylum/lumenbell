@@ -158,4 +158,5 @@ return{dessine}})();
 /* levée du geste d'un coup : monte avant l'annonce, retombe en glissant après le coup */
 function castRaise(q,T){const a0=q.k==='boule'?q.th-P1T.roule-.75:q.t0-.3,a1=q.k==='boule'?q.th-P1T.roule+1:q.th+.15;return es((T-a0)/.55)*(1-es((T-a1)/.6))}
 /* main et lanterne d'un Frère, sans le dessiner : d'où partent les sorts, où porte le contre (l'axe tourne avec lui) */
-function broPts(b,st){const s=st.k*st.sc,fx=1-2*(st.o.yaw||0),n=ik(SH_N,st.o.pose.hn).H,f=ik(SH_F,st.o.pose.hf).H,pe=st.o.pen||0,Wp=p=>{const a=p[0]*fx,z=p[1]+70;return[st.wx+(st.o.dx||0)+(a*Math.cos(pe)-z*Math.sin(pe)+(st.o.av||0))*s,st.y+b.dy+(a*Math.sin(pe)+z*Math.cos(pe)-70+(st.o.acc||0))*s]};return{hand:Wp(n),lant:Wp([f[0]-1,f[1]+15]),mouth:Wp([-22,-126])}}
+function broPts(b,st){const s=st.k*st.sc,fx=1-2*(st.o.yaw||0),nk=ik(SH_N,st.o.pose.hn),n=nk.H,f=ik(SH_F,st.o.pose.hf).H,pe=st.o.pen||0,Wp=p=>{const a=p[0]*fx,z=p[1]+70;return[st.wx+(st.o.dx||0)+(a*Math.cos(pe)-z*Math.sin(pe)+(st.o.av||0))*s,st.y+b.dy+(a*Math.sin(pe)+z*Math.cos(pe)-70+(st.o.acc||0))*s]};const an=Math.atan2(n[1]-nk.E[1],(n[0]-nk.E[0])*fx),co=Math.cos(an),si=Math.sin(an),fy=co<0?-2.6:2.6;   /* prise : au creux du poing, comme main4 */
+ return{hand:Wp(n),prise:Wp([(n[0]*fx+co*10.8-si*fy)*fx,n[1]+si*10.8+co*fy]),lant:Wp([f[0]-1,f[1]+15]),mouth:Wp([-22,-126])}}

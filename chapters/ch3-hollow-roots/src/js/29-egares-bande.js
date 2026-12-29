@@ -119,7 +119,7 @@ function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=
   X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.16+.14*rgE)*nk+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.beginPath();X.arc(760,330,400,0,TAU);X.fill();X.restore();
   const E1=ENT1.on(),EU=t-S.cineT0;web(t,tellK,rgE,E1?ENT1.relie(t):IDS.filter(i=>!arrivalOf(i,t)));if(E1)ENT1.bougies(EU,t);
   const K=ctxMain.canvas.width/W,zc=S.mode==='intro'?1.25:1;
-  const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts,[3,4,5].map(k=>({y:SL[k].y+21,fn:()=>cassees(t,k)}))).sort((a,b)=>a.y-b.y);
+  const ord=IDS.map(i=>({y:SL[i].y,i})).concat(acts,[3,4,5].map(k=>({y:SL[k].y+21,fn:()=>cassees(t,k)})),(S.th||[]).filter(h=>h.k==='ecorce').map(h=>({y:SO.ecY(h,t),fn:()=>SO.drawEcorce(h,t,ov,1)}))).sort((a,b)=>a.y-b.y);
   /* deux passes : les surfaces pleines des égarés de devant, puis le dessin (ce qu'elles cachent n'est pas peint) */
   FR++;const ids9=IDS.length,OCC=ord.map(()=>[]),un=(it,n,pre)=>{if(it.fn){if(!pre)it.fn();return}const i=it.i,Q=SL[i],o=ko?ov[i]||{}:EG.EB.PB(ov[i]||{},i,t),a=arrivalOf(i,t);let gk=1;
     let gr=1;if(a){if(pre)return;gr=arriveE(i,a,t);if(gr<=0)return;gk=Math.max(.001,clE((gr-TF.t0)/(1-TF.t0)))}

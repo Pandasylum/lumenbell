@@ -25,3 +25,9 @@
 - 27 déc. 2026, mains (docs/decisions/2026-12-27-mains-personnages.md) : index du Doyen : `chutH` le pose sur les lèvres, il suit la tête.
 - 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : rayons des films : mêmes changements dans docs/planches/src-c6-scenes et les fichiers fabriqués. `onde6`, `ondeSol` (18-contres.js) et la gloire du géant (18-elements.js) : pièce commune, mêmes changements dans docs/planches/src-c6-sorts.
 - 28 déc. 2026, œil de la porte (`docs/decisions/2026-12-28-c5-chambre-masse-c6-oeil.md`) : `K6.oeilPorte` (`12-oeil.js`) sert à l'intro et au combat ; il reprend la porte déjà peinte pour la plier, donc l'appeler après elle.
+
+## 29 déc. 2026 : quatre défauts relevés à l'œil neuf
+- Vharos : `VH.dedans` (13-vharos.js) peint l'intérieur du corps derrière la cuirasse, jusque sous ses bords ; servi aussi par `RS.draw`.
+- Aile proche de Nocthrys : option `flanc` de `NO.aile` (1 : pan sombre à plis et couture d'écailles, .5 : pan seul, en vol) ; `DN.attache` pose la racine d'écailles au pied de l'os.
+- Doyen : `dressee`, `fosse`, `quartiers` (dalle cuite une fois, elle casse sur ses fentes) ; `breche`, `ecart` (planches rompues, fers arrachés).
+- L'aile (toile, pan de flanc, couture) et son pied sont dans `shared/js/33-chair.js` (`LB.chair.aile`, `LB.chair.attache`), les mêmes au C7.

@@ -12,13 +12,21 @@ const poly=(c,P,col)=>{c.fillStyle=col;c.beginPath();P.forEach((p,i)=>c[i?'lineT
 const trait=(c,P,l,col)=>{c.strokeStyle=col;c.lineWidth=l;c.lineCap=c.lineJoin='round';c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.stroke()};
 /* un bloc taillé du pont : la pierre commune (LB.pierre.bloc) ; or : la lumière de l'esprit tient à son arête du dessous */
 function bloc(c,x,y,l,h,r,sd,or){LB.pierre.bloc(c,sd,x,y,r,l,h,FXN.PT.pont);if(or>.02){c.save();c.translate(x,y);c.rotate(r);c.globalAlpha*=Math.min(1,or);const F=[[-l/2+2,h/2-1],[l/2-2,h/2-1]];trait(c,F,4.6,'#e2832a');trait(c,F,2,'#fff1c0');c.restore()}}
-const gravat=(c,x,y,s,sd)=>{c.fillStyle='rgba(14,6,24,.5)';c.beginPath();c.ellipse(x+2*s,y+1,11*s,2.4*s,0,0,TAU);c.fill();bloc(c,x,y-5*s,20*s,11*s,(HZ(sd,3)-.5)*.3,sd,0)};
+/* ce qui est tombé sur le tablier : la pierre du pont, dans l'ombre de ses dalles, son ombre serrée au contact et des miettes à son pied. (x, y) : le dessous du bloc */
+const SOL_={pal:['#1d1029','#4f3650','#8b6272'],lis:'255,204,174',nuit:'8,3,18'},pose=(c,x,y,l,h,r,sd)=>{c.save();c.translate(x+l*.1,y-1);c.scale(1,.2);const R=l*.86,G=c.createRadialGradient(0,0,l*.2,0,0,R);G.addColorStop(0,'rgba(8,3,18,.86)');G.addColorStop(.55,'rgba(8,3,18,.62)');G.addColorStop(1,'rgba(8,3,18,0)');c.fillStyle=G;c.fillRect(-R,-R,2*R,2*R);c.restore();
+  const L=Math.max(12,Math.round(l/6)*6),E=Math.max(6,Math.round(h/4)*4),b=((E+L*.5+12)*.46-6)*h/E;LB.pierre.bloc(c,sd,x,y-b,r,l,h,SOL_);const q=LB.da.rn(sd*31+7);for(let i=0;i<3+l*.07;i++)LB.pierre.gravat(c,q,x+(q()-.5)*l*1.7,y+1+4*q(),l*(.03+.05*q()),SOL_)},
+ gravat=(c,x,y,s,sd)=>pose(c,x,y+2*s,20*s,11*s,(HZ(sd,3)-.5)*.2,sd);
 /* un morceau de lui : la roche brute de son corps, dans ses rouges */const ROC={...FXN.PT.feu,brut:1},roc=(c,x,y,z,r,i)=>{const g=HZ(i,91),k=z*(.45+1.5*g*g*g+(i%7?0:.5));LB.pierre.bloc(c,i,x,y,r,k*(1.7+1.5*HZ(i,92)),k*(1.1+.9*HZ(i,93)),ROC)};
 /* les étincelles que le coup arrache : des gouttes de feu communes, tête ronde et queue dans leur course ; u depuis le coup, n nombre, v vitesse, an sens, ou ouverture */
 const etinc=(c,p,u,n,v,sd,an,ou)=>{if(u<0||u>1.1)return;for(let i=0;i<n;i++){const t=u/(.5+.6*HZ(i,sd));if(t>=1)continue;const a=an+(HZ(i,sd+1)-.5)*ou,s=v*(.4+.8*HZ(i,sd+2)),q=u*(1-.25*u),vx=Math.cos(a)*s*(1-.5*u),vy=Math.sin(a)*s*(1-.5*u)+1240*u;LB.matiere.flammeche(c,p[0]+Math.cos(a)*s*q,p[1]+Math.sin(a)*s*q+620*u*u,Math.atan2(vy,vx),(6+11*HZ(i,sd+3)*HZ(i,sd+4))*(1-t*t),i,u)}};
 const eclat=(c,x,y,z,r,i)=>LB.pierre.vole(c,i,x,y,r,z*1.15,FXN.PT.pont);
+/* une dalle partie laisse voir son lit de moellons, plus bas, dans l'ombre du bord du fond : jamais un aplat noir. L : son contour, dont chaque côté s'ébrèche */
+const lit_=(c,L,sd)=>{const u=LB.da.rn(sd),O={pal:['#170b20','#3d2742','#70506a'],lis:'255,204,174',nuit:'8,3,18'},X=L.map(p=>p[0]),V=L.map(p=>p[1]),x0=Math.min(...X)-4,x1=Math.max(...X)+4,y0=Math.min(...V),y1=Math.max(...V);c.save();c.beginPath();
+  L.forEach((a,i)=>{const b=L[(i+1)%L.length],N=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/9));for(let j=0;j<N;j++){const w=j/N;c.lineTo(a[0]+(b[0]-a[0])*w+(u()-.5)*3,a[1]+(b[1]-a[1])*w+(u()-.5)*(j?4:1))}});c.closePath();c.clip();c.fillStyle='#24132c';c.fillRect(x0,y0-4,x1-x0,y1-y0+8);
+  for(let y=y0+3;y<y1+5;y+=4.5)for(let x=x0+4*u();x<x1;x+=6+6*u())LB.pierre.gravat(c,u,x,y+2*u(),3.4+3.2*u(),O);
+  const G=c.createLinearGradient(0,y0,0,y1);G.addColorStop(0,'rgba(10,3,18,.9)');G.addColorStop(.35,'rgba(10,3,18,.48)');G.addColorStop(1,'rgba(10,3,18,.1)');c.fillStyle=G;c.fillRect(x0,y0-4,x1-x0,y1-y0+8);c.restore()};
 /* un bloc qui retombe, rebondit de rien et reste ; f : secondes depuis sa chute ; trou(x, i) : de combien il descend quand le pont cède */
-const tombe=(c,i,x0,y0,vx,vy,S,l,h,r0,f,trou)=>{const T_=(-vy+Math.sqrt(vy*vy+4*620*(S-y0)))/1240,t=Math.min(f,T_),r=Math.max(0,f-T_),X=x0+vx*t+vx*.12*(1-Math.exp(-r*6)),d=trou?trou(X,i):0,Z=y0+vy*t+620*t*t-12*Math.abs(Math.sin(r*11))*Math.exp(-r*7)+d;if(d>260)return;if(f>T_&&!d){c.fillStyle='rgba(10,4,20,.45)';c.beginPath();c.ellipse(X,S+2,l*.6,3.4,0,0,TAU);c.fill()}bloc(c,X,Z-h*.42,l,h,f>T_?r0+d*.008:t*(i%2?7:-6),i+40,0)};
+const tombe=(c,i,x0,y0,vx,vy,S,l,h,r0,f,trou)=>{const T_=(-vy+Math.sqrt(vy*vy+4*620*(S-y0)))/1240,t=Math.min(f,T_),r=Math.max(0,f-T_),X=x0+vx*t+vx*.12*(1-Math.exp(-r*6)),d=trou?trou(X,i):0,Z=y0+vy*t+620*t*t-12*Math.abs(Math.sin(r*11))*Math.exp(-r*7)+d;if(d>260)return;if(f>T_+.4&&!d)return pose(c,X,S+6,l,h,r0*.6,i+40);LB.pierre.bloc(c,i+40,X,Z-h*.42,f>T_?r0*.6+d*.008:t*(i%2?7:-6),l,h,SOL_)};
 /* poussière de pierre, mauve comme la nuit du pont */
 const poudre=(c,x,y,u,k,sd)=>{if(u<0||u>1.5)return;const A=c.globalAlpha,q=u/1.5,e=eo(q*1.3);for(let i=0;i<10;i++){const a=-Math.PI*(.02+.96*HZ(i,sd)),d=(26+120*HZ(i,sd+1))*k*e,R=(20+34*HZ(i,sd+2))*k*(.45+.9*e);c.globalAlpha=A*.62*(1-sm(q))*Math.min(1,u*22);c.drawImage(G_.bouffee(['#4b3450','#87667f','#c9a6a8'],i%4),x+Math.cos(a)*d-R,y+Math.sin(a)*d*.5-R,2*R,2*R)}c.globalAlpha=A};
 /* le parapet du premier plan passe devant l'esprit : rien de lui ne descend sous l'arête y */
@@ -86,8 +94,8 @@ const bras=(()=>{const{choc:C,mur:D}=T.bras,Q_=[624,199],XA=252,XB=406,E={pas:{a
   cles:[[0,20,-104,-1.4,.0,.3,1,120],[.3,8,-92,-2.0,-.16,.9,2,104],[.58,-10,-70,-3.5,-.06,1,3,98],[.7,0,-66,-4.1,.12,1.2,3,112],[D,44,-64,-5.75,.4,2.2,-6,158,1],[C,46,-104,-6.7,.16,2,-4,172,1],[1.28,36,-116,-7.5,-.06,1,2,170],[1.7,30,-110,-7.68,0,.5,1.4,166],[9,22,-104,-7.7,0,.3,1,164]]};
  const POSE=piste([[0,{lean:0,tete:0,plie:0,dx:0,dy:0,rot:0,nn:[0,0],ff:[0,0]}],[C-.1,{lean:-.02,tete:.1,plie:.15,dx:3}],[C-.01,{lean:.01,tete:.12,plie:.2,dx:5}],[C+.07,{lean:.24,tete:.66,plie:0,dx:20,dy:-7,rot:.04,nn:[44,-74],ff:[22,-70]},'o'],[C+.42,{lean:.2,tete:.5,plie:.3,dx:54,dy:0,rot:.03,nn:[50,-70],ff:[26,-66]},'o'],[1.9,{lean:-.14,tete:-.2,plie:.8,dx:50,dy:2,rot:0,nn:[2,14],ff:[8,16]}],[2.5,{lean:-.12,tete:-.14,plie:.6,dx:40,dy:1,nn:[-4,12],ff:[8,12]}],[3.3,{lean:0,tete:0,plie:0,dx:0,dy:0,nn:[0,0],ff:[0,0]}]]);
 /* les gros morceaux retombent sur les dalles et y restent */
- const VX=[-190,-120,-260,60,-70,-330,130,-20],SOL=[4,12,9,16,18,14,8,22],LB_=[44,30,36,26,34,24,30,22],HB=[24,18,20,16,18,15,18,14],RB=[.06,-.12,.1,-.05,.16,-.1,.08,.02];
- const morceaux=(c,v,trou)=>{for(let i=0;i<8;i++)tombe(c,i,Q_[0]-20,Q_[1],VX[i],-60-190*HZ(i,31),Y+SOL[i],LB_[i],HB[i],RB[i],v,trou)};
+ /* aucun bloc entre 515 et 630 : la dalle dressée de la rage 2 y est, les pierres passeraient au travers */const VX=[-190,-155,-260,-312,-163,-330,130,50],SOL=[4,12,9,16,18,14,8,22],LB_=[44,30,36,26,34,24,30,22],HB=[24,18,20,16,18,15,18,14],RB=[.06,-.12,.1,-.05,.16,-.1,.08,.02];
+ const morceaux=(c,v,trou)=>{for(const i of[0,2,6,1,3,5,4,7])/* du fond vers nous */tombe(c,i,Q_[0]-20,Q_[1],VX[i],-60-190*HZ(i,31),Y+SOL[i],LB_[i],HB[i],RB[i],v,trou)};
  return{E,C:[C],
   corps(R,u){const p=POSE(u);R.lean=p.lean;R.tete=p.tete;R.plie=p.plie;R.dx=p.dx;R.nn=p.nn.slice();R.ff=p.ff.slice();R.dN=0;R.flash=0;R.eteint=.6*w(u,C,C+.1)*(1-w(u,2.2,3.2));R.fissure=Math.max(0,1-Math.abs(u-C-.2)/.5);return p},
   cam(c,u){const z=1+.05*sm(w(u,.86,1.08))*(1-sm(w(u,1.5,2.3))),k=secoue(u,[C]),x=560,y=290;c.translate(480+Math.sin(u*83)*k*5,270+Math.cos(u*71)*k*5);c.scale(z*(1+.012*k),z*(1+.012*k));c.translate(-Math.max(480/z,Math.min(960-480/z,x)),-Math.max(270/z,Math.min(540-270/z,y)))},
@@ -125,11 +133,14 @@ const levier=(()=>{const{bascule:C,choc:F}=T.levier,PV=[572,Y+6],GA=128,DR=212,A
   for(let i=0;i<Math.round(L/13);i++){const x=x0+7+i*13+4*HZ(i,14),z=4+3*HZ(i,15),y=15+2.4*(HZ(i,16)-.5);if(x>x1-6)continue;poly(c,[P3(x-z,y+1,a),P3(x-z*.5,y-3.4,a),P3(x+z*.7,y-3,a),P3(x+z,y+.6,a),P3(x+z*.3,y+4,a),P3(x-z*.6,y+3.6,a)],PV_[1+i%3])}
   trait(c,[h0,h1],1.6,PV_[5])};
  /* le trou qu'elle laisse dans le tablier */
- const trou=c=>{const L=[[PV[0]-GA-6,Y+27],[PV[0]-GA-12,Y+16],[PV[0]-GA+2,Y+4],[PV[0]-GA+10,Y-13],[PV[0]-40,Y-15],[PV[0]+30,Y-12],[PV[0]+90,Y-15],[PV[0]+DR-6,Y-12],[PV[0]+DR+10,Y-2],[PV[0]+DR-2,Y+9],[PV[0]+DR+6,Y+26],[PV[0]+70,Y+28],[PV[0]-30,Y+26]];poly(c,L,'#140a18');c.save();c.beginPath();L.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.clip();poly(c,[[PV[0]-160,Y-20],[PV[0]+200,Y-20],[PV[0]+200,Y-6],[PV[0]-160,Y-4]],PV_[1]);for(let i=0;i<9;i++)trait(c,[[PV[0]-130+i*36,Y-16],[PV[0]-132+i*36,Y-4]],1.3,PV_[0]);c.restore();trait(c,[...L.slice(9),L[0],L[1]],1.6,PV_[4]);
-  for(let i=0;i<9;i++){const x=PV[0]-150+HZ(i,4)*340;trait(c,[[x,Y+(i%2?27:-14)],[x+(HZ(i,5)-.5)*30,Y+(i%2?33:-20)],[x+(HZ(i,6)-.5)*60,Y+(i%2?38:-23)]],1.5,PV_[0])}};
+ const trou=c=>{if(!trou.e)trou.e=LB.cacheLayer(400,70,c=>{c.translate(150-PV[0],30-Y);const L=[[PV[0]-GA-6,Y+27],[PV[0]-GA-12,Y+16],[PV[0]-GA+2,Y+4],[PV[0]-GA+10,Y-13],[PV[0]-40,Y-15],[PV[0]+30,Y-12],[PV[0]+90,Y-15],[PV[0]+DR-6,Y-12],[PV[0]+DR+10,Y-2],[PV[0]+DR-2,Y+9],[PV[0]+DR+6,Y+26],[PV[0]+150,Y+23],[PV[0]+112,Y+29],[PV[0]+70,Y+25],[PV[0]+22,Y+30],[PV[0]-30,Y+24],[PV[0]-84,Y+28]];lit_(c,L,91);
+   /* les pavés rompus du bord proche : leur chant, un par un, et ce qui en est tombé */
+   const u=LB.da.rn(23);for(let i=10;i<L.length;i++){const p=L[i],q=L[(i+1)%L.length];for(let w=.04;w<.95;){const l=.16+.2*u(),A=[lp(p[0],q[0],w),lp(p[1],q[1],w)],Z=[lp(p[0],q[0],Math.min(1,w+l-.03)),lp(p[1],q[1],Math.min(1,w+l-.03))],h=2+2.2*u();poly(c,[A,Z,[Z[0],Z[1]+h*.6],[A[0],A[1]+h]],PV_[2+Math.round(u())]);if(u()>.45)trait(c,[A,[lp(A[0],Z[0],.7),lp(A[1],Z[1],.7)]],.9,PV_[4]);w+=l}}
+   for(let i=0;i<16;i++)LB.pierre.gravat(c,u,PV[0]-GA+u()*(GA+DR-10),Y+24+9*u(),1.6+2.6*u(),SOL_);
+   for(let i=0;i<9;i++){const x=PV[0]-140+HZ(i,4)*330;trait(c,[[x,Y+(i%2?28:-14)],[x+(HZ(i,5)-.5)*30,Y+(i%2?33:-20)],[x+(HZ(i,6)-.5)*60,Y+(i%2?38:-23)]],1.2,PV_[0])}},{k:2.5});c.drawImage(trou.e,PV[0]-150,Y-30,400,70)};
  const casse=78;
- const VX=[-130,60,-210,150,-60,210],SOL=[14,18,9,12,24,20],LL=[50,40,30,34,26,24],HL=[22,20,17,18,15,14],RL=[.06,-.12,.1,-.05,.16,-.1],BOUT=P3(DR-16,4,AM);
- const morceaux=(c,f,trou)=>{for(let i=0;i<6;i++)tombe(c,i,BOUT[0]-10,BOUT[1],VX[i],-90-160*HZ(i,31),Y+SOL[i],LL[i],HL[i],RL[i],f,trou)};
+ const VX=[-35,60,95,150,5,210],SOL=[14,18,9,12,24,20],LL=[50,40,30,34,26,24],HL=[22,20,17,18,15,14],RL=[.06,-.12,.1,-.05,.16,-.1],BOUT=P3(DR-16,4,AM);
+ const morceaux=(c,f,trou)=>{for(const i of[2,3,0,1,5,4])tombe(c,i,BOUT[0]-10,BOUT[1],VX[i],-90-160*HZ(i,31),Y+SOL[i],LL[i],HL[i],RL[i],f,trou)};
  const dalle=(c,u)=>{c.save();c.beginPath();c.rect(-300,-400,1600,Y+427);c.clip();plaque(c,ang(u),-GA,u<F?DR:casse,1,1);c.restore()};
  return{E,C:[C],trou,
   corps(R,u){const p=POSE(u);R.lean=p.lean;R.tete=p.tete;R.plie=p.plie;R.dx=p.dx;R.nn=p.nn.slice();R.ff=p.ff.slice();R.dN=0;R.flash=0;R.eteint=.6*w(u,C,C+.1)*(1-w(u,2.9,3.9));R.fissure=Math.max(0,1-Math.abs(u-F-.2)/.5);return{dy:0,rot:p.rot}},
@@ -159,7 +170,7 @@ const finis=()=>(G.restes||[]).filter(k=>!(G.rip&&G.rip.k===k)),fond=c=>{if(fini
 const devant=(c,q)=>{const L=finis();if(!L.length)return;if(q>0){if(q<1.2)L.forEach(k=>scenes[k].reste(c,sousLui(q)));return}const k=L.join();if(!RS||RS.k!==k||!RS.o.width){LB.mem.use('c1-contres');if(RS)LB.mem.zero(RS.o);RS=CASSE.calque(180,860,240,480,LB.ailes.k(pBridge()),x=>L.forEach(n=>scenes[n].reste(x)));RS.k=k}CASSE.pose(c,RS)};
 /* en l'air, ses jambes pendent ; p : la pose du corps (27-gestes.js). Rend de combien il est levé */
 const vol=p=>{const r=p1();return r&&r.k==='levier'?levier.vol(p,r.u):0},pieds=()=>{const r=p1();return r&&r.k==='levier'?1-w(r.u,.92,1.05):1};
-return{scenes,cours,p1,lance,pas,fond,devant,coule,machoire,vol,pieds,secoue,sousBord,outils:{TON,poly,trait,bloc,gravat,eclat,poudre,tombe}}})();
+return{scenes,cours,p1,lance,pas,fond,devant,coule,machoire,vol,pieds,secoue,sousBord,outils:{TON,poly,trait,bloc,gravat,lit:lit_,eclat,poudre,tombe}}})();
 const GUIDE_FIN=.12;   /* le Veilleur a repris sa pose (s après la fin du départ de l'esprit) */
 /* ce qu'on entend, et ce que chaque coup change. Les dégâts tombent au choc */
 const RIP_SON={

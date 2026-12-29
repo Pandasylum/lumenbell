@@ -11,7 +11,7 @@ const toile=(i,c,q)=>{LB.mem.use('lumiere4');const o=LC[i]||(LC[i]=LB.mem.watch(
 const pose=(c,A,al,R)=>{c.save();const g=c.globalAlpha;LB.ailes.raw(c);c.globalAlpha=g*al;c.drawImage(A,R[0],R[1],R[2],R[3],R[0],R[1],R[2],R[3]);c.restore()};
 /* la zone z [x0, y0, x1, y1] du dessin, en pixels de la toile ; sans zone, tout l'écran */
 const zone=(M,z,w,h)=>{if(!z)return[0,0,w,h];let a=w,b=h,e=0,f=0;for(const [x,y] of [[z[0],z[1]],[z[2],z[1]],[z[0],z[3]],[z[2],z[3]]]){const X=M.a*x+M.c*y+M.e,Y=M.b*x+M.d*y+M.f;a=Math.min(a,X);b=Math.min(b,Y);e=Math.max(e,X);f=Math.max(f,Y)}a=Math.max(0,Math.floor(a));b=Math.max(0,Math.floor(b));return[a,b,Math.min(w,Math.ceil(e))-a,Math.min(h,Math.ceil(f))-b]};
-/* o : om ombre 0-1, col sa couleur, src [x,y] la source, re liseré 0-1, w sa largeur, rc sa couleur, ch [x,y,rayon,force] lanterne, tr [x,y,rayon] trou dans l'ombre, al opacité, z zone du dessin [x0,y0,x1,y1] */
+/* o : om ombre 0-1, col sa couleur, src [x,y] la source, re liseré 0-1, w sa largeur, rc sa couleur, ch [x,y,rayon,force,côté du liseré : 1 à gauche, -1 à droite] lanterne, tr [x,y,rayon] trou dans l'ombre, al opacité, z zone du dessin [x0,y0,x1,y1] */
 function eclaire(c,f,o){if((o.om||0)<.01&&(o.re||0)<.01&&!(o.ch&&o.ch[3]>.01))return f(c);const M=mat(c),a=toile(0,c),A=a.canvas,W0=A.width,H0=A.height,z=Math.hypot(M.a,M.b),R=zone(M,o.z,W0,H0);if(R[2]<2||R[3]<2)return f(c);
   const borne=(x,q=R)=>{x.save();x.beginPath();x.rect(...q);x.clip();x.clearRect(...q)},copie=(x,I,dx,dy,q=R)=>x.drawImage(I,q[0],q[1],q[2],q[3],q[0]+(dx||0),q[1]+(dy||0),q[2],q[3]);
   borne(a);a.save();a.setTransform(M);const rendu=f(a);a.restore();a.setTransform(1,0,0,1,0,0);let b=null;
@@ -21,7 +21,7 @@ function eclaire(c,f,o){if((o.om||0)<.01&&(o.re||0)<.01&&!(o.ch&&o.ch[3]>.01))re
   if(o.ch&&o.ch[3]>.01){const p=new DOMPoint(o.ch[0],o.ch[1]).matrixTransform(M),r=o.ch[2]*z,k=o.ch[3],x0=Math.max(R[0],Math.floor(p.x-r)),y0=Math.max(R[1],Math.floor(p.y-r)),Q=[x0,y0,Math.min(R[0]+R[2],Math.ceil(p.x+r))-x0,Math.min(R[1]+R[3],Math.ceil(p.y+r))-y0];   /* rien ne change au-delà de son rayon */
     if(Q[2]>1&&Q[3]>1){const d=toile(3,c),deg=(al,q)=>{const g=d.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,'rgba('+q+','+al+')');g.addColorStop(.45,'rgba('+q+','+al*.5+')');g.addColorStop(1,'rgba('+q+',0)');return g};
     borne(d,Q);copie(d,A,0,0,Q);d.globalCompositeOperation='source-in';d.fillStyle=deg(.9*k,'255,150,62');d.fillRect(...Q);a.globalCompositeOperation='overlay';copie(a,d.canvas,0,0,Q);a.globalCompositeOperation='source-atop';
-    d.globalCompositeOperation='source-over';d.clearRect(...Q);copie(d,A,0,0,Q);d.globalCompositeOperation='source-in';d.fillStyle=deg(1,'255,206,130');d.fillRect(...Q);d.globalCompositeOperation='destination-out';copie(d,A,3.4*z,-.8*z,Q);a.globalAlpha=Math.min(1,k);copie(a,d.canvas,0,0,Q);a.globalAlpha=1;d.restore()}}
+    d.globalCompositeOperation='source-over';d.clearRect(...Q);copie(d,A,0,0,Q);d.globalCompositeOperation='source-in';d.fillStyle=deg(1,'255,206,130');d.fillRect(...Q);d.globalCompositeOperation='destination-out';copie(d,A,3.4*z*(o.ch[4]||1),-.8*z,Q);a.globalAlpha=Math.min(1,k);copie(a,d.canvas,0,0,Q);a.globalAlpha=1;d.restore()}}
   if(b){a.globalAlpha=Math.min(1,o.re);copie(a,b.canvas);a.globalAlpha=1;b.restore()}
   a.restore();pose(c,A,o.al==null?1:o.al,R);return rendu}
 /* la nuit, percée de lumières [x, y, rayon, force] ; vig : la vignette du plan, posée deux fois dans la même toile (une seule copie d'écran) */

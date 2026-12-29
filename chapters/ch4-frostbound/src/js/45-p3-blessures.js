@@ -1,22 +1,26 @@
 const BLW=(()=>{const {T,poly,brise,ligne,forme}=K4,G=620;/* un seul corps blessé en mémoire, deux le temps d'un passage ; cuit par prevoir() pendant la pause d'avant la rage */
 let C={},vus=[];LB.mem.set('p3-blessures',{uses:['p3'],free(){for(const k in C)LB.mem.zero(C[k]);C={};vus=[]}});
 /* découpes : museau et dos dans le repère du corps, aileron et queue en parts de la plume */
-const MUS=[[2,-40],[11,-21],[19,-13],[27,-19],[34,-8],[45,-14],[52,-25],[63,-20],[70,-33],[80,-37],[83,-80],[2,-80]],
+const MUS=[[2,-40],[11,-21],[18,-13],[25,-16],[29,-26],[38,-31],[49,-30],[57,-25],[61,-15],[67,-19],[71,-33],[80,-37],[83,-80],[2,-80]],   /* la glace tient encore autour de l'orbite : l'œil reste logé dans son os */
+  CREVE=[[2,-40],[11,-21],[19,-13],[27,-19],[34,-8],[45,-14],[52,-25],[63,-20],[70,-33],[80,-37],[83,-80],[2,-80]],   /* les petits yeux partis avec le front */
   DOS=[[208,-90],[216,-36],[227,-20],[237,-23],[249,-10],[263,-13],[277,-5],[291,-10],[304,-7],[318,-90]],
   /* une grande déchirure en biais, une seule fente profonde le long d'une barbe */
   FIN=[[-.4,-.6],[.15,-.62],[.25,-.6],[.33,-.52],[.36,-.34],[.4,-.47],[.52,-.44],[.64,-.31],[.8,-.27],[1.3,-.24],[1.3,-1.5],[-.4,-1.5]],
   QUE=[[.3,-1.6],[.31,-.8],[.4,-.74],[.45,-.6],[.37,-.42],[.5,-.52],[.6,-.4],[.64,-.24],[.72,-.1],[.7,.5],[2,.5],[2,-1.6]];
 const dedans=(P,x,y)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])k=!k}return k};
-const creve=(x,y)=>dedans(MUS,x,y-3)||dedans(MUS,x,y+3);
-const bordM=MUS.slice(1,10),bordD=DOS.slice(1,9);
+const creve=(x,y)=>dedans(CREVE,x,y-3)||dedans(CREVE,x,y+3)||dedans(CREVE,x-6,y);
+const bordM=MUS.slice(1,12),bordD=DOS.slice(1,9);
 /* côte effilée, large au pied, en pointe (ou cassée net) au bout */
 const cote=(c,P,w,net,col,m)=>{const A=[],Z=[];for(let i=0;i<=8;i++){const k=i/8,q=1-k,x=q*q*P[0][0]+2*q*k*P[1][0]+k*k*P[2][0],y=q*q*P[0][1]+2*q*k*P[1][1]+k*k*P[2][1],W=w*(net?1-.25*k:1-Math.pow(k,1.7))+(m||0)*(k<1?1:.4)*.5;A.push([x-W,y]);Z.push([x+W,y])}poly(c,[...A,...Z.reverse()],col)};
 /* dans le calque du corps : la matière part vraiment, dessous l'encre et l'os */
 function plaies(c,A,bl,p){const troue=P=>{c.save();c.globalCompositeOperation='destination-out';c.fillStyle='#000';c.fill(forme(P));c.restore()};
-  if(bl.mus){troue(MUS);const M=bordM,O=M.map((q,i)=>[q[0]+(i%2?1.6:-1),q[1]+(i%2?12:8)]);poly(c,[...M,...O.slice().reverse()],T('encre',.05));
-    for(let i=0;i<M.length-1;i++){const a=M[i],b=M[i+1],k=[lp(a[0],b[0],.5),lp(a[1],b[1],.5)+6];poly(c,[a,b,k],T('os',i%2?.62:.36))}
-    brise(c,M,T('os',1),1.9);
-    for(const L of [[[34,-6],[38,6],[33,13],[37,21]],[[63,-18],[72,-6],[69,4],[80,16],[78,27]],[[80,-36],[96,-30],[103,-18],[118,-14]],[[19,-12],[17,-3],[22,4]]]){brise(c,L,T('encre',0),3.4);brise(c,L.map(q=>[q[0]+1.7,q[1]+.9]),T('os',.98,.85),1.1)}}
+  if(bl.mus){troue(MUS);const M=bordM,H=LB.matiere.H,F=M.map((q,i)=>[q[0]+2.5+2*H(i,3),q[1]-5-5*H(i,4)]),d=A?-.1:0;
+    /* derrière le bord, le creux du crâne, puis l'autre joue, cassée plus haut : on voit l'épaisseur de la tête */
+    c.save();c.clip(p);c.globalCompositeOperation='destination-over';poly(c,[...M,...M.map((q,i)=>[q[0]+1,q[1]-2.6-1.6*H(i,5)]).reverse()],T('encre',.03));for(let i=0;i<M.length-1;i++)poly(c,[M[i],M[i+1],F[i+1],F[i]],T('peau',.2+.16*H(i,6)+d));brise(c,F,T('os',.5),2);c.restore();
+    /* la tranche de la glace : une facette par éclat, plus haute là où il en est parti davantage, et son ombre dessous */
+    const e=M.map((q,i)=>3.4+4.4*H(i,7)),O=M.map((q,i)=>[q[0]+(H(i,8)-.5)*3,q[1]+e[i]]);poly(c,[...M,...O.map(q=>[q[0]+1,q[1]+1.8]).reverse()],T('encre',.06,.7));
+    for(let i=0;i<M.length-1;i++){const a=M[i],b=M[i+1],m=b[1]<a[1]?.42:.78;poly(c,[a,b,O[i+1],O[i]],T('peau',m-.14+d));poly(c,[a,b,[lp(O[i][0],O[i+1][0],.35),lp(O[i][1],O[i+1][1],.35)]],T('peau',m+.1+d))}
+    brise(c,M,T('os',1),1.1)}
   if(bl.dos){troue(DOS);const M=bordD;
     /* fond de la plaie : l'intérieur de l'autre flanc, plus bas que l'échine */
     const F=[];for(let i=0;i<=10;i++){const x=lp(216,304,i/10);F.push([x,-hw(x/SL)*(.66+.08*Math.sin(i*2.3))])}poly(c,[...F,...M.slice().reverse()],T('encre',.04));
@@ -84,7 +88,6 @@ const angle=(p,d,u)=>{const f=ez(cl((p-TOUR_T.retard*u)/(1-TOUR_T.retard)));retu
 /* le flanc, tel qu'il est peint de profil, sur une feuille à part */
 function flanc(o){const k=Math.min(LB.dpr*1.1,1.6);if(buf&&buf._k===k&&buf._n<1&&Math.abs(o.t-buf._t)<.05){buf._n++;return buf}if(!buf||buf._k!==k){buf=document.createElement('canvas');buf.width=(SL+44)*k;buf.height=250*k;buf._k=k}buf._t=o.t;buf._n=0;const x=buf.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,buf.width,buf.height);x.setTransform(k,0,0,k,24*k,140*k);shark(x,SL*.45,0,Object.assign({},o,{a:0,part:'flanc'}));return buf}
 const PLQ=[[[[-12,-1],[4,-14],[24,-28],[34,-11],[10,3]],.66],[[[24,-28],[52,-42],[64,-20],[34,-11]],.84],[[[52,-42],[90,-55],[98,-30],[64,-20]],.64],[[[90,-55],[140,-66],[140,-38],[98,-30]],.74],[[[-12,-1],[10,3],[34,-11],[64,-20],[60,5],[42,18],[13,8]],.52],[[[64,-20],[98,-30],[106,-2],[60,5]],.44],[[[98,-30],[140,-38],[132,12],[106,-2]],.5],[[[60,5],[106,-2],[132,12],[112,52],[88,30],[42,18]],.36]];
-const FEL=[[[30,-22],[42,-14],[38,-6],[50,2]],[[84,-48],[92,-32],[86,-18],[98,-8],[94,4]],[[112,-52],[118,-40],[114,-30]]];
 const MAC=[[8,-8],[-28,-3],[-64,-9],[-82,-6],[-77,6],[-54,18],[-18,27],[20,25],[24,2]],MF=[[[3,2,5,4],.72],[[2,1,6,5],.56],[[1,0,8,6],.4],[[8,7,6],.24]];
 function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Math.sin(Math.PI*cl(p)),s0=S.sc||SC(),th=u=>angle(p,d,u);
   const jaw=Math.max(S.jaw||0,lp(S.jaw||0,TOUR_T.gueule,Math.pow(m,.8))),o={t,jaw,bite:S.bite,gash:S.gash,adv:A,eyesK:S.eyesK,tear:0,finEye:S.finEye,lan:(1-cl((S.X-SL*.45*s0-330)/250))*(1-S01(d>0?p:1-p,0,.25))};
@@ -98,13 +101,14 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
   const Cn=Math.cos(th(.33)),pr=Cn>=0?1:-1;
   part(.95,'queue');nag(-pr);aileron();part(.77,'petites');
   /* le corps, de la queue vers la tête : la tranche, puis le flanc qu'on voit encore */
-  const bande=(xa,xb,off,k,dy)=>{const e=(xb[0]-xa[0])/(xb[1]-xa[1]);if(Math.abs(e)<.02)return;const X=(xa[1]+24)*ik,w=Math.min(im.width-X,(xb[1]-xa[1]+.9)*ik);c.save();c.transform(e,0,0,k,xa[0]+off,dy);c.drawImage(im,X,0,w,im.height,0,-140,w/ik,250);c.restore()};
+  /* dy2 : la hauteur au bord suivant ; chaque bande rejoint la voisine, sans marche */
+  const bande=(xa,xb,off,k,dy,dy2)=>{const e=(xb[0]-xa[0])/(xb[1]-xa[1]);if(Math.abs(e)<.02)return;const X=(xa[1]+24)*ik,w=Math.min(im.width-X,(xb[1]-xa[1]+.9)*ik);c.save();c.transform(e,((dy2==null?dy:dy2)-dy)/(xb[1]-xa[1]),0,k,xa[0]+off,dy);c.drawImage(im,X,0,w,im.height,0,-140,w/ik,250);c.restore()};
   const M=24;
   for(let i=M;i>0;i--){const ub=lp(.27,1,i/M),ua=lp(.27,1,(i-1)/M),um=(ua+ub)/2,a=th(um),C=Math.cos(a),s=Math.sin(a),z=at(zs,um),k=K(z),h=hw(um),w=h*.7,cote=C>=0?1:-1,ouv=bl.dos&&um>.48&&um<.71;
     if(um<.96&&s>.16){const y=yAt(um)*k+z*TOUR_T.plonge,ht=(ouv?.34:1)*h*k,rx=w*s*k;c.save();c.translate(px(um),y);{const H1=(h+h*.84)*k*75/70,y0=-h*k*75/70,f=Math.max(0,(-ht-y0)/H1),W0=Q.tr.width,H0=Q.tr.height;if(ouv)c.drawImage(Q.tr,0,H0*f,W0,H0*(1-f),-rx*60/56,y0+H1*f,rx*2*60/56,H1*(1-f));else c.drawImage(Q.tr,-rx*60/56,y0,rx*2*60/56,H1)}
       if(ouv){c.fillStyle=T('encre',.04);c.beginPath();c.ellipse(0,-ht,rx*.92,4,0,0,TAU);c.fill();if(A>0){c.fillStyle='rgba(200,238,236,'+.5*A+')';c.beginPath();c.ellipse(0,-ht,rx*.6,2.4,0,0,TAU);c.fill()}if(i%2)for(const q of [-1,1])BLW.cote(c,[[q*rx*.8,-ht+4],[q*rx*1.04,-h*k*.8],[q*rx*.66,-h*k*1.14]],2.6,0,T('os',.9),0)}
       c.restore()}
-    bande([px(ua),ua*SL],[px(ub),ub*SL],cote*w*.62*s*k,k,z*TOUR_T.plonge)}
+    {const bord=u=>[px(u)+cote*hw(u)*.434*Math.sin(th(u))*K(at(zs,u)),u*SL],haut=u=>at(zs,u)*TOUR_T.plonge;bande(bord(ua),bord(ub),0,k,haut(ua),haut(ub))}}
   if(Math.abs(Cn)<.72)nag(pr);tete();if(Math.abs(Cn)>=.72)nag(pr);
   if(bl.dos||bl.mus){const C=Math.cos(th(.5)),q=S01(Math.abs(C),.55,.4);if(q>0){c.save();c.globalAlpha=g0*q;c.translate(px(.5),py(.5,0));c.scale(C,1);c.translate(-.5*SL,0);BLW.suinte(c,t,Object.assign({},bl,{mus:0,nag:0,queue:0}),A,yAt,g0*q);c.restore()}}
   /* des feuillets arrachés suivent la queue */
@@ -129,12 +133,15 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
       /* langue de pages, muscles de la joue */
       for(const q of [-1,1])for(let k=0;k<3;k++)ligne(c,[P(92-k*7,lin(LEV,88)-2,q),P(90-k*7,HGy+8,q,40),J([4-k*9,-6],q)],T('encre',.26+.08*k),3.4-k*.7);c.restore()}
     const facette=(q,L,v,w)=>{const Z=L.map(z=>z.length===2&&typeof z[0]==='number'?P(z[0],z[1],q):z),mi=Z.reduce((r,z)=>[r[0]+z[0]/Z.length,r[1]+z[1]/Z.length],[0,0]),n=Z.length;poly(c,Z,T('peau',v));poly(c,[Z[0],Z[1],mi],T('peau',v+.16));if(n>3)poly(c,[Z[1],Z[2],mi],T('peau',v+.07));poly(c,[Z[n-1],Z[n-2],mi],T('peau',v-.12));brise(c,[...Z,Z[0]],T('peau',.04,.9),1.8);brise(c,Z.slice(0,w?Math.max(2,Z.length-2):3).map(z=>[z[0]+.5,z[1]+1.5]),T('os',1,.8),1.2)};
-    const machoire=(q,loin)=>{const D=lum(q)+dk+(loin?-.16*ab:0);for(let k=0;k<8;k++){const u=k/8+.06,x=lp(-79,-6,u),y=u<.25?-8:lp(-9,-3,cl((u-.25)*1.3)),l=(12+((k*7)%8))*(k%2?1-S01(s,.5,.34):1),b=J([x,y+2],q),e=J([x+1,y+2-l],q);if(l>1.5)GB4.dent(c,b[0],b[1],e[0]-b[0],e[1]-b[1],3.7*kf,D+.02*(k%2))}
-      for(const [I,v] of MF)facetteJ(I.map(i=>J(i,q)),v+D);ligne(c,[0,1,2,3].map(i=>J(i,q)),T('encre',.02),5);ligne(c,[0,1,2,3].map(i=>{const z=J(i,q);return[z[0],z[1]+2.2]}),T('os',.82+D,.85),1.2);if(!loin&&o.lan>.02){const g=c.globalAlpha;c.globalAlpha=g*o.lan;brise(c,[4,5,6].map(i=>J(i,q)),'#ffc27a',2.4);c.globalAlpha=g}};
+    /* la rangée de l'autre joue : dès que la tête tourne, plus courte, une dent sur deux, sans arête claire */const fondL=k=>k%2?1-S01(ab,.3,.3):lp(1,.55,S01(ab,.2,.4));
+    const machoire=(q,loin)=>{const D=lum(q)+dk+(loin?-.16*ab:0);const B=(u,h)=>J(GB4.basAt(u,h),q);GB4.rangee(c,GB4.BASSES,B,{v:D+.04-(loin?.34*ab:0),cb:loin&&ab>.4?null:.13*C,k:kf*lp(1,.86,s),fond:!loin&&s<.12,l:k=>(k%2?1-S01(s,.5,.34):1)*(loin?fondL(k):1)});
+      for(const [I,v] of MF)facetteJ(I.map(i=>J(i,q)),v+D);ligne(c,[0,1,2,3].map(i=>J(i,q)),T('encre',.02),5);if(s<.8)GB4.gencive(c,GB4.BASSES.length,B,loin?-.3:D);ligne(c,[0,1,2,3].map(i=>{const z=J(i,q);return[z[0],z[1]+2.2]}),T('os',.82+D,.85),1.2);if(!loin&&o.lan>.02){const g=c.globalAlpha;c.globalAlpha=g*o.lan;brise(c,[4,5,6].map(i=>J(i,q)),'#ffc27a',2.4);c.globalAlpha=g}};
     const facetteJ=(Z,v)=>{poly(c,Z,T('peau',v));poly(c,[Z[0],Z[1],[(Z[0][0]+Z[2][0])/2,(Z[0][1]+Z[2][1])/2]],T('peau',v+.14));brise(c,[...Z,Z[0]],T('peau',.04,.8),1.5)};
-    const joue=(q,loin)=>{const D=lum(q)+dk*1.2+(loin?-.1*ab:0);for(const [L,v] of PLQ)facette(q,sub(L),v+D,L===PLQ[3][0]||L===PLQ[6][0]);for(const F of FEL){if(bM&&F===FEL[0])continue;const Z=F.map(z=>P(z[0],z[1],q));brise(c,Z,T('encre',.02),2.2);brise(c,Z.map(z=>[z[0]+1.1,z[1]+1]),T('os',.9,.6),.8)}};
-    const crocs=q=>{ligne(c,LV(q).map(z=>[z[0],z[1]+.5]),T('encre',.02),6.4*kf);for(let k=0;k<11;k++){const x=lp(-4,86,k/11+.045),y=lin(LEV,x),l=(11+12*Math.sin(Math.PI*(k/11*.8+.12))+((k*5)%3)*2)*(k%2?1-S01(s,.5,.34):1+.15*s)*(bl.mus&&(k===2||k===3||k===6)?.3:1),b=P(x,y+1,q),e=P(x+1.5+k*.3,y+1+l,q,larg(x,y)*.97);if(l>1.5)GB4.dent(c,b[0],b[1],e[0]-b[0],e[1]-b[1],lp(3.9,4.8,s)*kf,lum(q)+.02*(k%3))}ligne(c,LV(q).map(z=>[z[0],z[1]-2.6]),T('os',.9,.8),1.3)};
-    const loin=-pr;machoire(loin,1);joue(loin,1);crocs(loin);machoire(pr,0);
+    const joue=(q,loin)=>{const D=lum(q)+dk*1.2+(loin?-.1*ab:0);for(const [L,v] of PLQ)facette(q,sub(L),v+D,L===PLQ[3][0]||L===PLQ[6][0]);GB4.feles(c,.55+D,(x,y)=>P(x,Math.max(y,haut(x)),q),bM)};
+    const crocs=q=>{ligne(c,LV(q).map(z=>[z[0],z[1]+.5]),T('encre',.02),6.4*kf);{const B=(u,h)=>{const x=lp(-4,86,u),y=lin(LEV,x);return P(x+.2*h,y+h,q,larg(x,y)*(h>5?.97:1))};GB4.rangee(c,GB4.HAUTES,B,{v:lum(q)+.07-(q===pr?0:.5*ab),cb:q!==pr&&ab>.4?null:-.13*C,k:kf*lp(1,1.05,s),cas:bl.mus,fond:q===pr&&s<.12,l:k=>(k%2?1-S01(s,.5,.34):1+.15*s)*(q===pr?1:fondL(k))});if(s<.8)GB4.gencive(c,GB4.HAUTES.length,B,q===pr?0:-.3)}ligne(c,LV(q).map(z=>[z[0],z[1]-2.6]),T('os',.9,.8),1.3)};
+    const loin=-pr;
+    /* le noir de la gorge ferme l'autre joue : ses dents se posent dessus, plus sur la mer */{const F=[...lev.filter(x=>x>=26).map(x=>P(x,lin(LEV,x),loin)),J(0,loin),J(1,loin),J([-46,-6],loin)],a=F[F.length-1],b=F[0],m=P(52,(lin(LEV,26)+HGy)/2+6,loin);c.fillStyle=T('encre',.02);c.beginPath();F.forEach((z,i)=>i?c.lineTo(z[0],z[1]):c.moveTo(z[0],z[1]));c.quadraticCurveTo(m[0],m[1],b[0],b[1]);c.fill()}
+    machoire(loin,1);joue(loin,1);crocs(loin);machoire(pr,0);
     /* menton, entre les deux branches */
     if(s>.15){const Z=[J(3,-1),J(3,1),J(4,1),J(5,1),J(5,-1),J(4,-1)];poly(c,[Z[0],Z[1],Z[2],Z[5]],T('peau',.72+dk));poly(c,[Z[5],Z[2],Z[3],Z[4]],T('peau',.46+dk));brise(c,[...Z,Z[0]],T('peau',.04,.8),1.6);brise(c,[Z[0],Z[1]],T('os',1),1.4);for(const x of [-.4,.4]){const b=J([-82,-6],x),e=J([-81,-19],x);GB4.dent(c,b[0],b[1],e[0]-b[0],e[1]-b[1],3.8*kf,dk)}}
     /* crête de glace, puis le dessus du museau entre les deux arêtes */
@@ -144,14 +151,14 @@ function draw(c,S,t){const {p,d}=S.tour,bl=W_.bl||{},A=W_.adv||0,dk=-.13*A,m=Mat
     /* bout du museau */
     {const Z=[P(-12,-1,-1),P(-12,-1,1),P(-8,5,1),P(-8,5,-1)];poly(c,Z,T('peau',.8+dk));brise(c,[Z[0],Z[1]],T('os',1),1.4);if(s>.3)for(const q of [-1,1]){const z=P(9,-5,q);c.fillStyle=T('encre',.02);c.beginPath();c.ellipse(z[0],z[1],2.6*s*kf,1.9*kf,q*.5,0,TAU);c.fill()}}
     /* yeux : chaque joue a les siens */
-    for(const q of [loin,pr]){const vis=q===pr?ab*.85+s*.6:s*.6-ab*.85;if(vis<.08)continue;const vx=Math.min(1,vis);
-      {const z=P(44,-13,q);c.save();c.translate(z[0],z[1]);c.scale(vx*(q*C>=0&&ab>.2?pr:q*-1),1);c.scale(kf,kf);c.fillStyle='#020612';c.beginPath();c.ellipse(0,0,12.6,9.8,-.2,0,TAU);c.fill();c.strokeStyle=T('os',.95,.9);c.lineWidth=1.5;c.beginPath();c.ellipse(0,0,12.4,9.6,-.2,Math.PI*1.05,Math.PI*1.9);c.stroke();c.fillStyle='#f4fcf2';c.beginPath();c.arc(-1,0,2,0,TAU);c.fill();c.restore()}
-      (A>0?BOSS_T.shark.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):BOSS_T.shark.eyes).forEach(([u,dy,r0],i)=>{const x=u*SL,h=lin(HAUT,x);if(bl.mus&&BLW.creve(x,dy))return;const z=P(x,Math.max(dy,h+5),q);c.save();c.translate(z[0],z[1]);c.scale(vx*pr,1);oeil4(c,0,0,r0*.86*(1+.3*A)*kf,-.5+i*.23,(.8+.2*A)*(S.eyesK==null?1:S.eyesK));c.restore()})}
+    for(const q of [loin,pr]){const vis=q===pr?ab*.85+s*.6:s*.6-ab*.85;if(vis<.14)continue;const vx=Math.min(1,vis)*S01(vis,.12,.36);/* vu par la tranche, l'œil rentre dans la glace */
+      {const z=P(44,-13,q);c.save();c.translate(z[0],z[1]);const sg=q*C>=0&&ab>.2?pr:q*-1;c.scale(vx*sg,1);c.scale(kf,kf);const rg=cibleB(S,sg);orbiteN(c,0,0,1,rg,1);W_.yT.push([c.getTransform(),x=>orbiteN(x,0,0,1,rg,1,1)]);c.restore()}
+      (A>0?BOSS_T.shark.eyes.concat(EYES3.slice(0,Math.round(EYES3.length*A))):BOSS_T.shark.eyes).forEach(([u,dy,r0],i)=>{const x=u*SL,h=lin(HAUT,x);if(bl.mus&&BLW.creve(x,dy))return;const z=P(x,Math.max(dy,h+5),q);c.save();c.translate(z[0],z[1]);c.scale(vx*pr,1);const s1=r0*.86*(1+.3*A)*kf,o1=(.8+.2*A)*(S.eyesK==null?1:S.eyesK),rg=regardB(t);oeil4(c,0,0,s1,-.5+i*.23,o1,rg);W_.yT.push([c.getTransform(),x=>oeil4(x,0,0,s1,-.5+i*.23,o1,Object.assign({nu:1},rg)),s1]);c.restore()})}
     /* de profil, la peinture du flanc revient par-dessus */
-    const al=S01(ab,.86,.07);if(al>0){c.save();c.globalAlpha=g0*al;for(let i=0;i<16;i++){const xa=lp(-20,152,i/16),xb=lp(-20,152,(i+1)/16),y=lin(HAUT,xa)*.3,R=x=>{const f=S01(x,92,56),u=Math.max(0,x/SL),z=at(zs,u),zh=zj-(x-PV)*s,a2=th(u);return[lp(P(x,y,pr)[0],px(u)+pr*hw(u)*.434*Math.sin(a2)*K(z),f),lp(K(zh),K(z),f),lp(zh,z,f)*TOUR_T.plonge]},A1=R(xa),B1=R(xb);bande([A1[0],xa],[B1[0],xb],0,A1[1],A1[2])}c.restore()}
+    const al=S01(ab,.86,.07);if(al>0){c.save();c.globalAlpha=g0*al;for(let i=0;i<16;i++){const xa=lp(-20,152,i/16),xb=lp(-20,152,(i+1)/16),y=lin(HAUT,xa)*.3,R=x=>{const f=S01(x,92,56),u=Math.max(0,x/SL),z=at(zs,u),zh=zj-(x-PV)*s,a2=th(u);return[lp(P(x,y,pr)[0],px(u)+pr*hw(u)*.434*Math.sin(a2)*K(z),f),lp(K(zh),K(z),f),lp(zh,z,f)*TOUR_T.plonge]},A1=R(xa),B1=R(xb);bande([A1[0],xa],[B1[0],xb],0,(A1[1]+B1[1])/2,A1[2],B1[2])}c.restore()}
     crocs(pr)}
 }
 return{draw,angle,Q}})();
 /* où en est le demi-tour : lu dans les clés du requin, sans y toucher */
 const sampleS=function(keys,t,T){const S=sampleS0(keys,t,T);W_.fouet=0;for(let i=1;i<keys.length;i++){const a=keys[i-1],b=keys[i],e=t-b[0];if(a[1].fl*b[1].fl>=0||b[4])continue;if(t>a[0]&&t<b[0]){S.tour={p:(t-a[0])/(b[0]-a[0]),d:a[1].fl>0?1:-1}}else if(e>=0&&e<.7){const [q,m,w]=TOUR_T.fouet;W_.fouet=q*Math.exp(-e*m)*Math.sin(e*w)}}return S};
-const drawShark=function(c,S,T,al){if(!S||S.hide||!S.tour)return drawShark0(c,S,T,al);W_.S=S;c.save();if(al!=null)c.globalAlpha=al;clipS(c,S);TR.draw(c,S,T);c.restore()};
+const drawShark=function(c,S,T,al){if(!S||S.hide||!S.tour)return drawShark0(c,S,T,al);W_.S=S;c.save();if(al!=null)c.globalAlpha=al;clipS(c,S);W_.yT=[];TR.draw(c,S,T);c.restore()};

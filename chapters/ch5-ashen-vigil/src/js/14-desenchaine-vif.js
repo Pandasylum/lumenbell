@@ -2,6 +2,7 @@
    Le géant validé (DZ), pièce par pièce, sur un squelette : bassin, buste qui penche, deux épaulières qui roulent, tête, bras et jambes articulés, barre. Mêmes pièces, mêmes tons.
    Pose P, en coordonnées du monde : hx, hy bassin ; s taille ; rot buste (négatif : penché vers le Veilleur) ; bas écrasement des tassettes ;
    tx, ty, tr tête ; ax, ay, ar épaule lointaine ; bx, by, br épaule proche ;
+   ex, ey : l'épaule lointaine seule, sans son épaulière (couché, le bras sort plus à gauche d'elle) ;
    main lointaine : fx, fy, fam angle, ff repli, fe écart, f1, f2 longueurs (raccourci), fs côté du coude ;
    main proche : nx, ny, nam, nf, prise 0 ou 1 (1 : elle tient la barre), inc inclinaison du poing, pg prise sur la barre (62 debout), n1, n2, ns ; barre : ba angle, qx, qy sa base ; pieds : p1x, p1y, p2x, p2y ; oeil ; eff effort (tremblement). */
 const DV=(()=>{const {T,TAU,lp,poly,lanterne,chaine,oeillet}=K5,{cale,pose,J,PRISE}=DZ,W0=[6,-186],C1=[[-26,-160],[-74,-98],[-72,0]],C2=[[46,-160],[84,-90],[106,0]],Q={},an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
@@ -9,7 +10,7 @@ const REC={bas:()=>DZ.bas(0,1)};[[C1,.34,1,11],[C2,.5,0,13]].forEach(([C,v,far,s
 /* deux os, a vers z ; s côté du pli */
 const os=(a,z,l1,l2,s)=>{const dx=z[0]-a[0],dy=z[1]-a[1],l=Math.hypot(dx,dy)||1,m=(l1+l2)*.998,k0=l>m?l/m:1;l1*=k0;l2*=k0;const k=Math.max(-l1,Math.min(l1,(l1*l1-l2*l2+l*l)/(2*l))),h=Math.sqrt(Math.max(0,l1*l1-k*k))*s;return[a[0]+dx/l*k-dy/l*h,a[1]+dy/l*k+dx/l*h]};
 function geo(P,t){const s=P.s,X=P.hx-10*s,Y=P.hy+172*s,co=Math.cos(P.rot),si=Math.sin(P.rot),br=Math.sin(t*1.15)*2.6,R=p=>[W0[0]+(p[0]-W0[0])*co-(p[1]-W0[1])*si,W0[1]+(p[0]-W0[0])*si+(p[1]-W0[1])*co],L=(x,y)=>[(x-X)/s,(y-Y)/s],M=p=>[X+p[0]*s,Y+p[1]*s];
-  const S2=R([J.S2[0]+P.ax,J.S2[1]+P.ay+br]),S1=R([J.S[0]+12+P.bx,J.S[1]+18+P.by+br]),H2=L(P.fx,P.fy),E2=os(S2,H2,P.f1,P.f2,P.fs);
+  const S2=R([J.S2[0]+P.ax+(P.ex||0),J.S2[1]+P.ay+(P.ey||0)+br]),S1=R([J.S[0]+12+P.bx,J.S[1]+18+P.by+br]),H2=L(P.fx,P.fy),E2=os(S2,H2,P.f1,P.f2,P.fs);
   /* la barre : sa base et son angle ; la main la tient à pg de la base */const u=[Math.sin(P.ba),-Math.cos(P.ba)],q=L(P.qx,P.qy),h=[q[0]+u[0]*P.pg,q[1]+u[1]*P.pg],/* le poignet reste toujours du même côté de la barre, coude en dehors : le bras ne se retourne jamais ; inc incline un peu le poing */aP=P.ba-Math.PI-P.inc,pr=[h[0]-Math.cos(aP)*PRISE,h[1]-Math.sin(aP)*PRISE],n=L(P.nx,P.ny),k=P.prise,H1=[lp(n[0],pr[0],k),lp(n[1],pr[1],k)],E1=os(S1,H1,P.n1,P.n2,P.ns);
   return{X,Y,R,L,M,S1,S2,H1,H2,E1,E2,u,q,h,aP,br,ep:M(R([96+P.bx,-330+P.by])),ep2:M(R([-96+P.ax,-330+P.ay])),coude:M(E2),tete:M(R([-30+P.tx,-400+P.ty]))}}
 const D=(c,L,x,y,r)=>{c.save();c.translate(x||0,y||0);if(r)c.rotate(r);pose(c,L);c.restore()},entrer=(c,P,G)=>{c.save();c.translate(G.X,G.Y);c.scale(P.s,P.s)},pencher=(c,r)=>{c.translate(W0[0],W0[1]);c.rotate(r);c.translate(-W0[0],-W0[1])};

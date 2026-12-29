@@ -35,7 +35,7 @@ CHAPTERS = [("ch1", "ch1-ember-bridge"), ("ch2", "ch2-silent-bells"), ("ch3", "c
 FONTS_CSS = "fonts.css"  # polices de la serie, une seule copie pour tout le site
 SONS_JS = "sons.js"      # sons que plusieurs chapitres prennent, une seule copie (window.LB_DUP)
 
-FERMEES = ("ch7/", "sounds/nuit.js", "img/habitants.webp")  # tours pas encore ouvertes : dans site/ pour les tests, absentes du zip itch.io, de l'APK et du .exe publies ; la version d'essai les garde (vider quand la VII ouvre)
+FERMEES = ()  # fichiers des tours pas encore ouvertes (prefixes) : dans site/ pour les tests, absents du zip, de l'APK et du .exe publies ; la version d'essai les garde. Vide : les sept tours sont sorties
 
 def dedoublonne(files):
     """Site assemble seulement (web, itch.io, APK) : les polices, inlinees dans chaque page, deviennent un fichier commun ; un son present dans
@@ -80,6 +80,8 @@ def hub_source():
             out += shared_parts()
             continue
         o = _read(p, line)
+        if DEMO and Path(line).name in demo.HUB_STUBS:   # la demo n'embarque ni la 7e tour, ni les fins : un fichier vide de dessin a la place
+            o = (o[0], (ROOT / "build/demo-hub" / demo.HUB_STUBS[Path(line).name]).read_text(encoding="utf-8"))
         out.append((o[0], _svg(o[1], o[0])))
         own.add(o[0])
     own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.rglob("*.mp3")}  # sons du hub : integres a part (with_sounds, COUR)
@@ -93,8 +95,6 @@ s = hub_source()
 if DEMO:
     assert os.environ.get("LB_ESSAI") != "1", "pas d'essai en demo"
     s = demo.cut(s)
-    assert s.count("const HUB_CARTE=true;") == 1  # la carte montre tout le monde : pas en demo
-    s = s.replace("const HUB_CARTE=true;", "const HUB_CARTE=false;")
     CHAPTERS = [c for c in CHAPTERS if int(c[0][2:]) in demo.KEEP]
     SITE, OUT = demo.OUT / "site", demo.OUT
 assert s.startswith("<!doctype html>\n<html lang=\"en\">\n<head>\n")
@@ -105,18 +105,17 @@ _lt = re.search(r"lantern:\{idle:'(#[0-9a-fA-F]{6})'", (ROOT / "shared/js/20-wat
 s = s.replace("__LANTERN_RGB__", ",".join(str(int(_lt[i:i + 2], 16)) for i in (1, 3, 5))).replace("__LANTERN__", _lt)
 assert "__LANTERN" not in s
 s = s.replace("<style>\n", "<style>\n" + (ROOT / "build/fonts.css").read_text(encoding="utf-8") + "\n", 1)
-if os.environ.get("LB_ESSAI") == "1":  # APK d'essai : tours des chapitres en chantier ouvertes ; jamais commite, jamais publie
-    assert s.count("const HUB_ESSAI=false;") == 1
-    s = s.replace("const HUB_ESSAI=false;", "const HUB_ESSAI=true;")
 low = s.lower()
 assert "couronne" not in low and "crown" not in low, "nom secret du lore dans le hub"
 s = strip_page(s)  # commentaires JS/CSS/HTML retires de la sortie (les sources gardent les leurs)
 s = with_sounds(s, sounds(dirs=[SOUNDS]))  # dans le script du jeu (le seul <script> nu), apres strip_page
 assert s.count("<script>window.LB_SND=") == 1
-s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=["cour","nuit"];\nwindow.LB_SND=', 1)
+s = s.replace("<script>window.LB_SND=", '<script>window.LB_PACKS=%s;\nwindow.LB_SND=' % ('["cour"]' if DEMO else '["cour","nuit"]'), 1)   # la demo n'a pas la revelation de la 7e tour
 partages = sounds(dirs=[ROOT / "shared/sounds"])
 files = {"index.html": s, "sounds/cour.js": pack_js("cour", dict(sorted({**{n: partages[n] for n in SONS_COUR}, **sounds(dirs=[COUR])}.items()))),
          "sounds/nuit.js": pack_js("nuit", {n: partages[n] for n in SONS_NUIT})}
+if DEMO:
+    del files["sounds/nuit.js"]
 for d, cid in CHAPTERS:
     dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
@@ -124,8 +123,7 @@ for d, cid in CHAPTERS:
         for f in sorted((dist.parent / nom).glob("*.js")):
             files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
-if not DEMO:
-    files["carte.js"] = carte_js()
+files["carte.js"] = carte_js()   # la carte des Fleches, comme la voit un nouveau joueur : les tours III a VI sous la brume
 if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}
     for d in FERMEES:

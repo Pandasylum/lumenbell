@@ -29,8 +29,12 @@ const HOOK='S.d=DIFFS.normal;S.phase=2;applyLang();if(LB.cine)LB.cine.manual=tru
  'update(dt);gameUpdate(dt);if(drawIt){ctx=ctxMain;SC=SCm;draw()}if(LB.cine)LB.cine.step(dt,!!drawIt)}};';
 // fichiers communs du site (polices, sons partagés) : une copie de page n'est plus à côté d'eux
 const absolu=h=>h.replace(/(href|src)="\.\.\/(fonts\.css|sons\.js)"/g,(m,k,f)=>k+'="file://'+path.join(ROOT,'site',f)+'"');
-function testPage(){const h=fs.readFileSync(DIST,'utf8');if(h.split(END).length!==2)throw new Error('fin du script introuvable dans dist');
+// la demo (build/demo.py) : meme crochet ; sur l ecran de fin, go() note window.__fin et rend la main au menu
+const HOOK_DEMO=HOOK.replace('go(){','go(){if(document.getElementById("ov").classList.contains("demofin")){window.__fin=true;S.mode="menu";return}');
+function testPage(){const h=fs.readFileSync(DIST,'utf8');if(h.includes('function finDemo'))return testPageDemo(h);if(h.split(END).length!==2)throw new Error('fin du script introuvable dans dist');
  const out=process.env.CH2_TEST_OUT||path.join(ROOT,'build/out/ch2-test.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,absolu(h).replace(END,HOOK).replace(/window\.LB_PACKS=\[[^\]]*\];?/,''));return out}   // sons du chapitre hors de la copie (pas de dossier sounds/ a cote) : silence, comme la copie de test du Chapitre I
+function testPageDemo(h){if(h.split(END).length!==2)throw new Error('fin du script introuvable dans la demo');
+ const out=process.env.CH2_TEST_OUT||path.join(ROOT,'build/out/ch2-demo-test.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,absolu(h).replace(END,HOOK_DEMO).replace(/window\.LB_PACKS=\[[^\]]*\];?/,''));return out}
 // Textes valides du cahier des charges (chapters/ch2-silent-bells/CH2-SPEC.md), mot pour mot : phrases entre « » de la section francaise et
 // entre " " de la section anglaise (meme ordre), hors ligne « À supprimer » ; titres de phase et noms de boss (listes ci-dessous,
 // recopiees du cahier des charges, qui les donne hors guillemets).

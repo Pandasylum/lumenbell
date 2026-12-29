@@ -753,3 +753,11 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Les réglages du Hub ont un bouton « Crédits », et le jeu se termine sur la signature de Pandasylum et un merci.
 - Dans la cour, le premier « Bloquer » attend ton appui, comme au premier combat, puis reprend à vitesse normale.
 - Cinq hauts faits de plus (120 en tout) ; les applaudissements de la petite fille et les soupirs du maître comptent.
+- Chapitre I : le Colosse se déchire pour de vrai, et la masse qu'on lui arrache reste à terre jusqu'à ce qu'il la ramasse.
+- Dans le miroir de l'entrée, votre reflet devient une femme triste, puis la Voix. Dans l'eau, elle pleure quand la Voix pleure.
+- Chapitre III : le bois en feu se fend, la sève sort de vraies fentes, et l'écorce lancée passe en cloche.
+- La Sentinelle est rhabillée en garde de tour : jambes, bras, maille, mains sur l'épée.
+- Le Grand Blanc porte de vraies déchirures et un vrai regard ; les Frères de givre tiennent leur lance avant de la lancer.
+- Chapitre V : le bras du géant endormi est entier, et Cendre-Argent plante son épée la main sur la poignée.
+- Chapitre VI : Vharos a un intérieur sous sa cuirasse, l'aile de Nocthrys et la porte du Doyen sont redessinées.
+- Chapitre VII : l'Umbryn crie par la gueule de son torse, son bras et ses coups reçus sont redessinés, comme la plaie du Dragon et le sol brisé du Cerf.

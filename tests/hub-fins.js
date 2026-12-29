@@ -1,13 +1,12 @@
 // Le hub après la fin du Chapitre VII (site/src/js/09-hub-fins.js ; décision docs/decisions/2026-12-28-hub-apres-la-fin.md). Usage : node hub-fins.js (python3 build/build_site.py avant). Sortie attendue : errs []
-// La VII est fermée dans site/ : le test sert le hub du site, puis une copie où HUB_ESSAI vaut true, avec un crochet (window.__h). La boucle est figée, T est donné.
-// 1. jeu public : rien de tout cela, ni dessin, ni bouton, ni image demandée.   2. chaque fin, trois tailles et mouvement réduit : l'image se peint sans erreur, et une image peinte par zones est la même que l'image entière (pas de couture).
+// Le test sert le hub du site, avec une copie à crochet (window.__h). La boucle est figée, T est donné.
+// 2. chaque fin, trois tailles et mouvement réduit : l'image se peint sans erreur, et une image peinte par zones est la même que l'image entière (pas de couture).
 // 3. une fin vue : son hub, pas de bouton ; deux : le bouton, ces deux-là seulement, il change le hub et se garde ; ancienne sauvegarde ; clé abîmée ; Chapitre VI sacrifié ; réinitialiser.
 const path=require('path'),fs=require('fs'),launch=require('./launch');
 const ROOT=path.resolve(__dirname,'..'),errs=[],ok=(c,m)=>{if(!c)errs.push(m)};
 const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error('repère du hub introuvable : '+a);return s.replace(a,()=>b)};
 const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),'try{HB.draw()}catch(e){LB.journal.note(e)}',"try{HB.draw()}catch(e){console.error('dessin du hub : '+e.message)}");
-let ESSAI=change(PUB,'const HUB_ESSAI=false;','const HUB_ESSAI=true;');
-ESSAI=change(ESSAI,'LB.hubStart=start;','LB.hubStart=start;window.__h={LB,FIN7,RV,reset,settings,etats:()=>shown,peint(t){T=t;HB.draw()}};');
+let ESSAI=change(PUB,'LB.hubStart=start;','LB.hubStart=start;window.__h={LB,FIN7,RV,reset,settings,etats:()=>shown,peint(t){T=t;HB.draw()}};');
 ESSAI=change(ESSAI,'function frame(now){const dt=','function frame(now){if(window.__fige)return;const dt=');
 const TYPE={'.html':'text/html; charset=utf-8','.webp':'image/webp'};
 const srv=require('http').createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(ROOT,u==='/site/essai.html'?'site/index.html':u);
@@ -21,10 +20,6 @@ const vues=(...L)=>({'lb-ch7-fins':JSON.stringify(L),'lb-ch7-fin':L[L.length-1],
     pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(tag+' : '+m.text())});pg.on('request',r=>vu.push(r.url()));
     await pg.goto(B+(o.page||'essai.html'));await pg.click('#gateBtn');await pg.waitForTimeout(500);return{pg,ctx,vu}};
   const etat=pg=>pg.evaluate(()=>{const r=document.getElementById('fins'),o={v:__h.FIN7.v,hub:localStorage.getItem('lb-ch7-hub'),ligne:!!r&&r.getClientRects().length>0,choix:r?[...r.querySelectorAll('.hsmenu button')].filter(x=>!x.hidden).map(x=>x.dataset.v).join():''};return o});
-
-  // 1. jeu public
-  {const {pg,ctx,vu}=await ouvre('public',vues('partager','briser'),{page:'index.html'});await pg.click('#setBtn');
-    ok(await pg.evaluate(()=>!document.getElementById('fins')&&!/Premier|Réveiller/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,''))),'public : le bouton se voit');ok(!vu.some(u=>/habitants/.test(u)),'public : image des habitants demandée');await ctx.close()}
 
   // 2. dessin
   for(const [nom,o] of [['téléphone',{}],['affiche',{vp:{width:1000,height:563}}],['debout',{vp:{width:412,height:800}}],['réduit',{doux:1}]]){const {pg,ctx,vu}=await ouvre(nom,vues('partager','briser','porter'),o);
