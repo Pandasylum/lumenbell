@@ -14,10 +14,13 @@ const lance=()=>LB.cacheLayer(170,50,c=>{c.translate(162,25);poly(c,[[-150,-1],[
   cristal(c,-40,-2,-2.2,19,4,.1);cristal(c,-40,2,-.94,19,4,-.1);cristal(c,-52,-2,-2.4,13,3,.1);cristal(c,-52,2,-.74,13,3,-.1);
   poly(c,[[3,0],[-26,-10.5],[-48,-5],[-42,0]],T('glace',.9));poly(c,[[3,0],[-26,10.5],[-48,5],[-42,0]],T('glace',.3));poly(c,[[3,0],[-26,-3.2],[-42,0],[-26,3.4]],T('glace',.62));c.strokeStyle='#fbfff6';c.lineWidth=1.4;c.lineCap='round';c.beginPath();c.moveTo(-46,-5);c.lineTo(-26,-10.5);c.lineTo(3,0);c.stroke()},{k:k()});
 const eclat=()=>LB.cacheLayer(64,34,c=>{c.translate(32,17);poly(c,[[-28,0],[-6,-10],[25,0],[-4,3]],T('glace',.86));poly(c,[[-28,0],[-6,9],[25,0],[-4,3]],T('glace',.24));poly(c,[[-14,-1],[-5,-6],[14,0],[-4,2]],T('glace',.6));c.strokeStyle='#fbfff6';c.lineWidth=1.3;c.lineCap='round';c.beginPath();c.moveTo(-27,-.5);c.lineTo(-6,-10);c.lineTo(24,-.4);c.stroke()},{k:k()});
-const init=()=>P||(P={am:[amas(3,150),amas(11,172),amas(23,140)],bas:[amas(31,62),amas(37,74),amas(43,58)],pt:[pointe(5,50),pointe(8,60),pointe(13,46)],lance:lance(),eclat:eclat(),so:LB.cacheLayer(120,30,c=>{c.translate(60,18);neige(c,-50,50,2,15,9,1);neige(c,-30,42,5,8,19,1)},{k:k()})});
+/* les six amas ne servent qu'à la phase I : rendus en la quittant. amasP(i) : le i-ème, cuit s'il manque (0 à 2 hauts, 3 à 5 bas) ; prets() en cuit un par appel, faux quand tout est prêt */
+const AM=[[3,150],[11,172],[23,140],[31,62],[37,74],[43,58]];let AP=[];LB.mem.set('amas4',{uses:['p1'],free(){AP.forEach(LB.mem.zero);AP=[]}});LB.mem.onLost(()=>{AP=[]});
+const amasP=i=>{LB.mem.use('amas4');return AP[i]||(AP[i]=amas(...AM[i]))},prets=()=>{const i=AM.findIndex((a,i)=>!AP[i]);return i>=0&&!!amasP(i)};
+const init=()=>P||(P={pt:[pointe(5,50),pointe(8,60),pointe(13,46)],lance:lance(),eclat:eclat(),so:LB.cacheLayer(120,30,c=>{c.translate(60,18);neige(c,-50,50,2,15,9,1);neige(c,-30,42,5,8,19,1)},{k:k()})});
 /* pièce posée au sol : (x, y) pied, s échelle, g levée 0 à 1 (elle perce la dalle : la base reste cachée) */
 function pose(c,I,w,h,b,x,y,s,g){if(g<=.02)return;const gg=Math.min(1.06,g),W=w*s*(.7+.3*gg),Hh=h*s,vis=(b/h)*gg+(1-b/h);c.drawImage(I,0,0,I.width,I.height*vis,x-W/2,y-b*s*gg,W,Hh*vis);const m=W*1.06*Math.min(1,g*2)*(.3+.7*Math.min(1,g*1.5));c.drawImage(init().so,x-m/2,y-m*.13,m,m*.25);LB.matiere.haleine(c,x,y,w*s*.3,h*s*.8,g,LB.matiere.now,Math.abs(Math.round(x))%80)}
-const gAmas=(c,i,x,y,s,g)=>pose(c,init().am[i%3],200,218,200,x,y,s,g),gBas=(c,i,x,y,s,g)=>pose(c,init().bas[i%3],200,218,200,x,y,s,g),gPt=(c,i,x,y,s,g)=>pose(c,init().pt[i%3],60,80,74,x,y,s,g);
+const gAmas=(c,i,x,y,s,g)=>pose(c,amasP(i%3),200,218,200,x,y,s,g),gBas=(c,i,x,y,s,g)=>pose(c,amasP(3+i%3),200,218,200,x,y,s,g),gPt=(c,i,x,y,s,g)=>pose(c,init().pt[i%3],60,80,74,x,y,s,g);
 function dLance(c,x,y,a,g,s){if(g<=.02)return;s=s||1;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);const w=init().lance.width,q=Math.max(.02,g);c.drawImage(init().lance,w*(1-q),0,w*q,init().lance.height,-162+170*(1-q),-25,170*q,50);c.restore()}
 function dEclat(c,x,y,a,s){if(s<=.03)return;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.drawImage(init().eclat,-32,-17,64,34);c.restore()}
 /* sillon de gel : la dalle s'ouvre en creux, la glace monte dedans */
@@ -38,4 +41,4 @@ function fleur(c,x,y,u,t){if(u<=0)return;const r=8+26*u;c.save();c.translate(x,y
 function buee(c,m,d,dir){if(!m||d<0||d>1.3)return;for(let j=0;j<2;j++){const u=cl((d-j*.16)/1.1);if(u<=0||u>=1)continue;const g=c.globalAlpha;c.globalAlpha=g*.6*Math.sin(Math.PI*u);FX.virgule(c,m[0]-dir*(10+u*20+j*5),m[1]-u*15-j*3,8+u*10,4+u*5,dir>0?.4:-.2,dir>0?3.6:3.4,3.6*(1-u*.4),j?'#e9f7f2':'#9fcadb');c.globalAlpha=g}}
 /* la neige d'une épaule ou d'un capuchon : des paquets qui glissent et tombent, sans éclat */
 const paquets=LB.matiere.neigeTombe;
-return{paquets,VX4,init,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,neigeAir,tempete,fleur,buee,RUB,TG,bz}})();
+return{paquets,VX4,init,prets,gAmas,gBas,gPt,dLance,dEclat,sillon,poudre,bris,souffle,neigeAir,tempete,fleur,buee,RUB,TG,bz}})();

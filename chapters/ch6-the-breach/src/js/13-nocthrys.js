@@ -57,7 +57,7 @@ const KN=[-4,74],AN=[-14,166],PA=[
   (c,v,far)=>plaques(c,[[-20,70],[22,66],[14,120],[4,170],[-32,172],[-34,120]],[-40,60,66,116],17,1.600,(x,y)=>v+.02-.003*x,far?55:57),
   (c,v)=>{eclat(c,[[-30,58],[4,50],[28,62],[22,88],[-10,96],[-34,82]],[-6,72],v+.1,{ar:1.500});corne(c,22,72,.3,44,9,.1,v)},
   (c,v)=>{for(const [x,l,w] of [[14,34,9],[-10,52,11],[-30,60,11],[-48,56,10]]){eclat(c,[[x+8,166],[x+4,184],[x-l*.55,190],[x-l*.5,176],[x-10,164]],[x-l*.15,175],v+.06,{ar:1.300});corne(c,x-l*.48,182,2.900,l*.72,6.500,-.34,v+.2)}eclat(c,[[-40,158],[10,156],[18,176],[-10,184],[-44,178]],[-14,168],v+.02,{ar:1.300})}];
-const patte=far=>PA.map(f=>cale(210,250,120,40,c=>{f(c,far?.2:.38,far);if(far){c.save();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(10,7,20,.35)';c.fillRect(-130,-50,260,270);c.restore()}},2));
+const patte=far=>PA.map(f=>K6.rogne(cale(210,250,120,40,c=>{f(c,far?.2:.38,far);if(far){c.save();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(10,7,20,.35)';c.fillRect(-130,-50,260,270);c.restore()}},2)));
 /* P les quatre morceaux ; S épaule, F cheville, ap angle du pied ; le coude part vers l'arrière */
 function membre(c,P,S,F,ap){const k=.98,l1=Math.hypot(...KN)*k,l2=Math.hypot(AN[0]-KN[0],AN[1]-KN[1])*k,d=Math.hypot(F[0]-S[0],F[1]-S[1]),m=Math.min(1,(l1+l2-.3)/d),G=[S[0]+(F[0]-S[0])*m,S[1]+(F[1]-S[1])*m],A=coude(S,G,l1,l2,-1),Z=coude(S,G,l1,l2,1),E=A[0]>Z[0]?A:Z,an=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),r1=an(S,E)-an([0,0],KN),r2=an(E,G)-an(KN,AN),
     q=(L,p,o,a)=>{c.save();c.translate(...p);c.rotate(a);c.scale(k,k);c.translate(-o[0],-o[1]);pose(c,L);c.restore()};

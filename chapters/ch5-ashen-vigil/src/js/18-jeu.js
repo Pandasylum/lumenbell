@@ -219,9 +219,9 @@ const avantBrasGeant=(c,B,t)=>{const {S,E,H}=bras3(B,t),A=Math.atan2(H[1]-E[1],H
   /* un bout de chaîne pend encore au bracelet */const w=Math.sin(t*1.7)*5,q=[lp(E[0],H[0],.74)+1,lp(E[1],H[1],.74)+5];K5.oeillet(c,q[0],q[1],6,.46);DZ.maillons(c,[q,[q[0]+1,q[1]+18],[q[0]+w*.5,q[1]+36],[q[0]+w,q[1]+54]],8,.46)};
 const BAS={hx:690,hy:480,am:4.51,s:-1,sx:0,sy:0,f:.6,e:.3,av:0};
 /* t0 et t1 : entier, yeux fermés puis ouverts ; a l'arrière, e l'épaulière lointaine, h0 et h1 le devant */
-const DORX=()=>[S1.GP[0]+18,S1.GP[1]+146],DOR=(()=>{const cuit=f=>()=>LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();f((tri,oeil)=>DZ.draw(x,...DORX(),3.4,{s:.86,dort:1,oeil,tri}),x)},{k:2}),tout=oeil=>cuit((D,x)=>{D(1,oeil);const b=bras3(BAS,0);DZ.hautBras(x,b.S,b.E,.44,1);D(2,oeil);D(3,oeil)});
+const DORX=()=>[S1.GP[0]+18,S1.GP[1]+146],DOR=(()=>{const cuit=f=>()=>{const L=LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();f((tri,oeil)=>DZ.draw(x,...DORX(),3.4,{s:.86,dort:1,oeil,tri}),x)},{k:2});L._b=[480,-8,660,400];return DZ.rogne(L)},tout=oeil=>cuit((D,x)=>{D(1,oeil);const b=bras3(BAS,0);DZ.hautBras(x,b.S,b.E,.44,1);D(2,oeil);D(3,oeil)});
   return GEANT5.cuve({t0:tout(0),t1:tout(1),a:cuit(D=>D(1,0)),e:cuit(D=>D(2,0)),h0:cuit(D=>D(3,0)),h1:cuit(D=>D(3,1))},{},f=>DZ.ton(0,f))})();
-const dormeur=(c,t,oe,B)=>{const [X,Y]=DORX(),pose=n=>c.drawImage(DOR[n],480,-8,660,400),yeux=n=>{pose(n+0);if(oe>.01){c.save();c.globalAlpha*=oe;pose(n+1);c.restore()}};
+const dormeur=(c,t,oe,B)=>{const [X,Y]=DORX(),pose=n=>DZ.pose(c,DOR[n]),yeux=n=>{pose(n+0);if(oe>.01){c.save();c.globalAlpha*=oe;pose(n+1);c.restore()}};
   const b=Math.sin(t*.71);c.save();c.translate(X,392);c.rotate(.0035*Math.sin(t*.5));c.scale(1+.003*b,1+.011*b);c.translate(-X,-392);
   if(!B)yeux('t');
   else{const G=bras3(B,t);pose('a');c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();DZ.hautBras(c,G.S,G.E,.44,1);c.restore();

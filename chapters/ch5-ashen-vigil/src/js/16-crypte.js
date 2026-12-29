@@ -134,11 +134,11 @@ function tiede(c,t,k){c.save();c.lineCap='round';veines().forEach((L,j)=>{for(le
 /* les calques de la salle. M la dune et ses objets, M2 sans la main, M3a et M3b la dune qui s'affaisse et le reste ; BR* la salle brûlée, BRN le mur dont les peaux sont tombées ; PP le mur sans le pilier */
 /* les deux bannières des bords : à part, elles bougent ; celle de gauche garde l'ombre du bord */
 const BAN=()=>D.voile(-20,112,58,168,.16,7,ombreG),BAN2=()=>D.voile(1078,120,54,160,.24,8);
-let Q5=CRYPTE5.cuve({F:()=>D.cuire(fond),V1:BAN,V2:BAN2,M:()=>D.cuire(devant),M2:()=>D.cuire(c=>devant(c,1)),M3a:()=>D.cuire(c=>devant(c,1,1)),M3b:()=>D.cuire(c=>devant(c,1,2)),A:()=>D.cuire(avant,1),TB:()=>LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),TBF:()=>LB.cacheLayer(100,64,c=>siege(c,1),{jet:true,k:3}),fer:()=>fermoir(),CH:()=>D.chaud([Q5.F],222,392,250,.95),/* la même lueur, le pilier tombé */CHP:()=>D.chaud([Q5.F,pilPatch],222,392,250,.95),
-  BR1:()=>D.cuire(murBrule),BR2:()=>D.cuire(solBrule),BR3:()=>D.cuire(duneBrulee),BRN:()=>D.cuire(c=>murBrule(c,1)),
+let Q5=CRYPTE5.cuve({F:()=>D.cuire(fond),V1:BAN,V2:BAN2,M:()=>D.rogne(D.cuire(devant)),M2:()=>D.rogne(D.cuire(c=>devant(c,1))),M3a:()=>D.rogne(D.cuire(c=>devant(c,1,1))),M3b:()=>D.rogne(D.cuire(c=>devant(c,1,2))),A:()=>D.rogne(D.cuire(avant,1)),TB:()=>LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),TBF:()=>LB.cacheLayer(100,64,c=>siege(c,1),{jet:true,k:3}),fer:()=>fermoir(),CH:()=>D.chaud([Q5.F],222,392,250,.95),/* la même lueur, le pilier tombé */CHP:()=>D.chaud([Q5.F,pilPatch],222,392,250,.95),
+  BR1:()=>D.rogne(D.cuire(murBrule)),BR2:()=>D.rogne(D.cuire(solBrule)),BR3:()=>D.rogne(D.cuire(duneBrulee)),BRN:()=>D.rogne(D.cuire(c=>murBrule(c,1))),
   PP:()=>LB.cacheLayer(130,430,x=>{x.translate(-380,0);PILC=1;fond(x);PILC=0},{jet:true,k:LB.finDecor||Math.min(LB.dpr,1.5)})});
 /* la même salle, peinte plus haute (menu) : salle(h) cuit ses calques, dans(q,f) dessine avec eux ; ceux du combat ne bougent pas */
-const salle=h=>D.haut(h,()=>{const f=D.cuire(fond);return{h,F:f,V1:BAN(),V2:BAN2(),M2:D.cuire(c=>devant(c,1)),A:D.cuire(avant,1),TB:LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),CH:D.chaud([f],222,392,250,.95)}}),dans=(q,f)=>{const v=Q5;Q5=q;try{D.haut(q.h,f)}finally{Q5=v}};
+const salle=h=>D.haut(h,()=>{const f=D.cuire(fond);return{h,F:f,V1:BAN(),V2:BAN2(),M2:D.rogne(D.cuire(c=>devant(c,1))),A:D.rogne(D.cuire(avant,1)),TB:LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),CH:D.chaud([f],222,392,250,.95)}}),dans=(q,f)=>{const v=Q5;Q5=q;try{D.haut(q.h,f)}finally{Q5=v}};
 /* le géant dort debout dans la cendre : respire, et parfois entrouvre les yeux */
 function geant(c,t,o){c.save();c.beginPath();c.rect(480,0,660,392);c.clip();DZ.draw(c,GP[0]+18,GP[1]+146,t*.62,{s:.86,dort:1,oeil:o&&o.oeil});c.restore()}
 /* o (phase I en combat) : chaine 0 sans la chaîne du mur, geant (c) à la place du dormeur, oeil 0 à 1, main 0 sans la main qui dépasse */

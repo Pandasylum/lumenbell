@@ -18,7 +18,7 @@ const panM=(c,L,y0,seed,o)=>{o=o||{};const R=rangsM(L,y0,seed,o),D=o.ep||MU.ep,r
  return R};
 /* la même teinte que le mur, prise dans l'air du soir ; puis une copie de nuit */
 const teinteM=(c,col,b)=>{c.save();c.globalCompositeOperation='source-atop';c.fillStyle=col;c.fillRect(...b);c.restore()};
-const cuitM=(w,h,ox,oy,f)=>{const b=[-ox,-oy,w,h],g=n=>cale(w,h,ox,oy,c=>{f(c);teinteM(c,MU.lavis,b);if(n)teinteM(c,'rgb(6,4,20)',b)},2.2);return{j:g(0),n:g(1)}};
+const cuitM=(w,h,ox,oy,f)=>{const b=[-ox,-oy,w,h],g=n=>cale(w,h,ox,oy,c=>{f(c);teinteM(c,MU.lavis,b);if(n)teinteM(c,'rgb(6,4,20)',b)},2.2),z=n=>K6.rogne(g(n));return{j:z(0),n:z(1)}};
 const poseM=(c,P)=>{pose(c,P.j);if(MU.nuit>.01){const g=c.globalAlpha;c.globalAlpha=g*MU.nuit;pose(c,P.n);c.globalAlpha=g}};
 /* 0 et 1 : pans arrachés de plusieurs rangs ; 2 : un créneau entier avec son couronnement ; 3 à 5 : une ou deux pierres descellées ; 6 à 8 : trois à cinq pierres encore prises dans leur mortier */
 const PV={};const blocs=()=>{const F=[[c=>panM(c,[[-30,14],[-38,30],[-26,36],[-14,24]],-32,411)],[c=>panM(c,[[-16,30],[-36,34],[-40,20],[-22,8]],-31,423)],[c=>panM(c,[[-32,32],[-33,33],[-34,30],[-26,34],[-8,20]],-33,437,{cap:[-33,33]})],[c=>panM(c,[[-17,15]],-9,451,{h:18,w:36,ep:[6,7]})],[c=>panM(c,[[-13,17]],-10,457,{h:19,w:36,ep:[6,7]})],[c=>panM(c,[[-19,10],[-9,20]],-16,463,{w:30,ep:[6,7]})],
