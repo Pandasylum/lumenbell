@@ -5,7 +5,7 @@
 const path=require('path'),fs=require('fs'),launch=require('./launch');
 const ROOT=path.resolve(__dirname,'..'),errs=[],ok=(c,m)=>{if(!c)errs.push(m)};
 const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error('repère du hub introuvable : '+a);return s.replace(a,()=>b)};
-const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),'try{HB.draw()}catch(e){}',"try{HB.draw()}catch(e){console.error('dessin du hub : '+e.message)}");
+const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),'try{HB.draw()}catch(e){LB.journal.note(e)}',"try{HB.draw()}catch(e){console.error('dessin du hub : '+e.message)}");
 let ESSAI=change(PUB,'const HUB_ESSAI=false;','const HUB_ESSAI=true;');
 ESSAI=change(ESSAI,'LB.hubStart=start;','LB.hubStart=start;window.__h={LB,FIN7,RV,reset,settings,etats:()=>shown,peint(t){T=t;HB.draw()}};');
 ESSAI=change(ESSAI,'function frame(now){const dt=','function frame(now){if(window.__fige)return;const dt=');
