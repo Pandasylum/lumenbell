@@ -1,6 +1,6 @@
 /* ---------- intro et outro (LB.cine) ---------- les plans sont dessinés (62-films-dessin.js, joués par 63-films.js), les textes validés (docs/decisions/2026-12-26-c7-textes-des-fins.md).
    FINS : sept plans par fin, [durée (s), anglais, français, {de, sons, mer, fin}] ; durée : celle du dessin. de : la légende attend cet instant (.5 sinon), pour ne pas couvrir le coup ; dit : une phrase à la fois, chacune sa fenêtre : la légende tient sur une ligne, sous les personnages ; sons : [bruit de SFX, instant] ; mer : la mer s'entend tant que le plan dure ; fin : le dernier mot du jeu paraît, le plan dure alors FIN7.reste s de plus. */
-const FIN7={reste:1.5,mer:.35,ecart:.15},FINS={
+const FIN7={reste:4,mer:.35,ecart:.15},FINS={
     partager:[
      [15,'At the top of the last tower, the Watcher has rung the great bell. The well has closed over the shadow, and the First is free of his chains.',
       "Au sommet de la dernière tour, le Veilleur a sonné la grande cloche. Le puits s'est refermé sur l'ombre, et les chaînes du Premier sont tombées.",{dit:[[5.4,9.9,1],[10,14.5,1]],sons:[['grosse',3.55],['chaineF',9.3]]}],
@@ -43,7 +43,8 @@ const FIN7={reste:1.5,mer:.35,ecart:.15},FINS={
       "Sous la grande cloche, une lumière blanche bat faiblement, et certaines nuits elle s'assombrit.",{de:.8,fin:9.6,sons:[['coeur',1],['coeur',3],['coeur',5],['sourd',7.1]]}]]};
 const FILM=(()=>{
   /* un plan de l'intro : le dessin validé (docs/planches/src-c7-films) */const film=(i,suite)=>(p,t,lt,st,c)=>{if(i<3||FILMS7.pret('intro'))FILMS7.peint('intro',i,c,lt);else{c.fillStyle=F7_T.nuit;c.fillRect(-200,0,W+400,H)}if(suite)suite(c,lt)};
-  /* le dernier mot du jeu */const mot=(c,u)=>{const T=LB.NEXT_T;LB.charte.mots(c,'fin7',[[_('The End','Fin'),LB.BRAND.bell]],T.size2,T.x,T.y2,u,{ls:T.ls2,maxW:T.maxW})};
+  /* la signature puis le merci sous « Fin » : dy sous sa ligne de base, pas entre les deux, corps et interlettrage ; ils paraissent en in (s), la première apres (s) après le mot, la seconde apres2 (s) plus tard */const SIGNE={dy:40,pas:30,corps:22,ls:2,apres:1.4,apres2:.7,in:.9};
+  /* le dernier mot du jeu */const mot=(c,u)=>{const T=LB.NEXT_T;LB.charte.mots(c,'fin7',[[_('The End','Fin'),LB.BRAND.bell]],T.size2,T.x,T.y2,u,{ls:T.ls2,maxW:T.maxW});[_(LB.CREDIT_JEU[0],LB.CREDIT_JEU[1]),_('Thank you for playing','Merci d’avoir joué')].forEach((m,i)=>LB.charte.ligne(c,[[m,LB.BRAND.bell]],T.x,T.y2+SIGNE.dy+i*SIGNE.pas,SIGNE.corps,SIGNE.ls,(u-SIGNE.apres-i*SIGNE.apres2)/SIGNE.in))};
   /* la fin choisie (finChoisie, 53-final.js) ; rejouée du menu sans choix gardé : la première */const nomFin=()=>FINS[finChoisie()]?finChoisie():'partager';
   /* la fin attend dans le noir, son heure à zéro : que le combat ait rendu sa mémoire, que ses images soient là, que sa première image soit peinte. heure : celle du film (s), null tant qu'il n'est pas parti ; la musique part dessus (64-music.js) */let heure=null,cours=null;
   /* x : l'heure de sa musique ; au-delà de FIN7.ecart s, l'image s'y remet */const cale=x=>{if(cours&&heure!=null&&Math.abs(x-cours.t)>FIN7.ecart)cours.t=heure=x};

@@ -5764,14 +5764,14 @@ function charge(c,t,o){const Z=CHARGE_T,{t0,tp,tr,C,src,seed}=o,mat=o.mat||'dust
 return{NOY,noyau,noyauDessus,rndS,charge}}};
 LB.manette=(()=>{
   const T={seuil:.55,attente:.4,repete:.18,pas:5},B={a:0,b:1,start:9,haut:12,bas:13,gauche:14,droite:15};
-  const D=document,COUCHES=['.hsmenu:not([hidden])','#hcour','#lbSet','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
+  const D=document,COUCHES=['.hsmenu:not([hidden])','#hcour','#lbSet','#hcred','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
   let raf=0,main=false,avant={},tenu=null,vu=null,dir='',quand=0;
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const couche=()=>{for(const s of COUCHES){const e=D.querySelector(s);if(vis(e))return e}return null};
   const combat=()=>LB.input.bound()&&!couche();
   const joue=()=>combat()||!!D.activeElement&&D.activeElement.matches('[data-act]');
   const touche=(type,o,cible)=>(cible||D.body).dispatchEvent(new KeyboardEvent(type,Object.assign({bubbles:true,cancelable:true},o)));
-  const choix=()=>[...(couche()||D.body).querySelectorAll('button,input,[data-act]')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]'));
+  const choix=()=>[...(couche()||D.body).querySelectorAll('button,input,summary,[data-act]')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]'));
   function montre(e){if(vu&&vu!==e)vu.classList.remove('lb-pad');vu=e;if(!e)return;e.classList.add('lb-pad');D.documentElement.classList.add('kbd');try{e.focus()}catch(x){}}
   const efface=()=>{if(vu)vu.classList.remove('lb-pad');vu=null};
   D.addEventListener('pointerdown',()=>{main=false;efface()},true);D.addEventListener('keydown',e=>{if(e.isTrusted)main=false},true);
@@ -6065,6 +6065,11 @@ LB.apercu=(()=>{
     guet=new IntersectionObserver(l=>{if(cv&&cv.getClientRects().length)return;const v=l.find(x=>x.isIntersecting);if(v)montre(v.target,lignes.get(v.target))})};
   return{lie(row,s){if(!SC[s.id])return;prepare();lignes.set(row,s);guet.observe(row);row.addEventListener('click',()=>montre(row,s));
     row.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))montre(row,s)})}}})();
+LB.CREDIT_JEU=['A game by Pandasylum','Un jeu de Pandasylum'];   // en tête des crédits, et sous « Fin »
+LB.CREDITS=[   // [titre en, titre fr, texte en, texte fr]
+  ['Music','Musique','composed for LumenBell, played with the MuseScore General sound library (S. Christian Collins, Frank Wen, Michael Cowgill, Versilian Studios).','composée pour LumenBell, jouée avec la banque d’instruments MuseScore General (S. Christian Collins, Frank Wen, Michael Cowgill, Versilian Studios).'],
+  ['Sound effects','Bruitages','public domain (CC0) recordings from Freesound.org. Thanks to their authors.','enregistrements libres (CC0) de Freesound.org. Merci à leurs auteurs.'],
+  ['Fonts','Polices','Alegreya Sans and Alegreya SC, Huerta Tipográfica (SIL Open Font License).','Alegreya Sans et Alegreya SC, Huerta Tipográfica (SIL Open Font License).']];
 LB.setup({id:'ch1',old:{'lb-ch1-intro':['eb-intro'],'lb-ch1-end':['eb-end']},oldPrefix:[['lb-ch1-best-','eb-best-']],audio:{sfx:1.62,teinte:{grave:[220,2],aigu:[3500,-2],lp:7500}}});   
 const _=LB._;
 const W=960,H=540,DECK=410,PX=250,BX=730;
