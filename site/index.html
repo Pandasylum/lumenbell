@@ -83,6 +83,14 @@ html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="t
 .gear:hover,.gear[aria-expanded="true"]{color:var(--fg)}
 #hquit .hsbox{width:min(420px,100%);text-align:center}   
 #hquit h2{padding:0}
+#hreset .hrb{display:grid;gap:10px;padding:6px 0}
+#hreset p{margin:0 0 6px;text-align:left;font-family:var(--font-body);color:var(--muted)}
+#hreset .hshold{margin-top:0}
+#hreset #hrKeep{--lis:color-mix(in srgb,var(--fg) 55%,var(--night));color:var(--fg);--gaugeRgb:96,120,190}   
+#hreset #hrAll{--gaugeRgb:var(--warnRgb)}
+#hreset .hshold:is(:hover,:focus-visible,.on,.lb-pad) small{color:var(--ink);opacity:1}   
+#hreset .hshold .gauge{background:rgba(var(--gaugeRgb),.55)}
+#hreset #hrAll .gauge{background:rgba(214,64,74,.6)}
 #hquit .hqb{display:flex;justify-content:center;gap:14px;padding:4px 0}
 #hquit .btn{min-width:84px}
 html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
@@ -112,7 +120,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 #fins .hsmenu button[hidden]{display:none}
 .hsopts button,.hshold{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1;letter-spacing:.03em;min-width:var(--touch);min-height:var(--touch);padding:6px 12px;color:var(--fg);cursor:pointer}
 .hshold{position:relative;overflow:hidden;width:100%;display:grid;gap:4px;justify-items:center;padding:8px 12px;margin-top:4px;--lis:var(--warn);color:var(--warn);touch-action:none}   
-.hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}
+.hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p,0)*100%),transparent calc(var(--p,0)*100%));mask-image:linear-gradient(90deg,#000 calc(var(--p,0)*100%),transparent calc(var(--p,0)*100%));pointer-events:none}   
 .hshold b,.hshold small{position:relative}
 .hshold small{font-family:var(--font-body);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:none;color:var(--muted)}
 .gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(8,6,13,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -245,7 +253,7 @@ LB.oldKeys=k=>{const o=(LB.OLD_KEYS[k]||[]).concat(LB.old[k]||[]);
   for(const [n,a] of LB.oldPrefix)if(k.startsWith(n))o.push(a+k.slice(n.length));return o};
 LB.store={get(k,d){try{let v=localStorage.getItem(k);
   if(v==null)for(const o of LB.oldKeys(k)){v=localStorage.getItem(o);if(v!=null){try{localStorage.setItem(k,v)}catch(e){}break}}
-  return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}if(LB.save&&LB.save.touche)LB.save.touche()}};
 LB.choixVharos=v=>{const k='lb-ch6-choix';if(v==='sceller'||v==='sacrifier')LB.store.set(k,v);const r=LB.store.get(k,null);return r==='sceller'||r==='sacrifier'?r:null};
 {let elle=null;LB.heroine=v=>{if(v!=null)LB.store.set('lb-veilleur',v?'f':'h');if(v!=null||elle===null)elle=v!=null?!!v:LB.store.get('lb-veilleur','h')==='f';return elle}}
 LB.endSeen=()=>LB.store.get(LB.key('end'),'0')==='1';
@@ -255,6 +263,30 @@ LB.setup=({id,old={},oldPrefix=[],audio})=>{LB.id=id;LB.old=old;LB.oldPrefix=old
     for(const [n,a] of oldPrefix)ks.filter(k=>k.startsWith(a)).forEach(k=>want.push(n+k.slice(a.length)));
     want.forEach(k=>LB.store.get(k))}catch(e){}
   LB.lang.init();LB.audio.config(audio);LB.audio.load()};
+LB.save=(()=>{
+  const REG_T={noms:['lang','veilleur','snd','mus','genv','bg','help','touches','ecran','shake','flash','deux','dalton','lowmem','pad'],   // lb-<nom>
+    fins:['-sndv','-musv']};   // volumes gardés par chapitre (lb-<id>-sndv, lb-<id>-musv)
+  const ESSAI='lb-'+'essai';   
+  const classe=k=>{if(typeof k!=='string'||!/^lb-[a-z0-9-]+$/.test(k)||k===ESSAI)return null;
+    return REG_T.noms.includes(k.slice(3))||REG_T.fins.some(f=>k.endsWith(f))?'reg':'prog'};
+  const PC=window.LB_PC,A={classe,actif:!!(PC&&PC.saveLoad&&PC.saveWrite)};
+  const lis=()=>{const r={prog:{},reg:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),c=classe(k);if(c)r[c][k]=localStorage.getItem(k)}}catch(e){}return r};
+  if(!A.actif)return A;
+  let attente=0;
+  const ecris=()=>{attente=0;const s=lis();try{PC.saveWrite(s.prog,s.reg)}catch(e){}};
+  A.touche=()=>{if(!attente)attente=setTimeout(ecris,250)};   // regroupe les écritures rapprochées
+  A.vide=()=>{if(attente){clearTimeout(attente);ecris()}};
+  try{const f=PC.saveLoad()||{},s=lis(),P=f.prog||{},R=f.reg||{};
+    const applique=(c,d)=>{if(c==='prog')for(const k of Object.keys(s[c]))if(!(k in d))localStorage.removeItem(k);   // progression : clé absente du fichier = effacée ici (les réglages locaux restent)
+      for(const k of Object.keys(d))if(classe(k)===c)localStorage.setItem(k,d[k])};
+    if(R.cles)applique('reg',R.cles);
+    if(P.cles)applique('prog',P.cles);   // fichier lisible, ou sa copie s'il est abîmé : il fait foi
+    else if(P.etat==='absent'&&f.cree){for(const k of Object.keys(s.prog))localStorage.removeItem(k)}   // fichier supprimé après avoir existé : partie neuve, succès compris
+    if(P.etat!=='ok'||R.etat!=='ok')ecris()}catch(e){}   // un fichier manque ou est abîmé : réécrit tout de suite (migration du premier lancement, partie neuve)
+  addEventListener('pagehide',A.vide);addEventListener('beforeunload',A.vide);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)A.vide()});
+  return A;
+})();
 LB.JOURNAL_T={max:20,msg:140,ecrit:5000};
 LB.journal=(()=>{
   const T=LB.JOURNAL_T,CLE='lb-journal',vus=new Set();let attend=new Map(),timer=0;
@@ -3828,7 +3860,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fat
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
-  libre:['block','dodge','parfait']};   
+  libre:['block','dodge','riposte','parfait','tot']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
 LB.leconBouton=(on,bat)=>{const w=LB.$('ward');if(!w)return;if(w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on);if(w.classList.contains('bat')!==!!(on&&bat)){w.classList.toggle('bat',!!(on&&bat));w.style.setProperty('--bat',(bat||0)+'s')}};
 LB.tuto={
@@ -3846,7 +3878,7 @@ LB.tuto={
     hammer:[LB._("Mash","Marteler"),LB._("This attack just keeps pushing. Push it back, step by step.","Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.")],
     jump:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
-  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,c]},
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
       parfait:{pc:LB._("*Click* or press *{t}* at the very last moment.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
@@ -5832,7 +5864,7 @@ function charge(c,t,o){const Z=CHARGE_T,{t0,tp,tr,C,src,seed}=o,mat=o.mat||'dust
 return{NOY,noyau,noyauDessus,rndS,charge}}};
 LB.manette=(()=>{
   const T={seuil:.55,attente:.4,repete:.18,pas:5},B={a:0,b:1,start:9,haut:12,bas:13,gauche:14,droite:15};
-  const D=document,COUCHES=['.hsmenu:not([hidden])','#hcour','#lbSet','#hcred','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
+  const D=document,COUCHES=['.hsmenu:not([hidden])','#hreset','#hcour','#lbSet','#hcred','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
   let raf=0,main=false,avant={},tenu=null,vu=null,dir='',quand=0;
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const couche=()=>{for(const s of COUCHES){const e=D.querySelector(s);if(vis(e))return e}return null};
@@ -8366,7 +8398,6 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 /* téléphone étroit : le texte se serre, et le bouton des gestes aussi, pour que la fenêtre reste sous les pieds */
 @media (max-height:520px) and (max-width:700px){#hcour .co-m button{font-size:14px;gap:6px;padding:5px 9px 8px 8px}#hcour .co-t{padding:6px 14px 2px 6px}#hcour .co-t h3{font-size:12.5px}#hcour .co-t p,#hcour .co-t .cm{font-size:11px;line-height:1.1;margin-top:0}}
 @keyframes coTel{from{opacity:0;transform:translateY(8px)}}
-.tu-li .off i{font-style:normal}
 /* bouton d'action : celui des combats (LB.LAND_T.ward, LB.WARD_FX), au doigt seulement ; au-dessus des gestes sur une tablette, dans le coin sur un téléphone */
 #hcour .co-a{all:unset;box-sizing:border-box;position:absolute;z-index:1;display:none;place-items:center;isolation:isolate;right:max(${W.m}px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);width:136px;height:136px;color:var(--fg);--ward:${LB.WARD_FX.rest};cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 #hcour .co-a::before,#hcour .co-a::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:${W.cut};background:var(--ward)}
@@ -8378,9 +8409,9 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 #hcour .co-m{display:block;position:absolute;margin:0;left:max(${W.m}px,env(safe-area-inset-left));bottom:max(${W.m}px,env(safe-area-inset-bottom))}
 #hcour .co-m button{display:flex;align-items:center;gap:9px;min-height:54px;padding:5px 15px 8px 13px;font-size:16px;white-space:nowrap}#hcour .co-m .fl{width:15px;height:15px;stroke:var(--fg);stroke-width:2.6}
 #hcour:not(.co-ouv) .co-g,#hcour.co-ouv :is(.co-m,.co-a){display:none}}
-@media (max-height:520px){#hcour .co-g .off span{font-size:11px;letter-spacing:0;white-space:nowrap}#hcour .co-g .off b{font-size:12.5px;white-space:nowrap}#htuto .tu-li button.off span,#htuto .tu-li button.off i{display:none}#hcour .co-g .off span{font-size:11px!important}#hcour .co-g .off b{font-size:12.5px!important}}
-@media (max-height:520px) and (max-width:950px){#hcour .co-g .off span,#hcour .co-g .off i{display:none}}
-@media (max-height:520px) and (max-width:800px){#hcour .co-g .off b{font-size:11px!important;letter-spacing:0}}
+@media (max-height:520px){#hcour .co-g .off b{font-size:12.5px}}
+@media (max-height:520px) and (max-width:800px){#hcour .co-g button{font-size:12.4px}#hcour .co-g .off b{font-size:11px}}
+@media (max-height:520px) and (max-width:720px){#hcour .co-g{gap:4px}#hcour .co-g button{font-size:11px}#hcour .co-g .off b{font-size:10.3px}}
 /* phrase de la leçon (LB.consigne) : au-dessus de la rangée des gestes ; sur téléphone, après le bouton du geste */
 #hcour .lbcons{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 98px);left:50%;transform:translateX(-50%);font-size:20px;padding:6px 18px 8px}
 @media (max-height:520px){#hcour .lbcons{bottom:max(${W.m}px,env(safe-area-inset-bottom));left:calc(var(--co-m,145px) + max(${W.m}px,env(safe-area-inset-left)) + 14px);transform:none;font-size:16px;max-width:calc(100% - var(--co-m,145px) - 190px)}}
@@ -8420,7 +8451,7 @@ function rendu(){if(!el){el=document.createElement('div');el.id='hcour';el.setAt
   const D={easy:LB._('Easy','Facile'),normal:LB._('Normal','Normal'),hard:LB._('Hard','Difficile')};
   for(const id of DK){const b=document.createElement('button');b.type='button';b.dataset.d=id;b.textContent=D[id];b.addEventListener('click',()=>{dk=id;marque();neuf(suite());cible()});el.querySelector('.co-d').append(b)}
   for(const id of G){const b=document.createElement('button'),ok=ouverte(id),f=LB.tuto.ferme(id==='combo'?'dodge':id);b.type='button';b.dataset.g=id;b.disabled=!ok;b.className=ok?'':'off';
-    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<span>'+f[2]+'</span><b>'+f[3]+'</b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
+    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<b>'+f[2].replace(' ',' <i>')+'</i></b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
   el.querySelector('.co-m button').addEventListener('click',()=>menu(true));
   const A=el.querySelector('.co-a');A.setAttribute('aria-label',LB._('Action','Action'));
   for(const z of[cv,A]){z.addEventListener('pointerdown',e=>{e.preventDefault();cible();if(z===cv&&menuOuvert()){menu(false);return}try{z.setPointerCapture(e.pointerId)}catch(x){}A.classList.add('down');COUR.appui()});
@@ -8560,15 +8591,15 @@ ${U}#htList{display:block;overflow:visible;margin:0;padding:0;list-style:none}
 .tu-li button[aria-pressed=true]::after{background:var(--ch-tl) 0 0/260px 84px,var(--lis)}
 .tu-li .off{color:color-mix(in srgb,var(--fg) 74%,var(--matter))}.tu-li .off svg{stroke:color-mix(in srgb,var(--lis) 75%,var(--matter));width:21px;height:21px}
 .tu-li .off::before{opacity:.42}.tu-li .off::after{background:var(--ch-tx) 0 0/260px 84px,color-mix(in srgb,var(--matter) 45%,var(--night))}
-.tu-li button.off[aria-pressed=true]{color:var(--ink)}.tu-li button.off[aria-pressed=true]::after{background:color-mix(in srgb,var(--lis) 78%,var(--matter))}.tu-li button.off[aria-pressed=true] span,.tu-li button.off[aria-pressed=true] svg{color:var(--ink)!important;stroke:var(--ink)}
-.tu-li .off span{font-size:11px;letter-spacing:0;color:color-mix(in srgb,var(--fg) 66%,var(--matter))}
-.tu-li .off b{font-weight:700;font-size:12.5px;letter-spacing:0;white-space:nowrap}
+.tu-li button.off[aria-pressed=true]{color:var(--ink)}.tu-li button.off[aria-pressed=true]::after{background:color-mix(in srgb,var(--lis) 78%,var(--matter))}.tu-li button.off[aria-pressed=true] svg{stroke:var(--ink)}
+.tu-li .off b{font-weight:700;font-size:12.5px;line-height:1.15;letter-spacing:0;white-space:nowrap}.tu-li .off i{display:block;font-style:normal;font-size:1.2em}
 html.kbd .tu-li button:focus-visible{outline:2px solid var(--lis);outline-offset:3px}
-@media (min-width:1500px) and (min-height:800px){${U}#htuto .hsbox{width:1010px;padding:26px 44px 30px}${U}#htuto h2{font-size:36px}.tu-tx{min-height:142px}.tu-tx h3{font-size:32px}.tu-tx p{font-size:21px}.tu-cmd{font-size:20px;margin-top:12px}.tu-li button{min-height:90px;font-size:16px}.tu-li .off span{font-size:12.5px}.tu-li .off b{font-size:14px}.tu-li svg{width:32px;height:32px}}
+@media (min-width:1500px) and (min-height:800px){${U}#htuto .hsbox{width:1010px;padding:26px 44px 30px}${U}#htuto h2{font-size:36px}.tu-tx{min-height:142px}.tu-tx h3{font-size:32px}.tu-tx p{font-size:21px}.tu-cmd{font-size:20px;margin-top:12px}.tu-li button{min-height:90px;font-size:16px}.tu-li .off b{font-size:14.5px}.tu-li svg{width:32px;height:32px}}
 @media (max-height:520px){${U}#htuto{padding:4px}${U}#htuto .hsbox{width:min(760px,100%);max-height:none;padding:9px 24px 13px}${U}#htuto h2{font-size:21px;margin:0 0 5px}${U}#htuto .hsx{top:0;right:4px}
  .tu-sc{aspect-ratio:auto;height:calc(100dvh - 240px);min-height:112px;width:calc((100dvh - 240px)*3.2);max-width:100%}
  .tu-tx{min-height:87px;padding-top:7px}.tu-tx h3{font-size:21px}.tu-tx p{margin-top:2px;font-size:15.5px;line-height:1.2}.tu-cmd{margin-top:3px;min-height:32px;font-size:15.5px;gap:9px}.tu-k svg{width:25px;height:29px}
- .tu-li{gap:5px;margin-top:5px}.tu-li button{min-height:62px;padding:6px 2px 6px;gap:2px;font-size:11.5px}.tu-li svg{width:22px;height:22px}.tu-li .off svg{width:17px;height:17px}.tu-li .off span{font-size:9.8px}.tu-li .off b{font-size:11.3px}}
+ .tu-li{gap:5px;margin-top:5px}.tu-li button{min-height:62px;padding:6px 2px 6px;gap:2px;font-size:11.5px}.tu-li svg{width:22px;height:22px}.tu-li .off svg{width:17px;height:17px}.tu-li .off b{font-size:11px}}
+@media (max-height:520px) and (max-width:720px){${U}#htuto .hsbox{padding:9px 13px 13px}.tu-li{gap:4px}.tu-li button{font-size:10.3px}.tu-li .off b{font-size:10.3px}}
 `};
 const KEY={pc:'<svg viewBox="0 0 24 27"><path class="plein" d="M12 2.500C7.500 2.500 5 5.500 5 9.500V11h7z"/><path d="M12 2.500c4.500 0 7 3 7 7v8c0 4-3 7-7 7s-7-3-7-7v-8c0-4 2.500-7 7-7zM5 11h14M12 2.500V11"/></svg><kbd></kbd>',
  tel:'<svg viewBox="0 0 24 27"><circle class="plein" cx="10" cy="7" r="6"/><path d="M8 17V7.200c0-2.600 3.800-2.600 3.800 0V13l5.200 1.200c1.700.4 2.500 1.500 2.200 3.200l-1 6.600H10L5.200 17.800c-1-1.500.6-2.900 1.900-1.800z"/></svg>',pad:'<kbd class="rond">A</kbd>'};
@@ -8599,7 +8630,7 @@ function rendu(){if(!cur)cur=LB.TUTO_T.ids.find(vu)||LB.TUTO_T.ids[0];const a=do
   el.innerHTML='<li><div class="tu-sc"><canvas aria-hidden="true"></canvas><button type="button" class="tu-go"></button></div><div class="tu-tx" aria-live="polite"><h3></h3><p></p><div class="tu-cmd"></div></div><div class="tu-li"></div></li>';cv=el.querySelector('canvas');cx=cv.getContext('2d');fond=null;
   const go=el.querySelector('.tu-go');go.textContent=LB._("Train","S'entraîner");go.addEventListener('click',()=>ENTRAINE.ouvre(cur));   
   const L=el.querySelector('.tu-li');for(const id of LB.TUTO_T.ids){const b=document.createElement('button'),ok=vu(id),f=LB.tuto.ferme(id);b.type='button';b.dataset.id=id;
-    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<span>'+f[2]+'</span><b>'+f[3]+'</b>'}   
+    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<b>'+f[2].replace(' ',' <i>')+'</i></b>'}   
     b.addEventListener('click',()=>choisir(id));L.append(b);if(id===foc)b.focus({preventScroll:true})}
   choisir(cur)}
 return{
@@ -8684,13 +8715,13 @@ const HUB_T={
        bell:1.2,enter:1.4,breath:{vol:1,delay:.25},leave:1,btn:.8,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart mini entre le bouton et le titre (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
+  reset:{hold:2,steam:false},                // « Réinitialiser le jeu » : appui maintenu (s) sur les deux choix qui effacent ; steam : phrase des hauts faits Steam, allumée seulement dans la version Steam (qui n'existe pas encore)
   safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
 const SET_COMMON=['essai','journal','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
-  {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
-  {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()},
+  {id:'reset',type:'ouvre',label:['Reset the game','Réinitialiser le jeu'],run:()=>resetOuvre(true)},
   {id:'credits',type:'ouvrir',label:['Credits','Crédits'],run:()=>credits.ouvre()}   // tout en bas (Kevin, 29 déc.)
 ];
 const RESET_T={
@@ -8864,7 +8895,7 @@ function elCendre(c,t,f,B_){const E=EL_T.cendre,C=E.c,{x,y,s,n}=t,p=spire(n),b=e
   const xf=(i,v)=>{const a=(i/(E.filets-1)-.5)*2.5;return Math.sin(a)*(v<.1?lp_(14,24,v*10):24+3*v*v)+Math.sin(T*.9+i*2+v*5)*1.3*v},yf=v=>v<.1?lp_(-95,-90,v*10):-90+94*Math.pow((v-.1)/.9,1.25);
   for(let i=0;i<E.filets;i++){const w0=[4,6.4,4.6,7.4,8.4,6,7,4.8,3.8][i]*(.75+.35*big)*k,len=(.5+.5*((i*5)%7)/6)*(.9+.1*Math.sin(T*.7+i)),N=12,yb=yf(len);for(const [q,z,al,ox] of [[C[1],1,.85,0],[C[2],.62,.9,.8*m],[C[3],.24,.95,1.5*m]]){const g=c.createLinearGradient(0,-94,0,yb);g.addColorStop(0,q);g.addColorStop(.35,q);g.addColorStop(1,'rgba(150,156,164,0)');c.globalAlpha=al*k;c.fillStyle=g;c.beginPath();const bord=(v,sg)=>c.lineTo(xf(i,v)+ox+sg*w0*z*.5*(.8+.5*v/len)*(1+.22*Math.sin(v*17-T*4+i*2+sg)),yf(v));for(let j=0;j<=N;j++)bord(j/N*len,-1);for(let j=N;j>=0;j--)bord(j/N*len,1);c.fill()}}
   {const r=rnd(37);for(let i=0;i<E.grains;i++){const q=Math.floor(r()*E.filets),v=(T*(.16+.1*r())+r())%1,z=(.6+r()*.8)/Math.max(.6,s);c.globalAlpha=(1-v*.6)*k;c.fillStyle=i%3?C[3]:C[2];c.fillRect(xf(q,v)+(r()-.5)*7*v,yf(v),z,z*1.3)}}
-  for(const [X,Y,w,h] of [[-14,-92,9,3.4],[13,-92,10,4],[-11,-127.6,9.5,2.6],[10,-127.6,10.5,3.2],[-17,8,14,5],[13,8,17,6.5]]){const H=h*k*(1+.45*big+.15*b),tas=(u,v,dx)=>{const P_=X+dx*w;c.beginPath();c.moveTo(P_-w*u,Y+.6);c.bezierCurveTo(P_-w*u*.6,Y-H*v*.2,P_-w*u*.45,Y-H*v,P_,Y-H*v);c.bezierCurveTo(P_+w*u*.45,Y-H*v,P_+w*u*.6,Y-H*v*.2,P_+w*u,Y+.6);c.fill()};c.globalAlpha=1;c.fillStyle=C[1];tas(1,1,0);c.save();c.beginPath();c.rect(X-w*1.1,Y-20,w*2.2,20.6);c.clip();c.fillStyle=C[2];tas(.8,.98,.12*m);c.fillStyle=C[3];tas(.42,.95,.2*m);c.restore()}
+  for(const [X,Y,w,h] of [[-14,-92,9,3.4],[13,-92,10,4],[-11,-127.6,9.5,2.6],[10,-127.6,10.5,3.2],[-15.5,-5.4,10,4.2],[14,-5.4,12,5.4]]){const H=h*k*(1+.45*big+.15*b),tas=(u,v,dx)=>{const P_=X+dx*w;c.beginPath();c.moveTo(P_-w*u,Y+.6);c.bezierCurveTo(P_-w*u*.6,Y-H*v*.2,P_-w*u*.45,Y-H*v,P_,Y-H*v);c.bezierCurveTo(P_+w*u*.45,Y-H*v,P_+w*u*.6,Y-H*v*.2,P_+w*u,Y+.6);c.fill()};c.globalAlpha=1;c.fillStyle=C[1];tas(1,1,0);c.save();c.beginPath();c.rect(X-w*1.1,Y-20,w*2.2,20.6);c.clip();c.fillStyle=C[2];tas(.8,.98,.12*m);c.fillStyle=C[3];tas(.42,.95,.2*m);c.restore()}
   {const r=rnd(71);for(let i=0;i<E.flocons;i++){const v=(T/6.5+r())%1,xx=-m*((r()-.35)*92+v*26)+Math.sin(T*.8+i*1.7)*6,yy=-188+v*196,z=(1.3+r()*1.2)/Math.max(.6,s);c.globalAlpha=Math.sin(v*Math.PI)*.9*k;c.fillStyle=i%3?C[3]:C[2];c.save();c.translate(xx,yy);c.rotate(T+i);c.fillRect(-z*.7,-z*.4,z*1.4,z*.8);c.restore()}}
   c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.7)}
 const lp_=(a,b,u)=>a+(b-a)*u;
@@ -8875,9 +8906,10 @@ function elVoiles(c,R,C,a,m,y0,y1,vit,pli=1){const N=30,trace=G=>{const n=G.leng
     bande(V[2],.34,.05*m,1.18,1.1);bande(V[1],.72,0,.95,1);bande(V[0],.7,-.14*m,.62,.8);
     for(const [o,e,al,q] of [[.62*m,.055,.5,3],[.2*m,.06,.6,2],[-.5*m,.07,.6,2]]){c.globalAlpha=al*a*fo*pli;c.fillStyle=V[q];const pt=(p,sg)=>{const w=p[4]*(o*(1+.55*roul(p[5],1))+.22*Math.sin(p[5]*9-T*vit*4+i*2+o*3)+sg*e*Math.sin(Math.PI*Math.min(1,p[5]*1.05)));return[p[0]+p[2]*w,p[1]+p[3]*w]};trace([...P.map(p=>pt(p,-1)),...P.map(p=>pt(p,1)).reverse()])}}
   c.globalAlpha=1}
-function elOmbre(c,t,f,B_){const E=EL_T.ombre,C=E.c,{x,y,s,n}=t,p=spire(n),b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),m=x<W/2?1:-1;
+function elOmbre(c,t,f,B_){const E=EL_T.ombre,C=E.c,{x,y,s,n}=t,p=spire(n),h=(n%3)*5,b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),m=x<W/2?1:-1;
   c.save();c.translate(x,y);c.scale(s,s);
-  c.save();c.clip(elOut(p),'evenodd');glow(c,0,-128,64,E.rgb,.45*k);
+  const y0=-178-h,mat=new Path2D(`M-2.9 ${y0+8}L-1.45 ${y0+.6}L-.7 ${y0-3}V${y0-17}H.7V${y0-3}L1.45 ${y0+.6}L2.9 ${y0+8}Z`);
+  c.save();c.clip(elOut(p),'evenodd');c.clip(elOut(mat),'evenodd');glow(c,0,-128,64,E.rgb,.45*k);
   {const R=[];for(let i=0;i<E.monte;i++){const sd=i%2?1:-1,r=(i>>1)/((E.monte>>1)-1);R.push([i,u=>[sd*(8+(18+7*r)*Math.sin(Math.PI*Math.min(1,.05+u*.95))-13*u*u*(1-r))*(1+.15*b)-m*24*u*u+Math.sin(u*6-T*.85+i*1.7)*6*u,-92-(112+28*big)*(1-.16*r)*u],u=>(2+13*Math.pow(u,.6))*(1+.25*big+.12*b)*k,1])}elVoiles(c,R,C,.92,m,-146,-212-24*big,.4)}
   c.globalAlpha=1;c.restore();
   c.save();c.clip(p);const g=c.createLinearGradient(0,-180,0,6);g.addColorStop(0,'rgba(8,4,20,'+(.55*k)+')');g.addColorStop(.6,'rgba(10,5,26,'+(.36*k)+')');g.addColorStop(1,'rgba(10,5,26,0)');c.fillStyle=g;c.fillRect(-30,-190,60,200);c.restore();
@@ -8966,7 +8998,8 @@ let credits=null;
 let setOpen=false,tutoOpen=false,tutoRender=null,featOpen=false,featHall=null;
 function setRows(){const box=$('hsRows');box.innerHTML='';
   for(const S of SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;if(S.page)row.dataset.page=S.page;
-    if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
+    if(S.type==='ouvre'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><b></b></button>';row.firstChild.addEventListener('click',()=>{tick();S.run()})}
+    else if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
     else if(S.type==='page')LB.settingsPage.monte(row,box.closest('.hsbox'));
     else if(S.type==='ouvrir'){row.innerHTML='<span></span><div class="hsopts"><button type="button"></button></div>';row.querySelector('button').addEventListener('click',()=>S.run())}
     else if(S.type==='touches')LB.touches.monte(row);
@@ -8979,6 +9012,7 @@ function setRows(){const box=$('hsRows');box.innerHTML='';
     box.appendChild(row)}}
 LB.phases.change.push(()=>{close(false);apply(states());toursFeats()});   // version d'essai : son réglage ouvre ou referme les tours
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
+  if(S.type==='ouvre'){row.querySelector('b').textContent=tx(S.label);continue}
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
   if(S.type==='ouvrir'){LB.settingsPage.sync(row,S);continue}
@@ -8989,7 +9023,8 @@ function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('
 function hold(b,S){let t0=0,raf=0,on=false;const p=v=>b.style.setProperty('--p',v.toFixed(3));
   const stop=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);b.classList.remove('on');p(0)};
   const tick=()=>{if(!on)return;const k=Math.min(1,(performance.now()-t0)/(S.hold*1000));p(k);if(k>=1){stop();S.run();return}raf=requestAnimationFrame(tick)};
-  const go=()=>{if(on)return;on=true;t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(tick)};
+  const go=()=>{if(on)return;on=true;const g=b.querySelector('.gauge');if(g)g.style.clipPath=getComputedStyle(b,'::before').clipPath;   
+    t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(tick)};
   b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}go()});
   for(const ev of ['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(ev,stop);
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)go()}});
@@ -9019,10 +9054,10 @@ function vigil(){const poke=()=>{idleAt=performance.now()};
   for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,poke,{capture:true,passive:true});
   document.addEventListener('visibilitychange',poke);
   if(!LB.feats.state().got['V-vigil'])vigilStart()}
-function resetFeats(){LB.feats.reset();featTexts();vigilStart();settings(false)}
-function reset(){const hit=k=>RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p));
+function reset(garde){const feat=k=>/^lb-feats(-tours|-suite)?$/.test(k),hit=k=>(RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p))||LB.save.classe(k)==='prog')&&!(garde&&feat(k));   // garde : les hauts faits restent
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(hit).forEach(k=>localStorage.removeItem(k))}catch(e){}
   for(const c of HUB_CH)LB.store.set('lb-ch'+c.n+'-phases','{}');   // phases refermées : sans cette clé, les défaites gardées par les hauts faits les rouvriraient (LB.phases)
+  if(!garde){LB.feats.reset();featTexts();vigilStart()}   // hauts faits à zéro dans la page aussi (la Veille peut se regagner)
   try{sessionStorage.removeItem(LIT)}catch(e){}   // ancienne place des tours vues allumées
   feast++;settings(false);close(false);apply(states());try{tw[home()].focus({preventScroll:true})}catch(e){}}
 let quitOpen=false;
@@ -9041,6 +9076,25 @@ function quitTexts(){if(!window.LB_PC)return;const t=LB._('Quit game','Quitter l
   $('hqTitle').textContent=LB._('Quit the game?','Quitter le jeu ?');$('hqYes').textContent=LB._('Yes','Oui');$('hqNo').textContent=LB._('No','Non')}
 function quit(on){if(!window.LB_PC||on===quitOpen)return;quitOpen=on;$('hquit').hidden=!on;$('quitBtn').setAttribute('aria-expanded',String(on));
   if(on){close(false);settings(false);tuto(false);feats(false)}try{$(on?'hqNo':'quitBtn').focus({preventScroll:true})}catch(e){}}
+let resetOpen=false;
+function resetMount(){const d=document.createElement('div');d.className='hset';d.id='hreset';d.hidden=true;d.tabIndex=-1;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hrTitle');
+  const hb=id=>'<button type="button" class="hshold mlink" id="'+id+'"><i class="gauge"></i><b></b><small></small></button>';
+  d.innerHTML='<div class="hsbox"><h2 id="hrTitle"></h2><p id="hrText"></p><p id="hrSteam" hidden></p><div class="hrb">'+hb('hrKeep')+hb('hrAll')+'<button class="btn" id="hrNo" type="button"></button></div></div>';
+  $('hfeat').after(d);
+  d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)resetOuvre(false)});
+  $('hrNo').addEventListener('click',()=>{tick();resetOuvre(false)});
+  hold($('hrKeep'),{hold:HUB_T.reset.hold,run:()=>{resetOuvre(false);reset(true)}});
+  hold($('hrAll'),{hold:HUB_T.reset.hold,run:()=>{resetOuvre(false);reset(false)}});resetTexts()}
+function resetTexts(){if(!$('hreset'))return;
+  $('hrTitle').textContent=LB._('Reset the game?','Réinitialiser le jeu ?');
+  $('hrText').textContent=LB._('Chapters, lessons and endings seen will be erased.','Les chapitres, les leçons et les fins vues seront effacés.');
+  $('hrSteam').hidden=!HUB_T.reset.steam;$('hrSteam').textContent=LB._('Achievements already unlocked on Steam stay on your Steam account.','Les hauts faits déjà validés par Steam restent sur ton compte Steam.');
+  const hold=LB._('Hold to erase','Maintenir pour effacer');
+  $('hrKeep').querySelector('b').textContent=LB._('Keep my achievements','Garder mes hauts faits');$('hrKeep').querySelector('small').textContent=LB._('Hold to erase the rest','Maintenir pour effacer le reste');
+  $('hrAll').querySelector('b').textContent=LB._('Erase everything','Tout effacer');$('hrAll').querySelector('small').textContent=hold;
+  $('hrNo').textContent=LB._('Cancel','Annuler')}
+function resetOuvre(on){if(on===resetOpen)return;resetOpen=on;$('hreset').hidden=!on;
+  if(on){settings(false);close(false);tuto(false);feats(false);resetTexts();try{$('hrNo').focus({preventScroll:true})}catch(e){}}else try{$('setBtn').focus({preventScroll:true})}catch(e){}}
 const FIN_N={partager:['Wake the world','Réveiller le monde'],briser:['Break the seal','Rompre le sceau'],porter:["Take the First's place",'Prendre la place du Premier']};
 let finOpen=false;
 function finMount(){if(TOURS<7)return;const d=document.createElement('div');d.id='fins';d.hidden=true;
@@ -9061,7 +9115,7 @@ function carteDue(){if(sansCarte())return 0;for(let n=LB.carte.MAX;n>0;n--)if(lu
 function carteDoit(fresh){if(sansCarte())return;const st=states(),neuve=z=>!lu('lb-ch'+z+'-intro')&&st[z]==='play';
   if(!lu('lb-ch1-carte')&&!lu('eb-intro')&&neuve(1))LB.store.set(CARTE_DU(1),'1');
   for(const n of fresh)if(n+1<LB.carte.MAX&&neuve(n+1))LB.store.set(CARTE_DU(n+1),'1')}
-const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
+const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||resetOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
 function suite(){const f=carteSuite;carteSuite=null;if(f)f()}
 function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carteDue())return suite();LB.carte.precharge('').catch(()=>{});carteT=setTimeout(()=>{if(carteVue||leaving)return;if(!carteDue())return suite();if(occupe())return carteArrivee(HUB_T.carte.revoit,carteSuite);
   const n=carteDue();try{document.activeElement.blur()}catch(e){}montreCarte({n,arrivee:true,onPart:suite,onFin(){LB.store.set('lb-ch1-carte','1');for(let z=1;z<=n;z++)LB.store.set(CARTE_DU(z),'0');suite()}})},delai*1000)}
@@ -9077,7 +9131,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const ct=LB._('Map','Carte');$('mapLbl').textContent=ct;$('mapBtn').setAttribute('aria-label',ct);$('mapBtn').title=ct;if(carteVue)carteVue.langue();
-  if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();VEIL.textes();
+  if(tutoRender)tutoRender();featTexts();quitTexts();resetTexts();finTextes();VEIL.textes();
   setSync();if(credits&&credits.ouvert)credits.textes();apply(shown);if(card)open(card,true);layout()}
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
   if(!(w>=1&&h>=1))return;   // fenêtre pas encore dimensionnée : un calque de taille nulle ferait échouer le dessin ; le prochain resize ou le filet reprend
@@ -9099,6 +9153,9 @@ function keys(e){const k=e.key,gl=$($('gateLang').hidden?'gateVeil':'gateLang');
   if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(carteVue){if(carteVue.joue){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)carteVue.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault()}
     else if(k==='Escape'){e.preventDefault();if(!e.repeat)carteVue.ferme()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
+  if(resetOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)resetOuvre(false)}
+    else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();const f=[$('hrKeep'),$('hrAll'),$('hrNo')],i=f.indexOf(document.activeElement),d=(k==='Tab'&&e.shiftKey)||k==='ArrowUp'||k==='ArrowLeft'?-1:1;try{f[(i+d+f.length)%f.length].focus()}catch(x){}}
+    return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
     return}
@@ -9134,7 +9191,7 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
   try{HB.draw()}catch(e){LB.journal.note(e);safely(()=>{cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#090c16';cx.fillRect(0,0,cv.width,cv.height)})}}
 tutoCatchUp();
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());toursFeats();setRows();credits=CREDITS.monte($('hub'),()=>{const b=document.querySelector('.hsrow[data-id=credits] button');if(b)b.focus({preventScroll:true})});quitMount();finMount();finTextes();VEIL.monte();
+vars();build();apply(feastStates());toursFeats();setRows();credits=CREDITS.monte($('hub'),()=>{const b=document.querySelector('.hsrow[data-id=credits] button');if(b)b.focus({preventScroll:true})});quitMount();resetMount();finMount();finTextes();VEIL.monte();
 LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.titre($('gateBrand'),['Lumen','Bell']);
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});

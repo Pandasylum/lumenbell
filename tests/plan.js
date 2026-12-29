@@ -43,6 +43,7 @@ const GROUPES=[
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
  {nom:'Son et clavier',t:[['audio.js',''],['pause-son.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['access-static.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
+ {nom:'Sauvegarde PC',t:[['sauvegarde-pc.js','']]},
  {nom:'Hub',t:[['hub.js','hub'],['hub-septieme.js','hub'],['hub-fins.js','hub']]},
  {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub'],['carte.js','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7','hub'].map(c=>['calques.js '+c,c])},

@@ -82,6 +82,7 @@ const HUB_T={
        bell:1.2,enter:1.4,breath:{vol:1,delay:.25},leave:1,btn:.8,wait:1.5},
   lowH:520,                                  // paysage bas (px de haut) : titre réduit
   feats:{gap:8,vigil:180,poll:1},            // hauts faits : écart mini entre le bouton et le titre (px) ; Veille : secondes sans rien toucher, hub affiché ; période de la vérification (s)
+  reset:{hold:2,steam:false},                // « Réinitialiser le jeu » : appui maintenu (s) sur les deux choix qui effacent ; steam : phrase des hauts faits Steam, allumée seulement dans la version Steam (qui n'existe pas encore)
   safe:1.2                                   // filet : délai (s) après « Commencer » (ou au chargement) avant d'afficher le hub de force s'il ne l'est pas
 };
 /* Réglages du hub (roue en haut à droite), un par ligne du panneau ; un réglage de plus = une entrée de plus, sans autre code.
@@ -90,9 +91,8 @@ const HUB_T={
 const SET_COMMON=['essai','journal','langue','gen','mus','snd','bg','ecran','touches','acc','shake','flash','deux','dalton'];   // lignes de LB.SETTINGS_T reprises par le hub (pas l'aide visuelle : propre aux chapitres)
 const SETTINGS_T=[
   ...LB.SETTINGS_T.filter(S=>SET_COMMON.includes(S.id)&&!(S.utile&&!S.utile())),   // lignes communes lues dans shared/js/28-ui.js (une seule copie)
-  {id:'reset',type:'hold',label:['Reset progress','Réinitialiser la progression'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>reset()},
-  /* pour les tests : efface les hauts faits seuls (cloches et compteurs de lb-feats) ; la progression, la langue et les réglages restent */
-  {id:'resetFeats',type:'hold',label:['Reset achievements','Réinitialiser les hauts faits'],hint:['Hold to erase','Maintenir pour effacer'],hold:2,run:()=>resetFeats()},
+  /* un seul bouton, qui ouvre le choix (resetMount) : garder les hauts faits ou tout effacer ; langue et réglages restent. Supprimer le fichier de sauvegarde (PC) efface toujours tout. */
+  {id:'reset',type:'ouvre',label:['Reset the game','Réinitialiser le jeu'],run:()=>resetOuvre(true)},
   {id:'credits',type:'ouvrir',label:['Credits','Crédits'],run:()=>credits.ouvre()}   // tout en bas (Kevin, 29 déc.)
 ];
 /* Clés effacées par « Réinitialiser la progression » (relevées par grep des clés lb-… et de leurs anciennes clés) : fins de chapitre,
@@ -309,8 +309,8 @@ function elCendre(c,t,f,B_){const E=EL_T.cendre,C=E.c,{x,y,s,n}=t,p=spire(n),b=e
   for(let i=0;i<E.filets;i++){const w0=[4,6.4,4.6,7.4,8.4,6,7,4.8,3.8][i]*(.75+.35*big)*k,len=(.5+.5*((i*5)%7)/6)*(.9+.1*Math.sin(T*.7+i)),N=12,yb=yf(len);for(const [q,z,al,ox] of [[C[1],1,.85,0],[C[2],.62,.9,.8*m],[C[3],.24,.95,1.5*m]]){const g=c.createLinearGradient(0,-94,0,yb);g.addColorStop(0,q);g.addColorStop(.35,q);g.addColorStop(1,'rgba(150,156,164,0)');c.globalAlpha=al*k;c.fillStyle=g;c.beginPath();const bord=(v,sg)=>c.lineTo(xf(i,v)+ox+sg*w0*z*.5*(.8+.5*v/len)*(1+.22*Math.sin(v*17-T*4+i*2+sg)),yf(v));for(let j=0;j<=N;j++)bord(j/N*len,-1);for(let j=N;j>=0;j--)bord(j/N*len,1);c.fill()}}
   /* les grains quittent les filets */
   {const r=rnd(37);for(let i=0;i<E.grains;i++){const q=Math.floor(r()*E.filets),v=(T*(.16+.1*r())+r())%1,z=(.6+r()*.8)/Math.max(.6,s);c.globalAlpha=(1-v*.6)*k;c.fillStyle=i%3?C[3]:C[2];c.fillRect(xf(q,v)+(r()-.5)*7*v,yf(v),z,z*1.3)}}
-  /* amas : galerie, égout, pied ; dessus clair, flanc à l'ombre */
-  for(const [X,Y,w,h] of [[-14,-92,9,3.4],[13,-92,10,4],[-11,-127.6,9.5,2.6],[10,-127.6,10.5,3.2],[-17,8,14,5],[13,8,17,6.5]]){const H=h*k*(1+.45*big+.15*b),tas=(u,v,dx)=>{const P_=X+dx*w;c.beginPath();c.moveTo(P_-w*u,Y+.6);c.bezierCurveTo(P_-w*u*.6,Y-H*v*.2,P_-w*u*.45,Y-H*v,P_,Y-H*v);c.bezierCurveTo(P_+w*u*.45,Y-H*v,P_+w*u*.6,Y-H*v*.2,P_+w*u,Y+.6);c.fill()};c.globalAlpha=1;c.fillStyle=C[1];tas(1,1,0);c.save();c.beginPath();c.rect(X-w*1.1,Y-20,w*2.2,20.6);c.clip();c.fillStyle=C[2];tas(.8,.98,.12*m);c.fillStyle=C[3];tas(.42,.95,.2*m);c.restore()}
+  /* amas : galerie, égout, ressaut de l'embase (jamais au-delà : rien ne pend dans le vide) ; dessus clair, flanc à l'ombre */
+  for(const [X,Y,w,h] of [[-14,-92,9,3.4],[13,-92,10,4],[-11,-127.6,9.5,2.6],[10,-127.6,10.5,3.2],[-15.5,-5.4,10,4.2],[14,-5.4,12,5.4]]){const H=h*k*(1+.45*big+.15*b),tas=(u,v,dx)=>{const P_=X+dx*w;c.beginPath();c.moveTo(P_-w*u,Y+.6);c.bezierCurveTo(P_-w*u*.6,Y-H*v*.2,P_-w*u*.45,Y-H*v,P_,Y-H*v);c.bezierCurveTo(P_+w*u*.45,Y-H*v,P_+w*u*.6,Y-H*v*.2,P_+w*u,Y+.6);c.fill()};c.globalAlpha=1;c.fillStyle=C[1];tas(1,1,0);c.save();c.beginPath();c.rect(X-w*1.1,Y-20,w*2.2,20.6);c.clip();c.fillStyle=C[2];tas(.8,.98,.12*m);c.fillStyle=C[3];tas(.42,.95,.2*m);c.restore()}
   /* flocons au vent */
   {const r=rnd(71);for(let i=0;i<E.flocons;i++){const v=(T/6.5+r())%1,xx=-m*((r()-.35)*92+v*26)+Math.sin(T*.8+i*1.7)*6,yy=-188+v*196,z=(1.3+r()*1.2)/Math.max(.6,s);c.globalAlpha=Math.sin(v*Math.PI)*.9*k;c.fillStyle=i%3?C[3]:C[2];c.save();c.translate(xx,yy);c.rotate(T+i);c.fillRect(-z*.7,-z*.4,z*1.4,z*.8);c.restore()}}
   c.restore();c.globalAlpha=1;elGlow(t,E.rgb,f,.7)}
@@ -327,9 +327,10 @@ function elVoiles(c,R,C,a,m,y0,y1,vit,pli=1){const N=30,trace=G=>{const n=G.leng
     for(const [o,e,al,q] of [[.62*m,.055,.5,3],[.2*m,.06,.6,2],[-.5*m,.07,.6,2]]){c.globalAlpha=al*a*fo*pli;c.fillStyle=V[q];const pt=(p,sg)=>{const w=p[4]*(o*(1+.55*roul(p[5],1))+.22*Math.sin(p[5]*9-T*vit*4+i*2+o*3)+sg*e*Math.sin(Math.PI*Math.min(1,p[5]*1.05)));return[p[0]+p[2]*w,p[1]+p[3]*w]};trace([...P.map(p=>pt(p,-1)),...P.map(p=>pt(p,1)).reverse()])}}
   c.globalAlpha=1}
 /* ---------- VI · l'ombre : une fumée noire ourlée de violet sort de la baie ; elle monte derrière le toit, roule par-dessus la galerie et se défait le long du fût ---------- */
-function elOmbre(c,t,f,B_){const E=EL_T.ombre,C=E.c,{x,y,s,n}=t,p=spire(n),b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),m=x<W/2?1:-1;
+function elOmbre(c,t,f,B_){const E=EL_T.ombre,C=E.c,{x,y,s,n}=t,p=spire(n),h=(n%3)*5,b=elBump(n),k=vcl(f/VFX_T.fire.base),big=vcl((f-.6)/.4),m=x<W/2?1:-1;
   c.save();c.translate(x,y);c.scale(s,s);
-  c.save();c.clip(elOut(p),'evenodd');glow(c,0,-128,64,E.rgb,.45*k);
+  /* la fumée passe derrière la hampe aussi : sans elle, le fanion flotte */const y0=-178-h,mat=new Path2D(`M-2.9 ${y0+8}L-1.45 ${y0+.6}L-.7 ${y0-3}V${y0-17}H.7V${y0-3}L1.45 ${y0+.6}L2.9 ${y0+8}Z`);
+  c.save();c.clip(elOut(p),'evenodd');c.clip(elOut(mat),'evenodd');glow(c,0,-128,64,E.rgb,.45*k);
   {const R=[];for(let i=0;i<E.monte;i++){const sd=i%2?1:-1,r=(i>>1)/((E.monte>>1)-1);R.push([i,u=>[sd*(8+(18+7*r)*Math.sin(Math.PI*Math.min(1,.05+u*.95))-13*u*u*(1-r))*(1+.15*b)-m*24*u*u+Math.sin(u*6-T*.85+i*1.7)*6*u,-92-(112+28*big)*(1-.16*r)*u],u=>(2+13*Math.pow(u,.6))*(1+.25*big+.12*b)*k,1])}elVoiles(c,R,C,.92,m,-146,-212-24*big,.4)}
   c.globalAlpha=1;c.restore();
   /* la pierre s'éteint du haut vers le bas */
@@ -437,7 +438,8 @@ let credits=null;
 let setOpen=false,tutoOpen=false,tutoRender=null,featOpen=false,featHall=null;
 function setRows(){const box=$('hsRows');box.innerHTML='';
   for(const S of SETTINGS_T){const row=document.createElement('div');row.className='hsrow';row.dataset.id=S.id;if(S.page)row.dataset.page=S.page;
-    if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
+    if(S.type==='ouvre'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><b></b></button>';row.firstChild.addEventListener('click',()=>{tick();S.run()})}
+    else if(S.type==='hold'){row.innerHTML='<button type="button" class="hshold mlink" id="hs-'+S.id+'"><i class="gauge"></i><b></b><small></small></button>';hold(row.firstChild,S)}
     else if(S.type==='page')LB.settingsPage.monte(row,box.closest('.hsbox'));
     else if(S.type==='ouvrir'){row.innerHTML='<span></span><div class="hsopts"><button type="button"></button></div>';row.querySelector('button').addEventListener('click',()=>S.run())}
     else if(S.type==='touches')LB.touches.monte(row);
@@ -450,6 +452,7 @@ function setRows(){const box=$('hsRows');box.innerHTML='';
     box.appendChild(row)}}
 LB.phases.change.push(()=>{close(false);apply(states());toursFeats()});   // version d'essai : son réglage ouvre ou referme les tours
 function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('.hsrow[data-id="'+S.id+'"]');if(!row)continue;
+  if(S.type==='ouvre'){row.querySelector('b').textContent=tx(S.label);continue}
   if(S.type==='hold'){row.querySelector('b').textContent=tx(S.label);row.querySelector('small').textContent=tx(S.hint);continue}
   if(S.type==='page'){LB.settingsPage.sync(row,S);continue}
   if(S.type==='ouvrir'){LB.settingsPage.sync(row,S);continue}
@@ -461,7 +464,8 @@ function setSync(){for(const S of SETTINGS_T){const row=document.querySelector('
 function hold(b,S){let t0=0,raf=0,on=false;const p=v=>b.style.setProperty('--p',v.toFixed(3));
   const stop=()=>{if(!on)return;on=false;cancelAnimationFrame(raf);b.classList.remove('on');p(0)};
   const tick=()=>{if(!on)return;const k=Math.min(1,(performance.now()-t0)/(S.hold*1000));p(k);if(k>=1){stop();S.run();return}raf=requestAnimationFrame(tick)};
-  const go=()=>{if(on)return;on=true;t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(tick)};
+  const go=()=>{if(on)return;on=true;const g=b.querySelector('.gauge');if(g)g.style.clipPath=getComputedStyle(b,'::before').clipPath;   /* le remplissage suit la découpe de la plaque */
+    t0=performance.now();b.classList.add('on');raf=requestAnimationFrame(tick)};
   b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}go()});
   for(const ev of ['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(ev,stop);
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)go()}});
@@ -496,12 +500,11 @@ function vigil(){const poke=()=>{idleAt=performance.now()};
   for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,poke,{capture:true,passive:true});
   document.addEventListener('visibilitychange',poke);
   if(!LB.feats.state().got['V-vigil'])vigilStart()}
-/* efface les hauts faits seuls (réglages) : la Veille peut se regagner, le panneau se referme comme pour la progression */
-function resetFeats(){LB.feats.reset();featTexts();vigilStart();settings(false)}
-/* efface la progression (RESET_T), garde la langue et les réglages ; le hub se réaffiche à l'état vierge */
-function reset(){const hit=k=>RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p));
+/* efface le jeu : la progression (RESET_T, anciennes clés comprises) et tout ce que LB.save range en progression (leçons, fins vues, et les hauts faits sauf si garde) ; garde la langue et les réglages ; le hub se réaffiche à l'état vierge */
+function reset(garde){const feat=k=>/^lb-feats(-tours|-suite)?$/.test(k),hit=k=>(RESET_T.keys.includes(k)||RESET_T.prefix.some(p=>k.startsWith(p))||LB.save.classe(k)==='prog')&&!(garde&&feat(k));   // garde : les hauts faits restent
   try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(hit).forEach(k=>localStorage.removeItem(k))}catch(e){}
   for(const c of HUB_CH)LB.store.set('lb-ch'+c.n+'-phases','{}');   // phases refermées : sans cette clé, les défaites gardées par les hauts faits les rouvriraient (LB.phases)
+  if(!garde){LB.feats.reset();featTexts();vigilStart()}   // hauts faits à zéro dans la page aussi (la Veille peut se regagner)
   try{sessionStorage.removeItem(LIT)}catch(e){}   // ancienne place des tours vues allumées
   feast++;settings(false);close(false);apply(states());try{tw[home()].focus({preventScroll:true})}catch(e){}}
 /* ---------- « Quitter le jeu » : version PC seulement (window.LB_PC, pc/preload.js ; planche docs/planches/hub-quitter.html) ---------- */
@@ -522,6 +525,26 @@ function quitTexts(){if(!window.LB_PC)return;const t=LB._('Quit game','Quitter l
 /* « Non » a le focus à l'ouverture : Entrée ne ferme pas le jeu par erreur */
 function quit(on){if(!window.LB_PC||on===quitOpen)return;quitOpen=on;$('hquit').hidden=!on;$('quitBtn').setAttribute('aria-expanded',String(on));
   if(on){close(false);settings(false);tuto(false);feats(false)}try{$(on?'hqNo':'quitBtn').focus({preventScroll:true})}catch(e){}}
+/* ---------- « Réinitialiser le jeu » : un choix, comme « Quitter le jeu » (hset) ; Annuler a le focus à l'ouverture, les deux choix qui effacent demandent un appui maintenu (hold, HUB_T.reset.hold) ---------- */
+let resetOpen=false;
+function resetMount(){const d=document.createElement('div');d.className='hset';d.id='hreset';d.hidden=true;d.tabIndex=-1;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hrTitle');
+  const hb=id=>'<button type="button" class="hshold mlink" id="'+id+'"><i class="gauge"></i><b></b><small></small></button>';
+  d.innerHTML='<div class="hsbox"><h2 id="hrTitle"></h2><p id="hrText"></p><p id="hrSteam" hidden></p><div class="hrb">'+hb('hrKeep')+hb('hrAll')+'<button class="btn" id="hrNo" type="button"></button></div></div>';
+  $('hfeat').after(d);
+  d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)resetOuvre(false)});
+  $('hrNo').addEventListener('click',()=>{tick();resetOuvre(false)});
+  hold($('hrKeep'),{hold:HUB_T.reset.hold,run:()=>{resetOuvre(false);reset(true)}});
+  hold($('hrAll'),{hold:HUB_T.reset.hold,run:()=>{resetOuvre(false);reset(false)}});resetTexts()}
+function resetTexts(){if(!$('hreset'))return;
+  $('hrTitle').textContent=LB._('Reset the game?','Réinitialiser le jeu ?');
+  $('hrText').textContent=LB._('Chapters, lessons and endings seen will be erased.','Les chapitres, les leçons et les fins vues seront effacés.');
+  $('hrSteam').hidden=!HUB_T.reset.steam;$('hrSteam').textContent=LB._('Achievements already unlocked on Steam stay on your Steam account.','Les hauts faits déjà validés par Steam restent sur ton compte Steam.');
+  const hold=LB._('Hold to erase','Maintenir pour effacer');
+  $('hrKeep').querySelector('b').textContent=LB._('Keep my achievements','Garder mes hauts faits');$('hrKeep').querySelector('small').textContent=LB._('Hold to erase the rest','Maintenir pour effacer le reste');
+  $('hrAll').querySelector('b').textContent=LB._('Erase everything','Tout effacer');$('hrAll').querySelector('small').textContent=hold;
+  $('hrNo').textContent=LB._('Cancel','Annuler')}
+function resetOuvre(on){if(on===resetOpen)return;resetOpen=on;$('hreset').hidden=!on;
+  if(on){settings(false);close(false);tuto(false);feats(false);resetTexts();try{$('hrNo').focus({preventScroll:true})}catch(e){}}else try{$('setBtn').focus({preventScroll:true})}catch(e){}}
 /* ---------- fins du Chapitre VII : dès deux fins vues, un bouton à côté du Tutoriel ouvre celles-là seulement ; le hub change aussitôt (FIN7, 09-hub-fins.js).
    Leurs noms : ceux du choix, dans le chapitre (70-texts.js). Rien dans la page tant que la VII est fermée. .hsmenu : la manette y reste (LB.manette). ---------- */
 const FIN_N={partager:['Wake the world','Réveiller le monde'],briser:['Break the seal','Rompre le sceau'],porter:["Take the First's place",'Prendre la place du Premier']};
@@ -548,7 +571,7 @@ function carteDue(){if(sansCarte())return 0;for(let n=LB.carte.MAX;n>0;n--)if(lu
 function carteDoit(fresh){if(sansCarte())return;const st=states(),neuve=z=>!lu('lb-ch'+z+'-intro')&&st[z]==='play';
   if(!lu('lb-ch1-carte')&&!lu('eb-intro')&&neuve(1))LB.store.set(CARTE_DU(1),'1');
   for(const n of fresh)if(n+1<LB.carte.MAX&&neuve(n+1))LB.store.set(CARTE_DU(n+1),'1')}
-const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
+const occupe=()=>!$('gate').hidden||document.hidden||!geo||RV.on||setOpen||tutoOpen||featOpen||finOpen||quitOpen||resetOpen||!!card||ENTRAINE.ouvert()||LB.feats.annonce();
 function suite(){const f=carteSuite;carteSuite=null;if(f)f()}
 /* f : la fête, lancée quand la carte se retire (ou tout de suite s'il n'y en a pas) */
 function carteArrivee(delai,f){clearTimeout(carteT);carteSuite=f||null;if(!carteDue())return suite();LB.carte.precharge('').catch(()=>{});carteT=setTimeout(()=>{if(carteVue||leaving)return;if(!carteDue())return suite();if(occupe())return carteArrivee(HUB_T.carte.revoit,carteSuite);
@@ -567,7 +590,7 @@ function lang(){document.documentElement.lang=LB.lang.cur;
   const st=LB._('Settings','Réglages');$('setBtn').setAttribute('aria-label',st);$('setBtn').title=st;$('hsTitle').textContent=st;$('hsClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const tt=LB._('Tutorial','Tutoriel');$('tutoLbl').textContent=tt;$('tutoBtn').setAttribute('aria-label',tt);$('tutoBtn').title=tt;$('htTitle').textContent=tt;$('htClose').setAttribute('aria-label',LB._('Close','Fermer'));
   const ct=LB._('Map','Carte');$('mapLbl').textContent=ct;$('mapBtn').setAttribute('aria-label',ct);$('mapBtn').title=ct;if(carteVue)carteVue.langue();
-  if(tutoRender)tutoRender();featTexts();quitTexts();finTextes();VEIL.textes();
+  if(tutoRender)tutoRender();featTexts();quitTexts();resetTexts();finTextes();VEIL.textes();
   setSync();if(credits&&credits.ouvert)credits.textes();apply(shown);if(card)open(card,true);layout()}
 /* ---------- mise en page : canvas au rapport de pixels plafonné (LB.dpr), plans fixes redessinés, boutons des tours posés sur leur dessin ---------- */
 function layout(){const w=innerWidth,h=innerHeight,low=h<=HUB_T.lowH&&w>h;
@@ -591,6 +614,9 @@ function keys(e){const k=e.key,gl=$($('gateLang').hidden?'gateVeil':'gateLang');
   if(RV.on){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)RV.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
   if(carteVue){if(carteVue.joue){if(['Escape','Enter',' '].includes(k)){e.preventDefault();if(!e.repeat)carteVue.passe()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault()}
     else if(k==='Escape'){e.preventDefault();if(!e.repeat)carteVue.ferme()}else if(k==='Tab'||k.startsWith('Arrow'))e.preventDefault();return}
+  if(resetOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)resetOuvre(false)}
+    else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();const f=[$('hrKeep'),$('hrAll'),$('hrNo')],i=f.indexOf(document.activeElement),d=(k==='Tab'&&e.shiftKey)||k==='ArrowUp'||k==='ArrowLeft'?-1:1;try{f[(i+d+f.length)%f.length].focus()}catch(x){}}
+    return}
   if(quitOpen){if(k==='Escape'){e.preventDefault();if(!e.repeat)quit(false)}
     else if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();try{$(document.activeElement===$('hqNo')?'hqYes':'hqNo').focus()}catch(x){}}
     return}
@@ -632,7 +658,7 @@ function rescue(){const R=document.documentElement;safely(()=>{$('gate').hidden=
 tutoCatchUp();
 /* cadres « A · Estampe » : la source unique LB.FRAME_CSS (shared/js/28-ui.js), sans copie */
 {const st=document.createElement('style');st.id='lbFrame';st.textContent=LB.FRAME_CSS()+LB.TOUCHES_CSS()+LB.LISTE_CSS();document.head.appendChild(st)}
-vars();build();apply(feastStates());toursFeats();setRows();credits=CREDITS.monte($('hub'),()=>{const b=document.querySelector('.hsrow[data-id=credits] button');if(b)b.focus({preventScroll:true})});quitMount();finMount();finTextes();VEIL.monte();
+vars();build();apply(feastStates());toursFeats();setRows();credits=CREDITS.monte($('hub'),()=>{const b=document.querySelector('.hsrow[data-id=credits] button');if(b)b.focus({preventScroll:true})});quitMount();resetMount();finMount();finTextes();VEIL.monte();
 LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.titre($('gateBrand'),['Lumen','Bell']);
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});

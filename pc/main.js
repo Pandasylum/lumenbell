@@ -3,6 +3,7 @@ const { app, BrowserWindow, Menu, ipcMain, protocol, net, powerSaveBlocker } = r
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
+const sauvegarde = require('./sauvegarde');
 
 const WWW = path.join(__dirname, 'www');
 const ORIGINE = 'app://lumenbell';
@@ -70,6 +71,9 @@ else {
     lis();
     ipcMain.on('screen-get', e => { e.returnValue = mode; });
     ipcMain.on('screen-set', (e, m) => affiche(m));
+    // Sauvegarde : lue d'un bloc au chargement de chaque page (sendSync), réécrite par la page quand elle change (pc/sauvegarde.js)
+    ipcMain.on('save-load', e => { const d = app.getPath('userData'); e.returnValue = sauvegarde.charge(d); });
+    ipcMain.on('save-write', (e, m) => { if (!m || typeof m !== 'object') return; const d = app.getPath('userData'); if (m.prog) sauvegarde.ecris(d, 'prog', m.prog); if (m.reg) sauvegarde.ecris(d, 'reg', m.reg); });
     ipcMain.on('quit', () => app.quit());
     powerSaveBlocker.start('prevent-display-sleep'); // l'écran reste allumé quand on joue à la manette
     ouvre();

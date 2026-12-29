@@ -14,7 +14,7 @@
 // 3b. reglages (roue) : Musique, Bruitages (lb-mus, lb-snd), pas de reglage de mouvement, Echap ;
 //    reinitialisation : un clic ou un appui relache avant 2 s n'efface rien (jauge revenue a zero), 2 s maintenues effacent toute la
 //    progression (RESET_T, anciennes cles comprises) et gardent langue et reglages ; le hub revient a l'etat vierge, meme apres rechargement.
-//    « Reinitialiser les hauts faits » (sous la precedente, meme appui maintenu) : un clic ou 1 s ne font rien, 2 s effacent lb-feats seul (progression et langue gardees).
+//    Un seul bouton « Reinitialiser le jeu » : meme effacement, hauts faits, lecons et fins vues compris (rien ne reste a part langue et reglages).
 // 3c. son (fichiers, HUB_T.snd) : table (niveaux, boucles), musique et vent en boucle aux bornes voulues, aucun oscillateur (plus de
 //    fond ni de cloche synthetises), cloche de chaque tour a sa vitesse (1 / 0,841 / 0,749) et a son passe-bas ; plein ecran absent (hub et chapitres).
 // 4. tailles 375x667, 390x844, 844x390 (tactile), 1280x720, 1920x1080 : zones tactiles >= 48 px, rien hors de l'ecran, pas de
@@ -214,7 +214,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.click('#setBtn');await pg.waitForTimeout(80);
   const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].filter(r=>r.getClientRects().length).map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Langue EN FR','Accessibilité Ouvrir','Volume général 100 %','Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer','Crédits Ouvrir']:['Language EN FR','Accessibility Open','Master volume 100 %','Music 100 %','Sound effects 100 %','Play sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Reset progress Hold to erase','Reset achievements Hold to erase','Credits Open'];   // aucune capitale forcée
+  const W=F?['Langue EN FR','Accessibilité Ouvrir','Volume général 100 %','Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Réinitialiser le jeu','Crédits Ouvrir']:['Language EN FR','Accessibility Open','Master volume 100 %','Music 100 %','Sound effects 100 %','Play sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Reset the game','Credits Open'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
   await pg.evaluate(()=>{for(const id of ['mus','snd']){const i=document.querySelector('.hsrow[data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}))}});await pg.waitForTimeout(50);
@@ -229,42 +229,46 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await ctx.close()}
  // reinitialisation maintenue
  {const tag='reinitialisation',KEEP={'lb-lang':'fr','lb-snd':'0','lb-mus':'0','lb-help':'1'},
-  GONE={'lb-ch1-end':'1','lb-ch2-end':'1','lb-ch1-intro':'1','lb-ch2-unl':'3','lb-ch1-best-tn':'99.5','lb-ch2-best-th':'120','lb-hub-lit':'[1,2]','eb-end':'1','eb-intro':'1','eb-best-tn':'88','db-unl':'2','db-best-tn':'77'};
-  const {ctx,pg}=await open(b,{tag,keys:Object.assign({},KEEP,GONE)});await pg.click('#gateBtn');await pg.waitForTimeout(100);
+  FE='{"got":{"k-guard":1},"n":{"tally":3}}',
+  GONE={'lb-ch1-end':'1','lb-ch2-end':'1','lb-ch1-intro':'1','lb-ch2-unl':'3','lb-ch1-best-tn':'99.5','lb-ch2-best-th':'120','lb-hub-lit':'[1,2]','lb-cour-lecon':'1','lb-tuto':'x','eb-end':'1','eb-intro':'1','eb-best-tn':'88','db-unl':'2','db-best-tn':'77'};
+  const {ctx,pg}=await open(b,{tag,keys:Object.assign({'lb-feats':FE,'lb-feats-tours':'6'},KEEP,GONE)});await pg.click('#gateBtn');await pg.waitForTimeout(100);
   const ks=()=>pg.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o});
   const n0=Object.keys(await ks()).length;
-  await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.locator('#hs-reset').scrollIntoViewIfNeeded();const hb=await pg.locator('#hs-reset').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
-  await pg.click('#hs-reset');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : un clic n\'efface rien');
-  await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(1000);const mid=await pg.evaluate(()=>+getComputedStyle(document.getElementById('hs-reset')).getPropertyValue('--p'));
-  await pg.mouse.up();await pg.waitForTimeout(1300);
-  const after=await pg.evaluate(()=>+getComputedStyle(document.getElementById('hs-reset')).getPropertyValue('--p'));
-  check(mid>.3&&mid<.7&&after===0&&Object.keys(await ks()).length===n0,tag+' : relache avant 2 s : rien d\'efface, jauge '+mid+' puis '+after);
-  await pg.focus('#hs-reset');await pg.keyboard.down('Enter').catch(()=>{});await pg.keyboard.up('Enter');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : Entree breve : rien');
-  await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(2300);await pg.mouse.up();await pg.waitForTimeout(150);
+  await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.locator('#hs-reset').scrollIntoViewIfNeeded();
+  check((await pg.textContent('#hs-reset b'))==='Réinitialiser le jeu',tag+' : libelle FR du bouton');
+  await pg.click('#hs-reset');await pg.waitForTimeout(150);
+  const D=await pg.evaluate(()=>({open:!document.getElementById('hreset').hidden,set:document.getElementById('hset').hidden,foc:document.activeElement.id,steam:document.getElementById('hrSteam').hidden,
+    t:[...document.querySelectorAll('#hreset h2,#hreset button')].map(e=>e.innerText.replace(/\s+/g,' ').trim())}));
+  check(D.open&&D.set&&D.foc==='hrNo'&&D.steam,tag+' : le choix s\'ouvre, Annuler a le focus, pas de phrase Steam '+JSON.stringify(D));
+  check(JSON.stringify(D.t)===JSON.stringify(['Réinitialiser le jeu ?','Garder mes hauts faits Maintenir pour effacer le reste','Tout effacer Maintenir pour effacer','Annuler']),tag+' : textes FR '+JSON.stringify(D.t));
+  check(Object.keys(await ks()).length===n0,tag+' : ouvrir le choix n\'efface rien');
+  await pg.keyboard.press('Enter');await pg.waitForTimeout(150);check(await pg.evaluate(()=>document.getElementById('hreset').hidden)&&Object.keys(await ks()).length===n0,tag+' : Entree sur Annuler : ferme, rien d\'efface');
+  await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.click('#hs-reset');await pg.waitForTimeout(100);await pg.keyboard.press('Escape');await pg.waitForTimeout(100);
+  check(await pg.evaluate(()=>document.getElementById('hreset').hidden)&&Object.keys(await ks()).length===n0,tag+' : Echap ferme, rien d\'efface');
+  await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.click('#hs-reset');await pg.waitForTimeout(100);
+  const hold=async(id,ms)=>{const bb=await pg.locator('#'+id).boundingBox(),x=bb.x+bb.width/2,y=bb.y+bb.height/2;await pg.mouse.move(x,y);await pg.mouse.down();await pg.waitForTimeout(ms);return pg.mouse.up()};
+  await pg.click('#hrAll');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : un clic sur Tout effacer n\'efface rien');
+  await hold('hrAll',1000);await pg.waitForTimeout(300);check(Object.keys(await ks()).length===n0,tag+' : relache avant 2 s : rien d\'efface');
+  await pg.focus('#hrAll');await pg.keyboard.down('Enter').catch(()=>{});await pg.keyboard.up('Enter');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : Entree breve : rien');
+  await pg.click('#hrKeep');await pg.waitForTimeout(100);check(Object.keys(await ks()).length===n0,tag+' : un clic sur Garder mes hauts faits n\'efface rien');
+  // « Garder mes hauts faits » : tout part sauf les hauts faits
+  await hold('hrKeep',2300);await pg.waitForTimeout(150);
+  {const K2=await ks();check(JSON.parse(K2['lb-feats']||'{}').got&&Object.keys(JSON.parse(K2['lb-feats']).got).length===1&&'lb-feats-tours' in K2,tag+' : Garder mes hauts faits : ils restent '+K2['lb-feats']);
+   check(!('lb-ch1-end' in K2)&&!('lb-cour-lecon' in K2)&&!('lb-tuto' in K2)&&K2['lb-lang']==='fr',tag+' : le reste est efface, langue gardee '+JSON.stringify(K2));
+   check(await pg.evaluate(()=>document.getElementById('hreset').hidden),tag+' : choix referme')}
+  // « Tout effacer » : hauts faits compris (les cles sont remises comme au depart)
+  await pg.evaluate(([G,F])=>{for(const k in G)localStorage.setItem(k,G[k]);localStorage.setItem('lb-feats',F)},[GONE,FE]);
+  await pg.click('#setBtn');await pg.waitForTimeout(50);await pg.click('#hs-reset');await pg.waitForTimeout(100);
+  await hold('hrAll',2300);await pg.waitForTimeout(150);
   let K=await ks();const left=Object.keys(GONE).filter(k=>k in K),lost=Object.keys(KEEP).filter(k=>K[k]!==KEEP[k]);
   check([1,2].every(n=>K['lb-ch'+n+'-phases']==='{}'),tag+' : phases refermées '+K['lb-ch2-phases']);
+  check(Object.keys(JSON.parse(K['lb-feats']||'{}').got||{}).length===0,tag+' : hauts faits effaces aussi '+K['lb-feats']);
   check(!left.length&&!lost.length,tag+' : cles restantes '+left+' / reglages perdus '+lost);
   let T=(await towers(pg)).map(t=>t.st).join(' ');check(T==='play closed closed closed closed closed'&&await pg.evaluate(()=>document.getElementById('hset').hidden),tag+' : hub vierge apres effacement '+T);
   await settle(ctx,k=>k.every(x=>localStorage.getItem(x)===null),Object.keys(GONE).filter(k=>k!=='lb-hub-lit'),tag);
   await pg.goto(HUB);await pg.waitForTimeout(150);await pg.click('#gateBtn');await pg.waitForTimeout(1200);T=(await towers(pg)).map(t=>t.st).join(' ');K=await ks();
   check(T==='play closed closed closed closed closed'&&!('lb-ch1-end' in K)&&(await pg.evaluate(()=>document.documentElement.lang))==='fr',tag+' : rechargement : toujours vierge '+T+' '+JSON.stringify(K));
-  console.log(tag.padEnd(36),'jauge a 1 s',mid.toFixed(2),'| restent',Object.keys(K).join(' '));await ctx.close()}
- // 3b'. « Réinitialiser les hauts faits » (lot 2 des hauts faits) : efface lb-feats seul, sous « Réinitialiser la progression », même appui maintenu
- {const tag='reinit hauts faits',FE=JSON.stringify({got:{'k-guard':1,'V-vigil':1},n:{tally:12}});
-  const {ctx,pg}=await open(b,{tag,keys:{'lb-ch1-end':'1','lb-lang':'fr','lb-feats':FE}});await pg.click('#gateBtn');await pg.waitForTimeout(100);
-  const rd=()=>pg.evaluate(()=>{try{return JSON.parse(localStorage.getItem('lb-feats')||'{}')}catch(e){return null}}),nGot=async()=>Object.keys(((await rd())||{}).got||{}).length;
-  await pg.click('#setBtn');await pg.waitForTimeout(50);
-  const rows=await pg.evaluate(()=>[...document.querySelectorAll('#hsRows .hsrow')].map(r=>r.dataset.id).join(' '));
-  check(/reset resetFeats credits$/.test(rows),tag+' : le bouton suit « Réinitialiser la progression » : '+rows);
-  check((await pg.textContent('#hs-resetFeats b'))==='Réinitialiser les hauts faits',tag+' : libelle FR');
-  await pg.locator('#hs-resetFeats').scrollIntoViewIfNeeded();const hb=await pg.locator('#hs-resetFeats').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
-  await pg.click('#hs-resetFeats');await pg.waitForTimeout(100);check(await nGot()===2,tag+' : un clic n\'efface rien');
-  await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(1000);await pg.mouse.up();await pg.waitForTimeout(300);check(await nGot()===2,tag+' : relache avant 2 s : rien d\'efface');
-  await pg.mouse.move(cx,cy);await pg.mouse.down();await pg.waitForTimeout(2300);await pg.mouse.up();await pg.waitForTimeout(150);
-  const K=await pg.evaluate(()=>({end:localStorage.getItem('lb-ch1-end'),lang:localStorage.getItem('lb-lang')}));
-  check(await nGot()===0&&K.end==='1'&&K.lang==='fr',tag+' : hauts faits effaces, progression et langue gardees '+JSON.stringify(K)+' '+await nGot());
-  check(await pg.evaluate(()=>document.getElementById('hset').hidden),tag+' : panneau referme');
-  await ctx.close()}
+  console.log(tag.padEnd(36),'| restent',Object.keys(K).join(' '));await ctx.close()}
  // 3c. son : fichiers (HUB_T.snd), table lue dans le source construit (le hub est dans une fonction : HUB_T n'est pas global)
  {const near=(x,y)=>Math.abs(x-y)<=.002,N=HT.snd,tag='table son';
   check(N.mus.vol===.42&&N.wind.vol===.3&&N.breath.vol===1&&N.bell>=1&&N.btn>=.6&&/tail:14,bell:\.[5-9]/.test(SRC)&&N.mus.loopStart==null&&N.mus.loopEnd==null&&near(N.wind.loopStart,.05)&&near(N.wind.loopEnd,-.05),tag+' : niveaux et boucles '+JSON.stringify(N));

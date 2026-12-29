@@ -177,7 +177,7 @@ LB.oldKeys=k=>{const o=(LB.OLD_KEYS[k]||[]).concat(LB.old[k]||[]);
   for(const [n,a] of LB.oldPrefix)if(k.startsWith(n))o.push(a+k.slice(n.length));return o};
 LB.store={get(k,d){try{let v=localStorage.getItem(k);
   if(v==null)for(const o of LB.oldKeys(k)){v=localStorage.getItem(o);if(v!=null){try{localStorage.setItem(k,v)}catch(e){}break}}
-  return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}if(LB.save&&LB.save.touche)LB.save.touche()}};
 LB.choixVharos=v=>{const k='lb-ch6-choix';if(v==='sceller'||v==='sacrifier')LB.store.set(k,v);const r=LB.store.get(k,null);return r==='sceller'||r==='sacrifier'?r:null};
 {let elle=null;LB.heroine=v=>{if(v!=null)LB.store.set('lb-veilleur',v?'f':'h');if(v!=null||elle===null)elle=v!=null?!!v:LB.store.get('lb-veilleur','h')==='f';return elle}}
 LB.endSeen=()=>LB.store.get(LB.key('end'),'0')==='1';
@@ -187,6 +187,30 @@ LB.setup=({id,old={},oldPrefix=[],audio})=>{LB.id=id;LB.old=old;LB.oldPrefix=old
     for(const [n,a] of oldPrefix)ks.filter(k=>k.startsWith(a)).forEach(k=>want.push(n+k.slice(a.length)));
     want.forEach(k=>LB.store.get(k))}catch(e){}
   LB.lang.init();LB.audio.config(audio);LB.audio.load()};
+LB.save=(()=>{
+  const REG_T={noms:['lang','veilleur','snd','mus','genv','bg','help','touches','ecran','shake','flash','deux','dalton','lowmem','pad'],   // lb-<nom>
+    fins:['-sndv','-musv']};   // volumes gardés par chapitre (lb-<id>-sndv, lb-<id>-musv)
+  const ESSAI='lb-'+'essai';   
+  const classe=k=>{if(typeof k!=='string'||!/^lb-[a-z0-9-]+$/.test(k)||k===ESSAI)return null;
+    return REG_T.noms.includes(k.slice(3))||REG_T.fins.some(f=>k.endsWith(f))?'reg':'prog'};
+  const PC=window.LB_PC,A={classe,actif:!!(PC&&PC.saveLoad&&PC.saveWrite)};
+  const lis=()=>{const r={prog:{},reg:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),c=classe(k);if(c)r[c][k]=localStorage.getItem(k)}}catch(e){}return r};
+  if(!A.actif)return A;
+  let attente=0;
+  const ecris=()=>{attente=0;const s=lis();try{PC.saveWrite(s.prog,s.reg)}catch(e){}};
+  A.touche=()=>{if(!attente)attente=setTimeout(ecris,250)};   // regroupe les écritures rapprochées
+  A.vide=()=>{if(attente){clearTimeout(attente);ecris()}};
+  try{const f=PC.saveLoad()||{},s=lis(),P=f.prog||{},R=f.reg||{};
+    const applique=(c,d)=>{if(c==='prog')for(const k of Object.keys(s[c]))if(!(k in d))localStorage.removeItem(k);   // progression : clé absente du fichier = effacée ici (les réglages locaux restent)
+      for(const k of Object.keys(d))if(classe(k)===c)localStorage.setItem(k,d[k])};
+    if(R.cles)applique('reg',R.cles);
+    if(P.cles)applique('prog',P.cles);   // fichier lisible, ou sa copie s'il est abîmé : il fait foi
+    else if(P.etat==='absent'&&f.cree){for(const k of Object.keys(s.prog))localStorage.removeItem(k)}   // fichier supprimé après avoir existé : partie neuve, succès compris
+    if(P.etat!=='ok'||R.etat!=='ok')ecris()}catch(e){}   // un fichier manque ou est abîmé : réécrit tout de suite (migration du premier lancement, partie neuve)
+  addEventListener('pagehide',A.vide);addEventListener('beforeunload',A.vide);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)A.vide()});
+  return A;
+})();
 LB.JOURNAL_T={max:20,msg:140,ecrit:5000};
 LB.journal=(()=>{
   const T=LB.JOURNAL_T,CLE='lb-journal',vus=new Set();let attend=new Map(),timer=0;
@@ -3760,7 +3784,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fat
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
-  libre:['block','dodge','parfait']};   
+  libre:['block','dodge','riposte','parfait','tot']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
 LB.leconBouton=(on,bat)=>{const w=LB.$('ward');if(!w)return;if(w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on);if(w.classList.contains('bat')!==!!(on&&bat)){w.classList.toggle('bat',!!(on&&bat));w.style.setProperty('--bat',(bat||0)+'s')}};
 LB.tuto={
@@ -3778,7 +3802,7 @@ LB.tuto={
     hammer:[LB._("Mash","Marteler"),LB._("This attack just keeps pushing. Push it back, step by step.","Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.")],
     jump:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
-  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,c]},
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
       parfait:{pc:LB._("*Click* or press *{t}* at the very last moment.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
@@ -5764,7 +5788,7 @@ function charge(c,t,o){const Z=CHARGE_T,{t0,tp,tr,C,src,seed}=o,mat=o.mat||'dust
 return{NOY,noyau,noyauDessus,rndS,charge}}};
 LB.manette=(()=>{
   const T={seuil:.55,attente:.4,repete:.18,pas:5},B={a:0,b:1,start:9,haut:12,bas:13,gauche:14,droite:15};
-  const D=document,COUCHES=['.hsmenu:not([hidden])','#hcour','#lbSet','#hcred','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
+  const D=document,COUCHES=['.hsmenu:not([hidden])','#hreset','#hcour','#lbSet','#hcred','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
   let raf=0,main=false,avant={},tenu=null,vu=null,dir='',quand=0;
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const couche=()=>{for(const s of COUCHES){const e=D.querySelector(s);if(vis(e))return e}return null};

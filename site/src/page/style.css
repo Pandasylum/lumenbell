@@ -93,6 +93,14 @@ html.kbd .tpill:focus-visible::after,.tpill:hover::after,.tpill[aria-expanded="t
 .gear:hover,.gear[aria-expanded="true"]{color:var(--fg)}
 #hquit .hsbox{width:min(420px,100%);text-align:center}   /* « Quitter le jeu ? » (version PC) */
 #hquit h2{padding:0}
+#hreset .hrb{display:grid;gap:10px;padding:6px 0}
+#hreset p{margin:0 0 6px;text-align:left;font-family:var(--font-body);color:var(--muted)}
+#hreset .hshold{margin-top:0}
+#hreset #hrKeep{--lis:color-mix(in srgb,var(--fg) 55%,var(--night));color:var(--fg);--gaugeRgb:96,120,190}   /* ne rougit pas : seul « Tout effacer » est en alerte */
+#hreset #hrAll{--gaugeRgb:var(--warnRgb)}
+#hreset .hshold:is(:hover,:focus-visible,.on,.lb-pad) small{color:var(--ink);opacity:1}   /* plaque claire pendant l'appui : texte sombre */
+#hreset .hshold .gauge{background:rgba(var(--gaugeRgb),.55)}
+#hreset #hrAll .gauge{background:rgba(214,64,74,.6)}
 #hquit .hqb{display:flex;justify-content:center;gap:14px;padding:4px 0}
 #hquit .btn{min-width:84px}
 html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
@@ -123,7 +131,7 @@ html.kbd .gear:focus-visible,html.kbd .hsx:focus-visible{color:var(--fg)}
 #fins .hsmenu button[hidden]{display:none}
 .hsopts button,.hshold{font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1;letter-spacing:.03em;min-width:var(--touch);min-height:var(--touch);padding:6px 12px;color:var(--fg);cursor:pointer}
 .hshold{position:relative;overflow:hidden;width:100%;display:grid;gap:4px;justify-items:center;padding:8px 12px;margin-top:4px;--lis:var(--warn);color:var(--warn);touch-action:none}   /* cadre .mlink de LB.FRAME_CSS, contour couleur d'alerte */
-.hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);transform:scaleX(var(--p,0));transform-origin:left center;pointer-events:none}
+.hshold .gauge{position:absolute;inset:0;background:rgba(var(--warnRgb),.35);-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p,0)*100%),transparent calc(var(--p,0)*100%));mask-image:linear-gradient(90deg,#000 calc(var(--p,0)*100%),transparent calc(var(--p,0)*100%));pointer-events:none}   /* ne dévoile que la largeur : la découpe (clip-path, posée par hold()) garde la taille de la plaque */
 .hshold b,.hshold small{position:relative}
 .hshold small{font-family:var(--font-body);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:none;color:var(--muted)}
 /* écran de démarrage : un seul bouton */
