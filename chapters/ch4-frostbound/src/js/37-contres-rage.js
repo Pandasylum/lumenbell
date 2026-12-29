@@ -153,7 +153,7 @@ A.sec=(k,u)=>sec(u,TC[k].coups,14);
 A.z=(k,u)=>{const L=TC[k].coups,f=k==='forge'?4:0;return 1+L.reduce((a,h,i)=>u<h?a:a+(i===f?.07:.028)*Math.min(1,(u-h)/.04)*Math.exp(-(u-h)*4),0)}
 /* ce qui est tombé au sol reçoit la même nuit et la même lueur que la salle ; d : 0 à gauche d'elle, 1 à droite. Hors de la forge et de sa mort, rien à ajouter */
 A.sol=(c,d,f)=>{const on=A.on&&A.k==='forge',u=A.u,k=on?sm(w(u,.4,1.3))*A.forge.vif(u):0,n=on?.42*sm(w(u,.15,.8))*(1-sm(w(u,3.2,4.8))):0,om=Math.max(n,SCN4.ombre());if(om<.01&&k<.01)return f(c);
-  LUX.eclaire(c,f,{om,col:'#050d28',ch:[620,372,540,1.25*k,d?1:-1],z:u<4&&on&&u>1.4?null:d?[690,300,1010,470]:[260,300,600,480]})};
+  LUX.eclaire(c,f,{om,col:'#050d28',ch:[620,372,540,1.25*k,d?.5:-.5],z:u<4&&on&&u>1.4?null:d?[690,300,1010,470]:[260,300,600,480]})};
 /* ---------- où en est-on ? ----------
    Tout se déduit de l'état du combat : on, k (le contre), u. Phase II : le lustre reste au sol après la rage, la salle garde les traces de la forge jusqu'à la fin. */
 A.pose2=(G,T)=>{const s=G.sc.find(x=>(x.k==='rage1'||x.k==='ultime')&&x.c&&T-x.t0>=x.c.t),h=P2T.contre.fin;A.on=true;

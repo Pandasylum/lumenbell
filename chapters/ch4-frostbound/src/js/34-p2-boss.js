@@ -47,7 +47,7 @@ function mailles(c,p,b,v,o){o=o||{};const k=o.k||1,n=o.n||Math.max(1,Math.round(
 const FAR={far:1};
 /* jambe arrière, puis jambe avant : cuissot à lames, genouillère à oreille, grève à arête, soleret articulé. [dessin, puis pour la pièce seule : largeur, hauteur, pivot dans l'image, pivot sur le corps (au signe près)] */
 /* la genouillère, la même aux deux jambes : une lame qui couvre la grève, la coque à arête en pointe, une lame de cuisse par-dessus ; x : son milieu */
-const genouP=(c,x,far)=>{c.save();c.translate(x,-87);const v=far?.5:.56,o={ar:.4,n:5};poly(c,[[-27,8],[0,40],[27,8],[24,21],[0,40],[-24,21]],T('acier',0,.45));plaque(c,'M-26 4Q0 26 26 4L23 16Q12 27 0 33Q-12 27 -23 16Z',[-26,4,52,35],v-.1,{...o,w:2.6});ombre(c,[[-30,2],[-24,14],[0,31],[24,14],[30,2]],.46);
+const genouP=(c,x,far)=>{c.save();c.translate(x,-87);const v=far?.5:.56,o={ar:.4,n:5};plaque(c,'M-26 4Q0 26 26 4L23 16Q12 27 0 33Q-12 27 -23 16Z',[-26,4,52,35],v-.1,{...o,w:2.6});ombre(c,[[-30,2],[-24,14],[0,31],[24,14],[30,2]],.46);
   const D='M-28 -20Q0 -34 28 -20Q33 -6 24 7Q12 15 0 25Q-12 15 -24 7Q-33 -6 -28 -20Z';plaque(c,D,[-32,-34,64,60],v,{...o,w:4});c.save();c.clip(P2(D));poly(c,[[-40,-40],[-3,-40],[0,30],[-40,30]],T('acier',Math.min(1,v+.22),.3));ombre(c,[[2,-40],[1,-10],[0,30],[40,30],[40,-40]],.4);c.restore();brise(c,[[-1,-20],[-.5,-4],[0,21]],T('acier',.92,.85),1.4);clous(c,[[-21,-4],[21,-4]],far?.4:.48,1.9);
   poly(c,[[-30,-14],[0,-3],[30,-14],[30,-10],[0,2],[-30,-10]],T('acier',0,.42));plaque(c,'M-29 -32Q0 -44 29 -32L30 -14Q0 -2 -30 -14Z',[-30,-44,60,42],v-.03,{...o,w:3});c.restore()};
 const JAMBES={
