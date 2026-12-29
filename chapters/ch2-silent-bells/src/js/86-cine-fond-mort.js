@@ -101,16 +101,13 @@ function rentre(c,n,B,t){const D_=LIENS&&LIENS[n];if(!D_)return;const u=t-lacheA
   for(let i=0;i<m;i++){const v=i/(m-1),j=v*rc*(m-1),a=Math.min(m-2,Math.floor(j)),f=j-a,x=p[a*2]*(1-f)+p[a*2+2]*f,y=p[a*2+1]*(1-f)+p[a*2+3]*f,on=Math.sin(v*9-u*34)*26*v*Math.sin(Math.PI*Math.min(1,k*1.15));q[i*2]=x+(B.x-464)*(1-v)+on*.35;q[i*2+1]=y+(B.y-240)*(1-v)-on-46*v*v*Math.sin(Math.PI*k)}
   NV.tentacule(c,q,m,W*(1-.35*k),Math.max(1,ew*(1-k)*.6),{v:sd,racine:.3})}
 const TB2=new Float32Array(128);
-/* ---------- déchirures : la chair s'ouvre en suivant le manteau (NV.dechire, 48-p3-meduse.js) ; [instant, axe en rayons, demi-largeur] ---------- */
-const FIS=[[2.72,[[0,-1.3],[.04,-1.14],[-.02,-.98],[.02,-.8]],.085],[2.74,[[.02,.02],[-.03,.16],[.03,.3],[.01,.38]],.06],
- [.5,[[-.1,-1.22],[-.2,-1.1],[-.27,-.95],[-.3,-.78]],.036],[.72,[[.5,-.78],[.6,-.7],[.64,-.6]],.03],[.94,[[-.5,-.72],[-.57,-.58],[-.59,-.42],[-.56,-.24]],.04],
- [1.16,[[.66,-.26],[.76,-.14],[.82,.0],[.8,.12]],.05],[1.38,[[-.22,.12],[-.3,.17],[-.4,.18]],.024],[1.6,[[.14,-1.2],[.24,-1.12],[.31,-1.0]],.026]];   /* dans le sens de la chair, entre les yeux, jamais en travers du bord */
-const axe=L=>L.map((p,i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)];return i&&i<L.length-1?[lp(p[0],(a[0]+b[0])/2,.6),lp(p[1],(a[1]+b[1])/2,.6)]:p});   /* une peau qui cède ne casse pas en zigzag */
-const FIA=FIS.map(([z,L,w])=>[z,axe(axe(axe(L))),w]),GRD=[[.0,-1.27],[.035,-1.12],[-.02,-.86],[.03,-.6],[-.025,-.34],[.02,-.1],[0,.1]];
-function fissures(c,q,t,B){const e=1-seg01(t,MZ.encre-.3,1),P=(x,y)=>NV.projD(q,x,y),r=q.r,gr=seg01(t,MZ.rompt-.08,.12);
-  c.save();NV.peau(c,q);FIA.forEach(([z,L,w],i)=>{const k=eo(seg01(t,z,.22));if(k<=0||gr>.5&&i===0)return;const l=.62*w*r*(1+.5*pic(t,z,.05,.25)+.45*seg01(t,2.74,.2))*(1+.5*B.gon);NV.dechire(c,L.map(p=>P(p[0],p[1])),l,i*13+5,{k,feu:e*(i<2?.9:.55),bout:i===0})});
-  /* la peau cède aussi de côté : une déchirure bifurque */[[1.16,[.77,-.12],[.67,-.03],[.6,.02]]].forEach(([z,...L],i)=>{const k=eo(seg01(t,z+.12,.24));if(k>0)NV.dechire(c,L.map(p=>P(p[0],p[1])),.021*r*(1+.5*B.gon),i*7+90,{k,feu:e*.4,bout:1})});
-  /* la grande déchirure : du sommet à la jupe */if(gr>0)NV.dechire(c,GRD.map(p=>P(p[0],p[1])),r*.115*lp(.5,1,gr),41,{k:gr,feu:e,bout:1});c.restore()}
+/* ---------- déchirures : trois plaies, chacune sa taille et son sens (NV.ouvre, 48-p3-meduse.js), qui partent d'un bord et s'ouvrent un peu plus à chaque éclair ; [axe en rayons, demi-largeur, [instant, part ouverte]...] ---------- */
+const PLA=[[[[-.06,-1.36],[-.17,-1.14],[-.29,-.93],[-.47,-.76],[-.57,-.56]],.15,[.5,.5],[.94,.2],[1.6,.12],[2.72,.18]],
+ [[[.52,.42],[.64,.16],[.69,-.04],[.6,-.24]],.125,[.72,.5],[1.16,.3],[2.74,.2]],[[[.04,.5],[-.03,.28],[.05,.04]],.12,[0,1]]];
+/* où tombent les éclairs, en rayons */
+const ECL=[[-.27,-.95],[.64,-.6],[-.59,-.42],[.82,0],[-.4,.18],[.31,-1.0]];
+function fissures(c,q,t,B){const e=1-seg01(t,MZ.encre-.3,1),P=p=>NV.projD(q,p[0],p[1]),r=q.r,gr=seg01(t,MZ.rompt-.08,.12);
+  c.save();NV.peau(c,q);PLA.forEach(([L,w,...Z],i)=>{let k=0,v=0;for(const[z,d]of Z){k+=d*eo(seg01(t,z,.22));v+=pic(t,z,.05,.25)}/* celle du bas ne cède qu'à la rupture, où celle du sommet s'ouvre en grand */if(i===2)k=gr,v=0;if(k>0)NV.ouvre(c,L.map(P),w*r*(1+.3*v+(i?0:.45*gr))*(1+.4*B.gon),i*13+5,{k,feu:e*(i?.6:.9),l:r*.046,col:i&&.4})});c.restore()}
 /* ---------- la Rémanence : le Lumen volé monte, du turquoise au blanc ; il ne retourne pas dans la lanterne ---------- */
 const HAUT=-70;
 /* le Lumen volé jaillit de lui comme une eau de lumière (LB.matiere.sourd), puis son pied quitte la flaque quand elle s'épuise */
@@ -180,7 +177,7 @@ const surLui=(c,t)=>LB.matiere.eclaire(c,LAMP.x-14,LAMP.y+72,92,.8*jaillie(t)*(1
 function coups(c,t){if(t>4.8)return;const F=CFX,B=corpsA(t);
   const ox=LAMP.x+0,oy=LAMP.y,bx=B.x,by=B.y-24;
   if(t<2.8){const a=cl(t*3)*(1-seg01(t,2.7,.1));gl(c,ox,oy,54+20*seg01(t,1.4,1.2),'255,214,120',.6*a);for(let k=0;k<2;k++){const an=k*2.6+Math.floor(t*14)*1.7,x=Math.cos(an),y=Math.sin(an);F.foudre(c,ox+x*17,oy+y*20,ox+x*50,oy+y*50,1.8,a,Math.floor(t*14)+k)}}   /* de petits arcs quittent la lanterne ; elle reste lisible */
-  MZ.zaps.forEach((z,i)=>{const d=t-z;if(d<0||d>.2)return;const a=1-d/.2,w=3+i*.7,Bz=corpsA(t);Bz.def=defDe(Bz);const L=FIS[2+i]?FIS[2+i][1][i<6?2:1]:[0,-.6],h=monde(Bz,L[0],L[1]);if(i%2===0)F.foudre(c,h[0]+((i*97)%220-110),-40,h[0],h[1],w,a,i*13);else F.foudre(c,ox,oy,h[0],h[1],w,a,i*17);
+  MZ.zaps.forEach((z,i)=>{const d=t-z;if(d<0||d>.2)return;const a=1-d/.2,w=3+i*.7,Bz=corpsA(t);Bz.def=defDe(Bz);const L=ECL[i]||[0,-.6],h=monde(Bz,L[0],L[1]);if(i%2===0)F.foudre(c,h[0]+((i*97)%220-110),-40,h[0],h[1],w,a,i*13);else F.foudre(c,ox,oy,h[0],h[1],w,a,i*17);
     frappe(h[0],h[1],d+.02,58+6*i,.24,4);});
   if(t>1.95&&t<2.7){const g=(t-1.95)/.75;for(let k=0;k<5;k++){/* la foudre la cerne : chaque arc mord le bord du manteau de son côté, aucun ne passe par le centre */const a=[-2.75,-2.15,-1.35,-.75,-.2][k]+.18*Math.sin(t*5+k*2),r=230*(1-g)+92;F.foudre(c,bx+Math.cos(a)*r,by+Math.sin(a)*r*.7,bx+Math.cos(a-.35+.17*k)*56,by+Math.sin(a-.35+.17*k)*46,1.1+g*1.5,.5+g*.4,Math.floor(t*18)+k)}}
   const q=t-2.7;if(q>=0&&q<.6){const a=1-q/.6;NV.pilier(c,bx,by,a,q);F.foudre(c,ox,oy,bx,by,10*a+3,a,77);frappe(bx,by,q+.03,230,.5,5);}

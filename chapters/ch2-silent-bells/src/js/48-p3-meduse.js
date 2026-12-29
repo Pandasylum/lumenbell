@@ -70,6 +70,18 @@ NV.dechire=(c,P0,h,sd,o={})=>{const k=o.k==null?1:cl(o.k);if(k<=0||h<=.05||P0.le
   if(o.feu>0){const s=c.globalAlpha;for(const u of[.3,.52,.7]){const p=A[Math.round(u*M)],R=h*(1.15+.5*H1(u*50,sd)),g=c.createRadialGradient(p[0],p[1]+h*.3,0,p[0],p[1]+h*.3,R);g.addColorStop(0,`rgba(150,246,232,${.62*o.feu})`);g.addColorStop(.35,`rgba(52,170,170,${.3*o.feu})`);g.addColorStop(1,'rgba(30,110,120,0)');c.fillStyle=g;c.fillRect(p[0]-R,p[1]-R,2*R,2*R)}c.globalAlpha=s}c.restore();
   /* des fibres tendues d'un bord à l'autre */if(h>1.2)for(let i=0;i<Math.min(4,Math.round(M/9));i++){const j=Math.round(M*(.2+.62*(i+.5*H1(i,sd))/Math.max(1,Math.min(4,Math.round(M/9))))),a=W[0][j],b=W[1][Math.min(M,j+(i%2?1:2))];c.strokeStyle=i%2?P.levre:P.levreC;c.lineWidth=h*.16;c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2+h*.3,b[0],b[1]);c.stroke()}
   c.restore()};
+/* ouvre : une plaie large, qui part d'un bord ; la peau se retrousse en ourlet rose comme au sommet arraché, la chair est au fond, tendue dans le sens de la plaie. o.l : largeur de l'ourlet ; o.col : part de la largeur au départ, quand le bord est étroit */
+NV.ouvre=(c,P0,h,sd,o={})=>{const k=cl(o.k??1),l=o.l||h*.6;if(k<=0||h<=.5)return;const n=P0.length-1,M=16,A=[],pt=i=>P0[Math.max(0,Math.min(n,i))];
+  for(let j=0;j<=M;j++){const u=j/M*k*n,i=Math.min(n-1,Math.floor(u)),f=u-i,a=pt(i-1),b=pt(i),d=pt(i+1),e=pt(i+2);A.push([0,1].map(q=>.5*(2*b[q]+(d[q]-a[q])*f+(2*a[q]-5*b[q]+4*d[q]-e[q])*f*f+(3*b[q]-a[q]-3*d[q]+e[q])*f*f*f)))}
+  /* un bord : v, part de la demi-largeur (négatif : l'autre côté) ; e, débord de l'ourlet, qui s'affine jusqu'à la pointe */
+  const B=(v,e=0)=>A.map((p,j)=>{const a=A[Math.max(0,j-1)],b=A[Math.min(M,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],g=Math.hypot(dx,dy)||1,u=j/M,s=v<0?-1:1,m=h*(.35+.65*k)*Math.pow(1-u,.8)*(o.col?o.col+(1-o.col)*Math.min(1,u*3.4):1)*(1.05+.24*Math.sin(u*8+sd+s)+.17*Math.sin(u*19+sd*2+s*2))*(s<0?1.2:.8)*v+s*e*Math.min(1,(1-u)*3.2)*(1+.28*Math.sin(u*13+sd*3+s));return[p[0]-dy/g*m,p[1]+dx/g*m]});
+  const voie=(v,e,x=0,y=0)=>{const G=B(v,e).concat(B(-v,e).reverse().slice(1)),N=G.length;c.beginPath();for(let i=0;i<N;i++){const p=G[i],q=G[Math.min(N-1,i+1)];i?c.quadraticCurveTo(p[0]+x,p[1]+y,(p[0]+q[0])/2+x,(p[1]+q[1])/2+y):c.moveTo(p[0]+x,p[1]+y)}c.closePath()};
+  c.save();c.lineJoin=c.lineCap='round';
+  /* la peau tirée, puis l'ourlet retroussé : le jour en haut à gauche */for(const[e,x,y,col]of[[2.2,.2,.5,'rgba(8,18,36,.32)'],[1.28,0,0,P.encre],[1,0,0,P.levre],[.74,-.1,-.12,P.levreC],[.42,-.2,-.24,P.doublV],[.24,-.08,-.1,P.levreC]]){voie(1,l*e,l*x,l*y);c.fillStyle=col;c.fill()}
+  /* la chair, sombre au fond */voie(1,0);c.strokeStyle=P.encre;c.lineWidth=l*.22;c.stroke();c.fillStyle='#4a1a36';c.fill();c.clip();voie(.62,0,h*.12,h*.16);c.fillStyle='#1a0818';c.fill();
+  if(o.feu>0){const p=A[4],R=h*1.7,g=c.createRadialGradient(p[0],p[1],0,p[0],p[1],R);g.addColorStop(0,`rgba(96,214,206,${.42*o.feu})`);g.addColorStop(1,'rgba(40,130,140,0)');c.fillStyle=g;c.fillRect(p[0]-R,p[1]-R,2*R,2*R)}
+  for(const[v,w,col]of[[-.8,.16,P.levre],[-.42,.1,'#4a1a36'],[.5,.13,P.levreO]]){c.beginPath();B(v).forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=col;c.lineWidth=h*w;c.stroke()}
+  c.restore()};
 /* l'œil touché : le même œil, paupières gonflées et meurtries, globe gorgé de sang ; il lutte pour s'ouvrir */
 const oeilPoche=(c,x,y,s,a,o,vx,t)=>oeil(c,x,y,s,a,o*(.42+.16*Math.max(0,Math.sin(t*2.3))),vx,.1,-1,1);
 /* la gueule verticale : lèvres charnues, gencive, deux rangs de crocs, gorge qui déglutit, lueur au fond */
