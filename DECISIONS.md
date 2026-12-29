@@ -441,3 +441,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-29 : C4, la Sentinelle, une seule épée, deux mains, épaulières qui suivent → docs/decisions/2026-12-29-sentinelle-une-epee.md
 - 2026-12-29 : pubs de la démo CrazyGames → docs/decisions/2026-12-29-pubs-crazygames.md
 - 2026-12-29 : cinématiques sans arrêt ni saut, décors prêts avant le départ, horloge commune → docs/decisions/2026-12-29-rythme-cines.md
+- 2026-12-29 : C4, glaçons et cristaux de la tour de glace, une seule pièce pour tout le chapitre → docs/decisions/2026-12-29-c4-tour-glace.md

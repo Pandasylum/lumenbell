@@ -13,3 +13,14 @@ Chaque plan peignait tout son décor dans sa première image, encore noire (fond
 
 ## Mesures après (`node tools/rythme.js chN`)
 Deux passages : plus aucun arrêt aux changements de plan. Attente avant le film : 0,57 s si on lance à l'instant où le menu paraît, 0,05 s après 1,5 s de menu. Téléphone simulé, processeur ralenti quatre fois : 0,15 et 0,2 s. Calques au plus fort : 96 Mo sur ordinateur, 129 Mo sur téléphone simulé. Rien mesuré sur le PC de Kevin ni sur le Redmi.
+
+## Entrée dans une tour (Kevin, 29 déc. : « il faudrait que je rentre dans la tour, puis après que la carte s'ouvre, le jeu pourrais charger à ce moment la »)
+
+- `LB.seuil` (`shared/js/27-seuil.js`) : « Entrer » ouvre la page de la tour sur un fond fixe. À la première entrée, la carte s'y déplie (même code qu'au Hub, `site/carte-vue.js`, bruit de soie compris) ; quand elle est immobile, la scène du menu et toute l'intro se préparent, et la carte reste jusqu'à la fin de ce travail. Un appui l'amène à sa fin.
+- Entrées suivantes : le menu se prépare derrière le noir de la transition ; il ne paraît que peint. Plus rien ne se prépare sous un menu qui bouge.
+- Une fois par tour, jamais pour une tour déjà commencée, jamais en démo. Tour VII : le Hub ne transmet que des mesures.
+
+## Ultime du C1, phase II (Kevin, 29 déc. : « le colosse fait des petits téléportation »)
+
+- Pas une lenteur : à 60 images par seconde parfaites, une main qui frôlait son épaule faisait tourner le bras d'un demi-tour en une image (97 px), le pouce passait d'un bord à l'autre de la main, et les maillons de la bandoulière se redistribuaient d'un coup.
+- La main contourne l'épaule (`GS.detour`, 27-ultimes-kit.js, ultimes II et III), le pouce traverse la paume, la bandoulière garde son nombre de maillons (26-boss-body.js, et sa copie du C7). Instants des coups inchangés.
