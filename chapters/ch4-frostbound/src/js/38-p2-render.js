@@ -115,14 +115,14 @@ function peintP2(c,T){const G=S.g,fixe=LB.motion.reduced(),kx=c.canvas.width/W,X
   const vr=s1&&s1.k==='rage1'&&s1.th==null?RON.vit(t1):0,anneau=(H,dos)=>{const R=rondeR(s1,t1)+14;if(dos)ORB.ombre(c,VX,VY,R,.3*vr);ORB.vents(c,VX,VY+4,t1,{n:7,R,H,a:RON.rot(s1,t1),al:vr*.8},dos)};
   for(const f of VTX4.DOS.splice(0))f();if(vr>0)anneau(70,true);for(const q of ronde)if(!q.dev)refletP2(c,q);
   /* la Sentinelle */
-  if(GC4.on)GC4.P2.derriere(c,T);if(CF4.est('forge'))CF4.forge.derriere(c,CF4.u);if(G.bl>1)SE4.arrachee(c,T-G.tB);
+  if(GC4.on)GC4.P2.derriere(c,T);if(CF4.est('forge'))CF4.forge.derriere(c,CF4.u);if(G.bl>1)GC4.sol(c,1,z=>SE4.arrachee(z,T-G.tB));
   const corps=(z,f)=>GC4.on?GC4.P2.corps(z,f):f(z);   /* éclairé par le contre, poussé par ses coups */
   if(bris>=0)corps(c,g=>SCN4.eclaire(g,z=>SE4.FIN2.dessine(z,bris,T)));
   else if(ent)SCN4.eclaire(c,z=>SE4.ENT2.dessine(z,t1,T));
   else{corps(c,g=>SCN4.eclaire(g,z=>{SE4.drape(z,st,T,G.bl);SE4.armure(z,st,G.bl,true)}));SE4.effets(c);
     if(nuit>0)SE4.nocturne(c,st,G.bl,.72*nuit);
     for(const s of G.sc){const t=heureP2(s);for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)SO4.pointeLame(c,st,es(S01(-d,-.8,.6)));if(b.k==='taille')SO4.couperet(c,st,es(S01(-d,-1-(b.long||0),.6)),b.big)}}}
-  SE4.PL4.vole(c,G.bl,T-G.tS,T-G.tB);if(CF4.est('forge'))CF4.tole.vole(c,CF4.u);if(CF4.est('sent2'))CF4.sent2.derriere(c,CF4.u);
+  GC4.sol(c,0,z=>SE4.PL4.vole(z,G.bl,T-G.tS,T-G.tB));if(CF4.est('forge'))GC4.sol(c,1,z=>CF4.tole.vole(z,CF4.u));if(CF4.est('sent2'))CF4.sent2.derriere(c,CF4.u);
   for(const s of G.sc)chocsP2(c,s,heureP2(s),true);
   /* le Veilleur */
   const o=Object.assign({k:v.k},v.o);if(S.pl.deny>0||S.pl.s==='recover')o.lanternCol=LB.watcherLanternCol(S.pl);const r=vu&&v.x+90<vu[0]?null:LB.drawWatcher(c,v.x,VY,v.pose,T,o),L=r&&r.lx!=null?[r.lx,r.ly]:[VX+60,VY-140],hw=[P2G.heaume[0],P2G.heaume[1]];

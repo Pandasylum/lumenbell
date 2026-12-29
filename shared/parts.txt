@@ -62,6 +62,7 @@ js/33-chair.js
 js/33-anneau.js
 js/33-chaine.js
 js/33-laiton.js
+js/33-forge.js
 js/33-joyau.js
 js/33-bronze.js
 js/33-phare.js
