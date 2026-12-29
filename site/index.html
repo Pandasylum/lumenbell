@@ -4473,7 +4473,6 @@ function tour6(c,o){let porte=null;const petits=[],V0=vue({a:.46,...o}),V=vue({a
     if(face_([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]].map(q=>P(...q))))nappe(c,(u,v)=>P(x1,y0+v,z0+u),z1-z0,h,{R:R.pierre,hh:p.hh||8,sw:p.sw||15,seed:sd+1,ton:(u,v)=>vD+.05*(1-u/(z1-z0))+occ(v)});trace(c,[P(x1,y0,z0),P(x1,y1,z0)],S(Math.max(vF,vD)+.34,.7),s*.9);if(J<0)trace(c,[P(x0,y0,z0),P(x0,y1,z0)],S(.95,.6),s*.9)};
   const bx=(x0,x1,y0,y1,z0,z1,dv,lis)=>boite(c,P,x0,x1,y0,y1,z0,z1,S,[vF+dv,vD+dv*.8,vF+dv+.26,vF+dv,.03],lis==null?s*.7:lis);
   const sous=(e,y,z0,z1,R_)=>{const Q=[[-e,z0],[-e,z1],[e,z1],[e,z0]].reverse().map(([x,z])=>P(x,y,z));if(face_(Q))poly(c,Q,css(ramp(R_,.07)))};
-  const flancP=(x)=>(X,Y,Z)=>P(x-Z,Y,X);
   if(o.murs){const m=o.murs,om=J<0?X=>.24*(1-lisse_(X,60,190)):X=>.24*(1-lisse_(-X,60,190));if(m.g)rempart6(c,V0,m.g,{R,jour:J,air:o.air,k,seed:81,v:.36,ombre:J<0?null:om,...m.o});if(m.d)rempart6(c,V0,m.d,{R,jour:J,air:o.air,k,seed:91,v:.3,ombre:J<0?om:null,...m.o})}
   if(o.sol!==0){const Q=[[-70,-62],[66,-62],[60,40],[150,70],[110,-30]].map(([x,z])=>P(x,0,z));c.save();c.filter='none';poly(c,Q,'rgba(5,3,14,.34)');c.restore()}
   const gx=54,gz=-50;sous(gx+3.6,HG-3,gz-3.6,32,R.pierre);mur(-gx,gx,0,HG,gz,32,11);
@@ -8029,7 +8028,7 @@ function fil(u){const T=J.T,h=T.hit,d=T.dur[J.dk],E=J.ev,f=E.fin!=null?Math.max(
   if(u>f)th*=1-ei((u-f)/.42)*1;return{th,f,fin:f<1e8?f:h+d+.3,ser}}
 const orb=(th,rx,ry,y)=>[CO[0]+Math.cos(th)*rx,(y||CO[1])-Math.sin(th)*ry,-Math.sin(th)];
 function boulePos(u){const B=boulePos0(u),q=ez((u-J.fin+.8)/.7);if(q>0&&!B.orb)B.p=[lp(B.p[0],REPOS[0],q),lp(B.p[1],REPOS[1],q)];return B}
-function boulePos0(u){const T=J.T,A=bras(),P=pend(A),pr=ez((u-T.tell)/.34),rl=J.ev,sol0=q=>[lp(q[0],REPOS[0],1),REPOS[1]];
+function boulePos0(u){const T=J.T,A=bras(),P=pend(A),pr=ez((u-T.tell)/.34),rl=J.ev;
   const rebond=(t,i0,x1,vy,dur)=>{const v=cl(t/dur),x=lp(i0[0],x1,1-Math.pow(1-v,1.500)),g=1500;let y=i0[1]+vy*t+.5*g*t*t;if(y>REPOS[1]){const t1=(-vy+Math.sqrt(vy*vy+2*g*(REPOS[1]-i0[1])))/g,q=t-t1,vb=(vy+g*t1)*.42,tb=2*vb/g;y=q<tb?REPOS[1]-vb*q+.5*g*q*q:q-tb<tb*.42?REPOS[1]-vb*.42*(q-tb)+.5*g*(q-tb)*(q-tb):REPOS[1]}return[x,Math.min(y,REPOS[1])]};
   const levee=()=>[lp(REPOS[0],P[0],pr),lp(REPOS[1],P[1],pr)-Math.sin(pr*Math.PI)*10];
   if(J.g==='feinte'){const S=J.S,i=S.findIndex(s=>u<s.h),s=S[i],q=S[i<0?S.length-1:i-1],bout=s=>s.k==='f'?[HX+172,GY-10]:[GX+12,GY],court=s=>s&&s.k==='f'?lp(40,13,ez((u-s.h+T.arme)/.4)):40,P=pend(A,court(s));

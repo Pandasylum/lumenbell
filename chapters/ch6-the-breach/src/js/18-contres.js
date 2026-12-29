@@ -76,11 +76,6 @@ const LUMIERES=()=>{const E=[0,.36,.66,.92],CHUTE=1.5,BUT=[D6.LA,[949,274],[312,
 const pave=(c,x,h,w,th,lu,v)=>{if(h<=1)return;const y=HYm+16,A=[x-w/2,y],B=[x+w/2,y],s=Math.sin(th)*h*.35,a=[A[0]+s,y-h-w*.28*Math.sin(th)],b=[B[0]+s,y-h+w*.28*Math.sin(th)],D=[16,-17];if(lu>0){c.save();c.globalCompositeOperation='screen';lueur(c,x,y-8,w*1.5,.8*lu,'255,180,90');c.restore()}
  poly(c,[a,b,[b[0]+D[0],b[1]+D[1]],[a[0]+D[0],a[1]+D[1]]],T('pierre',v+.34));poly(c,[b,[b[0]+D[0],b[1]+D[1]],[B[0]+D[0],B[1]-4],B],T('pierre',v-.16));poly(c,[a,b,B,A],T('pierre',v));poly(c,[a,[lp(a[0],b[0],.34),lp(a[1],b[1],.34)],[lp(A[0],B[0],.2),lp(a[1],y,.62)],[A[0],lp(a[1],y,.8)]],T('pierre',v+.13));brise(c,[a,b],T('pierre',.95),2);brise(c,[[lp(a[0],b[0],.62),lp(a[1],b[1],.62)],[lp(a[0],b[0],.54),lp(a[1],y,.3)],[lp(a[0],b[0],.7),lp(a[1],y,.55)]],T('ombre',.05),2);
  if(lu>0){poly(c,[[A[0]-5,y+3],[A[0]+4,y-12*lu],[lp(A[0],B[0],.35),y-5*lu],[lp(A[0],B[0],.6),y-15*lu],[B[0]-3,y-6*lu],[B[0]+6,y+3]],OR3[1]);poly(c,[[A[0]+4,y+2],[lp(A[0],B[0],.4),y-3*lu],[lp(A[0],B[0],.62),y-8*lu],[B[0]-4,y+2]],OR3[2])}};
-const DALLES=o=>{const n=8,x0=262,PORTE=.42;return{coups:[0,PORTE],chute:1.12,
- porte:d=>{const u=S01(d,0,PORTE),r=S01(d,PORTE+.12,.5);return[52*(1-Math.pow(1-u,2))*(1-.25*r),-(118*Math.sin(u*PI*.62)/Math.sin(PI*.62))*(1-r*r),-.5*Math.sin(u*PI*.8)*(1-r)]},
- fond(c,d,X){if(d<-.8)return;ombreV(c,X,62);if(o&&o.coupP)o.coupP(c,d,[[PORTE,9]]);const xb=X.x6||(X.x6=X.Pt(X.t-d).x);if(d>PORTE&&d<PORTE+.7){const q=1-S01(d,PORTE,.6);c.save();c.globalCompositeOperation='screen';lueur(c,D6.PX,250,230*q+60,.8*q,'255,206,140');c.restore()}
-  for(let i=0;i<n;i++){const der=i===n-1,x=lp(x0,xb+6,i/(n-1)),ti=-.62+.62*Math.pow(i/(n-1),1.25),e=d-ti;if(e<0)continue;const H=der?104:16+58*Math.pow(i/(n-1),1.4),k=e<.1?ez(e/.1):1-Math.pow(S01(e,der?.75:.16,der?.5:.42),1.6),w=(xb-x0)/(n-1)*.94;pave(c,x,H*k,der?66:w,(der?.42:.5)*k,cl(1.5-e*1.7)*k,.32+.1*H2(i,551));CD.bouffee(c,x,HYm+4,e,50+40*i/n,40+30*i/n,551+i,{dur:.9})}},
- dev(c,d,X){const x=X.x6||X.P.x;if(d>0){eclatsB(c,x,HYm-60,d,18,561,1.3);LB.fx.gerbe(c,x,HYm-40,cl(d/.7),22,190,'#ffd58a',9);const q=d-PORTE;if(q>0&&q<.3)lames6(c,X.coeur[0]+20,X.coeur[1]-10,20,60+90*S01(q,0,.1),15,.3,10*(1-q/.3),OR3);lambeaux(c,X.coeur[0]+20,X.coeur[1]-60,q,14,571,'corne',{z:5,vx:20});lambeaux(c,X.coeur[0],X.coeur[1],q,6,577,'corne',{z:5,vx:20,d:-1});onde(c,X.P.x+20,d-1.05,.6,1)}}}};
 
 /* ---- 3. rage 2 du Doyen (Difficile) : le contrepoids de la porte ----
    La lumière monte le long de la chaîne et la débraye : la masse de fer recule, puis revient à pleine volée dans sa poitrine. */
@@ -109,15 +104,6 @@ const CLOCHE=()=>{const E=[0,.52,1.04],AV=.3,B=[284,296],ang=d=>{const u=d+AV+.1
 
 /* ---- 5. rage du Roi, armure ouverte : le rempart lui retombe dessus ----
    La lumière coupe ce qui tenait les pierres en l'air. Elles s'arrêtent, puis tombent toutes sur lui, en trois vagues, et l'ensevelissent. */
-const EBOULIS=o=>{const E=[0,.26,.54],n=30,Q=[...Array(n)].map((_,i)=>{const v=i<8?0:i<18?1:2,a=-PI*.96+PI*.92*((i*.618)%1);return{v,a,R:210+150*H2(i,651),s:.42+.5*H2(i,652)+.12*v,r:H2(i,653)}});
- return{coups:E,force:1.8,
- un(c,q,i,d,X){const C=X.c6||(X.c6=X.coeur.slice()),A=[C[0]+Math.cos(q.a)*q.R*1.12,Math.max(18,C[1]+20+Math.sin(q.a)*q.R*.95)],ta=E[q.v]+.1*q.r-.05,T0=ta-.24,Bx=[C[0]+(q.r-.5)*74,C[1]-70+110*H2(i,654)],sol=HYm+10-(i%4)*3-Math.max(0,1-Math.abs((i%9)-4)/4.5)*56*H2(i,655),xs=C[0]+20+((i%9)-4)*36+18*(q.r-.5);let x,y,a=i+X.t*.5*(1-S01(d,-.6,.3));
-  if(d<T0){const k=S(d,-1,-.55);x=A[0]+Math.sin(X.t*2+i)*5*(1-k)+Math.sin(d*90+i)*1.6*k;y=A[1]-16*S(d,T0-.25,T0)}else if(d<ta){const u=(d-T0)/.24,w=u*u;x=lp(A[0],Bx[0],w);y=lp(A[1]-16,Bx[1],w);a+=u*2.4}else{const e=d-ta,Ts=.34+.12*q.r,u=Math.min(1,e/Ts);x=lp(Bx[0],xs,1-(1-u)*(1-u));y=Bx[1]-60*Math.sin(PI*u)*(1-u*.4)+(sol-Bx[1])*u*u;a+=2.4+u*(i%2?2:-2)}
-  o.bloc(c,i%3===2?2:i%2,x,y,a,q.s,d<0?.7*S(d,-.9,-.4):.7*(1-S01(d,0,.5)))},
- dos(c,d,X){if(d<-1)return;Q.forEach((q,i)=>{if(i%3===0)this.un(c,q,i,d,X)})},
- fond(c,d,X){if(d<-1||d>.6)return;gloire(c,X.coeur,X.t,.6*elan(E,d,4),420,12,661)},
- dev(c,d,X){if(d<-1)return;const C=X.c6||(X.c6=X.coeur.slice());/* le trait qui coupe : il fauche les pierres d'une seule courbe */if(d<-.1){const u=S01(d,-.95,.5);if(u>0&&u<1){const f=v=>[lp(X.L[0],C[0]+250,v),lp(X.L[1],C[1]+30,v)-290*Math.sin(PI*Math.pow(v,.8))];LB.fx.ruban(c,v=>f(v)[0],v=>f(v)[1],Math.max(0,u-.5),u,2,X.t,RUBO);tete3(c,f(u),f(u-.01),1.8,RUBO)}}
-  Q.forEach((q,i)=>{if(i%3)this.un(c,q,i,d,X)});E.forEach((e,j)=>{const q=d-e;if(q<0)return;eclatsB(c,C[0]-20+j*16,C[1]-50,q,10+5*j,671+j*5,1.2+.3*j);CD.bouffee(c,C[0],C[1],q,150+40*j,130,681+j,{dur:1.3});if(q<.2)lames6(c,C[0]-20+j*16,C[1]-40,20,110+30*j,13,j,10*(1-q/.2),OR3)});onde(c,C[0]+20,d-.75,1.1,1)}}};
 
 /* ---- 6. ultime du Roi : ses chaînes le reprennent ----
    Il est le Lié. La lumière court dans les anneaux du rempart : six chaînes jaillissent, lui prennent les bras, le cou et la taille devant la lune, tirent une fois, deux fois, et l'arrachent du ciel. */

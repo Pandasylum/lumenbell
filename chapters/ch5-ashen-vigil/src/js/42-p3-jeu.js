@@ -40,7 +40,6 @@ function devantSil(c,p,t,amb,X){const Z=X.S,gm=Z.gm||0,b=gm>.5?X.sil(t,'main2'):
   /* sa moitié basse est de la cendre qui tourne : grains clairs et mats, jamais un bord net */const G=[],L=[];for(let i=0;i<(gm>.5?0:64);i++){const a=i*2.399+amb*(1.1+.6*H2(i,3)),u=(H2(i,5)+amb*(.16+.2*H2(i,6)))%1,R=(26+58*H2(i,7))*(1-.45*u)*Z.s*.72,q=[Z.x+8+Math.cos(a)*R,sol-u*(96+70*(Z.ef||0))*Z.s*(1-.9*(Z.gm||0))+Math.sin(a)*R*.16,(1.4+3*H2(i,8))*Math.sin(PI*Math.min(1,u*1.3+.1)),i+amb*4];(i%3?L:G).push(q)}c.save();c.globalAlpha*=Z.a;CD.grains(c,G,.56,.85);CD.grains(c,L,1,.9);c.restore();if(Z.ef>.05)lumen(c,X.sil(t,'lant'),Z,amb)}
 /* ---- ouvertures de la partie 1 ---- */
 /* le vieil homme se jette devant le géant : mêmes gestes qu'en phase I, décalés de dx */
-const clesVieux=(o,dx,fin,x1)=>clesOuv(o,fin).map(([t,k,e])=>[t,k.x!=null?{...k,x:k.x===GX&&x1!=null?x1:k.x+(k.x===GX?0:dx||0)}:k,e]);
 /* la chambre éclate avec l'ultime et reste ainsi. Les cinématiques le demandent elles-mêmes : p.abime 1 */
 const abime3=(p,t)=>p.abime!=null?p.abime:!CHOCS.on?null:p.id==='fin2'?1:p.id==='ultime2'?(t>=p.ouv.hit&&!p.ouv.manque?1:0):null;
 /* il lâche son ami, se retourne, reprend sa barre et revient à sa place : 1,7 s */
