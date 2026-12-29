@@ -69,3 +69,4 @@
 - 28 déc. 2026, salles (docs/decisions/2026-12-28-c4-salles.md) : pierre, bois, arcs et chaînes viennent de `K4` et des pièces communes ; pour un meneau ou une nervure, `K4.membre`, jamais un trait arrondi à filet clair.
 - 29 déc. 2026, chaînes (docs/decisions/2026-12-29-chaines-epaisses.md) : `P1D.entrave` (acier de la Sentinelle) et `P1D.chaine` (porte, intro, fanal), 11-terrasse.js, maillons cuits.
 - 29 déc. 2026, Sentinelle (docs/decisions/2026-12-29-sentinelle-membres.md) : `joint` = rainure de l'armure, `breche` = tôle fendue (34-p2-boss.js) ; poses dans `B` (34-p2-gestes.js), une main libre par `L`/`f` (avant) et `M`/`g` (fond) ; le buste cuit se plie à la taille (`moitie`).
+- 29 déc. 2026, glaçons (docs/decisions/2026-12-29-c4-tour-glace.md) : `K4.glacons` prend `bord(x)` sous une arête courbe ; dans `tourIV`, `t4g` et `t4` partent de `t4z` déjà cuit.
