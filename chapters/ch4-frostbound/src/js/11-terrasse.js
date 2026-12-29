@@ -219,14 +219,16 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
   poly(c,[[WH[0]-32,WH[1]-7],[WH[0]+32,WH[1]-7],[WH[0]+27,WH[1]+7],[WH[0]-27,WH[1]+7]],T('fer',.16));c.save();c.translate(WH[0],WH[1]);c.rotate(pull*.8+op*5.5);c.drawImage(Q.roue,-32,-32,64,64);c.restore();
   c.drawImage(Q.neiR||(Q.neiR=LB.cacheLayer(40,20,g=>neige(g,7,33,11,5,5,-1),{k:kMax()})),WH[0]-20,WH[1]-39,40,20);
   const d=ds.lt-2.8;if(d>.2)LB.fx.gerbe(c,WH[0],WH[1],(d-.2)/.9,20,90,T('glace',.95),5);PL.forEach((q,i)=>{if(d>.05)LB.fx.gerbe(c,(q[0]+ring[i][0])/2,(q[1]+ring[i][1])/2,(d-i*.05)/.7,12,60,T('glace',.9),i*3+7)})}
-/* la chaîne commune, dans le fer du C4 ; le givre s'en va quand elle se tend */
+/* la chaîne commune, dans le fer du C4 : gros maillons forgés vus de près, sans pointillé ; les touches de rouille y sont des coups de marteau bleu nuit.
+   Kevin, 29 déc. 2026 : « Les épaissirs étaient une bonne chose, juste la réalisation qui va pas ». sn : nombre de paquets de neige que ses maillons portent */
+const forge4=r=>LB.chaine((k,v,a)=>k==='ombre'?T(r,0,a):k==='rouille'?T(r,.12+.42*v,a):T(r,v,a)),FER4=forge4('fer'),CH4={s:6.6,fil:.37,v:.66,sent:[.74,.52]};
 const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
-function chaine(c,a,b,sag,giv){const P=[];for(let i=0;i<=32;i++){const u=i/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
-  fer4().fil(c,P,6.6,.8,{reflet:giv>.05?T('neige',.9,.3+.6*giv):null})}
-/* les chaînes de la Sentinelle : le fer sombre et bleu de sa salle, plus éteint au loin (loin : celle qui passe derrière ses jambes), une lueur de neige à peine posée dessous (Kevin, 29 déc. 2026 : « on a régressé ?? ») */
-const ENT={s:6.2,v:[.62,.5],fer:['#1f3a5a','#86b2ca'],lueur:[.34,.2]};
-function entrave(c,a,b,sag,loin){const P=[],i=loin?1:0;for(let j=0;j<=32;j++){const u=j/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
-  LB.chaine.de(...ENT.fer).fil(c,P,ENT.s,ENT.v[i],{reflet:T('neige',.4,ENT.lueur[i])})}
+/* l'acier de la salle (31-p2-salle.js) n'est pas encore là au chargement */let AC4=null,FLOC=null;const floc=()=>FLOC||(FLOC=[0,1,2].map(i=>LB.cacheLayer(16,12,c=>{const l=2+.5*i;c.translate(8,7);neige(c,-l,l,0,1.3+.2*i,40+i,1)},{k:kLoin()})));
+function tend(c,K,a,b,sag,v,sn){const P=[];for(let i=0;i<=32;i++){const u=i/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
+  const M=K.fil(c,P,CH4.s,v,{pres:'cuit',ep:CH4.fil});if(sn)for(let i=1;i<sn;i++){const m=M[Math.round(i/sn*M.length+(i%2?1:-1))];if(m)c.drawImage(floc()[i%3],m[0]-8,m[1]-CH4.s*.56-7,16,12)}}
+const chaine=(c,a,b,sag,giv)=>tend(c,FER4,a,b,sag,CH4.v,0);
+/* les chaînes de la Sentinelle : l'acier de son armure ; loin : celle qui passe derrière ses jambes, plus éteinte */
+const entrave=(c,a,b,sag,loin)=>tend(c,AC4||(AC4=forge4('acier')),a,b,sag,CH4.sent[loin?1:0],4);
 /* ce qui la retient : au sol, un œillet de fer scellé dans la dalle ; au harnois, une platine rivée et son anneau */
 function scelle(c,p){const K=fer4(),a=new Path2D();K.couche(c,p[0],p[1]+2,6.4,.5);a.ellipse(p[0],p[1]-8,5.6,7.6,0,0,TAU);K.fer(c,a,3.2,.6,0,1)}
 const platine=(c,p)=>fer4().attache(c,p[0],p[1],6.4,.62);

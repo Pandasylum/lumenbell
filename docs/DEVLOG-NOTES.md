@@ -672,4 +672,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Après une défaite, on reprend toujours la phase à sa première partie (au C4, le Grand Blanc reste au Grand Blanc 1).
 
 - C5 : Cendre-Argent tient enfin son épée par la poignée, avec un manche de fer forgé au bout cassé.
-- C2 : la chaîne qui arrache l'ancre est en gros maillons rouillés, vraiment passée dans l'anneau. C4 : les chaînes de la Sentinelle reprennent le fer sombre et bleu de la salle.
+- C2 : la chaîne qui arrache l'ancre est en gros maillons rouillés, vraiment passée dans l'anneau. C4 : grosses chaînes forgées dans l’acier de la Sentinelle, avec un peu de neige ; même soin pour celles de la porte et des films.
