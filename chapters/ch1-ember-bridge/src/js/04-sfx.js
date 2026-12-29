@@ -11,7 +11,7 @@ const SFX={
   'bloquer':{v:.5,g:.1},'veilleur-blocage':{v:.4,g:.1},'esquiver':{v:.5,g:.1},'veilleur-esquive':{v:.28,g:.1},
   'toucher':{v:.55,g:.1},'cri-touche':{v:.7,g:.4},'encaisser':{v:.55,g:.12},'veilleur-touche':{v:.4,g:.12},
   'chaine':{v:.45,g:.2},'epee':{v:.68,g:.12},'frappe':{v:.57,g:.12},
-  'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:1.5},
+  'cri-entree':{v:.95,g:1.2},'cri-rage':{v:.95,g:1.2},'cri-chute':{v:.95,g:.1},
   'impact':{v:.63,g:.09},'coup-sourd':{v:.4,g:.12},'grand-elan':{v:.3,g:.15},'pas-colosse':{v:.45,g:.15},
   /* gestes du Colosse (21 déc., accordés à l'image) : la chaîne qu'il arme (cliquetis, ~0,7 s = T.windup), la chaîne lancée (sifflement, ~0,5 s = T.strike),
      le marteau levé (montée sourde, alias du fichier 'charge'), les ailes, les débris arrachés, le rocher qui tombe, l'embrasement de la rage */
@@ -24,8 +24,11 @@ const SFX_T={bellIntro:2.4,layerDelay:.015};
 const FURY_SND={cri:'cri-rage',feu:'embrasement',feuVol:1,feuRate:.9};
 /* Cri du Colosse : le fichier plus grave (rate), doublé d'une couche encore plus grave et d'un choc ; vol = poids relatif de chaque couche. */
 const CRY={main:{rate:.92,vol:1.1},low:{rate:.74,vol:.75},thump:{rate:.7,vol:.6},
-  /* durée du cri (s) : il s'éteint en fondu (constante fade) quand l'image a fini ; painCry donne la sienne (d, bornée par min et max) */
-  dur:{'cri-entree':2.2,'cri-rage':1.5},pain:{min:.7,max:1.6},touche:.9,fade:.12};
+  /* durée du cri (s) : il s'éteint en fondu (constante fade) quand l'image a fini */
+  dur:{'cri-entree':2.2,'cri-rage':1.5},touche:.9,fade:.12,
+  /* cri de douleur (gros coups) : une seule voix, à sa vitesse, joué en entier. vol, m (poids borné) ; garde : un coup dans ces secondes ne le relance pas ;
+     relais : fondu quand un nouveau cri le remplace ; sort : fondu quand un sort du Colosse part (constantes de temps, s) */
+  pain:{vol:1.3,m:[.85,1.2],garde:2.5,relais:.15,sort:.2}};
 /* Sorts : son au lancement (selon l'attaque) et à l'impact (selon le coup) ; ce qui n'est pas listé garde son son d'origine. */
 /* Chaque attaque a son geste (21 déc.) : plus d'enclume par défaut au lancement. [fichier, volume, vitesse] ; null = aucun son (le geste porte déjà le sien, ex. le cri). */
 const SPELL_L={avalanche:['feu-annonce'],breath:['feu-preparation'],waves:null,fire:['feu-preparation'],bomb:['feu-preparation'],
@@ -95,7 +98,7 @@ function sHit(){snd('toucher')}
 /* coup sur le Colosse = pierre : le toucher et la recette du contre du marteau en P3 (grondement montant et craquement de bruit, tels quels) */
 function stoneHit(){snd('fracas-c1',1,{rate:.9})}
 function sRock(){sHit();stoneHit()}
-function sLaunch(kind){const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
+function sLaunch(kind){painStop(CRY.pain.sort);const c=SPELL_L[kind];if(c)snd(c[0],c[1],{rate:c[2]||1})}
 /* avance d'un sort en cours : le départ (une rage le retarde : a.pt part alors sous zéro), puis les temps du geste */
 function sortSon(a){
   const t3=a.pt!=null,t=t3?a.pt:a.t;if(t<0)return;
@@ -112,7 +115,16 @@ function footfall(big){snd('pas-colosse',big?1:.6,{rate:big?.9:1})}
 function anvil(){snd('frappe')}
 function boom(d,v){snd('coup-sourd',clampM((v||.1)/.14,.4,1.3))}
 function whoosh(d,v,up){snd('grand-elan',clampM((v||.06)/.08,.5,1.2))}
-function painCry(d,v){cry('cri-chute',clampM((v||.15)/.15,.5,1.2),clampM(d||CRY.pain.max,CRY.pain.min,CRY.pain.max))}
+/* le cri de douleur en cours : {son, t : son départ (horloge audio)} */
+let PAIN=null;
+function painStop(f){if(PAIN&&!PAIN.son.ended)PAIN.son.stop(0,f);PAIN=null}
+/* d (durée de l'image) n'est plus lue : le cri vit ses 4 s ; v : force du coup */
+function painCry(d,v){
+  const P=CRY.pain,t=LB.audio.now();
+  if(PAIN&&!PAIN.son.ended&&t>=PAIN.t&&t-PAIN.t<P.garde)return;
+  painStop(P.relais);
+  const son=snd('cri-chute',P.vol*clampM((v||.15)/.15,P.m[0],P.m[1]));if(son)PAIN={son,t};
+}
 function roar(rage){cry(rage?'cri-rage':'cri-entree')}
 /* rage de la Forge : cri et embrasement au moment où il se redresse en rugissant (FURY_SND, COL_R.cri0) */
 function furyRoar(){const dl=COL_R.cri0;cry(FURY_SND.cri,1,null,dl);snd(FURY_SND.feu,FURY_SND.feuVol,{rate:FURY_SND.feuRate,when:LB.audio.now()+dl})}
