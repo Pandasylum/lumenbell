@@ -261,7 +261,7 @@ function draw(c,T,P,F,s,main){
   rubans(c,s,T,P,a);
   if(!P.devant)manche(c,s,A1,1,T,P);if(!P.mains&&!P.devant)main_(c,s,A1,1,T,P,a);
   robe(c,s,T,P,a,main);gorge(c,s,T,P,a,main);
-  const nu=VB.n();if(!P.devant)proche(c,s,A0,T,P);else if(nu)proche(c,s,VB.bas(A0),T,P);/* l'épaule reste sous la cape */mantelet(c,s,T,P,a);if(P.devant&&nu)manche(c,s,A1,1,T,P,1)
+  const nu=VB.n();if(!P.devant)proche(c,s,A0,T,P);else if(nu)proche(c,s,VB.bas(A0,P.bas||0),T,P);/* l'épaule reste sous la cape */mantelet(c,s,T,P,a);if(P.devant&&nu)manche(c,s,A1,1,T,P,1)
   c.save();c.translate(-6*dx,dx*212);c.translate(0,-52);{const e=dx?ez((dx-.45)/.55):0;c.rotate(P.tete+sin(T*1.1)*.05*(1-dx)-dx*.5-e*.72);c.scale(1-.12*e,1-.30*e)}c.translate(0,52);const o=capuche(c,s,T,P,F,main);{const m=c.getTransform(),t=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];s.vis=t(o[0],o[1]+5);s.gor=t(o[0]+2,o[1]+58)}
     if(!F.noFace){visage(c,s,T,P,F,o,main);VB.souffle(c,T,VB.n(),o[0]+20,o[1]-10)}else gl(c,o[0],o[1]+6,30,'80,220,200',.7*(1-dx));c.restore();
   if(P.devant){if(VB.n()){/* devant la capuche ne passe que la manche de l'avant-bras ; l'épaule et le tombant restent dessous */c.save();c.save();c.translate(A1.E[0],A1.E[1]);c.rotate(A1.an);c.beginPath();c.rect(-13,-17,140,34);c.restore();c.clip();manche(c,s,A1,1,T,P,1);c.restore()}else manche(c,s,A1,1,T,P);main_(c,s,A1,1,T,P,a);if(!VB.n())manche(c,s,A0,0,T,P)}   /* bras nu : l'épaule sort de sous la capuche, l'avant-bras passe devant ; les mains devant le visage */

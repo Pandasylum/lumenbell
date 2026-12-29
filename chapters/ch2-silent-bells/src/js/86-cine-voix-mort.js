@@ -30,7 +30,7 @@ function pose(t){const[h,b]=sob(t),m=ez(sg(t,...VZ.mains))*(1-ez(sg(t,...VZ.ouvr
   /* la robe tombe : les mains se couchent au bord de l'étoffe, doigts dans l'eau */
   if(ef>0){const g=ez((ef-.15)/.7),B=P.cib[1];P.cib=[[lp(-132,-104,g),lp(-66,178,g),1,lp(-3.2,-3.83,g)],[lp(B[0],78,g),lp(B[1],180,g),Math.max(B[2],g),lp(B[3],.75,g)]];P.serre=lp(P.serre,-.6,g)}
   for(const Z of P.cib)Z[4]=Z[2];
-  P.devant=m>.12;
+  P.devant=m>.12;P.bas=ez((m-.12)/.4);
   P.ferme=(1+.3*(P.or||0))*(1-.72*ez(sg(t,1.4,.4))*(1-ez(sg(t,3.8,.35))));   /* paupière baissée tant qu'elle pleure */
   P.voir=[lp(0,-3,r)*1+lp(0,-6,q),lp(0,9,r)-2*q];
   const vif=[];for(let i=0;i<9;i++)if(!VZ.fac.some(f=>f[1]===i&&t>=f[0]))vif.push(i);P.fac=vif;return P}

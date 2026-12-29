@@ -24,8 +24,8 @@ function bord(c,Q,s,g,sg,ep,t,rab){const n=Q.length,E=[],B=[],F=[];t=t||TR;ep=ep
     const P=(o)=>{c.beginPath();c.moveTo(hi[0]+o,hi[1]+o);c.quadraticCurveTo(lp(hi[0],p[0],.62)-e[0]*l*.14+o,lp(hi[1],p[1],.4)+o,p[0]+o,p[1]+o*1.5);c.quadraticCurveTo(lp(lo[0],p[0],.5)+o,lp(lo[1],p[1],.35)+o,lo[0]+o,lo[1]+o);c.closePath()};
     P(2);c.fillStyle='rgba(5,1,14,.4)';c.fill();P(0);c.fillStyle=t[0];c.fill();c.beginPath();c.moveTo(hi[0],hi[1]);c.quadraticCurveTo(lp(hi[0],p[0],.62)-e[0]*l*.14,lp(hi[1],p[1],.4),p[0],p[1]);c.quadraticCurveTo(lp(hi[0],p[0],.5),lp(hi[1],p[1],.5),lp(hi[0],lo[0],.45),lp(hi[1],lo[1],.45));c.closePath();c.fillStyle=t[1];c.fill()}}
 /* lambeau qui pend : il ne tient plus que par un coin, s'élargit, puis finit déchiré en deux langues inégales */
-function lambeau(c,s,x,y,l,w,g,a0,c1,c2){const P=[[x,y]];let A=Math.PI/2+(a0||0);for(let i=1;i<=5;i++){A+=.05*sin(s.ph*1.2-i*.7+g)*(1+s.v)-s.L[3+(i>>1)]*.0016;P.push([P[i-1][0]+cos(A)*l/5,P[i-1][1]+sin(A)*l/5])}
-  const L=[.16,.62,1,.95,.8,.62],G=[],D=[];P.forEach((p,i)=>{const z=w*.56*L[i]*(1+(H(i,g)-.5)*.3);G.push([p[0]+z,p[1]-z*.2]);D.push([p[0]-z*.9,p[1]+z*.3])});const e=P[5],b=[[e[0]+w*.34,e[1]+l*.26],[e[0]+w*.08,e[1]-l*.05],[e[0]-w*.3,e[1]+l*.12]];
+function lambeau(c,s,x,y,l,w,g,a0,c1,c2,large){/* large : tenu par tout un bord, pas par un coin */const P=[[x,y]];let A=Math.PI/2+(a0||0);for(let i=1;i<=5;i++){A+=.05*sin(s.ph*1.2-i*.7+g)*(1+s.v)-s.L[3+(i>>1)]*.0016;P.push([P[i-1][0]+cos(A)*l/5,P[i-1][1]+sin(A)*l/5])}
+  const L=[large||.16,large||.62,1,.95,.8,.62],G=[],D=[];P.forEach((p,i)=>{const z=w*.56*L[i]*(1+(H(i,g)-.5)*.3);G.push([p[0]+z,p[1]-z*.2]);D.push([p[0]-z*.9,p[1]+z*.3])});const e=P[5],b=[[e[0]+w*.34,e[1]+l*.26],[e[0]+w*.08,e[1]-l*.05],[e[0]-w*.3,e[1]+l*.12]];
   const corps=o=>{c.beginPath();c.moveTo(G[0][0]+o,G[0][1]+o);VO.side(c,o?G.map(q=>[q[0]+o,q[1]+o]):G,6);c.quadraticCurveTo(G[5][0]+o,G[5][1]+l*.12+o,b[0][0]+o,b[0][1]+o);c.quadraticCurveTo(b[1][0]+w*.12+o,b[1][1]+l*.06+o,b[1][0]+o,b[1][1]+o);c.quadraticCurveTo(b[2][0]+w*.08+o,b[2][1]-l*.06+o,b[2][0]+o,b[2][1]+o);c.quadraticCurveTo(D[5][0]+o,D[5][1]+o,D[4][0]+o,D[4][1]+o);for(let i=3;i>=0;i--)c.lineTo(D[i][0]+o,D[i][1]+o);c.closePath()};
   corps(0);c.fillStyle=c1;c.fill();c.save();c.clip();
   /* un pli tourne sur la longueur : une face au jour, le creux à l'ombre */
@@ -78,18 +78,18 @@ function capuAp(c,s,T,N){if(RIP.tete_)N=RIP.tete_(N);c.restore();bord(c,s.cp,s,N
 /* le souffle qui s'échappe du vide derrière le miroir : filets effilés */
 function souffle(c,T,N,x0,y0){if(RIP.tete_)N=RIP.tete_(N);if(N<2)return;for(let i=0;i<6;i++){const v=(T*.36+i/6)%1,x=x0+v*(26+9*sin(i*2.1)),y=y0+(i*41%46)-v*62,w=(1-v)*3.4*Math.min(1,v*6);c.globalAlpha=(1-v)*.8;c.fillStyle=i%2?'#b99af5':'#ede2ff';c.beginPath();c.moveTo(x-5-9*v,y+20);c.quadraticCurveTo(x+w+4*sin(T*2+i),y+6,x+6*sin(T*1.7+i),y-13);c.quadraticCurveTo(x-w,y+4,x-5-9*v,y+20);c.fill()}c.globalAlpha=1}
 /* ---- bras proche : la manche est arrachée au-dessus du coude, le bras est nu ---- */
-function mancheN(c,s,A,T,P){const {S,E}=A,d=[E[0]-S[0],E[1]-S[1]],l=Math.hypot(d[0],d[1])||1,e=[d[0]/l,d[1]/l];let nn=[-e[1],e[0]];if(nn[1]<0)nn=[-nn[0],-nn[1]];/* nn : le dessous du bras */const q=(k,w)=>[S[0]+d[0]*k+nn[0]*w,S[1]+d[1]*k+nn[1]*w];
+function mancheN(c,s,A,T,P){const {S,E}=A,O=A.O||S,z=1-.28*(A.k||0),d=[E[0]-S[0],E[1]-S[1]],l=Math.hypot(d[0],d[1])||1,e=[d[0]/l,d[1]/l];let nn=[-e[1],e[0]];if(nn[1]<0)nn=[-nn[0],-nn[1]];/* nn : le dessous du bras */const q=(k,w)=>[S[0]+d[0]*k+nn[0]*w,S[1]+d[1]*k+nn[1]*w];
   /* la manche, au-dessus du coude ; son ouverture bâille, on voit l'envers derrière le bras */
-  const y=s.ph*1.1,f=sin(y)*1.6*(1+s.v),Z=dech([q(.66,-11),q(.78,-5),q(.70,2),q(.84,8),q(.74,15+f),q(.60,20+f)],17,3,5),env=()=>{c.moveTo(S[0]+20,S[1]-18);c.quadraticCurveTo(q(.32,-15)[0],q(.32,-15)[1],Z[0][0],Z[0][1])},bas=()=>{c.quadraticCurveTo(q(.3,25+f)[0],q(.3,25+f)[1],S[0]+20,S[1]+12)};
-  c.fillStyle='#120a26';c.beginPath();c.moveTo(Z[0][0],Z[0][1]);const o=q(.80,3);c.quadraticCurveTo(o[0]-nn[0]*6,o[1]-nn[1]*6,o[0],o[1]);c.quadraticCurveTo(q(.76,12)[0],q(.76,12)[1],Z[Z.length-1][0],Z[Z.length-1][1]);c.lineTo(q(.3,4)[0],q(.3,4)[1]);c.closePath();c.fill();
+  const y=s.ph*1.1,f=sin(y)*1.6*(1+s.v),Z=dech([q(.66*z,-11),q(.78*z,-5),q(.70*z,2),q(.84*z,8),q(.74*z,15+f),q(.60*z,20+f)],17,3,5),env=()=>{c.moveTo(O[0]+20,O[1]-18);c.quadraticCurveTo(q(.32,-15)[0],q(.32,-15)[1],Z[0][0],Z[0][1])},bas=()=>{c.quadraticCurveTo(q(.3,25+f)[0],q(.3,25+f)[1],O[0]+20,O[1]+12+14*(A.k||0))};
+  c.fillStyle='#120a26';c.beginPath();c.moveTo(Z[0][0],Z[0][1]);const o=q(.80*z,3);c.quadraticCurveTo(o[0]-nn[0]*6,o[1]-nn[1]*6,o[0],o[1]);c.quadraticCurveTo(q(.76*z,12)[0],q(.76*z,12)[1],Z[Z.length-1][0],Z[Z.length-1][1]);c.lineTo(q(.3,4)[0],q(.3,4)[1]);c.closePath();c.fill();
   /* le bras : plein, un muscle maigre, resserré au-dessus du coude */
   VO.limb(c,[q(0,1),q(.4,1),q(.75,.4),E],[8.5,8.6,6.6,5.6]);c.fillStyle='#4a3a78';c.fill();VO.limb(c,[q(.1,-4),q(.5,-4.6),q(.8,-3.4),q(1,-2.6)],[1.6,2.6,2,1]);c.fillStyle='rgba(206,184,246,.7)';c.fill();VO.limb(c,[q(.4,6),q(.7,4.6),q(1,3.6)],[2,2.4,1.4]);c.fillStyle='rgba(16,6,36,.4)';c.fill();
   avant(c,A);
-  /* l'ombre de la manche sur le bras nu */c.save();c.beginPath();c.moveTo(q(.5,-9)[0],q(.5,-9)[1]);for(const p of[q(.93,-9),q(.97,0),q(.95,9),q(.5,9)])c.lineTo(p[0],p[1]);c.closePath();c.clip();VO.limb(c,[q(.4,1),q(.75,.4),E],[8.6,6.6,5.6]);c.fillStyle='rgba(8,2,20,.36)';c.fill();c.restore();
+  /* l'ombre de la manche sur le bras nu */c.save();c.beginPath();c.moveTo(q(.5,-9)[0],q(.5,-9)[1]);for(const p of[q(.93*z,-9),q(.97*z,0),q(.95*z,9),q(.5,9)])c.lineTo(p[0],p[1]);c.closePath();c.clip();VO.limb(c,[q(.4,1),q(.75,.4),E],[8.6,6.6,5.6]);c.fillStyle='rgba(8,2,20,.36)';c.fill();c.restore();
   c.beginPath();env();Z.forEach(p=>c.lineTo(p[0],p[1]));bas();c.closePath();c.fillStyle='#4b397b';c.fill();
   c.save();c.clip();c.fillStyle='rgba(182,158,226,.55)';c.beginPath();c.moveTo(q(.12,-24)[0],q(.12,-24)[1]);c.lineTo(Z[0][0],Z[0][1]-4);c.lineTo(q(.74,-3)[0],q(.74,-3)[1]);c.quadraticCurveTo(q(.4,-4)[0],q(.4,-4)[1],q(.12,-13)[0],q(.12,-13)[1]);c.closePath();c.fill();c.fillStyle='rgba(18,8,40,.55)';c.beginPath();c.moveTo(q(.8,10)[0],q(.8,10)[1]);c.quadraticCurveTo(q(.4,8)[0],q(.4,8)[1],S[0]+8,S[1]+12);c.lineTo(S[0]+12,S[1]+34);c.lineTo(q(.6,30)[0],q(.6,30)[1]);c.closePath();c.fill();
   /* plis tendus depuis l'épaule */c.strokeStyle='rgba(8,3,20,.5)';c.lineCap='round';for(const[k,w,z]of[[.7,3,1.3],[.72,11,1.5]]){c.lineWidth=z;c.beginPath();c.moveTo(S[0]+2,S[1]+w*.5);c.quadraticCurveTo(q(.4,w-3)[0],q(.4,w-3)[1],q(k,w)[0],q(k,w)[1]);c.stroke()}c.restore();
-  bord(c,Z,s,17,-tour(Z,e),3.6,TC,[[.5,13,9]]);const k=Z[Z.length-1];lambeau(c,s,k[0]+2,k[1]-2,34,11,19,.2,'#33245a','#6a549c')}
+  bord(c,Z,s,17,-tour(Z,e),3.6,TC,[[.5,13,9]]);const k=Z[Z.length-1];lambeau(c,s,k[0]+5,k[1]-6,36,14,19,.2,'#33245a','#4b397b',1)}
 /* le côté du trou, au bout de la manche : vers le coude */
 const tour=(Z,e)=>{const a=Z[0],b=Z[Z.length-1];return -(b[1]-a[1])*e[0]+(b[0]-a[0])*e[1]>0?-1:1};
 /* le coude : une articulation ronde, l'os à peine marqué du côté où le bras plie */
@@ -99,11 +99,10 @@ function coude(c,A){const{S,E,W}=A,a=[E[0]-S[0],E[1]-S[1]],b=[W[0]-E[0],W[1]-E[1
 function avant(c,A){const{E,W,an}=A,q=(k,w)=>[lp(E[0],W[0],k),lp(E[1],W[1],k)+(w||0)*Math.abs(cos(an))],x=sin(an),y=cos(an);coude(c,A);VO.limb(c,[E,q(.24,1.2),q(.52,1),W],[5.6,8.8,6.6,4.1]);c.fillStyle='#4a3a78';c.fill();
   VO.limb(c,[[E[0]+x*2,E[1]-y*2],[q(.5)[0]+x*3.2,q(.5)[1]-y*3.2],[W[0]+x*2,W[1]-y*2]],[1.4,2.2,1.2]);c.fillStyle='rgba(206,184,246,.75)';c.fill();VO.limb(c,[[q(.08)[0]-x*3,q(.08)[1]+y*3],[q(.4)[0]-x*4.6,q(.4)[1]+y*4.6],[q(.95)[0]-x*2.4,q(.95)[1]+y*2.4]],[1.2,2.2,.8]);c.fillStyle='rgba(16,6,36,.4)';c.fill()}
 /* par-dessus la cape : seulement le bout de l'avant-bras, le reste sort de dessous ; mains devant le visage, tout l'avant-bras */
-/* mains devant le visage : l'épaule tombe, le bras s'écarte de l'avant-bras et se lit sous lui */
-const bas=A=>({...A,S:[A.S[0]-16,A.S[1]+19]});
+/* mains devant le visage : le bras part plus bas sous la cape, il s'écarte de l'avant-bras et se lit sous lui ; O : la vraie épaule, d'où tombe la manche */
+const bas=(A,k)=>({...A,S:[A.S[0]+2*k,A.S[1]+31*k],O:A.S,k});
 function avantAp(c,A,P){const{E,W,an}=A;c.save();if(!P.devant){c.save();c.translate(lp(E[0],W[0],.55),lp(E[1],W[1],.55));c.rotate(an);c.beginPath();c.rect(0,-40,200,80);c.restore();c.clip()}
-  else{/* il passe devant la capuche : son ombre s'y pose */const q=(k,w)=>[lp(E[0],W[0],k)+w*.6,lp(E[1],W[1],k)+w];VO.limb(c,[q(.3,5),q(.5,6),q(.8,6),q(1,5)],[2,6,5,3]);c.fillStyle='rgba(6,2,18,.45)';c.fill();
-    /* le bras rejoint le coude : il sort de la manche, sous l'avant-bras */const S=bas(A).S,r=(k,w)=>[lp(S[0],E[0],k),lp(S[1],E[1],k)+w];VO.limb(c,[r(.84,0),r(.92,0),E],[5.6,6,5.8]);c.fillStyle='#3a2c62';c.fill();}
+  else{/* il passe devant la capuche : son ombre s'y pose */const q=(k,w)=>[lp(E[0],W[0],k)+w*.6,lp(E[1],W[1],k)+w];VO.limb(c,[q(.3,5),q(.5,6),q(.8,6),q(1,5)],[2,6,5,3]);c.fillStyle='rgba(6,2,18,.45)';c.fill();}
   avant(c,A);c.restore()}
 /* le côté où le coude plie (1 à -1) : dehors et vers le bas ; main basse, il passe par devant (le bras se raccourcit) et ressort du côté du dehors, jamais dans la robe */
 const plie=(x,y)=>{const w=u(),e=w<0?1:ez(w/.35),k=Math.max(-1,Math.min(1,(-.8*y-.6*x)/.3));return lp(1,k<0?.6*Math.sin(k*1.5708):Math.sin(k*1.5708),e)};
