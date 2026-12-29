@@ -4,6 +4,7 @@ La demo ne contient que le hub, le Tutoriel et les chapitres de KEEP : rien des 
 Le Chapitre II est entier jusqu'a la defaite de l'Ancien ; l'entree de la phase III, coupee court et assombrie, finit sur l'ecran
 « Acheter le jeu » (cut_c2() ci-dessous : quelques remplacements exacts, la source du chapitre ne bouge pas). Lien de la boutique : BOUTIQUE,
 ou LB_DEMO_BOUTIQUE=<adresse>.
+LB_CRAZY=1 en plus : la demo pour CrazyGames (build/out/demo-crazygames/), avec leur SDK et les pubs (build/crazy/pubs.js). Sans lui, rien du SDK n'entre.
 cut() retire des morceaux communs et du hub ce qui appartient aux autres chapitres ; control() echoue si quelque chose s'y glisse.
 Chaque retrait exige de trouver sa cible : une source qui bouge arrete le build au lieu de laisser passer.
 """
@@ -15,7 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 KEEP = (1, 2)        # chapitres de la demo ; du II, la Voix et l'Ancien (la phase III s'arrete a son entree)
 BOUTIQUE = os.environ.get("LB_DEMO_BOUTIQUE", "")   # page ou l'on achete le jeu (bouton dore de l'ecran de fin)
 C2 = "ch2-silent-bells"
-OUT = ROOT / "build/out/demo"
+CRAZY = os.environ.get("LB_CRAZY") == "1"   # demo pour CrazyGames
+OUT = ROOT / ("build/out/demo-crazygames" if CRAZY else "build/out/demo")
+ZIP = "lumenbell-demo-crazygames.zip" if CRAZY else "lumenbell-demo.zip"
+SDK = "https://sdk.crazygames.com/crazygames-sdk-v3.js"
 HUB_STUBS = {"09-hub-septieme.js": "septieme.js", "09-hub-fins.js": "fins.js"}   # build/demo-hub/
 SECRETS = r"umbryn|grand blanc|great white|shark|requin|megalodon|tour centrale|central tower"
 removed = set()      # tout ce que cut() a retire : control() verifie qu'aucune de ces lignes ne reste
@@ -112,6 +116,22 @@ def hub_demo(s):
     return s
 
 
+def pubs(s):
+    """CrazyGames : le module des pubs dans la page, et les cartes de phase et de defaite marquees (o.pub)."""
+    s = _ins(s, "/* ---------- LB.flot : ", (ROOT / "build/crazy/pubs.js").read_text(encoding="utf-8") + "/* ---------- LB.flot : ")
+    if "function showEnd(){" in s and "function qEnd(){" in s:   # Chapitre I
+        s = _ins(s, "LB.card.show(win?o:deathCard(o));if(win&&G.p2)prepare(2);", "if(!win)o.pub='defaite';else if(G.p2)o.pub='phase';LB.card.show(win?o:deathCard(o));if(win&&G.p2)prepare(2);")
+        s = _ins(s, "LB.card.show(win?o:deathCard(o));if(win)prepare(3);", "o.pub=win?'phase':'defaite';LB.card.show(win?o:deathCard(o));if(win)prepare(3);")
+        s = _ins(s, "  LB.card.show(win?o:deathCard(o));\n}\nfunction chargeX", "  if(!win)o.pub='defaite';LB.card.show(win?o:deathCard(o));\n}\nfunction chargeX")
+    if "id:'ch2',old:" in s:
+        s = _ins(s, "go:_('Continue','Continuer'),onGo:id===3?", "pub:id===3?'':'phase',go:_('Continue','Continuer'),onGo:id===3?")
+        s = _ins(s, "const o={defaite:true,eye:DF.eye(),", "const o={pub:'defaite',defaite:true,eye:DF.eye(),")
+        # ecran de fin sur telephone : pas de lien d'achat, seul « Revenir aux tours » reste
+        s = _ins(s, "  E.menu.textContent=_('Back to the towers','Revenir aux tours');",
+                 "  if(LB.coarse){E.go.hidden=true;LB.card.setGo(()=>LB.toHub(2))}\n  E.menu.textContent=_('Back to the towers','Revenir aux tours');")
+    return s
+
+
 def cut(s):
     """Une page assemblee (hub ou chapitre), avant le retrait des commentaires."""
     hub = "const HUB_CH=[" in s
@@ -140,8 +160,11 @@ def cut(s):
     ids = re.search(r"LB\.TUTO_T=\{ids:\[([^\]]*)\]", s).group(1).replace("'", "").split(",")
     s = _drop(s, r"LB\.TUTO_T=\{ids:\[[^\]]*\]", "LB.TUTO_T={ids:[%s]" % ",".join(f"'{i}'" for i in ids if not _out(ch[i])))
     if not hub:
-        return cut_c2(s) if "id:'ch2',old:" in s else s
+        s = cut_c2(s) if "id:'ch2',old:" in s else s
+        return pubs(s) if CRAZY else s
     s = hub_demo(s)
+    if CRAZY:
+        s = pubs(s)
     # hub : tours, leurs elements, et les scenes du Tutoriel qui montrent un autre chapitre
     for n_ in (2, 3, 4, 5, 6, 7):
         if _out(n_):

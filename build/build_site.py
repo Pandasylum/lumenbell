@@ -135,6 +135,10 @@ for f in IMGS:
     files["img/" + f.name] = f.read_bytes()
 if DEMO:
     demo.control(files)
+if DEMO and demo.CRAZY:   # le SDK dans la tete de chaque page, avant le jeu
+    for r in [r for r in files if r.endswith(".html")]:
+        assert files[r].count("</head>") == 1, r
+        files[r] = files[r].replace("</head>", '<script src="%s"></script>\n</head>' % demo.SDK)
 octets = lambda t: t if isinstance(t, bytes) else t.encode("utf-8")
 for rel, text in files.items():
     f = SITE / rel
@@ -154,7 +158,7 @@ for d, _ in CHAPTERS:  # aucun fichier perime dans site/ : un groupe retire ou r
                 sd.rmdir()
 OUT.mkdir(parents=True, exist_ok=True)
 h = hashlib.sha256()
-with zipfile.ZipFile(OUT / ("lumenbell-demo.zip" if DEMO else "lumenbell-site.zip"), "w") as z:
+with zipfile.ZipFile(OUT / (demo.ZIP if DEMO else "lumenbell-site.zip"), "w") as z:
     for rel in sorted(files):
         b = octets(files[rel])
         h.update(rel.encode() + b"\0" + b + b"\0")
