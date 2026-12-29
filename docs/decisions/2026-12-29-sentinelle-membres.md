@@ -1,6 +1,6 @@
 # C4 phase II : la Sentinelle rhabillée (jambes, bras, armure, blessures)
 
-Statut : planche montrée à Kevin le 29 décembre 2026, accord attendu avant la fusion. Dessin seul : aucun temps, geste, PV ni zone touchée changé.
+Statut : validée par Kevin le 29 décembre 2026, 12 h 47 UTC : « Sentinelle OK : juste les mains sur l'épée pendant les mouvement à revoir ». Mains reprises ensuite (dernière règle ci-dessous). Dessin seul : aucun temps, geste, PV ni zone touchée changé.
 Planche : `docs/planches/c4-sentinelle-membres.jpg` (repos dans le jeu, gros plans, estoc, grand coup, blessure 2, mort).
 
 - Ses demandes, 29 décembre : « pas fan de la sentinelle (la position des bras pas imagénique) », « il a vraiment de soucis de mobilité : tema les genoux de B », « Puis B la fissure dégueulasse jamais reprise », « ça a été fait 4 fois et ça recommence 😐 Bon, bah on refait ».
@@ -20,3 +20,4 @@ Planche : `docs/planches/c4-sentinelle-membres.jpg` (repos dans le jeu, gros pla
 - Deux dessins, jamais l'un pour l'autre : `joint`, la rainure entre deux lames de l'armure ; `breche`, la tôle qui a cédé (vide, tranche, lèvres pliées, gel qui en sort).
 - Une fissure se peint dans la pièce qu'elle ouvre. Celle du tibia était peinte sur le buste : elle flottait devant la jambe.
 - La lueur de sa mort passe par les brèches de sa poitrine, plus à côté.
+- Les mains : la fusée est assez longue pour deux poings, celui de devant juste sous la garde, celui du fond au talon (`PRISE`). Chacun garde sa place, seul ou à deux. Le dos de la main suit l'avant-bras (`prend`) ; une main qui a lâché passe derrière la lame, jamais dessus.
