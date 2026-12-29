@@ -7,7 +7,7 @@ const suite=L=>{let v=REPOS;const K=L.map(([t,o,m])=>{v=D.map((n,i)=>o==='repos'
 /* gel : la main monte, le corps se dresse ; elle s'abat, la paume pousse le givre au ras du sol ; à l'impact elle remonte d'un coup et la glace perce */
 const gel=(a0,h,ne)=>{const a=Math.max(a0,ne+.2);return suite([[Math.max(a-.46,ne),'repos'],[a-.07,{hx:-34,hy:-117,fx:-9,fy:-68,pen:.1,nod:.09,av:4,acc:-3},'d'],[a-.02,{hx:-37,hy:-119}],[a+.13,{hx:-55,hy:-43,fx:-3,fy:-74,pen:-.27,nod:-.13,av:-9,acc:13},'a'],[a+.26,{hx:-52,hy:-47,pen:-.23,acc:10}],
   [h-.12,{hx:-60,hy:-50,pen:-.3,nod:-.02,av:-12,acc:12}],[h-.05,{hx:-55,hy:-41,acc:15}],[h+.1,{hx:-47,hy:-112,fx:-12,fy:-66,pen:.05,nod:.1,av:-3,acc:-2},'d'],[h+.26,{hx:-46,hy:-104,pen:0,nod:.04}],[h+.72,'repos']])};
-/* lance : elle pousse sur la paume, il la regarde ; tout le corps s'arme en arrière, puis se jette derrière elle */
+/* lance : elle pousse dans son poing, il la regarde ; tout le corps s'arme en arrière, puis se jette derrière elle */
 const vol=(b,q)=>.34+Math.max(70,Math.abs(b.u-q.ch-VX)+10)/1100;
 const lance=(a0,h,f,ne)=>{const l=h-f,a=Math.max(a0,ne+.24);return suite([[Math.max(a-.35,ne),'repos'],[a+.06,{hx:-42,hy:-86,fx:-11,fy:-66,pen:-.03,nod:.05},'d'],[Math.max(a+.3,l-.42),{hx:-41,hy:-91,pen:0,nod:.07}],[l-.05,{hx:-23,hy:-72,fx:-17,fy:-66,pen:.17,nod:-.02,av:10,acc:9},'d'],[l,{}],[l+.25,{hx:-64,hy:-88,fx:-1,fy:-72,pen:-.27,nod:-.1,av:-15,acc:9},'a'],[l+.4,{hx:-55,hy:-66,pen:-.3,av:-13,acc:12},'d'],[l+.62,{hx:-46,hy:-60,pen:-.2}],[l+1.05,'repos']])};
 /* pages : il ouvre le registre contre lui, inspire, puis le tend à bout de bras ; un long flot le repousse, il tient */
@@ -49,15 +49,15 @@ const G1={
   p[4]-=.05*(b.vit||0);
   if(b.bar)[p,tr]=barre(b,T,p);else if(b.role==='ult'&&F.ult)p=ultime(b,T,p);
   else for(const q of b.c){const r=coup(b,q,T);if(!r||r[1]<=0)continue;p=mele(p,r[0],r[1]);tr=Math.max(tr,r[2]*r[1]);pr=q}
-  const palm=pr?pr.k==='gel'?T<pr.t0||T>pr.th-.03?'up':'down':pr.k==='boule'?'down':'up':'hold';
-  let pose={hn:[p[0]+(tr?tr*Math.sin(T*47+b.i):0),p[1]+(tr?tr*Math.sin(T*39):0)],hf:[p[2],p[3]],palm};
+  const enMain=pr&&pr.k==='lance'&&T>=pr.t0&&T<pr.th-vol(b,pr)+LANCE1.lache,palm=pr?pr.k==='lance'&&T<pr.t0?'hold':pr.k==='gel'?T<pr.t0||T>pr.th-.03?'up':'down':pr.k==='boule'?'down':'up':'hold';
+  let pose={hn:[p[0]+(tr?tr*Math.sin(T*47+b.i):0),p[1]+(tr?tr*Math.sin(T*39):0)],hf:[p[2],p[3]],palm};if(enMain&&b.tc==null)pose.tient=lancePoing(pr,T,(b.sc||1)*b.s*(.94+.06*P1D.S(b.y+b.dy)/P1D.S(VY)),p[4]);
   if(b.tc!=null&&T>=b.tc){const e=T-b.tc,k=S1(e,0,.05);if(e<1.3){const g=contre(e);p=mele(p,g,k*(1-e3(S1(e,1.05,.25))));pose={hn:[p[0],p[1]],hf:[p[2],p[3]],palm:e<.35?'up':'hold'};if(b.gen>0)pose=mixPose(pose,POSE.genou,o.genou)}else if(b.gen>0)pose=mixPose(pose,POSE.genou,o.genou);o.dx=0}
   else if(b.gen>0)pose=mixPose(pose,POSE.genou,o.genou);
   o.pen=p[4];o.nod=p[5];o.av=p[6];o.acc=p[7]+(b.tc!=null?Math.max(0,am(T,b.tc+.88,4,24,7)):0);return pose},
  /* le dernier contre : sa chute part de la pose où l'ultime l'a laissé, jamais d'un saut */
  raccord(b,T,o){const M=S.f.mort,k=M&&M.b===b?1-S1(T,M.t0,.14):0;if(k<=0)return;const p=ultime(b,M.t0-.001,REPOS.slice()),z=o.pose;o.pose={hn:[lerp(z.hn[0],p[0],k),lerp(z.hn[1],p[1],k)],hf:[lerp(z.hf[0],p[2],k),lerp(z.hf[1],p[3],k)],palm:z.palm};o.pen=lerp(o.pen||0,p[4],k);o.nod=lerp(o.nod||0,p[5],k);o.av=p[6]*k;o.acc=p[7]*k},
- /* la lance quitte la main à son départ : elle ne suit plus le bras */
- main(b,q,st,P,T){if(q.k!=='lance')return P;const l=q.th-vol(b,q);if(T<=l)return P;const g=lance(q.t0,q.th,vol(b,q),q.ne==null?-9:q.ne)(l),o={yaw:b.yaw,pen:g[4],av:g[6],acc:g[7],pose:{hn:[g[0],g[1]],hf:[g[2],g[3]],palm:'up'}};return broPts(b,{...st,o})},
+ /* la lance quitte la main quand elle s'ouvre : elle ne suit plus le bras */
+ main(b,q,st,P,T){if(q.k!=='lance')return P;const l=q.th-vol(b,q)+LANCE1.lache;if(T<=l)return P;const g=lance(q.t0,q.th,vol(b,q),q.ne==null?-9:q.ne)(l),o={yaw:b.yaw,pen:g[4],av:g[6],acc:g[7],pose:{hn:[g[0],g[1]],hf:[g[2],g[3]],palm:'up'}};return broPts(b,{...st,o})},
  /* ce que le geste arrache : la neige des épaules, le givre qui saute sous la paume, l'ourlet gelé qui se décolle */
  effets(c,T,ST,out,cam){S.f.br.forEach((b,i)=>{const s=ST[i],k=s.k*s.sc;if(!out[i])return;const ep=(t,w,n)=>G4.paquets(c,s.x-4*k,s.y+b.dy-124*k,T-t,w*k,n+b.i),sol=(t,x,n)=>G4.poudre(c,s.x+x*k,s.y+b.dy+2,T-t,34,18,n+b.i,.8);
   for(const q of b.c){if(q.k==='gel'){const f=Math.max(q.t0,(q.ne||-9)+.2)+.13;sol(f,-62,11);G4.bris(c,s.x-60*k,s.y+b.dy-2,T-f,9,90,211+b.i,.5);ep(f+.02,50,31);ep(q.th+.06,46,32)}
@@ -65,4 +65,4 @@ const G1={
    if(q.k==='boule'){const r=q.th-P1T.roule;sol(r+.1,-20,61);ep(r+.12,58,62)}if(q.k==='mur'){ep(q.t0+.3,54,71);ep(q.t0+.8,58,72);sol(q.t0-.08,-46,73)}}
   if(b.tc!=null){ep(b.tc+.02,60,81);ep(b.tc+.4,46,82);if(!b.bar)sol(b.tc+.86,0,83)}
   if(b.role==='ult'&&S.f.ult)for(const q of S.f.ult.q){ep(q.th-P1T.ult.vol+.12,60,91+q.n);sol(q.th-P1T.ult.vol+.13,-48,95)}})}};
-return G1})();
+return Object.assign(G1,{vol})})();

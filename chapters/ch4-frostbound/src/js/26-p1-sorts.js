@@ -4,11 +4,13 @@
 const T4=K4.T,poly=K4.poly,PG=(u,y,cam)=>P1D.PX(u-cam,y);
 /* avancée du sillon, 0 à 1 : le second gel part d'un coup, le gel gardé court à moitié puis attend */
 function gelU(q,T){return q.echo?Math.pow(cl((T-q.t0)/1.1),1.7):q.hold?.42*es((T-q.t0)/.55)+.58*Math.pow(cl((T-(q.th-.65))/.65),1.8):Math.pow(cl((T-q.t0)/1.2),1.7)}
-/* lance : elle se forme au-dessus de la paume, recule, puis file droit ; s : 0 au départ, 1 à l'impact */
-function lanceGeo(b,q,P,T){const F=[P.hand[0]-q.dir*4,P.hand[1]-17],Hh=[q.ch+VX+q.dir*22,q.hit?VY-84:VY-76],dx=Hh[0]-F[0],dy=Hh[1]-F[1],L=Math.hypot(dx,dy)||1,fl=.34+L/1100,tl=q.th-fl,
-  /* recul d'élan avant le départ (le long de la ligne de vol), puis accélération jusqu'à l'impact */
-  pb=9*es((T-(tl-.3))/.3),B0=[F[0]-dx/L*pb,F[1]-dy/L*pb],s=(T-tl)/fl,k=s<=0?0:s<1?s*s:2*s-1,D=[Hh[0]-B0[0],Hh[1]-B0[1]];
-  return{x:B0[0]+D[0]*k,y:B0[1]+D[1]*k+(s<=0?Math.sin(T*2.3)*1.5*(1-pb/9):0),a:Math.atan2(dy,dx),s,Hh}}
+/* lance : elle pousse dans son poing fermé, à hauteur de poitrine ; il s'arme, se jette, et la lâche en plein geste ; elle file droit. s : 0 quand la main s'ouvre, 1 à l'impact ; prise : du poing à la pointe */
+const LANCE1={prise:64,lache:.16,ech:.96};
+function lanceGeo(b,q,P,T){const Z=P.prise,Hh=[q.ch+VX+q.dir*22,q.hit?VY-84:VY-76],a=Math.atan2(Hh[1]-Z[1],Hh[0]-Z[0]),an=Math.atan2(Math.sin(a)*.5,Math.cos(a)),fl=GE1.vol(b,q)-LANCE1.lache,s=(T-(q.th-fl))/fl;q.an=an;
+  /* elle part déjà lancée par le bras, puis accélère jusqu'à l'impact */
+  const p=LANCE1.prise*LANCE1.ech,B0=[Z[0]+Math.cos(an)*p,Z[1]+Math.sin(an)*p],k=s<=0?0:s<1?.4*s+.6*s*s:1.6*s-.6;return{x:B0[0]+(Hh[0]-B0[0])*k,y:B0[1]+(Hh[1]-B0[1])*k,an,s,Hh}}
+/* la lance dans le poing : c est posé à la prise ; e : l'échelle du Frère, pen : le buste penché ; elle pousse du poing vers les deux bouts */
+const lancePoing=(q,T,e,pen)=>c=>{const g=es((T-q.t0)/.6),s=LANCE1.ech/e*(.12+.88*g);c.rotate((q.an==null?q.dir<0?Math.PI:0:q.an)-pen);G4.dLance(c,LANCE1.prise*s,0,0,1,s)};
 /* feuillets : ils se rangent en colonne, des chevilles à la tête, partent en ligne, puis retombent et restent dans la neige */
 function drawPages(c,b,q,st,P,T,cam,ph){if(q.long)return pagesTour(c,b,q,st,P,T,cam,ph);const lg=q.long||0,N=lg?16:9,sp=lg?lg/N:.028;if(T<q.t0-.3||T>q.th+lg+8)return;const op=es((T-(q.t0-.3))/.45)*(1-es((T-(q.th+lg+.2))/.5));
   if(ph!=='dos')return;
@@ -29,14 +31,14 @@ const drawGel=(c,b,q,st,T,cam,ph)=>{if(T<q.t0||T>q.th+6.5)return;const ya=st.y+b
   if(ph!=='dos')return;
   for(let j=1;j<=n;j++){const uj=j/n,g=es((u-uj+.02)/.09);if(g<=0)continue;const big=j>=n-2,k=big?Math.max(g*sink,.26*g*(1-es((d-5)/1.5))):g*sink;if(k<=.02)continue;big?G4.gPt(c,j+b.i,pts[j][0],pts[j][1]+4,[.8,1.12,.9][j-n+2]*(q.big?1.3:1),k*(1+.12*bell((d-.02)/.12))):G4.gPt(c,j*2+b.i,pts[j][0],pts[j][1]+3,.38+.1*(j%3),k)}
   G4.poudre(c,pts[n][0],pts[n][1],d+.03,44,34,b.i,.7);G4.bris(c,pts[n][0],pts[n][1]-26,d,12,110,300+b.i,.6)};
-/* lance de glace : elle pousse cristal par cristal au-dessus de la paume, recule, file avec un ruban de givre */
+/* lance de glace en vol, avec un ruban de givre ; tenue, c'est la main du Frère qui la dessine (lancePoing) */
 const drawLance=(c,b,q,st,P,T,cam,ph)=>{if(T<q.t0||T>q.th+3.4)return;const g=es((T-q.t0)/.6),G=lanceGeo(b,q,P,T),X=G.x-cam;
   if(q.hit&&G.s>=1){if(ph==='dev'){G4.bris(c,G.Hh[0]-cam,G.Hh[1],T-q.th,22,200,410,.8);LB.matiere.rais(c,G.Hh[0]-cam,G.Hh[1],6,20+60*es((T-q.th)/.12),11,.5,9*(1-cl((T-q.th)/.3)),['#3f96bf','#c9f0f2','#fbfff6'])}return}
   if(ph==='sol'&&G.s>0&&G.s<2.5){c.fillStyle='rgba(8,26,66,.34)';c.beginPath();c.ellipse(X+q.dir*70,VY+6,62,3.6,0,0,TAU);c.fill()}
-  if(ph!=='dos'||G.s>=2.6)return;const an=Math.atan2(Math.sin(G.a)*.5,Math.cos(G.a)),ca=Math.cos(an),sa=Math.sin(an);
+  if(ph!=='dos'||G.s>=2.6)return;const an=G.an,ca=Math.cos(an),sa=Math.sin(an);
   if(G.s>0){const L=60+170*cl(G.s*1.6),x0=X-ca*120,y0=G.y-sa*120;LB.fx.ruban(c,v=>x0-ca*L*(1-v),v=>y0-sa*L*(1-v)+Math.sin(v*9-T*16)*3*(1-v),0,1,1,T,G4.RUB)}
   else{/* éclats de givre qui viennent se souder au fût */const r=rnd(40+b.i),f=(T-q.t0)/.6;if(f<1)for(let k=0;k<7;k++){const a=r()*TAU,d=(26+r()*26)*(1-es(f)),x=X-ca*130*r()*g+Math.cos(a)*d,y=G.y-sa*60*r()*g+Math.sin(a)*d;G4.dEclat(c,x,y,a+T*3,.24*cl(f*4))}}
-  G4.dLance(c,X,G.y,an,g,.96);if(G.s<=0&&g>.9)LB.fx.etoile(c,X,G.y,(7+9*bell((T-(q.th-.75))/.2)),4,T*1.2,'#fbfff6',.3)};
+  if(G.s>0)G4.dLance(c,X,G.y,an,1,LANCE1.ech);if(G.s<=0&&g>.9)LB.fx.etoile(c,X,G.y,(7+9*bell((T-(q.th-.75))/.2)),4,T*1.2,'#fbfff6',.3)};
 /* feuillet : page des archives, raide de gel, cornée ; deux faces, écriture passée, bord de givre */
 const pageShape=(c,x,y,a,fl,s)=>{c.save();c.translate(x,y);c.rotate(a);const k=.3+.7*Math.abs(fl),v=fl<0;c.scale(s*1.12,s*1.12*k);const B=Math.sin(x*.02+a)*2.4;
   c.fillStyle=v?'#7fb0c6':'#cfe3dc';c.beginPath();c.moveTo(-9,-7);c.quadraticCurveTo(0,-7-B,9,-6.4);c.lineTo(9.4,6);c.quadraticCurveTo(0,7-B,-9,7);c.closePath();c.fill();c.fillStyle=v?'#4f86a8':'#9cc3cb';c.beginPath();c.moveTo(-9,2.4);c.quadraticCurveTo(0,3-B,9.2,1);c.lineTo(9.4,6);c.quadraticCurveTo(0,7-B,-9,7);c.closePath();c.fill();
