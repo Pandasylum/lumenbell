@@ -357,4 +357,76 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-28 : C5, la main sur la poignée de Cendre-Argent, bagues de fer forgé → docs/decisions/2026-12-28-c5-prise-cendre-argent.md
 - 2026-12-28 : nom anglais « The Unbound » (C5) → docs/decisions/2026-12-28-textes.md
 - 2026-12-28 : Aelwid visible au Chapitre I (intro, fond du pont, cour) → docs/decisions/2026-12-28-aelwid-c1.md
+- 2026-12-27 · Bruitages des films des C4 et C5 : sons du jeu, discrets sous la musique, coupés si on passe → docs/decisions/2026-12-27-sons-films-c4-c5.md
+- 2026-12-27 · Symboles gravés, taillés, tissés et roues de la Fonderie → docs/decisions/2026-12-27-symboles-graves.md
+- 2026-12-27 · Hauts faits du C7, remplaçants aux C1, C5 et C6 ; rien de loupable → docs/decisions/2026-12-27-succes-c7.md
+- 2026-12-27 · C7 : intro et entrée de la phase I dans le jeu, demi-tour du Veilleur commun → docs/decisions/2026-12-27-c7-intro-code.md
+- 2026-12-27 · Maisons, rue et tour en vrai volume au C5 et au C6, pièces communes → docs/decisions/2026-12-27-maisons-en-volume.md
+- 2026-12-27 · Métal des chaînes → docs/decisions/2026-12-27-metal-des-chaines.md
+- 2026-12-27 · Œil de l’Umbryn, pièce commune LB.oeil → docs/decisions/2026-12-27-umbryn-oeil.md
+- 2026-12-27 · Bruitages de l’intro du C7, discrets sous la musique → docs/decisions/2026-12-27-sons-intro-c7.md
+- 2026-12-27 · Le corps de l’Umbryn au niveau de son œil → docs/decisions/2026-12-27-umbryn-matiere.md
+- 2026-12-27 · Les mains du Veilleur, une seule pièce pour tout le jeu (LB.mains) → docs/decisions/2026-12-27-mains-veilleur.md
+- 2026-12-27 · Mains des autres personnages → docs/decisions/2026-12-27-mains-personnages.md
+- 2026-12-27 · C1 : pont, menu, intro et village taillés pierre par pierre → docs/decisions/2026-12-27-c1-pont-menu-intro.md
+- 2026-12-27 · C1 : Fonderie, fin et fond de la phase III au niveau du pont → docs/decisions/2026-12-27-c1-fonderie.md
+- 2026-12-27 · C2 : salles restantes, un seul dessin par pièce → docs/decisions/2026-12-27-c2-salles.md
+- 2026-12-27 · C7 : bras et mains du Premier, un seul squelette ; temps et portées inchangés → docs/decisions/2026-12-27-c7-bras-du-premier.md
+- 2026-12-27 · C7 : les trois fins dans le jeu, musiques validées → docs/decisions/2026-12-27-c7-fins-code.md
+- 2026-12-27 · Tours, cour, clocher et villages en volume → docs/decisions/2026-12-27-tours-cour-clocher-en-volume.md
+- 2026-12-28 · C3 : salles refaites coin par coin, disposition, sorts et temps inchangés → docs/decisions/2026-12-28-c3-salles.md
+- 2026-12-28 · C4 : salles refaites coin par coin, montagnes communes ; aucun sort, zone ni temps changé → docs/decisions/2026-12-28-c4-salles.md
+- 2026-12-28 · Hub après la fin du C7 : chaque fin vue débloque son Hub, choisi par un bouton du Hub ; remplace « la dernière fin choisie » → docs/decisions/2026-12-28-hub-apres-la-fin.md
+- 2026-12-28 · Hub : langue demandée au premier lancement, puis dans les réglages → docs/decisions/2026-12-28-hub-langue.md
+- 2026-12-28 · Hub, cour du tutoriel, leçons et lune commune : décors repris, rochers et montagnes en pièces communes → docs/decisions/2026-12-28-hub-cour-lune.md
+- 2026-12-28 · Lanternes, chaînes et battants attachés → docs/decisions/2026-12-28-attaches.md
+- 2026-12-28 · Personnages couchés ou portés : de vrais corps étendus (C5, C3) → docs/decisions/2026-12-28-corps-couches.md
+- 2026-12-28 · Roue de réglages retirée du combat sur mobile, réglages par « Menu » → docs/decisions/2026-12-28-roue-combat-mobile.md
+- 2026-12-28 · C5 : chambre et masse ; C6 : œil de la porte → docs/decisions/2026-12-28-c5-chambre-masse-c6-oeil.md
+- 2026-12-28 · C5, fin de la phase III : morceaux pris dans l’armure, visage, sangles et genou de la Désenchaînée → docs/decisions/2026-12-28-c5-fin-desenchainee.md
+- 2026-12-28 · C5 : armure de la Désenchaînée et laiton de L’Argenté → docs/decisions/2026-12-28-c5-desenchainee-argente.md
+- 2026-12-28 · C5 : L’Argenté, cinq défauts repris → docs/decisions/2026-12-28-c5-argente-reprises.md
+- 2026-12-28 · C5 : les salles refaites en volume → docs/decisions/2026-12-28-c5-salles.md
+- 2026-12-28 · C6 : boss repris de près, racine commune des tentacules (LB.racine) → docs/decisions/2026-12-28-c6-boss-valides.md
+- 2026-12-28 · C6 et dernier plan du C5 : décors taillés pierre par pierre par un atelier commun → docs/decisions/2026-12-28-c6-salles.md
+- 2026-12-28 · Une seule lumière pour les chocs, les sons, les rayons, les lames et les ripostes → docs/decisions/2026-12-28-lumiere-commune.md
+- 2026-12-28 · Images de référence : un instant jugé sans compression → docs/decisions/2026-12-28-images-sans-perte.md
+- 2026-12-28 · C7, phase I : contre final et mort du Dragon, modèle des cinq autres géants → docs/decisions/2026-12-28-c7-contre-dragon.md
+- 2026-12-28 · C7, phase I : contres finaux et morts des cinq autres géants → docs/decisions/2026-12-28-c7-contres-finaux.md
+- 2026-12-28 · C7, phase I : six lanternes à la place de la barre du boss → docs/decisions/2026-12-28-c7-lanternes-vie.md
+- 2026-12-28 · C7 : une seule dorure (LB.laiton), symboles, lustres, globe et contours → docs/decisions/2026-12-28-c7-dorure-commune.md
+- 2026-12-28 · C7 : un seul cadre pour les tableaux, pierres serties (LB.joyau) → docs/decisions/2026-12-28-c7-cadre-joyaux.md
+- 2026-12-28 · C4, cour du Hub et menu du C7 : dorures par LB.laiton → docs/decisions/2026-12-28-c4-dorures.md
+- 2026-12-28 · C2 : la Voix, la robe flotte, trois défauts repris → docs/decisions/2026-12-28-c2-voix-robe.md
+- 2026-12-28 · C2 : l’Ancien, ancre enchaînée et pouce aux poings → docs/decisions/2026-12-28-ancien-attache-poings.md
+- 2026-12-28 · C2 : le Phare et la Sans-Fond, défauts repris → docs/decisions/2026-12-28-c2-phare-defauts.md
+- 2026-12-28 · C4 : visage du Scribe, dans l’ombre du capuchon au combat → docs/decisions/2026-12-28-c4-scribe-visage.md
+- 2026-12-28 · C4 : la Sentinelle et les Frères repris de près → docs/decisions/2026-12-28-c4-sentinelle-freres.md
+- 2026-12-28 · C1 : le Colosse, défauts repris, bras lointain inchangé → docs/decisions/2026-12-28-colosse-defauts.md
+- 2026-12-28 · C3 : les Égarés et le Chef, sept défauts repris → docs/decisions/2026-12-28-c3-egares-chef.md
+- 2026-12-28 · C3 : la Souche reprise de près → docs/decisions/2026-12-28-c3-souche.md
+- 2026-12-28 · C3 : le Cerf repris de près, avec sa queue → docs/decisions/2026-12-28-c3-cerf-de-pres.md
+- 2026-12-28 · Une seule poussière et un seul débris de pierre → docs/decisions/2026-12-28-poussiere-debris.md
+- 2026-12-28 · C7, « Prendre la place du Premier » : lanterne blanche et bâton rendu → docs/decisions/2026-12-28-c7-baton-rendu.md
+- 2026-12-28 · Bâton et tenue du Veilleur : l’or fait partie de l’objet → docs/decisions/2026-12-28-baton-tenue-veilleur.md
+- 2026-12-28 · Parfaits gardés : petites lueurs autour de la lanterne → docs/decisions/2026-12-28-lueurs-parfait.md
+- 2026-12-28 · Veilleur ou Veilleuse au choix, textes accordés, cape et tresse souples → docs/decisions/2026-12-28-la-veilleuse.md
+- 2026-12-28 · C4 : une seule neige posée (LB.matiere.enneige) → docs/decisions/2026-12-28-c4-neige.md
+- 2026-12-28 · Un seul signe des Veilleurs (LB.signe) ; la porte du C6 et la clé de voûte du C4 gardent l’ancien → docs/decisions/2026-12-28-signe-des-veilleurs.md
+- 2026-12-28 · C1 : scènes reprises → docs/decisions/2026-12-28-c1-scenes.md
+- 2026-12-28 · C2 : scènes reprises → docs/decisions/2026-12-28-c2-scenes.md
+- 2026-12-28 · C3 : scènes reprises → docs/decisions/2026-12-28-c3-scenes.md
+- 2026-12-28 · C4 : scènes reprises → docs/decisions/2026-12-28-c4-scenes.md
+- 2026-12-28 · C5 : scènes reprises, contour fondu sur tous les contres → docs/decisions/2026-12-28-c5-scenes.md
+- 2026-12-28 · C6 : scènes reprises → docs/decisions/2026-12-28-c6-scenes.md
+- 2026-12-28 · C7 : scènes reprises → docs/decisions/2026-12-28-c7-scenes.md
+- 2026-12-28 · Éclat commun des chocs → docs/decisions/2026-12-28-eclat-des-chocs.md
+- 2026-12-28 · Un seul bronze pour les cloches, cloche du Clocher au centre de sa charpente → docs/decisions/2026-12-28-bronze-commun.md
+- 2026-12-28 · Corrections du contrôle 2 → docs/decisions/2026-12-28-controle-2-corrections.md
 - 2026-12-29 : C2 et C4, grosses chaînes forgées dans la matière de leur porteur ; une pièce validée ne se retouche pas sans Kevin → docs/decisions/2026-12-29-chaines-epaisses.md
+- 2026-12-29 : nouveau cri de douleur du Colosse → docs/decisions/2026-12-29-c1-cri-douleur.md
+- 2026-12-29 : C7, montée, la chaîne commune remplace les anciennes → docs/decisions/2026-12-29-c7-chaines-montee.md
+- 2026-12-29 : C7, une seule copie de chaque morceau de dessin répété → docs/decisions/2026-12-29-c7-pieces-uniques.md
+- 2026-12-29 : bouton Crédits dans les réglages du Hub, signature et merci sous « Fin » → docs/decisions/2026-12-29-credits.md
+- 2026-12-29 : cinq hauts faits de plus, 120 en tout → docs/decisions/2026-12-29-succes-cinq.md
+- 2026-12-29 : cour, le premier « Bloquer » attend l'appui → docs/decisions/2026-12-29-cour-lecon.md

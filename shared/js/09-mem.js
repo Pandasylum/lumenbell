@@ -38,10 +38,10 @@ LB.mem=(()=>{
   const sen=document.createElement('canvas');sen.width=sen.height=8;
   const senFill=()=>{const x=sen.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,8,8)};senFill();
   const rd=document.createElement('canvas');rd.width=rd.height=1;const rdx=rd.getContext('2d',{willReadFrequently:true});
-  let nLost=0,back=0,cached=[];const hooks=[];
+  let nLost=0,back=0,cached=[],gen=0;const hooks=[];
   /* calque de LB.cacheLayer : la recette (redraw) vit sur le calque, la liste ne le retient pas */
   function keep(c,redraw){if(typeof WeakRef!=='function')return;c.__re=redraw;if(cached.length>=512)cached=cached.filter(r=>{const e=r.deref();return e&&e.width});cached.push(new WeakRef(c))}
-  function repair(){senFill();sets.forEach(s=>{if(s.built)free(s)});if(LB.da)LB.da.free();
+  function repair(){gen++;senFill();sets.forEach(s=>{if(s.built)free(s)});if(LB.da)LB.da.free();
     const l=cached;cached=[];for(const r of l){const c=r.deref();if(!c||!c.width||!c.height)continue;cached.push(r);c.width=c.width;try{c.__re(c)}catch(e){LB.journal.note(e)}}
     for(const f of hooks)try{f()}catch(e){LB.journal.note(e)}}
   function lost(){const t=performance.now();if(t-lastLost<3000)return false;lastLost=t;
@@ -53,7 +53,7 @@ LB.mem=(()=>{
   function probe(){rdx.clearRect(0,0,1,1);rdx.drawImage(sen,0,0,1,1);return rdx.getImageData(0,0,1,1).data[3]>200||lost()}
   watch(sen);setInterval(()=>{if(!document.hidden)probe()},2000);
   return{
-    watch,keep,lost,probe,onLost(f){hooks.push(f)},
+    watch,keep,lost,probe,onLost(f){hooks.push(f)},get gen(){return gen},   /* gen : change à chaque réparation, avant tout repeint ; un cache par clé la compare */
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),legue:new Set(o.legue||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!sert(s)){s.last=performance.now();arm(s)}},
     enter(screen){if(screen===scr)return;scr=screen;suit=null;sets.forEach(s=>{if(!s.built||s.uses.has(screen))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},

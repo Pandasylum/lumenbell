@@ -649,7 +649,7 @@ const crocs=C7C.crocs(T),
 const trouO=(w,N)=>{const trou=new Path2D();oBord(-1,w,0,N).forEach((p,i)=>i?trou.lineTo(...p):trou.moveTo(...p));oBord(1,w,0,N).reverse().forEach(p=>trou.lineTo(...p));trou.closePath();return trou};
 const paupieres=C7C.paupieres(HO,T,croc,ligne,lp,oBord,oP,oX,oY,poly,trouO);
 const PO_={k:null,e:null},
- posePaup=(c,ou)=>{const q=Math.round(ou*50)/50,z=Math.min(LB.dpr||1,2)*1.7,k=q+'/'+z,e=PO_.e||(PO_.e=toile_());if(PO_.k!==k||!e.width){e.width=Math.ceil(116*z);e.height=Math.ceil(144*z);const g=e.getContext('2d');g.setTransform(z,0,0,z,58*z,72*z);paupieres(g,q);PO_.k=k}c.drawImage(vu_(e),-58,-72,116,144)};
+ posePaup=(c,ou)=>{const q=Math.round(ou*50)/50,z=Math.min(LB.dpr||1,2)*1.7,k=q+'/'+z+'/'+LB.mem.gen,e=PO_.e||(PO_.e=toile_());if(PO_.k!==k||!e.width){e.width=Math.ceil(116*z);e.height=Math.ceil(144*z);const g=e.getContext('2d');g.setTransform(z,0,0,z,58*z,72*z);paupieres(g,q);PO_.k=k}c.drawImage(vu_(e),-58,-72,116,144)};
 const eclipse=C7C.eclipse(Q,TAU,pose,posePaup,trouO);
 const petit=C7C.petit(Q,T,TAU,ligne,pose);
 const YT=[[-92,-250,1.25,.5],[-70,-288,1,.2],[-66,-222,.8,.6],[56,-302,1,-.2],[92,-264,1.3,-.5],[52,-236,.8,-.5],[-62,-118,.8,1],[60,-104,.85,-1],[22,-330,.95,-.1]],

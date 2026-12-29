@@ -11,7 +11,7 @@ const BR=['#1b0e19','#391c28','#673131','#9b4d3a','#cf835a','#f8cda2'],BL=['#140
 const VG=['#234f4c','#3f8175','#79bfa9'],FROID='#a6e6d2',ENCRE='#160a16';
 const LUM=[-.74,-.67];
 /* ---- cuisson des pièces ---- */
-const SPR={m:new Map(),k:1.6};
+const SPR={m:new Map(),k:1.6};LB.mem.onLost(()=>SPR.m.clear());
 const lg=D.lg;
 function crop(e,x,bx,by,K){const W=e.width,H=e.height,d=new Uint32Array(x.getImageData(0,0,W,H).data.buffer);let x0=W,y0=H,x1=-1,y1=-1;
   for(let y=0;y<H;y++){const r=y*W;let a=-1,b=-1;for(let i=0;i<W;i++)if(d[r+i]>>>24){a=i;break}if(a<0)continue;for(let i=W-1;i>=a;i--)if(d[r+i]>>>24){b=i;break}
