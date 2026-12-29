@@ -1,6 +1,6 @@
 # Voix du C2 : vraies déchirures, vrai bras, et la femme dans l'eau (29 déc. 2026)
 
-État : femme dans l'eau acceptée par Kevin (« attache les tresses, mais ouii »), retouches ci-dessous faites, à revoir sur image.
+État : accepté par Kevin. La femme dans l'eau : « attache les tresses, mais ouii ». Puis, l'image retouchée et la planche des bras et de la robe lui étant montrées avec la question « C'est bon pour toi ? » : « non non, c'est bon si c'est le bon reflet » (il répond aussi par là au miroir de l'entrée, laissé tel quel). Il n'a rien dit de précis sur les bras ni la robe : la Direction lit cet accord comme valant pour toute la Voix. Images de référence reprises : `p1-fin`, elles seules.
 
 - « toujours une vraie déchirure » : robe, capuche et manche ont un bord, une épaisseur, une ombre et un dessous. Le bras nu sort de sous la cape, avec sa manche et son coude, mains sur le visage comprises.
 - « le reflet dans l'eau devrait la représenter elle adulte (voir la petite fille dans du tuto) » : à l'entrée et à la défaite, l'eau montrait le Veilleur du joueur teinté en bleu. Elle montre maintenant la petite fille du rempart devenue femme : même violet, même capuche dont la pointe retombe, mêmes tresses à ruban, mêmes yeux. Elle a sa lanterne de Veilleuse, flamme turquoise et faible : basse dans sa main à l'entrée, posée près d'elle à la mort. Aucun texte, `docs/LORE.md` pas touché.
