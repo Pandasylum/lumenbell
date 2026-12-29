@@ -7922,7 +7922,7 @@ const epee=()=>LB.cacheLayer(SW.w,SW.h,c=>{c.translate(SW.ox,SW.oy);const A=(v,a
   poly(c,[[-89,-5.6],[11,-5.6],[11,5.6],[-89,5.6]],T('bois',.34));for(let x=-89;x<8;x+=6){brise(c,[[x,-5],[x+4,5]],T('bois',.06),1.6);brise(c,[[x,-5],[x+2.2,0]],T('bois',.8),1.5)}
   plaque(c,'M-1 -10L3 -26L10 -36L30 -39L20 -30L15 -20L16 0L15 20L20 30L30 39L10 36L3 26L-1 10Z',[-1,-39,31,78],.5,{w:3});plaque(c,'M-3 -11L12 -13L24 0L12 13L-3 11Z',[-3,-13,27,26],.56,{w:3});clous(c,[[6,0]],.44,2.6);clous(c,[[9,-26],[9,26]],.4,1.8);
   c.save();c.translate(-98,0);c.rotate(-Math.PI/2);pommeau(c);c.restore()},{k:kB()});
-const GL_={estoc:[96,268,.8,3],taille:[52,272,1,7],grand:[44,286,1.35,11]},GC=[330,96,10,48];
+const GL_={estoc:[96,268,.8,3],taille:[52,268,1,7],grand:[44,268,1.35,11]},GC=[330,96,10,48];
 const gaine=(x0,X,z,g)=>LB.cacheLayer(GC[0],GC[1],c=>{c.translate(GC[2],GC[3]);const h=(i,k)=>{const x=Math.sin(i*127.1+(k+g)*311.7)*43758.5453;return x-Math.floor(x)},I=(v,a)=>T('glace',cl(v),a),xs=196,larg=x=>{const e=z*(.8+4.6*Math.pow(cl((x-x0)/(xs-x0)),1.2)),W=u=>lameL(u)+e;return x<xs?W(x):W(xs)*Math.pow(1-(x-xs)/(X-xs),.82)};
   const bord=s=>{const O=[[x0-6,s*(lameL(x0)-1)]];let x=x0+8+14*h(1,s+2);for(let i=2;x<X-34;i++){const p=cl((x-x0)/90),l=(16+30*h(i,s+3))*(.7+.5*p),d=(.5+4.2*h(i,s+5)*h(i,s+6))*z*(.35+.65*p);O.push([x,s*(larg(x)-.4*d)],[x+l*.86,s*(larg(x+l*.86)+d)],[x+l,s*(larg(x+l)-.2*d)]);x+=l+9+24*h(i,s+7)}O.push([X-24,s*larg(X-24)]);return O},H=bord(-1),B_=bord(1),dans=(P,f)=>{c.save();c.beginPath();P.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.clip();f();c.restore()},R=H.concat([[X,0]],B_.slice().reverse());
   poly(c,R,I(.4));dans(R,()=>{
@@ -8056,12 +8056,12 @@ const GE2=(()=>{const S1=avancee,am=secousse,PEL=[-10,-160],HA=[-44,-158],HB=[22
 const V=(p,r,X,Y,o)=>({...PO[p],r,X,Y,...o}),B={rest:V('rest',0,0,1),
  thW:V('thW',-.06,-12,18,{H:[30,-134],A:2.8,c:-.03}),thC:V('thW',-.03,-6,22,{H:[36,-132],A:2.82,c:-.05}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
  lowB:V('lowB',.11,20,17,{H:[30,-140],A:2.98,c:-.16}),lowC:V('lowB',.15,25,23,{H:[42,-138],A:3.04,c:-.18}),low:V('low',-.2,-34,27,{H:[-76,-98],A:2.75,c:.05}),
- over:V('over',.06,12,16,{H:[95,-251],A:-.72,c:-.1,p:.62}),overC:V('over',.08,10,30,{H:[99,-246],A:-.68,c:-.14,p:.6}),slam:V('slam',-.24,-38,25,{H:[-92,-190],A:2.71,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
+ over:V('over',.05,8,14,{H:[78,-244],A:-.33,c:-.1}),overC:V('over',.06,5,25,{H:[82,-238],A:-.27,c:-.13}),slam:V('slam',-.24,-38,25,{H:[-92,-190],A:2.71,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
  pese:V('pese',-.17,-32,14,{H:[-82,-178],A:2.71,c:.06}),pese2:V('pese2',-.27,-42,28,{H:[-100,-194],A:2.71,c:.12}),cede:V('cede',.1,12,7,{H:[-40,-184],A:2.42,c:.16,M:[122,-206],g:1}),retombe:V('retombe',-.15,-26,21,{H:[-84,-148],A:2.63,c:.04}),
  lift:V('lift',.05,8,0,{H:[-24,-196],c:.06}),liftC:V('lift',.08,11,0,{H:[-22,-203],c:.08}),stab:V('stab',-.13,-14,24,{c:.05}),
  aim:V('aim',-.04,-16,6,{H:[-14,-158],A:2.5}),aimE:V('aim',-.13,-30,12,{H:[-22,-150],A:2.54,c:.02}),salute:V('salute',.04,3,2,{H:[-30,-184]}),press:V('salute',-.09,-20,9,{H:[-44,-196],c:.04}),
  cmdW:V('salute',.12,18,7,{H:[6,-200],A:-1.02,c:-.06,M:[132,-196],g:1}),cmd:V('cmd',-.13,-34,12,{H:[-176,-206],A:-2.36,c:.05,M:[104,-176],g:1})};
-const mel=(a,b,u,dir)=>{const o={H:[lp(a.H[0],b.H[0],u),lp(a.H[1],b.H[1],u)],A:lerpA(a.A,b.A,u,dir)};for(const k of ['c','r','X','Y'])o[k]=lp(a[k],b[k],u);if(a.p||b.p)o.p=lp(a.p||1,b.p||1,u); for(const [m,k] of [['L','f'],['M','g']]){const f=lp(a[k]||0,b[k]||0,u),p=a[m]||b[m],q=b[m]||a[m];if(f>0){o[k]=f;o[m]=[lp(p[0],q[0],u),lp(p[1],q[1],u)]}}return o};
+const mel=(a,b,u,dir)=>{const o={H:[lp(a.H[0],b.H[0],u),lp(a.H[1],b.H[1],u)],A:lerpA(a.A,b.A,u,dir)};for(const k of ['c','r','X','Y'])o[k]=lp(a[k],b[k],u); for(const [m,k] of [['L','f'],['M','g']]){const f=lp(a[k]||0,b[k]||0,u),p=a[m]||b[m],q=b[m]||a[m];if(f>0){o[k]=f;o[m]=[lp(p[0],q[0],u),lp(p[1],q[1],u)]}}return o};
 function cles(s,de){const L=[[s.d0||0,de||B.rest]],der=()=>L[L.length-1],add=(t,p,m,dir)=>{if(t>der()[0]+1e-4)L.push([t,typeof p==='string'?B[p]:p,m,dir])},tient=t=>add(t,der()[1]);
   if(s.k==='entree')return L;   
   if(s.k==='rage1')add((s.d0||0)+.45,mel(B.rest,B.stab,.35)),add((s.d0||0)+1.2,'salute','d');else if(s.b[0]&&s.b[0].t-P2S[s.b[0].k].arme>.8)add(.8,'rest');
@@ -8122,7 +8122,7 @@ function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=
   P1D.scelle(c,[-150,2]);platine2(c,RB([-62,-170]));P1D.entrave(c,[-150,-9],RB([-62,-170]),14);
   const ep=cou(-1,SHN,Hn,0,fN);
   if(froid)sillages(c);
-  const lf=(st.g||0)>.06,ln=(st.f||0)>.06,pf=()=>(st.g||0)>.12?ouverte(c,Q.loin,1,poignet(el,Hf,serre(el,Hf,fF)),el,st.g<.4):poing(c,Q.loin,Hf,serre(el,Hf,fF),el),pn=()=>(st.f||0)>.12?ouverte(c,Q.pres,0,poignet(ep,Hn,serre(ep,Hn,fN)),ep,st.f<.4):poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep); if(lf)pf();if(ln)pn();c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A); if(st.p&&st.p<1){for(const l of [0,1]){c.save();c.beginPath();c.rect(l?16:-130,-60,l?420:146.500,120);c.clip();if(l){c.translate(16*(1-st.p),0);c.scale(st.p,1)}poseEpee(c,A);c.restore()}c.translate(16*(1-st.p),0);c.scale(st.p,1)}else poseEpee(c,A);if(st.gl)glaceLame(c,A,...st.gl);c.restore(); if(fN>.5&&Math.abs(ca)>.75)el.av(); if(!ln&&(ep[0]-Hn[0])*ca+(ep[1]-Hn[1])*sa>18)ep.av();if(!lf)pf();if(!ln)pn();
+  const lf=(st.g||0)>.06,ln=(st.f||0)>.06,pf=()=>(st.g||0)>.12?ouverte(c,Q.loin,1,poignet(el,Hf,serre(el,Hf,fF)),el,st.g<.4):poing(c,Q.loin,Hf,serre(el,Hf,fF),el),pn=()=>(st.f||0)>.12?ouverte(c,Q.pres,0,poignet(ep,Hn,serre(ep,Hn,fN)),ep,st.f<.4):poing(c,Q.pres,Hn,serre(ep,Hn,fN),ep); if(lf)pf();if(ln)pn();c.save();c.beginPath();c.rect(-600,-700,1200,697);c.clip();c.translate(H[0],H[1]);c.rotate(A); poseEpee(c,A);if(st.gl)glaceLame(c,A,...st.gl);c.restore(); if(fN>.5&&Math.abs(ca)>.75)el.av(); if(!ln&&(ep[0]-Hn[0])*ca+(ep[1]-Hn[1])*sa>18)ep.av();if(!lf)pf();if(!ln)pn();
   calque(c,bl>1?'gel2':'gel');
   if(sa>.2){const k=(-3-H[1])/sa;if(k>0&&k<SW_L){c.save();c.translate(H[0]+ca*k,0);calque(c,'tas');c.restore()}}
   c.restore()}
@@ -8257,7 +8257,7 @@ function eclats(c,x,y,u,o){const vie=(o.vie||.8)*1.1,a0=o.a0==null?-Math.PI:o.a0
   if(n>5)LB.matiere.bouffee(c,'glacee',x,y+4,u,v*.34,v*.22,(o.seed||3)%80,{dur:vie*.8,v:.78,g:26,a:.8})}
 function choc(c,d,p){if(d<0||d>.3)return;const v=d/.3;LB.matiere.rais(c,p[0],p[1],4+24*v,18+46*Math.sqrt(v),11,.4,8*(1-v),FROID3);FX.etoile(c,p[0],p[1],20*(1-v),6,.2,'#fbfff6',.34)}
 function gelLame(st,s,t){for(const b of s.b){const d=b.t-t;if(d<0)continue;if(b.k==='estoc'||b.k==='leurre'&&s.part===1)st.gl=[es(S01(-d,-.8,.6)),'estoc'];if(b.k==='taille')st.gl=[es(S01(-d,-1-(b.long||0),.6)),b.big?'grand':'taille'];if(st.gl&&st.gl[0]>0)return}}
-function pointeLame(c,st){if(st.gl&&st.gl[1]==='estoc'&&st.gl[0]>.9)FX.etoile(c,SX+st.H[0]+Math.cos(st.A)*266*(st.p||1),GY+st.H[1]+Math.sin(st.A)*266*(st.p||1),12,4,gt*2,'#fbfff6',.3)}
+function pointeLame(c,st){if(st.gl&&st.gl[1]==='estoc'&&st.gl[0]>.9)FX.etoile(c,SX+st.H[0]+Math.cos(st.A)*266,GY+st.H[1]+Math.sin(st.A)*266,12,4,gt*2,'#fbfff6',.3)}
 const L_=P2G.lame,bout=s=>{const a=Math.PI+.56-1.12*s;return[SX+410*Math.cos(a),GY+2+66*Math.sin(a)]},arc=(a,b,n)=>Array.from({length:n+1},(x,i)=>bout(lp(a,b,i/n)));   
 const filet=(c,P,al)=>{const g=c.globalAlpha;if(al!=null)c.globalAlpha=al;fillP(c,PP(P),NU);c.globalAlpha=g};   
 function ombreLame(c,p,a){if(p<=0||a<=0)return;const x0=560,x1=lp(500,258,ez(p)),y1=lp(410,418,p),g=c.globalAlpha,P=[[x0+56,403],[x0+6,404],[x0+3,394],[x0-7,394],[x0-9,403],[lp(x0,x1,.6),lp(403,y1-6,.6)],[x1+22,y1-7],[x1-10,y1+1],[x1+22,y1+7],[lp(x0,x1,.6),lp(412,y1+6,.6)],[x0-11,412],[x0-11,422],[x0-1,422],[x0+4,411],[x0+56,411]];
