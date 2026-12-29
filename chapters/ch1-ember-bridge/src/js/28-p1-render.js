@@ -585,14 +585,14 @@ const BREACH=(()=>{
   function draw(q){
     const k=es(clamp01(q/.22)),hw=HW*k,tt=G.time;
     /* 1. fissures sur le tablier, du point de frappe vers l'extérieur : pleines, effilées, un filet de braise au fond */
-    const cg=es(clamp01(q/.18));ctx.save();ctx.translate(HOLE_X,DECK+3);
+    const cg=es(clamp01(q/.18));ctx.save();ctx.beginPath();ctx.rect(LB.ailes.XL,BRD.outils.FY+4,LB.ailes.XR-LB.ailes.XL,H);ctx.clip();/* rien ne fend le ciel : les fissures s'arrêtent au pied du parapet */ctx.translate(HOLE_X,DECK+3);
     CR.forEach(P=>{LB.fx.brisure(ctx,P,cg,3.4,'#1c1026',1);LB.fx.brisure(ctx,P,cg*.8,1.1,'#ffa85a',1)});ctx.restore();
     /* éclair de braise au point de frappe : onde au ras des dalles, gerbe */
     if(q<.3){const u=q/.3,rr=60+240*es(u);LB.fx.onde(ctx,HOLE_X,DECK+2,rr,rr*.13,Math.max(.01,u),16,EO);ctx.save();ctx.globalAlpha=1-u;LB.matiere.rais(ctx,HOLE_X,DECK-4,6,60+150*es(u),12,.2,13*(1-u),EL);ctx.restore()}
     if(hw<2)return;
     /* 2. le fond lointain remplace le parapet et le tablier arrachés ; 3. le puits par-dessus */
-    const F=pFar(),sk=LB.ailes.k(F),BH=80,pz=cuire();
-    ctx.save();trou(ctx,y=>ouvre(q,y),HOLE_X,DECK);ctx.clip();ctx.drawImage(F,(HOLE_X-hw)*sk,(DECK-BH)*sk,2*hw*sk,BH*sk,HOLE_X-hw,DECK-BH,2*hw,BH);if(k<1)ctx.drawImage(pz,HOLE_X-(HW+MX)*k,DECK-HT,2*(HW+MX)*k,H-DECK+HT);ctx.restore();
+    const pz=cuire();
+    ctx.save();trou(ctx,y=>ouvre(q,y),HOLE_X,DECK);ctx.clip();ctx.save();ctx.beginPath();ctx.rect(HOLE_X-hw-40,DECK-HT,2*hw+80,HT);ctx.clip();ctx.drawImage(pFar(),0,0,W,H);BRD.sky(reduce?0:G.time);BRD.mist(reduce?0:(G.time*.012)%1);ctx.restore();/* le même ciel et la même brume qu'autour */if(k<1)ctx.drawImage(pz,HOLE_X-(HW+MX)*k,DECK-HT,2*(HW+MX)*k,H-DECK+HT);ctx.restore();
     if(k>=1)ctx.drawImage(pz,HOLE_X-(HW+MX),DECK-HT,2*(HW+MX),H-DECK+HT);
     ctx.save();ctx.beginPath();ctx.rect(HOLE_X-hw-60,0,2*hw+120,H);ctx.clip();
     /* 4. le feu du fond respire : sa lumière monte et s'éteint avant les bords */
