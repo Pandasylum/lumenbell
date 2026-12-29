@@ -223,6 +223,10 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
 const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
 function chaine(c,a,b,sag,giv){const P=[];for(let i=0;i<=32;i++){const u=i/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
   fer4().fil(c,P,6.6,.8,{reflet:giv>.05?T('neige',.9,.3+.6*giv):null})}
+/* les chaînes de la Sentinelle : le fer sombre et bleu de sa salle, plus éteint au loin (loin : celle qui passe derrière ses jambes), une lueur de neige à peine posée dessous (Kevin, 29 déc. 2026 : « on a régressé ?? ») */
+const ENT={s:6.2,v:[.62,.5],fer:['#1f3a5a','#86b2ca'],lueur:[.34,.2]};
+function entrave(c,a,b,sag,loin){const P=[],i=loin?1:0;for(let j=0;j<=32;j++){const u=j/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
+  LB.chaine.de(...ENT.fer).fil(c,P,ENT.s,ENT.v[i],{reflet:T('neige',.4,ENT.lueur[i])})}
 /* ce qui la retient : au sol, un œillet de fer scellé dans la dalle ; au harnois, une platine rivée et son anneau */
 function scelle(c,p){const K=fer4(),a=new Path2D();K.couche(c,p[0],p[1]+2,6.4,.5);a.ellipse(p[0],p[1]-8,5.6,7.6,0,0,TAU);K.fer(c,a,3.2,.6,0,1)}
 const platine=(c,p)=>fer4().attache(c,p[0],p[1],6.4,.62);
@@ -243,4 +247,4 @@ function decor(c,t,cam,ds,lan,END,ciel){fond(c,t,cam,{ciel,voute:ds.voute});cons
 function avant(c,t,cam){const every=560,o=cam*1.72;for(let k=Math.floor((o-E-220)/every);k<=Math.ceil((o+960+E)/every);k++){const x=k*every-o+HS(k,3)*90,i=k&1,y=462+HS(k,5)*14;const x2=(k+1)*every-o+HS(k+1,3)*90,y2=462+HS(k+1,5)*14;
     c.save();c.transform(1,(y2-y)/(x2-x-86),0,1,x+100,y+28);const l=x2-x-86;c.drawImage(Q.chn,-l*.008,0,l*1.017,64*(1+Math.sin(t*.8+k)*.03));c.restore();
     c.drawImage(Q.blocs[i],x-12,y,150,96)}}
-return{SEUIL,prepare,decor,fond,dalles,avant,garde,chaine,scelle,platine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
+return{SEUIL,prepare,decor,fond,dalles,avant,garde,chaine,entrave,scelle,platine,banniere,ciel,PX,S,LU,VP,YA,YF,SA,SF,HS,E,Q,RG,TL,PAL}})();
