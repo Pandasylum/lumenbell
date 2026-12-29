@@ -211,21 +211,22 @@ function dessVeilleur(c,t,p,X){if(p.jeu)return dessHeros(c,t,p,X);for(const b of
   const w=LB.drawWatcher(c,HX,HY,v.pose,t,Object.assign({id:'p1',lanternCol:LB.BRAND.lantern,k:v.k},v.o));if(w&&w.lx!=null)X.L=[w.lx,w.ly];
   if(v.bl>0){c.save();c.globalAlpha*=v.ba;LB.drawBlock(c,HX,HY,v.bl,.9);c.restore()}if(v.dome>0)LB.drawDome(c,HX,HY,{a:v.dome,t});return v}
 /* le dormeur, cuit : il respire par la forme. Deux recettes : entier (bras lointain sous la dune), ou en trois couches pour que son bras vive depuis SON épaule, sous l'épaulière.
-   B pose du bras : hx, hy poignet ; am main ; s côté du coude ; sx, sy épaule qui roule ; f poing ; e doigts ; av 1 quand l'avant-bras passe devant la dune */
-const EP=[746,318],LB1=104,LB2=118;
+   B pose du bras : hx, hy poignet ; am main ; s côté du coude ; sx, sy épaule qui roule ; f poing ; e doigts ; av 1 quand l'avant-bras passe devant la dune (entre 0 et 1 : il change de plan en fondu, main dégagée de la crête).
+   Le haut du bras reste sous l'épaulière, le coude toujours au-dessus de la ligne épaule-main (s 1) : du début à la fin, on voit le bras entier */
+const EP=[722,300],LB1=122,LB2=118;
 const bras3=(B,t)=>{const S=[EP[0]+(B.sx||0),EP[1]+(B.sy||0)],H=[B.hx,B.hy+Math.sin(t*1.2-.5)*2],dx=H[0]-S[0],dy=H[1]-S[1],d=Math.min(LB1+LB2-1,Math.hypot(dx,dy)),l=Math.hypot(dx,dy)||1,u=[dx/l,dy/l],k=(LB1*LB1-LB2*LB2+d*d)/(2*d),h=Math.sqrt(Math.max(0,LB1*LB1-k*k))*B.s;return{S,H:[S[0]+u[0]*d,S[1]+u[1]*d],E:[S[0]+u[0]*k-u[1]*h,S[1]+u[1]*k+u[0]*h]}};
 const avantBrasGeant=(c,B,t)=>{const {S,E,H}=bras3(B,t),A=Math.atan2(H[1]-E[1],H[0]-E[0]);
   DZ.mainLibre(c,H[0]+Math.cos(A)*8,H[1]+Math.sin(A)*8,B.am,-1,.54,{f:B.f,e:B.e,t});DZ.poignet(c,H[0],H[1],Math.atan2(Math.sin(A)+Math.sin(B.am),Math.cos(A)+Math.cos(B.am)),.5);DZ.avantBras(c,S,E,H,.48,0,0,1);
   /* un bout de chaîne pend encore au bracelet */const w=Math.sin(t*1.7)*5,q=[lp(E[0],H[0],.74)+1,lp(E[1],H[1],.74)+5];K5.oeillet(c,q[0],q[1],6,.46);DZ.maillons(c,[q,[q[0]+1,q[1]+18],[q[0]+w*.5,q[1]+36],[q[0]+w,q[1]+54]],8,.46)};
-const BAS={hx:690,hy:480,am:4.51,s:-1,sx:0,sy:0,f:.6,e:.3,av:0};
+const BAS={hx:712,hy:526,am:1.6,s:1,sx:0,sy:0,f:.6,e:.3,av:0};
 /* t0 et t1 : entier, yeux fermés puis ouverts ; a l'arrière, e l'épaulière lointaine, h0 et h1 le devant */
 const DORX=()=>[S1.GP[0]+18,S1.GP[1]+146],DOR=(()=>{const cuit=f=>()=>{const L=LB.cacheLayer(660,400,x=>{x.translate(-480,8);x.beginPath();x.rect(480,-8,660,400);x.clip();f((tri,oeil)=>DZ.draw(x,...DORX(),3.4,{s:.86,dort:1,oeil,tri}),x)},{k:2});L._b=[480,-8,660,400];return DZ.rogne(L)},tout=oeil=>cuit((D,x)=>{D(1,oeil);const b=bras3(BAS,0);DZ.hautBras(x,b.S,b.E,.44,1);D(2,oeil);D(3,oeil)});
   return GEANT5.cuve({t0:tout(0),t1:tout(1),a:cuit(D=>D(1,0)),e:cuit(D=>D(2,0)),h0:cuit(D=>D(3,0)),h1:cuit(D=>D(3,1))},{},f=>DZ.ton(0,f))})();
 const dormeur=(c,t,oe,B)=>{const [X,Y]=DORX(),pose=n=>DZ.pose(c,DOR[n]),yeux=n=>{pose(n+0);if(oe>.01){c.save();c.globalAlpha*=oe;pose(n+1);c.restore()}};
   const b=Math.sin(t*.71);c.save();c.translate(X,392);c.rotate(.0035*Math.sin(t*.5));c.scale(1+.003*b,1+.011*b);c.translate(-X,-392);
   if(!B)yeux('t');
-  else{const G=bras3(B,t);pose('a');c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();DZ.hautBras(c,G.S,G.E,.44,1);c.restore();
-    /* l'épaulière coiffe le bras et roule avec lui */c.save();c.translate(EP[0]+(B.sx||0),EP[1]+(B.sy||0));c.rotate((B.sx||0)*.006);c.translate(-EP[0],-EP[1]);pose('e');c.restore();yeux('h');if(!(B.av>0)){/* enfoui : jamais plus bas que le pied de la dune, qui le couvre */c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();avantBrasGeant(c,B,t);c.restore()}}c.restore()};
+  else{const G=bras3(B,t);pose('a');c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();DZ.hautBras(c,G.S,G.E,.44-.2*cl(B.av),1);c.restore();
+    /* l'épaulière coiffe le bras et roule avec lui */c.save();c.translate(EP[0]+(B.sx||0),EP[1]+(B.sy||0));c.rotate((B.sx||0)*.006);c.translate(-EP[0],-EP[1]);pose('e');c.restore();yeux('h');if(B.av<1){/* enfoui : jamais plus bas que le pied de la dune, qui le couvre */c.save();c.beginPath();c.rect(300,-60,860,484);c.clip();avantBrasGeant(c,B,t);c.restore()}}c.restore()};
 /* secousse d'écran : S = [[instant, force]] */
 /* l'écran a le droit de trembler : ni mouvement réduit, ni secousses coupées dans les réglages */const bouge5=()=>!LB.motion.reduced()&&LB.access.get('shake');
 const secoue=(t,S)=>{let x=0,y=0;if(!bouge5())return[0,0];for(const [a,k] of S||[]){const d=t-a;if(d<0||d>.5)continue;const f=k*Math.pow(1-d/.5,2);x+=Math.sin(d*70)*f;y+=Math.cos(d*83)*f*.6}return[x,y]};
