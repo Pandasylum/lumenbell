@@ -214,7 +214,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   await pg.click('#setBtn');await pg.waitForTimeout(80);
   const P=await pg.evaluate(()=>({open:!document.getElementById('hset').hidden,title:document.getElementById('hsTitle').textContent,rows:[...document.querySelectorAll('.hsrow')].filter(r=>r.getClientRects().length).map(r=>r.innerText.replace(/\s+/g,' ').trim()),
    label:document.getElementById('setBtn').getAttribute('aria-label')}));
-  const W=F?['Langue EN FR','Accessibilité Ouvrir','Volume général 100 %','Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer']:['Language EN FR','Accessibility Open','Master volume 100 %','Music 100 %','Sound effects 100 %','Play sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Reset progress Hold to erase','Reset achievements Hold to erase'];   // aucune capitale forcée
+  const W=F?['Langue EN FR','Accessibilité Ouvrir','Volume général 100 %','Musique 100 %','Bruitages 100 %','Son hors de la fenêtre Oui Non','Affichage Fenêtré ▾','Touches Action Espace Pause P Réessayer R','Réinitialiser la progression Maintenir pour effacer','Réinitialiser les hauts faits Maintenir pour effacer','Crédits Ouvrir']:['Language EN FR','Accessibility Open','Master volume 100 %','Music 100 %','Sound effects 100 %','Play sound in background On Off','Display Windowed ▾','Keys Action Space Pause P Retry R','Reset progress Hold to erase','Reset achievements Hold to erase','Credits Open'];   // aucune capitale forcée
   check(P.open&&P.title===(F?'Réglages':'Settings')&&P.label===(F?'Réglages':'Settings')&&JSON.stringify(P.rows)===JSON.stringify(W),tag+' : panneau '+JSON.stringify(P));
   check(!SECRET.test(await secret(pg)),tag+' : mot interdit');
   await pg.evaluate(()=>{for(const id of ['mus','snd']){const i=document.querySelector('.hsrow[data-id='+id+'] input');i.value=0;i.dispatchEvent(new Event('input',{bubbles:true}))}});await pg.waitForTimeout(50);
@@ -255,7 +255,7 @@ const focusN=pg=>pg.evaluate(()=>{const a=document.activeElement;return a&&a.cla
   const rd=()=>pg.evaluate(()=>{try{return JSON.parse(localStorage.getItem('lb-feats')||'{}')}catch(e){return null}}),nGot=async()=>Object.keys(((await rd())||{}).got||{}).length;
   await pg.click('#setBtn');await pg.waitForTimeout(50);
   const rows=await pg.evaluate(()=>[...document.querySelectorAll('#hsRows .hsrow')].map(r=>r.dataset.id).join(' '));
-  check(/reset resetFeats$/.test(rows),tag+' : le bouton suit « Réinitialiser la progression » : '+rows);
+  check(/reset resetFeats credits$/.test(rows),tag+' : le bouton suit « Réinitialiser la progression » : '+rows);
   check((await pg.textContent('#hs-resetFeats b'))==='Réinitialiser les hauts faits',tag+' : libelle FR');
   await pg.locator('#hs-resetFeats').scrollIntoViewIfNeeded();const hb=await pg.locator('#hs-resetFeats').boundingBox(),cx=hb.x+hb.width/2,cy=hb.y+hb.height/2;
   await pg.click('#hs-resetFeats');await pg.waitForTimeout(100);check(await nGot()===2,tag+' : un clic n\'efface rien');
