@@ -3729,7 +3729,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fat
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
-  libre:['block']};   
+  libre:['block','dodge','parfait']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
 LB.leconBouton=(on,bat)=>{const w=LB.$('ward');if(!w)return;if(w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on);if(w.classList.contains('bat')!==!!(on&&bat)){w.classList.toggle('bat',!!(on&&bat));w.style.setProperty('--bat',(bat||0)+'s')}};
 LB.tuto={

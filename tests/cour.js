@@ -1,7 +1,7 @@
 // Cour d'entrainement du hub (site/src/js/09-cour*.js), ouverte par « S'entrainer » dans l'ecran Tutoriel.
 // 1. gestes : chaque geste, aux trois difficultes, joue par un robot bien, trop tot, trop tard et sans rien faire, en temps simule (pas de 1/60 s, sans attendre) :
 //    bien = reussi ; sinon rate, et le coup le touche (Percer, Marteler et Feinte ont leurs exceptions, table ATTENDU). Rien n'est note dans la cour.
-// 2. ecran : bouton du tutoriel, gestes fermes (« Accessible dans le Chapitre N »), Bloquer ouvert des le debut, fleches, touche Action jouee pour de vrai -> « Souvenir de jeunesse »,
+// 2. ecran : bouton du tutoriel, gestes fermes (« Accessible dans le Chapitre N »), Bloquer, Esquiver et Le geste parfait ouverts des le debut, fleches, touche Action jouee pour de vrai -> « Souvenir de jeunesse »,
 //    Echap revient au tutoriel (canvas vide, boucle du hub reprise), « Chapitres » revient au hub, manette (A joue, B revient).
 // 3. sons : chaque son nomme par 09-cour-son.js est dans site/sounds/cour.js, charge a l'ouverture seulement.
 // 4. tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
@@ -74,11 +74,11 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
  for(const n in R)check(R[n].every(x=>x===(ATTENDU[n]||'rate touche')),n+' : '+R[n].join(' | '));
  const ecran=pg=>pg.evaluate(()=>({cour:!!document.querySelector('#hcour:not([hidden]) canvas'),tuto:!document.querySelector('#htuto').hidden,geste:(document.querySelector('#hcour [data-g][aria-pressed=true]')||{dataset:{}}).dataset.g,
   off:[...document.querySelectorAll('#hcour .co-g .off')].map(e=>e.textContent),larg:(document.querySelector('#hcour canvas')||{}).width,focus:!!document.activeElement.matches('#hcour canvas'),feats:Object.keys((JSON.parse(localStorage.getItem('lb-feats')||'{}').got)||{}),tu:localStorage.getItem('lb-tuto')}));
- /* 2. joueur neuf : Bloquer seul ouvert, joue pour de vrai a la touche Espace jusqu'au haut fait */
+ /* 2. joueur neuf : Bloquer, Esquiver, Le geste parfait (et Entraine-toi) ouverts, joue pour de vrai a la touche Espace jusqu'au haut fait */
  {const tag='joueur neuf',{ctx,pg,vus}=await ouvre(tag,[1280,720],'fr',{});check(!vus.some(u=>u.endsWith('sounds/cour.js')),tag+' : sons charges trop tot');
-  await pg.click('.tu-li [data-id=dodge]');check(await pg.evaluate(()=>document.querySelector('.tu-go').hidden),tag+' : bouton montre sur un geste ferme');
+  await pg.click('.tu-li [data-id=hold]');check(await pg.evaluate(()=>document.querySelector('.tu-go').hidden),tag+' : bouton montre sur un geste ferme');
   await pg.click('.tu-li [data-id=block]');await pg.click('.tu-go');await pg.waitForTimeout(200);let e=await ecran(pg);
-  check(e.cour&&e.geste==='block'&&e.focus&&e.off.length===9&&e.off[0]==='Accessible dansle Chapitre I'&&e.off[7]==='Accessible dansle Chapitre VI'&&e.off[8]==='Accessible dansle Chapitre I',tag+' : ouverture '+JSON.stringify(e));
+  check(e.cour&&e.geste==='block'&&e.focus&&e.off.length===6&&e.off[0]==='Accessible dansle Chapitre II'&&e.off[5]==='Accessible dansle Chapitre VI',tag+' : ouverture '+JSON.stringify(e));
   await pg.waitForFunction(()=>window.__COUR.J.u>1.37&&window.__COUR.J.u<1.44,null,{polling:'raf',timeout:15000});await pg.keyboard.down('Space');await pg.keyboard.up('Space');
   await pg.waitForFunction(()=>/V-cour/.test(localStorage.getItem('lb-feats')||''),null,{timeout:8000}).catch(()=>errs.push(tag+' : pas de Souvenir de jeunesse'));
   e=await ecran(pg);check(e.feats.join()==='V-cour'&&!e.tu,tag+' : note autre chose que le souvenir '+e.feats+' '+e.tu);
