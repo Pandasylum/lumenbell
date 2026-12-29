@@ -1,5 +1,5 @@
 /* ---------- intro et outro (LB.cine) ---------- les plans sont dessinés (62-films-dessin.js, joués par 63-films.js), les textes validés (docs/decisions/2026-12-26-c7-textes-des-fins.md).
-   FINS : sept plans par fin, [durée (s), anglais, français, {de, sons, mer, fin}] ; durée : celle du dessin. de : la légende attend cet instant (.5 sinon), pour ne pas couvrir le coup ; dit : une phrase à la fois, chacune sa fenêtre : la légende tient sur une ligne, sous les personnages ; sons : [bruit de SFX, instant] ; mer : la mer s'entend tant que le plan dure ; fin : le dernier mot du jeu paraît, le plan dure alors FIN7.reste s de plus. */
+   FINS : sept plans par fin, [durée (s), anglais, français, {de, sons, mer, fin, haut}] ; durée : celle du dessin. de : la légende attend cet instant (.5 sinon), pour ne pas couvrir le coup ; dit : une phrase à la fois, chacune sa fenêtre : la légende tient sur une ligne, sous les personnages ; sons : [bruit de SFX, instant] ; mer : la mer s'entend tant que le plan dure ; fin : le dernier mot du jeu paraît, le plan dure alors FIN7.reste s de plus. */
 const FIN7={reste:4,mer:.35,ecart:.15},FINS={
     partager:[
      [15,'At the top of the last tower, the Watcher has rung the great bell. The well has closed over the shadow, and the First is free of his chains.',
@@ -26,7 +26,7 @@ const FIN7={reste:4,mer:.35,ecart:.15},FINS={
      [10,'','',{sons:[['eteintF',1.1],['pose',4.9]]}],
      [16,'The shadow has risen from the well and is spreading across the land. In the villages, people now know who was chained beneath the towers.',
       "L'ombre est sortie du puits et gagne les terres. Dans les villages, on sait maintenant qui était enchaîné sous les tours.",{de:.8}],
-     [11,'','',{fin:8.4}]],
+     [11,'','',{fin:8.4,/* le mot et ses deux lignes dans le ciel, au-dessus de la lanterne et des tours */haut:-76}]],
     porter:[
      [14,'At the top of the last tower, beneath the great bell, the Watcher has locked the shadow in his lantern.',
       "Au sommet de la dernière tour, sous la grande cloche, le Veilleur a enfermé l'ombre dans sa lanterne.",{de:5,sons:[['ferme',2.4],['grondeF',3.8],['ferme',10.3]]}],
@@ -44,14 +44,14 @@ const FIN7={reste:4,mer:.35,ecart:.15},FINS={
 const FILM=(()=>{
   /* un plan de l'intro : le dessin validé (docs/planches/src-c7-films) */const film=(i,suite)=>(p,t,lt,st,c)=>{if(i<3||FILMS7.pret('intro'))FILMS7.peint('intro',i,c,lt);else{c.fillStyle=F7_T.nuit;c.fillRect(-200,0,W+400,H)}if(suite)suite(c,lt)};
   /* la signature puis le merci sous « Fin » : dy sous sa ligne de base, pas entre les deux, corps et interlettrage ; ils paraissent en in (s), la première apres (s) après le mot, la seconde apres2 (s) plus tard */const SIGNE={dy:40,pas:30,corps:22,ls:2,apres:1.4,apres2:.7,in:.9};
-  /* le dernier mot du jeu */const mot=(c,u)=>{const T=LB.NEXT_T;LB.charte.mots(c,'fin7',[[_('The End','Fin'),LB.BRAND.bell]],T.size2,T.x,T.y2,u,{ls:T.ls2,maxW:T.maxW});[_(LB.CREDIT_JEU[0],LB.CREDIT_JEU[1]),_('Thank you for playing','Merci d’avoir joué')].forEach((m,i)=>LB.charte.ligne(c,[[m,LB.BRAND.bell]],T.x,T.y2+SIGNE.dy+i*SIGNE.pas,SIGNE.corps,SIGNE.ls,(u-SIGNE.apres-i*SIGNE.apres2)/SIGNE.in))};
+  /* le dernier mot du jeu */const mot=(c,u,dy=0)=>{const T=LB.NEXT_T,y=T.y2+dy;LB.charte.mots(c,'fin7',[[_('The End','Fin'),LB.BRAND.bell]],T.size2,T.x,y,u,{ls:T.ls2,maxW:T.maxW});[_(LB.CREDIT_JEU[0],LB.CREDIT_JEU[1]),_('Thank you for playing','Merci d’avoir joué')].forEach((m,i)=>LB.charte.ligne(c,[[m,LB.BRAND.bell]],T.x,y+SIGNE.dy+i*SIGNE.pas,SIGNE.corps,SIGNE.ls,(u-SIGNE.apres-i*SIGNE.apres2)/SIGNE.in))};
   /* la fin choisie (finChoisie, 53-final.js) ; rejouée du menu sans choix gardé : la première */const nomFin=()=>FINS[finChoisie()]?finChoisie():'partager';
   /* la fin attend dans le noir, son heure à zéro : que le combat ait rendu sa mémoire, que ses images soient là, que sa première image soit peinte. heure : celle du film (s), null tant qu'il n'est pas parti ; la musique part dessus (64-music.js) */let heure=null,cours=null;
   /* x : l'heure de sa musique ; au-delà de FIN7.ecart s, l'image s'y remet */const cale=x=>{if(cours&&heure!=null&&Math.abs(x-cours.t)>FIN7.ecart)cours.t=heure=x};
   const attend=st=>{if(st.va)return false;st.t=0;st.last=performance.now();if((st.vues=(st.vues||0)+1)<3||!FILMS7.pret('fins'))return true;FILMS7.fin();return false};
   const fins=()=>{const n=nomFin();return FINS[n].map(([d,en,fr,o={}],i)=>{const D=d+(o.fin?FIN7.reste:0);return{d:D,net:1,en,fr,dit:o.dit||[[o.de||.5,o.fin||D-.5,3]],sons:o.sons,
     enter(st){if(st.mer){st.mer.stop(0,FIN7.mer);st.mer=null}if(o.mer)st.joue.push(st.mer=son('mer'))},
-    draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}heure=st.t;if(o.fin)mot(c,lt-o.fin)}}})};
+    draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}heure=st.t;if(o.fin)mot(c,lt-o.fin,o.haut)}}})};
   return{/* bruitages : discrets sous la musique, qui porte déjà les cloches et le grondement de la brèche */
   intro:LB.cine.create({key:'intro',son,onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
     {sons:[['vent',.4,.45]],d:9.4,en:'No map showed this tower, yet all the others stood around it.',
