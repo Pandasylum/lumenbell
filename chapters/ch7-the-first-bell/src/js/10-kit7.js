@@ -294,8 +294,8 @@ const bras=C7C.bras_2(R,T,TAU,cl,lp,tour,tresse);
 const poignet=(G,n,coudeB)=>{const l=n==='loin',S=l?G.S2:G.S1,H=l?G.H2:G.H1,E=coudeB(S,H,46*G.al,48*G.al,l?0:1),d=Math.hypot(H[0]-E[0],H[1]-E[1])||1,A=G.B(...E),Z=G.B(lp(H[0],E[0],10/d),lp(H[1],E[1],10/d));return[Z[0],Z[1],Math.atan2(Z[1]-A[1],Z[0]-A[0])]};
 const anneau=C7C.anneau_2(PI,R,T,TAU,fer);
 K6.chaine=(c,L,s,n,v)=>{const d=Math.hypot(L[3][0]-L[0][0],L[3][1]-L[0][1]);if(s===8&&d<100&&(n===8||n===9)){tour(c,L,7,v*.95);/* le maillon qui porte l'anneau ; couché, l'anneau tient au dernier maillon */if(L[2][0]>L[0][0]+35){const b=bz(L,.4);maille(c,b[0]-1,b[1]+7,1.57,6.5,.46,1)}return}fil(c,pts(L,40),s*.92,v,s===7.4&&Math.abs(L[3][1]-L[2][1])<8?{sol:L[3][1]+3}:{})};
-const {fer:ferL,ferP,face}=LB.chaine(T);
-return{ferL,ferP,face,champ,maille,fil,tour,bras,anneau,poignet,pts}})();
+const {fer:ferL,ferP,face,cuit}=LB.chaine(T);
+return{ferL,ferP,cuit,face,champ,maille,fil,tour,bras,anneau,poignet,pts}})();
 const K7=(()=>{const {R,T,cl,lp,TAU}=K6;
 Object.assign(R,C7C.objet_3());
 const TE=C7C.TE();
@@ -411,7 +411,7 @@ Object.assign(K6.R,{fer7:['#0c0d1f','#1c1f3b','#343956','#565c78','#868ba0','#bf
 function filP(c,P,s,v,far){v=v==null?.27:v;const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])/(P[i][2]||1));const L=D[D.length-1],pas=s*1.5,at=d=>{let i=1;while(i<P.length-1&&D[i]<d)i++;const a=P[i-1],b=P[i],u=Math.max(0,Math.min(1,(d-D[i-1])/((D[i]-D[i-1])||1)));return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||1)+((b[2]||1)-(a[2]||1))*u]},n=Math.floor(L/pas+.5);
   /* le fer validé le 26 déc. 2026 (CH6, chapters/ch6-the-breach/src/js/11-chaine.js) : vieux fer forgé piqué de rouille, un maillon de face, un de champ, sans cerne */
   const M=[],V=Math.min(.62,v*1.75),pr=!far&&s>=8;for(let i=0;i<n;i++){const d=(i+.5)*pas,p=at(Math.min(L,d)),a=at(Math.max(0,d-pas*.5)),b=at(Math.min(L,d+pas*.5));M.push([p[0],p[1],Math.atan2(b[1]-a[1],b[0]-a[0]),p[2]])}
-  const un=(m,f)=>{c.save();c.translate(m[0],m[1]);c.rotate(m[2]);c.scale(m[3],m[3]);f(m[2]);c.restore()},fer=pr?CH6.ferP:CH6.ferL,w=s*.34;
+  const un=(m,f)=>{c.save();c.translate(m[0],m[1]);c.rotate(m[2]);c.scale(m[3],m[3]);f(m[2]);c.restore()},fer=pr?CH6.cuit(s):CH6.ferL,w=s*.34;
   M.forEach((m,i)=>{if(i%2)un(m,a=>fer(c,CH6.champ(s,-.84,.84),w*1.12,V*.84,a,1))});M.forEach((m,i)=>{if(!(i%2))un(m,a=>fer(c,CH6.face(s),w,V,a,1))});
   /* il ressort par-dessus son voisin : ils passent l'un dans l'autre */M.forEach((m,i)=>{if(i%2&&i<n-1)un(m,a=>fer(c,CH6.champ(s,.2,.62),w*1.12,V*.84,a,0))})}
 const filB=(c,L,s,n,v)=>{const P=[];for(let i=0;i<=24;i++)P.push(K6.bz(L,i/24));filP(c,P,s,v>.5?.32:.27)};

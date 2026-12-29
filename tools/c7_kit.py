@@ -38,6 +38,8 @@ def main():
         (J/(f+'.js')).write_text(titre(t,s,p)+f"const {o}=(()=>{{'use strict';\n{commune(js)}return P_}})();\n",encoding='utf-8')
     F.finit(J/'14-umbryn-final.js')
     k=(T/'kit.js').read_text(encoding='utf-8').replace("document.createElement('canvas')","toile_()").replace("LB.cacheLayer(","calque_(").replace('{k:kM(k)});L._b=','{k:kM(k),garde:1});L._b=').replace("ESP.guide(","guide_(").replace("'#ffe066'","LB.WATCHER_T.lantern.idle")
+    # la chaîne vue de près : chaque maillon peint une fois par inclinaison, puis reposé (LB.chaine, cuit)
+    for a_,b_ in [('fer=pr?CH6.ferP:CH6.ferL,w=s*.34;', 'fer=pr?CH6.cuit(s):CH6.ferL,w=s*.34;'), ('const {fer:ferL,ferP,face}=LB.chaine(T);', 'const {fer:ferL,ferP,face,cuit}=LB.chaine(T);'), ('return{ferL,ferP,face,champ,', 'return{ferL,ferP,cuit,face,champ,')]:k=un(k,a_,b_)
     S=J/'10-kit7.js';S.write_text(titre("le kit du sommet : matières, corps, décor et sorts que le Premier et l'Umbryn partagent",'c7_kit.py',P2+', '+P3)+"const C7K_=(O_,SANS_)=>{\nconst {toile_,calque_,vu_,guide_,FERME_,LARGE_,VOILE_}=O_;\n"+commune(k)+"\n};\n",encoding='utf-8')
     subprocess.run(['node',R/'tools/c7_vues.js',S],check=True)
     for f in [S]+[J/(d[1]+'.js') for d in DESSINS.values()]:print(f.name,f.stat().st_size)

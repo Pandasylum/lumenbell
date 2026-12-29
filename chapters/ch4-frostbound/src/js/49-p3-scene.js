@@ -176,12 +176,14 @@ CF4.QUEL.p3=T=>{const G=S.g3,sg=G.sg,t=T-G.t0;if(!sg)return null;if(sg.draw)retu
 function render(c,sg,t,T){CF4.maj(T);const C=sg.contre;
   /* le dernier coup : tout ce qui suit lit le temps ralenti */if(C&&C.k==='fin'&&t>C.t){const q=sg.lent||(sg.lent=Object.create(sg));q.th=vth(sg);return peintTour(c,q,C.t+CF4.finU(t-C.t),T)}
   peintTour(c,sg,t,T)}
+/* un raté fait tomber la page tout de suite : ses gestes sont recalculés, sa main sautait à la nouvelle pose. L'écart fond (LB.lie), la page tombe à la même heure */
+const LI3={m:{},duree:.14,rep:{x:0,y:0,qa:0,sl:0,l:0,q:0,n:0}},LIE3=(c,sg,p,T)=>c.canvas.isConnected?LB.lie(LI3.m,p,S.g3.t0+'/'+sg.beats.reduce((n,b)=>n+(b.from!=null),0),T,LI3.rep,LI3.duree):p;
 function peintTour(c,sg,t,T){TTG=T;BLT=t;
   world(sg);GC4.pose3(sg,t);ponton(sg,t);SCN4.suis(sg.w,sg.walk?'e3':null,t,T);if(sg.draw){sg.draw(c,t,T);return}
   const arch=sg.w==='arch',R=sg.script?DRESS[sg.script]:null,Th=sg.th,C=sg.contre,touche=C&&C.k!=='rate',fixe=LB.motion.reduced(),F4=arch?null:CF4[CF4.k],bl4=F4&&CF4.k.startsWith('blanc'),fin4=F4&&CF4.k==='fin';
   let dk=0;if(R&&R.dark){dk=R.dark*ez(S01(t,.3,1.2))*(1-ez(S01(t,Th+.5,1.2)));W_.dark=Math.max(W_.dark,dk)}
   if(sg.script==='ult2'){W_.bites=sg.beats.reduce((s,b)=>s+(b.k==='lune'?S01(t,b.t-.02,.07):0),0);W_.crack=touche?ez(S01(t,Th,.5)):0;W_.mr=0;if(touche&&t>Th)W_.mx=LM.x+Math.sin(T*50)*2.5*(1-S01(t,Th+1,1))}
-  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?GE3.pose(sg,t,T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=(v.opt.dy||0)-(v.opt.saut?v.opt.saut.y:0);W_.td=null;if(Rq){NV.vie(Rq,sg,t,T);GC4.requin(Rq,sg,t,()=>NV.encaisse(Rq,sg,t));if(F4&&F4.charge)F4.charge(Rq,CF4.u)}VTX4.secoue(Rq,sg,t);
+  const Rq=arch?null:sampleS(sg.keys,t,T),H=arch?LIE3(c,sg,GE3.pose(sg,t,T),T):null,v=vState(sg,t);W_.vx=v.opt.dx||0;W_.vy=(v.opt.dy||0)-(v.opt.saut?v.opt.saut.y:0);W_.td=null;if(Rq){NV.vie(Rq,sg,t,T);GC4.requin(Rq,sg,t,()=>NV.encaisse(Rq,sg,t));if(F4&&F4.charge)F4.charge(Rq,CF4.u)}VTX4.secoue(Rq,sg,t);
   /* caméra et secousses ; le premier plan suit la caméra, plus vite que le décor (LUX.premier) */
   let sh=0;for(const b of sg.beats){const g=GEST[b.k];if(t>b.t&&g!=='relache'&&g!=='rien')sh=Math.max(sh,(g==='tenir'?7:3.4)*(1-S01(t,b.t,.3)))}if(touche)sh=Math.max(sh,LB.impact.shake(t-Th,/foudre|eclat|fin/.test(C.k)?1.4:1));
   if(fixe)sh=0;else sh=Math.max(sh,NV.sec(sg,t),GC4.on?GC4.sec(GC4.k,GC4.u):0);
