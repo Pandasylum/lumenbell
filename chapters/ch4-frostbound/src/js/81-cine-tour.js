@@ -54,7 +54,9 @@ function mur4(c,bord,y,n,l,f,sd,v){const q=rn(sd),b=bord(y);c.save();c.globalCom
 /* sous4 : le dessous d'une ogive (ouvre4), pour y pendre des glaçons */
 const sous4=(X,Y,w,h)=>{const A=LB.vol.arc(0,0,w,h,14);return x=>{let m=0;for(let i=1;i<A.length;i++){const a=A[i-1],b=A[i],u=(x-X-a[0])/(b[0]-a[0]);if(u>=0&&u<=1)m=Math.max(m,lp(a[1],b[1],u))}return Y-(m||h*.6)}};
 /* ---------- la tour IV : la tour des archives prise dans le givre. Pied en 0, 352 de haut ; g : la version toute givrée de l'outro 3 ; z : agrandissement des gros plans ---------- */
-function tourIV(g,z){return LB.cacheLayer(200,420,c=>{c.translate(100,392);const base={eye:-60,D:460,side:1,R:R.pierre};let v;
+function tourIV(g,z){return LB.cacheLayer(200,420,c=>{
+  /* la tour gelée et celle du lointain partent du gros plan déjà cuit : elles ne coûtent presque rien au milieu d'une scène */if(g||!z){c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingQuality='high';c.drawImage(Q.t4z,0,0,c.canvas.width,c.canvas.height);c.restore();if(!g)return}
+  c.translate(100,392);const fut=y=>27+(y+152)/152*6,haut=y=>21+(y+262)/87*4,ter=()=>31;if(!g){const base={eye:-60,D:460,side:1,R:R.pierre};let v;
   const lum=(k,b)=>a=>b+.1*Math.cos(a)+k*Math.pow(Math.max(0,(Math.sin(a)-.08)/.92),1.25);
   /* au pied, derrière : la même glace qu'au sommet, deux grandes gerbes inégales serrées contre le mur */gerbe4(c,-36,2,-.1,56,-1,201,-.14);gerbe4(c,39,4,.14,44,1,203,.02);
   V.revol(c,{...base,prof:y=>27+(y+152)/152*6,y0:6,y1:-150,hh:10,sw:14,seed:31,lum:lum(.6,.16)});
@@ -87,11 +89,10 @@ function tourIV(g,z){return LB.cacheLayer(200,420,c=>{c.translate(100,392);const
   croute4(c,0,-332,8.5,15,77,.02);
   for(const [x,y,a,l,w,q] of [[-4,-330,-.5,25,2.9,-.14],[2.500,-334,.26,34,3.5,.04],[0,-336,.04,50,4.4,-.02],[-2,-338,-.2,17,2.3,-.06],[5,-322,.6,14,2.2,.05],[1.500,-329,.42,9,1.7,.08],[-3,-324,-.32,8,1.6,-.02],[1,-321,.1,6,1.3,.06]])pousse4(c,x,y,a,l,w,q);
   /* six grappes, trois de chaque côté, jamais face à face ni de même taille */
-  const fut=y=>27+(y+152)/152*6,haut=y=>21+(y+262)/87*4,ter=()=>31;
   mur4(c,fut,-56,-1,28,1,301,-.12);mur4(c,fut,-112,-1,36,0,303,-.16);mur4(c,haut,-234,-1,24,2,305,-.12);mur4(c,fut,-88,1,34,2,307,.02);mur4(c,fut,-136,1,21,3,309,.04);mur4(c,haut,-199,1,27,1,311,.03);
   gerbe4(c,-53,8,-.34,31,-1,211,-.08);gerbe4(c,-31,10,-.04,17,1,213,-.06);gerbe4(c,54,8,.36,25,1,217,.04);gerbe4(c,34,10,.06,15,-1,219,.03);neige(c,-66,68,12,14,75,1);/* la butte n'est pas un coussin lisse : des creux d'ombre, des crêtes de vent */{const r=rn(76);c.save();c.globalCompositeOperation='source-atop';for(let i=0;i<13;i++){const x=-58+i*9+r()*5,y=3+r()*9,l=9+9*r();c.beginPath();c.moveTo(x-l,y+1.5);c.quadraticCurveTo(x-l*.2,y-2.6,x+l,y+.6);c.quadraticCurveTo(x,y+2.4,x-l,y+1.5);c.fillStyle=i%2?'rgba(70,118,168,.4)':T('neige',1,.75);c.fill()}c.restore()}
-  if(g){/* tout pris : le givre couvre chaque pierre, les arêtes blanchissent */
-    c.save();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(196,228,234,.6)';c.fillRect(-100,-392,200,420);c.fillStyle='rgba(60,128,170,.28)';c.fillRect(-100,-392,92,420);const r=rn(12);c.lineCap='round';
+  }else{/* tout pris : le givre couvre chaque pierre, les arêtes blanchissent */
+    c.save();c.globalCompositeOperation='source-atop';c.fillStyle='rgba(196,228,234,.6)';c.fillRect(-100,-392,200,420);/* le côté ombre se fond dans l'autre */{const o=c.createLinearGradient(-30,0,14,0);o.addColorStop(0,'rgba(60,128,170,.28)');o.addColorStop(1,'rgba(60,128,170,0)');c.fillStyle=o;c.fillRect(-100,-392,114,420)}const r=rn(12);c.lineCap='round';
     for(let i=0;i<340;i++){const x=(r()-.5)*70,y=10-r()*360,l=5+r()*11,a=-1.57+(r()-.5)*1.5;c.strokeStyle=T('neige',x>-6?1:.62,.35+.5*r());c.lineWidth=.8+r()*1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();if(l>11){c.lineWidth=.8;for(const s of [-.8,.8]){const m=[x+Math.cos(a)*l*.5,y+Math.sin(a)*l*.5];c.beginPath();c.moveTo(m[0],m[1]);c.lineTo(m[0]+Math.cos(a+s)*l*.4,m[1]+Math.sin(a+s)*l*.4);c.stroke()}}}c.restore();
     glacons(c,-26,26,-150,44,81,4);glacons(c,-20,21,-262,48,83,4);glacons(c,-8.5,9,-236,30,85,3,sous4(0,-190,11.5,56));for(const [x,y,w] of [[-24,-120,14],[14,-84,18],[-20,-40,16],[-16,-206,12]])neige(c,x-w/2,x+w/2,y,6,x+90,1);
     /* le gel monte : la glace gagne d'autres coins */mur4(c,fut,-30,1,26,0,313,.14);mur4(c,ter,-164,-1,20,3,317,.08)}
@@ -174,7 +175,7 @@ function planTour(c,t,rime){const [tx,tby,ts]=CT4.i1.tw,q=Q;dehors(c,t,{dy:-8});
   coupe(c,q.m2,-E-90+Math.sin(t*.06)*40,tby+58,1560,190);c.drawImage(q.fal,-E,314,440,250);brume5(c,t)}
 /* la même pièce à contre-jour : la nuit la refroidit sans l'aplatir, la neige reste bleue et garde ses ombres */const froid4=(I,w,h,k)=>LB.cacheLayer(w,h,c=>{c.drawImage(I,0,0,w,h);c.globalCompositeOperation='multiply';c.fillStyle='#7f9fd2';c.fillRect(0,0,w,h);c.globalCompositeOperation='destination-in';c.drawImage(I,0,0,w,h)},{jet:true,k});
 piece('t4c',()=>froid4(Q.t4z,200,420,kM(2.2,2.3)),['i1','o3']);piece('pontC',()=>froid4(Q.pont,PL4+10,300,kM(1.4)),['i1','o3']);
-piece('t4',()=>tourIV(0),['i4']);piece('t4z',()=>tourIV(0,2.3),['i1','o3']);piece('t4g',()=>tourIV(1,2.3),['o3']);piece('pit',piton4,['i1','i4','o3']);piece('pont',pont4,['i1','i4','o3']);piece('fal',falaise5,['i1','o3']);piece('m1',()=>mer4(12,26,.26),['i1','i4','o3']);piece('m2',()=>mer4(31,40,.34),['i1','o3']);
+piece('t4',()=>tourIV(0),['i1','i2','i3','i4']);piece('t4z',()=>tourIV(0,2.3),['i1','o3']);piece('t4g',()=>tourIV(1,2.3),['o3']);piece('pit',piton4,['i1','i4','o3']);piece('pont',pont4,['i1','i4','o3']);piece('fal',falaise5,['i1','o3']);piece('m1',()=>mer4(12,26,.26),['i1','i4','o3']);piece('m2',()=>mer4(31,40,.34),['i1','o3']);
 /* ---------- papier et écriture ---------- */
 const PT=v=>T('papier',v),EN=v=>T('encre',v);
 /* écriture : mots en vagues, jambages ; aucun signe lisible, la même graine donne la même page */
