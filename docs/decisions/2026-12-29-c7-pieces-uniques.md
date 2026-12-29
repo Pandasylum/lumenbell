@@ -25,4 +25,4 @@ Images : environ 7 000 comparées au point près, toutes identiques (horloge et 
 ## Reste
 - Environ 300 Ko de texte répété laissés sur place : ces morceaux citent quelque chose qui se fait plus tard ou qui change en cours de jeu, les partager demanderait de les réécrire.
 - Les géants des Chapitres I à VI recopiés dans la montée : la page du C7 en a besoin, les partager avec leur chapitre n'allègerait rien pour elle et toucherait aux Chapitres I à VI.
-- La traînée de la hallebarde a été affinée chez le Premier, pas dans le final de l'Umbryn. Gardé tel quel (crochet dans `c7_kit.py`), à trancher par Kevin.
+- La traînée de la hallebarde, affinée chez le Premier, a gardé son ancien texte dans les fichiers de l'Umbryn, mais aucune de ses scènes ne la peint : rien à voir à l'écran, rien à trancher. Gardé tel quel (crochet dans `c7_kit.py`).

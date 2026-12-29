@@ -28,7 +28,7 @@ def main():
             s=s.replace('fillRect(-190,-160,1340,740)','fillRect(...LARGE_)').replace('.05*(q.ec==null','VOILE_*(q.ec==null').replace('.2*(q.ec==null','VOILE_*(q.ec==null')
             if n=='haut':s=commun(s,'bras','coeur','coupe')  # les pièces partagées avec le Chapitre VI : lues dans shared/
             if n=='bas':s=s.replace('const GU=(()=>','const GUEULE_=(()=>').replace('gueule:GU}','gueule:GUEULE_}');s=re.sub(r'\bGU\b','GU_.v',s);s=un(s,'let GU_.v=null;','const GU_={v:null};')# le guide de l'esprit : un état que le kit et le dessin écrivent tous deux
-            if k!='P':s=s.replace('24*Sn(PI*w(u,h-.42,h+.1)),BL.slice(1),.55,18','40*Sn(PI*w(u,h-.42,h+.1)),BL.slice(1),.9,18')  # la traînée de la hallebarde n'a été affinée que chez le Premier (a00ea30b) : l'Umbryn garde la sienne tant que Kevin n'a pas choisi
+            if k!='P':s=s.replace('24*Sn(PI*w(u,h-.42,h+.1)),BL.slice(1),.55,18','40*Sn(PI*w(u,h-.42,h+.1)),BL.slice(1),.9,18')  # la traînée de la hallebarde n'a été affinée que chez le Premier (a00ea30b) : la version de l'Umbryn ne se peint jamais (vérifié en jeu), elle est gardée telle quelle pour que l'outil redonne le fichier en place
             (T/f'{k}.{n}.js').write_text(s,encoding='utf-8')
         (T/f'{k}.rac').write_text(','.join(rac),encoding='utf-8')
     subprocess.run(['node',R/'tools/c7_kit.js',T,T/'',','.join(DESSINS)],check=True)
