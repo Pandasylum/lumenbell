@@ -1,15 +1,19 @@
-# C4 : déchirures et yeux du Grand Blanc, lance des Frères (à valider)
+# C4 : déchirures et yeux du Grand Blanc, lance des Frères
+
+VALIDÉ par Kevin le 29 déc. 2026, 13 h 28 UTC : « Ok », en réponse à « Je valide tout le requin, avec ses déchirures et la nouvelle encre du dos ? » (planche des yeux jointe). Cela couvre les yeux, les déchirures et la nouvelle encre du dos.
+Huit images de référence de la phase III reprises avec cet accord : seul y change l'œil de la plume, la même pièce que l'aileron du requin.
+PAS ENCORE VALIDÉ : la lance des Frères, que cette question ne nommait pas ; l'image p1-lance attend ses mots.
 
 Demande de Kevin : « toujours une vraie déchirure », « Laisse l'oeil neuf pointer les défauts ensuite ».
 
 - Tête, demi-tour et gueule de face : les fissures en zigzag deviennent des déchirures (`GB4.dechire`, bâti sur `LB.fx.casse` et `LB.fx.fente`) : lèvres écaillées, paroi, creux d'encre. Mêmes endroits, silhouette, yeux et couleurs gardés.
 - Front cassé après la rage 1 : la glace tient autour du gros œil, le bord a une tranche et on voit l'autre joue derrière.
-- Encre du dos (commit à part) : l'ancien tracé était validé par Kevin (19 déc., « parfait, j'adore »). L'encre imbibe maintenant les pages. À choisir par Kevin ; pour revenir en arrière, annuler ce seul commit puis reconstruire `site/`.
+- Encre du dos (commit à part) : l'ancien tracé était validé par Kevin (19 déc., « parfait, j'adore »). L'encre imbibe maintenant les pages. Kevin a gardé la nouvelle.
 - Frères de givre : la lance est tenue au poing jusqu'au lâcher (`LANCE1`), jamais devant le visage. Instant du coup inchangé.
 - Relecture par un œil neuf, corrigé : boule de la nageoire (plaque taillée), cordons des ouïes (coulures qui s'amincissent), bout de queue, œil qui débordait de la cassure, œil posé sur les dents de face, corps en marches d'escalier au demi-tour.
 - Relevé, pas corrigé, dessins d'avant ce lot : demi-tour rapide, bandages qui disparaissent au demi-tour, base de l'aileron au demi-tour, côtes de la lune à la mort, liseré orange du ventre, rayons de lune, main des Frères au lâcher.
 
-## Yeux (à valider)
+## Yeux
 
 Demande de Kevin, 29 déc. : « oeil du requin à la umbrynn ? ».
 
