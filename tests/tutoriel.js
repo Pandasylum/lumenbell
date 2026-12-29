@@ -1,4 +1,4 @@
-// Ecran « Tutoriel » du hub (site/src/js/09-tuto.js, LB.tuto) : onze entrees ; fermee = « Accessible dans le Chapitre N », jamais vide ; Bloquer ouvert des le debut ; un chapitre
+// Ecran « Tutoriel » du hub (site/src/js/09-tuto.js, LB.tuto) : onze entrees ; fermee = « Accessible dans le Chapitre N », jamais vide ; Bloquer, Esquiver et Le geste parfait ouverts des le debut ; un chapitre
 // termine ouvre les siennes ; un geste deja note reste ouvert ; clic, fleches et Echap ; une image absente de site/img/ ou une erreur de page echoue ;
 // ferme : canvas libere ; tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
 // Phrase de commande de chaque geste : au clavier, au doigt et a la manette, FR et EN, et avec « Tenir en deux appuis ».
@@ -9,7 +9,7 @@ const TYPE={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/
 const server=http.createServer((q,r)=>{const f=path.join(SITE,decodeURIComponent(q.url.split('?')[0]));
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
  r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'text/plain'});r.end(fs.readFileSync(f))});
-const OUVERTES=[1,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV','V','VI'];
+const OUVERTES=[3,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV','V','VI'];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await launch(),url='http://127.0.0.1:'+server.address().port+'/index.html?back=1';
  const ouvre=async(tag,[w,h],lang,keys)=>{const tel=h<500,ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage();
   pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('response',r=>{if(r.status()>=400)errs.push(tag+' : '+r.status()+' '+r.url())});
