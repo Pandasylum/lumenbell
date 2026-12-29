@@ -222,7 +222,7 @@ function porte(c,t,wx,ds){const dx=wx+96,dw=124,Y=YA+4,top=Y-196,sp=top+64,TY=sp
 /* la chaîne commune, dans le fer du C4 ; le givre s'en va quand elle se tend */
 const fer4=()=>LB.chaine.de(T('fer',.42),T('fer',.92));
 function chaine(c,a,b,sag,giv){const P=[];for(let i=0;i<=32;i++){const u=i/32;P.push([lp(a[0],b[0],u),lp(a[1],b[1],u)+Math.sin(u*Math.PI)*sag])}
-  fer4().fil(c,P,4.6,.55,{reflet:giv>.05?T('neige',.9,.3+.6*giv):null})}
+  fer4().fil(c,P,6.6,.8,{reflet:giv>.05?T('neige',.9,.3+.6*giv):null})}
 /* ce qui la retient : au sol, un œillet de fer scellé dans la dalle ; au harnois, une platine rivée et son anneau */
 function scelle(c,p){const K=fer4(),a=new Path2D();K.couche(c,p[0],p[1]+2,6.4,.5);a.ellipse(p[0],p[1]-8,5.6,7.6,0,0,TAU);K.fer(c,a,3.2,.6,0,1)}
 const platine=(c,p)=>fer4().attache(c,p[0],p[1],6.4,.62);

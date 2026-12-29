@@ -1,7 +1,7 @@
 /* ---------- socle : identité du chapitre, difficultés, état d'une partie ---------- */
 const $=LB.$;
 /* teinte : filtre des bruitages selon le lieu (shared/js/12-audio.js). Neutre ici. */
-LB.setup({id:'ch7',audio:{master:1,sfx:1.2,mus:1}});
+LB.setup({id:'ch7',audio:{master:.84,sfx:1.2,mus:1,teinte:{grave:[240,2],aigu:[3800,-2],lp:8000}}});   /* teinte : même chaîne (étagères, passe-bas, compresseur) que les C1 à C5 */
 const _=LB._,W=960,H=540;
 const TRIAL_OPEN=true;   /* Épreuve ouverte d'emblée, comme aux autres chapitres jusqu'à la sortie ; false = ouverte par la vraie fin */
 /* `color`, `color2`, `rgb` : sur une seule ligne, le build les lit (build/assemble.py). Planche docs/planches/menus-c5-c7.html ; color = LB.CH_COL. */
