@@ -80,7 +80,7 @@ def hub_source():
             out += shared_parts()
             continue
         o = _read(p, line)
-        if DEMO and Path(line).name in demo.HUB_STUBS:   # la demo n'embarque ni la 7e tour, ni les fins, ni la carte : un fichier vide de dessin a la place
+        if DEMO and Path(line).name in demo.HUB_STUBS:   # la demo n'embarque ni la 7e tour, ni les fins : un fichier vide de dessin a la place
             o = (o[0], (ROOT / "build/demo-hub" / demo.HUB_STUBS[Path(line).name]).read_text(encoding="utf-8"))
         out.append((o[0], _svg(o[1], o[0])))
         own.add(o[0])
@@ -95,8 +95,6 @@ s = hub_source()
 if DEMO:
     assert os.environ.get("LB_ESSAI") != "1", "pas d'essai en demo"
     s = demo.cut(s)
-    assert s.count("const HUB_CARTE=true;") == 1  # la carte montre tout le monde : pas en demo
-    s = s.replace("const HUB_CARTE=true;", "const HUB_CARTE=false;")
     CHAPTERS = [c for c in CHAPTERS if int(c[0][2:]) in demo.KEEP]
     SITE, OUT = demo.OUT / "site", demo.OUT
 assert s.startswith("<!doctype html>\n<html lang=\"en\">\n<head>\n")
@@ -128,8 +126,7 @@ for d, cid in CHAPTERS:
         for f in sorted((dist.parent / nom).glob("*.js")):
             files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
 dedoublonne(files)
-if not DEMO:
-    files["carte.js"] = carte_js()
+files["carte.js"] = carte_js()   # la carte des Fleches, comme la voit un nouveau joueur : les tours III a VI sous la brume
 if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}
     for d in FERMEES:

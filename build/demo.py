@@ -20,7 +20,7 @@ C2_OUT = re.compile(r"(19-|20-|35-|36-|37-|41-|42-|43-|44-|45-|46-|47-|48-p3-(?!
 C2_FEATS = {"2-eye", "k-mirror", "2-miroir"}   # hauts faits du II que sa phase I permet de gagner
 C2_NOMS = r"Rust Elder|Ancien de Rouille|Bottomless|Sans-Fond|The Reefs|Les récifs|sur les récifs|on the reefs|The Hold|in the Hold|[Ll]a cale\b|Bell storm|Tempête de cloches|Rising tide|Marée montante|Funeral toll|Glas funèbre"
 OUT = ROOT / "build/out/demo"
-HUB_STUBS = {"09-hub-septieme.js": "septieme.js", "09-hub-fins.js": "fins.js", "08-carte.js": "carte.js"}   # build/demo-hub/
+HUB_STUBS = {"09-hub-septieme.js": "septieme.js", "09-hub-fins.js": "fins.js"}   # build/demo-hub/
 SECRETS = r"umbryn|grand blanc|great white|shark|requin|megalodon|tour centrale|central tower"
 removed = set()      # tout ce que cut() a retire : control() verifie qu'aucune de ces lignes ne reste
 

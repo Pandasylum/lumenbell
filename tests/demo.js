@@ -9,7 +9,7 @@ const zip=execFileSync('unzip',['-Z1',path.join(R,'build/out/demo/lumenbell-demo
 if(zip.length>1000)errs.push('zip : '+zip.length+' fichiers');
 if(zip.some(f=>f.length>240))errs.push('zip : chemin trop long');
 if(!zip.includes('index.html'))errs.push('zip : pas d\'index.html à la racine');
-if(zip.some(f=>/^ch[3-9]\//.test(f)||/nuit\.js|habitants|carte\.js/.test(f)))errs.push('zip : fichier d\'un chapitre exclu');
+if(zip.some(f=>/^ch[3-9]\//.test(f)||/nuit\.js|habitants/.test(f)))errs.push('zip : fichier d\'un chapitre exclu');
 // l'écran de fin : une copie du chapitre II avec un crochet sur phaseCleared (la page publiée n'en a pas)
 {const t=fs.readFileSync(path.join(S,'ch2/index.html'),'utf8'),i=t.lastIndexOf('})();');
  if(i<0||!t.includes('function finDemo'))errs.push('ch2 : écran de fin absent');
@@ -40,7 +40,15 @@ process.env.CH2_DIST=path.join(S,'ch2/index.html');
   await p.evaluate(l=>{const b=[...document.querySelectorAll('button')].find(e=>e.offsetParent&&(e.innerText.trim()||e.getAttribute('aria-label')||'').trim()===l);if(b)b.click()},lang==='fr'?'Le Veilleur':'The Watcher, a man');await p.waitForTimeout(3500);
   const hub=await p.evaluate(()=>document.body.innerText);
   if(!/(Tutoriel|Tutorial)/.test(hub))errs.push(tag+'hub : bouton du Tutoriel absent');
-  await p.click('#setBtn');await p.waitForTimeout(800);
+  const carte=()=>p.evaluate(()=>!!document.getElementById('lbCarte'));
+  await p.waitForTimeout(6000);   /* la carte s'ouvre seule a la 1re arrivee : on la laisse, puis on la ferme et on la rouvre au bouton */
+  if(await carte()){await p.keyboard.press('Escape');await p.waitForTimeout(1500)}
+  if(await carte())errs.push(tag+'carte : ne se ferme pas');
+  await p.click('#mapBtn');await p.waitForTimeout(6000);
+  if(!(await carte()))errs.push(tag+'carte : le bouton Carte ne l\'ouvre pas');
+  if(process.env.DEMO_SHOTS)await p.screenshot({path:process.env.DEMO_SHOTS+'/demo-carte-'+tag.replace(/\W/g,'')+'.png'});
+  await p.keyboard.press('Escape');await p.waitForTimeout(2500);
+  await p.click('#setBtn');await p.waitForTimeout(1200);
   if(!/(Crédits|Credits)/.test(await p.evaluate(()=>document.body.innerText)))errs.push(tag+'réglages : bouton Crédits absent');
   const tout=await p.evaluate(()=>document.documentElement.outerHTML);
   if(/Umbryn|Great White|Grand Blanc|seven towers/i.test(tout))errs.push(tag+'hub : un secret est dans la page');
