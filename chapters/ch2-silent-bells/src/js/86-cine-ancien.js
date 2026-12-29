@@ -57,7 +57,7 @@ const leaf=t=>sm(sg(t,E.leaf[0],E.leaf[1]))*(1-sm(sg(t,E.leaf[2],E.leaf[3])));
 /* chute : la cape se gonfle, la vitesse monte puis reste constante (deux fois plus douce que l'ancienne à l'arrivée) */
 function drop(t){const F=E.fall,u=t-F.t;if(u<=0)return-F.h;if(u>=F.d)return 0;const V=F.h/(F.d-F.ramp/2);return-F.h+(u<F.ramp?V*u*u/(2*F.ramp):V*(u-F.ramp/2))}
 function cam(t){const C=E.cam,k=sg(t,C.t,C.d),e=k*k*k*(k*(k*6-15)+10),z=mix(C.z,1,e),hw=W/(2*z),hh=H/(2*z),u=t-LAND,
-    y=GY-52+drop(t+.10)+(u>0?10*exp(-8*u)*sin(u*20):0);
+    y=GY-52+drop(t+.10)+(u>0&&LB.access.get('shake')?10*exp(-8*u)*sin(u*20):0);
   return{z,vx:clamp(mix(226,W/2,e),hw,W-hw),vy:clamp(mix(y,H/2,e),hh,H-hh)}}
 /* le Veilleur : porté par la cape, jambes qui cherchent le sol, puis genoux pliés, le bâton touche avec les bottes, il se relève */
 function veilleur(t){const u=t-LAND;S.heroDY=drop(t);
