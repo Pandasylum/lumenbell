@@ -78,7 +78,7 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
     await pg.evaluate(()=>__h.close());await pg.click('.tw[data-n="7"]');await pg.click('#hcGo');ok(await pg.waitForURL(/\/ch7\/index\.html\?from=hub$/,{timeout:15000}).then(()=>1,()=>0),tag+' : Entrer ne mène pas au VII '+pg.url());
     await pg.evaluate(()=>localStorage.setItem('lb-ch7-end','1'));await pg.goto(B+'essai.html?back=7');await pg.waitForTimeout(1800);
     const e=await etat(pg);ok(e.t===SIX+'done'&&await pg.evaluate(()=>!(7 in __h.vfx.wire)&&localStorage.getItem('lb-hub-lit')==='[1,2,3,4,5,6,7]'),tag+' : retour du VII fini '+JSON.stringify(e));
-    const z=await pg.evaluate(()=>{__h.reset();const o={t:Object.values(__h.etats()).join(' '),vu:localStorage.getItem('lb-hub-sept'),tours:localStorage.getItem('lb-feats-tours'),all:!!__h.LB.feats.state().got['L-allbells']};
+    const z=await pg.evaluate(()=>{__h.reset(true);const o={t:Object.values(__h.etats()).join(' '),vu:localStorage.getItem('lb-hub-sept'),tours:localStorage.getItem('lb-feats-tours'),all:!!__h.LB.feats.state().got['L-allbells']};
       for(let i=1;i<7;i++)localStorage.setItem('lb-ch'+i+'-end','1');o.du=Object.values(__h.states())[6];return o});
     ok(z.t==='play closed closed closed closed closed closed'&&z.vu===null&&z.tours==='7'&&z.all&&z.du==='closed',tag+' : réinitialisation '+JSON.stringify(z));
     const l=await pg.evaluate(()=>{const o=[];__h.LB.libre=()=>true;for(let i=1;i<7;i++)localStorage.removeItem('lb-ch'+i+'-end');o.push(__h.states()[7]);localStorage.setItem('lb-ch6-end','1');o.push(__h.states()[7]);return o});
