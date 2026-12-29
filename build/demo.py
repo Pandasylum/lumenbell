@@ -96,8 +96,8 @@ def _ins(s, pat, new):
 def hub_demo(s):
     """Au Hub : la mention « Demo » sous le titre, et le bouton « Acheter le jeu » (meme dessin et meme lien que l'ecran de fin du II), en haut a cote de la roue."""
     s = _ins(s, "<i>Bell</i></h1>\n", '<i>Bell</i></h1>\n    <small class="demotag" id="demoTag"></small>\n')
-    css = (".demotag{display:block;margin-top:.5em;font:800 max(12px,calc(var(--titleFs)*.3))/1 var(--font-display);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#ffdf98;-webkit-text-stroke:.28em #0a1020;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.8)}\n"
-           "html.affiche .demotag{padding-left:0}\n")
+    css = (".demotag{display:block;text-align:center;margin-top:.5em;font:800 max(12px,calc(var(--titleFs)*.3))/1 var(--font-display);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#ffdf98;-webkit-text-stroke:.28em #0a1020;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.8)}\n"
+           )
     lang = "$('demoTag').textContent=LB._('Demo','Démo');\n  "
     if HUB_ACHAT:
         css += ("#buyBtn{position:absolute;z-index:5;top:max(var(--pad),env(safe-area-inset-top,0px));right:calc(max(var(--pad),env(safe-area-inset-right,0px)) + var(--touch) + 8px);--lis:#ffdf98;--ink:#1c1626;color:#1c1626;font-size:16px;padding:0 18px;white-space:nowrap}\n"
