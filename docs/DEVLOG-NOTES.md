@@ -768,3 +768,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - L'intro du Chapitre I s'enchaîne sans arrêt : plus de long noir au deuxième plan ni de saut ensuite.
 - Chapitre IV : la glace de la tour est redessinée, avec de vrais glaçons sous la couronne et des cristaux en grappes ; les glaçons des salles et du pont changent aussi.
 - 29 déc. : on entre dans la tour d'abord, la carte s'y déplie et le jeu se prépare derrière elle : le menu ne saccade plus en arrivant. À l'ultime de la Fonderie, les bras, les pouces et la chaîne du Colosse ne sautent plus.
+- 29 déc. : la carte se déplie à chaque entrée dans une tour, une lanterne s'y allume pendant la préparation. Le Colosse enchaîne ses ultimes depuis sa pose, sans image qui se superpose ; au Clocher, il décroche son marteau de son dos.

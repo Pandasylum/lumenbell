@@ -3085,17 +3085,17 @@ LB.seuil=(()=>{
   const clef=e=>{if(!la||!/^(Enter|Escape| |Arrow.*|Tab)$/.test(e.key))return;e.stopImmediatePropagation();e.preventDefault();if(e.type==='keydown'&&!e.repeat&&carte&&/^(Enter|Escape| )$/.test(e.key))carte.passe()};
   function leve(doux){if(!la)return;la=false;removeEventListener('keydown',clef,true);removeEventListener('keyup',clef,true);if(sc)sc.part();box.remove();box=null;if(!doux)LB.fx.arrive()}
   function calme(fin){let n=0,p=0,t0=0;const f=t=>{if(!t0)t0=t;n=p&&t-p<T.calme[1]?n+1:0;p=t;n>=T.calme[0]||t-t0>T.calme[2]*1000?fin():requestAnimationFrame(f)};requestAnimationFrame(f)}
-  function prepare(tout,pret){const fin=()=>{if(!tout)LB.prep.arrete();calme(pret)};const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
-    const film=()=>{if(!intro||intro.seen()||LB.lowMem)return fin();intro.prepare(LB.PREP_T.presse,tout);LB.prep.finit(fin,T.patience[+tout])};
-    image(()=>{try{if(sc)sc.batir()}finally{const t=performance.now(),peint=()=>image(()=>{if(sc&&!sc.pret()&&performance.now()-t<T.images*1000)return peint();try{if(sc)sc.peint()}finally{image(film)}});peint()}})}
+  function prepare(tout,pret,av){av=av||(()=>{});let id=0;const fin=()=>{clearInterval(id);av(.92);if(!tout)LB.prep.arrete();calme(pret)};const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
+    const film=()=>{if(!intro||intro.seen()||LB.lowMem)return fin();intro.prepare(LB.PREP_T.presse,tout);const n=LB.prep.reste();id=setInterval(()=>av(.5+.4*(1-LB.prep.reste()/Math.max(1,n))),90);LB.prep.finit(fin,T.patience[+tout])};
+    image(()=>{try{if(sc)sc.batir()}finally{av(.25);const t=performance.now(),peint=()=>image(()=>{if(sc&&!sc.pret()&&performance.now()-t<T.images*1000)return peint();try{if(sc)sc.peint()}finally{av(.5);image(film)}});peint()}})}
   function deplie(d){const s=document.createElement('script'),sans=()=>prepare(false,()=>leve());s.src='../carte-vue.js';s.onerror=()=>{s.remove();sans()};
     s.onload=()=>{s.remove();const f=window.LB_CARTE_VUE;delete window.LB_CARTE_VUE;if(!f)return sans();f(LB);
       if(LB.feats&&LB.feats.carte)LB.feats.carte(d.n);
-      carte=LB.carte.ouvre({n:d.n,sept:d.sept,arrivee:true,racine:'../',attend:pret=>prepare(true,pret),onPart:()=>leve(true),
-        onFin(vu){carte=null;if(vu){LB.store.set(T.vue(d.n),'1');LB.store.set('lb-ch1-carte','1');try{sessionStorage.removeItem(T.cle)}catch(e){}}else prepare(false,()=>leve())}})};
+      carte=LB.carte.ouvre({n:d.n,sept:d.sept,revu:d.revu,arrivee:true,racine:'../',attend:(pret,av)=>prepare(!d.revu,pret,av),onPart:()=>leve(true),
+        onFin(vu){carte=null;if(vu){if(!d.revu){LB.store.set(T.vue(d.n),'1');LB.store.set('lb-ch1-carte','1')}try{sessionStorage.removeItem(T.cle)}catch(e){}}else prepare(false,()=>leve())}})};
     document.head.appendChild(s)}
   function ouvre(n){if(parti||!tient())return;parti=true;addEventListener('keydown',clef,true);addEventListener('keyup',clef,true);
-    let d=null;try{d=JSON.parse(sessionStorage.getItem(T.cle))}catch(e){}if(!d||d.n!==n||LB.store.get(T.vue(n),'0')==='1')d=null;
+    let d=null;try{d=JSON.parse(sessionStorage.getItem(T.cle))}catch(e){}if(!d||d.n!==n||!d.revu&&LB.store.get(T.vue(n),'0')==='1')d=null;
     setTimeout(()=>d?deplie(d):prepare(false,()=>leve()),0)}   
   return{tient,ouvre,scene(s){sc=s},film(f){intro=f}};
 })();
@@ -8226,8 +8226,8 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
  const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  function cadre(c,t,CAM,S){const k=reduce?{z:1,x:480,y:270}:CAM(t),z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),s=reduce||!LB.access.get('shake')?0:Math.max(0,...S.map(([a,f,d])=>f*choc(t,a,d,0)));c.translate(480+sin(t*83)*s*.55,270+cos(t*71)*s);c.scale(z,z);c.translate(-x,-y)}
  function ailes(CORPS,t,o){const a=CORPS(t),b=CORPS(t-.07),v=n=>Math.max(-1.1,Math.min(1.1,(a[n]-b[n])*1.7)),corps=((a.b+a.v+a.a)-(b.b+b.v+b.a))*1.4;
-  return(c,M)=>{[1,-1].forEach(sd=>{const n=sd<0?'L':'R',A=M.A,r=a['w'+n],p=a['p'+n],e=v('w'+n)-corps*sd;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(sd*o.x,o.y);c.scale(sd,1);c.rotate(r+.02*sin(t*1.7+sd));const k=o.k*lerp(1,.6,Math.max(0,p));c.scale(k,k);
-   COLOSSE.aileV(c,sd<0,!!o.ronge,{l1:-e*.45+.02*sin(t*1.7-.7),l2:-e*.8+.03*sin(t*1.7-1.5),pli:p,creux:.24+Math.max(-.12,Math.min(.16,e*.25)),t:t+sd});c.restore()})}}
+  return(c,M)=>{[1,-1].forEach(sd=>{const n=sd<0?'L':'R',A=M.A,r=a['w'+n],p=a['p'+n],e=v('w'+n)-corps*sd;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);const k=o.k*lerp(1,.6,Math.max(0,p));let q={x:o.x,y:o.y,an:r+.02*sin(t*1.7+sd),k,ky:k,l1:-e*.45+.02*sin(t*1.7-.7),l2:-e*.8+.03*sin(t*1.7-1.5),pli:p,creux:.24+Math.max(-.12,Math.min(.16,e*.25))};if(o.lie)q=o.lie(n,q); c.translate(sd*q.x,q.y);c.scale(sd,1);c.rotate(q.an);c.scale(q.k,q.ky);
+   COLOSSE.aileV(c,sd<0,!!o.ronge,{l1:q.l1,l2:q.l2,pli:q.pli,creux:q.creux,t:t+sd});c.restore()})}}
  function foyer(c,p,r,t,n){const M=LB.matiere,k=1+.05*sin(t*19)+.04*sin(t*31+1);M.eclaire(c,p[0],p[1],r*7*k,.5);M.lueur(c,p[0],p[1],r*2.6*k,n||'255,226,160',.8)}
  function charge(c,L,k,t){if(k<=0)return;foyer(c,L,5+13*k,t);for(let i=0;i<7;i++){const a=i*TAU/7+t*2.2,v=(t*1.9+i/7)%1;X.ruban(c,q=>L[0]+cos(a+q*1.3)*(1-q)*74,q=>L[1]+sin(a+q*1.3)*(1-q)*74,Math.max(0,v-.3),v,.5*k*sin(Math.PI*v),t*6)}}
  function rayon(c,A,B,a,f,w,t){if(a<=0||f<=0)return;LB.contre.rayon(c,A,[A[0]+(B[0]-A[0])*a,A[1]+(B[1]-A[1])*a],w*.42,f,t)}
@@ -8446,25 +8446,25 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function fond(f){const r=f();if(!E.g)return r;const A=Q.atk,C=Q.cn;Q.atk=Q.cn=null;const i=calme(Q.boss,f);Q.atk=A;Q.cn=C;for(const k of ['held','heldK','tornade','rageF','rage','fissure','flash','eteint'])i[k]=r[k];return i}
  function clocher(f,ob){const o=f(ob);if(!E.g)return o;const w=ob.wa,z=ob.ws,j=ob.jaw;ob.wa=0;ob.ws=1;ob.jaw=0;const r=col3Fb(ob);ob.wa=w;ob.ws=z;ob.jaw=j;col3Life(r,R.time);
   r.yeux=.25;for(const k of ['rage','flm','fissure','flash','eteint'])r[k]=o[k];COL3.last=null;r.ported=true;return r}
- function base(o,ph){const L=o.lean,lg=o.legs,p={hx:0,hy:o.drop+(o.plie||0)*26,b:.22*L,v:.38*L,a:.4*L,el:o.sx,te:(o.look||0)+(o.tete||0),ja:o.jaw||0,dF:o.dF,dN:o.dN,F:[-56+lg.f[0]-sin(lg.f[2])*88,-35.5-lg.f[1]*(o.vol?1:.8),lg.f[2]*.55-Math.min(.5,lg.f[1]*.011)],P:[66+lg.n[0]-sin(lg.n[2])*88,-25-lg.n[1]*(o.vol?1:.8),lg.n[2]*.55-Math.min(.5,lg.n[1]*.011)],
+ function base(o,ph,suspendu){const L=o.lean,lg=o.legs,p={hx:0,hy:o.drop+(o.plie||0)*26,b:.22*L,v:.38*L,a:.4*L,el:o.sx,te:(o.look||0)+(o.tete||0),ja:o.jaw||0,dF:o.dF,dN:o.dN,F:[-56+lg.f[0]-sin(lg.f[2])*88,-35.5-lg.f[1]*(o.vol?1:.8),lg.f[2]*.55-Math.min(.5,lg.f[1]*.011)],P:[66+lg.n[0]-sin(lg.n[2])*88,-25-lg.n[1]*(o.vol?1:.8),lg.n[2]*.55-Math.min(.5,lg.n[1]*.011)],
    kf:[0,0,0],kn:[92,-33,0],hs:-1,ns:-1,hg:ph===1?1:0,ho:.42,ng:0,no:.36,gr:o.griffe||0};
   const s=COLOSSE.os(p);p.H=[s.far[0]+o.off[0],s.far[1]+o.off[1]];p.N=[s.near[0]+42-L*70+o.nn[0],s.near[1]+113+L*20+o.nn[1]];
   const q=o.qP||[[30,-130],[30+(120-L*40)*.82,-56],[103.8,18],[195.6,-26]];p.q=[q[1][0],q[1][1],q[2][0],q[2][1],q[3][0],q[3][1]];
   const rg=o.rage||0,w=o.warm||1;p.ca=Math.min(1,Math.max(o.fissure||0,rg)*1.5);p.ra=cl((rg-.35)*3);p.rl=cl((rg-.7)*4);p.feu=.8+.2*w;p.foy=.62+.14*w;p.yeux=o.hurt?1:o.eyes||0;p.flash=o.flash||0;p.froid=o.eteint||0;p.t=o.t;p.brise=o.brise?1:0;p.enclume=o.enclume;p.dosM=1;p.bl=o.bl;p.nAv=1;
-  if(o.tip&&!(o.ham&&o.ham.s>=.999)){p.bo=1;p.bk=1;p.bt=o.tip.slice();p.bs=(o.sag||0)*1.3}return p}
+  if(suspendu&&o.vol){p.F[1]+=6;p.F[2]=-.42;p.P[1]+=4;p.P[2]=-.55} if(o.tip&&!(o.ham&&o.ham.s>=.999)){p.bo=1;p.bk=1;p.bt=o.tip.slice();p.bs=(o.sag||0)*1.3}return p}
  const ad=(p,d)=>{for(const k of ['hx','hy','b','v','a','te','ja','no','ho','feu','foy','ca','yeux'])p[k]=(p[k]||0)+(d[k]||0);p.pl=d.pl;p.pr=d.pr;for(const k of ['F','P','H','N','q'])for(let i=0;i<p[k].length;i++)p[k][i]+=d[k][i];p.no=cl(p.no);p.ho=cl(p.ho);p.ja=Math.max(0,p.ja);p.ca=cl(p.ca);p.yeux=cl(p.yeux);p.feu=Math.max(.15,p.feu)};
- const CH=['hx','hy','b','v','a','te','ja','no','ho','feu','foy','ca','yeux','pl','pr','dF','dN','ng'],CL=['F','P','H','N','q'],AI=['wL','wR','pL','pR'];
+ const CH=['hx','hy','b','v','a','te','ja','no','ho','feu','foy','ca','yeux','pl','pr','dF','dN','ng','gr','ra'],CL=['F','P','H','N','q'],AI=['wL','wR','pL','pR'];
  const garde=(p,X,Y)=>{const r={X,Y};for(const k of CH)r[k]=p[k]||0;for(const k of CL)r[k]=p[k].slice();for(const k of AI)r[k]=p[k]||0;return r};
- function raccorde(p,X,Y,o,s){if(E.neuf){E.neuf=false;let z=E.p;if(!z&&E.o&&!E.o.o.tour)z=garde(base(COLOSSE.voute(E.o.o),E.ph),E.o.X,E.o.Y);
+ function raccorde(p,X,Y,o,s){if(E.neuf){E.neuf=false;let z=E.p;if(!z&&E.o&&!E.o.o.tour)z=garde(base(COLOSSE.voute(E.o.o),E.ph,1),E.o.X,E.o.Y);
    if(z){const f={X:z.X-X,Y:z.Y-Y};for(const k of CH)f[k]=z[k]-(p[k]||0);for(const k of CL)f[k]=z[k].map((v,i)=>v-p[k][i]);for(const k of AI)f[k]=z[k]-(p[k]||0);E.off=f}else E.off=null}
   const f=E.off;if(!f)return[X,Y];const k=1-ez((E.t-E.dep)/E.du);if(k<=0){E.off=null;return[X,Y]}
   for(const n of CH)p[n]=(p[n]||0)+f[n]*k;for(const n of CL)for(let i=0;i<p[n].length;i++)p[n][i]+=f[n][i]*k;for(const n of AI)p[n]=(p[n]||0)+f[n]*k;p.ja=Math.max(0,p.ja);return[X+f.X*k,Y+f.Y*k]}
- let AL={bat:0,env:1},pris=false;
- const ailes=(c,o,w)=>{if(pris)AL={bat:w.bat||0,env:w.env||1,tombe:w.tombe||0,ronge:w.ronge};else COLOSSE.ailes(c,o,w)},aileVol=(c,sd,ang,ech,wo,pli)=>{if(!pris)COLOSSE.aileVol(c,sd,ang,ech,wo);else if(sd>0)AL={bat:ang,env:ech,pli}};
+ let AL={bat:0,env:1},pris=false;const A3={};
+ const ailes=(c,o,w)=>{AL={bat:w.bat||0,env:w.env||1,tombe:w.tombe||0,ronge:w.ronge};if(!pris)COLOSSE.ailes(c,o,w)},aileVol=(c,sd,ang,ech,wo,pli)=>{if(sd>0)AL={bat:ang,env:ech,pli};if(!pris)COLOSSE.aileVol(c,sd,ang,ech,wo)};
  function voilure(c,M,p,d,e,tm,ph){const A=M.A,corps=((d.b+d.v+d.a)-(e.b+e.v+e.a))*1.4,bat=AL.bat,env=AL.env,tb=AL.tombe||0;c.save();
   if(ph===2){c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.scale(.92/FD_S,.92/FD_S);for(const s of [1,-1]){const n=s<0?'L':'R';c.save();c.translate(s*46,-262);COLOSSE.aileVol(c,s,bat+p['w'+n],env,1-cl(Math.max(p['p'+n],AL.pli||0)));c.restore()}}
   else for(const s of [1,-1]){const n=s<0?'L':'R',w=p['w'+n],pp=cl(p['p'+n]),vt=Math.max(-1.1,Math.min(1.1,(d['w'+n]-e['w'+n])*1.9))-corps*s,k=(s>0?.66:.68)*Math.max(.8,env)*lerp(1,.62,pp)*(1+.22*cl(-w*1.6));
-   const an=.14+bat*.8+w*(1-.6*tb)+tb*(s>0?.5:.62)+.012*sin(tm*1.7+(s>0?0:.5)),ky=k*(1-.1*tb),v={l1:-vt*.42+.02*sin(tm*1.7-.7),l2:-vt*.75+.03*sin(tm*1.7-1.5),pli:Math.max(cl((1-env)*.35)+tb*.42,p['p'+n]),creux:.24+Math.max(-.12,Math.min(.16,vt*.25))-tb*.06,t:tm+s},[lv,vs]=COLOSSE.aileSol(s,s*34,-238,an,k,ky,A,v);
+   const an=.14+bat*.8+w*(1-.6*tb)+tb*(s>0?.5:.62)+.012*sin(tm*1.7+(s>0?0:.5)),ky=k*(1-.1*tb),v={l1:-vt*.42+.02*sin(tm*1.7-.7),l2:-vt*.75+.03*sin(tm*1.7-1.5),pli:Math.max(cl((1-env)*.35)+tb*.42,p['p'+n]),creux:.24+Math.max(-.12,Math.min(.16,vt*.25))-tb*.06,t:tm+s},[lv,vs]=COLOSSE.aileSol(s,s*34,-238,an,k,ky,A,v);A3[n]={x:34,y:-238,an:an-lv,k,ky,l1:vs.l1,l2:vs.l2,pli:vs.pli,creux:vs.creux};
    c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(s*34,-238);c.scale(s,1);c.rotate(an-lv);c.scale(k,ky);COLOSSE.aileV(c,s<0,!!AL.ronge,vs);c.restore()}
   c.restore()}
  const org=()=>E.ph===2?[QB[0]+17,Q.by+185*FD_S,FD_S]:E.ph===3?[R.bx+C3X,D,C3]:[BX+COL_V.ox+Math.max(-34,Math.min(34,(CW.fF+CW.fN)/2)),D,COL_S];
@@ -8511,7 +8511,7 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function depart(o,f,al,w,t){const i=JET_O.indexOf(o),c=ctx;jetL(c,o,f,14+w*30,[13,15,14,24][Math.max(0,i)],t,al);if(i===3)creve(c,o,[o[0]+(f[0]-o[0])*Math.min(1,90/(Math.hypot(f[0]-o[0],f[1]-o[1])||1)),o[1]+(f[1]-o[1])*Math.min(1,90/(Math.hypot(f[0]-o[0],f[1]-o[1])||1))],t,al)}
  const repose=()=>JO.forEach((q,i)=>{JET_O[i][0]=q[0];JET_O[i][1]=q[1]});
  function dessine(c,o0){const T_=c.getTransform(),ex=(T_.e-E.M.e)/E.M.a,ey=(T_.f-E.M.f)/E.M.d,ph=E.ph,rip=ph===3?RIP.p3():null,libre=rip&&rip.s.libre?rip:null;if((!E.actif||o0.tour)&&!libre){E.p=null;E.o={o:o0,X:ex,Y:ey};return COLOSSE.draw(c,o0)}
-  const o=COLOSSE.voute(o0),g=E.g,K=g?g.K:REPOS,d=K(g?g.t:0),e=K(g?Math.max(0,g.t-.06):0),[X0,Y0,s]=org(),t=o.t||0,p=base(o,ph);
+  const o=COLOSSE.voute(o0),g=E.g,K=g?g.K:REPOS,d=K(g?g.t:0),e=K(g?Math.max(0,g.t-.06):0),[X0,Y0,s]=org(),t=o.t||0,p=base(o,ph,!g);
   if(o.back){pris=true;c.save();o.back(()=>{});c.restore();pris=false}
   ad(p,d);for(const k of AI)p[k]=d[k];if(o.jaw>1&&ph!==2)p.ja=Math.max(p.ja,o.jaw);
   if(p.ja>12&&!reduce){const w=sin(t*47)*Math.min(1,(p.ja-12)/5);p.te+=w*.014;p.H[0]+=w*1.6;p.N[1]+=w*2}
@@ -8532,8 +8532,15 @@ const GST=(()=>{const {ez,cl,lerp,TAU,sin,cos,rouleau}=DEF,D=DECK,FONDU=.2;
  function ombres(c,o,x0,y0,s,k){if(!E.g)return COLOSSE.ombres(c,o,x0,y0,s,k);const [X0,Y0]=org(),d=E.g.K(E.g.t);COLOSSE.ombres(c,{fx:(o.fx||0)+d.F[0],fl:(o.fl||0)-d.F[1],fa:o.fa,nx:(o.nx||0)+d.P[0],nl:(o.nl||0)-d.P[1],na:o.na},X0+d.hx*.4*s,Y0,s,1)}
  const PAS=new Map([[MARTEAU,[[1.02,-94,.9],[2.17,-108,1]]],[BOULE,[[.9,-98,.8],[1.94,112,.7]]],[SOUFFLE,[[.65,-92,.8],[1.5,112,.7]]],[RAGE,[[RK0+.86,-88,1]]],[SOUFFLE3,[[.55,-92,.8]]],[ONDES,[[.63,-150,.6],[1.13,-150,.6],[1.63,-150,.7]]],[ONDES2,[[.63,-150,.6],[1.13,-150,.6]]]]);
  function vient(S,ph,p,X,Y,d){repose();ck=null;av='';Object.assign(E,{S,ph,t:S.time,g:null,neuf:true,dep:S.time,du:d,vient:S.time,off:null,o:null,p:garde(p,X,Y)});E.pou=E.pou||[]}
+ function prise(ph){let p,X,Y;if(E.ph!==ph)return null;if(E.actif&&E.vue){p=E.vue.p;X=E.vue.X;Y=E.vue.Y}else if(E.o&&!E.o.o.tour){p=base(COLOSSE.voute(E.o.o),ph,1);X=E.o.X;Y=E.o.Y}else return null;
+  const q={};for(const k in p)if(typeof p[k]==='number')q[k]=p[k];else if(Array.isArray(p[k])&&k[0]!=='_')q[k]=p[k].slice();return{p:q,X,Y,wL:AL.bat+(p.wL||0),wR:AL.bat+(p.wR||0),ailes:E.actif&&A3.L?{L:{...A3.L},R:{...A3.R}}:null}}
+ function auDos(p,v,g,l){if(v>=1&&g>=1)return;const S=COLOSSE.os(p),A0=S.A(94,-256),r=S.ang-62*DG_,h=p.ham,m=p.main,G1=Math.hypot(h.x-m[0],h.y-m[1]);let a=h.a;while(a>r+Math.PI)a-=TAU;while(a<r-Math.PI)a+=TAU;a=lerp(r,a,v);
+  const x=lerp(A0[0]+50*cos(r),h.x,v),y=lerp(A0[1]+50*sin(r),h.y,v),k=lerp(24,G1,v),q=[x-cos(a)*k,y-sin(a)*k];p.N=mix2(l||[S.near[0]+42,S.near[1]+113],q,g);p.ng=g;p.ns=-1;p.main=g>.5?q:undefined;
+  if(v<=0){p.ham=null;p.dosM=1;p.hamDer=p.hamAv=0;return}p.dosM=0;p.ham={x,y,a};if(v<.6){p.hamDer=1;p.hamAv=0}}
+ const PR=['hx','hy','b','v','a','te','ja','no','ho','feu','foy','ca','ra','rl','yeux','pl','pr','dF','dN','ng','el','gr','hg','bo','bk','bs','F','P','H','N','q','bt'];
+ function depuis(p,z,u){if(!z||u>=1)return;for(const k of PR){const a=z.p[k],b=p[k];if(Array.isArray(a)&&Array.isArray(b))p[k]=b.map((x,i)=>lerp(a[i],x,u));else if(typeof a==='number')p[k]=lerp(a,typeof b==='number'?b:0,u)}}
  function poussiere(){const P=E.pou;if(!P||!P.length)return;const [X0,,s]=org();E.pou=P.filter(q=>E.t-q.t<1.3);for(const q of E.pou)rouleau(ctx,D,X0+q.x*s,E.t-q.t,q.k,500+q.i*7,0,.8,E.ph===3?['#6d74a6','#aab2d8']:null)}
- return{suit,vient,calme,neutre,fond,clocher,dessine,ombres,ailes,aileVol,poussiere,charge,jet:depart,get g(){return E.g},get vue(){return E.vue},get actif(){return E.actif},PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,QUEUE,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
+ return{suit,vient,prise,depuis,auDos,calme,neutre,fond,clocher,dessine,ombres,ailes,aileVol,poussiere,charge,jet:depart,get g(){return E.g},get vue(){return E.vue},get actif(){return E.actif},PISTES:{MARTEAU,BOULE,SOUFFLE,RAGE,AILES,DEBRIS,QUEUE,CRI2,CHOC2,SOUFFLE3,ONDES}}})();
 const VIVANT=(()=>{const {ez,cl,lerp,choc,TAU,sin,cos,heurt}=DEF,rn=s=>k3rnd(s),N0={rx:0,ry:0,hx:0,hy:0,b:0,v:0,a:0,te:0,ja:0,F:[0,0,0],P:[0,0,0],H:[0,0],N:[0,0],no:0,ho:0,q:[0,0,0,0,0,0],wL:0,wR:0,pL:0,pR:0,pl:0,pr:0,feu:0,foy:0,ca:0,yeux:0};
  const P_=K=>piste([[0,N0],...K]);
 const VIE=6.8,V={gr:[1.5,2.02,2.62],pied:3.72,cou:[4.5,5.7]};
@@ -9643,7 +9650,7 @@ function qTurn(){
   else qLaunch(qPick());
 }
 function qUlt(){
-  const m=departU(LAC.coups());RACCORD.prend();Q.rac=Q.time;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
+  const m=departU(LAC.coups());m.prend(m);Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.atk={kind:'lac',t:0,hits:m.hits.map(([k,at])=>({k,at,ok:null,done:false})),end:m.fin,miss:0,m};
   Q.boss.s='atk';Q.boss.t=0;
   say(_('Final assault.','Dernier assaut.'));
@@ -9711,7 +9718,7 @@ function qAtkStep(dt){
 function qAtkEnd(){
   const a=Q.atk,b=Q.boss;Q.atk=null;
   if(a.m&&!a.miss){qFinal();return}
-  if(a.m){RACCORD.prend();Q.rac=Q.time}
+  if(a.m){a.m.rend(a.m);Q.rac=Q.time}
   if(Q.chain){
     if(a.miss)Q.chainMiss=true;
     if(Q.chain.length){b.s='gap';b.t=0;return}
@@ -10249,10 +10256,19 @@ function fdPose(){
   return o;
 }
 function fdLegs(tt){const w=Math.sin(tt*2.4);return {f:[-5-4*w,16+6*w,.05],n:[5+3*w,14+6*Math.sin(tt*2.4+1),-.04]}}
+const FD_LIE=.3,FDL={S:null,a:null,p:null,off:null,t:0},FD_LI=['lean','drop','sx','dF','dN','tete','plie','dx','dy','griffe','flap','wA'];
+function fdLie(o){
+  const L=FDL,v=FD_LI.map(k=>o[k]).concat(o.off,o.nn);
+  if(L.S!==Q||Q.time<L.vu||Q.time>L.vu+.1){L.p=L.off=null;L.S=Q;L.a=Q.atk}
+  if(L.a!==Q.atk){L.a=Q.atk;L.off=L.p&&!Q.cn&&!reduce?L.p.map((x,i)=>x-v[i]):null;L.t=Q.time}
+  L.vu=Q.time;
+  if(L.off){const k=1-fdE((Q.time-L.t)/FD_LIE);if(k<=0)L.off=null;else{L.off.forEach((x,i)=>v[i]+=x*k);const n=FD_LI.length;FD_LI.forEach((q,i)=>o[q]=v[i]);o.off=[v[n],v[n+1]];o.nn=[v[n+2],v[n+3]]}}
+  L.p=v;return o}
+let T2f=1;
 function drawBoss2(){
   GST.suit(Q,2);
-  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(GST.fond(fdPose),b),s=FD_S;
-  const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;QR.rage=P.rageF;   
+  const t=Q.time,tt=reduce?0:t,b=Q.boss,P=DYN.vol(fdLie(GST.fond(fdPose)),b),s=FD_S;
+  const X0=Q.bx+17+P.dx,Y0=Q.by+185*s+P.dy;if(Q.rac!=null){const k=fdE((Q.time-Q.rac)/.5);P.rageF*=k;T2f=k}else T2f=1;QR.rage=P.rageF;      
   QR.front=[X0-40*s,Y0-248*s];
   const wa=wingAngle(),wo=Q.wo;
   const T2=tailTip(),fol=1-T2.strike,tip=[(T2.tip[0]+P.dx*fol-X0)/s,(T2.tip[1]+P.dy*fol-Y0)/s];
@@ -10276,7 +10292,7 @@ function drawBoss2(){
   if(P.rageF>.01){ctx.save();ctx.translate(X0,Y0);ctx.scale(s,s);COLFX.rageSol(ctx,tt,P.rageF);ctx.restore()}
   if(P.tornade>.02&&!reduce){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,t);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,t+2.1)}
   else if(P.tornade>.02){const g=P.tornade;fdTornade(ctx,Q.bx-250,Q.by+10,170*g,38*g,0);fdTornade(ctx,Q.bx+226,Q.by-6,160*g,36*g,0)}
-  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2.fire*(1-DEPART.k(2));colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
+  if(T2.fire>0){const q=[X0+tp[0]*s,Y0+tp[1]*s],f=T2f*T2.fire*(1-DEPART.k(2));colGlow(ctx,q[0],q[1],52*f,'255,200,100',.55);COLFX.flamme(ctx,q[0],q[1]+10,12,(46+10*Math.sin(tt*10))*f,-6,tt*14)}
 }
 
 function tailTip(){
@@ -10727,14 +10743,15 @@ const LAC_T={pas:[1.28,1,1],cri:.42,griffes:{n:[1,2,3],t:[2.9,2.6,2.6],d:.75},ai
 const ULTN=()=>DIFF.easy?0:DIFF.hard?2:1;   
 const ULT_PERDU=.75,poseU=(m,f)=>t=>{const P=f(t),k=m.perdu;if(k>0){const Z=f(0);for(const n in P)if(typeof P[n]==='number'&&typeof Z[n]==='number')P[n]+=(Z[n]-P[n])*k}return P},
  resteU=(m,t)=>t>m.mort?1-m.perdu:1,departU=m=>{m.perdu=0;m.mort=1e9;return m};
-function ultPerdu(S,dt){const a=S.atk;if(S.mode!=='lost'||!a||!a.m)return;if(a.perdu==null){a.perdu=0;a.m.mort=a.t}a.t+=dt;a.perdu+=dt;a.m.perdu=es(clamp01((a.perdu-.12)/(ULT_PERDU-.12)));if(a.perdu>=ULT_PERDU){RACCORD.prend();S.rac=S.time;S.atk=null;S.boss.s='idle';S.boss.t=0}}
+function ultPerdu(S,dt){const a=S.atk;if(S.mode!=='lost'||!a||!a.m)return;if(a.perdu==null){a.perdu=0;a.m.mort=a.t}a.t+=dt;a.perdu+=dt;a.m.perdu=es(clamp01((a.perdu-.12)/(ULT_PERDU-.12)));if(a.perdu>=ULT_PERDU){a.m.rend(a.m);S.rac=S.time;S.atk=null;S.boss.s='idle';S.boss.t=0}}
 const secU=(s,L)=>reduce||!LB.access.get('shake')?0:L.reduce((n,[C,f])=>s>=C&&s<C+.6?n+f*Math.exp(-(s-C)*8)*Math.sin((s-C)*60)*6:n,0);
 const masseU=(U,c,s,f,r,k)=>{const {C1}=U,{F6,OM:{cl,lp,HZ}}=ULK,p=f(s),b=f(s-.03),vb=Math.hypot(b[0]-p[0],b[1]-p[1]);if(vb>3)C1.queue(c,s,f,r*1.1,lp(.17,.085,cl((vb-6)/26)));F6.halo(c,p[0],p[1],r*3.2,'255,140,60',.5*k);const B=[];for(let i=0;i<11;i++){const a=i*2.4+s*2.4,d=r*.62*Math.sqrt(HZ(i,8));B.push([p[0]+Math.cos(a)*d,p[1]+Math.sin(a)*d,r*(.42+.22*HZ(i,9))])}F6.masse(c,B,'feu',.52);F6.masse(c,B.slice(0,6).map(q=>[lp(p[0],q[0],.6)-3,lp(p[1],q[1],.6)-4,q[2]*.62]),'feu',.88);return p};
+const LIE=.4,RAGE=.6;   
 const LAC=(()=>{const {OM,GS,F6}=ULK,{sm,lp,w}=OM,X0=QB[0]+17,Y0=QB[1]+185*FD_S,BELX=590,U=ULK.mkU({HX:QH[0],ZV:QH[1]+46,KV:.8,EGT:FD_S,haut:[640,40],bel:[590,452]}),{HX,ZV,C1,W:OU}=U,BORD=[HX+36,ZV-6];
 const B0={...GS.R0,lh:1,hx:0,hy:3,b:0,v:-.01,a:-.01,te:0,ja:4,Hx:-133,Hy:-114,ho:.6,mx:118,my:-99,no:.6,X:0,Y:0,sw:0,wL:.1,wR:.1,pL:0,pR:0,bat:1,yeux:.5,foy:.9,feu:1,fus:0};
 const MEM={};
 function coups(){const n=ULTN();if(MEM[n])return MEM[n];const T=LAC_T,e=T.pas[n],suite=(t,k,d)=>Array.from({length:k},(_,i)=>t+i*d*e),C=suite(T.griffes.t[n],T.griffes.n[n],T.griffes.d),V=suite(C[C.length-1]+T.ailes.apres*e,T.ailes.n[n],T.ailes.d),v9=V[V.length-1],b=T.masse.n[n]?v9+T.masse.apres:0,z=(b||v9)+T.pique.apres;
- const m={C,V,b,z,fin:z+T.fin,rate:z+T.rate,dessine,hits:[...C.map((t,i)=>[i%2?'clawB':'clawA',t]),...V.map(t=>['wave',t]),...(b?[['lave',b]]:[]),['pique',z]],
+ const m={C,V,b,z,fin:z+T.fin,rate:z+T.rate,dessine,prend,rend,hits:[...C.map((t,i)=>[i%2?'clawB':'clawA',t]),...V.map(t=>['wave',t]),...(b?[['lave',b]]:[]),['pique',z]],
   chocs:[[.35,.6],...C.map(t=>[t,.8]),...V.map(t=>[t-.5,.5]),...(b?[[b,.9]]:[]),[z-1.85,.8],[z-.56,.7],[z,1.8]]};
  m.sons=[[T.cri,()=>{roar(true);snd('ailes',.9,{rate:.75});snd('embrasement',.6)}],[1.5,()=>snd('plongeon',.6,{rate:1.4})],[1.86,()=>snd('feu-jet',.7,{rate:.85})],...V.flatMap(t=>[[t-.48,()=>snd('ailes',1,{rate:.7})],[t-.4,()=>snd('feu-jet',.7,{rate:.8,layer:true})]]),
   ...(b?[[b-.94,()=>snd('plongeon',.7,{rate:1.2})],[b-.28,()=>whoosh(.5,.09,true)]]:[]),[z-2.3,()=>snd('ailes',1,{rate:.65})],[z-1.84,()=>snd('plongeon',1,{rate:.95})],...[1.35,.95].map(d=>[z-d,()=>snd('coup-sourd',.9,{rate:.6})]),[z-.56,()=>{snd('plongeon',1,{rate:1.25,layer:true});snd('feu-jet',1,{rate:.75,layer:true});cry('cri-rage',.7)}],[z,()=>boom(1.6,.28)]];
@@ -10754,9 +10771,12 @@ function poses(m){const K=[[0,{}], [.26,{hx:14,hy:26,b:-.1,v:-.08,a:-.2,te:-.22,
  return OM.piste([[-2,{}],...K],B0)}
 const poseA=(m,s)=>{const P=m.pose(s),z=Math.sin(s*6.3);P.wL+=.34*z*P.bat;P.wR+=.34*z*P.bat;P.Y+=4*Math.sin(s*6.3-1.2);P.tr=0;if(m.b&&s>m.b-.9&&s<m.b-.27){const q=m.bp(s),k=sm(w(s,m.b-.9,m.b-.8))*(1-sm(w(s,m.b-.33,m.b-.27))),x=(q[0]-X0)/FD_S-P.X,y=(q[1]-Y0)/FD_S-P.Y;P.Hx=lp(P.Hx,x-22,k);P.Hy=lp(P.Hy,y+8,k);P.mx=lp(P.mx,x+26,k);P.my=lp(P.my,y+14,k)}P.wing=P.wL;return P};
 const melP=(p,g,k)=>{if(k<=0)return;for(const f in g){const b=g[f],a=p[f];if(typeof b==='number')p[f]=lp(typeof a==='number'?a:0,b,k);else if(Array.isArray(b)&&Array.isArray(a))p[f]=b.map((x,i)=>lp(a[i]==null?0:a[i],x,k))}};
-function corps(c,m,s,P,kf){const F=kf>0?FONDE.CORPS(0):null,dx=F?lp(P.X,F.rx,kf):P.X,dy=F?lp(P.Y,F.ry,kf):P.Y;GS.P=P;c.save();c.translate(X0+dx*FD_S,Y0+dy*FD_S);c.scale(FD_S,FD_S);
- const R=GS.dessine(c,s,p=>{p.F=[-69-46*P.sw,-52-22*Math.abs(P.sw),-.42-.34*P.sw];p.P=[77-56*P.sw,-42-12*Math.abs(P.sw),-.55-.34*P.sw];p.kf=[0,0,0];p.kn=[0,0,0];p.dosM=1;p.brise=0;p.ham=null;p.hamDer=p.hamAv=0;p.ng=0;p.no=P.no;p.hg=0;delete p.main;p.q=[104,-70+20*P.sw,170,-20-60*P.sw,228,-60-70*P.sw];p.bl=Q.bl;p.sol=(QLAKE+4-Y0)/FD_S-P.Y;
-  if(F)melP(p,F,kf);p.dos=DEF.ailes(t=>{const a=poseA(m,t);if(F)for(const k of['wL','wR','pL','pR','b','v','a'])a[k]=lp(a[k]||0,F[k]||0,kf);return a},s,{x:46,y:-262,k:1.1})});c.restore();return{R,P:{...P,X:dx,Y:dy}}}
+function corps(c,m,s,P,kf){const F=kf>0?FONDE.CORPS(0):null,Z=m.pris,u=Z?sm(s/LIE):1,dx=lp(Z?(Z.X-X0)/FD_S:0,F?lp(P.X,F.rx,kf):P.X,u),dy=lp(Z?(Z.Y-Y0)/FD_S:0,F?lp(P.Y,F.ry,kf):P.Y,u),tt=reduce?0:Q.time,rg=Z?Z.rage*(1-sm(s/RAGE)):0;GS.P=P;let pc=null,wg=null;c.save();c.translate(X0+dx*FD_S,Y0+dy*FD_S);c.scale(FD_S,FD_S);
+ const R=GS.dessine(c,s,p=>{p.F=[-69-46*P.sw,-52-22*Math.abs(P.sw),-.42-.34*P.sw];p.P=[77-56*P.sw,-42-12*Math.abs(P.sw),-.55-.34*P.sw];p.kf=[0,0,0];p.kn=[0,0,0];p.dosM=1;p.brise=0;p.ham=null;p.hamDer=p.hamAv=0;p.ng=0;p.no=P.no;p.hg=0;delete p.main;p.q=[104,-70+20*P.sw,170,-20-60*P.sw,228,-60-70*P.sw];p.bl=Q.bl;p.sol=(QLAKE+4-Y0)/FD_S-dy;p.t=tt;
+  if(F)melP(p,F,kf);GST.depuis(p,Z,u);const AI=t=>{const a=poseA(m,t);if(F)for(const k of['wL','wR','pL','pR','b','v','a'])a[k]=lp(a[k]||0,F[k]||0,kf);const v=Z?sm(t/LIE):1;if(v<1){for(const k of['wL','wR'])a[k]=lp(Z[k],a[k],v);for(const k of['b','v','a'])a[k]=lp(Z.p[k],a[k],v)}return a};wg=AI(s);pc=p; p.dos=(k,M)=>{const A=M.A,f=lp(.92/FD_S,1,kf);for(const sd of [1,-1]){k.save();k.transform(A[0],A[1],A[2],A[3],A[4],A[5]);k.translate(sd*46*f,-262*f);COLOSSE.aileVol(k,sd,wg[sd<0?'wL':'wR'],1.1,1);k.restore()}LAVES.feuDos(k,M,tt,rg)}});
+ if(rg>.01){COLFX.rageSol(c,tt,rg);const x=pc.q[4],y=pc.q[5];colGlow(c,x,y,52*rg,'255,200,100',.55);COLFX.flamme(c,x,y+10,14,54*rg,-6,tt*14)}c.restore();m.der={p:pc,X:X0+dx*FD_S,Y:Y0+dy*FD_S,wL:wg.wL,wR:wg.wR};return{R,P:{...P,X:dx,Y:dy}}}
+function prend(m){m.der=null;m.pris=reduce?null:GST.prise(2);if(m.pris)m.pris.rage=QR.rage||0}
+function rend(m){const d=m.der;if(!d)return;const b=wingAngle()*.9+.12+.27*Math.sin(Q.time*2.4);d.p.wL=d.wL-b;d.p.wR=d.wR-b;GST.vient(Q,2,d.p,d.X,d.Y,LIE)}
 function mains(c,m,s,q,R){const P=GS.P,k=P.fus;const H=OU(q,[P.Hx,P.Hy]),N=OU(q,[P.mx,P.my]);if(k>.02)for(const [h,f] of [[N,t=>{const p=poseA(m,t);return[X0+(p.X+p.mx)*FD_S,Y0+(p.Y+p.my)*FD_S]}],[H,t=>{const p=poseA(m,t);return[X0+(p.X+p.Hx)*FD_S,Y0+(p.Y+p.Hy)*FD_S]}]]){const a=f(s-.03),v=Math.hypot(h[0]-a[0],h[1]-a[1]);c.save();c.globalAlpha*=Math.min(1,k*1.3);if(v>4)C1.queue(c,s,f,20*k,lp(.15,.05,OM.cl((v-4)/22)));F6.halo(c,h[0],h[1],52,'255,140,60',.5*k);C1.langues(c,s,{pts:[[h[0]-10,h[1]+6,.42],[h[0]+10,h[1]+4,.36]],k,dx:8,sd:h===N?4:9});F6.masse(c,[[h[0]-6,h[1]+4,11*k],[h[0]+8,h[1]+6,9*k],[h[0],h[1]-6,8*k]],'feu',.72);c.restore();
    FONDE.gouttes(c,h[0],h[1]+6,(s*1.4+(h===N?.4:0))%.9,3,60,Math.floor(s*1.4)+7)}
 }
@@ -10938,7 +10958,7 @@ function rUlt(lv){
 }
 const rSuite=(L,o)=>rLaunch(L[0].k,{...o,fixe:true,n:L[0].n,qs:L[0].q||0,chain:L.slice(1)});
 function rTour(){
-  const m=departU(TOUR.coups());RACCORD.prend();R.rac=R.time;R.tour=m;
+  const m=departU(TOUR.coups());m.prend(m);R.tour=m;
   R.atk={kind:'tour',t:0,pt:0,off:0,hits:m.hits.map(([k,at])=>({k,at,ok:null,done:false})),end:m.fin,miss:0,chain:null,ult:'dernier',lv:1,tn:0,cf:null,m};
   R.boss.s='atk';R.boss.t=0;say(_('Final blaze','Embrasement final')+'.');
 }
@@ -10998,7 +11018,7 @@ function rResolve(h){
 }
 function rAtkEnd(){
   const a=R.atk,b=R.boss;R.atk=null;
-  if(a.m&&a.miss){RACCORD.prend();R.rac=R.time;R.tour=null}
+  if(a.m&&a.miss){a.m.rend(a.m);R.tour=null}
   if(a.chain&&a.chain.length&&R.mode==='play'){rSuite(a.chain,{q:a.q,carry:{miss:a.miss,ult:a.ult,lv:a.lv}});return}
   if(a.miss===0){
     if(a.ult)LB.feats.award({dernier:'1-flames',danse:'1-chain'}[a.ult]);   
@@ -12037,7 +12057,7 @@ function drawAura3(o,t){
     else{const v=(t*.9+i*.29)%1;FXN.lambeau(ctx,p[0]+Math.sin(t*5+i)*8,p[1]+30-v*80,9*(1-v),h*1.2*Math.sin(Math.PI*(v*.8+.15)),p[0]>0?8:-8,t*8+i)}
   });
   ctx.restore();
-  if(R.mode==='play'&&Math.random()<.45*k)R.sparks.push({x:o.x+rand(-120,120),y:DECK+o.dy-rand(20,330),vx:rand(-20,20),vy:-rand(50,130),g:-30,life:.9,max:.9,col:Math.random()<.5?'#ffb04a':'#ff7a2b',sz:rand(2,4)});
+  if(o&&R.mode==='play'&&Math.random()<.45*k)R.sparks.push({x:o.x+rand(-120,120),y:DECK+o.dy-rand(20,330),vx:rand(-20,20),vy:-rand(50,130),g:-30,life:.9,max:.9,col:Math.random()<.5?'#ffb04a':'#ff7a2b',sz:rand(2,4)});
 }
 const casse3=()=>({brise:R.hornAt!=null&&R.time>=R.hornAt+CN3.brise?1:0,enclume:COL3.foudre1!=null&&R.time>=COL3.foudre1+CN3.enclume});
 function drawBoss3(){
@@ -12046,7 +12066,7 @@ function drawBoss3(){
   const ob=bossPose3(),t=R.time;
   const o=DYN.garde(GST.clocher(col3Pose,ob));VIVANT.encaisse(o);
   const bx=o.ported?R.bx:ob.x,dy=o.ported?0:(Math.abs(ob.dy)<=2.001?0:ob.dy);
-  COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
+  R.flm=o.flm||0;COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
   const wd=R.healed?(R.wdAt==null?1:clamp01((R.time-R.wdAt)/.8)):0;
   const rT=R.healed?(R.wdAt!=null?R.wdAt:-99):null,ronge=rT!=null&&t>=rT+CN3.ronge,tombe=ronge?k3ez((t-rT-CN3.tombe[0])/CN3.tombe[1]):0;
   const {brise,enclume}=casse3();
@@ -12555,7 +12575,7 @@ const TOUR_T={pas:[1.28,1,1],cri:.46,marteau:{n:[1,2,3],t:[2.8,2.5,2.5],d:.8},br
 const TOUR=(()=>{const {OM,GS,F6}=ULK,{sm,lp,w}=OM,GY3=DECK,U=U3,{HX,ZV,PG,C1,W:OU}=U,K1=GS.PO7,ou=P=>({gx:BX+C3X+P.X*C3,gy:GY3+P.Y*C3});
 const MEM={};
 function coups(){const n=ULTN();if(MEM[n])return MEM[n];const T=TOUR_T,e=T.pas[n],suite=(a,k,d)=>Array.from({length:k},(_,i)=>a+i*d*e),fin=L=>L[L.length-1],A=suite(T.marteau.t[n],T.marteau.n[n],T.marteau.d),F=suite(fin(A)+T.brasier.apres*e,T.brasier.n[n],T.brasier.d[n]),b=T.boule.n[n]?fin(F)+T.boule.apres:0,b2=T.boule.n[n]>1?b+T.boule.d:0,bl=b2||b||fin(F),z=bl+T.abat.apres;
- const m={A,F,b,b2,bl,z,pt:z+T.fin,fin:z+T.fin,rate:z+T.rate,dessine,hits:[...A.map(t=>['gs',t]),...F.map(t=>['feu',t]),...(b?[['boule',b]]:[]),...(b2?[['boule',b2]]:[]),['gs',z]],
+ const m={A,F,b,b2,bl,z,pt:z+T.fin,fin:z+T.fin,rate:z+T.rate,dessine,prend,rend,hits:[...A.map(t=>['gs',t]),...F.map(t=>['feu',t]),...(b?[['boule',b]]:[]),...(b2?[['boule',b2]]:[]),['gs',z]],
   chocs:[[.35,.7],...A.map(t=>[t-.03,1.1]),[F[0]-1,.5],...F.map(t=>[t,.45]),...(b?[[b,.8]]:[]),...(b2?[[b2,.9]]:[]),[z-.03,2],[z+.6,.6]]};
  m.sons=[[T.cri,()=>{roar(true);snd('embrasement',.6)}],[A[0]-.9,()=>snd('masse-leve',1)],[F[0]-.92,()=>{snd('embrasement',.9);snd('feu-preparation',.8,{layer:true})}],...(b?[[b-.9,()=>snd('chaine-arme',1,{rate:.85})]]:[]),
   [z-2.2,()=>snd('masse-leve',1,{rate:.85})],[z-2,()=>snd('feu-preparation',1,{rate:.7})],[z-1.05,()=>{snd('embrasement',.9,{rate:.8});cry('cri-rage',.6)}],[z,()=>{thud(2);boom(1.6,.28);snd('feu-jet',1,{rate:.8,layer:true})}]];
@@ -12575,16 +12595,22 @@ const FOY=[[392,.62],[548,.95],[470,.5],[842,1.05],[898,.6],[330,.42],[610,.7],[
 const tour=(c,s,k,al)=>{if(k<=.02||al<=.02)return;c.save();c.globalAlpha*=al;F6.halo(c,560,DECK-10,560,'255,110,40',.42*k);FOY.forEach(([x,z],i)=>{const q=sm(w(k,i/FOY.length*.8,i/FOY.length*.8+.2));if(q>.02){const y=i%3===2?DECK+4:DECK-42;F6.foyer6(c,x,y,46*z*q,(168+30*Math.sin(s*2+i))*z*q,s,i+5,6);F6.foyer6(c,x+27*z,y+1,27*z*q,88*z*q,s+.4,i+31,-4);F6.foyer6(c,x-24*z,y+1,20*z*q,58*z*q,s+.7,i+47,3)}});c.restore()};
 const ailP=m=>t=>{const a=m.pose(t);return{b:a.b,v:a.v,a:a.a,wL:.95+.12*Math.sin(t*1.9)-.5*a.emb,wR:.85+.12*Math.sin(t*1.9+.7)-.5*a.emb,pL:.55,pR:.55}};
 const aspire=(c,s,m,m0)=>FOY.forEach(([x,z],i)=>{const t0=m.z-2.05+.07*i,t1=t0+.62;if(s<t0||s>=t1+.1)return;const y=DECK-60-60*z,f=t=>{const u=w(t,t0,t1),v=u*u*(3-2*u);return[lp(x,m0[0],v),lp(y,m0[1],v)-90*Math.sin(Math.PI*v)*(i%2?1:.5)]},k=sm(w(s,t0,t0+.12))*(1-w(s,t1-.04,t1+.1));c.save();c.globalAlpha*=k;C1.queue(c,s,f,17+11*z,.3);const p=f(s);F6.masse(c,[[p[0],p[1],10+7*z],[p[0]-6,p[1]+4,8*z+3],[p[0]+6,p[1]-4,8*z+3]],'feu',.8);c.restore()});
-function dessine(c,s,m,H){const uc=s-m.pt,rate=t=>{const h=H.find(h=>h.at===t);return!!h&&h.ok===false};
- const P=m.pose(s);P.tc=m.b&&s>m.b-.88&&s<m.bl+.45?1:0;GS.P=P;const q=ou(P),zf=m.z;
+function prend(m){m.der=null;m.pris=reduce?null:GST.prise(3);if(m.pris)m.pris.flm=R.flm||0}
+function rend(m){const d=m.der;if(d){d.p.wL=d.p.wR=0;GST.vient(R,3,d.p,d.X,d.Y,LIE)}}
+function dessine(c,s,m,H){const manque=H.some(h=>h.ok===false),uc=manque?-1:s-m.pt,tt=reduce?0:R.time,Z=m.pris,ua=Z?sm(s/.44):1, rv=Math.max(m.perdu||0,manque?w(s,m.rate-.6,m.rate):0),rate=t=>{const h=H.find(h=>h.at===t);return!!h&&h.ok===false};
+ const P=m.pose(s);P.tc=m.b&&s>m.b-.88&&s<m.bl+.45?1:0;GS.P=P;const dx=lp(Z?(Z.X-BX-C3X)/C3:0,P.X,ua),dy=lp(Z?(Z.Y-GY3)/C3:0,-P.Y,ua),au=Math.max(Z?1-sm(s/RAGE):0,sm(rv)),fl=(Z?Z.flm:R.flm||0)*au;const q=ou(P),zf=m.z;
  c.save();const z=secU(s,m.chocs);c.translate(z*.7,z);if(uc>0)RIP.scenes.cloche.cam(c,uc);const bords=LB.ailes.bords(c);
  r3Background();r3Ground();
  const F9=m.F[m.F.length-1],kt=.3*sm(w(s,m.A[0],m.A[0]+.9))+.4*sm(w(s,m.F[0]-.9,F9+.3))+.3*sm(w(s,m.b||F9,(m.b||F9)+.9)),al=1-sm(w(s,zf-2.05,zf-.9));
  {const k=kt*al;if(k>.02){c.fillStyle='rgba(60,8,16,'+.34*k+')';c.fillRect(-60,-60,W+120,H+120)}const o=sm(w(s,zf-1.8,zf-1))*(1-sm(w(s,zf-.05,zf+.5)));if(o>.01){c.fillStyle='rgba(8,4,22,'+.36*o+')';c.fillRect(-60,-60,W+120,H+120)}}tour(c,s,kt,al);
- c.save();c.fillStyle='rgba(8,4,22,.42)';c.beginPath();c.ellipse(q.gx+6,DECK+6,150*(1-.4*Math.min(1,P.Y/120)),11,0,0,7);c.fill();c.restore();
+ c.save();c.fillStyle='rgba(8,4,22,.42)';c.beginPath();c.ellipse(BX+C3X+dx*C3+6,DECK+6,150*(1-.4*Math.min(1,P.Y/120)),11,0,0,7);c.fill();c.restore();
  if(m.b&&s>m.b-.86&&s<m.bl)C1.file(c,s,U.boulePath(m),sm(w(s,m.b-.8,m.b-.45)));
  if(P.emb>.02)C1.langues(c,s,{pts:GS.corps(P,s).map(p=>[...OU(q,p),1.4*p[2]]),k:P.emb,dx:12});
- c.save();c.translate(q.gx,GY3-P.Y*C3);c.scale(C3,C3);const I=GS.dessine(c,s,p=>{p.bl=R.bl;p.sol=0;Object.assign(p,casse3());p.dos=DEF.ailes(ailP(m),s,{x:46,y:-262,k:1.05,ronge:1})});c.restore();q.gy=GY3-P.Y*C3;
+ if(au>.02&&R.healed){c.save();c.globalAlpha*=au;c.translate(BX+dx*C3,DECK);c.scale(.92,.92);drawAura3(null,tt);c.restore()}
+ VIVANT.sol(3);c.save();c.translate(BX+C3X+dx*C3,GY3+dy*C3);c.scale(C3,C3);if(fl>.01)COLFX.rageDerriere(c,tt,fl);let pc=null;const ub=Math.min(ua,1-sm(rv)),I=GS.dessine(c,s,p=>{p.bl=R.bl;p.sol=0;p.t=tt;Object.assign(p,casse3());const h=p.ham,mn=p.main;GST.depuis(p,Z,ua);p.ham=h;p.main=mn;
+  if(rv>0){const S=COLOSSE.os(p),k=sm(w(rv,.25,.9));p.H=[lp(p.H[0],S.far[0]-62,k),lp(p.H[1],S.far[1]+92,k)];if(k>.4)p.hg=0}
+  GST.auDos(p,Math.min(Z?sm(w(s,.14,.44)):1,1-sm(w(rv,0,.62))),Math.min(Z?sm(w(s,0,.16)):1,1-sm(w(rv,.6,1))),rv>0||!Z?null:Z.p.N);pc=p;
+  p.dos=DEF.ailes(ailP(m),s,{x:46,y:-262,k:1.05,ronge:1,lie:Z&&Z.ailes&&ub<1?(n,a)=>{const z=Z.ailes[n],o={};for(const k in a)o[k]=lp(z[k],a[k],ub);return o}:null})});if(fl>.01)COLFX.rageSol(c,tt,fl);c.restore();q.gy=GY3-P.Y*C3;m.der={p:pc,X:BX+C3X+dx*C3,Y:GY3+dy*C3};
  const main=OU(q,I.loin),ham=OU(q,I.ham);
  if(P.emb>.02)C1.langues(c,s,{pts:GS.bord(P).map(p=>[...OU(q,p),p[2]]),k:P.emb,dx:10,sd:3},.85);
  {const k=sm(w(s,zf-1.7,zf-1))*(1-sm(w(s,zf,zf+.3)));if(k>.02){F6.halo(c,ham[0],ham[1],210,'255,150,60',.7*k);F6.halo(c,ham[0],ham[1],96,'255,226,150',.75*k)}if(P.lh<.5||P.br>.02)U.MA.braise(c,s,m,ham,P.br*(1-.5*k),I.ham[2]);if(k>.02){const D=[Math.cos(I.ham[2]),Math.sin(I.ham[2])];C1.langues(c,s,{pts:[-1.1,-.6,-.1,.4,.9].map(v=>[ham[0]-D[1]*46*v,ham[1]+D[0]*46*v+6,1.5]),k:.7*k,dx:s>zf-.17?90:8,sd:12},.6)}}
@@ -12596,7 +12622,7 @@ function dessine(c,s,m,H){const uc=s-m.pt,rate=t=>{const h=H.find(h=>h.at===t);r
  const coup=(t,f,sd,n,dy=-6)=>{if(t>m.mort||s<t||s>t+2.6)return;const p=rate(t)?[HX+20,ZV-74]:[PG[0]+14,PG[1]+dy];LB.matiere.eclats(c,p[0],p[1],s-t,n,380,sd,{an:-.5,ouv:2.6,sol:DECK+5});U.creve(c,p,(s-t)*1.25,f,sd)};
  m.A.forEach((t,i)=>coup(t,.8,17+i,13,-18));m.F.forEach((t,i)=>coup(t,.55,61+i,5));if(m.b2)coup(m.b,.5,71,6);if(m.b)coup(m.bl,.78,23,6);coup(m.z,1.35,29,24,-14);if(m.b&&s>=m.bl)U.morceauxB(c,PG,s-m.bl,DECK+3);
  if(uc>0)RIP.scenes.cloche.devant(c,uc);
- drawHints3();drawFx2();drawPfx();BEL3.neige(c,reduce?0:s);DYN.braises();c.restore();bords();BEL3.vig(c)}
+ drawHints3();drawFx2();drawPfx();BEL3.neige(c,tt);DYN.braises();c.restore();bords();BEL3.vig(c)}
 return{coups}})();
 const VT={hit:.45,eteint:1.05,genou:1.12,main:1.95,bat:[2.45,3.05,3.45,3.72,3.92,4.06],veine:3.08,oeil:4.2,eclat:4.72,cri:5.05,fin:6.75,barre:[3.05,4.7],chrono:3.4,rejoint:.55};   
 const VIE3=(()=>{const {X,ez,cl,lerp,choc,TAU,sin,cos,jaillit,rouleau,heurt,ailes}=DEF,{calque,vers,colle,cam,borne,eclair}=SCN,rn=k3rnd,B=BEL3.plan;

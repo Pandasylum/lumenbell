@@ -401,8 +401,8 @@ function close(focus){if(!card)return;const n=card;card=0;tw[n].classList.remove
 /* Entrer : cloche et souffle, l'ambiance s'éteint, le chapitre s'ouvre après HUB_T.snd.leave s (une seule fois) */
 function enter(){const c=CH(card);if(!c||c.soon||leaving)return;
   leaving=true;$('hcGo').disabled=true;
-  /* première entrée : la carte se dépliera dans la tour, qui se prépare derrière elle (LB.seuil, 27-seuil.js) ; la septième tour y est peinte sur les mesures prêtées par le Hub */
-  try{const K=LB.SEUIL_T.cle,s=carteAVoir(card)&&card===7?HB.carte7():null;if(s)s.img={width:s.img.width,height:s.img.height};if(carteAVoir(card)&&(card<7||s))sessionStorage.setItem(K,JSON.stringify({n:card,sept:s}));else sessionStorage.removeItem(K)}catch(e){}
+  /* à chaque entrée (Kevin, 29 déc. : « On pourrait la garder à chaque fois »), la carte se dépliera dans la tour, qui se prépare derrière elle ; revu : tour déjà connue, chemin tracé, plus courte (LB.seuil, 27-seuil.js) ; la septième tour y est peinte sur les mesures prêtées par le Hub */
+  try{const K=LB.SEUIL_T.cle,v=!sansCarte()&&card<=LB.carte.MAX,s=v&&card===7?HB.carte7():null;if(s)s.img={width:s.img.width,height:s.img.height};if(v&&(card<7||s))sessionStorage.setItem(K,JSON.stringify({n:card,sept:s,revu:!carteAVoir(card)}));else sessionStorage.removeItem(K)}catch(e){}
   bell(card,0,S.enter);soon(()=>{if(!LB.audio.has('souffle'))return false;const ctx=LB.audio.ctx;if(ctx)LB.audio.play('souffle',{vol:S.breath.vol,when:ctx.currentTime+S.breath.delay});return true});
   amb.stop();vfxEnter(card);setTimeout(()=>{location.href=c.path+'?from='+LB.HUB.from},S.leave*1000)}
 /* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
@@ -561,7 +561,7 @@ function fins(on,dehors){if(on===finOpen)return;finOpen=on;if(on)close(false);$(
   if(!dehors)try{(on?$('finMenu').querySelector('[aria-pressed=true]'):$('finBtn')).focus({preventScroll:true})}catch(e){}}
 /* carte des Flèches (LB.carte, 08-carte.js) : la brume ouverte jusqu'à la dernière tour ouverte ; le retour Android la referme. Plus d'ouverture à l'arrivée au Hub (29 déc.) :
    elle se déplie (bruit de soie) au bouton « Carte », et seule, à la première entrée dans une tour (CARTE_ENTREE) : la page de la tour la montre (27-seuil.js), le Hub la lui demande (enter). Quittée en route : elle se rejoue.
-   Une tour déjà commencée (ancienne sauvegarde) ne la rejoue pas. */
+   Aux entrées suivantes, tour déjà commencée comprise : la même, chemin déjà tracé, dépliage plus court. */
 let carteVue=null;
 const atteinte=()=>{const st=states();let z=1;for(let n=2;n<=LB.carte.MAX;n++)if(st[n]==='play'||st[n]==='done')z=n;return z};
 const lu=k=>LB.store.get(k,'0')==='1';

@@ -3075,17 +3075,17 @@ LB.seuil=(()=>{
   const clef=e=>{if(!la||!/^(Enter|Escape| |Arrow.*|Tab)$/.test(e.key))return;e.stopImmediatePropagation();e.preventDefault();if(e.type==='keydown'&&!e.repeat&&carte&&/^(Enter|Escape| )$/.test(e.key))carte.passe()};
   function leve(doux){if(!la)return;la=false;removeEventListener('keydown',clef,true);removeEventListener('keyup',clef,true);if(sc)sc.part();box.remove();box=null;if(!doux)LB.fx.arrive()}
   function calme(fin){let n=0,p=0,t0=0;const f=t=>{if(!t0)t0=t;n=p&&t-p<T.calme[1]?n+1:0;p=t;n>=T.calme[0]||t-t0>T.calme[2]*1000?fin():requestAnimationFrame(f)};requestAnimationFrame(f)}
-  function prepare(tout,pret){const fin=()=>{if(!tout)LB.prep.arrete();calme(pret)};const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
-    const film=()=>{if(!intro||intro.seen()||LB.lowMem)return fin();intro.prepare(LB.PREP_T.presse,tout);LB.prep.finit(fin,T.patience[+tout])};
-    image(()=>{try{if(sc)sc.batir()}finally{const t=performance.now(),peint=()=>image(()=>{if(sc&&!sc.pret()&&performance.now()-t<T.images*1000)return peint();try{if(sc)sc.peint()}finally{image(film)}});peint()}})}
+  function prepare(tout,pret,av){av=av||(()=>{});let id=0;const fin=()=>{clearInterval(id);av(.92);if(!tout)LB.prep.arrete();calme(pret)};const image=f=>requestAnimationFrame(()=>setTimeout(()=>{try{f()}catch(e){LB.journal.note(e);console.warn('seuil',e)}},0));
+    const film=()=>{if(!intro||intro.seen()||LB.lowMem)return fin();intro.prepare(LB.PREP_T.presse,tout);const n=LB.prep.reste();id=setInterval(()=>av(.5+.4*(1-LB.prep.reste()/Math.max(1,n))),90);LB.prep.finit(fin,T.patience[+tout])};
+    image(()=>{try{if(sc)sc.batir()}finally{av(.25);const t=performance.now(),peint=()=>image(()=>{if(sc&&!sc.pret()&&performance.now()-t<T.images*1000)return peint();try{if(sc)sc.peint()}finally{av(.5);image(film)}});peint()}})}
   function deplie(d){const s=document.createElement('script'),sans=()=>prepare(false,()=>leve());s.src='../carte-vue.js';s.onerror=()=>{s.remove();sans()};
     s.onload=()=>{s.remove();const f=window.LB_CARTE_VUE;delete window.LB_CARTE_VUE;if(!f)return sans();f(LB);
       if(LB.feats&&LB.feats.carte)LB.feats.carte(d.n);
-      carte=LB.carte.ouvre({n:d.n,sept:d.sept,arrivee:true,racine:'../',attend:pret=>prepare(true,pret),onPart:()=>leve(true),
-        onFin(vu){carte=null;if(vu){LB.store.set(T.vue(d.n),'1');LB.store.set('lb-ch1-carte','1');try{sessionStorage.removeItem(T.cle)}catch(e){}}else prepare(false,()=>leve())}})};
+      carte=LB.carte.ouvre({n:d.n,sept:d.sept,revu:d.revu,arrivee:true,racine:'../',attend:(pret,av)=>prepare(!d.revu,pret,av),onPart:()=>leve(true),
+        onFin(vu){carte=null;if(vu){if(!d.revu){LB.store.set(T.vue(d.n),'1');LB.store.set('lb-ch1-carte','1')}try{sessionStorage.removeItem(T.cle)}catch(e){}}else prepare(false,()=>leve())}})};
     document.head.appendChild(s)}
   function ouvre(n){if(parti||!tient())return;parti=true;addEventListener('keydown',clef,true);addEventListener('keyup',clef,true);
-    let d=null;try{d=JSON.parse(sessionStorage.getItem(T.cle))}catch(e){}if(!d||d.n!==n||LB.store.get(T.vue(n),'0')==='1')d=null;
+    let d=null;try{d=JSON.parse(sessionStorage.getItem(T.cle))}catch(e){}if(!d||d.n!==n||!d.revu&&LB.store.get(T.vue(n),'0')==='1')d=null;
     setTimeout(()=>d?deplie(d):prepare(false,()=>leve()),0)}   
   return{tient,ouvre,scene(s){sc=s},film(f){intro=f}};
 })();

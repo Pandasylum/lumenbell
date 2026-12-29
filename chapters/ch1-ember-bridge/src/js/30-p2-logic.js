@@ -78,7 +78,7 @@ function qTurn(){
 }
 /* l'ultime : 39-ultime-lac.js. La scène porte le cri, les coups et leur image */
 function qUlt(){
-  const m=departU(LAC.coups());RACCORD.prend();Q.rac=Q.time;Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
+  const m=departU(LAC.coups());m.prend(m);Q.enraged=true;MARQUES.rage(Q,Q.bhp,MARQUES_T.fond);
   Q.atk={kind:'lac',t:0,hits:m.hits.map(([k,at])=>({k,at,ok:null,done:false})),end:m.fin,miss:0,m};
   Q.boss.s='atk';Q.boss.t=0;
   say(_('Final assault.','Dernier assaut.'));
@@ -151,7 +151,7 @@ function qAtkStep(dt){
 function qAtkEnd(){
   const a=Q.atk,b=Q.boss;Q.atk=null;
   if(a.m&&!a.miss){qFinal();return}
-  if(a.m){RACCORD.prend();Q.rac=Q.time}
+  if(a.m){a.m.rend(a.m);Q.rac=Q.time}
   /* une rage va toujours au bout, même touchée ; un seul raté, et elle recommence sans riposte */
   if(Q.chain){
     if(a.miss)Q.chainMiss=true;

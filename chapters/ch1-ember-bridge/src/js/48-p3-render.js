@@ -12,7 +12,7 @@ function drawAura3(o,t){
     else{const v=(t*.9+i*.29)%1;FXN.lambeau(ctx,p[0]+Math.sin(t*5+i)*8,p[1]+30-v*80,9*(1-v),h*1.2*Math.sin(Math.PI*(v*.8+.15)),p[0]>0?8:-8,t*8+i)}
   });
   ctx.restore();
-  if(R.mode==='play'&&Math.random()<.45*k)R.sparks.push({x:o.x+rand(-120,120),y:DECK+o.dy-rand(20,330),vx:rand(-20,20),vy:-rand(50,130),g:-30,life:.9,max:.9,col:Math.random()<.5?'#ffb04a':'#ff7a2b',sz:rand(2,4)});
+  if(o&&R.mode==='play'&&Math.random()<.45*k)R.sparks.push({x:o.x+rand(-120,120),y:DECK+o.dy-rand(20,330),vx:rand(-20,20),vy:-rand(50,130),g:-30,life:.9,max:.9,col:Math.random()<.5?'#ffb04a':'#ff7a2b',sz:rand(2,4)});
 }
 /* Le Colosse du Clocher : le COLOSSE de la phase I (poses et effets de la maquette, voir 46-p3-boss.js) ; bossPose3 reste appelée à chaque image
    (cris, secousses, vapeur) et donne les mains des attaques absentes de la maquette. Les blessures de la seconde vie sont les fissures peintes du COLOSSE. */
@@ -24,7 +24,7 @@ function drawBoss3(){
   const ob=bossPose3(),t=R.time;
   const o=DYN.garde(GST.clocher(col3Pose,ob));VIVANT.encaisse(o);
   const bx=o.ported?R.bx:ob.x,dy=o.ported?0:(Math.abs(ob.dy)<=2.001?0:ob.dy);
-  COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
+  R.flm=o.flm||0;COL3.f={x0:bx+C3X+o.dx,y0:DECK+dy,bx,flip:!!ob.flip};
   const wd=R.healed?(R.wdAt==null?1:clamp01((R.time-R.wdAt)/.8)):0;
   /* première foudre : la grande enclume de l'épaule cède ; regain de vie : les ailes sont rongées puis retombent ; première foudre de la seconde vie : la grande corne se brise */
   const rT=R.healed?(R.wdAt!=null?R.wdAt:-99):null,ronge=rT!=null&&t>=rT+CN3.ronge,tombe=ronge?k3ez((t-rT-CN3.tombe[0])/CN3.tombe[1]):0;

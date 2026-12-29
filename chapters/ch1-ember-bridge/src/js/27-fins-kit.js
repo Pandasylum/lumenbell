@@ -35,8 +35,8 @@ const DEF=(()=>{const X=LB.fx,ez=u=>es(clamp01(u)),cl=clamp01,lerp=(a,b,u)=>a+(b
  function cadre(c,t,CAM,S){const k=reduce?{z:1,x:480,y:270}:CAM(t),z=k.z,x=Math.max(480/z,Math.min(960-480/z,k.x)),y=Math.max(270/z,Math.min(540-270/z,k.y)),s=reduce||!LB.access.get('shake')?0:Math.max(0,...S.map(([a,f,d])=>f*choc(t,a,d,0)));c.translate(480+sin(t*83)*s*.55,270+cos(t*71)*s);c.scale(z,z);c.translate(-x,-y)}
  /* ailes : attachées à la poitrine. Par aile : r angle (négatif : levée), p repli, k envergure ; elles traînent derrière le geste (vitesse lue sur la piste) */
  function ailes(CORPS,t,o){const a=CORPS(t),b=CORPS(t-.07),v=n=>Math.max(-1.1,Math.min(1.1,(a[n]-b[n])*1.7)),corps=((a.b+a.v+a.a)-(b.b+b.v+b.a))*1.4;
-  return(c,M)=>{[1,-1].forEach(sd=>{const n=sd<0?'L':'R',A=M.A,r=a['w'+n],p=a['p'+n],e=v('w'+n)-corps*sd;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);c.translate(sd*o.x,o.y);c.scale(sd,1);c.rotate(r+.02*sin(t*1.7+sd));const k=o.k*lerp(1,.6,Math.max(0,p));c.scale(k,k);
-   COLOSSE.aileV(c,sd<0,!!o.ronge,{l1:-e*.45+.02*sin(t*1.7-.7),l2:-e*.8+.03*sin(t*1.7-1.5),pli:p,creux:.24+Math.max(-.12,Math.min(.16,e*.25)),t:t+sd});c.restore()})}}
+  return(c,M)=>{[1,-1].forEach(sd=>{const n=sd<0?'L':'R',A=M.A,r=a['w'+n],p=a['p'+n],e=v('w'+n)-corps*sd;c.save();c.transform(A[0],A[1],A[2],A[3],A[4],A[5]);const k=o.k*lerp(1,.6,Math.max(0,p));let q={x:o.x,y:o.y,an:r+.02*sin(t*1.7+sd),k,ky:k,l1:-e*.45+.02*sin(t*1.7-.7),l2:-e*.8+.03*sin(t*1.7-1.5),pli:p,creux:.24+Math.max(-.12,Math.min(.16,e*.25))};if(o.lie)q=o.lie(n,q);/* lie : la scène part de l'aile du combat (GST.prise) */c.translate(sd*q.x,q.y);c.scale(sd,1);c.rotate(q.an);c.scale(q.k,q.ky);
+   COLOSSE.aileV(c,sd<0,!!o.ronge,{l1:q.l1,l2:q.l2,pli:q.pli,creux:q.creux,t:t+sd});c.restore()})}}
  /* la lanterne prend la lumière : filets courbes, un foyer qui gonfle, aucune étoile */
  /* un cœur de lumière : il éclaire ce qui l'entoure et se fond, sans bord */
  function foyer(c,p,r,t,n){const M=LB.matiere,k=1+.05*sin(t*19)+.04*sin(t*31+1);M.eclaire(c,p[0],p[1],r*7*k,.5);M.lueur(c,p[0],p[1],r*2.6*k,n||'255,226,160',.8)}
