@@ -36,3 +36,5 @@ Sept pièces branchées (source : dossier partagé son/theme-c7/src/scenes_c7.py
 Les phases II et III (parties 1 et 2) tirent leurs sorts avec `LB.combo` (`shared/js/18-tirage.js`) : deux au plus, trois en Difficile à la partie 2 de l’Umbryn après sa rage 2. `docs/decisions/2026-12-28-combos-communs.md`.
 ## 28 déc. 2026 — contres finaux de la montée
 Ils viennent de `docs/planches/src-c7-contres/` par `tools/c7_montee.py`. `EK` est vide au départ, `GS.version(1)` y met l'esprit de la salle ; `COUP` garde le point où le géant reçoit le coup. Après toute refabrication, regarder les six contres en images, dans le jeu. La caméra du contre bouge à chaque image : rien de cuit ne doit dépendre de l'échelle de l'écran (`fige`, `blessure` par quarts, `crochets.py`), sinon tout se recuit à chaque pas, mémoire et calcul. Une marque au sol se fixe par `MOULE.la`, pas sur `gx`, qui suit le géant.
+
+- 29 déc. : chaînes de la montée (salles I, IV, V, VI) branchées sur LB.chaine, retouche à la main dans 10-montee.js (c7_montee.py en panne). En attente de l'accord de Kevin (images : dossier partagé c7/chaines-montee/).
