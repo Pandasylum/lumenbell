@@ -67,7 +67,7 @@ function taille(){const d=Math.min(T.dpr,LB.dpr),w=Math.round(cv.clientWidth*d),
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(!COUR_D.pret||n!==kf){kf=n;COUR_D.cuit(n)}
   k=n;ox=(w/k-960)/2;oy=tel?Math.max(h/k-540,-T.monte):Math.min(0,(h/k-540)/2)}
 /* leçon du bloquer : la phrase et le bouton qui scintille, comme au C1 (LB.consigne, LB.leconBouton) */
-function lecon(){const J=COUR.J,u=J.u,T=J.T,att=J.att&&!J.combo,dif=J.dif&&!J.combo&&!J.res&&u>T.hit-LB.CONSIGNE_T.avant&&u<T.hit+.3;el.querySelector('.co-a').classList.toggle('hint',att);if(att||dif)LB.consigne('block',cv)}
+function lecon(){const J=COUR.J,u=J.u,T=J.T,att=J.att&&!J.combo,dif=J.dif&&!J.combo&&!J.res&&u>T.hit-LB.CONSIGNE_T.avant&&u<T.hit+.3;el.querySelector('.co-a').classList.toggle('hint',att);if((att||dif)&&!dite)LB.consigne('block',cv)}   /* la fenêtre d'explication dit déjà la même chose : la phrase n'apparaît qu'une fois la fenêtre fermée */
 function dessine(){taille();if(!k)return;lecon();c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);
   /* le coup reçu rougit les bords, comme en combat (pièce commune) */const J=COUR.J;if(J.touche>0){c.setTransform(cv.width/960,0,0,cv.height/540,0,0);LB.fx.touche(c,J.u-J.touche)}
   /* la fenêtre s'efface le temps du final d'« Entraîne-toi » */

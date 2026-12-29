@@ -129,6 +129,7 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
   check(L.attend&&L.fige,tag+' : le coup n attend pas l appui '+JSON.stringify(L));check(L.ok&&L.memo==='1'&&L.c1==null,tag+' : leçon non réussie ou mémoire du C1 touchée '+JSON.stringify(L));check(L.apres&&L.dur&&L.facile&&L.autre,tag+' : '+JSON.stringify(L));
   /* à l'écran : la phrase, le bouton, aucune phrase quand elle est faite */
   await pg.evaluate(()=>{localStorage.removeItem('lb-cour-lecon');window.__COUR.neuf('block','normal')});await pg.waitForFunction(()=>window.__COUR.J.att,null,{timeout:8000}).catch(()=>errs.push(tag+' : pas d attente à l écran'));await pg.waitForTimeout(300);
+  check(await pg.evaluate(()=>!document.querySelector('.lbcons')),tag+' : phrase en double avec la fenêtre d explication');await pg.click('#hcour .co-t');await pg.waitForTimeout(300);
   const E=await pg.evaluate(()=>({t:(document.querySelector('#hcour ~ .lbcons, .lbcons')||{}).textContent||'',h:document.querySelector('#hcour .co-a').classList.contains('hint'),an:getComputedStyle(document.querySelector('#hcour .co-a')).animationName}));
   check(/moment du coup/.test(E.t)||/Touche|Clique/.test(E.t),tag+' : pas de phrase : '+JSON.stringify(E));check(E.h,tag+' : le bouton ne scintille pas');if(tel)check(E.an==='wardHint',tag+' : animation du bouton '+E.an);
   if(process.env.VUES)await pg.screenshot({path:process.env.VUES+'/'+tag.replace(/ /g,'-')+'.png'});await ctx.close()}
