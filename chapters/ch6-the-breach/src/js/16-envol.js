@@ -48,7 +48,7 @@ const serre=()=>cale(200,190,100,60,c=>{const D=[[-1.05,44,10],[-.42,58,11.5],[.
 /* seule : la tête sans le corps (menu) */
 function init(seule){if(!Q.crane)Object.assign(Q,{crane:crane(),sourcil:sourcil(),mufle:mufle(),crocsH:crocsH(),crocsB:crocsB(),mach:machoire()});if(seule||Q.poit)return;VOL6.init();DN.init();Object.assign(Q,{poit:poitrail(),ep:epaule(),bras:bras(),serre:serre()})}
 /* l'aile bat de l'épaule : le bras part, la main suit un temps après */
-const aileF=(c,m,P,t)=>{const a=P.a||0,b=P.a2==null?a:P.a2;NO.aile(c,[40*m,-58],{t:t+(m>0?.3:0),a:lp(-1.02,.06,(a+1)/2),mir:m,k:1.12,ou:1,dech:.3,vn:1,tp:lp(.34,-.3,(b+1)/2),pli:lp(.12,-.1,(b+1)/2),B:[58*m,46]});c.save();c.translate(44*m,-54);c.scale(m*.95,.95);c.rotate(lp(-.75,.1,(a+1)/2));pose(c,DN.Q.racine);c.restore()};
+const aileF=(c,m,P,t)=>{const a=P.a||0,b=P.a2==null?a:P.a2;NO.aile(c,[40*m,-58],{t:t+(m>0?.3:0),a:lp(-1.02,.06,(a+1)/2),mir:m,k:1.12,ou:1,dech:.3,vn:1,flanc:.5,tp:lp(.34,-.3,(b+1)/2),pli:lp(.12,-.1,(b+1)/2),B:[58*m,46]});c.save();c.translate(44*m,-54);c.scale(m*.95,.95);c.rotate(lp(-.75,.1,(a+1)/2));pose(c,DN.Q.racine);c.restore()};
 /* où sont l'épaule, le coude, la serre. Serre levée : le coude passe d'un côté à l'autre par le bras tendu vers nous, et la paume tourne avec lui, sans jamais basculer d'un coup */
 const geoP=(m,P,main)=>{const E=[70*m,-8],s=P.s||0,H=main||[(60+34*s)*m,78+20*s-8*Math.abs(P.a||0)],l=92,dx=H[0]-E[0],dy=H[1]-E[1],lm=Math.max(l,Math.hypot(dx,dy)/2+1),A=coude(E,H,lm,lm,-m),an=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
   if(!main)return{E,H,C:A,a1:an(E,A),a2:an(A,H),ah:-m*.2*(1-s),k1:lm/l,k2:lm/l*1.02,s};
