@@ -108,7 +108,7 @@ function fil(u){const T=J.T,h=T.hit,d=T.dur[J.dk],E=J.ev,f=E.fin!=null?Math.max(
 const orb=(th,rx,ry,y)=>[CO[0]+Math.cos(th)*rx,(y||CO[1])-Math.sin(th)*ry,-Math.sin(th)];
 /* où est la boule : {p, r, z, s (étirement), dv (à dessiner derrière tout)} */
 function boulePos(u){const B=boulePos0(u),q=ez((u-J.fin+.8)/.7);if(q>0&&!B.orb)B.p=[lp(B.p[0],REPOS[0],q),lp(B.p[1],REPOS[1],q)];return B}
-function boulePos0(u){const T=J.T,A=bras(),P=pend(A),pr=ez((u-T.tell)/.34),rl=J.ev,sol0=q=>[lp(q[0],REPOS[0],1),REPOS[1]];
+function boulePos0(u){const T=J.T,A=bras(),P=pend(A),pr=ez((u-T.tell)/.34),rl=J.ev;
   const rebond=(t,i0,x1,vy,dur)=>{const v=cl(t/dur),x=lp(i0[0],x1,1-Math.pow(1-v,1.500)),g=1500;let y=i0[1]+vy*t+.5*g*t*t;if(y>REPOS[1]){const t1=(-vy+Math.sqrt(vy*vy+2*g*(REPOS[1]-i0[1])))/g,q=t-t1,vb=(vy+g*t1)*.42,tb=2*vb/g;y=q<tb?REPOS[1]-vb*q+.5*g*q*q:q-tb<tb*.42?REPOS[1]-vb*.42*(q-tb)+.5*g*(q-tb)*(q-tb):REPOS[1]}return[x,Math.min(y,REPOS[1])]};
   const levee=()=>[lp(REPOS[0],P[0],pr),lp(REPOS[1],P[1],pr)-Math.sin(pr*Math.PI)*10];
   if(J.g==='feinte'){const S=J.S,i=S.findIndex(s=>u<s.h),s=S[i],q=S[i<0?S.length-1:i-1],bout=s=>s.k==='f'?[HX+172,GY-10]:[GX+12,GY],court=s=>s&&s.k==='f'?lp(40,13,ez((u-s.h+T.arme)/.4)):40,P=pend(A,court(s));

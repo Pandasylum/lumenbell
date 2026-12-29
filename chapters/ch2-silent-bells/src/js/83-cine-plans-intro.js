@@ -94,7 +94,7 @@
       G.dep(1.2,()=>Q.brume(G,[[478,560,60,8,.3],[536,700,90,-6,.5]],'150,210,200'))}};
   /* ---- plan C : la plage, ce que la mer a rendu ---- */
   const LC=[836,206,66],MC={y0:292,y1:446,n:12,far:'#8fcfbf',mid:'#2b7780',near:'#14505c',amp:16,lam:[13,120],v:.46,cr:'rgba(200,248,232,.26)',lune:{x:836,w:[30,150],rgb:'226,255,240',a:.6,n:30}};
-  const EPB=['#1c1413','#6b4a35','#e2b483'],TO=['#4d5a58','#a5a894','#f0ecd0'];
+  const TO=['#4d5a58','#a5a894','#f0ecd0'];
   /* planche en volume : dessus, tranche, about rompu, clous, ombre */
   /* bois flotté : la planche commune (LB.bois), délavée par la mer ; un bout scié et arrondi, l'autre arraché en échardes, le dessous épais et mouillé */
   let BF=null;const flotte=()=>BF||(BF=LB.bois.de({bois:['#0e0d12','#33272a','#5e4539','#8b6b55','#b39a80','#dfd6bd'],fer:['#0e0a0d','#2e1a18','#5a3224','#8a5438','#bd8560','#e8d3b0']}));

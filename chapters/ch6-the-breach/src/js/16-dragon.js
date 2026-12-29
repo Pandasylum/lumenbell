@@ -23,7 +23,7 @@ const jambe=far=>cale(140,90,34,45,c=>{NO.plaques(c,[[-20,-22],[22,-27],[78,-14]
 const canon=far=>cale(110,70,26,35,c=>{NO.plaques(c,[[-14,-14],[20,-15],[60,-12],[62,12],[18,14],[-14,15]],[-18,-20,86,40],14,.4,(x,y)=>.28+.008*y,far?91:89);/* éperon */NO.corne(c,-6,-8,-2.5,24,7,.2,far?.16:.34);terni(c,far,-26,-35,110,70)},2);
 const rotule=far=>cale(80,70,40,35,c=>{eclat(c,[[-24,-16],[2,-24],[24,-10],[20,14],[-6,22],[-26,8]],[-4,-2],far?.24:.42,{ar:1.5});terni(c,far,-40,-35,80,70)},2);
 const pied=far=>cale(150,60,100,42,c=>{for(const [x,l,w] of [[16,40,10],[-4,56,11],[-22,58,11]]){eclat(c,[[x+10,-14],[x+8,2],[x-l*.52,5],[x-l*.5,-8],[x-12,-17]],[x-l*.12,-7],far?.22:.36,{ar:1.3});NO.corne(c,x-l*.46,-3,2.95,l*.62,6.5,-.3,far?.36:.56)}eclat(c,[[-26,-20],[14,-24],[28,-6],[6,4],[-30,0]],[-4,-12],far?.24:.42,{ar:1.3});terni(c,far,-100,-42,150,60)},2);
-const LC=88,LJ=74,LK=52;
+const LC=88,LJ=74;
 /* patte arrière. H hanche, F pointe du pied, au (x, y) du corps ; le genou part vers l'avant, le jarret vers l'arrière ; r : pied en l'air */
 function arriere(c,H,F,far,air){const k=far?2:'',J=[F[0]+lp(30,34,air),F[1]-lp(42,24,air)],d=Math.hypot(J[0]-H[0],J[1]-H[1]),m=Math.min(1,(LC+LJ-1)/d),Z=[H[0]+(J[0]-H[0])*m,H[1]+(J[1]-H[1])*m],A=coude(H,Z,LC,LJ,1),B=coude(H,Z,LC,LJ,-1),G=A[0]<B[0]?A:B,an=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]),P=[Z[0]+F[0]-J[0],Z[1]+F[1]-J[1]];
   pose(c,Q['pied'+k],P[0],P[1],air*-.55);pose(c,Q['canon'+k],Z[0],Z[1],an(Z,[P[0]+4,P[1]-8]));pose(c,Q['jambe'+k],G[0],G[1],an(G,Z));pose(c,Q['cuisse'+k],H[0],H[1],an(H,G));pose(c,Q['rotule'+k],G[0]-2,G[1],.2)}

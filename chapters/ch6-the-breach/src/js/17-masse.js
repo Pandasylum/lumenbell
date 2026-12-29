@@ -5,7 +5,6 @@ const HYm=GY+6;
 /* la masse d'un souffle ou d'un jet, à sa teinte : la poudre commune (LB.voiles), un dessous sombre puis des dessus qui prennent le jour. Aucun bord, aucun feston */
 /* un ton : les gammes du kit, ou l'or du Veilleur, en onze pas réguliers */const OR6=Array.from({length:11},(_,i)=>'#'+TO(i/10,1).match(/\d+/g).slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('')),GAMME6=tn=>tn==='or'?OR6:K6.R[tn];
 const masse=(c,B,tn,v)=>LB.matiere.masse(c,GAMME6(tn),B,v);
-const MASSE=masse;
 const grainsM=(c,tn,P,v,a)=>{LB.matiere.grains(c,GAMME6(tn),P,cl(v),a)};
 const flocM=tn=>(c,x,y,a,s)=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s*2.1,s*2.1);poly(c,[[-7,-1],[-3,-4],[3,-3],[7,0],[3,3.6],[-4,3]],T(tn,.2));poly(c,[[-7,-1],[-3,-4],[3,-3],[6,-.6],[1,.8],[-4,1]],T(tn,.62));c.restore()};
 /* nu : 0 le dôme est là, 1 rien ne l'arrête (20-combat.js) : la masse ne contourne plus rien, elle passe à travers lui, à hauteur de poitrine */

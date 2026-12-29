@@ -105,7 +105,7 @@ function tour(c,x,top,w,o){o=o||{};const pal=o.pal||(w<15?LOIN2:LOIN),q=rnd(x+3)
   {const [a,b]=pr(1),L=[];for(let i=5;i<=12;i++){const t=-PI2+Math.PI*i/12;L.push([x+a*Math.sin(t),b+3.2*z*Math.cos(t)+.4])}line(c,L,lit(.62),1*Math.max(.6,z))}
   c.fillStyle=ton(pal.pal,.3);c.beginPath();c.ellipse(x,top+.6,1.9*Math.max(.5,z),1.6*Math.max(.5,z),0,0,TAU);c.fill();
   /* fenêtre : encadrement en claveaux, ébrasement, lumière au fond, plombs */
-  if(o.fen){const k=z>.5?1:.5,yk=v=>top+72.4+(v-72.4)*(z>.5?1:.7);if(z>.5){const g=c.createRadialGradient(x,top+84,2,x,top+84,22);g.addColorStop(0,'rgba(255,190,110,.34)');g.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=g;c.fillRect(x-24,top+60,48,48);
+  if(o.fen){const k=z>.5?1:.5;if(z>.5){const g=c.createRadialGradient(x,top+84,2,x,top+84,22);g.addColorStop(0,'rgba(255,190,110,.34)');g.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=g;c.fillRect(x-24,top+60,48,48);
     poly(c,[[x-7,top+97],[x-7,top+79],[x-4.6,top+71],[x,top+68],[x+4.6,top+71],[x+7,top+79],[x+7,top+97]],'#150c20');
     for(let i=0;i<7;i++){const t0=Math.PI*(1-(i+.06)/7),t1=Math.PI*(1-(i+.94)/7),F=(u,v)=>{const t=lp(t0,t1,u),R=lp(3.7,7.2,v);return[x+Math.cos(t)*R,top+79.6-Math.sin(t)*R*1.42]};LB.pierre(c,F,5,6,.42+.24*i/7+(q()-.5)*.1,q,1,pal)}
     for(const s of [-1,1])for(let i=0;i<3;i++)LB.pierre(c,(u,v)=>[x+(s>0?lp(3.7,7.2+(i%2),u):lp(-7.2-(i%2),-3.7,u)),top+96.4-5.5*i-5*v],5,7,s>0?.62:.36,q,1,pal);
