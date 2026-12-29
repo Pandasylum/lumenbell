@@ -6,7 +6,7 @@ const RPR={};
 {const TAU=Math.PI*2,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,k)=>a+(b-a)*k,sm=v=>{v=cl(v);return v*v*(3-2*v)},H=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
 RPR.H=H;
 /* la brume d'embruns : une seule petite image, recopiée */
-let BR;const brume=()=>{if(!BR){BR=document.createElement('canvas');BR.width=BR.height=64;const c=BR.getContext('2d'),G=c.createRadialGradient(32,32,2,32,32,32);G.addColorStop(0,'rgba(196,234,226,.55)');G.addColorStop(.5,'rgba(160,212,206,.2)');G.addColorStop(1,'rgba(140,200,198,0)');c.fillStyle=G;c.fillRect(0,0,64,64)}return BR};
+let BR;const brume=()=>{if(!BR)BR=LB.cacheLayer(64,64,c=>{const G=c.createRadialGradient(32,32,2,32,32,32);G.addColorStop(0,'rgba(196,234,226,.55)');G.addColorStop(.5,'rgba(160,212,206,.2)');G.addColorStop(1,'rgba(140,200,198,0)');c.fillStyle=G;c.fillRect(0,0,64,64)},{k:1});return BR};
 RPR.brume=(c,x,y,l,h,a)=>{if(a<=.01)return;const o=c.globalAlpha;c.globalAlpha=o*Math.min(1,a);c.drawImage(brume(),x-l,y-h,l*2,h*2);c.globalAlpha=o};
 RPR.gerbe=(c,x,y,h,w,u,d,sd)=>{if(u<=0||u>=d)return;RPR.brume(c,x,y-h*.32*Math.sin(Math.PI*cl(u/d)),w*(1+.7*u/d),h*.62+8,.7*Math.sin(Math.PI*cl(u/d*.95+.05)));LB.matiere.jaillit(c,'mer',x,y,u,w,h*1.15,sd,d)};
 /* une ride à plat : l'eau se plisse en lames courtes, épaisses devant et fines derrière, trouées par endroits ; jamais un ovale tracé. R portée, u 0..1, pl aplatissement, e épaisseur */
