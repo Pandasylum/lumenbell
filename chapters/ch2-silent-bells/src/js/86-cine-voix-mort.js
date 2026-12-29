@@ -97,6 +97,8 @@ function eau(t){const[v0,vd]=VZ.vide,[c0,cd]=VZ.coule,x=vpos().x-12,P=pose(t);
 const CAM={z:piste([[-2.1,1],[-.2,1.10],[.9,1.12],[2.0,1.62],[3.6,1.68],[4.7,1.4],[5.3,1.38],[6.3,1.16],[7.2,1.14],[8.4,1.12],[9.7,1]]),x:piste([[-2.1,480],[-.2,520],[.9,548],[2,712],[3.6,706],[4.7,690],[5.3,640],[6.3,505],[7.2,510],[8.4,500],[9.7,480]]),y:piste([[-2.1,270],[-.2,254],[.9,252],[2,226],[3.5,232],[4.7,362],[5.25,362],[6.3,286],[7.2,290],[9.7,270]])};
 const cam=t=>{const z=CAM.z(t),hw=W/2/z,hh=H/2/z;return{z,x:Math.max(hw,Math.min(W-hw,CAM.x(t))),y:Math.max(hh,Math.min(H-hh,CAM.y(t)))}};
 const reflet=t=>{const[a,b,c,d]=VZ.reflet;return ez(sg(t,a,b))*(1-ez(sg(t,c,d)))};
+/* ce que fait la femme dans l'eau : le geste de la Voix, un souffle après elle */
+const geste=t=>{const e=ez(sg(t,VZ.tend[0]+.12,VZ.tend[1])),c=Math.sin((t-4)*2.1);return{tend:e,tete:lp(.13,-.02,e)+.012*c,ouvre:lp(.62,1,ez(sg(t,5.1,.5)))*(Math.abs(t-5.02)<.07?.1:1)}};
 /* la lumière de la lanterne : or du Lumen, un faisceau plein qui ondule, sans éclair ni étoile */
 const ORB=()=>({x:(S.orbX||HX+40)+(S.heroDX||0),y:(S.orbY||GY-170)+(S.heroDY||0)});
 function coup(t){if(t>.7)return;const o=ORB(),f=face(Math.min(t,-.001)),c=ctx,ch=ez(sg(t,...CF.charge))*(1-ez(sg(t,CF.tir+.1,.25)));
@@ -121,10 +123,14 @@ function mort(t){const vp=vpos();S.calme=1-ez((t+PRE)/KO);if(S.trace)for(const i
   eclats(t);larmes(t);souffle(t);if(!RIP.f())coup(t)}
 const lanterneAir=t=>{if(t<VZ.lanterne+VZ.chute)lanterne(t)};
 /* après l'eau : ce qui est sous la surface */
-function veilleuse(t,k0){const L=S.lagRef;if(!L||!L.keep)return;const k=k0!=null?k0:reflet(t),h=L.h,n=104,HB=104,im=L.keep;ctx.save();
+const onde={c:null};
+function veilleuse(t,k0){const L=S.lagRef;if(!L||!L.keep)return;const k=k0!=null?k0:reflet(t),h=L.h,im=L.keep,HB=Math.min(104,VUE.y+H/2/VUE.z-GY-3),e=HB/104,X=L.x0+L.w*(1-e)/2,lx=X+(L.lx-L.x0)*e;   /* elle tient toujours entière dans l'eau visible */ctx.save();
   VO.gl(ctx,L.x0+L.w/2+8,GY+HB*.45,120,'3,22,34',.85*k);
-  for(let i=0;i<n;i++){const u=i/n,d=(.7+2.2*u)*Math.sin(t*1.9+i*.17)+(1-k)*8*Math.sin(i*.33+t*3);ctx.globalAlpha=k*(1-.15*u);ctx.drawImage(im,0,im.height*(1-(i+1)/n*(HB/.52)/h),im.width,im.height/n*(HB/.52)/h,L.x0+d,GY+u*HB,L.w,HB/n+.3)}
-  ctx.globalAlpha=1;VO.gl(ctx,L.lx,GY+86,46,'90,232,212',.75*k);ctx.restore()}
+  /* l'ondulation se fait à part, par rangs de pixels entiers, puis le reflet se pose d'un coup : aucune rayure entre les rangs */
+  const w=im.width,ih=im.height,R0=ih*(1-200/h);if(!onde.c||onde.c.width!==w||onde.c.height!==ih)onde.c=LB.cacheLayer(L.w,h,()=>{},{k:w/L.w});
+  const q=onde.c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,ih);for(let y=R0|0;y<ih;y+=4){const u=(ih-y)/(ih-R0),i=u*104;q.drawImage(im,0,y,w,4,((.7+2.2*u)*Math.sin(t*1.9+i*.17)+(1-k)*8*Math.sin(i*.33+t*3))*w/L.w,y,w,4)}
+  ctx.globalAlpha=k*.94;ctx.scale(1,-1);ctx.drawImage(onde.c,0,R0,w,ih-R0,X,-(GY+HB),L.w*e,HB);
+  ctx.scale(1,-1);ctx.globalAlpha=1;VO.gl(ctx,lx,GY+(L.ly-GY)*e,40,'90,232,212',.4*k);ctx.restore()}
 function sous(t){veilleuse(t);if(t>=VZ.lanterne+VZ.chute)lanterne(t);const k=sg(t,VZ.lanterne+VZ.chute+.05,1.1);S.lampDim=k>0&&k<1?Math.sin(Math.PI*k)*(Math.sin(t*37)>-.3?1:.6):0;
   S.hatchPre=cl((t-(VZ.trappe-HATCH.pre))/HATCH.pre);if(S.hatchPre>0&&once('winch')){MUSIC.fx('chainSlip');MUSIC.fx('clank')}
   S.hatchK=ez(sg(t,VZ.trappe,.8));if(S.hatchK>0&&once('hatch')){MUSIC.fx('plant');S.shake=6}if(S.hatchK>0)glow(HATCH.x,GY-30,90,'rgba(79,224,204,.8)',.3*S.hatchK)}
@@ -132,4 +138,4 @@ function sous(t){veilleuse(t);if(t>=VZ.lanterne+VZ.chute)lanterne(t);const k=sg(
 const d=f=>t=>f(t-PRE);
 /* lueur de la lanterne dans le miroir : elle monte pendant le coup final et ne s'éteint qu'avec lui */
 const lueur=t=>t<VZ.eclat?ez((t+PRE)/PRE):0;
-return{veilleuse,piste,ez,sg,gerbe,ride,PRE,VZ,glace,lant,cam:d(cam),reflet:d(reflet),mort:d(mort),sous:d(sous),lueur:d(lueur),noir:t=>sg(t-PRE,...VZ.noir)}})();
+return{veilleuse,piste,ez,sg,gerbe,ride,PRE,VZ,glace,lant,cam:d(cam),reflet:d(reflet),geste:d(geste),mort:d(mort),sous:d(sous),lueur:d(lueur),noir:t=>sg(t-PRE,...VZ.noir)}})();

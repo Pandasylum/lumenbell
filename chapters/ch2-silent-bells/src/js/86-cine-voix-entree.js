@@ -131,8 +131,10 @@ const CAM={z:piste([[0,1.62],[1.0,1.5],[2.3,1.22],[2.9,1.28],[4.0,1.62],[4.42,1.
 const cam=t=>{const z=CAM.z(t),hw=W/2/z,hh=H/2/z;return{z,x:Math.max(hw,Math.min(W-hw,CAM.x(t))),y:Math.max(hh,Math.min(H-hh,CAM.y(t)))}};
 const NUIT=piste([[0,.62],[1.2,.52],[2.6,.44],[4.4,.52],[4.8,.26],[5.6,.12],[6.6,.10],[7.4,0]]);
 const reflet=t=>{const[a,b,c,d]=EZ.reflet;return ez(sg(t,a,b))*(1-ez(sg(t,c,d)))};
+/* la femme dans l'eau, à l'entrée : la main sur le cœur, elle relève les yeux */
+const geste=t=>({tend:0,tete:lp(.12,.02,ez(sg(t,6.0,.4))),ouvre:lp(.5,1,ez(sg(t,6.0,.3)))});
 function onde(t){MV.veilleuse(t,reflet(t));const u=(t-EZ.onde)/1.0;for(let i=0;i<3;i++)ride(MI.x,u*1.2-i*.14,170,.8,GY+44)}
 function entree(t){const vp={x:VPOS[0].x,y:VPOS[0].y};S.lagRef=null;S.vPose=null;S.calme=ez(sg(t,...EZ.calme));heros(t);CV.lagSnap(t,vp);const n=NUIT(t);if(n>.004)fadeAll(n);
   fantome(t);dedans(t);if(t<EZ.cede)voix(t);vol(t);buee(t);felure(t);biseau(t);if(t>=EZ.cede){morceaux(t,false);voix(t);morceaux(t,true)}eclat(t);chant(t);
   const s=t-EZ.cede;S.shake=s>0&&s<.5?7*(1-s/.5):t>EZ.fele[0]&&t<EZ.cede?1.6*sg(t,...EZ.fele):t>7.1&&t<7.7?4*(1-(t-7.1)/.6):0}
-return{EZ,arr,quand,cam,reflet,onde,eclaire,passante,entree,noir:t=>1-ez(sg(t,.05,.55))}})();
+return{EZ,arr,quand,cam,reflet,geste,onde,eclaire,passante,entree,noir:t=>1-ez(sg(t,.05,.55))}})();
