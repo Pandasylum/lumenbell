@@ -5,7 +5,7 @@
    Le bassin et la jupe tournent moins que le buste (TAILLE), une hanche avance quand l'autre recule ; la jambe qui porte plie dans l'axe de son pied, l'autre se tend. */
 const GE2=(()=>{const S1=avancee,am=secousse,PEL=[-10,-160],HA=[-44,-158],HB=[22,-158],TAI=[-10,-186],AN=PIED[0],AL=PIED[1],JB=144.4,TAILLE=.4;   /* bassin, hanches, taille, chevilles (avant, arrière), jambe tendue ; part de la bascule que prend le bassin */
 const V=(p,r,X,Y,o)=>({...PO[p],r,X,Y,...o}),B={rest:V('rest',0,0,1),
- thW:V('thW',.13,20,8,{H:[8,-154],A:3.0,c:-.12,L:[-164,-262],f:1}),thC:V('thW',.17,25,13,{H:[18,-148],A:3.03,c:-.15,L:[-160,-270],f:1}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
+ thW:V('thW',.13,20,8,{H:[-10,-150],A:3.0,c:-.12,L:[-164,-262],f:1}),thC:V('thW',.17,25,13,{H:[0,-144],A:3.03,c:-.15,L:[-160,-270],f:1}),thE:V('thE',-.13,-36,12,{H:[-63,-143],A:2.93,c:.02}),
  lowB:V('lowB',.11,20,17,{H:[30,-140],A:2.98,c:-.16}),lowC:V('lowB',.15,25,23,{H:[42,-138],A:3.04,c:-.18}),low:V('low',-.2,-34,27,{H:[-76,-98],A:2.75,c:.05}),
  over:V('over',.08,12,3,{H:[128,-338],A:-1.3,c:-.05,L:[-172,-246],f:1}),overC:V('over',.13,18,9,{H:[140,-334],A:-1.12,c:-.08,L:[-168,-256],f:1}),slam:V('slam',-.24,-38,25,{H:[-75,-138],A:2.94,c:.1}),perce:V('perce',-.44,-84,30,{c:.12}),
  pese:V('pese',-.17,-32,14,{H:[-70,-145],A:2.86,c:.06}),pese2:V('pese2',-.27,-42,28,{H:[-83,-141],A:2.94,c:.12}),cede:V('cede',.1,12,7,{H:[-60,-196],A:2.42,c:.16,M:[122,-206],g:1}),retombe:V('retombe',-.15,-26,21,{H:[-68,-112],A:2.8,c:.04}),
@@ -70,9 +70,9 @@ const cote=(s,k)=>[s*lp(.6,1,k),lp(.8,-.1,k)],leve=(S,H)=>ez(cl((S[1]-H[1]-4)/20
 /* main trop loin : l'épaule avance un peu, le bras ne s'allonge jamais */
 const porte=(S,H)=>{const d=Math.hypot(H[0]-S[0],H[1]-S[1]),u=Math.max(0,Math.min(14,d-UA-FA+2))/(d||1);return[S[0]+(H[0]-S[0])*u,S[1]+(H[1]-S[1])*u]};
 /* l'armure en pièces : jambes, buste, bras ; bl : ses blessures (PL4) ; froid : le sillage de la lame */
-function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=bas(st),{A,H}=st,ca=Math.cos(A),sa=Math.sin(A),Hl=[H[0]-ca*PRISE,H[1]-sa*PRISE],[hn,hl]=hanches(st),autourT=(O,D,r,f)=>{c.save();c.translate(...D);c.rotate(r);c.translate(-O[0],-O[1]);f();c.restore()},dans=f=>autourT(TAI,RB(TAI),st.r,f),jupe=f=>autourT(PEL,[PEL[0]+st.X,PEL[1]+st.Y],st.r*TAILLE,f),
-  va=(a,b,k)=>k?[lp(a[0],b[0],k),lp(a[1],b[1],k)]:a,Hn=va(H,st.L,st.f),Hf=va(Hl,st.M,st.g),fN=cl(((st.f||0)-.12)/.3),fF=cl(((st.g||0)-.12)/.3),serre=(E,P,k)=>k?lerpA(A,Math.atan2(P[1]-E[1],P[0]-E[0])-Math.PI/2,k):A;
-  P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([42,-156]),10,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>moitie(c,corps,1));dans(()=>moitie(c,corps,0));
+function armure(c,st,bl,froid){c.save();c.translate(SX,GY);const R=place(st),RB=bas(st),{A,H}=st,ca=Math.cos(A),sa=Math.sin(A),[hn,hl]=hanches(st),autourT=(O,D,r,f)=>{c.save();c.translate(...D);c.rotate(r);c.translate(-O[0],-O[1]);f();c.restore()},dans=f=>autourT(TAI,RB(TAI),st.r,f),jupe=f=>autourT(PEL,[PEL[0]+st.X,PEL[1]+st.Y],st.r*TAILLE,f),
+  va=(a,b,k)=>k?[lp(a[0],b[0],k),lp(a[1],b[1],k)]:a,/* la main de devant sous la garde, sans la couvrir ; l'autre au talon, et au milieu de la fusée quand elle tient seule */fN=cl(((st.f||0)-.12)/.3),au=l=>[H[0]-ca*l,H[1]-sa*l],Hn=va(au(6),st.L,st.f),Hf=va(au(lp(PRISE+4,17,fN)),st.M,st.g),fF=cl(((st.g||0)-.12)/.3),serre=(E,P,k)=>k?lerpA(A,Math.atan2(P[1]-E[1],P[0]-E[0])-Math.PI/2,k):A;
+  P1D.scelle(c,[160,2]);P1D.entrave(c,[160,-9],RB([40,-104]),6,1);FIN2.cuisse(c,hl,AL,'l');FIN2.cuisse(c,hn,AN,'n',bl>1?{...Q.jambes,...Q.jambes2}:null);const corps=CF4.tole.image()||Q[bl?'buste'+bl:'buste'];jupe(()=>moitie(c,corps,1));dans(()=>moitie(c,corps,0));
   /* une épaule et son bras, dans l'ordre où ils se cachent : l'épaulière coiffe le haut du bras, qui sort par son bord ; replié, l'avant-bras revient devant elle */
   const cou=(s,p,P0,far,kS)=>{const S0=R(p),E0=plie(S0,P0,UA,FA,cote(s,far?leve(S0,P0):0)).E,P=poignet(E0,P0,serre(E0,P0,kS)),k=far?leve(S0,P):0,S=porte(S0,P),L=far?Q.loin:PL4.proche(bl),V=cote(s,k),{E,M,k:kc}=plie(S,P,UA,FA,V),a=suitBras(E,S,st.r,far),nu=a<-.5;
     os(c,L.upper,UA,UA+28,S,E);const av=()=>{os(c,L.fore,FA,FA+30,E,M);cubitiere(c,L.cou,S,E,M,kc)};if(!nu)av();
