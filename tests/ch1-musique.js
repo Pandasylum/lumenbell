@@ -1,4 +1,4 @@
-// Musique du Chapitre I : tout est en fichiers. Le final part en trois fichiers aux instants de la table FIN ; après une pause, seuls ceux qui restent à venir repartent ;
+// Musique du Chapitre I : tout est en fichiers. Le final part en trois fichiers aux instants de la table FIN ; la pause les suspend sur place, et après un son coupé seuls ceux qui restent à venir repartent ;
 // le plan final et les montées des rages sont des fichiers ; aucun oscillateur (plus de synthèse). Hors ligne. Sortie attendue : errs []
 const fs=require('fs'),path=require('path'),launch=require('./launch'),leger=require('./leger');
 const ROOT=path.resolve(__dirname,'..'),S=n=>fs.readFileSync(path.join(ROOT,'shared/sounds/musique-c1-'+n+'.mp3')).toString('base64');
@@ -42,9 +42,14 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  // la valeur lue suit l'horloge audio (un bloc de retard) : on attend le plein volume et on mesure quand il arrive (un fondu d'entrée de 0,35 s le mettrait après 1,4 s)
  const av=await p.evaluate(()=>new Promise(o=>{const A=__t.LB.audio,t0=A.now();(function w(){const d=A.now()-t0;if(Math.abs(__t.MUS.bus.finale.gain.value-.65)<.01)o(d);else if(d>3)o(9);else setTimeout(w,10)})()}));
  ok(av<.6,'final : volume plein dès la foudre ('+av.toFixed(2)+' s)');
- await p.evaluate(()=>{__t.setPause(true)});await p.waitForTimeout(300);ok(await p.evaluate(()=>__t.MUS.cur===null),'pause : silence');
- await p.evaluate(()=>{window.__go=[];__t.getR().fin.t=__t.FIN.coup+.5;__t.setPause(false)});await p.waitForTimeout(400);
- ok((await joue()).length===1,'reprise après le coup au cœur : seul le fichier de la chute repart');
+ // pause (règle commune, docs/decisions/2026-12-28-sons-controle.md) : le contexte est suspendu, la piste reste en place et reprend où elle était, sans rien relancer
+ await p.evaluate(()=>{__t.setPause(true)});await p.waitForTimeout(300);ok(await p.evaluate(()=>__t.LB.audio.state==='suspended'&&__t.MUS.cur==='finale'),'pause : contexte suspendu, piste gardée');
+ await p.evaluate(()=>{window.__go=[];__t.setPause(false)});await p.waitForFunction(()=>__t.LB.audio.state==='running',null,{timeout:3000});await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>__t.LB.audio.state==='running')&&(await joue()).length===0,'reprise après la pause : la même piste continue, rien ne repart');
+ // son coupé puis rétabli, lui, arrête la musique : seuls les fichiers qui restent à venir repartent
+ await p.evaluate(()=>{__t.LB.audio.sound=false;__t.LB.audio.music=false});await p.waitForTimeout(300);ok(await p.evaluate(()=>__t.MUS.cur===null),'son coupé : silence');
+ await p.evaluate(()=>{window.__go=[];__t.getR().fin.t=__t.FIN.coup+.5;__t.LB.audio.sound=true;__t.LB.audio.music=true});await p.waitForTimeout(400);
+ ok((await joue()).length===1,'son rétabli après le coup au cœur : seul le fichier de la chute repart');
  await p.evaluate(()=>{window.__go=[];const R=__t.getR();R.apercu=true;R.fin.t=__t.FIN.fin+.01});await p.waitForFunction(()=>__t.MUS.key==='musique-large'&&__t.MUS.n===1,null,{timeout:5000});ok(true,'plan final : un tour de musique-large');
  ok(await p.evaluate(()=>window.__osc)===0,'aucun oscillateur');
  console.log('errs',JSON.stringify(errs));await b.close();process.exit(errs.length?1:0)})();

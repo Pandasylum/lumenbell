@@ -13,7 +13,7 @@
    ajouté par une balise script quand une scène le demande (scene / preload) ; « commun » (racine de sounds/) se charge au départ. Le fichier compressé (base64) reste en mémoire, seul le
    tampon décodé est libéré. Fichier absent ou illisible : le groupe reste muet, rien ne casse. */
 LB.audio=(()=>{
-  let ctx=null,master=null,sfx=null,mus=null,bg=false,held=false;
+  let ctx=null,master=null,sfx=null,mus=null,bg=false,held=false,reprise=false;
   const raw=new Map(),bufs=new Map(); /* fichiers son : nom -> données brutes ; nom -> AudioBuffer, false (illisible) ou null (décodage en cours), pour le contexte actuel */
   let gest=false; /* un vrai geste a eu lieu : le décodage peut commencer */
   /* groupes : nom -> liste de motifs (« nom » exact ou « préfixe* ») ; commun = motifs toujours gardés ; scène courante et scènes en avance = noms de groupes */
@@ -80,7 +80,7 @@ LB.audio=(()=>{
   function background(off){bg=off;try{if(ctx){if(off){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
   /* on=true : la carte de pause est à l'écran (LB.pause, 28-ui.js). Règle commune à tous les chapitres : le contexte est suspendu, musique, ambiance et bruitages
      reprennent à l'endroit exact où ils se sont arrêtés ; rien de neuf ne part tant qu'elle est là (docs/decisions/2026-12-28-sons-controle.md) */
-  function hold(on){held=on;try{if(ctx){if(on){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
+  function hold(on){reprise=held&&!on;/* le contexte met un instant à repartir : la piste reste « tenue » jusque-là, sinon la musique la croit coupée et repart */held=on;try{if(ctx){if(on){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
   /* fichiers son : base64 -> ArrayBuffer (une copie neuve à chaque décodage : decodeAudioData consomme son tampon) */
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
@@ -215,6 +215,6 @@ LB.audio=(()=>{
   /* défini à part : Object.assign recopierait la valeur des accesseurs au lieu de les garder */
   loadPack(COMMON); /* sons communs du chapitre (s'il en a) : dès le départ */
   Object.defineProperties(A,{ctx:{get:()=>ctx},teinte:{get:()=>tei},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
-    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg},held:{get:()=>held}});
+    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg},held:{get:()=>{if(reprise&&(!ctx||ctx.state==='running'))reprise=false;return held||reprise&&!bg}}});
   return A;
 })();

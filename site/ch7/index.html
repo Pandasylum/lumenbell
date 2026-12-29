@@ -317,7 +317,7 @@ LB.prep=(()=>{
     toile(){if(!cx){const c=document.createElement('canvas');c.width=c.height=1;cx=c.getContext('2d')}cx.setTransform(1,0,0,1,0,0);return cx}};
 })();
 LB.audio=(()=>{
-  let ctx=null,master=null,sfx=null,mus=null,bg=false,held=false;
+  let ctx=null,master=null,sfx=null,mus=null,bg=false,held=false,reprise=false;
   const raw=new Map(),bufs=new Map(); 
   let gest=false; 
   const grp=new Map();let com=[],cur=[],ahead=[],sceneK=null;
@@ -373,7 +373,7 @@ LB.audio=(()=>{
     return ctx;
   }
   function background(off){bg=off;try{if(ctx){if(off){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
-  function hold(on){held=on;try{if(ctx){if(on){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
+  function hold(on){reprise=held&&!on; held=on;try{if(ctx){if(on){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else ensure()}}catch(e){}}
   function bytes(d){
     if(typeof d!=='string')return d.slice(0);
     if(Uint8Array.fromBase64)return Uint8Array.fromBase64(d).buffer;   
@@ -480,7 +480,7 @@ LB.audio=(()=>{
   });
   loadPack(COMMON); 
   Object.defineProperties(A,{ctx:{get:()=>ctx},teinte:{get:()=>tei},dest:{get:()=>ctx&&ctx.destination},sfx:{get:()=>sfx},mus:{get:()=>mus},master:{get:()=>master},
-    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg},held:{get:()=>held}});
+    state:{get:()=>ctx?ctx.state:'none'},bg:{get:()=>bg},held:{get:()=>{if(reprise&&(!ctx||ctx.state==='running'))reprise=false;return held||reprise&&!bg}}});
   return A;
 })();
 LB.FPS_T={
