@@ -27,15 +27,15 @@ const RET=(()=>{
      chaque dalle part à l'instant où la tête passe, puis vit sa vie : bascule, rebond, repos ; à la fin elles se recouchent */
   const SL=new Map(),PAS=25;
   const lev=s=>s<=0?0:1-Math.exp(-s*11)*Math.cos(s*19);
-  function dalle(c,x,y,w,h,k,sens,q,dev){if(k<.02)return;   /* k : redressement 0 à 1 ; dev : rangée de devant (on voit la terre de dessous) */
-    const H=h*k,sk=(sens*8+(q-.5)*38)*k,a=[x-w/2,y],b=[x+w/2,y+(q-.5)*3],e=[x+w/2+sk-w*.06,y-H*(.82+.3*q)],d=[x-w/2+sk+w*.1,y-H],ep=4.5*Math.min(1,k*1.6);
-    k3poly(c,[[a[0]-2,a[1]+2],[b[0]+2,b[1]+2],[e[0]+1.6,e[1]-1.6],[d[0]-1.6,d[1]-1.6]],'#120d24');
-    k3poly(c,[a,b,e,d],dev?'#3a2240':'#54547f');
-    if(dev){k3poly(c,[a,b,[k3l(b[0],e[0],.42),k3l(b[1],e[1],.42)],[k3l(a[0],d[0],.3),k3l(a[1],d[1],.3)]],'#7c2a26');k3poly(c,[a,b,[k3l(b[0],e[0],.16),k3l(b[1],e[1],.16)],[k3l(a[0],d[0],.12),k3l(a[1],d[1],.12)]],'#ff9a35')}
-    else{k3poly(c,[d,[k3l(d[0],e[0],.55),k3l(d[1],e[1],.55)],[k3l(a[0],b[0],.3),a[1]],a],'#7577a6');k3poly(c,[a,b,[k3l(b[0],e[0],.2),k3l(b[1],e[1],.2)],[k3l(a[0],d[0],.14),k3l(a[1],d[1],.14)]],'#a8432a')}
-    k3poly(c,[d,e,[e[0]+3*sens,e[1]-ep],[d[0]+3*sens,d[1]-ep]],'#c3c9ec')}
-  /* motte de terre retournée, éclairée par le haut */
-  function terre(c,x,y,w,h){if(w<2)return;k3poly(c,[[x-w,y+2],[x-w*.7,y-h*.6],[x-w*.15,y-h],[x+w*.45,y-h*.75],[x+w,y+1],[x+w*.3,y+4]],'#1d1028');k3poly(c,[[x-w*.7,y-h*.55],[x-w*.15,y-h*.95],[x+w*.45,y-h*.7],[x+w*.1,y-h*.25]],'#4b3354')}
+  /* un pavé du sommet soulevé : la pierre commune, en volume, taillée une fois (douze tirages) ; son dessous, ouvert sur la braise, est rougi. Il sort du sol, sa base reste prise dedans, son ombre dessous */
+  const PV=[],pave=(n,dev)=>{const i=n+(dev?12:0);return PV[i]||(PV[i]=LB.cacheLayer(76,72,g=>{const q=LB.da.rn(n*53+9),s=n%2?1:-1,o=FXN.PT.nuit;LB.pierre.morceau(g,q,38,62,n%3===2?LB.pierre.moellon(q,14,10):LB.pierre.plaque(q,17,11),6.5+2.5*q(),[(q()-.5)*.9,.34+.4*q(),s*(.42+.42*q())],s,o,0,dev?0:.45);
+    g.globalCompositeOperation='source-atop';const G=g.createLinearGradient(0,26,0,63);G.addColorStop(0,'rgba(255,110,40,0)');G.addColorStop(.5,'rgba(226,84,30,'+(dev?.3:.12)+')');G.addColorStop(1,'rgba(255,150,60,'+(dev?.85:.5)+')');g.fillStyle=G;g.fillRect(0,0,76,72)},{k:2.5}))};
+  function ombre(c,x,y,r,a){c.fillStyle='rgba(8,5,26,'+a+')';c.beginPath();c.ellipse(x+r*.12,y+1,r,r*.2,0,0,6.283);c.fill()}
+  function dalle(c,x,y,w,h,k,sens,q,dev){if(k<.02)return;   /* k : redressement 0 à 1 ; dev : rangée de devant */
+    const z=Math.max(.42,Math.min(1.15,w/30*.6+h/36*.45)),n=((Math.floor(q*97)%6)*2+(sens>0?1:0))%12;ombre(c,x,y+2,19*z,.5*Math.min(1,k*2));
+    c.save();c.beginPath();c.rect(x-60,y-120,120,122+2*z);c.clip();c.translate(x,y+(1-Math.min(1.12,k))*30*z+3*z);c.rotate((1-k)*.22*sens);c.scale(z,z);c.drawImage(pave(n,dev),-38,-62,76,72);c.restore()}
+  /* moellons retournés : la même pierre, en petit */
+  function terre(c,x,y,w,h){if(w<2)return;const i=Math.abs(Math.round(x*7));ombre(c,x,y+1,w*.95,.42);LB.pierre.vole(c,i,x,y-h*.42,(i%7-3)*.09,Math.min(14,w*.8),FXN.PT.nuit)}
   function sillon(c,x0,x1,u,al){if(u<=0||al<=0)return;const t=R?R.time:0,cle=Math.round(x1);let m=SL.get(cle);
     if(!m||t-m.der>.4||t<m.der||u<m.av-.35){m={x0,x1,p:[],av:0,der:t};SL.set(cle,m);if(SL.size>6)SL.delete(SL.keys().next().value)}
     m.der=t;m.av=u;x0=m.x0;const L=Math.abs(x1-x0),sg=x1<x0?-1:1,N=Math.max(3,Math.round(L/PAS)),f=reduce?1:0,Y=DECK+9,v=cl(u),nb=Math.min(N,Math.floor(v*N+.001));
@@ -46,22 +46,23 @@ const RET=(()=>{
     for(let i=0;i<=nb&&i<N;i++){const s=age(i);if(s<0)continue;const h=H[i],pose=1-(.3+.3*h[1])*ez((s-.12)/.45);if(h[2]<.24){const k=lev(s)*co,z=6+7*h[0];terre(c,X(i),Y-4,z*1.7*k,z*k);continue}dalle(c,X(i)+(h[0]-.5)*15,Y-5+h[1]*3,PAS*(.55+h[1]*.75),10+h[2]*h[2]*36,lev(s)*co*pose,-sg,h[3],0)}
     for(let i=0;i<=nb&&i<N;i++){const s=age(i);if(s<0)continue;const g=H[(i+3)%N],k=lev(s)*co;terre(c,X(i)+(g[1]-.5)*20,Y-1,(9+9*g[0])*k,(4+7*g[2])*k)}
     /* tranchée : lèvres déchirées, terre noire, braise qui court au fond et refroidit derrière la tête */
-    const bande=(k,col,dy,chaud)=>{const P=[],Q_=[];for(let i=0;i<=nb;i++){const z=i>=nb?tete:X(i)-sg*PAS*.35,e=Math.min(1,(i+.4)/1.6)*Math.min(1,(nb-i+.35)/1.4),g=H[Math.min(N,i)],w=(9+5*g[0])*k*e*co*(chaud?.5+.5*(1-ez((age(i)-.1)/.7)):1);P.push([z+(g[1]-.5)*7,Y+dy-w*.62-(i%2?1.5:0)*k]);Q_.push([z+(g[2]-.5)*7,Y+dy+w*.8+(i%2?0:2)*k])}if(P.length>1)k3poly(c,[...P,...Q_.reverse()],col)};
-    bande(1.25,'#120616',0);bande(.92,'#4a1420',.5);bande(.6,'#c2431c',1,1);bande(.34,'#ff9a35',1.2,1);bande(.14,'#ffe08a',1.2,1);
+    /* elle cherche son chemin d'un joint à l'autre, jamais droite */const yc=i=>{const g=H[Math.min(N,i)];const v=Math.floor(i/2);return Y+(H[Math.min(N,v*2)][3]-.5)*9+(i%2?(g[1]-.5)*8:0)};
+    const bande=(k,col,dy,chaud)=>{const P=[],Q_=[];for(let i=0;i<=nb;i++){const z=i>=nb?tete:X(i)-sg*PAS*.35,e=Math.min(1,(i+.4)/1.6)*Math.min(1,(nb-i+.35)/1.4),g=H[Math.min(N,i)],y0=yc(i),w=(9+5*g[0])*(.3+1.15*g[2]*g[2]+.25*g[3])*k*e*co*(chaud?.5+.5*(1-ez((age(i)-.1)/.7)):1);P.push([z+(g[1]-.5)*7,y0+dy-w*.62-(i%2?1.5:0)*k]);Q_.push([z+(g[2]-.5)*7,y0+dy+w*.8+(i%2?0:2)*k])}if(P.length>1)k3poly(c,[...P,...Q_.reverse()],col)};
+    {/* la tranchée : une vraie fente du dallage, sa paroi de pierre au fond */const P=[];for(let i=0;i<=nb;i++)P.push([i>=nb?tete:X(i)-sg*PAS*.35,yc(i)]);if(P.length>1)LB.fx.fente(c,P,(i)=>(8+4*H[Math.min(N,i)][0])*co*Math.min(1,(i+.5)/1.8)*Math.min(1,(nb-i+.4)/1.6),['#2a0c14','#251c3c','rgba(214,212,250,.34)'],61,.8)}bande(.6,'#c2431c',1,1);bande(.34,'#ff9a35',1.2,1);bande(.14,'#ffe08a',1.2,1);
     /* langues de feu qui s'échappent là où la terre vient de s'ouvrir */
     for(let i=Math.max(0,nb-6);i<=nb&&i<N;i++){const s=age(i);if(s<0||s>.5)continue;const k=Math.sin(Math.PI*cl(s/.5));FXN.flamme(c,X(i)+(H[i][1]-.5)*10,Y+3,6+4*H[i][2],(26+30*H[i][0])*k*co,-sg*12,t*16+i*1.7)}
     /* rangée de devant : le dessous des dalles, terre rougie par la braise */
     for(let i=0;i<=nb&&i<N;i++){const s=age(i)-.03;if(s<0)continue;const h=H[(i+5)%N],k=lev(s)*co;if(h[3]<.36){terre(c,X(i)+PAS*.3*sg,Y+14+h[2]*4,(8+8*h[0])*k,(5+5*h[1])*k);continue}dalle(c,X(i)+(h[1]-.5)*16+PAS*.4*sg,Y+12+h[2]*6,PAS*(.55+h[0]*.75),7+h[3]*15,k*(1-.35*ez((s-.1)/.45)),sg,h[2],1)}
     /* étrave : le sol gonfle devant la tête, mottes et poussière projetées */
     if(u<1.08&&!f){const b=.85+.15*Math.sin(t*40);[[-34,.45,1],[-14,.8,2],[8,1,3],[26,.55,4]].forEach(([dx,k,j])=>FXN.pierre(c,tete-sg*2+dx*sg*.8,Y-4-15*k*b,(8+9*k),.4*j+t*3*sg,'nuit',.7,j))}
-    if(!f)for(let i=0;i<=nb&&i<N;i++){const s=age(i);if(s<0||s>.75)continue;for(let j=0;j<3;j++){const g=H[(i*3+j*2)%N],vx=(g[0]-.35)*150*sg+(j-1)*40,vy=-(150+190*g[1]),y=Y-6+vy*s+520*s*s;if(y>Y+8)continue;const z=(2.6+4.6*g[2])*(1-.3*s),a=g[3]*6+s*(8+6*g[0]),A=Math.cos(a)*z,B=Math.sin(a)*z,x=X(i)+vx*s;k3poly(c,[[x+A,y+B],[x-B*.8,y+A*.8],[x-A,y-B],[x+B*.7,y-A*.7]],j===1?'#ff9a35':'#33203f');if(j!==1)k3poly(c,[[x+A,y+B],[x-B*.8,y+A*.8],[x-A,y-B]],j?'#8386b4':'#6b3a3c')}
+    if(!f)for(let i=0;i<=nb&&i<N;i++){const s=age(i);if(s<0||s>.75)continue;for(let j=0;j<3;j++){const g=H[(i*3+j*2)%N],vx=(g[0]-.35)*150*sg+(j-1)*40,vy=-(150+190*g[1]),y=Y-6+vy*s+520*s*s;if(y>Y+8)continue;const z=(2.6+4.6*g[2])*(1-.3*s),a=g[3]*6+s*(8+6*g[0]),x=X(i)+vx*s;if(j===1)LB.matiere.flammeche(c,x,y,Math.atan2(vy+1040*s,vx),z*1.5,i,t);else LB.pierre.vole(c,i*3+j,x,y,a,z*1.1,FXN.PT.nuit)}
       if(i%2===0&&s<.7){const k=s/.7;FXN.vol(X(i)+(H[i][0]-.5)*18-sg*16*k,Y-6-34*Math.sqrt(k),(6+13*Math.sqrt(k))*(k<.3?k/.3:1-(k-.3)/.7*.85))}}
     FXN.volutes(c,'#4d4570','#756fa0',.78*co)}
   /* sous le Veilleur : la terre gonfle, les dalles se soulèvent, la braise passe entre elles juste avant le jet */
   function bosse(c,x,u,t){if(u<=0)return;u=cl(u);const k=ez(u),Y=DECK+8,tr=reduce?0:Math.sin(t*46)*1.6*u;
-    k3poly(c,[[x-74*k-8,Y+5],[x-40*k,Y-5*k],[x,Y-8*k],[x+42*k,Y-5*k],[x+76*k+8,Y+4],[x+40*k,Y+13*k],[x-6,Y+16*k],[x-44*k,Y+12*k]],'#120616');
-    k3poly(c,[[x-58*k,Y+5],[x-28*k,Y-3*k],[x+4,Y-5*k],[x+34*k,Y-2*k],[x+58*k,Y+5],[x+24*k,Y+10*k],[x-26*k,Y+10*k]],'#c2431c');
-    k3poly(c,[[x-34*k,Y+4],[x-6,Y-2*k],[x+30*k,Y+3],[x+4,Y+8*k]],u>.7?'#ffe08a':'#ff9a35');
+    /* le sol se fend en étoile autour du point qui gonfle, la braise au fond */
+    ombre(c,x,Y+4,86*k,.4);const F=u>.7?['#ffd27a','#d4561c','rgba(255,222,160,.9)']:['#e8722a','#6a2030','rgba(255,196,150,.6)'];[[-1,.12,74],[1,.1,76],[-1,-.5,50],[1,-.42,48],[-1,.62,52],[1,.6,50]].forEach(([s,b,l],i)=>LB.fx.fente(c,[0,.22,.45,.7,1].map((v,j)=>[x+s*l*v*k,Y+4+b*20*v*k+(rnd(i*9+j)()-.5)*4*v]),(_,v)=>(i<2?7.5:4.6)*k*Math.pow(1-v,.8)+.3,F,i+3,.6));
+    LB.matiere.lueur(c,x,Y+2,46*k,'255,150,60',.55*u);
     [[-52,.2],[-26,.7],[2,.45],[28,.9],[52,.3]].forEach(([d,q],i)=>dalle(c,x+d*(.7+.45*k),Y-3+tr*(i%2?1:-1),30,(12+22*q)*(1+.25*u),k*(.5+.5*u),d<0?-1:1,q,0));
     [[-40,.6],[-8,.2],[24,.8],[48,.4]].forEach(([d,q],i)=>dalle(c,x+d*(.75+.4*k),Y+14+tr*(i%2?-1:1),28,8+13*q,k*(.5+.5*u),d<0?-1:1,q,1));
     for(let i=0;i<5;i++)FXN.flamme(c,x+(i-2)*20*k,Y+4,6,(16+34*u*(i%2?.7:1))*k,(i-2)*4,t*15+i*1.8)}
