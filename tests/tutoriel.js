@@ -1,4 +1,4 @@
-// Ecran « Tutoriel » du hub (site/src/js/09-tuto.js, LB.tuto) : onze entrees ; fermee = « Accessible dans le Chapitre N », jamais vide ; Bloquer, Esquiver et Le geste parfait ouverts des le debut ; un chapitre
+// Ecran « Tutoriel » du hub (site/src/js/09-tuto.js, LB.tuto) : onze entrees ; fermee = cadenas et « Chapitre N » dans la carte, « Accessible dans le Chapitre N » au-dessus, jamais vide ; les cinq gestes du Chapitre I ouverts des le debut ; un chapitre
 // termine ouvre les siennes ; un geste deja note reste ouvert ; clic, fleches et Echap ; une image absente de site/img/ ou une erreur de page echoue ;
 // ferme : canvas libere ; tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
 // Phrase de commande de chaque geste : au clavier, au doigt et a la manette, FR et EN, et avec « Tenir en deux appuis ».
@@ -9,7 +9,7 @@ const TYPE={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/
 const server=http.createServer((q,r)=>{const f=path.join(SITE,decodeURIComponent(q.url.split('?')[0]));
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
  r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'text/plain'});r.end(fs.readFileSync(f))});
-const OUVERTES=[3,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV','V','VI'];
+const OUVERTES=[5,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV','V','VI'];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await launch(),url='http://127.0.0.1:'+server.address().port+'/index.html?back=1';
  const ouvre=async(tag,[w,h],lang,keys)=>{const tel=h<500,ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage();
   pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('response',r=>{if(r.status()>=400)errs.push(tag+' : '+r.status()+' '+r.url())});
@@ -19,10 +19,11 @@ const OUVERTES=[3,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV',
  const FIN=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-end','1']));
  for(let n=0;n<=6;n++){const fr=n%2===0,tag='chapitre '+n+' fini',{ctx,pg}=await ouvre(tag,[1280,720],fr?'fr':'en',FIN(n)),e=await etat(pg);
   check(e.L.length===11&&e.L.filter(x=>x[0]).length===OUVERTES[n],tag+' : entrees ouvertes '+e.L.filter(x=>x[0]).length);
-  e.L.forEach(([ok,t],i)=>check(ok?t.length>2:t===(fr?'Accessible dansle Chapitre ':'Available inChapter ')+CHAP[i],tag+' : entree '+i+' « '+t+' »'));
+  e.L.forEach(([ok,t],i)=>check(ok?t.length>2:t===(fr?'Chapitre ':'Chapter ')+CHAP[i],tag+' : entree '+i+' « '+t+' »'));
   check(!e.cmd&&e.sel==='block',tag+' : commande');await ctx.close()}
  // un geste reussi sans avoir fini le chapitre ; clic, fleches, Echap, canvas libere
  {const tag='gestes',{ctx,pg}=await ouvre(tag,[1280,720],'fr',{'lb-tuto':'["jump","dodge"]'});let e=await etat(pg);check(e.sel==='block'&&e.titre==='Bloquer',tag+' : premiere entree ouverte '+e.sel);
+  check(e.L[2][1]==='Riposter'&&e.L[4][1]==='Trop tôt',tag+' : Riposter ou Trop tôt fermes sur une ancienne sauvegarde');
   await pg.click('.tu-li [data-id=jump]');e=await etat(pg);check(e.titre==='Sauter'&&/saut long/.test(e.p),tag+' : Sauter');
   for(let i=0;i<3;i++)await pg.keyboard.press('ArrowRight');e=await etat(pg);check(e.sel==='block',tag+' : fleche droite '+e.sel);
   await pg.click('.tu-li [data-id=hold]');e=await etat(pg);check(e.titre==='À débloquer'&&e.p==='Accessible dans le Chapitre II'&&e.cmd,tag+' : entree fermee '+e.p);await pg.keyboard.press('ArrowRight');await pg.keyboard.press('ArrowRight');
@@ -50,6 +51,12 @@ const OUVERTES=[3,5,7,8,9,10,11],CHAP=['I','I','I','I','I','II','II','III','IV',
     const attendu=deux&&DEUX[id]?DEUX[id]:GESTE[id];check(attendu[l].test(t),tag+' : '+id+' « '+t+' »');
     if(!SANS.includes(id))check(MOT[main][l].test(t),tag+' : '+id+' ne parle pas de la bonne commande « '+t+' »')}
    await ctx.close()}}
+ // cartes fermees (tutoriel et cour) : le texte tient dans sa carte, a gauche comme a droite, FR et EN, a toutes les tailles
+ for(const lang of['fr','en'])for(const v of[[1280,720],[1920,1080],[1000,700],[915,412],[740,360],[640,360]]){const tag='cartes fermees '+v.join('x')+' '+lang,{ctx,pg}=await ouvre(tag,v,lang,{});
+  const large=s=>pg.evaluate(async s=>{await document.fonts.ready;const L=[...document.querySelectorAll(s+' button')];return{n:L.filter(e=>e.matches('.off')).length,hors:L.filter(e=>{const c=e.getBoundingClientRect(),R=document.createRange();R.selectNodeContents(e);return[...R.getClientRects()].some(r=>r.width&&(r.left<c.left+1||r.right>c.right-1||r.top<c.top+2||r.bottom>c.bottom-2))}).map(e=>e.textContent)}},s);
+  let o=await large('#htuto .tu-li');check(o.n===6&&!o.hors.length,tag+' : '+JSON.stringify(o));
+  await pg.click('.tu-go');await pg.waitForTimeout(150);await pg.evaluate(()=>document.querySelector('#hcour').classList.add('co-ouv'));
+  o=await large('#hcour .co-g');check(o.n&&!o.hors.length,tag+' cour : '+JSON.stringify(o));await ctx.close()}
  // chaque scene une fois, dans l'ecran, sans debordement
  for(const [v,lang] of [[[1280,720],'fr'],[[915,412],'en'],[[740,360],'fr'],[[740,360],'en']]){const tag=v.join('x')+' '+lang,{ctx,pg}=await ouvre(tag,v,lang,FIN(v[0]===915?1:6));await pg.waitForTimeout(500);
   for(const id of await pg.evaluate(()=>[...document.querySelectorAll('.tu-li button')].map(x=>x.dataset.id))){await pg.click('.tu-li [data-id='+id+']');await pg.waitForTimeout(120);

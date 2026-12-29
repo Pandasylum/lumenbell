@@ -32,7 +32,6 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 /* téléphone étroit : le texte se serre, et le bouton des gestes aussi, pour que la fenêtre reste sous les pieds */
 @media (max-height:520px) and (max-width:700px){#hcour .co-m button{font-size:14px;gap:6px;padding:5px 9px 8px 8px}#hcour .co-t{padding:6px 14px 2px 6px}#hcour .co-t h3{font-size:12.5px}#hcour .co-t p,#hcour .co-t .cm{font-size:11px;line-height:1.1;margin-top:0}}
 @keyframes coTel{from{opacity:0;transform:translateY(8px)}}
-.tu-li .off i{font-style:normal}
 /* bouton d'action : celui des combats (LB.LAND_T.ward, LB.WARD_FX), au doigt seulement ; au-dessus des gestes sur une tablette, dans le coin sur un téléphone */
 #hcour .co-a{all:unset;box-sizing:border-box;position:absolute;z-index:1;display:none;place-items:center;isolation:isolate;right:max(${W.m}px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);width:136px;height:136px;color:var(--fg);--ward:${LB.WARD_FX.rest};cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 #hcour .co-a::before,#hcour .co-a::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:${W.cut};background:var(--ward)}
@@ -44,9 +43,9 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 #hcour .co-m{display:block;position:absolute;margin:0;left:max(${W.m}px,env(safe-area-inset-left));bottom:max(${W.m}px,env(safe-area-inset-bottom))}
 #hcour .co-m button{display:flex;align-items:center;gap:9px;min-height:54px;padding:5px 15px 8px 13px;font-size:16px;white-space:nowrap}#hcour .co-m .fl{width:15px;height:15px;stroke:var(--fg);stroke-width:2.6}
 #hcour:not(.co-ouv) .co-g,#hcour.co-ouv :is(.co-m,.co-a){display:none}}
-@media (max-height:520px){#hcour .co-g .off span{font-size:11px;letter-spacing:0;white-space:nowrap}#hcour .co-g .off b{font-size:12.5px;white-space:nowrap}#htuto .tu-li button.off span,#htuto .tu-li button.off i{display:none}#hcour .co-g .off span{font-size:11px!important}#hcour .co-g .off b{font-size:12.5px!important}}
-@media (max-height:520px) and (max-width:950px){#hcour .co-g .off span,#hcour .co-g .off i{display:none}}
-@media (max-height:520px) and (max-width:800px){#hcour .co-g .off b{font-size:11px!important;letter-spacing:0}}
+@media (max-height:520px){#hcour .co-g .off b{font-size:12.5px}}
+@media (max-height:520px) and (max-width:800px){#hcour .co-g button{font-size:12.4px}#hcour .co-g .off b{font-size:11px}}
+@media (max-height:520px) and (max-width:720px){#hcour .co-g{gap:4px}#hcour .co-g button{font-size:11px}#hcour .co-g .off b{font-size:10.3px}}
 /* phrase de la leçon (LB.consigne) : au-dessus de la rangée des gestes ; sur téléphone, après le bouton du geste */
 #hcour .lbcons{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 98px);left:50%;transform:translateX(-50%);font-size:20px;padding:6px 18px 8px}
 @media (max-height:520px){#hcour .lbcons{bottom:max(${W.m}px,env(safe-area-inset-bottom));left:calc(var(--co-m,145px) + max(${W.m}px,env(safe-area-inset-left)) + 14px);transform:none;font-size:16px;max-width:calc(100% - var(--co-m,145px) - 190px)}}
@@ -91,7 +90,7 @@ function rendu(){if(!el){el=document.createElement('div');el.id='hcour';el.setAt
   const D={easy:LB._('Easy','Facile'),normal:LB._('Normal','Normal'),hard:LB._('Hard','Difficile')};
   for(const id of DK){const b=document.createElement('button');b.type='button';b.dataset.d=id;b.textContent=D[id];b.addEventListener('click',()=>{dk=id;marque();neuf(suite());cible()});el.querySelector('.co-d').append(b)}
   for(const id of G){const b=document.createElement('button'),ok=ouverte(id),f=LB.tuto.ferme(id==='combo'?'dodge':id);b.type='button';b.dataset.g=id;b.disabled=!ok;b.className=ok?'':'off';
-    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<span>'+f[2]+'</span><b>'+f[3]+'</b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
+    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<b>'+f[2].replace(' ',' <i>')+'</i></b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
   el.querySelector('.co-m button').addEventListener('click',()=>menu(true));
   /* la cour entière et le bouton d'action jouent pareil ; gestes montrés : toucher la cour les range, sans jouer */
   const A=el.querySelector('.co-a');A.setAttribute('aria-label',LB._('Action','Action'));

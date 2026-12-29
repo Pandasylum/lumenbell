@@ -3828,7 +3828,7 @@ LB.tenir=(()=>{const T=LB.TENIR_T,alerte=(d,t)=>d.t0!=null&&t-d.f0>T.ambre*d.fat
       else if(d.t0!=null)LB.drawDome(c,x,y,{a:LB.domeAlpha(t-d.t0),t,warn:alerte(d,t)})}}})();
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   
-  libre:['block','dodge','parfait']};   
+  libre:['block','dodge','riposte','parfait','tot']};   
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
 LB.leconBouton=(on,bat)=>{const w=LB.$('ward');if(!w)return;if(w.classList.contains('hint')!==!!on)w.classList.toggle('hint',!!on);if(w.classList.contains('bat')!==!!(on&&bat)){w.classList.toggle('bat',!!(on&&bat));w.style.setProperty('--bat',(bat||0)+'s')}};
 LB.tuto={
@@ -3846,7 +3846,7 @@ LB.tuto={
     hammer:[LB._("Mash","Marteler"),LB._("This attack just keeps pushing. Push it back, step by step.","Ce coup ne s'arrête pas, il pousse. Repousse-le, pas à pas.")],
     jump:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
-  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,c]},
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{
       parfait:{pc:LB._("*Click* or press *{t}* at the very last moment.","*Clique* ou appuie sur *{t}* au tout dernier instant."),
@@ -8366,7 +8366,6 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 /* téléphone étroit : le texte se serre, et le bouton des gestes aussi, pour que la fenêtre reste sous les pieds */
 @media (max-height:520px) and (max-width:700px){#hcour .co-m button{font-size:14px;gap:6px;padding:5px 9px 8px 8px}#hcour .co-t{padding:6px 14px 2px 6px}#hcour .co-t h3{font-size:12.5px}#hcour .co-t p,#hcour .co-t .cm{font-size:11px;line-height:1.1;margin-top:0}}
 @keyframes coTel{from{opacity:0;transform:translateY(8px)}}
-.tu-li .off i{font-style:normal}
 /* bouton d'action : celui des combats (LB.LAND_T.ward, LB.WARD_FX), au doigt seulement ; au-dessus des gestes sur une tablette, dans le coin sur un téléphone */
 #hcour .co-a{all:unset;box-sizing:border-box;position:absolute;z-index:1;display:none;place-items:center;isolation:isolate;right:max(${W.m}px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);width:136px;height:136px;color:var(--fg);--ward:${LB.WARD_FX.rest};cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 #hcour .co-a::before,#hcour .co-a::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:${W.cut};background:var(--ward)}
@@ -8378,9 +8377,9 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 #hcour .co-m{display:block;position:absolute;margin:0;left:max(${W.m}px,env(safe-area-inset-left));bottom:max(${W.m}px,env(safe-area-inset-bottom))}
 #hcour .co-m button{display:flex;align-items:center;gap:9px;min-height:54px;padding:5px 15px 8px 13px;font-size:16px;white-space:nowrap}#hcour .co-m .fl{width:15px;height:15px;stroke:var(--fg);stroke-width:2.6}
 #hcour:not(.co-ouv) .co-g,#hcour.co-ouv :is(.co-m,.co-a){display:none}}
-@media (max-height:520px){#hcour .co-g .off span{font-size:11px;letter-spacing:0;white-space:nowrap}#hcour .co-g .off b{font-size:12.5px;white-space:nowrap}#htuto .tu-li button.off span,#htuto .tu-li button.off i{display:none}#hcour .co-g .off span{font-size:11px!important}#hcour .co-g .off b{font-size:12.5px!important}}
-@media (max-height:520px) and (max-width:950px){#hcour .co-g .off span,#hcour .co-g .off i{display:none}}
-@media (max-height:520px) and (max-width:800px){#hcour .co-g .off b{font-size:11px!important;letter-spacing:0}}
+@media (max-height:520px){#hcour .co-g .off b{font-size:12.5px}}
+@media (max-height:520px) and (max-width:800px){#hcour .co-g button{font-size:12.4px}#hcour .co-g .off b{font-size:11px}}
+@media (max-height:520px) and (max-width:720px){#hcour .co-g{gap:4px}#hcour .co-g button{font-size:11px}#hcour .co-g .off b{font-size:10.3px}}
 /* phrase de la leçon (LB.consigne) : au-dessus de la rangée des gestes ; sur téléphone, après le bouton du geste */
 #hcour .lbcons{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 98px);left:50%;transform:translateX(-50%);font-size:20px;padding:6px 18px 8px}
 @media (max-height:520px){#hcour .lbcons{bottom:max(${W.m}px,env(safe-area-inset-bottom));left:calc(var(--co-m,145px) + max(${W.m}px,env(safe-area-inset-left)) + 14px);transform:none;font-size:16px;max-width:calc(100% - var(--co-m,145px) - 190px)}}
@@ -8420,7 +8419,7 @@ function rendu(){if(!el){el=document.createElement('div');el.id='hcour';el.setAt
   const D={easy:LB._('Easy','Facile'),normal:LB._('Normal','Normal'),hard:LB._('Hard','Difficile')};
   for(const id of DK){const b=document.createElement('button');b.type='button';b.dataset.d=id;b.textContent=D[id];b.addEventListener('click',()=>{dk=id;marque();neuf(suite());cible()});el.querySelector('.co-d').append(b)}
   for(const id of G){const b=document.createElement('button'),ok=ouverte(id),f=LB.tuto.ferme(id==='combo'?'dodge':id);b.type='button';b.dataset.g=id;b.disabled=!ok;b.className=ok?'':'off';
-    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<span>'+f[2]+'</span><b>'+f[3]+'</b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
+    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<b>'+f[2].replace(' ',' <i>')+'</i></b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
   el.querySelector('.co-m button').addEventListener('click',()=>menu(true));
   const A=el.querySelector('.co-a');A.setAttribute('aria-label',LB._('Action','Action'));
   for(const z of[cv,A]){z.addEventListener('pointerdown',e=>{e.preventDefault();cible();if(z===cv&&menuOuvert()){menu(false);return}try{z.setPointerCapture(e.pointerId)}catch(x){}A.classList.add('down');COUR.appui()});
@@ -8560,15 +8559,15 @@ ${U}#htList{display:block;overflow:visible;margin:0;padding:0;list-style:none}
 .tu-li button[aria-pressed=true]::after{background:var(--ch-tl) 0 0/260px 84px,var(--lis)}
 .tu-li .off{color:color-mix(in srgb,var(--fg) 74%,var(--matter))}.tu-li .off svg{stroke:color-mix(in srgb,var(--lis) 75%,var(--matter));width:21px;height:21px}
 .tu-li .off::before{opacity:.42}.tu-li .off::after{background:var(--ch-tx) 0 0/260px 84px,color-mix(in srgb,var(--matter) 45%,var(--night))}
-.tu-li button.off[aria-pressed=true]{color:var(--ink)}.tu-li button.off[aria-pressed=true]::after{background:color-mix(in srgb,var(--lis) 78%,var(--matter))}.tu-li button.off[aria-pressed=true] span,.tu-li button.off[aria-pressed=true] svg{color:var(--ink)!important;stroke:var(--ink)}
-.tu-li .off span{font-size:11px;letter-spacing:0;color:color-mix(in srgb,var(--fg) 66%,var(--matter))}
-.tu-li .off b{font-weight:700;font-size:12.5px;letter-spacing:0;white-space:nowrap}
+.tu-li button.off[aria-pressed=true]{color:var(--ink)}.tu-li button.off[aria-pressed=true]::after{background:color-mix(in srgb,var(--lis) 78%,var(--matter))}.tu-li button.off[aria-pressed=true] svg{stroke:var(--ink)}
+.tu-li .off b{font-weight:700;font-size:12.5px;line-height:1.15;letter-spacing:0;white-space:nowrap}.tu-li .off i{display:block;font-style:normal;font-size:1.2em}
 html.kbd .tu-li button:focus-visible{outline:2px solid var(--lis);outline-offset:3px}
-@media (min-width:1500px) and (min-height:800px){${U}#htuto .hsbox{width:1010px;padding:26px 44px 30px}${U}#htuto h2{font-size:36px}.tu-tx{min-height:142px}.tu-tx h3{font-size:32px}.tu-tx p{font-size:21px}.tu-cmd{font-size:20px;margin-top:12px}.tu-li button{min-height:90px;font-size:16px}.tu-li .off span{font-size:12.5px}.tu-li .off b{font-size:14px}.tu-li svg{width:32px;height:32px}}
+@media (min-width:1500px) and (min-height:800px){${U}#htuto .hsbox{width:1010px;padding:26px 44px 30px}${U}#htuto h2{font-size:36px}.tu-tx{min-height:142px}.tu-tx h3{font-size:32px}.tu-tx p{font-size:21px}.tu-cmd{font-size:20px;margin-top:12px}.tu-li button{min-height:90px;font-size:16px}.tu-li .off b{font-size:14.5px}.tu-li svg{width:32px;height:32px}}
 @media (max-height:520px){${U}#htuto{padding:4px}${U}#htuto .hsbox{width:min(760px,100%);max-height:none;padding:9px 24px 13px}${U}#htuto h2{font-size:21px;margin:0 0 5px}${U}#htuto .hsx{top:0;right:4px}
  .tu-sc{aspect-ratio:auto;height:calc(100dvh - 240px);min-height:112px;width:calc((100dvh - 240px)*3.2);max-width:100%}
  .tu-tx{min-height:87px;padding-top:7px}.tu-tx h3{font-size:21px}.tu-tx p{margin-top:2px;font-size:15.5px;line-height:1.2}.tu-cmd{margin-top:3px;min-height:32px;font-size:15.5px;gap:9px}.tu-k svg{width:25px;height:29px}
- .tu-li{gap:5px;margin-top:5px}.tu-li button{min-height:62px;padding:6px 2px 6px;gap:2px;font-size:11.5px}.tu-li svg{width:22px;height:22px}.tu-li .off svg{width:17px;height:17px}.tu-li .off span{font-size:9.8px}.tu-li .off b{font-size:11.3px}}
+ .tu-li{gap:5px;margin-top:5px}.tu-li button{min-height:62px;padding:6px 2px 6px;gap:2px;font-size:11.5px}.tu-li svg{width:22px;height:22px}.tu-li .off svg{width:17px;height:17px}.tu-li .off b{font-size:11px}}
+@media (max-height:520px) and (max-width:720px){${U}#htuto .hsbox{padding:9px 13px 13px}.tu-li{gap:4px}.tu-li button{font-size:10.3px}.tu-li .off b{font-size:10.3px}}
 `};
 const KEY={pc:'<svg viewBox="0 0 24 27"><path class="plein" d="M12 2.500C7.500 2.500 5 5.500 5 9.500V11h7z"/><path d="M12 2.500c4.500 0 7 3 7 7v8c0 4-3 7-7 7s-7-3-7-7v-8c0-4 2.500-7 7-7zM5 11h14M12 2.500V11"/></svg><kbd></kbd>',
  tel:'<svg viewBox="0 0 24 27"><circle class="plein" cx="10" cy="7" r="6"/><path d="M8 17V7.200c0-2.600 3.800-2.600 3.800 0V13l5.200 1.200c1.700.4 2.500 1.500 2.200 3.200l-1 6.600H10L5.200 17.800c-1-1.500.6-2.900 1.900-1.800z"/></svg>',pad:'<kbd class="rond">A</kbd>'};
@@ -8599,7 +8598,7 @@ function rendu(){if(!cur)cur=LB.TUTO_T.ids.find(vu)||LB.TUTO_T.ids[0];const a=do
   el.innerHTML='<li><div class="tu-sc"><canvas aria-hidden="true"></canvas><button type="button" class="tu-go"></button></div><div class="tu-tx" aria-live="polite"><h3></h3><p></p><div class="tu-cmd"></div></div><div class="tu-li"></div></li>';cv=el.querySelector('canvas');cx=cv.getContext('2d');fond=null;
   const go=el.querySelector('.tu-go');go.textContent=LB._("Train","S'entraîner");go.addEventListener('click',()=>ENTRAINE.ouvre(cur));   
   const L=el.querySelector('.tu-li');for(const id of LB.TUTO_T.ids){const b=document.createElement('button'),ok=vu(id),f=LB.tuto.ferme(id);b.type='button';b.dataset.id=id;
-    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<span>'+f[2]+'</span><b>'+f[3]+'</b>'}   
+    if(ok)b.innerHTML=svg(IC[id])+'<span>'+LB.tuto.text(id)[0]+'</span>';else{b.className='off';b.innerHTML=svg(IC.lock)+'<b>'+f[2].replace(' ',' <i>')+'</i></b>'}   
     b.addEventListener('click',()=>choisir(id));L.append(b);if(id===foc)b.focus({preventScroll:true})}
   choisir(cur)}
 return{
