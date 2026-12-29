@@ -144,8 +144,6 @@ const pB6=()=>{const c1=1.05,c2=1.75,tj=2.75,tc=2.9,tp=4.1,tr=4.5,th=tr+RV.H,T2=
   for(const T of [c1,c2]){CD.bouffee(c,690,HY+9,t-T,140,46,(T*10)|0,{dur:1.1,n:24});CD.bouffee(c,470,HY+9,t-T-.06,200,56,(T*10+3)|0,{dur:1.2,n:26});poussiere(c,t,T,6,(T*4)|0,[380,840])}
   CD.emporte(c,t,T2-.24,T2+.02,X.bout,2.2,3);CD.bouffee(c,GARDE[0]+32,GARDE[1]+18,t-T2,50,56,26,{vx:80,dur:1});CD.bouffee(c,490,HY+6,t-ta,120,52,72,{dur:1,vx:-20,n:20})}}},CH6=chemin([470,HY+5],[HX,HY+6],61);
 
-const pBM=()=>{const T1=2.4,O=ouv(3.2,{manque:1});return{id:'manque2',g:'Partie 2 · Cendre-Argent',lab:'Ouverture manquée',len:7.8,ca:1,beats:[{k:'tap',t:T1,f:1.3}],ouv:O,base:caG(),sec:[[T1,6],[O.tc,4]],
- K:[[0,caG()],[.6,{}],[1.5,E5(CA3,{rot:.1,tr:.1,fx:-206,fy:-196,ff:.2,fe:.8})],[T1,E5(CA3,{rot:-.1,dy:12})],...clesCA(O,caG().x,0,rcG())],S:[[0,SR],...silCoup(T1,SE),...silO(O,SE)],dev(c,t,X){traceS(c,t,T1,X);CD.bouffee(c,GARDE[0]+22,GARDE[1]+12,t-T1,34,44,6,{vx:60,dur:.9})}}};
 /* ce qui saute de lui à chaque rage : acier, plaques de cendre, lumière */
 const casseCA=(c,t,h,p,n,seed)=>{casseG(c,t,h,p,n,seed);const d=t-h;if(d>0&&d<1.6){LB.matiere.rais(c,p[0],p[1],30+60*ez(cl(d/.4)),70+190*ez(cl(d/(CHOCS.on?.12:.3))),16,.2,CHOCS.on?15*(1-S01(d,0,.34))*Math.min(1,d/.08):15*(1-cl(d/.7)),[T('argent',.5),T('argent',.86),'#ffffff']);gerbe5(c,p[0],p[1],cl(d/1.5),40,330,T('argent',.96),seed)}};
 

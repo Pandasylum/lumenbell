@@ -86,7 +86,7 @@ DEC.CALE=(()=>{const lp=LB.da.lp,{TAU,cl,rn,lg,rect,B,XL,XR,XW,AX,still,pp,poly,
       for(let q=0;q<L.length-1;q++){const y0=L[q],y1=L[q+1],g=(r()-.5)*.09,S=r()*900|0,a=fx(xb+.9,y0),b=fx(xb+pas-.9,y0),d=fx(xb+pas-.9,y1),e=fx(xb+.9,y1);if(Math.max(b,d)<XL-10||Math.min(a,e)>XR+10)continue;
         const P=LB.bois.pose([[a,y0+.6],[b,y0+.6],[d,y1-.6],[e,y1-.6]]),o=P(.5,.5),m=lu(o[0],o[1]),v=.12+.56*m+g;K_.planche(c,P,Math.max(70,(y1-y0)*4.2),58,v,S+i*7+400,{j:o[0]<690?1:0,bom:.6,cl:(u,z)=>{const p=P(u,z);return .56*(lu(p[0],p[1])-m)+(K_===BS?.34*chaudS(p[0],p[1]):0)}});
         for(const u of[.03,.97])for(const z of[.24,.74]){const p=P(u,z);if((u<.5?q>0:q<L.length-2)&&y1-y0>14)K_.clou(c,p[0],p[1],1.1+(p[1]-G0)*.007,v+.02,S+z*10|0,0)}}}}
-  const YS=[G0,H+12],solD=(ch,ouv)=>c=>{pont(c,ch?BS:BF,ouv?(x,y)=>Math.max(lumS(x,y),lumS(x,y,900)*.92):(x,y)=>lumS(x,y));
+  const solD=(ch,ouv)=>c=>{pont(c,ch?BS:BF,ouv?(x,y)=>Math.max(lumS(x,y),lumS(x,y,900)*.92):(x,y)=>lumS(x,y));
     const pj=(x,y)=>x+(x-690)*(y-G0)/170;c.save();for(const[x,w]of[[544,18]])poly(c,[[x-w/2,G0],[x+w/2,G0],[pj(x+w/2,H+12),H+12],[pj(x-w/2,H+12),H+12]],'rgba(2,9,13,.36)');poly(c,[[408,G0],[446,G0],[pj(440,H+12),H+12],[pj(392,H+12),H+12]],'rgba(2,9,13,.4)');c.restore();
     const r=rn(31);for(let i=0;i<110;i++){const v=r()*r(),y=G0+4+v*104,x=690+(r()-.5)*(260+(y-G0)*2.2),l=8+r()*36*(.5+v);c.fillStyle='rgba(224,255,242,'+(.1+r()*.32*(1-v*.6))+')';c.beginPath();c.moveTo(x-l,y);c.quadraticCurveTo(x,y-1.1-v,x+l,y);c.quadraticCurveTo(x,y+1.1+v,x-l,y);c.fill()}
     rect(c,XL,G0,XW,9,lg(c,0,G0,0,G0+9,[[0,'rgba(2,8,12,.6)'],[1,'rgba(2,8,12,0)']]))};

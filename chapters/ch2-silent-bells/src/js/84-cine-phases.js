@@ -40,7 +40,7 @@ function title(t,t0,eye,name,col){LB.nomPhase(ctx,t-t0,eye,name,col)}
    Dessin porté des maquettes A16 (entrée : la Sans-Fond sort de la carcasse et bâtit le Phare) et A12 (plan final), dans DA3 (42-p3-da.js)
    et DA4 (45-p3-form2-da.js) ; la mort : 86-cine-fond-mort.js ; ici les effets communs des maquettes (CFX), les temps et la liaison avec le jeu (repère, caméra, secousses, voix d'écran).
    Repère : la maquette a son sol en 424 et sa tour en 686 ; le jeu les pose en GY et LX (une translation), sous ACT_DY. */
-const CFX=(()=>{const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,eo=k=>1-(1-k)*(1-k),GOR='#ffe9a0',CRM='#fffbea';
+const CFX=(()=>{const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,eo=k=>1-(1-k)*(1-k);
   function glow(c,x,y,r,rgb,a){if(r<=0||a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.globalCompositeOperation='screen';c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()}
   function poussiere(c,x,y,k,w,seed){if(k<=0||k>=1)return;const r=rnd(seed);for(let i=0;i<9;i++){const s=(i/8-.5)*2,px=x+s*w*eo(k)+(r()-.5)*14,py=y-r()*16*k,rr=(8+r()*13)*(.4+eo(k)*.6);c.fillStyle=`rgba(${i%2?'112,150,148':'70,104,108'},${.7*(1-k)})`;c.beginPath();c.moveTo(px-rr,py);c.quadraticCurveTo(px-rr*.7,py-rr,px,py-rr*.8);c.quadraticCurveTo(px+rr*.8,py-rr*1.1,px+rr,py);c.closePath();c.fill()}}
   function foudre(c,x0,y0,x1,y1,w,a,seed){if(a<=0)return;if(S.phase===3)return NV.foudre(c,[x0,y0],[x1,y1],{or:1,w:w*1.15,al:a,seed:Math.abs(seed)%97+1});LB.matiere.arc(c,[x0,y0],[x1,y1],w*.9,seed,a,2)}
