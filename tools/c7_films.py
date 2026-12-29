@@ -48,3 +48,4 @@ subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7FI','--titre',"les fil
 s=out.read_text(encoding='utf-8');s=un(s,"const C7FI=(()=>{'use strict';","const C7FI=IM=>{'use strict';");assert s.rstrip().endswith('})();');s=s.rstrip()[:-5]+'};\n';out.write_text(attaches(s),encoding='utf-8')
 for p in sorted((S/'pieces').glob('*.webp')):
     if re.fullmatch(r'c(?!25)\d\d|m6\w+|f2\w+|f4t4|b2\w+',p.stem):shutil.copyfile(p,C7/'images'/('film-'+p.name))
+subprocess.run(['node',R/'tools/c7_doublons.js'],check=True)  # ce que les fichiers du chapitre répètent : une seule copie, dans 09-pieces7.js

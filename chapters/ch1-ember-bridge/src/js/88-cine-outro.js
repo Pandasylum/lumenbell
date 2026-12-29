@@ -11,7 +11,7 @@ const OUTRO=(()=>{
     {d:6,en:"At dawn, lantern in hand, the Watcher set out for the coast.",fr:"À l'aube, lanterne à la main, le Veilleur s'est mis en route vers la côte."},
     {d:7,col:LB.CH_COL[2],en:"Chapter II · Silent Bells. To be continued.",fr:"Chapitre II · Silent Bells. À suivre."}
   ];
-let STAT=null;
+let STAT=null;LB.mem.onLost(()=>{STAT=null});
 function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext('2d');x.setTransform(B,0,0,B,420*B,440*B);
   const rig=FINV.reste.corps(x);   /* le corps même de la dernière image du combat : ailes tranchées, plaies ouvertes */
   const g=mk(e.width,e.height),y=g.getContext('2d');y.filter='grayscale(1) brightness(1.18) contrast(1.02)';y.drawImage(e,0,0);y.filter='none';
@@ -77,7 +77,7 @@ const OND_F=['#f0c98c','#fff2d0'];
   /* un rang de nuages qui défile : la mer commune (BRP.nue) dans une image qui se raccorde à elle-même */
   const nuee=(n,q,sd)=>CK.spr(n,520,150,c=>{for(const [x,y,w,h,d] of [[170,46,200,38,0],[350,50,200,36,5],[260,64,340,42,9],[130,74,170,32,13],[400,76,170,32,17]])nue(c,x,y,w,h,sd+d,q[0],q[1]);c.globalCompositeOperation='destination-out';c.fillStyle=lg(c,0,92,0,126,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,1)']]);c.fillRect(0,92,520,58)},LB.dpr*.8);
   function rang(c,e,y,pas,off,s,a){c.globalAlpha=a||1;const o=((off%pas)+pas)%pas;for(let x=XA-520*s+o-pas;x<XB+pas;x+=pas)c.drawImage(e.e||e,x,y,520*s,150*s);c.globalAlpha=1}
-  function oFleches(c,p,t,lt,d,cloche){CK.scene('o3');const trem=ez((p-.68)/.08),sec=reduce?0:trem*(p<.97?3.5:0),sc=ez(p/.72)*1530;
+  function oFleches(c,p,t,lt,d,cloche){CK.scene('o3');const trem=ez((p-.68)/.08),sec=reduce||!LB.access.get('shake')?0:trem*(p<.97?3.5:0),sc=ez(p/.72)*1530;
     c.save();c.translate(Math.sin(t*61)*sec,Math.cos(t*53)*sec);
     CK.put(c,'ciel',[XA,-20,XB,560],c=>{c.fillStyle=lg(c,0,0,0,440,[[0,'#0d1438'],[.4,'#2c2d63'],[.7,'#5d4a82'],[.9,'#a8788f'],[1,'#d3a093']]);c.fillRect(XA,-20,XW,600);CK.brosse(c,-10,420,'rgba(110,124,220,.03)','rgba(236,170,186,.03)');CK.etoiles(c,190,12,260,'240,240,255')});CK.scint(c,t,26,12,190);
     c.save();c.translate(-sc*.05,0);CK.put(c,'lune',[640,20,1260,190],c=>{colGlow(c,L3[0],L3[1],L3[2]*2,'206,170,214',.2);lune(c,L3,['#f6eaf4','#d4bedc','#a08fbc','#6c5c94']);nue(c,1010,130,300,32,22,'168,142,190','78,70,122')});c.restore();
@@ -244,7 +244,7 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
   c.restore();neige(c,t,.9);vign(c,.38)}
  const CORNE=[668,197];
  /* ---- 3 : chaque cloche secoue la neige de sa tour ; à la fin le tremblement décroche les pentes ---- */
- function fleches(c,p,t,lt){const d=9.5,sc=ez(p/.72)*1530,trem=ez((p-.68)/.08),sec=reduce?0:trem*(p<.97?3.5:0);const cloche=i=>{const u=(p-AT[i])*d;return reduce||u<-.1?0:.62*sin(u*7.5)*Math.exp(-Math.max(0,u)*.22)*E_(u,-.1,.2)};oFleches(c,p,t,lt,d,cloche);if(reduce)return;
+ function fleches(c,p,t,lt){const d=9.5,sc=ez(p/.72)*1530,trem=ez((p-.68)/.08),sec=reduce||!LB.access.get('shake')?0:trem*(p<.97?3.5:0);const cloche=i=>{const u=(p-AT[i])*d;return reduce||u<-.1?0:.62*sin(u*7.5)*Math.exp(-Math.max(0,u)*.22)*E_(u,-.1,.2)};oFleches(c,p,t,lt,d,cloche);if(reduce)return;
   c.save();c.beginPath();c.rect(XA,-20,XW,512);c.clip();c.translate(sin(t*61)*sec-sc,cos(t*53)*sec);
   /* la neige se perd dans la mer de nuages, elle n'y est pas coupée */const fond=y=>cl((484-y)/46);
   SP.forEach(([x,top,w],i)=>{if(x-sc<XA-260||x-sc>XB+260)return;const Y=pied(top,w),s=sc3(top,w),by=Y-8*s,u=(p-AT[i])*d,r=rnd(700+i);

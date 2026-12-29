@@ -7,8 +7,8 @@ window.__A=(()=>{
   const R0={...RANGS},S0={};for(const k in PARTIES)S0[k]=PARTIES[k].sorts;const rends=()=>{Object.assign(RANGS,R0);for(const k in S0)PARTIES[k].sorts=S0[k];window.__seul=0};
   const frere_=m=>()=>{window.__seul=1;for(const k of Object.keys(RANGS))RANGS[k]=[[m]];S.f.rang=0;S.f.tire=neufTir();S.f.tire.L=Array(50).fill([m]);S.suite=gt};
   const fig=(L,p)=>()=>{const G=S.g;G.part=p||1;G.rang=0;G.tire=neufTir();G.tire.L=Array(50).fill([...L]);suite()};
-  const s3=k=>()=>{const G=S.g3;PARTIES[G.part].sorts=[[k]];G.tire=neufTir();lance3(SORTS3[k],0,mots3(SORTS3[k]),POIDS3[k])};
-  const rg3=i=>()=>{const G=S.g3,P=PARTIES[G.part];P.sorts=[[P.sorts.flat()[0]]];G.tire=neufTir();if(i===3){S.finalDone=true;lance3(P.ult,3)}else lance3(P.rages[i-1],i)};
+  const s3=k=>()=>{const G=S.g3;PARTIES[G.part].sorts=[[k]];G.tire=neufTir();G.tire.L=Array(50).fill([k]);lance3(SORTS3[k],0,mots3(SORTS3[k]),POIDS3[k])};
+  const rg3=i=>()=>{const G=S.g3,P=PARTIES[G.part];P.sorts=[[P.sorts.flat()[0]]];G.tire=neufTir();G.tire.L=Array(50).fill([P.sorts[0][0]]);if(i===3){S.finalDone=true;lance3(P.ult,3)}else lance3(P.rages[i-1],i)};
   const sorts=[
     ['gel',1,'tap','Gel',FL,frere_('g')],['lance',1,'tap','Lance',FL,frere_('l')],['pages',1,'tap','Pages',FL,frere_('p')],['boule',1,'tap','Boule de neige',FL,frere_('b')],['gelecho',1,'tap','Gel et seconde crête',NH,frere_('ge')],['lancelongue',1,'tap','Lance longue',NH,frere_('L')],
     ['pagesflot',1,'tenir','Long flot de pages',NH,frere_('P')],['grosse',1,'lacher','Grosse boule de neige',NH,frere_('B')],['mur',1,'lacher','Mur de glace',FL,frere_('m')],['suite1',1,'suite','Lance, puis gel',FL,frere_('lg')],

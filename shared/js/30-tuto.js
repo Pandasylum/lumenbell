@@ -6,7 +6,7 @@
    Le dessin (panneau, scènes jouées par le moteur) est au hub, seul endroit où l'écran existe : site/src/js/09-tuto.js. */
 LB.TUTO_T={ids:['block','dodge','riposte','parfait','tot','still','hold','release','jump','pierce','hammer'],ev:'lb-gesture',
   ch:{block:1,dodge:1,riposte:1,parfait:1,tot:1,still:2,hold:2,release:3,jump:4,pierce:5,hammer:6},   /* chapitre qui ouvre l'entrée */
-  libre:['block','dodge','parfait']};   /* ouverts dès le début, sans avoir rien joué (Kevin : bloquer, 24 déc. 2026 ; esquiver et le critique, 29 déc.) */
+  libre:['block','dodge','riposte','parfait','tot']};   /* ouverts dès le début, sans avoir rien joué (Kevin : bloquer, 24 déc. 2026 ; esquiver, le critique, trop tôt et riposter, 29 déc.) */
 /* Leçons en combat (décision du 23 déc. 2026, docs/decisions/2026-12-23-lecons.md) : chacune se joue jusqu'à sa première réussite, gardée par chapitre
    (lb-chN-lecon, effacée par « Réinitialiser la progression »), puis plus jamais. leconBouton(on) : le bouton d'action scintille tant que la leçon attend ; bat (s) : il s'enfonce à cette cadence, celle du sort à marteler. */
 LB.lecon={faite:()=>LB.store.get(LB.key('lecon'),'0')==='1',reussie:()=>LB.store.set(LB.key('lecon'),'1')};
@@ -29,7 +29,7 @@ LB.tuto={
     jump:[LB._("Jump","Sauter"),LB._("You jump, and the obstacle passes under your feet. For a long jump, hold, then let go.","Tu bondis, et l'obstacle passe sous tes pieds. Pour un saut long, maintiens, puis relâche.")]
   }[id]},
   /* entrée fermée : [état, phrase entière, puis la même en trois morceaux pour un médaillon] */
-  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,LB._('Available in','Accessible dans'),LB._('Chapter ','<i>le </i>Chapitre ')+n]},
+  ferme(id){const n=LB.ROMAN[LB.TUTO_T.ch[id]];const c=LB._('Chapter ','Chapitre ')+n;return[LB._('Locked','À débloquer'),LB._('Available in ','Accessible dans le ')+c,c]},
   /* commande : m = 'pc' (souris et clavier), 'tel' (doigt) ou 'pad' (manette) ; *mot* en couleur, {t} = touche choisie. Bloquer, Tenir, Relâcher, Percer et Marteler : les phrases des leçons (LB.CONSIGNE) */
   cmd(id,m){const L=LB.CONSIGNE.find(c=>c.id===(id==='dodge'?'block':id));if(L)return LB.consigneMot(L,m);
     return{

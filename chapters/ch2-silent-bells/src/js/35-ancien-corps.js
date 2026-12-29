@@ -11,7 +11,7 @@ const BR=['#1b0e19','#391c28','#673131','#9b4d3a','#cf835a','#f8cda2'],BL=['#140
 const VG=['#234f4c','#3f8175','#79bfa9'],FROID='#a6e6d2',ENCRE='#160a16';
 const LUM=[-.74,-.67];
 /* ---- cuisson des pièces ---- */
-const SPR={m:new Map(),k:1.6};
+const SPR={m:new Map(),k:1.6};LB.mem.onLost(()=>SPR.m.clear());
 const lg=D.lg;
 function crop(e,x,bx,by,K){const W=e.width,H=e.height,d=new Uint32Array(x.getImageData(0,0,W,H).data.buffer);let x0=W,y0=H,x1=-1,y1=-1;
   for(let y=0;y<H;y++){const r=y*W;let a=-1,b=-1;for(let i=0;i<W;i++)if(d[r+i]>>>24){a=i;break}if(a<0)continue;for(let i=W-1;i>=a;i--)if(d[r+i]>>>24){b=i;break}
@@ -341,7 +341,7 @@ function pieds(X,legs){const F=Z.F||(Z.F={x:X,p:[X+PIED[0][0],X+PIED[1][0]],s:[n
     return{dx:F.p[i]-but,dy:ly,r:rr,tr}});return out}
 let T_=0;
 /* cinématiques : S.cp = pose demandée ; note = place exacte d'une pièce, pour qu'elle tombe de là où elle était */
-const note=(c,id)=>{const k=S.cp;if(!k||!k.M0)return;const m=k.M0.multiply(c.getTransform());k.N[id]={x:m.e,y:m.f,r:at2(m.b,m.a),s:hyp(m.a,m.b),m}};
+const note=(c,id)=>{if(id==='ancre')RIP.MA=c.getTransform();const k=S.cp;if(!k||!k.M0)return;const m=k.M0.multiply(c.getTransform());k.N[id]={x:m.e,y:m.f,r:at2(m.b,m.a),s:hyp(m.a,m.b),m}};
 /* main ouverte : paume, trois doigts à deux phalanges, pouce ; f = 0 ouverte, 1 fermée */
 function mainN(c,h,a,f,bal){c.save();c.translate(h[0],h[1]);c.rotate(a);
   const doigt=(x,y,a1,a2,s)=>{c.save();c.translate(x,y);c.rotate(a1);c.scale(s,s);c.save();c.translate(0,17);c.rotate(a2);put(c,'ph2');c.restore();put(c,'ph1');c.restore()};

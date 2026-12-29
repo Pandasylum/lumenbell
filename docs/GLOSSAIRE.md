@@ -136,7 +136,7 @@ Vocabulaire déjà décidé dans le dépôt, sans terme inventé. État au 30 oc
 | Bloquer, Esquiver, Le geste parfait, Feinte, Tenir, Relâcher, Sauter, Percer, Marteler | Block, Dodge, Perfect timing, Feint, Hold, Release, Jump, Pierce, Mash | `LB.tuto` | Noms des gestes, tutoriel et cour d'entraînement. « Feinte » remplace « Rester en place » ; « Percer » = frapper un point faible (24 déc. 2026) | `shared/js/30-tuto.js` |
 | S'entraîner | Train | `ENTRAINE` | Bouton du tutoriel qui ouvre la cour | `site/src/js/09-tuto.js` |
 | Entraîne-toi | Practice | `COMBO` | Choix de la cour : trois gestes au hasard, l'un après l'autre (25 déc. 2026) | `site/src/js/09-cour.js` |
-| Accessible dans le Chapitre N | Available in Chapter N | `LB.tuto.ferme` | Geste pas encore appris | `shared/js/30-tuto.js` |
+| Accessible dans le Chapitre N | Available in Chapter N | `LB.tuto.ferme` | Geste pas encore appris ; sur la carte, « Chapitre N » / « Chapter N » seul (29 déc. 2026) | `shared/js/30-tuto.js` |
 | Fin de partie : Temps, Coups subis, Parfaits, Meilleur temps | Time, Hits taken, Perfects, Best time | — | Stats des Chapitres II à IV, mêmes mots qu'au Chapitre I (22 déc. 2026) | `chapters/ch2-silent-bells/src/js/74-flow.js` |
 | Fin de partie : Blocages, Esquives, Meilleur temps | Blocks, Dodges, Best time | — | Stats du Chapitre I (« Parades » / *Parries* remplacé le 31 octobre). Au Chapitre II, « Parfaits » / *Perfects* est un autre compteur (arrêts parfaits), gardé. Voir « À trancher » n° 6 | `chapters/ch1-ember-bridge/src/js/40-p3-logic.js` |
 

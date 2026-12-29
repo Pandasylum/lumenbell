@@ -4,7 +4,7 @@
    Aucun chemin à part : la manette envoie les mêmes événements que le clavier. Sans manette branchée : aucune boucle. */
 LB.manette=(()=>{
   const T={seuil:.55,attente:.4,repete:.18,pas:5},B={a:0,b:1,start:9,haut:12,bas:13,gauche:14,droite:15};
-  const D=document,COUCHES=['.hsmenu:not([hidden])','#hreset','#hcour','#lbSet','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
+  const D=document,COUCHES=['.hsmenu:not([hidden])','#hreset','#hcour','#lbSet','#hcred','#hset','#htuto','#hfeat','#pause','#ov','#menu','#gate'];
   let raf=0,main=false,avant={},tenu=null,vu=null,dir='',quand=0;
   const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const couche=()=>{for(const s of COUCHES){const e=D.querySelector(s);if(vis(e))return e}return null};
@@ -12,7 +12,7 @@ LB.manette=(()=>{
   /* la cour d'entraînement du hub (canvas data-act) : tant qu'elle est choisie, A est la touche Action, comme en combat ; B revient, la croix passe aux boutons */
   const joue=()=>combat()||!!D.activeElement&&D.activeElement.matches('[data-act]');
   const touche=(type,o,cible)=>(cible||D.body).dispatchEvent(new KeyboardEvent(type,Object.assign({bubbles:true,cancelable:true},o)));
-  const choix=()=>[...(couche()||D.body).querySelectorAll('button,input,[data-act]')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]'));
+  const choix=()=>[...(couche()||D.body).querySelectorAll('button,input,summary,[data-act]')].filter(e=>!e.disabled&&e.tabIndex>=0&&vis(e)&&!e.closest('[inert]'));
   function montre(e){if(vu&&vu!==e)vu.classList.remove('lb-pad');vu=e;if(!e)return;e.classList.add('lb-pad');D.documentElement.classList.add('kbd');try{e.focus()}catch(x){}}
   const efface=()=>{if(vu)vu.classList.remove('lb-pad');vu=null};
   D.addEventListener('pointerdown',()=>{main=false;efface()},true);D.addEventListener('keydown',e=>{if(e.isTrusted)main=false},true);

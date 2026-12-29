@@ -54,5 +54,5 @@ function plus(t){const m=M,q=ANCIEN.q;heros(t);
   rouille(740,GY-40,t-AZ.retombe-.42,16,89,90,30);nuage(866,GY+8,sg(t,AZ.retombe+.44,1),90,16,91,.8);rouille(666,GY-150,t-m.toll-.3,18,97,120,30);
   lune(t)}
 const CAM={z:[[0,1],[.12,1.03],[.5,1],[1.15,1.10],[1.95,1.06],[2.7,1.16],[3.75,1.22],[4.27,1.06],[5.0,1.06],[6.25,1.36],[7.25,1.38],[8.3,1.34],[10.3,1.68]],x:[[0,480],[1.15,545],[1.95,560],[2.7,600],[3.75,590],[4.27,520],[5,520],[6.25,472],[7.25,476],[8.3,520],[10.3,690]],y:[[0,270],[1.15,262],[2.7,290],[3.75,300],[4.27,275],[5,275],[6.25,322],[7.25,324],[8.3,322],[10.3,322]]};
-const cam=t=>{const z=cle(t,CAM.z),hw=W/2/z,hh=H/2/z,u=t-M.choc,k=u>0?7*Math.exp(-6*u)*Math.sin(u*34):0;return{z,x:Math.max(hw,Math.min(W-hw,cle(t,CAM.x))),y:Math.max(hh,Math.min(H-hh,cle(t,CAM.y)+k))}};
+const cam=t=>{const z=cle(t,CAM.z),hw=W/2/z,hh=H/2/z,u=t-M.choc,k=u>0&&LB.access.get('shake')?7*Math.exp(-6*u)*Math.sin(u*34):0;return{z,x:Math.max(hw,Math.min(W-hw,cle(t,CAM.x))),y:Math.max(hh,Math.min(H-hh,cle(t,CAM.y)+k))}};
 return{pose,plus,cam,noir:t=>ez(sg(t,...AZ.noir))}})();

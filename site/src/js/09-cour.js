@@ -32,21 +32,23 @@ const CSS=`body .lbfeatw.fix{z-index:70}body:has(#hcour:not([hidden])) #lbFeat{t
 /* téléphone étroit : le texte se serre, et le bouton des gestes aussi, pour que la fenêtre reste sous les pieds */
 @media (max-height:520px) and (max-width:700px){#hcour .co-m button{font-size:14px;gap:6px;padding:5px 9px 8px 8px}#hcour .co-t{padding:6px 14px 2px 6px}#hcour .co-t h3{font-size:12.5px}#hcour .co-t p,#hcour .co-t .cm{font-size:11px;line-height:1.1;margin-top:0}}
 @keyframes coTel{from{opacity:0;transform:translateY(8px)}}
-.tu-li .off i{font-style:normal}
 /* bouton d'action : celui des combats (LB.LAND_T.ward, LB.WARD_FX), au doigt seulement ; au-dessus des gestes sur une tablette, dans le coin sur un téléphone */
 #hcour .co-a{all:unset;box-sizing:border-box;position:absolute;z-index:1;display:none;place-items:center;isolation:isolate;right:max(${W.m}px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px);width:136px;height:136px;color:var(--fg);--ward:${LB.WARD_FX.rest};cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
 #hcour .co-a::before,#hcour .co-a::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:${W.cut};background:var(--ward)}
 #hcour .co-a::after{inset:3px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ward) 38%,var(--night)),color-mix(in srgb,var(--ward) 12%,var(--night)) 70%)}
-#hcour .co-a.down{transform:scale(${W.down});--ward:${LB.WARD_FX.live};color:${LB.WARD_FX.live}}#hcour .co-a .wsym{display:block;width:58%;height:58%;pointer-events:none}
+#hcour .co-a.hint{animation:wardHint .9s steps(1,end) infinite}#hcour .co-a.down{transform:scale(${W.down});--ward:${LB.WARD_FX.live};color:${LB.WARD_FX.live}}#hcour .co-a .wsym{display:block;width:58%;height:58%;pointer-events:none}
 @media (pointer:coarse){#hcour .co-a{display:grid}}
 #hcour .co-m{display:none}
 @media (max-height:520px){#hcour .co-a{bottom:max(${W.m}px,env(safe-area-inset-bottom));width:${W.d}px;height:${W.d}px}
 #hcour .co-m{display:block;position:absolute;margin:0;left:max(${W.m}px,env(safe-area-inset-left));bottom:max(${W.m}px,env(safe-area-inset-bottom))}
 #hcour .co-m button{display:flex;align-items:center;gap:9px;min-height:54px;padding:5px 15px 8px 13px;font-size:16px;white-space:nowrap}#hcour .co-m .fl{width:15px;height:15px;stroke:var(--fg);stroke-width:2.6}
 #hcour:not(.co-ouv) .co-g,#hcour.co-ouv :is(.co-m,.co-a){display:none}}
-@media (max-height:520px){#hcour .co-g .off span{font-size:11px;letter-spacing:0;white-space:nowrap}#hcour .co-g .off b{font-size:12.5px;white-space:nowrap}#htuto .tu-li button.off span,#htuto .tu-li button.off i{display:none}#hcour .co-g .off span{font-size:11px!important}#hcour .co-g .off b{font-size:12.5px!important}}
-@media (max-height:520px) and (max-width:950px){#hcour .co-g .off span,#hcour .co-g .off i{display:none}}
-@media (max-height:520px) and (max-width:800px){#hcour .co-g .off b{font-size:11px!important;letter-spacing:0}}
+@media (max-height:520px){#hcour .co-g .off b{font-size:12.5px}}
+@media (max-height:520px) and (max-width:800px){#hcour .co-g button{font-size:12.4px}#hcour .co-g .off b{font-size:11px}}
+@media (max-height:520px) and (max-width:720px){#hcour .co-g{gap:4px}#hcour .co-g button{font-size:11px}#hcour .co-g .off b{font-size:10.3px}}
+/* phrase de la leçon (LB.consigne) : au-dessus de la rangée des gestes ; sur téléphone, après le bouton du geste */
+#hcour .lbcons{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 98px);left:50%;transform:translateX(-50%);font-size:20px;padding:6px 18px 8px}
+@media (max-height:520px){#hcour .lbcons{bottom:max(${W.m}px,env(safe-area-inset-bottom));left:calc(var(--co-m,145px) + max(${W.m}px,env(safe-area-inset-left)) + 14px);transform:none;font-size:16px;max-width:calc(100% - var(--co-m,145px) - 190px)}}
 .tu-go{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:1;min-height:46px;padding:6px 28px 9px;cursor:pointer;font:800 19px/1.1 var(--font-display);letter-spacing:.03em;color:var(--ink);display:grid;place-items:center;filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--night) 80%,transparent));transition:transform .07s;-webkit-tap-highlight-color:transparent}
 .tu-go[hidden]{display:none}.tu-go::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:${LB.FRAME_T.cut};background:var(--ch-tl) 0 0/260px 84px,var(--lantern)}
 .tu-go:active{transform:translateX(-50%) translateY(2.5px)}html.kbd .tu-go:focus-visible{outline:2px solid var(--lis);outline-offset:3px}
@@ -63,7 +65,9 @@ function taille(){const d=Math.min(T.dpr,LB.dpr),w=Math.round(cv.clientWidth*d),
   const tel=cv.clientHeight<=T.bas,n=Math.max(h/(tel?T.vue.tel:T.vue.pc),w/(960+2*COUR_D.MG));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(!COUR_D.pret||n!==kf){kf=n;COUR_D.cuit(n)}
   k=n;ox=(w/k-960)/2;oy=tel?Math.max(h/k-540,-T.monte):Math.min(0,(h/k-540)/2)}
-function dessine(){taille();if(!k)return;c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);
+/* leçon du bloquer : la phrase et le bouton qui scintille, comme au C1 (LB.consigne, LB.leconBouton) */
+function lecon(){const J=COUR.J,u=J.u,T=J.T,att=J.att&&!J.combo,dif=J.dif&&!J.combo&&!J.res&&u>T.hit-LB.CONSIGNE_T.avant&&u<T.hit+.3;el.querySelector('.co-a').classList.toggle('hint',att);if((att||dif)&&!dite)LB.consigne('block',cv)}   /* la fenêtre d'explication dit déjà la même chose : la phrase n'apparaît qu'une fois la fenêtre fermée */
+function dessine(){taille();if(!k)return;lecon();c.setTransform(k,0,0,k,Math.round(ox*k),Math.round(oy*k));COUR.peint(c);
   /* le coup reçu rougit les bords, comme en combat (pièce commune) */const J=COUR.J;if(J.touche>0){c.setTransform(cv.width/960,0,0,cv.height/540,0,0);LB.fx.touche(c,J.u-J.touche)}
   /* la fenêtre s'efface le temps du final d'« Entraîne-toi » */
   el.querySelector('.co-t').classList.toggle('co-s',COUR.J.g==='final')}
@@ -86,7 +90,7 @@ function rendu(){if(!el){el=document.createElement('div');el.id='hcour';el.setAt
   const D={easy:LB._('Easy','Facile'),normal:LB._('Normal','Normal'),hard:LB._('Hard','Difficile')};
   for(const id of DK){const b=document.createElement('button');b.type='button';b.dataset.d=id;b.textContent=D[id];b.addEventListener('click',()=>{dk=id;marque();neuf(suite());cible()});el.querySelector('.co-d').append(b)}
   for(const id of G){const b=document.createElement('button'),ok=ouverte(id),f=LB.tuto.ferme(id==='combo'?'dodge':id);b.type='button';b.dataset.g=id;b.disabled=!ok;b.className=ok?'':'off';
-    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<span>'+f[2]+'</span><b>'+f[3]+'</b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
+    b.innerHTML=svg(ok?IC[id]:IC.lock)+(ok?'<span>'+mot(id)[0]+'</span>':'<b>'+f[2].replace(' ',' <i>')+'</i></b>');b.addEventListener('click',()=>{choisir(id);cible()});el.querySelector('.co-g').append(b)}
   el.querySelector('.co-m button').addEventListener('click',()=>menu(true));
   /* la cour entière et le bouton d'action jouent pareil ; gestes montrés : toucher la cour les range, sans jouer */
   const A=el.querySelector('.co-a');A.setAttribute('aria-label',LB._('Action','Action'));
@@ -115,7 +119,7 @@ function clavier(e){if(!ouvert())return;const bas=e.type==='keydown',a=document.
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(bas){const L=G.filter(ouverte);choisir(L[(L.indexOf(cur)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length]);cible()}return}
   if(e.key===' '||LB.touches.est('act',e)){e.preventDefault();if(!bas)COUR.lache();else if(!e.repeat)COUR.appui()}}
 addEventListener('keydown',clavier,true);addEventListener('keyup',clavier,true);
-addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache()}});
+addEventListener('blur',()=>{if(ouvert()){el.querySelector('.co-a').classList.remove('down');COUR.lache(true)}});
 /* la musique et le vent du hub se taisent dans la cour, et reviennent à la sortie */
 function ouvre(id){rendu();kf=0;/* le Tutoriel a pu cuire la cour à sa taille */el.hidden=false;amb.stop();COUR_SON.entre();cur=VERS[id]||'block';alt=0;dite=true;menu(false);marque();fenetre();neuf();av=performance.now();if(!boucle)boucle=LB.loop.add(tour);cible()}
 function ferme(){if(!ouvert())return;LB.loop.remove(boucle);boucle=0;el.hidden=true;COUR_D.libere();VEILLE.libere();RIEUSE.libere();COMBO.libere();cv.width=cv.height=1;k=0;COUR_SON.sort();LB.diff.use(LB.diff.apply('normal'));amb.start();

@@ -15,7 +15,7 @@ function tirage(Q,T,n,o){const tous=T.flat(),seul=new Set(tous).size<2;
     else Q.L.push(LB.combo.suite({der:av,sac:Q.sac},[...new Set(av?tous:T[0])],S.dk,S.rageN,o&&o.seconde,o))}
   return Q.L[n]}
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
-function meurt(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph)}
+function meurt(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph,{bossHp:S.bossHp})}
 function tombe(){S.mode='ko';S.t0=gt;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 function avance(dt){S.shake=Math.max(0,S.shake-dt*CHOC.baisse);if(S.g3)return avance3(dt);const e=gt-S.t0,F=S.f;if(F)mondeP1(dt);else if(!mondeP2(dt))return;
   if(S.mode==='intro'){if(S.d.trial||e>=(F?P1T:P2T).entree.duree)carteEntree();return}

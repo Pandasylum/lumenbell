@@ -1,7 +1,7 @@
 // Cour d'entrainement du hub (site/src/js/09-cour*.js), ouverte par « S'entrainer » dans l'ecran Tutoriel.
 // 1. gestes : chaque geste, aux trois difficultes, joue par un robot bien, trop tot, trop tard et sans rien faire, en temps simule (pas de 1/60 s, sans attendre) :
 //    bien = reussi ; sinon rate, et le coup le touche (Percer, Marteler et Feinte ont leurs exceptions, table ATTENDU). Rien n'est note dans la cour.
-// 2. ecran : bouton du tutoriel, gestes fermes (« Accessible dans le Chapitre N »), Bloquer, Esquiver et Le geste parfait ouverts des le debut, fleches, touche Action jouee pour de vrai -> « Souvenir de jeunesse »,
+// 2. ecran : bouton du tutoriel, gestes fermes (« Chapitre N »), Bloquer, Esquiver et Le geste parfait ouverts des le debut, fleches, touche Action jouee pour de vrai -> « Souvenir de jeunesse »,
 //    Echap revient au tutoriel (canvas vide, boucle du hub reprise), « Chapitres » revient au hub, manette (A joue, B revient).
 // 3. sons : chaque son nomme par 09-cour-son.js est dans site/sounds/cour.js, charge a l'ouverture seulement.
 // 4. tient dans l'ecran a 1280x720, 915x412 et 740x360, FR et EN.
@@ -16,6 +16,7 @@ const TYPE={'.html':'text/html; charset=utf-8','.css':'text/css','.webp':'image/
 /* le hub est dans une fonction : la copie servie ouvre au test la cour et ses sons */
 let HUB=fs.readFileSync(path.join(SITE,'index.html'),'utf8');for(const n of['COUR','COUR_SON','VEILLE','COMBO','RIEUSE']){check(HUB.split('const '+n+'=(()=>').length===2,n+' introuvable dans le hub');HUB=HUB.replace('const '+n+'=(()=>','const '+n+'=window.__'+n+'=(()=>')}
 check(HUB.split('LB.audio=(()=>').length===2,'LB.audio introuvable');HUB=HUB.replace('LB.audio=(()=>','LB.audio=window.__AUDIO=(()=>');
+check(HUB.split('LB.access=(()=>').length===2,'LB.access introuvable');HUB=HUB.replace('LB.access=(()=>','LB.access=window.__ACCESS=(()=>');
 const server=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(SITE,u);if(u==='/index.html'){r.writeHead(200,{'content-type':TYPE['.html']});return r.end(HUB)}
  if(!f.startsWith(SITE)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}
  r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'text/plain'});r.end(fs.readFileSync(f))});
@@ -63,13 +64,16 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await launch(),url='http://127.0.0.1:'+server.address().port+'/index.html?back=1';
  const ouvre=async(tag,[w,h],lang,keys,pad)=>{const tel=h<500,ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage(),vus=[];
   pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('response',r=>{vus.push(r.url());if(r.status()>=400)errs.push(tag+' : '+r.status()+' '+r.url())});
-  await pg.addInitScript(k=>{for(const n in k)if(localStorage.getItem(n)==null)localStorage.setItem(n,k[n])},{'lb-lang':lang,...keys});
+  await pg.addInitScript(k=>{for(const n in k)if(localStorage.getItem(n)==null)localStorage.setItem(n,k[n])},{'lb-lang':lang,'lb-cour-lecon':'1',...keys});   /* leçon du bloquer déjà faite : le robot joue à vitesse normale (la leçon a sa section plus bas) */
   if(pad)await pg.addInitScript(()=>{const B=Array.from({length:17},()=>({pressed:false}));window.__pad=(i,on)=>{B[i].pressed=on};navigator.getGamepads=()=>[{buttons:B,axes:[0,0]}]});
   await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');return{ctx,pg,vus}};
  const R=await (async()=>{const {ctx,pg}=await ouvre('robot',[1280,720],'fr',FINI(4));const r=await pg.evaluate(ROBOT);
   check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');
   const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);
   const f=await pg.evaluate(FILLETTE);for(const n in RIT)check(f[n]===RIT[n],'petite fille, '+n+' : '+f[n]);
+  /* « Tenir en deux appuis » : l'appui qui commence une tenue la garde, le suivant la relâche */
+  const deux=await pg.evaluate(()=>{const C=window.__COUR,c=(g,v)=>{window.__ACCESS.set('deux',v==='1');C.neuf(g,'normal');for(let i=0;i<600&&C.J.u<C.J.T.hit-.16;i++)C.pas();C.appui();C.lache();const garde=C.J.held;for(let i=0;i<600&&C.J.u<C.J.T.hit+C.J.T.dur.normal+.08;i++)C.pas();C.appui();C.lache();for(let i=0;i<30;i++)C.pas();return[garde,C.J.held,C.J.res]};return['dessus','autour','release'].map(g=>c(g,'1').join()+' '+c(g,'0')[0])});
+  check(deux.every(x=>x==='true,false,ok false'),'Tenir en deux appuis dans la cour : '+JSON.stringify(deux));
   const e=await pg.evaluate(ENTRAINE_TOI);check(!e.pb.length&&e.vus===10&&e.finals===15&&e.rates===45,'Entraine-toi : '+JSON.stringify(e));await ctx.close();return r})();
  for(const n in R)check(R[n].every(x=>x===(ATTENDU[n]||'rate touche')),n+' : '+R[n].join(' | '));
  const ecran=pg=>pg.evaluate(()=>({cour:!!document.querySelector('#hcour:not([hidden]) canvas'),tuto:!document.querySelector('#htuto').hidden,geste:(document.querySelector('#hcour [data-g][aria-pressed=true]')||{dataset:{}}).dataset.g,
@@ -78,7 +82,7 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
  {const tag='joueur neuf',{ctx,pg,vus}=await ouvre(tag,[1280,720],'fr',{});check(!vus.some(u=>u.endsWith('sounds/cour.js')),tag+' : sons charges trop tot');
   await pg.click('.tu-li [data-id=hold]');check(await pg.evaluate(()=>document.querySelector('.tu-go').hidden),tag+' : bouton montre sur un geste ferme');
   await pg.click('.tu-li [data-id=block]');await pg.click('.tu-go');await pg.waitForTimeout(200);let e=await ecran(pg);
-  check(e.cour&&e.geste==='block'&&e.focus&&e.off.length===6&&e.off[0]==='Accessible dansle Chapitre II'&&e.off[5]==='Accessible dansle Chapitre VI',tag+' : ouverture '+JSON.stringify(e));
+  check(e.cour&&e.geste==='block'&&e.focus&&e.off.length===6&&e.off[0]==='Chapitre II'&&e.off[5]==='Chapitre VI',tag+' : ouverture '+JSON.stringify(e));
   await pg.waitForFunction(()=>window.__COUR.J.u>1.37&&window.__COUR.J.u<1.44,null,{polling:'raf',timeout:15000});await pg.keyboard.down('Space');await pg.keyboard.up('Space');
   await pg.waitForFunction(()=>/V-cour/.test(localStorage.getItem('lb-feats')||''),null,{timeout:8000}).catch(()=>errs.push(tag+' : pas de Souvenir de jeunesse'));
   e=await ecran(pg);check(e.feats.join()==='V-cour'&&!e.tu,tag+' : note autre chose que le souvenir '+e.feats+' '+e.tu);
@@ -111,5 +115,22 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
   if(range){await pg.click('#hcour .co-m button');check(await vis()==='false,false,true',tag+' : gestes montres '+await vis());const n=await app();await pg.mouse.click(v[0]/2,v[1]*.6);check(await vis()==='true,true,false'&&await app()<=n,tag+' : toucher la cour ne range pas les gestes')
    await pg.click('#hcour .co-m button');await pg.click('#hcour [data-g=dodge]');check(await vis()==='true,true,false'&&/Esquiver/.test(await pg.textContent('#hcour .co-m')),tag+' : geste choisi');
    await pg.click('#hcour .co-m button');await pg.keyboard.press('Escape');check((await ecran(pg)).cour&&await vis()==='true,true,false',tag+' : Echap range les gestes d abord')}
+  if(process.env.VUES)await pg.screenshot({path:process.env.VUES+'/'+tag.replace(/ /g,'-')+'.png'});await ctx.close()}
+ /* leçon du premier bloquer (29 déc.) : comme au C1, le coup attend l'appui en Facile et Normal ; en Difficile il n'attend pas ; une fois réussie, vitesse normale ; le reset la remet ; jamais la mémoire du C1 */
+ for(const [v,tel] of [[[1280,720],false],[[740,360],true]]){const tag='leçon '+v.join('x'),ctx=await b.newContext({viewport:{width:v[0],height:v[1]},hasTouch:tel,isMobile:tel}),pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(tag+' : '+e.message));
+  await pg.addInitScript(k=>{for(const n in k)if(localStorage.getItem(n)==null)localStorage.setItem(n,k[n])},{'lb-lang':'fr',...FINI(4)});await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');await pg.click('.tu-go');await pg.waitForSelector('#hcour:not([hidden])');
+  const L=await pg.evaluate(()=>{const C=window.__COUR,R={},st=()=>localStorage.getItem('lb-cour-lecon'),h=C.TG.block.hit;
+   C.neuf('block','normal');for(let i=0;i<600;i++)C.pas();R.attend=C.J.u<h&&C.J.u>h-.05&&C.J.att&&!C.J.res;const u=C.J.u;for(let i=0;i<60;i++)C.pas();R.fige=C.J.u===u;
+   C.appui();C.lache();for(let i=0;i<30;i++)C.pas();R.ok=C.J.res==='ok'&&!C.J.att;R.memo=st();R.c1=localStorage.getItem('lb-ch1-lecon');
+   C.neuf('block','normal');for(let i=0;i<400;i++)C.pas();R.apres=C.J.u>h+.5&&C.J.res==='rate';   /* rien pressé : plus d'attente, il est touché */
+   localStorage.removeItem('lb-cour-lecon');C.neuf('block','hard');for(let i=0;i<400;i++)C.pas();R.dur=C.J.u>h+.5&&C.J.res==='rate'&&!C.J.att;
+   localStorage.removeItem('lb-cour-lecon');C.neuf('block','easy');for(let i=0;i<600;i++)C.pas();R.facile=C.J.att;
+   C.neuf('parfait','normal');for(let i=0;i<400;i++)C.pas();R.autre=!C.J.att;R.fin=st();return R});
+  check(L.attend&&L.fige,tag+' : le coup n attend pas l appui '+JSON.stringify(L));check(L.ok&&L.memo==='1'&&L.c1==null,tag+' : leçon non réussie ou mémoire du C1 touchée '+JSON.stringify(L));check(L.apres&&L.dur&&L.facile&&L.autre,tag+' : '+JSON.stringify(L));
+  /* à l'écran : la phrase, le bouton, aucune phrase quand elle est faite */
+  await pg.evaluate(()=>{localStorage.removeItem('lb-cour-lecon');window.__COUR.neuf('block','normal')});await pg.waitForFunction(()=>window.__COUR.J.att,null,{timeout:8000}).catch(()=>errs.push(tag+' : pas d attente à l écran'));await pg.waitForTimeout(300);
+  check(await pg.evaluate(()=>!document.querySelector('.lbcons')),tag+' : phrase en double avec la fenêtre d explication');await pg.click('#hcour .co-t');await pg.waitForTimeout(300);
+  const E=await pg.evaluate(()=>({t:(document.querySelector('#hcour ~ .lbcons, .lbcons')||{}).textContent||'',h:document.querySelector('#hcour .co-a').classList.contains('hint'),an:getComputedStyle(document.querySelector('#hcour .co-a')).animationName}));
+  check(/moment du coup/.test(E.t)||/Touche|Clique/.test(E.t),tag+' : pas de phrase : '+JSON.stringify(E));check(E.h,tag+' : le bouton ne scintille pas');if(tel)check(E.an==='wardHint',tag+' : animation du bouton '+E.an);
   if(process.env.VUES)await pg.screenshot({path:process.env.VUES+'/'+tag.replace(/ /g,'-')+'.png'});await ctx.close()}
  console.log('errs',errs);await b.close();server.close();process.exitCode=errs.length?1:0})().catch(e=>{console.log('errs',errs.concat('exception: '+e.message));process.exit(1)});

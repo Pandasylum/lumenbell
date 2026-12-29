@@ -37,12 +37,12 @@ const GROUPES=[
  {nom:'Chapitre VII · le Premier',t:DIF.map(d=>['ch7-p2.js '+d,'ch7'])},
  {nom:'Chapitre VII · l’Umbryn',t:DIF.flatMap(d=>[['ch7-p3.js '+d,'ch7'],['ch7-p3b.js '+d,'ch7']])},
  {nom:'Chapitre VII · le final de l’Umbryn',t:DIF.flatMap(d=>[['ch7-p3-final.js '+d,'ch7'],['ch7-p3-entier.js '+d,'ch7']]).concat([['ch7-fins.js','ch7']])},
- {nom:'Menus',t:[['menu-layout.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['phases.js '+c,c]),...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['bords.js '+c,c])]},
+ {nom:'Menus',t:[['menu-layout.js',''],['journal.js',''],['sauvegardes.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['phases.js '+c,c]),...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['bords.js '+c,c])]},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
- {nom:'Son et clavier',t:[['audio.js',''],['pause-son.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
+ {nom:'Son et clavier',t:[['audio.js',''],['pause-son.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['access-static.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
  {nom:'Entrées et Épreuve',t:[['trial.js menu',''],['inputs.js',''],['texts.js commun','textes']]},
- {nom:'Sauvegarde PC',t:[['sauvegardes.js','']]},
+ {nom:'Sauvegarde PC',t:[['sauvegarde-pc.js','']]},
  {nom:'Hub',t:[['hub.js','hub'],['hub-septieme.js','hub'],['hub-fins.js','hub']]},
  {nom:'Hub · parcours',t:[['tutoriel.js','hub'],['cour.js','hub'],['hub-site.js','hub'],['hub-launch.js 8','hub'],['carte.js','hub']]},
  {nom:'Calques',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7','hub'].map(c=>['calques.js '+c,c])},
@@ -96,7 +96,8 @@ const seul=c=>SEUL.includes(fichierDe(c));
 const repris=()=>{try{return new Set(JSON.parse(process.env.SAUF||'[]'))}catch(e){return new Set()}};
 function lots(C){const D=durees(),sauf=repris(),T=GROUPES.flatMap(g=>choisis(g,C)).filter(c=>!sauf.has(c)).map(c=>{const d=D[c]??INCONNU;return[c,seul(c)?d:d/FRONT,d]}).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
   if(!T.length)return[];
-  const n=Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60))),L=Array.from({length:n},()=>({s:0,t:[]}));
+  const n=Math.max(1,Math.min(MACHINES,T.length,Math.ceil(T.reduce((s,[,p])=>s+p,0)/Math.max(...T.map(x=>x[2]),60)))),   /* au moins une : un seul test de 0 s laissait aucun lot */
+    L=Array.from({length:n},()=>({s:0,t:[]}));
   for(const [c,p] of T){const l=L.reduce((a,b)=>b.s<a.s?b:a);l.s+=p;l.t.push(c)}
   return L.map(l=>l.t)}
 /* ---------- relance partielle ----------

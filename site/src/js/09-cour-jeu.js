@@ -24,18 +24,21 @@ const horloge=f=>{const h=LB.heure;LB.heure=()=>H/1000;try{return f()}finally{LB
 const esq=g=>g==='dodge'||g==='jump',libre=g=>g==='pierce'||g==='hammer',tenu=g=>g==='dessus'||g==='autour'||g==='release',but=()=>[MX,SOL-150];
 /* b : temps déjà passé dans la cour (la cape et le balancement ne sautent pas d'un tour à l'autre) */
 function neuf(g,dk,b){H+=5000;const c0=J&&b!=null?(z=>z<=b?z:J.c0)(chocJ(J,J.u)):-99;LB.diff.use(LB.diff.apply(dk));horloge(()=>{LB.parfait.init({scene:true,cible:but,fixe:()=>LB.motion.reduced(),stop:d=>{J.gel=Math.max(J.gel,d)}});LB.parfait.reset()});
-  J={c0,S:g==='feinte'?suite(b):null,jets:[],b:b==null?4:b,g,dk,T:TG[g],u:0,gel:0,pl:LB.hero.create(),held:false,pressT:-9,relT:-9,ev:{},res:g==='parfait'?[null,null,null]:null,app:[],k:0,cail:[],coups:[],f:TG[g].base||0,fq:0,fin:TG[g].len,touche:-9,casse:-9,V:LB.marteler.arme({L:[]})};J.M=corps(0)}
+  J={c0,S:g==='feinte'?suite(b):null,jets:[],b:b==null?4:b,g,dk,T:TG[g],u:0,gel:0,pl:LB.hero.create(),held:false,pressT:-9,relT:-9,ev:{},res:g==='parfait'?[null,null,null]:null,app:[],k:0,cail:[],coups:[],f:TG[g].base||0,fq:0,lecon:g==='block'&&dk!=='hard'&&!leconFaite(),dif:g==='block'&&dk==='hard'&&!leconFaite(),att:false,fin:TG[g].len,touche:-9,casse:-9,V:LB.marteler.arme({L:[]})};J.M=corps(0)}
+/* leçon du premier bloquer (même recette qu'au C1, décision du 29 déc. 2026) : Facile et Normal, le coup s'arrête à l'impact et attend l'appui ; Difficile, la phrase précède le coup sans attendre. Mémoire commune propre à la cour (jamais celle du C1) */
+const leconFaite=()=>LB.store.get(LB.key('cour-lecon'),'0')==='1';
 const dit=(n,t)=>{if(J.ev[n]==null)J.ev[n]=t==null?J.u:t};
-function appui(){if(J.held||J.g==='final')return;J.held=true;const u=J.u,p=J.pl;J.app.push([u,null]);
+/* réglage « Tenir en deux appuis » : l'appui qui commence une tenue la garde, le suivant la relâche (J.verrou) */
+function appui(){if(J.held&&J.verrou){J.verrou=false;lache(true);return}if(J.held||J.g==='final')return;J.held=true;const u=J.u,p=J.pl;J.app.push([u,null]);
   /* une grosse botte arrive : tenir charge le saut, relâcher bondit (comme au Chapitre IV) */
-  if(J.g==='jump'&&!J.combo&&u>J.T.hit+.4&&u<J.T.gros.hit&&!J.bond){if(p.s==='ready')J.chg={t:u};else p.deny=LB.HERO_T.deny;return}
+  if(J.g==='jump'&&!J.combo&&u>J.T.hit+.4&&u<J.T.gros.hit&&!J.bond){if(p.s==='ready'){J.chg={t:u};J.verrou=LB.access.get('deux')}else p.deny=LB.HERO_T.deny;return}
   if(J.g==='hammer'){if(!J.res&&u>=J.T.hit)martele(u);else if(!J.res&&u>=J.T.hit-LB.marteler.BRAS.tot)J.tot=1;/* donné juste avant le contact : il compte comme le premier */return}
   if(tenu(J.g)){if(J.ev.casse!=null&&u-J.ev.casse<.6)return;const h=J.T.hit,rate=J.res==='rate'&&u<h+J.T.dur[J.dk]+.2;/* trop tard : le dôme éclate dès l'appui */if(rate){if(J.ev.casse==null){dit('casse');J.bleu=1}return}if(p.s==='hurt')return;
-    if(p.s!=='ready'){p.deny=LB.HERO_T.deny;return}J.pressT=u;J.dome=1;return}
+    if(p.s!=='ready'){p.deny=LB.HERO_T.deny;return}J.pressT=u;J.dome=1;J.verrou=LB.access.get('deux');return}
   LB.hero.press(p,esq(J.g)?'dodge':'block',u);const neuve=p.s==='act'&&p.t===0;J.pressT=neuve?u:J.pressT;if(neuve&&J.g==='pierce'&&J.res!=='ok')J.cail.push({t:u,ok:!J.res&&/* touché s'il arrive manteau ouvert */u+J.T.jet+J.T.vol>J.T.hit+.03&&u<=J.T.hit+J.T.dur[J.dk]});if(neuve&&J.g==='feinte')repond(u)}
 /* il a répondu à une feinte : le coup revient pour de bon, une fois la garde retombée ; on peut encore l'arrêter */
 function repond(u){const i=J.S.findIndex(s=>!s.res),s=J.S[i];if(!s||s.k!=='f'||u<s.h-J.T.arme+.1)return;const D=LB.hero.dur('block'),h=Math.max(u+D.act+D.rec+J.T.retour,s.h+.8);s.res='pris';J.S=J.S.slice(0,i+1);J.S.push({k:'r',h});J.fin=h+1.700}
-function lache(){if(!J.held)return;J.held=false;const u=J.u;J.app[J.app.length-1][1]=u;if(J.chg){const t=J.chg.t;J.chg=null;if(LB.hero.judgeRelease(u-t,J.dk)==='ok'&&LB.hero.press(J.pl,'dodge',u))J.bond={t:u,c:t,D:Math.max(J.T.gros.saut[0],J.T.gros.hit>u?J.T.gros.hit+.64-u:0)};else J.lache={t:u,c:t};return}if(!J.dome)return;J.dome=0;J.relT=u;const h=J.T.hit,d=J.T.dur[J.dk];if(J.res!=='tient')return;
+function lache(force){if(!J.held||J.verrou&&!force)return;J.verrou=false;J.held=false;const u=J.u;J.app[J.app.length-1][1]=u;if(J.chg){const t=J.chg.t;J.chg=null;if(LB.hero.judgeRelease(u-t,J.dk)==='ok'&&LB.hero.press(J.pl,'dodge',u))J.bond={t:u,c:t,D:Math.max(J.T.gros.saut[0],J.T.gros.hit>u?J.T.gros.hit+.64-u:0)};else J.lache={t:u,c:t};return}if(!J.dome)return;J.dome=0;J.relT=u;const h=J.T.hit,d=J.T.dur[J.dk];if(J.res!=='tient')return;
   if(J.g==='release'){if(u>=h+d-.02){J.res='ok';dit('rel');J.fin=Math.max(J.T.len,u+J.T.apres);horloge(()=>LB.contre.relache())}else casse()}
   else if(u<h+d-REGLE.fin)casse();else fini()}
 function casse(ambre){dit('casse');J.bleu=!ambre;J.res='rate';J.dome=0;J.mal=J.u+REGLE.casse;J.relT=J.u}
@@ -48,9 +51,11 @@ function blesse(){const x0=aieX(J.u);J.aie=[x0,x0<-6?x0-9:AIE.x];J.mal=null;J.to
 function juge(i,h){const p=J.pl,u=J.u,ok=LB.hero.stops(p);if(esq(J.g)){J.res=ok?'ok':'rate';if(ok)LB.hero.stopped(p);else blesse();return}
   const pf=ok&&LB.hero.perfect(p,u);if(J.g==='parfait'){J.res[i]=ok?pf?'parfait':'ok':'rate'}else J.res=ok?'ok':'rate';
   if(!ok){blesse();if(J.g==='parfait')horloge(()=>LB.parfait.fin());return}
+  if(J.g==='block'&&(J.lecon||J.dif)&&!J.combo)LB.store.set(LB.key('cour-lecon'),'1');   /* première réussite : la leçon ne revient plus (le C1 garde la sienne) */
   if(J.g==='parfait')horloge(()=>LB.parfait.arret(GX,GY,SOL,pf,J.res.slice(0,i+1).every(x=>x==='parfait')));else{J.gel=.05;horloge(()=>LB.contre.note(GX,GY,SOL,false))}LB.hero.stopped(p)}
 /* un pas de 1/60 s */
-function pas(){H+=1000/60;if(J.gel>0){J.gel-=N;return}const u0=J.u,u=J.u+=N,T=J.T,p=J.pl;
+function pas(){H+=1000/60;if(J.gel>0){J.gel-=N;return}const T=J.T,p=J.pl,u0=J.u,att=J.lecon&&!J.combo&&!J.res&&u0+N>=T.hit-1e-6&&p.s!=='act',u=att?u0:J.u+=N;J.att=att;   /* leçon : le temps du coup s'arrête juste avant l'impact tant que le joueur n'a pas appuyé */
+  
   if(!tenu(J.g))LB.hero.step(p,N,{gesture:p.g});else{p.t+=N;p.deny=Math.max(0,p.deny-N);if(p.s==='hurt'&&p.t>=p.rd){p.s='ready';p.t=0}}
   if(J.mal!=null&&u>=J.mal)blesse();
   if(J.g==='parfait'){T.hits.forEach((h,i)=>{if(u0<h&&u>=h)juge(i,h)});const h=T.hits[2]+T.tir;if(u0<h&&u>=h&&J.res.every(x=>x&&x!=='rate'))dit('tir');if(J.ev.tir!=null&&u0<J.ev.tir+.42&&u>=J.ev.tir+.42){dit('contre');J.gel=.07;horloge(()=>LB.parfait.contre(J.res.every(x=>x==='parfait')))}}
@@ -337,6 +342,7 @@ function peint(c){horloge(()=>{LB.contre.novice(true,{terre:TERRE});const u=J.u,
   sac(c);if(g==='hammer')poussee(c,1);if(J.bot)for(const [t,x,w,f] of J.bot.po)if(u-t<.8)LB.contre.poudre(c,HX+w+x*.9,SOL+4,u-t,f<.3?1:0,f,Math.round(t*60)%9);if(g==='jump')elan(c,true);poussePas(c);COMBO.dos(c,J);const L=heros(c);
   const da=J.dome?LB.domeAlpha(u-J.pressT):J.relT>0&&J.ev.casse==null&&u-J.relT<.2?1-ez((u-J.relT)/.18):0;if(da>0)LB.drawDome(c,HX,SOL,{r:R,a:da,t:u,warn:J.dome&&J.warn});
   if(J.ev.casse!=null){const q=(u-J.ev.casse)/LB.DOME_CRUSH;if(q<1){if(g==='hammer')LB.marteler.bouclier(c,HX+J.xb,SOL,u,{casse:u-J.ev.casse});else LB.domeCrush(c,HX,SOL,R,q,{ca:-.7,bleu:J.bleu})}}
+  if(J.att&&!J.combo)LB.drawBlockHint(c,HX,SOL,H/1000);
   if(!tenu(g)&&!esq(g)&&!libre(g)&&J.pressT>0){const t=u-J.pressT;if(t>=0&&t<garde())LB.drawBlock(c,HX,SOL,t,LB.hero.dur('block').act)}
   if(g==='hammer'&&J.ev.casse==null&&u>J.T.hit-.25){const f=J.ev.renvoi!=null?J.ev.renvoi+.12:1e9;if(u<f+.25){c.save();c.globalAlpha*=1-ez((u-f)/.25);LB.marteler.bouclier(c,HX+recul(u),SOL,u,{u:u-J.T.hit+.25,rep:J.res||u<J.T.hit?null:J.V.r});c.restore()}}
   if(Bd.orb){enr(false);if(Bd.z>=0)nue()}else if(!der&&Bd.p[0]<=HX+60&&!(g==='jump'&&Bd.z<0))nue();if(g==='jump'){atterrit(c);elan(c,false);rond(c)}if(g==='pierce')cailloux(c);if(g==='hammer')poussee(c);

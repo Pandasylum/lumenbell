@@ -39,3 +39,4 @@ if g>=0:js=js[:g]+"let LA_;const galon=(c,L,w,v,r)=>(LA_||(LA_=LB.laiton(T))).fi
 js+="\nconst APPELS=()=>[SL.init,SL.rends,SL.fond,SL.rais,SL.avant,SL.pj,MENU7.nuit,MENU7.veilleur,MENU7.place];\n"
 (T/'brut.js').write_text(js,encoding='utf-8')
 subprocess.run(['node',R/'tools/c7_arbre.js','--objet','C7N','--titre','le menu : le sommet vide sous la lune','--source','tools/c7_menu.py','--planche','docs/planches/src-menus-c5-c7',T/'brut.js',C7/'src/js/60-menu-dessin.js','SL,MENU7,APPELS'],check=True)
+subprocess.run(['node',R/'tools/c7_doublons.js'],check=True)  # ce que les fichiers du chapitre répètent : une seule copie, dans 09-pieces7.js
