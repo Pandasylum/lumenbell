@@ -29,17 +29,16 @@ LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
    jouable (carte « À venir », sans « Entrer ») ; bell : sa cloche, le fichier cloche joué à la vitesse rate (plus grave au loin),
    au niveau vol (× HUB_T.snd.bell) et adouci par un passe-bas lp (Hz, plus sourd au loin). Couleur : LB.CH_COL[n]. Une tour sans
    entrée reste fermée. */
-const HUB_ESSAI=false;   /* APK d'essai : le build le passe à true (LB_ESSAI=1, .github/workflows/android.yml) et ouvre les tours des chapitres en chantier */
 const HUB_CARTE=true;   /* la carte des Flèches et son bouton ; le build de la démo le passe à false */
-const HUB_CH=[
+const HUB_CH=[   // la VII est au centre, après sa révélation (09-hub-septieme.js)
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
-  {n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}
+  {n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}},
+  {n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}},
+  {n:5,title:'Ashen Vigil',path:'ch5/index.html',bell:{rate:.595,vol:.52,lp:800}},
+  {n:6,title:'The Breach',path:'ch6/index.html',bell:{rate:.53,vol:.46,lp:560}},
+  {n:7,title:'The First Bell',path:'ch7/index.html',bell:{rate:.42,vol:1.1,lp:9000}}
 ];
-if(HUB_ESSAI)HUB_CH.push({n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}});   /* chapitre en chantier : à passer dans la liste à sa sortie */
-if(HUB_ESSAI)HUB_CH.push({n:5,title:'Ashen Vigil',path:'ch5/index.html',bell:{rate:.595,vol:.52,lp:800}});
-if(HUB_ESSAI)HUB_CH.push({n:6,title:'The Breach',path:'ch6/index.html',bell:{rate:.53,vol:.46,lp:560}});
-if(HUB_ESSAI)HUB_CH.push({n:7,title:'The First Bell',path:'ch7/index.html',bell:{rate:.42,vol:1.1,lp:9000}});   /* au centre, après sa révélation (09-hub-septieme.js) */
 const HUB_T={
   voile:3,                                   // Tutoriel ouvert : le hub, derrière le voile, n'est redessiné qu'une image sur 3
   towers:6,                                  // tours de l'ellipse (chapitres I à VI)

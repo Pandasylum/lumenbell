@@ -3083,7 +3083,7 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||E.ton,el=o.el||E.el(
   for(const s of [-1,1])for(let i=0;i<4;i++){const a=T0+.1+i*.3;if(a>T1)break;bouffee(c,HX+s*(R+26),HY+8,t-a,70,34,181+i*2+s,{vx:s<0?-150:-10,dur:.6,n:9,g:10})}c.restore()}
 return{JET,souffle,pied,corps}};
 return{bande,voiles,sur}})();
-LB.VERSION='0.2.0';
+LB.VERSION='1.0.0';
 LB.TRIAL_RULES=[()=>LB._('All three phases in a row, with no breaks and no visual cues.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
  ()=>LB._('You get all your health back between phases.','Tu récupères toute ta vie entre les phases.'),
  ()=>LB._('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'),
@@ -8648,17 +8648,16 @@ function monte(){B=[...$('gateVeil').querySelectorAll('button')];
 LB.choixVeilleur=demande;
 return{monte,textes,avant,eclat}})();
 LB.setup({id:'hub',old:{'lb-ch1-end':['eb-end']}});
-const HUB_ESSAI=false;   
 const HUB_CARTE=true;   
-const HUB_CH=[
+const HUB_CH=[   // la VII est au centre, après sa révélation (09-hub-septieme.js)
   {n:1,title:'Ember Bridge',path:'ch1/index.html',bell:{rate:1,vol:1,lp:12000}},
   {n:2,title:'Silent Bells',path:'ch2/index.html',bell:{rate:.841,vol:.85,lp:3200}},
-  {n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}}
+  {n:3,title:'Hollow Roots',path:'ch3/index.html',bell:{rate:.749,vol:.7,lp:1600}},
+  {n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}},
+  {n:5,title:'Ashen Vigil',path:'ch5/index.html',bell:{rate:.595,vol:.52,lp:800}},
+  {n:6,title:'The Breach',path:'ch6/index.html',bell:{rate:.53,vol:.46,lp:560}},
+  {n:7,title:'The First Bell',path:'ch7/index.html',bell:{rate:.42,vol:1.1,lp:9000}}
 ];
-if(HUB_ESSAI)HUB_CH.push({n:4,title:'Frostbound',path:'ch4/index.html',bell:{rate:.667,vol:.6,lp:1100}});   
-if(HUB_ESSAI)HUB_CH.push({n:5,title:'Ashen Vigil',path:'ch5/index.html',bell:{rate:.595,vol:.52,lp:800}});
-if(HUB_ESSAI)HUB_CH.push({n:6,title:'The Breach',path:'ch6/index.html',bell:{rate:.53,vol:.46,lp:560}});
-if(HUB_ESSAI)HUB_CH.push({n:7,title:'The First Bell',path:'ch7/index.html',bell:{rate:.42,vol:1.1,lp:9000}});   
 const HUB_T={
   voile:3,                                   // Tutoriel ouvert : le hub, derrière le voile, n'est redessiné qu'une image sur 3
   towers:6,                                  // tours de l'ellipse (chapitres I à VI)

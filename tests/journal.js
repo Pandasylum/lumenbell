@@ -8,7 +8,7 @@ const R=path.resolve(__dirname,'..'),ESSAI=fs.readFileSync(path.join(R,'shared/e
     const ctx=await b.newContext({viewport:{width:873,height:393},locale:'fr-FR'});await leger(ctx);const pg=await ctx.newPage(),f=path.join(R,'site',ch,'index.html');
     await pg.addInitScript(()=>localStorage.setItem('lb-journal','{abîmé'));
     await pg.route('**/index.html*',r=>{let h=fs.readFileSync(f,'utf8').replace('const LB={};','const LB=window.LB={};');
-      if(essai){const i=h.indexOf(ch?'LB.setup({id:':'const HUB_ESSAI=');h=h.slice(0,i)+ESSAI+h.slice(i)}r.fulfill({body:h,contentType:'text/html'})});
+      if(essai){const i=h.indexOf(ch?'LB.setup({id:':'const HUB_CARTE=');h=h.slice(0,i)+ESSAI+h.slice(i)}r.fulfill({body:h,contentType:'text/html'})});
     await pg.goto('file://'+f);await pg.waitForTimeout(300);
     const liste=()=>pg.evaluate(()=>LB.journal.liste());
     veut('journal abîmé',(await liste()).length,0);

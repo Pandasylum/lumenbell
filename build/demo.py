@@ -123,10 +123,7 @@ def cut(s):
     # hub : tours, leurs elements, et les scenes du Tutoriel qui montrent un autre chapitre
     for n_ in (2, 3, 4, 5, 6, 7):
         if _out(n_):
-            if n_ >= 4:
-                s = _drop(s, r"^if\(HUB_ESSAI\)HUB_CH\.push\(\{n:%d,.*?\n" % n_)
-            else:
-                s = _drop(s, r",?\n  \{n:%d,title:'[^\n]*?\}\}(?=,?\n)" % n_)
+            s = _drop(s, r",?\n  \{n:%d,title:'[^\n]*?\}\}(?=,?\n)" % n_)
     for i in ids:
         if _out(ch[i]):
             pat = r"^ +%s:\{im:.*?(?=^ +\w+:\{im:|^const VX=)" % i
