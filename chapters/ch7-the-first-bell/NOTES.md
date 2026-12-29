@@ -37,4 +37,6 @@ Les phases II et III (parties 1 et 2) tirent leurs sorts avec `LB.combo` (`share
 ## 28 déc. 2026 — contres finaux de la montée
 Ils viennent de `docs/planches/src-c7-contres/` par `tools/c7_montee.py`. `EK` est vide au départ, `GS.version(1)` y met l'esprit de la salle ; `COUP` garde le point où le géant reçoit le coup. Après toute refabrication, regarder les six contres en images, dans le jeu. La caméra du contre bouge à chaque image : rien de cuit ne doit dépendre de l'échelle de l'écran (`fige`, `blessure` par quarts, `crochets.py`), sinon tout se recuit à chaque pas, mémoire et calcul. Une marque au sol se fixe par `MOULE.la`, pas sur `gx`, qui suit le géant.
 
+## 29 décembre 2026 : une seule copie des morceaux répétés
+`tools/c7_doublons.js` range 323 morceaux dans `09-pieces7.js`. Page : 5,12 puis 4,53 Mo. Environ 7 000 images comparées, aucune différence. Si main a changé un des huit fichiers : reprendre sa version, puis relancer l'outil, plutôt que de fusionner les lignes. Piège : `10-montee.js` et la traînée de l'Umbryn final ont été retouchés hors de leurs planches.
 - 29 déc. : chaînes de la montée (salles I, IV, V, VI) branchées sur LB.chaine, retouche à la main dans 10-montee.js (c7_montee.py en panne). Gardé par la Direction, à qui Kevin a laissé le choix (docs/decisions/2026-12-29-c7-chaines-montee.md).

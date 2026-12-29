@@ -5,6 +5,10 @@ Assemble les six planches (build.py --salle N), les réunit en un seul moteur, n
 Ne pas retoucher ce fichier à la main : changer la planche ou un crochet d'ici, puis relancer. Les six salles peintes (cuites/N.webp) partent dans chapters/ch7-the-first-bell/images/.
 Les phases II et III demanderont d'autres dessins (le Premier, le sommet, l'Umbryn) : ajouter leurs noms à RACINES."""
 import sys,re,subprocess,pathlib,importlib.util,tempfile,shutil
+# GELÉ depuis le 29 décembre 2026 : 10-montee.js a été retouché à la main (PR 727 et suivantes) et le Chapitre VI que les planches lisent a bougé ; relancer cet outil échoue, ou perdrait ces retouches.
+# Pour changer la montée : node tools/c7_doublons.js --deplie, retoucher 10-montee.js, puis node tools/c7_doublons.js. RELANCE=1 : passer outre.
+import os
+if os.environ.get('RELANCE')!='1':sys.exit("c7_montee.py est gelé : 10-montee.js se retouche à la main (voir l'en-tête)")
 sys.dont_write_bytecode=True
 R=pathlib.Path(__file__).resolve().parents[1];P=R/'docs/planches';CB=P/'src-c7-montee-combos';MT=P/'src-c7-montee';C7=R/'chapters/ch7-the-first-bell'
 RACINES='MOT'
