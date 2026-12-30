@@ -22,7 +22,7 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 16 | “I can't hold on much longer… Come closer.” | « Je ne tiens plus… Approche. » |
 | 17 | Phase III | Phase III |
 | 18 | The Oath | Le serment |
-| 19 | The great bell rings, though no one has touched it. The First stands up straight, but something else is looking through his eyes. | La grande cloche sonne sans qu'on la touche. Le Premier se redresse, et ce n'est plus lui qui regarde. |
+| 19 | The First has gone down on one knee. The night has not finished speaking. | Le Premier a posé un genou à terre. La nuit, elle, n'a pas fini de parler. |
 | 20 | Nothing can destroy the shadow. The white light is holding it back, and it is time to choose. | Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir. |
 | 21 | The First cannot stop his own hand. | Le Premier ne peut arrêter sa propre main. |
 | 22 | They fall side by side, and nothing stands in the way anymore. | Ils tombent côte à côte, et plus rien ne barre la route. |

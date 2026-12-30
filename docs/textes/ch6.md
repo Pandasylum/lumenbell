@@ -18,7 +18,7 @@ Genere par `node tests/texts.js ch6 --write` depuis `site/ch6/index.html` : tous
 | 12 | Phase III | Phase III |
 | 13 | Vharos, the Spectral King | Vharos, le Roi Spectral |
 | 14 | Vharos, the Devoured | Vharos, le Dévoré |
-| 15 | An obsidian dragon spreads its wings over the ruins. | Un dragon d'obsidienne déploie ses ailes sur les ruines. |
+| 15 | The king has fallen silent. Above the ruins, something ancient opens its eyes. | Le roi s'est tu. Au-dessus des ruines, quelque chose de très ancien ouvre les yeux. |
 | 16 | Take whatever you want from me. Just open it! Give it to me! Give me everything! | Prends ce que tu veux de moi. Mais ouvre-la ! Donne ! Donne-moi tout ! |
 | 17 | The obsidian falls away, and the voice goes silent. All that is left is an old man on his knees, and his lantern has gone out. | L'obsidienne tombe, la voix se tait. Il ne reste qu'un vieil homme à genoux et sa lanterne éteinte. |
 | 18 | Retry | Réessayer |

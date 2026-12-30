@@ -11,7 +11,7 @@ for(const dk of list){
   await pg.goto('file://'+path.resolve(__dirname,'../site/ch3/index.html'));await avance(pg,800);
   await pg.evaluate(()=>window.dispatchEvent(new Event('blur')));await avance(pg,50);   // relâcher avant tout combat (appli quittée au menu) : aucune erreur
   await pg.click('#menu [data-diff='+dk+']');await pg.click('#mphP [data-ph="1"]');await avance(pg,36000);   // intro du chapitre (33 s, 5 plans) puis cinématique d'entrée de P1 (obligatoires la première fois)
-  await attends(pg,'#go');await pg.click('#go');await require('./lis').combat(pg,ms=>avance(pg,ms));await avance(pg,300);   // le texte, puis la scène d'entrée, vue en entier la première fois
+  await attends(pg,'#go');await require('./lis').bouton(pg,ms=>avance(pg,ms));await pg.click('#go');await require('./lis').combat(pg,ms=>avance(pg,ms));await avance(pg,300);   // le texte, puis la scène d'entrée, vue en entier la première fois
   await pg.evaluate(()=>{const T=window.__lbTest.c3,W={easy:.67,normal:.33,hard:.2};let st='idle',since=0,last=null;
     window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt();if(S.mode!=='play')return;const act=W[S.dk];
       const nx=S.th.filter(t=>!t.res&&t.g!=='rose').sort((a,c)=>a.ti-c.ti)[0];

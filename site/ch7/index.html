@@ -3118,26 +3118,28 @@ LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.
  e.className='veille';e.setAttribute('aria-hidden','true');const bas=pose(0),lit=pose(1);bas.className=lit.className='veille-p';lit.style.opacity=0;e.append(h,bas,lit);box.appendChild(e);
  return{avance(k){this.finie=k>.9;lit.style.opacity=k;h.style.setProperty('--f',(.1+.55*k).toFixed(2));e.dataset.k=k.toFixed(2)},montre(){e.classList.add('vu')},pleine(){this.avance(1);h.style.setProperty('--f','1')},rend(){bas.width=lit.width=0}}};
 
-LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90};   
+LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90,pose:.35,secours:15};   
 LB.fondTexte=(()=>{
   const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
-  let box=null,lan=null,id=0,etat='',tour=0,n0=0,prep=null,an=null;
+  let box=null,lan=null,id=0,etat='',tour=0,n0=0,prep=null,an=null,pris=false,vue=0;
   function monte(stage){if(box)return;const s=document.createElement('style');
     s.textContent='.fondt{position:fixed;inset:0;z-index:51;overflow:hidden;background:#0c1330 url(../img/texte-fond.webp) 50% 100%/cover no-repeat}.fondt[hidden]{display:none}.fondt .ourlet{position:absolute;left:0;right:0;bottom:0;height:clamp(16px,2.3vh,30px);background:url(../img/texte-ourlet.webp) 50% 100%/auto 100% repeat-x}#ov.plein{position:fixed;inset:0;z-index:52;background:none}';
     document.head.appendChild(s);box=mk("fondt",stage);box.hidden=true;mk('ourlet',box);lan=LB.veilleuse(box);lan.montre();
     for(const n of ['fond','ourlet']){const i=new Image();i.src='../img/texte-'+n+'.webp';if(i.decode)i.decode().catch(()=>{});box['im'+n]=i}}   
   const fond=(a,b,fin)=>{if(an)an.cancel();an=null;if(!box.animate||LB.motion.reduced())return fin();const x=an=box.animate([{opacity:a},{opacity:b}],{duration:T.fondu*1000,easing:'ease',fill:'forwards'});x.onfinish=()=>{if(an===x)fin()}};
-  function regarde(){if(etat==='la'&&LB.card.el.ov.hidden)return ferme();const r=LB.prep.reste();n0=Math.max(n0,r);if(!prep)lan[r?'avance':'pleine'](1-r/(n0||1))}
-  function prepare(){if(!prep)return;const f=prep;prep=null;f()}
+  function regarde(){if(etat==='la'&&LB.card.el.ov.hidden)return ferme();const r=LB.prep.reste();n0=Math.max(n0,r);if(!prep)pris?lan.pleine():lan.avance(Math.min(.9,1-r/(n0||1)))}
+  function prepare(){if(!prep)return;const f=prep;prep=null;try{f()}catch(e){LB.journal.note(e);console.warn('fondTexte',e)}}
+  function pretes(v){if(pris||v!==vue||etat!=='la')return;pris=true;lan.pleine();LB.card.pret(true)}
   function cache(){clearInterval(id);id=0;etat='';fond(1,0,()=>{if(an)an.cancel();an=null;box.hidden=true})}
   function ferme(){if(etat)cache()}
-  const O={ manual:false,ouvre(stage,f){monte(stage);const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat==='la')prepare()}))},
+  const O={ manual:false,ouvre(stage,f){monte(stage);const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;pris=false;const v=++vue;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat!=='la'||v!==vue)return;prepare();setTimeout(()=>{if(etat==='la'&&v===vue)LB.prep.finit(()=>pretes(v),T.secours*4)},T.pose*1000)}));
+      setTimeout(()=>pretes(v),T.secours*1000);if(O.manual)pretes(v)},
     part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
       etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,T.patience*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
     film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
-    ferme,monte,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
+    ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
 })();
 LB.VERSION='1.0.0';
@@ -3300,6 +3302,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
  '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;justify-self:center;width:100%}\n'+
+ '#ov .cbtns{transition:opacity .3s ease}#ov.attend .cbtns{visibility:hidden;opacity:0}   /* écran de texte : le bouton attend que tout soit prêt (LB.fondTexte), sa place gardée */\n'+
  '#ov #go2{display:block;justify-self:center;margin:10px auto 0}   /* offre d\'aide : centrée sous les boutons */\n'+
  '.card .stats{color:var(--fg);font-variant-numeric:tabular-nums}\n'+
  '.card .how2{color:var(--fg);font-size:14px;border-left:3px solid '+c+';padding-left:10px}\n'+
@@ -3418,7 +3421,7 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
 
 LB.card=(()=>{
   const el={};let onGo=null,onGo2=null,onMenu=null,plein=false,prets=null;
-  const presse=()=>{if(!plein){if(el.defaite)LB.fx.efface();return onGo()}const f=onGo;LB.fondTexte.part(()=>{plein=false;f()},prets)};
+  const presse=()=>{if(plein&&!LB.fondTexte.pret())return;if(!plein){if(el.defaite)LB.fx.efface();return onGo()}const f=onGo;LB.fondTexte.part(()=>{plein=false;f()},prets)};
   function mount(stage,before){
     if(el.ov)return el;
     const ov=LB.ui.mk('div',{class:'ov',id:'ov',hidden:''},'<div class="card"><p class="eyebrow" id="ovEye"></p><h2 id="ovTitle"></h2><p class="stats" id="ovStats" hidden></p><div class="rtab" id="ovTable" hidden></div><p id="ovDesc" hidden></p><p class="how2" id="ovHow" hidden></p><div class="cbtns"><button class="btn" id="go" type="button"></button><button class="btn ghost" id="goMenu" type="button" hidden></button></div><button class="btn ghost" id="go2" type="button" hidden></button></div>');
@@ -3426,14 +3429,17 @@ LB.card=(()=>{
     Object.assign(el,{ov,eye:ov.querySelector('#ovEye'),title:ov.querySelector('#ovTitle'),stats:ov.querySelector('#ovStats'),table:ov.querySelector('#ovTable'),
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
     el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)presse()});
+    el.go.addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});   
     el.go2.addEventListener('click',()=>{if(onGo2&&!ov.hidden)onGo2()});
     el.menu.addEventListener('click',()=>{if(onMenu&&!ov.hidden)onMenu()});
     return el;
   }
   function table(rows){el.table.innerHTML='';for(const r of rows){const d=document.createElement('div');if(r[2])d.className='rec';d.innerHTML='<small></small><b></b>';d.firstChild.textContent=r[0];d.lastChild.textContent=r[1];el.table.appendChild(d)}}
   function relaie(){const g=el.ov.cloneNode(true);g.inert=true;g.style.pointerEvents='none';el.ov.after(g);LB.fx.glide(g);g.hidden=true;setTimeout(()=>g.remove(),400)}
+  function pret(oui){el.ov.classList.toggle('attend',!oui);el.ov.setAttribute('aria-busy',String(!oui));if(oui&&!el.ov.hidden&&!(LB.settings&&LB.settings.visible()))focus()}
+  const focus=()=>{try{el.go.focus({preventScroll:true})}catch(e){}};
   function show(o){
-    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');LB.fondTexte.ouvre(el.ov.parentElement,o.prepare)}
+    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');pret(false);LB.fondTexte.ouvre(el.ov.parentElement,o.prepare)}else pret(true);
     plein=!!o.plein;prets=o.pret||null;el.ov.classList.toggle('plein',plein);
     el.eye.textContent=o.eye||'';el.title.textContent=o.title||'';
     el.stats.hidden=!o.stats;el.stats.textContent=o.stats||'';
@@ -3443,9 +3449,9 @@ LB.card=(()=>{
     onMenu=o.onMenu||null;el.menu.hidden=!onMenu;el.menu.textContent=LB._('Menu','Menu');
     el.go2.hidden=!o.go2;el.go2.textContent=o.go2||'';onGo2=o.onGo2||null;
     el.ov.classList.toggle('clear',!!o.clear);el.ov.classList.toggle('bas',!!o.bas);el.ov.hidden=false;
-    try{el.go.focus({preventScroll:true})}catch(e){}
+    focus();
   }
-  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)presse()},setGo(f){onGo=f}};
+  return{el,mount,show,pret,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)presse()},setGo(f){onGo=f}};
 })();
 
 LB.hdr=(()=>{const ws=[];
@@ -22223,6 +22229,7 @@ LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 const POSE_=()=>[[0,{}]];
 function neufF(C){const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_(),coupe:null,cut:t=>F.coupe!=null&&t>=F.coupe};F.P=C.piste(F.keys,C.B0,C.RET);return F}
 function*tiedeP(){const G=C7P.EA.combat(neufF(C7P));while(!G.t.tiede(10))yield}
+function*tiede3(){const s=S;let G;S=neuf(s.key,3);try{const C=kit(),F=neufF(C);jeu3().ouvre(F);G=C.EA.combat(F)}finally{S=s}while(!G.t.tiede(10))yield}
 function ouvreP(){const p=S.p,C=kit();regle7(C,C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F=neufF(C);if(S.ph===3)jeu3().ouvre(F);F.grand=C.EA.combat(F);F.grand.F=F;p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
 const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
 const lieP=(avant,n,T)=>t=>{const u=(t-T)/P2T.lie;if(u>=1)return n(t);const A=avant(t);if(u<=0)return A;const q=doux(u),R=Object.assign({},n(t));for(const i in R)if(typeof R[i]==='number'&&typeof A[i]==='number')R[i]=A[i]+(R[i]-A[i])*q;return R};
@@ -25006,7 +25013,7 @@ const TXT={
     mort:()=>_('He goes back to his place. He will have to hold on a little longer.','Il regagne sa place. Il lui faudra tenir encore.'),
     dit:()=>_("“I can't hold on much longer… Come closer.”",'« Je ne tiens plus… Approche. »')},
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Oath','Le serment'),
-    entree:()=>_('The great bell rings, though no one has touched it. The First stands up straight, but something else is looking through his eyes.',"La grande cloche sonne sans qu'on la touche. Le Premier se redresse, et ce n'est plus lui qui regarde."),
+    entree:()=>_('The First has gone down on one knee. The night has not finished speaking.',"Le Premier a posé un genou à terre. La nuit, elle, n'a pas fini de parler."),
     fin:()=>_('Nothing can destroy the shadow. The white light is holding it back, and it is time to choose.',"Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir."),
     mort:(k=0)=>[_('The First cannot stop his own hand.','Le Premier ne peut arrêter sa propre main.'),_('They fall side by side, and nothing stands in the way anymore.','Ils tombent côte à côte, et plus rien ne barre la route.'),_('The last light fades, and the bells go silent.','La dernière lueur disparaît, et les cloches se taisent.')][k],
     tenir:()=>_('“You must hold on.”','« Tu dois tenir. »'),
@@ -25020,7 +25027,7 @@ function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.boss
 function commence(key,sansIntro){if(!sansIntro||!tirage)tire7();S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1,null,sansIntro);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
 function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va();S.paused=true;LB.fondTexte.annonce(montre,TXT[ph],{prepare:()=>dabord(ph),pret:()=>S.m?(!S.m.film||S.m.film.d!=null)&&IMAGES.pret(1):lieuP().pret()&&!!(S.p.F||S.p.sc),onGo:va})}
 function dabord(ph){const L=ph===2?SOMMET:ph===3?PARTIES[1].lieu():null;if(!L){IMAGES.charge(1);IMAGES.charge(2);if(filme7())FILMS7.charge('entree')}
-  LB.prep.lance('p'+ph,[function*(){if(L)yield*L.peu();else while(!IMAGES.pret(1))yield 'attend'},...ph===2?[tiedeP]:[],...!L&&filme7()?[FILMS7.entreeP]:[]])}
+  LB.prep.lance('p'+ph,[function*(){if(L)yield*L.peu();else while(!IMAGES.pret(1))yield 'attend'},...ph===2?[tiedeP]:ph===3?[tiede3]:[],...!L&&filme7()?[FILMS7.entreeP]:[]])}
 function entre(ph,garde,reprise,part){const avant=S;S=Object.assign(neuf(avant.key,ph,part),{mode:'intro'});
   seul3();if(garde&&ph===2)reste7(avant);
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}

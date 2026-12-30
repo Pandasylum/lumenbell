@@ -215,6 +215,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
  '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;justify-self:center;width:100%}\n'+
+ '#ov .cbtns{transition:opacity .3s ease}#ov.attend .cbtns{visibility:hidden;opacity:0}   /* écran de texte : le bouton attend que tout soit prêt (LB.fondTexte), sa place gardée */\n'+
  '#ov #go2{display:block;justify-self:center;margin:10px auto 0}   /* offre d\'aide : centrée sous les boutons */\n'+
  '.card .stats{color:var(--fg);font-variant-numeric:tabular-nums}\n'+
  '.card .how2{color:var(--fg);font-size:14px;border-left:3px solid '+c+';padding-left:10px}\n'+
@@ -349,8 +350,8 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
    hide(), visible(), go() (le bouton principal), el (éléments). Le bouton reçoit le focus (Entrée / Espace le pressent). */
 LB.card=(()=>{
   const el={};let onGo=null,onGo2=null,onMenu=null,plein=false,prets=null;
-  /* « Commencer » sur un écran plein : la suite attend d'être prête, et commence dessous */
-  const presse=()=>{if(!plein){if(el.defaite)LB.fx.efface();return onGo()}const f=onGo;LB.fondTexte.part(()=>{plein=false;f()},prets)};
+  /* « Commencer » sur un écran plein : le bouton ne paraît que quand la suite est prête (LB.fondTexte), sa place gardée ; avant, aucun appui ne compte */
+  const presse=()=>{if(plein&&!LB.fondTexte.pret())return;if(!plein){if(el.defaite)LB.fx.efface();return onGo()}const f=onGo;LB.fondTexte.part(()=>{plein=false;f()},prets)};
   function mount(stage,before){
     if(el.ov)return el;
     const ov=LB.ui.mk('div',{class:'ov',id:'ov',hidden:''},'<div class="card"><p class="eyebrow" id="ovEye"></p><h2 id="ovTitle"></h2><p class="stats" id="ovStats" hidden></p><div class="rtab" id="ovTable" hidden></div><p id="ovDesc" hidden></p><p class="how2" id="ovHow" hidden></p><div class="cbtns"><button class="btn" id="go" type="button"></button><button class="btn ghost" id="goMenu" type="button" hidden></button></div><button class="btn ghost" id="go2" type="button" hidden></button></div>');
@@ -359,6 +360,7 @@ LB.card=(()=>{
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
     /* carte qui s'efface (LB.fx.glide) : un second appui ne compte plus (au C1, il renvoyait de la phase III à la phase I) */
     el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)presse()});
+    el.go.addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});   /* touche tenue depuis avant : ne presse pas le bouton qui paraît */
     el.go2.addEventListener('click',()=>{if(onGo2&&!ov.hidden)onGo2()});
     el.menu.addEventListener('click',()=>{if(onMenu&&!ov.hidden)onMenu()});
     return el;
@@ -366,8 +368,11 @@ LB.card=(()=>{
   function table(rows){el.table.innerHTML='';for(const r of rows){const d=document.createElement('div');if(r[2])d.className='rec';d.innerHTML='<small></small><b></b>';d.firstChild.textContent=r[0];d.lastChild.textContent=r[1];el.table.appendChild(d)}}
   /* la carte d'avant s'efface pendant que le texte paraît, au lieu de changer de mots d'un coup */
   function relaie(){const g=el.ov.cloneNode(true);g.inert=true;g.style.pointerEvents='none';el.ov.after(g);LB.fx.glide(g);g.hidden=true;setTimeout(()=>g.remove(),400)}
+  /* le bouton d'un écran plein : caché (ni vu, ni lu, ni focalisable) puis là, avec le focus, sauf réglages ouverts */
+  function pret(oui){el.ov.classList.toggle('attend',!oui);el.ov.setAttribute('aria-busy',String(!oui));if(oui&&!el.ov.hidden&&!(LB.settings&&LB.settings.visible()))focus()}
+  const focus=()=>{try{el.go.focus({preventScroll:true})}catch(e){}};
   function show(o){
-    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');LB.fondTexte.ouvre(el.ov.parentElement,o.prepare)}
+    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');pret(false);LB.fondTexte.ouvre(el.ov.parentElement,o.prepare)}else pret(true);
     plein=!!o.plein;prets=o.pret||null;el.ov.classList.toggle('plein',plein);
     el.eye.textContent=o.eye||'';el.title.textContent=o.title||'';
     el.stats.hidden=!o.stats;el.stats.textContent=o.stats||'';
@@ -377,9 +382,9 @@ LB.card=(()=>{
     onMenu=o.onMenu||null;el.menu.hidden=!onMenu;el.menu.textContent=LB._('Menu','Menu');
     el.go2.hidden=!o.go2;el.go2.textContent=o.go2||'';onGo2=o.onGo2||null;
     el.ov.classList.toggle('clear',!!o.clear);el.ov.classList.toggle('bas',!!o.bas);el.ov.hidden=false;
-    try{el.go.focus({preventScroll:true})}catch(e){}
+    focus();
   }
-  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)presse()},setGo(f){onGo=f}};
+  return{el,mount,show,pret,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)presse()},setGo(f){onGo=f}};
 })();
 
 /* ---------- LB.hdr : en-tête (frise, « Menu ») inerte derrière une carte, l'outro ou la pause ----------

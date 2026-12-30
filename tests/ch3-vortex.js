@@ -21,7 +21,7 @@ for(const cas of (args.filter(a=>!a.startsWith('--')&&a!==shots).length?args.fil
     /* même durée en Normal et en Difficile, jamais plus longue en Facile (un tenir propre au Difficile n'a pas de pair) */
     const D={};for(const [nm,dk,d] of L.t)((D[nm]=D[nm]||{})[dk]=(D[nm][dk]||[])).push(d);const dif=Object.entries(D).filter(([,q])=>q.normal&&String(q.normal)!==String(q.hard)||q.easy&&q.normal&&q.easy.some((d,i)=>d>q.normal[i]));out.push('durées Normal = Difficile pass '+!dif.length);if(dif.length)errs.push('durées : '+JSON.stringify(dif));console.log(JSON.stringify(D))}
   await pg.click('#menu [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await avance(pg,36000);
-  await pg.$eval('#phases [data-ph="3"]',e=>e.click());await attends(pg,'#go');
+  await pg.$eval('#phases [data-ph="3"]',e=>e.click());await attends(pg,'#go');await require('./lis').bouton(pg,ms=>avance(pg,ms));
   await pg.click('#go');await require('./lis').combat(pg,ms=>avance(pg,ms));await avance(pg,300);   // le texte, puis la scène d'entrée, vue en entier la première fois
   await pg.evaluate(cas=>{const T=window.__lbTest.c3;let tg=null,st='idle',done=null,hp0=0,cr0=null,shot=0;window.__vr=null;window.__shot=0;
     window.__bot=setInterval(()=>{const S=T.S(),gt=T.gt(),act=.333;if(window.__vr)return;if(!tg)S.hp=Math.max(S.hp,3);   // le bot ne meurt pas (PV remontés hors du cas mesuré)

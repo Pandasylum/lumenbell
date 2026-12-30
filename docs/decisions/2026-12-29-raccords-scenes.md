@@ -10,7 +10,7 @@ Kevin : « les entrées et fin de scènes aussi ont été surveillé ? », « Le
 
 ## Le fond à la lanterne (`LB.fondTexte`, `shared/js/28-fond-texte.js`)
 - Une carte montrée avec `plein:true` ouvre le fond ; `prepare()` lance ce qui se prépare dessous : le combat d'abord, puis la scène. Passer la scène mène donc à un combat déjà prêt.
-- « Commencer » est retenu tant que tout n'est pas prêt : la lanterne finit de grandir, 6 s au plus. Un second appui ne relance rien.
+- « Commencer » ne paraît que quand tout est prêt (voir plus bas). Un second appui ne relance rien.
 - La lanterne est celle de la carte du monde (`LB.veilleuse`), une seule pièce, un tiers plus petite sur téléphone. Images : `tools/fond-texte.js`.
 - Tant que le texte est là, l'arène cachée n'est pas dessinée.
 
@@ -18,6 +18,16 @@ Kevin : « les entrées et fin de scènes aussi ont été surveillé ? », « Le
 - La dernière image s'efface sur la suivante : scène passée, défaite reprise, film et menu dans les deux sens. Le menu qui part reste entier dessous.
 - Le nom du boss encore à l'écran quand l'entrée finit s'efface avec elle.
 - Après un film, l'effacement attend que le décor du menu soit revenu (1,5 s au plus).
+
+## Le bouton ne paraît que quand tout est prêt (Kevin, 30 déc. 2026)
+- « On devrait pas pouvoir passer le texte avant la fin du chargement alors ? Le bouton apparaît que si prêt ? » : « Commencer » paraît en 0,3 s, à sa place gardée, quand le combat et le début de la scène sont prêts, en même temps que la lanterne brille.
+- Avant, ni appui, ni clavier, ni manette ne passent le texte, et un appui trop tôt n'est pas retenu. Le focus suit le bouton quand il arrive.
+- Si la préparation échoue, le bouton paraît quand même, au plus tard après 15 s (`LB.FONDT_T.secours`).
+
+## Deux textes d'avant phase (Kevin, 30 déc. 2026, version A), titres inchangés
+Lus désormais avant la scène, ils ne racontent plus ce qu'elle montre.
+- C6 III : « Le roi s'est tu. Au-dessus des ruines, quelque chose de très ancien ouvre les yeux. » / "The king has fallen silent. Above the ruins, something ancient opens its eyes."
+- C7 III : « Le Premier a posé un genou à terre. La nuit, elle, n'a pas fini de parler. » / "The First has gone down on one knee. The night has not finished speaking."
 
 ## Préparé d'avance
 - C7 II : le manteau du Premier se posait d'un trait à l'ouverture du combat ; il se pose par petits pas sous le texte (`tiede`) et sa pose de départ est gardée pour « Réessayer ».

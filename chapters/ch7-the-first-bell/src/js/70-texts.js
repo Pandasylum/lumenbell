@@ -11,7 +11,7 @@ const TXT={
     mort:()=>_('He goes back to his place. He will have to hold on a little longer.','Il regagne sa place. Il lui faudra tenir encore.'),
     dit:()=>_("“I can't hold on much longer… Come closer.”",'« Je ne tiens plus… Approche. »')},
   3:{eye:()=>_('Phase III','Phase III'),boss:()=>_('The Oath','Le serment'),
-    entree:()=>_('The great bell rings, though no one has touched it. The First stands up straight, but something else is looking through his eyes.',"La grande cloche sonne sans qu'on la touche. Le Premier se redresse, et ce n'est plus lui qui regarde."),
+    entree:()=>_('The First has gone down on one knee. The night has not finished speaking.',"Le Premier a posé un genou à terre. La nuit, elle, n'a pas fini de parler."),
     fin:()=>_('Nothing can destroy the shadow. The white light is holding it back, and it is time to choose.',"Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir."),
     /* une défaite par partie : k = 0, 1, 2 */mort:(k=0)=>[_('The First cannot stop his own hand.','Le Premier ne peut arrêter sa propre main.'),_('They fall side by side, and nothing stands in the way anymore.','Ils tombent côte à côte, et plus rien ne barre la route.'),_('The last light fades, and the bells go silent.','La dernière lueur disparaît, et les cloches se taisent.')][k],
     tenir:()=>_('“You must hold on.”','« Tu dois tenir. »'),

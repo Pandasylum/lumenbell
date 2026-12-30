@@ -28,6 +28,8 @@ const POSE_=()=>[[0,{}]];
 function neufF(C){const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],bruits:[],sec:[],deja:0,us:()=>0,vo:()=>0,keys:POSE_(),coupe:null,cut:t=>F.coupe!=null&&t>=F.coupe};F.P=C.piste(F.keys,C.B0,C.RET);return F}
 /* sous le texte : le manteau du Premier se pose par petits pas (tiede, 11-premier.js) ; son combat s'ouvre alors sans attendre, après « Passer » comme après « Réessayer » */
 function*tiedeP(){const G=C7P.EA.combat(neufF(C7P));while(!G.t.tiede(10))yield}
+/* le même manteau, dans la phase III (un état neuf, rendu aussitôt) */
+function*tiede3(){const s=S;let G;S=neuf(s.key,3);try{const C=kit(),F=neufF(C);jeu3().ouvre(F);G=C.EA.combat(F)}finally{S=s}while(!G.t.tiede(10))yield}
 function ouvreP(){const p=S.p,C=kit();regle7(C,C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F=neufF(C);if(S.ph===3)jeu3().ouvre(F);F.grand=C.EA.combat(F);F.grand.F=F;p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
 const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
 /* ses poses changent à l'instant T : la nouvelle suite prend le relais en P2T.lie */

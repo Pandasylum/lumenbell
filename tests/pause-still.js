@@ -14,7 +14,7 @@ for(const id of list){
   await pg.evaluate(()=>{const d=document.querySelector('#menu [data-diff=normal]');if(d){d.click();document.querySelector('#mphP [data-ph="1"]').click()}});await pg.waitForTimeout(300);
   for(let i=0;i<40;i++){/* d'un seul tenant : une carte apparue entre le contrôle et un vrai Entrée se validait toute seule, le combat courait sans joueur et le Veilleur était déjà tombé au moment de la pause */
     const s=await pg.evaluate(()=>{const g=document.getElementById('go');if(g&&g.offsetParent!==null)return true;for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{key:'Enter',code:'Enter',bubbles:true,cancelable:true}));const k=document.getElementById('skip');k&&!k.hidden&&k.click();return false});if(s)break;await pg.waitForTimeout(300)}
-  await pg.evaluate(()=>{const g=document.getElementById('go');g&&g.click()});await pg.waitForTimeout(1500);
+  await require('./lis').bouton(pg);await pg.evaluate(()=>{const g=document.getElementById('go');g&&g.click()});await pg.waitForTimeout(1500);
   const pau=()=>pg.evaluate(()=>{const p=document.getElementById('pause');return !!p&&!p.hidden});
   const dans=async v=>{for(let i=0;i<8;i++){await pg.waitForTimeout(250);if(await pau()===!!v)return true}return false};   // le voile suit l'appui, plus tard sur une machine lente : on l'attend avant la touche suivante
   for(let i=0;i<60;i++){await pg.keyboard.press('p');if(await dans(1)){await pg.keyboard.press('p');await dans(0);break}   // attend la fin des cinématiques d'entrée
