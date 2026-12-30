@@ -9,7 +9,7 @@ const path=require('path'),fs=require('fs'),launch=require('./launch');
 const ROOT=path.resolve(__dirname,'..'),errs=[],ok=(c,m)=>{if(!c)errs.push(m)};
 const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error('repère du hub introuvable : '+a);return s.replace(a,()=>b)};
 // la boucle du hub avale une image qui échoue (écran à moitié peint, sans erreur) : le test la signale
-const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),'try{HB.draw()}catch(e){LB.journal.note(e)}',"try{HB.draw();window.__ok=1}catch(e){console.error('dessin du hub : '+e.message)}");
+const PUB=change(fs.readFileSync(path.join(ROOT,'site/index.html'),'utf8'),';HB.draw()}catch(e){LB.journal.note(e)}',";HB.draw();window.__ok=1}catch(e){console.error('dessin du hub : '+e.message)}");
 let ESSAI=change(PUB,'LB.hubStart=start;','LB.hubStart=start;window.__h={RV,RV_T,LB,HB,open,close,reset,states,vfx,sonnees,etats:()=>shown,geo:()=>geo,carte:()=>card,pas(s,d=.05){for(let i=0;i<s/d-1e-6&&RV.on;i++){T+=d;RV.pas(d)}},peint(){HB.draw()}};');
 ESSAI=change(ESSAI,'function frame(now){const dt=','function frame(now){if(window.__fige)return;const dt=');
 const srv=require('http').createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(ROOT,u==='/site/essai.html'?'site/index.html':u);
