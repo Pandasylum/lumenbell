@@ -3,6 +3,9 @@
   "appName": "LumenBell",
   "webDir": "www",
   "backgroundColor": "#000000",
+  "server": {
+    "appStartPath": "/depart.html"
+  },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "disable"

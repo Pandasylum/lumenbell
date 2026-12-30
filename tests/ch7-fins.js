@@ -1,5 +1,5 @@
 // Chapitre VII, les trois fins, en temps simulé : node tests/ch7-fins.js [partager|briser|porter ...]   Sortie attendue : errs []
-// Par fin : 1. du dernier choix du combat jusqu'au menu : la fin gardée est celle qui se joue, elle se prépare derrière la lanterne, part à l'heure zéro, ses plans passent dans l'ordre avec leurs textes et leurs bruits, sa durée est celle du dessin et du dernier mot, puis le menu revient et sa mémoire est rendue ; 2. rejouée du menu puis passée : menu, mémoire rendue.
+// Par fin : 1. du dernier choix du combat jusqu'au menu : la fin gardée est celle qui se joue, elle se prépare derrière la lanterne, part à l'heure zéro, ses plans passent dans l'ordre avec leurs textes et leurs bruits, sa durée est celle du dessin, du dernier mot et de la signature, puis le menu revient et sa mémoire est rendue ; 2. rejouée du menu puis passée : menu, mémoire rendue ; 3. la signature : elle vient après le merci, sans musique ni bouton, le panda et le nom sont peints, un appui n'importe où la passe et le film compte comme vu ; « Un jeu de Pandasylum » n'est plus sous « Fin ».
 // TOUT=1 : tout afficher.
 const fs=require('fs'),path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['partager','briser','porter'],errs=[],PAS=.2;
@@ -8,7 +8,7 @@ const s=fs.readFileSync(path.join(__dirname,'ch7-p3-final.js'),'utf8'),a=s.index
 const JOUEUR='('+s.slice(a,z).trim().replace(/;$/,'')+')()';
 /* textes attendus (français), phrase par phrase là où la légende les sépare ; '' : plan sans texte */
 const DIT={partager:['Au sommet','Le puits','Sur la montagne','Une à une',"D’autres",'Les villageois','Sous la grande cloche','Après eux','Le Veilleur a repris',''],briser:['Au sommet','La grande cloche','','Sur la montagne','Une à une','',"L’ombre",''],porter:['Au sommet','Depuis mille','Les chaînes','À l’aube','De la montagne','Ils ne savent','','Sous la grande cloche']};
-const BRUITS={partager:7,briser:12,porter:14};
+const BRUITS={partager:8,briser:13,porter:15}/* la signature comprise */;
 (async()=>{const b=await launch();
   await Promise.all(D.map(async n=>{const ctx=await b.newContext({viewport:{width:915,height:412}});await horloge(ctx,30);await leger(ctx);
     /* une image absente reste une erreur, même quand rien ne se peint */await ctx.addInitScript(()=>{window.__lbTest={};localStorage.setItem('lb-lang','fr');const P=CanvasRenderingContext2D.prototype,d=P.drawImage;P.drawImage=function(i,...q){if(!i)throw Error('drawImage : image absente');return d.call(this,i,...q)}});
@@ -25,8 +25,13 @@ const BRUITS={partager:7,briser:12,porter:14};
       document.createElement=x=>{const e=neuf(x);/* les images peintes d'une salle ou du menu (08-images.js) arrivent quand elles veulent */if(x==='canvas'&&!/\bdecode\b/.test(Error().stack))creees.add(e);return e};const play=L.audio.play;L.audio.play=(k,o)=>{if(!/^(musique|ambiance|fin-vent)/.test(k))faits.push(k);return play.call(L.audio,k,o)};
       Object.assign(R,await joue());R.bruits=faits.length;L.audio.play=play;R.duree=Math.round(Z.FILMS7.duree(n)*10)/10;Z.FILMS7.rend();
       R.menu=[Z.S().mode,$('menu').hidden,F.heure()].join();R.reste=poids();creees.clear();
-      /* rejouée, puis passée */F.outro.replay();for(let k=0;k<4;k++)L.cine.step(PAS);await ici(()=>Z.FILMS7.pret('fins'));for(let k=0;k<100;k++)L.cine.step(PAS);const avant=F.outro.playing();nes=creees.size;L.cine.skip();R.passe=[avant,F.outro.playing(),F.heure(),nes>20&&poids()<2].join();return R},[n,PAS]);
-    const total=r.duree+4,plans=DIT[n].filter(Boolean);
-    const ok=r.lanterne&&r.choix===1&&r.joue&&r.garde===n&&r.hub===n+'["'+n+'"]'&&r.h0===null&&r.depart===0&&Math.abs(r.t-total)<=2*PAS&&r.dits.length===plans.length&&r.dits.every((x,i)=>x.replace(/'/g,'’').startsWith(plans[i]))&&r.bruits===BRUITS[n]&&r.menu==='menu,false,'&&r.reste<2&&r.passe==='true,false,,true';
+      /* rejouée, puis passée */F.outro.replay();for(let k=0;k<4;k++)L.cine.step(PAS);await ici(()=>Z.FILMS7.pret('fins'));for(let k=0;k<100;k++)L.cine.step(PAS);const avant=F.outro.playing();nes=creees.size;L.cine.skip();R.passe=[avant,F.outro.playing(),F.heure(),nes>20&&poids()<2].join();
+      /* rejouée jusqu'à la signature, passée d'un appui sur l'image */const vues=[],tale=L.feats.tale,mots=new Set(),ft=CanvasRenderingContext2D.prototype.fillText;L.feats.tale=k=>{vues.push(k);return tale(k)};CanvasRenderingContext2D.prototype.fillText=function(x,...q){mots.add(x);return ft.call(this,x,...q)};
+      F.outro.replay();for(let k=0;k<4;k++)L.cine.step(PAS);await ici(()=>Z.FILMS7.pret('fins'));await ici(()=>Z.SIGNATURE.prepare());for(let k=0;k<900&&!F.signe();k++)L.cine.step(PAS,false);for(let k=0;k<17;k++)L.cine.step(PAS);
+      const cv=neuf('canvas');cv.width=960;cv.height=540;Z.SIGNATURE.peint(cv.getContext('2d'),3.4);const px=(x,y)=>[...cv.getContext('2d').getImageData(x,y,1,1).data.slice(0,3)].join(),b=$('cineC').getBoundingClientRect(),h=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+      const D=.64*540,y0=(540-D-D*.085-700*(D*1.02/5761))/2;R.signe=[F.signe(),$('cineSkip').hidden,/* papier, truffe */px(480,y0+D*.25),px(480,y0+D*.66)].join('|');h.click();R.appui=[F.outro.playing(),vues.join(),$('menu').hidden,Z.SIGNATURE.pret()].join();R.ligne=[...mots].filter(x=>/Pandasylum/.test(x)).join();
+      CanvasRenderingContext2D.prototype.fillText=ft;L.feats.tale=tale;return R},[n,PAS]);
+    const total=r.duree+4+4.8,plans=DIT[n].filter(Boolean);
+    const ok=r.lanterne&&r.choix===1&&r.joue&&r.garde===n&&r.hub===n+'["'+n+'"]'&&r.h0===null&&r.depart===0&&Math.abs(r.t-total)<=2*PAS&&r.dits.length===plans.length&&r.dits.every((x,i)=>x.replace(/'/g,'’').startsWith(plans[i]))&&r.bruits===BRUITS[n]&&r.menu==='menu,false,'&&r.reste<2&&r.passe==='true,false,,true'&&r.signe==='true|true|238,227,205|29,27,38'&&r.appui==='false,outro,false,false'&&!r.ligne;
     if(!ok||process.env.TOUT)console.log(n,JSON.stringify(r));if(!ok)errs.push(n);await ctx.close()}));
   await b.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();

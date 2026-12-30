@@ -1,0 +1,6 @@
+// node film.js long|court largeur hauteur : images 60/s envoyées à ffmpeg, sans son
+const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');(async()=>{const [f,W,H]=[process.argv[2],+process.argv[3],+process.argv[4]];const b=await chromium.launch(),p=await b.newPage();
+await p.addScriptTag({content:fs.readFileSync('signature-pandasylum.js','utf8')});const n=await p.evaluate(async([f,W,H])=>{await Pandasylum.charge();const c=window.c=document.createElement('canvas');c.width=W;c.height=H;window.x=c.getContext('2d',{willReadFrequently:true});return Math.round(Pandasylum.temps[f].fin*60)},[f,W,H]);
+const q=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-r','60','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','14','-preset','medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-threads','1',`vid/muet-${f}-${W}x${H}.mp4`],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<n;i++){const s=await p.evaluate(([t,W,H,f])=>{Pandasylum.peint(x,W,H,t,f);return c.toDataURL('image/jpeg',.97)},[i/60,W,H,f]);if(!q.stdin.write(Buffer.from(s.split(',')[1],'base64')))await new Promise(r=>q.stdin.once('drain',r))}
+q.stdin.end();await new Promise(r=>q.on('close',r));await b.close()})()

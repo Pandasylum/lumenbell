@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LumenBell</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Pandasylum"></canvas>
+<script>
+/* La signature courte de Pandasylum au lancement (PC et APK), puis le hub. Page à part : rien d'autre ne se charge pendant qu'elle joue, elle ne peut donc pas saccader, et le hub ouvert seul (web, démos, tests) ne la connaît pas.
+   Un appui, une touche ou un bouton de manette la passe. Au moindre souci (image, son, dessin), le hub s'ouvre. Son bloqué par le système : l'image joue seule. */
+(()=>{'use strict';
+const D_T={volume:.8,passe:.15,secours:2000,ecran:900,calme:120},HUB='index.html';   // volume : celui des fins du VII ; passe : fondu quand on passe (s) ; secours : attente la plus longue avant le hub ; ecran, calme : PC, le temps que la fenêtre prenne sa taille (ms)
+let parti=false;const hub=()=>{if(!parti){parti=true;location.replace(HUB)}};
+try{
+  window.LB_DEPART=true;
+  /* ce que le dessin attend du chapitre VII */
+  const W=960,H=540,c=document.getElementById('c'),g=c.getContext('2d'),$=()=>document.body,LB={mem:{use(){},set(){},watch:x=>x,zero(x){x.width=x.height=0}}};
+  const carte=new Image();carte.src='data:image/webp;base64,@@CARTE@@';
+  const IMAGES={brutes:()=>carte.decode().then(()=>({'film-signature':carte})).catch(()=>{hub();return{}})};
+/*@dessin*/
+  const T=SIGNATURE.T;
+  /* le volume du joueur : général et bruitages (mêmes clés que LB.audio) */
+  const lit=k=>{try{return localStorage.getItem('lb-'+k)}catch(e){return null}},niv=k=>{const n=parseInt(lit(k),10);return n>=0&&n<=100?n/100:1};
+  const vol=D_T.volume*niv('genv')*(lit('snd')==='0'?0:niv('sndv'));
+  let ctx=null,son=null,sort=null,src=null;
+  if(vol>0)try{ctx=new AudioContext();sort=ctx.createGain();sort.gain.value=vol;sort.connect(ctx.destination);ctx.resume().catch(()=>{});
+    const b=atob('@@SON@@'),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);
+    ctx.decodeAudioData(o.buffer).then(s=>{son=s},()=>{ctx=null})}catch(e){ctx=null}
+  const sonne=t=>{if(src||!son||ctx.state!=='running'||t>T.bruit+.05)return;src=ctx.createBufferSource();src.buffer=son;src.connect(sort);src.start(ctx.currentTime+Math.max(0,T.bruit-t),Math.max(0,t-T.bruit))};
+  /* passer : au clavier et à la manette aussi ; un bouton déjà tenu à l'ouverture ne compte pas */
+  let passe=null,tenus=null;const saute=()=>{if(passe==null)passe=performance.now()};
+  addEventListener('pointerdown',saute);addEventListener('keydown',e=>{if(!e.repeat)saute()});
+  const manette=()=>{const n=[];for(const p of navigator.getGamepads?navigator.getGamepads():[])if(p)p.buttons.forEach((b,i)=>{if(b.pressed)n.push(p.index+'-'+i)});if(tenus&&n.some(k=>!tenus.includes(k)))saute();tenus=n};
+  let taille=performance.now(),ouvert=taille,montre=!window.LB_PC;const mesure=()=>{const d=Math.min(2,devicePixelRatio||1);c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);taille=performance.now()};
+  addEventListener('resize',mesure);mesure();if(window.LB_PC)LB_PC.onScreen(()=>{montre=true;taille=performance.now()});
+  let t0=0;
+  const image=now=>{if(parti)return;try{
+    manette();
+    if(!t0){
+      const n=performance.now();if(passe!=null)return hub();
+      const pc=!window.LB_PC||n-ouvert>D_T.ecran||montre&&n-taille>D_T.calme;
+      if(SIGNATURE.prepare()&&(!ctx||son)&&pc)t0=performance.now();else if(n-ouvert>D_T.secours)return hub();
+      return requestAnimationFrame(image)}
+    const t=Math.max(0,(now-t0)/1000),p=passe==null?0:Math.min(1,(performance.now()-passe)/1000/D_T.passe);
+    if(t>=T.fin||p>=1)return hub();
+    if(ctx){if(passe==null)sonne(t);else sort.gain.setTargetAtTime(0,ctx.currentTime,.03)}
+    const k=Math.min(c.width/W,c.height/H);
+    /* la signature au milieu, la même teinte autour (écran plus haut ou plus large) */g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+    g.setTransform(k,0,0,k,(c.width-W*k)/2,(c.height-H*k)/2);SIGNATURE.autour(SIGNATURE.peint(g,t));if(p>0)document.body.style.opacity=1-p;
+    requestAnimationFrame(image)}catch(e){hub()}};
+  requestAnimationFrame(image);
+}catch(e){hub()}
+})();
+</script>
+</body>
+</html>
