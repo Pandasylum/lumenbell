@@ -24,6 +24,7 @@ SRC = SITE / "src"
 IMAGES = SRC / "img"      # images du Tutoriel (.webp), recopiees telles quelles dans site/img/ (chargees une scene a la fois)
 SOUNDS = SRC / "sounds"  # sons du hub (.mp3 mono), integres comme ceux d'un chapitre (window.LB_SND)
 CARTE = SRC / "carte"    # carte du monde (images sans secret, brume, noms) : un seul fichier, site/carte.js, charge a l'ouverture de la carte (shared/js/43-carte.js)
+DEPART = SRC / "depart"  # la signature du studio au lancement (PC, APK)
 COUR = SOUNDS / "cour"   # cour d'entrainement : ses sons et sa musique, hors de la page (site/sounds/cour.js), charges a son ouverture
 SONS_NUIT = ("grondement", "grosse-cloche", "lampe-eteinte", "sourd-profond")  # revelation de la septieme tour (09-hub-septieme.js) : sons du jeu, charges avec la scene (site/sounds/nuit.js)
 SONS_COUR = ("bouclier-brise", "bourdon-c2", "clochette", "relache", "veilleur-blocage", "veilleur-esquive", "veilleur-touche")  # sons du jeu qu'elle reprend (shared/sounds/)
@@ -73,6 +74,17 @@ def carte_js():
          "data": json.loads((CARTE / "carte.json").read_text(encoding="utf-8"))}
     return "window.LB_CARTE=" + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
+def depart_html():
+    """depart.html : la signature courte de Pandasylum au lancement, ouverte par la version PC (pc/main.js) et l'APK (apk/capacitor.config.json) seulement, puis le hub.
+    Le dessin est celui des fins du Chapitre VII (79-signature.js), repris tel quel ; image et son dans la page, qui ne depend d'aucun chapitre."""
+    b64 = lambda p: base64.b64encode(p.read_bytes()).decode("ascii")
+    ch7 = ROOT / "chapters/ch7-the-first-bell"
+    s = strip_page((DEPART / "depart.html").read_text(encoding="utf-8").replace("/*@dessin*/", (ch7 / "src/js/79-signature.js").read_text(encoding="utf-8")))
+    for cle, p in (("@@CARTE@@", ch7 / "images/film-signature.webp"), ("@@SON@@", DEPART / "signature-courte.mp3")):
+        assert s.count(cle) == 1, cle
+        s = s.replace(cle, b64(p))
+    return s
+
 def hub_source():
     out, own = [], set()
     for line, p in _listed(SRC):
@@ -86,6 +98,7 @@ def hub_source():
         own.add(o[0])
     own |= {f.relative_to(ROOT).as_posix() for f in SOUNDS.rglob("*.mp3")}  # sons du hub : integres a part (with_sounds, COUR)
     own |= {f.relative_to(ROOT).as_posix() for f in IMAGES.glob("*.webp")}
+    own |= {f.relative_to(ROOT).as_posix() for f in DEPART.glob("*")}  # la page de lancement (depart_html)
     own |= {f.relative_to(ROOT).as_posix() for f in CARTE.glob("*") if f.suffix in (".webp", ".json")}
     _no_stray(SRC, own)
     # ecran de demarrage : regles de shared/css/gate.css ; le halo du bouton lit --lanternRgb (posee ci-dessous depuis LB.WATCHER_T)
@@ -126,6 +139,8 @@ dedoublonne(files)
 if not DEMO:   # la carte montree dans une tour a la premiere entree (shared/js/27-seuil.js) : le meme code qu'au hub et son bruit de soie, charges seulement alors
     files["carte-vue.js"] = ("window.LB_CARTE_VUE=LB=>{'use strict';\n" + strip_js((SRC / "js/08-carte.js").read_text(encoding="utf-8"))
                              + "\nLB.audio.add('carte','" + sounds(dirs=[SOUNDS])["carte"] + "');\n};\n")
+if not DEMO:   # rien dans les demos : le joueur entre tout de suite
+    files["depart.html"] = depart_html()
 files["carte.js"] = carte_js()   # la carte des Fleches, comme la voit un nouveau joueur : les tours III a VI sous la brume
 if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}

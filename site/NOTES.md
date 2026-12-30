@@ -60,3 +60,4 @@ Dixième choix : trois gestes au hasard puis un petit final (`09-cour-combo.js`)
 
 ## 28 décembre 2026 : carte des Flèches
 - `site/src/js/08-carte.js` (écran), `site/src/carte/` (image, brume, noms, assemblés en `site/carte.js`), ouverture et dettes dans `10-hub.js` (`lb-chN-carte-du`, clé vue `lb-ch1-carte`). Test : `tests/carte.js` ; les autres tests du Hub posent `window.LB_SANS_CARTE`.
+- 30 déc. 2026 : `depart.html` (sources `src/depart/`) = signature courte de Pandasylum, ouverte par le PC et l’APK seulement, puis le Hub. Le Hub ne la connaît pas : les tests et le web ouvrent `index.html` comme avant. Décision `docs/decisions/2026-12-30-signature-pandasylum.md`, test `tests/depart.js`.

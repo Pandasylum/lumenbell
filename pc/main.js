@@ -59,7 +59,8 @@ function ouvre() {
   wc.on('before-input-event', (e, t) => { // F11 et Alt+Entrée, comme la plupart des jeux PC
     if (t.type === 'keyDown' && !t.isAutoRepeat && (t.key === 'F11' || (t.alt && t.key === 'Enter'))) { e.preventDefault(); affiche(mode === 'fenetre' ? dernierPlein : 'fenetre'); }
   });
-  w.loadURL(ORIGINE + '/index.html');
+  // La signature de Pandasylum d'abord (site/src/depart/), une fois par lancement ; une version sans elle (démo) ouvre le hub.
+  w.loadURL(ORIGINE + (fs.existsSync(path.join(WWW, 'depart.html')) ? '/depart.html' : '/index.html'));
 }
 
 if (!app.requestSingleInstanceLock()) app.quit();

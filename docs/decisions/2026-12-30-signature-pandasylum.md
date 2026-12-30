@@ -9,3 +9,12 @@ Kevin : « ça Serait bien de l'avoir en logo de fin de mon jeu », logo « ok �
 - Mémoire : la carte du dessin part avec le film, se range dans le noir juste avant la signature, tout est rendu au menu.
 - La ligne « Un jeu de Pandasylum » reste en tête des crédits du Hub.
 - Code : `79-signature.js`, `80-cine.js` du C7. Planche : `docs/planches/signature-pandasylum.html`, sources dans `src-signature/`. Test : `tests/ch7-fins.js`.
+
+## Au lancement du jeu (30 déc. 2026, 16 h 19 UTC)
+Kevin : « y a plein de jeu qui mette le logo au début, mais je sais pas », puis hésite et laisse la Direction trancher. Tranché, facile à retirer : la version courte (2,3 s, même fin B) au lancement, la longue reste après la fin.
+- Où : version PC et APK, une fois par lancement, jamais au retour au Hub. Rien sur le web ni dans les deux démos : le joueur entre tout de suite, et le navigateur bloque souvent le son avant le premier clic.
+- Comment : `site/depart.html`, une petite page à part (234 Ko) ouverte avant le Hub par `pc/main.js` et `apk/capacitor.config.json` (`appStartPath`). Rien d'autre ne se charge pendant qu'elle joue : pas de saccade, le Hub se charge juste après. Sources : `site/src/depart/` ; le dessin est `79-signature.js`, repris tel quel, avec ses temps courts.
+- Passer : appui, touche ou manette. Volume général et bruitages du joueur. Son bloqué : l'image joue seule. Image illisible : le Hub s'ouvre.
+- Mesuré sur la version PC (Linux, quatre lancements) : Hub prêt à 0,93 s avant, 3,38 s après, soit 2,45 s de plus. Pas mesuré sur téléphone.
+- Pour la retirer : `/index.html` dans `pc/main.js`, et la ligne `server` de `apk/capacitor.config.json`.
+- Test : `tests/depart.js`.

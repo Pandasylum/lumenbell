@@ -448,3 +448,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-30 : le bouton d'un écran de texte ne paraît que quand la suite est prête ; textes d'avant phase du C6 III et du C7 III (version A) → docs/decisions/2026-12-29-raccords-scenes.md
 - 2026-12-30 : premier lancement fluide, chaque écran calme prépare l'étape suivante et rend la précédente ; films, entrées et fins prêts avant leur première image, contrôle premier-lancement.js → docs/decisions/2026-12-30-premier-lancement.md
 - 2026-12-30 : signature Pandasylum après les trois fins du C7, fin sonore B (le verrou), « Un jeu de Pandasylum » retiré sous « Fin » → docs/decisions/2026-12-30-signature-pandasylum.md
+- 2026-12-30 : signature Pandasylum courte au lancement (PC et APK, jamais web ni démos), une fois, passable → docs/decisions/2026-12-30-signature-pandasylum.md
