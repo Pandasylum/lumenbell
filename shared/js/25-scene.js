@@ -14,9 +14,9 @@ LB.scene=(()=>{
   const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
   const masque=()=>document.documentElement.classList.toggle('lb-scene',!!cur);
   function coupe(){cur=null;bouton();masque();if(img){img.width=img.height=0;img=null}}   /* le calque du recadrage ne reste pas en mémoire pendant le combat */
-  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe();if(performance.now()-LB.nomPhase.vu<120)LB.fx.efface()}   /* le combat suit sans carte : le nom encore à l'écran s'efface avec la dernière image, jamais d'un coup */
   function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();masque();return!trial}
-  function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();f();return true}
+  function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();LB.fx.efface();f();return true}
   const doux=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
   function cle2(T,t){let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}
     const q=a===b?1:doux((t-a[0])/(b[0]-a[0]));return[1,2,3,4].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*q)}

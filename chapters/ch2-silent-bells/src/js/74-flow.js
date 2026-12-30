@@ -42,9 +42,10 @@ const featRun=()=>({dk:S.dk==='easy'?'easy':S.d.hard?'hard':'normal',trial:!!S.d
 function enterPhase(id,o){o=o||{};LB.feats.phase(2,gpOf(id),featRun());
   S.phase=id;S.form=1;S.bossMax=id===3?S.d.bd.hp3:S.d.bd.hp;S.bossHp=S.bossMax;S.hp=o.first?S.hpMax:LB.healFor(S.d.heal,S.hpMax,S.hp);   // heal rule shared: true = full refill, a number = that many HP capped at the starting HP (trial: +1)
  resetPhaseState();S.learn=learnFresh();   // learning the hold: until its first success (LB.lecon)
-  hud();playCine(id,'in',()=>introCard(id));
+  hud();playCine(id,'in',beginPlay);
 }
-function introCard(id){S.mode='card';if(S.d.trial){beginPlay();return}const P=PH[id];showCard({eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),onGo:beginPlay})}
+/* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
+function annonce(id,suite){if(S.d.trial)return suite();const P=PH[id];MUSIC.stop();hideMenu();S.mode='card';S.paused=true;showCard({plein:true,eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),prepare:()=>{if(LB.prep.pour()!=='p'+id)phaseQuiVient(id)},onGo:()=>{S.paused=false;suite()}})}
 function beginPlay(){hideCard();S.mode='play';S.paused=false;S.nextAt=gt+1.1;setTheme(S.phase);try{$('ward').focus({preventScroll:true})}catch(e){};hud();say(PH[S.phase].head())}
 function phaseCleared(){
   MUSIC.stop();const id=S.phase;
@@ -62,7 +63,7 @@ function phaseQuiVient(id,ms){const blanc=()=>{const c=ctx,s=S;S=Object.assign({
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];if(next)phaseQuiVient(next);
   if(S.d.trial){if(id===3)victory();else enterPhase(next);return}
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),
-    go:_('Continue','Continuer'),onGo:id===3?()=>{S.epAgain=LB.hubAgain(S.d.trial,EPI);if(S.d.trial||S.epAgain)victory();else playEpilogue(victory)}:()=>enterPhase(next),onMenu:id===3?null:showMenu});
+    go:_('Continue','Continuer'),onGo:id===3?()=>{S.epAgain=LB.hubAgain(S.d.trial,EPI);if(S.d.trial||S.epAgain)victory();else playEpilogue(victory)}:()=>annonce(next,()=>enterPhase(next)),onMenu:id===3?null:showMenu});
 }
 function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')}
 function victory(){S.mode='won';if(MUSIC.cur!==4)setTheme(4);
@@ -96,9 +97,9 @@ function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.b
 function startRun(dk,noPro){
   S=fresh(dk);S.full=true;S.phase=2;S.form=1;S.cineDone={};
   hideMenu();hud();
-  if(noPro||S.d.trial||PRO.seen())enterPhase(2,{first:true});else playPrologue(()=>enterPhase(2,{first:true}));
+  const va=()=>enterPhase(2,{first:true});if(noPro||S.d.trial)va();else if(PRO.seen())annonce(2,va);else playPrologue(()=>annonce(2,va));
 }
-function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};enterPhase(ORDER[gp-1],{first:true})}   // a phase chosen in the menu or on the frieze
+function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};const id=ORDER[gp-1];annonce(id,()=>enterPhase(id,{first:true}))}   // a phase chosen in the menu or on the frieze
 function jumpPhase(gp){if(!S.d.trial&&S.mode!=='menu')startAt(S.dk,gp)}
 function showMenu(){
   DA2.enter('menu');   // the graphic planes of the fight are freed on the way back to the menu

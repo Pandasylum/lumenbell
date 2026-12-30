@@ -48,6 +48,6 @@ LB.menuScene=(id,faire)=>{
   LB.mem.onLost(()=>{if(!pret)return;rend();if(ouvert)marche()});   /* calques vidés par le navigateur : refaits (tests/calques.js) */
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);addEventListener('resize',()=>{if(ouvert)marche()});
-  LB.cine.guette(maj);
+  LB.cine.guette(maj);LB.menuScene.pret=()=>!ouvert||!scene.pret||scene.pret();
   /* sous le seuil d'une tour (27-seuil.js) : calques faits et peints une fois, relus pour que le navigateur les peigne vraiment, avant que le menu paraisse */
   LB.seuil.scene({batir:prepare,pret:()=>!scene.pret||scene.pret(),peint(){for(let i=0;i<T.bandes;i++)image(T.fixe+i*.03,false);cx.getImageData(0,0,1,1)},part:maj});maj();return{}};

@@ -54,7 +54,8 @@ async function state(pg,ch){return pg.evaluate(k=>({cine:!document.getElementByI
  menu:!document.getElementById('menu').hidden}),KEY[ch])}
 async function startNormal(pg,ch){
  await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');
- /* le film part quand ses décors sont prêts, le menu restant affiché */await pg.waitForFunction(()=>document.getElementById('menu').hidden||!document.getElementById('cine').hidden,null,{timeout:20000});await pg.waitForTimeout(400)}
+ /* le film part quand ses décors sont prêts, le menu restant affiché */await pg.waitForFunction(()=>document.getElementById('menu').hidden||!document.getElementById('cine').hidden,null,{timeout:20000});await pg.waitForTimeout(400);
+ /* le texte de la phase I d'abord (au Chapitre I, avant l'intro aussi) */if(await pg.evaluate(()=>{const f=document.querySelector('.fondt');return!!f&&!f.hidden}))await require('./lis')(pg)}
 const CARD={};
 (async()=>{const b=await launch();
  // 1. passage et drapeau, dist publies
@@ -74,7 +75,7 @@ const CARD={};
    await pg.reload();await pg.waitForTimeout(200);await startNormal(pg,ch);s=await state(pg,ch);
    check(!s.cine&&s.card,tag+': intro rejouee apres rechargement (cine '+s.cine+', carte '+s.card+')');
    console.log(tag.padEnd(12),'apres rechargement : intro',s.cine,' carte',s.card);
-   if(ch==='ch2'){await pg.click('#go');await pg.waitForTimeout(300);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await startNormal(pg,ch);s=await state(pg,ch);
+   if(ch==='ch2'){await require('./lis').combat(pg);await pg.waitForTimeout(300);await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await startNormal(pg,ch);s=await state(pg,ch);
     check(!s.cine&&s.card,tag+': prologue rejoue a la partie suivante');console.log(tag.padEnd(12),'partie suivante : prologue',s.cine)}}
   await ctx.close()}
  // ancienne cle du Chapitre I : intro vue
@@ -94,7 +95,7 @@ const CARD={};
   await pg.keyboard.press('Escape');await pg.waitForTimeout(300);s=await state(pg,ch);check(!s.cine&&s.menu&&s.flag==='1',tag+': retour au menu apres le rejeu '+JSON.stringify(s));
   await startNormal(pg,ch);s=await state(pg,ch);check(!s.cine&&s.card,tag+': Normal rejoue l\'intro alors qu\'elle est vue');
   if(ch==='ch2'){   // partie en cours : Menu, rejeu, Reprendre -> la partie reprend telle quelle
-   await pg.click('#go');await pg.waitForTimeout(300);const eye0=await pg.evaluate(()=>document.getElementById('hdEye').textContent);
+   await require('./lis').combat(pg);await pg.waitForTimeout(300);const eye0=await pg.evaluate(()=>document.getElementById('hdEye').textContent);
    await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await pg.click('#introBtn');await pg.waitForTimeout(400);await pg.keyboard.press('Enter');await pg.waitForTimeout(300);
    const r=await pg.evaluate(()=>({resume:!document.getElementById('mResume').hidden,eye:document.getElementById('hdEye').textContent}));
    check(r.resume&&r.eye===eye0,tag+': partie perdue apres le rejeu '+JSON.stringify(r)+' / '+eye0)}

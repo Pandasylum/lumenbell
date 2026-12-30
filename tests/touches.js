@@ -19,7 +19,7 @@ const CH=process.argv[2]?[process.argv[2]]:['ch1','ch2','ch3'];
   const cache=id=>pg.evaluate(id=>{const e=document.getElementById(id);return !e||!e.offsetParent&&getComputedStyle(e).position!=='fixed'||getComputedStyle(e).display==='none'||!e.getClientRects().length},id);
   const attend=(f,m,...a)=>pg.waitForFunction(f,a[0],{timeout:20000}).catch(()=>check(false,m));
   const jeu=async()=>{await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');
-   await attend(()=>{const c=document.getElementById('cine'),o=document.getElementById('ov'),s=document.getElementById('skip');if(c&&!c.hidden)LB.cine.skip();else if(s&&!s.hidden)s.click();if(!o.hidden){document.getElementById('go').click();return true}return false},'carte de phase absente');
+   check(await require('./lis').combat(pg),'le combat ne démarre pas');
    await pg.waitForTimeout(200)};
   await pg.goto(F(ch));await pg.waitForTimeout(400);await jeu();
   for(const id of ['menuBtn','pauseBtn','retryBtn','ward'])check(await cache(id),'#'+id+' visible en combat');

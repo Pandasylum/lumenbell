@@ -47,7 +47,7 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  await p.evaluate(()=>{window.__go=[];__t.setPause(false)});await p.waitForFunction(()=>__t.LB.audio.state==='running',null,{timeout:3000});await p.waitForTimeout(400);
  ok(await p.evaluate(()=>__t.LB.audio.state==='running')&&(await joue()).length===0,'reprise après la pause : la même piste continue, rien ne repart');
  // son coupé puis rétabli, lui, arrête la musique : seuls les fichiers qui restent à venir repartent
- await p.evaluate(()=>{__t.LB.audio.sound=false;__t.LB.audio.music=false});await p.waitForTimeout(300);ok(await p.evaluate(()=>__t.MUS.cur===null),'son coupé : silence');
+ await p.evaluate(()=>{__t.LB.audio.sound=false;__t.LB.audio.music=false});ok(await p.waitForFunction(()=>__t.MUS.cur===null,null,{timeout:3000}).then(()=>true,()=>false),'son coupé : silence');
  await p.evaluate(()=>{window.__go=[];__t.getR().fin.t=__t.FIN.coup+.5;__t.LB.audio.sound=true;__t.LB.audio.music=true});await p.waitForTimeout(400);
  ok((await joue()).length===1,'son rétabli après le coup au cœur : seul le fichier de la chute repart');
  await p.evaluate(()=>{window.__go=[];const R=__t.getR();R.apercu=true;R.fin.t=__t.FIN.fin+.01});await p.waitForFunction(()=>__t.MUS.key==='musique-large'&&__t.MUS.n===1,null,{timeout:5000});ok(true,'plan final : un tour de musique-large');

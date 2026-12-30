@@ -22,13 +22,13 @@ function calls(code){const out=[];const re=/(?<![\w$.])_\(/g;let m;
  return out}
 function lit(a){if(!/^(['"`])[\s\S]*\1$/.test(a)||(a[0]==='`'&&a.includes('${')))return null;try{return Function('return '+a)()}catch(e){return null}}
 const END='S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);';
-const HOOK='S.d=DIFFS.normal;S.phase=2;applyLang();if(LB.cine)LB.cine.manual=true;\n'+  
+const HOOK='S.d=DIFFS.normal;S.phase=2;applyLang();if(LB.cine)LB.cine.manual=true;if(LB.fondTexte)LB.fondTexte.manual=true;\n'+  
  'window.__t={LB,get S(){return S},get gt(){return gt},DIFFS,CINE_LEN,PRO_TITLE,down,up,startRun,jumpPhase,SHOCK,MUSIC,play,SND_FX,damageBoss,success,CINE_P3,'+
  'PRO:typeof PRO!=="undefined"?PRO:null,EPI:typeof EPI!=="undefined"?EPI:null,'+
  'playPrologue,playEpilogue,deathCard:typeof deathCard!=="undefined"?deathCard:null,go(){if(typeof onGo!=="undefined"){onGo&&onGo()}else LB.card.go()},step(dt,drawIt){rt+=dt;if(!S.paused&&["play","ko","dead","cine","prologue","epilogue"].includes(S.mode))gt+=dt;'+
  'update(dt);gameUpdate(dt);if(drawIt){ctx=ctxMain;SC=SCm;draw()}if(LB.cine)LB.cine.step(dt,!!drawIt)}};';
 // fichiers communs du site (polices, sons partagés) : une copie de page n'est plus à côté d'eux
-const absolu=h=>h.replace(/(href|src)="\.\.\/(fonts\.css|sons\.js)"/g,(m,k,f)=>k+'="file://'+path.join(ROOT,'site',f)+'"');
+const absolu=h=>h.replace(/(href|src)="\.\.\/(fonts\.css|sons\.js)"/g,(m,k,f)=>k+'="file://'+path.join(ROOT,'site',f)+'"').replace(/\.\.\/img\//g,'file://'+path.join(ROOT,'site/img')+'/');
 // la demo (build/demo.py) : meme crochet ; sur l ecran de fin, go() note window.__fin et rend la main au menu
 const HOOK_DEMO=HOOK.replace('go(){','go(){if(document.getElementById("ov").classList.contains("demofin")){window.__fin=true;S.mode="menu";return}');
 function testPage(){const h=fs.readFileSync(DIST,'utf8');if(h.includes('function finDemo'))return testPageDemo(h);if(h.split(END).length!==2)throw new Error('fin du script introuvable dans dist');

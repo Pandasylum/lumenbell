@@ -19,7 +19,7 @@ const MUET="for(const k of ['unlock','hit','phase','won','lost','perfect','award
 /* le chapitre tel qu'il naît du modèle : S.serie.coups, table COUPS (tools/modele-chapitre/) */
 const LIEN={
   ch1:`(()=>{${MUET}LB.scene.joue=()=>false;const G_=()=>R||Q||G;return{
-    neuf(ph,dk){applyDiff(dk);if(ph===1)goPhase(1);else ph===2?beginP2(true):beginP3(true);el.ov.hidden=true;paused=false},
+    neuf(ph,dk){applyDiff(dk);if(ph===1)entrePhase(1);else ph===2?beginP2(true):beginP3(true);el.ov.hidden=true;paused=false},
     pas(){R?rStep(1/60):Q?qStep(1/60):step(1/60)},
     coups(){const b=G_().boss;return b.s==='idle'?[]:[{q:b,k:b.s,g:'rien',s:G_().time,e:G_().time,fini:false}]},
     bas(){},haut(){},brise:()=>null,joue:()=>G_().mode==='play',S:G_,t:()=>G_().time}})()`,

@@ -5,14 +5,21 @@ const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:nomBoss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
 /* nouvelle partie : l'intro une fois, puis la phase I */
-function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial||FILM.intro.seen())entre(1);else FILM.intro.play(()=>entre(1))}
+function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
+/* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
+function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va();S.paused=true;LB.fondTexte.annonce(montre,TXT[ph],{prepare:()=>dabord(ph),onGo:va})}
+/* un état neuf, dessiné à blanc : ses calques sont cuits quand le texte s'en va, et rien de la partie ne bouge */
+const blanc=(ph,f)=>()=>{const s=S;S=neuf(s.key,ph);try{f()}finally{S=s}};
+/* le combat d'abord (la scène peut se passer tout de suite), puis des instants de l'entrée */
+function dabord(ph){const vue=t=>blanc(ph,()=>{AV.porte(ph>1?2:0);PHASES[ph].debut();if(t==null)S.mode='play';else{S.mode='intro';S.film=PHASES[ph].entree();S.film.i=99;S.t0=gt-Math.min(t,S.film.len)}LB.prep.sans(cx,()=>peint(cx))});
+  LB.prep.lance('p'+ph,[vue(),...[.9,3,5,7,9,11].map(vue)])}
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre */
 function entre(ph,garde,part){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro',part});
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
   LB.leconBouton(false);LB.parfait.reset();FORTS.reset();if(!(part===2))LB.feats.phase(CHAPTER.n,ph,{dk:S.dk,trial:!!S.d.trial});ferme();LB.menu.hide();LB.pause.hide();vies();/* assis ou couché, il garde ses blessures de la phase I */AV.porte(ph>1?2:0);PHASES[ph].debut();S.film=S.d.trial?null:PHASES[ph].entree();if(S.film)S.film.i=0;LB.scene.joue('p'+ph+'in',carteEntree,S.d.trial)}
 /* une entrée passée va à sa dernière image, et plus aucun bruit de la scène ne part ; la caméra finit de se poser derrière la fiche */
 function finEntree(){if(S.film){const f=S.film;S.t0=Math.min(S.t0,gt-f.len);const q=f.cam(f.len);if(q)S.cam0=[gt,q];S.film=null}S.mode='card'}
-function carteEntree(){const T=TXT[S.ph];LB.scene.fin();finEntree();if(S.d.trial){commenceCombat();return}montre({eye:T.eye(),title:T.boss(),desc:T.entree(),go:_('Start','Commencer'),onGo:commenceCombat})}
+function carteEntree(){LB.scene.fin();finEntree();commenceCombat()}
 function commenceCombat(){LB.scene.coupe();ferme();S.mode='play';S.paused=false;S.suite=gt+TPS.debut;vies()}
 function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={defaite:true,eye:_('Defeat','Défaite')+' · '+T.eye(),title:nomBoss(),desc:S.ph===3&&S.part===2?T.mort2():T.mort(),go:ep?_('Restart','Recommencer'):_('Retry phase','Réessayer la phase'),onGo:reessaie,onMenu:menu};
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
@@ -20,8 +27,9 @@ function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={defaite:true,eye:_('De
 const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','Phase II terminée'),_('Phase III cleared','Phase III terminée')][n-1];
 function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3){LB.store.set(LB.key('end'),'1');if(!S.d.trial)LB.prep.lance('outro',FO5.pieces[0].map(k=>()=>{CINE5.Q[k]}))}
   LB.scene.fin();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
-  montre({eye:finie(S.ph),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?entre(n,true):S.d.trial?bilan():fin()})}
-function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
+  if(n>3)FILM.outro.prepare();
+  montre({eye:finie(S.ph),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?annonce(n,true):S.d.trial?bilan():fin()})}
+function fin(){FILM.outro.pret(()=>{ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})})}   /* le film se prépare sous la carte de fin (cartePhase) : elle reste jusqu'à sa première image */
 /* fin de l'Épreuve : le tableau de la partie et le record, pas d'outro */
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,

@@ -93,7 +93,7 @@ const PH=[[1,'I'],[2,'II'],[3,'III']],dist=H=>{const c={};H.forEach(h=>c[h]=(c[h
   // 0. regles
   for(const [ph,nm] of PH){
    const R=await pg.evaluate(ph=>{const T=__t,o={};T.startRun('normal',true);T.jumpPhase(ph);
-    for(let i=0;i<60*20&&T.S.mode!=='card';i++)T.step(1/60);T.go();
+    for(let i=0;i<60*60&&T.S.mode!=='play';i++){if(T.S.mode==='card')T.go();T.step(1/60)}
     const S=T.S,step=s=>{for(let i=0;i<Math.round(s*60);i++)T.step(1/60)},anim=()=>S.phase===2?S.dodgeT:S.guardT,st=()=>({s:S.pl.s,t:+S.pl.t.toFixed(3),deny:+S.pl.deny.toFixed(3),anim:anim()});
     S.threats=[];S.pat=null;S.nextAt=1e9;step(.1);
     T.down();T.up();o.press=st();o.pressAt=T.gt;
@@ -133,7 +133,7 @@ const PH=[[1,'I'],[2,'II'],[3,'III']],dist=H=>{const c={};H.forEach(h=>c[h]=(c[h
    if(r.hits||!['cleared','win'].includes(r.res))errs.push('joueur parfait : '+dk+' phase '+nm+' '+r.res+', '+r.hits+' coups')}
   // 4. illusions
   for(const dk of ['normal','hard'])for(const mode of ['ignore','esquive+retour','esquive seule']){
-   const r=await pg.evaluate(([dk,mode])=>{const T=__t;T.startRun(dk,true);T.jumpPhase(1);for(let i=0;i<60*20&&T.S.mode!=='card';i++)T.step(1/60);T.go();
+   const r=await pg.evaluate(([dk,mode])=>{const T=__t;T.startRun(dk,true);T.jumpPhase(1);for(let i=0;i<60*60&&T.S.mode!=='play';i++){if(T.S.mode==='card')T.go();T.step(1/60)}
     const S=T.S;for(let i=0;i<6;i++)T.step(1/60);S.threats=[];S.pat=null;S.cnt=null;S.nextAt=1e9;for(let i=0;i<90;i++)T.step(1/60);
     const g=T.gt,pat={ths:[],ok:true,perf:0,nReal:0},th={k:'orb',t0:g,tl:g+.45,ti:g+1.3,real:false,src:0,pat};pat.ths.push(th);S.threats=[th];S.pat=pat;
     const h0=S.hits;let pressed=false,pressedBack=false,back=null,end=g+2.5;
@@ -153,7 +153,7 @@ const PH=[[1,'I'],[2,'II'],[3,'III']],dist=H=>{const c={};H.forEach(h=>c[h]=(c[h
   //    sur le dome sans degat ; une fois reussie, la lecon ne revient plus (LB.lecon) tant que la sauvegarde n'est pas effacee ; Difficile : pas d'attente.
   for(const dk of ['easy','normal','hard']){
    const r=await pg.evaluate(dk=>{const T=__t,o={},step=s=>{for(let i=0;i<Math.round(s*60);i++)T.step(1/60)},attend=(f,s)=>{for(let i=0;i<s*60&&!f();i++)T.step(1/60);return !!f()};
-    const essai=()=>{T.startRun(dk,true);T.jumpPhase(1);for(let i=0;i<60*20&&T.S.mode!=='card';i++)T.step(1/60);T.go();T.S.hp=T.S.hpMax=99;return T.S};
+    const essai=()=>{T.startRun(dk,true);T.jumpPhase(1);for(let i=0;i<60*60&&T.S.mode!=='play';i++){if(T.S.mode==='card')T.go();T.step(1/60)}T.S.hp=T.S.hpMax=99;return T.S};
     localStorage.removeItem('lb-ch2-lecon');
     let S=essai();o.waits=attend(()=>S.learn&&S.learn.th,12);if(dk==='hard')return o;
     if(!o.waits)return o;const th=S.learn.th;o.k=th.k;o.first=S.threats.every(x=>x.k==='wail');o.hitsAvant=S.hits;step(20);o.stillWaiting=S.learn.th===th&&!th.done;o.hitsWait=S.hits;

@@ -787,11 +787,11 @@ const gros=(e,ton,jour,f,fin)=>toile(NL*1.36,NH*1.62,2.2,c=>{c.imageSmoothingQua
  for(const [u,q,l] of Q){const top=ht*Math.pow(Math.max(0,1-u*u),.62),X=NL*.68+u*NL*.5,Y=pied-top*q,w=NL*l,h=ht*(.26+.45*l)*(.75+.25*(1-Math.abs(u)));
   /* sur les flancs ils dépassent et cassent le contour ; dessus, le grand contour reste entier */c.globalCompositeOperation=q>.15&&Math.abs(u)>.4?'source-over':'source-atop';HB.amas(c,X,Y,w,h,(r()*9e4)|0,R,v+.02*q,k*(.8+.3*q),L,fin?undefined:vh)}
  c.globalCompositeOperation='source-over'});
-function bati(sans){if(B)return;B={N:[],P:[],T:{}};
+/* batiP : les mêmes nuages, un à la fois (le chapitre les répartit sous un écran de texte) */function*batiP(sans){if(B)return;B={N:[],P:[],T:{}};
  HUB7.regle({W:LA,H:731,D:LB.coarse?1:1.5,geo:{aff:true,hz:560,cen:{u:1,x:650,y:600},vp:{},towers:[],mx:650,my:392,mr:182}});HB.ciel();B.ciel=HB.sky();
- for(let t=0;t<3;t++){B.N[t]=[];for(let j=0;j<3;j++){B.N[t][j]=[];for(let f=0;f<NF;f++)B.N[t][j][f]=nuage(t,j,f)}
-  B.P[t]=[0,1,2].map(j=>B.N[t][j].map((_,f)=>plein(t,j,f)))}
- /* ceux que l'on frôle */for(const [K,t,J,fin] of [[B.P,1,[1,2]],[B.P,2,[1,2]],...[0,1,2].map(t=>[B.N,t,[0,1,2],1])])for(const j of J)for(let f=0;f<NF;f++)K[t][j][f].gros=gros(K[t][j][f],t,j,f,fin);
+ for(let t=0;t<3;t++){B.N[t]=[];for(let j=0;j<3;j++){B.N[t][j]=[];for(let f=0;f<NF;f++){B.N[t][j][f]=nuage(t,j,f);yield}}
+  B.P[t]=[[],[],[]];for(let j=0;j<3;j++)for(let f=0;f<NF;f++){B.P[t][j][f]=plein(t,j,f);yield}}
+ /* ceux que l'on frôle */for(const [K,t,J,fin] of [[B.P,1,[1,2]],[B.P,2,[1,2]],...[0,1,2].map(t=>[B.N,t,[0,1,2],1])])for(const j of J)for(let f=0;f<NF;f++){K[t][j][f].gros=gros(K[t][j][f],t,j,f,fin);yield}
  HUB7.regle({D:LB.coarse?.7:1,geo:{aff:true,hz:-150*7,cen:{u:1,x:0,y:0},vp:{},towers:[],mx:0,my:0,mr:1}});if(!sans)B.t7=HB.tour7({x:0,y:0,s:7,n:7});}
 function tour7(c,X,h,Z,t,blanc=0){const [x,y,s]=CA.p(X,h,Z);HUB7.regle({T:t});HB.setT7(B.t7);c.save();c.translate(x,y);c.scale(s/7,s/7);HB.dessine7(c,0,0,7,blanc);c.restore()}
 const COL=n=>LB.vol.rgb(LB.CH_COL[n]).join();
@@ -2175,6 +2175,6 @@ const FILMS={intro:[[9.4,plan1],[8,plan2],[8.6,plan3],[17.8,plan4],[6.5,plan5]],
  partager:[[F1.d,fin1],[F2.d,fin2],[F3.d,fin3],[F3B.d,fin3b],[F4.d,fin4],[F5.d,fin5],[F6.d,fin6]],
  briser:[[G1B.d,finB1],[G2A.d,finB2],[G2B.d,finB3],[G3A.d,finB4],[G3B.d,finB5],[G4B.d,finB6],[G5B.d,finB7]],
  porter:[[P1.d,finP1],[P2.d,finP2],[P3.d,finP3],[P4.d,finP4],[P4B.d,finP4b],[P5.d,finP5],[P6.d,finP6]]};
-return{films:FILMS,fins,bati,pret,prepare,oublie}})();
-const APPELS=()=>[I7.films,I7.fins,I7.bati,I7.pret,I7.prepare,I7.oublie];
+return{films:FILMS,fins,batiP,pret,prepare,oublie}})();
+const APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];
 return {I7,rends,APPELS}};

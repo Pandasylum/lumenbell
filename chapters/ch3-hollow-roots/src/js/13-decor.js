@@ -344,10 +344,10 @@ function paintVoute(c,n){VOUTE[n].forEach(([x,y,rx,ry],i)=>LD.feuil(n)([x])&&tou
 /* AV : jeu de la phase qui vient, cuit pendant la carte de victoire (LB.prep) ; adopté au premier dessin qui a sa signature */
 const OUTILS={HZ,MOON,cour,suite,bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C},PI3=OUTILS.pi=PIECES3(OUTILS),LD=LIEU.atelier(OUTILS);   /* l'état du lieu : 12-lieu.js */
 let L={},SIG='',spr={},AV=null;const vide=J=>{for(const k in J.L)LB.mem.zero(J.L[k].e);for(const k in J.spr)if(J.spr[k]&&J.spr[k].width)LB.mem.zero(J.spr[k])},jeu=J=>{({L,SIG,spr}=J||{L:{},SIG:'',spr:{}})},free=()=>{vide({L,spr});if(AV)vide(AV);AV=null;jeu()};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
-LB.mem.set('c3-fond-av',{uses:['p1','p2','p3'],free:()=>{if(AV)vide(AV);AV=null}});   /* préparé au menu puis film lancé : rendu à la porte */
+LB.mem.set('c3-fond-av',{uses:['p1','p2','p3','outro'],free:()=>{if(AV)vide(AV);AV=null}});   /* préparé au menu puis film lancé : rendu à la porte */
 function lay(c,key,x0,y0,x1,y1,paint,F){key=LIEU.cle(key);const u=F.u;let D=L[key];
-  if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);const p=paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0,p:p&&p.next?p:null}}
-  while(D.p){LB.prep.point();if(D.p.next().done)D.p=null}   /* peinture en étapes (yield) : une préparation peut s'arrêter entre deux ; sinon tout d'un trait, comme avant */
+  if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);const p=paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0,p:p&&p.next?p:null};if(!D.p)LB.prep.peint(e)}
+  while(D.p){LB.prep.point();if(D.p.next().done){D.p=null;LB.prep.peint(D.e)}}   /* peinture en étapes (yield) : une préparation peut s'arrêter entre deux ; sinon tout d'un trait, comme avant */
   return D}
 function pose(c,D,F){if(F.net){c.save();LB.ailes.raw(c);c.imageSmoothingEnabled=false;c.drawImage(D.e,D.X0,D.Y0);c.restore()}else c.drawImage(D.e,(D.X0-F.off)/F.u,D.Y0/F.u,D.e.width/F.u,D.e.height/F.u)}
 function repere(c,o){const cv=c.canvas,ar=cv===LB.$('c')&&!o.cine,m=c.getTransform();let u,off=0,net=false;

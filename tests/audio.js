@@ -153,7 +153,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok((await packsAsked(p)).join()==='commun,menu,phase1','ch1 dist : intro deja vue -> commun, menu et phase1 en avance, pas l\'intro ('+(await packsAsked(p))+')');
   ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('phase1'),'ch1 dist : sons decodes = commun + menu + phase1 ('+await p.evaluate(()=>window.__dec)+')');
   await p.evaluate(()=>{document.querySelector('#menu [data-diff=normal]').click();document.querySelector('#mphP [data-ph="1"]').click()});await sleep(700);
-  await p.evaluate(()=>document.getElementById('go').click());await sleep(1800);
+  await require('./lis').bouton(p);await p.evaluate(()=>document.getElementById('go').click());await sleep(1800);
   ok((await packsAsked(p)).join()==='commun,menu,phase1,phase2','ch1 dist : en phase I, la phase II est chargee en avance, ni la III ni l\'outro ('+(await packsAsked(p))+')');
   ok((await p.evaluate(()=>window.__dec))===N('commun')+N('menu')+N('phase1')+N('phase2'),'ch1 dist : sons decodes = commun + menu + phase1 + phase2 ('+await p.evaluate(()=>window.__dec)+')');
   s=await state(p);ok(s.n===1,'ch1 dist : toujours un seul contexte');
@@ -304,7 +304,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok((await L())===names('commun','phase2','phase3','palier1'),'Chapitre I : reprise de la phase II -> menu et phase1 liberes');
   await ev(()=>__t.goPhase(3));await sleep(1800);
   ok((await L())===names('commun','phase3','palier1','palier2')&&await ev(()=>__t.sceneNow())==='phase3','Chapitre I : phase III = commun + phase3 + palier en cours + palier suivant');
-  for(const [n,k,g] of [[2,'healed','palier3'],[3,'u5','palier4'],[4,'u55','final']]){await ev(k=>{const R=__t.getR();R.mode='play';R[k]=true},k);await sleep(1500);
+  for(const [n,k,g] of [[2,'healed','palier3'],[3,'u5','palier4'],[4,'u55','final']]){await ev(k=>{const R=__t.getR();R.mode='play';R.php=99;/* le combat court : il ne doit pas le perdre */R[k]=true},k);await sleep(1500);
    ok((await L())===names('commun','phase3','palier'+n,g),'Chapitre I : palier '+n+' = lui + '+g+' en avance, les autres liberes')}
   await ev(()=>{__t.getR().mode='lost'});await sleep(900);ok(await ev(()=>__t.LB.audio.has('musique-p3-1')),'Chapitre I : defaite en phase III, palier 1 pret pour le nouvel essai');await ev(()=>{__t.getR().mode='play'});await sleep(900);
   await ev(()=>__t.startFinale());await sleep(1800);

@@ -41,10 +41,10 @@ const MUSIC3=(()=>{
   function wantKey(){
     if(INTRO3.playing())return'intro';if(OUTRO3.playing())return'outro';
     if(!$('menu').hidden)return'menu';
-    const m=S.mode;if(m==='play'||m==='intro'||(m==='card'&&S.introCard))return S.ph===3?'p3':S.ph===2?'p2':'p1';
+    const m=S.mode;if(m==='play'||m==='intro')return S.ph===3?'p3':S.ph===2?'p2':'p1';
     return m==='card'&&!S.cleared?'menu':null}   // la carte de victoire est muette
   /* entrée de combat (scène d'entrée et carte de texte d'entrée) : pas de musique, seulement l'ambiance de la phase */
-  const entry=()=>{const m=S.mode;return m==='intro'||(m==='card'&&S.introCard)};
+  const entry=()=>{return S.mode==='intro'};
   /* groupes de sons du combat : [à jouer maintenant, à préparer] ; carte de fin de phase : le thème du menu ; défaite : le nouvel essai repart au palier 1 */
   const APRES={1:['phase2'],2:['phase3','palier1'],3:['outro']};
   function fight(){

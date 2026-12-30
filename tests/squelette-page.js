@@ -54,7 +54,7 @@ function copie(html,id){const d=path.join(ROOT,'build/out/squelette',id),src=pat
    Une ligne par scène : [drapeau lb-chN-cine-<k>, phase, ce qui abat le boss (ou change de partie), dernière, ms avant que la scène parte]. Le code est lancé dans le chapitre (__dedans : la copie
    de mesure le rend accessible). « dernière » : en Épreuve, le tableau de fin suit. Un chapitre neuf ajoute les siennes : sans elles, « scenes » échoue. */
 const FINS={
-  ch1:{vie:'(R||Q||G).php=99',va:n=>`goPhase(${n})`,fins:[['p1out',1,'startFinal()'],['p2out',2,'qFinal()',false,4600],['p3out',3,'startFinale()',true]]},
+  ch1:{vie:'(R||Q||G).php=99',va:n=>`entrePhase(${n})`,fins:[['p1out',1,'startFinal()'],['p2out',2,'qFinal()',false,4600],['p3out',3,'startFinale()',true]]},
   ch2:{vie:'S.hp=99',attente:3300,va:n=>`enterPhase(ORDER[${n}-1],{first:true})`,fins:[['2out',1,'S.bossHp=1;damageBoss(1)'],['1out',2,'S.bossHp=1;damageBoss(1)'],['3p2',3,'S.bossHp=1;damageBoss(1)'],['3out',0,'S.bossHp=1;damageBoss(1)',true]]},
   ch3:{vie:'S.hp=99',va:n=>`enterPhase(${n},{first:true})`,fins:[['p1out',1,'S.bossHp=1;damage(1)'],['p2out',2,'S.bossHp=1;damage(1)'],['p3trans',3,'S.cnt={t0:gt};S.bossHp=1;damage(1)'],['p3out',0,'S.cnt={t0:gt};S.bossHp=1;damage(1)',true]]},
   ch4:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3naissance',3,"passage3('naissance')"],['p3lune',0,"passage3('lune')"],['p3out',0,'G3().sg.contre={t:0,th:0};S.bossHp=1;frappe3()'.replace('G3()','S.g3'),true]]},
@@ -62,6 +62,11 @@ const FINS={
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
   ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph<2||lieuP().pret()',va:n=>`entre(${Math.floor(n)},null,false,${n%1?2:1});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier ; 3.5 : la deuxième partie de la phase III ; la troisième finit sur le choix, sans scène (tests/ch7-p3-final.js) */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3mid1',3,'S.bossHp=1;frappeP({n:1})'],['p3mid2',3.5,'S.bossHp=1;frappeP({n:1})']]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
+/* le combat retenu à la fin de l'entrée, puis lâché au quart de seconde suivant : une carte séparait les deux quand Kevin a validé les images de tests/references et quand les mesures ont été prises (elle se lit maintenant avant l'entrée). Même instant, mêmes images, mêmes mesures */
+const ENTREE={ch1:{tient:'window.__fin=0;{const a=finEntree1,b=finEntree2,c=finEntree3,t=f=>()=>{f();paused=true;window.__fin=1};finEntree1=t(a);finEntree2=t(b);finEntree3=t(c)}',fini:'window.__fin',part:'paused=false'},
+  ch2:{tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
+  ch3:{avant:40/* la phase partait une image après le clic */,tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
+  ch4:{tient:"window.__fin=0;{const b=combat;combat=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'}};
 /* le tirage des combos imposé à une scène de mesure : les sorts que jouait cette fenêtre avant le tirage commun (docs/decisions/2026-12-28-regles-communes.md). On compare ainsi les mêmes sorts,
    limites et marges inchangées ; un combo plus lourd tiré en jeu n'est mesuré par aucun test. */
 const TIRAGE={ch4:{phase2:[['e'],['t'],['v']]},ch5:{phase1:[['chaine'],['baton'],['rassemblee','baton']]}};
@@ -81,11 +86,14 @@ async function mesure(b,html,id,seules){
   const scenes={
     async menu(o){await o.pg.waitForTimeout(T.charge);await avance(o.pg,1500);const ms=await o.pg.evaluate(n=>__sq.chrono(n),T.images);await debut(o.pg);const pal=[];for(let i=0;i<4;i++){await avance(o.pg,500);pal.push(await vue(o.pg))}return fin(o,2*HZ,pal,ms)},
     ...Object.fromEntries([1,2,3].map(ph=>['phase'+ph,async o=>{const {pg}=o;
-      await clic(pg,'#menu [data-diff=normal]');await clic(pg,'#mphP [data-ph="1"]');await avance(pg,300);
-      if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await avance(pg,200)}
+      const tient=async()=>{if(ENTREE[id])await pg.evaluate(t=>{__dedans(t)},ENTREE[id].tient)};if(ph===1)await tient();
+      await clic(pg,'#menu [data-diff=normal]');await pg.evaluate(()=>{__sq.LB.fondTexte.manual=true});await clic(pg,'#mphP [data-ph="1"]');await clic(pg,'#go');await avance(pg,300);
+      if(ph>1)await tient();
+      if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await clic(pg,'#go');await avance(pg,200)}
       const tirage=(TIRAGE[id]||{})['phase'+ph];
       if(tirage)await pg.evaluate(T=>{const C=__sq.LB.combo,v=C.suite;C.suite=(...a)=>T.length?T.shift():v.apply(C,a)},tirage);
-      let go=false;for(let i=0;i<400&&!go;i++){go=await clic(pg,'#go');if(!go){await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250)}}
+      /* la scène passée, ou attendue si elle ne se passe pas : le combat a la main quand plus rien ne la couvre */const E=ENTREE[id];let go=false;for(let i=0;i<400&&!go;i++){
+        if(E&&await pg.evaluate(E=>{const v=__dedans(E.fini);if(v)__dedans(E.part);return!!v},E))go=true;else{await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250);if(!E)go=!await pg.evaluate(MASQUE)&&!await clic(pg,'#go')}}
       if(!go)throw new Error('le combat ne démarre pas');
       /* l'image du combat a les proportions de l'arène dès l'ouverture, sans attendre un resize (vraie largeur du canvas, celle que LB.ailes cache au chapitre) */
       const et=await pg.evaluate(()=>{const c=document.getElementById('c'),l=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get.call(c);return c.offsetWidth/c.offsetHeight/(l/c.height)});
@@ -95,8 +103,9 @@ async function mesure(b,html,id,seules){
       return fin(o,T.combat*HZ/1000,pal,ms)}])),
     ...Object.fromEntries(['intro','outro'].map(k=>[k,async o=>{const {pg}=o;await pg.waitForTimeout(400);
       if(!await clic(pg,'#'+k+'Btn'))throw new Error('bouton ▶ '+k+' absent du menu');
-      await pg.waitForTimeout(T.charge);await avance(pg,100);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],leg={};let n=0,plan=-1,dit=null;
       const joue=()=>pg.evaluate(()=>{const c=document.getElementById('cine');return!!c&&!c.hidden});
+      await pg.waitForTimeout(T.charge);/* préparé derrière la lanterne (LB.fondTexte.film), le film s'ouvre quand ses images sont là */for(let i=0;i<150&&!await joue();i++){await avance(pg,100);await pg.waitForTimeout(50)}if(!await joue())throw new Error('le film '+k+' ne s\'ouvre pas');
+      await avance(pg,100);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],leg={};let n=0,plan=-1,dit=null;
       while(await joue()&&n<240){await avance(pg,T.cine-100);await pg.evaluate(()=>{__sq.pieds=[];__sq.note=true});await avance(pg,100);
         const l=await pg.evaluate(()=>{__sq.note=false;const p=document.getElementById('cineCap'),m=[...p.querySelectorAll('i')];if(!m.length||+p.style.opacity<.3)return{txt:p.textContent,sur:null};
           const r=m.map(e=>e.getBoundingClientRect()),g={l:Math.min(...r.map(x=>x.left)),r:Math.max(...r.map(x=>x.right)),t:Math.min(...r.map(x=>x.top)),b:Math.max(...r.map(x=>x.bottom))};
@@ -110,24 +119,26 @@ async function mesure(b,html,id,seules){
   return{R,errs:[...new Set(errs)]}}
 
 const MASQUE=()=>document.documentElement.classList.contains('lb-scene');
-/* la règle des scènes de phase (LB.scene), jouée dans le chapitre livré : la 1re fois sans « Passer », ensuite « Passer » mène à la carte, en Épreuve ni scène ni carte */
+/* le temps réel laisse arriver les images du fond */
+const texte=pg=>require('./lis')(pg,async ms=>{await avance(pg,ms);await pg.waitForTimeout(20)});
+/* la règle des scènes de phase (LB.scene), jouée dans le chapitre livré : le texte, puis la scène, la 1re fois sans « Passer » ; ensuite « Passer » mène droit au combat ; en Épreuve ni texte ni scène */
 async function regles(b,page){const errs=[],CAS={'1re fois':[0,['normal']],'déjà vue':[1,['normal']],'Épreuve':[1,['trial','tn']]};
   for(const [nom,[vue,boutons]] of Object.entries(CAS)){const ctx=await b.newContext(TEL);
     await ctx.addInitScript(vue=>{for(const n of [1,2,3,4,5,6,7,8,9])for(const k of ['intro','unl'].concat(vue?['cine-p1in','cine-2in']:[]))localStorage.setItem('lb-ch'+n+'-'+k,k==='unl'?'3':'1')},vue);
     await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('scènes, '+nom+' : '+e.message));
     await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
-    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),dit=(ok,m)=>{if(!ok)errs.push('scènes, '+nom+' : '+m)};
+    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.getClientRects().length>0},s),dit=(ok,m)=>{if(!ok)errs.push('scènes, '+nom+' : '+m)};
     for(const d of boutons){await pg.evaluate(d=>{document.querySelector('#menu [data-diff='+d+']').click();if(d==='normal')document.querySelector('#mphP [data-ph="1"]').click()},d);await avance(pg,300)}
-    if(/ch7.index/.test(page))await pg.waitForTimeout(FINS.ch7.charge);await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
-    if(nom==='1re fois'){dit(await masque(),'interface affichée pendant la scène d\'entrée');dit(!carte,'carte avant la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
+    const lu=await texte(pg);dit(lu===(nom!=='Épreuve'),lu?'un texte en Épreuve':'le texte de la phase ne vient pas avant sa scène');if(/ch7.index/.test(page))await pg.waitForTimeout(FINS.ch7.charge);await avance(pg,600);const passer=await vu('#skip'),carte=await vu('#ov'),masque=()=>pg.evaluate(MASQUE);
+    if(nom==='1re fois'){dit(await masque(),'interface affichée pendant la scène d\'entrée');dit(!carte,'une carte sur la scène d\'entrée');dit(!passer,'« Passer » montré avant que la scène ait été vue')}
     else if(nom==='Épreuve'){dit(!await masque(),'interface masquée en Épreuve');dit(!carte,'une carte en Épreuve');dit(!passer,'« Passer » en Épreuve : une scène s\'y joue');dit(await pg.evaluate(()=>__dedans("(typeof S==='undefined'?R||Q||G:S).mode"))==='play','l\'entrée se joue en Épreuve')}
     else{dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s);
       /* pause pendant la scène, puis « Passer » : une seule fenêtre à la fois */
-      await pg.keyboard.press('p');await avance(pg,100);await clic('#skip');await avance(pg,300);dit(await vu('#ov'),'« Passer » ne mène pas à la carte');dit(!await vu('#pause'),'la pause reste ouverte sous la carte');dit(!await masque(),'interface encore masquée après la scène');
+      await pg.keyboard.press('p');await avance(pg,100);await clic('#skip');await avance(pg,300);dit(!await vu('#skip')&&!await vu('#ov'),'« Passer » ne mène pas droit au combat');dit(!await vu('#pause'),'la pause reste ouverte sur le combat');dit(!await masque(),'interface encore masquée après la scène');
       /* menu ouvert en combat, fenêtre quittée : pas de pause sous le menu */
-      await clic('#go');await avance(pg,900);await clic('#menuBtn');await avance(pg,200);await pg.evaluate(()=>window.dispatchEvent(new Event('blur')));await avance(pg,100);dit(!await vu('#pause'),'la pause s\'ouvre sous le menu');
+      await avance(pg,900);await clic('#menuBtn');await avance(pg,200);await pg.evaluate(()=>window.dispatchEvent(new Event('blur')));await avance(pg,100);dit(!await vu('#pause'),'la pause s\'ouvre sous le menu');
       /* « Réessayer » de la pause ouverte pendant une scène : le combat qui suit garde ses barres */
-      await clic('#menu [data-diff=normal]');await clic('#mphP [data-ph="1"]');await avance(pg,600);await pg.keyboard.press('p');await avance(pg,100);if(await vu('#pause')){await clic('#pRetry');await avance(pg,1500);dit(!await masque(),'interface masquée pendant le combat après « Réessayer »')}}}
+      await clic('#menu [data-diff=normal]');await clic('#mphP [data-ph="1"]');await texte(pg);await avance(pg,600);await pg.keyboard.press('p');await avance(pg,100);if(await vu('#pause')){await clic('#pRetry');await avance(pg,1500);dit(!await masque(),'interface masquée pendant le combat après « Réessayer »')}}}
     await ctx.close()}
   return errs}
 
@@ -139,7 +150,7 @@ async function regles_fin(b,page,id){const F=FINS[id];if(!F)return['scènes : au
       [id,['p1in','p2in','p3in','1in','2in','3in'].concat(vue?F.fins.map(x=>x[0]):[])]);
     await ctx.addInitScript(espion);await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push('fins, '+nom+' : '+(process.env.PILE?e.stack:e.message)));
     await pg.goto('file://'+page);await avance(pg,400);await pg.evaluate(()=>{__sq.peindre=false});
-    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
+    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.getClientRects().length>0},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
     for(const d of boutons){await clic('#menu [data-diff='+d+']');if(d==='normal')await clic('#mphP [data-ph="1"]');await avance(pg,300)}
     try{for(const [k,ph,abat,derniere,att] of F.fins){const dit=(ok,m)=>{if(!ok)errs.push('scène '+k+', '+nom+' : '+m)};
       if(ph){await dedans(F.va(ph));if(F.charge)await pg.waitForTimeout(F.charge);/* images d'une salle : temps réel */for(let i=0;F.pret&&i<40&&!await dedans(F.pret);i++)await pg.waitForTimeout(250);await avance(pg,300)}
@@ -150,7 +161,8 @@ async function regles_fin(b,page,id){const F=FINS[id];if(!F)return['scènes : au
       if(nom==='1re fois'){dit(!passer,'« Passer » montré avant que la scène ait été vue');dit(!await vu('#ov'),'la scène ne se joue pas');dit(await pg.evaluate(MASQUE),'interface affichée pendant la scène');for(let i=0;i<64&&!await vu('#ov');i++){await dedans(F.vie).catch(()=>{});await avance(pg,250)}dit(!(await vu('#ov')&&await pg.evaluate(MASQUE)),'interface encore masquée après la scène')}
       else if(nom==='déjà vue'){dit(passer,'pas de « Passer » sur une scène déjà vue');if(passer){await clic('#skip');await avance(pg,600);dit(!await vu('#skip'),'« Passer » ne mène pas à la fin de la scène')}}
       else{dit(!passer,'« Passer » en Épreuve : une scène s\'y joue');await avance(pg,4000);dit(derniere||!await vu('#ov'),'une carte en Épreuve')}
-      for(let i=0;i<3;i++){if(await vu('#ov')&&!derniere){await clic('#go');await avance(pg,400)}}}}
+      for(let i=0;i<3;i++){if(await vu('#ov')&&!derniere){await clic('#go');await avance(pg,400)}}
+      /* le texte de la phase qui vient, passé jusqu'au bout : sinon il la lancerait au milieu de la fin suivante */for(let i=0;i<60&&await vu('.fondt');i++){await pg.waitForTimeout(100);await avance(pg,250)}}}
     catch(e){errs.push('fins, '+nom+' : '+e.message.split('\n')[0])}
     await ctx.close()}
   return errs}
@@ -164,4 +176,4 @@ async function sons(b,fichiers){const pg=await b.newPage(),R={};
       const y=a.getChannelData(0);for(const v of y)pic=Math.max(pic,Math.abs(v));let fin=y.length-1;while(fin>0&&Math.abs(y[fin])<.003)fin--;let deb=0;while(deb<y.length&&Math.abs(y[deb])<.01)deb++;
       return{s:a.duration,utile:fin/44100,deb:deb/44100,db:10*Math.log10(mx+1e-12),pic,canaux:a.numberOfChannels}},d)}
   await pg.close();return R}
-module.exports={mesure,sons,copie,espion,FINS};
+module.exports={mesure,sons,copie,espion,FINS,ENTREE};

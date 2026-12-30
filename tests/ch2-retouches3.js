@@ -7,12 +7,12 @@
 const launch=require('./launch');const {open}=require('./ch2-bot');
 const errs=[];
 (async()=>{const b=await launch(),{pg,errs:perr}=await open(b);
- const R=await pg.evaluate(()=>{const T=__t,o={};T.startRun('normal',true);T.jumpPhase(3);const S=T.S;
+ const R=await pg.evaluate(()=>{const T=__t,o={};T.startRun('normal',true);T.jumpPhase(3);T.go();/* son texte, puis la scène */const S=T.S;
   o.mode=S.mode;let maxDY=0,steps=0;
   for(let i=0;i<60*1.6&&S.mode==='cine';i++){T.step(1/60,true);maxDY=Math.max(maxDY,Math.abs(S.heroDY||0));steps++}
   o.maxDY=maxDY;o.steps=steps;
   o.ono=typeof T.ONO;o.popsFn=typeof T.pop;
-  for(let i=0;i<60*20&&S.mode!=='card';i++)T.step(1/60);T.go();T.step(.1,true);
+  for(let i=0;i<60*20&&S.mode==='cine';i++)T.step(1/60);T.step(.1,true);
   // onomatopoeias
   const blk=ph=>{S.phase=ph;T.success({pat:{perf:0},k:'orb'},false);return S.pops===undefined};
   o.noPops={p1:blk(2),p2:blk(1),p3:blk(3)};

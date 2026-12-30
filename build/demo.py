@@ -42,7 +42,8 @@ def cut_c2(s):
     if not BOUTIQUE:
         print("ATTENTION demo : lien de la boutique vide (LB_DEMO_BOUTIQUE), le bouton Acheter ne fait rien")
     s = _drop(s, r"3:\{in:13\.8,out:22\.3,p2:12\}", "3:{in:6.4,out:22.3,p2:12}")   # l'entree de la phase III : 6,4 s au lieu de 13,8
-    s = _drop(s, re.escape("hud();playCine(id,'in',()=>introCard(id));"), "hud();playCine(id,'in',()=>id===3?finDemo():introCard(id));")
+    s = _drop(s, re.escape("hud();playCine(id,'in',beginPlay);"), "hud();playCine(id,'in',()=>id===3?finDemo():beginPlay());")
+    s = _drop(s, re.escape("function annonce(id,suite){if(S.d.trial)return suite();"), "function annonce(id,suite){if(S.d.trial||id===3)return suite();")   # la phase III n'annonce pas son texte : la demo s'arrete sur l'entree
     # la lumiere tombe de 2,2 s a 3,2 s : decor au fond, tout le reste (epave, tour, bete, Veilleur) en silhouette noire devant la lune ;
     # seuls restent allumes les yeux et la gueule du Sans-Fond (les pixels les plus clairs de sa tete) ; puis le noir, de 5,0 s a 6,2 s
     s = _drop(s, re.escape("  [bg1,RAGE.salle,bg3][ph-1]();\n"),
@@ -83,8 +84,8 @@ function finDemo(){S.mode='card';S.still=9;const url=%s;
   const b=document.createElement('span');b.style.display='inline-block';b.textContent=_('The watch goes on.','La veille continue.');E.title.append(b);
   E.menu.textContent=_('Back to the towers','Revenir aux tours');try{E.menu.focus({preventScroll:true})}catch(e){}   /* un appui de trop en fin de combat n'ouvre pas la boutique */
 }
-function introCard(id){""" % json.dumps(BOUTIQUE)
-    s = _drop(s, re.escape("function introCard(id){"), fin.replace("\\", "\\\\"))
+function beginPlay(){""" % json.dumps(BOUTIQUE)
+    s = _drop(s, re.escape("function beginPlay(){"), fin.replace("\\", "\\\\"))
     return s
 
 
@@ -187,7 +188,7 @@ def cut(s):
 
 
 def images():
-    """Images du Tutoriel que les scenes gardees demandent (noms sans extension)."""
+    """Images du Tutoriel que les scenes gardees demandent, et fond des ecrans de texte (noms sans extension)."""
     js = (ROOT / "site/src/js/09-tuto.js").read_text(encoding="utf-8")
     tuto = (ROOT / "shared/js/30-tuto.js").read_text(encoding="utf-8")
     ch = dict(re.findall(r"(\w+):(\d)", re.search(r"ch:\{([^}]*)\},\s*/\* chapitre qui ouvre", tuto).group(1)))
@@ -196,7 +197,7 @@ def images():
         if not _out(ch[m[1]]):
             out |= {m[2], *re.findall(r"\w+", m[3] or "")}
     assert out, "demo : scenes du Tutoriel introuvables"
-    return out
+    return out | {"texte-fond", "texte-ourlet"}   # le fond des ecrans de texte (shared/js/28-fond-texte.js), sans rapport avec un chapitre
 
 
 def control(files):

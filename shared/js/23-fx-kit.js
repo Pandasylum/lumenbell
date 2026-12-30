@@ -112,7 +112,7 @@ function etincelle(c,glow,A,B,Cx,Cy,e,K,U,rgb,fade){for(let i=K.tail;i>=0;i--){c
   if(i)point(c,glow,px,py,K.r*U*(1-i/K.tail)*.8,0,rgb,.5*(1-i/K.tail)*fade);else point(c,glow,px,py,K.r*U,K.halo*U,rgb,fade)}}
 /* ---- changements d'écran glissés (lot 3 VFX) : un panneau monte de rise px en fondu (in s) et se retire plus vite (out s) ; le noir entre deux pages glisse.
    Réglages ici, jamais en dur chez l'appelant. Mouvement réduit : coupe sèche comme avant. Planche validée : docs/planches/ecrans-vfx.html */
-const SCR={in:.26,out:.18,rise:10,black:{in:.3,out:.55},ease:{out:'cubic-bezier(.2,.8,.3,1)',in:'cubic-bezier(.5,0,1,1)'}};
+const SCR={in:.26,out:.18,rise:10,scene:.4,tenue:1.5,black:{in:.3,out:.55},ease:{out:'cubic-bezier(.2,.8,.3,1)',in:'cubic-bezier(.5,0,1,1)'}};
 const still=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const HID=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');
 /* glide(el, {noIn}) : el.hidden = bool glisse (le getter dit « masqué » dès que la sortie commence). Sans API d'animation : coupe sèche. */
@@ -128,6 +128,17 @@ function glide(el,o){if(!el||!el.animate||el.__glide)return el;el.__glide=1;o=o|
 let vl=null;const veil=()=>{if(!vl){vl=document.createElement('div');vl.style.cssText='position:fixed;inset:0;background:#05060b;opacity:0;pointer-events:none;z-index:9999';document.body.appendChild(vl)}return vl};
 function arrive(){if(still()||!document.body||!document.body.animate)return;const v=veil();v.style.opacity=1;const a=v.animate([{opacity:1},{opacity:0}],{duration:SCR.black.out*1000,easing:SCR.ease.out,fill:'forwards'});a.onfinish=()=>{v.style.opacity=0;a.cancel()}}
 function leave(fn){if(still()||!document.body||!document.body.animate){fn();return}const v=veil(),a=v.animate([{opacity:0},{opacity:1}],{duration:SCR.black.in*1000,easing:SCR.ease.in,fill:'forwards'});a.onfinish=()=>{v.style.opacity=1;fn()}}
+/* ---- une seule règle pour passer d'une image à l'autre (docs/decisions/2026-12-29-raccords-scenes.md) : la dernière image reste posée par-dessus et s'efface sur la suivante, en scene s ; jamais de coupe sèche ni de noir ajouté.
+   efface(toile, {plein, d}) : à appeler avant que la suite ne se dessine. Sans toile : l'arène (#c). plein : un film, qui couvre tout l'écran. tient(par) : un menu ou une carte qui part reste entier dessous jusqu'à la fin de par, l'animation de ce qui vient le couvrir (jamais une durée : la première image d'un film peut arrêter la page). */
+let voile=null;function efface(src,o){o=o||{};src=src||document.getElementById('c');if(still()||!src||src.width<2||!src.animate)return;const r=src.getBoundingClientRect();if(!r.width)return;if(voile)voile();
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);c.setAttribute('aria-hidden','true');let e=c;
+  if(o.plein){e=document.createElement('div');e.style.cssText='position:fixed;inset:0;z-index:121;background:#000;pointer-events:none';c.style.cssText='position:absolute;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';e.appendChild(c);document.body.appendChild(e)}
+  else{c.style.cssText='position:absolute;left:'+src.offsetLeft+'px;top:'+src.offsetTop+'px;width:'+src.offsetWidth+'px;height:'+src.offsetHeight+'px;pointer-events:none';src.after(c)}
+  const fin=voile=()=>{if(voile===fin)voile=null;e.remove();c.width=c.height=0};
+  const an=e.animate([{opacity:1},{opacity:0}],{duration:(o.d||SCR.scene)*1000,easing:'ease-in-out',fill:'forwards'});an.onfinish=fin;
+  if(o.pret){an.pause();const t0=performance.now(),g=()=>{if(performance.now()-t0>SCR.tenue*1000||o.pret())an.play();else requestAnimationFrame(g)};requestAnimationFrame(g)}}   /* pret() : ce qui vient a sa première image (le menu recharge son décor après un film) */
+function tient(par){if(still()||!par)return;const L=[];for(const m of document.querySelectorAll('#menu,#ov'))if(m.getAnimations&&m.hidden)for(const a of m.getAnimations()){a.pause();a.currentTime=0;L.push(a)}
+  if(L.length)par.finished.catch(()=>{}).then(()=>{for(const a of L)try{if(a.playState==='paused')a.finish()}catch(e){}})}
 /* coup reçu : la braise mord les bords de l'image, le centre reste clair ; une seule force dans tout le jeu, celle du C1 (jamais un voile rouge sur tout l'écran).
    blesse(c, h) : h ce qu'il en reste (le C1 tient son propre compte) ; touche(c, d) : d secondes depuis le coup. À appeler dans le repère de l'écran, après la vignette. */
 const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLost(()=>{bordB=null});   // pré-rendu une fois, petit calque étiré
@@ -188,5 +199,5 @@ function fente(c,P,l,T,sd,e){const n=P.length-1;if(n<1)return;const U=[],B=[],m=
   c.fillStyle=T[2];c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(B[i][0]-.3,B[i][1]+Math.min(1.5,.35+m[i]*.32));c.closePath();c.fill()}
 /* coupe une ligne brisée en pas courts et inégaux : les bords d'une cassure ne sont jamais droits */
 function casse(P,pas,j,sd){const L=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/pas));for(let k=0;k<n;k++){const u=k/n,q=k?(HZ(i*31+k,sd)-.5)*j:0;L.push([lpF(a[0],b[0],u)-(b[1]-a[1])/(d||1)*q,lpF(a[1],b[1],u)+(b[0]-a[0])/(d||1)*q,i*31+k])}}L.push(P[P.length-1].concat(999));return L}
-return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,perle,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,perle,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,efface,tient,SCR,temps,TEMPS};
 })();

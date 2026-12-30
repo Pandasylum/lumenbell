@@ -20,7 +20,7 @@ let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  const film=INTRO3.playing()?'intro':OUTRO3.playing()?'outro':'';   /* cinématique lancée depuis le combat ou revue depuis le menu : elle couvre tout l'écran */
+  const film=INTRO3.playing()?'intro':OUTRO3.playing()||S.mode==='depart'?'outro':'';   /* cinématique lancée depuis le combat ou revue depuis le menu : elle couvre tout l'écran */
   if(!$('menu').hidden){const neuf=!film&&LB.mem.screen()!=='menu';LB.mem.enter(film||'menu');LB.still.reset();
     if(neuf&&S.mode==='menu'&&INTRO3.seen())phaseQuiVient(1);   /* au menu, sans combat à reprendre : le décor de la phase I se prépare (LB.prep) */
     return}
@@ -32,7 +32,7 @@ function loop(now){
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   /* pause affichée : scène figée (LB.still, shared/js/10-loop.js) */
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
 const revoir=f=>{LB.audio.ensure();LB.menu.hide();f.replay(showMenu)};   /* menu fermé sous le film : sa scène ne tourne pas pour rien et rend sa mémoire */
-LB.menu.mount(CHAPTER,{onChoix:n=>{if(n>1||INTRO3.seen())phaseQuiVient(n,LB.PREP_T.choix);else LB.prep.arrete()},onDiff:(dk,n)=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);if(n>1){S=fresh(dk);enterPhase(n,{first:true})}else startRun(dk)},
+LB.menu.mount(CHAPTER,{onChoix:n=>{if(n>1||INTRO3.seen())phaseQuiVient(n,LB.PREP_T.choix);else LB.prep.arrete()},onDiff:(dk,n)=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);if(n>1){S=fresh(dk);annonce(n,()=>enterPhase(n,{first:true}))}else startRun(dk)},
   onIntro:()=>revoir(INTRO3),onOutro:()=>revoir(OUTRO3),
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});
 /* crochet de test (tests/ch3-p1.js) : seulement si la page de test le pose avant le chargement */

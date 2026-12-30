@@ -41,10 +41,13 @@ def direct(bas):
     # ---------- 3. en direct : le manteau, la chaîne, la lanterne et le corps se calculent au fil du combat, pas d'avance ----------
     # tisse : un pas de calcul à la fois ; b.va(t) l'amène à l'instant demandé, les vieilles images s'effacent
     bas=un(bas,"for(let s=0;s<=n;s++){const t=s*DT-PRE;","let s=0;const pas=()=>{const t=s*DT-PRE;")
-    bas=un(bas,"out.push([Float32Array.from(X),Float32Array.from(cx),pan])}\n return{FR,out,NC}}","out.push([Float32Array.from(X),Float32Array.from(cx),pan]);s++};\n return{FR,out,NC,vieux:0,va(t){const fin=Math.floor(Math.max(0,t)*FR)+1;while(out.length<=fin+1)pas();while(this.vieux<fin-3*FR)out[this.vieux++]=null}}}")
+    bas=un(bas,"out.push([Float32Array.from(X),Float32Array.from(cx),pan])}\n return{FR,out,NC}}","out.push([Float32Array.from(X),Float32Array.from(cx),pan]);if(++s===N0&&K0){TIEDE.size>5&&TIEDE.delete(TIEDE.keys().next().value);TIEDE.set(K0,{a:W0.map(a=>a.slice()),tb:tb.map(o=>({...o})),v:[neuf,vx0,ax_,gx0]})}};\n {const d=K0&&TIEDE.get(K0);if(d){W0.forEach((a,i)=>a.set(d.a[i]));tb.forEach((o,i)=>Object.assign(o,d.tb[i]));[neuf,vx0,ax_,gx0]=d.v;s=N0}}\n return{FR,out,NC,vieux:0,tiede(n){while(n-->0&&s<N0)pas();return s>=N0},va(t){const fin=Math.floor(Math.max(0,t)*FR)+1;while(out.length<=fin+1)pas();while(this.vieux<fin-3*FR)out[this.vieux++]=null}}}")
     # l'écart au repos entre deux points du drap ne change jamais : lu une fois
     bas=un(bas,"const larg=(i,j)=>{","const LG=new Map(),larg=(i,j)=>{const k=i*64+j+(F.court?4096:0);let v=LG.get(k);if(v==null)LG.set(k,v=larg_(i,j));return v},larg_=(i,j)=>{")
     bas=un(bas,"const PRE=4,n=Math.round((F.len+PRE)/DT),FR=30,","const PRE=F.pre||4,FR=30,")
+    # le repos de l'étoffe avant le premier instant : calculé une fois par pose de départ, par petits pas, puis repris (docs/decisions/2026-12-29-raccords-scenes.md)
+    bas=un(bas,'const PRE=F.pre||4,FR=30,out=[],G=760;\n',"const PRE=F.pre||4,FR=30,out=[],G=760,N0=Math.round(PRE/DT),K0=F.mou?null:JSON.stringify([F.pre,F.debout,F.court,F.lourd,coupee(F,0),fendu(F,0),SL.TROU,ep(p),p]),W0=[X,P,cx,cp];/* l'étoffe se pose avant le premier instant : pour une même pose de départ ce repos est toujours le même, calculé une fois (tiede : n pas à la fois), puis repris */\n")
+    bas=un(bas,"function tisse(F){","const TIEDE=new Map();\nfunction tisse(F){")
     bas=un(bas,"const image=(b,t,q)=>{","const image=(b,t,q)=>{b.va(t);");bas=un(bas,"const monde=(b,t)=>{","const monde=(b,t)=>{b.va(t);")
     bas=un(bas,"const pan=(F,t)=>{const b=F.t,","const pan=(F,t)=>{const b=F.t;b.va(t);const ")
     # les balanciers (lanterne tenue, lanterne de ceinture) : de même

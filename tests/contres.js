@@ -64,7 +64,7 @@ async function fins(b,d){const {FINS}=require('./squelette-page'),F=FINS[CH],ctx
   await ctx.addInitScript(()=>{window.__lbTest={}});
   /* la page de squelette-page.js : la même que livrée, où __dedans rend le code du chapitre accessible */
   await ctx.addInitScript(require('./squelette-page').espion);const pg=await ctx.newPage();ecoute(pg,d+' fins');await pg.goto('file://'+require('./squelette-page').copie(path.join(__dirname,'../site',CH,'index.html'),'contres-'+CH+'-'+d));await avance(pg,400);
-  const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
+  const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.getClientRects().length>0},s),clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),dedans=c=>pg.evaluate(c=>__dedans(c),c);
   await clic('#menu [data-diff='+d+']');await clic('#mphP [data-ph="1"]');await avance(pg,300);
   for(const [k,ph,abat,derniere,att] of F.fins){const ou=d+' fin '+k;
     try{if(ph){await dedans(F.va(ph));if(F.charge)await pg.waitForTimeout(F.charge);for(let i=0;F.pret&&i<40&&!await dedans(F.pret);i++)await pg.waitForTimeout(250);await avance(pg,300)}

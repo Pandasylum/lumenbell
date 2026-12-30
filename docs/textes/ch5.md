@@ -26,29 +26,28 @@ Genere par `node tests/texts.js ch5 --write` depuis `site/ch5/index.html` : tous
 | 20 | The old man pours his light into his companion's empty lantern. | Le vieil homme verse sa lumière dans la lanterne vide de son amie. |
 | 21 | Retry | Réessayer |
 | 22 | Skip › | Passer › |
-| 23 | Start | Commencer |
-| 24 | Defeat | Défaite |
-| 25 | Restart | Recommencer |
-| 26 | Retry phase | Réessayer la phase |
-| 27 | Phase I cleared | Phase I terminée |
-| 28 | Phase II cleared | Phase II terminée |
-| 29 | Phase III cleared | Phase III terminée |
-| 30 | Continue | Continuer |
-| 31 | Victory | Victoire |
-| 32 | Play again | Rejouer |
-| 33 | Time | Temps |
-| 34 | Hits taken | Coups subis |
-| 35 | Perfects | Parfaits |
-| 36 | Best time | Meilleur temps |
-| 37 (6.6 s) | Up there, the snow is gray. Night and day, ash from the tower falls with it. | Là-haut, la neige tombe grise. Nuit et jour, la tour y mêle sa cendre. |
-| 38 (7.7 s) | Families used to live at the foot of the tower. They left when the ash covered their roofs. | Des familles vivaient à son pied. Elles sont parties quand la cendre a recouvert les toits. |
-| 39 (10.2 s) | They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him. | Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait. |
-| 40 (6.6 s) | A silver-gray light still flickers at the top. The Watcher takes the path to the tower. | Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour. |
-| 41 (7.2 s) | *(vide)* | *(vide)* |
-| 42 (6.6 s) | The old man's lantern was the first to go out. Now the Unbound's lantern is fading too, and the tower goes dark with it. | La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle. |
-| 43 (9.2 s) | For years, they watched over each other. | Pendant des années, ils ont veillé l'un sur l'autre. |
-| 44 (12.6 s) | The Watcher leaves the two lanterns side by side. No one else will ever know what happened here. | Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici. |
-| 45 (7.6 s) | The ash has stopped falling. Beneath the tower, the chain lies open on the ground. | La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte. |
-| 46 (7.4 s) | Far away, a tower guards the last door. Its violet light is growing dim. | Loin de là, une tour garde la dernière porte. Sa lumière violette s'assombrit. |
-| 47 (7 s) | Chapter VI · The Breach. To be continued. | Chapitre VI · The Breach. À suivre. |
-| 48 | Chapter  | Chapitre  |
+| 23 | Defeat | Défaite |
+| 24 | Restart | Recommencer |
+| 25 | Retry phase | Réessayer la phase |
+| 26 | Phase I cleared | Phase I terminée |
+| 27 | Phase II cleared | Phase II terminée |
+| 28 | Phase III cleared | Phase III terminée |
+| 29 | Continue | Continuer |
+| 30 | Victory | Victoire |
+| 31 | Play again | Rejouer |
+| 32 | Time | Temps |
+| 33 | Hits taken | Coups subis |
+| 34 | Perfects | Parfaits |
+| 35 | Best time | Meilleur temps |
+| 36 (6.6 s) | Up there, the snow is gray. Night and day, ash from the tower falls with it. | Là-haut, la neige tombe grise. Nuit et jour, la tour y mêle sa cendre. |
+| 37 (7.7 s) | Families used to live at the foot of the tower. They left when the ash covered their roofs. | Des familles vivaient à son pied. Elles sont parties quand la cendre a recouvert les toits. |
+| 38 (10.2 s) | They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him. | Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait. |
+| 39 (6.6 s) | A silver-gray light still flickers at the top. The Watcher takes the path to the tower. | Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour. |
+| 40 (7.2 s) | *(vide)* | *(vide)* |
+| 41 (6.6 s) | The old man's lantern was the first to go out. Now the Unbound's lantern is fading too, and the tower goes dark with it. | La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle. |
+| 42 (9.2 s) | For years, they watched over each other. | Pendant des années, ils ont veillé l'un sur l'autre. |
+| 43 (12.6 s) | The Watcher leaves the two lanterns side by side. No one else will ever know what happened here. | Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici. |
+| 44 (7.6 s) | The ash has stopped falling. Beneath the tower, the chain lies open on the ground. | La cendre a cessé de tomber. Sous la tour, la chaîne gît au sol, ouverte. |
+| 45 (7.4 s) | Far away, a tower guards the last door. Its violet light is growing dim. | Loin de là, une tour garde la dernière porte. Sa lumière violette s'assombrit. |
+| 46 (7 s) | Chapter VI · The Breach. To be continued. | Chapitre VI · The Breach. À suivre. |
+| 47 | Chapter  | Chapitre  |

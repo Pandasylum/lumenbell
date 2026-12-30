@@ -22,7 +22,7 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 16 | “I can't hold on much longer… Come closer.” | « Je ne tiens plus… Approche. » |
 | 17 | Phase III | Phase III |
 | 18 | The Oath | Le serment |
-| 19 | The great bell rings, though no one has touched it. The First stands up straight, but something else is looking through his eyes. | La grande cloche sonne sans qu'on la touche. Le Premier se redresse, et ce n'est plus lui qui regarde. |
+| 19 | The First has gone down on one knee. The night has not finished speaking. | Le Premier a posé un genou à terre. La nuit, elle, n'a pas fini de parler. |
 | 20 | Nothing can destroy the shadow. The white light is holding it back, and it is time to choose. | Rien ne peut détruire l'ombre. La lumière blanche la tient, et il faut choisir. |
 | 21 | The First cannot stop his own hand. | Le Premier ne peut arrêter sa propre main. |
 | 22 | They fall side by side, and nothing stands in the way anymore. | Ils tombent côte à côte, et plus rien ne barre la route. |
@@ -38,25 +38,24 @@ Genere par `node tests/texts.js ch7 --write` depuis `site/ch7/index.html` : tous
 | 32 | Carry the shadow, and the silence that comes with it. | Porter l'ombre, et le silence avec elle. |
 | 33 | Retry | Réessayer |
 | 34 | Skip › | Passer › |
-| 35 | Start | Commencer |
-| 36 | Defeat | Défaite |
-| 37 | Restart | Recommencer |
-| 38 | Retry phase | Réessayer la phase |
-| 39 | Phase I cleared | Phase I terminée |
-| 40 | Phase II cleared | Phase II terminée |
-| 41 | Phase III cleared | Phase III terminée |
-| 42 | Continue | Continuer |
-| 43 | Victory | Victoire |
-| 44 | Play again | Rejouer |
-| 45 | Time | Temps |
-| 46 | Hits taken | Coups subis |
-| 47 | Perfects | Parfaits |
-| 48 | Best time | Meilleur temps |
-| 49 | The End | Fin |
-| 50 | `LB.CREDIT_JEU[0]` | `LB.CREDIT_JEU[1]` |
-| 51 | Thank you for playing | Merci d’avoir joué |
-| 52 (9.4 s) | No map showed this tower, yet all the others stood around it. | Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient. |
-| 53 (8 s) | The order had never sent anyone there. Even the Priors avoided talking about it. | L'ordre n'y avait jamais envoyé personne. Même les Doyens évitaient d'en parler. |
-| 54 (8.6 s) | People said the first bell had rung there, and that all the others had learned from it. | On disait que la première cloche y avait sonné, et que toutes les autres avaient appris d'elle. |
-| 55 (17.8 s) | The door is not locked. Up there, someone has been waiting a long time for it to open. | La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse. |
-| 56 | Chapter  | Chapitre  |
+| 35 | Defeat | Défaite |
+| 36 | Restart | Recommencer |
+| 37 | Retry phase | Réessayer la phase |
+| 38 | Phase I cleared | Phase I terminée |
+| 39 | Phase II cleared | Phase II terminée |
+| 40 | Phase III cleared | Phase III terminée |
+| 41 | Continue | Continuer |
+| 42 | Victory | Victoire |
+| 43 | Play again | Rejouer |
+| 44 | Time | Temps |
+| 45 | Hits taken | Coups subis |
+| 46 | Perfects | Parfaits |
+| 47 | Best time | Meilleur temps |
+| 48 | The End | Fin |
+| 49 | `LB.CREDIT_JEU[0]` | `LB.CREDIT_JEU[1]` |
+| 50 | Thank you for playing | Merci d’avoir joué |
+| 51 (9.4 s) | No map showed this tower, yet all the others stood around it. | Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient. |
+| 52 (8 s) | The order had never sent anyone there. Even the Priors avoided talking about it. | L'ordre n'y avait jamais envoyé personne. Même les Doyens évitaient d'en parler. |
+| 53 (8.6 s) | People said the first bell had rung there, and that all the others had learned from it. | On disait que la première cloche y avait sonné, et que toutes les autres avaient appris d'elle. |
+| 54 (17.8 s) | The door is not locked. Up there, someone has been waiting a long time for it to open. | La porte n'est pas fermée. Là-haut, quelqu'un attend depuis longtemps qu'on la pousse. |
+| 55 | Chapter  | Chapitre  |

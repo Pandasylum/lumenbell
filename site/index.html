@@ -416,7 +416,7 @@ LB.loop=(()=>{
   };
 })();
 LB.still=(()=>{let t0=0;return{
-  skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
+  skip(on,now){if(LB.fondTexte&&LB.fondTexte.couvre())return true;if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
   reset(){t0=0}}})();
 LB.PREP_T={ms:10,menu:5,choix:10,film:9,jeu:3,lent:21,force:1.5,presse:24,patience:1.2,attente:.35};   
 LB.prep=(()=>{
@@ -426,7 +426,7 @@ LB.prep=(()=>{
   function avance(){
     while(file.length){
       if(!it){const r=file[0]();if(r&&r.next)it=r}
-      if(it){while(!it.next().done)if(performance.now()>fin)return;it=null}
+      if(it){for(let r;!(r=it.next()).done;)if(r.value==='attend'||performance.now()>fin)return;it=null}
       file.shift();if(performance.now()>fin)return}
     arrete()}
   function pas(now){
@@ -1987,7 +1987,7 @@ function eclabousse(c,x,y,u,w,h,sd,P){if(u<=0||u>=1)return;const G=c.globalAlpha
 function point(c,glow,x,y,r,halo,rgb,a){glow(c,x,y,halo,rgb,.55*a);c.globalAlpha=a;c.fillStyle='rgb('+rgb+')';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.globalAlpha=1}
 function etincelle(c,glow,A,B,Cx,Cy,e,K,U,rgb,fade){for(let i=K.tail;i>=0;i--){const v=e-i*.012;if(v<0)continue;const q=1-v,px=q*q*A.x+2*q*v*Cx+v*v*B.x,py=q*q*A.y+2*q*v*Cy+v*v*B.y;
   if(i)point(c,glow,px,py,K.r*U*(1-i/K.tail)*.8,0,rgb,.5*(1-i/K.tail)*fade);else point(c,glow,px,py,K.r*U,K.halo*U,rgb,fade)}}
-const SCR={in:.26,out:.18,rise:10,black:{in:.3,out:.55},ease:{out:'cubic-bezier(.2,.8,.3,1)',in:'cubic-bezier(.5,0,1,1)'}};
+const SCR={in:.26,out:.18,rise:10,scene:.4,tenue:1.5,black:{in:.3,out:.55},ease:{out:'cubic-bezier(.2,.8,.3,1)',in:'cubic-bezier(.5,0,1,1)'}};
 const still=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const HID=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');
 function glide(el,o){if(!el||!el.animate||el.__glide)return el;el.__glide=1;o=o||{};let an=null,pend=false;
@@ -2001,6 +2001,15 @@ function glide(el,o){if(!el||!el.animate||el.__glide)return el;el.__glide=1;o=o|
 let vl=null;const veil=()=>{if(!vl){vl=document.createElement('div');vl.style.cssText='position:fixed;inset:0;background:#05060b;opacity:0;pointer-events:none;z-index:9999';document.body.appendChild(vl)}return vl};
 function arrive(){if(still()||!document.body||!document.body.animate)return;const v=veil();v.style.opacity=1;const a=v.animate([{opacity:1},{opacity:0}],{duration:SCR.black.out*1000,easing:SCR.ease.out,fill:'forwards'});a.onfinish=()=>{v.style.opacity=0;a.cancel()}}
 function leave(fn){if(still()||!document.body||!document.body.animate){fn();return}const v=veil(),a=v.animate([{opacity:0},{opacity:1}],{duration:SCR.black.in*1000,easing:SCR.ease.in,fill:'forwards'});a.onfinish=()=>{v.style.opacity=1;fn()}}
+let voile=null;function efface(src,o){o=o||{};src=src||document.getElementById('c');if(still()||!src||src.width<2||!src.animate)return;const r=src.getBoundingClientRect();if(!r.width)return;if(voile)voile();
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);c.setAttribute('aria-hidden','true');let e=c;
+  if(o.plein){e=document.createElement('div');e.style.cssText='position:fixed;inset:0;z-index:121;background:#000;pointer-events:none';c.style.cssText='position:absolute;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';e.appendChild(c);document.body.appendChild(e)}
+  else{c.style.cssText='position:absolute;left:'+src.offsetLeft+'px;top:'+src.offsetTop+'px;width:'+src.offsetWidth+'px;height:'+src.offsetHeight+'px;pointer-events:none';src.after(c)}
+  const fin=voile=()=>{if(voile===fin)voile=null;e.remove();c.width=c.height=0};
+  const an=e.animate([{opacity:1},{opacity:0}],{duration:(o.d||SCR.scene)*1000,easing:'ease-in-out',fill:'forwards'});an.onfinish=fin;
+  if(o.pret){an.pause();const t0=performance.now(),g=()=>{if(performance.now()-t0>SCR.tenue*1000||o.pret())an.play();else requestAnimationFrame(g)};requestAnimationFrame(g)}}   
+function tient(par){if(still()||!par)return;const L=[];for(const m of document.querySelectorAll('#menu,#ov'))if(m.getAnimations&&m.hidden)for(const a of m.getAnimations()){a.pause();a.currentTime=0;L.push(a)}
+  if(L.length)par.finished.catch(()=>{}).then(()=>{for(const a of L)try{if(a.playState==='paused')a.finish()}catch(e){}})}
 const BLESSE={rgb:'120,10,22',k:2.2,h:.35,baisse:1.6};let bordB=null;LB.mem.onLost(()=>{bordB=null});   // pré-rendu une fois, petit calque étiré
 function blesse(c,h){if(!(h>0))return;
   if(!bordB){bordB=document.createElement('canvas');bordB.width=120;bordB.height=68;const x=bordB.getContext('2d'),g=x.createRadialGradient(60,33.75,20,60,33.75,75),n=BLESSE.rgb;
@@ -2043,7 +2052,7 @@ function fente(c,P,l,T,sd,e){const n=P.length-1;if(n<1)return;const U=[],B=[],m=
   f(U.concat(B.slice().reverse()),T[0]);f(U.concat(U.map((p,i)=>[lpF(p[0],B[i][0],.42),lpF(p[1],B[i][1],.42)]).reverse()),T[1]);
   c.fillStyle=T[2];c.beginPath();B.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)c.lineTo(B[i][0]-.3,B[i][1]+Math.min(1.5,.35+m[i]*.32));c.closePath();c.fill()}
 function casse(P,pas,j,sd){const L=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/pas));for(let k=0;k<n;k++){const u=k/n,q=k?(HZ(i*31+k,sd)-.5)*j:0;L.push([lpF(a[0],b[0],u)-(b[1]-a[1])/(d||1)*q,lpF(a[1],b[1],u)+(b[0]-a[0])/(d||1)*q,i*31+k])}}L.push(P[P.length-1].concat(999));return L}
-return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,perle,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,temps,TEMPS};
+return {fente,casse,onde,poudre,neigeSaut,brisure,orage,eclair,gerbe,etoile,virgule,lames,foyer,coulee,goutte,perle,manteau,eclabousse,LAVE,jet,langue,ruban,gamme,RUBAN,trainee,filet,flamme,fumee,braises,point,etincelle,nuit,blesse,touche,rnd,cl,glide,arrive,leave,efface,tient,SCR,temps,TEMPS};
 })();
 LB.CINE_T={raccord:1.5,   
   fade:.8,dit:.3,phrases:/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔ…])/,capIn:.5,capFade:.6,min:6,dtMax:1,patience:8,arret:{min:.1,k:3,n:9,rend:.08},kCoarse:1,keys:['Escape','Enter',' '],
@@ -2147,7 +2156,7 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped; if(!(st.lien&&st.lien.sort&&!sk0))LB.fx.efface(cvs,{plein:true,pret:()=>!LB.menuScene.pret||LB.menuScene.pret()});if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
       if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   
       try{o.onEnd&&o.onEnd()}catch(e){LB.journal.note(e)}
@@ -2159,7 +2168,7 @@ LB.cine=(()=>{
       sk.textContent=LB._('Skip ›','Passer ›');cap.textContent='';cap.style.opacity='0';cap.style.color='';sk.hidden=false;
       box.hidden=false;st={joue:[],pas:[],du:0,t:0,i:-1,last:performance.now(),done,lien:lien&&lien.place?lien:null,lt:0,raf:0,sc:typeof o.scenes==='function'?o.scenes():o.scenes};cur=self;signale();
       st.suite=sc=>{const s=st.sc[st.i];st.sc=[...st.sc.slice(0,st.i),{...s,d:st.lt,net:1},...sc.map((x,k)=>k?x:{...x,franc:1})]};
-      if(st.lien&&st.lien.entre)raccord(st,1,0);
+      if(st.lien&&st.lien.entre)raccord(st,1,0);else if(box.animate&&!LB.motion.reduced()){ LB.fx.tient(box.animate([{opacity:0},{opacity:1}],{duration:LB.fx.SCR.scene*1000,easing:'ease-in-out'}))}
       if(o.onStart)o.onStart(st);
       try{sk.focus({preventScroll:true})}catch(e){}
       if(!LB.cine.manual)st.raf=LB.loop.add(frame);
@@ -2168,8 +2177,8 @@ LB.cine=(()=>{
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
       try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
-    const prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()==='intro'||cuit===LB.mem.gen&&LB.mem.attendu()==='intro')return;cuit=-1;
-        LB.prep.lance('intro',[...o.amorce.map(([i,lt])=>()=>essai(i,lt)),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
+    const ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
+        LB.prep.lance(ecran,[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
     const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
@@ -2195,8 +2204,10 @@ LB.title=(c,t,t0,o)=>{
 };
 LB.NOM_T={avance:.5,y:226.8,size:80,maxW:820,eye:24,eyeLs:1.9,eyeDy:76,eyeIn:.5,at:.15,art:{w:380,dy:20,at:.6}};
 LB.nomPhase=(c,u,eye,nom,col)=>{const T=LB.NOM_T,lis=LB.lis(col);if(!(u>0)){if(u>-T.avance)LB.charte.prepare('nom'+nom,[[nom,lis]],T.size,{maxW:T.maxW});return}
+  if(u>T.at&&c.globalAlpha>.15)LB.nomPhase.vu=performance.now();   
   LB.charte.ligne(c,[[eye,lis]],480,T.y-T.eyeDy,T.eye,T.eyeLs,u/T.eyeIn);LB.charte.mots(c,'nom'+nom,[[nom,lis]],T.size,480,T.y,u-T.at,{maxW:T.maxW});
   LB.charte.filet(c,480,T.y+T.art.dy,T.art.w/LB.TITLE_ART.w,lis,u-T.art.at)};
+LB.nomPhase.vu=-1e9;
 
 LB.CH_LIS={1:'#f3b072',2:'#a6e3cc',4:'#cfe6f5',5:'#eef1f3',6:'#e2cbff'};   
 LB.lis=col=>{for(const n in LB.CH_COL)if(LB.CH_COL[n]===col)return LB.CH_LIS[n]||col;return col};
@@ -2215,9 +2226,9 @@ LB.scene=(()=>{
   const bouton=()=>{if(!bt){bt=document.getElementById('skip');if(bt)bt.addEventListener('click',e=>{passe();e.currentTarget.blur()})}if(bt)bt.hidden=!(cur&&vue(cur.k))};
   const masque=()=>document.documentElement.classList.toggle('lb-scene',!!cur);
   function coupe(){cur=null;bouton();masque();if(img){img.width=img.height=0;img=null}}   
-  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe()}
+  function fin(){if(!cur)return;LB.store.set(cle(cur.k),'1');coupe();if(performance.now()-LB.nomPhase.vu<120)LB.fx.efface()}   
   function joue(k,passe,trial){cur=trial?null:{k,passe};bouton();masque();return!trial}
-  function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();f();return true}
+  function passe(){if(!cur||!vue(cur.k))return false;if(LB.pause&&LB.pause.visible())LB.pause.resume();const f=cur.passe;fin();LB.fx.efface();f();return true}
   const doux=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
   function cle2(T,t){let a=T[0],b=T[0];for(let i=0;i<T.length;i++)if(T[i][0]<=t){a=T[i];b=T[Math.min(i+1,T.length-1)]}
     const q=a===b?1:doux((t-a[0])/(b[0]-a[0]));return[1,2,3,4].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*q)}
@@ -3177,6 +3188,108 @@ LB.seuil=(()=>{
     setTimeout(()=>d?deplie(d):prepare(false,()=>leve()),0)}   
   return{tient,ouvre,scene(s){sc=s},film(f){intro=f}};
 })();
+LB.PHRASES={
+  ch1:()=>[
+    LB._('In Kroazen, there is a market every eight days. People come from Gevail and Cuan.','À Kroazen, il y a un marché tous les huit jours. On y vient de Gevail et de Cuan.'),
+    LB._('Gevail has eleven forges. Six of them make nothing but nails.',"Gevail compte onze forges. Six ne font que des clous."),
+    LB._('The volcano at Marvorin smokes all year. Shepherds watch the smoke to read the wind.',"Le volcan de Marvorin fume toute l'année. Les bergers s'en servent pour connaître le vent."),
+    LB._('The tallest tower in Aelwid has four hundred and twelve steps. The novices sweep them every morning.',"La plus haute tour d'Aelwid a quatre cent douze marches. Les novices les balaient chaque matin."),
+    LB._('An old story says the moon once bathed in Lake Golau and left its light there.',"Un vieux récit dit que la lune s'est baignée dans le lac Golau et qu'elle y a laissé sa lumière."),
+    LB._('In winter, carts cross the bridge one at a time. The horses are blindfolded.',"En hiver, les chariots passent le pont un par un. On bande les yeux des chevaux."),
+    LB._('Four roads meet in Kroazen. The one heading north has no name.',"Quatre routes se croisent à Kroazen. Celle du nord n'a pas de nom."),
+    LB._('The children of Gevail say the mountain snores. The old blacksmiths tell them not to wake it.',"Les enfants de Gevail disent que la montagne ronfle. Les vieux forgerons leur répondent de ne pas la réveiller.")],
+  ch2:()=>[
+    LB._('The port of Cuan has forty boats. Each one is named after an ancestor.',"Le port de Cuan compte quarante barques. Chacune porte le nom d'un ancêtre."),
+    LB._('In Cuan, herring is salted in oak barrels. It keeps for two winters.',"À Cuan, on sale le hareng dans des tonneaux de chêne. Il se garde deux hivers."),
+    LB._('On full-moon nights, the Distaw Sea rises as high as three men.',"Les nuits de pleine lune, la mer de Distaw monte de trois hauteurs d'homme."),
+    LB._('In Cuan, people keep their voices down while they mend the nets. The fishermen think the fish can hear them.',"À Cuan, on répare les filets à voix basse. Les pêcheurs pensent que le poisson entend."),
+    LB._('In the stories of Cuan, the tide is a woman who lost her comb. She comes back to look for it twice a day.',"Dans les récits de Cuan, la marée est une femme qui a perdu son peigne. Elle revient le chercher deux fois par jour."),
+    LB._('Distaw sailors never whistle on board. Anyone who does has to buy the crew a meal.',"Les marins de Distaw ne sifflent jamais à bord. Celui qui siffle paie le repas de l'équipage."),
+    LB._('From Cuan, it takes a full night by boat to reach Lanv Spire. Boats always leave when the tide is going out.',"De Cuan, il faut une nuit de barque pour atteindre la Flèche Lanv. On part toujours à marée descendante."),
+    LB._('In Cuan, the first catch of the year is thrown back. People say the sea counts its fish.',"À Cuan, on rejette à l'eau la première prise de l'année. On dit que la mer compte ses poissons.")],
+  ch3:()=>[
+    LB._('The roofs of Suantry are covered in moss. In summer, people water them to keep them from catching fire.',"Les toits de Suantry sont couverts de mousse. On les arrose en été, contre le feu."),
+    LB._('In Suantry, an oak is planted for every birth. The oldest is four hundred years old.',"À Suantry, on plante un chêne à chaque naissance. Le plus vieux a quatre cents ans."),
+    LB._('Argoll honey is almost black. In Kroazen, one jar trades for two sacks of salt.',"Le miel d'Argoll est presque noir. À Kroazen, un pot s'échange contre deux sacs de sel."),
+    LB._('The fir trees of Argoll grow so close together that rain takes an hour to reach the ground.',"Les sapins d'Argoll sont si serrés que la pluie met une heure à toucher le sol."),
+    LB._('In a Suantry folktale, the fox stole its color from the sunset. It has only come out at night since.',"Selon un conte de Suantry, le renard a volé sa couleur au soleil couchant. Depuis, il ne sort que la nuit."),
+    LB._('In Suantry, every child falls asleep to the same lullaby. The oldest villagers learned it from their grandparents.',"À Suantry, tous les enfants s'endorment avec la même berceuse. Les plus vieux l'ont apprise de leurs grands-parents."),
+    LB._('There are no marked paths in Argoll. People find their way by the bits of wool tied to branches.',"Aucun chemin n'est tracé dans Argoll. On s'y repère à des brins de laine noués aux branches."),
+    LB._('The elders of Suantry say the trees move around in winter. They count them again in the spring.',"Les anciens de Suantry disent que les arbres changent de place en hiver. Ils les recomptent au printemps.")],
+  ch4:()=>[
+    LB._('Houses in Fonn have two doors, one at ground level and one under the roof. The upper one was the winter door.',"Les maisons de Fonn ont deux portes, une en bas et une sous le toit. La seconde servait en hiver."),
+    LB._('The Uminn River starts in the mountains. Its water takes twelve days to reach the sea, near Cuan.',"La rivière d'Uminn naît dans les montagnes. Elle met douze jours à rejoindre la mer, près de Cuan."),
+    LB._('In Uminn, horses are shod with long nails to grip the ice. The nails come from Gevail.',"En Uminn, on ferre les chevaux avec des clous longs, pour la glace. Ces clous viennent de Gevail."),
+    LB._('The hares of Uminn stay white all year. Hunters spot them by their shadows.',"Les lièvres d'Uminn restent blancs toute l'année. Les chasseurs les repèrent à leur ombre."),
+    LB._('In the old stories of Uminn, winter is a bear lying on top of the sun. It gets up when the thaw comes.',"Dans les vieux récits d'Uminn, l'hiver est un ours couché sur le soleil. Il se lève au dégel."),
+    LB._('In Fonn, a rope ran from house to house. On stormy days, people held on to it to visit their neighbors.',"À Fonn, une corde reliait toutes les maisons. On la suivait les jours de tempête pour aller chez le voisin."),
+    LB._('In Uminn, the night lasts a whole month in the middle of winter. Every day, people cut a notch in the door to keep count.',"En Uminn, la nuit dure un mois au cœur de l'hiver. Chaque jour, on fait une entaille dans la porte pour ne pas perdre le compte."),
+    LB._('A story from Uminn says that snow is made of forgotten words. It falls harder near old houses.',"Un récit d'Uminn dit que la neige est faite des mots oubliés. Elle tombe plus fort près des vieilles maisons.")],
+  ch5:()=>[
+    LB._('Bread in Folsk is gray. The rye grows in soil mixed with ash.',"Le pain de Folsk est gris. Le seigle y pousse dans une terre mêlée de cendre."),
+    LB._('Auden had only one well, a hundred and eighty feet deep. It took two men to pull up the bucket.',"Auden n'avait qu'un puits, profond de trente brasses. Il fallait deux hommes pour remonter le seau."),
+    LB._('In Naust, people bring their boats inside their houses for the winter. The families sleep upstairs.',"À Naust, on rentre les bateaux dans les maisons pour l'hiver. Les familles dorment à l'étage."),
+    LB._('Wool from Folsk has to be washed three times before it can be spun.',"Il faut laver trois fois la laine de Folsk avant de la filer."),
+    LB._('In Naust, they say the islands sit on the backs of whales. Maps of the coast are redrawn every ten years.',"À Naust, on raconte que les îles sont posées sur des baleines. Les cartes de la côte sont refaites tous les dix ans."),
+    LB._('In Naust, every family paints its door a different blue. The children keep their parents\' color.',"À Naust, chaque famille peint sa porte d'un bleu différent. Les enfants gardent la couleur de leurs parents."),
+    LB._('When they left, the families of Auden each took a stone from their fireplace. They built it into their new homes in Naust.',"En partant, les familles d'Auden ont pris une pierre de leur cheminée. Elles l'ont remise dans leur nouvelle maison, à Naust."),
+    LB._('In Folsk, people share a loaf of bread before every journey. They say those who share it will always meet again.',"En Folsk, on partage un pain avant chaque départ. On dit que ceux qui en ont mangé se retrouvent toujours.")],
+  ch6:()=>[
+    LB._('In Vaka, people sleep in two stretches. In the middle of the night, they get up to eat soup.',"À Vaka, on dort en deux fois. Au milieu de la nuit, on se lève pour manger la soupe."),
+    LB._('In Reyk, fish is smoked over juniper wood. On clear days, the smoke can be seen as far as Vaka.',"À Reyk, on fume le poisson au bois de genévrier. Par temps clair, la fumée se voit depuis Vaka."),
+    LB._('The stones of the rampart come from Marvorin. Some still bear the mark of the man who cut them.',"Les pierres du rempart viennent de Marvorin. Certaines portent encore la marque du carrier."),
+    LB._('In Skarth, the wind has a different name each season. The autumn wind is called the Tanner.',"À Skarth, le vent change de nom à chaque saison. Celui d'automne s'appelle le Tanneur."),
+    LB._('In a story from Reyk, the stars are holes in an old coat. Every winter, a tailor sews one up.',"Dans un récit de Reyk, les étoiles sont les trous d'un vieux manteau. Un tailleur en recoud un chaque hiver."),
+    LB._('It takes forty days to walk all the way around the rampart. The guards there watch the inside, and no one has told them why.',"Il faut quarante jours pour faire le tour du rempart à pied. Les gardes y surveillent l'intérieur, et personne ne leur a dit pourquoi."),
+    LB._('In Vaka, no one puts a bed against the wall that faces the rampart.',"À Vaka, aucun lit n'est placé contre le mur qui fait face au rempart."),
+    LB._('In Reyk, children hop around the well on one foot. They call it going around the rampart. The loser has to be the guard.',"À Reyk, les enfants sautent à cloche-pied autour du puits. Ils appellent ça le tour du rempart. Le perdant devient le garde du jeu.")],
+  ch7:()=>[
+    LB._('The Aelwid calendar has thirteen moons. The last one is only nine days long.',"Le calendrier d'Aelwid compte treize lunes. La dernière n'a que neuf jours."),
+    LB._('It takes twenty-six days to walk from Cuan to Naust. Peddlers make the trip once a year.',"De Cuan à Naust, il faut vingt-six jours de marche. Les colporteurs font la route une fois par an."),
+    LB._('In the oldest tale of Marvorin, the mountains used to walk. They sat down to wait for the snow.',"Selon le plus vieux conte de Marvorin, les montagnes marchaient. Elles se sont assises pour attendre la neige."),
+    LB._('Maps show nothing but clouds at the center. No mapmaker has ever seen them lift.',"Les cartes ne montrent que des nuages au centre. Aucun dessinateur ne les a vus se lever."),
+    LB._('The rampart\'s arrow slits face inward.',"Les meurtrières du rempart donnent vers l'intérieur."),
+    LB._('In Vaka, people say a bell rings under the clouds. When the elders hear it, they stop talking.',"À Vaka, on raconte qu'une cloche sonne sous les nuages. Les anciens arrêtent de parler quand ils l'entendent."),
+    LB._('Migrating birds go around the rampart. The hunters of Reyk know their route by heart.',"Les oiseaux migrateurs contournent le rempart. Les chasseurs de Reyk connaissent leur route par cœur."),
+    LB._('In an old story from Uminn, the center was once a lake. One morning, the clouds settled on it and never left.',"Dans un vieux récit d'Uminn, le centre était un lac. Un matin, les nuages s'y sont couchés et ne sont plus repartis.")]
+};
+LB.phrase=(()=>{const cle=()=>'lb-phrase-'+LB.id;let i=-1;
+  const garde=v=>{try{if(v==null)return +(sessionStorage.getItem(cle())||-1);sessionStorage.setItem(cle(),v)}catch(e){}return i};
+  const hasard=n=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]%n}catch(e){return Date.now()%n}};
+  const dit=()=>{const f=LB.PHRASES[LB.id];return f&&i>=0?f()[i]:''};
+  const tire=()=>{const f=LB.PHRASES[LB.id];if(!f)return'';const n=f().length,d=garde();i=d>=0&&d<n?(d+1+hasard(n-1))%n:hasard(n);garde(i);return dit()};
+  tire.meme=dit;return tire})();
+LB.VEILLE={pied:[25,112],haut:[25,40],h:126,apres:300};   
+LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.createElement('i'),pose=lamp=>{const q=2,c=document.createElement('canvas'),g=c.getContext('2d');c.width=72*q;c.height=V.h*q;g.translate(0,(V.h-112)*q);g.scale(q*1.35,q*1.35);LB.watcherBaton(g,V.pied,V.haut,.4,{lamp,glow:0});g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-out';const d=g.createLinearGradient(0,(V.h-24)*q,0,V.h*q);d.addColorStop(0,'rgba(0,0,0,0)');d.addColorStop(1,'#000');g.fillStyle=d;g.fillRect(0,0,c.width,c.height);return c};
+ if(!LB.veilleuse.css){const s=LB.veilleuse.css=document.createElement('style');s.textContent='.veille{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:72px;height:126px;pointer-events:none;transform-origin:100% 100%;opacity:0;transition:opacity .35s ease}.veille.vu{opacity:1}.veille canvas.veille-p{position:absolute;inset:0;width:100%;height:100%;clip-path:none;transition:opacity .45s ease;opacity:1}.veille i{position:absolute;left:34px;top:68px;width:150px;height:150px;margin:-75px;opacity:var(--f,0);transition:opacity .45s ease;will-change:opacity}.veille i:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,214,130,.62),rgba(255,176,84,.22) 34%,rgba(255,150,60,0) 68%);animation:lbveille 1.7s ease-in-out infinite;will-change:transform,opacity}@media (max-height:520px){.veille{transform:scale(.67)}}@keyframes lbveille{0%,100%{transform:scale(.8);opacity:.62}38%{transform:scale(1.02);opacity:1}62%{transform:scale(.9);opacity:.78}}';document.head.appendChild(s)}
+ e.className='veille';e.setAttribute('aria-hidden','true');const bas=pose(0),lit=pose(1);bas.className=lit.className='veille-p';lit.style.opacity=0;e.append(h,bas,lit);box.appendChild(e);
+ return{avance(k){this.finie=k>.9;lit.style.opacity=k;h.style.setProperty('--f',(.1+.55*k).toFixed(2));e.dataset.k=k.toFixed(2)},montre(){e.classList.add('vu')},pleine(){this.avance(1);h.style.setProperty('--f','1')},rend(){bas.width=lit.width=0}}};
+
+LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90,pose:.35,secours:15};   
+LB.fondTexte=(()=>{
+  const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
+  let box=null,lan=null,mot=null,id=0,etat='',tour=0,n0=0,prep=null,an=null,pris=false,vue=0;
+  function monte(stage){if(box)return;const s=document.createElement('style');
+    s.textContent='.fondt{position:fixed;inset:0;z-index:51;overflow:hidden;background:#0c1330 url(../img/texte-fond.webp) 50% 100%/cover no-repeat}.fondt[hidden]{display:none}.fondt .ourlet{position:absolute;left:0;right:0;bottom:0;height:clamp(16px,2.3vh,30px);background:url(../img/texte-ourlet.webp) 50% 100%/auto 100% repeat-x}'+
+     '.fondt .monde{position:absolute;right:calc(112px + env(safe-area-inset-right,0px));bottom:calc(44px + env(safe-area-inset-bottom,0px));width:min(24em,38vw);margin:0;text-align:right;text-wrap:balance;font-size:clamp(19px,1.2vw,24px);line-height:1.35;font-style:italic;color:#ded9ec}@media (max-height:520px){.fondt .monde{right:calc(80px + env(safe-area-inset-right,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:min(340px,46vw);font-size:14px;line-height:1.3}}@media (max-height:390px){.fondt .monde{bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.25}}#ov.plein{position:fixed;inset:0;z-index:52;background:none}';
+    document.head.appendChild(s);box=mk("fondt",stage);box.hidden=true;mk('ourlet',box);mot=document.createElement('p');mot.className='monde';box.appendChild(mot);LB.lang.change.push(()=>{if(mot.textContent)mot.textContent=LB.phrase.meme()});lan=LB.veilleuse(box);lan.montre();
+    for(const n of ['fond','ourlet']){const i=new Image();i.src='../img/texte-'+n+'.webp';if(i.decode)i.decode().catch(()=>{});box['im'+n]=i}}   
+  const fond=(a,b,fin)=>{if(an)an.cancel();an=null;if(!box.animate||LB.motion.reduced())return fin();const x=an=box.animate([{opacity:a},{opacity:b}],{duration:T.fondu*1000,easing:'ease',fill:'forwards'});x.onfinish=()=>{if(an===x)fin()}};
+  function regarde(){if(etat==='la'&&LB.card.el.ov.hidden)return ferme();const r=LB.prep.reste();n0=Math.max(n0,r);if(!prep)pris?lan.pleine():lan.avance(Math.min(.9,1-r/(n0||1)))}
+  function prepare(){if(!prep)return;const f=prep;prep=null;try{f()}catch(e){LB.journal.note(e);console.warn('fondTexte',e)}}
+  function pretes(v){if(pris||v!==vue||etat!=='la')return;pris=true;lan.pleine();LB.card.pret(true)}
+  function cache(){clearInterval(id);id=0;etat='';fond(1,0,()=>{if(an)an.cancel();an=null;box.hidden=true})}
+  function ferme(){if(etat)cache()}
+  const O={ manual:false,ouvre(stage,f,dit){monte(stage);mot.textContent=dit?LB.phrase():'';const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;pris=false;const v=++vue;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat!=='la'||v!==vue)return;prepare();setTimeout(()=>{if(etat==='la'&&v===vue)LB.prep.finit(()=>pretes(v),T.secours*4)},T.pose*1000)}));
+      setTimeout(()=>pretes(v),T.secours*1000);if(O.manual)pretes(v)},
+    part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
+      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,T.patience*1000+300)},
+    annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
+    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
+    ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
+  return O;
+})();
 LB.VERSION='1.0.0';
 LB.TRIAL_RULES=[()=>LB._('All three phases in a row, with no breaks and no visual cues.',"Les trois phases d'affilée, sans pause et sans aide visuelle."),
  ()=>LB._('You get all your health back between phases.','Tu récupères toute ta vie entre les phases.'),
@@ -3337,6 +3450,7 @@ LB.UI_CSS=C=>{const M=Object.assign({},LB.MENU_T,(C.menu&&C.menu.t)||{}),P=M[C.m
  ':root{--chc:'+c+';--chc2:'+c2+';--chr:'+rgb+'}   /* couleur du chapitre pour la carte (#ov) */\n'+
  '#ov [hidden]{display:none!important}\n'+
  '#ov .cbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;justify-self:center;width:100%}\n'+
+ '#ov .cbtns{transition:opacity .3s ease}#ov.attend .cbtns{visibility:hidden;opacity:0}   /* écran de texte : le bouton attend que tout soit prêt (LB.fondTexte), sa place gardée */\n'+
  '#ov #go2{display:block;justify-self:center;margin:10px auto 0}   /* offre d\'aide : centrée sous les boutons */\n'+
  '.card .stats{color:var(--fg);font-variant-numeric:tabular-nums}\n'+
  '.card .how2{color:var(--fg);font-size:14px;border-left:3px solid '+c+';padding-left:10px}\n'+
@@ -3454,20 +3568,27 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
 })();
 
 LB.card=(()=>{
-  const el={};let onGo=null,onGo2=null,onMenu=null;
+  const el={};let onGo=null,onGo2=null,onMenu=null,plein=false,prets=null;
+  const presse=()=>{if(plein&&!LB.fondTexte.pret())return;if(!plein){if(el.defaite)LB.fx.efface();return onGo()}const f=onGo;LB.fondTexte.part(()=>{plein=false;f()},prets)};
   function mount(stage,before){
     if(el.ov)return el;
     const ov=LB.ui.mk('div',{class:'ov',id:'ov',hidden:''},'<div class="card"><p class="eyebrow" id="ovEye"></p><h2 id="ovTitle"></h2><p class="stats" id="ovStats" hidden></p><div class="rtab" id="ovTable" hidden></div><p id="ovDesc" hidden></p><p class="how2" id="ovHow" hidden></p><div class="cbtns"><button class="btn" id="go" type="button"></button><button class="btn ghost" id="goMenu" type="button" hidden></button></div><button class="btn ghost" id="go2" type="button" hidden></button></div>');
-    LB.fx.glide(ov);stage.insertBefore(ov,before||null);
+    LB.fx.glide(ov);stage.insertBefore(ov,before||null);setTimeout(()=>LB.fondTexte.monte(stage),0);
     Object.assign(el,{ov,eye:ov.querySelector('#ovEye'),title:ov.querySelector('#ovTitle'),stats:ov.querySelector('#ovStats'),table:ov.querySelector('#ovTable'),
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
-    el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)onGo()});
+    el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)presse()});
+    el.go.addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});   
     el.go2.addEventListener('click',()=>{if(onGo2&&!ov.hidden)onGo2()});
     el.menu.addEventListener('click',()=>{if(onMenu&&!ov.hidden)onMenu()});
     return el;
   }
   function table(rows){el.table.innerHTML='';for(const r of rows){const d=document.createElement('div');if(r[2])d.className='rec';d.innerHTML='<small></small><b></b>';d.firstChild.textContent=r[0];d.lastChild.textContent=r[1];el.table.appendChild(d)}}
+  function relaie(){const g=el.ov.cloneNode(true);g.inert=true;g.style.pointerEvents='none';el.ov.after(g);LB.fx.glide(g);g.hidden=true;setTimeout(()=>g.remove(),400)}
+  function pret(oui){el.ov.classList.toggle('attend',!oui);el.ov.setAttribute('aria-busy',String(!oui));if(oui&&!el.ov.hidden&&!(LB.settings&&LB.settings.visible()))focus()}
+  const focus=()=>{try{el.go.focus({preventScroll:true})}catch(e){}};
   function show(o){
+    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');pret(false);LB.fondTexte.ouvre(el.ov.parentElement,o.prepare,true)}else pret(true);
+    plein=!!o.plein;prets=o.pret||null;el.ov.classList.toggle('plein',plein);
     el.eye.textContent=o.eye||'';el.title.textContent=o.title||'';
     el.stats.hidden=!o.stats;el.stats.textContent=o.stats||'';
     el.table.hidden=!o.table;el.table.innerHTML='';if(o.table)table(o.table);
@@ -3476,9 +3597,9 @@ LB.card=(()=>{
     onMenu=o.onMenu||null;el.menu.hidden=!onMenu;el.menu.textContent=LB._('Menu','Menu');
     el.go2.hidden=!o.go2;el.go2.textContent=o.go2||'';onGo2=o.onGo2||null;
     el.ov.classList.toggle('clear',!!o.clear);el.ov.classList.toggle('bas',!!o.bas);el.ov.hidden=false;
-    try{el.go.focus({preventScroll:true})}catch(e){}
+    focus();
   }
-  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)onGo()},setGo(f){onGo=f}};
+  return{el,mount,show,pret,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)presse()},setGo(f){onGo=f}};
 })();
 
 LB.hdr=(()=>{const ws=[];
@@ -3571,7 +3692,7 @@ LB.menu=(()=>{
     m.querySelectorAll('#mphP [data-ph]').forEach(bt=>bt.addEventListener('click',()=>{const n=+bt.dataset.ph;
       if(!LB.phases.ouverte(LB.phases.dk,n)){bt.blur();return}   
       const part=()=>{if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)};
-      if(LB.prep.presse())return;prevoit(n);LB.prep.finit(part)}));
+      LB.prep.arrete();part()}));
     $('mBackP').addEventListener('click',()=>retour());
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});
@@ -5531,7 +5652,7 @@ LB.menuScene=(id,faire)=>{
   LB.mem.onLost(()=>{if(!pret)return;rend();if(ouvert)marche()});   
   new MutationObserver(maj).observe(menu,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',maj);addEventListener('resize',()=>{if(ouvert)marche()});
-  LB.cine.guette(maj);
+  LB.cine.guette(maj);LB.menuScene.pret=()=>!ouvert||!scene.pret||scene.pret();
   LB.seuil.scene({batir:prepare,pret:()=>!scene.pret||scene.pret(),peint(){for(let i=0;i<T.bandes;i++)image(T.fixe+i*.03,false);cx.getImageData(0,0,1,1)},part:maj});maj();return{}};
 LB.CHARTE_T={appui:.07,roue:.35,titre:9,mot:.5,motPas:.07,   
   tx:'260px 84px',tp:'420px 260px',                             
@@ -6878,10 +6999,6 @@ const veilleurs=(femme,q)=>{const dir=q==='d'?1:-1,W=900,e=toileDe(W,W),c=e.getC
  const d=c.getImageData(0,0,W,W).data;let x0=W,y0=W,x1=0,y1=0;for(let y=0;y<W;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>200){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  const s=220/(y1-y0||1),m=16,w=Math.ceil((x1-x0)*s)+2*m,h=220+2*m,img=toileDe(w,h);img.getContext('2d').drawImage(e,x0,y0,x1-x0,y1-y0,m,m,(x1-x0)*s,220);const px=v=>(v-x0)*s+m,py=v=>(v-y0)*s+m;
  return{img,w,h,ax:px(450),ay:py(700),lx:px(450+R.lx*dir*3),ly:py(700+R.ly*3)}};
-const veilleuse=box=>{const e=document.createElement('div'),h=document.createElement('i'),pose=lamp=>{const q=2,c=toileDe(72*q,112*q),g=c.getContext('2d');g.scale(q*1.35,q*1.35);LB.watcherBaton(g,VEILLE.pied,VEILLE.haut,.4,{lamp,glow:0});g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-out';const d=g.createLinearGradient(0,88*q,0,112*q);d.addColorStop(0,'rgba(0,0,0,0)');d.addColorStop(1,'#000');g.fillStyle=d;g.fillRect(0,0,c.width,c.height);return c};
- e.className='veille';e.setAttribute('aria-hidden','true');const bas=pose(0),lit=pose(1);lit.style.opacity=0;e.append(h,bas,lit);box.appendChild(e);
- return{avance(k){this.finie=k>.9;lit.style.opacity=k;h.style.setProperty('--f',(.1+.55*k).toFixed(2));e.dataset.k=k.toFixed(2)},montre(){e.classList.add('vu')},pleine(){this.avance(1);h.style.setProperty('--f','1')},rend(){bas.width=lit.width=0}}};
-const VEILLE={pied:[25,112],haut:[25,40],apres:300};   
 const parImage=(L,fin)=>{let r=0,i=0;const pas=()=>{const t=performance.now();while(i<L.length&&performance.now()-t<8)L[i++]();r=requestAnimationFrame(i<L.length?pas:fin)};r=requestAnimationFrame(pas);return()=>cancelAnimationFrame(r)};
 const charge=(racine,fait,rate)=>{const s=document.createElement('script');s.src=racine+'carte.js';s.onerror=()=>{s.remove();rate()};
  s.onload=()=>{const A=window.LB_CARTE;delete window.LB_CARTE;s.remove();if(!A)return rate();const img=u=>new Promise((ok,non)=>{const e=new Image();e.onload=()=>ok(e);e.onerror=non;e.src=u});
@@ -6890,7 +7007,7 @@ const charge=(racine,fait,rate)=>{const s=document.createElement('script');s.src
 let PRE=null;const precharge=racine=>PRE||(PRE=new Promise((ok,non)=>charge(racine,(...a)=>ok(a),()=>{PRE=null;non()})));
 const style=()=>{if(CSS)return;CSS=document.createElement('style');CSS.textContent='#lbCarte{position:fixed;inset:0;z-index:130;touch-action:none;animation:lbcarte .3s ease}#lbCarte.part{opacity:0;transition:opacity '+FONDU+'ms ease;pointer-events:none}#lbCarte canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}#lbCarte.pret canvas{opacity:1}'+
  '#lbCarte .mbtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:56px;height:48px;padding:0;cursor:pointer}#lbCarte .mbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}@keyframes lbcarte{from{opacity:0}}'+
- '#lbCarte .veille{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:72px;height:112px;pointer-events:none;opacity:0;transition:opacity .35s ease}#lbCarte .veille.vu{opacity:1}#lbCarte .veille canvas{transition:opacity .45s ease;opacity:1}#lbCarte .veille i{position:absolute;left:34px;top:54px;width:150px;height:150px;margin:-75px;opacity:var(--f,0);transition:opacity .45s ease;will-change:opacity}#lbCarte .veille i:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,214,130,.62),rgba(255,176,84,.22) 34%,rgba(255,150,60,0) 68%);animation:lbveille 1.7s ease-in-out infinite;will-change:transform,opacity}@keyframes lbveille{0%,100%{transform:scale(.8);opacity:.62}38%{transform:scale(1.02);opacity:1}62%{transform:scale(.9);opacity:.78}}';document.head.appendChild(CSS)};
+ '';document.head.appendChild(CSS)};
 const peinte7=src=>{const W=src.width,H=src.height,e=toileDe(W,H),g=e.getContext('2d');g.scale(W/579,H/1218);let a=4177;const h=()=>(a=a*48271%2147483647)/2147483647;
  const chem=(P,l)=>{g.beginPath();if(l){g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++)g.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);g.lineTo(...P[P.length-1])}else P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p))};
  const lavis=(P,clair,dense,l)=>{const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);g.save();chem(P,l);g.closePath();g.fillStyle=clair;g.fill();g.clip();g.strokeStyle=dense;for(const [w,al] of [[26,.22],[14,.3],[5,.45]]){g.lineWidth=w;g.globalAlpha=al;g.stroke()}
@@ -6925,7 +7042,7 @@ function ouvre(o){
  if(joue)box.className='arrivee';document.body.appendChild(box);lang();
  let q=0;const son=()=>{if(mort||!LB.audio||!LB.audio.has)return;if(LB.audio.has('carte')){try{LB.audio.play('carte',{vol:SON_VOL})}catch(e){}}else if(o.attend&&q++<8)setTimeout(son,40)};
  const taille=()=>{if(sc)sc.retaille()};addEventListener('resize',taille);
- let part=false,pret=!o.attend,voulu=false;const lache=()=>{if(pret)return;const t0=performance.now(),id=setTimeout(()=>{if(lan&&!mort&&!lan.finie)lan.montre()},VEILLE.apres);if(LB.watcherBaton){lan=veilleuse(box);lan.avance(0)}
+ let part=false,pret=!o.attend,voulu=false;const lache=()=>{if(pret)return;const t0=performance.now(),id=setTimeout(()=>{if(lan&&!mort&&!lan.finie)lan.montre()},LB.VEILLE.apres);if(LB.veilleuse){lan=LB.veilleuse(box);lan.avance(0)}
   o.attend(()=>{pret=true;clearTimeout(id);if(lan)lan.pleine();setTimeout(()=>fin(),voulu||!sc?0:Math.max(0,(o.revu?.25:sc.tient)*1000-performance.now()+t0))},k=>{if(lan&&!pret)lan.avance(k)})},
   fin=vu=>{if(mort||part)return;if(vu===false)pret=true;if(!pret){voulu=true;if(sc)sc.fige();return}const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   
