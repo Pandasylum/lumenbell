@@ -1,0 +1,33 @@
+# Fluide dès le premier lancement, C1 à C7 (30 déc. 2026)
+
+Kevin : « L'intro se lance et ça rame », « Je peux pas me permettre d'avoir des soucis de fluidité tout le temps comme ça », « Tu proposes la meilleure solution pour ne pas surcharger le jeu inutilement, avec des décharges au bon moment », « suffit de libérer l'intro et la scène d'entrée à l'écran texte aussi alors ? et on charge à l'écran texte ? ».
+
+## La cause
+Chaque film cuisait ses décors pendant qu'il jouait, à la première image de chaque plan : jusqu'à 0,75 s d'arrêt. Une seconde fois, tout était déjà là. Les mesures d'avant partaient du menu, ou l'intro déjà vue : elles ne pouvaient pas le voir.
+
+## La règle : une étape d'avance, jamais deux
+| Écran calme | Prépare | Rend |
+|---|---|---|
+| Carte de la tour | menu, intro | Hub |
+| Texte d'une phase | la phase et sa scène d'entrée | menu, intro |
+| Combat | rien de lourd | rien de lourd |
+| Carte de victoire, texte suivant | la phase suivante | la précédente |
+| Texte avant le film de fin | le film entier | le combat |
+| Retour au Hub | le Hub | la tour |
+| Défaite | rien | rien |
+
+- Tout charger à la carte a été écarté : l'attente s'additionne et la mémoire aussi, pour des phases que le joueur ne verra peut-être pas ce soir-là.
+- C1, première fois : carte (intro et entrée prêtes), intro puis entrée enchaînées, texte juste après l'entrée du Colosse, et le combat reprend au même endroit. Ensuite : texte, entrée, combat. C2 à C7 : intro, texte, entrée, combat.
+- Écart gardé, C1 : le décor de la fin reste en mémoire pendant la phase III ; il est le sien.
+
+## Comment
+- `LB.prep` dessine à blanc, un pas par image, le début de chaque plan (`PRET_…`, `FILM.…pret`) : un calque n'existe vraiment qu'à sa première pose. Les instants se comptent en temps de scène.
+- `LB.fondTexte.film` : la fin attend d'être prête (30 s au plus, comme les textes) ; elle partait au bout de 6 s, prête ou non.
+- C4, C5 : la carte de victoire passée trop tôt mène au fond à la lanterne au lieu d'un film pas prêt.
+- C7, phase I : chaque géant se bâtissait d'un trait en se levant. Celui de la salle 1 se cuit sous le texte, les suivants pendant que le Veilleur entre. « Réessayer » garde celui de la même salle. L'encre qui les couvre demande quatre fois moins de calcul, image égale à 11/255 près sur quelques pixels.
+- Pièges : un ensemble `LB.mem` demandé seulement en passant est rendu 1,5 s après ; un dessin à blanc ne joue ni son ni parole ; lancer deux fois `LB.prep.lance` sur le même écran annule le premier.
+
+## Contrôles
+- `tests/premier-lancement.js chN` (CI) : sauvegarde vide, Hub, carte, menu, Nouveau, intro entière, texte, entrée, combat. Échoue si une image du film, de l'entrée ou du combat qui cuit au moins 0,5 Mpx dépasse ses voisines de 200 ms, ou si le film de fin cuit plus de 6 Mpx en jouant.
+- `tests/froid.js` : le relevé complet, retours et fins compris.
+- Pas prouvé ici : le serveur n'a pas de carte graphique, rien n'est mesuré sur PC ni sur Redmi. On y mesure la cause (ce qui se cuit, et quand), pas la cadence d'une machine donnée.

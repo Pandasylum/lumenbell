@@ -39,6 +39,7 @@ const GROUPES=[
  {nom:'Chapitre VII · le final de l’Umbryn',t:DIF.flatMap(d=>[['ch7-p3-final.js '+d,'ch7'],['ch7-p3-entier.js '+d,'ch7']]).concat([['ch7-fins.js','ch7']])},
  {nom:'Démo gratuite',t:[['demo.js','demo ch1 ch2 hub'],['demo-crazy.js','demo ch1 ch2 hub']]},
  {nom:'Menus',t:[['menu-layout.js',''],['journal.js',''],['sauvegardes.js',''],['bouton-pret.js',''],['phrases-monde.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['phases.js '+c,c]),...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['bords.js '+c,c])]},
+ {nom:'Premier lancement',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['premier-lancement.js '+c,c])},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
  {nom:'Son et clavier',t:[['audio.js',''],['voix-veilleuse.js',''],['pause-son.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['access-static.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
@@ -63,7 +64,7 @@ const GROUPES=[
  {nom:'Contres et fins (manuel)',manuel:'contres',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>DIF.map(d=>[`contres.js ${c} ${d}`,'contres'])),...DIF.flatMap(d=>['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 ${d} ${p}`,'contres']))]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */
-const AIDES=['launch.js','leger.js','lis.js','horloge.js','ch6-robot.js','ch7-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
+const AIDES=['launch.js','leger.js','lis.js','horloge.js','ch6-robot.js','ch7-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js','froid.js'];
 const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','pieces.js':'job « site » et visuel.yml, sans navigateur','ch1-bot.js':'bot de réglage, long','visual-shots.js':'captures','draw-cost.js':'mesure du dessin','mem-probe.js':'mesure de la mémoire',
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 

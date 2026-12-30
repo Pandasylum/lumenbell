@@ -446,3 +446,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-29 : d'un geste au suivant sans saut (C2 à C7), moins de dessins par image, contrôles sauts.js et budget.js → docs/decisions/2026-12-29-raccords-budget.md
 - 2026-12-29 : le texte d'une phase avant sa scène d'entrée, fond à la lanterne qui prépare la suite, un seul fondu entre menu, scènes, combat et films → docs/decisions/2026-12-29-raccords-scenes.md
 - 2026-12-30 : le bouton d'un écran de texte ne paraît que quand la suite est prête ; textes d'avant phase du C6 III et du C7 III (version A) → docs/decisions/2026-12-29-raccords-scenes.md
+- 2026-12-30 : premier lancement fluide, chaque écran calme prépare l'étape suivante et rend la précédente ; films, entrées et fins prêts avant leur première image, contrôle premier-lancement.js → docs/decisions/2026-12-30-premier-lancement.md
