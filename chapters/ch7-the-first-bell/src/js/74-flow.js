@@ -9,7 +9,7 @@ function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.boss
 function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va();S.paused=true;LB.fondTexte.annonce(montre,TXT[ph],{prepare:()=>dabord(ph),pret:()=>S.m?(!S.m.film||S.m.film.d!=null)&&IMAGES.pret(1):lieuP().pret()&&!!(S.p.F||S.p.sc),onGo:va})}
 /* ses images arrivent et son lieu se bâtit sous le texte : le combat d'abord (la scène peut se passer tout de suite), puis le film de l'entrée */
 function dabord(ph){const L=ph===2?SOMMET:ph===3?PARTIES[1].lieu():null;if(!L){IMAGES.charge(1);IMAGES.charge(2);if(filme7())FILMS7.charge('entree')}
-  LB.prep.lance('p'+ph,[function*(){while(!(L?L.pret():IMAGES.pret(1)))yield 'attend'},...ph===2?[tiedeP]:[],...!L&&filme7()?[FILMS7.entreeP]:[]])}
+  LB.prep.lance('p'+ph,[function*(){if(L)yield*L.peu();else while(!IMAGES.pret(1))yield 'attend'},...ph===2?[tiedeP]:[],...!L&&filme7()?[FILMS7.entreeP]:[]])}
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre ; reprise : on recommence, sans carte ni entrée ; part : la partie de la phase III où l'on recommence */
 function entre(ph,garde,reprise,part){const avant=S;S=Object.assign(neuf(avant.key,ph,part),{mode:'intro'});
   seul3();if(garde&&ph===2)reste7(avant);
@@ -25,7 +25,8 @@ const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','P
 function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3)LB.store.set(LB.key('end'),'1');
   LB.scene.fin();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
   montre({eye:finie(S.ph),title:T.boss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?annonce(n,true):S.d.trial?bilan():fin()})}
-function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
+function fin(){ferme();depart7(()=>FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)}))}
+/* la fin jouée se prépare derrière le fond à la lanterne : jamais de noir qui dure */function depart7(fn){S.mode='depart';LB.mem.enter('outro');LB.fondTexte.film($('stage'),FILM.outro,fn)}
 /* fin de l'Épreuve : le tableau de la partie et le record, pas d'outro */
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,

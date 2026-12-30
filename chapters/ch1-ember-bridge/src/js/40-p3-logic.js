@@ -34,12 +34,12 @@ const RAGE3=[
 /* Final (planche docs/planches/c1-colosse-fin.html, validée le 23/12 ; plan de la statue : maquette du 28/11) : tous les instants, en secondes depuis le début du final ; dessin : 49-p3-fin.js (la mort), 49-p3-end.js (statue).
    debut : le final démarre à la foudre du contre ultime (la cloche et le Colosse sonné sont ceux du contre) · foudre · pas : il recule · lache, masse : la masse se décroche de son dos, touche les dalles · genou · saut : le Veilleur saute sur lui · coupe : la lame à chaque aile · epaule, elan, coup : le bond, le coup au cœur
    sursaut : cinq fissures cèdent · vide : le feu rentre et s'éteint · plie, main, cede, choc, claque, tete, queue : la chute · chute : la musique de la chute · pousse, prend, ouvre : il serre sa masse puis la laisse · pied, dresse, salut, regard : il se redresse à genoux, baisse la tête, lève les yeux
-   tour, marche, feu : le Veilleur se tourne, va au fanal, l'allume · lueur, pierre, braise : la lumière l'atteint, la pierre monte, le cœur s'éteint · glas · approche : la caméra va jusqu'à l'anneau dans sa main · pont : le dernier accord, tenu · pret : l'image suivante se prépare (la statue, puis le décor) · fin : le jour (outro) ou le plan final se lève sur la même main, en `fondu` s, sans noir · carte : carte de fin sans outro, en s après `fin`
+   tour, marche, feu : le Veilleur se tourne, va au fanal, l'allume · lueur, pierre, braise : la lumière l'atteint, la pierre monte, le cœur s'éteint · glas · approche : la caméra va jusqu'à l'anneau dans sa main · doux : temps pris par image pour elle (ms) · pont : le dernier accord, tenu · pret : l'image suivante se prépare (la statue, puis le décor) · fin : le jour (outro) ou le plan final se lève sur la même main, en `fondu` s, sans noir · carte : carte de fin sans outro, en s après `fin`
    sort : dernier carton de l'outro (s) : l'image reprend la place de l'arène, s'efface sur la même image, puis la carte (planche docs/planches/c1-fin-continue.html, validée le 24/12) */
 const FIN={debut:1.72,foudre:1.7,pas:2.2,lache:2.36,masse:2.98,genou:3.16,saut:[3.62,4.02],coupe:[4.36,5.0],epaule:5.2,elan:5.5,coup:6.16,
   sursaut:[6.42,6.62,6.8,6.96,7.1],vide:7.38,plie:7.72,main:8.08,cede:8.34,choc:8.52,claque:8.58,tete:8.68,queue:8.98,
   pousse:9.62,prend:9.98,ouvre:10.5,pied:10.98,dresse:11.3,salut:11.86,regard:12.95,braise:13.45,
-  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,pret:[13.6,14.3],approche:[14.35,16.3],pont:15.2,fin:16,fondu:1.25,carte:7,sort:[4.6,5.6,6.2],chute:7.72,
+  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,pret:[13.6,14.3],doux:6,approche:[14.35,16.3],pont:15.2,fin:16,fondu:1.25,carte:7,sort:[4.6,5.6,6.2],chute:7.72,
   echo:[.8,.35]};   /* écart du premier écho du glas et entre deux échos */
 function rNew(){LB.feats.phase(1,3,featRun());
   return{mode:'intro',t:0,time:0,php:startHP(),bhp:DIFF.bd.hp3,blocks:0,taken:0,
@@ -342,7 +342,7 @@ function finFinale(entier){
 function rFinale(dt){
   const f=R.fin,av=f.t;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
   finPas(FIN_SON,av,t);   /* la mort du Colosse : 49-p3-fin.js */
-  if(!RUN.on){const o=avecOutro();at(FIN.pret[0],'bk',()=>o?OUTRO.taille():FINCINE.bake());if(o)at(FIN.pret[1],'pl',()=>OUTRO.prepare());if(o)at(FIN.pont,'po',()=>ACCORD.start())}   /* la statue est calculée une seule fois, avant que la caméra s'approche */
+  if(!RUN.on){const o=avecOutro();at(FIN.pret[0],'bk',()=>o?OUTRO.taille():FINCINE.bake());if(o)at(FIN.pret[1],'pl',()=>OUTRO.prepare(FIN.doux));if(o)at(FIN.pont,'po',()=>ACCORD.start())}   /* la statue est calculée une seule fois, avant que la caméra s'approche */
   if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);
 }
 

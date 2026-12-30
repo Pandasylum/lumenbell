@@ -24,6 +24,9 @@ Kevin : « les entrées et fin de scènes aussi ont été surveillé ? », « Le
 - C7 I : les nuages du film d'entrée se bâtissent un par un sous le texte.
 
 - Films de fin : C4 et C5, préparés sous la carte de victoire. C3 et C6, le film reprend des calques du combat : le combat est rendu d'abord, puis le film se prépare derrière le fond à la lanterne, sans texte (`LB.fondTexte.film`).
+- C7 : le film de fin se prépare derrière la même lanterne, à la fin du jeu comme depuis le menu ; avant, l'attente se voyait en noir (`depart7`, `FILMS7.finP`).
+- C7 : le sommet se bâtit une pièce à la fois (`sommetDe().peu`) : pendant la mort du sixième géant, et pendant la fin de la première partie de la phase III. La troisième partie garde son noir voulu, où elle se bâtit déjà pièce par pièce.
+- C1 : les deux premiers plans du film de fin se préparent un peu par image pendant que la caméra s'approche (`FIN.doux`), au lieu d'un seul bloc. La carte finale n'est pas touchée : l'arrêt vient après l'appui, au retour du menu.
 - `LB.prep` : `yield 'attend'` quand il n'y a rien à faire avant l'image suivante (une image qui se charge), au lieu de tourner à vide.
 
 ## Contrôle (outils, rien n'échoue, à juger à l'œil)

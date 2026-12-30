@@ -2111,7 +2111,7 @@ LB.cine=(()=>{
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
       try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
-    const ecran=o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
+    const ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
         LB.prep.lance(ecran,[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
     const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
@@ -10939,7 +10939,7 @@ const RAGE3=[
 const FIN={debut:1.72,foudre:1.7,pas:2.2,lache:2.36,masse:2.98,genou:3.16,saut:[3.62,4.02],coupe:[4.36,5.0],epaule:5.2,elan:5.5,coup:6.16,
   sursaut:[6.42,6.62,6.8,6.96,7.1],vide:7.38,plie:7.72,main:8.08,cede:8.34,choc:8.52,claque:8.58,tete:8.68,queue:8.98,
   pousse:9.62,prend:9.98,ouvre:10.5,pied:10.98,dresse:11.3,salut:11.86,regard:12.95,braise:13.45,
-  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,pret:[13.6,14.3],approche:[14.35,16.3],pont:15.2,fin:16,fondu:1.25,carte:7,sort:[4.6,5.6,6.2],chute:7.72,
+  tour:9.9,marche:10.5,feu:11.55,lueur:[11.75,12.55],pierre:[12.25,13.4],glas:13.9,pret:[13.6,14.3],doux:6,approche:[14.35,16.3],pont:15.2,fin:16,fondu:1.25,carte:7,sort:[4.6,5.6,6.2],chute:7.72,
   echo:[.8,.35]};   
 function rNew(){LB.feats.phase(1,3,featRun());
   return{mode:'intro',t:0,time:0,php:startHP(),bhp:DIFF.bd.hp3,blocks:0,taken:0,
@@ -11222,7 +11222,7 @@ function finFinale(entier){
 function rFinale(dt){
   const f=R.fin,av=f.t;f.t+=dt;const t=f.t,at=(T,k,fn)=>{if(t>=T&&!f[k]){f[k]=1;fn()}};
   finPas(FIN_SON,av,t);   
-  if(!RUN.on){const o=avecOutro();at(FIN.pret[0],'bk',()=>o?OUTRO.taille():FINCINE.bake());if(o)at(FIN.pret[1],'pl',()=>OUTRO.prepare());if(o)at(FIN.pont,'po',()=>ACCORD.start())}   
+  if(!RUN.on){const o=avecOutro();at(FIN.pret[0],'bk',()=>o?OUTRO.taille():FINCINE.bake());if(o)at(FIN.pret[1],'pl',()=>OUTRO.prepare(FIN.doux));if(o)at(FIN.pont,'po',()=>ACCORD.start())}   
   if(RUN.on?t>=FIN.debut+LB.scene.chute():t>=FIN.fin)finFinale(!RUN.on);
 }
 
@@ -14250,10 +14250,9 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
 
   const SON=bandeSon('musique-outro');
   const FIL=SC.slice(0,-1).reduce((a,s)=>a+s.d,0),fixe=c=>{c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1};
-  function prepare(){LB.mem.attend('cine');const e=mk(960*LB.dpr,540*LB.dpr);PLANS[0](e.getContext('2d'),0,0,0);LB.mem.zero(e)}
   function reste(c,lt){const n=SC.length-1;fixe(c);c.save();PLANS[n](c,Math.min(1,lt/SC[n].d),FIL+lt,lt);c.restore()}
-  const O=LB.cine.create({key:'outro',onStart:()=>{statue();SON.start()},onEnd:()=>{SON.stop();if(STAT)LB.mem.zero(STAT.cv);STAT=null;if(!R||!R.outro)CK.vide();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>PLANS[i](c,p,t,lt)},s))});
-  return Object.assign(O,{taille:statue,prepare,reste});
+  const O=LB.cine.create({key:'outro',ecran:'cine',amorce:[[0,0],[1,0]],debut:1,onStart:()=>{statue();SON.start()},onEnd:()=>{SON.stop();if(STAT)LB.mem.zero(STAT.cv);STAT=null;if(!R||!R.outro)CK.vide();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>PLANS[i](c,p,t,lt)},s))});
+  return Object.assign(O,{taille:statue,reste});
 })();
 function trialOpen(){return TRIAL_OPEN||endSeen()} 
 try{document.querySelector('#menu [data-diff=normal]').focus({preventScroll:true})}catch(e){}   

@@ -12,11 +12,11 @@ const clic=(id,f)=>$(id).addEventListener('click',e=>{f();e.currentTarget.blur()
 clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')annonce(+b.dataset.ph)}));
 LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);if(n>1){S=neuf(k,n);annonce(n)}else commence(k)},
-  onIntro:()=>{LB.audio.ensure();FILM.intro.replay()},onOutro:()=>{LB.audio.ensure();FILM.outro.replay()},
+  onIntro:()=>{LB.audio.ensure();FILM.intro.replay()},onOutro:()=>{LB.audio.ensure();LB.menu.hide();const m=S.mode;/* un combat en pause se retrouve après le film */depart7(()=>{S.mode=m;FILM.outro.replay(menu)})},
   onResume:()=>{LB.menu.hide();if(S.mode==='play')pause(false);else if(carte)LB.card.show(carte)},onLang:applyLang});
 S=Object.assign(neuf('normal',1),{mode:'menu'});
 let avantT=performance.now();
-LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
+LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()||S.mode==='depart'?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
   if(film||!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}   /* l'arène est cachée : rien à calculer ni à dessiner */
   LB.mem.enter('p'+S.ph);
   if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);S.m?avanceM(dt):avanceP(dt)}

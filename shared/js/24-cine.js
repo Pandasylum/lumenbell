@@ -21,7 +21,7 @@
      entre = s de fondu enchaîné au début, l'image d'abord à la place exacte de l'arène ; sort = [a, b, fin] (s dans le dernier carton) : de a à b elle reprend la place de l'arène,
      de b à fin elle s'efface, puis done. L'arène dessine la même image dessous tant que LB.cine.dessous() rend {i, lt} (carton et temps) ; null = le film couvre tout.
    - amorce = [[carton, s], …] : instants dessinés à blanc avant le film (LB.prep), pour que leurs décors soient déjà cuits quand ils paraissent. une fonction (itérateur accepté) = une cuisson. film.prepare(ms) les lance, sous le menu, ou sous la carte de fin pour l'outro ;
-     film.pret(fn) : fn (le départ) quand les « debut » premiers instants sont cuits (tous par défaut), la suite se cuit pendant le film ; au plus tard après LB.CINE_T.patience s, l'écran d'avant restant affiché.
+     film.pret(fn) : fn (le départ) quand les « debut » premiers instants sont cuits (tous par défaut), la suite se cuit pendant le film ; au plus tard après LB.CINE_T.patience s, l'écran d'avant restant affiché. ecran : le nom LB.mem du film, s'il n'est pas sa clé.
    - LB.cine.guette(fn) : fn est appelée quand un film commence ou finit ; ce qui tourne sous le film (il couvre tout l'écran) s'arrête alors avec LB.cine.active().
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
      du chapitre (sa couleur). Le dessin ne doit jamais tirer Math.random hors des scènes qui le faisaient déjà. */
@@ -154,7 +154,7 @@ LB.cine=(()=>{
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
       try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   /* LB.mem.gen de la préparation finie : elle vaut tant qu'aucun autre écran n'est venu et que rien n'a été réparé */
-    const ecran=o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
+    const ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
         LB.prep.lance(ecran,[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
     const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},

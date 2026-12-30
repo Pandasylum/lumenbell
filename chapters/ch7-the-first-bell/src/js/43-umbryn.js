@@ -5,7 +5,7 @@
    S.p.fil[i] = { c l'instant où le fil i casse, n celui où un neuf descend }. Un sort en cours q peut retenir son souffle (q.gel) quand il attend un geste : percer le nœud, marteler la colonne, relâcher la boule.
    Ses rages (C7U.RAGES, la table de la planche) sont des enchaînements : S.p.rg la rage en cours, S.p.der la dernière jouée, pour qu'elle reparte sans le rugissement. Un raté coûte 1 PV, elle va au bout, puis repart tant qu'il n'est pas touché.
    L'ultime : tout arrêté, le nœud se forme (noeudU) et reste ouvert P3T.ouvre ; percé, une flèche tranche tous les fils ; manqué, il se dénoue et l'ultime repart. */
-const SOMMET3=sommetDe(P3T.images,C7U,()=>{C7U.PR.init();C7U.ARM.init();C7U.US_.init();C7U.CL7.init()});
+const SOMMET3=sommetDe(P3T.images,C7U,[()=>C7U.PR.init(),()=>C7U.ARM.init(),()=>C7U.US_.init(),()=>C7U.CL7.init()]);
 LB.mem.set('umbryn',{uses:['p3'],free:()=>SOMMET3.rend()});
 function ouvreU(F){const p=S.p,C=C7U,L=p.fil=[0,1,2,3,4].map(()=>({c:null,n:null}));
   F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;

@@ -16,9 +16,11 @@ const FILMS7=(()=>{let D=null,IM={},veut=new Set(),la=new Set(),n=0,plan=-1,der=
   function*entreeP(){while(!pret('entree'))yield 'attend';yield*batisP();for(const t of F7_T.blanc){LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films.entree[0][1](LB.prep.toile(),t));yield}}
   const pret=g=>{if(!la.has(g))return false;if(g==='entree'){const e=salle1();if(!e)return false;if(IM.c25!==e){IM.c25=e;if(D)D.I7.pret()}}return true};
   /* une fin : ce qui lui sert, avant sa première image */const fin=()=>{batis(true);D.I7.fins()};
+  /* derrière la lanterne, avant le film : ses images, le dessin, puis sa première image à blanc */
+  function*finP(f){charge('fins');while(!pret('fins'))yield 'attend';yield*batisP(true);D.I7.fins();yield;for(const t of [0,.7]){LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films[f][0][1](LB.prep.toile(),t));yield}}
   function rend(){n++;plan=-1;if(D)D.rends();D=it=null;IM={};veut=new Set();la=new Set()}
   LB.mem.set('films',{uses:['menu','intro','p1','p3','outro'],free:rend});
-  return{charge,batis,entreeP,fin,pret,rend,duree:g=>{batis();return D.I7.films[g].reduce((s,p)=>s+p[0],0)},
+  return{charge,batis,entreeP,finP,fin,pret,rend,duree:g=>{batis();return D.I7.films[g].reduce((s,p)=>s+p[0],0)},
     peint(g,i,c,t){batis();if(g==='intro'){if(i!==plan){plan=i;der=t;F7_T.fini[i].forEach(D.I7.oublie)}if(t-der>F7_T.pas){der=t;F7_T.vient[i].some(D.I7.prepare)}}D.I7.films[g][i][1](c,t)}}})();
 /* ---------- l'entrée de la phase I : il pousse la porte, traverse la nef, monte à sa place ; la salle s'ouvre sur cette même image ---------- */
 const filme7=()=>!S.d.trial&&!LB.motion.reduced();

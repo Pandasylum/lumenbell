@@ -8,16 +8,20 @@ const neufP=()=>({F:null,o:gt,L:[],G:[],suite:0,rate:false,taps:0,parf:0,contre:
 const heureP=()=>gt-S.p.o;
 /* la phase III rejoue le même combat avec les planches de l'Umbryn : jeu3() est sa partie en cours (40-parties.js), kit() le dessin en cours, lieuP() son décor */
 const kit=()=>S.ph===3?jeu3().kit():C7P,lieuP=()=>S.ph===3?jeu3().lieu():SOMMET;
-/* ---------- le sommet : ses images, prêtées au dessin ; rendues quand on quitte la phase ---------- */
-const sommetDe=(images,C,cuit)=>{let pret=false,P=null,cuits=null;
+/* ---------- le sommet : ses images, prêtées au dessin ; rendues quand on quitte la phase ----------
+   cuit : ses dessins, dans l'ordre. pret() finit tout d'un trait ; peu() est le même travail, une pièce par pas (LB.prep) : sous le texte de la phase, ou pendant la scène de fin de ce qui précède. */
+const sommetDe=(images,C,cuit)=>{let pret=false,P=null,cuits=[],faits=0,it=null,D=null;
   const coupe=(e,[x,y,w,h,z])=>{const n=document.createElement('canvas');n.width=Math.round(w*z);n.height=Math.round(h*z);n.getContext('2d').drawImage(e,x,y,n.width,n.height,0,0,n.width,n.height);return n};
   /* ses personnages sont peints une fois ; en quittant la phase leurs pixels sont rendus, au retour chacun se repeint sur place par sa recette (LB.mem.keep) */
-  const cuisine=()=>{if(cuits){for(const [e,w,h] of cuits){e.width=w;e.height=h;e.__re(e)}return}cuits=[];const f=LB.cacheLayer;LB.cacheLayer=(...a)=>{const e=f(...a);if(e.__re)cuits.push([e,e.width,e.height]);return e};try{cuit()}finally{LB.cacheLayer=f}};
-  function ouvre(){const [a,b,d]=images.map(IMAGES.prends);P={salle:a,ciel:b};for(const k in P2D)P[k]=coupe(d,P2D[k]);cuisine();
-    C.SL.init(P);LB.mem.zero(d);pret=true}
-  return{ouvert:()=>!!P,charge(){if(!pret)images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!images.every(IMAGES.pret)){this.charge();return false}ouvre();return true},
-    rend(){if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsD||C.rendsU||C.rendsP)();for(const q of cuits||[])LB.mem.zero(q[0])}}};
-const SOMMET=sommetDe(P2T.images,C7P,()=>{C7P.PR.init();C7P.ARM.init();C7P.CL7.init()});
+  function*cuisine(){for(const [e,w,h] of cuits){e.width=w;e.height=h;e.__re(e);yield}
+    while(faits<cuit.length){const f=LB.cacheLayer;LB.cacheLayer=(...a)=>{const e=f(...a);if(e.__re)cuits.push([e,e.width,e.height]);return e};try{cuit[faits++]()}finally{LB.cacheLayer=f}yield}}
+  function*ouvre(){const [a,b,d]=images.map(IMAGES.prends);D=d;P={salle:a,ciel:b};for(const k in P2D){P[k]=coupe(d,P2D[k]);yield}yield*cuisine();
+    C.SL.init(P);LB.mem.zero(d);D=null;pret=true}
+  const la=()=>!!it||images.every(IMAGES.pret);
+  return{ouvert:()=>!!P,charge(){if(!pret&&!it)images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!la()){this.charge();return false}it=it||ouvre();while(!it.next().done);it=null;return true},
+    *peu(){this.charge();while(!pret&&!la())yield 'attend';if(!pret)it=it||ouvre();while(it){if(it.next().done)it=null;yield}},
+    rend(){it=null;LB.mem.zero(D);D=null;if(P){C.SL.rends();for(const k in P)LB.mem.zero(P[k])}P=null;pret=false;(C.rendsD||C.rendsU||C.rendsP)();for(const q of cuits)LB.mem.zero(q[0])}}};
+const SOMMET=sommetDe(P2T.images,C7P,[()=>C7P.PR.init(),()=>C7P.ARM.init(),()=>C7P.CL7.init()]);
 LB.mem.set('premier',{uses:['p2'],free:()=>SOMMET.rend()});
 /* ---------- la suite F ---------- */
 const POSE_=()=>[[0,{}]];
@@ -79,7 +83,7 @@ function conclutPare(){const p=S.p,F=p.F,C=C7P,T=heureP(),q=p.L[p.L.length-1],k=
 function cibleP(){if(S.ph===3)return jeu3().cible();const k=S.p.contre,z=k&&k.CT&&k.CT.crit,q=C7P.corps(S.p.F,heureP()+(z?z[0]:0));return z?[q.torse[0],q.torse[1]+z[1]]:q.tete}
 /* le rideau de la scène qui suit le dernier coup */const sceneKo=()=>suite3()?LB.scene.joue('p3mid'+S.part,passe3,S.d.trial):LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);
 function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=S.ph===3?jeu3().cible():C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();if(k.R)S.p.us=k.R.r.u1;TF.coup(P[0],P[1],LB.motion.reduced()||S.ph===3/* l'Umbryn : sa chair et la pierre volent déjà, pas de grains bleus */);vies();
-  if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;/* une autre partie suit : pas de victoire encore */const X=suite3();if(X)X.lieu().charge();if(!(S.ph===3&&jeu3().ko))sceneKo();if(!X)LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}}
+  if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;/* une autre partie suit : pas de victoire encore */const X=suite3();if(X){const L=X.lieu();L.charge();/* son lieu se bâtit pendant cette scène, une pièce à la fois */if(L.peu){LB.mem.use(X.mem);LB.prep.lance(LB.mem.screen(),[()=>L.peu()])}}if(!(S.ph===3&&jeu3().ko))sceneKo();if(!X)LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}}
 /* ---------- la défaite ---------- son sort s'éteint, il abat sa hache sur nous, puis repose sa hallebarde (planche, « La défaite ») */
 function meurtP(){const p=S.p,F=p.F,C=kit(),T=heureP(),M=P2T.mort,h=T+M.coup,e=h+M.garde;meurt();p.mort=T;if(S.ph===3){const X=jeu3();X.pose(T);if(X.tombe)return X.tombe(T)}
   const K=[[T-.01,brut(F,T-.01)],[T,brut(F,T)],...C.HACHE(h,M.elan,{haut:{lant:1.2},coup:{lant:1.7}}),[h+.6,{x:-58,y:-142,an:1,a:-.08,bx:0,by:13,v:.7,lant:1.1}],[h+.95,{x:-54,y:-151,gl:-6,p2:23,an:1.6,by:4,a:0}],[e,{...C.B0,by:11,a:-.08}],[e+1,{gl:-6,lant:.55,ra:-.34,a:-.1,by:7}],[e+2.3,{ra:-.38}]];pose2(F,K,T);

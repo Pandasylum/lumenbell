@@ -6,7 +6,7 @@
    Ses rages (C7D.RAGES, la table de la planche) sont des enchaînements, comme en première partie : S.p.rg celle qui court, S.p.der la dernière jouée, pour qu'elle reparte sans le cri. Un raté coûte 1 PV, elle va au bout, puis repart tant qu'elle n'est pas touchée.
    L'ultime : sa jauge tombe à zéro, un silence, elle se remplit d'un coup (koD) ; le Premier prend le coup pour nous, et la troisième partie suit. */
 LB.mem.set('umbryn2',{uses:['p3'],free:()=>SOMMET3D.rend()});
-const SOMMET3D=sommetDe(P3T.images,C7D,()=>{C7D.PR.init();C7D.ARM.init();C7D.US_.init();C7D.CL7.init()});
+const SOMMET3D=sommetDe(P3T.images,C7D,[()=>C7D.PR.init(),()=>C7D.ARM.init(),()=>C7D.US_.init(),()=>C7D.CL7.init()]);
 /* le moteur lit les arrêts d'un contre sous « arrets » */
 for(const CT of [...[...D3S.tous,D3S.dragon,'cer2'].map(n=>C7D.SORTS[n].contre),...Object.values(C7D.RAGES).map(G=>G.contre)])CT.arrets=CT.arret
 function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base={plaies:[],la:[0,0,0,0,0],us:0};F.opt=resteD(F.base);F.Q=F.P;F.P=C7D.pantin(F.Q);
