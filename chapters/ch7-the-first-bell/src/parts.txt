@@ -45,6 +45,7 @@ js/63-films.js
 js/64-music.js
 js/70-texts.js
 js/74-flow.js
+js/79-signature.js
 js/80-cine.js
 js/96-loop.js
 page/end.html

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Signature Pandasylum</title>
+<style>body{margin:0;background:#0e0d12;color:#eee3cd;font:16px/1.5 Georgia,serif}main{max-width:1180px;margin:auto;padding:24px 18px 50px}h1{font-size:25px;margin:0 0 14px}.v{display:flex;gap:18px;align-items:flex-start}#a{width:76%;aspect-ratio:16/9;background:#000}#b{width:21.5%;aspect-ratio:9/16;background:#000}
+.c{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}button{font:inherit;font-size:17px;padding:15px;background:#1d1b26;color:#eee3cd;border:1px solid #6b6473;cursor:pointer;text-align:left}button:hover,button.on{background:#eee3cd;color:#1d1b26}b{display:block}p{margin:8px 0;max-width:75ch}
+@media(max-width:700px){.c{grid-template-columns:1fr}}</style>
+<main><h1>Signature Pandasylum : clique pour voir et écouter</h1>
+<div class="v"><canvas id="a" width="1280" height="720"></canvas><canvas id="b" width="540" height="960"></canvas></div>
+<div class="c"><button data-f="long" data-s="notes"><b>Longue, fin A : trois notes feutrées</b>4,8 s, pour les jeux et le trailer</button><button data-f="long" data-s="loquet"><b>Longue, fin B : le verrou de l'asile</b>4,8 s, pour les jeux et le trailer</button>
+<button data-f="court" data-s="notes"><b>Courte, fin A : trois notes feutrées</b>2,3 s, pour les Shorts</button><button data-f="court" data-s="loquet"><b>Courte, fin B : le verrou de l'asile</b>2,3 s, pour les Shorts</button></div>
+<p>À choisir : la fin A ou la fin B. La même servira partout, dans tes jeux et tes vidéos.</p></main>
+<script>@@JS@@</script><script>
+const A=document.getElementById('a'),B=document.getElementById('b'),a=A.getContext('2d'),b=B.getContext('2d');let stop=null;
+Pandasylum.charge().then(()=>{Pandasylum.peint(a,1280,720,3.5);b.drawImage(A,0,0,1,1);Pandasylum.peint(b,540,960,3.5)});
+document.querySelectorAll('button').forEach(q=>q.onclick=()=>{if(stop)stop();document.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===q));const f=q.dataset.f;let vif=true;
+ const s=Pandasylum.joue({canvas:A,format:f,fin:q.dataset.s,passer:false,surImage:t=>Pandasylum.peint(b,540,960,t,f),surFin(){if(!vif)return;vif=false;q.classList.remove('on');stop=null;Pandasylum.peint(a,1280,720,3.5);Pandasylum.peint(b,540,960,3.5)}});stop=()=>{vif=false;s()}});
+</script></html>

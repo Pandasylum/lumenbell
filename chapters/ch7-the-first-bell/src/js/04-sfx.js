@@ -15,7 +15,7 @@ const SFX={
   portail:['portail-c7',.9,1],pas:['pas',.5,1],lanterne:['allumage',0.6,1],perce:['rayon',0.6,1],coupF:['foudre-c1',0.7,1],coupL:['contre-onde',0.75,1],pousse:['contre-leger',0.5,1],elan:['veilleur-esquive',0.7,1],
   /* les trois fins (80-cine.js) */
   grosse:['grosse-cloche',.8,1],reponse:['fin-reponse',.4,1],felee:['fin-felee',.5,1],fendue:['fin-fendue',.7,1],mer:['fin-mer',.5,1],lourdF:['fin-lourd',.8,1],grondeF:['fin-gronde',.5,1],chaineF:['chaine-c1',.42,1],braisesF:['fin-braises',.35,1],
-  eteintF:['fin-eteint',.4,1],allumeF:['fin-allume',.4,1],pose:['baton-plante',.45,1],ferme:['fin-ferme',.5,1],tombe:['fin-tombe',.5,1],coeur:['fin-coeur',.55,1],sourd:['sourd-profond',.7,1],
+  eteintF:['fin-eteint',.4,1],allumeF:['fin-allume',.4,1],pose:['baton-plante',.45,1],ferme:['fin-ferme',.5,1],tombe:['fin-tombe',.5,1],coeur:['fin-coeur',.55,1],sourd:['sourd-profond',.7,1],signature:['signature-pandasylum',.8,1],
   /* la voix du Premier, à son entrée */premier1:['voix-c7-approche',1,1],/* et au final, quand il nous a donné sa lumière */premier2:['voix-c7-tenir',1,1]};
 /* blocage et coup reçu : la table commune aux sept chapitres (LB.SON_HERO, shared/js/16-hero.js) */
 const son=(k,v,r)=>{if(LB.SON_HERO[k])return LB.sonHero(k,v,r);const s=SFX[k];return LB.audio.play(s[0],{vol:s[1]*(v==null?1:v),rate:s[2]*(r||1)})};

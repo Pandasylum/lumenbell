@@ -10,7 +10,7 @@ const MUSIQUE=(()=>{
   LB.scene.attend=k=>/^p[23]in/.test(k)&&!lieuP().pret();
   const scene=()=>FILM.intro.playing()?'intro':FILM.outro.playing()||S.mode==='depart'?'outro':!$('menu').hidden||S.mode==='menu'?'menu':'phase'+S.ph;
   /* silence pendant l'entrée, la défaite et la chute : il ne reste que l'ambiance ; l'entrée dessinée de la phase I a la sienne (S.m.air, 63-films.js), jusqu'à la carte */
-  const voulue=s=>s==='phase1'&&S.m.air?F.entree:s.startsWith('phase')&&S.mode!=='play'?null:s==='phase1'?F.phase1[Math.max(0,S.m.k)]:s==='phase3'?S.part<3?F.phase3[S.part-1][S.rageN?1:0]:null:s==='outro'?FILM.heure()==null?null:F[FILM.nomFin()]:F[s];
+  const voulue=s=>s==='phase1'&&S.m.air?F.entree:s.startsWith('phase')&&S.mode!=='play'?null:s==='phase1'?F.phase1[Math.max(0,S.m.k)]:s==='phase3'?S.part<3?F.phase3[S.part-1][S.rageN?1:0]:null:s==='outro'?FILM.heure()==null||FILM.signe()?null:F[FILM.nomFin()]:F[s];
   /* la montée : la salle où l'on est et la suivante */
   const salle7=()=>{const k=Math.max(0,S.m.k);if(S.m.film||S.m.air)return[['entree','phase1','heurts'],'salle2'];return[k?['phase1','heurts','salle'+(k+1)]:['phase1','heurts'],k<5?'salle'+(k+2):'phase2']};
   /* la phase III : la musique en cours, et celle qui vient (la rage, la partie suivante, ou celle de la reprise quand nous sommes tombés) */
@@ -33,7 +33,7 @@ const MUSIQUE=(()=>{
     if(piste&&f.P){if(piste.t<c.currentTime-.05)piste.t=c.currentTime+T.delai;LB.audio.tours(piste,f.n,f.P,T.avance)}
     else if(piste&&!piste.n){const de=s==='outro'?/* la fin est déjà partie : la musique la rejoint */FILM.heure():0,h=LB.audio.play(f.n,{bus:piste.g,loop:!f.une,from:de});if(h){piste.hs.push(h);piste.n=1;piste.h0=c.currentTime-de;piste.vu=[0,0,0]}}
     /* la page s'est arrêtée (onglet caché, gros à-coup) : le film et le son n'ont pas repris au même endroit ; une demi-seconde plus tard, le film se remet sur le son, une fois */else if(piste&&s==='outro'&&!piste.hs[0].ended){const x=c.currentTime,y=performance.now()/1000,[a,b,n]=piste.vu;const reste=b&&y-b>T.trou?5:n&&x>a?n-1:n;piste.vu=[x,y,reste];if(n===1&&!reste)FILM.cale(x-piste.h0)}
-    const a=AMB[s]||null;if(amb&&amb.a!==a){try{amb.h.stop()}catch(e){}amb=null}
+    const a=s==='outro'&&FILM.signe()?null:AMB[s]||null;if(amb&&amb.a!==a){try{amb.h.stop()}catch(e){}amb=null}
     if(a&&!amb){const h=LB.audio.play(a,{loop:true,vol:VOL.amb});if(h)amb={a,h}}}
   setInterval(pas,100);
   return{final,get cur(){return M?'musique-p3-3':piste?piste.f.n:null}}})();

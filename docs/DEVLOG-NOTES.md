@@ -775,3 +775,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 30 déc. : sur l'écran de texte d'une phase, « Commencer » n'apparaît que lorsque tout est prêt, quand la lanterne brille ; l'appui passe alors tout de suite. Nouveaux textes avant la dernière phase des Tours VI et VII.
 - Intro du Chapitre I : quand la chaîne du Colosse casse, le bas du maillon rompu tombe avec le reste au lieu de rester suspendu en l'air.
 - 30 déc. : la toute première fois, l'intro, les scènes d'entrée et les films de fin des sept chapitres se jouent sans à-coup : tout est prêt avant la première image. Au Chapitre I, la première fois, l'intro mène droit à l'entrée du Colosse ; le texte vient juste après, puis le combat. Au VII, les géants de la montée se lèvent sans accroc.
+- 30 déc. : après « Fin » et « Merci d'avoir joué », une goutte d'encre tombe, dessine un panda, et « Pandasylum » se pose sur un bruit de verrou. Un appui passe.

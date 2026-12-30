@@ -10,6 +10,7 @@
      début, lt temps dans le carton, st état de la lecture (drapeaux libres), cx contexte du canvas (repère 960 x 540).
    - dit = [[a, b, n], …] : les phrases du carton une à une, chacune dans sa fenêtre (s dans le carton), jamais pendant un coup ; n : phrases dites ensemble (1). Sans dit, tout le texte d'un coup. voix = true : phrase d'un personnage, en italique.
    - appui(st) : le carton attend un geste (choix de la fin du Chapitre VI) : touche, doigt ou manette l'appellent, « Passer » se cache et ne passe plus. st.suite(cartons) : le carton en cours s'arrête là et ces cartons remplacent les suivants, sans noir (net).
+   - passe : pendant ce carton, un appui n'importe où ou n'importe quelle touche passe la suite, sans bouton ; le film compte comme vu jusqu'au bout (signature du Chapitre VII).
    - key : drapeau « vue » (LB.key(key), par ex. lb-ch1-intro), écrit à la fin ou au passage ; sans key, aucun drapeau.
      testSeen : la copie de test du Chapitre I le pose pour ne jamais lire le drapeau (intro considérée vue).
    - play ne regarde pas le drapeau : c'est le chapitre qui décide (seen()) ; replay = play (rejeu depuis un menu).
@@ -85,8 +86,8 @@ LB.cine=(()=>{
     cx.drawImage=(img,...a)=>{if(E&&img&&a.length===4&&!img.__ax){const m=cx.getTransform();
       if(Math.abs(m.a/K-1)<.01&&Math.abs(m.d/K-1)<.01&&Math.abs(m.e/K-E)<1&&Math.abs(a[0])<=tol&&Math.abs(a[2]-960)<=tol&&Math.abs(a[1])<=tol&&a[3]>540-2*tol&&isVig(img))return di(img,-E,a[1],960+2*E,a[3])}
       return di(img,...a)};
-    sk.addEventListener('click',()=>{if(cur)cur.skip()});box.addEventListener('pointerdown',()=>{if(cur)cur.appuie()});
-    window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(cur.attend()){if(!e.repeat&&e.key!=='Escape')cur.appuie()}else if(T.keys.includes(e.key))cur.skip()},true);
+    sk.addEventListener('click',()=>{if(cur)cur.skip()});box.addEventListener('pointerdown',()=>{if(cur)cur.appuie()});box.addEventListener('click',()=>{if(cur)cur.passe()});
+    window.addEventListener('keydown',e=>{if(!cur)return;e.stopImmediatePropagation();e.preventDefault();if(cur.attend()){if(!e.repeat&&e.key!=='Escape')cur.appuie()}else if(T.keys.includes(e.key))cur.skip();else if(!e.repeat)cur.passe()},true);
     return{cx,K};
   }
   function create(o){
@@ -105,7 +106,7 @@ LB.cine=(()=>{
       const s=sc[i],d=dur(s),lt=st.t-acc;st.lt=lt;st.p=lt/d;st.al=Math.min(1,(st.lien&&st.lien.entre&&!i)||s.franc?1:lt/T.fade,st.lien&&st.lien.sort&&i===sc.length-1?1:(d-lt)/T.fade);
       if(!suit(st,i,sc.length)){finish();return false}
       const neuf=st.i!==i;
-      if(neuf){st.i=i;if(!s.dit)ecrit(texte(s));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);cap.classList.toggle('voix',!!s.voix);sk.hidden=!!s.appui;if(s.enter)s.enter(st)}
+      if(neuf){st.i=i;if(!s.dit)ecrit(texte(s));cap.style.color=s.col||'';cap.classList.toggle('song',!!s.song);cap.classList.toggle('voix',!!s.voix);sk.hidden=!!(s.appui||s.passe);if(s.enter)s.enter(st)}
       if(s.cue)s.cue.forEach(([at,fn],k)=>{const n='cue'+i+'-'+k;if(!st[n]&&st.p>at){st[n]=1;fn(st)}});
       if(o.son&&s.sons)s.sons.forEach(([k,t,v],j)=>{const n='son'+i+'-'+j;if(!st[n]&&lt>=t){st[n]=1;st.joue.push(o.son(k,v))}});
       cap.style.opacity=String(s.dit?phrase(s,lt,neuf):c01(Math.min(lt-T.capIn,d-T.capIn-lt)/T.capFade));
@@ -134,9 +135,9 @@ LB.cine=(()=>{
       render();
     }
     function finish(){
-      if(!st)return;const d=st.done,sk0=st.skipped;/* sa dernière image s'efface sur ce qui suit, menu, texte ou combat (LB.fx.efface) ; raccordé à l'arène, il l'a déjà fait */if(!(st.lien&&st.lien.sort&&!sk0))LB.fx.efface(cvs,{plein:true,pret:()=>!LB.menuScene.pret||LB.menuScene.pret()});if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
+      if(!st)return;const d=st.done,sk0=st.skipped,vu=!sk0||!!(st.sc[st.i]&&st.sc[st.i].passe);/* sa dernière image s'efface sur ce qui suit, menu, texte ou combat (LB.fx.efface) ; raccordé à l'arène, il l'a déjà fait */if(!(st.lien&&st.lien.sort&&!sk0))LB.fx.efface(cvs,{plein:true,pret:()=>!LB.menuScene.pret||LB.menuScene.pret()});if(sk0)st.joue.forEach(h=>{if(h&&h.stop)h.stop()});LB.loop.remove(st.raf);st=null;cur=null;box.hidden=true;box.style.opacity=cvs.parentElement.style.transform='';document.documentElement.classList.remove('cine-land');cvs.width=cvs.height=1;if(LB.da)LB.da.free();
       if(key){seen=true;LB.store.set(key,'1')}
-      if(!sk0&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
+      if(vu&&LB.feats&&(o.tale||o.key)&&/^(intro|outro)$/.test(o.tale||o.key))LB.feats.tale(o.tale||o.key);   /* vue jusqu'au bout, sans Passer : « Toute l'histoire » (31-feats.js) ; tale : pour une scène sans clé */
       try{o.onEnd&&o.onEnd()}catch(e){LB.journal.note(e)}
       try{d&&d()}catch(e){LB.journal.note(e)}
       signale();
@@ -162,6 +163,7 @@ LB.cine=(()=>{
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
     const self={play,replay:play,prepare,blanc:essai,derriere,pret,cuit:()=>!o.amorce||cuit===LB.mem.gen&&LB.mem.attendu()===ecran,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+      passe(){const s=st&&st.sc[st.i];if(s&&s.passe)self.skip()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
