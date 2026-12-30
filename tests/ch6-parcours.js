@@ -5,7 +5,7 @@
 const path=require('path'),launch=require('./launch'),leger=require('./leger'),{horloge}=require('./horloge');
 const D=process.argv.slice(2).length?process.argv.slice(2):['easy','normal','hard'],errs=[];
 /* le texte des phases II et III suit la carte de fin, dans la même étape */const ETAPES=['intro','card 1.0','intro 1.0 entree','play 1.0','ko 1.0 fin','card 1.0 fin','intro 2.0 entree','play 2.0','ko 2.0 passage1','play 2.1','ko 2.1 fin','card 2.1 fin',
-  'intro 3.0 entree','play 3.0','ko 3.0 passage1','play 3.1','ko 3.1 passage2','play 3.2','ko 3.2 fin','card 3.2 fin','outro','menu'];
+  'intro 3.0 entree','play 3.0','ko 3.0 passage1','play 3.1','ko 3.1 passage2','play 3.2','ko 3.2 fin','card 3.2 fin','depart 3.2 fin','outro','menu'];
 /* quatre secondes de jeu, image par image */
 const PAS=async prend=>{const Z=window.__lbTest.chap,F6=Z.FILM,J=window.__rob=window.__rob||{t:0,et:[],ten:null,at:0,mp:-9,carte:0,film:0,perdus:0};
   for(let i=0;i<120&&J.et[J.et.length-1]!=='menu';i++){const S=Z.S(),F=S.f,gt=Z.gt(),outro=F6.outro.playing(),
