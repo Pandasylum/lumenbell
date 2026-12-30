@@ -6992,7 +6992,7 @@ function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.
 return{draw,cote,amas,bancN,monts,bouts,carte7:()=>S7.carte()}})();   
 LB.carte=(()=>{
 const MAX=7;   
-const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+let TOILES=[];const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;TOILES.push(e);return e};
 const FONDU=500;   
 let cur=null,CSS=null;
 const sceau=()=>{const e=toileDe(192,192),c=e.getContext('2d'),L=LB.laiton.de(['#160f08','#3d2d14','#70582b','#9c7f45','#c8ac70']),R=90,TAU=Math.PI*2;c.translate(96,96);
@@ -7048,7 +7048,7 @@ function ouvre(o){
   o.attend(()=>{pret=true;clearTimeout(id);if(lan)lan.pleine();setTimeout(()=>fin(),voulu||!sc?0:Math.max(0,(o.revu?.25:sc.tient)*1000-performance.now()+t0))},k=>{if(lan&&!pret)lan.avance(k)})},
   fin=vu=>{if(mort||part)return;if(vu===false)pret=true;if(!pret){voulu=true;if(sc)sc.fige();return}const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   
- const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
+ const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;for(const e of TOILES)LB.mem.zero(e);TOILES=[];box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
  if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};

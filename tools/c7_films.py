@@ -22,6 +22,9 @@ js=js[:i]+"nuit6=(m,k)=>"+js[k:j]+"})"+js[js.index(";",js.index("m.src=PIECES[k]
 i=js.index("const PL=(window.FILM7");js=js[:i]+js[js.index("\n",i):]
 i=js.index("return{loc:s=>eval(s),plans:PL,prepare,oublie,bati,CA,CLE,pret,get B(){return B}}})();");js=js[:i]+"return{films:FILMS,fins,batiP,pret,prepare,oublie}})();\nconst APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];\n"
 js=js.replace("const loc=s=>eval(s);","").replace("return{loc,image,margelle","return{image,margelle")
+# grands calques presque vides (nuages, porche, beffrois) : ne garder que ce qui est peint (rogne7, 08-images.js), même image
+js,n=re.subn(r"(toile=\(l,h,q,f\)=>\{.*?return e\})([;,])",lambda m:m[1]+",toileR=(...a)=>rogne7(toile(...a),LC)"+m[2],js,count=1,flags=re.S);assert n==1
+for x in ['nuage=(ton,jour,f)=>toile(', 'plein=(ton,jour,f)=>toile(', 'gros=(e,ton,jour,f,fin)=>toile(', 'porche=(k)=>toile(', 'av=toile(BF.l', 'ar=toile(BF.l']:js=un(js,x,x.replace("toile(","toileR("))
 # le titre est écrit par le film du jeu (80-cine.js)
 i=js.index(" LB.title(c,t,.7,{col:LB.CH_COL[7]");js=js[:i]+js[js.index("})",i)+2:]
 # chaque calque est noté : le film fini, tous sont rendus
