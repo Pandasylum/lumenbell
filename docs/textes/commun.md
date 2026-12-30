@@ -37,7 +37,7 @@ Genere par `node tests/texts.js commun --write` depuis `site/ch1/index.html` : t
 | 31 | The stones of the rampart come from Marvorin. Some still bear the mark of the man who cut them. | Les pierres du rempart viennent de Marvorin. Certaines portent encore la marque du carrier. |
 | 32 | In Skarth, the wind has a different name each season. The autumn wind is called the Tanner. | À Skarth, le vent change de nom à chaque saison. Celui d'automne s'appelle le Tanneur. |
 | 33 | In a story from Reyk, the stars are holes in an old coat. Every winter, a tailor sews one up. | Dans un récit de Reyk, les étoiles sont les trous d'un vieux manteau. Un tailleur en recoud un chaque hiver. |
-| 34 | It takes forty days to walk all the way around the rampart. | Il faut quarante jours pour faire le tour du rempart à pied. |
+| 34 | It takes forty days to walk all the way around the rampart. The guards there watch the inside, and no one has told them why. | Il faut quarante jours pour faire le tour du rempart à pied. Les gardes y surveillent l'intérieur, et personne ne leur a dit pourquoi. |
 | 35 | The Aelwid calendar has thirteen moons. The last one is only nine days long. | Le calendrier d'Aelwid compte treize lunes. La dernière n'a que neuf jours. |
 | 36 | It takes twenty-six days to walk from Cuan to Naust. Peddlers make the trip once a year. | De Cuan à Naust, il faut vingt-six jours de marche. Les colporteurs font la route une fois par an. |
 | 37 | In the oldest tale of Marvorin, the mountains used to walk. They sat down to wait for the snow. | Selon le plus vieux conte de Marvorin, les montagnes marchaient. Elles se sont assises pour attendre la neige. |
