@@ -77,7 +77,7 @@ def carte_js():
 
 POSE_TETE = """<script id="poseTete">(()=>{try{const K='lb-carte-pose',r=sessionStorage.getItem(K);if(!r||!/[?&]from=/.test(location.search))return;sessionStorage.removeItem(K);const p=JSON.parse(r),e=document.createElement('div'),st=document.createElement('style'),v=document.createElement('div'),f=document.createElement('div'),a=new Image();
 e.id='seuil';e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;inset:0;z-index:129;visibility:visible;background:#05060e';f.style.cssText='position:absolute;inset:0;background:url('+p.img+') center/100% 100% no-repeat;animation:lbPoseIn .25s ease both';
-st.textContent=p.lan.css+'.veille img.veille-p{position:absolute;inset:0;width:100%;height:100%}@keyframes lbPoseIn{from{opacity:0}to{opacity:1}}';v.className='veille vu';v.innerHTML='<i style="--f:.1"></i>';a.className='veille-p';a.src=p.lan.bas;v.appendChild(a);e.append(f,v);document.head.appendChild(st);document.body.appendChild(e)}catch(x){}})()</script>
+st.textContent=p.lan.css+'.veille img.veille-p{position:absolute;inset:0;width:100%;height:100%}@keyframes lbPoseIn{from{opacity:0}to{opacity:1}}';v.className='veille vu';v.innerHTML='<i style="--f:.1"></i>';a.className='veille-p';a.src=p.lan.bas;v.appendChild(a);e.append(f,v);document.head.appendChild(st);document.body.appendChild(e);requestAnimationFrame(()=>{window.__poseT=performance.now()})}catch(x){}})()</script>
 """   # la soie posee au Hub a l'appui sur Entrer (10-hub.js, poseDepose) : montree des le premier dessin de la page de la tour, lanterne comprise (animation du navigateur), avant toute lecture du code du jeu
 
 def depart_html(hub):

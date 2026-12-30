@@ -49,7 +49,7 @@ const SON_VOL=1.6;
 function ouvre(o){
  if(cur)return cur;style();const n=Math.max(1,Math.min(o.sept?MAX:MAX-1,o.n||1)),box=document.createElement('div');box.id='lbCarte';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
  const cv=document.createElement('canvas');box.appendChild(cv);let btn=null,sc=null,mort=false;const lang=()=>{const t=LB._('Map','Carte');box.setAttribute('aria-label',t);if(btn){btn.setAttribute('aria-label',LB._('Back','Retour'))}if(sc)sc.langue(LB.lang.cur)};
- const joue=!!o.arrivee,ne=performance.now();let lan=null;
+ const joue=!!o.arrivee,ne=o.depuis!=null?o.depuis:performance.now();let lan=null;
  if(!joue){btn=document.createElement('button');btn.type='button';btn.className='tpill mbtn';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';btn.addEventListener('click',()=>self.ferme());box.appendChild(btn)}
  if(joue)box.className=o.t0?'arrivee sans':'arrivee';if(o.pose){box.style.visibility='hidden';box.style.pointerEvents='none'}document.body.appendChild(box);lang();
  let q=0;const son=()=>{if(mort||!LB.audio||!LB.audio.has)return;if(LB.audio.has('carte')){try{LB.audio.play('carte',{vol:SON_VOL})}catch(e){}}else if(o.attend&&q++<8)setTimeout(son,40)};
@@ -67,7 +67,7 @@ function ouvre(o){
   sc[joue?'ouvre':'montre'](n,LB.lang.cur,avant,part=>o.pose?pose():setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;box.classList.add('pret');if(o.onPret)o.onPret();if(!part)return son();setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;son();part()}),PARAIT)}),o.attend?Math.max(0,CALME-performance.now()+ne):0),!!o.revu,o.t0||0,o.tranche)},joue?()=>fin(false):()=>self.ferme());
  return self}
 const CACHE={ec:1,fond:{},trajet:{},titre:{},brd:null,stock:{},stockBrd:{},sauve:{}};
-const VC='6bb4e4876f',BD='lb-carte-couches';let BDP=null,BDKO=false;
+const VC='ebb128ef15',BD='lb-carte-couches';let BDP=null,BDKO=false;
 const bd=()=>BDKO||!window.indexedDB?Promise.reject(new Error('sans stockage')):BDP||(BDP=new Promise((ok,non)=>{try{const r=indexedDB.open(BD,1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>non(r.error)}catch(e){non(e)}}).catch(e=>{BDKO=true;throw e}));
 const req=r=>new Promise((ok,non)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>non(r.error)});
 const aSauver=()=>{const L=[],un=(k,c,m)=>{if(c&&c.getContext&&!CACHE.sauve[k])L.push([k,c,m])};

@@ -24,7 +24,7 @@ LB.seuil=(()=>{
       if(LB.feats&&LB.feats.carte)LB.feats.carte(d.n);
       /* les couches brodées au Hub, gardées sur l'appareil : reprises avant d'ouvrir (au plus 0,6 s ; sans elles, la carte les brode comme avant) */
       let lance=false;const va=()=>{if(lance)return;lance=true;
-      carte=LB.carte.ouvre({n:d.n,sept:d.sept,revu:d.revu,arrivee:true,t0:d.pose?LB.carte.POSE_AT[d.revu?'revu':'neuf']:0,onPret:()=>{if(box)box.replaceChildren()},racine:'../',attend:(pret,av)=>prepare(!d.revu,pret,av),onPart:()=>leve(true),
+      carte=LB.carte.ouvre({n:d.n,sept:d.sept,revu:d.revu,arrivee:true,depuis:d.pose&&window.__poseT?window.__poseT:null,t0:d.pose?LB.carte.POSE_AT[d.revu?'revu':'neuf']:0,onPret:()=>{if(box)box.replaceChildren()},racine:'../',attend:(pret,av)=>prepare(!d.revu,pret,av),onPart:()=>leve(true),
         onFin(vu){carte=null;if(vu){if(!d.revu){LB.store.set(T.vue(d.n),'1');LB.store.set('lb-ch1-carte','1')}try{sessionStorage.removeItem(T.cle)}catch(e){}}else prepare(false,()=>leve())}})};
       try{LB.carte.precharge('../').catch(()=>{});LB.carte.couches(d.n,LB.lang.cur).then(va,va);setTimeout(va,600)}catch(e){va()}};
     document.head.appendChild(s)}

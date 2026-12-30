@@ -22,5 +22,9 @@ Kevin, sur téléphone (APK 177) : « presque 2 s avant que la carte s'ouvre apr
 - Restent : veilleurs et étoffe (0,1 s à 1x), et le calme de 0,4 s voulu par Kevin (29 déc.) avant le dépliage : c'est le plancher actuel. La page de la tour met 0,4 s à 1x à lire son code avant de créer la carte.
 - Mesures (appui sur « Entrer », serveur sans carte graphique, tour I à VII, 8 s après « Commencer », stockage vide ; secondes depuis l'appui, dont 1 s de zoom) : dépli avant 1x : 2,4 / 2,5 / 2,4 / 2,6 / 2,6 / 2,6 / 2,8 ; après : 1,9 / 1,8 / 1,8 / 1,9 / 1,8 / 2,0 / 2,0. À 2x, avant : 4,0 / 4,0 / 3,9 / 4,1 / 4,4 / 4,2 / 5,1 ; après : 2,4 / 2,5 / 2,2 / 2,3 / 2,4 / 2,4 / 2,8. Appui 1 s après « Commencer », tour I : 1x 1,9 s, 2x 3,4 s ; 3 s après : 1x 1,9 s, 2x 2,2 s.
 
+## Le calme de 0,4 s compte depuis la soie visible (Direction, 30 déc.)
+- Le calme voulu par Kevin (29 déc.) reste, mais il court depuis la première image de la soie posée dans la page de la tour (`o.depuis`, 27-seuil.js ; `window.__poseT` posé par le bloc de tête) : lire le code, la soie immobile à l'écran, vaut calme. Retour en arrière : ne plus passer `depuis`.
+- Mesuré (appui, secondes, zoom compris, dépli I / V / VII) : 1x 1,7 / 1,6 / 1,9 ; 2x 2,4 / 2,2 / 2,9. Dépliage 1x : plus long écart 34 ms, aucun > 40 ms ; 2x : écarts > 40 ms 4 à 10 sur 2,5 s (22 avant).
+
 ## Pas fait (à décider)
 - La cloche d'une seconde au Hub (rythme voulu) ; le code de chaque chapitre, qui est lu d'un bloc (C7 : 3,8 s à 4x avant la carte, C1 1,9 s, C2 1,8 s, C4 1,8 s, C6 2,0 s) ; le panda, page à part, avant le Hub.
