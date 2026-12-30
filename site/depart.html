@@ -169,7 +169,7 @@ html.r7 .hhead,html.r7 .gear,html.r7 .tpill,html.r7 .hfoot{opacity:var(--ui7,1);
 html #dpc{visibility:visible!important;position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2147483000;background:#000;touch-action:none;cursor:none;transition:opacity .22s ease}
 html #dpc.fin{opacity:0;pointer-events:none}
 </style>
-<script>
+<script id="dpScript">
 (()=>{'use strict';
 const D_T={volume:.8,secours:2000,ecran:900,calme:120,tenue:8000,sonde:30,fondu:260},R=document.documentElement,c=document.getElementById('dpc');
 let w=null,fini=false,lance=false,passe=false,go=false,pret=false,bruit=.22,ctx=null,son=null,sonKo=false,sort=null,tenus=null;

@@ -9,7 +9,7 @@ ok(/existsSync\(path\.join\(WWW, 'depart\.html'\)\)/.test(lis('pc/main.js')),'la
 ok(JSON.parse(lis('apk/capacitor.config.json')).server.appStartPath==='/depart.html',"l'APK ouvre la signature");
 ok(!/depart/.test(lis('site/index.html')),'le hub ne la connaît pas : une fois par lancement');
 ok(/if not DEMO:[^\n]*\n\s+files\["depart\.html"\]/.test(lis('build/build_site.py')),'absente des démos');
-ok(page.includes('<canvas id="dpc"')&&page.includes('type="text/plain" id="hubjs"')&&(page.match(/<script>/g)||[]).length===1,'le hub est mis de côté (#hubjs) et lancé par le bloc de signature');
+ok(page.includes('<canvas id="dpc"')&&page.includes('type="text/plain" id="hubjs"')&&(page.match(/<script>/g)||[]).length===0,'le hub est mis de côté (#hubjs) et lancé par le bloc de signature');
 ok(fs.existsSync(path.join(SITE,'depart-signature.js'))&&/SIGNATURE=/.test(lis('site/depart-signature.js')),'le worker porte le dessin des fins du VII');
 const TYPES={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',mp3:'audio/mpeg',json:'application/json',woff2:'font/woff2',png:'image/png'};
 (async()=>{const b=await chromium.launch({args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});

@@ -3,7 +3,7 @@
 html #dpc{visibility:visible!important;position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2147483000;background:#000;touch-action:none;cursor:none;transition:opacity .22s ease}
 html #dpc.fin{opacity:0;pointer-events:none}
 </style>
-<script>
+<script id="dpScript">
 /* La signature courte de Pandasylum au lancement (PC et APK), sur la page même du hub (depart.html = index.html + ce bloc). Le dessin est tenu par un worker (depart-signature.js, OffscreenCanvas) :
    rien de ce que la page lit ou calcule ne peut le faire saccader. Le code du hub (#hubjs) ne se lance qu'une fois le dessin et le son partis ; le logo tient jusqu'à ce que « Commencer » soit prêt.
    Un appui, une touche ou un bouton de manette la passe. Au moindre souci (worker, image, son), le hub se lance seul, sans signature. Son bloqué par le système : l'image joue seule. */
