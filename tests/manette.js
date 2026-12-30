@@ -1,6 +1,6 @@
 // Manette simulée (shared/js/39-manette.js), sur les trois chapitres et le hub.
 // Menu : la croix choisit, A valide ; combat : A = appui puis relâchement de la touche Action, Start = pause puis reprise. Sortie attendue : errs []
-const path=require('path');const launch=require('./launch');
+const path=require('path');const launch=require('./launch'),{parti}=require('./lis');
 const errs=[];
 const PAD=()=>{const p={axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false}))};window.__pad=p;navigator.getGamepads=()=>[p];
   window.__touches=[];for(const t of ['keydown','keyup'])addEventListener(t,e=>window.__touches.push(t+':'+e.code),true)};
@@ -19,7 +19,7 @@ const PAD=()=>{const p={axes:[0,0],buttons:Array.from({length:17},()=>({pressed:
     await pg.evaluate(()=>document.querySelector('#mphM [data-diff=normal]').focus());await appuie(0);
     if(await choisi()!=='1')errs.push(nom+': menu des phases, la phase I n’est pas choisie d’avance ('+await choisi()+')');
     await appuie(1);if(!await vis('#mphM'))errs.push(nom+': B ne ramène pas aux difficultés');
-    await appuie(0);await appuie(0);await pg.waitForTimeout(600);
+    await appuie(0);await appuie(0);await parti(pg);
     for(let i=0;i<8&&(await vis('#cine')||await vis('#skip'));i++){await appuie(9);await pg.waitForTimeout(900)}   /* films et entrée du boss : Start passe */
     if(await vis('#menu'))errs.push(nom+': A ne lance pas le combat');
     /* jusqu'au combat : A passe les cartes, Start est réessayé tant que l'entrée du boss n'est pas finie */

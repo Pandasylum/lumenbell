@@ -48,6 +48,7 @@ function start(){
 /* entrées de phase : le texte (goPhase, 60-menu.js), la scène (LB.scene : passable une fois vue, rien en Épreuve), puis le combat, comme aux autres chapitres */
 function entre1(){G.mode='intro';G.suite=SUITE.debut();G.it=G.suite?SUITE_T.depart:0;if(!LB.scene.joue(G.suite?'p1suite':'p1in',finEntree1,RUN.on))finEntree1()}   /* suite : l'intro vient d'être vue, l'entrée part de son dernier plan (49-entree-suite.js) */
 function finEntree1(){
+  if(texteApres&&!RUN.on)return texte1(finEntree1);   /* première fois : le texte se lit ici, l'interface encore masquée */
   LB.scene.fin();SUITE.lache();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
 }
 function introStep(dt){
@@ -72,7 +73,7 @@ function deathCard(o){
 }
 /* la phase II ou III se cuit d'avance (LB.prep) : sous la carte de victoire, ou au menu des phases */
 /* rien ne se prépare pendant un sort (LB.prep.occupe) */
-function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else LB.prep.lance('p'+n,[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare],ms)}
+function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else{const P=[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare];if(n===3)P.push(...col3Chauffe());/* la mort du Colosse et l'outro s'enchaînent sans coupure : l'outro, quand elle va se jouer, se prépare ici, derrière le texte de la phase III */if(n===3&&!RUN.on&&!LB.hubAgain(RUN.on,OUTRO))OUTRO.derriere('p3',P,ms);else LB.prep.lance('p'+n,P,ms)}}
 LB.prep.occupe=()=>{const S=R||Q||G;return!!S&&S.mode==='play'&&S.boss.s!=='idle'};
 function showEnd(){
   const win=G.mode==='won';

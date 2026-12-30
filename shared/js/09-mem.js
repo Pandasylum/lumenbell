@@ -7,15 +7,16 @@
    - LB.mem.use(nom) : à appeler à chaque accès à l'ensemble (le construit s'il n'existe pas encore : c'est le module qui le fait).
      Hors de ses écrans, l'usage est « de passage » : l'ensemble est libéré quand plus personne ne s'en sert depuis LB.MEM_T.idle ms.
    - LB.mem.enter(écran) : l'écran courant change ; les ensembles construits qui ne servent pas à ce nouvel écran sont libérés tout de suite.
-   - LB.mem.attend(écran) : l'écran qui vient (LB.prep, shared/js/11-prep.js) ; ses ensembles, construits d'avance, ne sont plus « de passage ». Oublié au prochain enter.
+   - LB.mem.attend(écran, puis) : l'écran qui vient (LB.prep, shared/js/11-prep.js) ; ses ensembles, construits d'avance, ne sont plus « de passage ». Oublié au prochain enter.
+     puis (facultatif) : l'écran d'encore après, quand les deux s'enchaînent sans arrêt possible (l'intro du C1 et l'entrée du Colosse) ou que le premier emprunte des pièces au second : ses ensembles restent construits pendant le premier.
    - LB.mem.canvas() / LB.mem.zero(c) : créer un calque suivi (libérable) / en libérer les pixels (taille 0). Les références faibles évitent de retenir les calques jetables.
    - LB.mem.onLost(fn) : un module qui garde un calque hors ensemble et hors LB.cacheLayer (cache par clé, sprite) vide son cache dans fn ; l'accès suivant le refait.
    - LB.mem.stat() : {nom:{built,screens}} pour les sondes (tests/mem-probe.js).
    Rien ne tourne en continu : un seul setTimeout par ensemble, seulement pendant un usage de passage. */
 LB.MEM_T={idle:1500};   /* ms sans usage avant de libérer un ensemble utilisé hors de ses écrans */
 LB.mem=(()=>{
-  const sets=new Map();let scr=null,suit=null;
-  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit));
+  const sets=new Map();let scr=null,suit=null,puis=null;
+  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit))||(puis!==null&&s.uses.has(puis));
   const zero=c=>{if(c){c.width=c.height=0}};
   const mkTrack=()=>{
     let refs=[];
@@ -56,8 +57,8 @@ LB.mem=(()=>{
     watch,keep,lost,probe,onLost(f){hooks.push(f)},get gen(){return gen},   /* gen : change à chaque réparation, avant tout repeint ; un cache par clé la compare */
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),legue:new Set(o.legue||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!sert(s)){s.last=performance.now();arm(s)}},
-    enter(screen){if(screen===scr)return;scr=screen;suit=null;sets.forEach(s=>{if(!s.built||s.uses.has(screen))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
-    attend(screen){suit=screen},attendu:()=>suit,
+    enter(screen){if(screen===scr)return;const q=screen===suit?puis:null;scr=screen;suit=puis=null;/* l'écran attendu arrive : celui d'après devient l'écran attendu */if(q)suit=q;sets.forEach(s=>{if(!s.built||sert(s))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
+    attend(screen,apres){if(screen===scr){/* on prépare l'écran affiché : celui qui est attendu le reste */if(apres)suit=apres;return}suit=screen;puis=apres||null},attendu:()=>suit,apres:()=>puis,
     screen:()=>scr,
     tracker:mkTrack,zero,
     stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}

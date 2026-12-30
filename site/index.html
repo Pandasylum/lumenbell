@@ -332,8 +332,8 @@ LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de 
   f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
-  const sets=new Map();let scr=null,suit=null;
-  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit));
+  const sets=new Map();let scr=null,suit=null,puis=null;
+  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit))||(puis!==null&&s.uses.has(puis));
   const zero=c=>{if(c){c.width=c.height=0}};
   const mkTrack=()=>{
     let refs=[];
@@ -367,8 +367,8 @@ LB.mem=(()=>{
     watch,keep,lost,probe,onLost(f){hooks.push(f)},get gen(){return gen},   
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),legue:new Set(o.legue||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!sert(s)){s.last=performance.now();arm(s)}},
-    enter(screen){if(screen===scr)return;scr=screen;suit=null;sets.forEach(s=>{if(!s.built||s.uses.has(screen))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
-    attend(screen){suit=screen},attendu:()=>suit,
+    enter(screen){if(screen===scr)return;const q=screen===suit?puis:null;scr=screen;suit=puis=null; if(q)suit=q;sets.forEach(s=>{if(!s.built||sert(s))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
+    attend(screen,apres){if(screen===scr){ if(apres)suit=apres;return}suit=screen;puis=apres||null},attendu:()=>suit,apres:()=>puis,
     screen:()=>scr,
     tracker:mkTrack,zero,
     stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}
@@ -418,10 +418,10 @@ LB.loop=(()=>{
 LB.still=(()=>{let t0=0;return{
   skip(on,now){if(LB.fondTexte&&LB.fondTexte.couvre())return true;if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
   reset(){t0=0}}})();
-LB.PREP_T={ms:10,menu:5,choix:10,film:9,jeu:3,lent:21,force:1.5,presse:24,patience:1.2,attente:.35};   
+LB.PREP_T={ms:10,menu:5,choix:10,film:9,jeu:3,lent:21,force:1.5,presse:24,patience:1.2,attente:.35,gros:3e5};   
 LB.prep=(()=>{
   const T=LB.PREP_T,STOP={};
-  let raf=0,suite=null,fond=false,but=null,seuil=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null,avant=0,fait=0,sur=false;
+  let raf=0,suite=null,fond=false,but=null,seuil=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null,avant=0,fait=0,sur=false,recolte=null;
   const arrete=()=>{if(raf)LB.loop.remove(raf);raf=0;file=[];it=null},part=()=>{const f=suite;suite=null;if(f)f()};
   function avance(){
     while(file.length){
@@ -437,7 +437,7 @@ LB.prep=(()=>{
     try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf||file.length<=seuil)part()}
   const O={occupe:null,
-    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran,film&&film.puis);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
     ajoute(tache){if(raf&&sur)file.push(tache);else if(!raf)O.lance(LB.mem.screen(),[tache])},
     arrete,
     finit(fn,patience){if(!raf||file.length<=seuil){fn();return}suite=fn;ms=T.presse;t0=-1e9;setTimeout(()=>{if(suite===fn){arrete();part()}},(patience||T.patience)*1000)},
@@ -445,8 +445,9 @@ LB.prep=(()=>{
     point(){if(!fin)return;const t=performance.now();if(!n++)fin=Math.max(fin,t+ms);else if(t>fin)throw STOP},
     sans(c,fn){const o=c.lineDashOffset,M=12345;c.lineDashOffset=M;c.save();c.lineDashOffset=o;c.beginPath();c.rect(0,0,0,0);c.clip();   
       try{fn()}finally{for(let i=0;i<99&&c.lineDashOffset!==M;i++)c.restore();c.lineDashOffset=o}},
-    peint(c){if(!fin||!fond||!c.width||!c.height)return;const e=document.createElement('canvas');e.width=e.height=1;const x=e.getContext('2d');x.drawImage(c,0,0,1,1);x.getImageData(0,0,1,1);e.width=e.height=0},
+    peint(c,oui){if(recolte){recolte.push(c);return}if(!fin||!(fond||oui||c.width*c.height>T.gros)||!c.width||!c.height)return;const e=document.createElement('canvas');e.width=e.height=1;const x=e.getContext('2d');x.drawImage(c,0,0,1,1);x.getImageData(0,0,1,1);e.width=e.height=0},
     pour:()=>raf?but:null,
+    *parPieces(fn){const L=[];recolte=L;try{fn()}finally{recolte=null}yield;for(const c of L){O.peint(c,true);yield}},
     actif:()=>fin>0,
     reste:()=>file.length,
     toile(){if(!cx){const c=document.createElement('canvas');c.width=c.height=1;cx=c.getContext('2d')}cx.setTransform(1,0,0,1,0,0);return cx}};
@@ -2074,7 +2075,7 @@ LB.CINE_CSS+='.ccap.voix{font-style:italic}\n#cineSkip[hidden]{display:none}\n';
 LB.cine=(()=>{
   const T=LB.CINE_T,c01=v=>v<0?0:v>1?1:v;
   const guets=[],signale=()=>{for(const f of guets)f()};
-  let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null;   
+  let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null,blanc=false;   
   const doux=u=>{u=c01(u);return u*u*(3-2*u)};
   function raccord(st,k,o){const L=st.lien,b=cvs.parentElement;
     if(k!==st.rk){st.rk=k;b.style.transform='';if(k>0){const r=cvs.getBoundingClientRect(),a=L.place(),s=1+(a.height/r.height-1)*k;
@@ -2175,17 +2176,18 @@ LB.cine=(()=>{
     }
     function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
-      try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
+      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[],va:true},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
-    const ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
-        LB.prep.lance(ecran,[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
+    const pieces=()=>[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
+        LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
+      derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cuit:()=>!o.amorce||cuit===LB.mem.gen&&LB.mem.attendu()===ecran,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
   }
-  return{create,mount,manual:false,wing:()=>cur?E:0,active:()=>cur,dessous:()=>cur?cur.dessous():null,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
+  return{create,mount,manual:false,wing:()=>cur||blanc?E:0,active:()=>cur,dessous:()=>cur?cur.dessous():null,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
 })();
 
 LB.BRAND={bell:'#f1e8dc',lantern:LB.WATCHER_T.lantern.idle};
@@ -3166,7 +3168,7 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||E.ton,el=o.el||E.el(
   for(const s of [-1,1])for(let i=0;i<4;i++){const a=T0+.1+i*.3;if(a>T1)break;bouffee(c,HX+s*(R+26),HY+8,t-a,70,34,181+i*2+s,{vx:s<0?-150:-10,dur:.6,n:9,g:10})}c.restore()}
 return{JET,souffle,pied,corps}};
 return{bande,voiles,sur}})();
-LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e',calme:[4,24,.9],images:3};   
+LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,30],fond:'#05060e',calme:[4,24,.9],images:3};   
 LB.seuil=(()=>{
   const T=LB.SEUIL_T;let la=null,box=null,sc=null,intro=null,carte=null,parti=false;
   const tient=()=>{if(la===null){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}la=!!q&&q.get('from')===LB.HUB.from&&!q.get('fin')&&!!document.getElementById('menu');
@@ -3265,7 +3267,7 @@ LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.
  e.className='veille';e.setAttribute('aria-hidden','true');const bas=pose(0),lit=pose(1);bas.className=lit.className='veille-p';lit.style.opacity=0;e.append(h,bas,lit);box.appendChild(e);
  return{avance(k){this.finie=k>.9;lit.style.opacity=k;h.style.setProperty('--f',(.1+.55*k).toFixed(2));e.dataset.k=k.toFixed(2)},montre(){e.classList.add('vu')},pleine(){this.avance(1);h.style.setProperty('--f','1')},rend(){bas.width=lit.width=0}}};
 
-LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90,pose:.35,secours:15};   
+LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,film:30,pas:90,pose:.35,secours:30};   
 LB.fondTexte=(()=>{
   const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
   let box=null,lan=null,mot=null,id=0,etat='',tour=0,n0=0,prep=null,an=null,pris=false,vue=0;
@@ -3283,10 +3285,11 @@ LB.fondTexte=(()=>{
   const O={ manual:false,ouvre(stage,f,dit){monte(stage);mot.textContent=dit?LB.phrase():'';const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;pris=false;const v=++vue;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat!=='la'||v!==vue)return;prepare();setTimeout(()=>{if(etat==='la'&&v===vue)LB.prep.finit(()=>pretes(v),T.secours*4)},T.pose*1000)}));
       setTimeout(()=>pretes(v),T.secours*1000);if(O.manual)pretes(v)},
-    part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
-      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,T.patience*1000+300)},
+    part(fn,pret,patience){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
+      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,patience||T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,(patience||T.patience)*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
-    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
+    vers(stage,F,fn){if(F.cuit())return fn();O.film(stage,F,fn)},
+    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn,null,T.film)},
     ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
 })();
@@ -5620,7 +5623,7 @@ LB.MENU_SCENE_T={S:1.5,
   oeil:{cycle:[[5.2,1.4],[2.6,.9],[7.8,2.2],[3.4,.6],[4.4,1.8],[2.1,1.1]],monte:1.1,descend:.9}};   
 LB.menuScene=(id,faire)=>{
   const T=LB.MENU_SCENE_T,S=LB.pc?Math.max(T.S,LB.dpr):T.S,V=LB.vol,menu=document.getElementById('menu'),cv=document.getElementById(id);if(!menu||!cv)return null;
-  const cx=cv.getContext('2d');let c=cx,fond=null,fx=null,bande=0,tf=-9,E=0,pret=false,ouvert=false,raf=0,last=0,t0=0,vide=0;
+  const cx=cv.getContext('2d');let c=cx,fond=null,fx=null,bande=0,tf=-9,E=0,pret=false,ouvert=false,raf=0,last=0,t0=0,vide=0,cache=0;
   const suivi=LB.mem.tracker();   
   const calque=(draw,o)=>{o=o||{};const m=o.m==null?18:o.m,x0=o.x0==null?-E-m:o.x0,x1=o.x1==null?960+E+m:o.x1,y0=o.y0||0,y1=o.y1==null?540:o.y1,k=o.k||S,e=suivi.add(V.mk(Math.round((x1-x0)*k),Math.round((y1-y0)*k))),q=e.getContext('2d');
     q.scale(k,k);q.translate(-x0,-y0);draw(q);return{e,x:x0,y:y0,w:x1-x0,h:y1-y0,bx:V.decoupe(e)}};
@@ -5645,7 +5648,7 @@ LB.menuScene=(id,faire)=>{
   function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,scene.max==null?T.large:scene.max,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
     A.E=E=e;cv.width=Math.round((960+2*E)*S);cv.height=540*S;suivi.free();LB.mem.zero(fond);fond=null;scene.build();pret=true}
   const libere=()=>{vide=0;if(ouvert)return;rend();cv.width=cv.height=1};
-  function boucle(ts){if(ts-last<T.pas)return;last=ts;image((ts-t0)/1000,false)}
+  function boucle(ts){if(ts-last<T.pas)return;if(LB.fondTexte.couvre()){if(!cache)cache=ts;if(ts-cache>LB.FONDT_T.fondu*1500)return}else cache=0;last=ts;image((ts-t0)/1000,false)}
   function marche(){if(vide){clearTimeout(vide);vide=0}prepare();if(LB.motion.reduced()){image(T.fixe,true);return}if(raf)return;t0=performance.now()-T.fixe*1000;last=0;raf=LB.loop.add(boucle)}
   function maj(){const o=!menu.hidden&&!document.hidden&&!LB.cine.active()&&!LB.seuil.tient();if(o===ouvert)return;ouvert=o;if(o){marche();return}
     if(raf){LB.loop.remove(raf);raf=0}if(!document.hidden&&!vide)vide=setTimeout(libere,T.libere*1000)}
@@ -6990,7 +6993,7 @@ function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.
 return{draw,cote,amas,bancN,monts,bouts,carte7:()=>S7.carte()}})();   
 LB.carte=(()=>{
 const MAX=7;   
-const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+let TOILES=[];const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;TOILES.push(e);return e};
 const FONDU=500;   
 let cur=null,CSS=null;
 const sceau=()=>{const e=toileDe(192,192),c=e.getContext('2d'),L=LB.laiton.de(['#160f08','#3d2d14','#70582b','#9c7f45','#c8ac70']),R=90,TAU=Math.PI*2;c.translate(96,96);
@@ -7046,7 +7049,7 @@ function ouvre(o){
   o.attend(()=>{pret=true;clearTimeout(id);if(lan)lan.pleine();setTimeout(()=>fin(),voulu||!sc?0:Math.max(0,(o.revu?.25:sc.tient)*1000-performance.now()+t0))},k=>{if(lan&&!pret)lan.avance(k)})},
   fin=vu=>{if(mort||part)return;if(vu===false)pret=true;if(!pret){voulu=true;if(sc)sc.fige();return}const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   
- const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
+ const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;for(const e of TOILES)LB.mem.zero(e);TOILES=[];box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
  if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};

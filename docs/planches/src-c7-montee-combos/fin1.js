@@ -34,7 +34,7 @@ const apres=(c,u,R,q,a)=>{const I=R&&R.I,G=ZG,X=q.gx,fo=I?ecr(q,I.foyer):[X,G-12
  /* 4. à la fin, ses braises montent et vont à notre lanterne */const P=[];for(let i=0;i<46;i++){const t0=TF.chute+1.6*HZ(i,91),q_=(u-t0)/(1.1+.9*HZ(i,92));if(q_<=0||q_>=1)continue;P.push([X-190+330*HZ(i,93)+22*Math.sin(q_*5+i),G-14-60*HZ(i,94)-300*Math.pow(q_,1.25)*(.5+.5*HZ(i,95)),(2+3*HZ(i,96))*(1-q_*q_),i+u*5])}
  if(P.length)F6.grainsM(c,'feu',P,.66,.95);CHU.vers(c,u,C1.lan(),{t0:TF.part,x:X-30,w:170,h:80})};
 /* la salle reçoit sa lumière quand il se défait */
-const avant=(c,u,q)=>{const f=u-TF.chute;if(f>0)S1.blessure(c,q.gx-70,ZG+6,f,150,23,'255,140,60');const v=u-TF.part-.35;if(v>0)VI.choc(c,[q.gx-30,ZG-90],v*.6,1)};
+const avant=(c,u,q)=>{const f=u-TF.chute;if(f>-1)S1.blessure(c,q.gx-70,ZG+6,f,150,23,'255,140,60');const v=u-TF.part-.35;if(v>0)VI.choc(c,[q.gx-30,ZG-90],v*.6,1)};
 /* le souffle de sa chute passe sur le fantôme */const vent=u=>{const v=u-TF.chute-.05;if(v<0||v>1.6)return{};const f=sm(w(v,0,.12))*Math.exp(-v*2.2);return{souffle:1.1*f,add:{l:-.09*f,n:-.12*f,dx:-5*f}}};
 const secousse=u=>[[TF.genou,4],[1.3,2],[TF.chute,13],[TF.cede+.6,4]].reduce((n,[t,f])=>u>=t&&u<t+.7?n+f*Math.exp(-(u-t)*7)*Math.sin((u-t)*58):n,0);
 GS.agonie=agonie;GS.TF=TF;GS.brise=u=>u<TF.cede?null:u-TF.cede;GS.chute=chuteC;GS.apres=apres;GS.avant=avant;GS.vent=vent;GS.sec=secousse;}

@@ -5,11 +5,12 @@ const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),!S.f||S.f.T.fin?LB.BOSS_RULES.finalHp:null));
   LB.hud.set({boss:nomBoss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
 /* nouvelle partie : l'intro une fois, puis la phase I */
-function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
+function commence(key,sansIntro){if(!sansIntro&&!DIFFS[key].trial&&!FILM.intro.seen())return LB.fondTexte.vers($('stage'),FILM.intro,()=>premiere(key));premiere(key,sansIntro)}   /* première fois : l'intro est prête depuis la carte des Flèches ; sinon le fond à la lanterne l'attend (LB.fondTexte.vers) */
+function premiere(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
 /* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
 function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va();S.paused=true;LB.fondTexte.annonce(montre,TXT[ph],{prepare:()=>dabord(ph),onGo:va})}
 /* le combat d'abord (la scène peut se passer tout de suite), puis les plans de l'entrée */
-function dabord(ph){const X=SC[ph].entree,A=X.av;LB.prep.lance('p'+ph,[()=>PLANS.base(ph),()=>{const s=S;S=neuf(s.key,ph);/* un état neuf, dessiné à blanc, puis rendu */try{S.mode='play';plan('repos',0);LB.prep.sans(cx,()=>peintC(cx,gt))}finally{S=s}},()=>PLANS.cuit(ph,X),
+function dabord(ph){const X=SC[ph].entree,A=X.av;LB.prep.lance('p'+ph,[()=>PLANS.baseP(ph),()=>{const s=S;S=neuf(s.key,ph);/* un état neuf, dessiné à blanc, puis rendu */try{S.mode='play';plan('repos',0);LB.prep.sans(cx,()=>peintC(cx,gt))}finally{S=s}},()=>PLANS.cuit(ph,X),
   ...(A?[[A.n,0,A.d]]:[]).concat([[X.n,0,X.d],[X.n,X.d/3,X.d],[X.n,X.d*2/3,X.d]]).map(([n,t,d])=>()=>C6.scene.draw(LB.prep.toile(),n,t,d))])}
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre ; part : la partie de départ (tests) ; après une défaite, toujours la première */
 function entre(ph,garde,part){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro'});

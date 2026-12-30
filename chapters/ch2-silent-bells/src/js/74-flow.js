@@ -22,7 +22,8 @@ function endCine(){if(S.mode!=='cine')return;if(S.cine&&S.cine.k==='in')MUSIC.st
 function cineScene(fn,vig){return(p,t,lt,st,cx)=>{const g=ctx;ctx=cx;try{ctx.save();fn(t);ctx.restore();
   if(vig){const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}}finally{ctx=g}}}
 /* the prologue: played once (flag lb-ch2-intro, written at the end or on Skip), then only by PRO.replay */
-const PRO=LB.cine.create({key:'intro',scenes:()=>CINE_D.intro.map((d,i)=>({d,txt:()=>i<4?PCAP_TXT()[i]:'',draw:cineScene(drawPrologue)})),
+const AMORCE_C2={intro:[0,1,2,3,4].flatMap(i=>[[i,0],[i,3],[i,5.5]]),outro:[0,1,2,3,4].flatMap(i=>[[i,0],[i,3],[i,5.5]]).concat([[4,6.05]])};   /* instants dessinés à blanc avant le film : tools/amorces.js */
+const PRO=LB.cine.create({key:'intro',amorce:AMORCE_C2.intro,scenes:()=>CINE_D.intro.map((d,i)=>({d,txt:()=>i<4?PCAP_TXT()[i]:'',draw:cineScene(drawPrologue)})),
   onTick:t=>{if(!$('menu').hidden)gt=S.proT0+t},onEnd:()=>CDA.free()});   // menu open (replay): the game loop is stopped, game time follows the module's
 function playPrologue(cb){DA2.enter('intro');MUSIC.stop();S.mode='prologue';S.proT0=gt;S.cineDone={};S.parts=[];S.proCb=cb;hideCard();if(LB.audio.music)MUSIC.score('musique-intro');$('skip').hidden=true;$('hdEye').textContent='Prologue';PRO.play(endPrologue)}
 function endPrologue(){if(S.mode!=='prologue')return;const cb=S.proCb;S.proCb=null;MUSIC.bedStop();$('skip').hidden=true;S.mode='card';cb&&cb()}
@@ -56,10 +57,13 @@ function phaseCleared(){
   const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (86-cine-voix-mort.js)
   playCine(id,'out',()=>clearedCard(id));S.koFrom=kf;
 }
+const PRET_III=[0,.5,1,1.5,2,2.4,3,3.3,3.8,5,5.4,7,9,11,11.4,12.4,14,16,18.3,18.8,20.4];   /* s de l'entrée de la Sans-Fond */
 /* la phase qui vient se prépare pendant la carte (LB.prep) : son décor dessiné à blanc, avec un état neuf, puis les pièces de l'Ancien */
 function phaseQuiVient(id,ms){const blanc=()=>{const c=ctx,s=S;S=Object.assign({},s,{phase:id,form:1,mode:'cine',still:0,threats:[],cnt:null,wounds:0,broken:0});ctx=LB.prep.toile();try{[bg1,bg2,bg3][id-1]()}finally{ctx=c;S=s}},
   epave=()=>{const c=ctx;ctx=LB.prep.toile();try{CA.epave()}finally{ctx=c}};   // the wreck the phase III entry starts from
-  LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield},()=>LB.grands.cuire([RAGE.ton,...SOUFFLE.tons])]:[blanc,epave],ms)}
+  /* sa scène d'entrée, dessinée à blanc aux instants où quelque chose se cuit (tests/froid.js, DETAIL=1) */
+  const scene=t=>()=>{const c=ctx,s=S,z=SC;S=Object.assign({},s,{phase:id,form:1,parts:[],threats:[],cnt:null,wounds:0,broken:0,still:0});resetCine(S);S.cine={k:'in',t0:gt-t};S.mode='cine';ctx=ctxMain;SC=SCm;try{LB.prep.sans(ctx,()=>{ctx.setTransform(SC,0,0,SC,0,0);cineBoss()})}finally{ctx=c;S=s;SC=z}};
+  LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield},()=>LB.grands.cuire([RAGE.ton,...SOUFFLE.tons])]:[blanc,epave,...(id===3?PRET_III:[]).map(scene)],ms)}
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];if(next)phaseQuiVient(next);
   if(S.d.trial){if(id===3)victory();else enterPhase(next);return}
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),
@@ -97,7 +101,7 @@ function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.b
 function startRun(dk,noPro){
   S=fresh(dk);S.full=true;S.phase=2;S.form=1;S.cineDone={};
   hideMenu();hud();
-  const va=()=>enterPhase(2,{first:true});if(noPro||S.d.trial)va();else if(PRO.seen())annonce(2,va);else playPrologue(()=>annonce(2,va));
+  const va=()=>enterPhase(2,{first:true});if(noPro||S.d.trial)va();else if(PRO.seen())annonce(2,va);else LB.fondTexte.vers($('stage'),PRO,()=>playPrologue(()=>annonce(2,va)));
 }
 function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};const id=ORDER[gp-1];annonce(id,()=>enterPhase(id,{first:true}))}   // a phase chosen in the menu or on the frieze
 function jumpPhase(gp){if(!S.d.trial&&S.mode!=='menu')startAt(S.dk,gp)}

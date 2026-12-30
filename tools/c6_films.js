@@ -43,6 +43,6 @@ fs.writeFileSync(R+'/chapters/ch6-the-breach/src/js/19-x-films.js',`/* ---------
    Fabriqué par tools/c6_films.js, ne pas retoucher ici. draw(c, n, t, d) : le plan n à t secondes, comme dans la planche ; prepare(n) : cuit d'avance ce que le plan n demande, une étape par yield ; suivre(c, t) : le fond du carton « à suivre » ; menu : le rempart du menu. */
 const FILMS_F=(()=>{const S6={${S6.map(x=>({carcasse:'carcasse:VD.carcasse',VI:'VI:()=>restes6([[VITRAIL_L(),{xf:760}]])[0]',JO:'JO:()=>restes6([[JOUR_L(),{xf:650}]])[0]'})[x]||x).join(',')}};
 `+g.txt+`
-return{prepare:PREPARE,draw:DESSINE,suivre:SUIVRE,menu:MENU6}})();
+return{ordre:ordre_,prepare:PREPARE,draw:DESSINE,suivre:SUIVRE,menu:MENU6}})();
 `);
 console.log(g.txt.length,S6.join(' '));

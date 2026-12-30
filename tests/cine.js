@@ -17,7 +17,7 @@
 //    (LB.card : « Reessayer » puis « Menu » a droite, offre d'aide dessous, stats / desc / how vides masques) identiques dans les deux chapitres ; ouvert seul : pas de lien ; echoue si un chapitre
 //    redefinit ces elements hors de shared/ (col / rgb / hover dans CHAPTER.next, go2 « Menu », regles #ov / .mlink / #mHub / .cbtns, cadenas).
 // Usage : node cine.js (python3 build/build_test.py avant). Sortie attendue : errs []
-const path=require('path');const launch=require('./launch');const {testPage}=require('./ch2-lib');
+const path=require('path');const launch=require('./launch'),{parti}=require('./lis');const {testPage}=require('./ch2-lib');
 const ROOT=path.resolve(__dirname,'..'),errs=[];
 const DIST={ch1:path.join(ROOT,'site/ch1/index.html'),ch2:path.join(ROOT,'site/ch2/index.html')};
 const KEY={ch1:'lb-ch1-intro',ch2:'lb-ch2-intro'};
@@ -108,7 +108,7 @@ const CARD={};
   const ctx=await b.newContext({viewport:{width:1100,height:760}});await ctx.addInitScript(k=>{if(!sessionStorage.getItem('__i')){sessionStorage.setItem('__i','1');localStorage.setItem(k,'1')}},'lb-'+ch+'-end');
   const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(ch+' outro: pageerror: '+e.message));await pg.goto('file://'+DIST[ch]);await pg.waitForTimeout(200);
   await pg.waitForTimeout(100);
-  for(const k of [1,2]){await pg.click('#outroBtn');await pg.waitForTimeout(500);let v=await pg.evaluate(()=>!document.getElementById('cine').hidden);check(v,ch+' outro : ne se lance pas ('+k+')');
+  for(const k of [1,2]){await pg.click('#outroBtn');await parti(pg);let v=await pg.evaluate(()=>!document.getElementById('cine').hidden);check(v,ch+' outro : ne se lance pas ('+k+')');
    await pg.keyboard.press('Space');await pg.waitForTimeout(300);v=await pg.evaluate(()=>!document.getElementById('cine').hidden&&!document.getElementById('menu').hidden);check(!v,ch+' outro : Espace ne passe pas ('+k+')')}
   const m=await pg.evaluate(()=>!document.getElementById('menu').hidden);check(m,ch+' outro : pas de retour au menu');
   const keys=await pg.evaluate(()=>Object.keys(localStorage).filter(k=>/outro|intro/.test(k)));check(keys.length===1&&keys[0]==='lb-'+ch+'-outro',ch+' outro : drapeau attendu lb-'+ch+'-outro, trouve '+keys);

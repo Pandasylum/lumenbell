@@ -4,7 +4,8 @@ const montre=o=>{carte=o;S.mode='card';LB.card.show(o)},ferme=()=>{carte=null;LB
 function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.bossHp,S.bossMax,LB.hud.marks(seuils(),LB.BOSS_RULES.finalHp));
   LB.hud.set({boss:T.boss(),head:T.eye(),player:LB.tx(CHAPTER.player)});LB.hud.track(S.ph,{trial:!!S.d.trial})}
 /* nouvelle partie : l'intro une fois, puis la phase I */
-function commence(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
+function commence(key,sansIntro){if(!sansIntro&&!DIFFS[key].trial&&!FILM.intro.seen())return LB.fondTexte.vers($('stage'),FILM.intro,()=>premiere(key));premiere(key,sansIntro)}   /* première fois : l'intro est prête depuis la carte des Flèches ; sinon le fond à la lanterne l'attend (LB.fondTexte.vers) */
+function premiere(key,sansIntro){S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
 /* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
 function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va();S.paused=true;LB.fondTexte.annonce(montre,TXT[ph],{prepare:()=>dabord(ph),onGo:va})}
 /* un état neuf, dessiné à blanc : ses calques sont cuits quand le texte s'en va, et rien de la partie ne bouge */
@@ -25,7 +26,7 @@ function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),Stri
   LB.scene.fin();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
   if(n>3)FILM.outro.prepare();
   montre({eye:finie(S.ph),title:T.boss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?annonce(n,true):S.d.trial?bilan():fin()})}
-function fin(){FILM.outro.pret(()=>{ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})})}   /* le film se prépare sous la carte de fin (cartePhase) : elle reste jusqu'à sa première image */
+function fin(){const va=()=>{ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})};LB.fondTexte.vers($('stage'),FILM.outro,va)}   /* si la carte est passée avant que tout soit prêt, le fond à la lanterne prend la suite ; le film se prépare sous la carte de fin (cartePhase) : elle reste jusqu'à sa première image */
 /* fin de l'Épreuve : le tableau de la partie et le record, pas d'outro */
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,

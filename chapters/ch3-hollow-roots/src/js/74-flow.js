@@ -41,12 +41,13 @@ const scene3=(k,passe)=>LB.scene.joue('p'+(S.ph||1)+k,passe,S.d.trial);
 function entree3(){S.mode='intro';S.cineT0=gt;S.paused=false;if(!scene3('in',endIntro))endIntro()}
 function fin3(){S.cleared=true;endKo()}
 /* intro du chapitre (80-cine.js) : jouée une fois (drapeau lb-ch3-intro, écrit à la fin ou au passage), puis seulement par ▶ Intro ; ensuite l'entrée de la phase I */
-function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial)entree3();else if(INTRO3.seen())annonce(1,entree3);else{S.mode='card';INTRO3.play(()=>annonce(1,entree3))}}
+function startRun(key,noIntro){if(!noIntro&&!DIFFS[key].trial&&!INTRO3.seen())return LB.fondTexte.vers($('stage'),INTRO3,()=>lance3(key));lance3(key,noIntro)}   /* première fois : l'intro est prête depuis la carte des Flèches ; sinon le fond à la lanterne l'attend (LB.fondTexte.vers) */
+function lance3(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial)entree3();else if(INTRO3.seen())annonce(1,entree3);else{S.mode='card';INTRO3.play(()=>annonce(1,entree3))}}
 function endIntro(){if(S.mode!=='intro')return;LB.scene.fin();beginPlay()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   /* vraie fin vue : ouvre ▶ Outro */
   LB.scene.fin();LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));clearedCard()}
 /* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
-function annonce(n,suite){if(S.d.trial)return suite();const P=PHT[n];LB.pause.hide();hideMenu();S.mode='card';S.paused=true;showCard({plein:true,eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),prepare:()=>{if(LB.prep.pour()!=='p'+n)phaseQuiVient(n,LB.PREP_T.ms)},onGo:()=>{hideCard();suite()}})}
+function annonce(n,suite){if(S.d.trial)return suite();const P=PHT[n];LB.pause.hide();hideMenu();S.mode='card';S.paused=true;showCard({plein:true,eye:P.eye(),title:P.boss(),desc:P.desc(),go:_('Start','Commencer'),prepare:()=>phaseQuiVient(n,LB.PREP_T.ms,true),onGo:()=>{hideCard();suite()}})}
 function beginPlay(){hideCard();if(S.ph===3)S.sps=[];S.mode='play';S.paused=false;S.g0=gt;S.nextAt=gt+1.2;try{$('ward').focus({preventScroll:true})}catch(e){};hud()}
 function die(){LB.feats.lost(3,S.ph||1,{bossHp:S.bossHp});LB.scene.coupe();S.mode='dead';S.deadT=gt;S.held=false;$('ward').classList.remove('down')}
 function deathCard(){const tr=S.d.trial,o={defaite:true,eye:S.ph===3?_('Defeat · Phase III','Défaite · Phase III'):S.ph===2?_('Defeat · Phase II','Défaite · Phase II'):_('Defeat · Phase I','Défaite · Phase I'),title:PHN().boss(),desc:PHN().dead()+(tr?' '+_('A single death sends you back to Phase I.','Une seule mort te renvoie à la phase I.'):''),
@@ -56,11 +57,13 @@ function deathCard(){const tr=S.d.trial,o={defaite:true,eye:S.ph===3?_('Defeat �
 /* fin de phase : la I mène à la II (comme au C2, « Continuer ») tant que la II est ouverte ; sinon retour au menu */
 /* la phase qui vient se prépare pendant la carte (LB.prep). II : sa première image dessinée à blanc (décor, égarés, chef), loin dans le temps pour que rien de vivant ne s'en souvienne ;
    III : son décor (branche cassée comprise) et le boss ; I : son décor, préparé au menu (96-loop.js) */
-function phaseQuiVient(n,ms){const c=ctxMain,blanc=f=>()=>LB.prep.sans(c,f),t=gt-1e4,
+const PRET_II=[0,6,6.6,6.9,7.1,7.2,8.4,8.5,9.5,10.3,11.1];   /* s de l'entrée de la phase II où quelque chose se cuit : la caméra change d'échelle (tests/froid.js, DETAIL=1) */
+function phaseQuiVient(n,ms,texte){const c=ctxMain,blanc=f=>()=>LB.prep.sans(c,f),t=gt-1e4,
     lieu=e=>blanc(()=>LIEU.dans(e,()=>{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{ph:n,noCortege:true,noSonneur:true,branch:n===3?()=>{}:null})}));   /* le décor dans l'état où la phase le trouve (12-lieu.js) */
-  if(n===2){const N=Object.assign(fresh(S.key,2),{mode:'intro',cineT0:t});LB.prep.lance('p2',[blanc(()=>{const s=S,x=X;S=N;try{EG.amorce(1e9,()=>drawScene(c,t))}finally{S=s;X=x;HZ=0}}),lieu({marq:1,g:LIEU_T.bande,arbre:S.dk==='hard'}),()=>GC3.cuire(2)],ms)}
-  else if(n===1)LB.prep.lance('p1',[blanc(()=>{const s=S,x=X;S=Object.assign({},s,{ph:1});X=c;try{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{})}finally{S=s;X=x}})],ms||LB.PREP_T.menu);
-  else LB.prep.lance('p3',[lieu({deg:1,marq:2,g:1,ar:S.dk==='hard'?6:0,arbre:S.dk==='hard'}),D3.prepare],ms)}
+  const entree=N=>u=>blanc(()=>{const s=S,x=X;S=N;N.cineT0=t-u;try{EG.amorce(1e9,()=>drawScene(c,t))}finally{S=s;X=x;HZ=0}});   /* un instant de la scène d'entrée */
+  if(n===2){const N=Object.assign(fresh(S.key,2),{mode:'intro',cineT0:t});LB.prep.lance('p2',[...(texte?PRET_II:[0]).map(entree(N)),lieu({marq:1,g:LIEU_T.bande,arbre:S.dk==='hard'}),()=>GC3.cuire(2)],ms)}
+  else if(n===1)LB.prep.lance('p1',[blanc(()=>{const s=S,x=X;S=Object.assign({},s,{ph:1});X=c;try{c.setTransform(c.canvas.width/W,0,0,c.canvas.width/W,0,0);decor(c,W,H,t,{})}finally{S=s;X=x}}),...(texte?[egaresPrets]:[])],ms||LB.PREP_T.menu);
+  else LB.prep.lance('p3',[lieu({deg:1,marq:2,g:1,ar:S.dk==='hard'?6:0,arbre:S.dk==='hard'}),D3.prepare,...(texte?[entree(Object.assign(fresh(S.key,3),{mode:'intro',cineT0:t}))(0)]:[])],ms)}
 function clearedCard(){const ph=S.ph||1,next=ph+1<=READY;if(next)phaseQuiVient(ph+1);
   if(S.d.trial){if(next)enterPhase(ph+1);else victory();return}
   showCard(Object.assign({eye:ph===3?_('Phase III cleared','Phase III terminée'):ph===2?_('Phase II cleared','Phase II terminée'):_('Phase I cleared','Phase I terminée'),title:PHN().boss(),desc:PHN().end()},

@@ -237,10 +237,10 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,X=LB.fx,choc=(t,a,d
   c.restore();c.restore()}
  const DV2=350.5;let OM=null;
  /* le Veilleur en ombre : dessiné à part, teinté, un filet de lumière du couchant sur le bord ; seule sa flamme garde sa couleur */
- function ombreMarche(c,x,y,t){const T=c.getTransform(),k=.215,q=Math.min(4,T.a*k*1.5),w=Math.ceil(190*q),h=Math.ceil(190*q);if(!OM)OM=[mk(1,1),mk(1,1)];for(const e of OM)if(e.width!==w||e.height!==h){e.width=w;e.height=h}
+ function ombreMarche(c,x,y,t){const T=c.getTransform(),k=.215,q=Math.min(4,T.a*k*1.5),w=Math.ceil(190*q),h=Math.ceil(190*q);if(!OM)OM=[mk(760,760),mk(760,760)];   /* 760 = 190 × 4, la plus grande finesse : jamais retaillés pendant qu'il marche */
   const [A,B]=OM.map(e=>e.getContext('2d'));A.setTransform(1,0,0,1,0,0);A.clearRect(0,0,w,h);A.setTransform(-q,0,0,q,95*q,172*q);const r=LB.drawWatcher(A,0,0,'walk',t,{id:75,vit:150,glow:0,lit:0});
   const teint=(g,src,col)=>{g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';if(src){g.clearRect(0,0,w,h);g.drawImage(src,0,0)}g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'};
-  teint(B,OM[0],'#f0a88c');teint(A,null,'#1b1030');const X=x-95*k,Y=y-172*k,W_=190*k;c.globalAlpha=.6;c.drawImage(OM[1],X-.2,Y-.16,W_,W_);c.globalAlpha=1;c.drawImage(OM[0],X,Y,W_,W_);
+  teint(B,OM[0],'#f0a88c');teint(A,null,'#1b1030');const X=x-95*k,Y=y-172*k,W_=190*k;c.globalAlpha=.6;c.drawImage(OM[1],0,0,w,h,X-.2,Y-.16,W_,W_);c.globalAlpha=1;c.drawImage(OM[0],0,0,w,h,X,Y,W_,W_);
   const lx=x-r.lx*k,ly=y+r.ly*k;colGlow(c,lx,ly,24,'255,190,100',.6);colGlow(c,lx,ly,7,'255,226,150',.8);c.fillStyle='#fff0c0';c.beginPath();c.ellipse(lx,ly,1.25,1.9,0,0,TAU);c.fill()}
  /* ---- 3 : le Veilleur. Sa flamme baisse, il la ramène contre lui, elle reprend ; le vent se lève, il fait sa ronde ; puis le pont tremble ---- */
  const M3={ramene:.5,reprend:1.35,leve:2.2,vent:2.75,marche:3.2,arrive:5.35,sol:5.75,sol2:6.35},X3=PX-66,
@@ -408,6 +408,6 @@ const CINE=(()=>{
   ];
   /* bande-son : un seul fichier (sounds/musique-intro.mp3, toute la musique et les bruits de la séquence), du début à la fin ou à « Passer » (bandeSon : 64-music.js) */
   const SON=bandeSon('musique-intro');
-  return LB.cine.create({key:'intro',amorce:[[0,0],[0,3],[1,0],[1,5],[2,0],[2,5],[3,0],[3,1.8],[3,2.7],[3,5],[3,8],[4,0],[4,4],[4,6]],debut:2,onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
+  return LB.cine.create({key:'intro',amorce:[[0,0],[0,3],[1,0],[1,5],[2,0],[2,5],[3,0],[3,1.25],[3,1.5],[3,1.55],[3,1.6],[3,1.65],[3,1.7],[3,1.8],[3,2.7],[3,2.9],[3,5],[3,6.85],[3,8],[4,0],[4,4],[4,6]],onStart:()=>SON.start(),onEnd:()=>{SON.stop();DA.libere();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>{DA.plans[i](c,p,t,lt);
     if(st&&st.lien&&i===SC.length-1&&lt>SUITE_T.lien[2]-SUITE_T.copie)SUITE.prend(x=>DA.plans[i](x,p,t,lt))}},s))});
 })();

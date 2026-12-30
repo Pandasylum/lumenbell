@@ -39,6 +39,7 @@ const GROUPES=[
  {nom:'Chapitre VII · le final de l’Umbryn',t:DIF.flatMap(d=>[['ch7-p3-final.js '+d,'ch7'],['ch7-p3-entier.js '+d,'ch7']]).concat([['ch7-fins.js','ch7']])},
  {nom:'Démo gratuite',t:[['demo.js','demo ch1 ch2 hub'],['demo-crazy.js','demo ch1 ch2 hub']]},
  {nom:'Menus',t:[['menu-layout.js',''],['journal.js',''],['sauvegardes.js',''],['bouton-pret.js',''],['phrases-monde.js',''],['menu-title.js',''],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['phases.js '+c,c]),...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['bords.js '+c,c])]},
+ {nom:'Premier lancement',t:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['premier-lancement.js '+c,c])},
  {nom:'Cinématiques',t:[['cine.js','']]},
  {nom:'Annonces et aide',t:[['announce.js --shared','ch1'],['help.js','']]},
  {nom:'Son et clavier',t:[['audio.js',''],['voix-veilleuse.js',''],['pause-son.js',''],['keys.js','ch1 ch2'],['manette.js',''],['access.js',''],['access-static.js',''],['cadence.js',''],['scene-musique.js','ch4'],...['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map(c=>['touches.js '+c,c]),['squelette.js sons','']]},
@@ -63,7 +64,7 @@ const GROUPES=[
  {nom:'Contres et fins (manuel)',manuel:'contres',t:[...['ch1','ch2','ch3','ch4','ch5','ch6'].flatMap(c=>DIF.map(d=>[`contres.js ${c} ${d}`,'contres'])),...DIF.flatMap(d=>['1 2 3 4','5 6 7 fins'].map(p=>[`contres.js ch7 ${d} ${p}`,'contres']))]}
 ];
 /* Fichiers de tests/ qui ne sont pas des tests de la CI : aides communes et outils lancés à la main. */
-const AIDES=['launch.js','leger.js','lis.js','horloge.js','ch6-robot.js','ch7-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js'];
+const AIDES=['launch.js','leger.js','lis.js','horloge.js','ch6-robot.js','ch7-robot.js','succes.js','lockscroll.js','ch2-lib.js','boss-diff-static.js','plan.js','squelette-page.js','froid.js'];
 const OUTILS={'da-static.js':'job « site » de tests.yml, sans navigateur','pieces.js':'job « site » et visuel.yml, sans navigateur','ch1-bot.js':'bot de réglage, long','visual-shots.js':'captures','draw-cost.js':'mesure du dessin','mem-probe.js':'mesure de la mémoire',
  'soak-probe.js':'mesure longue durée','mem-ab.js':'comparaison de rendu avant et après','da3-compare.js':'comparaison du décor du Phare'};
 
@@ -91,7 +92,7 @@ const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):g.touche&&C.
 /* Lots de la CI : un test seul n'occupe que la moitié des cœurs d'une machine (il attend surtout des minuteries), il en passe donc FRONT à la fois ; ceux qui mesurent le temps
    ou qui sont capricieux (SEUL) passent d'abord, un par un. 18 machines : GitHub en donne 20 à la fois, les deux restantes pour les autres travaux (planches, résultat).
    Chaque test, du plus long au plus court, va à la machine la moins chargée ; durees.json vient de la CI, donc avec deux tests de front. */
-const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js'];
+const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js','premier-lancement.js'];
 const durees=()=>{try{return require('./durees.json')}catch(e){return{}}};
 const seul=c=>SEUL.includes(fichierDe(c));
 /* SAUF : les tests repris verts de la CI d'avant (--herite) */

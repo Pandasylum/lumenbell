@@ -13,7 +13,7 @@
 //     multiplicateurs m / rm, drapeaux trial/heal ; Epreuve : PV rendus en entier entre les phases, chute = phase I a 4 PV ; Normal : PV pleins.
 // Usage : node trial.js [menu|ch2] ; sans argument : tout. La CI lance « menu » (tests-commun) et « ch2 » (tests-ch2-1), jamais deux fois la meme verification.
 // Sortie attendue : errs []
-const fs=require('fs'),path=require('path'),os=require('os');const launch=require('./launch');
+const fs=require('fs'),path=require('path'),os=require('os');const launch=require('./launch'),{parti}=require('./lis');
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html'),ch3:path.resolve(__dirname,'../site/ch3/index.html')};
 const NAME={ch1:{en:'Trial by Fire',fr:'Épreuve du feu'},ch2:{en:'Trial by Water',fr:"Épreuve de l'eau"},ch3:{en:'Trial by Earth',fr:'Épreuve de la terre'}};
 const SUB={en:['Easy','Breathe','Normal','Fair and square','Hard','No mercy','Ultimate challenge'],fr:['Facile','Respire','Normal','À la loyale','Difficile','Sans pitié','Défi ultime']};
@@ -45,7 +45,7 @@ for(const ch of ['ch1','ch2','ch3'])for(const lang of ['fr','en']){
  const r=await pg.evaluate(()=>({track:getComputedStyle(document.getElementById('phases')).display,help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on,dis:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').dis,
   label:false,key:localStorage.getItem('lb-help')}));
  check(r.track==='none'&&!r.help&&r.dis&&!r.label&&r.key==='1',tag+': Epreuve (frise, aide) '+JSON.stringify(r));
- await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await pg.waitForTimeout(300);
+ await pg.evaluate(()=>document.getElementById('menuBtn').click());await pg.waitForTimeout(200);await pg.click('#mphM [data-diff=normal]');await pg.click('#mphP [data-ph="1"]');await parti(pg);
  const n=await pg.evaluate(()=>({track:getComputedStyle(document.getElementById('phases')).display,help:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').on,dis:((id)=>{const g=document.getElementById('mGear');g.click();const q=s=>document.querySelector('#lbSet [data-id='+id+'] '+s),b=q('button[aria-pressed=true]'),d=q('button').disabled;g.click();return{on:!!b&&b.dataset.v==='true',dis:d}})('help').dis}));
  check(n.track!=='none'&&n.help&&!n.dis,tag+': retour en Normal (frise, aide memorisee) '+JSON.stringify(n));
  console.log(tag,JSON.stringify({difficultes:m.join(' / '),note:t.lines.length+' lignes',epreuve:r,normal:n}));

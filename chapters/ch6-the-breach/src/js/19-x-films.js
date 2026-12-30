@@ -88,7 +88,7 @@ let TP=null,
  TR=null;
 const souple=(c,L,n,X,Y,W)=>{if(TR)L=TR(L);const [ox,oy,w,h]=L._b,H=L.height/n,M=LB.plein.m(c);n=n|0;let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9;for(let i=0;i<=n;i++){const y=oy+h*i/n,s=W?W(y):1,q=Y(y),a=X(y)+ox*s,b=a+w*s;y0=Math.min(y0,q);y1=Math.max(y1,q);x0=Math.min(x0,a);x1=Math.max(x1,b)}
   let gx=1e9,gy=1e9,dx=-1e9,dy=-1e9;for(const [a,b] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){const u=M.a*a+M.c*b+M.e,v=M.b*a+M.d*b+M.f;gx=Math.min(gx,u);dx=Math.max(dx,u);gy=Math.min(gy,v);dy=Math.max(dy,v)}gx=Math.max(0,Math.floor(gx)-2);gy=Math.max(0,Math.floor(gy)-2);dx=Math.min(LB.plein.w(c),Math.ceil(dx)+2);dy=Math.min(c.canvas.height,Math.ceil(dy)+2);const tw=dx-gx,th=dy-gy;if(tw<1||th<1)return;
-  TP=TP||document.createElement('canvas');if(TP.width<tw)TP.width=tw;if(TP.height<th)TP.height=th;const q=TP.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,tw,th);q.globalCompositeOperation='lighter';
+  TP=TP||document.createElement('canvas');if(TP.width<tw)TP.width=Math.ceil(tw/256)*256;if(TP.height<th)TP.height=Math.ceil(th/256)*256;const q=TP.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,tw,th);q.globalCompositeOperation='lighter';
   for(let i=0;i<n;i++){const y=oy+h*i/n,z=y+h/n,a=Y(y),b=Y(z),s=W?W((y+z)/2):1;if(b-a<.02)continue;const k=(X(z)-X(y))/(b-a);q.setTransform(M.a,M.b,M.c,M.d,M.e-gx,M.f-gy);q.transform(1,0,k,1,X(y)-k*a,0);q.drawImage(L,0,H*i,L.width,H,ox*s,a,w*s,b-a)}
   c.save();LB.plein.raw(c);c.drawImage(TP,0,0,tw,th,gx,gy,tw,th);c.restore()};
 const BB=[[2,-9,1.35,46,4.4,.3,.3],[-3,-7,1.5,58,4.8,.42,1.2],[-8,-5,1.62,66,5,.56,2.3],[-13,-6,1.75,56,4.4,.7,3.1],[-16,-9,1.95,40,3.4,.86,4]],
@@ -497,7 +497,7 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},
   ruine:{*faire(){yield*mur_();yield;P6.init({ruine:1})},rend(){rendL(P6.Q,'ruine')}},
   doyen:{*faire(){VH.init();yield;DY.init()},rend(){}},
   loin0:calque('l0',c=>loin(c,0)),loin2:calque('l2',c=>loin(c,2)),loin3:calque('l3',c=>loin(c,3)),loin4:calque('l4',c=>loin(c,4)),loin4b:{faire(){L_.l4b=plein(PS.loinCasse);rendL(L_,'l4');LA_.delete('loin4')},rend(){rendL(L_,'l4b')}},dalle:{faire(){L_.dal=dalle20()},rend(){rendL(L_,'dal')}},
-  village:calque('av',c=>loinAv(c,0)),village2:calque('av2',c=>loinAv(c,1)),
+  village:calque('av',c=>{loinAv(c,0);VIL_.village=[[...MA],[...CHM]]}),village2:calque('av2',c=>{loinAv(c,1);VIL_.village2=[[...MA],[...CHM]]}),
   rue0:calque('r0',c=>ruelle(c,0)),rue1:calque('r1',c=>ruelle(c,1)),rue2:calque('r2',c=>ruelle(c,2)),maisons:{*faire(){yield*R6.init()},rend(){R6.rend()}},
   statue:{faire(){L_.st=statue();CEL.st=cellules(L_.st,[420,240,790,482],20,3,(x,y)=>1-(y-250)/215,[600-180,GY-200])},rend(){rendL(L_,'st');delete CEL.st}},
   cloche:calque('cb',c=>cloche7(c)),nues1:calque('m1',c=>nappe(c,346,16,3,4)),nues2:calque('m2',c=>nappe(c,392,24,5,3)),nues3:calque('m3',c=>nappe(c,434,34,9,3)),
@@ -523,7 +523,8 @@ const PREPARE=function*(n){LB.mem.use('films6');for(const k of BESOIN[n]){if(LA_
  LIBERE=()=>{for(const k of [...LA_])rend_(k);for(const k in D6.F)rendL(D6.F,k);M6.LC.forEach(zero_);M6.LC.length=0;fondRend();for(const o of [US,LIEUX])for(const k in o)delete o[k];PLAN_=-1};
 let PLAN_=-1;
 LB.mem.set('films6',{uses:['intro','outro'],free:LIBERE});
-const pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;const V=new Set(BESOIN[n]);for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n},
+/* ordre(L) : les plans du film dans l'ordre, tous préparés avant lui ; un plan ne rend alors que ce qui ne servira plus */let ORDRE_=null;const VIL_={};const ordre_=L=>{ORDRE_=L},
+ pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;if(LB.prep.actif()){for(const _ of PREPARE(n));return}const i=ORDRE_?ORDRE_.indexOf(n):-1,V=new Set((i<0?[n]:ORDRE_.slice(i)).flatMap(k=>BESOIN[k]));for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n;/* les fenêtres et les cheminées de ce village-ci : les deux sont cuits d'avance */const v=BESOIN[n].find(k=>VIL_[k]);if(v)[MA,CHM].forEach((L,i)=>{L.length=0;L.push(...VIL_[v][i])})},
  DESSINE=(c,n,t,d)=>{pret_(n);c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)},
  SUIVRE=(c,t)=>{pret_(23);const M=c.getTransform(),q=Math.pow(.5+.5*Math.sin(t*1.7),3);cam(c,lp(1.06,1,ez(cl(t/8))),480,270);met(c,L_.cb);LB.da.glow(c,480,470,210+90*q,'245,245,255',.24+.34*q);for(const [y,h,a,v,s] of [[452,40,.3,9,5],[492,50,.4,-13,9],[528,46,.45,17,13]])D6.brume(c,y,h,a,t*v,'214,214,236',s);
   const r=rn(91);for(let i=0;i<44;i++){const u=(r()+t*(.015+.03*r()))%1,x=-170+r()*1300+Math.sin(t*.6+i)*16,y=560-u*560,z=(.7+r()*1.8)*Math.sin(Math.PI*u);c.fillStyle=`rgba(244,244,255,${.75*Math.sin(Math.PI*u)})`;c.beginPath();c.arc(x,y,Math.max(.1,z),0,7);c.fill()}c.setTransform(M)};
@@ -532,4 +533,4 @@ const MIENS=[{},{}],
  MENU6={leve:44,bandes:[0,.3,.55,.8,1],cuit(){D6.haut(600);D6.finesse(LB.coarse?1.2:0);try{chez(()=>{D6.init(2);P6.init({base:1,l2:1});const F=D6.F;rendL(F,'r0','rT');serre(F,'rI','rA','rB','r2','r3','rp','s1')})}finally{D6.haut(540);D6.finesse()}},rend(){fondRend(FM);for(const o of MIENS)for(const k in o)rendL(o,k)},
   calques:()=>[...MIENS,L_,D6.F,P6.Q,PS.Q].flatMap(o=>Object.entries(o)).map(([k,v])=>[k,v&&v.L||v]).filter(([,v])=>v&&v.getContext),
   peint(c,t,vide){c.save();P6.cam(c,1,480,270+MENU6.leve,1);chez(()=>{fond_(c,t,c=>P6.rempart(c,t,{arriere:1}),FM,MENU6.bandes);vide();P6.rempart(c,t,{lev:0,avant:1})});c.restore()},bokeh:P6.bokeh};
-return{prepare:PREPARE,draw:DESSINE,suivre:SUIVRE,menu:MENU6}})();
+return{ordre:ordre_,prepare:PREPARE,draw:DESSINE,suivre:SUIVRE,menu:MENU6}})();

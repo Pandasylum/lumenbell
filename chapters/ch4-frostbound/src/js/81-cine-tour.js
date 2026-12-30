@@ -1,6 +1,6 @@
 /* ---------- CI : ce que les films partagent (planche docs/planches/c4-cines-da.html) ----------
-   Pièces : piece(nom, recette, plans) ; Q.nom cuit la pièce à son premier usage. plan(p) garde les pièces du plan p, rend les autres et cuit celles qui manquent :
-   un film n'a jamais en mémoire que le plan montré (LB.mem, ensemble « cine »). prepare(p) en cuit une seule et rend vrai tant qu'il en reste.
+   Pièces : piece(nom, recette, plans) ; Q.nom cuit la pièce à son premier usage. plan(p) rend les pièces dont le film n'a plus besoin et cuit celles qui manquent au plan p.
+   tout(L) : avant le film, sous un écran calme, les pièces de tous ses plans, une par yield (LB.prep) : rien ne se cuit pendant qu'il joue (docs/decisions/2026-12-30-premier-lancement.md). prepare(p) en cuit une seule et rend vrai tant qu'il en reste.
    E : les pièces des films sont composées une fois pour toutes sur 1300 unités (960 et deux ailes de 170), quel que soit l'écran ; celles de la terrasse gardent la largeur de l'écran (K4.E).
    Finesse : kM(m, z), jamais plus que l'image du film ne montre (LB.CINE_T.kCoarse sur téléphone), z étant l'agrandissement du plan. */
 const CI=(()=>{
@@ -23,7 +23,8 @@ LB.mem.set('cine',{uses:['intro','outro'],free(){Object.keys(C).forEach(rend)}})
 const piece=(nom,f,plans)=>{REC[nom]={f,plans};Object.defineProperty(Q,nom,{get(){LB.mem.use('cine');return C[nom]||(C[nom]=f())}})};
 const prepare=p=>{for(const k in REC)if(!C[k]&&REC[k].plans.includes(p)){void Q[k];return true}return false};
 /* la salle des archives et le Scribe viennent de la phase III (P3.SALLE) : gardés le temps des plans qui les montrent */
-const plan=p=>{for(const k in C)if(!REC[k].plans.includes(p))rend(k);while(prepare(p));if(p==='i2'||p==='o1')while(P3.SALLE.prepare(p==='o1'));else P3.SALLE.vide()};
+const plan=p=>{for(const k in C)if(!REC[k].plans.some(q=>q[0]===p[0]&&q>=p))rend(k);while(prepare(p));if(p==='i2'||p==='o1')while(P3.SALLE.prepare(p==='o1'));else if(p!=='i1')P3.SALLE.vide()};
+const tout=function*(L){for(const p of L){while(prepare(p))yield;if(p==='i2'||p==='o1')while(P3.SALLE.prepare(p==='o1'))yield}};
 /* une ouverture creusée dans un fût : claveaux en relief, épaisseur du mur vue du côté qui prend la lune, le noir au fond, l'appui et sa neige. x, y pied, w demi-largeur, h hauteur, ep épaisseur ; dedans(c, B) peint le fond */
 function ouvre4(c,x,y,w,h,ep,q,dedans){const {arc,creux,chemin,css,ramp}=LB.vol,p=(X,Y,Z)=>{const v=y-Y;return[x+X*(1-Z/160)+Z*.42,v+(-60-v)*Z/300]},e=w*.42+1,A=arc(0,0,w,h,6),E=arc(0,-.6,w+e,h+e*1.25+.6,6),r=rn(x*7+h*3|0),n=A.length,K=(a,b,u)=>[lp(a[0],b[0],u),lp(a[1],b[1],u)];
   poly(c,E.map(([X,Y])=>p(X-1.3,Y-1.2,0)),'rgba(3,9,30,.5)');poly(c,E.map(q=>p(...q,0)),T('pierre',.04));
@@ -193,4 +194,4 @@ const fanal=(flamme)=>LB.cacheLayer(96,150,c=>{c.translate(48,34);const f=v=>T('
   for(const [P,v] of [[[[-24,24],[-14,24],[-20,60],[-23,58]],.72],[[[8,24],[24,24],[21,52],[12,40]],.92],[[[12,60],[21,58],[20,84],[8,84]],.78],[[[-20,66],[-10,58],[-8,84],[-21,84]],.5]])poly(c,P,T('glace',v,.62));brise(c,[[-24,40],[-12,52],[-18,70],[-6,84]],T('glace',1,.75),1.1);brise(c,[[24,30],[12,46],[18,62],[8,82]],T('glace',1,.85),1.1);
   for(const [a,b] of [[-27,-23],[0,0],[27,23]]){brise(c,[[a,20],[b,88]],f(.12),4.4);brise(c,[[a+1.4,20],[b+1.4,88]],f(a<0?.5:.86),1.1)}poly(c,[[-30,88],[30,88],[25,99],[-25,99]],f(.2));poly(c,[[4,88],[30,88],[25,99],[4,99]],f(.5));c.fillStyle=f(.9);c.fillRect(-30,87,60,1.8);neige(c,-28,28,13,8,5,1);glacons(c,-26,26,99,15,7,6);glacons(c,-31,31,20,17,9,7)},{jet:true,k:kM(1.6)});
 piece('fmort',()=>fanal(0),['o1']);
-return{lampe4,cadre,rafale,coupe,bosse4,fanal,E,Q,piece,prepare,plan,kM,sg,PT,EN,ecrit,dehors,vig4,VG,planTour,pontVers,B4,FX,D}})();
+return{lampe4,cadre,rafale,coupe,bosse4,fanal,E,Q,piece,prepare,plan,tout,kM,sg,PT,EN,ecrit,dehors,vig4,VG,planTour,pontVers,B4,FX,D}})();

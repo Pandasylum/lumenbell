@@ -4,7 +4,8 @@
    Temps : la table T de la scène. Pièces reprises : LB.laiton et LB.signe (le sceau), LB.drawWatcher (le Veilleur brodé). Aucun Math.random. */
 LB.carte=(()=>{
 const MAX=7;   /* six tours dans l'image ; la septième, au centre, prêtée par le Hub */
-const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e};
+/* toutes les toiles d'une ouverture, rendues à la fermeture : la mémoire n'attend pas le ramassage du navigateur (une soixantaine de Mo) */
+let TOILES=[];const toileDe=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;TOILES.push(e);return e};
 const FONDU=500;   /* ms : au Hub, la carte se referme en douceur */
 let cur=null,CSS=null;
 /* le sceau de laiton : disque, jante et signe des Veilleurs, pièces communes */
@@ -70,7 +71,7 @@ function ouvre(o){
   o.attend(()=>{pret=true;clearTimeout(id);if(lan)lan.pleine();setTimeout(()=>fin(),voulu||!sc?0:Math.max(0,(o.revu?.25:sc.tient)*1000-performance.now()+t0))},k=>{if(lan&&!pret)lan.avance(k)})},
   fin=vu=>{if(mort||part)return;if(vu===false)pret=true;if(!pret){voulu=true;if(sc)sc.fige();return}const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   /* vu : false seulement si carte.js manque */
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   /* vu : false seulement si carte.js manque */
- const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
+ const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;for(const e of TOILES)LB.mem.zero(e);TOILES=[];box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
  if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};

@@ -10,5 +10,5 @@ GS.apres=(c,u,R,q,a)=>{const I=R&&R.I;if(I)F.fo=ecr(q,I.foyer||I.dos||I.coeur);F
 /* la poussière de chaque sol */const SOLP=['brune','pierre','mousse','pierre','suie','suie'];
 const FIN={/* sa matière crève la plaie */deborde:(c,fo,u,ton,R,sd)=>{if(u>0&&u<1.4)F6.ton(ton,()=>F6.boom(c,fo,u,R,sd,{dur:.7}))},
  /* un genou, une patte, tout son poids : la poussière, et pour le plus lourd les vraies dalles */pas:(c,x,u,z,sd)=>{if(u<=0||u>2.4)return;LB.matiere.poussiere(c,x,ZG+4,u,240*z,56*z,sd,{n:SOLP[SALLE]});if(z>1.3){for(const d of [-1,1])LB.matiere.poussiere(c,x+d*(110+190*(1-Math.exp(-u*2.6))),ZG+5,u-.03,230,84,sd+2+d,{n:SOLP[SALLE],dur:1.8,dense:1,vx:d*60});SA[SALLE].frappe(c,[x-90,ZG+24],u,1);SA[SALLE].frappe(c,[x+90,ZG+20],u-.05,1)}},
- plaie:(c,x,u,sd)=>{if(u>0)SA[SALLE].blessure(c,x,ZG+6,u,140,sd,IMPACT[SALLE].G)},
+ plaie:(c,x,u,sd)=>{if(u>-1)SA[SALLE].blessure(c,x,ZG+6,u,140,sd,IMPACT[SALLE].G);},
  /* le souffle de sa chute sur le fantôme */vent:t=>u=>{const v=u-t-.05;if(v<0||v>1.6)return{};const f=sm(w(v,0,.12))*Math.exp(-v*2.2);return{souffle:1.1*f,add:{l:-.09*f,n:-.12*f,dx:-5*f}}}};

@@ -7,7 +7,7 @@
 //  3. Entree, focus hors du menu : lance Normal (intro ou carte) ;
 //  4. Chapitre II : plus de code mort du menu (renderMenu, canvas #mc).
 // Captures dans tests/shots/ (lum_<chapitre>_<taille>.png). Sortie attendue : errs []
-const fs=require('fs'),path=require('path');const launch=require('./launch');
+const fs=require('fs'),path=require('path');const launch=require('./launch'),{parti}=require('./lis');
 const F={ch1:path.resolve(__dirname,'../site/ch1/index.html'),ch2:path.resolve(__dirname,'../site/ch2/index.html')};
 const COL={ch1:'rgb(255, 122, 43)',ch2:'rgb(79, 224, 204)'},CHAP={ch1:['Chapter I · Ember Bridge','Chapitre I · Ember Bridge'],ch2:['Chapter II · Silent Bells','Chapitre II · Silent Bells']};
 const errs=[],check=(c,m)=>{if(!c)errs.push(m)};
@@ -36,7 +36,7 @@ for(const ch of ['ch1','ch2'])for(const [nm,w,h,lang] of [['desk',1100,760,'en']
  await pg.screenshot({path:__dirname+'/shots/lum_'+ch+'_'+nm+'.png'});
  // Entree, focus hors du menu : Normal, puis la phase ouverte la plus avancee (menu des phases)
  await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');check(await pg.evaluate(()=>!document.getElementById('mphP').hidden),tag+': Entree n\'ouvre pas le menu des phases');
- await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.waitForTimeout(500);
+ await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await parti(pg);
  const s=await pg.evaluate(()=>({cine:!!document.getElementById('cine')&&!document.getElementById('cine').hidden,card:!document.getElementById('ov').hidden}));
  check(s.cine||s.card,tag+': Entree au menu ne lance pas Normal '+JSON.stringify(s));
  console.log(tag.padEnd(10),JSON.stringify({chap:r.chap,size:sizes[tag],lumen:r.lumen,entree:s}));

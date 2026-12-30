@@ -54,7 +54,7 @@ let DER=null;const apres=(c,u,R,q,a)=>{const I=R&&R.I;if(I)DER={fo:ecr(q,I.foyer
  const vo=B.filter(b=>b[3]<.45),or=B.filter(b=>b[3]>=.45);if(vo.length)M.masse(c,V,vo,.74,.5);if(or.length)M.masse(c,'feu',or,.76,.5);if(P.length)M.grains(c,V,P,.8,.95);if(Q.length)M.grains(c,'feu',Q,.72,.95);
  const kl=sm(w(u,D0+1,D0+1.6))*(1-sm(w(u,D0+2.2,D0+2.9)));if(kl>.02){c.save();c.globalCompositeOperation='screen';LB.da.glow(c,lx,ly,130,'255,206,120',.6*kl);c.restore()}};
 /* les dalles cèdent sous lui ; la salle s'éclaire quand ses lueurs s'en vont */
-const avant=(c,u,q)=>{const f=u-TF.cede;if(f>0)S6.blessure(c,q.gx+20,ZG+6,f,160,23,'186,110,255');const v=u-TF.part-.35;if(v>0)VI.choc(c,[q.gx-30,ZG-90],v*.6,1)};
+const avant=(c,u,q)=>{const f=u-TF.cede;if(f>-1)S6.blessure(c,q.gx+20,ZG+6,f,160,23,'186,110,255');const v=u-TF.part-.35;if(v>0)VI.choc(c,[q.gx-30,ZG-90],v*.6,1)};
 const vent=u=>{const v=u-TF.cede-.05;if(v<0||v>1.6)return{};const f=sm(w(v,0,.12))*Math.exp(-v*2.2);return{souffle:1.2*f,add:{l:-.09*f,n:-.12*f,dx:-5*f}}};
 const secousse=u=>[[1.08,4],[TF.cede,13],[TF.cede+.3,5]].reduce((n,[t,f])=>u>=t&&u<t+.8?n+f*Math.exp(-(u-t)*6.5)*Math.sin((u-t)*58):n,0);
 /* le fantôme s'écarte dès le premier souffle et revient quand il ne reste rien */Object.assign(GS.EC,{t0:1.2,p:46,d:.27,fin:7});GS.DL=4.5;

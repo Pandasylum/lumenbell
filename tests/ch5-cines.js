@@ -8,7 +8,7 @@ const A=process.argv.slice(2),k=A.indexOf('--images'),OU=k<0?null:A.splice(k,2)[
   await Promise.all(F.map(async nom=>{const ctx=await b.newContext({viewport:{width:915,height:412},hasTouch:true,isMobile:true});await horloge(ctx,30);
     await ctx.addInitScript(()=>{window.__lbTest={};localStorage.setItem('lb-ch5-end','1');localStorage.setItem('lb-lang','fr')});
     const pg=await ctx.newPage();pg.on('pageerror',e=>{const m=nom+' : '+e.message;if(!errs.includes(m))errs.push(m)});await pg.goto('file://'+path.resolve(__dirname,'../site/ch5/index.html'));await pg.evaluate(()=>window.__avance(300));
-    const r=await pg.evaluate(async([nom,img,DU])=>{const LB=window.__lbTest.chap.LB,B=document.getElementById(nom+'Btn');if(!B||B.hidden)return{absent:1};B.click();
+    const r=await pg.evaluate(async([nom,img,DU])=>{const LB=window.__lbTest.chap.LB,B=document.getElementById(nom+'Btn');if(!B||B.hidden)return{absent:1};B.click();/* pas encore prêt : la lanterne attend, le film part ensuite */for(let k=0;k<900&&!LB.cine.active();k++)await window.__avance(34);
       const cv=document.getElementById('cineC'),cap=document.getElementById('cineCap'),P=[];let i=0,debut=0,vu=0,t=0;
       while(LB.cine.active()&&t<90){while(i<DU.length-1&&t>debut+DU[i]){debut+=DU[i++];vu=0}
         if(!vu&&t>debut+DU[i]*.55){vu=1;const k=document.createElement('canvas');k.width=64;k.height=30;const c=k.getContext('2d');c.drawImage(cv,0,0,64,30);const D=c.getImageData(0,0,64,30).data;let s=0,s2=0,n=0;for(let q=0;q<D.length;q+=4){const l=(D[q]+D[q+1]+D[q+2])/3;s+=l;s2+=l*l;n++}

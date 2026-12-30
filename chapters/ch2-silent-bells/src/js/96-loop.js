@@ -15,7 +15,7 @@ function loop(now){
 LB.menu.mount(CHAPTER,{
   onChoix:n=>{if(n<2)LB.prep.arrete();else phaseQuiVient(ORDER[n-1],LB.PREP_T.choix)},onDiff:(dk,n)=>{ensureAudio();LB.help.use(DIFFS[dk],dk);if(n>1)startAt(dk,n);else startRun(dk)},
   onResume:()=>{hideMenu();MUSIC.stop();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},
-  onIntro:()=>{ensureAudio();replayPrologue()},onOutro:()=>{ensureAudio();replayEpilogue()},onLang:()=>applyLang(),
+  onIntro:()=>{ensureAudio();LB.fondTexte.vers($('stage'),PRO,replayPrologue)},onOutro:()=>{ensureAudio();LB.fondTexte.vers($('stage'),EPI,replayEpilogue)},onLang:()=>applyLang(),
   onStart:()=>{if(!$('menu').hidden&&MUSIC.cur!==4)setTheme(4)},onSet:syncAudio});
 LB.menu.show(false);try{document.querySelector('#menu [data-diff=normal]').focus({preventScroll:true})}catch(e){}
 S.d=DIFFS.normal;S.phase=2;applyLang();LB.loop.add(loop);

@@ -9,8 +9,8 @@ const CDA=(()=>{const {TAU,cl,lp,rn,lg,rect,B,P,poly,line,ton,spr,puff,still}=DK
   /* pièces des boss : l'Ancien à terre, l'ombre du Sans-nom (préparées au premier usage) */
   let PI=null;const X=()=>PI||(PI=pieces());
   /* calque : d = {b:[x0,y0,x1,y1] ou absent (plein cadre), z zoom le plus fort, k finesse, f dessin} */
-  function cuit(nom,i,id){const key=nom+i+id,e0=LY.get(key);if(e0)return e0;const d=PLANS[nom][i].L[id],m=M(),b=d.b?d.b:[-m,d.y0==null?-70:d.y0,W+m,d.y1||H+30],k=Math.min(2.6,K*(d.z||1.14)*(d.k||1)),e=document.createElement('canvas');
-    e.width=Math.max(2,Math.ceil((b[2]-b[0])*k));e.height=Math.max(2,Math.ceil((b[3]-b[1])*k));const q=e.getContext('2d');q.scale(k,k);q.translate(-b[0],-b[1]);q.lineJoin='round';q.lineCap='round';d.f(q,m,id2=>cuit(nom,i,id2));const o={e,x:b[0],y:b[1],w:e.width/k,h:e.height/k,d:d.dep==null?1:d.dep};LY.set(key,o);return o}
+  function cuit(nom,i,id){const key=nom+i+id,e0=LY.get(key);if(e0)return e0;LB.prep.point();const d=PLANS[nom][i].L[id],m=M(),b=d.b?d.b:[-m,d.y0==null?-70:d.y0,W+m,d.y1||H+30],k=Math.min(2.6,K*(d.z||1.14)*(d.k||1)),e=document.createElement('canvas');
+    e.width=Math.max(2,Math.ceil((b[2]-b[0])*k));e.height=Math.max(2,Math.ceil((b[3]-b[1])*k));const q=e.getContext('2d');q.scale(k,k);q.translate(-b[0],-b[1]);q.lineJoin='round';q.lineCap='round';d.f(q,m,id2=>cuit(nom,i,id2));const o={e,x:b[0],y:b[1],w:e.width/k,h:e.height/k,d:d.dep==null?1:d.dep};LY.set(key,o);LB.prep.peint(e);return o}
   const vide=garde=>{for(const [k,o] of LY)if(!garde||!garde.some(g=>k.startsWith(g))){o.e.width=o.e.height=0;LY.delete(k)}};
   /* un plan : cam pose la caméra pour une profondeur, L pose un calque ; prep (facultatif) est joué une fois à la coupe */
   function plan(nom,i,t,c){const D=PLANS[nom][i],C=D.cam(t),G={c,t,tm:still()?0:t,m:M(),seg,eio,
@@ -18,11 +18,11 @@ const CDA=(()=>{const {TAU,cl,lp,rn,lg,rect,B,P,poly,line,ton,spr,puff,still}=DK
       L(id,a,dx,dy){const o=cuit(nom,i,id);c.save();const z=1+(C[2]-1)*o.d;c.translate(480,270);c.scale(z,z);c.translate(-(480+(C[0]-480)*o.d)+(dx||0),-(270+(C[1]-270)*o.d)+(dy||0));if(a!=null)c.globalAlpha*=a;c.drawImage(o.e,o.x,o.y,o.w,o.h);c.restore()}};D.f(c,t,G)}
   function cine(nom,i,t){const c=ctx;i=Math.max(0,Math.min(4,i|0));t=Math.max(0,Number.isFinite(t)?t:0);   /* t < 0 au rejeu : plan 1 */
     const tr=c.getTransform();K=Math.max(1,Math.min(2,Math.round(tr.a*100)/100));
-    const id=nom+i;if(id!==cour){cour=id;vide([id,nom+(i+1)]);const p=PLANS[nom][i].prep;if(p)p()}
+    const id=nom+i,blanc=LB.prep.actif();/* dessiné à blanc avant le film (LB.prep) : rien n'est rendu ; ensuite chaque plan passé rend les siens */if(blanc?t<.01:id!==cour){if(!blanc){cour=id;vide([0,1,2,3,4].slice(i).map(j=>nom+j))}const p=PLANS[nom][i].prep;if(p)p()}
     c.save();rect(c,-M(),-20,W+2*M(),H+40,'#02060a');plan(nom,i,t,c);
     {const e=spr('vigC',240,136,q=>{const g=q.createRadialGradient(124,62,58,120,70,160);g.addColorStop(0,'rgba(2,6,14,0)');g.addColorStop(1,'rgba(2,6,14,.62)');q.fillStyle=g;q.fillRect(0,0,240,136)},1);const w=LB.cine.wing();c.drawImage(e,-w-12,-12,W+2*w+24,H+24)}c.restore();
-    /* le plan suivant se prépare : un calque toutes les 9 images */
-    const N=PLANS[nom][i+1];if(N&&t>.9&&++tic%9===0)for(const k in N.L)if(!LY.has(nom+(i+1)+k)){cuit(nom,i+1,k);break}}
+    /* ce qui manque au plan suivant, si le film n'a pas pu être préparé : un calque toutes les 9 images */
+    const N=PLANS[nom][i+1];if(N&&!blanc&&t>.9&&++tic%9===0)for(const k in N.L)if(!LY.has(nom+(i+1)+k)){cuit(nom,i+1,k);break}}
   /* ---- pièces partagées ---- */
   const NUIT=[[0,'#071328'],[.34,'#0d2f48'],[.68,'#1c6070'],[.88,'#58ab9f'],[1,'#a9dcc6']],LIS='214,255,240';
   function etoiles(c,m,n,ymax,seed,evite){const r=rn(seed);for(let i=0;i<n*(W+2*m)/W;i++){const x=-m+r()*(W+2*m),y=-40+r()*r()*(ymax+40);if(evite&&Math.hypot(x-evite[0],y-evite[1])<evite[2]+6)continue;c.fillStyle='rgba(226,250,255,'+(.14+r()*.62)+')';const s=r()<.9?1.1:2;c.fillRect(x,y,s,s)}}
