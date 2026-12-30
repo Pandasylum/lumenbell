@@ -20,7 +20,7 @@ js=js[:i]+"async function pret(){C7M.HALL.prepare();for(const n in IM)if(n.start
 i=js.index("charge4=()=>Promise.all(");k=js.index("toile(m.width,m.height,1,c=>{",i);j=js.index("}):m;r()",k)
 js=js[:i]+"nuit6=(m,k)=>"+js[k:j]+"})"+js[js.index(";",js.index("m.src=PIECES[k]",j)):]
 i=js.index("const PL=(window.FILM7");js=js[:i]+js[js.index("\n",i):]
-i=js.index("return{loc:s=>eval(s),plans:PL,prepare,oublie,bati,CA,CLE,pret,get B(){return B}}})();");js=js[:i]+"return{films:FILMS,fins,bati,pret,prepare,oublie}})();\nconst APPELS=()=>[I7.films,I7.fins,I7.bati,I7.pret,I7.prepare,I7.oublie];\n"
+i=js.index("return{loc:s=>eval(s),plans:PL,prepare,oublie,bati,CA,CLE,pret,get B(){return B}}})();");js=js[:i]+"return{films:FILMS,fins,batiP,pret,prepare,oublie}})();\nconst APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];\n"
 js=js.replace("const loc=s=>eval(s);","").replace("return{loc,image,margelle","return{image,margelle")
 # le titre est écrit par le film du jeu (80-cine.js)
 i=js.index(" LB.title(c,t,.7,{col:LB.CH_COL[7]");js=js[:i]+js[js.index("})",i)+2:]
