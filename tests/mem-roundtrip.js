@@ -16,7 +16,7 @@ for(const id of list){
   const R=seed(7);let flat=0,seen=0;
   const click=sel=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.disabled&&e.offsetParent!==null){e.click();return true}return false},sel);
   /* un film en cours couvre l'arène, qui peut alors ne pas être dessinée (C3) : le passer d'abord, comme un joueur */
-  const skip=()=>require('./lis').combat(pg,undefined,60);   /* textes et scènes passés ; une scène jamais vue se joue : on la laisse, l'arène y est dessinée */
+  const skip=async()=>{for(let i=0;i<6&&!await require('./lis').combat(pg,undefined,60)&&await pg.evaluate(()=>{const f=document.querySelector('.fondt');return!!f&&!f.hidden});i++);};   /* machine chargée : tant que la lanterne attend, on attend avec elle */   /* textes et scènes passés ; une scène jamais vue se joue : on la laisse, l'arène y est dessinée */
   const flatCanvas=()=>pg.evaluate(()=>{const c=document.getElementById('c');if(!c||!c.width)return null;const t=document.createElement('canvas');t.width=48;t.height=27;const x=t.getContext('2d');x.drawImage(c,0,0,48,27);const d=x.getImageData(0,0,48,27).data;
     let mn=255,mx=0;for(let i=0;i<d.length;i+=4){const v=d[i]+d[i+1]+d[i+2];if(v<mn)mn=v;if(v>mx)mx=v}return mx-mn});
   for(let r=0;r<ROUNDS;r++){

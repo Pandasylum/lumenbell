@@ -10,4 +10,4 @@ module.exports.combat=async(pg,pause=vrai(pg),n=400)=>{for(let i=0;i<n;i++){cons
     return vu('#ov')||vu('#menu')||vu('#cine')||vu('.fondt')||document.documentElement.classList.contains('lb-scene')});if(!k)return true;await pause(120)}return false};
 module.exports.bouton=bouton;
 /* parti(pg) : le film demandé joue, ou un texte est là ; pas encore prêt, il attend derrière la lanterne (LB.fondTexte.vers) */
-module.exports.parti=async(pg,pause=vrai(pg))=>{await pause(300);for(let i=0;i<300;i++){if(await pg.evaluate(()=>{const vu=s=>{const e=document.querySelector(s);return!!e&&!e.hidden};return vu('#cine')||vu('#ov')||!vu('.fondt')}))break;await pause(100)}await pause(300)};
+module.exports.parti=async(pg,pause=vrai(pg))=>{await pause(300);for(let i=0;i<450;i++){if(await pg.evaluate(()=>{const vu=s=>{const e=document.querySelector(s);return!!e&&!e.hidden};return vu('#cine')||vu('#ov')||!vu('.fondt')}))break;await pause(100)}await pause(300)};
