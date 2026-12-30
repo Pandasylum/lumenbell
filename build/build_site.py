@@ -10,6 +10,7 @@ LB_DEMO=1 : version demo (voir build/demo.py), dans build/out/demo/.
 Reproductible : meme entree, memes octets (zip a date fixe) ; l'empreinte du site est affichee a la fin.
 Un chapitre de plus : une ligne dans CHAPTERS (et son entree dans HUB_CH, site/src/js/10-hub.js).
 """
+import hashlib
 import base64, hashlib, json, os, re, shutil, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -156,6 +157,11 @@ if not DEMO:   # la carte montree dans une tour a la premiere entree (shared/js/
 if not DEMO:   # rien dans les demos : le joueur entre tout de suite
     files["depart.html"], files["depart-signature.js"] = depart_html(files["index.html"])
 files["carte.js"] = carte_js()   # la carte des Fleches, comme la voit un nouveau joueur : les tours III a VI sous la brume
+# version des couches brodees gardees sur l'appareil (08-carte.js) : le code de la carte et ses images ; un changement jette les anciennes
+VCARTE = hashlib.sha1(((SRC / "js/08-carte.js").read_text(encoding="utf-8") + files["carte.js"]).encode("utf-8")).hexdigest()[:10]
+for rel in files:
+    if isinstance(files[rel], str) and "@@VCARTE@@" in files[rel]:
+        files[rel] = files[rel].replace("@@VCARTE@@", VCARTE)
 if os.environ.get("LB_ESSAI", "1") != "1":  # APK ou .exe a publier (android.yml, windows.yml) : rien d'une tour fermee
     files = {r: t for r, t in files.items() if not r.startswith(FERMEES)}
     for d in FERMEES:

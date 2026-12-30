@@ -359,7 +359,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{if(!$('gate').hidden&&!backN&&HB.prechauffe())return;HB.draw()}catch(e){LB.journal.note(e)}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{if(!$('gate').hidden&&!backN&&HB.prechauffe())return;if($('gate').hidden&&!amorce)amorcePose();HB.draw()}catch(e){LB.journal.note(e)}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -410,13 +410,18 @@ function enter(){const c=CH(card);if(!c||c.soon||leaving)return;
    à l'appui elle part en sessionStorage, et la page de la tour la montre dès son premier dessin, avant de lire son code (27-seuil.js ; bloc posé en tête de page par build/build_site.py), avec la lanterne qui bat
    (animation du navigateur, vivante même quand la page travaille). Le bruit de soie reste au dépliage, dans la tour. Pas prête à l'appui (appui très rapide, peu de mémoire) : comme avant, la page s'ouvre sur le fond noir. */
 var POSE_T={fond:'#05060e'},POSE_CLE='lb-carte-pose',poseVue=null,poseN=0,poseData=null;
-function poseAnnule(){const v=poseVue;poseVue=null;poseData=null;poseN=0;if(v)try{v.ferme()}catch(e){}}
-function poseApprete(n){if(poseN===n&&(poseVue||poseData))return;poseAnnule();if(sansCarte()||n>LB.carte.MAX||LB.lowMem||carteVue)return;const sept=n===7?HB.carte7():null;if(n===7&&!sept)return;poseN=n;
-  try{poseVue=LB.carte.ouvre({n,sept,revu:!carteAVoir(n),arrivee:true,racine:'',pose(cv){if(poseN!==n)return;const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.fillStyle=POSE_T.fond;g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);
+function poseAnnule(){const v=poseVue;poseVue=null;poseData=null;poseN=0;if(v)try{v.ferme()}catch(e){}poseSauve()}
+function poseApprete(n){if(poseN===n&&(poseVue||poseData))return;poseAnnule();if(sansCarte()||n>LB.carte.MAX||LB.lowMem||carteVue)return;const sept=n===7?HB.carte7():null;if(n===7&&!sept)return;poseN=n;const lance=()=>{if(poseN!==n||poseVue)return;
+  try{poseVue=LB.carte.ouvre({n,sept,revu:!carteAVoir(n),arrivee:true,racine:'',tranche:5,garde:true,pose(cv){if(poseN!==n)return;const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.fillStyle=POSE_T.fond;g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);
     const d=document.createElement('div'),L=LB.veilleuse(d),q=d.querySelectorAll('canvas');const lan={bas:q[0].toDataURL(),lit:q[1].toDataURL(),css:LB.veilleuse.css.textContent};L.rend();
-    poseData={n,img:c.toDataURL('image/webp',.9),lan}},onFerme(){poseVue=null}})}catch(e){LB.journal.note(e)}}
+    poseData={n,img:c.toDataURL('image/webp',.9),lan}},onFerme(){poseVue=null}})}catch(e){LB.journal.note(e)}};
+  try{LB.carte.couches(n,LB.lang.cur).then(lance,lance)}catch(e){lance()}}
 /* à l'appui : la soie posée part pour la page de la tour ; sinon la préparation, qui pèserait sur le zoom, s'arrête */
-function poseDepose(n){if(poseData&&poseData.n===n){try{sessionStorage.setItem(POSE_CLE,JSON.stringify(poseData))}catch(e){}}poseAnnule()}
+/* dès que « Commencer » est passé, la broderie de la tour qu'on va sans doute ouvrir (la dernière atteinte) se prépare par petits bouts, une tranche de 5 ms par image ; chaque couche finie est gardée sur l'appareil (08-carte.js, couches/sauve) et la page de la tour la reprend. Un appui avant la fin : ce qui est fait part, le reste se refait là-bas. */
+var amorce=false,poseTic=0;
+function amorcePose(){amorce=true;setTimeout(()=>{if(!card&&!leaving&&!carteVue){poseApprete(atteinte());poseSauve()}},900)}
+function poseSauve(){clearTimeout(poseTic);poseTic=setTimeout(()=>{if(leaving)return;try{LB.carte.sauve(1).then(n=>{if(n||poseVue)poseSauve()})}catch(e){}},600)}
+function poseDepose(n){try{LB.carte.sauve()}catch(e){}if(poseData&&poseData.n===n){try{sessionStorage.setItem(POSE_CLE,JSON.stringify(poseData))}catch(e){}}poseAnnule()}
 /* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
    sur une tour ni sur le point central. Pour chaque place, la position la plus proche de la tour (la carte glisse, la pointe restant
    sur la carte) qui ne recouvre ni les zones des tours et du centre, ni (en priorité) les boutons et le titre. */
