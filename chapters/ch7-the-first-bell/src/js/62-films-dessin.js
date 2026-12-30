@@ -2177,6 +2177,7 @@ const FILMS={intro:[[9.4,plan1],[8,plan2],[8.6,plan3],[17.8,plan4],[6.5,plan5]],
  briser:[[G1B.d,finB1],[G2A.d,finB2],[G2B.d,finB3],[G3A.d,finB4],[G3B.d,finB5],[G4B.d,finB6],[G5B.d,finB7]],
  porter:[[P1.d,finP1],[P2.d,finP2],[P3.d,finP3],[P4.d,finP4],[P4B.d,finP4b],[P5.d,finP5],[P6.d,finP6]]};
 /* les six beffrois des autres tours, un par étape */function*tetes(){for(const [n] of SIX){const T=B.tt||(B.tt={});if(!T[n]){T[n]=tete6(n);yield}}}
-return{films:FILMS,fins,batiP,tetes,pret,prepare,oublie}})();
+/* ce que les trois fins partagent, une pièce par étape : le sommet (dalles, fût, colonnes), puis le village du C2 (maisons, sapins) */function*commun(){if(!B.so){const sol=dalF();yield;const fut=futF();yield;const col=[];for(const [i,[,h]] of COLS.entries()){col.push(colS(i+3,h));yield}B.so={sol,fut,col}}for(const [n,,,,g] of MAI2.slice(0,8)){faces(n,g);yield}if(!B.hiver){const s=[];for(const k of [417,81,233,59]){s.push(sapN(k));yield}B.hiver={s}}}
+return{films:FILMS,fins,batiP,tetes,commun,pret,prepare,oublie}})();
 const APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];
 return {I7,rends,APPELS}};

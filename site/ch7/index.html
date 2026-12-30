@@ -25035,7 +25035,8 @@ const FILMS={intro:[[9.4,plan1],[8,plan2],[8.6,plan3],[17.8,plan4],[6.5,plan5]],
  briser:[[G1B.d,finB1],[G2A.d,finB2],[G2B.d,finB3],[G3A.d,finB4],[G3B.d,finB5],[G4B.d,finB6],[G5B.d,finB7]],
  porter:[[P1.d,finP1],[P2.d,finP2],[P3.d,finP3],[P4.d,finP4],[P4B.d,finP4b],[P5.d,finP5],[P6.d,finP6]]};
 function*tetes(){for(const [n] of SIX){const T=B.tt||(B.tt={});if(!T[n]){T[n]=tete6(n);yield}}}
-return{films:FILMS,fins,batiP,tetes,pret,prepare,oublie}})();
+function*commun(){if(!B.so){const sol=dalF();yield;const fut=futF();yield;const col=[];for(const [i,[,h]] of COLS.entries()){col.push(colS(i+3,h));yield}B.so={sol,fut,col}}for(const [n,,,,g] of MAI2.slice(0,8)){faces(n,g);yield}if(!B.hiver){const s=[];for(const k of [417,81,233,59]){s.push(sapN(k));yield}B.hiver={s}}}
+return{films:FILMS,fins,batiP,tetes,commun,pret,prepare,oublie}})();
 const APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];
 return {I7,rends,APPELS}};
 const F7_T={nuit:'#0a0e28',
@@ -25053,7 +25054,7 @@ const FILMS7=(()=>{let D=null,IM={},veut=new Set(),la=new Set(),n=0,plan=-1,der=
   const entreeB=F7_T.blanc.map(t=>()=>PIECE7.une(()=>LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films.entree[0][1](LB.prep.toile(),t))));
   const pret=g=>{if(!la.has(g))return false;if(g==='entree'){const e=salle1();if(!e)return false;if(IM.c25!==e){IM.c25=e;if(D)D.I7.pret()}}return true};
   const fin=()=>{batis(true);D.I7.fins()};
-  function*finP(f,blanc){charge('fins');while(!pret('fins'))yield 'attend';yield*batisP(true);D.I7.fins();yield; for(const [i,P] of D.I7.films[f].entries())for(const t of i?[0,P[0]*.33,P[0]*.66,P[0]-.4]:[0,.7,P[0]*.33,P[0]*.66,P[0]-.4]){if(D)blanc(i,t);yield}}
+  function*finP(f,blanc){charge('fins');while(!pret('fins'))yield 'attend';yield*batisP(true);D.I7.fins();yield;yield*D.I7.tetes();yield*D.I7.commun(); for(const [i,P] of D.I7.films[f].entries())for(const t of i?[0,P[0]*.33,P[0]*.66,P[0]-.4]:[0,.7,P[0]*.33,P[0]*.66,P[0]-.4]){if(D)blanc(i,t);yield}}
   function*introP(){charge('intro');while(!pret('intro'))yield 'attend';yield*batisP();yield*D.I7.tetes();for(const k of F7_T.vient[1])while(D.I7.prepare(k))yield}
   function rend(){n++;plan=-1;if(D)D.rends();D=it=null;IM={};veut=new Set();la=new Set()}
   LB.mem.set('films',{uses:['menu','intro','p1','p3','outro'],free:rend});

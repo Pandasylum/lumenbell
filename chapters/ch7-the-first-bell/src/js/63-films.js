@@ -18,7 +18,7 @@ const FILMS7=(()=>{let D=null,IM={},veut=new Set(),la=new Set(),n=0,plan=-1,der=
   const pret=g=>{if(!la.has(g))return false;if(g==='entree'){const e=salle1();if(!e)return false;if(IM.c25!==e){IM.c25=e;if(D)D.I7.pret()}}return true};
   /* une fin : ce qui lui sert, avant sa première image */const fin=()=>{batis(true);D.I7.fins()};
   /* derrière la lanterne, avant le film : ses images, le dessin, puis sa première image à blanc */
-  function*finP(f,blanc){charge('fins');while(!pret('fins'))yield 'attend';yield*batisP(true);D.I7.fins();yield;/* chaque plan, à son début, à son milieu et vers sa fin : ses images et ses calques paraissent sans rien cuire */for(const [i,P] of D.I7.films[f].entries())for(const t of i?[0,P[0]*.33,P[0]*.66,P[0]-.4]:[0,.7,P[0]*.33,P[0]*.66,P[0]-.4]){if(D)blanc(i,t);yield}}
+  function*finP(f,blanc){charge('fins');while(!pret('fins'))yield 'attend';yield*batisP(true);D.I7.fins();yield;yield*D.I7.tetes();yield*D.I7.commun();/* chaque plan, à son début, à son milieu et vers sa fin : ses images et ses calques paraissent sans rien cuire */for(const [i,P] of D.I7.films[f].entries())for(const t of i?[0,P[0]*.33,P[0]*.66,P[0]-.4]:[0,.7,P[0]*.33,P[0]*.66,P[0]-.4]){if(D)blanc(i,t);yield}}
   /* l'intro, sous la carte des Flèches : ses images, le dessin, le hall et le porche. Rien ne se cuit pendant qu'elle joue (docs/decisions/2026-12-30-premier-lancement.md) */
   function*introP(){charge('intro');while(!pret('intro'))yield 'attend';yield*batisP();yield*D.I7.tetes();for(const k of F7_T.vient[1])while(D.I7.prepare(k))yield}
   function rend(){n++;plan=-1;if(D)D.rends();D=it=null;IM={};veut=new Set();la=new Set()}
