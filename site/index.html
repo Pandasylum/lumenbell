@@ -6767,7 +6767,8 @@ const BRAISES={
     c.save();if(t<P.core){const k=1-t/P.core;glow(c,P0[0],P0[1],(P.flash[0]+(P.flash[1]-P.flash[0])*(1-k))*s/.6,K.flash.rgb,K.flash.a*k)}
     const col=u=>P.cols[Math.min(P.cols.length-1,Math.floor(u*P.cols.length))],pos=(e,u)=>{const q=1-Math.pow(1-u,P.brake);return[P0[0]+Math.cos(e.a)*e.v*q,P0[1]+Math.sin(e.a)*e.v*q+e.fall*u*u]};
     for(const e of BR.petit){const u=brCl((t-e.late)/(P.dur-e.late));if(u<=0||u>=1)continue;const h=e.sz*(1-.5*u),al=u<.7?1:1-(u-.7)/.3;
-      for(let j=P.trail;j>=1;j--){const uu=Math.max(0,u-j*.035),[tx,ty]=pos(e,uu);c.globalAlpha=al*(1-j/(P.trail+1))*.7;c.fillStyle=col(uu);const q=h*(1-j*.15);c.beginPath();c.moveTo(tx,ty-q*1.25);c.lineTo(tx+q,ty);c.lineTo(tx,ty+q*1.25);c.lineTo(tx-q,ty);c.closePath();c.fill()}
+      c.lineCap='round';let [px,py]=pos(e,Math.max(0,u-P.trail*.035));   // traînée : un trait continu qui s'affine et s'éteint
+      for(let j=P.trail-1;j>=0;j--){const uu=Math.max(0,u-j*.035),[tx,ty]=pos(e,uu),k=1-(j+.5)/P.trail;c.globalAlpha=al*k*.85;c.strokeStyle=col(uu);c.lineWidth=Math.max(.5,h*1.5*k);c.beginPath();c.moveTo(px,py);c.lineTo(tx,ty);c.stroke();px=tx;py=ty}
       const [x,y]=pos(e,u);c.globalAlpha=al;c.fillStyle=col(u);c.beginPath();c.moveTo(x,y-h*1.25);c.lineTo(x+h,y);c.lineTo(x,y+h*1.25);c.lineTo(x-h,y);c.closePath();c.fill();
       if(u<.5)glow(c,x,y,3+h*1.6,'255,190,90',.35*al)}
     c.restore();c.globalAlpha=1}
