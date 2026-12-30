@@ -43,10 +43,11 @@ async function pause(pg,tag,step){
   // menu : Entree, focus hors du menu -> Normal (intro vue dans la copie de test : scene d'entree de la phase I)
   // Entrée ouvre le menu des phases, puis lance la phase choisie
   await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.keyboard.press('Enter');await step(.3);
-  check(await pg.evaluate(()=>document.getElementById('menu').hidden&&window.__t.getG().mode==='intro'),'ch1: Entree au menu ne lance pas Normal');
-  // scene finie : la carte ; Espace = Commencer
-  await pg.evaluate(()=>{for(let i=0;i<540;i++)window.__t.adv(1/60)});check(await pg.evaluate(()=>!document.getElementById('ov').hidden),'ch1: pas de carte apres la scene d\'entree');
-  await pg.keyboard.press(' ');await step(.2);check(await pg.evaluate(()=>document.getElementById('ov').hidden&&!window.__t.getPaused()),'ch1: Espace sur la carte ne lance pas la phase');
+  // le texte ; Espace = Commencer : la scene d'entree
+  check(await pg.evaluate(()=>document.getElementById('menu').hidden&&!document.getElementById('ov').hidden),'ch1: Entree au menu ne lance pas Normal');
+  await pg.keyboard.press(' ');await step(.2);check(await pg.evaluate(()=>document.getElementById('ov').hidden&&!window.__t.getPaused()&&window.__t.getG().mode==='intro'),'ch1: Espace sur le texte ne lance pas la phase');
+  // scene finie : le combat, sans carte
+  await pg.evaluate(()=>{for(let i=0;i<540;i++)window.__t.adv(1/60)});check(await pg.evaluate(()=>document.getElementById('ov').hidden&&window.__t.getG().mode==='play'),'ch1: la scene d\'entree ne mene pas droit au combat');
   await pg.evaluate(()=>{window.__t.getG().php=99});await pg.evaluate(SPY);   // PV hors d'atteinte : le test ne doit pas finir en defaite
   check(await pg.evaluate(()=>window.__t.getG().mode)==='play','ch1: phase I pas en jeu');
   await keys(pg,'ch1',step);await pause(pg,'ch1',step);
@@ -60,22 +61,24 @@ async function pause(pg,tag,step){
   await pg.evaluate(()=>document.activeElement&&document.activeElement.blur());await pg.keyboard.press('Enter');await pg.keyboard.press('Enter');await step(.3);
   check(await pg.evaluate(()=>document.getElementById('menu').hidden),'ch2: Entree au menu ne lance pas Normal');
   if(await pg.evaluate(()=>!document.getElementById('cine').hidden))await pg.evaluate(()=>window.__t.LB.cine.skip());await step(.2);   // prologue (premiere partie) : passe
-  const toPlay=async tag=>{for(let i=0;i<40&&await pg.evaluate(()=>window.__t.S.mode)!=='card';i++){await pg.evaluate(()=>{const c=document.getElementById('cine');if(c&&!c.hidden)window.__t.LB.cine.skip()});await step(.5)}
-   if(await pg.evaluate(()=>window.__t.S.mode)!=='card'){errs.push(tag+': carte de phase absente');return}
-   await pg.keyboard.press(' ');await step(.1);check(await pg.evaluate(()=>window.__t.S.mode)==='play',tag+': Espace sur la carte ne lance pas le combat')};
+  const mode=()=>pg.evaluate(()=>window.__t.S.mode);
+  /* le texte de la phase : Espace le passe, sa scene suit */
+  const texte=async tag=>{check(await mode()==='card',tag+': texte de phase absent');await pg.keyboard.press(' ');await step();check(await mode()==='cine',tag+': Espace sur le texte ne lance pas la scene')};
+  const toPlay=async tag=>{for(let i=0;i<80&&await mode()==='cine';i++)await step(.5);check(await mode()==='play',tag+': la scene d\'entree ne mene pas au combat')};
+  await texte('ch2 phase I');
   // cinematique de phase : Entree passe
   check(await pg.evaluate(()=>window.__t.S.mode)==='cine','ch2: pas de cinematique d\'entree');await pg.keyboard.press('p');await step();
   check(await pg.evaluate(()=>window.__t.S.mode==='cine'&&document.getElementById('pause').hidden),'ch2: P agit pendant la cinematique');
   // premiere fois : obligatoire (Entree sans effet, bouton Passer cache) ; une fois vue (drapeau lb-ch2-cine-2in) : Entree la passe
   await pg.keyboard.press('Enter');await step();check(await pg.evaluate(()=>window.__t.S.mode==='cine'&&document.getElementById('skip').hidden),'ch2: la cinematique d\'entree doit etre obligatoire la premiere fois');
   await pg.evaluate(()=>window.__t.LB.store.set(window.__t.LB.key('cine-2in'),'1'));
-  await pg.keyboard.press('Enter');await step();check(await pg.evaluate(()=>window.__t.S.mode)==='card','ch2: Entree ne passe pas la cinematique deja vue');
+  await pg.keyboard.press('Enter');await step();check(await pg.evaluate(()=>window.__t.S.mode)==='play','ch2: Entree ne passe pas la cinematique deja vue');
   await toPlay('ch2 phase I');await pg.evaluate(()=>{const S=window.__t.S;S.hp=S.hpMax=99;S.threats=[];S.nextAt=window.__t.gt+600});await pg.evaluate(SPY);   // plus d'attaque : le test ne doit pas finir en defaite
   await keys(pg,'ch2',step);await pause(pg,'ch2',step);
   await pg.evaluate(()=>{window.__t.S.hpMax=4;window.__t.S.hp=1});await pg.keyboard.press('r');await step();
   check(await pg.evaluate(()=>window.__t.S.mode==='play'&&window.__t.S.hp===window.__t.S.hpMax),'ch2: R ne relance pas la phase');
   // phase III : garde tenue tant que la touche (ou le doigt) l'est
-  await pg.evaluate(()=>window.__t.jumpPhase(3));await toPlay('ch2 phase III');await step(1);
+  await pg.evaluate(()=>window.__t.jumpPhase(3));await texte('ch2 phase III');await toPlay('ch2 phase III');await step(1);
   for(const k of [' ','w']){await pg.evaluate(()=>{const S=window.__t.S;S.threats=[];S.nextAt=window.__t.gt+600});for(let i=0;i<20&&await pg.evaluate(()=>window.__t.S.pl.s)!=='ready';i++)await step(.25);
    await pg.keyboard.down(k);await step(.2);const d=await pg.evaluate(()=>({held:window.__t.S.held,s:window.__t.S.pl.s,down:document.getElementById('ward').classList.contains('down')}));
    await pg.keyboard.up(k);await step(.05);const u=await pg.evaluate(()=>({held:window.__t.S.held,down:document.getElementById('ward').classList.contains('down')}));

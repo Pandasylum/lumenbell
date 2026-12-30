@@ -24,7 +24,7 @@ async function chapitre(b,id){const bad=[],page='file://'+path.resolve(__dirname
   {const {ctx,pg}=await ouvre();await regarde(pg,'menu');await ctx.close()}
   for(const ph of [1,2,3]){const {ctx,pg}=await ouvre();await clic(pg,'#menu [data-diff=normal]');await clic(pg,'#mphP [data-ph="1"]');await avance(pg,300);
     if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await avance(pg,200)}
-    let go=false;for(let i=0;i<500&&!go;i++){if(i%8===2)await regarde(pg,'entrée '+ph);go=await clic(pg,'#go');if(!go){if(i>60){await clic(pg,'#cineSkip');await clic(pg,'#skip')}await avance(pg,250)}}
+    let go=false;for(let i=0;i<500&&!go;i++){if(i%8===2)await regarde(pg,'entrée '+ph);await clic(pg,'#go');go=i>2&&await pg.evaluate(()=>!document.documentElement.classList.contains('lb-scene')&&document.getElementById('ov').hidden&&(document.querySelector('.fondt')||{hidden:true}).hidden);if(!go){if(i>60){await clic(pg,'#cineSkip');await clic(pg,'#skip')}await avance(pg,250)}}
     if(!go)bad.push(id+' phase '+ph+' : le combat ne démarre pas');
     for(let i=0;i<5;i++){await avance(pg,1600);await pg.keyboard.press('Space');await regarde(pg,'phase '+ph)}await ctx.close()}
   for(const k of ['intro','outro']){const {ctx,pg}=await ouvre();if(!await clic(pg,'#'+k+'Btn')){bad.push(id+' : bouton ▶ '+k+' absent');await ctx.close();continue}await avance(pg,200);

@@ -19,7 +19,7 @@ const LISTE=[['intro'],...[1,2,3].map(n=>['in'+n,n]),...F.fins.map((f,i)=>['out'
           if(p[0]>0&&p[0]<960&&p[1]>0&&p[1]<540){const l=S.L.get(q);l?l.push(p):S.L.set(q,[p])}}}}}
         return v.apply(this,a)}}},T);
     await horloge(ctx,HZ);const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+page);await avance(pg,400);
-    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.offsetParent!==null},s),clic=s=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.hidden){e.click();return true}return false},s),ded=c=>pg.evaluate(c=>__dedans(c),c);
+    const vu=s=>pg.evaluate(s=>{const e=document.querySelector(s);return!!e&&!e.hidden&&e.getClientRects().length>0},s),clic=s=>pg.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.hidden){e.click();return true}return false},s),ded=c=>pg.evaluate(c=>__dedans(c),c);
     const combat=async()=>{for(let i=0;i<80;i++){if(await vu('#skip'))await clic('#skip');else if(await vu('#ov'))await clic('#go');else if(i>2)break;await avance(pg,250)}};
     const phase=async n=>{if(n%1||id==='ch7'){await ded(F.va(n))}if(F.charge)await pg.waitForTimeout(F.charge);for(let i=0;F.pret&&i<40&&!await ded(F.pret);i++)await pg.waitForTimeout(250)};
     /* mise en place, sans rien regarder */

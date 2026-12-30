@@ -26,9 +26,9 @@ LB.fondTexte=(()=>{
   function prepare(){if(!prep)return;const f=prep;prep=null;f()}
   function cache(){clearInterval(id);id=0;etat='';fond(1,0,()=>{if(an)an.cancel();an=null;box.hidden=true})}
   function ferme(){if(etat)cache()}
-  const O={ouvre(stage,f){monte(stage);const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
+  const O={/* tests qui avancent image par image, sans attendre : le texte part au premier appui (comme LB.cine.manual) */manual:false,ouvre(stage,f){monte(stage);const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat==='la')prepare()}))},
-    part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();   /* un second appui pendant l'attente ne relance rien */
+    part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   /* un second appui pendant l'attente ne relance rien */
       etat='attend';prepare();const suite=()=>{if(etat!=='attend')return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)};LB.prep.finit(suite,T.patience);setTimeout(suite,T.patience*1000+300)},
     /* le texte d'une phase, avant sa scène d'entrée : montre = la carte du chapitre, X = ses textes (eye, boss, entree), o = {prepare, pret, onGo} */
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},

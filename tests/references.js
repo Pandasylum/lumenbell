@@ -41,6 +41,11 @@ const T_=o=>'L' in o?[o.L,o.H,o.q]:[L,H,QUAL];   /* taille de la photo : celle d
 const octets=u=>Buffer.from(u.split(',')[1],'base64');
 /* def.tirage : les séries de sorts de la scène, imposées au tirage commun (LB.combo), pour que l'image validée reste celle du même sort au même instant quand la règle du tirage change */
 const IMPOSE=T=>`{const T=${JSON.stringify(T)},v=LB.combo.suite;LB.combo.suite=(...a)=>T.length?T.shift():v.apply(LB.combo,a)}`;
+/* le combat retenu à la fin de l'entrée, puis lâché au quart de seconde suivant : une carte séparait les deux quand Kevin a validé ces images (elle se lit maintenant avant l'entrée). Même instant, mêmes images, sans rien accorder */
+const ENTREE={ch1:{tient:'window.__fin=0;{const a=finEntree1,b=finEntree2,c=finEntree3,t=f=>()=>{f();paused=true;window.__fin=1};finEntree1=t(a);finEntree2=t(b);finEntree3=t(c)}',fini:'window.__fin',part:'paused=false'},
+  ch2:{tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
+  ch3:{avant:40/* la phase partait une image après le clic */,tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
+  ch4:{tient:"window.__fin=0;{const b=combat;combat=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'}};
 /* une scène du jeu livré : entrée, combat au repos ou fin d'une phase, intro, fin du chapitre */
 async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./horloge'),{copie,espion,FINS}=require('./squelette-page'),F=FINS[ch],out={};
   const cx=await b.newContext({viewport:{width:960,height:432},isMobile:true,hasTouch:true,locale:'fr-FR',deviceScaleFactor:o.dpr||1});
@@ -50,8 +55,8 @@ async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./hor
   const dit=c=>pg.evaluate(c=>{__dedans(c)},c),peint=v=>pg.evaluate(v=>{__sq.peindre=v},v);await peint(false);
   await dit('LB.lecon.faite=()=>true;LB.lecon.neuf=()=>false;LB.consigne.neuf=()=>false;');
   if(def.tirage)await dit(IMPOSE(def.tirage));
-  if(def.phase){await pg.evaluate(()=>{const c=(s)=>document.querySelector(s).click();c('#menu [data-diff=normal]');c('#mphP [data-ph="1"]')});await avance(pg,300);await dit(F.va(def.phase));
-    if(def.va){for(let i=0;i<400;i++){const go=await pg.evaluate(()=>{const v=s=>{const e=document.querySelector(s);return e&&!e.hidden&&e.offsetParent!==null&&!e.disabled?(e.click(),1):0};return v('#go')||(v('#cineSkip'),v('#skip'),0)});if(go)break;await avance(pg,250)}
+  if(def.phase){await pg.evaluate(()=>{const c=(s)=>document.querySelector(s).click();__dedans('LB.fondTexte.manual=true');c('#menu [data-diff=normal]');c('#mphP [data-ph="1"]');});const u=ENTREE[ch].avant||0;if(u)await avance(pg,u);await pg.evaluate(()=>document.querySelector('#go').click())/* le texte de la phase, passé aussitôt */;await avance(pg,300-u);if(def.va)await dit(ENTREE[ch].tient);await dit(F.va(def.phase));
+    if(def.va){const E=ENTREE[ch];for(let i=0;i<400;i++){if(await pg.evaluate(([fini,part])=>{if(__dedans(fini)){__dedans(part);return 1}for(const s of ['#cineSkip','#skip']){const e=document.querySelector(s);if(e&&!e.hidden&&e.offsetParent!==null&&!e.disabled)e.click()}return 0},[E.fini,E.part]))break;await avance(pg,250)}
       await avance(pg,1000);await dit(F.vie);if(def.va!=='repos')await dit(def.va)}}
   else await dit(def.va);
   let t=0;for(const i of def.t){await avance(pg,Math.round((i-t)*1000)-VUE);await peint(true);await avance(pg,VUE-40);if(o.pieds)await pg.evaluate(()=>{__sq.pieds=[];__sq.note=true});await avance(pg,40);if(o.pieds)o.pieds[i]=await pg.evaluate(()=>{const P=__sq.pieds.pop();__sq.note=false;if(!P)return null;const f=document.getElementById('cineC'),r=(f&&f.offsetParent!==null&&f.width>1?f:document.getElementById('c')).getBoundingClientRect();return[(P[0]-r.left)/r.width,(P[1]-r.top)/r.height,P[2]/r.width]});out[i]=octets(await pg.evaluate(PHOTO,T_(o)));if(o.brut)out['brut'+i]=octets(await pg.evaluate(PHOTO,[L,H,'png']));await peint(false);t=i}

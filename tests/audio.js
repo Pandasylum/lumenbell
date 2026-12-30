@@ -304,7 +304,7 @@ const hide=(p,off)=>p.evaluate(off=>{window.__h=off;document.dispatchEvent(new E
   ok((await L())===names('commun','phase2','phase3','palier1'),'Chapitre I : reprise de la phase II -> menu et phase1 liberes');
   await ev(()=>__t.goPhase(3));await sleep(1800);
   ok((await L())===names('commun','phase3','palier1','palier2')&&await ev(()=>__t.sceneNow())==='phase3','Chapitre I : phase III = commun + phase3 + palier en cours + palier suivant');
-  for(const [n,k,g] of [[2,'healed','palier3'],[3,'u5','palier4'],[4,'u55','final']]){await ev(k=>{const R=__t.getR();R.mode='play';R[k]=true},k);await sleep(1500);
+  for(const [n,k,g] of [[2,'healed','palier3'],[3,'u5','palier4'],[4,'u55','final']]){await ev(k=>{const R=__t.getR();R.mode='play';R.php=99;/* le combat court : il ne doit pas le perdre */R[k]=true},k);await sleep(1500);
    ok((await L())===names('commun','phase3','palier'+n,g),'Chapitre I : palier '+n+' = lui + '+g+' en avance, les autres liberes')}
   await ev(()=>{__t.getR().mode='lost'});await sleep(900);ok(await ev(()=>__t.LB.audio.has('musique-p3-1')),'Chapitre I : defaite en phase III, palier 1 pret pour le nouvel essai');await ev(()=>{__t.getR().mode='play'});await sleep(900);
   await ev(()=>__t.startFinale());await sleep(1800);

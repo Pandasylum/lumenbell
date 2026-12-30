@@ -71,7 +71,7 @@ const SPY=()=>{const L=window.__t.LB;window.__c={track:0,marks:0};const K=L.cue.
   await pg.evaluate(SPY);
   for(const [d,on] of [['normal',true],['easy',true],['normal',false],['hard',true]]){
    await pg.evaluate(([d,on])=>{const T=window.__t;T.LB.help.use(T.DIFFS[d==='hard'?'normal':d],d==='hard'?'normal':d);if(T.LB.help.on()!==on){T.LB.settings.toggle(true);document.querySelector('#lbSet [data-id=help] [data-v='+on+']').click();T.LB.settings.toggle(false)}if(d==='hard')T.LB.help.use(T.DIFFS.hard);T.startRun(d,true)},[d,on]);
-   for(let i=0;i<30&&await pg.evaluate(()=>window.__t.S.mode)!=='card';i++)await step(.5);await pg.evaluate(()=>window.__t.go());
+   for(let i=0;i<120&&await pg.evaluate(()=>window.__t.S.mode)!=='play';i++){await pg.evaluate(()=>{if(window.__t.S.mode==='card')window.__t.go()});await step(.5)}
    await pg.evaluate(()=>{const S=window.__t.S;S.hp=S.hpMax=99;window.__c={track:0,marks:0}});await step(12,true);const c=await pg.evaluate(()=>window.__c);
    if(!on||d==='hard')check(c.track===0,'ch2 '+(on?'Difficile (lb-help oui)':'sans aide')+' : repere dessine '+JSON.stringify(c));else check(c.marks>0,'ch2 '+d+' : '+JSON.stringify(c));
    console.log('ch2 repere',d,on?'aide':'sans aide',JSON.stringify(c))}

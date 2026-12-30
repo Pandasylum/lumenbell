@@ -6,7 +6,7 @@ const path=require('path'),fs=require('fs');const launch=require('./launch'),{ho
 const ROOT=path.resolve(__dirname,'..'),want=process.argv.slice(2),IDS=want.length?want:['ch1','ch2','ch3','ch4','ch5','ch6','ch7'];
 /* va(n) : entrer dans la phase n ; vie : le Veilleur ne tombe pas ; bas : boss presque abattu ; etats : [nom, phase, code qui y mène, code tenu à chaque pas] ; vu : preuve que l'état est atteint */
 const CH={
-  ch1:{va:n=>`goPhase(${n})`,vie:'(R||Q||G).php=99',bas:'0',etats:[['seconde vie',3,'R.healed=true','0','R.healed']]},
+  ch1:{va:n=>`entrePhase(${n})`,vie:'(R||Q||G).php=99',bas:'0',etats:[['seconde vie',3,'R.healed=true','0','R.healed']]},
   ch2:{va:n=>`enterPhase(ORDER[${n}-1],{first:true})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[['Sans-Fond blessée',3,'S.bossHp=1;damageBoss(1)','S.woundTs=[0,0]','S.phase===3&&S.form===2']]},
   ch3:{va:n=>`enterPhase(${n},{first:true})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[]},
   ch4:{va:n=>`entre(${n})`,vie:'S.hp=99',bas:'S.bossHp=5',etats:[['Grand Blanc blessé',3,"passage3('naissance')","S.g3.bl=['mus','nag','dos']",'S.g3.part===2'],['Grand Blanc sous la lune',3,"passage3('lune')","S.g3.bl=['mus','nag','dos','fin','queue']",'S.g3.part===3']]},

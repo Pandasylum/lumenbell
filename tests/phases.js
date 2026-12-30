@@ -19,8 +19,9 @@ const lit=()=>{const q=s=>document.querySelector(s),L=s=>[...document.querySelec
       if(essai){const i=h.indexOf('LB.setup({id:');h=h.slice(0,i)+ESSAI+h.slice(i)}r.fulfill({body:h,contentType:'text/html'})});
     await pg.goto('file://'+page(ch));await pg.waitForTimeout(250);
     const clic=s=>pg.evaluate(s=>document.querySelector(s).click(),s),etat=()=>pg.evaluate(lit);
-    /* la phase part quand sa préparation est finie (LB.prep.finit, 1,2 s au plus) */
-    const depart=()=>pg.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:4000}).catch(()=>{});
+    
+    const depart=async()=>{await pg.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:4000}).catch(()=>{});
+      /* son texte d'abord, sur le fond à la lanterne : « Commencer », puis la phase dès qu'elle est prête */if(await pg.evaluate(()=>!!document.querySelector('.fondt:not([hidden])'))){await clic('#go');await pg.waitForFunction(()=>document.querySelector('#ov').hidden,null,{timeout:9000}).catch(()=>errs.push(ch+' : le texte de la phase ne part pas'))}};
     return{pg,ctx,clic,etat,depart,verrous:async()=>{const r=[];for(const d of ['easy','normal','hard']){await clic('#mphM [data-diff='+d+']');r.push((await etat()).menu);await clic('#mBackP')}return r.join(' ')}}};
   const veut=(ch,quoi,a,x)=>{if(a!==x)errs.push(ch+' : '+quoi+' = '+a+' au lieu de '+x)};
   for(const ch of CHS){const n=ch.slice(2),I='lb-'+ch+'-',vues={[I+'intro']:'1',[I+'lecon']:'1'};
