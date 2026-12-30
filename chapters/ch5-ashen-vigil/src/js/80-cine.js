@@ -13,7 +13,7 @@ const FILM=(()=>{
       {sons:[['gronde',8.5,.45]],d:10.2,en:"They said a man lived alone in the tower. Every evening he went down under the stones, and they could hear him talking. Another voice answered him.",fr:"Elles racontaient qu'un homme vivait seul dans la tour. Chaque soir, il descendait sous les pierres, et on l'entendait parler. Une autre voix lui répondait."},
       {sons:[['pas',.5,.45],['pas',1.2,.45],['pas',1.9,.45],['pas',2.6,.45],['vent',3.4,.55],['pas',5,.4],['pas',5.7,.4]],d:6.6,en:"A silver-gray light still flickers at the top. The Watcher takes the path to the tower.",fr:"Une lueur gris argenté tremble encore au sommet. Le Veilleur prend le chemin de la tour."},
       {sons:[['tourL',2.3,.6]],d:7.2,en:"",fr:""}]),
-    outro:film({tale:'outro'},()=>FO5,[
+    outro:film({tale:'outro',amorce:[()=>CINE5.garde(FO5.pieces[0]),[0,0],[0,3]]},()=>FO5,[
       {sons:[['lampe',5,.7]],d:6.6,en:"The old man's lantern was the first to go out. Now the Unbound's lantern is fading too, and the tower goes dark with it.",fr:"La lanterne du vieil homme s'est éteinte la première. Celle de la Désenchaînée faiblit à son tour, et la tour s'éteint avec elle."},
       {d:9.2,en:"For years, they watched over each other.",fr:"Pendant des années, ils ont veillé l'un sur l'autre."},
       {sons:[['pose',6.2,.6],['pose',8.4,.5]],d:12.6,en:"The Watcher leaves the two lanterns side by side. No one else will ever know what happened here.",fr:"Le Veilleur laisse les deux lanternes côte à côte. Personne d'autre ne saura ce qui s'est passé ici."},

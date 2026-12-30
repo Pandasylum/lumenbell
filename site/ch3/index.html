@@ -2073,8 +2073,8 @@ LB.cine=(()=>{
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
       try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
-    const prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()==='intro'||cuit===LB.mem.gen&&LB.mem.attendu()==='intro')return;cuit=-1;
-        LB.prep.lance('intro',[...o.amorce.map(([i,lt])=>()=>essai(i,lt)),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
+    const ecran=o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
+        LB.prep.lance(ecran,[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
     const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
@@ -3093,7 +3093,7 @@ LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.
 LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90};   
 LB.fondTexte=(()=>{
   const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
-  let box=null,lan=null,id=0,etat='',n0=0,prep=null,an=null;
+  let box=null,lan=null,id=0,etat='',tour=0,n0=0,prep=null,an=null;
   function monte(stage){if(box)return;const s=document.createElement('style');
     s.textContent='.fondt{position:fixed;inset:0;z-index:51;overflow:hidden;background:#0c1330 url(../img/texte-fond.webp) 50% 100%/cover no-repeat}.fondt[hidden]{display:none}.fondt .ourlet{position:absolute;left:0;right:0;bottom:0;height:clamp(16px,2.3vh,30px);background:url(../img/texte-ourlet.webp) 50% 100%/auto 100% repeat-x}#ov.plein{position:fixed;inset:0;z-index:52;background:none}';
     document.head.appendChild(s);box=mk("fondt",stage);box.hidden=true;mk('ourlet',box);lan=LB.veilleuse(box);lan.montre();
@@ -3106,8 +3106,9 @@ LB.fondTexte=(()=>{
   const O={ manual:false,ouvre(stage,f){monte(stage);const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat==='la')prepare()}))},
     part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
-      etat='attend';prepare();const suite=()=>{if(etat!=='attend')return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)};LB.prep.finit(suite,T.patience);setTimeout(suite,T.patience*1000+300)},
+      etat='attend';prepare();const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; LB.prep.finit(suite,T.patience);setTimeout(suite,T.patience*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
+    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
     ferme,monte,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
 })();
@@ -6867,10 +6868,10 @@ function paintVoute(c,n){VOUTE[n].forEach(([x,y,rx,ry],i)=>LD.feuil(n)([x])&&tou
 
 const OUTILS={HZ,MOON,cour,suite,bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C},PI3=OUTILS.pi=PIECES3(OUTILS),LD=LIEU.atelier(OUTILS);   
 let L={},SIG='',spr={},AV=null;const vide=J=>{for(const k in J.L)LB.mem.zero(J.L[k].e);for(const k in J.spr)if(J.spr[k]&&J.spr[k].width)LB.mem.zero(J.spr[k])},jeu=J=>{({L,SIG,spr}=J||{L:{},SIG:'',spr:{}})},free=()=>{vide({L,spr});if(AV)vide(AV);AV=null;jeu()};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
-LB.mem.set('c3-fond-av',{uses:['p1','p2','p3'],free:()=>{if(AV)vide(AV);AV=null}});   
+LB.mem.set('c3-fond-av',{uses:['p1','p2','p3','outro'],free:()=>{if(AV)vide(AV);AV=null}});   
 function lay(c,key,x0,y0,x1,y1,paint,F){key=LIEU.cle(key);const u=F.u;let D=L[key];
-  if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);const p=paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0,p:p&&p.next?p:null}}
-  while(D.p){LB.prep.point();if(D.p.next().done)D.p=null}   
+  if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);const p=paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0,p:p&&p.next?p:null};if(!D.p)LB.prep.peint(e)}
+  while(D.p){LB.prep.point();if(D.p.next().done){D.p=null;LB.prep.peint(D.e)}}   
   return D}
 function pose(c,D,F){if(F.net){c.save();LB.ailes.raw(c);c.imageSmoothingEnabled=false;c.drawImage(D.e,D.X0,D.Y0);c.restore()}else c.drawImage(D.e,(D.X0-F.off)/F.u,D.Y0/F.u,D.e.width/F.u,D.e.height/F.u)}
 function repere(c,o){const cv=c.canvas,ar=cv===LB.$('c')&&!o.cine,m=c.getTransform();let u,off=0,net=false;
@@ -12571,7 +12572,7 @@ function victory(){LB.menu.update();
     table:[[_('Time','Temps'),fmt(t)],[_('Hits taken','Coups subis'),S.hits],[_('Perfects','Parfaits'),S.perfects],[_('Best time','Meilleur temps'),fmt(isRec?t:rec),true]],
     desc:isRec?_('New record. ','Nouveau record. '):'',go:_('Play again','Rejouer'),onGo:()=>startRun(S.key,true),onMenu:showMenu});
   lastCard=null}   
-function playOutro(){hideCard();S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})}
+function playOutro(){hideCard();S.mode='depart';LB.mem.enter('outro');LB.fondTexte.film($('stage'),OUTRO3,()=>{S.mode='card';OUTRO3.play(()=>{S.mode='menu';lastCard=null;LB.menu.show(false)})})}   
 function enterPhase(n,o){o=o||{};LB.parfait.reset();LB.pause.hide();const key=S.key,hp=S.hp,hm=S.hpMax,run={runT:S.runT,hits:S.hits,perfects:S.perfects};S=Object.assign(fresh(key,n),o.first?{}:run);LB.feats.phase(3,n,featRun());if(!o.first)S.hp=LB.healFor(S.d.heal,hm,hp);hideCard();hideMenu();hud();
   if(n===3)S.sps=[{nm:'reveil',st:gt,ser:null}];
   entree3()}   
@@ -12906,7 +12907,7 @@ outro[5]=(p,t,lt,st,c)=>{LB.nextCard(c,lt,{n:4,name:'Frostbound',col:LB.CH_COL[4
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{plan3:FS.plan,
     intro:LB.cine.create({key:'intro',scenes:mkScenes('intro',intro)}),
-    outro:LB.cine.create({tale:'outro',scenes:mkScenes('outro',outro)})}   
+    outro:LB.cine.create({tale:'outro',amorce:[[0,0],[0,3.2]],scenes:mkScenes('outro',outro)})}   
 })();
 const INTRO3=CINE3.intro,OUTRO3=CINE3.outro;
 const SFX_MASTER=.7;
@@ -13190,7 +13191,7 @@ let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  const film=INTRO3.playing()?'intro':OUTRO3.playing()?'outro':'';   
+  const film=INTRO3.playing()?'intro':OUTRO3.playing()||S.mode==='depart'?'outro':'';   
   if(!$('menu').hidden){const neuf=!film&&LB.mem.screen()!=='menu';LB.mem.enter(film||'menu');LB.still.reset();
     if(neuf&&S.mode==='menu'&&INTRO3.seen())phaseQuiVient(1);   
     return}

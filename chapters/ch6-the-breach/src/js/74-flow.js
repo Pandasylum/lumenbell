@@ -24,7 +24,8 @@ const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','P
 function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3)LB.store.set(LB.key('end'),'1');
   LB.scene.fin();finScene();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
   montre({eye:finie(S.ph),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?annonce(n,true):S.d.trial?bilan():fin()})}
-function fin(){ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})}
+/* le film reprend des calques du combat : le combat est rendu d'abord (S.mode « depart », 96-loop.js), puis le film se prépare derrière le fond à la lanterne */
+function fin(){ferme();S.mode='depart';LB.mem.enter('outro');LB.fondTexte.film($('stage'),FILM.outro,()=>FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)}))}
 /* fin de l'Épreuve : le tableau de la partie et le record, pas d'outro */
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,

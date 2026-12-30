@@ -17,4 +17,4 @@ const FILM=(()=>{
       {sons:[['gel',1.7,.3],['gel',3.9,.3],['gel',4.6,.25]],d:8,en:"On the page, a single line has survived the frost.",fr:"Sur la page, une seule ligne a survécu au gel."},
       {sons:[['mur',.3,.3],['mur',2.3,.3],['cloche',4,.25]],d:8,en:"Frost covers the page, then the tower. When spring comes, the snow will not melt.",fr:"Le givre recouvre la page, puis la tour. Au printemps, la neige ne fondra pas."},
       {sons:[['boule',.3,.3]],d:7,en:"Where ash mixes with the snow, the light of another tower is fading. Its Watchers have left it.",fr:"Là où la cendre se mêle à la neige, une autre tour faiblit. Ses Veilleurs l'ont quittée."},
-      {sons:[['boule',2.6,.3],['boule',5.4,.25]],d:10,en:"Chapter V · Ashen Vigil. To be continued.",fr:"Chapitre V · Ashen Vigil. À suivre.",col:LB.CH_COL[5]}],{tale:'outro'})}})();
+      {sons:[['boule',2.6,.3],['boule',5.4,.25]],d:10,en:"Chapter V · Ashen Vigil. To be continued.",fr:"Chapitre V · Ashen Vigil. À suivre.",col:LB.CH_COL[5]}],{tale:'outro',amorce:[()=>CI.plan('o1'),[0,0],[0,3]]})}})();

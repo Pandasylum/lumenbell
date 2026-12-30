@@ -41,13 +41,8 @@ const T_=o=>'L' in o?[o.L,o.H,o.q]:[L,H,QUAL];   /* taille de la photo : celle d
 const octets=u=>Buffer.from(u.split(',')[1],'base64');
 /* def.tirage : les séries de sorts de la scène, imposées au tirage commun (LB.combo), pour que l'image validée reste celle du même sort au même instant quand la règle du tirage change */
 const IMPOSE=T=>`{const T=${JSON.stringify(T)},v=LB.combo.suite;LB.combo.suite=(...a)=>T.length?T.shift():v.apply(LB.combo,a)}`;
-/* le combat retenu à la fin de l'entrée, puis lâché au quart de seconde suivant : une carte séparait les deux quand Kevin a validé ces images (elle se lit maintenant avant l'entrée). Même instant, mêmes images, sans rien accorder */
-const ENTREE={ch1:{tient:'window.__fin=0;{const a=finEntree1,b=finEntree2,c=finEntree3,t=f=>()=>{f();paused=true;window.__fin=1};finEntree1=t(a);finEntree2=t(b);finEntree3=t(c)}',fini:'window.__fin',part:'paused=false'},
-  ch2:{tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
-  ch3:{avant:40/* la phase partait une image après le clic */,tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
-  ch4:{tient:"window.__fin=0;{const b=combat;combat=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'}};
 /* une scène du jeu livré : entrée, combat au repos ou fin d'une phase, intro, fin du chapitre */
-async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./horloge'),{copie,espion,FINS}=require('./squelette-page'),F=FINS[ch],out={};
+async function film(b,ch,sc,def,errs,o={}){const {horloge,avance}=require('./horloge'),{copie,espion,FINS,ENTREE}=require('./squelette-page'),F=FINS[ch],out={};
   const cx=await b.newContext({viewport:{width:960,height:432},isMobile:true,hasTouch:true,locale:'fr-FR',deviceScaleFactor:o.dpr||1});
   await cx.addInitScript(ch=>{localStorage.setItem('lb-lang','fr');for(const [k,v] of [['unl','3'],['intro','1'],['end','1']])localStorage.setItem('lb-'+ch+'-'+k,v)},ch);
   await cx.addInitScript(espion);await horloge(cx,HZ);const pg=await cx.newPage();pg.on('pageerror',e=>errs.push(`${ch} ${sc} : ${e.message}`));

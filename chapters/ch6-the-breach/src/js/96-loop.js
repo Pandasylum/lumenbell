@@ -16,7 +16,7 @@ LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);
   onIntro:()=>revoir('intro'),onOutro:()=>revoir('outro'),
   onResume:()=>{LB.menu.hide();if(S.mode==='play')pause(false);else if(carte)LB.card.show(carte)},onLang:applyLang});
 let avantT=performance.now();
-LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
+LB.loop.add(now=>{const dt=Math.min(.05,(now-avantT)/1000),film=FILM.intro.playing()?'intro':FILM.outro.playing()||S.mode==='depart'?'outro':'';LB.quality.watch(now-avantT,S.paused||!$('menu').hidden);avantT=now;
   if(film||!$('menu').hidden){LB.mem.enter(film||'menu');LB.still.reset();return}   /* l'arène est cachée : rien à calculer ni à dessiner */
   LB.mem.enter('p'+S.ph);
   if(!S.paused&&!LB.impact.hold(dt)){gt+=dt;S.shake=Math.max(0,S.shake-dt*CHOC.baisse);avanceC(dt);avanceS()}

@@ -20,7 +20,7 @@ let lastT=performance.now(),drawN=0;
 function loop(now){
   LB.quality.watch(now-lastT,S.paused||!$('menu').hidden);
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
-  const film=INTRO3.playing()?'intro':OUTRO3.playing()?'outro':'';   /* cinématique lancée depuis le combat ou revue depuis le menu : elle couvre tout l'écran */
+  const film=INTRO3.playing()?'intro':OUTRO3.playing()||S.mode==='depart'?'outro':'';   /* cinématique lancée depuis le combat ou revue depuis le menu : elle couvre tout l'écran */
   if(!$('menu').hidden){const neuf=!film&&LB.mem.screen()!=='menu';LB.mem.enter(film||'menu');LB.still.reset();
     if(neuf&&S.mode==='menu'&&INTRO3.seen())phaseQuiVient(1);   /* au menu, sans combat à reprendre : le décor de la phase I se prépare (LB.prep) */
     return}

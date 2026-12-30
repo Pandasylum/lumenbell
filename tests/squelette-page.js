@@ -62,6 +62,11 @@ const FINS={
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
   ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph<2||lieuP().pret()',va:n=>`entre(${Math.floor(n)},null,false,${n%1?2:1});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier ; 3.5 : la deuxième partie de la phase III ; la troisième finit sur le choix, sans scène (tests/ch7-p3-final.js) */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3mid1',3,'S.bossHp=1;frappeP({n:1})'],['p3mid2',3.5,'S.bossHp=1;frappeP({n:1})']]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
+/* le combat retenu à la fin de l'entrée, puis lâché au quart de seconde suivant : une carte séparait les deux quand Kevin a validé les images de tests/references et quand les mesures ont été prises (elle se lit maintenant avant l'entrée). Même instant, mêmes images, mêmes mesures */
+const ENTREE={ch1:{tient:'window.__fin=0;{const a=finEntree1,b=finEntree2,c=finEntree3,t=f=>()=>{f();paused=true;window.__fin=1};finEntree1=t(a);finEntree2=t(b);finEntree3=t(c)}',fini:'window.__fin',part:'paused=false'},
+  ch2:{tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
+  ch3:{avant:40/* la phase partait une image après le clic */,tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
+  ch4:{tient:"window.__fin=0;{const b=combat;combat=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'}};
 /* le tirage des combos imposé à une scène de mesure : les sorts que jouait cette fenêtre avant le tirage commun (docs/decisions/2026-12-28-regles-communes.md). On compare ainsi les mêmes sorts,
    limites et marges inchangées ; un combo plus lourd tiré en jeu n'est mesuré par aucun test. */
 const TIRAGE={ch4:{phase2:[['e'],['t'],['v']]},ch5:{phase1:[['chaine'],['baton'],['rassemblee','baton']]}};
@@ -81,11 +86,14 @@ async function mesure(b,html,id,seules){
   const scenes={
     async menu(o){await o.pg.waitForTimeout(T.charge);await avance(o.pg,1500);const ms=await o.pg.evaluate(n=>__sq.chrono(n),T.images);await debut(o.pg);const pal=[];for(let i=0;i<4;i++){await avance(o.pg,500);pal.push(await vue(o.pg))}return fin(o,2*HZ,pal,ms)},
     ...Object.fromEntries([1,2,3].map(ph=>['phase'+ph,async o=>{const {pg}=o;
+      const tient=async()=>{if(ENTREE[id])await pg.evaluate(t=>{__dedans(t)},ENTREE[id].tient)};if(ph===1)await tient();
       await clic(pg,'#menu [data-diff=normal]');await pg.evaluate(()=>{__sq.LB.fondTexte.manual=true});await clic(pg,'#mphP [data-ph="1"]');await clic(pg,'#go');await avance(pg,300);
+      if(ph>1)await tient();
       if(ph>1){await clic(pg,'#phases button[data-ph="'+ph+'"]');await clic(pg,'#go');await avance(pg,200)}
       const tirage=(TIRAGE[id]||{})['phase'+ph];
       if(tirage)await pg.evaluate(T=>{const C=__sq.LB.combo,v=C.suite;C.suite=(...a)=>T.length?T.shift():v.apply(C,a)},tirage);
-      /* la scène passée, ou attendue si elle ne se passe pas : le combat a la main quand plus rien ne la couvre */let go=false;for(let i=0;i<400&&!go;i++){await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250);go=!await pg.evaluate(MASQUE)&&!await clic(pg,'#go')}
+      /* la scène passée, ou attendue si elle ne se passe pas : le combat a la main quand plus rien ne la couvre */const E=ENTREE[id];let go=false;for(let i=0;i<400&&!go;i++){
+        if(E&&await pg.evaluate(E=>{const v=__dedans(E.fini);if(v)__dedans(E.part);return!!v},E))go=true;else{await clic(pg,'#cineSkip');await clic(pg,'#skip');await avance(pg,250);if(!E)go=!await pg.evaluate(MASQUE)&&!await clic(pg,'#go')}}
       if(!go)throw new Error('le combat ne démarre pas');
       /* l'image du combat a les proportions de l'arène dès l'ouverture, sans attendre un resize (vraie largeur du canvas, celle que LB.ailes cache au chapitre) */
       const et=await pg.evaluate(()=>{const c=document.getElementById('c'),l=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get.call(c);return c.offsetWidth/c.offsetHeight/(l/c.height)});
@@ -166,4 +174,4 @@ async function sons(b,fichiers){const pg=await b.newPage(),R={};
       const y=a.getChannelData(0);for(const v of y)pic=Math.max(pic,Math.abs(v));let fin=y.length-1;while(fin>0&&Math.abs(y[fin])<.003)fin--;let deb=0;while(deb<y.length&&Math.abs(y[deb])<.01)deb++;
       return{s:a.duration,utile:fin/44100,deb:deb/44100,db:10*Math.log10(mx+1e-12),pic,canaux:a.numberOfChannels}},d)}
   await pg.close();return R}
-module.exports={mesure,sons,copie,espion,FINS};
+module.exports={mesure,sons,copie,espion,FINS,ENTREE};

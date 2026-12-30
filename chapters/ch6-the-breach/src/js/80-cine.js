@@ -32,7 +32,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
     enter(st){fin='choix';st.choix=0},appui(st){if(!st.choix&&st.lt>=CHOIX_T.sourd)st.choix=st.lt;frappe(st)},
     cue:[[1/8,()=>son('doyen5')]],
     dessus(c,lt,st){if(st.choix)LB.da.glow(c,366,202,80,'255,214,130',CHOIX_T.lueur*Math.min(1,(lt-st.choix)/.25));frappe(st)}});
-  const outro=LB.cine.create({tale:'outro',onStart(){fin='choix'},scenes:()=>[choix(),...sceller()]});
+  const outro=LB.cine.create({tale:'outro',amorce:[()=>F.prepare(15),[0,0],[0,4]],onStart(){fin='choix'},scenes:()=>[choix(),...sceller()]});
   return{fin:()=>fin,
     intro:LB.cine.create({key:'intro',scenes:intro}),
     outro:{...outro,play(f){revue=false;outro.play(f)},replay(f){revue=true;outro.replay(f)}}}})();

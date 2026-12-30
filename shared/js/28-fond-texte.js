@@ -16,7 +16,7 @@ LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.
 LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90};   /* fondu (s) ; calme : images de suite, ms, attente la plus longue (s) ; patience : attente la plus longue de la préparation (s) ; pas : ms entre deux regards sur l'avancement */
 LB.fondTexte=(()=>{
   const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
-  let box=null,lan=null,id=0,etat='',n0=0,prep=null,an=null;
+  let box=null,lan=null,id=0,etat='',tour=0,n0=0,prep=null,an=null;
   function monte(stage){if(box)return;const s=document.createElement('style');
     s.textContent='.fondt{position:fixed;inset:0;z-index:51;overflow:hidden;background:#0c1330 url(../img/texte-fond.webp) 50% 100%/cover no-repeat}.fondt[hidden]{display:none}.fondt .ourlet{position:absolute;left:0;right:0;bottom:0;height:clamp(16px,2.3vh,30px);background:url(../img/texte-ourlet.webp) 50% 100%/auto 100% repeat-x}#ov.plein{position:fixed;inset:0;z-index:52;background:none}';
     document.head.appendChild(s);box=mk("fondt",stage);box.hidden=true;mk('ourlet',box);lan=LB.veilleuse(box);lan.montre();
@@ -29,9 +29,11 @@ LB.fondTexte=(()=>{
   const O={/* tests qui avancent image par image, sans attendre : le texte part au premier appui (comme LB.cine.manual) */manual:false,ouvre(stage,f){monte(stage);const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat==='la')prepare()}))},
     part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   /* un second appui pendant l'attente ne relance rien */
-      etat='attend';prepare();const suite=()=>{if(etat!=='attend')return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)};LB.prep.finit(suite,T.patience);setTimeout(suite,T.patience*1000+300)},
+      etat='attend';prepare();const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)};/* tour : le délai d'un texte déjà parti ne fait pas partir le suivant */LB.prep.finit(suite,T.patience);setTimeout(suite,T.patience*1000+300)},
     /* le texte d'une phase, avant sa scène d'entrée : montre = la carte du chapitre, X = ses textes (eye, boss, entree), o = {prepare, pret, onGo} */
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
+    /* un film qui part du combat, préparé derrière le même fond à la lanterne : pour un chapitre où le film reprend les calques du combat (il faut les rendre d'abord, donc rien sous la carte) */
+    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
     ferme,monte,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
 })();
