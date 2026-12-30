@@ -56,8 +56,10 @@ const cheminee=(c,Z,D,lz,ld,top,sol,s,CH)=>{const z0=Z,z1=Z+lz,d0=D,d1=D+ld,b=(z
  /* deux mitrons de terre */for(const u of [.28,.74]){const p=q3(lp(z0,z1,u),(d0+d1)/2,top+9),w=5.2*FO/Z,h=15*FO/Z;poly(c,[[p[0]-w,p[1]],[p[0]+w,p[1]],[p[0]+w*.8,p[1]-h],[p[0]-w*.8,p[1]-h]],T('peau',.2));poly(c,[[p[0]+w*.1,p[1]],[p[0]+w,p[1]],[p[0]+w*.8,p[1]-h],[p[0]+w*.1,p[1]-h]],T('peau',.34));c.fillStyle=T('ombre',.02);c.beginPath();c.ellipse(p[0],p[1]-h,w*.8,w*.26,0,0,TAU);c.fill();c.strokeStyle=T('peau',.56);c.lineWidth=1;c.stroke()}
  const t=q3((z0+z1)/2,(d0+d1)/2,top+26);CH.push([t[0],t[1]])};
 /* la façade : peinte de face, puis couchée dans la fuite colonne par colonne. haut : ce qui dépasse du mur (le pignon) */
-const facade=(c,i,arr)=>{const [Z,w,h,s,p,pi,mt]=RUE[i],k=2.4,e=w/130,up=pi?mt+8:0,Ht=Math.ceil(h+up+4),L=document.createElement('canvas');L.width=w*k;L.height=Ht*k;const g=L.getContext('2d');g.scale(k,k);const y=Ht-2;
- const v=.42-.02*i;mur(g,chem([[0,y],[0,y-h],[w,y-h],[w,y]]),[0,y-h,w,h],11*e,23*e,X=>v-.096*(1-X/w),s,{fin:1});if(pi){const G=[[0,y-h],[w/2,y-h-mt],[w,y-h]];mur(g,chem(G),[0,y-h-mt,w,mt],11*e,23*e,X=>.36+.12*X/w,s+31,{fin:1})}
+let FACE={};const face=i=>{const [,w,h,s,,pi,mt]=RUE[i],k=2.4,e=w/130,up=pi?mt+8:0,Ht=Math.ceil(h+up+4),L=document.createElement('canvas');L.width=w*k;L.height=Ht*k;L.Ht=Ht;const g=L.getContext('2d');g.scale(k,k);const y=Ht-2;
+ const v=.42-.02*i;mur(g,chem([[0,y],[0,y-h],[w,y-h],[w,y]]),[0,y-h,w,h],11*e,23*e,X=>v-.096*(1-X/w),s,{fin:1});if(pi){const G=[[0,y-h],[w/2,y-h-mt],[w,y-h]];mur(g,chem(G),[0,y-h-mt,w,mt],11*e,23*e,X=>.36+.12*X/w,s+31,{fin:1})}return L},
+ /* les façades peintes d'avance, une par étape (LB.prep) : la rue les prend, une fois */faces=function*(){FACE={};for(const i in RUE){const L=face(i);LB.prep.peint(L,true);FACE[i]=L;yield}};
+const facade=(c,i,arr)=>{const [Z,w,,,,,]=RUE[i],k=2.4,L=FACE[i]||face(i),Ht=L.Ht,y=Ht-2;delete FACE[i];
  const x0=Math.max(-AI,q3(Z,0,0)[0]),x1=q3(Z+w,0,0)[0],pas=.5,E=x=>(PX-x)/LAT;for(let x=x0;x<x1;x+=pas){const a=E(x),b=E(x+pas),t0=FO/a-Z,t1=FO/b-Z;if(t0<0||t1>w+2)continue;c.drawImage(L,t0*k,0,Math.max(.5,(Math.min(w,t1)-t0)*k),L.height,x,HO+H0*a-y*a,pas+.35,Ht*a)}FAC6.bati(c,q3,RUE[i],i)};
 /* charpente au fond d'un trou : le noir du grenier, les chevrons avec leur dessous, les liteaux, la tranche des ardoises */
 const plaie=(c,P,B_,s)=>{const L=B_.map(([u,k])=>V(P(u,k)));c.save();c.clip(chem(L));poly(c,L,T('ombre',.02));const us=B_.map(q=>q[0]),a=Math.min(...us)-.02,z=Math.max(...us)+.02,ks=B_.map(q=>q[1]),k0=Math.min(...ks)-.03,k1=Math.max(...ks)+.03,cr=(u0,k_0,u1,k_1,w,v)=>{const A=V(P(u0,k_0)),B=V(P(u1,k_1)),l=Math.hypot(B[0]-A[0],B[1]-A[1])||1,nx=-(B[1]-A[1])/l*w,ny=(B[0]-A[0])/l*w;poly(c,[[A[0]-nx,A[1]-ny],[B[0]-nx,B[1]-ny],[B[0]+nx,B[1]+ny],[A[0]+nx,A[1]+ny]],T('corne',v-.16));poly(c,[[A[0]-nx,A[1]-ny],[B[0]-nx,B[1]-ny],[B[0]+nx*.2,B[1]+ny*.2],[A[0]+nx*.2,A[1]+ny*.2]],T('corne',v));ligne(c,[[A[0]-nx,A[1]-ny],[B[0]-nx,B[1]-ny]],T('corne',Math.min(1,v+.34),.8),1)};
@@ -100,6 +102,6 @@ function rue(c,arr){K6.R.pc6=K6.R.pc6||K6.R.pierre;const CH=D6.CH,FE=D6.FE;FE.le
  longue(c,0,arr,CH);pignon(c,1,arr,CH);longue(c,2,arr,CH);
  /* là où les deux maisons se touchent : un seul poteau d'angle, équarri, qui sort du mur */LB.vol.poutre(c,(x,y,z)=>q3(822+x,z,y),[-1,14],[-1,203],34,9,.26,41,(r,v,a)=>T(r,v,a));
  D6.FA.forEach((q,k)=>{const on=(k*7+3)%9<6;if(on)FE.push(q);if(on)D6.fenP(c,k,1)});D6.herbe(c,284,408,5,31);D6.herbe(c,212,424,6,33)}
-return{rue,rempart,q3,RUE}})();
+return{rue,faces,rempart,q3,RUE}})();
 
 /* une fenêtre du village, plus ou moins éclairée ; k : son numéro dans D6.FA */D6.fenP=(c,k,a)=>FAC6.fen(c,T6.q3,T6.RUE[k/3|0],k/3|0,k%3,a,2,0,.36);

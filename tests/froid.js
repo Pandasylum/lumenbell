@@ -2,7 +2,7 @@
 // Puis le retour dans la même tour : intro déjà vue, Réessayer, phases II et III lancées du menu, entrée passée dès que possible (RETOUR=0 : sans ce retour).
 //   node tests/froid.js ch1 [ch2 …]     DETAIL=1 : ce qui se cuit pendant qu'une scène joue, avec son origine ; SITE=autre/site pour comparer ; TEL=1 : 915 x 412 tactile ; RAL=2 : processeur ralenti deux fois ; VOLET=entree ou fin : une moitié ; GPU=1 : le dessin passe par le chemin de la carte graphique (émulée) : le temps de la page n'est plus que celui du jeu, sans la peinture.
 const R=require('path').resolve(__dirname,'..'),fs=require('fs'),path=require('path'),launch=require('./launch'),{copie,FINS,AVANT}=require('./squelette-page');
-const SITE=path.resolve(process.env.SITE||R+'/site'),DETAIL=!!process.env.DETAIL,TEL=!!process.env.TEL,COMBAT=+process.env.COMBAT||6,RAL=+process.env.RAL||1,RETOUR=process.env.RETOUR!=='0',VOLET=process.env.VOLET||'';
+const SITE=path.resolve(process.env.SITE||R+'/site'),DETAIL=!!process.env.DETAIL,TEL=!!process.env.TEL,COMBAT=+process.env.COMBAT||6,RAL=+process.env.RAL||1,RETOUR=process.env.RETOUR!=='0',VOLET=process.env.VOLET||'',SEUL=process.env.SEUL||'';/* SEUL=p1out, avec VOLET=fin : ce seul passage */
 const chs=process.argv.slice(2).filter(a=>/^ch\d$/.test(a));
 /* dans la page : à chaque image, le moment du parcours, le temps pris par la page (hors peinture, qui dépend de la machine), ce qui a été cuit, et la mémoire des calques vivants */
 function sonde(){
@@ -41,20 +41,20 @@ async function parcours(b,id){
   await c.close();return{id,errs,carte,C,G}}
 /* la fin, après le dernier combat : dernier coup, mort, carte de victoire, film de fin, retour au menu (FINS, tests/squelette-page.js) ; au Chapitre VII, ses trois fins, du dernier choix au menu */
 async function fins(b,id){const F=FINS[id],errs=[],G=[],C=[],html=copie(SITE+'/'+id+'/index.html',id+'-froid'+process.pid);let carte=0;
-  for(const fin of id==='ch7'?['','partager','briser','porter']:['']){const c=await b.newContext({viewport:TEL?{width:915,height:412}:{width:1280,height:720},hasTouch:TEL,isMobile:TEL,locale:'fr-FR'});
+  for(const fin of id==='ch7'&&!SEUL?['','partager','briser','porter']:['']){const c=await b.newContext({viewport:TEL?{width:915,height:412}:{width:1280,height:720},hasTouch:TEL,isMobile:TEL,locale:'fr-FR'});
     await c.addInitScript(([id,fin])=>{window.__mkLB=()=>({});localStorage.setItem('lb-lang','fr');for(const k of ['intro','cine-p1in','cine-p2in','cine-p3in','cine-1in','cine-2in','cine-3in'])localStorage.setItem('lb-'+id+'-'+k,'1');localStorage.setItem('lb-'+id+'-phases','{"normal":3}');if(fin)localStorage.setItem('lb-'+id+'-fin',fin)},[id,fin]);await c.addInitScript(sonde);if(DETAIL)await c.addInitScript(()=>{__froid.detail=1});
     const p=await c.newPage();p.on('pageerror',e=>{errs.push(id+' : '+e.message);if(process.env.DBG)console.log(e.stack)});await p.goto('file://'+html);if(RAL>1)await (await c.newCDPSession(p)).send('Emulation.setCPUThrottlingRate',{rate:RAL});
     const dort=s=>p.waitForTimeout(s*1000),ded=s=>p.evaluate(s=>__dedans(s),s),clic=s=>p.evaluate(s=>{const e=document.querySelector(s);if(e&&!e.hidden&&e.offsetParent!==null){e.click();return true}return false},s),mo=()=>p.evaluate(()=>document.getElementById('ov').hidden?__froid.moment:__froid.moment==='texte'?'texte':'carte');
     const combat=async()=>{for(let k=0,n=0;k<260&&n<5;k++){await clic('#skip');if(await p.evaluate(()=>!document.getElementById('ov').classList.contains('attend')))await clic('#ov:not([hidden]) #go');n=await mo()==='combat'?n+1:0;await dort(.15)}};
-    const L=F.fins,der=L.length-1,et=s=>p.evaluate(s=>{__froid.et=s},s);
+    const L=SEUL?F.fins.filter(f=>f[0]===SEUL):F.fins,der=SEUL?-1:L.length-1,et=s=>p.evaluate(s=>{__froid.et=s},s);
     /* le dernier coup vient quelques secondes après l'ultime : la fin s'est préparée pendant ce temps, comme en partie */
     const avant=async k=>{const a=(AVANT[id]||(()=>''))(L[k][0]);await ded(F.vie);if(a){await ded(a);for(let i=0;id==='ch5'&&i<120&&!await ded("!!(S.jeu.T&&S.jeu.T.g==='ultime')");i++){await dort(.25);await ded(F.vie)}}for(let i=0;i<12;i++){await ded(F.vie);await dort(.5)}await ded(F.vie)},film=async()=>{let ok=0;for(let k=0,f=0,v=0;k<900&&!ok;k++){await dort(.15);const m=await mo();if(m==='film')f=1;if(m==='carte'&&!f&&++v===12)await clic('#ov:not([hidden]) #go');if(f&&m!=='film'){await dort(2.5);ok=1}}if(!ok)errs.push(id+' '+fin+' : le film de fin ne passe pas')};
-    await dort(2);await clic('#menu [data-diff=normal]');await dort(.7);await clic('#mphP [data-ph="'+(fin?3:1)+'"]');await dort(.6);await combat();
+    await dort(2);await clic('#menu [data-diff=normal]');await dort(.7);await clic('#mphP [data-ph="'+(fin?3:SEUL&&id!=='ch7'?L[0][1]:1)+'"]');await dort(.6);await combat();
     if(fin){await ded('entre(3,null,true,3)');await dort(6);await ded("LB.store.set(LB.key('fin'),'"+fin+"')");await dort(4);await et('fin '+fin);await ded('fin()');await film()}
-    else for(let k=0;k<=der;k++){const f=L[k];if(id==='ch7'){await et('');await ded(F.va(f[1]));await dort(F.charge/1000);await combat()}await dort(1.2);await et(f[0]+' avant');await avant(k);await et(f[0]);try{await ded(f[2])}catch(e){errs.push(id+', '+f[0]+' : '+e.message)}
+    else for(let k=0;k<L.length;k++){const f=L[k];if(id==='ch7'){await et('');await ded(F.va(f[1]));await dort(F.charge/1000);await combat()}await dort(1.2);await et(f[0]+' avant');await avant(k);await et(f[0]);try{await ded(f[2])}catch(e){errs.push(id+', '+f[0]+' : '+e.message)}
       if(k===der&&id!=='ch7'){await film();break}
       /* jusqu'à la carte, ou jusqu'au combat de la partie suivante */let n=0;for(let i=0;i<400;i++){await dort(.15);const m=await mo();if(m==='carte'){await dort(1.5);break}n=m==='combat'&&i>40?n+1:0;if(n>8)break}
-      if(await mo()==='carte'&&k<der){await et('après '+f[0]);await clic('#ov:not([hidden]) #go');await dort(.5);await combat();await dort(2)}await et('')}
+      if(await mo()==='carte'&&(k<der||SEUL)){await et('après '+f[0]);await clic('#ov:not([hidden]) #go');await dort(.5);await combat();await dort(2)}await et('')}
     const r=await releve(p);G.push(...r.G.filter(g=>/ /.test(g.m)));C.push(...r.C.filter(x=>/^\S/.test(x[0])));await c.close()}
   fs.rmSync(path.dirname(html),{recursive:true,force:true});return{id,errs,carte,C,G}}
 module.exports={parcours,fins};

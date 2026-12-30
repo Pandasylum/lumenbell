@@ -300,7 +300,7 @@ const voileL=(c,f,a)=>{f(c);c.globalCompositeOperation='source-atop';c.fillStyle
 function init(l,av){for(const _ of D6.etapes(l,av));}
 /* un calque par étape (LB.prep) ; deja : un autre lieu est en place, ses pièces communes restent */
 function* etapes(l,av,deja){const ici=n=>!l||l===n;
- if(ici(1)){F.p0=plein(c=>porteFond(c));yield;F.p1=plein(porteMur);yield;F.p2=plein(c=>porteSol(c,1));yield;if(!l||av)F.p2a=plein(c=>porteSol(c,0));F.pI=plein(friseV);F.pJ=plein(forme);F.pK=plein(c=>{crochet(c);poudre(c)});yield}
+ if(ici(1)){F.p0=plein(c=>porteFond(c));yield;F.p1=plein(porteMur);yield;if(LB.prep.actif())yield*T6.faces();F.p2=plein(c=>porteSol(c,1));yield;if(!l||av)F.p2a=plein(c=>porteSol(c,0));F.pI=plein(friseV);F.pJ=plein(forme);F.pK=plein(c=>{crochet(c);poudre(c)});yield}
  if(ici(2)){F.rI=plein(friseR);yield;F.r0=plein(rempFond);yield;F.rA=plein(nuA,1);yield;F.rB=plein(nuB,1);yield;F.r2=plein(rempSol);yield;F.r3=plein(rempMeubles)}
  if(ici(3)){F.b0=plein(brFond,1);yield;F.bc=cale(1000,1000,500,500,c=>courant(c,{s:7,r0:104,r1:500,ec:34,v:.8/* plus clair, il se confondait avec l'aspiration du Souffle */}),1.25);yield;F.b1=plein(ruines);yield;F.b2=plein(brSol);yield}
  if(l!==1&&!deja){F.cr=cale(90,70,45,60,creneau);F.po=cale(120,170,60,164,potence);F.cl=cale(64,72,32,14,clocheA);F.ft=cale(180,300,90,220,teteTour);F.fp=cale(230,170,120,90,panRemp);F.fpl=cale(230,170,120,90,c=>voileL(c,c=>panRemp(c,22),.42));F.fel=cale(160,120,70,70,c=>voileL(c,escal,.5));F.fe=cale(160,120,70,70,escal)}}
