@@ -17,7 +17,7 @@ const sommetDe=(images,C,cuit)=>{let pret=false,P=null,cuits=[],/* bâtis, pas e
     /* une recette bâtit beaucoup de calques d'un trait : chacun attend (TARD) et se cuit à son tour, vraiment peint, un par étape */while(faits<cuit.length||dus.length){while(dus.length){const e=dus.shift(),n=!!e.cuis;if(n)e.cuis();if(e.__re)cuits.push([e,e.width,e.height]);if(n){LB.prep.peint(e,true);yield}}
       if(faits<cuit.length){const f=LB.cacheLayer;LB.cacheLayer=(...a)=>{const e=TARD(...a);dus.push(e);return e};try{cuit[faits++]()}finally{LB.cacheLayer=f}yield}}}
   function*ouvre(){const [a,b,d]=images.map(IMAGES.prends);D=d;P={salle:a,ciel:b};for(const k in P2D){P[k]=coupe(d,P2D[k]);yield}yield*cuisine();
-    C.SL.init(P);LB.mem.zero(d);D=null;pret=true}
+    if(C.SL.initP)yield*C.SL.initP(P);else C.SL.init(P);LB.mem.zero(d);D=null;pret=true}
   const la=()=>!!it||images.every(IMAGES.pret);
   return{ouvert:()=>!!P,charge(){if(!pret&&!it)images.forEach(IMAGES.charge)},pret(){if(pret)return true;if(!la()){this.charge();return false}it=it||ouvre();while(!it.next().done);it=null;return true},
     *peu(){this.charge();while(!pret&&!la())yield 'attend';if(!pret)it=it||ouvre();while(it){if(it.next().done)it=null;yield}},
@@ -30,7 +30,7 @@ function neufF(C){const F={hal:1,av:[C.AV0],ar:[C.AR0],beats:[],chocs:[],imp:[],
 /* sous le texte : le manteau du Premier se pose par petits pas (tiede, 11-premier.js) ; son combat s'ouvre alors sans attendre, après « Passer » comme après « Réessayer » */
 function*tiedeP(){const G=C7P.EA.combat(neufF(C7P));while(!G.t.tiede(10))yield}
 /* le même manteau, dans la phase III (un état neuf, rendu aussitôt) */
-function*tiede3(){const s=S;let G;S=neuf(s.key,3);try{const C=kit(),F=neufF(C);jeu3().ouvre(F);G=C.EA.combat(F)}finally{S=s}while(!G.t.tiede(10))yield}
+function*tiede3(n){const s=S;let G;S=neuf(s.key,3,n);try{const C=kit(),F=neufF(C);jeu3().ouvre(F);G=C.EA.combat(F)}finally{S=s}while(!G.t.tiede(10))yield}
 function ouvreP(){const p=S.p,C=kit();regle7(C,C7M.ET.n={easy:0,normal:1,hard:2}[S.dk]);const F=neufF(C);if(S.ph===3)jeu3().ouvre(F);F.grand=C.EA.combat(F);F.grand.F=F;p.F=F;p.o=gt;p.noir=gt;C.corps(F,0)}
 const decale=(K,t0)=>K.map(([a,...r])=>[a+t0,...r]),decale2=(K,t0)=>K.map(([a,b,...r])=>[a+t0,b+t0,...r]);
 /* ses poses changent à l'instant T : la nouvelle suite prend le relais en P2T.lie */
@@ -87,7 +87,7 @@ function cibleP(){if(S.ph===3)return jeu3().cible();const k=S.p.contre,z=k&&k.CT
 /* la partie qui vient, dessinée à blanc dans un état neuf : sa première image n'a plus rien à cuire */function avant3(n){const s=S,g=gt;S=neuf(s.key,3,n);S.mode='intro';/* rejoué image après image, un calque de plus à chaque fois (LB.prep.point) */const f=LB.cacheLayer;LB.cacheLayer=(...a)=>{LB.prep.point();const e=f(...a);LB.prep.peint(e,true);return e};try{jeu3().entre();LB.prep.sans(cx,()=>peintP(cx,g))}finally{LB.cacheLayer=f;S=s}}
 /* le rideau de la scène qui suit le dernier coup */const sceneKo=()=>suite3()?LB.scene.joue('p3mid'+S.part,passe3,S.d.trial):LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);
 function frappeP(k){k.fait=true;const n=LB.bossDmg(S.bossHp,seuils(),k.n),P=S.ph===3?jeu3().cible():C7P.corps(S.p.F,heureP()).tete;LB.parfait.contre(n>=2);S.bossHp=Math.max(0,S.bossHp-n);son('coupF');LB.impact.stop();if(k.R)S.p.us=k.R.r.u1;TF.coup(P[0],P[1],LB.motion.reduced()||S.ph===3/* l'Umbryn : sa chair et la pierre volent déjà, pas de grains bleus */);vies();
-  if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;/* une autre partie suit : pas de victoire encore */const X=suite3();if(X){const L=X.lieu();L.charge();/* son lieu se bâtit pendant cette scène, une pièce à la fois */if(L.peu){LB.mem.use(X.mem);LB.prep.lance(LB.mem.screen(),[()=>L.peu(),()=>avant3(S.part+1)])}}if(!(S.ph===3&&jeu3().ko))sceneKo();if(!X)LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}}
+  if(S.bossHp<=0){S.mode='ko';S.t0=gt;S.held=false;/* une autre partie suit : pas de victoire encore */const X=suite3();if(X){const L=X.lieu();L.charge();/* son lieu se bâtit pendant cette scène, une pièce à la fois */if(L.peu){LB.mem.use(X.mem);LB.prep.lance(LB.mem.screen(),[()=>L.peu(),...X.avance?[]:[()=>tiede3(S.part+1)],()=>avant3(S.part+1)])}}if(!(S.ph===3&&jeu3().ko))sceneKo();if(!X)LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}}
 /* ---------- la défaite ---------- son sort s'éteint, il abat sa hache sur nous, puis repose sa hallebarde (planche, « La défaite ») */
 function meurtP(){const p=S.p,F=p.F,C=kit(),T=heureP(),M=P2T.mort,h=T+M.coup,e=h+M.garde;meurt();p.mort=T;if(S.ph===3){const X=jeu3();X.pose(T);if(X.tombe)return X.tombe(T)}
   const K=[[T-.01,brut(F,T-.01)],[T,brut(F,T)],...C.HACHE(h,M.elan,{haut:{lant:1.2},coup:{lant:1.7}}),[h+.6,{x:-58,y:-142,an:1,a:-.08,bx:0,by:13,v:.7,lant:1.1}],[h+.95,{x:-54,y:-151,gl:-6,p2:23,an:1.6,by:4,a:0}],[e,{...C.B0,by:11,a:-.08}],[e+1,{gl:-6,lant:.55,ra:-.34,a:-.1,by:7}],[e+2.3,{ra:-.38}]];pose2(F,K,T);

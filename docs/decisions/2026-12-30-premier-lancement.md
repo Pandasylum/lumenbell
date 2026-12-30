@@ -38,6 +38,13 @@ Chaque film cuisait ses décors pendant qu'il jouait, à la première image de c
 - C7, avant une fin : beffrois, sommet et village se cuisent une pièce par étape (`tetes`, `commun`, 62-films-dessin.js) ; 63 images des trois films comparées, identiques.
 - Pièges : un ensemble `LB.mem` demandé seulement en passant est rendu 1,5 s après ; un dessin à blanc ne joue ni son ni parole ; lancer deux fois `LB.prep.lance` sur le même écran annule le premier.
 
+## Les trois derniers arrêts (C6, C7)
+Trois préparations trop grosses pour une image, jamais pendant que le joueur doit agir. Plus long arrêt du passage au serveur, avant puis après :
+- C7, fin de phase I, 0,25 à 0,32 s puis 0,08 à 0,13 s. Le manteau du Premier tombe par petits pas (`tiede`), le ciel du sommet se cuit nuage par nuage (`initP`), et les blessures de la salle quittée se taillent un morceau par image (`PS.prevoit`, `taille`).
+- C7 III, partie 1 à 2, 0,24 s puis 0,06 à 0,16 s : même manteau (`tiede3(n)`).
+- C6, dernier contre de la phase II, 0,24 à 0,26 s puis 0,15 s (0,11 s à l'endroit même). La préparation part après la parade réussie. La chute du roi se dessine à blanc par étapes (`coques`), et les cassures de la porte étaient taillées dans le sol du rempart, donc pour rien (`auLieu6`).
+- Images comparées avant et après : 12 instants de la fin du C6 II, les six salles et le sommet du C7, identiques au pixel près.
+
 ## Contrôles
 - `tests/premier-lancement.js chN` (CI) : sauvegarde vide, Hub, carte, menu, Nouveau, intro entière, texte, entrée, combat. Échoue si une image du film, de l'entrée ou du combat qui cuit au moins 0,5 Mpx dépasse ses voisines de 200 ms, ou si le film de fin cuit plus de 6 Mpx en jouant.
 - Images de référence des C1 à C4 : 219 sur 219 inchangées. Les instants des films se comptent depuis leur départ (`tests/references.js`).

@@ -5,7 +5,7 @@
    - chaque morceau garde le dessin de la dalle dont il vient, à sa place ;
    - la lumière ou la braise vient d'en dessous, entre les morceaux, puis refroidit.
    Même chose pour les tours : ce sont des pierres entières, prises dans leur appareil, qui manquent. */
-let LIEU6=1;for(const [n,k] of [['porte',1],['rempart',2],['breche',3]]){const f=D6[n];D6[n]=function(...a){LIEU6=k;return f.apply(this,a)}}
+let LIEU6=1;/* f taille ses cassures dans le sol du lieu k, pendant qu'un autre se joue */const auLieu6=(k,f)=>{const a=LIEU6,b=VUS6,d=DERN6;LIEU6=k;VUS6=[];DERN6=null;try{f()}finally{LIEU6=a;VUS6=b;DERN6=d}};for(const [n,k] of [['porte',1],['rempart',2],['breche',3]]){const f=D6[n];D6[n]=function(...a){LIEU6=k;return f.apply(this,a)}}
 /* [haut du sol, graine, calque], comme dans decors6.js */
 const SOL6={1:[404,15,'p2'],2:[407,25,'r2'],3:[404,35,'b2']},DAL6={};
 /* les mêmes dalles que D6.sol, tirées dans le même ordre */
