@@ -47,6 +47,7 @@ js/29-matiere-lumiere.js
 js/29-matiere-vraie-lumiere.js
 js/29-passe.js
 js/27-seuil.js
+js/28-phrases.js
 js/28-fond-texte.js
 js/28-ui.js
 js/29-parfait.js

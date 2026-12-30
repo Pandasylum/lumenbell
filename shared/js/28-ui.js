@@ -372,7 +372,7 @@ LB.card=(()=>{
   function pret(oui){el.ov.classList.toggle('attend',!oui);el.ov.setAttribute('aria-busy',String(!oui));if(oui&&!el.ov.hidden&&!(LB.settings&&LB.settings.visible()))focus()}
   const focus=()=>{try{el.go.focus({preventScroll:true})}catch(e){}};
   function show(o){
-    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');pret(false);LB.fondTexte.ouvre(el.ov.parentElement,o.prepare)}else pret(true);
+    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');pret(false);LB.fondTexte.ouvre(el.ov.parentElement,o.prepare,true)}else pret(true);
     plein=!!o.plein;prets=o.pret||null;el.ov.classList.toggle('plein',plein);
     el.eye.textContent=o.eye||'';el.title.textContent=o.title||'';
     el.stats.hidden=!o.stats;el.stats.textContent=o.stats||'';
