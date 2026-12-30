@@ -22269,7 +22269,7 @@ function*pose7(){const M=S.m,C=C7P,avant=S.p;S.p=neufP();const debout=S.d.trial;
   M.pr.vu=0;PS.sommet({HX:C.HX,GY:C.GY,fond(c,a){const SL=C.SL; if(!M.pr.vu){M.pr.vu=1;M.pr.o=gt}const T=gt-M.pr.o;SL.cx=480;SL.zoom=1;SL.vent=[0,0];SL.decor(c,a,{sc:.5,ba:.012*Math.sin(T*.7)});lui(c,T,a)},avant(c,a){C.SL.avant(c,a)}});
   const e=document.createElement('canvas');e.width=960;e.height=540;const c=e.getContext('2d');const a=gt;for(const f of [()=>C.SL.decor(c,a,{sc:.5}),()=>lui(c,0,a),()=>C.SL.avant(c,a)]){yield;C.SL.cx=480;C.SL.zoom=1;C.SL.vent=[0,0];f()}LB.mem.zero(e)}
 const GARDE_AV=.7;   
-function avantPart7(){const M=S.m;if(M.blanc7===M.Q||!M.Q||heureM()<M.fin-GARDE_AV)return;M.blanc7=M.Q;LB.mem.zero(PS.garde(M.Q,heureM(),gt+3))}
+function avantPart7(){const M=S.m;if(M.blanc7===M.Q||!M.Q||heureM()<M.fin-GARDE_AV||!C7M.CUITES[M.k+1])return;M.blanc7=M.Q;LB.mem.zero(PS.garde(M.Q,heureM(),gt+3))}
 function part7(){const M=S.m,k=M.k;if(!suitPret(k)){if(k<M7T.salles-1)IMAGES.charge(k+2);return}if(k===M7T.salles-1&&!monte7())return;
   if(BATI&&BATI.L)while(BATI.L.length)BATI.L.shift()();BATI=null;PS.pose(k);LB.mem.use('passage');
   M.pas={k,u:0,T:PS.trajet().T,v:M.court||S.d.trial?M7T.passe.vu:M7T.passe.neuf,I:PS.garde(M.Q,heureM(),gt+3),fini:false}}

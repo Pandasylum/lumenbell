@@ -23,7 +23,7 @@ function*pose7(){const M=S.m,C=C7P,avant=S.p;S.p=neufP();const debout=S.d.trial;
   /* ses calques se cuisent ici, dessinés à blanc */const e=document.createElement('canvas');e.width=960;e.height=540;const c=e.getContext('2d');const a=gt;for(const f of [()=>C.SL.decor(c,a,{sc:.5}),()=>lui(c,0,a),()=>C.SL.avant(c,a)]){yield;C.SL.cx=480;C.SL.zoom=1;C.SL.vent=[0,0];f()}LB.mem.zero(e)}
 /* juste avant de partir, le géant à terre : la salle telle qu'il la laisse, peinte une fois pour rien ; ses blessures sont cuites quand part7 la garde */
 const GARDE_AV=.7;   /* s avant de partir */
-function avantPart7(){const M=S.m;if(M.blanc7===M.Q||!M.Q||heureM()<M.fin-GARDE_AV)return;M.blanc7=M.Q;LB.mem.zero(PS.garde(M.Q,heureM(),gt+3))}
+function avantPart7(){const M=S.m;if(M.blanc7===M.Q||!M.Q||heureM()<M.fin-GARDE_AV||!C7M.CUITES[M.k+1])return;M.blanc7=M.Q;LB.mem.zero(PS.garde(M.Q,heureM(),gt+3))}
 /* il part : dès que ce qui vient est là */
 function part7(){const M=S.m,k=M.k;if(!suitPret(k)){if(k<M7T.salles-1)IMAGES.charge(k+2);return}if(k===M7T.salles-1&&!monte7())return;
   if(BATI&&BATI.L)while(BATI.L.length)BATI.L.shift()();BATI=null;PS.pose(k);LB.mem.use('passage');
