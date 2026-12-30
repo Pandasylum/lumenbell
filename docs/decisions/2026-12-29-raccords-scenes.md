@@ -23,6 +23,9 @@ Kevin : « les entrées et fin de scènes aussi ont été surveillé ? », « Le
 - C7 II : le manteau du Premier se posait d'un trait à l'ouverture du combat ; il se pose par petits pas sous le texte (`tiede`) et sa pose de départ est gardée pour « Réessayer ».
 - C7 I : les nuages du film d'entrée se bâtissent un par un sous le texte.
 
+- Films de fin : C4 et C5, préparés sous la carte de victoire. C3 et C6, le film reprend des calques du combat : le combat est rendu d'abord, puis le film se prépare derrière le fond à la lanterne, sans texte (`LB.fondTexte.film`).
+- `LB.prep` : `yield 'attend'` quand il n'y a rien à faire avant l'image suivante (une image qui se charge), au lieu de tourner à vide.
+
 ## Contrôle (outils, rien n'échoue, à juger à l'œil)
 - `tools/scenes-bandes.js` : bandes d'images de chaque jointure, telles que le joueur les voit.
 - `tools/scenes-chemins.js` : lancement direct de chaque phase, texte et scène passés tout de suite ; pire image, vie au moment d'avoir la main.
