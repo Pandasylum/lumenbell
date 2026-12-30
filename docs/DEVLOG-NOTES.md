@@ -771,3 +771,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 29 déc. : on entre dans la tour d'abord, la carte s'y déplie et le jeu se prépare derrière elle : le menu ne saccade plus en arrivant. À l'ultime de la Fonderie, les bras, les pouces et la chaîne du Colosse ne sautent plus.
 - 29 déc. : la carte se déplie à chaque entrée dans une tour, une lanterne s'y allume pendant la préparation. Le Colosse enchaîne ses ultimes depuis sa pose, sans image qui se superpose ; au Clocher, il décroche son marteau de son dos.
 - 29 déc. : dans les Chapitres II à V, les boss passent d'un geste au suivant sans saut de bras. Au VII, le Premier ne disparaît plus d'un coup quand la nuit tombe. Moins de dessins par image aux Chapitres II, V et VII.
+- Intro du Chapitre I : quand la chaîne du Colosse casse, le bas du maillon rompu tombe avec le reste au lieu de rester suspendu en l'air.
