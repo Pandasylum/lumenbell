@@ -10,9 +10,14 @@ const toile5=(i,c,q)=>{LB.mem.use('toiles5');const e=TOILES5[i]||(TOILES5[i]=LB.
 const borne5=(x,m,B,q)=>{q=q||1;x.setTransform(1,0,0,1,0,0);x.beginPath();x.rect(Math.floor((B[0]*m.a+m.e)/q),Math.floor((B[1]*m.d+m.f)/q),Math.ceil((B[2]-B[0])*m.a/q)+1,Math.ceil((B[3]-B[1])*m.d/q)+1);x.clip();return x};
 /* dessins cuits à leur premier usage et rendus au changement d'écran. ens5(nom, écrans) = un ensemble de LB.mem ;
    .cuve(recettes, Q) : Q.x se cuit quand on le lit ; Q.jette('x y') rend ces pièces, refaites si on les relit ; .oubli(f) : f vide un cache lié */
+/* préparation sous un texte : un dessin à blanc est rejoué, une pièce de plus à chaque fois (LB.prep.point) ; une pièce demandée par une autre se cuit avec elle */
+const PIECE5={oui:false,n:0,fait(f){if(this.oui&&!this.n)LB.prep.point();this.n++;try{return f()}finally{this.n--}},une(f){this.oui=true;try{f()}finally{this.oui=false;this.n=0}},
+  /* un très grand dessin en plusieurs temps : g(c) rend un itérateur, un yield par temps ; hors d'une préparation, tout d'un trait */
+  suite(cuire,g){let it;const L=cuire(c=>{it=g(c);it.next()});L.suite=it;return L},
+  finit(L){while(L&&L.suite){if(this.oui&&!this.n)LB.prep.point();this.n++;try{if(L.suite.next().done)L.suite=null}finally{this.n--}LB.prep.peint(L)}return L}};
 const ens5=(nom,uses)=>{const F=[],use=()=>LB.mem.use(nom),rend=v=>{if(!v||typeof v!=='object')return;if(v.getContext)LB.mem.zero(v);else Object.values(v).forEach(rend)};LB.mem.set(nom,{uses,free(){for(const f of F)f()}});
   return{use,oubli(f){F.push(f)},
-    cuve(REC,Q,sous){let C={};Q=Q||{};F.push(()=>{for(const k in C)rend(C[k]);C={}});for(const k in REC)Object.defineProperty(Q,k,{get(){use();return C[k]||(C[k]=sous?sous(REC[k]):REC[k]())}});Object.defineProperties(Q,{cuit:{value:k=>!!C[k]},jette:{value:n=>{for(const k of n.split(' ')){rend(C[k]);delete C[k]}}}});return Q}}};
+    cuve(REC,Q,sous){let C={};Q=Q||{};F.push(()=>{for(const k in C)rend(C[k]);C={}});for(const k in REC)Object.defineProperty(Q,k,{get(){use();const L=C[k]||(C[k]=PIECE5.fait(sous?()=>sous(REC[k]):REC[k]));return L.suite?PIECE5.finit(L):L}});Object.defineProperties(Q,{cuit:{value:k=>!!C[k]},jette:{value:n=>{for(const k of n.split(' ')){rend(C[k]);delete C[k]}}}});return Q}}};
 const GEANT5=ens5('c5-geant',['p1','p2','p3']),ARGENTE5=ens5('c5-argente',['p1','p2','p3']),CRYPTE5=ens5('c5-crypte',['p1','outro']),UNI5=ens5('c5-cendre-argent',['p3']),CHAMBRE5=ens5('c5-chambre',['p3']);
 /* cuit d'avance, une pièce par appel ; rend false quand tout l'est. L : [[Q, 'a b c'], ...] */
 const devance5=L=>{for(const [Q,k] of L)for(const n of k.split(' '))if(!Q.cuit(n)){Q[n];return true}return false};

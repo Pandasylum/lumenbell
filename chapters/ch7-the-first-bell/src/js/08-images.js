@@ -16,12 +16,14 @@ const IMAGES=(()=>{const L=new Map(),sac=()=>window.LB_IMG=window.LB_IMG||{};
    La montée emporte le dessin de six chapitres et du sommet : leurs modules cuisaient d'avance des calques qu'elle ne montre jamais (cent mégaoctets). Même appel que LB.cacheLayer, même canvas rendu ; tant que personne ne le dessine, ne lit sa taille ou ne peint dessus, il est vide. */
 /* un calque presque vide des films : rogné à ce qui est peint (LB.rogne), il se pose comme l'original (drawImage à quatre mesures, ci-dessous) ; L : la liste des calques à rendre */
 const rogne7=(e,L)=>{const R=LB.rogne(e);if(R!==e){R.rogne7=true;R.l=e.l;R.h=e.h;L.push(R)}return R};
+/* sous un texte, un dessin à blanc est rejoué, un calque de plus à chaque fois (LB.prep.point) ; celui qu'un autre demande se cuit avec lui */
+const PIECE7={oui:false,n:0,fait(f,c){if(!this.oui)return f();if(!this.n)LB.prep.point();this.n++;try{f()}finally{this.n--}LB.prep.peint(c,true)},une(f){this.oui=true;try{f()}finally{this.oui=false;this.n=0}}};
 const TARD=(()=>{const P=CanvasRenderingContext2D.prototype,C=HTMLCanvasElement.prototype;for(const f of ['drawImage','createPattern']){const d=P[f];P[f]=function(i,...a){if(i&&i.cuis)i.cuis();if(i&&i.rogne7&&a.length===4)a=LB.place(i,a);return d.call(this,i,...a)}}
   /* les palettes changées en cours de route (pile : [palette, teinte, valeur d'avant]) : un calque se peint avec celles de sa création */
   const pile=[],sous=(S,f)=>{const avant=[],met=(R,k,v)=>{avant.push([R,k,R[k]]);R[k]=v};for(let i=pile.length-1;i>=0;i--)for(const [R,k,v] of pile[i])met(R,k,v);for(const q of S)met(...q);try{f()}finally{for(let i=avant.length-1;i>=0;i--){const [R,k,v]=avant[i];R[k]=v}}};
   const tard=(w,h,draw,o)=>{o=o||{};const S=pile.flatMap(q=>q.map(([R,k])=>[R,k,R[k]]));const k=o.k||LB.dpr,rd=o.round||Math.ceil,ty=Math.floor((o.y0||0)*k),c=document.createElement('canvas');
     const rends=()=>{delete c.cuis;delete c.width;delete c.height;delete c.getContext};
-    const cuis=()=>{rends();c.width=rd(w*k);c.height=Math.max(1,rd(h*k)-ty);const paint=e=>sous(S,()=>{const x=e.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x)});paint(c);if(LB.mem){LB.mem.watch(c);if(!o.jet)LB.mem.keep(c,paint)}};
+    const cuis=()=>PIECE7.fait(cuis0,c),cuis0=()=>{rends();c.width=rd(w*k);c.height=Math.max(1,rd(h*k)-ty);const paint=e=>sous(S,()=>{const x=e.getContext('2d');x.setTransform(k,0,0,k,0,-ty);draw(x)});paint(c);if(LB.mem){LB.mem.watch(c);if(!o.jet)LB.mem.keep(c,paint)}};
     c.width=c.height=0;c.cuis=cuis;c.getContext=(...a)=>{cuis();return c.getContext(...a)};
     for(const n of ['width','height'])Object.defineProperty(c,n,{configurable:true,get(){cuis();return c[n]},set(v){/* vidé avant d'avoir servi : il reste vide */if(v){cuis();c[n]=v}}});
     return c};

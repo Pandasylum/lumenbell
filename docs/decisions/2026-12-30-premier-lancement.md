@@ -28,6 +28,11 @@ Chaque film cuisait ses décors pendant qu'il jouait, à la première image de c
 - C2, film de fin : tous ses décors tiennent ensemble, 32 Mo de calques au lieu de 21. C'est le prix d'un film sans arrêt ; relevé dans `tests/squelette-ecarts.json`.
 - C3 : la teinte d'un villageois dans la brume dépendait de celui dessiné le premier ; elle ne dépend plus que de lui.
 - C7, phase I : chaque géant se bâtissait d'un trait en se levant. Celui de la salle 1 se cuit sous le texte, les suivants pendant que le Veilleur entre. « Réessayer » garde celui de la même salle. L'encre qui les couvre demande quatre fois moins de calcul, image égale à 11/255 près sur quelques pixels.
+- C5, coups finals : l'explosion et la chute se dessinent à blanc pendant l'ultime (`finABlanc`), plus rien ne se cuit au coup.
+- C7, mémoire : nuages, porche et beffrois ne gardent que ce qui est peint (`rogne7`) ; la carte des Flèches rend ses toiles en se fermant, dans toutes les tours.
+- C7, passages : la garde du Premier est peinte juste avant le départ ; la partie 2 se cuit un calque par image. Partie 2 à 3, laissé : écran noir uni, immobile, horloge du jeu arrêtée, le son continue.
+- Lanterne sous un texte ou une carte : un gros calque se peint dès qu'il est cuit (`LB.PREP_T.gros`), sinon plusieurs se peignaient dans la même image. `LB.prep.parPieces` (C6), `PIECE5` (C5, avec `suite` pour un décor peint en plusieurs temps) et `PIECE7` (C7) découpent ce qui se cuisait d'un trait. Un `STOP` lancé dans un itérateur le tue : `LB.prep.point()` seulement dans une tâche rejouable.
+- Écarts d'image de ce découpage : 1/255 sur quatre ou cinq valeurs d'un décor (C5 III, C6 I), rien ailleurs. Films du C7 : quelques bords de la chaîne à ressort du Premier.
 - Pièges : un ensemble `LB.mem` demandé seulement en passant est rendu 1,5 s après ; un dessin à blanc ne joue ni son ni parole ; lancer deux fois `LB.prep.lance` sur le même écran annule le premier.
 
 ## Contrôles

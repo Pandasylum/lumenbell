@@ -107,7 +107,7 @@ function avanceM(dt){const M=S.m;S.dt=dt;if(!M)return;const e=gt-S.t0;
   if(S.mode==='intro'||S.mode==='card'&&!M.p.vu){/* la carte est devant lui : il attend */const la=heureM()>=M7T.carte;/* lu avant de retenir l'heure : après, l'arrondi pouvait la laisser juste dessous, et la carte ne venait jamais */if(la)M.t0=gt-M7T.carte;if(S.mode==='intro'&&(S.d.trial||la&&!filmFond()))carteEntree();return}
   M.p.vu=1;while(M.sons.some(s=>heureM()>=s.t)){const i=M.sons.findIndex(s=>heureM()>=s.t),s=M.sons.splice(i,1)[0];if(heureM()-s.t<.3)son(s.n,s.v)}
   if(S.mode==='dead'){if(e>=TPS.mort)carteDefaite();return}
-  if(M.gagne){if(!M.fait&&heureM()>=M.Q.choc)frappe7();if(heureM()>=M.fin&&(S.mode==='play'||S.mode==='ko'))quitte();if(S.mode==='play')S.runT+=dt;return}
+  if(M.gagne){if(!M.fait&&heureM()>=M.Q.choc)frappe7();if(M.fait&&!LB.motion.reduced())avantPart7();if(heureM()>=M.fin&&(S.mode==='play'||S.mode==='ko'))quitte();if(S.mode==='play')S.runT+=dt;return}
   if(S.mode!=='play')return;
   S.runT+=dt;LB.hero.step(S.pl,dt);
   if(M.leurre){/* il ne se remet pas avant le vrai coup */const q=M.leurre,r=(TENU(q)?q.a0:q.imp||q.pl)-(heureM()-M.p.t);if(S.pl.s==='ready'||S.pl.s==='recover'&&S.pl.rk==='act'){S.pl.s='recover';S.pl.t=0;S.pl.rk='leurre';S.pl.rd=Math.max(.1,r*M7T.mord)}}

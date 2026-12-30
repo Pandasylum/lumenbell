@@ -762,7 +762,7 @@ const {cl,lp,rn,lg,poly,css,ramp,teinte,mx}=LB.vol,
  X1=1130,
  LA=1300,
  FIN=LB.coarse?.62:1,
- toile=(l,h,q,f)=>{q*=FIN;const e=NEUF();e.width=Math.ceil(l*q);e.height=Math.ceil(h*q);const c=e.getContext('2d');c.imageSmoothingQuality='high';c.scale(q,q);f(c);e.l=l;e.h=h;return e},
+ toile=(l,h,q,f)=>{q*=FIN;const e=NEUF();e.width=Math.ceil(l*q);e.height=Math.ceil(h*q);const c=e.getContext('2d');c.imageSmoothingQuality='high';c.scale(q,q);f(c);e.l=l;e.h=h;LB.prep.peint(e);return e},
  toileR=(...a)=>rogne7(toile(...a),LC);
 const VU=13.6;
 const CA={x:0,h:0,z:0,vx:480,vy:270,p(X,h,Z){const s=F/Math.max(1,Z-this.z);return[this.vx+(X-this.x)*s,this.vy+(this.h-h)*s,s]}};
@@ -2176,6 +2176,7 @@ const FILMS={intro:[[9.4,plan1],[8,plan2],[8.6,plan3],[17.8,plan4],[6.5,plan5]],
  partager:[[F1.d,fin1],[F2.d,fin2],[F3.d,fin3],[F3B.d,fin3b],[F4.d,fin4],[F5.d,fin5],[F6.d,fin6]],
  briser:[[G1B.d,finB1],[G2A.d,finB2],[G2B.d,finB3],[G3A.d,finB4],[G3B.d,finB5],[G4B.d,finB6],[G5B.d,finB7]],
  porter:[[P1.d,finP1],[P2.d,finP2],[P3.d,finP3],[P4.d,finP4],[P4B.d,finP4b],[P5.d,finP5],[P6.d,finP6]]};
-return{films:FILMS,fins,batiP,pret,prepare,oublie}})();
+/* les six beffrois des autres tours, un par étape */function*tetes(){for(const [n] of SIX){const T=B.tt||(B.tt={});if(!T[n]){T[n]=tete6(n);yield}}}
+return{films:FILMS,fins,batiP,tetes,pret,prepare,oublie}})();
 const APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];
 return {I7,rends,APPELS}};

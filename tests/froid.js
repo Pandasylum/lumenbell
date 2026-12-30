@@ -36,7 +36,7 @@ async function parcours(b,id){
   const lit=async()=>{const r=await releve(p);carte=carte||r.carte;C.push(...r.C);G.push(...r.G)};
   await page({n:+id.slice(2)});await lance(1);await auCombat('premier passage');await lit();
   if(RETOUR){await page({n:+id.slice(2),revu:true},1);await et('retour');await lance(1);await auCombat('retour',1);await et('réessayer');await p.evaluate(()=>document.getElementById('retryBtn').click());await dort(3);
-    for(const n of [2,3]){await et('phase '+n);await p.evaluate(()=>document.getElementById('menuBtn').click());await dort(1);await lance(n);await auCombat('phase '+n,1)}await lit()}
+    for(const n of [2,3]){/* C6 : départ direct, page neuve ; après « Réessayer » puis « Menu » le relevé n'y voyait pas venir le combat */if(id==='ch6'){await lit();await page({n:6,revu:true},1);await et('phase '+n)}else{await et('phase '+n);await p.evaluate(()=>document.getElementById('menuBtn').click());await dort(1)}await lance(n);await auCombat('phase '+n,1)}await lit()}
   await c.close();return{id,errs,carte,C,G}}
 /* la fin, après le dernier combat : dernier coup, mort, carte de victoire, film de fin, retour au menu (FINS, tests/squelette-page.js) ; au Chapitre VII, ses trois fins, du dernier choix au menu */
 async function fins(b,id){const F=FINS[id],errs=[],G=[],C=[],html=copie(SITE+'/'+id+'/index.html',id+'-froid'+process.pid);let carte=0;

@@ -28,14 +28,14 @@ function platine(c){const r=rn(63),x0=572,y0=88,x1=640,y1=156,av=p=>D.rec(V,p,1.
   brise(c,[A[0],[lp(A[0][0],A[1][0],.55),A[0][1]+.5]],T('fer',.95,.85),1.3);brise(c,[[lp(A[0][0],A[1][0],.66),A[0][1]],[A[1][0]-3,A[0][1]+.4]],T('fer',.85,.7),1);brise(c,[A[0],[A[0][0],lp(A[0][1],A[3][1],.7)]],T('fer',.85,.7),1);
   /* goujons : tête carrée martelée, chacun de travers, son ombre et sa rouille */for(const [u,w,a] of [[.15,.16,.2],[.85,.15,-.35],[.86,.85,.5],[.14,.86,-.1]]){const x=lp(A[0][0],A[1][0],u),y=lp(A[0][1],A[3][1],w);K5.ombre(c,x+2,y+3,8.5,8,.75);c.save();c.translate(x,y);c.rotate(a);const z=4.6;poly(c,[[-z,-z],[z,-z*.9],[z,z],[-z*.9,z]],T('fer',.2));poly(c,[[-z,-z],[z,-z*.9],[z*.5,-z*.45],[-z*.5,-z*.5]],T('fer',.86));poly(c,[[-z,-z],[-z*.5,-z*.5],[-z*.45,z*.5],[-z*.9,z]],T('fer',.62));poly(c,[[z,-z*.9],[z,z],[z*.5,z*.5],[z*.5,-z*.45]],T('fer',.22));poly(c,[[-z*.5,-z*.5],[z*.5,-z*.45],[z*.5,z*.5],[-z*.45,z*.5]],T('fer',.5));c.fillStyle=T('rouille',.5,.5);c.fillRect(-z*.2,0,z*.9,z*.8);c.restore()}
   /* l'œil : un demi-anneau soudé, la chaîne y passe */const X=604,Y=123;K5.ombre(c,X+5,Y+7,25,21,.7);/* même fer forgé que les maillons */const O=new Path2D();O.ellipse(X,Y,16,14.5,0,0,TAU);LB.chaine((r,v,al)=>r==='ombre'?'rgba(7,4,16,'+al+')':T(r,v,al)).ferP(c,O,10,.6,0,1)}
-function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
+/* un yield : la suite peut se peindre à l'image d'après (PIECE5.suite) */const fond=c=>{for(const _ of fondP(c));};function* fondP(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
   /* ---- nef : quatre travées noyées dans le jour ---- */
   {const N=5,e=NEF.map(p=>D.rec(V,p,.26));poly(c,e,'#e9ebe6');for(let i=0;i<7;i++){c.fillStyle=T('pierre',.62+.05*i);c.fillRect(290+i,341-i*4.4,44-i*2,3.4);c.fillStyle=T('pierre',.36+.07*i);c.fillRect(290+i,344.2-i*4.4,44-i*2,1.2)}
     for(let j=N-1;j>=0;j--){const a=Math.pow(.76,j),b=Math.pow(.76,j+1),Q=NEF.map(p=>D.rec(V,p,a)),z=.1+.13*j;D.voute(c,V,Q,b/a,2,(u,v)=>z+(u<.3?.16:u>.7?.02:.05)+.12*v,11+j);
       const y0=V[1]+(394-V[1])*b,y1=V[1]+(394-V[1])*a,xl=Q[0][0],xr=Q[Q.length-1][0],bl=D.rec(V,NEF[0],b)[0],br=D.rec(V,NEF[NEF.length-1],b)[0];const SO=[[bl,y0],[br,y0],[xr,y1],[xl,y1]];poly(c,SO,T('pierre',.13+.1*j));
       /* le sol dallé de l'allée ; le jour s'y couche, au milieu */{const nr=j<2?3:j<3?2:1,F=f=>{for(let z=0;z<nr;z++){const v0=Math.pow(z/nr,1.12),v1=Math.pow((z+1)/nr,1.12);for(let m=0;m<4;m++){const d=z+j&1?.12:0,u0=m?(m-d)/4:0,u1=m<3?(m+1-d)/4:1,e=.012,q=[D.bil(SO,u0+e,v0+.03),D.bil(SO,u1-e,v0+.03),D.bil(SO,u1-e,v1-.03),D.bil(SO,u0+e,v1-.03)];D.taille(c,q,0,0,f+.12*j+.07*(((m*5+z*3+j)%4)/3-.5),1,j*50+z*7+m)}}};F(.24);c.save();c.clip(K5.forme([[lp(bl,br,.36),y0],[lp(bl,br,.74),y0],[lp(xl,xr,.72),y1],[lp(xl,xr,.26),y1]]));poly(c,SO,T('pierre',.36+.1*j));F(.5);c.restore()}depot(c,xl,lp(xl,xr,.2),y1,7*a,j+3);depot(c,lp(xl,xr,.8),xr,y1,6*a,j+9);
       const I=NEF.map(p=>D.rec([262,300],p,.9)).map(p=>D.rec(V,p,a));/* l'arc-doubleau : ses claveaux, puis son arête prise par le jour du fond */D.rangClaveaux(c,Q,I,(q,u)=>.15+.13*j+(u<.4?.1:0),j*19+7,Math.max(9,25*a),{k:.9});c.lineJoin='round';brise(c,I,T('pierre',.5+.1*j,.7),Math.max(.7,1.3*a));
-      D.brume(c,V[0]-8,V[1]-26,70*a+22,84*a+16,.13,'226,230,228')}}
+      D.brume(c,V[0]-8,V[1]-26,70*a+22,84*a+16,.13,'226,230,228')}}yield;
   /* ---- alcôve ---- */
   {const k=.72;c.save();c.beginPath();ALC.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.clip();
     const mf=(q,x)=>D.assises(x||c,null,[430,20,420,380],31,66,q,31,{});
@@ -46,11 +46,11 @@ function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
     D.penombre(c,[[570,20],[772,20],[852,120],[850,404],[556,404]],12,z=>mf((x,y)=>.45-.08*(y/400)-.24*fin(x),z));D.penombre(c,[[596,20],[752,20],[850,170],[850,404],[584,404]],12,z=>mf((x,y)=>.9-.34*Math.pow(y/400,1.3)-.12*Math.abs(x-690)/160-.5*fin(x),z));
     /* coulures sombres et salpêtre */B(c,null,[600,60,230,240],18,T('pierre',.1,.08),5,1.57,60,7);B(c,null,[600,60,230,240],14,T('cendre',.98,.12),6,1.57,50,6);
     platine(c);
-    c.restore()}
+    c.restore()}yield;
   /* ---- mur de face, presque noir ---- */
   const vf=(x,y)=>.085+.13*Math.pow(Math.max(0,1-Math.hypot((x-262)/200,(y-300)/220)),1.4)+.1*Math.pow(Math.max(0,1-Math.hypot((x-980)/200,(y-300)/220)),1.2)+.02*(y>330);
   D.mur(c,[-AI,-10,1300,406],[NEF,ALC],33,74,vf,21,{});
-  D.claveaux(c,NEF,24,p=>.2+.26*cl((p[0]-230)/130),51);D.claveaux(c,ALC,34,p=>.16+.4*cl((p[0]-700)/240),52);
+  D.claveaux(c,NEF,24,p=>.2+.26*cl((p[0]-230)/130),51);D.claveaux(c,ALC,34,p=>.16+.4*cl((p[0]-700)/240),52);yield;
   /* voûte : voûtains noirs, nervures qui partent des piliers */
   c.fillStyle='rgba(5,6,11,.62)';c.fill(new Path2D(`M${-AI} -10H1130V96Q1070 20 1010 96Q960 -20 752 -14Q500 -16 443 92Q380 -10 262 -10Q120 -8 66 92Q10 0 ${-AI} 60Z`));
   for(const [P,k] of [[[[443,96],[400,8],[262,-16]],.42],[[[66,96],[110,4],[262,-16]],.2],[[[66,96],[30,20],[-100,-10]],.12],[[[443,96],[474,-6],[600,-22]],.7],[[[1012,96],[980,-6],[880,-22]],.5],[[[1012,96],[1050,20],[1140,-4]],.2]])D.nervure(c,P,15,k);
@@ -60,7 +60,7 @@ function fond(c){c.fillStyle='#08090f';c.fillRect(-AI,0,1300,H);
     const J1=SB.map(p=>ht(p,1)),J2=SB.map((p,i)=>ht(p,1.75+.35*RB()));for(const [A,B,v0] of [[J1,J2,.52],[SB,J1,.34]])for(let i=1;i<SB.length;i++){const q=[A[i-1],A[i],B[i],B[i-1]],v=v0+.24*cl((740-q[0][0])/170)-.1*RB();poly(c,q,T('pierre',v));brise(c,[q[0],q[3]],T('pierre',Math.max(.03,v-.24)),1.3);brise(c,[[q[0][0]+1.3,q[0][1]],[q[3][0]+1.3,q[3][1]]],T('pierre',v+.14,.6),.8);poly(c,[q[0],q[1],[lp(q[1][0],q[2][0],.35),lp(q[1][1],q[2][1],.3)],[lp(q[0][0],q[3][0],.25),lp(q[0][1],q[3][1],.4)]],T('pierre',v-.09,.8));if(RB()<.6)brise(c,[q[3],q[2]],T('pierre',Math.min(1,v+.2),.7),1)}
     brise(c,J1,T('pierre',.2,.7),1.2);for(let i=2;i<SB.length-1;i++)if(RB()<.5)brise(c,[SB[i-1],SB[i]],T('pierre',.95,.7),1.1)}}
   /* piliers ronds */D.pilier(c,66,400,306,21,{sd:1,k:.34,v:.1});D.pilier(c,-104,406,312,24,{sd:1,k:.16,v:.07});D.pilier(c,1012,402,308,25,{sd:-1,k:.72,v:.1});
-  if(PILC)moignons(c);else{fut(c,1);jours(c)}
+  if(PILC)moignons(c);else{fut(c,1);jours(c)}yield;
   /* ---- sol : dalles sombres, un pan de jour couché dessus ---- */
   const so=(q,a,b,x)=>D.dalles(x||c,V,394,q,15,a==null?{w:112}:{w:112,x0:a,x1:b});so((x,y)=>.15+.03*Math.sin(x*.01)-.05*((y-394)/150));
   D.penombre(c,[[556,392],[1000,392],[1132,602],[416,602]],16,z=>so(()=>.34,390,1130,z));D.penombre(c,[[600,392],[962,392],[1069,602],[490,602]],16,z=>so((x,y)=>.66-.12*((y-394)/150),460,1100,z));
@@ -134,7 +134,7 @@ function tiede(c,t,k){c.save();c.lineCap='round';veines().forEach((L,j)=>{for(le
 /* les calques de la salle. M la dune et ses objets, M2 sans la main, M3a et M3b la dune qui s'affaisse et le reste ; BR* la salle brûlée, BRN le mur dont les peaux sont tombées ; PP le mur sans le pilier */
 /* les deux bannières des bords : à part, elles bougent ; celle de gauche garde l'ombre du bord */
 const BAN=()=>D.voile(-20,112,58,168,.16,7,ombreG),BAN2=()=>D.voile(1078,120,54,160,.24,8);
-let Q5=CRYPTE5.cuve({F:()=>D.cuire(fond),V1:BAN,V2:BAN2,M:()=>D.rogne(D.cuire(devant)),M2:()=>D.rogne(D.cuire(c=>devant(c,1))),M3a:()=>D.rogne(D.cuire(c=>devant(c,1,1))),M3b:()=>D.rogne(D.cuire(c=>devant(c,1,2))),A:()=>D.rogne(D.cuire(avant,1)),TB:()=>LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),TBF:()=>LB.cacheLayer(100,64,c=>siege(c,1),{jet:true,k:3}),fer:()=>fermoir(),CH:()=>D.chaud([Q5.F],222,392,250,.95),/* la même lueur, le pilier tombé */CHP:()=>D.chaud([Q5.F,pilPatch],222,392,250,.95),
+let Q5=CRYPTE5.cuve({F:()=>PIECE5.suite(D.cuire,fondP),V1:BAN,V2:BAN2,M:()=>D.rogne(D.cuire(devant)),M2:()=>D.rogne(D.cuire(c=>devant(c,1))),M3a:()=>D.rogne(D.cuire(c=>devant(c,1,1))),M3b:()=>D.rogne(D.cuire(c=>devant(c,1,2))),A:()=>D.rogne(D.cuire(avant,1)),TB:()=>LB.cacheLayer(100,64,c=>siege(c),{jet:true,k:3}),TBF:()=>LB.cacheLayer(100,64,c=>siege(c,1),{jet:true,k:3}),fer:()=>fermoir(),CH:()=>D.chaud([Q5.F],222,392,250,.95),/* la même lueur, le pilier tombé */CHP:()=>D.chaud([Q5.F,pilPatch],222,392,250,.95),
   BR1:()=>D.rogne(D.cuire(murBrule)),BR2:()=>D.rogne(D.cuire(solBrule)),BR3:()=>D.rogne(D.cuire(duneBrulee)),BRN:()=>D.rogne(D.cuire(c=>murBrule(c,1))),
   PP:()=>LB.cacheLayer(130,430,x=>{x.translate(-380,0);PILC=1;fond(x);PILC=0},{jet:true,k:LB.finDecor||Math.min(LB.dpr,1.5)})});
 /* la même salle, peinte plus haute (menu) : salle(h) cuit ses calques, dans(q,f) dessine avec eux ; ceux du combat ne bougent pas */
