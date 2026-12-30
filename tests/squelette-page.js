@@ -103,8 +103,9 @@ async function mesure(b,html,id,seules){
       return fin(o,T.combat*HZ/1000,pal,ms)}])),
     ...Object.fromEntries(['intro','outro'].map(k=>[k,async o=>{const {pg}=o;await pg.waitForTimeout(400);
       if(!await clic(pg,'#'+k+'Btn'))throw new Error('bouton ▶ '+k+' absent du menu');
-      await pg.waitForTimeout(T.charge);await avance(pg,100);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],leg={};let n=0,plan=-1,dit=null;
       const joue=()=>pg.evaluate(()=>{const c=document.getElementById('cine');return!!c&&!c.hidden});
+      await pg.waitForTimeout(T.charge);/* préparé derrière la lanterne (LB.fondTexte.film), le film s'ouvre quand ses images sont là */for(let i=0;i<150&&!await joue();i++){await avance(pg,100);await pg.waitForTimeout(50)}if(!await joue())throw new Error('le film '+k+' ne s\'ouvre pas');
+      await avance(pg,100);const ms=await pg.evaluate(n=>__sq.chrono(n),T.images);await debut(pg);const pal=[],leg={};let n=0,plan=-1,dit=null;
       while(await joue()&&n<240){await avance(pg,T.cine-100);await pg.evaluate(()=>{__sq.pieds=[];__sq.note=true});await avance(pg,100);
         const l=await pg.evaluate(()=>{__sq.note=false;const p=document.getElementById('cineCap'),m=[...p.querySelectorAll('i')];if(!m.length||+p.style.opacity<.3)return{txt:p.textContent,sur:null};
           const r=m.map(e=>e.getBoundingClientRect()),g={l:Math.min(...r.map(x=>x.left)),r:Math.max(...r.map(x=>x.right)),t:Math.min(...r.map(x=>x.top)),b:Math.max(...r.map(x=>x.bottom))};
