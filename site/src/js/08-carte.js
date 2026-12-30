@@ -25,7 +25,7 @@ const charge=(racine,fait,rate)=>{const s=document.createElement('script');s.src
    .then(([fond,brume])=>fait(fond,Object.fromEntries(brume),A.data),rate)};document.head.appendChild(s)};
 /* à l'arrivée au Hub, la carte due se charge d'avance ; tout est rendu à la fermeture */
 let PRE=null;const precharge=racine=>PRE||(PRE=new Promise((ok,non)=>charge(racine,(...a)=>ok(a),()=>{PRE=null;non()})));
-const style=()=>{if(CSS)return;CSS=document.createElement('style');CSS.textContent='#lbCarte{position:fixed;inset:0;z-index:130;touch-action:none;animation:lbcarte .3s ease}#lbCarte.part{opacity:0;transition:opacity '+FONDU+'ms ease;pointer-events:none}#lbCarte canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}#lbCarte.pret canvas{opacity:1}'+
+const style=()=>{if(CSS)return;CSS=document.createElement('style');CSS.textContent='#lbCarte{position:fixed;inset:0;z-index:130;touch-action:none;animation:lbcarte .3s ease}#lbCarte.part{opacity:0;transition:opacity '+FONDU+'ms ease;pointer-events:none}#lbCarte canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}#lbCarte.pret canvas{opacity:1}#lbCarte.sans canvas{transition:none}'+
  '#lbCarte .mbtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:56px;height:48px;padding:0;cursor:pointer}#lbCarte .mbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}@keyframes lbcarte{from{opacity:0}}'+
  '';document.head.appendChild(CSS)};
 /* la tour du centre en peinture sur soie, sur le gabarit de la pièce prêtée par le Hub : des lavis, puis le filet d'or. Peinte par le code, jamais posée dans l'image. */
@@ -55,7 +55,9 @@ const peinte7=src=>{const W=src.width,H=src.height,e=toileDe(W,H),g=e.getContext
  filet([[202,346],[290,338],[378,346]],3.4,1);filet([[214,392],[290,402],[366,392]],3.4,1);filet([[234,394],[232,480],[238,590]],3.6,1);filet([[346,394],[348,480],[350,590]],2.8,1);filet([[234,592],[290,604],[350,592]],3.2,1);
  filet([[234,594],[218,720],[192,860],[172,960]],3.8,1);filet([[350,594],[372,720],[396,860],[420,960]],3,1);filet([[250,640],[236,860],[216,990]],2.4,1,.7);filet([[338,640],[354,860],[372,990]],2.2,1,.6);
  /* le pied se fond dans la mer de nuages */g.globalCompositeOperation='destination-out';const f=g.createLinearGradient(0,880,0,1060);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'#000');g.fillStyle=f;g.fillRect(0,880,579,340);return e};
-/* o = {n : la zone atteinte, arrivee : à l'arrivée au Hub (sans bouton, un appui passe), sept : la tour du centre {img, ax, ay, k : échelle, pts, centre, debout}, onPart : dès que la carte commence à se retirer, racine : '' au Hub, '../' dans un chapitre, attend : dans une tour, attend(pret) est appelé une fois la carte immobile (27-seuil.js) et elle reste tant que pret() n'a pas été appelé ; un appui l'amène à sa fin, onFin : à la fin de l'ouverture ou d'un appui, onFerme} ; rend {ferme, passe} */
+/* o = {pose : voir plus bas, n : la zone atteinte, arrivee : à l'arrivée au Hub (sans bouton, un appui passe), sept : la tour du centre {img, ax, ay, k : échelle, pts, centre, debout}, onPret : la première image est montrée (27-seuil.js y retire la soie posée), onPart : dès que la carte commence à se retirer, racine : '' au Hub, '../' dans un chapitre, attend : dans une tour, attend(pret) est appelé une fois la carte immobile (27-seuil.js) et elle reste tant que pret() n'a pas été appelé ; un appui l'amène à sa fin, onFin : à la fin de l'ouverture ou d'un appui, onFerme} ; rend {ferme, passe} */
+/* t0 : le dépliage commence à cet instant (s) ; la soie posée au Hub (o.pose) est la première image à POSE_AT : paquet noué à la première visite, paquet qui se déroule ensuite. La page de la tour reprend à cet instant, pour que sa première image soit la même */
+const POSE_AT={neuf:.3,revu:.2};
 const CALME=400;   /* ms : dans une tour, un temps calme avant la carte (Kevin, 29 déc. : « faudrait un petit délais ») ; la broderie en fait partie */
 const PARAIT=250;   /* ms : la toile vient d'apparaître (elle se fond en 450 ms), le dépliage peut commencer sans perdre ses premières images */
 const SON_VOL=1.6;   /* niveau du bruit de soie (bus effets) : mesuré face à la musique du Hub × 0,42 */
@@ -64,8 +66,9 @@ function ouvre(o){
  const cv=document.createElement('canvas');box.appendChild(cv);let btn=null,sc=null,mort=false;const lang=()=>{const t=LB._('Map','Carte');box.setAttribute('aria-label',t);if(btn){btn.setAttribute('aria-label',LB._('Back','Retour'))}if(sc)sc.langue(LB.lang.cur)};
  const joue=!!o.arrivee,ne=performance.now();let lan=null;
  if(!joue){btn=document.createElement('button');btn.type='button';btn.className='tpill mbtn';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';btn.addEventListener('click',()=>self.ferme());box.appendChild(btn)}
- if(joue)box.className='arrivee';document.body.appendChild(box);lang();
+ if(joue)box.className=o.t0?'arrivee sans':'arrivee';if(o.pose){box.style.visibility='hidden';box.style.pointerEvents='none'}document.body.appendChild(box);lang();
  /* le bruit de la soie, une fois par ouverture (29 déc.) : il part avec le dépliage, à la première image montrée, jamais pendant que la carte se brode */let q=0;const son=()=>{if(mort||!LB.audio||!LB.audio.has)return;if(LB.audio.has('carte')){try{LB.audio.play('carte',{vol:SON_VOL})}catch(e){}}else if(o.attend&&q++<8)setTimeout(son,40)};
+ /* o.pose(canvas) : la première image (la soie pliée, posée là) est rendue à cette fonction, puis tout est rendu : rien ne s'affiche, rien ne joue (le Hub s'en sert pour poser la carte à l'appui sur « Entrer », 10-hub.js) */const pose=()=>{if(mort)return;sc.S.t=POSE_AT[o.revu?'revu':'neuf'];sc.retaille();try{o.pose(cv)}catch(e){LB.journal.note(e)}self.ferme()};
  const taille=()=>{if(sc)sc.retaille()};addEventListener('resize',taille);
  let part=false,pret=!o.attend,voulu=false;const lache=()=>{if(pret)return;const t0=performance.now(),id=setTimeout(()=>{if(lan&&!mort&&!lan.finie)lan.montre()},LB.VEILLE.apres);if(LB.veilleuse){lan=LB.veilleuse(box);lan.avance(0)}
   o.attend(()=>{pret=true;clearTimeout(id);if(lan)lan.pleine();setTimeout(()=>fin(),voulu||!sc?0:Math.max(0,(o.revu?.25:sc.tient)*1000-performance.now()+t0))},k=>{if(lan&&!pret)lan.avance(k)})},
@@ -76,7 +79,7 @@ function ouvre(o){
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
  if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};
  precharge(o.racine||'').then(([fond,brume,data])=>{if(mort)return;const femme=LB.heroine();const B={sceau:null,veil:{},sept:o.sept||null},avant=['d','g'].map(q=>()=>{B.veil[(femme?'f':'h')+q]=veilleurs(femme,q)});if(joue)avant.push(()=>{B.sceau=sceau()});sc=scene(cv,fond,brume,data,B);sc.S.femme=femme;box.dataset.cousu=sc.deja(n).join();   /* lu par tests/carte.js */sc.onFin=()=>fin();if(o.attend)sc.onFixe=lache;if(voulu)sc.fige();
-  sc[joue?'ouvre':'montre'](n,LB.lang.cur,avant,part=>setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;box.classList.add('pret');if(!part)return son();setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;son();part()}),PARAIT)}),o.attend?Math.max(0,CALME-performance.now()+ne):0),!!o.revu)},joue?()=>fin(false):()=>self.ferme());
+  sc[joue?'ouvre':'montre'](n,LB.lang.cur,avant,part=>o.pose?pose():setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;box.classList.add('pret');if(o.onPret)o.onPret();if(!part)return son();setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;son();part()}),PARAIT)}),o.attend?Math.max(0,CALME-performance.now()+ne):0),!!o.revu,o.t0||0)},joue?()=>fin(false):()=>self.ferme());
  return self}
 /* la scène : une toile cv, l'image de la carte IMG, la brume FOG[zone] (deux moitiés), D les noms et trajets (carte.js), BTN le sceau et le Veilleur. Coordonnées 2400 x 1500. */
 function scene(cv,IMG,FOG,D,BTN){const W=2400,H=1500,TAU=Math.PI*2,cl=v=>v<0?0:v>1?1:v,ease=u=>u*u*(3-2*u),lp=(a,b,u)=>a+(b-a)*u,
@@ -300,7 +303,7 @@ let halte=()=>{};
 const pret=(n,lang,avant,dpr0,k,L,fin)=>{cancelAnimationFrame(raf);halte();S.mode='attend';S.t=0;S.n=n;S.lang=lang;taille(dpr0);
  halte=parImage([...avant,()=>masque(),()=>fond(n),()=>maille(k()),...[...deja(n),n].map(z=>()=>trajet(z)),()=>titre(lang),...[0,1,2,3].map(()=>()=>coudre(null)),...['d','g'].map(q=>()=>veilleur((S.femme?'f':'h')+q)),...L],fin)};
 const api={onFin:null,onFixe:null,tient:T.tient,fige(){S.fige=true},deja,montre(n,lang,avant,vu){S.revu=false;S.entree=false;pret(n,lang,avant,2,()=>tout().k,[],()=>{S.mode='carte';S.cam=tout();peint();vu()})},
- /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang,avant,vu,revu){S.revu=!!revu;S.noeud=!revu;S.entree=true;toile=null;DOS=null;pret(n,lang,avant,T.dpr,()=>cadre(n).k,[()=>neuf(n),()=>etoffe(n)],()=>{S.mode='ouvre';S.t=0;peint();vu(()=>{last=performance.now();raf=requestAnimationFrame(boucle)})})},
+ /* l'ouverture à l'arrivée : tout se brode avant la première image */ouvre(n,lang,avant,vu,revu,t0){S.revu=!!revu;S.noeud=!revu;S.entree=true;toile=null;DOS=null;pret(n,lang,avant,T.dpr,()=>cadre(n).k,[()=>neuf(n),()=>etoffe(n)],()=>{S.mode='ouvre';S.t=t0||0;peint();vu(()=>{last=performance.now();raf=requestAnimationFrame(boucle)})})},
  retaille(){taille(S.entree?T.dpr:2);if(S.mode==='carte')S.cam=tout();peint()},ferme(){cancelAnimationFrame(raf);halte()},langue(l){S.lang=l;peint()},S};
 let p=null;cv.style.touchAction='none';
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='carte')return;p={x:e.clientX,y:e.clientY,cx:S.cam.x,cy:S.cam.y,d:0};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
@@ -308,5 +311,5 @@ cv.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.c
 cv.addEventListener('pointerup',e=>{if(!p)return;if(p.d<6){const r=cv.getBoundingClientRect(),m=S.cam,x=m.x+(e.clientX-r.left-vw/2)/m.k,y=m.y+(e.clientY-r.top-vh/2)/m.k,base=tout().k;S.cam=borne(m.k>base*1.2?tout():{k:base*T.zoom,x,y});peint()}p=null});
 return api}
 
-return{ouvre,precharge,MAX};
+return{ouvre,precharge,MAX,POSE_AT};
 })();

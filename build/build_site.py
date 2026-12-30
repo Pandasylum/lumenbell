@@ -74,6 +74,11 @@ def carte_js():
          "data": json.loads((CARTE / "carte.json").read_text(encoding="utf-8"))}
     return "window.LB_CARTE=" + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
+POSE_TETE = """<script id="poseTete">(()=>{try{const K='lb-carte-pose',r=sessionStorage.getItem(K);if(!r||!/[?&]from=/.test(location.search))return;sessionStorage.removeItem(K);const p=JSON.parse(r),e=document.createElement('div'),st=document.createElement('style'),v=document.createElement('div'),f=document.createElement('div'),a=new Image();
+e.id='seuil';e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;inset:0;z-index:129;visibility:visible;background:#05060e';f.style.cssText='position:absolute;inset:0;background:url('+p.img+') center/100% 100% no-repeat;animation:lbPoseIn .25s ease both';
+st.textContent=p.lan.css+'.veille img.veille-p{position:absolute;inset:0;width:100%;height:100%}@keyframes lbPoseIn{from{opacity:0}to{opacity:1}}';v.className='veille vu';v.innerHTML='<i style="--f:.1"></i>';a.className='veille-p';a.src=p.lan.bas;v.appendChild(a);e.append(f,v);document.head.appendChild(st);document.body.appendChild(e)}catch(x){}})()</script>
+"""   # la soie posee au Hub a l'appui sur Entrer (10-hub.js, poseDepose) : montree des le premier dessin de la page de la tour, lanterne comprise (animation du navigateur), avant toute lecture du code du jeu
+
 def depart_html(hub):
     """depart.html : le hub lui-meme, precede de la signature courte de Pandasylum (PC et APK seulement, ouverte par pc/main.js et apk/capacitor.config.json).
     Le dessin est celui des fins du Chapitre VII (79-signature.js), repris tel quel dans un worker (depart-signature.js) : la page qui lit son code ne peut pas le ralentir.
@@ -138,6 +143,9 @@ if DEMO:
 for d, cid in CHAPTERS:
     dist = build_chapter(cid, demo.cut, demo.OUT / "chapters") if DEMO else build_chapter(cid)
     files[d + "/index.html"] = dist.read_text(encoding="utf-8")
+    if not DEMO:
+        assert files[d + "/index.html"].count("<body>\n") == 1
+        files[d + "/index.html"] = files[d + "/index.html"].replace("<body>\n", "<body>\n" + POSE_TETE, 1)
     for nom in ("sounds", "images"):  # sons (groupes) et images peintes du chapitre, hors de la page
         for f in sorted((dist.parent / nom).glob("*.js")):
             files[f"{d}/{nom}/{f.name}"] = f.read_text(encoding="utf-8")
