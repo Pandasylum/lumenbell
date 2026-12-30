@@ -777,3 +777,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 30 déc. : la toute première fois, l'intro, les scènes d'entrée et les films de fin des sept chapitres se jouent sans à-coup : tout est prêt avant la première image. Au Chapitre I, la première fois, l'intro mène droit à l'entrée du Colosse ; le texte vient juste après, puis le combat. Au VII, les géants de la montée se lèvent sans accroc.
 - 30 déc. : après « Fin » et « Merci d'avoir joué », une goutte d'encre tombe, dessine un panda, et « Pandasylum » se pose sur un bruit de verrou. Un appui passe.
 - 30 déc. : au lancement du jeu sur PC et Android, le panda de Pandasylum se dessine en deux secondes avant le Hub. Un appui passe.
+- Le bouton « Commencer » du Hub paraît bien plus tôt, et la carte d'une tour (surtout la I) s'ouvre plus vite après l'appui ; le dessin ne change pas.

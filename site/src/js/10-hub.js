@@ -359,7 +359,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){LB.journal.note(e)}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{if(!$('gate').hidden&&!backN&&HB.prechauffe())return;HB.draw()}catch(e){LB.journal.note(e)}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');

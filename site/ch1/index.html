@@ -13554,7 +13554,7 @@ function applyLang(){
   try{setPhaseUI(R?3:Q?2:1)}catch(e){}
 }
 applyLang();   
-buildStatic();
+if(!LB.seuil.tient())buildStatic();   
 newGame();
 hud();
 el.ov.hidden=true;
