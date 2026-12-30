@@ -11,7 +11,7 @@ const R=require('path').resolve(__dirname,'..'),launch=require('./launch'),{copi
     const r=await D(`(()=>{const m=document.querySelector('.monde'),B=e=>e.getBoundingClientRect(),q=s=>B(document.querySelector(s)),K=[],vus=[],id=LB.id,cur=LB.lang.cur;
       const texte=()=>{const r=document.createRange();r.selectNodeContents(m);return B(r)},touche=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
       for(const l of ['fr','en']){LB.lang.cur=l;for(const k in LB.PHRASES)for(const t of LB.PHRASES[k]()){m.textContent=t;const a=texte();for(const s of ['#ov .card','.fondt .veille','.fondt .ourlet'])if(touche(a,q(s)))K.push(s+' : '+t)}}
-      LB.lang.cur=cur;for(const k in LB.PHRASES){LB.id=k;const L=LB.PHRASES[k]();if(L.length<5)K.push(k+' : moins de cinq phrases');let d='';const V=new Set();for(let i=0;i<80;i++){const t=LB.phrase();if(!L.includes(t)||t===d)K.push(k+' : deux fois de suite, ou hors de la tour');d=t;V.add(t)}if(V.size!==L.length)K.push(k+' : une phrase ne sort jamais')}
+      LB.lang.cur=cur;for(const k in LB.PHRASES){LB.id=k;const L=LB.PHRASES[k]();if(L.length!==8)K.push(k+' : pas huit phrases');let d='';const V=new Set();for(let i=0;i<200;i++){const t=LB.phrase();if(!L.includes(t)||t===d)K.push(k+' : deux fois de suite, ou hors de la tour');d=t;V.add(t)}if(V.size!==L.length)K.push(k+' : une phrase ne sort jamais')}
       LB.id=id;m.textContent=LB.phrase();return K})()`);
     r.forEach(e=>errs.push(w+'x'+h+' '+e));
     if(w===904){const L=await D('({f:document.querySelector(".monde").textContent,i:LB.PHRASES.ch4().indexOf(document.querySelector(".monde").textContent)})');
