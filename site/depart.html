@@ -6756,7 +6756,7 @@ const BRAISES_T={
   ombre:{a:.34,r:52,sq:.55},                                   // pierre à peine plus sombre derrière le mot
   place:{k:34},                                                // le haut de la plaque est k·échelle sous la cloche
   pal:[['#ffd36a','255,211,106'],['#ffbf4a','255,191,74'],['#ffa43a','255,164,58'],['#ff8a2c','255,138,44'],['#f0761f','240,118,31']],vif:['#ffe08a','255,224,138'],
-  petit:{dur:.8,n:20,r:[30,68],sz:[1.4,2.8],fall:26,flash:[8,20],min:.55}  // petite gerbe des tours II à VII : rayon et taille × échelle de la tour (au moins min)
+  petit:{dur:.9,n:[10,20],r:[34,78],sz:[1.3,3.4],fall:16,flash:[8,20],min:.55,core:.09,trail:4,brake:3.2,gros:1.3,cols:['#fff0b0','#ffd36a','#ffa43a','#e0601c','#7a2414']}  // petite gerbe des tours II à VII : rayon et taille × échelle de la tour (au moins min)
 };
 const brRng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
 const brCl=v=>v<0?0:v>1?1:v,brEo=u=>1-Math.pow(1-u,3);
@@ -6777,9 +6777,9 @@ const BRAISES={
       slots.push({p:[p[0]+nx*off*.6,p[1]+ny*off],d:Math.min(s,tot-s)/(tot/2),sz:(.85+1.7*f)*(.8+.5*r())+(vivid?.5:0),vivid,col:vivid?K.vif:K.pal[Math.min(4,Math.floor((1-f*.8)*r()*5))],ph:r()*6.28,jx:(r()-.5)*.8,jy:(r()-.5)*.8,
         dur:K.vol.dur+r()*K.vol.var,bend:(r()-.5)*40,rel:r(),drift:(r()-.5)*K.derive,rise:K.montH[0]+r()*K.montH[1]})}
     return{slots,label,fnt,cxp:t.x,cyp:oy+h/2,box:[ox,oy,w,h]}},
-  gerbe(n,s){const P=BRAISES_T.petit,r=brRng(BRAISES_T.seed+n),k=Math.max(P.min,s),L=[];
-    for(let i=0;i<P.n;i++){const a=-Math.PI*(.08+.84*r()),v=P.r[0]+r()*(P.r[1]-P.r[0]),vivid=r()<.18;
-      L.push({a,v:v*k,sz:(P.sz[0]+r()*(P.sz[1]-P.sz[0]))*k+(vivid?.4:0),vivid,col:vivid?BRAISES_T.vif:BRAISES_T.pal[Math.floor(r()*5)],ph:r()*6.28,late:r()*.12,fall:P.fall*k})}
+  gerbe(n,s){const P=BRAISES_T.petit,r=brRng(BRAISES_T.seed+n),k=Math.max(P.min,s),f=brCl((s-.3)/.7),N=Math.round(P.n[0]+(P.n[1]-P.n[0])*f),g=1+(P.gros-1)*(1-f),L=[],a0=r()*6.28;
+    for(let i=0;i<N;i++){const a=a0+i/N*6.28+(r()-.5)*.35,v=P.r[0]+r()*(P.r[1]-P.r[0]);
+      L.push({a,v:v*k,sz:(P.sz[0]+r()*(P.sz[1]-P.sz[0]))*Math.min(1.2,Math.max(.6,k))*g,ph:r()*6.28,late:r()*.04,fall:P.fall*k})}
     return L},
   hit(x,y){if(!BR||!BR.box)return 0;const q=cv.getBoundingClientRect(),b=BR.box,px=x-q.left,py=y-q.top;return px>=b[0]-6&&px<=b[0]+b[2]+6&&py>=b[1]-6&&py<=b[1]+b[3]+6?BR.n:0},
   stop(){BR=null},
@@ -6794,7 +6794,6 @@ const BRAISES={
     if(word>0){const O=K.ombre,g=c.createRadialGradient(cxp,cyp,2,cxp,cyp,O.r);g.addColorStop(0,'rgba(6,8,18,'+O.a*word+')');g.addColorStop(.6,'rgba(6,8,18,'+O.a*.6*word+')');g.addColorStop(1,'rgba(6,8,18,0)');
       c.save();c.translate(cxp,cyp);c.scale(1,O.sq);c.translate(-cxp,-cyp);c.fillStyle=g;c.fillRect(cxp-O.r,cyp-O.r,O.r*2,O.r*2);c.restore()}
     if(t<K.flash.dur){const k=1-t/K.flash.dur;glow(c,P0[0],P0[1],K.flash.r[0]+(K.flash.r[1]-K.flash.r[0])*(1-k),K.flash.rgb,K.flash.a*k)}
-    c.globalCompositeOperation='lighter';
     for(const e of BR.slots){const t0=K.vol.delay+K.vol.spread*e.d,u=(t-t0)/e.dur,rel=K.tient+K.tientVar*e.rel;if(u<=0||t>=rel+K.monte)continue;
       let x,y,a=1,sz=e.sz,tw=1;
       if(t<t0+e.dur){const q=brEo(brCl(u)),mx=(P0[0]+e.p[0])/2+e.bend*.3,my=Math.min(P0[1],e.p[1])-8-Math.abs(e.bend)*.4,w=1-q;x=w*w*P0[0]+2*w*q*mx+q*q*e.p[0];y=w*w*P0[1]+2*w*q*my+q*q*e.p[1];sz=e.sz*(1.35-.35*q);
@@ -6806,11 +6805,13 @@ const BRAISES={
     c.restore();c.globalAlpha=1;
     if(word>0){c.save();c.font=BR.fnt;c.textAlign='center';c.textBaseline='middle';c.letterSpacing=M.ls+'px';
       const g=c.createLinearGradient(0,cyp-9,0,cyp+9);g.addColorStop(0,'#fffbe3');g.addColorStop(.55,'#ffe066');g.addColorStop(1,'#f4c542');c.globalAlpha=word;c.shadowColor=M.shadow;c.shadowBlur=M.blur;c.fillStyle=g;c.fillText(BR.label,cxp,cyp+1);c.restore()}},
-  drawPetit(c,t){const P=BRAISES_T.petit,K=BRAISES_T;if(t>P.dur+.15){BR=null;return}const P0=BR.p0,s=Math.max(P.min,geo.towers[BR.n-1].s);
-    c.save();if(t<K.flash.dur){const k=1-t/K.flash.dur;glow(c,P0[0],P0[1],(P.flash[0]+(P.flash[1]-P.flash[0])*(1-k))*s/.6,K.flash.rgb,K.flash.a*k)}
-    c.globalCompositeOperation='lighter';
-    for(const e of BR.petit){const u=brCl((t-e.late)/(P.dur-e.late));if(u<=0||u>=1)continue;const q=brEo(u),x=P0[0]+Math.cos(e.a)*e.v*q,y=P0[1]+Math.sin(e.a)*e.v*q+e.fall*u*u,a=(1-u)*(1-u*.3)*(.7+.3*Math.sin(t*14+e.ph)),h=e.sz*(1-.35*u);
-      c.globalAlpha=a*(e.vivid?.95:.8);c.fillStyle=e.col[0];c.beginPath();c.moveTo(x,y-h*1.25);c.lineTo(x+h,y);c.lineTo(x,y+h*1.25);c.lineTo(x-h,y);c.closePath();c.fill()}
+  drawPetit(c,t){const P=BRAISES_T.petit,K=BRAISES_T;if(t>P.dur+.05){BR=null;return}const P0=BR.p0,s=Math.max(P.min,geo.towers[BR.n-1].s);
+    c.save();if(t<P.core){const k=1-t/P.core;glow(c,P0[0],P0[1],(P.flash[0]+(P.flash[1]-P.flash[0])*(1-k))*s/.6,K.flash.rgb,K.flash.a*k)}
+    const col=u=>P.cols[Math.min(P.cols.length-1,Math.floor(u*P.cols.length))],pos=(e,u)=>{const q=1-Math.pow(1-u,P.brake);return[P0[0]+Math.cos(e.a)*e.v*q,P0[1]+Math.sin(e.a)*e.v*q+e.fall*u*u]};
+    for(const e of BR.petit){const u=brCl((t-e.late)/(P.dur-e.late));if(u<=0||u>=1)continue;const h=e.sz*(1-.5*u),al=u<.7?1:1-(u-.7)/.3;
+      for(let j=P.trail;j>=1;j--){const uu=Math.max(0,u-j*.035),[tx,ty]=pos(e,uu);c.globalAlpha=al*(1-j/(P.trail+1))*.7;c.fillStyle=col(uu);const q=h*(1-j*.15);c.beginPath();c.moveTo(tx,ty-q*1.25);c.lineTo(tx+q,ty);c.lineTo(tx,ty+q*1.25);c.lineTo(tx-q,ty);c.closePath();c.fill()}
+      const [x,y]=pos(e,u);c.globalAlpha=al;c.fillStyle=col(u);c.beginPath();c.moveTo(x,y-h*1.25);c.lineTo(x+h,y);c.lineTo(x,y+h*1.25);c.lineTo(x-h,y);c.closePath();c.fill();
+      if(u<.5)glow(c,x,y,3+h*1.6,'255,190,90',.35*al)}
     c.restore();c.globalAlpha=1}
 };
 const HB=(()=>{

@@ -33,7 +33,7 @@ const FINI=n=>Object.fromEntries(Array.from({length:n},(_,i)=>['lb-ch'+(i+1)+'-e
     // 3. tour I déjà ouverte
     {const {pg,ctx}=await ouvre(tag+' vue',{'lb-ch1-intro':'1'},[],vp);const e=await attend(pg,9);ok(!e,tag+' : plaque sur une tour déjà ouverte '+JSON.stringify(e));await ctx.close()}
     // 4. tour III : petite gerbe, sans plaque ni mot ; ouverte : rien
-    {const {pg,ctx}=await ouvre(tag+' III',FINI(2),[1,2],vp);const e=await attend(pg,9);ok(e&&e.n===3&&e.petit&&!e.box&&!e.mot&&e.vol>=10,tag+' : gerbe '+JSON.stringify(e));const d=await dure(pg);ok(d>.6&&d<1.1,tag+' : durée de la gerbe '+d);await ctx.close()}
+    {const {pg,ctx}=await ouvre(tag+' III',FINI(2),[1,2],vp);const e=await attend(pg,9);ok(e&&e.n===3&&e.petit&&!e.box&&!e.mot&&e.vol>=10,tag+' : gerbe '+JSON.stringify(e));const d=await dure(pg);ok(d>.7&&d<1.1,tag+' : durée de la gerbe '+d);await ctx.close()}
     {const {pg,ctx}=await ouvre(tag+' III vue',{...FINI(2),'lb-ch3-intro':'1'},[1,2],vp);ok(!(await attend(pg,9)),tag+' : gerbe sur une tour déjà ouverte');await ctx.close()}
   }
   await b.close();srv.close();console.log('errs',JSON.stringify(errs));process.exit(errs.length?1:0)})();
