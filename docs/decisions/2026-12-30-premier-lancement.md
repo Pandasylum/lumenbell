@@ -24,10 +24,14 @@ Chaque film cuisait ses décors pendant qu'il jouait, à la première image de c
 - `LB.prep` dessine à blanc, un pas par image, le début de chaque plan (`PRET_…`, `FILM.…pret`) : un calque n'existe vraiment qu'à sa première pose. Les instants se comptent en temps de scène.
 - `LB.fondTexte.film` : la fin attend d'être prête (30 s au plus, comme les textes) ; elle partait au bout de 6 s, prête ou non.
 - C4, C5 : la carte de victoire passée trop tôt mène au fond à la lanterne au lieu d'un film pas prêt.
+- Un film demandé avant d'être prêt (nouvelle partie, « ▶ Intro », « ▶ Outro ») : le fond à la lanterne répond à l'appui et le film part ensuite (`LB.fondTexte.vers`) ; prêt, il part tout de suite, comme avant.
+- C2, film de fin : tous ses décors tiennent ensemble, 32 Mo de calques au lieu de 21. C'est le prix d'un film sans arrêt ; relevé dans `tests/squelette-ecarts.json`.
+- C3 : la teinte d'un villageois dans la brume dépendait de celui dessiné le premier ; elle ne dépend plus que de lui.
 - C7, phase I : chaque géant se bâtissait d'un trait en se levant. Celui de la salle 1 se cuit sous le texte, les suivants pendant que le Veilleur entre. « Réessayer » garde celui de la même salle. L'encre qui les couvre demande quatre fois moins de calcul, image égale à 11/255 près sur quelques pixels.
 - Pièges : un ensemble `LB.mem` demandé seulement en passant est rendu 1,5 s après ; un dessin à blanc ne joue ni son ni parole ; lancer deux fois `LB.prep.lance` sur le même écran annule le premier.
 
 ## Contrôles
 - `tests/premier-lancement.js chN` (CI) : sauvegarde vide, Hub, carte, menu, Nouveau, intro entière, texte, entrée, combat. Échoue si une image du film, de l'entrée ou du combat qui cuit au moins 0,5 Mpx dépasse ses voisines de 200 ms, ou si le film de fin cuit plus de 6 Mpx en jouant.
+- Images de référence des C1 à C4 : 219 sur 219 inchangées. Les instants des films se comptent depuis leur départ (`tests/references.js`).
 - `tests/froid.js` : le relevé complet, retours et fins compris.
 - Pas prouvé ici : le serveur n'a pas de carte graphique, rien n'est mesuré sur PC ni sur Redmi. On y mesure la cause (ce qui se cuit, et quand), pas la cadence d'une machine donnée.

@@ -51,7 +51,7 @@ const FILM=(()=>{
   const attend=st=>{if(st.va)return false;st.t=0;st.last=performance.now();if((st.vues=(st.vues||0)+1)<3||!FILMS7.pret('fins'))return true;FILMS7.fin();return false};
   const fins=()=>{const n=nomFin();return FINS[n].map(([d,en,fr,o={}],i)=>{const D=d+(o.fin?FIN7.reste:0);return{d:D,net:1,en,fr,dit:o.dit||[[o.de||.5,o.fin||D-.5,3]],sons:o.sons,
     enter(st){if(st.mer){st.mer.stop(0,FIN7.mer);st.mer=null}if(o.mer)st.joue.push(st.mer=son('mer'))},
-    draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}heure=st.t;if(o.fin)mot(c,lt-o.fin,o.haut)}}})};
+    draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}if(st===cours)heure=st.t;/* pas au dessin à blanc */if(o.fin)mot(c,lt-o.fin,o.haut)}}})};
   return{/* bruitages : discrets sous la musique, qui porte déjà les cloches et le grondement de la brèche */
   intro:LB.cine.create({key:'intro',son,amorce:[()=>FILMS7.introP(),...[0,1,2,3,4].flatMap(i=>[[i,0],[i,2.2],[i,4],[i,6]]),[3,10],[3,14]],onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
     {sons:[['vent',.4,.45]],d:9.4,en:'No map showed this tower, yet all the others stood around it.',

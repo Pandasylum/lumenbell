@@ -2077,7 +2077,7 @@ LB.cine=(()=>{
         LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cuit:()=>!o.amorce||cuit===LB.mem.gen&&LB.mem.attendu()===ecran,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
@@ -3183,6 +3183,7 @@ LB.fondTexte=(()=>{
     part(fn,pret,patience){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
       etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,patience||T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,(patience||T.patience)*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
+    vers(stage,F,fn){if(F.cuit())return fn();O.film(stage,F,fn)},
     film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn,null,T.film)},
     ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
@@ -7132,7 +7133,7 @@ const el=(c,x,y,a,b,col,r)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,r||
 const f=(c,d,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<d.length;i++){const q=d[i];q.length===2?(i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])):q.length===4?c.quadraticCurveTo(q[0],q[1],q[2],q[3]):c.bezierCurveTo(q[0],q[1],q[2],q[3],q[4],q[5])}c.closePath();c.fill()};
 const tr=(c,d,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();for(let i=0;i<d.length;i++){const q=d[i];q.length===2?(i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])):q.length===4?c.quadraticCurveTo(q[0],q[1],q[2],q[3]):c.bezierCurveTo(q[0],q[1],q[2],q[3],q[4],q[5])}c.stroke()};
 const gen=(ax,ay,bx,by,l1,l2,s)=>{const dx=bx-ax,dy=by-ay,d=Math.min(l1+l2-.01,Math.hypot(dx,dy)||.01),a=Math.atan2(dy,dx),k=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));return[ax+Math.cos(a+k*s)*l1,ay+Math.sin(a+k*s)*l1]};
-const GR={};const gris=(k,g)=>{const b=DV.pal().wA,id=k+b[0];return GR[id]||(GR[id]=V[k].r.map((q,i)=>DV.mix(q,b[i],g)))};
+const GR={};const gris=(k,g)=>{const b=DV.pal().wA,id=k+b[0]+g;return GR[id]||(GR[id]=V[k].r.map((q,i)=>DV.mix(q,b[i],g)))};
 const RIM=a=>'rgba('+DV.pal().rim+','+a+')';
 const GAM={},gam=R=>GAM[R.join()]||(GAM[R.join()]=[DV.mix(R[1],'#070c18',.5),R[1],DV.mix(R[1],R[0],.55),R[0],DV.mix(R[0],R[2],.6),R[2],DV.mix(R[2],'#ffe9b8',.34)]),ton=(G,k)=>G[Math.max(0,Math.min(6,Math.round(k*6)))];
 const plis=(c,H,Bx,n,G,o)=>{o=o||{};const q=o.sw||0,cy=u=>.5-.5*Math.cos(Math.PI*(.09+.82*u)),n0=cy(0),n1=cy(1),U=i=>(cy(i/n)-n0)/(n1-n0),hx=u=>H[0]+(H[2]-H[0])*u,hy=u=>H[1]+(H[3]-H[1])*u,bx=u=>Bx[0]+(Bx[2]-Bx[0])*u,by=u=>Bx[1]+(Bx[3]-Bx[1])*u+(o.arc||0)*4*u*(1-u),l0=o.de==null?.86:o.de,l1=o.vers==null?.12:o.vers;
@@ -12625,7 +12626,7 @@ function hideMenu(){LB.menu.hide()}
 const scene3=(k,passe)=>LB.scene.joue('p'+(S.ph||1)+k,passe,S.d.trial);
 function entree3(){S.mode='intro';S.cineT0=gt;S.paused=false;if(!scene3('in',endIntro))endIntro()}
 function fin3(){S.cleared=true;endKo()}
-function startRun(key,noIntro){if(!noIntro&&!DIFFS[key].trial&&!INTRO3.seen())return INTRO3.pret(()=>lance3(key));lance3(key,noIntro)}   
+function startRun(key,noIntro){if(!noIntro&&!DIFFS[key].trial&&!INTRO3.seen())return LB.fondTexte.vers($('stage'),INTRO3,()=>lance3(key));lance3(key,noIntro)}   
 function lance3(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial)entree3();else if(INTRO3.seen())annonce(1,entree3);else{S.mode='card';INTRO3.play(()=>annonce(1,entree3))}}
 function endIntro(){if(S.mode!=='intro')return;LB.scene.fin();beginPlay()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   
@@ -13284,7 +13285,7 @@ function loop(now){
   if(film){LB.still.reset();return}   
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
-const revoir=f=>{LB.audio.ensure();f.pret(()=>{LB.menu.hide();f.replay(showMenu)})};   
+const revoir=f=>{LB.audio.ensure();LB.fondTexte.vers($('stage'),f,()=>{LB.menu.hide();f.replay(showMenu)})};   
 LB.menu.mount(CHAPTER,{onChoix:n=>{if(n>1||INTRO3.seen())phaseQuiVient(n,LB.PREP_T.choix);else LB.prep.arrete()},onDiff:(dk,n)=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);if(n>1){S=fresh(dk);annonce(n,()=>enterPhase(n,{first:true}))}else startRun(dk)},
   onIntro:()=>revoir(INTRO3),onOutro:()=>revoir(OUTRO3),
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});

@@ -101,7 +101,7 @@ function retryPhase(){LB.feats.phase(2,gpOf(S.phase),featRun());S.hp=S.hpMax;S.b
 function startRun(dk,noPro){
   S=fresh(dk);S.full=true;S.phase=2;S.form=1;S.cineDone={};
   hideMenu();hud();
-  const va=()=>enterPhase(2,{first:true});if(noPro||S.d.trial)va();else if(PRO.seen())annonce(2,va);else playPrologue(()=>annonce(2,va));
+  const va=()=>enterPhase(2,{first:true});if(noPro||S.d.trial)va();else if(PRO.seen())annonce(2,va);else LB.fondTexte.vers($('stage'),PRO,()=>playPrologue(()=>annonce(2,va)));
 }
 function startAt(dk,gp){$('pause').hidden=true;hideMenu();S=fresh(dk);S.full=false;S.cineDone={};const id=ORDER[gp-1];annonce(id,()=>enterPhase(id,{first:true}))}   // a phase chosen in the menu or on the frieze
 function jumpPhase(gp){if(!S.d.trial&&S.mode!=='menu')startAt(S.dk,gp)}

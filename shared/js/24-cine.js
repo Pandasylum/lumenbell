@@ -22,6 +22,7 @@
      de b à fin elle s'efface, puis done. L'arène dessine la même image dessous tant que LB.cine.dessous() rend {i, lt} (carton et temps) ; null = le film couvre tout.
    - amorce = [[carton, s], …] : instants dessinés à blanc avant le film (LB.prep), pour que leurs décors soient déjà cuits quand ils paraissent. une fonction (itérateur accepté) = une cuisson. film.prepare(ms) les lance, sous le menu, ou sous la carte de fin pour l'outro ;
      film.pret(fn) : fn (le départ) quand les « debut » premiers instants sont cuits (tous par défaut), la suite se cuit pendant le film ; au plus tard après LB.CINE_T.patience s, l'écran d'avant restant affiché. ecran : le nom LB.mem du film, s'il n'est pas sa clé ;
+     cuit() : tout est là ;
      puis : l'écran LB.mem à garder prêt pendant le film (LB.mem.attend). La liste des instants se relève avec tools/amorces.js : rien ne doit rester à cuire pendant un film (tests/froid.js).
    - LB.cine.guette(fn) : fn est appelée quand un film commence ou finit ; ce qui tourne sous le film (il couvre tout l'écran) s'arrête alors avec LB.cine.active().
    - Le cadre (boîte, légende, bouton) est créé ici avec son style (LB.CINE_CSS) ; le bouton prend la classe « btn ghost »
@@ -160,7 +161,7 @@ LB.cine=(()=>{
       /* le film se prépare derrière l'écran « avant », dans le même temps calme, et attend la fin de cet écran : pour un film qui suit un combat sans coupure (l'outro du C1) */
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cuit:()=>!o.amorce||cuit===LB.mem.gen&&LB.mem.attendu()===ecran,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;

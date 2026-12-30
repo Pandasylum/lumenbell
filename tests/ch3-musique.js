@@ -26,7 +26,7 @@ const errs=[],ok=(c,m)=>{console.log(c?'ok':'KO',m);if(!c)errs.push(m)};
  await ev(()=>{window.__go=[];window.__lbTest.c3.S().wd={open:1,ant:1}});await att(()=>window.__go.some(x=>x.d>46));ok(await tours()===1,'dernier palier');await decode(['p3-4','outro'],'palier 4');
  await ev(()=>{const T=window.__lbTest.c3;T.die();T.S().deadShown=true});await decode(['p3-1'],'défaite : le palier 1 se prépare');
  // bande-son de l'intro pas encore décodée au départ : elle rattrape l'image
- const bt=await ev(()=>{const T=window.__lbTest.c3,A=T.LB.audio,pl=A.play;A.play=(n,o)=>n==='musique-intro'?null:pl(n,o);T.S().mode='menu';T.LB.menu.show(false);const x=[...document.querySelectorAll('#menu button')].find(x=>/Intro/.test(x.textContent));if(x)x.click();setTimeout(()=>{A.play=pl},1200);return !!x});
+ const bt=await ev(()=>{const T=window.__lbTest.c3,A=T.LB.audio,pl=A.play;A.play=(n,o)=>n==='musique-intro'?null:pl(n,o);T.S().mode='menu';T.LB.menu.show(false);const x=[...document.querySelectorAll('#menu button')].find(x=>/Intro/.test(x.textContent));if(x)x.click();const va=setInterval(()=>{if(T.LB.cine.active()){clearInterval(va);setTimeout(()=>{A.play=pl},1200)}},20);/* le film part quand il est prêt */return !!x});
  ok(bt,'bouton Intro du menu');await part('intro');const g=(await ev(()=>window.__go)).filter(x=>Math.abs(x.d-34)<.15);
  ok(g.length===1&&g[0].from>.5&&g[0].from<3,"intro décodée en retard : elle part à l'endroit de l'image ("+(g[0]&&g[0].from.toFixed(2))+' s)');
  console.log('errs',JSON.stringify(errs));await b.close();process.exit(errs.length?1:0)})();

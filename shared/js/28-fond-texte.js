@@ -39,6 +39,8 @@ LB.fondTexte=(()=>{
     /* le texte d'une phase, avant sa scène d'entrée : montre = la carte du chapitre, X = ses textes (eye, boss, entree), o = {prepare, pret, onGo} */
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
     /* un film qui part du combat, préparé derrière le même fond à la lanterne : pour un chapitre où le film reprend les calques du combat (il faut les rendre d'abord, donc rien sous la carte) */
+    /* un film qui part d'un menu ou d'une carte : tout de suite s'il est prêt, sinon ce même fond répond à l'appui */
+    vers(stage,F,fn){if(F.cuit())return fn();O.film(stage,F,fn)},
     film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn,null,T.film)},
     ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;

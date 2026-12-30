@@ -11,7 +11,7 @@ LB.pause.bind({onResume:()=>suspend(false),onMenu:()=>{S.mode='menu';menu()}});
 const clic=(id,f)=>$(id).addEventListener('click',e=>{f();e.currentTarget.blur()});
 clic('pauseBtn',()=>suspend(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);
 document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')annonce(+b.dataset.ph)}));
-const revoir=f=>{LB.audio.ensure();FILM[f].pret(()=>{LB.menu.hide();FILM[f].replay(menu)})};   /* menu fermé sous le film : sa scène ne tourne pas pour rien */
+const revoir=f=>{LB.audio.ensure();LB.fondTexte.vers($('stage'),FILM[f],()=>{LB.menu.hide();FILM[f].replay(menu)})};   /* menu fermé sous le film : sa scène ne tourne pas pour rien */
 LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);if(n>1){S=neuf(k,n);annonce(n)}else commence(k)},
   onIntro:()=>revoir('intro'),onOutro:()=>revoir('outro'),
   onResume:()=>{LB.menu.hide();if(S.mode==='play')suspend(false);else if(carte)LB.card.show(carte)},onLang:applyLang});

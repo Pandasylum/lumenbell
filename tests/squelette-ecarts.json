@@ -31,10 +31,10 @@
    "pièce LB.foudre": 1
   },
   "jeu": {
-   "intro calques": 21,
-   "intro mpx": 5.2,
-   "outro calques": 21,
-   "outro mpx": 4.6,
+   "intro calques": 20,
+   "intro mpx": 4.4,
+   "outro calques": 32,
+   "outro mpx": 3.6,
    "phase1 traces": 1012,
    "phase2 calques": 24,
    "phase2 mpx": 3.2,

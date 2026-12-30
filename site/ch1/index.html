@@ -2115,7 +2115,7 @@ LB.cine=(()=>{
         LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cuit:()=>!o.amorce||cuit===LB.mem.gen&&LB.mem.attendu()===ecran,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
@@ -3221,6 +3221,7 @@ LB.fondTexte=(()=>{
     part(fn,pret,patience){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
       etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,patience||T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,(patience||T.patience)*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
+    vers(stage,F,fn){if(F.cuit())return fn();O.film(stage,F,fn)},
     film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn,null,T.film)},
     ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
@@ -13308,7 +13309,7 @@ function goPhase(n){
   LB.card.show({plein:true,eye:L.eye,title:L.title,desc:L.desc,go:CARD1.go,prepare:()=>{if(n>1&&LB.prep.pour()!=='p'+n)prepare(n)},onGo:()=>{el.ov.hidden=true;paused=false;va()}});
 }
 let texteApres=false;
-function premiere(){CINE.pret(()=>{texteApres=true;CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien});setTimeout(()=>{if(CINE.playing())hideMenu()},LB.fx.SCR.scene*1000+80)})}   
+function premiere(){LB.fondTexte.vers(LB.$('stage'),CINE,()=>{texteApres=true;CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien});setTimeout(()=>{if(CINE.playing())hideMenu()},LB.fx.SCR.scene*1000+80)})}   
 function texte1(fn){texteApres=false;paused=true;LB.card.show({plein:true,eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:()=>{el.ov.hidden=true;paused=false;fn()}})}
 function entrePhase(n){
   el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);   
@@ -13358,7 +13359,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 LB.menu.mount(CHAPTER,{
   onChoix:n=>prepare(n,LB.PREP_T.choix),onDiff:(dk,n)=>{applyDiff(dk);ensureAudio();if(n>1)goPhase(n);else if(RUN.on||CINE.seen())goPhase(1);else premiere()},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
-  onIntro:()=>whenSound('intro','musique-intro',()=>CINE.pret(()=>CINE.play(()=>{})),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
+  onIntro:()=>whenSound('intro','musique-intro',()=>LB.fondTexte.vers(LB.$('stage'),CINE,()=>CINE.play(()=>{})),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>LB.fondTexte.vers(LB.$('stage'),OUTRO,()=>OUTRO.play(()=>{})),SCENE_WAIT),onLang:()=>applyLang()});
 cv.width=W*dpr;   
 function showMenu(fromGame){
   el.table.hidden=true;paused=true;pauseEl.hidden=true;if(!fromGame)LB.scene.coupe();LB.menu.show(fromGame);

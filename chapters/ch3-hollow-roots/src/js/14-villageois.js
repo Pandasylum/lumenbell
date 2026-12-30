@@ -7,7 +7,7 @@ const el=(c,x,y,a,b,col,r)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,r||
 const f=(c,d,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<d.length;i++){const q=d[i];q.length===2?(i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])):q.length===4?c.quadraticCurveTo(q[0],q[1],q[2],q[3]):c.bezierCurveTo(q[0],q[1],q[2],q[3],q[4],q[5])}c.closePath();c.fill()};
 const tr=(c,d,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();for(let i=0;i<d.length;i++){const q=d[i];q.length===2?(i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])):q.length===4?c.quadraticCurveTo(q[0],q[1],q[2],q[3]):c.bezierCurveTo(q[0],q[1],q[2],q[3],q[4],q[5])}c.stroke()};
 const gen=(ax,ay,bx,by,l1,l2,s)=>{const dx=bx-ax,dy=by-ay,d=Math.min(l1+l2-.01,Math.hypot(dx,dy)||.01),a=Math.atan2(dy,dx),k=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));return[ax+Math.cos(a+k*s)*l1,ay+Math.sin(a+k*s)*l1]};
-const GR={};const gris=(k,g)=>{const b=DV.pal().wA,id=k+b[0];return GR[id]||(GR[id]=V[k].r.map((q,i)=>DV.mix(q,b[i],g)))};
+const GR={};const gris=(k,g)=>{const b=DV.pal().wA,id=k+b[0]+g;return GR[id]||(GR[id]=V[k].r.map((q,i)=>DV.mix(q,b[i],g)))};
 const RIM=a=>'rgba('+DV.pal().rim+','+a+')';
 /* gamme d'une étoffe : creux, ombre, plein, clair, arête (cinq tons francs, comme la robe de la Voix) */
 const GAM={},gam=R=>GAM[R.join()]||(GAM[R.join()]=[DV.mix(R[1],'#070c18',.5),R[1],DV.mix(R[1],R[0],.55),R[0],DV.mix(R[0],R[2],.6),R[2],DV.mix(R[2],'#ffe9b8',.34)]),ton=(G,k)=>G[Math.max(0,Math.min(6,Math.round(k*6)))];

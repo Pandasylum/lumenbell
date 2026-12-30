@@ -11,7 +11,7 @@ function goPhase(n){
 /* la première fois (idée de Kevin, 30 déc. 2026 ; docs/decisions/2026-12-30-premier-lancement.md) : l'intro, dont le dernier plan devient l'entrée du Colosse sans coupure, puis le texte, puis le combat. L'intro est prête depuis la carte des Flèches ;
    le texte se lit après l'entrée : rien à préparer dessous, le combat garde le pont et le Colosse de l'entrée (finEntree1, 08-state.js) */
 let texteApres=false;
-function premiere(){CINE.pret(()=>{texteApres=true;CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien});setTimeout(()=>{if(CINE.playing())hideMenu()},LB.fx.SCR.scene*1000+80)})}   /* le menu reste dessous le temps que le film le couvre */
+function premiere(){LB.fondTexte.vers(LB.$('stage'),CINE,()=>{texteApres=true;CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien});setTimeout(()=>{if(CINE.playing())hideMenu()},LB.fx.SCR.scene*1000+80)})}   /* le menu reste dessous le temps que le film le couvre */
 function texte1(fn){texteApres=false;paused=true;LB.card.show({plein:true,eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:()=>{el.ov.hidden=true;paused=false;fn()}})}
 function entrePhase(n){
   el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);   /* leçon quittée en cours : le bouton cesse de battre */
@@ -66,7 +66,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 LB.menu.mount(CHAPTER,{
   onChoix:n=>prepare(n,LB.PREP_T.choix),onDiff:(dk,n)=>{applyDiff(dk);ensureAudio();if(n>1)goPhase(n);else if(RUN.on||CINE.seen())goPhase(1);else premiere()},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
-  onIntro:()=>whenSound('intro','musique-intro',()=>CINE.pret(()=>CINE.play(()=>{})),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
+  onIntro:()=>whenSound('intro','musique-intro',()=>LB.fondTexte.vers(LB.$('stage'),CINE,()=>CINE.play(()=>{})),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>LB.fondTexte.vers(LB.$('stage'),OUTRO,()=>OUTRO.play(()=>{})),SCENE_WAIT),onLang:()=>applyLang()});
 cv.width=W*dpr;   /* remesuré ici : la mise en page paysage vient d'être posée, et LB.ailes élargit l'image à l'arène ; sinon elle reste étirée jusqu'au premier resize */
 function showMenu(fromGame){
   el.table.hidden=true;paused=true;pauseEl.hidden=true;if(!fromGame)LB.scene.coupe();LB.menu.show(fromGame);
