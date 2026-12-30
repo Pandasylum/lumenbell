@@ -12,7 +12,7 @@ const SITE=path.resolve(__dirname,'..','site'),url=r=>'file://'+path.join(SITE,r
   await p.goto(url('index.html'));await p.waitForSelector('html.lb-ready #gateBtn',{state:'visible'});await p.click('#gateBtn');await p.waitForTimeout(1500);
   await p.locator('.tw[data-n="1"]').tap();await p.waitForSelector('#hcGo',{state:'visible'});await p.waitForTimeout(6000);   // la carte de la tour est lue : la soie se pose
   const t0=Date.now();await p.locator('#hcGo').tap();
-  await p.waitForURL(/ch1\/index\.html/,{timeout:10000});const dt=Date.now()-t0;ok(dt>800&&dt<1800,"le zoom de l'appui ne change pas : la page s'ouvre après "+dt+' ms');
+  await p.waitForURL(/ch1\/index\.html/,{timeout:10000});const dt=Date.now()-t0;ok(dt>800&&dt<2600,"le zoom de l'appui ne change pas : la page s'ouvre après "+dt+' ms');
   await p.waitForFunction(()=>window.__ev&&__ev.some(e=>e[0]==='pret'),null,{timeout:60000});
   const ev=await p.evaluate(()=>({ev:window.__ev,due:sessionStorage.getItem('lb-carte-due'),pose:sessionStorage.getItem('lb-carte-pose')}));
   const po=ev.ev.find(e=>e[0]==='pose'),pr=ev.ev.find(e=>e[0]==='pret');

@@ -59,7 +59,7 @@ function ouvre(o){
   o.attend(()=>{pret=true;clearTimeout(id);if(lan)lan.pleine();setTimeout(()=>fin(),voulu||!sc?0:Math.max(0,(o.revu?.25:sc.tient)*1000-performance.now()+t0))},k=>{if(lan&&!pret)lan.avance(k)})},
   fin=vu=>{if(mort||part)return;if(vu===false)pret=true;if(!pret){voulu=true;if(sc)sc.fige();return}const clot=()=>{self.ferme();if(o.onFin)o.onFin(vu!==false)};   
   if(!joue||vu===false)return clot();part=true;box.classList.add('part');if(o.onPart)o.onPart();setTimeout(clot,FONDU)};   
- const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;libere(!!o.garde);if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;for(const e of TOILES)LB.mem.zero(e);TOILES=[];box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
+ const self=cur={ferme(){if(mort)return;mort=true;cur=null;PRE=null;libere(!!o.garde&&!self.sansGarde);if(sc)sc.ferme();if(lan)lan.rend();cv.width=cv.height=0;for(const e of TOILES)LB.mem.zero(e);TOILES=[];box.remove();removeEventListener('resize',taille);if(o.onFerme)o.onFerme()},passe:fin,langue:lang,ouverte:()=>!mort,part:()=>part,joue};
  if(joue)box.addEventListener('pointerdown',fin);
  if(btn)try{btn.focus({preventScroll:true})}catch(e){}
  if(o.sept)o={...o,sept:{...o.sept,img:peinte7(o.sept.img)}};
@@ -67,7 +67,7 @@ function ouvre(o){
   sc[joue?'ouvre':'montre'](n,LB.lang.cur,avant,part=>o.pose?pose():setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;box.classList.add('pret');if(o.onPret)o.onPret();if(!part)return son();setTimeout(()=>requestAnimationFrame(()=>{if(mort)return;son();part()}),PARAIT)}),o.attend?Math.max(0,CALME-performance.now()+ne):0),!!o.revu,o.t0||0,o.tranche)},joue?()=>fin(false):()=>self.ferme());
  return self}
 const CACHE={ec:1,fond:{},trajet:{},titre:{},brd:null,stock:{},stockBrd:{},sauve:{}};
-const VC='ebb128ef15',BD='lb-carte-couches';let BDP=null,BDKO=false;
+const VC='0a43bbb0b0',BD='lb-carte-couches';let BDP=null,BDKO=false;
 const bd=()=>BDKO||!window.indexedDB?Promise.reject(new Error('sans stockage')):BDP||(BDP=new Promise((ok,non)=>{try{const r=indexedDB.open(BD,1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>non(r.error)}catch(e){non(e)}}).catch(e=>{BDKO=true;throw e}));
 const req=r=>new Promise((ok,non)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>non(r.error)});
 const aSauver=()=>{const L=[],un=(k,c,m)=>{if(c&&c.getContext&&!CACHE.sauve[k])L.push([k,c,m])};

@@ -410,7 +410,7 @@ function enter(){const c=CH(card);if(!c||c.soon||leaving)return;
    à l'appui elle part en sessionStorage, et la page de la tour la montre dès son premier dessin, avant de lire son code (27-seuil.js ; bloc posé en tête de page par build/build_site.py), avec la lanterne qui bat
    (animation du navigateur, vivante même quand la page travaille). Le bruit de soie reste au dépliage, dans la tour. Pas prête à l'appui (appui très rapide, peu de mémoire) : comme avant, la page s'ouvre sur le fond noir. */
 var POSE_T={fond:'#05060e'},POSE_CLE='lb-carte-pose',poseVue=null,poseN=0,poseData=null;
-function poseAnnule(){const v=poseVue;poseVue=null;poseData=null;poseN=0;if(v)try{v.ferme()}catch(e){}poseSauve()}
+function poseAnnule(){const v=poseVue;poseVue=null;poseData=null;poseN=0;if(v)try{v.sansGarde=true;v.ferme()}catch(e){}poseSauve()}
 function poseApprete(n){if(poseN===n&&(poseVue||poseData))return;poseAnnule();if(sansCarte()||n>LB.carte.MAX||LB.lowMem||carteVue)return;const sept=n===7?HB.carte7():null;if(n===7&&!sept)return;poseN=n;const lance=()=>{if(poseN!==n||poseVue)return;
   try{poseVue=LB.carte.ouvre({n,sept,revu:!carteAVoir(n),arrivee:true,racine:'',tranche:5,garde:true,pose(cv){if(poseN!==n)return;const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.fillStyle=POSE_T.fond;g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);
     const d=document.createElement('div'),L=LB.veilleuse(d),q=d.querySelectorAll('canvas');const lan={bas:q[0].toDataURL(),lit:q[1].toDataURL(),css:LB.veilleuse.css.textContent};L.rend();
@@ -421,7 +421,7 @@ function poseApprete(n){if(poseN===n&&(poseVue||poseData))return;poseAnnule();if
 var amorce=false,poseTic=0;
 function amorcePose(){amorce=true;setTimeout(()=>{if(!card&&!leaving&&!carteVue){poseApprete(atteinte());poseSauve()}},900)}
 function poseSauve(){clearTimeout(poseTic);poseTic=setTimeout(()=>{if(leaving)return;try{LB.carte.sauve(1).then(n=>{if(n||poseVue)poseSauve()})}catch(e){}},600)}
-function poseDepose(n){try{LB.carte.sauve()}catch(e){}if(poseData&&poseData.n===n){try{sessionStorage.setItem(POSE_CLE,JSON.stringify(poseData))}catch(e){}}poseAnnule()}
+function poseDepose(n){if(poseData&&poseData.n===n){try{sessionStorage.setItem(POSE_CLE,JSON.stringify(poseData))}catch(e){}}poseAnnule()}
 /* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
    sur une tour ni sur le point central. Pour chaque place, la position la plus proche de la tour (la carte glisse, la pointe restant
    sur la carte) qui ne recouvre ni les zones des tours et du centre, ni (en priorité) les boutons et le titre. */
