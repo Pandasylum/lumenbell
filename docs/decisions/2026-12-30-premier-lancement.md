@@ -29,6 +29,7 @@ Chaque film cuisait ses décors pendant qu'il jouait, à la première image de c
 - C3 : la teinte d'un villageois dans la brume dépendait de celui dessiné le premier ; elle ne dépend plus que de lui.
 - C7, phase I : chaque géant se bâtissait d'un trait en se levant. Celui de la salle 1 se cuit sous le texte, les suivants pendant que le Veilleur entre. « Réessayer » garde celui de la même salle. L'encre qui les couvre demande quatre fois moins de calcul, image égale à 11/255 près sur quelques pixels.
 - C5, coups finals : l'explosion et la chute se dessinent à blanc pendant l'ultime (`finABlanc`), plus rien ne se cuit au coup.
+- C1, phase III : les dessins à blanc changeaient de phase en passant et jetaient le Colosse déjà cuit, refait trois fois. `accord` garde l'autre jeu le temps de la préparation.
 - C7, mémoire : nuages, porche et beffrois ne gardent que ce qui est peint (`rogne7`) ; la carte des Flèches rend ses toiles en se fermant, dans toutes les tours.
 - C7, passages : la garde du Premier est peinte juste avant le départ ; la partie 2 se cuit un calque par image. Partie 2 à 3, laissé : écran noir uni, immobile, horloge du jeu arrêtée, le son continue.
 - Lanterne sous un texte ou une carte : un gros calque se peint dès qu'il est cuit (`LB.PREP_T.gros`), sinon plusieurs se peignaient dans la même image. `LB.prep.parPieces` (C6), `PIECE5` (C5, avec `suite` pour un décor peint en plusieurs temps) et `PIECE7` (C7) découpent ce qui se cuisait d'un trait. Un `STOP` lancé dans un itérateur le tue : `LB.prep.point()` seulement dans une tâche rejouable.

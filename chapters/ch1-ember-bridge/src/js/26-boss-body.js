@@ -296,20 +296,23 @@ const COLOSSE=(()=>{
   function epine(c){pc(c,'M-12 3C-4 -6 6 -18 17 -27C16 -14 14 -4 12 5C4 8 -6 8 -12 3Z',CO[1],[['M-12 3C-4 -6 6 -18 17 -27C10 -15 4 -5 0 5Z',CO[2]]],{ao:0,mat:0,e:1.2,ar:'rgba(255,230,206,.6)'})}
   function lame(c){fer(c,'M-10 -7C2 -12 6 -22 12 -34C24 -26 44 -14 66 0C44 14 26 24 14 32C10 20 2 11 -10 7Z',FE.n,[['M12 -34C24 -26 44 -14 66 0L4 0C10 -10 12 -20 12 -34Z',FE.n[2]],['M12 -34C24 -26 44 -14 66 0L52 -2C38 -12 24 -20 13 -24Z',FE.n[3]]],{ao:4,e:1.8});signe(c,'M2 0L42 0M20 -12L28 0M18 11L25 0',1.8,1)}
   /* ---- calques en cache ---- */
-  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu','intro'],free:()=>{SP=AV=null;for(const k in AIL)delete AIL[k]}});
+  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu','intro'],free:()=>{SP=AV=null;deja=false;for(const k in AIL)delete AIL[k]}});
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
   function bake(box,fn,k){const R=SP.R*(k||1),e=mk(box[2]*R,box[3]*R),x=teinte(e.getContext('2d')),K0=K;K=R;x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);K=K0;return{e,box}}
   function liser(b,col,d){const y=mk(b.e.width,b.e.height),x=y.getContext('2d'),R=SP.R;x.drawImage(b.e,0,0);x.globalCompositeOperation='destination-out';x.drawImage(b.e,d[0]*R,d[1]*R);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,y.width,y.height);const c=b.e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(y,0,0);y.width=y.height=0;return b}
   function braise(b,fn,ajuste){const R=b.e.width/b.box[2],e=mk(b.e.width,b.e.height),x=e.getContext('2d'),K0=K;K=R;x.setTransform(R,0,0,R,-b.box[0]*R,-b.box[1]*R);fn(x);K=K0;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(b.e,0,0);return{e,box:b.box}}
   const oubli=()=>{SP=null;for(const k in AIL)delete AIL[k]};
   /* changement de phase : les pièces sont recuites dans la lumière du lieu */
-  function accord(){const n=R?3:Q?2:1;if(n===PH)return;const A=AV;AV=null;oubli();PH=n;TN=new Map();LIS.d=ACC[n].d;if(A&&A.n===n){({SP,TN,LUX}=A);for(const _ of A.it);}}
+  /* un dessin à blanc montre la phase qui vient pendant que l'autre est encore à l'écran : le jeu quitté est gardé (AV) et repris tel quel. av : cuit d'avance, pas encore joué */
+  let deja=false;
+  function accord(){const n=R?3:Q?2:1;if(n===PH)return;const blanc=LB.prep.actif(),A=AV&&AV.n===n?AV:null;AV=SP&&(deja||blanc)?{n:PH,SP,TN,LUX,AIL:Object.assign({},AIL),it:[],av:deja}:null;
+    oubli();PH=n;TN=new Map();LIS.d=ACC[n].d;if(A){({SP,TN,LUX}=A);Object.assign(AIL,A.AIL);for(const _ of A.it);}deja=!!(A&&A.av&&blanc)}
   /* jeu de la phase qui vient, cuit pièce par pièce pendant la carte de victoire (LB.prep) ; accord() l'adopte et finit ce qui manque.
      Il a ses propres SP, PH, TN et LUX, échangés avec ceux de la phase à l'écran le temps d'une étape. */
   let AV=null;
   const echange=A=>{[SP,A.SP]=[A.SP,SP];[PH,A.n]=[A.n,PH];[TN,A.TN]=[A.TN,TN];[LUX,A.LUX]=[A.LUX,LUX]};
   function* prepare(n){if(n===PH)return;const vus=new Set();if(SP)for(const k in SP)[].concat(SP[k]).forEach((q,i)=>{if(q&&q.e&&LIS.S.has(q.e))vus.add(k+i)});
-    const A=AV={n,SP:null,TN:new Map(),LUX:[-.72,-.7],it:cuisson(vus)};
+    const A=AV={n,SP:null,TN:new Map(),LUX:[-.72,-.7],it:cuisson(vus),av:true};
     let ca=null;for(let fini=false;!fini;){echange(A);try{if(ca)fini=ca.next().done;else if(A.it.next().done)ca=cassures()}finally{echange(A)}yield;if(AV!==A)return}}
   /* nappe de lumière : le haut et le bas des pièces debout prennent la couleur du lieu */
   const DEBOUT=['han','bas','ven','poi','poi_','tet','tetB','paulL','paulR','paulRB','cui','tib','pie','sem','chv','gen','pag','tasF','tasN','eca','lam'];
