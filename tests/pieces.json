@@ -532,6 +532,7 @@
  "commun": {
   "fondTexte": "ch1 ch2 ch3",
   "veilleuse": "interne",
+  "phrase": "interne",
   "access": "",
   "lie": "interne",
   "affichage": "interne",
