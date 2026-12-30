@@ -52,7 +52,7 @@ function rNew(){LB.feats.phase(1,3,featRun());
 /* le Clocher abîmé qui vient se cuit pendant le combat, jamais à l'instant du choc */
 const abime3=()=>{if(!LB.prep.reste())LB.prep.lance(LB.mem.screen(),[BEL3.abimer])};
 function combat3(){abime3();R.mode='play';R.boss.wait=T.calme;R.bx=BX}
-function finEntree3(){LB.scene.fin();combat3();if(!RUN.on)showLore(3)}
+function finEntree3(){LB.scene.fin();combat3()}
 function beginP3(noLore){
   if(RUN.on&&Q&&Q.mode==='lake'){RUN.cur=LB.healFor(DIFF.heal,RUN.max,Q.php);RUN.st[2]={p:Q.dodges,h:Q.taken,f:Q.pfs||0}}
   Q=null;R=rNew();BEL3.build();el.ov.classList.remove('clear');setPhaseUI(3);lastP=-1;lastB=-1;
@@ -189,11 +189,11 @@ function rAtkEnd(){
 }
 function startFinale(){
   if(!R.apercu)LB.feats.won(1,3,{hp:R.php,final:true});   /* le Colosse est tombé : phase, chapitre et Épreuve (accès par URL : rien d'écrit) */
-  RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et sa dernière vibration viennent d'avoir lieu (contre), la scène les continue */
+  LB.fx.efface(null,{d:.6});RACCORD.prend();R.mode='finale';R.fin={t:FIN.debut};LB.scene.joue('p3out',()=>finFinale(false),RUN.on||R.apercu);R.cn=null;R.atk=null;R.boss.s='final';R.pl.s='ready';R.pl.t=0;   /* la cloche et sa dernière vibration viennent d'avoir lieu (contre), la scène les continue */
 }
 /* Accès par URL (?fin=1) : lance directement la cinématique de fin, sans menu, bouton ni texte ; rien n'est écrit (ni fin vue, ni outro, ni record). Seconde vie par défaut hors Facile, comme la maquette. */
 function apercuFin(){
-  pendingLore=false;el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
+  el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');
   Q=null;R=rNew();R.apercu=true;R.healed=true;R.u1=true;R.bhp=0;R.deg=2;R.bl.pl=[2,3,4,5,6];BEL3.build();setPhaseUI(3);lastP=-1;lastB=-1;el.ov.hidden=true;
   startFinale();hud()}
 /* la grande corne cède au premier contre de rage de la seconde vie */

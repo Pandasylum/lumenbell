@@ -10,8 +10,8 @@ LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));   /* a
 LB.pause.bind({onResume:()=>pause(false),onMenu:()=>{S.mode='menu';menu()}});
 const clic=(id,f)=>$(id).addEventListener('click',e=>{f();e.currentTarget.blur()});
 clic('pauseBtn',()=>pause(!S.paused));clic('retryBtn',()=>{if(S.mode==='play')reessaie()});clic('menuBtn',menu);
-document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')entre(+b.dataset.ph)}));
-LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);if(n>1){S=neuf(k,n);entre(n)}else commence(k)},
+document.querySelectorAll('#phases button').forEach(b=>b.addEventListener('click',()=>{b.blur();if(!S.d.trial&&S.mode!=='menu')annonce(+b.dataset.ph)}));
+LB.menu.mount(CHAPTER,{onDiff:(k,n)=>{LB.audio.ensure();LB.help.use(DIFFS[k],k);if(n>1){S=neuf(k,n);annonce(n)}else commence(k)},
   onIntro:()=>{LB.audio.ensure();FILM.intro.replay()},onOutro:()=>{LB.audio.ensure();FILM.outro.replay()},
   onResume:()=>{LB.menu.hide();if(S.mode==='play')pause(false);else if(carte)LB.card.show(carte)},onLang:applyLang});
 S=Object.assign(neuf('normal',1),{mode:'menu'});

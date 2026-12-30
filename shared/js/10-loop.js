@@ -49,7 +49,8 @@ LB.loop=(()=>{
 /* ---------- LB.still : scène figée pendant la pause ----------
    Une pause laissée ouverte (fenêtre non active, onglet oublié) ne doit pas redessiner toute la scène 60 fois par seconde : LB.still.skip(on, now) rend vrai quand
    `on` (la pause est affichée) dure depuis plus de LB.LOOP_T.still ms ; la boucle du chapitre saute alors le dessin de la scène et la dernière image reste sous le voile.
+   Vrai aussi sous un écran de texte plein (LB.fondTexte, 28-fond-texte.js) : l'arène est cachée.
    LB.still.reset() : à appeler quand le canevas a été effacé (redimensionnement). Rien d'autre ne change, la logique du jeu et l'audio ne passent pas par là. */
 LB.still=(()=>{let t0=0;return{
-  skip(on,now){if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
+  skip(on,now){if(LB.fondTexte&&LB.fondTexte.couvre())return true;if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
   reset(){t0=0}}})();

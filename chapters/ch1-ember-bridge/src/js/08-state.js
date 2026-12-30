@@ -24,7 +24,6 @@ function start(){
   LB.parfait.reset();
   el.go2.hidden=true;el.table.hidden=true;
   if(RUN.on&&!R&&!Q&&G&&G.mode==='lost'){restartRun();return}
-  if(pendingLore){pendingLore=false;paused=false;el.ov.hidden=true;ensureAudio();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();return}
   if(R){
     if(R.mode==='lost'){if(RUN.on)restartRun();else beginP3(true);return}
     if(R.mode==='space'){showMenu(false);return}
@@ -32,10 +31,10 @@ function start(){
   }
   if(Q){
     if(Q.mode==='lost'){if(RUN.on)restartRun();else beginP2(true);return}
-    if(Q.mode==='lake'){beginP3();return}
+    if(Q.mode==='lake'){if(RUN.on)beginP3();else goPhase(3);return}
     Q=null;setPhaseUI(1);newGame();lastP=-1;lastB=-1;hud();
   }
-  if(G.mode==='won'&&G.p2){beginP2();return}
+  if(G.mode==='won'&&G.p2){if(RUN.on)beginP2();else goPhase(2);return}
   if(G.mode==='play'||G.mode==='intro')return;
   const fresh=G.mode==='title';
   if(!fresh)newGame();
@@ -46,11 +45,10 @@ function start(){
   ensureAudio();
   say(fresh?_('The Watcher takes his post on the bridge. The Colossus arrives.','Le Veilleur prend position sur le pont. Le Colosse arrive.'):_('Fight started.','Combat lancé.'));
 }
-/* entrées de phase : la scène (LB.scene : passable une fois vue, rien en Épreuve), puis la carte, puis le combat, comme aux autres chapitres */
+/* entrées de phase : le texte (goPhase, 60-menu.js), la scène (LB.scene : passable une fois vue, rien en Épreuve), puis le combat, comme aux autres chapitres */
 function entre1(){G.mode='intro';G.suite=SUITE.debut();G.it=G.suite?SUITE_T.depart:0;if(!LB.scene.joue(G.suite?'p1suite':'p1in',finEntree1,RUN.on))finEntree1()}   /* suite : l'intro vient d'être vue, l'entrée part de son dernier plan (49-entree-suite.js) */
 function finEntree1(){
   LB.scene.fin();SUITE.lache();G.mode='play';G.boss.t=0;G.boss.wait=1.2;say(_('Fight started.','Combat lancé.'));
-  if(!RUN.on){paused=true;pendingLore=true;LB.card.show({eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:start})}
 }
 function introStep(dt){
   const a=G.it;G.it+=dt;finPas(G.suite?SUITE_SON:E1_SON,a,G.it);if(G.it>=E1.fin)finEntree1();   /* 49-entrees.js */

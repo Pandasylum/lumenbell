@@ -2,8 +2,13 @@
 const CARD1={get eye(){return _('Phase I · The Bridge','Phase I · Le pont')},get title(){return _('The last watch.','La dernière veille.')},
   get desc(){return _("The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back.","Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas.")},
   get go(){return _('Start','Commencer')}};
-function goPhase(n){
-  pendingLore=false; // une carte de lore laissée ouverte ne doit pas avaler le bouton « Commencer » suivant
+/* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
+function goPhase(n,suite){
+  const va=suite||(()=>entrePhase(n));if(RUN.on)return va();
+  const L=n===1?CARD1:LORE[n];hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);paused=true;ensureAudio();
+  LB.card.show({plein:true,eye:L.eye,title:L.title,desc:L.desc,go:CARD1.go,prepare:()=>{if(suite)CINE.prepare(LB.PREP_T.presse);else if(n>1&&LB.prep.pour()!=='p'+n)prepare(n)},...suite?{pret:()=>CINE.playing()}:{},onGo:()=>{el.ov.hidden=true;paused=false;va()}});   /* l'intro ouverte, jamais l'arène vide entre le texte et elle */
+}
+function entrePhase(n){
   el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);   /* leçon quittée en cours : le bouton cesse de battre */
   if(n===1){
     R=null;Q=null;setPhaseUI(1);newGame();lastP=-1;lastB=-1;hud();
@@ -43,7 +48,7 @@ function retryPhase(){
   if(!menuEl.hidden)return;
   if(RUN.on){abandonRun();return}
   LB.scene.coupe();   /* « Réessayer » de la pause ouverte pendant une scène : sans elle, l'interface restait masquée pendant le combat */
-  pendingLore=false;pauseEl.hidden=true;paused=false;el.ov.hidden=true;el.go2.hidden=true;el.ov.classList.remove('clear');
+  pauseEl.hidden=true;paused=false;el.ov.hidden=true;el.go2.hidden=true;el.ov.classList.remove('clear');
   ensureAudio();
   if(R)beginP3(true);
   else if(Q)beginP2(true);
@@ -54,7 +59,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 /* Menu commun (LB.menu) : scène du chapitre (page/body.html), braises, boutons de rejeu, plein écran, langues, difficultés,
    Épreuve du feu ; écran de démarrage du hub. Les braises tirent Math.random ici, à la même place qu'avant. */
 LB.menu.mount(CHAPTER,{
-  onChoix:n=>prepare(n,LB.PREP_T.choix),onDiff:(dk,n)=>{applyDiff(dk);ensureAudio();if(n>1)goPhase(n);else if(RUN.on||CINE.seen())goPhase(1);else CINE.pret(()=>CINE.play(()=>{SUITE.arme();goPhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien}))},
+  onChoix:n=>prepare(n,LB.PREP_T.choix),onDiff:(dk,n)=>{applyDiff(dk);ensureAudio();if(n>1)goPhase(n);/* première fois : le texte, puis l'intro, dont le dernier plan devient l'entrée sans coupure */else if(RUN.on||CINE.seen())goPhase(1);else goPhase(1,()=>CINE.pret(()=>CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien})))},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
   onIntro:()=>whenSound('intro','musique-intro',()=>CINE.pret(()=>CINE.play(()=>{})),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
 cv.width=W*dpr;   /* remesuré ici : la mise en page paysage vient d'être posée, et LB.ailes élargit l'image à l'arène ; sinon elle reste étirée jusqu'au premier resize */
@@ -67,7 +72,7 @@ function hideMenu(){paused=false;menuEl.hidden=true;pauseEl.hidden=true}
 const BASET=Object.assign({},T);
 function restartRun(){
   RUN.n++;RUN.t=0;RUN.pt=[0,0,0];RUN.st={};resetRetryLabel();
-  RUN.cur=RUN.max;pendingLore=false;pauseEl.hidden=true;paused=false;el.ov.hidden=true;
+  RUN.cur=RUN.max;pauseEl.hidden=true;paused=false;el.ov.hidden=true;
   goPhase(1);
 }
 function applyDiff(name){

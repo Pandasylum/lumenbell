@@ -344,25 +344,31 @@ LB.FIT_T={w:960,margin:12,max:2.6,minMobile:.6};
 })();
 
 /* ---------- LB.card : carte de l'arène (#ov), déclarative ----------
-   show({eye, title, stats, table, desc, how, go, onGo, onMenu, go2, onGo2, clear}) ; onMenu : ajoute « Menu » à droite du bouton principal
+   show({eye, title, stats, table, desc, how, go, onGo, onMenu, go2, onGo2, clear}) ; plein : écran de texte d'une phase, fond et lanterne de LB.fondTexte, prepare() lance ce qui se prépare dessous, pret() dit si la scène a sa première image ; onMenu : ajoute « Menu » à droite du bouton principal
    (cartes de défaite et de fin, rendu commun) ; go2 : offre d'aide, sur une ligne dessous ; stats / desc / how vides : masqués ; table = lignes [libellé, valeur, record?].
    hide(), visible(), go() (le bouton principal), el (éléments). Le bouton reçoit le focus (Entrée / Espace le pressent). */
 LB.card=(()=>{
-  const el={};let onGo=null,onGo2=null,onMenu=null;
+  const el={};let onGo=null,onGo2=null,onMenu=null,plein=false,prets=null;
+  /* « Commencer » sur un écran plein : la suite attend d'être prête, et commence dessous */
+  const presse=()=>{if(!plein){if(el.defaite)LB.fx.efface();return onGo()}const f=onGo;LB.fondTexte.part(()=>{plein=false;f()},prets)};
   function mount(stage,before){
     if(el.ov)return el;
     const ov=LB.ui.mk('div',{class:'ov',id:'ov',hidden:''},'<div class="card"><p class="eyebrow" id="ovEye"></p><h2 id="ovTitle"></h2><p class="stats" id="ovStats" hidden></p><div class="rtab" id="ovTable" hidden></div><p id="ovDesc" hidden></p><p class="how2" id="ovHow" hidden></p><div class="cbtns"><button class="btn" id="go" type="button"></button><button class="btn ghost" id="goMenu" type="button" hidden></button></div><button class="btn ghost" id="go2" type="button" hidden></button></div>');
-    LB.fx.glide(ov);stage.insertBefore(ov,before||null);
+    LB.fx.glide(ov);stage.insertBefore(ov,before||null);setTimeout(()=>LB.fondTexte.monte(stage),0);
     Object.assign(el,{ov,eye:ov.querySelector('#ovEye'),title:ov.querySelector('#ovTitle'),stats:ov.querySelector('#ovStats'),table:ov.querySelector('#ovTable'),
       desc:ov.querySelector('#ovDesc'),how:ov.querySelector('#ovHow'),go:ov.querySelector('#go'),menu:ov.querySelector('#goMenu'),go2:ov.querySelector('#go2')});
     /* carte qui s'efface (LB.fx.glide) : un second appui ne compte plus (au C1, il renvoyait de la phase III à la phase I) */
-    el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)onGo()});
+    el.go.addEventListener('click',()=>{if(onGo&&!ov.hidden)presse()});
     el.go2.addEventListener('click',()=>{if(onGo2&&!ov.hidden)onGo2()});
     el.menu.addEventListener('click',()=>{if(onMenu&&!ov.hidden)onMenu()});
     return el;
   }
   function table(rows){el.table.innerHTML='';for(const r of rows){const d=document.createElement('div');if(r[2])d.className='rec';d.innerHTML='<small></small><b></b>';d.firstChild.textContent=r[0];d.lastChild.textContent=r[1];el.table.appendChild(d)}}
+  /* la carte d'avant s'efface pendant que le texte paraît, au lieu de changer de mots d'un coup */
+  function relaie(){const g=el.ov.cloneNode(true);g.inert=true;g.style.pointerEvents='none';el.ov.after(g);LB.fx.glide(g);g.hidden=true;setTimeout(()=>g.remove(),400)}
   function show(o){
+    if(o.plein){if(!el.ov.hidden&&el.ov.animate&&!LB.motion.reduced())relaie();el.ov.setAttribute('hidden','');LB.fondTexte.ouvre(el.ov.parentElement,o.prepare)}
+    plein=!!o.plein;prets=o.pret||null;el.ov.classList.toggle('plein',plein);
     el.eye.textContent=o.eye||'';el.title.textContent=o.title||'';
     el.stats.hidden=!o.stats;el.stats.textContent=o.stats||'';
     el.table.hidden=!o.table;el.table.innerHTML='';if(o.table)table(o.table);
@@ -373,7 +379,7 @@ LB.card=(()=>{
     el.ov.classList.toggle('clear',!!o.clear);el.ov.classList.toggle('bas',!!o.bas);el.ov.hidden=false;
     try{el.go.focus({preventScroll:true})}catch(e){}
   }
-  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)onGo()},setGo(f){onGo=f}};
+  return{el,mount,show,hide(){if(el.ov)el.ov.hidden=true},visible(){return!!el.ov&&!el.ov.hidden},go(){if(onGo)presse()},setGo(f){onGo=f}};
 })();
 
 /* ---------- LB.hdr : en-tête (frise, « Menu ») inerte derrière une carte, l'outro ou la pause ----------
@@ -491,7 +497,7 @@ LB.menu=(()=>{
     m.querySelectorAll('#mphP [data-ph]').forEach(bt=>bt.addEventListener('click',()=>{const n=+bt.dataset.ph;
       if(!LB.phases.ouverte(LB.phases.dk,n)){bt.blur();return}   /* fermée : le cadenas suffit */
       const part=()=>{if(LB.feats)LB.feats.newRun();if(h.onDiff)h.onDiff(LB.phases.dk,n)};
-      if(LB.prep.presse())return;prevoit(n);LB.prep.finit(part)}));
+      /* le texte de la phase paraît tout de suite : c'est sous lui que la suite se prépare */LB.prep.arrete();part()}));
     $('mBackP').addEventListener('click',()=>retour());
     $('mBackT').addEventListener('click',()=>trial(false));
     $('mResume').addEventListener('click',()=>{if(h.onResume)h.onResume()});

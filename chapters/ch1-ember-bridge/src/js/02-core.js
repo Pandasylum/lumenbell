@@ -93,15 +93,11 @@ const $=LB.$;
 LB.card.mount($('stage'),$('menu'));LB.pause.mount($('stage'),$('menu'));
 const el={hpP:$('hpP'),hpB:$('hpB'),ov:$('ov'),eye:$('ovEye'),title:$('ovTitle'),stats:$('ovStats'),table:$('ovTable'),desc:$('ovDesc'),go:$('go'),go2:$('go2'),ward:$('ward'),live:$('live')};
 /* Aide : LB.help (lb-help, décochée par défaut) ; Son et Musique : LB.audio.sound / LB.audio.music (lb-snd, lb-mus) */
-let paused=true,pendingLore=false;
+let paused=true;
 const LORE={
   2:{get eye(){return _('Phase II · The Foundry','Phase II · La Fonderie')},get title(){return _('Into the Foundry.','Dans la Fonderie.')},get desc(){return _(`The forge shaft seems to have no bottom. From its walls hang chains too big for a man's hand, covered in centuries of rust.`,`Le puits des forges s'enfonce sans fin. Aux parois pendent des chaînes trop grandes pour une main d'homme, rouillées de siècles.`)}},
   3:{get eye(){return _('Phase III · The Bell Tower','Phase III · Le Clocher')},get title(){return _(`The Watchers' Bell Tower.`,`Le Clocher des Veilleurs.`)},get desc(){return _('At the top of the Bell Tower, snow falls on the embers. Somewhere, an echo from the past wakes.',"Au sommet du Clocher, la neige tombe sur la braise. Quelque part, un écho du passé s'éveille.")}}
 };
-function showLore(n){
-  const L=LORE[n];
-  paused=true;pendingLore=true;LB.card.show({eye:L.eye,title:L.title,desc:L.desc,go:_('Start','Commencer'),onGo:start});
-}
 const reduce=LB.motion.reduced();   /* mouvement réduit : réglage du hub (lb-pref-motion), sinon le système */
 
 const rand=(a,b)=>a+Math.random()*(b-a);
