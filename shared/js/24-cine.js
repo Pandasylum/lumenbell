@@ -153,14 +153,14 @@ LB.cine=(()=>{
     /* un instant du film, dessiné à blanc dans son vrai repère */
     function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
-      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
+      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[],va:true},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   /* LB.mem.gen de la préparation finie : elle vaut tant qu'aucun autre écran n'est venu et que rien n'a été réparé */
     const pieces=()=>[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
         LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
       /* le film se prépare derrière l'écran « avant », dans le même temps calme, et attend la fin de cet écran : pour un film qui suit un combat sans coupure (l'outro du C1) */
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;

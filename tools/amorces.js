@@ -15,4 +15,6 @@ const [id,film]=process.argv.slice(2),PAS=+process.env.PAS||.05;
   if(r.prep)console.log('préparation',JSON.stringify(r.prep));console.log('cartons',JSON.stringify(r.sc),'· instants',r.L.length,'· calques',r.L.reduce((a,x)=>a+x[2],0),'·',r.L.reduce((a,x)=>a+x[3],0).toFixed(1),'Mpx');
   console.log(JSON.stringify(r.L.map(x=>[x[0],x[1]])).slice(0,4000));
   if(process.env.DETAIL)for(const x of r.L.filter(x=>x[3]>.03).slice(0,60))console.log(x.slice(0,5).join(' '),[...new Set(x[5])].slice(0,2).map(x=>x.split(' < ').filter(y=>!/cacheLayer|^mk |Object.nues|paint/.test(y)).slice(0,5).join(' < ')).join(' | ').slice(0,330));
+  /* MAX=n : échoue si le film cuit encore plus de n Mpx une fois préparé (tests/premier-lancement.js) ; ce qui se cuit après sa dernière image ne compte pas */
+  if(process.env.MAX){const fin=r.sc.length-1,L=r.L.filter(x=>x[0]<fin||x[1]<r.sc[fin]-.1),m=L.reduce((a,x)=>a+x[3],0);if(m>+process.env.MAX){console.log('ÉCHEC : '+m.toFixed(1)+' Mpx cuits pendant le film ('+process.env.MAX+' au plus)',JSON.stringify(L.filter(x=>x[3]>.3).map(x=>[x[0],x[1],+x[3].toFixed(1)])));process.exitCode=1}}
   await b.close();fs.rmSync(path.dirname(h),{recursive:true,force:true})})();

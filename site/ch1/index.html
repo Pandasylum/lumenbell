@@ -2109,13 +2109,13 @@ LB.cine=(()=>{
     }
     function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
-      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
+      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[],va:true},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
     const pieces=()=>[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
         LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
@@ -3101,7 +3101,7 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||E.ton,el=o.el||E.el(
   for(const s of [-1,1])for(let i=0;i<4;i++){const a=T0+.1+i*.3;if(a>T1)break;bouffee(c,HX+s*(R+26),HY+8,t-a,70,34,181+i*2+s,{vx:s<0?-150:-10,dur:.6,n:9,g:10})}c.restore()}
 return{JET,souffle,pied,corps}};
 return{bande,voiles,sur}})();
-LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e',calme:[4,24,.9],images:3};   
+LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,30],fond:'#05060e',calme:[4,24,.9],images:3};   
 LB.seuil=(()=>{
   const T=LB.SEUIL_T;let la=null,box=null,sc=null,intro=null,carte=null,parti=false;
   const tient=()=>{if(la===null){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}la=!!q&&q.get('from')===LB.HUB.from&&!q.get('fin')&&!!document.getElementById('menu');
@@ -3200,7 +3200,7 @@ LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.
  e.className='veille';e.setAttribute('aria-hidden','true');const bas=pose(0),lit=pose(1);bas.className=lit.className='veille-p';lit.style.opacity=0;e.append(h,bas,lit);box.appendChild(e);
  return{avance(k){this.finie=k>.9;lit.style.opacity=k;h.style.setProperty('--f',(.1+.55*k).toFixed(2));e.dataset.k=k.toFixed(2)},montre(){e.classList.add('vu')},pleine(){this.avance(1);h.style.setProperty('--f','1')},rend(){bas.width=lit.width=0}}};
 
-LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90,pose:.35,secours:15};   
+LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,film:30,pas:90,pose:.35,secours:30};   
 LB.fondTexte=(()=>{
   const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
   let box=null,lan=null,mot=null,id=0,etat='',tour=0,n0=0,prep=null,an=null,pris=false,vue=0;
@@ -3218,10 +3218,10 @@ LB.fondTexte=(()=>{
   const O={ manual:false,ouvre(stage,f,dit){monte(stage);mot.textContent=dit?LB.phrase():'';const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;pris=false;const v=++vue;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat!=='la'||v!==vue)return;prepare();setTimeout(()=>{if(etat==='la'&&v===vue)LB.prep.finit(()=>pretes(v),T.secours*4)},T.pose*1000)}));
       setTimeout(()=>pretes(v),T.secours*1000);if(O.manual)pretes(v)},
-    part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
-      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,T.patience*1000+300)},
+    part(fn,pret,patience){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
+      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,patience||T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,(patience||T.patience)*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
-    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
+    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn,null,T.film)},
     ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
 })();
@@ -6629,7 +6629,7 @@ function deathCard(o){
   if(LB.help.defeat()){o.desc+=LB.tx(CHAPTER.help.offer);o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();start()}}
   return o;
 }
-function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else{const P=[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare]; if(n===3&&!RUN.on&&!LB.hubAgain(RUN.on,OUTRO))OUTRO.derriere('p3',P,ms);else LB.prep.lance('p'+n,P,ms)}}
+function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else{const P=[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare];if(n===3)P.push(...col3Chauffe()); if(n===3&&!RUN.on&&!LB.hubAgain(RUN.on,OUTRO))OUTRO.derriere('p3',P,ms);else LB.prep.lance('p'+n,P,ms)}}
 LB.prep.occupe=()=>{const S=R||Q||G;return!!S&&S.mode==='play'&&S.boss.s!=='idle'};
 function showEnd(){
   const win=G.mode==='won';
@@ -11858,6 +11858,7 @@ const COL3_WARM=[
   {o:{...K3_DOS,s:0,tx:46,ty:-300}},                       
   ...[0,1,2,3,4,5,6,7,8,9].map(tv=>({tv})),...[-.75,-.5,-.25,0,.25,.5,.75,1].map(ta=>({o:K3_DOS,ta})),   
   {fx:1},{fx:2},{o:{...K3_SONNE,flash:.02}},{o:K3_DOS,brise:1}];   
+const col3Chauffe=()=>{COL3.warm=0;return COL3_WARM.map((_,i)=>()=>{if(COL3.warm>i)return;const r=R;if(!R)R={bx:BX,time:0};COL3.warm=i;try{LB.prep.sans(ctx,()=>{ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx)})}catch(e){COL3.warm=i;throw e}finally{R=r}})};
 function col3Warm(c){
   const i=COL3.warm|0;if(i>=COL3_WARM.length)return;COL3.warm=i+1;
   const w=COL3_WARM[i];if(w.tv!=null){COLOSSE.cuireTour(w.tv);return}

@@ -5,7 +5,7 @@
    - Le Hub laisse la carte due dans sessionStorage (LB.SEUIL_T.cle) : {n, sept, revu}. Page ouverte sans le Hub : pas de seuil, le menu tout de suite.
    images : attente la plus longue des images peintes du menu (s).
    - tient() : vrai tant que le seuil est là ; scene({batir, pret, peint, part}) : la scène du menu (34-menu-scene.js) ; film(f) : l'intro (24-cine.js) ; ouvre(n) : appelé par LB.menu.mount. */
-LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e',calme:[4,24,.9],images:3};   /* patience : attente la plus longue de l'intro (s), sans carte puis sous la carte */
+LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,30],fond:'#05060e',calme:[4,24,.9],images:3};   /* patience : attente la plus longue de l'intro (s), sans carte puis sous la carte */
 LB.seuil=(()=>{
   const T=LB.SEUIL_T;let la=null,box=null,sc=null,intro=null,carte=null,parti=false;
   const tient=()=>{if(la===null){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}la=!!q&&q.get('from')===LB.HUB.from&&!q.get('fin')&&!!document.getElementById('menu');

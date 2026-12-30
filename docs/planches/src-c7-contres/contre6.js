@@ -52,7 +52,7 @@ const nuitB=(c,u)=>{const k=ESP.vie(E,u);ESP.nuit(c,u,E,.6*(1-sm(w(u,I.arrache,I
 /* ---- la salle et lui, au même instant ---- */
 const POUB=['#2a1c44','#4c3870','#7c66a4','#ab98c8','#d6c8e8','#fbf6ff'];
 const jetV=(c,u,a,I_,q,t0,t1,to,L0)=>{const k=w(u,t0,t0+.12),z=1-sm(w(u,t1-.18,t1));if(k<=0||z<=.03)return;const g=ecr(q,I_.gueule);en6(c,h=>{const A=a6(g),F=[A[0]+to[0]*k,A[1]+to[1]*k],L=Array.from({length:9},(_,i)=>[lp(A[0],F[0],i/8),lp(A[1],F[1],i/8)-22*Math.sin(PI*i/8)]),e=v=>lp(12,L0,Math.pow(v,.7))*(.3+.7*z)*Math.min(1,k*2);encre6(h,a,L,v=>e(v)*1.5,Math.min(1,z*1.6));feu6(h,a,L,e,Math.min(1,z*1.6),{libre:1,sp:null})})};
-let LX=700;const apres=(c,cs,R,q,a)=>{const u=cs+DC,I_=R&&R.I;if(I_)LX=q.gx+(I_.foyer[0]+20)*EGT;const X=LX,G=ZG,V=F6.R('obsidienne'),F=CIB||[X,300];
+/* là où il retombe : sa fissure s'y prépare avant le choc */const POSE6=801;let LX=700;const apres=(c,cs,R,q,a)=>{const u=cs+DC,I_=R&&R.I;if(I_)LX=q.gx+(I_.foyer[0]+20)*EGT;const X=LX,G=ZG,V=F6.R('obsidienne'),F=CIB||[X,300];
  const pou=(v,x,l,h,s,o)=>M.poussiere(c,x,G+4,v,l,h,s,{n:POUB,...o});
  /* le harpon entre : le violet lui sort du poitrail, à l'opposé du coup */F6.ton('obsidienne',()=>{const v=u-DC;F6.boom(c,F,v,150,61,{an:-.3,dur:.6});M.eclats(c,F[0],F[1],v,26,820,71,{n:PEAUB,an:-.6,ouv:2.4,sol:G,s:1.7,vie:1.5});
   if(I_&&u<I.arme+.05)jetV(c,u,a,I_,q,I.tendue+.02,I.arme+.04,[-560,-120],50)});
@@ -73,7 +73,7 @@ const cratere=(c,x,d,dev)=>{const e=d<.09?d/.09*1.2:d<.24?lp(1.2,1,(d-.09)/.15):
   c.fillStyle='rgba(12,6,30,.5)';c.beginPath();c.ellipse(p[0]+o*6,p[1]+4,W*.66,4.5,0,0,7);c.fill();
   c.fillStyle='#3b2b63';tr([A,C,D,E_,F_].map(([X,Y])=>[X+ep*.5*(o||1),Y+ep]));c.fill();c.save();tr([A,C,D,E_,F_]);c.clip();c.translate(p[0],p[1]);c.rotate(.5*(HZ(i,417)-.5));c.scale(1,1.7);c.drawImage(im,-170-(560+260*HZ(i,418)),-70-ZG-8,1300,680);c.setTransform(c.getTransform());c.restore();
   tr([A,C,D,E_,F_]);c.fillStyle=o<0?`rgba(30,18,66,${.2+.24*HZ(i,419)})`:`rgba(255,240,250,${.05+.14*HZ(i,419)})`;c.fill();c.strokeStyle='rgba(240,226,255,.75)';c.lineWidth=1.2;c.beginPath();c.moveTo(...F_);c.lineTo(...E_);c.lineTo(...D);c.stroke()}c.restore()};
-const avant=(c,cs,q)=>{const u=cs+DC,f=u-I.sol;if(f>0){S6.blessure(c,LX-10,ZG+6,f,215,23,'186,110,255');cratere(c,LX+10,f,0)}if(f>0&&f<1.2)secousse(c,u,I.sol,I.sol+.62,LX-60,{h:34,lum:'#a878f0',po:'#b9a8e0'});const v=u-DC;if(v>0&&v<.5)VI.choc(c,CIB||[760,280],v*1.9+.25,1);if(f>0&&f<1.4)VI.choc(c,[LX,ZG-40],f*1.25+.12,1);const b=u-I.arrache;if(b>0)VI.choc(c,[LX,ZG-160],b*.75,1)};
+const avant=(c,cs,q)=>{const u=cs+DC,f=u-I.sol;if(f>-1)S6.blessure(c,(f<.1?POSE6:Math.round(LX))-10,ZG+6,f,215,23,'186,110,255');if(f>0){cratere(c,LX+10,f,0)}if(f>0&&f<1.2)secousse(c,u,I.sol,I.sol+.62,LX-60,{h:34,lum:'#a878f0',po:'#b9a8e0'});const v=u-DC;if(v>0&&v<.5)VI.choc(c,CIB||[760,280],v*1.9+.25,1);if(f>0&&f<1.4)VI.choc(c,[LX,ZG-40],f*1.25+.12,1);const b=u-I.arrache;if(b>0)VI.choc(c,[LX,ZG-160],b*.75,1)};
 /* devant tout : le coup seulement, jamais un voile */
 const eclair=(c,u)=>{const F=CIB||[760,280];for(const [t,p,k,an] of [[DC,F,2.1,-.3],[I.sol,[LX+40,ZG-24],2.2,-PI/2],[I.arrache,[F[0]+10,F[1]-10],3.2,-PI/2]]){const v=u-t;if(v<0||v>1)continue;ESP.eclat(c,p,v,k,an,5+Math.round(t*3));if(t<3)ESP.traits(c,p,v,26,760,23+t,an,2.4,['#ffd27a','#fffdf0'])}};
 const secs=u=>[[DC,7],[I.tendue,6],[I.sol,20],[I.sol+.24,6],[I.arrache,14]].reduce((n,[t,f])=>u>=t&&u<t+.9?n+f*Math.exp(-(u-t)*5.6)*Math.sin((u-t)*56):n,0);

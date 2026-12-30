@@ -14,7 +14,7 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},rendL=(o,...K)=>{for(const k 
   ruine:{*faire(){yield*mur_();yield;P6.init({ruine:1})},rend(){rendL(P6.Q,'ruine')}},
   doyen:{*faire(){VH.init();yield;DY.init()},rend(){}},
   loin0:calque('l0',c=>loin(c,0)),loin2:calque('l2',c=>loin(c,2)),loin3:calque('l3',c=>loin(c,3)),loin4:calque('l4',c=>loin(c,4)),loin4b:{faire(){L_.l4b=plein(PS.loinCasse);rendL(L_,'l4');LA_.delete('loin4')},rend(){rendL(L_,'l4b')}},dalle:{faire(){L_.dal=dalle20()},rend(){rendL(L_,'dal')}},
-  village:calque('av',c=>loinAv(c,0)),village2:calque('av2',c=>loinAv(c,1)),
+  village:calque('av',c=>{loinAv(c,0);VIL_.village=[[...MA],[...CHM]]}),village2:calque('av2',c=>{loinAv(c,1);VIL_.village2=[[...MA],[...CHM]]}),
   rue0:calque('r0',c=>ruelle(c,0)),rue1:calque('r1',c=>ruelle(c,1)),rue2:calque('r2',c=>ruelle(c,2)),maisons:{*faire(){yield*R6.init()},rend(){R6.rend()}},
   statue:{faire(){L_.st=statue();CEL.st=cellules(L_.st,[420,240,790,482],20,3,(x,y)=>1-(y-250)/215,[600-180,GY-200])},rend(){rendL(L_,'st');delete CEL.st}},
   cloche:calque('cb',c=>cloche7(c)),nues1:calque('m1',c=>nappe(c,346,16,3,4)),nues2:calque('m2',c=>nappe(c,392,24,5,3)),nues3:calque('m3',c=>nappe(c,434,34,9,3)),
@@ -37,8 +37,8 @@ const PREPARE=function*(n){LB.mem.use('films6');for(const k of BESOIN[n]){if(LA_
  LIBERE=()=>{for(const k of [...LA_])rend_(k);for(const k in D6.F)rendL(D6.F,k);M6.LC.forEach(zero_);M6.LC.length=0;fondRend();for(const o of [US,LIEUX])for(const k in o)delete o[k];PLAN_=-1};
 let PLAN_=-1;LB.mem.set('films6',{uses:['intro','outro'],free:LIBERE});
 /* au premier dessin d'un plan : ce que ni lui ni le suivant ne demandent est rendu, ce qui manque est cuit (d'habitude déjà fait pendant le plan d'avant) */
-/* ordre(L) : les plans du film dans l'ordre, tous préparés avant lui ; un plan ne rend alors que ce qui ne servira plus */let ORDRE_=null;const ordre_=L=>{ORDRE_=L},
- pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;if(LB.prep.actif()){for(const _ of PREPARE(n));return}const i=ORDRE_?ORDRE_.indexOf(n):-1,V=new Set((i<0?[n]:ORDRE_.slice(i)).flatMap(k=>BESOIN[k]));for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n},
+/* ordre(L) : les plans du film dans l'ordre, tous préparés avant lui ; un plan ne rend alors que ce qui ne servira plus */let ORDRE_=null;const VIL_={};const ordre_=L=>{ORDRE_=L},
+ pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;if(LB.prep.actif()){for(const _ of PREPARE(n));return}const i=ORDRE_?ORDRE_.indexOf(n):-1,V=new Set((i<0?[n]:ORDRE_.slice(i)).flatMap(k=>BESOIN[k]));for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n;/* les fenêtres et les cheminées de ce village-ci : les deux sont cuits d'avance */const v=BESOIN[n].find(k=>VIL_[k]);if(v)[MA,CHM].forEach((L,i)=>{L.length=0;L.push(...VIL_[v][i])})},
  DESSINE=(c,n,t,d)=>{pret_(n);c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)},
  /* le fond du carton « à suivre » : la Première Cloche derrière la nuée */
  SUIVRE=(c,t)=>{pret_(23);const M=c.getTransform(),q=Math.pow(.5+.5*Math.sin(t*1.7),3);cam(c,lp(1.06,1,ez(cl(t/8))),480,270);met(c,L_.cb);LB.da.glow(c,480,470,210+90*q,'245,245,255',.24+.34*q);for(const [y,h,a,v,s] of [[452,40,.3,9,5],[492,50,.4,-13,9],[528,46,.45,17,13]])D6.brume(c,y,h,a,t*v,'214,214,236',s);

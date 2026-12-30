@@ -221,6 +221,8 @@ const COL3_WARM=[
   {o:{...K3_DOS,s:0,tx:46,ty:-300}},                       /* boule au bout de sa chaîne */
   ...[0,1,2,3,4,5,6,7,8,9].map(tv=>({tv})),...[-.75,-.5,-.25,0,.25,.5,.75,1].map(ta=>({o:K3_DOS,ta})),   /* demi-tour du coup de queue : une vue peinte par image, puis chaque pose */
   {fx:1},{fx:2},{o:{...K3_SONNE,flash:.02}},{o:K3_DOS,brise:1}];   /* effets du lot 2 ; teinte (calque de teinte créé ici, pas en combat) ; corne et enclume brisées */
+/* sous le texte de la phase : tout, une pièce à la fois ; l'entrée n'a plus rien à cuire (elle reste le secours, une pièce par image, si le texte a été passé avant) */
+const col3Chauffe=()=>{COL3.warm=0;return COL3_WARM.map((_,i)=>()=>{if(COL3.warm>i)return;const r=R;if(!R)R={bx:BX,time:0};COL3.warm=i;try{LB.prep.sans(ctx,()=>{ctx.setTransform(dpr,0,0,dpr,0,0);col3Warm(ctx)})}catch(e){COL3.warm=i;throw e}finally{R=r}})};
 function col3Warm(c){
   const i=COL3.warm|0;if(i>=COL3_WARM.length)return;COL3.warm=i+1;
   const w=COL3_WARM[i];if(w.tv!=null){COLOSSE.cuireTour(w.tv);return}

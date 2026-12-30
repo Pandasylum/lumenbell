@@ -2071,13 +2071,13 @@ LB.cine=(()=>{
     }
     function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
-      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
+      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[],va:true},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
     const pieces=()=>[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
         LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
       derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,blanc:essai,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
@@ -3063,7 +3063,7 @@ function souffle(c,t,S,T0,T1,dev,o){o=o||{};const tn=o.ton||E.ton,el=o.el||E.el(
   for(const s of [-1,1])for(let i=0;i<4;i++){const a=T0+.1+i*.3;if(a>T1)break;bouffee(c,HX+s*(R+26),HY+8,t-a,70,34,181+i*2+s,{vx:s<0?-150:-10,dur:.6,n:9,g:10})}c.restore()}
 return{JET,souffle,pied,corps}};
 return{bande,voiles,sur}})();
-LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,8],fond:'#05060e',calme:[4,24,.9],images:3};   
+LB.SEUIL_T={cle:'lb-carte-due',vue:n=>'lb-ch'+n+'-carte-vue',patience:[2.5,30],fond:'#05060e',calme:[4,24,.9],images:3};   
 LB.seuil=(()=>{
   const T=LB.SEUIL_T;let la=null,box=null,sc=null,intro=null,carte=null,parti=false;
   const tient=()=>{if(la===null){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}la=!!q&&q.get('from')===LB.HUB.from&&!q.get('fin')&&!!document.getElementById('menu');
@@ -3162,7 +3162,7 @@ LB.veilleuse=box=>{const V=LB.VEILLE,e=document.createElement('div'),h=document.
  e.className='veille';e.setAttribute('aria-hidden','true');const bas=pose(0),lit=pose(1);bas.className=lit.className='veille-p';lit.style.opacity=0;e.append(h,bas,lit);box.appendChild(e);
  return{avance(k){this.finie=k>.9;lit.style.opacity=k;h.style.setProperty('--f',(.1+.55*k).toFixed(2));e.dataset.k=k.toFixed(2)},montre(){e.classList.add('vu')},pleine(){this.avance(1);h.style.setProperty('--f','1')},rend(){bas.width=lit.width=0}}};
 
-LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,pas:90,pose:.35,secours:15};   
+LB.FONDT_T={fondu:.4,calme:[3,34,.6],patience:6,film:30,pas:90,pose:.35,secours:30};   
 LB.fondTexte=(()=>{
   const T=LB.FONDT_T,mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.appendChild(e);return e};
   let box=null,lan=null,mot=null,id=0,etat='',tour=0,n0=0,prep=null,an=null,pris=false,vue=0;
@@ -3180,10 +3180,10 @@ LB.fondTexte=(()=>{
   const O={ manual:false,ouvre(stage,f,dit){monte(stage);mot.textContent=dit?LB.phrase():'';const neuf=box.hidden||!etat;etat='la';prep=f||null;n0=0;pris=false;const v=++vue;lan.avance(0);box.hidden=false;if(neuf){fond(0,1,()=>{});LB.fx.tient(an)}clearInterval(id);id=setInterval(regarde,T.pas);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(etat!=='la'||v!==vue)return;prepare();setTimeout(()=>{if(etat==='la'&&v===vue)LB.prep.finit(()=>pretes(v),T.secours*4)},T.pose*1000)}));
       setTimeout(()=>pretes(v),T.secours*1000);if(O.manual)pretes(v)},
-    part(fn,pret){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
-      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,T.patience*1000+300)},
+    part(fn,pret,patience){if(etat==='attend'||etat==='part')return;if(!etat)return fn();if(O.manual){clearInterval(id);id=0;etat='';if(an)an.cancel();an=null;box.hidden=true;return fn()}   
+      etat='attend';const n=++tour,suite=()=>{if(etat!=='attend'||n!==tour)return;etat='part';lan.pleine();fn();let k=0,p=0,t0=0,va=0;const f=t=>{if(etat!=='part')return;if(!t0)t0=t;if(pret&&!pret()&&t-t0<T.patience*1000)return requestAnimationFrame(f);if(!va)va=t;k=p&&t-p<T.calme[1]?k+1:0;p=t;k>=T.calme[0]||t-va>T.calme[2]*1000?cache():requestAnimationFrame(f)};requestAnimationFrame(f)}; const va=()=>{if(etat!=='attend'||n!==tour)return;prepare();LB.prep.finit(suite,patience||T.patience)}; if(prep)requestAnimationFrame(()=>requestAnimationFrame(va));else va();setTimeout(suite,(patience||T.patience)*1000+300)},
     annonce(montre,X,o){LB.pause.hide();LB.menu.hide();montre({plein:true,eye:X.eye(),title:X.boss(),desc:X.entree(),go:LB._('Start','Commencer'),...o})},
-    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn)},
+    film(stage,F,fn){O.ouvre(stage,()=>F.prepare(LB.PREP_T.presse));O.part(fn,null,T.film)},
     ferme,monte,pret:()=>pris||O.manual,couvre:()=>etat==='la'||etat==='attend',etat:()=>etat};
   return O;
 })();
@@ -9847,7 +9847,8 @@ const pose=(t,E)=>{let y2=0,y1=0,fL=1,fN=1,tL=1;const P={...S6.RS.REP,x:0,x0:0,v
   let G,L,N;const tk=t>=H[0][0]?1:F(t,4.9,.85);for(let k=0;k<4;k++){P.hx=-f2[0]-P.x-Math.sin(t*.7)*3;P.hy=f2[1]-py-Math.sin(t*.95-.6)*4;P.nx=-f1[0]-P.x-Math.sin(t*.6)*2;P.ny=f1[1]-py-Math.sin(t*.95)*3;G=S6.RS.geo(P,t);L=paume(G,1);N=paume(G,0);if(k===3||!tk)break;
     f2[1]-=tk*(L[1]-GY-yl(-L[0])-y2);f1[1]-=tk*(N[1]-GY-yl(-N[0])-y1)}
   tL=Math.min(tL,fL);return{P,G,R,g2,effort,L,N,fL,fN,tL,y1,coudes:[1,0].map(l=>S6.coudeB(l?G.S2:G.S1,l?G.H2:G.H1,46*G.al,48*G.al,l?0:1)).map(e=>G.B(...e)), loin:[X0-L[0],L[1]], bord:(()=>{const E=S6.coudeB(G.S2,G.H2,46*G.al,48*G.al,0),e=G.B(...E),d=Math.hypot(L[0]-e[0],L[1]-e[1])||1;return[X0-L[0]-(L[0]-e[0])/d*13,L[1]+(L[1]-e[1])/d*13]})()}};
-const avale=(c,a,b,k,f)=>{if(!(k>0))return f(c);const S=document.createElement('canvas');S.width=LB.plein.w(c);S.height=c.canvas.height;const g=S.getContext('2d'),M=LB.plein.m(c);g.setTransform(M);f(g);g.setTransform(M);g.globalCompositeOperation='destination-out';const G=g.createLinearGradient(a,0,b,0);for(let i=0;i<=6;i++){const u=i/6;G.addColorStop(u,'rgba(0,0,0,'+k*u*u*(3-2*u)+')')}g.fillStyle=G;g.fillRect(-3000,-3000,6000,6000);c.save();LB.plein.raw(c);c.drawImage(S,0,0);c.restore()};
+const TAV=[];let nav=0;if(LB.mem)LB.mem.set('avale6',{uses:['p2'],free(){TAV.forEach(LB.mem.zero);TAV.length=0}});
+const avale=(c,a,b,k,f)=>{if(!(k>0))return f(c);if(LB.mem)LB.mem.use('avale6');const S=TAV[nav]||(TAV[nav]=document.createElement('canvas')),W=LB.plein.w(c),H_=c.canvas.height;if(S.width!==W||S.height!==H_){S.width=W;S.height=H_}const g=S.getContext('2d'),M=LB.plein.m(c);g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H_);g.setTransform(M);nav++;try{f(g)}finally{nav--}g.setTransform(M);g.globalCompositeOperation='destination-out';const G=g.createLinearGradient(a,0,b,0);for(let i=0;i<=6;i++){const u=i/6;G.addColorStop(u,'rgba(0,0,0,'+k*u*u*(3-2*u)+')')}g.fillStyle=G;g.fillRect(-3000,-3000,6000,6000);g.restore();c.save();LB.plein.raw(c);c.drawImage(S,0,0);c.restore()};
 const chaine=(c,q,E,t,o)=>{const m=p=>[X0-p[0],p[1]],N=q.N,L=q.L,Z=m(E),P=[],r=cl(q.R/420),sx=q.P.pieds[1][0]*.35+6;
   const n=1.4+3.4*r,K=Math.round(n*16);for(let i=0;i<=K;i++){const a=i/16*2*PI,u=i/K,g=lp(34,13,u)*(1+.12*Math.sin(a*.37+1));P.push([sx+12*Math.sin(a*.23)+Math.cos(a)*g,GY+7-7*u*r*1.6+Math.sin(a)*g*.24])}
   const lb=1-q.fN,W=[lp(N[0],L[0],.3*lb),N[1]-lb*(q.y1-24)],A=P[P.length-1];for(let i=1;i<=14;i++){const u=i/14,v=1-u;P.push([v*v*v*A[0]+3*v*v*u*(A[0]-6)+3*v*u*u*(W[0]+4*Math.sin(t*2.1)+5*q.effort)+u*u*u*W[0],v*v*v*A[1]+3*v*v*u*(A[1]-34)+3*v*u*u*(W[1]+62)+u*u*u*W[1]])}
@@ -10612,7 +10613,7 @@ const zero_=o=>{if(o&&o.getContext)LB.mem.zero(o)},
   ruine:{*faire(){yield*mur_();yield;P6.init({ruine:1})},rend(){rendL(P6.Q,'ruine')}},
   doyen:{*faire(){VH.init();yield;DY.init()},rend(){}},
   loin0:calque('l0',c=>loin(c,0)),loin2:calque('l2',c=>loin(c,2)),loin3:calque('l3',c=>loin(c,3)),loin4:calque('l4',c=>loin(c,4)),loin4b:{faire(){L_.l4b=plein(PS.loinCasse);rendL(L_,'l4');LA_.delete('loin4')},rend(){rendL(L_,'l4b')}},dalle:{faire(){L_.dal=dalle20()},rend(){rendL(L_,'dal')}},
-  village:calque('av',c=>loinAv(c,0)),village2:calque('av2',c=>loinAv(c,1)),
+  village:calque('av',c=>{loinAv(c,0);VIL_.village=[[...MA],[...CHM]]}),village2:calque('av2',c=>{loinAv(c,1);VIL_.village2=[[...MA],[...CHM]]}),
   rue0:calque('r0',c=>ruelle(c,0)),rue1:calque('r1',c=>ruelle(c,1)),rue2:calque('r2',c=>ruelle(c,2)),maisons:{*faire(){yield*R6.init()},rend(){R6.rend()}},
   statue:{faire(){L_.st=statue();CEL.st=cellules(L_.st,[420,240,790,482],20,3,(x,y)=>1-(y-250)/215,[600-180,GY-200])},rend(){rendL(L_,'st');delete CEL.st}},
   cloche:calque('cb',c=>cloche7(c)),nues1:calque('m1',c=>nappe(c,346,16,3,4)),nues2:calque('m2',c=>nappe(c,392,24,5,3)),nues3:calque('m3',c=>nappe(c,434,34,9,3)),
@@ -10638,8 +10639,8 @@ const PREPARE=function*(n){LB.mem.use('films6');for(const k of BESOIN[n]){if(LA_
  LIBERE=()=>{for(const k of [...LA_])rend_(k);for(const k in D6.F)rendL(D6.F,k);M6.LC.forEach(zero_);M6.LC.length=0;fondRend();for(const o of [US,LIEUX])for(const k in o)delete o[k];PLAN_=-1};
 let PLAN_=-1;
 LB.mem.set('films6',{uses:['intro','outro'],free:LIBERE});
-let ORDRE_=null;const ordre_=L=>{ORDRE_=L},
- pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;if(LB.prep.actif()){for(const _ of PREPARE(n));return}const i=ORDRE_?ORDRE_.indexOf(n):-1,V=new Set((i<0?[n]:ORDRE_.slice(i)).flatMap(k=>BESOIN[k]));for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n},
+let ORDRE_=null;const VIL_={};const ordre_=L=>{ORDRE_=L},
+ pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;if(LB.prep.actif()){for(const _ of PREPARE(n));return}const i=ORDRE_?ORDRE_.indexOf(n):-1,V=new Set((i<0?[n]:ORDRE_.slice(i)).flatMap(k=>BESOIN[k]));for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n; const v=BESOIN[n].find(k=>VIL_[k]);if(v)[MA,CHM].forEach((L,i)=>{L.length=0;L.push(...VIL_[v][i])})},
  DESSINE=(c,n,t,d)=>{pret_(n);c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)},
  SUIVRE=(c,t)=>{pret_(23);const M=c.getTransform(),q=Math.pow(.5+.5*Math.sin(t*1.7),3);cam(c,lp(1.06,1,ez(cl(t/8))),480,270);met(c,L_.cb);LB.da.glow(c,480,470,210+90*q,'245,245,255',.24+.34*q);for(const [y,h,a,v,s] of [[452,40,.3,9,5],[492,50,.4,-13,9],[528,46,.45,17,13]])D6.brume(c,y,h,a,t*v,'214,214,236',s);
   const r=rn(91);for(let i=0;i<44;i++){const u=(r()+t*(.015+.03*r()))%1,x=-170+r()*1300+Math.sin(t*.6+i)*16,y=560-u*560,z=(.7+r()*1.8)*Math.sin(Math.PI*u);c.fillStyle=`rgba(244,244,255,${.75*Math.sin(Math.PI*u)})`;c.beginPath();c.arc(x,y,Math.max(.1,z),0,7);c.fill()}c.setTransform(M)};

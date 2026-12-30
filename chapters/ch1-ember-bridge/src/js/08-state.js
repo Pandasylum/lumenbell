@@ -73,7 +73,7 @@ function deathCard(o){
 }
 /* la phase II ou III se cuit d'avance (LB.prep) : sous la carte de victoire, ou au menu des phases */
 /* rien ne se prépare pendant un sort (LB.prep.occupe) */
-function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else{const P=[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare];/* la mort du Colosse et l'outro s'enchaînent sans coupure : l'outro, quand elle va se jouer, se prépare ici, derrière le texte de la phase III */if(n===3&&!RUN.on&&!LB.hubAgain(RUN.on,OUTRO))OUTRO.derriere('p3',P,ms);else LB.prep.lance('p'+n,P,ms)}}
+function prepare(n,ms){if(n<2){if(CINE.seen())LB.prep.arrete();else CINE.prepare(ms)}else{const P=[()=>COLOSSE.prepare(n),(n===2?FDN:BEL3).prepare];if(n===3)P.push(...col3Chauffe());/* la mort du Colosse et l'outro s'enchaînent sans coupure : l'outro, quand elle va se jouer, se prépare ici, derrière le texte de la phase III */if(n===3&&!RUN.on&&!LB.hubAgain(RUN.on,OUTRO))OUTRO.derriere('p3',P,ms);else LB.prep.lance('p'+n,P,ms)}}
 LB.prep.occupe=()=>{const S=R||Q||G;return!!S&&S.mode==='play'&&S.boss.s!=='idle'};
 function showEnd(){
   const win=G.mode==='won';

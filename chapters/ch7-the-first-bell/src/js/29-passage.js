@@ -7,6 +7,8 @@ let BATI=null;   /* la cage en chantier : { k, L ce qui reste à peindre, t la p
 LB.mem.set('passage',{uses:['p1'],free(){PS.libere();BATI=null}});
 const batis7=k=>{BATI=null;if(!LB.motion.reduced())BATI={k,L:null,t:0}};
 const suitPret=k=>k<M7T.salles-1?IMAGES.pret(k+2):SOMMET.pret();
+/* sous le texte de la phase I : la salle 1 et son géant */
+function*tiede1(){while(!IMAGES.pret(1))yield'attend';C7M.entre(0);yield;yield*C7M.pretG(0)}
 /* une pièce à la fois, jamais pendant qu'il se bat : le temps que le géant se lève, puis une fois qu'il est percé */
 function batit7(){const M=S.m,b=BATI;if(!b||b.k!==M.k||gt<b.t||!M.p||!(M.gagne||heureM()<M.p.t-.2))return;
   if(!b.L){/* la fin de la cage reprend la bordure de la salle qui vient */if(b.k<M7T.salles-1&&!IMAGES.pret(b.k+2))return;LB.mem.use('passage');b.L=PS.etapes(b.k)}

@@ -57,10 +57,13 @@ function phaseCleared(){
   const kf=id===2&&S.mode==='ko'?(k=>({P:Object.assign({},VA.pose(0,0,k,false)),ko:k}))(clamp((gt-S.koT)/2,0,1)):null;   // the Voice's last pose, taken up by the cinematic (86-cine-voix-mort.js)
   playCine(id,'out',()=>clearedCard(id));S.koFrom=kf;
 }
+const PRET_III=[0,.5,1,1.5,2,2.4,3,3.3,3.8,5,5.4,7,9,11,11.4,12.4,14,16,18.3,18.8,20.4];   /* s de l'entrée de la Sans-Fond */
 /* la phase qui vient se prépare pendant la carte (LB.prep) : son décor dessiné à blanc, avec un état neuf, puis les pièces de l'Ancien */
 function phaseQuiVient(id,ms){const blanc=()=>{const c=ctx,s=S;S=Object.assign({},s,{phase:id,form:1,mode:'cine',still:0,threats:[],cnt:null,wounds:0,broken:0});ctx=LB.prep.toile();try{[bg1,bg2,bg3][id-1]()}finally{ctx=c;S=s}},
   epave=()=>{const c=ctx;ctx=LB.prep.toile();try{CA.epave()}finally{ctx=c}};   // the wreck the phase III entry starts from
-  LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield},()=>LB.grands.cuire([RAGE.ton,...SOUFFLE.tons])]:[blanc,epave],ms)}
+  /* sa scène d'entrée, dessinée à blanc aux instants où quelque chose se cuit (tests/froid.js, DETAIL=1) */
+  const scene=t=>()=>{const c=ctx,s=S,z=SC;S=Object.assign({},s,{phase:id,form:1,parts:[],threats:[],cnt:null,wounds:0,broken:0,still:0});resetCine(S);S.cine={k:'in',t0:gt-t};S.mode='cine';ctx=ctxMain;SC=SCm;try{LB.prep.sans(ctx,()=>{ctx.setTransform(SC,0,0,SC,0,0);cineBoss()})}finally{ctx=c;S=s;SC=z}};
+  LB.prep.lance('p'+id,id===1?[blanc,function*(){while(!ANCIEN.cuire())yield},()=>LB.grands.cuire([RAGE.ton,...SOUFFLE.tons])]:[blanc,epave,...(id===3?PRET_III:[]).map(scene)],ms)}
 function clearedCard(id){S.mode='card';S.still=id;const next=ORDER[gpOf(id)];if(next)phaseQuiVient(next);
   if(S.d.trial){if(id===3)victory();else enterPhase(next);return}
   showCard({eye:[null,_('Phase II cleared','Phase II terminée'),_('Phase I cleared','Phase I terminée'),_('Phase III cleared','Phase III terminée')][id],title:PH[id].boss(),desc:PH[id].end(),

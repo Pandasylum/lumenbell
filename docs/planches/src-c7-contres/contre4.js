@@ -88,7 +88,7 @@ let FO=null,TE=null;const TON={n:'pierre',dalle:['#1a2a44','#38547a','#6c8fb4','
 const voir=(q,R)=>{const J=R&&R.I||q&&q.R&&q.R.I;if(J){FO=ecr(q,J.foyer);TE=ecr(q,J.tete)}};
 const avant=(c,cs,q)=>{const u=cs+DC,X=q.gx,b=u-I.clac;ronde(c,u,X,0);sol(c,u,X,0);
  /* la lumière s'ouvre derrière lui quand la glace cède */if(b>-.05&&b<1.6){const p=SC(...IMP()),e=Math.exp(-Math.max(0,b)*2)*sm(w(b,-.05,.03));MOULE.lueurs(c,[p[0]+30,p[1],620,'255,206,120',.8*e],[p[0]+30,p[1],260,'255,250,226',.95*e]);for(let i=0;i<15;i++){const a=i/15*6.283+.2;M.rayon(c,[p[0]+Math.cos(a)*50,p[1]+Math.sin(a)*40],[p[0]+Math.cos(a)*860,p[1]+Math.sin(a)*760],8,44+46*HZ(i,447),.6*e*(.5+.5*HZ(i,446)),u*.4+i,'or',{nl:3,ng:4})}}
- for(const [t,p,k] of [[DC,[X,240],1.2],[I.clac,[X-20,230],1.1],[I.livre,[600,276],.9]]){const v=u-t;if(v>0&&v<1.6)VI.choc(c,p,v*k+.12,1)}if(b>0)SA[SALLE].blessure(c,X-20,ZG+6,b,230,23,IMPACT[SALLE].G)};
+ for(const [t,p,k] of [[DC,[X,240],1.2],[I.clac,[X-20,230],1.1],[I.livre,[600,276],.9]]){const v=u-t;if(v>0&&v<1.6)VI.choc(c,p,v*k+.12,1)}if(b>-1)SA[SALLE].blessure(c,X-20,ZG+6,b,230,23,IMPACT[SALLE].G);};
 const apres=(c,cs,R,q,a)=>{const u=cs+DC,X=q.gx,G=ZG;if(u<I.givre)voir(q,R);if(u<I.clac+.08)ronde(c,u,X,1);if(u>=DC)souffle_(c,u,X);sol(c,u,X,1);
  if(u>I.givre&&u<I.clac){const g=front(u);M.haleine(c,X-120,G+16,150,190,.9*g,u,31);M.haleine(c,X+120,G+16,150,190,.9*g,u+.7,47)}
  const v=u-I.clac;if(v>0){/* le grand geste d'abord, la poudre et les petits éclats ensuite */M.eclats(c,X-10,250,v-.16,18,900,61,{n:'givre',ouv:6.28,sol:G+10,s:1.1,vie:1.5});M.poussiere(c,X,G+8,v-.12,640,90,73,{n:'pierre',dur:1.4});ronde(c,u,X,1);degel(c,u,X);

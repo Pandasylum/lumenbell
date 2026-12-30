@@ -46,7 +46,7 @@ const seve=(c,X,u)=>{const v=w(u,DC,I.racines+.04),al=1-sm(w(u,I.jaillit-.1,I.ja
  c.restore();MOULE.lueurs(c,[x1,p[1],70,'216,240,120',.4*al])};
 let XG=GX[2];const FEUI=I.fond-I.cede+1.5,tout=(c,X,u)=>{const A=arbre(X),v=u-I.fleur;/* la lumière s'ouvre derrière elle */if(v>-.1){const e=Math.exp(-Math.max(0,v)*1.1)*sm(w(v,-.1,.04));MOULE.lueurs(c,[X-10,150,620,'240,248,180',.75*e],[X-10,150,240,'255,255,232',.8*e]);for(let i=0;i<15;i++){const a=-PI*1.12+PI*1.24*i/14;M.rayon(c,[X-10+Math.cos(a)*70,170+Math.sin(a)*60],[X-10+Math.cos(a)*820,170+Math.sin(a)*760],10,54+40*HZ(i,447),.5*e*(.5+.5*HZ(i,446)),u*.4+i,'or',{nl:3,ng:4})}}
   const k=tronc(u);A.R.forEach(z=>{if(!z.d)pousse(c,z.P,k,z.l,z.l*.7,z.sd)});branches(c,X,u);A.R.forEach(z=>{if(z.d)pousse(c,z.P,k,z.l,z.l*.7,z.sd)});feuillage(c,X,u,0)};
-const avant=(c,cs,q)=>{const u=cs+DC,X=q.gx,b=u-I.jaillit;XG=X;voir(q);if(b>0){SA[SALLE].blessure(c,X-20,ZG+6,b,230,23,IMPACT[SALLE].G);MOULE.cratere(c,X,b,0,CR)}
+const avant=(c,cs,q)=>{const u=cs+DC,X=q.gx,b=u-I.jaillit;XG=X;voir(q);if(b>-1)SA[SALLE].blessure(c,X-20,ZG+6,b,230,23,IMPACT[SALLE].G);if(b>0){MOULE.cratere(c,X,b,0,CR)}
  if(u>I.cede+FEUI)tout(c,X,u);
 
  for(const [t,p,z] of [[DC,pied(),1.4],[I.jaillit,[X,ZG-60],1.3],[I.fleur,[X-10,150],1]]){const v=u-t;if(v>0&&v<1.8)VI.choc(c,p,v*z+.12,1)}};

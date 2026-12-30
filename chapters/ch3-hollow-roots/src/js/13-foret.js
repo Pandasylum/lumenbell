@@ -42,7 +42,7 @@ const T6=[[1,-10,20,150,70,.4],[1,980,10,150,74,.45],[2,150,-6,170,66,.35],[2,33
 const ATT=new Set([1,2,4,5,10,11,12,13,14]),PIED=new Set([6,7]),DOS=[...B6.keys()].reverse();
 const ROMPU=new Set([9,18,19]);
 const qB=(i,g)=>{const [n,r]=B6[i];return ROMPU.has(i)?0:sm(w(g-n+1,r,Math.min(1,r+.62)))},qT=(i,g)=>sm(w(g-T6[i][0]+1,T6[i][5],1));
-let IM={};LB.mem.set('c3-foret',{uses:['p1','p2','p3'],free(){for(const k in IM)LB.mem.zero(IM[k]);IM={}}});LB.mem.onLost(()=>{IM={}});
+let IM={};LB.mem.set('c3-foret',{uses:['p1','p2','p3','outro'],free(){for(const k in IM)LB.mem.zero(IM[k]);IM={}}});LB.mem.onLost(()=>{IM={}});
 function branche(c,C,F,i,q,t){const [,,p,K]=B6[i],T=[C.wB,C.mid,C.fg][p],L=crois(vent(K,t,FORET_T.vent[p],i),q);if(!L)return;c.save();if(!p)c.globalAlpha=Math.min(1,q*2)*.9;if(ATT.has(i))L[0][2]*=1.3;
   /* un bras n'est pas un tuyau : il se noue, dévie à chaque nœud, et finit en fourche de rameaux */if(p&&L.length>3)for(let k=1;k<L.length-1;k++){const w_=L[k][2];L[k][2]*=.9+.28*hz(i,k+4);L[k][1]+=(hz(k,i+7)-.5)*w_*.34}
   if(p&&q>.6&&K[K.length-1][2]<5&&!PIED.has(i)){const n=L.length-1,a=L[n-1],b=L[n],an=Math.atan2(b[1]-a[1],b[0]-a[0]),d=Math.hypot(b[0]-a[0],b[1]-a[1]),l=w(q,.6,1);for(const [u,v,g] of [[.12,-.75,.62],[.45,.7,.5],[.7,-.5,.42],[.9,.42,.3]]){const x=mel(a[0],b[0],u),y=mel(a[1],b[1],u),e=mel(a[2],b[2],u)*.5,D=d*g*l*(.8+.5*hz(i,u*10));F.bois(c,[[x,y,e],[x+Math.cos(an+v)*D*.5,y+Math.sin(an+v)*D*.5,e*.5],[x+Math.cos(an+v*.55)*D,y+Math.sin(an+v*.55)*D,.7]],8,T,{seed:i+u*10,rim:.35,fon:.3,vei:0,w:.9})}}

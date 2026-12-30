@@ -91,7 +91,7 @@ const choisis=(g,C)=>g.t.filter(([cmd,q])=>g.manuel?C.has(g.manuel):g.touche&&C.
 /* Lots de la CI : un test seul n'occupe que la moitié des cœurs d'une machine (il attend surtout des minuteries), il en passe donc FRONT à la fois ; ceux qui mesurent le temps
    ou qui sont capricieux (SEUL) passent d'abord, un par un. 18 machines : GitHub en donne 20 à la fois, les deux restantes pour les autres travaux (planches, résultat).
    Chaque test, du plus long au plus court, va à la machine la moins chargée ; durees.json vient de la CI, donc avec deux tests de front. */
-const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js'];
+const MACHINES=18,FRONT=2,INCONNU=90,SEUL=['audio.js','keys.js','menu-layout.js','manette.js','scene-musique.js','premier-lancement.js'];
 const durees=()=>{try{return require('./durees.json')}catch(e){return{}}};
 const seul=c=>SEUL.includes(fichierDe(c));
 /* SAUF : les tests repris verts de la CI d'avant (--herite) */

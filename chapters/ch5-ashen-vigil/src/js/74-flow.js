@@ -26,11 +26,11 @@ function carteDefaite(){const T=TXT[S.ph],ep=S.d.trial,o={defaite:true,eye:_('De
   if(!ep&&LB.help.defeat()){o.go2=LB.helpOffer();o.onGo2=()=>{LB.help.enable();reessaie()}}
   montre(o)}
 const finie=n=>[_('Phase I cleared','Phase I terminée'),_('Phase II cleared','Phase II terminée'),_('Phase III cleared','Phase III terminée')][n-1];
-function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3){LB.store.set(LB.key('end'),'1');if(!S.d.trial)LB.prep.lance('outro',FO5.pieces[0].map(k=>()=>{CINE5.Q[k]}))}
+function cartePhase(){const T=TXT[S.ph],n=S.ph+1;LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,Math.min(3,n))));if(S.ph===3){LB.store.set(LB.key('end'),'1')}
   LB.scene.fin();if(S.d.trial){if(n<=3)entre(n,true);else bilan();return}
   if(n>3)FILM.outro.prepare();
   montre({eye:finie(S.ph),title:nomBoss(),desc:T.fin(),go:_('Continue','Continuer'),onMenu:menu,onGo:()=>n<=3?annonce(n,true):S.d.trial?bilan():fin()})}
-function fin(){FILM.outro.pret(()=>{ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})})}   /* le film se prépare sous la carte de fin (cartePhase) : elle reste jusqu'à sa première image */
+function fin(){const va=()=>{ferme();FILM.outro.play(()=>{S.mode='menu';LB.menu.show(false)})};LB.prep.pour()?LB.fondTexte.film($('stage'),FILM.outro,va):FILM.outro.pret(va)}   /* si la carte est passée avant que tout soit prêt, le fond à la lanterne prend la suite ; le film se prépare sous la carte de fin (cartePhase) : elle reste jusqu'à sa première image */
 /* fin de l'Épreuve : le tableau de la partie et le record, pas d'outro */
 function bilan(){const k=LB.key('best-'+S.key),r=+LB.store.get(k,0)||0,mieux=!r||S.runT<r;if(mieux)LB.store.set(k,String(S.runT));LB.menu.update();
   montre({eye:_('Victory','Victoire')+' · '+S.d[LB.lang.cur],title:CHAPTER.title,desc:'',go:_('Play again','Rejouer'),onGo:()=>commence(S.key,true),onMenu:menu,

@@ -1,6 +1,6 @@
 // Le tout premier lancement d'une tour, sauvegarde vide, en temps réel : Hub, carte, menu, Nouveau, intro, texte, entrée, premières secondes du combat (docs/decisions/2026-12-30-premier-lancement.md).
 // Puis le retour dans la même tour : intro déjà vue, Réessayer, phases II et III lancées du menu, entrée passée dès que possible (RETOUR=0 : sans ce retour).
-//   node tests/froid.js ch1 [ch2 …]     DETAIL=1 : ce qui se cuit pendant qu'une scène joue, avec son origine ; SITE=autre/site pour comparer ; TEL=1 : 915 x 412 tactile ; RAL=2 : processeur ralenti deux fois ; VOLET=entree ou fin : une moitié.
+//   node tests/froid.js ch1 [ch2 …]     DETAIL=1 : ce qui se cuit pendant qu'une scène joue, avec son origine ; SITE=autre/site pour comparer ; TEL=1 : 915 x 412 tactile ; RAL=2 : processeur ralenti deux fois ; VOLET=entree ou fin : une moitié ; GPU=1 : le dessin passe par le chemin de la carte graphique (émulée) : le temps de la page n'est plus que celui du jeu, sans la peinture.
 const R=require('path').resolve(__dirname,'..'),fs=require('fs'),path=require('path'),launch=require('./launch'),{copie,FINS,AVANT}=require('./squelette-page');
 const SITE=path.resolve(process.env.SITE||R+'/site'),DETAIL=!!process.env.DETAIL,TEL=!!process.env.TEL,COMBAT=+process.env.COMBAT||6,RAL=+process.env.RAL||1,RETOUR=process.env.RETOUR!=='0',VOLET=process.env.VOLET||'';
 const chs=process.argv.slice(2).filter(a=>/^ch\d$/.test(a));
@@ -18,7 +18,9 @@ function sonde(){
     if(l)F.L.push([Math.round(t),Math.round(t-l),Math.round(js),F.et+' '+F.moment,n,px,mo]);const c=document.querySelector('#lbCarte');if(c&&c.classList.contains('pret')&&!F.carte)F.carte=Math.round(t);l=t;js=n=px=0;raf(f)};raf(f)}
 const releve=async p=>{const G=[];const r=await p.evaluate(()=>({L:__froid.L,C:__froid.C,carte:__froid.carte}));let d=null;const S=[];for(const x of r.L){if(!d||d.m!==x[3])S.push(d={m:x[3],t:x[0],L:[]});d.L.push(x)}
     for(const s of S)if(s.L.length>3){const t=i=>s.L.map(x=>x[i]).sort((a,b)=>a-b),J=t(2),D=t(1),som=i=>s.L.reduce((a,x)=>a+x[i],0);G.push({m:s.m.trim(),dur:(s.L[s.L.length-1][0]-s.t)/1000,n:s.L.length,med:J[J.length>>1],medImage:D[D.length>>1],pire:J[J.length-1],pireImage:D[D.length-1],
-      longues:s.L.filter(x=>x[2]>40).map(x=>[x[2],((x[0]-s.t)/1000).toFixed(1),x[4]]),cuits:som(4),mpx:som(5)/1e6,mo:t(6).pop()})}return{G,C:r.C,carte:r.carte}};
+      longues:s.L.filter(x=>x[2]>40).map(x=>[x[2],((x[0]-s.t)/1000).toFixed(1),x[4],x[0],x[1]]),cuits:som(4),mpx:som(5)/1e6,mo:t(6).pop(),
+      /* arrêt : une image plus longue que ses voisines (médiane des huit d'avant et des huit d'après), et ce qui s'y est cuit. Le dessin courant, que ce serveur sans carte graphique fait lui-même, n'y compte donc pas */
+      arrets:s.L.map((x,i)=>{const v=s.L.slice(Math.max(0,i-8),i+9).map(y=>y[2]).sort((a,b)=>a-b);return[x[2]-v[v.length>>1],((x[0]-s.t)/1000).toFixed(1),x[4],x[0],x[1],+(x[5]/1e6).toFixed(1)]}).filter(x=>x[0]>25).sort((a,b)=>b[0]-a[0]).slice(0,12)})}return{G,C:r.C,carte:r.carte}};
 async function parcours(b,id){
   const c=await b.newContext({viewport:TEL?{width:915,height:412}:{width:1280,height:720},hasTouch:TEL,isMobile:TEL,locale:'fr-FR'}),errs=[],G=[],C=[];let carte=0;
   await c.addInitScript(()=>{if(!localStorage.getItem('lb-lang'))localStorage.setItem('lb-lang','fr')});await c.addInitScript(sonde);if(DETAIL)await c.addInitScript(()=>{__froid.detail=1});
@@ -56,7 +58,7 @@ async function fins(b,id){const F=FINS[id],errs=[],G=[],C=[],html=copie(SITE+'/'
   fs.rmSync(path.dirname(html),{recursive:true,force:true});return{id,errs,carte,C,G}}
 module.exports={parcours,fins};
 if(require.main===module)(async()=>{const errs=[],J=[];
-  for(const id of chs.length?chs:['ch1','ch2','ch3','ch4','ch5','ch6','ch7']){const b=await launch(),r={id,errs:[],C:[],G:[]};for(const [f,oui] of [[parcours,VOLET!=='fin'],[fins,VOLET!=='entree']])if(oui){const x=await f(b,id);r.carte=r.carte||x.carte;for(const k of ['errs','C','G'])r[k].push(...x[k])}await b.close();errs.push(...r.errs);J.push(r);console.log('== '+id+(r.carte?' · carte visible à '+r.carte+' ms':''));
-    for(const g of r.G)console.log(g.m.padEnd(17),(g.dur.toFixed(1)+' s').padStart(7),'· page',g.med,'pire',g.pire,'· image',g.medImage,'pire',g.pireImage,'· cuits',g.cuits,g.mpx.toFixed(1)+' Mpx','·',g.mo+' Mo','·',g.longues.slice(0,14).map(x=>x[0]+'@'+x[1]+(x[2]?'c'+x[2]:'')).join(' '));
+  for(const id of chs.length?chs:['ch1','ch2','ch3','ch4','ch5','ch6','ch7']){const b=await launch(process.env.GPU?['--use-angle=swiftshader','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']:[]),r={id,errs:[],C:[],G:[]};for(const [f,oui] of [[parcours,VOLET!=='fin'],[fins,VOLET!=='entree']])if(oui){const x=await f(b,id);r.carte=r.carte||x.carte;for(const k of ['errs','C','G'])r[k].push(...x[k])}await b.close();errs.push(...r.errs);J.push(r);console.log('== '+id+(r.carte?' · carte visible à '+r.carte+' ms':''));
+    for(const g of r.G)console.log(g.m.padEnd(17),(g.dur.toFixed(1)+' s').padStart(7),'· page',g.med,'pire',g.pire,'· image',g.medImage,'pire',g.pireImage,'· cuits',g.cuits,g.mpx.toFixed(1)+' Mpx','·',g.mo+' Mo','· arrêts',g.arrets.slice(0,8).map(x=>x[0]+'@'+x[1]+(x[2]?'c'+x[2]:'')).join(' ')||'aucun');
     if(DETAIL){const o={};for(const [m,,s,w] of r.C)if(/film|entrée|combat/.test(m)){const k=m+' '+w;(o[k]=o[k]||[0,0])[0]++;o[k][1]+=s}for(const [k,v] of Object.entries(o).sort((a,b)=>b[1][1]-a[1][1]).slice(0,40))console.log('  ',v[0]+'x',(v[1]/1e6).toFixed(2),k.slice(0,300))}}
   if(process.env.JSONF)fs.writeFileSync(process.env.JSONF,JSON.stringify(J));console.log('errs',errs);process.exitCode=errs.length?1:0})();
