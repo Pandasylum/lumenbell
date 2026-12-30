@@ -352,10 +352,10 @@ LB.loop=(()=>{
 LB.still=(()=>{let t0=0;return{
   skip(on,now){if(LB.fondTexte&&LB.fondTexte.couvre())return true;if(!on){t0=0;return false}if(!t0){t0=now;return false}return now-t0>LB.LOOP_T.still},
   reset(){t0=0}}})();
-LB.PREP_T={ms:10,menu:5,choix:10,film:9,jeu:3,lent:21,force:1.5,presse:24,patience:1.2,attente:.35};   
+LB.PREP_T={ms:10,menu:5,choix:10,film:9,jeu:3,lent:21,force:1.5,presse:24,patience:1.2,attente:.35,gros:3e5};   
 LB.prep=(()=>{
   const T=LB.PREP_T,STOP={};
-  let raf=0,suite=null,fond=false,but=null,seuil=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null,avant=0,fait=0,sur=false;
+  let raf=0,suite=null,fond=false,but=null,seuil=0,ms=0,file=[],it=null,de=null,t0=0,fin=0,n=0,cx=null,avant=0,fait=0,sur=false,recolte=null;
   const arrete=()=>{if(raf)LB.loop.remove(raf);raf=0;file=[];it=null},part=()=>{const f=suite;suite=null;if(f)f()};
   function avance(){
     while(file.length){
@@ -379,8 +379,9 @@ LB.prep=(()=>{
     point(){if(!fin)return;const t=performance.now();if(!n++)fin=Math.max(fin,t+ms);else if(t>fin)throw STOP},
     sans(c,fn){const o=c.lineDashOffset,M=12345;c.lineDashOffset=M;c.save();c.lineDashOffset=o;c.beginPath();c.rect(0,0,0,0);c.clip();   
       try{fn()}finally{for(let i=0;i<99&&c.lineDashOffset!==M;i++)c.restore();c.lineDashOffset=o}},
-    peint(c){if(!fin||!fond||!c.width||!c.height)return;const e=document.createElement('canvas');e.width=e.height=1;const x=e.getContext('2d');x.drawImage(c,0,0,1,1);x.getImageData(0,0,1,1);e.width=e.height=0},
+    peint(c,oui){if(recolte){recolte.push(c);return}if(!fin||!(fond||oui||c.width*c.height>T.gros)||!c.width||!c.height)return;const e=document.createElement('canvas');e.width=e.height=1;const x=e.getContext('2d');x.drawImage(c,0,0,1,1);x.getImageData(0,0,1,1);e.width=e.height=0},
     pour:()=>raf?but:null,
+    *parPieces(fn){const L=[];recolte=L;try{fn()}finally{recolte=null}yield;for(const c of L){O.peint(c,true);yield}},
     actif:()=>fin>0,
     reste:()=>file.length,
     toile(){if(!cx){const c=document.createElement('canvas');c.width=c.height=1;cx=c.getContext('2d')}cx.setTransform(1,0,0,1,0,0);return cx}};
@@ -5557,7 +5558,7 @@ LB.MENU_SCENE_T={S:1.5,
   oeil:{cycle:[[5.2,1.4],[2.6,.9],[7.8,2.2],[3.4,.6],[4.4,1.8],[2.1,1.1]],monte:1.1,descend:.9}};   
 LB.menuScene=(id,faire)=>{
   const T=LB.MENU_SCENE_T,S=LB.pc?Math.max(T.S,LB.dpr):T.S,V=LB.vol,menu=document.getElementById('menu'),cv=document.getElementById(id);if(!menu||!cv)return null;
-  const cx=cv.getContext('2d');let c=cx,fond=null,fx=null,bande=0,tf=-9,E=0,pret=false,ouvert=false,raf=0,last=0,t0=0,vide=0;
+  const cx=cv.getContext('2d');let c=cx,fond=null,fx=null,bande=0,tf=-9,E=0,pret=false,ouvert=false,raf=0,last=0,t0=0,vide=0,cache=0;
   const suivi=LB.mem.tracker();   
   const calque=(draw,o)=>{o=o||{};const m=o.m==null?18:o.m,x0=o.x0==null?-E-m:o.x0,x1=o.x1==null?960+E+m:o.x1,y0=o.y0||0,y1=o.y1==null?540:o.y1,k=o.k||S,e=suivi.add(V.mk(Math.round((x1-x0)*k),Math.round((y1-y0)*k))),q=e.getContext('2d');
     q.scale(k,k);q.translate(-x0,-y0);draw(q);return{e,x:x0,y:y0,w:x1-x0,h:y1-y0,bx:V.decoupe(e)}};
@@ -5582,7 +5583,7 @@ LB.menuScene=(id,faire)=>{
   function prepare(){const e=Math.round(2*Math.max(0,Math.min(T.large,scene.max==null?T.large:scene.max,(540*innerWidth/Math.max(1,innerHeight)-960)/2)))/2;if(pret&&e===E)return;
     A.E=E=e;cv.width=Math.round((960+2*E)*S);cv.height=540*S;suivi.free();LB.mem.zero(fond);fond=null;scene.build();pret=true}
   const libere=()=>{vide=0;if(ouvert)return;rend();cv.width=cv.height=1};
-  function boucle(ts){if(ts-last<T.pas)return;last=ts;image((ts-t0)/1000,false)}
+  function boucle(ts){if(ts-last<T.pas)return;if(LB.fondTexte.couvre()){if(!cache)cache=ts;if(ts-cache>LB.FONDT_T.fondu*1500)return}else cache=0;last=ts;image((ts-t0)/1000,false)}
   function marche(){if(vide){clearTimeout(vide);vide=0}prepare();if(LB.motion.reduced()){image(T.fixe,true);return}if(raf)return;t0=performance.now()-T.fixe*1000;last=0;raf=LB.loop.add(boucle)}
   function maj(){const o=!menu.hidden&&!document.hidden&&!LB.cine.active()&&!LB.seuil.tient();if(o===ouvert)return;ouvert=o;if(o){marche();return}
     if(raf){LB.loop.remove(raf);raf=0}if(!document.hidden&&!vide)vide=setTimeout(libere,T.libere*1000)}
@@ -7697,17 +7698,19 @@ const COLOSSE=(()=>{
     st(c,'M23 -13C29 -4 29 6 23 15','rgba(8,0,18,.65)',2.4);st(c,'M-8 14C-7 18 -7 20 -8 23M4 14C5 18 5 20 4 23M15 12C16 15 16 18 15 21','rgba(8,0,18,.4)',1.4)}
   function epine(c){pc(c,'M-12 3C-4 -6 6 -18 17 -27C16 -14 14 -4 12 5C4 8 -6 8 -12 3Z',CO[1],[['M-12 3C-4 -6 6 -18 17 -27C10 -15 4 -5 0 5Z',CO[2]]],{ao:0,mat:0,e:1.2,ar:'rgba(255,230,206,.6)'})}
   function lame(c){fer(c,'M-10 -7C2 -12 6 -22 12 -34C24 -26 44 -14 66 0C44 14 26 24 14 32C10 20 2 11 -10 7Z',FE.n,[['M12 -34C24 -26 44 -14 66 0L4 0C10 -10 12 -20 12 -34Z',FE.n[2]],['M12 -34C24 -26 44 -14 66 0L52 -2C38 -12 24 -20 13 -24Z',FE.n[3]]],{ao:4,e:1.8});signe(c,'M2 0L42 0M20 -12L28 0M18 11L25 0',1.8,1)}
-  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu','intro'],free:()=>{SP=AV=null;for(const k in AIL)delete AIL[k]}});
+  LB.mem.set('c1-colosse',{uses:['p1','p2','p3','menu','intro'],free:()=>{SP=AV=null;deja=false;for(const k in AIL)delete AIL[k]}});
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.ceil(w));e.height=Math.max(1,Math.ceil(h));return e};
   function bake(box,fn,k){const R=SP.R*(k||1),e=mk(box[2]*R,box[3]*R),x=teinte(e.getContext('2d')),K0=K;K=R;x.setTransform(R,0,0,R,-box[0]*R,-box[1]*R);fn(x);K=K0;return{e,box}}
   function liser(b,col,d){const y=mk(b.e.width,b.e.height),x=y.getContext('2d'),R=SP.R;x.drawImage(b.e,0,0);x.globalCompositeOperation='destination-out';x.drawImage(b.e,d[0]*R,d[1]*R);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,y.width,y.height);const c=b.e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(y,0,0);y.width=y.height=0;return b}
   function braise(b,fn,ajuste){const R=b.e.width/b.box[2],e=mk(b.e.width,b.e.height),x=e.getContext('2d'),K0=K;K=R;x.setTransform(R,0,0,R,-b.box[0]*R,-b.box[1]*R);fn(x);K=K0;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(b.e,0,0);return{e,box:b.box}}
   const oubli=()=>{SP=null;for(const k in AIL)delete AIL[k]};
-  function accord(){const n=R?3:Q?2:1;if(n===PH)return;const A=AV;AV=null;oubli();PH=n;TN=new Map();LIS.d=ACC[n].d;if(A&&A.n===n){({SP,TN,LUX}=A);for(const _ of A.it);}}
+  let deja=false;
+  function accord(){const n=R?3:Q?2:1;if(n===PH)return;const blanc=LB.prep.actif(),A=AV&&AV.n===n?AV:null;AV=SP&&(deja||blanc)?{n:PH,SP,TN,LUX,AIL:Object.assign({},AIL),it:[],av:deja}:null;
+    oubli();PH=n;TN=new Map();LIS.d=ACC[n].d;if(A){({SP,TN,LUX}=A);Object.assign(AIL,A.AIL);for(const _ of A.it);}deja=!!(A&&A.av&&blanc)}
   let AV=null;
   const echange=A=>{[SP,A.SP]=[A.SP,SP];[PH,A.n]=[A.n,PH];[TN,A.TN]=[A.TN,TN];[LUX,A.LUX]=[A.LUX,LUX]};
   function* prepare(n){if(n===PH)return;const vus=new Set();if(SP)for(const k in SP)[].concat(SP[k]).forEach((q,i)=>{if(q&&q.e&&LIS.S.has(q.e))vus.add(k+i)});
-    const A=AV={n,SP:null,TN:new Map(),LUX:[-.72,-.7],it:cuisson(vus)};
+    const A=AV={n,SP:null,TN:new Map(),LUX:[-.72,-.7],it:cuisson(vus),av:true};
     let ca=null;for(let fini=false;!fini;){echange(A);try{if(ca)fini=ca.next().done;else if(A.it.next().done)ca=cassures()}finally{echange(A)}yield;if(AV!==A)return}}
   const DEBOUT=['han','bas','ven','poi','poi_','tet','tetB','paulL','paulR','paulRB','cui','tib','pie','sem','chv','gen','pag','tasF','tasN','eca','lam'];
   function nappe(){const N=ACC[PH].nap,un=b=>{if(!b)return;if(Array.isArray(b)){b.forEach(un);return}const c=b.e.getContext('2d'),w=b.e.width,h=b.e.height;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';const a=c.createLinearGradient(0,0,0,h),z=N[0].replace(/[\d.]+\)$/,'0)'),y=N[1].replace(/[\d.]+\)$/,'0)');a.addColorStop(0,N[0]);a.addColorStop(.42,z);a.addColorStop(.5,y);a.addColorStop(1,N[1]);DF.set.call(c,a);c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'};DEBOUT.forEach(k=>un(SP[k]));

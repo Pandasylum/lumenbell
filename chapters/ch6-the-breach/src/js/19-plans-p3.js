@@ -138,7 +138,7 @@ const pUltM=()=>{const BR=BRECHE_J(),x=640,a=1.1,b=2.9,T1=4.1,TS=5.55,T2=6.2,s0=
 /* l'attente entre deux sorts, dans chaque partie */
 const repos=(base,geo,boss,o)=>()=>({id:'repos',len:1e9,base,beats:[],K:[[0,{}],[1,{}]],decor:decB,geo,boss,...o});
 /* l'usure se poursuit : le Roi arrive avec ses pièces manquantes ; à terre et devant le Monstre, la dalle effondrée par la rage en selle l'est toujours. Le combat les pose sous chaque plan (restes, 41-p3-tables.js) */
-return{init(){NO.init();DN.init();MO.init()},morsure:pMorsure,souffle:pSouffle,plaques:pPlaques,reconnait:pReconnait,rage1:pEnvol,griffes:pGriffes,tete:pTete,boit:pBoit,griffesM:pGriffesM,ailes:pAiles,retenue:pRetenue,coeur:pCoeur,lanterne:pLanterne,prise:pPrise,rage2:pNuit,rage3:pCharge,ultime:pUltM,
+return{init(){NO.init();DN.init();if(!MO.Q.cu)MO.init()},morsure:pMorsure,souffle:pSouffle,plaques:pPlaques,reconnait:pReconnait,rage1:pEnvol,griffes:pGriffes,tete:pTete,boit:pBoit,griffesM:pGriffesM,ailes:pAiles,retenue:pRetenue,coeur:pCoeur,lanterne:pLanterne,prise:pPrise,rage2:pNuit,rage3:pCharge,ultime:pUltM,
  repos:repos(DR,geoN,bossN()),reposT:repos(VR,geoV,bossV(),{bl:()=>1}),reposM:repos(MR0,geoM,bossM()),
  restes:{roi:USURE_ROI,armure:USURE_M,verre:()=>restes6([[VITRAIL_L(),{xf:760}]])[0],jour:()=>restes6([[JOUR_L(),{xf:650}]])[0]}};
 })();

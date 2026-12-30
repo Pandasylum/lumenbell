@@ -14,18 +14,18 @@ const borne=v=>v<0?0:v>1?1:v,doux=v=>{v=borne(v);return v*v*(3-2*v)};
 const partieT=(T,i)=>T.parties?Object.assign({},T,T.parties[i]):T,bdDe=(dk,ph,i)=>{const P=TABLES[ph]&&TABLES[ph].parties;return LB.bossDiff(dk,'ch6',P?P[i].id:undefined)};
 const neufC=T0=>({T:partieT(T0,0),et:[],p:null,t0:0,file:[],bl:partieT(T0,0).bl||0,av:null,k:null,der:null,n:0,rate:false,ok:0,parf:0,vises:0,nu:0,saut:-9,cast:-9,dos:-9,mart:null,frappe:null,tr:null,fini:0});
 /* ---------- les plans : un exemplaire par sort et par état du décor, refait seulement quand il change ---------- */
-const PLANS=(()=>{let L=new Map(),pret=0,sc=0,lege=0;
-  const vide=()=>{L=new Map();C6.oublie()},libere=()=>{if(sc)C6.rend(pret);vide();uns.clear();pret=sc=lege=0;C6.libere()};
-  for(const n of [1,2,3])LB.mem.set('plans6-'+n,{uses:['p'+n],free(){if(pret===n)libere()}});
+const PLANS=(()=>{let L=new Map(),pret=0,sc=0,lege=0,demi=0;/* demi : phase dont la cuisson pièce à pièce n'est pas finie */
+  const vide=()=>{L=new Map();C6.oublie()},libere=()=>{if(sc)C6.rend(pret);vide();uns.clear();pret=sc=lege=demi=0;C6.libere()};
+  for(const n of [1,2,3])LB.mem.set('plans6-'+n,{uses:['p'+n],free(){if(pret===n||demi===n)libere()}});
   /* une même casse, un même calque : chaque reste a son numéro */
   const num=new WeakMap();let N=0;const cle=R=>R.map(r=>num.get(r)||(num.set(r,++N),N)).join('.'),uns=new Map(),un=(k,f)=>uns.get(k)||(uns.set(k,f()),uns.get(k)),restes=(F,id)=>F.T.restes?F.T.restes(F.et,id,S.part,F.bl):[];
-  const base=ph=>{LB.mem.use('plans6-'+ph);if(pret!==ph){if(pret)libere();C6.init(ph);pret=ph;sc=0}},
+  const base=ph=>{LB.mem.use('plans6-'+ph);if(pret!==ph){if(pret||demi)libere();C6.init(ph);pret=ph;sc=0}},baseP=function*(ph){LB.mem.use('plans6-'+ph);if(pret===ph)return;if(pret||demi)libere();demi=ph;const L0=L;yield*C6.initP(ph);if(demi===ph&&L===L0){pret=ph;demi=sc=0}},
   /* ce qui ne sert qu'aux scènes : cuit pour l'entrée, rendu au combat, refait d'avance pendant l'ultime (n : le plan qui vient) */
     scenes=(ph,X)=>{if(lege&&lege!==X)libere();base(ph);if(sc!==ph){for(const _ of C6.scenes(ph,X&&X.lieux));sc=ph}},rend=ph=>{if(lege)libere();else if(sc){sc=0;C6.rend(ph)}},
     /* une scène de fin qui change de lieu : dès sa première image, le combat ne sert plus, ses calques sont rendus */allege=X=>{if(lege===X||!X.lieux)return;lege=X;vide();uns.clear();if(S.f)S.f.av=null;C6.quitte(pret)},
-    /* les pièces des scènes, une étape par image */cuit=function*(ph,X){base(ph);yield;if(sc!==ph){yield*C6.scenes(ph,X.lieux);sc=ph}},
+    /* les pièces des scènes, une étape par image */cuit=function*(ph,X){yield*baseP(ph);base(ph);yield;if(sc!==ph){yield*C6.scenes(ph,X.lieux);sc=ph}},
     avance=(ph,X)=>{if(!sc&&LB.mem.screen()==='p'+ph)LB.prep.lance('p'+ph,[function*(){yield*cuit(ph,X);yield;if(X.n===14||X.n===10)yield*C6.scene.coques(X.n);C6.scene.draw(LB.prep.toile(),X.n,X.de||0,X.d)}],COMBAT.prep)};
-  return{base,scenes,rend,allege,avance,cuit,vide,un,get(ph,nom,F){base(ph);const id=nom==='repos'&&F.T.repos||nom,f=S.dk==='easy'&&(F.T.facile||[]).includes(id),R=restes(F,id),q=cle(R),c=id+'|'+q+(f?'f':'');let p=L.get(c);
+  return{base,baseP,scenes,rend,allege,avance,cuit,vide,un,get(ph,nom,F){base(ph);const id=nom==='repos'&&F.T.repos||nom,f=S.dk==='easy'&&(F.T.facile||[]).includes(id),R=restes(F,id),q=cle(R),c=id+'|'+q+(f?'f':'');let p=L.get(c);
     if(!p){p=C6.PLANS[ph][id](f);const R0=p.restes||[];p.restes=[...R0,...R];p.cleR=!R0.length&&q?ph+'-'+q:null;p.nuit0=p.nuit;p.bl0=p.bl;C6.prepare(p);p.jeu=HEROS;p.nuit=()=>S.f?S.f.nu:0;p.bl=t=>{const b=S.f?S.f.bl:0;return p.contre&&p.bl0?Math.max(b,p.bl0(t)):b};L.set(c,p)}
     return p}}})();
 const hor=()=>gt-S.f.t0;

@@ -12,7 +12,7 @@ function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va()
 /* un état neuf, dessiné à blanc : ses calques sont cuits quand le texte s'en va, et rien de la partie ne bouge */
 const blanc=(ph,f)=>()=>{const s=S;S=neuf(s.key,ph);try{f()}finally{S=s}};
 /* le combat d'abord (la scène peut se passer tout de suite), puis des instants de l'entrée */
-function dabord(ph){const vue=t=>blanc(ph,()=>{AV.porte(ph>1?2:0);PHASES[ph].debut();if(t==null)S.mode='play';else{S.mode='intro';S.film=PHASES[ph].entree();S.film.i=99;S.t0=gt-Math.min(t,S.film.len)}LB.prep.sans(cx,()=>peint(cx))});
+function dabord(ph){const vue=t=>blanc(ph,()=>{AV.porte(ph>1?2:0);PHASES[ph].debut();if(t==null)S.mode='play';else{S.mode='intro';S.film=PHASES[ph].entree();S.film.i=99;S.t0=gt-Math.min(t,S.film.len)}PIECE5.une(()=>LB.prep.sans(cx,()=>peint(cx)))});
   LB.prep.lance('p'+ph,[vue(),...[.9,3,5,7,9,11].map(vue)])}
 /* entrée d'une phase : les PV sont soignés par la règle commune ; la scène d'entrée se passe dès la seconde fois. garde : ce que la partie emporte d'une phase à l'autre */
 function entre(ph,garde,part){const avant=S;S=Object.assign(neuf(avant.key,ph),{mode:'intro',part});

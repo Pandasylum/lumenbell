@@ -20,8 +20,12 @@ js=js[:i]+"async function pret(){C7M.HALL.prepare();for(const n in IM)if(n.start
 i=js.index("charge4=()=>Promise.all(");k=js.index("toile(m.width,m.height,1,c=>{",i);j=js.index("}):m;r()",k)
 js=js[:i]+"nuit6=(m,k)=>"+js[k:j]+"})"+js[js.index(";",js.index("m.src=PIECES[k]",j)):]
 i=js.index("const PL=(window.FILM7");js=js[:i]+js[js.index("\n",i):]
-i=js.index("return{loc:s=>eval(s),plans:PL,prepare,oublie,bati,CA,CLE,pret,get B(){return B}}})();");js=js[:i]+"return{films:FILMS,fins,batiP,pret,prepare,oublie}})();\nconst APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];\n"
+i=js.index("return{loc:s=>eval(s),plans:PL,prepare,oublie,bati,CA,CLE,pret,get B(){return B}}})();");js=js[:i]+"/* les six beffrois des autres tours, un par étape */function*tetes(){for(const [n] of SIX){const T=B.tt||(B.tt={});if(!T[n]){T[n]=tete6(n);yield}}}\n/* ce que les trois fins partagent, une pièce par étape : le sommet (dalles, fût, colonnes), puis le village du C2 (maisons, sapins) */function*commun(){if(!B.so){const sol=dalF();yield;const fut=futF();yield;const col=[];for(const [i,[,h]] of COLS.entries()){col.push(colS(i+3,h));yield}B.so={sol,fut,col}}for(const [n,,,,g] of MAI2.slice(0,8)){faces(n,g);yield}if(!B.hiver){const s=[];for(const k of [417,81,233,59]){s.push(sapN(k));yield}B.hiver={s}}}\nreturn{films:FILMS,fins,batiP,tetes,commun,pret,prepare,oublie}})();\nconst APPELS=()=>[I7.films,I7.fins,I7.batiP,I7.pret,I7.prepare,I7.oublie];\n"
 js=js.replace("const loc=s=>eval(s);","").replace("return{loc,image,margelle","return{image,margelle")
+# grands calques presque vides (nuages, porche, beffrois) : ne garder que ce qui est peint (rogne7, 08-images.js), même image
+js,n=re.subn(r"(toile=\(l,h,q,f\)=>\{.*?return e\})([;,])",lambda m:m[1]+",toileR=(...a)=>rogne7(toile(...a),LC)"+m[2],js,count=1,flags=re.S);assert n==1
+js=un(js,"f(c);e.l=l;e.h=h;return e}","f(c);e.l=l;e.h=h;LB.prep.peint(e);return e}")
+for x in ['nuage=(ton,jour,f)=>toile(', 'plein=(ton,jour,f)=>toile(', 'gros=(e,ton,jour,f,fin)=>toile(', 'porche=(k)=>toile(', 'av=toile(BF.l', 'ar=toile(BF.l']:js=un(js,x,x.replace("toile(","toileR("))
 # le titre est écrit par le film du jeu (80-cine.js)
 i=js.index(" LB.title(c,t,.7,{col:LB.CH_COL[7]");js=js[:i]+js[js.index("})",i)+2:]
 # chaque calque est noté : le film fini, tous sont rendus
