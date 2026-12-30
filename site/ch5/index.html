@@ -322,7 +322,7 @@ LB.prep=(()=>{
   function avance(){
     while(file.length){
       if(!it){const r=file[0]();if(r&&r.next)it=r}
-      if(it){while(!it.next().done)if(performance.now()>fin)return;it=null}
+      if(it){for(let r;!(r=it.next()).done;)if(r.value==='attend'||performance.now()>fin)return;it=null}
       file.shift();if(performance.now()>fin)return}
     arrete()}
   function pas(now){

@@ -13,7 +13,7 @@ const FILMS7=(()=>{let D=null,IM={},veut=new Set(),la=new Set(),n=0,plan=-1,der=
   function*batisP(fin){LB.mem.use('films');if(!D){D=C7FI(IM);it=D.I7.batiP(fin);yield}while(it&&!it.next().done)yield;if(it){it=null;D.I7.pret()}}
   function batis(fin){for(const _ of batisP(fin));}
   /* sous le texte de la phase I : le film de l'entrée, puis ses premières images dessinées à blanc, pour que rien ne se cuise devant le joueur */
-  function*entreeP(){while(!pret('entree'))yield;yield*batisP();for(const t of F7_T.blanc){LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films.entree[0][1](LB.prep.toile(),t));yield}}
+  function*entreeP(){while(!pret('entree'))yield 'attend';yield*batisP();for(const t of F7_T.blanc){LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films.entree[0][1](LB.prep.toile(),t));yield}}
   const pret=g=>{if(!la.has(g))return false;if(g==='entree'){const e=salle1();if(!e)return false;if(IM.c25!==e){IM.c25=e;if(D)D.I7.pret()}}return true};
   /* une fin : ce qui lui sert, avant sa première image */const fin=()=>{batis(true);D.I7.fins()};
   function rend(){n++;plan=-1;if(D)D.rends();D=it=null;IM={};veut=new Set();la=new Set()}

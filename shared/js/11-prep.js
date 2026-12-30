@@ -2,7 +2,7 @@
    Entrer dans une phase demande de cuire son décor et son boss : tout dans la première image, le jeu s'arrêtait. LB.prep fait ce travail un peu par image,
    pendant que la carte est affichée ; ce qui n'est pas fini quand le joueur appuie est cuit à l'entrée, comme avant. L'image ne change pas : mêmes pièces, cuites plus tôt.
    - LB.prep.lance(écran, tâches, ms par image facultatives) : écran = nom LB.mem de la phase qui vient ; tâches = fonctions, dans l'ordre. Une tâche peut
-       rendre un itérateur (function*) : une étape par yield ;
+       rendre un itérateur (function*) : une étape par yield ; yield 'attend' = rien à faire avant l'image suivante (une image qui se charge) ;
        ou être un dessin à blanc, rejoué jusqu'au bout : chaque pièce à cuire appelle LB.prep.point(), qui arrête la tâche quand le temps de l'image est pris.
        Une tâche remet elle-même en place (try / finally) l'état de module qu'elle change.
    - lance(…, {reste}) : pour un film, qui n'a droit à aucun arrêt. Chaque calque cuit est aussi peint pour de bon (peint) ; finit(fn) n'attend que le début (il reste au plus « reste » tâches),
@@ -23,7 +23,7 @@ LB.prep=(()=>{
   function avance(){
     while(file.length){
       if(!it){const r=file[0]();if(r&&r.next)it=r}
-      if(it){while(!it.next().done)if(performance.now()>fin)return;it=null}
+      if(it){for(let r;!(r=it.next()).done;)if(r.value==='attend'||performance.now()>fin)return;it=null}
       file.shift();if(performance.now()>fin)return}
     arrete()}
   function pas(now){

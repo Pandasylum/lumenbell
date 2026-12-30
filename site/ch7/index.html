@@ -350,7 +350,7 @@ LB.prep=(()=>{
   function avance(){
     while(file.length){
       if(!it){const r=file[0]();if(r&&r.next)it=r}
-      if(it){while(!it.next().done)if(performance.now()>fin)return;it=null}
+      if(it){for(let r;!(r=it.next()).done;)if(r.value==='attend'||performance.now()>fin)return;it=null}
       file.shift();if(performance.now()>fin)return}
     arrete()}
   function pas(now){
@@ -24944,7 +24944,7 @@ const FILMS7=(()=>{let D=null,IM={},veut=new Set(),la=new Set(),n=0,plan=-1,der=
   let it=null;
   function*batisP(fin){LB.mem.use('films');if(!D){D=C7FI(IM);it=D.I7.batiP(fin);yield}while(it&&!it.next().done)yield;if(it){it=null;D.I7.pret()}}
   function batis(fin){for(const _ of batisP(fin));}
-  function*entreeP(){while(!pret('entree'))yield;yield*batisP();for(const t of F7_T.blanc){LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films.entree[0][1](LB.prep.toile(),t));yield}}
+  function*entreeP(){while(!pret('entree'))yield 'attend';yield*batisP();for(const t of F7_T.blanc){LB.prep.sans(LB.prep.toile(),()=>D&&D.I7.films.entree[0][1](LB.prep.toile(),t));yield}}
   const pret=g=>{if(!la.has(g))return false;if(g==='entree'){const e=salle1();if(!e)return false;if(IM.c25!==e){IM.c25=e;if(D)D.I7.pret()}}return true};
   const fin=()=>{batis(true);D.I7.fins()};
   function rend(){n++;plan=-1;if(D)D.rends();D=it=null;IM={};veut=new Set();la=new Set()}
@@ -25014,7 +25014,7 @@ function vies(){const T=TXT[S.ph];LB.hud.player(S.hp,S.hpMax);LB.hud.boss(S.boss
 function commence(key,sansIntro){if(!sansIntro||!tirage)tire7();S=neuf(key,1);LB.menu.hide();LB.pause.hide();if(sansIntro||S.d.trial)entre(1,null,sansIntro);else if(FILM.intro.seen())annonce(1);else FILM.intro.play(()=>annonce(1))}
 function annonce(ph,garde){const va=()=>entre(ph,garde);if(S.d.trial)return va();S.paused=true;LB.fondTexte.annonce(montre,TXT[ph],{prepare:()=>dabord(ph),pret:()=>S.m?(!S.m.film||S.m.film.d!=null)&&IMAGES.pret(1):lieuP().pret()&&!!(S.p.F||S.p.sc),onGo:va})}
 function dabord(ph){const L=ph===2?SOMMET:ph===3?PARTIES[1].lieu():null;if(!L){IMAGES.charge(1);IMAGES.charge(2);if(filme7())FILMS7.charge('entree')}
-  LB.prep.lance('p'+ph,[function*(){while(!(L?L.pret():IMAGES.pret(1)))yield},...ph===2?[tiedeP]:[],...!L&&filme7()?[FILMS7.entreeP]:[]])}
+  LB.prep.lance('p'+ph,[function*(){while(!(L?L.pret():IMAGES.pret(1)))yield 'attend'},...ph===2?[tiedeP]:[],...!L&&filme7()?[FILMS7.entreeP]:[]])}
 function entre(ph,garde,reprise,part){const avant=S;S=Object.assign(neuf(avant.key,ph,part),{mode:'intro'});
   seul3();if(garde&&ph===2)reste7(avant);
   if(garde){S.hp=LB.healFor(S.d.heal,S.hpMax,avant.hp);S.runT=avant.runT;S.hits=avant.hits;S.perfects=avant.perfects}
