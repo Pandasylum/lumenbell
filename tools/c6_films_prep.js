@@ -37,7 +37,8 @@ const PREPARE=function*(n){LB.mem.use('films6');for(const k of BESOIN[n]){if(LA_
  LIBERE=()=>{for(const k of [...LA_])rend_(k);for(const k in D6.F)rendL(D6.F,k);M6.LC.forEach(zero_);M6.LC.length=0;fondRend();for(const o of [US,LIEUX])for(const k in o)delete o[k];PLAN_=-1};
 let PLAN_=-1;LB.mem.set('films6',{uses:['intro','outro'],free:LIBERE});
 /* au premier dessin d'un plan : ce que ni lui ni le suivant ne demandent est rendu, ce qui manque est cuit (d'habitude déjà fait pendant le plan d'avant) */
-const pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;const V=new Set(BESOIN[n]);for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n},
+/* ordre(L) : les plans du film dans l'ordre, tous préparés avant lui ; un plan ne rend alors que ce qui ne servira plus */let ORDRE_=null;const ordre_=L=>{ORDRE_=L},
+ pret_=n=>{LB.mem.use('films6');if(PLAN_===n)return;if(LB.prep.actif()){for(const _ of PREPARE(n));return}const i=ORDRE_?ORDRE_.indexOf(n):-1,V=new Set((i<0?[n]:ORDRE_.slice(i)).flatMap(k=>BESOIN[k]));for(const k of [...LA_])if(!V.has(k))rend_(k);fondRend();for(const _ of PREPARE(n));PLAN_=n},
  DESSINE=(c,n,t,d)=>{pret_(n);c.save();N[n](c,cl(t/d),t,LB.lang.cur);c.restore();D6.vign(c,.42)},
  /* le fond du carton « à suivre » : la Première Cloche derrière la nuée */
  SUIVRE=(c,t)=>{pret_(23);const M=c.getTransform(),q=Math.pow(.5+.5*Math.sin(t*1.7),3);cam(c,lp(1.06,1,ez(cl(t/8))),480,270);met(c,L_.cb);LB.da.glow(c,480,470,210+90*q,'245,245,255',.24+.34*q);for(const [y,h,a,v,s] of [[452,40,.3,9,5],[492,50,.4,-13,9],[528,46,.45,17,13]])D6.brume(c,y,h,a,t*v,'214,214,236',s);

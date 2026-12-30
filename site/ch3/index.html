@@ -228,8 +228,8 @@ LB.elle=(()=>{const M=new Map(),NOM={Le:'La Veilleuse',le:'la Veilleuse',du:'de 
   f.mots=L=>{for(const [a,b] of L)M.set(a,b)};return f})();
 LB.MEM_T={idle:1500};   
 LB.mem=(()=>{
-  const sets=new Map();let scr=null,suit=null;
-  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit));
+  const sets=new Map();let scr=null,suit=null,puis=null;
+  const sert=s=>s.uses.has(scr)||(suit!==null&&s.uses.has(suit))||(puis!==null&&s.uses.has(puis));
   const zero=c=>{if(c){c.width=c.height=0}};
   const mkTrack=()=>{
     let refs=[];
@@ -263,8 +263,8 @@ LB.mem=(()=>{
     watch,keep,lost,probe,onLost(f){hooks.push(f)},get gen(){return gen},   
     set(name,o){sets.set(name,{name,uses:new Set(o.uses||[]),legue:new Set(o.legue||[]),free:o.free,built:false,last:0,timer:0});return name},
     use(name){const s=sets.get(name);if(!s)return;s.built=true;if(!sert(s)){s.last=performance.now();arm(s)}},
-    enter(screen){if(screen===scr)return;scr=screen;suit=null;sets.forEach(s=>{if(!s.built||s.uses.has(screen))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
-    attend(screen){suit=screen},attendu:()=>suit,
+    enter(screen){if(screen===scr)return;const q=screen===suit?puis:null;scr=screen;suit=puis=null; if(q)suit=q;sets.forEach(s=>{if(!s.built||sert(s))return;if(s.legue.has(screen)){s.last=performance.now();arm(s)}else free(s)})},
+    attend(screen,apres){if(screen===scr){ if(apres)suit=apres;return}suit=screen;puis=apres||null},attendu:()=>suit,apres:()=>puis,
     screen:()=>scr,
     tracker:mkTrack,zero,
     stat(){const o={};sets.forEach((s,n)=>{o[n]={built:s.built,screens:[...s.uses]}});return o}}
@@ -333,7 +333,7 @@ LB.prep=(()=>{
     try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf||file.length<=seuil)part()}
   const O={occupe:null,
-    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran,film&&film.puis);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
     ajoute(tache){if(raf&&sur)file.push(tache);else if(!raf)O.lance(LB.mem.screen(),[tache])},
     arrete,
     finit(fn,patience){if(!raf||file.length<=seuil){fn();return}suite=fn;ms=T.presse;t0=-1e9;setTimeout(()=>{if(suite===fn){arrete();part()}},(patience||T.patience)*1000)},
@@ -1970,7 +1970,7 @@ LB.CINE_CSS+='.ccap.voix{font-style:italic}\n#cineSkip[hidden]{display:none}\n';
 LB.cine=(()=>{
   const T=LB.CINE_T,c01=v=>v<0?0:v>1?1:v;
   const guets=[],signale=()=>{for(const f of guets)f()};
-  let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null;   
+  let box=null,cvs=null,cx=null,cap=null,sk=null,K=1,cur=null,E=0,wc=null,blanc=false;   
   const doux=u=>{u=c01(u);return u*u*(3-2*u)};
   function raccord(st,k,o){const L=st.lien,b=cvs.parentElement;
     if(k!==st.rk){st.rk=k;b.style.transform='';if(k>0){const r=cvs.getBoundingClientRect(),a=L.place(),s=1+(a.height/r.height-1)*k;
@@ -2071,17 +2071,18 @@ LB.cine=(()=>{
     }
     function essai(i,lt){const sc=typeof o.scenes==='function'?o.scenes():o.scenes,s=sc[i],land=document.documentElement.classList.contains('cine-land');let t=lt;for(let k=0;k<i;k++)t+=dur(sc[k]);
       wings();const w=(960+2*E)*K;if(cvs.width!==Math.floor(w)){cvs.width=w;cvs.height=540*K}
-      try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{document.documentElement.classList.toggle('cine-land',land)}}
+      blanc=true;try{cx.setTransform(K,0,0,K,E*K,0);LB.prep.sans(cx,()=>s.draw(lt/dur(s),t,lt,{joue:[]},cx))}finally{blanc=false;document.documentElement.classList.toggle('cine-land',land)}}
     let cuit=-1;   
-    const ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
-        LB.prep.lance(ecran,[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1)})},
+    const pieces=()=>[...o.amorce.map(a=>typeof a==='function'?a:()=>essai(a[0],a[1])),()=>{cuit=LB.mem.gen}],ecran=o.ecran||o.key||o.tale,prepare=(ms,tout)=>{if(cur||!o.amorce||LB.prep.pour()===ecran||cuit===LB.mem.gen&&LB.mem.attendu()===ecran)return;cuit=-1;
+        LB.prep.lance(ecran,pieces(),ms,{reste:tout?0:o.amorce.length+1-(o.debut||o.amorce.length+1),puis:o.puis})},
+      derriere=(avant,taches,ms)=>{const fait=cuit===LB.mem.gen&&(LB.mem.attendu()===ecran||LB.mem.apres()===ecran);if(!fait)cuit=-1;LB.prep.lance(avant,[...taches,...(fait?[]:pieces())],ms,{reste:0,puis:ecran})},
       pret=fn=>{if(LB.prep.presse())return;prepare(LB.PREP_T.presse);LB.prep.finit(fn,T.patience)};
-    const self={play,replay:play,prepare,pret,seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
+    const self={play,replay:play,prepare,derriere,pret,cartons:()=>(typeof o.scenes==='function'?o.scenes():o.scenes).map(dur),seen:()=>seen,playing:()=>!!st,attend:()=>!!(st&&st.i>=0&&st.sc[st.i].appui),appuie(){if(self.attend())st.sc[st.i].appui(st)},dessous:()=>st&&st.ro<1?{i:Math.max(0,st.i),lt:st.lt}:null,skip:()=>{if(self.attend())return;if(st)st.skipped=true;finish()},
       step(dt,draw){if(st&&advance(dt)&&draw!==false)render()}};
     if(o.key==='intro'&&o.amorce)LB.seuil.film(self);
     return self;
   }
-  return{create,mount,manual:false,wing:()=>cur?E:0,active:()=>cur,dessous:()=>cur?cur.dessous():null,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
+  return{create,mount,manual:false,wing:()=>cur||blanc?E:0,active:()=>cur,dessous:()=>cur?cur.dessous():null,guette(f){guets.push(f)},skip:()=>{if(cur)cur.skip()},step:(dt,draw)=>{if(cur)cur.step(dt,draw)}};
 })();
 
 LB.BRAND={bell:'#f1e8dc',lantern:LB.WATCHER_T.lantern.idle};
@@ -6945,7 +6946,7 @@ const VOUTE=[wing([[-10,14,96,62],[70,34,84,58],[150,30,80,54],[222,18,70,44],[3
 function paintVoute(c,n){VOUTE[n].forEach(([x,y,rx,ry],i)=>LD.feuil(n)([x])&&touffe(c,x,y,rx,ry,(n?910:900)+i*13,n?C.lf:C.lb,8,n?8:7,{c:.75}))}
 
 const OUTILS={HZ,MOON,cour,suite,bois,touffe,poly,line,mix,B,rn,cl,lp,W,H,GY,TB,TX,YT,YC,HT,HC,WALL,dalles,pf,omb,coussin,RIM,C:()=>C},PI3=OUTILS.pi=PIECES3(OUTILS),LD=LIEU.atelier(OUTILS);   
-let L={},SIG='',spr={},AV=null;const vide=J=>{for(const k in J.L)LB.mem.zero(J.L[k].e);for(const k in J.spr)if(J.spr[k]&&J.spr[k].width)LB.mem.zero(J.spr[k])},jeu=J=>{({L,SIG,spr}=J||{L:{},SIG:'',spr:{}})},free=()=>{vide({L,spr});if(AV)vide(AV);AV=null;jeu()};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
+let L={},SIG='',spr={},AV=null;const vide=J=>{for(const k in J.L)LB.mem.zero(J.L[k].e);for(const k in J.spr)if(J.spr[k]&&J.spr[k].width)LB.mem.zero(J.spr[k])},jeu=J=>{({L,SIG,spr}=J||{L:{},SIG:'',spr:{}})},PARC=new Map,VU=new WeakSet, free=()=>{vide({L,spr});if(AV)vide(AV);AV=null;PARC.forEach(vide);PARC.clear();jeu()};LB.mem.set('c3-fond',{uses:['p1','p2','p3','intro','outro'],free});
 LB.mem.set('c3-fond-av',{uses:['p1','p2','p3','outro'],free:()=>{if(AV)vide(AV);AV=null}});   
 function lay(c,key,x0,y0,x1,y1,paint,F){key=LIEU.cle(key);const u=F.u;let D=L[key];
   if(!D){LB.prep.point();const X0=Math.floor(x0*u+F.off),Y0=Math.floor(y0*u),e=document.createElement('canvas');e.width=Math.ceil(x1*u+F.off)-X0;e.height=Math.ceil(y1*u)-Y0;const q=e.getContext('2d');q.setTransform(u,0,0,u,F.off-X0,-Y0);const p=paint(q);LB.mem.watch(e);D=L[key]={e,X0,Y0,p:p&&p.next?p:null};if(!D.p)LB.prep.peint(e)}
@@ -6980,7 +6981,7 @@ function draw(c,t,o){if(!LB.prep.actif()||o&&o.ici)return peint(c,t,o);
   LB.mem.use('c3-fond-av');const G={L,SIG,spr},t0=lastT;jeu(AV);AV=null;try{return peint(c,t,o)}finally{AV={L,SIG,spr};({L,SIG,spr}=G);lastT=t0}}
 function peint(c,t,o){o=o||{};lastT=t;const LE=o.cine?LIEU.dans(o.lieu||{},()=>LIEU.regle(t)):LIEU.regle(t),vif=LE.deg&&LE.da<LIEU.T.pose;const ph=o.ph||(S&&S.ph)||1,PH=DV_T.ph[ph]||DV_T.ph[1],tr=t;C=PALS[ph];
   const now=performance.now();if(now-rmAt>1000){rmAt=now;rmV=!!(LB.motion&&LB.motion.reduced())}if(rmV)t=0;
-  const F=repere(c,o),sig=[F.u,F.off,C===P1_?1:ph].join();LB.mem.use('c3-fond');if(sig!==SIG){const A=AV;AV=null;free();if(A&&A.SIG===sig)jeu(A);else if(A)vide(A);SIG=sig}sprites(C===P1_?1:ph);
+  const F=repere(c,o),sig=[F.u,F.off,C===P1_?1:ph].join();LB.mem.use('c3-fond');if(sig!==SIG){if(o.cine&&(PARC.size||LB.prep.actif())){if(SIG)VU.has(L)?vide({L,spr}):PARC.set(SIG,{L,SIG,spr});if(AV)PARC.set(AV.SIG,AV);AV=null;const P=PARC.get(sig);PARC.delete(sig);jeu(P)}else{const A=AV;AV=null;free();if(A&&A.SIG===sig)jeu(A);else if(A)vide(A)}SIG=sig}if(!LB.prep.actif())VU.add(L);sprites(C===P1_?1:ph);
   const eco=LB.lowMem,v=PH.vent,brk=!!o.branch;
   pose(c,lay(c,'ciel',XL,0,XR,GY+16,function*(q){yield*paintSky(q);yield;yield*paintFar(q)},F),F);
   const rs=rn(7);c.fillStyle='#f4f4da';for(let i=0;i<DV_T.stars;i++){const x=40+XL+rs()*(880+2*AX),y=10+rs()*130,f=.6+rs()*.9,a=.25+.75*Math.pow(.5+.5*Math.sin(t*f+i*2.1),2);if(Math.hypot(x-MX,y-MY)<MR+20)continue;c.globalAlpha=a;c.beginPath();c.rect(x-.6,y-2.4,1.2,4.8);c.rect(x-2.4,y-.6,4.8,1.2);c.fill()}   c.globalAlpha=1;
@@ -12623,7 +12624,8 @@ function hideMenu(){LB.menu.hide()}
 const scene3=(k,passe)=>LB.scene.joue('p'+(S.ph||1)+k,passe,S.d.trial);
 function entree3(){S.mode='intro';S.cineT0=gt;S.paused=false;if(!scene3('in',endIntro))endIntro()}
 function fin3(){S.cleared=true;endKo()}
-function startRun(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial)entree3();else if(INTRO3.seen())annonce(1,entree3);else{S.mode='card';INTRO3.play(()=>annonce(1,entree3))}}
+function startRun(key,noIntro){if(!noIntro&&!DIFFS[key].trial&&!INTRO3.seen())return INTRO3.pret(()=>lance3(key));lance3(key,noIntro)}   
+function lance3(key,noIntro){LB.pause.hide();S=fresh(key);LB.feats.phase(3,1,featRun());hideMenu();hud();if(noIntro||S.d.trial)entree3();else if(INTRO3.seen())annonce(1,entree3);else{S.mode='card';INTRO3.play(()=>annonce(1,entree3))}}
 function endIntro(){if(S.mode!=='intro')return;LB.scene.fin();beginPlay()}
 function endKo(){if(S.ph===3)LB.store.set(LB.key('end'),'1');   
   LB.scene.fin();LB.store.set(LB.key('unl'),String(Math.max(+LB.store.get(LB.key('unl'),1)||1,(S.ph||1)+1)));clearedCard()}
@@ -12984,8 +12986,8 @@ outro[5]=(p,t,lt,st,c)=>{LB.nextCard(c,lt,{n:4,name:'Frostbound',col:LB.CH_COL[4
      ['Chapter IV · Frostbound. To be continued.','Chapitre IV · Frostbound. À suivre.']]};
   const mkScenes=(k,sh)=>()=>CINE3_D[k].map((d,i)=>({d,en:CAP[k][i][0],fr:CAP[k][i][1],song:!!CAP[k][i][2],col:k==='outro'&&i===5?LB.CH_COL[4]:'',draw:sh[i],cue:cues3(k,i)}));
   return{plan3:FS.plan,
-    intro:LB.cine.create({key:'intro',scenes:mkScenes('intro',intro)}),
-    outro:LB.cine.create({tale:'outro',amorce:[[0,0],[0,3.2]],scenes:mkScenes('outro',outro)})}   
+    intro:LB.cine.create({key:'intro',amorce:[0,1,2,3,4].flatMap(i=>[[i,0],[i,1.5],[i,3],[i,5.5]]).concat([[3,1.45],[3,2.95]]),scenes:mkScenes('intro',intro)}),
+    outro:LB.cine.create({tale:'outro',amorce:[0,1,2,3,4].flatMap(i=>[[i,0],[i,1.5],[i,3.2],[i,5.5]]).concat([[0,3.6],[2,2.75],[2,3.55],[5,0],[5,1]]),scenes:mkScenes('outro',outro)})}   
 })();
 const INTRO3=CINE3.intro,OUTRO3=CINE3.outro;
 const SFX_MASTER=.7;
@@ -13279,7 +13281,7 @@ function loop(now){
   if(film){LB.still.reset();return}   
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
-const revoir=f=>{LB.audio.ensure();LB.menu.hide();f.replay(showMenu)};   
+const revoir=f=>{LB.audio.ensure();f.pret(()=>{LB.menu.hide();f.replay(showMenu)})};   
 LB.menu.mount(CHAPTER,{onChoix:n=>{if(n>1||INTRO3.seen())phaseQuiVient(n,LB.PREP_T.choix);else LB.prep.arrete()},onDiff:(dk,n)=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);if(n>1){S=fresh(dk);annonce(n,()=>enterPhase(n,{first:true}))}else startRun(dk)},
   onIntro:()=>revoir(INTRO3),onOutro:()=>revoir(OUTRO3),
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});

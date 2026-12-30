@@ -124,7 +124,7 @@ let TP=null,
  TR=null;
 const souple=(c,L,n,X,Y,W)=>{if(TR)L=TR(L);const [ox,oy,w,h]=L._b,H=L.height/n,M=LB.plein.m(c);n=n|0;let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9;for(let i=0;i<=n;i++){const y=oy+h*i/n,s=W?W(y):1,q=Y(y),a=X(y)+ox*s,b=a+w*s;y0=Math.min(y0,q);y1=Math.max(y1,q);x0=Math.min(x0,a);x1=Math.max(x1,b)}
   let gx=1e9,gy=1e9,dx=-1e9,dy=-1e9;for(const [a,b] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){const u=M.a*a+M.c*b+M.e,v=M.b*a+M.d*b+M.f;gx=Math.min(gx,u);dx=Math.max(dx,u);gy=Math.min(gy,v);dy=Math.max(dy,v)}gx=Math.max(0,Math.floor(gx)-2);gy=Math.max(0,Math.floor(gy)-2);dx=Math.min(LB.plein.w(c),Math.ceil(dx)+2);dy=Math.min(c.canvas.height,Math.ceil(dy)+2);const tw=dx-gx,th=dy-gy;if(tw<1||th<1)return;
-  TP=TP||document.createElement('canvas');if(TP.width<tw)TP.width=tw;if(TP.height<th)TP.height=th;const q=TP.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,tw,th);q.globalCompositeOperation='lighter';
+  TP=TP||document.createElement('canvas');if(TP.width<tw)TP.width=Math.ceil(tw/256)*256;if(TP.height<th)TP.height=Math.ceil(th/256)*256;const q=TP.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,tw,th);q.globalCompositeOperation='lighter';
   for(let i=0;i<n;i++){const y=oy+h*i/n,z=y+h/n,a=Y(y),b=Y(z),s=W?W((y+z)/2):1;if(b-a<.02)continue;const k=(X(z)-X(y))/(b-a);q.setTransform(M.a,M.b,M.c,M.d,M.e-gx,M.f-gy);q.transform(1,0,k,1,X(y)-k*a,0);q.drawImage(L,0,H*i,L.width,H,ox*s,a,w*s,b-a)}
   c.save();LB.plein.raw(c);c.drawImage(TP,0,0,tw,th,gx,gy,tw,th);c.restore()};
 const BB=[[2,-9,1.35,46,4.4,.3,.3],[-3,-7,1.5,58,4.8,.42,1.2],[-8,-5,1.62,66,5,.56,2.3],[-13,-6,1.75,56,4.4,.7,3.1],[-16,-9,1.95,40,3.4,.86,4]],

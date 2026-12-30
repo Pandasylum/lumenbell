@@ -21,5 +21,5 @@ function drawPrologue(t){t=Math.max(0,t||0);   // the frame's first tick can com
   CDA.intro(shot,t-PRO_SHOTS[shot]);
   // the series title (LB.title, as in Chapter I); captions, fades and cuts are the frame's (LB.cine)
   LB.title(ctx,t,PRO_TITLE,{col:CH_COL[2],sub:_('Chapter II · Silent Bells','Chapitre II · Silent Bells')});
-  PSFX.forEach((c,i)=>{if(t>=c[0]&&once('pfx'+i))MUSIC.fx(c[1])});
+  if(!LB.prep.actif())PSFX.forEach((c,i)=>{if(t>=c[0]&&once('pfx'+i))MUSIC.fx(c[1])});
 }

@@ -3,11 +3,16 @@ const CARD1={get eye(){return _('Phase I · The Bridge','Phase I · Le pont')},g
   get desc(){return _("The Colossus has reached the bridge. Behind the Watcher, the road to the valleys fades into the night. He will not step back.","Le Colosse a atteint le pont. Derrière le Veilleur, la route des vallées s'enfonce dans la nuit. Il ne reculera pas.")},
   get go(){return _('Start','Commencer')}};
 /* le texte d'une phase se lit avant sa scène d'entrée, sur le fond de LB.fondTexte où la suite se prépare ; puis la scène, puis le combat sans coupure. Rien en Épreuve, jamais en « Réessayer » (docs/decisions/2026-12-29-raccords-scenes.md) */
-function goPhase(n,suite){
-  const va=suite||(()=>entrePhase(n));if(RUN.on)return va();
+function goPhase(n){
+  const va=()=>entrePhase(n);if(RUN.on)return va();
   const L=n===1?CARD1:LORE[n];hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);paused=true;ensureAudio();
-  LB.card.show({plein:true,eye:L.eye,title:L.title,desc:L.desc,go:CARD1.go,prepare:()=>{if(suite)CINE.prepare(LB.PREP_T.presse);else if(n>1&&LB.prep.pour()!=='p'+n)prepare(n)},...suite?{pret:()=>CINE.playing()}:{},onGo:()=>{el.ov.hidden=true;paused=false;va()}});   /* l'intro ouverte, jamais l'arène vide entre le texte et elle */
+  LB.card.show({plein:true,eye:L.eye,title:L.title,desc:L.desc,go:CARD1.go,prepare:()=>{if(n>1&&LB.prep.pour()!=='p'+n)prepare(n)},onGo:()=>{el.ov.hidden=true;paused=false;va()}});
 }
+/* la première fois (idée de Kevin, 30 déc. 2026 ; docs/decisions/2026-12-30-premier-lancement.md) : l'intro, dont le dernier plan devient l'entrée du Colosse sans coupure, puis le texte, puis le combat. L'intro est prête depuis la carte des Flèches ;
+   le texte se lit après l'entrée : rien à préparer dessous, le combat garde le pont et le Colosse de l'entrée (finEntree1, 08-state.js) */
+let texteApres=false;
+function premiere(){CINE.pret(()=>{texteApres=true;CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien});setTimeout(()=>{if(CINE.playing())hideMenu()},LB.fx.SCR.scene*1000+80)})}   /* le menu reste dessous le temps que le film le couvre */
+function texte1(fn){texteApres=false;paused=true;LB.card.show({plein:true,eye:CARD1.eye,title:CARD1.title,desc:CARD1.desc,go:CARD1.go,onGo:()=>{el.ov.hidden=true;paused=false;fn()}})}
 function entrePhase(n){
   el.go2.hidden=true;hideMenu();el.ov.classList.remove('clear');LB.leconBouton(false);   /* leçon quittée en cours : le bouton cesse de battre */
   if(n===1){
@@ -59,7 +64,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 /* Menu commun (LB.menu) : scène du chapitre (page/body.html), braises, boutons de rejeu, plein écran, langues, difficultés,
    Épreuve du feu ; écran de démarrage du hub. Les braises tirent Math.random ici, à la même place qu'avant. */
 LB.menu.mount(CHAPTER,{
-  onChoix:n=>prepare(n,LB.PREP_T.choix),onDiff:(dk,n)=>{applyDiff(dk);ensureAudio();if(n>1)goPhase(n);/* première fois : le texte, puis l'intro, dont le dernier plan devient l'entrée sans coupure */else if(RUN.on||CINE.seen())goPhase(1);else goPhase(1,()=>CINE.pret(()=>CINE.play(()=>{SUITE.arme();entrePhase(1)},{place:()=>LB.$('c').getBoundingClientRect(),entre:0,sort:SUITE_T.lien})))},
+  onChoix:n=>prepare(n,LB.PREP_T.choix),onDiff:(dk,n)=>{applyDiff(dk);ensureAudio();if(n>1)goPhase(n);else if(RUN.on||CINE.seen())goPhase(1);else premiere()},
   onResume:()=>{hideMenu();try{if(!el.ov.hidden)el.go.focus({preventScroll:true})}catch(e){}},
   onIntro:()=>whenSound('intro','musique-intro',()=>CINE.pret(()=>CINE.play(()=>{})),SCENE_WAIT),onOutro:()=>whenSound('outro','musique-outro',()=>OUTRO.play(()=>{}),SCENE_WAIT),onLang:()=>applyLang()});
 cv.width=W*dpr;   /* remesuré ici : la mise en page paysage vient d'être posée, et LB.ailes élargit l'image à l'arène ; sinon elle reste étirée jusqu'au premier resize */

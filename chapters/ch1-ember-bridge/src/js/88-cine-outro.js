@@ -12,7 +12,8 @@ const OUTRO=(()=>{
     {d:7,col:LB.CH_COL[2],en:"Chapter II · Silent Bells. To be continued.",fr:"Chapitre II · Silent Bells. À suivre."}
   ];
 let STAT=null;LB.mem.onLost(()=>{STAT=null});
-function statue(){if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext('2d');x.setTransform(B,0,0,B,420*B,440*B);
+LB.mem.set('c1-statue',{uses:['cine'],legue:['p3'],free(){if(STAT)LB.mem.zero(STAT.cv);STAT=null}});
+  function statue(){LB.mem.use('c1-statue');if(STAT)return STAT;const B=3,e=mk(720*B,570*B),x=e.getContext('2d');x.setTransform(B,0,0,B,420*B,440*B);
   const rig=FINV.reste.corps(x);   /* le corps même de la dernière image du combat : ailes tranchées, plaies ouvertes */
   const g=mk(e.width,e.height),y=g.getContext('2d');y.filter='grayscale(1) brightness(1.18) contrast(1.02)';y.drawImage(e,0,0);y.filter='none';
   y.globalCompositeOperation='source-atop';y.globalCompositeOperation='multiply';y.fillStyle='#a7a2cf';y.fillRect(0,0,g.width,g.height);y.globalCompositeOperation='destination-in';y.drawImage(e,0,0);y.globalCompositeOperation='source-atop';   /* pierre noire dans l'ombre violette de l'aube, comme les murs du Clocher */
@@ -291,6 +292,6 @@ const PLANS=(()=>{const PI=Math.PI,sin=Math.sin,cos=Math.cos,cl=u=>u<0?0:u>1?1:u
   /* taille : la statue · prepare : les calques des deux premiers plans, un peu par image, avant que la mort du Colosse s'y fonde · reste : le dernier plan, qui vit encore dans l'arène sous la carte de fin */
   const FIL=SC.slice(0,-1).reduce((a,s)=>a+s.d,0),fixe=c=>{c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1};
   function reste(c,lt){const n=SC.length-1;fixe(c);c.save();PLANS[n](c,Math.min(1,lt/SC[n].d),FIL+lt,lt);c.restore()}
-  const O=LB.cine.create({key:'outro',ecran:'cine',amorce:[[0,0],[1,0]],debut:1,onStart:()=>{statue();SON.start()},onEnd:()=>{SON.stop();if(STAT)LB.mem.zero(STAT.cv);STAT=null;if(!R||!R.outro)CK.vide();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>PLANS[i](c,p,t,lt)},s))});
+  const O=LB.cine.create({key:'outro',ecran:'cine',amorce:[()=>{statue()},[0,0],[0,3.85],[1,0],[1,3],[2,0],[2,.5],[2,1.45],[2,2.95],[3,0],[3,4],[4,0],[4,3],[5,0],[5,1],[5,3]],onStart:()=>{statue();SON.start()},onEnd:()=>{SON.stop();if(STAT)LB.mem.zero(STAT.cv);STAT=null;if(!R||!R.outro)CK.vide();LB.da.free()},scenes:SC.map((s,i)=>Object.assign({draw:(p,t,lt,st,c)=>PLANS[i](c,p,t,lt)},s))});
   return Object.assign(O,{taille:statue,reste});
 })();

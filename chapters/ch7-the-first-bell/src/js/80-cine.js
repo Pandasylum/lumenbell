@@ -53,7 +53,7 @@ const FILM=(()=>{
     enter(st){if(st.mer){st.mer.stop(0,FIN7.mer);st.mer=null}if(o.mer)st.joue.push(st.mer=son('mer'))},
     draw(p,t,lt,st,c){if(attend(st))return;FILMS7.peint(n,i,c,Math.min(st.va?lt:0,d-.001));if(!st.va){st.va=true;st.last=performance.now()}heure=st.t;if(o.fin)mot(c,lt-o.fin,o.haut)}}})};
   return{/* bruitages : discrets sous la musique, qui porte déjà les cloches et le grondement de la brèche */
-  intro:LB.cine.create({key:'intro',son,onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
+  intro:LB.cine.create({key:'intro',son,amorce:[()=>FILMS7.introP(),...[0,1,2,3,4].flatMap(i=>[[i,0],[i,2.2],[i,4],[i,6]]),[3,10],[3,14]],onStart(){FILMS7.charge('intro');FILMS7.batis()},onEnd(){if(S.mode==='menu')FILMS7.rend()},scenes:()=>[
     {sons:[['vent',.4,.45]],d:9.4,en:'No map showed this tower, yet all the others stood around it.',
      fr:"Aucune carte ne montrait cette tour. Toutes les autres, pourtant, l'entouraient.",draw:film(0)},
     {sons:[['ailes',5.6,.35]],d:8,en:'The order had never sent anyone there. Even the Priors avoided talking about it.',

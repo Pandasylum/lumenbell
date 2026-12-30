@@ -31,7 +31,7 @@ function loop(now){
   /* tests : window.__lbTest.skip = n ne dessine qu'une image sur n (le bot simule des centaines de secondes ; le dessin y coûte presque tout le temps) */
   if(LB.still.skip(S.paused&&S.mode==='play',now))return;   /* pause affichée : scène figée (LB.still, shared/js/10-loop.js) */
   if(!window.__lbTest||!window.__lbTest.skip||(drawN=(drawN+1)%window.__lbTest.skip)===0)drawScene(ctxMain,gt)}
-const revoir=f=>{LB.audio.ensure();LB.menu.hide();f.replay(showMenu)};   /* menu fermé sous le film : sa scène ne tourne pas pour rien et rend sa mémoire */
+const revoir=f=>{LB.audio.ensure();f.pret(()=>{LB.menu.hide();f.replay(showMenu)})};   /* menu fermé sous le film : sa scène ne tourne pas pour rien et rend sa mémoire */
 LB.menu.mount(CHAPTER,{onChoix:n=>{if(n>1||INTRO3.seen())phaseQuiVient(n,LB.PREP_T.choix);else LB.prep.arrete()},onDiff:(dk,n)=>{LB.audio.ensure();LB.help.use(DIFFS[dk],dk);if(n>1){S=fresh(dk);annonce(n,()=>enterPhase(n,{first:true}))}else startRun(dk)},
   onIntro:()=>revoir(INTRO3),onOutro:()=>revoir(OUTRO3),
   onResume:()=>{hideMenu();if(S.mode==='play')setPause(false);else if(S.mode==='card'&&lastCard)showCard(lastCard)},onLang:applyLang});

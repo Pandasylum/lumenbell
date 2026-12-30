@@ -1,8 +1,7 @@
 // Arrêts pendant les fins de phase, les passages et leurs cartes, en temps réel (docs/decisions/2026-12-29-raccords-scenes.md).
 //   node tools/scenes-arrets.js ch6 [1 2 …]     numéros de fins (FINS, tests/squelette-page.js) ; SEUIL=120 ms ; SITE=autre/site pour l'avant. Rien n'échoue : c'est un relevé.
-const R=require('path').resolve(__dirname,'..'),launch=require(R+'/tests/launch'),{copie,espion,FINS}=require(R+'/tests/squelette-page');
+const R=require('path').resolve(__dirname,'..'),launch=require(R+'/tests/launch'),{copie,espion,FINS,AVANT}=require(R+'/tests/squelette-page');
 const [id,...v]=process.argv.slice(2),F=FINS[id],SEUIL=+process.env.SEUIL||120;
-const AVANT={/* sa première rage passée, l'ultime en cours : la salle et le boss sont déjà ceux de la scène */ch5:k=>k==='p2out'?'S.casse2=1;S.blesse=1;S.etat5={rage1:true};S.bossHp=LB.BOSS_RULES.finalHp':'',ch4:()=>'S.bossHp=2',ch6:k=>'PLANS.avance(S.ph,SC[S.ph].'+(/out/.test(k)?'fin':'passages['+(k.slice(-1)-1)+']')+')'};
 (async()=>{const b=await launch(),page=copie((process.env.SITE||R+'/site')+'/'+id+'/index.html',id+'-arrets'+process.pid);
   for(let i=0;i<F.fins.length;i++){if(v.length&&!v.includes(String(i+1)))continue;const f=F.fins[i],c=await b.newContext({viewport:{width:960,height:540},locale:'fr-FR'}),errs=[];
     await c.addInitScript(id=>{localStorage.setItem('lb-lang','fr');localStorage.setItem('lb-tuto','["block","dodge","parfait","tot","riposte","still","hold","release","jump","pierce","hammer"]');for(const k of ['intro','end','cine-p1in','cine-p2in','cine-p3in','cine-1in','cine-2in','cine-3in'])localStorage.setItem('lb-'+id+'-'+k,'1');localStorage.setItem('lb-'+id+'-unl','3');localStorage.setItem('db-unl','3')},id);

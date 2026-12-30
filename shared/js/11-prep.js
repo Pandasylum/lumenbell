@@ -6,7 +6,7 @@
        ou être un dessin à blanc, rejoué jusqu'au bout : chaque pièce à cuire appelle LB.prep.point(), qui arrête la tâche quand le temps de l'image est pris.
        Une tâche remet elle-même en place (try / finally) l'état de module qu'elle change.
    - lance(…, {reste}) : pour un film, qui n'a droit à aucun arrêt. Chaque calque cuit est aussi peint pour de bon (peint) ; finit(fn) n'attend que le début (il reste au plus « reste » tâches),
-     la suite se prépare pendant le film, T.film ms par image. finit(fn, s) : patience propre ; pour() : l'écran en préparation.
+     la suite se prépare pendant le film, T.film ms par image ; puis : l'écran qui suit le film, gardé avec lui (LB.mem.attend). finit(fn, s) : patience propre ; pour() : l'écran en préparation.
    - lance(écran déjà affiché, …), si le chapitre pose occupe : la phase se joue pendant ce travail. T.jeu ms par image au plus, rien pendant un sort (occupe), rien après une image trop longue (T.lent) ; au pire une étape toutes les T.force s.
    - LB.prep.occupe : fonction du chapitre, vraie pendant un sort ou un contre.
    - LB.prep.toile() : contexte de 1 x 1 pixel pour ces dessins à blanc.
@@ -34,7 +34,7 @@ LB.prep=(()=>{
     try{avance()}catch(e){if(e!==STOP){arrete();LB.journal.note(e);console.warn('prep',e)}}finally{fin=0}
     if(!raf||file.length<=seuil)part()}
   const O={occupe:null,
-    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
+    lance(ecran,taches,parImage,film){arrete();fond=!!film;but=ecran;seuil=film?film.reste:0;if(LB.lowMem)return;de=LB.mem.screen();sur=de===ecran&&!!O.occupe;ms=parImage||(sur?T.jeu:T.ms);avant=fait=performance.now();LB.mem.attend(ecran,film&&film.puis);file=taches.slice();t0=0;raf=LB.loop.add(pas)},
     /* une tâche de plus pour l'écran affiché, à la suite de ce qui s'y prépare déjà */
     ajoute(tache){if(raf&&sur)file.push(tache);else if(!raf)O.lance(LB.mem.screen(),[tache])},
     arrete,

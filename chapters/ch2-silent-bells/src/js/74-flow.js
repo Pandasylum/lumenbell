@@ -22,7 +22,8 @@ function endCine(){if(S.mode!=='cine')return;if(S.cine&&S.cine.k==='in')MUSIC.st
 function cineScene(fn,vig){return(p,t,lt,st,cx)=>{const g=ctx;ctx=cx;try{ctx.save();fn(t);ctx.restore();
   if(vig){const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.9);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}}finally{ctx=g}}}
 /* the prologue: played once (flag lb-ch2-intro, written at the end or on Skip), then only by PRO.replay */
-const PRO=LB.cine.create({key:'intro',scenes:()=>CINE_D.intro.map((d,i)=>({d,txt:()=>i<4?PCAP_TXT()[i]:'',draw:cineScene(drawPrologue)})),
+const AMORCE_C2={intro:[0,1,2,3,4].flatMap(i=>[[i,0],[i,3],[i,5.5]]),outro:[0,1,2,3,4].flatMap(i=>[[i,0],[i,3],[i,5.5]]).concat([[4,6.05]])};   /* instants dessinés à blanc avant le film : tools/amorces.js */
+const PRO=LB.cine.create({key:'intro',amorce:AMORCE_C2.intro,scenes:()=>CINE_D.intro.map((d,i)=>({d,txt:()=>i<4?PCAP_TXT()[i]:'',draw:cineScene(drawPrologue)})),
   onTick:t=>{if(!$('menu').hidden)gt=S.proT0+t},onEnd:()=>CDA.free()});   // menu open (replay): the game loop is stopped, game time follows the module's
 function playPrologue(cb){DA2.enter('intro');MUSIC.stop();S.mode='prologue';S.proT0=gt;S.cineDone={};S.parts=[];S.proCb=cb;hideCard();if(LB.audio.music)MUSIC.score('musique-intro');$('skip').hidden=true;$('hdEye').textContent='Prologue';PRO.play(endPrologue)}
 function endPrologue(){if(S.mode!=='prologue')return;const cb=S.proCb;S.proCb=null;MUSIC.bedStop();$('skip').hidden=true;S.mode='card';cb&&cb()}

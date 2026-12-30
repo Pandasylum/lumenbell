@@ -6,7 +6,7 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
   /* un plan : son dessin, et le plan d'après préparé une étape par image pendant qu'il joue */
   const plan=(n,d,dit,texte,o)=>{o=o||{};let suite=o.suite;const sons=o.sons||[];return{d,txt:()=>texte,dit,voix:o.voix,appui:o.appui,
     enter(st){pas=null;if(o.enter)o.enter(st)},cue:sons.map(([k,t,v])=>[t/d,()=>son(k,v)]).concat(o.cue||[]),
-    draw(p,t,lt,st,c){F.draw(c,n,lt,d);if(o.dessus)o.dessus(c,lt,st);if(suite!=null){if(!pas)pas=F.prepare(suite);else if(pas.next().done)suite=null}}}};
+    draw(p,t,lt,st,c){F.draw(c,n,lt,d);if(o.dessus)o.dessus(c,lt,st);if(suite!=null&&!LB.prep.actif()){if(!pas)pas=F.prepare(suite);else if(pas.next().done)suite=null}}}};
   const intro=()=>[
     plan(0,9,[[.5,5.5],[5.6,8.7]],_('At the far end of the land, a tower with a violet light guarded one last rampart. Its door had been shut for ages.',"Au bout des terres, une tour à la lumière violette gardait un dernier rempart. Sa porte était restée close depuis des âges."),{suite:1}),
     plan(1,9,[[.7,3.6],[3.9,8.5]],_('At its foot, people slept without fear. As long as it held, they said, nothing bad could happen.',"À son pied, on dormait sans crainte. Tant qu'elle tiendrait, disait-on, rien de grave ne pourrait arriver."),{suite:3}),
@@ -32,7 +32,9 @@ const FILM=(()=>{const F=C6.films,CHOIX_T={sourd:.8,dit:5.6,lueur:.35};   /* sou
     enter(st){fin='choix';st.choix=0},appui(st){if(!st.choix&&st.lt>=CHOIX_T.sourd)st.choix=st.lt;frappe(st)},
     cue:[[1/8,()=>son('doyen5')]],
     dessus(c,lt,st){if(st.choix)LB.da.glow(c,366,202,80,'255,214,130',CHOIX_T.lueur*Math.min(1,(lt-st.choix)/.25));frappe(st)}});
-  const outro=LB.cine.create({tale:'outro',amorce:[()=>F.prepare(15),[0,0],[0,4]],onStart(){fin='choix'},scenes:()=>[choix(),...sceller()]});
+  /* tous les plans d'un film, cuits avant lui sous un écran calme ; les deux issues du choix comprises (docs/decisions/2026-12-30-premier-lancement.md) */
+  const FIN_=[15,16,17,18,19,20,21,22,23],toutes=L=>function*(){F.ordre(L);for(const n of L)yield*F.prepare(n)};
+  const outro=LB.cine.create({tale:'outro',amorce:[toutes(FIN_),[0,0],[0,4],...[1,2,3,4,5].flatMap(i=>[[i,0],[i,4]])],onStart(){fin='choix'},onEnd(){F.ordre(null)},scenes:()=>[choix(),...sceller()]});
   return{fin:()=>fin,
-    intro:LB.cine.create({key:'intro',scenes:intro}),
+    intro:LB.cine.create({key:'intro',amorce:[toutes([0,1,2,3,4,5]),...[0,1,2,3,4,5].flatMap(i=>[[i,0],[i,1.6],[i,3.4],[i,5.6]])],onEnd(){F.ordre(null)},scenes:intro}),
     outro:{...outro,play(f){revue=false;outro.play(f)},replay(f){revue=true;outro.replay(f)}}}})();

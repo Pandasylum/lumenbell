@@ -62,6 +62,8 @@ const FINS={
   ch6:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2mid1',2,'tombe()'],['p2out',2,"partie(1);plan('repos',0);tombe()"],['p3mid1',3,'tombe()'],['p3mid2',3,"partie(1);plan('repos',0);tombe()"],['p3out',3,"partie(2);plan('repos',0);tombe()",true]]},
   ch7:{vie:'S.hp=99',charge:1200,pret:'S.ph<2||lieuP().pret()',va:n=>`entre(${Math.floor(n)},null,false,${n%1?2:1});if(${n}===1)salle(5)`/* la sixième salle : son géant est le dernier ; 3.5 : la deuxième partie de la phase III ; la troisième finit sur le choix, sans scène (tests/ch7-p3-final.js) */,fins:[['p1out',1,"S.bossHp=1;{const p=S.m.p,g=p.m.per[p.m.per.length-1];p.m.g.forEach(h=>h.res='ok');g.op=p.m.op=heureM()-p.t;perce7(g,g.op)}",false,3400],['p2out',2,'S.bossHp=1;frappeP({n:1})'],['p3mid1',3,'S.bossHp=1;frappeP({n:1})'],['p3mid2',3.5,'S.bossHp=1;frappeP({n:1})']]},
   ch9:{vie:'S.hp=99',va:n=>`entre(${n})`,fins:[['p1out',1,'tombe()'],['p2out',2,'tombe()'],['p3out',3,'tombe()',true]]}};
+/* ce qui se passe avant le dernier coup, dit au jeu quand on saute droit à la fin */
+const AVANT={/* sa première rage passée, l'ultime en cours : la salle et le boss sont déjà ceux de la scène */ch5:k=>k==='p2out'?'S.casse2=1;S.blesse=1;S.etat5={rage1:true};S.bossHp=LB.BOSS_RULES.finalHp':'',ch4:()=>'S.bossHp=2',ch6:k=>'PLANS.avance(S.ph,SC[S.ph].'+(/out/.test(k)?'fin':'passages['+(k.slice(-1)-1)+']')+')'};
 /* le combat retenu à la fin de l'entrée, puis lâché au quart de seconde suivant : une carte séparait les deux quand Kevin a validé les images de tests/references et quand les mesures ont été prises (elle se lit maintenant avant l'entrée). Même instant, mêmes images, mêmes mesures */
 const ENTREE={ch1:{tient:'window.__fin=0;{const a=finEntree1,b=finEntree2,c=finEntree3,t=f=>()=>{f();paused=true;window.__fin=1};finEntree1=t(a);finEntree2=t(b);finEntree3=t(c)}',fini:'window.__fin',part:'paused=false'},
   ch2:{tient:"window.__fin=0;{const b=beginPlay;beginPlay=()=>{S.mode='card';window.__fin=b}}",fini:'window.__fin',part:'window.__fin()'},
@@ -176,4 +178,4 @@ async function sons(b,fichiers){const pg=await b.newPage(),R={};
       const y=a.getChannelData(0);for(const v of y)pic=Math.max(pic,Math.abs(v));let fin=y.length-1;while(fin>0&&Math.abs(y[fin])<.003)fin--;let deb=0;while(deb<y.length&&Math.abs(y[deb])<.01)deb++;
       return{s:a.duration,utile:fin/44100,deb:deb/44100,db:10*Math.log10(mx+1e-12),pic,canaux:a.numberOfChannels}},d)}
   await pg.close();return R}
-module.exports={mesure,sons,copie,espion,FINS,ENTREE};
+module.exports={mesure,sons,copie,espion,FINS,AVANT,ENTREE};
