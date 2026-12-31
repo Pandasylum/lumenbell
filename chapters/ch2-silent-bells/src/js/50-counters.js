@@ -89,7 +89,7 @@ function draw(){
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}const bords=LB.ailes.bords(ctx);   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
   [bg1,RAGE.salle,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
-  if(ph===2&&ACT_DY[2]){ctx.save();ctx.translate(0,-ACT_DY[2]);mirrorNappe();ctx.restore()}   // la nappe d'eau et le reflet du décor : collés à la marche, avant les personnages
+  if(ph===2&&ACT_DY[2]){ctx.save();ctx.translate(0,-ACT_DY[2]);mirrorNappe(ACT_DY[2]);ctx.restore()}   // la nappe d'eau et le reflet du décor : collés à la marche, avant les personnages
   {const L=RIP.lieu();if(L&&L.sol)L.sol(ctx,RIP.u)}RIP.reste(ctx);if(F_&&!(S.cine&&F_.milieu&&S.cine.k==='p2'))F_.fond(ctx,RIP.u);RIP.verriere(ctx);cineNuit();
   if(S.cine){if(F_&&F_.cine)RIP.boite(F_,RIP.u,cineBoss);else cineBoss()}
   else{if(ph===1)WX.water(1);   // planche C2 P2 : l'eau de cale (sous les personnages)
