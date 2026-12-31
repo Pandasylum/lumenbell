@@ -240,3 +240,5 @@ Boule découpée à l’ouverture de la cloche (ellipse de la lèvre) et remont�
 - Même lot : une pièce cuite changée (boîte ou contour) demande bâtir, `node tools/colosse-cadres.js`, bâtir.
 
 - 31 déc. 2026, tornades de la phase III (Kevin : « la troisième va plus vite d'un coup », « plein de feintes ») : tant qu'aucun appui n'était fait à 0,09 s du coup, l'image fonçait sur le Veilleur puis revenait à la garde à l'appui (marteau, griffes, charge, ondes, tornades, corps du Colosse ; rochers de la phase II, 0,18 s). Désormais `partRate` (46-p3-boss.js) : le sort ne va au Veilleur avant l'impact que si aucun appui ne peut plus l'arrêter ; sinon il glisse jusqu'à lui après le coup (règle du 15 déc.). Battement d'ailes des tornades avancé de 0,13 s pour précéder leur départ. Temps, fenêtres et dégâts inchangés.
+
+- 31 déc. 2026, soir : la correction #832 catapultait les tornades après le coup. Retirée ; `rate3` rend 0 et les rochers aussi : trajets d'avant le 26 déc. Ne pas faire glisser un sort vers le Veilleur sans accord de Kevin.
