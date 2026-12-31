@@ -82,20 +82,14 @@ st.textContent=p.lan.css+'.veille img.veille-p{position:absolute;inset:0;width:1
 
 def depart_html(hub):
     """depart.html : le hub lui-meme, precede de la signature courte de Pandasylum (PC et APK seulement, ouverte par pc/main.js et apk/capacitor.config.json).
-    Le dessin est celui des fins du Chapitre VII (79-signature.js), repris tel quel dans un worker (depart-signature.js) : la page qui lit son code ne peut pas le ralentir.
-    Le code du hub y est mis de cote (#hubjs) et lance par le bloc de signature, une fois le dessin et le son partis. Rend (page, worker)."""
-    b64 = lambda p: base64.b64encode(p.read_bytes()).decode("ascii")
-    ch7 = ROOT / "chapters/ch7-the-first-bell"
-    dessin = (ch7 / "src/js/79-signature.js").read_text(encoding="utf-8")
-    worker = strip_js((DEPART / "signature-worker.js").read_text(encoding="utf-8").replace("/*@dessin*/", dessin))
+    La signature est un film (signature-courte.webm), pose dans la page : il est la en entier avant de partir, sans rien charger a cote.
+    Le code du hub y est mis de cote (#hubjs) et lance par le bloc de signature, une fois le film parti."""
     pre = strip_page((DEPART / "depart-pre.html").read_text(encoding="utf-8"))
-    for cle, p in (("@@CARTE@@", ch7 / "images/film-signature.webp"), ("@@SON@@", DEPART / "signature-courte.mp3")):
-        assert pre.count(cle) == 1, cle
-        pre = pre.replace(cle, b64(p))
+    assert pre.count("@@FILM@@") == 1
+    pre = pre.replace("@@FILM@@", base64.b64encode((DEPART / "signature-courte.webm").read_bytes()).decode("ascii"))
     ouvre = "<script>window.LB_PACKS="
     assert hub.count(ouvre) == 1 and hub.count("<body>\n") == 1
-    s = hub.replace(ouvre, '<script type="text/plain" id="hubjs">window.LB_PACKS=', 1).replace("<body>\n", "<body>\n" + pre, 1)
-    return s, worker
+    return hub.replace(ouvre, '<script type="text/plain" id="hubjs">window.LB_PACKS=', 1).replace("<body>\n", "<body>\n" + pre, 1)
 
 def hub_source():
     out, own = [], set()
@@ -155,7 +149,7 @@ if not DEMO:   # la carte montree dans une tour a la premiere entree (shared/js/
     files["carte-vue.js"] = ("window.LB_CARTE_VUE=LB=>{'use strict';\n" + strip_js((SRC / "js/08-carte.js").read_text(encoding="utf-8"))
                              + "\nLB.audio.add('carte','" + sounds(dirs=[SOUNDS])["carte"] + "');\n};\n")
 if not DEMO:   # rien dans les demos : le joueur entre tout de suite
-    files["depart.html"], files["depart-signature.js"] = depart_html(files["index.html"])
+    files["depart.html"] = depart_html(files["index.html"])
 files["carte.js"] = carte_js()   # la carte des Fleches, comme la voit un nouveau joueur : les tours III a VI sous la brume
 # version des couches brodees gardees sur l'appareil (08-carte.js) : le code de la carte et ses images ; un changement jette les anciennes
 VCARTE = hashlib.sha1(((SRC / "js/08-carte.js").read_text(encoding="utf-8") + files["carte.js"]).encode("utf-8")).hexdigest()[:10]
