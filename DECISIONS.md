@@ -456,3 +456,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-31 c2-voix-sol : en phase I du C2, le Veilleur et la Voix descendent de 16 px (décor et eau immobiles, reflet depuis leurs pieds) ; surcoût mesuré environ +1 ms au repos, +3 ms au contre final (docs/decisions/2026-12-31-c2-voix-sol.md)
 - 2026-12-31 c3-arbre-villageois : en phase I du C3, l'arbre entier passe devant le Veilleur qui arrive ; villageois de l'intro derrière le muret (docs/decisions/2026-12-31-c3-arbre-villageois.md)
 - 2026-12-31 budgets-recales : plafonds budget.js recalés sur main (ch1 2, ch2 3, ch5 2, ch5 3, ch6 2, ch6 3), ch5 2 à faire redescendre ; reprise de l'ultime du C5 phase II : échauffement joué une fois (docs/decisions/2026-12-31-budgets-recales.md)
+- 2026-12-31 signature-film : au lancement (PC, APK), la signature Pandasylum est un film, le Hub se prépare derrière (docs/decisions/2026-12-31-signature-film.md)

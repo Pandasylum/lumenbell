@@ -1,48 +1,46 @@
-<canvas id="dpc" role="img" aria-label="Pandasylum"></canvas>
+<video id="dpc" aria-label="Pandasylum" playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="data:video/webm;base64,@@FILM@@"></video>
 <style>
-html #dpc{visibility:visible!important;position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2147483000;background:#000;touch-action:none;cursor:none;transition:opacity .22s ease}
+html #dpc{visibility:visible!important;position:fixed;inset:0;width:100%;height:100%;display:block;object-fit:cover;z-index:2147483000;background:#000;touch-action:none;cursor:none;transition:opacity .22s ease}
+@media (min-aspect-ratio:21/9){html #dpc{object-fit:contain}}
 html #dpc.fin{opacity:0;pointer-events:none}
 </style>
 <script id="dpScript">
-/* La signature courte de Pandasylum au lancement (PC et APK), sur la page même du hub (depart.html = index.html + ce bloc). Le dessin est tenu par un worker (depart-signature.js, OffscreenCanvas) :
-   rien de ce que la page lit ou calcule ne peut le faire saccader. Le code du hub (#hubjs) ne se lance qu'une fois le dessin et le son partis ; le logo tient jusqu'à ce que « Commencer » soit prêt.
-   Un appui, une touche ou un bouton de manette la passe. Au moindre souci (worker, image, son), le hub se lance seul, sans signature. Son bloqué par le système : l'image joue seule. */
+/* La signature courte de Pandasylum au lancement (PC et APK), sur la page même du hub (depart.html = index.html + ce bloc). C'est un film (image et son dans le même fichier,
+   signature-courte.webm) : le navigateur le joue hors du fil principal, le hub se prépare derrière sans le faire saccader. Il ne part qu'une fois chargé en entier et la fenêtre à sa taille ;
+   le code du hub (#hubjs) se lance une fois le film parti. On passe au hub à la vraie fin du film, dès que « Commencer » est prêt. Un appui, une touche ou un bouton de manette le passe.
+   Film illisible : le hub se lance seul. Son bloqué par le système : l'image joue seule.
+   Le film vient de la version courte validée (kit pandasylum, 1920x1080), élargie à 2520x1080 en prolongeant son fond (écrans plus larges que 16:9) :
+   ffmpeg -i court-paysage.mp4 -vf "pad=2520:1080:300:0,fillborders=left=300:right=300:mode=smear,format=yuv420p" -c:v libvpx-vp9 -crf 24 -b:v 0 -deadline best -c:a libopus -b:a 128k signature-courte.webm */
 (()=>{'use strict';
-const D_T={volume:.8,secours:2000,ecran:900,calme:120,tenue:8000,sonde:30,fondu:260},R=document.documentElement,c=document.getElementById('dpc');
-let w=null,fini=false,lance=false,passe=false,go=false,pret=false,bruit=.22,ctx=null,son=null,sonKo=false,sort=null,tenus=null;
+const D_T={volume:1,secours:4000,ecran:900,calme:120,depart:80,tenue:8000,sonde:30,fondu:260,pose:1.8},R=document.documentElement,v=document.getElementById('dpc');
+let fini=false,lance=false,go=false,vu=false,pret=false,tenus=null,t0=0;
 const quand=f=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f,{once:true}):f();
 const hubLance=()=>quand(()=>{if(lance)return;lance=true;const e=document.getElementById('hubjs');if(!e)return;const s=document.createElement('script');s.textContent=e.textContent;e.remove();document.body.appendChild(s)});
 const hubPret=()=>R.classList.contains('lb-ready')&&R.classList.contains('lb-fonts');
-const retire=()=>{if(fini)return;fini=true;clearInterval(sonde);clearInterval(pad);for(const t of ARRETE)removeEventListener(t,arrete,true);removeEventListener('keydown',touche,true);removeEventListener('pointerdown',saute,true);c.classList.add('fin');setTimeout(()=>{c.remove();if(w)try{w.terminate()}catch(e){}if(ctx)try{ctx.close()}catch(e){}},D_T.fondu)};
+const retire=()=>{if(fini)return;fini=true;clearInterval(sonde);clearInterval(pad);for(const t of ARRETE)removeEventListener(t,arrete,true);removeEventListener('keydown',touche,true);removeEventListener('pointerdown',saute,true);v.classList.add('fin');setTimeout(()=>{v.pause();v.removeAttribute('src');v.load();v.remove()},D_T.fondu)};
 const abandon=()=>{hubLance();retire()};
-/* le hub est prêt (ou, au plus tard, D_T.tenue ms après le départ) : le logo reprend sa course, ou le voile se lève */
-let t0=0;const sonde=setInterval(()=>{if(!go)return;const ok=hubPret()||performance.now()-t0>D_T.tenue;if(ok&&w){w.postMessage({hub:1});if(attend)retire()}},D_T.sonde);let attend=false;
+/* le film est fini (ou passé) : le hub s'ouvre dès qu'il est prêt, au plus tard D_T.tenue ms après le départ */
+const sonde=setInterval(()=>{if(go&&(vu&&hubPret()||performance.now()-t0>D_T.tenue))abandon()},D_T.sonde);
 /* un appui passe la signature, sans atteindre le hub dessous */
 const arrete=e=>{if(!fini)e.stopImmediatePropagation()},ARRETE=['click','pointerup','mousedown','mouseup','touchstart','touchend'];for(const t of ARRETE)addEventListener(t,arrete,true);
-function saute(e){if(fini)return;if(e){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}if(passe)return;passe=true;if(!go)return abandon();if(w)w.postMessage({passe:1});if(sort)try{sort.gain.setTargetAtTime(0,ctx.currentTime,.03)}catch(x){}hubLance()}
+function saute(e){if(fini)return;if(e){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}if(!go)return abandon();if(vu)return;vu=true;v.pause();hubLance();if(hubPret())retire();else v.currentTime=D_T.pose}
 function touche(e){if(!fini){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault();if(!e.repeat)saute()}}
 addEventListener('pointerdown',saute,true);addEventListener('keydown',touche,true);
 const pad=setInterval(()=>{const n=[];for(const p of navigator.getGamepads?navigator.getGamepads():[])if(p)p.buttons.forEach((b,i)=>{if(b.pressed)n.push(p.index+'-'+i)});if(tenus&&n.some(k=>!tenus.includes(k)))saute();tenus=n},50);
 try{
-  if(!window.Worker||!c.transferControlToOffscreen||!window.OffscreenCanvas)throw 0;
   const lit=k=>{try{return localStorage.getItem('lb-'+k)}catch(e){return null}},niv=k=>{const n=parseInt(lit(k),10);return n>=0&&n<=100?n/100:1};
   const vol=D_T.volume*niv('genv')*(lit('snd')==='0'?0:niv('sndv'));
-  if(vol>0)try{ctx=new AudioContext();sort=ctx.createGain();sort.gain.value=vol;sort.connect(ctx.destination);ctx.resume().catch(()=>{});
-    const b=atob('@@SON@@'),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);
-    ctx.decodeAudioData(o.buffer).then(s=>{son=s;depart()},()=>{sonKo=true;ctx=null;depart()})}catch(e){ctx=null}
-  const dim=()=>{const d=Math.min(2,devicePixelRatio||1);return[Math.round(innerWidth*d),Math.round(innerHeight*d)]};
+  v.volume=vol;v.muted=!vol;
   let taille=performance.now(),ouvert=taille,montre=!window.LB_PC;
-  const mesure=()=>{taille=performance.now();if(w)w.postMessage({taille:dim()})};
-  addEventListener('resize',mesure);if(window.LB_PC)LB_PC.onScreen(()=>{montre=true;taille=performance.now()});
-  /* tout est là : le dessin rangé, le son décodé (ou absent), la fenêtre à sa taille */
-  function depart(){if(go||fini||!pret)return;const n=performance.now();if(ctx&&!son&&!sonKo)return;if(window.LB_PC&&!(n-ouvert>D_T.ecran||montre&&n-taille>D_T.calme)){setTimeout(depart,40);return}
-    go=true;t0=n;if(ctx&&son&&ctx.state==='running'){const s=ctx.createBufferSource();s.buffer=son;s.connect(sort);s.start(ctx.currentTime+bruit)}
-    w.postMessage({go:1});setTimeout(hubLance,60)}
-  w=new Worker('depart-signature.js');
-  w.onmessage=e=>{const m=e.data;if(m.pret){pret=true;bruit=m.bruit;depart()}else if(m.fin){if(hubPret())retire();else attend=true}else if(m.err)abandon()};
-  w.onerror=()=>abandon();
-  const o=c.transferControlToOffscreen();w.postMessage({init:1,canvas:o,taille:dim(),carte:'@@CARTE@@'},[o]);
-  setTimeout(()=>{if(!go&&!fini)abandon()},D_T.secours+(window.LB_PC?D_T.ecran:0));
+  addEventListener('resize',()=>{taille=performance.now()});if(window.LB_PC)LB_PC.onScreen(()=>{montre=true;taille=performance.now()});
+  /* tout est là : le film chargé, la fenêtre à sa taille */
+  const depart=()=>{if(go||fini||!pret)return;const n=performance.now();if(window.LB_PC&&!(n-ouvert>D_T.ecran||montre&&n-taille>D_T.calme)){setTimeout(depart,40);return}
+    go=true;t0=n;const joue=()=>v.play();joue().catch(()=>{if(fini||vu)return;v.muted=true;joue().catch(abandon)})};
+  v.addEventListener('canplaythrough',()=>{pret=true;depart()},{once:true});
+  v.addEventListener('playing',()=>setTimeout(hubLance,D_T.depart),{once:true});
+  v.addEventListener('ended',()=>{vu=true;if(hubPret())abandon();else hubLance()});
+  v.addEventListener('error',()=>{if(!fini)abandon()});
+  setTimeout(()=>{if(!go&&!fini)abandon()},D_T.secours);
 }catch(e){abandon()}
 })();
 </script>
