@@ -6755,9 +6755,10 @@ const BRAISES_T={
   mot:{in:[.3,.3],out:[1.7,.28],font:'800 19px',ls:.6,pad:32,min:99.45,h:48,shadow:'rgba(255,214,110,.45)',blur:7},
   ombre:{a:.34,r:52,sq:.55},                                   // pierre à peine plus sombre derrière le mot
   place:{k:34},                                                // le haut de la plaque est k·échelle sous la cloche
-  pal:[['#ffd36a','255,211,106'],['#ffbf4a','255,191,74'],['#ffa43a','255,164,58'],['#ff8a2c','255,138,44'],['#f0761f','240,118,31']],vif:['#ffe08a','255,224,138'],
-  petit:{dur:.9,n:[10,20],r:[34,78],sz:[1.3,3.4],fall:16,flash:[8,20],min:.55,core:.09,trail:4,brake:3.2,gros:1.3,cols:['#fff0b0','#ffd36a','#ffa43a','#e0601c','#7a2414']}  // petite gerbe des tours II à VII : rayon et taille × échelle de la tour (au moins min)
+  pal:[4,4,3,3,2],vif:4,                                          // plaque : or vers orange, indices dans la rampe du feu commun (LB.matiere.R.feu)
+  petit:{dur:.9,n:[10,20],r:[34,78],sz:[1.3,3.4],fall:16,flash:[8,20],min:.55,core:.09,trail:4,brake:3.2,gros:1.3,cols:[5,4,3,2,1]}                                // gerbe : cœur clair, or, orange, rouge, rouge sombre (même rampe)  // petite gerbe des tours II à VII : rayon et taille × échelle de la tour (au moins min)
 };
+const brHex=i=>{const h=LB.matiere.R.feu[i];return[h,rgbOf(h)]};   // la couleur du feu est celle du jeu entier (rampe commune)
 const brRng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
 const brCl=v=>v<0?0:v>1?1:v,brEo=u=>1-Math.pow(1-u,3);
 const brContour=(w,h)=>[[0,7],[.09*w,2],[.33*w,6],[.57*w,0],[.84*w,5],[w,0],[w-5,.46*h],[w,h-6],[.81*w,h],[.54*w,h-6],[.26*w,h-1],[3,h-5],[6,.52*h]];
@@ -6774,7 +6775,7 @@ const BRAISES={
     let s=0;while(s<tot){const p0=at(s3+s),dc=Math.min(...CORN.map(q=>Math.hypot(q[0]-p0[0],q[1]-p0[1]))),dt=Math.hypot(TOUCH[0]-p0[0],TOUCH[1]-p0[1]),f=Math.max(Math.exp(-dc/9),Math.exp(-dt/11));
       s+=(5.2-3.6*f)*(.75+.5*r());if(s>=tot)break;const p=at(s3+s);if(f<.3&&r()<.16)continue;
       const off=r()<.28?(r()<.5?-1:1)*(1.5+r()*2.2):0,nx=(r()-.5)*2,ny=(r()-.5)*2,vivid=r()<.05+.15*f;
-      slots.push({p:[p[0]+nx*off*.6,p[1]+ny*off],d:Math.min(s,tot-s)/(tot/2),sz:(.85+1.7*f)*(.8+.5*r())+(vivid?.5:0),vivid,col:vivid?K.vif:K.pal[Math.min(4,Math.floor((1-f*.8)*r()*5))],ph:r()*6.28,jx:(r()-.5)*.8,jy:(r()-.5)*.8,
+      slots.push({p:[p[0]+nx*off*.6,p[1]+ny*off],d:Math.min(s,tot-s)/(tot/2),sz:(.85+1.7*f)*(.8+.5*r())+(vivid?.5:0),vivid,col:brHex(vivid?K.vif:K.pal[Math.min(4,Math.floor((1-f*.8)*r()*5))]),ph:r()*6.28,jx:(r()-.5)*.8,jy:(r()-.5)*.8,
         dur:K.vol.dur+r()*K.vol.var,bend:(r()-.5)*40,rel:r(),drift:(r()-.5)*K.derive,rise:K.montH[0]+r()*K.montH[1]})}
     return{slots,label,fnt,cxp:t.x,cyp:oy+h/2,box:[ox,oy,w,h]}},
   gerbe(n,s){const P=BRAISES_T.petit,r=brRng(BRAISES_T.seed+n),k=Math.max(P.min,s),f=brCl((s-.3)/.7),N=Math.round(P.n[0]+(P.n[1]-P.n[0])*f),g=1+(P.gros-1)*(1-f),L=[],a0=r()*6.28;
@@ -6807,7 +6808,7 @@ const BRAISES={
       const g=c.createLinearGradient(0,cyp-9,0,cyp+9);g.addColorStop(0,'#fffbe3');g.addColorStop(.55,'#ffe066');g.addColorStop(1,'#f4c542');c.globalAlpha=word;c.shadowColor=M.shadow;c.shadowBlur=M.blur;c.fillStyle=g;c.fillText(BR.label,cxp,cyp+1);c.restore()}},
   drawPetit(c,t){const P=BRAISES_T.petit,K=BRAISES_T;if(t>P.dur+.05){BR=null;return}const P0=BR.p0,s=Math.max(P.min,geo.towers[BR.n-1].s);
     c.save();if(t<P.core){const k=1-t/P.core;glow(c,P0[0],P0[1],(P.flash[0]+(P.flash[1]-P.flash[0])*(1-k))*s/.6,K.flash.rgb,K.flash.a*k)}
-    const col=u=>P.cols[Math.min(P.cols.length-1,Math.floor(u*P.cols.length))],pos=(e,u)=>{const q=1-Math.pow(1-u,P.brake);return[P0[0]+Math.cos(e.a)*e.v*q,P0[1]+Math.sin(e.a)*e.v*q+e.fall*u*u]};
+    const col=u=>LB.matiere.R.feu[P.cols[Math.min(P.cols.length-1,Math.floor(u*P.cols.length))]],pos=(e,u)=>{const q=1-Math.pow(1-u,P.brake);return[P0[0]+Math.cos(e.a)*e.v*q,P0[1]+Math.sin(e.a)*e.v*q+e.fall*u*u]};
     for(const e of BR.petit){const u=brCl((t-e.late)/(P.dur-e.late));if(u<=0||u>=1)continue;const h=e.sz*(1-.5*u),al=u<.7?1:1-(u-.7)/.3;
       c.lineCap='round';let [px,py]=pos(e,Math.max(0,u-P.trail*.035));   // traînée : un trait continu qui s'affine et s'éteint
       for(let j=P.trail-1;j>=0;j--){const uu=Math.max(0,u-j*.035),[tx,ty]=pos(e,uu),k=1-(j+.5)/P.trail;c.globalAlpha=al*k*.85;c.strokeStyle=col(uu);c.lineWidth=Math.max(.5,h*1.5*k);c.beginPath();c.moveTo(px,py);c.lineTo(tx,ty);c.stroke();px=tx;py=ty}
