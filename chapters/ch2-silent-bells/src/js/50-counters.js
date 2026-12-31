@@ -57,7 +57,7 @@ function drawCounter(){
    frieze above the feet, per internal phase. */
 const CUE_Y={1:208,2:208,3:214};
 /* displayed phases II (Elder, internal 1) and III (Lighthouse, internal 3): the Watcher and the boss stand mid-floor (A18: AV = 32 px lower than the floor's back edge); the scenery stays put, everything else of the frame (shadows, spells, impacts, counters, cues) follows */
-const ACT_DY={1:32,2:0,3:32};
+const ACT_DY={1:32,get 2(){return Math.round(ACT_P1*(S.dyK||0)*10)/10},3:32},ACT_P1=16,ACT_DYT={t:0,d:.45};   /* phase I (la Voix) : le Veilleur et la Voix descendent de ACT_P1 px, le décor et l'eau restent ; 0 pendant les cinématiques (calées sur l'ancien sol) */
 function drawHelp(){
   if(!LB.help.on()||S.mode!=='play')return;
   const m=[],A=PT().act;
@@ -71,6 +71,7 @@ function drawHelp(){
 }
 
 function draw(){
+  {const d=Math.min(.1,Math.max(0,rt-ACT_DYT.t));ACT_DYT.t=rt;const k=S.dyK||0,but=1;S.dyK=but>k?Math.min(1,k+d/ACT_DYT.d):Math.max(0,k-d/ACT_DYT.d)}   // la descente (phase I) se fait en douceur au sortir de l'entrée (calée sur l'ancien sol) ; la mort et les contres restent en bas
   VUE.x=W/2;VUE.y=H/2;VUE.z=1;
   ctx.setTransform(SC,0,0,SC,0,0);DYN.pas();
   const F_=RIP.avant();
@@ -89,6 +90,7 @@ function draw(){
   if(S.cine&&ph===3&&S.cine.k==='out'){const c=outCam(gt-S.cine.t0);if(c&&c.z>1){ctx.translate(W/2,H/2);ctx.scale(c.z,c.z);ctx.translate(-clamp(c.x,W/2/c.z,W-W/2/c.z),-clamp(c.y,H/2/c.z,H-H/2/c.z))}}const bords=LB.ailes.bords(ctx);   // maquette A12, plan final : serré sur la fêlure, lent recul (84-cine-phases.js) ; la vue reste dans le cadre
   [bg1,RAGE.salle,bg3][ph-1]();
   ctx.save();ctx.translate(0,ACT_DY[ph]);
+  if(ph===2&&ACT_DY[2]){ctx.save();ctx.translate(0,-ACT_DY[2]);mirrorNappe(ACT_DY[2]);ctx.restore()}   // la nappe d'eau et le reflet du décor : collés à la marche, avant les personnages
   {const L=RIP.lieu();if(L&&L.sol)L.sol(ctx,RIP.u)}RIP.reste(ctx);if(F_&&!(S.cine&&F_.milieu&&S.cine.k==='p2'))F_.fond(ctx,RIP.u);RIP.verriere(ctx);cineNuit();
   if(S.cine){if(F_&&F_.cine)RIP.boite(F_,RIP.u,cineBoss);else cineBoss()}
   else{if(ph===1)WX.water(1);   // planche C2 P2 : l'eau de cale (sous les personnages)
@@ -103,10 +105,10 @@ function draw(){
   if(ph!==3&&!S.cine)WX.garde();   // planche C2 P1 / P2 : la garde partagée avec la phase III (éclat bleu à la pointe de l'arc, ride, cratère)
   if(ph===1)CA.rim();
   if(S.post){const f=S.post;S.post=null;f()}
-  if(ph===2)hatchRing();
-  if(ph===2){mirrorFloor();if(S.cine)S.cine.k==='out'?MV.sous(gt-S.cine.t0):EV.onde(gt-S.cine.t0)}
+  if(ph===2){ctx.save();ctx.translate(0,-ACT_DY[2]);hatchRing();ctx.restore()}
+  if(ph===2){if(ACT_DY[2]){ctx.save();ctx.translate(0,-ACT_DY[2]);mirrorPersos(ACT_DY[2]);ctx.restore()}else mirrorFloor();if(S.cine)S.cine.k==='out'?MV.sous(gt-S.cine.t0):EV.onde(gt-S.cine.t0)}
   if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
-  if(ph===2){DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
+  if(ph===2){ctx.save();ctx.translate(0,-ACT_DY[2]);DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);ctx.restore();drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
   if(ph===1){ctx.save();ctx.translate(0,-ACT_DY[1]);DEC.CALE.avant(ctx);DEC.CALE.vieAvant(ctx,rt);ctx.restore()}   // premier plan de la cale (épontille, coins, crochet) : sous le voile et les attaques
   if(ph===3&&DEC.RECIFS.passe()){ctx.save();ctx.translate(0,GY-NV.G-ACT_DY[3]);DEC.RECIFS.avant(ctx,rt);ctx.restore()}   // la coque proche des récifs : le Veilleur entre en passant derrière elle
   if(ph===1&&!S.cine){ANFX.haze();WX.film();ANFX.toll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)

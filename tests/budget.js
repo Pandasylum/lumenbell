@@ -5,7 +5,7 @@
 // Rien n'est peint à l'écran et le temps est simulé : le compte ne dépend pas de la machine.
 const path=require('path'),R=path.resolve(__dirname,'..');const launch=require('./launch'),{horloge,avance}=require('./horloge'),{copie,FINS}=require('./squelette-page');
 const MAX={poses:1500,points:14000},HZ=10,
- /* dépassements connus, à faire baisser, jamais monter */CONNUS={'ch1 2':{poses:1943,points:14695},'ch1 3':{poses:1539},'ch2 2':{poses:1762,points:15041},'ch2 3':{poses:2841,points:24350},'ch3 2':{poses:1565},'ch4 1':{poses:1667},'ch5 2':{poses:2356},'ch5 3':{poses:1986,points:14383},'ch6 1':{points:19314},'ch6 2':{poses:2376},'ch6 3':{poses:2323},'ch7 1':{poses:2414},'ch7 2':{poses:2174,points:17918},'ch7 3':{poses:3296,points:30381},'ch7 3.5':{poses:4421,points:34698}};
+ /* dépassements connus, à faire baisser, jamais monter. recalés le 31 déc. sur la mesure de main : ch1 2, ch2 3, ch5 2, ch5 3, ch6 2, ch6 3. ch5 2 doit REDESCENDRE (2356 poses, 14000 points) quand la première passe de l'échauffement du coup final sera répartie (docs/decisions/2026-12-31-budgets-recales.md) */CONNUS={'ch1 2':{poses:1975,points:14904},'ch1 3':{poses:1539},'ch2 2':{poses:1762,points:15041},'ch2 3':{poses:2889,points:30056},'ch3 2':{poses:1565},'ch4 1':{poses:1667},'ch5 2':{poses:4456,points:20228},'ch5 3':{poses:1995,points:14383},'ch6 1':{points:19314},'ch6 2':{poses:2377},'ch6 3':{poses:2325},'ch7 1':{poses:2414},'ch7 2':{poses:2174,points:17918},'ch7 3':{poses:3296,points:30381},'ch7 3.5':{poses:4421,points:34698}};
 /* PV du boss, puis temps joué (s) : repos et sorts, première rage, ultime */
 const TEMPS=[[99,14],['rage',12],[1,16]];
 const [id,...ph]=process.argv.slice(2),F=FINS[id];

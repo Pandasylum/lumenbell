@@ -392,7 +392,7 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=FILM&&FILM.pose?(FILM.pose(X),null):camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sq=Math.max(S.shake,GC3.secousse(now),CF3.secousse()),sh=sq>0&&LB.access.get('shake')?Math.sin(now*90)*sq*.3:0,gc=GC3.cadre(now)||CF3.cadre();
-  X.save();X.translate(sh,0);DY3.cam(X,now);if(gc){X.translate(480,270);X.scale(gc[0],gc[0]);X.translate(-gc[1],-gc[2])}if(FILM&&FILM.tout);else if(S.ph===1){fondFilm(()=>decor(X,W,H,now,{}),now);CTN.voile()}   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
+  X.save();X.translate(sh,0);DY3.cam(X,now);if(gc){X.translate(480,270);X.scale(gc[0],gc[0]);X.translate(-gc[1],-gc[2])}if(FILM&&FILM.tout);else if(S.ph===1){fondFilm(()=>decor(X,W,H,now,{}),now);CTN.voile();if(ENT1.on())DV.snapG(X);else DV.libereG()}else DV.libereG();   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
   if(FILM&&FILM.tout)FILM.tout(X,now);
   else if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
@@ -401,7 +401,7 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   drawBack(now);const Ld=FILM&&FILM.heroDerriere&&FILM.heroDerriere()?drawHero(now):null;   /* gros plan : son bras passe devant le Veilleur */
   if(enFin(1))ONDEF.arriere(now);
   {const u=GC3.u(now),F=CF3.f(),fn=()=>drawBoss(now,ov,actors(now));if(F){CF3.fond(X);CF3.ens(F,fn)}else if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
-  rageMid(now);const L=Ld||drawHero(now);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
+  rageMid(now);const L=Ld||drawHero(now);if(ENT1.on())DV.rendG(X);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */

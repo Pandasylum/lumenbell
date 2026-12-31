@@ -147,26 +147,56 @@ function bg2(){
   drawHatch(S.hatchK||0);
 }
 /* the water of the mirror hall reflects what stands above it (copied from the frame itself, flipped and squashed) */
-const MIRROR={src:220,a:.42};
+const MIRROR={src:220,a:.42,dy:0};   /* dy : descente des personnages (ACT_DY) ; le reflet part de leurs pieds, le trait d'eau reste au bord */
 /* l'eau reflète en ondulant : bandes d'un reflet réduit */
 /* VUE : la caméra des scènes de la Voix (draw, 50-counters.js) ; le reflet relit l'image, il doit la connaître */
 const VUE={x:W/2,y:H/2,z:1};
 let REF_=null;const REF_T={n:16,k:.6,f:1.5,amp:[.5,5]};
 function refletOnde(c,sc,h,E){const T=REF_T,bw=Math.round(LB.ailes.rw(c)*T.k),bh=Math.round(h*.5*sc*T.k);if(!REF_)REF_=document.createElement('canvas');if(REF_.width!==bw||REF_.height!==bh){REF_.width=bw;REF_.height=bh}
-  const x=REF_.getContext('2d');x.globalCompositeOperation='copy';x.setTransform(1,0,0,-1,0,bh);x.drawImage(c,0,Math.round(((GY-h-VUE.y)*VUE.z+H/2)*sc),LB.ailes.rw(c),Math.round(h*VUE.z*sc),0,0,bw,bh);
+  const x=REF_.getContext('2d');x.globalCompositeOperation='copy';x.setTransform(1,0,0,-1,0,bh);x.drawImage(c,0,Math.round(((GY+MIRROR.dy-h-VUE.y)*VUE.z+H/2)*sc),LB.ailes.rw(c),Math.round(h*VUE.z*sc),0,0,bw,bh);
   const tm=LB.motion.reduced()?0:rt,H2=h*.5;ctx.scale(1,-2);   /* l'appelant a posé translate(0,GY) scale(1,-.5) : on revient au repère droit */
   for(let i=0;i<T.n;i++){const u=i/T.n,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15)*a+Math.sin(tm*T.f*.6-i*.7)*a*.6;ctx.drawImage(REF_,0,Math.floor(u*bh),bw,Math.ceil(bh/T.n),VUE.x-(W/2+E)/VUE.z+dx-3,u*H2,(W+2*E)/VUE.z+6,H2/T.n+.5)}}
 function mirrorFloor(){
   const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,E=LB.ailes.E||0;   /* E : ailes de l'écran (LB.ailes) ; l'eau reflète tout le canvas */
   ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
   if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{refletOnde(c,sc,h,E)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
-  
-  const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,92,.06)');g.addColorStop(1,'rgba(2,9,18,.46)');ctx.fillStyle=g;ctx.fillRect(-E,GY,W+2*E,H-GY);
-  ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20-E+o,y);ctx.lineTo(W+20+E+o,y);ctx.stroke()}
-  voiceStretch();
-  ctx.restore();
-  ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-E,GY+.5);ctx.lineTo(W+E,GY+.5);ctx.stroke();
+  mirrorVeil(E);voiceStretch();
+  ctx.restore();mirrorLine(E);
 }
+/* la nappe : voile sombre, stries, trait clair. Posée AVANT les personnages quand ils sont descendus (ACT_DY), elle reste alors collée à la marche, au pixel près */
+function mirrorVeil(E){
+  const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,92,.06)');g.addColorStop(1,'rgba(2,9,18,.46)');ctx.fillStyle=g;ctx.fillRect(-E,GY,W+2*E,H-GY);
+  ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20-E+o,y);ctx.lineTo(W+20+E+o,y);ctx.stroke()}}
+function mirrorLine(E){ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-E,GY+.5);ctx.lineTo(W+E,GY+.5);ctx.stroke()}
+/* PERSONNAGES DESCENDUS (ACT_DY) : deux reflets séparés, sans calque neuf à chaque image.
+   1. mirrorNappe, AVANT les personnages : le reflet du décor, le voile, les stries, le trait, à leur place d'avant, sur toute la largeur ; puis une photo (petite, 0,6) du bandeau.
+   2. mirrorPersos, APRÈS : seconde photo ; la différence des deux photos (calques minuscules, opérations de fusion, aucune lecture de pixels) ne garde que ce que les personnages
+      ont ajouté ; ce reste se reflète depuis leurs pieds, par-dessus la nappe (assombrit l'eau de a, puis y ajoute le personnage à a). */
+const PC={};function pc(n,w,h){let c=PC[n];if(!c)c=PC[n]=document.createElement('canvas');if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c.getContext('2d')}
+function mirrorBande(n,dy,x0,x1){const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,T=REF_T,E=LB.ailes.E||0,rw=LB.ailes.rw(c),tw=W+2*E,bw=Math.max(1,Math.round((x1-x0)/tw*rw*T.k*.5)),bh=Math.round(h*.5*sc*T.k*.5),x=pc(n,bw,bh);   /* demi-définition, et seulement la colonne x0..x1 */
+  x.setTransform(1,0,0,-1,0,bh);x.globalCompositeOperation='copy';x.drawImage(c,Math.round((x0+E)/tw*rw),Math.round(((GY+dy-h-VUE.y)*VUE.z+H/2)*sc),Math.max(1,Math.round((x1-x0)/tw*rw)),Math.round(h*VUE.z*sc),0,0,bw,bh);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';return x}
+/* les colonnes utiles : contre = toute la largeur ; un sort en vol = bande continue ; sinon deux morceaux (Veilleur et dôme, Voix), sans le milieu vide */
+function mirrorRg(){const E=LB.ailes.E||0;if(RIP.k||S.cnt)return[[-E,W+E]];
+  const a=Math.max(-E,HX-130+(S.heroDX||0)),m=HX+180+(S.heroDX||0),vx=voicePos(0).x,v=vx-180,b=Math.min(W+E,vx+160);
+  if(v<=m)return[[a,b]];for(const th of S.threats)if(th.tl!=null&&th.ti!=null&&!th.done&&gt>=th.tl-.05&&gt<=th.ti+.3)return[[a,b]];return[[a,m],[v,b]]}
+function mirrorNappe(dy){const E=LB.ailes.E||0,c=ctx.canvas,sc=c.width/W,h=MIRROR.src;MIRROR.cv=c;MIRROR.arm=dy;
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
+  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{refletOnde(c,sc,h,E)}catch(e){}ctx.restore()}
+  mirrorVeil(E);ctx.restore();mirrorLine(E);MIRROR.rg=mirrorRg();MIRROR.rg.forEach((r,i)=>mirrorBande('sd'+i,dy,r[0],r[1]))}
+/* les contres assombrissent tout le décor (nuit, noir) avant de dessiner l'esprit : la photo « décor seul » est reprise à ce moment-là, sinon la différence couvrirait toute l'image */
+const ESP_CORPS0=LB.esprit.corps;LB.esprit.corps=function(c){if(MIRROR.arm&&c.canvas===MIRROR.cv){const E=LB.ailes.E||0;MIRROR.rg=[[-E,W+E]];mirrorBande('sd0',MIRROR.arm,-E,W+E);MIRROR.arm=0}return ESP_CORPS0.apply(this,arguments)};
+function persRg(dy,I,x0,x1){const E=LB.ailes.E||0,T=REF_T,sa=mirrorBande('sa'+I,dy,x0,x1),sd=PC['sd'+I],bw=sa.canvas.width,bh=sa.canvas.height;if(!sd||sd.width!==bw||sd.height!==bh)return;
+  const m=pc('m'+I,bw,bh),k=pc('k'+I,bw,bh),am=pc('am'+I,bw,bh),g=pc('g'+I,bw,bh),dbl=(x,n)=>{x.globalCompositeOperation='lighter';for(let i=0;i<n;i++)x.drawImage(x.canvas,0,0);x.globalCompositeOperation='source-over'};
+  m.globalCompositeOperation='copy';m.drawImage(sa.canvas,0,0);m.globalCompositeOperation='difference';m.drawImage(sd,0,0);m.globalCompositeOperation='source-over';dbl(m,1);   /* ce qui diffère */
+  k.fillStyle='rgb(128,128,128)';k.fillRect(0,0,bw,bh);k.globalCompositeOperation='luminosity';k.drawImage(m.canvas,0,0);k.globalCompositeOperation='source-over';dbl(k,2);   /* masque gris : 0 ou 1 */
+  am.globalCompositeOperation='copy';am.drawImage(sa.canvas,0,0);am.globalCompositeOperation='multiply';am.drawImage(k.canvas,0,0);   /* les personnages seuls, sur noir */
+  g.fillStyle='rgb(30,77,89)';g.fillRect(0,0,bw,bh);g.globalCompositeOperation='multiply';g.drawImage(k.canvas,0,0);g.globalCompositeOperation='source-over';am.globalCompositeOperation='lighter';am.drawImage(g.canvas,0,0);am.globalCompositeOperation='source-over';   /* + le fond d'eau qui revient sous eux */
+  g.globalCompositeOperation='copy';g.fillStyle='#fff';g.fillRect(0,0,bw,bh);g.globalCompositeOperation='difference';g.globalAlpha=Math.min(1,2*MIRROR.a);g.drawImage(k.canvas,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';   /* 1 - 2a·masque */
+  const tm=LB.motion.reduced()?0:rt,H2=MIRROR.src*.5,N=8,tw=W+2*E,sx=0,sw=bw,sl=(src,op,al)=>{ctx.globalCompositeOperation=op;ctx.globalAlpha=al;for(let i=0;i<N;i++){const u=i/N,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15*2)*a+Math.sin(tm*T.f*.6-i*.7*2)*a*.6;ctx.drawImage(src,sx,Math.floor(u*bh),sw,Math.ceil(bh/N),x0+dx,u*H2,x1-x0,H2/N+.5)}};
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,GY+dy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';
+  sl(g.canvas,'multiply',1);sl(am.canvas,'lighter',MIRROR.a*1.17>1?1:MIRROR.a);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  ctx.restore()}
+function mirrorPersos(dy){MIRROR.arm=0;const E=LB.ailes.E||0;(MIRROR.rg||[]).forEach((r,i)=>persRg(dy,i,r[0],r[1]));ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,dy);voiceStretch();ctx.restore()}
 
 /* décor A19 (42-p3-da.js), avec le bâton de l'ancienne Veilleuse : le même au combat, dans les cinématiques et sur les cartes */
 function bg3(){P3DA.decor()}
