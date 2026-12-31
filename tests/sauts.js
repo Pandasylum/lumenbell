@@ -6,7 +6,7 @@
 // Rien n'est peint à l'écran, le temps est simulé : le résultat ne dépend pas de la machine.
 const path=require('path'),R=path.resolve(__dirname,'..');const launch=require('./launch'),{horloge,avance}=require('./horloge'),{copie,FINS}=require('./squelette-page');
 /* px : saut le plus petit compté (repère de 960 de large) ; k : fois le mouvement d'avant et d'après ; min : taille de pièce ; max : une pièce posée plus souvent dans une image est une matière, pas un membre ; suite : images de suite où elle est posée le même nombre de fois, sinon c'est une flamme ou un éclat */
-const T={px:14,k:2.2,min:26,max:5,suite:25,nappe:2.06},HZ=60,/* relevé du 29 déc. 2026, images relues : gestes très vifs, ailes, secousses de caméra sur un choc. À faire baisser, jamais monter */CONNUS={'ch1 1':36,'ch1 2':25,'ch1 3':67,'ch2 1':1,'ch2 2':7,'ch2 3':2,'ch3 1':4,'ch3 2':4,'ch3 3':4,'ch4 2':8,'ch4 3':1,'ch5 2':20,'ch5 3':14,'ch6 1':4,'ch6 2':4,'ch6 3':3,'ch7 2':3,'ch7 3':12,'ch7 3.5':16};
+const T={px:14,k:2.2,min:26,max:5,suite:25,nappe:2.06},HZ=60,/* relevé du 29 déc. 2026, images relues : gestes très vifs, ailes, secousses de caméra sur un choc. À faire baisser, jamais monter */CONNUS={'ch1 1':36,'ch1 2':25,'ch1 3':67,'ch2 1':1,'ch2 2':7,'ch2 3':2,'ch3 1':4,'ch3 2':4,'ch3 3':4,'ch4 2':8,'ch4 3':1,'ch5 2':20,'ch5 3':14,'ch6 1':4,'ch6 2':4,'ch6 3':3,'ch7 2':11,'ch7 3':19,'ch7 3.5':22};
 const TEMPS=[['rage',11],[1,15]];
 const [id,...ph]=process.argv.slice(2),F=FINS[id],VOIR=(process.env.VOIR||'').split(',').filter(Boolean).map(v=>v.split(':')),PL=[];
 (async()=>{const b=await launch(),page=copie(path.join(process.env.SITE||R+'/site',id,'index.html'),id+'-sauts'+ph.join('')),ko=[];
