@@ -72,7 +72,8 @@ function feuillage(c,C,F,i,q,t,ph){const [,x,y,rx,ry]=T6[i],z=1.6,k=ph+'.'+i;LB.
 /* la brume entre les plans : ce qui ferme la clairière est loin, puis près */
 const brume=(c,C,a)=>{const G=c.createLinearGradient(0,250,0,450);G.addColorStop(0,'rgba('+C.brume+',0)');G.addColorStop(1,'rgba('+C.brume+','+a+')');c.fillStyle=G;c.fillRect(-300,250,1560,400)};
 /* l'ombre du bois resserre l'image ; la lune reste l'ouverture */
-const ombre=(c,g)=>{const n=.42*sm(g-1)+.14*Math.min(1,g),G=c.createRadialGradient(640,270,190,560,270,640);G.addColorStop(0,'rgba(3,12,20,0)');G.addColorStop(1,'rgba(3,12,20,'+n*1.5+')');c.fillStyle=G;c.fillRect(-300,-300,1560,1140)};
+let MQ=false;   /* en masque (silhouette du décor, 13-decor.js snapG) : ni brume ni ombre, seulement le bois */
+const ombre=(c,g)=>{if(MQ)return;const n=.42*sm(g-1)+.14*Math.min(1,g),G=c.createRadialGradient(640,270,190,560,270,640);G.addColorStop(0,'rgba(3,12,20,0)');G.addColorStop(1,'rgba(3,12,20,'+n*1.5+')');c.fillStyle=G;c.fillRect(-300,-300,1560,1140)};
 /* les éléments d'un plan, à l'ouverture g. n0 : seulement ceux qui poussent après la phase n0 */
 function peint(c,C,F,pl,g,t,ph,n0){DOS.forEach(i=>{const b=B6[i];if(b[2]!==pl||b[0]<=n0)return;const q=qB(i,g);if(q>.01)branche(c,C,F,i,q,t)});
   if(pl===2)T6.forEach((b,i)=>{if(b[0]<=n0)return;const q=qT(i,g);if(q>.01)feuillage(c,C,F,i,q,t,ph)})}
@@ -89,11 +90,11 @@ function fond(c,o){const e=o.e;if(rien(e))return;const u=FORET_T.fond,G={u:o.F.u
   if(b!=null){bandes(b,[0]).forEach(([x0,x1],i)=>o.pose(o.tuile('f0.'+b+'_'+i,x0,-30,x1,452,q=>peint(q,C,F,0,b,0,o.ph,0),G),G));if(e.ga===e.gb)o.garde('f0.',b)}
   if(e.ga!==e.gb)peint(c,C,F,0,e.g,o.t,o.ph,b||0);brume(c,C,.3*Math.min(1,e.g))})}
 function devant(c,o){const e=o.e;if(rien(e))return;const b=base(e),s=FORET_T.penche*Math.sin(o.t*.8),a=.22*Math.min(1,e.g);DV.pieces(o.ph,(C,F)=>{
-  if(b!=null){brume(c,C,a);c.save();c.transform(1,0,-s,1,480*s,0);const G=Object.assign({},o.F,{net:false});bandes(b,[1,2]).forEach(([x0,x1],i)=>o.pose(o.tuile('f1.'+b+'_'+i,x0,-30,x1,H,q=>{peint(q,C,F,1,b,0,o.ph,0);embrume(q,C,a);peint(q,C,F,2,b,0,o.ph,0)},o.F),G));c.restore();if(e.ga===e.gb)o.garde('f1.',b)}
-  if(e.ga!==e.gb){peint(c,C,F,1,e.g,o.t,o.ph,b||0);if(b==null)brume(c,C,a);peint(c,C,F,2,e.g,o.t,o.ph,b||0)}ombre(c,e.g)})}
+  if(b!=null){if(!MQ)brume(c,C,a);c.save();c.transform(1,0,-s,1,480*s,0);const G=Object.assign({},o.F,{net:false});bandes(b,[1,2]).forEach(([x0,x1],i)=>o.pose(o.tuile('f1.'+b+'_'+i,x0,-30,x1,H,q=>{peint(q,C,F,1,b,0,o.ph,0);embrume(q,C,a);peint(q,C,F,2,b,0,o.ph,0)},o.F),G));c.restore();if(e.ga===e.gb)o.garde('f1.',b)}
+  if(e.ga!==e.gb){peint(c,C,F,1,e.g,o.t,o.ph,b||0);if(b==null&&!MQ)brume(c,C,a);peint(c,C,F,2,e.g,o.t,o.ph,b||0)}ombre(c,e.g)})}
 /* les seuls bords, sans la lune ni l'ombre : on recule dans le bois à la fin du film (80-cine-spectacle.js) */
 const cadre=(c,ph,t)=>DV.pieces(ph,(C,F)=>{DOS.forEach(i=>{const b=B6[i];if(b[2]===2&&!(i>9&&i!==13))branche(c,C,F,i,1,t)});T6.forEach((_t,i)=>feuillage(c,C,F,i,1,t,ph))});
-return{fond,devant,cadre,hz,crois}})();
+return{fond,devant,cadre,hz,crois,masque:v=>{MQ=v}}})();
 /* ---------- ARBRES : en Difficile, de vrais arbres en plus, un au départ puis un à chaque rage (planche src-c3-spectacle, scène 7, validée le 25 déc. 2026) ----------
    Sur les côtés et derrière la tour, jamais entre le Veilleur et le boss. et : étape où il pousse (LIEU.E.ar : 1 au départ, 2 rage 1 des Égarés, 3 phase II, 4 et 5 ses rages, 6 phase III, 7 rage de la souche, 8 rage du Cerf).
    plan : 0 dans le bois, derrière la tour ; 1 au bord du chemin, sur le plan de l'arbre du hibou. Un arbre poussé est cuit, un calque chacun ; celui qui pousse est peint en direct. ---------- */
