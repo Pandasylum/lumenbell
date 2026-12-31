@@ -1,7 +1,7 @@
 /* ---------- FORET : la forêt se referme de phase en phase (planche docs/planches/src-c3-spectacle, validée le 25 déc. 2026) ----------
    g vient de LIEU (12-lieu.js) : 0 = la clairière, 1 = phase II, 2 = phase III. Tout pousse des bords vers le milieu ; la place des combattants reste libre ; la lune est la dernière ouverture.
    Ce qui ne pousse pas est cuit en deux calques : le fond, derrière la tour (en petit, il est dans la brume), et l'avant. Ce qui pousse est peint en direct, le temps de sa pousse. ---------- */
-const FORET_T={vent:[1.5,2.5,5],fond:.6,penche:.0035};   /* vent : balancement du bout des branches (px) par plan ; fond : finesse du calque du fond ; penche : balancement du calque de l'avant */
+const FORET_T={vent:[1.5,2.5,5],fond:.6,penche:0};   /* vent : balancement du bout des branches (px) par plan ; fond : finesse du calque du fond ; penche : balancement du calque de l'avant */
 const FORET=(()=>{
 const {HZ:hz,sm,w,lp:mel}=LB.grands,TAU_=Math.PI*2;
 /* une branche qui pousse : le début de sa course, le bout toujours effilé */
@@ -43,24 +43,28 @@ const ATT=new Set([1,2,4,5,10,11,12,13,14]),PIED=new Set([6,7]),DOS=[...B6.keys(
 const ROMPU=new Set([9,18,19]);
 const qB=(i,g)=>{const [n,r]=B6[i];return ROMPU.has(i)?0:sm(w(g-n+1,r,Math.min(1,r+.62)))},qT=(i,g)=>sm(w(g-T6[i][0]+1,T6[i][5],1));
 let IM={};LB.mem.set('c3-foret',{uses:['p1','p2','p3','outro'],free(){for(const k in IM)LB.mem.zero(IM[k]);IM={}}});LB.mem.onLost(()=>{IM={}});
-function branche(c,C,F,i,q,t){const [,,p,K]=B6[i],T=[C.wB,C.mid,C.fg][p],L=crois(vent(K,t,FORET_T.vent[p],i),q);if(!L)return;c.save();if(!p)c.globalAlpha=Math.min(1,q*2)*.9;if(ATT.has(i))L[0][2]*=1.3;
+function branche(c,C,F,i,q,t){const [,,p,K]=B6[i],T=[C.wB,C.mid,C.fg][p],L=crois(vent(K,t,K[0][1]>=430?0:FORET_T.vent[p],i),q);if(!L)return;c.save();if(!p)c.globalAlpha=Math.min(1,q*2)*.9;if(ATT.has(i))L[0][2]*=1.3;
   /* un bras n'est pas un tuyau : il se noue, dévie à chaque nœud, et finit en fourche de rameaux */if(p&&L.length>3)for(let k=1;k<L.length-1;k++){const w_=L[k][2];L[k][2]*=.9+.28*hz(i,k+4);L[k][1]+=(hz(k,i+7)-.5)*w_*.34}
   if(p&&q>.6&&K[K.length-1][2]<5&&!PIED.has(i)){const n=L.length-1,a=L[n-1],b=L[n],an=Math.atan2(b[1]-a[1],b[0]-a[0]),d=Math.hypot(b[0]-a[0],b[1]-a[1]),l=w(q,.6,1);for(const [u,v,g] of [[.12,-.75,.62],[.45,.7,.5],[.7,-.5,.42],[.9,.42,.3]]){const x=mel(a[0],b[0],u),y=mel(a[1],b[1],u),e=mel(a[2],b[2],u)*.5,D=d*g*l*(.8+.5*hz(i,u*10));F.bois(c,[[x,y,e],[x+Math.cos(an+v)*D*.5,y+Math.sin(an+v)*D*.5,e*.5],[x+Math.cos(an+v*.55)*D,y+Math.sin(an+v*.55)*D,.7]],8,T,{seed:i+u*10,rim:.35,fon:.3,vei:0,w:.9})}}
   /* ce qui part de la branche se peint avant elle : sa base est sous l'écorce. Moignons rompus, au bois arraché, et longs rameaux morts */
   if(p&&q>.5&&K[0][2]>24)for(let k=1;k<L.length-1;k++){const s=(k+i)%2?1:-1,a=L[k],b=L[k+1],an=Math.atan2(b[1]-a[1],b[0]-a[0])+s*(.8+.5*hz(i,k)),l=(16+24*hz(k,i))*w(q,.5,1)*(p===2?1.2:.8),R=a[2]*.42,at=(d,v)=>[a[0]+Math.cos(an+(v||0))*(R+d),a[1]+Math.sin(an+(v||0))*(R+d)],e=Math.min(12,a[2]*.3);
     if((k*5+i*3)%4<2){const d=l*.42,B=at(d);F.bois(c,[[a[0],a[1],e*1.9],[...at(1),e*1.35],[...B,e]],10,T,{seed:i*9+k,rim:0,vei:3});c.save();c.translate(B[0],B[1]);c.rotate(an+Math.PI/2);F.pi.cassure(c,0,0,e*.92,i*9+k,1,T,1);c.restore()}
     else{F.bois(c,[[a[0],a[1],e*1.2],[...at(1),e*.8],[...at(l*.6,s*.06),e*.45],[...at(l*1.25,s*.2),e*.22],[...at(l*1.7,s*.16),.8]],10,T,{seed:i*9+k,rim:.4,fon:.3,vei:0,w:1});const m=at(l*.6,s*.06);F.bois(c,[[...m,e*.36],[m[0]+Math.cos(an-s*.7)*l*.35,m[1]+Math.sin(an-s*.7)*l*.35,e*.2],[m[0]+Math.cos(an-s*.95)*l*.7,m[1]+Math.sin(an-s*.95)*l*.7,.7]],8,T,{rim:0,vei:0})}}
-  /* le pied est dans la terre : ombre de contact, motte soulevée, puis racines qui s'évasent (le pied ne bouge pas : le vent ne remue que le haut) */const SOL=K[0][1]>=430&&!PIED.has(i)&&q>.5,x0=K[0][0],y0=K[0][1],w0=K[0][2];
-  if(SOL){const m=F.mix(C.terre,C.fg[0],.55);c.fillStyle=C.omb;c.beginPath();c.ellipse(x0,y0+3,w0*.95,w0*.16,0,0,TAU_);c.fill();c.fillStyle=m;c.beginPath();c.moveTo(x0-w0*.85,y0+4);c.quadraticCurveTo(x0-w0*.5,y0-w0*.3,x0-w0*.1,y0-w0*.34);c.quadraticCurveTo(x0+w0*.45,y0-w0*.32,x0+w0*.85,y0+4);c.quadraticCurveTo(x0,y0+w0*.16,x0-w0*.85,y0+4);c.fill()}
+  /* le pied est dans la terre : le fût s'évase lui-même vers le sol (une seule silhouette), ombre dessous, racines épaisses qui s'enfoncent, terre par-dessus */const SOL=K[0][1]>=430&&!PIED.has(i)&&q>.5,x0=K[0][0],y0=K[0][1],R0=K[0][2]*.95;
+  if(SOL){c.fillStyle=C.omb;c.beginPath();c.ellipse(x0,y0+5,R0*2.3,R0*.3,0,0,TAU_);c.fill();L[0]=[L[0][0],L[0][1]+9,L[0][2]*1.8];L[1]=[L[1][0],L[1][1],L[1][2]*1.22]}
   F.bois(c,L,p===2?18:14,T,{seed:300+i*7,rim:[.3,.45,.6][p],vei:[4,8,16][p],w:[1,1.2,1.6][p],fon:p&&ATT.has(i)?.1:0});
-  if(SOL)for(const [sg,k] of [[-1,1],[1,.95],[.3,.6]]){const l=w0*1.5*k;F.bois(c,[[x0+sg*w0*.15,y0-w0*1.4*k,w0*.34],[x0+sg*w0*.45,y0-w0*.4*k,w0*.34],[x0+sg*(w0*.45+l*.55),y0+1,w0*.22],[x0+sg*(w0*.45+l),y0+4,w0*.05]],8,T,{seed:i*5+sg,rim:[.3,.45,.6][p],vei:2,w:1,fon:0});if(p)F.touffeHerbe(c,x0+sg*w0*.7,y0+4,.4,i*7+k*5,3)}
+  if(SOL){const D=Math.max(.5,R0/16),rt=(sg,a,b,l)=>[[x0+sg*R0*.55,y0-R0*2.4*a,2],[x0+sg*R0*.8,y0-R0*1.1*a,R0*.5*b],[x0+sg*R0*(1+.5*l),y0-R0*.1,R0*.62*b],[x0+sg*R0*(1.35+.8*l),y0+R0*.3,R0*.42*b],[x0+sg*R0*(1.75+1.0*l),y0+R0*.5,R0*.28*b]];
+    F.pi.racines(c,[rt(-1,1,1,1),rt(1,.9,.9,.8),rt(-.35,.7,.75,.35),rt(.55,.6,.6,.3)],T,i*13+5,{rim:[.3,.45,.6][p],w:1.3,nu:1});
+    /* la terre recouvre la coupe et le bout des racines : bord irrégulier, motte soulevée, herbe */
+    const m=F.mix(C.terre,C.fg[0],.25),m2=F.mix(C.terre,C.fg[1],.15);for(const [dx,dy,rx,ry,col] of [[-2.2,.55,1,.42,m],[-1.2,.15,1.2,.5,m2],[0,.3,1.3,.45,m],[1.2,.15,1.2,.5,m2],[2.2,.55,1,.42,m],[.2,.7,2.8,.34,m]]){c.fillStyle=col;c.beginPath();c.ellipse(x0+dx*R0*(1+.15*hz(i,dx*7)),y0+dy*R0*.5+R0*.2,rx*R0*.62,ry*R0*.55,.05*dx,0,TAU_);c.fill()}
+    if(p)for(const dx of[-1.9,-.9,.4,1.5,2.3])F.touffeHerbe(c,x0+dx*R0,y0+R0*.55,.4,i*7+dx*5,3)}
   /* un nœud de bois ou deux, dans le fil du tronc */if(p===2&&q>.9&&K[0][2]>40)for(const k of[1,3]){const a=L[k],b=L[k+1];if(!b)continue;const z=a[2]*.1,u=.3+.3*hz(i,k+9);c.save();c.translate(mel(a[0],b[0],u)+a[2]*(hz(k,i)-.5)*.3,mel(a[1],b[1],u));c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2);F.noeud(c,0,0,z,z*1.5,T);c.restore()}
   /* le bras qui retombe est pris dans la terre : motte, ombre, herbe */if(PIED.has(i)&&q>.98){const e=L[L.length-1],m=F.mix(C.terre,C.fg[0],.55);c.fillStyle=C.omb;c.beginPath();c.ellipse(e[0]-4,e[1]+3,20,4,0,0,TAU_);c.fill();c.fillStyle=m;c.beginPath();c.moveTo(e[0]-15,e[1]+3);c.quadraticCurveTo(e[0]-9,e[1]-4,e[0]-2,e[1]-5);c.quadraticCurveTo(e[0]+8,e[1]-5,e[0]+16,e[1]+3);c.quadraticCurveTo(e[0],e[1]+6,e[0]-15,e[1]+3);c.fill();F.touffeHerbe(c,e[0]-9,e[1]+4,.55,i*11,5);F.touffeHerbe(c,e[0]+10,e[1]+4,.45,i*13,4)}
   c.restore()}
 function feuillage(c,C,F,i,q,t,ph){const [,x,y,rx,ry]=T6[i],z=1.6,k=ph+'.'+i;LB.mem.use('c3-foret');const m=IM[k]||(IM[k]=(()=>{const e=LB.mem.watch(document.createElement('canvas'));e.width=(rx*2+80)*z;e.height=(ry*2+80)*z;const h=e.getContext('2d');h.scale(z,z);h.translate(rx+40-x,ry+40-y);F.touffe(h,x,y,rx,ry,500+i,C.lf,9,8,{c:.7});return e})()),W_=m.width/z,H_=m.height/z;
   c.save();c.translate(x+3*Math.sin(t*.7+i),y-(1-q)*(ry*2+60));c.rotate(.012*Math.sin(t*.9+i));c.drawImage(m,-W_/2,-H_/2,W_,H_);c.restore()}
 /* la brume entre les plans : ce qui ferme la clairière est loin, puis près */
-const brume=(c,C,a)=>{const G=c.createLinearGradient(0,250,0,450);G.addColorStop(0,'rgba('+C.brume+',0)');G.addColorStop(1,'rgba('+C.brume+','+a+')');c.fillStyle=G;c.fillRect(-300,250,1560,200)};
+const brume=(c,C,a)=>{const G=c.createLinearGradient(0,250,0,450);G.addColorStop(0,'rgba('+C.brume+',0)');G.addColorStop(1,'rgba('+C.brume+','+a+')');c.fillStyle=G;c.fillRect(-300,250,1560,400)};
 /* l'ombre du bois resserre l'image ; la lune reste l'ouverture */
 const ombre=(c,g)=>{const n=.42*sm(g-1)+.14*Math.min(1,g),G=c.createRadialGradient(640,270,190,560,270,640);G.addColorStop(0,'rgba(3,12,20,0)');G.addColorStop(1,'rgba(3,12,20,'+n*1.5+')');c.fillStyle=G;c.fillRect(-300,-300,1560,1140)};
 /* les éléments d'un plan, à l'ouverture g. n0 : seulement ceux qui poussent après la phase n0 */
