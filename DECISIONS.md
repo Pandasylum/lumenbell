@@ -453,3 +453,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-30 hub-braises-tour-i : la tour I jamais ouverte s'annonce par des braises qui dessinent « Entrer » à chaque étincelle (4 au lieu de 3) ; petites gerbes pour les tours II à VII jamais ouvertes (docs/decisions/2026-12-30-hub-braises-tour-i.md)
 - 2026-12-31 : C3, arche et pieds de la forêt plantés au sol, sans mouvement propre (docs/decisions/2026-12-31-arche-c3.md)
 - 2026-12-31 combos-difficile : le Difficile n'enchaîne plus trois sorts, même taille de combo qu'en Normal, dans tous les chapitres (docs/decisions/2026-12-31-combos-difficile.md)
+- 2026-12-31 c2-voix-sol : en phase I du C2, le Veilleur et la Voix descendent de 16 px (décor et eau immobiles, reflet depuis leurs pieds) ; surcoût mesuré environ +1 ms au repos, +3 ms au contre final (docs/decisions/2026-12-31-c2-voix-sol.md)
+- 2026-12-31 c3-arbre-villageois : en phase I du C3, l'arbre entier passe devant le Veilleur qui arrive ; villageois de l'intro derrière le muret (docs/decisions/2026-12-31-c3-arbre-villageois.md)
