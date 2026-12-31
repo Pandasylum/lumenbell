@@ -27,7 +27,7 @@ const B6=[
  [2,.24,2,[[940,250,34],[884,300,28],[836,322,18],[790,318,10],[752,300,2.5]]],
  [2,.2,2,[[16,300,38],[82,252,30],[150,236,22],[216,250,14],[262,282,3]]],
  [2,.3,2,[[250,22,26],[300,80,20],[330,150,14],[322,214,8],[300,262,2.5]]],
- [2,.05,1,[[340,452,28],[352,380,24],[392,318,20],[448,284,17],[508,250,14],[540,196,10],[520,138,3]]],
+ [2,.05,1,[[306,464,28],[336,384,24],[392,318,20],[448,284,17],[508,250,14],[540,196,10],[520,138,3]]],
  [2,.18,1,[[566,452,26],[556,392,22],[512,350,18],[452,336,15],[398,300,12],[374,240,8],[392,186,3]]],
  [2,.1,0,[[356,440,26],[362,320,22],[352,200,18],[372,80,15],[366,-20,12]]],
  [2,.15,0,[[542,440,20],[536,320,17],[548,200,14],[534,80,11],[540,-20,9]]],
@@ -50,7 +50,10 @@ function branche(c,C,F,i,q,t){const [,,p,K]=B6[i],T=[C.wB,C.mid,C.fg][p],L=crois
   if(p&&q>.5&&K[0][2]>24)for(let k=1;k<L.length-1;k++){const s=(k+i)%2?1:-1,a=L[k],b=L[k+1],an=Math.atan2(b[1]-a[1],b[0]-a[0])+s*(.8+.5*hz(i,k)),l=(16+24*hz(k,i))*w(q,.5,1)*(p===2?1.2:.8),R=a[2]*.42,at=(d,v)=>[a[0]+Math.cos(an+(v||0))*(R+d),a[1]+Math.sin(an+(v||0))*(R+d)],e=Math.min(12,a[2]*.3);
     if((k*5+i*3)%4<2){const d=l*.42,B=at(d);F.bois(c,[[a[0],a[1],e*1.9],[...at(1),e*1.35],[...B,e]],10,T,{seed:i*9+k,rim:0,vei:3});c.save();c.translate(B[0],B[1]);c.rotate(an+Math.PI/2);F.pi.cassure(c,0,0,e*.92,i*9+k,1,T,1);c.restore()}
     else{F.bois(c,[[a[0],a[1],e*1.2],[...at(1),e*.8],[...at(l*.6,s*.06),e*.45],[...at(l*1.25,s*.2),e*.22],[...at(l*1.7,s*.16),.8]],10,T,{seed:i*9+k,rim:.4,fon:.3,vei:0,w:1});const m=at(l*.6,s*.06);F.bois(c,[[...m,e*.36],[m[0]+Math.cos(an-s*.7)*l*.35,m[1]+Math.sin(an-s*.7)*l*.35,e*.2],[m[0]+Math.cos(an-s*.95)*l*.7,m[1]+Math.sin(an-s*.95)*l*.7,.7]],8,T,{rim:0,vei:0})}}
+  /* le pied est dans la terre : ombre de contact, motte soulevée, puis racines qui s'évasent (le pied ne bouge pas : le vent ne remue que le haut) */const SOL=K[0][1]>=430&&!PIED.has(i)&&q>.5,x0=K[0][0],y0=K[0][1],w0=K[0][2];
+  if(SOL){const m=F.mix(C.terre,C.fg[0],.55);c.fillStyle=C.omb;c.beginPath();c.ellipse(x0,y0+3,w0*.95,w0*.16,0,0,TAU_);c.fill();c.fillStyle=m;c.beginPath();c.moveTo(x0-w0*.85,y0+4);c.quadraticCurveTo(x0-w0*.5,y0-w0*.3,x0-w0*.1,y0-w0*.34);c.quadraticCurveTo(x0+w0*.45,y0-w0*.32,x0+w0*.85,y0+4);c.quadraticCurveTo(x0,y0+w0*.16,x0-w0*.85,y0+4);c.fill()}
   F.bois(c,L,p===2?18:14,T,{seed:300+i*7,rim:[.3,.45,.6][p],vei:[4,8,16][p],w:[1,1.2,1.6][p],fon:p&&ATT.has(i)?.1:0});
+  if(SOL)for(const [sg,k] of [[-1,1],[1,.95],[.3,.6]]){const l=w0*1.5*k;F.bois(c,[[x0+sg*w0*.15,y0-w0*1.4*k,w0*.34],[x0+sg*w0*.45,y0-w0*.4*k,w0*.34],[x0+sg*(w0*.45+l*.55),y0+1,w0*.22],[x0+sg*(w0*.45+l),y0+4,w0*.05]],8,T,{seed:i*5+sg,rim:[.3,.45,.6][p],vei:2,w:1,fon:0});if(p)F.touffeHerbe(c,x0+sg*w0*.7,y0+4,.4,i*7+k*5,3)}
   /* un nœud de bois ou deux, dans le fil du tronc */if(p===2&&q>.9&&K[0][2]>40)for(const k of[1,3]){const a=L[k],b=L[k+1];if(!b)continue;const z=a[2]*.1,u=.3+.3*hz(i,k+9);c.save();c.translate(mel(a[0],b[0],u)+a[2]*(hz(k,i)-.5)*.3,mel(a[1],b[1],u));c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2);F.noeud(c,0,0,z,z*1.5,T);c.restore()}
   /* le bras qui retombe est pris dans la terre : motte, ombre, herbe */if(PIED.has(i)&&q>.98){const e=L[L.length-1],m=F.mix(C.terre,C.fg[0],.55);c.fillStyle=C.omb;c.beginPath();c.ellipse(e[0]-4,e[1]+3,20,4,0,0,TAU_);c.fill();c.fillStyle=m;c.beginPath();c.moveTo(e[0]-15,e[1]+3);c.quadraticCurveTo(e[0]-9,e[1]-4,e[0]-2,e[1]-5);c.quadraticCurveTo(e[0]+8,e[1]-5,e[0]+16,e[1]+3);c.quadraticCurveTo(e[0],e[1]+6,e[0]-15,e[1]+3);c.fill();F.touffeHerbe(c,e[0]-9,e[1]+4,.55,i*11,5);F.touffeHerbe(c,e[0]+10,e[1]+4,.45,i*13,4)}
   c.restore()}
@@ -76,7 +79,7 @@ function fond(c,o){const e=o.e;if(rien(e))return;const u=FORET_T.fond,G={u:o.F.u
   if(b!=null){bandes(b,[0]).forEach(([x0,x1],i)=>o.pose(o.tuile('f0.'+b+'_'+i,x0,-30,x1,452,q=>peint(q,C,F,0,b,0,o.ph,0),G),G));if(e.ga===e.gb)o.garde('f0.',b)}
   if(e.ga!==e.gb)peint(c,C,F,0,e.g,o.t,o.ph,b||0);brume(c,C,.3*Math.min(1,e.g))})}
 function devant(c,o){const e=o.e;if(rien(e))return;const b=base(e),s=FORET_T.penche*Math.sin(o.t*.8),a=.22*Math.min(1,e.g);DV.pieces(o.ph,(C,F)=>{
-  if(b!=null){brume(c,C,a);c.save();c.transform(1,0,-s,1,540*s,0);const G=Object.assign({},o.F,{net:false});bandes(b,[1,2]).forEach(([x0,x1],i)=>o.pose(o.tuile('f1.'+b+'_'+i,x0,-30,x1,H,q=>{peint(q,C,F,1,b,0,o.ph,0);embrume(q,C,a);peint(q,C,F,2,b,0,o.ph,0)},o.F),G));c.restore();if(e.ga===e.gb)o.garde('f1.',b)}
+  if(b!=null){brume(c,C,a);c.save();c.transform(1,0,-s,1,480*s,0);const G=Object.assign({},o.F,{net:false});bandes(b,[1,2]).forEach(([x0,x1],i)=>o.pose(o.tuile('f1.'+b+'_'+i,x0,-30,x1,H,q=>{peint(q,C,F,1,b,0,o.ph,0);embrume(q,C,a);peint(q,C,F,2,b,0,o.ph,0)},o.F),G));c.restore();if(e.ga===e.gb)o.garde('f1.',b)}
   if(e.ga!==e.gb){peint(c,C,F,1,e.g,o.t,o.ph,b||0);if(b==null)brume(c,C,a);peint(c,C,F,2,e.g,o.t,o.ph,b||0)}ombre(c,e.g)})}
 /* les seuls bords, sans la lune ni l'ombre : on recule dans le bois à la fin du film (80-cine-spectacle.js) */
 const cadre=(c,ph,t)=>DV.pieces(ph,(C,F)=>{DOS.forEach(i=>{const b=B6[i];if(b[2]===2&&!(i>9&&i!==13))branche(c,C,F,i,1,t)});T6.forEach((_t,i)=>feuillage(c,C,F,i,1,t,ph))});
