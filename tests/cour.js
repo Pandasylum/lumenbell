@@ -66,7 +66,7 @@ const RIT={bien:'bravo',rate:'rit',rien:'rien',vide:'null'},DIT={bien:'oui oui b
   pg.on('pageerror',e=>errs.push(tag+' : '+e.message));pg.on('response',r=>{vus.push(r.url());if(r.status()>=400)errs.push(tag+' : '+r.status()+' '+r.url())});
   await pg.addInitScript(k=>{for(const n in k)if(localStorage.getItem(n)==null)localStorage.setItem(n,k[n])},{'lb-lang':lang,'lb-cour-lecon':'1',...keys});   /* leçon du bloquer déjà faite : le robot joue à vitesse normale (la leçon a sa section plus bas) */
   if(pad)await pg.addInitScript(()=>{const B=Array.from({length:17},()=>({pressed:false}));window.__pad=(i,on)=>{B[i].pressed=on};navigator.getGamepads=()=>[{buttons:B,axes:[0,0]}]});
-  await pg.goto(url);await pg.click('#tutoBtn');await pg.waitForSelector('.tu-li button');return{ctx,pg,vus}};
+  await pg.goto(url);await pg.click('#tutoBtn',{timeout:90000});await pg.waitForSelector('.tu-li button');return{ctx,pg,vus}};   /* six chapitres finis : la scène de la tour VII dure 27 s et couvre le bouton ; 30 s de délai était trop juste sur la CI */
  const R=await (async()=>{const {ctx,pg}=await ouvre('robot',[1280,720],'fr',FINI(4));const r=await pg.evaluate(ROBOT);
   check(await pg.evaluate(()=>!localStorage.getItem('lb-feats')||!Object.keys(JSON.parse(localStorage.getItem('lb-feats')).got||{}).length),'la cour a note un haut fait');
   const d=await pg.evaluate(DOYEN);for(const n in DIT)check(d[n]===DIT[n],'Vharos, '+n+' : '+d[n]);
