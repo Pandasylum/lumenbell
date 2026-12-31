@@ -15,7 +15,7 @@ const CAS={
  'Clocher 1, ultime':[3,0,'fin',[F+' claw vol',G+' claw claw vol',G+' claw claw blast blast vol']],
  'Clocher 2, rage 1':[3,1,0,['blast wave wave','blast wave wave wave claw claw blast','blast wave wave wave claw claw blast blast']],
  'Clocher 2, rage 2':[3,1,1,[null,null,'blast whip whip whip whip blast blast blast']],
- 'Clocher 2, ultime':[3,1,'fin',['gs feu feu gs','gs gs feu feu feu boule boule gs','gs gs gs feu feu feu feu boule boule gs']]};
+ 'Clocher 2, ultime':[3,1,'fin',['gs feu feu gs','gs gs feu feu boule gs','gs gs feu feu feu boule boule gs']]};
 (async()=>{const errs=[],b=await launch();const c=await b.newContext({viewport:{width:960,height:540}});await horloge(c);await leger(c);const pg=await c.newPage();pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('file://'+path.resolve(__dirname,'../build/out/test.html'));await pg.evaluate(()=>window.__avance(300));
 // joue le combat depuis un état : note les coups résolus ; rate = rang du coup à manquer (0 : aucun) ; s'arrête à la riposte, à la fin de phase, ou quand deux suites ont été jouées

@@ -18,7 +18,7 @@ Le coup de queue ne vient qu'à la fin. La rage du pont, déjà fixe, ne change 
 ## Ultimes (Facile, Normal, Difficile : nombre de coups)
 - Fonderie, 4, 6, 8 : griffes, tornades levées à coups d'ailes, masse de lave (pas en Facile), puis il plonge sous le lac et en jaillit.
 - Clocher, première partie, 4, 6, 8 : charge, griffes, puis il s'envole, passe devant la lune et tombe sur nous.
-- Clocher, seconde partie, 5, 8, 10 : marteau, masses de feu, boule enchaînée, puis son marteau boit tout le feu de la tour.
+- Clocher, seconde partie, 5, 6, 8 (31 déc., `2026-12-31-c1-ultime-tour-plus-court.md`) : marteau, masses de feu, boule enchaînée, puis son marteau boit tout le feu de la tour.
 - Contres, scènes de fin, PV et seuils inchangés.
 
 ## Règles
