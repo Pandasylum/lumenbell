@@ -703,8 +703,7 @@ LB.rageState={
 LB.healFor=(heal,startHp,hp)=>heal===true?startHp:heal?Math.min(startHp,hp+heal):hp;
 LB.combo={
   TAILLES:{easy:[[1],[1],[1]],normal:[[1,2],[2],[2]],hard:[[1,2],[2],[2]]},
-  SECONDE:{hard:[[1,2],[2],[2,2,2,3]]},
-  taille:(dk,rages,seconde)=>{const L=(seconde&&LB.combo.SECONDE[dk])||LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
+  taille:(dk,rages)=>{const L=LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
   tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
     let Q=[];
     for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
@@ -713,7 +712,7 @@ LB.combo={
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
     const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
     return L},
-  suite:(mem,ids,dk,rages,seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages,seconde):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
+  suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
 LB.phases=(()=>{
@@ -22794,7 +22793,7 @@ function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base=
   F.vue=(T,Z)=>{const k=S.p.contre;return k&&k.CT.cam&&T>k.tc?k.CT.cam(T-k.tc,Z):Z}}
 const resteD=B=>{const{plaies,la,us}=B;return{plaies,la:()=>la,usure:()=>us}};
 function choisitD(){const p=S.p,vus=p.vus,ids=D3S.tous.concat(LB.choixVharos()==='sacrifier'?[D3S.dragon]:[],S.dk==='hard'&&S.rageN>0?[D3S.cerne]:[]),bras=x=>D3S.bras.includes(x);
-  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN,true):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===D3S.cerne,va:(L,x)=>!(bras(x)&&L.some(bras))})}
+  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===D3S.cerne,va:(L,x)=>!(bras(x)&&L.some(bras))})}
 function bondD(F,T){const [dx,dy]=C7D.px2(F,T),loin=Math.abs(dx)>D3T.bond[2];F.dou=t=>{const u=borne((t-T)/D3T.bond[0]),k=1-doux(u);return[dx*k,dy*k-(loin?D3T.bond[1]*Math.sin(Math.PI*u):0)]}}
 function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();bondD(F,T);B.la=F.opt.la(T,F);B.us=F.opt.usure(T,F);
   if(!F.m.rate)for(const [n] of F.ct.plaie||[])if(!B.plaies.includes(n))B.plaies.push(n);

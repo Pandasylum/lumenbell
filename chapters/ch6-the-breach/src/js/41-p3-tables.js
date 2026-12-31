@@ -32,7 +32,7 @@ TABLES[3]={sons:P3S,restes:restesP3,parties:[
     sorts:{morsure:{poids:'moyen'},souffle:{poids:'lourd',seul:1},plaques:{poids:'lourd',tient:1,seul:1},reconnait:{poids:'moyen'}}},
   {id:'terre',bl:1,repos:'reposT',premier:'griffes',rages:[],
     sorts:{griffes:{poids:'vif'},tete:{poids:'moyen'},boit:{poids:'lourd',tient:1,seul:1}}},
-  {id:'monstre',seconde:1,repos:'reposM',premier:'griffesM',rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
+  {id:'monstre',repos:'reposM',premier:'griffesM',rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
     sorts:{griffesM:{poids:'moyen'},ailes:{poids:'moyen',tient:1},retenue:{poids:'moyen'},coeur:{poids:'lourd',tient:1,seul:1},lanterne:{poids:'lourd',seul:1},prise:{poids:'lourd',seul:1,dur:1,apres:1}}}]};
 /* ---------- ses scènes (27-p1-scenes.js) : l'arrivée de Nocthrys, le dragon qui s'écrase, il lui prend tout, tout tombe ----------
    Les musiques des passages et de la fin portent en tête le silence du contre qui se termine (tue). */

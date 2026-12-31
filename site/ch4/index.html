@@ -675,8 +675,7 @@ LB.rageState={
 LB.healFor=(heal,startHp,hp)=>heal===true?startHp:heal?Math.min(startHp,hp+heal):hp;
 LB.combo={
   TAILLES:{easy:[[1],[1],[1]],normal:[[1,2],[2],[2]],hard:[[1,2],[2],[2]]},
-  SECONDE:{hard:[[1,2],[2],[2,2,2,3]]},
-  taille:(dk,rages,seconde)=>{const L=(seconde&&LB.combo.SECONDE[dk])||LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
+  taille:(dk,rages)=>{const L=LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
   tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
     let Q=[];
     for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
@@ -685,7 +684,7 @@ LB.combo={
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
     const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
     return L},
-  suite:(mem,ids,dk,rages,seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages,seconde):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
+  suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
 LB.phases=(()=>{
@@ -6786,7 +6785,7 @@ function neufTir(der){return{L:[],sac:[],tours:0,der}}
 function tirage(Q,T,n,o){const tous=T.flat(),seul=new Set(tous).size<2;
   while(Q.L.length<=n){const av=Q.L.length?Q.L[Q.L.length-1].slice(-1)[0]:Q.der,ok=x=>seul||x!==av;
     if(S.dk==='easy'){while(!Q.sac.some(ok))Q.sac.push(...(Q.tours++?[tous]:T).flat());Q.L.push(Q.sac.splice(Q.sac.findIndex(ok),1))}
-    else Q.L.push(LB.combo.suite({der:av,sac:Q.sac},[...new Set(av?tous:T[0])],S.dk,S.rageN,o&&o.seconde,o))}
+    else Q.L.push(LB.combo.suite({der:av,sac:Q.sac},[...new Set(av?tous:T[0])],S.dk,S.rageN,null,o))}
   return Q.L[n]}
 const secoue=n=>{S.shake=Math.max(S.shake,n)};
 function meurt(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph,{bossHp:S.bossHp})}
@@ -10858,7 +10857,7 @@ function tour3(){const G=S.g3,P=PARTIES[G.part];if(G.part===1&&S.bossHp<=2&&leco
   const n=LB.rageState.check(S,seuils(),true);
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;colere3(2);return lance3(P.ult,3)}
   const r=n||S.rageNext;S.rageNext=0;if(r){colere3(r);return lance3(P.rages[r-1],r)}
-  const N=tirage(G.tire,P.sorts,G.n,{seconde:G.part===3}),L=N.map(k=>SORTS3[k]),o=L[L.length-1];let m=L.map(mots3).join(' ');   
+  const N=tirage(G.tire,P.sorts,G.n),L=N.map(k=>SORTS3[k]),o=L[L.length-1];let m=L.map(mots3).join(' ');   
   if((SOUV3[S.dk][G.part]||[]).includes(G.n)&&G.vuSouv!==G.part+'-'+G.n){G.vuSouv=G.part+'-'+G.n;m='souv '+m}
   if(S.dk==='hard'&&G.part>1&&GEST[m.split(' ').pop()]==='tap'&&(G.part===3||G.n%3===2))m+=' arrache';
   lance3(o,0,m,POIDS3[N[N.length-1]])}
