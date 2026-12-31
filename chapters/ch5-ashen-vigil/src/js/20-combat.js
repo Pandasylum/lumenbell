@@ -117,7 +117,7 @@ function combat5(D){
       /* le prochain sort se prépare pendant un temps calme, sa marche un peu à chaque image ; puis la scène de fin, pendant l'ultime */
       if(T.fin!=null&&!j.suiv){if(gt>(T.fait?T.coup+.9:T.arret.gt+.3))j.suiv=choisit()}
       else if(j.suiv&&j.suiv.p.pousse)j.suiv.p.pousse(TPS.avance);
-      else if(T.g==='ultime'&&!S.d.trial&&S.sortieDe!==T.p&&gt>T.t0+.5){S.sortieDe=T.p;S.sortie=PHASES[S.ph].sortie(T.p);finABlanc(S.sortie)}
+      else if(T.g==='ultime'&&!S.d.trial&&!S.sortie&&gt>T.t0+.05){S.sortieDe=T.p;S.sortie=PHASES[S.ph].sortie(T.p);finABlanc(S.sortie)}
       if(T.g==='ultime'&&S.sortie)LB.mem.use('toiles5')},   /* les toiles du dernier coup restent là jusqu'à lui */
     appuie(){const T=J().T;if(ouverte(T)||ouverte2(T)){perce(T);S.held=true;return}
       if(LB.tenir.tard(S.dome,tenus(),gt))return;const x=prochain(T),g=x&&x.k==='saut'?'dodge':'block';
