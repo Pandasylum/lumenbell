@@ -173,7 +173,7 @@ function mirrorLine(E){ctx.strokeStyle='rgba(205,250,245,.35)';ctx.lineWidth=1.5
    2. mirrorPersos, APRÈS : seconde photo ; la différence des deux photos (calques minuscules, opérations de fusion, aucune lecture de pixels) ne garde que ce que les personnages
       ont ajouté ; ce reste se reflète depuis leurs pieds, par-dessus la nappe (assombrit l'eau de a, puis y ajoute le personnage à a). */
 const PC={};function pc(n,w,h){let c=PC[n];if(!c)c=PC[n]=document.createElement('canvas');if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c.getContext('2d')}
-function mirrorBande(n,dy){const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,T=REF_T,bw=Math.round(LB.ailes.rw(c)*T.k*.5),bh=Math.round(h*.5*sc*T.k*.5),x=pc(n,bw,bh);   /* demi-définition : le reflet est déjà flou et strié */
+function mirrorBande(n,dy){const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,T=REF_T,bw=Math.round(LB.ailes.rw(c)*T.k*.5),bh=Math.round(h*.5*sc*T.k*.5),x=pc(n,bw,bh);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';   /* demi-définition : le reflet est déjà flou et strié */
   x.setTransform(1,0,0,-1,0,bh);x.globalCompositeOperation='copy';x.drawImage(c,0,Math.round(((GY+dy-h-VUE.y)*VUE.z+H/2)*sc),LB.ailes.rw(c),Math.round(h*VUE.z*sc),0,0,bw,bh);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';return x}
 function mirrorNappe(dy){const E=LB.ailes.E||0,c=ctx.canvas,sc=c.width/W,h=MIRROR.src;MIRROR.cv=c;MIRROR.arm=dy;
   ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
@@ -188,8 +188,8 @@ function mirrorPersos(dy){MIRROR.arm=0;const E=LB.ailes.E||0,T=REF_T,sa=mirrorBa
   am.globalCompositeOperation='copy';am.drawImage(sa.canvas,0,0);am.globalCompositeOperation='multiply';am.drawImage(k.canvas,0,0);   /* les personnages seuls, sur noir */
   g.fillStyle='rgb(30,77,89)';g.fillRect(0,0,bw,bh);g.globalCompositeOperation='multiply';g.drawImage(k.canvas,0,0);g.globalCompositeOperation='source-over';am.globalCompositeOperation='lighter';am.drawImage(g.canvas,0,0);am.globalCompositeOperation='source-over';   /* + le fond d'eau qui revient sous eux */
   g.globalCompositeOperation='copy';g.fillStyle='#fff';g.fillRect(0,0,bw,bh);g.globalCompositeOperation='difference';g.globalAlpha=Math.min(1,2*MIRROR.a);g.drawImage(k.canvas,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';   /* 1 - 2a·masque */
-  const tm=LB.motion.reduced()?0:rt,H2=MIRROR.src*.5,N=8,x0=Math.max(-E,HX-190+(S.heroDX||0)),x1=Math.min(W+E,voicePos(0).x+210),tw=W+2*E,sx=(x0+E)/tw*bw,sw=(x1-x0)/tw*bw,sl=(src,op,al)=>{ctx.globalCompositeOperation=op;ctx.globalAlpha=al;for(let i=0;i<N;i++){const u=i/N,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15*2)*a+Math.sin(tm*T.f*.6-i*.7*2)*a*.6;ctx.drawImage(src,sx,Math.floor(u*bh),sw,Math.ceil(bh/N),x0+dx,u*H2,x1-x0,H2/N+.5)}};
-  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,GY+dy);
+  const tm=LB.motion.reduced()?0:rt,H2=MIRROR.src*.5,N=8,x0=-E,x1=W+E,tw=W+2*E,sx=(x0+E)/tw*bw,sw=(x1-x0)/tw*bw,sl=(src,op,al)=>{ctx.globalCompositeOperation=op;ctx.globalAlpha=al;for(let i=0;i<N;i++){const u=i/N,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15*2)*a+Math.sin(tm*T.f*.6-i*.7*2)*a*.6;ctx.drawImage(src,sx,Math.floor(u*bh),sw,Math.ceil(bh/N),x0+dx,u*H2,x1-x0,H2/N+.5)}};
+  ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,GY+dy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   sl(g.canvas,'multiply',1);sl(am.canvas,'lighter',MIRROR.a*1.17>1?1:MIRROR.a);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   ctx.restore();ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,dy);voiceStretch();ctx.restore()}
 
