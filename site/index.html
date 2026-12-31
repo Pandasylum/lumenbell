@@ -6763,7 +6763,7 @@ const BRAISES={
       dia(x,y,sz*(e.vivid?1.25:1),e.col[0],a*tw*(e.vivid?.95:.8))}
     c.restore();c.globalAlpha=1;
     if(word>0){c.save();c.font=BR.fnt;c.textAlign='center';c.textBaseline='middle';c.letterSpacing=M.ls+'px';
-      const g=c.createLinearGradient(0,cyp-9,0,cyp+9);g.addColorStop(0,'#fffbe3');g.addColorStop(.55,'#ffe066');g.addColorStop(1,'#f4c542');c.globalAlpha=word;c.shadowColor=M.shadow;c.shadowBlur=M.blur;c.fillStyle=g;c.fillText(BR.label,cxp,cyp+1);c.restore()}},
+      const g=c.createLinearGradient(0,cyp-9,0,cyp+9);g.addColorStop(0,'#fffbe3');g.addColorStop(.55,LB.BRAND.lantern);g.addColorStop(1,'#f4c542');c.globalAlpha=word;c.shadowColor=M.shadow;c.shadowBlur=M.blur;c.fillStyle=g;c.fillText(BR.label,cxp,cyp+1);c.restore()}},
   drawPetit(c,t){const P=BRAISES_T.petit,K=BRAISES_T;if(t>P.dur+.05){BR=null;return}const P0=BR.p0,s=Math.max(P.min,geo.towers[BR.n-1].s);
     c.save();if(t<P.core){const k=1-t/P.core;glow(c,P0[0],P0[1],(P.flash[0]+(P.flash[1]-P.flash[0])*(1-k))*s/.6,K.flash.rgb,K.flash.a*k)}
     const col=u=>LB.matiere.R.feu[P.cols[Math.min(P.cols.length-1,Math.floor(u*P.cols.length))]],pos=(e,u)=>{const q=1-Math.pow(1-u,P.brake);return[P0[0]+Math.cos(e.a)*e.v*q,P0[1]+Math.sin(e.a)*e.v*q+e.fall*u*u]};
