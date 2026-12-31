@@ -191,7 +191,7 @@ const VFX_T={
   el:{1:'fire',2:'eau',3:'ronce'},                                      // élément par tour ; IV givre, V cendre, VI ombre sont ajoutés plus bas (elements)
   fire:{base:.6,grow:.4,growIn:8,out:1.6,                              // intensité d'un élément : au repos, gain si rien n'est touché, durée (s) ; retombée à la victoire (s). Flammes, fumée, eau : 09-hub-scene.js
     embers:{n:12,life:2.6,rise:70,spread:26},glow:75,glowSel:105,foot:60},
-  spark:{dur:1.1,first:3,every:5,count:3,lift:60,r:2.6,halo:22,tail:14,bell:.7},   // étincelle de la lanterne : point + halo ; count fois puis elle se tait (Veille : 3 min au calme) ; cloche douce à chaque arrivée
+  spark:{dur:1.1,first:3,every:5,count:4,lift:60,r:2.6,halo:22,tail:14,bell:.7},   // étincelle de la lanterne : point + halo ; count fois puis elle se tait (Veille : 3 min au calme) ; la dernière allume les braises de la tour jamais ouverte (09-hub-braises.js) ; cloche douce à chaque arrivée
   react:{dur:.5,duck:.45,swell:.35},
   card:{in:.22,out:.18},
   enter:{zoom:.9,fade:.4,spark:.7},
@@ -208,7 +208,7 @@ function vfxLantern(){const vp=geo.vp;/* « Porter » : la lumière part de la t
 /* point + halo, le signe du hub (point VII) */
 const vfxDot=(c,x,y,r,halo,rgb,a)=>LB.fx.point(c,glow,x,y,r,halo,rgb,a);
 function vfxSpark(c){const sp=vfx.spark;if(!sp)return;const K=VFX_T.spark,u=(T-sp.at)/sp.dur,t=geo.towers[sp.n-1];
-  if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet)bell(sp.n,0,K.bell);return}
+  if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet){bell(sp.n,0,K.bell);BRAISES.start(sp)}return}
   const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=FIN7.v?'226,236,255':rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
   LB.fx.etincelle(cx,glow,A,B,Cx,Cy,e,K,U,rgb,fade)}
 function vfxWire(c){for(const k0 in vfx.wire){const n=+k0,k=vfxWireK(n);if(k==null||k<=0)continue;
@@ -345,7 +345,7 @@ function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
 function vfxIdle(){if(RV.on||FIN7.v==='porter'||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||finOpen||!$('gate').hidden)return;
   const n=Object.keys(VFX_T.el).map(Number).find(n=>shown[n]==='play');if(!n)return;const K=VFX_T.spark;if(!vfx.idle)vfx.idle=T;{const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   if(vfx.next>=K.count)return;const due=vfx.idle+K.first+vfx.next*K.every;if(T>=due){vfx.next++;vfx.spark={n,at:T,dur:K.dur,quiet:false}}}
-function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
+function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);BRAISES.draw(cx);
   const E=vfx.enter;let a=RV.ombre();if(E)a=Math.max(a,vcl(((T-E.at)/S.leave-(1-VFX_T.enter.fade))/VFX_T.enter.fade));
   if(a>0){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=a;cx.fillStyle='#05060b';cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}}
 /* panneaux et carte qui glissent (LB.fx.glide, lot 3 VFX) : l'entrée de la carte reste celle du lot 1 */
@@ -674,7 +674,7 @@ LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(e.target.closest('#finMenu button,#mapBtn,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('hub').addEventListener('click',e=>{{const n=BRAISES.hit(e.clientX,e.clientY);if(n&&!card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset,button')){open(n);return}}if(e.target.closest('#finMenu button,#mapBtn,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>{if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)});
 $('hset').querySelector('.hsbox').addEventListener('lbpage',()=>{const b=$('hset').querySelector('.hsbox');$('hsTitle').textContent=LB.settingsPage.titre(b,LB._('Settings','Réglages'));setSync();

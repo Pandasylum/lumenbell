@@ -779,3 +779,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 30 déc. : au lancement du jeu sur PC et Android, le panda de Pandasylum se dessine en deux secondes avant le Hub. Un appui passe.
 - Le bouton « Commencer » du Hub paraît bien plus tôt, et la carte d'une tour (surtout la I) s'ouvre plus vite après l'appui ; le dessin ne change pas.
 - 30 déc. : en entrant dans une tour, le panda ne saccade plus, la soie pliée avec sa lanterne remplace le noir juste après le zoom, et la carte se déplie de 0,6 à 0,8 s plus tôt (1,6 s à 2x).
+- 30 déc. : sur le Hub, quand l'étincelle touche une tour jamais ouverte, des braises jaillissent : pour la tour I elles dessinent le bouton « Entrer », pour les autres une petite gerbe. L'étincelle tape 4 fois au lieu de 3.
