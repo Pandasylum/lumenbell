@@ -55,9 +55,15 @@ function branche(c,C,F,i,q,t){const [,,p,K]=B6[i],T=[C.wB,C.mid,C.fg][p],L=crois
   F.bois(c,L,p===2?18:14,T,{seed:300+i*7,rim:[.3,.45,.6][p],vei:[4,8,16][p],w:[1,1.2,1.6][p],fon:p&&ATT.has(i)?.1:0});
   if(SOL){const D=Math.max(.5,R0/16),rt=(sg,a,b,l)=>[[x0+sg*R0*.55,y0-R0*2.4*a,2],[x0+sg*R0*.8,y0-R0*1.1*a,R0*.5*b],[x0+sg*R0*(1+.5*l),y0-R0*.1,R0*.62*b],[x0+sg*R0*(1.35+.8*l),y0+R0*.3,R0*.42*b],[x0+sg*R0*(1.75+1.0*l),y0+R0*.5,R0*.28*b]];
     F.pi.racines(c,[rt(-1,1,1,1),rt(1,.9,.9,.8),rt(-.35,.7,.75,.35),rt(.55,.6,.6,.3)],T,i*13+5,{rim:[.3,.45,.6][p],w:1.3,nu:1});
-    /* la terre recouvre la coupe et le bout des racines : bord irrégulier, motte soulevée, herbe */
-    const m=F.mix(C.terre,C.fg[0],.25),m2=F.mix(C.terre,C.fg[1],.15);for(const [dx,dy,rx,ry,col] of [[-2.2,.55,1,.42,m],[-1.2,.15,1.2,.5,m2],[0,.3,1.3,.45,m],[1.2,.15,1.2,.5,m2],[2.2,.55,1,.42,m],[.2,.7,2.8,.34,m]]){c.fillStyle=col;c.beginPath();c.ellipse(x0+dx*R0*(1+.15*hz(i,dx*7)),y0+dy*R0*.5+R0*.2,rx*R0*.62,ry*R0*.55,.05*dx,0,TAU_);c.fill()}
-    if(p)for(const dx of[-1.9,-.9,.4,1.5,2.3])F.touffeHerbe(c,x0+dx*R0,y0+R0*.55,.4,i*7+dx*5,3)}
+    /* la terre recouvre la coupe et le bout des racines : profil bas et irrégulier qui remonte entre les racines et les laisse voir ailleurs, bords qui se perdent dans le sol, lumière du côté de la lune, ombre contre le bois */
+    const ter=F.mix(C.terre,C.fg[0],.3),cl=F.mix(C.terre,C.fg[2]||C.fg[1],.25),N=26,xa=x0-3.3*R0,xb=x0+3.3*R0,top=[],yy=u=>{const x=xa+(xb-xa)*u,m=1-Math.abs(u-.5)*2,g=hz(i,Math.floor(u*N)+3)-.5;return[x,y0+R0*(.5-.62*m*m)+R0*.2*g+R0*.18*Math.sin(u*17+i)]};
+    for(let k=0;k<=N;k++)top.push(yy(k/N));
+    const bot=[];for(let k=0;k<=N;k++){const u=k/N,m=1-Math.abs(u-.5)*2,t=top[k];top[k]=t;bot.push([t[0],t[1]+R0*(.06+.5*Math.sqrt(m))])}
+    c.save();c.beginPath();top.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));bot.slice().reverse().forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.clip();
+    c.globalAlpha=.94;c.fillStyle=ter;c.fillRect(xa,y0-R0,xb-xa,R0*2.4);c.fillStyle=cl;c.globalAlpha=.5;for(let k=0;k<7;k++){const u=.12+.76*hz(i,k+40),q=yy(u);c.beginPath();c.ellipse(q[0]+R0*.3,q[1]+R0*.2,R0*(.35+.5*hz(i,k+50)),R0*.14,0,0,TAU_);c.fill()}
+    c.globalAlpha=.55;c.fillStyle=C.omb;c.beginPath();c.ellipse(x0,y0+R0*.1,R0*1.5,R0*.28,0,0,TAU_);c.fill();c.restore();
+    c.save();c.strokeStyle=cl;c.globalAlpha=.4;c.lineWidth=Math.max(1,R0*.07);c.lineCap='round';c.beginPath();top.forEach(([x,y],k)=>{if(k>N*.4&&k<N*.9)c.lineTo(x,y);else c.moveTo(x,y)});c.stroke();c.restore();
+    if(p){for(const [dx,k] of[[-2.3,.5],[1.9,.6]])F.pi.mousse(c,x0+dx*R0,y0+R0*.35,R0*1.3,R0*.28,i*9+k*7,0);for(const [dx,z,n] of[[-1.6,.55,4],[-.2,.45,3],[1.3,.6,5],[2.4,.4,3]])F.touffeHerbe(c,x0+dx*R0,y0+R0*.55,z,i*7+dx*5,n)}}
   /* un nœud de bois ou deux, dans le fil du tronc */if(p===2&&q>.9&&K[0][2]>40)for(const k of[1,3]){const a=L[k],b=L[k+1];if(!b)continue;const z=a[2]*.1,u=.3+.3*hz(i,k+9);c.save();c.translate(mel(a[0],b[0],u)+a[2]*(hz(k,i)-.5)*.3,mel(a[1],b[1],u));c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2);F.noeud(c,0,0,z,z*1.5,T);c.restore()}
   /* le bras qui retombe est pris dans la terre : motte, ombre, herbe */if(PIED.has(i)&&q>.98){const e=L[L.length-1],m=F.mix(C.terre,C.fg[0],.55);c.fillStyle=C.omb;c.beginPath();c.ellipse(e[0]-4,e[1]+3,20,4,0,0,TAU_);c.fill();c.fillStyle=m;c.beginPath();c.moveTo(e[0]-15,e[1]+3);c.quadraticCurveTo(e[0]-9,e[1]-4,e[0]-2,e[1]-5);c.quadraticCurveTo(e[0]+8,e[1]-5,e[0]+16,e[1]+3);c.quadraticCurveTo(e[0],e[1]+6,e[0]-15,e[1]+3);c.fill();F.touffeHerbe(c,e[0]-9,e[1]+4,.55,i*11,5);F.touffeHerbe(c,e[0]+10,e[1]+4,.45,i*13,4)}
   c.restore()}
