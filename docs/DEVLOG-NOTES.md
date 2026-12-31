@@ -787,3 +787,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 31 déc. : au lancement, le panda et le nom sont un film : fluide, avec son, le nom lisible jusqu'au bout.
 - Chapitre I : les sorts du Colosse ne bondissent plus sur vous juste avant l'impact, et ses ailes battent au départ des tornades.
 - Chapitre I : les tornades et les autres sorts du Colosse ne se jettent plus d'un coup sur vous.
+- Chapitre I : le dernier assaut du Clocher est plus court en Normal et en Difficile.

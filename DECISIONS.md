@@ -458,3 +458,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-31 budgets-recales : plafonds budget.js recalés sur main (ch1 2, ch2 3, ch5 2, ch5 3, ch6 2, ch6 3), ch5 2 à faire redescendre ; reprise de l'ultime du C5 phase II : échauffement joué une fois (docs/decisions/2026-12-31-budgets-recales.md)
 - 2026-12-31 signature-film : au lancement (PC, APK), la signature Pandasylum est un film, le Hub se prépare derrière (docs/decisions/2026-12-31-signature-film.md)
 - 2026-12-31 · C1 : les sorts ne bondissent plus sur le Veilleur avant l'impact, ailes avant les tornades · docs/decisions/2026-12-31-c1-feintes.md
+- 2026-12-31 — C1, ultime du Clocher plus court : 6 coups en Normal, 8 en Difficile (`docs/decisions/2026-12-31-c1-ultime-tour-plus-court.md`).
