@@ -57,7 +57,7 @@ function drawCounter(){
    frieze above the feet, per internal phase. */
 const CUE_Y={1:208,2:208,3:214};
 /* displayed phases II (Elder, internal 1) and III (Lighthouse, internal 3): the Watcher and the boss stand mid-floor (A18: AV = 32 px lower than the floor's back edge); the scenery stays put, everything else of the frame (shadows, spells, impacts, counters, cues) follows */
-const ACT_DY={1:32,get 2(){return S.cine?0:ACT_P1},3:32},ACT_P1=16;   /* phase I (la Voix) : le Veilleur et la Voix descendent de ACT_P1 px, le décor et l'eau restent ; 0 pendant les cinématiques (calées sur l'ancien sol) */
+const ACT_DY={1:32,get 2(){return Math.round(ACT_P1*(S.dyK||0)*10)/10},3:32},ACT_P1=16,ACT_DYT={t:0,d:.45};   /* phase I (la Voix) : le Veilleur et la Voix descendent de ACT_P1 px, le décor et l'eau restent ; 0 pendant les cinématiques (calées sur l'ancien sol) */
 function drawHelp(){
   if(!LB.help.on()||S.mode!=='play')return;
   const m=[],A=PT().act;
@@ -71,6 +71,7 @@ function drawHelp(){
 }
 
 function draw(){
+  {const d=Math.min(.1,Math.max(0,rt-ACT_DYT.t));ACT_DYT.t=rt;const k=S.dyK||0,but=S.cine?0:1;S.dyK=but>k?Math.min(1,k+d/ACT_DYT.d):Math.max(0,k-d/ACT_DYT.d)}   // la descente (phase I) se fait en douceur au sortir de l'entrée et au début de la mort : ces scènes sont calées sur l'ancien sol
   VUE.x=W/2;VUE.y=H/2;VUE.z=1;
   ctx.setTransform(SC,0,0,SC,0,0);DYN.pas();
   const F_=RIP.avant();

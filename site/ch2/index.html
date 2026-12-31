@@ -7070,15 +7070,15 @@ function mirrorNappe(dy){const E=LB.ailes.E||0,c=ctx.canvas,sc=c.width/W,h=MIRRO
   if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{refletOnde(c,sc,h,E)}catch(e){}ctx.restore()}
   mirrorVeil(E);ctx.restore();mirrorLine(E);mirrorBande('sd',dy)}
 function mirrorPersos(dy){const E=LB.ailes.E||0,T=REF_T,sa=mirrorBande('sa',dy),sd=PC.sd,bw=sa.canvas.width,bh=sa.canvas.height;if(!sd||sd.width!==bw||sd.height!==bh)return;
-  const m=pc('m',bw,bh),g=pc('g',bw,bh),am=pc('am',bw,bh),k=pc('k',bw,bh),cw=pc('cw',bw,bh),dbl=x=>{x.globalCompositeOperation='lighter';for(let i=0;i<8;i++)x.drawImage(x.canvas,0,0);x.globalCompositeOperation='source-over'};
-  m.globalCompositeOperation='copy';m.drawImage(sa.canvas,0,0);m.globalCompositeOperation='difference';m.drawImage(sd,0,0);m.globalCompositeOperation='source-over';dbl(m);   
-  k.fillStyle='rgb(128,128,128)';k.fillRect(0,0,bw,bh);k.globalCompositeOperation='luminosity';k.drawImage(m.canvas,0,0);k.globalCompositeOperation='source-over';dbl(k);   
+  const m=pc('m',bw,bh),g=pc('g',bw,bh),am=pc('am',bw,bh),k=pc('k',bw,bh),cw=pc('cw',bw,bh),dbl=(x,n)=>{x.globalCompositeOperation='lighter';for(let i=0;i<n;i++)x.drawImage(x.canvas,0,0);x.globalCompositeOperation='source-over'};
+  m.globalCompositeOperation='copy';m.drawImage(sa.canvas,0,0);m.globalCompositeOperation='difference';m.drawImage(sd,0,0);m.globalCompositeOperation='source-over';dbl(m,1);   
+  k.fillStyle='rgb(128,128,128)';k.fillRect(0,0,bw,bh);k.globalCompositeOperation='luminosity';k.drawImage(m.canvas,0,0);k.globalCompositeOperation='source-over';dbl(k,2);   
   am.globalCompositeOperation='copy';am.drawImage(sa.canvas,0,0);am.globalCompositeOperation='multiply';am.drawImage(k.canvas,0,0);am.globalCompositeOperation='source-over';   
   g.fillStyle='#fff';g.fillRect(0,0,bw,bh);g.globalCompositeOperation='difference';g.globalAlpha=Math.min(1,2*MIRROR.a);g.drawImage(k.canvas,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';   
   cw.globalCompositeOperation='copy';cw.fillStyle='rgb(24,66,76)';cw.fillRect(0,0,bw,bh);cw.globalCompositeOperation='multiply';cw.drawImage(k.canvas,0,0);cw.globalCompositeOperation='source-over';   
   const tm=LB.motion.reduced()?0:rt,H2=MIRROR.src*.5,sl=(src,op,al)=>{ctx.globalCompositeOperation=op;ctx.globalAlpha=al;for(let i=0;i<T.n;i++){const u=i/T.n,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15)*a+Math.sin(tm*T.f*.6-i*.7)*a*.6;ctx.drawImage(src,0,Math.floor(u*bh),bw,Math.ceil(bh/T.n),VUE.x-(W/2+E)/VUE.z+dx-3,u*H2,(W+2*E)/VUE.z+6,H2/T.n+.5)}};
   ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,GY+dy);
-  sl(g.canvas,'multiply',1);sl(cw.canvas,'lighter',2*(1-MIRROR.a)-.84+.42>0?1-2*MIRROR.a+.42-.42:.5);sl(am.canvas,'lighter',MIRROR.a);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  sl(g.canvas,'multiply',1);sl(cw.canvas,'lighter',.49);sl(am.canvas,'lighter',MIRROR.a);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   ctx.restore();ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();ctx.translate(0,dy);voiceStretch();ctx.restore()}
 
 function bg3(){P3DA.decor()}
@@ -12179,7 +12179,7 @@ function drawCounter(){
 }
 
 const CUE_Y={1:208,2:208,3:214};
-const ACT_DY={1:32,get 2(){return S.cine?0:ACT_P1},3:32},ACT_P1=16;   
+const ACT_DY={1:32,get 2(){return Math.round(ACT_P1*(S.dyK||0)*10)/10},3:32},ACT_P1=16,ACT_DYT={t:0,d:.45};   
 function drawHelp(){
   if(!LB.help.on()||S.mode!=='play')return;
   const m=[],A=PT().act;
@@ -12193,6 +12193,7 @@ function drawHelp(){
 }
 
 function draw(){
+  {const d=Math.min(.1,Math.max(0,rt-ACT_DYT.t));ACT_DYT.t=rt;const k=S.dyK||0,but=S.cine?0:1;S.dyK=but>k?Math.min(1,k+d/ACT_DYT.d):Math.max(0,k-d/ACT_DYT.d)}   // la descente (phase I) se fait en douceur au sortir de l'entrée et au début de la mort : ces scènes sont calées sur l'ancien sol
   VUE.x=W/2;VUE.y=H/2;VUE.z=1;
   ctx.setTransform(SC,0,0,SC,0,0);DYN.pas();
   const F_=RIP.avant();
