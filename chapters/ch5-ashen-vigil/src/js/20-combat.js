@@ -15,11 +15,12 @@ const PHASES={},NIVEAU={easy:'facile',normal:'normal',hard:'difficile'};
 const VIT=.26,VITK=3.8;   /* l'ouverture attend l'appui : part de l'élan que le dessin s'autorise, et sa vitesse */
 LB.parfait.init({son:(k,v,r)=>son(k,v,r),stop:d=>LB.impact.stop(d),choc:k=>tremble(CHOC.parfait*k),cible:()=>S.cible||[GX,HY-110],fixe:()=>LB.motion.reduced()});
 const FORTS=LB.fx.temps([[201,206,211],[240,243,248],255]);   /* temps forts : la caméra se resserre, teinte du chapitre */
-/* le dernier coup taille d'un seul trait tout ce qu'il casse : ces instants de la scène de fin sont dessinés à blanc pendant l'ultime, un à la fois, espacés (docs/decisions/2026-12-30-premier-lancement.md).
+/* le dernier coup taille d'un seul trait tout ce qu'il casse : ces instants de la scène de fin sont dessinés à blanc pendant l'ultime, une pièce cuite par image (PIECE5, docs/decisions/2026-12-30-premier-lancement.md).
    apres : s après le début de la scène ; bord : s autour de la fin du coup, quand la suite prend sa place */
-const BLANC5={apres:[.04,.12,.3,.45,.7,1],bord:[-.1,.05,.6],pause:9};
-function finABlanc(F){const d=F.dec||0,a=F.E&&F.E.av,vue=t=>function*(){for(let i=0;i<BLANC5.pause;i++)yield 'attend';if(S.sortie!==F||S.mode!=='play')return;const s=S;S=Object.assign({},s,{mode:'ko',film:F,t0:gt+d-t});try{LB.prep.sans(cx,()=>peint(cx))}finally{S=s}};
-  LB.prep.lance(LB.mem.screen(),[...BLANC5.apres.map(t=>d+t),...a?BLANC5.bord.map(t=>a.fin+t):[]].map(vue),1)}
+const BLANC5={apres:[.04,.12,.3,.45,.7,1],bord:[-.1,.05,.6],ms:-1};   /* ms sous zéro : LB.prep.point arrête à la deuxième pièce, une seule par image quelle que soit la machine, temps simulé compris */
+/* la tâche s'arrête en plein dessin et sera rejouée : tout ce qu'un film pose en passant est remis, le combat se dessine entre deux */
+function finABlanc(F){const d=F.dec||0,a=F.E&&F.E.av,vue=t=>()=>{if(S.sortie!==F||S.mode!=='play')return;const s=S;S=Object.assign({},s,{mode:'ko',film:F,t0:gt+d-t});try{PIECE5.une(()=>LB.prep.sans(cx,()=>peint(cx)))}finally{S=s;CJ=ARGCJ=null;LITCJ=DANS=SANSCH=FILM5=0;POUS.y=70;POUS.l=310;POUS.ici=1}};
+  LB.prep.lance(LB.mem.screen(),[...BLANC5.apres.map(t=>d+t),...a?BLANC5.bord.map(t=>a.fin+t):[]].map(vue),BLANC5.ms)}
 /* fin d'une phase, gagnée ou perdue. La scène de fin (sortie) a été préparée avec l'ultime */
 function gagne(){const T=S.jeu.T;S.mode='ko';S.t0=gt;S.film=S.d.trial?null:S.sortie||PHASES[S.ph].sortie(T&&T.p);if(S.film)S.film.i=0;LB.scene.joue('p'+S.ph+'out',cartePhase,S.d.trial);LB.feats.won(CHAPTER.n,S.ph,{hp:S.hp,final:S.ph===3})}
 function perd(){S.mode='dead';S.t0=gt;LB.feats.lost(CHAPTER.n,S.ph,{bossHp:S.bossHp})}
