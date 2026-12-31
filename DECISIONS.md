@@ -451,3 +451,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-30 : signature Pandasylum courte au lancement (PC et APK, jamais web ni démos), une fois, passable → docs/decisions/2026-12-30-signature-pandasylum.md
 - 2026-12-30 attentes-hub-carte : Hub cuit pièce par pièce, C1 carte avant le pont, panda dans un worker, soie posée après le zoom, broderie de la carte préparée au Hub et gardée sur l'appareil (docs/decisions/2026-12-30-attentes-hub-carte.md)
 - 2026-12-30 hub-braises-tour-i : la tour I jamais ouverte s'annonce par des braises qui dessinent « Entrer » à chaque étincelle (4 au lieu de 3) ; petites gerbes pour les tours II à VII jamais ouvertes (docs/decisions/2026-12-30-hub-braises-tour-i.md)
+- 2026-12-31 : C3, arche et pieds de la forêt plantés au sol, sans mouvement propre (docs/decisions/2026-12-31-arche-c3.md)
+- 2026-12-31 combos-difficile : le Difficile n'enchaîne plus trois sorts, même taille de combo qu'en Normal, dans tous les chapitres (docs/decisions/2026-12-31-combos-difficile.md)

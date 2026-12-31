@@ -14,7 +14,7 @@ function ouvreD(F){const p=S.p;F.m={rate:1,d:'N'};F.ct={h:0};F.suite=p.L;F.base=
 /* la salle et elle, telles que le dernier enchaînement les a laissées */
 const resteD=B=>{const{plaies,la,us}=B;return{plaies,la:()=>la,usure:()=>us}};
 function choisitD(){const p=S.p,vus=p.vus,ids=D3S.tous.concat(LB.choixVharos()==='sacrifier'?[D3S.dragon]:[],S.dk==='hard'&&S.rageN>0?[D3S.cerne]:[]),bras=x=>D3S.bras.includes(x);
-  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN,true):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===D3S.cerne,va:(L,x)=>!(bras(x)&&L.some(bras))})}
+  return p.vus=LB.combo.tire(ids,vus.length?LB.combo.taille(S.dk,S.rageN):1,{der:vus[vus.length-1],sac:p.tas||(p.tas=[]),fin:x=>x===D3S.cerne,va:(L,x)=>!(bras(x)&&L.some(bras))})}
 /* un raté, ou notre chute, l'a laissé devant : il revient d'un bond derrière nous */
 function bondD(F,T){const [dx,dy]=C7D.px2(F,T),loin=Math.abs(dx)>D3T.bond[2];F.dou=t=>{const u=borne((t-T)/D3T.bond[0]),k=1-doux(u);return[dx*k,dy*k-(loin?D3T.bond[1]*Math.sin(Math.PI*u):0)]}}
 function noueD(L){const p=S.p,F=p.F,B=F.base,G=p.rg&&C7D.RAGES[p.rg],T=heureP();bondD(F,T);B.la=F.opt.la(T,F);B.us=F.opt.usure(T,F);

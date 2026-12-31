@@ -675,8 +675,7 @@ LB.rageState={
 LB.healFor=(heal,startHp,hp)=>heal===true?startHp:heal?Math.min(startHp,hp+heal):hp;
 LB.combo={
   TAILLES:{easy:[[1],[1],[1]],normal:[[1,2],[2],[2]],hard:[[1,2],[2],[2]]},
-  SECONDE:{hard:[[1,2],[2],[2,2,2,3]]},
-  taille:(dk,rages,seconde)=>{const L=(seconde&&LB.combo.SECONDE[dk])||LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
+  taille:(dk,rages)=>{const L=LB.combo.TAILLES[dk],C=L[Math.min(rages,L.length-1)];return C[Math.random()*C.length|0]},
   tire:(ids,n,o)=>{o=o||{};const sac=o.sac;if(sac&&!ids.some(id=>sac.includes(id)))sac.push(...ids);
     let Q=[];
     for(let k=n;k>0&&!Q.length;k--)for(const jamais of[true,false]){const suite=L=>{if(L.length===k){Q.push(L);return}
@@ -685,7 +684,7 @@ LB.combo={
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
     const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
     return L},
-  suite:(mem,ids,dk,rages,seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages,seconde):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
+  suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
 LB.phases=(()=>{
@@ -10702,8 +10701,8 @@ const tire=L=>L[Math.floor(Math.random()*L.length)];
 function combo(){const F=S.f,T=F.T,ap=S.rageN>0?1:0,mem=S.tir;if(!F.n&&T.premier){F.n++;return[mem.der=T.premier]}F.n++;
   const ids=Object.keys(T.sorts).filter(k=>{const s=T.sorts[k];return(!s.dur||S.dk==='hard')&&(!s.apres||ap)}),tient=k=>T.sorts[k].tient,
     o={fin:k=>T.sorts[k].seul,va:(L,k)=>!(tient(k)&&L.some(tient))};   
-  if(!(T.dernier&&LB.rageState.isFinal(S,true)))return LB.combo.suite(mem,ids,S.dk,S.rageN,T.seconde,o);
-  const d=T.dernier,n=mem.der?LB.combo.taille(S.dk,S.rageN,T.seconde):1,avant=ids.filter(k=>k!==d&&!T.sorts[k].seul&&!(tient(d)&&tient(k)));
+  if(!(T.dernier&&LB.rageState.isFinal(S,true)))return LB.combo.suite(mem,ids,S.dk,S.rageN,null,o);
+  const d=T.dernier,n=mem.der?LB.combo.taille(S.dk,S.rageN):1,avant=ids.filter(k=>k!==d&&!T.sorts[k].seul&&!(tient(d)&&tient(k)));
   const L=(n>1?LB.combo.tire(avant,n-1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o)):[]).concat(d);mem.der=d;return L}
 function lance(id){const F=S.f;F.id=id;plan(id,F.grand?0:COMBAT.signe);for(const g of F.G)if(g.k==='tap'||g.k==='saut')F.vises++}
 const dernier=()=>!S.f.file.length;
@@ -10883,7 +10882,7 @@ const P2T={sons:P2S,facile:['rage1','rage2','pierres'],
     {id:'clos',sorts:{anneau:{poids:'vif'},traverse:{poids:'moyen',tient:1},couture:{poids:'lourd',tient:1,seul:1},rappel:{poids:'lourd',tient:1,dur:1,apres:1}},
       premier:'anneau',
       rages:[{id:'rage1',bl:1},{id:'rage1B',bl:1}],dernier:'couture'},
-    {id:'ouvert',seconde:1,bl:1,repos:'repos2',sorts:{pierres:{poids:'moyen'},bras:{poids:'vif'},oeil:{poids:'moyen'},rayon:{poids:'lourd',seul:1}},
+    {id:'ouvert',bl:1,repos:'repos2',sorts:{pierres:{poids:'moyen'},bras:{poids:'vif'},oeil:{poids:'moyen'},rayon:{poids:'lourd',seul:1}},
       premier:'pierres',
       rages:[{id:'rage2',bl:2},{id:'rage2B',bl:2}],fin:'ultime'}]};
 TABLES[2]=P2T;
@@ -10917,7 +10916,7 @@ TABLES[3]={sons:P3S,restes:restesP3,parties:[
     sorts:{morsure:{poids:'moyen'},souffle:{poids:'lourd',seul:1},plaques:{poids:'lourd',tient:1,seul:1},reconnait:{poids:'moyen'}}},
   {id:'terre',bl:1,repos:'reposT',premier:'griffes',rages:[],
     sorts:{griffes:{poids:'vif'},tete:{poids:'moyen'},boit:{poids:'lourd',tient:1,seul:1}}},
-  {id:'monstre',seconde:1,repos:'reposM',premier:'griffesM',rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
+  {id:'monstre',repos:'reposM',premier:'griffesM',rages:['rage2','rage3'],facile:['rage2','griffesM'],fin:'ultime',
     sorts:{griffesM:{poids:'moyen'},ailes:{poids:'moyen',tient:1},retenue:{poids:'moyen'},coeur:{poids:'lourd',tient:1,seul:1},lanterne:{poids:'lourd',seul:1},prise:{poids:'lourd',seul:1,dur:1,apres:1}}}]};
 SC[3]={
   entree:{n:11,d:10,nomD:[-312,-34],dit:[[5.8,9.4]],sons:[['ailes',1.2,.9],['gronde',4.4,1.15]]},

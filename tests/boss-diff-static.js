@@ -34,11 +34,11 @@ module.exports=function(html,chap){
  for(const m of own.matchAll(/\bqRage\(\s*[^,)]*\b(?:1\.6|0?\.8)\b|\?\s*0?\.8\s*:\s*1\.6\b/g))E('duree de rugissement recodee (LB.BOSS_RULES.rageDur / rageDur2): '+m[0]);
  for(const m of own.matchAll(/\b(?:bhp|bossHp)\s*(?:<=\s*1|===?\s*1|<\s*2)\b/g))E('dernier assaut recode (LB.BOSS_RULES.finalHp): '+m[0]);
  for(const m of own.matchAll(/Math\.min\([^;\n()]*\.heal\b|\bheal\s*===\s*true/g))E('plafonnement du soin recode (LB.healFor): '+m[0]);
- /* les combos (LB.combo, docs/decisions/2026-12-28-combos-communs.md) : jamais trois sorts, sauf en Difficile à la partie 2 d'un boss en deux parties, après sa rage 2 ; après une rage, toujours deux */
+ /* les combos (LB.combo, docs/decisions/2026-12-28-combos-communs.md) : jamais trois sorts, en Normal comme en Difficile (docs/decisions/2026-12-31-combos-difficile.md) ; après une rage, toujours deux */
  try{new Function('LB',fs.readFileSync(path.resolve(__dirname,'../shared/js/18-tirage.js'),'utf8'))(LB)}catch(e){E('LB.combo illisible: '+e.message);return errs}
  const C=LB.combo;
- for(const dk of['easy','normal','hard'])for(const seconde of[false,true])for(let r=0;r<3;r++){const vu=new Set();for(let i=0;i<400;i++)vu.add(C.taille(dk,r,seconde));
-  const veut=dk==='easy'?'1':!r?'1,2':dk==='hard'&&seconde&&r===2?'2,3':'2';if([...vu].sort().join()!==veut)E('LB.combo : '+dk+', rage '+r+(seconde?', partie 2':'')+' tire '+[...vu].sort().join()+' au lieu de '+veut)}
+ for(const dk of['easy','normal','hard'])for(let r=0;r<3;r++){const vu=new Set();for(let i=0;i<400;i++)vu.add(C.taille(dk,r));
+  const veut=dk==='easy'?'1':!r?'1,2':'2';if([...vu].sort().join()!==veut)E('LB.combo : '+dk+', rage '+r+''+' tire '+[...vu].sort().join()+' au lieu de '+veut)}
  for(let i=0,der,sac=[];i<600;i++){const n=1+i%2,L=C.tire(['a','b','c','d'],n,{der,sac,fin:x=>x>'b'});
   if(L.length!==n||new Set(L).size!==n||L.slice(0,-1).some(x=>x>'b')||L[0]===der){E('LB.combo.tire : suite inattendue '+L+' après '+der);break}der=L[L.length-1]}
  return errs};
