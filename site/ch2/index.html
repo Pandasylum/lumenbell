@@ -12193,7 +12193,7 @@ function drawHelp(){
 }
 
 function draw(){
-  {const d=Math.min(.1,Math.max(0,rt-ACT_DYT.t));ACT_DYT.t=rt;const k=S.dyK||0,but=S.cine&&S.phase===2&&S.cine.k==='in'?0:1;S.dyK=but>k?Math.min(1,k+d/ACT_DYT.d):Math.max(0,k-d/ACT_DYT.d)}   // la descente (phase I) se fait en douceur au sortir de l'entrée (calée sur l'ancien sol) ; la mort et les contres restent en bas
+  {const d=Math.min(.1,Math.max(0,rt-ACT_DYT.t));ACT_DYT.t=rt;const k=S.dyK||0,but=1;S.dyK=but>k?Math.min(1,k+d/ACT_DYT.d):Math.max(0,k-d/ACT_DYT.d)}   // la descente (phase I) se fait en douceur au sortir de l'entrée (calée sur l'ancien sol) ; la mort et les contres restent en bas
   VUE.x=W/2;VUE.y=H/2;VUE.z=1;
   ctx.setTransform(SC,0,0,SC,0,0);DYN.pas();
   const F_=RIP.avant();
