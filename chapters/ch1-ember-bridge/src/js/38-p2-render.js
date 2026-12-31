@@ -265,7 +265,7 @@ function drawHits2(){
       if(!reduce)COLFX.eclats(ctx,x+14,gy+4,(Q.time*2.2)%.5,6,['#ff9a35','#ffe08a'],150,60,gy+8,420);
     }else if(h.k==='rock'){
       if(d<-.45||d>.5)continue;
-      const rt=partRate(Q,h,QRATE),e0=lerp2([QH[0]+30,QH[1]+20],[QH[0]+10,QH[1]-6],rt),rl=QR.rel&&QR.rel[a.hits.indexOf(h)%2?'B':'A'];
+      const rt=0,e0=lerp2([QH[0]+30,QH[1]+20],[QH[0]+10,QH[1]-6],rt),rl=QR.rel&&QR.rel[a.hits.indexOf(h)%2?'B':'A'];
       if(d<0){
         const u=(d+.45)/.45,s0=rl?[rl[0],rl[1]]:[Q.bx-120,Q.by-90];
         {const T=[];for(let i=1;i<=5;i++){const uu=Math.max(0,u-i*.06),q=lerp2(s0,e0,uu);q[1]-=60*Math.sin(Math.PI*uu);T.push(q)}qrockTrail(T,22)}
