@@ -785,3 +785,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 31 déc. : au C5, phase II, quand tu rates l'ultime et qu'il reprend, plus rien de lourd ne tombe sur ton premier appui ; l'image un peu lourde du début de l'ultime reste, une fois par combat.
 - 31 déc. : au C5, phase II, plus d'accroc une fois ton premier appui passé pendant l'ultime ; un petit reste juste avant, une fois par combat.
 - 31 déc. : au lancement, le panda et le nom sont un film : fluide, avec son, le nom lisible jusqu'au bout.
+- Chapitre I : les sorts du Colosse ne bondissent plus sur vous juste avant l'impact, et ses ailes battent au départ des tornades.
