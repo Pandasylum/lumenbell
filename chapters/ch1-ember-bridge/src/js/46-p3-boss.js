@@ -33,7 +33,17 @@ const col3W=p=>{const f=COL3.f;return f.flip?[2*f.bx-(f.x0+p[0]*C3),f.y0+p[1]*C3
 /* ---- coup raté : rien n'arrête le sort à la garde (PX+118 environ), l'image va jusqu'au Veilleur au moment exact où la blessure compte. Image seule : temps et fenêtres inchangés. ----
    monte : fin de l'élan (s) ; tenu, fuit : le corps reste sur lui, puis revient ; x : où tombe l'impact ; corps, bras : allonge du Colosse (px, unités de pose) ; queue : allonge de la queue (px) */
 const RATE3={monte:.09,tenu:.14,fuit:.2,x:PX+30,corps:{gs:-66,stab:-66,claw:-54,ram:-46},bras:-16,queue:78};
-const rate3=h=>h.ok===false||(h.ok==null&&R.pl.s!=='act')?k3ez((R.atk.t-h.at+RATE3.monte)/RATE3.monte):0;
+/* part (0 à 1) du chemin « raté » (phases II et III). Avant l'impact, seulement si plus aucun appui ne peut arrêter le coup (le Veilleur récupère ou est touché) : tant qu'un appui compte, le sort garde sa course, sans bond ni retour.
+   Sinon le sort arrive à la garde puis glisse jusqu'à lui après le coup (R.time avance encore quand il tombe). Image seule. */
+function partRate(S,h,monte){
+  if(h.ok===true)return 0;
+  /* à l'horloge du sort, figée avec le reste pendant l'arrêt du choc ; le coup mortel fige le sort : là seulement, à l'horloge du combat */
+  if(h.ok===false){if(h.perdu)return 1;if(S.mode!=='lost')return k3ez((S.atk.t-h.at)/monte);if(h.tr==null)h.tr=S.time;return k3ez((S.time-h.tr)/monte)}
+  const p=S.pl,reste=h.at-S.atk.t;
+  if(reste<monte&&(p.s==='recover'||p.s==='hurt')&&p.rd-p.t>reste&&!(p.rk==='act'&&p.t+reste<LB.hero.dur(p.g).grace))h.perdu=true;
+  return h.perdu?k3ez((monte-reste)/monte):0;
+}
+const rate3=h=>partRate(R,h,RATE3.monte);
 const garde3=(h,x)=>k3l(x,RATE3.x,rate3(h));
 const allonge3=h=>rate3(h)*(1-k3ez((R.atk.t-h.at-RATE3.tenu)/RATE3.fuit));
 function col3Rate(a,o){let d=0,b=0;a.hits.forEach(h=>{const m=RATE3.corps[h.k];if(!m)return;const k=allonge3(h);d=Math.min(d,m*k);if(h.k==='gs'||h.k==='stab')b=Math.max(b,k)});
@@ -89,7 +99,7 @@ function col3Waves(a){
 function col3WaveFlap(a){
   const W=a.hits.filter(h=>h.k==='wave');if(!W.length)return null;
   const t=a.t,first=W[0].at,last=W[W.length-1].at;let w=0;
-  W.forEach(h=>{const v=k3val(t-h.at,[[-.78,0],[-.55,-1],[-.34,1.1],[-.12,0]]);if(Math.abs(v)>Math.abs(w))w=v});
+  W.forEach(h=>{const v=k3val(t-h.at,[[-.91,0],[-.68,-1],[-.47,1.1],[-.25,0]]);if(Math.abs(v)>Math.abs(w))w=v});
   const act=k3bump(t,first-.95,last+.15,.25);
   return {wa:w*.3,ws:1+.4*act,lean:.16*Math.max(0,-w)-.2*Math.max(0,w),tete:-.1*act,jaw:10*act,drop:8*Math.max(0,w)};
 }
