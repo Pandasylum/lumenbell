@@ -392,7 +392,7 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   X.setTransform(k,0,0,k,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
   const cm=FILM&&FILM.pose?(FILM.pose(X),null):camOf(now);if(cm){const z=cm[0],cx=clp(cm[1],W/2/z,W-W/2/z),cy=clp(cm[2],H/2/z,H-H/2/z);X.translate(W/2,H/2);X.scale(z,z);X.translate(-cx,-cy)}
   const sq=Math.max(S.shake,GC3.secousse(now),CF3.secousse()),sh=sq>0&&LB.access.get('shake')?Math.sin(now*90)*sq*.3:0,gc=GC3.cadre(now)||CF3.cadre();
-  X.save();X.translate(sh,0);DY3.cam(X,now);if(gc){X.translate(480,270);X.scale(gc[0],gc[0]);X.translate(-gc[1],-gc[2])}if(FILM&&FILM.tout);else if(S.ph===1){fondFilm(()=>decor(X,W,H,now,{}),now);CTN.voile();if(ENT1.on())DV.snapG(X);else DV.libereG()}   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
+  X.save();X.translate(sh,0);DY3.cam(X,now);if(gc){X.translate(480,270);X.scale(gc[0],gc[0]);X.translate(-gc[1],-gc[2])}if(FILM&&FILM.tout);else if(S.ph===1){fondFilm(()=>decor(X,W,H,now,{}),now);CTN.voile();if(ENT1.on())DV.snapG(X);else DV.libereG()}else DV.libereG();   /* phases II et III : leur dessin pose le décor lui-même (un seul passage) */
   let ov={rg:0};
   if(FILM&&FILM.tout)FILM.tout(X,now);
   else if(S.ph===2){D2.draw(now);ov.rg=S.rgE}
