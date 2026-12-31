@@ -37,7 +37,8 @@ const RATE3={monte:.09,tenu:.14,fuit:.2,x:PX+30,corps:{gs:-66,stab:-66,claw:-54,
    Sinon le sort arrive à la garde puis glisse jusqu'à lui après le coup (R.time avance encore quand il tombe). Image seule. */
 function partRate(S,h,monte){
   if(h.ok===true)return 0;
-  if(h.ok===false){if(h.perdu)return 1;if(h.tr==null)h.tr=S.time;return k3ez((S.time-h.tr)/monte)}
+  /* à l'horloge du sort, figée avec le reste pendant l'arrêt du choc ; le coup mortel fige le sort : là seulement, à l'horloge du combat */
+  if(h.ok===false){if(h.perdu)return 1;if(S.mode!=='lost')return k3ez((S.atk.t-h.at)/monte);if(h.tr==null)h.tr=S.time;return k3ez((S.time-h.tr)/monte)}
   const p=S.pl,reste=h.at-S.atk.t;
   if(reste<monte&&(p.s==='recover'||p.s==='hurt')&&p.rd-p.t>reste&&!(p.rk==='act'&&p.t+reste<LB.hero.dur(p.g).grace))h.perdu=true;
   return h.perdu?k3ez((monte-reste)/monte):0;
