@@ -130,8 +130,9 @@ const eclat=(c,x,y,v,n,cols,V,sd,gy)=>{if(v<=0||v>1.1)return;const r=rn(sd);for(
 const bougieSol=(c,x,y,s,u,t)=>{if(u<0)return;const q=av(u/.6),h=Math.abs(Math.sin(clp(u/.5,0,1)*Math.PI))*7*s;c.save();c.translate(x-14*s*q,y-h);c.rotate(-1.5*q);c.fillStyle='#e9dcb6';c.fillRect(-2.4*s,-12*s,4.8*s,12*s);c.fillStyle='#b9a77f';c.fillRect(.6*s,-12*s,1.8*s,12*s);c.restore();for(let i=0;i<3;i++){const v=(u*.5+i/3)%1;c.globalAlpha=.35*(1-v)*(1-w(u,2,3));el(c,x-22*s+Math.sin(t*1.4+i)*3*v,y-4*s-v*20*s,(1+v*3)*s,(1+v*2)*s,'#c6cdb8')}c.globalAlpha=1};
 
 /* A · la forêt : on part du village et de ses trois bougies qui montent vers la tour ; un coup de vent, des feuilles, puis la tour entière */
+const HZ_V=418;   /* ligne d'horizon du décor : les villageois du premier plan marchent sur le sentier, taille selon la profondeur */
 intro[0]=(p,t,lt,st,c)=>{cam(c,[[0,1.75,640,352],[.9,1.72,632,350],[4.1,1.12,500,276],[6,1.03,484,270]],lt);
-  scene(c,t,{cov:.9*sm(p),back:(c,t)=>{for(let i=0;i<3;i++){const d=lt*15+i*2,x=742+i*40-d,s=.4;PERSO.vill(c,x,434+(i%2),s,t,{k:i,ph:foulee(d,s)+i*2,gris:.18,P:{lean:.1+.03*Math.sin(t*2+i),k:0,g:[-28,-56+Math.sin(t*3+i)*1.5]}})}}});
+  scene(c,t,{cov:.9*sm(p),avantDeb:(c,t)=>{for(let i=0;i<3;i++){const d=lt*15+i*2,x=742+i*40-d,y=438+(i%2)*2,s=.4*(y-HZ_V)/(434-HZ_V);PERSO.vill(c,x,y,s,t,{k:i,ph:foulee(d,s)+i*2,gris:.18,P:{lean:.1+.03*Math.sin(t*2+i),k:0,g:[-28,-56+Math.sin(t*3+i)*1.5]}})}}});
   vent(c,lt-1.6,3,26,31,150,470,430);c.restore();nuit(c,CT.a.nuit[0]+CT.a.nuit[1]*sm(p));vent(c,lt-2.2,2.6,9,33,300,540,820);DEC.front(c)};
 
 /* B · les offrandes : ils arrivent chargés, s'agenouillent l'un après l'autre, posent leur gerbe, puis lèvent leur bougie vers la tour */
