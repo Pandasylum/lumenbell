@@ -71,12 +71,12 @@ jobs:
             (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = d + '/' + e.name; if (e.isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p); } })(process.env.GITHUB_WORKSPACE + '/apk/www');
             for (const f of files) {
             let h = fs.readFileSync(f, 'utf8');
-            const m = h.match(/<script>([\s\S]*)<\/script>/);
+            const m = h.match(/<script(?: type="text\/plain" id="hubjs")?>([\s\S]*)<\/script>/);   // depart.html : le code du hub est mis de cote (#hubjs) derriere le bloc de signature
             if (!m) throw new Error('script introuvable');
             const r = await minify(m[1], { compress: { passes: 1 }, mangle: true, format: { comments: false } });
             if (!r.code) throw new Error('minification vide');
             new (require('vm').Script)(r.code); // verifie que le code minifie est valide
-            h = h.replace(m[0], () => '<script>' + r.code + '</script>');
+            h = h.replace(m[0], () => m[0].slice(0, m[0].indexOf('>') + 1) + r.code + '</script>');
             fs.writeFileSync(f, h);
             console.log('minifie', f, ':', m[1].length, '->', r.code.length);
             }

@@ -191,7 +191,7 @@ const VFX_T={
   el:{1:'fire',2:'eau',3:'ronce'},                                      // élément par tour ; IV givre, V cendre, VI ombre sont ajoutés plus bas (elements)
   fire:{base:.6,grow:.4,growIn:8,out:1.6,                              // intensité d'un élément : au repos, gain si rien n'est touché, durée (s) ; retombée à la victoire (s). Flammes, fumée, eau : 09-hub-scene.js
     embers:{n:12,life:2.6,rise:70,spread:26},glow:75,glowSel:105,foot:60},
-  spark:{dur:1.1,first:3,every:5,count:3,lift:60,r:2.6,halo:22,tail:14,bell:.7},   // étincelle de la lanterne : point + halo ; count fois puis elle se tait (Veille : 3 min au calme) ; cloche douce à chaque arrivée
+  spark:{dur:1.1,first:3,every:5,count:4,lift:60,r:2.6,halo:22,tail:14,bell:.7},   // étincelle de la lanterne : point + halo ; count fois puis elle se tait (Veille : 3 min au calme) ; la dernière allume les braises de la tour jamais ouverte (09-hub-braises.js) ; cloche douce à chaque arrivée
   react:{dur:.5,duck:.45,swell:.35},
   card:{in:.22,out:.18},
   enter:{zoom:.9,fade:.4,spark:.7},
@@ -208,7 +208,7 @@ function vfxLantern(){const vp=geo.vp;/* « Porter » : la lumière part de la t
 /* point + halo, le signe du hub (point VII) */
 const vfxDot=(c,x,y,r,halo,rgb,a)=>LB.fx.point(c,glow,x,y,r,halo,rgb,a);
 function vfxSpark(c){const sp=vfx.spark;if(!sp)return;const K=VFX_T.spark,u=(T-sp.at)/sp.dur,t=geo.towers[sp.n-1];
-  if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet)bell(sp.n,0,K.bell);return}
+  if(u>=1){vfx.spark=null;vfx.react[sp.n]=T;ringAt[sp.n]=T;if(!sp.quiet){bell(sp.n,0,K.bell);BRAISES.start(sp)}return}
   const A=vfxLantern(),B={x:t.x,y:t.y-BAIE(sp.n)*t.s},Cx=(A.x+B.x)/2,Cy=Math.min(A.y,B.y)-K.lift*geo.cen.u,e=vsm(u),rgb=FIN7.v?'226,236,255':rgbOf(LB.BRAND.lantern),U=geo.cen.u,fade=Math.min(1,u*8);
   LB.fx.etincelle(cx,glow,A,B,Cx,Cy,e,K,U,rgb,fade)}
 function vfxWire(c){for(const k0 in vfx.wire){const n=+k0,k=vfxWireK(n);if(k==null||k<=0)continue;
@@ -345,7 +345,7 @@ function vfxBase(){const E=vfx.enter;if(!E){cx.setTransform(1,0,0,1,0,0);return}
 function vfxIdle(){if(RV.on||FIN7.v==='porter'||rm()||vfx.spark||leaving||card||setOpen||tutoOpen||featOpen||finOpen||!$('gate').hidden)return;
   const n=Object.keys(VFX_T.el).map(Number).find(n=>shown[n]==='play');if(!n)return;const K=VFX_T.spark;if(!vfx.idle)vfx.idle=T;{const t=geo.towers[n-1];face=t.x<geo.vp.x?-1:1}
   if(vfx.next>=K.count)return;const due=vfx.idle+K.first+vfx.next*K.every;if(T>=due){vfx.next++;vfx.spark={n,at:T,dur:K.dur,quiet:false}}}
-function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);
+function vfxTop(){if(!geo)return;vfxIdle();vfxSpark(cx);BRAISES.draw(cx);
   const E=vfx.enter;let a=RV.ombre();if(E)a=Math.max(a,vcl(((T-E.at)/S.leave-(1-VFX_T.enter.fade))/VFX_T.enter.fade));
   if(a>0){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=a;cx.fillStyle='#05060b';cx.fillRect(0,0,cv.width,cv.height);cx.globalAlpha=1}}
 /* panneaux et carte qui glissent (LB.fx.glide, lot 3 VFX) : l'entrée de la carte reste celle du lot 1 */
@@ -359,7 +359,7 @@ function vfxEnter(n){if(rm())return;const now=performance.now()/1000;vfx.enter={
 
 /* boucle : la prochaine image est toujours demandée d'abord, et un dessin qui échoue (calque vide, exception) ne l'arrête jamais */
 let drawnAt=0,wdAt=0,sousVoile=0;   // dernier instant (performance.now) d'une image dessinée en entier
-function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{HB.draw()}catch(e){LB.journal.note(e)}}
+function frame(now){const dt=Math.min(.1,Math.max(0,now/1000-T));T=now/1000;try{RV.pas(dt)}catch(e){LB.journal.note(e)}if(now-wdAt>1000){wdAt=now;try{watchdog()}catch(e){LB.journal.note(e)}}if(stale){stale=false;geo=null;try{layout()}catch(e){LB.journal.note(e)}}if(!geo||ENTRAINE.ouvert()||carteVue&&!carteVue.part()||tutoOpen&&++sousVoile%HUB_T.voile)return;try{if(!$('gate').hidden&&!backN&&HB.prechauffe())return;if($('gate').hidden&&!amorce)amorcePose();HB.draw()}catch(e){LB.journal.note(e)}}
 /* ---------- figure : un bouton transparent par tour, posé sur son dessin (layout) ---------- */
 const tw={};let shown={},card=0,leaving=false,feast=0;
 function build(){const fig=$('fig'),core=$('core');
@@ -395,16 +395,33 @@ function open(n,quiet){if(RV.on)return;const s=shown[n],c=CH(n);if(!c||s==='clos
   hc.style.setProperty('--c',col);hc.style.setProperty('--cr',rgbOf(col));hc.style.setProperty('--lis',LB.CH_LIS[n]||col);   // carte : --lis du chapitre, nom à sa couleur
   $('hcName').textContent=c.title;
   hc.classList.toggle('soon',!!c.soon);$('hcSoon').hidden=!c.soon;$('hcSoon').textContent=LB._('Coming soon','À venir');
-  $('hcGo').hidden=!!c.soon;$('hcGo').disabled=false;hc.setAttribute('aria-label',LB.chapterName(n,c.title));hc.hidden=false;placeCard();if(!quiet)vfxCardIn(hc,n);
+  $('hcGo').hidden=!!c.soon;$('hcGo').disabled=false;hc.setAttribute('aria-label',LB.chapterName(n,c.title));hc.hidden=false;placeCard();if(!quiet)vfxCardIn(hc,n);if(!c.soon)poseApprete(n);
   if(!quiet)try{(c.soon?hc:$('hcGo')).focus({preventScroll:true})}catch(e){}}
-function close(focus){if(!card)return;const n=card;card=0;tw[n].classList.remove('sel');$('hcard').hidden=true;if(focus)try{tw[n].focus({preventScroll:true})}catch(e){}}
+function close(focus){poseAnnule();if(!card)return;const n=card;card=0;tw[n].classList.remove('sel');$('hcard').hidden=true;if(focus)try{tw[n].focus({preventScroll:true})}catch(e){}}
 /* Entrer : cloche et souffle, l'ambiance s'éteint, le chapitre s'ouvre après HUB_T.snd.leave s (une seule fois) */
 function enter(){const c=CH(card);if(!c||c.soon||leaving)return;
   leaving=true;$('hcGo').disabled=true;
   /* à chaque entrée (Kevin, 29 déc. : « On pourrait la garder à chaque fois »), la carte se dépliera dans la tour, qui se prépare derrière elle ; revu : tour déjà connue, chemin tracé, plus courte (LB.seuil, 27-seuil.js) ; la septième tour y est peinte sur les mesures prêtées par le Hub */
-  try{const K=LB.SEUIL_T.cle,v=!sansCarte()&&card<=LB.carte.MAX,s=v&&card===7?HB.carte7():null;if(s)s.img={width:s.img.width,height:s.img.height};if(v&&(card<7||s))sessionStorage.setItem(K,JSON.stringify({n:card,sept:s,revu:!carteAVoir(card)}));else sessionStorage.removeItem(K)}catch(e){}
+  try{const K=LB.SEUIL_T.cle,v=!sansCarte()&&card<=LB.carte.MAX,s=v&&card===7?HB.carte7():null;if(s)s.img={width:s.img.width,height:s.img.height};if(v&&(card<7||s))sessionStorage.setItem(K,JSON.stringify({n:card,sept:s,revu:!carteAVoir(card),pose:!!(poseData&&poseData.n===card)}));else sessionStorage.removeItem(K)}catch(e){}
   bell(card,0,S.enter);soon(()=>{if(!LB.audio.has('souffle'))return false;const ctx=LB.audio.ctx;if(ctx)LB.audio.play('souffle',{vol:S.breath.vol,when:ctx.currentTime+S.breath.delay});return true});
-  amb.stop();vfxEnter(card);setTimeout(()=>{location.href=c.path+'?from='+LB.HUB.from},S.leave*1000)}
+  amb.stop();poseDepose(card);vfxEnter(card);setTimeout(()=>{location.href=c.path+'?from='+LB.HUB.from},S.leave*1000)}
+/* ---------- la soie posée, pour la lecture de la page ----------
+   Le zoom et la cloche de l'appui sur « Entrer » ne changent pas. Pendant que la carte de la tour est à l'écran, la première image de la soie (le paquet plié, noué) est rendue à part (LB.carte, option pose) ;
+   à l'appui elle part en sessionStorage, et la page de la tour la montre dès son premier dessin, avant de lire son code (27-seuil.js ; bloc posé en tête de page par build/build_site.py), avec la lanterne qui bat
+   (animation du navigateur, vivante même quand la page travaille). Le bruit de soie reste au dépliage, dans la tour. Pas prête à l'appui (appui très rapide, peu de mémoire) : comme avant, la page s'ouvre sur le fond noir. */
+var POSE_T={fond:'#05060e'},POSE_CLE='lb-carte-pose',poseVue=null,poseN=0,poseData=null;
+function poseAnnule(){const v=poseVue;poseVue=null;poseData=null;poseN=0;if(v)try{v.sansGarde=true;v.ferme()}catch(e){}poseSauve()}
+function poseApprete(n){if(poseN===n&&(poseVue||poseData))return;poseAnnule();if(sansCarte()||n>LB.carte.MAX||LB.lowMem||carteVue)return;const sept=n===7?HB.carte7():null;if(n===7&&!sept)return;poseN=n;const lance=()=>{if(poseN!==n||poseVue)return;
+  try{poseVue=LB.carte.ouvre({n,sept,revu:!carteAVoir(n),arrivee:true,racine:'',tranche:5,garde:true,pose(cv){if(poseN!==n)return;const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.fillStyle=POSE_T.fond;g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);
+    const d=document.createElement('div'),L=LB.veilleuse(d),q=d.querySelectorAll('canvas');const lan={bas:q[0].toDataURL(),lit:q[1].toDataURL(),css:LB.veilleuse.css.textContent};L.rend();
+    poseData={n,img:c.toDataURL('image/webp',.9),lan}},onFerme(){poseVue=null}})}catch(e){LB.journal.note(e)}};
+  try{LB.carte.couches(n,LB.lang.cur).then(lance,lance)}catch(e){lance()}}
+/* à l'appui : la soie posée part pour la page de la tour ; sinon la préparation, qui pèserait sur le zoom, s'arrête */
+/* dès que « Commencer » est passé, la broderie de la tour qu'on va sans doute ouvrir (la dernière atteinte) se prépare par petits bouts, une tranche de 5 ms par image ; chaque couche finie est gardée sur l'appareil (08-carte.js, couches/sauve) et la page de la tour la reprend. Un appui avant la fin : ce qui est fait part, le reste se refait là-bas. */
+var amorce=false,poseTic=0;
+function amorcePose(){amorce=true;setTimeout(()=>{if(!card&&!leaving&&!carteVue){poseApprete(atteinte());poseSauve()}},900)}
+function poseSauve(){clearTimeout(poseTic);poseTic=setTimeout(()=>{if(leaving)return;try{LB.carte.sauve(1).then(n=>{if(n||poseVue)poseSauve()})}catch(e){}},600)}
+function poseDepose(n){if(poseData&&poseData.n===n){try{sessionStorage.setItem(POSE_CLE,JSON.stringify(poseData))}catch(e){}}poseAnnule()}
 /* carte d'entrée : à côté de la tour choisie (pointe vers elle) : en dessous, sinon au-dessus, sinon sur un côté ; dans l'écran ; jamais
    sur une tour ni sur le point central. Pour chaque place, la position la plus proche de la tour (la carte glisse, la pointe restant
    sur la carte) qui ne recouvre ni les zones des tours et du centre, ni (en priorité) les boutons et le titre. */
@@ -572,7 +589,7 @@ const dejaCommence=n=>lu('lb-ch'+n+'-intro')||(n===1&&(lu('eb-intro')||lu('lb-ch
 function carteAVoir(n){if(sansCarte()||n>LB.carte.MAX)return false;if(CARTE_ENTREE==='jeu'){for(let z=1;z<=LB.carte.MAX;z++)if(lu(CARTE_VUE(z)))return false;return n===1&&!dejaCommence(1)}
   return !lu(CARTE_VUE(n))&&!dejaCommence(n)}
 function carteSeptieme(){chime(7,0)}   /* la VII sort des nuages : sa cloche, la carte se rouvre au bouton ou à la première entrée */
-function carte(){if(carteVue||leaving)return;close(false);settings(false);tuto(false);feats(false);fins(false,true);montreCarte({n:atteinte()})}
+function carte(){if(carteVue||leaving)return;poseAnnule();close(false);settings(false);tuto(false);feats(false);fins(false,true);montreCarte({n:atteinte()})}
 function montreCarte(o){if(LB.feats&&LB.feats.carte)LB.feats.carte(o.n);try{history.pushState({carte:1},'')}catch(e){}
   carteVue=LB.carte.ouvre({...o,sept:o.n===7?HB.carte7():null,racine:'',onFerme(){carteVue=null;try{if(history.state&&history.state.carte)history.back()}catch(e){}try{$('mapBtn').focus({preventScroll:true})}catch(e){}}})}
 addEventListener('popstate',()=>{if(carteVue)carteVue.ferme()});
@@ -657,7 +674,7 @@ LB.charte.titre($('brand'),['Lumen','Bell']);if(!$('gateLang').hidden)LB.charte.
 $('ver').textContent='v'+LB.VERSION;$('ver').setAttribute('aria-label','Version '+LB.VERSION);
 $('hcGo').addEventListener('click',e=>{e.stopPropagation();enter()});
 $('hcard').addEventListener('click',e=>e.stopPropagation());
-$('hub').addEventListener('click',e=>{if(e.target.closest('#finMenu button,#mapBtn,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
+$('hub').addEventListener('click',e=>{{const n=BRAISES.hit(e.clientX,e.clientY);if(n&&!card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset,button')){open(n);return}}if(e.target.closest('#finMenu button,#mapBtn,#tutoBtn,#setBtn,#featBtn,.hsx,.hsopts button'))tick();if(card&&!e.target.closest('.tw,.hcard,.hfoot,.gear,.hset'))close(false)});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();tick();settings(!setOpen)});
 $('hsClose').addEventListener('click',()=>{if(!LB.settingsPage.retour($('hset').querySelector('.hsbox')))settings(false)});
 $('hset').querySelector('.hsbox').addEventListener('lbpage',()=>{const b=$('hset').querySelector('.hsbox');$('hsTitle').textContent=LB.settingsPage.titre(b,LB._('Settings','Réglages'));setSync();

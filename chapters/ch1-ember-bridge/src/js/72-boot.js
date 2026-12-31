@@ -1,5 +1,5 @@
 /* ---------- boot ---------- */
-buildStatic();
+if(!LB.seuil.tient())buildStatic();   /* depuis le Hub : le pont se cuit sous la carte (la scène du menu le demande), pas avant elle */
 newGame();
 hud();
 el.ov.hidden=true;

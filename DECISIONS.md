@@ -449,3 +449,5 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-30 : premier lancement fluide, chaque écran calme prépare l'étape suivante et rend la précédente ; films, entrées et fins prêts avant leur première image, contrôle premier-lancement.js → docs/decisions/2026-12-30-premier-lancement.md
 - 2026-12-30 : signature Pandasylum après les trois fins du C7, fin sonore B (le verrou), « Un jeu de Pandasylum » retiré sous « Fin » → docs/decisions/2026-12-30-signature-pandasylum.md
 - 2026-12-30 : signature Pandasylum courte au lancement (PC et APK, jamais web ni démos), une fois, passable → docs/decisions/2026-12-30-signature-pandasylum.md
+- 2026-12-30 attentes-hub-carte : Hub cuit pièce par pièce, C1 carte avant le pont, panda dans un worker, soie posée après le zoom, broderie de la carte préparée au Hub et gardée sur l'appareil (docs/decisions/2026-12-30-attentes-hub-carte.md)
+- 2026-12-30 hub-braises-tour-i : la tour I jamais ouverte s'annonce par des braises qui dessinent « Entrer » à chaque étincelle (4 au lieu de 3) ; petites gerbes pour les tours II à VII jamais ouvertes (docs/decisions/2026-12-30-hub-braises-tour-i.md)

@@ -290,10 +290,12 @@ const bouts=(a,b,xa,xb)=>{const x0=xa+(xb<xa?-1:1)*27*a.s,x1=xb+(x0<xb?-1:1)*27*
 function fils(c,pos,ds){if(FIN7.v)return;for(let i=0;i<6;i++){const j=(i+1)%6,a=geo.towers[i],b=geo.towers[j],on=shown[a.n]==='done'&&LB.CH_COL[a.n]&&!vfxHold(a.n);if(ds!==(Math.min(a.depth,b.depth)<.2))continue;const A=pos(i),Z=pos(j),[X0,Y0,X1,Y1]=bouts(a,b,A[0],Z[0]),mxx=(X0+X1)/2,my=(Y0+Y1)/2+16*geo.cen.u;
     const l7=Math.min(RV.L(a.n),RV.L(b.n));if(on&&l7<1){c.strokeStyle='rgba(214,224,250,.1)';c.lineWidth=1.1;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(mxx,my,X1,Y1);c.stroke()}if(on&&l7<=.01)continue;c.strokeStyle=on?css(LB.CH_COL[a.n],.75*l7):'rgba(214,224,250,.16)';c.lineWidth=on?1.7:1.1;c.beginPath();c.moveTo(X0,Y0);c.quadraticCurveTo(mxx,my,X1,Y1);c.stroke();
     if(on&&!rm()){for(let k=0;k<3;k++){const v=(T*.05+k/3)%1,q=1-v;c.fillStyle=css(mx(LB.CH_COL[a.n],'#fff8e0',.6),Math.sin(v*Math.PI)*.9*l7);c.beginPath();c.arc(q*q*X0+2*q*v*mxx+v*v*X1,q*q*Y0+2*q*v*my+v*v*Y1,1.9*geo.cen.u,0,TAU);c.fill()}}}}
-function build(){twr=twrN=null;ciel();mer();tours();rempart();sprites();if(TOURS>6)S7.sprites7();
+/* La scène se cuit pièce par pièce (yield) : sous l'écran de garde, une pièce par image (prechauffe), pour que « Commencer » paraisse sans attendre tout le décor ; sinon d'un trait (build) */
+function* construit(){twr=twrN=null;yield;ciel();yield;mer();yield;tours();yield;rempart();yield;sprites();if(TOURS>6){yield;S7.sprites7()}yield;
   /* chaque rang de nuages : seulement ce que le rang de devant, le rempart et le bas de l'écran laissent voir (marge : son balancement) */
   const f={e:fg,x:-fg.mg,y:RP.y0,w:fg.w,h:fg.h};rows.forEach((r,i)=>{const n=rows[i+1],b=q=>q.z*1.4+5.5*geo.cen.u,v=q=>q.z*.07+.5,F=[{...f,m:9*geo.cen.u,n:v(r)}];r.m=b(r);if(n)F.push({e:n.e,x:n.x,y:n.y,w:n.w,h:n.h,m:b(n),n:v(r)+v(n)});
     const lim=(H-r.y+r.z*.1+2)/r.h*r.e.height;r.bx=LB.vol.visible(r,F,[0,W]).map(q=>[q[0],q[1],q[2],Math.min(q[3],Math.ceil(lim)-q[1])]).filter(q=>q[3]>0);veille(LB.vol.serre(r).e)})}
+function build(){for(const _ of construit());}
 /* image partielle : le décor (nuages, tours, brume) bouge de moins d'un quart de pixel par image, il est repeint par tiers ; à chaque image : le Veilleur, la tour en proie à son élément,
    la tour qui sonne, le trajet de l'étincelle, les oiseaux. Allumage, fil, entrée dans un chapitre, changement d'état ou de taille, mouvement réduit : image entière. */
 let bande=0,entieres=0,etincelle=null,der=null,derOk=false,passe=0;   /* passe : 0 tout, 1 le fond seul, 2 le Veilleur et l'étincelle seuls */
@@ -309,7 +311,7 @@ function zones(){const u=geo.cen.u,vp=geo.vp,Q=vp.s,V=[vp.x-112*Q,vp.y-178*Q,vp.
   const b=vol(.1);if(b)ajoute([b.x-(b.d>0?90:20)*u,b.y-22*u,b.x+(b.d>0?20:90)*u,b.y+22*u]);
   return Z}
 function draw(){let k=(RV.on?'r':'')+FIN7.v+',';for(let n=1;n<=TOURS;n++)k+=(shown[n]||'')+(n>1&&vfxHold(n-1)?'h':'')+',';
-  if(G!==geo||fgP!==(FIN7.v==='porter')||nueP!==(FIN7.v==='partager')){G=geo;key=k;build();F7.libere();entieres=2}else if(k!==key){key=k;tours();F7.libere();entieres=2}
+  if(G!==geo||fgP!==(FIN7.v==='porter')||nueP!==(FIN7.v==='partager')){G=geo;key=k;if(cuitPour===geo)cuitPour=null;else build();F7.libere();entieres=2}else if(k!==key){key=k;tours();F7.libere();entieres=2}
   if(RV.on){entieres=2;if(!RV.doux){if(!twrN)twrN=geo.towers.slice(0,6).map(t=>tour(t,1));S7.scene7()}}else if(FIN7.nuit){if(!twrN)twrN=geo.towers.slice(0,6).map(t=>tour(t,1))}else if(twrN){twrN.forEach(q=>{q.e.width=0});twrN=null;S7.libere()}
   if(entieres<=0&&!rm()&&!anime())for(const z of zones()){const a=Math.max(0,Math.floor(z[0]*D)),b=Math.max(0,Math.floor(z[1]*D)),e=Math.min(cv.width,Math.ceil(z[2]*D)),f=Math.min(cv.height,Math.ceil(z[3]*D));if(e<=a||f<=b)continue;
     cx.save();cx.setTransform(1,0,0,1,0,0);cx.beginPath();cx.rect(a,b,e-a,f-b);cx.clip();Vz=[a/D,b/D,e/D,f/D];
@@ -363,4 +365,10 @@ function peint(){
   vfxTop()}
 /* côté de la lanterne : 1 à droite, -1 à gauche, entre les deux pendant un demi-tour */
 function cote(){if(!VT)VT=LB.watcherTour(face);VT.va(face,T);VT.at(T);return VT.p}
-return{draw,cote,amas,bancN,monts,bouts,carte7:()=>S7.carte()}})();   /* amas, bancN : nuages, repris par la cour d'entraînement (09-cour-decor.js) */
+/* sous l'écran de garde (tant que « Commencer » n'est pas appuyé) : cuit une pièce par image ; vrai = pièce cuite, pas de dessin cette image */
+let cuitPour=null,gen=null;
+function prechauffe(){if(!geo)return false;
+  if(cuitPour!==geo&&(G!==geo||fgP!==(FIN7.v==='porter')||nueP!==(FIN7.v==='partager'))){if(!gen||gen.geo!==geo){gen=construit();gen.geo=geo}
+    if(!gen.next().done)return true;gen=null;cuitPour=geo;return true}
+  return false}
+return{draw,prechauffe,cote,amas,bancN,monts,bouts,carte7:()=>S7.carte()}})();   /* amas, bancN : nuages, repris par la cour d'entraînement (09-cour-decor.js) */
