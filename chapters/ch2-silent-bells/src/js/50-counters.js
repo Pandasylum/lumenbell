@@ -57,7 +57,7 @@ function drawCounter(){
    frieze above the feet, per internal phase. */
 const CUE_Y={1:208,2:208,3:214};
 /* displayed phases II (Elder, internal 1) and III (Lighthouse, internal 3): the Watcher and the boss stand mid-floor (A18: AV = 32 px lower than the floor's back edge); the scenery stays put, everything else of the frame (shadows, spells, impacts, counters, cues) follows */
-const ACT_DY={1:32,2:0,3:32};
+const ACT_DY={1:32,get 2(){return S.cine?0:ACT_P1},3:32},ACT_P1=16;   /* phase I (la Voix) : le Veilleur et la Voix descendent de ACT_P1 px, le décor et l'eau restent ; 0 pendant les cinématiques (calées sur l'ancien sol) */
 function drawHelp(){
   if(!LB.help.on()||S.mode!=='play')return;
   const m=[],A=PT().act;
@@ -104,9 +104,9 @@ function draw(){
   if(ph===1)CA.rim();
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
-  if(ph===2){mirrorFloor();if(S.cine)S.cine.k==='out'?MV.sous(gt-S.cine.t0):EV.onde(gt-S.cine.t0)}
+  if(ph===2){ctx.save();ctx.translate(0,-ACT_DY[2]);MIRROR.dy=ACT_DY[2];mirrorFloor();MIRROR.dy=0;ctx.restore();if(S.cine)S.cine.k==='out'?MV.sous(gt-S.cine.t0):EV.onde(gt-S.cine.t0)}
   if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
-  if(ph===2){DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
+  if(ph===2){ctx.save();ctx.translate(0,-ACT_DY[2]);DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);ctx.restore();drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
   if(ph===1){ctx.save();ctx.translate(0,-ACT_DY[1]);DEC.CALE.avant(ctx);DEC.CALE.vieAvant(ctx,rt);ctx.restore()}   // premier plan de la cale (épontille, coins, crochet) : sous le voile et les attaques
   if(ph===3&&DEC.RECIFS.passe()){ctx.save();ctx.translate(0,GY-NV.G-ACT_DY[3]);DEC.RECIFS.avant(ctx,rt);ctx.restore()}   // la coque proche des récifs : le Veilleur entre en passant derrière elle
   if(ph===1&&!S.cine){ANFX.haze();WX.film();ANFX.toll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)

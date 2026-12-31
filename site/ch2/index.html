@@ -7044,17 +7044,17 @@ function bg2(){
   for(const b of MIR_MIST)if(b.y>=400)mirMist(b);
   drawHatch(S.hatchK||0);
 }
-const MIRROR={src:220,a:.42};
+const MIRROR={src:220,a:.42,dy:0};   
 const VUE={x:W/2,y:H/2,z:1};
 let REF_=null;const REF_T={n:16,k:.6,f:1.5,amp:[.5,5]};
 function refletOnde(c,sc,h,E){const T=REF_T,bw=Math.round(LB.ailes.rw(c)*T.k),bh=Math.round(h*.5*sc*T.k);if(!REF_)REF_=document.createElement('canvas');if(REF_.width!==bw||REF_.height!==bh){REF_.width=bw;REF_.height=bh}
-  const x=REF_.getContext('2d');x.globalCompositeOperation='copy';x.setTransform(1,0,0,-1,0,bh);x.drawImage(c,0,Math.round(((GY-h-VUE.y)*VUE.z+H/2)*sc),LB.ailes.rw(c),Math.round(h*VUE.z*sc),0,0,bw,bh);
+  const x=REF_.getContext('2d');x.globalCompositeOperation='copy';x.setTransform(1,0,0,-1,0,bh);x.drawImage(c,0,Math.round(((GY+MIRROR.dy-h-VUE.y)*VUE.z+H/2)*sc),LB.ailes.rw(c),Math.round(h*VUE.z*sc),0,0,bw,bh);
   const tm=LB.motion.reduced()?0:rt,H2=h*.5;ctx.scale(1,-2);   
   for(let i=0;i<T.n;i++){const u=i/T.n,a=T.amp[0]+(T.amp[1]-T.amp[0])*u*u,dx=Math.sin(tm*T.f+i*1.15)*a+Math.sin(tm*T.f*.6-i*.7)*a*.6;ctx.drawImage(REF_,0,Math.floor(u*bh),bw,Math.ceil(bh/T.n),VUE.x-(W/2+E)/VUE.z+dx-3,u*H2,(W+2*E)/VUE.z+6,H2/T.n+.5)}}
 function mirrorFloor(){
   const c=ctx.canvas,sc=c.width/W,h=MIRROR.src,E=LB.ailes.E||0;   
   ctx.save();ctx.beginPath();ctx.rect(-E,GY,W+2*E,H-GY);ctx.clip();
-  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY);ctx.scale(1,-.5);try{refletOnde(c,sc,h,E)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
+  if(!(S.lagRef&&CV.lagWater(MIRROR.a))){ctx.save();ctx.globalAlpha=MIRROR.a;ctx.translate(0,GY+MIRROR.dy);ctx.scale(1,-.5);try{refletOnde(c,sc,h,E)}catch(e){}ctx.restore()}   // entry of phase I: the water shows the keeper late (CV.lagWater)
   
   const g=ctx.createLinearGradient(0,GY,0,H);g.addColorStop(0,'rgba(20,80,92,.06)');g.addColorStop(1,'rgba(2,9,18,.46)');ctx.fillStyle=g;ctx.fillRect(-E,GY,W+2*E,H-GY);
   ctx.strokeStyle='rgba(170,240,230,.10)';ctx.lineWidth=1;for(let i=0;i<9;i++){const y=GY+5+i*i*1.3,o=Math.sin(rt*1.2+i)*20;ctx.beginPath();ctx.moveTo(-20-E+o,y);ctx.lineTo(W+20+E+o,y);ctx.stroke()}
@@ -12161,7 +12161,7 @@ function drawCounter(){
 }
 
 const CUE_Y={1:208,2:208,3:214};
-const ACT_DY={1:32,2:0,3:32};
+const ACT_DY={1:32,get 2(){return S.cine?0:ACT_P1},3:32},ACT_P1=16;   
 function drawHelp(){
   if(!LB.help.on()||S.mode!=='play')return;
   const m=[],A=PT().act;
@@ -12208,9 +12208,9 @@ function draw(){
   if(ph===1)CA.rim();
   if(S.post){const f=S.post;S.post=null;f()}
   if(ph===2)hatchRing();
-  if(ph===2){mirrorFloor();if(S.cine)S.cine.k==='out'?MV.sous(gt-S.cine.t0):EV.onde(gt-S.cine.t0)}
+  if(ph===2){ctx.save();ctx.translate(0,-ACT_DY[2]);MIRROR.dy=ACT_DY[2];mirrorFloor();MIRROR.dy=0;ctx.restore();if(S.cine)S.cine.k==='out'?MV.sous(gt-S.cine.t0):EV.onde(gt-S.cine.t0)}
   if(ph===2&&!S.cine)WX.water(2);   // planche C2 P1 : l'eau du sol de la salle (le reflet des miroirs vient d'être posé)
-  if(ph===2){DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
+  if(ph===2){ctx.save();ctx.translate(0,-ACT_DY[2]);DEC.SALLE.avant(ctx);DEC.SALLE.vieAvant(ctx,rt);ctx.restore();drawOrbs()}   // premier plan de la salle (arc proche, coins) : sous les attaques
   if(ph===1){ctx.save();ctx.translate(0,-ACT_DY[1]);DEC.CALE.avant(ctx);DEC.CALE.vieAvant(ctx,rt);ctx.restore()}   // premier plan de la cale (épontille, coins, crochet) : sous le voile et les attaques
   if(ph===3&&DEC.RECIFS.passe()){ctx.save();ctx.translate(0,GY-NV.G-ACT_DY[3]);DEC.RECIFS.avant(ctx,rt);ctx.restore()}   // la coque proche des récifs : le Veilleur entre en passant derrière elle
   if(ph===1&&!S.cine){ANFX.haze();WX.film();ANFX.toll();drawKingFx()}   // the veil covers the Watcher too; the attacks are drawn over it (never hidden)
