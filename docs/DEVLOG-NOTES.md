@@ -782,3 +782,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - 30 déc. : sur le Hub, quand l'étincelle touche une tour jamais ouverte, des braises jaillissent : pour la tour I elles dessinent le bouton « Entrer », pour les autres une petite gerbe. L'étincelle tape 4 fois au lieu de 3.
 - 31 déc. : au C2, phase I (la Voix), le Veilleur et la Voix se tiennent 16 px plus bas, le Veilleur n'est plus collé à la marche ; l'eau part toujours de la marche et le reflet part de leurs pieds. Environ 1 ms plus lourd au repos, 3 ms au contre final.
 - 31 déc. : au C3, phase I, le Veilleur qui arrive passe derrière l'arbre de gauche, et au premier plan de l'intro les villageois marchent derrière le muret, pieds sur les dalles, plus par-dessus lui.
+- 31 déc. : au C5, phase II, quand tu rates l'ultime et qu'il reprend, plus rien de lourd ne tombe sur ton premier appui ; l'image un peu lourde du début de l'ultime reste, une fois par combat.
