@@ -308,8 +308,11 @@ const vEnd=st=>!st||!st.res?99:st.res==='tot'?st.rt+VT.tot:st.res==='tard'?st.rt
 const vAct=()=>dgv().act,vGrace=()=>LB.hero.dur('block').grace;
 /* une bouffée de brume, cuite une fois par forme : la matière de fumée du jeu */
 const BFC=[];function bouffeC(k){if(BFC[k])return BFC[k];const e=document.createElement('canvas');e.width=e.height=96;const g=e.getContext('2d'),r=rndS(61+k*7),L=[];for(let i=0;i<7;i++){const a=r()*6.283,d=16*r();L.push([48+Math.cos(a)*d,48+Math.sin(a)*d*.8,15+9*r()])}for(const [x,y,q]of L){const G=g.createRadialGradient(x-q*.2,y-q*.3,0,x,y,q*1.25),h=['214,222,202','176,192,174','150,170,156','198,208,188','164,182,166'][k];G.addColorStop(0,'rgba('+h+',.5)');G.addColorStop(.5,'rgba('+h+',.3)');G.addColorStop(1,'rgba('+h+',0)');g.fillStyle=G;g.beginPath();g.arc(x,y,q*1.25,0,7);g.fill()}return BFC[k]=e}
+/* la flammèche commune, cuite en treize courbures (elles ne diffèrent que par là) : des dizaines tournent à la fois */
+const VFC=[];function vfeuC(j){if(VFC[j])return VFC[j];const e=document.createElement('canvas');e.width=128;e.height=84;const k=(j-6)/6*.23,g=e.getContext('2d');let s=0,m=9;for(let i=0;i<400;i++){const q=i*.137,d=Math.abs(.16*Math.sin(q*2.4)+.07*Math.sin(q)-k);if(d<m){m=d;s=q}}LB.matiere.flammeche(g,26,42,0,70,s,0);return VFC[j]=e}
+function VFEU(c,x,y,a,l,s,t){if(l<1.5)return;const b=.16*Math.sin(t*13+s*2.4)+.07*Math.sin(t*21+s),e=vfeuC(Math.round(b/.23*6)+6),k=l/70;c.save();c.translate(x,y);c.rotate(a);c.drawImage(e,-26*k,-42*k,128*k,84*k);c.restore()}
 function vchip(c,M,i,x,y,s,rot,al){if(al<=0)return;const col=M.cols[i%M.cols.length],sh=M.sh==='mix'?(i%2?'leaf':'tri'):M.sh;c.save();c.globalAlpha*=Math.min(1,al);
-  if(sh==='feu')LB.matiere.flammeche(c,x,y,rot+Math.PI,s*2.7,s*5+i,gt);else if(sh==='bouffe'){const z=s*2.5+4,e=bouffeC(i%5);c.globalAlpha*=.72;c.drawImage(e,x-z,y-z,z*2,z*2)}else if(sh==='seve'){c.fillStyle=col;LB.fx.perle(c,x,y,Math.cos(rot)*95,Math.sin(rot)*95,s*.68)}else if(sh==='petal')SN.petale(c,x,y,s,rot,i);else if(sh==='leaf'||sh==='petal')leaf(c,x,y,s,rot,col);else if(sh==='fly')firefly(c,x,y,1,false,Math.max(1,s/4.3));else if(sh==='dot'||sh==='tri')SN.chip(c,sh,col,x,y,s,rot);else if(sh==='flame')flammeA(c,x,y+s*.9,s*.9,s*3,Math.sin(rot*3)*.25,rot*2+i,1);
+  if(sh==='feu')VFEU(c,x,y,rot+Math.PI,s*2.7,s*5+i,gt);else if(sh==='bouffe'){const z=s*2.5+4,e=bouffeC(i%5);c.globalAlpha*=.72;c.drawImage(e,x-z,y-z,z*2,z*2)}else if(sh==='seve'){c.fillStyle=col;LB.fx.perle(c,x,y,Math.cos(rot)*95,Math.sin(rot)*95,s*.68)}else if(sh==='petal')SN.petale(c,x,y,s,rot,i);else if(sh==='leaf'||sh==='petal')leaf(c,x,y,s,rot,col);else if(sh==='fly')firefly(c,x,y,1,false,Math.max(1,s/4.3));else if(sh==='dot'||sh==='tri')SN.chip(c,sh,col,x,y,s,rot);else if(sh==='flame')flammeA(c,x,y+s*.9,s*.9,s*3,Math.sin(rot*3)*.25,rot*2+i,1);
   else{c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();if(sh==='dot')c.arc(0,0,s*.5,0,TAU);else{c.moveTo(-s,s*.5);c.lineTo(s*1.2,0);c.lineTo(-s,-s*.5)}c.fill()}
   c.restore()}
 /* la boule : le noyau commun (26-fx.js, NOY), fait de la matière du sort ; fentes quand elle est pleine */
@@ -417,7 +420,7 @@ function vesSc(c,lt,T,cerf){
 reg('ves',6.35,(c,lt,T)=>vesSc(c,lt,T,0));
 reg('vesC',6.35,(c,lt,T)=>vesSc(c,lt,T,1));
 
-/* la boule de flammes de l'ultime du cerf (releaseFx) et le villageois de la fin de la phase (villageoisF) partent de ce point du chemin */
+/* la boule de flammes de l'ultime du cerf (releaseFx) part de ce point du chemin */
 const PORT={walk:1.8,x0:575,s:.95};
 /* ---- la sève (remplace les villageois de la souche) : elle se tasse, se fend de haut en bas, et la sève qui la tient quitte la fente, fait le tour du Veilleur et remplit le vortex ---- */
 const SVE=(()=>{const A={H:.95},w=(u,a,b)=>cl((u-a)/((b-a)||1),0,1),h=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
@@ -820,16 +823,13 @@ function hero(v){if(v<1.8)return null;
   const dx=v>=PAS[1]?112:0;
   if(v>T.flanc-.12&&v<7.9)return{pose:'block',o:{k:sm(pg(v,T.flanc-.12,T.flanc+.02))*(1-sm(pg(v,7.35,7.85)))},dx};
   return{pose:'idle',o:{},dx}}
-/* le villageois du dernier assaut : sur le chemin (PORT ; délivré : couché ; sinon debout ou tombé), il se relève et file derrière le Veilleur */
-let VF=null;const vilDepart=ti=>{const h=thAt(ti,'rel'),ok=h&&h.res==='ok',w=pg(ok?Math.min(h.rt,ti):ti,ti-PORT.walk,ti);return{x:lerp(PORT.x0,SHIELD[0]+34,w)+(ok?80:0),lie:ok?1:0,fall:h&&h.res==='bad'?.5:0}};
-function villageoisF(c,v,T_){if(v<1||!VF)VF=vilDepart(dk3(T3.ultc).hold[0][1]);const up=1-sm(pg(v,2.9,3.7)),w=pg(v,3.75,5.9),x=lerp(VF.x,128,w),m=w>0&&w<1;VIL.villageois(c,x,GYW+(m?4:2),PORT.s,T_,{k:1,ph:x*.11,still:!m,lie:VF.lie*up,fall:VF.fall*up,a:1})}
 function scene(c,u,T_,v){FC.choc.v=osc(v,T.hit,1,20,.12)+osc(v,T.pose,.5,20,.14)+osc(v,T.flanc,1.3,18,.1)+osc(v,T.tete,.5,20,.14);
   DEC.envol(v>=T.pose-.1?T_-v+T.pose-.1:-99);
   const gl=T.glas,gp=T.glasP,ag=Array.from({length:T.glasN},(_,n)=>v-gl-n*gp);DEC.ringBell(v>=gl?ag:[]);
   const k=v-T.hit,VV=RGT.vc,ca=u-v,imp=ca+CT.hit,vk=Math.min(1,RG.k(u,VV.fin[0],VV.fin[1],imp,VV.fin[2]))*RG.fade('ultc',T_)*VV.finK,z=cz(v);
   frame(c,T_,{mute:1,cu:v,big:1,net:1,shake:cShake(v,1)+secousse(v),bars:.38*sm(pg(v,2.3,3.2)),glas:v>gl&&v<gl+gp*T.glasN?(v-gl)%gp/gp:null,post:v>D?c=>{c.fillStyle='rgba(2,10,8,'+.32*sm(pg(v,D,D+.8))+')';c.fillRect(0,0,W,H)}:null,cam:z>1.001?[z,borne(cx(v),W,z),borne(cy(v),H,z)]:null,
     hero:null,under:c=>{RG.veil(c,vk);armDown(c,1);sevSol(c,v)},
-    boss:c=>{villageoisF(c,v,T_);eclats(c,v);
+    boss:c=>{eclats(c,v);
       /* derrière lui, la poussière du flanc */nuage(c,770,500,v-T.flanc,230,96,20,41,{d:2.1});
       {const P=FC.pose(v,T_);FC.cerf(c,v,T_)}lanterne(c,v);morceau(c,v);pousses(c,v,T_);lucioles(c,v,T_);
       /* devant lui */nuage(c,650,506,v-T.pose,90,44,10,42,{d:1.1});nuage(c,660,508,v-T.genou,80,34,9,43,{d:1});nuage(c,730,520,v-T.flanc,250,58,20,44,{d:1.7});nuage(c,540,512,v-T.tete,90,40,10,45,{d:1.3});nuage(c,L0[0]-22,508,v-T.lant,24,14,5,46,{d:.6});haleine(c,v)},
@@ -1173,4 +1173,4 @@ function over(c,t){const F=Fs(t);for(const f of F){if(f.post)f.post(c);if(f.bars
 const cam=t=>{const f=Fs(t).find(f=>f.cam);return f?f.cam:null};
 /* secousse du sol des contres et des coups : ajoutée à celle du jeu */
 const SN=SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt}),{shards,spike,onde,etau,petals,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,ghost,hardeVient,leaf:leafA,vesseL,flowerA}=SN;
-return{SVE,RVT,BALL,VX,GYW,armsRest,ENT3,NAI,GES,CER,LEC,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,vol:k=>CTA[k]||CTB[k]?RVT.vol(k):0,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){GC3.cuire(3);yield;yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();
+return{SVE,RVT,VFEU,BALL,VX,GYW,armsRest,ENT3,NAI,GES,CER,LEC,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,vol:k=>CTA[k]||CTB[k]?RVT.vol(k):0,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){GC3.cuire(3);yield;yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();

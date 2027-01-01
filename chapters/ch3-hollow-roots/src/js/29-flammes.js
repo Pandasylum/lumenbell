@@ -38,7 +38,7 @@ A.attend=(th,i,x)=>{const n=hote(th,i),[k,a]=th.em[n],m=meche(th,k),r=hs(i),r2=h
 A.em=em;
 A.peint=(t,dos)=>{for(const th of tous()){const u=loc(th,t),o=O(th),s=st(th,t);if(th.spin)o.spin=th.spin;
     if(dos&&th.em){const E=C().jeu(o).E;for(const e of E){if(u>=e.tb-o.D)continue;const p=A.attend(th,e.i,u);if(!p)continue;const q=A.attend(th,e.i,u-.03)||p,vr=Math.atan2(p[1]-q[1]-.5,p[0]-q[0]),dt_=u-p[2],kd=sm(w(dt_,.25,.8)),dr=Math.PI/2+.28*Math.sin(t*2.6+e.i*1.7),an=vr+kd*(((dr-vr+Math.PI*3)%(Math.PI*2))-Math.PI),r=7.4*(1+.25*kd)*(.85+.45*hs(e.i+7)),g=X.globalAlpha,f=s.res&&s.res!=='ok'?1-w(u,s.rt,s.rt+.4):1;if(f<=0)continue;
-        X.globalAlpha=g*f;LB.matiere.flammeche(X,p[0],p[1],an+Math.PI,r*2.5*w(u,e.tb-9,e.tb-8.9),r*5+e.i,t);X.globalAlpha=g}}
+        X.globalAlpha=g*f;D3.VFEU(X,p[0],p[1],an+Math.PI,r*2.5*w(u,e.tb-9,e.tb-8.9),r*5+e.i,t);X.globalAlpha=g}}
     if(s.res==='ok'){const d=t-th.okT,k=th.em?'feuG':'feu';if(d<A.H+1.8){if(d<A.H||!th.cb)th.cb=A.tete(th.em?LD:th.src);D3.RVT.vise(k,th.cb||PIMP);D3.RVT.passe(X,k,d,A.H,t,dos);if(!dos&&d>=A.H)SO.frappe(X,th.cb,d-A.H,th.em?130:92,77,SL[th.src].y)}continue}
     C().pour(s,()=>{const go=()=>C().anneau(X,u,o);dos?C().dos(go):go()})}};
 A.der=()=>tous().filter(h=>h.res==='ok').pop();
