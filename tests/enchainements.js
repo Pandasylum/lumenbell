@@ -11,7 +11,7 @@ const C2=()=>{const A=window.__A,ev=window.__dedans,out=[];for(const ph of[1,2,3
 /* C3 : chaque paire de sorts de chaque phase */
 const C3=()=>{const A=window.__A,ev=window.__dedans,out=[];for(const ph of[1,2,3,3.2])for(const dk of['normal','hard']){A.neuf(ph,dk);const pool=ev('PHs().pool');let n=0,pire=9,max=0,trou=0;
     for(const a of pool)for(const b of pool){if(a===b)continue;
-      const L=ev(`S.ser=null;S.th=[];S.sps=[];plan(${JSON.stringify([a,b])},gt);S.ser.th.filter(x=>x.sp!=='semis'||S.ph!==1).map(x=>({sp:x.sp,k:x.k,ti:x.ti,signe:x.k==='vill'||x.k==='hid'?Math.max(x.t0,x.ti-1.5):x.t0}))`);
+      const L=ev(`S.ser=null;S.th=[];S.sps=[];plan(${JSON.stringify([a,b])},gt);S.ser.th.filter(x=>x.sp!=='semis'||S.ph!==1).map(x=>({sp:x.sp,k:x.k,ti:x.ti,signe:x.t0}))`);
       const A1=L.filter(x=>x.sp===a),B1=L.filter(x=>x.sp===b),fin=Math.max(...A1.map(x=>x.ti));n++;
       pire=Math.min(pire,Math.min(...B1.map(x=>x.signe))-fin);max=Math.max(max,Math.min(...B1.map(x=>x.signe))-fin);trou=Math.max(trou,Math.min(...B1.map(x=>x.ti))-fin)}
     out.push({ou:'ch3 '+ph+' '+dk,n,pire,max,trou})}return out};

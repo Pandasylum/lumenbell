@@ -1,7 +1,6 @@
 /* ---------- SO : sorts, contres, rages et vortex de la phase I (planche validée docs/planches/c3-egares.html). Mêmes gestes, mêmes instants, mêmes trajets qu'avant ; dessin seul.
-   Règle commune : rien n'apparaît d'un coup. Chaque sort naît du corps du lanceur et reste d'un seul tenant jusqu'à l'impact ; chaque contre part de la lanterne (ou de ce que le joueur a esquivé) et y reste relié.
-   Vortex : la boule avale la flamme de la bougie, grossit à chaque goutte reçue, puis la rend. Pièces cuites par EG (ensemble LB.mem « c3-eg2 »). ---------- */
-const SO=(()=>{const {vol,trait,plein,BOIS,membre,cr,sm,cl,mix,pose,SEVE}=EG,FX_=LB.fx;
+   Règle commune : rien n'apparaît d'un coup. Chaque sort naît du corps du lanceur et reste d'un seul tenant jusqu'à l'impact ; chaque contre part de la lanterne (ou de ce que le joueur a esquivé) et y reste relié. Pièces cuites par EG (ensemble LB.mem « c3-eg2 »). ---------- */
+const SO=(()=>{const {vol,trait,plein,BOIS,membre,cr,sm,cl,mix,pose}=EG,FX_=LB.fx;
 const ME=new WeakMap(),me=o=>{let m=ME.get(o);if(!m)ME.set(o,m={});return m};
 /* pièce cuite posée : netteté calée sur l'écran, par demi-cran */
 const rs=()=>Math.ceil(ctxMain.canvas.width/W*1.25*2)/2;
@@ -78,13 +77,7 @@ function anneau(c,C,rx,ry,ph,t){const N=26,pt=a=>[C[0]+Math.cos(a)*rx,C[1]+Math.
 const liana=(c,pts,al,dry)=>{c.save();if(al!=null)c.globalAlpha*=al;corde(c,pts,8.4,7,dry?LS:LI);c.restore()};
 /* tige de la ronce en colimaçon : volume, fil du bois, piquants cuits ; elle s'embrase de bas en haut au contre */
 const vineS=(P0,w0,w1,front,burn)=>{if(P0.length>1)LB.matiere.ronce(X,P0,w0*.5,{seed:Math.abs(Math.round(P0[0][0]*.3+P0.length))%60,chaud:burn>.5?burn-.35:0,w1:Math.max(.5,w1*.5),nu2:1,ton:['#0d0d07','#262210','#49411f','#756a37','#a59a5e','#dcd6a2']})};
-/* racine qui pousse un villageois (procession) */
-const racinePousse=(c,P,w0,w1)=>{membre(c,P,u=>{const w=(w0+(w1-w0)*u)/2*(1+.09*Math.sin(u*21));return[w,w]},BOIS,{r:1.5});c.save();c.strokeStyle=SEVE;c.lineWidth=1.6;c.lineCap='round';c.globalAlpha*=.7;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore()};
 /* impact sur la garde : traits effilés, éclats de la matière du sort */
-/* le relâcher : une seule poussée de lumière, ronde, qui s'amincit en avançant */
-const relFx=(c,tau,t0)=>{const d=tau-t0;if(d<0||d>.7)return;const u=d/.7,e=ez(u);c.save();c.globalAlpha*=1-u*u;const ar=(R,a0,a1,l,al)=>LB.matiere.lame(c,v=>{const a=mix(a0,a1,v);return[HXF+Math.cos(a)*R,HYF+Math.sin(a)*R]},l*2.4,al,d+3,'or');
-  ar(DOMER+40*e,-Math.PI+.12,-.12,4.5*(1-u)+1.2,.8);ar(DOMER+12+130*e,-.95+.42*u,-.01,13*(1-u)+2,1);
-  for(let i=0;i<9;i++){const v=(i*.618)%1,a=mix(-1.05,-.05,v),R=DOMER+(120+90*v)*e;goutte(c,HXF+Math.cos(a)*R,HYF+Math.sin(a)*R-20*u*u,a,4*(1-u),.9)}c.restore()};
 const impactV=(c,p,d,cols,seed)=>{if(d<0)return;rayons(c,p,d/.34,62,11,seed,[cols[0],'#fffbea']);if(d<.14)LB.matiere.lueur(c,p[0],p[1],46,'255,240,196',.9*(1-d/.14));eclats(c,p[0],p[1],d,16,cols,240,seed,HYF+4)};
 const slabBits=(c,x0,y0,d,seed,al)=>{const r=rndS(seed);for(let i=0;i<8;i++){const vx=(r()-.3)*210,vy=-90-r()*170,sol=HYF+6-(i%4)*2,g=700,T1=(-vy+Math.sqrt(vy*vy+4*g*(sol-y0)))/(2*g),q=d-T1,vb=60+r()*50,Tb=vb/g;let gx,gy,rot=r()*6,w=9*(i%2?1:-1);
     if(q<0){gx=x0+vx*d;gy=y0+vy*d+g*d*d;rot+=d*w}else{const e=Math.min(q,Tb);gx=x0+vx*T1+vx*.35*e;gy=sol-vb*e+g*e*e;rot=mix(rot+T1*w,Math.round((rot+T1*w)/Math.PI)*Math.PI+(r()-.5)*.3,sm(q/Tb))}
@@ -175,52 +168,6 @@ const ronce=(c,x,y,h,ph,seed,burn)=>{if(h<=0)return;const r=rndS(seed),X0=X;X=c;
   for(let k=0;k<3;k++){const sd=k-1,H=(118+r()*34)*(1-Math.abs(sd)*.22)*h,bend=(sd*26-10+(r()-.5)*10)*(.6+.4*h),cu=sd>0?1:-1,a=[sd*9,2],m=[sd*14+bend*.2-14,-H*.5],e=[bend+Math.sin(ph+k)*3,-H],P3=[];for(let i=0;i<=10;i++)P3.push(bz2(a,m,e,i/10));P3.push([e[0]+cu*12*h,e[1]-2*h],[e[0]+cu*22*h,e[1]+14*h]);LB.matiere.ronce(c,P3,12-Math.abs(sd)*2.5,{seed:k+3,chaud:burn>.5?burn-.35:0})}
   c.restore();X=X0};
 
-/* ===== le villageois, son sommeil, sa bougie ===== */
-const CB=()=>[CONTACT-34,HYF-122];
-/* état du vortex : k avancée continue (0 : flamme sur la mèche, 1 : toute dans la boule) */
-function vor(th,t){if(th.vy==null||S.ph===2)return null;const Dg=dgv(),res=th.res,rT=res?resT(th):null,F=Math.max(.25,Math.min(.9,th.ti-Dg.act-th.vy));let k=cl((t-th.vy)/F),al=1,d=-1,u=0;const full=k>=1&&th.vyEnd==null;
-  if(th.vyEnd!=null&&!res){k=cl((th.vyEnd-th.vy)/F);u=cl((t-th.vyEnd)/.3);if(u>=1)return null;k*=1-sm(u)}
-  else if(res){k=Math.min(k,cl((rT-th.vy)/F));d=t-rT;if(d>.9)return null;if(res!=='ok')al=1-cl(d/.3)}
-  return{k,al,d,F,full:full&&d<0,tf:t-th.vy-F,C:CB(),ret:u}}
-/* chemin de la flamme : de la mèche à la boule, puis un tour et demi autour d'elle */
-const chem=(b,C,t)=>{const E=[C[0]+15,C[1]-7],m=[lerp(b[0],E[0],.74),Math.min(b[1],E[1])-14];return v=>{if(v<=.62){const u=v/.62;return bz2(b,m,E,u)}const u=(v-.62)/.38,a=-.45-u*7.2,R=16.5*(1-u*.62);return[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R*.86]}};
-const drawWalker=(th,t,w,held)=>{const r=th.res,d=r?t-resT(th):-1,hid=th.k==='hid',k=(th.ser?th.ser.id*3:0)+(th.i||0),x=w.x,y=w.y+CTN.pied(th,d),s=w.s,ph=w.still?0:w.ph!=null?w.ph:x*.065,id='w'+(th.ser?th.ser.id:0)+'.'+(th.i||0)+'.'+((th.ti*10)|0),m=me(th),V=!hid?vor(th,t):null;
-  /* la flamme penche, s'étire, quitte la mèche */
-  let fl=1,pen=null;if(V&&(d<0||r!=='ok')){const q=V.k;fl=1-sm((q-.62)/.3);const b=m.b||[x-30,y-60],a=Math.atan2(V.C[1]-b[1],V.C[0]-b[0]),z=15*sm(q/.3);pen=[Math.cos(a)*z,Math.sin(a)*z*.7-2*z*.2]}
-  if(!r){const o={id,k,ph,still:w.still?1:0,lit:0,fl,pen};if(held&&!hid&&th.ti-t<1.6)o.lit=cl(1-(th.ti-t)/1.6);
-    if(hid){const lp=w.leap!=null,c2=t-(th.ti-(lp?leapT().pre:1));o.roots=c2>0&&c2<.8?ezo(c2/.5):c2>=.8?1:0;o.grab=lp?ez(cl(w.leap*2.2)):bump(t,th.ti-.3,th.ti-.05,th.ti+.2);o.still=lp||t>th.ti-.3?1:o.still;o.crouch=(w.crouch||0)*1.6;o.fl=1-sm(o.roots*2);if(lp)o.saut=Math.sin(cl(w.leap*1.04)*Math.PI)}
-    if(hid&&w.jy){X.fillStyle='rgba(0,0,0,'+(.3*(1-w.jy/leapT().h*.6))+')';X.beginPath();X.ellipse(x,y+1,26*s*(1-w.jy/leapT().h*.35),4.5*s,0,0,7);X.fill()}
-    const nuit=S.ph===1&&th.ser&&th.ser.rage?1:0;o.nuit=nuit*o.fl;if(hid&&nuit&&o.roots>0)o.seve=o.roots;const R=villageois(X,x,y-(w.jy||0),s,t,o);if(R)m.b=R.b;return}
-  if(r==='ok'&&!hid){/* il s'apaise : genoux qui plient, assis, étendu ; la bougie descend de sa main au sol */
-    const dx=46*ezo(d/.5),lie=cl((d-.04)/.85),vx=x+dx,g=[vx-14*s,y-1];if(!m.b0)m.b0=m.b||[x-28*s,y-60*s];
-    /* sa flamme : prise par la boule, elle lui revient */const T1=.5,rl=th.vy==null||(V==null&&d>.9)?1:sm((d-T1)/.22),ctr=cflam(th,t);
-    villageois(X,vx,y,s,t,{id,k,ph:0,still:1,lie,lit:Math.max(0,1-d),noCandle:true});
-    const u=cl(d/.42),bp=[lerp(m.b0[0],g[0],sm(u)),lerp(m.b0[1]+15*s,g[1],u*u)-Math.sin(u*Math.PI)*6];m.g=[g[0],g[1]-16*s];VI.bougie(X,bp[0],bp[1],t,candleOut(th,t)?0:rl*ctr,Math.max(0,1-d)*.8+(rl<1?.6*rl:0),k,null,s);flowers(X,vx+40*s,y,d-.4,k);return}
-  if(r==='bad'){villageois(X,x+8*ezo(d/.3),y,s,t,{id,k,ph:0,still:1,fall:ezo(d/.55),out:1,fl:0});return}
-  if(!hid){const g=d<.9?bump(d,0,.12,.9):0;villageois(X,lerp(x,x-30,g),y,s,t,{id,k,ph:0,still:1,grab:g,fl:fl*(1-cl((d-.3)/.3))});return}
-  /* égaré caché bloqué : la garde le rejette, ses racines éclatent, il roule en arrière et la mousse le reprend */
-  if(r==='ok'){const ch=[x-14*s,y-62*s];shieldHit(X,d);impactV(X,ch,d,[VE[3],BK[2],BK[3],VE[2]],53+k);rayons(X,ch,d/.4,80,12,53+k,['#f2a43a','#fffbea']);
-    const q=ez(cl(d/.6)),en=sm((d-.75)/.55);if(en<1){X.save();X.beginPath();X.rect(-W,-H,3*W,H+y+3);X.clip();villageois(X,x+78*q,y-34*Math.sin(cl(d/.42)*Math.PI)+26*en*s,s,t,{id,k,ph:0,roots:1-sm(d/.7),still:1,lie:cl(d/.62),noCandle:true,fl:0});X.restore()}if(d>.7)puff(x+110,y,(d-.7)/.8,1);
-    /* éclats de racines qui restent un moment */const z=rndS(51+k);for(let i=0;i<9;i++){const vx=(z()-.25)*230,vy=-120-z()*150,sol=y+3-(i%3)*2,T1=(-vy+Math.sqrt(vy*vy+4*700*(sol-ch[1])))/1400,q=Math.min(d,T1),al=1-cl((d-1.3)/.6);spr(X,'ec'+(i%3?0:2),BXC,eclat(i%3?0:2),ch[0]+vx*q,ch[1]+vy*q+700*q*q,z()*6+q*9*(i%2?1:-1)*(1),.45+z()*.4,null,al)}return}
-  villageois(X,x,y,s,t,{id,k,ph,roots:1,still:1,grab:bump(d,0,.1,.7),fl:0});if(d>=0&&d<.5)impactV(X,[HXF+30,HYF-90],d,[VE[3],'#c33',BK[2]],57+k)};
-/* ce contre part de la boule qui vient d'éclater : la flamme va au contre, elle reviendra ensuite à sa bougie */
-function prend(th){const c=S.cfx;return!!c&&c.ser===th.ser&&(c.kind==='wave'||c.kind==='petals')&&th.vy!=null&&okOf(c.ser,x=>x.k==='vill').pop()===th}
-/* la flamme d'un villageois couché pendant les contres qui la lui empruntent : elle part, puis revient */
-function cflam(th,t){const c=S.cfx;if(!c||c.ser!==th.ser||!(c.kind==='wave'||c.kind==='petals'))return 1;const u=t-c.t0;return u<0?1:1-sm(u/.12)*(1-sm((u-1.08)/.2))}
-/* le vortex : un filet de feu continu relie la mèche à la boule, des flammes y glissent, puis il s'amincit, noué à la mèche, et tout s'enroule */
-const walkerVortex=(th,t)=>{const V=vor(th,t),m=me(th);if(!V)return;const C=V.C,b=m.b||[C[0]+60,C[1]+30],d=V.d,f=chem(d<0?b:m.bf||b,C,t),k=V.k,sd=th.ti*100|0;if(d<0)m.bf=b;
-  /* la boule naît étincelle quand la flamme l'atteint, puis grossit de ce qu'elle avale : une poussée par goutte reçue */
-  let av=0,gb=0;for(let i=0;i<MVN;i++){const p=(k-i/MVN*.52)/.46;av+=sm((p-.72)/.28);gb=Math.max(gb,p>.8&&p<1.25?Math.sin((p-.8)/.45*Math.PI):0)}av/=MVN;const nz=sm((k-.3)/.12);
-  const rb=MVR*nz*(.3+1.0*Math.pow(av,.75)+.12*gb*(k<1?1:0))*(1+(V.full?.05*Math.sin(V.tf*7):0)),sh=(V.full?Math.sin(t*50)*1.2:0)-7*av,ok=th.res==='ok'&&d>=0;
-  if(!ok){const v1=cl(k/.5),v0=0,fin=sm((k-.62)/.3);/* il reste noué à la mèche et s'éteint sur place, jamais devant le visage */if(v1>.03&&fin<1){X.save();X.globalAlpha*=V.al*(1-fin);const L=Math.min(v1,.98);/* un filet qui s'effile aux deux bouts et ondule, une fine brume de feu autour */const M=LB.matiere,e=(.62+.5*Math.sin(cl(k)*Math.PI))*(1-.6*fin),P=[];for(let i=0;i<=30;i++){const u=v0+(L-v0)*i/30,p=f(u);P.push([p[0],p[1]+Math.sin(u*13-t*9)*1.6*Math.sin(Math.PI*u)])}for(let q=0;q<5;q++)for(let i=1;i<30;i++)for(const z of[0,1])P[i][z]=P[i][z]*.5+(P[i-1][z]+P[i+1][z])*.25;
-      M.flot(X,M.trajet(f,u=>3*e*Math.min(1,(L-u)*6),v0,L,16),t,'feu',.4,70,0);const w=u=>Math.pow(Math.sin(Math.PI*u),.8)*(.75+.25*Math.sin(u*17-t*12));for(const[q,v]of[[2.9,.46],[1.8,.68],[.75,.92]])M.plein(X,P,q*e,M.T('feu',v),w);X.restore()}
-    if(rb>1)noyau(X,'flame',C[0]+sh,C[1],rb,{al:V.al,seed:sd,time:t,gy:HYF});
-    for(let i=0;i<MVN;i++){const r=((i*.618)%1),s0=i/MVN*.52,p=cl((k-s0)/.46);if(p<=0)continue;const e=p*p*(1.6-.6*p);let q=f(Math.min(1,e)),q2=f(Math.min(1,e+.02));if(p>=1){const a=-7.65-t*(3.6+r)-i*2.4,R=Math.max(rb,MVR*.4)*(.35+r*.7);q=[C[0]+sh+Math.cos(a)*R,C[1]+Math.sin(a)*R*.86];q2=[q[0]+Math.sin(a)*4,q[1]-Math.cos(a)*4]}else{const w=Math.sin(e*9+i*2+t*5)*5*Math.sin(e*Math.PI);q=[q[0]+w*.4,q[1]+w];q2=[q2[0]+w*.4,q2[1]+w]}goutte(X,q[0],q[1],Math.atan2(q2[1]-q[1],q2[0]-q[0]),(1.7+r*1.3)*(.7+.3*Math.min(1,p*4)),V.al)}
-    if(rb>1){X.save();X.globalAlpha*=V.al;noyauDessus(X,'flame',C[0]+sh,C[1],rb,V.full?cl(V.tf/.5):0,sd);X.restore()}return}
-  /* relâché à temps : elle éclate ; une flamme repart et rallume sa bougie */
-  rayons(X,C,d/.36,46,9,sd,['#f2a43a','#fffbea']);for(let i=0;i<MVN;i++){const r=((i*.618)%1),a=i/MVN*TAU+r,v=(60+110*r)*(1-Math.exp(-d*5)),x=C[0]+Math.cos(a)*v,y=C[1]+Math.sin(a)*v*.8+110*d*d;goutte(X,x,y,Math.atan2(Math.sin(a)*(1-d)+d*1.4,Math.cos(a)),(2.4+r*1.4)*(1-d/.75),1-cl((d-.3)/.4))}
-  if(d<.54&&m.g&&!prend(th)){const g=m.g,q=sm(cl((d-.02)/.5)),[fx,fy]=traj(C,[lerp(C[0],g[0],.5),Math.min(C[1],g[1])-64],g);FX_.ruban(X,fx,fy,Math.max(0,q-.34),q,.9,t,TR.flam);goutte(X,fx(q),fy(q),Math.atan2(fy(q)-fy(Math.max(0,q-.03)),fx(q)-fx(Math.max(0,q-.03))),4.4,1)}};
-
 /* ===== les contres ===== */
 /* cloche de lumière : bronze doré, gorge, anse, battant qui suit */
 const clo=c=>{const G=['#8e4a12','#d08322','#ffbe4a','#fff0b8'];vol(c,'M-9 -2 C-9 -14 9 -14 9 -2 L4 0 C4 -8 -4 -8 -4 0Z',G,{s:2.4,l:1.6,r:1,ra:.4});vol(c,'M-14 0 C-24 8 -28 26 -31 46 C-33 62 -40 72 -50 82 C-34 90 34 90 50 82 C40 72 33 62 31 46 C28 26 24 8 14 0 C6 -4 -6 -4 -14 0Z',G,{s:15,l:9,r:2,ra:.35,wa:0,det:c=>{for(const [d,w,q]of[['M-30 44 C-12 51 12 51 30 44',3,1],['M-32 50 C-12 57 12 57 32 50',1.6,0],['M-26 18 C-10 24 10 24 26 18',2,1],['M-46 78 C-22 87 22 87 46 78',3,0]])trait(c,d,G[q],w,.9);trait(c,'M-17 8 C-22 26 -24 44 -32 66','#fffbea',5,.85);plein(c,'M0 22 C5 28 7 31 6 35 C5 39 -5 39 -6 35 C-7 31 -3 29 0 22Z',G[0],.7)}});c.fillStyle='#7a3c0e';c.beginPath();c.ellipse(0,84,42,4.4,0,0,TAU);c.fill()};
@@ -255,25 +202,7 @@ const CTR={
     if(u>=KI){const v=u-KI,w=cl(v/.42),G=[Q.x-24,Q.y];/* le feu monte en vrille autour de lui : la tornade commune */
       {const k=Math.min(1,ez(w))*(1-sm((v-.35)/.5));LB.matiere.tornade(X,G[0],G[1]+4,285*Q.s/1.2*k,66*Q.s/1.2*(.5+.5*k),TN,cl(k*1.3),'feu')}
       frappe(X,T0,v,125,71,Q.y);onde(X,G[0],G[1],130,.2,v/.7);eclats(X,Q.x-40,Q.y-6,v,12,[AMB[2],'#5f8a2a',AMB[1]],250,71,Q.y+4)}},
-  wave(u,L,ser){const TH=okOf(ser,x=>x.k==='vill'),V=TH.map(sleepAt),x0=HXF+44,x1=SL[LD].x+30,f=cl(u/KI),e=f*f*.3+f*.7,xf=lerp(x0,x1,e),z=1-sm((u-KI)/.5),T0=chest(LD);
-    /* une houle de feu bas roule sur la mousse ; au passage, chaque bougie lui donne sa flamme */
-    if(z>0){const h=lerp(34,86,sm(f*1.3))*z,y=HYF+6;X.save();{/* une seule masse (la crinière commune) : basse derrière, dressée et penchée devant */const L=[];for(let i=0;i<7;i++){const q=i/6;L.push([xf+h*.3-(1-q)*(60+110*f)*(.5+.5*z),y+(i%2)*3,(13+13*q)*(.5+.5*z),h*(.22+1.12*Math.pow(q,1.5))*(1+.12*Math.sin(TN*13+i*2)),h*(.12+.62*q),i+3])}LB.matiere.criniere(X,L,TN,'feu')}
-      for(let i=0;i<7;i++){const q=(TN*2.6+i/7)%1;goutte(X,xf-10-q*120,y-h*(.9-.5*q)-20*q+Math.sin(i*3+TN*9)*5,-.5-q,4.5*(1-q)*z,.9)}X.restore()}
-    V.forEach(([vx,vy,s],j)=>{const c0=[vx-14*s,vy-17*s],tP=KI*cl((c0[0]-x0)/(x1-x0)),q=cl((u-Math.max(0,tP-.12))/.22);if(q>0&&q<1&&u<KI){const to=[xf-6,HYF-58],a=prend(TH[j])?CB():c0,[fx,fy]=traj(a,[lerp(a[0],to[0],.3),a[1]-(a===c0?70:20)],to);FX_.ruban(X,fx,fy,Math.max(0,q-.45),q,.9,TN,TR.flam);goutte(X,fx(q),fy(q),Math.atan2(fy(q)-fy(Math.max(0,q-.04)),fx(q)-fx(Math.max(0,q-.04))),5,1)}
-      retour(u,c0,j)});
-    if(u>=KI){const v=u-KI;for(const i of IDS){const Q=SL[i],w=v-Math.abs(Q.x-x1)/900;if(w>0){const k=ez(cl(w/.3))*(1-sm((w-.3)/.45));if(k>.03)LB.matiere.flammes(X,[[Q.x-46*Q.s,Q.y+2,13*Q.s,62*Q.s*k,i],[Q.x+12*Q.s,Q.y+3,14*Q.s,76*Q.s*k,i+2],[Q.x-18*Q.s,Q.y+5,19*Q.s,128*Q.s*k,i+4]],TN)}onde(X,Q.x-18,Q.y,95*Q.s,.2,w/.6,.8);braisesV(X,[Q.x-20,Q.y-60*Q.s],w/1.2,LB.lowMem?3:7,70,i*7+1,true,Q.y)}frappe(X,T0,v,100,77,SL[LD].y)}},
-  petals(u,L,ser){const th=srcOK(ser,x=>x.k==='vill'),T0=chest(LD),V=th?sleepAt(th):null,c0=V?[V[0]-14*V[2],V[1]-17*V[2]]:null;
-    if(c0){if(u<.26){const a=prend(th)?CB():c0,[fx,fy]=traj(a,[lerp(a[0],L[0],.5),Math.min(L[1],a[1])-(a===c0?56:20)],L),q=sm(u/.18),b=sm((u-.1)/.15);FX_.ruban(X,fx,fy,b*.98,q,1,TN,TR.flam);if(q<1)goutte(X,fx(q),fy(q),Math.atan2(fy(q)-fy(Math.max(0,q-.04)),fx(q)-fx(Math.max(0,q-.04))),5.4,1)}retour(u,c0,0)}
-    if(u>.14&&u<.4)rayons(X,L,(u-.14)/.26,42,9,3,['#f2a43a','#fffbea']);
-    /* la lanterne la rend au centuple : trois tresses de feu et leurs pétales */
-    const mm=[lerp(L[0],T0[0],.5),Math.min(L[1],T0[1])-88],[fx,fy]=traj(L,mm,T0),q=cl((u-.16)/(KI-.16)),e=q*q*.35+q*.65;
-    if(u>.16&&u<KI+.28){const tl=u<KI?Math.max(0,e-.55):.45+.54*sm((u-KI)/.28);for(let j=0;j<3;j++){const w=v=>j*2.094+v*9-u*6,R=v=>25*Math.sin(cl(v)*Math.PI);feu(v=>fx(v)+Math.cos(w(v))*R(v)*.5,v=>fy(v)+Math.sin(w(v))*R(v),tl,Math.max(tl+.021,e),1.1,TN+j,TR.fort)}}
-    for(let i=0;i<(LB.lowMem?12:24);i++){const r=(i*.618)%1,v=cl((u-.17-i*.0045)/(KI-.16));if(v<=0)continue;let x,y,a,r1=4.4+r*2;if(v<1){const g=v*v*.35+v*.65,w=i*2.4+g*10-u*5,R=(24+r*14)*Math.sin(g*Math.PI);x=fx(g)+Math.cos(w)*R*.6;y=fy(g)+Math.sin(w)*R;a=Math.atan2(fy(Math.min(1,g+.03))-fy(Math.max(0,g-.03)),fx(Math.min(1,g+.03))-fx(Math.max(0,g-.03)))}
-      else{const z=u-KI;if(z>1.05)continue;const w=i/24*TAU+z*(5-2*z),R=mix(18,60+38*r,ez(cl(z/.35)))*(1-.5*sm((z-.35)/.6));x=T0[0]+Math.cos(w)*R;y=T0[1]+Math.sin(w)*R*.42+(r-.5)*60*cl(z*3)-(40+90*r)*z*z;a=Math.atan2(Math.cos(w)*.42-.5*z,-Math.sin(w));r1*=1-sm((z-.25-r*.2)/.5)}goutte(X,x,y,a,r1,1)}
-    if(u>=KI)frappe(X,T0,u-KI,110,87,SL[LD].y)},
   r2(u,L){CF3.dev(X,L)}};   /* rage 2 : l'arbre du chemin (29-contres-rages.js) */
-/* la flamme empruntée revient à sa bougie */
-function retour(u,c0,j){const q=cl((u-.72-j*.05)/.4);if(q<=0||q>=1)return;const T0=chest(LD),e=sm(q),[fx,fy]=traj(T0,[lerp(T0[0],c0[0],.5),T0[1]-60],c0);FX_.ruban(X,fx,fy,Math.max(0,e-.22),e,.7,TN,TR.flam);goutte(X,fx(e),fy(e),Math.atan2(fy(e)-fy(Math.max(0,e-.03)),fx(e)-fx(Math.max(0,e-.03))),4,1)}
 /* ===== la fin : les flammes convergent, le bouclier enfle, l'onde roule sur eux ===== */
 const drawEnd=(t,L)=>{if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;GF1.charge(X,u,L,E.channel);
   if(u>E.channel-.25&&u<E.boom){const v=cl((u-E.channel)/(E.boom-E.channel)),r=lerp(E.r0,E.r1,ez(v)),n=LB.lowMem?9:18;
@@ -288,5 +217,5 @@ const drawEnd=(t,L)=>{if(S.mode!=='ko')return;const E=P1.end,u=t-S.koT;GF1.charg
 /* pièces des sorts, cuites d'avance pendant l'entrée (EG.amorce) */
 const amorce=()=>{const c=X;GC3.cuire(1);for(const f of[0,1,2.6])plaque(c,0,0,0,1,f,1);spr(c,'plF',BXP,plqF,0,0,0,1);for(let j=0;j<3;j++)spr(c,'ec'+j,BXC,eclat(j),0,0,0,1);epine(c,0,0,0,1,1,.5);roseV(c,0,0,0,1,.5,1);eclot(c,0,0,0,1,.5);cloche(c,0,0,1,1,0,0,0);
   for(let j=0;j<2;j++)spr(c,'fe'+j,[-4,-15,30,24],feuille(j),0,0,0,1);spr(c,'pq',[-10,-22,24,28],piquant,0,0,0,1);spr(c,'pe',BXT,petP,0,0,0,1);spr(c,'peR',BXT,petR,0,0,0,1)};
-return{doigts,goutte,frappe,armeP,rayons,braisesV,traj,TR,chest,ecY,epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd,amorce}})();
-const {epine,roseV,liana,ronce,vineS,racinePousse,impactV,roseBurst,relFx,drawEcorce,drawThorn,drawLiane,drawLianeR,drawWalker,walkerVortex,CTR,drawEnd}=SO;
+return{doigts,goutte,frappe,armeP,rayons,braisesV,traj,TR,chest,ecY,epine,roseV,liana,ronce,vineS,impactV,roseBurst,drawEcorce,drawThorn,drawLiane,drawLianeR,CTR,drawEnd,amorce}})();
+const {epine,roseV,liana,ronce,vineS,impactV,roseBurst,drawEcorce,drawThorn,drawLiane,drawLianeR,CTR,drawEnd}=SO;

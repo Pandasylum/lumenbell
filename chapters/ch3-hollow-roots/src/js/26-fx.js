@@ -41,16 +41,12 @@ const RACINE_FX={ombre:'#0c0b06',terre:['#0a0c07','#1c2114','#2e3520'],clair:['#
   bras:{w:[40,12],dessus:.3,flanc:.72,noeud:5,epine:[3,13],doigt:[11,2.5],seve:[.1,.04]},      /* bandes (part de la largeur), pas des nœuds et des épines, fissure de sève (part de la largeur) */
   ronce:{flanc:.62,lisere:.55,goutte:3.2,mottes:5}};
 function lerpC(a,b,u){const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return'rgb('+pa.map((v,i)=>Math.round(v+(pb[i]-v)*u)).join(',')+')'}
-function flowers(c,x,y,d,seed){if(d<=0)return;const r=rndS(seed*7+3);for(let i=0;i<6;i++){const fx=x-40+r()*70,fy=y+2+r()*8,g=ezo((d-i*.06)/.5);if(g<=0)continue;
- c.save();c.translate(fx,fy);c.scale(g,g);c.strokeStyle='#4f7a34';c.lineWidth=1.2;c.beginPath();c.moveTo(0,0);c.lineTo(0,-7);c.stroke();
- c.fillStyle=i%3?'#efe6d2':'#e6efc9';for(let k=0;k<5;k++){const a=k*1.2566;c.beginPath();c.ellipse(Math.cos(a)*3,-7+Math.sin(a)*2,2.6,1.5,a,0,7);c.fill()}c.fillStyle='#d9a441';c.fillRect(-1,-8,2,2);c.restore()}}
 
 /* ---------- les contres (ambre) ---------- */
 function hitStar(c,p,u,big){if(u<0||u>.5)return;const v=u/.5;star(c,p[0],p[1],(big||170)*(1-v*.7),14,.1,'rgba(255,214,110,.8)',.4);star(c,p[0],p[1],(big||170)*.48*(1-v),14,.4,'#fffbea',.4);
  c.save();c.globalAlpha=1-v;const L=185*ez(clp(v*2.2,0,1));LB.matiere.rais(c,p[0],p[1],L*.3,L,13,.2,5*(1-v*.5),LAM_A);c.restore()}
 
 
-function groundRings(c,p,u,n,R){for(let i=0;i<n;i++){const q=(u-i*.15)/.9;if(q>0)LB.fx.onde(c,p[0],p[1],40+R*q,8+R*.16*q,q,17,OND_A,i*2)}}
 function bolt(c,a,b,seed,w,al){const r=rndS(seed),pts=[a];const n=9;for(let k=1;k<n;k++){const q=k/n;pts.push([lerp(a[0],b[0],q)+(r()-.5)*46,lerp(a[1],b[1],q)+(r()-.5)*12])}pts.push(b);
  LB.matiere.coule(c,pts,w*1.5,al,gt,'or');return pts}
 /* phase II : brin de ronce de la masse (ceintures, racines de la masse, jet de ronce, fouet, boule) rendu comme les ronces du décor : tige sombre, face tournée vers la lune plus claire, liseré de lune, épines pâles.
@@ -58,12 +54,9 @@ function bolt(c,a,b,seed,w,al){const r=rndS(seed),pts=[a];const n=9;for(let k=1;
 /* ---------- pauses habitées et temps forts (table DY3_T, 06-tables.js) : dessin seul ; accroches dans 28-p1-render (bossOv, drawScene), 38-p2-render (draw), 48-p3-fx (stumpLife, stag) ---------- */
 const DY3=(()=>{
   const T=DY3_T,TF=LB.fx.temps(T.teinte),sm=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
-  let k=0,idT=0,lt=-1,St=null,hp=0,rg=false,c=0,cT=0,kk=0,mar=null;
+  let k=0,idT=0,lt=-1,St=null,hp=0,rg=false,c=0,cT=0,kk=0;
   /* creux d'un sort : le boss n'a aucun geste à faire pendant que son sort court (0 = aucun) */
-  function creux(t){const Z=T.creux;mar=null;if(!(Z.k>0)||S.mode!=='play'||S.cnt||S.roar||!S.ser||S.ser.rage||S.ser.fin||S.ser.fail||fixe())return 0;
-    if(S.ph===1){for(const th of S.th){if(th.res||th.ser!==S.ser||!(th.k==='vill'||th.k==='hid'))continue;if((th.learn||t>th.ti-P1.walk+Z.dep)&&t<th.ti-Z.fin&&(!mar||th.ti<mar.ti))mar=th}return mar?Z.bande:0}
-    if(S.ph===2){let st=-1,sp=null;for(const th of S.th){if(th.st==null||th.st>t)continue;if(th.st>=st){st=th.st;sp=th.sp}}
-      return (sp==='marcheur'||sp==='vfinal')&&t-st>Z.chefDe&&S.th.some(x=>x.st===st&&x.sp===sp&&!x.res&&t<x.ti-Z.fin)?Z.chef:0}
+  function creux(t){const Z=T.creux;if(!(Z.k>0)||S.mode!=='play'||S.cnt||S.roar||!S.ser||S.ser.rage||S.ser.fin||S.ser.fail||fixe())return 0;
     if(S.ph===3&&S.part!==2){let sp=null;for(const x of S.sps||[])if(x.ser===S.ser&&!x.cut&&x.st<=t&&(!sp||x.st>=sp.st))sp=x;if(!sp)return 0;const de=Z.soucheDe[sp.nm];
       return de!=null&&t-sp.st>de&&S.ser.th.some(x=>!x.res&&x.sp===sp.nm)?Z.souche:0}
     return 0}
@@ -79,13 +72,12 @@ const DY3=(()=>{
     const r=!!S.roar;if(r&&!rg)TF.rage();rg=r;
     TF.cam(c,HXF+(g[0]-HXF)*T.cam.vers,HYF-T.cam.haut,f)}
   function bande(ov,t){if(kk<=0||S.mode!=='play')return;const B=T.bande,k=kk;
-    if(c>0&&mar){const M=T.creux.meneur,w=.5+.5*Math.sin(t*M.f);addO(ov,LD,{raise:c*M.raise*(.75+.25*w),reach:c*M.reach*w})}   /* le meneur fait signe au villageois d'avancer */
     for(const i of IDS){const w=Math.sin(t*B.f-SL[i].x*B.kx);addO(ov,i,{bow:k*(B.bow+B.onde*w),nod:k*B.nod*(.5+.5*Math.sin(t*B.f*.5-SL[i].x*B.kx+1))})}}
   function chef(P,t){const k=kk*(1-CTN.g);if(k<=0)return P;const C=T.chef,I=D2.IDLE,w=Math.sin(t*C.f);
     const G=Object.assign({},I,{hip:[I.hip[0]+C.hip[0],I.hip[1]+C.hip[1]],lean:I.lean+C.lean,hd:I.hd+C.hd+C.tete*w,cape:C.cape*(.7+.3*w),sa:I.sa+C.sa,jaw:I.jaw+C.jaw});
     const j=P.jaw,Q=D2.lp(P,G,k);Q.jaw=j+C.jaw*k;return Q}
   function souche(S2,A,t){const k=kk;if(k<=0)return;
-    /* creux d'un sort : le poing libre se soulève un peu et se replante, lentement, doigts qui s'ouvrent (jamais un poing levé par le sort, ni la main enfoncée qui pousse un Porteur) */
+    /* creux d'un sort : le poing libre se soulève un peu et se replante, lentement, doigts qui s'ouvrent (jamais un poing levé par le sort) */
     if(c>0){const Q=T.creux.poing;for(const n of['L','R']){const a=A[n];if(!a||a.fi[1]<-20||a.dig>=1)continue;const v=Math.max(0,Math.sin(t*Q.f+(n==='L'?0:Math.PI)));a.fi=[a.fi[0]-c*Q.dx*v*(n==='L'?-1:1),a.fi[1]-c*Q.h*v*v];a.open=Math.min(1,(a.open||0)+c*Q.open*v)}}const Z=T.souche,w=.5+.5*Math.sin(t*Z.f);S2.vein=Math.max(S2.vein||0,k*Z.vein*(.6+.4*w));
     for(const n of['L','R']){const a=A[n];if(!a)continue;const v=.5+.5*Math.sin(t*Z.f+(n==='L'?0:Math.PI));   /* un bras après l'autre */
       a.dig=Math.max(a.dig||0,k*Z.dig);a.open=(a.open||0)-k*Z.open*v;a.el=[a.el[0],a.el[1]-k*(Z.coude[0]+Z.coude[1]*v)]}}

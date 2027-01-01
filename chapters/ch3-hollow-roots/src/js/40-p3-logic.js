@@ -60,5 +60,5 @@ function bossDown3(){S.ser=null;S.held=false;$('ward').classList.remove('down');
   if(S.part!==2){S.mode='trans';S.transT=S.cnt.t0;S.wd=S.wd||{};S.wd.armR=1;scene3('trans',startPart2);return}
   S.mode='ko';S.wd=S.wd||{};S.wd.ant=1;LB.feats.won(3,S.ph||1,{hp:S.hp,final:(S.ph||1)===3});S.koT=S.cnt.t0;scene3('out',fin3)}
 /* la souche s'est fendue, le cerf en est sorti : seconde partie, PV du boss remis à neuf, blessures gardées (la souche et le bras restent au sol) */
-function startPart2(){LB.scene.fin();S.part=2;S.p2T=gt;S.ragesN=0;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.rv=null;S.roar=null;S.last=null;S.sn=0;if(!S.d.trial)S.flashHit=0;   /* la naissance a déjà rendu la lumière */
+function startPart2(){LB.scene.fin();S.part=2;S.p2T=gt;S.ragesN=0;S.bossMax=S.bossHp=S.d.bd.hp3;Object.assign(S,LB.rageState.fresh());S.th=[];S.sps=[];S.ser=null;S.cnt=null;S.cfx=null;S.rv=null;S.roar=null;S.last=null;if(!S.d.trial)S.flashHit=0;   /* la naissance a déjà rendu la lumière */
   S.mode='play';S.held=false;S.nextAt=gt+1.2;hud()}

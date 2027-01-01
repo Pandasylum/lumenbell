@@ -1,5 +1,5 @@
 /* ---------- VI : le villageois (même planche, même outil que les égarés : c'est de lui qu'ils naissent). Pieds en 0, environ 100 de haut, tourné vers la gauche.
-   Sert au combat, dans les trois phases ; le cortège du décor et les cinématiques ont PERSO (14-villageois.js). ---------- */
+   Sert aux égarés qui arrivent et à leur entrée (29-egares-bande.js) et à la fin du cerf (48-p3-fx.js) ; le cortège du décor et les cinématiques ont PERSO (14-villageois.js). ---------- */
 let VI_RAC=null;const VI=(()=>{const {vol,trait,plein,DRAP,BOIS,membre,ligne,plie,main,prof,jupe,mix,sm,cl,pose,cr,rubanP}=EG,TA=6.2832;
 const CH=[['#4a3322','#8a5c3e','#cf9a72','#f0c79a'],['#4a3626','#8c654a','#d3a582','#f3cfa8'],['#43301f','#7f5a3c','#c08e66','#e6ba8c']],CUIR=['#130c07','#241810','#3f2b1b','#62462c'];
 const HAB=[{drap:'brun',cape:'olive',coif:0,l:1,barbe:1},{drap:'ardoise',cape:'lin',coif:1,l:1.06},{drap:'rouille',cape:'brun',coif:2,l:.98}];

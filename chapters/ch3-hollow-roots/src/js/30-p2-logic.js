@@ -5,7 +5,7 @@ Object.assign(SPELLS,{
   fouet(dk,fin){   /* fin : ce fouet perd un coup au dernier assaut (8 au plus en Normal : les deux ; 10 en Difficile : le premier) */
     const c=P2.fouet;return{th:c.hit.slice(0,fin?2:c.n[dk]).map((h,j)=>({k:'fouet',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'fouet'}},
   racine(dk){const c=P2.racine;return{th:c.hit.slice(0,c.n[dk]).map((h,j)=>({k:'racine',g:'tap',dt:h,lead:c.lead,j})),kind:'att',cn:'pluie'}},
-  /* Boule : la chaîne traverse (tenir jusqu'à la fin du passage), rappelée vers le haut, relancée au ras du sol : on relâche à l'impact comme pour un villageois. Difficile : Relâche piégée, un tap à trap entre les deux */
+  /* Boule : la chaîne traverse (tenir jusqu'à la fin du passage), rappelée vers le haut, relancée au ras du sol : on relâche à l'impact comme pour tout tenir. Difficile : Relâche piégée, un tap à trap entre les deux */
   boule(dk){const c=P2.boule,o=[];c.pass.forEach(([a,b],j)=>o.push({k:'pass',g:'pass',dt:b,w:b-a,lead:b,j}));c.contact.forEach((t,j)=>o.push({k:'ball',g:'rel',dt:t,lead:t,j,vtx:1,from:t-c.tenue[dk],sig:TENIR.sig}));
     if(dk==='hard')o.push({k:'trap',g:'tap',dt:c.trap,lead:c.trap});return{th:o,kind:'att',cn:'onde'}},
   etreinte(dk){const c=P2.etreinte,o=c.coups.slice(0,dk==='easy'?2:4).map((t,i)=>({k:'etr',g:'tap',dt:t,lead:1.3,i,n:4,side:i%2?1:-1})),b=c.brume;
@@ -30,4 +30,4 @@ function turn2(){
   comboSeries()}
 const restOf=ser=>S.dk==='hard'&&ser&&ser.combo?P1.rest.hard:0;
 /* le contre d'une série : celui de son dernier sort ; rages et dernier assaut ont le leur */
-const CN2={brume:'brume',fouet:'fouet',racine:'pluie',boule:'boule'};   /* liens, fouet, pluie : contres propres (planche c3-contres v3, 38-p2-render.js) */
+const CN2={brume:'brume',fouet:'fouet',racine:'pluie',boule:'boule'};   /* fouet, pluie : contres propres (planche c3-contres v3, 38-p2-render.js) */

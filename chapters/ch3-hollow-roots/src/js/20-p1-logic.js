@@ -33,11 +33,10 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   let fouets=0;
   for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'&&(dk!=='hard'||!fouets++)));sp.nm=nm;
     const first=Math.min(...sp.th.map(x=>x.dt-(S.ph===3&&x.g==='pass'?x.w:0))),last=Math.max(...sp.th.map(x=>x.dt));let start=0;
-    if(prev){const vv=prev.kind==='vill'&&sp.kind==='vill',mixed=(prev.kind==='vill')!==(sp.kind==='vill');
-      start=Math.max(prev.start,ceilG(prev.last+(vv?P1.gap:Math.max(fl,mixed?gd:0))-first))}
-    /* phase III : une tenue (relâcher, Brame) a besoin du même délai qu'un villageois des phases I et II (garde-fou gd) après le coup précédent, sinon pas le temps de recharger */
+    if(prev)start=Math.max(prev.start,ceilG(prev.last+fl-first));
+    /* phase III : une tenue (relâcher, Brame) a besoin du délai du garde-fou (gd) après le coup précédent, sinon pas le temps de recharger */
     if(prev&&(S.ph===3||sp.th.some(x=>x.k==='flam'||x.k==='brume'))){const hr=Math.min(...sp.th.filter(x=>x.g==='rel').map(x=>x.vtx?x.from+gd-TENIR.ecart:x.dt));if(hr<1e9)start=Math.max(start,ceilG(prev.last+gd-hr))}
-    if(prev){const signe=Math.min(...sp.th.map(x=>Math.max(0,x.dt-(x.k==='vill'||x.k==='hid'?Math.min(x.lead,FINI.vu):x.lead))));start=ceilG(start+LB.combo.apres(prev.fini,start+signe))}   /* un sort à la fois */
+    if(prev){const signe=Math.min(...sp.th.map(x=>Math.max(0,x.dt-x.lead)));start=ceilG(start+LB.combo.apres(prev.fini,start+signe))}   /* un sort à la fois */
     if(o.starts)start=o.starts[items.length];   /* dernier assaut de la phase II : départs fixes de la table (P2.finalAt) */
     sp.start=start;sp.first=start+first;sp.last=start+last;sp.fini=sp.last+FINI.coup;   /* une boule renvoyée a quitté le Veilleur : elle vole pendant que le suivant s'annonce, le contre complet ne vient qu'à la fin */items.push(sp);prev=sp;
     for(const x of sp.th)minSp=Math.min(minSp,start+x.dt-x.lead)}
@@ -54,9 +53,8 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
   if(S.ph===3)for(const sp of items)(S.sps=S.sps||[]).push({nm:sp.nm,st:base+sp.start,ser});   /* phase III : chaque sort est une scène dessinée depuis son départ (48-p3-fx.js) */
   return ser}
 /* une série : taille et sorts du tirage commun (LB.combo) */
-function comboSeries(){const Z=PHs();
-  S.sn=(S.sn||0)+1;const pool=Z.pool.filter(nm=>nm!=='cortege'||S.sn>=P1.cortegeFrom);
-  return plan(LB.combo.suite(S.tir,pool,S.dk,S.rageN,S.ph===3&&S.part===2),gt)}
+function comboSeries(){
+  return plan(LB.combo.suite(S.tir,PHs().pool,S.dk,S.rageN,S.ph===3&&S.part===2),gt)}
 const learning=()=>S.ph===1&&!S.d.trial&&!S.learnTh&&!!P1.learn.on[S.dk]&&!LB.lecon.faite();
 /* ---------- impacts ---------- */
 function placeImpact(t){const fl=dgv().floor;for(let g=0;g<400;g++){const c=S.th.find(o=>!o.res&&Math.abs(o.ti-t)<fl-1e-6);if(!c)break;t+=GRID}return t}
@@ -70,7 +68,7 @@ function tardC3(){if(S.th.some(h=>!h.res&&h.g==='tap'&&h.ti>gt&&h.ti-gt<TENIR.ta
 const chuteC3=th=>th.chute||(th.tot!=null?TENIR.boule:TENIR.chute);   /* du dôme brisé au coup */
 const totC3=th=>th.tot+chuteC3(th)-TENIR.boule;   /* pour le dessin : début de la chute de la boule, pour qu'elle touche au coup */
 function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!=null&&th.tot==null){th.tot=gt;th.chute=TENIR.chute}   /* boule gardée sans jamais relâcher : le dôme cède, elle retombe sur lui (chute : en combien de temps), puis touche */
-  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,chuteC3(th));S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps, ou villageois manqué : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
+  if(!th.choc&&(th.tot!=null||th.g==='pass'))return cedeC3(th,chuteC3(th));S.hp=Math.max(0,S.hp-1);S.hits++;LB.feats.hit(th.sp);S.hurtT=gt;if(!th.choc&&th.g==='rel'&&th.tot==null&&(!th.vtx||th.vx!=null))briseC3(th.ser,!S.held);   /* tenu trop longtemps : le dôme cède au coup (28-p1-render.js, heroFeedback) ; pas tenu : le sort frappe, sans dôme */
   S.shake=Math.max(S.shake,12);th.ser.fail=true;LB.parfait.fin();
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
@@ -106,7 +104,7 @@ function releaseEvent(d){const D=dgv();let best=null;
   {const L=S.th.find(th=>th.learn&&!th.res);if(L){if(L.vx!=null&&(L.plein||gt>=L.ti-D.act))okTh(L,false);return}}   /* leçon : lâchée trop tôt, la boule se défait et le sort attend encore */
   /* tenir à vortex (phases II et III, planche c3-tenir-vortex) : lâcher pendant le vortex, avant la fenêtre de parade = trop tôt : le dôme se brise, la boule retombe sur le Veilleur (1 PV) */
   for(const th of S.th){if(th.res||th.g!=='rel')continue;if(gt>=th.ti-D.act&&gt<=th.ti+D.win-D.act){if(!best||th.ti<best.ti)best=th}}
-  /* sauf si ce relâcher vise une autre tenue dans sa fenêtre (un Porteur au contact pendant qu'un vortex tourne) : celle-là est jugée, le vortex attend la tenue suivante */
+  /* sauf si ce relâcher vise une autre tenue dans sa fenêtre (une autre tenue au contact pendant qu'un vortex tourne) : celle-là est jugée, le vortex attend la tenue suivante */
   if(!best){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vx!=null).sort((a,b)=>a.ti-b.ti)[0];
     if(v&&gt<v.ti-D.act){romptC3(v);return}}
   if(!best)return;
@@ -114,7 +112,7 @@ function releaseEvent(d){const D=dgv();let best=null;
   const j=LB.hero.judgeRelease(d,S.dk);   /* règle commune (LB.hero) */
   if(j==='late')return;   /* charge éteinte : relâcher ne repousse plus, il passe le dôme */
   if(j==='ok')okTh(best,gt<=best.ti+1e-6&&best.ti-gt<=D.perfect);   /* parfait = relâché dans les 0,13 s AVANT le contact, comme l'appui des autres gestes (avant : |écart| ≤ 0,13, donc aussi après le contact, fenêtre doublée) */
-  else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false;LB.parfait.fin()}}   /* tap sur un villageois : il tombe mal, série cassée, 0 PV */
+  else{best.res='bad';best.okT=gt;best.ser.fail=true;best.ser.perfect=false;LB.parfait.fin()}}   /* relâché avant la charge : série cassée, 0 PV */
 /* ---------- tours du boss ---------- */
 function arrive(g){if(g>2||S.ga!==g)return;S.ga=g+1;if(S.foretT==null)S.foretT=gt;const A=P1.arrive;P1.groups[g].forEach((i,j)=>{S.arr[i]=gt+A.delay+j*A.step})}
 const thrKeys=()=>LB.rageHp(S.d.bd,S.ph===3?3:1);
@@ -137,7 +135,6 @@ function endSeries(){const ser=S.ser;S.ser=null;S.last=ser;
     const ct=big?null:D2.ctrTime(kind);   /* sort simple : son contre touche à ct.hit, avec le coup porté commun (arrêt sur image) */
     S.cnt={t0,cn:kind,ser,dmg:LB.hitDmg(R.dmg,LB.perfSeries(ser.ns,ser.np)),hit:false,hitAt:ct?ct.hit:big?R.hitBig:last.k==='brume'?FL.H:R.hit,dur:ct?ct.dur:big?R.durBig:R.dur,stop:ct?LB.impact.T.stop:0};LB.feats.unlock('k-riposte');
     S.cfx={t0,kind,ser,len:ct?ct.len:P2.fx.len[kind]||2.2};if(ser.fin)LIEU.avance();
-    if(kind==='liens')S.cfx.src=ser.th.filter(x=>x.k==='vill'&&x.res==='ok').sort((a,b)=>b.ti-a.ti)[0]||null;   /* la bougie dont la flamme part (28-p1-render.js) */
     if(kind==='rage'&&ser.rage)S.brk['r'+ser.rage]=t0;   /* la branche maîtresse : le contre de la rage 1 la fend, celui de la rage 2 la fait tomber (38-p2-render.js) */
     return}
   const last=ser.th.filter(x=>x.sp!=='semis').reduce((a,b)=>b.ti>a.ti?b:a,ser.th[0]),kind=ser.fin?'fin':CN[last.sp]||'bell';
@@ -181,11 +178,6 @@ function update(dt){
   if(S.roar&&gt>=S.roar.t1)S.roar=null;
   /* vortex du tenir (phase III, et boule du chef) : il naît sur le premier tenir en attente, dès que la tenue est chargée (LB.HERO_T.release.min) et que le sort appelle la tenue (th.hs) ; jamais sans maintien */
   if(S.held&&!S.tired&&gt-S.pressT>=REL.min){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vx==null&&gt>=v.hs&&S.pressT<=v.hs+(v.pa?TENIR.passe:TENIR.grace))v.vx=Math.max(S.pressT+REL.min,v.hs)}
-  /* villageois (phases I et II) : le vortex du relâcher (th.vy, dessin seul : 28-p1-render.js, miniVortex) naît quand la tenue est chargée près du contact ; il se défait si on lâche (th.vyEnd) */
-  if(S.ph<3){const pend=S.th.filter(th=>!th.res&&th.g==='rel'&&th.k==='vill').sort((a,b)=>a.ti-b.ti)[0];
-    if(pend){if(S.held&&!S.tired&&gt-S.pressT>=REL.min&&gt>=pend.ti-1.6){if(pend.vy==null||pend.vyEnd!=null){pend.vy=gt;pend.vyEnd=null}}else if(pend.vy!=null&&pend.vyEnd==null)pend.vyEnd=gt}}
-  /* porteur (phase III) : même naissance visuelle du vortex (th.vy, dessin seul, aucune règle de jeu) ; jamais pendant un vortex de tenir, jamais sans maintien */
-  if(S.ph===3&&S.held&&!S.tired&&gt-S.pressT>=REL.min&&!S.th.some(th=>!th.res&&th.g==='rel'&&th.vx!=null)){const v=S.th.filter(th=>!th.res&&th.g==='rel'&&th.vtx===0).sort((a,b)=>a.ti-b.ti)[0];if(v&&v.vy==null&&gt>=v.hs&&gt<=v.ti)v.vy=Math.max(S.pressT+REL.min,v.hs)}
   for(const th of S.th){if(th.res)continue;
     if(th.learn){leconC3(th,dt);continue}
     if(th.k==='lianeR'&&th.par&&th.par.res&&th.par.res!=='ok'){th.res='skip';th.okT=gt;continue}   /* liane manquée : elle n'est pas au sol, pas de retour */

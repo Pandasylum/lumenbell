@@ -9,7 +9,7 @@ const EXT={},EKH=.9,EKX=15,hzE=Q=>Math.round((.09+clp((488-Q.y)/150,0,.9)*.5)*10
 const bossHurt=(o,u)=>{if(u<0||u>1)return;const a=PIC(u,-.02,.12,1),r=Math.sin(clE((u-.12)/.88)*Math.PI*2)*(1-u)*.25;
   o.hx=(o.hx||0)+(a+r)*24;o.bow=(o.bow||0)-.3*a-.1*r;o.tw=(o.tw||0)-1.1*a;o.crouch=(o.crouch||0)+9*a;o.nod=(o.nod||0)-.28*PIC(u,0,.2,1);o.raise=Math.max(o.raise||0,.34*PIC(u,.02,.2,.8));o.pasF=(o.pasF||0)+15*smE(u/.2)*(1-smE((u-.6)/.4));o.levF=(o.levF||0)+7*PIC(u,.02,.12,.24)+5*PIC(u,.6,.78,.98);o.rac=(o.rac||0)+.12*a;o.eyes=.3+.7*u;o.mouth=1-.7*u;o.ouv=.5*a;o.calme=0};
 /* élan des lanceurs : corps entier, mêmes instants que le jeu (armer, lâcher, impact) */
-function elan(t,ov){const mr=S.th.reduce((m,x)=>x.k!=='vill'&&x.k!=='hid'?m:Math.max(m,x.learn&&!x.res?1:smE((t-x.ti+P1.walk+.3)/.5)*(x.res?1-smE((t-(x.okT||x.mT||x.ti)-.6)/.6):1)),0);if(mr>0)for(const i of IDS){const p=ov[i]||(ov[i]={});if(p.calme==null)p.calme=1-mr;if(i===LD&&p.reach&&p.raise<.6){p.reach*=1-.6*mr;p.raise=(p.raise||0)+.3*mr*Math.min(1,p.reach*4)}}
+function elan(t,ov){
   const add=(i,o)=>{const p=ov[i]||(ov[i]={});for(const k in o){if(!o[k]&&o[k]!==0)continue;if(k==='serre0')p.serre=o[k];else p[k]=(p[k]||0)+o[k]}};
   const jet=(i,L,arme,f,t)=>{const a=pulsE(t,L-arme,L-arme*.35,L-.14,L+.02),j=PIC(t,L-.1,L+.07,L+.62),pl=smE((t-L+.16)/.18)*(1-smE((t-L-.45)/.5));
       add(i,{tw:(-1.15*a+1.35*j)*f,bow:(-.13*a+.24*j)*f,hx:(9*a-17*j)*f,crouch:(7*a+5*j)*f,pas:-17*pl*f,lev:(9*PIC(t,L-.18,L-.06,L+.02)+5*PIC(t,L+.45,L+.7,L+.95))*f,nod:(-.1*a+.16*j)*f,rac:(-.06*a+.12*j)*f,serre:.55*a-.3*j,ouv:.7*j-.2*a})};
@@ -19,8 +19,7 @@ function elan(t,ov){const mr=S.th.reduce((m,x)=>x.k!=='vill'&&x.k!=='hid'?m:Math
     else if(th.k==='liane'||th.k==='lianeB'){jet(i,A-.5,.5,.9,t);const w=pulsE(t,A-1.7,A-1.35,A-.75,A-.52),p=t*13;add(i,{tw:.35*Math.sin(p)*w,hx:4*Math.cos(p)*w,bow:.05*Math.sin(p+1)*w,crouch:3*w});
       if(th.res==='ok'){const y=PIC(t,A+.05,A+.2,A+1.1);add(i,{hx:-22*y,tw:.8*y,pas:-14*y,lev:6*PIC(t,A+.05,A+.12,A+.2)})}}
     else if(th.k==='lianeR'&&th.res!=='skip'){const p=pulsE(t,A-.75,A-.5,A-.45,A-.35),y=PIC(t,A-.47,A-.15,A+.5);add(i,{hx:-10*p+24*y,tw:.7*p-1.1*y,crouch:5*p+7*y,pasF:14*y,levF:7*PIC(t,A-.4,A-.28,A-.16),serre:.6*Math.max(p,y)})}
-    else if(th.k==='bram'&&!th.seed&&!th.i){const A0=th.st+P1.rage1.coil.t0;CTN.appelle(add,i,t-A0);}
-    else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk,a=PIC(t,s0-.8,s0-.3,s0+.05),j=PIC(t,s0-.15,s0+.1,s0+.7);add(i,{tw:-.7*a+.9*j,hx:6*a-10*j,crouch:4*a+4*j,bow:.1*j,ouv:.6*j})}}
+    else if(th.k==='bram'&&!th.seed&&!th.i){const A0=th.st+P1.rage1.coil.t0;CTN.appelle(add,i,t-A0);}}
   FL.gestes(t,ov);
   /* cri de rage : ils se ramassent, puis se dressent et hurlent, l'un après l'autre */
   if(S.roar&&S.mode==='play'){const u=t-S.roar.t0;for(const i of IDS){const v=u-.05-Math.abs(SL[i].x-SL[LD].x)/900,a=PIC(v,0,.22,.42),j=pulsE(v,.26,.5,1.2,1.75);add(i,{crouch:15*a-7*j,bow:.2*a-.26*j,hx:-5*a+5*j,nod:.3*a-.42*j,rac:-.05*a+.13*j,gon:1.4*j,ouv:.8*j});const p=ov[i];p.mouth=Math.max(p.mouth||0,j>0?1:0)||undefined;p.raise=Math.max(p.raise==null?0:p.raise,.42*j)}}
@@ -117,7 +116,7 @@ const bandes=u=>{const k=1-ez(w(u,A.bandes[0],A.bandes[0]+A.bandes[1]));if(k>0){
 const PENTE={3:[.52,.72],4:[.55,.55],5:[-.42,.95]};
 return{PENTE,Q0,CH,bandes,on:()=>S.mode==='intro'&&S.ph===1,arr,vill,villageois,pose,ov,reseau,relie,bougies,chapeau,devant,hero,cam}})();
 const LI1={},LI1R={raise:0,reach:0,bow:0,nod:0,crouch:0,hx:0,tw:0,lung:0,rac:0,mouth:0};   /* d'un geste au suivant, chacun glisse (LB.lie) */
-function drawBoss(t,ov,acts){const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=S.mode==='intro'?null:rageOf(t),nk=1-.85*(RR?Math.min(1,RR.vk):0),ko=enFin(1);elan(t,ov);prepare(t);const F1=enFin(1);EG.entier(F1);if(F1){FIN1.amorce(PREP.ms,ctxMain.canvas.width/W);FIN1.image();acts=acts.concat(FIN1.pieces(t))}
+function drawBoss(t,ov){let acts=[];const Bt=beat(t),rgE=ov.rg||0,tellK=ov.tellK||0,RR=S.mode==='intro'?null:rageOf(t),nk=1-.85*(RR?Math.min(1,RR.vk):0),ko=enFin(1);elan(t,ov);prepare(t);const F1=enFin(1);EG.entier(F1);if(F1){FIN1.amorce(PREP.ms,ctxMain.canvas.width/W);FIN1.image();acts=acts.concat(FIN1.pieces(t))}
   X.save();X.globalCompositeOperation='screen';let g=X.createRadialGradient(760,330,20,760,330,400);g.addColorStop(0,'rgba(190,230,130,'+(.16+.14*rgE)*nk+')');g.addColorStop(1,'rgba(190,230,130,0)');X.fillStyle=g;X.beginPath();X.arc(760,330,400,0,TAU);X.fill();X.restore();
   const E1=ENT1.on(),EU=t-S.cineT0;web(t,tellK,rgE,E1?ENT1.relie(t):IDS.filter(i=>!arrivalOf(i,t)));if(E1)ENT1.bougies(EU,t);
   const K=ctxMain.canvas.width/W,zc=S.mode==='intro'?1.25:1;

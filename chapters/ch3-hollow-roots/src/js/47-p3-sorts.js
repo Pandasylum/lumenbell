@@ -99,9 +99,6 @@ function gust(c,d,big,seed,bare){if(d<0||d>.75)return;const v=d/.75,r=rnd(seed),
   for(let k=0;k<(big?6:3);k++){const o=(k-(big?2.5:1))*(big?30:24),hd=ez(Math.min(1,v*1.15+.02*k)),tl=ez(Math.max(0,v*1.15-.5)),Q=[],N=12;if(hd-tl<.04)continue;for(let i=0;i<=N;i++){const u=mix(tl,hd,i/N);Q.push([mix(MOUTH[0]-6,VX+DOME*.3,u),mix(MOUTH[1],GYW-80+o,u)+Math.sin(u*7+k*1.3+d*6)*(9+u*9)])}
     const w=(big?10:6.5)*(1-.4*v),A=[],B=[];Q.forEach((q,i)=>{const z=w*Math.sin(i/N*Math.PI);A.push([q[0],q[1]-z*.5]);B.push([q[0],q[1]+z*.5])});fil(c,A.concat(B.reverse()),'rgba(222,230,208,'+(.42*(1-pg(v,.75,1)))+')');tr(c,Q.slice(3,-1),'rgba(246,250,232,'+(.6*(1-pg(v,.7,1)))+')',1.1)}
   for(let i=0;i<n;i++){const o=r(),a=r(),z=8+r()*6;leaf(c,mix(MOUTH[0],VX+DOME*.4,v)+(o-.5)*90,mix(MOUTH[1],GYW-80,v)+(a-.5)*(big?200:120)*Math.min(1,v*2.4),z*Math.min(1,v*6),v*8+i,LEAF[i%4])}}
-/* la racine qui pousse le Porteur : elle rampe derrière lui, deux doigts d'écorce au creux de son dos */
-function pousse(c,tip,b,rk,T){const m=[mix(b[0],tip[0],.5),GYW-2],N=20,e=N*rk,n=Math.floor(e),P=[];for(let i=0;i<=n;i++){const q=bzAt(b,m,tip,i/N);P.push([q[0],q[1]+Math.sin(i*.7+T*2)*3*Math.sin(i/N*Math.PI)])}if(n<N)P.push(bzAt(b,m,tip,rk));if(P.length<4)return;const t=P[P.length-1];
-  rub(c,P.map((q,i)=>[q[0],q[1]+5+Math.sin(i*.8)*3]),[8,7,5,3.4,1],EO,{n:1,seed:71,li:.6,sec:1});rub(c,P,[12,10.5,8.4,6,4],EC,{n:2,seed:72,nl:1,li:.7,rim:1.2,warm:.4,sec:1});for(const s of[-1,1])rub(c,sp([t,[t[0]-7,t[1]+s*9],[t[0]-17,t[1]+s*7]],4),[4,3.2,.5],EC,{li:.8});BN.flux(c,P,.55,T,.2,1.4)}
 /* la terre remuée au bord des moitiés de souche qui s'enfoncent */
 function enfouir(c,k,a){if(k<=0||a<=0)return;c.save();c.globalAlpha*=a*Math.min(1,k*6);for(const [x,w,sd] of[[STX-150,175,3],[STX+160,175,8]]){const r=rnd(sd),F=[];for(let i=0;i<=10;i++){const u=i/10;F.push([x-w+2*w*u,STY+4-(5+r()*9)*Math.sin(u*Math.PI)])}for(let i=10;i>=0;i-=2)F.push([x-w+2*w*i/10,STY+9+(i%4)]);forme(c,spc(F,3),'#16201e',[[spc(F,3).map(q=>[q[0]+4,q[1]-7]),'#27352f']],'#495c4e',1)}c.restore()}
 /* fleur d'ambre du contre : six pétales pleins, chacun s'ouvre à son tour */
@@ -124,4 +121,4 @@ function ghost(c,x,y,s,ph,al,clair){if(al<=0||s<=0)return;const f=hardeIm(clair,
 /* le vortex du tenir : trois bras de matière qui s'enroulent et portent les éléments jusqu'à la boule ; ils naissent avec la tenue et s'avalent quand elle est pleine */
 const VM={bark:{cols:['#a78457','#7ca650','#bba17b','#6ea750']},petal:{cols:['#e5d1c7','#d9e0bb','#dcc8d2']},gust:{cols:['#c09453','#e0b45c','#c38a42','#cce1d3']},fly:{cols:['#dff08a']}};
 function tourbillon(c,m,cols,C,r,k,on,lt,full){const M=LB.matiere;M.bras(c,M.rampe(cols),C[0],C[1],r,100+40*(1-k),lt,on*(1-.55*full)*(.4+.6*k))}
-return{VM,tourbillon,enfouir,leaf,petale,blossom,petals,shards,spike,onde,etau,sapling,acorn,puffball,spores,firefly,bramble,ronce,rameau,seveSol,gust,pousse,flowerA,vesseL,chip,ghost,hardeVient,motte,RON,pieces:K}};
+return{VM,tourbillon,enfouir,leaf,petale,blossom,petals,shards,spike,onde,etau,sapling,acorn,puffball,spores,firefly,bramble,ronce,rameau,seveSol,gust,flowerA,vesseL,chip,ghost,hardeVient,motte,RON,pieces:K}};

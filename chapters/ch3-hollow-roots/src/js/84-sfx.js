@@ -47,7 +47,7 @@ const SND_FX={
   /* rages du cerf (planche c3-rages), mélanges du stock : la harde qui galope (sabots en grappe, sol qui gronde), le cerf de la harde qui se défait en feuilles */
   harde:[['cerf-pietine',.35,.8],['cerf-pietine',.28,.9,.16],['cerf-pietine',.22,.75,.33],['grondement',.2,1.1]],feuilles:[['contre-petales',.32,1.15],['pas-feuilles',.3,.9]],petales:[['contre-petales',.28,1.05],['pas-feuilles',.3,.9,.35],['contre-petales',.36,.95,.6]],
   lantFall:[['clochette',.34,.62],['toucher',.3,1.2]],deerFall:[['poing-sol',.6,.75],['cerf-pietine',.35,.7],['egare-tombe',.4,.8]],   /* la lanterne du Lié sur la pierre ; le corps du cerf qui s'abat */
-  deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],carrier:[['porteur-marche',.4,[.9,1.1]]],
+  deerCall:[['cerf-brame',.5]],hoof:[['cerf-pietine',.45,[.9,1.1]]],fist:[['poing-sol',.5,[.9,1.05]]],spore:[['vesse-eclat',.35,[.9,1.2]]],sporeBig:[['vesse-geante',.45]],swarm:[['essaim',.3]],spin:[['ronde-tourne',.35]],
   /* vie du combat : bruits de fond tirés au hasard, plus discrets que les sorts */
   idleG1:[['egares-grogne',.5,[.85,1.1]]],idleG2:[['egares-grogne-2',.5,[.85,1.1]]],idleWood:[['bois-craque',.4,[.85,1.15]]],idleMass:[['masse-grogne',.5,[.85,1.1]]],idleStump:[['souche-craque',.5,[.85,1.1]]],idleDeer:[['cerf-souffle',.45,[.85,1.1]]],
   /* scènes du 25 déc. 2026 (50 à 55, 79) : mélanges du stock */
@@ -81,7 +81,7 @@ const COUNTER={flam:'cR1',bell:'cBell',shards:'cShards',ray:'cRay',wave:'cWave',
 function guardSfx(z){if(S.crush!==z.db){z.db=S.crush;if(S.crush)sfx('domeBreak')}}   /* tout tenir qui casse (raté ou fatigue) : le dôme se brise, un seul son */
 /* le vortex, phases II et III : rien sans maintien ; la boule pleine crépite */
 function vtxSfx(th){if(th.vx==null)return;if(!th.sx){th.sx=1;sfx('vortex')}if(!th.s2&&gt>=th.ti-dgv().act){th.s2=1;sfx('crackle')}}
-const STEP_EVERY=.55;   /* un pas toutes les 0,55 s à l'approche d'un villageois (la marche dure SP.p1.walk) */
+const STEP_EVERY=.55;   /* un pas toutes les 0,55 s (entrée de la phase, cartons) */
 /* ---------- phase I : lit l'état et joue ce qui vient de changer (appelée à chaque image, hors pause) ---------- */
 /* vie du combat : toutes les IDLE.gap[0] à IDLE.gap[1] s de jeu, un grognement ou un craquement de la phase (jamais pendant une garde tenue : seulement hors cinématique) */
 const IDLE={gap:[4,8],p1:['idleG1','idleG2','idleWood','idleG1'],p2:['idleMass','idleWood','idleMass'],p3:['idleStump','idleWood','idleStump'],p3b:['idleDeer','idleStump','idleDeer']};
@@ -108,10 +108,6 @@ function sfxStep(){idleSfx();foretSfx();
       if(!th.sf&&!th.res&&gt>=th.hs-TENIR.sig){th.sf=1;sfx('flame')}}
     const lc=LAUNCH[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3){sfx(th.seed?'seed':lc[1]);if(!th.seed&&th.k!=='bram'&&th.k!=='brose')sfx((z.vn=(z.vn||0)+1)%2?'egareEffort':'egareEffort2')}}   /* l'égaré qui lance pousse un effort (une voix sur deux) */
-    if(th.k==='hid'&&leapOn(th)&&!th.res){const Lp=leapT();if(!th.sT&&gt>=th.ti-Lp.pre){th.sT=1;if(gt<th.ti)sfx('sol')}if(!th.sJ&&gt>=th.ti-Lp.air){th.sJ=1;if(gt<th.ti)sfx('slap')}}   /* transformation : le sol gronde ; bond : claquement du départ */
-    if(!th.res&&(th.k==='vill'||th.k==='hid')){
-      const walking=th.learn?(gt<th.t0+P1.learn.arrive||(S.held&&(th.p||0)>0&&(th.p||0)<1)):(gt>=th.ti-P1.walk&&gt<th.ti-.2);
-      if(walking&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}}
     /* Semis : le sol gronde quand la poche de sève s'ouvre. Rage 1 : l'égaré frappe le sol, la ronce en colimaçon sort (une fois) ; chaque épine ou la rose part de sa tête (LAUNCH) */
     if(th.k==='bram'&&th.seed&&!th.res&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}
     if(th.k==='bram'&&!th.seed&&!th.i&&!th.ss1&&gt>=th.st+P1.rage1.coil.t0){th.ss1=1;if(gt<th.ti)sfx('slap')}
@@ -148,18 +144,17 @@ function resultSfx(th,z){const r=th.res,k=th.k;
   else if(k==='thorn'||k==='back'||k==='bram')sfx('thornStick');
   else if(k==='p3')sfx(groundTap3(th)?'rootsBreak':BLOC3[th.sp]||'barkBreak',.8);
   else if(k==='liane'||k==='lianeB')sfx('vineDrop');
-  else if(k==='hid'||k==='racine'||k==='etr'||k==='trap')sfx('rootsBreak');
+  else if(k==='racine'||k==='etr'||k==='trap')sfx('rootsBreak');
   else if(k==='fouet')sfx('vineWhip');
   else if(k==='gland')sfx('barkBreak')}
 /* ---------- phase II : même lecture de l'état S, bruitages du stock (aucun fichier nouveau) ---------- */
 const LAUNCH2={ball:[SP.p2.boule.fly,'launchVine'],pass:[.6,'launchVine'],fouet:[.45,'launchVine'],racine:[.5,'sprout'],etr:[.5,'sprout'],trap:[.5,'sprout'],gland:[.4,'launchBark']};
-/* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (marcheur, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
+/* efforts de combat : par sort, [secondes depuis le départ du sort, effet] (brume, boule) ; ou, par coup, [décalage avant le coup, effet, un coup sur n] (fouet, racine, étreinte, glands) */
 const CAST2={brume:[[.1,'chefEffort2'],[P2.brume.bou,'massEffort'],[P2.brume.bou+.05,'breath']],boule:[[1.3,'chefEffort1'],[3.4,'chefEffort2'],[3.5,'massEffort']]};
 const CASTH2={fouet:[-.1,'chefEffort1',2],racine:[-.45,'chefEffort2',9],etreinte:[-.45,'chefEffort1',9],glands:[-.45,'chefEffort1',9]};
 const COUNTER2={brume:'cWave',boule:'cShards',onde:'cWave',rage:'cR1',ult:'cFin'};
 /* contres des sorts simples (planche c3-contres v3) : [temps de la planche (s), effet], fichiers de la racine de sounds/ seulement ; le coup porté (cImpact) part de lui-même à chaque impact */
-const CTR2S={liens:[[.55,'ignite'],[1.15,'burn'],[1.5,'rootsBreak'],[1.65,'rootsBreak'],[1.8,'rootsBreak'],[1.82,'barkBreak'],[2.5,'sprout']],
-  fouet:[[.45,'burn'],[.8,'launchVine'],[1.08,'vineWhip'],[1.09,'barkBreak']],
+const CTR2S={fouet:[[.45,'burn'],[.8,'launchVine'],[1.08,'vineWhip'],[1.09,'barkBreak']],
   pluie:[[.55,'rootsBreak'],[.6,'chime'],[1.25,'chime'],[1.45,'chime'],[1.65,'chime']]};
 function ctrSfx2(z){const cf=S.cfx;
   if(cf&&S.mode==='play'&&CTR2S[cf.kind]){const H2=D2.ctrHits(cf.kind);if(z.cs!==cf){z.cs=cf;z.cf={}}const u=gt-cf.t0+SP.p2.ctr.off;
@@ -197,7 +192,6 @@ function sfxStep2(){
   for(const th of S.th){const lc=LAUNCH2[th.k];
     if(lc&&!th.sl&&!th.res&&gt>=th.ti-lc[0]){th.sl=1;if(gt<th.ti+.3)sfx(lc[1])}
     if(!th.res&&th.vtx)vtxSfx(th);
-    if(!th.res&&(th.k==='vill'||th.k==='hid')&&gt>=th.ti-SP.p2.walk&&gt<th.ti-.2&&gt>=(th.sstep||0)){th.sstep=gt+STEP_EVERY;sfx('stepLeaf')}
     if(th.k==='racine'&&th.ser&&th.ser.fin&&!th.ss2&&gt>=th.ti-RGT.tell.lead){th.ss2=1;if(gt<th.ti)sfx('sol')}   /* ultime : le sol gronde sous la racine (annonce commune, 27-rages.js) */
     if(th.res&&!th.sr&&!(S.choc&&S.choc.th===th)){th.sr=1;resultSfx(th,z)}
     /* la voix du chef : un effort au geste de chaque sort, la masse pousse avec lui */
@@ -223,7 +217,7 @@ function finSfx2(z){const u=gt-S.koT;z.f2=z.f2||0;while(z.f2<FIN2_S.length&&u>=F
 const COUNTER3={rage:'cR1',ult:'cFin'};
 /* contres des sorts simples (planche c3-contres v3) : [temps de la planche (s), effet] ; le coup porté (cImpact) part de lui-même à chaque impact (D3.ctrHits) */
 const CTR3={ronce:[[.62,'sprout'],[1.1,'idleWood'],[1.62,'vineWhip'],[1.64,'barkBreak']],ronde:[[.4,'spin'],[.8,'stepLeaf'],[1.3,'spin']],
-  vesse:[[.35,'chime'],[.85,'spore'],[1.4,'sporeBig'],[1.85,'spore'],[2.3,'spore']],bougies:[[.62,'ignite'],[.82,'burn'],[1.17,'barkBreak']],
+  vesse:[[.35,'chime'],[.85,'spore'],[1.4,'sporeBig'],[1.85,'spore'],[2.3,'spore']],
   essaim:[[.35,'chime'],[.7,'swarm'],[1.4,'spark'],[1.6,'chime'],[1.8,'spark']],arche:[[.35,'idleWood'],[.8,'roots'],[1.32,'rootsBreak']],
   fleur:[[.38,'cPetals'],[.75,'swarm'],[1.45,'chime']],rafale:[[.35,'spin'],[.7,'gust'],[1.14,'gust']]};
 /* part : la boule du vortex renvoyée (RVT, 48-p3-fx.js) quitte la lanterne ; elle tournoie, siffle, puis éclate sur la tête du boss avec le bruit de sa matière */

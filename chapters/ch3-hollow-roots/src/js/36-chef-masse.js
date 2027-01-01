@@ -1,8 +1,8 @@
 /* ---------- La masse du chef (C3, phase II) : la souche-trône, les ronces qui tiennent les égarés, et l'entrée où il les hisse. Planche validée docs/planches/c3-chef-ramures.html.
    Une seule matière, la ronce (RAM.rz). Les égarés sont ceux de la phase I (EG). Les instants viennent de 38-p2-render.js. ---------- */
 (()=>{
-  const GY=474,E3=ez;
-  const K=RAM.kit,{C,pi,st,spl,band,edge,grp,bake,TB,sm,cl}=K;
+  const GY=474;
+  const K=RAM.kit,{C,pi,st,spl,band,edge,grp,bake,TB,sm}=K;
   const R=['#0b0806','#1c130d','#3a291b','#6a4e30','#8a7049'],RF=['#080705','#120e0a','#211a12','#352a1c','#544530'],AM=['#3a1c08','#8a4a12','#d9831f','#ffc45a','#fff3c4'];
   RAM.acc(R,0,.6);RAM.acc(RF,0,.7);
   const OS=['#5a5338','#a89a70','#d9cfa6'];
@@ -72,13 +72,9 @@
   /* une seconde tige, plus fine, s'enroule autour de la première */
   const vr=(Q,i)=>Q.map((p,j)=>[p[0],p[1]+Math.sin(j*.34+i*2)*11]);
   const bindArt=(Q,i,w)=>c=>{const F=fin(Q);rz(c,vr(F,i),0,0,{w:u=>w(u)*.42,back:1});rz(c,F,0,0,{w,epi:1,pas:5,le:15,sd:i})};
-  RAM.binds=(g,t,rg,Bs)=>{if(g<=0)return;const c=X;BDS.forEach((Q0,i)=>{const s=Bs?Bs(i):{},cut=s.cut||0,gr=(s.grow==null?1:s.grow)*g,w=bw(i);
-      if(cut<=0){if(gr>=.999){bake(c,'bind'+i,[470,310-i*0,490,190],bindArt(Q0,i,w));if(rg>.04)sv(c,fin(Q0).slice(3,-3),rg*(.35+.55*beat(t-i*.1)),1.8)}
-        else if(gr>.03){const F=sub(fin(Q0),gr),wg=u=>w(u*gr)*Math.min(1,(1-u)*6+.12);rz(c,vr(F,i),0,0,{w:u=>wg(u)*.42,back:1});rz(c,F,0,0,{w:wg,epi:1,pas:5,le:15,sd:i})}}
-      else{/* rompue : chaque bout part en arrière, s'enroule et retombe */const e=E3(cut);for(const sd of[0,1]){const H=(sd?Q0.slice(8).reverse():Q0.slice(0,9)),L=[];let p=H[0].slice();L.push(p.slice());const dir=sd?-1:1;
-            for(let j=1;j<H.length;j++){const u=j/8,dx=H[j][0]-H[j-1][0],dy=H[j][1]-H[j-1][1],l=Math.hypot(dx,dy),a0=Math.atan2(dy,dx),b=dir*(-1.9*Math.sin(Math.min(1,cut*1.6)*Math.PI)*u*u+e*(.5+1.5*u)*.62+Math.sin(cut*16-u*4)*(1-cut)*.5*u);p=[p[0]+Math.cos(a0+b)*l,Math.min(G+4,p[1]+Math.sin(a0+b)*l)];L.push(p.slice())}
-            const F=fin(L);rz(c,F,0,0,{w:u=>w(sd?1-u/2:u/2),epi:1,pas:5,le:15});const z=F[F.length-1],y=F[F.length-3],an=Math.atan2(z[1]-y[1],z[0]-y[0]);c.save();c.translate(z[0],z[1]);c.rotate(an);for(const [q,m] of[[-5,9],[0,14],[5,8]]){c.fillStyle=q?OS[1]:OS[2];c.beginPath();c.moveTo(-3,q-3);c.lineTo(m,q*1.3);c.lineTo(-3,q+3);c.fill()}c.restore()}}
-      if(s.amb>0&&cut<.25){const F=fin(Q0),n=Math.min(1,s.amb),f=1-cl((s.amb-1)/.6);av(c,sub(F,n),Math.max(f,cut>0?0:.75),8-i);if(n<1){const h=sub(F,n).pop();RAM.flame2(c,h[0],h[1]+4,24,-Math.PI/2+.35,1,t)}}})};
+  RAM.binds=(g,t,rg,Bs)=>{if(g<=0)return;const c=X;BDS.forEach((Q0,i)=>{const s=Bs?Bs(i):{},gr=(s.grow==null?1:s.grow)*g,w=bw(i);
+      if(gr>=.999){bake(c,'bind'+i,[470,310-i*0,490,190],bindArt(Q0,i,w));if(rg>.04)sv(c,fin(Q0).slice(3,-3),rg*(.35+.55*beat(t-i*.1)),1.8)}
+        else if(gr>.03){const F=sub(fin(Q0),gr),wg=u=>w(u*gr)*Math.min(1,(1-u)*6+.12);rz(c,vr(F,i),0,0,{w:u=>wg(u)*.42,back:1});rz(c,F,0,0,{w:wg,epi:1,pas:5,le:15,sd:i})}})};
   /* ---------- le tas en deux calques à sa taille (derrière le chef, devant lui) : peint à part, ombré d'un bloc, puis posé d'un coup.
      En combat, sans coup ni geste d'égaré (calme), un calque sur deux est repeint à chaque image ; au-delà de TAS.lent secondes par image, les deux le sont.
      Les calques gardent un peu de marge (TAS.marge) : la caméra qui se resserre change la taille à chaque image, le canvas n'est refait que s'il manque de place ou s'il est bien trop grand (TAS.trop). ---------- */
