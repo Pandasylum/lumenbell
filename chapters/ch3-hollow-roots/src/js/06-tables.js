@@ -13,9 +13,9 @@ const GUARD_FX={dur:.28,r:78,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur
    égarés = Semis (20-p1-logic.js), chef = Relâche piégée de la boule (boule.trap), souche = vesse géante (ves.hard.G), cerf = essaim à tenir (luc.hard.E). Rage 2 : commune. */
 /* POIDS : vif, moyen (par défaut) ou lourd (LB.RECUP), d'après le dernier sort de la série ; une rage reste moyenne. L'écart, 0,45 s, est la pulsation */
 const POIDS={ecorce:'vif',roses:'vif',cortege:'lourd',fouet:'vif',boule:'lourd',ves:'vif',semis:'lourd',semisC:'lourd',vesC:'vif',luc:'vif',chg:'lourd'};
-/* FINI : ce qu'un sort garde à l'image après son dernier coup (s) ; dans un combo, le suivant attend (LB.combo.apres). boule : renvoyée, elle a frappé la tête du chef et rebondi ; un vortex de la phase III ajoute son vol (D3.vol).
+/* FINI : ce qu'un sort garde à l'image après son dernier coup (s) ; dans un combo, le suivant attend (LB.combo.apres). Une boule renvoyée a alors quitté le Veilleur : elle finit de voler pendant que le suivant s'annonce.
    vu : un villageois qui marche au loin n'est pas encore un sort, il compte vu s avant le contact */
-const FINI={coup:.45,boule:.9,vol:.15,vu:1.5};
+const FINI={coup:.45,vu:1.5};
 const DG={
   easy:  {floor:.6, holdReq:.6},
   normal:{floor:.75,holdReq:.6},

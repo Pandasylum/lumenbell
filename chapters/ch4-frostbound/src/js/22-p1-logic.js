@@ -19,13 +19,15 @@ function camA(t){const F=S.f;let x=F.cam,d=t-gt;if(d<=0)return x;const m=F.m;
 /* ---------- la file des Frères ---------- */
 const frere=u=>{const F=S.f,i=F.n++;return{i,v:i%3,s:[1,.96,1.03][i%3],dy:[0,-6,3][i%3],u,uT:u,vit:0,y:BY,c:[],passe:false,tc:null,bl:F.bl||0,tB:-99,jets:[],yaw:0,relit:0}};
 /* un combo : ses coups, le premier signe en 0 */
-function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
-  for(const m of mots.replace('|','')){const q=Object.assign({dir:1,hold:0},MOTS[m]);if(q.dir<0&&!derriere)continue;if(q.long)q.long=q.long[S.dk];
+function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null,neuf=false;
+  for(const m of mots.replace('|','')){if(m===' '){neuf=true;continue}const q=Object.assign({dir:1,hold:0},MOTS[m]);if(q.dir<0&&!derriere)continue;if(q.long)q.long=q.long[S.dk];
     if(av)th+=(av.long||0)+(q.echo?P1T.echo:q.dir<0||av.dir<0?E.rappel:q.g==='tenir'||q.g==='lacher'?E.tenir:E.def);
-    q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
+    q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;
+    if(neuf&&av)th=Math.max(th,av.r+(av.long||0)+LB.combo.SOUFFLE+q.a);neuf=false;   /* un sort à la fois : son signe vient après le dernier coup du précédent */
+    q.r=th;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
 const lourdP1=o=>o.r==='seul'&&LOURD1.test(rangDe(o.n))?LB.repitLourd():0;
-const rangDe=r=>{const m=tirage(S.f.tire,RANGS[S.dk],r,COMBO1).join('');return S.dk!=='easy'&&r%2?'|'+m:m};
+const rangDe=r=>{const m=tirage(S.f.tire,RANGS[S.dk],r,COMBO1).join(' ');return S.dk!=='easy'&&r%2?'|'+m:m};
 /* la suite prévue, si tout réussit : un rôle par Frère */
 function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}

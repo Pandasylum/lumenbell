@@ -9,8 +9,10 @@ const poseP2=vif=>{const s=scene();return SE4.pose(s,s?heureP2(s):0,vif)};   /* 
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 /* ---------- les scènes ---------- */
 function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},P2S[k].long?{long:P2S[k].long}:null,o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
+/* d'une figure à la suivante : son écart, et jamais un signe avant le dernier coup de la précédente ; un éclat renvoyé finit de voler pendant ce temps */
+const suiteP2=(p,k)=>{const Q=P2S[k];return Math.max(p.t+Q.suit,p.t+LB.combo.SOUFFLE+(Q.long||0)+Math.max(Q.a,Q.arme))};
 function suite(){const G=S.g,b=[];let c='lance',der='';
-  for(const f of tirage(G.tire,P2R[S.dk][G.part],G.rang++,{suit:x=>x==='r',va:P2SUIT})){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
+  for(const f of tirage(G.tire,P2R[S.dk][G.part],G.rang++,{suit:x=>x==='r',va:P2SUIT})){const F=P2F[f],k=F.b[0][0],t=b.length?suiteP2(b[b.length-1],k):P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
   ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c,lourd:LOURD2.includes(der)?LB.repitLourd():0});G.etat='serie'}
 function rage1P2(){const G=S.g,R=P2T.r1,a=scene(),re=a&&a.k==='rage1';crie(1);let o={fc:'foudre',r0:R.terre,p0:0};
   if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:RON.rot(a,t)-RON.rot({p0:0},R.reprise)}}

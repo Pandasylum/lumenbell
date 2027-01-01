@@ -685,6 +685,7 @@ LB.combo={
     const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
     return L},
   apres:(fin,signe)=>Math.max(0,fin-signe),
+  SOUFFLE:.3,
   suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
@@ -6344,7 +6345,7 @@ const ft0=()=>Math.max(S.pressT,S.fat0||0),FAT=()=>REL.fatigue[S.dk];
    const TIR={p12:[.24,.42],p3:[.5,.9],boule:.4};   
 const GUARD_FX={dur:.28,r:78,dome:60,perfect:1,sap:{n:14,v:180,g:420,clods:9,dur:.9}};   
 const POIDS={ecorce:'vif',roses:'vif',cortege:'lourd',fouet:'vif',boule:'lourd',ves:'vif',semis:'lourd',semisC:'lourd',vesC:'vif',luc:'vif',chg:'lourd'};
-const FINI={coup:.45,boule:.9,vol:.15,vu:1.5};
+const FINI={coup:.45,vu:1.5};
 const DG={
   easy:  {floor:.6, holdReq:.6},
   normal:{floor:.75,holdReq:.6},
@@ -7280,7 +7281,6 @@ const SPELLS={
     return{th:P1.ultime[dk].map(([q,dt],i)=>{const [k,g,lead]=U[q];return{k,g,dt,lead,i,pj:0,ult:true}}),kind:'att',cn:'fin'}},
   procession(dk){const c=P1.rage2,o=[];for(let i=0;i<c.n;i++){const h=i===c.hid;o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:c.at*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
 };
-const finiC3=sp=>{const d=sp.th.reduce((a,b)=>b.dt>a.dt?b:a);return sp.nm==='boule'?FINI.boule:S.ph===3&&d.g==='rel'&&d.vtx?D3.vol(sp.cn)+FINI.vol:FINI.coup};
 function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P1.guard.hard:P1.guard.normal,items=[];let prev=null,minSp=1e9;
   let fouets=0;
   for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'&&(dk!=='hard'||!fouets++)));sp.nm=nm;
@@ -7290,7 +7290,7 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
     if(prev&&S.ph===3){const hr=Math.min(...sp.th.filter(x=>x.g==='rel').map(x=>x.vtx?x.from+gd-TENIR.ecart:x.dt));if(hr<1e9)start=Math.max(start,ceilG(prev.last+gd-hr))}
     if(prev){const signe=Math.min(...sp.th.map(x=>Math.max(0,x.dt-(x.k==='vill'||x.k==='hid'?Math.min(x.lead,FINI.vu):x.lead))));start=ceilG(start+LB.combo.apres(prev.fini,start+signe))}   
     if(o.starts)start=o.starts[items.length];   
-    sp.start=start;sp.first=start+first;sp.last=start+last;sp.fini=sp.last+finiC3(sp);items.push(sp);prev=sp;
+    sp.start=start;sp.first=start+first;sp.last=start+last;sp.fini=sp.last+FINI.coup;   items.push(sp);prev=sp;
     for(const x of sp.th)minSp=Math.min(minSp,start+x.dt-x.lead)}
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin,b0:base};   

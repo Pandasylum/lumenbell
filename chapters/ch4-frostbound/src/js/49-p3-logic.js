@@ -7,7 +7,7 @@ const temps3=()=>gt-S.g3.t0;
 /* une partie : ses PV, ses seuils, ses rages neuves */
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.tire=neufTir();G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
 /* ---------- fabriquer un tour ---------- */
-function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
+function coups3(mots){const G=S.g3,n={},M=mots.split(' ').filter((k,i,L)=>k!=='|'),neufs=mots.split(' ').reduce((L,k,i,A)=>{if(k!=='|')L.push(A[i-1]==='|');return L},[]);return M.map((k,i,A)=>{const b={k};if(neufs[i])b.neuf=1;   /* '|' : un autre sort commence */n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
   if(P3T.de[k]){b.t=0;b.from=-(P3T.de[k][S.dk]||P3T.de[k])}if(k==='souv'||k==='arrache')b.im=DESSINS[G.souvN++%DESSINS.length];return b})}
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
 /* sans deuxième rage (Facile, Normal), ce qu'elle lui aurait arraché part avec l'ultime de la partie */
@@ -24,7 +24,7 @@ function tour3(){const G=S.g3,P=PARTIES[G.part];if(G.part===1&&S.bossHp<=2&&leco
   const n=LB.rageState.check(S,seuils(),true);
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;colere3(2);return lance3(P.ult,3)}
   const r=n||S.rageNext;S.rageNext=0;if(r){colere3(r);return lance3(P.rages[r-1],r)}
-  const N=tirage(G.tire,P.sorts,G.n),L=N.map(k=>SORTS3[k]),o=L[L.length-1];let m=L.map(mots3).join(' ');   /* le contre est celui du dernier sort */
+  const N=tirage(G.tire,P.sorts,G.n),L=N.map(k=>SORTS3[k]),o=L[L.length-1];let m=L.map(mots3).join(' | ');   /* le contre est celui du dernier sort */
   if((SOUV3[S.dk][G.part]||[]).includes(G.n)&&G.vuSouv!==G.part+'-'+G.n){G.vuSouv=G.part+'-'+G.n;m='souv '+m}
   if(S.dk==='hard'&&G.part>1&&GEST[m.split(' ').pop()]==='tap'&&(G.part===3||G.n%3===2))m+=' arrache';
   lance3(o,0,m,POIDS3[N[N.length-1]])}

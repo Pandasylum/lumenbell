@@ -19,6 +19,8 @@ LB.combo={
      fin : quand le premier est fini ; signe : quand le second se montre, à l'heure prévue (mêmes unités). Rend de combien retarder le second, en entier, jamais coup par coup. Pas d'attente en plus : il part aussitôt.
      Un chapitre qui joue ses sorts l'un après l'autre (C5, C6, C7) respecte la règle par construction ; contrôle : tests/enchainements.js */
   apres:(fin,signe)=>Math.max(0,fin-signe),
+  /* le souffle commun : du dernier coup d'un sort au premier signe du suivant, au moins (C4 ; C5 et C6 ont la même valeur dans leurs tables) */
+  SOUFFLE:.3,
   /* le tour d'un boss : un sort seul au premier tour, puis la taille tirée. mem (S.tir, remis à zéro avec les rages) garde le dernier joué et les sorts pas encore vus */
   suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };

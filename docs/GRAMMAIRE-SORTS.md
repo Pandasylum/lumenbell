@@ -61,7 +61,7 @@ Le même dans tous les chapitres et toutes les difficultés (`2026-12-24-rythme-
 ## Combos, point faible, bouton (Kevin, 28 décembre 2026)
 - Chapitre I : aucun combo, dans aucune difficulté. Ses rages et derniers assauts suivent une suite fixe.
 - Du C2 au C7, un seul tirage (`LB.combo`) : un sort au premier tour d'un combat ; Facile 1 ; Normal et Difficile 1 ou 2 avant la rage, 2 après ; 3 seulement en Difficile, partie 2 d'un boss en deux parties, après sa rage 2, une fois sur quatre. Les sorts pas encore vus passent d'abord.
-- Un sort à la fois : le suivant se montre quand le précédent est fini à l'image, boule renvoyée arrivée (`2027-01-01-combos-un-sort-a-la-fois.md`).
+- Un sort à la fois : le suivant se montre après le dernier coup du précédent. Boule renvoyée au milieu d'un combo : elle vole jusqu'au boss pendant que le suivant s'annonce, le contre ne vient qu'à la fin (`2027-01-01-combos-un-sort-a-la-fois.md`).
 - Coups au plus, percer hors compte : Facile 2 par sort, 3 en rage, 4 au dernier assaut ; rages et derniers assauts : 8 en Normal, 10 en Difficile.
 - Percer un point faible : ouvert 1,3 s en Facile, 1 s en Normal et Difficile (`LB.PERCER`).
 - Blocage et coup reçu : les sons du Veilleur au niveau du C1 (`LB.SON_HERO`). Touche R : recommencer, partout.
