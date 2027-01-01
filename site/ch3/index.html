@@ -11303,9 +11303,6 @@ function stag(c,o){if(GES.cap){GES.cap(o);return}o=DY3.cerf(o);if(S.mode==='play
   const P=stagPose(o);drawStag(c,FILM&&FILM.cerf&&!RAGESC?FILM.cerf(P,TN):P)}
 
 const BALL=[VX+DOME+14,GYW-82];
-function releaseFx(c,lt,holds,own){holds.forEach(([a,b])=>{if(own!==1){vortex(c,lt,'g'+own+b,{mat:own,N:30,seed:b*10|0,a,b});return}
-  vortex(c,lt,'pf'+b,{mat:'flame',N:12,seed:b*10|0,a,b,soft:1,small:1,birth:i=>a+.05+i*.03,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;
-    const x=lerp(PORT.x0,SHIELD[0]+34,pg(Math.min(t,st.res==='ok'&&st.rt!=null?st.rt:b),b-PORT.walk,b)),R=V.rr[i];return[x-22*PORT.s+(R[0]-.5)*10,GYW-64+(R[1]-.5)*12-Math.sin(t*9+i)*2,R[2]*6,2.2+R[3]*1.4,1]}})})}
 const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 const CT={charge:.55,hit:.9,b2:.34,dur:2.9};
 const star=(c,x,y,r,n,rot,col,ins)=>{if(r>1)LB.fx.etoile(c,x,y,r,n,rot,col,ins)};
@@ -11456,7 +11453,6 @@ function vesSc(c,lt,T,cerf){
 reg('ves',6.35,(c,lt,T)=>vesSc(c,lt,T,0));
 reg('vesC',6.35,(c,lt,T)=>vesSc(c,lt,T,1));
 
-const PORT={walk:1.8,x0:575,s:.95};
 const SVE=(()=>{const A={H:.95},w=(u,a,b)=>cl((u-a)/((b-a)||1),0,1),h=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 A.k=(lt,ti)=>ez(w(lt,ti-2.1,ti-1.7))*(1-sm(w(lt,ti+.1,ti+.65)));
 A.S=(lt,ti,S)=>{const k=A.k(lt,ti),f=sm(w(lt,ti-2.5,ti-2.1))*(1-w(lt,ti-2.05,ti-1.85)),c=bump(lt,ti-2.1,ti-1.98,ti-1.6);const st=RAGESC?vstOf(ti):null,z=st&&st.res==='ok'?lt-st.rt-A.H:-1;if(z>0&&z<.7){const b=bump(z,0,.07,.6);S.shake=(S.shake||0)+4*b;S.lean=(S.lean||0)+.075*b;S.eyes=1-.85*b}return Object.assign(S,{fend:k,vein:Math.max(S.vein||0,.95*k,.6*f),trail:Math.max(S.trail||0,.5*c),shake:(S.shake||0)+2.2*f+3*c+.5*k,jaw:Math.max(S.jaw||0,.8*c,.35*k)})};
@@ -11804,7 +11800,7 @@ reg('ultc',1e9,(c,lt,T)=>{
   frame(c,T,{mute:1,cu:u-ca,big:1,net:1,rage:u<ca?.55:0,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1),hero:heroCombo(u,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,1);if(u>ca)GC3.harde(c,u-ca,T,HARDE,ghost);else{hardeBack(c,u,T,1);HARDE.forEach((g,i)=>ghost(c,g.x1-260-i*40,g.y+6,g.s*.85,T*1.7+g.ph+.4,.6*RGe(RGp(u,.8+i*.15,1.8+i*.15))))}},boss:c=>stag(c,base),
     mid:c=>{RG.dim(c,vk);CER.dos(()=>{CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1])})},
-    over:(c,L)=>{hitFx(c,u,taps,141);CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);releaseFx(c,u,H_.slice(1),1);CER.tempete(c,u,H_[1]);leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false)}})});
+    over:(c,L)=>{hitFx(c,u,taps,141);CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1]);leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false)}})});
 
 const CHX=700,CHY=474;            
 const STAFF_L=390;

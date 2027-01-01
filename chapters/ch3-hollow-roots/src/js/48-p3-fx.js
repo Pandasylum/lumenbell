@@ -223,12 +223,8 @@ function stag(c,o){if(GES.cap){GES.cap(o);return}o=DY3.cerf(o);if(S.mode==='play
   const P=stagPose(o);drawStag(c,FILM&&FILM.cerf&&!RAGESC?FILM.cerf(P,TN):P)}
 
 /* ===================== combos : outils communs ===================== */
-/* le relâcher se lit sur le sort : le vortex du tenir (plus bas, « le tenir et son vortex ») ; own 1 (ultime du cerf) : une petite boule de flammes, les autres tenues prennent leur matière (own) */
+/* le relâcher se lit sur le sort : le vortex du tenir (plus bas, « le tenir et son vortex ») */
 const BALL=[VX+DOME+14,GYW-82];
-function releaseFx(c,lt,holds,own){holds.forEach(([a,b])=>{if(own!==1){vortex(c,lt,'g'+own+b,{mat:own,N:30,seed:b*10|0,a,b});return}
-  /* own 1 : des flammes sont attirées et se condensent en petite boule de feu devant le Veilleur ; relâcher = elle éclate en braises (planche c3-vortex-relachers, 21 déc. 2026) */
-  vortex(c,lt,'pf'+b,{mat:'flame',N:12,seed:b*10|0,a,b,soft:1,small:1,birth:i=>a+.05+i*.03,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;
-    const x=lerp(PORT.x0,SHIELD[0]+34,pg(Math.min(t,st.res==='ok'&&st.rt!=null?st.rt:b),b-PORT.walk,b)),R=V.rr[i];return[x-22*PORT.s+(R[0]-.5)*10,GYW-64+(R[1]-.5)*12-Math.sin(t*9+i)*2,R[2]*6,2.2+R[3]*1.4,1]}})})}
 const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 /* ===================== contres des rages et des ultimes : instants du coup, secousse, boss sonné ; le dessin est dans 29-contres-finaux.js ===================== */
 const CT={charge:.55,hit:.9,b2:.34,dur:2.9};
@@ -420,8 +416,6 @@ function vesSc(c,lt,T,cerf){
 reg('ves',6.35,(c,lt,T)=>vesSc(c,lt,T,0));
 reg('vesC',6.35,(c,lt,T)=>vesSc(c,lt,T,1));
 
-/* la boule de flammes de l'ultime du cerf (releaseFx) part de ce point du chemin */
-const PORT={walk:1.8,x0:575,s:.95};
 /* ---- la sève (remplace les villageois de la souche) : elle se tasse, se fend de haut en bas, et la sève qui la tient quitte la fente, fait le tour du Veilleur et remplit le vortex ---- */
 const SVE=(()=>{const A={H:.95},w=(u,a,b)=>cl((u-a)/((b-a)||1),0,1),h=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 A.k=(lt,ti)=>ez(w(lt,ti-2.1,ti-1.7))*(1-sm(w(lt,ti+.1,ti+.65)));
@@ -852,7 +846,7 @@ reg('ultc',1e9,(c,lt,T)=>{   /* sans fin : le cerf reste couché derrière la ca
   frame(c,T,{mute:1,cu:u-ca,big:1,net:1,rage:u<ca?.55:0,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1),hero:heroCombo(u,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,1);if(u>ca)GC3.harde(c,u-ca,T,HARDE,ghost);else{hardeBack(c,u,T,1);HARDE.forEach((g,i)=>ghost(c,g.x1-260-i*40,g.y+6,g.s*.85,T*1.7+g.ph+.4,.6*RGe(RGp(u,.8+i*.15,1.8+i*.15))))}},boss:c=>stag(c,base),
     mid:c=>{RG.dim(c,vk);CER.dos(()=>{CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1])})},
-    over:(c,L)=>{hitFx(c,u,taps,141);CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);releaseFx(c,u,H_.slice(1),1);CER.tempete(c,u,H_[1]);leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false)}})});
+    over:(c,L)=>{hitFx(c,u,taps,141);CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1]);leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false)}})});
 
 /* ---------- le chef aux ramures (P2) : à genoux, bâton planté, au fond à droite, toute la P3 ---------- */
 const CHX=700,CHY=474;            /* il est tombé à x 700 (fin de la P2) */
