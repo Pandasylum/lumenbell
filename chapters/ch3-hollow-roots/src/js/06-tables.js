@@ -77,7 +77,7 @@ const SP={p1:{
   band:9,
   /* la bande : neuf égarés, ceux du milieu d'abord, puis ceux du fond (rage 1), puis ceux de devant (rage 2 ou dernier assaut) ; le meneur est le plus proche du Veilleur.
      arrive : renforts, ils entrent en villageois (walk), leurs racines jaillissent (roots), ils grandissent en égarés (grow) ; delay, step = départs */
-  groups:[[3,4,5],[6,7],[1,2]], arrive:{delay:.35,step:.4,walk:.22,roots:.12,grow:.96,dur:1.3},
+  groups:[[3,4,5],[6,7],[0,2]], arrive:{delay:.35,step:.4,walk:.22,roots:.12,grow:.96,dur:1.3},
   /* rendu (planche c3-p1-sorts) : keep = un effet résolu reste à l'écran ; len = durée visuelle de chaque contre */
   fx:{keep:2.2,len:{bell:2,shards:2,ray:2,r1:3.4,r2:3.4,fin:1.3}},
   /* cinématique d'entrée (s) : arr(j) = from + j*step, ils marchent walk s en villageois, puis roots et grow ; meneur qui fredonne (hum), recul (cam) */

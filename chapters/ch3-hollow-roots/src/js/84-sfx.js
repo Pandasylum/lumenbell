@@ -295,7 +295,7 @@ function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
   if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('bossHit');sfx('egareHurt')}   /* l'onde de choc du dôme seule, plus de foudre (planche c3-boss-transitions) */
   if(u>=E.boom+.12&&!(z.ko&16)){z.ko|=16;sfx('rootsBreak')}   /* les racines de leur dos se rompent */
-  for(let i=0;i<9;i++)if(u>=FIN1.sol(i)&&!z.fl[i]){z.fl[i]=1;sfx('fall')}   /* chacun touche le sol à son tour */
+  for(let i=0;i<9;i++)if(S.arr[i]<1e8&&u>=FIN1.sol(i)&&!z.fl[i]){z.fl[i]=1;sfx('fall')}   /* chacun touche le sol à son tour */
   z.en=z.en||{};FIN1_S.forEach(([a,k,v],j)=>{if(u>=a&&!z.en['f'+j]){z.en['f'+j]=1;if(u-a<.25)sfx(k,v)}})}
 /* il se penche sur le dernier : la main, les bougies qui meurent, la main qui retombe, puis les trois glas (instants : SP.p1.end) */
 const FIN1_S=(E=>[[E.main[0]+.2,'hand'],[E.eteint[0],'fallSigh'],[E.eteint[0]+.5,'out'],[E.lache+.75,'handFall'],[E.glas,'knell'],[E.glas+E.ecart,'knell',.85],[E.glas+2*E.ecart,'knell',.8]])(P1.end);

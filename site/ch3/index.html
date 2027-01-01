@@ -6380,7 +6380,7 @@ const SP={p1:{
   riposte:{dur:1.05,durRage:2.4,hit:.42,hitRage:1.25,hitFin:0,dmg:1},   
   ko:{end:14.2},                
   band:9,
-  groups:[[3,4,5],[6,7],[1,2]], arrive:{delay:.35,step:.4,walk:.22,roots:.12,grow:.96,dur:1.3},
+  groups:[[3,4,5],[6,7],[0,2]], arrive:{delay:.35,step:.4,walk:.22,roots:.12,grow:.96,dur:1.3},
   fx:{keep:2.2,len:{bell:2,shards:2,ray:2,r1:3.4,r2:3.4,fin:1.3}},
   intro:{dur:12.2,step:8.98,cri:[9.25,9.6,10.9],bandes:[10.6,.8]},   
   end:{channel:.7,boom:2.1,r0:136,r1:430,speed:1400,bandes:2.5,marche:[6.1,7.9],pas:22,glas:10.35,ecart:1.15,regard:5.3,main:[5.9,7.0],eteint:[8.1,9.0],lache:9.0,large:10.0,fin:14.2,
@@ -7434,7 +7434,7 @@ const SZ=[1,1.04,.96,1.05,.98,1.03,.97,1.02,1];
 const EYE='#d9ee7e';
 
 const SL=[
- {x:500,y:528,s:1.48},{x:704,y:532,s:1.02},{x:884,y:530,s:.96},
+ {x:476,y:530,s:1.14},{x:704,y:532,s:1.02},{x:884,y:530,s:.96},
  {x:572,y:492,s:.96},{x:796,y:490,s:.88},{x:690,y:466,s:.8},
  {x:772,y:450,s:.7},{x:900,y:458,s:.74},{x:660,y:462,s:.86}];
 const clp=(v,a,b)=>v<a?a:v>b?b:v,ezo=u=>1-Math.pow(1-clp(u,0,1),3),pg=(T,a,b)=>clp((T-a)/(b-a),0,1);
@@ -12194,7 +12194,7 @@ const CAM2=coupeCam([[0,F2.regard-.2,[[0,1,480,270],[2.05,1.05,440,290],[2.2,1,4
 const M2=[[5.2,{}],[5.75,{n:-.3,b:.02,e:.75,m:.25,co:0,g:1,h:-4,a:.12,r:.05,tw:.2}],[6.35,{n:-.26,b:.1,e:.9,m:.35,co:0,g:1,h:-10,a:.4,r:.3,tw:.45}],[7.0,{n:-.3,b:.16,e:.95,m:.2,co:0,g:1,h:-14,a:.5,r:.42,tw:.55}],[8.1,{n:-.32,b:.18,e:.8,m:.3,co:0,g:1,h:-15,a:.52,r:.44,tw:.55}],[9.0,{n:-.02,b:.2,e:0,m:.12,co:0,g:1,h:-13,a:.44,r:.36,tw:.4}],[9.35,{n:.3,b:.24,e:0,m:.1,co:0,g:1,h:-10,a:.2,r:0,tw:.1}],[9.95,{n:.34,b:.3,e:0,m:.1,co:1,g:1,h:-8,a:0,r:0,tw:0}],[99,{n:.34,b:.3,e:0,m:.1,co:1,g:1,h:-8,a:0,r:0,tw:0}]];
 const MN2=[101,-62];
 const geste2=(i,u,o)=>{if(i!==0||u<5.2)return;let n=1;while(M2[n][0]<u)n++;const A=M2[n-1],B=M2[n],q0=c1((u-A[0])/(B[0]-A[0])),q=B[0]===9.95||B[0]===9.35?q0*q0:lis(q0);const a0=n===1?o:A[1];for(const k in B[1])o[k]=mel(a0[k],B[1][k],q);const tr=lis(fen(u,6.4,7))*(1-lis(fen(u,8.7,9)));o.r+=.02*Math.sin(u*23)*tr;o.a+=.02*Math.sin(u*17)*tr;o.n+=.012*Math.sin(u*5)*tr;const mn=lis(fen(u,6.15,7.35))*(1-lis(fen(u,8.9,9.5)));o.mN=[MN2[0]*mn,MN2[1]*mn]};
-const hero2=t=>{const u=t-S.koT;if(u<3)return null;if(u<4.2)return{pose:'raise',o:{k:1-lis(fen(u,3,4.1))},dx:0};const q=fen(u,5.5,6.7),dx=-52*lis(q);if(q>0&&q<1)return{pose:'walk',o:{vit:-52/1.2*6*q*(1-q)},dx};const k=.62*lis(fen(u,6.7,7.4))*(1-lis(fen(u,9.0,9.9)));return k>.01?{pose:'counter',o:{k},dx}:{pose:'idle',o:{lamp:1},dx}};
+const hero2=t=>{const u=t-S.koT;if(u<3)return null;if(u<4.2)return{pose:'raise',o:{k:1-lis(fen(u,3,4.1))},dx:0};const q=fen(u,5.5,6.7),dx=-30*lis(q);if(q>0&&q<1)return{pose:'walk',o:{vit:-30/1.2*6*q*(1-q)},dx};const k=.62*lis(fen(u,6.7,7.4))*(1-lis(fen(u,9.0,9.9)));return k>.01?{pose:'counter',o:{k},dx}:{pose:'idle',o:{lamp:1},dx}};
 const FE={pose:x=>vise(x,CAM2(v),v,0),geste:geste2,hero:hero2,heroDerriere:()=>v>2.6&&v<F2.large,
   apres:(x,t)=>{const gros=lis(fen(v,5.3,6.3))*(v<F2.large?1:0);
     const h=hero2(t)||{dx:0};L=[HXF+(h.dx||0)+62+26*lis(fen(v,6.7,7.4))*(1-lis(fen(v,9,9.9))),HYF-104];const el_=1-lis(fen(v,...F2.eteint));
@@ -13131,7 +13131,7 @@ function koSfx(z){const E=P1.end,u=gt-S.koT;
   if(u>=E.channel&&!(z.ko&1)){z.ko|=1;sfx('shieldCharge')}
   if(u>=E.boom&&!(z.ko&2)){z.ko|=2;sfx('shieldBoom');sfx('bossHit');sfx('egareHurt')}   
   if(u>=E.boom+.12&&!(z.ko&16)){z.ko|=16;sfx('rootsBreak')}   
-  for(let i=0;i<9;i++)if(u>=FIN1.sol(i)&&!z.fl[i]){z.fl[i]=1;sfx('fall')}   
+  for(let i=0;i<9;i++)if(S.arr[i]<1e8&&u>=FIN1.sol(i)&&!z.fl[i]){z.fl[i]=1;sfx('fall')}   
   z.en=z.en||{};FIN1_S.forEach(([a,k,v],j)=>{if(u>=a&&!z.en['f'+j]){z.en['f'+j]=1;if(u-a<.25)sfx(k,v)}})}
 const FIN1_S=(E=>[[E.main[0]+.2,'hand'],[E.eteint[0],'fallSigh'],[E.eteint[0]+.5,'out'],[E.lache+.75,'handFall'],[E.glas,'knell'],[E.glas+E.ecart,'knell',.85],[E.glas+2*E.ecart,'knell',.8]])(P1.end);
 const ENTSON=(z,ct,L)=>L.forEach(([a,k,v],j)=>{if(ct>=a&&!z.en[j]){z.en[j]=1;if(ct-a<.25)sfx(k,v)}});
