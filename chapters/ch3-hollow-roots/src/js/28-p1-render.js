@@ -33,6 +33,7 @@ const touche={
  /* les trois tresses de feu : le meneur prend tout dans la poitrine */
  petals(o,u,v){const p=sm(w(u,.2,.4))*(1-w(v,0,.05)),a=env(v,.06,.32,.7),b=env(v-.42,.22,.45,1.05);o.tw=-.3*p-1.2*a+.4*b;o.bow=.08*p-.42*a+.34*b;o.nod=-.45*a+.35*b;o.hx=-5*p+26*a-6*b;o.crouch=5*p+8*a+20*b;o.raise=.35*p+.85*a;o.reach=.15*b;o.ouv=a;o.rac=.16*a;recule(o,v,42)}};
 /* la houle de feu les prend l'un après l'autre : soulevés, bras levés, puis pliés */
+A.coup=(o,u,v)=>{touche.petals(o,u,v);yeux(o,v)};
 const houle=(o,v)=>{const p=bos(v+.16,.16,.08),a=env(v,.09,.24,.55),b=env(v-.28,.2,.4,1.05);o.crouch=8*p-9*a+20*b;o.bow=.06*p-.34*a+.36*b;o.nod=-.35*a+.4*b;o.hx=18*a-5*b;o.raise=.8*a;o.ouv=a;o.tw=-.7*a+.3*b;o.rac=.16*a;o.lev=9*a;recule(o,v,20)};
 const voisin=(o,v,s,k)=>{const a=env(v,.12,.26,.8);o.hx=17*s*a*k;o.tw=.55*s*a*k;o.crouch=11*a*k;o.nod=-.18*a*k;o.bow=-.1*s*a*k;o.raise=.34*a*k;o.ouv=.5*a;o[s>0?'pasF':'pas']=14*s*a*k;o[s>0?'levF':'lev']=7*bos(v,.1,.14)*k};
 const yeux=(o,v)=>{if(v>0)o.eyes=mix(.12,1,sm(w(v,.35,1.2)));for(const k in o)if(!o[k]&&k!=='eyes')delete o[k];return o};
@@ -108,7 +109,7 @@ function tellOf(t){let k=0;for(const th of S.th){if(th.res||!(th.k==='ecorce'||t
   const c=t-(th.ti-1),v=c>0&&c<.8?ezo(c/.5):c>=.8&&c<1?1-ezo((c-.8)/.2):0;if(v>k)k=v}return k}
 function bossOv(t){if(ENT1.on())return ENT1.ov(t);const ov={};
   for(const th of S.th){const A=th.ti,i=th.src;if(i==null)continue;
-    if(th.k==='ecorce'){if(t<A-1.25||t>A+1)continue;const o={raise:ezo((t-(A-1.2))/.5)*(1-ezo((t-(A-.42))/.1)),reach:t<A-.42?0:t<A-.3?ezo((t-(A-.42))/.12):1-ezo((t-(A-.3))/.5)};
+    if(th.k==='ecorce'){const J=A-P1.ecorce.vol;if(t<J-.85||t>A+1)continue;const o={raise:ezo((t-(J-.8))/.5)*(1-ezo((t-J)/.1)),reach:t<J?0:t<J+.12?ezo((t-J)/.12):1-ezo((t-J-.12)/.5)};
       if(th.res==='ok')bossHurt(o,(t-A)/.7);addO(ov,i,o)}
     else if(th.k==='thorn'||th.k==='rose'){const L=A-.55,T=Math.max(t,th.pause||0);if(T<L-.9||T>L+.5)continue;const rc=bump(T,L-.2,L,L+.35);
       addO(ov,i,{raise:Math.max(ezo((T-(L-.9))/.4)*(1-ezo((T-L-.2)/.3)),0)*(1-rc*.35),reach:rc*.22})}   /* pause : bras levé, l'épine attend dans la paume que celle de la rose soit passée */
@@ -117,7 +118,7 @@ function bossOv(t){if(ENT1.on())return ENT1.ov(t);const ov={};
     else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}
     /* procession et dernier assaut : l'égaré lève le bras et envoie le villageois, la racine de ses pieds le pousse */
     else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk;if(t<s0-.8||t>s0+.6)continue;addO(ov,i,{raise:bump(t,s0-.7,s0-.3,s0+.2),reach:.6*bump(t,s0-.2,s0,s0+.5)})}}
-  const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser;
+  FL.touche(ov,t);const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser;
     const srcOf=k=>{const o=ser.th.filter(x=>x.k===k&&x.res==='ok');return o.length?o[o.length-1].src:LD};
     if(['bell','shards','ray','wave','petals'].includes(c.kind)){const k=c.kind,Z=k==='bell'?[srcOf('ecorce')]:k==='ray'?[(ser.th.filter(x=>(x.k==='liane'||x.k==='lianeB')&&x.res==='ok').pop()||{src:LD}).src]:k==='shards'?[...new Set(ser.th.filter(x=>(x.k==='thorn'||x.k==='back')&&x.res==='ok').map(x=>x.src))]:[LD];c.srcs=Z.length?Z:[LD];CTN.p1(ov,c,u,c.srcs)}
     else if(c.kind==='bell')addO(ov,srcOf('ecorce'),hurtO(u-KI));
@@ -126,7 +127,7 @@ function bossOv(t){if(ENT1.on())return ENT1.ov(t);const ov={};
     else if(c.kind==='wave'){const v=u-KI;if(v>0&&v<1.4){const b=bump(v,0,.2,1.4);for(const i of IDS)addO(ov,i,{nod:.35*b,eyes:1-.7*b})}}
     else if(c.kind==='petals'){const v=u-KI;if(v>0&&v<1.6){const b=bump(v,0,.25,1.6);addO(ov,LD,{bow:.25*b,nod:.3*b,eyes:1-.7*b})}}
     else if(c.kind==='r1'||c.kind==='r2')CTN.foudre1(ov,u);}   /* dernier assaut : la cinématique de fin (mode ko, plus bas) */
-  ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0);
+  ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=0;
   DY3.bande(ov,t);if(S.mode==='play')CTN.pousse(ov,t);return ov}
 /* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
 /* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
@@ -205,7 +206,7 @@ function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
   else if(S.last&&S.last.rage&&S.last.fail){ser=S.last;end=Math.max(...ser.th.map(resT))}
   if(!ser||!ser.th.length)return null;const kind=ser.fin?'fin':ser.rage===1?'r1':'r2',st=ser.th[0].st,V=RGT.veil[kind],F=RGT.veil.fail;
   if((hit!=null&&t>hit+V[2]+1.2)||(end!=null&&t>end+F[0]+F[1]))return null;
-  let k=RGs(RGp(t-st,V[0],V[1]));if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
+  let k=RGs(RGp(t-st,V[0],V[1]))*FL.nuit(ser,t);if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
   return{ser,kind,st,cv,hit,fade,vk:Math.min(1,k*fade)*(kind==='fin'?1.2:1)}}
 /* sous la bande : le voile, la cloche fêlée de la tour (procession), les ronces du fond */
 function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tangle[R.kind],fall=R.hit!=null&&t>R.hit?t-R.hit:null;
@@ -275,8 +276,9 @@ function drawThreats(t,ov){
 /* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre (commun aux deux phases) */
 function drawGesture(t){
   /* consigne écrite : tant que le premier Promeneur attend ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
-  if(S.mode==='play'&&!S.d.trial&&S.th.some(th=>!th.res&&(th.learn?t>th.t0+P1.learn.arrive-.4:S.dk==='hard'&&th.g==='rel'&&t>th.ti-LB.CONSIGNE_T.avant&&LB.consigne.neuf('release'))))LB.consigne('release');
-  const lw=S.mode==='play'&&S.th.some(th=>th.learn&&!th.res&&t>th.t0+P1.learn.arrive-.4)&&!(S.held&&TN-S.pressT>=REL.min);   /* la leçon attend : ombre du dôme et bouton qui bat */
+  if(S.mode==='play'&&!S.d.trial&&S.th.some(th=>!th.res&&S.dk==='hard'&&th.g==='rel'&&th.k!=='flam'&&t>th.ti-LB.CONSIGNE_T.avant&&LB.consigne.neuf('release')))LB.consigne('release');
+  {const f=S.mode==='play'&&!S.d.trial&&S.th.find(th=>th.k==='flam'&&!th.res&&t>th.ti-th.dt+th.from-.4&&(th.learn||S.dk==='hard'&&LB.consigne.neuf('release')));if(f)LB.consigne(S.held&&t>=f.ti-dgv().act?'renvoi':'flammes')}
+  const lw=S.mode==='play'&&S.th.some(th=>th.learn&&!th.res&&th.att&&t-th.att<.1);   /* la leçon attend : ombre du dôme et bouton qui bat */
   LB.leconBouton(lw);if(lw)LB.drawDomeHint(X,HXF,HYF,t,DOMER);
   relFx(X,t,relT())}
 /* le dôme rend le coup : une onde d'or le quitte, seulement au-dessus du sol */
@@ -289,7 +291,7 @@ function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
   X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
   for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
   for(let i=0;i<8;i++){const q=(t*1.3+i/8)%1,a=Math.PI+(i*.41%1)*Math.PI,r0=DOMER*(1-q*.75);diamond(X,lerp(HXF+Math.cos(a)*r0,L[0],q*q),lerp(HYF+Math.sin(a)*r0,L[1],q*q),2.6*(1-q)+.8,i%2?AMB[2]:AMB[3])}}
-const relT=()=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.k!=='ball'&&th.res==='ok'&&th.okT>r)r=th.okT;return r};   /* la boule du chef part de son vortex (TB, 38-p2-render.js) */
+const relT=()=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&!th.vtx&&th.res==='ok'&&th.okT>r)r=th.okT;return r};   /* la boule du chef part de son vortex (TB, 38-p2-render.js) */
 /* ---------- les contres (ambre), un par série ; u = temps depuis le départ du contre, impact à KI ---------- */
 function drawCounter(t,L){const c=S.cfx;if(!c)return;const u=t-c.t0;if(u<0||u>c.len)return;const ser=c.ser,K=CTR[c.kind];if(K)K(u,L,ser);CTN.terre(c,u)}
 const okOf=(ser,f)=>ser.th.filter(x=>x.res==='ok'&&f(x));
@@ -314,6 +316,7 @@ function heroPose(t){const p=S.pl;
     if(u<E.boom+.6)return{pose:'counter',o:{k:Math.sin(Math.min(1,(u-E.boom)/.1)*Math.PI/2)*(1-clp((u-E.boom-.3)/.3,0,1)*.6)}};
     return{pose:'raise',o:{k:1-ez((u-E.boom-.6)/.6)}}}
   if(t-S.hurtT>=0&&t-S.hurtT<.45)return{pose:'hurt',o:{k:1-(t-S.hurtT)/.45}};
+  {const h=FL.heros(t);if(h)return h}
   const c=S.cfx;if(c){const u=t-c.t0,cp={bell:[1.1,u=>({pose:'raise',o:{k:u<.15?ez(u/.15):1-ez((u-.7)/.4)}})],
       r1:[P1.riposte.durRage,CNTR],r2:[P1.riposte.durRage,CNTR],
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}],
@@ -401,7 +404,7 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   drawBack(now);const Ld=FILM&&FILM.heroDerriere&&FILM.heroDerriere()?drawHero(now):null;   /* gros plan : son bras passe devant le Veilleur */
   if(enFin(1))ONDEF.arriere(now);
   {const u=GC3.u(now),F=CF3.f(),fn=()=>drawBoss(now,ov,actors(now));if(F){CF3.fond(X);CF3.ens(F,fn)}else if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
-  rageMid(now);const L=Ld||drawHero(now);if(ENT1.on())DV.rendG(X);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
+  rageMid(now);FL.peint(now,1);const L=Ld||drawHero(now);if(ENT1.on())DV.rendG(X);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);FL.peint(now,0);
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */

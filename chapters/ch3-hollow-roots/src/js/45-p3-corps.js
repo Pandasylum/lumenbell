@@ -236,7 +236,7 @@ function drawStump(c,S){nd();const t=S.t,m=MS;hor(m,t);const sx=Math.sin(t*61)*S
   const ramure=()=>{if(S.noAnt)return;c.save();c.translate(CR[0]+H.x,CR[1]+H.y+S.antRise);c.rotate(H.a*.8+Math.sin(t*.7)*.008);c.globalAlpha=S.antA==null?1:S.antA;put(c,SP.aR);if(!X){put(c,SP.aL);pendants(c,SP.gL,t,m,'sl',0)}else{moignon(c,-17,-4);CF3.aL=g=>put_(g,SP.aL)}pendants(c,SP.gR,t,m,'sr',0);c.restore()};
   const tetes=(ea)=>{c.save();c.translate(CR[0]+H.x,CR[1]+H.y);c.rotate(H.a);c.save();c.translate(0,H.j*13);c.rotate(H.j*.06);put(c,SP.mach);c.restore();put(c,SP.crane);oeil(c,ORB[0][0],ORB[0][1],.92,ea,false,S.trail);oeil(c,ORB[1][0],ORB[1][1],.92,ea,true,S.trail);c.restore()};
   const ea=S.eyes*B3.blink(t);
-  if(S.split<=0){if(S.antRise>40)ramure();put(c,X?SP.dosX:SP.dos);creux(c,S,t);if(S.antRise<=40)ramure();tetes(ea);put(c,X?SP.levX:SP.lev);seve(c,S,t);
+  if(S.fend>.01)fendue(c,S,t,m,X,ramure,()=>tetes(ea));else if(S.split<=0){if(S.antRise>40)ramure();put(c,X?SP.dosX:SP.dos);creux(c,S,t);if(S.antRise<=40)ramure();tetes(ea);put(c,X?SP.levX:SP.lev);seve(c,S,t);
     if(X&&S.crownFall<1){const k=S.crownFall||0;c.save();c.translate(mix(WP[0],PSOL[0],ez(k)),mix(WP[1],PSOL[1],ei(k)));c.rotate(mix(0,PROT,ez(k)));c.translate(-WP[0],-WP[1]);put(c,SP.bout);c.restore()}}
   else{const k=S.split;if(!S.noAnt)ramure();
     for(const sd of[-1,1]){c.save();c.translate(sd*190,0);c.rotate(sd*k*.5);c.translate(-sd*190,0);const Z=[[-6,-500],[10,-214],[-10,-168],[14,-122],[-6,-82],[12,-40],[-4,60]];
@@ -248,6 +248,22 @@ function drawStump(c,S){nd();const t=S.t,m=MS;hor(m,t);const sx=Math.sin(t*61)*S
   c.restore();
   if(S.split<=0){c.save();c.translate(S.x,S.y);if(S.rise>0){const hw=HW(S.rise);if(S.ouv!=null){c.translate(0,14);c.scale(.5+.5*S.ouv,S.ouv);c.translate(0,-14)}pied(c,Math.max(cl((hw-30)/170,0,1),S.ouv!=null?.4*S.ouv:0),hw)}else put(c,SP.pied);c.restore()}}
 /* le creux derrière le crâne : noir, une lueur de sève au fond qui respire */
+/* elle se fend : deux moitiés qui s'écartent sur leur pied, le cœur de bois clair dans l'épaisseur, le creux noir au fond et la sève qui monte entre les deux */
+const FZ=[[6,-300],[8,-214],[2,-176],[9,-138],[3,-98],[9,-64],[3,-34],[7,-10],[5,12]];
+function fendue(c,S,t,m,X,ramure,tete){const k=S.fend,A=.078*k,Q=(sd,[x,y])=>{const q=-sd*190,a=sd*A,px=x+q,ca=Math.cos(a),sa=Math.sin(a);return[px*ca-y*sa-q,px*sa+y*ca]};ramure();
+  const L=FZ.slice(1).map(p=>Q(-1,p)),R=FZ.slice(1).map(p=>Q(1,p)),n=CREUX.length,
+    /* le fond : le creux et la fente ne font plus qu'un trou, la sève y monte et l'éclaire de l'intérieur */
+    trou=spc([[8,-214],[-46-10*k,-196],[-54-8*k,-140],[-34-6*k,-92],[-9-9*k,-50],[-4-7*k,10],[14+7*k,10],[19+9*k,-50],[46+6*k,-92],[66+8*k,-140],[58+10*k,-196]],5);
+  const fond=()=>{c.save();c.beginPath();pl(c,trou);c.closePath();c.clip();const g=c.createLinearGradient(0,-214,0,10);g.addColorStop(0,'#07090b');g.addColorStop(.35,'#0d160b');g.addColorStop(.75,'#25400f');g.addColorStop(1,'#172a0c');c.fillStyle=g;c.fillRect(-90,-230,200,250);
+    c.globalAlpha=Math.min(1,.95*k);c.drawImage(SP.lueur.e,BX-74,-176,148,176);c.globalAlpha=1;
+    for(let j=0;j<7;j++){const z=(j+.5)/7*2-1,P=[];for(let i=0;i<=14;i++){const v=i/14,y=8-196*v;P.push([BX+z*(8+9*k+34*Math.sin(Math.min(1,v*1.25)*Math.PI*.62))+2.5*Math.sin(v*7+j*2+t*1.6),y])}flux(c,P,(.55+.45*((j*3)%4)/3)*k,t*1.25,j*.23,2+((j*5)%3)*1.1)}c.restore()};
+  for(const lev of[0,1]){for(const sd of[-1,1]){c.save();c.translate(sd*190,0);c.rotate(sd*A);c.translate(-sd*190,0);
+      c.beginPath();pl(c,[[sd*400,60],[sd*400,-500],[6,-500]].concat(FZ,[[5,60]]));c.closePath();c.clip();put(c,lev?X?SP.levX:SP.lev:X?SP.dosX:SP.dos);c.restore()}
+    if(!lev){fond();
+      /* la lèvre de chaque moitié, sous le crâne : le bois déchiré, en éclats couchés dans le fil */
+      for(const sd of[-1,1])for(let i=0;i<5;i++){const y=-84+i*19,x=BX+sd*(7+10*k+Math.max(0,-62-y)*.5),l=17+((i*7)%4)*5,w=(3.2+(i*3)%3)*k;fil(c,[[x+sd*6,y-l*.7],[x+sd*(1-5*k),y+l*.15],[x-sd*w,y+l],[x+sd*5,y+l*.55]],i%2?CO.b:CO.s);tr(c,[[x+sd*4,y-l*.5],[x+sd*(1-5*k),y+l*.15],[x-sd*w,y+l]],CO.l,.9)}
+      tete()}}
+  seve(c,S,t)}
 function creux(c,S,t){fil(c,CREUX,'#07090b');const b=.10+.10*beat(t)+.5*(S.vein||0);c.save();c.globalAlpha=Math.min(1,b);c.drawImage(SP.lueur.e,BX-46,-172,92,110);c.restore()}
 const CREUX=spc([[8,-226],[-34,-206],[-44,-150],[-30,-100],[8,-74],[44,-100],[60,-150],[52,-206]],5);
 function moignon(c,x,y){c.save();c.translate(x,y);fil(c,[[-9,4],[-12,-10],[-6,-6],[-3,-17],[2,-7],[7,-12],[9,4]],OS.b);fil(c,[[0,4],[2,-7],[7,-12],[9,4]],OS.s);tr(c,[[-12,-10],[-6,-6],[-3,-17],[2,-7],[7,-12]],CO.h,1.2);c.restore()}
